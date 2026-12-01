@@ -798,15 +798,13 @@ void fn_80176BA8(void) {
 #pragma processor 750
 void fn_80176BAC(void) {
     f32 now = lbl_8055E3C8;
-    f32 prev = lbl_8055E3FC;
+    f32 delta = now - lbl_8055E3FC;
     f32 upper = lbl_80561B38;
     f32 lower;
-    f32 value;
-    prev = now - prev;
-    value = upper < prev ? prev : upper;
+    upper = upper < delta ? upper : delta;
     lower = lbl_80561B3C;
-    value = lower < value ? lower : value;
-    fn_8017ED00(value);
+    lower = lower > upper ? lower : upper;
+    fn_8017ED00(lower);
     lbl_8055E3FC = now;
 }
 #pragma pop
