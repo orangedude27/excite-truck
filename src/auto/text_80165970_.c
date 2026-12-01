@@ -189,29 +189,24 @@ extern "C" void fn_80165A30(void *arg0, int arg1) {
     list = (List *)arg0;
     j = 0;
     minusOne = -1;
-    goto next_item;
-body:
-    if (strcmp(item->getName(), lbl_8055A150) == 0) {
-        count = *(int *)((char *)&lbl_8042FEB0 + 4);
-        void *b = *(void **)&lbl_8042FEB0;
-        *(int *)((char *)&lbl_8042FEB0 + 4) = count + 1;
-        entry = (char *)b + count * 0x14;
-        x = item->getValue(lbl_8055A158);
-        y = item->getValue(lbl_8055A160);
-        *(float *)entry = item->getValue(lbl_8055A168);
-        z = x / 2.0f;
-        *(float *)((char *)entry + 4) = y;
-        *(float *)((char *)entry + 8) = z;
-        *(int *)((char *)entry + 0x10) = minusOne;
-        *(float *)((char *)entry + 0xC) =
-            lbl_8055E318 - ((float (*)(int, float, float))randFloatInRange)(3, 0.0f, 2.0f * z);
+    while ((item = (Entry *)list->getAt(j)) != 0) {
+        if (strcmp(item->getName(), lbl_8055A150) == 0) {
+            count = *(int *)((char *)&lbl_8042FEB0 + 4);
+            void *b = *(void **)&lbl_8042FEB0;
+            *(int *)((char *)&lbl_8042FEB0 + 4) = count + 1;
+            entry = (char *)b + count * 0x14;
+            x = item->getValue(lbl_8055A158);
+            y = item->getValue(lbl_8055A160);
+            *(float *)entry = item->getValue(lbl_8055A168);
+            z = x / 2.0f;
+            *(float *)((char *)entry + 4) = y;
+            *(float *)((char *)entry + 8) = z;
+            *(int *)((char *)entry + 0x10) = minusOne;
+            *(float *)((char *)entry + 0xC) =
+                lbl_8055E318 - ((float (*)(int, float, float))randFloatInRange)(3, 0.0f, 2.0f * z);
+        }
+        j++;
     }
-next_item:
-    {
-        const int idx = ++j;
-        item = (Entry *)list->getAt(idx);
-    }
-    if (item != 0) goto body;
 }
 #pragma cplusplus reset
 #pragma pop
@@ -245,7 +240,7 @@ extern "C" void fn_80165B78(void **arg0)
   float scale;
   float value;
   obj = ((Dummy80165B78 *) arg0)->getObject(&lbl_8055A170);
-  value = obj->getFloat(strings);
+  value = obj->getFloat(strings + 0);
   *((float *) (((char *) (&lbl_8042FE38)) + 0x28)) = value;
   value = obj->getFloat(strings + 0x10);
   *((float *) (((char *) (&lbl_8042FE38)) + 0x2c)) = value;
@@ -663,7 +658,7 @@ void fn_80166898(void) {
     register int j;
     register unsigned int offset;
     unsigned char *p1;
-    register unsigned char *p2;
+    unsigned char *p2;
     register unsigned int minusOne;
     register char *countPtr;
     register unsigned char *holder;
@@ -675,10 +670,10 @@ void fn_80166898(void) {
     lbl_8055E32B = zeroInt;
     i = 0;
     height = lbl_805618D0;
-    lbl_8055E318 = zero;
     offset = 0;
     scale = lbl_805618A0;
     lbl_8055E320 = zero;
+    lbl_8055E318 = zero;
     lbl_8055E31C = zero;
     while (i < *(int *)((char *)*(unsigned char * volatile *)&lbl_8055E32C + 4)) {
         holder = *(unsigned char * volatile *)&lbl_8055E32C;
@@ -741,119 +736,135 @@ extern float lbl_8055E3C8, lbl_80561898, lbl_805618D0, lbl_805618E0, lbl_805618E
 #pragma dont_inline on
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-extern "C" void fn_80166A24(void) {
-    unsigned char *object;
-    unsigned int wasActive;
-    unsigned char *var_r27;
-    int var_r28;
-    int var_r29;
-    int var_r30;
-    unsigned char *temp_r31;
-    unsigned char *params;
-    float time;
-    float delta;
-    float emptyValue;
-    float previous;
-    float firstValue;
-    float amount;
-    float stateValue;
-    int active;
-
-    if (!((int (*)(void))fn_801667F0)()) return;
-
-    wasActive = ((int (*)(void))fn_8016616C)();
-    lbl_8055E318 = lbl_8055E3C8;
-    lbl_8055E31C = lbl_805618D0;
-    if (*((unsigned char *)&lbl_8042FE38 + 0x4D) != 0) {
-        lbl_8055E31C *= fn_80166274();
+extern "C" void fn_80166A24(void)
+{
+  unsigned char *object;
+  int wasActive;
+  unsigned char *var_r27;
+  int var_r28;
+  int var_r29;
+  int var_r30;
+  unsigned char *temp_r31;
+  unsigned char *params;
+  float time;
+  float delta;
+  float emptyValue;
+  float previous;
+  float firstValue;
+  float amount;
+  float stateValue;
+  unsigned char active;
+  unsigned char temp;
+  if (!((int (*)(void)) fn_801667F0)())
+  {
+    return;
+  }
+  wasActive = ((int (*)(void)) fn_8016616C)();
+  lbl_8055E318 = lbl_8055E3C8;
+  lbl_8055E31C = lbl_805618D0;
+  temp = *(((unsigned char *) (&lbl_8042FE38)) + 0x4D);
+  if (temp != 0)
+  {
+    lbl_8055E31C *= fn_80166274();
+  }
+  lbl_8055E320 = fn_801660C0();
+  if (((int (*)(void)) fn_8016616C)() && (!wasActive))
+  {
+    if (lbl_8055E328 != 0)
+    {
+      fn_802E30C8(lbl_8032FF6C);
     }
-    lbl_8055E320 = fn_801660C0();
-
-    if (((int (*)(void))fn_8016616C)() && !wasActive) {
-        if (lbl_8055E328 != 0) {
-            fn_802E30C8(lbl_8032FF6C);
-        }
-        for (var_r28 = 0, var_r27 = 0;
-             var_r28 < *(int *)((unsigned char *)(*(unsigned char * volatile *)&lbl_8055E32C) + 4);
-             var_r27 += 0x88, var_r28++) {
-            object = *(unsigned char * volatile *)(*(unsigned char * volatile *)&lbl_8055E32C) + (int)var_r27;
-            time = fn_8016618C((void *)((int (*)(int))getDeitySlot)(*(int *)object));
-            object[0x2C] = 1;
-            *(float *)(object + 0x30) = time;
-        }
+    for (var_r28 = 0, var_r27 = 0; var_r28 < (*((int *) (((unsigned char *) (*((unsigned char * volatile *) (&lbl_8055E32C)))) + 4))); var_r27 += 0x88, var_r28++)
+    {
+      object = (*((unsigned char * volatile *) (*((unsigned char * volatile *) (&lbl_8055E32C))))) + ((int) var_r27);
+      time = fn_8016618C((void *) ((int (*)(int)) getDeitySlot)(*((int *) object)));
+      object[0x2C] = 1;
+      *((float *) (object + 0x30)) = time;
     }
 
-    ((void (*)(void))fn_801662FC)();
-    previous = lbl_80561898;
-    emptyValue = lbl_805618D0;
-    var_r28 = 0;
-    params = (unsigned char *)&lbl_8042FE38;
-    for (var_r30 = 0, var_r29 = 0;
-         var_r30 < *(int *)((unsigned char *)(*(unsigned char *volatile *)&lbl_8055E32C) + 4);
-         var_r29 += 0x88, var_r30++) {
-        temp_r31 = *(unsigned char * volatile *)(*(unsigned char * volatile *)&lbl_8055E32C) + var_r29;
-        object = (unsigned char *)((int (*)(int))getDeitySlot)(*(int *)temp_r31);
-        fn_8016707C(temp_r31, (void **)object);
-        if (*(void **)(temp_r31 + 0x58) != 0) {
-            time = fn_8016618C(object);
-            *(float *)(temp_r31 + 0x28) = time;
-            stateValue = fn_80166F90(*(float **)(temp_r31 + 0x58));
-            if (temp_r31[0x2C] != 0) {
-                stateValue = *(float *)(temp_r31 + 0x30);
-            }
-            delta = time - stateValue;
-
-            if (fn_80166F78((float *)(temp_r31 + 0x1C))) {
-                firstValue = fn_801429D0(lbl_8056189C, *(float *)(params + 0x10) - previous);
-                ((void (*)(float *, float, float))fn_80166F3C)((float *)(temp_r31 + 0x1C), firstValue, previous + *(float *)(params + 0x10));
-                amount = fn_8014C8B4(*(float *)&lbl_8042FE38, *(float *)(params + 4), *(float *)(params + 0xC), *(float *)(params + 8), delta);
-                active = time > *(float *)(params + 0x18) && time < *(float *)(params + 0x1C);
-                temp_r31[5] = active;
-                if (active) {
-                    amount = ((float (*)(float, float, float))fn_8014C8F8)(amount, *(float *)(params + 0x20), *(float *)(params + 0x24));
-                }
-                fn_80166E68((float *)(temp_r31 + 8), *(float *)(params + 0x54) + amount * lbl_8055E31C);
-            }
-
-            active = 0;
-            if (params[0x4C] != 0 && (delta < *(float *)&lbl_8042FE38 || delta > *(float *)(params + 4))) {
-                active = 1;
-            }
-            if (active) {
-                fn_80166E54(*(void **)(temp_r31 + 0x58));
-            }
-
-            active = delta > *(float *)(params + 0x2C);
-            if (delta > *(float *)(params + 0x28) && fn_80166F78((float *)(temp_r31 + 0x20))) {
-                if (active) {
-                    ((Dummy8016707C *)fn_80156A40())->v5(*(int *)temp_r31, 1);
-                } else {
-                    ((Dummy8016707C *)fn_80156A40())->v5(*(int *)temp_r31, 0);
-                }
-                ((void (*)(float *, float, float))fn_80166F3C)((float *)(temp_r31 + 0x20), lbl_805618EC, lbl_805618E0);
-            }
-
-            if (active) {
-                fn_80166E68((float *)(temp_r31 + 0x34), lbl_805618D0);
-            } else {
-                fn_80166E68((float *)(temp_r31 + 0x34), lbl_8056189C);
-            }
-            *(float *)(temp_r31 + 0x24) = fn_80166DD4(temp_r31 + 8);
-            temp_r31[0x5D] = delta > *(float *)(params + 0x34);
-            temp_r31[0x5C] = delta > *(float *)(params + 0x30);
-            temp_r31[0x5E] = delta < *(float *)(params + 0x38);
-            temp_r31[0x5F] = delta < *(float *)(params + 0x40);
-            temp_r31[0x60] = delta < *(float *)(params + 0x44);
-        } else {
-            temp_r31[0x5C] = var_r28;
-            temp_r31[0x5E] = var_r28;
-            temp_r31[0x5D] = var_r28;
-            temp_r31[0x5F] = var_r28;
-            temp_r31[0x60] = var_r28;
-            *(float *)(temp_r31 + 0x24) = emptyValue;
-            memset(temp_r31 + 0x64, var_r28, 0x24);
+  }
+  ((void (*)(void)) fn_801662FC)();
+  previous = lbl_80561898;
+  emptyValue = lbl_805618D0;
+  var_r28 = 0;
+  params = (unsigned char *) (&lbl_8042FE38);
+  for (var_r30 = 0, var_r29 = 0; var_r30 < (*((int *) (((unsigned char *) (*((unsigned char * volatile *) (&lbl_8055E32C)))) + 4))); var_r29 += 0x88, var_r30++)
+  {
+    temp_r31 = (*((unsigned char * volatile *) (*((unsigned char * volatile *) (&lbl_8055E32C))))) + var_r29;
+    object = (unsigned char *) ((int (*)(int)) getDeitySlot)(*((int *) temp_r31));
+    fn_8016707C(temp_r31, (void **) object);
+    if ((*((void **) (temp_r31 + 0x58))) != 0)
+    {
+      time = fn_8016618C(object);
+      *((float *) (temp_r31 + 0x28)) = time;
+      stateValue = fn_80166F90(*((float **) (temp_r31 + 0x58)));
+      if (temp_r31[0x2C] != 0)
+      {
+        stateValue = *((float *) (temp_r31 + 0x30));
+      }
+      delta = time - stateValue;
+      if (fn_80166F78((float *) (temp_r31 + 0x1C)))
+      {
+        firstValue = fn_801429D0(lbl_8056189C, (*((float *) (params + 0x10))) - previous);
+        ((void (*)(float *, float, float)) fn_80166F3C)((float *) (temp_r31 + 0x1C), firstValue, previous + (*((float *) (params + 0x10))));
+        amount = fn_8014C8B4(*((float *) (&lbl_8042FE38)), *((float *) (params + 4)), *((float *) (params + 0xC)), *((float *) (params + 8)), delta);
+        active = (time > (*((float *) (params + 0x18)))) && (time < (*((float *) (params + 0x1C))));
+        temp_r31[5] = active;
+        if (active)
+        {
+          amount = ((float (*)(float, float, float)) fn_8014C8F8)(amount, *((float *) (params + 0x20)), *((float *) (params + 0x24)));
         }
+        fn_80166E68((float *) (temp_r31 + 8), (*((float *) (params + 0x54))) + (amount * lbl_8055E31C));
+      }
+      active = 0;
+      if ((params[0x4C] != 0) && ((delta < (*((float *) (&lbl_8042FE38)))) || (delta > (*((float *) (params + 4))))))
+      {
+        active = 1;
+      }
+      if (active)
+      {
+        fn_80166E54(*((void **) (temp_r31 + 0x58)));
+      }
+      active = delta > (*((float *) (params + 0x2C)));
+      if ((delta > (*((float *) (params + 0x28)))) && fn_80166F78((float *) (temp_r31 + 0x20)))
+      {
+        if (active)
+        {
+          ((Dummy8016707C *) fn_80156A40())->v5(*((int *) temp_r31), 1);
+        }
+        else
+        {
+          ((Dummy8016707C *) fn_80156A40())->v5(*((int *) temp_r31), 0);
+        }
+        ((void (*)(float *, float, float)) fn_80166F3C)((float *) (temp_r31 + 0x20), lbl_805618EC, lbl_805618E0);
+      }
+      if (active)
+      {
+        fn_80166E68((float *) (temp_r31 + 0x34), lbl_805618D0);
+      }
+      else
+      {
+        fn_80166E68((float *) (temp_r31 + 0x34), lbl_8056189C);
+      }
+      *((float *) (temp_r31 + 0x24)) = fn_80166DD4(temp_r31 + 8);
+      temp_r31[0x5D] = delta > (*((float *) (params + 0x34)));
+      temp_r31[0x5C] = delta > (*((float *) (params + 0x30)));
+      temp_r31[0x5E] = delta < (*((float *) (params + 0x38)));
+      temp_r31[0x5F] = delta < (*((float *) (params + 0x40)));
+      temp_r31[0x60] = delta < (*((float *) (params + 0x44)));
     }
+    else
+    {
+      temp_r31[0x5C] = var_r28;
+      temp_r31[0x5E] = var_r28;
+      temp_r31[0x5D] = var_r28;
+      temp_r31[0x5F] = var_r28;
+      temp_r31[0x60] = var_r28;
+      *((float *) (temp_r31 + 0x24)) = emptyValue;
+      memset(temp_r31 + 0x64, var_r28, 0x24);
+    }
+  }
+
 }
 #pragma pop
 float fn_80166DD4(void *entry) {
