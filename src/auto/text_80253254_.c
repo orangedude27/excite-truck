@@ -656,7 +656,7 @@ void fn_80253CA4(void *arg0, void *arg1, float *arg2, void *arg3)
 
 }
 #pragma opt_lifetimes off
-void fn_8025419C(void *arg0) {
+void UpdateMenuPreviewDrawState(void *arg0) {
  extern float fn_8023659C(void); extern s32 fn_80147C50(s32,s32,float);
  extern void fn_8018BF44(s32 *); extern void fn_801F1394(s32,void *);
  extern void fn_802C70AC(s32,void *,s32,s32); extern s32 fn_802C7A40(s32,void *,s32,s32,s32 *,s32);
@@ -1986,7 +1986,7 @@ void fn_802569DC(void *arg0, int arg1, float scale) {
     DrawList_loadMatrix(&adjusted);
     if (**(unsigned char **)((char *)arg0 + 8)) {
         if (*(unsigned char *)((char *)arg0 + 0x118)) fn_802ABFF8(arg1, scale);
-        fn_8025419C(*(void **)((char *)arg0 + 8));
+        UpdateMenuPreviewDrawState(*(void **)((char *)arg0 + 8));
         if (*(unsigned char *)((char *)arg0 + 0x118)) { fn_802AC070(); fn_802ABE50(); }
     }
     DrawList_loadMatrix(&original);
@@ -2190,7 +2190,7 @@ extern float lbl_80563A00, lbl_80563A04, lbl_80563A14, lbl_80563AA4, lbl_8055F33
 
     {
         void *vehicle = model->vehicle;
-        if (*(u8 *)vehicle != 0) fn_8025419C(vehicle);
+        if (*(u8 *)vehicle != 0) UpdateMenuPreviewDrawState(vehicle);
     }
 
     if (model->tinted != 0 &&
