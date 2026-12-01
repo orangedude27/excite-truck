@@ -27,7 +27,7 @@ typedef struct {
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 void fn_802DACD4(void) {
- register const char (*message)[1]=(const char (*)[1])lbl_8034C918;
+ register const char *message=lbl_8034C918;
  volatile int b,c,d;
  int font;
  fn_801282EC(0x20);
@@ -36,11 +36,11 @@ void fn_802DACD4(void) {
  } else {
   font=0x120F00;
  }
- lbl_8055FE78=fn_801284E8((const void *)message[0],font);
+ lbl_8055FE78=fn_801284E8((void *)message,font);
  font=OSInitFont();
- if (OSGetFontEncode()==0x120F00) fn_802E30C8((const char *)(message+0xC));
+ if (OSGetFontEncode()==0x120F00) fn_802E30C8(message+0xC);
  if (font==0) {
-  fn_802E30C8((const char *)(message+0x30));
+  fn_802E30C8(message+0x30);
   fn_80128658(lbl_8055FE78);
   lbl_8055FE78=0;
   return;
@@ -209,65 +209,59 @@ extern void gxCanvasSwitch(void *, int, int, int);
 extern void GX_ShowXFB(void);
 extern char *strcpy(char *, const char *);
 void fn_802DB03C(char *arg0) {
+    #pragma scheduling invalid_target
+    char text[0x400];
     struct {
-        int outputB;
-        int outputA;
-        struct {
-            unsigned char kind;
-            unsigned char format;
-            unsigned char pad2[2];
-            void *buffer;
-            int width;
-            int height;
-            int size;
-            int pad14[2];
-            int width2;
-            int height2;
-        } config;
-        int padding;
-        char text[0x400];
-    } local;
-    unsigned char *pixels;
+        unsigned char kind;
+        unsigned char format;
+        unsigned char pad2[2];
+        void *buffer;
+        int width;
+        int height;
+        int size;
+        int pad14[2];
+        int width2;
+        int height2;
+    } canvas;
+    int fbWidth = 0, fbHeight = 0;
+    unsigned char *framebuffer;
     unsigned char *cursor;
     int row;
     int column;
     register char *p;
     char ch;
-    volatile unsigned char *header;
 
-    local.outputA = 0;
-    local.outputB = 0;
-    pixels = (unsigned char *)GX_GetXFB(&local.outputA, &local.outputB);
-    row = (cursor = pixels, 0);
-    for (; row < local.outputB; row++) {
-        for (column = 0; column < local.outputA; column++) {
-            *cursor++ = 0x10;
-            *cursor++ = 0x80;
+    framebuffer = (unsigned char *)fn_802D2F78(&fbWidth, &fbHeight);
+    cursor = framebuffer;
+    for (row = 0; row < fbHeight; row++) {
+        for (column = 0; column < fbWidth; column++) {
+            cursor[0] = 0x10;
+            cursor[1] = 0x80;
+            cursor += 2;
         }
     }
 
-    memset(&local.config, 0, 0x24);
-    header = (volatile unsigned char *)&local.config;
-    header[0] = 4;
-    header[1] = 0x80;
-    local.config.buffer = pixels;
-    local.config.width = local.outputA;
-    local.config.height = local.outputB;
-    local.config.size = local.outputA * 2;
-    local.config.width2 = local.outputA;
-    local.config.height2 = local.outputB;
-    gxCanvasSwitch(&local.config, 0x80, local.outputA, local.outputB);
+    memset(&canvas, 0, 0x24);
+    canvas.kind = 4;
+    canvas.format = 0x80;
+    canvas.buffer = framebuffer;
+    canvas.width = fbWidth;
+    canvas.height = fbHeight;
+    canvas.size = fbWidth * 2;
+    canvas.width2 = fbWidth;
+    canvas.height2 = fbHeight;
+    ((void (*)(void *))gxCanvasSwitch)(&canvas);
 
-    strcpy(local.text, arg0);
-    p = local.text;
+    strcpy(text, arg0);
+    p = text;
     while ((ch = *p) != 0) {
         if (ch == '\n') {
             *p = 0x20;
         }
         p++;
     }
-    drawStringToCanvas(0x140, 0x78, local.text);
-    GX_ShowXFB();
+    fn_802DAE64(0x140, 0x78, text);
+    fn_802D2FD8();
 }
 
 __declspec(section ".sdata") extern char lbl_8055D140[];
