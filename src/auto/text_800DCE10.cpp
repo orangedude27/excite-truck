@@ -1209,87 +1209,88 @@ extern "C" s32 fn_800DF1C8(s32 object, s32 deleteFlag) {
 }
 
 #pragma opt_propagation off
-extern "C" void calcTextBoxRect(f32 *arg0, u8 *arg1, void *arg2) {
+extern "C" void calcTextBoxRect(f32 *rect, u8 *pane, void *textWriter) {
+    /* Calculate a text box's aligned bounding rect by measuring its string with a CharWriter copy. */
     const char *msg = lbl_80320560;
-    f64 posD;
-    u16 *buf;
-    int len;
-    register SoundEntry60 tmp;
-    f32 savedY;
-    u64 raw;
-    f32 h, w;
-    f32 fa, fb;
-    s32 sel;
-    f32 nx;
-    f32 ny;
-    register f32 z = lbl_80560ED0;
+    f64 pos;
+    u16 *textBuf;
+    int textLen;
+    register SoundEntry60 writerCopy;
+    f32 maxWidth;
+    u64 vtxPos;
+    f32 rectHeight, rectWidth;
+    f32 alignXFactor, alignYFactor;
+    s32 textAlign;
+    f32 newLeft;
+    f32 newTop;
+    register f32 zero = lbl_80560ED0;
 
-    arg0[0] = z;
-    arg0[1] = z;
-    arg0[2] = z;
-    arg0[3] = z;
-    SetCursor__Q36nw4hbm2ut10CharWriterFff(arg2, z, z);
-    savedY = *(f32 *)(arg1 + 0x4C);
-    len = *(u16 *)(arg1 + 0xFA);
-    buf = *(u16 **)(arg1 + 0xD4);
-    PTRCHECK(arg2, 0x137, 0x194)
-    PTRCHECK(arg0, 0x138, 0x240)
-    PTRCHECK(buf, 0x139, 0x1D0)
-    if (len < 0) {
-        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(msg + 0x10, 0x13A, msg + 0x208, len, 0);
+    rect[0] = zero;
+    rect[1] = zero;
+    rect[2] = zero;
+    rect[3] = zero;
+    SetCursor__Q36nw4hbm2ut10CharWriterFff(textWriter, zero, zero);
+    maxWidth = *(f32 *)(pane + 0x4C);
+    textLen = *(u16 *)(pane + 0xFA);
+    textBuf = *(u16 **)(pane + 0xD4);
+    PTRCHECK(textWriter, 0x137, 0x194)
+    PTRCHECK(rect, 0x138, 0x240)
+    PTRCHECK(textBuf, 0x139, 0x1D0)
+    if (textLen < 0) {
+        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(msg + 0x10, 0x13A, msg + 0x208, textLen, 0);
     }
-    ((u8 *)&tmp)[0] = ((u8 *)arg2)[0]; ((u8 *)&tmp)[1] = ((u8 *)arg2)[1];
-    ((u8 *)&tmp)[2] = ((u8 *)arg2)[2]; ((u8 *)&tmp)[3] = ((u8 *)arg2)[3];
-    ((u8 *)&tmp)[4] = ((u8 *)arg2)[4]; ((u8 *)&tmp)[5] = ((u8 *)arg2)[5];
-    ((u8 *)&tmp)[6] = ((u8 *)arg2)[6]; ((u8 *)&tmp)[7] = ((u8 *)arg2)[7];
-    ((u8 *)&tmp)[8] = ((u8 *)arg2)[8]; ((u8 *)&tmp)[9] = ((u8 *)arg2)[9];
-    ((u8 *)&tmp)[10] = ((u8 *)arg2)[10]; ((u8 *)&tmp)[11] = ((u8 *)arg2)[11];
-    ((u8 *)&tmp)[12] = ((u8 *)arg2)[12]; ((u8 *)&tmp)[13] = ((u8 *)arg2)[13];
-    ((u8 *)&tmp)[14] = ((u8 *)arg2)[14]; ((u8 *)&tmp)[15] = ((u8 *)arg2)[15];
-    ((u8 *)&tmp)[16] = ((u8 *)arg2)[16]; ((u8 *)&tmp)[17] = ((u8 *)arg2)[17];
-    ((u8 *)&tmp)[18] = ((u8 *)arg2)[18]; ((u8 *)&tmp)[19] = ((u8 *)arg2)[19];
-    ((u8 *)&tmp)[20] = ((u8 *)arg2)[20]; ((u8 *)&tmp)[21] = ((u8 *)arg2)[21];
-    ((u8 *)&tmp)[22] = ((u8 *)arg2)[22]; ((u8 *)&tmp)[23] = ((u8 *)arg2)[23];
-    ((u8 *)&tmp)[24] = ((u8 *)arg2)[24]; ((u8 *)&tmp)[25] = ((u8 *)arg2)[25];
-    ((u8 *)&tmp)[26] = ((u8 *)arg2)[26]; ((u8 *)&tmp)[27] = ((u8 *)arg2)[27];
-    ((u8 *)&tmp)[28] = ((u8 *)arg2)[28]; ((u8 *)&tmp)[29] = ((u8 *)arg2)[29];
-    ((u8 *)&tmp)[30] = ((u8 *)arg2)[30]; ((u8 *)&tmp)[31] = ((u8 *)arg2)[31];
-    tmp.w[0] = ((s32 *)arg2)[8];
-    { s32 u1; s32 u0; s32 temp; temp = ((volatile s32 *)arg2)[9]; u0 = temp; u1 = ((volatile s32 *)arg2)[10]; tmp.w[1] = u0; tmp.w[2] = u1; }
-    { s32 u1; s32 u0; u0 = ((volatile s32 *)arg2)[11]; u1 = ((volatile s32 *)arg2)[12]; tmp.w[3] = u0; tmp.w[4] = u1; }
-    tmp.w[5] = ((s32 *)arg2)[13];
-    { s32 u1; s32 u0; u0 = ((volatile s32 *)arg2)[14]; u1 = ((volatile s32 *)arg2)[15]; tmp.w[6] = u0; tmp.w[7] = u1; }
-    tmp.c[0] = ((u8 *)arg2)[0x40]; tmp.c[1] = ((u8 *)arg2)[0x41];
-    tmp.c[2] = ((u8 *)arg2)[0x42]; tmp.c[3] = ((u8 *)arg2)[0x43];
-    tmp.f0 = ((f32 *)arg2)[0x11]; tmp.i0 = ((s32 *)arg2)[0x12];
-    tmp.f1 = ((f32 *)arg2)[0x13]; tmp.f2 = ((f32 *)arg2)[0x14];
-    tmp.i1 = ((s32 *)arg2)[0x15]; tmp.i2 = ((s32 *)arg2)[0x16]; tmp.i3 = ((s32 *)arg2)[0x17];
-    textBoxMeasureString(arg0, &tmp, buf, len, savedY);
-    __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80111BB8(&tmp, -1);
-    raw = GetVtxPos__Q34nw4r3lyt4PaneCFv(arg1);
-    posD = *(f64 *)&raw;
-    sel = arg1[0xFC];
-    switch ((u8)(sel % 3)) {
-    case 0: default: fa = lbl_80560ED0; break;
-    case 1: fa = lbl_80560EE0; break;
-    case 2: fa = lbl_80560EE4; break;
+    ((u8 *)&writerCopy)[0] = ((u8 *)textWriter)[0]; ((u8 *)&writerCopy)[1] = ((u8 *)textWriter)[1];
+    ((u8 *)&writerCopy)[2] = ((u8 *)textWriter)[2]; ((u8 *)&writerCopy)[3] = ((u8 *)textWriter)[3];
+    ((u8 *)&writerCopy)[4] = ((u8 *)textWriter)[4]; ((u8 *)&writerCopy)[5] = ((u8 *)textWriter)[5];
+    ((u8 *)&writerCopy)[6] = ((u8 *)textWriter)[6]; ((u8 *)&writerCopy)[7] = ((u8 *)textWriter)[7];
+    ((u8 *)&writerCopy)[8] = ((u8 *)textWriter)[8]; ((u8 *)&writerCopy)[9] = ((u8 *)textWriter)[9];
+    ((u8 *)&writerCopy)[10] = ((u8 *)textWriter)[10]; ((u8 *)&writerCopy)[11] = ((u8 *)textWriter)[11];
+    ((u8 *)&writerCopy)[12] = ((u8 *)textWriter)[12]; ((u8 *)&writerCopy)[13] = ((u8 *)textWriter)[13];
+    ((u8 *)&writerCopy)[14] = ((u8 *)textWriter)[14]; ((u8 *)&writerCopy)[15] = ((u8 *)textWriter)[15];
+    ((u8 *)&writerCopy)[16] = ((u8 *)textWriter)[16]; ((u8 *)&writerCopy)[17] = ((u8 *)textWriter)[17];
+    ((u8 *)&writerCopy)[18] = ((u8 *)textWriter)[18]; ((u8 *)&writerCopy)[19] = ((u8 *)textWriter)[19];
+    ((u8 *)&writerCopy)[20] = ((u8 *)textWriter)[20]; ((u8 *)&writerCopy)[21] = ((u8 *)textWriter)[21];
+    ((u8 *)&writerCopy)[22] = ((u8 *)textWriter)[22]; ((u8 *)&writerCopy)[23] = ((u8 *)textWriter)[23];
+    ((u8 *)&writerCopy)[24] = ((u8 *)textWriter)[24]; ((u8 *)&writerCopy)[25] = ((u8 *)textWriter)[25];
+    ((u8 *)&writerCopy)[26] = ((u8 *)textWriter)[26]; ((u8 *)&writerCopy)[27] = ((u8 *)textWriter)[27];
+    ((u8 *)&writerCopy)[28] = ((u8 *)textWriter)[28]; ((u8 *)&writerCopy)[29] = ((u8 *)textWriter)[29];
+    ((u8 *)&writerCopy)[30] = ((u8 *)textWriter)[30]; ((u8 *)&writerCopy)[31] = ((u8 *)textWriter)[31];
+    writerCopy.w[0] = ((s32 *)textWriter)[8];
+    { s32 u1; s32 u0; s32 temp; temp = ((volatile s32 *)textWriter)[9]; u0 = temp; u1 = ((volatile s32 *)textWriter)[10]; writerCopy.w[1] = u0; writerCopy.w[2] = u1; }
+    { s32 u1; s32 u0; u0 = ((volatile s32 *)textWriter)[11]; u1 = ((volatile s32 *)textWriter)[12]; writerCopy.w[3] = u0; writerCopy.w[4] = u1; }
+    writerCopy.w[5] = ((s32 *)textWriter)[13];
+    { s32 u1; s32 u0; u0 = ((volatile s32 *)textWriter)[14]; u1 = ((volatile s32 *)textWriter)[15]; writerCopy.w[6] = u0; writerCopy.w[7] = u1; }
+    writerCopy.c[0] = ((u8 *)textWriter)[0x40]; writerCopy.c[1] = ((u8 *)textWriter)[0x41];
+    writerCopy.c[2] = ((u8 *)textWriter)[0x42]; writerCopy.c[3] = ((u8 *)textWriter)[0x43];
+    writerCopy.f0 = ((f32 *)textWriter)[0x11]; writerCopy.i0 = ((s32 *)textWriter)[0x12];
+    writerCopy.f1 = ((f32 *)textWriter)[0x13]; writerCopy.f2 = ((f32 *)textWriter)[0x14];
+    writerCopy.i1 = ((s32 *)textWriter)[0x15]; writerCopy.i2 = ((s32 *)textWriter)[0x16]; writerCopy.i3 = ((s32 *)textWriter)[0x17];
+    textBoxMeasureString(rect, &writerCopy, textBuf, textLen, maxWidth);
+    __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80111BB8(&writerCopy, -1);
+    vtxPos = GetVtxPos__Q34nw4r3lyt4PaneCFv(pane);
+    pos = *(f64 *)&vtxPos;
+    textAlign = pane[0xFC];
+    switch ((u8)(textAlign % 3)) {
+    case 0: default: alignXFactor = lbl_80560ED0; break;
+    case 1: alignXFactor = lbl_80560EE0; break;
+    case 2: alignXFactor = lbl_80560EE4; break;
     }
-    switch ((u8)(sel / 3)) {
-    case 0: default: fb = lbl_80560ED0; break;
-    case 1: fb = lbl_80560EE0; break;
-    case 2: fb = lbl_80560EE4; break;
+    switch ((u8)(textAlign / 3)) {
+    case 0: default: alignYFactor = lbl_80560ED0; break;
+    case 1: alignYFactor = lbl_80560EE0; break;
+    case 2: alignYFactor = lbl_80560EE4; break;
     }
-    h = arg0[3] - arg0[1];
+    rectHeight = rect[3] - rect[1];
     {
-        f32 dy = *(f32 *)(arg1 + 0x50) - h;
-        w = arg0[2] - arg0[0];
-        f32 dx = *(f32 *)(arg1 + 0x4C) - w;
-        ny = ((f32 *)&posD)[1] + dy * fb;
-        nx = ((f32 *)&posD)[0] + dx * fa;
-        arg0[0] = nx;
-        arg0[1] = ny;
-        arg0[2] = nx + w;
-        arg0[3] = ny + h;
+        f32 dy = *(f32 *)(pane + 0x50) - rectHeight;
+        rectWidth = rect[2] - rect[0];
+        f32 dx = *(f32 *)(pane + 0x4C) - rectWidth;
+        newTop = ((f32 *)&pos)[1] + dy * alignYFactor;
+        newLeft = ((f32 *)&pos)[0] + dx * alignXFactor;
+        rect[0] = newLeft;
+        rect[1] = newTop;
+        rect[2] = newLeft + rectWidth;
+        rect[3] = newTop + rectHeight;
     }
 }
 #pragma opt_propagation reset
