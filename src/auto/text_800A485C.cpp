@@ -24304,6 +24304,7 @@ extern "C" void calc_battery__Q210homebutton10HomeButtonFi(void *, s32);
 extern "C" s32 lbl_80559724, lbl_80559730;
 extern "C" f32 lbl_80560E04, lbl_80560E08;
 extern "C" s32 lbl_8031E370[];
+extern "C" void fn_800D1054(void *arg0, void *arg1, s32 arg2);
 extern "C" void fn_800CA264(void *arg0, void *arg1) {
 #define V3(o, ...) ((void *(*)(void *, ...))(((void ***)*(void **)((char *)*(void **)((u8 *)(o) + 0x1E4) + 0x10))[15]))(*(void **)((char *)*(void **)((u8 *)(o) + 0x1E4) + 0x10), __VA_ARGS__)
 #define VB(o, ...) ((void *(*)(void *, ...))(((void ***)*(void **)((char *)*(void **)((u8 *)(o) + 0x1E0) + 0x10))[15]))(*(void **)((char *)*(void **)((u8 *)(o) + 0x1E0) + 0x10), __VA_ARGS__)
