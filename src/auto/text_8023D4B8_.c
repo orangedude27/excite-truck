@@ -226,7 +226,9 @@ void fn_8023D70C(void) {
 /* Initialize the four control-option slots: apply default bindings to each, read the
    selected control scheme (0..3) and set that scheme's option names/bindings; log an
    error for an unrecognized scheme. */
-void fn_8023D7CC(void) {
+#define InitControlOptionSlots fn_8023D7CC
+void InitControlOptionSlots(void) {
+#undef InitControlOptionSlots
 #define sOptionData          gControlOptions
 #define ApplyControlDefaults applyControlDefaults
 #define GetControlScheme     (((void* (*)(void))getControlScheme)())
