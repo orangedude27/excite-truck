@@ -165,7 +165,7 @@ extern "C" void fn_801D4734(void) {
     void *manager;
     Mgr *m;
     lbl_8055E954 = 1;
-    obj = fn_802077A4(&lbl_80338460, 5, lbl_804422F0 + 8, lbl_804422F0 + 0x14);
+    obj = fn_802077A4((&lbl_80338460) + 0, 5, lbl_804422F0 + 8, lbl_804422F0 + 0x14);
     *(void **)lbl_804422F0 = obj;
     if (obj != 0) {
         *(float *)((char *)obj + 0x6C) = lbl_80562AD8;
@@ -1793,7 +1793,7 @@ int fn_801D6630(int object, int deleteFlag) {
 /* Read an effect's parameters from a config/param object and fill a 0x34-byte
  * record: length and delay converted from seconds to frames at 59.94 fps, the
  * "loc" and "v" vectors, the effect id, and the run_solo flag. */
-extern "C" int fn_801D6678(void *out, void *object) {
+extern "C" int initEffectRecordFromConfig(void *out, void *object) {
     extern char lbl_80338798[];  /* "run_solo" */
     extern char lbl_803387B8[];  /* "effect_id" */
     extern char lbl_8055ACB0;    /* "length" */
