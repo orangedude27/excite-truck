@@ -113,20 +113,19 @@ void fn_802E3EB8(void) {}
 #pragma scheduling invalid_target
 void *fn_802E3EBC(void)
 {
-  unsigned char *p;
+  unsigned char *p = fdoPool;
+  int stride = 0x91;
   int i;
-  p = fdoPool;
   for (i = 0; i < 0x10; i++)
   {
     if (!(*p))
     {
-      p = &fdoPool[i * 0x91];
+      p = &fdoPool[i * stride];
       *p = 1;
       return p + 1;
     }
-    p += 0x91;
+    p += stride;
   }
-
   Abend_Panic(lbl_8034D038);
   return (void *) lbl_8055FF40;
 }
@@ -373,53 +372,95 @@ extern void fn_80127464(void);
 extern void* memcpy(void*, const void*, unsigned int);
 #pragma push
 #pragma use_lmw_stmw off
-int fn_802E4440(void *arg0, void *arg1, int arg2) {
-    struct DVDFile { char pad[4]; char info[1]; int cursor[0x21]; } *file;
-    int pos, aligned, offset, size;
-    int result, count, st, n, status;
-    if (arg2 == 0) return 0;
-    file = (struct DVDFile *)arg0;
-    pos = *(int *)((char *)arg0 + 0x88);
-    aligned = pos & ~3;
-    offset = pos - aligned;
-    size = (arg2 + offset + 0x1F) & ~0x1F;
-    if (size > 0x20000) size = 0x20000;
-    count = 0;
-    for (;;) {
-        if (count != 0) {
-            result = DVDReadPrio(file->info, lbl_804DBAA0, size, aligned, 2);
-        } else {
-            result = DVDReadAsyncPrio(file->info, lbl_804DBAA0, size, aligned, 0, 2);
-            if (result > 0) {
-                for (;;) {
-                    st = DVDGetCommandBlockStatus(file->info);
-                    if (st == 0) break;
-                    fn_80127464();
-                }
-                result = size;
-            }
+#pragma opt_propagation off
+int fn_802E4440(void *arg0, void *arg1, int arg2)
+{
+  struct DVDFile
+  {
+    char pad[4];
+    char info[1];
+    int cursor[0x21];
+  } *file;
+  int pos;
+  int aligned;
+  int offset;
+  int size;
+  int result;
+  volatile char pad2;
+  int count;
+  int status;
+  int st;
+  int n;
+  if (arg2 == 0)
+  {
+    return 0;
+  }
+  file = (struct DVDFile *) arg0;
+  pos = *((int *) (((char *) arg0) + 0x88));
+  aligned = pos & (~3);
+  offset = pos - aligned;
+  size = ((arg2 + offset) + 0x1F) & (~0x1F);
+  if (size > 0x20000)
+  {
+    size = 0x20000;
+  }
+  count = 0;
+  for (;;)
+  {
+    if (count != 0)
+    {
+      result = DVDReadPrio(file->info, lbl_804DBAA0, size, aligned, 2);
+    }
+    else
+    {
+      result = DVDReadAsyncPrio(file->info, lbl_804DBAA0, size, aligned, 0, 2);
+      if (result > 0)
+      {
+        for (;;)
+        {
+          st = DVDGetCommandBlockStatus(file->info);
+          if (st == 0)
+          {
+            break;
+          }
+          fn_80127464();
         }
-        if (result >= 0) break;
-        status = DVDGetDriveStatus();
-        count = status;
-        if (status == 0) break;
-        OSReport(lbl_8034D164, status);
-        VIFlush();
-        VIWaitForRetrace();
+
+        result = size;
+      }
     }
-    n = result - offset;
-    if (n > arg2) n = arg2;
-    if (n > 0) {
-        memcpy(arg1, lbl_804DBAA0 + offset, n);
-        *(int *)((char *)arg0 + 0x88) += n;
-        return n;
+    if (result >= 0)
+    {
+      break;
     }
-    switch (n) {
-    default:
-        return -1;
-    case 0:
-        return 0;
+    status = DVDGetDriveStatus();
+    if (status == 0)
+    {
+      break;
     }
+    OSReport(lbl_8034D164, status);
+    VIFlush();
+    VIWaitForRetrace();
+  }
+
+  n = result - offset;
+  if (n > arg2)
+  {
+    n = arg2;
+  }
+  if (n > 0)
+  {
+    memcpy(arg1, lbl_804DBAA0 + offset, n);
+    *((int *) (((char *) arg0) + 0x88)) += n;
+    return n;
+  }
+  if (n == 0)
+  {
+    n = 0;
+    return n;
+  }
+  return -1;
+
 }
 #pragma pop
 /* FileDisk::readAsync (vtable slot 0x10): start an async DVD read from the file's
