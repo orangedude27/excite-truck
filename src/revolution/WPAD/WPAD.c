@@ -3516,7 +3516,7 @@ s32 WPADiSendGameInfoReport(s32 chan, WPADGameInfo *pCommand)
 
 #define WPADiInitInternal fn_8005EB44
 
-// Initialize the WPAD library: register shutdown, start WUD, power the sensor bar,
+// WPADInit (internal): register shutdown, start WUD, power the sensor bar,
 // reset controller state, load SC settings, and start the 1 ms manager alarm.
 void fn_8005EB44(void) {
     register u8* pWpd asm("r29");    // &(_wpd[chan])
