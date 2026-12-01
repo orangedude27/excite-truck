@@ -9554,16 +9554,18 @@ extern "C" s32 fn_802299B0(void *arg0) {
     s32 result = 0;
     s32 *p;
     s32 value;
+    u32 temp;
 
     if (*(u8 *)((u8 *)arg0 + 0x18) != 0)
         result = 2;
-    p = *(s32 **)((u8 *)arg0 + 0x254);
     value = 0;
+    p = *(s32 **)((u8 *)arg0 + 0x254);
     if (p != 0) {
         if (*p == *(s32 *)((u8 *)arg0 + 0x258))
             value = 1;
     }
-    return (((u32)(-value | value)) >> 31) | result;
+    temp = ((u32)(-value | value)) >> 31;
+    return temp | result;
 }
 #pragma scheduling reset
 /* Dispatch current object range/state to the target callback at +0x244 with args from +0x248/+0x24C/+0x250. */
