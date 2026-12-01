@@ -1459,8 +1459,8 @@ void fn_80195654(void *arg0, void *arg1)
       float baseA = *((float *) (((char *) first) + 0x24));
       float deltaA = nextA - baseA;
       float scaleA = *((float *) (((char *) arg0) + 0x1A4));
-      float nextB = *((float *) (((char *) right) + 0x24));
       float baseB = *((float *) (((char *) second) + 0x24));
+      float nextB = *((float *) (((char *) right) + 0x24));
       float deltaB;
       float scaleB = *((float *) (((char *) arg0) + 0x170));
       float valueA = baseA + (scaleA * deltaA);
@@ -1503,7 +1503,7 @@ void fn_80195654(void *arg0, void *arg1)
       }
     }
   }
-  fn_801971AC(arg0, arg1);
+  do { fn_801971AC(arg0, arg1); } while (0);
   *((float *) (((char *) arg0) + 0x1C)) = ((float *) arg1)[2];
   fn_801981A0(arg0, arg1);
   fn_8019743C(arg0, arg1);
@@ -3315,7 +3315,7 @@ void fn_801981A0(void *arg0, void *arg1) {
     }
     if (*(u8 *)(o + 0x11C) != 0) {
         if (*(int *)(o + 0x138) != *(int *)(o + 0x13C)) {
-            *(float *)(o + 0x14C) = randFloatInRange(3, lbl_8055E55C, lbl_8055E560);
+            *(float *)(o + 0x14C) = fn_80129DC4(3, lbl_8055E55C, lbl_8055E560);
             *(int *)(o + 0x13C) = *(int *)(o + 0x138);
         }
         var_r4 = 1;
