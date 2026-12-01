@@ -55,9 +55,12 @@ extern long fn_802E30C8(char *, long);
  * the directory it was found in (0x200), its file name (0x208) and that name
  * with every non-ASCII byte replaced by '?' (0x208).  See scanSongDirectory. */
 typedef struct {
+    char name[0x208]; /* 0x000 */
+} SongName;           /* 0x208 */
+typedef struct {
     char dirPath[0x200];  /* 0x000 */
-    char fileName[0x208]; /* 0x200 */
-    char safeName[0x208]; /* 0x408 */
+    SongName fileName;    /* 0x200 */
+    SongName safeName;    /* 0x408 */
 } SongEntry;              /* 0x610 */
 #pragma push
 #pragma scheduling invalid_target
@@ -298,31 +301,39 @@ void fn_802E9EB8(void) {
     extern int OSTryLockMutex(void *);
     extern void OSUnlockMutex(void *);
     extern int lbl_80560070;
-    extern int lbl_80560074;
     extern int lbl_8056007C;
     extern int lbl_805600CC;
+    extern int lbl_805600B0;
+    extern int lbl_805600B8;
+    extern int lbl_805600BC;
     extern char lbl_805600C9;
-    extern float lbl_805651BC, lbl_805651C0, lbl_805651C8, lbl_805651CC, lbl_805651D0;
-    extern void spuSetVoiceSurroundPan(int, float);
-    extern void spuChannelStartLoop(int);
     extern char lbl_805600D2;
+    extern char lbl_805600D1;
     extern char lbl_805584A0;
     extern char lbl_80508818[];
-    extern char lbl_805600D1;
     extern int lbl_8055D264;
     extern int lbl_8055D260;
+    extern float lbl_805651B8;
+    extern float lbl_805651BC, lbl_805651C0, lbl_805651C8, lbl_805651CC, lbl_805651D0;
+    extern void spuChannelStartLoop(int);
+    extern void spuSetVoiceSurroundPan(int, float);
+    extern void fn_802E61D8(int);
+    char *strings = (char *)&lbl_8034E260;
+    int *changeCounter = (int *)&lbl_80560070;
+    int *songId = (int *)&lbl_805600B0;
+    int i;
 
     if ((unsigned char)lbl_805600D2 != 0) {
-        ((long (*)(char *, long))fn_802E30C8)((char *)&lbl_8034E260 + 0x1A0, 0);
-        spuChannelStartLoop((&lbl_80560090)[0]);
-        spuChannelStartLoop((&lbl_80560090)[1]);
+        ((long (*)(char *, ...))fn_802E30C8)(strings + 0x1A0);
+        for (i = 0; i < 2; i++)
+            spuChannelStartLoop((&lbl_80560090)[i]);
         lbl_805600D2 = 0;
     }
 
     if (OSTryLockMutex(&lbl_805584A0) != 0) {
         int changed;
-        if (lbl_80560070 != lbl_80560074) {
-            lbl_80560074 = lbl_80560070;
+        if (changeCounter[0] != changeCounter[1]) {
+            changeCounter[1] = changeCounter[0];
             changed = 1;
         } else {
             changed = 0;
@@ -331,48 +342,52 @@ void fn_802E9EB8(void) {
             int count = lbl_8056007C;
             *(int *)&gMusicDashSongCount = count;
             if (count > 0) {
-                int i = 0;
-                char *src = lbl_80508818;
-                char *dst = lbl_8052E658;
-                for (; i < count; i++) {
-                    int j;
-                    for (j = 0; j < 0x610; j++) dst[j] = src[j];
-                    src += 0x610;
-                    dst += 0x610;
-                }
+                SongEntry *src = (SongEntry *)lbl_80508818;
+                SongEntry *dst = (SongEntry *)lbl_8052E658;
+                for (i = 0; i < count; i++)
+                    dst[i] = src[i];
             }
-            ((long (*)(char *, long))fn_802E30C8)((char *)&lbl_8034E260 + 0x1CC, 0);
-            {
-                int i;
-                for (i = 0; i < *(int *)&gMusicDashSongCount; i++) {
-                    ((long (*)(char *, long, char *))fn_802E30C8)((char *)&lbl_8034E260 + 0x1DC, i, lbl_8052E658 + i * 0x610 + 0x408);
-                }
-            }
+            ((long (*)(char *, ...))fn_802E30C8)(strings + 0x1CC);
+            for (i = 0; i < *(int *)&gMusicDashSongCount; i++)
+                ((long (*)(char *, ...))fn_802E30C8)(strings + 0x1DC, i, lbl_8052E658 + i * 0x610 + 0x408);
         }
         OSUnlockMutex(&lbl_805584A0);
     }
 
-    if ((unsigned char)lbl_805600D1 == 0 && lbl_8055D264 != lbl_8055D260) {
+    if ((unsigned char)lbl_805600D1 != 0 || lbl_8055D264 != lbl_8055D260) {
+        if (lbl_805600BC >= 0x23FE0 || (unsigned char)lbl_805600D1 == 0) {
+            ((long (*)(char *, ...))fn_802E30C8)(strings + 0x1E8, lbl_805600B8, songId[0], songId[1]);
+            if (songId[0] != songId[1])
+                ((long (*)(char *, ...))fn_802E30C8)(strings + 0x208);
+            for (i = 0; i < 2; i++) {
+                fn_802E61D8((&lbl_80560090)[i]);
+                songId[i] = songId[0];
+                lbl_805600D2 = 1;
+            }
+            lbl_805600D1 = 0;
+            for (i = 0; i < 2; i++)
+                spuSetVoiceRate((&lbl_80560090)[i], (float)lbl_8055D264 / lbl_805651B8);
+        }
     }
+    lbl_8055D260 = lbl_8055D264;
 
     {
-        float f30;
+        float f;
         if ((unsigned char)lbl_805600C9 != 0) {
-            int now = KERNEL_GetTimeMs();
-            int delta = now - lbl_805600CC;
+            int delta = KERNEL_GetTimeMs() - lbl_805600CC;
             float t = (lbl_805651BC * (float)delta - lbl_805651C4) / lbl_805651C8;
-            if (lbl_805651C0 >= t) ; else t = lbl_805651C0;
-            if (t <= lbl_805651C4) t = lbl_805651C4;
-            f30 = lbl_805651C0 + t * lbl_805651CC;
+            f = lbl_805651C0;
+            if (f >= t) f = t;
+            if (f <= lbl_805651C4) f = lbl_805651C4;
+            f = lbl_805651C0 + f * lbl_805651CC;
         } else {
-            f30 = lbl_805651C0;
+            f = lbl_805651C0;
         }
         {
-            int i;
             float vol;
             int en = 0;
             if ((unsigned char)lbl_805600D0 != 0 && (unsigned char)lbl_805600D1 == 0) en = 1;
-            vol = en ? lbl_8055D270 * f30 : lbl_805651C4;
+            vol = en ? lbl_8055D270 * f : lbl_805651C4;
             for (i = 0; i < 2; i++) {
                 spuSetVoiceVolume((&lbl_80560090)[i], vol);
                 spuSetVoiceSurroundPan((&lbl_80560090)[i], lbl_805651D0);
