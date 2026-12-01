@@ -1093,171 +1093,113 @@ extern "C" void AppendGroup__Q36nw4hbm3lyt14GroupContainerFPQ36nw4hbm3lyt5Group(
 extern "C" void *__ct__Q36nw4hbm3lyt5GroupFPCQ46nw4hbm3lyt3res5GroupPQ36nw4hbm3lyt4Pane(void *, const void *, void *);
 #pragma push
 #pragma dont_inline on
-s32 nw4hbm::lyt::Layout::Build(const void *arg1, nw4hbm::lyt::ResourceAccessor *arg2)
-{
-  const char *msg = lbl_8031F728;
-  void *pane;
-  void *currentParent;
-  void *lastPane;
-  s32 groupCreated;
-  s32 depth;
-  const u8 *block;
-  s32 count;
-  ResBlockSetTmp blockSet;
-  void *container;
-  void *rootPane;
-  void *groupResult;
-  u16 size;
-  u32 tag;
-  if (lbl_8055DDF0 == 0)
-  {
-    Panic__Q26nw4hbm2dbFPCciPCce(msg, 0xAB, msg + 0x10);
-  }
-  if (arg1 == 0)
-  {
-    Panic__Q26nw4hbm2dbFPCciPCce(msg, 0xAC, msg + 0x40);
-  }
-  if (fn_800D5944((void *) arg1, 0x524C5954) == 0)
-  {
-    return 0;
-  }
-  size = *((const u16 *) (((const u8 *) arg1) + 6));
-  if (size != 8)
-  {
-    Panic__Q26nw4hbm2dbFPCciPCce(msg, 0xBB, msg + 0x6C, (u8) (size >> 8), (u8) size, 0, 8);
-  }
-  blockSet.a = 0;
-  blockSet.b = 0;
-  blockSet.c = 0;
-  blockSet.d = (u32) arg2;
-  currentParent = 0;
-  lastPane = 0;
-  groupCreated = 0;
-  depth = 0;
-  count = 0;
-  block = ((const u8 *) arg1) + (*((const u16 *) (((const u8 *) arg1) + 0xC)));
-  while (count < (*((const u16 *) (((const u8 *) arg1) + 0xE))))
-  {
-    tag = *((const u32 *) block);
-    switch (tag)
-    {
-      case 0x6C797431:
-        *((u8 *) (((u8 *) this) + 0x20)) = (*((const u8 *) (block + 8))) != 0;
-        *((f32 *) (((u8 *) this) + 0x18)) = *((const f32 *) (block + 0xC));
-        *((f32 *) (((u8 *) this) + 0x1C)) = *((const f32 *) (block + 0x10));
-        break;
-
-      case 0x74786C31:
-        blockSet.a = (u32) block;
-        break;
-
-      case 0x666E6C31:
-        blockSet.b = (u32) block;
-        break;
-
-      case 0x6D617431:
-        blockSet.c = (u32) block;
-        break;
-
-      case 0x776E6431:
-
-      case 0x74787431:
-
-      case 0x70696331:
-
-      case 0x70616E31:
-
-      case 0x626E6431:
-        pane = BuildPaneObj__Q36nw4hbm3lyt6LayoutFlPCvRCQ36nw4hbm3lyt11ResBlockSet(tag, block, &blockSet);
-        if (pane != 0)
-      {
-        if ((*((void **) (((u8 *) this) + 0x10))) == 0)
-        {
-          *((void **) (((u8 *) this) + 0x10)) = pane;
+s32 nw4hbm::lyt::Layout::Build(const void *arg1, nw4hbm::lyt::ResourceAccessor *arg2) {
+    const char *msg = lbl_8031F728;
+    void *pane, *currentParent, *lastPane;
+    s32 groupCreated;
+    s32 depth;
+    const u8 *block;
+    s32 count;
+    ResBlockSetTmp blockSet;
+    void *container, *rootPane, *groupResult;
+    u16 size;
+    u32 tag;
+    if (lbl_8055DDF0 == 0)
+        Panic__Q26nw4hbm2dbFPCciPCce(msg, 0xAB, msg + 0x10);
+    if (arg1 == 0)
+        Panic__Q26nw4hbm2dbFPCciPCce(msg, 0xAC, msg + 0x40);
+    if (fn_800D5944((void *)arg1, 0x524C5954) == 0)
+        return 0;
+    size = *(const u16 *)((const u8 *)arg1 + 6);
+    if (size != 8)
+        Panic__Q26nw4hbm2dbFPCciPCce(msg, 0xBB, msg + 0x6C,
+            (u8)(size >> 8), (u8)size, 0, 8);
+    blockSet.a = 0;
+    blockSet.b = 0;
+    blockSet.c = 0;
+    blockSet.d = (u32)arg2;
+    currentParent = 0;
+    lastPane = 0;
+    groupCreated = 0;
+    depth = 0;
+    count = 0;
+    block = (const u8 *)arg1 + *(const u16 *)((const u8 *)arg1 + 0xC);
+    while (count < *(const u16 *)((const u8 *)arg1 + 0xE)) {
+        tag = *(const u32 *)block;
+        switch (tag) {
+        case 0x6C797431:
+            *(u8 *)((u8 *)this + 0x20) = (*(const u8 *)(block + 8) != 0);
+            *(f32 *)((u8 *)this + 0x18) = *(const f32 *)(block + 0xC);
+            *(f32 *)((u8 *)this + 0x1C) = *(const f32 *)(block + 0x10);
+            break;
+        case 0x74786C31: blockSet.a = (u32)block; break;
+        case 0x666E6C31: blockSet.b = (u32)block; break;
+        case 0x6D617431: blockSet.c = (u32)block; break;
+        case 0x776E6431:
+        case 0x74787431:
+        case 0x70696331:
+        case 0x70616E31:
+        case 0x626E6431:
+            pane = BuildPaneObj__Q36nw4hbm3lyt6LayoutFlPCvRCQ36nw4hbm3lyt11ResBlockSet(
+                tag, block, &blockSet);
+            if (pane != 0) {
+                if (*(void **)((u8 *)this + 0x10) == 0)
+                    *(void **)((u8 *)this + 0x10) = pane;
+                if (currentParent != 0)
+                    AppendChild__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt4Pane(currentParent, pane);
+                lastPane = pane;
+            }
+            break;
+        case 0x70617331:
+            if (lastPane == 0)
+                Panic__Q26nw4hbm2dbFPCciPCce(msg, 0xF9, msg + 0x9C);
+            currentParent = lastPane;
+            break;
+        case 0x70616531:
+            lastPane = currentParent;
+            currentParent = *(void **)((u8 *)currentParent + 0xC);
+            break;
+        case 0x67727031:
+            if (groupCreated == 0) {
+                groupCreated = 1;
+                container = (void *)MEMAllocFromAllocator(lbl_8055DDF0, 0xC);
+                if (container != 0) {
+                    if (container != 0) {
+                        *(void **)((u8 *)container + 4) = 0;
+                        *(void **)((u8 *)container + 8) = 0;
+                        *(void **)container = 0;
+                        *(void **)((u8 *)container + 4) = (u8 *)container + 4;
+                        *(void **)((u8 *)container + 8) = (u8 *)container + 4;
+                    }
+                } else {
+                    Warning__Q26nw4hbm2dbFPCciPCce(msg, 0x2F, msg + 0xC8);
+                    container = 0;
+                }
+                *(void **)((u8 *)this + 0x14) = container;
+            } else if (*(void **)((u8 *)this + 0x14) != 0 && depth == 1) {
+                rootPane = *(void **)((u8 *)this + 0x10);
+                pane = (void *)MEMAllocFromAllocator(lbl_8055DDF0, 0x2C);
+                if (pane != 0) {
+                    groupResult = pane;
+                    if (pane != 0) {
+                        groupResult = __ct__Q36nw4hbm3lyt5GroupFPCQ46nw4hbm3lyt3res5GroupPQ36nw4hbm3lyt4Pane(
+                            pane, block, rootPane);
+                    }
+                } else {
+                    groupResult = 0;
+                }
+                if (groupResult != 0)
+                    AppendGroup__Q36nw4hbm3lyt14GroupContainerFPQ36nw4hbm3lyt5Group(
+                        *(void **)((u8 *)this + 0x14), groupResult);
+            }
+            break;
+        case 0x67727331: depth += 1; break;
+        case 0x67726531: depth -= 1; break;
         }
-        if (currentParent != 0)
-        {
-          AppendChild__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt4Pane(currentParent, pane);
-        }
-        lastPane = pane;
-      }
-        break;
-
-      case 0x70617331:
-        if (lastPane == 0)
-      {
-        Panic__Q26nw4hbm2dbFPCciPCce(msg, 0xF9, msg + 0x9C);
-      }
-        currentParent = lastPane;
-        break;
-
-      case 0x70616531:
-        lastPane = currentParent;
-        currentParent = *((void **) (((u8 *) currentParent) + 0xC));
-        break;
-
-      case 0x67727031:
-        if (groupCreated == 0)
-      {
-        groupCreated = 1;
-        container = (void *) MEMAllocFromAllocator(lbl_8055DDF0, 0xC);
-        if (container != 0)
-        {
-          if (container != 0)
-          {
-            *((void **) (((u8 *) container) + 4)) = 0;
-            *((void **) (((u8 *) container) + 8)) = 0;
-            *((void **) container) = 0;
-            *((void **) (((u8 *) container) + 4)) = ((u8 *) container) + 4;
-            *((void **) (((u8 *) container) + 8)) = ((u8 *) container) + (4 & 0xFF);
-          }
-        }
-        else
-        {
-          Warning__Q26nw4hbm2dbFPCciPCce(msg, 0x2F, msg + 0xC8);
-          container = 0;
-        }
-        *((void **) (((u8 *) this) + 0x14)) = container;
-      }
-      else
-        if (((*((void **) (((u8 *) this) + 0x14))) != 0) && (depth == 1))
-      {
-        rootPane = *((void **) (((u8 *) this) + 0x10));
-        pane = (void *) MEMAllocFromAllocator(lbl_8055DDF0, 0x2C);
-        if (pane != 0)
-        {
-          groupResult = pane;
-          if (pane != 0)
-          {
-            groupResult = __ct__Q36nw4hbm3lyt5GroupFPCQ46nw4hbm3lyt3res5GroupPQ36nw4hbm3lyt4Pane(pane, block, rootPane);
-          }
-        }
-        else
-        {
-          groupResult = 0;
-        }
-        if (groupResult != 0)
-        {
-          AppendGroup__Q36nw4hbm3lyt14GroupContainerFPQ36nw4hbm3lyt5Group(*((void **) (((u8 *) this) + 0x14)), groupResult);
-        }
-      }
-        break;
-
-      case 0x67727331:
-        depth += 1;
-        break;
-
-      case 0x67726531:
-        depth -= 1;
-        break;
-
+        ++count;
+        block += *(const u32 *)(block + 4);
     }
-
-    ++count;
-    block += *((const u32 *) (block + 4));
-  }
-
-  return 1;
+    return 1;
 }
 #pragma pop
 struct LLHead { char pad[4]; void *list; void *term; };
@@ -3429,7 +3371,7 @@ extern "C" void GetTextureSize__Q36nw4hbm3lyt6detailFPQ36nw4hbm3lyt8MaterialUc(f
     }
 
     if ((void *)texObj == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(file, 0x3DC, file + 0x42C);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)(file + 0), 0x3DC, file + 0x42C);
     }
 
     count = *(u32 *)((u8 *)material + 0x50) >> 28;
@@ -4084,22 +4026,24 @@ extern "C" void UnbindAnimationSelf__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTran
     struct AnimList { u32 count; void* first; void* last; };
     struct PaneView {
         char pad0[0x1c];
-        void* animation;
         AnimList animList;
+        void* animation;
     };
     PaneView* p = (PaneView*)pane;
-    void* node;
-    void* end;
     void* current;
     void* animation = p->animation;
     if (animation != 0) {
         struct V { virtual void a(); virtual void b(); virtual void c(); virtual void d(); };
         ((V*)animation)->d();
     }
-    node = p->animList.first;
-    end = &p->animList.first;
+    struct { void* node; } cursor;
+    struct { void* end; } sentinel;
+    cursor.node = p->animList.first;
+    void*& node = cursor.node;
+    sentinel.end = &p->animList.first;
+    void*& end = sentinel.end;
     while (node != end) {
-        current = node;
+        current = cursor.node;
         node = *(void**)node;
         if (anim != 0) {
             if (current == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F1FC, 0x23d, lbl_8031F1D8);
