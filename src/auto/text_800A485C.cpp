@@ -11492,8 +11492,8 @@ extern "C" s32 fn_800B6200(void *arg0, void *arg1) {
         }
     }
     if (i == 4) {
-        cache = (CacheKey *)((u8 *)lbl_803D2140 + 0x88);
         found = 0;
+        cache = (CacheKey *)((u8 *)lbl_803D2140 + 0x88);
         for (j = 0; j < 3; j++) {
             cache[j].flag &= 1;
             if (cache[j].flag && cache[j].key == key) {
@@ -17550,6 +17550,8 @@ extern "C" void fn_800C1C1C(void *arg0, s32 *out) {
     s32 kC = -0x58E86;
     s32 kD = -0x188370;
     s32 kE = -0xAF1D3;
+    s32 kF = -0x1F8390;
+    s32 kG = -0x1491BC;
     s32 t1 = in[1];
     s32 t7 = in[7];
     s32 t0 = in[0];
@@ -17567,8 +17569,8 @@ extern "C" void fn_800C1C1C(void *arg0, s32 *out) {
     s32 e3 = s35 - s62;
     s32 d62 = t6 - t2;
     s32 t4 = in[4];
-    s32 d80 = t8 - t0;
     s32 s17 = t1 + t7;
+    s32 d80 = t8 - t0;
     s32 sum = s35 + (s62 + s80);
     s32 d35 = t3 - t5;
     s32 f1 = d62 + d80;
@@ -17584,14 +17586,12 @@ extern "C" void fn_800C1C1C(void *arg0, s32 *out) {
     s32 h = (t4 * 2) - s17;
     s32 F;
     s32 G;
-    s32 kF = -0x1F8390;
-    s32 kG = -0x1491BC;
-    out[0] = s4 + sum;
-    out[2] = D - (h + B);
     out[6] = -(s4 * 2) + sum;
     out[8] = h + (C + D);
-    out[4] = (h - B) - C;
     F = (s32)(((s64)g1 * kF) >> 20);
+    out[2] = D - (h + B);
+    out[4] = (h - B) - C;
+    out[0] = s4 + sum;
     out[5] = (A - E) - F;
     G = (s32)(((s64)g2 * kG) >> 20);
     out[7] = A + (E + G);
@@ -24303,6 +24303,7 @@ extern "C" f32 Atan2FIdx__Q24nw4r4mathFff(f32, f32, f32);
 extern "C" void calc_battery__Q210homebutton10HomeButtonFi(void *, s32);
 extern "C" s32 lbl_80559724, lbl_80559730;
 extern "C" f32 lbl_80560E04, lbl_80560E08;
+extern "C" s32 lbl_8031E370[];
 extern "C" void fn_800CA264(void *arg0, void *arg1) {
 #define V3(o, ...) ((void *(*)(void *, ...))(((void ***)*(void **)((char *)*(void **)((u8 *)(o) + 0x1E4) + 0x10))[15]))(*(void **)((char *)*(void **)((u8 *)(o) + 0x1E4) + 0x10), __VA_ARGS__)
 #define VB(o, ...) ((void *(*)(void *, ...))(((void ***)*(void **)((char *)*(void **)((u8 *)(o) + 0x1E0) + 0x10))[15]))(*(void **)((char *)*(void **)((u8 *)(o) + 0x1E0) + 0x10), __VA_ARGS__)
