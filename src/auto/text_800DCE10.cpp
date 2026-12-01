@@ -1220,6 +1220,8 @@ extern "C" void fn_800DF208(f32 *arg0, u8 *arg1, void *arg2) {
     f32 h, w;
     f32 fa, fb;
     s32 sel;
+    f32 nx;
+    f32 ny;
     register f32 z = lbl_80560ED0;
 
     arg0[0] = z;
@@ -1253,7 +1255,7 @@ extern "C" void fn_800DF208(f32 *arg0, u8 *arg1, void *arg2) {
     ((u8 *)&tmp)[28] = ((u8 *)arg2)[28]; ((u8 *)&tmp)[29] = ((u8 *)arg2)[29];
     ((u8 *)&tmp)[30] = ((u8 *)arg2)[30]; ((u8 *)&tmp)[31] = ((u8 *)arg2)[31];
     tmp.w[0] = ((s32 *)arg2)[8];
-    { s32 u1; s32 u0; u0 = ((volatile s32 *)arg2)[9]; u1 = ((volatile s32 *)arg2)[10]; tmp.w[1] = u0; tmp.w[2] = u1; }
+    { s32 u1; s32 u0; s32 temp; temp = ((volatile s32 *)arg2)[9]; u0 = temp; u1 = ((volatile s32 *)arg2)[10]; tmp.w[1] = u0; tmp.w[2] = u1; }
     { s32 u1; s32 u0; u0 = ((volatile s32 *)arg2)[11]; u1 = ((volatile s32 *)arg2)[12]; tmp.w[3] = u0; tmp.w[4] = u1; }
     tmp.w[5] = ((s32 *)arg2)[13];
     { s32 u1; s32 u0; u0 = ((volatile s32 *)arg2)[14]; u1 = ((volatile s32 *)arg2)[15]; tmp.w[6] = u0; tmp.w[7] = u1; }
@@ -1277,13 +1279,11 @@ extern "C" void fn_800DF208(f32 *arg0, u8 *arg1, void *arg2) {
     case 1: fb = lbl_80560EE0; break;
     case 2: fb = lbl_80560EE4; break;
     }
-    h = *(volatile f32 *)&arg0[3] - *(volatile f32 *)&arg0[1];
-    w = *(volatile f32 *)&arg0[2] - *(volatile f32 *)&arg0[0];
+    h = arg0[3] - arg0[1];
     {
         f32 dy = *(f32 *)(arg1 + 0x50) - h;
+        w = arg0[2] - arg0[0];
         f32 dx = *(f32 *)(arg1 + 0x4C) - w;
-        f32 nx;
-        f32 ny;
         ny = ((f32 *)&posD)[1] + dy * fb;
         nx = ((f32 *)&posD)[0] + dx * fa;
         arg0[0] = nx;
