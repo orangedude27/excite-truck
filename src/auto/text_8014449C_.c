@@ -20,5 +20,3 @@ void fn_8014449C(void) {
     lbl_8055E1B8 = 0x7F000000;
     lbl_8055E1C4 = 0xFF2A85F0;
 }
-#pragma scheduling on
-#pragma scheduling on
