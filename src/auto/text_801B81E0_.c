@@ -189,7 +189,7 @@ int fn_801B81E0(void *__restrict arg0) {
 
 #pragma push
 #pragma cplusplus on
-#pragma scheduling invalid_target
+#pragma scheduling on
 #pragma dont_inline on
 extern "C" void fn_801B826C(void *arg0) {
     int value = *(int *)((char *)arg0 + 0x3E8);
