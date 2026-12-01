@@ -657,39 +657,73 @@ void fn_80253CA4(void *arg0, void *arg1, float *arg2, void *arg3)
 }
 #pragma opt_lifetimes off
 void UpdateMenuPreviewDrawState(void *arg0) {
- extern float fn_8023659C(void); extern s32 fn_80147C50(s32,s32,float);
- extern void fn_8018BF44(s32 *); extern void fn_801F1394(s32,void *);
- extern void fn_802C70AC(s32,void *,s32,s32); extern s32 fn_802C7A40(s32,void *,s32,s32,s32 *,s32);
- extern void *memset(void *,int,unsigned long); extern void fn_802543FC(void *);
- extern float lbl_80563A04,lbl_80563A10,lbl_80563A14,lbl_80563A20,lbl_80563A24,lbl_80563A28;
- unsigned char sp10[0x3C0]; s32 spC,sp8;
- float var_f4,temp_f0,temp_f2,var_f1; s32 var_r31,var_r30,temp_r6,var_r0;
- memset(sp10,0,0x3C0); temp_f0=fn_8023659C(); var_f4=lbl_80563A14;
- temp_f0=((temp_f0-*(float *)((u8 *)arg0+4))-lbl_80563A04)/lbl_80563A20;
- var_f4 = var_f4 < temp_f0 ? var_f4 : temp_f0;
- var_f4 = var_f4 > lbl_80563A04 ? var_f4 : lbl_80563A04;
- temp_f2=lbl_80563A04+(var_f4*lbl_80563A14);
- if (temp_f2 < lbl_80563A10) {
-  var_f1=lbl_80563A10;
- } else if (temp_f2 > lbl_80563A14) {
-  var_f1=lbl_80563A14;
- } else if (temp_f2 > lbl_80563A04) {
-  var_f1=lbl_80563A24*temp_f2; temp_f0=lbl_80563A28*temp_f2;
-  var_f1=var_f1*temp_f2; temp_f0=temp_f0*temp_f2; var_f1=temp_f2*var_f1; var_f1=var_f1+temp_f0;
- } else {
-  var_f1=lbl_80563A24*temp_f2; temp_f0=lbl_80563A28*temp_f2;
-  var_f1=var_f1*temp_f2; temp_f0=temp_f0*temp_f2; var_f1=temp_f2*var_f1; var_f1=var_f1-temp_f0;
- }
- spC=fn_80147C50(*(s32 *)((u8 *)arg0+0xC),*(s32 *)((u8 *)arg0+8),var_f1);
- var_r31=fn_802C7A40(1,sp10,0x50,1,&spC,1); fn_8018BF44(&sp8);
- temp_r6=sp8|0x10000000; sp8=temp_r6; fn_802C70AC(*(s32 *)((u8 *)arg0+0x10),(u8 *)arg0+0x598,var_r31,temp_r6);
- var_r31=(s32)((u8 *)arg0+0x5D8); var_r30=0;
- do { var_r0 = var_r30 == 0 || var_r30 == 1;
-  if(var_r0)fn_801F1394(*(s32 *)((u8 *)arg0+0x18),(void *)var_r31);
-  else fn_801F1394(*(s32 *)((u8 *)arg0+0x1C),(void *)var_r31);
-  var_r30++;var_r31+=0x30;
- }while(var_r30<4);
- fn_802543FC(arg0);
+    extern float fn_8023659C(void);
+    extern s32 fn_80147C50(s32, s32, float);
+    extern void fn_8018BF44(s32 *);
+    extern void fn_801F1394(s32, void *);
+    extern void fn_802C70AC(s32, void *, s32, s32);
+    extern s32 fn_802C7A40(s32, void *, s32, s32, s32 *, s32);
+    extern void *memset(void *, int, unsigned long);
+    extern void fn_802543FC(void *);
+    extern float lbl_80563A04, lbl_80563A10, lbl_80563A14, lbl_80563A20, lbl_80563A24, lbl_80563A28;
+    unsigned char sp10[0x3C0];
+    s32 spC;
+    s32 sp8;
+    float clampedT;
+    float currentTime;
+    float scaledT;
+    float easedT;
+    s32 previewHandle;
+    s32 slotIndex;
+    s32 drawFlags;
+    s32 useFirstPreview;
+
+    /* Update menu preview interpolation, submit preview draw data, and refresh preview slots. */
+    memset(sp10, 0, 0x3C0);
+    currentTime = fn_8023659C();
+    clampedT = lbl_80563A14;
+    currentTime = ((currentTime - *(float *)((u8 *)arg0 + 4)) - lbl_80563A04) / lbl_80563A20;
+    clampedT = clampedT < currentTime ? clampedT : currentTime;
+    clampedT = clampedT > lbl_80563A04 ? clampedT : lbl_80563A04;
+    scaledT = lbl_80563A04 + (clampedT * lbl_80563A14);
+    if (scaledT < lbl_80563A10) {
+        easedT = lbl_80563A10;
+    } else if (scaledT > lbl_80563A14) {
+        easedT = lbl_80563A14;
+    } else if (scaledT > lbl_80563A04) {
+        easedT = lbl_80563A24 * scaledT;
+        currentTime = lbl_80563A28 * scaledT;
+        easedT = easedT * scaledT;
+        currentTime = currentTime * scaledT;
+        easedT = scaledT * easedT;
+        easedT = easedT + currentTime;
+    } else {
+        easedT = lbl_80563A24 * scaledT;
+        currentTime = lbl_80563A28 * scaledT;
+        easedT = easedT * scaledT;
+        currentTime = currentTime * scaledT;
+        easedT = scaledT * easedT;
+        easedT = easedT - currentTime;
+    }
+    spC = fn_80147C50(*(s32 *)((u8 *)arg0 + 0xC), *(s32 *)((u8 *)arg0 + 8), easedT);
+    previewHandle = fn_802C7A40(1, sp10, 0x50, 1, &spC, 1);
+    fn_8018BF44(&sp8);
+    drawFlags = sp8 | 0x10000000;
+    sp8 = drawFlags;
+    fn_802C70AC(*(s32 *)((u8 *)arg0 + 0x10), (u8 *)arg0 + 0x598, previewHandle, drawFlags);
+    previewHandle = (s32)((u8 *)arg0 + 0x5D8);
+    slotIndex = 0;
+    do {
+        useFirstPreview = slotIndex == 0 || slotIndex == 1;
+        if (useFirstPreview) {
+            fn_801F1394(*(s32 *)((u8 *)arg0 + 0x18), (void *)previewHandle);
+        } else {
+            fn_801F1394(*(s32 *)((u8 *)arg0 + 0x1C), (void *)previewHandle);
+        }
+        slotIndex++;
+        previewHandle += 0x30;
+    } while (slotIndex < 4);
+    fn_802543FC(arg0);
 }
 #pragma opt_lifetimes reset
 extern void fn_802C7AE0(s32, void *, s32, float);
