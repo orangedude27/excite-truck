@@ -444,7 +444,7 @@ extern "C" void SetFont__Q36nw4hbm2ut10CharWriterFRCQ36nw4hbm2ut4Font_80112200(v
 extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *);
 extern "C" void textWriterPrint(void *, const u16 *, s32);
 extern "C" void charWriterWriteString(void *, void *);
-extern "C" void fn_800DF208(f32 *arg0, u8 *arg1, void *arg2);
+extern "C" void calcTextBoxRect(f32 *arg0, u8 *arg1, void *arg2);
 extern "C" void fn_800DD70C(register u8 *self) {
     CWBuf w;
     f32 bounds[4];
@@ -488,7 +488,7 @@ extern "C" void fn_800DD70C(register u8 *self) {
     if (*(s32 *)(self + 0xF4) != 0)
         SetFont__Q36nw4hbm2ut10CharWriterFRCQ36nw4hbm2ut4Font_80112200(&w, 0);
     SetupGX__Q36nw4hbm2ut10CharWriterFv(&w);
-    fn_800DF208(bounds, self, &w);
+    calcTextBoxRect(bounds, self, &w);
     switch (self[0xFC] % 3) {
     case 1: fa = 0.5f; break;
     case 2: fa = 1.0f; break;
@@ -1209,7 +1209,7 @@ extern "C" s32 fn_800DF1C8(s32 object, s32 deleteFlag) {
 }
 
 #pragma opt_propagation off
-extern "C" void fn_800DF208(f32 *arg0, u8 *arg1, void *arg2) {
+extern "C" void calcTextBoxRect(f32 *arg0, u8 *arg1, void *arg2) {
     const char *msg = lbl_80320560;
     f64 posD;
     u16 *buf;
