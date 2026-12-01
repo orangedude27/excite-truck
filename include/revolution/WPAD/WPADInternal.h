@@ -188,11 +188,11 @@ typedef struct WPADCB {
               WPADCallback readCB;    // at 0x7DC callback of a register read
               // The three sampler slots: 0x7E0 is the one
               // WPADSetSamplingCallback() swaps, 0x7E8 runs after every
-              // copy-out (fn_80060AFC), 0x7E4 has a setter of its own.
+              // copy-out (WPADiAutoSamplingCopyOut), 0x7E4 has a setter of its own.
               WPADSamplingCallback readSamplingCB; // at 0x7E0
               WPADSamplingCallback UNK_0x7E4;      // at 0x7E4
               WPADSamplingCallback copyOutCB;      // at 0x7E8
-              // WPADSetAutoSamplingBuf() ring buffer, filled by fn_80060AFC.
+              // WPADSetAutoSamplingBuf() ring buffer, filled by WPADiAutoSamplingCopyOut.
               WPADStatus* autoSamplingBuf; // at 0x7EC
               u32 autoSamplingIndex;       // at 0x7F0 next slot written
               u32 autoSamplingSize;        // at 0x7F4 number of slots
