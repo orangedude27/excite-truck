@@ -5318,7 +5318,7 @@ send:
  * - always continuous reporting - and append it to the command queue, copying
  * it through the 8-byte aligned half of the frame.  Returns FALSE, leaving the
  * queue untouched, when the queue holds capacity - 1 commands already. */
-BOOL WPADiSendSetDataFormatReport(WPADCommandQueue* pQueue, s32 format, WPADCallback pCallback) {
+/* Builds and enqueues a continuous SetDataReportMode command for the requested WPAD data format. */ BOOL WPADiSendSetDataFormatReport(WPADCommandQueue* pQueue, s32 format, WPADCallback pCallback) {
     u8 frame[0x60] ALIGN(8);
     WPADCommand* command = (WPADCommand*)(frame + 0x30);
     s8 diff;
