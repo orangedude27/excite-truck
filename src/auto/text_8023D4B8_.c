@@ -291,6 +291,7 @@ void InitControlOptionSlots(void) {
 #undef GetControlScheme
 #undef ApplyControlDefaults
 #undef sOptionData
+#undef InitControlOptionSlots
 }
 
 #pragma scheduling on
