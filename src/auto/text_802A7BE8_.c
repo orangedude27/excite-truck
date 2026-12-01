@@ -78,7 +78,7 @@ extern float lbl_8056490C;
 #pragma processor 750
 #pragma scheduling invalid_target
 /* Project the tracked object to screen space and draw a distance-faded, scaled marker. */
-void fn_802A7CA8(void *unused, float distance, int arg1)
+void DrawCarTeamMarker(void *unused, float distance, int arg1)
 {
   unsigned int position[3];
   float screen[3];
@@ -232,7 +232,7 @@ s32 fn_802A7E08(s32 *arg0, s32 *arg1) {
    in the race ("2nd", fn_800122B4) there in white whose alpha falls from full
    at MARKER_NEAR_SQ to nothing at MARKER_FAR_SQ of squared distance from the
    camera.  In team play a car of the local player's own team also gets the
-   team icon of fn_802A7CA8, style 3 when the team is the entry's 0xF8 and
+   team icon of DrawCarTeamMarker, style 3 when the team is the entry's 0xF8 and
    style 2 when it is the 0xE8 one. */
 /* Draw distance-faded race-position markers over rival cars, plus a team icon in team play. */ void CarMarkers_Draw(void) {
     u32 worldPos[3];
@@ -334,13 +334,13 @@ s32 fn_802A7E08(s32 *arg0, s32 *arg1) {
             if (fn_8027AC50() != 0) {
                 fn_8027ABF8(myTeam);
                 if (team == fn_8027AC64()) {
-                    fn_802A7CA8((void *)carIndex, teamFade, 3);
+                    DrawCarTeamMarker((void *)carIndex, teamFade, 3);
                 }
             } else {
                 fn_8027ABF8(myTeam);
                 if (fn_8027AC80() != 0) {
                     if (team == ((struct TeamEntry *)fn_8027ABF8(myTeam))->team) {
-                        fn_802A7CA8((void *)carIndex, teamFade, 2);
+                        DrawCarTeamMarker((void *)carIndex, teamFade, 2);
                     }
                 }
             }
