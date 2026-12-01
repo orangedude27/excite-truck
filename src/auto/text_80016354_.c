@@ -545,7 +545,7 @@ int fn_80016DD8(const char *arg0) {
     }
     if ((signed char)first >= '0' && (signed char)first <= '9' &&
         sscanf(arg0, lbl_802FCF04, &red, &green, &blue) == 3) {
-        result = ((red & 255) << 16) | ((green & 255) << 8) | (blue & 255) | 0xFF000000;
+        result = (blue & 255) | ((green & 255) << 8) | ((red & 255) << 16) | 0xFF000000;
     }
 done:
     return result;
@@ -643,8 +643,8 @@ extern "C" void fn_80017010(void *arg0) {
     int c;
     int flag;
     int count;
-    count = (int)lbl_8055D550;
     base = lbl_802FCEA8;
+    count = (int)lbl_8055D550;
     entry = (char *)lbl_8055D544 + count * 0xA8;
     *(int *)entry = count;
     *(int *)(entry + 4) = (int)lbl_8055D550 | 0x40000000;
