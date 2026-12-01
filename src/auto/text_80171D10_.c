@@ -208,8 +208,6 @@ int fn_80171DE4(void *point) {
 
 #pragma scheduling invalid_target
 int fn_80171E3C(void *__restrict arg0) {
-char *__repair_addr;
-
     extern int fn_802B04D4(float *);
     extern int fn_80139EC4(int, float, float);
     extern int lbl_8055E3A4;
@@ -221,9 +219,7 @@ char *__repair_addr;
     position[1] = lbl_80561A38;
     position[2] = last;
     if (fn_802B04D4(position)) return 0;
-__repair_addr = (char *)((char *)arg0 + 4);
-
-    if (lbl_8055E3A4 && fn_80139EC4(lbl_8055E3A4, *(float *)arg0, *(float *)(__repair_addr))) return 0;
+    if (lbl_8055E3A4 && fn_80139EC4(lbl_8055E3A4, *(float *)arg0, *(float *)((char *)arg0 + 4))) return 0;
     return 1;
 }
 
@@ -1332,6 +1328,7 @@ int fn_80173A84(void *arg0) {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" void fn_80173ACC(void *arg0) {
+    /* candidate: rebuilt via getRegisteredObject/updateCrushRoundResults */
     extern float lbl_8043038C[];
     extern char lbl_80330F48[];
     extern unsigned char lbl_8055A2A4;
@@ -1855,15 +1852,14 @@ void fn_80174918(void *arg0, int arg1) {
     extern void fn_801475D0(void *, void *, void *, void *, ...);
     extern void fn_8014784C(void *, const char *, const char *, int);
     extern void fn_801345D8(void *, int, void *, float);
+    extern void fn_80147230(void *, const char *, ...);
     extern float fn_8001DAE8(void *);
     extern float fn_8001DAF0(void *);
     extern void fn_8001DF08(int, int);
     extern float fn_801E7E18(void);
     extern char lbl_80330F48[];
     extern float lbl_8043038C[];
-    extern char lbl_8055A2DC[];
     extern int lbl_8055A2A0;
-    extern char lbl_8055A2E4[];
     extern const char lbl_8055A2EC[];
     extern float lbl_80561AD8, lbl_80561AC8, lbl_80561A74, lbl_80561A54, lbl_80561A44, lbl_80561A40, lbl_80561A50, lbl_80561A3C, lbl_80561ADC;
     char *const base = lbl_80330F48;
@@ -1876,11 +1872,23 @@ void fn_80174918(void *arg0, int arg1) {
     void *v1;
     void *v2;
     void *v3;
+    unsigned char *p;
     float x;
     float y;
     float val;
     int ok;
-    unsigned char *p;
+    float sp8, spC;
+    int sp10;
+    float sp14, sp18;
+    int sp1c;
+    float sp20, sp24;
+    int sp28;
+    int sp30;
+    float sp34, sp38;
+    int sp3c;
+    float sp40;
+    int sp44, sp48, sp4c;
+    char tmpBuf[0x20];
     if (*(unsigned char *)((unsigned char *)lbl_8043038C + 0x10) == 0 && fn_80171D38(arg1) == 0)
         flag = 0;
     if (*(void **)((unsigned char *)arg0 + 0x1A8) != 0) {
@@ -1899,22 +1907,12 @@ void fn_80174918(void *arg0, int arg1) {
         obj = *(void **)((unsigned char *)arg0 + 0x1A8);
         v3 = ((void *(*)(void *, void *))(*(void ***)obj)[3])(obj, base + 0x4E4);
         {
-            float sp8, spC;
-            int sp10;
-            float sp14, sp18;
-            int sp1c;
-            float sp20, sp24;
-            int sp28;
-            int sp30;
-            float sp34, sp38;
-            int sp3c;
-            float sp40;
-            int sp44, sp48, sp4c;
             float c28 = lbl_80561AC8, c29 = lbl_80561A74, c30 = lbl_80561A54;
             for (k = 0; k < count; k++) {
                 int e8 = *(int *)(p + 8);
                 int xx = e8 ^ k;
-                unsigned int neg = (unsigned int)((xx >> 1) - (xx & e8)) >> 31;
+                int neg = (int)((unsigned int)((xx >> 1) - (xx & e8)) >> 31);
+                int m;
                 sp10 = *(int *)v1;
                 sp14 = *(float *)((unsigned char *)v1 + 4);
                 sp18 = *(float *)((unsigned char *)v1 + 8);
@@ -1937,7 +1935,11 @@ void fn_80174918(void *arg0, int arg1) {
                     sp14 = sp8;
                     sp18 = spC;
                 }
-                if (neg != 0 && *(int *)((unsigned char *)lbl_8043038C + 0x14) * (p[k + 0x10] + 1) != 0) {
+                if (neg != 0)
+                    m = *(int *)((unsigned char *)lbl_8043038C + 0x14) * (p[k + 0x10] + 1);
+                else
+                    m = 0;
+                if (m != 0) {
                     float b1;
                     float b2;
                     sp30 = *(int *)v3;
@@ -1952,39 +1954,33 @@ void fn_80174918(void *arg0, int arg1) {
                     b2 = sp18 + sp24 * c30;
                     sp34 = b1;
                     sp38 = b2;
-                    fn_80147230(&sp30, (const char *)&lbl_8055A2A0, b1, sp18, sp14);
+                    ((void (*)(void *, const char *, float, float, float, ...))fn_80147230)(&sp30, (const char *)&lbl_8055A2A0, b1, sp18, sp14);
                 }
             }
         }
+        if (*(unsigned char *)((unsigned char *)lbl_8043038C + 0x18) != 0) {
+            x = *(float *)((unsigned char *)arg0 + 0x19C) - fn_801E7E18();
+            x = lbl_80561A44 > x ? lbl_80561A44 : x;
+            fn_801345D8(tmpBuf, 0x20, lbl_8055A2DC, x);
+        } else {
+            x = *(float *)((unsigned char *)arg0 + 0x19C) - fn_801E7E18();
+            x = lbl_80561A44 > x ? lbl_80561A44 : x;
+            fn_80130978(tmpBuf, 0x20, x);
+        }
+        count = *(int *)((unsigned char *)arg0 + 0x170);
+        i = 0;
         {
-            char tmpBuf[0x20];
-            if (*(unsigned char *)((unsigned char *)lbl_8043038C + 0x18) != 0) {
-                x = *(float *)((unsigned char *)arg0 + 0x19C) - fn_801E7E18();
-                x = lbl_80561A44 > x ? lbl_80561A44 : x;
-                fn_801345D8(tmpBuf, 0x20, lbl_8055A2DC, x);
-            } else {
-                x = *(float *)((unsigned char *)arg0 + 0x19C) - fn_801E7E18();
-                x = lbl_80561A44 > x ? lbl_80561A44 : x;
-                fn_80130978(tmpBuf, 0x20, x);
+            unsigned char *cur = (unsigned char *)arg0;
+            int ctr;
+            for (ctr = count; ctr > 0; ctr--) {
+                if (*(unsigned char *)(cur + 0x91) == 0 && *(unsigned char *)(cur + 0x90) != 0)
+                    i++;
+                cur += 0x1C;
             }
-            count = *(int *)((unsigned char *)arg0 + 0x170);
-            i = 0;
-            {
-                unsigned char *cur = (unsigned char *)arg0;
-                int ctr = count;
-                if (count > 0) {
-                    do {
-                        if (*(unsigned char *)(cur + 0x91) == 0 && *(unsigned char *)(cur + 0x90) != 0)
-                            i++;
-                        cur += 0x1C;
-                        ctr--;
-                    } while (ctr != 0);
-                }
-            }
-            if (i > 0) {
-                fn_801475D0(*(void **)((unsigned char *)arg0 + 0x1A8), lbl_8055A2E4, (void *)lbl_8055A2EC, tmpBuf);
-                fn_8014784C(*(void **)((unsigned char *)arg0 + 0x1A8), base + 0x500, base + 0x510, 0);
-            }
+        }
+        if (i > 0) {
+            fn_801475D0(*(void **)((unsigned char *)arg0 + 0x1A8), lbl_8055A2E4, (void *)lbl_8055A2EC, tmpBuf);
+            fn_8014784C(*(void **)((unsigned char *)arg0 + 0x1A8), base + 0x500, base + 0x510, 0);
         }
         {
             x = fn_8001DAE8((unsigned char *)arg0 + 0x184) - *(float *)((unsigned char *)arg0 + 0x188);
@@ -2355,22 +2351,25 @@ extern float lbl_80561AF0;
 extern float lbl_80561AF4;
 extern void *getRegisteredObject(int);
 #pragma scheduling on
-int fn_80175A68(void *unused, float *arg0, float *arg1, int arg2, void *unused2, int *arg3) {
-    float *p;
-    float first, s, af4;
-    Fn8017431CV3 v;
-    p = (float *)getRegisteredObject(arg2);
-    first = p[0x54 / 4];
-    s = lbl_80561AF0;
-    af4 = lbl_80561AF4;
-    v.a[0] = first * s + p[0x60 / 4];
-    v.a[1] = p[0x58 / 4] * s + p[0x64 / 4];
-    v.a[2] = p[0x5C / 4] * s + p[0x68 / 4];
-    arg0[0] = v.a[0];
-    arg0[1] = v.a[2];
-    *arg3 = 0x21F;
-    *arg1 = af4;
-    return 1;
+int fn_80175A68(void *unused, float *arg0, float *arg1, int arg2, void *unused2, int *arg3)
+{
+  float *p;
+  float first;
+  float s;
+  float af4;
+  Fn8017431CV3 v;
+  p = (float *) fn_8017960C(arg2);
+  first = p[0x54 / 4];
+  s = lbl_80561AF0;
+  af4 = lbl_80561AF4;
+  v.a[0] = (first * s) + p[0x60 / 4];
+  v.a[1] = (p[0x58 / 4] * s) + p[0x64 / 4];
+  v.a[2] = (0, (p[0x5C / 4] * s) + p[0x68 / 4]);
+  arg0[0] = v.a[0];
+  arg0[1] = v.a[2];
+  *arg3 = 0x21F;
+  *arg1 = af4;
+  return 1;
 }
 extern int fn_801B3050(int);
 extern float fn_801725C8(float);
