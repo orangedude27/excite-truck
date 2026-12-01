@@ -373,7 +373,7 @@ extern void* memcpy(void*, const void*, unsigned int);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma opt_propagation off
-int DVDFileReadBuffered(void *arg0, void *arg1, int arg2)
+/* Read DVD data through the shared read buffer, retrying on drive errors and advancing the file cursor. */ int DVDFileReadBuffered(void *arg0, void *arg1, int arg2)
 {
   struct DVDFile
   {
@@ -381,83 +381,83 @@ int DVDFileReadBuffered(void *arg0, void *arg1, int arg2)
     char info[1];
     int cursor[0x21];
   } *file;
-  int pos;
-  int aligned;
-  int offset;
-  int size;
-  int result;
+  int filePos;
+  int alignedPos;
+  int bufferOffset;
+  int readSize;
+  int bytesRead;
   volatile char pad2;
-  int count;
-  int status;
-  int st;
-  int n;
+  int attempt;
+  int driveStatus;
+  int blockStatus;
+  int bytesToCopy;
   if (arg2 == 0)
   {
     return 0;
   }
   file = (struct DVDFile *) arg0;
-  pos = *((int *) (((char *) arg0) + 0x88));
-  aligned = pos & (~3);
-  offset = pos - aligned;
-  size = ((arg2 + offset) + 0x1F) & (~0x1F);
-  if (size > 0x20000)
+  filePos = *((int *) (((char *) arg0) + 0x88));
+  alignedPos = filePos & (~3);
+  bufferOffset = filePos - alignedPos;
+  readSize = ((arg2 + bufferOffset) + 0x1F) & (~0x1F);
+  if (readSize > 0x20000)
   {
-    size = 0x20000;
+    readSize = 0x20000;
   }
-  count = 0;
+  attempt = 0;
   for (;;)
   {
-    if (count != 0)
+    if (attempt != 0)
     {
-      result = DVDReadPrio(file->info, lbl_804DBAA0, size, aligned, 2);
+      bytesRead = DVDReadPrio(file->info, lbl_804DBAA0, readSize, alignedPos, 2);
     }
     else
     {
-      result = DVDReadAsyncPrio(file->info, lbl_804DBAA0, size, aligned, 0, 2);
-      if (result > 0)
+      bytesRead = DVDReadAsyncPrio(file->info, lbl_804DBAA0, readSize, alignedPos, 0, 2);
+      if (bytesRead > 0)
       {
         for (;;)
         {
-          st = DVDGetCommandBlockStatus(file->info);
-          if (st == 0)
+          blockStatus = DVDGetCommandBlockStatus(file->info);
+          if (blockStatus == 0)
           {
             break;
           }
           fn_80127464();
         }
 
-        result = size;
+        bytesRead = readSize;
       }
     }
-    if (result >= 0)
+    if (bytesRead >= 0)
     {
       break;
     }
-    status = DVDGetDriveStatus();
-    if (status == 0)
+    driveStatus = DVDGetDriveStatus();
+    if (driveStatus == 0)
     {
       break;
     }
-    OSReport(lbl_8034D164, status);
+    OSReport(lbl_8034D164, driveStatus);
     VIFlush();
     VIWaitForRetrace();
   }
 
-  n = result - offset;
-  if (n > arg2)
+  bytesToCopy = bytesRead - bufferOffset;
+  if (bytesToCopy > arg2)
   {
-    n = arg2;
+    bytesToCopy = arg2;
   }
-  if (n > 0)
+  if (bytesToCopy > 0)
   {
-    memcpy(arg1, lbl_804DBAA0 + offset, n);
-    *((int *) (((char *) arg0) + 0x88)) += n;
-    return n;
+    memcpy(arg1, lbl_804DBAA0 + bufferOffset, bytesToCopy);
+    *((int *) (((char *) arg0) + 0x88)) += bytesToCopy;
+    return bytesToCopy;
   }
-  if (n == 0)
+  if (bytesToCopy == 0)
   {
-    n = 0;
-    return n;
+    bytesToCopy = 0;
+    return bytesToCopy;
   }
   return -1;
 
