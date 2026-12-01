@@ -17,9 +17,6 @@ static inline void cacheInit(CacheT *cache, void *table) {
     cache->count = 0;
 }
 
-#pragma scheduling invalid_target
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
 void fn_80291728(void) {
     unsigned char *p;
     volatile unsigned int *a;
