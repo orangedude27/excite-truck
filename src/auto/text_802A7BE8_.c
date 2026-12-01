@@ -78,44 +78,44 @@ extern float lbl_8056490C;
 #pragma processor 750
 #pragma scheduling invalid_target
 /* Project the tracked object to screen space and draw a distance-faded, scaled marker. */
-void DrawCarTeamMarker(void *unused, float distance, int arg1)
+/* Project the tracked car to screen space and draw a distance-faded team marker. */ void DrawCarTeamMarker(void *carIndex, float distance, int pictureIndex)
 {
-  unsigned int position[3];
-  float screen[3];
-  unsigned int xBits;
-  void *object;
-  float scratch;
-  float *scratchPtr;
-  float opacity;
-  float sizeFactor;
-  float size;
-  unsigned int colorMask;
-  object = *((void **) (((char *) fn_801EA9A0()) + 8));
-  xBits = *((unsigned int *) (((char *) object) + 0x24));
-  position[1] = *((unsigned int *) (((char *) object) + 0x28));
-  scratch = *((float *) (&position[1]));
-  position[0] = xBits;
-  scratch = (*(scratchPtr = &scratch)) + lbl_805648F0;
-  position[2] = *((unsigned int *) (((char *) object) + 0x2C));
-  *((float *) (&position[1])) = *scratchPtr;
-  fn_802C8E70((float *) position, screen);
-  scratch = (distance - lbl_805648F4) / lbl_805648F8;
-  opacity = lbl_805648F4;
-  opacity = (opacity < (*scratchPtr)) ? (opacity) : (scratch);
+  unsigned int worldPos[3];
+  float screenPos[3];
+  unsigned int posXBits;
+  void *carObj;
+  float temp;
+  float *tempPtr;
+  float fade;
+  float scaleFactor;
+  float markerSize;
+  unsigned int color;
+  carObj = *((void **) (((char *) fn_801EA9A0()) + 8));
+  posXBits = *((unsigned int *) (((char *) carObj) + 0x24));
+  worldPos[1] = *((unsigned int *) (((char *) carObj) + 0x28));
+  temp = *((float *) (&worldPos[1]));
+  worldPos[0] = posXBits;
+  temp = (*(tempPtr = &temp)) + lbl_805648F0;
+  worldPos[2] = *((unsigned int *) (((char *) carObj) + 0x2C));
+  *((float *) (&worldPos[1])) = *tempPtr;
+  fn_802C8E70((float *) worldPos, screenPos);
+  temp = (distance - lbl_805648F4) / lbl_805648F8;
+  fade = lbl_805648F4;
+  fade = (fade < (*tempPtr)) ? (fade) : (temp);
   if (1)
   {
-    opacity = (opacity > lbl_805648FC) ? (opacity) : (lbl_805648FC);
-    opacity = lbl_805648F4 + (opacity * lbl_805648F8);
-    colorMask = (((unsigned int) ((int) (lbl_80564900 * opacity))) << 24) | 0x00FFFFFF;
-    scratch = (distance - lbl_805648F4) / lbl_805648F8;
-    sizeFactor = lbl_805648F4;
-    sizeFactor = (sizeFactor < scratch) ? (sizeFactor) : (scratch);
+    fade = (fade > lbl_805648FC) ? (fade) : (lbl_805648FC);
+    fade = lbl_805648F4 + (fade * lbl_805648F8);
+    color = (((unsigned int) ((int) (lbl_80564900 * fade))) << 24) | 0x00FFFFFF;
+    temp = (distance - lbl_805648F4) / lbl_805648F8;
+    scaleFactor = lbl_805648F4;
+    scaleFactor = (scaleFactor < temp) ? (scaleFactor) : (temp);
   }
-  sizeFactor = (sizeFactor > lbl_805648FC) ? (sizeFactor) : (lbl_805648FC);
-  size = lbl_80564904 + (sizeFactor * lbl_80564908);
-  if (fn_802C8FF4(screen, lbl_805648FC))
+  scaleFactor = (scaleFactor > lbl_805648FC) ? (scaleFactor) : (lbl_805648FC);
+  markerSize = lbl_80564904 + (scaleFactor * lbl_80564908);
+  if (fn_802C8FF4(screenPos, lbl_805648FC))
   {
-    ((void (*)(void *, int, unsigned int, float, float, float, float, float)) drawArtPicture)((void *) lbl_8055F8C0, arg1, colorMask, screen[0] - (lbl_8056490C * size), screen[1] - (lbl_8056490C * size), lbl_805648FC, size, size);
+    ((void (*)(void *, int, unsigned int, float, float, float, float, float)) drawArtPicture)((void *) lbl_8055F8C0, pictureIndex, color, screenPos[0] - (lbl_8056490C * markerSize), screenPos[1] - (lbl_8056490C * markerSize), lbl_805648FC, markerSize, markerSize);
   }
 }
 extern void fn_801E85B4(void);
