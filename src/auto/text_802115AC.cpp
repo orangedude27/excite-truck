@@ -1714,69 +1714,69 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
 // Runs a mapped UI/dialog flow for the given descriptor: sets up runtime/context, swaps in
 // the descriptor callback, executes/tears down the flow, reports overlap mismatch, then copies
 // the descriptor name (or fallback) into a bounded global buffer before returning the result.
-extern "C" s32 runDescriptorUiFlow(void *arg0, s32 arg1, s32 arg2, s32 arg3,
+extern "C" s32 runDescriptorUiFlow(void *descriptor, s32 arg1, s32 arg2, s32 arg3,
                             s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    void *sp8;
-    s32 temp_r31;
-    s32 temp_r30;
-    s32 temp_r3;
-    u8 temp_r3_2;
-    s32 var_r4;
-    u8 *var_r5;
-    u8 *var_r6;
-    void *data;
-    s32 (*savedCallback)(s32 *);
+    void *window;
+    s32 flowResult;
+    s32 heapBefore;
+    s32 heapAfter;
+    u8 ch;
+    s32 remaining;
+    u8 *dst;
+    u8 *src;
+    void *flowData;
+    s32 (*savedResultCallback)(s32 *);
 
     fn_802D08C4(1);
-    temp_r30 = fn_80128314(0);
-    fn_802141A0(&sp8, arg0, arg1, arg2, arg3, 0);
+    heapBefore = fn_80128314(0);
+    fn_802141A0(&window, descriptor, arg1, arg2, arg3, 0);
     fn_80127A24();
     fn_802E47E8();
-    savedCallback = lbl_8055EF0C;
-    fn_80218D54(sp8, 0);
-    lbl_8055EF0C = *(s32 (**)(s32 *))((char *)arg0 + 8);
-    data = *(void **)arg0;
+    savedResultCallback = lbl_8055EF0C;
+    fn_80218D54(window, 0);
+    lbl_8055EF0C = *(s32 (**)(s32 *))((char *)descriptor + 8);
+    flowData = *(void **)descriptor;
     {
-        register void *obj = sp8;
+        register void *obj = window;
         *(void **)((char *)obj + 0x434) = (void *)fn_80211FF0;
-        fn_80236918(data, obj, fn_80211FF0);
+        fn_80236918(flowData, obj, fn_80211FF0);
     }
-    temp_r31 = fn_802168F0(sp8);
+    flowResult = fn_802168F0(window);
     if (lbl_8055EF40 != 0) fn_802E3D00();
     fn_80236950();
-    fn_8021683C(sp8);
-    lbl_8055EF0C = savedCallback;
-    fn_80212340(arg0);
-    temp_r3 = fn_80128314(0);
-    if (temp_r3 != temp_r30) {
-        fn_802E30C8(lbl_8033D1E0, *(void **)arg0, temp_r3, temp_r30);
+    fn_8021683C(window);
+    lbl_8055EF0C = savedResultCallback;
+    fn_80212340(descriptor);
+    heapAfter = fn_80128314(0);
+    if (heapAfter != heapBefore) {
+        fn_802E30C8(lbl_8033D1E0, *(void **)descriptor, heapAfter, heapBefore);
     }
     fn_802D08C4(0);
 
-    var_r6 = *(u8 **)arg0;
-    switch ((s32)var_r6) {
+    src = *(u8 **)descriptor;
+    switch ((s32)src) {
     case 0:
-        var_r6 = lbl_8055B6BC;
+        src = lbl_8055B6BC;
         break;
     default:
         break;
     }
-    var_r5 = lbl_8033CAE8;
-    var_r4 = 0x64;
+    dst = lbl_8033CAE8;
+    remaining = 0x64;
     goto copy_char;
 count_check:
-    var_r4--;
-    if (var_r4 > 0) goto copy_char;
-    var_r5[-1] = 0;
+    remaining--;
+    if (remaining > 0) goto copy_char;
+    dst[-1] = 0;
     goto copy_done;
 copy_char:
-    temp_r3_2 = *var_r6;
-    var_r6++;
-    *var_r5 = temp_r3_2;
-    var_r5++;
-    if ((s8)temp_r3_2 != 0) goto count_check;
+    ch = *src;
+    src++;
+    *dst = ch;
+    dst++;
+    if ((s8)ch != 0) goto count_check;
 copy_done:
-    return temp_r31;
+    return flowResult;
 }
 #pragma scheduling on
 #pragma use_lmw_stmw reset
