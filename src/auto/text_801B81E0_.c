@@ -189,7 +189,8 @@ int fn_801B81E0(void *__restrict arg0) {
 
 #pragma push
 #pragma cplusplus on
-#pragma scheduling 750
+#pragma scheduling invalid_target
+#pragma opt_propagation off
 #pragma dont_inline on
 extern "C" void fn_801B826C(void *arg0)
 {
