@@ -359,41 +359,38 @@ int fn_80004D64(char* args) {
 int resolveMenuEntry(const char *menuName)
 {
     char *logBase = menuLogStrings;
-    int isFound;
-    int savedMenuFlag;
-    int contestIndex;
+    int resolved;
+    int savedMenuActiveFlag;
+    int entryIndex;
     int eventIndex;
-    char firstChar;
-    /* Clear the mode-exit request flag, set up the menu controls, then resolve the
-       requested menu entry: a leading '$'/'@' selects a contest entry, any other
-       non-empty name selects an event by track name, and an empty name selects an
-       event by menu name. */
+    char selectionPrefix;
+    /* Resolve a menu selection string by contest ('$'/'@'), track name, or menu name, then launch the matched entry. */
     fn_80127434();
     fn_8023D7CC();
     fn_8023D70C();
-    SaveMenuFlag(&savedMenuFlag);
-    contestIndex = 0;
+    SaveMenuFlag(&savedMenuActiveFlag);
+    entryIndex = 0;
     eventIndex = fn_80012818();
-    firstChar = selectionString[0];
-    if (firstChar == '$' || firstChar == '@') {
-        isFound = fn_80004F00(&eventIndex, &contestIndex, selectionString + 1);
-        if (!isFound) MenuLog(logBase + 0x150, selectionString + 1);
-    } else if (firstChar != '\0') {
-        isFound = fn_80005044(&eventIndex, &contestIndex, selectionString);
-        if (!isFound) MenuLog(logBase + 0x180, selectionString);
+    selectionPrefix = selectionString[0];
+    if (selectionPrefix == '$' || selectionPrefix == '@') {
+        resolved = fn_80004F00(&eventIndex, &entryIndex, selectionString + 1);
+        if (!resolved) MenuLog(logBase + 0x150, selectionString + 1);
+    } else if (selectionPrefix != '\0') {
+        resolved = fn_80005044(&eventIndex, &entryIndex, selectionString);
+        if (!resolved) MenuLog(logBase + 0x180, selectionString);
     } else {
-        isFound = fn_800050D0(&eventIndex, &contestIndex, menuName);
-        if (!isFound) MenuLog(logBase + 0x1b0, menuName);
+        resolved = fn_800050D0(&eventIndex, &entryIndex, menuName);
+        if (!resolved) MenuLog(logBase + 0x1b0, menuName);
     }
-    if (isFound) {
+    if (resolved) {
         fn_8020A600();
-        fn_8023BFBC(eventIndex, contestIndex);
+        fn_8023BFBC(eventIndex, entryIndex);
     } else if (selectionString[0] != '\0') {
         MenuLog(logBase + 0x1dc, selectionString);
     } else {
         MenuLog(logBase + 0x1f0, menuName);
     }
-    RestoreMenuFlag(&savedMenuFlag);
+    RestoreMenuFlag(&savedMenuActiveFlag);
     return 0;
 }
 /* Shutdown/reset sequence for game/menu subsystems during bootstrap teardown. */
