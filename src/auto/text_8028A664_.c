@@ -149,7 +149,6 @@ extern void fn_8028BC88(s32);
 extern f32 lbl_805643A0;
 extern f32 lbl_80564394;
 extern s32 fn_80287B94(s32, s32, f32, f32, f32);
-extern s32 fn_8028CD80(s32, s32, void *, f32 *, f32);
 
 extern s32 lbl_8055F6F0;
 extern s32 lbl_8055F6F4;
@@ -1347,60 +1346,68 @@ void fn_8028C92C(void *emitter) {
 #pragma paired off
 #pragma paired_single off
 void fn_8028C938(s32 arg0) {
-    extern f32 fn_801E7E24(void);
-    extern f32 lbl_8056432C, lbl_805643B8, lbl_805643D0, lbl_805643D4;
-    struct Entry { f32 x, y, z, vx, vy, vz, u0, u1, u2, age; };
-    struct List { struct Entry *data; s32 count; };
-    struct List *list = (struct List *)arg0;
-    register struct Entry *out;
-    register u8 *offset;
-    register s32 count;
-    register struct Entry *in;
-    f32 vz;
-    f32 vy;
-    f32 vx;
-    f32 elapsed;
-    f32 step;
-    f32 scale;
-    f32 factor;
-    f32 delta;
-    volatile f32 temp_z;
-    volatile f32 temp_y;
-    volatile f32 temp_x;
-
-    elapsed = fn_801E7E18() - lbl_805643D0;
-    step = fn_801E7E24();
-    scale = lbl_805643B8 * step;
-    delta = lbl_805643D4 * scale;
-    out = list->data;
-    factor = lbl_8056432C;
-    count = 0;
-    offset = 0;
-    while (count < list->count) {
-        in = (struct Entry *)((u32)list->data + (u32)offset);
-        if (in->age > elapsed) {
-            vx = in->vx * factor;
-            vy = (in->vy * factor) - delta;
-            vz = in->vz * factor;
-            temp_x = vx;
-            temp_y = vy;
-            temp_z = vz;
-            out->x = in->x + vx * step;
-            out->y = in->y + vy * step;
-            out->z = in->z + vz * step;
-            out->vx = vx;
-            out->vy = vy;
-            out->vz = vz;
-            out->u0 = in->u0;
-            out->u1 = in->u1;
-            out->u2 = in->u2;
-            out->age = in->age;
-            out = (struct Entry *)((u8 *)out + 0x28);
-        }
-        offset += 0x28;
-        count++;
+  extern f32 fn_801E7E24(void);
+  extern f32 lbl_8056432C, lbl_805643B8, lbl_805643D0, lbl_805643D4;
+  struct Entry
+  {
+    f32 x, y, z, vx, vy, vz, u0, u1, u2, age;
+  }
+  ;
+  struct List
+  {
+    struct Entry *data;
+    s32 count;
+  }
+  ;
+  struct List *list = (struct List *)arg0;
+  register struct Entry *out;
+  register u8 *offset;
+  register s32 count;
+  register struct Entry *in;
+  f32 vz;
+  f32 vy;
+  f32 vx;
+  f32 elapsed;
+  f32 step;
+  f32 scale;
+  f32 factor;
+  f32 delta;
+  volatile f32 temp_z;
+  volatile f32 temp_x;
+  elapsed = fn_801E7E18() - lbl_805643D0;
+  step = fn_801E7E24();
+  scale = lbl_805643B8 * step;
+  delta = lbl_805643D4 * scale;
+  out = list->data;
+  factor = lbl_8056432C;
+  count = 0;
+  offset = 0;
+  while (count < list->count)
+  {
+    in = (struct Entry *)((u32)list->data + (u32)offset);
+    if (in->age > elapsed)
+    {
+      vx = in->vx * factor;
+      vy = (in->vy * factor) - delta;
+      vz = in->vz * factor;
+      temp_x = vx;
+      temp_z = vz;
+      out->x = in->x + vx * step;
+      out->y = in->y + vy * step;
+      out->z = in->z + vz * step;
+      out->vx = vx;
+      out->vy = vy;
+      out->vz = vz;
+      out->u0 = in->u0;
+      out->u1 = in->u1;
+      out->u2 = in->u2;
+      out->age = in->age;
+      out = (struct Entry *)((u8 *)out + 0x28);
     }
-    list->count = ((s32)out - (s32)list->data) / 40;
+    offset += 0x28;
+    count++;
+  }
+  list->count = ((s32)out - (s32)list->data) / 40;
 }
 #pragma pop
 
