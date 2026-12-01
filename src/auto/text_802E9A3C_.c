@@ -51,6 +51,14 @@ extern char lbl_8034E95C[];
 extern char lbl_8034E980[];
 extern int KERNEL_GetTimeMs(void);
 extern long fn_802E30C8(char *, long);
+/* One song of the table lbl_80508818 (and of its playlist copy lbl_8052E658):
+ * the directory it was found in (0x200), its file name (0x208) and that name
+ * with every non-ASCII byte replaced by '?' (0x208).  See scanSongDirectory. */
+typedef struct {
+    char dirPath[0x200];  /* 0x000 */
+    char fileName[0x208]; /* 0x200 */
+    char safeName[0x208]; /* 0x408 */
+} SongEntry;              /* 0x610 */
 #pragma push
 #pragma scheduling invalid_target
 /* Install the memory-backed MP3 stream vtable and buffer, mark the stream open, and return it. */
