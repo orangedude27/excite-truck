@@ -9915,6 +9915,7 @@ extern "C" void fn_800B36D4(s32 strContext) {
 
 extern "C" u8 lbl_80559230, lbl_80559231;
 extern "C" u8 lbl_80559210, lbl_80559214;
+extern "C" u16 fn_800B25CC(s32 *, s32);
 extern "C" s32 fn_800B4D5C(s32 *, u32, u32);
 
 extern "C" s32 fn_800B3754(s32 arg0, s32 *arg1, s32 arg2) {
