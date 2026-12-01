@@ -342,82 +342,78 @@ extern "C" void fn_801DEC18(void) {
 
 #pragma cplusplus on
 extern "C" void shutdownPopups(void) {
-    struct Dummy {
-        virtual void d0(int);
+    struct PopupObject {
+        virtual void destroy(int);
     };
-    struct Row {
+    struct PopupRow {
         int field0;
         int field1;
         int field2;
-        Dummy *object;
+        PopupObject *object;
         int field4;
         int state;
         int field6;
     };
-    /* Tear down popup/UI state: for 9 rows at lbl_804872B0 (stride 0x1C)
-       destroy object (vcall d0(1)) and clear, stop active state via
-       fn_802CAC54 if != -1, call fn_801DE88C(i); then shutdown lbl_8055E9EC via
-       fn_80209110 and destroy singleton object lbl_8055E9F0; destroy/clear 4
-       objects in table lbl_804874A8; if handle lbl_8055E9E4 nonzero close via
-       releaseValueFile; clear lbl_8055E9E8 and save/clear flags lbl_8055E9DC through
-       fn_80133348(fn_8000DA10()+0xC, &lbl_80339570 "popups_seen", lbl_8055E9DC). */
-    register int sentinel = -1;
-    register int zero = 0;
-    register char *row = lbl_804872B0;
-    register unsigned int i = 0;
-    Dummy *object;
+    /* Shut down popup UI state: destroy per-row popup objects and active states,
+       tear down shared popup resources, release the popup value file, and save
+       then clear the persisted popups-seen flags. */
+    register int clearValue = -1;
+    register int zeroValue = 0;
+    register char *rowPtr = lbl_804872B0;
+    register unsigned int rowIndex = 0;
+    PopupObject *popupObject;
 
     do {
-        object = ((struct Row *)row)->object;
-        if (object != 0) {
-            if (object != 0)
-                object->d0(1);
-            ((struct Row *)row)->object = (Dummy *)zero;
+        popupObject = ((struct PopupRow *)rowPtr)->object;
+        if (popupObject != 0) {
+            if (popupObject != 0)
+                popupObject->destroy(1);
+            ((struct PopupRow *)rowPtr)->object = (PopupObject *)zeroValue;
         }
         {
-            int state = ((struct Row *)row)->state;
-            if (state != -1) {
-                ((void (*)(int))fn_802CAC54)(state);
-                ((struct Row *)row)->state = sentinel;
+            int popupState = ((struct PopupRow *)rowPtr)->state;
+            if (popupState != -1) {
+                ((void (*)(int))fn_802CAC54)(popupState);
+                ((struct PopupRow *)rowPtr)->state = clearValue;
             }
         }
-        ((void (*)(unsigned int))fn_801DE88C)(i);
-        ++i;
-        row += 0x1C;
-    } while (i < 9);
+        ((void (*)(unsigned int))fn_801DE88C)(rowIndex);
+        ++rowIndex;
+        rowPtr += 0x1C;
+    } while (rowIndex < 9);
 
     fn_80209110((void *)&lbl_8055E9EC);
-    object = (Dummy *)lbl_8055E9F0;
-    if (object != 0) {
-        if (object != 0)
-            object->d0(1);
-        lbl_8055E9F0 = (void *)zero;
+    popupObject = (PopupObject *)lbl_8055E9F0;
+    if (popupObject != 0) {
+        if (popupObject != 0)
+            popupObject->destroy(1);
+        lbl_8055E9F0 = (void *)zeroValue;
     }
 
     {
-        register unsigned int j = 0;
-        zero = (int)lbl_804874A8;
-        sentinel = 0;
+        register unsigned int objIndex = 0;
+        zeroValue = (int)lbl_804874A8;
+        clearValue = 0;
         do {
-            object = *(Dummy **)zero;
-            if (object != 0) {
-                if (object != 0)
-                    object->d0(1);
-                *(int *)zero = sentinel;
+            popupObject = *(PopupObject **)zeroValue;
+            if (popupObject != 0) {
+                if (popupObject != 0)
+                    popupObject->destroy(1);
+                *(int *)zeroValue = clearValue;
             }
-            ++j;
-            zero += 4;
-        } while (j < 4);
+            ++objIndex;
+            zeroValue += 4;
+        } while (objIndex < 4);
     }
 
     if (lbl_8055E9E4 != 0) {
         ((void (*)(int))releaseValueFile)(lbl_8055E9E4);
         lbl_8055E9E4 = 0;
     }
-    sentinel = 0;
-    lbl_8055E9E8 = sentinel;
+    clearValue = 0;
+    lbl_8055E9E8 = clearValue;
     fn_80133348(fn_8000DA10() + 0xC, (int)&lbl_80339570, lbl_8055E9DC);
-    lbl_8055E9DC = sentinel;
+    lbl_8055E9DC = clearValue;
 }
 #pragma cplusplus reset
 
