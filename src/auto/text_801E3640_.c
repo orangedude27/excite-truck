@@ -1,6 +1,6 @@
 #include <math.h>
 extern void *DrawList_getCurrentMatrix(void);
-extern void fn_802C8DB8(void *, int, void *, int);
+extern void DrawList_SubmitTriangles(void *, int, void *, int);
 extern void fn_802C9904(void);
 extern unsigned short lbl_80562D20, lbl_80562D22, lbl_80562D24;
 extern float PSVECMag(float *);
@@ -74,74 +74,86 @@ int fn_801E36F0(int color) {
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_801E370C(float *arg0, int arg1, int arg2) {
-    float outbuf[3], inbuf[3];
-    float *out = outbuf;
-    float *in = inbuf;
-    float c, half;
-    int i;
-    fn_802C8BD0(lbl_8055EA6C);
-    if (beginDrawListPass(0x11) != 0) {
-        c = lbl_80562CFC;
-        half = lbl_80562D00;
-        out[0] = lbl_80562CF4;
-        out[1] = lbl_80562CF4;
-        out[2] = lbl_80562CF4;
-        i = 0;
-        do {
-            in[0] = ((i + (i >> 1)) & 1) ? lbl_80562CF8 : lbl_80562CFC;
-            in[1] = (i & 2) ? lbl_80562CF8 : lbl_80562CFC;
-            in[2] = c;
-            if (out == in) {
-                out[0] = (in[0] * arg0[0] + in[1] * arg0[3]) + in[2] * arg0[6];
-                out[1] = (in[0] * arg0[1] + in[1] * arg0[4]) + in[2] * arg0[7];
-                out[2] = (in[0] * arg0[2] + in[1] * arg0[5]) + in[2] * arg0[8];
-            } else {
-                out[0] = (in[1] * arg0[3] + in[0] * arg0[0]) + in[2] * arg0[6];
-                out[1] = (in[1] * arg0[4] + in[0] * arg0[1]) + in[2] * arg0[7];
-                out[2] = (in[1] * arg0[5] + in[0] * arg0[2]) + in[2] * arg0[8];
-            }
-            out[0] += arg0[9];
-            out[1] += arg0[10];
-            out[2] += arg0[11];
-            fn_802C8E00(arg1, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
-            out[0] += arg0[6] * half;
-            out[1] += arg0[7] * half;
-            out[2] += arg0[8] * half;
-            fn_802C8E00(arg2, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
-            ++i;
-        } while (i < 5);
-        out[1] += arg0[1] * lbl_80562D00;
-        out[0] += arg0[0] * lbl_80562D00;
-        out[2] += arg0[2] * lbl_80562D00;
-        fn_802C8E00(arg2, 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
-        out[0] += arg0[3] * lbl_80562D00 + arg0[0] * lbl_80562D04;
-        out[1] += arg0[4] * lbl_80562D00 + arg0[1] * lbl_80562D04;
-        out[2] += arg0[5] * lbl_80562D00 + arg0[2] * lbl_80562D04;
-        fn_802C8E00(arg2, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
-        out[1] += arg0[1] * lbl_80562D00;
-        out[0] += arg0[0] * lbl_80562D00;
-        out[2] += arg0[2] * lbl_80562D00;
-        fn_802C8E00(arg2, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
-        out[0] += arg0[6] * lbl_80562D04;
-        out[1] += arg0[7] * lbl_80562D04;
-        out[2] += arg0[8] * lbl_80562D04;
-        fn_802C8E00(arg1, 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
-        out[0] += arg0[0] * lbl_80562D04;
-        out[1] += arg0[1] * lbl_80562D04;
-        out[2] += arg0[2] * lbl_80562D04;
-        fn_802C8E00(arg1, 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
-        out[0] += arg0[3] * lbl_80562D04 + arg0[0] * lbl_80562D00;
-        out[1] += arg0[4] * lbl_80562D04 + arg0[1] * lbl_80562D00;
-        out[2] += arg0[5] * lbl_80562D04 + arg0[2] * lbl_80562D00;
-        fn_802C8E00(arg1, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
-        out[0] += arg0[0] * lbl_80562D04;
-        out[1] += arg0[1] * lbl_80562D04;
-        out[2] += arg0[2] * lbl_80562D04;
-        fn_802C8E00(arg1, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
-        DrawList_endMeshPass();
+void fn_801E370C(float *arg0, int arg1, int arg2)
+{
+  float outbuf[3];
+  float inbuf[3];
+  float *out = outbuf;
+  float *in = inbuf;
+  float c;
+  float half;
+  int i;
+  fn_802C8BD0(lbl_8055EA6C);
+  if (fn_802C8DBC(0x11) != 0)
+  {
+    c = lbl_80562CFC;
+    half = lbl_80562D00;
+    out[0] = lbl_80562CF4;
+    out[1] = lbl_80562CF4;
+    out[2] = lbl_80562CF4;
+    i = 0;
+    do
+    {
+      in[0] = ((i + (i >> 1)) & 1) ? (lbl_80562CF8) : (lbl_80562CFC);
+      in[1] = (double) ((i & 2) ? (lbl_80562CF8) : (lbl_80562CFC));
+      in[2] = c;
+      if (out != in)
+      {
+        out[0] = ((in[1] * arg0[3]) + (in[0, 0] * arg0[0])) + (in[2] * arg0[6]);
+        out[1] = ((in[1] * arg0[4]) + (in[0] * arg0[1])) + (in[2] * arg0[7]);
+        out[2] = ((in[1] * arg0[5]) + (in[0] * arg0[2])) + (in[2] * arg0[8]);
+      }
+      else
+      {
+        out[0] = ((in[0] * arg0[0]) + (in[1] * arg0[3])) + (in[2] * arg0[6]);
+        if (1)
+        {
+          out[1] = ((in[0] * arg0[1]) + (in[1] * arg0[4])) + (in[2] * arg0[7]);
+          out[2] = ((in[0] * arg0[2]) + (in[1] * arg0[5])) + (in[2] * arg0[8]);
+        }
+      }
+      out[0] += arg0[9];
+      out[1] += arg0[10];
+      out[2] += arg0[11];
+      fn_802C8E00((double) arg1, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+      out[0] += arg0[6] * half;
+      out[1] += arg0[7] * half;
+      out[2] += arg0[8] * half;
+      fn_802C8E00(arg2, ((((0 & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu, 1), out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+      ++i;
     }
-    DrawList_RestoreNormalMode();
+    while ((i < (5 & 0xFFFFu)) & 0xFFFFFFFF);
+    out[1] += arg0[1] * lbl_80562D00;
+    out[0] += ((0, arg0[0])) * lbl_80562D00;
+    out[2] += arg0[2] * lbl_80562D00;
+    fn_802C8E00(arg2, 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    out[0] += (arg0[3] * lbl_80562D00) + (arg0[0, 0] * lbl_80562D04);
+    out[1] += (arg0[4] * lbl_80562D00) + (arg0[1] * lbl_80562D04);
+    out[2] += (arg0[5] * lbl_80562D00) + (arg0[2] * lbl_80562D04);
+    fn_802C8E00(arg2, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    out[1] += arg0[1] * lbl_80562D00;
+    out[0] += arg0[0] * lbl_80562D00;
+    out[2] += arg0[2] * lbl_80562D00;
+    fn_802C8E00(arg2, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    out[0] += arg0[6] * lbl_80562D04;
+    out[1] += arg0[7] * lbl_80562D04;
+    out[2] += arg0[8] * lbl_80562D04;
+    fn_802C8E00(arg1, (i & 2) * 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    out[0] += arg0[0] * lbl_80562D04;
+    out[1] += arg0[1] * lbl_80562D04;
+    out[2] += arg0[2] * lbl_80562D04;
+    fn_802C8E00(arg1, 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    out[0] += (arg0[3] * lbl_80562D04) + (arg0[0, 0] * lbl_80562D00);
+    out[1] += (arg0[4] * lbl_80562D04) + (arg0[1] * lbl_80562D00);
+    out[2] += (arg0[5] * lbl_80562D04) + (arg0[2] * lbl_80562D00);
+    fn_802C8E00(arg1, 1, ((0, out))[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    out[0] += arg0[0] * lbl_80562D04;
+    out[1] += arg0[1] * lbl_80562D04;
+    out[2] += arg0[2] * lbl_80562D04;
+    fn_802C8E00(arg1, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    fn_802C8E48();
+  }
+  fn_802C8D74();
 }
 #pragma scheduling on
 #pragma pop
@@ -184,7 +196,7 @@ void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
     extern int fn_801E36F0(int);
     extern unsigned short lbl_802F99E8[];
     extern void fn_802C8BD0(int);
-    extern void fn_802C8DB8(void *, int, void *, int);
+    extern void DrawList_SubmitTriangles(void *, int, void *, int);
     extern void DrawList_RestoreNormalMode(void);
     extern void fn_802C9904(void);
     float vec[9];
@@ -256,7 +268,7 @@ void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
         }
     }
     fn_802C8BD0(lbl_8055EA6C);
-    fn_802C8DB8(pts, 5, frame, 6);
+    DrawList_SubmitTriangles(pts, 5, frame, 6);
     DrawList_RestoreNormalMode();
     fn_802C9904();
 }
@@ -422,7 +434,7 @@ void fn_801E41E0(void *arg0, int arg1, float farg0) {
     ((TrailPt *)(void *)local.points)[2].z += matrix[2] * sideNegative;
 
     fn_802C8BD0(lbl_8055EA6C);
-    fn_802C8DB8((void *)local.points, 3, (void *)local.frame, 3);
+    DrawList_SubmitTriangles((void *)local.points, 3, (void *)local.frame, 3);
     DrawList_RestoreNormalMode();
     fn_802C9904();
 }

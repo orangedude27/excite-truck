@@ -360,7 +360,7 @@ static inline int is_close(float a, float b) {
         return 1;
     return 0;
 }
-extern void fn_802C8DB8(void *, int, unsigned short *, int);
+extern void DrawList_SubmitTriangles(void *, int, unsigned short *, int);
 extern void DrawList_RestoreNormalMode(void);
 extern void fn_802C8B98(int, int);
 #pragma push
@@ -457,7 +457,7 @@ void drawPicture(int artSet, int pictureIndex, float x, float y, float z) {
   v3 = fn_80230A68(color, x + spanX, y - spanY, z, s1, t1);
   frame.v[3].a = v3.a; frame.v[3].b = v3.b; frame.v[3].c = v3.c; frame.v[3].d = v3.d; frame.v[3].e = v3.e;
   ids = *((Idx_80235CBC *) lbl_802FA008);
-  fn_802C8DB8(frame.v, 4, ids.i, 6);
+  DrawList_SubmitTriangles(frame.v, 4, ids.i, 6);
   DrawList_RestoreNormalMode();
 }
 
@@ -513,10 +513,9 @@ void fn_80235758(int arg0, int arg1, int arg2, float x, float y, float dx, float
     index = fn_80230B9C(arg2);
 
     skip = 0;
-    if (!((float)__fabs(*(float *)((char *)obj + 0x38) - lbl_805636B0) <= lbl_80558DC4))
-        goto have_skip;
-    skip = 1;
-have_skip:
+    if ((float)__fabs(*(float *)((char *)obj + 0x38) - lbl_805636B0) <= lbl_80558DC4) {
+        skip = 1;
+    }
     if (!skip) {
         float s = *(float *)((char *)obj + 0x38);
         sx = dx * s;
@@ -536,8 +535,8 @@ have_skip:
 
     ids = *(Idx_80235CBC *)lbl_802FA008;
 
-    fn_802C8DB8(frame.v, 4, ids.i, 6);
-    DrawList_RestoreNormalMode();
+    DrawList_SubmitTriangles(frame.v, 4, ids.i, 6);
+    fn_802C8D74();
 }
 #pragma pop
 
@@ -609,7 +608,7 @@ extern unsigned short lbl_802FA014[];
     frame.indices[4] = *p++;
     frame.indices[5] = *p++;
     fn_802C8B98(render, (int)matrix);
-    fn_802C8DB8(frame.vertices, 4, frame.indices, 6);
+    DrawList_SubmitTriangles(frame.vertices, 4, frame.indices, 6);
     DrawList_RestoreNormalMode();
 }
 #pragma push
@@ -649,7 +648,7 @@ extern unsigned short lbl_802FA014[];
     t0 = fn_80230A68(packedColor, x + width, y - height, z, u1, v1);
     frame.v[3].a = t0.a; frame.v[3].b = t0.b; frame.v[3].c = t0.c; frame.v[3].d = t0.d; frame.v[3].e = t0.e;
     ids = lbl_802FA020;
-    fn_802C8DB8(frame.v, 4, ids.i, 6);
+    DrawList_SubmitTriangles(frame.v, 4, ids.i, 6);
     DrawList_RestoreNormalMode();
 }
 #pragma pop
@@ -849,7 +848,7 @@ void fn_802361E8(void *obj, int key, int a, int b, int c, int d) {
     t3 = fn_80230A68(renderIdx, sx + dx, sy - dy, lbl_805636B8, n0, lbl_805636B0);
     frame.v[3].a = t3.a; frame.v[3].b = t3.b; frame.v[3].c = t3.c; frame.v[3].d = t3.d; frame.v[3].e = t3.e;
     ids = *(Idx_80235CBC *)lbl_802FA008;
-    fn_802C8DB8(frame.v, 4, ids.i, 6);
+    DrawList_SubmitTriangles(frame.v, 4, ids.i, 6);
     DrawList_RestoreNormalMode();
     fn_802C9A4C(scale);
 }

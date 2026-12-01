@@ -385,7 +385,7 @@ void fn_8022F868(void *dst, void *src) {
     extern int fn_80230B9C(int);
     extern void fn_8022F868(void *, void *);
     extern void fn_802C8B98(int, QuadMtx *);
-    extern void fn_802C8DB8(QuadVtx *, int, u16 *, int);
+    extern void DrawList_SubmitTriangles(QuadVtx *, int, u16 *, int);
     extern void DrawList_RestoreNormalMode(void);
     extern unsigned short lbl_802F9FB0[6];
     QuadVtx __declspec(align(16)) vtx[4];
@@ -432,7 +432,7 @@ void fn_8022F868(void *dst, void *src) {
     local = quad->mtx;
     fn_8022F868(dst, src); }
     fn_802C8B98(quad->texIndex, &world);
-    fn_802C8DB8(vtx, 4, idx, 6);
+    DrawList_SubmitTriangles(vtx, 4, idx, 6);
     DrawList_RestoreNormalMode();
 }
 #pragma pop

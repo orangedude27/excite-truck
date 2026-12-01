@@ -16,7 +16,7 @@ extern void fn_80238FCC(u32, u32);
 extern void *fn_8022EDC4(void);
 extern void fn_80231380(void *, s32, f32, f32, f32, f32, f32);
 extern void fn_802C8B98(s32, s32, u16, u16, u16, u16, u16, u16);
-extern void fn_802C8DB8(void *, s32, u16 *, s32);
+extern void DrawList_SubmitTriangles(void *, s32, u16 *, s32);
 extern void DrawList_RestoreNormalMode(void);
 extern u16 lbl_802FA030[6];
 extern u16 lbl_80563718;
@@ -165,26 +165,25 @@ void fn_80238BF4(void *arg0, u8 *arg1) {
                 lbl_80563718, lbl_802FA030[5], lbl_802FA030[4], lbl_802FA030[3],
                 lbl_802FA030[2], lbl_802FA030[1]);
     if (record[2] == 4) {
-        fn_802C8DB8(&frame.outputs[0], 4, &frame.indices6[0], 6);
+        DrawList_SubmitTriangles(&frame.outputs[0], 4, &frame.indices6[0], 6);
     } else {
-        fn_802C8DB8(&frame.outputs[0], 3, &frame.indices3[0], 3);
+        DrawList_SubmitTriangles(&frame.outputs[0], 3, &frame.indices3[0], 3);
     }
     DrawList_RestoreNormalMode();
 }
-void fn_80238FCC(u32 arg0, u32 arg1)
-{
-  u8 *data = *((u8 **) (((u8 *) arg0) + 0x14));
-  s32 stride = *((s32 *) (data + 4));
-  s32 offset = 0;
-  u8 *entry = (u8 *) ((*((s32 *) (data + 0x24))) + ((s32) ((arg1 % ((u32) stride)) * 0xC)));
-  s32 i = 0;
-  while ((i + 1) <= (*((u16 *) entry)))
-  {
-    fn_80238BF4((void *) arg0, (*((u8 **) (entry + 8))) + offset);
-    offset += 0x1C;
-    i++;
-  }
-
+void fn_80238FCC(u32 arg0, u32 arg1) {
+    u8 *data = *(u8 **)((u8 *)arg0 + 0x14);
+    s32 stride = *(s32 *)(data + 4);
+    s32 offset = 0;
+    u8 *entry = (u8 *)(*(s32 *)(data + 0x24) + (s32)((arg1 % (u32)stride) * 0xC));
+    s32 i = 0;
+    while (i < *(u16 *)entry) {
+        void *temp;
+        temp = (void *)arg0;
+        fn_80238BF4(temp, *(u8 **)(entry + 8) + offset);
+        offset += 0x1C;
+        i++;
+    }
 }
 
 #pragma dont_inline on

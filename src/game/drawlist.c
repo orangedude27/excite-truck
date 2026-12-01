@@ -454,30 +454,36 @@ extern void *lbl_8055FC5C, *lbl_8055FC60, *lbl_8055FC64, *lbl_8055FC68;
 extern double lbl_80564F10;
 extern float lbl_80564F18, lbl_80564F1C;
 #pragma scheduling on
-void fn_802C88FC(float *arg0) {
-    float value, fill, scale, divisor;
-    float x, y, z;
-
-    scale = lbl_80564F18;
-    divisor = lbl_8055FC44;
-    value = lbl_80564EF8;
-    fill = lbl_80564F00;
-    z = value / lbl_8055D020;
-    x = (float)(unsigned int)lbl_8055FC64;
-    y = scale * x / divisor;
-
-    arg0[0] = value;
-    arg0[1] = fill;
-    arg0[2] = fill;
-    arg0[3] = fill;
-    arg0[5] = fill;
-    arg0[4] = lbl_80564F1C;
-    arg0[6] = fill;
-    arg0[7] = fill;
-    arg0[8] = value;
-    arg0[11] = -(y * z);
-    arg0[10] = (float)(unsigned int)lbl_8055FC60 + scale * (float)(unsigned int)lbl_8055FC68;
-    arg0[9] = (float)(unsigned int)lbl_8055FC5C + scale * (float)(unsigned int)lbl_8055FC64;
+volatile long long fn_802C88FC(float *arg0)
+{
+  float value;
+  float fill;
+  float y;
+  float z;
+  float scale;
+  float temp;
+  float temp2;
+  float temp3;
+  fill = lbl_80564F00;
+  scale = lbl_80564F18;
+  temp3 = (float) ((unsigned int) lbl_8055FC64);
+  temp2 = scale * temp3;
+  value = lbl_80564EF8;
+  y = temp2 / lbl_8055FC44;
+  z = value / lbl_8055D020;
+  arg0[4] = lbl_80564F1C;
+  arg0[2] = fill;
+  arg0[3] = fill;
+  arg0[5] = fill;
+  arg0[0] = value;
+  arg0[1] = fill;
+  arg0[6] = fill;
+  arg0[7] = fill;
+  arg0[8] = value;
+  arg0[11] = -(y * z);
+  temp = scale * ((float) ((unsigned int) lbl_8055FC68));
+  arg0[10] = ((float) ((unsigned int) lbl_8055FC60)) + temp;
+  arg0[9] = ((float) ((unsigned int) lbl_8055FC5C)) + (scale * ((float) ((unsigned int) lbl_8055FC64)));
 }
 void fn_802C89E8(float *arg0) {
     float var_f2;
@@ -609,7 +615,7 @@ void DrawList_RestoreNormalMode(void) {
 }
 #pragma dont_inline reset
 
-void fn_802C8DB8(void) {
+void DrawList_SubmitTriangles(void) {
 #define drawIndexedTriangles drawFifoTriangles
     /* Tail-forward the caller's vertex/index arguments (still in registers) to the
      * immediate-mode indexed triangle drawer. */
@@ -1441,59 +1447,58 @@ int *__dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_802C9E3C(int *sel
 
 extern void fn_801E7890(void);
 #pragma scheduling invalid_target
-int fn_802C9E94(void *arg0, int arg1, int arg2, float farg0, float farg1, float farg2, float farg3, float farg4)
-{
-  struct State
-  {
-    void *callback;
-    float x;
-    float y;
-    float z;
-    float w;
-    int count;
-  };
-  struct State *state = (struct State *) arg0;
-  float q[3];
-  float diff[3];
-  float result;
-  float step;
-  float new_w;
-  int old_count;
-  if (state->count == 0)
-  {
-    float zero = lbl_80564F00;
-    state->x = farg0;
-    state->y = farg1;
-    state->z = farg2;
-    state->w = zero;
-  }
-  else
-  {
-    q[0] = farg0;
-    q[1] = farg1;
-    q[2] = farg2;
-    result = ((float (*)(void *, float *)) PSQUATMultiply)(&state->x, q);
-    if (result > state->w)
-    {
-      diff[0] = q[0] - state->x;
-      diff[1] = q[1] - state->y;
-      diff[2] = q[2] - state->z;
-      PSVECNormalize(diff, diff);
-      step = lbl_80564F18 * (result - state->w);
-      new_w = lbl_80564F18 * (state->w + result);
-      state->x = state->x + (step * diff[0]);
-      state->y += diff[1] * step;
-      {
-        float z_step = diff[2] * step;
-        state->w = new_w;
-        state->z = state->z + z_step;
-      }
+int fn_802C9E94(void *arg0, int arg1, int arg2, float farg0, float farg1, float farg2, float farg3, float farg4) {
+    struct State {
+        void *callback;
+        float x;
+        float y;
+        float z;
+        float w;
+        int count;
+    };
+    struct State *state = (struct State *)arg0;
+    float q[3];
+    float diff[3];
+    float result;
+    float step;
+    float new_w;
+    int old_count;
+
+    if (state->count == 0) {
+        float zero = lbl_80564F00;
+        state->x = farg0;
+        state->y = farg1;
+        state->z = farg2;
+        state->w = zero;
+    } else {
+        q[0] = farg0;
+        q[1] = farg1;
+        q[2] = farg2;
+        result = ((float (*)(void *, float *))PSQUATMultiply)(&state->x, q);
+        if (result > state->w) {
+            float temp;
+            diff[0] = q[0] - state->x;
+            diff[1] = q[1] - state->y;
+            diff[2] = q[2] - state->z;
+            PSVECNormalize(diff, diff);
+            step = lbl_80564F18 * (result - state->w);
+            temp = state->x + diff[0] * step;
+            new_w = lbl_80564F18 * (state->w + result);
+            state->x = temp;
+            state->y = state->y + diff[1] * step;
+            {
+                float z_step = diff[2] * step;
+                state->w = new_w;
+                state->z = (z_step) + (state->z);
+            }
+        }
     }
-  }
-  ((void (*)(void *, int, int, float, float, float, float, float)) fn_801E7890)(state->callback, arg1, arg2, farg0, farg1, farg2, farg3, farg4);
-  old_count = state->count;
-  state->count = old_count + 1;
-  return old_count;
+
+    ((void (*)(void *, int, int, float, float, float, float, float))fn_801E7890)(
+        state->callback, arg1, arg2, farg0, farg1, farg2, farg3, farg4);
+    old_count = state->count;
+    state->count = old_count + 1;
+    return old_count;
 }
 /* Submit the object's draw handle at +0 only when its position at +4 is inside
  * the view volume (tolerance at +0x10). */

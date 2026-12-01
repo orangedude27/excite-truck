@@ -11,7 +11,7 @@ extern void fn_80128668(void *);
 extern void fn_802CAC54(int);
 extern void fn_802CB228(int);
 extern void fn_802C8BD0(int);
-extern void fn_802C8DB8(void *, int, unsigned short *, int);
+extern void DrawList_SubmitTriangles(void *, int, unsigned short *, int);
 extern void DrawList_RestoreNormalMode(void);
 extern float PSVECDotProduct(const void *, const void *);
 extern float lbl_80560444, lbl_80560448, lbl_8056044C;
@@ -541,7 +541,7 @@ subtractCheck:
         fn_802C8BD0(*(s32 *)((u8 *)obj + 4));
     else
         fn_802C8BD0(*(s32 *)obj);
-    fn_802C8DB8((u8 *)&frame + 0x280, 0x29, (unsigned short *)((u8 *)&frame + 0x118), 0xB4);
+    DrawList_SubmitTriangles((u8 *)&frame + 0x280, 0x29, (unsigned short *)((u8 *)&frame + 0x118), 0xB4);
     DrawList_RestoreNormalMode();
     record = fn_801EA9A0(s.resource);
     index = 0;

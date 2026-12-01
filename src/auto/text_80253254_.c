@@ -1985,7 +1985,7 @@ void fn_802569DC(void *arg0, int arg1, float scale) {
     extern void fn_802AC070(void);
     extern void fn_802ABE50(void);
     extern void fn_802C8BD0(int);
-    extern void fn_802C8DB8(void *, int, void *, int);
+    extern void DrawList_SubmitTriangles(void *, int, void *, int);
     extern void DrawList_RestoreNormalMode(void);
     extern double cos(double), sin(double);
     extern float lbl_80563A04, lbl_80563A10, lbl_80563A8C, lbl_80563A90, lbl_80563A94, lbl_80563A98, lbl_80563A9C;
@@ -2065,7 +2065,7 @@ void fn_802569DC(void *arg0, int arg1, float scale) {
         for (j=0; j<9; j++) if (p[j] > 300) p[j] -= 300;
     }
     fn_802C8BD0(*(int *)((char *)arg0 + 0xe8));
-    fn_802C8DB8(vertices, 301, indices, 1350);
+    DrawList_SubmitTriangles(vertices, 301, indices, 1350);
     DrawList_RestoreNormalMode();
 }
 #pragma pop

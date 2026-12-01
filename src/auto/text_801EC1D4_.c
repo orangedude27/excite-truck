@@ -106,7 +106,7 @@ extern "C" void fn_801EC214(void *outp, void *obj, int arg2, char *name, int arg
         int count;
         int id;
     } *out = (Gauge *)outp;
-    char *base = lbl_8033A060;
+    char *const base = lbl_8033A060;
     float a, b, c, d;
     char buf[0x20];
     GaugePoint *entry;
@@ -126,7 +126,8 @@ extern "C" void fn_801EC214(void *outp, void *obj, int arg2, char *name, int arg
     out->handle = createModelHandle(arg2, name, -1);
     scale = f1 - f2;
     zero = lbl_80562E88;
-    for (out->count = 0; out->count < 8; out->count++) {
+    out->count = 0;
+    while (out->count < 8) {
         fn_801345D8(buf, 0x20, lbl_8055AFD4, name, out->count + 1);
         if (!((Unk_801EEA64Iface *)obj)->mC(buf))
             break;
@@ -139,6 +140,7 @@ extern "C" void fn_801EC214(void *outp, void *obj, int arg2, char *name, int arg
         entry->angle = (float)fn_8002EFB0(c - a, nd);
         t = entry->pos * scale;
         entry->pos = t + f2;
+        out->count = out->count + 1;
     }
     if (out->count < 2)
         Abend_Panic(base + 0x34, name);
@@ -905,7 +907,7 @@ extern void setCameraProjection(float, float, float);
 extern void HomeMenu_applySavedFade(int);
 extern int fn_801E7E2C(void);
 extern void fn_802C8B98(void *, void *, void *, void *, void *);
-extern void fn_802C8DB8(void *, int, void *, int);
+extern void DrawList_SubmitTriangles(void *, int, void *, int);
 extern void DrawList_RestoreNormalMode(void);
 extern unsigned short lbl_802F9AD0[];
 extern unsigned char lbl_8055AFC8;
@@ -915,57 +917,86 @@ extern float lbl_80562EB8, lbl_80562EBC, lbl_80562EC0, lbl_80562EC4;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_801ED718(void *arg0) {
-    char *o = (char *)arg0;
-    float v[24];
-    double dv[12];
-    float m[12];
-    float t[3];
-    float dir[3];
-    unsigned short idx[6];
-    float big[0x3C];
-    int i;
-    setCameraProjection(lbl_80562E9C, lbl_80562EA0, fn_801E8738(-1));
-    HomeMenu_applySavedFade(2);
-    if (fn_801E7E2C() != -1) {
-        v[0] = lbl_80562EA4; v[1] = lbl_80562EA8; v[2] = lbl_80562E88; *(int *)&v[3] = -1;
-        v[4] = lbl_80562E88; v[5] = lbl_80562EAC;
-        v[6] = lbl_80562EB0; v[7] = lbl_80562EA8; v[8] = lbl_80562E88; *(int *)&v[9] = -1;
-        v[10] = lbl_80562E90; v[11] = lbl_80562EAC;
-        v[12] = lbl_80562EB0; v[13] = lbl_80562EB4; v[14] = lbl_80562E88; *(int *)&v[15] = -1;
-        v[16] = lbl_80562E90; v[17] = lbl_80562E88;
-        v[18] = lbl_80562EA4; v[19] = lbl_80562EB4; v[20] = lbl_80562E88; *(int *)&v[21] = -1;
-        v[22] = lbl_80562E88; v[23] = lbl_80562E88;
-        for (i = 0; i < 12; i++) dv[i] = *(double *)&v[i * 2];
-        for (i = 0; i < 6; i++) idx[i] = lbl_802F9AD0[i];
-        for (i = 0; i < 12; i++) m[i] = ((float *)(o + 4))[i];
-        dir[0] = lbl_80562EB8; dir[1] = lbl_80562EBC; dir[2] = lbl_80562EC0;
-        t[0] = dir[0] * m[0] + dir[1] * m[3] + dir[2] * m[6];
-        t[1] = dir[0] * m[1] + dir[1] * m[4] + dir[2] * m[7];
-        t[2] = dir[0] * m[2] + dir[1] * m[5] + dir[2] * m[8];
-        m[9] += t[0]; m[10] += t[1]; m[11] += t[2];
-        fn_802C8B98(m, 0, 0, 0, 0);
-        fn_802C8DB8(dv, 4, idx, 6);
-        DrawList_RestoreNormalMode();
+void fn_801ED718(void *arg0)
+{
+  char *o = (char *) arg0;
+  float v[24];
+  double dv[12];
+  float m[12];
+  float t[3];
+  float dir[3];
+  unsigned short idx[6];
+  float big[0x3C];
+  int i;
+  fn_802C974C(lbl_80562E9C, lbl_80562EA0, fn_801E8738(-1));
+  fn_802C88BC(2);
+  if (fn_801E7E2C() != (-1))
+  {
+    v[0] = lbl_80562EA4; v[1] = lbl_80562EA8; v[2] = lbl_80562E88;
+    *((int *) (&v[3])) = -1;
+    v[4] = lbl_80562E88; v[5] = lbl_80562EAC;
+    v[6] = lbl_80562EB0; v[7] = lbl_80562EA8; v[8] = lbl_80562E88;
+    *((int *) (&v[9])) = -1;
+    v[10] = lbl_80562E90; v[11] = lbl_80562EAC;
+    v[12] = lbl_80562EB0; v[13] = lbl_80562EB4; v[14] = lbl_80562E88;
+    *((int *) (&v[15])) = -1;
+    v[16] = lbl_80562E90; v[17] = lbl_80562E88;
+    v[18] = lbl_80562EA4; v[19] = lbl_80562EB4; v[20] = lbl_80562E88;
+    *((int *) (&v[21])) = -1;
+    v[22] = lbl_80562E88; v[23] = lbl_80562E88;
+    for (i = 0; i < 12; i++)
+    {
+      dv[i] = *((double *) (&v[i * 2]));
     }
-    if (lbl_8055AFC8 == 0) {
-        fn_802C70AC(*(int *)(o + 0x178), o + 4, 0, 5);
-    } else {
-        for (i = 0; i < 0x3C; i++) big[i] = lbl_80562E88;
-        fn_802C70AC(*(int *)(o + 0x178), o + 4, 0, -1);
+
+    for (i = 0; i < 6; i++)
+    {
+      idx[i] = lbl_802F9AD0[i];
     }
-    fn_801EC4A8(o + 0x18C, (long)(o + 4));
-    fn_801EC4A8(o + 0x1E0, (long)(o + 4));
-    fn_801EC4A8(o + 0x234, (long)(o + 4));
-    fn_801EC4A8(o + 0x288, (long)(o + 4));
-    fn_801EC4A8(o + 0x2DC, (long)(o + 4));
-    fn_801EC4A8(o + 0x330, (long)(o + 4));
-    fn_801EC4A8(o + 0x384, (long)(o + 4));
-    if (*(unsigned short *)(*(char **)(o + 0x3C) + 0x6E) & 2) fn_801E34E4(*(void **)(o + 0x180), (long)(o + 4));
-    if (*(unsigned char *)(o + 0x3F4) != 0) {
-        ((void (*)(int, void *, float))fn_801E353C)(*(int *)(o + 0x17C), *(void **)(o + 0x3C), -lbl_8055EBBC * *(float *)(*(char **)(o + 0x3C) + 0x3C));
-        fn_801E34E4(*(void **)(o + 0x17C), (long)(o + 4));
+
+    for (i = 0; i < 12; i++)
+    {
+      m[i] = ((float *) (o + 4))[i];
     }
+
+    dir[0] = lbl_80562EB8; dir[1] = lbl_80562EBC; dir[2] = lbl_80562EC0;
+    t[0] = ((dir[0] * m[0]) + (dir[1] * m[3])) + (dir[2] * m[6]);
+    t[1] = ((dir[0] * m[1]) + (dir[1] * m[4])) + (dir[2] * m[7]);
+    t[2] = ((dir[2] * m[8]) + (m[5] * dir[1])) + (dir[0] * m[2]);
+    m[9] += t[0]; m[10] += t[1]; m[11] += t[2];
+    fn_802C8B98(m, 0, 0, 0, 0);
+    DrawList_SubmitTriangles(dv, 4, idx, 6);
+    fn_802C8D74();
+  }
+  if (((char) lbl_8055AFC8) == 0)
+  {
+    fn_802C70AC(*((int *) (o + 0x178)), o + 4, (*((unsigned short *) ((*((char **) (o + 0x3C))) + 0x6E))) * 0, 5);
+  }
+  else
+  {
+    for (i = 0; i < 0x3C; i++)
+    {
+      big[i] = lbl_80562E88;
+    }
+
+    fn_802C70AC(*((int *) (o + 0x178)), o + 4, 0, -1);
+  }
+  fn_801EC4A8(o + 0x18C, (long) (o + 4));
+  fn_801EC4A8(o + 0x1E0, (long) (o + 4));
+  fn_801EC4A8(o + 0x234, (long) (o + 4));
+  fn_801EC4A8(o + 0x288, (long) (o + 4));
+  fn_801EC4A8(o + 0x2DC, (long) (o + 4));
+  fn_801EC4A8(o + 0x330, (long) (o + 4));
+  fn_801EC4A8(o + 0x384, (long) (o + 4));
+  if ((*((unsigned short *) ((*((char **) (o + 0x3C))) + 0x6E))) & 2)
+  {
+    fn_801E34E4(*((void **) (o + 0x180)), (long) (o + 4));
+  }
+  if ((*((unsigned char *) (o + 0x3F4))) != 0)
+  {
+    ((void (*)(int, void *, float)) fn_801E353C)(*((int *) (o + 0x17C)), *((void **) (o + 0x3C)), (-lbl_8055EBBC) * (*((float *) ((*((char **) (o + 0x3C))) + 0x3C))));
+    fn_801E34E4(*((void **) (o + 0x17C)), (long) (o + 4));
+  }
 }
 #pragma pop
 

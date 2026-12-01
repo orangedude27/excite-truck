@@ -101,14 +101,14 @@ extern s32 lbl_805630B8, lbl_805630C0, lbl_805630C4;
 extern f32 lbl_805630C8, lbl_805630CC, lbl_805630D0, lbl_805630D4;
 extern u16 lbl_802F9D48[];
 extern void fn_802C8C04(s32);
-extern void fn_802C8DB8(f32*, s32, u16*, s32);
+extern void DrawList_SubmitTriangles(f32*, s32, u16*, s32);
 #pragma push
 #pragma paired_single off
 #pragma processor 750
 #pragma scheduling invalid_target
 /* Two passes of shadow/SWL-map setup for the given map slot: feed each id to
    fn_802C8C04, then build a 24-value parameter block from the global constants
-   and the u16 table and dispatch it via fn_802C8DB8/DrawList_RestoreNormalMode. */
+   and the u16 table and dispatch it via DrawList_SubmitTriangles/DrawList_RestoreNormalMode. */
 void fn_80202BFC(s32 mapSlot) {
     typedef union { f32 f; s32 s; } WorkValue;
     typedef struct { s32 pair2[2]; s32 pair1[2]; u16 table[6]; u16 pad[2]; WorkValue values[24]; } Work;
@@ -152,7 +152,7 @@ void fn_80202BFC(s32 mapSlot) {
         rawWord = *rawPtr;
         work.values[21].s = rawWord; work.values[15].s = rawWord;
         work.values[9].s = rawWord; work.values[3].s = rawWord;
-        fn_802C8DB8(&work.values[0].f, 4, work.table, 6);
+        DrawList_SubmitTriangles(&work.values[0].f, 4, work.table, 6);
         DrawList_RestoreNormalMode();
         iter++; idPtr++; rawPtr++;
     } while (iter < 2);

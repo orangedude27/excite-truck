@@ -19,7 +19,7 @@ extern unsigned short lbl_802FA9C0[6];
 extern "C" void *DrawList_getCurrentMatrix(void);
 extern "C" void fn_802C8BD0(int, float, float, float, float, float, float, float, float, float, float, float, float, float);
 extern "C" void DrawList_RestoreNormalMode(void);
-extern "C" void fn_802C8DB8(void *, int, void *, int, unsigned short, unsigned short, unsigned short, unsigned short);
+extern "C" void DrawList_SubmitTriangles(void *, int, void *, int, unsigned short, unsigned short, unsigned short, unsigned short);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -29,7 +29,6 @@ extern "C" void fn_802960A0(float *pos, unsigned int color, int tex, float s, do
     float uv[8];
     float vtx[4][6];
     unsigned short idx[6];
-    unsigned short *ip = lbl_802FA9C0;
     float ns = -s;
     float t9 = m[0] * ns, t12 = m[1] * ns, t25 = m[2] * ns;
     float f5, f4, f6, px, py, pz, k, f13, f12, f11;
@@ -38,7 +37,7 @@ extern "C" void fn_802960A0(float *pos, unsigned int color, int tex, float s, do
     f4 = t25 + m[5] * s;
     f6 = t9 + m[3] * s;
     px = pos[0]; py = pos[1]; pz = pos[2];
-    vtx[0][0] = px + f6; vtx[0][1] = py + f5; vtx[0][2] = pz + f4;
+    vtx[0][0] = (f6) + (px); vtx[0][1] = py + f5; vtx[0][2] = pz + f4;
     k = lbl_8056454C * s;
     vtx[2][0] = px + f6 * lbl_80564548; vtx[2][1] = py + f5 * lbl_80564548; vtx[2][2] = pz + f4 * lbl_80564548;
     uv[0] = u0; uv[1] = v0; uv[2] = u1; uv[3] = v0; uv[4] = u1; uv[5] = v1; uv[6] = u0; uv[7] = v1;
@@ -46,15 +45,15 @@ extern "C" void fn_802960A0(float *pos, unsigned int color, int tex, float s, do
     vtx[1][0] = px + f13; vtx[1][1] = py + f12; vtx[1][2] = pz + f11;
     vtx[3][0] = px + f13 * lbl_80564548; vtx[3][1] = py + f12 * lbl_80564548; vtx[3][2] = pz + f11 * lbl_80564548;
     v[0] = f13; v[1] = f12; v[2] = f11;
-    vtx[0][4] = uv[0]; vtx[0][5] = uv[1];
-    vtx[1][4] = uv[2]; vtx[1][5] = uv[3];
-    vtx[2][4] = uv[4]; vtx[2][5] = uv[5];
-    vtx[3][4] = uv[6]; vtx[3][5] = uv[7];
+    vtx[0][4] = u0; vtx[0][5] = v0;
+    vtx[1][4] = u1; vtx[1][5] = v0;
+    vtx[2][4] = u1; vtx[2][5] = v1;
+    vtx[3][4] = u0; vtx[3][5] = v1;
     ((int *)vtx[0])[3] = color; ((int *)vtx[1])[3] = color; ((int *)vtx[2])[3] = color; ((int *)vtx[3])[3] = color;
-    fn_802C8BD0(tex, pz, py + f12 * lbl_80564548, px + f13 * lbl_80564548, f12 * lbl_80564548, f13 * lbl_80564548, pz + f11 * lbl_80564548, uv[2], uv[5], py + f12, px + f13, f11, f12, f13);
-    idx[0] = ip[0]; idx[1] = ip[1]; idx[2] = ip[2];
-    idx[3] = ip[3]; idx[4] = ip[4]; idx[5] = ip[5];
-    fn_802C8DB8(vtx, 4, idx, 6, ip[4], ip[3], ip[2], ip[1]);
+    fn_802C8BD0(tex, pz, py + f12 * lbl_80564548, px + f13 * lbl_80564548, f12 * lbl_80564548, f13 * lbl_80564548, pz + f11 * lbl_80564548, u1, v1, py + f12, px + f13, f11, f12, f13);
+    idx[0] = lbl_802FA9C0[0]; idx[1] = lbl_802FA9C0[1]; idx[2] = lbl_802FA9C0[2];
+    idx[3] = lbl_802FA9C0[3]; idx[4] = lbl_802FA9C0[4]; idx[5] = lbl_802FA9C0[5];
+    DrawList_SubmitTriangles(vtx, 4, idx, 6, lbl_802FA9C0[4], lbl_802FA9C0[3], lbl_802FA9C0[2], lbl_802FA9C0[1]);
     DrawList_RestoreNormalMode();
 }
 #pragma pop

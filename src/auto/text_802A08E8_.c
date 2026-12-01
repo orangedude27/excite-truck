@@ -153,7 +153,7 @@ extern float lbl_805646D0, lbl_805646D4, lbl_805646D8, lbl_805646DC;
 extern double lbl_805646E0;
 extern void fn_802C8BD0(int);
 extern void DrawList_RestoreNormalMode(void);
-extern void fn_802C8DB8(void *, int, short *, int);
+extern void DrawList_SubmitTriangles(void *, int, short *, int);
 typedef struct {
     float f0;
     float f4;
@@ -244,7 +244,7 @@ void fn_802A0B54(void) {
                 }
                 record += 0xC;
             }
-            fn_802C8DB8(work.vertices, count * 2, work.indices, (count - 1) * 6);
+            DrawList_SubmitTriangles(work.vertices, count * 2, work.indices, (count - 1) * 6);
         }
         outer++;
         offset += 0x54;

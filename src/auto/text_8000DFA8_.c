@@ -630,20 +630,22 @@ void fn_8000FBE4(void) {
 
 #pragma scheduling invalid_target
 void fn_8000FBE8(f32 arg0, f32 arg1, f32 arg2) {
-    extern f32 getPictureHeight(s32, s32);
+    extern f32 fn_80235F64(s32, s32);
     extern s32 lbl_8055D4CC;
     extern f32 lbl_80560290, lbl_805602F8, lbl_805602FC;
     extern void fn_80010E94(f32, f32, f32, f32, s32, s32);
-    f32 temp_f3;
     f32 temp_f31;
     f32 temp_f30;
     f32 temp_f29;
     f32 temp_f28;
+    f32 temp_f3;
+    f32 temp;
 
     temp_f28 = arg1 + lbl_80560264;
-    temp_f3 = getPictureHeight(lbl_8055D4CC, 4) * arg2;
+    temp_f3 = fn_80235F64(lbl_8055D4CC, 4) * arg2;
+    temp = temp_f28 + (temp_f3 * lbl_8056025C);
     temp_f31 = lbl_805602F8 + temp_f3;
-    temp_f29 = lbl_80560290 + (temp_f28 + (temp_f3 * lbl_8056025C));
+    temp_f29 = lbl_80560290 + temp;
     temp_f30 = arg0 - lbl_80560290;
     ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4D0, 4, temp_f30, temp_f29, temp_f31, temp_f31);
     ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4D0, 5, temp_f30 + temp_f31, temp_f29, lbl_805602FC, temp_f31);
@@ -1078,7 +1080,7 @@ void fn_800109E4(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
 }
 
 extern void fn_80231380(void *, s32, f32, f32, f32, f32, f32);
-extern void fn_802C8DB8(void *, s32, u16 *, s32);
+extern void DrawList_SubmitTriangles(void *, s32, u16 *, s32);
 struct IndexList802ED748 {
     u16 idx[6];
 };
@@ -1104,7 +1106,7 @@ void fn_80010A50(f32 left, f32 top, f32 width, f32 height, s32 colorTop, s32 col
     fn_80231380(frame.bottomLeft, colorTop, left, top - height, lbl_80560264, lbl_80560280, lbl_80560280);
     fn_80231380(frame.bottomRight, colorBottom, left + width, top - height, lbl_80560264, lbl_80560280, lbl_80560280);
     frame.indices = lbl_802ED748;
-    fn_802C8DB8(frame.topLeft, 4, frame.indices.idx, 6);
+    DrawList_SubmitTriangles(frame.topLeft, 4, frame.indices.idx, 6);
 }
 #pragma pop
 /* Reset the draw list with no texture slot selected (-1) before drawing a quad. */
@@ -1639,109 +1641,144 @@ extern f32 lbl_805602E0;
 extern f32 lbl_805602E4;
  #pragma scheduling on
  #define FPRBIND(n, r) register float n a##sm(r)
-void fn_80011630(s32 arg0, s32 arg1, s32 arg2,
-                 register f32 farg0, register f32 farg1, register f32 farg2, register f32 farg3,
-                 register f32 farg4, register f32 farg5, register f32 farg6, register f32 farg7,
-                 register f32 arg_sp8, register f32 arg_spC) {
-    volatile f32 sp14, sp10, spC, sp8;
-    f32 temp_f0, temp_f0_2, temp_f0_3, temp_f0_4;
-    f32 temp_f1_2, temp_f23, temp_f23_2;
-    f32 temp_f25, temp_f25_2, temp_f26, temp_f27, temp_f28;
-    f32 temp_f29, temp_f2, temp_f2_2, temp_f30, temp_f31;
-    f32 temp_f3, temp_f4, temp_f4_2, temp_f4_3, temp_f5;
-    f32 var_f0, var_f0_2, var_f1, var_f1_2, var_f3, var_f4;
-    f32 var_f5, var_f5_2;
-    f32 w;
-    f64 temp_f1;
-    s32 var_r31;
-
-    if (arg1 > 0) {
-        fn_802C8B98(arg2, fn_8022EDC4());
-        beginMeshPass(arg1 * 4);
-        w = farg4;
-        temp_f25 = (f32)sin(w);
-        temp_f1 = cos(w);
-        w = farg3 / farg2;
-        var_f5 = lbl_80560264;
-        sp14 = temp_f25;
-        temp_f4 = (f32)temp_f1;
-        sp10 = temp_f4;
-        spC = temp_f25 * farg2;
-        sp8 = temp_f4 * farg2;
-        temp_f0 = lbl_8056025C * (temp_f4 - lbl_805602E0);
-        var_f5 = (var_f5 < temp_f0) ? var_f5 : temp_f0;
-        var_f5 = (var_f5 > lbl_80560280) ? var_f5 : lbl_80560280;
-        temp_f29 = farg6 + (var_f5 * (arg_sp8 - farg6));
-        temp_f0_2 = sp14;
-        var_f3 = lbl_80560264;
-        temp_f0_2 = (temp_f0_2 - var_f3) / lbl_805602E4;
-        var_f3 = (var_f3 < temp_f0_2) ? var_f3 : temp_f0_2;
-        var_f3 = (var_f3 > lbl_80560280) ? var_f3 : lbl_80560280;
-        temp_f0_2 = var_f3 * (arg_spC - farg7);
-        fn_801E4F3C(arg0, 0, farg0 + sp8, farg1 + spC, lbl_80560280,
-                    temp_f29, farg7 + temp_f0_2);
-        var_f4 = lbl_80560264;
-        temp_f0_3 = lbl_8056025C * ((w * sp10) - lbl_805602E0);
-        var_f4 = (var_f4 < temp_f0_3) ? var_f4 : temp_f0_3;
-        var_f4 = (var_f4 > lbl_80560280) ? var_f4 : lbl_80560280;
-        temp_f29 = farg6 + (var_f4 * (arg_sp8 - farg6));
-        var_f5_2 = lbl_80560264;
-        temp_f0_4 = ((w * sp14) - var_f5_2) / lbl_805602E4;
-        var_f5_2 = (var_f5_2 < temp_f0_4) ? var_f5_2 : temp_f0_4;
-        var_f5_2 = (var_f5_2 > lbl_80560280) ? var_f5_2 : lbl_80560280;
-        temp_f0_2 = var_f5_2 * (arg_spC - farg7);
-        fn_801E4F3C(arg0, 0, farg0 + (w * sp8), farg1 + (w * spC), lbl_80560280,
-                    temp_f29, farg7 + temp_f0_2);
-        temp_f29 = arg_sp8 - farg6;
-        temp_f25_2 = lbl_80560264;
-        temp_f31 = arg_spC - farg7;
-        temp_f28 = lbl_80560280;
-        temp_f26 = lbl_805602E0;
-        temp_f27 = lbl_8056025C;
-        var_r31 = 0;
-        temp_f30 = lbl_805602E4;
-        do {
-            temp_f4 = sp8;
-            temp_f23 = (f32)cos(farg5);
-            temp_f5 = (f32)sin(farg5);
-            temp_f0_3 = spC;
-            temp_f4_2 = temp_f4 * temp_f23;
-            temp_f3 = temp_f0_3 * temp_f5;
-            temp_f2 = temp_f4_2 - temp_f3;
-            spC = (temp_f4 * temp_f5) + (temp_f0_3 * temp_f23);
-            sp8 = temp_f2;
-            temp_f4 = sp10;
-            temp_f23_2 = (f32)cos(farg5);
-            temp_f4_3 = (f32)sin(farg5);
-            temp_f2_2 = (temp_f4 * temp_f23_2) - (sp14 * temp_f4_3);
-            temp_f1_2 = (temp_f4 * temp_f4_3) + (sp14 * temp_f23_2);
-            sp10 = temp_f2_2;
-            sp14 = temp_f1_2;
-            var_f1 = (temp_f2_2 - temp_f26) * temp_f27;
-            if (temp_f25_2 < var_f1) var_f1 = temp_f25_2;
-            var_f1 = (var_f1 > temp_f28) ? var_f1 : temp_f28;
-            temp_f4_2 = farg6 + (var_f1 * temp_f29);
-            var_f0 = (sp14 - temp_f25_2) / temp_f30;
-            if (temp_f25_2 < var_f0) var_f0 = temp_f25_2;
-            var_f0 = (var_f0 > temp_f28) ? var_f0 : temp_f28;
-            temp_f0_2 = var_f0 * temp_f31;
-            fn_801E4F3C(arg0, 1, farg0 + sp8, farg1 + spC, lbl_80560280,
-                        temp_f4_2, farg7 + temp_f0_2);
-            var_f1_2 = ((w * sp10) - temp_f26) * temp_f27;
-            if (temp_f25_2 < var_f1_2) var_f1_2 = temp_f25_2;
-            var_f1_2 = (var_f1_2 > temp_f28) ? var_f1_2 : temp_f28;
-            temp_f4_2 = farg6 + (var_f1_2 * temp_f29);
-            var_f0_2 = ((w * sp14) - temp_f25_2) / temp_f30;
-            if (temp_f25_2 < var_f0_2) var_f0_2 = temp_f25_2;
-            var_f0_2 = (var_f0_2 > temp_f28) ? var_f0_2 : temp_f28;
-            temp_f0_2 = var_f0_2 * temp_f31;
-            fn_801E4F3C(arg0, 1, farg0 + (w * sp8), farg1 + (w * spC), lbl_80560280,
-                        temp_f4_2, farg7 + temp_f0_2);
-            var_r31++;
-        } while (var_r31 < arg1);
-        endMeshPass();
-        DrawList_RestoreNormalMode();
+void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 farg1, register f32 farg2, register f32 farg3, register f32 farg4, register f32 farg5, register f32 farg6, register f32 farg7, register f32 arg_sp8, register f32 arg_spC)
+{
+  volatile f32 sp14;
+  volatile f32 sp10;
+  volatile f32 spC;
+  volatile f32 sp8;
+  f32 temp_f0;
+  f32 temp_f0_2;
+  f32 temp_f0_3;
+  f32 temp_f0_4;
+  f32 temp_f23;
+  f32 temp_f25;
+  f32 temp_f1_2;
+  f32 temp_f28;
+  f32 temp_f27;
+  f32 temp_f29;
+  f32 temp_f26;
+  f32 temp_f2;
+  f32 temp_f2_2;
+  f32 temp_f30;
+  f32 temp_f31;
+  f32 temp_f3;
+  f32 temp_f4_1;
+  f32 temp_f4_2_;
+  f32 temp_f4_2;
+  f32 temp_f4_3;
+  f32 temp_f5;
+  f32 var_f0;
+  f32 var_f0_2;
+  f32 var_f1;
+  f32 var_f1_2;
+  f32 var_f3;
+  f32 temp_f23_2;
+  f32 var_f4;
+  f32 var_f5;
+  f32 var_f5_2;
+  f32 temp_f25_2;
+  f32 w;
+  f64 temp_f1;
+  s32 var_r31;
+  if (arg1 > 0)
+  {
+    fn_802C8B98(arg2, fn_8022EDC4());
+    fn_801E4F20(arg1 * 4);
+    w = farg4;
+    temp_f25 = (f32) sin(w);
+    temp_f1 = cos(w);
+    w = farg3 / farg2;
+    var_f5 = lbl_80560264;
+    sp14 = temp_f25;
+    temp_f4_1 = (f32) temp_f1;
+    sp10 = temp_f4_1;
+    spC = temp_f25 * farg2;
+    sp8 = temp_f4_1 * farg2;
+    temp_f0 = (temp_f4_1 - lbl_805602E0) * lbl_8056025C;
+    var_f5 = (var_f5 < temp_f0) ? (var_f5) : (temp_f0);
+    var_f5 = (var_f5 > lbl_80560280) ? (var_f5) : (lbl_80560280);
+    temp_f29 = farg6 + (var_f5 * (arg_sp8 - farg6));
+    temp_f0_2 = sp14;
+    var_f3 = lbl_80560264;
+    temp_f0_2 = (temp_f0_2 - var_f3) / lbl_805602E4;
+    var_f3 = (var_f3 < temp_f0_2) ? (var_f3) : (temp_f0_2);
+    var_f3 = (var_f3 > lbl_80560280) ? (var_f3) : (lbl_80560280);
+    temp_f0_2 = var_f3 * (arg_spC - farg7);
+    fn_801E4F3C(arg0, 0, farg0 + sp8, farg1 + spC, lbl_80560280, temp_f29, farg7 + temp_f0_2);
+    var_f4 = lbl_80560264;
+    temp_f0_3 = ((w * sp10) - lbl_805602E0) * lbl_8056025C;
+    var_f4 = (var_f4 < temp_f0_3) ? (var_f4) : (temp_f0_3);
+    var_f4 = (var_f4 > lbl_80560280) ? (var_f4) : (lbl_80560280);
+    temp_f29 = farg6 + (var_f4 * (arg_sp8 - farg6));
+    var_f5_2 = lbl_80560264;
+    temp_f0_4 = ((w * sp14) - var_f5_2) / lbl_805602E4;
+    var_f5_2 = (var_f5_2 < temp_f0_4) ? (var_f5_2) : (temp_f0_4);
+    var_f5_2 = (var_f5_2 > lbl_80560280) ? (var_f5_2) : (lbl_80560280);
+    temp_f0_2 = var_f5_2 * (arg_spC - farg7);
+    fn_801E4F3C(arg0, 0, farg0 + (w * sp8), farg1 + (w * spC), lbl_80560280, temp_f29, (0, farg7 + temp_f0_2));
+    temp_f29 = arg_sp8 - farg6;
+    temp_f25_2 = lbl_80560264;
+    temp_f31 = arg_spC - farg7;
+    temp_f28 = lbl_80560280;
+    temp_f26 = lbl_805602E0;
+    temp_f27 = lbl_8056025C;
+    var_r31 = 0;
+    temp_f30 = lbl_805602E4;
+    do
+    {
+      temp_f4_2_ = sp8;
+      temp_f23 = (f32) cos(farg5);
+      temp_f5 = (f32) sin(farg5);
+      temp_f0_3 = spC;
+      spC = (temp_f23 * temp_f0_3) + (temp_f4_2_ * temp_f5);
+      temp_f4_2 = temp_f4_2_ * temp_f23;
+      temp_f3 = temp_f5 * temp_f0_3;
+      temp_f2 = temp_f4_2 - ((0, temp_f3));
+      sp8 = temp_f2;
+      temp_f4_1 = sp10;
+      temp_f23_2 = (f32) cos(farg5);
+      temp_f4_3 = (f32) sin(farg5);
+      temp_f2_2 = (temp_f4_1 * temp_f23_2) - (sp14 * temp_f4_3);
+      temp_f1_2 = (temp_f4_1 * temp_f4_3) + (sp14 * temp_f23_2);
+      sp10 = temp_f2_2;
+      sp14 = temp_f1_2;
+      var_f1 = (temp_f2_2 - temp_f26) * temp_f27;
+      if (temp_f25_2 < var_f1)
+      {
+        var_f1 = temp_f25_2;
+      }
+      var_f1 = (var_f1 > temp_f28) ? (var_f1) : (temp_f28);
+      temp_f4_2 = farg6 + (var_f1 * temp_f29);
+      var_f0 = (sp14 - temp_f25_2) / temp_f30;
+      if (temp_f25_2 < var_f0)
+      {
+        var_f0 = temp_f25_2;
+      }
+      var_f0 = (var_f0 > temp_f28) ? (var_f0) : (temp_f28);
+      ;
+      fn_801E4F3C(arg0, 1, farg0 + sp8, farg1 + spC, lbl_80560280, temp_f4_2, (0, farg7 + (var_f0 * temp_f31)));
+      var_f1_2 = ((w * sp10) - temp_f26) * temp_f27;
+      if (temp_f25_2 < var_f1_2)
+      {
+        var_f1_2 = temp_f25_2;
+      }
+      var_f1_2 = (var_f1_2 > temp_f28) ? (var_f1_2) : (temp_f28);
+      temp_f4_2 = farg6 + (var_f1_2 * temp_f29);
+      var_f0_2 = ((w * sp14) - temp_f25_2) / temp_f30;
+      if (temp_f25_2 < var_f0_2)
+      {
+        var_f0_2 = temp_f25_2;
+      }
+      var_f0_2 = (var_f0_2 > temp_f28) ? (var_f0_2) : (temp_f28);
+      ;
+      fn_801E4F3C(arg0, 1, farg0 + (w * sp8), farg1 + (w * spC), lbl_80560280, temp_f4_2, farg7 + (((double) var_f0_2) * temp_f31));
+      var_r31++;
     }
+    while (var_r31 < arg1);
+    fn_801E4FF4();
+    fn_802C8D74();
+  }
 }
 #pragma scheduling invalid_target
 /* Draw everything queued for this frame: fn_80010BEC replays the quads buffered in

@@ -12,7 +12,7 @@ extern float fn_801E88F0(int);
 extern void *fn_80287B24(int);
 extern void fn_80294CCC(const Vec80295 *, const Vec80295 *, const Vec80295 *, unsigned int, int, float, float);
 extern const unsigned short lbl_802FA9B0[];
-extern void fn_802C8DB8(void *, int, void *, int);
+extern void DrawList_SubmitTriangles(void *, int, void *, int);
 extern void *DrawList_getCurrentMatrix(void);
 extern float DrawList_squaredDistanceToCamera(void *);
 extern void fn_802C8BD0(int);
@@ -39,69 +39,84 @@ void fn_8029496C(void) {
 
 #pragma push
 #pragma processor 750
-void fn_80294970(void) {
-    extern char lbl_803492D0[];
-    extern char lbl_804B42F0[];
-    extern int lbl_8055C990;
-    extern int lbl_8055C994;
-    extern float lbl_80564518, lbl_8056451C, lbl_80564520, lbl_80564524, lbl_80564528;
-    extern int fn_80287B14(void);
-    extern int fn_80288208(int);
-    extern int RegisterTextureByName(void *, int);
-    extern void *fn_801E1F44(void);
-    extern void fn_801345D8(char *, int, const char *, int);
-    extern void fn_80295CC4(void *self, int a, int b, Vec80295 *input, int unused, float *pos, float size);
+void fn_80294970(void)
+{
+  extern char lbl_804B42F0[];
+  extern char lbl_803492D0[];
+  extern int lbl_8055C994;
+  extern int lbl_8055C990;
+  extern float lbl_80564518;
+  extern float lbl_8056451C;
+  extern float lbl_80564520;
+  extern float lbl_80564524;
+  extern float lbl_80564528;
+  extern int fn_80287B14();
+  extern int fn_80288208(int);
+  extern int fn_802CAC28(void *, int);
+  extern void *fn_801E1F44();
+  extern void fn_801345D8(char *, int, const char *, int);
+  extern void fn_80295CC4(void *self, int a, int b, Vec80295 *input, int unused, float *pos, float size);
+  int i;
+  int j;
+  char *obj;
+  char *base = lbl_803492D0;
+  obj = lbl_804B42F0;
+  for (i = 0; i < fn_80287B14(); i++)
+  {
+    *((int *) (obj + 0x180)) = 0;
+    obj += 0x184;
+  }
 
-    int i, j;
-    char *obj;
-    char *base = lbl_803492D0;
+  lbl_8055C990 = fn_802CAC28(base, 0);
+  lbl_8055C994 = fn_802CAC28(base + 0xC, 0);
+  if (((*((char *) (((char *) fn_801E1F44()) + 4))) != 0) || ((*((int *) fn_801E1F44())) == 1))
+  {
+    float f1_val = lbl_80564518;
+    float f0_val = lbl_8056451C;
+    float f2_val = lbl_80564520;
+    char *truck = lbl_804B42F0;
+    for (i = 0; i < fn_80287B14(); i++)
+    {
+      Vec80295 c_head;
+      Vec80295 p_head;
+      Vec80295 c_tail;
+      Vec80295 p_tail;
+      Vec80295 c_acc;
+      Vec80295 p_acc;
+      long truck_id;
+      char name[64];
+      c_head.x = f1_val;
+      c_head.y = f1_val;
+      c_head.z = f1_val;
+      p_head.x = f0_val;
+      p_head.y = f0_val;
+      p_head.z = f1_val;
+      c_tail.x = f1_val;
+      c_tail.y = f0_val;
+      c_tail.z = f0_val;
+      p_tail.x = f0_val;
+      p_tail.y = f0_val;
+      p_tail.z = f2_val;
+      c_acc.x = f1_val;
+      c_acc.y = f1_val;
+      c_acc.z = f1_val;
+      p_acc.x = f0_val;
+      p_acc.y = f0_val;
+      p_acc.z = f1_val;
+      truck_id = fn_80288208(i);
+      fn_80295CC4(truck, truck_id, (int) (base + 0x18), &c_head, 0, (float *) (&p_head), lbl_80564524);
+      fn_80295CC4(truck, truck_id, (int) (base + 0x28), &c_head, 0, (float *) (&p_head), lbl_80564524);
+      fn_80295CC4(truck, truck_id, (int) (base + 0x38), &c_tail, 0, (float *) (&p_tail), lbl_80564528);
+      fn_80295CC4(truck, truck_id, (int) (base + 0x48), &c_tail, 0, (float *) (&p_tail), lbl_80564528);
+      for (j = 0; (j + 1) < (8 + 1); j++)
+      {
+        fn_80295CC4(truck, truck_id, (int) name, &c_acc, 0, (float *) (&p_acc), lbl_80564528);
+        fn_801345D8(name, 0x40, base + 0x58, j + 1);
+      }
 
-    obj = lbl_804B42F0;
-    for (i = 0; i < fn_80287B14(); i++) {
-        *(int *)(obj + 0x180) = 0;
-        obj += 0x184;
+      truck += 0x184;
     }
-
-    lbl_8055C990 = RegisterTextureByName(base, 0);
-    lbl_8055C994 = RegisterTextureByName(base + 0xC, 0);
-
-    if (*(char *)((char *)fn_801E1F44() + 4) != 0 || *(int *)fn_801E1F44() == 1) {
-        float f1_val = lbl_80564518;
-        float f0_val = lbl_8056451C;
-        float f2_val = lbl_80564520;
-        char *truck = lbl_804B42F0;
-
-        for (i = 0; i < fn_80287B14(); i++) {
-            Vec80295 c_head, p_head;
-            Vec80295 c_tail, p_tail;
-            Vec80295 c_acc, p_acc;
-            int truck_id;
-            char name[64];
-
-            c_head.x = f1_val; c_head.y = f1_val; c_head.z = f1_val;
-            p_head.x = f0_val; p_head.y = f0_val; p_head.z = f1_val;
-
-            c_tail.x = f1_val; c_tail.y = f0_val; c_tail.z = f0_val;
-            p_tail.x = f0_val; p_tail.y = f0_val; p_tail.z = f2_val;
-
-            c_acc.x = f1_val; c_acc.y = f1_val; c_acc.z = f1_val;
-            p_acc.x = f0_val; p_acc.y = f0_val; p_acc.z = f1_val;
-
-            truck_id = fn_80288208(i);
-
-            fn_80295CC4(truck, truck_id, (int)(base + 0x18), &c_head, 0, (float *)&p_head, lbl_80564524);
-            fn_80295CC4(truck, truck_id, (int)(base + 0x28), &c_head, 0, (float *)&p_head, lbl_80564524);
-            fn_80295CC4(truck, truck_id, (int)(base + 0x38), &c_tail, 0, (float *)&p_tail, lbl_80564528);
-            fn_80295CC4(truck, truck_id, (int)(base + 0x48), &c_tail, 0, (float *)&p_tail, lbl_80564528);
-
-            for (j = 0; j < 8; j++) {
-                fn_801345D8(name, 0x40, base + 0x58, j + 1);
-                fn_80295CC4(truck, truck_id, (int)name, &c_acc, 0, (float *)&p_acc, lbl_80564528);
-            }
-
-            truck += 0x184;
-        }
-    }
+  }
 }
 #pragma pop
 
@@ -235,7 +250,7 @@ void fn_80294CCC(const Vec80295 *arg0, const Vec80295 *arg1, const Vec80295 *arg
     sp18[3][5] = v1;
     sp18[2][5] = v1;
   }
-  fn_802C8DB8(sp18, 4, sp8, 6);
+  DrawList_SubmitTriangles(sp18, 4, sp8, 6);
 }
 #pragma pop
 

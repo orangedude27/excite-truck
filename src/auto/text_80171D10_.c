@@ -13,7 +13,7 @@ public:
 /* A colour as the CPU keeps it: 0xAARRGGBB.  The FIFO writer (drawFifoTriangles)
    rotates it left 8 to put GX's R,G,B,A byte order on the bus. */
 typedef unsigned int RgbaColor;
-/* A vertex for the indexed-triangle writer fn_802C8DB8: position (pos),
+/* A vertex for the indexed-triangle writer DrawList_SubmitTriangles: position (pos),
    colour (w) and one texture coordinate (a = S, b = T). */
 typedef struct { float pos[3]; RgbaColor w; float a, b; } Elem_801720FC;
 typedef struct { float m[12]; float v[3]; } Fn8017431CCam;
@@ -322,7 +322,7 @@ void fn_801720FC(float *__restrict arg0, int arg1, float arg2) {
     extern double lbl_80561A60;
     extern unsigned short lbl_802F9520[];
     extern void fn_802C8BD0(int);
-    extern void fn_802C8DB8(void *, int, void *, int);
+    extern void DrawList_SubmitTriangles(void *, int, void *, int);
     extern void DrawList_RestoreNormalMode(void);
     struct {
         unsigned short s[6];
@@ -405,7 +405,7 @@ void fn_801720FC(float *__restrict arg0, int arg1, float arg2) {
     L.s[4] = *src++;
     L.s[5] = *src++;
     fn_802C8BD0(*(int *)&lbl_8055E3A8);
-    fn_802C8DB8(L.e, 5, L.s, 6);
+    DrawList_SubmitTriangles(L.e, 5, L.s, 6);
     DrawList_RestoreNormalMode();
     t = L.e[0].w; *(volatile unsigned int *)&L.e[0].w = t & 0x3FFFFFFF;
     t = L.e[1].w; *(volatile unsigned int *)&L.e[1].w = t & 0x3FFFFFFF;
@@ -413,7 +413,7 @@ void fn_801720FC(float *__restrict arg0, int arg1, float arg2) {
     t = L.e[3].w; *(volatile unsigned int *)&L.e[3].w = t & 0x3FFFFFFF;
     t = L.e[4].w; *(volatile unsigned int *)&L.e[4].w = t & 0x3FFFFFFF;
     fn_802C8BD0(-1);
-    fn_802C8DB8(L.e, 5, L.s, 6);
+    DrawList_SubmitTriangles(L.e, 5, L.s, 6);
     DrawList_RestoreNormalMode();
 }
 #pragma scheduling on

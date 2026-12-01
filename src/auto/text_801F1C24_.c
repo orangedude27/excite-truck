@@ -917,7 +917,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
     extern int fn_80144DAC();
     extern void fn_801BFD34(void *,void *,void *);
     extern void fn_802C8BD0(int);
-    extern void fn_802C8DB8(void *,int,void *,int);
+    extern void DrawList_SubmitTriangles(void *,int,void *,int);
     extern void DrawList_RestoreNormalMode(void);
     unsigned int vertices[4][6];
     float matrix[12];
@@ -964,7 +964,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
         fn_801BFD34(vertices[2],GXInitLightAttnA_80144B44(t3,lbl_80562F60,lbl_80562F48,lbl_80562F40),matrix);
         fn_801BFD34(vertices[3],GXInitLightAttnA_80144B44(t4,lbl_80562F64,lbl_80562F48,lbl_80562F40),matrix);
         fn_802C8BD0(*(int *)((char *)arg0+4));
-        fn_802C8DB8(vertices,4,indices,6);
+        DrawList_SubmitTriangles(vertices,4,indices,6);
         DrawList_RestoreNormalMode();
         p=*(void **)((char *)p+12);
     }
@@ -1797,45 +1797,45 @@ __declspec(section ".data") extern int lbl_8033AAA8, lbl_8033AA60;
 #pragma small_data off
 #pragma pop
 #pragma cplusplus on
-extern "C" void fn_801F4378(void *arg0, int arg1, void *arg2, int arg3) {
+extern "C" void fn_801F4378(void *arg0, int arg1, void *arg2, int arg3, int arg4) {
     struct Dummy {
         virtual void v0() = 0;
         virtual void v1() = 0;
         virtual void v2() = 0;
-        virtual void v3() = 0;
-        virtual void v4() = 0;
         virtual void v5() = 0;
+        virtual void v4() = 0;
+        virtual void v3() = 0;
         virtual void v6() = 0;
         virtual void v7() = 0;
         virtual void v8() = 0;
         virtual void v9() = 0;
         virtual void v10() = 0;
         virtual void v11() = 0;
-        virtual void v12() = 0;
         virtual void v13() = 0;
+        virtual void v12() = 0;
         virtual void v14() = 0;
         virtual void v15() = 0;
         virtual void v16() = 0;
         virtual float get(int) = 0;
     };
+    unsigned value;
     int count;
-    int value;
     void *path;
     void *obj;
-    void *newobj;
+    register void *newobj;
     void *item;
     float f;
 
-    path = (char *)arg2 + 0x2C;
     obj = *(void **)((char *)arg0 + 4);
-    if (obj == 0) {
+    path = (char *)arg2 + 0x2C;
+    if (!obj) {
         newobj = fn_801284F8(0x108, (void *)&lbl_8033AAA8);
-        if (newobj != 0) {
+        if (newobj) {
             *(void **)newobj = (void *)&lbl_8033AA60;
             *(int *)((char *)newobj + 0x104) = 0;
             *(void **)((char *)arg0 + 4) = newobj;
-            MlistAddDrawEntry(arg1, newobj);
         }
+        MlistAddDrawEntry(arg1, newobj);
     }
     obj = *(void **)((char *)arg0 + 4);
     value = *(int *)((char *)arg2 + 4);
@@ -1847,7 +1847,7 @@ extern "C" void fn_801F4378(void *arg0, int arg1, void *arg2, int arg3) {
     *(float *)((char *)arg2 + 0xC) = f;
     *(float *)((char *)arg2 + 0x10) = f;
     item = fn_802AE414(path);
-    if (item != 0) {
+    if (item) {
         *(float *)((char *)arg2 + 0xC) = ((Dummy *)item)->get((int)&lbl_8055B150);
         *(float *)((char *)arg2 + 0x10) = ((Dummy *)item)->get((int)&lbl_8055B148);
     }

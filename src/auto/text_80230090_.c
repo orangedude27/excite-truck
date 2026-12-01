@@ -134,7 +134,7 @@ struct Quad {
     extern s32 fn_80230B9C(u32);                                  // colour id -> packed RGBA
     extern void fn_80230C9C(f32 *, f32 *, f32, f32, f32);         // wrap a span into the screen box
     extern void fn_80231380(void *, s32, f32, f32, f32, f32, f32);// fill one vertex
-    extern void fn_802C8DB8(void *, s32, u16 *, s32);             // draw indexed quads
+    extern void DrawList_SubmitTriangles(void *, s32, u16 *, s32);             // draw indexed quads
     extern void DrawList_RestoreNormalMode(void);                                // flush the draw
     extern f32 lbl_80563618, lbl_8056361C, lbl_80563620, lbl_80563624, lbl_80563628;
     extern struct QuadIndices lbl_802F9FC0, lbl_802F9FCC;
@@ -164,14 +164,14 @@ struct Quad {
         fn_80231380(quad.wrappedVertex[2],colorId,copyLeft,copyBottom,z,QUAD_TEX_EMPTY,QUAD_TEX_FULL);
         fn_80231380(quad.wrappedVertex[3],colorId,copyRight,copyBottom,z,QUAD_TEX_FULL,QUAD_TEX_FULL);
         quad.wrappedIndices=QUAD_INDICES_WRAPPED;
-        fn_802C8DB8(quad.wrappedVertex,4,quad.wrappedIndices.index,6);
+        DrawList_SubmitTriangles(quad.wrappedVertex,4,quad.wrappedIndices.index,6);
     }
     fn_80231380(quad.vertex[0],colorId,quad.left,quad.top,z,QUAD_TEX_EMPTY,QUAD_TEX_EMPTY);
     fn_80231380(quad.vertex[1],colorId,quad.right,quad.top,z,QUAD_TEX_FULL,QUAD_TEX_EMPTY);
     fn_80231380(quad.vertex[2],colorId,quad.left,quad.bottom,z,QUAD_TEX_EMPTY,QUAD_TEX_FULL);
     fn_80231380(quad.vertex[3],colorId,quad.right,quad.bottom,z,QUAD_TEX_FULL,QUAD_TEX_FULL);
     quad.indices=QUAD_INDICES;
-    fn_802C8DB8(quad.vertex,4,quad.indices.index,6);
+    DrawList_SubmitTriangles(quad.vertex,4,quad.indices.index,6);
     DrawList_RestoreNormalMode();
 }
 #pragma pop
@@ -339,7 +339,7 @@ void drawTextWithYWrap(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
 extern "C" void drawSolidRect(u32 color, f32 left, f32 top, f32 right, f32 bottom, f32 depth);
 extern "C" void fn_802C8B98(s32, s32);      // begin a draw into a display list
 extern "C" void DrawList_RestoreNormalMode(void);          // end the draw
-extern "C" void fn_802C8DB8(void *, s32, u16 *, s32); // submit verts: verts, count, indices, index count
+extern "C" void DrawList_SubmitTriangles(void *, s32, u16 *, s32); // submit verts: verts, count, indices, index count
 extern "C" void fn_80231380(void *, s32, f32, f32, f32, f32, f32); // fill one vertex: colour, x, y, z, s, t
 extern "C" s32 fn_80230B9C(u32);            // RGBA colour -> packed, RGB scaled by the global brightness
 extern "C" f32 lbl_80563614;                // .sdata2: 0.0f
@@ -369,7 +369,7 @@ void drawSolidRect(u32 color, f32 left, f32 top, f32 right, f32 bottom, f32 dept
         quad.indices[4] = *indexList++;
         quad.indices[5] = *indexList++;
     }
-    fn_802C8DB8(quad.vertex, 4, quad.indices, 6);
+    DrawList_SubmitTriangles(quad.vertex, 4, quad.indices, 6);
     DrawList_RestoreNormalMode();
 }
 #pragma scheduling on
@@ -679,7 +679,7 @@ void fn_80231094(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
 void drawTexturedQuad(void *drawCtx, s32 texParam, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, f32 v1) {
     extern void fn_802C8B98(s32, s32);
     extern void DrawList_RestoreNormalMode(void);
-    extern void fn_802C8DB8(void *, s32, u16 *, s32);
+    extern void DrawList_SubmitTriangles(void *, s32, u16 *, s32);
     extern void fn_80231380(void *, s32, f32, f32, f32, f32, f32);
     extern s32 fn_80230B9C(u32);
     extern f32 lbl_80563614;
@@ -706,7 +706,7 @@ void drawTexturedQuad(void *drawCtx, s32 texParam, f32 x, f32 y, f32 w, f32 h, f
     fn_80231380(frame.sp50, state, x, y - h, zero, u0, v1);
     fn_80231380(frame.sp68, state, x + w, y - h, zero, u1, v1);
     frame.indices = sQuadIndices;
-    fn_802C8DB8(frame.sp20, 4, frame.indices.idx, 6);
+    DrawList_SubmitTriangles(frame.sp20, 4, frame.indices.idx, 6);
     DrawList_RestoreNormalMode();
 }
 #pragma pop

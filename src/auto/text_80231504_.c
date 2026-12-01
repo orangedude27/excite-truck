@@ -633,58 +633,69 @@ extern void fn_80233E34(s32 *, s32, s32);
 extern void fn_80233EBC(void);
 extern void fn_80233EC0(void *, s32, f32, f32, f32, f32, f32, f32);
 #pragma opt_peephole off
-void fn_80232040(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
-                 f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
-    s32 sp14;
-    f32 sp10;
-    f32 spC;
-    s32 sp8;
-    f32 temp_f31;
-    f32 rate;
-    s32 var_r31;
-    s32 temp_r30;
-    u8 *var_r29;
-    s32 var_r5;
-    f32 tmpRate;
-    sp8 = (s32)arg0;
-    spC = farg0;
-    sp10 = farg1;
-    sp14 = arg2;
-    lbl_8055F074 = (arg2 == 0xFF000000);
-    ((void (*)(u8 **, u8 **))fn_80232024)((u8 **)&sp8, (u8 **)&sp14);
-    var_r31 = 1;
-    if (*(u32 *)((u8 *)arg1 + 8) != 0)
-        var_r31 = 2;
-    rate = *(f32 *)((u8 *)fn_8022EDC4() + 0x38);
-    tmpRate = (f32)((u8 *)arg1)[4] * farg2;
-    temp_f31 = tmpRate * rate;
-    applyTextAlignmentOffset((u8 *)sp8, (u8 *)arg1, &spC, &sp10, arg3, farg2, farg4);
-    while (var_r31 > 0) {
-        var_r5 = sp14;
-        temp_r30 = (var_r31 == 2);
-        var_r29 = (u8 *)arg1;
-        if (temp_r30 != 0) {
-            var_r29 = *(u8 **)((u8 *)arg1 + 8);
-            var_r5 = fn_80231718(var_r5);
-        }
-        if (arg4 != 0) {
-            ((void (*)(s32 *, s32))fn_80233E34)((s32 *)var_r29, arg4);
-        } else {
-            fn_80233DD8((s32 *)var_r29, var_r5);
-        }
-        rate = *(f32 *)((u8 *)fn_8022EDC4() + 0x38);
-        {
-            f32 rateProduct = farg2 * rate;
-            ((void (*)(u8 *, u8 *, f32, f32, f32, f32, f32, f32, f32))lbl_8055B9A8)(
-                (u8 *)sp8, var_r29, spC, sp10, farg3, temp_f31, rateProduct, farg4, farg5);
-        }
-        fn_80233EBC();
-        if (temp_r30 != 0)
-            fn_80231ADC();
-        else
-            fn_80231780((void *)arg4);
-        var_r31 -= 1;
+void fn_80232040(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5)
+{
+  s32 sp14;
+  f32 sp10;
+  f32 spC;
+  s32 sp8;
+  f32 temp_f31;
+  f32 rate;
+  f32 tmpRate;
+  s32 var_r31;
+  s32 temp_r30;
+  u8 *var_r29;
+  u32 var_r5;
+  sp8 = (s32) arg0;
+  spC = farg0;
+  sp10 = farg1;
+  sp14 = arg2;
+  lbl_8055F074 = arg2 == 0xFF000000;
+  ((void (*)(u8 **, u8 **)) fn_80232024)((u8 **) (&sp8), (u8 **) (&sp14));
+  var_r31 = 1;
+  if ((*((u32 *) (((u8 *) arg1) + 8))) != 0)
+  {
+    var_r31 = 2;
+  }
+  rate = *((f32 *) (((u8 *) fn_8022EDC4()) + 0x38));
+  tmpRate = ((f32) ((u8 *) arg1)[4]) * farg2;
+  temp_f31 = tmpRate * rate;
+  fn_80233BF0((u8 *) sp8, (u8 *) arg1, &spC, &sp10, arg3, farg2, farg4);
+  while (var_r31 > (0 * 0))
+  {
+    var_r5 = sp14;
+    temp_r30 = var_r31 == 2;
+    var_r29 = (u8 *) arg1;
+    if (temp_r30 != 0)
+    {
+      var_r29 = *((u8 **) (((u8 *) arg1) + 8));
+      var_r5 = fn_80231718(var_r5);
     }
+    if (arg4 != 0)
+    {
+      ((void (*)(s32 *, s32)) fn_80233E34)((s32 *) var_r29, arg4);
+    }
+    else
+    {
+      fn_80233DD8((s32 *) var_r29, var_r5 & 0xFFFF);
+    }
+    rate = *((f32 *) (((u8 *) fn_8022EDC4()) + 0x38));
+    {
+      f32 rateProduct = farg2 * rate;
+      ((void (*)(u8 *, u8 *, f32, f32, f32, f32, f32, f32, f32)) lbl_8055B9A8)((u8 *) sp8, var_r29, spC, sp10, farg3, temp_f31, rateProduct, farg4, farg5);
+    }
+    fn_80233EBC();
+    if (temp_r30 != 0)
+    {
+      fn_80231ADC();
+    }
+    else
+    {
+      fn_80231780((void *) arg4);
+    }
+    var_r31 -= 1;
+  }
+
 }
 
 void fn_802321D8(void) {
@@ -1378,7 +1389,7 @@ void fn_802339A8(f32 x, s32 font, f32 y, s32 color, f32 spacing, f32 scale, s32 
 }
 
 extern void fn_80231380(void *, s32, f32, f32, f32, f32, f32); /* fill a 0x18-byte vertex: x, y, z, colour, u, v */
-extern void fn_802C8DB8(void *, s32, u16 *, s32, s32, s32, s32, s32);
+extern void DrawList_SubmitTriangles(void *, s32, u16 *, s32, s32, s32, s32, s32);
 typedef struct IndexList_802F9FF0 { u16 idx[6]; } IndexList_802F9FF0; /* quad triangles (0,1,3) and (0,3,2) */
 extern IndexList_802F9FF0 lbl_802F9FF0; /* shared quad index list for glyph billboards */
 #pragma push
@@ -1408,7 +1419,7 @@ void fn_80233AA4(void *fontArg, s32 glyphIndex, f32 x0, f32 y0, f32 x1, f32 y1, 
         glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
         fn_80231380(vertex11, glyphInfo[1], x1, y1, z, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x18)));
         indices = lbl_802F9FF0;
-        ((void (*)(void *, s32, u16 *, s32))fn_802C8DB8)(vertex00, 4, indices.idx, 6);
+        ((void (*)(void *, s32, u16 *, s32))DrawList_SubmitTriangles)(vertex00, 4, indices.idx, 6);
     }
 }
 #pragma pop
@@ -1520,7 +1531,7 @@ void fn_80233EC0(void *arg0, s32 glyphIndex, f32 x0, f32 y0, f32 z0, f32 x1, f32
     glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
     fn_80231380(out3, glyphInfo[1], x1, y1, z1, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x10)));
     indices = lbl_802F9FFC;
-    ((void (*)(void *, s32, u16 *, s32)) fn_802C8DB8)(out0, 4, indices.idx, 6);
+    ((void (*)(void *, s32, u16 *, s32)) DrawList_SubmitTriangles)(out0, 4, indices.idx, 6);
   }
 }
 

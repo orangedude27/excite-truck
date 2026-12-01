@@ -19,7 +19,7 @@ extern void DrawList_setViewport(int, int, int, int);
 extern void HomeMenu_applySavedFade(int);
 extern void fn_802C8BD0(int, unsigned short, unsigned short, unsigned short, unsigned short, unsigned short, float, float);
 extern void DrawList_RestoreNormalMode(void);
-extern void fn_802C8DB8(float*, int, unsigned short*, int);
+extern void DrawList_SubmitTriangles(float*, int, unsigned short*, int);
 extern void setCameraProjection(float, float, float);
 extern int RegisterTextureByName(void*, int);
 extern void fn_802CAC54(int);
@@ -123,7 +123,7 @@ void fn_8024BE04(void) {
         idx[4] = tbl[4];
         idx[5] = tbl[5];
         fn_802C8BD0(h, tbl[4], tbl[3], tbl[2], tbl[1], tbl[0], v[2].z, v[0].z);
-        fn_802C8DB8((float*)v, 4, idx, 6);
+        DrawList_SubmitTriangles((float*)v, 4, idx, 6);
         DrawList_RestoreNormalMode();
         DrawList_shutdown();
         fn_802C2B48();
