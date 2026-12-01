@@ -6,7 +6,7 @@ void fn_802E6CA4(int);
 int fn_802E6CA8(void);
 
 void fn_8023B5EC(void);
-void fn_8023D7CC(void);
+void InitMenuSelectionState(void);
 void fn_8023D70C(void);
 #pragma dont_inline on
 /* Kick off the memory-card save flow: invoke the two card hooks (the second
@@ -22,7 +22,7 @@ void fn_8023B5EC(void) {
    and menu option defaults. */
 void fn_8023B618(void) {
     fn_8023B5EC();
-    fn_8023D7CC();
+    InitMenuSelectionState();
     fn_8023D70C();
 }
 
