@@ -1790,10 +1790,8 @@ int fn_801D6630(int object, int deleteFlag) {
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma cplusplus on
-/* Read an effect's parameters from a config/param object and fill a 0x34-byte
- * record: length and delay converted from seconds to frames at 59.94 fps, the
- * "loc" and "v" vectors, the effect id, and the run_solo flag. */
-extern "C" int initEffectRecordFromConfig(void *out, void *object) {
+/* Reads effect length/delay/location/velocity/id/run_solo from a config object and initializes a 0x34-byte effect record (times converted to frames at 59.94 fps). */
+extern "C" int initEffectRecordFromConfig(void *effectRecord, void *config) {
     extern char lbl_80338798[];  /* "run_solo" */
     extern char lbl_803387B8[];  /* "effect_id" */
     extern char lbl_8055ACB0;    /* "length" */
@@ -1820,30 +1818,30 @@ extern "C" int initEffectRecordFromConfig(void *out, void *object) {
         virtual unsigned char flag(char *, int);
         virtual Vec3 vector(char *);
     };
-    Dummy *obj = (Dummy *)object;
+    Dummy *configObj = (Dummy *)config;
     float lengthSeconds;
     float delaySeconds;
     float framesPerSecond;
-    lengthSeconds = obj->value(&lbl_8055ACB0, 0.0f);
-    delaySeconds = obj->value(&lbl_8055ACB8, 0.0f);
+    lengthSeconds = configObj->value(&lbl_8055ACB0, 0.0f);
+    delaySeconds = configObj->value(&lbl_8055ACB8, 0.0f);
     framesPerSecond = lbl_80562B0C;
-    *(int *)((char *)out + 8) = (int)(framesPerSecond * lengthSeconds);
-    *(int *)((char *)out + 0xC) = (int)(framesPerSecond * delaySeconds);
+    *(int *)((char *)effectRecord + 8) = (int)(framesPerSecond * lengthSeconds);
+    *(int *)((char *)effectRecord + 0xC) = (int)(framesPerSecond * delaySeconds);
     {
-        const Vec3 &location = obj->vector(&lbl_8055ACD0);
-        *(float *)((char *)out + 0x14) = location.x;
-        *(float *)((char *)out + 0x18) = location.y;
-        *(float *)((char *)out + 0x1C) = location.z;
+        const Vec3 &location = configObj->vector(&lbl_8055ACD0);
+        *(float *)((char *)effectRecord + 0x14) = location.x;
+        *(float *)((char *)effectRecord + 0x18) = location.y;
+        *(float *)((char *)effectRecord + 0x1C) = location.z;
     }
     {
-        const Vec3 &velocity = obj->vector(&lbl_8055ACD4);
-        *(float *)((char *)out + 0x20) = velocity.x;
-        *(float *)((char *)out + 0x24) = velocity.y;
-        *(float *)((char *)out + 0x28) = velocity.z;
+        const Vec3 &velocity = configObj->vector(&lbl_8055ACD4);
+        *(float *)((char *)effectRecord + 0x20) = velocity.x;
+        *(float *)((char *)effectRecord + 0x24) = velocity.y;
+        *(float *)((char *)effectRecord + 0x28) = velocity.z;
     }
-    *(int *)((char *)out + 0x2C) = obj->id(lbl_803387B8);
-    *(unsigned char *)((char *)out + 0x30) = obj->flag(lbl_80338798, 0);
-    *(int *)((char *)out + 4) = 1;
+    *(int *)((char *)effectRecord + 0x2C) = configObj->id(lbl_803387B8);
+    *(unsigned char *)((char *)effectRecord + 0x30) = configObj->flag(lbl_80338798, 0);
+    *(int *)((char *)effectRecord + 4) = 1;
     return 1;
 }
 #pragma pop
