@@ -1629,68 +1629,93 @@ extern float lbl_8056247C, lbl_805624AC, lbl_80562510;
 extern void fn_801C2694(void *, int *, float *, float *, float *, float *, float *, float, float);
 extern void fn_801796CC(int, void *, int);
 #pragma scheduling invalid_target
-void fn_801ACF94(void) {
-    char sp8[0x34];
-    char sp3c[0x54];
-    char sp90[0xED0];
-    void **obj;
-    int i, j, zero, first, last, count, off;
-    void *root;
-    void *a;
-    void *o;
-    float *base, *dst, *src;
-    float fill, special, tail, x, y, z;
-    root = (void *)lbl_8055E5F0;
-    if (root != 0) {
-        fill = lbl_8056247C;
-        special = lbl_805624AC;
-        tail = lbl_80562510;
-        *(int *)sp8 = 0x13C;
-        ((float *)sp8)[1] = fill; ((float *)sp8)[2] = fill;
-        ((float *)sp8)[3] = fill; ((float *)sp8)[4] = fill;
-        ((float *)sp8)[5] = fill; ((float *)sp8)[6] = fill;
-        ((float *)sp8)[7] = fill; ((float *)sp8)[8] = special;
-        ((float *)sp8)[9] = fill; ((float *)sp8)[10] = fill;
-        ((float *)sp8)[11] = tail; ((float *)sp8)[12] = fill;
-        fn_801C2694(root, (int *)sp90, (float *)sp8,
-                    (float *)(sp8 + 0x28), (float *)(sp8 + 0x1C),
-                    (float *)(sp8 + 0x10), (float *)(sp8 + 4),
-                    special, fill);
-        obj = (void **)lbl_80435628;
-        j = 0;
-        zero = 0;
-        while (j < lbl_8055E5EC) {
-            o = *obj;
-            a = *(void **)((char *)o + 0x23C);
-            if (a != 0) {
-                first = *(int *)((char *)a + 0x254);
-                base = (float *)(sp90);
-                last = *(int *)((char *)o + 0x254);
-                dst = (float *)sp3c;
-                off = first * 12;
-                *(int *)dst = zero;
-                count = last - first + 1;
-                *(int *)((char *)dst + 4) = j;
-                *(int *)(sp3c + 8) = count;
-                src = (float *)((char *)base + off);
-                i = 0;
-                while (i < *(int *)(sp3c + 8)) {
-                    x = src[0];
-                    i++;
-                    y = src[1];
-                    dst[3] = x;
-                    z = src[2];
-                    src += 3;
-                    dst[4] = y;
-                    dst[5] = z;
-                    dst += 3;
-                }
-                fn_801796CC(6, sp3c, 0x54);
-            }
-            obj++;
-            j++;
+void fn_801ACF94(void)
+{
+  char sp8[0x34];
+  char sp3c[0x54];
+  float *src;
+  char sp90[0xED0];
+  void **obj;
+  int i;
+  int j;
+  int zero;
+  int last;
+  int count;
+  int off;
+  void *root;
+  void *a;
+  void *o;
+  float *base;
+  float *dst;
+  float fill;
+  float special;
+  float tail;
+  float x;
+  float y;
+  float z;
+  root = (void *) lbl_8055E5F0;
+  if (root != 0)
+  {
+    fill = lbl_8056247C;
+    special = lbl_805624AC;
+    tail = lbl_80562510;
+    *((int *) sp8) = 0x13C;
+    ((float *) sp8)[1] = fill;
+    ((float *) sp8)[2] = fill;
+    ((float *) sp8)[3] = fill;
+    ((float *) sp8)[4] = fill;
+    ((float *) sp8)[5] = fill;
+    ((float *) sp8)[6] = fill;
+    ((float *) sp8)[7] = fill;
+    ((float *) sp8)[8] = special;
+    ((float *) sp8)[9] = fill;
+    ((float *) sp8)[10] = fill;
+    ((float *) sp8)[11] = tail;
+    ((float *) sp8)[12] = fill;
+    fn_801C2694(root, (int *) sp90, (float *) sp8, (float *) (sp8 + 0x28), (float *) (sp8 - (-0x1C)), (float *) (sp8 + 0x10), (float *) (sp8 + 4), special, fill);
+    obj = (void **) lbl_80435628;
+    j = 0;
+    zero = 0;
+    while (j < lbl_8055E5EC)
+    {
+      o = *obj;
+      a = *((void **) (((char *) o) + 0x23C));
+      if (a != 0)
+      {
+    int first;
+    int temp;
+        temp = *((int *) (((char *) o) + 0x254));
+        first = *((int *) (((char *) a) + 0x254));
+        base = (float *) sp90;
+        last = temp;
+        dst = (float *) sp3c;
+        off = first * 12;
+        *((int *) dst) = zero;
+        count = (last - first) + 1;
+        *((int *) (((char *) ((float *) sp3c)) + 4)) = j;
+        *((int *) (sp3c + 8)) = count;
+        src = (float *) (((char *) base) + off);
+        i = 0;
+        while (i < (*((int *) (sp3c + 8))))
+        {
+          x = src[0];
+          i++;
+          y = src[1];
+          dst[3] = x;
+          z = src[2];
+          src += 3;
+          dst[4] = y;
+          dst[5] = z;
+          dst += 3;
         }
+
+        fn_801796CC(6, sp3c, 0x54);
+      }
+      obj++;
+      j++;
     }
+
+  }
 }
 /* A spring between a point of a rigid body (+0x34) and a target point: a fixed
    world point (+0x00) when there is no second body (+0x0C == 0), or that body's
