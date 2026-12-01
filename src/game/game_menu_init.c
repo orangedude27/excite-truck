@@ -88,7 +88,7 @@ extern void fn_8023EEF8(void);
 extern void fn_8023F2C4(void);
 extern void fn_8023ED30(void);
 extern void InitMenuSelectionState(void);
-extern void fn_8023D70C(void);
+extern void PrepareMenuSelectionLookup(void);
 extern void fn_8023BFBC(int, int);
 extern void fn_8012E81C(void*);
 extern void fn_80127464(void);
@@ -367,7 +367,7 @@ int resolveMenuEntry(const char *menuName)
     /* Resolve a menu selection string by contest ('$'/'@'), track name, or menu name, then launch the matched entry. */
     fn_80127434();
     InitMenuSelectionState();
-    fn_8023D70C();
+    PrepareMenuSelectionLookup();
     SaveMenuFlag(&savedMenuActiveFlag);
     entryIndex = 0;
     eventIndex = fn_80012818();

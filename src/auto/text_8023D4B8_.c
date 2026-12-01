@@ -194,7 +194,7 @@ void fn_8023D704(long scheme) {
 
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void fn_8023D70C(void) {
+void PrepareMenuSelectionLookup(void) {
     /* Initialize five menu option byte fields (offsets 0x368,0x378,0x38C,0x3A0,0x3B0) to defaults over five entries. */
     register long valueSize;
     register char *optionBase = gControlOptions;
