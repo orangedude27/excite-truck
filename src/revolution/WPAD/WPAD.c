@@ -3517,18 +3517,18 @@ s32 WPADiSendGameInfoReport(s32 chan, WPADGameInfo *pCommand)
 #define WPADiInitInternal fn_8005EB44
 #define WPADiInitialize fn_8005EB44
 
-// WPADInit (internal): register shutdown, start WUD, power the sensor bar,
-// reset controller state, load SC settings, and start the 1 ms manager alarm.
+// Initialize WPAD internals: register shutdown, start WUD, power sensor bar,
+// reset per-channel state, load SC settings, and start the 1ms manager alarm.
 void fn_8005EB44(void) {
     register u8* pWpd asm("r29");    // &(_wpd[chan])
     register u8* pWpdcb asm("r28");  // &(_wpdcb[chan])
     register u8* pActive asm("r27"); // &(_chan_active_state[chan])
     register s32 chan asm("r26");
     register s32 zero asm("r30") = 0;
-    s32 idx;
-    u8 dpdSens;
-    u8 speakerVol;
-    BOOL intrEnabled;
+    s32 devIdx;
+    u8 dpdSensibility;
+    u8 speakerVolume;
+    BOOL enabledInterrupts;
 
     if (!_regShutdown) {
         OSRegisterShutdownFunction(&wpd_shutdown_info);
@@ -3539,12 +3539,12 @@ void fn_8005EB44(void) {
         return;
     }
 
-    intrEnabled = OSDisableInterrupts();
+    enabledInterrupts = OSDisableInterrupts();
     IPC_HW_REGS_PPC[IPC_GPIO1BOUT] |= GPIO_SENSORBAR; // sensor bar power on
-    OSRestoreInterrupts(intrEnabled);
+    OSRestoreInterrupts(enabledInterrupts);
 
-    for (idx = 0; idx < WUD_MAX_DEV_ENTRY; idx++) {
-        _dev_handle_index[idx] = WUD_DEV_HANDLE_INVALID;
+    for (devIdx = 0; devIdx < WUD_MAX_DEV_ENTRY; devIdx++) {
+        _dev_handle_index[devIdx] = WUD_DEV_HANDLE_INVALID;
     }
 
     DBPrintf_80068D68(wpd_init_msg);
@@ -3569,23 +3569,23 @@ void fn_8005EB44(void) {
     _gamecode = OSGetAppGamename();
     _gametype = OSGetAppType();
 
-    dpdSens = SCGetBtDpdSensibility();
-    if (dpdSens < WPAD_MIN_DPD_SENS) {
-        dpdSens = WPAD_MIN_DPD_SENS;
+    dpdSensibility = SCGetBtDpdSensibility();
+    if (dpdSensibility < WPAD_MIN_DPD_SENS) {
+        dpdSensibility = WPAD_MIN_DPD_SENS;
     }
-    if (dpdSens > WPAD_MAX_DPD_SENS) {
-        dpdSens = WPAD_MAX_DPD_SENS;
+    if (dpdSensibility > WPAD_MAX_DPD_SENS) {
+        dpdSensibility = WPAD_MAX_DPD_SENS;
     }
-    _dpdSensitivity = dpdSens;
+    _dpdSensitivity = dpdSensibility;
 
     _sensorBarPos = (SCGetWpadSensorBarPosition() == SC_SENSOR_BAR_TOP);
     _rumble = (SCGetWpadMotorMode() == 1);
 
-    speakerVol = SCGetWpadSpeakerVolume();
-    if (speakerVol > WPAD_MAX_SPEAKER_VOLUME) {
-        speakerVol = WPAD_MAX_SPEAKER_VOLUME;
+    speakerVolume = SCGetWpadSpeakerVolume();
+    if (speakerVolume > WPAD_MAX_SPEAKER_VOLUME) {
+        speakerVolume = WPAD_MAX_SPEAKER_VOLUME;
     }
-    _speakerVolume = speakerVol;
+    _speakerVolume = speakerVolume;
 
     WUDSetHidConnCallback(WPADiConnCallback);
     WUDSetHidRecvCallback(WPADiRecvCallback);
