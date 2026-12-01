@@ -1272,8 +1272,8 @@ extern "C" u32 GetCharWidths__Q46nw4hbm2ut6detail11ResFontBaseCFUs(void *self, u
     u32 t;
     int a, b, c, d, e, f;
     u8 *info, *map, *width, *entry;
-    u16 g;
     u16 glyph;
+    u16 g;
 
     a = 1; b = 1; c = 1; d = 1; e = 1; f = 1;
     t = value & 0xFF000000U;
@@ -1359,10 +1359,7 @@ haveGlyph:
 
     info = *(u8 **)((char *)self + 0x14);
     width = *(u8 **)(info + 0xC);
-    {
-        struct DefaultWidths { u16 first; u16 last; u8 data[2]; };
-        entry = (u8 *)&((struct DefaultWidths *)(info + 4))->first;
-    }
+    entry = info + 4;
     while (width) {
         if (*(u16 *)width <= glyph && glyph <= *(u16 *)(width + 2)) {
             u32 w = (u32)width;
@@ -1659,7 +1656,6 @@ extern "C" s32 fn_8010C7EC(s32 object, s32 deleteFlag) {
     return object;
 }
 
-#pragma optimization_level 2
 extern "C" s32 fn_8010C82C(s32 arg0, s32 arg1, void *arg2) {
  extern const char lbl_80329458[]; extern void Panic__Q26nw4hbm2dbFPCciPCce(const char*,int,const char*,...);
  extern f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(s32), GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80105C2C(s32), GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(s32), GetFontWidth__Q36nw4hbm2ut10CharWriterCFv(s32), GetLineHeight__Q36nw4hbm2ut10CharWriterCFv(s32);
@@ -1971,67 +1967,247 @@ extern "C" f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(void *);
 extern "C" f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(void *);
 extern "C" f32 CharWriter_Printf(void *writer, const char *fmt, ...) {
     extern void SetCursor__Q36nw4hbm2ut10CharWriterFff(void *, f32, f32);
+    extern void fn_801033F0(void *, unsigned int);
+    /* The writer as the stack copy needs it (same shape as charWriterWriteString). */
+    struct WriterCopy {
+        u8 prefix[0x20];
+        u32 word20;
+        u32 scaleX;
+        u32 scaleY;
+        u32 cursorX;
+        u32 cursorY;
+        u32 word34;
+        u32 minFilter;
+        u32 magFilter;
+        u8 bytes40[4];
+        f32 float44;
+        u32 word48;
+        f32 float4C;
+        f32 float50;
+        u32 word54;
+        u32 word58;
+        u32 word5C;
+    };
+    register const char *file = lbl_80329530;
+    register char *buf;
+    register int length;
+    register u32 writerTop;
+    register u32 fmtTop;
+    register u32 bufTop;
+    /* NW4HBM_ASSERT_VALID_PTR(this): one flag per window of the Wii's address
+     * map, all six believed at first; the checks walk down from MEM1 to the IO
+     * window and the last flag left is the answer. */
+    register s32 inIO = 1;
+    register s32 inD0 = 1;
+    register s32 inC1 = 1;
+    register s32 inC0 = 1;
+    register s32 inMem2 = 1;
+    register s32 inMem1 = 1;
     va_list args;
-    char *buf;
-    int len;
-    unsigned char copy[0x60];
-    int i, w, v1, v2, v3, v4, v5, v6;
-    float fw, fx, fy;
-    const char *base = lbl_80329530;
-    w = (int)writer;
-    v1 = 1; v2 = 1; v3 = 1; v4 = 1; v5 = 1; v6 = 1;
-    if ((u32)(w & 0xFF000000) != 0x80000000U && (u32)(w & 0xFF800000) != 0x81000000U) v6 = 0;
-    if (v6 == 0 && (u32)(w & 0xF8000000) != 0x90000000U) v5 = 0;
-    if (v5 == 0 && (u32)(w & 0xFF000000) != 0xC0000000U) v4 = 0;
-    if (v4 == 0 && (u32)(w & 0xFF800000) != 0xC1000000U) v3 = 0;
-    if (v3 == 0 && (u32)(w & 0xF8000000) != 0xD0000000U) v2 = 0;
-    if (v2 == 0 && (u32)(w & 0xFFFFC000) != 0xE0000000U) v1 = 0;
-    if (v1 == 0) Panic__Q26nw4hbm2dbFPCciPCce(base + 0x30, 0x28A, base + 0x48, w);
-    v1 = 1; v2 = 1; v3 = 1; v4 = 1; v5 = 1; v6 = 1;
-    if ((u32)((int)fmt & 0xFF000000) != 0x80000000U && (u32)((int)fmt & 0xFF800000) != 0x81000000U) v6 = 0;
-    if (v6 == 0 && (u32)((int)fmt & 0xF8000000) != 0x90000000U) v5 = 0;
-    if (v5 == 0 && (u32)((int)fmt & 0xFF000000) != 0xC0000000U) v4 = 0;
-    if (v4 == 0 && (u32)((int)fmt & 0xFF800000) != 0xC1000000U) v3 = 0;
-    if (v3 == 0 && (u32)((int)fmt & 0xF8000000) != 0xD0000000U) v2 = 0;
-    if (v2 == 0 && (u32)((int)fmt & 0xFFFFC000) != 0xE0000000U) v1 = 0;
-    if (v1 == 0) Panic__Q26nw4hbm2dbFPCciPCce(base + 0x30, 0x28B, base + 0xC0, (int)fmt);
+
+    writerTop = (u32)writer & 0xFF000000U;
+    if ((writerTop != 0x80000000U) &&
+        (((u32)writer & 0xFF800000U) != 0x81000000U)) {
+        inMem1 = 0;
+    }
+    if ((inMem1 == 0) && (((u32)writer & 0xF8000000U) != 0x90000000U)) {
+        inMem2 = 0;
+    }
+    if ((inMem2 == 0) && (writerTop != 0xC0000000U)) {
+        inC0 = 0;
+    }
+    if ((inC0 == 0) && (((u32)writer & 0xFF800000U) != 0xC1000000U)) {
+        inC1 = 0;
+    }
+    if ((inC1 == 0) && (((u32)writer & 0xF8000000U) != 0xD0000000U)) {
+        inD0 = 0;
+    }
+    if ((inD0 == 0) && (((u32)writer & 0xFFFFC000U) != 0xE0000000U)) {
+        inIO = 0;
+    }
+    if (inIO == 0) {
+        Panic__Q26nw4hbm2dbFPCciPCce(file + 0x30, 0x28A, file + 0x48, writer);
+    }
+
+    /* NW4HBM_ASSERT_VALID_PTR(fmt), the same walk over the format string. */
+    register s32 fmtIO = 1;
+    register s32 fmtD0 = 1;
+    register s32 fmtC1 = 1;
+    register s32 fmtC0 = 1;
+    register s32 fmtMem2 = 1;
+    register s32 fmtMem1 = 1;
+    fmtTop = (u32)fmt & 0xFF000000U;
+    if ((fmtTop != 0x80000000U) &&
+        (((u32)fmt & 0xFF800000U) != 0x81000000U)) {
+        fmtMem1 = 0;
+    }
+    if ((fmtMem1 == 0) && (((u32)fmt & 0xF8000000U) != 0x90000000U)) {
+        fmtMem2 = 0;
+    }
+    if ((fmtMem2 == 0) && (fmtTop != 0xC0000000U)) {
+        fmtC0 = 0;
+    }
+    if ((fmtC0 == 0) && (((u32)fmt & 0xFF800000U) != 0xC1000000U)) {
+        fmtC1 = 0;
+    }
+    if ((fmtC1 == 0) && (((u32)fmt & 0xF8000000U) != 0xD0000000U)) {
+        fmtD0 = 0;
+    }
+    if ((fmtD0 == 0) && (((u32)fmt & 0xFFFFC000U) != 0xE0000000U)) {
+        fmtIO = 0;
+    }
+    if (fmtIO == 0) {
+        Panic__Q26nw4hbm2dbFPCciPCce(file + 0x30, 0x28B, file + 0xC0, fmt);
+    }
+
+    /* VPrintf(fmt, args), inlined: its own two pointer asserts first. */
     va_start(args, fmt);
-    if (lbl_8055DEB0 != 0) buf = lbl_8055DEB0;
-    else buf = (char *)(((unsigned int)alloca((unsigned int)lbl_80559928) + 7) & ~(unsigned int)7);
-    len = vsnprintf(buf, (unsigned int)lbl_80559928, fmt, args);
+    int writerValid = (writerTop == 0x80000000U) ||
+        (((u32)writer & 0xFF800000U) == 0x81000000U) ||
+        (((u32)writer & 0xF8000000U) == 0x90000000U) ||
+        (writerTop == 0xC0000000U) ||
+        (((u32)writer & 0xFF800000U) == 0xC1000000U) ||
+        (((u32)writer & 0xF8000000U) == 0xD0000000U) ||
+        (((u32)writer & 0xFFFFC000U) == 0xE0000000U);
+    if (!writerValid)
+        Panic__Q26nw4hbm2dbFPCciPCce(file + 0x30, 0x2A6, file + 0x48, writer);
+    int fmtValid = (fmtTop == 0x80000000U) ||
+        (((u32)fmt & 0xFF800000U) == 0x81000000U) ||
+        (((u32)fmt & 0xF8000000U) == 0x90000000U) ||
+        (fmtTop == 0xC0000000U) ||
+        (((u32)fmt & 0xFF800000U) == 0xC1000000U) ||
+        (((u32)fmt & 0xF8000000U) == 0xD0000000U) ||
+        (((u32)fmt & 0xFFFFC000U) == 0xE0000000U);
+    if (!fmtValid)
+        Panic__Q26nw4hbm2dbFPCciPCce(file + 0x30, 0x2A7, file + 0xC0, fmt);
+
+    if (lbl_8055DEB0 != 0) {
+        buf = lbl_8055DEB0;
+    } else {
+        buf = (char *)__alloca((unsigned int)lbl_80559928);
+    }
+    length = vsnprintf(buf, (unsigned int)lbl_80559928, fmt, args);
     va_end(args);
-    v1 = 1; v2 = 1; v3 = 1; v4 = 1; v5 = 1; v6 = 1;
-    if ((u32)(w & 0xFF000000) != 0x80000000U && (u32)(w & 0xFF800000) != 0x81000000U) v6 = 0;
-    if (v6 == 0 && (u32)(w & 0xF8000000) != 0x90000000U) v5 = 0;
-    if (v5 == 0 && (u32)(w & 0xFF000000) != 0xC0000000U) v4 = 0;
-    if (v4 == 0 && (u32)(w & 0xFF800000) != 0xC1000000U) v3 = 0;
-    if (v3 == 0 && (u32)(w & 0xF8000000) != 0xD0000000U) v2 = 0;
-    if (v2 == 0 && (u32)(w & 0xFFFFC000) != 0xE0000000U) v1 = 0;
-    if (v1 == 0) Panic__Q26nw4hbm2dbFPCciPCce(base + 0x30, 0x2A6, base + 0x48, w);
-    v1 = 1; v2 = 1; v3 = 1; v4 = 1; v5 = 1; v6 = 1;
-    if ((u32)((int)fmt & 0xFF000000) != 0x80000000U && (u32)((int)fmt & 0xFF800000) != 0x81000000U) v6 = 0;
-    if (v6 == 0 && (u32)((int)fmt & 0xF8000000) != 0x90000000U) v5 = 0;
-    if (v5 == 0 && (u32)((int)fmt & 0xFF000000) != 0xC0000000U) v4 = 0;
-    if (v4 == 0 && (u32)((int)fmt & 0xFF800000) != 0xC1000000U) v3 = 0;
-    if (v3 == 0 && (u32)((int)fmt & 0xF8000000) != 0xD0000000U) v2 = 0;
-    if (v2 == 0 && (u32)((int)fmt & 0xFFFFC000) != 0xE0000000U) v1 = 0;
-    if (v1 == 0) Panic__Q26nw4hbm2dbFPCciPCce(base + 0x30, 0x2A7, base + 0xC0, (int)fmt);
-    v1 = 1; v2 = 1; v3 = 1; v4 = 1; v5 = 1; v6 = 1;
-    if ((u32)(len & 0xFF000000) != 0x80000000U && (u32)(len & 0xFF800000) != 0x81000000U) v6 = 0;
-    if (v6 == 0 && (u32)(len & 0xF8000000) != 0x90000000U) v5 = 0;
-    if (v5 == 0 && (u32)(len & 0xFF000000) != 0xC0000000U) v4 = 0;
-    if (v4 == 0 && (u32)(len & 0xFF800000) != 0xC1000000U) v3 = 0;
-    if (v3 == 0 && (u32)(len & 0xF8000000) != 0xD0000000U) v2 = 0;
-    if (v2 == 0 && (u32)(len & 0xFFFFC000) != 0xE0000000U) v1 = 0;
-    if (v1 == 0) Panic__Q26nw4hbm2dbFPCciPCce(base + 0x30, 0x2C2, base + 0x130, len);
-    if (len < 0) Panic__Q26nw4hbm2dbFPCciPCce(base + 0x30, 0x2C3, base + 0x168, len, 0);
-    for (i = 0; i < 0x60; i++) copy[i] = ((unsigned char *)writer)[i];
-    fw = fn_8010F81C(copy, (int)buf, len);
-    fy = GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(copy);
-    fx = GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(copy);
-    SetCursor__Q36nw4hbm2ut10CharWriterFff(writer, fx, fy);
-    fn_801033F0(copy, 0);
-    return fw;
+
+    /* Write(buf, len), also inlined: the writer assert again, then the buffer's. */
+    writerValid = (writerTop == 0x80000000U) ||
+        (((u32)writer & 0xFF800000U) == 0x81000000U) ||
+        (((u32)writer & 0xF8000000U) == 0x90000000U) ||
+        (writerTop == 0xC0000000U) ||
+        (((u32)writer & 0xFF800000U) == 0xC1000000U) ||
+        (((u32)writer & 0xF8000000U) == 0xD0000000U) ||
+        (((u32)writer & 0xFFFFC000U) == 0xE0000000U);
+    if (!writerValid)
+        Panic__Q26nw4hbm2dbFPCciPCce(file + 0x30, 0x2C1, file + 0x48, writer);
+    register s32 bufIO = 1;
+    register s32 bufD0 = 1;
+    register s32 bufC1 = 1;
+    register s32 bufC0 = 1;
+    register s32 bufMem2 = 1;
+    register s32 bufMem1 = 1;
+    bufTop = (u32)buf & 0xFF000000U;
+    if ((bufTop != 0x80000000U) &&
+        (((u32)buf & 0xFF800000U) != 0x81000000U)) {
+        bufMem1 = 0;
+    }
+    if ((bufMem1 == 0) && (((u32)buf & 0xF8000000U) != 0x90000000U)) {
+        bufMem2 = 0;
+    }
+    if ((bufMem2 == 0) && (bufTop != 0xC0000000U)) {
+        bufC0 = 0;
+    }
+    if ((bufC0 == 0) && (((u32)buf & 0xFF800000U) != 0xC1000000U)) {
+        bufC1 = 0;
+    }
+    if ((bufC1 == 0) && (((u32)buf & 0xF8000000U) != 0xD0000000U)) {
+        bufD0 = 0;
+    }
+    if ((bufD0 == 0) && (((u32)buf & 0xFFFFC000U) != 0xE0000000U)) {
+        bufIO = 0;
+    }
+    if (bufIO == 0) {
+        Panic__Q26nw4hbm2dbFPCciPCce(file + 0x30, 0x2C2, file + 0x130, buf);
+    }
+    if (length < 0) {
+        Panic__Q26nw4hbm2dbFPCciPCce(file + 0x30, 0x2C3, file + 0x168, length, 0);
+    }
+
+    /* copy = *writer, field by field; the staged pairs are the ones the
+     * scheduler loads as pairs. */
+    WriterCopy *source = (WriterCopy *)writer;
+    WriterCopy copy;
+    copy.prefix[0] = source->prefix[0];
+    copy.prefix[1] = source->prefix[1];
+    copy.prefix[2] = source->prefix[2];
+    copy.prefix[3] = source->prefix[3];
+    copy.prefix[4] = source->prefix[4];
+    copy.prefix[5] = source->prefix[5];
+    copy.prefix[6] = source->prefix[6];
+    copy.prefix[7] = source->prefix[7];
+    copy.prefix[8] = source->prefix[8];
+    copy.prefix[9] = source->prefix[9];
+    copy.prefix[10] = source->prefix[10];
+    copy.prefix[11] = source->prefix[11];
+    copy.prefix[12] = source->prefix[12];
+    copy.prefix[13] = source->prefix[13];
+    copy.prefix[14] = source->prefix[14];
+    copy.prefix[15] = source->prefix[15];
+    copy.prefix[16] = source->prefix[16];
+    copy.prefix[17] = source->prefix[17];
+    copy.prefix[18] = source->prefix[18];
+    copy.prefix[19] = source->prefix[19];
+    copy.prefix[20] = source->prefix[20];
+    copy.prefix[21] = source->prefix[21];
+    copy.prefix[22] = source->prefix[22];
+    copy.prefix[23] = source->prefix[23];
+    copy.prefix[24] = source->prefix[24];
+    copy.prefix[25] = source->prefix[25];
+    copy.prefix[26] = source->prefix[26];
+    copy.prefix[27] = source->prefix[27];
+    copy.prefix[28] = source->prefix[28];
+    copy.prefix[29] = source->prefix[29];
+    copy.prefix[30] = source->prefix[30];
+    copy.prefix[31] = source->prefix[31];
+    copy.word20 = source->word20;
+    u32 scaleY;
+    u32 scaleX;
+    scaleX = ((volatile WriterCopy *)source)->scaleX;
+    scaleY = ((volatile WriterCopy *)source)->scaleY;
+    copy.scaleX = scaleX;
+    copy.scaleY = scaleY;
+    u32 cursorY;
+    u32 cursorX;
+    cursorX = ((volatile WriterCopy *)source)->cursorX;
+    cursorY = ((volatile WriterCopy *)source)->cursorY;
+    copy.cursorX = cursorX;
+    copy.cursorY = cursorY;
+    copy.word34 = source->word34;
+    u32 magFilter;
+    u32 minFilter;
+    minFilter = ((volatile WriterCopy *)source)->minFilter;
+    magFilter = ((volatile WriterCopy *)source)->magFilter;
+    copy.minFilter = minFilter;
+    copy.magFilter = magFilter;
+    copy.bytes40[0] = source->bytes40[0];
+    copy.bytes40[1] = source->bytes40[1];
+    copy.bytes40[2] = source->bytes40[2];
+    copy.bytes40[3] = source->bytes40[3];
+    copy.float44 = source->float44;
+    copy.word48 = source->word48;
+    copy.float4C = source->float4C;
+    copy.float50 = source->float50;
+    copy.word54 = source->word54;
+    copy.word58 = source->word58;
+    copy.word5C = source->word5C;
+
+    f32 endCursorY;
+    f32 measuredWidth;
+    measuredWidth = fn_8010F81C(&copy, (s32)buf, length);
+    endCursorY = GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(&copy);
+    SetCursor__Q36nw4hbm2ut10CharWriterFff(writer,
+        GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(&copy), endCursorY);
+    fn_801033F0(&copy, 0);
+    return measuredWidth;
 }
 
 extern "C" s32 fn_8010E3BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -4654,8 +4830,8 @@ extern "C" void fn_8010F430(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (((u32)temp_r10_2 != 0x80000000U) &&
         ((var_r29 & 0xFF800000U) != 0x81000000U)) var_r9_3 = 0;
     if ((var_r9_3 == 0) && ((var_r29 & 0xF8000000U) != 0x90000000U)) var_r8_3 = 0;
-    if ((var_r7_3 == 0) && ((var_r29 & 0xFF800000U) != 0xC1000000U)) var_r6_3 = 0;
     if ((var_r8_3 == 0) && ((u32)temp_r10_2 != 0xC0000000U)) var_r7_3 = 0;
+    if ((var_r7_3 == 0) && ((var_r29 & 0xFF800000U) != 0xC1000000U)) var_r6_3 = 0;
     if ((!var_r6_3) && ((var_r29 & 0xF8000000U) != 0xD0000000U)) var_r5_3 = 0;
     if ((!var_r5_3) && ((var_r29 & 0xFFFFC000U) != 0xE0000000U)) var_r4_2 = 0;
     if (var_r4_2 == 0) Panic__Q26nw4hbm2dbFPCciPCce(base + 0x30, 0x3F4, base + 0x130, var_r29);
@@ -4663,7 +4839,9 @@ extern "C" void fn_8010F430(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         Panic__Q26nw4hbm2dbFPCciPCce(base + 0x30, 0x3F5, base + 0x168, var_r30, 0);
     {
         f32 zero = lbl_80561178;
-        *(f32 *)arg1 = zero;
+        f32 *temp;
+        temp = (f32 *)arg1;
+        *temp = zero;
         *(f32 *)(arg1 + 8) = zero;
         *(f32 *)(arg1 + 4) = zero;
         *(f32 *)(arg1 + 0xC) = zero;
@@ -6944,12 +7122,11 @@ extern "C" void fn_80113F08(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (var_r30 < 0)
         Panic__Q26nw4hbm2dbFPCciPCce(base + 0x30, 0x3F5, base + 0x168, var_r30, 0);
     register f32 zero = lbl_80561178;
-    register f32 z2 = zero;
-    rect[0] = z2;
-    rect[2] = z2;
-    rect[1] = z2;
-    rect[3] = z2;
-    SetCursor__Q36nw4hbm2ut10CharWriterFff(arg0, z2, zero);
+    rect[0] = zero;
+    rect[2] = lbl_80561178;
+    rect[1] = zero;
+    rect[3] = zero;
+    SetCursor__Q36nw4hbm2ut10CharWriterFff(arg0, zero, zero);
     temp_f31 = lbl_80561178;
     do {
         sp8 = temp_f31;
