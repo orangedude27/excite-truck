@@ -1662,7 +1662,7 @@ void fn_802D09E8(void)
   unsigned int div;
   int rem;
   int val;
-  union 
+  union
   {
     double d;
     unsigned int w[2];
@@ -2823,7 +2823,7 @@ void fn_802D2B0C(void) {
     extern void GXSetupIndirectTevPipeline(void);
     extern void GXResetIndirectTevPipeline(void);
     extern void gxSetupSceneLights(void);
-    extern void fn_802DF994(void);
+    extern void GXSetupTwoStageTexModulateTevPipeline(void);
     extern void GXResetSceneLightsPipeline(void);
     extern void fn_802DF6D0(void);
     extern void GXResetWaterBumpTevPipelineB(void);
@@ -2865,7 +2865,7 @@ void fn_802D2B0C(void) {
                 break;
             case 4:
                 gxSetupSceneLights();
-                fn_802DF994();
+                GXSetupTwoStageTexModulateTevPipeline();
                 lbl_8055FD80 = GXResetSceneLightsPipeline;
                 lbl_8055FD70 = 1;
                 break;
