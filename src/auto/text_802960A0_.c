@@ -185,6 +185,7 @@ extern "C" char *strstr(const char *, const char *);
 
 extern "C" int fn_80296344(void *, void *, int);
 extern "C" int fn_802963F0(void *, int);
+extern "C" int fn_802CAC28(void *, int);
 extern "C" int RegisterTextureByName(void *, int);
 __declspec(section ".sdata") extern char lbl_8055C9D4[];
 __declspec(section ".sdata") extern char lbl_8055C9DC[];
