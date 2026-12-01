@@ -22,7 +22,7 @@ public:
 #pragma cplusplus on
 class FileDisk {
 public:
-    virtual int read(void *dst, int len);         // 0x08 fn_802E4440
+    virtual int read(void *dst, int len);         // 0x08 DVDFileReadBuffered
     virtual int write(const void *src, int len);  // 0x0C fn_802E4648: "write not supported"
     virtual int readAsync(void *dst, int len);    // 0x10 FileDisk_readAsync
     virtual int isReadDone(void);                 // 0x14 FileDisk_isReadDone
@@ -373,7 +373,7 @@ extern void* memcpy(void*, const void*, unsigned int);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma opt_propagation off
-int fn_802E4440(void *arg0, void *arg1, int arg2)
+int DVDFileReadBuffered(void *arg0, void *arg1, int arg2)
 {
   struct DVDFile
   {
