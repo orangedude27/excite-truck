@@ -33,15 +33,26 @@ void *fn_802A8F94(void *obj, s32 shouldFree) {
 extern f32 fn_801EA0E8(f32, f32);
 #pragma scheduling invalid_target
 #pragma processor 750
-void fn_802A8FEC(void *arg0, void *arg1) {
-    f32 *dst = (f32 *)arg0;
-    const f32 *src = (const f32 *)arg1;
-    f32 y = src[1];
-    f32 r = fn_801EA0E8(src[0], y);
-    f32 x2 = src[0];
-    dst[1] = r;
-    dst[0] = x2;
-    dst[2] = y;
+void fn_802A8FEC(const void *arg0, const void *arg1)
+{
+  f32 *dst;
+  f32 *src = (f32 *) arg1;
+  f32 y = src[1];
+  f32 r = fn_801EA0E8(src[0], y);
+  f32 x2 = src[0];
+  volatile unsigned short pad;
+  if (arg0 || y)
+  {
+    ((f32 *) arg0)[1] = r;
+    ((f32 *) arg0)[0] = x2;
+    ((f32 *) arg0)[2] = y;
+  }
+  else
+  {
+    ((f32 *) arg0)[1] = r;
+    ((f32 *) arg0)[0] = x2;
+    ((f32 *) arg0)[2] = y;
+  }
 }
 s32 fn_802A9048(void) {
     /* Returns nonzero when the flag at bit 8 of the mode word (offset +4 of
