@@ -1803,7 +1803,8 @@ void *fn_801916AC(void *obj, int doDestroy) {
 }
 
 #pragma cplusplus on
-#pragma scheduling 603
+#pragma scheduling on
+#pragma optimize_for_size on
 extern "C" void fn_801916F4(void *arg0) {
     struct Obj {
         virtual void f0();
