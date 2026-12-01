@@ -506,7 +506,7 @@ typedef struct WENCInfo {
 } WENCInfo;
 #endif
 extern "C" s32 WENCGetEncodeData(void *, u32, const s16 *, s32, void *);
-extern "C" void fn_80062278(s32, void *, s32);
+extern "C" void WPADiSendSpeakerStreamData(s32, void *, s32);
 extern "C" void *iosAlloc(s32, s32);
 extern "C" s32 iosFree(s32, void *);
 extern "C" s32 IOS_Ioctlv(s32, s32, s32, s32, void *);
@@ -2894,158 +2894,175 @@ extern "C" s32 fn_800A861C(void *volume, void *cache, s32 buffer, u32 sector) {
 }
 
 extern "C" s32 fn_800A58E0(void *, s32, s32, s32, s32);
-extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4, s32 *arg5) {
-    void *var_r30;
-    s32 var_r29;
-    u32 request_length;
-    s32 temp_r0_2;
-    s32 temp_r3;
-    s32 temp_r3_2;
-    s32 temp_r3_3;
-    s32 temp_r3_4;
-    s32 temp_r3_7;
-    s32 temp_r3_8;
-    s32 temp_r4_2;
-    s32 temp_r4_4;
-    s32 temp_r5_5;
-    s32 temp_r5_6;
-    u8 temp_r5;
-    u8 temp_r5_2;
-    u8 temp_r5_3;
-    u8 temp_r5_4;
-    s32 temp_r6;
-    u32 temp_r0;
-    u32 temp_r0_3;
-    u32 temp_r31;
-    u32 temp_r3_5_u;
-    u32 temp_r3_6_u;
-    u32 temp_r4_u;
-    u8 temp_r6_2;
-    u32 temp_r7;
-
-    var_r29 = arg4;
-    request_length = arg4;
-    temp_r31 = arg3 + arg4;
-    *(volatile s32 *)arg5 = (s32)(var_r30 = 0);
-loop_1:
-    if (var_r30 == 0) {
-        var_r30 = (void *)*arg1;
-        goto loop_scan;
-    }
-    var_r30 = *(void **)((u8 *)var_r30 + 0x20);
-    if (var_r30 == (void *)*arg1) {
-        var_r30 = 0;
-        goto loop_2;
-    }
+extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4, s32 *arg5)
+{
+  void *var_r30;
+  s32 var_r29;
+  u32 request_length;
+  s32 temp_r0_2;
+  s32 temp_r3;
+  s32 temp_r3_2;
+  s32 temp_r3_3;
+  s32 temp_r3_4;
+  s32 temp_r3_7;
+  s32 temp_r3_8;
+  s32 temp_r4_2;
+  s32 temp_r4_4;
+  s32 temp_r5_5;
+  s32 temp_r5_6;
+  u8 temp_r5;
+  u8 temp_r5_2;
+  u8 temp_r5_3;
+  u8 temp_r5_4;
+  s32 temp_r6;
+  u32 temp_r0;
+  u32 temp_r0_3;
+  u32 temp_r31;
+  u32 temp_r3_5_u;
+  u32 temp_r3_6_u;
+  u32 temp_r4_u;
+  u8 temp_r6_2;
+  u32 temp_r7;
+  var_r29 = arg4;
+  request_length = arg4;
+  temp_r31 = arg3 + arg4;
+  *((volatile s32 *) arg5) = (s32) (var_r30 = 0);
+  loop_1:
+  if (var_r30 == 0)
+  {
+    var_r30 = (void *) (*arg1);
     goto loop_scan;
-loop_9:
-    if ((u32)(*(u32 *)((u8 *)var_r30 + 0x18) + 0x10000) != 0xFFFF) {
-        *(u32 *)((u8 *)var_r30 + 8) = *(u32 *)((u8 *)var_r30 + 4);
-        goto loop_2;
-    }
-    var_r30 = *(void **)((u8 *)var_r30 + 0x20);
-loop_scan:
-    if ((*(u16 *)var_r30 & 1) == 0)
-        var_r30 = 0;
-    else
-        goto loop_9;
-loop_2:
-    if (var_r30 != 0) {
-        temp_r7 = *(u32 *)((u8 *)var_r30 + 0x18);
-        if ((u32)(temp_r7 + 0x10000) != 0xFFFF) {
-            if ((temp_r7 <= arg3) && ((u32)(temp_r7 + *(u32 *)((u8 *)var_r30 + 0x14)) >= temp_r31)) {
-                temp_r5 = *(u8 *)((u8 *)arg0 + 0x20);
-                VFipf_memcpy((u8 *)*(void **)((u8 *)var_r30 + 4) + ((arg3 - temp_r7) << temp_r5),
-                             arg2, request_length << temp_r5);
-                temp_r3_2 = *arg5 + var_r29;
-                var_r29 = 0;
-                *arg5 = temp_r3_2;
-                *(u16 *)var_r30 |= 2;
-                temp_r5_2 = *(u8 *)((u8 *)arg0 + 0x20);
-                temp_r6 = *(s32 *)((u8 *)var_r30 + 0xC);
-                temp_r3_3 = (s32)((u8 *)*(void **)((u8 *)var_r30 + 4) +
-                            ((arg3 - *(u32 *)((u8 *)var_r30 + 0x18)) << temp_r5_2));
-                temp_r4_u = (u32)temp_r3_3 + ((request_length - 1) << temp_r5_2);
-                if (temp_r6 == 0) {
-                    *(s32 *)((u8 *)var_r30 + 0xC) = temp_r3_3;
-                    *(u32 *)((u8 *)var_r30 + 0x10) = temp_r4_u;
-                } else if ((u32)temp_r3_3 < (u32)temp_r6) {
-                    *(s32 *)((u8 *)var_r30 + 0xC) = temp_r3_3;
-                } else if (*(u32 *)((u8 *)var_r30 + 0x10) < temp_r4_u) {
-                    *(u32 *)((u8 *)var_r30 + 0x10) = temp_r4_u;
-                }
-            } else if ((temp_r7 >= arg3) &&
-                       (temp_r4_2 = *(s32 *)((u8 *)var_r30 + 0x14),
-                        ((u32)(temp_r7 + temp_r4_2) <= temp_r31))) {
-                temp_r5_3 = *(u8 *)((u8 *)arg0 + 0x20);
-                VFipf_memcpy(*(void **)((u8 *)var_r30 + 4),
-                             (u8 *)arg2 + ((temp_r7 - arg3) << temp_r5_3),
-                             temp_r4_2 << temp_r5_3);
-                temp_r3_4 = *(s32 *)((u8 *)var_r30 + 0x14);
-                var_r29 -= temp_r3_4;
-                *arg5 += temp_r3_4;
-                *(u16 *)var_r30 |= 2;
-                *(s32 *)((u8 *)var_r30 + 0xC) = *(s32 *)((u8 *)var_r30 + 4);
-                *(u32 *)((u8 *)var_r30 + 0x10) =
-                    *(u32 *)((u8 *)var_r30 + 4) +
-                    ((*(u32 *)((u8 *)var_r30 + 0x14) - 1) << *(u8 *)((u8 *)arg0 + 0x20));
-            } else if ((temp_r7 > arg3) && (temp_r7 < temp_r31) &&
-                       ((u32)(temp_r7 + *(u32 *)((u8 *)var_r30 + 0x14)) >= temp_r31)) {
-                u32 temp_r4_3 = arg4 + arg3;
-                temp_r5_4 = *(u8 *)((u8 *)arg0 + 0x20);
-                VFipf_memcpy(*(void **)((u8 *)var_r30 + 4),
-                             (u8 *)arg2 + ((temp_r7 - arg3) << temp_r5_4),
-                             (temp_r31 - temp_r7) << temp_r5_4);
-                temp_r4_4 = temp_r4_3 - *(u32 *)((u8 *)var_r30 + 0x18);
-                *arg5 += temp_r4_4;
-                var_r29 -= temp_r4_4;
-                *(u16 *)var_r30 |= 2;
-                temp_r5_5 = *(s32 *)((u8 *)var_r30 + 4);
-                temp_r3_5_u = temp_r5_5 +
-                    (((temp_r4_3 - 1) - *(u32 *)((u8 *)var_r30 + 0x18)) <<
-                     *(u8 *)((u8 *)arg0 + 0x20));
-                *(s32 *)((u8 *)var_r30 + 0xC) = temp_r5_5;
-                temp_r0 = *(u32 *)((u8 *)var_r30 + 0x10);
-                if ((s32)temp_r0 == 0 || temp_r0 < temp_r3_5_u)
-                    *(u32 *)((u8 *)var_r30 + 0x10) = temp_r3_5_u;
-            } else if (temp_r7 < arg3) {
-                temp_r0_2 = *(s32 *)((u8 *)var_r30 + 0x14);
-                temp_r3_6_u = temp_r7 + temp_r0_2;
-                if (temp_r3_6_u > arg3 && temp_r3_6_u <= temp_r31) {
-                    temp_r6_2 = *(u8 *)((u8 *)arg0 + 0x20);
-                    temp_r3_7 = arg3 - temp_r7;
-                    VFipf_memcpy((u8 *)*(void **)((u8 *)var_r30 + 4) +
-                                     (temp_r3_7 << temp_r6_2),
-                                 arg2, (temp_r0_2 - temp_r3_7) << temp_r6_2);
-                    temp_r3_8 = *(u32 *)((u8 *)var_r30 + 0x14) -
-                                (arg3 - *(u32 *)((u8 *)var_r30 + 0x18));
-                    *arg5 += temp_r3_8;
-                    var_r29 -= temp_r3_8;
-                    *(u16 *)var_r30 |= 2;
-                    temp_r5_6 = *(s32 *)((u8 *)var_r30 + 0xC);
-                    temp_r0_3 = (u32)*(s32 *)((u8 *)var_r30 + 4) +
-                        (((*(u32 *)((u8 *)var_r30 + 0x14) -
-                           (arg3 - *(u32 *)((u8 *)var_r30 + 0x18))) - 1) <<
-                         *(u8 *)((u8 *)arg0 + 0x20));
-                    if (temp_r5_6 == 0 || temp_r0_3 < (u32)temp_r5_6)
-                        *(s32 *)((u8 *)var_r30 + 0xC) = (s32)temp_r0_3;
-                    *(u32 *)((u8 *)var_r30 + 0x10) =
-                        *(u32 *)((u8 *)var_r30 + 4) +
-                        ((*(u32 *)((u8 *)var_r30 + 0x14) - 1) <<
-                         *(u8 *)((u8 *)arg0 + 0x20));
-                }
-            }
-        }
-    }
+  }
 
-    if (var_r30 != 0 && var_r29 != 0)
-        goto loop_1;
-    if (var_r29 != 0) {
-        temp_r3 = fn_800A58E0(arg0, (s32)arg2, arg3, request_length, (s32)arg5);
-        if (temp_r3 != 0)
-            return temp_r3;
+  var_r30 = *((void **) (((u8 *) var_r30) + 0x20));
+  if (var_r30 == ((void *) (*arg1)))
+  {
+    var_r30 = 0;
+    goto loop_2;
+  }
+  goto loop_scan;
+  loop_9:
+  if (((u32) ((*((u32 *) (((u8 *) var_r30) + 0x18))) + 0x10000)) != 0xFFFF)
+  {
+    *((u32 *) (((u8 *) var_r30) + 8)) = *((u32 *) (((u8 *) var_r30) + 4));
+    goto loop_2;
+  }
+
+  var_r30 = *((void **) (((u8 *) var_r30) + 0x20));
+  loop_scan:
+  if (((*((u16 *) var_r30)) & 1) == 0)
+  {
+    var_r30 = 0;
+  }
+  else
+  {
+    goto loop_9;
+  }
+
+  loop_2:
+  if (var_r30 != 0)
+  {
+    temp_r7 = *((u32 *) (((u8 *) var_r30) + 0x18));
+    if (((u32) ((temp_r7 + 0x10000) & 0xFFu)) != 0xFFFF)
+    {
+      if ((temp_r7 <= arg3) && (((u32) (temp_r7 + (*((u32 *) (((u8 *) var_r30) + 0x14))))) >= temp_r31))
+      {
+        temp_r5 = *((u8 *) (((u8 *) arg0) + 0x20));
+        VFipf_memcpy(((u8 *) (*((void **) (((u8 *) var_r30) + 4)))) + ((arg3 - temp_r7) << temp_r5), arg2, request_length << temp_r5);
+        temp_r3_2 = (*arg5) + var_r29;
+        var_r29 = 0;
+        *arg5 = temp_r3_2;
+        *((u16 *) var_r30) |= 2;
+        temp_r5_2 = *((u8 *) (((u8 *) arg0) + 0x20));
+        temp_r6 = *((s32 *) (((u8 *) var_r30) + 0xC));
+        temp_r3_3 = (s32) (((u8 *) (*((void **) (((u8 *) var_r30) + 4)))) + ((arg3 - (*((u32 *) (((u8 *) var_r30) + 0x18)))) << temp_r5_2));
+        temp_r4_u = ((u32) temp_r3_3) + ((request_length - 1) << temp_r5_2);
+        if (temp_r6 == 0)
+        {
+          *((s32 *) (((u8 *) var_r30) + 0xC)) = temp_r3_3;
+          *((u32 *) (((u8 *) var_r30) + 0x10)) = temp_r4_u;
+        }
+        else
+          if (((u32) temp_r3_3) < ((u32) temp_r6))
+        {
+          *((s32 *) (((u8 *) var_r30) + 0xC)) = temp_r3_3;
+        }
+        else
+          if ((*((u32 *) (((u8 *) var_r30) + 0x10))) < temp_r4_u)
+        {
+          *((u32 *) (((u8 *) var_r30) + 0x10)) = temp_r4_u;
+        }
+      }
+      else
+        if ((temp_r7 >= arg3) && ((temp_r4_2 = *((s32 *) (((u8 *) var_r30) + 0x14)), ((u32) (temp_r7 + temp_r4_2)) <= temp_r31)))
+      {
+        temp_r5_3 = *((u8 *) (((u8 *) arg0) + 0x20));
+        VFipf_memcpy(*((void **) (((u8 *) var_r30) + 4)), ((u8 *) arg2) + ((temp_r7 - arg3) << temp_r5_3), temp_r4_2 << temp_r5_3);
+        temp_r3_4 = *((s32 *) (((u8 *) var_r30) + 0x14));
+        var_r29 -= temp_r3_4;
+        *arg5 += temp_r3_4;
+        *((u16 *) var_r30) |= 2;
+        *((s32 *) (((u8 *) var_r30) + 0xC)) = *((s32 *) (((u8 *) var_r30) + 4));
+        *((u32 *) (((u8 *) var_r30) + 0x10)) = (*((u32 *) (((u8 *) var_r30) + 4))) + (((*((u32 *) (((u8 *) var_r30) + 0x14))) - 1) << (*((u8 *) (((u8 *) arg0) + 0x20))));
+      }
+      else
+        if (((temp_r7 > arg3) && (temp_r7 < temp_r31)) && (((u32) (temp_r7 + (*((u32 *) (((u8 *) var_r30) + 0x14))))) >= temp_r31))
+      {
+        u32 temp_r4_3 = arg4 + arg3;
+        temp_r5_4 = *((u8 *) (((u8 *) arg0) + 0x20));
+        VFipf_memcpy(*((void **) (((u8 *) var_r30) + 4)), ((u8 *) arg2) + ((temp_r7 - arg3) << temp_r5_4), (temp_r31 - temp_r7) << temp_r5_4);
+        temp_r4_4 = temp_r4_3 - (*((u32 *) (((u8 *) var_r30) + 0x18)));
+        *arg5 += temp_r4_4;
+        var_r29 -= temp_r4_4;
+        *((u16 *) var_r30) |= 2;
+        temp_r5_5 = *((s32 *) (((u8 *) var_r30) + 4));
+        temp_r3_5_u = temp_r5_5 + (((temp_r4_3 - 1) - (*((u32 *) (((u8 *) var_r30) + 0x18)))) << (*((u8 *) (((u8 *) arg0) + 0x20))));
+        *((s32 *) (((u8 *) var_r30) + 0xC)) = temp_r5_5;
+        temp_r0 = *((u32 *) (((u8 *) var_r30) + 0x10));
+        if ((((s32) temp_r0) == 0) || (temp_r0 < temp_r3_5_u))
+        {
+          *((u32 *) (((u8 *) var_r30) + 0x10)) = temp_r3_5_u;
+        }
+      }
+      else
+        if (temp_r7 < arg3)
+      {
+        temp_r0_2 = *((s32 *) (((u8 *) var_r30) + 0x14));
+        temp_r3_6_u = temp_r7 + temp_r0_2;
+        if ((temp_r3_6_u > arg3) && (temp_r3_6_u <= temp_r31))
+        {
+          temp_r6_2 = *((u8 *) (((u8 *) arg0) + 0x20));
+          temp_r3_7 = arg3 - temp_r7;
+          VFipf_memcpy(((u8 *) (*((void **) (((u8 *) var_r30) + 4)))) + (temp_r3_7 << temp_r6_2), arg2, (temp_r0_2 - temp_r3_7) << temp_r6_2);
+          temp_r3_8 = (*((u32 *) (((u8 *) var_r30) + 0x14))) - (arg3 - (*((u32 *) (((u8 *) var_r30) + 0x18))));
+          *arg5 += temp_r3_8;
+          var_r29 -= temp_r3_8;
+          *((u16 *) var_r30) |= 2;
+          temp_r5_6 = *((s32 *) (((u8 *) var_r30) + 0xC));
+          temp_r0_3 = ((u32) (*((s32 *) (((u8 *) var_r30) + 4)))) + ((((*((u32 *) (((u8 *) var_r30) + 0x14))) - (arg3 - (*((u32 *) (((u8 *) var_r30) + 0x18))))) - 1) << (*((u8 *) (((u8 *) arg0) + 0x20))));
+          if ((temp_r5_6 == 0) || (temp_r0_3 < ((u32) temp_r5_6)))
+          {
+            *((s32 *) (((u8 *) var_r30) + 0xC)) = (s32) temp_r0_3;
+          }
+          *((u32 *) (((u8 *) var_r30) + 0x10)) = (*((u32 *) (((u8 *) var_r30) + 4))) + (((*((u32 *) (((u8 *) var_r30) + 0x14))) - 1) << (*((u8 *) (((u8 *) arg0) + 0x20))));
+        }
+      }
     }
-    return 0;
+  }
+
+  if ((var_r30 != 0) && (var_r29 != 0))
+  {
+    goto loop_1;
+  }
+  if (var_r29 != 0)
+  {
+    temp_r3 = fn_800A58E0(arg0, (s32) arg2, arg3, request_length, (s32) arg5);
+    if (temp_r3 != 0)
+    {
+      return temp_r3;
+    }
+  }
+  return 0;
 }
 
 extern "C" s32 fn_800A8AD4(void *arg0, void *arg1) {
@@ -11216,62 +11233,56 @@ extern "C" s32 fn_800B5B94(void *volume, s32 force) {
 
 #pragma opt_strength_reduction reset
 
-extern "C" s32 fn_800B5CB4(u32 arg0, void *arg1)
-{
-  s32 enabled = arg0 & 0x10000;
-  u32 first;
-  u8 *state;
-  u8 *entries;
-  u32 zero;
-  u8 *record;
-  s32 i;
-  if (enabled != 0)
-  {
-    *((u32 *) (((u8 *) lbl_803D2140) + 0x38)) |= 0x10000;
-  }
-  else
-  {
-    *((u32 *) (((u8 *) lbl_803D2140) + 0x38)) &= 0xFFFEFFFF;
-  }
-  state = (u8 *) lbl_803D2140;
-  first = *((u32 *) lbl_803D2140);
-  entries = state + 0xA0;
-  zero = 0;
-  first |= 1;
-  *((void **) (state + 0x08)) = entries;
-  *((void **) (state + 0x14)) = entries;
-  *((void **) (state + 0x20)) = entries;
-  *((void **) (state + 0x2C)) = entries;
-  *((u32 *) lbl_803D2140) = first;
-  *((u32 *) (state + 0x30)) = 0;
-  *((u32 *) (state + 0x34)) = 0;
-  if (enabled != 0)
-  {
-    *((u32 *) (state + 0x38)) |= 0x10000;
-  }
-  else
-  {
-    *((u32 *) (state + 0x38)) &= 0xFFFEFFFF;
-  }
-  *((void **) (((u8 *) lbl_803D2140) + 0x3C)) = arg1;
-  *((u32 *) (((u8 *) lbl_803D2140) + 0x40)) = 0;
-  *((u32 *) (((u8 *) lbl_803D2140) + 0x44)) = zero;
-  *((u32 *) (((u8 *) lbl_803D2140) + 0x60)) = 1;
-  *((void **) (((u8 *) lbl_803D2140) + 0x48)) = (void *) VFiPFCODE_CP932_OEM2Unicode;
-  *((void **) (((u8 *) lbl_803D2140) + 0x4C)) = (void *) VFiPFCODE_CP932_Unicode2OEM;
-  *((void **) (((u8 *) lbl_803D2140) + 0x50)) = (void *) fn_800B7200;
-  *((void **) (((u8 *) lbl_803D2140) + 0x54)) = (void *) VFiPFCODE_CP932_isOEMMBchar;
-  *((void **) (((u8 *) lbl_803D2140) + 0x58)) = (void *) fn_800B72B0;
-  *((void **) (((u8 *) lbl_803D2140) + 0x5C)) = (void *) fn_800B72E4;
-  record = ((u8 *) lbl_803D2140) + 0xA0;
-  for (i = 0; i < 0x1A; i++, record += 0x1FC8)
-  {
-    fn_800A499C((const char *) record, 0, 0x1FC8);
-  }
+extern "C" s32 fn_800B5CB4(u32 arg0, void *arg1) {
+    s32 enabled = arg0 & 0x10000;
+    u32 first;
+    u8 *state;
+    u8 *entries;
+    u32 zero;
+    u8 *record;
+    s32 i;
 
-  fn_800B7710(((u8 *) lbl_803D2140) + 0x64);
-  __AXDSPInitCallback_800B7860();
-  return 0;
+    if (enabled != 0)
+        *(u32 *)((u8 *)lbl_803D2140 + 0x38) |= 0x10000;
+    else
+        *(u32 *)((u8 *)lbl_803D2140 + 0x38) &= 0xFFFEFFFF;
+
+    state = (u8 *)lbl_803D2140;
+    first = *(u32 *)lbl_803D2140;
+    entries = state + 0xA0;
+    zero = 0;
+    first |= 1;
+    *(void **)(state + 0x08) = entries;
+    *(void **)(state + 0x14) = entries;
+    *(void **)(state + 0x20) = entries;
+    *(void **)(state + 0x2C) = entries;
+    *(u32 *)lbl_803D2140 = first;
+    *(u32 *)(state + 0x30) = zero;
+    *(u32 *)(state + 0x34) = zero;
+
+    if (enabled != 0)
+        *(u32 *)(state + 0x38) |= 0x10000;
+    else
+        *(u32 *)(state + 0x38) &= 0xFFFEFFFF;
+
+    *(void **)((u8 *)lbl_803D2140 + 0x3C) = arg1;
+    *(u32 *)((u8 *)lbl_803D2140 + 0x40) = zero;
+    *(u32 *)((u8 *)lbl_803D2140 + 0x44) = zero;
+    *(u32 *)((u8 *)lbl_803D2140 + 0x60) = 1;
+    *(void **)((u8 *)lbl_803D2140 + 0x48) = (void *)VFiPFCODE_CP932_OEM2Unicode;
+    *(void **)((u8 *)lbl_803D2140 + 0x4C) = (void *)VFiPFCODE_CP932_Unicode2OEM;
+    *(void **)((u8 *)lbl_803D2140 + 0x50) = (void *)fn_800B7200;
+    *(void **)((u8 *)lbl_803D2140 + 0x54) = (void *)VFiPFCODE_CP932_isOEMMBchar;
+    *(void **)((u8 *)lbl_803D2140 + 0x58) = (void *)fn_800B72B0;
+    *(void **)((u8 *)lbl_803D2140 + 0x5C) = (void *)fn_800B72E4;
+
+    record = (u8 *)lbl_803D2140 + 0xA0;
+    for (i = 0; i < 0x1A; i++, record += 0x1FC8)
+        fn_800A499C((const char *)record, 0, 0x1FC8);
+
+    fn_800B7710((u8 *)lbl_803D2140 + 0x64);
+    __AXDSPInitCallback_800B7860();
+    return 0;
 }
 
 /* Bring a volume up to date and say whether it can be used: the file calls
@@ -13528,7 +13539,7 @@ extern "C" s32 fn_800B94D4(void *object, s32 value) {
 }
 
 extern "C" s32 fn_800B94EC(s32 arg0, s32 arg1) {
-    u8 *base = (u8 *)lbl_80405D18;
+    register u8 *base = (u8 *)lbl_80405D18;
     u8 *entries;
     u32 initCount;
     u32 i;
@@ -13539,12 +13550,12 @@ extern "C" s32 fn_800B94EC(s32 arg0, s32 arg1) {
         fn_800A499C((const char *)(base + 0x40), 0, 0x1590);
         volatile u32 *control = (volatile u32 *)(base + 0x15D0);
         initCount = lbl_8055DD28 + 1;
-        control[0] = 1;
         *(volatile u32 *)&lbl_8055DD28 = initCount;
+        control[0] = 1;
         control[1] = 1;
         control[2] = (u32)(base + 0x15DC);
         typedef s32 (*InitFn)(void *, s32, s32);
-        s32 result = ((InitFn)fn_800B7F28)((void *)control, 1, initCount);
+        unsigned long result = ((InitFn)fn_800B7F28)((void *)control, 1, initCount);
         lbl_8055DD30 = result;
         if (result == 0)
             return -0x15;
@@ -13561,11 +13572,11 @@ loop_6:
         *(s32 *)(entry + 0x54) = arg1;
         goto block_11;
     }
-    ++i;
+    i++;
     if (i < 0x17)
         goto loop_6;
 block_11:
-    return ((s32)~(((s32)(u16)i - 0x17) | (0x17 - (s32)(u16)i)) >> 31) & -0x16;
+    return ((u16)i == 0x17) ? -0x16 : 0;
 }
 
 /* One entry of the prfile2 file-state table: 0x17 slots of 0xF0 bytes at
@@ -17802,57 +17813,48 @@ extern "C" s32 lbl_8031D670[];
 #pragma push
 extern "C" void fn_800C2590(s32 *a0, s32 *a1, s32 *o2, s32 *o3) {
     s32 *t = (s32 *)lbl_8031D670;
-    s32 x0 = a0[0]; s32 c0 = *t++;
+    s32 x0 = a0[0]; s32 c0 = *t++; s32 c1 = *t++;
     s32 p0 = (s32)(((s64)x0 * c0) >> 20);
-    s32 c1 = *t++;
-    o2[0] = p0 + a1[0];
-    s32 q0 = (s32)(((s64)x0 * c1) >> 20);
+    o2[0] = (a1[0]) + (p0);
+    s32 q0 = (s32)(((s64)(a0[0]) * c1) >> 20);
     o3[0] = q0 + a1[17];
-    s32 x1 = a0[1]; s32 d0 = *t++;
+    s32 x1 = a0[1]; s32 d0 = *t++; s32 d1 = *t++;
     s32 p1 = (s32)(((s64)x1 * d0) >> 20);
-    s32 d1 = *t++;
     o2[64] = p1 + a1[1];
-    s32 q1 = (s32)(((s64)x1 * d1) >> 20);
+    s32 q1 = (s32)(((s64)(a0[1]) * d1) >> 20);
     o3[-64] = q1 + a1[16];
-    s32 x2 = a0[2]; s32 e0 = *t++;
+    s32 x2 = a0[2]; s32 e0 = *t++; s32 e1 = *t++;
     s32 p2 = (s32)(((s64)x2 * e0) >> 20);
-    s32 e1 = *t++;
     o2[128] = p2 + a1[2];
     s32 q2 = (s32)(((s64)x2 * e1) >> 20);
     o3[-128] = q2 + a1[15];
-    s32 x3 = a0[3]; s32 f0 = *t++;
+    s32 x3 = a0[3]; s32 f0 = *t++; s32 f1 = *t++;
     s32 p3 = (s32)(((s64)x3 * f0) >> 20);
-    s32 f1 = *t++;
     o2[192] = p3 + a1[3];
     s32 q3 = (s32)(((s64)x3 * f1) >> 20);
     o3[-192] = q3 + a1[14];
-    s32 x4 = a0[4]; s32 g0 = *t++;
+    s32 x4 = a0[4]; s32 g0 = *t++; s32 g1 = *t++;
     s32 p4 = (s32)(((s64)x4 * g0) >> 20);
-    s32 g1 = *t++;
     o2[256] = p4 + a1[4];
     s32 q4 = (s32)(((s64)x4 * g1) >> 20);
     o3[-256] = q4 + a1[13];
-    s32 x5 = a0[5]; s32 h0 = *t++;
+    s32 x5 = a0[5]; s32 h0 = *t++; s32 h1 = *t++;
     s32 p5 = (s32)(((s64)x5 * h0) >> 20);
-    s32 h1 = *t++;
     o2[320] = p5 + a1[5];
     s32 q5 = (s32)(((s64)x5 * h1) >> 20);
     o3[-320] = q5 + a1[12];
-    s32 x6 = a0[6]; s32 i0 = *t++;
+    s32 x6 = a0[6]; s32 i0 = *t++; s32 i1 = *t++;
     s32 p6 = (s32)(((s64)x6 * i0) >> 20);
-    s32 i1 = *t++;
     o2[384] = p6 + a1[6];
     s32 q6 = (s32)(((s64)x6 * i1) >> 20);
     o3[-384] = q6 + a1[11];
-    s32 x7 = a0[7]; s32 j0 = *t++;
+    s32 x7 = a0[7]; s32 j0 = *t++; s32 j1 = *t++;
     s32 p7 = (s32)(((s64)x7 * j0) >> 20);
-    s32 j1 = *t++;
     o2[448] = p7 + a1[7];
     s32 q7 = (s32)(((s64)x7 * j1) >> 20);
     o3[-448] = q7 + a1[10];
-    s32 x8 = a0[8]; s32 k0 = *t++;
+    s32 x8 = a0[8]; s32 k0 = *t++; s32 k1 = *t++;
     s32 p8 = (s32)(((s64)x8 * k0) >> 20);
-    s32 k1 = *t++;
     o2[512] = p8 + a1[8];
     s32 q8 = (s32)(((s64)x8 * k1) >> 20);
     o3[-512] = q8 + a1[9];
@@ -19063,15 +19065,15 @@ void fn_800C5430(s32 *a, s32 *b, s32 *coeff) {
     s32 c2 = coeff[2];
     s32 c3 = coeff[3];
     for (s32 i = 0; i < 4; i++) {
-        s32 bb, aa, dd;
+        s32 bb, aa, dd, sum;
         bb = b[0]; aa = a[0]; dd = aa - bb;
-        a[0] = aa + bb; b[0] = (s32)(((s64)dd * c0) >> 24);
+        sum = aa + bb; a[0] = sum; b[0] = (s32)(((s64)dd * c0) >> 24);
         bb = b[1]; aa = a[1]; dd = aa - bb;
-        a[1] = aa + bb; b[1] = (s32)(((s64)dd * c1) >> 24);
+        sum = aa + bb; a[1] = sum; b[1] = (s32)(((s64)dd * c1) >> 24);
         bb = b[2]; aa = a[2]; dd = aa - bb;
-        a[2] = aa + bb; b[2] = (s32)(((s64)dd * c2) >> 24);
+        sum = aa + bb; a[2] = sum; b[2] = (s32)(((s64)dd * c2) >> 24);
         bb = b[3]; aa = a[3]; dd = aa - bb;
-        a[3] = aa + bb; b[3] = (s32)(((s64)dd * c3) >> 24);
+        sum = aa + bb; a[3] = sum; b[3] = (s32)(((s64)dd * c3) >> 24);
         a += 8;
         b += 8;
     }
@@ -21414,7 +21416,7 @@ extern "C" void fn_800D16C4() {
                     }
                 }
                 WENCGetEncodeData(p + 0x30, p[0x5c] == 0, (const s16*)buf, 0x28, enc);
-                fn_80062278(i, enc, 0x14);
+                WPADiSendSpeakerStreamData(i, enc, 0x14);
                 p[0x5c] = 0;
                 p[0x5e] = 0;
                 *(u32*)(p + 0x50) += 0x50;
@@ -21690,9 +21692,9 @@ extern "C" void fn_800D1F7C(s32 *arg0, s32 arg1) {
     const Fn800D1F7CStringTable *messages =
         (const Fn800D1F7CStringTable *)lbl_8031E9D0;
     u32 temp_r28;
-    s32 var_r27;
-    register s32 var_r0;
-    fn_800D1EC4(messages->header + 0);
+    u32 var_r27;
+    s32 var_r0;
+    fn_800D1EC4(messages->header);
     fn_800D1EC4(messages->summary);
     var_r27 = 0;
 loop_1:
@@ -22634,86 +22636,73 @@ extern "C" void *__dt__Q36nw4hbm3lyt18AnimTransformBasicFv(void *self, s32 delet
 
 void nw4hbm::lyt::AnimTransformBasic::SetResource(const nw4hbm::lyt::res::AnimationBlock *resource, nw4hbm::lyt::ResourceAccessor *accessor)
 {
-  u8 *self = (u8 *) this;
-  const char *file = lbl_8031EE58;
-  u8 *resourceNames;
-  u32 *resourceOffsets;
-  s32 outputOffset;
-  s32 i;
-  s32 allocationSize;
-  u8 *records;
-  void **textureResources;
-  const u8 *block = (const u8 *) resource;
-  if ((*((void **) (self + 0x14))) != 0)
-  {
-    Panic__Q26nw4hbm2dbFPCciPCce(&file[0], 0x1A6, file + 0x14);
-  }
-  if ((*((void **) (self + 0x18))) != 0)
-  {
-    Panic__Q26nw4hbm2dbFPCciPCce(&file[0], 0x1A7, file + 0x40);
-  }
-  *((const void **) (self + 0xC)) = resource;
-  *((void **) (self + 0x14)) = 0;
-  if ((*((u16 *) (block + 0xC))) != 0)
-  {
-    allocationSize = ((u32) (*((u16 *) (block + 0xC)))) << 2;
-    textureResources = (void **) MEMAllocFromAllocator((MEMAllocator *) lbl_8055DDF0, allocationSize);
-    *((void ***) (self + 0x14)) = textureResources;
-    if (textureResources != 0)
-    {
-      i = 0;
-      outputOffset = 0;
-      resourceNames = ((u8 *) (*((const u8 **) (self + 0xC)))) + 0x14;
-      resourceOffsets = (u32 *) resourceNames;
-      goto texture_condition;
-      texture_body:
-      {
-        u32 offset = *resourceOffsets;
-        void *texture = accessor->GetResource(0x74696D67, (const char *) (resourceNames + offset), 0);
-        resourceOffsets++, i++;
-        *((void **) (((u8 *) (*((void **) (self + 0x14)))) + outputOffset)) = texture;
-        outputOffset += 4;
-      }
+    u8 *self = (u8 *)this;
+    const u8 *block = (const u8 *)resource;
+    const char *file = lbl_8031EE58;
+    u8 *resourceNames;
+    u32 *resourceOffsets;
+    s32 outputOffset;
+    s32 i;
+    s32 allocationSize;
+    u8 *records;
+    void **textureResources;
 
-      texture_condition:
-      if (i < (*((u16 *) (((u8 *) (*((const u8 **) (self + 0xC)))) + 0xC))))
-      {
-        goto texture_body;
-      }
-
+    if (*(void **)(self + 0x14) != 0) {
+        Panic__Q26nw4hbm2dbFPCciPCce(&file[0], 0x1A6, file + 0x14);
     }
-  }
-  allocationSize = ((u32) (*((u16 *) (block + 0xE)))) << 4;
-  records = (u8 *) MEMAllocFromAllocator((MEMAllocator *) lbl_8055DDF0, allocationSize);
-  *((u8 **) (self + 0x18)) = records;
-  if (records != 0)
-  {
-    *((u16 *) (self + 0x1C)) = *((u16 *) (block + 0xE));
-    memset(records, 0, ((u32) (*((u16 *) (block + 0xE)))) << 4);
-    i = 0;
-    goto record_condition;
+    if (*(void **)(self + 0x18) != 0) {
+        Panic__Q26nw4hbm2dbFPCciPCce(&file[0], 0x1A7, file + 0x40);
+    }
+
+    *(const void **)(self + 0xC) = resource;
+    *(void **)(self + 0x14) = 0;
+    if (*(u16 *)(block + 0xC) != 0) {
+        allocationSize = (u32)*(u16 *)(block + 0xC) << 2;
+        textureResources = (void **)MEMAllocFromAllocator((MEMAllocator *)lbl_8055DDF0, allocationSize);
+        *(void ***)(self + 0x14) = textureResources;
+        if (textureResources != 0) {
+            i = 0;
+            outputOffset = 0;
+            resourceNames = (u8 *)*(const u8 **)(self + 0xC) + 0x14;
+            resourceOffsets = (u32 *)resourceNames;
+            goto texture_condition;
+        texture_body:
+            {
+                u32 offset = *resourceOffsets;
+                void *texture = accessor->GetResource(0x74696D67, (const char *)(resourceNames + offset), 0);
+                (resourceOffsets++, i++);
+                *(void **)((u8 *)*(void **)(self + 0x14) + outputOffset) = texture;
+                outputOffset += 4;
+            }
+        texture_condition:
+            if (i < *(u16 *)((u8 *)*(const u8 **)(self + 0xC) + 0xC)) goto texture_body;
+        }
+    }
+
+    allocationSize = (u32)*(u16 *)(block + 0xE) << 4;
+    records = (u8 *)MEMAllocFromAllocator((MEMAllocator *)lbl_8055DDF0, allocationSize);
+    *(u8 **)(self + 0x18) = records;
+    if (records != 0) {
+        *(u16 *)(self + 0x1C) = *(u16 *)(block + 0xE);
+        memset(records, 0, (u32)*(u16 *)(block + 0xE) << 4);
+        i = 0;
+        goto record_condition;
     record_body:
-    {
-      u8 *record = *((u8 **) (self + 0x18));
-      record += ((u16) i) << 4;
-      if (record != 0)
-      {
-        *((u32 *) (record + 0)) = 0;
-        *((u32 *) (record + 4)) = 0;
-        record[0xE] = 0;
-        *((u32 *) (record + 8)) = 0;
-        *((u16 *) (record + 0xC)) = 0;
-      }
-      i++;
-    }
-
+        {
+            u8 *record = *(u8 **)(self + 0x18);
+            record += (u16)i << 4;
+            if (record != 0) {
+                *(u32 *)(record + 0) = 0;
+                *(u32 *)(record + 4) = 0;
+                record[0xE] = 0;
+                *(u32 *)(record + 8) = 0;
+                *(u16 *)(record + 0xC) = 0;
+            }
+            i++;
+        }
     record_condition:
-    if (((u16) i) < (*((u16 *) (block + 0xE))))
-    {
-      goto record_body;
+        if ((u16)i < *(u16 *)(block + 0xE)) goto record_body;
     }
-
-  }
 }
 
 #pragma opt_strength_reduction off

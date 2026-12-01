@@ -368,19 +368,19 @@ extern "C" void DisposeWave__Q46nw4hbm3snd6detail22DisposeCallbackManagerFPvUlPv
         ListNode* mPointer;
         Iterator(ListNode* p) : mPointer(p) {}
         Iterator operator++(int) {
-            register Iterator it = *this;
+            Iterator it = *this;
             mPointer = mPointer->next;
             return it;
         }
         Callback* operator->() const {
-            if (mPointer == 0)
+            if (!mPointer)
                 Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80322B44, 0x23D, (const char*)lbl_80322B20);
             return (Callback*)mPointer;
         }
         bool operator!=(const Iterator& o) const { return mPointer != o.mPointer; }
     };
     struct List {
-        long count;
+        u32 count;
         ListNode node;
         Iterator GetBeginIter() { return Iterator(node.next); }
         Iterator GetEndIter() { return Iterator(&node); }
@@ -2298,7 +2298,7 @@ extern "C" void fn_800EE568(void *slot) {
 
 extern "C" s32 WPADCanSendStreamData(s32);
 extern "C" s32 WENCGetEncodeData(void*, u32, const s16*, s32, void*);
-extern "C" s32 fn_80062278(s32, void*, s32);
+extern "C" s32 WPADiSendSpeakerStreamData(s32, void*, s32);
 extern "C" void OSSetAlarm(void*, u32, u32, u32, void (*)(void));
 extern "C" void fn_800EE910(void*);
 extern "C" void IntervalAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSContext(void*, void*);
@@ -2368,7 +2368,7 @@ scanDone:
             if ((mode + 0x10000U) != 0xFFFFU) {
                 WENCGetEncodeData(state + 9, (u32)mode, pcm,
                                   mode == 2 ? 0x20 : 0x28, encodedBuffer);
-                if ((encoded = fn_80062278(
+                if ((encoded = WPADiSendSpeakerStreamData(
                          *(s32*)(state + 0x2C), encodedBuffer, 0x14)) != 0)
                     Warning__Q26nw4hbm2dbFPCciPCce(
                         (const char*)file, 0x154,

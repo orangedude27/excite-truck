@@ -296,7 +296,7 @@ extern int WPADCanSendStreamData(int);
 extern unsigned char RjoyGetWpadDeviceHandle(int); /* the remote's radio quality, 0-100 */
 extern int AXRmtGetSamples(int, short *, int);
 extern void WENCGetEncodeData(void *, int, short *, int, void *);
-extern void fn_80062278(int, void *, int); /* WPADSendStreamData(chan, data, len) */
+extern void WPADiSendSpeakerStreamData(int, void *, int); /* WPADSendStreamData(chan, data, len) */
 extern void AXRmtAdvancePtr(int);
 extern unsigned char lbl_804FC6C0[]; /* the AX remote-speaker mix, 0x28 samples per channel */
 extern int lbl_8055FFA8;             /* channels whose voices used a speaker lately */
@@ -330,7 +330,7 @@ extern int lbl_8055FFA8;             /* channels whose voices used a speaker lat
                 int continuing = restart == 0;
                 if (restart) stream->restart = zero;
                 WENCGetEncodeData(stream->enc, continuing, samples, 0x28, adpcm);
-                fn_80062278(chan, adpcm, 0x14);
+                WPADiSendSpeakerStreamData(chan, adpcm, 0x14);
             } else {
                 stream->restart = one;
             }
