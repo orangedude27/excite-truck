@@ -24301,7 +24301,7 @@ extern "C" void fn_800CA234(s32 event, s32 value) {
 extern "C" void fn_800CAB04(void *, s32);
 extern "C" f32 Atan2FIdx__Q24nw4r4mathFff(f32, f32, f32);
 extern "C" void calc_battery__Q210homebutton10HomeButtonFi(void *, s32);
-extern "C" s32 lbl_80559724, lbl_80559730;
+extern "C" s32 lbl_80559718, lbl_80559724, lbl_80559730;
 extern "C" f32 lbl_80560E04, lbl_80560E08;
 extern "C" s32 lbl_8031E370[];
 extern "C" void fn_800D1054(void *arg0, void *arg1, s32 arg2);
