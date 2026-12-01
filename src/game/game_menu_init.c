@@ -15,7 +15,7 @@
 /* Readable aliases for the placeholder symbols below. rename_symbol cannot rename these
    emitted symbols because stray game_menu_init.o artifacts break this unit's build, so
    these macros keep the file readable while the emitted symbols stay unchanged. */
-#define resolveMenuEntry fn_80005158
+#define resolveMenuEntry ResolveMenuSelectionByName
 #define selectionString lbl_8034EC58
 #define menuActiveFlag lbl_8055D430
 #define menuLogStrings lbl_802FAEA0
@@ -27,7 +27,7 @@ extern int  fn_80278A1C(const char* fmt);
 extern void fn_80130390(void);
 extern void fn_8012DDA8(void);
 extern void fn_8012E498(void);
-extern int  fn_80005158(const char*);
+extern int  ResolveMenuSelectionByName(const char*);
 extern int  sprintf(char*, const char*, ...);
 extern void fn_800199B8(void);
 extern int  fn_80028F94(char*, const char*, int);
@@ -252,7 +252,7 @@ void ReleaseInitTableResources(void) DECOMP_DONT_INLINE {
 
 /* Start the Direct To Track menu by resolving its name in the event/menu table. */ void fn_800052F8(void) DECOMP_DONT_INLINE {
     /* Start the "Direct To Track" menu flow by looking up its name (kDirectToTrackMenuName) in the menu table. */
-    fn_80005158(kDirectToTrackMenuName);
+    ResolveMenuSelectionByName(kDirectToTrackMenuName);
 }
 
 extern void fn_800199B8(void);
@@ -594,7 +594,7 @@ int fn_800050D0(int* eventIndex, int* subIndex, const char* name) {
     int index = 0;
     while (1) {
         sprintf(menuName, kEventMenuNameFormat, index);
-        if (fn_80005158(menuName) == 0) {
+        if (ResolveMenuSelectionByName(menuName) == 0) {
             return;
         }
         index++;
