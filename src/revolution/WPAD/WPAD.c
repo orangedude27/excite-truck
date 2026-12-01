@@ -2227,38 +2227,36 @@ void WPADiExcludeButton(s32 chan) {
 }
 
 void WPADiAutoSamplingCopyOut(s32 chan) {
-    /* Copy the latest received WPAD status into the optional ring buffer for chan (size/format at +0x7EC..+0x7F8), invoke sampling callback if set, and bump sample count. */
     WPADCB* p = lbl_8038F4F0[chan];
     BOOL enabled = OSDisableInterrupts();
-    u8 rxBufIndex = *(u8*)((u8*)p + 0x806) != 0 ? 0 : 1;
+    u8 rxBufIndex = p->rxBufSel != 0 ? 0 : 1;
     WPADStatus* pStatus = (WPADStatus*)p->rxBufs[rxBufIndex];
 
-    if (*(void**)((u8*)p + 0x7EC) != NULL) {
-        if (++*(u32*)((u8*)p + 0x7F0) >= *(u32*)((u8*)p + 0x7F4)) {
-            *(u32*)((u8*)p + 0x7F0) = 0;
+    if (p->autoSamplingBuf != NULL) {
+        if (++p->autoSamplingIndex >= p->autoSamplingSize) {
+            p->autoSamplingIndex = 0;
         }
-        if (*(u32*)((u8*)p + 0x7F8) == WPAD_FMT_CORE_BTN ||
-            *(u32*)((u8*)p + 0x7F8) == WPAD_FMT_CORE_BTN_ACC ||
-            *(u32*)((u8*)p + 0x7F8) == WPAD_FMT_CORE_BTN_ACC_DPD) {
-            memcpy(&(*(WPADStatus**)((u8*)p + 0x7EC))[*(u32*)((u8*)p + 0x7F0)],
-                   pStatus, sizeof(WPADStatus));
-        } else if (*(u32*)((u8*)p + 0x7F8) == WPAD_FMT_FS_BTN ||
-                   *(u32*)((u8*)p + 0x7F8) == WPAD_FMT_FS_BTN_ACC ||
-                   *(u32*)((u8*)p + 0x7F8) == WPAD_FMT_FS_BTN_ACC_DPD) {
-            WPADFSStatus* pDst = &(*(WPADFSStatus**)((u8*)p + 0x7EC))[*(u32*)((u8*)p + 0x7F0)];
+        if (p->readFormat == WPAD_FMT_CORE_BTN ||
+            p->readFormat == WPAD_FMT_CORE_BTN_ACC ||
+            p->readFormat == WPAD_FMT_CORE_BTN_ACC_DPD) {
+            memcpy(&p->autoSamplingBuf[p->autoSamplingIndex], pStatus, sizeof(WPADStatus));
+        } else if (p->readFormat == WPAD_FMT_FS_BTN ||
+                   p->readFormat == WPAD_FMT_FS_BTN_ACC ||
+                   p->readFormat == WPAD_FMT_FS_BTN_ACC_DPD) {
+            WPADFSStatus* pDst = &((WPADFSStatus*)p->autoSamplingBuf)[p->autoSamplingIndex];
             memcpy(pDst, pStatus, !pDst->err ? sizeof(WPADFSStatus) : sizeof(WPADStatus));
-        } else if (*(u32*)((u8*)p + 0x7F8) == WPAD_FMT_CLASSIC_BTN ||
-                   *(u32*)((u8*)p + 0x7F8) == WPAD_FMT_CLASSIC_BTN_ACC ||
-                   *(u32*)((u8*)p + 0x7F8) == WPAD_FMT_CLASSIC_BTN_ACC_DPD) {
-            WPADCLStatus* pDst = &(*(WPADCLStatus**)((u8*)p + 0x7EC))[*(u32*)((u8*)p + 0x7F0)];
+        } else if (p->readFormat == WPAD_FMT_CLASSIC_BTN ||
+                   p->readFormat == WPAD_FMT_CLASSIC_BTN_ACC ||
+                   p->readFormat == WPAD_FMT_CLASSIC_BTN_ACC_DPD) {
+            WPADCLStatus* pDst = &((WPADCLStatus*)p->autoSamplingBuf)[p->autoSamplingIndex];
             memcpy(pDst, pStatus, !pDst->err ? sizeof(WPADCLStatus) : sizeof(WPADStatus));
         } else {
-            WPADStatusEx* pDst = &(*(WPADStatusEx**)((u8*)p + 0x7EC))[*(u32*)((u8*)p + 0x7F0)];
+            WPADStatusEx* pDst = &((WPADStatusEx*)p->autoSamplingBuf)[p->autoSamplingIndex];
             memcpy(pDst, pStatus, !pDst->err ? sizeof(WPADStatusEx) : sizeof(WPADStatus));
         }
     }
-    if (*(WPADSamplingCallback*)((u8*)p + 0x7E8) != NULL) {
-        (*(WPADSamplingCallback*)((u8*)p + 0x7E8))(chan);
+    if (p->copyOutCB != NULL) {
+        p->copyOutCB(chan);
     }
     ++*(u16*)((u8*)p + 0x8C4);
     OSRestoreInterrupts(enabled);
