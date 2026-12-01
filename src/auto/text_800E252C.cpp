@@ -1293,28 +1293,26 @@ acquire_setup:
 #pragma pop
 extern const char lbl_80321FE8[];
 #pragma use_lmw_stmw off
-extern "C" void FreeVoice__Q46nw4hbm3snd6detail9AxManagerFPQ46nw4hbm3snd6detail7AxVoice(void *manager, void *voice)
-{
-  if (voice == 0)
-  {
-    Panic__Q26nw4hbm2dbFPCciPCce(lbl_80321F80, 0x21D, lbl_80321FE8);
-  }
-  unsigned int firstState = OSDisableInterrupts();
-  unsigned int secondState = OSDisableInterrupts();
-  if (voice == 0)
-  {
-    Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
-  }
-  void *link = ((char *) voice) + 0x1A8;
-  Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(((char *) manager) + 0x14, link);
-  void *iterator = ((char *) manager) + 0x24;
-  if (voice == 0)
-  {
-    Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233 & 0xFFFFu, lbl_80322130);
-  }
-  Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(((char *) manager) + 0x20, &iterator, link);
-  OSRestoreInterrupts(secondState);
-  OSRestoreInterrupts(firstState);
+extern "C" void FreeVoice__Q46nw4hbm3snd6detail9AxManagerFPQ46nw4hbm3snd6detail7AxVoice(void *manager, void *voice) {
+    if (voice == 0) {
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80321F80, 0x21D, lbl_80321FE8);
+    }
+    unsigned int firstState = OSDisableInterrupts();
+    unsigned int secondState = OSDisableInterrupts();
+    if (voice == 0) {
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
+    }
+    void *end;
+    void *link = (char *)voice + 0x1A8;
+    Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode((char *)manager + 0x14, link);
+    end = (char *)manager + 0x24;
+    if (voice == 0) {
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
+    }
+    void *iterator = end;
+    Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode((char *)manager + 0x20, &iterator, link);
+    OSRestoreInterrupts(secondState);
+    OSRestoreInterrupts(firstState);
 }
 
 #pragma opt_common_subs off
@@ -1515,8 +1513,8 @@ extern "C" void fn_800E4364(void *arg0, int arg1) {
     extern const char lbl_80322160[];
     extern const char lbl_80322064[];
     extern const char lbl_80322040[];
-    unsigned int interrupt;
     int valid;
+    unsigned int interrupt;
     void *sentinel;
     void *node;
     void *list;
@@ -2613,117 +2611,75 @@ extern "C" int IsPlayFinished__Q46nw4hbm3snd6detail7AxVoiceCFv(void *self) {
 }
 
 #pragma use_lmw_stmw off
-extern "C" int GetCurrentPlayingSample__Q46nw4hbm3snd6detail7AxVoiceCFv(void *self)
-{
-  struct Holder
-  {
-    int v;
-  } h;
-  int *size = &h.v;
-  int level;
-  int position;
-  int format;
-  unsigned int p;
-  p = (unsigned int) self;
-  level = OSDisableInterrupts();
-  *size = *((int *) (p + 0x2C));
-  if ((*size) == 0)
-  {
-    OSRestoreInterrupts(level);
-    return 0;
-  }
-  if (IsPlayFinished__Q46nw4hbm3snd6detail7AxVoiceCFv((void *) p))
-  {
-    int inner = OSDisableInterrupts();
-    unsigned char *pos = (*((unsigned char **) (p + 0xC))) + 0x138;
-    if (pos == 0)
-    {
-      OSRestoreInterrupts(inner);
-      position = 0;
+extern "C" int GetCurrentPlayingSample__Q46nw4hbm3snd6detail7AxVoiceCFv(void *self) {
+char *__repair_addr;
+
+    struct Holder { int v; } h;
+    int *size = &h.v;
+    int level;
+    int position;
+    int format;
+    unsigned int p;
+    p = (unsigned int)self;
+    level = OSDisableInterrupts();
+__repair_addr = (char *)(p + 0x2C);
+
+    *size = *(int *)(__repair_addr);
+    if (*size == 0) {
+        OSRestoreInterrupts(level);
+        return 0;
     }
-    else
-    {
-      position = (((int) (*((unsigned short *) (pos + 0x80)))) << 16) + (*((unsigned short *) (pos + 0x82)));
-      OSRestoreInterrupts(inner);
+    if (IsPlayFinished__Q46nw4hbm3snd6detail7AxVoiceCFv((void *)p)) {
+        int inner = OSDisableInterrupts();
+        unsigned char *pos = *(unsigned char **)(p + 0xC) + 0x138;
+        if (pos == 0) {
+            OSRestoreInterrupts(inner);
+            position = 0;
+        } else {
+            position = ((int)*(unsigned short *)(pos + 0x80) << 16) + *(unsigned short *)(pos + 0x82);
+            OSRestoreInterrupts(inner);
+        }
+        format = *(int *)(p + 0x118);
+        if (*size != 0) *size += (int)0x80000000;
+        int result = 0;
+        switch (format) {
+        case 0: {
+            unsigned int rem = position - *size * 2;
+            result = ((rem & 0xF) + ((rem >> 4) * 0xE)) - 2;
+            break;
+        }
+        case 25: result = position - *size; break;
+        case 10: result = position - ((unsigned int)*size >> 1); break;
+        default: Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x583, lbl_80322438); break;
+        }
+        OSRestoreInterrupts(level);
+        return result + 1;
+    } else {
+        int inner = OSDisableInterrupts();
+        unsigned char *pos = *(unsigned char **)(p + 0xC) + 0x138;
+        if (pos == 0) {
+            OSRestoreInterrupts(inner);
+            position = 0;
+        } else {
+            position = ((int)*(unsigned short *)(pos + 0x84) << 16) + *(unsigned short *)(pos + 0x86);
+            OSRestoreInterrupts(inner);
+        }
+        format = *(int *)(p + 0x118);
+        if (*size != 0) *size += (int)0x80000000;
+        int result = 0;
+        switch (format) {
+        case 0: {
+            unsigned int rem = position - *size * 2;
+            result = ((rem & 0xF) + ((rem >> 4) * 0xE)) - 2;
+            break;
+        }
+        case 25: result = position - *size; break;
+        case 10: result = position - ((unsigned int)*size >> 1); break;
+        default: Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x583, lbl_80322438); break;
+        }
+        OSRestoreInterrupts(level);
+        return result;
     }
-    format = *((int *) (p + 0x118));
-    if ((*size) != 0)
-    {
-      *size += (int) 0x80000000;
-    }
-    int result = 0;
-    switch (format)
-    {
-      case 0:
-      {
-        unsigned int rem = position - ((*size) * 2);
-        result = ((rem & 0xF) + ((rem >> 4) * 0xE)) - 2;
-        break;
-      }
-
-      case 25:
-        result = position - (*size);
-        break;
-
-      case 10:
-        result = position - (((unsigned int) (*size)) >> 1);
-        break;
-
-      default:
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x583, lbl_80322438);
-        break;
-
-    }
-
-    OSRestoreInterrupts(level);
-    return result + 1;
-  }
-  else
-  {
-    int inner = OSDisableInterrupts();
-    unsigned char *pos = (*((unsigned char **) (p + 0xC))) + 0x138;
-    if (pos == 0)
-    {
-      OSRestoreInterrupts(inner);
-      position = 0;
-    }
-    else
-    {
-      position = (((int) (*((unsigned short *) (pos + 0x84)))) << 16) + (*((unsigned short *) (pos + 0x86)));
-      OSRestoreInterrupts(inner);
-    }
-    format = *((int *) (p + 0x118));
-    if (0 != (*size))
-    {
-      *size += (int) 0x80000000;
-    }
-    int result = 0;
-    switch (format)
-    {
-      case 0:
-      {
-        unsigned int rem = position - ((*size) * 2);
-        result = ((rem & 0xF) + ((rem >> 4) * 0xE)) - 2;
-        break;
-      }
-
-      case 25:
-        result = position - (*size);
-        break;
-
-      case 10:
-        result = position - (((unsigned int) (*size)) >> 1);
-        break;
-
-      default:
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x583, lbl_80322438);
-        break;
-
-    }
-
-    OSRestoreInterrupts(level);
-    return result;
-  }
 }
 #pragma use_lmw_stmw reset
 extern const char lbl_80322400[];
@@ -3086,14 +3042,15 @@ extern "C" void UpdateAxSrc__Q46nw4hbm3snd6detail7AxVoiceFb(void *arg0, int arg1
 {
   struct V
   {
-    unsigned char *src;
     int offset;
+    unsigned char *src;
     unsigned char *channel;
     int i;
     int j;
     int mode;
     unsigned char *self;
   } v;
+  float scale = (float) (*((int *) (v.self + 0x114)));
   float gain = lbl_80560F58;
   float min = lbl_80560F3C;
   float max = lbl_80560F38;
@@ -3106,7 +3063,6 @@ extern "C" void UpdateAxSrc__Q46nw4hbm3snd6detail7AxVoiceFb(void *arg0, int arg1
   v.offset = 0;
   v.i = 0;
   {
-    float scale = (float) (*((int *) (v.self + 0x114)));
     ratio = ((*((float *) (v.self + 0x184))) * scale) / lbl_80560F40;
   }
   while (v.i < (*((int *) (v.self + 0x108))))
@@ -3143,7 +3099,7 @@ extern "C" void UpdateAxSrc__Q46nw4hbm3snd6detail7AxVoiceFb(void *arg0, int arg1
     else
     {
       v.channel = v.self + v.offset;
-      for (v.j = 0; v.j < (*((int *) (0x104 + v.self))); v.j++)
+      for (v.j = 0; v.j < (*((int *) (v.self + 0x104))); v.j++)
       {
         fn_80033A34(*((void **) (v.channel + 0xc)), ratio * volume);
         v.channel += 0x10;
@@ -3417,7 +3373,7 @@ extern "C" int GetDspAddressBySample__Q46nw4hbm3snd6detail7AxVoiceFPCvUlQ56nw4hb
         unsigned long q = __mulhwu(0x24924925U, (unsigned int)sample);
         unsigned long block = q + ((sample - q) >> 1);
         unsigned long rem = sample - ((block >> 3) * 14);
-        result = (int)((block << 1) & 0xFFFFFFF0UL) + (int)(rem + doubled) + 2;
+        result = (int)(rem + doubled) + (int)((block << 1) & 0xFFFFFFF0UL) + 2;
         break;
     }
     case 25: result = (int)(base + arg1); break;
@@ -3947,7 +3903,7 @@ extern "C" int ReadInstInfo__Q46nw4hbm3snd6detail14BankFileReaderCFPQ46nw4hbm3sn
     unsigned int address;
 
     if (arg1 == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(base, 0x7B, base + 0x194);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)(base + 0x0), 0x7B, base + 0x194);
     if (*(void **)arg0 == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(base, 0x7C, base + 0x1C0);
     if (*(void **)arg0 == 0)
