@@ -686,7 +686,7 @@ void drawTexturedQuad(void *drawCtx, s32 texParam, f32 x, f32 y, f32 w, f32 h, f
     struct IndexList {
         u16 idx[6];
     };
-    extern struct IndexList lbl_802F9FE4;
+    extern struct IndexList sQuadIndices;
     struct Frame {
         struct IndexList indices;
         u8 pad1[4];
@@ -705,7 +705,7 @@ void drawTexturedQuad(void *drawCtx, s32 texParam, f32 x, f32 y, f32 w, f32 h, f
     fn_80231380(frame.sp38, state, x + w, y, zero, u1, v0);
     fn_80231380(frame.sp50, state, x, y - h, zero, u0, v1);
     fn_80231380(frame.sp68, state, x + w, y - h, zero, u1, v1);
-    frame.indices = lbl_802F9FE4;
+    frame.indices = sQuadIndices;
     fn_802C8DB8(frame.sp20, 4, frame.indices.idx, 6);
     DrawList_RestoreNormalMode();
 }
