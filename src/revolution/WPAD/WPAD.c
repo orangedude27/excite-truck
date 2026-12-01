@@ -568,6 +568,7 @@ void fn_8005E09C(s32 port)
   WPADCB **cbs;
   s32 changed;
   s32 offset;
+  s32 counter;
   s32 devHandle;
   s64 currentTime;
   s64 lastTime;
@@ -601,7 +602,7 @@ void fn_8005E09C(s32 port)
   offset = ((u8) (p2->rxBufSel == 0)) * 0x60;
   new_var = (u8 *) p2;
   rx = new_var + offset;
-  if ((*((u16 *) (rx + 0xA0))) == 0x1C10)
+  if ((*((u16 *) ((new_var + offset) + 0xA0))) == 0x1C10)
   {
     enabled = 1;
   }
@@ -609,7 +610,15 @@ void fn_8005E09C(s32 port)
   {
     enabled = 1;
   }
-  *((u16 *) (new_var + 0x852)) = enabled ? (*((u16 *) (new_var + 0x852)) + 1) : 0;
+  if (enabled != 0)
+  {
+    counter = *((u16 *) (new_var + 0x852)) + 1;
+  }
+  else
+  {
+    counter = 0;
+  }
+  *((u16 *) (new_var + 0x852)) = counter;
   OSRestoreInterrupts(irq);
   if ((*((u16 *) (new_var + 0x852))) > 600)
   {
@@ -626,33 +635,33 @@ void fn_8005E09C(s32 port)
   }
   else
     if (lbl_8055DC1A != 0)
-  {
-    currentTime = __OSGetSystemTime();
-    lastTime = *((s64 *) (((u8 *) p) + 0x830));
-    timeDiff = OS_TICKS_TO_SEC(currentTime - lastTime);
-    timeout = lbl_8055DC1A * 60;
-    if (timeDiff > timeout)
     {
-      p = lbl_8038F4F0[port];
-      irq = OSDisableInterrupts();
-      devHandle = p->readStatus;
-      OSRestoreInterrupts(irq);
-      if (devHandle != (-1))
+      currentTime = __OSGetSystemTime();
+      lastTime = *((s64 *) (((u8 *) p) + 0x830));
+      timeDiff = OS_TICKS_TO_SEC(currentTime - lastTime);
+      timeout = lbl_8055DC1A * 60;
+      if (timeDiff > timeout)
       {
+        WPADCB *p3 = lbl_8038F4F0[port];
         irq = OSDisableInterrupts();
-        if ((*((u8 *) (((u8 *) p) + 0x8C6))) != 0)
+        devHandle = p3->readStatus;
+        OSRestoreInterrupts(irq);
+        if (devHandle != (-1))
         {
-          OSRestoreInterrupts(irq);
-        }
-        else
-        {
-          *((u8 *) (((u8 *) p) + 0x8C6)) = 1;
-          OSRestoreInterrupts(irq);
-          BTA_HhClose(*((u8 *) (((u8 *) p) + 0x803)));
+          irq = OSDisableInterrupts();
+          if ((*((u8 *) (((u8 *) p3) + 0x8C6))) != 0)
+          {
+            OSRestoreInterrupts(irq);
+          }
+          else
+          {
+            *((u8 *) (((u8 *) p3) + 0x8C6)) = 1;
+            OSRestoreInterrupts(irq);
+            BTA_HhClose(*((u8 *) (((u8 *) p3) + 0x803)));
+          }
         }
       }
     }
-  }
   if (flag != 0)
   {
     fn_8005B00C();
@@ -5892,8 +5901,7 @@ void fn_80064B1C(s32 chan, void* data) {
     buf = p + 0xA0 + p[0x806] * 0x60;
     for (i = 0; i < 96; i++) buf[i] = 0;
     oldReport = *(s32*)(p + 0x780);
-    i = ((u8*)report)[2];
-    *(u16*)buf = (u16)((((u8*)report)[1] | (i << 8)) & 0x9f1f);
+    *(u16*)buf = (u16)((((u8*)report)[1] | (((u8*)report)[2] << 8)) & 0x9f1f);
     signBit = ((u32)((u8*)report)[1] & 0x80) << 17;
     *(s32*)(p + 0x788) = signBit >> 7;
     *(s32*)(p + 0x778) = (((u8*)report)[3] >> 3) & 1;
@@ -5915,13 +5923,13 @@ void fn_80064B1C(s32 chan, void* data) {
             q = (WPADCommandQueue*)(p + 0x5ec);
             cbk = *(WPADCallback*)(p + 0x7e0);
             fn_80063564(q, *(s32*)(p + 0x7f8), (void*)0);
-            WPADiSendWriteDataCmd_80063744(q, 0xaa, 0x4A400F0, fn_80064A80);
+            fn_80063744(q, 0xaa, 0x4A400F0, fn_80064A80);
             fn_800684D0(channel);
-            WPADiEnqueueCommand((u8*)q, p + 0x854, 6, 0x4A40040, (u32)fn_80064A80);
-            WPADiEnqueueCommand((u8*)q, p + 0x85a, 6, 0x4A40046, (u32)fn_80064A80);
-            WPADiEnqueueCommand((u8*)q, p + 0x860, 4, 0x4A4004C, (u32)fn_80064A80);
-            WPADiSendReadDataCmd_80063A50((u8*)q, (u32)(p + 0x874), 2, 0x4A400FE, (u32)fn_80064A80);
-            WPADiSendReadDataCmd_80063A50((u8*)q, (u32)(p + 0x874), 0x20, 0x4A40020, (u32)cbk);
+            fn_800638C8((u8*)q, p + 0x854, 6, 0x4A40040, (u32)fn_80064A80);
+            fn_800638C8((u8*)q, p + 0x85a, 6, 0x4A40046, (u32)fn_80064A80);
+            fn_800638C8((u8*)q, p + 0x860, 4, 0x4A4004C, (u32)fn_80064A80);
+            fn_80063A50((u8*)q, (u32)(p + 0x874), 2, 0x4A400FE, (u32)fn_80064A80);
+            fn_80063A50((u8*)q, (u32)(p + 0x874), 0x20, 0x4A40020, (u32)cbk);
             p[0x851] = 0;
             p[0x801] = 0xff;
             p[0x802] = 0;
@@ -6078,29 +6086,23 @@ void WPADiDecodeStatus(s32 chan, WPADStatus* pReport)
 }
 
 #define WPADiDecodeAccStatus fn_800656E8
+/* Decode one core-button + accelerometer input report from the remote on
+ * `chan` into the WPADStatusEx the application reads. The report's buttons are
+ * narrowed to the core set and its 10-bit accelerometer readings are brought
+ * down to the remote's zero-g calibration; the decoded status is written to the
+ * control block's inactive receive buffer and published by flipping rxBufIndex
+ * with interrupts off. WPADiDecodeStatus does the same without the accelerometer
+ * and fn_80065934 with an extension's data. */
 void WPADiDecodeAccStatus(s32 chan, WPADStatusEx* pReport)
 {
-    /* Decode one core-button + accelerometer input report from the remote on
-     * `chan` into the WPADStatusEx the application reads.
-     *
-     * pReport is the report as it came in, read as bytes: +1 is the status
-     * byte (bit 7 says whether an extension is plugged in, bits 5-6 carry the
-     * two low bits of the X accelerometer), +2 the high button byte, and +3
-     * to +5 the eight high bits of the X, Y and Z accelerometer readings.
-     * The decoded status goes into the control block's other receive buffer
-     * - the one the application is not reading - which is cleared first;
-     * flipping rxBufIndex at the end, with interrupts off, publishes it.
-     * The readings are widened back to 10 bits and brought down to the
-     * remote's zero-g calibration, and the buttons narrowed to the core set.
-     * WPADiDecodeStatus does the same without the accelerometer and fn_80065934
-     * with an extension's data. */
+    /* View of the control-block fields this decoder touches. */
     typedef struct {
         u8 _head[0x788];
         u32 extDisconnected; /* 0x788 bit 7 of the last report's status byte */
         u8 _gap78C[0x7B4 - 0x78C];
-        s16 accX0g;          /* 0x7B4 the remote's accelerometer zero-g ... */
-        s16 accY0g;          /* 0x7B6 ... calibration (0x212 until read out ... */
-        s16 accZ0g;          /* 0x7B8 ... of its memory; 0x7BA.. holds 1-g) */
+        s16 accX0g;          /* 0x7B4 accelerometer zero-g calibration */
+        s16 accY0g;          /* 0x7B6 */
+        s16 accZ0g;          /* 0x7B8 */
         u8 _gap7BA[0x7F8 - 0x7BA];
         u32 dataFormat;      /* 0x7F8 WPADDataFormat the remote is set to */
         s32 status;          /* 0x7FC WPADResult of the last read */
@@ -6114,40 +6116,43 @@ void WPADiDecodeAccStatus(s32 chan, WPADStatusEx* pReport)
     volatile u8* pBuf;
     u32 i;
     BOOL enabled;
-    u8* p = (u8*)pReport;
+    u8* report = (u8*)pReport;
     CBView* cb;
-    WPADStatusEx* pOut;
+    WPADStatusEx* pStatus;
 
     pCB = lbl_8038F4F0[(u8)chan];
     cb = (CBView*)pCB;
+    /* Decode into the buffer the application is not reading, then publish it. */
     pBuf = (volatile u8*)pCB->rxBufs[cb->rxBufIndex];
     for (i = 0; i < RX_BUFFER_SIZE; i++) {
         pBuf[i] = 0;
     }
-    pOut = (WPADStatusEx*)pBuf;
-    pOut->button = ((u16)p[2] << 8) | p[1];
-    pOut->button &= WPAD_BUTTON_CORE_ALL;
+    pStatus = (WPADStatusEx*)pBuf;
+    pStatus->button = ((u16)report[2] << 8) | report[1];
+    pStatus->button &= WPAD_BUTTON_CORE_ALL;
     if (cb->dataFormat <= (u32)WPAD_FMT_CORE_BTN_ACC) {
-        pOut->err = cb->status;
+        pStatus->err = cb->status;
     } else if (cb->status == WPAD_ERR_OK) {
-        pOut->err = WPAD_ERR_INVALID;
+        pStatus->err = WPAD_ERR_INVALID;
     }
-    pOut->dev = cb->extType;
-    cb->extDisconnected = (p[1] >> 7) & 1;
+    pStatus->dev = cb->extType;
+    cb->extDisconnected = (report[1] >> 7) & 1;
     {
-        s16 accX = p[3] << 2; /* the reading's high 8 bits ... */
+        /* 10-bit accelerometer: high 8 bits from report[3..5], low 2 from
+         * status/button bytes; subtract the remote's zero-g calibration. */
+        s16 accX = report[3] << 2;
         accX &= ~3;
-        pOut->accX = (s16)(accX | ((p[1] >> 5) & 3)) - cb->accX0g; /* ... and its low 2 */
+        pStatus->accX = (s16)(accX | ((report[1] >> 5) & 3)) - cb->accX0g;
     }
     {
-        s16 accY = p[4] << 2;
+        s16 accY = report[4] << 2;
         accY &= ~3;
-        pOut->accY = (s16)(accY | (s16)((p[2] >> 4) & 2)) - cb->accY0g;
+        pStatus->accY = (s16)(accY | (s16)((report[2] >> 4) & 2)) - cb->accY0g;
     }
     {
-        s16 accZ = p[5] << 2;
+        s16 accZ = report[5] << 2;
         accZ &= ~3;
-        pOut->accZ = (s16)(accZ | (s16)((p[2] >> 5) & 2)) - cb->accZ0g;
+        pStatus->accZ = (s16)(accZ | (s16)((report[2] >> 5) & 2)) - cb->accZ0g;
     }
     enabled = OSDisableInterrupts();
     cb->rxBufIndex = !cb->rxBufIndex;
@@ -6532,7 +6537,7 @@ void fn_80066634(s32 chan, u8* data)
                 cl = (WPADCLStatus*)cb->rxBufs[cb->rxBufIndex];
                 cl->clLStickX = (s16)((data[6] & 63) << 4) - 512;
                 cl->clLStickY = (s16)((data[7] & 63) << 4) - 512;
-                v = (data[8] >> 7) | (((s16)(data[6] >> 3) & 24) | ((s16)(data[7] >> 5) & 6));
+                v = ((data[8] >> 7) | ((s16)(data[6] >> 3) & 24)) | ((s16)(data[7] >> 5) & 6);
                 v <<= 5;
                 cl->clRStickX = v - 512;
                 v = (data[8] & 31) << 5;
@@ -7135,7 +7140,7 @@ void fn_800684D0(s32 chan) {
     u8 s[10];
     u8 o[8];
     u8 q[8];
-    u8 tmp;
+    s8 tmp;
     u32 a, b;
     int i, ctr;
     u32 en;
@@ -7177,7 +7182,7 @@ void fn_800684D0(s32 chan) {
     t15 = (u32)t8_7 >> 31;
     t6v = ((u32)t8_7 << 29) - t15;
     t6_2 = lbl_803127C8[s[5]];
-    t12 = ((t6v << 3) | (t6v >> 29)) + t15;
+    t12 = t15 + ((t6v << 3) | (t6v >> 29));
     t11 = (u32)t9_2 >> 31;
     t10 = ((u32)t9_2 << 29) - t11;
     t16 = lbl_80312798[off + 0] ^ t6_2;
