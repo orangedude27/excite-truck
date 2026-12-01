@@ -828,7 +828,7 @@ void fn_80277A14(void *arg0, int arg1) {
     extern float lbl_80564048, lbl_8056404C, lbl_80564050, lbl_80564054, lbl_80564058, lbl_8056405C, lbl_80564060;
     extern float lbl_80564090, lbl_80564094, lbl_80564098, lbl_8056409C;
     extern float PSVECMag(void *);
-    extern double atan(double);
+    extern double atan(double), cos(double), sin(double);
     extern void fn_80015A20();
     extern void fn_80015B20(void *, void *, void *);
     extern void fn_80020434(void *, void *);
