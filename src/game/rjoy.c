@@ -237,7 +237,7 @@ dispatch:
 
 #pragma push
 #pragma scheduling invalid_target
-/* Completion callback for the WPAD command queued by fn_800604E8: clear the controller's pending-command flag at state record +0x631 once the command finishes. */ void rjoyWpadCommandDone(int channel) {
+/* Completion callback for the WPAD command queued by WPADiRequestStatusAsync: clear the controller's pending-command flag at state record +0x631 once the command finishes. */ void rjoyWpadCommandDone(int channel) {
     extern unsigned char lbl_80505978[];
 
     /* Clear the per-channel flag at +0x631 of this rjoy player record. */
@@ -412,7 +412,7 @@ extern int WPADProbe(int, int *);
 extern void WPADiClearQueue(int);
 extern void WPADiDisableRecalibration(int);
 extern unsigned char fn_8005EE80(int);
-extern int fn_800604E8(int, int, void *);
+extern int WPADiRequestStatusAsync(int, int, void *);
 extern int fn_802ECC10(void);
 extern void HomeMenu_processRequest(void);
 extern void HomeMenu_request(void);
@@ -495,7 +495,7 @@ void fn_802E7FD0(void) {
         if (active == 0 && now - *(int *)(record + 0x634) > 0x2710) {
             *(int *)(record + 0x634) = now;
             record[0x631] = 1;
-            result = fn_800604E8(channel, (int)(record + 0x618), rjoyWpadCommandDone);
+            result = WPADiRequestStatusAsync(channel, (int)(record + 0x618), rjoyWpadCommandDone);
             if (result != 0) {
                 record[0x631] = 0;
                 if (result == -1)

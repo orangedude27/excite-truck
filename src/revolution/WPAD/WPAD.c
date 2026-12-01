@@ -4153,10 +4153,10 @@ void fn_8006022C(s32 chan)
 }
 
 /* Requests a controller status report on a ready channel: builds a RPTID_REQUEST_STATUS command with statusOut as its WPADInfo output and callback as its completion callback, then queues it on the channel's standard command queue. */
-#define WPADiRequestStatus fn_800604E8
+#define WPADiRequestStatus WPADiRequestStatusAsync
 #pragma push
 #pragma opt_propagation off
-s32 fn_800604E8(s32 chan, s32 statusOut, void* callback) {
+s32 WPADiRequestStatusAsync(s32 chan, s32 statusOut, void* callback) {
     /* Queue a RPTID_REQUEST_STATUS report on a ready channel: check status and handshake, copy the command into a free standard-queue slot and advance its tail. Returns WPAD_ERR_OK, WPAD_ERR_COMMUNICATION_ERROR if unready or full, or the channel's prior error. */
     WPADCB* cb = _wpdcb[chan];
     s32 intrState, nestedIntrState, result, handshakeDone;
