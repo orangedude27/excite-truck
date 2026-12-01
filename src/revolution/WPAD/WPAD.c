@@ -6055,7 +6055,7 @@ void fn_80064F64(s32 chan, void* data) {
 // attached extension's kind, into the control block's inactive receive buffer;
 // flipping rxBufSel with interrupts off publishes it. WPADiDecodeAccStatus does
 // the same with the accelerometer and fn_80065934 with an extension's data.
-#define WPADiDecodeStatus WPADiDecodeCoreStatus
+#define WPADiDecodeStatus WPADiDecodeCoreButtonsStatus
 void WPADiDecodeStatus(s32 chan, WPADStatus* pReport)
 {
     WPADCB* controlBlock;
