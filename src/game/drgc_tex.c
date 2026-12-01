@@ -1219,6 +1219,7 @@ extern float lbl_8056501C;
 extern double lbl_80565020;
 
 #pragma opt_propagation off
+#pragma scheduling off
 void *fn_802D8C00(void *arg0, void *arg1)
 {
   void *obj;
