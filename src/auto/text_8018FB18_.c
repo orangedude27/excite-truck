@@ -1803,7 +1803,6 @@ void *fn_801916AC(void *obj, int doDestroy) {
 }
 
 #pragma cplusplus on
-#pragma scheduling on
 extern "C" void fn_801916F4(void *arg0) {
     struct Obj {
         virtual void f0();
@@ -1881,7 +1880,6 @@ int fn_80191758(void *car) {
 
 #pragma cplusplus on
 extern "C" void fn_80191860(void *arg0, void *arg1) {
-#pragma scheduling invalid_target
     class ObjA {
     public:
         virtual void f0();
