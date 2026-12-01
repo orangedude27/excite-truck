@@ -44,7 +44,7 @@ struct PopupEntry {
     unsigned char always;        /* 0x00: show again even when already seen */
     char *message;               /* 0x04: text drawn when there is no callback */
     int arg;                     /* 0x08: value handed to the callback */
-    void *text;                  /* 0x0C: message object (fn_801DE890, fn_801DEE3C) */
+    void *text;                  /* 0x0C: message object (fn_801DE890, shutdownPopups) */
     void *object;                /* 0x10: object fn_801DF110 draws with the popup */
     int state;                   /* 0x14: sound state, -1 once stopped */
     int (*callback)(int, int);   /* 0x18: replaces the default message */
@@ -284,8 +284,10 @@ extern "C" void fn_801DEC18(void) {
     Node *node;
     unsigned int j;
     void *obj;
+    int *temp;
 
-    LoadIntOptionValue(fn_8000DA10() + 0xC, (int *)(base + 0xC0), &lbl_8055E9DC);
+    temp = (int *)(base + 0xC0);
+    LoadIntOptionValue(fn_8000DA10() + 0xC, temp, &lbl_8055E9DC);
     name = base + 0xCC;
     h = (Handle *)fn_80131810(name);
     lbl_8055E9E4 = (int)h;
@@ -339,7 +341,7 @@ extern "C" void fn_801DEC18(void) {
 #pragma pop
 
 #pragma cplusplus on
-extern "C" void fn_801DEE3C(void) {
+extern "C" void shutdownPopups(void) {
     struct Dummy {
         virtual void d0(int);
     };

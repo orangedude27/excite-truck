@@ -1203,7 +1203,7 @@ extern "C" void fn_80128670(void *);
 extern "C" void fn_801AE50C(void);
 extern "C" void fn_801E222C(void);
 extern "C" void fn_801E1520(void);
-extern "C" void fn_801DEE3C(void);
+extern "C" void shutdownPopups(void);
 extern "C" void fn_801CB518(void);
 extern "C" void fn_801D483C(void);
 extern "C" void fn_801D9828(void);
@@ -1258,7 +1258,7 @@ extern "C" void fn_801791A8(void) {
     }
     fn_80128670(lbl_8055E434);
     lbl_8055E434 = 0;
-    fn_801AE50C(); fn_801E222C(); fn_801E1520(); fn_801DEE3C(); fn_801CB518();
+    fn_801AE50C(); fn_801E222C(); fn_801E1520(); shutdownPopups(); fn_801CB518();
     fn_801D483C(); fn_801D9828(); fn_801D32DC(); fn_801D2210(); fn_801C1BA0();
     fn_8026B69C(); fn_801B228C(); fn_801AFBE8(); fn_801B06CC(); fn_801C4B74();
     fn_8020C45C(); fn_801DE0E8(); fn_80181FC4(); fn_801CECB4(); fn_801B8BBC();
