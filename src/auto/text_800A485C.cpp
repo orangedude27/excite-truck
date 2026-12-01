@@ -1764,6 +1764,8 @@ extern "C" s32 fn_800A6A40(void *arg0) {
 extern "C" s32 fn_800A6520(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5);
 extern "C" s32 fn_800A68F0(void *arg0, u32 arg1, s32 *arg2);
 extern "C" s32 fn_800A6B74(void *arg0) {
+char *__repair_addr;
+
     s32 flag;
     s32 outLen;
     u32 B[4];
@@ -1771,14 +1773,15 @@ extern "C" s32 fn_800A6B74(void *arg0) {
     u8 buf[0x200] __attribute__((aligned(32)));
     u32 mode;
     s32 result;
-    s32 i;
-    s32 j;
-    s32 count;
-    u32 a;
+    u16 i;
+    u16 j;
+    s32 count;    u32 a;
     u32 b;
     u8 *p;
     count = 0;
-    *(u32 *)((u8 *)arg0 + 0xC) = 0;
+__repair_addr = (char *)((u8 *)arg0 + 0xC);
+
+    *(u32 *)(__repair_addr) = 0;
     mode = *(u32 *)((u8 *)arg0 + 8);
     *(u32 *)((u8 *)arg0 + 0x10) = *(u32 *)((u8 *)*(void **)((u8 *)arg0 + 4) + 0x18);
     result = fn_800A6520(*(void **)((u8 *)arg0 + 4), (s32)buf, 0, 1, 0x200, &outLen);
@@ -1818,11 +1821,12 @@ extern "C" s32 fn_800A6B74(void *arg0) {
                 }
                 count++;
             } else {
+                a = A[i];
                 j = 0;
-                do {
-                    a = A[i] + A[j];
-                    b = B[j];
-                    if (a != 0) {
+                while (j < 2) {
+                    if (j == 0) {
+                        a = A[i] + (p[0x1C8] << 16) + p[0x1C6] + ((p[0x1C9] << 24) + (p[0x1C7] << 8));
+                        b = (p[0x1CC] << 16) + p[0x1CA] + ((p[0x1CD] << 24) + (p[0x1CB] << 8));
                         result = fn_800A6520(*(void **)((u8 *)arg0 + 4), (s32)buf, a, 1, 0x200, &outLen);
                         if (result != 0) {
                             return result;
@@ -1835,11 +1839,24 @@ extern "C" s32 fn_800A6B74(void *arg0) {
                                 return 0;
                             }
                             count++;
+                        }
+                    } else {
+                        a = A[i] + (p[0x1D8] << 16) + p[0x1D6] + ((p[0x1D9] << 24) + (p[0x1D7] << 8));
+                        b = (p[0x1DC] << 16) + p[0x1DA] + ((p[0x1DD] << 24) + (p[0x1DB] << 8));
+                        if (a == 0 || b == 0) {
+                            break;
+                        }
+                        result = fn_800A6520(*(void **)((u8 *)arg0 + 4), (s32)buf, a, 1, 0x200, &outLen);
+                        if (result != 0) {
+                            return result;
+                        }
+                        fn_800A68F0(buf, *(u32 *)((u8 *)*(void **)((u8 *)arg0 + 4) + 0x18), &flag);
+                        if (flag == 0) {
                             break;
                         }
                     }
                     j++;
-                } while (j < 2);
+                }
             }
             i++;
         } while (i < 4);
@@ -9898,6 +9915,8 @@ extern "C" void fn_800B36D4(s32 strContext) {
 
 extern "C" u8 lbl_80559230, lbl_80559231;
 extern "C" u8 lbl_80559210, lbl_80559214;
+extern "C" s32 fn_800B4D5C(s32 *, u32, u32);
+
 extern "C" s32 fn_800B3754(s32 arg0, s32 *arg1, s32 arg2) {
 struct {
 s32 sp10[4];
@@ -18098,174 +18117,228 @@ extern "C" void fn_800C34B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma use_lmw_stmw on
-extern "C" void fn_800C3574(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 *win = (s32 *)arg0;
-    s32 *c = (s32 *)arg1;
-    s16 *out = (s16 *)arg3;
-    s32 n = arg2;
-    s32 i;
-    for (i = 0; i < 15; i++) {
-        s64 a = 0;
-        s64 b = 0;
-        s32 r1, r2;
-        {
-            s32 s = win[n & 0x3FF];
-            a += (s64)s * c[0];
-            b += (s64)s * c[8];
-        }
-        {
-            s32 s = win[(n + 0x3E0) & 0x3FF];
-            a += (s64)s * c[8];
-            b += (s64)s * -c[0];
-        }
-        {
-            s32 s = win[(n + 0x60) & 0x3FF];
-            a += (s64)s * c[1];
-            b += (s64)s * c[9];
-        }
-        {
-            s32 s = win[(n + 0x380) & 0x3FF];
-            a += (s64)s * -c[9];
-            b += (s64)s * c[1];
-        }
-        {
-            s32 s = win[(n + 0x80) & 0x3FF];
-            a += (s64)s * c[2];
-            b += (s64)s * c[10];
-        }
-        {
-            s32 s = win[(n + 0x360) & 0x3FF];
-            a += (s64)s * c[10];
-            b += (s64)s * -c[2];
-        }
-        {
-            s32 s = win[(n + 0xE0) & 0x3FF];
-            a += (s64)s * c[3];
-            b += (s64)s * c[11];
-        }
-        {
-            s32 s = win[(n + 0x300) & 0x3FF];
-            a += (s64)s * -c[11];
-            b += (s64)s * c[3];
-        }
-        {
-            s32 s = win[(n + 0x100) & 0x3FF];
-            a += (s64)s * c[4];
-            b += (s64)s * c[12];
-        }
-        {
-            s32 s = win[(n + 0x2E0) & 0x3FF];
-            a += (s64)s * c[12];
-            b += (s64)s * -c[4];
-        }
-        {
-            s32 s = win[(n + 0x160) & 0x3FF];
-            a += (s64)s * c[5];
-            b += (s64)s * c[13];
-        }
-        {
-            s32 s = win[(n + 0x280) & 0x3FF];
-            a += (s64)s * -c[13];
-            b += (s64)s * c[5];
-        }
-        {
-            s32 s = win[(n + 0x180) & 0x3FF];
-            a += (s64)s * c[6];
-            b += (s64)s * c[14];
-        }
-        {
-            s32 s = win[(n + 0x260) & 0x3FF];
-            a += (s64)s * c[14];
-            b += (s64)s * -c[6];
-        }
-        {
-            s32 s = win[(n + 0x1E0) & 0x3FF];
-            a += (s64)s * c[7];
-            b += (s64)s * c[15];
-        }
-        {
-            s32 s = win[(n + 0x200) & 0x3FF];
-            a += (s64)s * -c[15];
-            b += (s64)s * c[7];
-        }
-        r1 = (s32)(a >> 25);
-        r2 = (s32)(b >> 25);
-        if ((r1 >> 31) != (r1 >> 15)) {
-            r1 = (r1 >> 31) ^ 0x7FFF;
-        }
-        if ((r2 >> 31) != (r2 >> 15)) {
-            r2 = (r2 >> 31) ^ 0x7FFF;
-        }
-        if (arg4 == 0) {
-            out[2 * i] = r1;
-            out[0x3C - 2 * i] = r2;
-        } else {
-            out[i] = r1;
-            out[0x1E - i] = r2;
-        }
-        n++;
-        c += 16;
+extern "C" void fn_800C3574(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+  s32 *win = (s32 *) arg0;
+  s32 *c = (s32 *) arg1;
+  s16 *out = (s16 *) arg3;
+  s32 n = arg2;
+  s32 i;
+  s64 temp;
+  for (i = 0; i < 15; i++)
+  {
+    s64 a = 0;
+    s64 b = 0;
+    s32 r1;
+    s32 r2;
+    {
+      s32 s = win[n & 0x3FF];
+      temp = ((s64) s) * c[0];
+      a += temp;
+      b += ((s64) s) * c[8];
     }
+    {
+      s32 s = win[(n + 0x3E0) & 0x3FF];
+      a += ((s64) s) * c[8];
+      b += ((s64) s) * (-c[0]);
+    }
+    {
+      s32 s = win[(n + 0x60) & 0x3FF];
+      a += ((s64) s) * c[1];
+      b += ((s64) s) * c[9];
+    }
+    {
+      s32 s = win[(n + 0x380) & 0x3FF];
+      a += ((s64) s) * (-c[9]);
+      b += ((s64) s) * c[1];
+    }
+    {
+      s32 s = win[(n + 0x80) & 0x3FF];
+      a += ((s64) s) * c[2];
+      b += ((s64) s) * c[10];
+    }
+    {
+      s32 s = win[(n + 0x360) & 0x3FF];
+      a += ((s64) s) * c[10];
+      b += ((s64) s) * (-c[2]);
+    }
+    {
+      s32 s = win[(n + 0xE0) & 0x3FF];
+      a += ((s64) s) * c[3];
+      b += ((s64) s) * c[11];
+    }
+    {
+      s32 s = win[(n + 0x300) & 0x3FF];
+      a += ((s64) s) * (-c[11]);
+      b += ((s64) s) * c[3];
+    }
+    {
+      s32 s = win[(n + 0x100) & 0x3FF];
+      a += ((s64) s) * c[4];
+      b += ((s64) s) * c[12];
+    }
+    {
+      s32 s = win[(n + 0x2E0) & 0x3FF];
+      a += ((s64) s) * c[12];
+      b += ((s64) s) * (-c[4]);
+    }
+    {
+      s32 s = win[(n + 0x160) & 0x3FF];
+      a += ((s64) s) * c[5];
+      b += ((s64) s) * c[13];
+    }
+    {
+      s32 s = win[(n + 0x280) & 0x3FF];
+      a += ((s64) s) * (-c[13]);
+      b += ((s64) s) * c[5];
+    }
+    {
+      s32 s = win[(n + 0x180) & 0x3FF];
+      a += ((s64) ((unsigned char) s)) * c[6];
+      b += ((s64) s) * c[14];
+    }
+    {
+      s32 s = win[(n + 0x260) & 0x3FF];
+      a += ((s64) s) * c[14];
+      b += ((s64) s) * (-c[6]);
+    }
+    {
+      s32 s = win[(n + 0x1E0) & 0x3FF];
+      a += ((s64) s) * c[7];
+      b += ((s64) s) * c[15];
+    }
+    {
+      s32 s = win[(n + 0x200) & 0x3FF];
+      a += ((s64) s) * (-c[15]);
+      b += ((s64) s) * c[7];
+    }
+    r2 = (long long) ((s32) (b >> 25));
+    r1 = (s32) (a >> 25);
+    if ((r1 >> 31) != (r1 >> 15))
+    {
+      r1 = (r1 >> 31) ^ 0x7FFF;
+    }
+    if ((r2 >> 31) != (r2 >> 15))
+    {
+      r2 = (r2 >> 31) ^ 0x7FFF;
+    }
+    if (arg4 == 0)
+    {
+      out[2 * i] = r1;
+      out[0x3C - (2 * i)] = r2;
+    }
+    else
+    {
+      out[i] = r1;
+      out[0x1E - i] = r2;
+    }
+    n++;
+    c += 16;
+  }
+
 }
 #pragma use_lmw_stmw on
-extern "C" void fn_800C3960(s32 *tbl, s32 *coef, u32 idx, s16 *out, u32 mask, s32 flag) {
-    u32 i = idx;
-    s64 sumA = 0, sumB = 0;
-    s32 a, b;
-    s32 c0 = coef[0], c1 = coef[1], d0 = coef[0x11], c2 = coef[2];
-    s32 c3 = coef[3], d1 = coef[0x13], c4 = coef[4];
-    s32 a0 = tbl[i & mask];
-    s32 *tbl2 = tbl + 0x10;
-    s32 a1 = tbl[(i + 0x060) & mask];
-    s32 b0 = tbl2[(i + 0x060) & mask];
-    s32 a2 = tbl[(i + 0x080) & mask];
-    s32 a3 = tbl[(i + 0x0e0) & mask];
-    s32 b1 = tbl2[(i + 0x0e0) & mask];
-    s32 c5 = coef[5], a4 = tbl[(i + 0x100) & mask];
-    s32 a5 = tbl[(i + 0x160) & mask];
-    s32 b2 = tbl2[(i + 0x160) & mask];
-    s32 d2 = coef[0x15], a6 = tbl[(i + 0x180) & mask];
-    s32 c6 = coef[6], a7 = tbl[(i + 0x1e0) & mask];
-    s32 b3 = tbl2[(i + 0x1e0) & mask];
-    s32 c7 = coef[7], c8 = coef[8], d3 = coef[0x17];
-    s32 a8 = tbl[(i + 0x200) & mask], a9 = tbl[(i + 0x260) & mask];
-    s32 b4 = tbl2[(i + 0x260) & mask], a10 = tbl[(i + 0x280) & mask];
-    s32 c9 = coef[9], c10 = coef[10], d4 = coef[0x19];
-    s32 a11 = tbl[(i + 0x2e0) & mask], b5 = tbl2[(i + 0x2e0) & mask];
-    s32 c11 = coef[11], d5 = coef[0x1B], c12 = coef[12];
-    s32 a12 = tbl[(i + 0x300) & mask], a13 = tbl[(i + 0x360) & mask];
-    s32 c13 = coef[13], b6 = tbl2[(i + 0x360) & mask], d6 = coef[0x1D];
-    s32 a14 = tbl[(i + 0x380) & mask], a15 = tbl[(i + 0x3e0) & mask];
-    s32 b7 = tbl2[(i + 0x3e0) & mask];
-    s32 c14 = coef[14], c15 = coef[15], d7 = coef[0x1F];
-
-    sumA += (s64)a0 * c0;
-    sumA += (s64)a1 * c1;  sumB += (s64)b0 * d0;
-    sumA += (s64)a2 * c2;
-    sumA += (s64)a3 * c3;  sumB += (s64)b1 * d1;
-    sumA += (s64)a4 * c4;
-    sumA += (s64)a5 * c5;  sumB += (s64)b2 * d2;
-    sumA += (s64)a6 * c6;
-    sumA += (s64)a7 * c7;  sumB += (s64)b3 * d3;
-    sumA += (s64)a8 * c8;
-    sumA += (s64)a9 * c9;  sumB += (s64)b4 * d4;
-    sumA += (s64)a10 * c10;
-    sumA += (s64)a11 * c11;  sumB += (s64)b5 * d5;
-    sumA += (s64)a12 * c12;
-    sumA += (s64)a13 * c13;  sumB += (s64)b6 * d6;
-    sumA += (s64)a14 * c14;
-    sumA += (s64)a15 * c15;  sumB += (s64)b7 * d7;
-    a = (s32)(sumA >> 25);
-    b = (s32)(sumB >> 25);
-    if ((a >> 31) != (a >> 15)) a = (a >> 31) ^ 0x7FFF;
-    if ((b >> 31) != (b >> 15)) b = (b >> 31) ^ 0x7FFF;
-    if (flag == 0) {
-        out[0] = a;
-        out[0x20] = b;
-    } else {
-        out[0] = a;
-        out[0x10] = b;
-    }
+extern "C" void fn_800C3960(s32 *tbl, s32 *coef, u32 idx, s16 *out, u32 mask, s32 flag)
+{
+  short c1 = coef[1];
+  s32 *tbl2 = tbl + 0x10;
+  u32 i = idx;
+  s32 c0 = coef[0];
+  s32 d0 = coef[0x11];
+  s32 c2 = coef[2];
+  s32 c3 = coef[3];
+  s32 d1 = coef[0x13];
+  s32 c4 = coef[4];
+  s32 a0 = tbl[i & mask];
+  s32 a1 = tbl[(i + 0x060) & mask];
+  s32 b0 = tbl2[(i + 0x060) & mask];
+  s32 a2 = tbl[(i + 0x080) & mask];
+  s32 b1 = tbl2[(i + 0x0e0) & mask];
+  s32 a4 = tbl[(i + 0x100) & mask];
+  s32 a3 = tbl[(i + 0x0e0) & mask];
+  s32 c5 = coef[5];
+  s32 a5 = tbl[(i + 0x160) & mask];
+  s32 b2 = tbl2[(i + 0x160) & mask];
+  s32 d2 = coef[0x15];
+  s32 a6 = tbl[(i + 0x180) & mask];
+  s32 c6 = coef[6];
+  s32 a7 = tbl[(i + 0x1e0) & mask];
+  s32 b3 = tbl2[(i + 0x1e0) & mask];
+  s32 c7 = coef[7];
+  s32 c8 = coef[8];
+  s32 d3 = coef[0x17];
+  s32 a8 = tbl[(i + 0x200) & mask];
+  s32 a9 = tbl[(i + 0x260) & mask];
+  s32 b4 = tbl2[(i + 0x260) & mask];
+  s32 a12 = tbl[(i + 0x300) & mask];
+  s32 c9 = coef[9];
+  s32 c10 = coef[10];
+  s32 a10 = tbl[(i + 0x280) & mask];
+  s32 d4 = coef[0x19];
+  s32 a11 = tbl[(i + 0x2e0) & mask];
+  s32 b5 = tbl2[(i + 0x2e0) & mask];
+  s32 c11 = coef[11];
+  s32 d5 = coef[0x1B];
+  s32 c12 = coef[12];
+  s32 a13 = tbl[(i + 0x360) & mask];
+  s32 c13 = coef[13];
+  s32 b6 = tbl2[(i + 0x360) & mask];
+  s32 d6 = coef[0x1D];
+  s32 a14 = tbl[(i + 0x380) & mask];
+  s32 a15 = tbl[(i + 0x3e0) & mask];
+  s32 b7 = tbl2[(i + 0x3e0) & mask];
+  tbl2 = 0;
+  s32 c14 = coef[14];
+  s32 c15 = coef[15];
+  s32 d7 = coef[0x1F];
+  s64 sumA = 0;
+  s64 sumB = 0;
+  s32 a;
+  s32 b;
+  sumA += ((s64) a0) * c0;
+  sumA += ((s64) a1) * c1;
+  sumB += ((s64) b0) * d0;
+  sumA += ((s64) a2) * c2;
+  sumA += ((s64) a3) * c3;
+  sumB += ((s64) b1) * d1;
+  sumA += ((s64) a4) * c4;
+  sumA += ((s64) a5) * c5;
+  sumB += ((s64) b2) * d2;
+  sumA += ((s64) a6) * c6;
+  sumA += ((s64) a7) * c7;
+  sumB += ((s64) b3) * d3;
+  sumA += ((s64) a8) * c8;
+  sumA += ((s64) a9) * c9;
+  sumB += ((s64) b4) * d4;
+  sumA += ((s64) a10) * c10;
+  sumA += ((s64) a11) * c11;
+  sumB += ((s64) b5) * d5;
+  sumA += ((s64) a12) * c12;
+  sumA += ((s64) a13) * c13;
+  sumB += ((s64) b6) * d6;
+  sumA += ((s64) a14) * c14;
+  sumA += ((s64) a15) * c15;
+  sumB += ((s64) b7) * d7;
+  a = (s32) (sumA >> 25);
+  b = (s32) (sumB >> 25);
+  if ((a >> (((31 & 0xFFu) & 0xFFu) & 0xFFu)) != (a >> 15))
+  {
+    a = (a >> 31) ^ 0x7FFF;
+  }
+  if ((b >> 31) != (b >> 15))
+  {
+    b = (b >> 31) ^ 0x7FFF;
+  }
+  if (flag == 0)
+  {
+    out[0] = a;
+    out[0x20] = b;
+  }
+  else
+  {
+    out[0] = a;
+    out[0x10] = b;
+  }
 }
 #pragma use_lmw_stmw off
 
@@ -22132,7 +22205,7 @@ extern "C" u8 fn_800D3840(s32 arg0) {
     s32 temp_r28;
     s32 temp_r31;
     s32 var_r31;
-    u32 end;
+    
     s32 temp_r4;
     u32 temp_r5;
 
@@ -22145,9 +22218,9 @@ extern "C" u8 fn_800D3840(s32 arg0) {
         lbl_805597E8 = temp_r4;
         var_r29 = temp_r5 - temp_r4;
         var_r31 = 0x200;
-        end = *(volatile u32 *)&lbl_8055DDD0;
-        if (end <= (u32)(temp_r4 + 0x200))
-            var_r31 = (end - temp_r4 + 0x1F) & 0xFFFFFFE0;
+        temp_r5 = *(volatile u32 *)&lbl_8055DDD0;
+        if (temp_r5 <= (u32)(temp_r4 + 0x200))
+            var_r31 = (temp_r5 - temp_r4 + 0x1F) & 0xFFFFFFE0;
         temp_r28 = OSEnableInterrupts();
         temp_r31 = DVDReadAsyncPrio((void *)lbl_80407E00, (void *)lbl_80407C00, var_r31,
                                     lbl_805597E8, 0, 2);
@@ -24234,9 +24307,9 @@ extern "C" void fn_800CA064(void) {
     u32 low = userData & 0xFFFF;
     if (fn_80060C7C((void *)index) == 0 ||
         ((s32 (*)(void *))fn_800D1548)(*(void **)(base + index * 4 + 0x254)) == 0) {
-        int ticks;
+        u32 ticks;
         u32 period;
-        base += index * 0x30 + 0x4D0;
+        base += 0x4D0 + index * 0x30;
         OSSetAlarmUserData((OSAlarm *)base, (void *)((index << 16) | (index + 2)));
         OSCancelAlarm((OSAlarm *)base);
         ticks = *(volatile u32 *)0x800000F8;
@@ -24319,7 +24392,8 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
     s32 *ids;
     s32 i, j, idx, probe, res, ctr;
     void *ctrl, *pane;
-    register f32 z, f29, f30;
+    f32 z, f29, f30;
+    f32 a, b, ang, px, py;
     f32 rect[8];
     s32 progBuf[4];
     s32 mode = *(s32 *)(self + 0x404);
@@ -24339,9 +24413,11 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
     info = self + 0x158;
     alarmA = (OSAlarm *)(self + 0x410);
     alarmB = (OSAlarm *)(self + 0x4D0);
-    ids = homeButtonPaneNames;
-    for (i = 0; i < 4; i++, s += 4, ic += 0x10, info += 0x18, alarmA = (OSAlarm *)((u8 *)alarmA + 0x30), alarmB = (OSAlarm *)((u8 *)alarmB + 0x30), ids += 4) {
-        f32 a, b, ang, px, py;
+    ids = lbl_8031E370;
+    i = 0;
+    loop_goto_1:
+    if (i < 4)
+    {
         ctrl = *(void **)ic;
         if (ctrl != 0) {
             if ((s8)((u8 *)ctrl)[0x85] != -1) {
@@ -24352,9 +24428,9 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                         } else {
                             j = 1;
                         }
-                        copyEntryTransform(*(void **)(s + 0x254), in + i * 0x10, j);
+                        fn_800D1054(*(void **)(s + 0x254), in + i * 0x10, j);
                         if (*(s32 *)(SYS + 0x20) == 0) {
-                            pane = V3(s, transPaneName, 1);
+                            pane = V3(s, lbl_80559718, 1);
                             ((u8 *)pane)[0xCF] = (((u8 *)pane)[0xCF] & 0xFE) | 1;
                         }
                     }
@@ -24372,7 +24448,7 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
             } else {
                 fn_800D11E0(*(void **)(s + 0x254));
                 if (*(s32 *)(SYS + 0x20) == 0) {
-                    pane = V3(s, transPaneName, 1);
+                    pane = V3(s, lbl_80559718, 1);
                     ((u8 *)pane)[0xCF] = ((u8 *)pane)[0xCF] & 0xFE;
                 }
             }
@@ -24433,7 +24509,7 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                     b = *(f32 *)((u8 *)lay + 8) * rect[2];
                     a = *(f32 *)((u8 *)lay + 0xC);
                     ang = a * rect[3];
-                    pane = V3(s, transPaneName, 1, a, b);
+                    pane = V3(s, lbl_80559718, 1, a, b);
                     *(f32 *)((u8 *)pane + 0x2C) = b;
                     *(f32 *)((u8 *)pane + 0x30) = ang;
                     *(f32 *)((u8 *)pane + 0x34) = z;
@@ -24453,7 +24529,7 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                 for (j = 0; j < 4; j++)
                     ((u8 *)VB(self, ids[j], 1))[0xCF] = ((u8 *)VB(self, ids[j], 1))[0xCF] & 0xFE;
                 if (*(s32 *)(SYS + 0x20) == 0) {
-                    pane = V3(s, transPaneName, 1);
+                    pane = V3(s, lbl_80559718, 1);
                     ((u8 *)pane)[0xCF] = ((u8 *)pane)[0xCF] & 0xFE;
                 }
                 *(s32 *)(s + 0x54) = 0;
@@ -24468,6 +24544,8 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                 V2C(self, i, 0, 0, 0, 0, lbl_80560DD8, lbl_80560DD8);
             }
         }
+        i++, s += 4, ic += 0x10, info += 0x18, alarmA = (OSAlarm *)((u8 *)alarmA + 0x30), alarmB = (OSAlarm *)((u8 *)alarmB + 0x30), ids += 4;
+        goto loop_goto_1;
     }
     if (*(s32 *)(self + 0x78) > 0x64) {
         *(s32 *)(self + 0x78) = 0;
