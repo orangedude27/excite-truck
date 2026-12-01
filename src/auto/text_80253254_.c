@@ -662,15 +662,18 @@ void fn_8025419C(void *arg0) {
  extern void fn_802C70AC(s32,void *,s32,s32); extern s32 fn_802C7A40(s32,void *,s32,s32,s32 *,s32);
  extern void *memset(void *,int,unsigned long); extern void fn_802543FC(void *);
  extern float lbl_80563A04,lbl_80563A10,lbl_80563A14,lbl_80563A20,lbl_80563A24,lbl_80563A28;
- unsigned char sp10[0x3C0]; s32 spC,sp8; register float var_f4;
- float temp_f0,temp_f2,var_f1,tmp; s32 var_r31,var_r30,temp_r6,var_r0;
+ unsigned char sp10[0x3C0]; s32 spC,sp8;
+ float var_f4,temp_f0,temp_f2,var_f1; s32 var_r31,var_r30,temp_r6,var_r0;
  memset(sp10,0,0x3C0); temp_f0=fn_8023659C(); var_f4=lbl_80563A14;
  temp_f0=((temp_f0-*(float *)((u8 *)arg0+4))-lbl_80563A04)/lbl_80563A20;
- tmp = (var_f4<temp_f0)?temp_f0:var_f4; var_f4=tmp;
- tmp = (var_f4>lbl_80563A04)?lbl_80563A04:var_f4; var_f4=tmp;
- var_f1=lbl_80563A10; temp_f2=lbl_80563A04+(var_f4*lbl_80563A14);
- if(!(temp_f2<var_f1)){} else if(temp_f2>lbl_80563A14)var_f1=lbl_80563A14;
- else if(temp_f2>lbl_80563A04) {
+ var_f4 = var_f4 < temp_f0 ? var_f4 : temp_f0;
+ var_f4 = var_f4 > lbl_80563A04 ? var_f4 : lbl_80563A04;
+ temp_f2=lbl_80563A04+(var_f4*lbl_80563A14);
+ if (temp_f2 < lbl_80563A10) {
+  var_f1=lbl_80563A10;
+ } else if (temp_f2 > lbl_80563A14) {
+  var_f1=lbl_80563A14;
+ } else if (temp_f2 > lbl_80563A04) {
   var_f1=lbl_80563A24*temp_f2; temp_f0=lbl_80563A28*temp_f2;
   var_f1=var_f1*temp_f2; temp_f0=temp_f0*temp_f2; var_f1=temp_f2*var_f1; var_f1=var_f1+temp_f0;
  } else {
@@ -681,7 +684,7 @@ void fn_8025419C(void *arg0) {
  var_r31=fn_802C7A40(1,sp10,0x50,1,&spC,1); fn_8018BF44(&sp8);
  temp_r6=sp8|0x10000000; sp8=temp_r6; fn_802C70AC(*(s32 *)((u8 *)arg0+0x10),(u8 *)arg0+0x598,var_r31,temp_r6);
  var_r31=(s32)((u8 *)arg0+0x5D8); var_r30=0;
- do { var_r0=0; if(var_r30!=0){if(var_r30==1)var_r0=1;}
+ do { var_r0 = var_r30 == 0 || var_r30 == 1;
   if(var_r0)fn_801F1394(*(s32 *)((u8 *)arg0+0x18),(void *)var_r31);
   else fn_801F1394(*(s32 *)((u8 *)arg0+0x1C),(void *)var_r31);
   var_r30++;var_r31+=0x30;
@@ -1354,6 +1357,8 @@ s32 fn_80255718(s32 ptr, s32 count) {
 
 #pragma use_lmw_stmw off
 void *fn_80255758(void *arg0, s32 arg1, s32 arg2) {
+char *__repair_addr;
+
     extern char lbl_80344B98[]; extern char lbl_803449D4[];
     extern void *lbl_80498E08[]; extern s32 lbl_8055F33C;
     extern void fn_80255B5C(void *);
@@ -1361,13 +1366,15 @@ void *fn_80255758(void *arg0, s32 arg1, s32 arg2) {
     extern s32 fn_8012D838(s32); extern void fn_8012D8A8(s32);
     extern int __cntlzw(unsigned int);
     extern void *memmove(void *, const void *, unsigned long);
-    extern void Abend_Panic(const char *, ...);
+    extern void fn_802E317C(const char *, ...);
     (void)arg2;
     if (arg0 != 0) {
         *(void **)arg0 = lbl_80344B98;
         fn_80255B5C(arg0);
         ((void *(*)(void *, s32))__dt__Q210JASDrumSet5TPercFv_802534B0)(*(void **)((u8 *)arg0 + 8), 1);
-        fn_802CAC54(*(s32 *)((u8 *)arg0 + 0xE8));
+__repair_addr = (char *)((u8 *)arg0 + 0xE8);
+
+        fn_802CAC54(*(s32 *)(__repair_addr));
 
         {
             s32 index;
@@ -1390,20 +1397,19 @@ void *fn_80255758(void *arg0, s32 arg1, s32 arg2) {
                 cursor++;
                 index++;
             }
-            Abend_Panic(lbl_803449D4);
+            fn_802E317C(lbl_803449D4);
         }
 
     second_pass:
         {
             s32 index2;
             void **cursor2;
-            void *obj2;
-            void **slot2;
             cursor2 = lbl_80498E08;
             index2 = 0;
             while (index2 < lbl_8055F33C) {
                 if (((unsigned int)__cntlzw((unsigned int)fn_8012D838(*(s32 *)((u8 *)*cursor2 + 0x20))) >> 5)) {
-                    slot2 = &lbl_80498E08[index2];
+                    void *obj2;
+                    void **slot2 = &lbl_80498E08[index2];
                     obj2 = *slot2;
                     if (obj2) {
                         fn_8012D8A8(*(s32 *)((u8 *)obj2 + 0x20));
@@ -1416,7 +1422,7 @@ void *fn_80255758(void *arg0, s32 arg1, s32 arg2) {
                 cursor2++;
                 index2++;
             }
-            Abend_Panic(lbl_803449D4);
+            fn_802E317C(lbl_803449D4);
         }
 
     finish:
