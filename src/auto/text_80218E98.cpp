@@ -4409,7 +4409,7 @@ extern "C" s32 fn_8021F478(s32 *result) {
 }
 #pragma pop
 extern "C" void fn_801A7A5C(void);
-extern "C" s32 fn_802146BC(void *, s32, s32, s32, void *, s32, s32, s32);
+extern "C" s32 runDescriptorUiFlow(void *, s32, s32, s32, void *, s32, s32, s32);
 extern "C" void fn_802194FC(void *);
 #pragma use_lmw_stmw off
 extern "C" void fn_8021F4F0(void *arg0, void *)
@@ -4449,7 +4449,7 @@ extern "C" void fn_8021F4F0(void *arg0, void *)
   args[28] = lbl_80490920[3];
   args[29] = lbl_80490920[4];
   args[1] = (s32) (&args[5]);
-  if (fn_802146BC(args, -999, -999, 1, (void *) lbl_802F9EE0[4], lbl_802F9EE0[3], (((lbl_802F9EE0[2] & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu, lbl_802F9EE0[0]) == (-2))
+  if (runDescriptorUiFlow(args, -999, -999, 1, (void *) lbl_802F9EE0[4], lbl_802F9EE0[3], (((lbl_802F9EE0[2] & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu, lbl_802F9EE0[0]) == (-2))
   {
     strcpy(((char *) arg0) + 0x254, (char *) lbl_80490934);
     fn_80219718(arg0);
@@ -4548,8 +4548,8 @@ extern "C" s32 fn_8021F848(void *arg0, s32 arg1) {
     switch (arg1) {
     case 0x127: {
         f32 min = *(f32 *)((u8 *)arg0 + 0x248);
-        f32 max = *(f32 *)((u8 *)arg0 + 0x24c);
         s32 n = *(s32 *)((u8 *)arg0 + 0x254) - 1;
+        f32 max = *(f32 *)((u8 *)arg0 + 0x24c);
         f32 span = max - min;
         f32 delta = old - min;
         s32 step = (s32)(lbl_80563518 + (f32)n * delta / span) + 1;
@@ -4592,6 +4592,8 @@ extern "C" s32 fn_8021FBC4(void *, s32, s32);
 #pragma push
 #pragma scheduling invalid_target
 extern "C" void fn_8021FA98(void *arg0, s32 arg1, s32 arg2) {
+char *__repair_addr;
+
     register s32 temp_r3;
     register s32 temp_r4;
     register s32 temp_r5;
@@ -4611,7 +4613,9 @@ extern "C" void fn_8021FA98(void *arg0, s32 arg1, s32 arg2) {
     if (fn_8021FBC4(arg0, arg1, arg2) == 0) {
         return;
     }
-    temp_r5 = *(s32 *)((u8 *)arg0 + 0x254);
+__repair_addr = (char *)((u8 *)arg0 + 0x254);
+
+    temp_r5 = *(s32 *)(__repair_addr);
     temp_r4 = *(s32 *)((u8 *)arg0 + 0x26C);
     temp_r3 = *(s32 *)((u8 *)arg0 + 0x264);
     temp_r6 = temp_r5 - 1;
@@ -6734,7 +6738,7 @@ extern "C" void fn_80223A58(MenuSoundList *list) {
 extern "C" u32 fn_80223AAC(void) { return 1; }
 
 #pragma fp_contract on
-extern "C" void *fn_80223AB4(void *arg0, void *arg1, s32 arg2) {
+extern "C" void *fn_80223AB4(void *arg0, const void *arg1, s32 arg2) {
     fn_80218F80();
     *(void **)arg0 = lbl_8033E3D4;
     fn_80230C30((f32 *)((u8 *)arg0 + 0x244),
@@ -6747,8 +6751,8 @@ extern "C" void *fn_80223AB4(void *arg0, void *arg1, s32 arg2) {
     } else {
         *(s32 *)((u8 *)arg0 + 0x250) = 0;
     }
-    f32 first = *(s32 *)((u8 *)arg1 + 0x14);
     f32 scale = lbl_805634A4;
+    f32 first = *(s32 *)((u8 *)arg1 + 0x14);
     *(f32 *)((u8 *)arg0 + 0x254) = (f32)first;
     f32 second = *(s32 *)((u8 *)arg1 + 0x14);
     *(f32 *)((u8 *)arg0 + 0x25C) = scale;
@@ -8144,7 +8148,7 @@ extern "C" void *fn_80226CBC(void *arg0, void *arg1) {
         else *(s32 *)(self + 0x258) = 7;
     }
     char *name = base + 0x328;
-    *(s32 *)(self + 0x244) = ArtSetGet((s32)name);
+    *(s32 *)(self + 0x244) = fn_8023512C((s32)name);
     if (!*(s32 *)(self + 0x244)) fn_802E30C8(base + 0x338, name);
     if (*(s32 *)(self + 0x244) && fn_80235FD8(*(s32 *)(self + 0x244)) != 15) {
         fn_802E30C8(base + 0x368, name, fn_80235FD8(*(s32 *)(self + 0x244)));

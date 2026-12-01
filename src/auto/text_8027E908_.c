@@ -230,41 +230,42 @@ extern "C" void fn_8027E908(void) {
         virtual void v4();
         virtual void v5();
     };
+    const char *base = lbl_80347E50;
     const char *idName;
-    lbl_8055F680 = ((void *(*)(const char *))fn_80258354)(lbl_80347E50);
-    ((InitObj *)lbl_8055F680)->v1(lbl_80347E50+0x0, lbl_80347E50+0x14, 4);
-    ((InitObj *)lbl_8055F680)->v1(lbl_80347E50+0x24, lbl_80347E50+0x14, 3);
-    ((InitObj *)lbl_8055F680)->v1(lbl_80347E50+0x30, lbl_80347E50+0x14, 1);
-    ((InitObj *)lbl_8055F680)->v1(lbl_80347E50+0x3c, lbl_80347E50+0x14, 2);
-    ((InitObj *)lbl_8055F680)->v1(lbl_80347E50+0x48, lbl_80347E50+0x14, 4);
+    lbl_8055F680 = ((void *(*)(const char *))fn_80258354)(base);
+    ((InitObj *)lbl_8055F680)->v1(base, base+0x14, 4);
+    ((InitObj *)lbl_8055F680)->v1(base+0x24, base+0x14, 3);
+    ((InitObj *)lbl_8055F680)->v1(base+0x30, base+0x14, 1);
+    ((InitObj *)lbl_8055F680)->v1(base+0x3c, base+0x14, 2);
+    ((InitObj *)lbl_8055F680)->v1(base+0x48, base+0x14, 4);
     idName = fn_80007F90(0x180201);
-    ((InitObj *)lbl_8055F680)->v1(idName, lbl_80347E50+0x58, 1);
+    ((InitObj *)lbl_8055F680)->v1(idName, base+0x58, 1);
     idName = fn_80007F90(0x180302);
-    ((InitObj *)lbl_8055F680)->v1(idName, lbl_80347E50+0x58, 2);
-    ((InitObj *)lbl_8055F680)->v1(lbl_80347E50+0x68, lbl_80347E50+0x58, 1);
-    ((InitObj *)lbl_8055F680)->v1(&lbl_8055C798, lbl_80347E50+0x78, 0);
-    ((InitObj *)lbl_8055F680)->v1(&lbl_8055C7A0, lbl_80347E50+0x78, 1);
-    ((InitObj *)lbl_8055F680)->v1(&lbl_8055C7A8, lbl_80347E50+0x78, 2);
-    ((InitObj *)lbl_8055F680)->v1(lbl_80347E50+0x88, lbl_80347E50+0x78, 3);
-    ((InitObj *)lbl_8055F680)->v1(&lbl_8055C7B0, lbl_80347E50+0x78, 4);
-    ((InitObj *)lbl_8055F680)->v1(lbl_80347E50+0x94, lbl_80347E50+0x78, 5);
-    ((InitObj *)lbl_8055F680)->v1(lbl_80347E50+0xA0, lbl_80347E50+0xB4, 1);
-    ((InitObj *)lbl_8055F680)->v1(lbl_80347E50+0xC0, lbl_80347E50+0xB4, 0);
-    ((InitObj *)lbl_8055F680)->v1(lbl_80347E50+0xD0, lbl_80347E50+0xE0, 0);
-    ((InitObj *)lbl_8055F680)->v1(lbl_80347E50+0xF0, lbl_80347E50+0xE0, 1);
-    ((InitObj *)lbl_8055F680)->v1(lbl_80347E50+0x100, lbl_80347E50+0x110, 0);
-    ((InitObj *)lbl_8055F680)->v1(lbl_80347E50+0x120, lbl_80347E50+0x110, 1);
-    ((InitObj *)lbl_8055F680)->v1(lbl_80347E50+0x130, lbl_80347E50+0x140, 6);
-    ((InitObj *)lbl_8055F680)->v2(&lbl_8055C7B8, lbl_80347E50+0x14C);
-    ((InitObj *)lbl_8055F680)->v2(&lbl_8055C7C0, lbl_80347E50+0x158);
-    ((InitObj *)lbl_8055F680)->v3(lbl_80347E50+0x164, lbl_80347E50+0x174, 1);
-    ((InitObj *)lbl_8055F680)->v3(lbl_80347E50+0x180, lbl_80347E50+0x190, 0);
-    ((InitObj *)lbl_8055F680)->v3(lbl_80347E50+0x1A0, lbl_80347E50+0x1AC, 0);
-    ((InitObj *)lbl_8055F680)->v3(lbl_80347E50+0x1BC, lbl_80347E50+0x1D0, 0);
-    ((InitObj *)lbl_8055F680)->v3(lbl_80347E50+0x1E0, lbl_80347E50+0x1D0, 0);
-    ((InitObj *)lbl_8055F680)->v3(lbl_80347E50+0x1F8, lbl_80347E50+0x204, 0);
-    ((InitObj *)lbl_8055F680)->v3(lbl_80347E50+0x214, lbl_80347E50+0x190, 0);
-    ((InitObj *)lbl_8055F680)->v3(lbl_80347E50+0x228, lbl_80347E50+0x238, 0);
+    ((InitObj *)lbl_8055F680)->v1(idName, base+0x58, 2);
+    ((InitObj *)lbl_8055F680)->v1(base+0x68, base+0x58, 1);
+    ((InitObj *)lbl_8055F680)->v1(&lbl_8055C798, base+0x78, 0);
+    ((InitObj *)lbl_8055F680)->v1(&lbl_8055C7A0, base+0x78, 1);
+    ((InitObj *)lbl_8055F680)->v1(&lbl_8055C7A8, base+0x78, 2);
+    ((InitObj *)lbl_8055F680)->v1(base+0x88, base+0x78, 3);
+    ((InitObj *)lbl_8055F680)->v1(&lbl_8055C7B0, base+0x78, 4);
+    ((InitObj *)lbl_8055F680)->v1(base+0x94, base+0x78, 5);
+    ((InitObj *)lbl_8055F680)->v1(base+0xA0, base+0xB4, 1);
+    ((InitObj *)lbl_8055F680)->v1(base+0xC0, base+0xB4, 0);
+    ((InitObj *)lbl_8055F680)->v1(base+0xD0, base+0xE0, 0);
+    ((InitObj *)lbl_8055F680)->v1(base+0xF0, base+0xE0, 1);
+    ((InitObj *)lbl_8055F680)->v1(base+0x100, base+0x110, 0);
+    ((InitObj *)lbl_8055F680)->v1(base+0x120, base+0x110, 1);
+    ((InitObj *)lbl_8055F680)->v1(base+0x130, base+0x140, 6);
+    ((InitObj *)lbl_8055F680)->v2(&lbl_8055C7B8, base+0x14C);
+    ((InitObj *)lbl_8055F680)->v2(&lbl_8055C7C0, base+0x158);
+    ((InitObj *)lbl_8055F680)->v3(base+0x164, base+0x174, 1);
+    ((InitObj *)lbl_8055F680)->v3(base+0x180, base+0x190, 0);
+    ((InitObj *)lbl_8055F680)->v3(base+0x1A0, base+0x1AC, 0);
+    ((InitObj *)lbl_8055F680)->v3(base+0x1BC, base+0x1D0, 0);
+    ((InitObj *)lbl_8055F680)->v3(base+0x1E0, base+0x1D0, 0);
+    ((InitObj *)lbl_8055F680)->v3(base+0x1F8, base+0x204, 0);
+    ((InitObj *)lbl_8055F680)->v3(base+0x214, base+0x190, 0);
+    ((InitObj *)lbl_8055F680)->v3(base+0x228, base+0x238, 0);
 }
 #pragma scheduling reset
 #pragma cplusplus reset
@@ -293,7 +294,7 @@ void* fn_8027ED70(void) {
 }
 #pragma dont_inline reset
 
-extern int fn_802146BC(int *, int, int, int, int, int, int, int);
+extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
 extern int lbl_802FA848;
 extern int lbl_803480A8;
 extern int lbl_804B2FF8;
@@ -303,7 +304,7 @@ __declspec(section ".data") extern int lbl_802FA848;
 __declspec(section ".data") extern int lbl_804B2FF8;
 __declspec(section ".data") extern int lbl_803480A8;
 extern int lbl_8055C7C8, lbl_8055B860;
-/* One line of a debug menu passed to fn_802146BC (see text_8025E034_.c). */
+/* One line of a debug menu passed to runDescriptorUiFlow (see text_8025E034_.c). */
 typedef struct CareerMenuItem {
     void *name;
     int type;
@@ -358,7 +359,7 @@ void fn_8027ED78(int arg0, int arg1, int arg2) {
     menu.w3 = a3;
     menu.w4 = a4;
     menu.items = items;
-    ((int (*)(void *, int, int, int))fn_802146BC)(&menu, -999, -999, 1);
+    ((int (*)(void *, int, int, int))runDescriptorUiFlow)(&menu, -999, -999, 1);
 #pragma opt_propagation on
 #pragma scheduling invalid_target
 }
@@ -502,7 +503,7 @@ extern "C" void fn_8027EEE4(int arg0) {
     frame.prefix[4] = (int)frame.objects;
     lbl_8055F684 = 0;
     lbl_8055F685 = 0;
-    fn_802146BC(&frame.prefix[3], -0x3E7, -0x3E7, 1,
+    runDescriptorUiFlow(&frame.prefix[3], -0x3E7, -0x3E7, 1,
                 q3, q2, b4, b3);
 }
 #pragma scheduling reset
@@ -590,7 +591,7 @@ extern "C" void fn_8027F09C(int arg0) {
     };
     ((Draw *)fn_8027ED70())->use(base + 0x214);
 #pragma cplusplus reset
-    ((int (*)(int *, int, int, int))fn_802146BC)(
+    ((int (*)(int *, int, int, int))runDescriptorUiFlow)(
         local.args, -0x3E7, -0x3E7, 1);
 }
 
@@ -647,7 +648,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     typedef void (*Draw8)(void *, void *, int, int, int, int, int, int);
     extern void fn_801345D8(char *, int, const char *, ...);
     extern int fn_80131234(int);
-    extern int fn_802146BC(int *, int, int, int, int, int, int, int);
+    extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
     extern void *fn_8027ED70(void);
     extern int fn_802168E4(void);
     extern int fn_80214A9C(int);
@@ -827,7 +828,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
         (void *)(strings + 0x1F8),
         lbl_802FA93C[4], lbl_802FA93C[3], lbl_802FA93C[2], lbl_802FA93C[0],
         b4, b3);
-    ((void (*)(void *, int, int, int))fn_802146BC)(&frame.spC, -999, -999, 1);
+    ((void (*)(void *, int, int, int))runDescriptorUiFlow)(&frame.spC, -999, -999, 1);
 
     if (rr != 0) fn_80214AF0(0x1F);
 
@@ -1296,7 +1297,7 @@ int fn_8027F958(int *selection, void *collection) {
         }
     } else lbl_8055F688 = 0;
     }
-    result = (((int (*)(int *, int, int, int))fn_802146BC)(stack.menu.header, -999, -999, 1) + 2) == 0;
+    result = (((int (*)(int *, int, int, int))runDescriptorUiFlow)(stack.menu.header, -999, -999, 1) + 2) == 0;
     if (result) {
         for (i = 0; i < lbl_804B3048.count; ++i)
             if ((unsigned int)lbl_804B3048.items[i] == lbl_8055F688) break;
@@ -1807,9 +1808,7 @@ copy_test:
     goto finish;
 reset:
     *(volatile unsigned int *)&lbl_8055F688 = 0;
-#pragma scheduling invalid_target
     goto finish;
-#pragma scheduling reset
 finish:
     fn_80216D28();
     return 0;
@@ -3193,8 +3192,8 @@ extern "C" void fn_802849E8(void *arg0) {
             *(int *)(p + 0x24) = *(int *)(p + 0x20);
         }
         if (p[0x50] != 0) {
-            int x48 = *(int *)(p + 0x48);
-            int x4c = *(int *)(p + 0x4c);
+            unsigned int x48 = *(int *)(p + 0x48);
+            long x4c = *(int *)(p + 0x4c);
             *(int *)(p + 0x30) = x48;
             *(int *)(p + 0x28) = x48;
             *(int *)(p + 0x34) = x4c;
@@ -3207,8 +3206,8 @@ extern "C" void fn_802849E8(void *arg0) {
             *(int *)(p + 0x28) = *(int *)(p + 4);
             *(int *)(p + 0x2c) = *(int *)(p + 8);
             *(int *)(p + 0x30) = *(int *)(p + 0x54);
-            *(int *)(p + 0x34) = *(int *)(p + 0x58);
             *(float *)(p + 0x3c) = lbl_80564200;
+            *(int *)(p + 0x34) = *(int *)(p + 0x58);
             p[0x5c] = 0;
         }
         t = *(int *)(p + 0x40);
@@ -3231,13 +3230,13 @@ extern "C" void fn_802849E8(void *arg0) {
             shape = (*(float *)(p + 0x3c) < lbl_805641FC) ? *(float *)(p + 0x3c) : lbl_805641FC;
             break;
         }
-        f4 = (float)*(int *)(p + 0x30);
         f2 = (float)*(int *)(p + 0x28);
-        f5 = (float)*(int *)(p + 0x34);
+        f4 = (float)*(int *)(p + 0x30);
         f3 = (float)*(int *)(p + 0x2c);
+        f5 = (float)*(int *)(p + 0x34);
         ((BE4)fn_80214BE4)(*(int *)(p + 0x1c), (int)(f2 + shape * (f4 - f2)) - *(int *)(p + 4),
                     (int)(f3 + shape * (f5 - f3)) - *(int *)(p + 8),
-                    (int)f2, (int)f3);
+                    f2, f3);
         if (p[0x44] != 0) {
             if (*(float *)(p + 0x3c) >= lbl_805641FC) {
                 p[0x44] = 0;
@@ -3251,7 +3250,7 @@ extern "C" void fn_802849E8(void *arg0) {
             fn_80236954(lbl_80348940);
             fn_8027F204(lbl_80348940);
         }
-        sel = -((unsigned int)arg0 == lbl_8055F688);
+        sel = -((unsigned int)arg0 == (unsigned)lbl_8055F688);
         *(int *)(p + 0x70) = sel + 7;
         if (w->ready(sel) != 0 && (w->isActive() == 0 || fn_8023695C(lbl_80348940) != 0))
             p[0xcd] = 1;
@@ -3268,9 +3267,9 @@ extern "C" void fn_802849E8(void *arg0) {
         }
         v = w->getId();
         name = ((Lookup *)((void *(*)(void))fn_8027ED70)())->getName(v);
-        if (name != 0) {
-            room = 0x32;
+        if (name) {
             dst = (char *)(p + 0x7e);
+            room = 0x32;
             for (;;) {
                 ch = (unsigned char)*name++;
                 *dst++ = (char)ch;
@@ -3278,8 +3277,8 @@ extern "C" void fn_802849E8(void *arg0) {
                 if (--room <= 0) { dst[-1] = 0; break; }
             }
         }
-        v = w->getId();
         *(int *)(p + 0xb0) = ((Lookup *)((void *(*)(void))fn_8027ED70)())->getValue(v);
+        v = w->getId();
         if (w->ready(0) != 0) fn_80214AF0(0xb);
         else fn_80214A9C(0xb);
         if (p[0xcc] != 0) fn_80214AF0(0x15);
@@ -3287,13 +3286,13 @@ extern "C" void fn_802849E8(void *arg0) {
         p[0xcc] = (unsigned char)w->isActive();
         {
             float *f = (float *)(p + 0xb4);
-            float half = fn_80214D48() / lbl_80564228;
+            register float half = fn_80214D48() / lbl_80564228;
             float mn = lbl_805641FC, mx = lbl_80564200;
             for (idx = 0; idx < w->count(); idx++) {
-                float delta = w->get(idx)->active() != 0 ? half : -half;
+                register float delta = w->get(idx)->active() != 0 ? half : -half;
                 float val = *f + delta;
-                if (val < mn) val = mn;
-                if (val > mx) val = mx; else val = mx;
+                if (mn > val) val = mn;
+                if (val > (unsigned)mx) val = mx; else val = mx;
                 *f++ = val;
             }
         }
@@ -3306,30 +3305,30 @@ extern "C" void fn_802849E8(void *arg0) {
             } else {
                 float val = *(float *)(p + 0x68) - dt;
                 val = (lbl_80564200 > val) ? lbl_80564200 : val;
-                *(float *)(p + 0x68) = val;
+                *(float *)(p + 0x68) = (unsigned)val;
             }
         }
         if (arg0 == lbl_8055F694) {
             char buf[0x1e];
             fn_801345D8(buf, 0x1e, lbl_8034849C, 1);
             if (fn_8023695C(buf) == 2) {
-                fn_80236958(buf);
                 lbl_8055F694 = 0;
+                fn_80236958(buf);
                 lbl_804B3068[0] = 0;
                 idx = -1;
                 for (n = 0; n < lbl_804B3048.count; n++)
                     if ((unsigned int)lbl_804B3048.items[n] == (unsigned int)arg0) { idx = n; break; }
-                if (idx >= 0 && idx < lbl_804B3048.count) {
-                    void *next = lbl_804B3048.items[idx];
+                if ((int)idx >= 0 && idx < lbl_804B3048.count) {
+                    register void *next = lbl_804B3048.items[idx];
                     lbl_8055F688 = (unsigned int)next;
                     if (next != 0 && *(void **)((char *)next + 0x60) != 0) {
                         const char *s = ((Lookup *)((void *(*)(void))fn_8027ED70)())->v10();
-                        room = 0x64;
                         dst = (char *)lbl_804B3068;
+                        room = 0x64;
                         for (;;) {
                             ch = (unsigned char)*s++;
                             *dst++ = (char)ch;
-                            if (ch == 0) break;
+                            if (!ch) break;
                             if (--room <= 0) { dst[-1] = 0; break; }
                         }
                     }
@@ -3352,7 +3351,7 @@ extern "C" void fn_802849E8(void *arg0) {
             if (*(void **)((char *)(void *)lbl_8055F688 + 0x60) != 0 &&
                 (fn_80019714() != 0 || ((Widget **)((char *)(void *)lbl_8055F688 + 0x60))[0]->ready(0) != 0))
                 sel = 1;
-            if (sel != 0) { fn_80214AF0(0x1f); return; }
+            if (sel) { fn_80214AF0(0x1f); return; }
         }
         fn_80214A9C(0x1f);
     }
@@ -4026,91 +4025,91 @@ int fn_802869CC(void *obj, int request) {
 
 #pragma cplusplus on
 extern "C" void fn_80286A34(void *arg0) {
-char *base = (char *)lbl_804B2FF8;
-char *strs = (char *)lbl_80347E50;
-char *self = (char *)arg0;
-char *st = *(char **)(self + 0x20);
-if (st != 0) {
-    if (*(unsigned char *)(self + 0x29) == 0) {
-        int v = (int)((float)*(int *)st + *(float *)(st + 0x10));
-        int lim = *(int *)(st + 4);
-        if (v < lim) lim = v;
-        if (lim == *(int *)(st + 4)) {
-            *(unsigned char *)(self + 0x29) = 1;
-            ((Fn86A34Draw *)((void *(*)(void))fn_8027ED70)())->use(strs + 0x164);
+    char *base = (char *)lbl_804B2FF8;
+    char *strs = (char *)lbl_80347E50;
+    char *self = (char *)arg0;
+    char *st = *(char **)(self + 0x20);
+    if (st != 0) {
+        if (*(unsigned char *)(self + 0x29) == 0) {
+            int v = (int)((float)*(int *)st + *(float *)(st + 0x10));
+            int lim = *(int *)(st + 4);
+            if (v < lim) lim = v;
+            if (lim == *(int *)(st + 4)) {
+                *(unsigned char *)(self + 0x29) = 1;
+                ((Fn86A34Draw *)((void *(*)(void))fn_8027ED70)())->use(strs + 0x164);
+            }
+        } else if (*(unsigned char *)(self + 0x2A) == 0) {
+            int i = 0, off = 0, flag;
+            for (; i < *(int *)(self + 0x44); i++, off += 0x1e) {
+                if (fn_8023695C((char *)(*(int *)(self + 0x40) + off)) != 0)
+                    break;
+            }
+            if (i < *(int *)(self + 0x44)) {
+                flag = 1;
+                *(float *)(self + 0x178) = lbl_805641FC;
+            } else {
+                float t = *(float *)(self + 0x178) - fn_80214D48();
+                float m = lbl_80564200;
+                if (!(m > t)) m = t;
+                *(float *)(self + 0x178) = m;
+                flag = ((float)m > lbl_80558DC4[0]);
+            }
+            if (flag == 0) {
+                int idx;
+                fn_80214AF0(0x1F);
+                idx = *(int *)(self + 0x17C);
+                if (idx >= 0)
+                    fn_80286A34_select(idx);
+                else
+                    fn_80286A34_select(*(int *)(self + 0x24));
+                *(unsigned char *)(self + 0x2A) = 1;
+                if (*(unsigned char *)(self + 0x2B) != 0)
+                    ((void (*)(int, int))fn_8027F288)(*(int *)(self + 0x2C), *(int *)(self + 0x30));
+                if (*(unsigned char *)(self + 0x34) != 0)
+                    fn_8027F09C(*(int *)(self + 0x38));
+                if (*(unsigned char *)(self + 0x3C) != 0)
+                    fn_802168BC(-1);
+            }
         }
-    } else if (*(unsigned char *)(self + 0x2A) == 0) {
-        int i = 0, off = 0, flag;
-        for (; i < *(int *)(self + 0x44); i++, off += 0x1e) {
-            if (fn_8023695C((char *)(*(int *)(self + 0x40) + off)) != 0)
-                break;
-        }
-        if (i < *(int *)(self + 0x44)) {
-            flag = 1;
-            *(float *)(self + 0x178) = lbl_805641FC;
-        } else {
-            float t = *(float *)(self + 0x178) - fn_80214D48();
-            float m = lbl_80564200;
-            if (!(m > t)) m = t;
-            *(float *)(self + 0x178) = m;
-            flag = ((float)m > lbl_80558DC4[0]);
-        }
-        if (flag == 0) {
-            int idx;
-            fn_80214AF0(0x1F);
-            idx = *(int *)(self + 0x17C);
-            if (idx >= 0)
-                fn_80286A34_select(idx);
-            else
-                fn_80286A34_select(*(int *)(self + 0x24));
-            *(unsigned char *)(self + 0x2A) = 1;
-            if (*(unsigned char *)(self + 0x2B) != 0)
-                ((void (*)(int, int))fn_8027F288)(*(int *)(self + 0x2C), *(int *)(self + 0x30));
-            if (*(unsigned char *)(self + 0x34) != 0)
-                fn_8027F09C(*(int *)(self + 0x38));
-            if (*(unsigned char *)(self + 0x3C) != 0)
-                fn_802168BC(-1);
-        }
-    }
-    if (lbl_8055F684 != 0) {
-        float dt = fn_80214D48();
-        char *p = *(char **)(self + 0x20);
-        int lo = *(int *)(p + 4);
-        int hi, i;
-        int v = (int)((float)*(int *)p + *(float *)(p + 0x10));
-        if (v < lo) lo = v;
-        if (lo < *(int *)(p + 4)) {
-            float f = *(float *)(p + 0x10) + *(float *)(p + 8) * dt;
-            *(float *)(p + 0x10) = f;
-            hi = *(int *)(p + 4);
-            v = (int)((float)*(int *)p + (float)f);
-            if (v < hi) hi = v;
-            if (*(unsigned char *)(p + 0xC) != 0) {
-                for (i = 0; i < fn_80019088(); i++) {
-                    int *e = (int *)fn_80019054(i);
-                    char name[0x14];
-                    char text[0xc8];
-                    if (lo < e[2] && hi >= e[2]) {
-                        if (((int (*)(char *, char *))stricmp)((char *)e[0], (char *)&lbl_8055C860) == 0) {
-                            char *s = (char *)fn_80131234((int)(strs + 0xB3C));
-                            char *d = name; int c;
-                            for (c = 0x14;;) { char ch = *s++; *d++ = ch; if (ch == 0) break; if (--c <= 0) { d[-1] = 0; break; } }
-                            s = (char *)e[1]; d = text;
-                            for (c = 0xc8;;) { char ch = *s++; *d++ = ch; if (ch == 0) break; if (--c <= 0) { d[-1] = 0; break; } }
-                        } else if (((int (*)(char *, char *))stricmp)((char *)e[0], lbl_8055C874) == 0) {
-                            char *s = (char *)fn_80131234((int)(strs + 0xB58));
-                            char *d = name; int c;
-                            for (c = 0x14;;) { char ch = *s++; *d++ = ch; if (ch == 0) break; if (--c <= 0) { d[-1] = 0; break; } }
-                            s = (char *)e[1]; d = text;
-                            for (c = 0xc8;;) { char ch = *s++; *d++ = ch; if (ch == 0) break; if (--c <= 0) { d[-1] = 0; break; } }
+        if (lbl_8055F684 != 0) {
+            float dt = fn_80214D48();
+            char *p = *(char **)(self + 0x20);
+            int lo = *(int *)(p + 4);
+            int hi, i;
+            int v = (int)((float)*(int *)p + *(float *)(p + 0x10));
+            if (v < lo) lo = v;
+            if (lo < *(int *)(p + 4)) {
+                float f = *(float *)(p + 0x10) + *(float *)(p + 8) * dt;
+                *(float *)(p + 0x10) = f;
+                hi = *(int *)(p + 4);
+                v = (int)((float)*(int *)p + (float)f);
+                if (v < hi) hi = v;
+                if (*(unsigned char *)(p + 0xC) != 0) {
+                    for (i = 0; i < fn_80019088(); i++) {
+                        int *e = (int *)fn_80019054(i);
+                        char name[0x14];
+                        char text[0xc8];
+                        if (lo < e[2] && hi >= e[2]) {
+                            if (((int (*)(char *, char *))stricmp)((char *)e[0], (char *)&lbl_8055C860) == 0) {
+                                char *s = (char *)fn_80131234((int)(strs + 0xB3C));
+                                char *d = name; int c;
+                                for (c = 0x14;;) { char ch = *s++; *d++ = ch; if (ch == 0) break; if (--c <= 0) { d[-1] = 0; break; } }
+                                s = (char *)e[1]; d = text;
+                                for (c = 0xc8;;) { char ch = *s++; *d++ = ch; if (ch == 0) break; if (--c <= 0) { d[-1] = 0; break; } }
+                            } else if (((int (*)(char *, char *))stricmp)((char *)e[0], lbl_8055C874) == 0) {
+                                char *s = (char *)fn_80131234((int)(strs + 0xB58));
+                                char *d = name; int c;
+                                for (c = 0x14;;) { char ch = *s++; *d++ = ch; if (ch == 0) break; if (--c <= 0) { d[-1] = 0; break; } }
+                                s = (char *)e[1]; d = text;
+                                for (c = 0xc8;;) { char ch = *s++; *d++ = ch; if (ch == 0) break; if (--c <= 0) { d[-1] = 0; break; } }
+                            }
+                            ((void (*)(char *, char *))fn_8027ED78)(name, text);
                         }
-                        ((void (*)(char *, char *))fn_8027ED78)(name, text);
                     }
                 }
             }
         }
     }
-}
 }
 #pragma cplusplus off
 extern float lbl_80558DC4[];

@@ -219,7 +219,7 @@ int fn_8024C6F4(void) {
     return needsCreate;
 }
 
-extern int fn_802146BC(int *, int, int, int);
+extern int runDescriptorUiFlow(int *, int, int, int);
 extern void fn_802149C4(int);
 extern void fn_802149FC(int);
 extern int fn_8024C524(void);
@@ -351,7 +351,7 @@ unsigned int fn_8024C768(void)
     {
       fn_802149C4(args[0]);
     }
-    var_r16 = fn_802146BC(&args[0], -0x3E7, -0x3E7, 1);
+    var_r16 = runDescriptorUiFlow(&args[0], -0x3E7, -0x3E7, 1);
     if (var_r16 == (-1))
     {
       lbl_8055F2CC = 1;
@@ -577,7 +577,7 @@ int fn_8024CC54(void *out, void *arg1, int arg2) {
     args[1] = (int)(&args[5]);
 
     fn_8024CAAC(arg2);
-    temp_r3 = fn_802146BC(&args[0], -0x3E7, -0x3E7, 1);
+    temp_r3 = runDescriptorUiFlow(&args[0], -0x3E7, -0x3E7, 1);
     if (temp_r3 == -1) {
         return 0;
     }

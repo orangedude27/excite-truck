@@ -22,7 +22,7 @@ typedef struct {
 extern int lbl_8055BAC0, lbl_8055BABC, lbl_8055C394, lbl_8055C39C, lbl_8055B860;
 extern char lbl_80345264[];
 extern MenuHeader lbl_80498EB8, lbl_802FA650;
-extern int fn_802146BC(void *, int, int, int);
+extern int runDescriptorUiFlow(void *, int, int, int);
 extern void fn_8025A50C(void), fn_8025CE78(void), fn_8025E034(void);
 
 extern void* lbl_8055C390;
@@ -153,7 +153,7 @@ void fn_8025C054(void)
   running = 1;
   while (running)
   {
-    switch (fn_802146BC(menu.header.v, -999, -999, 1))
+    switch (runDescriptorUiFlow(menu.header.v, -999, -999, 1))
     {
       case 0:
         fn_8025A50C();
@@ -570,7 +570,7 @@ void fn_8025C204(int arg0, int arg1) {
     if (win != 0) {
         fn_80214A9C(0x1F);
     }
-    fn_802146BC(&header, -0x3E7, -0x3E7, 1);
+    runDescriptorUiFlow(&header, -0x3E7, -0x3E7, 1);
     if (win != 0) {
         fn_80214AF0(0x1F);
     }

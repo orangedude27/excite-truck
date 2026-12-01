@@ -1,6 +1,6 @@
 typedef signed long s32;
 extern s32 fn_802E4A10(void);
-extern void fn_802146BC(void *, s32, s32, s32);
+extern void runDescriptorUiFlow(void *, s32, s32, s32);
 extern s32 fn_80131234(s32 *);
 extern s32 lbl_802FA378[5];
 extern s32 lbl_804988F0[5];
@@ -164,7 +164,7 @@ s32 fn_80246938(void) {
             frame.args[3] = lbl_802FA378[3];
             frame.args[4] = lbl_802FA378[4];
             frame.args[1] = (s32)&frame.values[0];
-            fn_802146BC((s32 *)frame.args, -0x3E7, -0x3E7, 1);
+            runDescriptorUiFlow((s32 *)frame.args, -0x3E7, -0x3E7, 1);
         }
         fn_80214AF0(0x1F);
     }
@@ -200,14 +200,14 @@ void fn_80246CAC(float volume) {
 
 extern char lbl_803436C0[];
 extern void fn_80216CA8(void);
-extern void fn_802146BC(void *, s32, s32, s32);
+extern void runDescriptorUiFlow(void *, s32, s32, s32);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma optimization_level 3
 #pragma opt_propagation off
 /* Build a logo-layout menu descriptor from a layout filename (e.g. "LogoNint.lyt") and open it.
    The descriptor has a text block, an item list that points to it and copies five shared globals,
-   and a menu argument block; fn_80216CA8 prepares it before fn_802146BC displays it. */
+   and a menu argument block; fn_80216CA8 prepares it before runDescriptorUiFlow displays it. */
 void fn_80246CB8(void *layoutName) {
     s32 text[12];
     s32 item[10];
@@ -237,7 +237,7 @@ void fn_80246CB8(void *layoutName) {
     menu[0] = layoutAddr;
     menu[1] = (s32)item;
     fn_80216CA8();
-    fn_802146BC(menu, -999, -999, 1);
+    runDescriptorUiFlow(menu, -999, -999, 1);
 }
 #pragma pop
 
@@ -360,7 +360,7 @@ s32 fn_80246E4C(void) {
     menu[4] = lbl_802FA3A0[4];
     menu[1] = (s32)item;
 
-    res = ((s32 (*)(s32 *, s32, s32, s32, s32, s32, s32, s32))fn_802146BC)(
+    res = ((s32 (*)(s32 *, s32, s32, s32, s32, s32, s32, s32))runDescriptorUiFlow)(
         menu, -999, -999, 1,
         menu[4], menu[3], menu[2], menu[0]);
 
@@ -614,7 +614,7 @@ s32 fn_80246AE8(void) {
     values[18] = lbl_804988F0[3];
     values[19] = lbl_804988F0[4];
     args[1] = (s32)values;
-    fn_802146BC(args, -0x3E7, -0x3E7, 1);
+    runDescriptorUiFlow(args, -0x3E7, -0x3E7, 1);
     text[0] = (s32)lbl_80343780;
     fn_80235380(result);
     return 1;
@@ -900,7 +900,7 @@ void fn_802478A4(void) {
     data[3] = a3;
     data[4] = a4;
     data[1] = (s32)&data[5];
-    fn_802146BC(data, -999, -999, 1);
+    runDescriptorUiFlow(data, -999, -999, 1);
 }
 
 
@@ -981,7 +981,7 @@ void fn_80247AD0(void) {
     values[26]=lbl_804988F0[3]; values[27]=lbl_804988F0[4];
     args[0]=lbl_802FA404[0]; args[1]=(s32)values;
     args[2]=lbl_802FA404[2]; args[3]=lbl_802FA404[3]; args[4]=lbl_802FA404[4];
-    fn_802146BC(args,-999,-999,1);
+    runDescriptorUiFlow(args,-999,-999,1);
 }
 
 #pragma push
@@ -1050,7 +1050,7 @@ int fn_80247C18() {
    else {
      frame.args[0] = ((s32 *)lbl_802FA418)[0]; frame.args[1] = ((s32 *)lbl_802FA418)[1]; frame.args[2] = ((s32 *)lbl_802FA418)[2]; frame.args[3] = ((s32 *)lbl_802FA418)[3]; frame.args[4] = ((s32 *)lbl_802FA418)[4];
      frame.args[0] = table[1]; frame.args[1] = (s32)frame.items;
-     result = ((s32 (*)(void *, s32, s32, s32))fn_802146BC)(frame.args, -999, -999, 1);
+     result = ((s32 (*)(void *, s32, s32, s32))runDescriptorUiFlow)(frame.args, -999, -999, 1);
    }
    if ((int)result == 3) {
       result = ((s32 (*)(void))fn_802478A4)();
@@ -1269,7 +1269,7 @@ void fn_802483E0(void)
   lbl_8055F278 = objectPtr;
   frame.args[1] = (s32) frame.item;
   fn_80232B80((s32) warpTextPosition);
-  fn_802146BC((void *) frame.args, -999, -999, 1);
+  runDescriptorUiFlow((void *) frame.args, -999, -999, 1);
   fn_80232B80(0);
   lbl_8055F278 = 0;
   frame.object.unk18 = 0;
@@ -1358,7 +1358,7 @@ void fn_80248668(s32 arg0) {
     menu[3] = lbl_802FA498[3];
     menu[4] = lbl_802FA498[4];
     menu[1] = (s32)item;
-    ((void (*)(s32 *, s32, s32, s32, s32, s32, s32, s32))fn_802146BC)(
+    ((void (*)(s32 *, s32, s32, s32, s32, s32, s32, s32))runDescriptorUiFlow)(
         menu, -0x3E7, -0x3E7, 1,
         lbl_802FA498[4], lbl_802FA498[3], lbl_802FA498[2], lbl_802FA498[0]);
 }

@@ -15,7 +15,7 @@ extern void fn_80130978(void *, int, float);
 extern void fn_8001BD54(void *, void *);
 extern void *fn_80016510(int);
 extern int stricmp(const char *, const char *);
-/* One line of a debug menu passed to fn_802146BC: label, kind (2 int, 3 string, 5 object,
+/* One line of a debug menu passed to runDescriptorUiFlow: label, kind (2 int, 3 string, 5 object,
    6 action, 8 callback), the value/callback it edits and two kind-specific words. */
 typedef struct DbgMenuItem {
     void *name;
@@ -64,7 +64,7 @@ extern int fn_80012810(void);
 extern void fn_80012794(void);
 extern void fn_80012790(int);
 extern void *fn_8027B834(int);
-extern int fn_802146BC(void *, int, int, int);
+extern int runDescriptorUiFlow(void *, int, int, int);
 extern void fn_802CAC54(int);
 extern void fn_80128670(void *);
 extern void *fn_8025FA18(void);
@@ -166,7 +166,7 @@ void fn_8025E034(void)
     items[34] = *(DbgMenuItem *)lbl_80498EE8;
     menu = *(struct DbgMenu *)lbl_802FA690;
     menu.items = items;
-    fn_802146BC(&menu, -999, -999, 1);
+    runDescriptorUiFlow(&menu, -999, -999, 1);
 
     if (old != 0x130) {
         fn_80012794();

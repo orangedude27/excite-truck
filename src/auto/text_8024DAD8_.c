@@ -104,7 +104,7 @@ unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32 sel) {
     extern void fn_80255758(void *, s32);
     extern void fn_80018B24(void);
     extern void fn_8013C8B8(void);
-    extern s32 fn_802146BC(s32 *, s32, s32, s32);
+    extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32);
     extern s32 fn_80128314(s32);
     extern s32 fn_80265D58(void);
     extern void fn_80257C10(void *);
@@ -214,7 +214,7 @@ unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32 sel) {
             m.info1[1] = fn_80128314(0);
             m.info1[2] = fn_80128314(1);
             m.info1[3] = fn_80265D58();
-            result = fn_802146BC((s32 *)&m.dlg1, -999, -999, 1);
+            result = runDescriptorUiFlow((s32 *)&m.dlg1, -999, -999, 1);
         }
         if (slots[4] != 0 || result == -2) {
             m.info2[0] = (s32)&lbl_80344170[0x158];
@@ -254,7 +254,7 @@ unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32 sel) {
             m.items2[11].label = &lbl_8055B860; m.items2[11].type = 6; m.items2[11].value = 0; m.items2[11].lo = -2; m.items2[11].hi = 0xd;
             m.items2[12] = *(Item *)g;
             m.dlg2.items = m.items2;
-            r = fn_802146BC((s32 *)&m.dlg2, -999, -999, 1);
+            r = runDescriptorUiFlow((s32 *)&m.dlg2, -999, -999, 1);
             if (r == -2 && slots[4] != 0) {
                 result = r;
             } else if (r == -1 && slots[4] == 0) {
@@ -1101,7 +1101,7 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
     extern void __array_delete(void *, void *, s32, s32);
     extern void fn_80018B24(void);
     extern void fn_8013C8B8(void);
-    extern s32 fn_802146BC(s32 *, s32, s32, s32);
+    extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32);
     extern void fn_80255758(void *, s32);
     extern void *fn_80258354(void);
     extern unsigned char lbl_80344170[];
@@ -1248,7 +1248,7 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
     i=0;
     while (i < ((Counter *)arg0)->count()) {
         *(s32 *)(stack+0x30c)=i;
-        fn_802146BC((s32 *)stack, -0x3e7, -0x3e7, 1);
+        runDescriptorUiFlow((s32 *)stack, -0x3e7, -0x3e7, 1);
         ++i;
     }
     fn_80018B24();

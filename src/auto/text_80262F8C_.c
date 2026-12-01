@@ -134,7 +134,7 @@ void fn_8026311C(void) {
     extern s32 fn_80129890(void);
     extern s32 fn_80133460(s32, const u8 *, u8, s32);
     extern void *fn_80207848(void *, s32);
-    extern s32 fn_802146BC(s32 *, s32, s32, s32, s32, s32, s32, s32);
+    extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
     extern void *loadFontTexture(void *);
     extern s32 Abend_Panic(void *, ...);
     extern void writeMemCardSaveImage(void);
@@ -300,7 +300,7 @@ void fn_8026311C(void) {
     s.sp18 = *(s32 *)((char *)lbl_802FA6E8 + 0x10);
     s.spC = (s32 *)&s.sp100;
 
-    r = fn_802146BC(&s.sp8, -0x3E7, -0x3E7, 1,
+    r = runDescriptorUiFlow(&s.sp8, -0x3E7, -0x3E7, 1,
                     *(s32 *)((char *)lbl_802FA6E8 + 0x10),
                     *(s32 *)((char *)lbl_802FA6E8 + 0xC),
                     *(s32 *)((char *)lbl_802FA6E8 + 8),

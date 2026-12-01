@@ -105,7 +105,7 @@ extern void fn_8023CBA4(void);
 struct A48Obj { s32 a48[5]; s32 a5c; s32 pad[4]; s32 a70[10]; s32 a98[64]; };
 struct Frame8023 { f32 fl[10]; s32 result; s32 argStruct[5]; struct A48Obj obj; s32 big[90]; };
 extern s32 lbl_8055B860;
-extern s32 fn_802146BC(s32 *, s32, s32, s32, s32, s32, s32, s32);
+extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -139,7 +139,7 @@ void fn_8023CBA4(void) {
     data[3] = v[3];
     data[4] = v[4];
     data[1] = (s32)&data[5];
-    fn_802146BC(data, -999, -999, 1, v[4], v[3], v[2], v[0]);
+    runDescriptorUiFlow(data, -999, -999, 1, v[4], v[3], v[2], v[0]);
 }
 #pragma pop
 void fn_8023CC84(char *arg0) {
@@ -296,7 +296,7 @@ void fn_8023CC84(char *arg0) {
     fr.argStruct[2] = 0;
     fr.argStruct[3] = 0;
     fr.argStruct[4] = 0;
-    if (fn_802146BC(fr.argStruct, -999, -999, 1, 0, lbl_804987A0[4], 8, 0x100) == -2) {
+    if (runDescriptorUiFlow(fr.argStruct, -999, -999, 1, 0, lbl_804987A0[4], 8, 0x100) == -2) {
         fn_8023CBA4();
     }
     lbl_8055F160 = (lbl_8055F164 > lbl_80563740) ? 1 : 0;

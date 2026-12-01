@@ -90,7 +90,7 @@ extern int lbl_804987B8[];
 extern int lbl_8055B860;
 extern int getOrCreateDriverInterface(void);
 extern int fn_80137C98(int);
-extern int fn_802146BC(int *, int, int, int, int, int, int, int);
+extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
 extern void fn_8023DB68(void);
 extern void fn_8023DBCC(void);
 extern void UITable_WriteCell(void *, int, int, long, int);
@@ -167,7 +167,7 @@ void fn_8023D4B8(int arg0)
   tbl[1] = (int) recs;
   lbl_8055F194 = 0;
   ((void (*)(void *, int, int, int, int, int, int, int)) fn_8023E0DC)(lbl_8055F190, 0, tbl[4], tbl[3], tbl[2], tbl[0], lbl_804987B8[4], lbl_804987B8[3]);
-  ((int (*)(int *, int, int, int)) fn_802146BC)(tbl, -((short) 0x3E7), -0x3E7, 1);
+  ((int (*)(int *, int, int, int)) runDescriptorUiFlow)(tbl, -((short) 0x3E7), -0x3E7, 1);
   fn_8017EC30();
   fn_8023DBCC();
   fn_8022D7C4(ctx, 0);
@@ -453,7 +453,7 @@ extern int lbl_804987B8[];
 extern int lbl_8055BC88;
 extern int lbl_8055BC90;
 extern int lbl_8055B860;
-extern int fn_802146BC(int *, int, int, int, int, int, int, int);
+extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
 extern long UITable_ReadCellText(void *, int, int, int *);
 extern void fn_801A7A08(const char *, int, int);
 extern void fn_801808DC(void);
@@ -563,7 +563,7 @@ extern "C" int fn_8023DD80(void) {
     *(volatile int *)((char *)local + 0x2C) = arg3;
     *(volatile int *)((char *)local + 0x30) = option4;
 
-    result = fn_802146BC((int *)((char *)local + 0x20), -0x3E7, -0x3E7, 1,
+    result = runDescriptorUiFlow((int *)((char *)local + 0x20), -0x3E7, -0x3E7, 1,
         option4, arg3, arg2, arg0);
     if (result != -1) {
         *(volatile char *)((char *)local + 0x0C) = zero;

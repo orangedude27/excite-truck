@@ -3,7 +3,7 @@
 
 extern int fn_80012870();
 extern float fn_8020A5F0(void);
-extern void fn_802146BC(int *, int, int, int, int, int, int, int);
+extern void runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
 extern int lbl_802FA320[];
 extern char lbl_80342DC8[];
 extern int lbl_80498860[];
@@ -51,7 +51,7 @@ void fn_802445FC(int arg0, int arg1, int arg2) {
     work[3] = v3;
     work[4] = v4;
     work[1] = (int)&work[6];
-    fn_802146BC(work, -999, -999, 1, v4, v3, v2, v0);
+    runDescriptorUiFlow(work, -999, -999, 1, v4, v3, v2, v0);
 }
 #pragma pop
 #pragma scheduling on

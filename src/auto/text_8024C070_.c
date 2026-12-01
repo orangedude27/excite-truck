@@ -4,7 +4,7 @@
 extern int fn_80128668(void);
 extern int fn_801333E8(int, const char *, unsigned char *);
 extern int fn_80133460(int, const char *, unsigned char);
-extern int fn_802146BC(int *, int, int, int, int, int, int, int);
+extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
 extern int fn_80236914;
 extern int lbl_802FA520[];
 extern int lbl_804989D0[];
@@ -47,8 +47,8 @@ typedef struct {
 void fn_8024C070(void) {
     Fn8024C070Frame frame;
     int value;
+    int result;
 
-    /* Fix note: model the stack data as one frame and pass its argument table through config. */
     frame.flag = 0;
     fn_801333E8(5, &lbl_8055C010, &frame.flag);
     value = frame.flag != 0;
@@ -98,9 +98,10 @@ void fn_8024C070(void) {
     frame.config[2] = lbl_802FA520[2];
     frame.config[3] = lbl_802FA520[3];
     frame.config[4] = lbl_802FA520[4];
-    ((int (*)(int *, int, int, int))fn_802146BC)(frame.config, -999, -999, 1);
-    frame.flag = !(frame.value - 1);
-    fn_80133460(5, &lbl_8055C010, frame.flag);
+    ((int (*)(int *, int, int, int))runDescriptorUiFlow)(frame.config, -999, -999, 1);
+    result = !(frame.value - 1);
+    frame.flag = result;
+    fn_80133460(5, &lbl_8055C010, result);
 }
 #pragma scheduling on
 #pragma use_lmw_stmw on

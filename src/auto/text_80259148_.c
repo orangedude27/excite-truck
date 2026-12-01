@@ -98,7 +98,7 @@ int fn_8025921C(void) { /* Achievement/menu predicate stub: always reports false
 extern void *fn_801284F8(int, const char *);
 extern int fn_8001EF9C(int, int, int, const void *, const void *);
 extern int RegisterTextureByName(void *, int, float);
-extern int fn_802146BC(int *, int, int, int);
+extern int runDescriptorUiFlow(int *, int, int, int);
 extern void fn_802368E0(void);
 extern void fn_80216CA8(void);
 extern int fn_8025921C(void);
@@ -311,7 +311,7 @@ extern "C" int fn_80259224(void **arg0) {
     *(int *)(((char *)frame + 0x18 - 8)) = lbl_802FA63C[4];
     fn_802368E0();
     fn_80216CA8();
-    n = fn_802146BC((int *)(((char *)frame + 0x08 - 8)), -0x3E7, -0x3E7, 1);
+    n = runDescriptorUiFlow((int *)(((char *)frame + 0x08 - 8)), -0x3E7, -0x3E7, 1);
 
     if (button != 0)
         ((Dialog_80259224 *)button)->destroy(1);
@@ -784,7 +784,7 @@ int fn_8025978C(void **arg0) {
     if (*(u8 *)((char *)arg0 + 0xC4) != 0) {
         fn_80216CA8();
     }
-    n = fn_802146BC((int *)&FS(void *, 0x14), -0x3E7, -0x3E7, 1);
+    n = runDescriptorUiFlow((int *)&FS(void *, 0x14), -0x3E7, -0x3E7, 1);
     result = n;
     i = 1;
     while (i != 0) {
@@ -973,6 +973,7 @@ void fn_8025A50C(void) {
     index = 0;
     running = 1;
     while (running != 0) {
+        int temp;
         state.state = zero;
         objectValue = lbl_80344EA0[index * 2];
         text = lbl_80345098;
@@ -994,8 +995,9 @@ void fn_8025A50C(void) {
         if (state.dialog != 0 && state.flag == 0 && state.difference == 0)
             changed = zero;
         current = getAchievementLevel(state.object, current);
+        temp = current + 1;
         state.saved = current;
-        result = getAchievementLevelValue(state.object, current + 1);
+        result = getAchievementLevelValue(state.object, temp);
         if (result >= 0) {
             fn_80130FCC(state.spareText, 0x14, result);
         } else {
@@ -1225,10 +1227,8 @@ void fn_8025AA90(void *arg0, float farg0) {
     unsigned int flags40, flags50;
     float color0, color1, sum, d1;
     if (*(int *)((char *)arg0 + 0x50) != -1) {
-#pragma peephole off
         if (((unsigned char *)arg0)[0x4A] != 0) {
-#pragma peephole on
-            if (copyPadStateRecord(info, 0) != 0) {
+            if (fn_801298E8(info, 0) != 0) {
                 flags40 = *(int *)(info + 0x40);
                 color0 = (flags40 & 2) ? lbl_80563AE0 : lbl_80563AE4;
                 color1 = (flags40 & 8) ? lbl_80563AEC : lbl_80563AE4;
@@ -1272,7 +1272,7 @@ void fn_8025AA90(void *arg0, float farg0) {
             }
             fn_80015EB0(rot, lbl_8055F398);
             fn_80015B20((char *)arg0 + 0x84, rot, (char *)arg0 + 0x84);
-            fn_80015B20((char *)arg0 + 0x84, (char *)arg0 + 0x84, DrawList_getCurrentMatrix());
+            fn_80015B20((char *)arg0 + 0x84, (char *)arg0 + 0x84, (void *)fn_802C86DC());
         }
     }
 }
@@ -1359,22 +1359,24 @@ void fn_8025AE18(void *arg0) {
     int a, b, index;
     float ratio, size, x, z, y, old, t;
     if (*(int *)(obj + 0x50) == -1 || *(unsigned char *)(obj + 0x4A) == 0) return;
-    copyNineWords(obj + 0x54, ((void *(*)(void *))fn_8025B134)(obj + 0x84));
+    fn_8025B0E8(obj + 0x54, ((void *(*)(void *))fn_8025B134)(obj + 0x84));
     other = (char *)fn_8022EDC4();
     x = *(float *)(other + 0x38);
     fn_80144D80(matrix, x, x, x);
     fn_80015B20(obj + 0x54, obj + 0x54, matrix);
-    MRModel_GetBoundingBoxArray(*(int *)(obj + 0x50), ranges);
+    fn_802C77F0(*(int *)(obj + 0x50), ranges);
     *(struct RenderWords5 *)values = *(struct RenderWords5 *)lbl_802FA628;
     index = *(int *)(obj + 0x4C);
     if (index <= 0) {
         fn_802E30C8(lbl_80345218);
     } else {
+        float temp;
         t = lbl_80563B18 * values[index - 1];
         size = t * lbl_80563B1C;
         ratio = size / fn_8025B0C4(lbl_80563B1C * lbl_8055F39C);
-        size = lbl_80563B20 + size;
-        camera = (char *)DrawList_getCurrentMatrix();
+        temp = lbl_80563B20 + size;
+        size = temp;
+        camera = (char *)fn_802C86DC();
         fn_801429D0(ratio, size);
         fn_801C2B9C(obj + 0x78, camera + 0x24, camera + 0x18);
         fn_8001BA68(vec);
@@ -1387,22 +1389,22 @@ void fn_8025AE18(void *arg0) {
         fn_801BFE7C(obj + 0x78, obj + 0x78, other + 0x24);
     }
     color[0] = lbl_80563B24; color[1] = lbl_80563B28; color[2] = lbl_80563B2C;
-    a = setDrawListColor(0xFF646464);
-    b = setLightAmbientColor(0xFFB4B4B4);
+    a = fn_802C9950(0xFF646464);
+    b = fn_802C9994(0xFFB4B4B4);
     old = fn_802C99E8(lbl_80563AE0);
-    *(struct RenderWords3 *)oldcolor = *(struct RenderWords3 *)DrawList_getGlobalDrawDirection();
-    DrawList_setGlobalDirection(color);
+    *(struct RenderWords3 *)oldcolor = *(struct RenderWords3 *)fn_802C9A40();
+    fn_802C9A1C(color);
     fn_802D7554(1);
-    getTextureSlotTexObj(*(int *)(obj + 0xA8));
+    fn_802CA294(*(int *)(obj + 0xA8));
     fn_802D9230();
-    DrawList_saveProjection(state, lbl_80563B20, lbl_80563B30, lbl_8055F39C);
-    MRModel_SetInstanceTransform(*(int *)(obj + 0x50), obj + 0x54);
+    fn_802C9694(state, lbl_80563B20, lbl_80563B30, lbl_8055F39C);
+    fn_802C744C(*(int *)(obj + 0x50), obj + 0x54);
     fn_802D7554(0);
-    DrawList_setGlobalDirection(oldcolor);
+    fn_802C9A1C(oldcolor);
     fn_802C99E8(old);
-    setLightAmbientColor(b);
-    setDrawListColor(a);
-    DrawList_restoreProjection(state, -1);
+    fn_802C9994(b);
+    fn_802C9950(a);
+    fn_802C96DC(state, -1);
 }
 #pragma pop
 

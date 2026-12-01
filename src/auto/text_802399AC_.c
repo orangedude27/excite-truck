@@ -32,7 +32,7 @@ extern s32 lbl_8055F110;
 extern void *lbl_8055F10C;
 extern s32 lbl_802FA040[];
 extern s32 lbl_804986F8[];
-extern s32 fn_802146BC(void *, s32, s32, s32);
+extern s32 runDescriptorUiFlow(void *, s32, s32, s32);
 __declspec(section ".sdata") extern char lbl_8055BAC0[];
 __declspec(section ".sdata") extern char lbl_8055BABC[];
 __declspec(section ".sdata") extern char lbl_8055B860[];
@@ -138,7 +138,7 @@ void fn_80239AC0(void)
     vals[75] = ext[0]; vals[76] = ext[1]; vals[77] = ext[2]; vals[78] = ext[3]; vals[79] = ext[4];
     args[0] = tbl[0]; args[1] = (s32)vals; args[2] = tbl[2]; args[3] = tbl[3]; args[4] = tbl[4];
     while (1) {
-        r = fn_802146BC(args, -999, -999, 1);
+        r = runDescriptorUiFlow(args, -999, -999, 1);
         switch (r + 2) {
         case 17: fn_8000DA10(); fn_8023FCFC(); break;
         case 2: fn_8023D1C0(); break;
@@ -265,7 +265,7 @@ unsigned char fn_80239F6C(void *widget) { return *(unsigned char *)((char *)widg
 extern s32 fn_802C83C4(void);
 extern s32 fn_802090CC(void);
 extern s32 fn_80210570(void);
-extern s32 fn_802146BC(void *, s32, s32, s32);
+extern s32 runDescriptorUiFlow(void *, s32, s32, s32);
 extern void *fn_8023AB78(register void *arg0, register s32 arg1, register s32 arg2, ...);
 extern void *fn_8023AA2C(register void *arg0, register s32 arg1, register s32 arg2, ...);
 extern void *fn_8023A8D8(register void *arg0, register s32 arg1, register s32 arg2, ...);
@@ -502,7 +502,7 @@ void fn_80239F74(void) {
 
     flag = 1;
     while (1) {
-        r = fn_802146BC((void *)&s.sp18, -999, -999, 1);
+        r = runDescriptorUiFlow((void *)&s.sp18, -999, -999, 1);
         if (r + 2 > 0x12) continue;
         switch (r + 2) {
         case 0:

@@ -17,7 +17,7 @@ extern int fn_802328D4(void *);
 extern int fn_802451DC(void *, int);
 extern int fn_8024521C(void *, int);
 extern int fn_80216CA8();
-extern int fn_802146BC(int *, int, int, int);
+extern int runDescriptorUiFlow(int *, int, int, int);
 extern int strlen(const char *);
 __declspec(section ".sdata") extern void *lbl_8055BE68;
 __declspec(section ".sdata") extern void *lbl_8055BAC0;
@@ -664,7 +664,7 @@ extern "C" void fn_80245D74(void *arg0, void *arg1) {
     if (((int *)a1)[2]) {
         fn_80214D50(5);
     }
-    fn_802146BC((int *)frame.args, -999, -999, 1);
+    runDescriptorUiFlow((int *)frame.args, -999, -999, 1);
     *(void **)((char *)a0 + 0x20) = 0;
 }
 #pragma pop
@@ -703,7 +703,7 @@ void fn_80246210(void) {
 
 extern int ArtSetGet(void *);
 extern int fn_80216CA8(int, int, int, int, void *, int, int, int);
-extern int fn_802146BC(int *, int, int, int);
+extern int runDescriptorUiFlow(int *, int, int, int);
 extern int strlen(const char *);
 extern char lbl_803430CC[];
 extern char lbl_803430D8[];
@@ -778,7 +778,7 @@ extern "C" void fn_802462A0(register void *arg0, register void *arg1) {
     fn_80216CA8(lbl_802FA350[4], lbl_802FA350[3], lbl_802FA350[2],
                 lbl_802FA350[0], lbl_802FA350, lbl_80498890[1],
                 lbl_80498890[0], 5);
-    fn_802146BC((int *)frame.args, -0x3E7, -0x3E7, 1);
+    runDescriptorUiFlow((int *)frame.args, -0x3E7, -0x3E7, 1);
     frame.state.object = &lbl_803430E8;
     if (frame.state.result != 0)
         fn_80235380(frame.state.result);

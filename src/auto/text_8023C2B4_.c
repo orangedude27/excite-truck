@@ -108,7 +108,7 @@ extern s32 fn_8023C2E4(void *);
 extern s32 fn_80236914(void *);
 extern void fn_8023C2B4(void);
 extern s32 fn_8023C3CC(void);
-extern void fn_802146BC(s32 *, s32, s32, s32, s32, s32, s32, s32);
+extern void runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -162,7 +162,7 @@ void fn_8023C3D4(void) {
     data[43] = w[2];
     data[44] = w[3];
     data[45] = w[4];
-    fn_802146BC(data, -0x3E7, -0x3E7, 1, v[3], v[2], v[0], w[4]);
+    runDescriptorUiFlow(data, -0x3E7, -0x3E7, 1, v[3], v[2], v[0], w[4]);
 }
 
 #pragma scheduling on
@@ -225,7 +225,7 @@ void fn_8023C55C(void *arg0) {
     hdr[1] = (s32)data;
     lbl_8055F154 = 0;
     while (1) {
-        if (((s32 (*)(s32 *, s32, s32, s32))fn_802146BC)(hdr, -0x3E7, -0x3E7, 1) == 3)
+        if (((s32 (*)(s32 *, s32, s32, s32))runDescriptorUiFlow)(hdr, -0x3E7, -0x3E7, 1) == 3)
             fn_8023C3D4();
         else
             break;

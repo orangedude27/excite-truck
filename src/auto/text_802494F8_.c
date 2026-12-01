@@ -165,11 +165,11 @@ s32 fn_8024974C(s32 arg0, s32 arg1, s32 arg2, int arg3) {
     extern void *fn_801284F8(int, void *);
     extern char lbl_8055BF38[];
     extern s32 lbl_8055BF10, lbl_8055BF14;
-    extern void LoadIntOptionValue(s32, s32, s32 *);
+    extern void fn_801332D0(s32, s32, s32 *);
     extern void fn_8027BCD0(void *);
-    extern int MRollBothControllersReady(void);
     void *block;
-    if (arg3 != 0 && MRollBothControllersReady() == 0) {
+
+    if (arg3 != 0 && fn_802411D4() == 0) {
         return 0;
     }
     lbl_8055F290 = (unsigned char)arg3;
@@ -178,14 +178,14 @@ s32 fn_8024974C(s32 arg0, s32 arg1, s32 arg2, int arg3) {
         *(void **)block = (char *)block + 0xC;
         *(int *)((char *)block + 8) = 0x80;
         *(int *)((char *)block + 4) = 0;
+        lbl_8055F28C = block;
+        fn_8027BCD0(block);
     }
-    lbl_8055F28C = block;
-    fn_8027BCD0(block);
     *(int *)arg0 = -1;
     *(int *)arg1 = 5;
     *(int *)arg2 = 0;
-    LoadIntOptionValue(0, lbl_8055BF10, (s32 *)arg1);
-    LoadIntOptionValue(0, lbl_8055BF14, (s32 *)arg0);
+    fn_801332D0(0, lbl_8055BF10, (s32 *)arg1);
+    fn_801332D0(0, lbl_8055BF14, (s32 *)arg0);
     return 0;
 }
 #pragma pop
@@ -506,7 +506,7 @@ s32 fn_8024A6EC(s32* arg0, void* arg1) {
     extern s32 fn_8024B5F8(s32, s32);
     extern s32 fn_8024B608(s32, s32);
     extern s32 fn_8024B618(s32, s32);
-    extern s32 fn_802146BC(s32*, s32, s32, s32, s32, s32, s32, s32);
+    extern s32 runDescriptorUiFlow(s32*, s32, s32, s32, s32, s32, s32, s32);
     extern char lbl_80343998[];
     extern s32 lbl_802FA4E8[];
     extern s32 lbl_80498998[];
@@ -558,7 +558,7 @@ s32 fn_8024A6EC(s32* arg0, void* arg1) {
     cfg[161] = lbl_80498998[0]; cfg[162] = lbl_80498998[1]; cfg[163] = lbl_80498998[2];
     cfg[164] = lbl_80498998[3]; cfg[165] = lbl_80498998[4];
     cfg[0] = lbl_802FA4E8[0]; cfg[1] = (s32)&cfg[6]; cfg[2] = lbl_802FA4E8[2]; cfg[3] = lbl_802FA4E8[3]; cfg[4] = lbl_802FA4E8[4];
-    r = fn_802146BC(cfg, -0x3E7, -0x3E7, 1, lbl_802FA4E8[4], lbl_802FA4E8[3], lbl_802FA4E8[2], lbl_802FA4E8[0]);
+    r = runDescriptorUiFlow(cfg, -0x3E7, -0x3E7, 1, lbl_802FA4E8[4], lbl_802FA4E8[3], lbl_802FA4E8[2], lbl_802FA4E8[0]);
     if (r != -1) {
         *arg0 = fn_8024B5D4(work + 0x18, r - 1);
         return 1;
@@ -587,7 +587,7 @@ extern s32 fn_8024B87C(void *, s32);
 extern s32 fn_8024B8A4(void *, s32);
 extern s32 fn_8024B8CC(s32);
 extern s32 fn_8024B8D4(s32);
-extern s32 fn_802146BC(s32 *, s32, s32, s32, s32, s32, s32, s32);
+extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
 extern void fn_80236074(void *, unsigned int);
 extern s32 lbl_802FA4FC[];
 extern char lbl_80343998[];
@@ -716,7 +716,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     config.parts.header = *(const ConfigTemplate *)lbl_802FA4FC;
     config.words[1] = (s32)&config.words[46];
 
-    result = fn_802146BC(config.words, -0x3E7, -0x3E7, 1,
+    result = runDescriptorUiFlow(config.words, -0x3E7, -0x3E7, 1,
                          config.words[4], config.words[3],
                          config.words[2], config.words[0]);
     if (result != -1) {

@@ -1714,7 +1714,7 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
 // Runs a mapped UI/dialog flow for the given descriptor: sets up runtime/context, swaps in
 // the descriptor callback, executes/tears down the flow, reports overlap mismatch, then copies
 // the descriptor name (or fallback) into a bounded global buffer before returning the result.
-extern "C" s32 fn_802146BC(void *arg0, s32 arg1, s32 arg2, s32 arg3,
+extern "C" s32 runDescriptorUiFlow(void *arg0, s32 arg1, s32 arg2, s32 arg3,
                             s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     void *sp8;
     s32 temp_r31;
@@ -1786,7 +1786,7 @@ copy_done:
 #pragma scheduling on
 extern "C" s32 fn_802ECEEC(void);
 extern "C" void fn_802E30C8(const char *, ...);
-extern "C" s32 fn_802146BC(void *, s32, s32, s32, s32, s32, s32, s32);
+extern "C" s32 runDescriptorUiFlow(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" u8 lbl_8033CAE8[];
 extern "C" s32 lbl_80490510[];
 extern "C" s32 lbl_802F9EA4[];
@@ -1804,9 +1804,8 @@ extern "C" s32 fn_8021481C(void *arg0) {
         fn_802E30C8((const char *)(base + 0x72C), arg0);
         args[6] = 3;
         args[5] = (s32)(base + 0x750);
-        map = (struct MapS *)lbl_802F9EA4;
         values = lbl_80490510;
-        m0 = map->a;
+        m0 = (map = (struct MapS *)lbl_802F9EA4)->a;
         m2 = map->b;
         m3 = map->c;
         m4 = map->d;
@@ -1829,7 +1828,7 @@ extern "C" s32 fn_8021481C(void *arg0) {
         args[3] = m3;
         args[4] = m4;
         args[1] = (s32)&args[5];
-        fn_802146BC(args, -0x3E7, -0x3E7, 1, m4, m3, m2, m0);
+        runDescriptorUiFlow(args, -0x3E7, -0x3E7, 1, m4, m3, m2, m0);
         fn_802E30C8((const char *)(base + 0x760), arg0);
     }
 }
@@ -2161,7 +2160,7 @@ extern "C" s32 fn_80214E10(s32 arg0, s32 arg1, s32 arg2) {
         stack[3] = (s32)fn_802152CC;
     }
 
-    fn_802146BC(&stack[1], -0x3E7, -0x3E7, 1,
+    runDescriptorUiFlow(&stack[1], -0x3E7, -0x3E7, 1,
                 context2, context0, value4, value3);
     if (state != 0) {
         fn_80214AF0(0x1F);
@@ -2271,7 +2270,7 @@ extern "C" s32 fn_80214FE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     stack[1] = (s32)&stack[12];
     stack[2] = arg2;
 
-    result = (fn_802146BC((void *)stack, -0x3E7, -0x3E7, 1,
+    result = (runDescriptorUiFlow((void *)stack, -0x3E7, -0x3E7, 1,
                           ctx3, ctx0, value4, value3) + 2) == 0;
     if (state != 0) {
         fn_80214AF0(0x1F);

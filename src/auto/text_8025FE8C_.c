@@ -527,7 +527,7 @@ extern void fn_80012794(void);
 extern void fn_80012790(s32);
 extern void *fn_8027B878(s32);
 extern void fn_8026003C(void);
-extern s32 fn_802146BC(s32 *, s32, s32, s32);
+extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32);
 extern s32 fn_80261948(s32 *);
 extern s32 fn_802619A0(s32 *);
 extern s32 fn_802619D8(s32 *, s32);
@@ -666,7 +666,7 @@ extern "C" void fn_80260954(s32 arg0) {
           args[1] = (s32)&frame.objects[0];
       
       loop_10:
-         result = fn_802146BC(args, -0x3E7, -0x3E7, 1);
+         result = runDescriptorUiFlow(args, -0x3E7, -0x3E7, 1);
          if (result == -1) {
              goto result_minus_one;
          }
@@ -1389,7 +1389,7 @@ void fn_80261AF0(s32 *arg0, s32 arg1) {
         frame.args[4] = a[4];
     }
     frame.args[1] = (s32)frame.objects;
-    fn_802146BC(frame.args, -0x3E7, -0x3E7, 1);
+    runDescriptorUiFlow(frame.args, -0x3E7, -0x3E7, 1);
 }
 
 #pragma cplusplus on

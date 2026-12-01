@@ -12,7 +12,7 @@ extern int gxGetImageArt(void *);
 extern int fn_80019088(void);
 extern int fn_80019888(void);
 extern int *fn_80019054(int);
-extern int fn_802146BC(void *, int, int, int);
+extern int runDescriptorUiFlow(void *, int, int, int);
 extern int sprintf(char *, const char *, ...);
 extern void fn_802E30C8(const char *, ...);
 typedef struct { int label, type, value, flags, id; } Ent2449;
@@ -97,7 +97,7 @@ void fn_802449A0(void) {
         f.hdr[2] = tbl[2];
         f.hdr[3] = tbl[3];
         f.hdr[4] = tbl[4];
-        ((int (*)(void *, int, int, int, int, int, int, int))fn_802146BC)(f.hdr, -999, -999, 1, 2, (int)(base + 0x90), (int)f.e, tbl[4]);
+        ((int (*)(void *, int, int, int, int, int, int, int))runDescriptorUiFlow)(f.hdr, -999, -999, 1, 2, (int)(base + 0x90), (int)f.e, tbl[4]);
     }
     f.p98 = lbl_80342ED8;
     fn_802328D4(f.sp148, lbl_80342ED8);

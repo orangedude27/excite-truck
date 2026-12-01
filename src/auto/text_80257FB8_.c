@@ -86,7 +86,7 @@ typedef struct {
 
 extern int fn_8000DA10(void);
 extern int fn_80161F10(int);
-extern int fn_802146BC(void *, int, int, int);
+extern int runDescriptorUiFlow(void *, int, int, int);
 extern int lbl_8055F368;
 extern MenuHeader lbl_80498E68;
 extern MenuHeader lbl_802FA610;
@@ -102,7 +102,6 @@ void fn_8025812C(void) {
     MenuArgs args;
     int result, previous, current;
     MenuHeader hdr, ftr;
-    int zero = 0, eight = 8, one = 1, two = 2;
 
     lbl_8055F368 = fn_80257FB8();
     current = fn_8000DA10();
@@ -114,33 +113,33 @@ void fn_8025812C(void) {
 
     args.entries[0].value = (void *)fn_80258040;
     args.entries[0].label = &lbl_8055BAC0;
-    args.entries[0].type = eight;
-    args.entries[0].flags = zero;
-    args.entries[0].id = zero;
+    args.entries[0].type = 8;
+    args.entries[0].flags = 0;
+    args.entries[0].id = 0;
 
-    args.entries[1].type = zero;
+    args.entries[1].type = 0;
     args.entries[1].label = &lbl_8055C238;
     args.entries[1].value = 0;
-    args.entries[1].flags = zero;
-    args.entries[1].id = zero;
+    args.entries[1].flags = 0;
+    args.entries[1].id = 0;
 
-    args.entries[2].type = zero;
+    args.entries[2].type = 0;
     args.entries[2].label = &lbl_8055C240;
     args.entries[2].value = 0;
-    args.entries[2].flags = one;
-    args.entries[2].id = zero;
+    args.entries[2].flags = 1;
+    args.entries[2].id = 0;
 
-    args.entries[3].type = zero;
+    args.entries[3].type = 0;
     args.entries[3].label = &lbl_8055C248;
     args.entries[3].value = 0;
-    args.entries[3].flags = two;
-    args.entries[3].id = zero;
+    args.entries[3].flags = 2;
+    args.entries[3].id = 0;
 
-    args.entries[4].type = zero;
+    args.entries[4].type = 0;
     args.entries[4].label = &lbl_8055C250;
     args.entries[4].value = 0;
     args.entries[4].flags = 3;
-    args.entries[4].id = zero;
+    args.entries[4].id = 0;
 
     args.entries[5].type = 6;
     args.entries[5].label = &lbl_8055B860;
@@ -148,11 +147,11 @@ void fn_8025812C(void) {
     args.entries[5].flags = -1;
     args.entries[5].id = 0x1b;
 
-    args.entries[6].type = eight;
+    args.entries[6].type = 8;
     args.entries[6].label = &lbl_8055BAB8;
     args.entries[6].value = (void *)fn_80236914;
-    args.entries[6].flags = two;
-    args.entries[6].id = zero;
+    args.entries[6].flags = 2;
+    args.entries[6].id = 0;
 
     ftr = lbl_80498E68;
     hdr = lbl_802FA610;
@@ -161,7 +160,7 @@ void fn_8025812C(void) {
     args.header.v[1] = (int)args.entries;
 
     do {
-        result = fn_802146BC(&args.header, -999, -999, 1);
+        result = runDescriptorUiFlow(&args.header, -999, -999, 1);
         previous = fn_80257FB8();
         if (result != -1) {
             fn_80161F10(result);

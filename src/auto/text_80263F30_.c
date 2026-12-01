@@ -843,57 +843,87 @@ extern "C" void fn_80264FD4(void *obj) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void fn_80264FE4(void *arg0) {
-    char *p = (char *)arg0;
-    float base, intensity, value, limit, zero;
-    int id, offset;
-    char *item;
-    int i, alpha, a;
+extern "C" float fn_80235F64(void *a, int b);
+extern "C" float fn_80235EF0(void *a, int b);
+extern "C" void fn_80235AFC(void *a, int b, int c, float d, float e, float f, float g, float h, float i);
+extern "C" void fn_80264FE4(void *arg0)
+{
+  char *p = (char *) arg0;
+  float base;
+  float intensity;
+  float value;
+  float limit_1;
+  float limit_2;
+  float zero;
+  
+  int offset;
+  char *item;
+  int i;
+  int alpha;
+  int a;
+  limit_1 = lbl_80563C00;
+  zero = lbl_80563BF0;
+  offset = 0;
+  i = 0;
+  while (i < (*((int *) (p + 0xBC))))
+  {
+    item = (*((char **) (p + 0xB8))) + offset;
+    value = (*((float *) (p + 0xD0))) * ((*((float *) (p + 0xA4))) - (*((float *) (item + 0x18))));
+    if (limit_1 < value)
+    {
+      if (base)
+      {
+        value = limit_1;
+      }
+      else
+      {
+        value = limit_1;
+      }
+    }
+    value = (value > zero) ? (value) : (zero);
+    alpha = 0xFF;
+    a = (int) (value * ((*((float *) (item + 0x18))) * (*((float *) (p + 0xCC)))));
+    a = (a > 0) ? (a) : (0);
+    if (a < 0xFF)
+    {
+      alpha = a;
+    }
+    a = *((int *) (item + 0x1C));
+    base = (*((float *) (p + 0xAC))) + ((*((float *) (p + 0xB0))) * (limit_1 - ((*((float *) (item + 0x18))) * (*((float *) (p + 0xC8))))));
+    intensity = base * fn_80235F64(*((void **) (p + 0xB4)), a);
+    fn_80235AFC(*((void **) (p + 0xB4)), a, (((unsigned int) alpha) << 24) | 0xFFFFFF, *((float *) item), *((float *) (item + 4)), lbl_80563BF0, base * fn_80235EF0(*((void **) (p + 0xB4)), *((int *) (item + 0x1C))), intensity, *((float *) (item + 0x10)));
+    offset += 0x20;
+    i++;
+  }
 
-    limit = lbl_80563C00;
-    zero = lbl_80563BF0;
-    offset = 0;
-    i = 0;
-    while (i < *(int *)(p + 0xBC)) {
-        item = *(char **)(p + 0xB8) + offset;
-        value = *(float *)(p + 0xD0) * (*(float *)(p + 0xA4) - *(float *)(item + 0x18));
-        if (limit < value) value = limit;
-        value = (value > zero) ? value : zero;
-        alpha = 0xFF;
-        a = (int)(value * (*(float *)(item + 0x18) * *(float *)(p + 0xCC)));
-        a = (a > 0) ? a : 0;
-        if (a < 0xFF) alpha = a;
-        id = *(int *)(item + 0x1C);
-        base = *(float *)(p + 0xAC) + *(float *)(p + 0xB0) * (limit - *(float *)(item + 0x18) * *(float *)(p + 0xC8));
-        intensity = base * getPictureHeight(*(void **)(p + 0xB4), id);
-        drawArtPictureRotated(*(void **)(p + 0xB4), id, ((unsigned int)alpha << 24) | 0xFFFFFF,
-                    *(float *)item, *(float *)(item + 4), lbl_80563BF0,
-                    base * getPictureWidth(*(void **)(p + 0xB4), *(int *)(item + 0x1C)), intensity, *(float *)(item + 0x10));
-        offset += 0x20;
-        i++;
+  limit_2 = lbl_80563C00;
+  zero = (0, lbl_80563BF0);
+  i = 0;
+  offset = 0;
+  while (i < (*((int *) (p + 0x5C))))
+  {
+    item = (*((char **) (p + 0x58))) + offset;
+    value = (*((float *) (p + 0x70))) * ((*((float *) (p + 0x44))) - (*((float *) (item + 0x18))));
+    if (limit_2 < value)
+    {
+      value = limit_2;
     }
-    offset = 0;
-    zero = lbl_80563BF0;
-    i = 0;
-    limit = lbl_80563C00;
-    while (i < *(int *)(p + 0x5C)) {
-        item = *(char **)(p + 0x58) + offset;
-        value = *(float *)(p + 0x70) * (*(float *)(p + 0x44) - *(float *)(item + 0x18));
-        if (limit < value) value = limit;
-        value = (value > zero) ? value : zero;
-        alpha = 0xFF;
-        a = (int)(value * (*(float *)(item + 0x18) * *(float *)(p + 0x6C)));
-        a = (a > 0) ? a : 0;
-        if (a < 0xFF) alpha = (int)a;
-        id = *(int *)(item + 0x1C);
-        base = *(float *)(p + 0x4C) + *(float *)(p + 0x50) * (limit - *(float *)(item + 0x18) * *(float *)(p + 0x68));
-        intensity = base * getPictureHeight(*(void **)(p + 0x54), id);
-        drawArtPictureRotated(*(void **)(p + 0x54), id, ((unsigned int)alpha << 24) | 0xFFFFFF,
-                    *(float *)item, *(float *)(item + 4), lbl_80563BF0,
-                    base * getPictureWidth(*(void **)(p + 0x54), *(int *)(item + 0x1C)), intensity, *(float *)(item + 0x10));
-        offset += 0x20;
-        i++;
+    value = (value > zero) ? (value) : (zero);
+    alpha = 0xFF;
+    a = (int) (value * ((*((float *) (item + 0x18))) * (*((float *) (p + 0x6C)))));
+    a = (a > 0) ? (a) : (0);
+    if (a < 0xFF)
+    {
+      alpha = (int) a;
     }
+    a = *((int *) (item + 0x1C));
+    base = (*((float *) (p + 0x4C))) + ((*((float *) (p + 0x50))) * (limit_2 - ((*((float *) (item + 0x18))) * (*((float *) (p + 0x68))))));
+    intensity = base * fn_80235F64(*((void **) (p + 0x54)), a);
+    fn_80235AFC(*((void **) (p + 0x54)), a, (((unsigned int) alpha) << 24) | 0xFFFFFF, *((float *) item), *((float *) (item + 4)), lbl_80563BF0, base * fn_80235EF0(*((void **) (p + 0x54)), *((int *) (item + 0x1C))), intensity, *((float *) (item + 0x10)));
+    offset += 0x20;
+    i++;
+  }
+
 }
 #pragma pop
 
@@ -1116,7 +1146,7 @@ extern void *fn_8012850C(int, void *);
 extern void *fn_8002F37C(void *, int, int, int);
 extern void Credits_BuildItem(void *, void *);
 extern void fn_80236910(void *);
-extern int fn_802146BC();
+extern int runDescriptorUiFlow();
 extern char lbl_803464B4[], lbl_803464C8[];
 __declspec(section ".sdata") extern char lbl_8055C498[];
 __declspec(section ".sdata") extern char lbl_8055C4A0[];
@@ -1178,7 +1208,7 @@ extern "C" int showCreditsPage(void *valueList) {
     dialogParams[0] = ((ValList *)valueList)->find(lbl_8055C4A0);
     dialogParams[1] = (int)pageItems;
     fn_80236910(lbl_803464C8);
-    dialogResult = ((int (*)(int *, int, int, int))fn_802146BC)(dialogParams, -999, -999, 1);
+    dialogResult = ((int (*)(int *, int, int, int))runDescriptorUiFlow)(dialogParams, -999, -999, 1);
     if (pageItems != 0) {
         fn_80128670((char *)pageItems - 0x10);
     }
@@ -1212,7 +1242,7 @@ void fn_80265904(void) {
     }
 }
 
-extern int fn_802146BC();
+extern int runDescriptorUiFlow();
 extern int lbl_80498F58[5];
 extern int lbl_802FA73C[5];
 __declspec(section ".sdata") extern char lbl_8055BAC0[];
@@ -1245,7 +1275,7 @@ void fn_80265940(void) {
     data[3] = v[3];
     data[4] = v[4];
     data[1] = (int)&data[5];
-    fn_802146BC(data, -999, -999, 1, v[4], v[3], v[2], v[0]);
+    runDescriptorUiFlow(data, -999, -999, 1, v[4], v[3], v[2], v[0]);
 }
 #pragma pop
 extern void fn_80236954(void *);
@@ -1324,7 +1354,7 @@ void fn_80265A74(void) {
     data[3] = v3;
     data[4] = v4;
     data[1] = (int)&data[5];
-    fn_802146BC(data, -999, -999, 1, v4, v3, v2, v0);
+    runDescriptorUiFlow(data, -999, -999, 1, v4, v3, v2, v0);
 }
 #pragma pop
 

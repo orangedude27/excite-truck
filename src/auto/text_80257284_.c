@@ -14,7 +14,7 @@ int fn_8000DB34(void);
 int fn_80012778(void);
 int fn_80012780(void);
 int fn_80012794(void);
-int fn_802146BC(int *, int, int, int);
+int runDescriptorUiFlow(int *, int, int, int);
 int fn_80247624(void);
 extern char lbl_802FA5E0[], lbl_80498E38[];
 extern char lbl_80344CD4[];
@@ -158,7 +158,7 @@ void fn_80257284(void)
   frame.entries[8].value = *((int *) (((char *) (&lbl_80498E38)) + 8));
   frame.entries[8].flags = *((int *) (((char *) (&lbl_80498E38)) + 12));
   frame.entries[8].id = *((int *) (((char *) (&lbl_80498E38)) + 16));
-  if (fn_802146BC((int *) (&frame.header), -999, -999, 1) == (-1))
+  if (runDescriptorUiFlow((int *) (&frame.header), -999, -999, 1) == (-1))
   {
     if (fn_80247624() & 0xFFFF)
     {

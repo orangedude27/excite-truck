@@ -34,7 +34,7 @@ extern char lbl_80344750, lbl_80344740, lbl_80344730, lbl_80344720;
 extern void *RegisterTextureByName(void *, int);
 extern void releaseValueFile(void *);
 extern int strcmp(const char *, const char *);
-extern void fn_802146BC();
+extern void runDescriptorUiFlow();
 extern void fn_802CAC54(void *);
 extern int fn_80128670(void *);
 extern char lbl_80498ED0[];
@@ -211,7 +211,7 @@ void fn_8025CE78(void) {
     sp8 = *(int *)(lbl_802FA678 + 0); sp10 = *(int *)(lbl_802FA678 + 8);
     sp14 = *(int *)(lbl_802FA678 + 0xC); sp18 = *(int *)(lbl_802FA678 + 0x10);
     spC = &desc[0];
-    fn_802146BC(&sp8, -0x3E7, -0x3E7, 1, 0, 5, base, &desc[0]);
+    runDescriptorUiFlow(&sp8, -0x3E7, -0x3E7, 1, 0, 5, base, &desc[0]);
     heap2 = lbl_8055F2E8 - 1; lbl_8055F2E8 = heap2;
     if (heap2 == 0) {
         void *l = lbl_8055F2E4;

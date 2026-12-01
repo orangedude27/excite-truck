@@ -102,7 +102,7 @@ void MRollMenuItem_addEntry(void *, s32);
 void fn_802E317C(char *, s32);
 void fn_802409A4(void *, s32);
 void fn_80129AEC(s32);
-s32 fn_802146BC(void *, s32, s32, s32);
+s32 runDescriptorUiFlow(void *, s32, s32, s32);
 s32 fn_802E4A10(void);
 void fn_8023D4B8(void);
 void fn_8013C8B8(void);
@@ -398,7 +398,7 @@ focus1_done:
         fn_80129AEC(-1);
         running = 1;
         while (running) {
-            s32 res = fn_802146BC(&dialog, -0x3E7, -0x3E7, 1);
+            s32 res = runDescriptorUiFlow(&dialog, -0x3E7, -0x3E7, 1);
             switch (res) {
             case 0:
                 ret = 1;
