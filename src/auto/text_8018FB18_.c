@@ -1825,6 +1825,7 @@ extern "C" void fn_801916F4(void *arg0) {
         *(f32 *)((u8 *)arg0 + 0x40) = value;
     }
 }
+#pragma optimize_for_size off
 #pragma cplusplus off
 extern char *strcpy(char *, const char *);
 extern unsigned char lbl_804A16E8[];
