@@ -1836,6 +1836,12 @@ int fn_8017483C(Fn8017483CKeyList *keyList, Fn8017483CFrame *frame, int index) {
     return 0;
 }
 
+/* Small-data strings read by the timer/message update fn_80174918: the section
+   attribute makes MWCC address them through r13 (symbol@sda21) like the
+   original does, instead of a lis/addi pair. */
+__declspec(section ".sdata") extern char lbl_8055A2DC[];
+__declspec(section ".sdata") extern char lbl_8055A2E4[];
+
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -1844,10 +1850,11 @@ void fn_80174918(void *arg0, int arg1) {
     extern int fn_801E866C(int);
     extern int fn_80171D38(int);
     extern void fn_80139318(void *, int, int, float);
-    extern void fn_80147940(void *, void *, void *, int, float);
+    extern void fn_80147940(void *, void *, void *, int);
     extern void fn_80130978(void *, int, float);
-    extern void fn_801475D0(void *, void *, void *, void *);
+    extern void fn_801475D0(void *, void *, void *, void *, ...);
     extern void fn_8014784C(void *, const char *, const char *, int);
+    extern void fn_801345D8(void *, int, void *, float);
     extern float fn_8001DAE8(void *);
     extern float fn_8001DAF0(void *);
     extern void fn_8001DF08(int, int);
@@ -1859,7 +1866,7 @@ void fn_80174918(void *arg0, int arg1) {
     extern char lbl_8055A2E4[];
     extern const char lbl_8055A2EC[];
     extern float lbl_80561AD8, lbl_80561AC8, lbl_80561A74, lbl_80561A54, lbl_80561A44, lbl_80561A40, lbl_80561A50, lbl_80561A3C, lbl_80561ADC;
-    char *base = lbl_80330F48;
+    char *const base = lbl_80330F48;
     int idx = fn_801E866C(arg1);
     int flag = 1;
     int k;
@@ -1873,6 +1880,7 @@ void fn_80174918(void *arg0, int arg1) {
     float y;
     float val;
     int ok;
+    unsigned char *p;
     if (*(unsigned char *)((unsigned char *)lbl_8043038C + 0x10) == 0 && fn_80171D38(arg1) == 0)
         flag = 0;
     if (*(void **)((unsigned char *)arg0 + 0x1A8) != 0) {
@@ -1880,6 +1888,8 @@ void fn_80174918(void *arg0, int arg1) {
             if (((int (*)(void *, int))(*(void ***)arg0)[8])(arg0, idx) != 0)
                 fn_80139318(*(void **)((unsigned char *)arg0 + 0x1A8), *(int *)((unsigned char *)arg0 + 0x198), idx, lbl_80561AD8);
         }
+        p = (unsigned char *)arg0 + idx * 0x1C + 0x90;
+        count = *(int *)((unsigned char *)arg0 + 0x170) - 1;
         obj = *(void **)((unsigned char *)arg0 + 0x1A8);
         v1 = ((void *(*)(void *, void *, void *))(*(void ***)obj)[5])(obj, base + 0x4C4, (unsigned char *)arg0 + idx * 0x1C);
         obj = *(void **)((unsigned char *)arg0 + 0x1A8);
@@ -1888,19 +1898,23 @@ void fn_80174918(void *arg0, int arg1) {
             v2 = v1;
         obj = *(void **)((unsigned char *)arg0 + 0x1A8);
         v3 = ((void *(*)(void *, void *))(*(void ***)obj)[3])(obj, base + 0x4E4);
-        count = *(int *)((unsigned char *)arg0 + 0x170) - 1;
         {
-            float c28 = lbl_80561AC8, c29 = lbl_80561A74, c30 = lbl_80561A54;
-            int sp10, sp1c, sp28;
-            float sp14, sp18, sp20, sp24;
             float sp8, spC;
-            int sp30, sp3c, sp44, sp48, sp4c;
-            float sp34, sp38, sp40;
+            int sp10;
+            float sp14, sp18;
+            int sp1c;
+            float sp20, sp24;
+            int sp28;
+            int sp30;
+            float sp34, sp38;
+            int sp3c;
+            float sp40;
+            int sp44, sp48, sp4c;
+            float c28 = lbl_80561AC8, c29 = lbl_80561A74, c30 = lbl_80561A54;
             for (k = 0; k < count; k++) {
-                unsigned char *e = (unsigned char *)arg0 + idx * 0x1C + 0x90 + k;
-                int e8 = *(int *)(e + 8);
+                int e8 = *(int *)(p + 8);
                 int xx = e8 ^ k;
-                unsigned int r26 = (unsigned int)((xx >> 1) - (xx & e8)) >> 31;
+                unsigned int neg = (unsigned int)((xx >> 1) - (xx & e8)) >> 31;
                 sp10 = *(int *)v1;
                 sp14 = *(float *)((unsigned char *)v1 + 4);
                 sp18 = *(float *)((unsigned char *)v1 + 8);
@@ -1909,21 +1923,23 @@ void fn_80174918(void *arg0, int arg1) {
                 sp24 = *(float *)((unsigned char *)v1 + 20);
                 sp28 = *(int *)((unsigned char *)v1 + 24);
                 sp18 += (float)k * *(float *)((unsigned char *)v2 + 20);
-                if (r26 == 0)
+                if (neg == 0)
                     sp28 = 0x66FFFFFF;
-                fn_80147940(*(void **)((unsigned char *)arg0 + 0x1A8), &sp10, base + 0x4F4, 0, 0);
-                if (*(unsigned char *)(e + 0x10) != 0) {
+                fn_80147940(*(void **)((unsigned char *)arg0 + 0x1A8), &sp10, base + 0x4F4, 0);
+                if (p[k + 0x10] != 0) {
                     float t = sp14 + c28;
+                    float u = sp18 + c29;
                     sp8 = sp14;
                     spC = sp18;
                     sp14 = t;
-                    sp18 = spC + c29;
-                    fn_80147940(*(void **)((unsigned char *)arg0 + 0x1A8), &sp10, base + 0x4F4, 0, t);
+                    sp18 = u;
+                    fn_80147940(*(void **)((unsigned char *)arg0 + 0x1A8), &sp10, base + 0x4F4, 0);
                     sp14 = sp8;
                     sp18 = spC;
                 }
-                if (r26 != 0 && *(int *)((unsigned char *)lbl_8043038C + 0x14) * (*(unsigned char *)(e + 0x10) + 1) != 0) {
-                    float t;
+                if (neg != 0 && *(int *)((unsigned char *)lbl_8043038C + 0x14) * (p[k + 0x10] + 1) != 0) {
+                    float b1;
+                    float b2;
                     sp30 = *(int *)v3;
                     sp34 = *(float *)((unsigned char *)v3 + 4);
                     sp38 = *(float *)((unsigned char *)v3 + 8);
@@ -1932,10 +1948,11 @@ void fn_80174918(void *arg0, int arg1) {
                     sp44 = *(int *)((unsigned char *)v3 + 20);
                     sp48 = *(int *)((unsigned char *)v3 + 24);
                     sp4c = *(int *)((unsigned char *)v3 + 28);
-                    t = sp14 + sp20 * c30;
-                    sp34 = t;
-                    sp38 = sp18 + sp24 * c30;
-                    fn_80147230(&sp30, (const char *)&lbl_8055A2A0, t, sp40, sp14);
+                    b1 = sp14 + sp20 * c30;
+                    b2 = sp18 + sp24 * c30;
+                    sp34 = b1;
+                    sp38 = b2;
+                    fn_80147230(&sp30, (const char *)&lbl_8055A2A0, b1, sp18, sp14);
                 }
             }
         }
@@ -1943,13 +1960,11 @@ void fn_80174918(void *arg0, int arg1) {
             char tmpBuf[0x20];
             if (*(unsigned char *)((unsigned char *)lbl_8043038C + 0x18) != 0) {
                 x = *(float *)((unsigned char *)arg0 + 0x19C) - fn_801E7E18();
-                if (lbl_80561A44 > x)
-                    x = lbl_80561A44;
+                x = lbl_80561A44 > x ? lbl_80561A44 : x;
                 fn_801345D8(tmpBuf, 0x20, lbl_8055A2DC, x);
             } else {
                 x = *(float *)((unsigned char *)arg0 + 0x19C) - fn_801E7E18();
-                if (lbl_80561A44 > x)
-                    x = lbl_80561A44;
+                x = lbl_80561A44 > x ? lbl_80561A44 : x;
                 fn_80130978(tmpBuf, 0x20, x);
             }
             count = *(int *)((unsigned char *)arg0 + 0x170);
@@ -1972,35 +1987,80 @@ void fn_80174918(void *arg0, int arg1) {
             }
         }
         {
-            int offs[4] = {0x184, 0x17C, 0x18C, 0x174};
-            int strOffs[8] = {0x528, 0x538, 0x548, 0x554, 0x560, 0x574, 0x588, 0x5A0};
-            for (i = 0; i < 4; i++) {
-                int off = offs[i];
-                x = fn_8001DAE8((unsigned char *)arg0 + off) - *(float *)((unsigned char *)arg0 + off + 4);
-                ok = 0;
-                if (x >= lbl_80561A44 && x < *(float *)((unsigned char *)arg0 + off))
-                    ok = 1;
-                if (ok != 0) {
-                    y = fn_8001DAF0((unsigned char *)arg0 + off);
-                    if (y < lbl_80561A50) {
-                        val = y;
-                    } else if (y > lbl_80561A40) {
-                        val = y;
-                    } else if (y > lbl_80561A44) {
-                        val = y * (lbl_80561ADC * y * y) + (lbl_80561A3C * y * y);
-                    } else {
-                        val = y * (lbl_80561ADC * y * y) - (lbl_80561A3C * y * y);
-                    }
-                    buildMessageEntry(*(void ***)((unsigned char *)arg0 + 0x1A8), (int)(base + strOffs[i * 2]), (int)(base + strOffs[i * 2 + 1]), 0, (double)val);
-                }
+            x = fn_8001DAE8((unsigned char *)arg0 + 0x184) - *(float *)((unsigned char *)arg0 + 0x188);
+            ok = 0;
+            if (x >= lbl_80561A44 && x < *(float *)((unsigned char *)arg0 + 0x184))
+                ok = 1;
+            if (ok != 0) {
+                y = fn_8001DAF0((unsigned char *)arg0 + 0x184);
+                if (y < lbl_80561A50)
+                    val = y;
+                else if (y > lbl_80561A40)
+                    val = y;
+                else if (y > lbl_80561A44)
+                    val = y * (lbl_80561ADC * y * y) + (lbl_80561A3C * y * y);
+                else
+                    val = y * (lbl_80561ADC * y * y) - (lbl_80561A3C * y * y);
+                buildMessageEntry(*(void ***)((unsigned char *)arg0 + 0x1A8), (int)(base + 0x528), (int)(base + 0x538), 0, (double)val);
+            }
+        }
+        {
+            x = fn_8001DAE8((unsigned char *)arg0 + 0x17C) - *(float *)((unsigned char *)arg0 + 0x180);
+            ok = 0;
+            if (x >= lbl_80561A44 && x < *(float *)((unsigned char *)arg0 + 0x17C))
+                ok = 1;
+            if (ok != 0) {
+                y = fn_8001DAF0((unsigned char *)arg0 + 0x17C);
+                if (y < lbl_80561A50)
+                    val = y;
+                else if (y > lbl_80561A40)
+                    val = y;
+                else if (y > lbl_80561A44)
+                    val = y * (lbl_80561ADC * y * y) + (lbl_80561A3C * y * y);
+                else
+                    val = y * (lbl_80561ADC * y * y) - (lbl_80561A3C * y * y);
+                buildMessageEntry(*(void ***)((unsigned char *)arg0 + 0x1A8), (int)(base + 0x548), (int)(base + 0x554), 0, (double)val);
+            }
+        }
+        {
+            x = fn_8001DAE8((unsigned char *)arg0 + 0x18C) - *(float *)((unsigned char *)arg0 + 0x190);
+            ok = 0;
+            if (x >= lbl_80561A44 && x < *(float *)((unsigned char *)arg0 + 0x18C))
+                ok = 1;
+            if (ok != 0) {
+                y = fn_8001DAF0((unsigned char *)arg0 + 0x18C);
+                if (y < lbl_80561A50)
+                    val = y;
+                else if (y > lbl_80561A40)
+                    val = y;
+                else if (y > lbl_80561A44)
+                    val = y * (lbl_80561ADC * y * y) + (lbl_80561A3C * y * y);
+                else
+                    val = y * (lbl_80561ADC * y * y) - (lbl_80561A3C * y * y);
+                buildMessageEntry(*(void ***)((unsigned char *)arg0 + 0x1A8), (int)(base + 0x560), (int)(base + 0x574), 0, (double)val);
+            }
+        }
+        {
+            x = fn_8001DAE8((unsigned char *)arg0 + 0x174) - *(float *)((unsigned char *)arg0 + 0x178);
+            ok = 0;
+            if (x >= lbl_80561A44 && x < *(float *)((unsigned char *)arg0 + 0x174))
+                ok = 1;
+            if (ok != 0) {
+                y = fn_8001DAF0((unsigned char *)arg0 + 0x174);
+                if (y < lbl_80561A50)
+                    val = y;
+                else if (y > lbl_80561A40)
+                    val = y;
+                else if (y > lbl_80561A44)
+                    val = y * (lbl_80561ADC * y * y) + (lbl_80561A3C * y * y);
+                else
+                    val = y * (lbl_80561ADC * y * y) - (lbl_80561A3C * y * y);
+                buildMessageEntry(*(void ***)((unsigned char *)arg0 + 0x1A8), (int)(base + 0x588), (int)(base + 0x5A0), 0, (double)val);
             }
         }
     }
     fn_801E866C(arg1);
-    {
-        unsigned char *e = (unsigned char *)arg0 + idx * 0x1C;
-        fn_8001DF08(idx, *(int *)((unsigned char *)lbl_8043038C + 0x14) * (*(int *)(e + 0x9C) + *(int *)(e + 0x98)));
-    }
+    fn_8001DF08(idx, *(int *)((unsigned char *)lbl_8043038C + 0x14) * (*(int *)((unsigned char *)arg0 + idx * 0x1C + 0x9C) + *(int *)((unsigned char *)arg0 + idx * 0x1C + 0x98)));
 }
 #pragma pop
 
