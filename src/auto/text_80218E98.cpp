@@ -3781,65 +3781,65 @@ done:
 
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void drawListWidgetItems(void *arg0, s32 arg1) {
+extern "C" void drawListWidgetItems(void *widget, s32 canvasHandle) {
     s32 scratch;
-    register s32 color;
-    register s32 item;
-    register s32 base;
-    register s32 index;
-    register s32 selected;
-    register s32 yBase;
-    register s32 xBase;
-    register s32 result;
-    register s32 status;
+    register s32 highlightColor;
+    register s32 itemIndex;
+    register s32 entryBaseIndex;
+    register s32 visibleRow;
+    register s32 isSelectedRow;
+    register s32 rectYOrTextY;
+    register s32 rectXOrTextX;
+    register s32 itemTextPtr;
+    register s32 drawFlags;
 
-    void *entries = *(void **)((u8 *)arg0 + 0x248);
-    base = 0;
+    void *entries = *(void **)((u8 *)widget + 0x248);
+    entryBaseIndex = 0;
     if (entries != 0)
-        base = *(s32 *)((u8 *)entries + 8);
-    ((void (*)(void *, s32))fn_802192A0)(arg0, arg1);
-    gxCanvasSwitch(arg1);
+        entryBaseIndex = *(s32 *)((u8 *)entries + 8);
+    ((void (*)(void *, s32))fn_802192A0)(widget, canvasHandle);
+    gxCanvasSwitch(canvasHandle);
 
     /* Draw visible list items: highlight the selected row and draw each item's label/text with selection/scratch flags. */
-    color = lbl_8055FBDC;
+    highlightColor = lbl_8055FBDC;
     scratch = 0;
-    index = 0;
-    goto check;
+    visibleRow = 0;
+    goto check_visible_rows;
 
-body:
-    selected = **(s32 **)((u8 *)arg0 + 0x25C) == item;
-    if (selected) {
-        yBase = *(s32 *)((u8 *)arg0 + 4);
-        xBase = *(s32 *)((u8 *)arg0 + 8);
-        result = yBase + ((VfObj *)arg0)->vf28();
-        gxCanvasFillRect(yBase + 2,
-                    xBase + index * *(s32 *)((u8 *)arg0 + 0x258) + 2,
-                    result - 2,
-                    xBase + (index + 1) * *(s32 *)((u8 *)arg0 + 0x258) + 2,
-                    color);
+draw_row:
+    isSelectedRow = **(s32 **)((u8 *)widget + 0x25C) == itemIndex;
+    if (isSelectedRow) {
+        rectYOrTextY = *(s32 *)((u8 *)widget + 4);
+        rectXOrTextX = *(s32 *)((u8 *)widget + 8);
+        itemTextPtr = rectYOrTextY + ((VfObj *)widget)->vf28();
+        gxCanvasFillRect(rectYOrTextY + 2,
+                    rectXOrTextX + visibleRow * *(s32 *)((u8 *)widget + 0x258) + 2,
+                    itemTextPtr - 2,
+                    rectXOrTextX + (visibleRow + 1) * *(s32 *)((u8 *)widget + 0x258) + 2,
+                    highlightColor);
     }
 
     {
-        s32 tmpSel = -selected | selected;
-        yBase = *(s32 *)((u8 *)arg0 + 8);
+        s32 tmpSel = -isSelectedRow | isSelectedRow;
+        rectYOrTextY = *(s32 *)((u8 *)widget + 8);
         s32 tmpScr = -scratch | scratch;
-        xBase = *(s32 *)((u8 *)arg0 + 4);
-        status = (tmpScr >> 31) & 2;
-        selected = (u32)tmpSel >> 31;
+        rectXOrTextX = *(s32 *)((u8 *)widget + 4);
+        drawFlags = (tmpScr >> 31) & 2;
+        isSelectedRow = (u32)tmpSel >> 31;
     }
-    result = ((s32 (*)(s32, s32, s32 *))fn_8022D3F8)(
-        *(s32 *)((u8 *)arg0 + 0x244), item, 0);
-    UIStyle_drawText(7, xBase + 2,
-                yBase + index * *(s32 *)((u8 *)arg0 + 0x258) + 2,
-                result, selected | status);
-    ++index;
+    itemTextPtr = ((s32 (*)(s32, s32, s32 *))fn_8022D3F8)(
+        *(s32 *)((u8 *)widget + 0x244), itemIndex, 0);
+    UIStyle_drawText(7, rectXOrTextX + 2,
+                rectYOrTextY + visibleRow * *(s32 *)((u8 *)widget + 0x258) + 2,
+                itemTextPtr, isSelectedRow | drawFlags);
+    ++visibleRow;
 
-check:
-    if (index < *(s32 *)((u8 *)arg0 + 0x254)) {
-        item = index + base;
+check_visible_rows:
+    if (visibleRow < *(s32 *)((u8 *)widget + 0x254)) {
+        itemIndex = visibleRow + entryBaseIndex;
         if (((s32 (*)(s32, s32, s32 *))fn_8022D3F8)(
-                *(s32 *)((u8 *)arg0 + 0x244), item, &scratch) != 0)
-            goto body;
+                *(s32 *)((u8 *)widget + 0x244), itemIndex, &scratch) != 0)
+            goto draw_row;
     }
 }
 #pragma scheduling on
