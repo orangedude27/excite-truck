@@ -1219,8 +1219,6 @@ extern float lbl_8056501C;
 extern double lbl_80565020;
 
 #pragma opt_propagation off
-#pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 void *fn_802D8C00(void *arg0, void *arg1)
 {
   void *obj;
