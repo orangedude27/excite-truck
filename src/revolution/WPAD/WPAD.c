@@ -74,7 +74,7 @@ extern void fn_800684D0(s32 chan);
 
 // Helper function declarations for fn_8005E09C
 static BOOL IsControllerDataChanged(WPADCB* p, void* pLhs, void* pRhs);
-BOOL fn_80063564(WPADCommandQueue* pQueue, s32 format, WPADCallback pCallback);
+BOOL WPADiSendSetDataFormatReport(WPADCommandQueue* pQueue, s32 format, WPADCallback pCallback);
 extern void (*lbl_80312338[])(u8 port, u8* p_rpt);
 void fn_80060AFC(s32 chan);
 #define WPAD_DECODE_LEN_T u16
@@ -1878,7 +1878,7 @@ s32 WPADSetDataFormat(s32 chan, u32 format) {
         goto _end;
     }
     if (currentFormat != format) {
-        if (!fn_80063564(&cb->stdCmdQueue, format, NULL)) {
+        if (!WPADiSendSetDataFormatReport(&cb->stdCmdQueue, format, NULL)) {
             status = WPAD_ERR_COMMUNICATION_ERROR;
         } else {
             enabled = OSDisableInterrupts();
@@ -3899,7 +3899,7 @@ void fn_8005F3E8(s32 chan, s32 arg1) {
     r31 = (arg1 == 0) ? 0x14 : 0x2a;
     v = (arg1 == 0) ? 0x176c : 0;
     DBPrintf_80068D68(lbl_80312164, (cb->UNK_0x820 != 0) ? lbl_80558FE4 : lbl_8031219C);
-    fn_80063564(&cb->stdCmdQueue, 0, 0);
+    WPADiSendSetDataFormatReport(&cb->stdCmdQueue, 0, 0);
 
     memset(&cmd, 0, 0x30);
     cmd.reportID = 0x1a;
@@ -5318,7 +5318,7 @@ send:
  * - always continuous reporting - and append it to the command queue, copying
  * it through the 8-byte aligned half of the frame.  Returns FALSE, leaving the
  * queue untouched, when the queue holds capacity - 1 commands already. */
-BOOL fn_80063564(WPADCommandQueue* pQueue, s32 format, WPADCallback pCallback) {
+BOOL WPADiSendSetDataFormatReport(WPADCommandQueue* pQueue, s32 format, WPADCallback pCallback) {
     u8 frame[0x60] ALIGN(8);
     WPADCommand* command = (WPADCommand*)(frame + 0x30);
     s8 diff;
@@ -5922,7 +5922,7 @@ void fn_80064B1C(s32 chan, void* data) {
             DBPrintf_80068D68(strBase + 0x33c);
             q = (WPADCommandQueue*)(p + 0x5ec);
             cbk = *(WPADCallback*)(p + 0x7e0);
-            fn_80063564(q, *(s32*)(p + 0x7f8), (void*)0);
+            WPADiSendSetDataFormatReport(q, *(s32*)(p + 0x7f8), (void*)0);
             fn_80063744(q, 0xaa, 0x4A400F0, fn_80064A80);
             fn_800684D0(channel);
             fn_800638C8((u8*)q, p + 0x854, 6, 0x4A40040, (u32)fn_80064A80);
@@ -5942,7 +5942,7 @@ void fn_80064B1C(s32 chan, void* data) {
         p[0x802] = 0;
         if (oldReport != 0) {
             WPADiClearQueue_80063BD4((WPADCommandQueue*)(p + 0x5ec));
-            fn_80063564((WPADCommandQueue*)(p + 0x160), *(s32*)(p + 0x7f8), (void*)0);
+            WPADiSendSetDataFormatReport((WPADCommandQueue*)(p + 0x160), *(s32*)(p + 0x7f8), (void*)0);
             cbk = *(WPADCallback*)(p + 0x7e0);
             if (cbk != ((void*)0)) cbk(channel, 0);
         } else {
