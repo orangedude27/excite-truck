@@ -13,8 +13,6 @@ extern s32 lbl_8055F32C;
 extern s32 lbl_80498DF0[];
 extern void *lbl_8055F318;
 
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
 void fn_80257214(void) {
     s32 v;
     s32 *p;
@@ -32,5 +30,3 @@ void fn_80257214(void) {
     lbl_8055F328 = 0xFFFF0000;
     lbl_8055F32C = 0x7F000000;
 }
-#pragma opt_dead_assignments reset
-#pragma opt_propagation reset
