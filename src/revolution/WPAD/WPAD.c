@@ -2226,7 +2226,7 @@ void WPADiExcludeButton(s32 chan) {
     OSRestoreInterrupts(enabled);
 }
 
-void WPADiAutoSamplingCopyOut(s32 chan) {
+/* Copy the current WPAD status into the controller's auto-sampling ring buffer and invoke the copy-out callback. */ void WPADiAutoSamplingCopyOut(s32 chan) {
     WPADCB* p = lbl_8038F4F0[chan];
     BOOL enabled = OSDisableInterrupts();
     u8 rxBufIndex = p->rxBufSel != 0 ? 0 : 1;
