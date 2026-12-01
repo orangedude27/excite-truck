@@ -674,19 +674,19 @@ void fn_80231094(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
 
 #pragma push
 #pragma processor 750
-// Draws a textured axis-aligned quad: builds four vertices (x/y/w/h with uv corners
-// u0,v0,u1,v1 and z = 0), copies the standard quad index list, submits them, then ends draw.
-void drawTexturedQuad(void *drawCtx, s32 texParam, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, f32 v1) {
+// Draws a textured axis-aligned quad: builds four UV-colored vertices, copies the
+// standard quad index list, submits them, then restores the normal draw mode.
+void drawTexturedQuad(void *drawList, s32 packedColor, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, f32 v1) {
     extern void fn_802C8B98(s32, s32);
     extern void DrawList_RestoreNormalMode(void);
-    extern void DrawList_SubmitTriangles(void *, s32, u16 *, s32);
+    extern void fn_802C8DB8(void *, s32, u16 *, s32);
     extern void fn_80231380(void *, s32, f32, f32, f32, f32, f32);
     extern s32 fn_80230B9C(u32);
     extern f32 lbl_80563614;
     struct IndexList {
         u16 idx[6];
     };
-    extern struct IndexList sQuadIndices;
+    extern struct IndexList lbl_802F9FE4;
     struct Frame {
         struct IndexList indices;
         u8 pad1[4];
@@ -695,18 +695,18 @@ void drawTexturedQuad(void *drawCtx, s32 texParam, f32 x, f32 y, f32 w, f32 h, f
         f32 sp50[6];
         f32 sp68[6];
     } __attribute__((aligned(16))) frame;
-    s32 state;
-    f32 zero;
+    s32 vertexColor;
+    f32 z;
 
-    fn_802C8B98((s32)drawCtx, (s32)fn_8022EDC4());
-    state = fn_80230B9C((u32)texParam);
-    zero = lbl_80563614;
-    fn_80231380(frame.sp20, state, x, y, zero, u0, v0);
-    fn_80231380(frame.sp38, state, x + w, y, zero, u1, v0);
-    fn_80231380(frame.sp50, state, x, y - h, zero, u0, v1);
-    fn_80231380(frame.sp68, state, x + w, y - h, zero, u1, v1);
-    frame.indices = sQuadIndices;
-    DrawList_SubmitTriangles(frame.sp20, 4, frame.indices.idx, 6);
+    fn_802C8B98((s32)drawList, (s32)fn_8022EDC4());
+    vertexColor = fn_80230B9C((u32)packedColor);
+    z = lbl_80563614;
+    fn_80231380(frame.sp20, vertexColor, x, y, z, u0, v0);
+    fn_80231380(frame.sp38, vertexColor, x + w, y, z, u1, v0);
+    fn_80231380(frame.sp50, vertexColor, x, y - h, z, u0, v1);
+    fn_80231380(frame.sp68, vertexColor, x + w, y - h, z, u1, v1);
+    frame.indices = lbl_802F9FE4;
+    fn_802C8DB8(frame.sp20, 4, frame.indices.idx, 6);
     DrawList_RestoreNormalMode();
 }
 #pragma pop
