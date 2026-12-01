@@ -196,7 +196,6 @@ s32 fn_802BE7C4(s32 x, s32 y, s32 cellSize) {
 /* Intentionally empty no-op; placeholder post-processing hook after the terrain-cell height pass. */
 void fn_802BE7F4(void) {}
 
-#pragma scheduling invalid_target
 #pragma dont_inline on
 void fn_802BE7F8(void) {
     s32 *p;
@@ -221,70 +220,104 @@ void *fn_802BE844(s32 x, s32 y, s32 cellSize) {
 extern s32 fn_802BBD38(s16, s16, s32);
 #pragma scheduling on
 #pragma use_lmw_stmw off
-void fn_802BE8B4(s16 arg0, s16 arg1, s32 arg2) {
-    typedef union { u32 raw; struct { u32 hi : 23; u32 best : 3; u32 lo : 6; } b; } Cell;
-    s32 counts[6];
-    s32 *countPtr;
-    s32 flags;
-    s16 x;
-    s16 y;
-    s32 i;
-    s32 value;
-    s32 half;
-    s32 xOffset;
-    s32 yOffset;
-    s32 best;
-    Cell *entry;
-
-    flags = 0;
-    memset(counts, 0, 0x18);
-    if (arg2 == 4) {
-        x = arg0 - arg2;
-        while (x <= arg0 + arg2) {
-            y = arg1 - arg2;
-            while (y <= arg1 + arg2) {
-                i = 0;
-                do {
-                    value = fn_802BBD38(x, y, i);
-                    counts[i] += value;
-                    if (value != 0)
-                        flags |= 1 << i;
-                    i++;
-                } while (i < 6);
-                y += 2;
-            }
-            x += 2;
+void fn_802BE8B4(s16 arg0, s16 arg1, s32 arg2)
+{
+  typedef union 
+  {
+    u32 raw;
+    struct 
+    {
+      u32 hi : 23;
+      u32 best : 3;
+      u32 lo : 6;
+    } b;
+  } Cell;
+  s32 counts[6];
+  s32 *countPtr;
+  s32 flags;
+  s16 x;
+  s16 y;
+  s32 i;
+  s32 value;
+  s32 half;
+  s32 xOffset;
+  s32 yOffset;
+  s32 best;
+  Cell *entry;
+  flags = 0;
+  memset(counts, 0, 0x18);
+  if (arg2 == 4)
+  {
+    x = arg0 - arg2;
+    while (x <= (arg2 + arg0))
+    {
+      y = arg1 - arg2;
+      while (y <= (arg1 + arg2))
+      {
+        half = 0;
+        do
+        {
+          value = fn_802BBD38(x, y, half);
+          counts[half] += value;
+          if (value != 0)
+          {
+            flags |= 1 << half;
+          }
+          half++;
         }
-    } else {
-        half = (s32)(((u32)arg2 >> 31) + arg2) >> 1;
-        i = 0;
-        do {
-            xOffset = (i & 1) ? half : -half;
-            yOffset = (i & 2) ? half : -half;
-            entry = fn_802BE844((s16)(arg0 + xOffset), (s16)(arg1 + yOffset), half);
-            value = *(u32 *)((char *)entry + 8);
-            i++;
-            countPtr = counts + ((value >> 6) & 7);
-            (*countPtr)++;
-            flags |= value & 0x3f;
-        } while (i < 4);
+        while (half < 6);
+        y += 2;
+      }
+
+      x += 2;
     }
-    countPtr = counts;
-    best = 0;
-    if (countPtr[0] < countPtr[1])
-        best = 1;
-    if (countPtr[best] < countPtr[2])
-        best = 2;
-    if (countPtr[best] < countPtr[3])
-        best = 3;
-    if (countPtr[best] < countPtr[4])
-        best = 4;
-    if (countPtr[best] < countPtr[5])
-        best = 5;
-    entry = (Cell *)((char *)fn_802BE844(arg0, arg1, arg2) + 8);
-    entry->raw = (entry->raw & ~0x3fU) | flags;
-    entry->raw &= ~0x1c0U;
-    entry->b.best = best;
+
+  }
+  else
+  {
+    half = ((s32) ((((u32) ((long) arg2)) >> 31) + arg2)) >> 1;
+    i = 0;
+    do
+    {
+      int temp;
+      xOffset = (i & 1) ? (half) : (-half);
+      temp = arg0 + xOffset;
+      yOffset = (i & 2) ? (half) : (-half);
+      entry = fn_802BE844((s16) temp, (s16) (arg1 + yOffset), half);
+      value = *((u32 *) (((char *) entry) + 8));
+      i++;
+      countPtr = counts + ((value >> 6) & 7);
+      (*countPtr)++;
+      flags |= value & 0x3f;
+    }
+    while (i < 4);
+  }
+  countPtr = counts;
+  best = 0;
+  if (countPtr[0] < countPtr[1])
+  {
+    best = 1;
+  }
+  if (countPtr[best] < countPtr[2])
+  {
+    best = 2;
+  }
+  if (countPtr[best] < countPtr[3])
+  {
+    best = 3;
+  }
+  if (countPtr[best] < countPtr[4])
+  {
+    best = 4;
+  }
+  if (countPtr[best] < countPtr[5])
+  {
+    best = 5;
+  }
+  entry = (Cell *) (((char *) fn_802BE844(arg0, arg1, arg2)) + 8);
+  entry->raw = (entry->raw & (~0x3fU)) | flags;
+  entry->raw &= ~0x1c0U;
+  entry->b.best = best;
 }
 #pragma scheduling invalid_target
 void fn_802BEAB0(void) {
