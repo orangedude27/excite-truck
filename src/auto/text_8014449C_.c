@@ -8,7 +8,6 @@ extern int lbl_8055E1B0;
 extern int lbl_8055E1B4;
 extern int lbl_8055E1B8;
 extern int lbl_8055E1C4;
-#pragma scheduling invalid_target
 void fn_8014449C(void) {
     fn_8000D838(&lbl_8055E1A8);
     lbl_8055E1B0 = 0xFFFF0000;
