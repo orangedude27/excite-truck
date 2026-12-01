@@ -190,36 +190,28 @@ int fn_801B81E0(void *__restrict arg0) {
 #pragma push
 #pragma cplusplus on
 #pragma scheduling invalid_target
-#pragma opt_propagation off
 #pragma dont_inline on
-extern "C" void fn_801B826C(void *arg0)
-{
-  unsigned char value;
-  unsigned char key;
-  void *object;
-  void *manager;
-  key = value;
-  value = *((int *) (((char *) arg0) + 0x3E8));
-  do { lbl_8055E74C = (((((((((((key & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu;
-  if (key & 0x200)
-  {
-    lbl_8055E744 = (void *) fn_801B81E0(arg0);
-  }
-  else
-  {
-    object = fn_801284F8(4, lbl_8033676C);
-    if (object != 0)
-    {
-      *((char **) object) = lbl_8033678C;
+extern "C" void fn_801B826C(void *arg0) {
+    int value = *(int *)((char *)arg0 + 0x3E8);
+    void *object;
+    void *manager;
+
+    lbl_8055E74C = value;
+    if (value & 0x200) {
+        lbl_8055E744 = (void *)fn_801B81E0(arg0);
+    } else {
+        object = fn_801284F8(4, lbl_8033676C);
+        if (object != 0) {
+            *(char **)object = lbl_8033678C;
+        }
+        lbl_8055E744 = object;
     }
-    lbl_8055E744 = object;
-  }
-  manager = fn_8001285C(*((int *) (((char *) arg0) + 0x3E4)));
-  object = *((void **) (((char *) manager) + 0x20)); } while (0);
-  lbl_8055A910 = ((Dummy_801B826C *) object)->d10(lbl_8033677C, lbl_80562740);
-  lbl_8055E748 = 0;
-  fn_80161618();
-  lbl_8055E750 = lbl_80562744;
+    manager = fn_8001285C(*(int *)((char *)arg0 + 0x3E4));
+    object = *(void **)((char *)manager + 0x20);
+    lbl_8055A910 = ((Dummy_801B826C *)object)->d10(lbl_8033677C, lbl_80562740);
+    lbl_8055E748 = 0;
+    fn_80161618();
+    lbl_8055E750 = lbl_80562744;
 }
 #pragma dont_inline reset
 #pragma pop
