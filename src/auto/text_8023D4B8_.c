@@ -228,7 +228,6 @@ void fn_8023D70C(void) {
    error for an unrecognized scheme. */
 #define InitControlOptionSlots fn_8023D7CC
 void InitControlOptionSlots(void) {
-#undef InitControlOptionSlots
 #define sOptionData          gControlOptions
 #define ApplyControlDefaults applyControlDefaults
 #define GetControlScheme     (((void* (*)(void))getControlScheme)())
