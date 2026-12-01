@@ -2943,6 +2943,8 @@ extern "C" s32 fn_80170E88(void *);
 extern "C" f32 fn_80170E80(f32 *);
 extern "C" s32 fn_80170E78(void *);
 extern "C" void fn_80170DA8(void *, void *);
+extern "C" void fn_8016DE20(void *);
+extern "C" void fn_802E317C(const char *);
 extern "C" char lbl_803306D0[];
 extern "C" u8 lbl_8055A20C;
 extern "C" f32 lbl_8055E3C8;
