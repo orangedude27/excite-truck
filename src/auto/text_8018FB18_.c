@@ -1803,6 +1803,7 @@ void *fn_801916AC(void *obj, int doDestroy) {
 }
 
 #pragma cplusplus on
+#pragma scheduling off
 extern "C" void fn_801916F4(void *arg0) {
     struct Obj {
         virtual void f0();
