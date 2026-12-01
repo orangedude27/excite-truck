@@ -149,6 +149,7 @@ extern void fn_8028BC88(s32);
 extern f32 lbl_805643A0;
 extern f32 lbl_80564394;
 extern s32 fn_80287B94(s32, s32, f32, f32, f32);
+extern s32 fn_8028CD80(s32, s32, void *, f32 *, f32);
 
 extern s32 lbl_8055F6F0;
 extern s32 lbl_8055F6F4;
@@ -1555,10 +1556,10 @@ s32 fn_8028CD80(s32 arg0, s32 arg1, void *arg2, f32 *arg3, f32 farg0)
     s32 tail;
   } *ring = (struct Ring *) arg0;
   f32 *src = (f32 *) arg2;
-  f32 *vel = arg3;
-  register s32 count;
-  register s32 limit;
-  register s32 i;
+  f32 *vel = (f32 *) arg3;
+  s32 count;
+  s32 limit;
+  s32 i;
   f32 now;
   f32 src0;
   f32 src1;
@@ -1577,9 +1578,9 @@ s32 fn_8028CD80(s32 arg0, s32 arg1, void *arg2, f32 *arg3, f32 farg0)
   {
     count = limit;
   }
-  for (i = 0; i < count;)
+  for (i = 0; i < count; i++)
   {
-    dst = (f32 *) (((u8 *) ring->data) + (((ring->head & 0xFFFF) + i) * 0x28));
+    dst = (f32 *) (((u8 *) ring->data) + ((ring->head & 0xFFFF) + i) * 0x28);
     src0 = src[0];
     src1 = src[1];
     dst[0] = src0;
@@ -1596,7 +1597,6 @@ s32 fn_8028CD80(s32 arg0, s32 arg1, void *arg2, f32 *arg3, f32 farg0)
     rand1 = fn_80287BC8(-12.5664f, 12.5664f);
     rand2 = fn_80287BC8(-12.5664f, 12.5664f);
     dst[6] = rand2;
-    i++;
     dst[7] = rand1;
     dst[8] = rand0;
     dst[9] = now;
