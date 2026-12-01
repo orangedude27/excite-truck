@@ -1,4 +1,5 @@
 #include "revolution/BTE/stack/include/btm_api.h"
+extern void fn_802E317C(const char *, ...);
 extern void *memset(void *, int, unsigned long);
 extern void fn_8001BE70(void *);
 extern void fn_802AE0E0(void);
