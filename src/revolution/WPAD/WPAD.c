@@ -4156,63 +4156,64 @@ void fn_8006022C(s32 chan)
 #define WPADiRequestStatus WPADiRequestStatusAsync
 #pragma push
 #pragma opt_propagation off
-s32 WPADiRequestStatusAsync(s32 chan, s32 statusOut, void* callback) {
+/* Queue a WPAD status-request report on a ready channel and return WPAD_ERR_OK or the channel/queue error. */
+s32 WPADiRequestStatusAsync(s32 channel, s32 statusReportOut, void* commandCallback) {
     /* Queue a RPTID_REQUEST_STATUS report on a ready channel: check status and handshake, copy the command into a free standard-queue slot and advance its tail. Returns WPAD_ERR_OK, WPAD_ERR_COMMUNICATION_ERROR if unready or full, or the channel's prior error. */
-    WPADCB* cb = _wpdcb[chan];
-    s32 intrState, nestedIntrState, result, handshakeDone;
+    WPADCB* wpdCb = _wpdcb[channel];
+    s32 enabled, nestedEnabled, result, handshakeDone;
     s32 enqueueOk;
-    s32 negTwo;
+    s32 commError;
     s32 resultMask;
     u8 command[0x60] ALIGN(8);
-    u8* cmdQueue; /* &cb->stdCmdQueue as bytes: [0]=front, [1]=back, [4]=buffer, [8]=capacity */
+    u8* queueBytes; /* &wpdCb->stdCmdQueue as bytes: [0]=front, [1]=back, [4]=buffer, [8]=capacity */
     s8 usedCount, tailIndex;
     s32 lastSlot, wrapMask;
-    intrState = OSDisableInterrupts();
-    handshakeDone = cb->handshakeDone;
-    result = cb->readStatus;
-    OSRestoreInterrupts(intrState);
+    enabled = OSDisableInterrupts();
+    handshakeDone = wpdCb->handshakeDone;
+    result = wpdCb->readStatus;
+    OSRestoreInterrupts(enabled);
     if (result != WPAD_ERR_NO_CONTROLLER) {
         if (handshakeDone == 0) result = WPAD_ERR_COMMUNICATION_ERROR;
         else {
             *(u32*)&command[0] = RPTID_REQUEST_STATUS;
             *(u16*)&command[0x1A] = 1;
             command[4] = 0;
-            *(void**)&command[0x2C] = callback;
-            *(u32*)&command[0x28] = statusOut;
+            *(void**)&command[0x2C] = commandCallback;
+            *(u32*)&command[0x28] = statusReportOut;
             *(double*)&command[0x30] = *(double*)&command[0];
             *(double*)&command[0x38] = *(double*)&command[8];
             *(double*)&command[0x40] = *(double*)&command[0x10];
             *(double*)&command[0x48] = *(double*)&command[0x18];
             *(double*)&command[0x50] = *(double*)&command[0x20];
             *(double*)&command[0x58] = *(double*)&command[0x28];
-            cmdQueue = (u8*)&cb->stdCmdQueue;
-            intrState = OSDisableInterrupts();
-            nestedIntrState = OSDisableInterrupts();
-            enqueueOk = cmdQueue[0];
-            usedCount = (s8)(cmdQueue[1] - enqueueOk);
+            queueBytes = (u8*)&wpdCb->stdCmdQueue;
+            enabled = OSDisableInterrupts();
+            nestedEnabled = OSDisableInterrupts();
+            enqueueOk = queueBytes[0];
+            usedCount = (s8)(queueBytes[1] - enqueueOk);
             if (usedCount < 0) {
-                usedCount = (s8)(usedCount + *(u32*)(cmdQueue + 8));
+                usedCount = (s8)(usedCount + *(u32*)(queueBytes + 8));
             }
-            OSRestoreInterrupts(nestedIntrState);
-            if (*(u32*)(cmdQueue + 8) - 1 == (u32)usedCount) {
-                OSRestoreInterrupts(intrState);
+            OSRestoreInterrupts(nestedEnabled);
+            if (*(u32*)(queueBytes + 8) - 1 == (u32)usedCount) {
+                OSRestoreInterrupts(enabled);
                 enqueueOk = 0;
             } else {
-                memset(*(u8**)(cmdQueue + 4) + (s8)cmdQueue[1] * 0x30, 0, 0x30);
-                memcpy(*(u8**)(cmdQueue + 4) + (s8)cmdQueue[1] * 0x30, command + 0x30, 0x30);
-                tailIndex = (s8)cmdQueue[1];
-                lastSlot = *(s32*)(cmdQueue + 8) - 1;
+                memset(*(u8**)(queueBytes + 4) + (s8)queueBytes[1] * 0x30, 0, 0x30);
+                memcpy(*(u8**)(queueBytes + 4) + (s8)queueBytes[1] * 0x30, command + 0x30, 0x30);
+                tailIndex = (s8)queueBytes[1];
+                lastSlot = *(s32*)(queueBytes + 8) - 1;
                 wrapMask = ~(((s32)tailIndex - lastSlot) | (lastSlot - (s32)tailIndex)) >> 31;
-                cmdQueue[1] = (tailIndex + 1) & ~wrapMask;
-                OSRestoreInterrupts(intrState);
+                queueBytes[1] = (tailIndex + 1) & ~wrapMask;
+                OSRestoreInterrupts(enabled);
                 enqueueOk = 1;
             }
             resultMask = enqueueOk;
             resultMask = -resultMask;
             resultMask |= enqueueOk;
             resultMask >>= 31;
-            negTwo = WPAD_ERR_COMMUNICATION_ERROR;
-            result = negTwo & ~resultMask;
+            commError = WPAD_ERR_COMMUNICATION_ERROR;
+            result = commError & ~resultMask;
         }
     }
     return result;
