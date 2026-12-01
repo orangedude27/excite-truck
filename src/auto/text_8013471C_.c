@@ -745,17 +745,11 @@ void fn_801351C4(void *driver, s32 truck) {
 extern void fn_8018ADBC(void *, f32);
 extern void fn_8018ADB4(void *, f32);
 extern void fn_8018ADA4(void *, f32);
-#pragma push
-#pragma processor 750
-#pragma peephole off
-#pragma scheduling invalid_target
 void fn_801351CC(void *arg0) {
-    register f32 first = 1.0f;
-    fn_8018ADBC(*(void **)((u8 *)arg0 + 8), first);
+    fn_8018ADBC(*(void **)((u8 *)arg0 + 8), 1.0f);
     fn_8018ADB4(*(void **)((u8 *)arg0 + 8), lbl_805612F4);
     fn_8018ADA4(*(void **)((u8 *)arg0 + 8), lbl_805612F4);
 }
-#pragma pop
 /* ParkDriver AIDriver virtual slot 8 (vtable offset 0x28) default implementation: a no-op, the
  * park-driving counterpart to NullDriver's fn_80135198 stub. */
 void fn_80135218(void) {
