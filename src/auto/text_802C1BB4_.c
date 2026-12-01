@@ -25,4 +25,3 @@ void fn_802C1BB4(void) {
   p[1] = af48 + 0x14;
   p[0] = (int) lbl_8034AF48;
 }
-#pragma scheduling on
