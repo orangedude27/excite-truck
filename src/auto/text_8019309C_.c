@@ -3319,7 +3319,7 @@ void fn_801981A0(void *arg0, void *arg1) {
             *(int *)(o + 0x13C) = *(int *)(o + 0x138);
         }
         var_r4 = 1;
-        c = -100000.0f;
+        c = lbl_8055A48C;
         temp_f6 = c + (lbl_80562298 * *(float *)(o + 0x2EC) * c);
         if (*(u8 *)(o + 0xFC) != 0 && *(int *)(o + 0x114) == *(int *)(o + 0x138)) {
             var_r4 = 0;
