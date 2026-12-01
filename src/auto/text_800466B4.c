@@ -110,12 +110,11 @@ void select_1obj_continue_head(void *arg0, void *arg1) {
     u8 *input = (u8 *)arg1 + 0x20;
     u8 *output = (u8 *)arg0 + 0xEC;
     u8 *end = (u8 *)arg0 + 0xC8;
-    double scale = lbl_80560C10;
     f32 mul = lbl_80560C18;
     f32 sub0 = lbl_80560C1C;
     f32 sub1 = lbl_80560C20;
-    s32 zero = 0;
     s32 invalid = -1;
+    s32 zero = 0;
     do {
         if (*(u16 *)(input + 4) != 0) {
             *(f32 *)(output + 0) = mul * ((f32)*(s16 *)(input + 0)) - sub0;
@@ -300,153 +299,187 @@ extern f32 lbl_8055D9A0[2];
 extern f32 lbl_8055D9A8[2];
 #pragma push
 #pragma scheduling on
-s32 select_1obj_first(void *arg0) {
-    u8 *obj = (u8 *)arg0;
-    register u8 *entry = obj + 0xC8;
-    register u8 *end = obj + 0xF8;
-    register f32 *min = lbl_8055D9A8;
-    register f32 *max = lbl_8055D9A0;
-    f32 sx = *(f32 *)(obj + 0xB4);
-    f32 cx = *(f32 *)(obj + 0x3C8);
-    f32 sy = *(f32 *)(obj + 0xB8);
-    f32 cy = *(f32 *)(obj + 0x3CC);
-    f32 xCos = sx * cx;
-    f32 yCos = sy * cx;
-    f32 scale = *(f32 *)(obj + 0x3B0);
-    f32 ySin = sy * cy;
-    f32 xSin = sx * cy;
-    f32 dx = (xCos + ySin) * scale;
-    f32 dy = (yCos - xSin) * scale;
-
-    do {
-        if (*(s8 *)(entry + 8) == 0) {
-            f32 x = *(f32 *)(entry + 0);
-            f32 y = *(f32 *)(entry + 4);
-            volatile f32 left = x - dx;
-            volatile f32 bottom = y - dy;
-            volatile f32 right = x + dx;
-            volatile f32 top = y + dy;
-
-            if (left <= min[0] || left >= max[0] || bottom <= min[1] || bottom >= max[1]) {
-                if (right > min[0] && right < max[0] && top > min[1] && top < max[1]) {
-                    *(u32 *)(obj + 0x104) = *(u32 *)(entry + 0);
-                    *(u32 *)(obj + 0x108) = *(u32 *)(entry + 4);
-                    *(u32 *)(obj + 0x10C) = *(u32 *)(entry + 8);
-                    *(f32 *)(obj + 0xF8) = left;
-                    *(f32 *)(obj + 0xFC) = bottom;
-                    *(u8 *)(obj + 0x100) = 0;
-                    *(u8 *)(obj + 0x101) = 0xFF;
-                    return -1;
-                }
-            } else if (right <= min[0] || right >= max[0] || top <= min[1] || top >= max[1]) {
-                *(u32 *)(obj + 0xF8) = *(u32 *)(entry + 0);
-                *(u32 *)(obj + 0xFC) = *(u32 *)(entry + 4);
-                *(u32 *)(obj + 0x100) = *(u32 *)(entry + 8);
-                *(f32 *)(obj + 0x104) = right;
-                *(f32 *)(obj + 0x108) = top;
-                *(u8 *)(obj + 0x10C) = 0;
-                *(u8 *)(obj + 0x10D) = 0xFF;
-                return -1;
-            }
+s32 select_1obj_first(void *arg0)
+{
+  KPADInsideStatus *kp = (KPADInsideStatus *) arg0;
+  KPADInsideStatus **new_var;
+  KPADObject *op1;
+  f32 vx;
+  f32 vy;
+  vx = (kp->sec_nrm_hori.x * kp->acc_horizon.x) + (kp->sec_nrm_hori.y * kp->acc_horizon.y);
+  vy = (kp->sec_nrm_hori.y * kp->acc_horizon.x) - (kp->sec_nrm_hori.x * kp->acc_horizon.y);
+  vx *= kp->trust_sec_length;
+  vy *= kp->trust_sec_length;
+  op1 = kp->kobj_sample;
+  do
+  {
+    if (op1->flags.f.error_fg != 0)
+    {
+      continue;
+    }
+    {
+      Vec2 p1;
+      Vec2 p2;
+      p1.x = op1->center.x - vx;
+      p1.y = op1->center.y - vy;
+      p2.x = op1->center.x + vx;
+      p2.y = op1->center.y + vy;
+      if ((((p1.x <= ((Vec2 *) lbl_8055D9A8)->x) || (p1.x >= ((Vec2 *) lbl_8055D9A0)->x)) || (p1.y <= ((Vec2 *) lbl_8055D9A8)->y)) || (p1.y >= ((Vec2 *) lbl_8055D9A0)->y))
+      {
+        if ((((p2.x > ((Vec2 *) lbl_8055D9A8)->x) && (p2.x < ((Vec2 *) lbl_8055D9A0)->x)) && (p2.y > ((Vec2 *) lbl_8055D9A8)->y)) && (p2.y < ((Vec2 *) lbl_8055D9A0)->y))
+        {
+          kp->kobj_regular[1] = *op1;
+          kp->kobj_regular[0].center = p1;
+          (*(new_var = &kp))->kobj_regular[0].flags.f.error_fg = 0;
+          kp->kobj_regular[0].flags.f.state_fg = -1;
+          return -1;
         }
-        entry += 0xC;
-    } while (entry < end);
-    return 0;
+      }
+      else
+        if ((((p2.x <= ((Vec2 *) lbl_8055D9A8)->x) || (p2.x >= ((Vec2 *) lbl_8055D9A0)->x)) || (p2.y <= ((Vec2 *) lbl_8055D9A8)->y)) || (p2.y >= ((Vec2 *) lbl_8055D9A0)->y))
+      {
+        kp->kobj_regular[0] = *op1;
+        kp->kobj_regular[1].center = p2;
+        kp->kobj_regular[1].flags.f.error_fg = 0;
+        kp->kobj_regular[1].flags.f.state_fg = -1;
+        return -1;
+      }
+    }
+  }
+  while ((++op1) < (&kp->kobj_sample[WPAD_DPD_MAX_OBJECTS]));
+  return 0;
 }
 #pragma pop
 
-int select_1obj_continue(void *obj) {
-    unsigned char *candidate;
-    unsigned char *other;
-    unsigned char *bestCandidate;
-    unsigned char *bestOther;
-    unsigned char *outerEnd = (unsigned char *)obj + 0x110;
-    unsigned char *innerEnd;
-    float limit = lbl_80558ED0 * lbl_80558ED0;
-    float distance;
-    float dx;
-    float dy;
-    float qx;
-    float qy;
-    float cosine;
-    float sine;
-    float scale;
-    float xCos;
-    float yCos;
-    float ySin;
-    float xSin;
-    float scaledX;
-    float scaledY;
-    volatile float *rotated;
-    volatile u32 *copyFrom;
-    u32 firstWord;
-    u32 secondWord;
-    u32 thirdWord;
-    unsigned char *firstCandidate;
+int select_1obj_continue(void *obj)
+{
+  struct Entry
+  {
+    float x;
+    float y;
+    signed char flag8;
+    signed char flag9;
+    char pad[2];
+  };
+  struct Obj
+  {
+    char pad[0xC8];
+    struct Entry entries[6];
+  };
+  struct Word3
+  {
+    u32 a;
+    u32 b;
+    u32 c;
+  };
+  struct Obj *o = (struct Obj *) obj;
+  struct Entry *outerEnd = &o->entries[6];
+  struct Entry *innerEnd;
+  struct Entry *candidate;
+  struct Entry *other;
+  float xCos;
+  struct Entry *bestCandidate;
+  struct Entry *bestOther;
+  float limit = lbl_80558ED0 * lbl_80558ED0;
+  float distance;
+  float dx;
+  float dy;
+  float qx;
+  float qy;
+  float cosine;
+  float sine;
+  float scale;
+  float yCos;
+  float ySin;
+  float xSin;
+  float scaledX;
+  float scaledY;
+  float *rotated;
+  struct Word3 *copyFrom;
+  struct Entry *firstCandidate;
+  float temp;
+  candidate = &o->entries[4];
+  outer_loop:
+  if (candidate->flag8 != 0)
+  {
+    goto next_outer;
+  }
 
-    candidate = (unsigned char *)obj + 0xF8;
-outer_loop:
-    if ((signed char)candidate[8] != 0) goto next_outer;
-    if ((signed char)candidate[9] != 0) goto next_outer;
-    other = (unsigned char *)obj + 0xC8;
-    innerEnd = (unsigned char *)obj + 0xF8;
-inner_loop:
-    if ((signed char)other[8] == 0) {
-        dx = *(float *)(candidate + 0) - *(float *)(other + 0);
-        dy = *(float *)(candidate + 4) - *(float *)(other + 4);
-        distance = dx * dx + dy * dy;
-        if (distance < limit) {
-            limit = distance;
-            bestCandidate = candidate;
-            bestOther = other;
-        }
+  if (candidate->flag9 != 0)
+  {
+    goto next_outer;
+  }
+  other = &o->entries[0];
+  innerEnd = &o->entries[4];
+  inner_loop:
+  if (other->flag8 == 0)
+  {
+    dx = candidate->x - other->x;
+    dy = candidate->y - other->y;
+    distance = (dx * dx) + (dy * dy);
+    if (distance < limit)
+    {
+      limit = distance;
+      bestCandidate = candidate;
+      bestOther = other;
     }
-    other += 0xC;
-    if (other < innerEnd) goto inner_loop;
-next_outer:
-    candidate += 0xC;
-    if (candidate < outerEnd) goto outer_loop;
+  }
 
-    if (limit == lbl_80558ED0 * lbl_80558ED0) return 0;
-    copyFrom = (volatile u32 *)bestOther;
-    firstWord = copyFrom[0];
-    firstCandidate = &((unsigned char *)obj)[0xF8];
-    secondWord = copyFrom[1];
-    *(u32 *)(bestCandidate + 0) = firstWord;
-    *(u32 *)(bestCandidate + 4) = secondWord;
-    thirdWord = copyFrom[2];
-    *(u32 *)(bestCandidate + 8) = thirdWord;
+  other++;
+  if (other <= (innerEnd - 1))
+  {
+    goto inner_loop;
+  }
+  next_outer:
+  candidate++;
 
-    qx = *(volatile float *)((char *)obj + 0xB4);
-    cosine = *(volatile float *)((char *)obj + 0x3C8);
-    qy = *(volatile float *)((char *)obj + 0xB8);
-    sine = *(volatile float *)((char *)obj + 0x3CC);
-    xCos = qx * cosine;
-    yCos = qy * cosine;
-    scale = *(volatile float *)((char *)obj + 0x3A0);
-    ySin = qy * sine;
-    xSin = qx * sine;
-    dx = xCos + ySin;
-    dy = yCos - xSin;
-    rotated = (volatile float *)((char *)obj + 0x3A4);
-    scaledX = scale * dx;
-    rotated[0] = dx;
-    scaledY = scale * dy;
-    rotated[1] = dy;
-
-    if (bestCandidate == firstCandidate) {
-        *(float *)((char *)obj + 0x104) = *(float *)bestCandidate + scaledX;
-        *(float *)((char *)obj + 0x108) = *(float *)(bestCandidate + 4) + scaledY;
-        *((unsigned char *)obj + 0x10C) = 0;
-        *((signed char *)obj + 0x10D) = -1;
-    } else {
-        *(float *)((char *)obj + 0xF8) = *(float *)bestCandidate - scaledX;
-        *(float *)((char *)obj + 0xFC) = *(float *)(bestCandidate + 4) - scaledY;
-        *((unsigned char *)obj + 0x100) = 0;
-        *((signed char *)obj + 0x101) = -1;
-    }
-    if ((signed char)*((unsigned char *)obj + 0x84) < 0) return -1;
-    return 1;
+  if (candidate <= (outerEnd - 1))
+  {
+    goto outer_loop;
+  }
+  if (limit == (lbl_80558ED0 * lbl_80558ED0))
+  {
+    return 0;
+  }
+  copyFrom = (struct Word3 *) bestOther;
+  firstCandidate = &o->entries[4];
+  *((struct Word3 *) bestCandidate) = *copyFrom;
+  temp = *((float *) (((char *) obj) + 0x3C8));
+  cosine = temp;
+  qy = *((float *) (((char *) obj) + 0xB8));
+  sine = *((float *) (((char *) obj) + 0x3CC));
+  qx = *((float *) (((char *) obj) + 0xB4));
+  xCos = cosine * qx;
+  yCos = cosine * qy;
+  scale = *((float *) (((char *) obj) + 0x3A0));
+  ySin = sine * qy;
+  xSin = sine * qx;
+  dx = xCos + ySin;
+  dy = yCos - xSin;
+  rotated = (float *) (((char *) obj) + 0x3A4);
+  scaledX = dx * scale;
+  rotated[0] = dx;
+  scaledY = scale * dy;
+  rotated[1] = dy;
+  if (bestCandidate == firstCandidate)
+  {
+    *((float *) (((char *) obj) + 0x104)) = (*((float *) bestCandidate)) + scaledX;
+    *((float *) (((char *) obj) + 0x108)) = (*((float *) (((char *) bestCandidate) + 4))) + scaledY;
+    *(((unsigned char *) obj) + 0x10C) = 0;
+    *(((signed char *) obj) + 0x10D) = -1;
+  }
+  else
+  {
+    *((float *) (((char *) obj) + 0xF8)) = (*((float *) bestCandidate)) - scaledX;
+    *((float *) (((char *) obj) + 0xFC)) = (*((float *) (((char *) bestCandidate) + 4))) - scaledY;
+    *(((unsigned char *) obj) + 0x100) = 0;
+    *(((signed char *) obj) + 0x101) = (((((-1) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu;
+  }
+  if (((signed char) (*(((unsigned char *) obj) + 0x84))) < 0)
+  {
+    return -1;
+  }
+  return 1;
 }
 
 extern f32 lbl_8055D988, lbl_8055D98C, lbl_80560BDC;
@@ -455,18 +488,18 @@ void calc_dpd_variable(void *arg0, s8 arg1) {
     if(arg1==0){VFIELD(p,0x84)=0;return;}
     pos.x=FIELD(p,0xB4)*FIELD(p,0x3A4)+FIELD(p,0xB8)*FIELD(p,0x3A8);
     pos.y=FIELD(p,0xB8)*FIELD(p,0x3A4)-FIELD(p,0xB4)*FIELD(p,0x3A8);
-    if((s8)VFIELD(p,0x84)==0){f32 zero=lbl_80560BD8;*(struct Pair *)(p+0x34)=pos;*(struct Pair *)(p+0x3C)=*(struct Pair *)&lbl_8055D988;FIELD(p,0x44)=zero;}
-    else {delta.x=pos.x-FIELD(p,0x34);delta.y=pos.y-FIELD(p,0x38);mag=(f32)fn_8002F234((f64)(delta.x*delta.x+delta.y*delta.y));if(mag>=FIELD(p,0x90)){scale=lbl_80560BE4;}else {scale=mag/FIELD(p,0x90);scale*=scale;scale*=scale;}scale*=FIELD(p,0x94);delta.x=FIELD(p,0x34)+scale*delta.x;delta.y=FIELD(p,0x38)+scale*delta.y;mag=(f32)fn_8002F234((f64)(delta.x*delta.x+delta.y*delta.y));delta.x/=mag;delta.y/=mag;FIELD(p,0x3C)=delta.x-FIELD(p,0x34);FIELD(p,0x40)=delta.y-FIELD(p,0x38);FIELD(p,0x44)=(f32)fn_8002F234((f64)(FIELD(p,0x3C)*FIELD(p,0x3C)+FIELD(p,0x40)*FIELD(p,0x40)));*(struct Pair *)(p+0x34)=delta;}
+    if((s8)VFIELD(p,0x84)==0){f32 zero=0.0f;*(struct Pair *)(p+0x34)=pos;*(struct Pair *)(p+0x3C)=*(struct Pair *)&lbl_8055D988;FIELD(p,0x44)=zero;}
+    else {delta.x=pos.x-FIELD(p,0x34);delta.y=pos.y-FIELD(p,0x38);mag=(f32)fn_8002F234((f64)(delta.x*delta.x+delta.y*delta.y));if(mag>=FIELD(p,0x90)){scale=1.0f;}else {scale=mag/FIELD(p,0x90);scale*=scale;scale*=scale;}scale*=FIELD(p,0x94);delta.x=FIELD(p,0x34)+scale*delta.x;delta.y=FIELD(p,0x38)+scale*delta.y;mag=(f32)fn_8002F234((f64)(delta.x*delta.x+delta.y*delta.y));delta.x/=mag;delta.y/=mag;FIELD(p,0x3C)=delta.x-FIELD(p,0x34);FIELD(p,0x40)=delta.y-FIELD(p,0x38);FIELD(p,0x44)=(f32)fn_8002F234((f64)(FIELD(p,0x3C)*FIELD(p,0x3C)+FIELD(p,0x40)*FIELD(p,0x40)));*(struct Pair *)(p+0x34)=delta;}
     {
         f32 value = lbl_8055D990/FIELD(p,0x3A0);
         if ((s8)VFIELD(p,0x84)==0) {
-            f32 zero = lbl_80560BD8;
+            f32 zero = 0.0f;
             FIELD(p,0x48)=value; FIELD(p,0x4C)=zero; FIELD(p,0x50)=zero;
         } else {
-            f32 zero = lbl_80560BD8; f32 diff = value-FIELD(p,0x48);
+            f32 zero = 0.0f; f32 diff = value-FIELD(p,0x48);
             f32 absdiff = diff < zero ? -diff : diff;
             f32 factor;
-            if (absdiff >= FIELD(p,0x98)) factor = lbl_80560BE4;
+            if (absdiff >= FIELD(p,0x98)) factor = 1.0f;
             else { factor=absdiff/FIELD(p,0x98); factor*=factor; factor*=factor; }
             value=factor*FIELD(p,0x9C)*diff;
             FIELD(p,0x4C)=value;
@@ -479,8 +512,8 @@ void calc_dpd_variable(void *arg0, s8 arg1) {
         f32 bx = FIELD(p,0xB4), by = FIELD(p,0xB8);
         f32 rx = c * bx + sn * by;
         f32 ry = -sn * bx + c * by;
-        f32 mx = lbl_80560BDC * (FIELD(p,0xF8) + FIELD(p,0x104));
-        f32 my = lbl_80560BDC * (FIELD(p,0xFC) + FIELD(p,0x108));
+        f32 mx = 0.5f * (FIELD(p,0xF8) + FIELD(p,0x104));
+        f32 my = 0.5f * (FIELD(p,0xFC) + FIELD(p,0x108));
         f32 xx = rx * mx - ry * my;
         f32 yy = ry * mx + rx * my;
         delta.x = FIELD(p,0xC4) * (FIELD(p,0xBC) - xx);
@@ -488,7 +521,7 @@ void calc_dpd_variable(void *arg0, s8 arg1) {
         pos.x = -FIELD(p,0xB0)*delta.x + FIELD(p,0xAC)*delta.y;
         pos.y = -FIELD(p,0xAC)*delta.x - FIELD(p,0xB0)*delta.y;
     }
-    if((s8)VFIELD(p,0x84)==0){f32 zero=lbl_80560BD8;*(struct Pair *)(p+0x20)=pos;*(struct Pair *)(p+0x28)=*(struct Pair *)&lbl_8055D988;FIELD(p,0x30)=zero;}else{delta.x=pos.x-FIELD(p,0x20);delta.y=pos.y-FIELD(p,0x24);mag=(f32)fn_8002F234((f64)(delta.x*delta.x+delta.y*delta.y));if(mag>=FIELD(p,0x88)){t=lbl_80560BE4;}else {t=mag/FIELD(p,0x88);t*=t;t*=t;}scale=t*FIELD(p,0x8C);FIELD(p,0x28)=scale*delta.x;FIELD(p,0x2C)=scale*delta.y;FIELD(p,0x30)=(f32)fn_8002F234((f64)(FIELD(p,0x28)*FIELD(p,0x28)+FIELD(p,0x2C)*FIELD(p,0x2C)));FIELD(p,0x20)+=FIELD(p,0x28);FIELD(p,0x24)+=FIELD(p,0x2C);}
+    if((s8)VFIELD(p,0x84)==0){f32 zero=0.0f;*(struct Pair *)(p+0x20)=pos;*(struct Pair *)(p+0x28)=*(struct Pair *)&lbl_8055D988;FIELD(p,0x30)=zero;}else{delta.x=pos.x-FIELD(p,0x20);delta.y=pos.y-FIELD(p,0x24);mag=(f32)fn_8002F234((f64)(delta.x*delta.x+delta.y*delta.y));if(mag>=FIELD(p,0x88)){t=1.0f;}else {t=mag/FIELD(p,0x88);t*=t;t*=t;}scale=t*FIELD(p,0x8C);FIELD(p,0x28)=scale*delta.x;FIELD(p,0x2C)=scale*delta.y;FIELD(p,0x30)=(f32)fn_8002F234((f64)(FIELD(p,0x28)*FIELD(p,0x28)+FIELD(p,0x2C)*FIELD(p,0x2C)));FIELD(p,0x20)+=FIELD(p,0x28);FIELD(p,0x24)+=FIELD(p,0x2C);}
     VFIELD(p,0x84)=(u8)arg1;
 }
 
@@ -877,7 +910,7 @@ init_samples:
     return count;
 }
 #pragma pop
-extern void fn_8005EB44(void);
+extern void WPADiInit(void);
 extern s32 fn_8005EE7C(void);
 extern void KPADSetSensorHeight(void *, s32);
 extern u8 fn_80062458(void);
@@ -893,17 +926,15 @@ extern f64 lbl_80560C28;
 extern u8 lbl_8037C808[];
 #pragma fp_contract on
 void KPADInit(void) {
-    f64 bias;
     f32 f30, f29;
-    union { u32 word[2]; f64 value; } conversion;
+    u8 rawValue;
     u8 *p;
     s32 i;
-    fn_8005EB44();
+    WPADiInit();
     if (fn_8005EE7C() != 3) return;
     p = lbl_8037C808;
     f29 = lbl_80560BD8;
     f30 = lbl_80560BE4;
-    bias = lbl_80560C28;
     for (i = 0; i < 4; i++, p += 0x400) {
         *(s32 *)(p + 0x3EC) = 1;
         *(s32 *)(p + 0x3FC) = 0;
@@ -929,27 +960,27 @@ void KPADInit(void) {
         *(f32 *)(p + 0x9C) = f30;
         *(f32 *)(p + 0x94) = f30;
         *(f32 *)(p + 0x8C) = f30;
-        conversion.word[1] = fn_80062458();
-        conversion.word[0] = 0x43300000;
-        *(s16 *)(p + 0x3E0) = -0x63C0;
-        *(s16 *)(p + 0x3E2) = 0;
-        *(s16 *)(p + 0x3E8) = -0x63C0;
-        *(s16 *)(p + 0x3EA) = 0;
-        {
-            f32 delta = (f32)(conversion.value - bias);
-            lbl_80558EB8 = f30 + delta;
-        }
+        rawValue = fn_80062458();
+        *(u16 *)(p + 0x3E0) = 0x9C40;
+        *(u16 *)(p + 0x3E2) = 0;
+        *(u16 *)(p + 0x3E8) = 0x9C40;
+        *(u16 *)(p + 0x3EA) = 0;
+        lbl_80558EB8 = f30 + (f32)rawValue;
     }
     lbl_8055D99C = f30 / lbl_80558EBC;
     lbl_8055D9B0 = lbl_80558EA0 / lbl_80560BE0;
     lbl_8055D990 = lbl_80558EA0 / lbl_80560BE0;
-    lbl_8055D998 = lbl_80560BEC / lbl_80558EBC;
     lbl_8055D9A8[0] = lbl_80560BEC + lbl_80558EB4;
     lbl_8055D9A0[0] = f30 - lbl_80558EB4;
     lbl_8055D9A8[1] = lbl_80560C30 + lbl_80558EB4;
     lbl_8055D9A0[1] = lbl_80560BE8 - lbl_80558EB4;
     lbl_8055D994 = lbl_80558EA8 * lbl_80558EA8;
-    for (p = lbl_8037C808 + 0xC00; p >= lbl_8037C808; p -= 0x400) reset_kpad(p);
+    lbl_8055D998 = lbl_80560BEC / lbl_80558EBC;
+    p = lbl_8037C808 + 0xC00;
+    do {
+        reset_kpad(p);
+        p -= 0x400;
+    } while (p >= lbl_8037C808);
     OSRegisterVersion(lbl_80558E88);
 }
 #pragma fp_contract reset

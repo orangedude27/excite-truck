@@ -3514,12 +3514,12 @@ s32 WPADiSendGameInfoReport(s32 chan, WPADGameInfo *pCommand)
 #define wpd_shutdown_info   lbl_80312130 /* OSShutdownFunctionInfo: fn_8005D0DC, priority 0x7f */
 #define wpd_init_msg        lbl_80312158 /* "WPADInit()\n" */
 
-#define WPADiInitInternal fn_8005EB44
-#define WPADiInitialize fn_8005EB44
+#define WPADiInitInternal WPADiInit
+#define WPADiInitialize WPADiInit
 
 // Initialize WPAD internals: register shutdown, start WUD, power sensor bar,
 // reset per-channel state, load SC settings, and start the 1ms manager alarm.
-void fn_8005EB44(void) {
+void WPADiInit(void) {
     register u8* pWpd asm("r29");    // &(_wpd[chan])
     register u8* pWpdcb asm("r28");  // &(_wpdcb[chan])
     register u8* pActive asm("r27"); // &(_chan_active_state[chan])
@@ -7334,7 +7334,7 @@ void __a1_22_ack(u8 chan, u8* pReport)
 
 /*
  * WPAD SDK "manageAlarm": the callback of the 1 ms management alarm
- * (_managerAlarm) that WPADInit (fn_8005EB44) arms.  Alarms run on the OS
+ * (_managerAlarm) that WPADInit (WPADiInit) arms.  Alarms run on the OS
  * alarm thread, so the callback does nothing but jump onto the WPAD
  * management fiber, fn_8005E298, which runs on the 4 KiB block
  * __WPADiManageHandlerStack (top-down, so the fiber starts at its top).  The
