@@ -4641,61 +4641,60 @@ void fn_80062088(s32 volume) {
  * 0x18 speaker stream report and enqueue it on the channel's standard queue. */
 #pragma push
 #pragma opt_propagation off
-#define WPADSendStreamDataInline WPADiSendSpeakerStreamData
-s32 WPADSendStreamDataInline(s32 chan, void* pData, u16 len) {
-    /* REXE01 inline expansion of WPADSendStreamData: build the 0x18 stream report and queue it on the channel's standard command queue when the controller is connected, handshaken and the stream is idle. Returns WPAD_ERR_OK, WPAD_ERR_NO_CONTROLLER, or WPAD_ERR_COMMUNICATION_ERROR when busy/unready. */
-    WPADCB* cb = lbl_8038F4F0[chan];
-    s32 intrState, nestedIntrState, status, handshakeDone;
-    s32 enqueueOk;
-    s32 head;
-    u8 command[0x60] ALIGN(8);
-    WPADCommandQueue* queue;
-    s8 usedCount, tailIndex;
+s32 WPADiSendSpeakerStreamData(s32 chan, void* data, u16 length) {
+    /* Build and enqueue a speaker stream data report for a WPAD channel. Returns WPAD_ERR_OK on success, WPAD_ERR_NO_CONTROLLER when disconnected, or WPAD_ERR_COMMUNICATION_ERROR when busy, not handshaked, or the command queue is full. */
+    WPADCB* wpadCb = lbl_8038F4F0[chan];
+    s32 enabled, queueEnabled, devStatus, isHandshaked;
+    s32 enqueued;
+    s32 queueFront;
+    u8 report[0x60] ALIGN(8);
+    WPADCommandQueue* stdQueue;
+    s8 queueUsed, queueBack;
     s32 lastSlot, wrapMask;
-    intrState = OSDisableInterrupts();
-    status = cb->readStatus;
-    handshakeDone = cb->handshakeDone;
-    OSRestoreInterrupts(intrState);
-    if (status == WPAD_ERR_NO_CONTROLLER) return WPAD_ERR_NO_CONTROLLER;
-    if (handshakeDone == 0) return WPAD_ERR_COMMUNICATION_ERROR;
+    enabled = OSDisableInterrupts();
+    devStatus = wpadCb->readStatus;
+    isHandshaked = wpadCb->handshakeDone;
+    OSRestoreInterrupts(enabled);
+    if (devStatus == WPAD_ERR_NO_CONTROLLER) return WPAD_ERR_NO_CONTROLLER;
+    if (isHandshaked == 0) return WPAD_ERR_COMMUNICATION_ERROR;
     if (IsBusyStream(chan)) return WPAD_ERR_COMMUNICATION_ERROR;
-    *(u32*)&command[0] = 0x18;
-    *(u16*)&command[0x1A] = 0x15;
-    command[4] = (u8)(len << 3);
-    *(void**)&command[0x2C] = NULL;
-    memcpy(&command[5], pData, len);
-    *(double*)&command[0x30] = *(double*)&command[0];
-    *(double*)&command[0x38] = *(double*)&command[8];
-    *(double*)&command[0x40] = *(double*)&command[0x10];
-    *(double*)&command[0x48] = *(double*)&command[0x18];
-    *(double*)&command[0x50] = *(double*)&command[0x20];
-    *(double*)&command[0x58] = *(double*)&command[0x28];
-    queue = &cb->stdCmdQueue;
-    intrState = OSDisableInterrupts();
-    nestedIntrState = OSDisableInterrupts();
-    head = (u8)queue->front;
-    usedCount = (s8)((u8)queue->back - head);
-    if (usedCount < 0) {
-        usedCount = (s8)(usedCount + queue->capacity);
+    *(u32*)&report[0] = 0x18;
+    *(u16*)&report[0x1A] = 0x15;
+    report[4] = (u8)(length << 3);
+    *(void**)&report[0x2C] = NULL;
+    memcpy(&report[5], data, length);
+    *(double*)&report[0x30] = *(double*)&report[0];
+    *(double*)&report[0x38] = *(double*)&report[8];
+    *(double*)&report[0x40] = *(double*)&report[0x10];
+    *(double*)&report[0x48] = *(double*)&report[0x18];
+    *(double*)&report[0x50] = *(double*)&report[0x20];
+    *(double*)&report[0x58] = *(double*)&report[0x28];
+    stdQueue = &wpadCb->stdCmdQueue;
+    enabled = OSDisableInterrupts();
+    queueEnabled = OSDisableInterrupts();
+    queueFront = (u8)stdQueue->front;
+    queueUsed = (s8)((u8)stdQueue->back - queueFront);
+    if (queueUsed < 0) {
+        queueUsed = (s8)(queueUsed + stdQueue->capacity);
     }
-    OSRestoreInterrupts(nestedIntrState);
-    if (queue->capacity - 1 == (u32)usedCount) {
-        OSRestoreInterrupts(intrState);
-        enqueueOk = 0;
+    OSRestoreInterrupts(queueEnabled);
+    if (stdQueue->capacity - 1 == (u32)queueUsed) {
+        OSRestoreInterrupts(enabled);
+        enqueued = 0;
     } else {
-        memset((u8*)queue->buffer + (s8)queue->back * 0x30, 0, 0x30);
-        memcpy((u8*)queue->buffer + (s8)queue->back * 0x30, command + 0x30, 0x30);
-        tailIndex = (s8)queue->back;
-        lastSlot = (s32)queue->capacity - 1;
-        wrapMask = ~(((s32)tailIndex - lastSlot) | (lastSlot - (s32)tailIndex)) >> 31;
-        queue->back = (tailIndex + 1) & ~wrapMask;
-        OSRestoreInterrupts(intrState);
-        enqueueOk = 1;
+        memset((u8*)stdQueue->buffer + (s8)stdQueue->back * 0x30, 0, 0x30);
+        memcpy((u8*)stdQueue->buffer + (s8)stdQueue->back * 0x30, report + 0x30, 0x30);
+        queueBack = (s8)stdQueue->back;
+        lastSlot = (s32)stdQueue->capacity - 1;
+        wrapMask = ~(((s32)queueBack - lastSlot) | (lastSlot - (s32)queueBack)) >> 31;
+        stdQueue->back = (queueBack + 1) & ~wrapMask;
+        OSRestoreInterrupts(enabled);
+        enqueued = 1;
     }
-    if (enqueueOk == 0) return WPAD_ERR_COMMUNICATION_ERROR;
-    intrState = OSDisableInterrupts();
-    cb->pendingCmdCount++;
-    OSRestoreInterrupts(intrState);
+    if (enqueued == 0) return WPAD_ERR_COMMUNICATION_ERROR;
+    enabled = OSDisableInterrupts();
+    wpadCb->pendingCmdCount++;
+    OSRestoreInterrupts(enabled);
     return WPAD_ERR_OK;
 }
 #pragma pop
