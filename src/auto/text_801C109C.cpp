@@ -1,6 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct { float x, y, z; } Vec3;
+
 extern "C" float PSQUATMultiply(void *, void *, void *);
 extern "C" float lbl_80558DC4[];
 extern float lbl_80562928;
@@ -546,8 +548,7 @@ extern "C" void fn_801C1CBC(void *arg0, int arg1, void *arg2, int arg3, void *ar
             float v;
             char *q;
             int idx, first, second;
-            factor = *(float *)(p + 0xC);
-            if ((float)__fabs(factor) <= lbl_80558DC4[0])
+            if ((float)__fabs((factor = *(float *)(p + 0xC))) <= lbl_80558DC4[0])
                 factor = 1.0f;
             idx = *(int *)(base + 0x18);
             first = *(int *)p;
@@ -576,7 +577,6 @@ extern "C" void fn_801C1CBC(void *arg0, int arg1, void *arg2, int arg3, void *ar
             if (object != 0) {
                 float *mat = (float *)*(int *)(rec + 4);
                 index = *(int *)(base + 0x1C);
-                q = *(char **)(base + 0x4C) + index * 0x18;
                 dx = *(float *)object - mat[9];
                 dy = *((float *)object + 1) - mat[10];
                 dz = *((float *)object + 2) - mat[11];
@@ -584,6 +584,7 @@ extern "C" void fn_801C1CBC(void *arg0, int arg1, void *arg2, int arg3, void *ar
                 y = dz * mat[7] + (dx * mat[1] + dy * mat[4]);
                 z = dz * mat[8] + (dx * mat[2] + dy * mat[5]);
                 *(int *)(base + 0x1C) = index + 1;
+                q = *(char **)(base + 0x4C) + index * 0x18;
                 *(unsigned char *)(q + 0x14) = 1;
                 *(int *)q = first;
                 *(float **)(q + 4) = mat;
