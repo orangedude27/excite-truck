@@ -3514,21 +3514,20 @@ s32 WPADiSendGameInfoReport(s32 chan, WPADGameInfo *pCommand)
 #define wpd_shutdown_info   lbl_80312130 /* OSShutdownFunctionInfo: fn_8005D0DC, priority 0x7f */
 #define wpd_init_msg        lbl_80312158 /* "WPADInit()\n" */
 
-// WPADInit(): bring up the WPAD library. Registers the library's shutdown
-// function, starts the Bluetooth stack (WUDInit), powers on the sensor bar,
-// clears the four control blocks, copies the DPD sensitivity / sensor bar
-// position / motor mode / speaker volume out of the System Configuration and
-// starts the 1 ms management alarm.
+#define WPADiInitInternal fn_8005EB44
+
+// Initialize the WPAD library: register shutdown, start WUD, power the sensor bar,
+// reset controller state, load SC settings, and start the 1 ms manager alarm.
 void fn_8005EB44(void) {
-    register u8* p_wpd asm("r29");    // &(_wpd[chan])
-    register u8* p_wpdcb asm("r28");  // &(_wpdcb[chan])
-    register u8* p_active asm("r27"); // &(_chan_active_state[chan])
+    register u8* pWpd asm("r29");    // &(_wpd[chan])
+    register u8* pWpdcb asm("r28");  // &(_wpdcb[chan])
+    register u8* pActive asm("r27"); // &(_chan_active_state[chan])
     register s32 chan asm("r26");
     register s32 zero asm("r30") = 0;
-    s32 i;
-    u8 sens;
-    u8 vol;
-    BOOL enabled;
+    s32 idx;
+    u8 dpdSens;
+    u8 speakerVol;
+    BOOL intrEnabled;
 
     if (!_regShutdown) {
         OSRegisterShutdownFunction(&wpd_shutdown_info);
@@ -3539,53 +3538,53 @@ void fn_8005EB44(void) {
         return;
     }
 
-    enabled = OSDisableInterrupts();
+    intrEnabled = OSDisableInterrupts();
     IPC_HW_REGS_PPC[IPC_GPIO1BOUT] |= GPIO_SENSORBAR; // sensor bar power on
-    OSRestoreInterrupts(enabled);
+    OSRestoreInterrupts(intrEnabled);
 
-    for (i = 0; i < WUD_MAX_DEV_ENTRY; i++) {
-        _dev_handle_index[i] = WUD_DEV_HANDLE_INVALID;
+    for (idx = 0; idx < WUD_MAX_DEV_ENTRY; idx++) {
+        _dev_handle_index[idx] = WUD_DEV_HANDLE_INVALID;
     }
 
     DBPrintf_80068D68(wpd_init_msg);
 
-    p_wpd = (u8*)&_wpd[0];
-    p_wpdcb = (u8*)&_wpdcb[0];
+    pWpd = (u8*)&_wpd[0];
+    pWpdcb = (u8*)&_wpdcb[0];
     chan = WPAD_CHAN0;
-    p_active = _chan_active_state;
+    pActive = _chan_active_state;
     do {
-        *(void**)p_wpdcb = p_wpd;
-        *p_active = zero;
-        *(void**)(*(u8**)p_wpdcb + 0x7E4) = (void*)zero; // samplingCB
+        *(void**)pWpdcb = pWpd;
+        *pActive = zero;
+        *(void**)(*(u8**)pWpdcb + 0x7E4) = (void*)zero; // samplingCB
         __ClearControlBlock(chan);
-        OSInitThreadQueue((OSThreadQueue*)(p_wpd + 0x824)); // threadQueue
+        OSInitThreadQueue((OSThreadQueue*)(pWpd + 0x824)); // threadQueue
         chan++;
-        p_wpd += 0x8E0; // sizeof(WPADCB) of this WPAD build
-        p_wpdcb += 4;
-        p_active++;
+        pWpd += 0x8E0; // sizeof(WPADCB) of this WPAD build
+        pWpdcb += 4;
+        pActive++;
     } while (chan < WPAD_MAX_CONTROLLERS);
 
     _sleepTime = 5;
     _gamecode = OSGetAppGamename();
     _gametype = OSGetAppType();
 
-    sens = SCGetBtDpdSensibility();
-    if (sens < WPAD_MIN_DPD_SENS) {
-        sens = WPAD_MIN_DPD_SENS;
+    dpdSens = SCGetBtDpdSensibility();
+    if (dpdSens < WPAD_MIN_DPD_SENS) {
+        dpdSens = WPAD_MIN_DPD_SENS;
     }
-    if (sens > WPAD_MAX_DPD_SENS) {
-        sens = WPAD_MAX_DPD_SENS;
+    if (dpdSens > WPAD_MAX_DPD_SENS) {
+        dpdSens = WPAD_MAX_DPD_SENS;
     }
-    _dpdSensitivity = sens;
+    _dpdSensitivity = dpdSens;
 
     _sensorBarPos = (SCGetWpadSensorBarPosition() == SC_SENSOR_BAR_TOP);
     _rumble = (SCGetWpadMotorMode() == 1);
 
-    vol = SCGetWpadSpeakerVolume();
-    if (vol > WPAD_MAX_SPEAKER_VOLUME) {
-        vol = WPAD_MAX_SPEAKER_VOLUME;
+    speakerVol = SCGetWpadSpeakerVolume();
+    if (speakerVol > WPAD_MAX_SPEAKER_VOLUME) {
+        speakerVol = WPAD_MAX_SPEAKER_VOLUME;
     }
-    _speakerVolume = vol;
+    _speakerVolume = speakerVol;
 
     WUDSetHidConnCallback(WPADiConnCallback);
     WUDSetHidRecvCallback(WPADiRecvCallback);
