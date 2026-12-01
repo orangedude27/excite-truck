@@ -3517,18 +3517,18 @@ s32 WPADiSendGameInfoReport(s32 chan, WPADGameInfo *pCommand)
 #define WPADiInitInternal WPADiInit
 #define WPADiInitialize WPADiInit
 
-// Initialize WPAD internals: register shutdown, start WUD, power sensor bar,
-// reset per-channel state, load SC settings, and start the 1ms manager alarm.
+// Initialize WPAD internals: register shutdown, start WUD, power the sensor bar,
+// reset per-controller state, load SC settings, and start the 1ms manager alarm.
 void WPADiInit(void) {
-    register u8* pWpd asm("r29");    // &(_wpd[chan])
-    register u8* pWpdcb asm("r28");  // &(_wpdcb[chan])
-    register u8* pActive asm("r27"); // &(_chan_active_state[chan])
+    register u8* wpadCbBytes asm("r29");   // &(_wpd[chan])
+    register u8* wpadCbPtr asm("r28");     // &(_wpdcb[chan])
+    register u8* activeState asm("r27");   // &(_chan_active_state[chan])
     register s32 chan asm("r26");
     register s32 zero asm("r30") = 0;
     s32 devIdx;
-    u8 dpdSensibility;
+    u8 dpdSensitivity;
     u8 speakerVolume;
-    BOOL enabledInterrupts;
+    BOOL enabled;
 
     if (!_regShutdown) {
         OSRegisterShutdownFunction(&wpd_shutdown_info);
@@ -3539,9 +3539,9 @@ void WPADiInit(void) {
         return;
     }
 
-    enabledInterrupts = OSDisableInterrupts();
+    enabled = OSDisableInterrupts();
     IPC_HW_REGS_PPC[IPC_GPIO1BOUT] |= GPIO_SENSORBAR; // sensor bar power on
-    OSRestoreInterrupts(enabledInterrupts);
+    OSRestoreInterrupts(enabled);
 
     for (devIdx = 0; devIdx < WUD_MAX_DEV_ENTRY; devIdx++) {
         _dev_handle_index[devIdx] = WUD_DEV_HANDLE_INVALID;
@@ -3549,34 +3549,34 @@ void WPADiInit(void) {
 
     DBPrintf_80068D68(wpd_init_msg);
 
-    pWpd = (u8*)&_wpd[0];
-    pWpdcb = (u8*)&_wpdcb[0];
+    wpadCbBytes = (u8*)&_wpd[0];
+    wpadCbPtr = (u8*)&_wpdcb[0];
     chan = WPAD_CHAN0;
-    pActive = _chan_active_state;
+    activeState = _chan_active_state;
     do {
-        *(void**)pWpdcb = pWpd;
-        *pActive = zero;
-        *(void**)(*(u8**)pWpdcb + 0x7E4) = (void*)zero; // samplingCB
+        *(void**)wpadCbPtr = wpadCbBytes;
+        *activeState = zero;
+        *(void**)(*(u8**)wpadCbPtr + 0x7E4) = (void*)zero; // samplingCB
         __ClearControlBlock(chan);
-        OSInitThreadQueue((OSThreadQueue*)(pWpd + 0x824)); // threadQueue
+        OSInitThreadQueue((OSThreadQueue*)(wpadCbBytes + 0x824)); // threadQueue
         chan++;
-        pWpd += 0x8E0; // sizeof(WPADCB) of this WPAD build
-        pWpdcb += 4;
-        pActive++;
+        wpadCbBytes += 0x8E0; // sizeof(WPADCB) of this WPAD build
+        wpadCbPtr += 4;
+        activeState++;
     } while (chan < WPAD_MAX_CONTROLLERS);
 
     _sleepTime = 5;
     _gamecode = OSGetAppGamename();
     _gametype = OSGetAppType();
 
-    dpdSensibility = SCGetBtDpdSensibility();
-    if (dpdSensibility < WPAD_MIN_DPD_SENS) {
-        dpdSensibility = WPAD_MIN_DPD_SENS;
+    dpdSensitivity = SCGetBtDpdSensibility();
+    if (dpdSensitivity < WPAD_MIN_DPD_SENS) {
+        dpdSensitivity = WPAD_MIN_DPD_SENS;
     }
-    if (dpdSensibility > WPAD_MAX_DPD_SENS) {
-        dpdSensibility = WPAD_MAX_DPD_SENS;
+    if (dpdSensitivity > WPAD_MAX_DPD_SENS) {
+        dpdSensitivity = WPAD_MAX_DPD_SENS;
     }
-    _dpdSensitivity = dpdSensibility;
+    _dpdSensitivity = dpdSensitivity;
 
     _sensorBarPos = (SCGetWpadSensorBarPosition() == SC_SENSOR_BAR_TOP);
     _rumble = (SCGetWpadMotorMode() == 1);
