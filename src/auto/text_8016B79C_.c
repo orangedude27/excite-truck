@@ -2946,6 +2946,7 @@ extern "C" void fn_80170DA8(void *, void *);
 extern "C" void fn_8016DE20(void *);
 extern "C" void fn_802E317C(const char *);
 extern "C" void fn_8016B964(void *, s32, s32, s32);
+extern "C" void fn_8016E1B4(void *, s32);
 extern "C" char lbl_803306D0[];
 extern "C" u8 lbl_8055A20C;
 extern "C" f32 lbl_8055E3C8;
