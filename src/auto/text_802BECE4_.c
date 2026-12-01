@@ -1103,6 +1103,8 @@ extern float lbl_80564E1C, lbl_80564E20, lbl_80564E24, lbl_80564E28, lbl_80564D7
 extern void fn_802C8BD0(int), fn_802DBECC(void);
 extern int CpuLight_BeginIndirectPass(int, int, int, int, float, float);
 extern void CpuLight_DrawIndexedTriangles(void *, int, void *, int), CpuLight_EndIndirectPass(void);
+extern void fn_802C03F0(void *arg0);
+extern void fn_802D3D94(int, void *);
 extern void fn_802C03F0(void *arg0) {
     float s[0x83];
     float f0, f1, f2, f14;
