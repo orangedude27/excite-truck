@@ -4641,7 +4641,7 @@ void fn_80062088(s32 volume) {
  * 0x18 speaker stream report and enqueue it on the channel's standard queue. */
 #pragma push
 #pragma opt_propagation off
-s32 WPADiSendSpeakerStreamData(s32 chan, void* data, u16 length) {
+/* Builds and enqueues a speaker stream data report for a WPAD channel, returning the appropriate WPAD error on failure. */ s32 WPADiSendSpeakerStreamData(s32 chan, void* data, u16 length) {
     /* Build and enqueue a speaker stream data report for a WPAD channel. Returns WPAD_ERR_OK on success, WPAD_ERR_NO_CONTROLLER when disconnected, or WPAD_ERR_COMMUNICATION_ERROR when busy, not handshaked, or the command queue is full. */
     WPADCB* wpadCb = lbl_8038F4F0[chan];
     s32 enabled, queueEnabled, devStatus, isHandshaked;
