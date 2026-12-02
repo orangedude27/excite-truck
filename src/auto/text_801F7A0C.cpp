@@ -555,7 +555,7 @@ done:
 }
 // Reads a parent descriptor into output: stores model/extend_dist/cutoff_dist, then copies
 // each child named "offset" as (vector xyz, value) records and writes the record count.
-extern "C" void fn_801F7FA0(void *output, void *input, void *unused) {
+extern "C" void readPlacementGroupDescriptor(void *output, void *input, void *unused) {
     struct Vector {
         f32 x;
         f32 y;
@@ -672,7 +672,7 @@ extern "C" s32 fn_801F815C(const char *typeName) {
 #define OBJ_KEY_DROP_HEIGHT lbl_8033AFDC                  /* "drop_height" */
 #define OBJ_KEY_FORBIDDEN   ((const char *)lbl_8033B024)  /* "forbidden_in_objects_file" */
 
-/* The shadow description fn_801F7FA0 builds at +0x78 of a created object. */
+/* The shadow description readPlacementGroupDescriptor builds at +0x78 of a created object. */
 struct ShadowDesc {
     void *model;   /* 0x00 the shadow's model node */
     f32 f04;       /* 0x04 */
@@ -758,7 +758,7 @@ copyModel:
         fn_801F7E20(node, obj);
         obj->forbidden = ((Node *)node)->getFlag(OBJ_KEY_FORBIDDEN, 0);
         if (((Node *)node)->getNode(OBJ_KEY_SHADOW) != 0) {
-            ((void (*)(void *, void *))fn_801F7FA0)(&obj->shadow, ((Node *)node)->getNode(OBJ_KEY_SHADOW));
+            ((void (*)(void *, void *))readPlacementGroupDescriptor)(&obj->shadow, ((Node *)node)->getNode(OBJ_KEY_SHADOW));
         }
     } else {  /* a composite has no model: only how far it may fall */
         obj->dropHeight = ((Node *)node)->getFloat(OBJ_KEY_DROP_HEIGHT, obj->dropHeight);
@@ -1507,6 +1507,7 @@ extern "C" void fn_801BFD34(void *, void *, void *);
 extern "C" void fn_80015B20(void *, void *, void *);
 extern "C" void fn_80204018(void *, void *);
 extern "C" u8 lbl_8055EC7C;
+#pragma scheduling invalid_target
 extern "C" void fn_801F973C(void *arg0, void *arg1, u32 arg2)
 {
   u8 scratch[0x38];
@@ -3413,14 +3414,13 @@ extern "C" void fn_801FC774(void *arg0)
     start = *((f32 *) new_var2);
     t = (diff - lbl_80562FF0) / lbl_80563020;
     blend = lbl_80562FFC;
-    blend = (blend < t) ? (t) : (blend);
-    blend = (blend > lbl_80562FF0) ? (lbl_80562FF0) : (blend);
+    blend = (blend < t) ? (blend) : (t);
+    blend = (blend > lbl_80562FF0) ? (blend) : (lbl_80562FF0);
     value = start + (blend * (lbl_80562FF0 - start));
+    goto check;
   }
-  else
-  {
-    value = *((f32 *) new_var2);
-  }
+  value = *((f32 *) new_var2);
+check:
   if (!(((f32) __fabs((f64) value)) <= lbl_80558DC4))
   {
     new_var = ((u8 *) arg0) + 0x44;
