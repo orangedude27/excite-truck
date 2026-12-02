@@ -760,11 +760,25 @@ static inline void mtxIdentity_802CF850(register float *m, register float one, r
     m[8] = one; m[9] = zero; m[10] = zero; m[11] = zero;
 }
 
+static unsigned char sBssHead_802D18E8[0x40];
 static float sViewFrom_802D18E8[12];
 static float sViewTo_802D18E8[12];
 static float sBssA0_802CF850[3];
+static unsigned char sBssGap_AC_802CF850[4];
 static unsigned char sBssGap_B0_802CF850[0x4110 - 0xB0];
 static void *sXfbBlock_802CF850[5];
+static unsigned char sBssGap_4124_802CF850[4];
+
+static void BssOrder_802CF850(void) {
+    sBssHead_802D18E8[0] = 0;
+    sViewFrom_802D18E8[0] = 0.0f;
+    sViewTo_802D18E8[0] = 0.0f;
+    sBssA0_802CF850[0] = 0.0f;
+    sBssGap_AC_802CF850[0] = 0;
+    sBssGap_B0_802CF850[0] = 0;
+    sXfbBlock_802CF850[0] = 0;
+    sBssGap_4124_802CF850[0] = 0;
+}
 
 void fn_802CF850(void) {
     extern int lbl_804C5650[];
