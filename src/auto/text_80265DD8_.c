@@ -532,7 +532,7 @@ void fn_80266388(int unused, int mode, float *matrix, void *pos, void *owner) {
     if (mode == 0) {
         VObj_80266388 *camobj = *(VObj_80266388 **)((char *)owner + 0x270);
         cam = camobj->vt->m18(camobj);
-        t9 = matrix[9]; t11 = matrix[11];
+        t11 = matrix[11]; t9 = matrix[9];
         p2[0] = t9; p2[1] = t11;
         fn_80136594(&r, cam, p2);
         base = lbl_8055C4CC + (r.p[7] + r.p[6] * r.f);
@@ -544,7 +544,7 @@ void fn_80266388(int unused, int mode, float *matrix, void *pos, void *owner) {
             VObj_80266388 *ob = (VObj_80266388 *)getDeitySlot(i);
             o = (char *)ob->vt->m20(ob);
             opos = (float *)(o + 0x60);
-            tq0 = opos[0]; tq2 = opos[2];
+            tq2 = opos[2]; tq0 = opos[0];
             q[0] = tq0; q[1] = tq2;
             fn_80136594(&r2, cam, q);
             d = (r2.p[7] + r2.p[6] * r2.f) - base;
@@ -564,13 +564,13 @@ void fn_80266388(int unused, int mode, float *matrix, void *pos, void *owner) {
         if (sel != 0) {
             t = (*(float *)(sel + 0x25CC) - lbl_8055C4D0) / (lbl_8055C4D4 - lbl_8055C4D0);
             a = lbl_80563C2C;
-            if (a >= t) a = t;
-            if (a < lbl_80563C20) a = lbl_80563C20;
+            a = a < t ? a : t;
+            a = a > lbl_80563C20 ? a : lbl_80563C20;
             u = (best - lbl_8055F49C) / (lbl_80563C20 - lbl_8055F49C);
             ka = lbl_80563C20 + a * lbl_80563C2C;
             b = lbl_80563C2C;
-            if (b >= u) b = u;
-            if (b < lbl_80563C20) b = lbl_80563C20;
+            b = b < u ? b : u;
+            b = b > lbl_80563C20 ? b : lbl_80563C20;
             kb = lbl_80563C20 + b * lbl_80563C2C;
             s1 = lbl_8055C4D8 * (ka * kb);
             s2 = lbl_8055C4DC * (ka * kb);
@@ -1011,8 +1011,8 @@ void fn_80267680(void) {
         *(float *)(p + 0x30) = zero;
         *(int *)(p + 0x148) = 0;
         *(float *)(p + 0x194) = angle;
-        NoiseWalk_Reset(p + 0x160);
-        SplineCursor_Reset(p + 0x178);
+        fn_80265E08(p + 0x160);
+        fn_80266150(p + 0x178);
         *(float *)(p + 0x158) = start;
         *(float *)(p + 0x15C) = (float)i;
         *(float *)(p + 0x198) = zero;
@@ -1054,7 +1054,7 @@ void fn_80267680(void) {
     lbl_8055F488 = 0;
     lbl_8055F48C = lbl_80563C64;
     fn_80209190(lbl_8055F494, lbl_80563C2C);
-    NoisePoints_Randomize();
+    fn_80265E2C();
     fn_80268B94(0);
     fn_80270484();
     zero = lbl_80563C20;
@@ -1212,14 +1212,13 @@ set_height:
  else *(short *)((char *)arg0+0x64)=*(short *)(*(char **)(p+0x140)+0x6c);
  if (!fn_801769F8()) {
    float *q=lbl_80499980; float dec=lbl_80563C7C, zero=lbl_80563C20;
-   int n = 2;
-   i = 0; do {
-     t=q[0]-dec; if (t<zero) t=zero; q[0]=t;
-     t=q[1]-dec; if (t<zero) t=zero; q[1]=t;
-     t=q[2]-dec; if (t<zero) t=zero; q[2]=t;
-     t=q[3]-dec; if (t<zero) t=zero; q[3]=t;
-     q+=4; i+=3;
-   } while (--n != 0);
+       for (i = 0; i < 6; i += 3) {
+      t=q[0]-dec; if (t<zero) q[0]=zero;
+      t=q[1]-dec; if (t<zero) q[1]=zero;
+      t=q[2]-dec; if (t<zero) q[2]=zero;
+      t=q[3]-dec; if (t<zero) q[3]=zero;
+      q+=4;
+    }
  }
  fn_80267130(arg0); ((void (*)(void *))fn_802671CC)(arg0);
 }
@@ -2066,8 +2065,8 @@ void fn_80269BB0(int idx, unsigned int sel, int *out, float *outf) {
 #pragma use_lmw_stmw off
     Rec2_80269BB0 r;
     Rec2_80269BB0 *p = (Rec2_80269BB0 *)lbl_80499080 + idx;
-    r.w0 = ((Rec2_80269BB0 *)lbl_80499080)[idx].w0;
-    COPYF(w4); COPYF(f8); COPYF(fc);
+    COPYF(w0); COPYF(w4); COPYF(f8); COPYF(fc);
+    COPYF(w0); COPYF(w4); COPYF(f8); COPYF(fc);
     COPYF(w10); COPYF(w14); COPYF(w18); COPYF(w1c);
     COPYF(w20); COPYF(w24); COPYF(w28); COPYF(w2c);
     COPYF(w30); COPYF(w34); COPYF(w38); COPYF(w3c);
@@ -2116,7 +2115,7 @@ void fn_80269BB0(int idx, unsigned int sel, int *out, float *outf) {
     switch (sel) {
     case 0: fn_80273BD0(&r); break;
     case 1: fn_8027445C(&r); break;
-    case 2: placeCameraMode2(&r); break;
+    case 2: fn_80274268(&r); break;
     case 4:
     case 5: fn_802704D4(sel, &r); break;
     case 11:
