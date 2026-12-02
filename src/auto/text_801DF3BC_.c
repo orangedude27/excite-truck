@@ -47,8 +47,15 @@ extern unsigned char lbl_8055AE2C;
 extern unsigned char lbl_8055E9D0;
 extern int lbl_8055E9D8;
 
-static void initContainer(struct Container *c) {
+#pragma scheduling invalid_target
+void fn_801DF3BC(void) {
+    register char *base asm("r31") = (char *)&lbl_804872B0;
+    struct Container *c = (struct Container *)(base + 0x108);
     struct Elem *p;
+
+    fn_8000D838(&lbl_8055E9D0);
+    lbl_8055E9D8 = 0x7F000000;
+    fn_8002F53C(base, &fn_801DF6D0, 0, 0x1C, 9);
 
     c->elems = c->buf;
     c->capacity = 8;
@@ -65,19 +72,6 @@ static void initContainer(struct Container *c) {
         p->f14 = -1;
         p++;
     } while (p < c->buf + 8);
-}
-
-#pragma scheduling invalid_target
-#pragma opt_propagation off
-void fn_801DF3BC(void) {
-    char *base = (char *)&lbl_804872B0;
-    struct Container *c = (struct Container *)(base + 0x108);
-
-    fn_8000D838(&lbl_8055E9D0);
-    lbl_8055E9D8 = 0x7F000000;
-    fn_8002F53C(base, &fn_801DF6D0, 0, 0x1C, 9);
-
-    initContainer(c);
 
     __register_global_object(base + 0x108, (void *)&fn_801DF678, base + 0xFC);
 }
