@@ -1214,10 +1214,10 @@ set_height:
    float *q=lbl_80499980; float dec=lbl_80563C7C, zero=lbl_80563C20;
        int n = 2;
     i = 0; do {
-      t=q[0]-dec; if (t<zero) t=zero; q[0]=t;
-      t=q[1]-dec; if (t<zero) t=zero; q[1]=t;
-      t=q[2]-dec; if (t<zero) t=zero; q[2]=t;
-      t=q[3]-dec; if (t<zero) t=zero; q[3]=t;
+      t=q[0]-dec; if (t<zero) q[0]=zero;
+      t=q[1]-dec; if (t<zero) q[1]=zero;
+      t=q[2]-dec; if (t<zero) q[2]=zero;
+      t=q[3]-dec; if (t<zero) q[3]=zero;
       q+=4; i+=3;
     } while (--n != 0);
  }
