@@ -339,8 +339,8 @@ extern "C" void fn_802CD254(void *list) {
 void fn_802CD37C(void *arg0, void *arg1, float *arg2, int arg3, float farg0, float farg1) {
     float f[0x5A];
     int v, i;
-    float *p;
     int *q;
+    float *p;
     float *r;
     unsigned char sp9;
     unsigned char sp8;
@@ -604,7 +604,7 @@ void fn_802CDB5C(int arg0) {
         int context34;
         int context28;
         int context2C;
-        volatile struct Item cur;
+        struct Item cur;
         int pad;
         int config38;
         int config3C;
