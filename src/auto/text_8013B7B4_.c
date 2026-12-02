@@ -102,7 +102,7 @@ void fn_8013B950(void) {
     int index;
     int bestIndex;
     double score;
-    register float rounded;
+    float rounded;
 
     *((volatile u8 *)lbl_8042F8A8 + 4) = 0;
     selected = fn_80179630(0);
