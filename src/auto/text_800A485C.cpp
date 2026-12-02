@@ -335,6 +335,7 @@ extern "C" char *fn_800A4AAC(char *, char *);
 extern "C" s32 fn_800A4A8C(s32);
 extern "C" s32 fn_800B7F28(void *);
 extern "C" Fn800A4B78Ret fn_800A4B78(u16 *, u16 *);
+extern "C" s32 fn_800AA924(void *, void *, s32, s32, s32, s32, s32 *, s32 *);
 extern "C" s32 VFiPFPATH_transformInUnicode(s16 *, s32, s32);
 #define VFT_RET int
 extern "C" VFT_RET VFiPFPATH_transformFromUnicodeToNormal(u16 *, u16 *);
@@ -2188,12 +2189,12 @@ extern "C" void fn_800A76B4(void *arg0, s32 arg1) {
     u16 index;
 
     for (index = 0; index < 0x1A; index++) {
-        const u8 *entry = (const u8 *)lbl_803D1640 + index * 0x28;
-        s32 flags = *(const s32 *)(entry + 0x61C);
+        u8 *entry = (u8 *)lbl_803D1640 + index * 0x28;
+        u8 *flagsAddr = entry + 0x61C;
+        s32 flags = *(s32 *)flagsAddr;
 
-        if ((flags & 1) != 0 && *(void * const *)(entry + 0x620) == arg0) {
-            s32 *flagPtr = (s32 *)(entry + 0x61C);
-            *flagPtr = flags | 2;
+        if ((flags & 1) != 0 && *(void **)(entry + 0x620) == arg0) {
+            *(s32 *)flagsAddr = flags | 2;
             if (arg1 == 0 && *(void (**)(void))(entry + 0x640) != 0) {
                 (*(void (**)(void))(entry + 0x640))();
             } else if (*(void (**)(void))(entry + 0x63C) != 0) {
@@ -3342,8 +3343,9 @@ extern "C" s32 fn_800A9138(void *arg0, u32 arg1) {
     s32 result = 0;
     void *head;
     void *node;
-    if (*(u32 *)((u8 *)arg0 + 0x1624) & 7) {
-        head = *(void **)((u8 *)arg0 + 0x1634);
+    void *self = arg0;
+    if (*(u32 *)((u8 *)self + 0x1624) & 7) {
+        head = *(void **)((u8 *)self + 0x1634);
         if (*(u32 *)((u8 *)head + 0x1C) != 0 && *(u32 *)((u8 *)head + 0x1C) == arg1) {
             result = ((s32 (*)(void *, void *))fn_800A7B34)(arg0, head);
             if (result != 0) return result;
@@ -7762,8 +7764,8 @@ extern "C" s32 fn_800B00E8(void *arg0, s32 arg1, u32 *arg2, void *arg3) {
     u32 retry = 1;
     s32 result;
     u16 value;
+    u32 cached;
     if (flags & 0x80) {
-        u32 cached;
         retry = flags & 7;
         cached = *(u32 *)((u8 *)descriptor + 0x18);
         if (cached == sector)
@@ -14810,8 +14812,7 @@ extern "C" s32 fn_800BBB58(s32 arg0, void **arg1) {
             return -4;
         }
 
-        if ((u32)*arg1 > 0) {
-        } else {
+        if ((u32)*arg1 == 0) {
             OSReport(messages + 0x4BC);
             return -4;
         }
@@ -22475,9 +22476,10 @@ extern "C" BOOL DVDFastOpen(s32 entrynum, void *info);
 extern "C" BOOL DVDClose(void *info);
 extern "C" s32 fn_800D3F94(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     register const char *base = lbl_8031EC50;
-    long result;
+    const char *argp = base + 0;
+    s32 result;
     if (arg0 == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(base, 0x2D3, base + 0x6C);
+        Panic__Q26nw4hbm2dbFPCciPCce(argp, 0x2D3, base + 0x6C);
     }
     if (arg2 == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(base, 0x2D4, base + 0x1B4);
@@ -22824,31 +22826,44 @@ extern "C" const char lbl_8031F1FC[];
 extern "C" const char lbl_8031F1D8[];
 extern "C" const char lbl_8031F1CC[];
 extern "C" const char lbl_8031F1A8[];
-extern "C" void *fn_800D4F98(void *arg0, u32 arg1, u32 arg2) {
-    u32 node;
-    u32 sentinel;
-    const char *file = lbl_8031EE58;
-
-    if (arg0 == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(file, 0x22F, file + 0x2B0);
-    if (arg1 == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(file, 0x230, file + 0x2DC);
-
-    node = *(u32 *)((u8 *)arg0 + 4);
-    sentinel = (u32)arg0 + 4;
-    while (node != sentinel) {
-        if (node == 0)
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F1FC, 0x23D, lbl_8031F1D8);
-        if (arg1 == *(u32 *)(node + 8)) {
-            if (node == 0)
-                Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F1FC, 0x23D, lbl_8031F1D8);
-            if (node == 0)
-                Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F1CC, 0x193, lbl_8031F1A8);
-            return (void *)node;
-        }
-        node = *(u32 *)node;
+extern "C" void *fn_800D4F98(void *arg0, u32 arg1, u32 arg2)
+{
+  u32 sentinel;
+  const char *file = lbl_8031EE58;
+  u32 node;
+  if (arg0 == 0)
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x22F, file + 0x2B0);
+  }
+  if (arg1 == 0)
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce(file, 0x230, file + 0x2DC);
+  }
+  node = *((u32 *) (((u8 *) arg0) + 4));
+  sentinel = (u32) arg0;
+  sentinel += 4;
+  while (node != sentinel)
+  {
+    if (node == 0)
+    {
+      Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F1FC, 0x23D, lbl_8031F1D8);
     }
-    return 0;
+    if (arg1 == (*((u32 *) (node + 8))))
+    {
+      if (node == 0)
+      {
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F1FC, 0x23D, lbl_8031F1D8);
+      }
+      if (node == 0)
+      {
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F1CC, 0x193, lbl_8031F1A8);
+      }
+      return (void *) node;
+    }
+    node = *((u32 *) node);
+  }
+
+  return 0;
 }
 
 #pragma push
@@ -23103,7 +23118,7 @@ extern "C" void fn_800C776C(void *obj, s32 value) {
 extern "C" void fn_800C7774(u8 *self)
 {
     const char *file = (const char *)lbl_8031D840;
-    char *start = *(char **)(*(u8 **)(self + 4) + 0xC);
+    register char *start = *(char **)(*(u8 **)(self + 4) + 0xC);
     char *p = start;
     s32 len1 = 0;
     s32 len2;
@@ -23121,8 +23136,8 @@ extern "C" void fn_800C7774(u8 *self)
     *(void **)(self + 0xA4) = buf;
     if (buf == 0) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x318, file + 0xCE0);
     strncpy(*(char **)(self + 0xA4), start, len1);
-    start = start + len1 + 1;
     (*(char **)(self + 0xA4))[len1] = 0;
+    start = start + ((len1) + 1);
 
     len2 = 0;
     p = start;
@@ -23138,9 +23153,9 @@ extern "C" void fn_800C7774(u8 *self)
     (*(char **)(self + 0xA8))[len2] = 0;
     start += len2;
 
-    q = self;
     i = 0;
     count = 0;
+    q = self;
     for (; start[i] != 0; i++) {
         if (start[i] == ',') {
             if (start[i + 1] == '1') *(s32 *)(q + 0x94) = 1;
@@ -23226,8 +23241,8 @@ extern "C" void fn_800C7998(void *arg0) {
     u8 flags;
 
     if (home[0x8B] != 0) return;
-    home[0x8C] = zero;
     home[0x8B] = one;
+    home[0x8C] = zero;
     home[0x8D] = zero;
     home[0x8F] = zero;
     if (*(s32 *)(home + 0xAC) != 3) home[0x8E] = zero;
@@ -23290,8 +23305,7 @@ extern "C" void fn_800C7998(void *arg0) {
     flags = ((u8 *)pane)[0xCF];
     ((u8 *)pane)[0xCF] = flags & 0xFE;
 
-    paneNames = (u32 *)(data + 0x9D8);
-    paneNames += 2;
+    paneNames = (u32 *)(data + 0x9D8 + 8);
     for (paneCount = 2; paneCount < 7; paneCount++) {
         pane = (*(LayoutDispatch **)((u8 *)*(void **)(home + 0x1E0) + 0x10))->findPane(*paneNames, 1);
         flags = ((u8 *)pane)[0xCF];
@@ -27864,7 +27878,7 @@ extern "C" s32 VFiPFENT_searchEmptyTailSFN(void *arg0, u32 firstIndex, void *tem
     s8 shortName[16];
     char local0[16];
     struct Iter iter;
-    register void *context;
+    void *context = *(void **)((u8 *)arg0 + 0x34);
     u32 tilde, end, digits, i, index;
     s8 ch, terminal;
     s32 state;
@@ -27872,7 +27886,6 @@ extern "C" s32 VFiPFENT_searchEmptyTailSFN(void *arg0, u32 firstIndex, void *tem
     u32 *dst = iter.sub;
     u32 a, b;
 
-    context = *(void **)((u8 *)arg0 + 0x34);
     fn_800A499C((const char *)bitmap, 0, *(u32 *)((u8 *)context + 0x1F74) * 4);
     b = ((u32 *)arg0)[0]; a = ((u32 *)arg0)[1]; dst[0] = b; dst[1] = a;
     a = ((u32 *)arg0)[2]; b = ((u32 *)arg0)[3]; dst[2] = a; dst[3] = b;
