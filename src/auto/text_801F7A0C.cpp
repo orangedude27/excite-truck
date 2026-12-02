@@ -600,38 +600,38 @@ done:
         virtual void v5C();
         virtual Child *getChild(s32);
     };
-    extern const char lbl_8033AFF4[];
-    extern const char lbl_8033B000[];
+    extern const char lbl_8033AFF4[]; /* "extend_dist" */
+    extern const char lbl_8033B000[]; /* "cutoff_dist" */
     extern int stricmp(const char *, const char *);
 
-    register u8 *record;
-    register s32 count;
-    register s32 index;
+    register u8 *recordPtr;
+    register s32 offsetCount;
+    register s32 childIndex;
     register Child *child;
     register Parent *parent = (Parent *)input;
-    register u8 *out = (u8 *)output;
+    register u8 *dst = (u8 *)output;
 
-    *(void **)out = parent->first(lbl_8055B2A8);
-    *(f32 *)(out + 4) = parent->getFloat(lbl_8033AFF4);
-    *(f32 *)(out + 8) = parent->getFloat(lbl_8033B000);
+    *(void **)dst = parent->first(lbl_8055B2A8);
+    *(f32 *)(dst + 4) = parent->getFloat(lbl_8033AFF4);
+    *(f32 *)(dst + 8) = parent->getFloat(lbl_8033B000);
 
-    record = out;
-    count = 0;
-    index = 0;
-    while (parent->getChild(index) != 0) {
-        child = parent->getChild(index);
+    recordPtr = dst;
+    offsetCount = 0;
+    childIndex = 0;
+    while (parent->getChild(childIndex) != 0) {
+        child = parent->getChild(childIndex);
         if (stricmp(child->name(), lbl_8055B2B0) == 0) {
             const Vector& values = child->vector(lbl_8055B2B8);
-            *(f32 *)(record + 0x0C) = values.x;
-            *(f32 *)(record + 0x10) = values.y;
-            *(f32 *)(record + 0x14) = values.z;
-            *(s32 *)(record + 0x18) = child->value(lbl_8055B2C0);
-            record += 0x10;
-            count++;
+            *(f32 *)(recordPtr + 0x0C) = values.x;
+            *(f32 *)(recordPtr + 0x10) = values.y;
+            *(f32 *)(recordPtr + 0x14) = values.z;
+            *(s32 *)(recordPtr + 0x18) = child->value(lbl_8055B2C0);
+            recordPtr += 0x10;
+            offsetCount++;
         }
-        index++;
+        childIndex++;
     }
-    *(s32 *)(out + 0x8C) = count;
+    *(s32 *)(dst + 0x8C) = offsetCount;
 }
 
 #pragma scheduling on
