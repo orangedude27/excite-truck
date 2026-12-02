@@ -2042,7 +2042,6 @@ extern "C" s32 RjoyIsPadConnected(s32);
 extern "C" u8 *fn_802E85B8(s32);
 extern "C" void fn_80214A9C(s32);
 extern "C" void fn_80214AF0(s32);
-extern "C" s32 fn_802E8504(s32);
 extern "C" void Abend_Panic(char *, ...);
 #pragma optimize_for_size off
 #pragma use_lmw_stmw off
