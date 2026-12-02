@@ -14160,22 +14160,24 @@ extern "C" u8 fn_800BA974(s32 arg0, u8 *arg1, s32 arg2) {
     u8 *record;
     u32 i;
     u8 *groupBase;
-    u32 j;
+    
 
-    if (arg1 != 0) {
-        if (arg2 == 0)
-            return 0;
-    }
+    if (arg1 == 0 || arg2 == 0)
+        return 0;
 
-    out = arg1;
     record = (u8 *)lbl_803D1640 + 0x61C;
     groupBase = (u8 *)lbl_803D2140;
+    out = arg1;
     count = 0;
-    for (i = 0; i < 0x1A; i++) {
+    i = 0;
+    if (i < 0x1A)
+    {
+    do
+    {
         if (fn_800A71C4((u32 *)record) != 0 &&
             *(u32 *)(record + 4) == (u32)arg0) {
             u8 *group = groupBase + 0xA0;
-            for (j = 0; j < 13; j++, group += 0x3F90) {
+            for (i = 0; i < 13; group += 0x3F90, i++) {
                 if (*(u32 *)(group + 0x1FBC) == (u32)record) {
                     count++;
                     *out++ = *(u8 *)(group + 0x1F8E);
@@ -14193,6 +14195,10 @@ extern "C" u8 fn_800BA974(s32 arg0, u8 *arg1, s32 arg2) {
                 break;
         }
         record += 0x28;
+    next_i:
+      i++;
+    }
+    while (i < 0x1A);
     }
     return count;
 }
@@ -17273,54 +17279,170 @@ block_21:
 struct Fn800C0B68Context { u8 pad[0xC]; u32 bitIndex; s32 limit; };
 extern "C" s32 fn_800BDEB4(const u8 *, s32, u32 *);
 #pragma unroll 1
-extern "C" void fn_800C0B68(Fn800C0B68Context *arg0, s32 arg1, s32 arg2, s16 *arg3, s32 arg4, s32 arg5, s16 *arg6) {
-    s16 var_r0, var_r3, var_r4, var_r5;
-    s32 temp_r3;
-    u32 temp_r5, temp_r8, temp_r8_2, temp_r8_3, temp_r8_4;
-    u32 temp_r0, var_ctr, var_ctr_2, var_r3_2;
-    s32 shift;
-    s16 *var_r5_2, *var_r31 = arg3 + arg4;
-    var_r4 = 0;
-    goto block_25;
-loop_25:
-    temp_r3 = fn_800BDEB4((const u8 *)arg2, 4, &arg0->bitIndex);
-    temp_r5 = ~(temp_r3 | temp_r3);
-    var_r0 = (s16)((temp_r5 >> 3U) & 1); var_r3 = (s16)((temp_r5 >> 2U) & 1);
-    var_r4 = (s16)((temp_r5 >> 1U) & 1); var_r5 = (s16)(temp_r5 & 1);
-    if (var_r0 != 0) { temp_r8 = arg0->bitIndex; arg0->bitIndex = temp_r8 + 1; shift = 8 - (temp_r8 & 7); shift -= 1; if (((s32)*((const u8 *)arg2 + ((temp_r8 >> 3U) & 0x1FFF)) >> shift) & 1) var_r0 = -var_r0; }
-    if (var_r3 != 0) { temp_r8_2 = arg0->bitIndex; arg0->bitIndex = temp_r8_2 + 1; shift = 8 - (temp_r8_2 & 7); shift -= 1; if (((s32)*((const u8 *)arg2 + ((temp_r8_2 >> 3U) & 0x1FFF)) >> shift) & 1) var_r3 = -var_r3; }
-    if (var_r4 != 0) { temp_r8_3 = arg0->bitIndex; arg0->bitIndex = temp_r8_3 + 1; shift = 8 - (temp_r8_3 & 7); shift -= 1; if (((s32)*((const u8 *)arg2 + ((temp_r8_3 >> 3U) & 0x1FFF)) >> shift) & 1) var_r4 = -var_r4; }
-    if (var_r5 != 0) { temp_r8_4 = arg0->bitIndex; arg0->bitIndex = temp_r8_4 + 1; shift = 8 - (temp_r8_4 & 7); shift -= 1; if (((s32)*((const u8 *)arg2 + ((temp_r8_4 >> 3U) & 0x1FFF)) >> shift) & 1) var_r5 = -var_r5; }
-    var_r31[0] = var_r0; var_r31[1] = var_r3; var_r31[2] = var_r4; var_r31[3] = var_r5;
-    if ((s32)arg0->bitIndex > arg0->limit) {
-        if (arg5 == 1 && *arg6 == 0) *arg6 = (s16)arg4;
-        temp_r3 = (s32)(arg1 + 3);
-        var_r5_2 = arg3 + arg4;
-        temp_r3 -= arg4;
-        var_r3_2 = (u32)temp_r3 >> 2;
-        if (arg4 < arg1) {
-            temp_r0 = var_r3_2 >> 3U; var_ctr = temp_r0;
-            if (temp_r0 != 0) {
-                do {
-                    var_r5_2[0] = var_r4; var_r5_2[1] = var_r4; var_r5_2[2] = var_r4; var_r5_2[3] = var_r4; var_r5_2[4] = var_r4; var_r5_2[5] = var_r4; var_r5_2[6] = var_r4; var_r5_2[7] = var_r4; var_r5_2[8] = var_r4; var_r5_2[9] = var_r4; var_r5_2[10] = var_r4; var_r5_2[11] = var_r4; var_r5_2[12] = var_r4; var_r5_2[13] = var_r4; var_r5_2[14] = var_r4; var_r5_2[15] = var_r4; var_r5_2[16] = var_r4; var_r5_2[17] = var_r4; var_r5_2[18] = var_r4; var_r5_2[19] = var_r4; var_r5_2[20] = var_r4; var_r5_2[21] = var_r4; var_r5_2[22] = var_r4; var_r5_2[23] = var_r4; var_r5_2[24] = var_r4; var_r5_2[25] = var_r4; var_r5_2[26] = var_r4; var_r5_2[27] = var_r4; var_r5_2[28] = var_r4; var_r5_2[29] = var_r4; var_r5_2[30] = var_r4; var_r5_2[31] = var_r4;
-                    var_r5_2 += 32; var_ctr -= 1;
-                } while (var_ctr != 0);
-                var_r3_2 &= 7;
-                if (var_r3_2 != 0) goto block_21;
-            } else {
-block_21:
-                var_ctr_2 = var_r3_2;
-                do {
-                    var_r5_2[0] = var_r4; var_r5_2[1] = var_r4; var_r5_2[2] = var_r4; var_r5_2[3] = var_r4;
-                    var_r5_2 += 4; var_ctr_2 -= 1;
-                } while (var_ctr_2 != 0);
-            }
-        }
-        return;
+extern "C" void fn_800C0B68(Fn800C0B68Context *arg0, s32 arg1, s32 arg2, s16 *arg3, s32 arg4, s32 arg5, s16 *arg6)
+{
+  s16 var_r0;
+  s16 var_r3;
+  s16 var_r4;
+  s16 var_r5;
+  s32 temp_r3;
+  u32 temp_r5;
+  u32 temp_r8;
+  u32 temp_r8_2;
+  u32 temp_r8_3;
+  u32 temp_r8_4;
+  u32 temp_r0;
+  u32 var_ctr;
+  u32 var_ctr_2;
+  u32 var_r3_2;
+  s32 shift;
+  s16 *var_r5_2;
+  s16 *var_r31 = arg3 + arg4;
+  var_r4 = 0;
+  goto block_25;
+  loop_25:
+  temp_r3 = fn_800BDEB4((const u8 *) arg2, 4, &arg0->bitIndex);
+
+  temp_r5 = ~(temp_r3 | temp_r3);
+  var_r0 = (s16) ((temp_r5 >> 3U) & 1);
+  var_r3 = (s16) ((temp_r5 >> 2U) & 1);
+  var_r4 = (s16) ((temp_r5 >> 1U) & 1);
+  var_r5 = (s16) (temp_r5 & 1);
+  if (var_r0 != 0)
+  {
+    temp_r8 = arg0->bitIndex;
+    arg0->bitIndex = temp_r8 + 1;
+    shift = 8 - (temp_r8 & 7);
+    shift -= 1;
+    if ((((s32) (*(((const u8 *) arg2) + ((temp_r8 >> 3U) & 0x1FFF)))) >> shift) & 1)
+    {
+      var_r0 = -var_r0;
     }
-block_25:
-    var_r31 += 4; arg4 += 4;
-    if (arg4 < arg1) goto loop_25;
+  }
+  if (var_r3 != 0)
+  {
+    temp_r8_2 = arg0->bitIndex;
+    arg0->bitIndex = temp_r8_2 + 1;
+    shift = 8 - (temp_r8_2 & 7);
+    shift -= 1;
+    if ((((s32) (*(((const u8 *) arg2) + ((temp_r8_2 >> 3U) & 0x1FFF)))) >> shift) & 1)
+    {
+      var_r3 = -var_r3;
+    }
+  }
+  if (var_r4 != 0)
+  {
+    temp_r8_3 = arg0->bitIndex;
+    arg0->bitIndex = temp_r8_3 + 1;
+    shift = 8 - (temp_r8_3 & 7);
+    shift -= 1;
+    if ((((s32) (*(((const u8 *) arg2) + ((temp_r8_3 >> 3U) & 0x1FFF)))) >> shift) & 1)
+    {
+      var_r4 = -var_r4;
+    }
+  }
+  if (var_r5 != 0)
+  {
+    temp_r8_4 = arg0->bitIndex;
+    arg0->bitIndex = temp_r8_4 + 1;
+    shift = 8 - (temp_r8_4 & 7);
+    shift -= 1;
+    if ((((s32) (*(((const u8 *) arg2) + ((temp_r8_4 >> 3U) & 0x1FFF)))) >> shift) & 1)
+    {
+      var_r5 = -var_r5;
+    }
+  }
+  var_r31[0] = var_r0;
+  var_r31[1] = var_r3;
+  var_r31[2] = var_r4;
+  var_r31[3] = var_r5;
+  if (((s32) arg0->bitIndex) > arg0->limit)
+  {
+    if ((arg5 == 1) && ((*arg6) == 0))
+    {
+      *arg6 = (s16) arg4;
+    }
+    temp_r3 = (s32) (arg1 + 3);
+    var_r5_2 = arg3 + arg4;
+    temp_r3 -= arg4;
+    var_r3_2 = ((u32) temp_r3) >> 2;
+    if (arg4 < arg1)
+    {
+      temp_r0 = var_r3_2 >> 3U;
+      var_ctr = (((((temp_r0 & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF;
+      if (temp_r0 != 0)
+      {
+        do
+        {
+          var_r5_2[0] = var_r4;
+          var_r5_2[1] = var_r4;
+          var_r5_2[2] = var_r4;
+          var_r5_2[3] = var_r4;
+          var_r5_2[4] = var_r4;
+          var_r5_2[5] = var_r4;
+          var_r5_2[6] = var_r4;
+          var_r5_2[7] = var_r4;
+          var_r5_2[8] = var_r4;
+          var_r5_2[9] = var_r4;
+          var_r5_2[10] = var_r4;
+          var_r5_2[11] = var_r4;
+          var_r5_2[12] = var_r4;
+          var_r5_2[13] = var_r4;
+          var_r5_2[14] = var_r4;
+          var_r5_2[15] = var_r4;
+          var_r5_2[16] = var_r4;
+          var_r5_2[17] = var_r4;
+          var_r5_2[18] = var_r4;
+          var_r5_2[19] = var_r4;
+          var_r5_2[20] = var_r4;
+          var_r5_2[21] = var_r4;
+          var_r5_2[22] = var_r4;
+          var_r5_2[23] = var_r4;
+          var_r5_2[24] = var_r4;
+          var_r5_2[25] = var_r4;
+          var_r5_2[26] = var_r4;
+          var_r5_2[27] = var_r4;
+          var_r5_2[28] = var_r4;
+          var_r5_2[29] = var_r4;
+          var_r5_2[30] = var_r4;
+          var_r5_2[31] = var_r4;
+          var_r5_2 += 32;
+          var_ctr -= 1;
+        }
+        while (var_ctr != 0);
+        var_r3_2 &= 7;
+        if (var_r3_2 != 0)
+        {
+          goto block_21;
+        }
+      }
+      else
+      {
+        block_21:
+        var_ctr_2 = var_r3_2;
+
+        do
+        {
+          var_r5_2[0] = var_r4;
+          var_r5_2[1] = var_r4;
+          var_r5_2[2] = var_r4;
+          var_r5_2[3] = var_r4;
+          var_r5_2 += 4;
+          var_ctr_2 -= 1;
+        }
+        while (var_ctr_2 != 0);
+      }
+    }
+    return;
+  }
+  block_25:
+  var_r31 += 4;
+
+  arg4 += 4;
+  if (arg4 < arg1)
+  {
+    goto loop_25;
+  }
 }
 #pragma unroll reset
 u16 fn_800C0DF8(u8 *arg0, s32 arg1, u32 *arg2) {
@@ -19017,30 +19139,34 @@ extern "C" s32 fn_800C4E5C(s32 arg0, void *arg1) {
     return 0;
 }
 #pragma pop
-extern "C" void fn_800C51BC(s32 *arg0, s32 *arg1, s32 *arg2) {
-    s32 i;
-    for (i = 0; i < 4; i++) {
-        s64 p0, p1, p2, p3;
-        s32 b0 = arg1[0]; s32 a0 = arg0[0];
-        arg0[0] = b0 + a0;
-        p0 = (s64)(a0 - b0) * arg2[0];
-        arg1[0] = (s32)(p0 >> 24);
-        s32 b1 = arg1[1]; s32 a1 = arg0[1];
-        arg0[1] = b1 + a1;
-        p1 = (s64)(a1 - b1) * arg2[1];
-        arg1[1] = (s32)(p1 >> 24);
-        s32 b2 = arg1[2]; s32 a2 = arg0[2];
-        arg0[2] = b2 + a2;
-        p2 = (s64)(a2 - b2) * arg2[2];
-        arg1[2] = (s32)(p2 >> 24);
-        s32 b3 = arg1[3]; s32 a3 = arg0[3];
-        arg0[3] = b3 + a3;
-        p3 = (s64)(a3 - b3) * arg2[3];
-        arg1[3] = (s32)(p3 >> 24);
-        arg0 += 4;
-        arg1 += 4;
-        arg2 += 4;
-    }
+extern "C" void fn_800C51BC(s32 *arg0, s32 *arg1, s32 *arg2)
+{
+  s32 i;
+  s64 temp2;
+  for (i = 0; i < 4; i++)
+  {
+    s32 b0 = arg1[0];
+    s32 a0 = arg0[0];
+    arg0[0] = b0 + a0;
+    temp2 = (s64) (a0 - b0);
+    arg1[0] = (s32) ((temp2 * arg2[0]) >> 24);
+    s32 b1 = arg1[1];
+    s32 a1 = arg0[1];
+    arg0[1] = b1 + a1;
+    arg1[1] = (s32) ((((s64) (a1 - b1)) * arg2[1]) >> 24);
+    s32 b2 = arg1[2];
+    s32 a2 = arg0[2];
+    arg0[2] = b2 + a2;
+    arg1[2] = (s32) ((((s64) (a2 - b2)) * arg2[2]) >> 24);
+    s32 b3 = arg1[3];
+    s32 a3 = arg0[3];
+    arg0[3] = a3 + b3;
+    arg1[3] = (s32) ((((s64) (a3 - b3)) * arg2[3]) >> 24);
+    arg0 += 4;
+    arg1 += 4;
+    arg2 += 4;
+  }
+
 }
 
 void fn_800C5298(s32* arg0, s32* arg1, s32* arg2) {
@@ -19170,20 +19296,20 @@ extern "C" void fn_800C56A4(void *arg0, void *arg1, s32 arg2) {
 #pragma optimize_for_size on
 void fn_800C57B0(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     s32 *p7, *p5, a, b, done, flag, tmp;
-    s32 limit = 0x7FFFFFFE;
     u32 k;
+
     if ((arg2 & 7) != 0) {
+        done = 0;
         p7 = (s32 *)((u8 *)arg3 + 0x3F00);
         p5 = (s32 *)((u8 *)arg3 + 0x1B00);
-        done = 0;
         if (arg0 <= 0) return;
         tmp = arg0 - 8;
         if (arg0 > 8) {
             flag = 0;
-            if (arg0 >= 0 && arg0 <= limit) flag = 1;
+            if (arg0 >= 0 && arg0 <= 0x7FFFFFFE) flag = 1;
             if (flag != 0) {
                 for (; done < tmp; done += 8) {
-                    a = p5[0]; b = p7[0]; p5[0] = a + b; p7[0] = a - b;
+                    a = p5[0]; b = p7[0]; p5[0] = (b) + (a); p7[0] = a - b;
                     a = p5[1]; b = p7[1]; p5[1] = a + b; p7[1] = a - b;
                     a = p5[2]; b = p7[2]; p5[2] = a + b; p7[2] = a - b;
                     a = p5[3]; b = p7[3]; p5[3] = a + b; p7[3] = a - b;
@@ -19201,9 +19327,10 @@ void fn_800C57B0(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
         }
         return;
     }
+
     if ((arg2 & 8) != 0) {
-        p7 = (s32 *)((u8 *)arg3 + 0x3F00);
         p5 = (s32 *)((u8 *)arg3 + 0x1B00);
+        p7 = (s32 *)((u8 *)arg3 + 0x3F00);
         for (k = 0; k < 6; k++) {
             a = p5[0]; b = p7[0]; p5[0] = a + b; p7[0] = a - b;
             a = p5[1]; b = p7[1]; p5[1] = a + b; p7[1] = a - b;
@@ -19220,7 +19347,7 @@ void fn_800C57B0(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
             tmp = arg1 - 8;
             if (arg1 > 8) {
                 flag = 0;
-                if (arg1 >= 0 && arg1 <= limit) flag = 1;
+                if (arg1 >= 0 && arg1 <= 0x7FFFFFFE) flag = 1;
                 if (flag != 0) {
                     for (; done < tmp; done += 8) {
                         a = p5[0]; b = p7[0]; p5[0] = a + b; p7[0] = a - b;
@@ -19247,7 +19374,7 @@ void fn_800C57B0(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
             tmp = arg1 - 8;
             if (arg1 > 8) {
                 flag = 0;
-                if (arg1 >= 0 && arg1 <= limit) flag = 1;
+                if (arg1 >= 0 && arg1 <= 0x7FFFFFFE) flag = 1;
                 if (flag != 0) {
                     for (; done < tmp; done += 8) {
                         a = p5[0]; b = p7[0]; p5[0] = a + b; p7[0] = a - b;
@@ -19274,7 +19401,7 @@ void fn_800C57B0(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
         tmp = arg1 - 8;
         if (arg1 > 8) {
             flag = 0;
-            if (arg1 >= 0 && arg1 <= limit) flag = 1;
+            if (arg1 >= 0 && arg1 <= 0x7FFFFFFE) flag = 1;
             if (flag != 0) {
                 for (; done < tmp; done += 8) {
                     a = p5[0]; b = p7[0]; p5[0] = a + b; p7[0] = a - b;
@@ -19295,6 +19422,7 @@ void fn_800C57B0(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
         }
         return;
     }
+
     if ((arg2 & 0x10) == 0) return;
     p7 = (s32 *)((u8 *)arg3 + 0x2400);
     p5 = (s32 *)arg3;
@@ -19303,7 +19431,7 @@ void fn_800C57B0(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
         tmp = arg1 - 8;
         if (arg1 > 8) {
             flag = 0;
-            if (arg1 >= 0 && arg1 <= limit) flag = 1;
+            if (arg1 >= 0 && arg1 <= 0x7FFFFFFE) flag = 1;
             if (flag != 0) {
                 for (; done < tmp; done += 8) {
                     a = p5[0]; b = p7[0]; p5[0] = a + b; p7[0] = a - b;
@@ -19330,7 +19458,7 @@ void fn_800C57B0(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
         tmp = arg1 - 8;
         if (arg1 > 8) {
             flag = 0;
-            if (arg1 >= 0 && arg1 <= limit) flag = 1;
+            if (arg1 >= 0 && arg1 <= 0x7FFFFFFE) flag = 1;
             if (flag != 0) {
                 for (; done < tmp; done += 8) {
                     a = p5[0]; b = p7[0]; p5[0] = a + b; p7[0] = a - b;
@@ -19357,7 +19485,7 @@ void fn_800C57B0(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     tmp = arg1 - 8;
     if (arg1 > 8) {
         flag = 0;
-        if (arg1 >= 0 && arg1 <= limit) flag = 1;
+        if (arg1 >= 0 && arg1 <= 0x7FFFFFFE) flag = 1;
         if (flag != 0) {
             for (; done < tmp; done += 8) {
                 a = p5[0]; b = p7[0]; p5[0] = a + b; p7[0] = a - b;
@@ -26169,12 +26297,13 @@ static inline s32 findPaneIndex_800A485C(s32 count, s32 *entry, s32 a, s32 b) {
 static inline s32 findPaneIndexUnrolled_800A485C(s32 count, s32 *entry, s32 a, s32 b) {
     s32 k;
     s32 j = 0;
-    for (k = 0; k < count; entry += 4, j++, k++) {
+    for (k = 0; k < count; k++, entry += 4) {
         if (a == entry[0] && b == entry[1])
             return j;
         j++;
         if (a == entry[2] && b == entry[3])
             return j;
+        j++;
     }
     return -1;
 }
