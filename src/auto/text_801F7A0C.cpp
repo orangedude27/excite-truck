@@ -1507,7 +1507,6 @@ extern "C" void fn_801BFD34(void *, void *, void *);
 extern "C" void fn_80015B20(void *, void *, void *);
 extern "C" void fn_80204018(void *, void *);
 extern "C" u8 lbl_8055EC7C;
-#pragma scheduling invalid_target
 extern "C" void fn_801F973C(void *arg0, void *arg1, u32 arg2)
 {
   u8 scratch[0x38];
