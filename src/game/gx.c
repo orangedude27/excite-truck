@@ -760,6 +760,12 @@ static inline void mtxIdentity_802CF850(register float *m, register float one, r
     m[8] = one; m[9] = zero; m[10] = zero; m[11] = zero;
 }
 
+static float sViewFrom_802D18E8[12];
+static float sViewTo_802D18E8[12];
+static float sBssA0_802CF850[3];
+static unsigned char sBssGap_B0_802CF850[0x4110 - 0xB0];
+static void *sXfbBlock_802CF850[5];
+
 void fn_802CF850(void) {
     extern int lbl_804C5650[];
     extern void *lbl_8055FD64;
