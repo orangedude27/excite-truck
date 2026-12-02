@@ -416,40 +416,40 @@ extern "C" void fn_8000F4F0(void)
     }
     else
       if ((-time) < lbl_805602B8)
-    {
-      f32 x;
-      f32 y;
-      number = 0;
-      if (lbl_80558A98 != 0)
       {
-        u8 *obj = (u8 *) lbl_8055D4B8;
-        obj[0x49] = 1;
-        obj[0x4B] = 0;
-        obj[0x4A] = 0;
-      }
-      x = ((-time) - lbl_8056025C) / lbl_80560264;
-      x = (lbl_80560264 < x) ? (lbl_80560264) : (x);
-      x = (x > lbl_80560280) ? (x) : (lbl_80560280);
-      scale = lbl_80560280 + (x * lbl_80560264);
-      y = lbl_805602B8;
-      y = y - (-time);
-      if (y < lbl_805602D4)
-      {
-        alpha = (s32)(((f32)alpha) * (y / lbl_805602D4));
-      }
-      src = fn_80131268(strBase + 0x1A4);
-      dst = text;
-      count = 32;
-      while ((*(dst++) = *(src++)) != 0)
-      {
-        if ((--count) <= 0)
+        f32 x;
+        f32 y;
+        number = 0;
+        if (lbl_80558A98 != 0)
         {
-          dst[-1] = 0;
-          break;
+          u8 *obj = (u8 *) lbl_8055D4B8;
+          obj[0x49] = 1;
+          obj[0x4B] = 0;
+          obj[0x4A] = 0;
         }
-      }
+        x = ((-time) - lbl_8056025C) / lbl_80560264;
+        x = (lbl_80560264 < x) ? (lbl_80560264) : (x);
+        x = (x > lbl_80560280) ? (x) : (lbl_80560280);
+        scale = lbl_80560280 + (x * lbl_80560264);
+        y = lbl_805602B8;
+        y = y - (-time);
+        if (y < lbl_805602D4)
+        {
+          alpha = (s32)(((f32)alpha) * (y / lbl_805602D4));
+        }
+        src = fn_80131268(strBase + 0x1A4);
+        dst = text;
+        count = 32;
+        while ((*(dst++) = *(src++)) != 0)
+        {
+          if ((--count) <= 0)
+          {
+            dst[-1] = 0;
+            break;
+          }
+        }
 
-    }
+      }
   }
   lbl_80558A98 = number;
   if (lbl_8055D4B0)
@@ -1448,7 +1448,7 @@ void fn_80010FDC(char *name, s32 id) {
     Unk80350F88 *root;
     volatile Unk80350F88Entry *entry;
     char *bufp;
-    char *namep;
+    register char *namep;
     s32 zero;
     s32 len;
     s32 space;
@@ -1473,6 +1473,7 @@ void fn_80010FDC(char *name, s32 id) {
             while (*namep != 0 && *namep != '\n' && fn_800108C8(temp_f29, (s32)buf) < temp_f30) {
                 if (*(volatile char *)namep == ' ') {
                     space = len;
+                    len = space;
                 }
                 buf[len] = *namep;
                 namep++;
