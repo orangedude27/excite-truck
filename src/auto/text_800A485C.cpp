@@ -26287,10 +26287,13 @@ extern "C" void fn_800CD38C(const char *selfArg, const char *paneName) {
 }
 
 static inline s32 findPaneIndex_800A485C(s32 count, s32 *entry, s32 a, s32 b) {
-    s32 k;
-    for (k = 0; k < count; entry += 2, k++)
+    s32 k = 0;
+    while (k < count) {
         if (a == entry[0] && b == entry[1])
             return k;
+        k++;
+        entry += 2;
+    }
     return -1;
 }
 
@@ -26320,8 +26323,10 @@ extern "C" void reset_btn__Q210homebutton10HomeButtonFv(void *arg0) {
         if(*(s32*)(cursor+0x1c)) {
             s32 *entry=lbl_802F4528;
             s32 count=*(s32*)(self+0xc);
-            for(j=0;j<count;entry+=2,j++) {
-                if(i != entry[0]) { } else if(entry[1] == 2) { goto found; }
+            j=0;
+            for(s32 k=0;k<count;k++) {
+                if(i==entry[0] && entry[1]==2) goto found;
+                entry+=2; j++;
             }
             j=-1;
 found:
@@ -26341,11 +26346,13 @@ found:
         if(*(s32*)self==1) {
             if(*(s32*)(self+0x18)==0) {
                 s32 *entry=lbl_802F4588;
-                j=0; for(s32 k=0;k<37;k++,entry+=4,j++) {
- if(entry[0] != 5) { } else if(entry[1] == 20) { goto found20; }
- j++;
- if(entry[2] != 5) { } else if(entry[3] == 20) { goto found20; }
-}
+                j=0;
+                for(s32 k=0;k<37;k++) {
+                    if(entry[0]==5 && entry[1]==20) goto found20;
+                    j++;
+                    if(entry[2]==5 && entry[3]==20) goto found20;
+                    entry+=4; j++;
+                }
                 j=-1;
 found20:
                 pane4=*(void**)(self+0x298+j*4);
@@ -26355,11 +26362,13 @@ found20:
             }
         } else {
             s32 *entry=lbl_802F4588;
-            j=0; for(s32 k=0;k<37;k++,entry+=4,j++) {
- if(entry[0] != 5) { } else if(entry[1] == 3) { goto found3; }
- j++;
- if(entry[2] != 5) { } else if(entry[3] == 3) { goto found3; }
-}
+            j=0;
+            for(s32 k=0;k<37;k++) {
+                if(entry[0]==5 && entry[1]==3) goto found3;
+                j++;
+                if(entry[2]==5 && entry[3]==3) goto found3;
+                entry+=4; j++;
+            }
             j=-1;
 found3:
             pane5=*(void**)(self+0x298+j*4);
