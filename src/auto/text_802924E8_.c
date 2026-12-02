@@ -181,7 +181,7 @@ extern "C" void fn_80292698(void) {
             ty = t * y;
             yy = y * y;
             *(float *)(p + 0x10) = c + t * xx;
-            *(float *)(p + 0x14) = (y * tx) + (s * z);
+            *(float *)(p + 0x14) = ((s * z)) + ((y * tx));
             *(float *)(p + 0x18) = (z * tx) - (s * y);
             *(float *)(p + 0x1C) = (y * tx) - (s * z);
             *(float *)(p + 0x20) = c + t * yy;
@@ -276,6 +276,7 @@ extern void *fn_801284F8(int, const void *);
 extern void *fn_80293034(void *, void *, int);
 extern void *fn_80293A00(void *, void *, int, int, int);
 extern void *fn_80294254(void *, void *, int, int, int);
+extern void fn_802E317C(void *);
 #pragma cplusplus on
 int fn_802928D4(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
     char *str = lbl_80349170;
