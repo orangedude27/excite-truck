@@ -762,7 +762,7 @@ static inline void mtxIdentity_802CF850(register float *m, register float one, r
 
 void fn_802CF850(void) {
     extern int lbl_804C5650[];
-    extern void *gCurrentRenderMode;
+    extern void *lbl_8055FD64;
     extern void GXSetViewport(unsigned short, float, float, float, float, float, float);
     extern void GXSetScissor(unsigned int, unsigned int, unsigned int, unsigned int);
     extern void GXSetPixelFmt(int, int);
@@ -777,17 +777,17 @@ void fn_802CF850(void) {
     extern void GXSetTevColorOp(int, int, int, int, int, int);
     extern void GXSetZCompLoc(int);
     extern void GXSetCopyClear(unsigned char *, int);
-    extern unsigned long gxPackRGBA();
+    extern unsigned long fn_802CE9FC(unsigned long);
     extern void fn_802D0188(unsigned char, unsigned char, unsigned char);
     extern void fn_802D0160(unsigned char, unsigned char, unsigned char);
     extern void fn_802D007C(float);
-    extern void gxSetDefaultLightDirection(float *, float);
+    extern void fn_802D01B0(float *, float);
     extern void fn_802D01E0(int, int, int, int);
     extern void fn_802D0368(float, float, float, float);
     extern void fn_802D03F4(float *, float);
     extern void fn_802D0610(int);
     extern void fn_802CFF5C(void *);
-    extern void gxMarkAllStateDirty(void);
+    extern void fn_802CFF50(void);
     extern void fn_802CFFA4(unsigned short);
     extern void fn_802D9230(void);
     extern void fn_802D92B8(void);
@@ -801,7 +801,7 @@ void fn_802CF850(void) {
     extern char lbl_8055FD70;
     extern unsigned char lbl_8055FD84;
     extern unsigned char lbl_8055FD85;
-    extern char sSkipRenderStateSync;
+    extern char lbl_8055FDB4;
     extern int lbl_8055FE20;
     extern float lbl_80564F8C;
     extern float lbl_80564F90;
@@ -810,33 +810,35 @@ void fn_802CF850(void) {
     register unsigned char *base = (unsigned char *)lbl_804C5650;
     float spC[3];
     float sp18[12];
-    volatile unsigned char spB, spA, sp9;
-    volatile signed char sp8;
+    unsigned char clear[4];
     unsigned int clearWord;
     unsigned short width, height;
     register volatile float *m70, *m40, *mA0;
 
     fn_802CF104();
-    width = *(unsigned short *)((unsigned char *)gCurrentRenderMode + 4);
-    height = *(unsigned short *)((unsigned char *)gCurrentRenderMode + 6);
+    width = *(unsigned short *)((unsigned char *)lbl_8055FD64 + 4);
+    height = *(unsigned short *)((unsigned char *)lbl_8055FD64 + 6);
     ((void (*)(float, float, float, float, float, float))GXSetViewport)(
         0.0f, 0.0f, (float)width, (float)height, 0.0f, 1.0f);
-    GXSetScissor(0, 0, *(unsigned short *)((unsigned char *)gCurrentRenderMode + 4), *(unsigned short *)((unsigned char *)gCurrentRenderMode + 6));
+    GXSetScissor(0, 0, *(unsigned short *)((unsigned char *)lbl_8055FD64 + 4), *(unsigned short *)((unsigned char *)lbl_8055FD64 + 6));
     GXSetPixelFmt(1, 0);
     GXSetDispCopyGamma(0);
-    clearWord = ((unsigned int (*)(unsigned int, unsigned int, unsigned int, unsigned int))gxPackRGBA)(0, 0, 0, 0);
-    spB = (unsigned char)clearWord;
-    sp8 = (signed char)(clearWord >> 24);
-    sp9 = (unsigned char)(clearWord >> 16);
-    spA = (unsigned char)(clearWord >> 8);
-    GXSetCopyClear((unsigned char *)(void *)&sp8, 0xFFFFFF);
+    clearWord = ((unsigned int (*)(unsigned int, unsigned int, unsigned int, unsigned int))fn_802CE9FC)(0, 0, 0, 0);
+    *(volatile unsigned char *)(clear + 0) = (unsigned char)(clearWord >> 24);
+    *(volatile unsigned char *)(clear + 3) = (unsigned char)clearWord;
+    *(volatile unsigned char *)(clear + 1) = (unsigned char)(clearWord >> 16);
+    *(volatile unsigned char *)(clear + 2) = (unsigned char)((int)clearWord >> 8);
+    GXSetCopyClear(clear, 0xFFFFFF);
     GXSetDither(1);
     VIWaitForRetrace();
-    VISetNextFrameBuffer(*(void **)(base + 0x4110));
-    *(void **)((void **)(base + 0x4110) + 1) = *(void **)(base + 0x4110);
+    {
+        void **xfb = (void **)(base + 0x4110);
+        VISetNextFrameBuffer(xfb[0]);
+        xfb[1] = xfb[0];
+    }
     VIFlush();
 
-    if ((*(unsigned int *)gCurrentRenderMode & 1) != 0) {
+    if ((*(unsigned int *)lbl_8055FD64 & 1) != 0) {
         VIWaitForRetrace();
     }
     GXSetNumChans(1);
@@ -848,7 +850,7 @@ void fn_802CF850(void) {
     GXSetTevOp(1, 2);
     GXSetTevColorIn(1, 0, 0, 0xF, 0xF);
     GXSetTevColorOp(1, 0, 0, 0, 1, 0);
-    gxResetAlphaCompare();
+    fn_802CF5D4();
     GXSetZCompLoc(0);
 
     m70 = (float *)(base + 0x70);
@@ -871,7 +873,7 @@ void fn_802CF850(void) {
     spC[0] = lbl_80564F88;
     spC[1] = lbl_80564F90;
     spC[2] = lbl_80564F88;
-    gxSetDefaultLightDirection(spC, lbl_80564F8C);
+    fn_802D01B0(spC, lbl_80564F8C);
     fn_802D01E0(0, 0, lbl_8055CFF0, lbl_8055CFF4);
     fn_802D0368(lbl_80564F94, lbl_80564F98, lbl_80564F9C, lbl_80564F8C);
 
@@ -884,11 +886,11 @@ void fn_802CF850(void) {
     lbl_8055FD25 = 0;
     lbl_8055FD84 = 1;
     fn_802CFF5C((void *)0x17);
-    gxMarkAllStateDirty();
+    fn_802CFF50();
     fn_802CFFA4(lbl_8055FD0A);
-    if (lbl_8055FE1C != 0) fn_802D9230();
+    if ((int)lbl_8055FE1C != 0) fn_802D9230();
     if (lbl_8055FE20 != 0) fn_802D92B8();
-    sSkipRenderStateSync = 0;
+    lbl_8055FDB4 = 0;
 }
 
 /* Reading names for the buffers the graphics shutdown below releases; every
@@ -2199,7 +2201,12 @@ extern void GXSetChanCtrl(int, int, int, int, unsigned int, int, int);
 /* Experiment: the TU's own .bss laid out as separate variables (lbl_804C5650 + offset). */
 static unsigned char sBssHead_802D18E8[0x40];    /* lbl_804C5650 */
 static float sViewFrom_802D18E8[12];             /* lbl_804C5690: view matrix; [9..11] is its translation */
-static float sViewTo_802D18E8[(0x4128 - 0x70) / 4]; /* lbl_804C56C0: the point looked at, same shape */
+static float sViewTo_802D18E8[12];               /* lbl_804C56C0: the point looked at, same shape */
+static float sBssA0_802CF850[3];                 /* lbl_804C56F0 */
+static unsigned char sBssGap_AC_802CF850[4];     /* 0xAC..0xB0 */
+static unsigned char sBssGap_B0_802CF850[0x4110 - 0xB0]; /* 0xB0..0x4110 */
+static void *sXfbBlock_802CF850[5];              /* 0x4110..0x4124: gXfbBlock */
+static unsigned char sBssGap_4124_802CF850[4];   /* 0x4124..0x4128 */
 /* Full-screen clear state (lbl_804C9778). */
 typedef struct ClearState_802D2218 {
     /* 0x00 */ unsigned char dirty;
@@ -2223,6 +2230,11 @@ static void BssOrder_802D18E8(void) {
     sBssHead_802D18E8[0] = 0;
     sViewFrom_802D18E8[0] = 0.0f;
     sViewTo_802D18E8[0] = 0.0f;
+    sBssA0_802CF850[0] = 0.0f;
+    sBssGap_AC_802CF850[0] = 0;
+    sBssGap_B0_802CF850[0] = 0;
+    sXfbBlock_802CF850[0] = 0;
+    sBssGap_4124_802CF850[0] = 0;
     sClearState_802D2218.dirty = 0;
     sFogState_802D2218[0] = 0;
     sDefaultLight_802D18E8.c[0] = 0;
