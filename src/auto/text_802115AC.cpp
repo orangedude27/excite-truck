@@ -2097,8 +2097,8 @@ extern "C" s32 fn_80214E10(s32 arg0, s32 arg1, s32 arg2) {
     value0 = values[0];
     value1 = values[1];
     value2 = values[2];
-    value3 = values[3];
     value4 = values[4];
+    value3 = values[3];
     ctx = lbl_802F9EB8;
     context0 = *ctx++;
     context2 = ctx[1];
@@ -2197,25 +2197,23 @@ extern "C" s32 fn_80214FE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 *values;
     Ctx802 *ctx;
     s32 state, result, zero;
-    s32 ctx0, ctx2, ctx3, ctx4;
+    s32 ctx2, ctx3, ctx4;
     s32 value0, value1, value2, value3, value4;
     s32 label0, labelA, labelB, labelC, labelD, labelE;
-    register s32 savedByte = arg3;
 
     state = fn_802168E4();
     if (state != 0) {
         fn_80214A9C(0x1F);
     }
-    *(u8 *)((u8 *)stack + 0x2C) = (u8)savedByte;
-    ctx = (Ctx802 *)lbl_802F9ECC;
-    ctx2 = ctx->f2;
+    *(u8 *)((u8 *)stack + 0x2C) = (u8)arg3;
+    ctx2 = (ctx = (Ctx802 *)lbl_802F9ECC)->f2;
     stack[2] = ctx2;
     values = lbl_80490510;
     value0 = values[0];
     value1 = values[1];
     value2 = values[2];
-    value3 = values[3];
     value4 = values[4];
+    value3 = values[3];
     label0 = (s32)lbl_8033D420;
     labelA = (s32)&lbl_8055B6A8;
     labelB = (s32)&lbl_8055B824;
@@ -2226,13 +2224,13 @@ extern "C" s32 fn_80214FE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     stack[5] = label0;
     stack[13] = 5;
-    stack[12] = labelA;
     stack[14] = (s32)&stack[5];
-    stack[10] = zero;
+    stack[12] = labelA;
     stack[15] = zero;
     stack[16] = zero;
-    stack[18] = 3;
+    stack[10] = zero;
     stack[17] = labelB;
+    stack[18] = 3;
     stack[19] = arg0;
     stack[20] = 4;
     stack[21] = zero;
@@ -2244,8 +2242,8 @@ extern "C" s32 fn_80214FE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     stack[28] = zero;
     stack[27] = labelD;
     stack[29] = zero;
-    stack[30] = -2;
     stack[31] = zero;
+    stack[30] = -2;
     stack[33] = zero;
     stack[32] = labelE;
     stack[34] = zero;
@@ -2261,17 +2259,17 @@ extern "C" s32 fn_80214FE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     stack[44] = value2;
     stack[45] = value3;
     stack[46] = value4;
-    ctx0 = ctx->f0;
+    value1 = ctx->f0;
     ctx3 = ctx->f3;
     ctx4 = ctx->f4;
-    stack[0] = ctx0;
+    stack[0] = value1;
     stack[3] = ctx3;
     stack[4] = ctx4;
     stack[1] = (s32)&stack[12];
     stack[2] = arg2;
 
     result = (runDescriptorUiFlow((void *)stack, -0x3E7, -0x3E7, 1,
-                          ctx3, ctx0, value4, value3) + 2) == 0;
+                          ctx3, value1, value4, value3) + 2) == 0;
     if (state != 0) {
         fn_80214AF0(0x1F);
     }
