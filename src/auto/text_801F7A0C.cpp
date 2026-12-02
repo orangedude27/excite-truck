@@ -553,9 +553,9 @@ set_result:
 done:
     return ret;
 }
-// Reads a parent descriptor into output: stores model/extend_dist/cutoff_dist, then copies
-// each child named "offset" as (vector xyz, value) records and writes the record count.
-extern "C" void readPlacementGroupDescriptor(void *output, void *input, void *unused) {
+    // Reads a placement group descriptor: stores model/extend_dist/cutoff_dist, then copies
+    // each child named "group" as (normal xyz, id) records and writes the record count.
+    extern "C" void readPlacementGroupDescriptor(void *output, void *input, void *unused) {
     struct Vector {
         f32 x;
         f32 y;
@@ -1541,7 +1541,7 @@ extern "C" void fn_801F973C(void *arg0, void *arg1, u32 arg2)
       *((s32 *) (scratch + 0x30)) = zero;
       fn_801BFD34(scratch + 0x24, ((u8 *) node) + 0x54, arg1);
       fn_80015B20(scratch, ((u8 *) node) + 0x30, arg1);
-      unsigned int value = *((s32 *) (((u8 *) arg1) + 0x34));
+      s32 value = *((s32 *) (((u8 *) arg1) + 0x34));
       *((s32 *) (scratch + 0x30)) = flags;
       *((s32 *) (scratch + 0x34)) = value;
       ((Dispatchable *) node)->call(scratch, node);
