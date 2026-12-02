@@ -1,3 +1,4 @@
+#include "types.h"
 #include "revolution/BTE/stack/include/btm_api.h"
 #include "revolution/BTE/stack/btm/btm_int.h"
 #pragma cplusplus on
@@ -684,15 +685,13 @@ extern "C" void fn_8016C328(void *arg0) {
         virtual void *get(s32);
     };
     struct Entry { u8 b; s32 w; f32 a; f32 c; };
-    /* lbl_803306D0 is the Crush-mode results layout table: its +0x458..+0x4dc slots
-     hold the localized string ids and text-style handles for the two panels. */
-  const char *base = lbl_803306D0;
+    s32 i;
+    const char *base = lbl_803306D0;
     char buf[0x28];
     Cfg *cfg;
     void *obj;
     List *list;
     void *item;
-    s32 i;
     cfg = *(Cfg **)((u8 *)fn_8000AC38() + 0x20);
     if (cfg->has(base + 0x50)) {
         fn_8016CE94((u8 *)arg0 + 8, cfg->getF(base + 0x50));
@@ -712,7 +711,9 @@ extern "C" void fn_8016C328(void *arg0) {
             i = 0;
             goto get;
             do {
-                fn_8016C768((void *)fn_8016CD4C(*(void **)((u8 *)arg0 + 0x18)), item, (u8 *)arg0 + 0x14 + (i & 0));
+                register u8 *temp;
+                temp = (u8 *)arg0;
+                fn_8016C768((void *)fn_8016CD4C(*(void **)(temp + 0x18)), item, temp + 0x14);
                 i++;
 get:
                 item = list->get(i);
@@ -2314,9 +2315,9 @@ extern "C" void fn_8016EFA4(void *arg0, s32 arg1) {
     sp130 = (f64) lbl_805619D0;
     temp_f18 = lbl_805619B0;
     sp148 = (f64) lbl_805619E8;
+    temp_f21 = lbl_805619D4;
     temp_f20 = lbl_80561984;
     sp158 = (f64) lbl_805619F8;
-    temp_f21 = lbl_805619D4;
     temp_f22 = lbl_805619E0;
     sp140 = (f64) lbl_805619E4;
     goto outer_check;
@@ -2472,12 +2473,12 @@ outer_check:
     }
     temp_r22_2 = ((UiLayout8016 *)temp_r28)->lookupDraw(base + 0x6A0);
     fn_8016FD60(&sDC, var_r21);
-    var_r20 = M2C_FIELD(arg0, s32 *, 0x5C);
-    if ((var_r20 > 0) && ((s32) M2C_FIELD(arg0, u8 *, 0x79) == 0)) {
+    temp_r3 = M2C_FIELD(arg0, s32 *, 0x5C);
+    if ((temp_r3 > 0) && ((s32) M2C_FIELD(arg0, u8 *, 0x79) == 0)) {
         temp_f15 = lbl_805619FC;
-        temp_f14 = M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), var_r20 - 1), f32 *, 8);
+        temp_f14 = M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), temp_r3 - 1), f32 *, 8);
         temp_f15_2 = (fn_8016FD58() - temp_f14) - temp_f15;
-        temp_f14 = M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), var_r20 - 1), f32 *, 8);
+        temp_f14 = M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), temp_r3 - 1), f32 *, 8);
         if ((fn_8016FD58() - temp_f14) > lbl_80561980) {
                 if (temp_f15_2 <= lbl_80561A00) {
                 var_r20 -= 1;
