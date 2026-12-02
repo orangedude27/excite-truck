@@ -817,34 +817,39 @@ extern "C" s32 fn_8028B500(void *arg0) {
 extern f32 PSVECMag(f32 *);
 extern f32 fn_80287BC8(f32, f32);
 extern f32 lbl_80564328, lbl_805643A4, lbl_805643A8;
-static inline f32 fn_8028B93C_half(f32 v) { return v * 0.5f; }
+static inline f32 fn_8028B93C_half(f32 v) { return v * lbl_80564328; }
 extern void fn_8028BED4(void *, s32, void *, void *, f32);
 extern s32 lbl_8055F6F0, lbl_8055F6F4;
 #pragma scheduling on
-s32 fn_8028B93C(const f32 *arg0) {
-    f32 dir[3];
-    f32 pos[3];
-    f32 temp_y, temp_z, temp_x;
-    f32 radius;
-    s32 i;
-    f32 x = fn_8028B93C_half(arg0[0]);
-    f32 y = fn_8028B93C_half(arg0[1]);
-    f32 z = fn_8028B93C_half(arg0[2]);
-    dir[0] = x;
-    dir[1] = y;
-    dir[2] = z;
-    radius = lbl_805643A0 * PSVECMag((f32 *)arg0);
-    for (i = 0; i < 2; i++) {
-        temp_z = fn_80287BC8(lbl_805643A4, lbl_805643A8) + arg0[5];
-        temp_y = fn_80287BC8(lbl_805643A4, lbl_805643A8) + arg0[4];
-        temp_x = fn_80287BC8(lbl_805643A4, lbl_805643A8) + arg0[3];
-        pos[1] = temp_y;
-        pos[2] = temp_z;
-        pos[0] = temp_x;
-        fn_8028BED4((void *)*(volatile s32 *)&lbl_8055F6F0, 1, pos, dir, radius);
-        fn_8028BED4((void *)*(volatile s32 *)&lbl_8055F6F4, 1, pos, dir, radius);
-    }
-    return 0x20;
+s32 fn_8028B93C(const f32 *arg0)
+{
+  f32 dir[3];
+  f32 pos[3];
+  f32 temp_y;
+  f32 temp_z;
+  f32 temp_x;
+  f32 radius;
+  s32 i;
+  f32 x = fn_8028B93C_half((0, arg0[0]));
+  f32 y = fn_8028B93C_half(arg0[1]);
+  f32 z = fn_8028B93C_half((0, arg0[2]));
+  dir[0] = x;
+  dir[1] = y;
+  dir[2] = z;
+  radius = lbl_805643A0 * PSVECMag((f32 *) arg0);
+  for (i = 0; i < 2; i++)
+  {
+    temp_z = fn_80287BC8(lbl_805643A4, lbl_805643A8) + arg0[5];
+    temp_y = fn_80287BC8(lbl_805643A4, lbl_805643A8) + arg0[4];
+    temp_x = fn_80287BC8(lbl_805643A4, lbl_805643A8) + arg0[3];
+    pos[1] = temp_y;
+    pos[2] = temp_z;
+    pos[0] = temp_x;
+    fn_8028BED4((void *) (*((volatile s32 *) (&lbl_8055F6F0))), 1, pos, dir, radius);
+    fn_8028BED4((void *) (*((volatile s32 *) (&lbl_8055F6F4))), 1, pos, dir, radius);
+  }
+
+  return 0x20;
 }
 #pragma scheduling invalid_target
 s32 fn_8028BA44(void *arg0) {
