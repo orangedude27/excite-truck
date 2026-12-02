@@ -26297,13 +26297,12 @@ static inline s32 findPaneIndex_800A485C(s32 count, s32 *entry, s32 a, s32 b) {
 static inline s32 findPaneIndexUnrolled_800A485C(s32 count, s32 *entry, s32 a, s32 b) {
     s32 k;
     s32 j = 0;
-    for (k = 0; k < count; k++, entry += 4) {
+    for (k = 0; k < count; entry += 4, j++, k++) {
         if (a == entry[0] && b == entry[1])
             return j;
         j++;
         if (a == entry[2] && b == entry[3])
             return j;
-        j++;
     }
     return -1;
 }
@@ -26322,8 +26321,7 @@ extern "C" void reset_btn__Q210homebutton10HomeButtonFv(void *arg0) {
             s32 *entry=lbl_802F4528;
             s32 count=*(s32*)(self+0xc);
             for(j=0;j<count;entry+=2,j++) {
-                if(i != entry[0]) continue;
-                if(entry[1]==2) goto found;
+                if(i != entry[0]) { } else if(entry[1] == 2) { goto found; }
             }
             j=-1;
 found:
@@ -26344,8 +26342,9 @@ found:
             if(*(s32*)(self+0x18)==0) {
                 s32 *entry=lbl_802F4588;
                 j=0; for(s32 k=0;k<37;k++,entry+=4,j++) {
- if(entry[0]==5 && entry[1]==20) goto found20;
- j++; if(entry[2]==5 && entry[3]==20) goto found20;
+ if(entry[0] != 5) { } else if(entry[1] == 20) { goto found20; }
+ j++;
+ if(entry[2] != 5) { } else if(entry[3] == 20) { goto found20; }
 }
                 j=-1;
 found20:
@@ -26357,8 +26356,9 @@ found20:
         } else {
             s32 *entry=lbl_802F4588;
             j=0; for(s32 k=0;k<37;k++,entry+=4,j++) {
- if(entry[0]==5 && entry[1]==3) goto found3;
- j++; if(entry[2]==5 && entry[3]==3) goto found3;
+ if(entry[0] != 5) { } else if(entry[1] == 3) { goto found3; }
+ j++;
+ if(entry[2] != 5) { } else if(entry[3] == 3) { goto found3; }
 }
             j=-1;
 found3:
