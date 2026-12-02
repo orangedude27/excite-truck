@@ -236,7 +236,7 @@ void fn_80033C8C(void *arg0, short arg1) {
 #undef enable
 }
 
-#pragma opt_strength_reduction on
+#pragma opt_strength_reduction off
 void fn_80033CD8(void *arg0, void *arg1)
 {
   int state;
