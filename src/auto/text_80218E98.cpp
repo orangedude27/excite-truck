@@ -34,6 +34,7 @@ extern "C" s32 fn_80129D90(s32, s32, s32);
 extern "C" s32 fn_80131234(void *);
 extern "C" void fn_80224DDC(void *, f32, f32, f32);
 extern f32 lbl_805634E0;
+extern "C" f32 lbl_805634C4;
 extern "C" s32 lbl_80490920[];
 extern "C" s32 lbl_802F9EE0[];
 extern "C" char lbl_8033D9A4[];
@@ -1892,8 +1893,10 @@ extern "C" void fn_8021AFF4(void *arg0) {
     f32 denom = (f32)(*(s32 *)((u8 *)arg0 + 0x260) - 1);
     f32 half = lbl_805634C4;
     f32 step = (*(f32 *)((u8 *)arg0 + 0x25C) - *(f32 *)((u8 *)arg0 + 0x258)) / denom;
+    f32 temp;
     *(f32 *)*(void **)((u8 *)arg0 + 0x254) += (f32)*(s32 *)((u8 *)arg0 + 0x264) * step;
-    *(f32 *)*(void **)((u8 *)arg0 + 0x254) = step * (f32)(s32)((*(f32 *)*(void **)((u8 *)arg0 + 0x254) / step) + half);
+    temp = *(f32 *)*(void **)((u8 *)arg0 + 0x254) / step;
+    *(f32 *)*(void **)((u8 *)arg0 + 0x254) = step * (f32)(s32)(temp + half);
     if (*(f32 *)*(void **)((u8 *)arg0 + 0x254) < *(f32 *)((u8 *)arg0 + 0x258)) {
         *(f32 *)*(void **)((u8 *)arg0 + 0x254) = *(f32 *)((u8 *)arg0 + 0x258);
     }
@@ -4676,9 +4679,8 @@ extern "C" void fn_8021FC40(void *arg0, s32 arg1) {
     temp_r29 = (s32)((stepf * (**(f32 **)((u8 *)arg0 + 0x250) - *(f32 *)((u8 *)arg0 + 0x248))) /
         (*(f32 *)((u8 *)arg0 + 0x24C) - *(f32 *)((u8 *)arg0 + 0x248)));
 
-    var_r28 = 0;
     temp_r5 = *(s32 **)((u8 *)arg0 + 0x274);
-    if (temp_r5 != 0 && *temp_r5 == *(s32 *)((u8 *)arg0 + 0x278)) { var_r28 = 1; }
+    var_r28 = (temp_r5 != 0 && *temp_r5 == *(s32 *)((u8 *)arg0 + 0x278)) ? 1 : 0;
     if (var_r28 != 0) {
         temp_r31 = *(s32 *)((u8 *)arg0 + 8);
         temp_r30 = *(s32 *)((u8 *)arg0 + 4);
@@ -5641,17 +5643,17 @@ extern "C" void fn_80221F9C(void *arg0, s32 arg1) {
     s32 temp_r29;
     s32 temp_r28;
     s32 var_r27;
-    s32 var_r26;
+    s32 var_r20;
     s32 var_r25;
-    s32 var_r24;
+    unsigned int var_r26;
     s32 temp_r23;
     s32 var_r22;
     void *temp_r21;
-    s32 temp_r20;
-    s32 var_r20;
     s32 temp_r18;
-    s32 var_r18;
-    s32 *items;
+    s32 var_r24;
+    s32 temp_r20;
+    unsigned int var_r18;
+    register s32 *items;
     gxCanvasSwitch(arg1);
     temp_r18 = *(s32 *)((u8 *)arg0 + 4);
     temp_r20 = *(s32 *)((u8 *)arg0 + 8);
@@ -5690,7 +5692,7 @@ outer_body:
     }
     var_r24 += 0x32;
     var_r31 += 0x24;
-    var_r22 += 1;
+    var_r22++;
 outer_check:
     items = *(s32 **)((u8 *)arg0 + 0x244);
     if (var_r22 < items[0x120 / 4])
@@ -7529,7 +7531,6 @@ extern f32 lbl_805634E0;
 extern "C" void *fn_8022553C(void *arg0, void *arg1, void *arg2)
 {
   u8 *obj = (u8 *) arg0;
-  register u8 *ctx = (u8 *) arg2;
   s32 count;
   register s32 offset;
   register s32 row;
@@ -7540,23 +7541,21 @@ extern "C" void *fn_8022553C(void *arg0, void *arg1, void *arg2)
   f32 temp_f3;
   f32 temp_f2;
   f32 temp_f1;
-  ((void (*)(void *, void *)) fn_80218F80)(arg0, ctx);
+  ((void (*)(void *, void *)) fn_80218F80)(arg0, arg2);
   *((s32 *) (obj + 0x244)) = (s32) arg1;
-  offset = *((s32 *) (obj + 0x244));
   *((void **) obj) = lbl_8033E140;
   *((s32 *) (obj + 0x248)) = loadFontTexture((s32) lbl_8033DA84);
   count = 1;
-  if ((*((s32 *) (ctx + 0x9C))) > count)
+  if ((*((s32 *) (((u8 *) arg2) + 0x9C))) > count)
   {
-    count = *((s32 *) (ctx + 0x9C));
+    count = *((s32 *) (((u8 *) arg2) + 0x9C));
   }
   count = (count < 3) ? (count) : (3);
   *((s32 *) (obj + 0x24C)) = count;
-  temp_f4 = (f32) screenWidthPx;
-  temp_f3 = temp_f4 / (-2.0f);
+  temp_f3 = ((f32) screenWidthPx) / (-2.0f);
   *((f32 *) (obj + 0x254)) = temp_f3 + ((f32) (*((s32 *) (obj + 4))));
   temp_f2 = (f32) screenHeightPx;
-  temp_f1 = temp_f2 * 0.5f;
+  temp_f1 = 0.5f * temp_f2;
   *((f32 *) (obj + 0x258)) = temp_f1 - ((f32) (*((s32 *) (obj + 8))));
   *((f32 *) (obj + 0x25C)) = ((f32) fn_80232B70(*((s32 *) (obj + 0x248)))) + 5.0f;
   value = (*((f32 *) (obj + 0x25C))) * ((f32) (*((s32 *) ((*((s32 *) (obj + 0x244))) + 8))));
@@ -7564,11 +7563,11 @@ extern "C" void *fn_8022553C(void *arg0, void *arg1, void *arg2)
   *((f32 *) (obj + 0x260)) = value;
   *((f32 *) (obj + 0x264)) = (*((f32 *) (obj + 0x258))) + half;
   *((f32 *) (obj + 0x268)) = (*((f32 *) (obj + 0x258))) - half;
-  *((s32 *) (obj + 0x278)) = fn_8012850C((void *) ((*((s32 *) (offset + 8))) * 0xC), (const char *) lbl_8033DAEC);
-  count = *((s32 *) (offset + 0xC));
+  frame = 0;
+  *((s32 *) (obj + 0x278)) = fn_8012850C((void *) ((*((s32 *) ((*((s32 *) (obj + 0x244))) + 8))) * 0xC), (const char *) lbl_8033DAEC);
+  count = *((s32 *) ((*((s32 *) (obj + 0x244))) + 0xC));
   offset = count * 0xC;
   row = count;
-  frame = 0;
   while (row < (*((s32 *) ((*((s32 *) (obj + 0x244))) + 8))))
   {
     *((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset)) = (*((f32 *) (obj + 0x258))) - ((*((f32 *) (obj + 0x25C))) * ((f32) frame));
