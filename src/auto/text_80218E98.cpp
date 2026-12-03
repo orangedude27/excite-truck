@@ -34,7 +34,6 @@ extern "C" s32 fn_80129D90(s32, s32, s32);
 extern "C" s32 fn_80131234(void *);
 extern "C" void fn_80224DDC(void *, f32, f32, f32);
 extern f32 lbl_805634E0;
-extern "C" f32 lbl_805634C4;
 extern "C" s32 lbl_80490920[];
 extern "C" s32 lbl_802F9EE0[];
 extern "C" char lbl_8033D9A4[];
@@ -7537,6 +7536,7 @@ extern "C" void *fn_8022553C(void *arg0, void *arg1, void *arg2)
   register s32 frame;
   f32 half;
   f32 value;
+  f32 element;
   f32 temp_f4;
   f32 temp_f3;
   f32 temp_f2;
@@ -7554,9 +7554,7 @@ extern "C" void *fn_8022553C(void *arg0, void *arg1, void *arg2)
   *((s32 *) (obj + 0x24C)) = count;
   temp_f3 = ((f32) screenWidthPx) / (-2.0f);
   *((f32 *) (obj + 0x254)) = temp_f3 + ((f32) (*((s32 *) (obj + 4))));
-  temp_f2 = (f32) screenHeightPx;
-  temp_f1 = 0.5f * temp_f2;
-  *((f32 *) (obj + 0x258)) = temp_f1 - ((f32) (*((s32 *) (obj + 8))));
+  *((f32 *) (obj + 0x258)) = (((f32) screenHeightPx) * 0.5f) - ((f32) (*((s32 *) (obj + 8))));
   *((f32 *) (obj + 0x25C)) = ((f32) fn_80232B70(*((s32 *) (obj + 0x248)))) + 5.0f;
   value = (*((f32 *) (obj + 0x25C))) * ((f32) (*((s32 *) ((*((s32 *) (obj + 0x244))) + 8))));
   half = 0.5f * value;
@@ -7571,9 +7569,10 @@ extern "C" void *fn_8022553C(void *arg0, void *arg1, void *arg2)
   while (row < (*((s32 *) ((*((s32 *) (obj + 0x244))) + 8))))
   {
     *((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset)) = (*((f32 *) (obj + 0x258))) - ((*((f32 *) (obj + 0x25C))) * ((f32) frame));
-    if ((*((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset))) < (*((f32 *) (obj + 0x268))))
+    element = *((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset));
+    if (element < (*((f32 *) (obj + 0x268))))
     {
-      *((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset)) = (*((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset))) + (*((f32 *) (obj + 0x260)));
+      *((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset)) = element + (*((f32 *) (obj + 0x260)));
     }
     frame++;
     row++;
@@ -7588,9 +7587,10 @@ extern "C" void *fn_8022553C(void *arg0, void *arg1, void *arg2)
   while (row < (*((s32 *) ((*((s32 *) (obj + 0x244))) + 0xC))))
   {
     *((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset)) = (*((f32 *) (obj + 0x258))) - ((*((f32 *) (obj + 0x25C))) * ((f32) frame));
-    if ((*((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset))) < (*((f32 *) (obj + 0x268))))
+    element = *((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset));
+    if (element < (*((f32 *) (obj + 0x268))))
     {
-      *((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset)) = (*((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset))) + (*((f32 *) (obj + 0x260)));
+      *((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset)) = element + (*((f32 *) (obj + 0x260)));
     }
     frame++;
     row++;
