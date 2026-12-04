@@ -15390,33 +15390,31 @@ found:
 void gap_config_ind(u16 cid, void *p_cfg) {
 #pragma optimization_level 3
     u8 *conn = lbl_803C3740 + 0xAC;
+    u8 *res;
     u8 i;
     u8 flag;
     for (i = 0; i < 8; i++, conn += 0x60) {
-        if (conn[0] == 0) continue;
-        if (*(u16 *)(conn + 6) != cid) continue;
-        goto found;
+        if (conn[0] != 0 && *(u16 *)(conn + 6) == cid) {
+            res = conn;
+            goto found;
+        }
     }
-    conn = 0;
+    res = 0;
 found:
-    if (conn == 0) return;
-    flag = ((u8 *)p_cfg)[2];
-    if (flag != 0) {
-        u16 value = *(u16 *)((u8 *)p_cfg + 4);
-        if (value > 0x69B)
-            value = 0x69B;
-        *(u16 *)(conn + 0x12) = value;
+    if (res == 0) return;
+    if (((u8 *)p_cfg)[2] == 0 || *(u16 *)((u8 *)p_cfg + 4) > 0x69B) {
+        *(u16 *)(res + 0x12) = 0x69B;
     } else {
-        *(u16 *)(conn + 0x12) = flag;
+        *(u16 *)(res + 0x12) = *(u16 *)((u8 *)p_cfg + 4);
     }
     ((u8 *)p_cfg)[0x20] = 0;
     ((u8 *)p_cfg)[2] = 0;
     *(u16 *)p_cfg = 0;
     L2CA_ConfigRsp(cid, p_cfg);
-    conn[1] |= 2;
-    if (conn[1] & 4) {
-        conn[0] = 4;
-        ((void (*)(u16, u16))*(void **)(conn + 0x20))(*(u16 *)(conn + 4), 0x100);
+    res[1] |= 2;
+    if (res[1] & 4) {
+        res[0] = 4;
+        ((void (*)(u16, u16))*(void **)(res + 0x20))(*(u16 *)(res + 4), 0x100);
     }
 #pragma optimization_level 4
 }
@@ -27535,8 +27533,8 @@ static void process_service_search_attr_req(tCONN_CB *p_ccb, UINT16 trans_num,
         *(UINT16 *)((UINT8 *)p_ccb + 0x476) = 0;
         p_rec = sdp_db_service_search(NULL, &uid_seq);
         while (p_rec != NULL) {
-            attr_seq = attr_seq_sav;
             p_seq_start = p_rsp;
+            attr_seq = attr_seq_sav;
             p_rsp += 3;
             for (xx = 0; xx < attr_seq.num_attr; xx++) {
                 UINT8 *entry = (UINT8 *)&attr_seq + ((UINT32)xx << 2);
@@ -27604,8 +27602,8 @@ static void process_service_search_attr_req(tCONN_CB *p_ccb, UINT16 trans_num,
     p_rsp = p_rsp_param_len + 4;
     memcpy(p_rsp, (UINT8 *)p_ccb + *(UINT16 *)(0x476 + (UINT8 *)p_ccb) + 0x26, len_to_send);
     p_rsp += len_to_send;
-    p_ccb->list_len -= len_to_send;
     *(volatile UINT16 *)((UINT8 *)p_ccb + 0x476) += len_to_send;
+    p_ccb->list_len -= len_to_send;
     if (p_ccb->list_len != 0) {
         p_rsp[0] = 2;
         p_rsp[1] = ((tSDP_CCB_CONT_VIEW *)p_ccb)->cont_offset >> 8;
