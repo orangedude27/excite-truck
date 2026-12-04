@@ -372,7 +372,7 @@ extern "C" void fn_80299338(void *, unsigned int, void *, void *, void *, short)
 extern void *lbl_8055F7C4;
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" int fn_8029833C(void *slotPool, void *param1, void *param2, void *param3, short angle, float value) {
+extern "C" int allocateShadowSlot(void *slotPool, void *param1, void *param2, void *param3, short angle, float value) {
     register int slotIndex;
     short localAngle = angle;
     void *slot = fn_80298868(slotPool);
@@ -1510,7 +1510,7 @@ extern "C" void attachVehicleShadow(void *shadow, int vehicleIdx) {
     ((void (*)(void *, float *, float *, float *, float, float, float))transformShadowAnchor)
         (dest, centre, xEdge, zEdge, anchor[0], anchor[1], anchor[2]);
     *(int *)((char *)dest + 0x40) =
-        ((int (*)(void *, void *, void *, void *, short, float))fn_8029833C)
+        ((int (*)(void *, void *, void *, void *, short, float))allocateShadowSlot)
         (lbl_8055F7C0, centre, xEdge, zEdge, *(short *)((char *)vehicle + 0x30), lbl_80564608);
 }
 extern "C" void transformShadowAnchor(float*, float*, float*, float*, float, float, float);
