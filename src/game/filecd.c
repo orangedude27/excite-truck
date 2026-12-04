@@ -55,7 +55,7 @@ public:
     virtual int create(void *owner, char *path);        // 0x0C fn_802E4070: "create not supported"
     virtual void *open(void *owner, char *path);        // 0x10 fn_802E40A0
     virtual int openWritable(void *owner, char *path);  // 0x14 fn_802E4250: "open writable not supported"
-    virtual int openAtEnd(void *owner, char *path);     // 0x18 fn_802E4280: opens, then seeks to the end
+    virtual int openAtEnd(void *owner, char *path);     // 0x18 FileDisk_open: opens, then seeks to the end
     virtual void close(void *file);                     // 0x1C FileCd_close: releases the node
     virtual void report(void);                          // 0x20 fn_802E442C: OSReport("%s") with no argument
     virtual int flush(void);                            // 0x24 FileCd_flush: nothing to flush on a disc
@@ -291,7 +291,7 @@ extern int DVDGetCurrentDir(char **, char *);
 // Open "path" from the DVD as a FileDisk node taken from the fdo pool, seed its
 // vtable/owner, strip a leading ".\\" or "\", fetch its info block, then seek to
 // end of file. Invalid nodes are released again; always returns 0.
-extern "C" int fn_802E4280(void *owner, char *path) {
+extern "C" int FileDisk_open(void *owner, char *path) {
     char pathBuf[0x100];
     FileDisk *disk;
     char *pathStart;
