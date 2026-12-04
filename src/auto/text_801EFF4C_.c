@@ -508,31 +508,34 @@ extern "C" void releaseValueFile(void *);
 extern "C" void readWheelModLods(void *, void *, char *);
 extern "C" void loadWheelLodTable(void *, void *);
 extern "C" void initWheelMod(int, const char *);
-extern "C" void initWheelMod(int arg0, const char *arg1) {
-    class Fn801F08ACResource {
+extern "C" void initWheelMod(int wheel, const char *className) {
+    /* The parsed "<class>.val" file: sub-resource lookup and key tests. */
+    class WheelClassResource {
     public:
-        virtual void *lookup(const char *);
+        virtual void *lookup(const char *name); /* 0x08: a sub-resource, or 0 when absent */
         virtual void unused();
-        virtual int has(const char *);
+        virtual int has(const char *name);      /* 0x10: whether the file holds the key */
     };
 
     char nameBuffer[0x20];
-    Fn801F08ACResource *resource;
-    /* Initializes a wheel/class record from a named resource (dimensions, sections, optional data). */
-    strncpy((char *)arg0, arg1, 0x10);
-    *(char *)(arg0 + 0xF) = 0;
-    sprintf(nameBuffer, (const char *)&wheelmod_val_file_fmt, arg1);
+    WheelClassResource *resource;
+    /* Initialize a detached-wheel record from a wheel class: copy the name, require
+     * "<class>.val", then fill in dimensions, the lod table, the models and the
+     * optional "shadow" LOD table (its entry count is zeroed when the key is absent). */
+    strncpy((char *)wheel, className, 0x10);
+    *(char *)(wheel + 0xF) = 0;
+    sprintf(nameBuffer, (const char *)&wheelmod_val_file_fmt, className);
     if (fn_8012C33C(nameBuffer) == 0) {
-        Abend_Panic(wheelmod_invalid_class_msg, arg1);
+        Abend_Panic(wheelmod_invalid_class_msg, className);
     }
-    resource = (Fn801F08ACResource *)getValueFile(nameBuffer);
-    readWheelModDimensions((void *)arg0, resource->lookup(wheelmod_key_dimensions));
-    readWheelModLods((void *)arg0, resource->lookup((const char *)&wheelmod_key_lod), nameBuffer);
-    ((void (*)(void *, void *))loadWheelModels)((void *)arg0, resource->lookup((const char *)&wheelmod_key_model));
+    resource = (WheelClassResource *)getValueFile(nameBuffer);
+    readWheelModDimensions((void *)wheel, resource->lookup(wheelmod_key_dimensions));
+    readWheelModLods((void *)wheel, resource->lookup((const char *)&wheelmod_key_lod), nameBuffer);
+    ((void (*)(void *, void *))loadWheelModels)((void *)wheel, resource->lookup((const char *)&wheelmod_key_model));
     if (resource->has((const char *)&wheelmod_key_shadow) != 0) {
-        loadWheelLodTable((char *)arg0 + 0xEC, resource->lookup((const char *)&wheelmod_key_shadow));
+        loadWheelLodTable((char *)wheel + 0xEC, resource->lookup((const char *)&wheelmod_key_shadow));
     } else {
-        *(int *)(arg0 + 0x12C) = 0;
+        *(int *)(wheel + 0x12C) = 0; /* the shadow table's count, at 0xEC + 0x40 */
     }
     releaseValueFile(resource);
 }
