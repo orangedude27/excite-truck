@@ -1563,7 +1563,7 @@ int fn_80248C94(void *arg0, int arg1) {
 #define FADE_ROUND     lbl_805638D8 /* 0.5f, added for round-to-nearest */
 extern float lbl_805638D0, lbl_805638D4, lbl_805638D8;
 extern s32 fn_802C942C(s32);
-void fn_80248CD8(void *effect)
+void updateFadeOverlay(void *effect)
 {
   register s32 elapsed;
   s32 duration;
