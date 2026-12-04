@@ -58,7 +58,7 @@ typedef struct RoadSndParamDir Dir_8020CA3C;
 #pragma cplusplus reset
 
 /* Road-sound module start-up hook, empty in this build.  The bootstrap init
- * fn_80004B5C calls it once among the other subsystem starts (just after
+ * InitGameMenuSubsystems calls it once among the other subsystem starts (just after
  * fn_802789A8), and its teardown fn_80004CB4 calls the matching empty
  * shutdown hook fn_8020CA34; the third empty hook fn_8020CA38 is called by
  * fn_8000AA38 when it releases the sound/UI state.  Nothing to do here: the

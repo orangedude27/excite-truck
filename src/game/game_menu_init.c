@@ -48,7 +48,7 @@ extern void fn_80129BF8(void);
 extern void fn_80265D4C(void);
 extern void ProbeEventMenus(void) DECOMP_DONT_INLINE;
 extern void fn_80004E20(void);
-extern void fn_80004B5C(void);
+extern void InitGameMenuSubsystems(void);
 extern void fn_80004CB4(void);
 
 extern void fn_8020A634(void);
@@ -297,7 +297,7 @@ int fn_80004D64(char* args) {
     return 1;
 }
 
-/* Initialize the game/menu subsystems in boot order (core services, resources/UI, audio/DSP, game modules), register the scene callbacks, then finalize setup; paired with fn_80004CB4's shutdown. */ void fn_80004B5C(void) {
+/* Initialize the game/menu subsystems in boot order (core services, resources/UI, audio/DSP, game modules), register the scene callbacks, then finalize setup; paired with fn_80004CB4's shutdown. */ void InitGameMenuSubsystems(void) {
     /* Runs the main game/menu initialization sequence: core subsystems, resources/UI,
        audio/DSP, game modules, then registers scene/callback handlers and finalizes setup. */
     void* menuData = lbl_802FAEA0;
@@ -433,7 +433,7 @@ int resolveMenuEntry(const char *menuName)
     /* Run the main application loop iteration, dispatching to the active game/menu mode. */
     fn_80265D48();
     fn_80129BD4();
-    fn_80004B5C();
+    InitGameMenuSubsystems();
     Abend_Log(lbl_802FAFE0, fn_80004E20);
     if (fn_80019B6C() != 0) {
         fn_801E78A0();
