@@ -186,6 +186,7 @@ void fn_80279D40(void *arg0, int arg1)
 #pragma pop
 
 #pragma push
+#pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 void fn_80279F58(void *arg0, void *arg1)
