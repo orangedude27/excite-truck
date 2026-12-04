@@ -677,7 +677,7 @@ s32 fn_8023A8B0(void) {
     return 0;
 }
 
-__declspec(section ".data") extern s32 lbl_80341290;
+__declspec(section ".data") extern s32 gStringMultiCustomName;
 extern void *operatorNewArray(s32,s32 *);
 #pragma push
 #pragma small_data off
@@ -699,7 +699,7 @@ void *constructStringMultiCustom(register void *arg0, register s32 arg1, registe
         (*(s32 *)((char *)arg0 + 0x14))++;
     } while (va_arg(ap, s32) != 0);
     va_end(ap);
-    *(s32 **)((char *)arg0 + 0x10) = operatorNewArray(*(s32 *)((char *)arg0 + 0x14) * 4, &lbl_80341290);
+    *(s32 **)((char *)arg0 + 0x10) = operatorNewArray(*(s32 *)((char *)arg0 + 0x14) * 4, &gStringMultiCustomName);
     va_start(ap, arg2);
     offset = 0;
     do {
