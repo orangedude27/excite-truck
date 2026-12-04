@@ -14,11 +14,8 @@ extern int lbl_8055EF00, lbl_8055EF04;
 DECL_SECTION(".sdata") extern char lbl_8055EF50[];
 extern float lbl_80563434, lbl_80563450, lbl_80563454;
 typedef struct Obj80215CF4 { char pad[0x400]; } Obj80215CF4;
-#pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
-#pragma push
-#pragma peephole off
 extern "C" void fn_80215CF4(void) {
     register unsigned int zero;
     register char *base = lbl_80490510;
