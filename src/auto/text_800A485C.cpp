@@ -4627,26 +4627,26 @@ extern "C" s32 VFiPFENT_ITER_seek(void *iter, s32 grow) {
 __declspec(section ".sdata") extern const char lbl_805591F0[], lbl_805591F4[];
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, s32 arg4, s32 *arg5) {
+extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, s32 *arg5) {
     extern s32 VFiPFSTR_StrCmp(void *, s32);
     extern s32 VFiPFENT_LoadLFNEntryFieldsFromBuf(void *, void *);
     extern s32 VFiPFENT_loadEntryNumericFieldsFromBuf(void *, void *);
     extern u8 VFiPFENT_CalcCheckSum(u8 *);
     extern s32 VFiPFENT_ITER_IsAtLogicalEnd(void *);
     extern void VFiPFPATH_getLongNameformShortName(void *, void *, s32);
-    extern s32 VFiPFPATH_transformInUnicode(s16 *, s32, s32);
+    extern s32 VFiPFPATH_transformInUnicode(s16 *, s32);
     extern s32 fn_800AA4EC(void *, void *);
-    extern s32 VFiPFENT_ITER_seek(void *, s32);
+    extern s32 fn_800AB378(void *, s32);
     extern s32 fn_800AC4AC(void *, s32);
     extern s32 fn_800B3754(s32, s32 *, s32);
-    extern s32 VFiPFFSTR_ParsePathNumber(s32, s32 *);
-    extern s32 readVolumeData(void *, u8 *, u32, u32, u32, u32 *, s32);
+    extern s32 fn_800B5070(s32, s32 *);
+    extern s32 fn_800B5324(void *, u8 *, u32, u32, u32, u32 *, s32);
     extern const char lbl_805591F0[];
     extern const char lbl_805591F4[];
     u8 nameBuf[16];
     s32 sp14;
     u32 sp10, spC, sp8;
-    u32 var_r23;
+    s32 var_r23;
     s32 var_r30;
     u8 var_r27, var_r28;
     s32 prev, steps, big, attempt, value, tmp;
@@ -4673,9 +4673,9 @@ extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, s32 arg4, 
     ((u8 *)arg1)[0x20C] = 0;
     *(s16 *)arg1 = 0;
     if ((*(u32 *)((const u8 *)lbl_803D2140 + 0x60) & 2) == 2) {
-        var_r23 = VFiPFFSTR_ParsePathNumber(arg2, &sp14);
+        var_r23 = fn_800B5070(arg2, &sp14);
     }
-    if (var_r23 == 1) {
+    if ((u32)var_r23 == 1) {
         vol = *(void **)(self + 0x3C);
         steps = sp14 - 1;
         prev = *(s32 *)self;
@@ -4686,16 +4686,16 @@ extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, s32 arg4, 
         *(u8 *)(self + 0x6C) = shift;
         *(s16 *)(self + 0x4A) = (s16)(big - 1);
         *(s32 *)self = steps;
-        attempt = VFiPFENT_ITER_seek(self, 0);
+        attempt = fn_800AB378(self, 0);
         var_r23 = attempt;
         if (attempt != 0) {
             *(s32 *)self = prev;
-            VFiPFENT_ITER_seek(self, 0);
+            fn_800AB378(self, 0);
         } else {
             if ((u32)(*(s32 *)(self + 0x44) + 0x10000) == 0xFFFF) {
                 value = 0x10;
             } else {
-                value = readVolumeData(*(void **)(self + 4), self + 0x4C, *(u32 *)(self + 0x44), *(u16 *)(self + 0x48), 0x20, &sp10, 0);
+                value = fn_800B5324(*(void **)(self + 4), self + 0x4C, *(u32 *)(self + 0x44), *(u16 *)(self + 0x48), 0x20, &sp10, 0);
                 tmp = 0x11;
                 if (sp10 == 0x20) {
                     tmp = value;
@@ -4722,16 +4722,16 @@ loop_16:
                 *(u8 *)(self + 0x6C) = shift;
                 *(s16 *)(self + 0x4A) = (s16)(big - 1);
                 *(s32 *)self = sp14;
-                attempt = VFiPFENT_ITER_seek(self, 0);
+                attempt = fn_800AB378(self, 0);
                 var_r23 = attempt;
                 if (attempt != 0) {
                     *(s32 *)self = prev;
-                    VFiPFENT_ITER_seek(self, 0);
+                    fn_800AB378(self, 0);
                 } else {
                     if ((u32)(*(s32 *)(self + 0x44) + 0x10000) == 0xFFFF) {
                         value = 0x10;
                     } else {
-                        value = readVolumeData(*(void **)(self + 4), self + 0x4C, *(u32 *)(self + 0x44), *(u16 *)(self + 0x48), 0x20, &spC, 0);
+                        value = fn_800B5324(*(void **)(self + 4), self + 0x4C, *(u32 *)(self + 0x44), *(u16 *)(self + 0x48), 0x20, &spC, 0);
                         tmp = 0x11;
                         if (spC == 0x20) {
                             tmp = value;
@@ -4747,11 +4747,10 @@ loop_16:
                 if (flag == 0) {
                     flag = 0x40;
                 }
-                var_r23 = 0;
                 if ((var_r27 & 0x80) != 0) {
-                    want = var_r27 & 0x7F;
-                    mask = var_r28 & 0x7F;
-                    if (((want != 0) && (want != (want & flag))) || ((mask != 0) && (mask == (mask & flag)))) {
+                    var_r27 &= 0x7F;
+                    var_r28 &= 0x7F;
+                    if (((var_r27 != 0) && (var_r27 != (var_r27 & flag))) || ((var_r28 != 0) && (var_r28 == (var_r28 & flag)))) {
                         var_r23 = -1;
                     }
                 } else if ((var_r27 != 0x7F) && (flag != var_r27) && ((!(flag & var_r27)) || (flag & var_r28))) {
@@ -4810,7 +4809,7 @@ loop_106_body:
             if (((var_r27 != 0) && (var_r27 != (var_r27 & flag))) || ((var_r28 != 0) && (var_r28 == (var_r28 & flag)))) {
                 var_r30 = -1;
             }
-        } else if ((var_r27 != 0x7F) && (flag != var_r27) && ((!(flag & var_r27)) || (flag & var_r28))) {
+        } else if ((var_r27 != 0x7F) && ((u32)flag != var_r27) && ((!(flag & var_r27)) || (flag & var_r28))) {
             var_r30 = -1;
         }
         if (var_r30 == -1) {
@@ -4836,12 +4835,12 @@ loop_106_body:
         }
         if (fn_800B3754((s32)((u8 *)arg1 + 0x20E), (s32 *)arg2, 0) != 0) {
             if ((self[0x58] & 0x18) != 0) {
-                s32 rem;
+                
                 VFiPFPATH_getLongNameformShortName((void *)((u8 *)arg1 + 0x20E), nameBuf, self[0x58]);
-                len = VFiPFPATH_transformInUnicode((s16 *)arg1, (s32)nameBuf, 0);
+                len = VFiPFPATH_transformInUnicode((s16 *)arg1, (s32)nameBuf);
                 chunks = len / 13;
-                rem = len % 13;
-                ((u8 *)arg1)[0x20A] = (u8)(chunks + (rem != 0));
+                var_r23 = len % 13;
+                ((u8 *)arg1)[0x20A] = (u8)(chunks + (var_r23 != 0));
                 ((u8 *)arg1)[0x20C] = ((u8 (*)(u8 *))VFiPFENT_CalcCheckSum)((u8 *)arg1);
                 ((u8 *)arg1)[0x20B] = 1;
             }
@@ -4861,23 +4860,23 @@ loop_106_body:
 block_98:
     prev = *(s32 *)self;
     *(s32 *)self = prev + 1;
-    attempt = VFiPFENT_ITER_seek(self, 0);
+    attempt = fn_800AB378(self, 0);
     if (attempt != 0) {
         *(s32 *)self = prev;
-        VFiPFENT_ITER_seek(self, 0);
+        fn_800AB378(self, 0);
         value = attempt;
     } else {
         if ((u32)(*(s32 *)(self + 0x44) + 0x10000) == 0xFFFF) {
             value = 0x10;
         } else {
-            value = readVolumeData(*(void **)(self + 4), self + 0x4C, *(u32 *)(self + 0x44), *(u16 *)(self + 0x48), 0x20, &sp8, 0);
+            value = fn_800B5324(*(void **)(self + 4), self + 0x4C, *(u32 *)(self + 0x44), *(u16 *)(self + 0x48), 0x20, &sp8, 0);
             tmp = 0x11;
             if (sp8 == 0x20) {
                 tmp = value;
             }
             value = tmp;
         }
-        value = value & ((s32)(-value | value) >> 31);
+        value = (s32)value & ((s32)(-value | value) >> 31);
     }
     var_r30 = value & ((s32)(-value | value) >> 31);
 loop_106_check:
@@ -5647,7 +5646,7 @@ block_21:
     startCluster = cluster;
     result = ((s32 (*)(void *, s32, void **, s32 *))VFiPFCACHE_ClaimPage)(volume, -1, &fatPage, &pageIndex);
     if (result != 0) return result;
-    result = VFiPFFAT_ReadClusterSector(volume, fatPage, cluster);
+    result = fn_800ACA5C(volume, fatPage, cluster);
     if (result != 0) {
         VFiPFCACHE_FreeFATPage_800A8E10(volume, fatPage);
         return result;
