@@ -432,7 +432,7 @@ extern "C" void fn_802175F0(void *menuGroup, int screenX, int screenY) {
 #pragma scheduling on
 /* Forwards a pointer-release event to the held widget in group-local coordinates,
  * then clears the held-widget pointer. */
-extern "C" void fn_802176D4(void *menuGroup, int screenX, int screenY) {
+extern "C" void UiGroup_PointerUpAlt(void *menuGroup, int screenX, int screenY) {
     class HeldWidget {
     public:
         virtual void v0();
