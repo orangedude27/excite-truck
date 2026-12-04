@@ -901,7 +901,7 @@ extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, cons
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
 #pragma scheduling invalid_target
-void sortCarsByPlayerDistance(void)
+/* For each car snapshot, find the minimum speed-scaled squared distance to any racer's entry position, record {snapshot, index, best, flag} in sCarDistanceRecords, and sort the records by that distance. */ void sortCarsByPlayerDistance(void)
 {
   struct Pair
   {
@@ -917,16 +917,16 @@ void sortCarsByPlayerDistance(void)
   } local[4];
   struct Entry *source;
   s32 ids[4];
-  u8 *current;
+  u8 *snapshot;
   s32 count;
-  u8 *result;
-  struct Entry *other;
-  s32 *otherId;
+  u8 *record;
+  struct Entry *racer;
+  s32 *racerId;
   struct Entry *entry;
   s32 *id;
   s32 i;
-  s32 i_b;
-  u8 *currentVector;
+  s32 playerIdx;
+  u8 *snapshotPos;
   s32 flag;
   s32 j;
   f32 scale;
@@ -937,9 +937,9 @@ void sortCarsByPlayerDistance(void)
   count = GetRacerCount();
   entry = local;
   id = ids;
-  for (i_b = 0; i_b < count; i_b++)
+  for (playerIdx = 0; playerIdx < count; playerIdx++)
   {
-    source = (struct Entry *) fn_801E8718(i_b);
+    source = (struct Entry *) fn_801E8718(playerIdx);
     entry->first[0] = source->first[0];
     entry->first[1] = source->first[1];
     entry->first[2] = source->first[2];
@@ -947,41 +947,41 @@ void sortCarsByPlayerDistance(void)
     entry->word8 = source->word8;
     entry->vecpair = source->vecpair;
     entry->last = source->last;
-    *id = GetPlayerCarIndex(i_b);
+    *id = GetPlayerCarIndex(playerIdx);
     entry++;
     id++;
   }
 
-  result = sCarDistanceRecords;
+  record = sCarDistanceRecords;
   for (i = 0; i < (*((s32 *) (sCarSnapshotPool + 4))); i++)
   {
-    current = (u8 *) GetCarSnapshot(i);
-    currentVector = current + 0x24;
+    snapshot = (u8 *) GetCarSnapshot(i);
+    snapshotPos = snapshot + 0x24;
     scale = GetPlayerSpeed(0);
     scaleSquared = scale * scale;
-    distance = PSVECSquareDistance(currentVector, &local[0].vecpair);
+    distance = PSVECSquareDistance(snapshotPos, &local[0].vecpair);
     best = distance * scaleSquared;
     flag = (i != ids[0]) || (GetPlayerEntryFlag(0) != 0);
-    other = &local[1];
-    otherId = ids + 1;
+    racer = &local[1];
+    racerId = ids + 1;
     j = 1;
     while ((flag != 0) && (j < count))
     {
       scale = GetPlayerSpeed(j);
       scaleSquared = scale * scale;
-      distance = PSVECSquareDistance(currentVector, &other->vecpair);
+      distance = PSVECSquareDistance(snapshotPos, &racer->vecpair);
       candidate = distance * scaleSquared;
       best = (best < candidate) ? (best) : (candidate);
-      flag = (i != (*otherId)) || (GetPlayerEntryFlag(j) != 0);
-      other++;
-      otherId++;
+      flag = (i != (*racerId)) || (GetPlayerEntryFlag(j) != 0);
+      racer++;
+      racerId++;
       j++;
     }
-    *((s32 *) result) = (s32) current;
-    *((s32 *) (result + 4)) = i;
-    *((f32 *) (result + 8)) = best;
-    result[0xC] = flag;
-    result += 0x10;
+    *((s32 *) record) = (s32) snapshot;
+    *((s32 *) (record + 4)) = i;
+    *((f32 *) (record + 8)) = best;
+    record[0xC] = flag;
+    record += 0x10;
   }
 
   if (source->first || count)
