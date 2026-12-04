@@ -1040,7 +1040,7 @@ extern f64 lbl_80560390;
 #pragma dont_inline on
 #pragma use_lmw_stmw off
 /* Draws per-participant progress bars in the results/progress UI. */
-void drawCarProgressBars(void *arg0) {
+/* Draw per-car progress bars in the race HUD: for each car record compute its normalized progress (delta per frame scaled by frame count) and place a bar via fn_8001529C. */ void drawCarProgressBars(void *arg0) {
     f32 selected;
     f32 delta;
     f32 total;
@@ -1051,7 +1051,7 @@ void drawCarProgressBars(void *arg0) {
     s32 resultIndex;
     void *entry;
     void *record;
-    f32 amount;
+    f32 progress;
     if (*(s32 *)((u8 *)lbl_8055D350 + 0x18) == 1) {
         selected = lbl_805603C0;
     } else {
@@ -1066,11 +1066,11 @@ void drawCarProgressBars(void *arg0) {
     while (index < fn_801EA994()) {
         record = fn_801EA9A0(index);
         entry = *(void **)((u8 *)record + 8);
-        amount = lbl_80560360;
+        progress = lbl_80560360;
         record = fn_801EA9A0(index);
         value = *(s32 *)((u8 *)record + 0x1C);
         if (value > 0) {
-            amount = (*(f32 *)((u8 *)entry + 0x2C8) +
+            progress = (*(f32 *)((u8 *)entry + 0x2C8) +
                       (f32)(value - 1) * delta) / total;
         }
         record = fn_801EA9A0(index);
@@ -1080,7 +1080,7 @@ void drawCarProgressBars(void *arg0) {
         } else {
             resultIndex = -1;
         }
-        fn_8001529C(arg0, (u32)resultIndex, amount, lbl_805603C4,
+        fn_8001529C(arg0, (u32)resultIndex, progress, lbl_805603C4,
                     selected, lbl_805603C8, lbl_805603B4);
         index++;
     }
