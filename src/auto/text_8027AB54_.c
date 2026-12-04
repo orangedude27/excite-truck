@@ -13,8 +13,6 @@ extern void fn_8027AA08(void);
 extern unsigned char lbl_804A21E8[];
 __declspec(section ".sdata") extern unsigned char lbl_8055F628[];
 extern int lbl_8055F630;
-#pragma push
-#pragma scheduling invalid_target
 void fn_8027AB54(void) {
     register unsigned int *base asm("r29") = (unsigned int *)lbl_804A21E8;
     register unsigned int zero asm("r30");
