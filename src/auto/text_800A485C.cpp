@@ -529,7 +529,7 @@ extern "C" s32 fn_800BAA8C(s32, void *);
   }
 extern "C" void fn_800B36D4(s32 arg0);
 extern "C" s32 fn_800B6004(void *);
-extern "C" void fn_800B783C(void *arg0);
+extern "C" void vfLockRelease(void *arg0);
 extern "C" s32 fn_800B77C0(void *arg0);
 extern "C" s32 VFiPFVOL_UpdateMountState(void *arg0);
 extern "C" s32 fn_800A53C0(void *);
@@ -3786,7 +3786,7 @@ extern "C" s32 fn_800A9A4C(void *arg0, s32 arg1, s32 arg2) {
     fn_800B77C0((u8 *)vol + 0x1F90);
     result = VFiPFVOL_UpdateMountState(vol);
     if (result != 0) {
-        fn_800B783C((void *)((volatile u8 *)vol + 0x1F90));
+        vfLockRelease((void *)((volatile u8 *)vol + 0x1F90));
         vfManagerBlock[16] = result;
         *(s32 *)((u8 *)vol + 0x1F80) = result;
         return result;
@@ -3797,7 +3797,7 @@ extern "C" s32 fn_800A9A4C(void *arg0, s32 arg1, s32 arg2) {
         vfManagerBlock[16] = result;
         *(s32 *)((u8 *)vol + 0x1F80) = result;
     }
-    fn_800B783C((void *)((volatile u8 *)vol + 0x1F90));
+    vfLockRelease((void *)((volatile u8 *)vol + 0x1F90));
     return result;
 }
 #pragma dont_inline reset
@@ -3817,7 +3817,7 @@ extern "C" void *fn_800A9B0C(void *fileArg) {
     fn_800B77C0((u8 *)volume + 0x1F90);
     result = VFiPFVOL_UpdateMountState(volume);
     if (result != 0) {
-        fn_800B783C((u8 *)volume + 0x1F90);
+        vfLockRelease((u8 *)volume + 0x1F90);
         vfManagerBlock[16] = result;
         *(s32 *)((u8 *)volume + 0x1F80) = result;
         return (void *)result;
@@ -3827,7 +3827,7 @@ extern "C" void *fn_800A9B0C(void *fileArg) {
         vfManagerBlock[16] = result;
         *(s32 *)((u8 *)volume + 0x1F80) = result;
     }
-    fn_800B783C((u8 *)volume + 0x1F90);
+    vfLockRelease((u8 *)volume + 0x1F90);
     return (void *)result;
 }
 #pragma pop
@@ -4437,7 +4437,7 @@ finish:
     result = (s32)vfManagerBlock;
     fn_800B77C0((void *)(result + 0x64));
     vfSetVolumeName(arg0, lbl_8031B168);
-    fn_800B783C((void *)(result + 0x64));
+    vfLockRelease((void *)(result + 0x64));
     return 0;
 }
 
@@ -8909,10 +8909,10 @@ extern "C" void VFiPFFILE_FinalizeAllFiles(u8 *volume) {
 #define VF_CACHE_ACTIVE             2U    /* the page cache has been set up */
 
 /* The volume lock's two halves: fn_800B77C0 takes it (counting recursions and
- * remembering which thread holds it) and fn_800B783C drops it, waking the next
+ * remembering which thread holds it) and vfLockRelease drops it, waking the next
  * waiter when the count reaches zero. */
 #define VFiPFLOCK_Acquire           fn_800B77C0
-#define VFiPFLOCK_Release           fn_800B783C
+#define VFiPFLOCK_Release           vfLockRelease
 #define VFiPFTHREAD_GetCurrentThread(outThread) ((s32 (*)(u32 *))fn_800B7EAC)(outThread)
 
 enum {
@@ -9033,7 +9033,7 @@ extern "C" FN786C_RET fn_800B786C(void *);
     fn_800B77C0(volume + 0x1F90);
     status = fn_800B6004(volume);
     if (status != 0 && (status != VF_ERR_WRITE_PROTECTED || VF_HANDLE_MODE(file) != VF_MODE_WRITE)) {
-        fn_800B783C(volume + 0x1F90);
+        vfLockRelease(volume + 0x1F90);
         VF_LAST_ERROR = status;
         VF_VOL_ERROR(volume) = status;
         return (void *)status;
@@ -9041,7 +9041,7 @@ extern "C" FN786C_RET fn_800B786C(void *);
 
     if ((VF_STREAM_FLAGS(VF_HANDLE_STREAM(file)) & VF_STREAM_IN_USE) == 0 ||
         (VF_STREAM_FLAGS(VF_HANDLE_STREAM(file)) & VF_STREAM_OPEN) == 0) {
-        fn_800B783C(volume + 0x1F90);
+        vfLockRelease(volume + 0x1F90);
         VF_LAST_ERROR = VF_ERR_BAD_REQUEST;
         VF_VOL_ERROR(volume) = VF_ERR_BAD_REQUEST;
         return (void *)VF_ERR_BAD_REQUEST;
@@ -9121,7 +9121,7 @@ queued_write:
     {
         u8 *lock = volume + 0x1F90;
         VF_VOL_PAGE_OWNER(volume) = 0;
-        fn_800B783C(lock);
+        vfLockRelease(lock);
     }
     return (void *)result;
 }
@@ -9140,7 +9140,7 @@ extern "C" s32 fn_800B1EB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     fn_800B77C0((u8 *)file + 0x1F90);
     result = VFiPFVOL_UpdateMountState(file);
     if (result != 0) {
-        fn_800B783C((void *)((volatile u8 *)file + 0x1F90));
+        vfLockRelease((void *)((volatile u8 *)file + 0x1F90));
         vfManagerBlock[16] = result;
         *(s32 *)((u8 *)file + 0x1F80) = result;
         return result;
@@ -9148,7 +9148,7 @@ extern "C" s32 fn_800B1EB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     fs = *(void **)((u8 *)arg3 + 8);
     flags = *(s32 *)fs;
     if ((flags & 1) == 0 || (flags & 2) == 0) {
-        fn_800B783C((void *)((volatile u8 *)file + 0x1F90));
+        vfLockRelease((void *)((volatile u8 *)file + 0x1F90));
         vfManagerBlock[16] = 0x26;
         *(s32 *)((u8 *)file + 0x1F80) = 0x26;
         return 0x26;
@@ -9165,7 +9165,7 @@ extern "C" s32 fn_800B1EB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
         *(s32 *)((u8 *)fs + 0x1F80) = result;
         *(s32 *)((u8 *)arg3 + 0x18) = result;
     }
-    fn_800B783C((void *)((volatile u8 *)file + 0x1F90));
+    vfLockRelease((void *)((volatile u8 *)file + 0x1F90));
     return temp;
 }
 
@@ -10605,7 +10605,7 @@ extern "C" Fn800A4B78Ret fn_800A4B78(u16 *, u16 *);
 extern "C" s32 VFiPFSTR_StrCmp(void *, s32);
 extern "C" VFT_RET VFiPFPATH_transformFromUnicodeToNormal(u16 *, u16 *);
 extern "C" s32 fn_800B77C0(void *);
-extern "C" void fn_800B783C(void *);
+extern "C" void vfLockRelease(void *);
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559224[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055922C[]; }
 #pragma opt_lifetimes off
@@ -10638,7 +10638,7 @@ extern "C" void fn_800B4BD8(char *arg0, u16 *arg1, void *arg2) {
         ctrl->flags = (ctrl->flags & ~3) | 1;
         VFiPFPATH_transformFromUnicodeToNormal((u16 *)arg0, arg1);
         ctrl->flags = (ctrl->flags & ~3) | 2;
-        fn_800B783C(ctrl->data);
+        vfLockRelease(ctrl->data);
         return;
     }
     VFiPFPATH_transformFromUnicodeToNormal((u16 *)arg0, arg1);
@@ -11570,7 +11570,7 @@ extern "C" s32 fn_800B6200(void *arg0, void *arg1) {
             *(CacheSlotData *)arg1 = slots[0].data;
         }
     }
-    fn_800B783C((u8 *)vfManagerBlock + 0x64);
+    vfLockRelease((u8 *)vfManagerBlock + 0x64);
     return 0;
 }
 #pragma unroll reset
@@ -11615,7 +11615,7 @@ extern "C" s32 fn_800B63FC(void) {
             }
         } else result = vfManagerBlock[2];
     }
-    fn_800B783C(&vfManagerBlock[25]);
+    vfLockRelease(&vfManagerBlock[25]);
     return result;
 }
 #pragma opt_propagation reset
@@ -11625,10 +11625,10 @@ extern "C" void *fn_800B65A0(s8 driveLetter) {
     s16 index = (s16)(fn_800A485C(driveLetter) - 0x41);
     fn_800B77C0((void *)(vfManagerBlock + 0x19));
     if (index < 0 || index >= 0x1A) {
-        fn_800B783C((void *)(vfManagerBlock + 0x19));
+        vfLockRelease((void *)(vfManagerBlock + 0x19));
         return 0;
     }
-    fn_800B783C((void *)(vfManagerBlock + 0x19));
+    vfLockRelease((void *)(vfManagerBlock + 0x19));
     return (u8 *)vfManagerBlock + index * 0x1FC8 + 0xA0;
 }
 
@@ -11703,7 +11703,7 @@ extern "C" s32 fn_800A53F8(void *);
     driver->letter = 0;
     fn_800B77C0(base + 0x64);
     if (name != 0 && fn_800B94EC((s32)name, result) != 0) {
-        fn_800B783C(base + 0x64);
+        vfLockRelease(base + 0x64);
         *(s32 *)(base + 0x40) = VF_ERR_NAME;
         return VF_ERR_NAME;
     }
@@ -11716,7 +11716,7 @@ extern "C" s32 fn_800A53F8(void *);
     }
     if (slot_index < 0 || slot_index >= VF_MAX_VOLUMES ||
         VF_ATTACHED_DEVICES < 0 || VF_ATTACHED_DEVICES >= VF_MAX_VOLUMES) {
-        fn_800B783C(VF_LOCK);
+        vfLockRelease(VF_LOCK);
         VF_LAST_ERROR = VF_ERR_NO_SLOT;
         return VF_ERR_NO_SLOT;
     }
@@ -11741,7 +11741,7 @@ extern "C" s32 fn_800A53F8(void *);
         result = 0;
     }
     if (result != 0) {
-        fn_800B783C(VF_LOCK);
+        vfLockRelease(VF_LOCK);
         VF_LAST_ERROR = result;
         return result;
     }
@@ -11771,14 +11771,14 @@ clear_mount_pending:
         if (error != 0) {
             VF_LAST_ERROR = error;
             slot->error = error;
-            fn_800B783C(VF_LOCK);
+            vfLockRelease(VF_LOCK);
             return 0;
         }
         driver->flags |= 2;
         goto done;
     }
 done:
-    fn_800B783C(VF_LOCK);
+    vfLockRelease(VF_LOCK);
     return 0;
 }
 #pragma pop
@@ -11808,10 +11808,10 @@ s32 mountDriveByLetter(s8 driveLetter) {
     vf = (u8 *)vfManagerBlock;
     fn_800B77C0(vf + 0x64);
     if (driveIndex < 0 || driveIndex >= 0x1A) {
-        fn_800B783C((u8 *)vfManagerBlock + 0x64);
+        vfLockRelease((u8 *)vfManagerBlock + 0x64);
         volume = 0;
     } else {
-        fn_800B783C(vf + 0x64);
+        vfLockRelease(vf + 0x64);
         volumeSlot = (u32)vf + driveIndex * 0x1FC8;
         volume = (Entry *)(volumeSlot + 0xA0);
     }
@@ -11841,7 +11841,7 @@ check_result:
         goto clear_flags;
     }
     vfOut = (u8 *)vfManagerBlock;
-    fn_800B783C(vfOut + 0x64);
+    vfLockRelease(vfOut + 0x64);
     *(s32 *)(vfOut + 0x40) = mountResult;
     result = mountResult;
     volume->result = mountResult;
@@ -11851,7 +11851,7 @@ clear_flags:
     vfState = (u8 *)vfManagerBlock;
     result = *(s32 *)(vfState + 0x30);
     *(s32 *)(vfState + 0x30) = result - 1;
-    fn_800B783C(vfState + 0x64);
+    vfLockRelease(vfState + 0x64);
     return 0;
 }
 
@@ -11883,10 +11883,10 @@ extern "C" s32 fn_800B5B94(void *, s32);
     vol = (u8 *)vfManagerBlock;
     fn_800B77C0(vol + 0x64);
     if ((index < 0) || (index >= 0x1A)) {
-        fn_800B783C((u8 *)vfManagerBlock + 0x64);
+        vfLockRelease((u8 *)vfManagerBlock + 0x64);
         vol = 0;
     } else {
-        fn_800B783C(vol + 0x64);
+        vfLockRelease(vol + 0x64);
         slot_address = (u32)vol + (index * 0x1FC8);
         vol = (u8 *)(slot_address + 0xA0);
     }
@@ -11958,13 +11958,13 @@ done:
         error = 0;
     }
     if (error != 0) {
-        fn_800B783C(vol + 0x1F90);
+        vfLockRelease(vol + 0x1F90);
         VF_LAST_ERROR = error;
         VF_VOLUME(vol)->error = error;
         return error;
     }
     if (!(VF_VOLUME(vol)->flags & VF_VOL_MOUNTED)) {
-        fn_800B783C(vol + 0x1F90);
+        vfLockRelease(vol + 0x1F90);
         return 0;
     }
     if ((VF_VOLUME(vol)->openFiles != 0) || (VF_VOLUME(vol)->openDirs != 0)) {
@@ -11972,7 +11972,7 @@ done:
         VF_LAST_ERROR = VF_ERR_IN_USE;
         VF_VOLUME(vol)->error = VF_ERR_IN_USE;
         if (!(force & 1)) {
-            fn_800B783C(vol + 0x1F90);
+            vfLockRelease(vol + 0x1F90);
             return VF_ERR_IN_USE;
         }
     }
@@ -11984,7 +11984,7 @@ done:
         if (!(force & 1))
             result = unmount_result;
     }
-    fn_800B783C(vol + 0x1F90);
+    vfLockRelease(vol + 0x1F90);
     return result;
 }
 
@@ -12420,7 +12420,7 @@ extern "C" s32 fn_800B77C0(void *lock) {
 
 /* Release a recursive volume lock: drop the recursion count and, on the last
  * release, clear the owner thread and signal the lock's semaphore. */
-extern "C" void fn_800B783C(void *lock) {
+extern "C" void vfLockRelease(void *lock) {
     extern s32 fn_800B8048(s32);
     if (--*(s32 *)((u8 *)lock + PF_LOCK_COUNT_OFFSET) == 0) {
         *(s32 *)((u8 *)lock + PF_LOCK_OWNER_OFFSET) = 0;
@@ -22901,8 +22901,8 @@ void nw4hbm::lyt::AnimTransformBasic::Animate(unsigned long arg1, nw4hbm::lyt::P
                 u16 found = fn_800D4138(item + *(s32 *)(item + 8), *(u16 *)(item + 4), frame);
                 itemOffsets += 4;
                 itemIndex++;
-                u8 flags = *((u8 *)arg2 + 0xCF);
-                *((u8 *)arg2 + 0xCF) = (flags & 0x7F) | (u8)(((-(s32)found | found) >> 30) << 7);
+                struct PaneFlags { u8 pad : 7; u8 visible : 1; };
+                ((PaneFlags *)((u8 *)arg2 + 0xCF))->visible = (found != 0);
             }
             break;
         }
