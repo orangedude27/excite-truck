@@ -3333,7 +3333,7 @@ extern "C" void fn_800A90F8(void *volume, s32 sector) {
     VFiPFCACHE_SearchForPage((s32)volume, *(s32 *)((u8 *)volume + 0x1634), sector);
 }
 
-extern "C" s32 fn_800A9104(void *volume) {
+extern "C" s32 vfFlushFatPages(void *volume) {
     /* Flush this volume's in-use cache pages and pass back the first error code. */
     s32 result = ((s32 (*)(void *, s32))fn_800A8AD4)(volume, *(s32 *)((u8 *)volume + 0x1630));
     return result & ((s32)(-result | result) >> 31);
@@ -7234,7 +7234,7 @@ static inline s32 FatSetEndMark(void *ctx, s32 idx, u32 value) {
         break;
     }
     if (result != 0) return result;
-    result = ((s32 (*)(void *))fn_800A9104)(volume);
+    result = ((s32 (*)(void *))vfFlushFatPages)(volume);
     return result & ((s32)(-result | result) >> 31);
 }
 
@@ -7278,7 +7278,7 @@ extern "C" s32 vfClearRootDirectory(void *volume) {
         break;
     }
     if (result != 0) return result;
-    result = ((s32 (*)(void *))fn_800A9104)(volume);
+    result = ((s32 (*)(void *))vfFlushFatPages)(volume);
     if (result != 0) return result;
     result = ((AcquirePage)(s32 (*)(s32, void **, s32 *, s32, s32 *))vfClaimCachePage)(volume, -1, &page, &pageIndex);
     if (result != 0) return result;
@@ -9096,7 +9096,7 @@ queued_write:
         VF_HANDLE_ERROR(file) = result;
     } else {
         if (VF_VOL_CACHE_FLAGS(volume) & VF_CACHE_ACTIVE) {
-            result = ((s32 (*)(void *))fn_800A9104)(volume);
+            result = ((s32 (*)(void *))vfFlushFatPages)(volume);
             if (result != 0) {
                 VF_LAST_ERROR = result;
                 VF_VOL_ERROR(VF_STREAM_ENTRY_VOLUME(VF_HANDLE_STREAM(file))) = result;
