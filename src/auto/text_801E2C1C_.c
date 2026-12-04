@@ -307,23 +307,20 @@ void fn_801E323C(s32 *handle) {
 }
 
 #pragma push
-#pragma processor 750
-#pragma scheduling invalid_target
 #pragma opt_propagation off
 void fn_801E3284(void *out, void *in, s32 arg2) {
-    struct Pair { s32 x[2]; };
+    struct Matrix { s32 m[9]; };
+    struct Vector { s32 v[3]; };
+    struct Transform { struct Matrix m; struct Vector v; };
     struct Locals {
-        union {
-            s32 sp8[12];
-            struct { s32 pad[9]; s32 sp2c[3]; } overlap;
-        } result;
-        s32 sp38[9];
-        s32 sp5c[3];
-        s32 sp68[12];
+        struct Transform result;
+        struct Matrix mat1;
+        struct Vector vec1;
+        struct Transform parent;
     } local;
     void *next = *(void **)((u8 *)in + 4);
     if (next != 0) {
-        fn_801E3284(local.sp68, next, arg2);
+        fn_801E3284(&local.parent, next, arg2);
     } else {
         s32 *src = (s32 *)arg2;
         register s32 a11;
@@ -338,24 +335,21 @@ void fn_801E3284(void *out, void *in, s32 arg2) {
         register s32 a2;
         register s32 a1;
         register s32 a0;
-        a0=src[0]; a1=src[1]; a2=src[2]; a3=src[3];
+        s32 temp;
+        temp = src[0];
+        a0=temp; a1=src[1]; a2=src[2]; a3=src[3];
         a4=src[4]; a5=src[5]; a6=src[6]; a7=src[7];
         a8=src[8]; a9=src[9]; a10=src[10]; a11=src[11];
-        local.sp68[0]=a0; local.sp68[1]=a1; local.sp68[2]=a2; local.sp68[3]=a3;
-        local.sp68[4]=a4; local.sp68[5]=a5; local.sp68[6]=a6; local.sp68[7]=a7;
-        local.sp68[8]=a8; local.sp68[9]=a9; local.sp68[10]=a10; local.sp68[11]=a11;
+        ((s32 *)&local.parent)[0]=a0; ((s32 *)&local.parent)[1]=a1; ((s32 *)&local.parent)[2]=a2; ((s32 *)&local.parent)[3]=a3;
+        ((s32 *)&local.parent)[4]=a4; ((s32 *)&local.parent)[5]=a5; ((s32 *)&local.parent)[6]=a6; ((s32 *)&local.parent)[7]=a7;
+        ((s32 *)&local.parent)[8]=a8; ((s32 *)&local.parent)[9]=a9; ((s32 *)&local.parent)[10]=a10; ((s32 *)&local.parent)[11]=a11;
     }
-    fn_801BFD34(local.sp5c, (u8 *)in + 0x5C, local.sp68);
-    fn_80015B20(local.sp38, (u8 *)in + 0x38, local.sp68);
-    fn_801BFD34(local.result.overlap.sp2c, (u8 *)in + 0x2C, local.sp38);
-    fn_80015B20(local.result.sp8, (u8 *)in + 8, local.sp38);
-    *(struct Pair *)((u8 *)out + 0x00) = *(struct Pair *)((u8 *)local.result.sp8 + 0x00);
-    *(struct Pair *)((u8 *)out + 0x08) = *(struct Pair *)((u8 *)local.result.sp8 + 0x08);
-    *(struct Pair *)((u8 *)out + 0x10) = *(struct Pair *)((u8 *)local.result.sp8 + 0x10);
-    *(struct Pair *)((u8 *)out + 0x18) = *(struct Pair *)((u8 *)local.result.sp8 + 0x18);
-    ((s32 *)out)[8] = local.result.sp8[8];
-    *(struct Pair *)((u8 *)out + 0x24) = *(struct Pair *)((u8 *)local.result.sp8 + 0x24);
-    ((s32 *)out)[11] = local.result.sp8[11];
+    fn_801BFD34(&local.vec1, (u8 *)in + 0x5C, &local.parent);
+    fn_80015B20(&local.mat1, (u8 *)in + 0x38, &local.parent);
+    fn_801BFD34(&local.result.v, (u8 *)in + 0x2C, &local.mat1);
+    fn_80015B20(&local.result.m, (u8 *)in + 8, &local.mat1);
+    ((struct Transform *)out)->m = local.result.m;
+    ((struct Transform *)out)->v = local.result.v;
 }
 #pragma pop
 void fn_801E33E4(void *outTransform, void *node) {
