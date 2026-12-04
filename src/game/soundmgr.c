@@ -109,7 +109,6 @@ void fn_80207960(void) {
 #pragma dont_inline reset
 
 #pragma push
-#pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" void *fn_80207990(void *arg0, void *arg1) {
     struct Slot {
@@ -161,13 +160,11 @@ extern "C" void *fn_80207990(void *arg0, void *arg1) {
     object->count = 0;
     object->callback = arg1;
     memset(object->cleared5C, 0, 0x30);
-    source = lbl_802F9E4C;
-    vector1 = lbl_804891F8;
     object->field5 = 0;
     vector2 = lbl_80489228;
     zero = 0.0f;
     one = 1.0f;
-    vector1[1] = zero;
+    (vector1 = lbl_804891F8)[1] = zero;
     vector1[0] = one;
     vector1[2] = zero;
     vector1[3] = zero;
@@ -183,6 +180,7 @@ extern "C" void *fn_80207990(void *arg0, void *arg1) {
     vector2[1] = zero;
     vector2[2] = zero;
     object->flag8C = 1;
+    source = lbl_802F9E4C;
     values[0] = *source++;
     values[1] = *source++;
     values[2] = *source++;
