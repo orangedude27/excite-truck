@@ -125,52 +125,62 @@ void fn_80139B5C(void *point, int polygon) {
     fn_80139B70(polygon, x, y);
 }
 
-extern float lbl_80561410;
-int fn_80139B70(int arg0, float arg1, float arg2) {
-    volatile float *p;
-    int count;
-    int result;
-    int i;
-    float th;
-    float v0;
-    float v1;
-    float v2;
-    float v3;
-
-    count = *(int *)arg0;
-    p = (volatile float *)(arg0 + 8);
-    result = 0;
+extern const float lbl_80561410;
+int fn_80139B70(int arg0, float arg1, float arg2)
+{
+  volatile float *p;
+  int count;
+  int result;
+  int i;
+  float th;
+  float v0;
+  float v2;
+  float v1;
+  float v3;
+  count = *((int *) arg0);
+  p = (volatile float *) (arg0 + ((((8 & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu));
+  result = 0;
+  do
+  {
     th = lbl_80561410;
-    for (i = 0; i < count; p += 2, i++) {
-        float y0 = p[1];
-        int next = i + 1;
-        int index = next % count;
-        volatile float *q = (volatile float *)(arg0 + index * 8);
-        float y1 = q[3];
-        unsigned int rising = y0 < y1;
-
-        if (rising) {
-            if (arg2 < y0 || arg2 > y1) continue;
-        } else if (arg2 < y1 || arg2 > y0) continue;
-
+    for (i = 0; i < count; p += 2, i++)
+    {
+      float y0 = p[1];
+      int next = i + 1;
+      int index = next % count;
+      volatile float *q = (volatile float *) (arg0 + (index * 8));
+      float y1 = q[3];
+      unsigned int rising = y0 < y1;
+      if (rising)
+      {
+        if ((arg2 < y0) || (arg2 > y1))
         {
-            float x0 = p[0];
-            float x1 = q[2];
-            float v[4];
-            float dx = x1 - x0;
-            float y0b = p[1];
-            float y1b = q[3];
-            v[0] = arg1 - x0;
-            v[1] = arg2 - y0b;
-            v[2] = y1b - y0b;
-            v[3] = -dx;
-            v1 = v[1];
-            v2 = v[2];
-            v3 = v[3];
-            if (rising == (v2 * (v0 = v[0]) + v3 * v1 < th)) result++;
+          continue;
         }
+      }
+      else
+        if ((arg2 < y1) || (arg2 > y0))
+      {
+        continue;
+      }
+      {
+        float x0 = p[0];
+        float x1 = q[2];
+        float v[4];
+        float dx = x1 - x0;
+        float y0b = p[1];
+        float y1b = q[3];
+        v[0] = arg1 - x0; v[1] = arg2 - y0b; v[2] = (0, y1b - y0b); v[3] = -dx; v0 = v[0]; v1 = v[1]; v2 = v[2]; v3 = (0, v[3]);
+        if (rising == (((v3 * v1) + (v2 * v0)) < th))
+        {
+          result++;
+        }
+      }
     }
+
     return result & 1;
+  }
+  while (0);
 }
 
 extern float lbl_80561414;
