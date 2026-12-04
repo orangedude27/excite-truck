@@ -1520,7 +1520,7 @@ void fn_802D07E4(char* arg0, int arg1) {
     register int count;
     register unsigned char *dst;
     if ((int)lbl_8055D0B8 >= 0) {
-        fn_802E30C8(lbl_8034C0EC);
+        do { fn_802E30C8(lbl_8034C0EC); } while (0);
         lbl_8055D0B8 = lbl_8055D0BC * lbl_8055D0C0;
         return;
     }
@@ -1617,37 +1617,23 @@ void fn_802D0910(int tex, int x, int y, int width, int height, int tileSize) {
 
 #pragma use_lmw_stmw on
 void fn_802D0914(int arg0, short arg1, short arg2) {
-    extern int File_writeExact(int, unsigned char *, int, int, int, int, int, int);
+    extern int File_writeExact(int, unsigned char *, int);
     unsigned char buffer[0x12];
-    register s32 first = arg0;
-    unsigned char b15, b13, b11, b9, b8;
-    memset(buffer, 0, 0x12);
+    memset(buffer, 0, sizeof(buffer));
     *(unsigned short *)(buffer + 8) = 0;
     *(unsigned short *)(buffer + 10) = 0;
     *(unsigned short *)(buffer + 12) = arg1;
     *(unsigned short *)(buffer + 14) = arg2;
-    arg1 = buffer[12];
-    b13 = buffer[13];
-    b8 = buffer[8];
-    b9 = buffer[9];
-    arg0 = buffer[10];
-    b11 = buffer[11];
-    arg2 = buffer[14];
     buffer[0] = 0;
-    b15 = buffer[15];
-    buffer[2] = 2;
     buffer[1] = 0;
+    buffer[2] = 2;
     buffer[16] = 0x18;
     buffer[17] = 0;
-    buffer[8] = b9;
-    buffer[9] = b8;
-    buffer[10] = b11;
-    buffer[11] = arg0;
-    buffer[12] = b13;
-    buffer[13] = arg1;
-    buffer[14] = b15;
-    buffer[15] = (u32)arg2;
-    File_writeExact(first, buffer, 0x12, b13, b11, b9, 0x18, 2);
+    { unsigned char t = buffer[8]; buffer[8] = buffer[9]; buffer[9] = t; }
+    { unsigned char t = buffer[10]; buffer[10] = buffer[11]; buffer[11] = t; }
+    { unsigned char t = buffer[12]; buffer[12] = buffer[13]; buffer[13] = t; }
+    { unsigned char t = buffer[14]; buffer[14] = buffer[15]; buffer[15] = t; }
+    File_writeExact(arg0, buffer, sizeof(buffer));
 }
 /* No-op hook in the tiled movie renderer (fn_802D09E8): called when its tile
    counter has been reset to -1 (movie playback stopped); nothing to clean up. */
