@@ -3309,10 +3309,6 @@ u8 fn_80062458(void) {
  * 5, 6) only asks the Bluetooth device manager to stop before the same alarm,
  * callback and WUD shutdown.  Both paths run at most once (_reset). */
 BOOL fn_8005D0DC(BOOL final, s32 event) {
-    #define WUDGetStatus          fn_8006A940 /* library status, WUD block +0x688 */
-    #define WUDSetHidRecvCallback fn_8006ADC4 /* debug-prints its own name */
-    #define WUDShutdown           fn_8006A81C /* idem; re-arms the WUD alarm */
-    #define BtaDmStop             fn_80073EA4 /* post the BTA DM request event */
     s32 i;
     void *pDev;
     WUDLibStatus status;
@@ -5963,88 +5959,104 @@ void fn_80064B1C(s32 chan, void* data) {
 }
 
 // fn_80064F64: WPAD data processing
-void fn_80064F64(s32 chan, void* data) {
-    const char* strBase = (const char*)lbl_80312338;
-    WPADCB* pCB;
-    volatile u8* pBuf;
-    u32 offset;
-    u8 type;
-    u8 ext;
-    s32 enabled;
-    u16 rptLen;
-    s32 sd;
-    s32 cb_8B8;
-    WPADCallback callback;
-    u8* p;
-    u8 dataLen;
-    s16 pos;
+void fn_80064F64(s32 chan, void *data)
+{
+  const char *strBase = (const char *) lbl_80312338;
+  register WPADCB *pCB asm("r29");
+  register u32 offset asm("r5");
+  register u8 type asm("r4");
+  register u8 ext asm("r3");
+  register s32 enabled asm("r28");
+  register volatile u8 *pBuf asm("r27");
+  register u16 rptLen asm("r31");
+  register s32 sd asm("r23");
+  register s32 cb_8B8 asm("r26");
+  register WPADCallback callback asm("r12");
+  u8 *p;
+  u8 dataLen;
+  s32 pos;
+  enabled = OSDisableInterrupts();
+  pCB = lbl_8038F4F0[(u8) chan];
+  pBuf = (((volatile u8 *) pCB) - (-((*((u8 *) (((u8 *) pCB) + 0x806))) * 0x60))) + 0xA0;
+  for (offset = 0; offset < 96; offset++)
+  {
+    pBuf[offset] = 0;
+  }
 
-    enabled = OSDisableInterrupts();
-    pCB = lbl_8038F4F0[(u8)chan];
-    pBuf = (volatile u8*)pCB + *(u8*)((u8*)pCB + 0x806) * 0x60 + 0xA0;
-    for (offset = 0; offset < 96; offset++) {
-        pBuf[offset] = 0;
+  p = (u8 *) data;
+  *((u16 *) pBuf) = (((u16) p[1]) | (((u16) p[2]) << 8)) & 0x9F1F;
+  type = p[3];
+  ext = p[4];
+  dataLen = (u8) ((p[3] >> 4) + 1);
+  rptLen = ((u16) p[5]) | ((((((((((((u16) p[4]) << 8) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF);
+  if ((p[3] & 0x0F) != 0)
+  {
+    DBPrintf_80068D68(strBase + 0x384);
+    *((s32 *) (((u8 *) pCB) + 0x8BC)) = -1;
+    callback = *((WPADCallback *) (((u8 *) pCB) + 0x7DC));
+    if (callback)
+    {
+      callback(chan, -3);
+      *((WPADCallback *) (((u8 *) pCB) + 0x7DC)) = 0;
+      *((s32 *) (((u8 *) pCB) + 0x7FC)) = 0;
     }
-    p = (u8*)data;
-    *(u16*)pBuf = ((u16)p[1] | ((u16)p[2] << 8)) & 0x9F1F;
-    type = p[3];
-    ext = p[4];
-    dataLen = (u8)((p[3] >> 4) + 1);
-    rptLen = (u16)p[5] | ((u16)p[4] << 8);
-    if (((p[3] & 0x0F) != 0)) {
-        DBPrintf_80068D68(strBase + 0x384, type, ext);
-        *(s32*)((u8*)pCB + 0x8BC) = -1;
-        callback = *(WPADCallback*)((u8*)pCB + 0x7DC);
-        if (callback) {
-            callback(chan, -3);
-            *(WPADCallback*)((u8*)pCB + 0x7DC) = 0;
-            *(s32*)((u8*)pCB + 0x7FC) = 0;
-        }
+  }
+  p = (u8 *) data;
+  cb_8B8 = *((s32 *) (((u8 *) pCB) + 0x8B8));
+  cb_8B8 = (u16) cb_8B8;
+  pos = (s16) (rptLen - cb_8B8);
+  if ((((u32) ((u16) rptLen)) >= ((u32) cb_8B8)) && (((u16) rptLen) <= (cb_8B8 + (*((u16 *) (((u8 *) pCB) + 0x8C0))))))
+  {
+    memcpy((*((u8 **) (((u8 *) pCB) + 0x8B4))) + pos, p + 6, dataLen);
+    if ((cb_8B8 + (*((u16 *) (((u8 *) pCB) + 0x8C0)))) == (((u16) rptLen) + dataLen))
+    {
+      DBPrintf_80068D68(strBase + 0x39C, *((s32 *) (((u8 *) pCB) + 0x8B8)));
+      DBPrintf_80068D68(strBase + 0x3B0, *((u16 *) (((u8 *) pCB) + 0x8C0)));
     }
-    p = (u8*)data;
-    cb_8B8 = *(s32*)((u8*)pCB + 0x8B8);
-    cb_8B8 = (u16)cb_8B8;
-    pos = (s16)(rptLen - cb_8B8);
-    if ((u32)(u16)rptLen >= (u32)cb_8B8 && (u16)rptLen <= cb_8B8 + *(u16*)((u8*)pCB + 0x8C0)) {
-        memcpy(*(u8**)((u8*)pCB + 0x8B4) + pos, p + 6, dataLen);
-        if (cb_8B8 + *(u16*)((u8*)pCB + 0x8C0) == (u16)rptLen + dataLen) {
-            DBPrintf_80068D68(strBase + 0x39C, *(s32*)((u8*)pCB + 0x8B8));
-            DBPrintf_80068D68(strBase + 0x3B0, *(u16*)((u8*)pCB + 0x8C0));
+    cb_8B8 = *((s32 *) (((u8 *) pCB) + 0x8B8));
+    sd = ((*((s32 *) (((u8 *) pCB) + 0x8BC))) < 0) ? (-3) : (0);
+    if (cb_8B8 == 0)
+    {
+      if ((*((s32 *) (((u8 *) pCB) + 0x820))) != 0)
+      {
+        if ((((u32) cb_8B8) == 0x176C) && ((*((volatile s32 *) (((u8 *) pCB) + 0x820))) == 1))
+        {
+          getDevConfig(chan, sd, (WPADStatus *) pBuf, data);
         }
-        cb_8B8 = *(s32*)((u8*)pCB + 0x8B8);
-        sd = *(s32*)((u8*)pCB + 0x8BC) < 0 ? -3 : 0;
-        if (cb_8B8 == 0) {
-            if (*(s32*)((u8*)pCB + 0x820) != 0) {
-                if ((u32)cb_8B8 == 0x176C && *(volatile s32*)((u8*)pCB + 0x820) == 1) {
-                    getDevConfig(chan, sd, (WPADStatus*)pBuf, data);
-                }
-            }
-            if (*(s32*)((u8*)pCB + 0x8B8) == 0x04A40020) {
-                parseExtConfig(chan, sd);
-            }
-            if (*(s32*)((u8*)pCB + 0x8B8) == 0x04A400FE) {
-                fn_80064740(chan, sd);
-            }
-            if (*(u32*)((u8*)pCB + 0x8B8) == 0x2A) {
-                getGameInfo(chan, sd, 0);
-            }
-            if (*(u32*)((u8*)pCB + 0x8B8) == 0x62) {
-                getGameInfo(chan, sd, 1);
-            }
-        }
-        callback = *(WPADCallback*)((u8*)pCB + 0x7DC);
-        if (callback) {
-            callback(chan, sd);
-            *(WPADCallback*)((u8*)pCB + 0x7DC) = 0;
-            *(s32*)((u8*)pCB + 0x7FC) = 0;
-        }
-    } else {
-        DBPrintf_80068D68(strBase + 0x3C0);
+      }
+      if ((*((s32 *) (((u8 *) pCB) + 0x8B8))) == 0x04A40020)
+      {
+        fn_80064278(chan, sd);
+      }
+      if ((*((s32 *) (((u8 *) pCB) + 0x8B8))) == 0x04A400FE)
+      {
+        fn_80064740(chan, sd);
+      }
+      if ((*((u32 *) (((u8 *) pCB) + 0x8B8))) == 0x2A)
+      {
+        getGameInfo(chan, sd, 0);
+      }
+      if ((*((u32 *) (((u8 *) pCB) + 0x8B8))) == 0x62)
+      {
+        getGameInfo(chan, sd, 1);
+      }
     }
-    *(s8*)(pBuf + 0x29) = -2;
-    pBuf[0x28] = *((u8*)pCB + 0x801);
-    *((u8*)pCB + 0x806) = (u8)((u32)__cntlzw(*((u8*)pCB + 0x806)) >> 5);
-    OSRestoreInterrupts(enabled);
+    callback = *((WPADCallback *) (((u8 *) pCB) + 0x7DC));
+    if (callback)
+    {
+      callback(chan, sd);
+      *((WPADCallback *) (((u8 *) pCB) + 0x7DC)) = 0;
+      *((s32 *) (((u8 *) pCB) + 0x7FC)) = 0;
+    }
+  }
+  else
+  {
+    DBPrintf_80068D68(strBase + 0x3C0);
+  }
+  *((s8 *) (pBuf + 0x29)) = -2;
+  pBuf[0x28] = *(((u8 *) pCB) + 0x801);
+  *(((u8 *) pCB) + 0x806) = (u8) (((u32) __cntlzw(*(((u8 *) pCB) + 0x806))) >> 5);
+  OSRestoreInterrupts(enabled);
 }
 
 // Decode a core-button (no accelerometer) input report from the remote on
