@@ -3294,7 +3294,7 @@ u8 fn_80062458(void) {
     return lbl_8055DC19;
 }
 
-// WPADShutdownHandler: WUD initialization helper
+// WPADShutdownHandler: torn down once on OS shutdown/restart events (see below).
 #pragma push
 #pragma opt_propagation off
 /* WPAD's registered shutdown handler (the OSShutdownFunctionInfo at
