@@ -128,7 +128,7 @@ extern f32 lbl_80564920;
 extern char lbl_8055CC30[4];
 extern s32 fn_801CF064(void);
 extern s32 fn_801EA994(void);
-extern s32 fn_801E866C(s32);
+extern s32 GetPlayerCarIndex(s32);
 extern s32 fn_8027AA48(void);
 extern void *fn_8027ABF8(s32);
 extern s32 fn_8027AC50(void);
@@ -282,7 +282,7 @@ s32 fn_802A7E08(s32 *arg0, s32 *arg1) {
 
     for (i = 0; i < fn_801EA994(); cursor++, i++) {
         carIndex = *cursor;
-        if (carIndex == fn_801E866C(-1)) {
+        if (carIndex == GetPlayerCarIndex(-1)) {
             continue;
         }
 
@@ -328,7 +328,7 @@ s32 fn_802A7E08(s32 *arg0, s32 *arg1) {
             alpha = (alpha > zero) ? alpha : zero;
             team = car->team;
             teamFade = one + alpha * slope;
-            myTeam = ((struct CarRecord *)((void *(*)(int))fn_801EA9A0)(fn_801E866C(-1)))->team;
+            myTeam = ((struct CarRecord *)((void *(*)(int))fn_801EA9A0)(GetPlayerCarIndex(-1)))->team;
 
             fn_8027ABF8(myTeam);
             if (fn_8027AC50() != 0) {

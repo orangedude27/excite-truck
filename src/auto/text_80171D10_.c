@@ -233,11 +233,10 @@ extern float lbl_80561A3C, lbl_80561A40;
 #pragma processor 750
 #pragma use_lmw_stmw off
 int fn_80171EF8(const void *arg0, const void *arg1) {
-#pragma scheduling invalid_target
     struct Frame {
         float coords[2];
-        volatile float savedY;
         volatile float savedX;
+        volatile float savedY;
         double point;
     } f;
     float dx;
@@ -247,58 +246,69 @@ int fn_80171EF8(const void *arg0, const void *arg1) {
     float limit;
     float step;
     float t;
-    dx = ((const float *)arg0)[0] - ((const float *)arg1)[0];
     dy = ((const float *)arg0)[1] - ((const float *)arg1)[1];
-    sum = dy * dy + dx * dx;
-    f.savedX = dx;
+    dx = ((const float *)arg0)[0] - ((const float *)arg1)[0];
+    sum = dx * dx + dy * dy;
     f.savedY = dy;
+    f.savedX = dx;
     distance = (float)fn_8002F234(sum);
     step = lbl_80561A3C / distance;
     limit = lbl_80561A40 - step;
     t = step;
-    while (t < limit) {
-        float y1 = ((const float *)arg1)[1];
-        float y0 = ((const float *)arg0)[1];
-        float x1 = ((const float *)arg1)[0];
-        float x0 = ((const float *)arg0)[0];
-        f.coords[0] = x0 + (x1 - x0) * t;
-        f.coords[1] = y0 + (y1 - y0) * t;
+    goto check;
+    do {
+        f.coords[1] = ((const float *)arg0)[1] + (((const float *)arg1)[1] - ((const float *)arg0)[1]) * t;
+        f.coords[0] = ((const float *)arg0)[0] + (((const float *)arg1)[0] - ((const float *)arg0)[0]) * t;
         f.point = *(double *)f.coords;
         if (fn_80171E3C(&f.point) == 0)
             return 0;
         t += step;
-    }
+    check:
+        ;
+    } while (t < limit);
     return 1;
 }
 
 #pragma push
 #pragma processor 750
-unsigned long long fn_80171FF0(void *arg0, int arg1, float angle, float step) {
-    extern float lbl_80561A44, lbl_80561A48;
-    extern float randFloatInRange(int, float, float);
-    extern double cos(double);
-    extern double sin(double);
-    extern int fn_80171E3C(void *);
-    float zero;
-    float pos[2];
-    float off[2];
-    float rad, c, s;
-    zero = lbl_80561A44;
-    while (arg1-- > 0) {
-        off[0] = angle;
-        off[1] = zero;
-        rad = randFloatInRange(3, zero, lbl_80561A48);
-        c = (float)cos(rad);
-        s = (float)sin(rad);
-        off[1] = off[0] * s + off[1] * c;
-        off[0] = off[0] * c - zero * s;
-        pos[1] = *((float *)arg0 + 1) + off[1];
-        pos[0] = *(float *)arg0 + off[0];
-        if (fn_80171E3C(pos) != 0)
-            break;
-        angle += step;
+unsigned long long fn_80171FF0(void *arg0, int arg1, float angle, float step)
+{
+  extern float fn_80129DC4(int, float, float);
+  extern double cos(double);
+  extern int fn_80171E3C(void *);
+  extern float lbl_80561A44;
+  extern float lbl_80561A48;
+  float pos[2];
+  extern double sin(double);
+  float off[2];
+  float rad;
+  float c;
+  float zero;
+  float s;
+  float temp2;
+  zero = lbl_80561A44;
+  while ((arg1--) > 0)
+  {
+    float temp;
+    off[0] = angle;
+    off[1] = zero;
+    rad = fn_80129DC4(3, zero, lbl_80561A48);
+    c = (float) cos(rad);
+    s = (float) sin(rad);
+    temp2 = off[1];
+    off[1] = (off[0] * s) + (temp2 * c);
+    temp = *(((float *) arg0) + 1);
+    pos[1] = temp + off[1];
+    off[0] = (angle * c) - (s * zero);
+    pos[0] = (*((float *) arg0)) + off[0];
+    if (fn_80171E3C(pos) != 0)
+    {
+      break;
     }
-    return *(unsigned long long *)pos;
+    angle += step;
+  }
+
+  return *((unsigned long long *) pos);
 }
 #pragma push
 #pragma processor 750
@@ -1803,12 +1813,12 @@ extern "C" void fn_801746D0(int *arg0, int *arg1, int arg2) {
 #pragma cplusplus reset
 /* When the race timer is below zero (lbl_80561A44) and not paused, draws the
    target marker (fn_8017248C) above every active opponent car (all slots except
-   the local player's car from fn_801E866C(-1) that pass virtual check f6). */
+   the local player's car from GetPlayerCarIndex(-1) that pass virtual check f6). */
 void fn_80174794(void **crushMaster) {
     extern float fn_801B306C(void);
     extern int isTipsOverlayShown(void);
     extern int fn_801EA994(void);
-    extern int fn_801E866C(int);
+    extern int GetPlayerCarIndex(int);
     extern void fn_8017248C(int);
     extern float lbl_80561A44;
     int carCount;
@@ -1816,7 +1826,7 @@ void fn_80174794(void **crushMaster) {
     if (fn_801B306C() < lbl_80561A44 && isTipsOverlayShown() == 0) {
         carCount = fn_801EA994();
         for (carIdx = 0; carIdx < carCount; carIdx++) {
-            if (carIdx != fn_801E866C(-1) &&
+            if (carIdx != GetPlayerCarIndex(-1) &&
                 ((struct Dummy_80174794 *)crushMaster)->f6(carIdx) != 0) {
                 fn_8017248C(carIdx);
             }
@@ -1881,7 +1891,7 @@ __declspec(section ".sdata") extern char lbl_8055A2E4[];
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 void fn_80174918(void *arg0, int arg1) {
-    extern int fn_801E866C(int);
+    extern int GetPlayerCarIndex(int);
     extern int fn_80171D38(int);
     extern void fn_80139318(void *, int, int, float);
     extern void fn_80147940(void *, void *, void *, int);
@@ -1900,7 +1910,7 @@ void fn_80174918(void *arg0, int arg1) {
     extern const char lbl_8055A2EC[];
     extern float lbl_80561AD8, lbl_80561AC8, lbl_80561A74, lbl_80561A54, lbl_80561A44, lbl_80561A40, lbl_80561A50, lbl_80561A3C, lbl_80561ADC;
     char *const base = lbl_80330F48;
-    int idx = fn_801E866C(arg1);
+    int idx = GetPlayerCarIndex(arg1);
     int flag = 1;
     int k;
     int i;
@@ -2092,7 +2102,7 @@ void fn_80174918(void *arg0, int arg1) {
             }
         }
     }
-    fn_801E866C(arg1);
+    GetPlayerCarIndex(arg1);
     fn_8001DF08(idx, *(int *)((unsigned char *)lbl_8043038C + 0x14) * (*(int *)((unsigned char *)arg0 + idx * 0x1C + 0x9C) + *(int *)((unsigned char *)arg0 + idx * 0x1C + 0x98)));
 }
 #pragma pop
@@ -2167,7 +2177,7 @@ extern float lbl_80561A44, lbl_80561A50, lbl_80561A54, lbl_80561AB8, lbl_80561AD
 extern char lbl_80330F48[];
 __declspec(section ".sdata") extern char lbl_8055A2E4[];
 extern void *fn_801E7E3C(void);
-extern int fn_80161C38(void), fn_80160998(void), fn_801E866C(int);
+extern int fn_80161C38(void), fn_80160998(void), GetPlayerCarIndex(int);
 extern float fn_801E7E18(void);
 extern void fn_8000FBE4(void), fn_80160A74(void), fn_8001DF08(int, int);
 extern void *fn_80131234(const char *);
@@ -2217,7 +2227,7 @@ extern "C" int updateCrushResultsHud(void *overlay, int player) {
      panel=manager->get(labels+0x5f8);
      manager=*(struct SceneManager **)((char *)overlay+0x1a8);
      detail=manager->get(labels+0x604);
-     fn_8001DF08(fn_801E866C(player),0);
+     fn_8001DF08(GetPlayerCarIndex(player),0);
      if (line1 && line2 && panel && detail) {
        fn_801479A8(line1,line2,fn_80131234(labels+0x610),HudEase(ease));
        fn_80160A74(); ((void (*)(void *,int,int))fn_801308F4)(frame.text1,0x14,fn_80160998());
@@ -2278,14 +2288,14 @@ extern "C" int fn_801757B8(void *self, int index) {
         virtual void d22(); virtual void d23(); virtual int query();
     };
     struct State { char pad[0x17C]; volatile float upper; };
-    extern int fn_801E866C(int);
+    extern int GetPlayerCarIndex(int);
     extern float fn_8001DAE8(void *);
     extern int fn_802AE220(int, int);
     extern void fn_8001DFCC(void);
     extern float lbl_80561A44;
     float value;
     int inRange;
-    fn_801E866C(index);
+    GetPlayerCarIndex(index);
     value = fn_8001DAE8((char *)self + 0x17C) - *(float *)((char *)self + 0x180);
     inRange = value >= lbl_80561A44 &&
               value < ((State *)self)->upper;

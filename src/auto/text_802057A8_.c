@@ -14,7 +14,7 @@ extern void fn_80205850(void);
 extern void fn_80205FCC(void);
 extern void fn_802059C0(void);
 extern int fn_801B8570(void);
-extern void fn_801E866C(int);
+extern void GetPlayerCarIndex(int);
 #pragma inline no fn_80205964
 extern void fn_802C8CBC(int);
 extern void beginDrawListPass(int);
@@ -30,58 +30,22 @@ extern int sScreenHeight;
 extern float lbl_80563190, lbl_80563194, lbl_80563198, lbl_8056319C;
 extern float lbl_805631A0, lbl_805631A4, lbl_805631A8;
 #pragma scheduling invalid_target
-void fn_802057A8(int arg0, int arg1, float arg2, float arg3, float arg4, float arg5)
-{
-  extern double lbl_805631B0;
-  register unsigned int high asm("r5") = 0x43300000;
-  register unsigned int raw asm("r0");
-  register unsigned int converted asm("r6");
-  register float temp_f1 asm("f1") = (double) arg2;
-  register float temp_f6 asm("f6");
-  register float temp_f7 asm("f7");
-  struct 
-  {
+void fn_802057A8(int arg0, int arg1, float arg2, float arg3, float arg4, float arg5) {
     float coords[3];
-    unsigned int pad;
-    union 
-    {
-      struct 
-      {
-        unsigned int hi;
-        unsigned int lo;
-      } words;
-      double d;
-    } conv1;
-    union 
-    {
-      struct 
-      {
-        unsigned int hi;
-        unsigned int lo;
-      } words;
-      double d;
-    } conv2;
-  } local;
-  temp_f1 -= lbl_80563194;
-  temp_f6 = temp_f1 * lbl_80563198;
-  raw = (unsigned int) sScreenWidth;
-  converted = raw ^ 0x80000000U;
-  local.conv1.words.lo = converted;
-  local.conv1.words.hi = high;
-  raw = (unsigned int) sScreenHeight;
-  raw ^= 0x80000000U;
-  local.conv2.words.lo = raw;
-  local.conv2.words.hi = high;
-  temp_f6 = temp_f6 * lbl_8056319C;
-  temp_f1 = arg3 * lbl_805631A4;
-  temp_f7 = (temp_f1) + (lbl_805631A0);
-  temp_f6 = lbl_80563190 + temp_f6;
-  local.coords[2] = lbl_805631A8;
-  local.coords[0] = (float) (local.conv1.d - lbl_805631B0);
-  local.coords[0] *= temp_f6;
-  local.coords[1] = (float) (local.conv2.d - lbl_805631B0);
-  local.coords[1] *= temp_f7;
-  ((void (*)(int, int, float, float, float, float, float, float, float)) fn_802C8E00)(arg0, arg1, local.coords[0], local.coords[1], local.coords[2], arg4, arg5, temp_f6, temp_f7);
+    float fx;
+    float fy;
+
+    fy = lbl_805631A0 + (arg3 * lbl_805631A4);
+    fx = arg2 - lbl_80563194;
+    fx *= lbl_80563198;
+    fx *= lbl_8056319C;
+    fx = lbl_80563190 + fx;
+
+    coords[0] = (float)sScreenWidth * fx;
+    coords[1] = (float)sScreenHeight * fy;
+    coords[2] = lbl_805631A8;
+    ((void (*)(int, int, float, float, float, float, float))fn_802C8E00)(
+        arg0, arg1, coords[0], coords[1], coords[2], arg4, arg5);
 }
 /* Initializes/configures a set of 8 parameter entries via fn_802057A8 using constant float globals (-1, 0, 1, 0.005, 0.995), bracketed by setup/teardown calls to fn_802C8CBC/DBC/E48/D74. */
 void fn_80205850(void) {
@@ -104,7 +68,7 @@ int fn_80205964(void) {
     /* Check all players/entries: select each by index and return 1 if any passes fn_801B8570. */
     int index = 0;
     while (index < fn_801E85A4()) {
-        fn_801E866C(index);
+        GetPlayerCarIndex(index);
         if (fn_801B8570() != 0) return 1;
         ++index;
     }
@@ -171,7 +135,7 @@ void fn_802059C0(void)
   kD0 = lbl_805631D0; kD8 = lbl_805631D8; kDC = lbl_805631DC; kE0 = lbl_805631E0;
   for (; i < n; i++)
   {
-    idx = ((int (*)(int)) fn_801E866C)(i);
+    idx = ((int (*)(int)) GetPlayerCarIndex)(i);
     if (fn_801B8570() == 0)
     {
       continue;
@@ -446,4 +410,4 @@ extern void fn_80205850(void);
 extern void fn_80205FCC(void);
 extern void fn_802059C0(void);
 extern int fn_801B8570(void);
-extern void fn_801E866C(int);
+extern void GetPlayerCarIndex(int);

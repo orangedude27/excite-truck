@@ -169,7 +169,7 @@ extern s32 lbl_8055E23C;
 extern s32 fn_80179650(void);
 extern s32 fn_801E85A4(void);
 extern s32 fn_801E86F8(s32);
-extern s32 fn_801E866C(s32);
+extern s32 GetPlayerCarIndex(s32);
 extern s32 fn_8014CA48(s32, s32, s32);
 extern s32 fn_8014AFD4(void *, void *, s32);
 extern s32 fn_801CB7BC(s32);
@@ -3285,7 +3285,7 @@ void fn_80151A40(void *arg0) {
     extern s32 lbl_8055E230;
     extern f32 lbl_805616FC;
     register s32 self = fn_801E85B4();
-    register unsigned index = fn_801E866C(self);
+    register unsigned index = GetPlayerCarIndex(self);
     unsigned int entry_base = (s32)arg0 + index * 0xC0 + 0x9E4;
     s32 *check = (s32 *)entry_base;
     register s32 offset;
@@ -3371,7 +3371,7 @@ extern "C" void fn_80151B48(void *managerArg) {
     f32 blend;
 
     fn_801E85B4();
-    slotIndex = ((s32 (*)(void))fn_801E866C)();
+    slotIndex = ((s32 (*)(void))GetPlayerCarIndex)();
     if (((struct Dummy *)manager)->isSlotActive(slotIndex) == 0) goto done;
     stateRecord = (s32)manager + slotIndex * 0xC0 + 0x9E4;
     if (!stateRecord) goto done;
@@ -3887,7 +3887,7 @@ extern "C" void fn_80153900(void *owner, long playerIndex) {
         virtual void v4(); virtual void prepare();
     };
     extern long fn_801E85A4(void);
-    extern long fn_801E866C(long);
+    extern long GetPlayerCarIndex(long);
     extern long fn_8014AFD4(void *, void *, long);
     extern long fn_801CB7BC(long);
     void *manager;
@@ -3908,7 +3908,7 @@ extern "C" void fn_80153900(void *owner, long playerIndex) {
     else
         manager = (void *)*(volatile long *)&lbl_8055E238;
     ((Manager *)manager)->prepare();
-    base = (long)owner + fn_801E866C(playerIndex) * 0xC0;
+    base = (long)owner + GetPlayerCarIndex(playerIndex) * 0xC0;
     entry = base + 0x9E4;
     if (entry != 0) {
         if (fn_801E85A4() == 2)
@@ -3925,7 +3925,7 @@ void fn_801539C0(s32 owner, s32 playerIndex) {
     /* Locate the player's 0xC0-byte entry at owner+0x9E4 (indexed by the player's
        car-manager index); if present, pick one of two shared managers by game mode
        and draw the entry via fn_8014CA48. */
-    s32 base = owner + fn_801E866C(playerIndex) * 0xC0;
+    s32 base = owner + GetPlayerCarIndex(playerIndex) * 0xC0;
     s32 entry = base + 0x9E4;
     s32 manager;
     if (entry != 0) {
@@ -3938,7 +3938,7 @@ void fn_801539C0(s32 owner, s32 playerIndex) {
 extern s32 fn_80179650(void);
 extern s32 fn_801E85A4(void);
 extern s32 fn_801E86F8(s32);
-extern s32 fn_801E866C(s32);
+extern s32 GetPlayerCarIndex(s32);
 extern s32 fn_8014CA48(s32,s32,s32);
 extern s32 fn_8014AFD4(void *, void *, s32);
 extern s32 fn_801CB7BC(s32);
@@ -4007,7 +4007,7 @@ u32 fn_80153AC8(void) {
     u8 *entry = base + fn_801E86F8(arg1) * 0xC0;
     u8 *target = entry + 0x9E4;
     if (entry[0xA84] == 0) {
-        u8 *entry2 = base + fn_801E866C(arg1) * 0xC0;
+        u8 *entry2 = base + GetPlayerCarIndex(arg1) * 0xC0;
         u8 *target2 = entry2 + 0x9E4;
         if (target2 != 0 && arg1 >= 0 && (u32)arg1 < 2U) {
             fn_8014D794(target2, base + arg1 * 0x240 + 0x454);
@@ -4063,7 +4063,7 @@ extern "C" void fn_80153C44(void *self, s32 id) {
         s32 any = 0;
         s32 i;
         for (i = 0; i < count; i++) {
-            any = (any | obj->method(fn_801E866C(i))) != 0;
+            any = (any | obj->method(GetPlayerCarIndex(i))) != 0;
         }
         if (any != 0) {
             fn_8014D918((char *)self + fn_801E86F8(id) * 0xC0 + 0x9E4, lbl_8055E240, id);
@@ -4148,7 +4148,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
         v1 = lbl_80561648 + fv;
         { s32 obj; switch (fn_801E85A4()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r30 = ((Dummy *)obj)->method(strings + 0xC54); }
         { s32 obj; switch (fn_801E85A4()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r26 = ((Dummy *)obj)->method(strings + 0xC60); }
-        fn_8001DF08(fn_801E866C(arg1), 0);
+        fn_8001DF08(GetPlayerCarIndex(arg1), 0);
         if (r28 != 0 && r27 != 0 && r30 != 0 && r26 != 0) {
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             fn_801E85A4();

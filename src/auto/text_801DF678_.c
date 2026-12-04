@@ -204,7 +204,7 @@ int fn_801DF93C(int arg0)
   float interp;
   mgr = gEffectManager;
   base = lbl_803395D8;
-  subject = fn_801E866C(arg0);
+  subject = GetPlayerCarIndex(arg0);
   if (fn_80141F7C(fn_8014AEC8((void *) fn_801DFF08(subject))) != 0)
   {
     return 0;
@@ -426,7 +426,7 @@ extern float lbl_80562C30, lbl_80562C20, lbl_80562C28;
 extern double lbl_80562C50;
 extern int sScreenWidth;
 extern char lbl_80339738[];
-extern int fn_801E866C(int);
+extern int GetPlayerCarIndex(int);
 extern int fn_80179650(void);
 extern int fn_801B8570(int);
 extern int isPhysicsReady(void);
@@ -466,7 +466,7 @@ extern "C" void drawWhiteoutFlash(void) {
     void *(*findFn)(void *, const char *);
 
     manager = gEffectManager;
-    subjectIndex = fn_801E866C(0);
+    subjectIndex = GetPlayerCarIndex(0);
     if (fn_80179650() == 1 && fn_801B8570(subjectIndex) && !isPhysicsReady() && !fn_80161BB8()) {
         halfWindow = WO_DURATION / WO_DURATION_DIV;
         temp = fn_801E7E18() - *(float *)((char *)manager + subjectIndex * 0x1C + 8);

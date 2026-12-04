@@ -249,7 +249,7 @@ extern char lbl_804BD6F8[];
 extern f32 lbl_80564984;
 extern f32 lbl_80564988;
 extern s32 fn_801E85B4(void);
-extern s32 fn_801E866C(s32);
+extern s32 GetPlayerCarIndex(s32);
 extern void *fn_801EA9A0(void);
 extern f32 fn_801E7E24(void);
 extern void *fn_801E7E3C(void *);
@@ -265,7 +265,7 @@ void fn_802A9428(void) {
         return;
     selected = -1;
     index = fn_801E85B4();
-    kind = fn_801E866C(-1);
+    kind = GetPlayerCarIndex(-1);
     value = *(s32 *)((u8 *)fn_801EA9A0() + 0x1C);
     if (kind != ((Unk804BD790 *)(base + 0x98))[index].a ||
         value < ((Unk804BD790 *)(base + 0x98))[index].c) {
@@ -296,18 +296,19 @@ void fn_802A9428(void) {
     }
 }
 #pragma pop
-void fn_802A9574(void) {
-    u32 base = (u32)lbl_804BD790;
-    f32 f = lbl_80564978;
-    volatile s32 *p = (volatile s32 *)base;
-    p[2] = -1;
-    p[1] = -1;
-    p[0] = -1;
-    *(volatile f32 *)(p + 3) = f;
-    p[6] = -1;
-    p[5] = -1;
-    p[4] = -1;
-    *(volatile f32 *)(p + 7) = f;
+void fn_802A9574(void)
+{
+  unsigned short base = (u32) lbl_804BD790;
+  f32 f = lbl_80564978;
+  volatile s32 *p = (volatile s32 *) base;
+  p[2] = -1;
+  p[1] = -1;
+  p[0] = -1;
+  *((volatile f32 *) (p + 3)) = f;
+  p[6] = -1;
+  p[5] = -1;
+  p[4] = -1;
+  *((volatile f32 *) (p + 7)) = f;
 }
 /* Tail-call alias: forwards the (pos, dir) pair straight to fn_802A9090. */
 void fn_802A95A8(f32 *pos, f32 *dir) {

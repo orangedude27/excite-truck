@@ -288,7 +288,7 @@ static inline u8 *NextPathNode(u8 *self, u8 *item) {
 extern "C" f32 fn_801E7E24(void);
 extern "C" void fn_802981F8(void *);
 extern "C" f32 *DrawList_getCurrentMatrix(void);
-extern "C" s32 fn_801E866C(s32);
+extern "C" s32 GetPlayerCarIndex(s32);
 extern "C" void fn_80140D1C(void *, void *, void *);
 extern "C" void qsort(void *, u32, u32, int (*)(const void *, const void *));
 extern "C" void *memset(void *, s32, u32);
@@ -1563,7 +1563,7 @@ extern "C" void fn_8013EB30(void *arg0) {
     union Vec3 { u32 w[3]; f32 f[3]; };
     u8 *self = (u8 *)arg0;
     f32 elapsed = fn_8013CB3C() - *(f32 *)(self + 0x290);
-    s32 objOffset = fn_801E866C(0) * 0x12C;
+    s32 objOffset = GetPlayerCarIndex(0) * 0x12C;
     u8 *objBase = *(u8 **)(self + 0xB8);
     u8 *obj = objBase + objOffset;
     u8 *item = *(u8 **)(obj + 0x104);
@@ -1645,7 +1645,7 @@ extern "C" void fn_8013ED74(void *arg0) {
     list.cap = 8;
     list.count = 0;
     {
-        s32 idx = fn_801E866C(-1);
+        s32 idx = GetPlayerCarIndex(-1);
         u8 *obj = *(u8 **)(self + 0xB8) + idx * 0x12C;
         item = *(u8 **)(obj + 0x104);
         if (*(u8 *)(obj + 0x118) != 0 && item != 0) {
@@ -1927,44 +1927,32 @@ extern "C" s32 fn_8013F438(f32 value) {
 #pragma pop
 extern float lbl_805614A4, lbl_805614AC, lbl_805614F8, lbl_80561518, lbl_80561544, lbl_80561548;
 #pragma scheduling on
-extern "C" void fn_8013F498(void *arg0, void *arg1, f32 farg0) {
-    volatile f32 scratch[6];
+extern "C" void fn_8013F498(void *arg0, void *arg1, f32 farg0_in) {
+    struct Vec2 {
+        f32 x, y;
+        Vec2(f32 x_, f32 y_) : x(x_), y(y_) {}
+        void addTo(Vec2 *out, const Vec2 &o) const {
+            out->x = x + o.x;
+            out->y = y + o.y;
+        }
+    };
+    f32 farg0 = farg0_in;
     f32 var_f3 = lbl_805614AC;
-    f32 var_f4;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f6;
-    f32 temp_f8;
-    f32 temp_f7;
-    f64 temp_f2, temp_f5;
-    f32 out0, out1, out2, out3;
-    temp_f0 = (farg0 - lbl_805614A4) / var_f3;
+    f32 temp_f0 = (farg0 - lbl_805614A4) / var_f3;
     var_f3 = var_f3 < temp_f0 ? var_f3 : temp_f0;
     var_f3 = var_f3 > lbl_805614A4 ? var_f3 : lbl_805614A4;
     farg0 = farg0 * farg0;
-    var_f4 = lbl_805614AC;
-    temp_f0_2 = (farg0 - lbl_805614A4) / var_f4;
-    temp_f6 = lbl_80561544 + var_f3 * lbl_805614F8;
-    temp_f8 = temp_f6 * lbl_80561518;
+    f32 var_f4 = lbl_805614AC;
+    f32 temp_f6 = lbl_80561544 + var_f3 * lbl_805614F8;
+    f32 temp_f7;
+    f32 temp_f8 = temp_f6 * lbl_80561518;
+    f32 temp_f0_2 = (farg0 - lbl_805614A4) / var_f4;
     var_f4 = var_f4 < temp_f0_2 ? var_f4 : temp_f0_2;
     var_f4 = var_f4 > lbl_805614A4 ? var_f4 : lbl_805614A4;
-    temp_f5 = -temp_f6;
-    temp_f2 = -temp_f8;
-    scratch[4] = lbl_805614A4;
     temp_f7 = lbl_805614A4 + var_f4 * lbl_80561548;
-    scratch[5] = temp_f7;
-    out0 = lbl_805614A4 + (f32)temp_f5;
-    out2 = lbl_805614A4 + temp_f6;
-    out1 = temp_f7 + temp_f8;
-    out3 = temp_f7 + (f32)temp_f2;
-    *(f32 *)arg0 = out0;
-    *(f32 *)((u8 *)arg0 + 4) = out1;
-    scratch[2] = (f32)temp_f5;
-    scratch[3] = temp_f8;
-    scratch[0] = temp_f6;
-    scratch[1] = (f32)temp_f2;
-    *(f32 *)arg1 = out2;
-    *(f32 *)((u8 *)arg1 + 4) = out3;
+    Vec2 center(lbl_805614A4, temp_f7);
+    center.addTo((Vec2 *)arg0, Vec2((f32)(-temp_f6), temp_f8));
+    center.addTo((Vec2 *)arg1, Vec2(temp_f6, (f32)(-temp_f8)));
 }
 #pragma use_lmw_stmw off
 extern "C" void fn_8013F580(void *arg0, void *arg1, void *arg2) {
@@ -2055,7 +2043,7 @@ extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
   {
     f32 v = fn_8001DAF0((f32 *) (b + 0xA8));
     s32 c = fn_8013F438(v);
-    s32 col = 0xFF7F00 | (c << 24);
+    s32 col = (c << 24) | 0xFF7F00;
     fn_8013F498(outA, outB, v);
     f32 t = (v - lbl_805614E4) / lbl_80561554;
     f32 f = lbl_805614AC;
@@ -2298,7 +2286,7 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
 }
 
 extern "C" f32 fn_8001DAF0(f32 *);
-extern "C" s32 fn_801E866C(s32);
+extern "C" s32 GetPlayerCarIndex(s32);
 extern "C" void fn_8001DF08(s32, s32);
 extern "C" f64 lbl_805614D8;
 /* Compute a clamped/adjusted value and forward it to fn_8001DF08 for the given handle/state. */
@@ -2313,7 +2301,7 @@ extern "C" void fn_8014052C(void *unused, s32 arg0, u8 *arg1) {
         f32 count = (f32)*(s32 *)(arg1 + 0x80);
         v = *(s32 *)(arg1 + 0x10C) - (s32)(count * delta);
     }
-    fn_8001DF08(fn_801E866C(arg0), v);
+    fn_8001DF08(GetPlayerCarIndex(arg0), v);
 }
 
 extern "C" s32 fn_80147ABC(void *, void *, const char *, f64, ...);
@@ -2472,7 +2460,7 @@ extern "C" void fn_80140A6C(void *hud, int playerIndex) {
     void *entity;
     void *sceneObject;
     int effect;
-    int entryIndex = fn_801E866C(playerIndex);
+    int entryIndex = GetPlayerCarIndex(playerIndex);
     Ent *records = *(Ent **)((char *)hud + 0xB8);
     entity = records + entryIndex;
     if (((int (*)(int))fn_8013CB10)(playerIndex) == 0) {
@@ -3580,23 +3568,30 @@ extern "C" void fn_80142650(void *arg0)
   }
 }
   extern "C" f32 lbl_8042FB3C_arr[8];
-#pragma optimize reset
-extern "C" s32 fn_801427DC(void *arg0, s32 arg1) {
-    u8 *table = *(u8 **)((u8 *)arg0 + 0x64);
-    f32 scale = *(f32 *)(lbl_8042FB3C + 0x1C);
-    u8 *items = *(u8 **)(table + 4);
-    s32 idx = arg1 * 0x14;
-    u8 *item = items + idx;
-    f32 first = (f32)*(s32 *)(item + 0x10);
-    f32 second = (f32)*(s32 *)(item + 0xC);
-    f32 value = scale * first * second;
-    f32 out;
-    if (value < lbl_805614A4)
-        out = value - lbl_80561498;
-    else
-        out = lbl_80561498 + value;
-    return (s32)out;
+#pragma push
+#pragma processor 750
+extern "C" s32 fn_801427DC(void *arg0, s32 arg1)
+{
+  u8 *table = *((u8 **) (((u8 *) arg0) + 0x64));
+  f32 scale = *((f32 *) (lbl_8042FB3C + 0x1C));
+  u8 *items = *((u8 **) (table + 4));
+  u8 *item = items + (arg1 * 0x14);
+  f32 first = (f32) (*((s32 *) (item + 0x10)));
+  f32 second = (f32) (*((s32 *) (item + 0xC)));
+  f32 value = ((0, first * scale)) * second;
+  f32 out;
+  if (value < lbl_805614A4)
+  {
+ __repair_rows: { out = value - lbl_80561498; }
+if (0) goto __repair_rows;
+  }
+  else
+  {
+    out = lbl_80561498 + value;
+  }
+  return (s32) out;
 }
+#pragma pop
 extern "C" s32 fn_80142870(void *zone, void *entry) {
     /* Item entry (the ZoneMaster+0xB8 record) time-bonus check: the "Time-Bonus X"
      * multiplier keeps its value for bonusFreeze seconds after the entry's game-time
@@ -4234,7 +4229,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
             fade=lbl_805614A4+fade*lbl_805614AC;
             style=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7c8));
             void *detailHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7d4));
-            fn_8001DF08(fn_801E866C(playerIndex),0);
+            fn_8001DF08(GetPlayerCarIndex(playerIndex),0);
             if(bgHandle && fgHandle && style && detailHandle) {
                 fn_801479A8(bgHandle,fgHandle,(const char *)fn_80131234(base+0x7e0),HudEase(fade));
                 fn_80160A74();
@@ -4260,7 +4255,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
             void *detailHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x470));
             if(bgHandle && fgHandle && style && detailHandle) {
                 fn_801479A8(bgHandle,fgHandle,(const char *)fn_80131234(base+0x808),HudEase(fade));
-                int player=fn_801E866C(0);
+                int player=GetPlayerCarIndex(0);
                 f32 number=*(f32 *)(*(u8 **)(hud+0xb8)+player*0x12c+0x108);
                 char text[0x14];
                 fn_80130978(text,0x14,number);

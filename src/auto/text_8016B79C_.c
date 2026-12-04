@@ -1817,7 +1817,7 @@ u8 fn_8016E320(void *object) {
 #pragma cplusplus on
 extern "C" float lbl_80561988, lbl_805619A8, lbl_805619AC, lbl_805619B0, lbl_805619B4, lbl_805619B8, lbl_805619BC;
 extern "C" void *fn_801E7E3C(void);
-extern "C" int fn_801E866C(int);
+extern "C" int GetPlayerCarIndex(int);
 extern "C" int fn_80160998(void);
 extern "C" void fn_8000FBE4(void), fn_80160A74(void);
 extern "C" void fn_8001DF08(int,int);
@@ -1848,7 +1848,7 @@ extern "C" int drawCrushHudInfoPanels(void *master, int playerIndex) {
 #define measureTextWidth fn_80147204
 #define setupUiElement fn_8014784C
 #define drawPanelText fn_801479A8
-#define getPlayerNumber fn_801E866C
+#define getPlayerNumber GetPlayerCarIndex
 #define getScore fn_80160998
 #define resultsLabels lbl_803306D0
 #define fadeMax lbl_80561984
@@ -2302,7 +2302,7 @@ extern "C" void fn_8016EFA4(void *arg0, s32 arg1) {
     void *temp_r4;
     void *var_r3;
 
-    temp_r4 = M2C_FIELD(arg0, void ***, 4)[fn_801E866C(arg1)];
+    temp_r4 = M2C_FIELD(arg0, void ***, 4)[GetPlayerCarIndex(arg1)];
     if (temp_r4 != NULL) {
         fn_8001DF08(M2C_FIELD(temp_r4, s32 *, 4), M2C_FIELD(temp_r4, s32 *, 0));
     }

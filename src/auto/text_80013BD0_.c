@@ -776,7 +776,7 @@ extern void *fn_801B83A0(void);
 extern void fn_801D490C(void);
 extern void fn_801DF93C(s32);
 extern s32 fn_801E7E34(void);
-extern s32 fn_801E866C(s32);
+extern s32 GetPlayerCarIndex(s32);
 extern void fn_801E87A8(void);
 extern s32 fn_801E89C8(s32);
 extern s32 getRacePhase(void);
@@ -851,7 +851,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
             /* A player whose frame entry says he is out of the running keeps the
              * speed gauge hidden, whatever the mask asks for. */
             skipGauge = 0;
-            if (session->racerIndex == fn_801E866C(session->playerIndex)) {
+            if (session->racerIndex == GetPlayerCarIndex(session->playerIndex)) {
                 if (fn_801E89C8(session->playerIndex) != 0) {
                     skipGauge = 1;
                 }

@@ -45,7 +45,7 @@ void fn_802C6CF8(long);
 void fn_80128668(void*);
 void fn_801E323C(void);
 void drawVehiclesForPass(long, long);
-long fn_801E866C(long);
+long GetPlayerCarIndex(long);
 long fn_801E89C8(long);
 float fn_802C99E8(void *, float);
 void fn_801ED718(void *);
@@ -531,7 +531,7 @@ void fn_801ECB80(void *vehicleRender) {
         *(long *)((char *)vehicleRender + 0x3F8) = *(long *)((char *)vehicleRender + 0x3FC);
     if (*(long *)((char *)vehicleRender + 0x3F8) >= **(long **)((char *)vehicleRender + 0x174))
         *(long *)((char *)vehicleRender + 0x3F8) = **(long **)((char *)vehicleRender + 0x174) - 1;
-    if (*(long *)((char *)vehicleRender + 0x40) == fn_801E866C(-1)) {
+    if (*(long *)((char *)vehicleRender + 0x40) == GetPlayerCarIndex(-1)) {
         long chosen = *(long *)((char *)vehicleRender + 0x3F8);
         *(long *)((char *)vehicleRender + 0x3F8) = chosen > 1 ? 1 : chosen;
     }
@@ -576,7 +576,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
     for (i = 0; lbl_80488648[i] != 0 && i < 8; i++) {
         if ((unsigned)pass != fn_801ECC8C(lbl_80488648[i])) fn_801ECB80((void *)lbl_80488648[i]);
     }
-    playerVehicleIndex = fn_801E866C(-1);
+    playerVehicleIndex = GetPlayerCarIndex(-1);
     playerVehicle = playerVehicleIndex < 8 ? (void *)lbl_80488648[playerVehicleIndex] : 0;
     count = 0;
     for (i = 0; lbl_80488648[i] != 0 && i < 8; i++) {
@@ -779,7 +779,7 @@ void fn_801ED2D0(void *arg0) {
     char *recordPtr;
 
     ((void (*)(void))fn_801ECC70)();
-    flagIsCurrent = *(long *)((char *)arg0 + 0x40) == fn_801E866C(-1);
+    flagIsCurrent = *(long *)((char *)arg0 + 0x40) == GetPlayerCarIndex(-1);
     i = 0;
     current = (char *)arg0;
     offset = 0;
@@ -929,7 +929,7 @@ void fn_801ED694(long renderObj) {
    fn_801ED718, and restores the previous draw scale. */
 void fn_801ED69C(void *vehicleRender) {
     void *owner;
-    if (*(long *)((char *)vehicleRender + 0x40) == fn_801E866C(-1) &&
+    if (*(long *)((char *)vehicleRender + 0x40) == GetPlayerCarIndex(-1) &&
         fn_801E89C8(-1) != 0) {
         owner = *(void **)((char *)vehicleRender + 0x3C);
         lbl_80488668[2] = fn_802C99E8(owner, *(float *)((char *)owner + 0x2CC));
@@ -1147,7 +1147,7 @@ void fn_801EDF18(void* arg0) {
     index = *(long*)((char*)arg0 + 0x480) - 1;
     while (index >= 0 && temp_f31 < (*(float*)((char*)arg0 + index * 8 + 0x404) * *(float*)((char*)arg0 + index * 8 + 0x404))) index--;
     if (index < 0) return;
-    if (*(long*)((char*)arg0 + 0x40) != fn_801E866C(-1)) goto process;
+    if (*(long*)((char*)arg0 + 0x40) != GetPlayerCarIndex(-1)) goto process;
     if (fn_801E89A4(-1) != 0) goto process;
     return;
 process:

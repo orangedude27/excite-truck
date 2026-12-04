@@ -626,7 +626,7 @@ void fn_802AAC80(void *arg0, void *arg1, float farg0) {
 #pragma fp_relaxed on
 void fn_802AAD5C(int arg0, int arg1, int arg2) {
     extern void fn_802C8BD0(int);
-    extern void fn_801E866C(int);
+    extern void GetPlayerCarIndex(int);
     extern void beginDrawListPass(int);
     extern void fn_802C8E00(unsigned int, int, float, float, float, float, float);
     extern void DrawList_endMeshPass(void);
@@ -642,7 +642,7 @@ void fn_802AAD5C(int arg0, int arg1, int arg2) {
     double temp_f26;
     int i, n, alpha, color;
     fn_802C8BD0(lbl_8055CC60);
-    fn_801E866C(-1);
+    GetPlayerCarIndex(-1);
     if (*(float *)((char *)arg1 + 0xCC) > lbl_80564A24) {
         beginDrawListPass(0x10);
         temp_f31 = *(float *)((char *)arg1 + 0xC0);

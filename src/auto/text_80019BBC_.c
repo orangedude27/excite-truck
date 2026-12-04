@@ -284,7 +284,7 @@ static inline void transformBasis(f32 *dst, const f32 *src,
         dst[2] = src[0] * xaxis[2] + src[1] * yaxis[2] + src[2] * zaxis[2];
     }
 }
-extern s32 fn_801E866C(s32);
+extern s32 GetPlayerCarIndex(s32);
 extern void *fn_801E8718(s32);
 extern double fn_8002EFB0(f32, f32);
 extern void *fn_801EA9A0(s32);
@@ -357,7 +357,7 @@ void fn_8001A1F4(void *obj, f32 x, f32 y, f32 width, f32 height) {
 
     if (obj == 0) return;
     s.objKey = *(s32 *)((u8 *)obj + 0x44);
-    s.resource = fn_801E866C(s.objKey);
+    s.resource = GetPlayerCarIndex(s.objKey);
     s.global = lbl_8055D5B4;
     source = (u32 *)fn_801E8718(s.objKey);
     destination = frame.matrix;
@@ -546,7 +546,7 @@ subtractCheck:
     record = fn_801EA9A0(s.resource);
     index = 0;
     do {
-        if (index == fn_801E866C(s.objKey)) break;
+        if (index == GetPlayerCarIndex(s.objKey)) break;
         record = fn_801EA9A0(index);
         actor = getRegisteredObject(index);
         px = *(f32 *)((u8 *)actor + 0x60) - *(f32 *)((u8 *)s.global + 8);
@@ -624,7 +624,7 @@ subtractCheck:
                 x + width * lbl_80560420, y - height * lbl_80560420,
                 lbl_80560418, result, result,
                 *(f32 *)((u8 *)s.data + s.resource * 8 + 8));
-    actor = getRegisteredObject(fn_801E866C(s.objKey));
+    actor = getRegisteredObject(GetPlayerCarIndex(s.objKey));
     px = *(f32 *)((u8 *)s.global + 8) - *(f32 *)((u8 *)&frame + 0x10C);
     py = *(f32 *)((u8 *)s.global + 0xC) - *(f32 *)((u8 *)&frame + 0x110);
     pz = lbl_80560418 - *(f32 *)((u8 *)&frame + 0x114);

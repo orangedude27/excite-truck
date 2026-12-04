@@ -20,7 +20,7 @@ extern void fn_801E9564(long);
 extern void KERNEL_GetTimeUs(void);
 extern void fn_802A4CA8(void);
 extern void fn_802C276C(void);
-extern long fn_801E866C(long);
+extern long GetPlayerCarIndex(long);
 extern void setupCarPreviewScreen(void *, long, long);
 extern void fn_8001A1F0(void);
 extern void fn_801EA394(void);
@@ -496,7 +496,7 @@ void fn_801E7E48(void) {
     }
     if ((long)lbl_8055EB2C == 1) {
         long val = 0;
-        idx = fn_801E866C(0);
+        idx = GetPlayerCarIndex(0);
         if (idx < 8) val = (long)lbl_80488648[idx];
         setRequestedPos(val + 0x28);
     }
@@ -558,7 +558,7 @@ extern "C" void fn_801E8148(void) {
     lbl_8055EB1C = lbl_8055EB1C + 1;
     fn_802A4CA8();
     fn_802C276C();
-    carSlot = (unsigned long)fn_801E866C(0);
+    carSlot = (unsigned long)GetPlayerCarIndex(0);
     if (carSlot < 8)
         carEntry = lbl_80488648[carSlot];
     else
@@ -765,7 +765,7 @@ void* fn_801E85B4(void) {
 }
 
 extern long fn_8026A298(long);
-extern long fn_801E866C(long);
+extern long GetPlayerCarIndex(long);
 extern unsigned char *fn_801EA9A0(long);
 extern long fn_8026A248(long, long);
 extern long fn_8026A2C8(void);
@@ -795,7 +795,7 @@ void fn_801E85DC(long arg0) {
     long count;
     playerId = arg0;
     if (arg0 < 0) playerId = (long)lbl_8055AF0C;
-    idx = fn_801E866C(playerId);
+    idx = GetPlayerCarIndex(playerId);
     startIdx = idx;
 loop:
     idx = idx + 1;
@@ -807,7 +807,7 @@ loop:
 
 #define CurrentPlayerIndex lbl_8055AF0C /* -1 sentinel: use the current player */
 #define sPlayerConfigs lbl_8055EB04 /* array of 0xE0-byte per-player camera/viewport configs */
-long fn_801E866C(long playerIndex) {
+long GetPlayerCarIndex(long playerIndex) {
     /* Return the car-manager entry index at +0x64 of the given player's config (negative index means current player). */
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
     return *(long *)((char *)sPlayerConfigs + playerIndex * 0xE0 + 0x64);
@@ -1402,7 +1402,7 @@ void fn_801E95DC(void) {
         time = ((float (*)(float))fn_801E7E18)(lbl_80562DD4);
         offsetX = lbl_80562DD4 - (float)fn_8002EFB4(time, lbl_80562E10);
         baseY = lbl_80562DBC;
-        entryIndex = fn_801E866C((long)lbl_8055AF0C);
+        entryIndex = GetPlayerCarIndex((long)lbl_8055AF0C);
         if (entryIndex < 8) entry = lbl_80488648[entryIndex];
         else entry = 0;
         transformMtx[10] = *(float *)(entry + 0x2c);
