@@ -4627,7 +4627,7 @@ extern "C" s32 VFiPFENT_ITER_seek(void *iter, s32 grow) {
 __declspec(section ".sdata") extern const char lbl_805591F0[], lbl_805591F4[];
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, s32 *arg5) {
+extern "C" s32 fn_800AB528(register void *arg0, register void *arg1, register s32 arg2, register u8 arg3, register u8 arg4, register s32 *arg5) {
     extern s32 VFiPFSTR_StrCmp(void *, s32);
     extern s32 VFiPFENT_LoadLFNEntryFieldsFromBuf(void *, void *);
     extern s32 VFiPFENT_loadEntryNumericFieldsFromBuf(void *, void *);
@@ -5550,7 +5550,7 @@ block_21:
  * the file's chain, or 0 when the cluster is free.  Entries 0 and 1 are
  * reserved, so a volume's clusters run from 2 to its cluster count + 1.
  * The FAT is read a page at a time: VFiPFCACHE_ClaimPage takes a page from
- * the volume's cache, VFiPFFAT_ReadClusterSector reads into it the FAT
+    * the volume's cache, readFatClusterSector reads into it the FAT
  * sector that holds a cluster, and VFiPFCACHE_FreeFATPage gives the page
  * back.  While a page is held the entry readers move it from sector to
  * sector themselves, so a walk over consecutive clusters reads every
