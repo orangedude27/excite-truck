@@ -58,7 +58,7 @@ extern void fn_801DCDA4(void);
 extern u8 lbl_8055D3B4;
 extern u8 lbl_8055D3B5;
 extern char lbl_8034F4C8[];
-extern void fn_8012E81C(void*);
+extern void WaitForNamedResource(void*);
 extern void fn_80129324(s32);
 extern void fn_80206518(void);
 extern u32 lbl_8055D3B0;
@@ -432,12 +432,12 @@ void fn_8000A868(void) {
     } TrackEffectNames;
     TrackEffectNames* names = (TrackEffectNames*)&lbl_8034F4C8;
 
-    fn_8012E81C(names->trackName);
+    WaitForNamedResource(names->trackName);
     if (lbl_8055D3B4 != 0) {
-        fn_8012E81C(names->resourceName);
+        WaitForNamedResource(names->resourceName);
     }
     if (lbl_8055D3B5 != 0) {
-        fn_8012E81C(names->weatherName);
+        WaitForNamedResource(names->weatherName);
     }
 }
 

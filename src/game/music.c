@@ -64,7 +64,7 @@ s32 fn_8012E498(void*);
 void fn_80207924();
 int sprintf(char*, const char*, ...);
 void fn_8020A100(void);
-extern void fn_8012E81C(void*);
+extern void WaitForNamedResource(void*);
 extern void *fn_802078CC(char*, s32, s32, s32);
 extern s32 fn_8012E938(char*);
 extern char lbl_8055B570;
@@ -189,7 +189,7 @@ void fn_8020A100(void) {
             if (*flag == 0) {
                 sprintf(buf, &lbl_8055B568, *name);
                 if (fn_8012E938(buf) != 0) {
-                    fn_8012E81C(buf);
+                    WaitForNamedResource(buf);
                     sprintf(buf, lbl_8033C2A8, *name, zero == 1 ? &lbl_8055B570 : &lbl_8055B574);
                     slot[0] = (s32)fn_802078CC(buf, 0, slot[1], 0x70);
                     Abend_Log(lbl_8033C2B4, i, 0, buf, slot[0]);
@@ -295,7 +295,7 @@ void fn_8020A400(void) {
 
 extern int sprintf(char*, const char*, ...);
 extern void fn_8012DDA8(void*);
-extern void fn_8012E81C(void*);
+extern void WaitForNamedResource(void*);
 extern void fn_80127C90(void*, const char*);
 extern const char lbl_8033C2DC[];
 extern const char lbl_8033C2F0[];
@@ -332,7 +332,7 @@ extern const char lbl_8055B588;
     } while (trackIdx < 2);
     fn_80127C90(fn_8020A100, &lbl_8055B588);
     sprintf(local.songNameBuf, &lbl_8055B568, lbl_8055B560);
-    fn_8012E81C(local.songNameBuf);
+    WaitForNamedResource(local.songNameBuf);
 }
 
 

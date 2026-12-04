@@ -906,7 +906,7 @@ check:
 }
 #pragma scheduling on
 extern int getResourceData(const char *, int, void *, void *, int, int);
-extern void fn_8012E81C(const char *);
+extern void WaitForNamedResource(const char *);
 extern char lbl_8034D9C0[];
 extern char lbl_8034E0E8[];
 extern char lbl_8034E0F8[];
@@ -943,7 +943,7 @@ extern void *memcpy(void *, const void *, unsigned int);
     memcpy((void *)rmemcard_async_buffer, src, size);
     buffer = rmemcard_async_buffer;
     *(int *)&rmemcard_async_state = RMEMCARD_WRITE_CREATE;
-    fn_8012E81C(lbl_8034E0F8);
+    WaitForNamedResource(lbl_8034E0F8);
     ctx = (char *)&rmemcard_async_state;
     *(int *)(ctx + 0x260) = getResourceData(lbl_8034E0E8, BANNER_RES_TAG, &dummy, ctx + 0x264, 0, 0);
     nameDst = ctx + 0x270;

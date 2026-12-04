@@ -1416,11 +1416,11 @@ extern "C" s32 fn_8012BE90(void) {
 #pragma dont_inline reset
 #pragma scheduling reset
 extern "C" void fn_8012DDA8(s32);
-extern "C" void fn_8012E81C(s32);
+extern "C" void WaitForNamedResource(s32);
 /* Queue the named resource for loading, then wait until it has finished. */
 extern "C" void fn_8012BEF0(s32 resName) {
     fn_8012DDA8(resName);
-    fn_8012E81C(resName);
+    WaitForNamedResource(resName);
 }
 
 extern "C" void fn_8012E498(void *);
@@ -2900,7 +2900,7 @@ extern "C" void fn_8012E498(void *name) {
     s32 entry;
     s32 effect;
     s32 resource;
-    fn_8012E81C((s32)name);
+    WaitForNamedResource((s32)name);
     resource = (s32)fn_8012BD3C(lbl_8055E000, (const char *)name);
     if (resource != 0 && --*(s32 *)(resource + 0x9C) == 0) {
         effect = (s32)lbl_8055E014;
@@ -3036,7 +3036,7 @@ extern "C" const char lbl_8032AD6C[];
 extern "C" const char lbl_8032AD88[];
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void fn_8012E81C(s32 arg0) {
+extern "C" void WaitForNamedResource(s32 arg0) {
     #pragma opt_common_subs off
     nw4r::ef::Effect *effect = lbl_8055E014;
     s32 limit;

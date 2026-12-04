@@ -200,7 +200,7 @@ void fn_8000AF04(void) {
 extern int fn_80204024(void);
 extern int fn_801E7C1C(void *);
 extern void fn_801E8818(void (*)(void), void *);
-extern void fn_8012E81C(void *);
+extern void WaitForNamedResource(void *);
 extern void fn_8000AB44(void), fn_8023889C(void), fn_801CB808(void);
 extern void fn_801617BC(void), fn_802061F8(void), fn_80006D9C(void);
 extern void fn_8000CE60(void), fn_8020D178(void), fn_802108C8(void);
@@ -237,7 +237,7 @@ void fn_8000AF1C(void *arg0)
   startupMessage = config + 0x21C;
   fn_801E8818(callback, startupMessage);
 startupMessage = 0;
-  fn_8012E81C(config + 0x228);
+  WaitForNamedResource(config + 0x228);
   fn_8000AB44();
   fn_8023889C();
   fn_801CB808();

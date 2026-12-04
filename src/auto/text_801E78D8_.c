@@ -132,7 +132,7 @@ void fn_801E7984(long arg0) {
     strings = lbl_80339BA0; base = (char *)lbl_80487CE0;
     fn_801E78D8(arg0);
     start = fn_802E2C20();
-    fn_8012E81C(strings);
+    WaitForNamedResource(strings);
     memcpy(base + 0x100, (void *)arg0, 0x3f8);
     lbl_8055EB12 = 1;
     lbl_8055EB30 = (void *)fn_800167F4();
@@ -1304,8 +1304,8 @@ void fn_801E8F10(long arg0) {
 #define Y2 X(20) X(21) X(22) X(23) X(24) X(25) X(26) X(27) X(28) X(29)
 #define Y3 X(30) X(31) X(32) X(33) X(34) X(35) X(36) X(37) X(38) X(39)
 #define Y5 X(50) X(51) X(52) X(53) X(54) X(55) X(56) X(57) X(58) X(59)
-    fn_8012E81C(lbl_80339BA0 + 0x178);
-    fn_8012E81C(lbl_80339BA0 + 0x188);
+    WaitForNamedResource(lbl_80339BA0 + 0x178);
+    WaitForNamedResource(lbl_80339BA0 + 0x188);
     cnt = (unsigned)arg0 + 0x20;
     Abend_Log(lbl_80339BA0 + 0x194, *(long *)(cnt + 0x3C0));
     p = (struct Rec78 *)cnt;

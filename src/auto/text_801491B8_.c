@@ -2372,7 +2372,7 @@ void fn_8014E7D8(void) {
 }
 
 #pragma processor 750
-extern void fn_8012E81C(void *);
+extern void WaitForNamedResource(void *);
 extern char *fn_80012820(s32);
 extern void *getDifficultyProperty(void *, s32, s32);
 extern s32 fn_8012C33C(void *);
@@ -2423,7 +2423,7 @@ extern "C" f32 getDifficultyValue(s32 stageIndex, s32 difficultyType) {
     f32 scaled;
     f32 rate;
 
-    fn_8012E81C(lbl_8032D358 + 0x5A4);
+    WaitForNamedResource(lbl_8032D358 + 0x5A4);
     file = fn_8001285C((void *)stageIndex);
     fileText = fn_80012820(*(s32 *)((u8 *)file + 4));
     entryName = getDifficultyProperty(lbl_8032D358 + 0x5B8, difficultyType, stageIndex);
@@ -2435,7 +2435,7 @@ extern "C" f32 getDifficultyValue(s32 stageIndex, s32 difficultyType) {
         entryName = ((MainInterface *)*(void **)((u8 *)file + 0x20))->lookup(
             (char *)(strings + 0x5D0), &lbl_80559F48);
 
-        fn_8012E81C(strings + 0x5A4);
+        WaitForNamedResource(strings + 0x5A4);
         ((s32 (*)(char *, s32, char *, ...))fn_801345D8)(
             pathBuffer, 0x104, (char *)(strings + 0x5DC), entryName, fileText + 8);
         if (fn_8012C33C(pathBuffer) == 0) {

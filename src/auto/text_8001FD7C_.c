@@ -74,7 +74,7 @@ extern int lbl_8055D62C;
 extern int lbl_8055D650;
 extern int lbl_8055D654;
 extern int lbl_8055D658;
-extern void fn_8012E81C(void*);
+extern void WaitForNamedResource(void*);
 extern int loadFontTexture(void*);
 extern int ArtSetGet(void*);
 extern int RegisterTextureByName(void*, int);
@@ -188,7 +188,7 @@ extern void fn_8001FEE8(void);
 #pragma scheduling invalid_target
 void fn_8001FD7C(void) {
     struct cfg_t* p = (struct cfg_t*) lbl_802FE138;
-    fn_8012E81C(p);
+    WaitForNamedResource(p);
     lbl_8055D64C = loadFontTexture(p->f1);
     lbl_8055D650 = loadFontTexture(p->f2);
     lbl_8055D654 = ArtSetGet(p->f3);
@@ -260,7 +260,7 @@ extern int lbl_8055D62C;
 extern int lbl_8055D650;
 extern int lbl_8055D654;
 extern int lbl_8055D658;
-extern void fn_8012E81C(void*);
+extern void WaitForNamedResource(void*);
 extern int loadFontTexture(void*);
 extern int ArtSetGet(void*);
 extern int RegisterTextureByName(void*, int);

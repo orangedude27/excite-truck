@@ -90,7 +90,7 @@ extern void fn_8023ED30(void);
 extern void InitMenuSelectionState(void);
 extern void PrepareMenuSelectionLookup(void);
 extern void fn_8023BFBC(int, int);
-extern void fn_8012E81C(void*);
+extern void WaitForNamedResource(void*);
 extern void fn_80127464(void);
 extern void fn_80127434(void);
 
@@ -303,7 +303,7 @@ int fn_80004D64(char* args) {
     void* menuData = lbl_802FAEA0;
     KERNEL_GetTimeMs();
     LoadInitTableResources();
-    fn_8012E81C((char*)menuData + 0x90);
+    WaitForNamedResource((char*)menuData + 0x90);
     fn_80133024();
     fn_802C2AA8(lbl_80558900);
     fn_80127464();
@@ -316,7 +316,7 @@ int fn_80004D64(char* args) {
     ResetProgressMessageBlock();
     PostProgressMessage((char*)menuData + 0x128, 1, 1, lbl_80560100);
     fn_80127464();
-    fn_8012E81C((char*)menuData + 0x9c);
+    WaitForNamedResource((char*)menuData + 0x9c);
     fn_80232230();
     fn_80137B20();
     fn_80016354();

@@ -262,7 +262,7 @@ s32 fn_801563BC(s32 nameArg, void *provider) {
 }
 #pragma pop
 extern "C" void *fn_801284F8(s32, const char *);
-extern "C" void fn_8012E81C(void *);
+extern "C" void WaitForNamedResource(void *);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" void *readNumberedIntPairs(void *);
 extern "C" u8 lbl_8032E238[];
@@ -326,7 +326,7 @@ extern "C" void fn_801564B0(void) {
     register Reader *reader;
     void *wrapper;
 
-    fn_8012E81C(base + 0xAC);
+    WaitForNamedResource(base + 0xAC);
     helper = fn_801284F8(8, (const char *)&lbl_80559FD0);
     if (helper != 0) {
         *(void **)helper = lbl_8032E46C;

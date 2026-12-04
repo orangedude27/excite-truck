@@ -241,23 +241,33 @@ void fn_801EC59C(void *out, void *parent, int index, int value, float scale, flo
     extern char lbl_8055AFDC, lbl_8055AFE4;
     extern float lbl_80562E8C;
     register void *result;
-    float dx, dy, slopeX, slopeY;
     Vec3 first, second;
+    float dx, dy, slopeX, slopeY;
+    float temp2;
+    float temp3;
+    float temp4;
+    float temp5;
 
     *(volatile int *)out = value;
     result = fn_801EC59C_parent_get(parent, index);
     if (result != 0) {
+      float temp;
         first = fn_801EC59C_getv(result, &lbl_8055AFDC);
         second = fn_801EC59C_getv(result, &lbl_8055AFE4);
-        first.f.x = first.f.x * scale - bias;
-        second.f.x = second.f.x * scale - bias;
-        first.f.y = first.f.y * lbl_80562E8C;
+        temp = first.f.x * scale - bias;
+        first.f.x = temp;
+        temp3 = second.f.x * scale - bias;
+        second.f.x = temp3;
+        temp4 = first.f.y;
+        first.f.y = temp4 * lbl_80562E8C;
         second.f.y = second.f.y * lbl_80562E8C;
         first.f.z = first.f.z * lbl_80562E8C;
         second.f.z = second.f.z * lbl_80562E8C;
-        dx = second.f.x - first.f.x;
+        temp2 = second.f.x - first.f.x;
+        dx = temp2;
         dy = second.f.z - first.f.z;
-        slopeX = (second.f.y - first.f.y) / dx;
+        temp5 = (second.f.y - first.f.y) / dx;
+        slopeX = temp5;
         slopeY = dy / dx;
         *(float *)((char *)out + 4) = slopeX;
         *(float *)((char *)out + 0xC) = slopeY;
@@ -287,7 +297,7 @@ void fn_801EC714(void *arg0, float *outX, float *outY) {
 }
 
 extern void *fn_801EAB2C(void);
-extern void fn_8012E81C(char *);
+extern void WaitForNamedResource(char *);
 extern int fn_802792E4(char *);
 extern void fn_801EA59C(int, int, void *);
 extern void fn_801EAB80(void *, void *);
@@ -296,107 +306,132 @@ extern void fn_801333E8(int, void *, void *);
 extern void fn_801EE0E0(void *, char *, int, int, char *);
 #pragma push
 #pragma dont_inline on
-void *fn_801EC750(char *a0, char *a1, char *a2) {
-    char sp48[0x40];
-    char sp8[0x40];
-    int var;
-    int t;
-    char c;
-    char *src;
-    int n;
-    char *dst;
-    char c2;
-    char *src2;
-    int n2;
-    char *dst2;
-    register int idx;
-
-    fn_801EAB2C();
-    *(int *)(a0 + 0x18C) = 0;
-    *(void **)a0 = lbl_8033A300;
-    *(int *)(a0 + 0x1DC) = 0;
-    *(int *)(a0 + 0x1E0) = 0;
-    *(int *)(a0 + 0x230) = 0;
-    *(int *)(a0 + 0x234) = 0;
-    *(int *)(a0 + 0x284) = 0;
-    *(int *)(a0 + 0x288) = 0;
-    *(int *)(a0 + 0x2D8) = 0;
-    *(int *)(a0 + 0x2DC) = 0;
-    *(int *)(a0 + 0x32C) = 0;
-    *(int *)(a0 + 0x330) = 0;
-    *(int *)(a0 + 0x380) = 0;
-    *(int *)(a0 + 0x384) = 0;
-    *(int *)(a0 + 0x3D4) = 0;
-    *(int *)(a0 + 0x3C) = 0;
-    t = *(int *)(a1 + 0xE0);
-    *(int *)(a0 + 0x40) = t;
-    if (t == 0)
-        fn_801EC1D4();
-
-    src = a2 + 0x44;
-    dst = sp48;
-    n = 0x40;
+void *fn_801EC750(char *a0, char *a1, char *a2)
+{
+  char sp48[0x40];
+  char sp8[0x40];
+  char c;
+  char *src;
+  int n;
+  char *dst;
+  char c2;
+  char *src2;
+  int n2;
+  char *dst2;
+  int var;
+  int t;
+  int idx;
+  fn_801EAB2C();
+  *((int *) (a0 + 0x18C)) = 0;
+  *((void **) a0) = lbl_8033A300;
+  *((int *) (a0 + 0x1DC)) = 0;
+  *((int *) (a0 + 0x1E0)) = 0;
+  *((int *) (a0 + 0x230)) = 0;
+  *((int *) (a0 + 0x234)) = 0;
+  *((int *) (a0 + 0x284)) = 0;
+  *((int *) (a0 + 0x288)) = 0;
+  *((int *) (a0 + 0x2D8)) = 0;
+  *((int *) (a0 + 0x2DC)) = 0;
+  *((int *) (a0 + 0x32C)) = 0;
+  *((int *) (a0 + 0x330)) = 0;
+  *((int *) (a0 + 0x380)) = 0;
+  *((int *) (a0 + 0x384)) = 0;
+  *((int *) (a0 + 0x3D4)) = 0;
+  *((int *) (a0 + 0x3C)) = 0;
+  t = *((int *) (a1 + 0xE0));
+  *((int *) (a0 + 0x40)) = t;
+  if (t == 0)
+  {
+    fn_801EC1D4();
+  }
+  src = a2 + 0x44;
+  dst = sp48;
+  n = 0x40;
+  goto body1;
+  test1:
+  if ((--n) > 0)
+  {
     goto body1;
-test1:
-    if (--n > 0)
-        goto body1;
-    dst[-1] = 0;
-    goto done1;
-body1:
-    c = *src++;
-    *dst++ = c;
-    if (c != 0)
-        goto test1;
-done1:
-    dst2 = sp48;
-    n2 = 0x40;
-    src2 = lbl_8055AFEC;
-    while (*dst2 != 0) {
-        n2--;
-        dst2++;
+  }
+
+  dst[-1] = 0;
+  goto done1;
+  body1:
+  c = *(src++);
+
+  *(dst++) = c;
+  if (c != 0)
+  {
+    goto test1;
+  }
+  done1:
+  dst2 = sp48;
+
+  n2 = 0x40;
+  src2 = lbl_8055AFEC;
+  while ((*dst2) != 0)
+  {
+    n2--;
+    dst2++;
+  }
+
+  if (n2 > 0)
+  {
+    goto body2;
+    test2:
+    if ((--n2) > 0)
+    {
+      goto body2;
     }
-    if (n2 > 0) {
-        goto body2;
-test2:
-        if (--n2 > 0)
-            goto body2;
-        dst2[-1] = 0;
-        goto done2;
-body2:
-        c2 = *src2++;
-        *dst2++ = c2;
-        if (c2 != 0)
-            goto test2;
+
+    dst2[-1] = 0;
+    goto done2;
+    body2:
+    c2 = *(src2++);
+
+    *(dst2++) = c2;
+    if (c2 != 0)
+    {
+      goto test2;
     }
-done2:
-    fn_8012E81C(sp48);
-    *(int *)(a0 + 0x188) = fn_802792E4(a2 + 0x44);
-    fn_801EA59C(*(int *)(a1 + 0xE0), 0, a2);
-    idx = *(int *)(a2 + 0x68);
-    *(void **)(a0 + 0x16C) = a0 + 0x84;
-    *(void **)(a0 + 0x170) = a0 + 0xC8;
-    *(void **)(a0 + 0x174) = a0 + 0x148;
-    if (idx >= 0)
-        var = *(int *)(a1 + 0xE0);
-    else
-        var = 0;
-    fn_801345D8(sp8, 0x40, lbl_8055AFF4, a2 + 0x44);
-    fn_801EE0E0(a0, a2 + 0x44, *(int *)(a2 + 0x6C), var, sp8);
-    fn_801EE974(a0, a1);
-    loadResourceConfig(a0, a1, (int)(a2 + 0x44), (int)sp8);
-    lbl_80488648[*(int *)(a0 + 0x40)] = (long)a0;
-    *(int *)(a1 + 0xE4) = *(int *)(a0 + 0x48);
-    t = *(int *)((char *)fn_80016474(*(int *)(a2 + 0x68), lbl_80488648) + 0x50);
-    *(int *)(a0 + 0x3EC) = t;
-    *(int *)(a1 + 0xE8) = t;
-    fn_801EAB80(a0, a1);
-    *(char *)(a0 + 0x3F4) = 1;
-    if ((unsigned)(*(int *)a1 - 0x50430000) == 0x4152)
-        fn_801333E8(1, lbl_8033A0B0, a0 + 0x3F4);
-    if ((unsigned)(*(int *)a1 - 0x50430000) == 0x4152 &&
-        (unsigned)(*(int *)((char *)fn_801E87A8() + 4) - 0x180000) == 0x304)
-        lbl_8055EBC8 = (unsigned int)a0;
-    return a0;
+  }
+  done2:
+  WaitForNamedResource(sp48);
+
+  *((int *) (a0 + 0x188)) = fn_802792E4(a2 + 0x44);
+  fn_801EA59C(*((int *) (a1 + 0xE0)), 0, a2);
+  idx = *((int *) (a2 + 0x68));
+  *((void **) (a0 + 0x16C)) = a0 + 0x84;
+  *((void **) (a0 + 0x170)) = a0 + 0xC8;
+  *((void **) (a0 + 0x174)) = a0 + 0x148;
+  if ((idx + 1) > ((0 + 1) - 1))
+  {
+    var = *((int *) (a1 + 0xE0));
+  }
+  else
+  {
+    var = 0;
+  }
+  fn_801345D8(sp8, 0x40, lbl_8055AFF4, a2 + 0x44);
+  fn_801EE0E0(a0, a2 + 0x44, *((int *) (a2 + 0x6C)), var, sp8);
+  fn_801EE974(a0, a1);
+  fn_801EEA64(a0, a1, (int) (a2 + 0x44), (int) sp8);
+  lbl_80488648[*((int *) (a0 + 0x40))] = (long) a0;
+  *((int *) (a1 + 0xE4)) = *((int *) (a0 + 0x48));
+  t = *((int *) (((char *) fn_80016474(*((int *) (a2 + 0x68)), lbl_80488648)) + 0x50));
+  *((int *) (a0 + 0x3EC)) = t;
+  *((int *) (a1 + 0xE8)) = t;
+  fn_801EAB80(a0, a1);
+  *((char *) (a0 + 0x3F4)) = 1;
+  if (((unsigned) ((*((int *) a1)) - 0x50430000)) == 0x4152)
+  {
+    fn_801333E8(1, lbl_8033A0B0, a0 + 0x3F4);
+  }
+  if ((((unsigned) ((*((int *) a1)) - 0x50430000)) == 0x4152) && (((unsigned) ((*((int *) (((char *) fn_801E87A8()) + 4))) - 0x180000)) == 0x304))
+  {
+    lbl_8055EBC8 = (unsigned int) a0;
+  }
+  return a0;
 }
 extern char lbl_8033A300[];
 extern void fn_801EEC68(void *);

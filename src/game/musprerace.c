@@ -13,7 +13,7 @@ extern s8 lbl_8055EE41;
 extern s8 lbl_8055EE42;
 extern s8 lbl_8055EE43;
 extern f32 lbl_805632DC;
-extern void fn_8012E81C(s32 *);
+extern void WaitForNamedResource(s32 *);
 extern s32 fn_8012E938(s32 *);
 extern s32 fn_80128690(void);
 extern void fn_80128684(void);
@@ -147,7 +147,7 @@ void fn_8020C2AC(void) {
             break;
         }
         if (*flag == 0 && fn_8012E938(sel) != 0) {
-            fn_8012E81C(sel);
+            WaitForNamedResource(sel);
             tmp = fn_80128690();
             if ((u8)tmp == 0) {
                 fn_80128684();
@@ -211,7 +211,7 @@ extern s8 lbl_8055EE41;
 extern s8 lbl_8055EE42;
 extern s8 lbl_8055EE43;
 extern f32 lbl_805632DC;
-extern void fn_8012E81C(s32 *);
+extern void WaitForNamedResource(s32 *);
 extern s32 fn_8012E938(s32 *);
 extern s32 fn_80128690(void);
 extern void fn_80128684(void);
