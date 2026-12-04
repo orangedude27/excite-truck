@@ -1910,7 +1910,6 @@ s32 fn_801B2C70(void *outTable) {
     return 1;
 }
 #pragma opt_propagation reset
-extern int fn_801E89EC();
 typedef struct { u32 a, b; } WordPair_801B2D28;
 #pragma cplusplus on
 extern "C" s32 fn_801B2F40(s32);
