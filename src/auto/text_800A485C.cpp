@@ -4379,6 +4379,17 @@ extern "C" s32 fn_800AAEFC(s32 owner, void *slot) {
 
 extern "C" const char lbl_8031B168[];
 #define VF_DEFAULT_VOLUME_NAME lbl_8031B168 /* "NO NAME    ": default name given a fresh volume */
+/* The FAT type names and the root directory's first sector are given again with
+ * the same text further down this file. */
+#ifndef VF_FAT_TYPE_12
+#define VF_FAT_TYPE_12             0 /* VF_VOL_FAT_TYPE: 12-bit entries */
+#define VF_FAT_TYPE_16             1 /* VF_VOL_FAT_TYPE: 16-bit entries */
+#endif
+/* First sector of the root-directory region (volume + 0x2C): past the last FAT
+ * copy on FAT12/16; the boot-sector parse replaces it with the FAT32 root
+ * cluster's first sector (fn_800A59FC / the mount-time boot parser). */
+#define VF_VOL_ROOT_DIR_FIRST_SECTOR(v) (*(u32 *)((u8 *)(v) + 0x2C))
+
 extern "C" s32 fn_800AAF70(void *arg0) {
     typedef s32 (*LookupPage)(void *, s32, void **, s32 *);
     typedef s32 (*ReadData)(s32, s32, s32, s32, u16, u32 *, s32);
@@ -14375,7 +14386,7 @@ extern "C" s32 fn_800BA874(u32 *outSize, u16 *outBlockSize) {
     u32 info[4];
     u32 word0;
     u32 one;
-    s32 word1;
+    u32 word1;
     u16 shift;
     u32 clamp;
     u16 factor;
@@ -14402,13 +14413,9 @@ extern "C" s32 fn_800BA874(u32 *outSize, u16 *outBlockSize) {
     mantissa += 1;
     size = mantissa * factor;
 
-    scale = 9;
-    if (9 <= exponent)
-        scale = exponent;
-    clamp = 0xB;
-    if (0xB >= scale)
-        clamp = scale;
-    shift = (u16)clamp - 9;
+    scale = (9 <= exponent) ? exponent : 9;
+    clamp = (0xB >= scale) ? scale : 0xB;
+    shift = clamp - 9;
     multiplier = 1 << shift;
     *outSize = size * multiplier;
     *outBlockSize = 0x200;
@@ -22426,7 +22433,7 @@ extern "C" s32 fn_800D3C44(register char *var_r24, void *arg1, register u32 var_
     char *temp_r23;
     char *temp_r3_4;
     char *temp_r3_5;
-    u8 c;
+    s32 c;
 
     if (var_r26 == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031EC50, 0x25A, base + 0x1B4);
@@ -26625,7 +26632,7 @@ void* VFipf_memcpy(void* dst, void* src, u32 length) {
 #pragma optimize_for_size on
 extern "C" int fn_800A499C(const char *dstArg, int fill, int count) {
     u32 words;
-    u32 pattern;
+    
     u8 *dst;
     u32 size;
     s32 blocks;
@@ -26638,31 +26645,29 @@ extern "C" int fn_800A499C(const char *dstArg, int fill, int count) {
         *dst++ = (u8)fill;
         size--;
     }
-    pattern = ((u32)fill | ((u32)fill << 8)) | (((u32)fill << 24) | ((u32)fill << 16));
+    count = (((u32)fill | ((u32)fill << 24)) | ((u32)fill << 8)) | ((u32)fill << 16);
     words = size >> 2;
     if (size <= 3)
         goto tail;
     blocks = words >> 3;
     adjust = -(words << 2);
-    if (blocks != 0) {
-        for (i = blocks; i != 0; i--) {
-            ((u32 *)dst)[0] = pattern;
-            ((u32 *)dst)[1] = pattern;
-            ((u32 *)dst)[2] = pattern;
-            ((u32 *)dst)[3] = pattern;
-            ((u32 *)dst)[4] = pattern;
-            ((u32 *)dst)[5] = pattern;
-            ((u32 *)dst)[6] = pattern;
-            ((u32 *)dst)[7] = pattern;
-            dst += 32;
-        }
+    while (blocks != 0) {
+        ((u32 *)dst)[0] = count;
+        ((u32 *)dst)[1] = count;
+        ((u32 *)dst)[2] = count;
+        ((u32 *)dst)[3] = count;
+        ((u32 *)dst)[4] = count;
+        ((u32 *)dst)[5] = count;
+        ((u32 *)dst)[6] = count;
+        ((u32 *)dst)[7] = count;
+        dst += 32;
+        blocks--;
     }
     words &= 7;
-    if (words != 0) {
-        for (i = words; i != 0; i--) {
-            *(u32 *)dst = pattern;
-            dst += 4;
-        }
+    while (words != 0) {
+        *(u32 *)dst = count;
+        dst += 4;
+        words--;
     }
     size += (u32)adjust;
     if (size == 0)
