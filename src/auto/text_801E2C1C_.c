@@ -307,6 +307,7 @@ void fn_801E323C(s32 *handle) {
 }
 
 #pragma push
+#pragma scheduling on
 #pragma opt_propagation off
 void fn_801E3284(void *out, void *in, s32 arg2) {
     struct Matrix { s32 m[9]; };
