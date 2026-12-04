@@ -189,7 +189,7 @@ struct Quad {
 void drawTextWithXWrap(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
                  f32 farg0, f32 farg1, f32 farg2, f32 farg3,
                  f32 farg4, f32 farg5, f32 farg6, s32 arg_sp0) {
-    extern f32 fn_8023293C(s32, s32, f32);
+    extern f32 getTextWidth(s32, s32, f32);
     extern void fn_80230C9C(f32 *, f32 *, f32, f32, f32);
     extern void fn_80232BA4(s32, s32, s32, s32, f32, f32, f32, f32, f32);
     extern f32 lbl_80563610, lbl_80563618, lbl_8056361C;
@@ -201,7 +201,7 @@ void drawTextWithXWrap(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
 
     (void)arg_sp0;
     widthScale = farg3;
-    temp = fn_8023293C(arg1, arg0, lbl_80563610);
+    temp = getTextWidth(arg1, arg0, lbl_80563610);
     charOffsetX = farg5 * farg4;
     widthOffset = widthScale * temp;
     minX = lbl_80563618 - farg6;
@@ -230,7 +230,7 @@ void drawTextWithXWrap(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
 
 extern f32 lbl_8056362C;
 extern f32 lbl_80563630;
-extern f32 fn_8023293C(s32, s32, f32);
+extern f32 getTextWidth(s32, s32, f32);
 extern void fn_80230C9C(f32 *, f32 *, f32, f32, f32);
 extern void fn_80233354(s32, s32, s32, s32, f32, f32, f32, f32);
 #pragma processor 750
@@ -238,7 +238,7 @@ extern void fn_80233354(s32, s32, s32, s32, f32, f32, f32, f32);
 #pragma scheduling invalid_target
 #pragma paired off
 #pragma paired_single off
-// Computes a wrapped/clamped Y range for drawing: derives base/extents with fn_8023293C,
+// Computes a wrapped/clamped Y range for drawing: derives base/extents with getTextWidth,
 // adjusts via fn_80230C9C, issues an extra fn_80233354 draw when wrapped, then the final draw.
 void fn_80230650(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
                  f32 farg0, f32 farg1, f32 farg2, f32 farg3,
@@ -251,7 +251,7 @@ void fn_80230650(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
 
     (void)arg_sp0;
     temp_f31 = farg3;
-    temp_f1 = fn_8023293C(arg1, arg0, lbl_80563610);
+    temp_f1 = getTextWidth(arg1, arg0, lbl_80563610);
     temp_f3 = farg5 * farg4;
     temp_f28 = temp_f31 * temp_f1;
     temp_f27 = lbl_8056362C - farg6;

@@ -728,14 +728,14 @@ extern f32 lbl_805602B0, lbl_805602E8;
 #pragma scheduling on
 /* Draw one line of interlude text as a banner at the bottom of the screen: a
  * translucent black panel with the "interlude.art" end caps on both ends, and the
- * message (a "%s" printf of one argument, measured with fn_8023293C) scaled to
+ * message (a "%s" printf of one argument, measured with getTextWidth) scaled to
  * INTERLUDE_TEXT_HEIGHT pixels and centred on the screen's middle, white over a
  * black shadow. Called from fn_801C6B70 while an interlude message is pending.
  * The original took a second, unused argument. */
 /* Draws a bottom-screen interlude text banner: a translucent panel with end caps and centred, shadowed text. */ void drawInterludeBanner(const char *text) {
     extern f32 fn_80011E60(void);
     extern f32 fn_80011E70(void);
-    extern f32 fn_8023293C(s32, f32);
+    extern f32 getTextWidth(s32, f32);
     extern f32 getPictureHeight(s32, s32);
     extern f32 getPictureWidth(s32, s32);
     extern void fn_80010E94(f32, f32, f32, f32, s32, s32);
@@ -744,7 +744,7 @@ extern f32 lbl_805602B0, lbl_805602E8;
     f32 textScale = INTERLUDE_TEXT_HEIGHT / (f32)fn_80232B70(INTERLUDE_FONT);
     f32 centerX = fn_80011E70();
     f32 baseY = INTERLUDE_BOTTOM_GAP + fn_80011E60();
-    f32 textWidth = textScale * ((f32 (*)(s32, const char *, f32))fn_8023293C)(
+    f32 textWidth = textScale * ((f32 (*)(s32, const char *, f32))getTextWidth)(
         INTERLUDE_FONT, text, ONE_PIXEL);
     f32 left = centerX - (HALF_PIXEL * textWidth);
 
@@ -955,7 +955,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
 #pragma pop
 extern void fn_80010FDC(char *, s32);
 extern f32 lbl_80560280;
-extern f32 fn_8023293C(s32, f32);
+extern f32 getTextWidth(s32, f32);
 extern f32 getPictureHeight(s32, s32);
 extern f32 lbl_8056025C;
 extern f32 lbl_80560264;
@@ -1013,12 +1013,12 @@ void fn_80010724(s32 x, s32 y, s32 arg2) {
 s32 fn_8001084C(s32 scaleValue, s32 text) {
     /* Return a scaled text width in fixed units: measure text with the default UI font and scale factor 1.0, multiply by scaleValue, and divide by lbl_80558A90. */
     f32 defaultScale = 1.0f;
-    return (s32)(((f32)scaleValue * ((f32 (*)(s32, s32, f32))fn_8023293C)(lbl_8055D490, text, defaultScale)) / (f32)lbl_80558A90);
+    return (s32)(((f32)scaleValue * ((f32 (*)(s32, s32, f32))getTextWidth)(lbl_8055D490, text, defaultScale)) / (f32)lbl_80558A90);
 }
 #pragma pop
 /* Measures text width with the default UI font, scaled by the given factor and the UI text scale. */
 f32 fn_800108C8(f32 scale, s32 text) {
-    return (scale * ((f32 (*)(s32, s32, f32))fn_8023293C)(lbl_8055D490, text, lbl_80560264)) * lbl_805602C8;
+    return (scale * ((f32 (*)(s32, s32, f32))getTextWidth)(lbl_8055D490, text, lbl_80560264)) * lbl_805602C8;
 }
 #pragma pop
 extern s32 lbl_80558A90;
@@ -2067,7 +2067,7 @@ f32 fn_80011EDC(void) {
 
     do {
         sprintf(digitText, lbl_80558ACC, (char)(digit + 0x30));
-        glyphWidth = widthScale * ((f32 (*)(s32, char *, f32))fn_8023293C)(
+        glyphWidth = widthScale * ((f32 (*)(s32, char *, f32))getTextWidth)(
             lbl_8055D490, digitText, lbl_80560264);
         if (glyphWidth > maxWidth) {
             maxWidth = glyphWidth;

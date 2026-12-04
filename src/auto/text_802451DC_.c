@@ -116,7 +116,7 @@ extern void fn_802C92D0(void);
 extern void fn_802C92DC(int, int, int, int, int);
 extern void fn_802C92D8(void);
 extern void fn_80232BA4(char *, int, int, int, float, float, float, float, float);
-extern float fn_8023293C(int, char *, float);
+extern float getTextWidth(int, char *, float);
 extern void fn_80028E00(char *, char *);
 extern void fn_802335F0(char *, int, float, float);
 extern void DrawList_drawLetterboxBars(int);
@@ -249,7 +249,7 @@ int fn_80245360(int *a, struct Menu *b)
       last_space = 0;
       p_buf = (char *) buf;
       j = 0;
-      while ((j < strlen(s)) && (fn_8023293C(a[3], (char *) buf, lbl_80563834) < temp_f19))
+      while ((j < strlen(s)) && (getTextWidth(a[3], (char *) buf, lbl_80563834) < temp_f19))
       {
         char ch = s[j];
         char *curr = &s[j];
@@ -321,7 +321,7 @@ int fn_80245360(int *a, struct Menu *b)
     }
     if (a[2] != 0)
     {
-      gxDrawPictureAt(a[2], 0, temp_f29 + (temp_f30 + (temp_f28 * fn_8023293C(a[4], &lbl_8055BE50, lbl_80563834))), temp_f23 + temp_f31, lbl_80563830);
+      gxDrawPictureAt(a[2], 0, temp_f29 + (temp_f30 + (temp_f28 * getTextWidth(a[4], &lbl_8055BE50, lbl_80563834))), temp_f23 + temp_f31, lbl_80563830);
       fn_802337A0(a[4], -1, 9, &lbl_8055BE58, &lbl_8055BE50, temp_f30, temp_f31, lbl_80563830, lbl_80563844, lbl_80563834);
     }
     else
@@ -438,7 +438,7 @@ void fn_8024590C(int *a, int *b) {
             ((char *)buf)[j] = *p;
             j++;
             ((char *)buf)[j] = 0;
-        } while ((unsigned)j < strlen(line) && fn_8023293C(a[3], (char *)buf, lbl_80563834) < limit);
+        } while ((unsigned)j < strlen(line) && getTextWidth(a[3], (char *)buf, lbl_80563834) < limit);
         save = 0;
         if ((unsigned)j != strlen(line)) {
             if (split == 0) {

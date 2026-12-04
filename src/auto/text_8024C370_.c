@@ -29,7 +29,7 @@ int sprintf(char *, const char *, ...);
 extern void fn_80232BA4(char *, int, int, int, float, float, float, float, float);
 extern char lbl_8055C08C;
 extern float lbl_80563930, lbl_80563940;
-extern float fn_8023293C();
+extern float getTextWidth();
 extern void drawSolidRect(void *, float, float, float, float, float);
 extern void screenToCentered(float *, float *, int, int);
 extern double lbl_80563938;
@@ -685,7 +685,7 @@ struct MessageWidget {
     char text[0x14];       /* short text drawn at the origin */
     char *message;         /* message the bar and cursor run along */
     int shown;             /* characters of message revealed so far */
-    int font;              /* font handle, see fn_8023293C */
+    int font;              /* font handle, see getTextWidth */
     unsigned int color;    /* text colour, picked again every frame */
     int unk3C;             /* draw style, passed on to fn_80232BA4 */
     float scale;           /* horizontal text scale (height / font width) */
@@ -711,7 +711,7 @@ void drawMessageWidget(struct MessageWidget *widget) {
     } else {
         height = widget->height;
         widget->color = 0xFF000000;
-        w = fn_8023293C(widget->font, widget->message, widget->extra);
+        w = getTextWidth(widget->font, widget->message, widget->extra);
         barWidth = widget->scale * w;
         drawSolidRect((void *)-1, x, y, x + barWidth, y - (float)height, lbl_80563940);
     }
@@ -720,7 +720,7 @@ void drawMessageWidget(struct MessageWidget *widget) {
     fn_80232BA4(widget->text, widget->font, widget->color, widget->unk3C, sx, sy, widget->scale, lbl_80563930, widget->extra);
     count = widget->shown;
     sprintf(buf, &lbl_8055C08C, count, count, widget->message); /* "%*.*s" */
-    w = fn_8023293C(widget->font, buf, widget->extra);
+    w = getTextWidth(widget->font, buf, widget->extra);
     cursorX = x + widget->scale * w;
     drawSolidRect((void *)-0x2FC1, cursorX - lbl_80563930, y, lbl_80563930 + cursorX, y - (float)widget->height, lbl_80563940);
 }
@@ -758,7 +758,7 @@ void fn_8024D248(void *keyboard) {
 
     countScale = (countScale - lbl_8056394C) /
           (*(float *)((char *)keyboard + 0x84) *
-           ((float (*)(int, const char *, float, float))fn_8023293C)(
+           ((float (*)(int, const char *, float, float))getTextWidth)(
                *(int *)((char *)keyboard + 0x78), &lbl_8055C094,
                *(float *)((char *)keyboard + 0x88), quarter));
 

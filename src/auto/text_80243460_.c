@@ -563,7 +563,7 @@ void fn_80243C1C(void *arg0)
   }
 }
 #pragma pop
-extern float fn_8023293C(s32, char *, float);
+extern float getTextWidth(s32, char *, float);
 extern char lbl_80342CE0[];
 __declspec(section ".sdata") extern char lbl_8055BE18[];
 extern float lbl_805637AC;
@@ -590,7 +590,7 @@ extern float lbl_805637AC;
     s32 remaining, group, index;
     char *dest;
     char ch;
-    fn_8023293C(*(s32 *)((u8 *)menu+0x20), lbl_80342CE0, spacing);
+    getTextWidth(*(s32 *)((u8 *)menu+0x20), lbl_80342CE0, spacing);
     entry = lbl_803428B0[*(s32 *)((u8 *)menu+0x2c)][*(s32 *)((u8 *)menu+0x30)];
     switch (entry[2]) {
     case 4:

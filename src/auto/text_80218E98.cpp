@@ -1202,7 +1202,7 @@ extern "C" void *fn_80219A28(void *label, LayoutEntry *entry, s32 text, s32 watc
 }
 
 extern "C" s32 fn_80232B70(s32);
-extern "C" f32 fn_8023293C(s32, s32, f32);
+extern "C" f32 getTextWidth(s32, s32, f32);
 extern "C" s32 ArtSetGet(s32);
 extern "C" void fn_80235380(void *);
 extern char lbl_8033D8B8[];
@@ -1234,7 +1234,7 @@ extern char lbl_8033D8B8[];
      * is only reported. */
     #define GTexLoadFont   loadFontTexture /* gText: the font texture of an archive file name */
     #define GTexFontHeight fn_80232B70 /* gText: a font's nominal glyph height */
-    #define GTexMeasure    fn_8023293C /* gText: how wide a string is in a font */
+    #define GTexMeasure    getTextWidth /* gText: how wide a string is in a font */
     #define ArtSetLoad     ArtSetGet /* the ArtSet picture set of a resource name */
     #define WatchValue     fn_80219440 /* start following the value at a pointer */
     #define FLOAT_ONE      lbl_805634A4 /* 1.0f */
@@ -5947,7 +5947,7 @@ extern "C" void fn_8022264C(void *item, s32 gridX, s32 gridY, s32 *outLeft, s32 
     f32 textScale = 1.0f;
     *outLeft = gridX;
     *outTop = gridY;
-    s32 textWidth = (s32)fn_8023293C(*(s32 *)((u8 *)item + 4), *(s32 *)((u8 *)item + 8), textScale);
+    s32 textWidth = (s32)getTextWidth(*(s32 *)((u8 *)item + 4), *(s32 *)((u8 *)item + 8), textScale);
     *outRight = gridX + textWidth;
     *outBottom = gridX + fn_80232B70(*(s32 *)((u8 *)item + 4));
 }
@@ -6200,7 +6200,7 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
 loop3_body:
     temp_r3 = ((char *(*)(s32, s32, s32))fn_8022D3F8)(
         *(s32 *)((u8 *)temp_r25 + 0x244), var_r21, 0);
-    temp_f28 += fn_8023293C(*(s32 *)((u8 *)temp_r25 + 0x248),
+    temp_f28 += getTextWidth(*(s32 *)((u8 *)temp_r25 + 0x248),
         (s32)temp_r3, lbl_805634A4);
     var_r21++;
 loop3_test:
@@ -6301,7 +6301,7 @@ inner_body:
     fn_80232BA4(stack.sp8, callWidth, callHeight, 9,
         lbl_805634A8, callScale, lbl_805634A4, lbl_805634A8, lbl_805634A4);
     fn_8022EDB8();
-    var_f28_2 += fn_8023293C(*(s32 *)((u8 *)temp_r25 + 0x248),
+    var_f28_2 += getTextWidth(*(s32 *)((u8 *)temp_r25 + 0x248),
         (s32)stack.sp8, lbl_805634A4);
     var_r26++;
     temp_r24++;
@@ -6365,7 +6365,7 @@ loop:
     row = obj + offset;
     *(s32 *)(row + 0x378) = (scratch >> 2) & 0x3F;
     {
-        f32 width = fn_8023293C(*(s32 *)(obj + 0x3FC), data, lbl_805634A4);
+        f32 width = getTextWidth(*(s32 *)(obj + 0x3FC), data, lbl_805634A4);
         *(f32 *)(row + 0x2F4) = *(f32 *)(obj + 0x404) * width;
     }
     *(s32 *)(row + 0x244) = data;
@@ -7466,7 +7466,7 @@ extern "C" void fn_80224E74(void *this_) {
                 char *e = ((c & 0xF0) == 0xE0) ? p + 3 : ((c & 0xE0) == 0xC0) ? p + 2 : p + 1;
                 s32 len = e - p;
                 for (s32 i = 0; i < len; i++) *dst++ = *p++;
-                if (!(TB(0x254, f32) * fn_8023293C(TB(0x248, s32), (s32)buf1, lbl_805634A4) < hh)) break;
+                if (!(TB(0x254, f32) * getTextWidth(TB(0x248, s32), (s32)buf1, lbl_805634A4) < hh)) break;
             } while (*p != 0 && *p != 10);
             char *save = p;
             if (*p != 0) {
@@ -7493,7 +7493,7 @@ extern "C" void fn_80224E74(void *this_) {
             char *e = ((c & 0xF0) == 0xE0) ? p + 3 : ((c & 0xE0) == 0xC0) ? p + 2 : p + 1;
             s32 len = e - p;
             for (s32 i = 0; i < len; i++) buf2[n++] = *p++;
-            fits = TB(0x254, f32) * fn_8023293C(TB(0x248, s32), (s32)buf2, lbl_805634A4) < hh;
+            fits = TB(0x254, f32) * getTextWidth(TB(0x248, s32), (s32)buf2, lbl_805634A4) < hh;
         } while (fits && *p != 0 && *p != 10);
         char *save = p;
         s32 saven = n;
@@ -8693,7 +8693,7 @@ f32 charWidthDefault = lbl_805634A8;
 for (index = 0; index < count; index++) {
 s32 isLast = index == lastIndex;
 s32 glyph = fn_8022DD90(*(s32*)((u8*)arg0 + 0x248), index);
-f32 width = fn_8023293C(*(s32*)((u8*)arg0 + 0x250), glyph,
+f32 width = getTextWidth(*(s32*)((u8*)arg0 + 0x250), glyph,
 lbl_805634A4);
 f32 charWidth = charWidthDefault > width ? charWidthDefault : width;
 f32 y = sp8;

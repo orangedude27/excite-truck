@@ -101,7 +101,7 @@ extern int stricmp(const char *, const char *);
 extern void initTextRecordFromDescriptor();
 extern float lbl_80563588;
 extern char *strncpy(char *, const char *, unsigned int);
-extern void fn_8023293C(void *, char *, float);
+extern void getTextWidth(void *, char *, float);
 extern int fn_800241CC(int);
 extern void fn_8022B390(const char *, const char *, int, int *, int *);
 void fn_8022A5E4(void) {
@@ -323,7 +323,7 @@ float fn_8022AAA8(void *unused, char *text) {
     void *style = fn_8022CA2C();
     if (*(int *)((char *)style + 8) != 0) {
         float scale = fn_8022CA40(style);
-        float width = ((float (*)(void *, char *, float))fn_8023293C)(*(void **)((char *)style + 8), text, lbl_80563588);
+        float width = ((float (*)(void *, char *, float))getTextWidth)(*(void **)((char *)style + 8), text, lbl_80563588);
         return width * scale;
     }
     return lbl_8056358C;
@@ -361,7 +361,7 @@ void fn_8022ABC8(void *font, const char *text, int length) {
     /* Measure the width of the first `length` bytes of `text` with a UI
      * style's outline font (UIStyle.vectorFont, UIStyle+8).
      *
-     * The measurer fn_8023293C only takes a NUL-terminated string, so the run
+     * The measurer getTextWidth only takes a NUL-terminated string, so the run
      * is copied into a 2 KiB stack buffer and closed with a NUL before it is
      * measured with no extra line spacing.  Its width is not used here but is
      * left in f1, which is how the callers read it back -- they reach this
@@ -373,7 +373,7 @@ void fn_8022ABC8(void *font, const char *text, int length) {
 
     strncpy(line, text, length);
     line[length] = 0;
-    fn_8023293C(font, line, NO_EXTRA_SPACING);
+    getTextWidth(font, line, NO_EXTRA_SPACING);
     #undef NO_EXTRA_SPACING
 }
 #pragma scheduling on
@@ -507,7 +507,7 @@ void fn_8022ACFC(int unused, char *str, float *outMinX, float *outMinY, float *o
 #pragma pop
 extern float lbl_80563588;
 extern char *strncpy(char *, const char *, unsigned int);
-extern void fn_8023293C(void *, char *, float);
+extern void getTextWidth(void *, char *, float);
 extern int fn_800241CC(int);
 extern void fn_8022B390(const char *, const char *, int, int *, int *);
 #pragma push
@@ -553,7 +553,7 @@ void fn_8022B390(const char *unusedLabel, const char *text, int maxChars, int *o
         if (*text != 10) {
             sp8.byte = *text;
             if (*(int *)((char *)ctx + 8) != 0) {
-                x += (int)((float (*)(void *, char *, float))fn_8023293C)(*(void **)((char *)ctx + 8), &sp8.byte, lbl_80563588);
+                x += (int)((float (*)(void *, char *, float))getTextWidth)(*(void **)((char *)ctx + 8), &sp8.byte, lbl_80563588);
             } else if (*(int *)((char *)ctx + 4) != 0) {
                 x += fn_801E4A6C(*(int **)((char *)ctx + 4), &sp8.byte);
             }
@@ -611,7 +611,7 @@ int UIStyle_getTextOffsetX(int unused, const char *text)
             } else {
                 scale = *(float *)((char *)style + 0x34) / (float)fn_80232B70(*(int *)((char *)style + 8));
             }
-            textWidth = (int)(scale * ((float (*)(void *, const char *, float))fn_8023293C)(*(void **)((char *)style + 8), text, lbl_80563588));
+            textWidth = (int)(scale * ((float (*)(void *, const char *, float))getTextWidth)(*(void **)((char *)style + 8), text, lbl_80563588));
         }
 
         alignFlags = *(int *)((char *)style + 0x38);
@@ -1015,7 +1015,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
             sp20 -= (*(float *)((char *)lbl_8055E050 + 0x70) + getPictureWidth(*(int *)((char *)base + 0x6C), i30)) * lbl_80563598;
         } else if ((fl & 2) && (i19 != 0) && (*(int *)((char *)base + 8) != 0)) {
             f29v = fn_8022CA40(base);
-            sp20 -= ((float (*)(void *, char *, float))fn_8023293C)(*(void **)((char *)base + 8), i19, lbl_80563588) * f29v;
+            sp20 -= ((float (*)(void *, char *, float))getTextWidth)(*(void **)((char *)base + 8), i19, lbl_80563588) * f29v;
         }
         f29v = *(float *)((char *)lbl_8055E050 + 0x70) + getPictureWidth(*(int *)((char *)base + 0x6C), i30);
         f30v = getPictureHeight(*(int *)((char *)base + 0x6C), i30);

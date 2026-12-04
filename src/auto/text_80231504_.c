@@ -5,7 +5,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_80232040(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
-extern f32 fn_8023293C(s32, char *, f32);
+extern f32 getTextWidth(s32, char *, f32);
 extern s32 lbl_8055F04C;
 extern s32 lbl_8055F070;
 extern void *lbl_8055B9A8;
@@ -574,8 +574,9 @@ have:
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 void fn_80231D84(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f32 sx, f32 sy, f32 sp) {
-    f32 half;
+    u8 *g;
     f32 adv;
+    f32 half;
     strlen(text);
     half = lbl_80563688;
     while (*text != 0) {
@@ -945,7 +946,7 @@ void fn_80232930(void) {
     lbl_8055F060 = (void *)lbl_8055F04C;
 }
 
-f32 fn_8023293C(s32 font, char *text, f32 extra) {
+f32 getTextWidth(s32 font, char *text, f32 extra) {
     register f32 height;
     register f32 width;
     f64 escapeWidth;
@@ -1070,7 +1071,7 @@ void fn_80232BA4(char *text, s32 font, s32 color, s32 x, f32 y, f32 scaleX, f32 
 /* Measures string width/spacing and draws it (via fn_80232040) when non-empty, after adjusting arg2 via fn_80231714. */
 void fn_80232C50(char *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
     s32 sp8 = arg2;
-    f32 spacing = farg3 - farg2 * fn_8023293C(arg1, arg0, farg5);
+    f32 spacing = farg3 - farg2 * getTextWidth(arg1, arg0, farg5);
 
     spacing /= (f32)strlen(arg0);
     fn_80231714(&sp8);
@@ -1178,11 +1179,11 @@ void fn_80232D3C(u8 *text, s32 font, s32 color, s32 x, s32 flags, f32 y, f32 sca
 #pragma pop
 extern u8 fn_80232B70(void *);
 extern void queueTextDraw(s32, s32, s32, s32, f32, f32, f32);
-extern f32 fn_8023293C(s32, char *, f32);
+extern f32 getTextWidth(s32, char *, f32);
 /* Readable aliases for the pieces Text_drawWordWrapped wraps text with; the game's own
  * symbols keep their placeholder names. */
 #define gTextFontHeight fn_80232B70   /* the font's line height, one byte into the font */
-#define gTextMeasureWidth fn_8023293C /* pixel width of a string in a font, plus extra spacing */
+#define gTextMeasureWidth getTextWidth /* pixel width of a string in a font, plus extra spacing */
 #define gTextDrawLine fn_80232BA4     /* draw one line of text now */
 #define gTextQueueDraw queueTextDraw    /* queue one line of text to be drawn */
 #pragma push
@@ -1257,9 +1258,9 @@ void fn_80233354(u8 *text, u8 *ctx, s32 arg2, s32 flags, f32 x, f32 y, f32 sx, f
         charW = (f32)ctx[4] * sx;
         if (flags & 1) {
         } else if (flags & 2) {
-            fn_8023293C((s32)ctx, (char *)text, lbl_80563684);
+            getTextWidth((s32)ctx, (char *)text, lbl_80563684);
         } else if (flags & 4) {
-            fn_8023293C((s32)ctx, (char *)text, lbl_80563684);
+            getTextWidth((s32)ctx, (char *)text, lbl_80563684);
         }
         if (flags & 8) {
             x += (f32)ctx[4] * sx;
@@ -1438,7 +1439,7 @@ extern f32 lbl_80563688;
 /* Move the pen point (*x, *y) back by the part of the string's size the
    TEXT_ALIGN_* flags ask for, so that the string is drawn anchored on it:
    the width comes from the first glyph's left bearing (0x1), from the whole
-   string measured by fn_8023293C (0x2) or half of that (0x4), and the height
+   string measured by getTextWidth (0x2) or half of that (0x4), and the height
    from the font's own height byte font[4] (0x8), half of it (0x10) or the
    second height byte font[6] (0x20), all scaled by the font scale and the
    renderer's rate (fn_8022EDC4()'s field 0x38). */
@@ -1456,9 +1457,9 @@ void applyTextAlignmentOffset(u8 *text, u8 *font, f32 *x, f32 *y, s32 flags, f32
         }
         *x -= *(f32 *)(*(u8 **)(font + 0x10) + (codepoint & 0xFFFF) * 0x1C);
     } else if (flags & TEXT_ALIGN_RIGHT) {
-        *x -= scale * fn_8023293C((s32)font, (char *)text, extra);
+        *x -= scale * getTextWidth((s32)font, (char *)text, extra);
     } else if (flags & TEXT_ALIGN_CENTER_X) {
-        f32 scaledWidth = scale * fn_8023293C((s32)font, (char *)text, extra);
+        f32 scaledWidth = scale * getTextWidth((s32)font, (char *)text, extra);
         *x -= scaledWidth * lbl_80563688;
     }
     renderRate = *(f32 *)((u8 *)fn_8022EDC4() + 0x38);
