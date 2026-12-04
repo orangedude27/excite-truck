@@ -373,7 +373,7 @@ int fn_802CA898(int arg0, int arg1, int arg2, int arg3) {
     unsigned strings;
     unsigned char first;
     int best;
-    int index;
+    
     int path_value;
     int size;
     char *src;
@@ -400,22 +400,22 @@ int fn_802CA898(int arg0, int arg1, int arg2, int arg3) {
         return -1;
 
     best = -1;
-    for (index = 0; index < 0x200; index++) {
-        entry = &((struct Entry *)gTextureSlotTable)[index];
+    for (count = 0; count < 0x200; count++) {
+        entry = &((struct Entry *)gTextureSlotTable)[count];
         if (entry->refCount > 0) {
             if (stricmp(entry->name, (char *)texGetExtractionName((int)(char *)path_value)) == 0 &&
                 entry->type == arg1 &&
                 flag == 0) {
-                if (((int (*)(int, int, int))fn_802CA7D4)((int)(char *)path_value, arg3, ((struct Entry *)gTextureSlotTable)[index].arg3) == 0) {
+                if (((int (*)(int, int, int))fn_802CA7D4)((int)(char *)path_value, arg3, ((struct Entry *)gTextureSlotTable)[count].arg3) == 0) {
                     fn_802E30C8((const char *)(strings + 0x318), (char *)path_value);
-                    ((struct Entry *)gTextureSlotTable)[index].size = 0;
-                    ((struct Entry *)gTextureSlotTable)[index].arg3 = 0xE;
+                    ((struct Entry *)gTextureSlotTable)[count].size = 0;
+                    ((struct Entry *)gTextureSlotTable)[count].arg3 = 0xE;
                 }
                 entry->refCount++;
-                return index;
+                return count;
             }
         } else if (best < 0) {
-            best = index;
+            best = count;
         }
     }
 
@@ -436,7 +436,7 @@ int fn_802CA898(int arg0, int arg1, int arg2, int arg3) {
 
     entry = &((struct Entry *)gTextureSlotTable)[best];
     entry->flag = flag;
-    entry->refCount = 1;
+    { int repair_store_value = 1; entry->refCount = repair_store_value; }
     entry->unk48 = 0;
     entry->type = arg1;
 
@@ -938,90 +938,146 @@ int fn_802CB128(int width, int height, int unused, int flagsMask) {
 
 #pragma unroll off
 #pragma ctrloop on
-void fn_802CB424(void) {
-    typedef struct Node { int a, b, c, d; struct Node *next; } Node;
-    typedef struct Heap { int magic; int size; int unk8; void *sub; } Heap;
-    typedef struct Sub { char used; char pad[3]; int mask; void *heap; int unkC; } Sub;
-    typedef struct Big { int a, b, c, d, e; void *f14; int g[3]; int f24; int f28; int f2C; } Big;
-    typedef struct Mgr {
-        int f0; Big *f4; Big *f8; int fC; Node *f10; Node *f14; int f18[2];
-        Heap *heap; Sub *sub; int f28; int f2C; int f30; int f34; void *f38;
-        int slots[0x2800 / 4];
-        int pad283C; int pad2840;
-        int f2844; int f2848;
-    } Mgr;
-    Mgr *m;
-    Heap *h;
-    Sub *s;
-    Big *n;
-    Node *nd;
-    int i;
-    char *strs = lbl_8034B538;
-    int zero;
-    int zero2;
-
-    m = (Mgr *)fn_801284F8(0x284C, strs + 0x488);
-    if (m != 0) {
-        int v;
-        int *p;
-        int count;
-        zero = 0;
-        m->heap = 0;
-        m->sub = 0;
-        m->f2C = zero;
-        m->f30 = zero;
-        m->f34 = zero;
-        m->f28 = 0x177000;
-        fn_801282EC(0x80);
-        fn_801282F4();
-        m->heap = (Heap *)fn_8012850C(0x177000, (int *)(strs + 0x494));
-        s = (Sub *)fn_801284F8(0x10, strs + 0x4A0);
-        if (s != 0) {
-            int mask;
-            h = m->heap;
-            s->unkC = zero;
-            s->mask = 0x7F;
-            h->magic = 0xABCFEED0;
-            h->unk8 = zero;
-            mask = s->mask;
-            h->size = 0x177000 - ((mask + 0x10) & ~mask);
-            h->sub = s;
-            s->heap = h;
-            s->used = 1;
-        }
-        m->sub = s;
-        zero2 = 0;
-        s->used = zero2;
-        m->f38 = &m->heap;
-        n = (Big *)fn_8012850C(0x30, (int *)(strs + 0x4B0));
-        m->f8 = n;
-        m->f4 = n;
-        m->f0 = zero2;
-        n->f14 = (char *)n + 0x18;
-        m->f8->f2C = zero2;
-        nd = (Node *)fn_8012850C(0xC8, &lbl_8055D080);
-        m->f14 = nd;
-        m->f10 = nd;
-        m->fC = zero2;
-        for (i = 0; i < 9; i++) {
-            m->f14[i].next = &m->f14[i + 1];
-        }
-        m->f14[i].next = (Node *)zero2;
-        memset(m->f18, 0, 8);
-        m->f2844 = zero2;
-        memset(m->slots, 0, 0x2800);
-        count = 0x40;
-        p = (int *)m;
-        v = 0;
-        do {
-            int k;
-            for (k = 0; k < 8; k++)
-                p[0xF + k * 5] = v++;
-            p += 40;
-        } while (--count != 0);
-        m->f2848 = 0;
+void fn_802CB424(void)
+{
+  typedef struct Node
+  {
+    int a;
+    int b;
+    int c;
+    int d;
+    struct Node *next;
+  } Node;
+  typedef struct Heap
+  {
+    int magic;
+    int size;
+    int unk8;
+    void *sub;
+  } Heap;
+  typedef struct Sub
+  {
+    char used;
+    char pad[3];
+    int mask;
+    void *heap;
+    int unkC;
+  } Sub;
+  typedef struct Big
+  {
+    int a;
+    int b;
+    int c;
+    int d;
+    int e;
+    void *f14;
+    int g[3];
+    int f24;
+    int f28;
+    int f2C;
+  } Big;
+  typedef struct Mgr
+  {
+    int f0;
+    Big *f4;
+    Big *f8;
+    int fC;
+    Node *f10;
+    Node *f14;
+    int f18[2];
+    Heap *heap;
+    Sub *sub;
+    int f28;
+    int f2C;
+    int f30;
+    int f34;
+    void *f38;
+    int slots[0x2800 / 4];
+    int pad283C;
+    int pad2840;
+    int f2844;
+    int f2848;
+  } Mgr;
+  Mgr *m;
+  Heap *h;
+  Sub *s;
+  Big *n;
+  Node *nd;
+  int i;
+  char *strs = lbl_8034B538;
+  int zero;
+  int zero2;
+  m = (Mgr *) fn_801284F8(0x284C, strs + 0x488);
+  if (m != 0)
+  {
+    int v;
+    int *p;
+    volatile int count;
+    zero = 0;
+    m->heap = 0;
+    m->sub = 0;
+    m->f2C = zero;
+    m->f30 = zero;
+    m->f34 = zero;
+    m->f28 = 0x177000;
+    fn_801282EC(0x80);
+    fn_801282F4();
+    m->heap = (Heap *) fn_8012850C(0x177000, (int *) (strs + 0x494));
+    s = (Sub *) fn_801284F8(0x10, strs + 0x4A0);
+    if (s != 0)
+    {
+      int mask;
+      h = m->heap;
+      s->unkC = zero;
+      s->mask = 0x7F;
+      h->magic = 0xABCFEED0;
+      h->unk8 = zero;
+      mask = s->mask;
+      h->size = 0x177000 - ((mask + 0x10) & (~mask));
+      h->sub = s;
+      s->heap = h;
+      s->used = 1;
     }
-    *(void **)lbl_8055FCBC = m;
+    m->sub = s;
+    zero2 = 0;
+    s->used = zero2;
+    m->f38 = &m->heap;
+    n = (Big *) fn_8012850C(0x30, (int *) (strs + 0x4B0));
+    m->f8 = n;
+    m->f4 = n;
+    m->f0 = zero2;
+    n->f14 = ((char *) n) + 0x18;
+    m->f8->f2C = zero2;
+    nd = (Node *) fn_8012850C(0xC8, &lbl_8055D080);
+    m->f14 = nd;
+    m->f10 = nd;
+    m->fC = zero2;
+    for (i = 0; i < 9; i++)
+    {
+      m->f14[i].next = &m->f14[i + 1];
+    }
+
+    m->f14[i].next = (Node *) zero2;
+    memset(m->f18, 0, 8);
+    m->f2844 = zero2;
+    memset(m->slots, 0, 0x2800);
+    count = 0x40;
+    p = (int *) m;
+    v = 0;
+    do
+    {
+      int k;
+      for (k = 0; (unsigned short) (k < 8); k++)
+      {
+        p[0xF + (k * 5)] = v++;
+      }
+
+      p += 40;
+    }
+    while ((--count) != 0);
+    m->f2848 = 0;
+  }
+  *((void **) lbl_8055FCBC) = m;
 }
 extern char lbl_8034BAEC[];
 extern char lbl_8034BB1C[];
@@ -1681,20 +1737,7 @@ outer:
 extern double lbl_80564F38;
 #pragma fp_contract on
 void fn_802CC518(int arg0, float arg1) {
-    union {
-        double value;
-        unsigned int words[2];
-    } converted;
-    double number;
-    double magic;
-    float result;
-
-    converted.words[1] = (unsigned int)arg0 ^ 0x80000000;
-    converted.words[0] = 0x43300000;
-    number = converted.value;
-    magic = lbl_80564F38;
-    result = (lbl_80564F30 * arg1) / (float)(number - magic);
-    lbl_8055FCC4 = result;
+    lbl_8055FCC4 = (2.0f * arg1) / (float)arg0;
 }
 /* Clamp a texture slot's keep-alive weight (+0x38) to a scaled minimum; ignore invalid indices, a disabled texture system, or unused slots. */
 void fn_802CC550(int textureIndex, float minWeight, float scale) {
@@ -1795,8 +1838,11 @@ char fn_802CC744(void) {
     return lbl_8055D07D;
 }
 
-#pragma peephole reset
+#pragma push
+#pragma cplusplus on
 int fn_802CC74C(void) { int result = 0; char *p = *(char **)lbl_8055FCBC; if (p != 0) { if (*(int *)(p + 4) != 0) result = 1; } return result; }
+#pragma cplusplus reset
+#pragma pop
 extern float lbl_80564F4C;
 extern float lbl_80564F50;
 #pragma push
