@@ -1355,7 +1355,7 @@ static inline s32 fn_800ACDF8ClearPage(void *arg0, s32 arg1) {
     return ((ClearCall)(ClearSymbol)fn_800A499C)(arg0, arg1);
 }
 extern "C" u8 resourceManagerState[];
-extern "C" u8 lbl_803D2070[];
+extern "C" u8 resourceLoadBuffer[];
 /* Initialize the global resource-manager state: zero its 0xA2C-byte state
  * buffer resourceManagerState with a memset-style clear, then report success. */
 extern "C" int fn_800A6048(void) {
@@ -1394,7 +1394,7 @@ extern "C" s32 acquireResourceSlot(void *loader, s32 *outRecord) {
         return 8;
     }
 
-    resource = lbl_803D2070 + (u32)slotIndex * 8;
+    resource = resourceLoadBuffer + (u32)slotIndex * 8;
     ((s32 (*)(void *, s32))(*(u32 *)loader))(
         resource, *(s32 *)((u8 *)loader + 4));
 
