@@ -6884,7 +6884,7 @@ extern "C" s32 fn_800AE664(void *arg0, u32 arg1, u32 arg2, s32 *clusterOffset, s
  * The chain is walked from firstCluster on and every entry the walk passes is
  * set to 0 in the FAT, which frees the cluster.  One FAT page of the volume's
  * cache is held for the whole walk (VFiPFCACHE_ClaimPage and
- * VFiPFFAT_ReadClusterSector) and marked VF_PAGE_WRITE_BACK, so the FAT sector
+    * readFatClusterSector) and marked VF_PAGE_WRITE_BACK, so the FAT sector
  * changed in it goes back to every FAT copy of the volume when the walk ends;
  * the volume's free cluster count grows by one for every cluster handed back.
  *
