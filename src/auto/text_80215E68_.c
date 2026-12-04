@@ -333,7 +333,7 @@ extern void UiGroup_PointerUp(void *,s32,s32), UiGroup_PointerUpAlt(void *,s32,s
 extern void UiGroup_NotifyHovered(void *), UiGroup_NotifyHoveredAlt(void *);
 extern s32 isInputPending(void), readLatestKey(void);
 extern void UiGroup_ProcessKey(void *,u16);
-s32 processUiInput(void) {
+/* Poll pointer events, scale to screen coords, dispatch to the primary UI group's widgets, then route key input to it. */ s32 processUiInput(void) {
     s32 event[6];
 
     /* Poll pointer events, scale to screen coords, dispatch to active UI object, then handle key input. */
