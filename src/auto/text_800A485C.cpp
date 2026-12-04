@@ -7245,6 +7245,7 @@ extern "C" s32 fn_800B037C(void *arg0, s32 arg1, s32 arg2);
 /* Set a FAT entry (12/16/28-bit, selected by the volume's FAT type) to the given value,
  * then write a run of data sectors to the volume, checking each write's byte count and
  * freeing the FAT page on error. */
+s32 vfClearRootDirectory(void);
 extern "C" s32 vfClearRootDirectory(void *volume) {
     typedef s32 (*AcquirePage)(void *, s32, void **, s32 *);
     typedef s32 (*SetFatEntry)(void *, s32, u32);
@@ -7257,9 +7258,7 @@ extern "C" s32 vfClearRootDirectory(void *volume) {
     u32 endOfChain;
     s32 fatType = VF_VOL_FAT_TYPE((u8 *)volume);
     s32 rootCluster = *(s32 *)((u8 *)volume + 0x10); /* FAT32: the cluster the root directory is a chain of */
-    /* End the root directory's chain in the FAT with the type's end-of-chain
-     * value (VF_FAT_END_OF_CHAIN(fatType)), then clear the cluster's sectors. */
-    endOfChain = *(u32 *)((u8 *)lbl_802EEF40 + fatType * 0x14 + 8);
+    endOfChain = VF_FAT_END_OF_CHAIN(fatType);
     switch (fatType) {
     case VF_FAT_TYPE_12:
         if (endOfChain > 0xFFF) result = 0x10; /* the value does not fit a FAT12 entry */
