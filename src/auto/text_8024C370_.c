@@ -704,7 +704,7 @@ void drawMessageWidget(struct MessageWidget *widget) {
     float textWidth;
     float barWidth;
     float cursorX;
-    float drawX, sy;
+    float drawX, drawY;
     screenToCentered(&x, &y, widget->screenX, widget->screenY);
     if (widget->full != 0) {
         widget->color = -1;
@@ -715,9 +715,9 @@ void drawMessageWidget(struct MessageWidget *widget) {
         barWidth = widget->scale * textWidth;
         drawSolidRect((void *)-1, x, y, x + barWidth, y - (float)height, lbl_80563940);
     }
-    sy = y;
+    drawY = y;
     drawX = x;
-    drawTextLine(widget->text, widget->font, widget->color, widget->unk3C, drawX, sy, widget->scale, lbl_80563930, widget->extra);
+    drawTextLine(widget->text, widget->font, widget->color, widget->unk3C, drawX, drawY, widget->scale, lbl_80563930, widget->extra);
     count = widget->shown;
     sprintf(buf, &lbl_8055C08C, count, count, widget->message); /* "%*.*s" */
     textWidth = getTextWidth(widget->font, buf, widget->extra);
