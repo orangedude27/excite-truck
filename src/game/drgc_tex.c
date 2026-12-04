@@ -560,11 +560,11 @@ extern int stricmp(const char *, const char *);
 #pragma scheduling invalid_target
 void *fn_802D7FA0(void *arg0, void *arg1)
 {
-  char *base = lbl_8034C460;
   char *texture;
   int format = -1;
   char *obj = (char *) arg0;
   int divisor = -1;
+  char *base = lbl_8034C460;
   int width;
   int height;
   char *work = (char *) arg1;
@@ -656,17 +656,15 @@ void *fn_802D7FA0(void *arg0, void *arg1)
   width = *((int *) (obj + 0x24));
 
   height = *((int *) (obj + 0x28));
+  data = *((char **) (*((char **) (obj + 0x2C)) + 4));
   *((int *) (texture + 0x70)) = 0;
-  temp = *((char **) (obj + 0x2C));
   *((int *) (texture + 0xC4)) = 0;
   *((char *) (texture + 0xCC)) = 0;
   count = ((width * height) * 8) / divisor;
-  data = *((char **) (temp + 4));
   *((char **) (texture + 0xD0)) = data;
   *((int *) (texture + 0xD4)) = count;
   DCFlushRange(data, count);
-  mult = *((int *) (obj + 0x20));
-  mult = ((u32) (((mult ^ 2) >> 1) - ((mult ^ 2) & mult))) >> 31;
+  mult = (*((int *) (obj + 0x20)) > 2);
   GXInitTexObj(texture + 0x24, data, (unsigned short) width, (unsigned short) height, format, 1, 1, mult);
   height = *((int *) (obj + 0x20));
   if (mult != 0)
@@ -690,46 +688,60 @@ void *fn_802D7FA0(void *arg0, void *arg1)
 #pragma pop
 
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
-#pragma unroll off
 void fn_802D81C4(void *arg0, int arg1) {
-    unsigned char *s2 = *(unsigned char **)((char *)arg0 + 0x2C);
-    unsigned char *p = *(unsigned char **)(s2 + 4);
-    int width = *(int *)((char *)arg0 + 0x24);
-    int height = *(int *)((char *)arg0 + 0x28);
-    unsigned char *q;
-    unsigned char *d = p;
-    unsigned char *line;
-    unsigned char *tmp;
-    int n = (width * height) / 2;
-    int i = 0, x, y, halfw, size;
-    if (n > 0) {
-        for (; i < n; i++) {
-            *d = (unsigned char)((*d >> 4) | (*d << 4));
-            d++;
-        }
+  unsigned char *s2 = *((unsigned char **) (((char *) arg0) + 0x2C));
+  unsigned char *p = *((unsigned char **) ((*((unsigned char **) (((char *) arg0) + 0x2C))) + 4));
+  int height = *((int *) (((char *) arg0) + 0x28));
+  unsigned char *q;
+  int width = *((int *) (((char *) arg0) + 0x24));
+  unsigned char *line;
+  unsigned char *tmp;
+  int n = ((*((int *) (((char *) arg0) + 0x28))) * width) / 2;
+  int y;
+  short halfw;
+  int size;
+  int i = 0;
+  unsigned char *d = p;
+  int x;
+  if (n > 0)
+  {
+    for (; i < n; i++)
+    {
+      *d = (unsigned char) (((*d) >> 4) | ((*d) << 4));
+      d++;
     }
-    q = *(unsigned char **)s2;
-    for (i = 0; i < 4; i++) {
-        unsigned char t;
-        t = q[0]; q[0] = q[3]; q[3] = t;
-        t = q[1]; q[1] = q[2]; q[2] = t;
-        t = q[4]; q[4] = q[7]; q[7] = t;
-        t = q[5]; q[5] = q[6]; q[6] = t;
-        q += 0x10;
+
+  }
+  q = *((unsigned char **) s2);
+  for (i = 0; i < 4; i++)
+  {
+    unsigned char t;
+    t = q[0]; q[0] = q[3]; q[3] = t;
+    t = q[1]; q[1] = q[2]; q[2] = t;
+    t = q[4]; q[4] = q[7]; q[7] = t;
+    t = q[5]; q[5] = ((((((((((q[6] & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF; q[6] = t;
+    q += 0x10;
+  }
+
+  fn_801282EC(0x20);
+  size = (halfw = ((unsigned short) width) / 2) * height;
+  tmp = (unsigned char *) operatorNewArray((void *) size, lbl_8055D110);
+  memcpy(tmp, p, (unsigned int) size);
+  for (y = 0; (0 + 1) <= (height & 0xFFFFu); y++)
+  {
+    line = tmp + (y * halfw);
+    for (x = 0; x < ((char) halfw); x++)
+    {
+      do
+      {
+        p[(((((y / 8) * (halfw / 4)) + (x / 4)) * 32) + ((y % 8) * 4)) + (x % 4)] = *(line++);
+      }
+      while (0 != 0);
     }
-    halfw = width / 2;
-    fn_801282EC(0x20);
-    size = halfw * height;
-    tmp = operatorNewArray((void *)size, lbl_8055D110);
-    memcpy(tmp, p, (unsigned int)size);
-    for (y = 0; y < height; y++) {
-        line = tmp + y * halfw;
-        for (x = 0; x < halfw; x++) {
-            p[((y / 8) * (halfw / 4) + x / 4) * 32 + (y % 8) * 4 + x % 4] = *line++;
-        }
-    }
-    fn_80128670(tmp);
+
+  }
+
+  fn_80128670(tmp);
 }
 #pragma unroll reset
 extern char lbl_8034C5AC[];
@@ -1171,43 +1183,36 @@ void fn_802D94E4(void *arg0, void *arg1, void *arg2, float farg0) {
 #pragma pop
 
 #pragma opt_common_subs off
-void fn_802D9628(register void *arg0, register int arg1, register int arg2, register int arg3) {
-    #pragma opt_common_subs off
-    register int wrap;
-    register int mip;
-    int base;
-    int tile;
-    int fmt;
-    unsigned int ysign;
-    unsigned int yoff;
-    unsigned int xsign;
-    unsigned int xoff;
-    int pixel;
-    unsigned int value;
-    mip = GXGetTexObjMipMap((char *)arg0 + 0x24);
-    wrap = GXGetTexObjWrapS((char *)arg0 + 0x24) & 0xFFFF;
-    GXGetTexObjWrapT((char *)arg0 + 0x24);
-    fmt = (int)GXGetTexObjFmt((char *)arg0 + 0x24);
-    base = fmt - 0x40000000;
-    if (mip == 0) {
-        tile = arg1 / 8 + (arg2 / 8) * (wrap / 8);
-        base += tile << 5;
-        ysign = (unsigned int)arg2 >> 31;
-        yoff = (arg2 << 29) - ysign;
-        xoff = arg1 << 29;
-        xsign = (unsigned int)arg1 >> 31;
-        xoff -= xsign;
-        pixel = (int)((((xoff << 3) | (xoff >> 29)) + xsign +
-                       ((((yoff << 3) | (yoff >> 29)) + ysign) * 8)) * 4) / 8;
-        value = (unsigned char)arg3;
-        if ((arg1 & 1) == 0) {
-            unsigned char old = *(unsigned char *)(base + pixel);
-            *(unsigned char *)(base + pixel) = (unsigned char)((value & 0xF0) | (old & 0x0F));
-        } else {
-            unsigned char old = *(unsigned char *)(base + pixel);
-            *(unsigned char *)(base + pixel) = (unsigned char)(((value >> 4) & 0x0F) | (old & 0xF0));
-        }
+void fn_802D9628(register void *arg0, register int arg1, register int arg2, register int arg3)
+{
+  register int mip;
+  register int wrap;
+  int tile;
+  int pixel;
+  unsigned int value;
+  int base;
+
+  mip = GXGetTexObjMipMap(((char *) arg0) + 0x24);
+  wrap = GXGetTexObjWrapS(((char *) arg0) + 0x24) & 0xFFFF;
+  GXGetTexObjWrapT(((char *) arg0) + 0x24);
+  base = ((int) GXGetTexObjFmt(((char *) arg0) + 0x24)) - 0x40000000;
+  if (mip == 0)
+  {
+    tile = (arg1 / 8) + ((arg2 / 8) * (wrap / 8));
+    base += tile << 5;
+    pixel = (((arg1 % 8) + ((arg2 % 8) * 8)) * 4) / 8;
+    value = (unsigned char) arg3;
+    if ((arg1 & 1) == 0)
+    {
+      unsigned char old = *((unsigned char *) (base + pixel));
+      *((unsigned char *) (base + pixel)) = (unsigned char) ((value & 0xF0) | (old & 0x0F));
     }
+    else
+    {
+      unsigned char old = *((unsigned char *) (base + pixel));
+      *((unsigned char *) (base + pixel)) = (unsigned char) (((value >> 4) & 0x0F) | (old & 0xF0));
+    }
+  }
 }
 #pragma opt_common_subs reset
 
@@ -1215,55 +1220,47 @@ void fn_802D9628(register void *arg0, register int arg1, register int arg2, regi
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma opt_common_subs off
-int fn_802D972C(register void *arg0, register int arg1, register int arg2) {
-    register int wrap;
-    register int mip;
-    int base;
-    int tile;
-    unsigned int ysign;
-    unsigned int yoff;
-    unsigned int xsign;
-    unsigned int xoff;
-    register int pixel;
-    unsigned int value;
-    int doubled;
-    mip = GXGetTexObjMipMap((char *)arg0 + 0x24);
-    wrap = GXGetTexObjWrapS((char *)arg0 + 0x24) & 0xFFFF;
-    GXGetTexObjWrapT((char *)arg0 + 0x24);
-    base = (int)GXGetTexObjFmt((char *)arg0 + 0x24) - 0x40000000;
-    if (mip == 0) {
-        tile = arg1 / 8 + (arg2 / 8) * (wrap / 8);
-        base += tile << 5;
-        ysign = (unsigned int)arg2 >> 31;
-        yoff = (arg2 << 29) - ysign;
-        xoff = arg1 << 29;
-        xsign = (unsigned int)arg1 >> 31;
-        xoff -= xsign;
-        pixel = (int)((((xoff << 3) | (xoff >> 29)) + xsign + ((((yoff << 3) | (yoff >> 29)) + ysign) * 8)) * 4) / 8;
-        if ((arg1 & 1) == 0) {
-            value = (*(unsigned char *)(base + pixel) >> 4) & 0xF;
-        } else {
-            value = *(unsigned char *)(base + pixel) & 0xF;
-        }
-        doubled = value | (value * 0x10);
-        return (doubled << 24) | ((doubled << 8) | doubled | (doubled << 16));
+int fn_802D972C(register void *arg0, register int arg1, register int arg2)
+{
+  register int wrap;
+  register int mip;
+  int base;
+  int tile;
+  int pixel;
+  unsigned int value;
+  int doubled;
+  mip = GXGetTexObjMipMap(((char *) arg0) + 0x24);
+  wrap = (0, GXGetTexObjWrapS(((char *) arg0) + 0x24) & 0xFFFF);
+  GXGetTexObjWrapT(((char *) arg0) + 0x24);
+  base = ((int) GXGetTexObjFmt(((char *) arg0) + 0x24)) - 0x40000000;
+  if (!mip)
+  {
+    int off = (arg1 / 8) + ((arg2 / 8) * (wrap / 8));
+    int addr = base + (off << 5);
+    pixel = ((arg1 % 8) + ((arg2 % 8) * 8)) << 2;
+    pixel = pixel / 8;
+    if ((arg1 & 1) == 0)
+    {
+      value = ((*((unsigned char *) (pixel + addr))) >> 4) & 0xF;
     }
-    if (mip == 6) {
-        char *p;
-        tile = arg1 / 4 + (arg2 / 4) * (wrap / 4);
-        base += tile << 6;
-        ysign = (unsigned int)arg2 >> 31;
-        yoff = (arg2 << 30) - ysign;
-        xoff = arg1 << 30;
-        xsign = (unsigned int)arg1 >> 31;
-        xoff -= xsign;
-        pixel = (int)((((xoff << 2) | (xoff >> 30)) + xsign + ((((yoff << 2) | (yoff >> 30)) + ysign) * 4)) * 0x10) / 8;
-        p = (char *)pixel;
-        p += base;
-        value = *(unsigned short *)p;
-        return (*(unsigned short *)(p + 0x20) & ~0xFFFF0000) | (value << 16);
+    else
+    {
+      value = (*((unsigned char *) (pixel + addr))) & 0xF;
     }
-    return 0;
+    doubled = value | (value * 0x10);
+    return (doubled << 24) | (((doubled << 8) | doubled) | (doubled << 16));
+  }
+  if (mip == 6)
+  {
+    char *p;
+    tile = (arg1 / 4) + ((arg2 / 4) * (wrap / 4));
+    base += tile << 6;
+    p = (char *) ((((arg1 % 4) + ((arg2 % 4) * 4)) * 0x10) / 8);
+    p += base;
+    value = *((unsigned short *) p);
+    return ((*((unsigned short *) (p + 0x20))) & (~0xFFFF0000)) | (value << 16);
+  }
+  return arg1 * 0;
 }
 #pragma pop
 extern void DCFlushRange(void *, unsigned int);
