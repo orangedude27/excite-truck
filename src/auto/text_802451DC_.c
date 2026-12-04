@@ -882,7 +882,7 @@ struct BarWidget {
 #define BAR_TEX_V lbl_80563834  /* whole height of a piece's texture, 1.0f */
 #define BAR_HALF lbl_80563844   /* 0.5f, for centring */
 
-extern void fn_80230C30(float *, float *, int, int);
+extern void screenToCentered(float *, float *, int, int);
 extern void drawSolidRect(int, float, float, float, float, float);
 extern float getPictureWidth(int, int);
 extern float getPictureHeight(int, int);
@@ -909,7 +909,7 @@ extern void fn_80235758(int, int, int, float, float, float, float, float, float,
     float width, height, leftWidth, rightWidth, midWidth, totalWidth, barHeight, fillWidth, partWidth;
     int image;
 
-    fn_80230C30(&x, &y, widget->x, widget->y);
+    screenToCentered(&x, &y, widget->x, widget->y);
     width = (float)widget->width;
     height = (float)widget->height;
     image = widget->image;

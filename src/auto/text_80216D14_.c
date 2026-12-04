@@ -909,7 +909,7 @@ int fn_80217EC0(void *arg0, int arg1, int arg2) {
     int keyIndex;
     char *item;
     int direction;
-    int value;
+    
     int score;
     int eligible;
     float threshold;
@@ -943,7 +943,7 @@ eligible_yes:
 eligible_check:
         if (eligible != 0 && *(unsigned char *)(item + 0x1B) != 0) {
             deltaX = currentX - *(int *)(item + 4);
-            deltaY = currentY - *(int *)(item + 8);
+            last = *(int *)(item + 8); deltaY = currentY - last;
             if (arg1 != 0) {
                 direction = arg2 != 0 ? -1 : 1;
                 if (deltaX * direction <= 10) goto next_candidate;
@@ -952,17 +952,17 @@ eligible_check:
                 if (deltaY * direction <= 10) goto next_candidate;
             }
             if (arg1 != 0) {
-                value = fn_800241CC(deltaY) - 10;
-                value &= ~(value >> 31);
+                keyIndex = fn_800241CC(deltaY) - 10;
+                keyIndex &= ~(keyIndex >> 31);
                 direction = arg2 != 0 ? -1 : 1;
                 score = deltaX * direction;
-                score += value * 300;
+                score += keyIndex * 300;
             } else {
-                value = fn_800241CC(deltaX) - 10;
-                value &= ~(value >> 31);
+                keyIndex = fn_800241CC(deltaX) - 10;
+                keyIndex &= ~(keyIndex >> 31);
                 direction = arg2 != 0 ? -1 : 1;
                 score = deltaY * direction;
-                score += value * 300;
+                score += keyIndex * 300;
             }
             if (score < best) {
                 bestIndex = candidateIndex;
@@ -1227,7 +1227,7 @@ extern "C" void fn_802184D0(void *group) {
 #pragma pop
 extern float lbl_80563494, lbl_80563498;
 extern int fn_80215228(void);
-extern void fn_80230C30(float *,float *,int,int);
+extern void screenToCentered(float *,float *,int,int);
 extern void gxDrawPictureAt(void *,int,float,float,float);
 extern void fn_802C86E8(unsigned int);
 extern void HomeMenu_applySavedFade(int);
@@ -1255,7 +1255,7 @@ extern void *fn_8022EDC4(void);
     int index;
     base=arg0;
     if (*(void **)((char*)base+8)) {
-        fn_80230C30(&x,&y,0,0);
+        screenToCentered(&x,&y,0,0);
         gxDrawPictureAt(*(void **)((char*)base+8),0,x,y,lbl_80563490);
     } else if(fn_80215228() && !*(unsigned char *)((char*)base+0xde4)) {
         fn_802C86E8(0xff000000); HomeMenu_applySavedFade(3);
@@ -1456,10 +1456,10 @@ extern "C" void fn_80218B88(void *container, int index, int arg2, int arg3, int 
 #pragma opt_lifetimes off
 void fn_80218C14(void *arg0, int arg1, void *arg2) {
     const unsigned int *src = (const unsigned int *)arg2;
-    register unsigned int a;
-    register unsigned int b;
+    unsigned int a;
+    unsigned int b;
     unsigned int *dst = (unsigned int *)((char *)arg0 + arg1 * 0x3C + 0x6A0);
-    register unsigned int c;
+    unsigned int c;
     float z;
     float y;
     float x;

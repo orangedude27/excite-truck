@@ -792,7 +792,7 @@ extern s32 lbl_8055BEB8;
 extern s32 lbl_8055F26C;
 #pragma scheduling on
 void fn_8024778C(void) {
-    s32 i;
+    s32 var_r31;
     s32 current;
     if (lbl_8055BEB8 != (current = lbl_8055F26C)) {
         lbl_8055BEB8 = current;
@@ -822,13 +822,13 @@ void fn_8024778C(void) {
         }
         break;
     }
-    i = 0;
+    var_r31 = 0;
     do {
-        if (fn_8027B94C(i) == 0) {
-            fn_80214A9C(i + 0xB);
+        if (fn_8027B94C(var_r31) == 0) {
+            fn_80214A9C(var_r31 + 0xB);
         }
-        i += 1;
-    } while (i < 3);
+        var_r31 += 1;
+    } while (var_r31 < 3);
 }
 extern void* lbl_8055BEB0;
 extern s32 lbl_8055BEB4;
@@ -995,8 +995,6 @@ extern char lbl_803435A0[], lbl_802FA418[], lbl_8055BEC4, lbl_8055BEA0, lbl_8055
 #pragma opt_propagation off
 #pragma scheduling invalid_target
 int fn_80247C18() {
- #pragma opt_propagation off
- #pragma scheduling invalid_target
  struct Entry { s32 id; unsigned char enabled; char pad[3]; };
  struct Frame { s32 args[5]; s32 title; s32 pad[4]; s32 zero; struct Entry *entries; s32 count; s32 capacity; struct Entry data[10]; s32 items[75]; } frame;
  char *base = lbl_80343270; s32 a; s32 *table; s32 b, missing, v, result, flag; struct Entry *entry;
@@ -1017,8 +1015,8 @@ int fn_80247C18() {
  table = lbl_802FA3B4 + lbl_8055F26C * 3;
  frame.zero = 0; frame.count = 0; frame.title = (s32)lbl_803435A0;
  frame.entries = frame.data; frame.capacity = 10;
- b = fn_8027DE68(2); missing = (b == 0);
- flag = 0; if (missing && lbl_8055F26C >= 2) flag = 1; entry = &frame.entries[frame.count++]; entry->id = 11; entry->enabled = flag;
+ b = fn_8027DE68(2); flag = 0;
+ missing = (b == 0); if (missing && lbl_8055F26C >= 2) flag = 1; entry = &frame.entries[frame.count++]; entry->id = 11; entry->enabled = flag;
  flag = 0; if (missing && lbl_8055F26C >= 3) flag = 1; entry = &frame.entries[frame.count++]; entry->id = 12; entry->enabled = flag;
  entry = &frame.entries[frame.count++]; entry->id = 13; entry->enabled = (int)b;
  b = fn_8027B9EC(1);
@@ -1028,19 +1026,19 @@ int fn_80247C18() {
  v = fn_8000DA10();
  if (lbl_8055BEC0 < 0 || lbl_8055BEC0 != v) lbl_8055BEAC = (void *)table[0];
  lbl_8055BEC0 = v;
- frame.items[0] = 0; frame.items[1] = 5; frame.items[2] = (s32)&frame.title; frame.items[3] = 0; frame.items[4] = 0;
+ frame.items[0] = 0; frame.items[1] = 5; frame.items[2] = (s32)&frame.title; frame.items[4] = 0; frame.items[3] = 0;
  frame.items[5] = (s32)&lbl_8055BAC0; frame.items[6] = 8; frame.items[7] = (s32)fn_8024768C; frame.items[9] = 0; frame.items[8] = 0;
  frame.items[10] = (s32)&lbl_8055BABC; frame.items[11] = 8; frame.items[12] = (s32)fn_80247768; frame.items[13] = 1; frame.items[14] = 0;
- frame.items[15] = (s32)&lbl_8055B860; frame.items[16] = 6; frame.items[17] = 0; frame.items[18] = -1; frame.items[19] = 0x1b;
- frame.items[20] = (s32)(base + 0x2ec); frame.items[21] = 0; frame.items[22] = 0; frame.items[23] = 1; frame.items[24] = 0;
- frame.items[25] = (s32)&lbl_8055BEC4; frame.items[26] = 0; frame.items[27] = 0; frame.items[28] = 2; frame.items[29] = 0;
- frame.items[30] = (s32)(base + 0x2a0); frame.items[31] = 0; frame.items[32] = 0; frame.items[33] = 3; frame.items[34] = 0;
+ frame.items[16] = 6; frame.items[15] = (s32)&lbl_8055B860; frame.items[17] = 0; frame.items[18] = -1; frame.items[19] = 0x1b;
+ frame.items[21] = 0; frame.items[20] = (s32)(base + 0x2ec); frame.items[22] = 0; frame.items[23] = 1; frame.items[24] = 0;
+ frame.items[26] = 0; frame.items[25] = (s32)&lbl_8055BEC4; frame.items[27] = 0; frame.items[28] = 2; frame.items[29] = 0;
+ frame.items[31] = 0; frame.items[30] = (s32)(base + 0x2a0); frame.items[32] = 0; frame.items[33] = 3; frame.items[34] = 0;
  frame.items[36] = 0; frame.items[35] = (s32)(base + 0x2f8); frame.items[37] = 0; frame.items[38] = 6; frame.items[39] = 0;
- frame.items[40] = (s32)&lbl_8055BEA0; frame.items[41] = 0; frame.items[42] = 0; frame.items[43] = 8; frame.items[44] = 0;
- frame.items[45] = (s32)(base + 0x304); frame.items[46] = 0; frame.items[47] = 0; frame.items[48] = 12; frame.items[49] = 0;
+ frame.items[41] = 0; frame.items[40] = (s32)&lbl_8055BEA0; frame.items[42] = 0; frame.items[43] = 8; frame.items[44] = 0;
+ frame.items[46] = 0; frame.items[45] = (s32)(base + 0x304); frame.items[47] = 0; frame.items[48] = 12; frame.items[49] = 0;
  frame.items[50] = (s32)&lbl_8055BED0; frame.items[51] = 0; frame.items[52] = 0; frame.items[53] = 9; frame.items[54] = 0;
- frame.items[55] = (s32)&lbl_8055BED8; frame.items[56] = 0; frame.items[57] = 0; frame.items[58] = 10; frame.items[59] = 0;
- frame.items[60] = (s32)&lbl_8055BEE0; frame.items[61] = 0; frame.items[62] = 0; frame.items[63] = 11; frame.items[64] = 0;
+ frame.items[56] = 0; frame.items[55] = (s32)&lbl_8055BED8; frame.items[57] = 0; frame.items[58] = 10; frame.items[59] = 0;
+ frame.items[61] = 0; frame.items[60] = (s32)&lbl_8055BEE0; frame.items[62] = 0; frame.items[63] = 11; frame.items[64] = 0;
  frame.items[66] = 0; frame.items[65] = (s32)&lbl_8055BEE8; frame.items[67] = 0; frame.items[68] = 16; frame.items[69] = 0;
  frame.items[70] = lbl_804988F0[0]; frame.items[71] = lbl_804988F0[1]; frame.items[72] = lbl_804988F0[2]; frame.items[73] = lbl_804988F0[3]; frame.items[74] = lbl_804988F0[4];
  for (;;) {
@@ -1056,13 +1054,14 @@ int fn_80247C18() {
       result = ((s32 (*)(void))fn_802478A4)();
       if (result != -1) { lbl_8055F270 = 1; frame.entries = 0; frame.count = 0; frame.capacity = 0; return result; }
       lbl_8055F270 = 0;
-   } else if (result == 6) {
+   } else if ((unsigned)result == 6) {
       result = ((s32 (*)(void))fn_80247AD0)();
       if (result != -1) { lbl_8055F271 = 1; frame.entries = 0; frame.count = 0; frame.capacity = 0; return result; }
       lbl_8055F271 = 0;
    } else break;
  }
  frame.entries = 0; frame.count = 0; frame.capacity = 0;
+ return 0;
 }
 #pragma pop
 
@@ -1476,7 +1475,7 @@ void fn_80248A74(void *element) {
 #undef SCROLL_FAST_THRESHOLD
 }
 #pragma scheduling on
-void fn_80230C30(float *, float *, s32, s32);
+void screenToCentered(float *, float *, s32, s32);
 float getPictureHeight(s32, s32);
 void drawPicture(s32, s32, float, float, float);
 #pragma push
@@ -1487,7 +1486,7 @@ void fn_80248AF0(void *element) {
     float layoutX, layoutY;
     float width, height;
     s32 useOffset;
-    fn_80230C30(&layoutX, &layoutY, *(s32*)((char*)element+4), *(s32*)((char*)element+8));
+    screenToCentered(&layoutX, &layoutY, *(s32*)((char*)element+4), *(s32*)((char*)element+8));
     width = (float)*(s32*)((char*)element+0xC);
     height = (float)*(s32*)((char*)element+0x10);
     if (*(float*)((char*)element+0x1C) > width)

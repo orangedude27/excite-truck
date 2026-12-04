@@ -250,7 +250,7 @@ void fn_8022A8E4(int arg0) {
     extern void fn_802C519C(void *);
     extern void fn_80235380(void *);
     unsigned long offset;
-    register unsigned char *entry;
+    unsigned char *entry;
     register const unsigned int *source;
     register unsigned int *destination;
     register unsigned int b, a;
@@ -403,9 +403,9 @@ void fn_8022ACFC(int unused, char *str, float *outMinX, float *outMinY, float *o
     if (h) {
         int a, b, hh;
         float t;
-        stampGetOffsets(h, &a, &b);
-        n = stampGetWidth(*(int *)(p + 0x64));
-        hh = stampGetHeight(*(int *)(p + 0x64));
+        fn_802C4F2C(h, &a, &b);
+        n = fn_802C4EE4(*(int *)(p + 0x64));
+        hh = fn_802C4EFC(*(int *)(p + 0x64));
         minX = x0 - (float)a;
         if (x0 < minX) minX = x0;
         t = (float)n + (x0 - (float)a);
@@ -416,31 +416,32 @@ void fn_8022ACFC(int unused, char *str, float *outMinX, float *outMinY, float *o
         maxY = (y0 > t) ? maxY : t;
     } else if (*(int *)(p + 0x68) != 0) {
         float t;
-        maxX = x0 + (float)gxGetImageWidth(*(int *)(p + 0x68));
+        maxX = x0 + (float)fn_802C51C0(*(int *)(p + 0x68));
         if (x0 > maxX) maxX = x0;
-        t = y0 + (float)gxGetImageHeight(*(int *)(p + 0x68));
+        t = y0 + (float)fn_802C5220(*(int *)(p + 0x68));
         maxY = (y0 > t) ? maxY : t;
     }
     if (str != 0) {
-        float w = lbl_8056358C, ax, ay, dl, dw;
-        int i, g;
-        n = fn_8022AB94(str, 10) + 1;
+        int n_a1;
+        float w = lbl_8056358C, ax, ay, d;
+        int i;
+        n_a1 = fn_8022AB94(str, 10) + 1;
         if (*(int *)(p + 4) != 0) {
-            w = (float)n * (float)fn_801E4BA8(*(int **)(p + 4));
+            w = (float)n_a1 * (float)fn_801E4BA8(*(int **)(p + 4));
         }
-        g = *(int *)((unsigned short)p + 8);
-        if (g != 0) {
+        n = *(int *)(p + 8);
+        if (n != 0) {
             if (*(float *)(p + 0x34) < lbl_80563588) {
-                w = (float)n * (float)fn_80232B70(g);
+                w = (float)n_a1 * (float)fn_80232B70(n);
             } else {
-                dw = (float)fn_80232B70(g);
-                w = (*(float *)(p + 0x34) * (float)(n * fn_80232B70(g))) / dw;
+                d = (float)fn_80232B70(n);
+                w = (*(float *)(p + 0x34) * (float)(n_a1 * fn_80232B70(n))) / d;
             }
         }
         hgt = w;
         wid = lbl_8056358C;
         one = lbl_80563588;
-        for (i = 0; i < n; i++) {
+        for (i = 0; i < n_a1; i++) {
             char *nl = strchr(str, 10);
             int len;
             float v;
@@ -454,8 +455,8 @@ void fn_8022ACFC(int unused, char *str, float *outMinX, float *outMinY, float *o
                     v = ((float (*)(void *, char *, int))fn_8022ABC8)(*(void **)(p + 8), str, len);
                     wid = (wid > v) ? wid : v;
                 } else {
-                    dl = (float)fn_80232B70(*(int *)(p + 8));
-                    v = (*(float *)(p + 0x34) * ((float (*)(void *, char *, int))fn_8022ABC8)(*(void **)(p + 8), str, len)) / dl;
+                    d = (float)fn_80232B70(*(int *)(p + 8));
+                    v = (*(float *)(p + 0x34) * ((float (*)(void *, char *, int))fn_8022ABC8)(*(void **)(p + 8), str, len)) / d;
                     wid = (wid > v) ? wid : v;
                 }
             }
@@ -863,12 +864,12 @@ void drawTextIntArgs(int context, int x, int y, int w, int h, int param5, int te
                 (float)x, (float)y, (float)w, (float)h, (float)param5, scale);
 }
 
-extern void fn_80230C30(float *, float *, int, int);
+extern void screenToCentered(float *, float *, int, int);
 #pragma push
 #pragma processor 750
 void fn_8022BB60(float *arg0, float *arg1, float farg0, float farg1) {
     /* Converts integer screen coordinates to centered floats, then restores the fractional offsets. */
-    fn_80230C30(arg0, arg1, (int)farg0, (int)farg1);
+    screenToCentered(arg0, arg1, (int)farg0, (int)farg1);
     *arg0 += farg0 - (float)(int)farg0;
     *arg1 -= farg1 - (float)(int)farg1;
 }

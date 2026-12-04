@@ -580,7 +580,7 @@ extern "C" s32 fn_80218F34(void *, s32, s32, s32, s32, s32);
 extern "C" void UIStyle_drawText(s32, s32, s32, s32, s32);
 extern "C" s32 gxGetImageFrameCount(s32);
 extern "C" s32 gxDrawPictureAt(s32, s32, f32, f32, f32);
-extern "C" void fn_80230C30(f32 *, f32 *, s32, s32);
+extern "C" void screenToCentered(f32 *, f32 *, s32, s32);
 extern "C" void drawPicture(s32, s32, f32, f32, f32);
 extern "C" f32 getPictureWidth(s32, s32);
 extern "C" f32 getPictureHeight(s32, s32);
@@ -1394,7 +1394,7 @@ extern "C" void fn_80219FE0(void *arg0) {
     f32 zero = lbl_805634A8;
     f32 x = zero;
     f32 y = zero;
-    fn_80230C30(&x, &y, *(s32 *)(self + 4), *(s32 *)(self + 8));
+    screenToCentered(&x, &y, *(s32 *)(self + 4), *(s32 *)(self + 8));
     switch (*(u32 *)(self + 0x244)) {
     case 0:
     case 1: {
@@ -2313,7 +2313,7 @@ extern "C" void fn_8021BC20(void *widget, void *unused) {
             cellIndex, *(s32 *)((u8 *)widget + 0x25C), &tag);
         if (tag > 2) {
             tag -= 3;
-            fn_80230C30(&iconX, &iconY, boxWidth - 0x1C,
+            screenToCentered(&iconX, &iconY, boxWidth - 0x1C,
                 cellX + *(s32 *)((u8 *)widget + 0x260));
             if (*(s32 *)((u8 *)widget + 0x258) != 0) {
                 gxDrawPicture(*(s32 *)((u8 *)widget + 0x258),
@@ -2502,11 +2502,11 @@ extern "C" void fn_8021BFEC(void *arg0) {
         scale = lbl_805634A8;
         posX = scale;
         posY = scale;
-        fn_80230C30(&posX, &posY, *(s32 *)((u8 *)arg0 + 0x2B0), *(s32 *)((u8 *)arg0 + 0x2B8));
+        screenToCentered(&posX, &posY, *(s32 *)((u8 *)arg0 + 0x2B0), *(s32 *)((u8 *)arg0 + 0x2B8));
         if (((Vf *)*(void **)((u8 *)arg0 + 0x2A4))->first() != 0) {
             gxDrawPictureAt(handleA, isActive, posX, posY, scale);
         }
-        fn_80230C30(&posX, &posY, *(s32 *)((u8 *)arg0 + 0x2B4), *(s32 *)((u8 *)arg0 + 0x2B8));
+        screenToCentered(&posX, &posY, *(s32 *)((u8 *)arg0 + 0x2B4), *(s32 *)((u8 *)arg0 + 0x2B8));
         if (((Vf *)*(void **)((u8 *)arg0 + 0x2A4))->second() != 0) {
             gxDrawPictureAt(handleB, isActive, posX, posY, scale);
         }
@@ -2697,10 +2697,10 @@ extern "C" void fn_8021C478(void *self) {
         handleB = fn_8021165C(1, 2);
         posX = lbl_805634A8;
         posY = lbl_805634A8;
-        fn_80230C30(&posX, &posY, *(s32 *)(self + 0x2B0), *(s32 *)(self + 0x2B8));
+        screenToCentered(&posX, &posY, *(s32 *)(self + 0x2B0), *(s32 *)(self + 0x2B8));
         if (((Fn8021C4D4VTable *)*(void **)(self + 0x2A4))->At20() != 0)
             gxDrawPictureAt(handleA, markerActive, posX, posY, lbl_805634A8);
-        fn_80230C30(&posX, &posY, *(s32 *)(self + 0x2B4), *(s32 *)(self + 0x2B8));
+        screenToCentered(&posX, &posY, *(s32 *)(self + 0x2B4), *(s32 *)(self + 0x2B8));
         if (((Fn8021C4D4VTable *)*(void **)(self + 0x2A4))->At1C() != 0)
             gxDrawPictureAt(handleB, markerActive, posX, posY, lbl_805634A8);
     }
@@ -2990,7 +2990,7 @@ extern "C" void fn_8021CBBC(void *widget) {
     screenX = ((VfObj *)widget)->vf28();
     screenY = *(s32 *)((u8 *)widget + 0x254);
     screenX = (s32)(scrollRate * (f32)(screenX - screenY));
-    fn_80230C30(&drawX, &drawY,
+    screenToCentered(&drawX, &drawY,
                 screenX + *(s32 *)((u8 *)widget + 4),
                 3 + *(s32 *)((u8 *)widget + 8));
     gxDrawPictureAt(*(s32 *)((u8 *)widget + 0x250), 0, drawX, drawY, 0.0f);
@@ -3250,7 +3250,7 @@ enum IndicatorSide { INDICATOR_LEFT = 0, INDICATOR_RIGHT = 1, INDICATOR_UP = 2, 
  * its bottom edge, and is taken from the art's second frame - the lit one -
  * while this widget is the option the screen currently selects.
  *
- * fn_80230C30 turns a screen position into the screen-centred one the art is
+ * screenToCentered turns a screen position into the screen-centred one the art is
  * drawn in, gxDrawPicture(art, frame, x, y, z, width, height) draws the art and
  * gxGetImageHeight / gxGetImageWidth are its height and width. */
 /* Draws the option widget's two blinker arrows at its arrow positions from the blinker art, using the lit frame while this widget is the screen's selected option. */ extern "C" void drawOptionBlinkerArrows(void *widgetObj, s32 drawDevice) {
@@ -3278,11 +3278,11 @@ checked:
     zero = lbl_805634A8;
     x = zero;
     y = zero;
-    fn_80230C30(&x, &y, widget->leftX, widget->arrowY);
+    screenToCentered(&x, &y, widget->leftX, widget->arrowY);
     leftHeight = scale * (f32)gxGetImageHeight(leftArt);
     gxDrawPicture(leftArt, frame, x, y - ((f32)gxGetImageHeight(leftArt) - leftHeight), zero,
                 (f32)gxGetImageWidth(leftArt), leftHeight);
-    fn_80230C30(&x, &y, widget->rightX, widget->arrowY);
+    screenToCentered(&x, &y, widget->rightX, widget->arrowY);
     rightHeight = scale * (f32)gxGetImageHeight(rightArt);
     gxDrawPicture(rightArt, frame, x, y - ((f32)gxGetImageHeight(rightArt) - rightHeight), zero,
                 (f32)gxGetImageWidth(rightArt), rightHeight);
@@ -3559,7 +3559,7 @@ extern "C" void paintValueRows(u8 *self) {
     }
     f32 originX = lbl_805634A8;
     f32 originY = lbl_805634A8;
-    fn_80230C30(&originX, &originY, *(s32 *)(self + 4), *(s32 *)(self + 8));
+    screenToCentered(&originX, &originY, *(s32 *)(self + 4), *(s32 *)(self + 8));
     f32 frameIndex = (f32)((VfObj *)self)->vf28();
     rowHeight = *(f32 *)((u8 *)lbl_8055E050 + 0x70) + frameIndex;
     f32 rectHeight = (f32)(*(s32 *)(self + 0x10) - *(s32 *)(self + 8));
@@ -4801,7 +4801,7 @@ extern "C" void fn_802200AC(void *arg0) {
     f32 sp14 = lbl_805634A8;
     f32 sp10 = lbl_805634A8;
     f32 sp8 = lbl_805634A4;
-    fn_80230C30(&sp14, &sp10, *(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8));
+    screenToCentered(&sp14, &sp10, *(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8));
     f32 step = (f32)((VfObj *)arg0)->vf28();
     f32 range = (f32)(*(s32 *)((u8 *)arg0 + 0x10) - *(s32 *)((u8 *)arg0 + 8));
     f32 progress = scale * (f32)gxGetImageWidth(*(s32 *)((u8 *)arg0 + 0x254));
@@ -5557,7 +5557,7 @@ extern "C" void fn_80221970(void *arg0)
         if (self->overlay != 0)
         {
           diff = gxGetImageWidth(self->texture) - gxGetImageWidth(self->overlay);
-          fn_80230C30(&spC, &sp8, left + (diff / 2), y0);
+          screenToCentered(&spC, &sp8, left + (diff / 2), y0);
           gxDrawPicture(self->overlay, 0, spC, sp8, lbl_805634A8, (f32) gxGetImageWidth(self->overlay), (f32) (y1 - y0));
         }
         else
@@ -5587,7 +5587,7 @@ extern "C" void fn_80221970(void *arg0)
         if (self->overlay != 0)
         {
           diff = gxGetImageHeight(self->texture) - gxGetImageHeight(self->overlay);
-          fn_80230C30(&spC, &sp8, left, top + (diff / 2));
+          screenToCentered(&spC, &sp8, left, top + (diff / 2));
           gxDrawPicture(self->overlay, 0, spC, sp8, lbl_805634A8, (f32) (right - left), (f32) gxGetImageHeight(self->overlay));
         }
         else
@@ -5935,7 +5935,7 @@ extern "C" void fn_802225E8(void *obj, s32 gridX, s32 gridY) {
     f32 worldX;
     f32 worldY;
 
-    fn_80230C30(&worldX, &worldY, gridX, gridY);
+    screenToCentered(&worldX, &worldY, gridX, gridY);
     f32 z = lbl_805634A8;
     fn_802336AC(*(s32 *)((u8 *)obj + 4), -1, 9, lbl_8055B8A4, worldX, worldY, z,
                 *(s32 *)((u8 *)obj + 8));
@@ -5986,7 +5986,7 @@ extern "C" void fn_80222788(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
 
     if (*(s32 *)((u8 *)arg0 + 4) != 0) {
         f32 scale = lbl_805634A8;
-        fn_80230C30(&outX, &outY, arg1, arg2);
+        screenToCentered(&outX, &outY, arg1, arg2);
         drawPicture(*(s32 *)((u8 *)arg0 + 4), arg4, outX, outY, scale);
     }
 }
@@ -6053,7 +6053,7 @@ extern "C" void fn_80222A3C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
         value = lbl_805634A8;
         spC = value;
         sp8 = value;
-        fn_80230C30(&spC, &sp8, arg1, arg2);
+        screenToCentered(&spC, &sp8, arg1, arg2);
         if ((u32)(arg4 + 0x10000) != 0xFFFFU) {
             gxDrawPicture(*(s32 *)((u8 *)arg0 + 4),
                         arg4 % gxGetImageFrameCount(*(s32 *)((u8 *)arg0 + 4)),
@@ -6212,7 +6212,7 @@ loop3_test:
     temp_f1 = temp_f30 * (f32)temp_r31;
     temp_f1 = temp_f28 + temp_f1;
     temp_f29 = lbl_80563528 / temp_f1;
-    ((void (*)(f32 *, f32 *, s32, s32, f32, f32))fn_80230C30)(
+    ((void (*)(f32 *, f32 *, s32, s32, f32, f32))screenToCentered)(
         &stack.sp10, &stack.spC, *(s32 *)((u8 *)temp_r25 + 4),
         *(s32 *)((u8 *)temp_r25 + 8), temp_f1, temp_f3);
     temp_r29 = (void *)fn_8022EDC4();
@@ -6755,7 +6755,7 @@ extern "C" u32 fn_80223AAC(void) { return 1; }
 extern "C" void *fn_80223AB4(void *arg0, const void *arg1, s32 arg2) {
     fn_80218F80();
     *(void **)arg0 = lbl_8033E3D4;
-    fn_80230C30((f32 *)((u8 *)arg0 + 0x244),
+    screenToCentered((f32 *)((u8 *)arg0 + 0x244),
                 (f32 *)((u8 *)arg0 + 0x248),
                 *(s32 *)((u8 *)arg1 + 8),
                 *(s32 *)((u8 *)arg1 + 0xC));
@@ -6837,7 +6837,7 @@ extern "C" f32 lbl_80563538;
    whether it loops, and clearing the movie handle and completion callback. */
 extern "C" void *MovieWidget_construct(void *widget, void *descriptor, s32 movieName, s32 unusedArg) {
 #define IsWidescreen    fn_802C9A58
-#define Screen_toCentre fn_80230C30
+#define Screen_toCentre screenToCentered
 #define Screen_width    lbl_8055CFF0
 #define Screen_height   lbl_8055CFF4
 #define STRETCH_4_TO_3  lbl_80563538 /* 4/3: what a 4:3 display squashes by */
@@ -7016,7 +7016,7 @@ extern "C" void *fn_802241C8(void *object, void *descriptor) {
     fn_80218F80();
     *(void **)object = lbl_8033E2CC;
 
-    fn_80230C30((f32 *)((u8 *)object + 0x244), (f32 *)((u8 *)object + 0x248),
+    screenToCentered((f32 *)((u8 *)object + 0x244), (f32 *)((u8 *)object + 0x248),
                 *(s32 *)((u8 *)descriptor + 8), *(s32 *)((u8 *)descriptor + 0xC));
     *(f32 *)((u8 *)object + 0x24C) = *(s32 *)((u8 *)descriptor + 0x14);
     *(f32 *)((u8 *)object + 0x250) = *(s32 *)((u8 *)descriptor + 0x18);
@@ -7069,7 +7069,7 @@ extern "C" void *fn_8022435C(void *arg0, s32 arg1, void *arg2,
 
     ((void *(*)(void *, void *))fn_80218F80)(self, resource);
     *(void **)self = lbl_8033E248;
-    fn_80230C30((f32 *)(self + 0x270), (f32 *)(self + 0x274),
+    screenToCentered((f32 *)(self + 0x270), (f32 *)(self + 0x274),
                 *(s32 *)(resource + 8), *(s32 *)(resource + 0xc));
 
     *(f32 *)(self + 0x278) = (f32)*(s32 *)(resource + 0x14);
@@ -8053,7 +8053,7 @@ extern "C" void *fn_802269A8(void *obj, void *param) {
     if ((image->result = ((s32 (*)(void *))gxGetImageArt)((u8 *)param + 0x40)) == 0)
         fn_802E30C8(ROT_ERR_MSG, (u8 *)((u32)param + 0x40));
     image->region = fn_8022EE9C();
-    fn_80230C30(&image->coords[0], &image->coords[1], image->width, image->height);
+    screenToCentered(&image->coords[0], &image->coords[1], image->width, image->height);
     image->diff = (f32)(image->total - image->height);
     struct { f32 value; } scaleStorage;
     f32 &factor = scaleStorage.value;
@@ -8258,7 +8258,7 @@ extern "C" void fn_80226F94(void *arg0) {
         UIContext_combine(matrixScratch, widget->matrixValue, fn_8022EDC4());
         fn_8022ED00(matrixScratch);
     }
-    fn_80230C30(&widget->x, &widget->y, widget->width, widget->height);
+    screenToCentered(&widget->x, &widget->y, widget->width, widget->height);
     if (widget->drawable != 0 && widget->index >= 0 && widget->index < 0xF) {
         drawPictureScaled((s32)widget->drawable, widget->index, -1,
                     widget->x, widget->y, lbl_805634A8, widget->scaleW, widget->scaleZ);
@@ -8309,7 +8309,7 @@ extern "C" void fn_80227044(void *arg0, f32 x, f32 y, f32 z) {
 /* Constructs a ColorBackground widget: runs the base widget constructor, installs the ColorBackground vtable, and caches the widget box as a screen-centre position/size plus a texture slot, fade timing, alpha and scroll state. */ extern "C" void *ColorBackgroundCtor(void *widgetMem, void *descriptor) {
 #define Widget_ctor              fn_80218F80
 #define ColorBackground_vtable   lbl_8033DFB4
-#define Screen_toCentre          fn_80230C30
+#define Screen_toCentre          screenToCentered
 #define LoadTexture              RegisterTextureByName
 #define ReportError              fn_802E30C8
 #define NoTextureMsg             lbl_8033DC20 /* "Widget: ColorBackground can't find texture" */
@@ -8592,7 +8592,7 @@ extern "C" void fn_80227DE8(void *self) {
     };
     f32 drawX;
     f32 drawY;
-    fn_80230C30(&drawX, &drawY, *(s32 *)((char *)self + 4), *(s32 *)((char *)self + 8));
+    screenToCentered(&drawX, &drawY, *(s32 *)((char *)self + 4), *(s32 *)((char *)self + 8));
     fn_80227C9C(*(s32 *)((char *)self + 0x244), drawX, drawY,
                 (f32)((LocalObject *)self)->At78(),
                 (f32)(*(s32 *)((char *)self + 0x10) - *(s32 *)((char *)self + 8)));
@@ -8675,7 +8675,7 @@ f32 negRadius = -radius;
 f32 spC = lbl_80563564;
 volatile f32 sp8 = lbl_80563568;
 if (*(u8*)((u8*)arg0 + 0x244) == 0) {
-fn_80230C30(&spC, (f32 *)&sp8, *(s32*)((u8*)arg0 + 4),
+screenToCentered(&spC, (f32 *)&sp8, *(s32*)((u8*)arg0 + 4),
 *(s32*)((u8*)arg0 + 8));
 sp8 -= negRadius;
 spC -= lbl_8056356C;
@@ -8818,7 +8818,7 @@ extern "C" void fn_802285B8(void *arg0) {
     f32 x, y;
     s32 stateValue;
     s32 *statePtr;
-    fn_80230C30(&x, &y, *(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8));
+    screenToCentered(&x, &y, *(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8));
     statePtr = *(s32 **)((u8 *)arg0 + 0x248);
     stateValue = statePtr ? *statePtr : 0;
     if (*(s32 *)((u8 *)arg0 + 0x244) != 0) {

@@ -187,7 +187,7 @@ void fn_80244D0C(void *window) {
     repeat[1] = now <= deadline;
 }
 #pragma scheduling reset
-extern void fn_80230C30(float *, float *, int, int);
+extern void screenToCentered(float *, float *, int, int);
 extern int gxGetImageWidth(int);
 extern int fn_80232B70(int);
 extern void fn_8013C8E8(int);
@@ -272,7 +272,7 @@ extern float lbl_80563800, lbl_80563804, lbl_80563808, lbl_8056380C, lbl_8056381
     float x, y;
     float xpos, mid, step, dy_icon, dy_desc, dy_name, width, xicon, xrating, name_scale, desc_scale, row;
     int rating, i;
-    fn_80230C30(&x, &y, unl_screen_x(win), unl_screen_y(win)); /* origin, from the screen's centre */
+    screenToCentered(&x, &y, unl_screen_x(win), unl_screen_y(win)); /* origin, from the screen's centre */
     width = (float)unl_width(win);
     {
     float icon_width = (float)gxGetImageWidth(unl_icon_img(win));

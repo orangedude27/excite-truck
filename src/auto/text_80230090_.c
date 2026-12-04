@@ -452,7 +452,7 @@ s32 fn_80230B9C(u32 arg0) {
 }
 #pragma dont_inline reset
 #pragma scheduling on
-void fn_80230C30(float *outX, float *outY, s32 screenX, s32 screenY) {
+void screenToCentered(float *outX, float *outY, s32 screenX, s32 screenY) {
     /* Convert screen-space coordinates to coordinates centered at the screen middle. */
     *outX = (float)(screenX - (s32)screenWidthPx / 2);
     *outY = (float)((s32)screenHeightPx / 2 - screenY);

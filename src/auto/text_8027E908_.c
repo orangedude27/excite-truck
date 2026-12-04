@@ -1831,8 +1831,8 @@ extern "C" FN81138_RET fn_80281138(void) {
     extern void *lbl_8055F694;
     extern char lbl_8034848C[];
     extern char lbl_8034849C[];
-    register int index;
-    register void *selected;
+    int index;
+    void *selected;
 
     index = fn_80281138_find(lbl_804B3048.items, lbl_804B3048.count,
                              (void *)lbl_8055F688);
@@ -1850,7 +1850,7 @@ extern "C" FN81138_RET fn_80281138(void) {
     selected = lbl_8055F694;
     if (selected != 0) {
         char buffer2[0x1E];
-        register int idx;
+        int idx;
         lbl_8055F688 = 0;
         if (*(unsigned char *)((char *)selected + 0x64) != 0) {
             idx = 5;
@@ -3379,7 +3379,7 @@ extern "C" void fn_802854E0(void *arg0) {
         virtual void draw(void *, int, int, float, float);
         virtual void blend(void *, int, int, float, float, float);
     };
-    extern void fn_80230C30(float *, float *, int, int);
+    extern void screenToCentered(float *, float *, int, int);
     extern double cos(double), sin(double), __fabs(double);
     extern float lbl_80564228, lbl_80564230, lbl_80564234, lbl_80564238;
     extern float lbl_8056423C, lbl_80564240, lbl_805641FC;
@@ -3392,7 +3392,7 @@ extern "C" void fn_802854E0(void *arg0) {
     half = lbl_80564228;
     if (*(List **)(p + 0x60) != 0) {
         if (*(volatile unsigned char *)(p + 0xcd) != 0) {
-            fn_80230C30(&x, &y, *(int *)(p+4), *(int *)(p+8));
+            screenToCentered(&x, &y, *(int *)(p+4), *(int *)(p+8));
             cx = x + lbl_80564228 * (float)*(int *)(p+12);
             cy = y - lbl_80564228 * (float)*(int *)(p+16);
             radius = lbl_80564230 * (float)*(int *)(p+12);

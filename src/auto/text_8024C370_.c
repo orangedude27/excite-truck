@@ -31,7 +31,7 @@ extern char lbl_8055C08C;
 extern float lbl_80563930, lbl_80563940;
 extern float fn_8023293C();
 extern void drawSolidRect(void *, float, float, float, float, float);
-extern void fn_80230C30(float *, float *, int, int);
+extern void screenToCentered(float *, float *, int, int);
 extern double lbl_80563938;
 
 #pragma push
@@ -673,7 +673,7 @@ int fn_8024D054(void *widget, int code) {
 
 /* One on-screen message widget, drawn by drawMessageWidget.
  * Its screen position is turned into overlay coordinates (origin at the
- * screen centre) by fn_80230C30; height is the text box height and the
+ * screen centre) by screenToCentered; height is the text box height and the
  * numerator of the horizontal scale fn_8024CFE8 works out for the font. */
 struct MessageWidget {
     int pad0;
@@ -705,7 +705,7 @@ void drawMessageWidget(struct MessageWidget *widget) {
     float barWidth;
     float cursorX;
     float sx, sy;
-    fn_80230C30(&x, &y, widget->screenX, widget->screenY);
+    screenToCentered(&x, &y, widget->screenX, widget->screenY);
     if (widget->full != 0) {
         widget->color = -1;
     } else {
@@ -921,7 +921,7 @@ void fn_8024D810(void *arg0)
   int col0;
   unsigned char h;
   unsigned long row0;
-  fn_80230C30(&x, &y, *((int *) (((char *) arg0) + 4)), *((int *) (((char *) arg0) + 8)));
+  screenToCentered(&x, &y, *((int *) (((char *) arg0) + 4)), *((int *) (((char *) arg0) + 8)));
   w = *((int *) (((char *) arg0) + 0xC));
   col0 = *((int *) (((char *) arg0) + 0x64));
   h = *((int *) (((char *) arg0) + 0x10));

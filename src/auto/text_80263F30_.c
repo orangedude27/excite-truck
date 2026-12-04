@@ -650,14 +650,14 @@ void* fn_80264A54(void) {
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
-extern "C" void fn_80264A5C(float farg0, float farg1) {
+void fn_80264A5C(float farg0, float farg1) {
     extern float lbl_80558DC4[];
     extern float lbl_80563BF0;
     extern float lbl_80563C08;
     extern float lbl_80563C0C;
     extern float fn_80214D48(void);
-    extern void fn_80230C30(float *, float *, int, int);
-    extern float randFloatInRange(int, float, float);
+    extern void screenToCentered(float *, float *, int, int);
+    extern float fn_80129DC4(int, float, float);
     extern int fn_80129D18(int, int);
     extern int fn_80235FD8(int);
     extern double cos(double);
@@ -685,63 +685,66 @@ extern "C" void fn_80264A5C(float farg0, float farg1) {
     int temp_r5_2;
     int temp_r6;
     int temp_r6_2;
-    struct { void *elem; void *mgr; } p;
+    void *temp_r31;
+    void *temp_r31_2;
+    void *temp_r30;
+    void *temp_r30_2;
     if (!((float)__fabs((double)fn_80214D48()) <= lbl_80558DC4[0])) {
-        fn_80230C30(&spC, &sp8, (int)farg0, (int)farg1);
+        screenToCentered(&spC, &sp8, (int)farg0, (int)farg1);
         temp_f4 = spC + (farg0 - (float)(int)farg0);
         temp_f3 = sp8 - (farg1 - (float)(int)farg1);
         spC = temp_f4;
         sp8 = temp_f3;
         sp18 = temp_f4;
-        p.mgr = lbl_8055F448;
+        temp_r31 = lbl_8055F448;
         temp_f0 = 1.0f;
-        temp_f0 = *(float *)((char *)p.mgr + 0x74) + *(float *)((char *)p.mgr + 0x40);
+        temp_f0 = *(float *)((char *)temp_r31 + 0x74) + *(float *)((char *)temp_r31 + 0x40);
         sp1C = temp_f3;
-        *(float *)((char *)p.mgr + 0x74) = temp_f0;
-        if (temp_f0 > 1.0f && *(int *)((char *)p.mgr + 0x5C) + 1 <= *(int *)((char *)p.mgr + 0x60)) {
-            *(float *)((char *)p.mgr + 0x74) = *(float *)((char *)p.mgr + 0x74) - 1.0f;
-            temp_r5 = *(int *)((char *)p.mgr + 0x5C);
-            temp_r6 = *(int *)((char *)p.mgr + 0x58);
+        *(float *)((char *)temp_r31 + 0x74) = temp_f0;
+        if (temp_f0 > 1.0f && *(int *)((char *)temp_r31 + 0x5C) + 1 <= *(int *)((char *)temp_r31 + 0x60)) {
+            *(float *)((char *)temp_r31 + 0x74) = *(float *)((char *)temp_r31 + 0x74) - 1.0f;
+            temp_r5 = *(int *)((char *)temp_r31 + 0x5C);
+            temp_r6 = *(int *)((char *)temp_r31 + 0x58);
             temp_r4 = temp_r5 + 1;
-            *(int *)((char *)p.mgr + 0x5C) = temp_r4;
+            *(int *)((char *)temp_r31 + 0x5C) = temp_r4;
             temp_r0 = temp_r5 << 5;
-            p.elem = (void *)((char *)temp_r6 + temp_r0);
+            temp_r30 = (void *)((char *)temp_r6 + temp_r0);
             *(float *)((char *)temp_r6 + temp_r0) = temp_f4;
-            *(float *)((char *)p.elem + 4) = temp_f3;
-            temp_f30 = randFloatInRange(6, *(float *)((char *)p.mgr + 0x1C), *(float *)((char *)p.mgr + 0x20));
-            temp_f31 = randFloatInRange(6, *(float *)((char *)p.mgr + 0x24), *(float *)((char *)p.mgr + 0x28));
-            *(float *)((char *)p.elem + 8) = temp_f31 * (float)cos((double)temp_f30);
-            *(float *)((char *)p.elem + 0xC) = temp_f31 * (float)sin((double)temp_f30);
-            *(float *)((char *)p.elem + 0x10) = randFloatInRange(6, 0.0f, 6.283185f);
-            *(float *)((char *)p.elem + 0x14) = randFloatInRange(6, *(float *)((char *)p.mgr + 0x34), *(float *)((char *)p.mgr + 0x38));
-            *(float *)((char *)p.elem + 0x18) = *(float *)((char *)p.mgr + 0x44);
-            *(int *)((char *)p.elem + 0x1C) = fn_80129D18(6, fn_80235FD8(*(int *)((char *)p.mgr + 0x54)));
+            *(float *)((char *)temp_r30 + 4) = temp_f3;
+            temp_f30 = fn_80129DC4(6, *(float *)((char *)temp_r31 + 0x1C), *(float *)((char *)temp_r31 + 0x20));
+            temp_f31 = fn_80129DC4(6, *(float *)((char *)temp_r31 + 0x24), *(float *)((char *)temp_r31 + 0x28));
+            *(float *)((char *)temp_r30 + 8) = temp_f31 * (float)cos((double)temp_f30);
+            *(float *)((char *)temp_r30 + 0xC) = temp_f31 * (float)sin((double)temp_f30);
+            *(float *)((char *)temp_r30 + 0x10) = fn_80129DC4(6, 0.0f, 6.283185f);
+            *(float *)((char *)temp_r30 + 0x14) = fn_80129DC4(6, *(float *)((char *)temp_r31 + 0x34), *(float *)((char *)temp_r31 + 0x38));
+            *(float *)((char *)temp_r30 + 0x18) = *(float *)((char *)temp_r31 + 0x44);
+            *(int *)((char *)temp_r30 + 0x1C) = fn_80129D18(6, fn_80235FD8(*(int *)((char *)temp_r31 + 0x54)));
         }
-        p.mgr = lbl_8055F448;
+        temp_r31_2 = lbl_8055F448;
         temp_f4 = spC;
-        temp_f0_2 = *(float *)((char *)p.mgr + 0xD4) + *(float *)((char *)p.mgr + 0xA0);
+        temp_f0_2 = *(float *)((char *)temp_r31_2 + 0xD4) + *(float *)((char *)temp_r31_2 + 0xA0);
         temp_f2 = lbl_80563C0C + sp8;
         sp10 = temp_f4;
-        *(float *)((char *)p.mgr + 0xD4) = temp_f0_2;
+        *(float *)((char *)temp_r31_2 + 0xD4) = temp_f0_2;
         sp14 = temp_f2;
-        if (temp_f0_2 > 1.0f && *(int *)((char *)p.mgr + 0xBC) + 1 <= *(int *)((char *)p.mgr + 0xC0)) {
-            *(float *)((char *)p.mgr + 0xD4) = *(float *)((char *)p.mgr + 0xD4) - 1.0f;
-            temp_r5_2 = *(int *)((char *)p.mgr + 0xBC);
-            temp_r6_2 = *(int *)((char *)p.mgr + 0xB8);
+        if (temp_f0_2 > 1.0f && *(int *)((char *)temp_r31_2 + 0xBC) + 1 <= *(int *)((char *)temp_r31_2 + 0xC0)) {
+            *(float *)((char *)temp_r31_2 + 0xD4) = *(float *)((char *)temp_r31_2 + 0xD4) - 1.0f;
+            temp_r5_2 = *(int *)((char *)temp_r31_2 + 0xBC);
+            temp_r6_2 = *(int *)((char *)temp_r31_2 + 0xB8);
             temp_r4_2 = temp_r5_2 + 1;
-            *(int *)((char *)p.mgr + 0xBC) = temp_r4_2;
+            *(int *)((char *)temp_r31_2 + 0xBC) = temp_r4_2;
             temp_r0_2 = temp_r5_2 << 5;
-            p.elem = (void *)((char *)temp_r6_2 + temp_r0_2);
+            temp_r30_2 = (void *)((char *)temp_r6_2 + temp_r0_2);
             *(float *)((char *)temp_r6_2 + temp_r0_2) = temp_f4;
-            *(float *)((char *)p.elem + 4) = temp_f2;
-            temp_f30_2 = randFloatInRange(6, *(float *)((char *)p.mgr + 0x7C), *(float *)((char *)p.mgr + 0x80));
-            temp_f31_2 = randFloatInRange(6, *(float *)((char *)p.mgr + 0x84), *(float *)((char *)p.mgr + 0x88));
-            *(float *)((char *)p.elem + 8) = temp_f31_2 * (float)cos((double)temp_f30_2);
-            *(float *)((char *)p.elem + 0xC) = temp_f31_2 * (float)sin((double)temp_f30_2);
-            *(float *)((char *)p.elem + 0x10) = randFloatInRange(6, 0.0f, 6.283185f);
-            *(float *)((char *)p.elem + 0x14) = randFloatInRange(6, *(float *)((char *)p.mgr + 0x94), *(float *)((char *)p.mgr + 0x98));
-            *(float *)((char *)p.elem + 0x18) = *(float *)((char *)p.mgr + 0xA4);
-            *(int *)((char *)p.elem + 0x1C) = fn_80129D18(6, fn_80235FD8(*(int *)((char *)p.mgr + 0xB4)));
+            *(float *)((char *)temp_r30_2 + 4) = temp_f2;
+            temp_f30_2 = fn_80129DC4(6, *(float *)((char *)temp_r31_2 + 0x7C), *(float *)((char *)temp_r31_2 + 0x80));
+            temp_f31_2 = fn_80129DC4(6, *(float *)((char *)temp_r31_2 + 0x84), *(float *)((char *)temp_r31_2 + 0x88));
+            *(float *)((char *)temp_r30_2 + 8) = temp_f31_2 * (float)cos((double)temp_f30_2);
+            *(float *)((char *)temp_r30_2 + 0xC) = temp_f31_2 * (float)sin((double)temp_f30_2);
+            *(float *)((char *)temp_r30_2 + 0x10) = fn_80129DC4(6, 0.0f, 6.283185f);
+            *(float *)((char *)temp_r30_2 + 0x14) = fn_80129DC4(6, *(float *)((char *)temp_r31_2 + 0x94), *(float *)((char *)temp_r31_2 + 0x98));
+            *(float *)((char *)temp_r30_2 + 0x18) = *(float *)((char *)temp_r31_2 + 0xA4);
+            *(int *)((char *)temp_r30_2 + 0x1C) = fn_80129D18(6, fn_80235FD8(*(int *)((char *)temp_r31_2 + 0xB4)));
         }
     }
 }

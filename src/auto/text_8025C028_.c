@@ -60,7 +60,7 @@ void* __dt__Q28PSSystem7SeqHeapFv_8025CC14(void* self, int shouldDelete) {
     return self;
 }
 
-extern void fn_80230C30(float*, float*, int, int);
+extern void screenToCentered(float*, float*, int, int);
 extern void drawPictureScaled(int, unsigned char, int, float, float, float, float, float);
 extern void drawTexturedQuad(int, int, float, float, float, float, float, float, float, float);
 extern float lbl_80563B40, lbl_80563B44, lbl_80563B48;
@@ -76,7 +76,7 @@ void fn_8025CC78(void* p, int arg1) {
     char* item;
     if (*(unsigned char*)((char*)p + 0x20) == 0)
         return;
-    fn_80230C30(&spC, &sp8, *(int*)((char*)p + 4), *(int*)((char*)p + 8));
+    screenToCentered(&spC, &sp8, *(int*)((char*)p + 4), *(int*)((char*)p + 8));
     f25 = (float)*(int*)((char*)p + 0xC);
     tmpA = spC - lbl_80563B40;
     tmpB = lbl_80563B40 + sp8;

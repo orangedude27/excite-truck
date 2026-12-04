@@ -35,7 +35,7 @@ typedef struct MenuListObject {
 extern char lbl_80342CEC[];
 s32 getMenuTableEntryCount(s32);
 extern s32 MenuList_GetTextLength(void *);
-extern void fn_80230C30(float *, float *, int, int);
+extern void screenToCentered(float *, float *, int, int);
 extern void fn_80230F78(signed char *, float *, long, long);
 extern void drawSolidRect(void *, float, float, float, float, float);
 extern void fn_80232BA4(char *, s32, s32, s32, float, float, float, float, float);
@@ -281,8 +281,8 @@ void fn_80243A38(void *arg0) {
     s32 group;
     s32 i;
 
-    *(s32 *)((u8 *)arg0 + 0x20) = loadFontTexture((s32)(globalBase + 0x3C0));
-    *(s32 *)((u8 *)arg0 + 0x24) = gxGetImageArt((s32)(globalBase + 0x3CC));
+    *(s32 *)((u8 *)arg0 + 0x20) = fn_80232578((s32)(globalBase + 0x3C0));
+    *(s32 *)((u8 *)arg0 + 0x24) = fn_802C5130((s32)(globalBase + 0x3CC));
     if (*(s32 *)((u8 *)arg0 + 0x24) == 0)
         fn_802E30C8(globalBase + 0x3D8);
     fn_80243938(*(char **)((u8 *)arg0 + 0x18), *(char **)((u8 *)arg0 + 0x1C));
@@ -292,7 +292,7 @@ void fn_80243A38(void *arg0) {
     do {
         entry = base;
         i = 0;
-        while (i < getMenuTableEntryCount(group)) {
+        while (i < fn_80243478(group)) {
             switch (entry[2]) {
             case 3:
                 if (entry[0] == 0 || strlen((char *)entry[0]) < 1)
@@ -359,142 +359,208 @@ void fn_80243C18(void) {
 
 #pragma push
 #pragma processor 750
-void fn_80243C1C(void *arg0) {
-    char buffer[32];
-    u8 sp8;
-    s16 spC;
-    s32 sp10;
-    float sp14;
-    float sp18;
-    float sp1C;
-    float f23, f24, f25;
-    s32 var_r21, var_r20, var_r19, var_r25, var_r18;
-    s32 *entry;
-    char *str;
-    s32 type;
-    s32 color;
-    char *dst;
-    char *src;
-    s32 left;
-    s32 limit;
-    s32 len2;
-    s32 maxIdx;
-    float fmodRes;
-    s32 eq;
-    s32 idx;
-    s32 var0;
-    s32 col;
-    char *buf;
-    float cA4 = lbl_805637A4, cA8 = lbl_805637A8, c98 = lbl_80563798, cAC = lbl_805637AC;
-    float cB0 = lbl_805637B0, cB8 = lbl_805637B8, cB4 = lbl_805637B4, cBC = lbl_805637BC;
-    double cE8 = lbl_805637E8;
-    fn_80230C30(&sp1C, &sp18, *(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8));
-    var_r21 = 0;
-    do {
-        var_r20 = 0;
-        do {
-            entry = lbl_803428B0[var_r21][0] + var_r20 * 48;
-            f24 = sp1C;
-            f25 = sp18 - c98 * (float)var_r20;
-            var_r19 = 0;
-            do {
-                var_r25 = 0;
-                if (var_r20 == *(s32 *)((u8 *)arg0 + 0x2C) && var_r19 == *(s32 *)((u8 *)arg0 + 0x30))
-                    var_r25 = 1;
-                str = (char *)entry[0];
-                if (str != (char *)0) {
-                    type = entry[2];
-                    if (type == 1)
-                        f23 = lbl_8056379C;
-                    else
-                        f23 = lbl_805637A0;
-                    var_r18 = 0xE0FFFFFF;
-                    if (var_r25 != 0)
-                        var_r18 = 0xE00000FF;
-                    if (type == 1 && strlen(str) == 2) {
-                        buffer[0] = str[*(u8 *)((u8 *)arg0 + 0x29)];
-                        buffer[1] = 0;
-                    } else {
-                        dst = buffer;
-                        src = str;
-                        left = 32;
-                        goto copy_body;
-                    copy_check:
-                        if (--left > 0)
-                            goto copy_body;
-                        dst[-1] = 0;
-                        goto copy_done;
-                    copy_body:
-                        while ((*dst++ = *src++) != 0)
-                            goto copy_check;
-                    copy_done:;
-                    }
-                    sp8 = 0;
-                    sp14 = cA4;
-                    if (var_r25 != 0) {
-                        sp10 = 0;
-                        fn_80230F78((signed char *)&sp8, &sp14, (long)&sp10, 0);
-                        var_r18 = sp10;
-                    }
-                    if (var_r21 == 0 || (var_r25 != 0 && sp8 != 0)) {
-                        if (var_r25 != 0) {
-                            color = 0xFFC34C05;
-                        } else if (type == 1) {
-                            color = 0x50000000;
-                        } else if ((type == 5 || type == 2) && MenuList_GetTextLength(arg0) == 0) {
-                            color = 0x78000000;
-                            var_r18 = 0x28000000;
-                        } else {
-                            color = 0x50000078;
-                        }
-                        if (var_r21 == 1) {
-                            color = (color & 0x00FFFFFF) | ((s32)sp8 << 24);
-                            drawSolidRect((void *)(long)color, (cAC + f24) - (cA8 * sp14), (c98 * sp14) + (f25 - cAC), (cA8 * sp14) + ((f24 + (cA8 * (float)entry[1])) - cB0), (cB0 + (f25 - c98)) - (c98 * sp14), cA4);
-                        } else {
-                            drawSolidRect((void *)(long)color, (cAC + f24) - cA4, cA4 + (f25 - cAC), cA4 + ((f24 + (cA8 * (float)entry[1])) - cB0), (cB0 + (f25 - c98)) - cA4, cA4);
-                        }
-                    }
-                    if (var_r25 == var_r21) {
-                        fn_80232BA4(buffer, *(s32 *)((u8 *)arg0 + 0x20), var_r18, 0x14, cB4 + (f24 + (cB8 * (cA8 * (float)entry[1]))), f25 - cBC, f23, cA4, cAC);
-                    }
-                }
-                var_r19++;
-                f24 += cA8 * (float)entry[1];
-                entry += 3;
-                if (var_r19 >= 16)
-                    break;
-            } while (1);
-            var_r20++;
-        } while (var_r20 < 5);
-        var_r21++;
-    } while (var_r21 < 2);
-    f23 = lbl_805637C0 + sp1C;
-    f24 = lbl_805637C4 + sp18;
-    limit = *(s32 *)((u8 *)arg0 + 0x1C) - 1;
-    len2 = MenuList_GetTextLength(arg0);
-    maxIdx = limit - 1;
-    if (len2 < maxIdx)
-        maxIdx = len2;
-    fmodRes = (float)fn_8002EFB4(fn_8023659C(), lbl_805637C8);
-    eq = (fmodRes == lbl_805637D0);
-    idx = 0;
-    while (idx < limit) {
-        var0 = 0;
-        if (eq != 0 && idx == maxIdx)
-            var0 = 1;
-        col = -1;
-        if (var0 != 0)
-            col = 0xFF000000;
-        spC = ((char *)*(s32 *)((u8 *)arg0 + 0x18))[idx];
-        if (var0 != 0) {
-            drawSolidRect((void *)0x80FFFF00L, lbl_805637D8 + f24, f24 - lbl_805637D8, lbl_805637DC + ((f23 + (lbl_805637D4 * (float)(idx + 1))) - lbl_805637E0), f24 - lbl_805637D8, cA4);
+void fn_80243C1C(void *arg0)
+{
+  float __repair_cA8_sp14;
+  float __repair_c98_sp14;
+  u8 sp8;
+  char buffer[32];
+  s32 spC;
+  s32 sp10;
+  float sp14;
+  float sp18;
+  float sp1C;
+  float cB0 = lbl_805637B0;
+  float f25;
+  s32 var_r21;
+  s32 var_r20;
+  s32 var_r25;
+  s32 var_r18;
+  s32 *entry;
+  s32 var_r19;
+  char *str;
+  s32 type;
+  s32 color;
+  char *src;
+  s32 left;
+  s32 limit;
+  s32 len2;
+  s32 maxIdx;
+  char *dst;
+  float fmodRes;
+  s32 eq;
+  s32 idx;
+  s32 var0;
+  s32 col;
+  float cA4 = lbl_805637A4;
+  float cA8 = lbl_805637A8;
+  float c98 = lbl_80563798;
+  float f23;
+  float f24;
+  float cAC = lbl_805637AC;
+  float cB8 = lbl_805637B8;
+  float cB4 = lbl_805637B4;
+  float cBC = lbl_805637BC;
+  double cE8 = lbl_805637E8;
+  screenToCentered(&sp1C, &sp18, *((s32 *) (((u8 *) arg0) + 4)), *((s32 *) (((u8 *) arg0) + 8)));
+  var_r21 = 0;
+  do
+  {
+    var_r20 = 0;
+    do
+    {
+      entry = lbl_803428B0[var_r21][0] + (var_r20 * 48);
+      f24 = sp1C;
+      f25 = sp18 - (c98 * ((float) var_r20));
+      var_r19 = 0;
+      do
+      {
+        var_r25 = 0;
+        if ((var_r20 == (*((s32 *) (((u8 *) arg0) + 0x2C)))) && (var_r19 == (*((s32 *) (((u8 *) arg0) + 0x30)))))
+        {
+          var_r25 = 1;
         }
-        buf = lbl_8055BE14;
-        if (idx < MenuList_GetTextLength(arg0))
-            buf = (char *)&spC;
-        fn_80232BA4(buf, *(s32 *)((u8 *)arg0 + 0x20), col, 0x14, f23 + (lbl_805637D4 * (lbl_805637B8 + (float)idx)), f24, lbl_805637E4, cA4, cAC);
-        idx++;
+        str = (char *) entry[0];
+        if (str != ((char *) 0))
+        {
+          type = entry[2] ^ 0;
+          if (type == 1)
+          {
+            f23 = lbl_8056379C;
+          }
+          else
+          {
+            f23 = lbl_805637A0;
+          }
+          var_r18 = 0xE0FFFFFF;
+          if (var_r25 != 0)
+          {
+            var_r18 = 0xE00000FF;
+          }
+          if ((type == 1) && (strlen(str) == 2))
+          {
+            buffer[0] = str[*((u8 *) (((u8 *) arg0) + 0x29))];
+            buffer[1] = 0;
+          }
+          else
+          {
+            dst = buffer;
+            src = str;
+            left = 32;
+            goto copy_body;
+            copy_check:
+            if ((--left) > 0)
+            {
+              goto copy_body;
+            }
+            dst[-1] = 0;
+            goto copy_done;
+            copy_body:
+            while ((*(dst++) = *(src++)) != 0)
+            {
+              goto copy_check;
+            }
+            copy_done:
+            ;
+          }
+          sp8 = 0;
+          sp14 = cA4;
+          if (var_r25 != 0)
+          {
+            sp10 = 0;
+            fn_80230F78((signed char *) (&sp8), &sp14, (long) (&sp10), 0);
+            var_r18 = sp10;
+          }
+          if ((var_r21 == 0) || ((var_r25 != 0) && (sp8 != 0)))
+          {
+            if (var_r25 != 0)
+            {
+              color = 0xFFC34C05;
+            }
+            else
+              if (type == 1)
+              {
+                color = 0x50000000;
+              }
+              else
+              if (((type == 5) || (type == 2)) && (fn_80244558(arg0) == 0))
+              {
+                color = 0x78000000;
+                var_r18 = 0x28000000;
+              }
+              else
+              {
+                color = 0x50000078;
+              }
+            if (var_r21 == 1)
+            {
+              color = (((s32) sp8) << 24) | (color & 0x00FFFFFF);
+              __repair_cA8_sp14 = cA8 * sp14;
+              __repair_c98_sp14 = c98 * sp14;
+              fn_80230924((void *) ((long) color), (cAC + f24) - __repair_cA8_sp14, __repair_c98_sp14 + (f25 - cAC), __repair_cA8_sp14 + ((f24 + (cA8 * ((float) entry[1]))) - cB0), (cB0 + (f25 - c98)) - __repair_c98_sp14, cA4);
+            }
+            else
+            {
+              fn_80230924((void *) ((long) color), (cAC + f24) - cA4, cA4 + (f25 - cAC), cA4 + ((f24 + (cA8 * ((float) entry[1]))) - cB0), (cB0 + (f25 - c98)) - cA4, cA4);
+            }
+          }
+          if (var_r25 == var_r21)
+          {
+            fn_80232BA4(buffer, *((s32 *) (((u8 *) arg0) + 0x20)), var_r18, 0x14, cB4 + (f24 + (cB8 * (cA8 * ((float) entry[1])))), f25 - cBC, f23, cA4, cAC);
+          }
+        }
+        var_r19++;
+        f24 += cA8 * ((float) entry[1]);
+        entry += 3;
+        if (var_r19 >= 16)
+        {
+          break;
+        }
+      }
+      while (1);
+      var_r20++;
     }
+    while (var_r20 < 5);
+    var_r21++;
+  }
+  while (var_r21 < 2);
+  f23 = lbl_805637C0 + sp1C;
+  f24 = lbl_805637C4 + sp18;
+  limit = (*((s32 *) (((u8 *) arg0) + 0x1C))) - 1;
+  len2 = fn_80244558(arg0);
+  maxIdx = ((*((s32 *) (((u8 *) arg0) + 0x1C))) - 1) - 1;
+  if (len2 < maxIdx)
+  {
+    maxIdx = len2;
+  }
+  fmodRes = (float) fn_8002EFB4(fn_8023659C(), lbl_805637C8);
+  eq = fmodRes == lbl_805637D0;
+  idx = 0;
+  while (idx < limit)
+  {
+    var0 = 0;
+    if (((eq != 0) && (idx == (maxIdx & 0xFF))) != 0)
+    {
+      var0 = 1;
+    }
+    col = -1;
+    if (var0 != 0)
+    {
+      col = 0xFF000000;
+    }
+    spC = ((char *) (*((s32 *) (((u8 *) arg0) + 0x18))))[idx];
+    if (var0 != 0)
+    {
+      fn_80230924((void *) 0x80FFFF00L, lbl_805637D8 + f24, f24 - lbl_805637D8, lbl_805637DC + ((f23 + (lbl_805637D4 * ((float) (idx + 1)))) - lbl_805637E0), f24 - lbl_805637D8, cA4);
+    }
+    str = lbl_8055BE14;
+    if (idx < fn_80244558(arg0))
+    {
+      str = (char *) (&spC);
+    }
+    fn_80232BA4(str, *((s32 *) (((u8 *) arg0) + 0x20)), col, 0x14, f23 + (((0, lbl_805637D4)) * (lbl_805637B8 + ((float) idx))), f24, lbl_805637E4, cA4, cAC);
+    idx++;
+  }
 }
 #pragma pop
 extern float fn_8023293C(s32, char *, float);

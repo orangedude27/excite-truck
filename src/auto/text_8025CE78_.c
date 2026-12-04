@@ -13,7 +13,7 @@ extern char lbl_80345694[];
 extern int lbl_8055C3E0;
 extern double lbl_80563B68;
 extern float lbl_80563B58, lbl_80563B5C, lbl_80563B60;
-extern void fn_80230C30(float *, float *, int, int);
+extern void screenToCentered(float *, float *, int, int);
 extern void drawPictureScaled(int, unsigned char, int, float, float, float, float, float);
 extern void drawTexturedQuad(int, int, float, float, float, float, float, float, float, float);
 extern int fn_80012810(void);
@@ -431,7 +431,7 @@ extern "C" void fn_8025DDD0(void *arg0, int arg1) {
     char *item;
     if (*(unsigned char *)((char *)arg0 + 0x20) == 0)
         return;
-    fn_80230C30(&spC, &sp8, *(int *)((char *)arg0 + 4), *(int *)((char *)arg0 + 8));
+    screenToCentered(&spC, &sp8, *(int *)((char *)arg0 + 4), *(int *)((char *)arg0 + 8));
     f25 = (float)*(int *)((char *)arg0 + 0xC);
     tmpA = spC - lbl_80563B58;
     tmpB = lbl_80563B58 + sp8;
