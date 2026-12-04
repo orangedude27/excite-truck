@@ -757,31 +757,31 @@ extern s32 sUiFontTextureName;
 #pragma push
 #pragma small_data off
 #pragma scheduling invalid_target
-void *constructVideoListCustom(register void *arg0, register s32 arg1, register s32 arg2, ...) {
+/* Construct a VideoListCustom widget: set its vtable, load the uifnt_o.gtx font texture, and copy the 0-terminated variadic list of s32 values into a freshly allocated array. */ void *constructVideoListCustom(register void *widget, register s32 arg1, register s32 firstValue, ...) {
     /* Variadic constructor: initializes fields/vtable, counts and copies trailing s32 args until 0 into an allocated array, then stores arg1 and returns arg0. */
     va_list ap;
     s32 offset;
-    *(s32 *)((char *)arg0 + 0x14) = 0;
-    *(s32 **)arg0 = &sVideoListCustomVTable;
-    *(s32 *)((char *)arg0 + 0x24) = loadFontTexture(&sUiFontTextureName);
-    *(unsigned char *)((char *)arg0 + 0x28) = 0;
-    va_start(ap, arg2);
-    *(s32 *)((char *)arg0 + 0x1C) = 0;
+    *(s32 *)((char *)widget + 0x14) = 0;
+    *(s32 **)widget = &sVideoListCustomVTable;
+    *(s32 *)((char *)widget + 0x24) = loadFontTexture(&sUiFontTextureName);
+    *(unsigned char *)((char *)widget + 0x28) = 0;
+    va_start(ap, firstValue);
+    *(s32 *)((char *)widget + 0x1C) = 0;
     do {
-        (*(s32 *)((char *)arg0 + 0x1C))++;
+        (*(s32 *)((char *)widget + 0x1C))++;
     } while (va_arg(ap, s32) != 0);
     va_end(ap);
-    *(s32 **)((char *)arg0 + 0x18) = operatorNewArray(*(s32 *)((char *)arg0 + 0x1C) * 4, &sVideoListCustomAllocTag);
-    va_start(ap, arg2);
+    *(s32 **)((char *)widget + 0x18) = operatorNewArray(*(s32 *)((char *)widget + 0x1C) * 4, &sVideoListCustomAllocTag);
+    va_start(ap, firstValue);
     offset = 0;
     do {
-        *(s32 *)((char *)*(s32 **)((char *)arg0 + 0x18) + offset) = arg2;
+        *(s32 *)((char *)*(s32 **)((char *)widget + 0x18) + offset) = firstValue;
         offset += 4;
-        arg2 = va_arg(ap, s32);
-    } while (arg2 != 0);
+        firstValue = va_arg(ap, s32);
+    } while (firstValue != 0);
     va_end(ap);
-    *(s32 *)((char *)arg0 + 0x20) = arg1;
-    return arg0;
+    *(s32 *)((char *)widget + 0x20) = arg1;
+    return widget;
 }
 #pragma pop
 
