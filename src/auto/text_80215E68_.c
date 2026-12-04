@@ -329,7 +329,7 @@ s32 fn_80216244(void) {
 extern s32 PumpAndPopPointerEvent(void *);
 extern s32 sScreenWidth, sScreenHeight;
 extern f32 sPointerScaleWidth, sPointerScaleHeight;
-extern void fn_80217590(void *,s32,s32), fn_802176D4(void *,s32,s32), fn_8021749C(void *,s32,s32), fn_802175F0(void *,s32,s32), fn_80217734(void *,s32,s32);
+extern void UiGroup_PointerUp(void *,s32,s32), fn_802176D4(void *,s32,s32), fn_8021749C(void *,s32,s32), fn_802175F0(void *,s32,s32), fn_80217734(void *,s32,s32);
 extern void fn_80217834(void *), fn_80217854(void *);
 extern s32 fn_802E47B8(void), fn_802E46F0(void);
 extern void fn_80217874(void *,u16);
@@ -344,7 +344,7 @@ s32 processUiInput(void) {
         sPointerScreenY = y;
         if (sPrimaryUiGroup) {
             switch (event[0]) {
-            case 0: fn_80217590(sPrimaryUiGroup, x, y); break;
+            case 0: UiGroup_PointerUp(sPrimaryUiGroup, x, y); break;
             case 1: fn_802176D4(sPrimaryUiGroup, x, y); break;
             case 2: fn_8021749C(sPrimaryUiGroup, x, y); break;
             case 3: fn_802175F0(sPrimaryUiGroup, x, y); break;

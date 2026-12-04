@@ -369,7 +369,7 @@ extern "C" void fn_8021749C(void *menuGroup, int screenX, int screenY) {
 
 #pragma cplusplus on
 /* Delivers a pointer-release event (v14) to the held widget at group-local coordinates, then clears the held-widget slot. */
-extern "C" void fn_80217590(void *menuGroup, int screenX, int screenY) {
+extern "C" void UiGroup_PointerUp(void *menuGroup, int screenX, int screenY) {
     class HeldWidget {
     public:
         virtual void v0();
