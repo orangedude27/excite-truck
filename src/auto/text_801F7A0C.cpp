@@ -759,7 +759,7 @@ copyModel:
         fn_801F7E20(node, obj);
         obj->forbidden = ((Node *)node)->getFlag(OBJ_KEY_FORBIDDEN, 0);
         if (((Node *)node)->getNode(OBJ_KEY_SHADOW) != 0) {
-            ((void (*)(void *, void *))readPlacementGroupDescriptor)(&obj->shadow, ((Node *)node)->getNode(OBJ_KEY_SHADOW));
+            ((void (*)(void *, void *))fn_801F7FA0)(&obj->shadow, ((Node *)node)->getNode(OBJ_KEY_SHADOW));
         }
     } else {  /* a composite has no model: only how far it may fall */
         obj->dropHeight = ((Node *)node)->getFloat(OBJ_KEY_DROP_HEIGHT, obj->dropHeight);
