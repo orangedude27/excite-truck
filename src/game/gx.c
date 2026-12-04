@@ -1549,7 +1549,6 @@ done:
         lbl_8055D0B8 = 0;
     }
 }
-#pragma scheduling reset
 extern unsigned char lbl_8055FD78;
 extern int GXSetCullMode(int);
 extern void GXLoadTexMtxImm(void *, unsigned int, unsigned char);
