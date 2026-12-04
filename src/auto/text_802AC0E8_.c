@@ -989,7 +989,7 @@ extern void fn_80128668(void *);
 extern void fn_80128670(void *);
 extern void fn_802AD30C(void *);
 #pragma scheduling invalid_target
-void *fn_802ADE60(void **holder, int freeHolder) {
+void *destroyEntrySetHolder(void **holder, int freeHolder) {
     int entryCount;
     int entryOffset;
     void *set;

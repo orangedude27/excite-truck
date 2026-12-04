@@ -173,7 +173,7 @@ extern s32 fn_801E866C(s32);
 extern s32 fn_8014CA48(s32, s32, s32);
 extern s32 fn_8014AFD4(void *, void *, s32);
 extern s32 fn_801CB7BC(s32);
-extern void *fn_802ADE60(void **, int);
+extern void *destroyEntrySetHolder(void **, int);
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *fn_801B2ED0(s32);
@@ -2179,7 +2179,7 @@ extern "C" void *fn_8014E3CC(void *object, s32 shouldFree) {
     if (object != NULL) {
         child = *(VObj **)((char *)object + 8);
         if (child != NULL) {
-            fn_802ADE60((void **)child, 1);
+            destroyEntrySetHolder((void **)child, 1);
             *(VObj **)((char *)object + 8) = NULL;
         }
         child = *(VObj **)((char *)object + 0x10);
@@ -5392,7 +5392,7 @@ extern "C" void fn_8014FB7C(void *arg0) {
     obj += 0x240;
     do {
         if (*(void **)(obj + 0x45C) != 0) {
-            fn_802ADE60((void **)*(void **)(obj + 0x45C), 1);
+            destroyEntrySetHolder((void **)*(void **)(obj + 0x45C), 1);
             *(s32 *)(obj + 0x45C) = 0;
         }
         p = *(VObj **)(obj + 0x464);

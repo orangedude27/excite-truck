@@ -2146,7 +2146,7 @@ int fn_801CE75C(void) {
 }
 
 extern unsigned int fn_801CE898(void);
-extern void fn_802ADE60(void *, int);
+extern void destroyEntrySetHolder(void *, int);
 /* The one stat/awards manager (0x618 bytes): made by fn_801CC470, reset by
    resetStatHandler / resetAwardHandler and freed by fn_801CCCAC.  Its stat block starts at
    +0x2C0; the four pointers below the block's state word are the stat objects
@@ -2156,13 +2156,13 @@ struct StatBlock {
     char pad0[0x2C0];
     s32 state;            /* 0x2C0: block state, 3 once it is done (fn_801CE75C) */
     f32 field2C4;         /* 0x2C4 */
-    void *entrySet;       /* 0x2C8: set of 0x74-byte stat entries, freed by fn_802ADE60 */
+    void *entrySet;       /* 0x2C8: set of 0x74-byte stat entries, freed by destroyEntrySetHolder */
     void *statObjects[3]; /* 0x2CC, 0x2D0, 0x2D4: stat objects with a virtual destroy */
 };
 #pragma cplusplus on
 extern "C" void fn_801CE7A0(void) {
     /* Give back the four stat objects the manager owns and clear their slots:
-       the entry set at +0x2C8 is freed by fn_802ADE60(obj, 1), the three stat
+       the entry set at +0x2C8 is freed by destroyEntrySetHolder(obj, 1), the three stat
        objects after it through their virtual destroy(1).  Nothing to do while
        the stat info tables are not loaded (fn_801CE898). */
     class StatObject {
@@ -2175,7 +2175,7 @@ extern "C" void fn_801CE7A0(void) {
     if (fn_801CE898() != 0) return;
     block = (StatBlock *)sStatManager;
     stat = (StatObject *)block->entrySet;
-    if (stat != 0) { fn_802ADE60(stat, 1); block->entrySet = 0; }
+    if (stat != 0) { destroyEntrySetHolder(stat, 1); block->entrySet = 0; }
     stat = (StatObject *)block->statObjects[0];
     if (stat != 0) { if (stat != 0) stat->destroy(1); block->statObjects[0] = 0; }
     stat = (StatObject *)block->statObjects[1];

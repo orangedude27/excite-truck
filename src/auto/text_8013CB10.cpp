@@ -299,7 +299,7 @@ extern "C" f32 lbl_8056159C;
 extern "C" f32 fn_8001DAF0(f32 *);
 extern "C" u8 lbl_8042FB3C[];
 extern "C" char lbl_8032C96C[];
-extern "C" void fn_802ADE60(int, int);
+extern "C" void destroyEntrySetHolder(int, int);
 extern "C" void fn_8001DAE0(void *, f32);
 extern "C" f32 lbl_805614FC;
 extern "C" f32 lbl_80561500;
@@ -1519,7 +1519,7 @@ extern "C" s32 lbl_8055E1C0;
         __dt__Q210JASDrumSet5TPercFv(self+0x280,-1);  /* the drum set member */
         if ((u32)self+0x134 != 0) {  /* ~Sub134_8013D2C4(), "if (this)" guard and all */
             obj=*(VObj **)(self+0x140);
-            if (obj != 0) { fn_802ADE60((s32)obj,1); *(VObj **)(self+0x140)=0; }
+            if (obj != 0) { destroyEntrySetHolder((s32)obj,1); *(VObj **)(self+0x140)=0; }
             obj=*(VObj **)(self+0x148);
             if (obj != 0) { if (obj != 0) obj->destroy(1); *(VObj **)(self+0x148)=0; }
             obj=*(VObj **)(self+0x14C);
@@ -4635,12 +4635,12 @@ loop_13_done:
 #pragma optimize_for_size reset
 #pragma pop
 
-extern "C" void fn_802ADE60(int, int);
+extern "C" void destroyEntrySetHolder(int, int);
 extern "C" void fn_80144184(void *arg0) {
  class VObj { public: virtual void destroy(int); };
  /* Frees the resource at +0x140 and destroys owned objects at +0x148..+0x160. */
  int resource = *(int*)((char*)arg0+0x140);
- if(resource){fn_802ADE60(resource,1);*(int*)((char*)arg0+0x140)=0;}
+ if(resource){destroyEntrySetHolder(resource,1);*(int*)((char*)arg0+0x140)=0;}
  VObj *object;
  object=*(VObj**)((char*)arg0+0x148);
  if(object){if(object)object->destroy(1);*(VObj**)((char*)arg0+0x148)=0;}

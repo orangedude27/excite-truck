@@ -889,7 +889,7 @@ extern "C" void *destroyCrushMaster(CrushMaster *self, int deleteFlag) {
     extern float lbl_8055E3A8;
     extern void fn_80139E18(void *noGoZones);
     extern void fn_802CAC54(int texture);
-    extern void fn_802ADE60(int entrySet, int freeHolder);
+    extern void destroyEntrySetHolder(int entrySet, int freeHolder);
     extern void fn_80128668(void *object);
     Destroyable *preraceSound;
     void *animPlayer;
@@ -909,7 +909,7 @@ extern "C" void *destroyCrushMaster(CrushMaster *self, int deleteFlag) {
         if (&self->round != 0) {
             animPlayer = self->round.animPlayer;
             if (animPlayer != 0) {
-                fn_802ADE60((int)animPlayer, 1);
+                destroyEntrySetHolder((int)animPlayer, 1);
                 self->round.animPlayer = 0;
             }
             sound = (Destroyable *)self->round.sound14;
@@ -1258,7 +1258,7 @@ void fn_8017353C(unsigned char *arg0, void *arg_sp0)
   *((int *) (((char *) arg0) + 0x2C)) = fn_80207848(lbl_80330F48 + 0x454, 1);
 }
 
-extern void fn_802ADE60(int, int);
+extern void destroyEntrySetHolder(int, int);
 extern void deleteThreads__6SystemFv_80173A2C(void *);
 #pragma cplusplus on
 extern "C" void fn_801738D4(void *object) {
@@ -1269,7 +1269,7 @@ extern "C" void fn_801738D4(void *object) {
 
     resource = *(int *)((char *)object + 0x1B8);
     if (resource != 0) {
-        fn_802ADE60(resource, 1);
+        destroyEntrySetHolder(resource, 1);
         *(int *)((char *)object + 0x1B8) = 0;
     }
 

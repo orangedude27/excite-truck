@@ -1406,7 +1406,7 @@ extern "C" void fn_80128670(s32);
 extern "C" void releaseValueFile(s32);
 extern "C" void fn_80235380(void *, char *);
 extern "C" void fn_802C2930(void *, s32);
-extern "C" void fn_802ADE60(s32, s32);
+extern "C" void destroyEntrySetHolder(s32, s32);
 #pragma cplusplus on
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
@@ -1427,7 +1427,7 @@ extern "C" void *fn_8016D658(void *arg0, s32 arg1) {
   lbl_8055E378 = 0; fn_8016A68C();
   if ((u8 *)arg0 + 0xAC != 0) {
    s32 value = *(s32 *)((u8 *)arg0 + 0xB8);
-   if (value != 0) { fn_802ADE60(value, 1); *(s32 *)((u8 *)arg0 + 0xB8) = 0; }
+   if (value != 0) { destroyEntrySetHolder(value, 1); *(s32 *)((u8 *)arg0 + 0xB8) = 0; }
    p = *(VObj **)((u8 *)arg0 + 0xC0); if (p != 0) { if (p != 0) p->destroy(1); *(VObj **)((u8 *)arg0 + 0xC0) = 0; }
 p = *(VObj **)((u8 *)arg0 + 0xC4); if (p != 0) { if (p != 0) p->destroy(1); *(VObj **)((u8 *)arg0 + 0xC4) = 0; }
 p = *(VObj **)((u8 *)arg0 + 0xC8); if (p != 0) { if (p != 0) p->destroy(1); *(VObj **)((u8 *)arg0 + 0xC8) = 0; }
@@ -2229,7 +2229,7 @@ void fn_8016EA9C(void *arg0)
 }
 #pragma scheduling on
 #pragma optimize_for_size reset
-extern void fn_802ADE60(s32, s32);
+extern void destroyEntrySetHolder(s32, s32);
 #pragma cplusplus on
 /* Destroy the freestyle system: release the ArtAnim manager at +0xB8, destroy the six virtual subobjects at +0xC0..+0xD8 and clear their slots, then destroy the loaded config at +0x98. */ extern "C" void destroyFreestyleSystem(void *owner) {
     /* Release owned resources and virtual subobjects held by this object. */
@@ -2239,7 +2239,7 @@ extern void fn_802ADE60(s32, s32);
 
     artAnimManager = *(s32 *)((u8 *)owner + 0xB8);
     if (artAnimManager != 0) {
-        fn_802ADE60(artAnimManager, 1);
+        destroyEntrySetHolder(artAnimManager, 1);
         *(s32 *)((u8 *)owner + 0xB8) = 0;
     }
     resource = *(VObj **)((u8 *)owner + 0xC0);
