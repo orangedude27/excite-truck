@@ -1,9 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-#pragma push
-#pragma scheduling invalid_target
-
 extern void fn_8000D838(void *);
 extern void fn_80287668(void);
 extern void fn_80287610(void);
@@ -24,13 +21,13 @@ void fn_802874C8(void) {
 
     fn_8000D838(&lbl_8055F670);
     *(volatile unsigned int *)(base + 0x20) = (unsigned int)lbl_8033D618;
-    obj = (volatile unsigned int *)(base + 0x20);
     fobj = (volatile float *)(base + 0x38);
     *fobj = lbl_80564200;
-    root = (volatile unsigned int *)&lbl_804B2FF8[0];
+    obj = (volatile unsigned int *)(base + 0x20);
+    root = (volatile unsigned int *)base;
     *(volatile int *)base = 0;
-    root[1] = 0x7b;
     root[2] = 0;
+    root[1] = 0x7b;
     root[3] = 0;
     root[4] = 0;
     *(volatile int *)&lbl_8055F678 = 0x7f000000;
@@ -47,8 +44,8 @@ void fn_802874C8(void) {
         (void *)obj, fn_80287610, (void *)(base + 0x40));
 
     obj = (volatile unsigned int *)(base + 0xe0);
-    obj[2] = 5;
     obj[0] = (unsigned int)(obj + 3);
+    obj[2] = 5;
     obj[1] = 0;
     ((void (*)(void *, void *, void *))__register_global_object)(
         (void *)obj, fn_802875B8, (void *)(base + 0xd4));
