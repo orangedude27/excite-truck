@@ -776,6 +776,7 @@ void fn_80009534(void) {
     u32 vv;
     var16 = 0;
     lbl_8055D378 = var16;
+
     p24 = lbl_802FB8F0;
     ((u8 *)&lbl_8055D378)[1] = var16;
     fn_801CEFD4(0);
@@ -1090,7 +1091,6 @@ char fn_80009C84(void) {
     return lbl_8055D36D;
 }
 
-extern char lbl_8055D378;
 /* Consume the first restart-request flag: report 1 only while the game is not tearing down (lbl_8055D36D == 0) and byte 0 of the restart flags is set, then clear it. */
 s32 fn_80009C8C(void) {
     s32 restartRequested = 0;
