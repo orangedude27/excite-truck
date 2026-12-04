@@ -500,7 +500,7 @@ extern int wheelmod_key_lod;
 extern int wheelmod_key_model;
 extern int wheelmod_key_shadow;
 extern char lbl_8033A4A4[];
-extern char lbl_8033A4C8[];
+extern char wheelmod_key_dimensions[];
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" int fn_8012C33C(char *);
 extern "C" void *getValueFile(void *);
@@ -526,7 +526,7 @@ extern "C" void initWheelMod(int arg0, const char *arg1) {
         Abend_Panic(lbl_8033A4A4, arg1);
     }
     resource = (Fn801F08ACResource *)getValueFile(nameBuffer);
-    readWheelModDimensions((void *)arg0, resource->lookup(lbl_8033A4C8));
+    readWheelModDimensions((void *)arg0, resource->lookup(wheelmod_key_dimensions));
     readWheelModLods((void *)arg0, resource->lookup((const char *)&wheelmod_key_lod), nameBuffer);
     ((void (*)(void *, void *))loadWheelModels)((void *)arg0, resource->lookup((const char *)&wheelmod_key_model));
     if (resource->has((const char *)&wheelmod_key_shadow) != 0) {
