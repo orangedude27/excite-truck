@@ -1541,12 +1541,12 @@ extern char sDeityGreenFlagMsg[];
 #pragma dont_inline applyTrackSelectionDeltas
 #pragma push
 #pragma processor 750
-void updateGreenFlag(void) {
+/* Per-frame green-flag update: applies track-selection deltas; once the armed deadline passes it starts the race (phase 1) and kicks off every AI slot, extends the deadline while the tips overlay shows, and on expiry logs "deity: green flag!", deactivates, clears each slot's flag at +0x28, and starts the arena-event master when enabled. */ void updateGreenFlag(void) {
     f32 currentTime;
-    void *entry;
+    void *slot;
     s32 entryOffset;
     s32 entryIndex;
-    s32 state;
+    s32 racePhase;
     s32 resetOffset;
     s32 resetIndex;
 
@@ -1555,15 +1555,15 @@ void updateGreenFlag(void) {
     if (isPhysicsReady() != 0) {
         return;
     }
-    state = getRacePhase();
+    racePhase = getRacePhase();
     currentTime = sCurrentGameTime;
     if (sDeadlineArmed && currentTime >= sDeadline) {
-        if (state == 0) {
+        if (racePhase == 0) {
             setRacePhase(1);
             for (entryIndex = 0, entryOffset = 0; entryIndex < (s32)sDeitySlotCount; entryOffset += 0x80, entryIndex++) {
-                entry = (u8 *)sDeitySlotTable + entryOffset;
-                fn_8018B0D0(*(s32 *)((u8 *)entry + 0x5C), 2);
-                fn_801CB3AC(*(s32 *)((u8 *)entry + 0x60));
+                slot = (u8 *)sDeitySlotTable + entryOffset;
+                fn_8018B0D0(*(s32 *)((u8 *)slot + 0x5C), 2);
+                fn_801CB3AC(*(s32 *)((u8 *)slot + 0x60));
             }
         }
         if (sRaceActiveFlag == 1 && isTipsOverlayShown() != 0) {
