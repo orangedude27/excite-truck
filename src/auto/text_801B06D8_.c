@@ -53,7 +53,7 @@ extern void fn_801E89F4(s32);
 extern f32 lbl_805625B8;
 extern f32 lbl_80562618;
 extern void fn_8018A08C(void);
-extern f32 lbl_805625DC;
+extern f32 sFrameSeconds;
 extern f32 lbl_805625E0;
 extern double lbl_805625E8;
 M2C_UNK memmove(void *, void *, s32);
@@ -261,7 +261,7 @@ extern "C" void fn_801B08FC(void *arg0, void *arg1)
       {
         Ent *tbl = (Ent *) lbl_80435BE8;
         u32 cnt = (u32) lbl_80435BE8[0x10];
-        f32 key = ((float) sCurrentGameTime) - ((lbl_805625DC * ((f32) (cur + 1))) * lbl_805625E0);
+        f32 key = ((float) sCurrentGameTime) - ((sFrameSeconds * ((f32) (cur + 1))) * lbl_805625E0);
         if (cnt < 8)
         {
           Ent tmp;
@@ -1535,7 +1535,7 @@ void fn_801B235C(void) {
 }
 
 extern s32 sRaceActiveFlag;
-extern f32 lbl_805625DC;
+extern f32 sFrameSeconds;
 extern char sDeityGreenFlagMsg[];
 #pragma dont_inline fn_801B146C
 #pragma push
@@ -1566,7 +1566,7 @@ void updateGreenFlag(void) {
             }
         }
         if (sRaceActiveFlag == 1 && fn_800216D0() != 0) {
-            sGreenFlagDeadline += lbl_805625DC;
+            sGreenFlagDeadline += sFrameSeconds;
         }
         if (sRaceActiveFlag == 1 && currentTime > sGreenFlagDeadline) {
             Abend_Log(sDeityGreenFlagMsg);
