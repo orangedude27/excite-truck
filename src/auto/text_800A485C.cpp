@@ -636,7 +636,7 @@ extern "C" void fn_800B7E18(u32);
   extern "C" Unk800B7E18Callback lbl_8055DD44;
   extern "C" s32 fn_800BA3F4(Unk800B7E18Callback, Unk800B7E18Callback);
 extern "C" s32 fn_800BBB58(s32, void**);
-extern "C" s32 fn_800BAD9C(void*, u32*);
+extern "C" s32 readSdCardStatus(void*, u32*);
 extern "C" s32 fn_800BB2C4(void*);
 extern "C" s32 IOS_Close(s32);
 extern "C" u8 fn_800BA974(s32,u8*,s32);
@@ -14066,7 +14066,7 @@ extern "C" s32 getSdCardInfo(s32 arg0, u32 *arg1) {
     if ((*(u32 *)VFiPFSD_state & 2) == 0)
         return 0xF;
 
-    result = fn_800BAD9C(*(void **)(VFiPFSD_state + 8), &statusFlags);
+    result = readSdCardStatus(*(void **)(VFiPFSD_state + 8), &statusFlags);
     if (result != 0) {
         OSReport(logBase + 0x278, result);
         return 0x15;
@@ -14508,7 +14508,7 @@ extern "C" s32 fn_800BACC4(void *device, s32 reg, s32 *value, s32 arg3) {
     return result;
 }
 
-extern "C" s32 fn_800BAD9C(void *device, u32 *outValue) {
+extern "C" s32 readSdCardStatus(void *device, u32 *outValue) {
     /* Issues IOS ioctl 0xB to read a 4-byte value into the shared buffer, serializing access with the shared mutex/busy flag. */
     const char *logStrings = lbl_8031B838;
     s32 result = (s32)0xC1000000;
@@ -14544,7 +14544,7 @@ extern "C" s32 fn_800BB3F4(s32 arg0) {
     u32 flags;
     s32 result = -0x33;
     if (lbl_80559248 >= 0 && fn_800BBB58(arg0, &context) == 0) {
-        if (fn_800BAD9C(context, &flags) == 0) {
+        if (readSdCardStatus(context, &flags) == 0) {
             if (flags & 0x10000) result = 0;
             else {
                 result = fn_800BB2C4(context);
@@ -14561,7 +14561,7 @@ extern "C" s32 fn_800BB3F4(s32 arg0) {
 
 extern "C" s32 readSdCardBlocks(s32,s32,s32,s32,s32,s32);
 extern "C" s32 fn_800BBB58(s32, void**);
-extern "C" s32 fn_800BAD9C(void*, u32*);
+extern "C" s32 readSdCardStatus(void*, u32*);
 extern "C" s32 fn_800BB2C4(void*);
 extern "C" s32 IOS_Close(s32);
 extern "C" u8 fn_800BA974(s32,u8*,s32);
