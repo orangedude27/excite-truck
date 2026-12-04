@@ -1,4 +1,4 @@
-extern int lbl_802FA998[];
+extern int gChunkTypes[];
 extern char lbl_80349208[];
 extern int strcmp(const char *, const char *);
 extern int Abend_Panic(const char *, ...);
@@ -471,7 +471,7 @@ check_list:
     MRModel_ReleaseResource(resourceList);
 }
 #pragma scheduling on
-/* One row of lbl_802FA998: a chunk type's name and the id the chunk system uses
+/* One row of gChunkTypes: a chunk type's name and the id the chunk system uses
  * for it (buildChunkSys allocates the matching "car/ter/wood chunk sys" for it). */
 struct ChunkType {
     const char *name;
@@ -479,9 +479,9 @@ struct ChunkType {
 };
 
 int chunkTypeFromName(const char *typeName) {
-    /* The three ChunkType rows of lbl_802FA998, copied off to our own frame. */
+    /* The three ChunkType rows of gChunkTypes, copied off to our own frame. */
     int table[6];
-    int *src = lbl_802FA998;
+    int *src = gChunkTypes;
     int *dst = table;
     struct ChunkType *entry = (struct ChunkType *)table;
     unsigned int i = 0;
@@ -508,7 +508,7 @@ typedef signed char s8;
 extern int fn_8002B1D8(const char *, const char *, int);
 extern int strcmp(const char *, const char *);
 extern int Abend_Panic(const char *, ...);
-extern int lbl_802FA998[];
+extern int gChunkTypes[];
 extern char lbl_80349208[];
 void fn_80292EA8(void *cache) {
     /* Reset the chunk cache's in-use row count to zero. */
