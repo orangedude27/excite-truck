@@ -1235,7 +1235,7 @@ extern "C" f32 lbl_8056176C;
 extern "C" void* fn_8015812C(void* arg0, s32 arg1, s32 arg2, void* arg3) {
     struct Tail {
         u8 pad244[0x244];
-        s32 field244;
+        u32 field244;
         s32 field248;
         f32 field24C;
         f32 field250;
@@ -1272,9 +1272,12 @@ extern "C" void* fn_8015812C(void* arg0, s32 arg1, s32 arg2, void* arg3) {
     ((Tail *)arg0)->field26C = zero;
     *(void **)arg0 = &lbl_8032F0E8;
     ((Tail *)arg0)->field278 = zero;
-    if (ptr != end) {
-        *(u8 *)0x4D = 1;
-        *(f32 *)8 = 305.0f;
+    if (((Tail *)arg0)->field26C != 0) {
+        u8 *zeroPtr = (u8 *)((Tail *)arg0)->field26C;
+        if (zeroPtr != 0) {
+            zeroPtr[0x4D] = 1;
+            *(f32 *)(zeroPtr + 8) = 305.0f;
+        }
         ((Tail *)arg0)->field26C = 0;
     }
     return arg0;
@@ -1329,13 +1332,13 @@ extern "C" void* fn_801582A4(void* self, s32 arg1, s32 arg2, void* arg3) {
         p += 0x38;
     } while (p < (u8*)self + 0x244);
     *(s32*)((u8*)self + 0x248) = 0;
-    *(s32*)((u8*)self + 0xC) = 0;
     *(s32*)((u8*)self + 4) = arg2;
     ((Tail*)self)->field244 = arg1;
     *(s32*)((u8*)self + 0x268) = 0x40901;
-    *(f32*)((u8*)self + 0x24C) = lbl_80561774;
+    *(s32*)((u8*)self + 0xC) = 0;
+    *(f32*)((u8*)self + 0x24C) = 30.5f;
     *(f32*)((u8*)self + 0x250) = 1.0f;
-    *(f32*)((u8*)self + 0x254) = lbl_80561770;
+    *(f32*)((u8*)self + 0x254) = 305.0f;
     *(s32*)((u8*)self + 0x248) = 0;
     *(s32*)((u8*)self + 0x26C) = 0;
     *(void**)self = &lbl_8032F184;
@@ -3631,9 +3634,17 @@ extern "C" void* fn_8015CBBC(void* self, s32 shouldDelete) {
 extern "C" u32 fn_8015CC28(void) { return 1; }
 
 #pragma scheduling reset
-extern "C" s32 fn_8015CC30(const void* arg0) {
-    f32 x = *(f32*)((char*)arg0 + 0x250);
-    return (s32)((x < lbl_80561754) ? (x - lbl_80561760) : (lbl_80561760 + x));
+s32 fn_8015CC30(void *arg0) {
+    f32 temp_f1;
+    f32 var_f0;
+
+    temp_f1 = *(f32 *)((u8 *)arg0 + 0x250);
+    if (temp_f1 < lbl_80561754) {
+        var_f0 = temp_f1 - lbl_80561760;
+    } else {
+        var_f0 = lbl_80561760 + temp_f1;
+    }
+    return (s32) var_f0;
 }
 /* Set the gain applied to a record's value (field at +0x250) on this record player. */
 extern "C" void fn_8015CC6C(void* player, f32 gain) {
