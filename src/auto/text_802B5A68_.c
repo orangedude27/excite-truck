@@ -2187,7 +2187,7 @@ void fn_802B87F4(void) {
 #undef objectIndex
 }
 #pragma pop
-extern char lbl_8055FA32;
+extern char gDrawModelFlag;
 extern float lbl_80564CA0, lbl_80564CA4;
 extern char lbl_8034A6C0[];
 extern void fn_802B773C(void), DrawModelInstance(s32), fn_80230B5C(void *), DrawList_loadMatrix(void *);
@@ -2211,7 +2211,7 @@ extern "C" void updateDebugViewer(void) {
     s32 scratch[12], label;
     if (uiFrame != 0) {
         if ((u32)(viewMode - 2) <= 1U) fn_802B773C();
-        if ((u8)lbl_8055FA32 != 0 && gDebugModelHandle != -1) DrawModelInstance(gDebugModelHandle);
+        if ((u8)gDrawModelFlag != 0 && gDebugModelHandle != -1) DrawModelInstance(gDebugModelHandle);
         fn_80230B5C(scratch); DrawList_loadMatrix(scratch);
         setCameraProjection(lbl_80564CA0, lbl_80564C70, lbl_80564CA4);
         fn_802B86F8(); fn_802B676C();
@@ -2273,7 +2273,7 @@ extern "C" s32 fn_802B8998(s32 inputId) {
             lbl_8055FA59 = ((u8)lbl_8055FA59 == 0);
             break;
         case 0x77:
-            lbl_8055FA32 = ((u8)lbl_8055FA32 == 0);
+            gDrawModelFlag = ((u8)gDrawModelFlag == 0);
             break;
         default:
             return 0;
