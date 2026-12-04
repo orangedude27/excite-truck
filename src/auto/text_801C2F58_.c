@@ -3554,22 +3554,22 @@ extern "C" void saveInterludeTableFile(char *fileName) {
   virtual void v2();
   virtual char *valueOf(char *name);
  };
- char *base=lbl_80336B00;
+ char *formatPool=lbl_80336B00;
  s32 handle;
  s32 offset, i;
  s32 tableName;
- DebugVarTable *table;
- DebugVarTable *table2;
+ DebugVarTable *varTable;
+ DebugVarTable *valueTable;
  s32 foundName;
  handle=file_create(fileName);
  if(handle!=-1) {
   tableName=sInterludeTableName;
   switch(tableName) {
   case 0:
-   table=(DebugVarTable*)getContestVarTable();
-   if(table->find(base+OFF_INTERLUDE_VAR_NAME)!=0) {
-    table2=(DebugVarTable*)getContestVarTable();
-    foundName=(s32)table2->valueOf(base+OFF_INTERLUDE_VAR_NAME);
+   varTable=(DebugVarTable*)getContestVarTable();
+   if(varTable->find(formatPool+OFF_INTERLUDE_VAR_NAME)!=0) {
+    valueTable=(DebugVarTable*)getContestVarTable();
+    foundName=(s32)valueTable->valueOf(formatPool+OFF_INTERLUDE_VAR_NAME);
    } else foundName=(s32)getEventNameById(__AXFXGetLfoSinTable_801769CC()[1]);
    tableName=foundName;
    break;
@@ -3577,14 +3577,14 @@ extern "C" void saveInterludeTableFile(char *fileName) {
    goto common;
   }
  common:
-  file_printf(handle,base+OFF_TABLE_HEADER,tableName);
-  file_printf(handle,base+OFF_TABLE_DURATION,sInterludeDuration);
+  file_printf(handle,formatPool+OFF_TABLE_HEADER,tableName);
+  file_printf(handle,formatPool+OFF_TABLE_DURATION,sInterludeDuration);
   for(i=0,offset=0;i<sTimelineCount;offset+=0x30C,i++)
    timeline_write_entry(sTimelineEntries+offset,handle);
-  file_printf(handle,base+OFF_TABLE_FOOTER);
+  file_printf(handle,formatPool+OFF_TABLE_FOOTER);
   file_close(&handle);
-  sprintf(console_message,base+OFF_TABLE_SAVED,fileName);
- } else sprintf(console_message,base+OFF_TABLE_SAVE_FAILED,fileName);
+  sprintf(console_message,formatPool+OFF_TABLE_SAVED,fileName);
+ } else sprintf(console_message,formatPool+OFF_TABLE_SAVE_FAILED,fileName);
 }
 
 #pragma push
