@@ -34,7 +34,7 @@ void fn_802C2A48(int videoModeId) {
 }
 #pragma dont_inline reset
 
-void fn_802C2AA8(void) {
+void InitMenuVideoMode(void) {
 #define MenuVideoSelectMode fn_802C2A48
 #define GetVideoModeInfo Vid_GetVideoModeInfo
 #define SetVideoParam fn_802CF5F8
@@ -75,7 +75,7 @@ void fn_802C2AA8(void) {
 }
 
 /* Tears down the animation streaming buffers, drawlists, joint pool and texture
- * system during global shutdown (paired with the init sequence in fn_802C2AA8). */
+ * system during global shutdown (paired with the init sequence in InitMenuVideoMode). */
 void fn_802C2B18(void) {
     fn_801E69EC();
     DrawList_UnregisterCallbackAndShutdown();

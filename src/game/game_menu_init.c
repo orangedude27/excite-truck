@@ -108,7 +108,7 @@ extern void fn_801E3C04(void);
 extern void fn_801E3C88(void);
 extern void fn_80245118(void);
 extern void fn_80245124(void);
-extern void fn_802C2AA8(int);
+extern void InitMenuVideoMode(int);
 extern void fn_802C2B18(void);
 extern void fn_8027DAF4(void);
 extern void fn_80007F40(void);
@@ -305,7 +305,7 @@ int fn_80004D64(char* args) {
     LoadInitTableResources();
     WaitForNamedResource((char*)menuData + 0x90);
     fn_80133024();
-    fn_802C2AA8(lbl_80558900);
+    InitMenuVideoMode(lbl_80558900);
     fn_80127464();
     fn_80127464();
     fn_802062E8();

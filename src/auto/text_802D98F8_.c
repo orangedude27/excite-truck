@@ -91,7 +91,7 @@ extern void fn_802E7FD0(void);
 extern int OSDisableInterrupts(void);
 extern int OSEnableInterrupts(void);
 extern int GX_IsXFBSet(void);
-extern void fn_802C2AA8(int);
+extern void InitMenuVideoMode(int);
 extern void gxResetFrameCopyState(int);
 extern void fn_802DB03C(void *);
 extern void fn_802C2B18(void);
@@ -157,7 +157,7 @@ extern void fn_802C2B18(void);
         if (noFramebuffer != 0 && lbl_8055FE48 == 0) {
             lbl_8055FE48 = flagOn;
             Abend_Log(msgBase + 0x224);
-            fn_802C2AA8(2);
+            InitMenuVideoMode(2);
         }
         gxResetFrameCopyState(0);
         fn_802DB03C(stateMessages[driveState]);
