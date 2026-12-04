@@ -3039,11 +3039,14 @@ extern "C" const char lbl_8032AD88[];
 #pragma scheduling invalid_target
 extern "C" void WaitForNamedResource(s32 arg0) {
     #pragma opt_common_subs off
-    nw4r::ef::Effect *effect = lbl_8055E014;
+    #pragma opt_strength_reduction off
     s32 limit;
     void *entry;
+    nw4r::ef::Effect *effect;
     s32 start;
     s32 current;
+
+    effect = lbl_8055E014;
 
     if (effect == 0) return;
     entry = (void *)fn_8012E490((s32 *)((u8 *)effect + 0xA18));
@@ -3052,20 +3055,20 @@ extern "C" void WaitForNamedResource(s32 arg0) {
                     (const char *)((u8 *)entry + 0xC)) == 0) {
             start = KERNEL_GetTimeMs();
             limit = start + 0x7D0;
-            do {
+            while (fn_8012D838(*(s32 *)((u8 *)entry + 0x4C)) != 2) {
                 PumpSystemTasks();
                 KERNEL_WaitMilliseconds(0xA);
                 current = KERNEL_GetTimeMs();
-            } while (current <= limit);
-            Abend_Log(lbl_8032AD88, (const char *)((u8 *)entry + 0xC));
-            limit = current + 0x7D0;
-            if (fn_8012D838(*(s32 *)((u8 *)entry + 0x4C)) == 2) {
-                fn_8012DEE4(effect);
-                Abend_Log(lbl_8032AD6C,
-                            (const char *)((u8 *)entry + 0xC),
-                            KERNEL_GetTimeMs() - start);
-                return;
+                if (current > limit) {
+                    Abend_Log(lbl_8032AD88, (const char *)((u8 *)entry + 0xC));
+                    limit = current + 0x7D0;
+                }
             }
+            fn_8012DEE4(effect);
+            Abend_Log(lbl_8032AD6C,
+                        (const char *)((u8 *)entry + 0xC),
+                        KERNEL_GetTimeMs() - start);
+            break;
         }
         entry = *(void **)((u8 *)entry + 4);
     }
