@@ -1,5 +1,5 @@
 #include "types.h"
-extern f32 lbl_8056411C;
+extern const f32 lbl_8056411C;
 extern const f32 lbl_80564198;
 extern const f32 lbl_8056419C;
 extern const f32 lbl_805641A0;
