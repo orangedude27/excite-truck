@@ -300,7 +300,7 @@ void fn_80252F50(f32 dt) {
 }
 #pragma pop
 // Copies a 0x78-byte entry from lbl_80498D00 (indexed by index) into out.
-void fn_80253004(s32 index, void *out) {
+void getUiCameraView(s32 index, void *out) {
     u8 *src = lbl_80498D00 + index * 0x78;
     u8 *dst = out;
     u32 b, a;
