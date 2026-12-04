@@ -2737,7 +2737,7 @@ void wudInitSub(void) {
     extern u8 devName3;
     extern u8 devClass0;
     extern u8 devClass1;
-    extern u8 lbl_80560CF6;
+    extern u8 devClass2;
     extern char sWudInitSubMsg[];
     extern void BTA_DmSetDeviceName(char *);
     extern s32 btmRegisterVSEvents(s32);
@@ -2762,7 +2762,7 @@ void wudInitSub(void) {
     deviceName[3] = devName3;
     deviceClass[0] = devClass0;
     deviceClass[1] = devClass1;
-    deviceClass[2] = lbl_80560CF6;
+    deviceClass[2] = devClass2;
     DBPrintf_8006CFA8(sWudInitSubMsg, devClass1, devClass0,
                       devName3, devName2, devName1, devName0);
     BTA_DmSetDeviceName((char *)deviceName);
