@@ -7613,7 +7613,7 @@ typedef struct MenuDesc {
  * its vtable, borrows the UI font, clamps the drawn-row count to 1..3, and lays
  * the row table's rows out rowHeight apart inside [yMin, yMax], wrapping by
  * loopHeight; the leading rows are placed last so the list starts out full. */
-extern "C" void *constructScrollList(void *self, void *rowTable, void *setup)
+/* Constructs the scrolling text-list widget: borrows the UI font, clamps drawn rows to 1..3, lays rows rowHeight apart inside [yMin, yMax] wrapping by loopHeight. */ extern "C" void *constructScrollList(void *self, void *rowTable, void *setup)
 {
   ScrollList *list = (ScrollList *) self;
   s32 count;
