@@ -317,7 +317,7 @@ void fn_802929D8(int chunkType, int chunkData, int initArg0, int initArg1) {
 
 #pragma cplusplus on
 extern "C" int chunkCacheFind(void *, const char *, int *, int);
-extern "C" int fn_80292DE8(const char *);
+extern "C" int chunkTypeFromName(const char *);
 extern "C" void *fn_802AE414(void *);
 extern "C" void chunkCacheInsert(void *, void *, const char *);
 extern char lbl_8055C968;
@@ -350,7 +350,7 @@ extern "C" int getChunkSys(const char *name, int unused) {
         Abend_Panic(strings + 0x50, name);
     }
     const char *key = resource->getName(&lbl_8055C968);
-    int resourceId = fn_80292DE8(key);
+    int resourceId = chunkTypeFromName(key);
     int resourceType = (int)resource->getName(strings + 0x70);
     int resourceSize = resource->getSize(strings + 0x7C, 0);
     int resourceFlags = resource->getType(strings + 0x88, 0);
@@ -480,7 +480,7 @@ struct ChunkType {
     int id;
 };
 
-int fn_80292DE8(const char *typeName) {
+int chunkTypeFromName(const char *typeName) {
     /* The three ChunkType rows of lbl_802FA998, copied off to our own frame. */
     int table[6];
     int *src = lbl_802FA998;
