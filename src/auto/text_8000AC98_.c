@@ -419,7 +419,7 @@ void fn_8000B2AC(void) {
         drawFullscreenQuad(fn_801E8838() << 24);
     }
     DrawList_shutdown();
-    fn_801E85A4();
+    GetRacerCount();
     fn_802D08C4(0);
     fn_802C2B48();
     fn_802D08C4(1);
@@ -670,7 +670,7 @@ extern int fn_80007554(int, int);
 extern int handleSettingCommand(int, int, int);
 extern int fn_801E7DF0(int);
 extern int fn_801E7E04(int, int);
-extern int fn_801E85A4(void);
+extern int GetRacerCount(void);
 extern int fn_801E868C(int, int *, int *);
 extern int fn_801E86F8(int);
 extern void *fn_801EA9A0(void);
@@ -713,7 +713,7 @@ loop:
     slotData += 8;
     slot++;
 check:
-    if (slot < fn_801E85A4())
+    if (slot < GetRacerCount())
         goto loop;
 }
 

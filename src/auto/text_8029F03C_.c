@@ -71,7 +71,7 @@ extern void fn_8029FFBC(void);
 extern int fn_802A0720(int *, int);
 extern int fn_802A0620(Unk802A0794Params *);
 extern void fn_802A002C(void);
-extern int fn_801E85A4(void);
+extern int GetRacerCount(void);
 extern void fn_8029FEF8(void);
 extern void fn_8029FE00(void);
 extern void fn_8029FD04(void);
@@ -182,7 +182,7 @@ void fn_8029F124(void) {
     entryIndex = 0;
     byteOffset = 0;
     clearValue = 0;
-    while (entryIndex < fn_801E85A4()) {
+    while (entryIndex < GetRacerCount()) {
         entryIndex++;
         *(int *)((char *)lbl_8055F820 + byteOffset) = clearValue;
         byteOffset += 4;
@@ -278,7 +278,7 @@ void fn_8029F300(void) {
     clearValue = 0;
     goto check;
 loop:
-    if (fn_801E85A4() == 1) {
+    if (GetRacerCount() == 1) {
         fn_802C92D0();
         if (((unsigned int)*(int *)((char *)lbl_8055F820 + byteOffset) >> 24) != 0) {
             fn_801E88B4(&left, &top, &right, &bottom, entryIndex);
@@ -290,7 +290,7 @@ loop:
     *(int *)((char *)lbl_8055F820 + byteOffset) = clearValue;
     byteOffset += 4;
 check:
-    if (entryIndex < fn_801E85A4()) goto loop;
+    if (entryIndex < GetRacerCount()) goto loop;
 }
 #pragma scheduling on
 #pragma pop
@@ -983,7 +983,7 @@ extern "C" void fn_802A02F4(void *arg0, Unk802A0794Params *params) {
 extern float lbl_805646BC, lbl_805646C0, lbl_805646C8;
 extern "C" void *fn_801E8718(int);
 extern "C" float PSVECDotProduct(const float *, const float *);
-extern "C" int fn_801E85A4(void);
+extern "C" int GetRacerCount(void);
 #pragma push
 #pragma scheduling invalid_target
 void fn_802A042C(void *arg0, Unk802A0794Params *arg1) {
@@ -1050,7 +1050,7 @@ body:
         i++;
     }
 test:
-    if (i < fn_801E85A4())
+    if (i < GetRacerCount())
         goto body;
 }
 #pragma pop

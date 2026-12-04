@@ -122,7 +122,7 @@ extern s32 fn_802C6FC0(s32, s32, s32);
   extern s32 lbl_8055D49C;
   extern s32 fn_8023441C(void);
   extern f32 fn_80011EDC(void);
-      extern s32 fn_801E85A4(void);
+      extern s32 GetRacerCount(void);
   extern f32 fn_80011E54(void);
   extern f32 fn_80011E90(void);
   extern f32 fn_80011E1C(s32);
@@ -1413,7 +1413,8 @@ extern void fn_8000E3B4(s32);
 extern void fn_8000E874(s32);
 extern void fn_8000EF74(s32);
 #pragma push
-#pragma processor 750
+#pragma processor gekko
+#pragma scheduling gekko
 void fn_80010F38(char *name, s32 a2, s32 a3, s32 a4, f32 f1) {
     s32 idx;
     Unk80350F88 *base;
@@ -1421,9 +1422,9 @@ void fn_80010F38(char *name, s32 a2, s32 a3, s32 a4, f32 f1) {
     char *n;
     base = (Unk80350F88 *)&lbl_80350F88;
     idx = base->unk_0x288;
+    n = name;
     base->unk_0x288 = idx + 1;
     entry = &base->entries[idx];
-    n = name;
     strncpy((char *)entry->name, n, 0x28);
     entry->unk_0x28 = 0;
     entry->unk_0x2C = a2;
@@ -1432,11 +1433,7 @@ void fn_80010F38(char *name, s32 a2, s32 a3, s32 a4, f32 f1) {
     entry->unk_0x38 = a4;
     entry->unk_0x3C = f1;
 }
-
-#pragma push
-#pragma processor 750
-#pragma use_lmw_stmw off
-#pragma scheduling on
+#pragma pop
 void fn_80010FDC(char *name, s32 id) {
     extern f32 lbl_8055D4D8;
     extern f32 fn_8000EDC0(s32);
@@ -2660,7 +2657,7 @@ f32 fn_8000EDC0(s32 itemKind) {
     #define CENTER_SCALE_TALL  lbl_805602BC /* 1.8f */
     #define sScaleAssertMsg    lbl_802FC3A4 /* "get_center_item_scale(%d) - not a center (DCIT_)" */
     #define sPanic             Abend_Panic
-    #define sGetPlayerCount    fn_801E85A4
+    #define sGetPlayerCount    GetRacerCount
     if (sGetPlayerCount() > 2)
         return CENTER_SCALE_ONE;
     switch (itemKind) {
@@ -2704,14 +2701,14 @@ f32 fn_8000EEC8(s32 regionId, f32 listHeight) {
     /* Top edge of a HUD list of the given total height inside layout region
      * regionId (negative: the whole screen, whose box is lbl_80350EC4 as
      * {top, left, right, bottom}, so fn_80011E90 is its vertical centre).
-     * With one player (fn_801E85A4 is the player count) the list simply starts
+     * With one player (GetRacerCount is the player count) the list simply starts
      * 100 below the region's top; with more players the top is blended 0.2/0.8
      * between the region's two stored tops (lbl_80350F28[region][0] and [5]),
      * and half the list's height is added back to centre it. */
     f32 top;
     f32 scaledTop;
     f32 scaledAltTop;
-    if (fn_801E85A4() == 1) {
+    if (GetRacerCount() == 1) {
         if (regionId < 0) top = fn_80011E54();
         else top = fn_80011DC0(regionId);
         return top - lbl_80560260; /* 100.0f */

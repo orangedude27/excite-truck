@@ -474,7 +474,7 @@ extern float lbl_80562BE8;
 extern float lbl_80562BF4;
 extern char lbl_804872B0[];
 extern char lbl_804873B8[];
-extern int fn_801E85A4(void);
+extern int GetRacerCount(void);
 extern int fn_80209190(int, float);
 extern void __AXDSPInitCallback_801769E0(void);
 extern void Sound_start(void);
@@ -489,7 +489,7 @@ int fn_801DF060(void) {
 
 int fn_801DF074(int popupId, int arg1) {
     /* Attempts to show popup 7 or 8 when allowed; delegates to fn_801DE9F0 and returns 1 on success. */
-    if ((unsigned int)(popupId - 7) <= 1U && fn_801E85A4() == 1 && lbl_8055E9E8 == 0 && (((unsigned char *)lbl_804872B0)[popupId * 0x1C] != 0 || !(lbl_8055E9DC & (1 << popupId)))) {
+    if ((unsigned int)(popupId - 7) <= 1U && GetRacerCount() == 1 && lbl_8055E9E8 == 0 && (((unsigned char *)lbl_804872B0)[popupId * 0x1C] != 0 || !(lbl_8055E9DC & (1 << popupId)))) {
         fn_801DE9F0(popupId, arg1);
         return 1;
     }

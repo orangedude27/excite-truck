@@ -6,7 +6,7 @@ extern int lbl_8055ED6C;
 extern void fn_802CAC54(void);
 extern int RegisterTextureByName(const char *, int);
 extern char lbl_8033BC40[];
-extern int fn_801E85A4(void);
+extern int GetRacerCount(void);
 extern unsigned char fn_802C2C00(unsigned char);
 extern void fn_80205D5C(void);
 extern int fn_80205964(void);
@@ -67,7 +67,7 @@ void fn_80205850(void) {
 int fn_80205964(void) {
     /* Check all players/entries: select each by index and return 1 if any passes fn_801B8570. */
     int index = 0;
-    while (index < fn_801E85A4()) {
+    while (index < GetRacerCount()) {
         GetPlayerCarIndex(index);
         if (fn_801B8570() != 0) return 1;
         ++index;
@@ -128,7 +128,7 @@ void fn_802059C0(void)
   } conv;
   temp_f21 = fn_8013672C();
   temp_f19 = temp_f21 * ((float) (*((int *) (((char *) fn_801E7E3C()) + 8))));
-  n = fn_801E85A4();
+  n = GetRacerCount();
   sp18 = lbl_805631E8; k0 = lbl_805631A8; i = 0;
   sp20 = lbl_805631E4; k1 = lbl_805631B8; bias = lbl_805631B0;
   kC4 = lbl_805631C4; kC8 = lbl_805631C8; kCC = lbl_805631CC; kD4 = lbl_805631D4;
@@ -386,7 +386,7 @@ void fn_80206228(void) {
 void fn_8020625C(void) {
     /* Run the post-race update sequence when more than one participant is active. */
     unsigned char previousState;
-    if (fn_801E85A4() > 1) {
+    if (GetRacerCount() > 1) {
         previousState = fn_802C2C00(0);
         fn_80205D5C();
         if (fn_80205964() != 0) {
@@ -402,7 +402,7 @@ extern int lbl_8055ED6C;
 extern void fn_802CAC54(void);
 extern int RegisterTextureByName(const char *, int);
 extern char lbl_8033BC40[];
-extern int fn_801E85A4(void);
+extern int GetRacerCount(void);
 extern unsigned char fn_802C2C00(unsigned char);
 extern void fn_80205D5C(void);
 extern int fn_80205964(void);

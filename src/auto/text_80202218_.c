@@ -56,7 +56,7 @@ struct ModelIdList {
 
 extern int lbl_8055B410;
 extern int lbl_8055ECD4;
-extern int fn_801E85A4(void);
+extern int GetRacerCount(void);
 extern int fn_8012C33C(void);
 extern int fn_802C6FC0(int, int, int);
 #pragma push
@@ -64,7 +64,7 @@ extern int fn_802C6FC0(int, int, int);
 /* Selects the modpool index-search radius passed as the base to fn_80202378:
  * the single-racer radius when there is exactly one racer, else the default. */
 int fn_80202218(void) {
-    int racerCount = fn_801E85A4();
+    int racerCount = GetRacerCount();
     if (racerCount == 1) {
         return lbl_8055ECD4;
     }
@@ -143,7 +143,6 @@ void *fn_802023C8(void) {
 }
 
 #pragma push
-#pragma scheduling invalid_target
 #pragma cplusplus on
 #pragma dont_inline on
 void fn_802023D4(void) {

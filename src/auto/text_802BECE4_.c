@@ -8,7 +8,7 @@ extern float lbl_80564DA8;
 extern void *operatorNew(int, const char *);
 extern int fn_802CB128(int, int, int, int);
 extern char lbl_8055CF84[4];
-extern int fn_801E85A4(void);
+extern int GetRacerCount(void);
 extern double atan(double), fn_8002EF30(float);
 extern void DrawTreeVolumeCpuLights_802BDD8C(float);
 extern void fn_802BFE48(void *, void *, float), fn_802C0054(void *, const void *), fn_802C00A0(void);
@@ -798,7 +798,7 @@ extern "C" void *fn_802BFA58(void *object, int shouldDelete) {
     struct WaterEnvMap *self = (struct WaterEnvMap *)arg0;
     struct EnvFaces *faces;
     float fovAngle;
-    self->fovFactor = fn_801E85A4() == 2 ? kWideFovFactor : kOne;
+    self->fovFactor = GetRacerCount() == 2 ? kWideFovFactor : kOne;
     faces = self->faces;
     if (!faces->facesCleared) {
         int faceIndex;
@@ -839,7 +839,7 @@ extern "C" void *fn_802BFA58(void *object, int shouldDelete) {
         fn_802BFE48(faceTable, viewMtx, kOne); DrawList_restoreProjection(savedViewSun, -1);
     }
     DrawModelInstance(self->worldModel);
-    if (fn_801E85A4() == 1) DrawTreeVolumeCpuLights_802BDD8C(kSplashRadius);
+    if (GetRacerCount() == 1) DrawTreeVolumeCpuLights_802BDD8C(kSplashRadius);
     if (self->envModel != -1) DrawModelInstance(self->envModel);
     fn_802C9294(-2, 0); DrawList_loadMatrix(savedMtx); DrawList_restoreViewport(savedViewport, -1); DrawList_restoreProjection(savedView, -1);
 #undef kOne

@@ -885,7 +885,7 @@ s32 CompareCarDistanceRecords(void *arg0, void *arg1) {
     return (s32)(lbl_80564268 * (*(f32 *)((u8 *)arg0 + 8) - *(f32 *)((u8 *)arg1 + 8)));
 }
 
-extern s32 fn_801E85A4(void);
+extern s32 GetRacerCount(void);
 extern void *fn_801E8718(s32);
 extern s32 GetPlayerCarIndex(s32);
 extern f32 GetPlayerSpeed(s32);
@@ -934,7 +934,7 @@ void sortCarsByPlayerDistance(void)
   f32 best;
   f32 distance;
   f32 candidate;
-  count = fn_801E85A4();
+  count = GetRacerCount();
   entry = local;
   id = ids;
   for (i_b = 0; i_b < count; i_b++)

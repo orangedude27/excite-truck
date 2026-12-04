@@ -167,7 +167,7 @@ typedef struct { VTable8014E9C4 *vtable; } Object8014E9C4;
 extern s32 lbl_8055E238;
 extern s32 lbl_8055E23C;
 extern s32 fn_80179650(void);
-extern s32 fn_801E85A4(void);
+extern s32 GetRacerCount(void);
 extern s32 fn_801E86F8(s32);
 extern s32 GetPlayerCarIndex(s32);
 extern s32 fn_8014CA48(s32, s32, s32);
@@ -3264,7 +3264,7 @@ extern "C" s32 fn_80151984(void *arg0, s32 arg1, s32 arg2) {
 
     /* On event 0x58, updates per-entry state (+0x454/+0x460) using a flag byte at arg0 + index*0xC0 + 0xA84. */
     if (arg2 == 0x58 && ((Dummy_80151984 *)arg0)->check() != 0) {
-        entryCount = fn_801E85A4();
+        entryCount = GetRacerCount();
         objectIter = (u8 *)arg0;
         for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             if (*((u8 *)arg0 + fn_801E86F8(entryIndex) * 0xC0 + 0xA84) != 0 || entryCount > 1) {
@@ -3886,7 +3886,7 @@ extern "C" void fn_80153900(void *owner, long playerIndex) {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void prepare();
     };
-    extern long fn_801E85A4(void);
+    extern long GetRacerCount(void);
     extern long GetPlayerCarIndex(long);
     extern long fn_8014AFD4(void *, void *, long);
     extern long fn_801CB7BC(long);
@@ -3903,7 +3903,7 @@ extern "C" void fn_80153900(void *owner, long playerIndex) {
         ((FlagOwner *)owner)->onFlagSet();
         return;
     }
-    if (fn_801E85A4() == 2)
+    if (GetRacerCount() == 2)
         manager = (void *)*(volatile long *)&lbl_8055E23C;
     else
         manager = (void *)*(volatile long *)&lbl_8055E238;
@@ -3911,7 +3911,7 @@ extern "C" void fn_80153900(void *owner, long playerIndex) {
     base = (long)owner + GetPlayerCarIndex(playerIndex) * 0xC0;
     entry = base + 0x9E4;
     if (entry != 0) {
-        if (fn_801E85A4() == 2)
+        if (GetRacerCount() == 2)
             manager = (void *)*(volatile long *)&lbl_8055E23C;
         else
             manager = (void *)*(volatile long *)&lbl_8055E238;
@@ -3929,14 +3929,14 @@ void fn_801539C0(s32 owner, s32 playerIndex) {
     s32 entry = base + 0x9E4;
     s32 manager;
     if (entry != 0) {
-        if (fn_801E85A4() == 2) manager = *(volatile long *)&lbl_8055E23C;
+        if (GetRacerCount() == 2) manager = *(volatile long *)&lbl_8055E23C;
         else manager = *(volatile long *)&lbl_8055E238;
         fn_8014CA48(entry, manager, playerIndex);
     }
 }
 
 extern s32 fn_80179650(void);
-extern s32 fn_801E85A4(void);
+extern s32 GetRacerCount(void);
 extern s32 fn_801E86F8(s32);
 extern s32 GetPlayerCarIndex(s32);
 extern s32 fn_8014CA48(s32,s32,s32);
@@ -3953,7 +3953,7 @@ s32 fn_80153A38(void *base) {
     s32 i;
 
     fn_80179650();
-    for (i = 0; i < fn_801E85A4(); i++) {
+    for (i = 0; i < GetRacerCount(); i++) {
         if (*(u8 *)((u8 *)base + fn_801E86F8(i) * 0xC0 + 0xA84) == 0 &&
             *(s32 *)((u8 *)base + i * 0x240 + 0x454) != 2) {
             return 0;
@@ -4058,7 +4058,7 @@ extern "C" void fn_80153C44(void *self, s32 id) {
         virtual s32 method(s32);
     };
     Dummy *obj = (Dummy *)self;
-    s32 count = fn_801E85A4();
+    s32 count = GetRacerCount();
     if (count > 1) {
         s32 any = 0;
         s32 i;
@@ -4135,8 +4135,8 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
     v7 = v6 - lbl_80561694;
     v9 = v7 - lbl_8056168C;
     x = *(f32 *)((u8 *)p + 0x10);
-    { s32 obj; switch (fn_801E85A4()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r28 = ((Dummy *)obj)->method(strings + 0xC34); }
-    { s32 obj; switch (fn_801E85A4()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r27 = ((Dummy *)obj)->method(strings + 0xC44); }
+    { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r28 = ((Dummy *)obj)->method(strings + 0xC34); }
+    { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r27 = ((Dummy *)obj)->method(strings + 0xC44); }
     if (x < v9) fn_8000FBE4();
     if (fn_80161C38() == 0) {
     if (x < smooth) {
@@ -4146,12 +4146,12 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
         clamped = (clamped > lbl_80561648) ? clamped : lbl_80561648;
         fv = clamped * lbl_8056164C;
         v1 = lbl_80561648 + fv;
-        { s32 obj; switch (fn_801E85A4()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r30 = ((Dummy *)obj)->method(strings + 0xC54); }
-        { s32 obj; switch (fn_801E85A4()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r26 = ((Dummy *)obj)->method(strings + 0xC60); }
+        { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r30 = ((Dummy *)obj)->method(strings + 0xC54); }
+        { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r26 = ((Dummy *)obj)->method(strings + 0xC60); }
         fn_8001DF08(GetPlayerCarIndex(arg1), 0);
         if (r28 != 0 && r27 != 0 && r30 != 0 && r26 != 0) {
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
-            fn_801E85A4();
+            GetRacerCount();
             fn_801479A8((void *)r28, r27, fn_80131234(strings + 0xC74), smooth);
             fn_801308F4(buf80, 0x14, fn_80160A90());
             *(s32 *)(buf60 + 0) = *(s32 *)r30;
@@ -4162,10 +4162,10 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
             *(s32 *)(buf60 + 0x14) = *(s32 *)(r30 + 0x14);
             *(s32 *)(buf60 + 0x18) = *(s32 *)(r30 + 0x18);
             *(s32 *)(buf60 + 0x1C) = *(s32 *)(r30 + 0x1C);
-            fn_801E85A4();
+            GetRacerCount();
             *(f32 *)(buf60 + 4) -= lbl_8056163C * fn_80147204(buf60, buf80);
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
-            fn_801E85A4();
+            GetRacerCount();
             fn_801479A8(buf60, r26, buf80, smooth);
         }
     }
@@ -4177,16 +4177,16 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
         case 2: r30 = 5; break;
         default: Abend_Log(strings + 0x2F0, r30); r30 = 1; break;
         }
-        { s32 obj; switch (fn_801E85A4()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } fn_8014784C(obj, strings + 0x334, strings + 0x228, r30); }
-        { s32 obj; switch (fn_801E85A4()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } fn_8014784C(obj, strings + 0x350, strings + 0x360, 0); }
+        { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } fn_8014784C(obj, strings + 0x334, strings + 0x228, r30); }
+        { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } fn_8014784C(obj, strings + 0x350, strings + 0x360, 0); }
         clamped = lbl_8056164C;
         u = (x - v4) / (v5 - v4);
         clamped = (clamped < u) ? clamped : u;
         clamped = (clamped > lbl_80561648) ? clamped : lbl_80561648;
         fv = clamped * lbl_8056164C;
         v1 = lbl_80561648 + fv;
-        { s32 obj; switch (fn_801E85A4()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r26 = ((Dummy *)obj)->method(strings + 0xC90); }
-        { s32 obj; switch (fn_801E85A4()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } v344 = ((Dummy *)obj)->method(strings + 0x344); }
+        { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r26 = ((Dummy *)obj)->method(strings + 0xC90); }
+        { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } v344 = ((Dummy *)obj)->method(strings + 0x344); }
         if (r28 != 0 && r27 != 0 && r26 != 0 && v344 != 0) {
             diff = *(f32 *)(arg0 + 0x8DC) - *(f32 *)(arg0 + 0x8D4);
             maxv = lbl_80561648;
@@ -4194,7 +4194,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             fn_80147CEC(buf40, r26, v344, smooth);
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
-            fn_801E85A4();
+            GetRacerCount();
             fn_801479A8((void *)r28, r27, fn_80131234(strings + 0xC9C), smooth);
             ((void (*)(void *, f32))fn_80149588)(buf40, maxv);
         }
@@ -4210,7 +4210,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
         r26 = fn_80013E1C(arg1);
         if (r28 != 0 && r27 != 0 && r30 != 0 && r26 != 0) {
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
-            fn_801E85A4();
+            GetRacerCount();
             fn_801479A8((void *)r28, r27, fn_80131234(strings + 0xCB8), smooth);
             r27 = *(s32 *)((u8 *)fn_801E7E3C() + 8);
             fn_80130FCC(buf28, 0x14, r27);
@@ -4222,10 +4222,10 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
             *(s32 *)(buf8 + 0x14) = *(s32 *)(r30 + 0x14);
             *(s32 *)(buf8 + 0x18) = *(s32 *)(r30 + 0x18);
             *(s32 *)(buf8 + 0x1C) = *(s32 *)(r30 + 0x1C);
-            fn_801E85A4();
+            GetRacerCount();
             *(f32 *)(buf8 + 4) -= lbl_8056163C * fn_80147204(buf8, buf28);
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
-            fn_801E85A4();
+            GetRacerCount();
             fn_801479A8(buf8, r26, buf28, smooth);
             fn_80013EAC(arg1, 0, r27);
         }

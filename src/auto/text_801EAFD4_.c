@@ -687,7 +687,7 @@ extern void fn_802CD254(s32);
 extern void fn_801E8718(s32);
 extern f32 fn_801E8738(s32);
 extern void fn_802BF598(f32);
-extern s32 fn_801E85A4(void);
+extern s32 GetRacerCount(void);
 extern void fn_802B0144(void);
 void fn_801EBC70(void) {
     /* If the EB context is active, clear both of its material lists. */
@@ -727,7 +727,7 @@ void fn_801EBD14(void) {
 void fn_801EBD18(s32 playerIndex) {
     f32 value;
     /* In multiplayer, notify the player's race slot of its current value. */
-    if (fn_801E85A4() > 1) {
+    if (GetRacerCount() > 1) {
         value = fn_801E8738(playerIndex);
         fn_801E8718(playerIndex);
         fn_802BF598(value);
@@ -740,7 +740,7 @@ void fn_801EBD70(void) {
     f32 value;
     if (lbl_8055EBA0 == 0) {
         fn_802B0144();
-        if (fn_801E85A4() == 1) {
+        if (GetRacerCount() == 1) {
             value = fn_801E8738(-1);
             fn_801E8718(-1);
             fn_802BF598(value);

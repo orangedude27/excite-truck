@@ -64,7 +64,7 @@ extern "C" void fn_801476C4(...);
 extern "C" s32 fn_80147C50(u32, u32, f32);
 extern "C" void fn_80147CEC(void*, void*, void*, f32);
 extern "C" void* getRegisteredObject(s32);
-extern "C" s32 fn_801E85A4(void);
+extern "C" s32 GetRacerCount(void);
 extern "C" void fn_80232928(s32);
 extern "C" void fn_80232930(void);
 
@@ -322,7 +322,7 @@ extern "C" u32 lbl_80558D00;
 /*
  * ScoreOverlay's score update - virtual slot +0xC of the vtable lbl_802FDC98
  * that fn_8001DB54 builds the "ScoreOverlay" HUD widget with.  It picks the
- * betalyt layout variant fn_801E85A4() asks for, selects the score art of the
+ * betalyt layout variant GetRacerCount() asks for, selects the score art of the
  * current difficulty from the "excite_artset" set, points the star art at the
  * row the "star_color_1" pane carries, and writes value into the "score"
  * pane - together with the "score_denominator" pane while fn_800167F4()
@@ -344,7 +344,7 @@ extern "C" u32 lbl_80558D00;
     char denomText[0x14];
     char scoreText[0x14];
 
-    if (fn_801E85A4() == 2)
+    if (GetRacerCount() == 2)
         layout = (PaneContainer*)lbl_8055D5F8;   // "betalyt_2.val"
     else
         layout = (PaneContainer*)lbl_8055D5F4;   // "betalyt.val"
@@ -453,7 +453,7 @@ extern "C" s32 fn_8001E26C(s32 object, s32 deleteFlag) {
     }
     slot[3] = *(f32*)((u8*)truck + 0x25A0);
     PaneContainer* layout;
-    if (fn_801E85A4() == 2) {
+    if (GetRacerCount() == 2) {
         layout = (PaneContainer*)lbl_8055D5F8;   /* "betalyt_2.val" */
     } else {
         layout = (PaneContainer*)lbl_8055D5F4;   /* "betalyt.val" */
@@ -600,7 +600,7 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
     f32 t;
 
     value = fn_801609C4(slotId);
-    if (fn_801E85A4() == 2) {
+    if (GetRacerCount() == 2) {
         layout = (PaneContainer *)lbl_8055D5F8;
     } else {
         layout = (PaneContainer *)lbl_8055D5F4;
@@ -881,7 +881,7 @@ extern "C" s32 fn_8001ED78(s32 object, s32 deleteFlag) {
     return object;
 }
 
-extern "C" s32 fn_801E85A4(void);
+extern "C" s32 GetRacerCount(void);
 extern "C" char lbl_802FDE38[];
 extern "C" char lbl_802FDE48[];
 extern "C" char lbl_802FDE54[];
@@ -893,7 +893,7 @@ extern "C" void fn_8001EDB8(void) {
     struct Obj { virtual void v0(); virtual void v1(void *); };
     void *data = lbl_802FDE38;
     void *target;
-    if (fn_801E85A4() == 2) {
+    if (GetRacerCount() == 2) {
         target = lbl_8055D600;
     } else {
         target = lbl_8055D5FC;
@@ -920,7 +920,7 @@ extern "C" void fn_8001EE54(void) {
     void* paneText = lbl_802FDE48;
     void* targetPane;
 
-    if (fn_801E85A4() == 2)
+    if (GetRacerCount() == 2)
         targetPane = lbl_8055D600;
     else
         targetPane = lbl_8055D5FC;
@@ -928,7 +928,7 @@ extern "C" void fn_8001EE54(void) {
     ((void (*)(void))fn_801476C4)();
 
     paneText = lbl_802FDE54;
-    if (fn_801E85A4() == 2)
+    if (GetRacerCount() == 2)
         targetPane = lbl_8055D600;
     else
         targetPane = lbl_8055D5FC;

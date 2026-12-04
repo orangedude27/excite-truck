@@ -840,7 +840,7 @@ void fn_801E168C(const void *status) {
 }
 
 extern void *getRegisteredObject(s32);
-extern s32 fn_801E85A4(void);
+extern s32 GetRacerCount(void);
 extern f32 lbl_80562C78, lbl_80562C7C, lbl_80562C8C, lbl_80562CA0, lbl_80562CA4;
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -873,7 +873,7 @@ void fn_801E1710(void *arg0) {
     c_ff7f = 0xFF7F0000u;
     c_ffff = 0xFFFF0000u;
 
-    for (; i < fn_801E85A4(); base += 4, row += 0x18, i++) {
+    for (; i < GetRacerCount(); base += 4, row += 0x18, i++) {
         s32 value = *(s32 *)(base + 0x6C);
         if (value != *(s32 *)(row + 0x0C)) {
             *(u8 *)(row + 0x10) = (u8)c_0;

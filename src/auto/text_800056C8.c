@@ -277,7 +277,7 @@ extern "C" void selectPlayerHudOverlays(void) {
  * Second pass, per player: the same on the full screen, but with the update that is
  * given the player index (slot 0x2C). */
 extern "C" s32 drawAllPlayerHuds(void) {
-    extern s32 fn_801E85A4(void);                            /* viewports on screen */
+    extern s32 GetRacerCount(void);                            /* viewports on screen */
     extern void fn_801E88B4(s32 *, s32 *, s32 *, s32 *, s32); /* one player's viewport rect */
     extern s32 getRacePhase(void);          /* race phase: 0 before start, 1 racing, 3 finishing */
     extern s32 DrawList_saveViewport(void *, s32, s32, s32, s32);  /* save the viewport, set a new one */
@@ -298,7 +298,7 @@ extern "C" s32 drawAllPlayerHuds(void) {
         virtual s32 ownsScreen() = 0;          /* 0x28: state byte, set while it is full-screen */
         virtual void updateForPlayer(s32) = 0; /* 0x2C: per-frame update of one player */
     };
-    s32 savedViewportRect[4], savedFullScreenRect[4], viewportRect[4], playerCount = fn_801E85A4();
+    s32 savedViewportRect[4], savedFullScreenRect[4], viewportRect[4], playerCount = GetRacerCount();
     /* The overlay manager; its per-player entry starts at overlayEntry[4], so overlayEntry[4]
        is the overlay that player's HUD shows and overlayEntry[5] the one it showed last frame. */
     s32 *overlayEntry = lbl_8034EEB8;
@@ -1535,7 +1535,7 @@ void fn_80007210(void) {
 }
 
 extern s32 fn_801E7E3C(void);
-extern s32 fn_801E85A4(void);
+extern s32 GetRacerCount(void);
 extern f32 lbl_80560194;
 extern f32 lbl_80560198;
 extern s32 fn_80161C18(void);
@@ -1558,7 +1558,7 @@ void fn_80007238(void) {
 
     ((s32 *)lbl_8034EE84)[3] = ((s32 (*)(void))fn_801E7E3C)();
     ((f32 *)lbl_8034EE84)[4] = ((f32 (*)(void))fn_801E7E18)();
-    ((s32 *)lbl_8034EE84)[6] = ((s32 (*)(void))fn_801E85A4)();
+    ((s32 *)lbl_8034EE84)[6] = ((s32 (*)(void))GetRacerCount)();
 
     fn_80230B5C(stack);
     DrawList_loadMatrix(stack);

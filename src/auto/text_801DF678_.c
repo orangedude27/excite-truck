@@ -138,7 +138,7 @@ int fn_801DF93C(int arg0)
   extern float lbl_80562C38;
   extern float fn_8014AEC8(void *);
   extern int fn_80141F7C(float);
-  extern void *fn_801E85A4(void);
+  extern void *GetRacerCount(void);
   extern void fn_8014C72C(void *, void *);
   extern float fn_8014C8F8(float, float, float);
   extern float fn_80176A2C(void);
@@ -209,7 +209,7 @@ int fn_801DF93C(int arg0)
   {
     return 0;
   }
-  if (((int) fn_801E85A4()) > 1)
+  if (((int) GetRacerCount()) > 1)
   {
     fn_8014C72C(*((void **) (((char *) mgr) + 0xE4)), lbl_8055AE58);
     return 1;
