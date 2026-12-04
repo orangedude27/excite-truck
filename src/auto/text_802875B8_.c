@@ -891,7 +891,7 @@ extern s32 fn_801E866C(s32);
 extern f32 fn_801E88F0(s32);
 extern s32 fn_801E8954(s32);
 extern f32 PSVECSquareDistance(void *, void *);
-extern u8 lbl_804B3160[];
+extern u8 sCarDistanceRecords[];
 extern s32 fn_802885C4(void *, void *);
 extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
 #pragma push
@@ -952,7 +952,7 @@ void sortCarsByPlayerDistance(void)
     id++;
   }
 
-  result = lbl_804B3160;
+  result = sCarDistanceRecords;
   for (i = 0; i < (*((s32 *) (lbl_804B3150 + 4))); i++)
   {
     current = (u8 *) fn_80287B24(i);
@@ -986,11 +986,11 @@ void sortCarsByPlayerDistance(void)
 
   if (source->first || count)
   {
-    qsort(lbl_804B3160, *((s32 *) (lbl_804B3150 + 4)), 0x10, (int (*)(const void *, const void *)) fn_802885C4);
+    qsort(sCarDistanceRecords, *((s32 *) (lbl_804B3150 + 4)), 0x10, (int (*)(const void *, const void *)) fn_802885C4);
   }
   else
   {
-    qsort(lbl_804B3160, *((s32 *) (lbl_804B3150 + 4)), 0x10, (int (*)(const void *, const void *)) fn_802885C4);
+    qsort(sCarDistanceRecords, *((s32 *) (lbl_804B3150 + 4)), 0x10, (int (*)(const void *, const void *)) fn_802885C4);
   }
 }
 #pragma scheduling on
