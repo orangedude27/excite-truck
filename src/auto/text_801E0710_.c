@@ -595,15 +595,18 @@ static inline void fn_801E1250_check(u8 *p, s32 arg0, s8 arg1) {
     if (arg0 == *(s32 *)(p + 0x24)) *(p + 0x28) = arg1;
 }
 
+#pragma opt_propagation off
 void fn_801E1250(s32 arg0, s8 arg1) {
     u8 *p = (u8 *)lbl_8055EA10;
     if (!p) return;
     if (arg0 == *(s32 *)(p + 0xC)) *(p + 0x10) = arg1;
     if (arg0 == *(s32 *)(p + 0x24)) *(p + 0x28) = arg1;
+    p += 0x30;
     if (arg0 == *(s32 *)(p + 0xC)) *(p + 0x10) = arg1;
     if (arg0 == *(s32 *)(p + 0x24)) *(p + 0x28) = arg1;
-    p += 0x30;
 }
+#pragma opt_propagation reset
+
 
 extern s32 fn_801E85B4(void);
 extern s32 fn_801E866C(void);
