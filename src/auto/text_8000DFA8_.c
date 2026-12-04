@@ -2090,7 +2090,7 @@ f32 fn_80011EDC(void) {
  * volume) is handed to every sound that loaded: a sound whose volume differs
  * gets the new value and its volumeDirty byte set so it passes the volume on to
  * its voice. */
-void fn_80011F64(void) {
+void InitDashSoundPlayer(void) {
     extern s32 *fn_801284F8(s32, const char *);
     extern s32 fn_80207848(void *, s32);
     extern void LoadFloatOption(s32, void *, f32 *);
