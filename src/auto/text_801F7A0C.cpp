@@ -369,7 +369,7 @@ extern "C" void PSVECCrossProduct(const f32 *, f32 *);
 extern "C" f32 PSVECDotProduct(const f32 *, const f32 *);
 extern const f32 lbl_80562FF4;
 /* Ensures the 3x3 basis described by the first three vectors has consistent
- * handedness: if (v0 x v1) · v2 is negative, negates v0. */
+ * handedness: if (v0 x v1) dot v2 is negative, negates v0. */
 extern "C" void fn_801F7A14(void *basis) {
     f32 cross[3];
     ((void (*)(void *, void *, void *))PSVECCrossProduct)(basis, (u8 *)basis + 0xC, cross);
