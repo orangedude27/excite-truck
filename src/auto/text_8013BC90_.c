@@ -271,116 +271,127 @@ extern const char lbl_8032C42C[];
 extern const char lbl_8032C43C[];
 typedef struct CacheTableV { CacheEntry entry[8]; int count; } CacheTableV;
 #pragma cplusplus on
-#pragma scheduling invalid_target
+#pragma scheduling on
 #pragma opt_common_subs off
 extern "C" void *fn_8013BFE8(char *arg0) {
-    Key64 key;
-    char buf[0x80];
-    unsigned char *e;
-    int i, count;
-    unsigned char *p;
-    CacheSrc *obj;
-    char *name;
-    void *res, *h;
-    int n;
-    char *dst;
-    unsigned char c;
-    dst = (char *)&key;
-    n = 0x40;
+  Key64 key;
+  char buf[0x80];
+  unsigned char *e;
+  int i;
+  int count;
+  unsigned char *p;
+  CacheSrc *obj;
+  char *name;
+  void *res;
+  void *h;
+  int n;
+  char *dst;
+  unsigned char c;
+  dst = (char *) (&key);
+  n = 0x40;
+  goto copy;
+  count_check:
+  if ((--n) > 0)
+  {
     goto copy;
-count_check:
-    if (--n > 0)
-        goto copy;
-    dst[-1] = 0;
-    goto copied;
-copy:
-    c = (unsigned char)*arg0++;
-    *dst++ = c;
-    if ((signed char)c != 0)
-        goto count_check;
-copied:
-    e = 0;
-    p = lbl_8042F8C8;
-    count = *(int *)(lbl_8042F8C8 + 0x240);
-    i = 0;
-    for (; i < count; i++) {
-        int eq = strcmp((char *)&key, (char *)p + 4) == 0;
-        if (eq) {
-            e = lbl_8042F8C8 + i * 0x48;
-            break;
-        }
-        p += 0x48;
+  }
+
+  dst[-1] = 0;
+  goto copied;
+  copy:
+  c = (unsigned char) (*(arg0++));
+
+  *(dst++) = c;
+  if (((signed char) c) != 0)
+  {
+    goto count_check;
+  }
+  copied:
+  e = 0;
+
+  p = lbl_8042F8C8;
+  count = *((int *) (lbl_8042F8C8 + 0x240));
+  i = 0;
+  for (; i < count; i++)
+  {
+    int eq = strcmp((char *) (&key), ((char *) p) + 4) == 0;
+    if (eq)
+    {
+      e = lbl_8042F8C8 + (i * 0x48);
+      break;
     }
-    if (e == 0) {
-        res = 0;
-        obj = (CacheSrc *)fn_80131810(lbl_8032C42C);
-        if (obj != 0) {
-            name = fn_8013BC90(buf, 0x80, (char *)&key);
-            if (obj->has(name))
-                h = obj->open(name);
-            else
-                h = 0;
-            if (h != 0) Abend_Log(lbl_8032C43C, name);
-            else h = fn_8013184C();
-            res = fn_8013BE64(h, (char *)&key);
-            releaseValueFile(obj);
-        }
-        if (res == 0) res = fn_8013BF40((char *)&key);
-        if (res != 0) {
-            ((void (*)(void *))fn_8013BFE0)(res);
-            ((void (*)(void *))fn_8013BFE4)(res);
-        }
-        if (res != 0) {
-            Key64 tmp;
-            unsigned char *s = (unsigned char *)&tmp;
-            unsigned char *t = lbl_8042F8C8;
-            int idx;
-            tmp.b = key.b; tmp.a = key.a; tmp.d = key.d; tmp.c = key.c;
-            tmp.f = key.f; tmp.e = key.e; tmp.h = key.h; tmp.g = key.g;
-            idx = *(int *)(t + 0x240);
-            *(int *)(t + 0x240) = idx + 1;
-            e = t + idx * 0x48;
-            *(void **)e = res;
-            { unsigned char a = s[0]; unsigned char b = s[1]; e[4] = a; e[5] = b; }
-            { unsigned char a = s[2]; unsigned char b = s[3]; e[6] = a; e[7] = b; }
-            { unsigned char a = s[4]; unsigned char b = s[5]; e[8] = a; e[9] = b; }
-            { unsigned char a = s[6]; unsigned char b = s[7]; e[10] = a; e[11] = b; }
-            { unsigned char a = s[8]; unsigned char b = s[9]; e[12] = a; e[13] = b; }
-            { unsigned char a = s[10]; unsigned char b = s[11]; e[14] = a; e[15] = b; }
-            { unsigned char a = s[12]; unsigned char b = s[13]; e[16] = a; e[17] = b; }
-            { unsigned char a = s[14]; unsigned char b = s[15]; e[18] = a; e[19] = b; }
-            { unsigned char a = s[16]; unsigned char b = s[17]; e[20] = a; e[21] = b; }
-            { unsigned char a = s[18]; unsigned char b = s[19]; e[22] = a; e[23] = b; }
-            { unsigned char a = s[20]; unsigned char b = s[21]; e[24] = a; e[25] = b; }
-            { unsigned char a = s[22]; unsigned char b = s[23]; e[26] = a; e[27] = b; }
-            { unsigned char a = s[24]; unsigned char b = s[25]; e[28] = a; e[29] = b; }
-            { unsigned char a = s[26]; unsigned char b = s[27]; e[30] = a; e[31] = b; }
-            { unsigned char a = s[28]; unsigned char b = s[29]; e[32] = a; e[33] = b; }
-            { unsigned char a = s[30]; unsigned char b = s[31]; e[34] = a; e[35] = b; }
-            { unsigned char a = s[32]; unsigned char b = s[33]; e[36] = a; e[37] = b; }
-            { unsigned char a = s[34]; unsigned char b = s[35]; e[38] = a; e[39] = b; }
-            { unsigned char a = s[36]; unsigned char b = s[37]; e[40] = a; e[41] = b; }
-            { unsigned char a = s[38]; unsigned char b = s[39]; e[42] = a; e[43] = b; }
-            { unsigned char a = s[40]; unsigned char b = s[41]; e[44] = a; e[45] = b; }
-            { unsigned char a = s[42]; unsigned char b = s[43]; e[46] = a; e[47] = b; }
-            { unsigned char a = s[44]; unsigned char b = s[45]; e[48] = a; e[49] = b; }
-            { unsigned char a = s[46]; unsigned char b = s[47]; e[50] = a; e[51] = b; }
-            { unsigned char a = s[48]; unsigned char b = s[49]; e[52] = a; e[53] = b; }
-            { unsigned char a = s[50]; unsigned char b = s[51]; e[54] = a; e[55] = b; }
-            { unsigned char a = s[52]; unsigned char b = s[53]; e[56] = a; e[57] = b; }
-            { unsigned char a = s[54]; unsigned char b = s[55]; e[58] = a; e[59] = b; }
-            { unsigned char a = s[56]; unsigned char b = s[57]; e[60] = a; e[61] = b; }
-            { unsigned char a = s[58]; unsigned char b = s[59]; e[62] = a; e[63] = b; }
-            { unsigned char a = s[60]; unsigned char b = s[61]; e[64] = a; e[65] = b; }
-            { unsigned char a = s[62]; unsigned char b = s[63]; e[66] = a; e[67] = b; }
-            *(int *)(e + 0x44) = 0;
-        }
+    p += 0x48;
+  }
+
+  if (e == 0)
+  {
+    res = 0;
+    obj = (CacheSrc *) fn_80131810(lbl_8032C42C);
+    if (obj != 0)
+    {
+      name = fn_8013BC90(buf, 0x80, (char *) (&key));
+      if (obj->has(name))
+      {
+        h = obj->open(name);
+      }
+      else
+      {
+        h = 0;
+      }
+      if (h != 0)
+      {
+        Abend_Log(lbl_8032C43C, name);
+      }
+      else
+      {
+        h = fn_8013184C();
+      }
+      res = fn_8013BE64(h, (char *) (&key));
+      releaseValueFile(obj);
     }
-    if (e != 0) {
-        *(int *)(e + 0x44) = *(int *)(e + 0x44) + 1;
-        return *(void **)e;
+    if (res == 0)
+    {
+      res = fn_8013BF40((char *) (&key));
     }
-    return 0;
+    if (res != 0)
+    {
+      ((void (*)(void *)) fn_8013BFE0)(res);
+      ((void (*)(void *)) fn_8013BFE4)(res);
+    }
+    if (res != 0)
+    {
+      Key64 tmp;
+      unsigned char *s = (unsigned char *) (&tmp);
+      unsigned char *t = lbl_8042F8C8;
+      int idx;
+      tmp.a = key.a;
+      tmp.b = key.b;
+      tmp.c = key.c;
+      tmp.d = key.d;
+      tmp.e = key.e;
+      tmp.f = key.f;
+      tmp.g = key.g;
+      tmp.h = key.h;
+      idx = *((int *) (t + 0x240));
+      {
+        unsigned int off = idx * 0x48;
+        *((int *) (t + 0x240)) = idx + 1;
+        *((void **) (t + off)) = res;
+        e = t + off;
+      }
+      {
+        struct Str64 { char c[64]; };
+        *(struct Str64 *)(e + 4) = *(struct Str64 *)s;
+      }
+      *((int *) (e + 0x44)) = 0;
+    }
+  }
+  if (e != 0)
+  {
+    *((int *) (e + 0x44)) = (*((int *) (e + 0x44))) + 1;
+    return *((void **) e);
+  }
+  return 0;
 }
 #pragma opt_common_subs on
 #pragma cplusplus off
