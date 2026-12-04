@@ -1,5 +1,5 @@
 extern int gChunkTypes[];
-extern char lbl_80349208[];
+extern char strChunkInvalidType[];
 extern int strcmp(const char *, const char *);
 extern int Abend_Panic(const char *, ...);
 extern unsigned char lbl_80349294[];
@@ -499,7 +499,7 @@ int chunkTypeFromName(const char *typeName) {
         ++i;
         entry++;
     } while (i < 3);
-    Abend_Panic(lbl_80349208, typeName); /* "chunk: invalid type '%s'" */
+    Abend_Panic(strChunkInvalidType, typeName); /* "chunk: invalid type '%s'" */
     return 0;
 }
 
@@ -509,7 +509,7 @@ extern int fn_8002B1D8(const char *, const char *, int);
 extern int strcmp(const char *, const char *);
 extern int Abend_Panic(const char *, ...);
 extern int gChunkTypes[];
-extern char lbl_80349208[];
+extern char strChunkInvalidType[];
 void fn_80292EA8(void *cache) {
     /* Reset the chunk cache's in-use row count to zero. */
     ((ChunkCache *)cache)->count = 0;
