@@ -1468,7 +1468,7 @@ extern "C" int lbl_80488648[];     /* up to 8 live vehicle render objects, by ve
 extern "C" float lbl_80564608;     /* 20.0f: life a freshly reserved shadow slot is given */
 #pragma dont_inline off
 #pragma auto_inline off
-extern "C" void attachVehicleShadow(void *shadow, int vehicleIdx) {
+/* Attach a shadow record to a vehicle: copy its 3x3 orientation and translation/anchor, replace the anchor with the model bbox min corner, remember the vehicle index, compute the world-space quad under the vehicle, and reserve a shadow-pool slot for it (index or -1 at +0x40). */ extern "C" void attachVehicleShadow(void *shadow, int vehicleIdx) {
     /* Attach the shadow record `shadow` to the vehicle with index `vehicleIdx`.
      * Copies the vehicle's 3x3 orientation and its translation/anchor pair, then
      * replaces the anchor with the model's bounding-box min corner (the point of
@@ -1480,15 +1480,15 @@ extern "C" void attachVehicleShadow(void *shadow, int vehicleIdx) {
     register int index = vehicleIdx;
     register void *vehicle;
     float centre[3], xEdge[3], zEdge[3], anchor[3], bounds[6];
-    int renderObj, model;
+    int renderObject, model;
     float minZ, minX;
 
     vehicle = (void *)fn_80287B24(index);
     if ((unsigned int)index < 8U)
-        renderObj = lbl_80488648[index];
+        renderObject = lbl_80488648[index];
     else
-        renderObj = 0;
-    model = fn_801EE0C8(renderObj);
+        renderObject = 0;
+    model = fn_801EE0C8(renderObject);
     MRModel_GetBoundingBoxArray(model, bounds);
 
     *(Fn80299A88Matrix *)dest = *(Fn80299A88Matrix *)vehicle;
