@@ -307,8 +307,7 @@ void fn_801E323C(s32 *handle) {
 }
 
 #pragma push
-#pragma scheduling gekko
-#pragma opt_propagation off
+#pragma scheduling reset
 void fn_801E3284(void *out, void *in, s32 arg2) {
     struct Matrix { s32 m[9]; };
     struct Vector { s32 v[3]; };
@@ -319,7 +318,7 @@ void fn_801E3284(void *out, void *in, s32 arg2) {
         struct Vector vec1;
         struct Transform parent;
     } local;
-    void *next = *(void **)((u8 *)in + 4);
+    void *next = ((void **)in)[1];
     if (next != 0) {
         fn_801E3284(&local.parent, next, arg2);
     } else {
