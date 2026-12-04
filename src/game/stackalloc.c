@@ -5,7 +5,7 @@
 extern void *boneHandleAlloc;
 extern void *operatorNew(int, void *);
 extern int operatorNewArray(int, void *);
-extern void fn_802D9C5C(int, void *, int);
+extern void StackAlloc_copyVec3(int, void *, int);
 extern void fn_802D9DE4(int, void *, int);
 extern char boneHandleAllocName[];
 extern char stackAllocBufName[];
@@ -35,7 +35,7 @@ struct StackAlloc {
     /* 0x08 */ void *name;      // "BoneHandleAlloc"
     /* 0x0C */ int capacity;    // arena size
     /* 0x10 */ int used;        // bytes of the arena taken so far
-    /* 0x14 */ void *copyVec3;  // fn_802D9C5C: write 12-byte elements
+    /* 0x14 */ void *copyVec3;  // StackAlloc_copyVec3: write 12-byte elements
     /* 0x18 */ void *copyMtx;   // fn_802D9DE4: write 0x30-byte 3x4 matrices
     /* 0x1C */ void *copyInt;   // fn_802DA1F4: write 4-byte elements
     /* 0x20 */ void *current;   // record being applied, -1 when none
@@ -62,7 +62,7 @@ extern void fn_80128670(int);
 extern char StackAlloc_vtable[];
 #pragma scheduling on
 #pragma opt_propagation off
-void fn_802D9C5C(int arg0, void *arg1, int arg2)
+void StackAlloc_copyVec3(int arg0, void *arg1, int arg2)
 {
   int __repair_literal;
   extern float lbl_804DB068[];
@@ -486,7 +486,7 @@ void fn_802DA1F4(int arg0, void *arg1, int arg2) {
         *(int *)((char *)allocator + 0xC) = 0x19000;
         *(void **)((char *)allocator + 4) = arena;
         *(void **)allocator = StackAlloc_vtable;
-        *(void **)((char *)allocator + 0x14) = (void *)fn_802D9C5C;
+        *(void **)((char *)allocator + 0x14) = (void *)StackAlloc_copyVec3;
         *(void **)((char *)allocator + 0x18) = (void *)fn_802D9DE4;
         *(void **)((char *)allocator + 0x1C) = (void *)fn_802DA1F4;
     }
