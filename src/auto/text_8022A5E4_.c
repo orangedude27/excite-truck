@@ -877,24 +877,27 @@ void fn_8022BB60(float *arg0, float *arg1, float farg0, float farg1) {
 extern double lbl_805635A0;
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-unsigned int fn_8022BC30(unsigned int arg0, unsigned int arg1, float farg0)
-{
-  float e = (float) ((unsigned char) arg1);
-  float a = (float) ((unsigned char) arg0);
-  float g = (float) ((unsigned char) ((arg1 >> 8) ^ 0));
-  float c = (float) ((unsigned char) (arg0 >> ((((((16 & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF)));
-  float f = (float) ((unsigned char) (arg1 >> 16));
-  float b = (float) ((unsigned char) (arg0 >> 8));
-  float h = (float) ((unsigned char) (arg1 >> 24));
-  int r2 = (int) (c + (farg0 * (g - c)));
-  int r0 = (int) (a + (farg0 * ((0, e - a))));
-  float d = (float) ((unsigned char) (arg0 >> 24));
-  int r1 = (int) (b + (farg0 * (f - b)));
-  int r3 = (int) (d + (farg0 * (h - d)));
-  if (1)
-  {
-    return ((((r3 & 0xFF) << 24) | ((r2 & 0xFF) << 16)) | ((r1 & ((0, 0xFF))) << 8)) | (r0 & ((0, 0xFF)));
-  }
+unsigned int fn_8022BC30(unsigned int arg0, unsigned int arg1, float farg0) {
+    float b0, b1, b2, b3, a0, a1, a2, a3;
+    float f0, f1, f2, f3;
+    int r1, r0, r2, r3;
+    b0 = (float)(unsigned char)arg1;
+    a0 = (float)(unsigned char)arg0;
+    f0 = a0 + farg0 * (b0 - a0);
+    b1 = (float)(unsigned char)(arg1 >> 8);
+    a1 = (float)(unsigned char)(arg0 >> 8);
+    f1 = a1 + farg0 * (b1 - a1);
+    r0 = (int)f0;
+    b2 = (float)(unsigned char)(arg1 >> 16);
+    a2 = (float)(unsigned char)(arg0 >> 16);
+    r1 = (int)f1;
+    f2 = a2 + farg0 * (b2 - a2);
+    b3 = (float)(unsigned char)(arg1 >> 24);
+    a3 = (float)(unsigned char)(arg0 >> 24);
+    r2 = (int)f2;
+    f3 = a3 + farg0 * (b3 - a3);
+    r3 = (int)f3;
+    return ((r0 & 0xFF) | ((r1 & 0xFF) << 8)) | (((r3 & 0xFF) << 24) | ((r2 & 0xFF) << 16));
 }
 extern double fn_8002EFB4(float arg0, double arg1);
 extern float getActiveTimeSeconds(void);
