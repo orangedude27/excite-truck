@@ -134,7 +134,7 @@ extern "C" void waitForResourceLoad(s32, s32);
 extern "C" void fn_8012E5E4(void *, void *);
 extern "C" void fn_8012E630(void *);
 extern "C" s32 fn_8012E674(void *);
-extern "C" void fn_8012D3D8(s32);
+extern "C" void releaseStreamObject(s32);
 extern "C" void fn_8012D8A8(s32);
 extern "C" void *fn_801282EC(u32);
 extern "C" void *operatorNewArray(u32, void *);
@@ -2046,33 +2046,34 @@ extern "C" void fn_8012D1A8(s32 arg0) {
         break;
     }
 }
-extern "C" void fn_8012D33C(u32 *arg0, u32 *arg1) {
-    u32 v4 = arg1[4];
-    u32 v3 = arg1[3];
-    u32 v2 = arg1[2];
-    u32 v1 = arg1[1];
-    u32 v0 = arg1[0];
-    u32 v5 = arg1[5];
-    u32 v6 = arg1[6];
-    u32 v7 = arg1[7];
-    u32 v8 = arg1[8];
-    u32 v9 = arg1[9];
-    u32 v10 = arg1[10];
-    u32 v11 = arg1[11];
-    u32 v12 = arg1[12];
-    arg0[0] = v0;
-    arg0[1] = v1;
-    arg0[2] = v2;
-    arg0[3] = v3;
-    arg0[4] = v4;
-    arg0[5] = v5;
-    arg0[6] = v6;
-    arg0[7] = v7;
-    arg0[8] = v8;
-    arg0[9] = v9;
-    arg0[10] = v10;
-    arg0[11] = v11;
-    arg0[12] = v12;
+extern "C" void fn_8012D33C(u32 *arg0, u32 *arg1)
+{
+  unsigned char v4 = arg1[4];
+  u32 v2 = arg1[2];
+  u32 v9 = arg1[9];
+  u32 v0 = arg1[0];
+  u32 v3 = arg1[3];
+  u32 v5 = arg1[5];
+  u32 v6 = arg1[6];
+  u32 v7 = arg1[7];
+  u32 v8 = arg1[8];
+  u32 v12 = arg1[12];
+  u32 v10 = arg1[10];
+  unsigned short v1 = arg1[1];
+  u32 v11 = arg1[11];
+  arg0[0] = v0;
+  arg0[1] = v1;
+  arg0[2] = v2;
+  arg0[3] = v3;
+  arg0[4] = v4;
+  arg0[5] = v5;
+  arg0[6] = v6;
+  arg0[7] = v7;
+  arg0[8] = v8;
+  arg0[9] = v9;
+  arg0[10] = v10;
+  arg0[11] = v11;
+  arg0[12] = v12;
 }
 /* Readiness hook for a resource-set load request.  fn_8012CC24 tests it once the
    request is in state 2 (LOAD_REQ_STATUS) and its stream handle (LOAD_REQ_HANDLE)
@@ -2083,7 +2084,7 @@ extern "C" u32 fn_8012D3D0(void) { return 1; }
 
 extern "C" void fn_8012D40C(s32);
 extern "C" void fn_8012D1A8(s32 arg0);
-extern "C" void fn_8012D3D8(s32 object) {
+extern "C" void releaseStreamObject(s32 object) {
     /* Advance the object: process pending data, then clean up finished state. */
     fn_8012D40C(object);
     fn_8012D1A8(object);
@@ -2961,7 +2962,7 @@ extern "C" void fn_8012E5E4(void *list, void *targetNode) {
 
 /* Tear down the resource handle at +0x4C and clear the node's handle/state fields. */
 extern "C" void fn_8012E630(void *node) {
-    fn_8012D3D8(*(s32 *)((u8 *)node + 0x4C));
+    releaseStreamObject(*(s32 *)((u8 *)node + 0x4C));
     fn_8012D8A8(*(s32 *)((u8 *)node + 0x4C));
     *(s32 *)((u8 *)node + 0x4C) = 0;
     *((u8 *)node + 0xC) = 0;
