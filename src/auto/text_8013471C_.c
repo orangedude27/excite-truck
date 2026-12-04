@@ -3,7 +3,7 @@
 extern void *operatorNew(u32, const void *);
 extern f32 lbl_8055E0A8;
 extern void *lbl_8042F758[]; // 8 "AI::AICarInfo" slots: { s32 carIndex; u8 needsReset; }, built by fn_8013477C
-extern void *lbl_8055E0D4;   // global "Proxer" object (fn_80137884/fn_801368F8): +0 car count, +8 pair table, +C entry stride, +10 per-car entries, +14 time
+extern void *currentProxer;   // global "Proxer" object (fn_80137884/fn_801368F8): +0 car count, +8 pair table, +C entry stride, +10 per-car entries, +14 time
 extern f32 lbl_80561304;
 extern void *lbl_8055E0B0;
 extern f32 lbl_80560108, lbl_8056010C;
@@ -243,7 +243,7 @@ void fn_80134998(void) {
 /* Re-arms the AI cars' proximity records after a restart: for each of the eight
  * "AI::AICarInfo" slots in lbl_8042F758 (allocated by fn_8013477C, one per AI car,
  * holding its car/actor index and a reset flag), resets its entry in the global
- * "Proxer" object lbl_8055E0D4 (fn_80136CB8 = fn_80136D20 update + zero its smoothed
+ * "Proxer" object currentProxer (fn_80136CB8 = fn_80136D20 update + zero its smoothed
  * values), runs the per-car hook fn_8013A200 (an empty stub) and sets the flag so the
  * next flush (fn_80134A8C) re-initializes that car again. */
 void fn_801349C4(void) {
@@ -256,7 +256,7 @@ void fn_801349C4(void) {
     do {
         carInfo = *slots;
         if (carInfo != 0) {
-            fn_80136CB8(lbl_8055E0D4, carInfo->carIndex);
+            fn_80136CB8(currentProxer, carInfo->carIndex);
             fn_8013A200(carInfo->carIndex);
             carInfo->needsReset = 1;
         }
@@ -293,7 +293,7 @@ void fn_80134A88(void) {
  * finalizes the owner context and runs end-of-frame updates. */
 void fn_80134A8C(void) {
     extern void *lbl_8042F758[];
-    extern void *lbl_8055E0D4;
+    extern void *currentProxer;
     extern void *lbl_8055E0B0;
       extern void fn_80136CB8(void *, s32);
       extern void fn_80136D20(void *, s32);
@@ -310,15 +310,15 @@ void fn_80134A8C(void) {
         entry = entries[index];
         if (entry != 0) {
             if (entry->flag != 0)
-                fn_80136CB8(lbl_8055E0D4, entry->value);
+                fn_80136CB8(currentProxer, entry->value);
             else
-                fn_80136D20(lbl_8055E0D4, entry->value);
+                fn_80136D20(currentProxer, entry->value);
             entry->flag = 0;
             fn_8013A204(entry->value);
         }
     }
     if (fn_80134A44(-1) != 0)
-        fn_801371E0(lbl_8055E0D4);
+        fn_801371E0(currentProxer);
     fn_8013BC54();
     fn_80166A24();
 }
@@ -327,9 +327,9 @@ void fn_80134A8C(void) {
 /* Rebuild the global Proxer proximity tracker: refresh each entry's cached
  * data from its car/actor and recompute all pairwise deltas. */
 void fn_80134B50(void) {
-    extern void *lbl_8055E0D4;
+    extern void *currentProxer;
     extern void refreshProxerTable(void *proxer);
-    refreshProxerTable(lbl_8055E0D4);
+    refreshProxerTable(currentProxer);
 }
   
 #pragma push

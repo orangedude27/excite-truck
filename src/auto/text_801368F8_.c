@@ -6,7 +6,7 @@ typedef float f32;
 typedef signed char s8;
 typedef unsigned char u8;
 
-/* The "proxer" (lbl_8055E0D0 / lbl_8055E0D4): the pairwise proximity table of
+/* The "proxer" (lbl_8055E0D0 / currentProxer): the pairwise proximity table of
  * the racing cars. One ProxPair record per unordered pair of cars, plus one
  * ProxRow per car; every row carries three planes of carCount ProxPair
  * pointers, so a car can look up its relation to any other car (its own
@@ -52,7 +52,7 @@ typedef struct Proxer {
 #define F(p,o) (*(f32 *)((char *)(p)+(o)))
 #define I(p,o) (*(s32 *)((char *)(p)+(o)))
 #define B(p,o) (*(unsigned char *)((char *)(p)+(o)))
-extern s32 lbl_8055E0D4;
+extern s32 currentProxer;
 extern s32 lbl_8055E0D0;
 extern s32 lbl_80559BF8;
 extern void fn_80136AA8(void*);
@@ -697,14 +697,14 @@ float fn_80137850(void *candidate)
 void fn_80137884(s32 carCount) {
  s32 instance = operatorNew(0x18, &lbl_80559BF8);
  if (instance != 0) instance = ((s32 (*)(s32, s32))fn_801368F8)(instance, carCount);
- lbl_8055E0D4 = instance;
+ currentProxer = instance;
  lbl_8055E0D0 = instance;
 }
 
 /* Tear down the global Proxer object: destroy the current instance (freeing it), then clear both global instance pointers. */
 void fn_801378D0(void) {
 #define destroyProxer fn_80136A18
-#define gProxerCurrent lbl_8055E0D4
+#define gProxerCurrent currentProxer
 #define gProxerDefault lbl_8055E0D0
     destroyProxer(gProxerCurrent, 1);
     gProxerCurrent = 0; gProxerDefault = 0;
@@ -715,7 +715,7 @@ void fn_801378D0(void) {
 
 /* Rebuild the pairwise proximity links in the current Proxer object. */
 void fn_80137904(void) {
-#define gProxerCurrent lbl_8055E0D4
+#define gProxerCurrent currentProxer
     fn_80136AA8((void *)gProxerCurrent);
 #undef gProxerCurrent
 }
