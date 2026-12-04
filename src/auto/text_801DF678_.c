@@ -504,58 +504,61 @@ extern "C" void drawWhiteoutFlash(void) {
 #pragma cplusplus on
 extern "C" void fn_801D0DFC(void *);
 extern "C" void fn_802CAC54(int);
-extern "C" void *destroyEffectManager(void *object, int freeFlag) {
-    /* Destructor: release owned subobjects/texture refs, clear global, run base dtor, optionally free. */
-    struct LocalObj {
-        virtual void d0(int);
+extern "C" void *destroyEffectManager(void *manager, int shouldFree) {
+    /* Scalar deleting destructor for the effect manager (the object fn_801DF6FC
+     * builds and stores in gEffectManager): destroy the owned subobjects and
+     * release the texture slots it holds, clear the global, run the base-class
+     * destructor, and free the storage when shouldFree > 0. Returns the object. */
+    struct Owned {
+        virtual void release(int);   /* virtual destructor, 1 = delete children too */
     };
-    LocalObj *subObject;
-    char *slotPtr;
-    int index;
-    void *result = object;
+    Owned *owned;
+    char *slot;
+    int i;
+    void *result = manager;
 
-    if (object != 0) {
-        subObject = *(LocalObj **)((char *)object + 0x10C);
-        *(void **)object = lbl_80339744;
-        if (subObject != 0) {
-            if (subObject != 0)
-                subObject->d0(1);
+    if (manager != 0) {
+        owned = *(Owned **)((char *)manager + 0x10C);
+        *(void **)manager = lbl_80339744;    /* this class's vtable */
+        if (owned != 0) {
+            if (owned != 0)
+                owned->release(1);
         }
 
-        slotPtr = (char *)object;
-        index = 0;
+        slot = (char *)manager;
+        i = 0;
         do {
-            subObject = *(LocalObj **)(slotPtr + 0xFC);
-            if (subObject != 0) {
-                if (subObject != 0)
-                    subObject->d0(1);
+            owned = *(Owned **)(slot + 0xFC);   /* slots at 0xFC, 0x100, 0x104 */
+            if (owned != 0) {
+                if (owned != 0)
+                    owned->release(1);
             }
-            ++index;
-            slotPtr += 4;
-        } while (index < 3);
+            ++i;
+            slot += 4;
+        } while (i < 3);
 
-        subObject = *(LocalObj **)((char *)object + 0xF8);
-        if (subObject != 0) {
-            if (subObject != 0)
-                subObject->d0(1);
+        owned = *(Owned **)((char *)manager + 0xF8);
+        if (owned != 0) {
+            if (owned != 0)
+                owned->release(1);
         }
 
-        fn_802CAC54(*(int *)((char *)object + 0xF4));
-        fn_802CAC54(*(int *)((char *)object + 0xEC));
-        fn_802CAC54(*(int *)((char *)object + 0xE8));
-        fn_802CAC54(*(int *)((char *)object + 0xF0));
+        fn_802CAC54(*(int *)((char *)manager + 0xF4));   /* release texture slots */
+        fn_802CAC54(*(int *)((char *)manager + 0xEC));
+        fn_802CAC54(*(int *)((char *)manager + 0xE8));
+        fn_802CAC54(*(int *)((char *)manager + 0xF0));
         gEffectManager = 0;
 
-        subObject = *(LocalObj **)((char *)object + 0xE4);
-        if (subObject != 0)
-            subObject->d0(1);
+        owned = *(Owned **)((char *)manager + 0xE4);     /* whiteout menu pane */
+        if (owned != 0)
+            owned->release(1);
 
-        if (object != 0) {
-            *(void **)object = lbl_803381C0;
-            fn_801D0DFC(object);
+        if (manager != 0) {
+            *(void **)manager = lbl_803381C0;            /* base-class vtable */
+            fn_801D0DFC(manager);                        /* base-class destructor */
         }
-        if (freeFlag > 0)
-            fn_80128668(object);
+        if (shouldFree > 0)
+            fn_80128668(manager);
     }
     return result;
 }
