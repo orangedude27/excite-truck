@@ -461,12 +461,15 @@ volatile long long fn_802C88FC(float *arg0)
   float y;
   float z;
   float scale;
-  float temp;
   float temp2;
   float temp3;
-  fill = lbl_80564F00;
+  float temp4;
+  float temp5;
+  float temp6;
+  float temp7;
   scale = lbl_80564F18;
-  temp3 = (float) ((unsigned int) lbl_8055FC64);
+  fill = lbl_80564F00;
+  temp3 = (float) ((s32) lbl_8055FC64);
   temp2 = scale * temp3;
   value = lbl_80564EF8;
   y = temp2 / lbl_8055FC44;
@@ -479,11 +482,13 @@ volatile long long fn_802C88FC(float *arg0)
   arg0[1] = fill;
   arg0[6] = fill;
   arg0[7] = fill;
+  temp4 = (float) ((s32) lbl_8055FC64);
   arg0[8] = value;
-  arg0[11] = -(y * z);
-  temp = scale * ((float) ((unsigned int) lbl_8055FC68));
-  arg0[10] = ((float) ((unsigned int) lbl_8055FC60)) + temp;
-  arg0[9] = ((float) ((unsigned int) lbl_8055FC5C)) + (scale * ((float) ((unsigned int) lbl_8055FC64)));
+  temp6 = (float) ((s32) lbl_8055FC68);
+  arg0[10] = ((float) ((s32) lbl_8055FC60)) + (scale * temp6);
+  arg0[11] = (-(y * z));
+  temp5 = (float) ((s32) lbl_8055FC5C);
+  arg0[9] = temp5 + (scale * temp4);
 }
 void fn_802C89E8(float *arg0) {
     float var_f2;
@@ -693,7 +698,7 @@ __repair_literal = 0;
    by viewport setup and used to scale projected vertical coordinates. */
 float fn_802C8FEC(void) { return lbl_8055FC6C; }
 
-extern char lbl_80558DC4[];
+extern float lbl_80558DC4[];
 extern float lbl_8055FC38, lbl_8055FC3C;
 #pragma scheduling off
 int fn_802C8FF4(float *arg0, float arg1) {
