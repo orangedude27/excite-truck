@@ -602,35 +602,35 @@ static inline void inline_transform_vec(float *out, const float *in, const float
 }
 
 #pragma scheduling invalid_target
-/* Add a point to a 3x4 transform: rotate `vec` by the matrix's 3x3 orientation
+/* Add a point to a 3x4 transform: rotate `point` by the matrix's 3x3 orientation
  * (rows [0..2], [3..5], [6..8], read as out[i] = x*m[i] + y*m[3+i] + z*m[6+i])
  * and add the result into its translation column [9..11].  The in-place case
- * (vec pointing at the caller's own scratch, which is what `moved` is here)
+ * (point pointing at the caller's own scratch, which is what `rotated` is here)
  * reads the vector first so the partial results don't overwrite it. */
-void translateTransformByPoint(float *mtx, const float *vec) {
-    float moved[3];
-    if (moved == vec) {
+void translateTransformByPoint(float *transform, const float *point) {
+    float rotated[3];
+    if (rotated == point) {
         float x, y, z;
         float m00, m10, m20, m01, m11, m21, m02, m12, m22;
-        m10 = mtx[3]; m11 = mtx[4]; m12 = mtx[5];
-        m00 = mtx[0]; m01 = mtx[1]; m02 = mtx[2];
-        m20 = mtx[6]; m21 = mtx[7]; m22 = mtx[8];
-        x = vec[0]; y = vec[1]; z = vec[2];
-        moved[0] = z * m20 + (x * m00 + y * m10);
-        moved[1] = z * m21 + (x * m01 + y * m11);
-        moved[2] = z * m22 + (x * m02 + y * m12);
+        m10 = transform[3]; m11 = transform[4]; m12 = transform[5];
+        m00 = transform[0]; m01 = transform[1]; m02 = transform[2];
+        m20 = transform[6]; m21 = transform[7]; m22 = transform[8];
+        x = point[0]; y = point[1]; z = point[2];
+        rotated[0] = z * m20 + (x * m00 + y * m10);
+        rotated[1] = z * m21 + (x * m01 + y * m11);
+        rotated[2] = z * m22 + (x * m02 + y * m12);
     } else {
         float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-        m10 = mtx[3]; m00 = mtx[0]; m20 = mtx[6];
-        moved[0] = vec[2] * m20 + (vec[0] * m00 + vec[1] * m10);
-        m11 = mtx[4]; m01 = mtx[1]; m21 = mtx[7];
-        moved[1] = vec[2] * m21 + (vec[0] * m01 + vec[1] * m11);
-        m12 = mtx[5]; m02 = mtx[2]; m22 = mtx[8];
-        moved[2] = vec[2] * m22 + (vec[0] * m02 + vec[1] * m12);
+        m10 = transform[3]; m00 = transform[0]; m20 = transform[6];
+        rotated[0] = point[2] * m20 + (point[0] * m00 + point[1] * m10);
+        m11 = transform[4]; m01 = transform[1]; m21 = transform[7];
+        rotated[1] = point[2] * m21 + (point[0] * m01 + point[1] * m11);
+        m12 = transform[5]; m02 = transform[2]; m22 = transform[8];
+        rotated[2] = point[2] * m22 + (point[0] * m02 + point[1] * m12);
     }
-    mtx[9] += moved[0];
-    mtx[10] += moved[1];
-    mtx[11] += moved[2];
+    transform[9] += rotated[0];
+    transform[10] += rotated[1];
+    transform[11] += rotated[2];
 }
 extern void fn_8019EECC(void *, void *);
 /* Copy a 3D position into the object's +0x28 field, then add the source object's
