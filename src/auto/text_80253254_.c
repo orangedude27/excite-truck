@@ -1812,7 +1812,7 @@ void CarUIModel_setupScreen(struct CarUIModelRec *model) {
     extern void buildUiViewFromVehicle(void *, int, int);
     extern void setupCarPreviewScreen(void *, float *, int);
     extern void Abend_Log(void *, ...);
-    extern void fn_802C86E8(int);
+    extern void setSavedFadeColor(int);
     extern void DrawList_setViewport(int, int, int, int);
     extern void HomeMenu_applySavedFade(int);
     struct {
@@ -1841,7 +1841,7 @@ void CarUIModel_setupScreen(struct CarUIModelRec *model) {
     if (!sNoBackgroundMsgPrinted) { sNoBackgroundMsgPrinted = 1; Abend_Log(&sCarUIFormatString, strings + 0x338 /* "GC: because this screen has no background right now." */); }
     if (!sEnvmapMsgPrinted) { sEnvmapMsgPrinted = 1; Abend_Log(&sCarUIFormatString, strings + 0x36C /* "GC: and the GC envmap stomps the backbuffer." */); }
     if (!sBackbufferMsgPrinted) { sBackbufferMsgPrinted = 1; Abend_Log(&sCarUIFormatString, strings + 0x398 /* "GC: so no one is actually clearing the backbuffer besides me" */); }
-    fn_802C86E8(0);
+    setSavedFadeColor(0);
     DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight); /* the whole screen */
     HomeMenu_applySavedFade(-1);
 }

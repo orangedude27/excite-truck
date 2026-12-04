@@ -7,7 +7,7 @@ extern void fn_801FC904(void);
 extern void drawWeatherLayer(void);
 extern void fn_801FC908(s32);
 extern void setModelColor(s32);
-extern void fn_802C86E8(s32);
+extern void setSavedFadeColor(s32);
 extern void fn_802C2B78(f32, f32, f32);
 extern f32 lbl_8055AF68;
 extern f32 lbl_80562E38;
@@ -105,9 +105,9 @@ void fn_801EA390(void) {
 void fn_801EA394(void) {
     /* Set the UI fill color: opaque black when the flag at lbl_8055EB60+4 is set, otherwise opaque light lavender (0xFFC9C9EA). */
     if (lbl_8055EB60[4] != 0)
-        fn_802C86E8(0xFF000000);
+        setSavedFadeColor(0xFF000000);
     else
-        fn_802C86E8(0xFFC9C9EA);
+        setSavedFadeColor(0xFFC9C9EA);
 }
 
 void fn_801EA3B8(void) {
@@ -116,7 +116,7 @@ void fn_801EA3B8(void) {
 #define uiScaleDefault lbl_80562E5C
 #define uiActive lbl_8055EB59
     setModelColor(0xC9C9EB);
-    fn_802C86E8(0xFF000000);
+    setSavedFadeColor(0xFF000000);
     fn_802C2B78(uiScaleZero, uiScaleDefault, uiScaleZero);
     uiActive = 0;
 #undef uiScaleZero

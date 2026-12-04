@@ -348,7 +348,7 @@ void DrawList_loadMatrix(unsigned int *arg0) {
 
 extern void *gSavedFadeColor;
 /* Store the packed ARGB color (default 0xFF7F7F7F gray) later applied to GX state by HomeMenu_applySavedFade. */
-void fn_802C86E8(void* color) {
+void setSavedFadeColor(void* color) {
     gSavedFadeColor = color;
 }
 
@@ -420,7 +420,7 @@ void DrawList_setViewport(int x, int y, int width, int height) {
 }
 #pragma pop
 
-/* Apply the stored value (set by fn_802C86E8) via HomeMenu_setFade, passing flags' low bit as its byte argument. */
+/* Apply the stored value (set by setSavedFadeColor) via HomeMenu_setFade, passing flags' low bit as its byte argument. */
 /* Apply the saved home-menu fade colour through HomeMenu_setFade, enabling the fade when the low bit of flags is set and disabling it otherwise. */
 void HomeMenu_applySavedFade(int flags) {
     HomeMenu_setFade(gSavedFadeColor, flags & 1);

@@ -14,7 +14,7 @@ extern void fn_802C2B48(void);
 extern void DrawList_beginFrame(void);
 extern void DrawList_shutdown(void);
 extern void DrawList_loadMatrix(float*);
-extern void fn_802C86E8(unsigned int);
+extern void setSavedFadeColor(unsigned int);
 extern void DrawList_setViewport(int, int, int, int);
 extern void HomeMenu_applySavedFade(int);
 extern void fn_802C8BD0(int, unsigned short, unsigned short, unsigned short, unsigned short, unsigned short, float, float);
@@ -99,7 +99,7 @@ void fn_8024BE04(void) {
         m[8] = one; m[9] = zero; m[10] = zero; m[11] = z;
         DrawList_beginFrame();
         DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
-        fn_802C86E8(0xFF7F7F7F);
+        setSavedFadeColor(0xFF7F7F7F);
         HomeMenu_applySavedFade(3);
         setCameraProjection(lbl_80563914, lbl_80563918, lbl_8056391C);
         mp = m;
