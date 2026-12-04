@@ -353,20 +353,23 @@ s32 fn_8013705C(f32 valueA, f32 valueB) {
 }
 
 extern float PSVECDotProduct(const void *, const void *);
-#pragma scheduling invalid_target
-s32 fn_80137078(const void *arg0, const void *arg1, f32 farg0, f32 farg1) {
-    f32 v[9];
-    v[6] = *(f32 *)((char *)arg0 + 0x18) * farg0 + *(f32 *)((char *)arg0 + 0x24);
-    v[7] = *(f32 *)((char *)arg0 + 0x1C) * farg0 + *(f32 *)((char *)arg0 + 0x28);
-    v[8] = *(f32 *)((char *)arg0 + 0x20) * farg0 + *(f32 *)((char *)arg0 + 0x2C);
-    v[3] = *(f32 *)((char *)arg1 + 0x18) * farg1 + *(f32 *)((char *)arg1 + 0x24);
-    v[4] = *(f32 *)((char *)arg1 + 0x1C) * farg1 + *(f32 *)((char *)arg1 + 0x28);
-    v[5] = *(f32 *)((char *)arg1 + 0x20) * farg1 + *(f32 *)((char *)arg1 + 0x2C);
-    v[0] = v[6] - v[3];
-    v[1] = v[7] - v[4];
-    v[2] = v[8] - v[5];
-    return PSVECDotProduct((const void *)v, (const void *)((const char *)arg1 + 0x18)) > lbl_80561368;
+#pragma push
+#pragma scheduling on
+s32 fn_80137078(const void *arg0, const void *arg1, f32 farg0, f32 farg1)
+{
+  struct { f32 x, y, z; } a, b, c;
+  a.x = (*((f32 *) (((char *) arg0) + 0x18)) * farg0) + *((f32 *) (((char *) arg0) + 0x24));
+  a.y = (*((f32 *) (((char *) arg0) + 0x1C)) * farg0) + *((f32 *) (((char *) arg0) + 0x28));
+  a.z = (*((f32 *) (((char *) arg0) + 0x20)) * farg0) + *((f32 *) (((char *) arg0) + 0x2C));
+  b.x = (*((f32 *) (((char *) arg1) + 0x18)) * farg1) + *((f32 *) (((char *) arg1) + 0x24));
+  b.y = (*((f32 *) (((char *) arg1) + 0x1C)) * farg1) + *((f32 *) (((char *) arg1) + 0x28));
+  b.z = (*((f32 *) (((char *) arg1) + 0x20)) * farg1) + *((f32 *) (((char *) arg1) + 0x2C));
+  c.x = a.x - b.x;
+  c.y = a.y - b.y;
+  c.z = a.z - b.z;
+  return PSVECDotProduct((const void *) &c, (const void *) (((const char *) arg1) + 0x18)) > lbl_80561368;
 }
+#pragma pop
 s32 fn_80137140(s32 indexA, s32 indexB) {
     s32 objA;
     s32 objB;
