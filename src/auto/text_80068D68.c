@@ -2732,7 +2732,7 @@ void fn_8006B26C(tBTM_VSC_CMPL *p_vsc_cmpl) {
 void wudInitSub(void) {
     /* Configure local BT device state/callbacks and initialize active device entries. */
     extern u8 devName0;
-    extern u8 lbl_80560CF1;
+    extern u8 devName1;
     extern u8 lbl_80560CF2;
     extern u8 lbl_80560CF3;
     extern u8 lbl_80560CF4;
@@ -2757,14 +2757,14 @@ void wudInitSub(void) {
     BOOL interrupts;
 
     deviceName[0] = devName0;
-    deviceName[1] = lbl_80560CF1;
+    deviceName[1] = devName1;
     deviceName[2] = lbl_80560CF2;
     deviceName[3] = lbl_80560CF3;
     deviceClass[0] = lbl_80560CF4;
     deviceClass[1] = lbl_80560CF5;
     deviceClass[2] = lbl_80560CF6;
     DBPrintf_8006CFA8(sWudInitSubMsg, lbl_80560CF5, lbl_80560CF4,
-                      lbl_80560CF3, lbl_80560CF2, lbl_80560CF1, devName0);
+                      lbl_80560CF3, lbl_80560CF2, devName1, devName0);
     BTA_DmSetDeviceName((char *)deviceName);
     BTM_SetDeviceClass(deviceClass);
     btmRegisterVSEvents((s32)WUDVendorSpecificCallback);
