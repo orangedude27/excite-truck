@@ -1352,13 +1352,12 @@ void fn_801F398C(void *unused, int arg1) {
 
 void fn_801F3A30(void *arg0, int arg1) {
     extern int *fn_801F1CE8(int);
-    extern float lbl_80562F90;
     unsigned char byte;
     float value;
     byte = (unsigned char)*fn_801F1CE8(arg1);
     value = (float)byte;
     *(unsigned char *)((char *)arg0 + 4) = 1;
-    *(float *)((char *)arg0 + 8) = value / lbl_80562F90;
+    *(float *)((char *)arg0 + 8) = value / 255.0f;
 }
 
 float fn_801F3A94(void *params) {
@@ -1644,8 +1643,8 @@ void fn_801F3F8C(void *table, void *node) {
 #pragma use_lmw_stmw off
 void fn_801F405C(void *arg0, void *arg1, void *arg2, int arg3) {
     extern void *fn_801284F8(int, void *);
-    extern int Abend_Panic(const void *, ...);
-    extern void MRModel_GetBoundingBoxArray(int, float *);
+    extern int fn_802E317C(const void *, ...);
+    extern void fn_802C77F0(int, float *);
     extern const char lbl_8033AB0C[], lbl_8033AB18[];
     extern char lbl_8033AA78[];
     extern float lbl_80562F44, lbl_80562F64;
@@ -1658,23 +1657,24 @@ void fn_801F405C(void *arg0, void *arg1, void *arg2, int arg3) {
     struct Record *entry;
     struct Pool *pool;
     float v[6];
-    int count, kind;
     float hi, start, end, baseY, baseX, factor, lo;
+    int count, kind;
+    float temp;
     if (owner->pool == 0) {
-        void *allocated = fn_801284F8(0x548, (void *)lbl_8033AB0C);
-        if (allocated != 0) {
+        register void *allocated = fn_801284F8(0x548, (void *)lbl_8033AB0C);
+        if (allocated) {
             *(char **)allocated = lbl_8033AA78;
             *(int *)((char *)allocated + 0x544) = 0;
         }
         owner->pool = (struct Pool *)allocated;
-        MlistAddDrawEntry((int)arg1, allocated);
+        fn_802CD320(arg1, allocated);
     }
     pool = owner->pool;
     count = pool->count;
-    if (count >= 0x30) Abend_Panic(lbl_8033AB18);
+    if (0x30 <= count) fn_802E317C(lbl_8033AB18);
     count = pool->count;
     entry = (struct Record *)((char *)pool + count * 0x1C);
-    MRModel_GetBoundingBoxArray(config->kind, (float *)v);
+    fn_802C77F0(config->kind, (float *)v);
     hi = v[1];
     lo = v[0];
     hi = hi - lo;
@@ -1682,8 +1682,8 @@ void fn_801F405C(void *arg0, void *arg1, void *arg2, int arg3) {
     start = hi * factor;
     baseX = config->x;
     lo = lo + start;
-    start = config->start;
     end = config->end;
+    start = config->start;
     start = start - end;
     hi = lbl_80562F44;
     baseY = config->y;
@@ -1699,11 +1699,12 @@ void fn_801F405C(void *arg0, void *arg1, void *arg2, int arg3) {
     start = baseY + start;
     entry->y = start;
     start = v[5];
-    baseY = v[4];
+    temp = v[4];
+    baseY = temp;
     start = start - baseY;
     start = start * factor;
-    start = baseY + start;
     start = config->z + start;
+    start = baseY + start;
     entry->z = start;
     entry->kind = kind;
     entry->rate = hi;
