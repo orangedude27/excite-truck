@@ -2741,7 +2741,7 @@ void wudInitSub(void) {
     extern char lbl_80313644[];
     extern void BTA_DmSetDeviceName(char *);
     extern s32 btmRegisterVSEvents(s32);
-    extern s32 fn_8007A3B4(s32);
+    extern s32 btmRegisterDeviceStatusNotif(s32);
     extern void fn_800778C8(s16);
     extern void fn_80077C94(s16);
     extern void WUDDeviceStatusCallback(u32);
@@ -2768,7 +2768,7 @@ void wudInitSub(void) {
     BTA_DmSetDeviceName((char *)deviceName);
     BTM_SetDeviceClass(deviceClass);
     btmRegisterVSEvents((s32)WUDVendorSpecificCallback);
-    fn_8007A3B4((s32)WUDDeviceStatusCallback);
+    btmRegisterDeviceStatusNotif((s32)WUDDeviceStatusCallback);
     BTM_PmRegister(3, wudState + 0x68A, (tBTM_PM_STATUS_CBACK *)WUDPowerManagerCallback);
     BTM_WritePageTimeout(0x8000);
     fn_800778C8(5);
@@ -9624,7 +9624,7 @@ void *fn_8007A3A4(void) { return lbl_803C0F78 + 0x640; }
 #define vsb_p_dev_status_cb(b) (*(s32 *)((b) + 0x568))
 
 /* Replace btm_cb's WUD device-status callback slot (+0x568) with callback, returning the previous one. */
-s32 fn_8007A3B4(s32 callback) { s32 previous = *(s32 *)(lbl_803C0F78 + 0x568); *(s32 *)(lbl_803C0F78 + 0x568) = callback; return previous; }
+s32 btmRegisterDeviceStatusNotif(s32 callback) { s32 previous = *(s32 *)(lbl_803C0F78 + 0x568); *(s32 *)(lbl_803C0F78 + 0x568) = callback; return previous; }
 
 tBTM_STATUS BTM_VendorSpecificCommand(UINT16 opcode, UINT8 param_len, UINT8 *p_param_buf, tBTM_VSC_CMPL_CB *p_cb)
 {
