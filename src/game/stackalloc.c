@@ -400,6 +400,7 @@ void StackAlloc_copyMtx(int arg0, void *arg1, int arg2) {
         } while (ctr != 0);
     }
 }
+#pragma opt_propagation reset
 void StackAlloc_copyInt(int arg0, void *arg1, int arg2) {
     extern int lbl_804DB458[];
     extern signed char lbl_8055FE58;
@@ -888,21 +889,34 @@ void fn_802DAA18(register void *arg0) {
     }
     ctx->status = entry->status;
 }
-void fn_802DABA4(const float *arg0) {
-    float sp[12];
-    float s1 = 10.0f;
-    float s2 = -10.0f;
-    float a0 = arg0[0], a1 = arg0[1], a2 = arg0[2];
-    float a3 = arg0[3], a4 = arg0[4], a5 = arg0[5];
-    float p0 = a0 * s1, p1 = a1 * s1, p2 = a2 * s1;
-    float p3 = a0 * s2, p4 = a1 * s2, p5 = a2 * s2;
-    float p6 = a3 * s1, p7 = a4 * s1, p8 = a5 * s1;
-    float p9 = a3 * s2, p10 = a4 * s2, p11 = a5 * s2;
-    sp[0] = p0; sp[1] = p1; sp[2] = p2;
-    sp[3] = p3; sp[4] = p4; sp[5] = p5;
-    sp[6] = p6; sp[7] = p7; sp[8] = p8;
-    sp[9] = p9; sp[10] = p10; sp[11] = p11;
-    fn_802DAA18(fn_802DA704(0x4C, sp, 4));
+void fn_802DABA4(const float *arg0)
+{
+  float sp[12];
+  float a0 = arg0[0];
+  float s1 = 10.0f;
+  float a1 = arg0[1];
+  float s2 = -10.0f;
+  float a3 = arg0[3];
+  float a4 = arg0[4];
+  float a2 = arg0[2];
+  float a5 = arg0[5];
+  float p1 = a1 * 10.0f;
+  float p0 = a0 * 10.0f;
+  float p2 = a2 * s1;
+  float p3;
+  float p4 = a1 * (-10.0f);
+  float p5 = a2 * (-10.0f);
+  float p6 = a3 * 10.0f;
+  float p7 = a4 * 10.0f;
+  float p8 = a5 * 10.0f;
+  float p9;
+  float p10;
+  float p11 = (-10.0f) * a5;
+  sp[0] = p0; sp[1] = p1; sp[2] = p2;
+  sp[3] = s2 * a0; sp[4] = p4; sp[5] = p5;
+  sp[6] = p6; sp[7] = p7; sp[8] = p8;
+  sp[11] = p11; sp[9] = a3 * (-10.0f); sp[10] = a4 * (-10.0f);
+  fn_802DAA18(fn_802DA704(0x4C, sp, 4 & 0xFFFFFFFFFFFFFFFF));
 }
 
 /* Mark the global BoneHandleAlloc stack allocator as initialized. */ /* Mark the global BoneHandleAlloc stack allocator as initialized. */ /* Mark the global BoneHandleAlloc stack allocator as initialized by setting its initialized flag to 1. */ void fn_802DAC54(void) {
