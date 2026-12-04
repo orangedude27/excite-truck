@@ -214,7 +214,6 @@ void* fn_802C83C4(void) {
     return lbl_8055FC90;
 }
 
-#pragma scheduling invalid_target
 void fn_802C83CC(void) {
     int ten = 10;
     float temp_f1 = (float)ten;
