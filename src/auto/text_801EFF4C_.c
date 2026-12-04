@@ -6,7 +6,7 @@ extern "C" int fn_802C6FC0(char *, int, int);
 #pragma pop
 extern int lbl_8055B0C8;
 extern int lbl_8055B0B8;
-extern int lbl_8055B0F0;
+extern int wheelmod_key_model;
 extern int lbl_8055B0F8;
 extern float lbl_80562F28;
 extern float lbl_80562F1C;
@@ -480,7 +480,7 @@ extern "C" void fn_801345D8(void *, int, const char *, ...);
         int model;
         float distSq;
         int count;
-        model = fn_802C6FC0(((WheelLodResource *)arg1)->find((char *)&lbl_8055B0F0), 0, 0);
+        model = fn_802C6FC0(((WheelLodResource *)arg1)->find((char *)&wheelmod_key_model), 0, 0);
         distSq = 0.0f;
         count = 1;
         table->lods[0].model = model;
@@ -497,7 +497,7 @@ extern "C" void fn_801345D8(void *, int, const char *, ...);
 #pragma cplusplus on
 extern int wheelmod_val_file_fmt;
 extern int wheelmod_key_lod;
-extern int lbl_8055B0F0;
+extern int wheelmod_key_model;
 extern int lbl_8055B10C;
 extern char lbl_8033A4A4[];
 extern char lbl_8033A4C8[];
@@ -528,7 +528,7 @@ extern "C" void initWheelMod(int arg0, const char *arg1) {
     resource = (Fn801F08ACResource *)getValueFile(nameBuffer);
     readWheelModDimensions((void *)arg0, resource->lookup(lbl_8033A4C8));
     readWheelModLods((void *)arg0, resource->lookup((const char *)&wheelmod_key_lod), nameBuffer);
-    ((void (*)(void *, void *))loadWheelModels)((void *)arg0, resource->lookup((const char *)&lbl_8055B0F0));
+    ((void (*)(void *, void *))loadWheelModels)((void *)arg0, resource->lookup((const char *)&wheelmod_key_model));
     if (resource->has((const char *)&lbl_8055B10C) != 0) {
         loadWheelLodTable((char *)arg0 + 0xEC, resource->lookup((const char *)&lbl_8055B10C));
     } else {
