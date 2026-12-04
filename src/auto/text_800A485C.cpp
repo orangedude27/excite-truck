@@ -557,7 +557,7 @@ static inline s32 VFiPFVOL_do_unmount(void *arg0, s32 arg1) {
 extern "C" s32 fn_800B5988(void *);
 extern "C" void VFiPFDIR_FinalizeAllDirs(u8 *);
 extern "C" void VFiPFFILE_FinalizeAllFiles(u8 *);
-extern "C" s32 fn_800AEF6C(void *);
+extern "C" s32 vfClearRootDirectory(void *);
 extern "C" s32 VFiPFCACHE_WriteData(s32, void *, s32, u16, u32, u32 *, u32);
 extern "C" void fn_800A52A0(void *, const void *);
 extern "C" s32 fn_800A98B8(void *arg0, s32 arg1, s32 arg2, void *arg3);
@@ -4402,7 +4402,7 @@ extern "C" s32 vfFinishFormat(void *arg0) {
     /* Validates or finalizes a PF/FAT context, releasing the cached page on error. */
     switch (*(s32 *)((u8 *)arg0 + 0x1C)) {
     case 2:
-        fn_800AEF6C(arg0);
+        vfClearRootDirectory(arg0);
         goto finish;
     case 0:
     case 1:
@@ -7232,14 +7232,14 @@ static inline s32 FatSetEndMark(void *ctx, s32 idx, u32 value) {
     return result & ((s32)(-result | result) >> 31);
 }
 
-s32 fn_800AEF6C(void *);
+s32 vfClearRootDirectory(void *);
 extern "C" s32 VFiPF_setFatEntry12(void *arg0, s32 arg1, s32 arg2);
 extern "C" s32 fn_800AFF28(void *arg0, s32 arg1, u16 arg2);
 extern "C" s32 fn_800B037C(void *arg0, s32 arg1, s32 arg2);
 /* Set a FAT entry (12/16/28-bit, selected by the volume's FAT type) to the given value,
  * then write a run of data sectors to the volume, checking each write's byte count and
  * freeing the FAT page on error. */
-extern "C" s32 fn_800AEF6C(void *volume) {
+extern "C" s32 vfClearRootDirectory(void *volume) {
     typedef s32 (*AcquirePage)(void *, s32, void **, s32 *);
     typedef s32 (*SetFatEntry)(void *, s32, u32);
     u32 written;
