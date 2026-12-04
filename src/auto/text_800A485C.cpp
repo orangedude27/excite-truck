@@ -333,7 +333,7 @@ extern "C" void fn_800A4D4C(void *, void *);
 extern "C" s32 fn_800AF530(void *, void *, s32, s32);
 extern "C" char *fn_800A4AAC(char *, char *);
 extern "C" s32 fn_800A4A8C(s32);
-extern "C" s32 fn_800B7F28(void *);
+extern "C" s32 initSemaphore(void *);
 extern "C" Fn800A4B78Ret fn_800A4B78(u16 *, u16 *);
 extern "C" s32 fn_800AA924(void *, void *, s32, s32, s32, s32, s32 *, s32 *);
 extern "C" s32 VFiPFPATH_transformInUnicode(s16 *, s32, s32);
@@ -1406,7 +1406,7 @@ extern "C" s32 acquireResourceSlot(void *loader, s32 *outRecord) {
     params[1] = 1;
     params[2] = (u32)(record + 0x30);
 
-    allocResult = fn_800B7F28(params);
+    allocResult = initSemaphore(params);
     if (allocResult == 0) {
         return 0x13;
     }
@@ -12352,14 +12352,14 @@ extern "C" s32 fn_800B76E8(s8 drive) {
 
 extern "C" void fn_800B7710(void *state) {
     /* Lazily initialize a counter/semaphore state block on first use. */
-    extern s32 fn_800B7F28(void *);
+    extern s32 initSemaphore(void *);
     struct Args { s32 a; s32 b; void *c; } args;
 
     if (*(s32 *)state == 0) {
         args.a = 1;
         args.b = 1;
         args.c = (u8 *)state + 0x10;
-        *(s32 *)((u8 *)state + 8) = fn_800B7F28(&args);
+        *(s32 *)((u8 *)state + 8) = initSemaphore(&args);
         *(s32 *)((u8 *)state + 4) = 0;
         *(s32 *)((u8 *)state + 0xC) = 0;
         *(s32 *)state = 1;
@@ -12656,7 +12656,7 @@ extern "C" s32 fn_800B7EAC(s32 *outTaskId) {
 #undef sErrInvalidParam
 }
 
-extern "C" s32 fn_800B7F28(void *arg0) {
+extern "C" s32 initSemaphore(void *arg0) {
     /* Initialize the semaphore for a counter object and wait until its pending count is drained, returning the semaphore handle. */
     s32 waitCount;
     if (arg0 == 0 || *(void **)((u8 *)arg0 + 8) == 0 || *(u32 *)arg0 > *(u32 *)((u8 *)arg0 + 4)) {
@@ -13509,7 +13509,7 @@ extern "C" s32 fn_800B94EC(s32 arg0, s32 arg1) {
         control[1] = 1;
         control[2] = (u32)(base + 0x15DC);
         typedef s32 (*InitFn)(void *, s32, s32);
-        unsigned long result = ((InitFn)fn_800B7F28)((void *)control, 1, initCount);
+        unsigned long result = ((InitFn)initSemaphore)((void *)control, 1, initCount);
         lbl_8055DD30 = result;
         if (result == 0)
             return -0x15;
