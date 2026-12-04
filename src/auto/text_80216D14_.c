@@ -528,7 +528,7 @@ extern "C" void UiGroup_PointerMove(void *menuGroup, int screenX, int screenY) {
     if (hitWidget != 0) hitWidget->OnPointerMove(localX, localY);
 }
 #pragma pop
-extern "C" void fn_80217834(void *menuGroup) {
+extern "C" void UiGroup_NotifyHovered(void *menuGroup) {
     class Dummy_80217834 {
     public:
         virtual void m0();
