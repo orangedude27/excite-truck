@@ -24,7 +24,7 @@ extern void setCameraProjection(float, float, float);
 extern int RegisterTextureByName(void*, int);
 extern void fn_802CAC54(int);
 extern void Abend_Log(void*, ...);
-extern unsigned short fn_802E46F0(void);
+extern unsigned short readLatestKey(void);
 extern int isInputPending(void);
 extern char lbl_80343E90[];
 extern unsigned short lbl_802FA510[];
@@ -129,7 +129,7 @@ void fn_8024BE04(void) {
         fn_802C2B48();
         if ((i & 0x3f) == 0) Abend_Log(base + 0x18, i);
         fn_80129AFC();
-        if (isInputPending() != 0 && fn_802E46F0() == 0x1b) break;
+        if (isInputPending() != 0 && readLatestKey() == 0x1b) break;
     }
     fn_802CAC54(h);
     Abend_Log(base + 0x24);

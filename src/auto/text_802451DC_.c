@@ -97,7 +97,7 @@ extern char lbl_80343080[];
 extern char lbl_8055BE50, lbl_8055BE58, lbl_8055BE5C;
 extern int fn_80129AFC(void);
 extern int isInputPending(void);
-extern int fn_802E46F0(void);
+extern int readLatestKey(void);
 extern int KERNEL_WaitMilliseconds(int);
 extern int KERNEL_GetTimeMs(void);
 extern double sin(double);
@@ -334,7 +334,7 @@ int fn_80245360(int *a, struct Menu *b)
     fn_80129AFC();
     if (isInputPending())
     {
-      switch ((unsigned short) fn_802E46F0())
+      switch ((unsigned short) readLatestKey())
       {
         case 0x126:
           if (selected > 0)

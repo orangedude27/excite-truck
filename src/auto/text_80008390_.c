@@ -75,7 +75,7 @@ extern void fn_80206454(void);
 extern void fn_80206444(void);
 extern void Sound_start(void);
 extern s32 isInputPending(void);
-extern s32 fn_802E46F0(void);
+extern s32 readLatestKey(void);
 extern void fn_802E4A10(void);
 extern s32 fn_80137C98(void);
 extern s32 Abend_Log(void *, ...);
@@ -447,7 +447,7 @@ void fn_80008684(s32 arg0) {
 #pragma pop
 
 #pragma dont_inline on
-/* Turns a key from the Shot dev-box keyboard (fn_802E46F0) into the sound-test
+/* Turns a key from the Shot dev-box keyboard (readLatestKey) into the sound-test
  * command fn_80009534 runs; 0 means the key does nothing here.  Printable keys
  * arrive as their ASCII code (Enter, Esc, space, '+', ',', '-', '0'..'2', 'o')
  * and the special keys as 0x100+n; 0x170-0x176 are muted on purpose.  Whether a
@@ -609,7 +609,7 @@ void fn_80008F98(void)
     }
     if (isInputPending() != 0)
     {
-      int code = fn_802E46F0();
+      int code = readLatestKey();
       switch ((unsigned short) code)
       {
         case 0x1B:
@@ -844,7 +844,7 @@ skip16:
             }
         }
         if (isInputPending() != 0) {
-            var15 = fn_802E46F0();
+            var15 = readLatestKey();
             if (fn_802ECC10() != 0)
                 goto do_print;
             fn_802E4A10();

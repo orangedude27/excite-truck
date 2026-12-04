@@ -1,7 +1,7 @@
 // shot — screenshot capture ("shot%02d.tga").
 // Symbol guide (the project cannot rename game symbols yet): initShotHooks
 // (fn_802E46AC), initShot (fn_802E46B0), invalidateSavedState (fn_802E46E4),
-// checkScreenshotHotkey (fn_802E46F0), anyInputPending (isInputPending),
+// checkScreenshotHotkey (readLatestKey), anyInputPending (isInputPending),
 // (ClearKeyHistory), recordInput (recordInputHistory), matchKeySequence
 // (MatchKeySequence), inputNibble (fn_802E4A10), keyPressed (isKeyPressed),
 // pollInput (fn_802E4A2C), restoreSavedState (restoreSavedInputState).
@@ -55,7 +55,7 @@ extern u16 lbl_8055FF60;
 extern u32 lbl_8055FF64;
 extern const char lbl_8034D1C0[];
 #pragma scheduling invalid_target
-s32 fn_802E46F0(void) {
+s32 readLatestKey(void) {
     /* Screenshot hotkey check: shift the recent-input history, and when the
        current combo (0x17A/0x17B) follows 0x112, save a numbered "shotNN.tga". */
 #define s_keyHistory    gKeyHistory

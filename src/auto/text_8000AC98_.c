@@ -727,7 +727,7 @@ extern void fn_80129AEC(int);
 extern void fn_80129B60(void);
 extern int fn_801769A8(void);
 extern int isInputPending(void);
-extern int fn_802E46F0(void);
+extern int readLatestKey(void);
 extern int fn_8020DE1C(void);
 extern void fn_80176780(int, int);
 extern void dispatchGameLoopKey(int, int);
@@ -785,7 +785,7 @@ void GameLoop_handleHomeAndKeys(void) {
 
     if (isInputPending() == 0)
         return;
-    key = fn_802E46F0();
+    key = readLatestKey();
     value = fn_802ECC10();
     key &= ~((-value | value) >> 31);
     if ((unsigned short)key == 0)
