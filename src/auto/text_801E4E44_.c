@@ -116,18 +116,18 @@ extern f32 pointScaleHalf;
 extern f32 batchCenter[];
 #pragma scheduling invalid_target
 #pragma scheduling on
-/* Begin a point/particle draw batch: reset the vertex and index counts, give all 60 vertices the same packed alpha-over-white color, store the center position and scaled point size, and switch the batch draw mode to 2. */ s32 beginPointBatch(s32 count, const void *position, u8 alpha, f32 scale) {
+/* Begin a point/particle batch: reset vertex+index counts, set all 60 vertex colors to alpha-over-white, store center position and scaled point size, and set draw mode to point (2). */ /* Begin a point/particle draw batch: reset the vertex and index counts, give all 60 vertices the same packed alpha-over-white color, store the center position and scaled point size, and switch the batch draw mode to 2. */ s32 beginPointBatch(s32 count, const void *position, u8 alpha, f32 scale) {
     f32 size, z, y, x;
     u32 packedColor;
     s32 i;
-    s32 zero = 0;
+    s32 resetCount = 0;
     x = *(f32 *)((char *)position + 0);
     size = pointScaleHalf * scale;
     y = *(f32 *)((char *)position + 4);
     z = *(f32 *)((char *)position + 8);
     packedColor = ((u32)alpha << 24) | 0x00FFFFFF;
-    batchVertexCount = zero;
-    batchIndexCount = zero;
+    batchVertexCount = resetCount;
+    batchIndexCount = resetCount;
     for (i = 0; i < 60; i++) batchVertices[i].unk_0xC = packedColor;
     batchCenter[0] = x;
     batchCenter[1] = y;
