@@ -26,7 +26,7 @@ extern void fn_80015A20(void *, void *);
 extern void fn_80015B20(void *, void *, void *);
 extern float fn_8023659C(void);
 
-extern void *lbl_80498E08[];
+extern void *gCarStreamRecords[];
 extern float lbl_80498E18[3];
 extern s32 lbl_8055F33C;
 extern s32 fn_8012D838(s32);
@@ -40,8 +40,8 @@ extern char lbl_803449D4[];
 static inline void removeDeadEntry(void) {
     s32 index;
     for (index = 0; index < lbl_8055F33C; index++) {
-        if (((unsigned int)__cntlzw((unsigned int)fn_8012D838(*(s32 *)((u8 *)lbl_80498E08[index] + 0x20))) >> 5)) {
-            void **slot = &lbl_80498E08[index];
+        if (((unsigned int)__cntlzw((unsigned int)fn_8012D838(*(s32 *)((u8 *)gCarStreamRecords[index] + 0x20))) >> 5)) {
+            void **slot = &gCarStreamRecords[index];
             void *obj = *slot;
             if (obj) {
                 fn_8012D8A8(*(s32 *)((u8 *)obj + 0x20));
@@ -1175,7 +1175,7 @@ loop_27:
  * fn_80255A84. */
 /* Second-stage setup of a UI car object: clears state, installs defaults, then (optionally) reloads params, registers per-car stream records and the wheel-buffer object. */ void setupUICarObject(void *car, s32 reloadParams) {
     extern char gStringPool[]; /* this file's string pool, "fwheelbuf" ... */
-    extern void *lbl_80498E08[]; /* live stream records, by gStreamRecordCount */
+    extern void *gCarStreamRecords[]; /* live stream records, by gStreamRecordCount */
     extern long lbl_8055C190; /* "CarUISM", the wheel buffer object's heap name */
     extern s32 lbl_8055F33C; /* number of live stream records */
     extern void fn_8025539C(void);
@@ -1229,12 +1229,12 @@ loop_27:
     record = operatorNew(0x28, strings + 0x110);
     if (record) *(void **)((u8 *)record + 0x20) = fn_8012CAA0(0x16E360, strings + 0x11C);
     count = lbl_8055F33C;
-    lbl_80498E08[count] = record;
+    gCarStreamRecords[count] = record;
     lbl_8055F33C = count + 1;
     record = operatorNew(0x28, strings + 0x110);
     if (record) *(void **)((u8 *)record + 0x20) = fn_8012CAA0(0x16E360, strings + 0x11C);
     count = lbl_8055F33C;
-    lbl_80498E08[count] = record;
+    gCarStreamRecords[count] = record;
     lbl_8055F33C = count + 1;
     record = operatorNew(0x698, &lbl_8055C190);
     if (record) record = fn_8025343C(record); /* the front/rear wheel buffers */
@@ -1399,7 +1399,7 @@ void *fn_80255758(void *arg0, s32 arg1, s32 arg2) {
 char *__repair_addr;
 
     extern char lbl_80344B98[]; extern char lbl_803449D4[];
-    extern void *lbl_80498E08[]; extern s32 lbl_8055F33C;
+    extern void *gCarStreamRecords[]; extern s32 lbl_8055F33C;
     extern void fn_80255B5C(void *);
     extern void fn_802CAC54(s32);
     extern s32 fn_8012D838(s32); extern void fn_8012D8A8(s32);
@@ -1418,12 +1418,12 @@ __repair_addr = (char *)((u8 *)arg0 + 0xE8);
         {
             s32 index;
             void **cursor;
-            cursor = lbl_80498E08;
+            cursor = gCarStreamRecords;
             index = 0;
             while (index < lbl_8055F33C) {
                 if (((unsigned int)__cntlzw((unsigned int)fn_8012D838(*(s32 *)((u8 *)*cursor + 0x20))) >> 5)) {
                     void *obj;
-                    void **slot = &lbl_80498E08[index];
+                    void **slot = &gCarStreamRecords[index];
                     obj = *slot;
                     if (obj) {
                         fn_8012D8A8(*(s32 *)((u8 *)obj + 0x20));
@@ -1443,12 +1443,12 @@ __repair_addr = (char *)((u8 *)arg0 + 0xE8);
         {
             s32 index2;
             void **cursor2;
-            cursor2 = lbl_80498E08;
+            cursor2 = gCarStreamRecords;
             index2 = 0;
             while (index2 < lbl_8055F33C) {
                 if (((unsigned int)__cntlzw((unsigned int)fn_8012D838(*(s32 *)((u8 *)*cursor2 + 0x20))) >> 5)) {
                     void *obj2;
-                    void **slot2 = &lbl_80498E08[index2];
+                    void **slot2 = &gCarStreamRecords[index2];
                     obj2 = *slot2;
                     if (obj2) {
                         fn_8012D8A8(*(s32 *)((u8 *)obj2 + 0x20));
@@ -1506,7 +1506,7 @@ void fn_80255928(void *arg0, char *arg1) {
         char pad0[0x58];
         char name[1];
     } Obj;
-    extern void *lbl_80498E08[];
+    extern void *gCarStreamRecords[];
     extern s32 lbl_8055F33C;
     extern void fn_8012D3D8(s32);
     extern int stricmp(const char *, const char *);
@@ -1518,12 +1518,12 @@ void fn_80255928(void *arg0, char *arg1) {
 
     obj = (Obj *)arg0;
     if (obj->name[0] != 0) {
-        entries = lbl_80498E08;
+        entries = gCarStreamRecords;
         i = 0;
         goto scan_test;
     scan:
         if (stricmp((char *)*entries, obj->name) == 0) {
-            object = lbl_80498E08[i];
+            object = gCarStreamRecords[i];
             {
                 char ch;
                 char *src;
@@ -1657,7 +1657,7 @@ void fn_80255B5C(void *arg0) {
         char name58[1];
     } Obj58;
     extern s32 lbl_8055F33C;
-    extern void *lbl_80498E08[];
+    extern void *gCarStreamRecords[];
     extern void fn_8012D3D8(s32);
     Obj78 *obj78 = (Obj78 *)arg0;
     extern void fn_80252C78(void);
@@ -1669,11 +1669,11 @@ void fn_80255B5C(void *arg0) {
     fn_80253824(*(void **)((char *)arg0 + 8));
     if (obj78->name78[0] != 0) {
         i = 0;
-        entries = (StringEntry **)lbl_80498E08;
+        entries = (StringEntry **)gCarStreamRecords;
         goto scan78_test;
 scan78:
         if (stricmp((*entries)->name, obj78->name78) == 0) {
-            i = (long)lbl_80498E08[i];
+            i = (long)gCarStreamRecords[i];
             if (--((StringEntry *)i)->refCount == 0) {
                 char ch;
                 char *src;
@@ -1705,11 +1705,11 @@ scan78_test:
     }
     if (obj58->name58[0] != 0) {
         i = 0;
-        entries = (StringEntry **)lbl_80498E08;
+        entries = (StringEntry **)gCarStreamRecords;
         goto scan58_test;
 scan58:
         if (stricmp((*entries)->name, obj58->name58) == 0) {
-            i = (long)lbl_80498E08[i];
+            i = (long)gCarStreamRecords[i];
             if (--((StringEntry *)i)->refCount == 0) {
                 char ch;
                 char *src;
@@ -1757,7 +1757,7 @@ scan58_test:
     }
 }
 #pragma scheduling on
-void fn_80255D3C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, float farg0) { typedef struct { char name[0x20]; s32 id; s32 refCount; } StringEntry; typedef struct { float x, y, z; } Vec3; typedef struct { char pad0[0x10]; char n10[0x20]; u8 f30; char pad31[7]; char n38[0x20]; char n58[0x20]; char n78[0x20]; } Obj; extern void *lbl_80498E08[]; extern s32 lbl_8055F33C; extern float lbl_8055F334, lbl_8055F338; extern float lbl_80563A04, lbl_80563A10, lbl_80563A14, lbl_80563A20, lbl_80563A24, lbl_80563A28; extern float lbl_80563A48, lbl_80563A74, lbl_80563A78, lbl_80563A88, lbl_80563A8C; extern double lbl_80563A80; extern char gStringPool[]; extern s32 isTileCaptureActive(void); extern float fn_8023659C(void); extern void fn_80252F50(float); extern void fn_801345D8(void *, int, const char *, ...); extern s32 fn_8012D838(s32); extern s32 fn_8012CC20(s32, void *); extern void fn_8012D3D8(s32); extern int stricmp(const char *, const char *); extern void Abend_Log(void *, ...); extern void fn_80253510(void *, unsigned char *); extern void *fn_8001668C(void *, int); extern void fn_80253104(s32, void *); extern s32 fn_80147C50(s32, s32, float); extern void MRModel_GetBoundingBoxArray(s32, float *); extern void getModelInstanceTolerance(s32); extern void fn_8002F234(); extern void fn_802AB9E0(float); extern void fn_802AB9E4(void); extern void emitStunParticleInBox(void *, float *, float, float, float); extern void getUiCameraView(s32, void *); extern void buildUiViewFromVehicle(void *, int, int); extern void DrawList_getViewParams(void *, void *, void *, void *); extern void fn_80254938(void *, s32, s32, s32, s32, float, float); char *msg = gStringPool; Obj *o = (Obj *)arg0; char *src; char *dst; char ch; s32 count; s32 i; s32 cond; s32 found; s32 freeIdx; StringEntry **entries; StringEntry *entry; unsigned char *obj; float dt; Vec3 spA0; float sp40[28]; float sp28[6]; Vec3 sp18; s32 sp14, sp10, spC, sp8; float temp_f0, temp_f2, var_f1; register float var_f4; s32 isLive; unsigned int target; float a0, a9c; dt = farg0; lbl_8055F334 = dt; if (isTileCaptureActive() != 0) { dt = lbl_80563A04; lbl_8055F334 = dt; } if (*(s32 *)((u8 *)arg0 + 4) == 0) { lbl_8055F338 = lbl_8055F338 + dt; } if (sCurrentUiView != 0 && *(s32 *)((u8 *)arg0 + 4) == 0) { fn_80252F50(dt); } cond = 0; if (o->f30 != 0 && fn_8023659C() - *(float *)((u8 *)arg0 + 0x34) > lbl_80563A74) { cond = 1; } if (cond != 0 && (s8)o->n58[0] == 0) { o->f30 = 0; fn_801345D8(o->n58, 0x20, lbl_8055C128, o->n10); src = o->n10; dst = o->n38; count = 0x20; goto copyA; checkA: if (--count > 0) goto copyA; dst[-1] = 0; goto endA; copyA: ch = *src++; *dst++ = ch; if ((s8)ch != 0) goto checkA; endA: entries = (StringEntry **)lbl_80498E08; freeIdx = -1; i = 0; goto scanTest; scanBody: if (((unsigned int)__cntlzw((unsigned int)fn_8012D838((*entries)->id)) >> 5)) { freeIdx = i; goto scanNext; } if (stricmp((*entries)->name, o->n58) == 0) { entry = ((StringEntry **)lbl_80498E08)[i]; entry->refCount = entry->refCount + 1; found = 1; goto scanDone; } scanNext: entries++; i++; scanTest: if (i < lbl_8055F33C) goto scanBody; entry = ((StringEntry **)lbl_80498E08)[freeIdx]; src = o->n58; count = 0x20; dst = entry->name; goto copyB; checkB: if (--count > 0) goto copyB; dst[-1] = 0; goto endB; copyB: ch = *src++; *dst++ = ch; if ((s8)ch != 0) goto checkB; endB: if (fn_8012CC20(entry->id, entry) != 0) { entry->refCount = 1; found = 1; } else { Abend_Log(msg + 0x294, entry); dst = entry->name; src = sEmptyString; count = 0x20; goto copyC; checkC: if (--count > 0) goto copyC; dst[-1] = 0; goto endC; copyC: ch = *src++; *dst++ = ch; if ((s8)ch != 0) goto checkC; endC: entry->refCount = 0; found = 0; } scanDone: if (found == 0) { Abend_Log(msg + 0x2BC, o->n58); o->n58[0] = 0; } } else if ((s8)o->n58[0] != 0) { if ((s8)o->n58[0] == 0) { Abend_Log(msg + 0x2D8); isLive = 0; } else { entries = (StringEntry **)lbl_80498E08; i = 0; goto liveTest; liveBody: if (stricmp((*entries)->name, o->n58) == 0) { isLive = (fn_8012D838(((StringEntry **)lbl_80498E08)[i]->id) - 2) == 0; goto liveDone; } entries++; i++; liveTest: if (i < lbl_8055F33C) goto liveBody; isLive = 0; } liveDone: if (isLive != 0) { if ((s8)o->n78[0] != 0) { fn_80253824(*(void **)((u8 *)arg0 + 8)); entries = (StringEntry **)lbl_80498E08; i = 0; goto relTest; relBody: if (stricmp((*entries)->name, o->n78) == 0) { entry = ((StringEntry **)lbl_80498E08)[i]; if (--entry->refCount == 0) { fn_8012D3D8(entry->id); src = sEmptyString; count = 0x20; dst = entry->name; goto copyD; checkD: if (--count > 0) goto copyD; dst[-1] = 0; goto endD; copyD: ch = *src++; *dst++ = ch; if ((s8)ch != 0) goto checkD; endD: ; } goto relDone; } entries++; i++; relTest: if (i < lbl_8055F33C) goto relBody; } relDone: fn_80253510(*(void **)((u8 *)arg0 + 8), (unsigned char *)o->n38); ((void (*)(void *, int))fn_80255920)(arg0, (*(unsigned int *)((char *)fn_8001668C(o->n38, 0) + 0xA0) >> 2) & 1); if (sCurrentUiView != 0) { fn_80253104(*(s32 *)((u8 *)arg0 + 4), (char *)*(void **)((u8 *)arg0 + 8) + 0x45C); } src = o->n58; dst = o->n78; count = 0x20; goto copyE; checkE: if (--count > 0) goto copyE; dst[-1] = 0; goto endE; copyE: ch = *src++; *dst++ = ch; if ((s8)ch != 0) goto checkE; endE: obj = *(unsigned char **)((u8 *)arg0 + 8); o->n58[0] = 0; target = *(unsigned int *)((u8 *)arg0 + 0xC); o->n38[0] = 0; *(unsigned int *)(obj + 8) = target; *(unsigned int *)(obj + 0xC) = target; *(u8 *)((u8 *)arg0 + 0xDC) = *(u8 *)((u8 *)arg0 + 0xDD); } } if ((s8)o->n58[0] == 0) { obj = *(unsigned char **)((u8 *)arg0 + 8); if (obj[0] != 0 && o->f30 == 0) { target = *(unsigned int *)((u8 *)arg0 + 0xC); if (*(unsigned int *)(obj + 8) != target) { if (*(s32 *)(obj + 8) != 0) { temp_f0 = fn_8023659C(); var_f4 = lbl_80563A14; temp_f0 = ((temp_f0 - *(float *)(obj + 4)) - lbl_80563A04) / lbl_80563A20; if (var_f4 < temp_f0) {} else var_f4 = temp_f0; if (var_f4 > lbl_80563A04) {} else var_f4 = lbl_80563A04; var_f1 = lbl_80563A10; temp_f2 = lbl_80563A04 + (var_f4 * lbl_80563A14); if (temp_f2 < var_f1) { } else if (temp_f2 > lbl_80563A14) var_f1 = lbl_80563A14; else if (temp_f2 > lbl_80563A04) { var_f1 = lbl_80563A24 * temp_f2; temp_f0 = lbl_80563A28 * temp_f2; var_f1 = var_f1 * temp_f2; temp_f0 = temp_f0 * temp_f2; var_f1 = temp_f2 * var_f1; var_f1 = var_f1 + temp_f0; } else { var_f1 = lbl_80563A24 * temp_f2; temp_f0 = lbl_80563A28 * temp_f2; var_f1 = var_f1 * temp_f2; temp_f0 = temp_f0 * temp_f2; var_f1 = temp_f2 * var_f1; var_f1 = var_f1 - temp_f0; } *(s32 *)(obj + 0xC) = fn_80147C50(*(s32 *)(obj + 0xC), *(s32 *)(obj + 8), var_f1); } else { *(unsigned int *)(obj + 0xC) = target; } *(unsigned int *)(obj + 8) = target; *(float *)(obj + 4) = fn_8023659C(); } } } obj = *(unsigned char **)((u8 *)arg0 + 8); temp_f0 = *(float *)((u8 *)arg0 + 0x98) + dt; *(float *)((u8 *)arg0 + 0x98) = temp_f0; if (obj[0] == 0) { if (temp_f0 > lbl_80563A48) { float t = *(float *)((u8 *)arg0 + 0x9C); a0 = *(float *)((u8 *)arg0 + 0xA0) + lbl_80563A78 * dt; a9c = t + lbl_80563A64 * (lbl_80563A68 - t); *(float *)((u8 *)arg0 + 0xA0) = a0; *(float *)((u8 *)arg0 + 0x9C) = a9c; } fn_80254938(arg0, arg1, arg2, arg3, arg4, *(float *)((u8 *)arg0 + 0xA0), *(float *)((u8 *)arg0 + 0x9C)); return; } MRModel_GetBoundingBoxArray(*(s32 *)(obj + 0x10), sp28); getModelInstanceTolerance(*(s32 *)((char *)*(void **)((u8 *)arg0 + 8) + 0x10)); { float dy = sp28[3] - sp28[2]; float dx = sp28[1] - sp28[0]; float dz = sp28[5] - sp28[4]; fn_8002F234(dz * dz + (dx * dx + dy * dy)); } fn_8002F234(lbl_80563A80); if (*(s32 *)((u8 *)arg0 + 4) == 0) { void **list; float k = lbl_80563A88; float zero = lbl_80563A04; fn_802AB9E0(lbl_8055F338); list = lbl_80498E28; i = 0; while (i < lbl_8055F340) { if (*(u8 *)((char *)*list + 0x118) != 0) { sp18.x = zero; sp18.y = zero; sp18.z = zero; if (*(s32 *)((u8 *)arg0 + 0x120) == 0) { if (sCurrentUiView != 0) { getUiCameraView(i, sp40); } else { buildUiViewFromVehicle(sp40, *(s32 *)((u8 *)arg0 + 0xE4), (int)*(void **)((u8 *)arg0 + 8)); spA0.x = sp40[6] * k; spA0.y = sp40[7] * k; spA0.z = sp40[8] * k; sp18 = spA0; } } emitStunParticleInBox((char *)*(void **)((char *)*list + 8) + 0x598, &sp18.x, lbl_80563A14, lbl_80563A8C, lbl_80563A14); } list++; i++; } fn_802AB9E4(); } DrawList_getViewParams(&spC, &sp14, &sp10, &sp8); if (*(float *)((u8 *)arg0 + 0x98) > lbl_80563A48) { float t = *(float *)((u8 *)arg0 + 0x9C); a0 = *(float *)((u8 *)arg0 + 0xA0) + lbl_80563A78 * dt; a9c = t + lbl_80563A64 * (lbl_80563A68 - t); *(float *)((u8 *)arg0 + 0xA0) = a0; *(float *)((u8 *)arg0 + 0x9C) = a9c; } fn_80254938(arg0, arg1, arg2, arg3, arg4, *(float *)((u8 *)arg0 + 0xA0), *(float *)((u8 *)arg0 + 0x9C)); }
+void fn_80255D3C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, float farg0) { typedef struct { char name[0x20]; s32 id; s32 refCount; } StringEntry; typedef struct { float x, y, z; } Vec3; typedef struct { char pad0[0x10]; char n10[0x20]; u8 f30; char pad31[7]; char n38[0x20]; char n58[0x20]; char n78[0x20]; } Obj; extern void *gCarStreamRecords[]; extern s32 lbl_8055F33C; extern float lbl_8055F334, lbl_8055F338; extern float lbl_80563A04, lbl_80563A10, lbl_80563A14, lbl_80563A20, lbl_80563A24, lbl_80563A28; extern float lbl_80563A48, lbl_80563A74, lbl_80563A78, lbl_80563A88, lbl_80563A8C; extern double lbl_80563A80; extern char gStringPool[]; extern s32 isTileCaptureActive(void); extern float fn_8023659C(void); extern void fn_80252F50(float); extern void fn_801345D8(void *, int, const char *, ...); extern s32 fn_8012D838(s32); extern s32 fn_8012CC20(s32, void *); extern void fn_8012D3D8(s32); extern int stricmp(const char *, const char *); extern void Abend_Log(void *, ...); extern void fn_80253510(void *, unsigned char *); extern void *fn_8001668C(void *, int); extern void fn_80253104(s32, void *); extern s32 fn_80147C50(s32, s32, float); extern void MRModel_GetBoundingBoxArray(s32, float *); extern void getModelInstanceTolerance(s32); extern void fn_8002F234(); extern void fn_802AB9E0(float); extern void fn_802AB9E4(void); extern void emitStunParticleInBox(void *, float *, float, float, float); extern void getUiCameraView(s32, void *); extern void buildUiViewFromVehicle(void *, int, int); extern void DrawList_getViewParams(void *, void *, void *, void *); extern void fn_80254938(void *, s32, s32, s32, s32, float, float); char *msg = gStringPool; Obj *o = (Obj *)arg0; char *src; char *dst; char ch; s32 count; s32 i; s32 cond; s32 found; s32 freeIdx; StringEntry **entries; StringEntry *entry; unsigned char *obj; float dt; Vec3 spA0; float sp40[28]; float sp28[6]; Vec3 sp18; s32 sp14, sp10, spC, sp8; float temp_f0, temp_f2, var_f1; register float var_f4; s32 isLive; unsigned int target; float a0, a9c; dt = farg0; lbl_8055F334 = dt; if (isTileCaptureActive() != 0) { dt = lbl_80563A04; lbl_8055F334 = dt; } if (*(s32 *)((u8 *)arg0 + 4) == 0) { lbl_8055F338 = lbl_8055F338 + dt; } if (sCurrentUiView != 0 && *(s32 *)((u8 *)arg0 + 4) == 0) { fn_80252F50(dt); } cond = 0; if (o->f30 != 0 && fn_8023659C() - *(float *)((u8 *)arg0 + 0x34) > lbl_80563A74) { cond = 1; } if (cond != 0 && (s8)o->n58[0] == 0) { o->f30 = 0; fn_801345D8(o->n58, 0x20, lbl_8055C128, o->n10); src = o->n10; dst = o->n38; count = 0x20; goto copyA; checkA: if (--count > 0) goto copyA; dst[-1] = 0; goto endA; copyA: ch = *src++; *dst++ = ch; if ((s8)ch != 0) goto checkA; endA: entries = (StringEntry **)gCarStreamRecords; freeIdx = -1; i = 0; goto scanTest; scanBody: if (((unsigned int)__cntlzw((unsigned int)fn_8012D838((*entries)->id)) >> 5)) { freeIdx = i; goto scanNext; } if (stricmp((*entries)->name, o->n58) == 0) { entry = ((StringEntry **)gCarStreamRecords)[i]; entry->refCount = entry->refCount + 1; found = 1; goto scanDone; } scanNext: entries++; i++; scanTest: if (i < lbl_8055F33C) goto scanBody; entry = ((StringEntry **)gCarStreamRecords)[freeIdx]; src = o->n58; count = 0x20; dst = entry->name; goto copyB; checkB: if (--count > 0) goto copyB; dst[-1] = 0; goto endB; copyB: ch = *src++; *dst++ = ch; if ((s8)ch != 0) goto checkB; endB: if (fn_8012CC20(entry->id, entry) != 0) { entry->refCount = 1; found = 1; } else { Abend_Log(msg + 0x294, entry); dst = entry->name; src = sEmptyString; count = 0x20; goto copyC; checkC: if (--count > 0) goto copyC; dst[-1] = 0; goto endC; copyC: ch = *src++; *dst++ = ch; if ((s8)ch != 0) goto checkC; endC: entry->refCount = 0; found = 0; } scanDone: if (found == 0) { Abend_Log(msg + 0x2BC, o->n58); o->n58[0] = 0; } } else if ((s8)o->n58[0] != 0) { if ((s8)o->n58[0] == 0) { Abend_Log(msg + 0x2D8); isLive = 0; } else { entries = (StringEntry **)gCarStreamRecords; i = 0; goto liveTest; liveBody: if (stricmp((*entries)->name, o->n58) == 0) { isLive = (fn_8012D838(((StringEntry **)gCarStreamRecords)[i]->id) - 2) == 0; goto liveDone; } entries++; i++; liveTest: if (i < lbl_8055F33C) goto liveBody; isLive = 0; } liveDone: if (isLive != 0) { if ((s8)o->n78[0] != 0) { fn_80253824(*(void **)((u8 *)arg0 + 8)); entries = (StringEntry **)gCarStreamRecords; i = 0; goto relTest; relBody: if (stricmp((*entries)->name, o->n78) == 0) { entry = ((StringEntry **)gCarStreamRecords)[i]; if (--entry->refCount == 0) { fn_8012D3D8(entry->id); src = sEmptyString; count = 0x20; dst = entry->name; goto copyD; checkD: if (--count > 0) goto copyD; dst[-1] = 0; goto endD; copyD: ch = *src++; *dst++ = ch; if ((s8)ch != 0) goto checkD; endD: ; } goto relDone; } entries++; i++; relTest: if (i < lbl_8055F33C) goto relBody; } relDone: fn_80253510(*(void **)((u8 *)arg0 + 8), (unsigned char *)o->n38); ((void (*)(void *, int))fn_80255920)(arg0, (*(unsigned int *)((char *)fn_8001668C(o->n38, 0) + 0xA0) >> 2) & 1); if (sCurrentUiView != 0) { fn_80253104(*(s32 *)((u8 *)arg0 + 4), (char *)*(void **)((u8 *)arg0 + 8) + 0x45C); } src = o->n58; dst = o->n78; count = 0x20; goto copyE; checkE: if (--count > 0) goto copyE; dst[-1] = 0; goto endE; copyE: ch = *src++; *dst++ = ch; if ((s8)ch != 0) goto checkE; endE: obj = *(unsigned char **)((u8 *)arg0 + 8); o->n58[0] = 0; target = *(unsigned int *)((u8 *)arg0 + 0xC); o->n38[0] = 0; *(unsigned int *)(obj + 8) = target; *(unsigned int *)(obj + 0xC) = target; *(u8 *)((u8 *)arg0 + 0xDC) = *(u8 *)((u8 *)arg0 + 0xDD); } } if ((s8)o->n58[0] == 0) { obj = *(unsigned char **)((u8 *)arg0 + 8); if (obj[0] != 0 && o->f30 == 0) { target = *(unsigned int *)((u8 *)arg0 + 0xC); if (*(unsigned int *)(obj + 8) != target) { if (*(s32 *)(obj + 8) != 0) { temp_f0 = fn_8023659C(); var_f4 = lbl_80563A14; temp_f0 = ((temp_f0 - *(float *)(obj + 4)) - lbl_80563A04) / lbl_80563A20; if (var_f4 < temp_f0) {} else var_f4 = temp_f0; if (var_f4 > lbl_80563A04) {} else var_f4 = lbl_80563A04; var_f1 = lbl_80563A10; temp_f2 = lbl_80563A04 + (var_f4 * lbl_80563A14); if (temp_f2 < var_f1) { } else if (temp_f2 > lbl_80563A14) var_f1 = lbl_80563A14; else if (temp_f2 > lbl_80563A04) { var_f1 = lbl_80563A24 * temp_f2; temp_f0 = lbl_80563A28 * temp_f2; var_f1 = var_f1 * temp_f2; temp_f0 = temp_f0 * temp_f2; var_f1 = temp_f2 * var_f1; var_f1 = var_f1 + temp_f0; } else { var_f1 = lbl_80563A24 * temp_f2; temp_f0 = lbl_80563A28 * temp_f2; var_f1 = var_f1 * temp_f2; temp_f0 = temp_f0 * temp_f2; var_f1 = temp_f2 * var_f1; var_f1 = var_f1 - temp_f0; } *(s32 *)(obj + 0xC) = fn_80147C50(*(s32 *)(obj + 0xC), *(s32 *)(obj + 8), var_f1); } else { *(unsigned int *)(obj + 0xC) = target; } *(unsigned int *)(obj + 8) = target; *(float *)(obj + 4) = fn_8023659C(); } } } obj = *(unsigned char **)((u8 *)arg0 + 8); temp_f0 = *(float *)((u8 *)arg0 + 0x98) + dt; *(float *)((u8 *)arg0 + 0x98) = temp_f0; if (obj[0] == 0) { if (temp_f0 > lbl_80563A48) { float t = *(float *)((u8 *)arg0 + 0x9C); a0 = *(float *)((u8 *)arg0 + 0xA0) + lbl_80563A78 * dt; a9c = t + lbl_80563A64 * (lbl_80563A68 - t); *(float *)((u8 *)arg0 + 0xA0) = a0; *(float *)((u8 *)arg0 + 0x9C) = a9c; } fn_80254938(arg0, arg1, arg2, arg3, arg4, *(float *)((u8 *)arg0 + 0xA0), *(float *)((u8 *)arg0 + 0x9C)); return; } MRModel_GetBoundingBoxArray(*(s32 *)(obj + 0x10), sp28); getModelInstanceTolerance(*(s32 *)((char *)*(void **)((u8 *)arg0 + 8) + 0x10)); { float dy = sp28[3] - sp28[2]; float dx = sp28[1] - sp28[0]; float dz = sp28[5] - sp28[4]; fn_8002F234(dz * dz + (dx * dx + dy * dy)); } fn_8002F234(lbl_80563A80); if (*(s32 *)((u8 *)arg0 + 4) == 0) { void **list; float k = lbl_80563A88; float zero = lbl_80563A04; fn_802AB9E0(lbl_8055F338); list = lbl_80498E28; i = 0; while (i < lbl_8055F340) { if (*(u8 *)((char *)*list + 0x118) != 0) { sp18.x = zero; sp18.y = zero; sp18.z = zero; if (*(s32 *)((u8 *)arg0 + 0x120) == 0) { if (sCurrentUiView != 0) { getUiCameraView(i, sp40); } else { buildUiViewFromVehicle(sp40, *(s32 *)((u8 *)arg0 + 0xE4), (int)*(void **)((u8 *)arg0 + 8)); spA0.x = sp40[6] * k; spA0.y = sp40[7] * k; spA0.z = sp40[8] * k; sp18 = spA0; } } emitStunParticleInBox((char *)*(void **)((char *)*list + 8) + 0x598, &sp18.x, lbl_80563A14, lbl_80563A8C, lbl_80563A14); } list++; i++; } fn_802AB9E4(); } DrawList_getViewParams(&spC, &sp14, &sp10, &sp8); if (*(float *)((u8 *)arg0 + 0x98) > lbl_80563A48) { float t = *(float *)((u8 *)arg0 + 0x9C); a0 = *(float *)((u8 *)arg0 + 0xA0) + lbl_80563A78 * dt; a9c = t + lbl_80563A64 * (lbl_80563A68 - t); *(float *)((u8 *)arg0 + 0xA0) = a0; *(float *)((u8 *)arg0 + 0x9C) = a9c; } fn_80254938(arg0, arg1, arg2, arg3, arg4, *(float *)((u8 *)arg0 + 0xA0), *(float *)((u8 *)arg0 + 0x9C)); }
 #pragma pop
 
 #pragma scheduling on
