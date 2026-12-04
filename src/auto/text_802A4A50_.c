@@ -407,7 +407,7 @@ typedef void DrawTexturedQuad(f32, f32, f32, f32, s32, s32, s32, s32, s32);
 extern void PSVECCrossProduct(float *, float *, float *);
 extern float PSVECMag(float *);
 extern void Abend_Panic(const char *, ...);
-extern const char lbl_80349C48[];
+extern const char strDropletSourceTooSmall[];
 extern const char lbl_8055CBD0, lbl_8055CBD4, lbl_8055CBDC, lbl_8055CBE0;
 extern float lbl_80564860, lbl_80564864;
 #pragma scheduling invalid_target
@@ -443,7 +443,7 @@ extern "C" s32 readDropletSource(float *out, void *object) {
         Vec3 cross;
         PSVECCrossProduct(out + 6, out + 9, &cross.x);
         if (lbl_80564864 * PSVECMag(&cross.x) < lbl_80564860)
-            Abend_Panic(lbl_80349C48);
+            Abend_Panic(strDropletSourceTooSmall);
         return 1;
     }
     return 0;
