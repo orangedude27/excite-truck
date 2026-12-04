@@ -2199,31 +2199,35 @@ extern "C" void updateDebugViewer(void) {
     // One per-frame update of the "tedash.val" debug viewer: mode input, panel refresh and the mode label.
 #define uiFrame     lbl_8055FA48 /* the "tedash.val" UI object fn_802B8744() creates */
 #define viewMode    lbl_8055FA38 /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
+#define modelFlag   gDrawModelFlag   /* toggle for drawing the model overlay */
+#define modelHandle gDebugModelHandle /* the viewer's model instance, -1 when none */
     class UiFrame {
     public:
         virtual void v0();
-        virtual void *v1(const char *);
+        virtual void *getControl(const char *name);  /* +0x0C: the control's text object */
         virtual void v2();
         virtual void v3();
         virtual void v4();
-        virtual void v5();
+        virtual void finishFrame();                  /* +0x14: flush the frame */
     };
-    s32 scratch[12], label;
+    s32 viewMatrix[12], modeName;
     if (uiFrame != 0) {
         if ((u32)(viewMode - 2) <= 1U) fn_802B773C();
-        if ((u8)gDrawModelFlag != 0 && gDebugModelHandle != -1) DrawModelInstance(gDebugModelHandle);
-        fn_80230B5C(scratch); DrawList_loadMatrix(scratch);
+        if ((u8)modelFlag != 0 && modelHandle != -1) DrawModelInstance(modelHandle);
+        fn_80230B5C(viewMatrix); DrawList_loadMatrix(viewMatrix);
         setCameraProjection(lbl_80564CA0, lbl_80564C70, lbl_80564CA4);
         fn_802B86F8(); fn_802B676C();
         if (viewMode != 2 && viewMode != 3) fn_802B6804();
         switch (viewMode) { case 0: fn_802B7D4C(); break; case 1: fn_802B69FC(); break; case 2: fn_802B7D1C(); break; case 3: fn_802B7CF0(); break; }
-        label = fn_802B5B18(viewMode % 4);
-        formatDebugTextEntry(((UiFrame *)uiFrame)->v1(strModeButton), (const char *)label);
-        ((UiFrame *)uiFrame)->v5();
+        modeName = fn_802B5B18(viewMode % 4);
+        formatDebugTextEntry(((UiFrame *)uiFrame)->getControl(strModeButton), (const char *)modeName);
+        ((UiFrame *)uiFrame)->finishFrame();
         fn_8001123C(0); fn_80011A2C();
     }
 #undef uiFrame
 #undef viewMode
+#undef modelFlag
+#undef modelHandle
 }
 #pragma cplusplus reset
 extern char lbl_8055FA59;
