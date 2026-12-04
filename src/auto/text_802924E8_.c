@@ -258,7 +258,7 @@ typedef struct ChunkSys {
 /* One row of the chunk-system cache (lbl_804B4168), as fn_80292EC0 walks it,
  * fn_80292F40 fills it and fn_80292FB4 releases it. */
 typedef struct ChunkCacheEntry {
-    char name[0x10];  /* +0x00 the name it was requested under (fn_802929F8) */
+    char name[0x10];  /* +0x00 the name it was requested under (getChunkSys) */
     void *system;     /* +0x10 the ChunkSys fn_802928D4 built for it */
     s32 refCount;     /* +0x14 how many hold it; 0 frees it (fn_80292B48) */
 } ChunkCacheEntry;
@@ -325,7 +325,7 @@ extern char lbl_8055C968;
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" int fn_802929F8(const char *name, int unused) {
+extern "C" int getChunkSys(const char *name, int unused) {
     class Object {
     public:
         virtual void v0();

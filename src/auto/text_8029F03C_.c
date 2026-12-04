@@ -56,7 +56,7 @@ extern int stricmp(const char *, const char *);
 
 extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
 extern int fn_8028E3F4(void);
-extern int fn_802929F8(void);
+extern int getChunkSys(void);
 extern int fn_8029F3BC(unsigned char *);
 extern char lbl_8034983C[];
 extern char lbl_80349848[];
@@ -423,7 +423,7 @@ extern "C" void fn_8029F5C8(void *out, unsigned char *config) {
     Obj *configObj = (Obj *)config;
     if (((int (*)(unsigned char *, int))fn_8029F510)((unsigned char *)out, (int)config) != 0) {
         configObj->set((const char *)&lbl_8034983C);
-        *(int *)((char *)out + 4) = fn_802929F8();
+        *(int *)((char *)out + 4) = getChunkSys();
         *(float *)((char *)out + 8) = configObj->getFloat(0.0f, (const char *)&lbl_8055CAE8);
     } else {
         *(int *)((char *)out + 4) = 0;
