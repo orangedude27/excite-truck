@@ -1091,7 +1091,7 @@ extern "C" void fn_80219660(void *arg0) {
 #pragma scheduling on
 #pragma pop
 
-extern "C" void fn_8022AC1C(s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *);
+extern "C" void screenToViewportRect(s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *);
 extern "C" void updateWidgetBounds(void *arg0) {
     /* Recompute this label/widget's bounds from its layout data and update its position/size. */
     s32 left;
@@ -1103,7 +1103,7 @@ extern "C" void updateWidgetBounds(void *arg0) {
     s32 rightEdge;
     s32 bottomEdge;
 
-    fn_8022AC1C(*(s32 *)((u8 *)arg0 + 0x250), ((VfObj *)arg0)->vf32(),
+    screenToViewportRect(*(s32 *)((u8 *)arg0 + 0x250), ((VfObj *)arg0)->vf32(),
         *(s32 *)((u8 *)arg0 + 0x244) + *(s32 *)((u8 *)arg0 + 4),
         *(s32 *)((u8 *)arg0 + 0x248) + *(s32 *)((u8 *)arg0 + 8),
         &left, &top, &right, &bottom);
@@ -2366,7 +2366,7 @@ struct TextReadoutWidget {
     s32 scrollX;         /* 0x244: how far the text is scrolled out to the left */
     s32 scrollY;         /* 0x248: ... and out to the top */
     s32 _24C;            /* 0x24C: base widget field (fn_80219568 sets it) */
-    s32 style;           /* 0x250: text style/handle fn_8022AC1C draws with */
+    s32 style;           /* 0x250: text style/handle screenToViewportRect draws with */
     f32 scale;           /* 0x254: multiplies the watched value */
     f32 offset;          /* 0x258: added to the scaled value */
     void *value;         /* 0x25C: the watched value this readout shows */

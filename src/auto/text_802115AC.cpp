@@ -233,7 +233,7 @@ extern "C" char lbl_8055B820;
 extern "C" s32 fn_80214FE0(s32, s32, s32, s32);
 extern "C" s32 fn_80206430(void);
 extern "C" s32 drawTextIntArgs(s32, s32, s32, s32, s32, s32, s32, s32, s32, float);
-extern "C" s32 fn_8022AC1C(s32, s32, s32, s32, s32, s32, s32, s32);
+extern "C" s32 screenToViewportRect(s32, s32, s32, s32, s32, s32, s32, s32);
 extern float lbl_80563450;
 extern "C" float fn_80209028(void);
 extern "C" int lbl_8055EF5C;
@@ -2586,7 +2586,7 @@ extern "C" void fn_80215504(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, 
 #pragma scheduling on
 extern "C" void fn_80215544(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     /* Forward screen-space query args using the two context handles stored at +4 and +8. */
-    fn_8022AC1C(*(s32 *)((char *)arg0 + 8), *(s32 *)((char *)arg0 + 4), arg1, arg2, arg3, arg4, arg5, arg6);
+    screenToViewportRect(*(s32 *)((char *)arg0 + 8), *(s32 *)((char *)arg0 + 4), arg1, arg2, arg3, arg4, arg5, arg6);
 }
 
 /* Fixed value 4 returned by this class's no-argument virtual getter. */

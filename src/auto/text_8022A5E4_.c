@@ -379,7 +379,7 @@ void fn_8022ABC8(void *font, const char *text, int length) {
 #pragma scheduling on
 extern void fn_8022ACFC(int, char *, float *, float *, float *, float *, float, float);
 __declspec(section ".sdata2") extern double lbl_80563590;
-void fn_8022AC1C(int unused0, char *unused1, int screenX, int screenY, int *outLeft, int *outTop, int *outRight, int *outBottom) {
+void screenToViewportRect(int unused0, char *unused1, int screenX, int screenY, int *outLeft, int *outTop, int *outRight, int *outBottom) {
     /* Convert screen coordinates to viewport rect (left, top, right, bottom) via fn_8022ACFC. */
     float left, top, right, bottom;
     float fx = (float)screenX;
