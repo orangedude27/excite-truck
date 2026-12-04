@@ -221,7 +221,7 @@ void fn_80004AB8(u32 initId) DECOMP_DONT_INLINE {
     }
 }
 
-void fn_80004ACC(void) DECOMP_DONT_INLINE {
+void LoadInitTableResources(void) DECOMP_DONT_INLINE {
     /* Walk the null-terminated init-id table, handling each non-zero id and queueing its resource TOC load. */
 #define sInitTable lbl_802FAFA0
     u32 *initEntry;
@@ -302,7 +302,7 @@ int fn_80004D64(char* args) {
        audio/DSP, game modules, then registers scene/callback handlers and finalizes setup. */
     void* menuData = lbl_802FAEA0;
     KERNEL_GetTimeMs();
-    fn_80004ACC();
+    LoadInitTableResources();
     fn_8012E81C((char*)menuData + 0x90);
     fn_80133024();
     fn_802C2AA8(lbl_80558900);
