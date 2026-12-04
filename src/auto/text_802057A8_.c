@@ -83,7 +83,6 @@ void fn_802057A8(int arg0, int arg1, float arg2, float arg3, float arg4, float a
   local.coords[1] *= temp_f7;
   ((void (*)(int, int, float, float, float, float, float, float, float)) fn_802C8E00)(arg0, arg1, local.coords[0], local.coords[1], local.coords[2], arg4, arg5, temp_f6, temp_f7);
 }
-#pragma scheduling on
 /* Initializes/configures a set of 8 parameter entries via fn_802057A8 using constant float globals (-1, 0, 1, 0.005, 0.995), bracketed by setup/teardown calls to fn_802C8CBC/DBC/E48/D74. */
 void fn_80205850(void) {
     fn_802C8CBC(-1);
