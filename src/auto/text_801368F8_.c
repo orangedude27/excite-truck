@@ -282,7 +282,7 @@ extern void fn_8013776C(void*);
 #pragma scheduling invalid_target
 extern "C" void *fn_801B2ED0(int);
 extern "C" void fn_8013776C(void*);
-extern "C" void fn_80136F08(void *arg0) {
+extern "C" void refreshProxerTable(void *arg0) {
     struct Dummy {
         virtual void v0();
         virtual void v1();
