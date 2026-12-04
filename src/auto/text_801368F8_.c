@@ -282,60 +282,64 @@ extern void fn_8013776C(void*);
 #pragma scheduling invalid_target
 extern "C" void *fn_801B2ED0(int);
 extern "C" void fn_8013776C(void*);
-extern "C" void refreshProxerTable(void *arg0) {
-    struct Dummy {
+extern "C" void refreshProxerTable(Proxer *proxer) {
+    /* A car's deity slot (fn_801B2ED0 -> getDeitySlot) exposes its car object
+     * through vtable slot 6; that object carries x/z at +0x60/+0x68 and vx/vz at
+     * +0x118/+0x120. */
+    struct DeitySlot {
         virtual void v0();
         virtual void v1();
         virtual void v2();
         virtual void v3();
         virtual void v4();
         virtual void v5();
-        virtual void *v6();
+        virtual void *getCarObject();
     };
-    void *entry;
-    int index;
-    int entryCount;
-    int pairCount;
-    int pairOffset;
-    int pairIndex;
+    ProxRow *row;
+    s32 carIndex;
+    s32 carCount;
+    s32 pairCount;
+    s32 pairOffset;
+    s32 pairIndex;
 
-    /* Copies per-entry data from fn_801B2ED0(index)->v6() and recomputes all pairwise deltas. */
-    index = 0;
-    while (index < *(int*)arg0) {
-        int stride = *(int*)((char*)arg0 + 0xC);
-        entry = (char*)*(void**)((char*)arg0 + 0x10) + index * stride;
-        void *obj = fn_801B2ED0(index);
-        obj = ((Dummy*)obj)->v6();
-        *(float*)entry = *(float*)((char*)obj + 0x60);
-        *(float*)((char*)entry + 4) = *(float*)((char*)obj + 0x68);
-        *(float*)((char*)entry + 8) = *(float*)((char*)obj + 0x118);
-        *(float*)((char*)entry + 0xC) = *(float*)((char*)obj + 0x120);
-        *((unsigned char*)entry + 0x16) = 1;
-        index++;
+    /* Copy each car's position and velocity into its ProxRow, mark the row's
+     * state byte, then recompute every ProxPair's dx/dz/dSpeed/dVelocity deltas
+     * and squared distance from the refreshed rows. */
+    carIndex = 0;
+    while (carIndex < proxer->carCount) {
+        s32 rowStride = proxer->rowStride;
+        row = (ProxRow *)((char *)proxer->rows + carIndex * rowStride);
+        void *carObject = ((DeitySlot *)fn_801B2ED0(carIndex))->getCarObject();
+        row->x = *(f32 *)((char *)carObject + 0x60);
+        row->z = *(f32 *)((char *)carObject + 0x68);
+        row->speed = *(f32 *)((char *)carObject + 0x118);
+        row->velocity = *(f32 *)((char *)carObject + 0x120);
+        row->state = 1;
+        carIndex++;
     }
-    entryCount = *(int*)arg0;
-    pairCount = entryCount * (entryCount - 1) / 2;
+    carCount = proxer->carCount;
+    pairCount = carCount * (carCount - 1) / 2;
     pairIndex = 0;
     pairOffset = 0;
     while (pairIndex < pairCount) {
-        void *p;
-        void *a;
-        void *b;
-        int stride;
-        void *base;
-        void *pair;
+        ProxPair *pairCheck;
+        ProxRow *rowA;
+        ProxRow *rowB;
+        s32 rowStride;
+        ProxRow *rows;
+        ProxPair *pair;
 
-        stride = *(int*)((char*)arg0 + 0xC);
-        pair = (char*)*(void**)((char*)arg0 + 8) + pairOffset;
-        base = *(void**)((char*)arg0 + 0x10);
-        a = (char*)base + *(int*)((char*)pair + 0xC) * stride;
-        b = (char*)base + *(int*)((char*)pair + 0x14) * stride;
-        *(float*)((char*)pair + 0x24) = *(float*)((char*)b + 8) - *(float*)((char*)a + 8);
-        *(float*)((char*)pair + 0x28) = *(float*)((char*)b + 0xC) - *(float*)((char*)a + 0xC);
-        p = (char*)*(void**)((char*)arg0 + 8) + pairOffset;
-        *(float*)((char*)p + 0x1C) = *(float*)((char*)b + 0) - *(float*)((char*)a + 0);
-        *(float*)((char*)p + 0x20) = *(float*)((char*)b + 4) - *(float*)((char*)a + 4);
-        fn_8013776C((char*)*(void**)((char*)arg0 + 8) + pairOffset);
+        rowStride = proxer->rowStride;
+        pair = (ProxPair *)((char *)proxer->pairs + pairOffset);
+        rows = proxer->rows;
+        rowA = (ProxRow *)((char *)rows + pair->indexA * rowStride);
+        rowB = (ProxRow *)((char *)rows + pair->indexB * rowStride);
+        pair->dSpeed = rowB->speed - rowA->speed;
+        pair->dVelocity = rowB->velocity - rowA->velocity;
+        pairCheck = (ProxPair *)((char *)proxer->pairs + pairOffset);
+        pairCheck->dx = rowB->x - rowA->x;
+        pairCheck->dz = rowB->z - rowA->z;
+        fn_8013776C((char *)proxer->pairs + pairOffset);
         pairOffset += 0x2C;
         pairIndex++;
     }
