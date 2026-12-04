@@ -559,7 +559,7 @@ extern "C" void UiGroup_NotifyHovered(void *menuGroup) {
 #pragma cplusplus off
 
 #pragma cplusplus on
-extern "C" void fn_80217854(void *menuGroup) {
+extern "C" void UiGroup_NotifyHoveredAlt(void *menuGroup) {
     class Dummy_80217854 {
     public:
         virtual void m0();

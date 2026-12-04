@@ -330,7 +330,7 @@ extern s32 PumpAndPopPointerEvent(void *);
 extern s32 sScreenWidth, sScreenHeight;
 extern f32 sPointerScaleWidth, sPointerScaleHeight;
 extern void UiGroup_PointerUp(void *,s32,s32), UiGroup_PointerUpAlt(void *,s32,s32), UiGroup_PointerDown(void *,s32,s32), UiGroup_PointerPress(void *,s32,s32), UiGroup_PointerMove(void *,s32,s32);
-extern void UiGroup_NotifyHovered(void *), fn_80217854(void *);
+extern void UiGroup_NotifyHovered(void *), UiGroup_NotifyHoveredAlt(void *);
 extern s32 isInputPending(void), readLatestKey(void);
 extern void fn_80217874(void *,u16);
 s32 processUiInput(void) {
@@ -350,7 +350,7 @@ s32 processUiInput(void) {
             case 3: UiGroup_PointerPress(sPrimaryUiGroup, x, y); break;
             case 4: UiGroup_PointerMove(sPrimaryUiGroup, x, y); break;
             case 7: UiGroup_NotifyHovered(sPrimaryUiGroup); break;
-            case 8: fn_80217854(sPrimaryUiGroup); break;
+            case 8: UiGroup_NotifyHoveredAlt(sPrimaryUiGroup); break;
             }
         }
     }
