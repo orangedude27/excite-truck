@@ -167,23 +167,53 @@ extern "C" int fn_80297D90(void *out, int value) {
     return 0;
 }
 
-extern "C" void fn_80297DC8(void* arg0) {
-    float f0=lbl_805645B4,f1=lbl_805645B0,f2=lbl_805645AC,f3=lbl_805645A8,f4=lbl_805645A4,f5=lbl_805645A0,f6=lbl_8056459C,f7=lbl_80564598,f8=lbl_80564594,f9=lbl_80564590;
-    float tmpA[3], tmpB[3];
-    int enabled = 1;
-    int flags = 0xC0;
-    int stride = 0x40;
-    int mode = 2;
-    *(int*)((char*)arg0+4)=flags; *(float*)((char*)arg0+8)=f9; *(float*)((char*)arg0+0xC)=f8; *(int*)arg0=enabled;
-    tmpA[0]=f7; tmpA[1]=f8; tmpA[2]=f7;
-    *(float*)((char*)arg0+0x10)=tmpA[0]; *(float*)((char*)arg0+0x14)=tmpA[1]; *(float*)((char*)arg0+0x18)=tmpA[2];
-    tmpB[0]=f9; tmpB[1]=f9; tmpB[2]=f9;
-    *(float*)((char*)arg0+0x1C)=tmpB[0]; *(float*)((char*)arg0+0x20)=tmpB[1]; *(float*)((char*)arg0+0x24)=tmpB[2];
-    *(float*)((char*)arg0+0x28)=f6; *(float*)((char*)arg0+0x30)=f5; *(float*)((char*)arg0+0x50)=f9;
-    *(float*)((char*)arg0+0x54)=f4; *(float*)((char*)arg0+0x58)=f3; *(float*)((char*)arg0+0x5C)=f2;
-    *(float*)((char*)arg0+0x70)=f1; *(float*)((char*)arg0+0x68)=f1; *(float*)((char*)arg0+0x60)=f1;
-    *(float*)((char*)arg0+0x74)=f0; *(float*)((char*)arg0+0x6C)=f0; *(float*)((char*)arg0+0x64)=f0;
-    *(float*)((char*)arg0+0x80)=f9; *(int*)((char*)arg0+0x84)=stride; *(unsigned char*)((char*)arg0+0x88)=enabled; *(int*)((char*)arg0+0x44)=mode; *(unsigned char*)((char*)arg0+0x89)=enabled;
+extern "C" void fn_80297DC8(void *arg0)
+{
+  float f0 = lbl_805645B4;
+  float f1 = lbl_805645B0;
+  float f2 = lbl_805645AC;
+  float f3 = lbl_805645A8;
+  float f4 = lbl_805645A4;
+  float f5 = lbl_805645A0;
+  float f6 = lbl_8056459C;
+  float f7 = lbl_80564598;
+  float f8 = lbl_80564594;
+  float f9 = lbl_80564590;
+  float tmpA[3];
+  float tmpB[3];
+  *((int *) (((char *) arg0) + 4)) = 0xC0;
+  *((float *) (((char *) arg0) + 8)) = f9;
+  *((float *) (((char *) arg0) + 0xC)) = f8;
+  *((int *) arg0) = 1;
+  tmpA[0] = f7;
+  tmpA[1] = f8;
+  tmpA[2] = f7;
+  *((float *) (((char *) arg0) - ((unsigned short) -0x10))) = tmpA[0];
+  *((float *) (((char *) arg0) + 0x14)) = tmpA[1];
+  *((float *) (((char *) arg0) + 0x18)) = tmpA[2];
+  tmpB[0] = f9;
+  tmpB[1] = f9;
+  tmpB[2] = f9;
+  *((float *) (((char *) arg0) + 0x1C)) = tmpB[0];
+  *((float *) (((char *) arg0) + 0x20)) = tmpB[1];
+  *((float *) (((char *) arg0) + 0x24)) = tmpB[2];
+  *((float *) (((char *) arg0) + 0x28)) = f6;
+  *((float *) (((char *) arg0) + 0x30)) = f5;
+  *((float *) (((char *) arg0) + 0x50)) = f9;
+  *((float *) (((char *) arg0) + 0x54)) = f4;
+  *((float *) (((char *) arg0) + 0x58)) = f3;
+  *((float *) (((char *) arg0) + 0x5C)) = f2;
+  *((float *) (((char *) arg0) + 0x70)) = f1;
+  *((float *) (((char *) arg0) + 0x68)) = f1;
+  *((float *) (((char *) arg0) + 0x60)) = f1;
+  *((float *) (((char *) arg0) + 0x74)) = f0;
+  *((float *) (((char *) arg0) + 0x6C)) = f0;
+  *((float *) (((char *) arg0) + 0x64)) = f0;
+  *((float *) (((char *) arg0) + 0x80)) = f9;
+  *((int *) (((char *) arg0) + 0x84)) = 0x40;
+  *((unsigned char *) (((char *) arg0) + 0x88)) = 1;
+  *((int *) (((char *) arg0) + 0x44)) = 2;
+  *((unsigned char *) (((char *) arg0) + 0x89)) = 1;
 }
 
     extern "C" void* fn_8028E61C(void*);
@@ -974,8 +1004,7 @@ extern "C" void fn_80299544(void *arg0)
       val = (f5 < val) ? (f5) : (val);
       val = (val > f4) ? (val) : (f4);
       *((float *) (p + 0x3C)) = val;
-      float rounded = (float)val;
-      if (((int) (f2 * rounded)) < 1)
+      if (((int) (f2 * ((float) val))) < 1)
       {
         *((int *) (p + 0x34)) = 0;
       }
@@ -2283,49 +2312,59 @@ extern "C" void fn_8029B43C(void*, void*, unsigned char, float, float, float, fl
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-extern "C" void fn_8029B824(void *arg0) {
-    int value;
-    char *item;
-    int i;
-    char *entry;
-    void *info;
-    int count;
-    int j;
-    void *object;
-    float scale;
-    float az;
-    float x, y, z;
-    volatile float scratch[12];
-    entry = (char *)arg0;
-    item = (char *)arg0;
-    i = 0;
-    while (i < fn_80287B14()) {
-        if (*(unsigned char *)(entry + 0x35) != 0) {
-            info = fn_80288208(i);
-            count = *(int *)((char *)info + 0x24);
-            j = 0;
-            while (j < count) {
-                object = fn_80288060(info, j);
-                value = fn_80287B24(i);
-                fn_801BFD34(item + 0x24, (char *)object + 0x24, value);
-                fn_80015B20(item, object, value);
-                scale = *(float *)(entry + 0x30);
-                az = *(float *)(item + 0x14) * scale;
-                x = *(float *)(item + 0x24) + *(float *)(item + 0x0C) * scale;
-                z = *(float *)(item + 0x2C) + az;
-                y = *(float *)(item + 0x28) + *(float *)(item + 0x10) * scale;
-                scratch[6] = x;
-                scratch[1] = y;
-                scratch[5] = z;
-                fn_8029B43C(arg0, entry, *(unsigned char *)(entry + 0x34), scale,
-                            az, y, x, *(float *)(item + 0x0C) * scale);
-                ++j;
-            }
-        }
-        entry += 0x38;
-        item += 0x38;
-        ++i;
+extern "C" void fn_8029B824(void *arg0)
+{
+  int value;
+  char *item;
+  int i;
+  char *entry;
+  void *info;
+  int count;
+  int j;
+  void *object;
+  float scale;
+  float az;
+  float x;
+  float y;
+  float z;
+  volatile float scratch[12];
+  entry = (char *) arg0;
+  item = (char *) arg0;
+  i = 0;
+  while (i < fn_80287B14())
+  {
+  unsigned char temp;
+    temp = *((unsigned char *) (entry + 0x35));
+    if (temp != 0)
+    {
+      info = fn_80288208(i);
+      count = *((int *) (((char *) info) + 0x24));
+      j = 0;
+      while (j < count)
+      {
+        object = fn_80288060(info, j);
+        value = fn_80287B24(i);
+        fn_801BFD34(item + 0x24, ((char *) object) + 0x24, value);
+        fn_80015B20(item, object, value);
+        scale = *((float *) (entry + 0x30));
+        az = (*((float *) (item + 0x14))) * scale;
+        x = (*((float *) (item + 0x24))) + ((*((float *) (item + 0x0C))) * scale);
+        z = (*((float *) (item + 0x2C))) + az;
+        y = (*((float *) (item + 0x28))) + ((*((float *) (item + 0x10))) * scale);
+        scratch[6] = x;
+        scratch[5] = z;
+        scratch[1] = y;
+                fn_8029B43C(arg0, entry, *((unsigned char *) (entry + 0x34)), scale, az, y, x, (*((float *) (item + 0x0C))) * scale);
+
+        ++j;
+      }
+
     }
+    entry += 0x38;
+    item += 0x38;
+    ++i;
+  }
+
 }
 #pragma pop
 /* Allocates and constructs the BackfireMan (0x1FC bytes, tagged "ExhaustTorchMan"): initializes its ExhaustTorchMan, stores it, registers fn_8029BFF8 on event slot 4, resets per-track backfire state, and returns the BackfireMan. */
