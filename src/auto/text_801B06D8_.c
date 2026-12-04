@@ -1523,12 +1523,10 @@ void fn_801B2320(void) {
 }
 
 void fn_801B234C(f32 deadline) {
-    #define sDeadline      lbl_8055E6A4 /* time at which the scheduled event fires */
-    #define sDeadlineArmed lbl_8055E6A0 /* 1 while that deadline is active */
-    sDeadline = deadline;
-    sDeadlineArmed = 1;
-    #undef sDeadline
-    #undef sDeadlineArmed
+    /* Arm the scheduled race-start deadline: record the time at which the
+     * scheduled event fires and mark the deadline as active. */
+    lbl_8055E6A4 = deadline;
+    lbl_8055E6A0 = 1;
 }
 
 void fn_801B235C(void) {
