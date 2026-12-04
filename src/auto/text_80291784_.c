@@ -243,7 +243,7 @@ void fn_80291B14(void *worldPos, float depth)
   }
       *((unsigned char *) (lbl_804B4010 + 0x14)) = visible;
   }
-#pragma scheduling 750
+#pragma scheduling on
 #pragma opt_common_subs off
 void fn_80291B9C(void *arg0, float *__restrict arg1, float arg2) {
     float c = arg1[2];
