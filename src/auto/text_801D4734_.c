@@ -3790,12 +3790,6 @@ int fn_801D873C(int object) {
 #pragma cplusplus on
 #pragma push
 #pragma scheduling invalid_target
-/* Frame update of a SurfaceChange_ASE action (fn_801D873C puts it into state 2):
- * once "delay" seconds have gone by since it started, hand its surface type to
- * every target of the +0x24 list - each target gets the override its record
- * holds with it - and mark the action applied; once "holdTime" seconds more have
- * gone by, give every target the surface type its record saved with the
-    * override cleared again and put the action back to idle. */
 extern "C" void updateSurfaceChangeAse(void *actionArg) {
     /* A target of the action; the two leading virtual slots are the destructor
      * pair, so the effect's two entries are the 6th (surface type) and the 9th
