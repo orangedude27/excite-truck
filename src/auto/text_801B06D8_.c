@@ -18,7 +18,7 @@ extern u8 lbl_8055E698;
 extern s32 lbl_8055E69C;
 extern s32 lbl_8055E67C;
 extern s32 sRaceActiveFlag;
-extern u8 lbl_8055E691;
+extern u8 sArenaEventEnabled;
 extern u8 lbl_8055E692;
 extern void *getDeitySlot(s32);
 extern s32 fn_80128668(void);
@@ -1402,7 +1402,7 @@ extern "C" void fn_801B2024(void *arg0) {
     flags = *(u32 *)((u8 *)arg0 + 4);
     modeIndex = (flags >> 8) & 1;
     lbl_8055E690 = modeIndex;
-    lbl_8055E691 = (flags >> 9) & 1;
+    sArenaEventEnabled = (flags >> 9) & 1;
     itemCount = *fn_801769D8(modeIndex);
     sDeitySlotCount = (void *)itemCount;
     lbl_8055E67C = 0;
@@ -1579,7 +1579,7 @@ void updateGreenFlag(void) {
                 resetOffset += 0x80;
                 resetIndex++;
             }
-            if (lbl_8055E691) {
+            if (sArenaEventEnabled) {
                 activateArenaEventMaster();
             }
         }
@@ -1940,7 +1940,7 @@ extern "C" void fillRaceStateSnapshot(void *raceState) {
     ((Header *)raceState)->progressSnapshot = fn_801B307C();
     *(s32 *)((u8 *)raceState + 0x564) = fn_801B2F40(0);
     raceActiveFlag = sRaceActiveFlag;
-    if (lbl_8055E691)
+    if (sArenaEventEnabled)
         raceActiveFlag = 0;
     *(s32 *)((u8 *)raceState + 0x574) = raceActiveFlag;
     *(s32 *)((u8 *)raceState + 0x578) = raceActiveFlag;
