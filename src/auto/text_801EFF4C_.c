@@ -186,7 +186,7 @@ extern "C" void readWheelModDimensions(void *out, void *source) {
 }
 
 /* --- wheel mod LOD table -------------------------------------------------
- * A "detached wheel" record (0x138 bytes, looked up by name in fn_801F09FC)
+ * A "detached wheel" record (0x138 bytes, looked up by name in getOrCreateWheelMod)
  * keeps up to 8 level-of-detail entries at 0x28 and how many it found at 0xE8.
  * initWheelMod loads a record out of a .mod resource; readWheelModLods below reads
  * its lod0..lod7 parameters, each written "<distance> <flag>" ("12.5 y").
@@ -210,7 +210,7 @@ typedef struct WheelModLod {
 } WheelModLod;
 
 typedef struct WheelMod {
-    /* 0x00 */ char name[0x10];       /* the wheel's name, fn_801F09FC's key */
+    /* 0x00 */ char name[0x10];       /* the wheel's name, getOrCreateWheelMod's key */
     /* 0x10 */ int slowRemapGroup;    /* model group of the slow_remap models */
     /* 0x14 */ int fastRemapGroup;    /* model group of the fast_remap models */
     /* 0x18 */ float tireRadius;      /* "tire_diameter" in inches, halved into metres */
@@ -551,7 +551,7 @@ extern int lbl_8055EBF0;
 int stricmp(const char *, const char *);
 void initWheelMod(int, const char *);
 #pragma scheduling invalid_target
-int fn_801F09FC(const char *name) {
+int getOrCreateWheelMod(const char *name) {
     int offset = 0;
     int i = 0;
     /* Look up a wheel mod by name in the detached wheel table; create and initialize if missing. */
@@ -691,11 +691,11 @@ int fn_801F0CC4(int unused)
   lbl_8055EBF0 = 0;
 }
 #pragma pop
-int fn_801F09FC(const char *);
+int getOrCreateWheelMod(const char *);
 void fn_801F1878(void *);
 #pragma dont_inline on
 int fn_801F0DC0(int arg0, int arg1, int arg2, int arg3) {
-    int result = fn_801F09FC((const char *)arg1);
+    int result = getOrCreateWheelMod((const char *)arg1);
     *(int *)(arg0 + 4) = 0;
     *(int *)(arg0 + 0) = result;
     *(int *)(arg0 + 8) = arg2;
@@ -725,7 +725,7 @@ extern float lbl_80562F1C;
 #pragma dont_inline on
 int fn_801F0E88(int arg0, int arg1) {
     /* Initialize a wheel instance for an unregistered/detached wheel mod. */
-    int mod = fn_801F09FC((const char *)arg1);
+    int mod = getOrCreateWheelMod((const char *)arg1);
     float zero = lbl_80562F1C;
     float one = lbl_80562F18;
 
