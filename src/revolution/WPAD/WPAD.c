@@ -3341,7 +3341,7 @@ BOOL WPADShutdownHandler(BOOL final, s32 event) {
             case OS_SD_EVENT_LAUNCH_APP:
                 if (_reset == 0) {
                     _reset = 1;
-                    fn_80073EA4();
+                    bta_dm_post_request();
                     OSCancelAlarm(&_managerAlarm);
                     fn_8006ADC4(NULL);
                     fn_8006A81C();
@@ -3629,7 +3629,7 @@ void fn_8005ED8C(void) {
 void fn_8005EE20(void) {
     if (lbl_8055DC05 == 0) {
         lbl_8055DC05 = 1;
-        fn_80073EA4();
+        bta_dm_post_request();
         OSCancelAlarm(&lbl_8038F4C0);
         fn_8006ADC4(0);
         fn_8006A81C();

@@ -1419,7 +1419,7 @@ u8 fn_80068F94(void) {
 s32 fn_80069178(void) {
     s32 status;
     BOOL interrupts;
-    register u8 *device_info;
+    register const u8 *device_info;
     register const u8 *record;
     register u8 count;
     register s32 index;
@@ -1445,17 +1445,17 @@ s32 fn_80069178(void) {
         idx = (u8)index;
         if (idx < 0) goto high_record;
         if (idx >= 0xA) goto high_record;
-        record = device_info + idx * 0x60 + 0x64;
+        record = (void *) ((idx * 0x60 + 0x64) + (s32) device_info);
         goto selected_record;
     high_record:
-        record = device_info + ((u8)index - 0xA) * 0x60 + 0x424;
+        record = (void *) ((((u8)index - 0xA) * 0x60 + 0x424) + (s32) device_info);
     selected_record:
         OSRestoreInterrupts(interrupts);
 
         if (record[0x59] != 0) {
             if (record[0x5B] == 0 || record[0x5B] == 2 || record[0x5B] == 4) {
                 memcpy(lbl_80393058 + (u8)count * 0x46 + 1, record + 0x40, 6);
-                memcpy(lbl_80393058 + (u8)count * 0x46 + 7, record, 0x40);
+                memcpy((lbl_80393058 + 7) + (u8)count * 0x46, record, 0x40);
                 count++;
             }
         }
@@ -1484,7 +1484,7 @@ s32 fn_800692D0(void) {
             interruptState = OSDisableInterrupts();
             if (i < 0) goto high_record;
             if (i >= 0xA) goto high_record;
-            record = (u8 *)((u32)base + (u32)offset + 0x64);
+            record = (u8 *)((uintptr_t)offset + (uintptr_t)lbl_80392960 + 0x64);
             goto selected_record;
         high_record:
             record = (u8 *)((u32)base + ((u32)(i - 0xA) * 0x60u) + 0x424);
@@ -2059,8 +2059,8 @@ void fn_80069FE8(void)
                 volatile u8 *addr = lbl_803135C0;
                 u32 first, second, byte;
                 DBPrintf_8006CFA8((const char *)(strings + 0x360));
-                first = addr[3];
                 second = addr[7];
+                first = addr[3];
                 byte = addr[2];
                 first = (first << 8) + byte;
                 byte = addr[6];
@@ -2134,7 +2134,7 @@ u8 fn_8006A1DC(void) {
             dev[0x57] = two;
             *(u16 *)(dev + 0x5E) = value - 0x7F8C;
             dev[0x58] = three;
-            DBPrintf_8006CFA8(strings + 0x1CC, dev[0x40], dev[0x41], dev[0x42], dev[0x43], dev[0x44], dev[0x45]);
+            DBPrintf_8006CFA8(strings + 0x1CC, (u8)*(dev + 0x40), *(dev + 0x41), *(dev + 0x42), *(dev + 0x43), *(dev + 0x44), *(dev + 0x45));
             DBPrintf_8006CFA8(strings + 0x390, dev);
         }
         entry += 0x46;
@@ -2796,15 +2796,15 @@ void fn_8006B330(void) {
 extern u8 BTA_DmAddDevice(u8 *, u8 *, u32, u8);
 extern void BTA_HhAddDev(const u8 *, u16, u8, u8, const void *);
 void fn_8006B488(void) {
-    u8 *base = lbl_803130C8;
+    u8 *const base = lbl_803130C8;
     u8 *control = lbl_80392960;
     u8 *info = (u8 *)((void *(*)(void))WUDiGetDevInfo)();
     u8 status;
     BOOL interrupt;
     u8 state;
-    f64 argData;
-    volatile u16 sp10;
     volatile u32 sp14;
+    volatile u16 sp10;
+    f64 argData;
     status = BTA_DmAddDevice(info + 0x40, info + 0x46, 0, 0);
     DBPrintf_8006CFA8((const char *)(base + 0x5D8), status);
     if (memcmp(info, base + 0x1A0, 0x10) == 0) {
@@ -4591,7 +4591,7 @@ void uusb_ReadBulkDataCB(s32 length, BT_HDR *buf) {
             memcpy(copy,buf,size);
             if(control->at_0x28) OSReport(report+0x238,copy->len,copy->offset,size);
             p=(u8*)(copy+1)+copy->offset;
-            for(i=0;i<(s32)copy->len;i++,p++) {
+            for(i=0;i<(s32)copy->len;p++,i++) {
                 if(lbl_803BD1E0.at_0x28) OSReport(lbl_80558FF8,*p);
             }
             if(lbl_803BD1E0.at_0x28) OSReport(lbl_80559000);
@@ -4692,12 +4692,15 @@ void uusb_issue_intr_read(void) {
     ((u8 *)&lbl_803BD1E0)[0x2B] = 1;
 }
 void uusb_WriteCtrlDataCB(s32 arg0, void *arg1) {
+char *__repair_addr;
+
     extern char lbl_803142C8[];
     extern s32 IUSB_WriteCtrlMsgAsync(s32, s32, s32, s32, s32, u32, void *, void *, void *);
     register u8 *control;
     register int status = arg0;
     register char *report = lbl_803142C8;
     u16 offset;
+    u8 *temp;
 
     if (lbl_803BD1E0.at_0x28 != 0)
         OSReport(report + 0x460, status);
@@ -4714,12 +4717,15 @@ void uusb_WriteCtrlDataCB(s32 arg0, void *arg1) {
 
     {
         control = (u8 *)&lbl_803BD1E0;
-        if (control[0x48] < 5 && *(u16 *)(control + 0x44) != 0) {
+__repair_addr = (char *)(control + 0x44);
+
+        if (control[0x48] < 5 && *(u16 *)(__repair_addr) != 0) {
             arg1 = GKI_dequeue((BUFFER_Q *)(control + 0x3C));
             offset = *(u16 *)((u8 *)arg1 + 4);
+            temp = (u8 *)arg1 + 8;
             if (IUSB_WriteCtrlMsgAsync(lbl_803BD1E0.fd, 0x20, 0, 0, 0,
                                        *(u16 *)((u8 *)arg1 + 2),
-                                       (u8 *)arg1 + offset + 8,
+                                       temp + offset,
                                        (void *)uusb_WriteCtrlDataCB, arg1) < 0) {
                 if (control[0x28] != 0)
                     OSReport(report + 0x4D0);
@@ -4736,7 +4742,7 @@ void uusb_WriteCtrlDataCB(s32 arg0, void *arg1) {
 void uusb_WriteBulkDataCB(s32 arg0, s32 arg1) {
     extern char lbl_803142C8[];
     extern s32 IUSB_WriteBlkMsgAsync(s32, u32, u32, void *, void (*)(void), void *);
-    u8 *control;
+    register u8 *control;
     register int status = arg0;
     register char *report = lbl_803142C8;
     u16 offset;
@@ -4747,7 +4753,9 @@ void uusb_WriteBulkDataCB(s32 arg0, s32 arg1) {
         OSReport(report + 0x550, status);
     }
     if (arg1 != 0) {
-        GKI_freebuf((void *)arg1);
+        void *temp;
+        temp = (void *)arg1;
+        GKI_freebuf(temp);
         fn_8006EBAC();
         ((u8 *)&lbl_803BD1E0)[0x38] = ((u8 *)&lbl_803BD1E0)[0x38] - 1;
         fn_8006EB88();
@@ -4812,7 +4820,7 @@ void UUSB_Register(tUUSB *uusb) {
     extern s32 lbl_8055DC64;
     extern s32 lbl_80558FF0;
     register char *report = lbl_803142C8;
-    register u8 *c = (u8 *)&lbl_803BD1E0;
+    u8 *c = (u8 *)&lbl_803BD1E0;
     u8 pool0;
     u8 pool1;
 
@@ -6326,7 +6334,7 @@ u8 fn_80073E5C(u8 *bd_addr) {
 #define bta_sys_sendmsg         fn_80071450
 
 /* Post a no-payload BTA device-manager API event to the BTA task. */
-void fn_80073EA4(void) {
+void bta_dm_post_request(void) {
     s16 *msg;
 
     msg = (s16 *)GKI_getbuf(8);
@@ -6436,11 +6444,12 @@ void bta_dm_pm_cback(u8 status, u8 id, u8 app_id, u8 *peer_addr) {
     u16 policy;
     u8 *cfg = 0;
     u8 *entry = 0;
-    u8 *connEntry;
     u8 i;
+    u8 *connEntry;
     u8 j;
     u8 k;
-    u8 spec_idx;
+    s32 spec_idx;
+    s32 __repair_spec_idx_1;
     u8 *cfgEnt;
     if (fn_8007A2C8((u16 *)version) == 0 && *(u16 *)(version + 6) == 15 && version[0] < 3) {
         if (status == 4) {
@@ -6466,8 +6475,7 @@ void bta_dm_pm_cback(u8 status, u8 id, u8 app_id, u8 *peer_addr) {
             break;
         }
     }
-    cfgEnt = &lbl_80559018[i * 3];
-    spec_idx = cfgEnt[2];
+    spec_idx = (cfgEnt = &lbl_80559018[i * 3])[2];
     if (lbl_8055901C[spec_idx * 74 + status * 8 + 2] == 0)
         return;
     for (j = 0; j < lbl_803C0D18[0]; j++) {
@@ -6476,8 +6484,8 @@ void bta_dm_pm_cback(u8 status, u8 id, u8 app_id, u8 *peer_addr) {
             break;
     }
     cfgEnt = &lbl_80559018[i * 3];
-    spec_idx = cfgEnt[2];
-    if (lbl_8055901C[spec_idx * 74 + status * 8 + 2] == 16) {
+    __repair_spec_idx_1 = cfgEnt[2];
+    if (lbl_8055901C[__repair_spec_idx_1 * 74 + status * 8 + 2] == 16) {
         if (j != lbl_803C0D18[0]) {
             for (; j < lbl_803C0D18[0]; j++)
                 memcpy(lbl_803C0D18 + j * 9 + 1, lbl_803C0D18 + (j + 1) * 9 + 1, 9);
@@ -7306,10 +7314,10 @@ void bta_hh_get_acl_q_info(void) {
             row[6] = entry[0x26];
             ccb = (u8 *)l2cu_find_ccb_by_cid(0,
                 *(u16 *)(config + entry[0x26] * 0x34 + 0x16));
+            count++;
             if (ccb != 0 && (p = *(u8 **)(ccb + 0x10)) != 0 && p[0] != 0) {
                 *(u16 *)(row + 8) = *(u16 *)(p + 0x4C);
                 *(u16 *)(row + 0xA) = *(u16 *)(p + 0x38);
-                count++;
             }
         }
     }
@@ -7595,6 +7603,7 @@ void bta_hh_sm_execute(tBTA_HH_DEV_CB *p_cb, UINT16 event, void *p_data) {
     char *new_state_name;
     u8 *table;
     u8 state;
+    u16 temp;
     memset(callback_data, 0, 0x20);
     if (p_cb == NULL) {
         if (*(u32 *)(lbl_803C0D48 + 0x224) != 0) {
@@ -7606,7 +7615,7 @@ void bta_hh_sm_execute(tBTA_HH_DEV_CB *p_cb, UINT16 event, void *p_data) {
                 callback_data[7] = 0xFF;
                 break;
             case 0x170A:
-                callback_event = *(u16 *)((u8 *)p_data + 0x10);
+                callback_event = *(volatile u16 *)((u8 *)p_data + 0x10);
                 if (callback_event == 0xB) {
                     fn_80070FA4(callback_data, (u8 *)p_data + 8);
                     callback_data[6] = 9;
@@ -7655,7 +7664,8 @@ void bta_hh_sm_execute(tBTA_HH_DEV_CB *p_cb, UINT16 event, void *p_data) {
         event = (u8)event;
         *((u8 *)p_cb + 0x1C) = table[event * 2 + 1];
         action = table[event * 2];
-        if (action != 0xC)
+        new_state = 0xC;
+        if (action != new_state)
             ((void (*)(tBTA_HH_DEV_CB *, void *))*(u32 *)(lbl_802EEB60 + action * 4))(p_cb, p_data);
         new_state = *((u8 *)p_cb + 0x1C);
         if (state != new_state && lbl_8055DC80 >= 5) {
@@ -7788,7 +7798,7 @@ extern "C" u8 bta_hh_find_cb(u8 *bd_addr) {
             break;
         }
     }
-    if (5 <= lbl_8055DC80)
+    if (lbl_8055DC80 >= 5)
         fn_8007096C(0x504, messages + 0x58, i, 0x10);
     return i;
 }
@@ -8431,12 +8441,12 @@ update:
 
 void btm_acl_role_changed(u8 status, u8 *bd_addr, u8 role) {
     register u8 *addr;
-    u32 i;
+    u16 supervision_timeout;
     u8 *entry;
     u8 *other;
     u8 *buffer;
     u32 j;
-    u16 supervision_timeout;
+    u32 i;
     u32 (*callback)(void *);
     u32 trace_level;
 
@@ -8530,7 +8540,7 @@ void btm_acl_timeout(TIMER_LIST_ENT *p_tle) {
 
 #pragma optimization_level 3
 UINT16 btm_get_max_packet_size(BD_ADDR addr) {
-    unsigned long i;
+    u32 i;
     u8 *p;
     u16 pkt_types;
     u16 pkt_size;
@@ -9390,22 +9400,20 @@ void btm_read_hci_buf_size_complete(UINT8 *params, UINT16 evt_len) {
     }
 }
 void btm_read_local_version_complete(UINT8 *p, UINT16 evt_len) {
-    UINT8 status;
-    register UINT8 *base = lbl_803C0F78;
-
-    status = p[0];
+    UINT8 *const base = lbl_803C0F78;
+    UINT8 status = p[0];
     if (status == 0) {
-        base[0x636] = p[1];
         *(u16 *)(base + 0x638) = (p[3] << 8) + p[2];
         base[0x63A] = p[4];
         *(u16 *)(base + 0x63C) = (p[6] << 8) + p[5];
         *(u16 *)(base + 0x63E) = (p[8] << 8) + p[7];
+        base[0x636] = p[1];
         lbl_803C0F78[0x64E] = 4;
         lbl_803C0F78[0x64F] = 4;
     } else {
         lbl_803C0F78[0x64F] = status;
         lbl_803C0F78[0x64E] = status;
-        btu_start_timer(lbl_803C0F78 + 0x574, 1, 1);
+        btu_start_timer(base + 0x574, 1, 1);
         ((void (*)(void))btsnd_hcic_reset)();
         return;
     }
@@ -9417,14 +9425,14 @@ extern char lbl_803160C0[];
 extern void fn_8007F5A4(void);
 void btm_read_local_features_complete(u8 *arg0, u16 arg1) {
     register u8 *cb;
-    register u8 (*strings)[1];
+    register u8 *strings;
     register u8 temp_r29;
     register void (*temp_r28)(s32);
     register u8 temp_r27;
     register u8 temp_r0;
     u8 flags;
     cb = lbl_803C0F78;
-    strings = (u8 (*)[1])lbl_803160C0;
+    strings = (u8 *)lbl_803160C0;
     temp_r28 = *(void (**)(s32))(cb + 0x58C);
     *(void (**)(s32))(cb + 0x58C) = 0;
     if (arg0[0] == 0) {
@@ -9500,8 +9508,8 @@ void btm_read_local_features_complete(u8 *arg0, u16 arg1) {
             }
         }
         if (cb[0x643] & 0x40) BTM_SetInquiryMode(1);
-        BTM_SetInquiryScanType(1);
         BTM_SetPageScanType(1);
+        BTM_SetInquiryScanType(1);
         if (*(void (**)(s32))(lbl_803C0F78 + 0x568) != 0) (*(void (**)(s32))(lbl_803C0F78 + 0x568))(0);
     }
     if (temp_r28 != 0) temp_r28(0);
@@ -10241,7 +10249,7 @@ tBTM_STATUS BTM_StartInquiry(tBTM_INQ_PARMS *params, tBTM_INQ_RESULTS_CB *result
     *(void **)(state+0x16B4)=results_cb;
     state[0x183F]=0;
     mode=p[0];
-    state[0x1848]=((s32)~(((int)mode-1)|(1-mode))>>31)+2;
+    state[0x1848]=((s32)~((mode-1)|(1-mode))>>31)+2;
     filter=p[3];
     switch (filter) {
     case 0:
@@ -10712,7 +10720,7 @@ void btm_process_inq_results(UINT8 *p, UINT8 mode)
 {
     UINT8 per, rep;
     UINT8 n;
-    UINT8 *base = lbl_803C0F78;
+    UINT8 *const base = lbl_803C0F78;
     UINT8 i;
     UINT8 *entry;
     UINT8 *info;
@@ -10740,18 +10748,20 @@ void btm_process_inq_results(UINT8 *p, UINT8 mode)
         entry = base + 0x16e4;
         j = 0;
         do {
-            if (entry[0x1a] && memcmp(entry + 0xa, bda, 6) == 0) {
-                goto found;
+            if (entry[0x1a]) {
+                if (memcmp(entry + 0xa, bda, 6) == 0) {
+                    goto found;
+                }
             }
             j++; entry += 0x1c;
-        } while (12 > j);
+        } while (j < 12);
         entry = 0;
 found:
         if (!entry) { entry = (UINT8 *)btm_inq_db_new(bda); is_new = 1; }
         else if (*(UINT32 *)(entry + 4) == *(UINT32 *)(base + 0x16c0)) is_new = 0;
         if (is_new == 1) {
             info = entry + 8;
-            info[0x13 - 8] = rep; info[0x14 - 8] = per; 
+            info[0x13 - 8] = rep; info[0x14 - 8] = per;
             info[0x15 - 8] = scan;
             info[0x10 - 8] = dc[0]; info[0x11 - 8] = dc[1]; info[0x12 - 8] = dc[2];
             *(UINT16 *)info = clock | 0x8000;
@@ -10770,9 +10780,9 @@ found:
 }
 
 void btm_process_inq_complete(UINT8 status, UINT8 unused) {
+    u8 *cleanup_base;
     u8 *base;
     u32 zero;
-    u8 *cleanup_base;
     void (*callback)(void *);
     u8 result;
     void *buffer;
@@ -13421,7 +13431,7 @@ tBTM_STATUS btm_sec_mx_access_request(BD_ADDR bd_addr, UINT16 psm, BOOLEAN is_or
     u32 index;
     u8 *p_serv_rec;
     u8 *dev;
-    u8 rc;
+    u8 rc = 0;
 
     p_dev_rec = btm_find_dev(bd_addr);
     if (p_dev_rec == 0) {
@@ -14761,11 +14771,11 @@ void *arg0;
     u8 *msg = (u8 *)arg0;
     u8 *queueBase;
     u8 *newMsg;
-    u8 highByte;
+    register u8 *payload;
     u16 count;
     u16 opcode;
     u16 offset;
-    register u8 *payload;
+    u8 highByte;
     u8 lowByte;
 
     if (msg != 0 && *(u16 *)(lbl_803C0A50 + 0x6C) != 0) {
@@ -15084,11 +15094,13 @@ void btu_hcif_command_status_evt(UINT8 *p, UINT16 len) {
     UINT8 *cmd_base;
     UINT16 queued_opcode;
 
+    do {
     status = p[0];
     *(UINT16 *)(lbl_803C0A50 + 0x80) = p[1];
     buf = 0;
     cmd = 0;
     opcode = (UINT16)(p[2] + (p[3] << 8));
+    } while (0);
     if (opcode != 0xC03 && opcode != 0xC35 && opcode != 0) {
         buf = GKI_dequeue((BUFFER_Q *)(lbl_803C0A50 + 0x70));
         if (buf != 0) {
@@ -15549,7 +15561,7 @@ void btm_cback(u32 index, void *param) {
     u8 *p_trace = lbl_803173E0;
     u8 *p_elem;
     struct {
-        u16 status;
+        s32 status;
         u8 results;
     } inq_res;
 
@@ -16728,22 +16740,27 @@ s32 btsnd_hcic_write_policy_set_80085668(u16 handle, u16 settings) {
     return 1;
 }
 
-void btsnd_hcic_write_cur_iac_lap(u8 *p_buf, u8 num_cur_iac, u8 *cur_iac_lap) {
+void btsnd_hcic_write_cur_iac_lap(u8 *p_buf, u8 num_cur_iac_in, u8 *cur_iac_lap) {
+  u8 num_cur_iac;
     u8 *p = p_buf + 12;
     u8 *q = cur_iac_lap;
-    u16 len = num_cur_iac * 3 + 4;
+    u16 len = num_cur_iac_in * 3 + 4;
+  num_cur_iac = num_cur_iac_in;
     *(u16 *)(p_buf + 2) = len;
     *(u16 *)(p_buf + 4) = 0;
     p_buf[8] = 0x3A;
-    p_buf[9] = 0x0C;
     p_buf[10] = len - 3;
+    p_buf[9] = 0x0C;
     p_buf[11] = num_cur_iac;
-    while (num_cur_iac-- != 0) {
+    loop_goto_1:
+    if (num_cur_iac-- != 0)
+    {
         p[0] = q[2];
         p[1] = q[1];
         p[2] = q[0];
         p += 3;
         q += 3;
+        goto loop_goto_1;
     }
     btu_hcif_send_cmd(p_buf);
 }
@@ -18323,17 +18340,17 @@ extern UINT8 L2CA_DataWrite(UINT16, BT_HDR *);
 #pragma scheduling 750
 UINT8 hidh_conn_snd_data(UINT8 dhandle, s32 trans_type, UINT8 param,
                          UINT16 data, UINT8 rpt_id, BT_HDR *buf) {
-    register u8 var_r31;
-    register u8 var_r29;
-    register u8 var_r28;
-    register u8 var_r30;
+    u8 var_r31;
+    u8 var_r29;
+    u8 var_r28;
+    u8 var_r30;
     register u8 *temp_r27;
     register BT_HDR *var_r26;
     register u16 var_r25;
     register u16 var_r24;
     register u16 var_r23;
     register s32 var_r22;
-    register u32 var_r21;
+    register int var_r21;
     register s32 var_r20;
     s32 var_r4;
     void *temp_r3_2;
@@ -18419,9 +18436,9 @@ block_28:
         memcpy(temp_r3_4, (u8 *)buf + buf->offset + 8, var_r25);
         buf->offset += var_r25;
         buf->len -= var_r25;
-    } else if (var_r21 == 1) {
+    } else if ((u32)var_r21 == 1U) {
         temp_r3_4[var_r25] = var_r29;
-    } else if (var_r21 == 2) {
+    } else if ((u32)var_r21 == 2U) {
         u8 *write_ptr = temp_r3_4 + var_r25;
         *write_ptr++ = var_r29;
         *write_ptr = var_r28;
@@ -18436,9 +18453,8 @@ block_28:
     if ((s32)var_r25 == (s32)(*(u16 *)(temp_r27 + 0x18) - 1)) {
         trans_type = 0xB;
         var_r20 = 1;
-        goto loop_18;
     }
-    if (var_r20 != 0) goto loop_18;
+    if ((u16)var_r24 != 0 || var_r20 != 0) goto loop_18;
     return 0;
 }
 u8 hidh_conn_initiate(u32 dev_handle) {
@@ -19757,7 +19773,7 @@ void l2c_link_sec_comp(BD_ADDR bd_addr, void *ref_data, UINT8 status)
     void *lcb;
     void *ccb;
     void *next;
-    s8 event;
+    u8 event;
     ci[6] = status;
     memcpy(ci, bd_addr, 6);
     lcb = l2cu_find_lcb_by_bd_addr(bd_addr);
@@ -19914,6 +19930,8 @@ s32 l2c_link_send_to_lower(void *p_lcb, void *p_buf) {
 
 extern char lbl_80318BE8[];
 void l2c_link_check_send_pkts(void *arg0, u8 arg1, void *arg2, u8 arg3) {
+char *__repair_addr;
+
     u8 *p_lcb = (u8 *)arg0;
     u8 *p_buf = (u8 *)arg2;
     register char *p_trace = lbl_80318BE8;
@@ -19922,11 +19940,13 @@ void l2c_link_check_send_pkts(void *arg0, u8 arg1, void *arg2, u8 arg3) {
     tBTM_PM_PWR_MD pm;
 
     if (arg2 != 0) {
-        if (*(u16 *)(p_lcb + 0x4C) >= *(u16 *)(p_lcb + 0x3A) && p_lcb[0x41] == 0) {
+__repair_addr = (char *)(p_lcb + 0x3A);
+
+        if (*(u16 *)(p_lcb + 0x4C) >= *(u16 *)(__repair_addr) && p_lcb[0x41] == 0) {
             p_ccb = *(u8 **)(p_lcb + 8);
             while (p_ccb != 0) {
                 if (lbl_803C4040[0] >= 2)
-                    fn_80070954(0x80001, p_trace + 0xE4, *(u16 *)(p_ccb + 0x14));
+                    fn_80070954(0x80001, lbl_80318BE8 + 0xE4, *(u16 *)(p_ccb + 0x14));
                 if (*(void **)(*(u8 **)(p_ccb + 0x30) + 0x28) != 0) {
                     if (lbl_803C4040[0] >= 3)
                         fn_80070954(0x80002, p_trace + 0x110, *(u16 *)(p_ccb + 0x14));
@@ -22804,9 +22824,9 @@ void RFCOMM_ConnectCnf(u16 arg0, s16 arg1) {
     u16 port_lcid;
     s16 status = arg1;
 
-    if (10 <= index) {
+    if (index >= 10) {
         if (lbl_803C4828[0x414] >= 1)
-            fn_80070954(0x90000, trace_msg + 0, lcid);
+            fn_80070954(0x90000, lbl_803196B8, lcid);
         port = NULL;
     } else {
         port = *(void **)(lbl_803C4828 + index * 4 + 0x3C);
@@ -22814,7 +22834,7 @@ void RFCOMM_ConnectCnf(u16 arg0, s16 arg1) {
             port_lcid = *(u16 *)((u8 *)port + 0x68);
             if (port_lcid != lcid) {
                 if (lbl_803C4828[0x414] >= 2)
-                    fn_8007096C(0x90001, trace_msg + 0x1C, lcid, port_lcid);
+                    fn_8007096C(0x90001, lbl_803196B8 + 0x1C, lcid, port_lcid);
                 port = NULL;
             }
         }
@@ -22835,7 +22855,7 @@ void RFCOMM_ConfigInd(u32 arg0, u8 *arg1) {
     u16 port_lcid;
     if (index >= 10) {
         if (lbl_803C4828[0x414] >= 1)
-            ((void (*)(u32, void *, u32))fn_80070954)(0x90000, &trace_msg[index - index], arg0);
+            ((void (*)(u32, void *, u32))fn_80070954)(0x90000, trace_msg + (index - index), arg0);
         port = NULL;
     } else {
         port = *(void **)(lbl_803C4828 + index * 4 + 0x3C);
@@ -24867,8 +24887,6 @@ s32 rfc_parse_data(void *arg0, void *arg1, u8 *arg2) {
     u8 temp_r6_5;
     u8 temp_r6_6;
     u8 temp_r9_2;
-    u8 b0;
-    u8 b1;
     u8 fcs;
     u16 offset;
 
@@ -24883,23 +24901,23 @@ s32 rfc_parse_data(void *arg0, void *arg1, u8 *arg2) {
         }
         return 0x32;
     }
-    b0 = *temp_r7;
-    temp_r9 = b0 & 1;
-    *(u8 *)((u8 *)(arg1) + 2) = (u8) ((s32) (b0 & 2) >> 1);
+    var_r8 = *temp_r7;
+    temp_r9 = var_r8 & 1;
+    *(u8 *)((u8 *)(arg1) + 2) = (u8) ((s32) (var_r8 & 2) >> 1);
     temp_r8_3 = (s32) *temp_r7++ >> 2;
     *(u8 *)((u8 *)(arg1) + 0) = (u8) temp_r8_3;
     if (temp_r9 == 0) {
         *(u8 *)((u8 *)(arg1) + 0) = (u8) ((u8) temp_r8_3 + (*temp_r7++ << 6));
     }
-    *(u8 *)((u8 *)(arg1) + 4) = (u8) ((s32) (*temp_r7 & 0x10) >> 4);
     *(u8 *)((u8 *)(arg1) + 1) = *temp_r7 & 0xFFFFFFEF;
-    b1 = temp_r7[1];
+    *(u8 *)((u8 *)(arg1) + 4) = (u8) ((s32) (*temp_r7 & 0x10) >> 4);
+    var_r8 = temp_r7[1];
     temp_r7 += 2;
-    temp_r10 = b1 & 1;
-    var_r8 = (s32) b1 >> 1;
+    temp_r10 = var_r8 & 1;
+    var_r8 = (s32) var_r8 >> 1;
     if (temp_r10 == 0) {
-        b0 = *temp_r7++;
-        var_r8 = (s32) (u16) (var_r8 + (b0 << 7));
+        var_r8 = *temp_r7++;
+        var_r8 = (s32) (u16) (var_r8 + (var_r8 << 7));
     }
     temp_r11 = (temp_r10 == 0) + (temp_r9 == 0);
     *(u16 *)((u8 *)(arg2) + 2) = (u16) ((*(u16 *)((u8 *)(arg2) + 2)) - (temp_r11 + 4));
@@ -27052,9 +27070,9 @@ void sdp_disconnect_ind(u16 handle, u8 reason) {
     u8 *ccb;
     void (*callback)(u16, s32, u8);
     u8 state;
+    u32 equalityMask;
     s32 stateDelta;
     s32 reverseDelta;
-    u32 equalityMask;
     u16 result;
     ccb = (u8 *)l2cu_find_lcb_by_handle_80099E54(handle);
     if (ccb == 0) {
@@ -27072,11 +27090,11 @@ void sdp_disconnect_ind(u16 handle, u8 reason) {
     callback = *(void (**)(u16, s32, u8))(ccb + 0x414);
     if (callback != 0) {
         state = ccb[0];
+        equalityMask = (s32)~((state - 3) | (3 - state)) >> 31;
         result = 0xFFF1;
+        result &= ~equalityMask;
         stateDelta = state - 3;
         reverseDelta = 3 - state;
-        equalityMask = (s32)~(stateDelta | reverseDelta) >> 31;
-        result &= ~equalityMask;
         callback(result, stateDelta, state);
     }
     fn_80099F58(ccb);
@@ -28441,138 +28459,137 @@ s32 IUSB_WriteBlkMsgAsync(s32 fd, u32 endpoint, u32 length, void* buffer,
                            callback, callbackArg, TRUE);
 }
 
-static IPCResult __CtrlMsgInt(s32 fd, u8 requestType, u8 request, u16 value,
-                              u16 index, u16 length, void* buffer,
-                              USBCallback callback, void* callbackArg,
-                              u8 async) {
-    IPCResult result;
-    IPCIOVector* vectors;
-    u8* requestTypeWork;
-    u8* requestWork;
-    u8* unkWork;
-    u16* valueWork;
-    u16* indexWork;
-    u16* lengthWork;
-    USBCommandBlock* block;
+s32 __CtrlMsgInt(s32 fd, s8 reqType, s8 req, u16 value, u16 index, u16 length, void *buffer, void *callback, void *callbackArg, u8 async) {
+    register char *base = lbl_8031A620;
+    s32 fr;
+    char *blk;
+    char *a;
+    char *b;
+    char *c;
+    char *d;
+    char *e;
+    char *f;
+    char *msg;
 
-    if ((buffer == NULL && length != 0) || (u32)buffer % 32 != 0) {
-        result = IPC_RESULT_INVALID_INTERNAL;
-        USB_ERR("ctrlmsg: bad data buffer\n");
-        goto end_async;
+    if ((buffer == 0 && length != 0) || ((u32)buffer & 0x1F)) {
+        fd = -4;
+        USB_ERR(base + 0x328);
+        goto done;
+    }
+    blk = iosAllocAligned(lbl_805590A0, 0xE0, 0x20);
+    if (blk == 0) USB_ERR(base + 0x13C, lbl_805590A0, 0xE0, blk);
+    a = iosAllocAligned(lbl_805590A0, 0x20, 0x20);
+    if (a == 0) USB_ERR(base + 0x13C, lbl_805590A0, 0x20, a);
+    b = iosAllocAligned(lbl_805590A0, 0x20, 0x20);
+    if (b == 0) USB_ERR(base + 0x13C, lbl_805590A0, 0x20, b);
+    c = iosAllocAligned(lbl_805590A0, 0x20, 0x20);
+    if (c == 0) USB_ERR(base + 0x13C, lbl_805590A0, 0x20, c);
+    d = iosAllocAligned(lbl_805590A0, 0x20, 0x20);
+    if (d == 0) USB_ERR(base + 0x13C, lbl_805590A0, 0x20, d);
+    e = iosAllocAligned(lbl_805590A0, 0x20, 0x20);
+    if (e == 0) USB_ERR(base + 0x13C, lbl_805590A0, 0x20, e);
+    f = iosAllocAligned(lbl_805590A0, 0x20, 0x20);
+    if (f == 0) USB_ERR(base + 0x13C, lbl_805590A0, 0x20, f);
+
+    if (a == 0 || b == 0 || c == 0 || d == 0 || e == 0 || f == 0 || blk == 0) {
+        USB_ERR(base + 0x344);
+        fd = -0x16;
+        goto free_all;
     }
 
-    vectors = (IPCIOVector*)IOSAlloc(0xE0);
-    requestTypeWork = (u8*)IOSAlloc(32);
-    requestWork = (u8*)IOSAlloc(32);
-    unkWork = (u8*)IOSAlloc(32);
-    valueWork = (u16*)IOSAlloc(32);
-    indexWork = (u16*)IOSAlloc(32);
-    lengthWork = (u16*)IOSAlloc(32);
+    *(u8 *)a = reqType;
+    *(u8 *)b = req;
+    *(u8 *)c = 0;
+    __sthbrx((u16)value, d, 0);
+    __sthbrx((u16)index, e, 0);
+    __sthbrx(length, f, 0);
+    *(void **)(blk + 0) = a;
+    *(s32 *)(blk + 4) = 1;
+    *(void **)(blk + 8) = b;
+    *(s32 *)(blk + 0xC) = 1;
+    *(void **)(blk + 0x10) = d;
+    *(s32 *)(blk + 0x14) = 2;
+    *(void **)(blk + 0x18) = e;
+    *(s32 *)(blk + 0x1C) = 2;
+    *(void **)(blk + 0x20) = f;
+    *(s32 *)(blk + 0x24) = 2;
+    *(void **)(blk + 0x28) = c;
+    *(s32 *)(blk + 0x2C) = 1;
+    *(void **)(blk + 0x30) = buffer;
+    *(s32 *)(blk + 0x34) = length;
+    DCFlushRange(a, 0x20);
+    DCFlushRange(b, 0x20);
+    DCFlushRange(c, 0x20);
+    DCFlushRange(d, 0x20);
+    DCFlushRange(e, 0x20);
+    DCFlushRange(f, 0x20);
+    DCFlushRange(blk, 0xE0);
 
-    if (requestTypeWork == NULL || requestWork == NULL || unkWork == NULL ||
-        valueWork == NULL || indexWork == NULL || lengthWork == NULL ||
-        vectors == NULL) {
-        USB_ERR("Ctrl Msg: Not enough memory\n");
-        result = IPC_RESULT_ALLOC_FAILED;
-        goto end;
+    if (async == 0) {
+        fd = IOS_Ioctlv(fd, 0, 6, 1, blk);
+        goto free_all;
     }
 
-    *requestTypeWork = requestType;
-    *requestWork = request;
-    *valueWork = (value & 0xFF) << 8 | value >> 8 & 0xFF;
-    *indexWork = (index & 0xFF) << 8 | index >> 8 & 0xFF;
-    *lengthWork = (length & 0xFF) << 8 | length >> 8 & 0xFF;
-    *unkWork = 0;
-
-    // Input vector 1: bmRequestType
-    vectors[0].base = requestTypeWork;
-    vectors[0].length = sizeof(u8);
-
-    // Input vector 2: bmRequest
-    vectors[1].base = requestWork;
-    vectors[1].length = sizeof(u8);
-
-    // Input vector 3: wValue
-    vectors[2].base = valueWork;
-    vectors[2].length = sizeof(u16);
-
-    // Input vector 4: wIndex
-    vectors[3].base = indexWork;
-    vectors[3].length = sizeof(u16);
-
-    // Input vector 5: wLength
-    vectors[4].base = lengthWork;
-    vectors[4].length = sizeof(u16);
-
-    // Input vector 6: Unknown data
-    vectors[5].base = unkWork;
-    vectors[5].length = sizeof(u8);
-
-    // Output vector 1: Transfer buffer
-    vectors[6].base = buffer;
-    vectors[6].length = length;
-
-    DCFlushRange(requestTypeWork, 32);
-    DCFlushRange(requestWork, 32);
-    DCFlushRange(unkWork, 32);
-    DCFlushRange(valueWork, 32);
-    DCFlushRange(indexWork, 32);
-    DCFlushRange(lengthWork, 32);
-    DCFlushRange(vectors, 0xE0);
-
-    if (!async) {
-        result = IOS_Ioctlv(fd, USB_IOCTLV_CTRLMSG, 6, 1, vectors);
-        goto end;
+    msg = iosAllocAligned(lbl_805590A0, 0x80, 0x20);
+    if (msg == 0) USB_ERR(base + 0x13C, lbl_805590A0, 0x80, msg);
+    if (msg == 0) {
+        USB_ERR(base + 0x364);
+        fd = -0x16;
+        goto free_all;
     }
 
-    block = IOSAlloc(sizeof(USBCommandBlock));
-    if (block == NULL) {
-        USB_ERR("CtrlMsgInt (async): Not enough memory\n");
-        result = IPC_RESULT_ALLOC_FAILED;
-        goto end;
+    *(s32 *)(msg + 0) = (s32)callback;
+    *(s32 *)(msg + 4) = (s32)callbackArg;
+    USB_LOG(base + 0x38C, (s32)callback, (s32)callbackArg);
+    *(s32 *)(msg + 0x2C) = 7;
+    *(void **)(msg + 0xC) = a;
+    *(void **)(msg + 0x10) = b;
+    *(void **)(msg + 0x14) = d;
+    *(void **)(msg + 0x18) = e;
+    *(void **)(msg + 0x1C) = f;
+    *(void **)(msg + 0x20) = c;
+    *(void **)(msg + 0x24) = blk;
+    *(s32 *)(msg + 0x40) = (s32)buffer;
+    *(u16 *)(msg + 0x44) = length;
+    fd = IOS_IoctlvAsync(fd, 0, 6, 1, blk, _intBlkCtrlCb, msg);
+    USB_LOG(base + 0x3B0, fd);
+    if (fd >= 0) goto done;
+    if (msg != 0) {
+        fr = iosFree(lbl_805590A0, msg);
+        if (fr < 0) USB_ERR(base + 0x108, lbl_805590A0, msg, fr);
     }
 
-    block->callback = (void (*)())callback;
-    block->callbackArg = callbackArg;
-    USB_LOG("ctrlmsgint: cb = 0x%x cbArg = 0x%x\n", block->callback,
-            block->callbackArg);
-
-    // Mark memory for deletion
-    block->nclean = USB_NCLEAN_CTRLMSG;
-    block->clean[0] = requestTypeWork;
-    block->clean[1] = requestWork;
-    block->clean[2] = valueWork;
-    block->clean[3] = indexWork;
-    block->clean[4] = lengthWork;
-    block->clean[5] = unkWork;
-    block->clean[6] = vectors;
-
-    block->msg.buffer = buffer;
-    block->msg.length = length;
-
-    result = IOS_IoctlvAsync(fd, USB_IOCTLV_CTRLMSG, 6, 1, vectors,
-                             _intBlkCtrlCb, block);
-    USB_LOG("Ctrl Msg async returned: %d\n", result);
-
-    if (result >= IPC_RESULT_OK) {
-        goto end_async;
+free_all:
+    if (a != 0) {
+        fr = iosFree(lbl_805590A0, a);
+        if (fr < 0) USB_ERR(base + 0x108, lbl_805590A0, a, fr);
     }
-
-    IOSFree(block);
-
-// Non-async (or unsuccessful async) means we must manually free memory
-end:
-    IOSFree(requestTypeWork);
-    IOSFree(requestWork);
-    IOSFree(valueWork);
-    IOSFree(indexWork);
-    IOSFree(lengthWork);
-    IOSFree(unkWork);
-    IOSFree(vectors);
-
-// Async callback automatically freed the memory marked in block->clean
-end_async:
-    return result;
+    if (b != 0) {
+        fr = iosFree(lbl_805590A0, b);
+        if (fr < 0) USB_ERR(base + 0x108, lbl_805590A0, b, fr);
+    }
+    if (d != 0) {
+        fr = iosFree(lbl_805590A0, d);
+        if (fr < 0) USB_ERR(base + 0x108, lbl_805590A0, d, fr);
+    }
+    if (e != 0) {
+        fr = iosFree(lbl_805590A0, e);
+        if (fr < 0) USB_ERR(base + 0x108, lbl_805590A0, e, fr);
+    }
+    if (f != 0) {
+        fr = iosFree(lbl_805590A0, f);
+        if (fr < 0) USB_ERR(base + 0x108, lbl_805590A0, f, fr);
+    }
+    if (c != 0) {
+        fr = iosFree(lbl_805590A0, c);
+        if (fr < 0) USB_ERR(base + 0x108, lbl_805590A0, c, fr);
+    }
+    if (blk != 0) {
+        fr = iosFree(lbl_805590A0, blk);
+        if (fr < 0) USB_ERR(base + 0x108, lbl_805590A0, blk, fr);
+    }
+done:
+    return fd;
 }
 
 #pragma use_lmw_stmw off
@@ -29605,8 +29622,10 @@ void fn_8006BAD8(u32 event, u8 *data)
 {
     u8 *base = lbl_80392960;
     u8 *strings = lbl_803130C8;
-    u8 *wcb = base;
+    u8 *scbase;
     u8 *work;
+    u8 *work_5;
+    u8 *work_3;
     u8 *pInfo;
     u8 pin[6];
     u8 *pinSrc;
@@ -29616,6 +29635,7 @@ void fn_8006BAD8(u32 event, u8 *data)
     u8 i;
     OSTime now;
     u32 scale;
+    u8 *wcb = base;
     DBPrintf_8006CFA8((char *)strings + 0x6ec);
     switch (event) {
     case 0: {
@@ -29642,8 +29662,8 @@ void fn_8006BAD8(u32 event, u8 *data)
             pinSrc = wcb + 0x682;
         else
             pinSrc = data;
-        work = base + 0xC68;
         work[0x5A] = 1;
+        work = base + 0xC68;
         intr = OSDisableInterrupts();
         pin[0] = pinSrc[5];
         pin[1] = pinSrc[4];
@@ -29663,11 +29683,11 @@ void fn_8006BAD8(u32 event, u8 *data)
         if (data[0x10F] == 0)
             break;
         pInfo = WUDiGetDevInfo(data);
-        work = base + 0xC68;
-        if (memcmp(work + 0x40, data, 6) == 0) {
-            work[0x59] = 12;
+        work_3 = base + 0xC68;
+        if (memcmp(work_3 + 0x40, data, 6) == 0) {
+            work_3[0x59] = 12;
             if (pInfo == 0)
-                pInfo = work;
+                pInfo = work_3;
         }
         memcpy(pInfo + 0x46, data + 0xFF, 0x10);
         break;
@@ -29682,9 +29702,9 @@ void fn_8006BAD8(u32 event, u8 *data)
         DBPrintf_8006CFA8((char *)strings + 0x840, data[0], data[1], data[2], data[3], data[4], data[5]);
         pInfo = WUDiGetDevInfo(data);
         if (pInfo == 0) {
-            work = base + 0xC68;
-            if (memcmp(data, work + 0x40, 6) == 0)
-                pInfo = work;
+            work_5 = base + 0xC68;
+            if (memcmp(data, work_5 + 0x40, 6) == 0)
+                pInfo = work_5;
         }
         if (pInfo == 0 || (intr = OSDisableInterrupts(), linked = base[0x665], OSRestoreInterrupts(intr), linked == 4)) {
             btm_remove_acl(data);
@@ -29706,29 +29726,31 @@ void fn_8006BAD8(u32 event, u8 *data)
         DBPrintf_8006CFA8((char *)strings + 0x840, data[0], data[1], data[2], data[3], data[4], data[5]);
         DBPrintf_8006CFA8((char *)strings + 0x8c8, data[6]);
         pInfo = WUDiGetDevInfo(data);
-        if (pInfo != 0) {
-            pInfo[0x59] = 1;
-            wcb[0x665]--;
-            if (memcmp(base + 0xC68 + 0x40, data, 6) == 0) {
-                u8 *scbase;
-                wcb[0xC] = 0xFF;
-                if (data[6] == 0x15) {
-                    scbase = base + 0x6F8;
-                    for (i = 0; i < 4; i++) {
-                        u8 *entry = scbase + (i + 10) * 0x46 + 1;
-                        if (memcmp(entry, data, 6) == 0) {
-                            memset(entry, 0, 0x46);
-                            lbl_8055DC11 = 1;
+        {
+            u8 *work6 = base + 0xC68;
+            if (pInfo != 0) {
+                pInfo[0x59] = 1;
+                wcb[0x665]--;
+                if (memcmp(work6 + 0x40, data, 6) == 0) {
+                    wcb[0xC] = 0xFF;
+                    if (data[6] == 0x15) {
+                        scbase = base + 0x6F8;
+                        for (i = 0; i < 4; i++) {
+                            u8 *entry = scbase + (i + 10) * 0x46 + 1;
+                            if (memcmp(entry, data, 6) == 0) {
+                                memset(entry, 0, 0x46);
+                                lbl_8055DC11 = 1;
+                            }
                         }
                     }
                 }
-            }
-        } else {
-            if (memcmp(base + 0xC68 + 0x40, data, 6) == 0) {
-                wcb[0xC] = 0xFF;
-                wcb[0x665]--;
             } else {
-                DBPrintf_8006CFA8((char *)strings + 0x8d4);
+                if (memcmp(work6 + 0x40, data, 6) == 0) {
+                    wcb[0xC] = 0xFF;
+                    wcb[0x665]--;
+                } else {
+                    DBPrintf_8006CFA8((char *)strings + 0x8d4);
+                }
             }
         }
         if (wcb[0x665] >= 0xFA) {
@@ -29826,8 +29848,14 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
     u8 *state = lbl_80392960;
     u8 *strings = lbl_803130C8;
     u8 event = pData[0];
-    u32 enabled, busyEnabled;
-    s32 busy, result, started, libStatus;
+    u32 enabled_8;
+    u32 enabled_9;
+    u32 busyEnabled;
+    s32 busy;
+    s32 result;
+    s32 __repair_phase_result;
+    s32 started;
+    s32 libStatus;
     WUDSyncCallback syncCallback;
     WUDClearCallback clearCallback;
 
@@ -29836,7 +29864,7 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
     case 8:
         DBPrintf_8006CFA8((const char *)strings + 0xA58);
         DBPrintf_8006CFA8((const char *)strings + 0x598);
-        enabled = OSDisableInterrupts();
+        enabled_8 = OSDisableInterrupts();
         syncCallback = *(WUDSyncCallback *)lbl_80392960;
         busyEnabled = OSDisableInterrupts();
         if (state[0xC] == 0 && state[0xD] == 0 &&
@@ -29848,16 +29876,16 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
             busy = 1;
         }
         result = busy ? -1 : 0;
-        OSRestoreInterrupts(enabled);
+        OSRestoreInterrupts(enabled_8);
         if (syncCallback != NULL) {
             syncCallback(result, 0);
             break;
         }
         DBPrintf_8006CFA8((const char *)strings + 0x410);
         started = StartSyncDevice(0, 3, 0);
-        enabled = OSDisableInterrupts();
+        enabled_8 = OSDisableInterrupts();
         syncCallback = *(WUDSyncCallback *)lbl_80392960;
-        OSRestoreInterrupts(enabled);
+        OSRestoreInterrupts(enabled_8);
         if (started == 0 && syncCallback != NULL) {
             syncCallback(-1, 0);
         }
@@ -29866,7 +29894,7 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
     case 9:
         DBPrintf_8006CFA8((const char *)strings + 0xA70);
         DBPrintf_8006CFA8((const char *)strings + 0x5BC);
-        enabled = OSDisableInterrupts();
+        enabled_9 = OSDisableInterrupts();
         clearCallback = *(WUDClearCallback *)(state + 8);
         busyEnabled = OSDisableInterrupts();
         if (state[0xC] == 0 && state[0xD] == 0 &&
@@ -29877,17 +29905,17 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
             OSRestoreInterrupts(busyEnabled);
             busy = 1;
         }
-        result = busy ? -1 : 0;
-        OSRestoreInterrupts(enabled);
+        __repair_phase_result = busy ? -1 : 0;
+        OSRestoreInterrupts(enabled_9);
         if (clearCallback != NULL) {
-            clearCallback(result);
+            clearCallback(__repair_phase_result);
             break;
         }
 
-        DBPrintf_8006CFA8((const char *)strings + 0x470);
-        enabled = OSDisableInterrupts();
+        DBPrintf_8006CFA8((const char *)lbl_803130C8 + 0x470);
+        enabled_9 = OSDisableInterrupts();
         libStatus = (s8)state[0x688];
-        OSRestoreInterrupts(enabled);
+        OSRestoreInterrupts(enabled_9);
         if ((u32)libStatus != 3U) break;
 
         busyEnabled = OSDisableInterrupts();
@@ -29901,12 +29929,12 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
         }
         if (busy != 0) break;
 
-        enabled = OSDisableInterrupts();
+        enabled_9 = OSDisableInterrupts();
         state[0xD] = 1;
         OSCreateAlarm((OSAlarm *)(state + 0x690));
         OSSetPeriodicAlarm((OSAlarm *)(state + 0x690), __OSGetSystemTime(),
                            OS_MSEC_TO_TICKS(20), (OSAlarmHandler)fn_80069EB4);
-        OSRestoreInterrupts(enabled);
+        OSRestoreInterrupts(enabled_9);
         break;
 
     case 10:
