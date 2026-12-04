@@ -106,56 +106,59 @@ extern void DrawList_SubmitTriangles(f32*, s32, u16*, s32);
 #pragma paired_single off
 #pragma processor 750
 #pragma scheduling invalid_target
-/* Two passes of shadow/SWL-map setup for the given map slot: feed each id to
-   fn_802C8C04, then build a 24-value parameter block from the global constants
-   and the u16 table and dispatch it via DrawList_SubmitTriangles/DrawList_RestoreNormalMode. */
-void drawShadowMapPasses(s32 mapSlot) {
-    typedef union { f32 f; s32 s; } WorkValue;
-    typedef struct { s32 pair2[2]; s32 pair1[2]; u16 table[6]; u16 pad[2]; WorkValue values[24]; } Work;
-    Work work;
-    register f32 coefD;
-    register f32 coefC;
-    register f32 coefB;
-    register f32 coefA;
-    register volatile u16 *table;
-    register s32 *idPtr;
-    register s32 *rawPtr;
-    register u32 iter;
+/* Draw the shadow/SWL map in two passes: pass 0 renders a black quad with no
+   texture slot selected, pass 1 renders the same quad in white into the map's
+   own texture slot. Each pass sets up an orthographic 2D draw list
+   (fn_802C8C04), submits a 256x256 quad at (50,50) spanning the full S/T range
+   (kShadowQuadIndices), then restores the normal draw mode. */
+void drawShadowMapPasses(s32 shadowMapTexSlot) {
+    /* One vertex of the submitted quad: position, color and S/T coordinates. */
+    typedef struct { f32 pos[3]; u32 color; f32 s, t; } ShadowQuadVertex;
+    typedef struct { s32 colors[2]; s32 texSlots[2]; u16 indices[6]; u16 pad[2]; ShadowQuadVertex vertices[4]; } ShadowWork;
+    ShadowWork work;
+    register f32 oneCoord;
+    register f32 maxCoord;
+    register f32 zeroCoord;
+    register f32 minCoord;
+    register volatile u16 *indexTable;
+    register s32 *texSlotPtr;
+    register s32 *colorPtr;
+    register u32 pass;
     u16 tbl0, tbl1, tbl2, tbl3, tbl4, tbl5;
-    s32 rawWord;
+    s32 passColor;
 
-    idPtr = work.pair1;
-    work.pair1[0] = *(volatile s32 *)&kNoTexSlot;
-    rawPtr = work.pair2;
-    coefA = kShadowQuadMin;
-    table = (volatile u16 *)kShadowQuadIndices;
-    work.pair1[1] = mapSlot;
-    coefB = lbl_805630CC;
-    iter = 0;
-    work.pair2[0] = *(volatile s32 *)&kBlackColor;
-    coefC = kShadowQuadMax;
-    work.pair2[1] = *(volatile s32 *)&kWhiteColor;
-    coefD = lbl_805630D4;
+    texSlotPtr = work.texSlots;
+    work.texSlots[0] = *(volatile s32 *)&kNoTexSlot;
+    colorPtr = work.colors;
+    minCoord = kShadowQuadMin;
+    indexTable = (volatile u16 *)kShadowQuadIndices;
+    work.texSlots[1] = shadowMapTexSlot;
+    zeroCoord = lbl_805630CC;
+    pass = 0;
+    work.colors[0] = *(volatile s32 *)&kBlackColor;
+    maxCoord = kShadowQuadMax;
+    work.colors[1] = *(volatile s32 *)&kWhiteColor;
+    oneCoord = lbl_805630D4;
     do {
-        fn_802C8C04(*idPtr);
-        tbl0 = table[0]; tbl1 = table[1]; tbl2 = table[2];
-        tbl3 = table[3]; tbl4 = table[4]; tbl5 = table[5];
-        work.table[0] = tbl0; work.table[1] = tbl1; work.table[2] = tbl2;
-        work.table[3] = tbl3; work.table[4] = tbl4; work.table[5] = tbl5;
-        work.values[0].f = coefA; work.values[1].f = coefA; work.values[2].f = coefB;
-        work.values[6].f = coefC; work.values[7].f = coefA; work.values[8].f = coefB;
-        work.values[12].f = coefA; work.values[13].f = coefC; work.values[14].f = coefB;
-        work.values[18].f = coefC; work.values[19].f = coefC; work.values[20].f = coefB;
-        work.values[16].f = coefB; work.values[4].f = coefB; work.values[22].f = coefD;
-        work.values[10].f = coefD; work.values[11].f = coefB; work.values[5].f = coefB;
-        work.values[23].f = coefD; work.values[17].f = coefD;
-        rawWord = *rawPtr;
-        work.values[21].s = rawWord; work.values[15].s = rawWord;
-        work.values[9].s = rawWord; work.values[3].s = rawWord;
-        DrawList_SubmitTriangles(&work.values[0].f, 4, work.table, 6);
+        fn_802C8C04(*texSlotPtr);
+        tbl0 = indexTable[0]; tbl1 = indexTable[1]; tbl2 = indexTable[2];
+        tbl3 = indexTable[3]; tbl4 = indexTable[4]; tbl5 = indexTable[5];
+        work.indices[0] = tbl0; work.indices[1] = tbl1; work.indices[2] = tbl2;
+        work.indices[3] = tbl3; work.indices[4] = tbl4; work.indices[5] = tbl5;
+        work.vertices[0].pos[0] = minCoord; work.vertices[0].pos[1] = minCoord; work.vertices[0].pos[2] = zeroCoord;
+        work.vertices[1].pos[0] = maxCoord; work.vertices[1].pos[1] = minCoord; work.vertices[1].pos[2] = zeroCoord;
+        work.vertices[2].pos[0] = minCoord; work.vertices[2].pos[1] = maxCoord; work.vertices[2].pos[2] = zeroCoord;
+        work.vertices[3].pos[0] = maxCoord; work.vertices[3].pos[1] = maxCoord; work.vertices[3].pos[2] = zeroCoord;
+        work.vertices[2].s = zeroCoord; work.vertices[0].s = zeroCoord; work.vertices[3].s = oneCoord;
+        work.vertices[1].s = oneCoord; work.vertices[1].t = zeroCoord; work.vertices[0].t = zeroCoord;
+        work.vertices[3].t = oneCoord; work.vertices[2].t = oneCoord;
+        passColor = *colorPtr;
+        work.vertices[3].color = passColor; work.vertices[2].color = passColor;
+        work.vertices[1].color = passColor; work.vertices[0].color = passColor;
+        DrawList_SubmitTriangles((f32 *)work.vertices, 4, work.indices, 6);
         DrawList_RestoreNormalMode();
-        iter++; idPtr++; rawPtr++;
-    } while (iter < 2);
+        pass++; texSlotPtr++; colorPtr++;
+    } while (pass < 2);
 }
 
 #pragma scheduling invalid_target
