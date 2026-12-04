@@ -1604,12 +1604,11 @@ extern s32 fn_802C6FC0(void *, s32, s32);
  * its three starting position floats. */
 void fn_80255A84(void *model) {
     #define gModelCount lbl_8055F340
-    #define sCurrentUiView lbl_8055F330
     #define gActiveModels lbl_80498E28
     if (gModelCount == 0) {
         fn_80255604(*(s32 *)((char *)model + 0x120));
     }
-    if (sCurrentUiView != 0) {
+    if (lbl_8055F330 != 0) {
         fn_80252BF0();
         fn_80252F50(lbl_80563A64);
         *(s32 *)((char *)model + 0xE4) = fn_802C6FC0(lbl_8055C1C8, 0, 0);
