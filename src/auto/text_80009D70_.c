@@ -449,7 +449,7 @@ void loadTrackResources(void* track)
 {
     extern void fn_802E3D00(void);
     extern void* fn_8001285C(void*);
-    extern void fn_800124DC(void*, s32, s32, f32);
+    extern void PostProgressMessage(void*, s32, s32, f32);
     extern void fn_800125C4(void);
     extern void fn_80206484(void*);
     extern s32 fn_801292CC(const char*);
@@ -506,7 +506,7 @@ void loadTrackResources(void* track)
     } else {
         base[0x98] = 0;
     }
-    fn_800124DC(db + 0x58, 1, 1, lbl_805601F4);
+    PostProgressMessage(db + 0x58, 1, 1, lbl_805601F4);
     fn_80206484(db + 0x68);
     lbl_8055D3B0 = (u32)fn_801292CC((const char*)&lbl_80558A3C);
     fn_800125C4();

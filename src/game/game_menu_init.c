@@ -118,7 +118,7 @@ extern void fn_8000D878(void);
 extern void fn_8000D8C8(void);
 extern void fn_8000D94C(void);
 extern void fn_80012478(void);
-extern void fn_800124DC(void*, int, int, f32);
+extern void PostProgressMessage(void*, int, int, f32);
 extern char lbl_802FAEA0[];
 DECL_SECTION(".sdata") extern u32 lbl_8055D430;
 
@@ -314,7 +314,7 @@ int fn_80004D64(char* args) {
     fn_80245118();
     fn_802E712C();
     fn_80012478();
-    fn_800124DC((char*)menuData + 0x128, 1, 1, lbl_80560100);
+    PostProgressMessage((char*)menuData + 0x128, 1, 1, lbl_80560100);
     fn_80127464();
     fn_8012E81C((char*)menuData + 0x9c);
     fn_80232230();

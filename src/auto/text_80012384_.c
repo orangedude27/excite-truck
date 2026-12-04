@@ -5,7 +5,7 @@ typedef unsigned int size_t;
 
 // The one progress/loading message the game shows (its own name string is
 // "ProgressUpdate", lbl_802FC600). fn_80012478/fn_80012628 clear it,
-// fn_800124DC starts one, fn_8001255C advances it and fn_800125D4 drops it.
+// PostProgressMessage starts one, fn_8001255C advances it and fn_800125D4 drops it.
 typedef struct {
     unsigned char active;     // +0x00: a message is set
     char message[0x80];       // +0x01: text, strncpy'd 0x7f chars with the last byte forced to NUL
@@ -81,7 +81,7 @@ extern char lbl_80558AD0;
 #pragma processor 750
 /* Start a progress message: copy its text into the ProgressMessage record, reset its
  * accumulated progress, stamp the start time and mark it pending (lbl_80558AD0 = 1). */
-void fn_800124DC(const char *text, float target) {
+void PostProgressMessage(const char *text, float target) {
     register char *record = lbl_80351790;
     register int one = 1;
     register int zero = 0;

@@ -216,7 +216,7 @@ void fn_801E7C1C(long sceneData) {
     extern void fn_80203FE8(void);
     extern void fn_802025D8(void);
     extern void fn_802C2C6C(void);
-    extern void fn_800124DC(const char *, long, long, float);
+    extern void PostProgressMessage(const char *, long, long, float);
     extern void fn_801EA390(void);
     extern void fn_8001255C(const char *, float);
     extern void fn_801766C4(void);
@@ -270,7 +270,7 @@ void fn_801E7C1C(long sceneData) {
     fn_80203FE8();
     fn_802025D8();
     fn_802C2C6C();
-    fn_800124DC(strings + MSG_WORLD_END, 1, 1, WORLD_END_TARGET);
+    PostProgressMessage(strings + MSG_WORLD_END, 1, 1, WORLD_END_TARGET);
     fn_801EA390();
     fn_8001255C(strings + MSG_PHYSICS_STOP, PROGRESS_STEP);
     fn_801766C4();
