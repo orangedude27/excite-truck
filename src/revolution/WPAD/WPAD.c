@@ -3358,10 +3358,6 @@ BOOL fn_8005D0DC(BOOL final, s32 event) {
         ret = TRUE;
     }
     return ret;
-    #undef WUDGetStatus
-    #undef WUDSetHidRecvCallback
-    #undef WUDShutdown
-    #undef BtaDmStop
 }
 #pragma pop
 
