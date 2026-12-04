@@ -1332,7 +1332,7 @@ void fn_80183DF8(void *arg0) {
     }
 }
 
-extern int fn_800216D0(void);
+extern int isTipsOverlayShown(void);
 extern void fn_801BEB1C(int, int *);
 extern float PSVECDotProduct(const void *, const void *);
 extern float lbl_80561CAC, lbl_80561CD0, lbl_80561D9C;
@@ -1352,7 +1352,7 @@ void fn_80183E7C(void *arg0) {
     unsigned char *self = (unsigned char *)arg0;
     unsigned char stack_space[0x2b0];
     int i;
-    if (fn_800216D0() != 0) {
+    if (isTipsOverlayShown() != 0) {
         *(float *)(self + 0x25dc) = lbl_80561CAC;
         *(float *)(self + 0x25e0) = lbl_80561CAC;
         *(float *)(self + 0x25e4) = lbl_80561CD0;

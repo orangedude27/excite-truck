@@ -1167,7 +1167,7 @@ extern int fn_8001BA90(int, int, int, int, int);
 extern void fn_8001BA70(int, int, unsigned char *, int);
 #pragma dont_inline on
 /* True while the tips/results overlay is being shown and is not paused. */
-int fn_800216D0(void) {
+int isTipsOverlayShown(void) {
     int active = 0;
     if (OVERLAY_ON) {
         if (!OVERLAY_PAUSED) active = 1;

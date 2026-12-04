@@ -251,7 +251,7 @@ extern f32 lbl_80563E60;
 extern f32 lbl_80563E64;
 extern f32 fn_8026EAEC(f32);
 extern int isPhysicsReady(void);
-extern int fn_800216D0(void);
+extern int isTipsOverlayShown(void);
 extern void *fn_801B2ED0(s32);
 #pragma push
 #pragma processor 750
@@ -307,7 +307,7 @@ extern "C" f32 selectCameraPitch(void *__restrict camera) {
 
     if (*(s32 *)((char *)camera + 4) != *(s32 *)((char *)camera + 0x10)) {
         pitch = elevated ? pitch : interpolatedPitch;
-    } else if (isPhysicsReady() != 0 || fn_800216D0() != 0 || *(s32 *)(*(char **)((char *)camera + 0x140) + 0x2620) < 1) {
+    } else if (isPhysicsReady() != 0 || isTipsOverlayShown() != 0 || *(s32 *)(*(char **)((char *)camera + 0x140) + 0x2620) < 1) {
         pitch = *(f32 *)((char *)camera + 0x194);
     } else {
         if (elevated) {

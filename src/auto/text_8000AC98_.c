@@ -720,7 +720,7 @@ check:
 extern int fn_802ECC10(void);
 extern int Sound_isActive(void);
 extern int fn_8000D764(void);
-extern int fn_800216D0(void);
+extern int isTipsOverlayShown(void);
 extern int fn_80161C70(void);
 extern void fn_8000D048(void *, void *, int);
 extern void fn_80129AEC(int);
@@ -765,7 +765,7 @@ void GameLoop_handleHomeAndKeys(void) {
 
     if (fn_802ECC10() == 0 &&
         fn_801DF060() == 0 &&
-        fn_800216D0() == 0 &&
+        isTipsOverlayShown() == 0 &&
         fn_80161C70() != 0 &&
         fn_801E8838() == 0 &&
         gCurrentState == (void *)gGameStateTable) {

@@ -1565,7 +1565,7 @@ void updateGreenFlag(void) {
                 fn_801CB3AC(*(s32 *)((u8 *)entry + 0x60));
             }
         }
-        if (sRaceActiveFlag == 1 && fn_800216D0() != 0) {
+        if (sRaceActiveFlag == 1 && isTipsOverlayShown() != 0) {
             sGreenFlagDeadline += sFrameSeconds;
         }
         if (sRaceActiveFlag == 1 && currentTime > sGreenFlagDeadline) {

@@ -867,7 +867,7 @@ void trackMusicUpdate(unsigned char mute) {
     }
     lbl_8055EEBC = songCount;
     overlayUp = 0;
-    if (fn_800216D0() != 0 && fn_80009C84() == 0) {
+    if (isTipsOverlayShown() != 0 && fn_80009C84() == 0) {
         overlayUp = 1;
     }
     sceneActive = 1;

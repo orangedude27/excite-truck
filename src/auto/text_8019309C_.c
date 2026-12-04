@@ -715,7 +715,7 @@ static inline float Cross2D_80194324(float ax, float ay, float bx, float by) {
     return ax * bx + by * n;
 }
 #pragma cplusplus on
-extern "C" int fn_800216D0(void);
+extern "C" int isTipsOverlayShown(void);
 extern "C" void *fn_801B83A0(void);
 extern "C" void fn_80194324(void *arg0) {
     char *p = (char *)arg0;
@@ -723,7 +723,7 @@ extern "C" void fn_80194324(void *arg0) {
     float thresh;
     float limit;
     int *temp;
-    if (fn_800216D0()) {
+    if (isTipsOverlayShown()) {
         temp = (int *)(p + 0x2D0);
         *temp |= 0x10;
     }

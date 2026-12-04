@@ -129,7 +129,7 @@ result->f150 = lbl_80563238; result->f154 = lbl_80563238;
 return result;
 }
 
-extern s32 fn_800216D0(void);
+extern s32 isTipsOverlayShown(void);
 extern s32 fn_801B89F8(void);
 extern f32 lbl_80563238;
 extern f32 lbl_80563258;
@@ -143,7 +143,7 @@ void fn_80209904(void) {
     f32 clampedUp;
     s32 shouldDecrease;
     shouldDecrease = 0;
-    if ((fn_800216D0() != 0) || (fn_801B89F8() != 0)) {
+    if ((isTipsOverlayShown() != 0) || (fn_801B89F8() != 0)) {
         shouldDecrease = 1;
     }
     if (shouldDecrease != 0) {

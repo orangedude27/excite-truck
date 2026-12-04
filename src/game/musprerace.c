@@ -302,7 +302,7 @@ extern s8 lbl_8055EE43;
 extern void fn_8020C2AC(void);
 extern s8 hasSelectedTrackMusicSong(void);
 extern s8 Sound_isActive(void);
-extern s32 fn_800216D0(void);
+extern s32 isTipsOverlayShown(void);
 extern s32 fn_80009C84(void);
 extern s32 fn_801B85CC(void);
 extern s32 fn_800216FC(void);
@@ -331,7 +331,7 @@ void musicPreRaceUpdate(void) {
            lbl_8055EE58 = hasSelectedTrackMusicSong();
            lbl_8055EE40 = Sound_isActive();
            active = 0;
-           if (fn_800216D0() != 0 && fn_80009C84() == 0) active = 1;
+           if (isTipsOverlayShown() != 0 && fn_80009C84() == 0) active = 1;
            selection = active;
            cached = 1;
            if (fn_801B85CC() == 0 && fn_80009C84() == 0) cached = 0;

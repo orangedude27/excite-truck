@@ -1806,14 +1806,14 @@ extern "C" void fn_801746D0(int *arg0, int *arg1, int arg2) {
    the local player's car from fn_801E866C(-1) that pass virtual check f6). */
 void fn_80174794(void **crushMaster) {
     extern float fn_801B306C(void);
-    extern int fn_800216D0(void);
+    extern int isTipsOverlayShown(void);
     extern int fn_801EA994(void);
     extern int fn_801E866C(int);
     extern void fn_8017248C(int);
     extern float lbl_80561A44;
     int carCount;
     int carIdx;
-    if (fn_801B306C() < lbl_80561A44 && fn_800216D0() == 0) {
+    if (fn_801B306C() < lbl_80561A44 && isTipsOverlayShown() == 0) {
         carCount = fn_801EA994();
         for (carIdx = 0; carIdx < carCount; carIdx++) {
             if (carIdx != fn_801E866C(-1) &&
