@@ -4494,6 +4494,7 @@ extern "C" char lbl_8033D9BC[];
 #pragma scheduling on
 extern "C" void *fn_8021F678(void *self, s32 left, s32 top, s32 width, s32 height,
                              f32 *valuePtr, s32 steps, f32 minValue, f32 maxValue) {
+    SliderWidget *slider = (SliderWidget *)self;
     s32 size;
     s32 end;
     s32 count;
