@@ -416,7 +416,9 @@ extern "C" s32 readDropletSource(float *out, void *object) {
     struct Vec3 {
         float x, y, z;
     };
-    struct Dummy {
+    /* A droplet source object: its named vector parameters ("n", "orig", "sv",
+     * "tv") are fetched through the string-keyed getter below the v0..v10 slots. */
+    struct DropletSource {
         virtual void v0();
         virtual void v1();
         virtual void v2();
@@ -428,20 +430,22 @@ extern "C" s32 readDropletSource(float *out, void *object) {
         virtual void v8();
         virtual void v9();
         virtual void v10();
-        virtual Vec3 get(const char *);
+        virtual Vec3 get(const char *key);
     };
-    /* Fetches four named vectors from an object and validates the cross-product magnitude. */
+    /* Copies the source's four vectors into out[0..11] (n, orig, sv, tv) and
+     * checks the emission rectangle is not degenerate; 0 when no source. */
     if (object != 0) {
-        const Vec3 &v0 = ((Dummy *)object)->get(&KEY_DROPLET_N);
-        out[0] = v0.x; out[1] = v0.y; out[2] = v0.z;
-        const Vec3 &v1 = ((Dummy *)object)->get(&KEY_DROPLET_ORIG);
-        out[3] = v1.x; out[4] = v1.y; out[5] = v1.z;
-        const Vec3 &v2 = ((Dummy *)object)->get(&KEY_DROPLET_SV);
-        out[6] = v2.x; out[7] = v2.y; out[8] = v2.z;
-        const Vec3 &v3 = ((Dummy *)object)->get(&KEY_DROPLET_TV);
-        out[9] = v3.x; out[10] = v3.y; out[11] = v3.z;
+        const Vec3 &normal = ((DropletSource *)object)->get(&KEY_DROPLET_N);
+        out[0] = normal.x; out[1] = normal.y; out[2] = normal.z;
+        const Vec3 &origin = ((DropletSource *)object)->get(&KEY_DROPLET_ORIG);
+        out[3] = origin.x; out[4] = origin.y; out[5] = origin.z;
+        const Vec3 &sv = ((DropletSource *)object)->get(&KEY_DROPLET_SV);
+        out[6] = sv.x; out[7] = sv.y; out[8] = sv.z;
+        const Vec3 &tv = ((DropletSource *)object)->get(&KEY_DROPLET_TV);
+        out[9] = tv.x; out[10] = tv.y; out[11] = tv.z;
         Vec3 cross;
         PSVECCrossProduct(out + 6, out + 9, &cross.x);
+        /* 2.5 * |sv x tv| < 2.0: the source rectangle is too small. */
         if (lbl_80564864 * PSVECMag(&cross.x) < lbl_80564860)
             Abend_Panic(strDropletSourceTooSmall);
         return 1;
