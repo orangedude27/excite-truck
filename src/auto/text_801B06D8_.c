@@ -1542,7 +1542,7 @@ extern char lbl_80335B94[];
 #pragma dont_inline fn_801B146C
 #pragma push
 #pragma processor 750
-void fn_801B2364(void) {
+void updateGreenFlag(void) {
     f32 currentTime;
     void *entry;
     s32 entryOffset;

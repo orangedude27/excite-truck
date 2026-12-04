@@ -307,7 +307,7 @@ void fn_801777B4(void);
 int isTileCaptureActive(void);
 void fn_80265D84(void);
 void fn_80265D88(void);
-void fn_801B2364(void);
+void updateGreenFlag(void);
 void fn_8026B6E4(void);
 void fn_801CEDDC(void);
 void reportSoeventSpawns(void);
@@ -373,7 +373,7 @@ void fn_80177F40(void)
   flag = lbl_8055E3BD;
   *((int *) (base + 0x2E0)) = 0;
   fn_80265D84();
-  fn_801B2364();
+  updateGreenFlag();
   fn_8026B6E4();
   fn_801CEDDC();
   fn_801D2214();
