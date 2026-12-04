@@ -1043,7 +1043,7 @@ void fn_801F64E4(void *arg0, float *arg1, float arg2)
 #pragma paired_single off
 extern float PSVECDotProduct(const void *, const void *);
 #pragma pop
-extern float lbl_80562FDC;
+extern float clothSplitHalf;
 extern float lbl_80562FE0;
 #pragma push
 #pragma processor 750
@@ -1060,7 +1060,7 @@ void relaxClothConstraints(void *arg0) {
     ClothEdge *edge;
     float *vA, *vB;
 
-    half = lbl_80562FDC;
+    half = clothSplitHalf;
     negHalf = lbl_80562FE0;
     i = 0;
     offset = 0;
