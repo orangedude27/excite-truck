@@ -141,7 +141,7 @@ extern void fn_801D5328(int, int);
 extern void fn_801D5A14(int);
 extern void fn_801D5A1C(int);
 extern int fn_801D59C8(int, int);
-extern char lbl_80338D80[];
+extern char ActionSequenceVtable[];
 extern float fn_801D58DC();
 extern unsigned char fn_801D592C();
 extern void *fn_801D5860();
@@ -345,7 +345,7 @@ void fn_801D490C(void) {
 #pragma scheduling invalid_target
 void *fn_801D4B34(void *object) {
     /* Initialize an ActionSequence: clear state, set inline element storage, and mark it ready with space for 16 elements. */
-    *(void **)object = lbl_80338D80;
+    *(void **)object = ActionSequenceVtable;
     *(int *)((char *)object + 4) = 0;
     *(void **)((char *)object + 0x30) = (char *)object + 0x3C;
     *(int *)((char *)object + 0x38) = 0x40;
@@ -359,7 +359,7 @@ void *fn_801D4B34(void *object) {
 #pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" void *fn_801D4B60(void *arg0, int arg1) {
-    extern char lbl_80338D80[], lbl_80338490[];
+    extern char ActionSequenceVtable[], lbl_80338490[];
     struct Ref { virtual void release(int); };
     struct ResetFields { char pad[0x30]; int buffer; int count; int capacity; };
     char *src;
@@ -372,7 +372,7 @@ extern "C" void *fn_801D4B60(void *arg0, int arg1) {
 
     /* Destructor/cleanup: clear owned refs, reset to "UNLOADED_SEQUENCE", and optionally delete. */
     if (arg0) {
-        *(void **)arg0 = lbl_80338D80;
+        *(void **)arg0 = ActionSequenceVtable;
         if (*(int *)((char *)arg0 + 4)) {
             count = *(int *)((char *)arg0 + 0x34);
             *(int *)((char *)arg0 + 4) = 0;
@@ -616,7 +616,7 @@ extern "C" int fn_801D5014(void *list, int arg1, int arg2, int arg3) {
 #pragma cplusplus reset
 #pragma pop
 
-/* ActionSequence virtual at vtable slot +0x30 (lbl_80338D80): a base-class stub
+/* ActionSequence virtual at vtable slot +0x30 (ActionSequenceVtable): a base-class stub
  * that always reports 0, like its neighbour fn_801D544C at slot +0x2C. */
 int fn_801D50A0(void) {
     return 0;
@@ -844,7 +844,7 @@ done:
 #pragma cplusplus reset
 #pragma pop
 
-/* ActionSequence base-class virtual at vtable slot +0x2C (lbl_80338D80):
+/* ActionSequence base-class virtual at vtable slot +0x2C (ActionSequenceVtable):
  * a stub that always reports 0, like its neighbour fn_801D50A0 at +0x30. */
 int fn_801D544C(void) {
     return 0;
