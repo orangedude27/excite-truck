@@ -8,7 +8,7 @@ typedef struct { float x, y, z; } Vec80295;
 #include <math.h>
 extern float PSVECDotProduct(const Vec80295 *, const Vec80295 *);
 extern void PSVECNormalize(const Vec80295 *, Vec80295 *);
-extern float fn_801E88F0(int);
+extern float GetPlayerSpeed(int);
 extern void *fn_80287B24(int);
 extern void fn_80294CCC(const Vec80295 *, const Vec80295 *, const Vec80295 *, unsigned int, int, float, float);
 extern const unsigned short lbl_802FA9B0[];
@@ -384,7 +384,7 @@ void fn_80294ED4(void)
   do
   {
     temp_r16 = fn_80287B24(spF0);
-    temp_f26 = fn_801E88F0(-1);
+    temp_f26 = GetPlayerSpeed(-1);
     if ((!((DrawList_squaredDistanceToCamera(((unsigned char *) temp_r16) + 0x24) * temp_f26) > temp_f27)) && (!((*((int *) (((char *) temp_r16) + 0x68))) & 8)))
     {
       var_r15 = 0;
@@ -573,7 +573,7 @@ void fn_80294ED4(void)
   do
   {
     temp_r16_2 = fn_80287B24(var_r15_2);
-    temp_f30_2 = fn_801E88F0(-1);
+    temp_f30_2 = GetPlayerSpeed(-1);
     if ((!((DrawList_squaredDistanceToCamera(((unsigned char *) temp_r16_2) + 0x24) * temp_f30_2) > temp_f27)) && (!((*((int *) (((char *) temp_r16_2) + 0x68))) & 8)))
     {
       var_r17_2 = 0;

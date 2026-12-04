@@ -505,7 +505,7 @@ long fn_801ECB60(void *vehicleRender) {
 
 #pragma pop
 float DrawList_distanceToCamera(void *);
-float fn_801E88F0(long);
+float GetPlayerSpeed(long);
 #pragma scheduling on
 /* Pick an index for a vehicle render object: scale the value derived from its +0x28
  * quaternion, find the first +0x170 threshold above it, and store the clamped index
@@ -516,7 +516,7 @@ void fn_801ECB80(void *vehicleRender) {
     long byteOffset;
     long index;
     amount = DrawList_distanceToCamera((char *)vehicleRender + 0x28);
-    amount *= fn_801E88F0(-1);
+    amount *= GetPlayerSpeed(-1);
     levelCount = *(long **)((char *)vehicleRender + 0x174);
     index = 0;
     byteOffset = 0;
@@ -1140,7 +1140,7 @@ void fn_801EDF18(void* arg0) {
     long index, result, firstValue, secondValue;
     short entry;
     int i;
-    temp_f31 = fn_801E88F0(-1);
+    temp_f31 = GetPlayerSpeed(-1);
     temp_f31 *= temp_f31;
     factor = DrawList_squaredDistanceToCamera((void*)((long)arg0 + 0x28));
     temp_f31 = factor * temp_f31;

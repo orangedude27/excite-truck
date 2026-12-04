@@ -7,7 +7,7 @@ extern int lbl_8055F728;
 extern int lbl_8055F724;
 extern int lbl_8055F718, lbl_8055F71C, lbl_8055F720;
 extern float lbl_8055F710, lbl_805643E8, lbl_805643EC;
-extern float fn_801E88F0(int);
+extern float GetPlayerSpeed(int);
 extern float fn_802C9A4C(float);
 extern void fn_802C9648(float);
 extern void fn_802C8BD0(int);
@@ -98,7 +98,7 @@ void fn_8028CFB0(void) {
         for (i = 0; i < *(volatile int *)&lbl_8055F728; i++) {
             if (entry[6] > 1) {
                 fn_802C8BD0(entry[0]);
-                if (fn_801E5370(entry[6], 4, scale * fn_801E88F0(-1)) != 0) {
+                if (fn_801E5370(entry[6], 4, scale * GetPlayerSpeed(-1)) != 0) {
                     fn_8028D7C0(i);
                     fn_801E58FC();
                 }

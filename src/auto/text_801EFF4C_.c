@@ -74,7 +74,7 @@ int fn_801F0F18(int, int);
 int fn_801F0E88(int, int);
 int operatorNew(int, void *);
 int fn_801F0DC0(int, int, int, int);
-float fn_801E88F0(int);
+float GetPlayerSpeed(int);
 float DrawList_squaredDistanceToCamera(int);
 extern int lbl_8055B0B8;
 void fn_801F0000(int wheel) {
@@ -692,16 +692,15 @@ int fn_801F09FC(const char *);
 void fn_801F1878(void *);
 #pragma dont_inline on
 int fn_801F0DC0(int arg0, int arg1, int arg2, int arg3) {
-#pragma scheduling on
     int result = fn_801F09FC((const char *)arg1);
     *(int *)(arg0 + 4) = 0;
     *(int *)(arg0 + 0) = result;
     *(int *)(arg0 + 8) = arg2;
     *(int *)(arg0 + 0xC) = arg3;
     if ((arg3 == 0) || (arg3 == 2)) {
-        register float z = lbl_80562F1C;
+        float z = lbl_80562F1C;
         float one = lbl_80562F18;
-        *(int *)((short)arg0 + 0x10) = (unsigned int)__cntlzw(1) >> 5;
+        *(int *)(arg0 + 0x10) = (unsigned int)__cntlzw(1) >> 5;
         *(unsigned char *)(arg0 + 0x14) = 0;
         *(float *)(arg0 + 0x18) = one;
         *(float *)(arg0 + 0x1C) = z;
@@ -897,7 +896,7 @@ int fn_801F1494(int arg0, void *arg1, short arg2) {
     short saved = arg2;
     int base = *(int *)arg0;
     char *table = (char *)(base + 0xEC);
-    float speed = ((float (*)(int, int))fn_801E88F0)(-1, base);
+    float speed = ((float (*)(int, int))GetPlayerSpeed)(-1, base);
     float squared = speed * speed;
     float value = ((float (*)(void *))DrawList_squaredDistanceToCamera)((char *)arg0 + 0x3C);
     char *cursor;
@@ -938,7 +937,7 @@ float fn_801F159C(void **objHandle) {
 int fn_801F15A8(void **tablePtr, int point) {
     /* Find the index of the first 0x18-byte entry in (*tablePtr) whose value at
      * +0x38 exceeds squared distance from point (DrawList_squaredDistanceToCamera) scaled by
-     * fn_801E88F0(-1)^2; returns count-1 if none match. */
+     * GetPlayerSpeed(-1)^2; returns count-1 if none match. */
     float scale;
     float threshold;
     int entryOffset;
@@ -946,7 +945,7 @@ int fn_801F15A8(void **tablePtr, int point) {
     int entryCount;
     int index;
 
-    scale = fn_801E88F0(-1);
+    scale = GetPlayerSpeed(-1);
     scale = scale * scale;
     threshold = DrawList_squaredDistanceToCamera(point);
     threshold = threshold * scale;

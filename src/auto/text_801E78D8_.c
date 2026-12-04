@@ -996,7 +996,7 @@ void fn_801E88B4(long *outLeft, long *outTop, long *outRight, long *outBottom, l
 }
 
 #pragma scheduling invalid_target
-float fn_801E88F0(long playerIndex) {
+float GetPlayerSpeed(long playerIndex) {
     /* Return a scaled per-player float field, defaulting to the current player and selecting a scale factor by mode. */
     long index = playerIndex;
     long scaleWords[4];

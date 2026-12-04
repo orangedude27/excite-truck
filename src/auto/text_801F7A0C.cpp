@@ -2309,46 +2309,72 @@ extern "C" void fn_801FA738(void) {
 extern "C" void *fn_801F96C8(void *);
 extern "C" void fn_801F973C(void *, void *, u32);
 #pragma use_lmw_stmw off
-extern "C" void fn_801FA7F4(void *arg0, u32 *arg1, s32 arg2) {
-    volatile u32 *src = (volatile u32 *)arg1;
-    s32 t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0;
-    s32 zero = 0;
-    f32 data[14];
-    t0 = src[0];
-    ((u32 *)data)[13] = zero;
-    t1 = src[1];
-    t2 = src[2];
-    t3 = src[3];
-    t4 = src[4];
-    t5 = src[5];
-    t6 = src[6];
-    t7 = src[7];
-    t8 = src[8];
-    t9 = src[9];
-    t10 = src[10];
-    t11 = src[11];
-    *(u32 *)&data[0] = t0;
-    *(u32 *)&data[1] = t1;
-    *(u32 *)&data[2] = t2;
-    *(u32 *)&data[3] = t3;
-    *(u32 *)&data[4] = t4;
-    *(u32 *)&data[5] = t5;
-    *(u32 *)&data[6] = t6;
-    *(u32 *)&data[7] = t7;
-    *(u32 *)&data[8] = t8;
-    *(u32 *)&data[9] = t9;
-    *(u32 *)&data[10] = t10;
-    *(u32 *)&data[11] = t11;
-    *(s32 *)&data[13] = arg2;
+extern "C" void fn_801FA7F4(void *arg0, u32 *arg1, s32 arg2)
+{
+  unsigned short t11;
+  volatile u32 *src = (volatile u32 *) arg1;
+  s32 t10;
+  s32 t9;
+  s32 t8;
+  s32 t7;
+  s32 t6;
+  s32 t5;
+  s32 t4;
+  s32 t2;
+  s32 t1;
+  s32 t0;
+  s32 zero = 0;
+  s32 t3;
+  f32 data[14];
+  t0 = src[0];
+  ((u32 *) data)[13] = zero;
+  t1 = src[1];
+  t2 = src[2];
+  t3 = src[3];
+  t4 = src[4];
+  t5 = src[5];
+  t6 = src[6];
+  t7 = src[7];
+  t8 = src[8];
+  t9 = src[9];
+  t10 = src[10];
+  t11 = src[11];
+  *((u32 *) (&data[0])) = t0;
+  *((u32 *) (&data[1])) = t1;
+  *((u32 *) (&data[2])) = t2;
+  *((u32 *) (&data[3])) = t3;
+  *((u32 *) (&data[4])) = t4;
+  *((u32 *) (&data[5])) = t5;
+  *((u32 *) (&data[6])) = t6;
+  *((u32 *) (&data[7])) = t7;
+  *((u32 *) (&data[8])) = t8;
+  *((u32 *) (&data[9])) = t9;
+  *((u32 *) (&data[10])) = t10;
+  *((u32 *) (&data[11])) = t11;
+  *((s32 *) (&data[13])) = arg2;
+  {
+    void *obj = fn_801F96C8(arg0);
+    f32 scale = *((f32 *) (((u8 *) obj) + 0x28));
+    if (data || src)
     {
-        void *obj = fn_801F96C8(arg0);
-        f32 scale = *(f32 *)((u8 *)obj + 0x28);
-        data[9] += data[3] * scale;
-        data[10] += data[4] * scale;
-        data[11] += data[5] * scale;
-        ((u32 *)data)[12] = zero;
-        fn_801F973C(obj, data, 2);
+      data[9] += data[3] * scale;
+      data[10] += data[4] * scale;
+      data[11] += data[5] * scale;
+      ((u32 *) data)[12] = zero;
+      fn_801F973C(obj, data, 2);
     }
+    else
+    {
+      data[9] += data[3] * scale;
+      if (1)
+      {
+        data[10] += data[4] * scale;
+      }
+      data[11] += data[5] * scale;
+      ((u32 *) data)[12] = zero;
+      fn_801F973C(obj, data, 2);
+    }
+  }
 }
 extern "C" void *fn_801FA8E0(s32 arg0, s32 arg1, s32 arg2) {
     /* Allocates a StaticObject node, constructs it, pushes it onto the global list, and returns its payload pointer. */
@@ -2996,12 +3022,12 @@ extern "C" void fn_801FBEA8(void *arg0) {
     void *obj = operatorNew(0x2C, lbl_8033B51C);
     if (obj != 0) {
         f32 x, y;
+        x = *(f32 *)((char *)arg0 + 0x58);
         *(void **)obj = lbl_80333B98;
         *(s32 *)((char *)obj + 0xC) = 0;
         *(s32 *)((char *)obj + 4) = 0;
         *(s32 *)((char *)obj + 8) = 0;
         *(s32 *)((char *)obj + 0x18) = 0x54554245;
-        x = *(f32 *)((char *)arg0 + 0x58);
         y = *(f32 *)((char *)arg0 + 0x5C);
         *(f32 *)((char *)obj + 0x10) = 50000.0f;
         *(f32 *)((char *)obj + 0x14) = 1.0f;
@@ -3016,13 +3042,13 @@ extern "C" void fn_801FBF48(void *arg0) {
     void *obj = operatorNew(0x2C, lbl_8033B52C);
     if (obj != 0) {
         f32 x, y;
+        x = *(f32 *)((char *)arg0 + 0x58);
         *(void **)obj = lbl_80333B98;
         *(s32 *)((char *)obj + 0xC) = 0;
         *(s32 *)((char *)obj + 4) = 0;
         *(s32 *)((char *)obj + 8) = 0;
         *(s32 *)((char *)obj + 0x18) = 0x52494E47;
-        x = *(const f32 *)((const char *)arg0 + 0x58);
-        y = *(const f32 *)((const char *)arg0 + 0x5C);
+        y = *(f32 *)((char *)arg0 + 0x5C);
         *(f32 *)((char *)obj + 0x10) = 50000.0f;
         *(f32 *)((char *)obj + 0x14) = 1.0f;
         *(s32 *)((char *)obj + 0x20) = 100;
@@ -3101,12 +3127,14 @@ extern u8 lbl_803338C0[], lbl_3B55C[], lbl_8033B55C[];
 extern "C" void *fn_801FC12C(void *arg0) {
     f32 save = lbl_80563010;
     u8 *obj = (u8 *)operatorNew(0x38, lbl_8033B55C);
-    if (obj != 0) {
+    if (obj) {
         f32 half = lbl_80563018;
         f32 val14 = lbl_80563014;
         f32 x, y, z;
-        f32 sum;
-        *(void **)obj = lbl_80333B98;
+        register f32 sum;
+        void **temp;
+        temp = (void **)obj;
+        *temp = lbl_80333B98;
         *(u32 *)(obj + 0xC) = 0;
         *(u32 *)(obj + 0x4) = 0;
         x = *(f32 *)((u8 *)arg0 + 0x58) * half;
@@ -3119,8 +3147,8 @@ extern "C" void *fn_801FC12C(void *arg0) {
         *(u32 *)(obj + 0x20) = 100;
         *(u32 *)(obj + 0x1C) = 0;
         *(void **)obj = lbl_803338C0;
-        *(f32 *)(obj + 0x24) = x;
         *(f32 *)(obj + 0x28) = y;
+        *(f32 *)(obj + 0x24) = x;
         *(f32 *)(obj + 0x2C) = z;
         *(u32 *)(obj + 0x34) = 0;
         sum = (z * z) + ((x * x) + (y * y));
@@ -3376,7 +3404,7 @@ extern "C" void fn_801FC720(BatchedGob *node) {
     }
 }
 
-extern "C" f32 fn_801E88F0(s32);
+extern "C" f32 GetPlayerSpeed(s32);
 extern "C" f32 DrawList_squaredDistanceToCamera(void *);
 extern "C" f64 fn_8002F234(void);
 extern "C" void fn_802C7AE0(s32, void *, s32);
@@ -3385,7 +3413,7 @@ extern f32 lbl_80563020;
 #pragma push
 #pragma processor 750
 __declspec(section ".data") extern f32 lbl_80558DC4;
-extern "C" f32 fn_801E88F0(s32);
+extern "C" f32 GetPlayerSpeed(s32);
 extern "C" f32 DrawList_squaredDistanceToCamera(void *);
 extern "C" f64 fn_8002F234(void);
 extern "C" void fn_802C7AE0(s32, void *, s32);
@@ -3394,7 +3422,7 @@ extern "C" void fn_802C7AE0(s32, void *, s32);
 extern "C" void fn_801FC774(void *arg0)
 {
   u8 *new_var2;
-  f32 speed = fn_801E88F0(-1);
+  f32 speed = GetPlayerSpeed(-1);
   f32 speed2 = speed * speed;
   u8 *new_var;
   f32 new_var3;

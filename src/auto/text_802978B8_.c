@@ -195,7 +195,7 @@ test:
 }
 
 extern void *DrawList_getCurrentMatrix(void);
-extern float fn_801E88F0(int);
+extern float GetPlayerSpeed(int);
 extern double fn_8002F234(void);
 extern float PSVECSquareDistance(void *, void *);
 extern void fn_802C7AE0(int, void *, int);
@@ -233,7 +233,7 @@ void fn_80297AFC(void) {
         float cur;
         float tmp;
         record = (char *)lbl_8055F7A8 + offset;
-        speed = fn_801E88F0(-1);
+        speed = GetPlayerSpeed(-1);
         speed = speed * speed;
         if (PSVECSquareDistance(cameraPosition, record + 0x2C) * speed >
             *(float *)(record + 0x3C) * *(float *)(record + 0x3C)) {

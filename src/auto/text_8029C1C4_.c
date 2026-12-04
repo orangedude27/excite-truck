@@ -60,7 +60,7 @@ extern void fn_80287B38(void *);
 extern void fn_8029C450(void *, int);
 extern float lbl_8056469C;
 extern double lbl_80564680;
-extern float fn_801E88F0(int);
+extern float GetPlayerSpeed(int);
 extern float DrawList_squaredDistanceToCamera(void *);
 extern int fn_802C9640(void *);
 
@@ -916,7 +916,7 @@ void *fn_8029D464(void *self, int deleteSelf) {
     return self;
 }
 
-extern float fn_801E88F0(int);
+extern float GetPlayerSpeed(int);
 extern float DrawList_squaredDistanceToCamera(void *);
 extern int fn_802C9640(void *);
 extern float lbl_80564648;
@@ -931,7 +931,7 @@ int fn_8029D4CC(void *arg0) {
     register float temp_f0;
     register float temp_f1;
     register int result;
-    temp_f31 = fn_801E88F0(-1);
+    temp_f31 = GetPlayerSpeed(-1);
     temp_f31 = temp_f31 * temp_f31;
     temp_f2 = DrawList_squaredDistanceToCamera((char *)object + 0x54);
     temp_f2 = temp_f2 * temp_f31;
@@ -1603,14 +1603,14 @@ void fn_8029E8E0(float *arg0, int arg1) {
     struct ReverseVec3 center;
     struct Vec3 diff;
     struct Vec3 sp8;
-    float f31, f30, radius, norm;
+    float radius, norm, f31, f30;
     float cx, cy, cz;
     int i;
     int a, b;
     fn_802C8BD0(*(int *)((char *)arg0 + 0x40));
-    if (beginDrawListPass(4) != 0) {
+    if (fn_802C8DBC(4) != 0) {
         struct ReverseVec3 *view;
-        view = (struct ReverseVec3 *)((char *)DrawList_getCurrentMatrix() + 0x24);
+        view = (struct ReverseVec3 *)((char *)fn_802C86DC() + 0x24);
         center = *view;
         f30 = lbl_80564658;
         i = 0;
@@ -1623,8 +1623,8 @@ void fn_8029E8E0(float *arg0, int arg1) {
             diff.x = arg0[0] - cz;
             diff.z = arg0[2] - cx;
             sp8.x = diff.x;
-            sp8.y = -diff.y;
             sp8.z = diff.z;
+            sp8.y = -diff.y;
             PSVECNormalize((float *)&sp8, (float *)&sp8);
             {
                 float z2 = sp8.z * sp8.z;
@@ -1634,20 +1634,19 @@ void fn_8029E8E0(float *arg0, int arg1) {
                 radius = y * y + len2;
                 norm = (float)fn_8002F234(radius);
                 norm = f31 / norm;
-                a = (i ^ 1) >> 1;
-                b = (i ^ 1) & i;
+                a = (i > 1);
                 {
                     float az = f31 + sp8.z * norm;
                     float ax = f31 + sp8.x * norm;
-                    fn_802C8E00(-1, (unsigned int)(a - b) >> 31, arg0[0], arg0[1], arg0[2], ax, az);
+                    fn_802C8E00(-1, a, arg0[0], arg0[1], arg0[2], ax, az);
                 }
             }
             i++;
             arg0 += 3;
         } while ((unsigned int)i < 4);
-        DrawList_endMeshPass();
+        fn_802C8E48();
     }
-    DrawList_RestoreNormalMode();
+    fn_802C8D74();
 }
 #pragma pop
 extern void fn_8029EC64(void *, void *, int);
