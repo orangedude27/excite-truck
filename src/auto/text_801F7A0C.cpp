@@ -553,6 +553,7 @@ set_result:
 done:
     return ret;
 }
+    extern "C" void fn_801F7FA0(void *, void *, void *);
     // Reads a placement group descriptor: stores model/extend_dist/cutoff_dist, then copies
     // each child named "group" as (normal xyz, id) records and writes the record count.
     extern "C" void readPlacementGroupDescriptor(void *output, void *input, void *unused) {
