@@ -16,3 +16,40 @@ void fn_8016B79C(void);
 void fn_8016B834(void);
 void fn_8016B8CC(void);
 void __register_global_object(InitObj *, void (*)(void), InitObj *);
+
+#pragma scheduling invalid_target
+void fn_8016B6DC(void) {
+    char *base = (char *)lbl_804302E0;
+    InitObj *obj;
+    int zero = 0;
+    union { unsigned long u; InitObj *p; } launder;
+
+    fn_8000D838(lbl_8055E358);
+    launder.u = (unsigned long)base + 0x10;
+    obj = launder.p;
+    *(int *)(base + 0x10) = zero;
+    lbl_8055E360 = 0xFFFF0000;
+    obj->unk8 = zero;
+    obj->unk4 = zero;
+    obj->unk14 = zero;
+    obj->unk10 = zero;
+    __register_global_object(obj, fn_8016B8CC, (InitObj *)base);
+
+    launder.u = (unsigned long)base + 0x38;
+    obj = launder.p;
+    *(int *)(base + 0x38) = zero;
+    obj->unk8 = zero;
+    obj->unk4 = zero;
+    obj->unk14 = zero;
+    obj->unk10 = zero;
+    __register_global_object(obj, fn_8016B834, (InitObj *)(base + 0x28));
+
+    launder.u = (unsigned long)base + 0x60;
+    obj = launder.p;
+    *(int *)(base + 0x60) = zero;
+    obj->unk8 = zero;
+    obj->unk4 = zero;
+    obj->unk14 = zero;
+    obj->unk10 = zero;
+    __register_global_object(obj, fn_8016B79C, (InitObj *)(base + 0x50));
+}
