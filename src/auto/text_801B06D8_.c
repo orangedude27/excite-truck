@@ -30,7 +30,7 @@ extern f32 lbl_80562604;
 extern f32 lbl_80562610;
 extern void *memset(void *, int, unsigned long);
 extern void *lbl_8055E678; /* count (s32) of deity slot indices in the order table lbl_80435C30 */
-extern u8 lbl_8055E6A0;
+extern u8 sDeadlineArmed;
 extern f32 sDeadline;
 extern s32 lbl_8055E688;
 extern s32 lbl_8055E66C;
@@ -1526,7 +1526,7 @@ void fn_801B234C(f32 deadline) {
     /* Arm the scheduled race-start deadline: record the time at which the
      * scheduled event fires and mark the deadline as active. */
     sDeadline = deadline;
-    lbl_8055E6A0 = 1;
+    sDeadlineArmed = 1;
 }
 
 void fn_801B235C(void) {
@@ -1556,7 +1556,7 @@ void updateGreenFlag(void) {
     }
     state = fn_801E89EC();
     currentTime = lbl_8055E3C8;
-    if (lbl_8055E6A0 && currentTime >= sDeadline) {
+    if (sDeadlineArmed && currentTime >= sDeadline) {
         if (state == 0) {
             fn_801E89F4(1);
             for (entryIndex = 0, entryOffset = 0; entryIndex < (s32)lbl_8055E678; entryOffset += 0x80, entryIndex++) {
@@ -1734,7 +1734,7 @@ extern "C" void fn_801B265C(void) {
     lbl_8055E694 = 0;
     sDeadline = lbl_805625BC;
     lbl_8055E69C = 0;
-    lbl_8055E6A0 = 0;
+    sDeadlineArmed = 0;
     memset(lbl_80435C30, -1, 0x20);
     ((Mgr *)fn_80156A40())->v6();
     for (i = 0, j = 0; i < (s32)lbl_8055E678; j += 0x80, i++) {
@@ -1788,7 +1788,7 @@ extern "C" void fn_801B2910(void) {
     f32 f31, f30;
     s32 *p;
 
-    lbl_8055E6A0 = 0;
+    sDeadlineArmed = 0;
     fn_801E89F4(0);
     *(s32 *)((u8 *)&lbl_80435BE8 + 0x40) = 0;
     for (i = 0, j = 0; i < (s32)lbl_8055E678; j += 0x80, i++) {
@@ -1974,7 +1974,7 @@ extern "C" void fillRaceStateSnapshot(void *raceState) {
     }
 
     if (fn_801E89EC() == 0) {
-        if (lbl_8055E6A0 != 0) {
+        if (sDeadlineArmed != 0) {
             f32 end;
             f32 start;
             start = lbl_8055E3C8;
