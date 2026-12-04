@@ -2743,7 +2743,7 @@ void wudInitSub(void) {
     extern s32 btmRegisterVSEvents(s32);
     extern s32 btmRegisterDeviceStatusNotif(s32);
     extern void btmSetDefaultLinkPolicy(s16);
-    extern void fn_80077C94(s16);
+    extern void btmSetDefaultLinkSuperTout(s16);
     extern void WUDDeviceStatusCallback(u32);
     extern void WUDVendorSpecificCallback(u8, u8 *);
     extern void WUDPowerManagerCallback(u8 *, s32, s32, s32);
@@ -2772,7 +2772,7 @@ void wudInitSub(void) {
     BTM_PmRegister(3, wudState + 0x68A, (tBTM_PM_STATUS_CBACK *)WUDPowerManagerCallback);
     BTM_WritePageTimeout(0x8000);
     btmSetDefaultLinkPolicy(5);
-    fn_80077C94(0xC80);
+    btmSetDefaultLinkSuperTout(0xC80);
     entryData = wudState + 0xA4;
     entryFlags = wudState;
     index = 0;
@@ -8344,7 +8344,7 @@ void btm_read_remote_features_complete(UINT8 *p) {
 }
 #pragma pop
 /* Set btm_cb's secondary default link-policy value at +0x4C6, applied to newly established ACL links. */
-void fn_80077C94(s16 linkPolicy) {
+void btmSetDefaultLinkSuperTout(s16 linkPolicy) {
     *(s16 *)(lbl_803C0F78 + 0x4C6) = linkPolicy;
 }
 
@@ -11873,7 +11873,7 @@ void bta_dm_enable(void *arg0) {
     BTM_SetDeviceClass(dev_class);
     *(u32 *)(lbl_803C0C14 + 0x50) = *(u32 *)((u8 *)arg0 + 8);
     BTM_SecRegister((tBTM_APPL_INFO *)&lbl_802EEA20);
-    ((void (*)(u16))fn_80077C94)(*(u16 *)(lbl_802EE8F0 + 8));
+    ((void (*)(u16))btmSetDefaultLinkSuperTout)(*(u16 *)(lbl_802EE8F0 + 8));
     BTM_WritePageTimeout(*(u16 *)(lbl_802EE8F0 + 6));
     ((void (*)(u16))btmSetDefaultLinkPolicy)(*(u16 *)(lbl_802EE8F0 + 4));
     fn_80078310((s32)bta_dm_acl_change_cback);
