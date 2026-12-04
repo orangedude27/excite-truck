@@ -12121,63 +12121,16 @@ extern "C" s16 fn_800B7200(s32 oemText) {
     return count;
 }
 
-extern "C" s32 VFiPFCODE_CP932_isOEMMBchar(s32 arg0, s32 arg1)
-{
-  u8 b = (u8) arg0;
-  switch (arg1)
-  {
+extern "C" s32 VFiPFCODE_CP932_isOEMMBchar(s32 arg0, s32 arg1) {
+    u8 b = (u8)arg0;
+    switch (arg1) {
     case 1:
-      if (b < 0x81)
-    {
-      goto ret0;
-    }
-      if (b <= 0x9f)
-    {
-      goto ret1;
-    }
-      if (b < 0xe0)
-    {
-      goto ret0;
-    }
-      if (b > 0xfc)
-    {
-      goto ret0;
-    }
-      goto ret1;
-
+        return (b >= 0x81 && b <= 0x9f) || (b >= 0xe0 && b <= 0xfc);
     case 2:
-      if (1)
-    {
-      if (b < 0x40)
-      {
-        goto ret0;
-      }
-      if (b <= 0x7e)
-      {
-        goto ret1;
-      }
-      if (b < 0x80)
-      {
-        goto ret0;
-      }
-      if (b > 0xfc)
-      {
-        goto ret0;
-      }
-      goto ret1;
-    }
-
+        return (b >= 0x40 && b <= 0x7e) || (b >= 0x80 && b <= 0xfc);
     default:
-      goto ret0;
-
-  }
-
-  ret1:
-  return 1;
-
-  ret0:
-  return 0;
-
+        return 0;
+    }
 }
 
 /* Convert a Unicode code point to CP932 (Shift-JIS) OEM bytes, then return the
@@ -21872,7 +21825,7 @@ extern "C" void fn_800D2098(const char *file, s32 line, const char *msg, va_list
     if (lbl_8055DDBC != 0) {
         fn_800D3634(0);
     }
-    ((void (*)(s32 *))fn_800D1F7C)((s32 *)((u8 *)vlist - 0x68));
+    ((void (*)(s32 *))fn_800D1F7C)((s32 *)vlist);
     if (lbl_8055DDBC != 0) {
         Console_Printf__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHeadPCce(lbl_8055DDBC, strings + 0x60, file, line);
         Console_VFPrintf__Q26nw4hbm2dbFQ36nw4hbm2db17ConsoleOutputTypePQ46nw4hbm2db6detail11ConsoleHeadPCcP16__va_list_struct((void *)3, lbl_8055DDBC, msg, vlist);
@@ -26320,10 +26273,9 @@ extern "C" void reset_btn__Q210homebutton10HomeButtonFv(void *arg0) {
         if(*(s32*)(cursor+0x1c)) {
             s32 *entry=lbl_802F4528;
             s32 count=*(s32*)(self+0xc);
-            j=0;
-            for(s32 k=0;k<count;k++) {
-                if(i==entry[0] && entry[1]==2) goto found;
-                entry+=2; j++;
+            for(j=0;j<count;entry+=2,j++) {
+                if(i != entry[0]) continue;
+                if(entry[1]==2) goto found;
             }
             j=-1;
 found:
@@ -26343,13 +26295,10 @@ found:
         if(*(s32*)self==1) {
             if(*(s32*)(self+0x18)==0) {
                 s32 *entry=lbl_802F4588;
-                j=0;
-                for(s32 k=0;k<37;k++) {
-                    if(entry[0]==5 && entry[1]==20) goto found20;
-                    j++;
-                    if(entry[2]==5 && entry[3]==20) goto found20;
-                    entry+=4; j++;
-                }
+                j=0; for(s32 k=0;k<37;k++,entry+=4,j++) {
+ if(entry[0]==5 && entry[1]==20) goto found20;
+ j++; if(entry[2]==5 && entry[3]==20) goto found20;
+}
                 j=-1;
 found20:
                 pane4=*(void**)(self+0x298+j*4);
@@ -26359,13 +26308,10 @@ found20:
             }
         } else {
             s32 *entry=lbl_802F4588;
-            j=0;
-            for(s32 k=0;k<37;k++) {
-                if(entry[0]==5 && entry[1]==3) goto found3;
-                j++;
-                if(entry[2]==5 && entry[3]==3) goto found3;
-                entry+=4; j++;
-            }
+            j=0; for(s32 k=0;k<37;k++,entry+=4,j++) {
+ if(entry[0]==5 && entry[1]==3) goto found3;
+ j++; if(entry[2]==5 && entry[3]==3) goto found3;
+}
             j=-1;
 found3:
             pane5=*(void**)(self+0x298+j*4);
