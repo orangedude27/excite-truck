@@ -4390,7 +4390,7 @@ extern "C" const char lbl_8031B168[];
  * cluster's first sector (fn_800A59FC / the mount-time boot parser). */
 #define VF_VOL_ROOT_DIR_FIRST_SECTOR(v) (*(u32 *)((u8 *)(v) + 0x2C))
 
-extern "C" s32 fn_800AAF70(void *arg0) {
+extern "C" s32 vfFinishFormat(void *arg0) {
     typedef s32 (*LookupPage)(void *, s32, void **, s32 *);
     typedef s32 (*ReadData)(s32, s32, s32, s32, u16, u32 *, s32);
     void *sp10;
@@ -11205,7 +11205,7 @@ done:
         r = fn_800A5800(arg0, *(s32 *)((u8 *)arg0 + 0x1FC4));
         if (r == 0 && !(*(u16 *)((u8 *)arg0 + 0x1F8C) & 0x80)) {
             r = vfFormatFat(arg0);
-            if (r == 0) r = fn_800AAF70(arg0);
+            if (r == 0) r = vfFinishFormat(arg0);
         }
     }
     if (r != 0) *(u16 *)((u8 *)arg0 + 0x1F8C) &= ~8;
