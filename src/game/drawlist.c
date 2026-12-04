@@ -120,7 +120,7 @@ extern float lbl_8055FC3C;
 extern float lbl_8055FC40;
 extern float lbl_804C144C[3];
 extern unsigned char gDrawListActive;
-extern int fn_801E4F3C(void);
+extern int addMeshVertex(void);
 extern int beginMeshPass(void);
 extern void drawFifoTriangles(void);
 
@@ -638,9 +638,9 @@ int beginDrawListPass(void) {
 
 /* Clear the deferred draw/command flag unless it was set and the active
  * command path reports no pending work. */
-/* Keep the drawlist-active flag set only if it was already set and fn_801E4F3C reports no pending work; otherwise clear it. */ void fn_802C8E00(void) {
+/* Keep the drawlist-active flag set only if it was already set and addMeshVertex reports no pending work; otherwise clear it. */ void fn_802C8E00(void) {
     unsigned char keepFlag = 0;
-    if (gDrawListActive != 0 && fn_801E4F3C() == 0) {
+    if (gDrawListActive != 0 && addMeshVertex() == 0) {
         keepFlag = 1;
     }
     gDrawListActive = keepFlag;
@@ -774,10 +774,10 @@ void fn_802C92D8(void) {
 /* Draws an axis-aligned quad outline/strip on the given screen if beginMeshPass(4) succeeds. */
 /* Draw an axis-aligned filled rectangle from (left,top) to (right,bottom) in color, wrapped in a temporary mode-1 mesh pass: begin the pass, append four vertices with a triangle strip, then flush. */ void drawSolidScreenQuad(int left, int top, int right, int bottom, int color) {
     if (((int (*)(int))beginMeshPass)(4) != 0) {
-        ((int (*)(int, int, float, float, float, float, float))fn_801E4F3C)(color, 0, (float)right, (float)top, 0.0f, 0.0f, 0.0f);
-        ((int (*)(int, int, float, float, float, float, float))fn_801E4F3C)(color, 0, (float)left, (float)top, 0.0f, 0.0f, 0.0f);
-        ((int (*)(int, int, float, float, float, float, float))fn_801E4F3C)(color, 1, (float)right, (float)bottom, 0.0f, 0.0f, 0.0f);
-        ((int (*)(int, int, float, float, float, float, float))fn_801E4F3C)(color, 1, (float)left, (float)bottom, 0.0f, 0.0f, 0.0f);
+        ((int (*)(int, int, float, float, float, float, float))addMeshVertex)(color, 0, (float)right, (float)top, 0.0f, 0.0f, 0.0f);
+        ((int (*)(int, int, float, float, float, float, float))addMeshVertex)(color, 0, (float)left, (float)top, 0.0f, 0.0f, 0.0f);
+        ((int (*)(int, int, float, float, float, float, float))addMeshVertex)(color, 1, (float)right, (float)bottom, 0.0f, 0.0f, 0.0f);
+        ((int (*)(int, int, float, float, float, float, float))addMeshVertex)(color, 1, (float)left, (float)bottom, 0.0f, 0.0f, 0.0f);
         endMeshPass();
     }
 }
@@ -793,10 +793,10 @@ void DrawList_endOverlayPass(void) {
  * corners as two triangles with the given UVs and packed RGBA color, then end it. */
 void drawTexturedScreenQuad(float u0, float v0, float u1, float v1, int left, int top, int right, int bottom, int color) {
     if (((int (*)(int))beginMeshPass)(4) != 0) {
-        ((int (*)(int, int, float, float, float, float, float))fn_801E4F3C)(color, 0, (float)right, (float)top, 0.0f, u1, v0);
-        ((int (*)(int, int, float, float, float, float, float))fn_801E4F3C)(color, 0, (float)left, (float)top, 0.0f, u0, v0);
-        ((int (*)(int, int, float, float, float, float, float))fn_801E4F3C)(color, 1, (float)right, (float)bottom, 0.0f, u1, v1);
-        ((int (*)(int, int, float, float, float, float, float))fn_801E4F3C)(color, 1, (float)left, (float)bottom, 0.0f, u0, v1);
+        ((int (*)(int, int, float, float, float, float, float))addMeshVertex)(color, 0, (float)right, (float)top, 0.0f, u1, v0);
+        ((int (*)(int, int, float, float, float, float, float))addMeshVertex)(color, 0, (float)left, (float)top, 0.0f, u0, v0);
+        ((int (*)(int, int, float, float, float, float, float))addMeshVertex)(color, 1, (float)right, (float)bottom, 0.0f, u1, v1);
+        ((int (*)(int, int, float, float, float, float, float))addMeshVertex)(color, 1, (float)left, (float)bottom, 0.0f, u0, v1);
         endMeshPass();
     }
 }

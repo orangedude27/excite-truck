@@ -48,7 +48,7 @@ extern char lbl_80558BA4, lbl_80558BA8, lbl_80558BAC, lbl_80558BB4;
 extern f32 lbl_805603B8;
 extern void fn_802C8BD0(s32);
 extern void beginMeshPass(s32);
-extern void fn_801E4F3C(s32, s32, f32, f32, f32, f32, f32);
+extern void addMeshVertex(s32, s32, f32, f32, f32, f32, f32);
 extern void endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
 extern f32 lbl_805603E8, lbl_805603EC, lbl_805603F0, lbl_805603F4;
@@ -1239,7 +1239,7 @@ void fn_80015770(void *arg0, f64 x, f64 y, f32 a, f32 b, f32 c) {
     fn_801E4F20(4);
     p = verts[0];
     for (i = 0; i < 4; i++) {
-        fn_801E4F3C(-1, i > 1, p[0], p[1], p[2],
+        addMeshVertex(-1, i > 1, p[0], p[1], p[2],
                     (i % 2 != 0) ? lbl_805603F0 : lbl_80560368,
                     (i < 2) ? lbl_805603F4 : lbl_80560368);
         p += 3;

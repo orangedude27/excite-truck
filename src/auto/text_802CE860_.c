@@ -11,7 +11,7 @@ void canDrawParticles(int index) { beginMeshPass(index * 4); }
 void endParticleDraw(void) { endMeshPass(); }
 
 extern void *DrawList_getCurrentMatrix(void);
-extern int fn_801E4F3C(int, int, float, float, float, float, float);
+extern int addMeshVertex(int, int, float, float, float, float, float);
 extern float lbl_80564F70, lbl_80564F74, lbl_80564F78, lbl_80564F7C;
 extern float lbl_802FAC60[];
 #pragma push
@@ -85,7 +85,7 @@ void drawBillboardParticle(void *arg0, int arg1, float scale, double x0, double 
     local.output[0] = xx;
     local.output[1] = yy;
     local.output[2] = zz;
-    if (fn_801E4F3C((int) arg0, i >= 2, xx, yy, zz, f4, f5) != 0)
+    if (addMeshVertex((int) arg0, i >= 2, xx, yy, zz, f4, f5) != 0)
     {
       break;
     }

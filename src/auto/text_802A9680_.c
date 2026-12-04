@@ -6,7 +6,7 @@ extern float PSQUATMultiply(float *, float *);
 extern void PSVECNormalize(float *, float *);
 extern float PSVECSquareDistance(float *, float *);
 extern void beginMeshPass(int);
-extern void fn_801E4F3C(int, int, float, float, float, float, float);
+extern void addMeshVertex(int, int, float, float, float, float, float);
 extern void endMeshPass(void);
 extern void fn_802C8BD0(int);
 extern void DrawList_RestoreNormalMode(void);
@@ -79,9 +79,9 @@ void fn_802A96E8(void *obj, s32 count, s32 colorArg, s32 arg3, s32 arg4) {
         s32 m;
         s32 col;
         c98 = lbl_80564998;
-        w_low.v = (u32)colorArg & 0xFFFFFF;
-        cA4 = lbl_805649A4;
         walker = (float *)obj;
+        cA4 = lbl_805649A4;
+        w_low.v = (u32)colorArg & 0xFFFFFF;
         cA8 = lbl_805649A8;
         cB0 = lbl_805649B0;
         i = 0;
@@ -112,8 +112,9 @@ void fn_802A96E8(void *obj, s32 count, s32 colorArg, s32 arg3, s32 arg4) {
                 p[1] += ((float *)camB)[1] * w;
                 p[2] += ((float *)camB)[2] * w;
                 fn_802C8E00(col, 0, p[0], p[1], p[2], lbl_80564998, f31v);
+                p[1] += cC0;
                 p[0] += ((float *)camB)[0] * -w;
-                p[1] = p[1] + cC0 + ((float *)camB)[1] * -w;
+                p[1] += ((float *)camB)[1] * -w;
                 p[2] += ((float *)camB)[2] * -w;
                 fn_802C8E00((s32)w_low.v, 1, p[0], p[1], p[2], lbl_805649BC, f30v);
                 p[0] += ((float *)camB)[0] * w;
@@ -128,7 +129,6 @@ void fn_802A96E8(void *obj, s32 count, s32 colorArg, s32 arg3, s32 arg4) {
     DrawList_RestoreNormalMode();
     if (arg4 != 0) {
         float p[3];
-        float w;
         float cA0b;
         float cA4b;
         float c98b;
@@ -139,12 +139,13 @@ void fn_802A96E8(void *obj, s32 count, s32 colorArg, s32 arg3, s32 arg4) {
         float cC4b;
         float cC8b;
         float cC0b;
+        float w;
         float *walker2;
         u32 lowb;
         s32 j;
         float dist;
-        s32 n;
         s32 nn;
+        s32 n;
         s32 m;
         s32 col;
         fn_802C8BD0(arg4);
@@ -176,16 +177,17 @@ void fn_802A96E8(void *obj, s32 count, s32 colorArg, s32 arg3, s32 arg4) {
                 if (c98b > w)
                     w = c98b;
                 col = (s32)(((u32)m << 24) | lowb);
-                p[0] = walker2[0] + ((float *)camB)[0] * (cA4b * -w) + ((float *)camC)[6] * cC4b;
-                p[1] = walker2[1] + ((float *)camB)[1] * (cA4b * -w) + ((float *)camC)[7] * cC4b;
                 p[2] = walker2[2] + ((float *)camB)[2] * (cA4b * -w) + ((float *)camC)[8] * cC4b;
+                p[1] = walker2[1] + ((float *)camB)[1] * (cA4b * -w) + ((float *)camC)[7] * cC4b;
+                p[0] = walker2[0] + ((float *)camB)[0] * (cA4b * -w) + ((float *)camC)[6] * cC4b;
                 fn_802C8E00(col, 0, p[0], p[1], p[2], lbl_805649BC, f31v);
                 p[0] += ((float *)camB)[0] * (cC8b * w);
                 p[1] += ((float *)camB)[1] * (cC8b * w);
                 p[2] += ((float *)camB)[2] * (cC8b * w);
                 fn_802C8E00(col, 0, p[0], p[1], p[2], lbl_80564998, f31v);
+                p[1] += cC0b;
                 p[0] += ((float *)camB)[0] * (cC8b * -w);
-                p[1] = p[1] + cC0b + ((float *)camB)[1] * (cC8b * -w);
+                p[1] += ((float *)camB)[1] * (cC8b * -w);
                 p[2] += ((float *)camB)[2] * (cC8b * -w);
                 fn_802C8E00((s32)lowb, 1, p[0], p[1], p[2], lbl_805649BC, f30v);
                 p[0] += ((float *)camB)[0] * (cC8b * w);
@@ -204,77 +206,70 @@ void fn_802A96E8(void *obj, s32 count, s32 colorArg, s32 arg3, s32 arg4) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma opt_propagation off
-void fn_802A9BFC(void *arg0, void *arg1, int arg2, int arg3, int arg4, int arg5, int arg6, float farg0, int arg_sp0) {
-    struct {
-        float direction[3];
-        int pad;
-        int vecA[3];
-        int vecB[3];
-    } work;
-    float radius;
-    float weight;
-    float fraction;
-    float scaleA;
-    float scaleB;
-    float scaleC;
-    float scaleD;
-    int color;
-    int deltaInt;
-    float maxY;
-    float newY;
-
-    work.vecA[1] = ((int *)arg0)[1];
-    work.vecB[1] = ((int *)arg1)[1];
-    work.vecA[0] = ((int *)arg0)[0];
-    work.vecA[2] = ((int *)arg0)[2];
-    work.vecB[0] = ((int *)arg1)[0];
-    work.vecB[2] = ((int *)arg1)[2];
-
-    maxY = ((float *)work.vecA)[1] > ((float *)work.vecB)[1]
-         ? ((float *)work.vecA)[1] : ((float *)work.vecB)[1];
-    newY = lbl_805649CC + maxY;
-    ((float *)work.vecB)[1] = newY;
-    ((float *)work.vecA)[1] = newY;
-
-    radius = lbl_805649D0;
-    if (PSVECSquareDistance((float *)work.vecA, (float *)work.vecB) < radius * radius) {
-        radius -= PSQUATMultiply((float *)work.vecA, (float *)work.vecB);
-        work.direction[0] = ((float *)work.vecA)[0] - ((float *)work.vecB)[0];
-        work.direction[1] = ((float *)work.vecA)[1] - ((float *)work.vecB)[1];
-        work.direction[2] = ((float *)work.vecA)[2] - ((float *)work.vecB)[2];
-        PSVECNormalize(work.direction, work.direction);
-        weight = radius * lbl_805649B8;
-        ((float *)work.vecA)[0] += work.direction[0] * weight;
-        ((float *)work.vecA)[1] += work.direction[1] * weight;
-        ((float *)work.vecA)[2] += work.direction[2] * weight;
-        weight = -radius * lbl_805649B8;
-        ((float *)work.vecB)[0] += work.direction[0] * weight;
-        ((float *)work.vecB)[1] += work.direction[1] * weight;
-        ((float *)work.vecB)[2] += work.direction[2] * weight;
-    }
-
-    fraction = (farg0 - lbl_805649BC) / lbl_805649B8;
-    weight = fraction < lbl_80564998 ? fraction : lbl_80564998;
-    weight = weight < lbl_805649BC ? lbl_805649BC : weight;
-
-    scaleA = (float)arg3 * lbl_805649D4;
-    scaleB = (float)arg5 * lbl_805649D4;
-    color = ((int)(lbl_805649BC + weight * lbl_805649B4) << 24) | 0x0FFFFFFF;
-    scaleC = (float)arg4 * lbl_805649D4;
-    scaleD = (float)arg6 * lbl_805649D4;
-
-    fraction = PSQUATMultiply((float *)work.vecA, (float *)work.vecB) / lbl_805649D8;
-    deltaInt = arg6 - arg4;
-    fraction = ((float)deltaInt * fraction) / lbl_805649DC;
-    fn_802C8BD0(arg2);
-
-    beginMeshPass(4);
-    fn_801E4F3C(color, 0, ((float *)work.vecA)[0], ((float *)work.vecA)[1], ((float *)work.vecA)[2], scaleA, scaleD);
-    fn_801E4F3C(color, 0, ((float *)work.vecB)[0], ((float *)work.vecB)[1], ((float *)work.vecB)[2], scaleB, scaleC);
-    fn_801E4F3C(color, 1, ((float *)work.vecA)[0], ((float *)work.vecA)[1] + fraction, ((float *)work.vecA)[2], scaleA, scaleC);
-    fn_801E4F3C(color, 1, ((float *)work.vecB)[0], ((float *)work.vecB)[1] + fraction, ((float *)work.vecB)[2], scaleB, scaleC);
-    endMeshPass();
-    DrawList_RestoreNormalMode();
+void fn_802A9BFC(const void *arg0, const void *arg1, int arg2, int arg3, int arg4, int arg5, int arg6, float farg0, int arg_sp0)
+{
+  struct 
+  {
+    float direction[3];
+    int pad;
+    int vecA[3];
+    int vecB[3];
+  } work;
+  float radius;
+  float weight;
+  float fraction;
+  float scaleA;
+  float scaleC;
+  float scaleD;
+  float scaleB;
+  int color;
+  float maxY;
+  float newY;
+  work.vecA[1] = ((int *) arg0)[1];
+  work.vecB[1] = ((int *) arg1)[1];
+  work.vecA[0] = ((int *) arg0)[0];
+  work.vecA[2] = ((int *) arg0)[2];
+  work.vecB[0] = ((int *) arg1)[0];
+  work.vecB[2] = ((int *) arg1)[2];
+  maxY = (((float *) work.vecA)[1] > ((float *) work.vecB)[1]) ? (((float *) work.vecA)[1]) : (((float *) work.vecB)[1]);
+  newY = lbl_805649CC + maxY;
+  ((float *) work.vecB)[1] = newY;
+  ((float *) work.vecA)[1] = newY;
+  radius = lbl_805649D0;
+  if (PSVECSquareDistance((float *) work.vecA, (float *) work.vecB) < (radius * radius))
+  {
+    radius -= PSQUATMultiply((float *) work.vecA, (float *) work.vecB);
+    work.direction[0] = ((float *) work.vecA)[0] - ((float *) work.vecB)[0];
+    work.direction[1] = ((float *) work.vecA)[1] - ((float *) work.vecB)[1];
+    work.direction[2] = ((float *) work.vecA)[2] - ((float *) work.vecB)[2];
+    PSVECNormalize(work.direction, work.direction);
+    weight = radius * lbl_805649B8;
+    ((float *) work.vecA)[0] += work.direction[0] * weight;
+    ((float *) work.vecA)[1] += work.direction[1] * weight;
+    ((float *) work.vecA)[2] += work.direction[2] * weight;
+    weight = (-radius) * lbl_805649B8;
+    ((float *) work.vecB)[0] += work.direction[0] * weight;
+    ((float *) work.vecB)[1] += work.direction[1] * weight;
+    ((float *) work.vecB)[2] += work.direction[2] * weight;
+  }
+  fraction = (farg0 - lbl_805649BC) / lbl_805649B8;
+  weight = (fraction < lbl_80564998) ? (fraction) : (lbl_80564998);
+  weight = (weight < lbl_805649BC) ? (lbl_805649BC) : (weight);
+  color = (((int) (lbl_805649BC + (weight * lbl_805649B4))) << 24) | 0x0FFFFFFF;
+  scaleA = ((float) arg3) * lbl_805649D4;
+  scaleB = ((float) arg5) * lbl_805649D4;
+  scaleC = ((float) arg4) * lbl_805649D4;
+  scaleD = ((float) arg6) * lbl_805649D4;
+  fraction = PSQUATMultiply((float *) work.vecA, (float *) work.vecB) / lbl_805649D8;
+  fraction = (((float) (arg6 - arg4)) * fraction) / lbl_805649DC;
+  fn_802C8BD0(arg2);
+  fn_801E4F20(4);
+  addMeshVertex(color, 0, ((float *) work.vecA)[0], ((float *) work.vecA)[1], ((float *) work.vecA)[2], scaleA, scaleD);
+  addMeshVertex(color, 0, ((float *) work.vecB)[0], ((float *) work.vecB)[1], ((float *) work.vecB)[2], scaleB, scaleC);
+  addMeshVertex(color, 1, ((float *) work.vecA)[0], ((float *) work.vecA)[1] + fraction, ((float *) work.vecA)[2], scaleA, scaleC);
+  addMeshVertex(color, 1, ((float *) work.vecB)[0], ((float *) work.vecB)[1] + fraction, ((float *) work.vecB)[2], scaleB, scaleC);
+  fn_801E4FF4();
+  fn_802C8D74();
 }
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset

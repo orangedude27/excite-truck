@@ -86,7 +86,7 @@ s32 beginMeshPass(void) {
 #pragma scheduling invalid_target
 #pragma scheduling on
 /* Appends a vertex to the active mesh buffer and emits a triangle index strip when requested, flushing if buffers fill. */
-s32 fn_801E4F3C(s32 color, s32 emitTriangle, f32 x, f32 y, f32 z, f32 u, f32 v) {
+s32 addMeshVertex(s32 color, s32 emitTriangle, f32 x, f32 y, f32 z, f32 u, f32 v) {
     Unk801E4E44Vertex* vertex;
     s32 vertexCount;
     vertex = &batchVertices[batchVertexCount++];

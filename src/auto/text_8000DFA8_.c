@@ -1631,7 +1631,7 @@ extern f64 cos(f32);
 extern s32 fn_8022EDC4(void);
 extern void fn_802C8B98(s32, s32);
 extern s32 beginMeshPass(s32);
-extern s32 fn_801E4F3C(s32, s32, f32, f32, f32, f32, f32);
+extern s32 addMeshVertex(s32, s32, f32, f32, f32, f32, f32);
 extern void endMeshPass(void);
 extern f32 lbl_8056025C, lbl_80560264, lbl_80560280, lbl_805602E0, lbl_805602E4;
 extern f32 lbl_805602E0;
@@ -1702,7 +1702,7 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
     var_f3 = (var_f3 < temp_f0_2) ? (var_f3) : (temp_f0_2);
     var_f3 = (var_f3 > lbl_80560280) ? (var_f3) : (lbl_80560280);
     temp_f0_2 = var_f3 * (arg_spC - farg7);
-    fn_801E4F3C(arg0, 0, farg0 + sp8, farg1 + spC, lbl_80560280, temp_f29, farg7 + temp_f0_2);
+    addMeshVertex(arg0, 0, farg0 + sp8, farg1 + spC, lbl_80560280, temp_f29, farg7 + temp_f0_2);
     var_f4 = lbl_80560264;
     temp_f0_3 = ((w * sp10) - lbl_805602E0) * lbl_8056025C;
     var_f4 = (var_f4 < temp_f0_3) ? (var_f4) : (temp_f0_3);
@@ -1713,7 +1713,7 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
     var_f5_2 = (var_f5_2 < temp_f0_4) ? (var_f5_2) : (temp_f0_4);
     var_f5_2 = (var_f5_2 > lbl_80560280) ? (var_f5_2) : (lbl_80560280);
     temp_f0_2 = var_f5_2 * (arg_spC - farg7);
-    fn_801E4F3C(arg0, 0, farg0 + (w * sp8), farg1 + (w * spC), lbl_80560280, temp_f29, (0, farg7 + temp_f0_2));
+    addMeshVertex(arg0, 0, farg0 + (w * sp8), farg1 + (w * spC), lbl_80560280, temp_f29, (0, farg7 + temp_f0_2));
     temp_f29 = arg_sp8 - farg6;
     temp_f25_2 = lbl_80560264;
     temp_f31 = arg_spC - farg7;
@@ -1754,7 +1754,7 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
       }
       var_f0 = (var_f0 > temp_f28) ? (var_f0) : (temp_f28);
       ;
-      fn_801E4F3C(arg0, 1, farg0 + sp8, farg1 + spC, lbl_80560280, temp_f4_2, (0, farg7 + (var_f0 * temp_f31)));
+      addMeshVertex(arg0, 1, farg0 + sp8, farg1 + spC, lbl_80560280, temp_f4_2, (0, farg7 + (var_f0 * temp_f31)));
       var_f1_2 = ((w * sp10) - temp_f26) * temp_f27;
       if (temp_f25_2 < var_f1_2)
       {
@@ -1769,7 +1769,7 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
       }
       var_f0_2 = (var_f0_2 > temp_f28) ? (var_f0_2) : (temp_f28);
       ;
-      fn_801E4F3C(arg0, 1, farg0 + (w * sp8), farg1 + (w * spC), lbl_80560280, temp_f4_2, farg7 + (((double) var_f0_2) * temp_f31));
+      addMeshVertex(arg0, 1, farg0 + (w * sp8), farg1 + (w * spC), lbl_80560280, temp_f4_2, farg7 + (((double) var_f0_2) * temp_f31));
       var_r31++;
     }
     while (var_r31 < arg1);
