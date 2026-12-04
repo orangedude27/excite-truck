@@ -351,7 +351,7 @@ class Freeable1F0_800C6A1C : public Pad1F0_800C6A1C { public: virtual void free(
 class Freeable28_800C6A1C { public: virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void free(s32); };
 extern "C" s32 fn_800A8D08(s32, void **, s32 *, s32, s32 *);
 extern "C" s32 fn_800B5260(void *, void *, u32, u32, s32);
-extern "C" s32 fn_800ACA5C(void *, void *, u32);
+extern "C" s32 readFatClusterSector(void *, void *, u32);
 extern "C" s32 fn_800AFBA8(void *, u16, u32 *, void *);
 extern "C" s32 fn_800B5618(void *, void *, u32, u16, s32);
 extern "C" s32 VFiPFFAT_GetEntry32Page(void *, s32, u32 *, void *);
@@ -5472,7 +5472,7 @@ extern "C" void fn_800ACA50(s32 parserOut, s32 stateOut, s32 volume, s32 path) {
     ((PathResolveCall)fn_800ABC60)(parserOut, stateOut, volume, path, 1, 1);
 }
 
-extern "C" s32 fn_800ACA5C(void *arg0, void *arg1, u32 arg2) {
+extern "C" s32 readFatClusterSector(void *arg0, void *arg1, u32 arg2) {
     u32 mode = *(u32 *)((u8 *)arg0 + 0x1C);
     u32 scaled;
     s32 result;
@@ -5646,7 +5646,7 @@ block_21:
     startCluster = cluster;
     result = ((s32 (*)(void *, s32, void **, s32 *))VFiPFCACHE_ClaimPage)(volume, -1, &fatPage, &pageIndex);
     if (result != 0) return result;
-    result = fn_800ACA5C(volume, fatPage, cluster);
+    result = readFatClusterSector(volume, fatPage, cluster);
     if (result != 0) {
         VFiPFCACHE_FreeFATPage_800A8E10(volume, fatPage);
         return result;
@@ -6396,7 +6396,7 @@ extern "C" s32 fn_800ADA24(void *arg0, s32 arg1, u32 arg2, u32 *arg3, u32 *arg4,
     }
     result = fn_800A8D08(context, -1, &page, &pageIndex);
     if (result != 0) return result;
-    result = fn_800ACA5C(context, page, first);
+    result = readFatClusterSector(context, page, first);
     if (result != 0) {
         VFiPFCACHE_FreeFATPage_800A8E10(context, page);
         return result;
@@ -6480,7 +6480,7 @@ extern "C" s32 VFiPFFreeClusters(void *, s32, s32, s32);
  * whose length the chain is known to cover.
  *
  * Following entries reads them through one FAT page of the cache, held for the
- * whole walk: fn_800A8D08 claims the page and fn_800ACA5C reads the FAT sector
+ * whole walk: fn_800A8D08 claims the page and readFatClusterSector reads the FAT sector
  * its entries live in.  An entry that is neither a cluster of the heap nor an
  * end-of-chain value means the FAT is broken (VF_ERR_BROKEN_FAT).  What is left
  * of the walk when the chain ends is how many clusters the file is short, and
@@ -6571,7 +6571,7 @@ extern "C" s32 VFiPFFreeClusters(void *, s32, s32, s32);
         if (pageResult != 0) {
             return pageResult;
         }
-        sectorResult = fn_800ACA5C(VF_CHAIN_VOLUME((u8 *)walk), page, cluster);
+        sectorResult = readFatClusterSector(VF_CHAIN_VOLUME((u8 *)walk), page, cluster);
         if (sectorResult != 0) {
             VFiPFCACHE_FreeFATPage_800A8E10(VF_CHAIN_VOLUME((u8 *)walk), page);
             return sectorResult;
@@ -6925,7 +6925,7 @@ extern "C" s32 fn_800AE664(void *arg0, u32 arg1, u32 arg2, s32 *clusterOffset, s
     if (result != 0) {
         return result;
     }
-    result = fn_800ACA5C(volume, page, cluster);
+    result = readFatClusterSector(volume, page, cluster);
     if (result != 0) {
         VFiPFCACHE_FreeFATPage_800A8E10(volume, page);
         return result;
