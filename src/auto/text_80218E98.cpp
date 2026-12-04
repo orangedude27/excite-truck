@@ -4464,7 +4464,8 @@ extern "C" void fn_8021F4F0(void *arg0, void *)
 }
 /* Horizontal slider widget (vtable lbl_8033E878, constructed by fn_8021F678). */
 typedef struct SliderWidget {
-    char pad000[0x244];
+    void *vtable;       /* 0x000 HSlider vtable (lbl_8033E878) */
+    char pad004[0x240];
     u8 dragging;      /* 0x244 non-zero while the user is dragging the thumb */
     char pad245[3];
     f32 minValue;     /* 0x248 minimum slider value */
