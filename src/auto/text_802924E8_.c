@@ -232,7 +232,7 @@ extern "C" void fn_80292864(void) {
 #pragma cplusplus reset
 
 /* The names the chunk system code hands the allocator, and the error it prints
- * for an unknown type (lbl_80349170; buildChunkSys picks one per chunk type). */
+ * for an unknown type (gChunkSysNames; buildChunkSys picks one per chunk type). */
 typedef struct ChunkSysNames {
     char car[0x10];      /* "car chunk sys" */
     char ter[0x10];      /* "ter chunk sys" */
@@ -269,7 +269,7 @@ typedef struct ChunkCache {
     s32 count;                                 /* +0x180 */
 } ChunkCache;
 
-extern char lbl_80349170[];
+extern char gChunkSysNames[];
 extern void *operatorNew(int, const void *);
 extern void *fn_80293034(void *, void *, int);
 extern void *fn_80293A00(void *, void *, int, int, int);
@@ -277,7 +277,7 @@ extern void *fn_80294254(void *, void *, int, int, int);
 extern void fn_802E317C(void *);
 #pragma cplusplus on
 int buildChunkSys(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
-    char *str = lbl_80349170;
+    char *str = gChunkSysNames;
     void *ptr;
 
     switch (arg1) {
@@ -334,7 +334,7 @@ extern "C" int getChunkSys(const char *name, int unused) {
         virtual void v5();
         virtual int getSize(const char *, int);
     };
-    register char *strings = lbl_80349170;
+    register char *strings = gChunkSysNames;
     volatile int cacheIndex = -1;
     if (((int (*)(void *, const char *, int *))chunkCacheFind)(gChunkCache, name, (int *)&cacheIndex) != 0) {
         unsigned char *entry = gChunkCache + cacheIndex * 0x18;
