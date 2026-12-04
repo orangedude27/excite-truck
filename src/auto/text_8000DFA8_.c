@@ -2098,7 +2098,7 @@ void InitDashSoundPlayer(void) {
     extern char lbl_802FC560[];
     extern char lbl_802FC570[];
     extern char lbl_802FC580[];
-    extern s32 *lbl_8055D4AC;
+    extern s32 *gDashSoundPlayerBlock;
     #define STR_DASH_SOUND_PLAYER lbl_802FC550 /* "DashSoundPlayer": pool tag of the block */
     #define STR_SFX_ACCEPT        lbl_802FC560 /* "rd_accept.sfx" */
     #define STR_SFX_PRESS         lbl_802FC570 /* "rd_press.sfx" */
@@ -2155,7 +2155,7 @@ void InitDashSoundPlayer(void) {
             slot += DASH_SLOTS;
         }
     }
-    lbl_8055D4AC = block;
+    gDashSoundPlayerBlock = block;
     #undef STR_DASH_SOUND_PLAYER
     #undef STR_SFX_ACCEPT
     #undef STR_SFX_PRESS
@@ -2167,14 +2167,14 @@ void InitDashSoundPlayer(void) {
     #undef SOUND_VOLUME_DIRTY
 }
 
-extern s32 *lbl_8055D4AC;
+extern s32 *gDashSoundPlayerBlock;
 extern void fn_80128668(void *);
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 /* Tear down the dashboard sound player: release each sound in its two groups of
  * three, free the block, and clear the global pointer. */
 extern "C" void fn_800120BC(void) {
-    #define gDashSoundPlayer lbl_8055D4AC
+    #define gDashSoundPlayer gDashSoundPlayerBlock
     struct Sound {
         virtual void release(s32);
         virtual void v1();
@@ -2210,11 +2210,11 @@ extern "C" void fn_800120BC(void) {
     #undef gDashSoundPlayer
 }
 #pragma cplusplus reset
-/* Activates the current entry in lbl_8055D4AC's primary slot table, sets its active/state flags, and advances/wraps the table index. */
+/* Activates the current entry in gDashSoundPlayerBlock's primary slot table, sets its active/state flags, and advances/wraps the table index. */
 void fn_80012158(void) {
     u8 *object;
     s32 *state;
-    state = (s32 *)lbl_8055D4AC;
+    state = (s32 *)gDashSoundPlayerBlock;
     object = *(u8 **)((u8 *)state + state[0] * 4 + 4);
     if (object == 0) return;
     object[0x49] = 1;
@@ -2224,11 +2224,11 @@ void fn_80012158(void) {
     state[0] = 0;
 }
 
-/* Activate the next queued object in slot group 2 of the state at lbl_8055D4AC: set its flags (0x49=1, 0x4B=0, 0x4A=0) and advance the index, wrapping at 3. */
+/* Activate the next queued object in slot group 2 of the state at gDashSoundPlayerBlock: set its flags (0x49=1, 0x4B=0, 0x4A=0) and advance the index, wrapping at 3. */
 void fn_800121A4(void) {
     u8 *object;
     s32 *state;
-    state = (s32 *)lbl_8055D4AC;
+    state = (s32 *)gDashSoundPlayerBlock;
     object = *(u8 **)((u8 *)state + state[0] * 4 + 0x10);
     if (object == 0) return;
     object[0x49] = 1;
@@ -2245,7 +2245,7 @@ __declspec(section ".data") extern char lbl_802FC580[];
 #pragma optimize_for_size on
 #pragma scheduling invalid_target
 /* Reload the saved "effects_volume" setting and apply it to all loaded sounds in
- * the dashboard sound player block (lbl_8055D4AC). Both groups of three sound
+ * the dashboard sound player block (gDashSoundPlayerBlock). Both groups of three sound
  * slots are updated; a sound whose volume differs is given the new value and has
  * its volume-dirty flag set so the change reaches its voice. */
 void fn_800121F0(void) {
@@ -2256,7 +2256,7 @@ void fn_800121F0(void) {
     void *sound0;
     void *sound1;
     void *sound2;
-    soundGroup = (s32 *)lbl_8055D4AC;
+    soundGroup = (s32 *)gDashSoundPlayerBlock;
     LoadFloatOption(4, (void *)lbl_802FC580, &volume);
     for (groupIndex = 0; groupIndex < 2; groupIndex++) {
         sound0 = (void *)soundGroup[1];
