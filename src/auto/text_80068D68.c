@@ -2399,7 +2399,7 @@ void fn_8006A81C(void) {
 }
 
 /* RealName: WUDGetDisableChannel. Return the AFH channel to avoid (WUDCB +0x688), read with interrupts off. */
-s8 fn_8006A940(void) {
+s8 wudGetStatus(void) {
     u32 enabled = OSDisableInterrupts();
     u8 disableChannel = ((WUDCBView *)lbl_80392960)->disableChannel;
     OSRestoreInterrupts(enabled);

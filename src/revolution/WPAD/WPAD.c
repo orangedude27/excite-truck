@@ -69,7 +69,7 @@ extern void BTA_HhClose(u8 devHandle);
 
 // fn_8005B00C
 extern s32 fn_8005B00C(void);
-extern s32 fn_8006A940(void);
+extern s32 wudGetStatus(void);
 extern void fn_800684D0(s32 chan);
 
 // Helper function declarations for fn_8005E09C
@@ -712,7 +712,7 @@ void fn_8005E298(void) {
     WPADCB *temp_r29_2;
     WPADCB *temp_r5_3;
 
-    if (fn_8006A940() == 3) {
+    if (wudGetStatus() == 3) {
         var_r26 = 0;
         var_r28 = lbl_8038F4F0;
         var_r27 = lbl_8055DC00;
@@ -3260,7 +3260,7 @@ void WPADRecalibrate(s32 chan) {
 
 // WUD internal functions referenced by WPAD
 extern void fn_8006A7D0(void);
-extern s32 fn_8006A940(void);
+extern s32 wudGetStatus(void);
 extern void fn_8006AC4C(void);
 extern void fn_8006ADC4(void*);
 extern void fn_8006A81C(void);
@@ -3283,10 +3283,10 @@ extern u8 lbl_8055DC12;
    initialization (the caller's argument registers flow through the tail call). */
 void fn_8005EE78(void) { fn_8006A7D0(); }
 
-/* WPAD-internal WUD library-status getter: tail-calls fn_8006A940 so its
+/* WPAD-internal WUD library-status getter: tail-calls wudGetStatus so its
    status byte reaches the caller in r3; input initialization polls this until
    the library reports ready (status 3). */
-void fn_8005EE7C(void) { fn_8006A940(); }
+void fn_8005EE7C(void) { wudGetStatus(); }
 
 /* Return the cached DPD (pointer) sensitivity (1-5), loaded from System Config.
    Callers add this to 1.0 to scale the maximum cursor error distance. */
@@ -3314,7 +3314,7 @@ BOOL WPADShutdownHandler(BOOL final, s32 event) {
     WUDLibStatus status;
     BOOL ret = FALSE;
 
-    status = fn_8006A940();
+    status = wudGetStatus();
     if (final == 0) {
         if (status == WUD_LIB_STATUS_2 || status == WUD_LIB_STATUS_3) {
             switch (event) {
