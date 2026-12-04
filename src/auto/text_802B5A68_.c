@@ -621,7 +621,7 @@ next:
 #undef sControlTable
 }
 extern f32 scaledTextWidth(f32, s32); /* measured text width, scaled by the UI font + text scale */
-extern f32 fn_8001090C(f32);      /* a value scaled by the UI font's vertical metric */
+extern f32 scaledTextHeight(f32);      /* a value scaled by the UI font's vertical metric */
 extern float lbl_80564C74;        /* 0.0f: horizontal offset for left-aligned text */
 extern float lbl_80564C78;        /* 0.5f: half-width factor for centered text */
 #pragma push
@@ -648,7 +648,7 @@ s32 hitTestDebugTextEntry(const void *entryObj, s32 text) {
 #define CENTER_ALIGN_FACTOR lbl_80564C78
 
     textWidth = scaledTextWidth(e->scale, text);
-    textHeight = fn_8001090C(e->scale);
+    textHeight = scaledTextHeight(e->scale);
     alignFlags = e->flags;
     entryX = e->x;
     rightEdge = entryX + textWidth;

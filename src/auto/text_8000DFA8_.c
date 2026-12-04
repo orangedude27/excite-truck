@@ -1026,7 +1026,7 @@ extern s32 lbl_80558A90;
 #pragma processor 750
 #pragma paired_single off
 #pragma fp_contract off
-f32 fn_8001090C(f32 value) {
+f32 scaledTextHeight(f32 value) {
     /* Scale a value by the UI text scale factor (lbl_805602C8) and a count
      * queried from the UI/font object (lbl_8055D490). */
     f32 count;
