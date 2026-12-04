@@ -8,7 +8,7 @@ extern int sDrawlistCallbackId;
 extern int lbl_8055D02C;
 extern float lbl_80564F04;
 extern float lbl_80564F08;
-extern void fn_802C5F48(float, int, float *, float, float);
+extern void fn_802C5F48();
 extern void LoadIntOptionValue(int, void *, int *);
 extern int fn_8013365C(int, int);
 extern int fn_802C9C58(int);
