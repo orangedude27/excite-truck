@@ -1498,7 +1498,7 @@ void fn_80255920(void *arg0, s8 tinted) {
 }
 
 __declspec(section ".sdata") extern char sEmptyString[];
-__declspec(section ".sdata") extern float lbl_80563A60;
+__declspec(section ".sdata") extern float sExpiredTime;
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 void fn_80255928(void *arg0, char *arg1) {
@@ -1579,7 +1579,7 @@ void fn_80255928(void *arg0, char *arg1) {
     if (*((s8 *)obj + 0x78) != 0) {
         *(float *)((u8 *)obj + 0x34) = fn_8023659C();
     } else {
-        *(float *)((u8 *)obj + 0x34) = lbl_80563A60;
+        *(float *)((u8 *)obj + 0x34) = sExpiredTime;
     }
 }
 #pragma scheduling on
