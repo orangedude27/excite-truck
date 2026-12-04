@@ -779,7 +779,7 @@ void fn_802D56D4(void *arg0) {
     extern f32 lbl_804DB068[];
     extern f32 lbl_80564FF0;
     register void *object = arg0;
-    register volatile u8 *src = *(u8 **)((u8 *)object + 0x20);
+    register u8 *src = *(u8 **)((u8 *)object + 0x20);
     register s32 count = *(s32 *)((u8 *)object + 0x1C);
     f32 *base = (f32 *)fn_802CFF64(count * 12);
     s32 i;
@@ -788,32 +788,26 @@ void fn_802D56D4(void *arg0) {
         return;
     }
     {
-        f32 (*directions)[3] = (f32 (*)[3])lbl_804DB068;
-        f32 factor = lbl_80564FF0;
-        register volatile f32 *out = base;
+        register f32 *out = base;
         for (i = 0; i < count; i++) {
             u8 a, b, c, d;
-            f32 weight1, weight2;
+            f32 weight2, weight1;
             f32 *dirA, *dirB;
-            f32 x, y, z;
             a = src[0xE];
             b = src[0xC];
-            dirA = (f32 *)((u8 *)directions + b * 12);
-            weight1 = factor * (f32)a;
+            dirA = (f32 *)((u8 *)lbl_804DB068 + b * 12);
             c = src[0xD];
             d = src[0xF];
-            weight2 = factor * (f32)d;
-            x = *(f32 *)((u8 *)src + 0x0) + dirA[0] * weight1;
-            out[0] = x;
-            y = *(f32 *)((u8 *)src + 0x4) + dirA[1] * weight1;
-            out[1] = y;
-            z = *(f32 *)((u8 *)src + 0x8) + dirA[2] * weight1;
-            out[2] = z;
-            dirB = (f32 *)((u8 *)directions + c * 12);
+            dirB = (f32 *)((u8 *)lbl_804DB068 + c * 12);
+            weight1 = (1.0f / 255.0f) * (f32)a;
+            weight2 = (1.0f / 255.0f) * (f32)d;
+            out[0] = *(f32 *)((u8 *)src + 0x0) + dirA[0] * weight1;
+            out[1] = *(f32 *)((u8 *)src + 0x4) + dirA[1] * weight1;
+            out[2] = *(f32 *)((u8 *)src + 0x8) + dirA[2] * weight1;
             src += 0x10;
-            out[0] = x + dirB[0] * weight2;
-            out[1] = y + dirB[1] * weight2;
-            out[2] = z + dirB[2] * weight2;
+            out[0] += dirB[0] * weight2;
+            out[1] += dirB[1] * weight2;
+            out[2] += dirB[2] * weight2;
             out += 3;
         }
     }
