@@ -7550,7 +7550,7 @@ extern f32 lbl_805634E0;
 #define BUTTON_INFO_TAG   lbl_8033DAEC /* "button_info": the row table's tag */
 
 /* The row table the scrolling list walks (built elsewhere; constructScrollList reads its
- * counts and fn_802263CC asks it before accepting a message). */
+ * counts and handleScrollListMessage asks it before accepting a message). */
 typedef struct ScrollRowTable {
     u8   header[8];
     s32  rowCount;        /* 0x08: rows in the list */
@@ -7746,7 +7746,7 @@ extern "C" f32 lbl_80563548;
 #pragma push
 #pragma unroll off
 #pragma opt_loop_invariants off
-/* Runs one frame of the list's one-row scroll.  A scroll message (fn_802263CC,
+/* Runs one frame of the list's one-row scroll.  A scroll message (handleScrollListMessage,
  * after fn_80226570 moved every row's target one rowHeight and wrapped it into
  * the band) leaves scrollDir 1 for rows moving down or 2 for rows moving up and
  * stamps scrollStart; here each row's y is interpolated from the y that scroll
@@ -7843,7 +7843,7 @@ extern "C" void fn_80226570(void *, s32);
 extern "C" s32 fn_8022DBE8(void *);
 extern "C" s32 fn_8022DBFC(void *);
 extern "C" s32 fn_8022DC20(void *);
-extern "C" s32 fn_802263CC(void *arg0, s32 arg1) {
+extern "C" s32 handleScrollListMessage(void *arg0, s32 arg1) {
     /* Handles UI/menu input events for this widget: validates the active selection, then
        dispatches button/action codes (0xD/0x125-0x128) to step/select items, update state and
        timestamp, or invoke a confirm callback. Returns 1 if handled, 0 otherwise. */
