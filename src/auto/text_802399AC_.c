@@ -684,33 +684,33 @@ extern void *operatorNewArray(s32,s32 *);
 #pragma push
 #pragma small_data off
 #pragma scheduling invalid_target
-void *constructStringMultiCustom(register void *arg0, register s32 arg1, register s32 arg2, ...) {
+/* Construct an in-place StringMultiCustom option object: install the vtable, allocate and fill an s32 array from the 0-terminated variadic list of option values, and record the option slot and value count. */ void *constructStringMultiCustom(register void *obj, register s32 optionSlot, register s32 firstValue, ...) {
     va_list ap;
     s32 offset;
 
     /* Initialize an object with a vtable and a variadic 0-terminated list of s32 items. */
-    *(unsigned char *)arg0 = 0;
-    *(s32 *)((char *)arg0 + 4) = -1;
-    *(unsigned char *)((char *)arg0 + 8) = 0;
-    *(s32 **)((char *)arg0 + 0xC) = &lbl_8034109C;
-    va_start(ap, arg2);
-    *(s32 *)((char *)arg0 + 0x14) = 0;
+    *(unsigned char *)obj = 0;
+    *(s32 *)((char *)obj + 4) = -1;
+    *(unsigned char *)((char *)obj + 8) = 0;
+    *(s32 **)((char *)obj + 0xC) = &lbl_8034109C;
+    va_start(ap, firstValue);
+    *(s32 *)((char *)obj + 0x14) = 0;
     do {
-        (*(s32 *)((char *)arg0 + 0x14))++;
+        (*(s32 *)((char *)obj + 0x14))++;
     } while (va_arg(ap, s32) != 0);
     va_end(ap);
-    *(s32 **)((char *)arg0 + 0x10) = operatorNewArray(*(s32 *)((char *)arg0 + 0x14) * 4, &gStringMultiCustomName);
-    va_start(ap, arg2);
+    *(s32 **)((char *)obj + 0x10) = operatorNewArray(*(s32 *)((char *)obj + 0x14) * 4, &gStringMultiCustomName);
+    va_start(ap, firstValue);
     offset = 0;
     do {
-        *(s32 *)((char *)*(s32 **)((char *)arg0 + 0x10) + offset) = arg2;
+        *(s32 *)((char *)*(s32 **)((char *)obj + 0x10) + offset) = firstValue;
         offset += 4;
-        arg2 = va_arg(ap, s32);
-    } while (arg2 != 0);
+        firstValue = va_arg(ap, s32);
+    } while (firstValue != 0);
     va_end(ap);
-    *(s32 *)((char *)arg0 + 0x1C) = arg1;
-    *(s32 *)((char *)arg0 + 0x18) = *(s32 *)((char *)arg0 + 0x14);
-    return arg0;
+    *(s32 *)((char *)obj + 0x1C) = optionSlot;
+    *(s32 *)((char *)obj + 0x18) = *(s32 *)((char *)obj + 0x14);
+    return obj;
 }
 #pragma pop
 
