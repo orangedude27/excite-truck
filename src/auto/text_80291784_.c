@@ -245,7 +245,7 @@ void fn_80291B14(void *worldPos, float depth)
   }
 #pragma scheduling on
 #pragma opt_common_subs off
-void fn_80291B9C(void *arg0, float *__restrict arg1, float arg2) {
+void fn_80291B9C(void *arg0, float *arg1, float arg2) {
     float c = arg1[2];
     float b = arg1[1];
     float a = arg1[0];
