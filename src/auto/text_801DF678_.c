@@ -14,7 +14,7 @@ extern int lbl_804348E8[4];
 extern double fn_8002EFB4(void);
 extern void fn_801476D8(int, int);
 extern void fn_80128668(void*);
-extern void* lbl_8055EA04;
+extern void* gEffectManager;
 extern float lbl_8055AE30;
 extern float lbl_80562C1C;
 extern float lbl_80562C3C;
@@ -65,7 +65,7 @@ extern int RegisterTextureByName(void *, int);
 extern int stricmp(const char *, const char *);
 extern char lbl_803381C0[], lbl_803395D8[], lbl_80339744[];
 __declspec(section ".sdata") extern const char lbl_8055AE44[], lbl_8055AE4C[];
-extern void *lbl_8055EA04;
+extern void *gEffectManager;
 #pragma use_lmw_stmw off
 void fn_801DF6FC(void) {
     void *obj, *iter, *list, *entry;
@@ -79,7 +79,7 @@ void fn_801DF6FC(void) {
         *(void **)obj = lbl_803381C0;
         fn_801D0DDC(obj);
         *(void **)obj = lbl_80339744;
-        lbl_8055EA04 = obj;
+        gEffectManager = obj;
         *(int *)((char *)obj + 0xE4) = fn_80145E70(base + 0xC);
         *(int *)((char *)obj + 0xF0) = RegisterTextureByName(base + 0x1C, 0);
         *(int *)((char *)obj + 0xE8) = RegisterTextureByName(base + 0x28, 0);
@@ -202,7 +202,7 @@ int fn_801DF93C(int arg0)
   float v;
   float t;
   float interp;
-  mgr = lbl_8055EA04;
+  mgr = gEffectManager;
   base = lbl_803395D8;
   subject = fn_801E866C(arg0);
   if (fn_80141F7C(fn_8014AEC8((void *) fn_801DFF08(subject))) != 0)
@@ -382,7 +382,7 @@ struct SlipRecord {
     int zone;               /* 0x18: sound zone that slip reached, -1 none */
 };
 
-/* The manager built by fn_801DF6FC (the object in lbl_8055EA04) holds one slip
+/* The manager built by fn_801DF6FC (the object in gEffectManager) holds one slip
  * record per vehicle of lbl_804348E8, starting at its +4.  Its setters address
  * slot i as the object plus i * 0x1C, so a slot begins one word before the
  * record it holds: that word is the previous slot's zone. */
@@ -391,7 +391,7 @@ struct SlipSlot {
     struct SlipRecord record; /* 0x04 */
 };
 
-/* Start one vehicle's slip/skid record in the manager at lbl_8055EA04: the
+/* Start one vehicle's slip/skid record in the manager at gEffectManager: the
  * effect begins at its minimum charge, unraised and inactive, its timers and
  * sound zone cleared, and its slip is seeded from the speed the vehicle already
  * has (20 * 2 * speed / 53.3333) so that a vehicle which is already sliding
@@ -400,7 +400,7 @@ void fn_801DFF1C(int index) {
     #define SLIP_SEED_SCALE lbl_80562C44 /* 20.0 */
     #define SLIP_SPEED_SCALE lbl_8055AE30 /* 2.0 */
     #define SLIP_SEED_LIMIT lbl_80562C48 /* 53.3333 */
-    struct SlipSlot *slot = (struct SlipSlot *)((char *)lbl_8055EA04 + index * 0x1C);
+    struct SlipSlot *slot = (struct SlipSlot *)((char *)gEffectManager + index * 0x1C);
     void *vehicle = ((void **)lbl_804348E8)[index];
     float longAgo = -100.0f;
     float zero = 0.0f;
@@ -465,7 +465,7 @@ extern "C" void drawWhiteoutFlash(void) {
     void *manager;
     void *(*findFn)(void *, const char *);
 
-    manager = lbl_8055EA04;
+    manager = gEffectManager;
     subjectIndex = fn_801E866C(0);
     if (fn_80179650() == 1 && fn_801B8570(subjectIndex) && !fn_801769F8() && !fn_80161BB8()) {
         halfWindow = WO_DURATION / WO_DURATION_DIV;
@@ -544,7 +544,7 @@ extern "C" void *destroyEffectManager(void *object, int freeFlag) {
         fn_802CAC54(*(int *)((char *)object + 0xEC));
         fn_802CAC54(*(int *)((char *)object + 0xE8));
         fn_802CAC54(*(int *)((char *)object + 0xF0));
-        lbl_8055EA04 = 0;
+        gEffectManager = 0;
 
         subObject = *(LocalObj **)((char *)object + 0xE4);
         if (subObject != 0)
