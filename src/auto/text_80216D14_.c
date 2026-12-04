@@ -67,7 +67,7 @@ struct UiMenuGroup {
     void (*beforeWidgetsCb)(void);    /* 0x43C: run by fn_802173F8 before its widget walk */
     void (*notifyCb)(void *, void *); /* 0x440: fn_8021747C calls it with two arguments */
     unsigned char gap3[4];
-    void *hovered;     /* 0x448: widget the pointer is over (fn_80217734) */
+    void *hovered;     /* 0x448: widget the pointer is over (UiGroup_PointerMove) */
     void *pressed;     /* 0x44C: widget the pointer went down on (UiGroup_PointerDown) */
     void *current;     /* 0x450: the widget the menu is on (fn_80218198) */
     int originX;       /* 0x454: where the group is drawn; pointer coords are relative to it */
@@ -496,7 +496,7 @@ extern "C" void fn_802176D4(void *menuGroup, int screenX, int screenY) {
 }
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_80217734(void *menuGroup, int screenX, int screenY) {
+extern "C" void UiGroup_PointerMove(void *menuGroup, int screenX, int screenY) {
     /* Convert screen-space pointer position to group-local coordinates, track which
        widget the pointer is over (hovered, 0x448) with OnDeselected/OnSelected
        callbacks (v21/v20), constrained to the pressed widget (0x44C) while held, and

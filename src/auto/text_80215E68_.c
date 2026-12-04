@@ -329,7 +329,7 @@ s32 fn_80216244(void) {
 extern s32 PumpAndPopPointerEvent(void *);
 extern s32 sScreenWidth, sScreenHeight;
 extern f32 sPointerScaleWidth, sPointerScaleHeight;
-extern void UiGroup_PointerUp(void *,s32,s32), UiGroup_PointerUpAlt(void *,s32,s32), UiGroup_PointerDown(void *,s32,s32), UiGroup_PointerPress(void *,s32,s32), fn_80217734(void *,s32,s32);
+extern void UiGroup_PointerUp(void *,s32,s32), UiGroup_PointerUpAlt(void *,s32,s32), UiGroup_PointerDown(void *,s32,s32), UiGroup_PointerPress(void *,s32,s32), UiGroup_PointerMove(void *,s32,s32);
 extern void fn_80217834(void *), fn_80217854(void *);
 extern s32 isInputPending(void), readLatestKey(void);
 extern void fn_80217874(void *,u16);
@@ -348,7 +348,7 @@ s32 processUiInput(void) {
             case 1: UiGroup_PointerUpAlt(sPrimaryUiGroup, x, y); break;
             case 2: UiGroup_PointerDown(sPrimaryUiGroup, x, y); break;
             case 3: UiGroup_PointerPress(sPrimaryUiGroup, x, y); break;
-            case 4: fn_80217734(sPrimaryUiGroup, x, y); break;
+            case 4: UiGroup_PointerMove(sPrimaryUiGroup, x, y); break;
             case 7: fn_80217834(sPrimaryUiGroup); break;
             case 8: fn_80217854(sPrimaryUiGroup); break;
             }
@@ -567,7 +567,7 @@ s32 fn_802168F0(void *arg0) {
     fn_801282E8();
     lbl_8055EF70 = 0;
     if (prev != 0) lbl_8055EF74 = 0;
-    fn_80217734(sPrimaryUiGroup, sPointerScreenX, sPointerScreenY);
+    UiGroup_PointerMove(sPrimaryUiGroup, sPointerScreenX, sPointerScreenY);
     fn_80211F64();
     fn_80211F64();
     f2 = sp[0] > lbl_80563484 ? sp[0] : lbl_80563484;
@@ -639,7 +639,7 @@ s32 fn_802168F0(void *arg0) {
     fn_802173F8(arg0);
     sPrimaryUiGroup = prev;
     if (prev != 0) {
-        fn_80217734(prev, sPointerScreenX, sPointerScreenY);
+        UiGroup_PointerMove(prev, sPointerScreenX, sPointerScreenY);
         if (*(u8 *)((u8 *)arg0 + 0xDE4) == 0) fn_80217478(sPrimaryUiGroup);
     }
     fn_80236848();
