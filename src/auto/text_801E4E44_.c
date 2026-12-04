@@ -23,45 +23,56 @@ void fn_801E4E44(void);
 
 extern void drawFifoTriangles(s32, s32, s32, s32);
 #pragma scheduling invalid_target
-void fn_801E4E44(void) {
-    if ((s32)lbl_8055EAA8 > 2) {
-        {
-            register s32 indexCount asm("r6") = lbl_8055EAAC;
-            if (indexCount > 2) {
-                drawFifoTriangles((s32)&lbl_80487578, lbl_8055EAA8, (s32)&lbl_80487B18, indexCount);
-            }
-        }
-        {
-            register s32 count asm("r4") = lbl_8055EAA8;
-            register s32 base asm("r6") = (s32)&lbl_80487578;
-            register s32 source asm("r7");
-            register s32 first asm("r5");
-            s32 index, offset, lastIndex, lastOffset, secondWord, thirdWord, last;
-            index = count - 2;
-            offset = index * 0x18;
-            source = base + offset;
-            first = *(volatile s32 *)(base + offset);
-            lastIndex = count - 1;
-            secondWord = *(s32 *)(source + 4);
-            lastOffset = lastIndex * 0x18;
-            last = base + lastOffset;
-            lbl_8055EAA8 = 2;
-            *(s32 *)(base + 4) = secondWord;
-            *(s32 *)base = first;
-            thirdWord = *(s32 *)(source + 8);
-            lbl_8055EAAC = 0;
-            *(s32 *)(base + 8) = thirdWord;
-            *(s32 *)(base + 0xC) = *(s32 *)(source + 0xC);
-            *(f32 *)(base + 0x10) = *(f32 *)(source + 0x10);
-            *(f32 *)(base + 0x14) = *(f32 *)(source + 0x14);
-            *(s32 *)(base + 0x18) = *(s32 *)last;
-            *(s32 *)(base + 0x1C) = *(s32 *)(last + 4);
-            *(s32 *)(base + 0x20) = *(s32 *)(last + 8);
-            *(s32 *)(base + 0x24) = *(s32 *)(last + 0xC);
-            *(f32 *)(base + 0x28) = *(f32 *)(last + 0x10);
-            *(f32 *)(base + 0x2C) = *(f32 *)(last + 0x14);
-        }
+void fn_801E4E44(void)
+{
+  s32 new_var;
+  if (((s32) lbl_8055EAA8) > 2)
+  {
+    {
+      register s32 indexCount asm("r6") = lbl_8055EAAC;
+      if (indexCount > 2)
+      {
+        fn_802D68C4((s32) (&lbl_80487578), lbl_8055EAA8, (s32) (&lbl_80487B18), indexCount);
+      }
     }
+    {
+      register s32 count asm("r4") = lbl_8055EAA8;
+      register s32 base asm("r6") = (s32) (&lbl_80487578);
+      register s32 source asm("r7");
+      register s32 first asm("r5");
+      s32 index;
+      s32 offset;
+      s32 lastIndex;
+      s32 lastOffset;
+      s32 secondWord;
+      s32 thirdWord;
+      s32 last;
+      index = count - 2;
+      offset = index * 0x18;
+      source = base + offset;
+      first = *((volatile s32 *) (base + offset));
+      lastIndex = count - 1;
+      secondWord = *((s32 *) (source + 4));
+      lastOffset = lastIndex * 0x18;
+      last = base + lastOffset;
+      lbl_8055EAA8 = 2;
+      *((s32 *) (base + 4)) = secondWord;
+      *((s32 *) base) = first;
+      thirdWord = *((s32 *) (source + 8));
+      lbl_8055EAAC = 0;
+      *((s32 *) (base + 8)) = thirdWord;
+      *((s32 *) (base + 0xC)) = *((s32 *) (source + 0xC));
+      *((f32 *) (base + 0x10)) = *((f32 *) (source + 0x10));
+      *((f32 *) (base + 0x14)) = *((f32 *) (source + 0x14));
+      new_var = *((s32 *) (last + 4));
+      *((s32 *) (base + 0x18)) = *((s32 *) last);
+      *((s32 *) (base + 0x1C)) = new_var;
+      *((s32 *) (base + 0x20)) = *((s32 *) (last + 8));
+      *((s32 *) (base + 0x24)) = *((s32 *) (last + 0xC));
+      *((f32 *) (base + 0x28)) = *((f32 *) (last + 0x10));
+      *((f32 *) ((thirdWord = base) + 0x2C)) = *((f32 *) (last + 0x14));
+    }
+  }
 }
 #pragma scheduling on
 /* Begin a mode-1 mesh pass: clear the vertex/index counters, set the mesh mode to 1, and report success. */
@@ -105,7 +116,7 @@ extern f32 lbl_80562D40;
 extern f32 lbl_80487C78[];
 #pragma scheduling invalid_target
 #pragma scheduling on
-/* Begin a point/particle draw batch: reset the vertex and index counts, give all 60 vertices the same packed alpha-over-white color, store the center position and scaled point size, and switch the batch draw mode to 2. */ s32 fn_801E501C(s32 count, const void *position, u8 alpha, f32 scale) {
+/* Begin a point/particle draw batch: reset the vertex and index counts, give all 60 vertices the same packed alpha-over-white color, store the center position and scaled point size, and switch the batch draw mode to 2. */ s32 beginPointBatch(s32 count, const void *position, u8 alpha, f32 scale) {
     f32 size, z, y, x;
     u32 packedColor;
     s32 i;

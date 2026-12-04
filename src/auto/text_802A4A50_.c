@@ -170,7 +170,7 @@ void fn_802A5FE4(void *);
 void *fn_801E7E34(void);
 extern float fn_802C9A4C(float);
 extern void fn_802C8B98(int, int);
-extern int fn_801E501C(int, void *, float, int);
+extern int beginPointBatch(int, void *, float, int);
 extern void fn_801E5174(void *, float, float, float);
 extern void fn_801E5348(void);
 extern void DrawList_RestoreNormalMode(void);
@@ -956,7 +956,7 @@ void fn_802A5FE4(void *arg0) {
         fn_802C8B98(o->unkC, DrawList_getCurrentMatrix());
         scaled = (s32)(lbl_80564854 * (lbl_8056485C / (lbl_80564890 * PSVECMag(o->vec))));
         t = scaled & ~(scaled >> 31);
-        if (fn_801E501C(o->count, o->vec, lbl_80564844, (u8)(t < 0xff ? t : 0xff)) != 0) {
+        if (beginPointBatch(o->count, o->vec, lbl_80564844, (u8)(t < 0xff ? t : 0xff)) != 0) {
             s32 off = 0;
             s32 k = 0;
             while (k < o->count) {
@@ -1368,7 +1368,7 @@ extern float lbl_805648B4;
 extern float fn_802C9A4C(float);
 extern int DrawList_getCurrentMatrix(void);
 extern void fn_802C8B98(int, int);
-extern int fn_801E501C(int, void *, float, int);
+extern int beginPointBatch(int, void *, float, int);
 extern void fn_801E5174(void *, float, float, float);
 extern void fn_801E5348(void);
 extern void DrawList_RestoreNormalMode(void);
@@ -1380,7 +1380,7 @@ void fn_802A6D68(void *arg0) {
     if (*(int *)((char *)arg0 + 4) >= 1) {
         savedScale = fn_802C9A4C(lbl_8055F884);
         fn_802C8B98(*(int *)((char *)arg0 + 0xC), DrawList_getCurrentMatrix());
-        if (fn_801E501C(*(int *)((char *)arg0 + 4), (char *)arg0 + 0x2C, lbl_805648B4, 0xFF) != 0) {
+        if (beginPointBatch(*(int *)((char *)arg0 + 4), (char *)arg0 + 0x2C, lbl_805648B4, 0xFF) != 0) {
             int offset;
             int i;
             i = 0;
