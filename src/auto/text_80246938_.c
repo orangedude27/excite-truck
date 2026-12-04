@@ -1563,23 +1563,23 @@ int fn_80248C94(void *arg0, int arg1) {
 #define FADE_ROUND     lbl_805638D8 /* 0.5f, added for round-to-nearest */
 extern float lbl_805638D0, lbl_805638D4, lbl_805638D8;
 extern s32 drawFullscreenQuad(s32);
-void updateFadeOverlay(void *effect)
+/* Drive a white full-screen fade overlay's alpha: opaque at start, clear through the middle, opaque again at the end, then draw it as ARGB. */ void updateFadeOverlay(void *effect)
 {
   register s32 elapsed;
   s32 duration;
   s32 alpha;
-  s32 truncated;
+  s32 truncatedAlpha;
   s32 nonNegative;
   float factor;
   float scaled;
   float endFade;
   float rounded;
-  s32 now;
+  s32 nowMs;
   /* Drive a white overlay's alpha: opaque at the start, clear through the
    * middle, opaque again at the end, then apply it as ARGB. */
-  now = KERNEL_GetTimeMs();
+  nowMs = KERNEL_GetTimeMs();
   factor = FADE_ZERO;
-  elapsed = now - (*((s32 *) (((char *) effect) + 0x1C)));
+  elapsed = nowMs - (*((s32 *) (((char *) effect) + 0x1C)));
   if (elapsed < 0x1F4)
   {
     factor = (factor > (FADE_ONE - (((float) elapsed) / FADE_MILLIS)))
@@ -1603,8 +1603,8 @@ void updateFadeOverlay(void *effect)
   {
     rounded = FADE_ROUND + scaled;
   }
-  truncated = (s32) rounded;
-  nonNegative = truncated & (((-truncated) & (~truncated)) >> 31);
+  truncatedAlpha = (s32) rounded;
+  nonNegative = truncatedAlpha & (((-truncatedAlpha) & (~truncatedAlpha)) >> 31);
   alpha = (nonNegative < 0xFF) ? nonNegative : 0xFF;
   drawFullscreenQuad((alpha << 24) | 0xFFFFFF);
 }
