@@ -688,7 +688,7 @@ extern char lbl_80318C08[];
 typedef BOOLEAN l2c_conn_ret;
 extern l2c_conn_ret l2cu_create_conn_after_switch(void *p_lcb);
 extern u8 lbl_803130C8[];
-extern u8 lbl_80392960[];
+extern u8 wudCB[];
 extern u8 lbl_8055DC11;
 extern u8 lbl_803934C0[];
 extern u8 lbl_8055DC48;
@@ -1241,7 +1241,7 @@ extern char lbl_803131A4[];
 s32 fn_80068DB8(void *size) {
 #define sAppMemAllocLog lbl_803131A4
     DBPrintf_8006CFA8(sAppMemAllocLog);
-    return (*(s32 (**)(void *))(lbl_80392960 + 0x674))(size);
+    return (*(s32 (**)(void *))(wudCB + 0x674))(size);
 #undef sAppMemAllocLog
 }
 
@@ -1250,7 +1250,7 @@ extern char lbl_803131B4[];
 void fn_80068E08(s32 block) {
 #define sAppMemFreeLog lbl_803131B4
     DBPrintf_8006CFA8(sAppMemFreeLog);
-    ((void (*)(s32))(*(u32 *)(lbl_80392960 + 0x678)))(block);
+    ((void (*)(s32))(*(u32 *)(wudCB + 0x678)))(block);
 #undef sAppMemFreeLog
 }
 
@@ -1269,12 +1269,12 @@ void SyncFlushCallback(s32 status) {
     enum { SC_STATUS_OK = 0 };
 
     DBPrintf_8006CFA8(lbl_803131C4 /* "SyncFlushCallback() : %d, Sync: %d\n" */, status,
-                      lbl_80392960[0xC] /* _wcb.syncState */);
-    if (lbl_80392960[0xC] != WUD_STATE_START) {
+                      wudCB[0xC] /* _wcb.syncState */);
+    if (wudCB[0xC] != WUD_STATE_START) {
         if (status == SC_STATUS_OK)
-            lbl_80392960[0xC] = WUD_STATE_SYNC_COMPLETE;
+            wudCB[0xC] = WUD_STATE_SYNC_COMPLETE;
         else
-            lbl_80392960[0xC] = WUD_STATE_ERROR;
+            wudCB[0xC] = WUD_STATE_ERROR;
     }
 }
 
@@ -1283,9 +1283,9 @@ void SyncFlushCallback(s32 status) {
 void DeleteFlushCallback(s32 status) {
     extern void DBPrintf_8006CFA8(const char *, ...);
     extern u8 lbl_803131E8[];
-    extern u8 lbl_80392960[];
-    DBPrintf_8006CFA8((const char *)lbl_803131E8, status, lbl_80392960[0xD]);
-    if (lbl_80392960[0xD] != 0) lbl_80392960[0xD] = 8;
+    extern u8 wudCB[];
+    DBPrintf_8006CFA8((const char *)lbl_803131E8, status, wudCB[0xD]);
+    if (wudCB[0xD] != 0) wudCB[0xD] = 8;
 }
 
 /* Shutdown flush callback: logs the callback with the shutdown state, cancels
@@ -1294,18 +1294,18 @@ void DeleteFlushCallback(s32 status) {
 void fn_80068F28(s32 result) {
     extern void DBPrintf_8006CFA8(const char *, ...);
     extern char lbl_80313210[];
-    extern u8 lbl_80392960[];
+    extern u8 wudCB[];
     extern void OSCancelAlarm(OSAlarm *);
     extern void fn_80073AF8(void);
-    DBPrintf_8006CFA8(lbl_80313210, result, lbl_80392960[0x11]);
-    OSCancelAlarm((OSAlarm *)(lbl_80392960 + 0x690));
-    lbl_80392960[0x11] = 3;
+    DBPrintf_8006CFA8(lbl_80313210, result, wudCB[0x11]);
+    OSCancelAlarm((OSAlarm *)(wudCB + 0x690));
+    wudCB[0x11] = 3;
     fn_80073AF8();
 }
 
 void fn_80068F80(void) {
     /* WUD sync alarm handler: set the control block's syncState byte (+0xC) to the syncing state (1). */
-    lbl_80392960[0xC] = 1;
+    wudCB[0xC] = 1;
 }
 
 extern u8 lbl_80393028[];
@@ -1313,14 +1313,14 @@ extern u8 lbl_80393028[];
 /* Interrupt-protected reads of the WUD control block state bytes. */
 static inline u8 WUDGetState665(void) {
     BOOL interrupts = OSDisableInterrupts();
-    u8 state = lbl_80392960[0x665];
+    u8 state = wudCB[0x665];
     OSRestoreInterrupts(interrupts);
     return state;
 }
 
 static inline u8 WUDGetState664(void) {
     BOOL interrupts = OSDisableInterrupts();
-    u8 state = lbl_80392960[0x664];
+    u8 state = wudCB[0x664];
     OSRestoreInterrupts(interrupts);
     return state;
 }
@@ -1331,9 +1331,9 @@ static inline u8 *WUDGetDevRecord(s32 index) {
     BOOL interrupts = OSDisableInterrupts();
     u8 *record;
     if (index >= 0 && index < 0xA) {
-        record = (u8 *)((u32)lbl_80392960 + (u32)index * 0x60u + 0x64);
+        record = (u8 *)((u32)wudCB + (u32)index * 0x60u + 0x64);
     } else {
-        record = (u8 *)((u32)lbl_80392960 + ((u32)(index - 0xA) * 0x60u) + 0x424);
+        record = (u8 *)((u32)wudCB + ((u32)(index - 0xA) * 0x60u) + 0x424);
     }
     OSRestoreInterrupts(interrupts);
     return record;
@@ -1344,7 +1344,7 @@ u8 fn_80068F94(void) {
     BOOL interrupts;
     register u8 state2;
     register u8 state;
-    register u8 *base = lbl_80392960;
+    register u8 *base = wudCB;
 
     if ((s8)base[0x668] == 0) return 0xE;
     interrupts = OSDisableInterrupts();
@@ -1362,7 +1362,7 @@ u8 fn_80068F94(void) {
         register s32 i;
         register s32 offset;
         offset = 0;
-        record = lbl_80392960;
+        record = wudCB;
         i = 0;
     loop:
         interrupts = OSDisableInterrupts();
@@ -1381,7 +1381,7 @@ u8 fn_80068F94(void) {
             mode.min = 0;
             mode.attempt = 1;
             mode.timeout = 0;
-            BTM_SetPowerMode(lbl_80392960[0x68A], scan_base + 0x40, &mode);
+            BTM_SetPowerMode(wudCB[0x68A], scan_base + 0x40, &mode);
             return 1;
         }
         offset++;
@@ -1394,18 +1394,18 @@ u8 fn_80068F94(void) {
         register s32 interval;
         ((s8 *)base)[0x668] = -2;
         interrupts = OSDisableInterrupts();
-        timer_state = lbl_80392960[0x665];
+        timer_state = wudCB[0x665];
         OSRestoreInterrupts(interrupts);
         interval = 2;
         if (timer_state == 3) interval = 4;
         interrupts = OSDisableInterrupts();
-        timer_state = lbl_80392960[0x665];
+        timer_state = wudCB[0x665];
         OSRestoreInterrupts(interrupts);
         if (timer_state == 4) {
             interrupts = OSDisableInterrupts();
-            state2 = lbl_80392960[0x664];
+            state2 = wudCB[0x664];
             OSRestoreInterrupts(interrupts);
-            if (state2 == 4) lbl_80392960[0xC] = 0xE;
+            if (state2 == 4) wudCB[0xC] = 0xE;
         }
         OSCreateAlarm((OSAlarm *)lbl_80393028);
         OSSetAlarm((OSAlarm *)lbl_80393028,
@@ -1433,7 +1433,7 @@ s32 fn_80069178(void) {
     memset(lbl_80393058 + 1, 0, 0x2BC);
 
     interrupts = OSDisableInterrupts();
-    device_info = lbl_80392960;
+    device_info = wudCB;
     index = device_info[0x12];
     OSRestoreInterrupts(interrupts);
     lbl_80393058[0] = (u8)index;
@@ -1471,7 +1471,7 @@ s32 fn_80069178(void) {
 s32 fn_800692D0(void) {
     u8 *record;
     u8 *offset;
-    u8 *base = lbl_80392960;
+    u8 *base = wudCB;
     s32 i;
     s32 interruptState;
     tBTM_PM_PWR_MD mode;
@@ -1484,7 +1484,7 @@ s32 fn_800692D0(void) {
             interruptState = OSDisableInterrupts();
             if (i < 0) goto high_record;
             if (i >= 0xA) goto high_record;
-            record = (u8 *)((uintptr_t)offset + (uintptr_t)lbl_80392960 + 0x64);
+            record = (u8 *)((uintptr_t)offset + (uintptr_t)wudCB + 0x64);
             goto selected_record;
         high_record:
             record = (u8 *)((u32)base + ((u32)(i - 0xA) * 0x60u) + 0x424);
@@ -1496,7 +1496,7 @@ s32 fn_800692D0(void) {
                 mode.min = 8;
                 mode.attempt = 1;
                 mode.timeout = 0;
-                BTM_SetPowerMode(lbl_80392960[0x68A], record + 0x40, &mode);
+                BTM_SetPowerMode(wudCB[0x68A], record + 0x40, &mode);
                 return 0xE;
             }
             i++;
@@ -1520,8 +1520,8 @@ s32 fn_800692D0(void) {
 void fn_80069408(void) {
     typedef struct { u8 b[0x1000]; } WUDBlock;
     const u8 *strings = lbl_803130C8;
-    u8 *base = lbl_80392960;
-    WUDBlock *state = (WUDBlock *)lbl_80392960;
+    u8 *base = wudCB;
+    WUDBlock *state = (WUDBlock *)wudCB;
     u8 sp30[0x14];
     switch (state->b[0xC]) {
     case 1:
@@ -1841,7 +1841,7 @@ typedef struct {
     u16 hhAttrMask; /* 0x5E: tBTA_HH_ATTR_MASK, the HID attributes read from the device */
 } WUDDevInfoSlot;
 
-/* The WUD control block (lbl_80392960, the SDK's "WUDCB _wcb").  This build has no
+/* The WUD control block (wudCB, the SDK's "WUDCB _wcb").  This build has no
    stdList[] array, so from the device records on everything sits 0x80 below the
    layout in include/revolution/WUD/WUDInternal.h. */
 typedef struct {
@@ -1869,7 +1869,7 @@ s32 WUDiTerminateDevice(void) {
     s32 i;
     s32 j;
     WUDDevInfoSlot *dev2;
-    register WUDCBView *base = (WUDCBView *)lbl_80392960;
+    register WUDCBView *base = (WUDCBView *)wudCB;
     for (i = 0, dev = base->stdDevs; i < 10; i++, dev++) {
         if (dev->status > 1) btm_remove_acl(dev->devAddr);
     }
@@ -1892,7 +1892,7 @@ s32 WUDiDeleteDevice(void)
     s32 j;
     WUDDevInfoSlot *dev2;
     u32 interrupt_state;
-    register WUDCBView *base = (WUDCBView *)lbl_80392960;
+    register WUDCBView *base = (WUDCBView *)wudCB;
 
     interrupt_state = OSDisableInterrupts();
     linkedNum = base->linkedNum;
@@ -1912,7 +1912,7 @@ s32 WUDiDeleteDevice(void)
 }
 
 void fn_80069D80(void) {
-    /* Advances the WUD device-delete state machine (lbl_80392960 control block, state at +0xD): clears busy flag (+0xC), steps through visibility off, terminate/delete, SC BT device-info flush, then restores visibility and invokes the completion callback (+8). */
+    /* Advances the WUD device-delete state machine (wudCB control block, state at +0xD): clears busy flag (+0xC), steps through visibility off, terminate/delete, SC BT device-info flush, then restores visibility and invokes the completion callback (+8). */
     extern s32 WUDiDeleteDevice(void);
     extern s32 SCCheckStatus(void);
     extern s32 SCSetBtDeviceInfoArray(void *);
@@ -1920,7 +1920,7 @@ void fn_80069D80(void) {
     extern void OSCancelAlarm(OSAlarm *);
     extern u8 lbl_80393058[];
     u8 connectable;
-    u8 *wud = lbl_80392960;
+    u8 *wud = wudCB;
     u8 deleteState = wud[0xD];
     void (*completionCallback)(u32);
     wud[0xC] = 0;
@@ -1979,7 +1979,7 @@ u8 WUDiClearUnregisteredDevice(void) {
     WUDDevInfoSlot *dev;
     void *devInfo;
     s32 slotOffset;
-    u8 *wud = lbl_80392960;
+    u8 *wud = wudCB;
     s32 slot;
 
     if (wud[0xE] == 0) {
@@ -1988,10 +1988,10 @@ u8 WUDiClearUnregisteredDevice(void) {
         while (slot < 0x10) {
             s32 interruptState = OSDisableInterrupts();
             if (slot >= 0 && slot < 10) {
-                u8 *mid = lbl_80392960 + slotOffset;
+                u8 *mid = wudCB + slotOffset;
                 dev = (WUDDevInfoSlot *)(mid + 0x64);
             } else {
-                u8 *mid = lbl_80392960 + (slot - 10) * 0x60;
+                u8 *mid = wudCB + (slot - 10) * 0x60;
                 dev = (WUDDevInfoSlot *)(mid + 0x424);
             }
             OSRestoreInterrupts(interruptState);
@@ -2028,7 +2028,7 @@ void fn_80069FE8(void)
     extern u32 lbl_8055DC44;
     extern void fn_8006AED4(s32);
     extern tBTM_STATUS fn_8007A2C8(u16 *);
-    u8 *base = lbl_80392960;
+    u8 *base = wudCB;
     u8 *strings = lbl_803130C8;
     u8 version[10];
     u8 state;
@@ -2088,7 +2088,7 @@ void fn_80069FE8(void)
     }
 }
 
-extern u8 lbl_80392960[];
+extern u8 wudCB[];
 extern u8 lbl_80393058[];
 extern void fn_80069FE8(void);
 extern void fn_8006A300(void);
@@ -2143,25 +2143,25 @@ u8 fn_8006A1DC(void) {
     }
     return 3;
 }
-/* Advance the WUD/Bluetooth initialization state machine stored in lbl_80392960.
+/* Advance the WUD/Bluetooth initialization state machine stored in wudCB.
  * State 1 waits for SC to be ready, state 2 runs the next init step, and
  * state 3 cancels the pending alarm, marks init active, and enables Bluetooth. */
 void fn_8006A300(void)
 {
-    u8 state = lbl_80392960[0x10];
+    u8 state = wudCB[0x10];
 
     switch (state) {
     case 1:
-        lbl_80392960[0x10] = (SCCheckStatus() == 0) ? 2 : 1;
+        wudCB[0x10] = (SCCheckStatus() == 0) ? 2 : 1;
         break;
     case 2:
-        lbl_80392960[0x10] = fn_8006A1DC();
+        wudCB[0x10] = fn_8006A1DC();
         break;
     case 3:
-        OSCancelAlarm((OSAlarm *)(lbl_80392960 + 0x690));
-        lbl_80392960[0x688] = 1;
+        OSCancelAlarm((OSAlarm *)(wudCB + 0x690));
+        wudCB[0x688] = 1;
         BTA_EnableBluetooth(fn_8006BAD8);
-        lbl_80392960[0x10] = 4;
+        wudCB[0x10] = 4;
         break;
     }
 }
@@ -2175,7 +2175,7 @@ void fn_8006A39C(u32 pAlarm, u32 pContext)
 /* WUD substate 0x11: persist BT device info to SC when ready, advancing state 1 -> 2. */
 void fn_8006A3BC(void)
 {
-    volatile u8 *wudCb = lbl_80392960;
+    volatile u8 *wudCb = wudCB;
     u8 substate = wudCb[0x11];
     switch (substate) {
     case 1:
@@ -2246,7 +2246,7 @@ s32 fn_8006A460(s32 arg0) {
     u64 now;
     u32 scale;
 
-    if ((ready = lbl_8055DC30, base = lbl_80392960, setup = base, ready != 0)) {
+    if ((ready = lbl_8055DC30, base = wudCB, setup = base, ready != 0)) {
         return 0;
     }
     old_state = OSDisableInterrupts();
@@ -2348,17 +2348,17 @@ s32 fn_8006A460(s32 arg0) {
 }
 
 void fn_8006A7D0(s32 arg0, s32 arg1) {
-    /* Set two s32 fields at +0x674/+0x678 of the global block lbl_80392960
+    /* Set two s32 fields at +0x674/+0x678 of the global block wudCB
        with interrupts disabled. */
     s32 saved = OSDisableInterrupts();
-    *(s32 *)(lbl_80392960 + 0x674) = arg0;
-    *(s32 *)(lbl_80392960 + 0x678) = arg1;
+    *(s32 *)(wudCB + 0x674) = arg0;
+    *(s32 *)(wudCB + 0x678) = arg1;
     OSRestoreInterrupts(saved);
 }
 
 void wudShutdown(void) {
     extern char lbl_80313490[];
-    u8 *wudControl = lbl_80392960;
+    u8 *wudControl = wudCB;
     BOOL interrupts;
     BOOL savedInterrupts;
     BOOL shouldCancel;
@@ -2401,12 +2401,12 @@ void wudShutdown(void) {
 /* RealName: WUDGetDisableChannel. Return the AFH channel to avoid (WUDCB +0x688), read with interrupts off. */
 s8 wudGetStatus(void) {
     u32 enabled = OSDisableInterrupts();
-    u8 disableChannel = ((WUDCBView *)lbl_80392960)->disableChannel;
+    u8 disableChannel = ((WUDCBView *)wudCB)->disableChannel;
     OSRestoreInterrupts(enabled);
     return (s8)disableChannel;
 }
 
-extern u8 lbl_80392960[];
+extern u8 wudCB[];
 /* Return the number of queued entries in the device state (tail minus head)
  * with interrupts disabled. */
 u8 fn_8006A97C(void)
@@ -2414,7 +2414,7 @@ u8 fn_8006A97C(void)
     u32 intState;
     u8 count;
     intState = OSDisableInterrupts();
-    count = (u8)(*(u16 *)(lbl_80392960 + 0x6C6) - *(u16 *)(lbl_80392960 + 0x6C4));
+    count = (u8)(*(u16 *)(wudCB + 0x6C6) - *(u16 *)(wudCB + 0x6C4));
     OSRestoreInterrupts(intState);
     return count;
 }
@@ -2422,7 +2422,7 @@ u8 fn_8006A97C(void)
 void WUDSetSniffMode(BD_ADDR addr, s32 interval)
 {
     /* Set a device's Bluetooth power mode: sniff at the given interval, or active when interval is non-positive. */
-    u8 *pmState = lbl_80392960;
+    u8 *pmState = wudCB;
     tBTM_PM_PWR_MD powerMode;
     if (interval > 0) {
         powerMode.mode = BTM_PM_MD_SNIFF;
@@ -2444,15 +2444,15 @@ void (*WUDSetSyncSimpleCallback(void (*callback)(s32, s32)))(s32, s32) {
 
     DBPrintf_8006CFA8(lbl_803134A0);
     enabled = OSDisableInterrupts();
-    previousCallback = *(void (**)(s32, s32))(lbl_80392960 + 4);
-    *(void (**)(s32, s32))(lbl_80392960 + 4) = callback;
+    previousCallback = *(void (**)(s32, s32))(wudCB + 4);
+    *(void (**)(s32, s32))(wudCB + 4) = callback;
     OSRestoreInterrupts(enabled);
     return previousCallback;
 }
 
 #pragma use_lmw_stmw off
 static inline BOOL StartSyncDeviceBusy(void) {
-    u8 *base = lbl_80392960;
+    u8 *base = wudCB;
     BOOL enabled = OSDisableInterrupts();
     if (base[0xC] == 0 && base[0xD] == 0 &&
         base[0xF] == 4 && base[0x10] == 4) {
@@ -2465,7 +2465,7 @@ static inline BOOL StartSyncDeviceBusy(void) {
 
 /* Starts the WUD sync process if the library is ready and not busy: arms the sync state/params and schedules the periodic sync alarm callback. */
 s32 StartSyncDevice(u8 syncType, s8 syncLoopNum, BOOL syncSkipChecks) {
-    WUDSyncControlView *control = (WUDSyncControlView *)lbl_80392960;
+    WUDSyncControlView *control = (WUDSyncControlView *)wudCB;
     s32 success = 0;
     u32 libStatus;
     BOOL enabled;
@@ -2506,7 +2506,7 @@ s32 WUDStartFastSyncSimple(void) {
     DBPrintf_8006CFA8(lbl_803134F0);
     started = StartSyncDevice(1, -1, 0);
     interrupts = OSDisableInterrupts();
-    callback = *(void (**)(s32, s32))(lbl_80392960 + 4);
+    callback = *(void (**)(s32, s32))(wudCB + 4);
     OSRestoreInterrupts(interrupts);
     if (started == 0 && callback != 0) {
         callback(-1, 0);
@@ -2523,7 +2523,7 @@ s32 fn_8006AC4C(void) {
     register WUDSyncControlView *wudCb;
 
     DBPrintf_8006CFA8(lbl_80313520);
-    wudCb = (WUDSyncControlView *)lbl_80392960;
+    wudCb = (WUDSyncControlView *)wudCB;
     result = 0;
     interrupts = OSDisableInterrupts();
     if (wudCb->lib_status == 3) {
@@ -2543,11 +2543,11 @@ s32 WUDSetDisableChannel(s8 afhChannel) {
     extern u8 BTM_SetAfhChannels(u8, u8);
     extern char lbl_80313550[];
     extern char lbl_80313568[];
-    extern u8 lbl_80392960[];
+    extern u8 wudCB[];
 #define WUD_LIB_STATUS_3 3
     struct WudControlBlock { char pad[0x688]; s8 libStatus; };
     s32 success = 0;
-    struct WudControlBlock *p = (struct WudControlBlock *)lbl_80392960;
+    struct WudControlBlock *p = (struct WudControlBlock *)wudCB;
     s32 first;
     s32 last;
     s32 libStatus;
@@ -2578,7 +2578,7 @@ s32 WUDSetDisableChannel(s8 afhChannel) {
     return success;
 }
 
-/* Sets the WUD HID-receive callback in lbl_80392960+0x66C (see "WUDSetHidRecvCallback()\n") and returns the previous value. */
+/* Sets the WUD HID-receive callback in wudCB+0x66C (see "WUDSetHidRecvCallback()\n") and returns the previous value. */
 s32 wudSetHidRecvCallback(s32 arg0)
 {
     extern void DBPrintf_8006CFA8(const char *, ...);
@@ -2588,8 +2588,8 @@ s32 wudSetHidRecvCallback(s32 arg0)
 
     DBPrintf_8006CFA8(lbl_80313584);
     enabled = OSDisableInterrupts();
-    previousCallback = *(s32 *)(lbl_80392960 + 0x66C);
-    *(s32 *)(lbl_80392960 + 0x66C) = arg0;
+    previousCallback = *(s32 *)(wudCB + 0x66C);
+    *(s32 *)(wudCB + 0x66C) = arg0;
     OSRestoreInterrupts(enabled);
     return previousCallback;
 }
@@ -2603,8 +2603,8 @@ s32 fn_8006AE20(s32 arg0)
     s32 enabled;
     DBPrintf_8006CFA8(lbl_803135A0);
     enabled = OSDisableInterrupts();
-    prev = *(s32 *)(lbl_80392960 + 0x670);
-    *(s32 *)(lbl_80392960 + 0x670) = arg0;
+    prev = *(s32 *)(wudCB + 0x670);
+    *(s32 *)(wudCB + 0x670) = arg0;
     OSRestoreInterrupts(enabled);
     return prev;
 }
@@ -2614,8 +2614,8 @@ void WUDSetVisibility(u8 discoverable, u8 connectable)
 {
     s32 interrupts;
     interrupts = OSDisableInterrupts();
-    lbl_80392960[0x66B] = discoverable;
-    lbl_80392960[0x66A] = connectable;
+    wudCB[0x66B] = discoverable;
+    wudCB[0x66A] = connectable;
     OSRestoreInterrupts(interrupts);
     BTA_DmSetVisibility(discoverable, connectable);
 }
@@ -2752,7 +2752,7 @@ void wudInitSub(void) {
     DEV_CLASS deviceClass;
     register u8 *entryFlags;
     register u8 *entryData;
-    register u8 *wudState = lbl_80392960;
+    register u8 *wudState = wudCB;
     s32 index;
     BOOL interrupts;
 
@@ -2787,8 +2787,8 @@ void wudInitSub(void) {
     wudState[0x688] = 3;
     OSRestoreInterrupts(interrupts);
     interrupts = OSDisableInterrupts();
-    lbl_80392960[0x66B] = 0;
-    lbl_80392960[0x66A] = 1;
+    wudCB[0x66B] = 0;
+    wudCB[0x66A] = 1;
     OSRestoreInterrupts(interrupts);
     BTA_DmSetVisibility(0, 1);
 }
@@ -2797,7 +2797,7 @@ extern u8 BTA_DmAddDevice(u8 *, u8 *, u32, u8);
 extern void BTA_HhAddDev(const u8 *, u16, u8, u8, const void *);
 void wudRegisterDevice(void) {
     u8 *const base = lbl_803130C8;
-    u8 *control = lbl_80392960;
+    u8 *control = wudCB;
     u8 *info = (u8 *)((void *(*)(void))WUDiGetDevInfo)();
     u8 status;
     BOOL interrupt;
@@ -2828,7 +2828,7 @@ extern void BTA_HhRemoveDev(u8);
 extern u8 fn_80073E5C(u8 *);
 int fn_8006B598(void *addr) {
     register u8 *strings = lbl_803130C8;
-    register u8 *state = lbl_80392960;
+    register u8 *state = wudCB;
     u8 *deviceInfo;
     u32 interrupts;
     u8 status;
@@ -2879,7 +2879,7 @@ void *WUDiGetDevInfo(u8 *bdAddr) {
     s32 index;
     u8 *devEntry;
 
-    control = (struct WUDControlView *)lbl_80392960;
+    control = (struct WUDControlView *)wudCB;
     devInfo = 0;
     enabled = OSDisableInterrupts();
     devEntry = control->stdDevs[0].addr;
@@ -2907,7 +2907,7 @@ void *WUDiGetNewDevInfo(void) {
     /* Return a free WUD device-info slot (first unused std slot when not SMP mode, else current new-dev slot). */
     struct DevInfo { u8 data[0x60]; };
     struct WUDView { u8 pad[0x64]; struct DevInfo stdDevs[1]; };
-    u8 *base = lbl_80392960;
+    u8 *base = wudCB;
     u8 *entry;
     void *result = 0;
     BOOL enabled;
@@ -2951,7 +2951,7 @@ void WUDiMoveTopSmpDevInfoPtr(u8 *arg0, void *arg1) {
         WUDListEntry smpList[6];
     } WUDCBView;
 
-    WUDCBView *wudCb = (WUDCBView *)lbl_80392960;
+    WUDCBView *wudCb = (WUDCBView *)wudCB;
     WUDDevInfoView *targetDevInfo = (WUDDevInfoView *)arg0;
     BOOL interrupts;
     s32 i;
@@ -3003,7 +3003,7 @@ void WUDiMoveBottomSmpDevInfoPtr_8006B98C(void *arg0) {
         WUDListEntry smpList[6];
     } WUDCBView;
 
-    WUDCBView *wudCb = (WUDCBView *)lbl_80392960;
+    WUDCBView *wudCb = (WUDCBView *)wudCB;
     WUDDevInfoView *targetDevInfo = (WUDDevInfoView *)arg0;
     BOOL interrupts;
     s32 i;
@@ -3683,7 +3683,7 @@ extern void fn_8006EBAC(void);
 extern void fn_8006EB88(void);
 extern u8 fn_8006EB80(void);
 extern u32 lbl_803946C0[];
-extern u8 lbl_80392960[0x1000];
+extern u8 wudCB[0x1000];
 extern u16 lbl_80394680[];
 extern u32 lbl_80393628[];
 /* GKI queue walk (GKI_getnext): given the current BT_HDR user buffer, return
@@ -29313,13 +29313,13 @@ s32 WriteUARTN(char *msg, u32 n) {
  * between the read and the caller's test. */
 u8 fn_8006CA6C(void) {
     u32 enabled = OSDisableInterrupts();
-    u8 linkedNum = ((WUDCBView *)lbl_80392960)->linkedNum;
+    u8 linkedNum = ((WUDCBView *)wudCB)->linkedNum;
     OSRestoreInterrupts(enabled);
     return linkedNum;
 }
 
 void fn_8006CAA8(u32 event, u8 *data) {
-    u8 *base = lbl_80392960;
+    u8 *base = wudCB;
     u8 *strings = lbl_80313E90;
     u8 *pInfo;
     switch (event) {
@@ -29449,7 +29449,7 @@ void fn_8006CAA8(u32 event, u8 *data) {
 #pragma push
 #pragma opt_propagation off
 void fn_8006CF44(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, u32 appId) {
-#define kWudControlBlock lbl_80392960
+#define kWudControlBlock wudCB
 #define kHidRecvCallbackOffset 0x66C
 #define kInvalidAppIdMsg lbl_803140D0
 #define DebugPrintf DBPrintf_8006CFA8
@@ -29501,7 +29501,7 @@ void WUDStoredLinkKeyCallback(void *msg) {
     s32 i;
 
     fmt = (char *)lbl_803130C8; /* WUD's DEBUGPrint() format strings */
-    wcb = lbl_80392960;         /* _wcb, the WUD control block */
+    wcb = wudCB;         /* _wcb, the WUD control block */
     switch (((tBTM_STORED_LINK_KEYS_EVT *)msg)->event) {
     case BTM_CB_EVT_RETURN_LINK_KEYS: /* the controller returned its stored link keys */
         DBPrintf_8006CFA8(fmt + 0xb2c); /* "BTM_CB_EVT_RETURN_LINK_KEYS\n" */
@@ -29608,7 +29608,7 @@ void WUDPowerManagerCallback(u8 *addr, s32 result, s32 unused, s32 arg) {
 
 void fn_8006BAA4(u32 result) {
     /* USB-close completion callback: on success clear the USB state flags; otherwise log a close-failure warning. */
-    u32 *wcb = (u32 *)&lbl_80392960;
+    u32 *wcb = (u32 *)&wudCB;
     if (result == 0) {
         lbl_8055DC30 = 0;
         *(u8 *)((u8 *)wcb + 0x688) = 0;
@@ -29620,7 +29620,7 @@ void fn_8006BAA4(u32 result) {
 u8 fn_8006CA6C(void);
 void fn_8006BAD8(u32 event, u8 *data)
 {
-    u8 *base = lbl_80392960;
+    u8 *base = wudCB;
     u8 *strings = lbl_803130C8;
     u8 *scbase;
     u8 *work;
@@ -29789,13 +29789,13 @@ void btaDmSearchCallback(s32 searchEvent, void *arg) {
                            eventData[0], eventData[1], eventData[2], eventData[3], eventData[4], eventData[5], eventData[6],
                            eventData[7], eventData[8], (s8)eventData[9]);
         rssiValue = eventData[9];
-        inquiryState = lbl_80392960[0x667];
+        inquiryState = wudCB[0x667];
         lbl_8055DC48 = rssiValue;
         if (inquiryState == 1)
             goto low_timeout;
         if (inquiryState == 0) {
             interruptState = OSDisableInterrupts();
-            resultCount = lbl_80392960[0x665];
+            resultCount = wudCB[0x665];
             OSRestoreInterrupts(interruptState);
             if (resultCount < 3) {
                 low_timeout:
@@ -29825,13 +29825,13 @@ write_timeout:
         break;
     case BTA_DM_DISC_CMPL_EVT:
         DBPrintf_8006CFA8(debugFormats + 0xA04);
-        lbl_80392960[0xC] = 4;
+        wudCB[0xC] = 4;
         break;
     case BTA_DM_SEARCH_CANCEL_CMPL_EVT:
         DBPrintf_8006CFA8(debugFormats + 0xA18);
         lbl_8055DC49 = 0;
         memset(lbl_803934C0, 0, 0x108);
-        lbl_80392960[0xC] = 4;
+        wudCB[0xC] = 4;
         break;
     default:
         DBPrintf_8006CFA8(debugFormats + 0xA28);
@@ -29845,7 +29845,7 @@ extern s32 StartSyncDevice(u8 syncType, s8 syncLoopNum, BOOL syncSkipChecks);
 void WUDVendorSpecificCallback(u8 len, u8 *pData) {
     typedef void (*WUDSyncCallback)(s32, s32);
     typedef void (*WUDClearCallback)(s32);
-    u8 *state = lbl_80392960;
+    u8 *state = wudCB;
     u8 *strings = lbl_803130C8;
     u8 event = pData[0];
     u32 enabled_8;
@@ -29865,7 +29865,7 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
         DBPrintf_8006CFA8((const char *)strings + 0xA58);
         DBPrintf_8006CFA8((const char *)strings + 0x598);
         enabled_8 = OSDisableInterrupts();
-        syncCallback = *(WUDSyncCallback *)lbl_80392960;
+        syncCallback = *(WUDSyncCallback *)wudCB;
         busyEnabled = OSDisableInterrupts();
         if (state[0xC] == 0 && state[0xD] == 0 &&
             state[0xF] == 4 && state[0x10] == 4) {
@@ -29884,7 +29884,7 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
         DBPrintf_8006CFA8((const char *)strings + 0x410);
         started = StartSyncDevice(0, 3, 0);
         enabled_8 = OSDisableInterrupts();
-        syncCallback = *(WUDSyncCallback *)lbl_80392960;
+        syncCallback = *(WUDSyncCallback *)wudCB;
         OSRestoreInterrupts(enabled_8);
         if (started == 0 && syncCallback != NULL) {
             syncCallback(-1, 0);
