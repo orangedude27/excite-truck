@@ -2,7 +2,7 @@
 // Recovered TU window 0x802D9C5C..0x802DAC70+thunk (see docs/attribution_analysis.md).
 // Static-init thunk fn_802DAC70 (+ .ctors slot 0x802ED5D0) remains in
 // auto/text_802DAC70_.c pending a promotion pass.
-extern void *lbl_8055FE5C;
+extern void *boneHandleAlloc;
 extern void *fn_801284F8(int, void *);
 extern int fn_8012850C(int, void *);
 extern void fn_802D9C5C(int, void *, int);
@@ -25,7 +25,7 @@ extern float lbl_8056503C;
 extern void *fn_802DA704(int, void *, int);
 extern void fn_802DAA18(void *);
 
-// One StackAlloc instance, "BoneHandleAlloc" (lbl_8055FE5C), over a 0x19000
+// One StackAlloc instance, "BoneHandleAlloc" (boneHandleAlloc), over a 0x19000
 // byte arena named "StackAlloc::buf".  It bump-allocates records that queue a
 // write into one of the shared bone tables; fn_802DAA18 applies the current
 // record through the copy callback selected by its elemType.
@@ -490,7 +490,7 @@ void fn_802DA1F4(int arg0, void *arg1, int arg2) {
         *(void **)((char *)allocator + 0x18) = (void *)fn_802D9DE4;
         *(void **)((char *)allocator + 0x1C) = (void *)fn_802DA1F4;
     }
-    lbl_8055FE5C = allocator;
+    boneHandleAlloc = allocator;
     zeroValue = lbl_80565030;
     oneValue = lbl_80565034;
     boneMatrix = lbl_804DAC48;
@@ -550,7 +550,7 @@ void *StackAlloc_deletingDestructor(void *self, int deleteFlag) {
 }
 /* Destroy the global stack allocator instance: release its arena buffer, free the object, and clear the global pointer. */
 /* Destroy the global BoneHandleAlloc stack allocator: restore its vtable, free its arena buffer and the object itself, then clear the global pointer. */ void StackAlloc_destroyGlobal(void) {
-    volatile struct StackAlloc *alloc = lbl_8055FE5C;
+    volatile struct StackAlloc *alloc = boneHandleAlloc;
     if (alloc != 0) {
         if (alloc != 0) {
             alloc->vtable = StackAlloc_vtable;
@@ -560,14 +560,14 @@ void *StackAlloc_deletingDestructor(void *self, int deleteFlag) {
         }
         fn_80128668((void *)alloc);
     }
-    lbl_8055FE5C = 0;
+    boneHandleAlloc = 0;
 }
 
 #pragma scheduling invalid_target
 /* Reset the global BoneHandleAlloc stack allocator: empty the arena, clear the
    current record, mark it active and clear the busy flag. */
 /* Reset the global BoneHandleAlloc stack allocator: empty its arena, clear the current record, set status active and clear the initialized flag. */ /* Reset the global BoneHandleAlloc stack allocator: empty its arena, clear the current record, set status to active and clear the initialized flag. */ void StackAlloc_reset(void) {
-    volatile struct StackAlloc *alloc = (volatile struct StackAlloc *)lbl_8055FE5C;
+    volatile struct StackAlloc *alloc = (volatile struct StackAlloc *)boneHandleAlloc;
     alloc->used = 0;
     alloc->current = (void *)-1;
     alloc->status = 1;
@@ -593,7 +593,7 @@ void *fn_802DA550(void *arg0, void *arg1, int arg2, void *arg3, void *arg4, int 
     unsigned char saved;
     unsigned char *record2;
 
-    ctx = (volatile struct StackAlloc *)lbl_8055FE5C;
+    ctx = (volatile struct StackAlloc *)boneHandleAlloc;
     bytes1 = count1 * 4;
     size1 = bytes1 + 8;
     aligned1 = (size1 + 3) & ~3;
@@ -678,7 +678,7 @@ void *fn_802DA704(int owner, void *data, int count) {
     #define allocName (*(volatile int *)(state + 8))
     #define allocBuffer (*(unsigned int *)(state + 4))
 
-    state = (volatile unsigned char *)lbl_8055FE5C;
+    state = (volatile unsigned char *)boneHandleAlloc;
     payloadBytes = count * 12;
     savedInitialized = state[0x25];
     state[0x25] = 0;
@@ -740,7 +740,7 @@ struct StackAllocRecord *fn_802DA80C(int index, void *data, int count) {
     unsigned int blockOffset;
     int newUsed;
 
-    alloc = (volatile struct StackAlloc *)lbl_8055FE5C;
+    alloc = (volatile struct StackAlloc *)boneHandleAlloc;
     payloadBytes = count * 0x30;
     savedInitialized = alloc->initialized;
     alloc->initialized = 0;
@@ -799,7 +799,7 @@ void *fn_802DA918(float x, float y, float z) {
     payload[0] = x;
     payload[1] = y;
     payload[2] = 1.0f / (z * z);
-    alloc = (volatile struct StackAlloc *)lbl_8055FE5C;
+    alloc = (volatile struct StackAlloc *)boneHandleAlloc;
     savedInitialized = alloc->initialized;
     alloc->initialized = 0;
     if (alloc->used + 0x2c > alloc->capacity) {
@@ -834,7 +834,7 @@ void fn_802DAA18(register void *arg0) {
     extern int memcpy(void *, const void *, unsigned int);
     unsigned char sp8[0x3C0];
     void *var_r31 = arg0;
-    struct StackAlloc *ctx = (struct StackAlloc *)lbl_8055FE5C;
+    struct StackAlloc *ctx = (struct StackAlloc *)boneHandleAlloc;
     struct StackAllocRecord *entry;
     struct StackAllocRecord *var_r29;
     int *allocPtr;
@@ -906,10 +906,10 @@ void fn_802DABA4(const float *arg0) {
 
 /* Mark the global BoneHandleAlloc stack allocator as initialized. */ /* Mark the global BoneHandleAlloc stack allocator as initialized. */ /* Mark the global BoneHandleAlloc stack allocator as initialized by setting its initialized flag to 1. */ void fn_802DAC54(void) {
     /* Mark the BoneHandleAlloc stack allocator as initialized. */
-    ((struct StackAlloc *)lbl_8055FE5C)->initialized = 1;
+    ((struct StackAlloc *)boneHandleAlloc)->initialized = 1;
 }
 
 /* Return the BoneHandleAlloc stack allocator's status byte (0 = not ready). */
 /* Return the BoneHandleAlloc stack allocator's status byte (0 = not ready); callers use it to choose a draw variant. */ unsigned char fn_802DAC64(void) {
-    return ((struct StackAlloc *)lbl_8055FE5C)->status;
+    return ((struct StackAlloc *)boneHandleAlloc)->status;
 }
