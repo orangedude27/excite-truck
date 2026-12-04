@@ -1554,7 +1554,7 @@ void updateGreenFlag(void) {
     if (isPhysicsReady() != 0) {
         return;
     }
-    state = fn_801E89EC();
+    state = getRacePhase();
     currentTime = sCurrentGameTime;
     if (sDeadlineArmed && currentTime >= sDeadline) {
         if (state == 0) {
