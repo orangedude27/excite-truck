@@ -2579,7 +2579,7 @@ s32 WUDSetDisableChannel(s8 afhChannel) {
 }
 
 /* Sets the WUD HID-receive callback in lbl_80392960+0x66C (see "WUDSetHidRecvCallback()\n") and returns the previous value. */
-s32 fn_8006ADC4(s32 arg0)
+s32 wudSetHidRecvCallback(s32 arg0)
 {
     extern void DBPrintf_8006CFA8(const char *, ...);
     extern const char lbl_80313584[];

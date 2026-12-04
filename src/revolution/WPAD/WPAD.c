@@ -3262,7 +3262,7 @@ void WPADRecalibrate(s32 chan) {
 extern void fn_8006A7D0(void);
 extern s32 wudGetStatus(void);
 extern void fn_8006AC4C(void);
-extern void fn_8006ADC4(void*);
+extern void wudSetHidRecvCallback(void*);
 extern void fn_8006A81C(void);
 
 // WPADCB pointer table
@@ -3330,7 +3330,7 @@ BOOL WPADShutdownHandler(BOOL final, s32 event) {
                         memset(pDev, 0, sizeof(SCBtDeviceInfo));
                     }
                     OSCancelAlarm(&_managerAlarm);
-                    fn_8006ADC4(NULL);
+                    wudSetHidRecvCallback(NULL);
                     fn_8006A81C();
                 }
                 ret = FALSE;
@@ -3343,7 +3343,7 @@ BOOL WPADShutdownHandler(BOOL final, s32 event) {
                     _reset = 1;
                     bta_dm_post_request();
                     OSCancelAlarm(&_managerAlarm);
-                    fn_8006ADC4(NULL);
+                    wudSetHidRecvCallback(NULL);
                     fn_8006A81C();
                 }
                 ret = FALSE;
@@ -3619,7 +3619,7 @@ void fn_8005ED8C(void) {
         }
 
         OSCancelAlarm(&_managerAlarm);
-        fn_8006ADC4(NULL);
+        wudSetHidRecvCallback(NULL);
         fn_8006A81C();
     }
 }
@@ -3631,7 +3631,7 @@ void fn_8005EE20(void) {
         wpadResetDone = 1;
         bta_dm_post_request();
         OSCancelAlarm(&lbl_8038F4C0);
-        fn_8006ADC4(0);
+        wudSetHidRecvCallback(0);
         fn_8006A81C();
     }
 }
