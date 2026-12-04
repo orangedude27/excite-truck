@@ -3341,10 +3341,10 @@ BOOL fn_8005D0DC(BOOL final, s32 event) {
             case OS_SD_EVENT_LAUNCH_APP:
                 if (_reset == 0) {
                     _reset = 1;
-                    BtaDmStop();
+                    fn_80073EA4();
                     OSCancelAlarm(&_managerAlarm);
-                    WUDSetHidRecvCallback(NULL);
-                    WUDShutdown();
+                    fn_8006ADC4(NULL);
+                    fn_8006A81C();
                 }
                 ret = FALSE;
                 break;
