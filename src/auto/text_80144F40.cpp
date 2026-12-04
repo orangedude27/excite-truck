@@ -65,7 +65,7 @@ extern "C" f32 fn_801452B4(f32);
 extern "C" void fn_800104B0(s32, s32, s32, f32, f32, f32);
 extern "C" void fn_80011278(s32, f32, f32, f32, f32);
 extern "C" f32 lbl_805615D4;
-extern "C" void fn_801470B0(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern "C" void drawScreenQuad(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void fn_80148DFC(void *);
   extern "C" void fn_80148E6C(void *);
   extern "C" void fn_80148EDC(void *);
@@ -1631,7 +1631,7 @@ extern "C" void DrawList_RestoreNormalMode(void);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-extern "C" void fn_801470B0(s32 arg0, s32 arg1, s32 arg2, f32 x, f32 y, f32 width, f32 height, f32 u0, f32 v0, f32 u1, f32 v1) {
+extern "C" void drawScreenQuad(s32 arg0, s32 arg1, s32 arg2, f32 x, f32 y, f32 width, f32 height, f32 u0, f32 v0, f32 u1, f32 v1) {
     f32 temp;
 
     /* Draw an axis-aligned quad as four vertices (two triangles/strip) when the draw state is ready. */
@@ -2234,7 +2234,7 @@ extern "C" void fn_80148070(void *__restrict arg0, s32 arg1, s32 arg2) {
 extern "C" void *lbl_8032D1D8;
 extern "C" f32 fn_801452B4(f32);
 extern "C" f32 lbl_805615D4;
-extern "C" void fn_801470B0(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern "C" void drawScreenQuad(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void fn_80148100(void *pane) {
     /* Draw an untextured quad from the 2D pane descriptor at `pane`: x/y/width/height, coordinate mode and draw state. */
     f32 x = *(f32 *)((u8 *)pane + 4);
@@ -2243,7 +2243,7 @@ extern "C" void fn_80148100(void *pane) {
     f32 height = *(f32 *)((u8 *)pane + 0x14);
     s32 drawState = *(s32 *)((u8 *)pane + 0x18);
     s32 mode = *(s32 *)((u8 *)pane + 0xC);
-    fn_801470B0(drawState, -1, mode, x, y, width, height,
+    drawScreenQuad(drawState, -1, mode, x, y, width, height,
         lbl_805615D4, lbl_805615D4, lbl_805615D4, lbl_805615D4);
 }
 
