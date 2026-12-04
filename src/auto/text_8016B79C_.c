@@ -748,16 +748,23 @@ get:
 #pragma cplusplus reset
 
 #pragma ppc_psq_save on
-void fn_8016C55C(void *arg0, void *arg1) {
-    int index;
-    void *dst;
-    index = ((int *)arg0)[1];
-    ((int *)arg0)[1] = index + 1;
-    dst = (void *)((char *)*((void **)arg0) + index * 16);
-    *(unsigned char *)dst = *(unsigned char *)arg1;
-    *(int *)((char *)dst + 4) = *(int *)((char *)arg1 + 4);
-    *(float *)((char *)dst + 8) = *(float *)((char *)arg1 + 8);
-    *(float *)((char *)dst + 12) = *(float *)((char *)arg1 + 12);
+void fn_8016C55C(void *arg0, void * __restrict arg1) {
+    struct Entry {
+        u8 b;
+        s32 w;
+        f32 a;
+        f32 c;
+    };
+    struct EntryVec {
+        struct Entry *data;
+        s32 count;
+    };
+    struct EntryVec *vec = (struct EntryVec *)arg0;
+    struct Entry *dst = &vec->data[vec->count++];
+    dst->b = ((struct Entry *)arg1)->b;
+    dst->w = ((struct Entry *)arg1)->w;
+    dst->a = ((struct Entry *)arg1)->a;
+    dst->c = ((struct Entry *)arg1)->c;
 }
 
 /* Initializes a 16-byte-entry array container: allocates storage for entryCount
