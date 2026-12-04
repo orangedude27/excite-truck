@@ -23,7 +23,7 @@ void fn_802365D8(void);
 #pragma scheduling on
 
 #pragma dont_inline off
-float fn_8023659C(void) {
+float getActiveTimeSeconds(void) {
 #define timeBase lbl_8055F094
 #define pauseTime lbl_8055F09C
 #define msPerSecond lbl_805636D0

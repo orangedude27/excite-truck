@@ -18,7 +18,7 @@ extern f32 lbl_80563614;
 extern f32 lbl_8056365C;
 extern f32 lbl_80563660;
 f64 fn_8002EFB4();
-extern f32 fn_8023659C();
+extern f32 getActiveTimeSeconds();
 extern void fn_80230AB8(u32, u8 *, u8 *, u8 *, u8 *);
 extern void *fn_8022EDC4(void);
 extern f64 lbl_80563650;
@@ -549,7 +549,7 @@ void fn_80230E90(s32 useTickTime) {
         f32 tickSeconds = ticks;
         fn_80230DA4(tickSeconds / lbl_80563640, lbl_80563648);
     } else {
-        fn_80230DA4(fn_8023659C(), lbl_80563648);
+        fn_80230DA4(getActiveTimeSeconds(), lbl_80563648);
     }
 }
 #pragma dont_inline on
@@ -565,7 +565,7 @@ float fn_80230EF4(long mode) {
         return fn_80230E54(tickValue / lbl_80563640, lbl_80563648);
     }
 
-    return fn_80230E54(fn_8023659C(), lbl_80563648);
+    return fn_80230E54(getActiveTimeSeconds(), lbl_80563648);
 }
 #pragma dont_inline reset
 extern f32 lbl_80563610, lbl_80563640, lbl_80563648;

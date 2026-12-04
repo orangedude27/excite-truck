@@ -13,7 +13,7 @@ extern s32 lbl_8055F434;
 extern s32 lbl_8055C440;
 extern f32 lbl_80563BC8;
 extern s32 fn_80230E90(s32);
-extern f32 fn_8023659C(void);
+extern f32 getActiveTimeSeconds(void);
 extern s32 fn_80214AF0(s32);
 extern s32 fn_80128668(void);
 extern s32 fn_80131234(const u8 *name); /* resource/text lookup by name */
@@ -32,7 +32,7 @@ s32 fn_80262F8C(s32 ptr, s32 count) {
 
 void fn_80262FCC(void *arg0) {
     /* Initialize this object's timer field at 0x18, clear the flag at 0x1C, and hide UI group 0x1D. */
-    *(f32 *)((u8 *)arg0 + 0x18) = fn_8023659C();
+    *(f32 *)((u8 *)arg0 + 0x18) = getActiveTimeSeconds();
     *((u8 *)arg0 + 0x1C) = 0;
     fn_80214A9C(0x1D);
 }
@@ -42,7 +42,7 @@ void fn_80262FCC(void *arg0) {
 void fn_8026300C(void *arg0) {
     f32 temp_f0;
     f32 temp_f1;
-    temp_f1 = fn_8023659C();
+    temp_f1 = getActiveTimeSeconds();
     temp_f0 = *(f32 *)((u8 *)arg0 + 0x18);
     if ((temp_f1 < temp_f0) || ((temp_f1 - temp_f0) > lbl_80563BC8)) {
         *((u8 *)arg0 + 0x1C) = 1;

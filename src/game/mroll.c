@@ -1052,7 +1052,7 @@ void fn_8024122C(void *statLabel) {
 #pragma processor reset
 extern void fn_80216D28(void);
 extern int fn_80214D50(int);
-extern float fn_8023659C(int *);
+extern float getActiveTimeSeconds(int *);
 extern float lbl_80563764, lbl_80563768, lbl_8056376C, lbl_80563770;
 extern float lbl_80563774, lbl_80563778, lbl_8056377C;
 #pragma scheduling on
@@ -1143,7 +1143,7 @@ s32 fn_80241354(void *arg0, s32 arg1)
       }
         animation = *((int **) (base + 0x30));
         *animation = *((int *) (base + 0x2C));
-        frame = (int) (fn_8023659C(animation) * lbl_80563768);
+        frame = (int) (getActiveTimeSeconds(animation) * lbl_80563768);
         temp = ((float) (frame - (*((int *) (base + 0x48))))) / lbl_8056376C;
         t = (lbl_80563764 < temp) ? (lbl_80563764) : (temp);
         t = (t > lbl_80563758) ? (t) : (lbl_80563758);
@@ -1213,7 +1213,7 @@ s32 fn_80241354(void *arg0, s32 arg1)
       }
         animation = *((int **) (base + 0x30));
         *animation = *((int *) (base + 0x2C));
-        frame = (int) (fn_8023659C(animation) * lbl_80563768);
+        frame = (int) (getActiveTimeSeconds(animation) * lbl_80563768);
         temp = ((float) (frame - (*((int *) (base + 0x48))))) / lbl_8056376C;
         t = (lbl_80563764 < temp) ? (lbl_80563764) : (temp);
         t = (t > lbl_80563758) ? (t) : (lbl_80563758);
@@ -1241,7 +1241,7 @@ s32 fn_80241354(void *arg0, s32 arg1)
 
 }
 extern float lbl_80563780, lbl_80563784, lbl_80563788, lbl_8056378C, lbl_80563790, lbl_80563794;
-extern float fn_8023659C();
+extern float getActiveTimeSeconds();
 extern void drawPictureScaled(int, int, unsigned, float, float, float, float, float);
 extern void fn_80235758(int, int, unsigned, float, float, float, float, float, float, float, float);
 extern s32 fn_80211660(s32);
@@ -1261,7 +1261,7 @@ void fn_80241820(void *arg0) {
         w = (float)*(int *)(self + 0x1c);
         h = (float)*(int *)(self + 0x20);
         cw = w / lbl_80563780;
-        t = (float)((int)(lbl_80563768 * fn_8023659C()) - *(int *)(self + 0x48)) / lbl_8056376C;
+        t = (float)((int)(lbl_80563768 * getActiveTimeSeconds()) - *(int *)(self + 0x48)) / lbl_8056376C;
         t = (lbl_80563764 < t) ? lbl_80563764 : t;
         t = (t > lbl_80563758) ? t : lbl_80563758;
         c = (t < lbl_80563770) ? lbl_80563770 : ((t > lbl_80563764) ? lbl_80563764 : ((t > lbl_80563758) ? (t * ((lbl_80563774 * t) * t) + (lbl_80563778 * t) * t) : (t * ((lbl_80563774 * t) * t) - (lbl_80563778 * t) * t)));

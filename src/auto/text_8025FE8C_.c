@@ -15,7 +15,7 @@ extern u8 lbl_8055F3E9;
 extern u8 lbl_8055F3EA;
 extern u8 lbl_8055F3EB;
 extern void fn_80230F6C(s32 *);
-extern float fn_8023659C(void);
+extern float getActiveTimeSeconds(void);
 extern float lbl_8055C404, lbl_8055C408, lbl_8055C40C, lbl_8055C410, lbl_8055C414;
 extern u8 lbl_8055F3FC, lbl_8055F404, lbl_8055F40C, lbl_8055F414, lbl_8055F41C;
 extern float lbl_8055F3F8, lbl_8055F400, lbl_8055F408, lbl_8055F410, lbl_8055F418;
@@ -1778,7 +1778,7 @@ void fn_802625D4(void *arg0, s32 arg_sp0) {
         var_f29 = lbl_8055F410 + (float)*(s32 *)((u8 *)arg0 + 0xC);
         var_f28 = lbl_8055F418 + (float)*(s32 *)((u8 *)arg0 + 0x10);
         if (*(u8 *)((u8 *)arg0 + 0x1E) == 0) {
-            temp_f1 = fn_8023659C();
+            temp_f1 = getActiveTimeSeconds();
             var_f3 = lbl_8055C404;
             if ((temp_f1 - var_f3) > lbl_8055F3F8) {
                 var_f3 = (float)temp_f1;

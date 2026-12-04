@@ -28,7 +28,7 @@ typedef struct {
     int keyCount;
     unsigned char flag2C;
     unsigned char active;   // selected: set by fn_80237DA0, cleared by fn_80237DA0's siblings/fn_80237E7C
-    float field30;          // time the trail was selected (fn_8023659C)
+    float field30;          // time the trail was selected (getActiveTimeSeconds)
 } TrailEntry;
 
 typedef struct {
@@ -896,7 +896,7 @@ void fn_80237D00(void *arg0) {
     fn_80128668(arg0);
 }
 #pragma pop
-extern float fn_8023659C();
+extern float getActiveTimeSeconds();
 #pragma use_lmw_stmw off
 void fn_80237DA0(char *name, void *unused) {
     char *context = lbl_8055F0C0;
@@ -915,7 +915,7 @@ void fn_80237DA0(char *name, void *unused) {
             register int scanOffset;
             float value;
             (*(char **)(table + 4) + entryOffset)[0x2d] = one;
-            value = fn_8023659C();
+            value = getActiveTimeSeconds();
             scanIndex = 0;
             scanOffset = 0;
             *(float *)(*(char **)(table + 4) + entryOffset + 0x30) = value;
@@ -965,7 +965,7 @@ int fn_80237EFC(char *trailName) {
     found = 0;
     trailManager = *(TrailMgr **)((char *)lbl_8055F0C0 + 0x30);
     isActive = 0;
-    currentTime = fn_8023659C();
+    currentTime = getActiveTimeSeconds();
     index = 0;
     entryOffset = 0;
     while (index < trailManager->count) {
@@ -1118,12 +1118,12 @@ float fn_802383F4(void) { return lbl_805636E0; }
 #pragma processor 750
 #pragma scheduling invalid_target
 void fn_802383FC(TrailMgr *mgr) {
-    extern float fn_8023659C(void);
+    extern float getActiveTimeSeconds(void);
     extern void *fn_8022EDE4(float *, float);
     extern void *fn_8022EE9C(void);
     extern void fn_8022EE98(void *);
     extern void fn_80214C54(void *, void *);
-    float f29 = fn_8023659C();
+    float f29 = getActiveTimeSeconds();
     extern float lbl_805636E0, lbl_805636E4, lbl_805636E8;
     register float f30 = lbl_805636E0;
     register float f31 = lbl_805636E4;

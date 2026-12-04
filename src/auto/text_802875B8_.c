@@ -64,7 +64,7 @@ extern double lbl_80564258;
 extern u8 sCarSnapshotPool[12];
 extern s32 lbl_804B31E0[];
 extern s32 lbl_8055F6C0;
-extern f32 fn_8023659C(void);
+extern f32 getActiveTimeSeconds(void);
 extern s32 fn_80214AF0(s32);
 extern s32 lbl_8055F6C4;
 extern s32 lbl_80488648[];
@@ -140,7 +140,7 @@ s32 fn_80287668(s32 object, s32 deleteFlag) {
 
 void fn_802876A8(void *obj) {
     /* Store the current timer/progress value at +0x18, clear the byte flag at +0x1C, and hide UI group 0x1D. */
-    *(f32 *)((u8 *)obj + 0x18) = fn_8023659C();
+    *(f32 *)((u8 *)obj + 0x18) = getActiveTimeSeconds();
     *((u8 *)obj + 0x1C) = 0;
     fn_80214A9C(0x1D);
 }
@@ -156,7 +156,7 @@ void fn_802876E8(void *arg0) {
     } TimerObj;
     f32 temp_f0;
     f32 temp_f1;
-    temp_f1 = fn_8023659C();
+    temp_f1 = getActiveTimeSeconds();
     temp_f0 = ((TimerObj *)arg0)->startTime;
     if ((temp_f1 < temp_f0) || ((temp_f1 - temp_f0) > lbl_80564248)) {
         ((TimerObj *)arg0)->expired = 1;

@@ -39,7 +39,7 @@ extern void screenToCentered(float *, float *, int, int);
 extern void fn_80230F78(signed char *, float *, long, long);
 extern void drawSolidRect(void *, float, float, float, float, float);
 extern void drawTextLine(char *, s32, s32, s32, float, float, float, float, float);
-extern double fn_8023659C(void);
+extern double getActiveTimeSeconds(void);
 extern double fn_8002EFB4(double, double);
 extern float lbl_80563798, lbl_8056379C, lbl_805637A0, lbl_805637A4;
 extern float lbl_805637A8, lbl_805637AC, lbl_805637B0, lbl_805637B4, lbl_805637B8;
@@ -533,7 +533,7 @@ void fn_80243C1C(void *arg0)
   {
     maxIdx = len2;
   }
-  fmodRes = (float) fn_8002EFB4(fn_8023659C(), lbl_805637C8);
+  fmodRes = (float) fn_8002EFB4(getActiveTimeSeconds(), lbl_805637C8);
   eq = fmodRes == lbl_805637D0;
   idx = 0;
   while (idx < limit)

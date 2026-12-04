@@ -392,7 +392,7 @@ extern f32 lbl_805634C4;
 #pragma small_data off
 extern "C" void *lbl_8033EC2C[];
 #pragma pop
-extern "C" f32 fn_8023659C(void);
+extern "C" f32 getActiveTimeSeconds(void);
 extern "C" s32 fn_80228F40(s32, s32);
 extern "C" s32 fn_80216D28();
 extern "C" s32 fn_80217C4C(s32);
@@ -1390,7 +1390,7 @@ extern "C" void fn_80219F14(void *arg0) {
 #pragma opt_common_subs reset
 extern "C" void fn_80219FE0(void *arg0) {
     u8 *self = (u8 *)arg0;
-    f32 time = fn_8023659C();
+    f32 time = getActiveTimeSeconds();
     f32 zero = lbl_805634A8;
     f32 x = zero;
     f32 y = zero;
@@ -1437,7 +1437,7 @@ extern "C" void fn_80219FE0(void *arg0) {
                 sel = *(s32 *)(self + 0x250);
             if (sel % 2 == 0) {
                 f32 size = lbl_805634C8;
-                f32 t = (f32)fn_8002EFB4(fn_8023659C(), lbl_805634D0);
+                f32 t = (f32)fn_8002EFB4(getActiveTimeSeconds(), lbl_805634D0);
                 f32 s = (f32)sin(lbl_805634D8 * t);
                 f32 amp = size * (lbl_805634C4 + lbl_805634C4 * s) - size * lbl_805634C4;
                 s32 w = ((VfObj *)self)->vf28();
@@ -3376,7 +3376,7 @@ extern "C" void *fn_8021D7C8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     f32 value;
     ((void *(*)(void *, s32, s32, s32, s32, s32, s32))fn_80219568)(arg0, arg1, arg2, 0, arg5, arg3, arg4);
     *(void **)arg0 = lbl_8033EC2C;
-    value = fn_8023659C() - lbl_805634E8;
+    value = getActiveTimeSeconds() - lbl_805634E8;
     *(s32 *)((u8 *)arg0 + 0x268) = arg5;
     *(s32 *)((u8 *)arg0 + 0x254) = arg6;
     *(f32 *)((u8 *)arg0 + 0x264) = value;
@@ -3444,10 +3444,10 @@ extern "C" s32 fn_8021D8D4(void *self) {
 
 extern "C" s32 fn_80216D28();
 extern "C" s32 fn_80230E90(s32);
-extern "C" f32 fn_8023659C();
+extern "C" f32 getActiveTimeSeconds();
 /* Handle a menu/navigation input for this widget: verify resource state, then trigger actions (0x125/0x127) or navigate the parent list (0x126/0x128), returning 1 when handled. */ extern "C" s32 routeMenuInput(void *widget, s32 command) {
     /* Handle a menu/navigation input for this object: verify its bound resource state,
-     * then process command ids (0x125/0x127 trigger actions and stamp fn_8023659C time,
+     * then process command ids (0x125/0x127 trigger actions and stamp getActiveTimeSeconds time,
      * 0x126/0x128 navigate the parent list at +0x2C when allowed), returning 1 if handled. */
     struct BaseA {
         int a, b, c;
@@ -3480,7 +3480,7 @@ extern "C" f32 fn_8023659C();
     case 0x127:
         if ((*(ClassB **)((u8 *)widget + 0x254))->v9() != 0) {
             (*(ClassB **)((u8 *)widget + 0x254))->v7();
-            *(f32 *)((u8 *)widget + 0x264) = fn_8023659C();
+            *(f32 *)((u8 *)widget + 0x264) = getActiveTimeSeconds();
         } else {
             fn_80216D28();
         }
@@ -3489,7 +3489,7 @@ extern "C" f32 fn_8023659C();
     case 0x125:
         if ((*(ClassB **)((u8 *)widget + 0x254))->v8() != 0) {
             (*(ClassB **)((u8 *)widget + 0x254))->v6();
-            *(f32 *)((u8 *)widget + 0x260) = fn_8023659C();
+            *(f32 *)((u8 *)widget + 0x260) = getActiveTimeSeconds();
         } else {
             fn_80216D28();
         }
@@ -3566,7 +3566,7 @@ extern "C" void paintValueRows(u8 *self) {
     fn_80219660(self);
     s32 row0Style;
     if (selection != 0) {
-        if (lbl_805634E8 + *(f32 *)(self + 0x260) >= fn_8023659C())
+        if (lbl_805634E8 + *(f32 *)(self + 0x260) >= getActiveTimeSeconds())
             row0Style = 2;
         else
             row0Style = 1;
@@ -3574,7 +3574,7 @@ extern "C" void paintValueRows(u8 *self) {
         row0Style = 0;
     }
     if (selection != 0) {
-        if (lbl_805634E8 + *(f32 *)(self + 0x264) >= fn_8023659C())
+        if (lbl_805634E8 + *(f32 *)(self + 0x264) >= getActiveTimeSeconds())
             row1Style = 2;
         else
             row1Style = 1;
@@ -3583,13 +3583,13 @@ extern "C" void paintValueRows(u8 *self) {
     }
     s32 row0Art = fn_80211660(0);
     s32 row1Art = fn_80211660(1);
-    f32 nowSlide0 = fn_8023659C();
+    f32 nowSlide0 = getActiveTimeSeconds();
     f32 slideFade0 = lbl_805634A4;
     f32 slideT0 = ((lbl_805634E8 + *(f32 *)(self + 0x260)) - nowSlide0 - lbl_805634A8) / lbl_805634E8;
     slideFade0 = (slideFade0 < slideT0) ? slideFade0 : slideT0;
     slideFade0 = (slideFade0 > lbl_805634A8) ? slideFade0 : lbl_805634A8;
     slide0 = lbl_805634A8 + slideFade0 * lbl_805634C8;
-    f32 nowSlide1 = fn_8023659C();
+    f32 nowSlide1 = getActiveTimeSeconds();
     f32 slideFade1 = lbl_805634A4;
     f32 slideT1 = ((lbl_805634E8 + *(f32 *)(self + 0x264)) - nowSlide1 - lbl_805634A8) / lbl_805634E8;
     slideFade1 = (slideFade1 < slideT1) ? slideFade1 : slideT1;
@@ -3619,7 +3619,7 @@ extern "C" void paintValueRows(u8 *self) {
     s32 color1 = -1;
     ValueSource *source0 = *(ValueSource **)(self + 0x254);
     if (source0 == 0 || source0->isRow0Hidden() == 0) {
-        f32 nowColor = fn_8023659C();
+        f32 nowColor = getActiveTimeSeconds();
         f32 alphaFade = lbl_805634A4;
         f32 alphaT = ((nowColor - *(f32 *)(self + 0x260)) - lbl_805634A8) / lbl_80563504;
         alphaFade = (alphaFade < alphaT) ? alphaFade : alphaT;
@@ -3628,7 +3628,7 @@ extern "C" void paintValueRows(u8 *self) {
     }
     ValueSource *source1 = *(ValueSource **)(self + 0x254);
     if (source1 == 0 || source1->isRow1Hidden() == 0) {
-        f32 nowColor = fn_8023659C();
+        f32 nowColor = getActiveTimeSeconds();
         f32 alphaFade = lbl_805634A4;
         f32 alphaT = ((nowColor - *(f32 *)(self + 0x264)) - lbl_805634A8) / lbl_80563504;
         alphaFade = (alphaFade < alphaT) ? alphaFade : alphaT;
@@ -4768,7 +4768,7 @@ extern "C" void *fn_8021FF34(void *self, void *bounds, s32 type, s32 steps, f32 
     *(s32 *)((u8 *)self + 0x25C) =
         fn_80228F40(*(s32 *)((u8 *)bounds + 8),
                     *(s32 *)((u8 *)bounds + 0xC));
-    timeOffset = fn_8023659C() - lbl_805634E8;
+    timeOffset = getActiveTimeSeconds() - lbl_805634E8;
     *(f32 *)((u8 *)self + 0x264) = timeOffset;
     *(f32 *)((u8 *)self + 0x260) = timeOffset;
     return self;
@@ -4826,7 +4826,7 @@ extern "C" void fn_802200AC(void *arg0) {
     if (mode2 != 0 && *mode2 == *(s32 *)((u8 *)arg0 + 0x25C))
         check = 1;
     if (check != 0) {
-        if (lbl_805634E8 + *(f32 *)((u8 *)arg0 + 0x260) > fn_8023659C())
+        if (lbl_805634E8 + *(f32 *)((u8 *)arg0 + 0x260) > getActiveTimeSeconds())
             enabled = 2;
         else
             enabled = 1;
@@ -4838,20 +4838,20 @@ extern "C" void fn_802200AC(void *arg0) {
     if (mode3 != 0 && *mode3 == *(s32 *)((u8 *)arg0 + 0x25C))
         check2 = 1;
     if (check2 != 0) {
-        if (lbl_805634E8 + *(f32 *)((u8 *)arg0 + 0x264) > fn_8023659C())
+        if (lbl_805634E8 + *(f32 *)((u8 *)arg0 + 0x264) > getActiveTimeSeconds())
             stateB = 2;
         else
             stateB = 1;
     } else {
         stateB = 0;
     }
-    f32 timeA = fn_8023659C();
+    f32 timeA = getActiveTimeSeconds();
     f32 cA = lbl_805634A4;
     f32 tA = ((lbl_805634E8 + *(f32 *)((u8 *)arg0 + 0x260)) - timeA - lbl_805634A8) / lbl_805634E8;
     cA = (cA < tA) ? cA : tA;
     cA = (cA > lbl_805634A8) ? cA : lbl_805634A8;
     height = lbl_805634A8 + cA * lbl_805634C8;
-    f32 timeB = fn_8023659C();
+    f32 timeB = getActiveTimeSeconds();
     f32 cB = lbl_805634A4;
     f32 tB = ((lbl_805634E8 + *(f32 *)((u8 *)arg0 + 0x264)) - timeB - lbl_805634A8) / lbl_805634E8;
     cB = (cB < tB) ? cB : tB;
@@ -4862,7 +4862,7 @@ extern "C" void fn_802200AC(void *arg0) {
     colorA = -1;
     colorB = -1;
     if (scale <= *(f32 *)&lbl_80558DC4) {
-        f32 timeC = fn_8023659C();
+        f32 timeC = getActiveTimeSeconds();
         f32 c = lbl_805634A4;
         f32 t2 = ((timeC - *(f32 *)((u8 *)arg0 + 0x260)) - lbl_805634A8) / lbl_80563504;
         c = (c < t2) ? c : t2;
@@ -4870,7 +4870,7 @@ extern "C" void fn_802200AC(void *arg0) {
         colorA = ((s32)(lbl_80563508 + c * lbl_8056350C) << 24) | 0xFFFFFF;
     }
     if (scale >= lbl_805634A4 - *(f32 *)&lbl_80558DC4) {
-        f32 timeD = fn_8023659C();
+        f32 timeD = getActiveTimeSeconds();
         f32 c = lbl_805634A4;
         f32 t2 = ((timeD - *(f32 *)((u8 *)arg0 + 0x264)) - lbl_805634A8) / lbl_80563504;
         c = (c < t2) ? c : t2;
@@ -4922,7 +4922,7 @@ extern "C" s32 handleValueSliderKey(void *slider, s32 key) {
     case MENU_KEY_RIGHT:
         valuePtr = ((ValueSlider *)slider)->value;
         if (valuePtr != 0 && *valuePtr != ((ValueSlider *)slider)->maxValue) {
-            ((ValueSlider *)slider)->increaseTime = fn_8023659C();
+            ((ValueSlider *)slider)->increaseTime = getActiveTimeSeconds();
             valuePtr = ((ValueSlider *)slider)->value;
             limit = ((ValueSlider *)slider)->maxValue;
             newValue = *valuePtr + ((ValueSlider *)slider)->step;
@@ -4933,7 +4933,7 @@ extern "C" s32 handleValueSliderKey(void *slider, s32 key) {
     case MENU_KEY_LEFT:
         valuePtr = ((ValueSlider *)slider)->value;
         if (valuePtr != 0 && *valuePtr != ((ValueSlider *)slider)->minValue) {
-            ((ValueSlider *)slider)->decreaseTime = fn_8023659C();
+            ((ValueSlider *)slider)->decreaseTime = getActiveTimeSeconds();
             valuePtr = ((ValueSlider *)slider)->value;
             limit = ((ValueSlider *)slider)->minValue;
             newValue = *valuePtr - ((ValueSlider *)slider)->step;
@@ -6189,7 +6189,7 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
     temp_r25 = arg0;
     temp_r3 = *(void **)((u8 *)arg0 + 0x244);
     temp_r31 = *(s32 *)((u8 *)temp_r3 + 8);
-    temp_f1 = ((f32 (*)(void *))fn_8023659C)(arg0);
+    temp_f1 = ((f32 (*)(void *))getActiveTimeSeconds)(arg0);
     temp_f0 = *(f32 *)((u8 *)arg0 + 0x254);
     temp_f0 = -temp_f0;
     temp_f31 = temp_f0 * temp_f1;
@@ -7152,7 +7152,7 @@ extern "C" double sin(double);
 typedef struct IntensityFade {
     u8 header[0x248];  /* the object this is part of, see fn_8022435C */
     s32 mode;          /* 0x248: 0 fades in/out of 0.0, 1 of 0.1 */
-    f32 startTime;     /* 0x24C: fn_8023659C() time the current fade began at */
+    f32 startTime;     /* 0x24C: getActiveTimeSeconds() time the current fade began at */
     u8 pad_250[0x10];
     u8 fadingIn;       /* 0x260: rising towards the wave */
     u8 fadingOut;      /* 0x261: falling towards the resting level */
@@ -7179,13 +7179,13 @@ extern f32 lbl_8056353C, lbl_80563540;
  * the flag once it is within a hair of it.  fn_802192AC then refreshes the
  * links this object drives. */
 /* Advance an intensity fade one frame: ramp or pulse its value toward the mode's resting level in the current mode, then refresh the links this object drives. */ extern "C" void updateIntensityFade(IntensityFade *fade) {
-    if (fn_8023659C() < fade->startTime)
-        fade->startTime = fn_8023659C();
+    if (getActiveTimeSeconds() < fade->startTime)
+        fade->startTime = getActiveTimeSeconds();
     switch (fade->mode) {
     case 0:
         if (fade->fadingIn) {
-            f32 wave = FADE_HALF + FADE_HALF * (f32)sin((f32)(fade->speed+1)*(fn_8023659C()-fade->startTime));
-            f32 ramp = (f32)(fade->speed+1)*(fn_8023659C()-fade->startTime);
+            f32 wave = FADE_HALF + FADE_HALF * (f32)sin((f32)(fade->speed+1)*(getActiveTimeSeconds()-fade->startTime));
+            f32 ramp = (f32)(fade->speed+1)*(getActiveTimeSeconds()-fade->startTime);
             fade->value = ramp < wave ? ramp : wave;
         } else if (fade->fadingOut) {
             if (fade->value < FADE_DONE_0) {
@@ -7193,15 +7193,15 @@ extern f32 lbl_8056353C, lbl_80563540;
                 fade->fadingOut=0;
                 fade->value=end;
             } else {
-                f32 ramp = fade->startValue-(f32)(fade->speed+1)*(fn_8023659C()-fade->startTime);
+                f32 ramp = fade->startValue-(f32)(fade->speed+1)*(getActiveTimeSeconds()-fade->startTime);
                 fade->value=ramp > FADE_OFF ? ramp : FADE_OFF;
             }
         }
         break;
     case 1:
         if (fade->fadingIn) {
-            f32 wave = FADE_SWING_1 + (FADE_IDLE + FADE_SWING_1*(f32)sin((f32)-fade->speed*(fn_8023659C()-fade->startTime)));
-            f32 ramp = FADE_IDLE + (f32)fade->speed*(fn_8023659C()-fade->startTime);
+            f32 wave = FADE_SWING_1 + (FADE_IDLE + FADE_SWING_1*(f32)sin((f32)-fade->speed*(getActiveTimeSeconds()-fade->startTime)));
+            f32 ramp = FADE_IDLE + (f32)fade->speed*(getActiveTimeSeconds()-fade->startTime);
             fade->value=ramp < wave ? ramp : wave;
         } else if (fade->fadingOut) {
             if (fade->value < FADE_DONE_1) {
@@ -7209,7 +7209,7 @@ extern f32 lbl_8056353C, lbl_80563540;
                 fade->fadingOut=0;
                 fade->value=end;
             } else {
-                f32 ramp = fade->startValue-(f32)fade->speed*(fn_8023659C()-fade->startTime);
+                f32 ramp = fade->startValue-(f32)fade->speed*(getActiveTimeSeconds()-fade->startTime);
                 fade->value=ramp > FADE_IDLE ? ramp : FADE_IDLE;
             }
         }
@@ -7238,7 +7238,7 @@ extern "C" void fn_80224864(void *arg0) {
     }
 after_state_update:
     /* Sample current time and refresh cached value from +0x268. */
-    *(f32 *)((u8 *)arg0 + 0x24C) = fn_8023659C();
+    *(f32 *)((u8 *)arg0 + 0x24C) = getActiveTimeSeconds();
     *(f32 *)((u8 *)arg0 + 0x26C) = *(f32 *)((u8 *)arg0 + 0x268);
 }
 
@@ -7545,7 +7545,7 @@ extern f32 lbl_805634E0;
 #define Widget_construct  fn_80218F80  /* base widget ctor: vtable, bounds, flags */
 #define getFontHeight     fn_80232B70  /* font glyph height byte */
 #define debugNew          operatorNewArray  /* tagged heap allocate ("new[]" source) */
-#define activeTime        fn_8023659C  /* accumulated active time, in seconds */
+#define activeTime        getActiveTimeSeconds  /* accumulated active time, in seconds */
 #define packGridId        fn_80228F40  /* (column, row) -> grid element id */
 #define UI_FONT_FILE      lbl_8033DA84 /* "uifnt.gtx" */
 #define BUTTON_INFO_TAG   lbl_8033DAEC /* "button_info": the row table's tag */
@@ -7585,7 +7585,7 @@ typedef struct ScrollList {
     ScrollRowTable *rowTable;  /* 0x244 */
     void           *fontRes;   /* 0x248: text resource, see loadFontTexture */
     s32            drawRows;   /* 0x24C: rows drawn, 1..3 */
-    f32            scrollStart; /* 0x250: fn_8023659C() time the scroll began */
+    f32            scrollStart; /* 0x250: getActiveTimeSeconds() time the scroll began */
     f32            x;          /* 0x254 */
     f32            yCenter;    /* 0x258 */
     f32            rowHeight;  /* 0x25C: one row step */
@@ -7760,7 +7760,7 @@ extern "C" f32 lbl_80563548;
     ScrollList *list = (ScrollList *)arg0;
     if (list->scrollDir == 0)
         return;
-    f32 now = fn_8023659C();
+    f32 now = getActiveTimeSeconds();
     f32 *startTime = &list->scrollStart;
     if (*startTime > now)
         *startTime = now - SCROLL_TWEEN_TIME;
@@ -7836,7 +7836,7 @@ extern "C" void updateScrollListTween(void *);
 #pragma processor 750
 #pragma use_lmw_stmw off
 extern "C" void fn_80225B6C(void *arg0){u8*o=(u8*)arg0;f32 sp68[9];f32 sp44v,sp48v,sp4Cv,sp50v;s32 sp54v;f32 sp58v,sp5Cv,sp60v,sp64v;u8 sp14v[9],sp8v[9];f32 sp20v;s32 sp24v,sp28v,sp2Cv,sp30v,sp34v,sp38v,sp3Cv,sp40v;f32*tab=(f32*)&lbl_802F9EE0;updateScrollListTween(arg0);if(*(u8*)(o+0x1B)==0){
-  f32 *temp;temp = (f32*)(o+0x26C); if((f32)FN8021C18C_ABS((double)*temp)<=*(f32*)&lbl_80558DC4||fn_8023659C()<*(f32*)(o+0x270))*(f32*)(o+0x270)=fn_8023659C();f32 v=lbl_805634A4;f32 t=*(f32*)(o+0x26C)+lbl_80563534*(fn_8023659C()-*(f32*)(o+0x270));v=(v<t)?v:t;v=(v>lbl_8056354C)?v:lbl_8056354C;*(f32*)(o+0x26C)=v;*(f32*)(o+0x270)=fn_8023659C();}else{if((f32)FN8021C18C_ABS((double)(*(f32*)(o+0x26C)-lbl_805634A4))<=*(f32*)&lbl_80558DC4||fn_8023659C()<*(f32*)(o+0x270))*(f32*)(o+0x270)=fn_8023659C();f32 v=lbl_80563550;f32 t=*(f32*)(o+0x26C)-lbl_80563534*(fn_8023659C()-*(f32*)(o+0x270));v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;*(f32*)(o+0x26C)=v;*(f32*)(o+0x270)=fn_8023659C();}f32 f11=*(f32*)(o+0x258);f32 f3=*(f32*)(o+0x25C);f32 f4=lbl_80563534*f3;f32 f2=lbl_80563514*f3;f32 f03=lbl_805634EC*f3;sp44v=tab[5];sp48v=tab[6];sp4Cv=tab[7];sp50v=tab[8];sp54v=*(s32*)&tab[9];sp58v=tab[10];sp5Cv=tab[11];sp60v=tab[12];sp64v=tab[13];sp68[0]=f11+f4;sp68[1]=f11+f2;sp68[2]=f11+f03;sp68[3]=f11+f3;sp68[4]=f11;sp68[5]=f11-f3;sp68[6]=f11-f03;sp68[7]=f11-f2;sp68[8]=f11-f4;{f32 v=lbl_805634A4;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_80563514)/v;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp44v=lbl_805634A8+v*lbl_80563504;}{f32 v=lbl_805634A4;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_805634EC)/v;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp48v=lbl_805634A8+v*lbl_80563504;}{f32 v=lbl_805634A4;f32 t=((f32)*(volatile s32*)(o+0x24C)-v)*lbl_805634C4;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp4Cv=lbl_805634A8+v*lbl_80563554;}{f32 v=lbl_805634A4;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_805634A8)/lbl_80563514;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp50v=lbl_805634A8+v*lbl_80563558;}sp54v=*(s32*)&tab[9];{f32 v=lbl_805634A4;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_805634A8)/lbl_80563514;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp58v=lbl_805634A8+v*lbl_80563558;}{f32 v=lbl_805634A4;f32 t=((f32)*(volatile s32*)(o+0x24C)-v)*lbl_805634C4;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp5Cv=lbl_805634A8+v*lbl_80563554;}{f32 v=lbl_805634A4;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_805634EC)/v;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp60v=lbl_805634A8+v*lbl_80563504;}{f32 v=lbl_805634A4;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_80563514)/v;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp64v=lbl_805634A8+v*lbl_80563504;}u8*srcTable=(u8*)&lbl_802F9EE0+0x38;u8*srcTable2=(u8*)&lbl_802F9EE0+0x44;for(s32 i=0;i<9;i++){sp14v[i]=srcTable[i];sp8v[i]=srcTable2[i];}sp20v=*(f32*)((u8*)&lbl_802F9EE0+0x50);sp24v=*(s32*)((u8*)&lbl_802F9EE0+0x54);sp28v=*(s32*)((u8*)&lbl_802F9EE0+0x58);sp2Cv=*(s32*)((u8*)&lbl_802F9EE0+0x5C);sp30v=*(s32*)((u8*)&lbl_802F9EE0+0x60);sp34v=*(s32*)((u8*)&lbl_802F9EE0+0x64);sp38v=*(s32*)((u8*)&lbl_802F9EE0+0x68);sp3Cv=*(s32*)((u8*)&lbl_802F9EE0+0x6C);sp40v=*(s32*)((u8*)&lbl_802F9EE0+0x70);s32 swapped=0;if(*(s32**)(o+0x27C)!=0&&*(s32*)(o+0x280)!=**(s32**)(o+0x27C))swapped=1;u8*useC=swapped?sp8v:sp14v;f32*useB=swapped?&sp20v:&sp44v;s32 r14=0,r20=0;for(;r14<*(s32*)((u8*)*(void**)(o+0x244)+8);r14++,r20+=0xC){f32 v=*(f32*)((u8*)*(void**)(o+0x278)+r20);if((f32)FN8021C18C_ABS((double)(v-*(f32*)(o+0x258)))<=lbl_805634C4+lbl_80563514* *(f32*)(o+0x25C)){s32 i=0,r6=0,r5=0;f32 f2=lbl_805634A8,f4=lbl_805634A8;for(;i<9;i++){if(v<=sp68[i]&&v>sp68[i+1]){r6=useC[i];f4=useB[i];f2=useB[i+1];r5=useC[i+1];break;}}f32 ratio=(f32)FN8021C18C_ABS((double)(v-sp68[i]))/(f32)FN8021C18C_ABS((double)(sp68[i+1]-sp68[i]));f32 f26=f4+ratio*(f2-f4);ratio=(ratio<lbl_805634A4)?lbl_805634A4:ratio;ratio=(ratio>lbl_805634A8)?ratio:lbl_805634A8;s32 t21=(s32)((f32)r6+ratio*((f32)r5-(f32)r6));s32 t5=0xFF-(u8)t21;s32 packed=((t5<<8)&0xFF00)|((t5<<16)&0xFF0000)|(t5&0xFF)|(((s32)(lbl_80563508*f26))<<24);fn_8022DC68((void*)r14,t5);fn_80233600((u8*)*(void**)(o+0x248),0,packed,0xC,lbl_80563508+*(f32*)(o+0x254),v-lbl_80563508,lbl_805634A8);fn_8022DC68(*(void**)(o+0x244),r14);s32 packed2=((t21<<8)&0xFF00)|((t21<<16)&0xFF0000)|(t21&0xFF)|(((s32)(lbl_80563508*f26))<<24);fn_80233600((u8*)*(void**)(o+0x248),0,packed2,0xC,*(f32*)(o+0x254),v,lbl_805634A8);}}}
+  f32 *temp;temp = (f32*)(o+0x26C); if((f32)FN8021C18C_ABS((double)*temp)<=*(f32*)&lbl_80558DC4||getActiveTimeSeconds()<*(f32*)(o+0x270))*(f32*)(o+0x270)=getActiveTimeSeconds();f32 v=lbl_805634A4;f32 t=*(f32*)(o+0x26C)+lbl_80563534*(getActiveTimeSeconds()-*(f32*)(o+0x270));v=(v<t)?v:t;v=(v>lbl_8056354C)?v:lbl_8056354C;*(f32*)(o+0x26C)=v;*(f32*)(o+0x270)=getActiveTimeSeconds();}else{if((f32)FN8021C18C_ABS((double)(*(f32*)(o+0x26C)-lbl_805634A4))<=*(f32*)&lbl_80558DC4||getActiveTimeSeconds()<*(f32*)(o+0x270))*(f32*)(o+0x270)=getActiveTimeSeconds();f32 v=lbl_80563550;f32 t=*(f32*)(o+0x26C)-lbl_80563534*(getActiveTimeSeconds()-*(f32*)(o+0x270));v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;*(f32*)(o+0x26C)=v;*(f32*)(o+0x270)=getActiveTimeSeconds();}f32 f11=*(f32*)(o+0x258);f32 f3=*(f32*)(o+0x25C);f32 f4=lbl_80563534*f3;f32 f2=lbl_80563514*f3;f32 f03=lbl_805634EC*f3;sp44v=tab[5];sp48v=tab[6];sp4Cv=tab[7];sp50v=tab[8];sp54v=*(s32*)&tab[9];sp58v=tab[10];sp5Cv=tab[11];sp60v=tab[12];sp64v=tab[13];sp68[0]=f11+f4;sp68[1]=f11+f2;sp68[2]=f11+f03;sp68[3]=f11+f3;sp68[4]=f11;sp68[5]=f11-f3;sp68[6]=f11-f03;sp68[7]=f11-f2;sp68[8]=f11-f4;{f32 v=lbl_805634A4;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_80563514)/v;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp44v=lbl_805634A8+v*lbl_80563504;}{f32 v=lbl_805634A4;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_805634EC)/v;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp48v=lbl_805634A8+v*lbl_80563504;}{f32 v=lbl_805634A4;f32 t=((f32)*(volatile s32*)(o+0x24C)-v)*lbl_805634C4;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp4Cv=lbl_805634A8+v*lbl_80563554;}{f32 v=lbl_805634A4;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_805634A8)/lbl_80563514;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp50v=lbl_805634A8+v*lbl_80563558;}sp54v=*(s32*)&tab[9];{f32 v=lbl_805634A4;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_805634A8)/lbl_80563514;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp58v=lbl_805634A8+v*lbl_80563558;}{f32 v=lbl_805634A4;f32 t=((f32)*(volatile s32*)(o+0x24C)-v)*lbl_805634C4;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp5Cv=lbl_805634A8+v*lbl_80563554;}{f32 v=lbl_805634A4;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_805634EC)/v;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp60v=lbl_805634A8+v*lbl_80563504;}{f32 v=lbl_805634A4;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_80563514)/v;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp64v=lbl_805634A8+v*lbl_80563504;}u8*srcTable=(u8*)&lbl_802F9EE0+0x38;u8*srcTable2=(u8*)&lbl_802F9EE0+0x44;for(s32 i=0;i<9;i++){sp14v[i]=srcTable[i];sp8v[i]=srcTable2[i];}sp20v=*(f32*)((u8*)&lbl_802F9EE0+0x50);sp24v=*(s32*)((u8*)&lbl_802F9EE0+0x54);sp28v=*(s32*)((u8*)&lbl_802F9EE0+0x58);sp2Cv=*(s32*)((u8*)&lbl_802F9EE0+0x5C);sp30v=*(s32*)((u8*)&lbl_802F9EE0+0x60);sp34v=*(s32*)((u8*)&lbl_802F9EE0+0x64);sp38v=*(s32*)((u8*)&lbl_802F9EE0+0x68);sp3Cv=*(s32*)((u8*)&lbl_802F9EE0+0x6C);sp40v=*(s32*)((u8*)&lbl_802F9EE0+0x70);s32 swapped=0;if(*(s32**)(o+0x27C)!=0&&*(s32*)(o+0x280)!=**(s32**)(o+0x27C))swapped=1;u8*useC=swapped?sp8v:sp14v;f32*useB=swapped?&sp20v:&sp44v;s32 r14=0,r20=0;for(;r14<*(s32*)((u8*)*(void**)(o+0x244)+8);r14++,r20+=0xC){f32 v=*(f32*)((u8*)*(void**)(o+0x278)+r20);if((f32)FN8021C18C_ABS((double)(v-*(f32*)(o+0x258)))<=lbl_805634C4+lbl_80563514* *(f32*)(o+0x25C)){s32 i=0,r6=0,r5=0;f32 f2=lbl_805634A8,f4=lbl_805634A8;for(;i<9;i++){if(v<=sp68[i]&&v>sp68[i+1]){r6=useC[i];f4=useB[i];f2=useB[i+1];r5=useC[i+1];break;}}f32 ratio=(f32)FN8021C18C_ABS((double)(v-sp68[i]))/(f32)FN8021C18C_ABS((double)(sp68[i+1]-sp68[i]));f32 f26=f4+ratio*(f2-f4);ratio=(ratio<lbl_805634A4)?lbl_805634A4:ratio;ratio=(ratio>lbl_805634A8)?ratio:lbl_805634A8;s32 t21=(s32)((f32)r6+ratio*((f32)r5-(f32)r6));s32 t5=0xFF-(u8)t21;s32 packed=((t5<<8)&0xFF00)|((t5<<16)&0xFF0000)|(t5&0xFF)|(((s32)(lbl_80563508*f26))<<24);fn_8022DC68((void*)r14,t5);fn_80233600((u8*)*(void**)(o+0x248),0,packed,0xC,lbl_80563508+*(f32*)(o+0x254),v-lbl_80563508,lbl_805634A8);fn_8022DC68(*(void**)(o+0x244),r14);s32 packed2=((t21<<8)&0xFF00)|((t21<<16)&0xFF0000)|(t21&0xFF)|(((s32)(lbl_80563508*f26))<<24);fn_80233600((u8*)*(void**)(o+0x248),0,packed2,0xC,*(f32*)(o+0x254),v,lbl_805634A8);}}}
 #pragma pop
 extern "C" s32 fn_80217C4C(s32);
 extern "C" s32 fn_80217D84(s32);
@@ -8105,7 +8105,7 @@ extern "C" extern f64 lbl_805634B8;
 extern "C" void fn_80226B6C(void *arg0) {
     u8 *p = (u8 *)arg0;
     u8 scratch[0x78];
-    f32 now = fn_8023659C();
+    f32 now = getActiveTimeSeconds();
     f32 scale;
     volatile f32 *matrix = (volatile f32 *)*(void **)(p + 0x248);
     f32 zero;
@@ -8315,7 +8315,7 @@ extern "C" void fn_80227044(void *arg0, f32 x, f32 y, f32 z) {
 #define ReportError              Abend_Log
 #define NoTextureMsg             lbl_8033DC20 /* "Widget: ColorBackground can't find texture" */
 #define FadeTime_divisor         lbl_805634C8 /* 10.0f: descriptor count -> seconds */
-#define Time_inSeconds           fn_8023659C
+#define Time_inSeconds           getActiveTimeSeconds
 #define UiMatrix_identity        fn_8022EE9C
     u8 *self = (u8 *)widgetMem;
     u8 *widgetDesc = (u8 *)descriptor;
@@ -8397,7 +8397,7 @@ extern "C" void fn_802272D4(void *arg0) {
     RotV3 v;
     RotV3 r;
     RotV3 t;
-    f32 now = fn_8023659C();
+    f32 now = getActiveTimeSeconds();
     s32 id = *(s32 *)(p + 0x254);
     if (id != -2 && id != -1) {
         f32 d = (now - *(f32 *)(p + 0x25C)) / *(f32 *)(p + 0x258);

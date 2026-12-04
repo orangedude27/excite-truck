@@ -897,7 +897,7 @@ unsigned int fn_8022BC30(unsigned int arg0, unsigned int arg1, float farg0)
   }
 }
 extern double fn_8002EFB4(float arg0, double arg1);
-extern float fn_8023659C(void);
+extern float getActiveTimeSeconds(void);
 extern float getPictureWidth(int arg0, int arg1);
 extern float getPictureHeight(int arg0, int arg1);
 extern int gxGetImageFrameCount();
@@ -990,7 +990,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
     i25 = -1;
     if ((unsigned int)(i28 - 5) <= 1U) {
         f2v = lbl_80563588;
-        if ((float)fn_8002EFB4(lbl_805635A8 * fn_8023659C(), lbl_805635B0) < lbl_805635B8) {
+        if ((float)fn_8002EFB4(lbl_805635A8 * getActiveTimeSeconds(), lbl_805635B0) < lbl_805635B8) {
             f2v = lbl_80563588 - (float)sin();
         }
         if (i26 != 0) {
