@@ -117,9 +117,7 @@ void fn_80292618(void) {
 
 /* Empty the global chunk cache. */
 void fn_8029261C(void) {
-#define gChunkCache lbl_804B4168
-    fn_80292EB4(gChunkCache);
-#undef gChunkCache
+    fn_80292EB4(lbl_804B4168);
 }
 
 #pragma cplusplus on
