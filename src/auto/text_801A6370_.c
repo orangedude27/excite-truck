@@ -10,7 +10,7 @@ extern char lbl_80333CA8[];
 extern char lbl_80333CB8[];
 extern int lbl_8055E3C4;
 extern float lbl_80562434;
-extern int fn_801E89EC(void);
+extern int getRacePhase(void);
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((char *)(expr) + (offset)))
 
@@ -257,7 +257,7 @@ char *__repair_addr;
         ret = 0;
 __repair_addr = (char *)((char *)arg0 + 0x277C);
 
-        if (fn_801E89EC() == 1 && ((int)KERNEL_GetTimeMs() - *(int *)(__repair_addr) > 0x7D0)) {
+        if (getRacePhase() == 1 && ((int)KERNEL_GetTimeMs() - *(int *)(__repair_addr) > 0x7D0)) {
             ret = 1;
         }
     }

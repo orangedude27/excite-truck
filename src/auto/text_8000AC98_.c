@@ -886,7 +886,7 @@ check:
     if (*(void (**)(void))((char *)lbl_8055D3D0 + 8))
         (*(void (**)(void))((char *)lbl_8055D3D0 + 8))();
     GameLoop_handleHomeAndKeys();
-    if (fn_801E89EC() == 3) {
+    if (getRacePhase() == 3) {
         ((void (*)(char *, ...))Abend_Log)(lbl_802FBFDC);
         lbl_8055D3D4 = 0;
     } else if (fn_8012742C() != 0) {

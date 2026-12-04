@@ -779,7 +779,7 @@ extern s32 fn_801E7E34(void);
 extern s32 fn_801E866C(s32);
 extern void fn_801E87A8(void);
 extern s32 fn_801E89C8(s32);
-extern s32 fn_801E89EC(void);
+extern s32 getRacePhase(void);
 extern s32 fn_8026B0C0(s32);
 extern s32 fn_8027AA48(void *, f32, f32);
 #pragma push
@@ -931,7 +931,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
                 if ((gSession->hudMask & (HUD_LAPWARN | HUD_RESETWARN)) && fn_800151DC(overlay) != 0) {
                     warning = 1;
                 }
-                if (fn_801E89EC() == 1 && warning == 0) {
+                if (getRacePhase() == 1 && warning == 0) {
                     ((s32 (*)(void *))fn_80016214)(overlay);
                 }
             }

@@ -1045,11 +1045,11 @@ long fn_801E89C8(long playerIndex) {
 
 extern void *lbl_8055AF08;
 /* Return the global race/game phase state lbl_8055AF08 (set via fn_801E89F4): 0 before start, 1 racing, 3 finishing. */
-void* fn_801E89EC(void) {
+void* getRacePhase(void) {
     return lbl_8055AF08;
 }
 
-/* Set the global race/game phase state lbl_8055AF08 (paired with the fn_801E89EC getter):
+/* Set the global race/game phase state lbl_8055AF08 (paired with the getRacePhase getter):
  * 0 before start, 1 racing, 3 finishing. */
 void fn_801E89F4(void *phase) {
     lbl_8055AF08 = phase;

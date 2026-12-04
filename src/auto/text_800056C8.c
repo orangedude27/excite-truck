@@ -279,7 +279,7 @@ extern "C" void selectPlayerHudOverlays(void) {
 extern "C" s32 drawAllPlayerHuds(void) {
     extern s32 fn_801E85A4(void);                            /* viewports on screen */
     extern void fn_801E88B4(s32 *, s32 *, s32 *, s32 *, s32); /* one player's viewport rect */
-    extern s32 fn_801E89EC(void);          /* race phase: 0 before start, 1 racing, 3 finishing */
+    extern s32 getRacePhase(void);          /* race phase: 0 before start, 1 racing, 3 finishing */
     extern s32 DrawList_saveViewport(void *, s32, s32, s32, s32);  /* save the viewport, set a new one */
     extern s32 DrawList_restoreViewport(void *, s32);                 /* put a saved viewport back */
     extern s32 Sound_isActive(void);          /* audio-active flag; result unused here */
@@ -321,7 +321,7 @@ extern "C" s32 drawAllPlayerHuds(void) {
         }
         DrawList_saveViewport(savedViewportRect, viewportRect[3], viewportRect[2], viewportRect[1], viewportRect[0]);
         overlay->update();
-        if (fn_801E89EC() != 3) {
+        if (getRacePhase() != 3) {
             Sound_isActive();
             if (overlay->ownsScreen() == 0 || playerIndex == 0)
                 overlay->updateOnce();
@@ -339,7 +339,7 @@ extern "C" s32 drawAllPlayerHuds(void) {
         fn_80010EC8();
         DrawList_saveViewport(savedFullScreenRect, 0, 0, sScreenWidth, sScreenHeight);
         overlay->update();
-        if (fn_801E89EC() != 3) {
+        if (getRacePhase() != 3) {
             Sound_isActive();
             overlay->updateForPlayer(playerIndex);
         }

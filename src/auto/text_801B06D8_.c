@@ -1554,7 +1554,7 @@ void updateGreenFlag(void) {
     if (fn_801769F8() != 0) {
         return;
     }
-    state = fn_801E89EC();
+    state = getRacePhase();
     currentTime = sCurrentGameTime;
     if (sDeadlineArmed && currentTime >= sDeadline) {
         if (state == 0) {
@@ -1909,7 +1909,7 @@ s32 fn_801B2C70(void *outTable) {
     return 1;
 }
 #pragma opt_propagation reset
-extern int fn_801E89EC();
+extern int getRacePhase();
 typedef struct { u32 a, b; } WordPair_801B2D28;
 #pragma cplusplus on
 extern "C" s32 fn_801B2F40(s32);
@@ -1973,7 +1973,7 @@ extern "C" void fillRaceStateSnapshot(void *raceState) {
         ++deityIndex;
     }
 
-    if (fn_801E89EC() == 0) {
+    if (getRacePhase() == 0) {
         if (sDeadlineArmed != 0) {
             f32 end;
             f32 start;
