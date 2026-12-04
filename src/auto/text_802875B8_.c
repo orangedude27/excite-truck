@@ -55,7 +55,7 @@ typedef float f32;
 extern void fn_802885C0(void);
 extern void sortCarsByPlayerDistance(void);
 extern void fn_802887EC(void);
-extern f32 lbl_80564268;
+extern f32 sDistanceSortScale;
 extern f32 lbl_80564248;
 extern f32 lbl_80564250;
 #define RNG_SCALE lbl_80564250 /* 0x1FFFF: normalises a 17-bit RNG sample to [0,1] */
@@ -882,7 +882,7 @@ void fn_802885C0(void) {}
 #pragma push
 #pragma scheduling off
 s32 CompareCarDistanceRecords(void *arg0, void *arg1) {
-    return (s32)(lbl_80564268 * (*(f32 *)((u8 *)arg0 + 8) - *(f32 *)((u8 *)arg1 + 8)));
+    return (s32)(sDistanceSortScale * (*(f32 *)((u8 *)arg0 + 8) - *(f32 *)((u8 *)arg1 + 8)));
 }
 
 extern s32 GetRacerCount(void);
