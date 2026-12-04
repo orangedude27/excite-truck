@@ -559,7 +559,7 @@ extern "C" void VFiPFDIR_FinalizeAllDirs(u8 *);
 extern "C" void VFiPFFILE_FinalizeAllFiles(u8 *);
 extern "C" s32 vfClearRootDirectory(void *);
 extern "C" s32 VFiPFCACHE_WriteData(s32, void *, s32, u16, u32, u32 *, u32);
-extern "C" void fn_800A52A0(void *, const void *);
+extern "C" void vfSetVolumeName(void *, const void *);
 extern "C" s32 fn_800A98B8(void *arg0, s32 arg1, s32 arg2, void *arg3);
 extern "C" s32 fn_800A95B4(void *arg0);
 extern "C" s32 fn_800AF574(void *arg0);
@@ -4436,7 +4436,7 @@ extern "C" s32 vfFinishFormat(void *arg0) {
 finish:
     result = (s32)lbl_803D2140;
     fn_800B77C0((void *)(result + 0x64));
-    fn_800A52A0(arg0, lbl_8031B168);
+    vfSetVolumeName(arg0, lbl_8031B168);
     fn_800B783C((void *)(result + 0x64));
     return 0;
 }
@@ -27006,7 +27006,7 @@ extern "C" s32 VFiPFSTR_StrNCmp(s32 arg0_, const void *arg1_, s32 arg2_, s32 arg
 }
 
 extern "C" void VFipf_memcpy(void *, const void *, u32);
-extern "C" void fn_800A52A0(void *volume, const void *name) {
+extern "C" void vfSetVolumeName(void *volume, const void *name) {
     /* Set a volume's name: copy at most 11 bytes, then NUL-terminate at byte 12. */
     VFipf_memcpy(VF_VOLUME(volume)->name, name, 0xB);
     VF_VOLUME(volume)->name[0xB] = 0;
