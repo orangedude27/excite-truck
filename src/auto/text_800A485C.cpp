@@ -15404,41 +15404,47 @@ extern "C" void fn_800BD970(s32 arg0, s32 arg1, s8 arg2, s32 arg3, s32 *arg4) {
 #pragma push
 #pragma scheduling 750
 extern "C" s16 fn_800BDD7C(s32 arg0, s32 arg1, s32 *arg2) {
-    u32 value = ((s32 (*)(s32, s32, s32, s32 *))fn_800BDE18)(arg0, arg1, 0xC, arg2);
-    while ((value & 0xFFFFU) != 0xFFFU) {
-        value = (value * 2) & 0xFFFEU;
-        value |= ((s32 (*)(s32, s32, s32, s32 *))fn_800BDE18)(arg0, arg1, 1, arg2);
+    u16 value = ((u16 (*)(s32, s32, s32, s32 *))fn_800BDE18)(arg0, arg1, 0xC, arg2);
+    while (value != 0xFFF) {
+        value = (value * 2) & 0xFFFE;
+        value |= ((u16 (*)(s32, s32, s32, s32 *))fn_800BDE18)(arg0, arg1, 1, arg2);
         if (*arg2 > 0x3FFF)
             return 0;
     }
     return 1;
 }
 #pragma pop
-extern "C" s16 fn_800BDE18(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
-    register s32 remaining = arg2;
-    s32 take;
-    s32 bitsInByte;
-    s32 position = *arg3;
-    s32 piece;
-    s16 result = 0;
-    u8 *data = (u8 *)arg1 + (position >> 3);
-    bitsInByte = 8 - (position & 7);
-    while (remaining > 0) {
-        if (bitsInByte == 0) {
-            bitsInByte = 8;
-            data++;
-        }
-        take = bitsInByte;
-        if ((u32)remaining < (u32)bitsInByte)
-            take = remaining;
-        piece = data[0] & lbl_802F3408[bitsInByte];
-        piece >>= bitsInByte - take;
-        result = (s16)(result | (piece << (remaining - take)));
-        bitsInByte -= take;
-        remaining -= take;
+extern "C" s16 fn_800BDE18(s32 arg0, s32 arg1, s32 arg2, s32 *arg3)
+{
+  s32 remaining = arg2;
+  s32 take;
+  s32 bitsInByte;
+  s32 position = *arg3;
+  s32 piece;
+  s16 result = 0;
+  u8 *data = ((u8 *) arg1) + (position >> 3);
+  bitsInByte = 8 - (position & 7);
+  while (remaining > 0)
+  {
+    if (bitsInByte == 0)
+    {
+      bitsInByte = 8;
+      data++;
     }
-    *arg3 += arg2;
-    return result;
+    take = bitsInByte;
+    if (((u32) remaining) < ((u32) bitsInByte))
+    {
+      take = remaining;
+    }
+    piece = lbl_802F3408[bitsInByte] & data[0];
+    piece >>= bitsInByte - take;
+    result = (s16) (result | (piece << (remaining - take)));
+    bitsInByte -= take;
+    remaining -= take;
+  }
+
+  *arg3 += arg2;
+  return result;
 }
 
 extern "C" u8 lbl_802F3408[];
@@ -15847,7 +15853,6 @@ extern "C" void fn_800BEDE0(VFiPFCard *card, void *info) {
 }
 
 extern "C" s16 fn_800BDD7C(s32, s32, s32 *); /* scan a bit stream for its 0xFFF sync word */
-extern "C" s16 fn_800BDE18(s32, s32, s32, s32 *); /* read bits from a bit stream, advancing the bit position */
 /* Stream sizes indexed by [sampling frequency (unk1c)][bitrate index from the
  * header]; entries 0 and 15 are unused.  The first table is for a full-rate
  * stream, the second for the half-rate one (unk4). */
