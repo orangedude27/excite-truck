@@ -793,7 +793,7 @@ void fn_801ED2D0(void *arg0) {
     } while (i < 4);
 }
 
-extern long fn_801E8954(long);
+extern long GetPlayerEntryFlag(long);
 extern long fn_801E897C(long);
 extern void fn_801F1378(void *, void *, float);
 extern void fn_801EDD68(void *);
@@ -801,13 +801,13 @@ extern unsigned char lbl_8055EBC4;
 #pragma push
 #pragma dont_inline on
 /* Draw pass of the vehicle this object renders, for the player that was picked
- * out of the four: the two player mode flags (fn_801E8954 / fn_801E897C, bits 0
+ * out of the four: the two player mode flags (GetPlayerEntryFlag / fn_801E897C, bits 0
  * and 1 of the player entry's flag word) decide between submitting the
  * vehicle's parts, or dropping them and rebuilding the four wheel instances.
  * In both cases the wheels are pinned to a fixed level of detail here rather
  * than having theirs chosen by distance. */
 void fn_801ED354(void *vehicleRender) {
-    if (fn_801E8954(-1) != 0) {
+    if (GetPlayerEntryFlag(-1) != 0) {
         /* The player's vehicle: hand its parts in, then submit them. */
         fn_801ECF58(vehicleRender);
         drawVehicleParts(vehicleRender);

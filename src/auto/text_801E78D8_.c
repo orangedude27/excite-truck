@@ -1009,7 +1009,7 @@ float fn_801E88F0(long playerIndex) {
     return *(float *)(playerBase + 0x38) * ((float *)scaleWords)[scaleIndex];
 }
 #pragma scheduling on
-long fn_801E8954(long playerIndex) {
+long GetPlayerEntryFlag(long playerIndex) {
     /* Return flag bit 0 of the player's 0x38-byte entry (negative selects the current player). */
     if (playerIndex < 0) playerIndex = (long)lbl_8055AF0C;
     return (*(unsigned long *)(lbl_80487D00 + playerIndex * 0x38 + 0x30)) & 1;

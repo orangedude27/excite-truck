@@ -889,7 +889,7 @@ extern s32 fn_801E85A4(void);
 extern void *fn_801E8718(s32);
 extern s32 GetPlayerCarIndex(s32);
 extern f32 fn_801E88F0(s32);
-extern s32 fn_801E8954(s32);
+extern s32 GetPlayerEntryFlag(s32);
 extern f32 PSVECSquareDistance(void *, void *);
 extern u8 sCarDistanceRecords[];
 extern s32 fn_802885C4(void *, void *);
@@ -961,7 +961,7 @@ void sortCarsByPlayerDistance(void)
     scaleSquared = scale * scale;
     distance = PSVECSquareDistance(currentVector, &local[0].vecpair);
     best = distance * scaleSquared;
-    flag = (i != ids[0]) || (fn_801E8954(0) != 0);
+    flag = (i != ids[0]) || (GetPlayerEntryFlag(0) != 0);
     other = &local[1];
     otherId = ids + 1;
     j = 1;
@@ -972,7 +972,7 @@ void sortCarsByPlayerDistance(void)
       distance = PSVECSquareDistance(currentVector, &other->vecpair);
       candidate = distance * scaleSquared;
       best = (best < candidate) ? (best) : (candidate);
-      flag = (i != (*otherId)) || (fn_801E8954(j) != 0);
+      flag = (i != (*otherId)) || (GetPlayerEntryFlag(j) != 0);
       other++;
       otherId++;
       j++;
