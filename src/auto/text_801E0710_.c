@@ -595,8 +595,6 @@ static inline void fn_801E1250_check(u8 *p, s32 arg0, s8 arg1) {
     if (arg0 == *(s32 *)(p + 0x24)) *(p + 0x28) = arg1;
 }
 
-#pragma push
-#pragma peephole off
 void fn_801E1250(s32 arg0, s8 arg1) {
     u8 *p = (u8 *)lbl_8055EA10;
     if (!p) return;
