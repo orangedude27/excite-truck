@@ -49,7 +49,7 @@ extern void Abend_Panic(const char *, s32, s32);
 extern char lbl_80335BD8[];
 extern void fn_801B196C(s32, s32);
 extern void fn_801B18B8();
-extern void fn_801E89F4(s32);
+extern void setRacePhase(s32);
 extern f32 lbl_805625B8;
 extern f32 lbl_80562618;
 extern void fn_8018A08C(void);
@@ -1531,7 +1531,7 @@ void fn_801B234C(f32 deadline) {
 
 void fn_801B235C(void) {
     /* Set the global race/game phase to 3 (finishing). */
-    fn_801E89F4(3);
+    setRacePhase(3);
 }
 
 extern s32 sRaceActiveFlag;
@@ -1554,11 +1554,11 @@ void updateGreenFlag(void) {
     if (fn_801769F8() != 0) {
         return;
     }
-    state = getRacePhase();
+    state = fn_801E89EC();
     currentTime = sCurrentGameTime;
     if (sDeadlineArmed && currentTime >= sDeadline) {
         if (state == 0) {
-            fn_801E89F4(1);
+            setRacePhase(1);
             for (entryIndex = 0, entryOffset = 0; entryIndex < (s32)sDeitySlotCount; entryOffset += 0x80, entryIndex++) {
                 entry = (u8 *)sDeitySlotTable + entryOffset;
                 fn_8018B0D0(*(s32 *)((u8 *)entry + 0x5C), 2);
@@ -1789,7 +1789,7 @@ extern "C" void fn_801B2910(void) {
     s32 *p;
 
     sDeadlineArmed = 0;
-    fn_801E89F4(0);
+    setRacePhase(0);
     *(s32 *)((u8 *)&lbl_80435BE8 + 0x40) = 0;
     for (i = 0, j = 0; i < (s32)sDeitySlotCount; j += 0x80, i++) {
         ((Obj *)((u8 *)sDeitySlotTable + j))->v0();
@@ -1909,7 +1909,7 @@ s32 fn_801B2C70(void *outTable) {
     return 1;
 }
 #pragma opt_propagation reset
-extern int getRacePhase();
+extern int fn_801E89EC();
 typedef struct { u32 a, b; } WordPair_801B2D28;
 #pragma cplusplus on
 extern "C" s32 fn_801B2F40(s32);
@@ -1973,7 +1973,7 @@ extern "C" void fillRaceStateSnapshot(void *raceState) {
         ++deityIndex;
     }
 
-    if (getRacePhase() == 0) {
+    if (fn_801E89EC() == 0) {
         if (sDeadlineArmed != 0) {
             f32 end;
             f32 start;
