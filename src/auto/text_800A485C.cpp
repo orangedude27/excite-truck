@@ -14055,7 +14055,7 @@ extern "C" s32 fn_800BA238(s32 arg0) {
 }
 
 extern "C" s32 fn_800BA874(u32 *, u16 *);
-extern "C" s32 fn_800BA290(s32 arg0, u32 *arg1) {
+extern "C" s32 getSdCardInfo(s32 arg0, u32 *arg1) {
     /* Query SD device state/capacity into arg1, validating device presence and readiness; returns 0 on success or an error/status code. */
     u32 statusFlags;
     s32 result;
