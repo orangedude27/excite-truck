@@ -1200,22 +1200,16 @@ void fn_802CFFA4(unsigned short blendMode) {
 #pragma scheduling on
 void fn_802CFFAC(int arg0, int arg1, int arg2)
 {
-  volatile unsigned char spB;
-  volatile unsigned char spA;
-  volatile unsigned char sp8;
-  volatile unsigned char sp9;
-  unsigned long packed;
-  volatile unsigned long long b3;
-  packed = gxPackRGBA(arg0, arg1, arg2, 0);
-  spB = (unsigned char) packed;
-  sp9 = (unsigned char) (packed >> 16);
-  b3 = (unsigned char) (packed >> 8);
-  gGxFogState[1] = (sp8 = (unsigned char) (packed >> 24));
-  gGxFogState[2] = sp9;
-  gGxFogState[3] = b3;
-  gGxFogState[4] = (unsigned char) packed;
-  gGxFogState[0x1C] = 1;
-  spA = b3;
+    typedef struct { unsigned char r, g, b, a; } Color4;
+    extern unsigned long fn_802CE9FC(unsigned long);
+    extern unsigned char lbl_804C97B0[];
+    Color4 c;
+    c = ((Color4 (*)(int, int, int, int))fn_802CE9FC)(arg0, arg1, arg2, 0);
+    lbl_804C97B0[1] = c.r;
+    lbl_804C97B0[2] = c.g;
+    lbl_804C97B0[3] = c.b;
+    lbl_804C97B0[4] = c.a;
+    lbl_804C97B0[0x1C] = 1;
 }
 /* Set up a float interpolation in the GX state block (start +8, step +0x10, per-step increment +0xC), active only when |delta| exceeds the jitter threshold. */
 void fn_802D0014(float startValue, float endValue, float delta) {
