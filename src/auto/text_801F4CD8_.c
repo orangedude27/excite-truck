@@ -1403,7 +1403,7 @@ extern int fn_801F4ECC(void *);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_801F6F3C(void *arg0, int arg1, int arg2, void *arg3, int arg4) {
+extern "C" void addNonUniformFabric(void *arg0, int arg1, int arg2, void *arg3, int arg4) {
     class DummyDispatch {
     public:
         virtual void d0();
@@ -1790,7 +1790,7 @@ void fn_801F75A4(void *arg0, void *arg1, void *arg2, int arg3) {
             }
         }
     } else {
-        fn_801F6F3C(lbl_8055EC14, (int)sp8, (int)temp_r29, temp_r30, arg3);
+        addNonUniformFabric(lbl_8055EC14, (int)sp8, (int)temp_r29, temp_r30, arg3);
         if (arg2 != 0 && lbl_8055EC20 == 0) {
             allocated = (void **)operatorNew(4, data + 0x254);
             copy4 = allocated;
