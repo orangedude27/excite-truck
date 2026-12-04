@@ -7527,6 +7527,66 @@ extern "C" u8 lbl_8033E140[];
                                         * deleting destructor is slot 0x8 */
 extern f32 lbl_80563544;
 extern f32 lbl_805634E0;
+
+/* Local names for the generated symbols the scrolling-list constructor uses. */
+#define Widget_construct  fn_80218F80  /* base widget ctor: vtable, bounds, flags */
+#define getFontHeight     fn_80232B70  /* font glyph height byte */
+#define debugNew          fn_8012850C  /* tagged heap allocate ("new[]" source) */
+#define activeTime        fn_8023659C  /* accumulated active time, in seconds */
+#define packGridId        fn_80228F40  /* (column, row) -> grid element id */
+#define UI_FONT_FILE      lbl_8033DA84 /* "uifnt.gtx" */
+#define BUTTON_INFO_TAG   lbl_8033DAEC /* "button_info": the row table's tag */
+
+/* The row table the scrolling list walks (built elsewhere; fn_8022553C reads its
+ * counts and fn_802263CC asks it before accepting a message). */
+typedef struct ScrollRowTable {
+    u8   header[8];
+    s32  rowCount;        /* 0x08: rows in the list */
+    s32  topRowCount;     /* 0x0C: rows stacked before the list wraps */
+    u8   pad_10[4];
+    s32 (*callback)(void);/* 0x14: optional gate for message 0xD */
+    u8   enabled;         /* 0x18: gates the up/down messages */
+} ScrollRowTable;
+
+/* One row of the scrolling list: where it draws, and the two ends of the
+ * scroll it is settling. */
+typedef struct ScrollRow {
+    f32 y;      /* 0x00: the row's current y */
+    f32 fromY;  /* 0x04: the y the current scroll started from */
+    f32 toY;    /* 0x08: the y the scroll leaves the row at */
+} ScrollRow;
+
+/* The scrolling list of text rows fn_8022553C builds (a results/credits
+ * roller): rows sit rowHeight apart inside the band [yMin, yMax] and wrap by
+ * loopHeight.  A scroll message moves every row's target one rowHeight and
+ * starts a SCROLL_TWEEN_TIME second settle; only the fields used by the
+ * functions here are named. */
+typedef struct ScrollList {
+    u8             header[4];
+    s32            left;       /* 0x04: widget box left, set by the base ctor */
+    s32            top;        /* 0x08: widget box top */
+    s32            right;      /* 0x0C: widget box right */
+    s32            bottom;     /* 0x10: widget box bottom */
+    s32            flags;      /* 0x14 */
+    u8             pad_18[0x22C];
+    ScrollRowTable *rowTable;  /* 0x244 */
+    void           *fontRes;   /* 0x248: text resource, see loadFontTexture */
+    s32            drawRows;   /* 0x24C: rows drawn, 1..3 */
+    f32            scrollStart; /* 0x250: fn_8023659C() time the scroll began */
+    f32            x;          /* 0x254 */
+    f32            yCenter;    /* 0x258 */
+    f32            rowHeight;  /* 0x25C: one row step */
+    f32            loopHeight; /* 0x260: rowHeight * rowCount, one full wrap */
+    f32            yMax;       /* 0x264: top of the band rows wrap inside */
+    f32            yMin;       /* 0x268: bottom of that band */
+    f32            fade;       /* 0x26C */
+    f32            time;       /* 0x270 */
+    s32            scrollDir;  /* 0x274: 0 settled, 1 rows moving down, 2 up */
+    ScrollRow     *rows;       /* 0x278: rowCount of them */
+    void          *entry;      /* 0x27C: entry-list handle, see fn_802258C8 */
+    s32            elementId;  /* 0x280: grid id, see fn_80228F40 */
+} ScrollList;
+
 #pragma scheduling on
 extern "C" void *fn_8022553C(void *arg0, void *arg1, void *arg2)
 {
@@ -7610,47 +7670,6 @@ extern "C" void *fn_8022553C(void *arg0, void *arg1, void *arg2)
   *((s32 *) (obj + 0x280)) = fn_80228F40(*((s32 *) (obj + 4)), *((s32 *) (obj + 8)));
   return arg0;
 }
-/* The row table the scrolling list walks (built elsewhere; fn_8022553C reads its
- * counts and fn_802263CC asks it before accepting a message). */
-typedef struct ScrollRowTable {
-    u8   header[8];
-    s32  rowCount;        /* 0x08: rows in the list */
-    s32  topRowCount;     /* 0x0C: rows stacked before the list wraps */
-    u8   pad_10[4];
-    s32 (*callback)(void);/* 0x14: optional gate for message 0xD */
-    u8   enabled;         /* 0x18: gates the up/down messages */
-} ScrollRowTable;
-
-/* One row of the scrolling list: where it draws, and the two ends of the
- * scroll it is settling. */
-typedef struct ScrollRow {
-    f32 y;      /* 0x00: the row's current y */
-    f32 fromY;  /* 0x04: the y the current scroll started from */
-    f32 toY;    /* 0x08: the y the scroll leaves the row at */
-} ScrollRow;
-
-/* The scrolling list of text rows fn_8022553C builds (a results/credits
- * roller): rows sit rowHeight apart inside the band [yMin, yMax] and wrap by
- * loopHeight.  A scroll message moves every row's target one rowHeight and
- * starts a SCROLL_TWEEN_TIME second settle; only the fields used by the
- * functions here are named. */
-typedef struct ScrollList {
-    u8             header[0x244];
-    ScrollRowTable *rowTable;   /* 0x244 */
-    void           *fontRes;    /* 0x248: text resource, see loadFontTexture */
-    s32            drawRows;    /* 0x24C: rows drawn, 1..3 */
-    f32            scrollStart; /* 0x250: fn_8023659C() time the scroll began */
-    f32            x;           /* 0x254 */
-    f32            yCenter;     /* 0x258 */
-    f32            rowHeight;   /* 0x25C: one row step */
-    f32            loopHeight;  /* 0x260: rowHeight * rowCount, one full wrap */
-    f32            yMax;        /* 0x264: top of the band rows wrap inside */
-    f32            yMin;        /* 0x268: bottom of that band */
-    f32            fade;        /* 0x26C */
-    f32            time;        /* 0x270 */
-    s32            scrollDir;   /* 0x274: 0 settled, 1 rows moving down, 2 up */
-    ScrollRow     *rows;        /* 0x278: rowCount of them */
-} ScrollList;
 
 /* Deleting destructor of the scrolling text-list widget fn_8022553C builds (this
  * is slot 0x8 of ScrollList_vtable): frees the row table it allocated, releases
