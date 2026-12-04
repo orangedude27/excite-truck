@@ -1403,7 +1403,7 @@ extern int getPropertyFlags(void *);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void addNonUniformFabric(void *arg0, int arg1, int arg2, void *arg3, int arg4) {
+/* Append a non-uniform fabric entry (max 8) to the group: build the cloth from the setup buffer, then store the id, active flag, and the gravity/wind/drag scales plus random_wind vector taken from the source object's property getters. */ extern "C" void addNonUniformFabric(void *group, int setup, int textureName, void *source, int id) {
     class DummyDispatch {
     public:
         virtual void d0();
@@ -1420,32 +1420,32 @@ extern "C" void addNonUniformFabric(void *arg0, int arg1, int arg2, void *arg3, 
         virtual Vec3_801F4F9C getVector(const char *);
     };
 
-    char *slot;
+    char *entry;
     int anchorId;
-    int resolvedId;
-    Vec3_801F4F9C vec;
+    int flags;
+    Vec3_801F4F9C windVec;
 
     /* Append a non-uniform fabric entry (max 8) from source properties: id, params, and transform values. */
-    if (*(int *)((char *)arg0 + 0x2A0) >= 8) {
+    if (*(int *)((char *)group + 0x2A0) >= 8) {
         Abend_Panic(lbl_8033AE20);
     }
-    slot = (char *)arg0 + *(int *)((char *)arg0 + 0x2A0) * 0x54;
+    entry = (char *)group + *(int *)((char *)group + 0x2A0) * 0x54;
     anchorId = ((int (*)(const char *))getAnchorStyleIndex)(
-        ((DummyDispatch *)arg3)->getName(lbl_8055B19C));
-    resolvedId = ((int (*)(void *))getPropertyFlags)(arg3);
-    fn_801F602C(slot, arg1, arg2, anchorId, resolvedId);
-    *(int *)(slot + 0x34) = arg4;
-    slot[0x38] = 1;
-    *(float *)(slot + 0x3C) =
-        lbl_80562FE8 * ((DummyDispatch *)arg3)->getFloat(lbl_8055B1A8);
-    *(float *)(slot + 0x40) = ((DummyDispatch *)arg3)->getFloat(lbl_8055B1B0);
-    *(float *)(slot + 0x44) = ((DummyDispatch *)arg3)->getFloat(lbl_8055B1B8);
-    vec = ((DummyDispatch *)arg3)->getVector(lbl_8033AE48);
-    *(float *)(slot + 0x48) = vec.x;
-    *(float *)(slot + 0x4C) = vec.y;
-    *(float *)(slot + 0x50) = vec.z;
-    *(int *)((char *)arg0 + 0x2A0) =
-        *(int *)((char *)arg0 + 0x2A0) + 1;
+        ((DummyDispatch *)source)->getName(lbl_8055B19C));
+    flags = ((int (*)(void *))getPropertyFlags)(source);
+    fn_801F602C(entry, setup, textureName, anchorId, flags);
+    *(int *)(entry + 0x34) = id;
+    entry[0x38] = 1;
+    *(float *)(entry + 0x3C) =
+        lbl_80562FE8 * ((DummyDispatch *)source)->getFloat(lbl_8055B1A8);
+    *(float *)(entry + 0x40) = ((DummyDispatch *)source)->getFloat(lbl_8055B1B0);
+    *(float *)(entry + 0x44) = ((DummyDispatch *)source)->getFloat(lbl_8055B1B8);
+    windVec = ((DummyDispatch *)source)->getVector(lbl_8033AE48);
+    *(float *)(entry + 0x48) = windVec.x;
+    *(float *)(entry + 0x4C) = windVec.y;
+    *(float *)(entry + 0x50) = windVec.z;
+    *(int *)((char *)group + 0x2A0) =
+        *(int *)((char *)group + 0x2A0) + 1;
 }
 #pragma cplusplus off
 #pragma pop
