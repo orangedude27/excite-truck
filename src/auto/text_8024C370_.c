@@ -671,7 +671,7 @@ int fn_8024D054(void *widget, int code) {
     return 1;
 }
 
-/* One on-screen message widget, drawn by fn_8024D0EC.
+/* One on-screen message widget, drawn by drawMessageWidget.
  * Its screen position is turned into overlay coordinates (origin at the
  * screen centre) by fn_80230C30; height is the text box height and the
  * numerator of the horizontal scale fn_8024CFE8 works out for the font. */
@@ -696,7 +696,7 @@ struct MessageWidget {
 #pragma scheduling invalid_target
 /* Draws one message widget: its text at the widget's position, a bar along the
  * whole message and a cursor after the characters revealed so far. */
-void fn_8024D0EC(struct MessageWidget *widget) {
+void drawMessageWidget(struct MessageWidget *widget) {
     float x, y;
     char buf[0x18];
     int count;
@@ -800,7 +800,7 @@ extern void *memmove(void *, const void *, unsigned int);
 extern int __cntlzw(unsigned int);
 #pragma scheduling on
 int fn_8024D394(void *arg0, int arg1) {
-    const char *base = lbl_80343F00;
+    char *base = lbl_80343F00;
 
     switch (arg1) {
     case 0x113: {
@@ -810,9 +810,9 @@ int fn_8024D394(void *arg0, int arg1) {
         int count;
         int on = (unsigned int)__cntlzw((unsigned int)*toggle) >> 5;
         *(signed char *)toggle = on;
-        text = (char *)base + 0x38;
+        text = base + 0x38;
         if (on != 0)
-            text = (char *)base + 0x20;
+            text = base + 0x20;
         text = (char *)fn_80131234(text);
         dst = (char *)arg0 + 0x6D;
         count = 0xA;
@@ -869,9 +869,9 @@ int fn_8024D394(void *arg0, int arg1) {
         } else {
             char value;
             column = *(int *)((char *)arg0 + 0x68);
-            table = (char *)base + 0x248;
+            table = base + 0x248;
             if (*(unsigned char *)((char *)arg0 + 0x6C) != 0)
-                table = (char *)base + 0x220;
+                table = base + 0x220;
             value = (signed char)table[column * 10 + row];
             if (*(unsigned char *)((char *)arg0 + 0x60) == 0) {
                 memset(*(char **)((char *)arg0 + 0x44), 0, 0x11);
