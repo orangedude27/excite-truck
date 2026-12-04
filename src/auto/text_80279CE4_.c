@@ -89,7 +89,7 @@ void fn_80279CE4(void) {
 void fn_80279D3C(void) {
 }
 
-extern float lbl_80564108,lbl_8056410C,lbl_80564110,lbl_80564114,lbl_80564118,lbl_8056411C,lbl_80564124,lbl_80564128,lbl_8056412C,lbl_80564130,lbl_80564134,lbl_80564138,lbl_8056413C,lbl_80564140,lbl_80564144,lbl_80564148,lbl_8056414C,lbl_80564150,lbl_80564154,lbl_80564158,lbl_8056415C,lbl_80564160,lbl_80564164,lbl_80564168,lbl_8056416C,lbl_80564170,lbl_80564174,lbl_80564178,lbl_8056417C,lbl_80564180,lbl_80564184,lbl_80564188,lbl_8056418C,lbl_80564190,lbl_80564194;
+extern float lbl_80564108,lbl_8056410C,lbl_80564110,lbl_80564114,lbl_80564118,lbl_80564124,lbl_80564128,lbl_8056412C,lbl_80564130,lbl_80564134,lbl_80564138,lbl_8056413C,lbl_80564140,lbl_80564144,lbl_80564148,lbl_8056414C,lbl_80564150,lbl_80564154,lbl_80564158,lbl_8056415C,lbl_80564160,lbl_80564164,lbl_80564168,lbl_8056416C,lbl_80564170,lbl_80564174,lbl_80564178,lbl_8056417C,lbl_80564180,lbl_80564184,lbl_80564188,lbl_8056418C,lbl_80564190,lbl_80564194;
 #pragma push
 #pragma processor 750
 void fn_80279D40(void *arg0, int arg1)
@@ -191,8 +191,8 @@ void fn_80279D40(void *arg0, int arg1)
 #pragma cplusplus on
 void fn_80279F58(void *arg0, void *arg1)
 {
-  float *f = (float *) arg0;
-  int *w = (int *) arg0;
+  float *f = (float *)arg0;
+  int *w = (int *)arg0;
   Vec3_80279F58 tmpVec;
   char name[24];
   float *dest;
@@ -222,8 +222,11 @@ void fn_80279F58(void *arg0, void *arg1)
   f[3] = lbl_8056419C * (lbl_8056419C * (lbl_80564198 * res->getFloat(lbl_8055C700)));
   f[6] = lbl_805641A0 * res->getFloat(base);
   f[4] = lbl_805641A0 * res->getFloat(lbl_8055C704);
-  f[5] = lbl_805641A0 * res->getFloat(lbl_8055C70C);
-  f[7] = lbl_8056411C;
+  {
+    f32 tmp5 = lbl_805641A0 * res->getFloat(lbl_8055C70C);
+    f[7] = lbl_8056411C;
+    f[5] = tmp5;
+  }
   f[9] = lbl_805641A0 * res->getFloat(base + 0xC);
   f[8] = lbl_805641A0 * res->getFloatDefault(base + 0x18, lbl_805641A4);
   f[10] = lbl_805641AC * res->getFloatDefault(base + 0x2C, lbl_805641A8);
