@@ -707,6 +707,11 @@ void fn_8028B4CC(void) {
 #undef gPaintSplatEmitter
 }
 
+/* Clamp a rounded spark count so it never goes negative. */
+static s32 clampMin0(s32 v) {
+    if (v <= 0) return 0;
+    return v;
+}
 #pragma cplusplus on
 extern "C" f32 lbl_8056432C, lbl_80564330, lbl_80564348, lbl_8056434C, lbl_80564364, lbl_8056436C, lbl_80564370, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
 extern "C" s32 lbl_8055F6F0, lbl_8055F6F4;
@@ -1427,11 +1432,11 @@ void fn_8028CA70(s32 arg0) {
     extern f64 cos(f32);
     extern f32 fn_801E7E18(void);
     extern void fn_802C8BD0(s32);
-    extern void DrawList_RestoreNormalMode(void);
-    extern s32 beginDrawListPass(s32);
+    extern void fn_802C8D74(void);
+    extern s32 fn_802C8DBC(s32);
     extern void fn_802C8E00();
-    extern void DrawList_endMeshPass(void);
-    extern void *DrawList_getGlobalDrawDirection(void);
+    extern void fn_802C8E48(void);
+    extern void *fn_802C9A40(void);
     extern f32 fn_802C9A4C(f32);
     extern f64 sin(f32);
     extern f32 lbl_8056432C, lbl_8056434C, lbl_80564358, lbl_805643D8, lbl_805643DC;
@@ -1443,14 +1448,14 @@ void fn_8028CA70(s32 arg0) {
     f32 temp_f22, temp_f23, temp_f24, temp_f25, temp_f2, temp_f2_2, temp_f2_3;
     f32 temp_f3, temp_f3_2, temp_f3_3, temp_f3_4, temp_f4, temp_f4_2, temp_f6, temp_f6_2, temp_f6_3, temp_f6_4, temp_f9;
     s32 temp_r30, temp_r3, temp_r3_3, temp_r4_2, var_r0, var_r28, var_r29;
-    s32 *temp_r27;
-    s32 firstCount = *(s32 *)(arg0 + 4);
+    register s32 *temp_r27;
+    long firstCount = *(s32 *)(arg0 + 4);
     if (firstCount >= 1) {
         saved = fn_802C9A4C(*(f32 *)(arg0 + 0x10));
         fn_802C8BD0(*(s32 *)(arg0 + 0xC));
         temp_r3 = *(s32 *)(arg0 + 4);
-        if (beginDrawListPass((temp_r3 * 4) - temp_r3) != 0) {
-            *(struct Axis *)&stack.axisX = *(struct Axis *)DrawList_getGlobalDrawDirection();
+        if (fn_802C8DBC((temp_r3 * 4) - temp_r3) != 0) {
+            *(struct Axis *)&stack.axisX = *(struct Axis *)fn_802C9A40();
             time = fn_801E7E18();
             one = lbl_8056432C;
             threshold = lbl_805643D8;
@@ -1486,17 +1491,17 @@ void fn_8028CA70(s32 arg0) {
                 temp_f3_3 = temp_f24 * temp_f25;
                 temp_f6_3 = temp_f25 * temp_f6;
                 temp_f2_3 = temp_f24 * temp_f22;
-                stack.sp30 = temp_f3_2 + temp_f3_3;
                 temp_f0_2 = temp_f24 * temp_f23;
                 stack.sp38 = temp_f3_2 - temp_f3_3;
+                stack.sp30 = temp_f3_2 + temp_f3_3;
                 temp_f4_2 = temp_f0 * temp_f4_2;
                 temp_f3_4 = temp_f0 * temp_f22;
                 stack.sp34 = temp_f6_3 - temp_f2_3;
                 temp_f3_2 = temp_f25 * temp_f3_4;
                 stack.sp3C = temp_f9 + temp_f6_2;
                 stack.sp40 = temp_f3_2 + temp_f0_2;
-                stack.sp44 = temp_f6_3 + temp_f2_3;
                 stack.sp48 = temp_f3_2 - temp_f0_2;
+                stack.sp44 = temp_f6_3 + temp_f2_3;
                 stack.sp4C = temp_f9 + temp_f4_2;
             } else {
                 stack.sp2C = one;
@@ -1510,24 +1515,22 @@ void fn_8028CA70(s32 arg0) {
                 stack.sp4C = one;
             }
             temp_f1_3 = PSVECDotProduct(&stack.sp38, (f32 *)&stack.axisX);
-            var_r0 = 0xFF;
             temp_r4_2 = (s32)(alphaScale * (temp_f1_3 * temp_f1_3));
             temp_r3_3 = temp_r4_2 & ((-temp_r4_2 & ~temp_r4_2) >> 31);
-            if (temp_r3_3 >= 0xFF) goto skip_render;
-            var_r0 = temp_r3_3;
+            var_r0 = (temp_r3_3 < 0xFF) ? temp_r3_3 : 0xFF;
             temp_r30 = (var_r0 << 24) | 0x00FFFFFF;
             fn_802C8E00(temp_r30, 0, *(f32 *)temp_r27, *(f32 *)((u8 *)temp_r27 + 4), *(f32 *)((u8 *)temp_r27 + 8), lbl_8056434C, lbl_8056432C);
             temp_f6_3 = stack.sp2C * drawScale;
-            temp_f2_2 = *(f32 *)((u8 *)temp_r27 + 4) + (stack.sp30 * drawScale);
             temp_f1_4 = *(f32 *)temp_r27 + temp_f6_3;
+            temp_f2_2 = *(f32 *)((u8 *)temp_r27 + 4) + (stack.sp30 * drawScale);
             temp_f3_3 = *(f32 *)((u8 *)temp_r27 + 8) + (stack.sp34 * drawScale);
             stack.out[0] = temp_f1_4;
             stack.out[1] = temp_f2_2;
             stack.out[2] = temp_f3_3;
             fn_802C8E00(temp_r30, 0, temp_f1_4, temp_f2_2, temp_f3_3, lbl_8056432C, lbl_8056432C, temp_f6_3);
             temp_f6_4 = stack.sp44 * drawScale;
-            temp_f2_3 = *(f32 *)((u8 *)temp_r27 + 4) + (stack.sp48 * drawScale);
             temp_f1_5 = *(f32 *)temp_r27 + temp_f6_4;
+            temp_f2_3 = *(f32 *)((u8 *)temp_r27 + 4) + (stack.sp48 * drawScale);
             temp_f3_4 = *(f32 *)((u8 *)temp_r27 + 8) + (stack.sp4C * drawScale);
             stack.out[0] = temp_f1_5;
             stack.out[1] = temp_f2_3;
@@ -1535,12 +1538,12 @@ void fn_8028CA70(s32 arg0) {
             fn_802C8E00(temp_r30, 1, temp_f1_5, temp_f2_3, temp_f3_4, lbl_8056434C, lbl_8056434C, temp_f6_4);
         skip_render:
             var_r28 += 0x28;
-            var_r29 += 1;
+            ++var_r29;
         check:
             if (var_r29 < *(s32 *)(arg0 + 4)) goto body;
-            DrawList_endMeshPass();
+            fn_802C8E48();
         }
-        DrawList_RestoreNormalMode();
+        fn_802C8D74();
         fn_802C9A4C(saved);
     }
 }
