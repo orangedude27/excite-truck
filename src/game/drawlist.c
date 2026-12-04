@@ -771,8 +771,8 @@ void fn_802C92D8(void) {
     DrawList_RestoreNormalMode();
 }
 
-/* Draws an axis-aligned quad outline/strip on the given screen if beginMeshPass(4) succeeds. */
-/* Draw an axis-aligned filled rectangle from (left,top) to (right,bottom) in color, wrapped in a temporary mode-1 mesh pass: begin the pass, append four vertices with a triangle strip, then flush. */ void drawSolidScreenQuad(int left, int top, int right, int bottom, int color) {
+/* Draw a solid-color axis-aligned rectangle from (left,top) to (right,bottom) inside a temporary mode-1 mesh pass: begin the pass, append the four triangle-strip corners, then flush. */
+void drawSolidScreenQuad(int left, int top, int right, int bottom, int color) {
     if (((int (*)(int))beginMeshPass)(4) != 0) {
         ((int (*)(int, int, float, float, float, float, float))addMeshVertex)(color, 0, (float)right, (float)top, 0.0f, 0.0f, 0.0f);
         ((int (*)(int, int, float, float, float, float, float))addMeshVertex)(color, 0, (float)left, (float)top, 0.0f, 0.0f, 0.0f);
