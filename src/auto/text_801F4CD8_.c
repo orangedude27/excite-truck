@@ -15,7 +15,7 @@ typedef struct ClothPin {
 } ClothPin;
 
 // One cloth in a fabric group: a columns x rows grid of vertices relaxed by
-// fn_801F65D0, drawn with textureId. The uniform group stores these 0x48 bytes
+// relaxClothConstraints, drawn with textureId. The uniform group stores these 0x48 bytes
 // apart, the manual group 0x54 (its extra 0xC are the anchor offset at +0x48).
 typedef struct ClothEntry {
     float *vertexBlock;   // 0x00 both position buffers, 2 * vertexCount * 0xC
@@ -1049,7 +1049,7 @@ extern float lbl_80562FE0;
 #pragma processor 750
 #pragma paired reset
 #pragma paired_single reset
-void fn_801F65D0(void *arg0) {
+void relaxClothConstraints(void *arg0) {
     // Relax one pass of the cloth's distance constraints: for every edge, pull
     // its two grid vertices toward each other in proportion to how far the edge
     // is stretched from its rest length (0.5 / -0.5 split between the two ends).
@@ -1273,7 +1273,7 @@ loop:
         windVec[4] = dy - windOffset;
         windVec[5] = dz;
         fn_801F63F0(cloth, windVec + 3, *(float *)((char *)cloth + 0x44));
-        fn_801F65D0(cloth);
+        relaxClothConstraints(cloth);
         fn_801F6728(cloth);
     }
     *(unsigned char *)((char *)cloth + 0x38) = fn_802CDB20(visibilityArg, *(int *)((char *)cloth + 0x34));
@@ -1365,7 +1365,7 @@ void *fn_801F6D60(void *object, int shouldFree) {
 // fn_801F6DF0: 0x2A0-count/0x54-stride variant of fn_801F6A98 (0x900/0x48).
 // Global enable = !(fabs(fn_801E7E24()) <= lbl_80558DC4); when enabled,
 // build angles via fn_801F6778 (5 args, NOT 6 - fixed prototype) + fn_801F64E4,
-// always fn_801F65D0/fn_801F6728 + fn_802CDB20. sp[96] gives 0x1a0 frame.
+// always relaxClothConstraints/fn_801F6728 + fn_802CDB20. sp[96] gives 0x1a0 frame.
 // Thunk fn_801F73F0 needs empty extern () to keep tail-call match.
 void fn_801F6DF0(void *group, int visibilityArg) {
     /* One simulation pass over the manual cloth group (count at +0x2A0, stride
@@ -1385,7 +1385,7 @@ loop:
     if (windEnabled != 0) {
         ((void (*)(float *, int, float *, float, float))fn_801F6778)(&sp[0], *(int *)((char *)cloth + 0x10), (float *)((char *)cloth + 0x48), *(float *)((char *)cloth + 0x3C), *(float *)((char *)cloth + 0x40));
         fn_801F64E4(cloth, &sp[0], *(float *)((char *)cloth + 0x44));
-        fn_801F65D0(cloth);
+        relaxClothConstraints(cloth);
         fn_801F6728(cloth);
     }
     *(unsigned char *)((char *)cloth + 0x38) = fn_802CDB20(visibilityArg, *(int *)((char *)cloth + 0x34));
@@ -1507,7 +1507,7 @@ void fn_801F7160(void *clothGroup) {
         sp[4] = b - offset;
         sp[5] = c;
         fn_801F63F0(entry, &sp[3], *(float *)((char *)entry + 0x44));
-        fn_801F65D0(entry);
+        relaxClothConstraints(entry);
         fn_801F6728(entry);
         entry = (char *)entry + 0x48;
         i++;
