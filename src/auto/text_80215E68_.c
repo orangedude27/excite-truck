@@ -331,7 +331,7 @@ extern s32 sScreenWidth, sScreenHeight;
 extern f32 sPointerScaleWidth, sPointerScaleHeight;
 extern void UiGroup_PointerUp(void *,s32,s32), UiGroup_PointerUpAlt(void *,s32,s32), UiGroup_PointerDown(void *,s32,s32), fn_802175F0(void *,s32,s32), fn_80217734(void *,s32,s32);
 extern void fn_80217834(void *), fn_80217854(void *);
-extern s32 fn_802E47B8(void), fn_802E46F0(void);
+extern s32 isInputPending(void), fn_802E46F0(void);
 extern void fn_80217874(void *,u16);
 s32 processUiInput(void) {
     s32 event[6];
@@ -354,7 +354,7 @@ s32 processUiInput(void) {
             }
         }
     }
-    if (fn_802E47B8()) {
+    if (isInputPending()) {
         s32 key = fn_802E46F0();
         if (sPrimaryUiGroup) fn_80217874(sPrimaryUiGroup, key);
     }
@@ -594,7 +594,7 @@ s32 fn_802168F0(void *arg0) {
             }
         }
         if (f31 > f28) {
-            while (fn_802E47B8() != 0) fn_802E46F0();
+            while (isInputPending() != 0) fn_802E46F0();
         }
         fn_8021662C();
         f28 += f29 * fn_80214D48();

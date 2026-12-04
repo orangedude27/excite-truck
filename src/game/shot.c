@@ -1,7 +1,7 @@
 // shot — screenshot capture ("shot%02d.tga").
 // Symbol guide (the project cannot rename game symbols yet): initShotHooks
 // (fn_802E46AC), initShot (fn_802E46B0), invalidateSavedState (fn_802E46E4),
-// checkScreenshotHotkey (fn_802E46F0), anyInputPending (fn_802E47B8),
+// checkScreenshotHotkey (fn_802E46F0), anyInputPending (isInputPending),
 // (ClearKeyHistory), recordInput (recordInputHistory), matchKeySequence
 // (MatchKeySequence), inputNibble (fn_802E4A10), keyPressed (isKeyPressed),
 // pollInput (fn_802E4A2C), restoreSavedState (restoreSavedInputState).
@@ -104,7 +104,7 @@ done:
 void* memset(void*, int, unsigned long);
 /* Poll the screenshot input state, then report whether the current input combo
    is nonzero. */
-s32 fn_802E47B8(void) {
+s32 isInputPending(void) {
 #define recentKeys gKeyHistory
 #define pollInput  fn_802E4A2C
     pollInput();

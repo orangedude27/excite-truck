@@ -74,7 +74,7 @@ extern void __AXDSPInitCallback_801769E0(void);
 extern void fn_80206454(void);
 extern void fn_80206444(void);
 extern void Sound_start(void);
-extern s32 fn_802E47B8(void);
+extern s32 isInputPending(void);
 extern s32 fn_802E46F0(void);
 extern void fn_802E4A10(void);
 extern s32 fn_80137C98(void);
@@ -607,7 +607,7 @@ void fn_80008F98(void)
       var_r24 = 0;
       __AXDSPInitCallback_801769E0();
     }
-    if (fn_802E47B8() != 0)
+    if (isInputPending() != 0)
     {
       int code = fn_802E46F0();
       switch ((unsigned short) code)
@@ -765,7 +765,7 @@ void fn_80009534(void) {
     register s32 var26;
     register s32 *p27;
     register char *p28;
-    register s32 flag31;
+    s32 flag31;
     f32 view[3][4];
     u32 vv;
     var16 = 0;
@@ -843,7 +843,7 @@ skip16:
                 Sound_start();
             }
         }
-        if (fn_802E47B8() != 0) {
+        if (isInputPending() != 0) {
             var15 = fn_802E46F0();
             if (fn_802ECC10() != 0)
                 goto do_print;

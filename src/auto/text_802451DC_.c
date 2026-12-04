@@ -96,7 +96,7 @@ extern const double lbl_80563880;
 extern char lbl_80343080[];
 extern char lbl_8055BE50, lbl_8055BE58, lbl_8055BE5C;
 extern int fn_80129AFC(void);
-extern int fn_802E47B8(void);
+extern int isInputPending(void);
 extern int fn_802E46F0(void);
 extern int KERNEL_WaitMilliseconds(int);
 extern int KERNEL_GetTimeMs(void);
@@ -332,7 +332,7 @@ int fn_80245360(int *a, struct Menu *b)
     DrawList_shutdown();
     fn_802C2B48();
     fn_80129AFC();
-    if (fn_802E47B8())
+    if (isInputPending())
     {
       switch ((unsigned short) fn_802E46F0())
       {
