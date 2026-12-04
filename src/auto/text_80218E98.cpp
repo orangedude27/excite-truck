@@ -4530,6 +4530,10 @@ extern "C" void *fn_8021F678(void *self, s32 left, s32 top, s32 width, s32 heigh
     ((void (*)(void *, s32, void *, s32))fn_80219440)(self, 0, (void *)valuePtr, 4);
     slider->cursorPtr = 0;
     slider->cursorId = fn_80228F40(left, top);
+
+    #undef HSlider_vtable
+    #undef TrackImageName
+    #undef FillImageName
     return self;
 }
 #pragma pop
