@@ -985,7 +985,7 @@ extern void setCameraProjection(float, float, float);
 extern void fn_800109E4(unsigned int, float, float, float, float);
 extern void fn_80011A2C(void);
 extern float fn_80230EF4(long);
-extern float fn_800108C8(char *, float);
+extern float scaledTextWidth(char *, float);
 extern void fn_80147230(void *, void *, void *);
 extern void fn_801476C4(void *);
 extern void fn_801473F8(void *, void *, void *, long, long);

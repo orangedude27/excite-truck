@@ -1274,144 +1274,119 @@ extern "C" __declspec(section ".sdata") f32 lbl_80561610;
 extern "C" __declspec(section ".sdata") f32 lbl_805615D4;
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-extern "C" void fn_80146824(void *arg0)
-{
-  struct Block
-  {
-    s32 base;
-    s32 count;
-  };
-  struct Record
-  {
-    f32 f0;
-    f32 f4;
-    f32 f8;
-    f32 fC;
-    s32 value;
-    char *label;
-  };
-  struct Data
-  {
+extern "C" void fn_80146824(void *arg0) {
+    struct Block { s32 base; s32 count; };
+    struct Record { f32 f0, f4, f8, fC; s32 value; char *label; };
+    struct Data { Record *records; s32 count; volatile s32 capacity; Record *recordsAgain; };
+    struct Proxy { s32 a, b; u8 pad8[4]; Data *data; };
+    struct Owner {
+        u8 pad[0x2C];
+        Block *block2C;
+        Block *block30;
+        Block *block34;
+        u8 pad38[0x10];
+        Data *data;
+        Proxy *proxy;
+    };
+    typedef void *(*AllocFn)(s32, const char *, s32, s32, s32, s32);
+    Owner *owner = (Owner *)arg0;
+    register Block *b2C = owner->block2C;
+    register Block *b30 = owner->block30;
+    register Block *b34 = owner->block34;
+    register s32 n2C = b2C->count;
+    register s32 n30 = b30->count;
+    register s32 n34 = b34->count;
+    register s32 size2C = n2C * 2;
+    register unsigned size30 = n30 * 4 - n30;
+    register s32 size34 = n34 * 4 - n34;
+    Data *data = (Data *)((AllocFn)fn_801284F8)(0x10, lbl_8032D114,
+        n34, n30 * 4, n30, n2C);
+    if (data != 0) {
+        s32 total = size34 + size2C + size30 + 1;
+        data->records = (Record *)fn_8012850C(total * 0x18, lbl_80559E48);
+        data->capacity = total;
+        data->count = 0;
+        data->recordsAgain = data->records;
+    }
+    owner->data = data;
+    Proxy *proxy = (Proxy *)fn_801284F8(0x18, lbl_8032D124);
+    if (proxy != 0) {
+        Data *parent = owner->data;
+        proxy->b = 0;
+        proxy->a = 0;
+        proxy->data = parent;
+        owner->proxy = proxy;
+    }
+    Record *r1;
+    for (s32 i = 0; i < owner->block2C->count; i++) {
+        r1 = (Record *)((Data *)owner->proxy->data)->records +
+            ((Data *)owner->proxy->data)->count++;
+        fn_80145B50(r1, 0);
+        r1->value = owner->block2C->base + i * 0x28;
+        r1->label = lbl_8055E20C;
+        r1 = (Record *)((Data *)owner->proxy->data)->records +
+            ((Data *)owner->proxy->data)->count++;
+        fn_80145B50(r1, 1);
+        r1->value = owner->block2C->base + i * 0x28;
+        r1->label = lbl_8055E210;
+    }
+    for (s32 i = 0; i < owner->block30->count; i++) {
+        Record *r = (Record *)((Data *)owner->proxy->data)->records +
+            ((Data *)owner->proxy->data)->count++;
+        fn_80145B50(r, 0);
+        r->value = owner->block30->base + i * 0x20;
+        r->label = lbl_8055E20C;
+        r = (Record *)((Data *)owner->proxy->data)->records +
+            ((Data *)owner->proxy->data)->count++;
+        fn_80145B50(r, 1);
+        r->value = owner->block30->base + i * 0x20;
+        r->label = lbl_8055E214;
+        r = (Record *)((Data *)owner->proxy->data)->records +
+            ((Data *)owner->proxy->data)->count++;
+        fn_80145B50(r, 2);
+        r->value = owner->block30->base + i * 0x20;
+        r->label = lbl_8055E218;
+    }
+    for (s32 i = 0; i < owner->block34->count; i++) {
+        Record *r = (Record *)((Data *)owner->proxy->data)->records +
+            ((Data *)owner->proxy->data)->count++;
+        fn_80145B50(r, 0);
+        r->value = owner->block34->base + i * 0x1C;
+        r->label = lbl_8055E20C;
+        r = (Record *)((Data *)owner->proxy->data)->records +
+            ((Data *)owner->proxy->data)->count++;
+        fn_80145B50(r, 1);
+        r->value = owner->block34->base + i * 0x1C;
+        r->label = lbl_8055E210;
+        r = (Record *)((Data *)owner->proxy->data)->records +
+            ((Data *)owner->proxy->data)->count++;
+        fn_80145B50(r, 2);
+        r->value = owner->block34->base + i * 0x1C;
+        r->label = lbl_8055E220;
+    }
+    register f32 third;
+    register f32 second;
+    register f32 first;
+    char *label = (char *)arg0 + 0x40;
+    s32 zero = 0;
+    first = lbl_805615D4;
     Record *records;
-    s32 count;
-    volatile s32 capacity;
-    Record *recordsAgain;
-  };
-  struct Proxy
-  {
-    s32 a;
-    s32 b;
-    u8 pad8[4];
-    Data *data;
-  };
-  struct Owner
-  {
-    u8 pad[0x2C];
-    Block *block2C;
-    Block *block30;
-    Block *block34;
-    u8 pad38[0x10];
-    Data *data;
-    Proxy *proxy;
-  };
-  typedef void *(*AllocFn)(s32, const char *, s32, s32, s32, s32);
-  Owner *owner = (Owner *) arg0;
-  register Block *b2C = owner->block2C;
-  register Block *b30 = owner->block30;
-  register Block *b34 = owner->block34;
-  register s32 n2C = b2C->count;
-  register s32 n30 = b30->count;
-  register s32 n34 = b34->count;
-  register volatile long long size2C = n2C * 2;
-  register unsigned size30 = (n30 * 4) - n30;
-  register s32 size34 = (n34 * 4) - n34;
-  Data *data = (Data *) ((AllocFn) fn_801284F8)(0x10, lbl_8032D114, n34, n30 * 4, n30, n2C);
-  if (data != 0)
-  {
-    s32 total = ((size34 + size2C) + size30) + 1;
-    data->records = (Record *) fn_8012850C(total * 0x18, lbl_80559E48);
-    data->capacity = total;
-    data->count = 0;
-    data->recordsAgain = data->records;
-  }
-  owner->data = data;
-  Proxy *proxy = (Proxy *) fn_801284F8(0x18, lbl_8032D124);
-  if (proxy != 0)
-  {
-    Data *parent = owner->data;
-    proxy->b = 0;
-    proxy->a = 0;
-    proxy->data = parent;
-    owner->proxy = proxy;
-  }
-  Record *r1;
-  for (s32 i = 0; i < owner->block2C->count; i++)
-  {
-    r1 = ((Record *) ((Data *) owner->proxy->data)->records) + (((Data *) owner->proxy->data)->count++);
-    fn_80145B50(r1, 0);
-    r1->value = owner->block2C->base + (i * 0x28);
-    r1->label = lbl_8055E20C;
-    r1 = ((Record *) ((Data *) owner->proxy->data)->records) + (((Data *) owner->proxy->data)->count++);
-    fn_80145B50(r1, 1);
-    r1->value = owner->block2C->base + (i * 0x28);
-    r1->label = lbl_8055E210;
-  }
-
-  for (s32 i = 0; i < owner->block30->count; i++)
-  {
-    Record *r = ((Record *) ((Data *) owner->proxy->data)->records) + (((Data *) owner->proxy->data)->count++);
-    fn_80145B50(r, 0);
-    r->value = owner->block30->base + (i * 0x20);
-    r->label = lbl_8055E20C;
-    r = ((Record *) ((Data *) owner->proxy->data)->records) + (((Data *) owner->proxy->data)->count++);
-    fn_80145B50(r, 1);
-    r->value = owner->block30->base + (i * 0x20);
-    r->label = lbl_8055E214;
-    r = ((Record *) ((Data *) owner->proxy->data)->records) + (((Data *) owner->proxy->data)->count++);
-    fn_80145B50(r, 2);
-    r->value = owner->block30->base + (i * 0x20);
-    r->label = lbl_8055E218;
-  }
-
-  for (s32 i = 0; i < owner->block34->count; i++)
-  {
-    Record *r = ((Record *) ((Data *) owner->proxy->data)->records) + (((Data *) owner->proxy->data)->count++);
-    fn_80145B50(r, 0);
-    r->value = owner->block34->base + (i * 0x1C);
-    r->label = lbl_8055E20C;
-    r = ((Record *) ((Data *) owner->proxy->data)->records) + (((Data *) owner->proxy->data)->count++);
-    fn_80145B50(r, 1);
-    r->value = owner->block34->base + (i * 0x1C);
-    r->label = lbl_8055E210;
-    r = ((Record *) ((Data *) owner->proxy->data)->records) + (((Data *) owner->proxy->data)->count++);
-    fn_80145B50(r, 2);
-    r->value = owner->block34->base + (i * 0x1C);
-    r->label = lbl_8055E220;
-  }
-
-  register f32 third;
-  register f32 second;
-  register f32 first;
-  char *label = ((char *) arg0) + 0x40;
-  s32 zero = 0;
-  first = lbl_805615D4;
-  Record *records;
-  Data *queue = owner->proxy->data;
-  records = queue->records;
-  second = lbl_8056160C;
-  s32 count = queue->count;
-  s32 byteOffset = count * 0x18;
-  third = lbl_80561610;
-  queue->count = count + 1;
-  Record *last = (Record *) (((u8 *) records) + byteOffset);
-  last->label = label;
-  last->value = zero;
-  last->f0 = first;
-  last->f4 = first;
-  last->f8 = second;
-  last->fC = third;
+    Data *queue = owner->proxy->data;
+    records = queue->records;
+    second = lbl_8056160C;
+    s32 count = queue->count;
+    s32 byteOffset = count * 0x18;
+    third = lbl_80561610;
+    queue->count = count + 1;
+    Record *last = (Record *)((u8 *)records + byteOffset);
+    last->label = label;
+    last->value = zero;
+    last->f0 = first;
+    last->f4 = first;
+    last->f8 = second;
+    last->fC = third;
 }
-extern "C" f32 fn_800108C8(const char *, f32);
+extern "C" f32 scaledTextWidth(const char *, f32);
 extern "C" void fn_80235380();
 extern "C" void fn_80145B94(void *, u32);
 extern "C" void fn_80146BD4(u8 *dst, const s8 *src, s32 maxLen) {
@@ -1492,10 +1467,8 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
         void *end;
     };
     extern s32 fn_801454E8(void *, const char *);
-    s32 dummy;
     s32 i;
-    u32 count;
-    Result *result;
+    s32 count;
     Object *object = (Object *)fn_801284F8(0x18, (char *)lbl_8032CEC8 + 0x26C);
     if (object != 0) {
         char *base = lbl_8032CEC8;
@@ -1506,40 +1479,49 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
         object->list0 = 0;
         object->list1 = 0;
         object->list2 = 0;
-        dummy = 0;
 
         {
             count = 0;
             i = 0;
-            while (1) {
+            loop_goto_1:
+            if (1)
+            {
                 void *item = ((Collection *)arg1)->get(i);
-                if (item == 0) break;
-                if (stricmp(((Item *)item)->name(), search0) == 0) count++;
+                if (item == 0)
+                    goto loop_goto_end_1;
+                const char *name = ((Item *)item)->name();
+                if (stricmp(name, search0) == 0)
+                    count++;
                 i++;
+                goto loop_goto_1;
             }
-            result = (Result *)fn_801284F8(0x10, base + 0x28C);
-            if (result != 0) {
+            loop_goto_end_1:;
+
+            Result *result0 = (Result *)fn_801284F8(0x10, base + 0x28C);
+            if (result0 != 0) {
                 void *data = fn_8012850C(count * 8, lbl_80559E48);
-                result->data = data;
-                result->size = count;
-                result->count = 0;
-                result->end = data;
+                result0->data = data;
+                result0->size = count;
+                result0->count = 0;
+                result0->end = data;
             }
             i = 0;
             while (1) {
                 void *item = ((Collection *)arg1)->get(i);
-                if (item == 0) break;
-                if (stricmp(((Item *)item)->name(), search0) == 0) {
-                    s32 index = result->count;
-                    void **data = (void **)result->data;
+                if (item == 0)
+                    break;
+                const char *name = ((Item *)item)->name();
+                if (stricmp(name, search0) == 0) {
+                    s32 index = result0->count;
+                    void **data = (void **)result0->data;
                     void **record = (void **)((u8 *)data + index * 8);
-                    result->count = index + 1;
+                    result0->count = index + 1;
                     record[0] = ((Item *)item)->get(lbl_80559E50, index, data);
                     record[1] = ((ItemShort *)item)->get(lbl_80559E34);
                 }
                 i++;
             }
-            object->list0 = result;
+            object->list0 = result0;
         }
 
         {
@@ -1548,34 +1530,40 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
             i = 0;
             while (1) {
                 void *item = ((Collection *)arg1)->get(i);
-                if (item == 0) break;
-                if (stricmp(((Item *)item)->name(), name1) == 0) count++;
+                if (item == 0)
+                    break;
+                const char *name = ((Item *)item)->name();
+                if (stricmp(name, name1) == 0)
+                    count++;
                 i++;
             }
-            result = (Result *)fn_801284F8(0x10, base + 0x28C);
-            if (result != 0) {
+
+            Result *result1 = (Result *)fn_801284F8(0x10, base + 0x28C);
+            if (result1 != 0) {
                 void *data = fn_8012850C(count * 12, lbl_80559E48);
-                result->data = data;
-                result->size = count;
-                result->count = 0;
-                result->end = data;
+                result1->data = data;
+                result1->size = count;
+                result1->count = 0;
+                result1->end = data;
             }
             i = 0;
             while (1) {
                 void *item = ((Collection *)arg1)->get(i);
-                if (item == 0) break;
-                if (stricmp(((Item *)item)->name(), name1) == 0) {
-                    s32 index = result->count;
-                    void **data = (void **)result->data;
+                if (item == 0)
+                    break;
+                const char *name = ((Item *)item)->name();
+                if (stricmp(name, name1) == 0) {
+                    s32 index = result1->count;
+                    void **data = (void **)result1->data;
                     void **record = (void **)((u8 *)data + index * 12);
-                    result->count = index + 1;
+                    result1->count = index + 1;
                     record[0] = ((Item *)item)->get(lbl_80559E50, index, data);
                     record[1] = ((ItemShort *)item)->get(lbl_80559E30);
                     record[2] = ((Item *)item)->get2(lbl_80559E58);
                 }
                 i++;
             }
-            object->list1 = result;
+            object->list1 = result1;
         }
 
         {
@@ -1584,34 +1572,40 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
             i = 0;
             while (1) {
                 void *item = ((Collection *)arg1)->get(i);
-                if (item == 0) break;
-                if (stricmp(((Item *)item)->name(), name2) == 0) count++;
+                if (item == 0)
+                    break;
+                const char *name = ((Item *)item)->name();
+                if (stricmp(name, name2) == 0)
+                    count++;
                 i++;
             }
-            result = (Result *)fn_801284F8(0x10, base + 0x28C);
-            if (result != 0) {
+
+            Result *result2 = (Result *)fn_801284F8(0x10, base + 0x28C);
+            if (result2 != 0) {
                 void *data = fn_8012850C(count * 12, lbl_80559E48);
-                result->data = data;
-                result->size = count;
-                result->count = 0;
-                result->end = data;
+                result2->data = data;
+                result2->size = count;
+                result2->count = 0;
+                result2->end = data;
             }
             i = 0;
             while (1) {
                 void *item = ((Collection *)arg1)->get(i);
-                if (item == 0) break;
-                if (stricmp(((Item *)item)->name(), name2) == 0) {
-                    s32 index = result->count;
-                    void **data = (void **)result->data;
+                if (item == 0)
+                    break;
+                const char *name = ((Item *)item)->name();
+                if (stricmp(name, name2) == 0) {
+                    s32 index = result2->count;
+                    void **data = (void **)result2->data;
                     void **record = (void **)((u8 *)data + index * 12);
-                    result->count = index + 1;
+                    result2->count = index + 1;
                     record[0] = ((Item *)item)->get(lbl_80559E50, index, data);
                     record[1] = ((ItemShort *)item)->get(lbl_80559E30);
                     record[2] = (void *)fn_801454E8(item, lbl_80559DFC);
                 }
                 i++;
             }
-            object->list2 = result;
+            object->list2 = result2;
         }
     }
     return object;
@@ -1664,7 +1658,7 @@ extern "C" f32 fn_80147204(void *value, const char *text) {
     if (value != 0) {
         if ((u8)*text == 1)
             text++;
-        return fn_800108C8(text, *(f32 *)((u8 *)value + 0x10));
+        return scaledTextWidth(text, *(f32 *)((u8 *)value + 0x10));
     }
     return lbl_805615D4;
 }
@@ -2167,24 +2161,26 @@ extern "C" void fn_80147DC0(void *dst, s32 srcArg, s32 endArg, f32 t)
 }
 
 #pragma dont_inline off
-extern "C" void fn_80147EE0(void *arg0, f32 scale) {
-    f32 x = *(f32 *)((u8 *)arg0 + 0x10);
-    f32 decay = lbl_805615D0;
-    f32 y = *(f32 *)((u8 *)arg0 + 0x14);
-    f32 dx = x * scale;
-    f32 gx = x * decay;
-    f32 xpos = *(f32 *)((u8 *)arg0 + 4);
-    f32 dy = y * scale;
-    f32 gy = y * decay;
-    f32 ypos = *(f32 *)((u8 *)arg0 + 8);
-    *(f32 *)((u8 *)arg0 + 0x14) = dy;
-    xpos = xpos + gx;
-    scale = dx * decay;
-    *(f32 *)((u8 *)arg0 + 0x10) = dx;
-    ypos = ypos + gy;
-    decay = dy * decay;
-    *(f32 *)((u8 *)arg0 + 4) = xpos - scale;
-    *(f32 *)((u8 *)arg0 + 8) = ypos - decay;
+extern "C" void fn_80147EE0(void *arg0, f32 scale)
+{
+  f32 decay = lbl_805615D0;
+  char pad;
+  f32 y = *((f32 *) (((u8 *) arg0) + 0x14));
+  f32 x = *((f32 *) (((u8 *) arg0) + 0x10));
+  f32 ypos = *((f32 *) (((u8 *) arg0) + 8));
+  f32 gx = x * decay;
+  f32 dx = x * scale;
+  f32 xpos = *((f32 *) (((u8 *) arg0) + 4));
+  f32 dy = y * scale;
+  f32 gy = decay * y;
+  *((f32 *) (((u8 *) arg0) + 0x14)) = dy;
+  xpos = xpos + gx;
+  scale = dx * decay;
+  *((f32 *) (((u8 *) arg0) + 0x10)) = dx;
+  decay = decay * dy;
+  ypos += gy;
+  *((f32 *) (((u8 *) arg0) + 4)) = xpos - scale;
+  *((f32 *) (((u8 *) arg0) + 8)) = ypos - decay;
 }
 
 extern "C" void fn_80011630(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
@@ -2517,134 +2513,226 @@ extern "C" f32 lbl_80561618;
 extern "C" f32 lbl_80561620;
 extern "C" f32 lbl_80561624;
 extern "C" char lbl_8032D2B0[];
-extern "C" void fn_8014862C(void *arg0) {
-    struct Table { void *data; s32 count; s32 cap; void *end; };
-    struct Cur { void *cur; void *sel; u8 flag; u8 p1[7]; f32 x10; f32 y14; struct Table *tab; };
-    struct Obj { u8 pad[4]; u8 en; u8 p[39]; struct Table *t2c; u8 pad2[4]; struct Table *t34; u8 q[0x14]; struct Cur *cur; };
-    struct Obj *obj = (struct Obj *)arg0;
-    if (obj->en == 0) return;
-    f32 eps = lbl_80558DC4;
-    f32 zero = lbl_805615D4;
-    (void)zero;
-    while (fn_80127A50(arg0) != 0) {
-        struct Cur *cur = obj->cur;
-        u8 sbuf[0x40]; FloatPair80145A24 pp = fn_80145A24((void *)sbuf);
-        f64 pair = *(f64 *)&pp;
-        f32 px = ((f32 *)&pair)[0]; f32 py = ((f32 *)&pair)[1];
-        if (cur->cur != 0) {
-            if ((((s32 *)sbuf)[9] & 1) != 0) {
-                f32 dx = px - cur->x10;
-                f32 dy = py - cur->y14;
-                float adx = __fabsf(dx);
-                float ady = __fabsf(dy);
-                cur->x10 = dx; cur->y14 = dy;
-                if (!(adx <= eps) || !(ady <= eps)) cur->flag = 1;
-                void *o = cur->cur;
-                void **vt = *(void ***)o;
-                void (*fn)(void *, f32 *, void *) = (void (*)(void *, f32 *, void *))vt[2];
-                f32 tmp[2]; tmp[0]=dx; tmp[1]=dy;
-                fn(o, tmp, *(void **)((u8 *)o + 0x10));
-            } else {
-                if (cur->flag == 0 && ((s32 *)sbuf)[0] == 1) {
-                    void *o2 = cur->cur;
-                    void **vt2 = *(void ***)o2;
-                    void (*fn2)(void *) = (void (*)(void *))vt2[5];
-                    fn2(o2);
-                }
-                cur->cur = 0;
-            }
-        } else {
-            struct Table *t = cur->tab;
-            void *cand[10]; s32 nc = 0;
-            for (s32 i = 0; i < t->count; i++) {
-                u8 *e = (u8 *)t->data + i * 0x18;
-                if (*(s32 *)(e + 0x14) == 0) continue;
-                u8 *pr = *(u8 **)(e + 0x10);
-                if (pr == 0) continue;
-                f32 x0 = *(f32 *)(e + 0) + *(f32 *)(pr + 4);
-                if (!(px == x0)) {
-                    if (!(px >= x0)) continue;
-                    if (!(px < (*(f32 *)(e + 8) + x0))) continue;
-                    f32 y0 = *(f32 *)(e + 4) + *(f32 *)(pr + 8);
-                    if (!(py == y0)) {
-                        if (!(py >= y0)) continue;
-                        if (!(py < (*(f32 *)(e + 0xC) + y0))) continue;
-                        if (nc < 10) cand[nc++] = e;
-                    }
-                }
-            }
-            void *pick = nc >= 1 ? cand[0] : 0;
-            cur->sel = pick;
-            if (pick != 0 && *(s32 *)((u8 *)pick + 0x14) != 0 && ((s32 *)sbuf)[0] == 0) {
-                cur->cur = pick; cur->flag = 0;
-            }
-        }
-        cur->x10 = px; cur->y14 = py;
-    }
+extern "C" void fn_8014862C(void *arg0)
+{
+  struct Table
+  {
+    void *data;
+    s32 count;
+    s32 cap;
+    void *end;
+  };
+  struct Cur
+  {
+    void *cur;
+    void *sel;
+    u8 flag;
+    u8 p1[7];
+    f32 x10;
+    f32 y14;
+    struct Table *tab;
+  };
+  struct Obj
+  {
+    u8 pad[4];
+    u8 en;
+    u8 p[39];
+    struct Table *t2c;
+    u8 pad2[4];
+    struct Table *t34;
+    u8 q[0x14];
+    struct Cur *cur;
+  };
+  struct Obj *obj = (struct Obj *) arg0;
+  if (obj->en == 0)
+  {
+    return;
+  }
+  f32 eps = lbl_80558DC4;
+  f32 zero = lbl_805615D4;
+  (void) zero;
+  while (fn_80127A50(arg0) != 0)
+  {
+    struct Cur *cur = obj->cur;
+    u8 sbuf[0x40];
+    FloatPair80145A24 pp = fn_80145A24((void *) sbuf);
+    f64 pair = *((f64 *) (&pp));
+    f32 px = ((f32 *) (&pair))[0];
+    f32 py = ((f32 *) (&pair))[1];
+    if (cur->cur != 0)
     {
-        struct Cur *cur = obj->cur;
-        struct Table *t = cur->tab;
-        f32 z = lbl_80561608;
-        (void)z;
-        for (s32 i = 0; i < t->count; i++) {
-            u8 *e = (u8 *)t->data + i * 0x18;
-            void *o10 = *(void **)(e + 0x10);
-            if (o10 != 0) {
-                f32 y = fn_801452B4(*(f32 *)((u8 *)o10 + 8) + *(f32 *)(e + 4));
-                u8 *o10b = *(u8 **)(e + 0x10);
-                f32 x = fn_801451DC(4, *(f32 *)(o10b + 4) + *(f32 *)(e + 0));
-                fn_80010B80(1, y, x, *(f32 *)(e + 8), *(f32 *)(e + 0xC));
-            } else {
-                f32 y2 = fn_801452B4(*(f32 *)(e + 4));
-                f32 x2 = fn_801451DC(4, *(f32 *)(e + 0));
-                fn_80010B80(1, y2, x2, *(f32 *)(e + 8), *(f32 *)(e + 0xC));
-            }
+      if ((((s32 *) sbuf)[9] & 1) != 0)
+      {
+        f32 dx = px - cur->x10;
+        f32 dy = py - cur->y14;
+        float adx = __fabsf(dx);
+        float ady = __fabsf(dy);
+        cur->x10 = dx;
+        cur->y14 = dy;
+        if ((!(adx <= eps)) || (!(ady <= eps)))
+        {
+          cur->flag = 1;
         }
+        void *o = cur->cur;
+        void **vt = *((void ***) o);
+        void (*fn)(void *, f32 *, void *) = (void (*)(void *, f32 *, void *)) vt[2];
+        f32 tmp[2];
+        tmp[0] = dx;
+        tmp[1] = dy;
+        fn(o, tmp, *((void **) (((u8 *) o) + 0x10)));
+      }
+      else
+      {
+        if ((cur->flag == 0) && (((s32 *) sbuf)[0] == 1))
+        {
+          void *o2 = cur->cur;
+          void **vt2 = *((void ***) o2);
+          void (*fn2)(void *) = (void (*)(void *)) vt2[5];
+          fn2(o2);
+        }
+        cur->cur = 0;
+      }
     }
+    else
     {
-        struct Cur *cur = obj->cur;
-        struct Table *t = obj->t2c;
-        f32 z = lbl_80561610;
-        (void)z;
-        for (s32 i = 0; i < t->count; i++) {
-            u8 *e = (u8 *)t->data + i * 0x28;
-            s32 flag = 1;
-            u8 *sel = (u8 *)cur->sel;
-            if (sel != 0 && *(void **)(sel + 0x10) == e) flag = 0;
-            s32 color = flag ? 0x70ffffff : 0xc0ffffff;
-            f32 y = fn_801452B4(*(f32 *)(e + 8));
-            f32 x = fn_801451DC(4, *(f32 *)(e + 4));
-            fn_80010B80(color, y, x, *(f32 *)(e + 0x10), *(f32 *)(e + 0x14));
-            void *cc = cur->cur;
-            if (cc != 0 && *(void **)((u8 *)cc + 0x10) == e) {
-                f32 y2 = fn_801452B4(*(f32 *)(e + 8) - z);
-                f32 x2 = fn_801451DC(4, *(f32 *)(e + 4));
-                ((void (*)(s32, s32, s32, ...))fn_8000FF88)(-1, 9, (s32)&lbl_8032D2B0, lbl_80561614, y2, x2, *(f32 *)(e + 4), *(f32 *)(e + 8), *(f32 *)(e + 0x10), *(f32 *)(e + 0x14));
-            }
+      struct Table *t = cur->tab;
+      void *cand[10];
+      s32 nc = 0;
+      for (s32 i = 0; i < t->count; i++)
+      {
+        u8 *e = ((u8 *) t->data) + (i * 0x18);
+        if ((*((s32 *) (e + 0x14))) == 0)
+        {
+          continue;
         }
+        u8 *pr = *((u8 **) (e + 0x10));
+        if (pr == 0)
+        {
+          continue;
+        }
+        f32 x0 = (*((f32 *) (pr + 4))) + (*((f32 *) (e + 0)));
+        if (!(px == x0))
+        {
+          if (!(px >= x0))
+          {
+            continue;
+          }
+          if (!(px < ((*((f32 *) (e + 8))) + x0)))
+          {
+            continue;
+          }
+          f32 y0 = (*((f32 *) (pr + 8))) + (*((f32 *) (e + 4)));
+          if (!(py == y0))
+          {
+            if (!(py >= y0))
+            {
+              continue;
+            }
+            if (!(py < ((*((f32 *) (e + 0xC))) + y0)))
+            {
+              continue;
+            }
+            if (nc < 10)
+            {
+              cand[nc++] = e;
+            }
+          }
+        }
+      }
+
+      void *pick = (nc >= 1) ? (cand[0]) : (0);
+      cur->sel = pick;
+      if (((pick != 0) && ((*((s32 *) (((u8 *) pick) + 0x14))) != 0)) && (((s32 *) sbuf)[0] == 0))
+      {
+        cur->cur = pick;
+        cur->flag = 0;
+      }
     }
+    cur->x10 = px;
+    cur->y14 = py;
+  }
+
+  {
+    struct Cur *cur = obj->cur;
+    struct Table *t = cur->tab;
+    f32 z = lbl_80561608;
+    (void) z;
+    for (unsigned int i = 0; i < t->count; i++)
     {
-        struct Cur *cur = obj->cur;
-        struct Table *t = obj->t34;
-        f32 z = lbl_80561610;
-        (void)z;
-        for (s32 i = 0; i < t->count; i++) {
-            u8 *e = (u8 *)t->data + i * 0x1C;
-            s32 flag = 1;
-            u8 *sel = (u8 *)cur->sel;
-            if (sel != 0 && *(void **)(sel + 0x10) == e) flag = 0;
-            s32 color = flag ? ((*(u32 *)(e + 0x18) & 0x00FFFFFF) | 0x70000000) : 0xc0ffffff;
-            f32 y = fn_801452B4(*(f32 *)(e + 8));
-            f32 x = fn_801451DC(4, *(f32 *)(e + 4));
-            fn_80010B80(color, y, x, *(f32 *)(e + 0x10), *(f32 *)(e + 0x14));
-            void *cc = cur->cur;
-            if (cc != 0 && *(void **)((u8 *)cc + 0x10) == e) {
-                f32 y2 = fn_801452B4(*(f32 *)(e + 8) - z);
-                f32 x2 = fn_801451DC(4, *(f32 *)(e + 4));
-                ((void (*)(s32, s32, s32, ...))fn_8000FF88)(-1, 9, (s32)&lbl_8032D2B0, lbl_80561614, y2, x2, *(f32 *)(e + 4), *(f32 *)(e + 8), *(f32 *)(e + 0x10), *(f32 *)(e + 0x14));
-            }
-        }
+      u8 *e = ((u8 *) t->data) + (i * 0x18);
+      void *o10 = *((void **) (e + 0x10));
+      if (o10 != 0)
+      {
+        f32 y = fn_801452B4((*((f32 *) (((u8 *) o10) + 8))) + (*((f32 *) (e + 4))));
+        u8 *o10b = *((u8 **) (e + 0x10));
+        f32 x = fn_801451DC(4, (*((f32 *) (o10b + 4))) + (*((f32 *) (e + 0))));
+        fn_80010B80(1, y, x, *((f32 *) (e + 8)), *((f32 *) (e + 0xC)));
+      }
+      else
+      {
+        f32 y2 = fn_801452B4(*((f32 *) (e + 4)));
+        volatile unsigned short x2 = fn_801451DC(4, *((f32 *) (e + 0)));
+        fn_80010B80(1, y2, x2, *((f32 *) (e + 8)), *((f32 *) (e + 0xC)));
+      }
     }
+
+  }
+  {
+    struct Cur *cur = obj->cur;
+    struct Table *t = obj->t2c;
+    f32 z = lbl_80561610;
+    (void) z;
+    for (s32 i = 0; i < t->count; i++)
+    {
+      u8 *e = ((u8 *) t->data) + (i * 0x28);
+      s32 flag = 1;
+      u8 *sel = (u8 *) cur->sel;
+      if ((sel != 0) && (e == (*((void **) (sel + 0x10)))))
+      {
+        flag = 0;
+      }
+      s32 color = (flag) ? (0x70ffffff) : (0xc0ffffff);
+      f32 y = fn_801452B4(*((f32 *) (e + 8)));
+      f32 x = fn_801451DC(4, *((f32 *) (e + 4)));
+      fn_80010B80(color, y, x, *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
+      void *cc = cur->cur;
+      if ((cc != 0) && ((*((void **) (((u8 *) cc) + 0x10))) == e))
+      {
+        f32 y2 = fn_801452B4((*((f32 *) (e + 8))) - z);
+        f32 x2 = fn_801451DC(4, *((f32 *) (e + 4)));
+        ((void (*)(s32, s32, s32, ...)) fn_8000FF88)(-1, 9, (s32) (&lbl_8032D2B0), lbl_80561614, y2, x2, *((f32 *) (e + 4)), *((f32 *) (e + 8)), *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
+      }
+    }
+
+  }
+  {
+    struct Cur *cur = obj->cur;
+    struct Table *t = obj->t34;
+    f32 z = lbl_80561610;
+    (void) z;
+    for (s32 i = 0; i < t->count; i++)
+    {
+      u8 *e = ((u8 *) t->data) + (i * 0x1C);
+      s32 flag = 1;
+      u8 *sel = (u8 *) cur->sel;
+      if ((sel != 0) && ((*((void **) (sel + 0x10))) == e))
+      {
+        flag = 0;
+      }
+      s32 color = (flag) ? (((*((u32 *) (e + 0x18))) & 0x00FFFFFF) | 0x70000000) : (0xc0ffffff);
+      f32 y = fn_801452B4(*((f32 *) (e + 8)));
+      f32 x = fn_801451DC(4, *((f32 *) (e + 4)));
+      fn_80010B80(color, y, x, *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
+      void *cc = cur->cur;
+      if (((cc != 0) && (e == (*((void **) (((u8 *) cc) + 0x10))))) != 0)
+      {
+        f32 y2 = fn_801452B4((*((f32 *) (e + 8))) - z);
+        f32 x2 = fn_801451DC(4, *((f32 *) (e + 4)));
+        ((void (*)(s32, s32, s32, ...)) fn_8000FF88)(-1, 9, (s32) (&lbl_8032D2B0), lbl_80561614, y2, x2, *((f32 *) (e + 4)), *((f32 *) (e + 8)), *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
+      }
+    }
+
+  }
 }
 
 extern "C" void *fn_80148D74(void *object, s32 deleting) {

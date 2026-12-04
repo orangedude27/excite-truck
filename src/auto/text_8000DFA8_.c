@@ -899,7 +899,7 @@ void fn_800104B0(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f
  * the scaled text are drawn. */
 void drawUiLabel(s32 message, s32 regionId, s32 unused) {
     extern s32 fn_80137C74(void);
-    extern f32 fn_800108C8(f32, s32);
+    extern f32 scaledTextWidth(f32, s32);
     extern f32 fn_80011E04(s32);
     extern f32 fn_80011E1C(s32);
     extern void fn_80010B80(s32, f32, f32, f32, f32);
@@ -934,7 +934,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
         textScale = lbl_80560264;
     else
         textScale = lbl_80560318;
-    boxWidth = lbl_805602F8 + fn_800108C8(textScale, message);
+    boxWidth = lbl_805602F8 + scaledTextWidth(textScale, message);
     if (isHighlighted != 0)
         boxHeight = lbl_805602EC;
     else
@@ -1017,7 +1017,7 @@ s32 fn_8001084C(s32 scaleValue, s32 text) {
 }
 #pragma pop
 /* Measures text width with the default UI font, scaled by the given factor and the UI text scale. */
-f32 fn_800108C8(f32 scale, s32 text) {
+f32 scaledTextWidth(f32 scale, s32 text) {
     return (scale * ((f32 (*)(s32, s32, f32))getTextWidth)(lbl_8055D490, text, lbl_80560264)) * lbl_805602C8;
 }
 #pragma pop
@@ -1440,7 +1440,7 @@ void fn_80010F38(char *name, s32 a2, s32 a3, s32 a4, f32 f1) {
 void fn_80010FDC(char *name, s32 id) {
     extern f32 lbl_8055D4D8;
     extern f32 fn_8000EDC0(s32);
-    extern f32 fn_800108C8(f32, s32);
+    extern f32 scaledTextWidth(f32, s32);
     extern void *memset(void *, s32, u32);
     extern char *strncpy(char *, const char *, unsigned long);
     char buf[0x200];
@@ -1459,7 +1459,7 @@ void fn_80010FDC(char *name, s32 id) {
 
     temp_f30 = lbl_8055D4D8;
     temp_f29 = fn_8000EDC0(id);
-    if (fn_800108C8(temp_f29, (s32)name) > temp_f30) {
+    if (scaledTextWidth(temp_f29, (s32)name) > temp_f30) {
         root = (Unk80350F88 *)&lbl_803514A0;
         temp_f31 = lbl_80560264;
         bufp = buf;
@@ -1469,7 +1469,7 @@ void fn_80010FDC(char *name, s32 id) {
             memset(buf, zero, 0x200);
             len = 0;
             space = -1;
-            while (*namep != 0 && *namep != '\n' && fn_800108C8(temp_f29, (s32)buf) < temp_f30) {
+            while (*namep != 0 && *namep != '\n' && scaledTextWidth(temp_f29, (s32)buf) < temp_f30) {
                 if (*(volatile char *)namep == ' ') {
                     space = len;
                     len = space;
@@ -2501,9 +2501,9 @@ __repair_literal = 1;
             break;
         case 2:
             fn_80010074(-1, 0x12, (const char *)&lbl_80558AAC, lbl_80560264,
-                        ((f32 (*)(const char *, f32))fn_800108C8)(&lbl_80558AA8, lbl_80560264) + x1, y1, *(s32 *)(entry + 0x2c));
+                        ((f32 (*)(const char *, f32))scaledTextWidth)(&lbl_80558AA8, lbl_80560264) + x1, y1, *(s32 *)(entry + 0x2c));
             fn_80010074(-1, 0x11, (const char *)&lbl_80558AA4, lbl_80560264,
-                        ((f32 (*)(const char *, f32))fn_800108C8)(&lbl_80558AB0, lbl_80560264) + x1, y1, entry);
+                        ((f32 (*)(const char *, f32))scaledTextWidth)(&lbl_80558AB0, lbl_80560264) + x1, y1, entry);
             break;
         case 3:
             sprintf(buf, (const char *)&lbl_80558AAC, *(s32 *)(entry + 0x2c));
