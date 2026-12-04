@@ -234,7 +234,7 @@ extern "C" void fn_80292864(void) {
 #pragma cplusplus reset
 
 /* The names the chunk system code hands the allocator, and the error it prints
- * for an unknown type (lbl_80349170; fn_802928D4 picks one per chunk type). */
+ * for an unknown type (lbl_80349170; buildChunkSys picks one per chunk type). */
 typedef struct ChunkSysNames {
     char car[0x10];      /* "car chunk sys" */
     char ter[0x10];      /* "ter chunk sys" */
@@ -243,7 +243,7 @@ typedef struct ChunkSysNames {
 } ChunkSysNames;
 
 /* A chunk effect object, an nw4r::ef::Effect: the "car", "ter" and "wood" chunk
- * systems fn_802928D4 allocates.  Its chunk models -- "<model_base>1.mod" ..
+ * systems buildChunkSys allocates.  Its chunk models -- "<model_base>1.mod" ..
  * "<model_base>8.mod" -- are loaded by loadCarChunkModels (car), loadTerrainChunkModels (ter) and
  * loadWoodChunkModels (wood); the chunk records start just after, at +0x2C, and their
  * count is the s32 at the end of the object (+0x2FAC car, +0x4C2C ter,
@@ -259,7 +259,7 @@ typedef struct ChunkSys {
  * chunkCacheInsert fills it and fn_80292FB4 releases it. */
 typedef struct ChunkCacheEntry {
     char name[0x10];  /* +0x00 the name it was requested under (getChunkSys) */
-    void *system;     /* +0x10 the ChunkSys fn_802928D4 built for it */
+    void *system;     /* +0x10 the ChunkSys buildChunkSys built for it */
     s32 refCount;     /* +0x14 how many hold it; 0 frees it (fn_80292B48) */
 } ChunkCacheEntry;
 
@@ -278,7 +278,7 @@ extern void *fn_80293A00(void *, void *, int, int, int);
 extern void *fn_80294254(void *, void *, int, int, int);
 extern void fn_802E317C(void *);
 #pragma cplusplus on
-int fn_802928D4(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
+int buildChunkSys(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
     char *str = lbl_80349170;
     void *ptr;
 
@@ -308,11 +308,11 @@ int fn_802928D4(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
     return (int)ptr;
 }
 #pragma cplusplus reset
-extern int fn_802928D4(int, int, int, int, int, int);
+extern int buildChunkSys(int, int, int, int, int, int);
 /* Creates a fresh chunk (no parent) of the requested type via the subsystem
- * dispatcher fn_802928D4, forwarding the data pointer and init parameters. */
+ * dispatcher buildChunkSys, forwarding the data pointer and init parameters. */
 void fn_802929D8(int chunkType, int chunkData, int initArg0, int initArg1) {
-    fn_802928D4(0, chunkType, chunkData, initArg0, initArg1, chunkData);
+    buildChunkSys(0, chunkType, chunkData, initArg0, initArg1, chunkData);
 }
 
 #pragma cplusplus on
@@ -354,7 +354,7 @@ extern "C" int getChunkSys(const char *name, int unused) {
     int resourceType = (int)resource->getName(strings + 0x70);
     int resourceSize = resource->getSize(strings + 0x7C, 0);
     int resourceFlags = resource->getType(strings + 0x88, 0);
-    int result = ((int (*)(int, int, int, int, int))fn_802928D4)((int)resource, resourceId, resourceType, resourceSize, resourceFlags);
+    int result = ((int (*)(int, int, int, int, int))buildChunkSys)((int)resource, resourceId, resourceType, resourceSize, resourceFlags);
     chunkCacheInsert(lbl_804B4168, (void *)result, name);
     return result;
 }
@@ -474,7 +474,7 @@ check_list:
 }
 #pragma scheduling on
 /* One row of lbl_802FA998: a chunk type's name and the id the chunk system uses
- * for it (fn_802928D4 allocates the matching "car/ter/wood chunk sys" for it). */
+ * for it (buildChunkSys allocates the matching "car/ter/wood chunk sys" for it). */
 struct ChunkType {
     const char *name;
     int id;
