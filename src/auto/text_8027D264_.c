@@ -6,7 +6,7 @@ extern void fn_8001D9B4(void *);
 extern void *fn_8001285C(int);
 extern void fn_80007FF0(int);
 extern char lbl_80347DE8[];
-extern int fn_80007F90(int);
+extern int getEventNameById(int);
 extern int lbl_8055C784;
 extern int lbl_8055C77C;
 extern int lbl_8055C774;
@@ -305,7 +305,7 @@ extern "C" void fn_8027D7B8(const void *selection) {
     /* UI callback: read the contest id from selection+0xC, look up its 0x28-byte
      * contest entry, and pass the entry's event id (entry+8) to the event-name lookup. */
     int contestId = *(const int *)((const char *)selection + 0xC);
-    fn_80007F90(*(int *)((char *)fn_8001285C(contestId) + 8));
+    getEventNameById(*(int *)((char *)fn_8001285C(contestId) + 8));
 }
 
 #pragma push

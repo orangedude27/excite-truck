@@ -210,7 +210,7 @@ extern void *lbl_8055F680;
 #pragma push
 #pragma cplusplus on
 extern "C" void *fn_80258354(void);
-extern "C" const char *fn_80007F90(unsigned int);
+extern "C" const char *getEventNameById(unsigned int);
 extern "C" void *lbl_8055F680;
 extern "C" char lbl_80347E50[];
 extern "C" char lbl_8055C798;
@@ -238,9 +238,9 @@ extern "C" void fn_8027E908(void) {
     ((InitObj *)lbl_8055F680)->v1(base+0x30, base+0x14, 1);
     ((InitObj *)lbl_8055F680)->v1(base+0x3c, base+0x14, 2);
     ((InitObj *)lbl_8055F680)->v1(base+0x48, base+0x14, 4);
-    idName = fn_80007F90(0x180201);
+    idName = getEventNameById(0x180201);
     ((InitObj *)lbl_8055F680)->v1(idName, base+0x58, 1);
-    idName = fn_80007F90(0x180302);
+    idName = getEventNameById(0x180302);
     ((InitObj *)lbl_8055F680)->v1(idName, base+0x58, 2);
     ((InitObj *)lbl_8055F680)->v1(base+0x68, base+0x58, 1);
     ((InitObj *)lbl_8055F680)->v1(&lbl_8055C798, base+0x78, 0);

@@ -304,7 +304,7 @@ int fn_80139EC4(void *container, float x, float y) {
     return 0;
 }
 
-extern int fn_80007F90(int); /* zone id -> its name string; kept int here, cast at the call */
+extern int getEventNameById(int); /* zone id -> its name string; kept int here, cast at the call */
 extern void *__AXGetStudio_8000AC2C(void); /* -> the device/directory name buffer used in archive paths */
 extern char *fn_80029004(char *, int); /* strrchr: last occurrence of the character */
 extern int sprintf(char *, const char *, ...);
@@ -319,7 +319,7 @@ extern __declspec(section ".sdata") const char lbl_80559C50[];
 extern __declspec(section ".sdata") const char lbl_80559C58[];
 #pragma cplusplus on
 /* Opens the current zone's resource table.  The loader's zone id (+8) is mapped
-   to the zone's name (fn_80007F90) and asked for as "c_<zone>" in the external
+   to the zone's name (getEventNameById) and asked for as "c_<zone>" in the external
    table of the source object at +0x20.  A path that already holds a '/' is taken
    as it is; otherwise it is put on the default device as "<device>/c_<zone>.va0".
    fn_80131810 opens that; when it fails for a device-built path, the same name
@@ -339,7 +339,7 @@ extern "C" void fn_80139F5C(void *loader) {
     };
     char entryName[0x40];
     char path[0x80];
-    const char *zoneName = (const char *)fn_80007F90(*(int *)((char *)loader + 8));
+    const char *zoneName = (const char *)getEventNameById(*(int *)((char *)loader + 8));
     void *entryPath;
     unsigned char hasSlash;
     sprintf(entryName, lbl_80559C50, zoneName); /* "c_%s" */

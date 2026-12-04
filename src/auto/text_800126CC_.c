@@ -29,7 +29,7 @@ extern void fn_8013C8B8(void);
 extern int fn_8019B3C(void);
 extern int fn_8019B54(void);
 extern void fn_80013724(void);
-extern int fn_80007F90(int);
+extern int getEventNameById(int);
 extern int fn_801345D8(void *, int, const char *, ...);
 void fn_80012984();
 typedef void *(*Vfn_8001335C)();
@@ -233,7 +233,7 @@ void fn_80012984(int arg0) {
             fn_801345D8(pathBuf, 0x80, strBase + 0x144,
                         *(int *)((char *)resourceInfo + 4),
                         lbl_803518C0 + *(int *)(entry + 4) * 0x84 + 8,
-                        fn_80007F90(*(int *)(entry + 8)));
+                        getEventNameById(*(int *)(entry + 8)));
         }
     }
     fn_80013A34();
@@ -515,13 +515,12 @@ extern "C" void fn_8001335C(int a0, int arg1) {
     int i;
     Dummy *obj;
     char *base = lbl_802FC610;
-    int zero = 0;
     if (a0 != 0) {
         for (i = 0; (obj = (Dummy *)((Dummy *)a0)->child(i)) != 0; i++) {
             if (stricmp(obj->name(), lbl_80558B68) == 0) {
                 if (fn_8012C33C(obj->get(lbl_80558B1C)) == 0)
                     Abend_Panic(base + 0x488, obj->get(lbl_80558B1C));
-                obj->set(lbl_80558B1C, zero);
+                obj->set(lbl_80558B1C, 0);
                 ((void (*)())fn_80013618)();
             } else if (stricmp(obj->name(), lbl_80558B70) == 0) {
                 if ((int)lbl_8055D504 >= 0x23)
@@ -535,10 +534,10 @@ extern "C" void fn_8001335C(int a0, int arg1) {
                     Abend_Panic(base + 0x4E4, lbl_8055D518 - 1);
                 if (fn_80012AB4(obj) != 0) {
                     fn_80012B50(lbl_803551E0 + lbl_8055D518 * 0x88, -1 - lbl_8055D518, obj, arg1);
-                    *(int *)(lbl_803551E0 + lbl_8055D518 * 0x88 + 0x84) = zero;
-                    lbl_8055D518 += 1;
+                    *(int *)(lbl_803551E0 + lbl_8055D518 * 0x88 + 0x84) = 0;
+                    lbl_8055D518 = lbl_8055D518 + (1);
                 }
-            } else if (stricmp(obj->name(), base + 0x524) == 0 && lbl_8055D514 == zero) {
+            } else if (stricmp(obj->name(), base + 0x524) == 0 && lbl_8055D514 == 0) {
                 lbl_8055D514 = (int)obj;
             }
         }

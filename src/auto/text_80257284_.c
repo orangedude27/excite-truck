@@ -32,7 +32,7 @@ extern char gNameKey[4];
 int fn_80012854(void);
 void *fn_8001285C(int);
 void *fn_80007FF0(void *);
-void *fn_80007F90(void *);
+void *getEventNameById(void *);
 void fn_80257BB8(void *, int);
 void fn_8022D76C(void);
 
@@ -317,7 +317,7 @@ extern "C" void fn_802576EC(void *arg0) {
                 if (stricmp(name, key) == 0) {
                     pos = *(int *)(self + 0x5C);
                     UITable_WriteCell(self + 0x54, pos, 0, fn_80007FF0(*(void **)(entry + 8)), 0);
-                    UITable_WriteCell(self + 0x54, pos, 1, fn_80007F90(*(void **)(entry + 8)), 0);
+                    UITable_WriteCell(self + 0x54, pos, 1, getEventNameById(*(void **)(entry + 8)), 0);
                     *(int *)(self + pos * 4 + 0x8C) = *(int *)entry;
                 }
             }

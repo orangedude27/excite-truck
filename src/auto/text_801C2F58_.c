@@ -509,7 +509,7 @@ extern s32 fn_8012C33C(void *);
 extern s32 lbl_8055E814;
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
-extern const char *fn_80007F90(u32);
+extern const char *getEventNameById(u32);
 extern char lbl_8055A990[];
 void fn_801C3D88(void *arg0) {
     s32 i;
@@ -542,7 +542,7 @@ void fn_801C3D88(void *arg0) {
                 cfg = (void *)getContestVarTable();
                 r = (*(s32(**)(void *, char *))(*(u8 **)cfg + 0x14))(cfg, lbl_80336B00 + 0x130);
             } else {
-                r = (s32)fn_80007F90(__AXFXGetLfoSinTable_801769CC()[1]);
+                r = (s32)getEventNameById(__AXFXGetLfoSinTable_801769CC()[1]);
             }
             val = r;
         }
@@ -3537,7 +3537,7 @@ extern char lbl_80336B00[];
 extern s32 lbl_8055E814;
 extern s32 File_Open(const char *);
 extern s32 fn_801C9920(s32, s32);
-extern const char *fn_80007F90(u32);
+extern const char *getEventNameById(u32);
 extern void closeFileHandle(s32 *);
 extern void fn_802E3AD0(s32, const char *, ...);
 #pragma scheduling invalid_target
@@ -3570,7 +3570,7 @@ extern "C" void saveInterludeTableFile(char *fileName) {
    if(table->find(base+OFF_INTERLUDE_VAR_NAME)!=0) {
     table2=(DebugVarTable*)getContestVarTable();
     foundName=(s32)table2->valueOf(base+OFF_INTERLUDE_VAR_NAME);
-   } else foundName=(s32)fn_80007F90(__AXFXGetLfoSinTable_801769CC()[1]);
+   } else foundName=(s32)getEventNameById(__AXFXGetLfoSinTable_801769CC()[1]);
    tableName=foundName;
    break;
   default:

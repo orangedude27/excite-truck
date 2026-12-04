@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 // Symbol guide (the project cannot rename game symbols yet): loadRaceEvents
 // (loadRaceEventTable), freeRaceEventConfig (fn_80007F04), initRaceEvents (fn_80007F40),
-// shutdownRaceEvents (fn_80007F68), getEventName (fn_80007F90), getEventTypeName
+// shutdownRaceEvents (fn_80007F68), getEventName (getEventNameById), getEventTypeName
 // (fn_80007FF0), getEventId (fn_80008050), getRaceEventCount (fn_800080D8),
 // findRaceEventIndex (fn_800080E8), getRaceEventName (fn_80008158),
 // getRaceEventDisplayString (getEventDisplayName), getRaceEventEnviron (getEventEnvironName),
@@ -153,7 +153,7 @@ void fn_80007F68(void) {
     fn_80007F04();
 }
 #pragma scheduling invalid_target
-const char* fn_80007F90(u32 eventId) {
+const char* getEventNameById(u32 eventId) {
     /* Look up the name string for an event ID in the event table, or return "?" if not found. */
     EventNameEntry *entry = lbl_802FB70C;
     while (entry->eventId) {
