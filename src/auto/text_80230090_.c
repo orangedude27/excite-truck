@@ -191,7 +191,7 @@ void drawTextWithXWrap(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
                  f32 farg4, f32 farg5, f32 farg6, s32 arg_sp0) {
     extern f32 getTextWidth(s32, s32, f32);
     extern void fn_80230C9C(f32 *, f32 *, f32, f32, f32);
-    extern void fn_80232BA4(s32, s32, s32, s32, f32, f32, f32, f32, f32);
+    extern void drawTextLine(s32, s32, s32, s32, f32, f32, f32, f32, f32);
     extern f32 lbl_80563610, lbl_80563618, lbl_8056361C;
     f32 clampedX, wrappedBaseX;
     f32 temp, charOffsetX, wrappedOffset;
@@ -222,9 +222,9 @@ void drawTextWithXWrap(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
         wrappedX = (wrappedBaseX - (-minX + maxX)) - widthOffset;
     }
     if (needsWrap != 0) {
-        fn_80232BA4(arg0, arg1, arg2, arg3, wrappedX, farg1, farg3, farg2, lbl_80563610);
+        drawTextLine(arg0, arg1, arg2, arg3, wrappedX, farg1, farg3, farg2, lbl_80563610);
     }
-    fn_80232BA4(arg0, arg1, arg2, arg3, clampedX, farg1, farg3, farg2, lbl_80563610);
+    drawTextLine(arg0, arg1, arg2, arg3, clampedX, farg1, farg3, farg2, lbl_80563610);
 }
 #pragma pop
 
@@ -288,7 +288,7 @@ void drawTextWithYWrap(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
                  f32 farg0, f32 farg1, f32 farg2, f32 farg3,
                  f32 farg4, f32 farg5, f32 farg6, s32 arg_sp0) {
     extern s32 fn_80232B70(s32);
-    extern void fn_80232BA4(s32, s32, s32, s32, f32, f32, f32, f32, f32);
+    extern void drawTextLine(s32, s32, s32, s32, f32, f32, f32, f32, f32);
     extern f32 lbl_80563620, lbl_80563624;
     f32 clampedY, wrappedBaseY;
     f32 temp_f1, textOffsetY, wrappedOffset;
@@ -319,9 +319,9 @@ void drawTextWithYWrap(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
         wrappedY = clampedY - (-minY + maxY);
     }
     if (needsWrap != 0) {
-        fn_80232BA4(arg0, arg1, arg2, arg3, farg0, wrappedY, farg3, farg2, lbl_80563610);
+        drawTextLine(arg0, arg1, arg2, arg3, farg0, wrappedY, farg3, farg2, lbl_80563610);
     }
-    fn_80232BA4(arg0, arg1, arg2, arg3, farg0, clampedY, farg3, farg2, lbl_80563610);
+    drawTextLine(arg0, arg1, arg2, arg3, farg0, clampedY, farg3, farg2, lbl_80563610);
 }
 #pragma processor gekko
 #pragma use_lmw_stmw on

@@ -1055,7 +1055,7 @@ void fn_80232B80(s32 coordTransform) {
 #pragma push
 #pragma processor 750
 #pragma dont_inline on
-void fn_80232BA4(char *text, s32 font, s32 color, s32 x, f32 y, f32 scaleX, f32 scaleY, f32 spacing, f32 alpha) {
+void drawTextLine(char *text, s32 font, s32 color, s32 x, f32 y, f32 scaleX, f32 scaleY, f32 spacing, f32 alpha) {
     s32 adjustedColor = color;
 
     /* Let the debug hook adjust the color, then render with default extra spacing when text is non-empty. */
@@ -1088,7 +1088,7 @@ extern int vsprintf(char *, const char *, va_list);
 extern f32 lbl_8056368C;
 extern f32 lbl_80563684;
 extern void fn_80232040(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
-extern void fn_80232BA4(char *, s32, s32, s32, f32, f32, f32, f32, f32);
+extern void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
 extern void fn_80233AA4(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
 extern void applyTextAlignmentOffset(u8 *arg0, u8 *arg1, f32 *arg2, f32 *arg3, s32 arg4, f32 farg0, f32 farg1);
 extern void fn_80233E80(s32 *arg0, s32 arg1);
@@ -1184,7 +1184,7 @@ extern f32 getTextWidth(s32, char *, f32);
  * symbols keep their placeholder names. */
 #define gTextFontHeight fn_80232B70   /* the font's line height, one byte into the font */
 #define gTextMeasureWidth getTextWidth /* pixel width of a string in a font, plus extra spacing */
-#define gTextDrawLine fn_80232BA4     /* draw one line of text now */
+#define gTextDrawLine drawTextLine     /* draw one line of text now */
 #define gTextQueueDraw queueTextDraw    /* queue one line of text to be drawn */
 #pragma push
 #pragma processor 750
@@ -1352,13 +1352,13 @@ void fn_802336AC(s32 arg0, s32 arg1, s32 arg2, const char *fmt, f32 farg0, f32 f
 }
 
 void fn_802337A0(f32 a, s32 b, f32 c, s32 d, f32 e, f32 f, s32 g, f32 h, const char *fmt, ...) {
-    /* Formats a string with vsprintf and draws it via fn_80232BA4 with the given font, color, flags, position, scale, spacing, and extra scale. */
+    /* Formats a string with vsprintf and draws it via drawTextLine with the given font, color, flags, position, scale, spacing, and extra scale. */
     #pragma scheduling invalid_target
     char buffer[0x80];
     va_list args;
     va_start(args, fmt);
     vsprintf(buffer, fmt, args);
-    fn_80232BA4(buffer, b, d, g, a, c, f, e, h);
+    drawTextLine(buffer, b, d, g, a, c, f, e, h);
 }
 
 #pragma push
@@ -1990,7 +1990,7 @@ void fn_80234AEC(void) {
 }
 
 /* Text draw settings kept inside a HUD/screen object; fn_80234AFC and friends read
-   these to draw a formatted string (see fn_80232BA4 for the draw call itself). */
+   these to draw a formatted string (see drawTextLine for the draw call itself). */
 typedef struct {
     s32 font;        /* font context pointer, e.g. the "bigtext.gtx" one at lbl_8055D498 */
     s32 color;       /* RGBA pen colour, 0xFF000000 = shadowed text */
@@ -2002,9 +2002,9 @@ typedef struct {
 #pragma push
 #pragma processor 750
 /* printf-style text draw for a screen object: formats `fmt` (plus the variadic
-   arguments) into a scratch buffer and draws it at (x, y) with fn_80232BA4, using the
+   arguments) into a scratch buffer and draws it at (x, y) with drawTextLine, using the
    font, colour, style flags, scale and spacing of the text settings record `style`.
-   The fixed 1.0f (lbl_80563684) is the pen value fn_80232BA4's callers normally pass
+   The fixed 1.0f (lbl_80563684) is the pen value drawTextLine's callers normally pass
    there. */
 void fn_80234AFC(TextDrawStyle *style, const char *fmt, f32 x, f32 y, ...) {
     char buffer[0x80];
@@ -2012,7 +2012,7 @@ void fn_80234AFC(TextDrawStyle *style, const char *fmt, f32 x, f32 y, ...) {
 
     va_start(args, y);
     vsprintf(buffer, fmt, args);
-    fn_80232BA4(buffer, style->font, style->color, style->style, x, y,
+    drawTextLine(buffer, style->font, style->color, style->style, x, y,
                 style->scale, lbl_80563684, style->spacing);
 }
 #pragma pop

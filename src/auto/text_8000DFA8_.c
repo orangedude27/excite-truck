@@ -812,7 +812,7 @@ void fn_80010074(s32 arg0, s32 arg1, const char *fmt, f32 farg0, f32 farg1, f32 
 #pragma scheduling on
 #pragma pop
 
-extern void fn_80232BA4(char *, s32, s32, s32, f32, f32, f32, f32, f32);
+extern void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
@@ -823,7 +823,7 @@ void fn_80010188(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f
     /* Format a string and draw it at (x, y) using the given color and scaled text size. */
     va_start(args, y);
     vsprintf(textBuffer, fmt, args);
-    fn_80232BA4(textBuffer, lbl_8055D490, color, lineHeight,
+    drawTextLine(textBuffer, lbl_8055D490, color, lineHeight,
                 x, y, lbl_805602C8 * scale,
                 lbl_80560280, lbl_80560264);
 }
@@ -875,7 +875,7 @@ void fn_800103B8(s32 color, s32 flags, f32 scale, f32 x, f32 y, f32 width, const
 #pragma processor 750
 #pragma scheduling invalid_target
 /* printf-style draw with the large font: formats the message into a scratch buffer
-   and queues a draw of it (fn_80232BA4) with the "bigtext.gtx" font context
+   and queues a draw of it (drawTextLine) with the "bigtext.gtx" font context
    (lbl_8055D498) in the given colour and line height, at (x, y) and at the given
    text scale -- unlike fn_80010188, which draws the same way with the normal UI
    font, the scale is used as-is and not multiplied by the UI scale lbl_805602C8.
@@ -885,7 +885,7 @@ void fn_800104B0(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f
     va_list args;
     va_start(args, y);
     vsprintf(textBuffer, fmt, args);
-    fn_80232BA4(textBuffer, lbl_8055D498, color, lineHeight, x, y, scale, lbl_80560280, lbl_80560264);
+    drawTextLine(textBuffer, lbl_8055D498, color, lineHeight, x, y, scale, lbl_80560280, lbl_80560264);
 }
 #pragma scheduling on
 #pragma pop

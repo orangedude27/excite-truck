@@ -132,7 +132,7 @@ extern double lbl_805604E8;
 void fn_80176734(void);
 int fn_801312EC(void*, void*);
 void fn_80131318();
-int fn_80232BA4(int, int, int, int, float, float, float, float, float);
+int drawTextLine(int, int, int, int, float, float, float, float, float);
 extern void *fn_80131810(void *);
 extern void releaseValueFile(void *);
 extern int fn_80277960(void *, void *, void *);
@@ -712,8 +712,8 @@ void fn_800209A0(int arg0, float arg1)
   drawTexturedQuad(lbl_80558D7C, color, f25, f28, f26 - f25, f28 - f29, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
   fn_80148134(lbl_80560508, lbl_8056050C, &outA, &outB, 2);
   fn_80148134(lbl_80560508, lbl_80560510, &outC, &outD, 2);
-  fn_80232BA4(lbl_8055D660, lbl_8055D64C, color, 9, outA, outB, lbl_80560514, lbl_805604B4, lbl_805604B8);
-  fn_80232BA4(lbl_8055D664, lbl_8055D64C, color, 9, outC, outD, lbl_80560518, lbl_805604B4, lbl_805604B8);
+  drawTextLine(lbl_8055D660, lbl_8055D64C, color, 9, outA, outB, lbl_80560514, lbl_805604B4, lbl_805604B8);
+  drawTextLine(lbl_8055D664, lbl_8055D64C, color, 9, outC, outD, lbl_80560518, lbl_805604B4, lbl_805604B8);
   if ((lbl_8055D646 == 0) && (lbl_8055D647 != 0))
   {
     g = lbl_805604D8;
@@ -944,14 +944,14 @@ void fn_800209A0(int arg0, float arg1)
       {
         float f23;
         f23 = f27 - (f26 * (((f32) i) - f25));
-        fn_80232BA4(textId, lbl_8055D64C, color, 0x11, f29 + f24, f23, lbl_8056054C, lbl_805604B4, lbl_805604B8);
+        drawTextLine(textId, lbl_8055D64C, color, 0x11, f29 + f24, f23, lbl_8056054C, lbl_805604B4, lbl_805604B8);
         if (svals[i] != 8)
         {
-          fn_80232BA4((int) buf, lbl_8055D64C, color, 0x12, (f28 + f24) - f29, f23, lbl_8056054C, lbl_805604B4, lbl_805604B8);
+          drawTextLine((int) buf, lbl_8055D64C, color, 0x12, (f28 + f24) - f29, f23, lbl_8056054C, lbl_805604B4, lbl_805604B8);
         }
         else
         {
-          fn_80232BA4((int) buf, lbl_8055D650, color, 0x12, lbl_805604C4 + ((f28 + f24) - f29), arg1 + f23, lbl_80560550, lbl_805604B4, arg1);
+          drawTextLine((int) buf, lbl_8055D650, color, 0x12, lbl_805604C4 + ((f28 + f24) - f29), arg1 + f23, lbl_80560550, lbl_805604B4, arg1);
         }
       }
     }
@@ -972,7 +972,7 @@ extern int fn_8020DE1C(void);
    "Tips:LOADING" text drawn by fn_8001FF34, has the same layout. */
 struct TipsTextObj {
     void *path;               /* +0 the "Page:Element" string it was built from */
-    int text;                 /* +4 resolved text object, drawn by fn_80232BA4 */
+    int text;                 /* +4 resolved text object, drawn by drawTextLine */
     unsigned int resolvedFor; /* +8 id of the font set +4 was resolved for */
 };
 extern struct TipsTextObj lbl_8035BAFC; /* the "ResultsOverlay:PRESS_TO_CONTINUE" prompt */
@@ -980,7 +980,7 @@ extern struct TipsTextObj lbl_8035BB08; /* the "ResultsOverlay:PRESS_FOR_OPTIONS
 extern char lbl_802FE374[], lbl_802FE398[]; /* those two prompts' "Page:Element" paths */
 
 /* Where the two prompts sit under the tips box, in UI screen coordinates. */
-#define PROMPT_LAYOUT      20          /* fn_80232BA4 layout flags the prompts share */
+#define PROMPT_LAYOUT      20          /* drawTextLine layout flags the prompts share */
 #define PROMPT_LEFT_X      lbl_80560500 /* -107.0f: "PRESS_FOR_OPTIONS" */
 #define PROMPT_RIGHT_X     lbl_8056055C /* +107.0f: "PRESS_TO_CONTINUE" */
 #define PROMPT_Y           lbl_80560558 /* -190.0f, shared by both */
@@ -1029,12 +1029,12 @@ int updateResultsOverlay(void) {
         /* re-resolve each text when the font set changed, then draw it */
         fontSetId = lbl_8035BB08.resolvedFor;
         if (fontSetId != FONT_SET) fn_80131318(&lbl_8035BB08, fontSetId);
-        fn_80232BA4(lbl_8035BB08.text, UI_FONT, -1 /* opaque white */, PROMPT_LAYOUT,
+        drawTextLine(lbl_8035BB08.text, UI_FONT, -1 /* opaque white */, PROMPT_LAYOUT,
                     PROMPT_LEFT_X, PROMPT_Y, PROMPT_SCALE,
                     lbl_805604B4 /* 0.0f */, lbl_805604B8 /* 1.0f */);
         fontSetId = lbl_8035BAFC.resolvedFor;
         if (fontSetId != FONT_SET) fn_80131318(&lbl_8035BAFC, fontSetId);
-        fn_80232BA4(lbl_8035BAFC.text, UI_FONT, -1 /* opaque white */, PROMPT_LAYOUT,
+        drawTextLine(lbl_8035BAFC.text, UI_FONT, -1 /* opaque white */, PROMPT_LAYOUT,
                     PROMPT_RIGHT_X, PROMPT_Y, PROMPT_SCALE,
                     lbl_805604B4 /* 0.0f */, lbl_805604B8 /* 1.0f */);
     }
@@ -1284,5 +1284,5 @@ void fn_8001FF34(int arg0) {
     if (lbl_8035BAE4.unk_8 != lbl_8055E044) {
         fn_80131318(&lbl_8035BAE4);
     }
-    fn_80232BA4(lbl_8035BAE4.unk_4, lbl_8055D64C, arg0, 0x12, lbl_805604A8, lbl_805604AC, lbl_805604B0, lbl_805604B4, lbl_805604B8);
+    drawTextLine(lbl_8035BAE4.unk_4, lbl_8055D64C, arg0, 0x12, lbl_805604A8, lbl_805604AC, lbl_805604B0, lbl_805604B4, lbl_805604B8);
 }

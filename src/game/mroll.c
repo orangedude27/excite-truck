@@ -1001,7 +1001,7 @@ void fn_80241228(void) {
 extern int screenToCentered(float *, float *, int, int);
 extern int fn_801345D8(void *, int, void *, int);
 extern int fn_80131234(void *);
-extern int fn_80232BA4(int, int, int, float, float, float, float, float);
+extern int drawTextLine(int, int, int, float, float, float, float, float);
 extern int lbl_802FA300[3];
 extern char lbl_80342898[];
 extern float lbl_8056375C, lbl_80563760, lbl_80563764;
@@ -1046,7 +1046,7 @@ void fn_8024122C(void *statLabel) {
             style = 9;
         }
         localizedText = fn_80131234(msgKey);
-        ((int (*)(int, int, int, int, float, float, float, float, float))fn_80232BA4)(localizedText, *(int *)((char *)statLabel + MROLL_STAT_FONT_OFFSET), -0x100, style, centeredX, centeredY, textScale, lbl_80563758, lbl_80563764);
+        ((int (*)(int, int, int, int, float, float, float, float, float))drawTextLine)(localizedText, *(int *)((char *)statLabel + MROLL_STAT_FONT_OFFSET), -0x100, style, centeredX, centeredY, textScale, lbl_80563758, lbl_80563764);
     }
 }
 #pragma processor reset

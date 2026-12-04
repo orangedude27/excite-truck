@@ -115,7 +115,7 @@ extern void gxDrawPicture(int, float, float, float, float, float, int);
 extern void fn_802C92D0(void);
 extern void fn_802C92DC(int, int, int, int, int);
 extern void fn_802C92D8(void);
-extern void fn_80232BA4(char *, int, int, int, float, float, float, float, float);
+extern void drawTextLine(char *, int, int, int, float, float, float, float, float);
 extern float getTextWidth(int, char *, float);
 extern void fn_80028E00(char *, char *);
 extern void fn_802335F0(char *, int, float, float);
@@ -225,8 +225,8 @@ int fn_80245360(int *a, struct Menu *b)
     y = lbl_80563848;
     if (strlen(s) != 0)
     {
-      fn_80232BA4(s, a[3], 0xFF000000, 12, temp_f20 + ((float *) a)[5], y - temp_f20, lbl_80563834, lbl_80563830, lbl_80563834);
-      fn_80232BA4(s, a[3], -1, 12, ((float *) a)[5], y, lbl_80563834, lbl_80563830, lbl_80563834);
+      drawTextLine(s, a[3], 0xFF000000, 12, temp_f20 + ((float *) a)[5], y - temp_f20, lbl_80563834, lbl_80563830, lbl_80563834);
+      drawTextLine(s, a[3], -1, 12, ((float *) a)[5], y, lbl_80563834, lbl_80563830, lbl_80563834);
     }
     y -= temp_f18;
     strcpy(text, desc);
@@ -280,8 +280,8 @@ int fn_80245360(int *a, struct Menu *b)
       {
         last_space = (&s[j]) - 1;
       }
-      fn_80232BA4(s, a[3], 0xFF000000, 12, temp_f20 + ((float *) a)[5], y - temp_f20, lbl_80563858, lbl_80563830, lbl_80563834);
-      fn_80232BA4(s, a[3], -1, 12, ((float *) a)[5], y, lbl_80563858, lbl_80563830, lbl_80563834);
+      drawTextLine(s, a[3], 0xFF000000, 12, temp_f20 + ((float *) a)[5], y - temp_f20, lbl_80563858, lbl_80563830, lbl_80563834);
+      drawTextLine(s, a[3], -1, 12, ((float *) a)[5], y, lbl_80563858, lbl_80563830, lbl_80563834);
       if (save == 0)
       {
         s = last_space + 1;
@@ -303,7 +303,7 @@ int fn_80245360(int *a, struct Menu *b)
         float alpha = temp_f27 * (temp_f26 + (temp_f25 * wave));
         char *name = *((char **) (((char *) item_ptr) + 0x18));
         int color;
-        fn_80232BA4(name, a[3], 0xFF000000, 12, temp_f20 + ((float *) a)[5], y - temp_f20, lbl_80563834, lbl_80563830, lbl_80563834);
+        drawTextLine(name, a[3], 0xFF000000, 12, temp_f20 + ((float *) a)[5], y - temp_f20, lbl_80563834, lbl_80563830, lbl_80563834);
         if (selected == i)
         {
           color = (((int) alpha) << 24) | 0x00FFD03F;
@@ -312,7 +312,7 @@ int fn_80245360(int *a, struct Menu *b)
         {
           color = (char) 0xC8646464;
         }
-        fn_80232BA4(name, a[3], color, 12, ((float *) a)[5], y, lbl_80563834, lbl_80563830, lbl_80563834);
+        drawTextLine(name, a[3], color, 12, ((float *) a)[5], y, lbl_80563834, lbl_80563830, lbl_80563834);
         y -= temp_f21;
         item_ptr = ((char *) item_ptr) + 8;
         i++;
@@ -415,8 +415,8 @@ void fn_8024590C(int *a, int *b) {
     split = (char *)b[1];
     y = lbl_80563848;
     if (strlen(s) != 0) {
-        fn_80232BA4(s, a[3], 0xFF000000, 12, lbl_8056384C + ((float *)a)[5], y - lbl_8056384C, lbl_80563834, lbl_80563830, lbl_80563834);
-        fn_80232BA4(s, a[3], -1, 12, ((float *)a)[5], y, lbl_80563834, lbl_80563830, lbl_80563834);
+        drawTextLine(s, a[3], 0xFF000000, 12, lbl_8056384C + ((float *)a)[5], y - lbl_8056384C, lbl_80563834, lbl_80563830, lbl_80563834);
+        drawTextLine(s, a[3], -1, 12, ((float *)a)[5], y, lbl_80563834, lbl_80563830, lbl_80563834);
     }
     y -= lbl_80563850;
     strcpy(text, split);
@@ -449,8 +449,8 @@ void fn_8024590C(int *a, int *b) {
         } else {
             split = line + j - 1;
         }
-        fn_80232BA4(line, a[3], 0xFF000000, 12, shadow + ((float *)a)[5], y - shadow, lbl_80563858, lbl_80563830, lbl_80563834);
-        fn_80232BA4(line, a[3], -1, 12, ((float *)a)[5], y, lbl_80563858, lbl_80563830, lbl_80563834);
+        drawTextLine(line, a[3], 0xFF000000, 12, shadow + ((float *)a)[5], y - shadow, lbl_80563858, lbl_80563830, lbl_80563834);
+        drawTextLine(line, a[3], -1, 12, ((float *)a)[5], y, lbl_80563858, lbl_80563830, lbl_80563834);
         if (save == 0) line = split + 1;
         else { *split = save; line = split; }
         y -= step;

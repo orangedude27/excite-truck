@@ -355,7 +355,7 @@ extern "C" char lbl_8055B8A8[];
 extern "C" void fn_80015A20(void *, f32 *, s32, f32, f32, f32);
 extern "C" void fn_80015B20(void *, void *, void *);
 extern "C" s32 fn_8022D3F8(s32, s32, s32 *, s32, s32);
-extern "C" void fn_80232BA4(char *, s32, s32, s32, f32, f32, f32, f32, f32);
+extern "C" void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
 extern "C" s32 fn_802ECF08(s32, s32);
 extern "C" s32 fn_802ED040(void);
 extern "C" s32 fn_802ECF90(s32);
@@ -6298,7 +6298,7 @@ inner_body:
     callWidth = *(s32 *)((u8 *)temp_r25 + 0x248);
     callScale = *(f32 *)((u8 *)temp_r25 + 0x250);
     callHeight = *(s32 *)((u8 *)temp_r25 + 0x24C);
-    fn_80232BA4(stack.sp8, callWidth, callHeight, 9,
+    drawTextLine(stack.sp8, callWidth, callHeight, 9,
         lbl_805634A8, callScale, lbl_805634A4, lbl_805634A8, lbl_805634A4);
     fn_8022EDB8();
     var_f28_2 += getTextWidth(*(s32 *)((u8 *)temp_r25 + 0x248),
@@ -6420,7 +6420,7 @@ extern "C" void drawSolidRect(s32, s32, f32, f32, f32, f32, f32);
 
 extern "C" s32 fn_802236C8(void *, s32);
 extern "C" void fn_8022375C(void);
-extern "C" void fn_80232BA4(char *, s32, s32, s32, f32, f32, f32, f32, f32);
+extern "C" void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
 extern "C" f32 lbl_805634F4;
 extern "C" f32 lbl_80563534;
 #pragma push
@@ -6461,8 +6461,8 @@ loop_body:
                 temp_f30 += *(f32 *)(item + 0x2F8) * temp_f28;
             }
         } else {
-            fn_80232BA4((char *)*(s32 **)(item + 0x244), *(s32 *)((u8 *)arg0 + 0x3FC), 0xFF000000, 0xC, temp_f27 + temp_f30, temp_f31 - temp_f27, *(f32 *)((u8 *)arg0 + 0x404), lbl_805634A8, lbl_805634A4);
-            fn_80232BA4((char *)*(s32 **)(item + 0x244), *(s32 *)((u8 *)arg0 + 0x3FC), fn_802236C8(arg0, var_r28), 0xC, temp_f30, temp_f31, *(f32 *)((u8 *)arg0 + 0x404), lbl_805634A8, lbl_805634A4);
+            drawTextLine((char *)*(s32 **)(item + 0x244), *(s32 *)((u8 *)arg0 + 0x3FC), 0xFF000000, 0xC, temp_f27 + temp_f30, temp_f31 - temp_f27, *(f32 *)((u8 *)arg0 + 0x404), lbl_805634A8, lbl_805634A4);
+            drawTextLine((char *)*(s32 **)(item + 0x244), *(s32 *)((u8 *)arg0 + 0x3FC), fn_802236C8(arg0, var_r28), 0xC, temp_f30, temp_f31, *(f32 *)((u8 *)arg0 + 0x404), lbl_805634A8, lbl_805634A4);
             temp_f30 += *(f32 *)((u8 *)arg0 + 0x400) + (*(f32 *)(item + 0x2F4) * temp_f28);
             if (var_r28 + 1 < *(s32 *)((u8 *)arg0 + 0x2C8)) {
                 temp_f30 += *(f32 *)(item + 0x2F8) * temp_f28;
@@ -6490,8 +6490,8 @@ loop_test:
     ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(0x96282828, temp_f30_2, temp_f31 - lbl_805634EC, temp_f30_2 + temp_f28_2, temp_f31 - lbl_80563534, lbl_805634A8);
     ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(0x96AAAAAA, temp_f30_2, (temp_f31 - temp_f27_2) - lbl_805634EC, temp_f30_2 + temp_f28_2, (temp_f31 - temp_f27_2) - lbl_80563534, lbl_805634A8);
     ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(0x96AAAAAA, temp_f30_2 + temp_f28_2 - lbl_805634EC, temp_f31 - lbl_805634EC, temp_f30_2 + temp_f28_2, temp_f31 - temp_f27_2 - lbl_80563534, lbl_805634A8);
-    fn_80232BA4((char *)*(s32 *)((u8 *)arg0 + temp_r29 + 0x244), *(s32 *)((u8 *)arg0 + 0x3FC), 0xFF000000, 0xC, lbl_80563534 + temp_f29, temp_f31 - lbl_80563534, *(f32 *)((u8 *)arg0 + 0x404), lbl_805634A8, lbl_805634A4);
-    fn_80232BA4((char *)*(s32 *)(temp_r30_2 + 0x244), *(s32 *)((u8 *)arg0 + 0x3FC), fn_802236C8(arg0, var_r28), 0xC, lbl_805634EC + temp_f29, temp_f31 - lbl_805634EC, *(f32 *)((u8 *)arg0 + 0x404), lbl_805634A8, lbl_805634A4);
+    drawTextLine((char *)*(s32 *)((u8 *)arg0 + temp_r29 + 0x244), *(s32 *)((u8 *)arg0 + 0x3FC), 0xFF000000, 0xC, lbl_80563534 + temp_f29, temp_f31 - lbl_80563534, *(f32 *)((u8 *)arg0 + 0x404), lbl_805634A8, lbl_805634A4);
+    drawTextLine((char *)*(s32 *)(temp_r30_2 + 0x244), *(s32 *)((u8 *)arg0 + 0x3FC), fn_802236C8(arg0, var_r28), 0xC, lbl_805634EC + temp_f29, temp_f31 - lbl_805634EC, *(f32 *)((u8 *)arg0 + 0x404), lbl_805634A8, lbl_805634A4);
 }
 #pragma pop
 extern "C" void fn_802235B4(void *arg0) {
@@ -7518,7 +7518,7 @@ extern "C" void fn_80224E74(void *this_) {
         f32 y = (f32)H * half - ((f32)f31 + (f32)row * (TB(0x254, f32) * (f32)fn_80232B70(TB(0x248, s32))));
         row++;
         if (TB(0x258, u8) == 0 && y < (f32)H * half - (hf + (f32)TB(8, s32))) {
-            fn_80232BA4((char *)this_ + 0x259, TB(0x248, s32), TB(0x24C, s32), 10, x + hh, y, TB(0x254, f32) - lbl_805634B0, lbl_805634A8, lbl_805634A4);
+            drawTextLine((char *)this_ + 0x259, TB(0x248, s32), TB(0x24C, s32), 10, x + hh, y, TB(0x254, f32) - lbl_805634B0, lbl_805634A8, lbl_805634A4);
             break;
         }
         u32 flags = TB(0x250, u32);
@@ -7526,7 +7526,7 @@ extern "C" void fn_80224E74(void *this_) {
         if (flags & 2) {
             fn_80232C50(buf2, TB(0x248, s32), TB(0x24C, s32), 9, x, y, TB(0x254, f32), hh, lbl_805634A8, lbl_805634A4);
         } else {
-            fn_80232BA4(buf2, TB(0x248, s32), TB(0x24C, s32), 0, x, y, TB(0x254, f32), lbl_805634A8, lbl_805634A4);
+            drawTextLine(buf2, TB(0x248, s32), TB(0x24C, s32), 0, x, y, TB(0x254, f32), lbl_805634A8, lbl_805634A4);
         }
     }
     if (TB(0x299, u8) != 0) fn_8022EDB8();
@@ -8702,7 +8702,7 @@ lbl_805634A8);
 progress += duration;
 drawPictureScaled(*(s32*)((u8*)arg0 + 0x254), 1, -1, progress, y,
 lbl_805634A8, charWidth, radius);
-fn_80232BA4((char*)glyph, *(s32*)((u8*)arg0 + 0x250),
+drawTextLine((char*)glyph, *(s32*)((u8*)arg0 + 0x250),
 isLast ? -1 : 0xFF707070, 0x14,
 progress + charWidth * scale, y - radiusScale,
 lbl_805634A4, lbl_805634A8, lbl_805634A4);
@@ -8737,7 +8737,7 @@ f32 finalX = phase3Pos + lbl_805634C4 * remaining;
 s32 text = *(s32*)((u8*)arg0 + 0x24C);
 if (text == 0)
 text = fn_8022DD90(*(s32*)((u8*)arg0 + 0x248), lastIndex);
-fn_80232BA4((char*)text, *(s32*)((u8*)arg0 + 0x250), -1, 0x14, finalX,
+drawTextLine((char*)text, *(s32*)((u8*)arg0 + 0x250), -1, 0x14, finalX,
 (lbl_805634E0 + topAdjusted) - lbl_805634C4 * width5,
 lbl_80563578, lbl_805634A8, lbl_805634A4);
 if (flag != 0)

@@ -194,7 +194,7 @@ extern void fn_8013C8E8(int);
 extern int fn_8013C9C8(void);
 extern int stricmp(const char *, const char *);
 extern char *strcpy(char *, const char *);
-extern void fn_80232BA4(const char *, int, int, int, float, float, float, float, float);
+extern void drawTextLine(const char *, int, int, int, float, float, float, float, float);
 extern void gxDrawPictureAt(int, int, float, float, float);
 extern void fn_802337A0(int, int, int, const char *, ...);
 extern char lbl_80342F98[];
@@ -306,12 +306,12 @@ extern float lbl_80563800, lbl_80563804, lbl_80563808, lbl_8056380C, lbl_8056381
         } else {
             fn_802E30C8(unl_err_type, entry[0], entry[1]);
         }
-        fn_80232BA4((char *)entry[1], unl_font(win), unl_name_color, unl_style_row, xpos, y1, name_scale, unl_angle, unl_unit);
+        drawTextLine((char *)entry[1], unl_font(win), unl_name_color, unl_style_row, xpos, y1, name_scale, unl_angle, unl_unit);
         icon = unl_icon_locked;
         if (entry[2] <= rating || *((u8 *)entry + 0xc)) icon = unl_icon_open;
         gxDrawPictureAt(unl_icon_img(win), icon, xicon, y3, unl_angle);
         fn_802337A0(unl_font(win), unl_color_auto, unl_style_rating, &unl_fmt_rating, xrating, y2, unl_angle, desc_scale, unl_unit, entry[2]);
-        fn_80232BA4(desc, unl_font(win), unl_color_auto, unl_style_row, mid, y2, desc_scale, unl_angle, unl_unit);
+        drawTextLine(desc, unl_font(win), unl_color_auto, unl_style_row, mid, y2, desc_scale, unl_angle, unl_unit);
         }
     }
 }

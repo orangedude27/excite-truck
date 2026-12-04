@@ -906,7 +906,7 @@ extern void gxDrawPictureAt();
 extern void drawPictureScaled();
 extern void fn_80232928();
 extern void fn_80232930();
-extern void fn_80232BA4();
+extern void drawTextLine();
 extern void drawSolidRect();
 extern void fn_80230F78();
 extern double sin();
@@ -1114,27 +1114,27 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
                 i20 = 1;
                 f3v = fn_8022CA40(base);
                 if (i20 != 0) {
-                    fn_80232BA4(sp38, *(int *)((char *)base + 8), -427819008, i22, lbl_805635BC + sp10, spC - lbl_805635BC, f3v, lbl_8056358C, lbl_80563588);
+                    drawTextLine(sp38, *(int *)((char *)base + 8), -427819008, i22, lbl_805635BC + sp10, spC - lbl_805635BC, f3v, lbl_8056358C, lbl_80563588);
                 }
-                fn_80232BA4(sp38, *(int *)((char *)base + 8), i21, i22, sp10, spC, f3v, lbl_8056358C, lbl_80563588);
+                drawTextLine(sp38, *(int *)((char *)base + 8), i21, i22, sp10, spC, f3v, lbl_8056358C, lbl_80563588);
                 break;
             case 4:
             case 1:
-                fn_80232BA4(sp38, *(int *)((char *)base + 8), sp2C, i22, sp10, spC, fn_8022CA40(base), lbl_8056358C, lbl_80563588);
+                drawTextLine(sp38, *(int *)((char *)base + 8), sp2C, i22, sp10, spC, fn_8022CA40(base), lbl_8056358C, lbl_80563588);
                 break;
             case 5:
                 fn_80232928(-1);
-                fn_80232BA4(sp38, *(int *)((char *)base + 8), i25, i22, sp10, spC, fn_8022CA40(base), lbl_8056358C, lbl_80563588);
+                drawTextLine(sp38, *(int *)((char *)base + 8), i25, i22, sp10, spC, fn_8022CA40(base), lbl_8056358C, lbl_80563588);
                 if (i28 == 5) {
                     fn_80232930();
                 }
                 break;
             case 6:
-                fn_80232BA4(sp38, *(int *)((char *)base + 8), i25, i22, sp10, spC, fn_8022CA40(base), lbl_8056358C, lbl_80563588);
+                drawTextLine(sp38, *(int *)((char *)base + 8), i25, i22, sp10, spC, fn_8022CA40(base), lbl_8056358C, lbl_80563588);
                 break;
             default:
                 f3v = fn_8022CA40(base);
-                fn_80232BA4(sp38, *(int *)((char *)base + 8), i21, i22, sp10, spC, f3v, lbl_8056358C, lbl_80563588);
+                drawTextLine(sp38, *(int *)((char *)base + 8), i21, i22, sp10, spC, f3v, lbl_8056358C, lbl_80563588);
                 break;
             }
             f28v += (float)i30;

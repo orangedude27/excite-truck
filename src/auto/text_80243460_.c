@@ -38,7 +38,7 @@ extern s32 MenuList_GetTextLength(void *);
 extern void screenToCentered(float *, float *, int, int);
 extern void fn_80230F78(signed char *, float *, long, long);
 extern void drawSolidRect(void *, float, float, float, float, float);
-extern void fn_80232BA4(char *, s32, s32, s32, float, float, float, float, float);
+extern void drawTextLine(char *, s32, s32, s32, float, float, float, float, float);
 extern double fn_8023659C(void);
 extern double fn_8002EFB4(double, double);
 extern float lbl_80563798, lbl_8056379C, lbl_805637A0, lbl_805637A4;
@@ -506,7 +506,7 @@ void fn_80243C1C(void *arg0)
           }
           if (var_r25 == var_r21)
           {
-            fn_80232BA4(buffer, *((s32 *) (((u8 *) arg0) + 0x20)), var_r18, 0x14, cB4 + (f24 + (cB8 * (cA8 * ((float) entry[1])))), f25 - cBC, f23, cA4, cAC);
+            drawTextLine(buffer, *((s32 *) (((u8 *) arg0) + 0x20)), var_r18, 0x14, cB4 + (f24 + (cB8 * (cA8 * ((float) entry[1])))), f25 - cBC, f23, cA4, cAC);
           }
         }
         var_r19++;
@@ -558,7 +558,7 @@ void fn_80243C1C(void *arg0)
     {
       str = (char *) (&spC);
     }
-    fn_80232BA4(str, *((s32 *) (((u8 *) arg0) + 0x20)), col, 0x14, f23 + (((0, lbl_805637D4)) * (lbl_805637B8 + ((float) idx))), f24, lbl_805637E4, cA4, cAC);
+    drawTextLine(str, *((s32 *) (((u8 *) arg0) + 0x20)), col, 0x14, f23 + (((0, lbl_805637D4)) * (lbl_805637B8 + ((float) idx))), f24, lbl_805637E4, cA4, cAC);
     idx++;
   }
 }

@@ -26,7 +26,7 @@ extern char lbl_8055C018[];
 void fn_8024C370(void) {}
 
 int sprintf(char *, const char *, ...);
-extern void fn_80232BA4(char *, int, int, int, float, float, float, float, float);
+extern void drawTextLine(char *, int, int, int, float, float, float, float, float);
 extern char lbl_8055C08C;
 extern float lbl_80563930, lbl_80563940;
 extern float getTextWidth();
@@ -687,7 +687,7 @@ struct MessageWidget {
     int shown;             /* characters of message revealed so far */
     int font;              /* font handle, see getTextWidth */
     unsigned int color;    /* text colour, picked again every frame */
-    int unk3C;             /* draw style, passed on to fn_80232BA4 */
+    int unk3C;             /* draw style, passed on to drawTextLine */
     float scale;           /* horizontal text scale (height / font width) */
     float extra;           /* extra spacing handed to the width measure */
     unsigned char full;    /* whole message shown: white text, no bar */
@@ -717,7 +717,7 @@ void drawMessageWidget(struct MessageWidget *widget) {
     }
     sy = y;
     sx = x;
-    fn_80232BA4(widget->text, widget->font, widget->color, widget->unk3C, sx, sy, widget->scale, lbl_80563930, widget->extra);
+    drawTextLine(widget->text, widget->font, widget->color, widget->unk3C, sx, sy, widget->scale, lbl_80563930, widget->extra);
     count = widget->shown;
     sprintf(buf, &lbl_8055C08C, count, count, widget->message); /* "%*.*s" */
     w = getTextWidth(widget->font, buf, widget->extra);
