@@ -188,7 +188,7 @@ extern "C" void fn_801F0148(void *out, void *source) {
 /* --- wheel mod LOD table -------------------------------------------------
  * A "detached wheel" record (0x138 bytes, looked up by name in fn_801F09FC)
  * keeps up to 8 level-of-detail entries at 0x28 and how many it found at 0xE8.
- * fn_801F08AC loads a record out of a .mod resource; readWheelModLods below reads
+ * initWheelMod loads a record out of a .mod resource; readWheelModLods below reads
  * its lod0..lod7 parameters, each written "<distance> <flag>" ("12.5 y").
  * loadWheelModels then loads the two remap models of every entry and fn_801F15A8
  * picks the entry whose squared distance the camera has not reached yet.
@@ -507,8 +507,8 @@ extern "C" void *getValueFile(void *);
 extern "C" void releaseValueFile(void *);
 extern "C" void readWheelModLods(void *, void *, char *);
 extern "C" void loadWheelLodTable(void *, void *);
-extern "C" void fn_801F08AC(int, const char *);
-extern "C" void fn_801F08AC(int arg0, const char *arg1) {
+extern "C" void initWheelMod(int, const char *);
+extern "C" void initWheelMod(int arg0, const char *arg1) {
     class Fn801F08ACResource {
     public:
         virtual void *lookup(const char *);
@@ -546,7 +546,7 @@ extern int lbl_8055B0C0;
 extern int lbl_8055EBEC;
 extern int lbl_8055EBF0;
 int stricmp(const char *, const char *);
-void fn_801F08AC(int, const char *);
+void initWheelMod(int, const char *);
 #pragma scheduling invalid_target
 int fn_801F09FC(const char *name) {
     int offset = 0;
@@ -563,7 +563,7 @@ int fn_801F09FC(const char *name) {
         int index = lbl_8055EBF0;
         int result = lbl_8055EBEC + index * 0x138;
         lbl_8055EBF0 = index + 1;
-        fn_801F08AC(result, name);
+        initWheelMod(result, name);
         return result;
     }
 }
