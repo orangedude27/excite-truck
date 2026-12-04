@@ -15,7 +15,7 @@ typedef struct {
     f32 unk_0x34;
 } Unk801E4E44State;
 
-extern Unk801E4E44Vertex lbl_80487578[];
+extern Unk801E4E44Vertex batchVertices[];
 extern u16 lbl_80487B18[];
 extern Unk801E4E44State lbl_80487C88;
 extern s32 batchVertexCount, batchIndexCount, batchDrawMode;
@@ -32,12 +32,12 @@ void fn_801E4E44(void)
       register s32 indexCount asm("r6") = batchIndexCount;
       if (indexCount > 2)
       {
-        fn_802D68C4((s32) (&lbl_80487578), batchVertexCount, (s32) (&lbl_80487B18), indexCount);
+        fn_802D68C4((s32) (&batchVertices), batchVertexCount, (s32) (&lbl_80487B18), indexCount);
       }
     }
     {
       register s32 count asm("r4") = batchVertexCount;
-      register s32 base asm("r6") = (s32) (&lbl_80487578);
+      register s32 base asm("r6") = (s32) (&batchVertices);
       register s32 source asm("r7");
       register s32 first asm("r5");
       s32 index;
@@ -89,7 +89,7 @@ s32 beginMeshPass(void) {
 s32 fn_801E4F3C(s32 color, s32 emitTriangle, f32 x, f32 y, f32 z, f32 u, f32 v) {
     Unk801E4E44Vertex* vertex;
     s32 vertexCount;
-    vertex = &lbl_80487578[batchVertexCount++];
+    vertex = &batchVertices[batchVertexCount++];
     vertex->x = x;
     vertex->y = y;
     vertex->z = z;
@@ -128,7 +128,7 @@ extern f32 lbl_80487C78[];
     packedColor = ((u32)alpha << 24) | 0x00FFFFFF;
     batchVertexCount = zero;
     batchIndexCount = zero;
-    for (i = 0; i < 60; i++) lbl_80487578[i].unk_0xC = packedColor;
+    for (i = 0; i < 60; i++) batchVertices[i].unk_0xC = packedColor;
     lbl_80487C78[0] = x;
     lbl_80487C78[1] = y;
     lbl_80487C78[2] = z;
@@ -143,7 +143,7 @@ extern f32 lbl_80562D44, lbl_80562D48;
 #pragma use_lmw_stmw off
 void fn_801E5174(f32 arg0, f32 arg1, f32 arg2)
 {
-  u8 *baseptr = (u8 *) lbl_80487578;
+  u8 *baseptr = (u8 *) batchVertices;
   Unk801E4E44Vertex *vertices = (Unk801E4E44Vertex *) baseptr;
   f32 *center = (f32 *) (((u8 *) ((Unk801E4E44Vertex *) baseptr)) + 0x700);
   s32 count;
@@ -221,8 +221,8 @@ void fn_801E53A8(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, f32 arg4) {
     extern void Abend_Panic(const char *, ...);
     extern f32 DrawList_distanceToCamera(void *);
     extern f32 lbl_80562D44, lbl_80562D48, lbl_80562D4C, lbl_80562D50, lbl_80562D54, lbl_80562D58;
-    Unk801E4E44Vertex *verts = lbl_80487578;
-    Unk801E4E44State *state = (Unk801E4E44State *)((u8 *)lbl_80487578 + 0x710);
+    Unk801E4E44Vertex *verts = batchVertices;
+    Unk801E4E44State *state = (Unk801E4E44State *)((u8 *)batchVertices + 0x710);
     Unk801E4E44Vertex *vtx;
     f32 delta[3];
     f32 sum[3];
@@ -327,9 +327,9 @@ void fn_801E53A8(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, f32 arg4) {
                 s32 i0 = index;
                 s32 i1 = i0 + 1;
                 s32 i2 = i1 + 1;
-                *(u16 *)((u8 *)lbl_80487578 + 0x5a0 + i0 * 2) = count - 3;
-                *(u16 *)((u8 *)lbl_80487578 + 0x5a0 + i1 * 2) = count - 2;
-                *(u16 *)((u8 *)lbl_80487578 + 0x5a0 + i2 * 2) = count - 1;
+                *(u16 *)((u8 *)batchVertices + 0x5a0 + i0 * 2) = count - 3;
+                *(u16 *)((u8 *)batchVertices + 0x5a0 + i1 * 2) = count - 2;
+                *(u16 *)((u8 *)batchVertices + 0x5a0 + i2 * 2) = count - 1;
                 index = i2 + 1;
                 batchIndexCount = index;
             }
@@ -346,9 +346,9 @@ void fn_801E53A8(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, f32 arg4) {
                 s32 i0 = index;
                 s32 i1 = i0 + 1;
                 s32 i2 = i1 + 1;
-                *(u16 *)((u8 *)lbl_80487578 + 0x5a0 + i0 * 2) = count - 3;
-                *(u16 *)((u8 *)lbl_80487578 + 0x5a0 + i1 * 2) = count - 2;
-                *(u16 *)((u8 *)lbl_80487578 + 0x5a0 + i2 * 2) = count - 1;
+                *(u16 *)((u8 *)batchVertices + 0x5a0 + i0 * 2) = count - 3;
+                *(u16 *)((u8 *)batchVertices + 0x5a0 + i1 * 2) = count - 2;
+                *(u16 *)((u8 *)batchVertices + 0x5a0 + i2 * 2) = count - 1;
                 index = i2 + 1;
                 batchIndexCount = index;
             }
