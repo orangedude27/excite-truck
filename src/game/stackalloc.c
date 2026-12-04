@@ -13,7 +13,7 @@ __declspec(section ".sdata") extern char bonemgrName[];
 extern float floatOne;
 extern float floatZero;
 extern float gBoneMatrixTable[];
-extern float lbl_804DB434[];
+extern float gBoneTailMatrix[];
 extern char lbl_80346798[];
 extern void Abend_Panic(char *, ...);
 extern int memcpy(void *, const void *, unsigned int);
@@ -469,7 +469,7 @@ void fn_802DA1F4(int arg0, void *arg1, int arg2) {
 /* Initializes the global BoneHandleAlloc stack allocator and its associated bone
  * matrix tables, setting the main table to repeated identity-like 4-float blocks
  * and the tail table to a 3x3 identity diagonal. */
-/* Initialize the global BoneHandleAlloc stack allocator with a 0x19000-byte arena and its three callbacks, then pattern the bone matrix table gBoneMatrixTable and set the tail table lbl_804DB434 to a 3x3 identity. */ void BoneHandleAlloc_init(void) {
+/* Initialize the global BoneHandleAlloc stack allocator with a 0x19000-byte arena and its three callbacks, then pattern the bone matrix table gBoneMatrixTable and set the tail table gBoneTailMatrix to a 3x3 identity. */ void BoneHandleAlloc_init(void) {
     void *allocator;
     void *arena;
     float *boneMatrix;
@@ -524,7 +524,7 @@ void fn_802DA1F4(int arg0, void *arg1, int arg2) {
     }
     oneValue = floatOne;
     zeroValue = floatZero;
-    tailMatrix = lbl_804DB434;
+    tailMatrix = gBoneTailMatrix;
     *tailMatrix++ = oneValue;
     *tailMatrix++ = zeroValue;
     *tailMatrix++ = zeroValue;
