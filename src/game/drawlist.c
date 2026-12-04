@@ -508,8 +508,8 @@ void fn_802C89E8(float *arg0) {
         var_f4 = lbl_80564EF8 / lbl_8055D020;
     }
 
-    fill = lbl_80564F00;
     var_f2 = -var_f2;
+    fill = lbl_80564F00;
     arg0[0] = var_f4;
     arg0[1] = fill;
     arg0[2] = fill;
@@ -658,8 +658,6 @@ extern void endMeshPass(void);
 #pragma scheduling on
 void fn_802C8E70(const float *arg0, float *arg1)
 {
-int __repair_literal;
-
   float *m = (float *) lbl_804C1410;
   float rx;
   float sy;
@@ -680,15 +678,13 @@ int __repair_literal;
   dx = x - m[9]; arg1[0] = dx;
   dy = y - (((-arg1[1]) * 0, m))[10]; arg1[1] = dy;
   dz = (0, z - m[11]); arg1[2] = dz;
-__repair_literal = 0;
-
-  rx = (m[2] * dz) + (rx = ((((float) (((int) lbl_8055FC5C) & 0xFF)) * __repair_literal, dy * m[1])) + (dx * m[0]));
+  rx = (m[2] * dz) + (rx = ((((float) (((int) lbl_8055FC5C) & 0xFF)) * 0, dy * m[1])) + (dx * m[0]));
   ry = (dz * m[5]) + (ry = (dx * ((0, m[3]))) + ((0, dy * m[4])));
   rz = (dz * m[8]) + (rz = (dy * m[7]) + (dx * m[6]));
   arg1[0] = rx; arg1[1] = ry; arg1[2] = rz;
   limit = (lbl_8055FC38 > rz) ? (lbl_8055FC38) : (rz);
-  sy = (scale = lbl_80564EF8 / (lbl_8055FC44 * limit)) * (-arg1[1]); sx = scale * arg1[0];
-  v1 = lbl_80564EF8 + sx; v2 = lbl_80564EF8 + (lbl_8055FC6C * sy);
+  sy = (scale = lbl_80564EF8 / (lbl_8055FC44 * limit)) * (-arg1[1]); 
+  v1 = lbl_80564EF8 + (scale * arg1[0]); v2 = lbl_80564EF8 + (lbl_8055FC6C * sy);
   arg1[0] = ((float) (((int) lbl_8055FC5C) & 0xFF)) + ((lbl_80564F18 * ((float) ((int) lbl_8055FC64))) * v1);
   arg1[1] = ((lbl_80564F18 * ((float) ((int) lbl_8055FC68))) * v2) + ((float) ((int) lbl_8055FC60));
 }
@@ -759,7 +755,7 @@ extern char lbl_8055FC74;
 extern char lbl_8055FC75;
 extern int sScreenWidth;
 extern int sScreenHeight;
-extern void fn_802C92DC(int, int, int, int, int);
+extern void drawSolidScreenQuad(int, int, int, int, int);
 #pragma dont_inline on
 /* Set up drawlist/GX state through DrawList_BeginProjection with mode -1. The surrounding
    dont_inline pragma keeps this wrapper a real call (a tail branch) rather than
@@ -776,7 +772,7 @@ void fn_802C92D8(void) {
 }
 
 /* Draws an axis-aligned quad outline/strip on the given screen if beginMeshPass(4) succeeds. */
-/* Draw an axis-aligned filled rectangle from (left,top) to (right,bottom) in color, wrapped in a temporary mode-1 mesh pass: begin the pass, append four vertices with a triangle strip, then flush. */ void fn_802C92DC(int left, int top, int right, int bottom, int color) {
+/* Draw an axis-aligned filled rectangle from (left,top) to (right,bottom) in color, wrapped in a temporary mode-1 mesh pass: begin the pass, append four vertices with a triangle strip, then flush. */ void drawSolidScreenQuad(int left, int top, int right, int bottom, int color) {
     if (((int (*)(int))beginMeshPass)(4) != 0) {
         ((int (*)(int, int, float, float, float, float, float))fn_801E4F3C)(color, 0, (float)right, (float)top, 0.0f, 0.0f, 0.0f);
         ((int (*)(int, int, float, float, float, float, float))fn_801E4F3C)(color, 0, (float)left, (float)top, 0.0f, 0.0f, 0.0f);
@@ -812,7 +808,7 @@ void drawFullscreenQuad(int color) {
 #define screenWidth sScreenWidth
 #define screenHeight sScreenHeight
     fn_802C92D0();
-    fn_802C92DC(0, 0, screenWidth, screenHeight, color);
+    drawSolidScreenQuad(0, 0, screenWidth, screenHeight, color);
     fn_802C92D8();
 #undef screenHeight
 #undef screenWidth
@@ -1271,8 +1267,8 @@ void DrawList_drawLetterboxBars(int drawBars) {
         sideBarWidth = horizontalDelta / 2;
         if (sideBarWidth > 1) {
             fn_802C92D0();
-            fn_802C92DC(0, 0, sideBarWidth, screenHeight, 0xFF000000);
-            fn_802C92DC(screenWidth - sideBarWidth, 0, screenWidth, screenHeight, 0xFF000000);
+            drawSolidScreenQuad(0, 0, sideBarWidth, screenHeight, 0xFF000000);
+            drawSolidScreenQuad(screenWidth - sideBarWidth, 0, screenWidth, screenHeight, 0xFF000000);
             fn_802C92D8();
         }
     }
@@ -1281,8 +1277,8 @@ void DrawList_drawLetterboxBars(int drawBars) {
         topBarHeight = verticalDelta / 2;
         if (topBarHeight > 1) {
             fn_802C92D0();
-            fn_802C92DC(0, 0, screenWidth, topBarHeight, 0xFF000000);
-            fn_802C92DC(0, screenHeight - topBarHeight, screenWidth, screenHeight, 0xFF000000);
+            drawSolidScreenQuad(0, 0, screenWidth, topBarHeight, 0xFF000000);
+            drawSolidScreenQuad(0, screenHeight - topBarHeight, screenWidth, screenHeight, 0xFF000000);
             fn_802C92D8();
         }
     }

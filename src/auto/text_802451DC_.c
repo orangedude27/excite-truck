@@ -113,7 +113,7 @@ extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(float, float, float);
 extern void gxDrawPicture(int, float, float, float, float, float, int);
 extern void fn_802C92D0(void);
-extern void fn_802C92DC(int, int, int, int, int);
+extern void drawSolidScreenQuad(int, int, int, int, int);
 extern void fn_802C92D8(void);
 extern void drawTextLine(char *, int, int, int, float, float, float, float, float);
 extern float getTextWidth(int, char *, float);
@@ -217,7 +217,7 @@ int fn_80245360(int *a, struct Menu *b)
     else
     {
       fn_802C92D0();
-      fn_802C92DC(0, 0, (int) w, (int) h, 0xFF000000);
+      drawSolidScreenQuad(0, 0, (int) w, (int) h, 0xFF000000);
       fn_802C92D8();
     }
     s = b->title;
@@ -408,7 +408,7 @@ void fn_8024590C(int *a, int *b) {
         gxDrawPicture(a[1], x0, x1, lbl_80563830, w, h, 0);
     } else {
         fn_802C92D0();
-        fn_802C92DC(0, 0, (int)w, (int)h, 0xFF000000);
+        drawSolidScreenQuad(0, 0, (int)w, (int)h, 0xFF000000);
         fn_802C92D8();
     }
     s = (char *)b[0];

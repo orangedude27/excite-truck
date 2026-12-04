@@ -86,7 +86,7 @@ extern void fn_802029FC(void);
 extern void fn_802C92D0(void);
 extern void fn_802C92D8(void);
 extern void fn_801E88B4(int *, int *, int *, int *, int);
-extern void fn_802C92DC(int, int, int, int, int);
+extern void drawSolidScreenQuad(int, int, int, int, int);
 extern float lbl_805646B0;
 extern int lbl_8055F824;
 extern unsigned char lbl_8055F73C;
@@ -282,7 +282,7 @@ loop:
         fn_802C92D0();
         if (((unsigned int)*(int *)((char *)lbl_8055F820 + byteOffset) >> 24) != 0) {
             fn_801E88B4(&left, &top, &right, &bottom, entryIndex);
-            fn_802C92DC(left, top, right, bottom, *(int *)((char *)lbl_8055F820 + byteOffset));
+            drawSolidScreenQuad(left, top, right, bottom, *(int *)((char *)lbl_8055F820 + byteOffset));
         }
         fn_802C92D8();
     }

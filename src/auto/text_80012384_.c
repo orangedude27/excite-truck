@@ -28,7 +28,7 @@ extern int screenWidthPx;
 extern int screenHeightPx;
 extern void fn_802C92D0(void);
 extern void fn_802C92D8(void);
-extern void fn_802C92DC(int, int, int, int, int);
+extern void drawSolidScreenQuad(int, int, int, int, int);
 extern void fn_80235380(void *);
 extern void fn_80128668(void *);
 #pragma scheduling invalid_target
@@ -57,7 +57,7 @@ void fn_800123EC(float arg0) {
     if (value > 0)
         color = (int)f;
     color = (color >= 0xff ? 0xff : color);
-    fn_802C92DC(-0x14, -0x14, screenWidthPx + 0x14, screenHeightPx + 0x14, color << 24);
+    drawSolidScreenQuad(-0x14, -0x14, screenWidthPx + 0x14, screenHeightPx + 0x14, color << 24);
     fn_802C92D8();
 }
 #pragma pop
