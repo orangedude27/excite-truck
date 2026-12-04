@@ -4390,53 +4390,59 @@ extern "C" const char lbl_8031B168[];
  * cluster's first sector (fn_800A59FC / the mount-time boot parser). */
 #define VF_VOL_ROOT_DIR_FIRST_SECTOR(v) (*(u32 *)((u8 *)(v) + 0x2C))
 
-extern "C" s32 vfFinishFormat(void *arg0) {
-    typedef s32 (*LookupPage)(void *, s32, void **, s32 *);
-    typedef s32 (*ReadData)(s32, s32, s32, s32, u16, u32 *, s32);
-    void *sp10;
-    u32 spC;
-    s32 sp8;
+/* Finish formatting a volume: FAT32 ends the root directory's chain and zeroes
+ * its cluster (vfClearRootDirectory); FAT12/16 claim a cache page, zero it and
+ * write it over every root-directory sector, from the root directory's first
+ * sector up to the cluster heap. Then, under the manager block's volume lock,
+ * give the volume its default name. Returns 0 on success, the failing step's
+ * error code, or 7 if the volume's FAT type is none of the three. */
+extern "C" s32 vfFinishFormat(void *volume) {
+    typedef s32 (*ClaimPage)(void *, s32, void **, s32 *);
+    typedef s32 (*WriteSector)(s32, s32, s32, s32, u16, u32 *, s32);
+    void *page;
+    u32 written;
+    s32 pageCached;
     s32 result;
-    u32 var_r30;
+    u32 sector;
 
-    /* Validates or finalizes a PF/FAT context, releasing the cached page on error. */
-    switch (*(s32 *)((u8 *)arg0 + 0x1C)) {
-    case 2:
-        vfClearRootDirectory(arg0);
+    switch (VF_VOL_FAT_TYPE((u8 *)volume)) {
+    case VF_FAT_TYPE_32:
+        vfClearRootDirectory(volume);
         goto finish;
-    case 0:
-    case 1:
-        result = ((LookupPage)vfClaimCachePage)(arg0, -1, &sp10, &sp8);
+    case VF_FAT_TYPE_12:
+    case VF_FAT_TYPE_16:
+        result = ((ClaimPage)vfClaimCachePage)(volume, -1, &page, &pageCached);
         if (result != 0)
             return result;
 
-        vfMemset((const char *)*(void **)((u8 *)sp10 + 8), 0, *(u16 *)arg0);
-        var_r30 = *(u32 *)((u8 *)arg0 + 0x2C);
-        while (var_r30 < *(u32 *)((u8 *)arg0 + 0x30)) {
-            result = ((ReadData)VFiPFCACHE_WriteData)((s32)arg0,
-                                            *(s32 *)((u8 *)sp10 + 8),
-                                            (s32)var_r30, 0, *(u16 *)arg0,
-                                            &spC, 0);
+        /* Zero one page of sectors, then write it over the root-directory run. */
+        vfMemset((const char *)VF_PAGE_DATA(page), 0, VF_VOL_SECTOR_SIZE(volume));
+        sector = VF_VOL_ROOT_DIR_FIRST_SECTOR(volume);
+        while (sector < VF_VOL_DATA_START(volume)) {
+            result = ((WriteSector)VFiPFCACHE_WriteData)((s32)volume,
+                                                         (s32)VF_PAGE_DATA(page),
+                                                         (s32)sector, 0, VF_VOL_SECTOR_SIZE(volume),
+                                                         &written, 0);
             if (result != 0) {
-                VFiPFCACHE_FreeFATPage_800A8E10(arg0, sp10);
+                VFiPFCACHE_FreeFATPage_800A8E10(volume, page);
                 return result;
             }
-            if (spC != *(u16 *)arg0) {
-                VFiPFCACHE_FreeFATPage_800A8E10(arg0, sp10);
-                return 0x11;
+            if (written != VF_VOL_SECTOR_SIZE(volume)) {
+                VFiPFCACHE_FreeFATPage_800A8E10(volume, page);
+                return VF_ERR_SHORT_TRANSFER;
             }
-            var_r30++;
+            sector++;
         }
-        VFiPFCACHE_FreeFATPage_800A8E10(arg0, sp10);
+        VFiPFCACHE_FreeFATPage_800A8E10(volume, page);
         goto finish;
     default:
-        return 7;
+        return 7; /* the volume's FAT type is none of the three */
     }
 
 finish:
     result = (s32)vfManagerBlock;
     vfLockAcquire((void *)(result + 0x64));
-    vfSetVolumeName(arg0, lbl_8031B168);
+    vfSetVolumeName(volume, VF_DEFAULT_VOLUME_NAME);
     vfLockRelease((void *)(result + 0x64));
     return 0;
 }
