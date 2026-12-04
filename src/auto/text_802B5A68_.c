@@ -361,12 +361,13 @@ void fn_802B5EC4(void) {
 }
 
 #pragma scheduling on
-void fn_802B5EE8(void) {
-    register s32 v = lbl_8055FA38 + 1;
-    lbl_8055FA18 = lbl_80564C5C;
-    v %= 4;
-    lbl_8055FA38 = v;
-    *(s32 *)((u8 *)&lbl_804BE7D8 + 4) = 0;
+void fn_802B5EE8(void)
+{
+  register s32 v = lbl_8055FA38 + 1;
+  lbl_8055FA18 = lbl_80564C5C;
+  v %= 4;
+  lbl_8055FA38 = v & 0xFFFF;
+  *((s32 *) (((u8 *) (&lbl_804BE7D8)) + 4)) = 0;
 }
 extern s32 lbl_8055FA38;
 extern float lbl_8055FA18;
@@ -415,24 +416,21 @@ void fn_802B5F98(void) {
     register float gridScale, uvScale;
     float height, x, z;
     float u, v;
-    float fi, fj;
     float points[3];
 
-    handle = FileOpenSecondary(base + 0x2c);
+    handle = fn_802E3D68(base + 0x2c);
     if (handle == -1) return;
     fn_802E3AD0(handle, lbl_8055CE58);
     fn_802E3AD0(handle, base + 0x3c);
     fn_802E3AD0(handle, base + 0x50);
 
-    gridScale = lbl_80564C58;
     uvScale = lbl_80564C60;
+    gridScale = lbl_80564C58;
     index = 0;
     for (i = -0x200; i <= 0x200; i += 8) {
         for (j = -0x200; j <= 0x200; j += 8, index++) {
-            fi = (float)i;
-            fj = (float)j;
-            x = fi * gridScale;
-            z = fj * gridScale;
+            x = (float)i * gridScale;
+            z = (float)j * gridScale;
             height = fn_801DCF48(points, x, z);
             u = (float)(i + 0x200) * uvScale;
             v = (float)(j + 0x200) * uvScale;
@@ -448,7 +446,7 @@ void fn_802B5F98(void) {
     fn_802E3AD0(handle, lbl_8055CE60);
     fn_802B5F24(handle);
     fn_802E3AD0(handle, lbl_8055CE60);
-    closeFileHandle(&handle);
+    fn_802E3734(&handle);
 }
 #pragma pop
 /* Re-selects the material set the "tedash.val" debug viewer is on, then toggles
@@ -633,7 +631,7 @@ extern float lbl_80564C78;        /* 0.5f: half-width factor for centered text *
  * state (integer x/y at lbl_804BFF80+4/+8) lies inside the entry's text box. The text
  * width/height come from the UI font metrics; the entry's alignment flags shift the
  * box horizontally (left, right or centered). */
-s32 fn_802B640C(const void *entryObj, s32 text) {
+s32 hitTestDebugTextEntry(const void *entryObj, s32 text) {
     const struct Entry {
         f32 unk0;
         f32 x;
@@ -704,7 +702,7 @@ extern void fn_80147230(void *, const char *, ...);
         if (stricmp(uiState->str2, *(char **)arg0) == 0) {
             *(s32 *)((char *)arg0 + 0x18) = -1;
         }
-    } else if (fn_802B640C(arg0, (s32)formattedText) != 0) {
+    } else if (hitTestDebugTextEntry(arg0, (s32)formattedText) != 0) {
         {
             char *src = *(char **)arg0;
             s32 n = 32;
@@ -1421,7 +1419,7 @@ void fn_802B773C(void) {
         return;
     if (lbl_8055FA2C < 0)
         return;
-    if (lbl_8055FA2C >= ((struct TblHeader *)&lbl_804BE7D8)->count)
+    if (lbl_8055FA2C >= ((s32 *)&lbl_804BE7D8)[1])
         return;
     if (fn_80204054(sp8, 0, 0, DrawList_getCurrentMatrix(), state->f1, state->f2) == 0)
         return;
@@ -1859,7 +1857,7 @@ s32 fn_802B8110(u32 arg0, s32 arg1)
   void *temp_r3;
   s32 var_r30;
   s32 *temp_r6;
-  s32 temp_r29;
+  short temp_r29;
   s32 temp_r3_2;
   s32 temp_r3_3;
   s32 temp_r4;
@@ -1969,8 +1967,8 @@ s32 fn_802B8310(s32 deltaIndex) {
 #pragma processor 750
 #pragma scheduling reset
 void fn_802B83CC(void) {
-    const Struct804BFF80 *state = (const Struct804BFF80 *)&lbl_804BFF80;
-    Struct804BFF80 *callbackState;
+    Struct804BFF80 *state = (Struct804BFF80 *)&lbl_804BFF80;
+    Struct804BFF80 *callbackState = state;
     Fn802B83CCEntry *entry;
     Fn802B83CCEntry *actionEntry;
     s32 difference;
@@ -1992,11 +1990,7 @@ void fn_802B83CC(void) {
         actionEntry = (Fn802B83CCEntry *)(volatile void *)&lbl_8034A95C[i];
         callbackState = (Struct804BFF80 *)&lbl_804BFF80;
         if (actionEntry->action(difference, callbackState->str1) != 0) {
-            callbackState->unk54[1] = callbackState->unk0[1];
-            callbackState->unk54[0] = *(u32 *)&lbl_804BFF80;
-            callbackState->unk54[2] = callbackState->unk0[2];
-            callbackState->unk54[3] = callbackState->unk0[3];
-            callbackState->unk54[4] = callbackState->unk0[4];
+            *(Struct804BFF80_Entry *)&callbackState->unk54 = *(Struct804BFF80_Entry *)&callbackState->unk0;
         }
         return;
     }
@@ -2137,12 +2131,12 @@ s32 fn_802B8728(void) {
 
 #pragma push
 #pragma scheduling on
-void fn_802B8744(void) {
-    lbl_8055FA48 = (void **)fn_80145E70(lbl_8034A980);
-    lbl_8055FA40 = 6;
-    *(s32 *)((u8 *)&lbl_804BE7D8 + 4) = 0;
-    lbl_8055FA00 = fn_8026E214((void *)fn_802B8728, &lbl_804BE7D8);
-    lbl_8055FA34 = -1;
+void fn_802B8744(void)
+{
+  lbl_8055FA48 = (void **) (fn_80145E70(lbl_8034A980) & 0xFFu);
+  lbl_8055FA40 = 6;
+ do { *((s32 *) (((u8 *) (&lbl_804BE7D8)) + 4)) = 0; lbl_8055FA00 = fn_8026E214((void *) fn_802B8728, &lbl_804BE7D8); } while (0);
+  lbl_8055FA34 = -1;
 }
 #pragma pop
 /* Clears the state of this menu/UI system, as run from the startup reset path:
