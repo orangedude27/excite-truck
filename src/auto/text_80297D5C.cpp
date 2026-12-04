@@ -81,7 +81,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern "C" void* fn_80287ED0(float*, s32, const char*, const char*);
     extern "C" void fn_80287F90(float*, s32, const char*, const char*, float*, float, float, void*);
     extern "C" void* fn_8002F37C(void*, void(*)(), s32, s32, s32);
-    extern "C" void* fn_8012850C(u32, void*);
+    extern "C" void* operatorNewArray(u32, void*);
   extern "C" int fn_8029C054(int*);
   extern "C" int fn_801EF024(void*);
   extern "C" void* fn_802998F4(void*, int);
@@ -2781,7 +2781,7 @@ extern "C" void* fn_802988A4(void* arg0) {
     void* tmp;
     void* info;
     count = fn_80287B14();
-    tmp = fn_8012850C((count << 5) + 0x10, &lbl_803494A4);
+    tmp = operatorNewArray((count << 5) + 0x10, &lbl_803494A4);
     *(void**)arg0 = fn_8002F37C(tmp, (void(*)())&fn_80298A48, 0, 0x20, count);
     f30v = lbl_8056459C;
     f31v = lbl_805645B8;

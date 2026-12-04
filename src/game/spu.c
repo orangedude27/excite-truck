@@ -418,7 +418,7 @@ void Spu_Init(void) {
     extern void fn_801282F4(void);
     extern void fn_801282EC(int);
     extern int fn_801284E8(char *, int);
-    extern void *fn_8012850C(void *, char *);
+    extern void *operatorNewArray(void *, char *);
     extern void DCInvalidateRange(void *, unsigned int);
     extern void TRKPostEvent(int);
     extern void TRKMessageSend(void);
@@ -454,9 +454,9 @@ void Spu_Init(void) {
     TRKPostEvent(0);
     TRKMessageSend();
     fn_80031C6C(0);
-    gSpuSamples = fn_8012850C((void *)SPU_SAMPLE_POOL, sSpuSampleName);
-    gSpuChannels = (unsigned char *)fn_8012850C((void *)SPU_CHANNEL_POOL, sSpuChannelName);
-    gSoundSlotTable = (int *)fn_8012850C((void *)SPU_CACHE_POOL, sSpuCacheName);
+    gSpuSamples = operatorNewArray((void *)SPU_SAMPLE_POOL, sSpuSampleName);
+    gSpuChannels = (unsigned char *)operatorNewArray((void *)SPU_CHANNEL_POOL, sSpuChannelName);
+    gSoundSlotTable = (int *)operatorNewArray((void *)SPU_CACHE_POOL, sSpuCacheName);
     gSoundSlotCount = 0;
     memset(gSpuSamples, 0, SPU_SAMPLE_POOL);
     memset(gSpuChannels, 0, SPU_CHANNEL_POOL);
@@ -475,7 +475,7 @@ void Spu_Init(void) {
     } while (chan < SPU_CHANNEL_COUNT);
     gAramLastEnd = gAramBase + (gAramSize - SPU_ARAM_SIZE);
     fn_801282EC(0x20);
-    buf = (char *)fn_8012850C((void *)SPU_ARAM_SIZE, sZeroBufName);
+    buf = (char *)operatorNewArray((void *)SPU_ARAM_SIZE, sZeroBufName);
     memset(buf, 0, SPU_ARAM_SIZE);
     ((void (*)(void *, void *, int, int))fn_802E4D84)((void *)gAramLastEnd, buf, SPU_ARAM_SIZE, 1);
     fn_80128670((int)buf);
@@ -861,7 +861,7 @@ extern float lbl_80565128, lbl_80565148;
 extern char lbl_8034D554[], lbl_8034D578[];
 extern void fn_801282EC(int);
 extern void fn_801282F4(void);
-extern void *fn_8012850C(void *, char *);
+extern void *operatorNewArray(void *, char *);
 
 /* Creates a streaming SpuSample in a free pool slot: allocates a zeroed stream
  * buffer of bufSize bytes under the "stream_buf" name, initializes the sample's
@@ -880,7 +880,7 @@ void *Spu_createStreamSample(const char *name, unsigned int bufSize, int hasAdpc
     sample = (char *)lbl_8055FF90 + freeSlot * 0xB0;
     memset(sample, 0, 0xB0);
     fn_801282EC(0x80); fn_801282F4();
-    *(void **)(sample + 0x90) = fn_8012850C((void *)bufSize, sStreamBufName);
+    *(void **)(sample + 0x90) = operatorNewArray((void *)bufSize, sStreamBufName);
     memset(*(void **)(sample + 0x90), 0, bufSize);
     rateValue = 1.0f;
     sample[0x25] = 1;

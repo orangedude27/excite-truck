@@ -7,7 +7,7 @@
 extern void fn_80128668(void);                    /* delete   */
 extern void fn_80128670(s32 block);               /* delete[] */
 extern void *operatorNew(s32 size, void *tag);    /* new      */
-extern s32 fn_8012850C(s32 size, s32 *tag);       /* new[]    */
+extern s32 operatorNewArray(s32 size, s32 *tag);       /* new[]    */
 
 /* Heap tag strings: cursors are tagged "MemStreamPtr"; stream objects and
    their backing buffers are both tagged "MemStream". */
@@ -37,7 +37,7 @@ void *fn_8012F31C(s32 bufferSize) {
     MemStream *stream = operatorNew(8, lbl_8032AFB8);
     if (stream != 0) {
         stream->size = bufferSize;
-        stream->buffer = (u8 *)fn_8012850C(bufferSize, (s32 *)lbl_8032AFD4);
+        stream->buffer = (u8 *)operatorNewArray(bufferSize, (s32 *)lbl_8032AFD4);
     }
     return stream;
 }

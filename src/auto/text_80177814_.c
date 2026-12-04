@@ -1038,7 +1038,7 @@ extern void __AXFXGetLfoSinTable_801769CC(void);
 extern int *fn_801769D8(void);
 extern int PumpSystemTasks(void);
 extern int fn_801284E8(void *, int);
-extern int fn_8012850C(int, void *);
+extern int operatorNewArray(int, void *);
 extern void fn_80129C80(int, int, int);
 extern int fn_8012F3CC(int);
 extern void fn_8012F43C(void *);
@@ -1142,7 +1142,7 @@ int __repair_result_value;
     fn_801D4734(); fn_801CB2D8(); fn_801DEC18(); PumpSystemTasks();
     fn_801E0710(); fn_801B8318(); fn_801FA978();
 
-    lbl_8055E434 = (void **)fn_8012850C(0x800, table + 0x230);
+    lbl_8055E434 = (void **)operatorNewArray(0x800, table + 0x230);
     fn_801E2188();
     field = (int *)(base + 0x2A0);
     *field = var_r31;

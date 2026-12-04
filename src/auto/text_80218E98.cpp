@@ -561,7 +561,7 @@ extern char lbl_8033DCDC[];
 
 
 extern "C" void drawTextIntArgs(s32, s32, s32, s32, s32, s32, s32, s32, f32);
-extern "C" s32 fn_8012850C(void *, const char *);
+extern "C" s32 operatorNewArray(void *, const char *);
 extern "C" void *memcpy(void *, const void *, unsigned long);
 extern "C" char *strcpy(char *, const char *);
 extern "C" void *fn_80219568(void *, s32, s32, s32, s32, s32, s32, s32);
@@ -960,7 +960,7 @@ extern "C" void fn_802193C8(void *obj, f32 value) {
 #pragma dont_inline on
 /* Store a copy of widget notification data in the object's old-data list. */
 extern "C" void fn_80219440(void *self, s32 tag, void *data, s32 size) {
-    void *copy = (void *)fn_8012850C((void *)size, lbl_8033D878);
+    void *copy = (void *)operatorNewArray((void *)size, lbl_8033D878);
     *(s32 *)((u8 *)self + ((*(s32 *)((u8 *)self + 0x230)) << 4) + 0x34) = tag;
     *(s32 *)((u8 *)self + ((*(s32 *)((u8 *)self + 0x230)) << 4) + 0x30) = (s32)data;
     *(s32 *)((u8 *)self + ((*(s32 *)((u8 *)self + 0x230)) << 4) + 0x38) = size;
@@ -3119,7 +3119,7 @@ extern "C" void *fn_8021D044(void *obj, s32 x, s32 y, s32 selectedIndexPtr, cons
     *(s32 *)((u8 *)obj + 0x254) = selectedIndexPtr;
     *(s32 *)((u8 *)obj + 0x258) = 0;
     *(s32 *)((u8 *)obj + 0x2B8) =
-        fn_8012850C((void *)(fn_8022D1B4(stringList) * 4), lbl_8033D940);
+        operatorNewArray((void *)(fn_8022D1B4(stringList) * 4), lbl_8033D940);
 
     char *text;
     for (text = (char *)stringList; *text != 0; text += strlen(text) + 1) {
@@ -7543,7 +7543,7 @@ extern f32 lbl_805634E0;
 /* Local names for the generated symbols the scrolling-list constructor uses. */
 #define Widget_construct  fn_80218F80  /* base widget ctor: vtable, bounds, flags */
 #define getFontHeight     fn_80232B70  /* font glyph height byte */
-#define debugNew          fn_8012850C  /* tagged heap allocate ("new[]" source) */
+#define debugNew          operatorNewArray  /* tagged heap allocate ("new[]" source) */
 #define activeTime        fn_8023659C  /* accumulated active time, in seconds */
 #define packGridId        fn_80228F40  /* (column, row) -> grid element id */
 #define UI_FONT_FILE      lbl_8033DA84 /* "uifnt.gtx" */

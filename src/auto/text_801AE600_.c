@@ -33,7 +33,7 @@ extern const char lbl_80335990[];
 extern const char lbl_803359AC[];
 extern const char lbl_803359BC[];
 extern const char lbl_803359CC[];
-extern int fn_8012850C(int, const char *);
+extern int operatorNewArray(int, const char *);
 extern int fn_802794AC(int, void *);
 extern float lbl_80562574;
 extern void fn_801AFA20(void);
@@ -587,7 +587,7 @@ void fn_801AEF28(Src *arg0) {
     if (q != 0) {
         float v;
         q[1] = 8;
-        q[0] = fn_8012850C(q[1] * 0x1C, lbl_803359CC);
+        q[0] = operatorNewArray(q[1] * 0x1C, lbl_803359CC);
         v = lbl_80562558;
         for (i = 0, off = 0; i < q[1]; i++, off += 0x1C) {
             char *d = (char *)q[0] + off;
@@ -627,7 +627,7 @@ void fn_801AEF28(Src *arg0) {
                 if (t != 0) {
                     int k;
                     t[1] = 0x1F5;
-                    t[0] = fn_8012850C(0xFA8, (const char *)q);
+                    t[0] = operatorNewArray(0xFA8, (const char *)q);
                     for (k = 0; k < t[1]; k++)
                         *(short *)((char *)t[0] + k * 8 + 6) = 0;
                 }

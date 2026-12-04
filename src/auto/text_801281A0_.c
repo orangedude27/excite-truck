@@ -259,7 +259,7 @@ void operatorNew(void *size, void *label) {
 }
 
 /* Debug allocator wrapper: allocate a size-byte heap block through the "new[]" source (id 0), tagged with name. */
-void fn_8012850C(void *size, void *name) {
+void operatorNewArray(void *size, void *name) {
     MemAllocRing(name, size, 0);
 }
 

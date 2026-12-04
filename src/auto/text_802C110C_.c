@@ -10,7 +10,7 @@ extern f32 lbl_8055FB38;
 extern f32 lbl_80564E50;
 extern char lbl_8034AEF8[], lbl_8034AF04[];
 extern int fn_801FB1F4(int);
-extern int fn_8012850C(int, const char *);
+extern int operatorNewArray(int, const char *);
 extern void fn_801D0590(void *);
 extern void fn_801D0800(void *);
 extern void *memset(void *, int, unsigned int);
@@ -139,7 +139,7 @@ void fn_802C126C(void) {
 #define hitTime        lbl_8055FB38 /* time of the hit being applied */
 #define listener       lbl_8055FB40 /* this subsystem's dispatch object */
 #define arenaAlloc     fn_801FB1F4  /* take size bytes off the scratch arena */
-#define namedAlloc     fn_8012850C  /* heap allocation tagged with a name */
+#define namedAlloc     operatorNewArray  /* heap allocation tagged with a name */
 #define treeListName   lbl_8034AEF8 /* "treehittree" */
 #define invalidName    lbl_8034AF04 /* "???INVALID???" */
 #define pushDispatch   fn_801D0590  /* push on the first dispatch list */
@@ -361,6 +361,7 @@ extern "C" void fn_802C1550(void) {
     register char *entry = lbl_804C0810;
     int outer = 0;
     register unsigned long zero = 0;
+    register char *names = lbl_8034AED0;
     register f32 depth;
     f32 blank;
     register f32 diagonal;
@@ -372,15 +373,15 @@ extern "C" void fn_802C1550(void) {
         int count;
         char *index;
         char *name;
-        entry[0x28] = ((Dispatch *)*(void **)(entry + (int)0x30))->hasFlag(lbl_8034AED0 + 0x54, zero) == zero;
-        if (Dispatch *obj = ((Dispatch *)*(void **)(entry + 0x30))->find(lbl_8034AED0 + 0x60)) {
-            *(f32 *)(entry + 0x2c) = obj->getValue(lbl_8034AED0 + 0x6c);
-            index = obj->getResource(lbl_8055CFA4);
-            count = obj->getCount(lbl_8055CFAC);
+        entry[0x28] = ((Dispatch *)*(void **)(entry + (int)0x30))->hasFlag(names + 0x54, zero) == zero;
+        if (char *obj = (char *)((Dispatch *)*(void **)(entry + 0x30))->find(names + 0x60)) {
+            *(f32 *)(entry + 0x2c) = ((Dispatch *)obj)->getValue(names + 0x6c);
+            index = ((Dispatch *)obj)->getResource(lbl_8055CFA4);
+            count = ((Dispatch *)obj)->getCount(lbl_8055CFAC);
             *(int *)(entry + 0x38) = count;
             *(int *)(entry + 0x3c) = zero;
             {
-                register void *buffer = (void *)fn_8012850C(count * 4, lbl_8055CFB8);
+                register void *buffer = (void *)operatorNewArray(count * 4, lbl_8055CFB8);
                 *(void **)(entry + (unsigned)0x34) = buffer;
                 memset(buffer, zero, *(int *)(entry + 0x38) * 4);
             }

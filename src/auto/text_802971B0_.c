@@ -190,7 +190,7 @@ float fn_8029748C(void *collection) {
 extern s32 fn_8012C33C(void);
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
-extern void *fn_8012850C(s32, const char *, s32);
+extern void *operatorNewArray(s32, const char *, s32);
 extern void *fn_8002F37C(void *, void *, void *, s32, s32);
 extern void fn_802976D0(void *);
 extern char lbl_803493A8[];
@@ -229,7 +229,7 @@ extern char lbl_803493B4[];
             sequence = operatorNew(0xC, lbl_803493A8);
             *(s32 *)((u8 *)sequence + 4) = seqCount;
             nodesSize = seqCount * 0x18;
-            nodesStorage = fn_8012850C(nodesSize + 0x10, lbl_803493B4, nodesSize);
+            nodesStorage = operatorNewArray(nodesSize + 0x10, lbl_803493B4, nodesSize);
             *(void **)sequence = fn_8002F37C(nodesStorage, (void *)fn_802976D0, (void *)fn_80297654, 0x18, seqCount);
             {
                 s32 writeOffset = 0;

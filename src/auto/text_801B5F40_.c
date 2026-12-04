@@ -43,7 +43,7 @@ void __AXPushCallbackStack(void *arg0) {
 #undef sFreeNodeHead
 }
 
-extern void *fn_8012850C(s32, void *);
+extern void *operatorNewArray(s32, void *);
 extern s32 fn_8002F37C(void *, void *, s32, s32, s32);
 extern void *operatorNew(s32, void *);
 extern void NWC24Data_Init_801B6098(s32 *);
@@ -59,9 +59,9 @@ void fn_801B5FA0(void) {
     void *memory;
 
     count = lbl_8055A8D0;
-    memory = fn_8012850C((count << 3) + 0x10, lbl_80335EE0 + 0x18);
+    memory = operatorNewArray((count << 3) + 0x10, lbl_80335EE0 + 0x18);
     lbl_8055E708 = fn_8002F37C(memory, (void *)NWC24Data_Init_801B6098, 0, 8, count);
-    memory = fn_8012850C(0x9C50, lbl_80335EE0 + 0x28);
+    memory = operatorNewArray(0x9C50, lbl_80335EE0 + 0x28);
     lbl_8055E70C = fn_8002F37C(memory, (void *)fn_801B608C, 0, 4, 0x2710);
     count = 0;
     lbl_8055E710 = 0;

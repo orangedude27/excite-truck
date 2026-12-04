@@ -40,7 +40,7 @@ extern int lbl_8055F988;
 extern float lbl_80564B38;
 extern int lbl_804BDFF0[8];
 extern int lbl_8055CD7C;
-extern int fn_8012850C(int, void *);
+extern int operatorNewArray(int, void *);
 extern double fn_8002F234(float, float, float);
 extern void *lbl_8055CD78;
 extern void fn_80128668(void*);
@@ -137,7 +137,7 @@ void fn_802AE5E0(int arg0) {
         offsetPtr++;
         bucket *= 2;
     }
-    *(int *)lbl_8055F984 = fn_8012850C(totalSize * 2, &lbl_8055CD7C);
+    *(int *)lbl_8055F984 = operatorNewArray(totalSize * 2, &lbl_8055CD7C);
 }
 #pragma scheduling on
 extern void fn_802AE64C(void *);

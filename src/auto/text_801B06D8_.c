@@ -1360,7 +1360,7 @@ extern "C" void fn_801B1FEC(void *deitySlot, s32 nodeIndex, s32 value, s32 *resu
 extern s32 fn_80139D4C(const char *);
 extern void fn_80204A1C(const char *, u8 *);
 extern s32 *fn_801769D8(u8);
-extern s32 fn_8012850C(s32, void *);
+extern s32 operatorNewArray(s32, void *);
 extern void *fn_8002F37C(void *, void *, s32, s32);
 extern void *fn_800081F0(void);
 extern void *fn_801B83A0(void);
@@ -1405,7 +1405,7 @@ extern "C" void fn_801B2024(void *arg0) {
     itemCount = *fn_801769D8(modeIndex);
     lbl_8055E678 = (void *)itemCount;
     lbl_8055E67C = 0;
-    poolMemory = fn_8012850C((itemCount << 7) + 0x10, resourceBase + 0x130);
+    poolMemory = operatorNewArray((itemCount << 7) + 0x10, resourceBase + 0x130);
     lbl_8055E684 =
         ((void *(*)(s32, void *(*)(void *), void (*)(void), s32, s32))fn_8002F37C)(
             poolMemory, fn_801B21B8, (void (*)(void))fn_801B2118, 0x80, itemCount);

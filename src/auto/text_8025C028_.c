@@ -233,7 +233,7 @@ extern void fn_8001BBBC(EntryRef_8025C204 *, int);
 extern int fn_8001BCF0(void *);
 extern void *fn_8001BE94(void *, int, int, int, int);
 extern float fn_8001BEE8(void *);
-extern void *fn_8012850C(int, void *);
+extern void *operatorNewArray(int, void *);
 extern void fn_80128670(void *);
 extern void fn_801308F4(char *, int, int);
 extern void fn_80130980(char *, int, int, float);
@@ -328,7 +328,7 @@ void fn_8025C204(int arg0, int arg1) {
         if (list != 0) {
             items = getValueFile(lbl_80344760);
             *(int *)((char *)list + 4) = 0;
-            *(void **)list = fn_8012850C(0xAF0, lbl_8055C10C);
+            *(void **)list = operatorNewArray(0xAF0, lbl_8055C10C);
             i = 0;
             while ((item = ((void *(*)(void *, int))(*(void ***)items)[3])(items, i)) != 0) {
                 name = ((char *(*)(void *))(*(void ***)item)[2])(item);

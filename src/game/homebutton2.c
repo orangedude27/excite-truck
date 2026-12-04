@@ -31,7 +31,7 @@ void PumpSystemTasks(void);
   void Abend_Panic(void *, void *);
   s32 fn_802E37C4(s32);
   void fn_801282EC(s32);
-  s32 fn_8012850C(s32, void *);
+  s32 operatorNewArray(s32, void *);
   void fn_802E3804(s32, s32, s32);
   void closeFileHandle(s32 *);
 /* Return true when the console's configured aspect ratio is 16:9 (widescreen). */
@@ -54,7 +54,7 @@ s32 fn_802EC4E8(s32 arg0) {
         ((void (*)(void *, ...))Abend_Panic)(base + 0x10, sp10);
     temp_r30 = fn_802E37C4(sp8);
     fn_801282EC(0x20);
-    temp_r31 = fn_8012850C(temp_r30, base + 0x28);
+    temp_r31 = operatorNewArray(temp_r30, base + 0x28);
     fn_802E3804(sp8, temp_r31, temp_r30);
     closeFileHandle(&sp8);
     return temp_r31;
@@ -78,7 +78,7 @@ extern s32 FileLookup(void *);
 extern void Abend_Panic(void *, void *);
 extern s32 fn_802E37C4(s32);
 extern void fn_801282EC(s32);
-extern s32 fn_8012850C(s32, void *);
+extern s32 operatorNewArray(s32, void *);
 extern void fn_802E3804(s32, s32, s32);
 extern void closeFileHandle(s32 *);
 #pragma scheduling invalid_target
@@ -146,7 +146,7 @@ extern void closeFileHandle(s32 *);
     fn_801282EC(0x20);
 
     resources = gHomeBtn2Resources;
-    buffer = (void *)fn_8012850C(0x80000, (void *)&lbl_8055D2F0);
+    buffer = (void *)operatorNewArray(0x80000, (void *)&lbl_8055D2F0);
     *(void **)(resources + 0x10) = buffer;
     memset(buffer, 0, 0x80000);
     *(s32 *)(resources + 0x24) = 0x80000;
@@ -164,7 +164,7 @@ extern void closeFileHandle(s32 *);
     fn_801282EC(0x20);
     fn_801282F4();
 
-    buffer = (void *)fn_8012850C(0x19000, uiBufferName);
+    buffer = (void *)operatorNewArray(0x19000, uiBufferName);
     gHomeBtn2UiBuffer = (s32)buffer;
     memset(buffer, zero, 0x19000);
     gHomeBtn2UiRes = fn_802EC4E8((s32)uiResPath);

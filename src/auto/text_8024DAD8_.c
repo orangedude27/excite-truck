@@ -6,7 +6,7 @@ typedef unsigned char u8;
 typedef float f32;
 typedef int M2C_UNK;
 extern void *operatorNew(unsigned int, void *);
-extern void *fn_8012850C(s32, void *);
+extern void *operatorNewArray(s32, void *);
 extern void fn_801312EC(void *, void *);
 __declspec(section ".sdata") extern char lbl_8055C0E0[];
 extern char lbl_80344378[], lbl_80344384[], lbl_80344690[];
@@ -800,7 +800,7 @@ void *fn_8024F17C(void *arg0, void **arg1, s32 *arg2, s32 *arg3, void *arg4, voi
     extern s32 fn_80019258(void *, s32 *, s32 *);
     extern void *fn_8001EFC0(s32, void *);
     extern void *operatorNew(unsigned int, void *);
-    extern void *fn_8012850C(s32, void *);
+    extern void *operatorNewArray(s32, void *);
     extern void fn_80130FCC(void *, s32, void *);
     extern void *getValueFile(void *);
     extern void releaseValueFile(void *);
@@ -838,7 +838,7 @@ void *fn_8024F17C(void *arg0, void **arg1, s32 *arg2, s32 *arg3, void *arg4, voi
     M2C_FIELD(this_obj, s32, 0x1C) = temp_r3;
     M2C_FIELD(this_obj, void *, 0) = lbl_8034453C;
     M2C_FIELD(this_obj, s32, 0x14) = 0;
-    M2C_FIELD(this_obj, void *, 0x18) = fn_8012850C(temp_r3 * 0xC, &lbl_8055C0C8);
+    M2C_FIELD(this_obj, void *, 0x18) = operatorNewArray(temp_r3 * 0xC, &lbl_8055C0C8);
     for (var_r4 = 0, var_r5 = 0; var_r4 < M2C_FIELD(this_obj, s32, 0x1C); var_r4++, var_r5 += 0xC) {
         temp_r0 = (s32)M2C_FIELD(this_obj, void *, 0x18);
         temp_r3_2 = (void *)(temp_r0 + var_r5);
@@ -856,7 +856,7 @@ void *fn_8024F17C(void *arg0, void **arg1, s32 *arg2, s32 *arg3, void *arg4, voi
         if (temp_r3_3 != 0) {
             temp_r3_4 = (void **)getValueFile(lbl_80344760);
             M2C_FIELD(temp_r3_3, s32, 4) = 0;
-            M2C_FIELD(temp_r3_3, void *, 0) = fn_8012850C(0xAF0, &lbl_8055C10C);
+            M2C_FIELD(temp_r3_3, void *, 0) = operatorNewArray(0xAF0, &lbl_8055C10C);
             var_r22 = 0;
 loop_27:
             temp_r3_5 = ((void **(*)(void *, s32))temp_r3_4[3])(temp_r3_4, var_r22);
@@ -918,7 +918,7 @@ loop_20:
     M2C_FIELD(this_obj, void *, 0x38) = v_arg4;
     M2C_FIELD(this_obj, void *, 0x4C) = v_arg5;
     M2C_FIELD(this_obj, s8, 0x80) = 0;
-    M2C_FIELD(this_obj, void *, 0xCC) = fn_8012850C(M2C_FIELD(this_obj, s32, 0x1C) * 0x14, &lbl_8055C0D0);
+    M2C_FIELD(this_obj, void *, 0xCC) = operatorNewArray(M2C_FIELD(this_obj, s32, 0x1C) * 0x14, &lbl_8055C0D0);
     temp_f31 = lbl_80563960;
     temp_r18 = getValueFile((void *)(base_4170 + 0x1A8));
     var_r23_2 = 0; var_r19 = 0; var_r14 = 0; var_r16 = 0;
@@ -1299,7 +1299,7 @@ void *fn_8025007C(s32 count) {
     list = operatorNew(0x20, lbl_80344378);
     if (list != 0) {
         *(void **)list = lbl_80344384;
-        elements = fn_8012850C(count * 0x48, &lbl_8055C0E0);
+        elements = operatorNewArray(count * 0x48, &lbl_8055C0E0);
         *(void **)((u8 *)list + 4) = elements;
         *(s32 *)((u8 *)list + 0xC) = count;
         *(s32 *)((u8 *)list + 8) = 0;
@@ -2042,7 +2042,7 @@ extern void fn_80255904(s32);
 extern void fn_80214A9C(s32, f32);
 extern void fn_80221F94(void *, s32);
 extern void *operatorNew(u32, void *);
-extern void *fn_8012850C(s32, void *);
+extern void *operatorNewArray(s32, void *);
 extern void fn_801312EC(void *, void *);
 extern f32 lbl_80563960, lbl_805639C0;
 __declspec(section ".data") extern f32 lbl_80558DC4;

@@ -489,7 +489,7 @@ test:
 }
 #pragma scheduling on
 extern void fn_80128670(s32);
-extern s32 fn_8012850C(s32, void *);
+extern s32 operatorNewArray(s32, void *);
 extern void fn_801C3D88(void *);
 extern char lbl_80336D84[];
 extern char lbl_80336D90[];
@@ -604,7 +604,7 @@ void fn_801C4B10(void) {
     /* Count active player slots, allocate the action list buffer, and initialize it. */
     for (lbl_8055E804 = 0; getRegisteredObject(lbl_8055E804); lbl_8055E804++) {
     }
-    lbl_8055E7F8 = fn_8012850C(0xC300, lbl_80336D84);
+    lbl_8055E7F8 = operatorNewArray(0xC300, lbl_80336D84);
     fn_801C3D88(lbl_80336D90);
 }
 
@@ -2541,13 +2541,13 @@ void fn_801C855C(void) {
     struct Entry *items;
     void *cb4 = (void *)fn_801C6CB4;
     void *cb0 = (void *)fn_801C6CB0;
-    root = (void *)fn_8012850C(0x210, &lbl_8055AA70);
+    root = (void *)operatorNewArray(0x210, &lbl_8055AA70);
     lbl_8055E86C = root;
     memset(root, 0, 0x210U);
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x4))[0] = (void *)(base + 0x5a0);
     *(s32 *)((char *)root + 0x8) = 0xb;
-    items = (struct Entry *)fn_8012850C(0xb0, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0xb0, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x0) = items;
     items[0].name = (void *)(base + 0x5b4);
     items[0].callback = cb4;
@@ -2606,7 +2606,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x94))[0] = (void *)(base + 0x680);
     *(s32 *)((char *)root + 0x98) = 0x3;
-    items = (struct Entry *)fn_8012850C(0x30, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x30, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x90) = items;
     items[0].name = (void *)&lbl_8055AA7C;
     items[0].callback = cb4;
@@ -2625,7 +2625,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0xa4))[0] = (void *)(base + 0x6a0);
     *(s32 *)((char *)root + 0xa8) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0xa0) = items;
     items[0].name = (void *)&lbl_8055AA7C;
     items[0].callback = (void *)fn_801C8500;
@@ -2639,7 +2639,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x84))[0] = (void *)(base + 0x6b0);
     *(s32 *)((char *)root + 0x88) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x80) = items;
     items[0].name = (void *)&lbl_8055AA88;
     items[0].callback = cb0;
@@ -2653,7 +2653,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0xc4))[0] = (void *)(base + 0x6cc);
     *(s32 *)((char *)root + 0xc8) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0xc0) = items;
     items[0].name = (void *)(base + 0x6dc);
     items[0].callback = (void *)fn_801C83D0;
@@ -2667,7 +2667,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x14))[0] = (void *)(base + 0x6ec);
     *(s32 *)((char *)root + 0x18) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x10) = items;
     items[0].name = (void *)(base + 0x704);
     items[0].callback = (void *)fn_801C72F0;
@@ -2681,7 +2681,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x34))[0] = (void *)&lbl_8055AA90;
     *(s32 *)((char *)root + 0x38) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x30) = items;
     items[0].name = (void *)(base + 0x710);
     items[0].callback = (void *)fn_801C7290;
@@ -2695,7 +2695,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x24))[0] = (void *)(base + 0x71c);
     *(s32 *)((char *)root + 0x28) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x20) = items;
     items[0].name = (void *)(base + 0x730);
     items[0].callback = (void *)fn_801C6D94;
@@ -2709,7 +2709,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x204))[0] = (void *)(base + 0x750);
     *(s32 *)((char *)root + 0x208) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x200) = items;
     items[0].name = (void *)(base + 0x768);
     items[0].callback = (void *)fn_801C6E40;
@@ -2723,7 +2723,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x44))[0] = (void *)(base + 0x774);
     *(s32 *)((char *)root + 0x48) = 0x7;
-    items = (struct Entry *)fn_8012850C(0x70, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x70, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x40) = items;
     items[0].name = (void *)&lbl_8055AA98;
     items[0].callback = (void *)fn_801C7798;
@@ -2762,7 +2762,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x1f4))[0] = (void *)(base + 0x7ac);
     *(s32 *)((char *)root + 0x1f8) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x1f0) = items;
     items[0].name = (void *)(base + 0x7bc);
     items[0].callback = (void *)fn_801C77C0;
@@ -2776,7 +2776,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x54))[0] = (void *)(base + 0x7c8);
     *(s32 *)((char *)root + 0x58) = 0x3;
-    items = (struct Entry *)fn_8012850C(0x30, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x30, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x50) = items;
     items[0].name = (void *)(base + 0x7d8);
     items[0].callback = (void *)fn_801C791C;
@@ -2795,7 +2795,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0xd4))[0] = (void *)&lbl_8055AAB0;
     *(s32 *)((char *)root + 0xd8) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0xd0) = items;
     items[0].name = (void *)(base + 0x7f8);
     items[0].callback = (void *)fn_801C7A6C;
@@ -2809,7 +2809,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0xe4))[0] = (void *)(base + 0x804);
     *(s32 *)((char *)root + 0xe8) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0xe0) = items;
     items[0].name = (void *)(base + 0x7f8);
     items[0].callback = (void *)fn_801C7AC4;
@@ -2823,7 +2823,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0xf4))[0] = (void *)(base + 0x814);
     *(s32 *)((char *)root + 0xf8) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0xf0) = items;
     items[0].name = (void *)(base + 0x7f8);
     items[0].callback = (void *)fn_801C7B28;
@@ -2837,7 +2837,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x104))[0] = (void *)(base + 0x820);
     *(s32 *)((char *)root + 0x108) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x100) = items;
     items[0].name = (void *)(base + 0x7f8);
     items[0].callback = (void *)fn_801C7990;
@@ -2851,7 +2851,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x114))[0] = (void *)(base + 0x830);
     *(s32 *)((char *)root + 0x118) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x110) = items;
     items[0].name = (void *)(base + 0x7f8);
     items[0].callback = (void *)fn_801C79E0;
@@ -2865,7 +2865,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x124))[0] = (void *)(base + 0x840);
     *(s32 *)((char *)root + 0x128) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x120) = items;
     items[0].name = (void *)(base + 0x7f8);
     items[0].callback = (void *)fn_801C7A28;
@@ -2879,7 +2879,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x134))[0] = (void *)(base + 0x854);
     *(s32 *)((char *)root + 0x138) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x130) = items;
     items[0].name = (void *)(base + 0x7f8);
     items[0].callback = (void *)fn_801C7C04;
@@ -2893,7 +2893,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x64))[0] = (void *)(base + 0x860);
     *(s32 *)((char *)root + 0x68) = 0x6;
-    items = (struct Entry *)fn_8012850C(0x60, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x60, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x60) = items;
     items[0].name = (void *)(base + 0x86c);
     items[0].callback = (void *)fn_801C80C8;
@@ -2927,7 +2927,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x174))[0] = (void *)(base + 0x89c);
     *(s32 *)((char *)root + 0x178) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x170) = items;
     items[0].name = (void *)(base + 0x7f8);
     items[0].callback = (void *)fn_801C819C;
@@ -2941,7 +2941,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x1b4))[0] = (void *)(base + 0x8a8);
     *(s32 *)((char *)root + 0x1b8) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x1b0) = items;
     items[0].name = (void *)(base + 0x7f8);
     items[0].callback = (void *)fn_801C8150;
@@ -2955,7 +2955,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x184))[0] = (void *)&lbl_8055AAC8;
     *(s32 *)((char *)root + 0x188) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x180) = items;
     items[0].name = (void *)(base + 0x7f8);
     items[0].callback = (void *)fn_801C81B8;
@@ -2969,7 +2969,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x194))[0] = (void *)&lbl_8055AAD0;
     *(s32 *)((char *)root + 0x198) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x190) = items;
     items[0].name = (void *)(base + 0x7f8);
     items[0].callback = (void *)fn_801C821C;
@@ -2983,7 +2983,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x1a4))[0] = (void *)&lbl_8055AAD8;
     *(s32 *)((char *)root + 0x1a8) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x1a0) = items;
     items[0].name = (void *)(base + 0x7f8);
     items[0].callback = (void *)fn_801C82E0;
@@ -2997,7 +2997,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x74))[0] = (void *)(base + 0x8b4);
     *(s32 *)((char *)root + 0x78) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x70) = items;
     items[0].name = (void *)(base + 0x8c0);
     items[0].callback = (void *)fn_801C7EF4;
@@ -3011,7 +3011,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x144))[0] = (void *)(base + 0x8cc);
     *(s32 *)((char *)root + 0x148) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x140) = items;
     items[0].name = (void *)(base + 0x7f8);
     items[0].callback = (void *)fn_801C7F00;
@@ -3025,7 +3025,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x154))[0] = (void *)(base + 0x8dc);
     *(s32 *)((char *)root + 0x158) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x150) = items;
     items[0].name = (void *)(base + 0x7f8);
     items[0].callback = (void *)fn_801C7F64;
@@ -3039,7 +3039,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x164))[0] = (void *)(base + 0x8f0);
     *(s32 *)((char *)root + 0x168) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x160) = items;
     items[0].name = (void *)(base + 0x8fc);
     items[0].callback = (void *)fn_801C7FE4;
@@ -3053,7 +3053,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0xb4))[0] = (void *)(base + 0x90c);
     *(s32 *)((char *)root + 0xb8) = 0x6;
-    items = (struct Entry *)fn_8012850C(0x60, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x60, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0xb0) = items;
     items[0].name = (void *)&lbl_8055AAE0;
     items[0].callback = (void *)fn_801C73DC;
@@ -3087,7 +3087,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x1c4))[0] = (void *)(base + 0x940);
     *(s32 *)((char *)root + 0x1c8) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x1c0) = items;
     items[0].name = (void *)&lbl_8055AA80;
     items[0].callback = cb0;
@@ -3101,7 +3101,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x1d4))[0] = (void *)(base + 0x950);
     *(s32 *)((char *)root + 0x1d8) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x1d0) = items;
     items[0].name = (void *)(base + 0x95c);
     items[0].callback = (void *)fn_801C756C;
@@ -3115,7 +3115,7 @@ void fn_801C855C(void) {
     root = lbl_8055E86C;
     ((void **)((char *)root + 0x1e4))[0] = (void *)(base + 0x950);
     *(s32 *)((char *)root + 0x1e8) = 0x2;
-    items = (struct Entry *)fn_8012850C(0x20, &lbl_8055AA78);
+    items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x1e0) = items;
     items[0].name = (void *)(base + 0x968);
     items[0].callback = (void *)fn_801C7698;

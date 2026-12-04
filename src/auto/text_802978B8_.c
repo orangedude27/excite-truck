@@ -3,7 +3,7 @@ extern void *lbl_8055F7A8;
 extern int lbl_8055F7AC;
 extern const char lbl_803493F8[];
 extern void fn_80297A80(void);
-extern void *fn_8012850C(int, const char *);
+extern void *operatorNewArray(int, const char *);
 extern void *fn_8002F37C(void (*)(void), int, int, int);
 extern int lbl_804B4F10[];
 void fn_80297998(void);
@@ -21,7 +21,7 @@ extern void Abend_Log(void *, ...);
 #define gStaticShadowRecords lbl_8055F7A8 /* the "static shadows" heap block */
 #define gStaticShadowCount   lbl_8055F7AC /* entries in use, of the 0x80 allocated */
 #define Model_releaseInstance fn_802C6CF8 /* mrmodel: drop one model instance */
-#define Mem_freeArray        fn_80128670  /* free a block fn_8012850C allocated */
+#define Mem_freeArray        fn_80128670  /* free a block operatorNewArray allocated */
 
 /* One entry of the static-shadow list (fn_80297C3C appends, fn_80297AFC draws,
  * fn_80297A84 releases): the mrmodel instance made from the caller's model, the
@@ -160,7 +160,7 @@ void fn_80297A08(int listener) {
 #pragma scheduling invalid_target
 /* Allocate the static-shadow record array (0x80 entries of 0x40 bytes) and clear the count. */
 void fn_80297A30(void) {
-    gStaticShadowRecords = ((void *(*)(void *, void (*)(void), int, int, int))fn_8002F37C)(fn_8012850C(0x2010, lbl_803493F8), fn_80297A80, 0, 0x40, 0x80);
+    gStaticShadowRecords = ((void *(*)(void *, void (*)(void), int, int, int))fn_8002F37C)(operatorNewArray(0x2010, lbl_803493F8), fn_80297A80, 0, 0x40, 0x80);
     gStaticShadowCount = 0;
 }
 #pragma scheduling on
@@ -169,7 +169,7 @@ extern int lbl_8055F7AC;
 extern const char lbl_803493F8[];
 extern void fn_80128670(void *);
 extern void fn_802C6CF8(void *);
-extern void *fn_8012850C(int, const char *);
+extern void *operatorNewArray(int, const char *);
 extern void *fn_8002F37C(void (*)(void), int, int, int);
 /* No-op element-initializer callback for the static-shadow record array: passed
  * to fn_8002F37C when that table is created; records need no per-element setup. */

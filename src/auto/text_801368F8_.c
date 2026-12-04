@@ -73,7 +73,7 @@ extern void *fn_801B2ED0(s32);
 #pragma scheduling invalid_target
 extern const char lbl_8032BE98[];   /* allocation tag: "proxer delta." */
 extern const char lbl_8032BEA8[];   /* allocation tag: "proxer tab" */
-extern void *fn_8012850C(s32 size, const char *tag);
+extern void *operatorNewArray(s32 size, const char *tag);
 extern void *fn_801284E8(const char *tag, s32 size);
 extern s32 fn_8002F37C();
 extern void *memset(void *, s32, s32);
@@ -99,7 +99,7 @@ Proxer *fn_801368F8(Proxer *proxer, s32 carCount) {
     pairCount = (sign + product) >> 1; /* product / 2, rounded down */
     proxer->carCount = carCount;
     allocCount = (pairCount > 1) ? pairCount : 1;
-    proxer->pairs = (ProxPair *)fn_8002F37C(fn_8012850C(allocCount * sizeof(ProxPair) + 0x10, lbl_8032BE98), (s32)&fn_801369EC, 0, sizeof(ProxPair), allocCount);
+    proxer->pairs = (ProxPair *)fn_8002F37C(operatorNewArray(allocCount * sizeof(ProxPair) + 0x10, lbl_8032BE98), (s32)&fn_801369EC, 0, sizeof(ProxPair), allocCount);
     rowStride = carCount * 4 - carCount; /* the row's three pointer planes */
     rowSize = rowStride * 4 + 0x18;
     proxer->rowStride = rowSize;

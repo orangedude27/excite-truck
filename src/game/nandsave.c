@@ -13,7 +13,7 @@ extern int NANDInit(void);
 extern void Abend_Panic(const char *, ...);
 extern void fn_801282F4(void);
 extern void fn_801282EC(int);
-extern int fn_8012850C(int, const char *);
+extern int operatorNewArray(int, const char *);
 extern void fn_802E6B50(void);
 extern void fn_80127C90(void *, void *);
 extern void KERNEL_AddResetCallback(void *, void *);
@@ -361,7 +361,7 @@ void rmemcardCorruptReset(void) {
     }
     fn_801282F4();
     fn_801282EC(0x80);
-    lbl_80560020 = fn_8012850C(0x55730, lbl_8034DEF4);
+    lbl_80560020 = operatorNewArray(0x55730, lbl_8034DEF4);
     fn_802E6B50();
     fn_80127C90((void *)rmemcardPumpAsync, &lbl_8055D248);
     KERNEL_AddResetCallback((void *)fn_802E8C6C, &lbl_8055D250);
@@ -417,7 +417,7 @@ extern void fn_80127D58(void *);
 extern void fn_80128670(int);
 extern void fn_801282F4(void);
 extern void fn_801282EC(int);
-extern int fn_8012850C(int, const char *);
+extern int operatorNewArray(int, const char *);
 extern void fn_80127C90(void *, void *);
 extern void KERNEL_AddResetCallback(void *, void *);
 extern int NANDInit(void);

@@ -51,7 +51,7 @@ static inline void XfmVec(f32 *m, f32 *src, f32 *dst) {
     }
 }
 
-extern s32 fn_8012850C(s32, void *, s32);
+extern s32 operatorNewArray(s32, void *, s32);
 extern s32 fn_8002F37C(void *, s32, s32, s32);
 extern s32 RegisterTextureByName(void *, s32);
 extern f64 fn_8002F208(f64);
@@ -929,7 +929,7 @@ void *fn_8028BB68(void *emitter, s32 count, f32 life) {
     extern char lbl_80348C28[]; /* "spark.tex" */
     extern f64 lbl_805643B0;    /* 40/3 */
     #define sparkPoolTag    lbl_8055C8BC /* "sparks", the heap tag of the pool */
-    #define MemAllocPool    fn_8012850C  /* "new[]" heap allocation */
+    #define MemAllocPool    operatorNewArray  /* "new[]" heap allocation */
     #define ArrayConstruct  fn_8002F37C  /* runtime: construct `count` elements */
     #define SparkCtor       fn_8028BC18  /* per-spark constructor, does nothing */
     #define TextureRegister RegisterTextureByName
@@ -1305,7 +1305,7 @@ void fn_8028C11C(void *arg0, s32 *arg1, s32 *arg2) {
 void *fn_8028C824(void *arg0, s32 arg1) {
     s32 count = arg1;
     s32 size = arg1 * 0x28;
-    s32 memory = fn_8012850C(size + 0x10, lbl_80348C34, size);
+    s32 memory = operatorNewArray(size + 0x10, lbl_80348C34, size);
     void *array = ((void *(*)(s32, void *, s32, s32, s32))fn_8002F37C)(memory, (void *)&fn_8028C8BC, 0, 0x28, count);
     ((void **)arg0)[0] = array;
     ((s32 *)arg0)[1] = 0;
@@ -1320,7 +1320,7 @@ void fn_8028C8BC(void) {}
 
 extern void fn_802CAC54(s32);
 extern void fn_80128670(s32);
-extern s32 fn_8012850C(s32, void *, s32);
+extern s32 operatorNewArray(s32, void *, s32);
 extern s32 fn_8002F37C(void *, s32, s32, s32);
 extern s32 RegisterTextureByName(void *, s32);
 extern f64 fn_8002F208(f64);

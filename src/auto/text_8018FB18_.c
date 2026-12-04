@@ -88,7 +88,7 @@ extern void *getOrCreateDriverInterface(s32);
 extern void *getDeitySlot(s32);
 extern s32 fn_80019B78(void);
 #pragma scheduling invalid_target
-extern s32 fn_8012850C(s32, void *);
+extern s32 operatorNewArray(s32, void *);
 extern s32 fn_80137C74(void);
 extern void Abend_Log(const char *, ...);
 extern char lbl_80332E94[], lbl_80332EA0[];
@@ -212,7 +212,7 @@ void fn_8018FC38(void) {
     s32 *slot = (s32 *)lbl_804349B0;
     s32 i = 0;
     while (i < playerCount) {
-        *slot = fn_8012850C(0x46500, lbl_80332E94);
+        *slot = operatorNewArray(0x46500, lbl_80332E94);
         slot++;
         i++;
     }

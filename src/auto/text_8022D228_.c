@@ -17,7 +17,7 @@ extern char *fn_8022D82C(void *, int, int);
 extern char *strncpy(char *, const char *, unsigned long);
 extern double fabs(double);
 extern float lbl_80558DC4[];
-extern void *fn_8012850C(int, const char *);
+extern void *operatorNewArray(int, const char *);
 extern char lbl_80340108[];
 extern char lbl_80340114[];
 /* A "UITB" text table: rows x columns of strings packed into one character buffer,
@@ -54,11 +54,11 @@ void *fn_8022D228(void *arg0, int arg1, int arg2, int arg3) {
     *(int *)((char *)arg0 + 4) = arg2;
     result = arg0;
     *(int *)((char *)arg0 + 8) = 0;
-    *(void **)((char *)arg0 + 0x10) = fn_8012850C(arg1 * 4, lbl_80340108);
+    *(void **)((char *)arg0 + 0x10) = operatorNewArray(arg1 * 4, lbl_80340108);
     i = 0;
     offset = 0;
     while (i < arg1) {
-        *(void **)((char *)*(void **)((char *)result + 0x10) + offset) = fn_8012850C(arg2 + 1, lbl_80340114);
+        *(void **)((char *)*(void **)((char *)result + 0x10) + offset) = operatorNewArray(arg2 + 1, lbl_80340114);
         i++;
         offset += 4;
     }
@@ -129,8 +129,8 @@ extern void fn_8022D76C(void *);
     table->rows = rows;
     table->rowsUsed = 0;
     table->columns = columns;
-    table->columnSizes = fn_8012850C(tableBytes, tagStrings + UITAG_COLUMN_SIZES);
-    table->columnStarts = fn_8012850C(tableBytes, tagStrings + UITAG_COLUMN_STARTS);
+    table->columnSizes = operatorNewArray(tableBytes, tagStrings + UITAG_COLUMN_SIZES);
+    table->columnStarts = operatorNewArray(tableBytes, tagStrings + UITAG_COLUMN_STARTS);
     table->rowsInit = rows;
     table->field_2C = -1;
     table->updates = 0;
@@ -141,7 +141,7 @@ extern void fn_8022D76C(void *);
         table->columnStarts[column] = table->rowSize;
         table->rowSize += table->columnSizes[column] + 1;
     }
-    table->text = fn_8012850C(rows * table->rowSize, tagStrings + UITAG_TEXT);
+    table->text = operatorNewArray(rows * table->rowSize, tagStrings + UITAG_TEXT);
     fn_8022D76C(table);
     return table;
 }

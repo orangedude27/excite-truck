@@ -30,24 +30,18 @@ void *fn_802A08E8(void *object, s32 shouldDelete) {
 void fn_802A0940(void) {
 }
 
-s32 fn_802A0944(void *arg0)
-{
-  char index;
-  Rec54 *table = (Rec54 *) lbl_8055F834;
-  volatile unsigned int pad;
-  if ((*((s32 *) arg0)) != 1)
-  {
-    index = *(((s32 *) arg0) + 1);
-  }
-  else
-  {
-    index = 0x3F - (*(((s32 *) arg0) + 1));
-  }
-  table[index] = *((Rec54 *) arg0);
-  return 0x54;
+s32 fn_802A0944(void *arg0) {
+    s32 index;
+    Rec54 *table = (Rec54 *)lbl_8055F834;
+    if (*(s32 *)arg0 != 1)
+        index = *((s32 *)arg0 + 1);
+    else
+        index = 0x3F - *((s32 *)arg0 + 1);
+    table[index] = *(Rec54 *)arg0;
+    return 0x54;
 }
 
-extern void fn_8012850C(void *, void *);
+extern void operatorNewArray(void *, void *);
 extern void *fn_8002F37C(void *, int, int, int);
 extern int RegisterTextureByName(void *, int);
 extern void Event_RegisterHandler(int, unsigned int);
@@ -60,7 +54,7 @@ void fn_802A09B0(void) {
     s32 counter = 4;
     u8 *base;
     lbl_8055F834 = (u8 *)((void *(*)(void *, void (*)(void), int, int, int))fn_8002F37C)(
-        (void *)((s32 (*)(void *, void *))fn_8012850C)((void *)0x1510, lbl_803498E0),
+        (void *)((s32 (*)(void *, void *))operatorNewArray)((void *)0x1510, lbl_803498E0),
         fn_802A0AF8, 0, 0x54, 0x40);
     for (; counter != 0; --counter) {
         base = *(u8 * volatile *)&lbl_8055F834 + offset;
@@ -125,7 +119,7 @@ void fn_802A0AFC(void) {
 #define ReleaseTexture fn_802CAC54
 #define FreeBlock fn_80128670
 #define TEXTURE_HANDLE_FREE (-2) /* RegisterTextureByName's "no texture" handle value */
-#define BLOCK_HEADER 0x10        /* header fn_8012850C puts before the block it returns */
+#define BLOCK_HEADER 0x10        /* header operatorNewArray puts before the block it returns */
 
     UnregisterEventHandler(ChainLinkEventHandler);
     ReleaseTexture(fenceTextureHandle);

@@ -37,7 +37,7 @@ extern void* getValueFile(char*);
 extern void releaseValueFile(void*);
 extern void Abend_Log(const char*, ...);
 extern void Abend_Panic(const char*, ...);
-extern void* fn_8012850C(s32, const char*);
+extern void* operatorNewArray(s32, const char*);
 extern f32 lbl_805640CC;
 extern f32 lbl_805640D0;
 extern const char* lbl_802FA838[4];
@@ -250,7 +250,7 @@ extern "C" void fn_80278A64(CarObject* car, File_80279004* file, File_80279004* 
             }
         }
 
-        car->items20EC = fn_8012850C(car->count20F0 * 0x14, base->bone_conn);
+        car->items20EC = operatorNewArray(car->count20F0 * 0x14, base->bone_conn);
         car->count20F0 = 0;
 
         i = 0;

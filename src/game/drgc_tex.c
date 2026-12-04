@@ -38,7 +38,7 @@ extern unsigned short GXGetTexObjWrapT(void *);
 extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
 extern char lbl_8055D110[];
-extern void *fn_8012850C(void *, void *);
+extern void *operatorNewArray(void *, void *);
 extern char lbl_8055D118[4];
 extern void *fn_802D7600(void *queue);
 extern char lbl_8034C4F8[];
@@ -388,9 +388,9 @@ void *fn_802D7B5C(void *arg0, void *arg1)
   width = *((int *) (*((char **) (((char *) obj) + 0x2C))));
   fn_801282EC(0x20);
   palBytes = count * 2;
-  *((void **) (((char *) texture) + 0x70)) = fn_8012850C((void *) palBytes, lbl_8034C4DC);
+  *((void **) (((char *) texture) + 0x70)) = operatorNewArray((void *) palBytes, lbl_8034C4DC);
   fn_801282EC(0x20);
-  dst = (char *) fn_8012850C((void *) palBytes, lbl_8034C4E8);
+  dst = (char *) operatorNewArray((void *) palBytes, lbl_8034C4E8);
   *((void **) (((char *) texture) + 0xC4)) = dst;
   *((char *) (((char *) texture) + 0xCC)) = 1;
   *((int *) (((char *) texture) + 0xD8)) = width;
@@ -721,7 +721,7 @@ void fn_802D81C4(void *arg0, int arg1) {
     halfw = width / 2;
     fn_801282EC(0x20);
     size = halfw * height;
-    tmp = fn_8012850C((void *)size, lbl_8055D110);
+    tmp = operatorNewArray((void *)size, lbl_8055D110);
     memcpy(tmp, p, (unsigned int)size);
     for (y = 0; y < height; y++) {
         line = tmp + y * halfw;
@@ -755,7 +755,7 @@ extern char lbl_8034C5AC[];
   }
 
   fn_801282EC(0x20);
-  linearImage = (unsigned char *) fn_8012850C((void *) (width * height), lbl_8034C5AC);
+  linearImage = (unsigned char *) operatorNewArray((void *) (width * height), lbl_8034C5AC);
   memcpy(linearImage, imageData, width * height);
   for (i = 0; i < height; i++)
   {
@@ -1117,7 +1117,7 @@ extern void gxMarkAllStateDirty(void);
 }
 extern void *sDrTexRecordPool;
 extern char lbl_8034C5B8[];
-extern void *fn_8012850C(void *, void *);
+extern void *operatorNewArray(void *, void *);
 /* Returns the currently bound primary texture object, or NULL when none is bound. */
 void* fn_802D94DC(void) {
     return lbl_8055FE18;
@@ -1325,7 +1325,7 @@ void fn_802D8D1C(void) {
     lbl_8055FE20 = 0;
     lbl_8055FE1C = 0;
     lbl_8055FE18 = 0;
-    sDrTexRecordPool = fn_8012850C((void *)(DRTEX_SLOT_COUNT * DRTEX_SLOT_STRIDE), &lbl_8034C5B8);
+    sDrTexRecordPool = operatorNewArray((void *)(DRTEX_SLOT_COUNT * DRTEX_SLOT_STRIDE), &lbl_8034C5B8);
 
     entryIndex = 0;
     byteOffset = 0;

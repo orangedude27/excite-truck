@@ -148,7 +148,7 @@ finished:
 }
 #pragma pop
 extern int fn_801D9FC4(char **, const char *);
-extern void *fn_8012850C(int, void *);
+extern void *operatorNewArray(int, void *);
 extern int strcmp(const char *, const char *);
 __declspec(section ".sdata") extern char lbl_8055ADB0[];
 extern char lbl_80339240[];
@@ -205,7 +205,7 @@ void *fn_801DA8C8(const char *arg0, const char *arg1) {
                 *dst++ = c2;
             } while ((signed char)c2 != 0);
             *(int *)((char *)result + 8) = 0;
-            *(void **)((char *)result + 4) = (void *)fn_8012850C(*(int *)((char *)result + 0xC) * 4, lbl_8033924C);
+            *(void **)((char *)result + 4) = (void *)operatorNewArray(*(int *)((char *)result + 0xC) * 4, lbl_8033924C);
             for (i = 0; i < c.count; i++) {
                 void **arr;
                 int pos;

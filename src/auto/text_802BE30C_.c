@@ -36,7 +36,7 @@ typedef struct {
     u32 size;
 } FanFileOut;
 
-extern void *fn_8012850C(s32, void *);
+extern void *operatorNewArray(s32, void *);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -130,7 +130,7 @@ void loadFanInfo(void) {
     }
 }
 #pragma scheduling on
-extern void *fn_8012850C(s32, void *);
+extern void *operatorNewArray(s32, void *);
 extern s32 fn_802BE378(s32);
 extern void fn_802BE364(void *);
 extern s32 fn_802BE7C4(s32, s32, s32);
@@ -145,7 +145,7 @@ void fn_802BE694(void) {
     s32 cellIndex;
     for (cellSize = 4; cellSize < 0x41U; cellSize <<= 1) {
         cellCount = fn_802BE378((s16)cellSize);
-        lbl_804C06E0[cellSize] = fn_8012850C(cellCount * 0xC, lbl_8034AC90);
+        lbl_804C06E0[cellSize] = operatorNewArray(cellCount * 0xC, lbl_8034AC90);
         for (cellIndex = 0; cellIndex < cellCount; cellIndex++) {
             fn_802BE364((char *)lbl_804C06E0[cellSize] + cellIndex * 0xC);
         }
@@ -205,7 +205,7 @@ void fn_802BE7F8(void) {
     p[2] = 0x200;
     p[2] |= 0x84;
     p[1] = 0;
-    p[2] |= 0x800000;
+    lbl_804C07E4.flags |= 0x800000;
 }
 /* Thin shutdown wrapper for fn_802BE72C: frees every allocated FanInfo cell grid. */
 void fn_802BE840(void) { fn_802BE72C(); }
@@ -378,9 +378,9 @@ void fn_802BEB70(void)
   {
     return;
   }
+  offset = lbl_80564D54;
   new_var2 = lbl_80564D50;
   scale = new_var2;
-  offset = lbl_80564D54;
   threshold = lbl_80564D5C;
   correction = lbl_80564D58;
  if (1) { } if (1) { } if (1) { } if (1) { } if (1) { } if (1) { }
@@ -404,11 +404,11 @@ void fn_802BEB70(void)
     f32 height = fn_801DCF48(0, ((f32) x) * scale, ((f32) y) * scale) - offset;
     if (height < threshold)
     {
-      height -= correction;
+      height = height - (correction);
     }
     else
     {
-      height += correction;
+      height = (correction) + height;
     }
     new_var2 = lbl_80564D60;
     new_var = 14;

@@ -350,7 +350,7 @@ extern void DrawList_RestoreNormalMode(void);
 extern int fn_8028FA1C(int);
 extern int operatorNew(int, void *);
 extern int fn_8028F7AC(void *, void *, int);
-extern void *fn_8012850C(int, void *);
+extern void *operatorNewArray(int, void *);
 extern void *fn_8002F37C(void *, void *, int, int, int);
 extern int RegisterTextureByName(int, int);
 extern void initEffectFromArgs(void *, void *, int);
@@ -1108,7 +1108,7 @@ int fn_8028F7AC(void *arg0, void *arg1, int arg2) {
     ((int (*)(void *))fn_8028E61C)(arg0);
     ((void (*)(void *, void *))initEffectFromArgs)(arg0, arg1);
     count = *(int *)((char *)arg1 + 4);
-    buffer = fn_8012850C(count * 0x28 + 0x10, lbl_80348FC4);
+    buffer = operatorNewArray(count * 0x28 + 0x10, lbl_80348FC4);
     result = fn_8002F37C(buffer, (void *)fn_8028F854, 0, 0x28, count);
     *(void **)((char *)arg0 + 0x8c) = result;
     *(int *)((char *)arg0 + 0x98) = count;

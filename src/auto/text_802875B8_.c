@@ -527,10 +527,9 @@ void fn_80287CE8(int effectSlot, void *carName, int effectId, int flags) {
   #pragma scheduling invalid_target
 void fn_80287D70(void *arg0, int arg1, int arg2) {
     char name[0x20];
-    s32 mask = arg2 & 0x100000;
-    const char *format = mask ? lbl_80348A30 : lbl_80348A40;
+    const char *format = (arg2 & 0x100000) ? lbl_80348A30 : lbl_80348A40;
 
-    if (mask) {
+    if (arg2 & 0x100000) {
         *(volatile int *)((char *)arg0 + 0x24) = 0;
         return;
     }
@@ -674,7 +673,7 @@ void fn_80288070(s32 instancePtr, s32 arg1, s32 arg2) {
 void fn_802880F4(void) {
     /* Initializes the per-car effect table from the active car entries. */
     extern int fn_801EA994(void);
-    extern int fn_8012850C(int, const char *, int);
+    extern int operatorNewArray(int, const char *, int);
     extern int fn_8002F37C(int, void *, void *, int, int);
     extern int fn_801EA9A0(int);
     extern int fn_801EE0C8(int);
@@ -682,7 +681,7 @@ void fn_802880F4(void) {
     extern int lbl_8055F6C4;
     extern char lbl_80348A74[];
     int entryCount = fn_801EA994();
-    int tableBuffer = fn_8012850C(entryCount * 0x28 + 0x10, lbl_80348A74, entryCount * 0x28);
+    int tableBuffer = operatorNewArray(entryCount * 0x28 + 0x10, lbl_80348A74, entryCount * 0x28);
     lbl_8055F6C4 = fn_8002F37C(tableBuffer, fn_80287C30, fn_80287C80, 0x28, entryCount);
     {
         int *idCursor = lbl_80488648;
@@ -734,7 +733,7 @@ extern void fn_80288218(int);
 void fn_80288218(int arg0) {
     int count = fn_801EA994();
     int size = count * 0x160;
-    int memory = fn_8012850C(size + 0x10, lbl_80348A80, size);
+    int memory = operatorNewArray(size + 0x10, lbl_80348A80, size);
     *(void **)lbl_804B3150 = (void *)fn_8002F37C(memory, fn_8028829C, 0, 0x160, count);
     count = fn_801EA994();
     *(int *)(lbl_804B3150 + 4) = count;

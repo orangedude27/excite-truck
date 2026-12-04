@@ -208,7 +208,7 @@ extern char lbl_8034044C[];
 extern char lbl_80340488[];
 extern char lbl_803404C0[];
 extern s32 stricmp(const char *, const char *);
-extern void *fn_8012850C(s32, const char *);
+extern void *operatorNewArray(s32, const char *);
 extern char *strcpy(char *, const char *);
 extern char lbl_80340440[];
 extern void fn_802CAC54(void *);
@@ -324,7 +324,7 @@ void fn_8023158C(GTexBlock *block, const char *name) {
     entry = (GTexCacheEntry *)(base + offset);
     *(GTexBlock **)(base + offset) = block; /* the new slot, addressed off the table */
     entry->useCount = 1;
-    entry->name = fn_8012850C(GTEX_NAME_LEN, gTexFontNameTag);
+    entry->name = operatorNewArray(GTEX_NAME_LEN, gTexFontNameTag);
     strcpy(entry->name, name);
 }
 #pragma pop
@@ -1716,7 +1716,7 @@ enum {
 #pragma push
 #pragma scheduling invalid_target
 void fn_8023441C(const char *arg0) {
-    lbl_8055F06C = (s32)((void *(*)(s32, const char *))fn_8012850C)(0x2100, lbl_80340614);
+    lbl_8055F06C = (s32)((void *(*)(s32, const char *))operatorNewArray)(0x2100, lbl_80340614);
     *(u64 *)&lbl_8055F058 = (u64)(u32)loadFontTexture(arg0);
 }
 #pragma pop

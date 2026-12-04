@@ -33,7 +33,7 @@ extern char lbl_8032BB24[]; /* "loadpool: canceling stream..." */
 #define gLoadPoolErrorMsgs lbl_8032BB18
 #define sLoadPoolCancelStreamMsg lbl_8032BB24
 
-s32 fn_8012850C(s32, void *); /* allocate a tagged block (heap op 0) */
+s32 operatorNewArray(s32, void *); /* allocate a tagged block (heap op 0) */
 s32 fn_8012C7FC(void *, s32 *); /* poll a stream load for completion */
 void fn_8012C958(void *); /* finalize/reset stream/load object */
 void fn_8012C90C(void *); /* cancel/stop active stream/load object */
@@ -50,9 +50,9 @@ void *fn_8013420C(void *self, s32 count, s32 stride) {
 
     base[1] = count;
     base[2] = stride;
-    base[0] = fn_8012850C(count * stride, (void *)&gLoadPoolBufferTag);
+    base[0] = operatorNewArray(count * stride, (void *)&gLoadPoolBufferTag);
     count = base[1];
-    base[3] = fn_8012850C(count * 0x18, gLoadPoolErrorMsgs);
+    base[3] = operatorNewArray(count * 0x18, gLoadPoolErrorMsgs);
     for (index = 0, byteOffset = 0; index < base[1]; byteOffset += 0x18, index++) {
         s32 *entry = (s32 *)((char *)base[3] + byteOffset);
         entry[1] = base[0] + index * base[2];

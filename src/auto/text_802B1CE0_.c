@@ -47,7 +47,7 @@ extern char lbl_8034A3F8[];
 extern int lbl_8055CDC0;
 extern void fn_802B8AE0(void *, void *);
 extern void *operatorNew(int, const char *);
-extern void *fn_8012850C(int, const char *);
+extern void *operatorNewArray(int, const char *);
 extern void *fn_8002F37C(void *, void (*)(void *), void *(*)(void *, int), int, int);
 extern void fn_802B1FC0(void *);
 extern void fn_802B1F64(void);
@@ -157,7 +157,7 @@ extern "C" char fn_802B1E28(void)
   pool = (Pool *) operatorNew(0x14, lbl_8034A288 + 0x28);
   if (pool != 0)
   {
-    storage = fn_8012850C(0x610, (const char *) (&lbl_8055CDC0));
+    storage = operatorNewArray(0x610, (const char *) (&lbl_8055CDC0));
     do
     {
       nodes = ((AllocArray) fn_8002F37C)(storage, fn_802B1FC0, fn_802B1F68, 0x10, 0x60);
@@ -168,7 +168,7 @@ extern "C" char fn_802B1E28(void)
       size = (count = pool->capacity) << 6;
     }
     while (0);
-    storage = fn_8012850C(((size * ((long long) 0x14)) & 0xFF) + 0x10, lbl_8034A3F8);
+    storage = operatorNewArray(((size * ((long long) 0x14)) & 0xFF) + 0x10, lbl_8034A3F8);
     data = ((AllocArray) fn_8002F37C)(storage, (void (*)(void *)) fn_802B1F64, (void *(*)(void *, int)) 0, 0x14, size);
     pool->data = data;
     i = 0;

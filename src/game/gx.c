@@ -33,7 +33,7 @@ extern void fn_802D6C78(void);
 extern unsigned char lbl_804C5710[];
 extern unsigned char lbl_8055D0F0;
 extern void *gCurrentRenderMode;
-extern void *fn_8012850C(void *, void *);
+extern void *operatorNewArray(void *, void *);
 extern void *memset(void *, int, unsigned long);
 extern int lbl_804C5650[];
 extern int lbl_804CA2D8[];
@@ -230,7 +230,7 @@ void fn_802CEA34(void) {
     sXfbCopyInfo[2] = fbWidth;
     sXfbCopyInfo[3] = *(unsigned short *)(renderMode + 8);
     sXfbCopyInfo[4] = 2;
-    copyBuffer = ((void *(*)(int, void *, int, unsigned short, void *))fn_8012850C)(
+    copyBuffer = ((void *(*)(int, void *, int, unsigned short, void *))operatorNewArray)(
         bufferSize * 2, &kXfbAllocTag, bufferSize, fbWidth, renderMode);
     sXfbCopyInfo[0] = (int)copyBuffer;
     memset(copyBuffer, 0, bufferSize * 2);
@@ -664,14 +664,14 @@ void fn_802CF600(void) {
     fn_80127468();
     fn_801282EC(0x20);
     fn_801282F4();
-    lbl_8055FDA0 = (unsigned long)fn_8012850C((void *)0x177000, base + 0x2A4);
+    lbl_8055FDA0 = (unsigned long)operatorNewArray((void *)0x177000, base + 0x2A4);
     lbl_8055FD94 = 0;
-    buffer = fn_8012850C((void *)0x26010, base + 0x2B0);
+    buffer = operatorNewArray((void *)0x26010, base + 0x2B0);
     lbl_8055FDB0 = fn_8002F37C(buffer, fn_802CF830, 0, 0x4C, 0x800);
     lbl_8055FDAC = 0;
     fn_802D8D1C();
     fn_80127468();
-    lbl_8055FD68 = fn_8012850C((void *)0x300000, base + 0x2BC);
+    lbl_8055FD68 = operatorNewArray((void *)0x300000, base + 0x2BC);
     gGxInitResult = GXInit((int)lbl_8055FD68, 0x300000);
     drVertexFormatCacheInit();
     fn_802CF850();
@@ -695,7 +695,7 @@ void fn_802CF600(void) {
     gGxDirtyStateMask = (void *)negative;
     size = GXGetTexBufferSize(0x280, 0x1C0, 1, 0, 0);
     fn_801282EC(0x20);
-    buffer = fn_8012850C((void *)size, base + 0x30C);
+    buffer = operatorNewArray((void *)size, base + 0x30C);
 #pragma small_data off
     lbl_804C9940 = (unsigned long)buffer;
     GXInitTexObj(&lbl_804C9940 + 1, buffer, 0x280, 0x1C0, 1, 0, 0, 0);

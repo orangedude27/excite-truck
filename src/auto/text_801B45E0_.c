@@ -148,7 +148,7 @@ extern "C" void *fn_801B4610(void *self, int shouldDelete) {
 #pragma small_data off
 __declspec(section ".data") extern int lbl_80335DB8;
 #pragma pop
-extern int fn_8012850C(int, int *);
+extern int operatorNewArray(int, int *);
 extern int fn_802E4CA4(int);
 extern void fn_801B4720(int);
 #pragma push
@@ -156,7 +156,7 @@ extern void fn_801B4720(int);
 /* Initialize a FramePool: set frame count, allocate its frame records and backing buffer, then reset state. */
 void fn_801B46BC(void *framePool, int frameCount, int bufferSize) {
     *(int *)((char *)framePool + 0x1C) = frameCount;
-    *(int *)((char *)framePool + 0x18) = fn_8012850C(frameCount * 0xC, &lbl_80335DB8);
+    *(int *)((char *)framePool + 0x18) = operatorNewArray(frameCount * 0xC, &lbl_80335DB8);
     *(int *)((char *)framePool + 4) = bufferSize;
     *(int *)framePool = fn_802E4CA4(bufferSize);
     fn_801B4720((int)framePool);

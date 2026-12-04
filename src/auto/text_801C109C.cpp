@@ -34,7 +34,7 @@ extern int lbl_8055A950;
 extern "C" int __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv(int, int);
 extern "C" int fn_80128670(int);
 #pragma dont_inline on
-extern "C" int fn_8012850C(int, const char *);
+extern "C" int operatorNewArray(int, const char *);
 extern "C" char lbl_80336AF0[];
 extern "C" float lbl_80562908;
 extern "C" int fn_801C109C(int arg0, int arg1, int arg2, int arg3, int arg4) {
@@ -50,7 +50,7 @@ extern "C" int fn_801C109C(int arg0, int arg1, int arg2, int arg3, int arg4) {
     int size4 = arg1 * 0x30;
     int total = size3 + size4;
     int size = size2 + size1;
-    int memory = fn_8012850C(total + size, lbl_80336AF0);
+    int memory = operatorNewArray(total + size, lbl_80336AF0);
     int step12 = arg1 * 0xC;
     base[0] = memory;
     base[9] = memory;
@@ -95,9 +95,9 @@ extern "C" int fn_801C109C(int arg0, int arg1, int arg2, int arg3, int arg4) {
 
 /* J2DAnmTexPattern::J2DAnmTexPatternTIMGPointer::~J2DAnmTexPatternTIMGPointer()
  * -- CodeWarrior's deleting destructor.  fn_801C1C1C allocates the 0x70-byte
- * object and fn_801C109C stores at +0 the one block fn_8012850C made for all
+ * object and fn_801C109C stores at +0 the one block operatorNewArray made for all
  * of its arrays; this frees that block (fn_80128670 is the free routine for
- * fn_8012850C blocks) and, when the destructor was called through delete
+ * operatorNewArray blocks) and, when the destructor was called through delete
  * (flag > 0), the object itself (fn_80128668).  fn_801C1C7C is the release
  * helper that passes 0 here and frees the object itself afterwards. */
 extern "C" int __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv(int self, int shouldDelete) {

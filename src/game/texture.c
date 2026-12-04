@@ -14,7 +14,7 @@ extern int DrawList_isOutsideScene(void);
 extern int fn_802D8E9C(void *, unsigned int);
 extern int lbl_8055D038;
 extern int lbl_8055D040;
-extern int fn_8012850C(int, int *);
+extern int operatorNewArray(int, int *);
 extern void fn_802CB424(void);
 extern void Abend_Log(const char *, ...);
 extern int fn_802D92B8(int);
@@ -54,7 +54,7 @@ extern void fn_801282F4(void);
     int textureId;
     register int lightmapEntry;
 
-    gTextureSlotTable = fn_8012850C(0x9800, &lbl_8055D040);
+    gTextureSlotTable = operatorNewArray(0x9800, &lbl_8055D040);
     fn_802CB424();
     slotIndex = 0;
     recordOffset = 0;
@@ -1022,7 +1022,7 @@ void fn_802CB424(void)
     m->f28 = 0x177000;
     fn_801282EC(0x80);
     fn_801282F4();
-    m->heap = (Heap *) fn_8012850C(0x177000, (int *) (strs + 0x494));
+    m->heap = (Heap *) operatorNewArray(0x177000, (int *) (strs + 0x494));
     s = (Sub *) operatorNew(0x10, strs + 0x4A0);
     if (s != 0)
     {
@@ -1042,13 +1042,13 @@ void fn_802CB424(void)
     zero2 = 0;
     s->used = zero2;
     m->f38 = &m->heap;
-    n = (Big *) fn_8012850C(0x30, (int *) (strs + 0x4B0));
+    n = (Big *) operatorNewArray(0x30, (int *) (strs + 0x4B0));
     m->f8 = n;
     m->f4 = n;
     m->f0 = zero2;
     n->f14 = ((char *) n) + 0x18;
     m->f8->f2C = zero2;
-    nd = (Node *) fn_8012850C(0xC8, &lbl_8055D080);
+    nd = (Node *) operatorNewArray(0xC8, &lbl_8055D080);
     m->f14 = nd;
     m->f10 = nd;
     m->fC = zero2;

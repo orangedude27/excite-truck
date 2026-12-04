@@ -252,7 +252,7 @@ void *__dt__Q28PSSystem7SeqHeapFv_8023C79C(void *object, s32 deleting) {
     return object;
 }
 
-extern void *fn_8012850C(s32, s32 *);
+extern void *operatorNewArray(s32, s32 *);
 #pragma push
 #pragma scheduling invalid_target
 void *fn_8023C800(register void *obj, register s32 value, register s32 firstItem, ...) {
@@ -269,7 +269,7 @@ void *fn_8023C800(register void *obj, register s32 value, register s32 firstItem
     (*(s32 *)((char *)obj + 0x14))++;
   } while (va_arg(ap, s32) != 0);
   va_end(ap);
-  *(s32 **)((char *)obj + 0x10) = fn_8012850C(*(s32 *)((char *)obj + 0x14) * 4, &lbl_803414C0);
+  *(s32 **)((char *)obj + 0x10) = operatorNewArray(*(s32 *)((char *)obj + 0x14) * 4, &lbl_803414C0);
   va_start(ap, firstItem);
   offset = 0;
   do {

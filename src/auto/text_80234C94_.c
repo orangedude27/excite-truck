@@ -700,14 +700,14 @@ int fn_80235FD8(void *resourceSet) {
     return count;
 }
 
-extern void *fn_8012850C(int, void *, int);
+extern void *operatorNewArray(int, void *, int);
 extern char lbl_803408CC[];
 extern int lbl_8055B9F8;
 /* Initializes an object with vtable lbl_803408CC: stores the element count, allocates an array of arg1 entries (0x2C bytes each, tagged "dynotex"), and sets the initial size/state/flag fields. */
 void *fn_80236008(void *arg0, int arg1, int arg2) {
     *(int *)((char *)arg0 + 8) = arg1;
     *(void **)arg0 = lbl_803408CC;
-    *(void **)((char *)arg0 + 4) = fn_8012850C(arg1 * 0x2C, &lbl_8055B9F8, arg2);
+    *(void **)((char *)arg0 + 4) = operatorNewArray(arg1 * 0x2C, &lbl_8055B9F8, arg2);
     *(int *)((char *)arg0 + 0xC) = 0;
     *(int *)((char *)arg0 + 0x10) = -2;
     *((char *)arg0 + 0x14) = arg2;

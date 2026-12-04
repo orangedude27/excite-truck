@@ -644,7 +644,7 @@ void *fn_802C5EFC(int textureSlotId) {
     return 0;
 }
 
-extern void *fn_8012850C(int, void *);
+extern void *operatorNewArray(int, void *);
 extern void *fn_8002F37C(void *, void *, void *, int, int);
 extern char jumptable_8034B1B8[];
 extern void ModelDisplayNode_PoolInit(void *);
@@ -670,25 +670,25 @@ void fn_802C5F48(void) {
     e7c = (struct SubList *)(base + 0x7C);
 
     e64->capacity = 0x280;
-    memory = fn_8012850C(0x2810, jumpTable + 0x44);
+    memory = operatorNewArray(0x2810, jumpTable + 0x44);
     e64->buf = fn_8002F37C(memory, (void (*)(void *))MRModel_InitDisplayEntryRefCount, 0, 0x10, 0x280);
     e64->count = zero;
 
     *(int *)(base + 4) = 0x800;
     *(int *)base = zero;
-    *(void **)(base + 8) = fn_8012850C(0xA000, jumpTable + 0x58);
+    *(void **)(base + 8) = operatorNewArray(0xA000, jumpTable + 0x58);
 
     e70->capacity = 0x400;
-    memory = fn_8012850C(0x4010, jumpTable + 0x70);
+    memory = operatorNewArray(0x4010, jumpTable + 0x70);
     e70->buf = fn_8002F37C(memory, (void (*)(void *))ModelDisplayNode_PoolInit, 0, 0x10, 0x400);
     e70->count = zero;
 
     e58->capacity = 0x400;
-    e58->buf = fn_8012850C(0x1000, jumpTable + 0x80);
+    e58->buf = operatorNewArray(0x1000, jumpTable + 0x80);
     e58->count = zero;
 
     e7c->capacity = 0x80;
-    e7c->buf = fn_8012850C(0x1600, jumpTable + 0x90);
+    e7c->buf = operatorNewArray(0x1600, jumpTable + 0x90);
     e7c->count = zero;
     *(int *)(base + 0x88) = -1;
     gModelMode = 1;

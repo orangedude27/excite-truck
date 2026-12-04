@@ -1311,18 +1311,18 @@ int fn_8028A084(int slot) {
 extern int fn_80288208(int);
 extern int fn_80287E20(void *slot, const char *name);
 extern void *fn_80287E80(int slot, const char *name);
-extern void *fn_8012850C(int, void *, int);
+extern void *operatorNewArray(int, void *, int);
 extern void *fn_8002F37C(int, void (*)(void), int, int, int);
 extern void fn_8028A32C(void);
 extern char lbl_80348B7C[] /* "smoke car tab" */, lbl_80348B8C[] /* "radiator" */;
 extern int lbl_8055C88C /* "arm" */, lbl_8055C890 /* "count" */, lbl_8055C898 /* "dir" */;
 /* The table's rows are allocated as one block with a header (element size at +0
  * and count at +4 of it) and an empty element constructor, that is as C++
- * `new("smoke car tab") RadiatorSmokeTrack[count]`: fn_8012850C takes the raw
+ * `new("smoke car tab") RadiatorSmokeTrack[count]`: operatorNewArray takes the raw
  * bytes (0x10 header + count rows) and fn_8002F37C (runtime/array) runs the
  * constructor over the rows and returns the first one. */
 static inline void *fn_8028A1A4_newArray(int count) {
-    return fn_8002F37C((int)fn_8012850C(count * 0x68 + 0x10, lbl_80348B7C, count * 0x68),
+    return fn_8002F37C((int)operatorNewArray(count * 0x68 + 0x10, lbl_80348B7C, count * 0x68),
                        fn_8028A32C, 0, 0x68, count);
 }
 #pragma cplusplus on

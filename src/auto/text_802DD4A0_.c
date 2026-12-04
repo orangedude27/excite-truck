@@ -33,7 +33,7 @@ extern char lbl_8034CB50[];
 extern char lbl_8034CB5C[];
 void *fn_802D2D14(void);
 void *operatorNew(int, void *);
-int fn_8012850C(int, void *);
+int operatorNewArray(int, void *);
 void GXInitTexObj(void *, void *, unsigned short, unsigned short, int, int, int, int);
 void GXInitTexObjFilter(void *, int, int);
 /* Allocates and initializes the cached blur texture object from the current render
@@ -61,7 +61,7 @@ void fn_802DD4FC(void) {
             {
                 int texWidth = *(volatile int *)((char *)texObj + 0x44);
                 int texHeight = *(volatile int *)((char *)texObj + 0x48);
-                *(int *)((char *)texObj + 0x40) = fn_8012850C(texHeight * (texWidth * 2), lbl_8034CB5C);
+                *(int *)((char *)texObj + 0x40) = operatorNewArray(texHeight * (texWidth * 2), lbl_8034CB5C);
             }
             GXInitTexObj(texObj, *(void **)((char *)texObj + 0x40), *(int *)((char *)texObj + 0x44), *(int *)((char *)texObj + 0x48), 4, 0, 0, 0);
             GXInitTexObjFilter(texObj, 1, 1);

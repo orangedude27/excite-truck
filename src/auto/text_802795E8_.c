@@ -7,7 +7,7 @@ typedef float f32;
 extern void *lbl_8055F618;
 extern s32 lbl_8055F61C;
 extern void fn_80128670(s32);
-extern void *fn_8012850C(s32, const char *);
+extern void *operatorNewArray(s32, const char *);
 extern void fn_8027974C(void);
 extern void fn_802795E8();
 extern void Abend_Log(const char *, ...);
@@ -134,7 +134,7 @@ void fn_802797A8(s32 *vehicleIds, s32 vehicleCount) {
     s32 vehicleId;
 
     lbl_8055F61C = vehicleCount;
-    lbl_8055F618 = fn_8012850C(vehicleCount * 0x2B8, lbl_80347818);
+    lbl_8055F618 = operatorNewArray(vehicleCount * 0x2B8, lbl_80347818);
     index = 0;
     entryOffset = 0;
     for (; index < lbl_8055F61C; entryOffset += 0x2B8, vehicleIds++, index++) {

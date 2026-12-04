@@ -375,7 +375,7 @@ public:
     virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12();
     virtual TVec2 vector(const char *);
 };
-extern "C" void *fn_8012850C(s32, const char *);
+extern "C" void *operatorNewArray(s32, const char *);
 extern "C" void *fn_8002F37C(void *, void (*)(), void (*)(), s32, s32);
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" char lbl_80559D28, lbl_80559D30, lbl_80559D38, lbl_80559D44, lbl_80559D4C, lbl_80559D50;
@@ -872,7 +872,7 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
     s32 n = *(s32 *)(src + 0x3E0);
     lbl_8055E1C0 = (s32)self;
     *(s32 *)(self + 0xBC) = n;
-    *(void **)(self + 0xB8) = fn_8002F37C(fn_8012850C(n * 0x12C + 0x10, base + 0x78), (void (*)())fn_8013E6E4, 0, 0x12C, n);
+    *(void **)(self + 0xB8) = fn_8002F37C(operatorNewArray(n * 0x12C + 0x10, base + 0x78), (void (*)())fn_8013E6E4, 0, 0x12C, n);
     *(s32 *)(self + 0x130) = 0;
     for (s32 off = 0, i = 0; i < *(s32 *)(self + 0xBC); src += 0x78, off += 0x12C, i++) {
         *(bool *)((u8 *)(*(void **)(self + 0xB8)) + off + 0x118) = (*(s32 *)(src + 0x20) == 0x50);
@@ -997,7 +997,7 @@ extern "C" void *fn_8013D8D0(void *out, TPathDocument *document) {
     const char *base=(const char *)lbl_8032C530;
     int n=fn_8013DDD4((TObjC *)document,base+0x1a8);
     data->count=n;
-    data->groups=(PathGroup *)fn_8002F37C(fn_8012850C(n*0x14+0x10,base+0x1b4),0,(void (*)())fn_8013E33C,0x14,n);
+    data->groups=(PathGroup *)fn_8002F37C(operatorNewArray(n*0x14+0x10,base+0x1b4),0,(void (*)())fn_8013E33C,0x14,n);
     f32 factor=lbl_805614C4;
     int index=0, groupIndex=0;
     while (document->child(index)) {
@@ -1008,7 +1008,7 @@ extern "C" void *fn_8013D8D0(void *out, TPathDocument *document) {
             if(previous) {
                 int count=previous->count;
                 group->count=count;
-                group->nodes=(PathNode *)fn_8002F37C(fn_8012850C(count*0x24+0x10,&lbl_80559D30),fn_8013E338,0,0x24,count);
+                group->nodes=(PathNode *)fn_8002F37C(operatorNewArray(count*0x24+0x10,&lbl_80559D30),fn_8013E338,0,0x24,count);
                 TPathValue *attr=(TPathValue *)element->attribute(&lbl_80559D38);
                 TVec2 tangent=attr->vector(lbl_80559D40);
                 float scale=getDifficultySettingFloat(base+0x1c0);
@@ -1020,7 +1020,7 @@ extern "C" void *fn_8013D8D0(void *out, TPathDocument *document) {
             } else {
                 int count=fn_8013DE7C((TObj60 *)element,&lbl_80559D38);
                 group->count=count;
-                group->nodes=(PathNode *)fn_8002F37C(fn_8012850C(count*0x24+0x10,&lbl_80559D44),fn_8013E338,0,0x24,count);
+                group->nodes=(PathNode *)fn_8002F37C(operatorNewArray(count*0x24+0x10,&lbl_80559D44),fn_8013E338,0,0x24,count);
                 TPathValue *attr=(TPathValue *)element->attribute(&lbl_80559D28);
                 float scale=attr->number(base+0x1d0,lbl_805614AC);
                 scale=getDifficultySettingFloat(base+0x1c0)*scale;

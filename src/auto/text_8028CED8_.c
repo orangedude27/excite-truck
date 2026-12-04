@@ -211,7 +211,7 @@ void fn_8028D25C(void) {
     }
 }
 
-extern void *fn_8012850C(int, void *);
+extern void *operatorNewArray(int, void *);
 extern int fn_80287B14(void);
 extern void *fn_8002F37C(void *, void (*)(void), int, int, int);
 extern void fn_8028D49C(void);
@@ -247,10 +247,10 @@ extern void fn_8028D49C(void);
     totalElements *= slotCount;
     lbl_8055F724 = slotCount;
     recordCount = lbl_8055F728 * slotCount;
-    elementBuffer = fn_8012850C(totalElements * 0x28 + 0x10, allocTags + 0x5C);
+    elementBuffer = operatorNewArray(totalElements * 0x28 + 0x10, allocTags + 0x5C);
     lbl_8055F718 = (int)fn_8002F37C(elementBuffer, fn_8028D49C, 0, 0x28, totalElements);
-    lbl_8055F71C = (int)fn_8012850C(recordCount * 0xC, allocTags + 0x6C);
-    lbl_8055F720 = (int)fn_8012850C(*(volatile int *)&lbl_8055F724 * 8, allocTags + 0x80);
+    lbl_8055F71C = (int)operatorNewArray(recordCount * 0xC, allocTags + 0x6C);
+    lbl_8055F720 = (int)operatorNewArray(*(volatile int *)&lbl_8055F724 * 8, allocTags + 0x80);
 
     definition = &lbl_804B3400;
     elementPtr = (int *)lbl_8055F718;
@@ -340,7 +340,6 @@ void fn_8028D58C(void *arg0)
   unsigned char *current;
   unsigned char *dst;
   int normalized;
-  int *pcount;
   count = *((unsigned int *) (((char *) arg0) + 4));
   startIndex = (((int) count) - (*((int *) (((char *) arg0) + 8)))) + 2;
   startIndex = startIndex > 0 ? startIndex : 0;
@@ -380,9 +379,8 @@ void fn_8028D58C(void *arg0)
     }
   }
 
-  pcount = (int *)(((char *)arg0) + 4);
-  *pcount = dst - (*((unsigned char * volatile *) arg0));
-  *pcount = (*pcount) / 0x28;
+  *((int *) (((char *) arg0) + 4)) = dst - (*((unsigned char * volatile *) arg0));
+  *((int *) (((char *) arg0) + 4)) = (*((int *) (((char *) arg0) + 4))) / 0x28;
 }
 
 #pragma push
@@ -646,9 +644,9 @@ void fn_8028DDF0(register void *arg0, register int arg1) {
 
     threshold = lbl_80564414;
     result = fn_801E7E18();
-    slot = lbl_804B3490;
-    i = 0;
     invalid = -1;
+    i = 0;
+    slot = lbl_804B3490;
     while (i < arg1) {
         if (entry->f8 < threshold &&
             (void *)(unsigned long)entry->items[0x19] == (void *)slot[entry->index] &&

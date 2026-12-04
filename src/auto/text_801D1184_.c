@@ -101,10 +101,10 @@ void fn_801D139C(void) {
 extern int lbl_8055E8F8;
 extern char lbl_8055ABD0;
 void fn_801D1250(float*, int);
-void *fn_8012850C(int, void*);
+void *operatorNewArray(int, void*);
 void* fn_8002F37C(void (*)(void*), int, int, int);
 void fn_801D14BC(void*);
-extern void *fn_8012850C();
+extern void *operatorNewArray();
 extern void *fn_8002F37C();
 #pragma inline_depth(0)
 /* Call fn_801D1250 for each 0x34-byte entry in the lbl_8055E908 array
@@ -143,7 +143,7 @@ void fn_801D1458(void *arg0, int entryIndex) {
  * using fn_801D14BC to initialize each element. */
 void fn_801D1468(void) {
     int count = lbl_8055E8F8;
-    int buffer = (int)fn_8012850C(count * 0x34 + 0x10, &lbl_8055ABD0);
+    int buffer = (int)operatorNewArray(count * 0x34 + 0x10, &lbl_8055ABD0);
     lbl_8055E908 = ((int (*)(int, void *, int, int, int))fn_8002F37C)(buffer, fn_801D14BC, 0, 0x34, count);
 }
 

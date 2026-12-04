@@ -4,7 +4,7 @@
 // auto/text_802DAC70_.c pending a promotion pass.
 extern void *boneHandleAlloc;
 extern void *operatorNew(int, void *);
-extern int fn_8012850C(int, void *);
+extern int operatorNewArray(int, void *);
 extern void fn_802D9C5C(int, void *, int);
 extern void fn_802D9DE4(int, void *, int);
 extern char boneHandleAllocName[];
@@ -480,7 +480,7 @@ void fn_802DA1F4(int arg0, void *arg1, int arg2) {
     float *tailMatrix;
     allocator = operatorNew(0x28, bonemgrName);
     if (allocator != 0) {
-        arena = (void *)fn_8012850C(0x19000, stackAllocBufName);
+        arena = (void *)operatorNewArray(0x19000, stackAllocBufName);
         *(void **)((char *)allocator + 8) = boneHandleAllocName;
         *(int *)((char *)allocator + 0x10) = 0;
         *(int *)((char *)allocator + 0xC) = 0x19000;

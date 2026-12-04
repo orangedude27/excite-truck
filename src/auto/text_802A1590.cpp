@@ -939,7 +939,7 @@ extern "C" int lbl_80349A34[];
 extern "C" f32 lbl_80564730, lbl_80564734, lbl_80564740, lbl_80564744, lbl_80564780, lbl_805647AC, lbl_805647C0, lbl_805647C4, lbl_805647C8, lbl_805647CC, lbl_805647D0, lbl_805647D4, lbl_805647D8;
 extern "C" char lbl_80349A98[];
 extern "C" f32 lbl_80564838;
-extern "C" void *fn_8012850C(u32, void *);
+extern "C" void *operatorNewArray(u32, void *);
 extern "C" void *fn_8002F37C(void *, void (*)(void), s32, s32, s32);
 extern "C" void *RegisterTextureByName(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" f64 fn_8002F208(f32, f32, f32);
@@ -1664,7 +1664,7 @@ extern "C" void *fn_802A42C8(void *arg0, void *arg1, s32 arg2)
   register char *params = (char *) arg1;
   register char *object = (char *) arg0;
   register s32 extra = arg2;
-  void *entries = fn_8012850C((count << 5) + 0x10, lbl_80349A98);
+  void *entries = operatorNewArray((count << 5) + 0x10, lbl_80349A98);
   entries = fn_8002F37C(entries, fn_802A44B4, 0, 0x20, count);
   register f32 p4 = *((f32 *) (params + 0x4));
   register f32 limit = *((volatile f32 *) (&lbl_80564730));

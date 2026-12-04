@@ -41,7 +41,7 @@ extern int operatorNew(int, void *);
 extern void *fn_8012A13C(void *, int, int);
 extern int fn_8012A2D8(void *);
 extern int fn_8012A364(void *, void *);
-extern void *fn_8012850C(unsigned int, void *);
+extern void *operatorNewArray(unsigned int, void *);
 extern void *memset(void *, int, unsigned int);
 
 /* VoiceSound pool: a fixed-size ObjectPool (see drawlist.c) of VoiceSound
@@ -169,7 +169,7 @@ int initVoiceMixer(void *mixer) {
         gVoiceMasterVolume = lbl_805632B4;
     }
     gVoiceMixer = mixer;
-    workBuffer = fn_8012850C(kVoiceWorkBufferSize, lbl_8033C37C);
+    workBuffer = operatorNewArray(kVoiceWorkBufferSize, lbl_8033C37C);
     *(void **)((char *)mixer + 4) = workBuffer;
     memset(workBuffer, 0, kVoiceWorkBufferSize);
     fn_802E6B04();
@@ -1093,7 +1093,7 @@ extern void fn_802E6264(void);
 extern void fn_802E6B34(void);
 extern int fn_80128670(void *);
 extern int fn_80019B60(void);
-extern void *fn_8012850C(unsigned int, void *);
+extern void *operatorNewArray(unsigned int, void *);
 extern void *memset(void *, int, unsigned int);
 extern char lbl_8033C388[];
 extern char lbl_8033C37C[];

@@ -279,7 +279,7 @@ extern void fn_802CAC54(int);
 extern void fn_80128670(void *);
 extern void fn_80128668(void *);
 extern void *operatorNew(int, void *);
-extern void *fn_8012850C(int, void *, int);
+extern void *operatorNewArray(int, void *, int);
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern int fn_8012C33C(void *);
@@ -462,7 +462,7 @@ extern "C" void *FlipBook_create(char *name, void *config) {
             if (frameCount != 0) {
                 valid = 1;
                 book = operatorNew(0x30, lbl_80349348);
-                *(void **)((char *)book + 0x24) = fn_8002F37C(fn_8012850C(frameCount * 0x30 + 0x10, lbl_80349354, frameCount * 0x30), (void *)fn_80296D24, 0, 0x30, frameCount);
+                *(void **)((char *)book + 0x24) = fn_8002F37C(operatorNewArray(frameCount * 0x30 + 0x10, lbl_80349354, frameCount * 0x30), (void *)fn_80296D24, 0, 0x30, frameCount);
                 *(int *)((char *)book + 0x2C) = frameCount;
                 *(int *)((char *)book + 0x28) = 0;
                 if (config != 0) {

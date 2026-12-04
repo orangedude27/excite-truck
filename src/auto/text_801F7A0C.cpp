@@ -1748,7 +1748,7 @@ extern "C" void fn_801F9BE8(void) {
     extern void **lbl_8055EC54;                 // the sorted GOB pointer table
     extern s32 lbl_8055EC58;                    // entries in that table
     extern char lbl_8033B32C[];                 // "StaticGOB tab": alloc name
-    extern void *fn_8012850C(u32, void *);
+    extern void *operatorNewArray(u32, void *);
     extern int qsort(void *, u32, u32, int (*)(const void *, const void *));
     extern int fn_801F9BD0(const void *, const void *);
     s32 index;
@@ -1770,7 +1770,7 @@ extern "C" void fn_801F9BE8(void) {
         }
     }
     if (lbl_8055EC58 >= 1) {
-        lbl_8055EC54 = (void **)fn_8012850C(lbl_8055EC58 * 4, lbl_8033B32C);
+        lbl_8055EC54 = (void **)operatorNewArray(lbl_8055EC58 * 4, lbl_8033B32C);
         index = 0;
         {
             StaticGob *node = (StaticGob *)lbl_8055EC4C;

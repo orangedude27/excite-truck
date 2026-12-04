@@ -3,7 +3,7 @@
 
 extern int lbl_8055E890;
 int fn_80128670(int);
-int fn_8012850C(int, const void *);
+int operatorNewArray(int, const void *);
 void fn_801CECE0(void);
 extern const char lbl_80338050[];
 #pragma scheduling invalid_target
@@ -11,7 +11,7 @@ void fn_801CEC80(void) {
 #define gDamageCarInfo lbl_8055E890
 #define kDamageCarInfoTag lbl_80338050
     /* Allocate the "dmg_car_info" table (eight 0x30-byte records) and reset it to the inactive state. */
-    gDamageCarInfo = fn_8012850C(0x180, kDamageCarInfoTag);
+    gDamageCarInfo = operatorNewArray(0x180, kDamageCarInfoTag);
     fn_801CECE0();
 #undef kDamageCarInfoTag
 #undef gDamageCarInfo
@@ -54,42 +54,60 @@ void fn_801CECE0(void) {
 }
 
 #pragma scheduling invalid_target
-void fn_801CEDDC(void) {
-    extern int lbl_8055E890;
-    extern float lbl_80562A20, lbl_80562A24, lbl_80562A28, lbl_80562A2C, lbl_80562A30;
-    struct FW { float v; };
-    register struct FW minw;
-    register struct FW decayw;
-    register float threshold;
-    register float max;
-    register float step;
-    register char *p;
-    register int i;
-    register int j;
-    step = lbl_80562A24;
-    max = lbl_80562A28;
-    decayw.v = lbl_80562A30;
-    minw.v = lbl_80562A20;
-    threshold = lbl_80562A2C;
-    for (i = 0; i < 8; i++) {
-        p = (char *)lbl_8055E890 + i * 0x30;
-        for (j = 0; j < 4; j++) {
-            if (*(int *)p >= 0) {
-                register float v = *(float *)(p + 4) + step;
-                *(float *)(p + 4) = v;
-                if (v > max) {
-                    *(int *)p = -1;
-                } else if (*(float *)(p + 4) > threshold) {
-                    register float speed = minw.v;
-                    speed = *(float *)(p + 8) - decayw.v;
-                    if (minw.v > speed)
-                        speed = minw.v;
-                    *(float *)(p + 8) = speed;
-                }
-            }
-            p += 0xc;
+void fn_801CEDDC(void)
+{
+  extern int lbl_8055E890;
+  extern float lbl_80562A20;
+  extern float lbl_80562A24;
+  extern float lbl_80562A28;
+  extern float lbl_80562A2C;
+  extern float lbl_80562A30;
+  struct FW
+  {
+    float v;
+  };
+  register struct FW minw;
+  register struct FW decayw;
+  register float threshold;
+  register float max;
+  register float step;
+  register char *p;
+  register int i;
+  register int j;
+  step = lbl_80562A24;
+  max = lbl_80562A28;
+  minw.v = lbl_80562A20;
+  decayw.v = lbl_80562A30;
+  threshold = lbl_80562A2C;
+  for (i = 0; i < 8; i++)
+  {
+    p = ((char *) lbl_8055E890) + (i * 0x30);
+    for (j = 0; j < 4; j++)
+    {
+      if ((*((int *) p)) >= 0)
+      {
+        register float v = (*((float *) (p + 4))) + step;
+        *((float *) (p + 4)) = v;
+        if (((double) v) > max)
+        {
+          *((int *) p) = -1;
         }
+        else
+          if ((*((float *) (p + 4))) > threshold)
+        {
+          register float speed = (0, (*((float *) (p + 8))) - decayw.v);
+          if (minw.v > speed)
+          {
+            speed = minw.v;
+          }
+          *((float *) (p + 8)) = speed;
+        }
+      }
+      p += 0xc;
     }
+
+  }
+
 }
 extern float lbl_80562A20;
 extern void *getRegisteredObject(void);

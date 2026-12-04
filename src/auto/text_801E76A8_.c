@@ -12,7 +12,7 @@ typedef struct { void *a; int b; int c; void *d; int e; int f; } S76;
 void fn_801E7828();
 void fn_801E7790(void *, int, int, float, float, float, float, float);
 #pragma dont_inline on
-extern void *fn_8012850C(int, void *);
+extern void *operatorNewArray(int, void *);
 extern char lbl_80339B70[]; /* "DrawList verts" */
 extern char lbl_80339B80[]; /* "DrawList idxs" */
 #define sDrawListVertsTag lbl_80339B70
@@ -24,12 +24,12 @@ void *fn_801E76A8(void *list, int vertexCapacity) {
      * store their capacities, and reset both write cursors. */
     int span;
     int indexCapacity;
-    *(void **)list = fn_8012850C(vertexCapacity * 0x18, sDrawListVertsTag);
+    *(void **)list = operatorNewArray(vertexCapacity * 0x18, sDrawListVertsTag);
     span = vertexCapacity - 2;
     *(int *)((char *)list + 8) = vertexCapacity;
     indexCapacity = (span * 4) - span;
     *(int *)((char *)list + 4) = 0;
-    *(void **)((char *)list + 0xC) = fn_8012850C(indexCapacity * 2, sDrawListIdxsTag);
+    *(void **)((char *)list + 0xC) = operatorNewArray(indexCapacity * 2, sDrawListIdxsTag);
     *(int *)((char *)list + 0x10) = 0;
     *(int *)((char *)list + 0x14) = indexCapacity;
     return list;

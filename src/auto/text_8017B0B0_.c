@@ -14,7 +14,7 @@ extern int lbl_8055E48C;
 #define gExtImpTabCapacity lbl_8055E48C
 #define freeHeapBlock     fn_80128670
 extern void fn_80128670(void*);
-extern void fn_8012850C(void*, void*);
+extern void operatorNewArray(void*, void*);
 extern int fn_8002F37C(void*, int, int, int);
 extern char lbl_80331CB8[16];
 extern void fn_8017D330(void);
@@ -1172,7 +1172,7 @@ void fn_8017D2CC(int arg0) {
     /* Initialize an ext_imp_tab pool (0x28-byte entries): allocate storage and construct arg0 entries. */
     int (*create)(void *, void *, int, int, int) =
         (int (*)(void *, void *, int, int, int))fn_8002F37C;
-    void *(*prepare)(void *, void *) = (void *(*)(void *, void *))fn_8012850C;
+    void *(*prepare)(void *, void *) = (void *(*)(void *, void *))operatorNewArray;
     lbl_8055E48C = arg0;
     lbl_8055E488 = 0;
     lbl_8055E490 = create(prepare((char *)(arg0 * 0x28 + 0x10), lbl_80331CB8),

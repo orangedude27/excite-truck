@@ -137,7 +137,7 @@ char *strcpy(char *, const char *);
 int sprintf(char *, const char *, ...);
 int strcmp(const char *, const char *);
 void *operatorNew(unsigned int, const char *);
-void *fn_8012850C(unsigned int, const void *);
+void *operatorNewArray(unsigned int, const void *);
 #pragma small_data on
 extern const char lbl_8055B960;
 extern const char lbl_8055B968;
@@ -166,7 +166,7 @@ void *fn_8022E4C0(void *arg0) {
     base = operatorNew(0x68, &lbl_8055B960);
     memset(base, 0, 0x68);
     *(unsigned char **)(base + 0x64) =
-        fn_8012850C(0x13400, strings + 0x60);
+        operatorNewArray(0x13400, strings + 0x60);
     memset(*(void **)(base + 0x64), 0, 0x13400);
     zero = 0;
     entry = *(unsigned char **)(base + 0x64) + zero * 0x134;

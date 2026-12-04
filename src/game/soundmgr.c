@@ -2,7 +2,7 @@
 // Recovered TU window 0x80207960..0x80208A18 (see docs/attribution_analysis.md):
 // assert string "soundmgr.cpp", "SoundManager::*". Static-init thunk fn_80208A10
 // (+ .ctors slot 0x802ED37C) remains in auto/text_80208A10_.c pending promotion.
-extern void *fn_8012850C(signed long, const char *);
+extern void *operatorNewArray(signed long, const char *);
 extern void SoundMgr_setSlotData(void *, void *, signed long);
 extern void fn_80127CF4(void *, const char *, signed long);
 extern void *memset(void *, int, unsigned long);
@@ -157,7 +157,7 @@ extern "C" void *fn_80207990(void *arg0, void *arg1) {
         slot++;
     } while (slot < end);
     fn_80207960();
-    object->fieldC = fn_8012850C(0x3C0, lbl_8033BDD8);
+    object->fieldC = operatorNewArray(0x3C0, lbl_8033BDD8);
     object->count = 0;
     object->callback = arg1;
     memset(object->cleared5C, 0, 0x30);

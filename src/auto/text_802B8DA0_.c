@@ -80,7 +80,7 @@ int fn_8012C33C(void);
 extern double cos(double);
 extern double sin(double);
 extern void *operatorNew(int, void *);
-extern void fn_8012850C(int, void *);
+extern void operatorNewArray(int, void *);
 extern void *fn_8002F37C(void *, void *, int, int, int);
 extern void fn_802BAE30(void *);
 extern char lbl_8034A9F4[];
@@ -401,16 +401,16 @@ void fn_802B9108(short arg0) {
     frame.sz = arg0;
     gridCount = (0x400 / (denom = arg0 * 2)) * (0x400 / denom);
     frame.gridCount = gridCount;
-    frame.grid = ((void *(*)(void *, void *, int, int, int))fn_8002F37C)(((void *(*)(int, void *))fn_8012850C)(gridCount * 8 + 0x10, lbl_8055CF00), fn_802B9B40, 0, 8, gridCount);
+    frame.grid = ((void *(*)(void *, void *, int, int, int))fn_8002F37C)(((void *(*)(int, void *))operatorNewArray)(gridCount * 8 + 0x10, lbl_8055CF00), fn_802B9B40, 0, 8, gridCount);
     mgr = operatorNew(0x14, lbl_8034AA84);
     if (mgr) {
-        recs = ((void *(*)(void *, void *, int, int, int))fn_8002F37C)(((void *(*)(int, void *))fn_8012850C)((cnt = (gridCount * 6) / 4) * 0x10 + 0x10, &lbl_8055CEF0), fn_802B9B2C, (int)fn_802B9AD4, 0x10, cnt);
+        recs = ((void *(*)(void *, void *, int, int, int))fn_8002F37C)(((void *(*)(int, void *))operatorNewArray)((cnt = (gridCount * 6) / 4) * 0x10 + 0x10, &lbl_8055CEF0), fn_802B9B2C, (int)fn_802B9AD4, 0x10, cnt);
         ((void **)mgr)[1] = recs;
         ((s32 *)mgr)[3] = cnt;
         ((s32 *)mgr)[2] = 0;
         ((void **)mgr)[4] = recs;
         off = 0;
-        ((void **)mgr)[0] = ((void *(*)(int, void *))fn_8012850C)(cnt * 0x10, lbl_8034AA74);
+        ((void **)mgr)[0] = ((void *(*)(int, void *))operatorNewArray)(cnt * 0x10, lbl_8034AA74);
         for (i = 0; i < ((s32 *)mgr)[3]; i++) {
             idx = ((s32 *)mgr)[2];
             ((s32 *)mgr)[2] = idx + 1;
@@ -787,14 +787,14 @@ void fn_802B9B68(void) {
     memset(lbl_804C0088, 0, 0x10);
     manager = operatorNew(0x14, base + 0x24);
     if (manager != 0) {
-        memory = ((void *(*)(int, void *))fn_8012850C)(0x5010, &lbl_8055CEF0);
+        memory = ((void *(*)(int, void *))operatorNewArray)(0x5010, &lbl_8055CEF0);
         manager->records = ((void *(*)(void *, void (*)(void *),
                           void *(*)(void *, s32), int, int))fn_8002F37C)(
             memory, fn_802B9CF4, fn_802B9C9C, 0x10, 0x500);
         manager->count = 0x500;
         manager->index = 0;
         manager->allocation = manager->records;
-        manager->pool = ((void *(*)(int, void *))fn_8012850C)(
+        manager->pool = ((void *(*)(int, void *))operatorNewArray)(
             manager->count << 4, lbl_8034AA1C);
         i = 0;
         offset = 0;
@@ -1205,7 +1205,7 @@ extern "C" void fn_802BA348(void) {
     }
     entry = operatorNew(0x10, lbl_8034A9E4);
     if (entry != 0) {
-        buffer = ((void *(*)(int, void *))fn_8012850C)(total * 0x54 + 0x10, lbl_8034A9E4);
+        buffer = ((void *(*)(int, void *))operatorNewArray)(total * 0x54 + 0x10, lbl_8034A9E4);
         items = fn_8002F37C(buffer, (void *)fn_802BA560, 0, 0x54, total);
         *(void **)entry = items;
         *(int *)((char *)entry + 8) = total;
@@ -1552,7 +1552,7 @@ extern "C" void fn_802BAE30(void *);
 extern "C" void fn_802BAD9C(s32 arg0) {
     void *pool = operatorNew(0x10, lbl_8034A9F4);
     if (pool != 0) {
-        void *buffer = ((void *(*)(int, void *))fn_8012850C)(arg0 * 0x44 + 0x10, lbl_8034A9F4);
+        void *buffer = ((void *(*)(int, void *))operatorNewArray)(arg0 * 0x44 + 0x10, lbl_8034A9F4);
         void *items = fn_8002F37C(buffer, fn_802BAE30, 0, 0x44, arg0);
         *(void **)pool = items;
         *(s32 *)((char *)pool + 8) = arg0;
@@ -1606,7 +1606,7 @@ void fn_802BAE50(void) {
     allocationName = (char *)&lbl_8034AA10;
     table = operatorNew(0x10, allocationName);
     if (table != 0) {
-        items = ((void *(*)(int, void *))fn_8012850C)(total * 4, &lbl_8055CEF0);
+        items = ((void *(*)(int, void *))operatorNewArray)(total * 4, &lbl_8055CEF0);
         ((void **)table)[0] = items;
         ((int *)table)[2] = total;
         ((int *)table)[1] = 0;

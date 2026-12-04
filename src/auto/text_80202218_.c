@@ -4,7 +4,7 @@
 
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
-extern void *fn_8012850C(s32, const char *);
+extern void *operatorNewArray(s32, const char *);
 extern void *fn_8002F37C(void *, void (*)(void), void *, s32, s32);
 extern void *fn_802CE3A4(s32, s32, s32);
 extern s32 fn_802CE630(void *, const char *, s32);
@@ -181,7 +181,7 @@ void fn_802023D4(void) {
     lbl_8055ECC0 = count;
     if (count > 0) {
         size = count << 4;
-        buffer = fn_8012850C(size + 0x10, config + 0x1C);
+        buffer = operatorNewArray(size + 0x10, config + 0x1C);
         lbl_8055ECC4 = (s32)fn_8002F37C(buffer, fn_802025D4, NULL, 0x10, lbl_8055ECC0);
         lbl_8055ECC8 = (s32)fn_802CE3A4(lbl_8055ECC0, 0x20, 0x20000);
         i = 0;

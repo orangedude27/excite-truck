@@ -5,7 +5,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *operatorNew(int, void *);  /* named-heap allocation */
-extern int fn_8012850C(int, void *);    /* named-heap allocation of a byte buffer */
+extern int operatorNewArray(int, void *);    /* named-heap allocation of a byte buffer */
 extern void fn_80128668(void *);       /* free */
 extern void fn_80128670(int);          /* free a named-heap buffer */
 extern void Abend_Log(const char *, ...); /* debug/log print */
@@ -35,7 +35,7 @@ void *fn_802E4C1C(int size) {
 #define kBufferTag      lbl_8034D204    /* "vmem_buf" */
 #define kSizeFormat     lbl_8034D1F0    /* "VirtualMemory: %d K" */
 #define allocObject     operatorNew
-#define createBuffer    fn_8012850C
+#define createBuffer    operatorNewArray
 #define logPrint        Abend_Log
     /* Construct a VirtualMemory object: allocate 0xC bytes, install the vtable,
        attach a "vmem_buf" backing buffer of size bytes, record the size, and

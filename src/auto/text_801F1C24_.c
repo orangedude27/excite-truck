@@ -1490,7 +1490,7 @@ extern int lbl_8033AA90, lbl_8033AA18, lbl_8033AA24;
 extern void fn_801F3E60(void);
 #pragma pop
 extern int lbl_8055B158;
-extern void *fn_8012850C(int, void *);
+extern void *operatorNewArray(int, void *);
 extern void *fn_8002F37C(void *, void *, int, int, int);
 #pragma push
 #pragma small_data off
@@ -1509,7 +1509,7 @@ void fn_801F3D34(void *arg0, int arg1, void *arg2) {
         temp_r31 = operatorNew(0xC, &lbl_8055B158);
         if (temp_r31 != 0) {
             *(void **)temp_r31 = &lbl_8033AA90;
-            temp_r3 = fn_8012850C(0x190, &lbl_8033AA18);
+            temp_r3 = operatorNewArray(0x190, &lbl_8033AA18);
             *(void **)((char *)temp_r31 + 4) =
                 fn_8002F37C(temp_r3, fn_801F3E60, 0, 0x18, 0x10);
             *(int *)((char *)temp_r31 + 8) = 0;

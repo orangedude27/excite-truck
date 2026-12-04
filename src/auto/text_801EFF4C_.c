@@ -568,7 +568,7 @@ int fn_801F09FC(const char *name) {
     }
 }
 #pragma scheduling on
-extern int fn_8012850C(int, void *);
+extern int operatorNewArray(int, void *);
 extern char lbl_8033A4D4[];
 extern float lbl_80562F2C;
 #pragma scheduling on
@@ -577,7 +577,7 @@ int fn_801F0AA0(void) {
     int off1, off2, count, i;
     float value;
 
-    lbl_8055EBEC = fn_8012850C(0x9C0, lbl_8033A4D4);
+    lbl_8055EBEC = operatorNewArray(0x9C0, lbl_8033A4D4);
     lbl_8055EBF0 = 0;
     value = lbl_80562F2C;
     off1 = 0;

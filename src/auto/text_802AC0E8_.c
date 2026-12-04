@@ -208,7 +208,7 @@ int fn_802AC4A8(const char *name, int table)
     typedef LVec2 (*Vec2DefFn)(void *, const char *, LVec2);
     typedef int (*LookupFn)(void *, const char *, const char *);
     extern void *operatorNew(int, void *, void *);
-    extern void *fn_8012850C(int, void *);
+    extern void *operatorNewArray(int, void *);
     extern void *getValueFile(const char *);
     extern void releaseValueFile(void *);
     extern void *memset(void *, int, int);
@@ -282,9 +282,9 @@ copied:
         }
     }
     anim->numRecs = numRecs;
-    anim->recs = fn_8012850C(numRecs * 0x28, str + 0x18);
+    anim->recs = operatorNewArray(numRecs * 0x28, str + 0x18);
     anim->numGroups = numGroups;
-    anim->groups = fn_8012850C(numGroups * 0xC, str + 0x24);
+    anim->groups = operatorNewArray(numGroups * 0xC, str + 0x24);
 
     {
         float scale = lbl_80564AB8;
@@ -401,7 +401,7 @@ copied:
             }
         }
         grp->count = numSegs;
-        grp->segs = fn_8002F37C(fn_8012850C(numSegs * 0x38 + 0x10, str + 0xD0), (void *)fn_802AD308, 0, 0x38, numSegs);
+        grp->segs = fn_8002F37C(operatorNewArray(numSegs * 0x38 + 0x10, str + 0xD0), (void *)fn_802AD308, 0, 0x38, numSegs);
         {
             float ox = origin.x;
             float oy = origin.y;
@@ -564,7 +564,7 @@ extern int lbl_8055CD70;
 extern char lbl_80349FB0[];
 extern void Abend_Log(const char *, ...);
 extern void *operatorNew(int, void *, void *);
-extern void *fn_8012850C(int, void *);
+extern void *operatorNewArray(int, void *);
 extern int fn_802AC4A8(const char *, int);
 extern void fn_80128668(void *);
 extern void fn_80128670(void *);
@@ -974,7 +974,7 @@ void *fn_802ADDD8(void *out, int count) {
        store {buffer, 0, count, buffer} in the header, and write {header, 0.0f} to out. */
     obj = (int *)((void *(*)(int, void *))operatorNew)(0x10, &lbl_80349FA4);
     if (obj) {
-        data = (int)fn_8012850C(count * 0x74, &lbl_8055CD70);
+        data = (int)operatorNewArray(count * 0x74, &lbl_8055CD70);
         obj[0] = data;
         obj[2] = count;
         obj[1] = 0;

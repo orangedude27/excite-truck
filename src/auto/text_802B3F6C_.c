@@ -19,7 +19,7 @@ extern void *operatorNew(int, void *);
 extern float randFloatInRange(int, float, float);
 extern void *memset(void *, int, unsigned int);
 extern float lbl_80564C48;
-extern void *fn_8012850C(int, void *);
+extern void *operatorNewArray(int, void *);
 extern char lbl_8055CE08[];
 __declspec(section ".sdata") extern char lbl_8055CE08[];
 __declspec(section ".sdata") extern int lbl_8055F9D0[];
@@ -232,7 +232,7 @@ void fn_802B40F8(void)
     grid = (int *) operatorNew(0x10, cb + 0x78);
     if (grid != NULL)
     {
-      void *p = fn_8012850C(__repair_result___repair_literal * 4, lbl_8055CE08);
+      void *p = operatorNewArray(__repair_result___repair_literal * 4, lbl_8055CE08);
       grid[0] = (int) p;
       grid[2] = __repair_result___repair_literal;
       grid[1] = 0;
@@ -256,7 +256,7 @@ void fn_802B40F8(void)
         h = VT(sub, 7)(sub, cb + 0xA4);
         __repair_phase___repair_literal = 2;
         cnt = fn_80129D90(0, ((w * 2) - w) / 10, (((h * __repair_phase___repair_literal) - h) / 10) + 1);
-        fn_8012850C((cnt * 0x24) + 0x10, lbl_8055CE08);
+        operatorNewArray((cnt * 0x24) + 0x10, lbl_8055CE08);
         blk[0] = (int) fn_8002F37C(fn_802B4BD8, 0, 0x24, cnt);
         blk[2] = cnt;
         blk[1] = 0;
@@ -418,7 +418,7 @@ int fn_802B475C(void* arg0) {
 extern void fn_802B4BD8(void);
 extern void *memcpy(void *, const void *, unsigned int);
 extern int fn_80129D90(int, int, int);
-extern void *fn_8012850C(int, void *);
+extern void *operatorNewArray(int, void *);
 extern void *fn_8002F37C(void (*)(void), int, int, int);
 extern char lbl_8034A4A0[];
 extern char lbl_8034A4AC[];
@@ -462,7 +462,7 @@ void *fn_802B47A0(void *arg0, int *arg1, void *arg2, int arg3, int **arg4)
   t1 = vt[7](arg2, lbl_8034A4AC);
   t1 = ((arg3 * (arg3 * t1)) / 10) + 1;
   cnt = fn_80129D90(0, a, t1);
-  fn_8012850C((cnt * 0x24) + 0x10, lbl_8055CE08);
+  operatorNewArray((cnt * 0x24) + 0x10, lbl_8055CE08);
   out[0] = (int) fn_8002F37C(fn_802B4BD8, 0, 0x24, cnt);
   out[3] = out[0];
   out[2] = cnt;

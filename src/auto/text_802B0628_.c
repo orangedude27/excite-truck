@@ -100,7 +100,7 @@ extern "C" void fn_802B06D4(void) {
 #pragma scheduling on
 #pragma cplusplus off
 extern void *operatorNew(int, void *);
-extern void *fn_8012850C(int, void *);
+extern void *operatorNewArray(int, void *);
 extern void *fn_8002F37C(void *, void (*)(void *), void *(*)(void *, int), int, int);
 extern void fn_802B0860(void *);
 extern char lbl_8034A0A8[];
@@ -119,13 +119,13 @@ int __repair_literal;
     int *entry;
     obj = operatorNew(0x14, lbl_8034A0A8);
     if (obj != 0) {
-        fields = (int *)fn_8002F37C(fn_8012850C(0x550, &lbl_8055CD88),
+        fields = (int *)fn_8002F37C(operatorNewArray(0x550, &lbl_8055CD88),
             fn_802B0860, fn_802B0808, 0x10, n);
         ((int **)obj)[1] = fields;
         ((int *)obj)[3] = n;
         ((int *)obj)[2] = 0;
         ((int **)obj)[4] = fields;
-        ((void **)obj)[0] = fn_8012850C(((int *)obj)[3] << 10, lbl_8034A27C);
+        ((void **)obj)[0] = operatorNewArray(((int *)obj)[3] << 10, lbl_8034A27C);
         i = 0;
         offset = 0;
         while (i < ((int *)obj)[3]) {

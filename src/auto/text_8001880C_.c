@@ -6,7 +6,7 @@ typedef unsigned char u8;
 s32 fn_80128670(s32);
 s32 releaseValueFile(s32);
 s32 Abend_Panic(const char *, ...);
-extern void* fn_8012850C(s32, const char*);
+extern void* operatorNewArray(s32, const char*);
 extern void* getValueFile(const char*);
 extern int fn_801345D8(char*, int, const char*, ...);
 extern void* memset(void*, int, unsigned long);
@@ -51,7 +51,7 @@ extern "C" void fn_8001880C(void)
 {
   char buf1[0x14];
   char buf2[0x14];
-  int off;
+  unsigned int off;
   char *base = lbl_802FD1B0;
   int *p;
   int count;
@@ -74,7 +74,7 @@ extern "C" void fn_8001880C(void)
     idx++;
   }
 
-  lbl_8055D578 = (s32) fn_8012850C(lbl_8055D57C * 0x2C, base + 0x1C);
+  lbl_8055D578 = (s32) operatorNewArray(lbl_8055D57C * 0x2C, base + 0x1C);
   off = 0;
   count = 0;
   while ((item2 = ((Dir_8001880C *) lbl_8055D574)->getAt(count)) != 0)

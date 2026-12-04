@@ -137,7 +137,7 @@ extern "C" s32 fn_8012E674(void *);
 extern "C" void fn_8012D3D8(s32);
 extern "C" void fn_8012D8A8(s32);
 extern "C" void *fn_801282EC(u32);
-extern "C" void *fn_8012850C(u32, void *);
+extern "C" void *operatorNewArray(u32, void *);
 extern "C" void *memset(void *, s32, u32);
 extern "C" u8 lbl_805599C8;
 extern "C" u8 lbl_805599D0;
@@ -3241,7 +3241,7 @@ struct ResourceStream {
     s32 boundary;                              // +0x28 offset the reader has reached
 };
 
-// Heap-name tags operatorNew/fn_8012850C record with an allocation (strings in .sdata).
+// Heap-name tags operatorNew/operatorNewArray record with an allocation (strings in .sdata).
 #define RES_STREAM_HEAP      ((void *)&lbl_805599C8)  // "resbuf": the stream object
 #define RES_STREAM_DATA_HEAP ((void *)&lbl_805599D0)  // "resbufb": its read-ahead buffer
 
@@ -3255,7 +3255,7 @@ extern "C" ResourceStream *fn_8012EC90(s32 chunkSize) {
     memset(stream, 0, sizeof(ResourceStream));
     stream->size = size;
     fn_801282EC(0x80);  // align the next allocation to 0x80
-    s32 buffer = (s32)fn_8012850C(size << 1, RES_STREAM_DATA_HEAP);
+    s32 buffer = (s32)operatorNewArray(size << 1, RES_STREAM_DATA_HEAP);
     stream->entries[0].request = 0;
     stream->entries[0].buffer = buffer;
     stream->entries[0].state = 0;

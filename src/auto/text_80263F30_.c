@@ -473,7 +473,7 @@ void *fn_802646D0(void *arg0)
   extern float lbl_80563BFC;
   extern float lbl_80563C04;
   extern void *fn_8023512C(const char *);
-  extern void *fn_8012850C(int, void *);
+  extern void *operatorNewArray(int, void *);
   struct Desc
   {
     int a[15];
@@ -533,7 +533,7 @@ void *fn_802646D0(void *arg0)
   *((int *) (p + 0x50)) = d14;
   *((void **) (p + 0x54)) = fn_8023512C((const char *) d0);
   n_1 = src->a[9];
-  data_1 = fn_8012850C(n_1 * 32, lbl_8055C490);
+  data_1 = operatorNewArray(n_1 * 32, lbl_8055C490);
   *((void **) (p + 0x58)) = data_1;
   *((int *) (p + 0x60)) = n_1;
   *((int *) (0x5c + p)) = 0;
@@ -565,7 +565,7 @@ void *fn_802646D0(void *arg0)
   *((int *) (p + 0xb0)) = lbl_80346364[14];
   *((void **) (p + 0xb4)) = fn_8023512C((const char *) lbl_80346364[0]);
   n_2 = lbl_80346364[9];
-  data_2 = fn_8012850C(n_2 * 32, lbl_8055C490);
+  data_2 = operatorNewArray(n_2 * 32, lbl_8055C490);
   *((void **) (p + 0xb8)) = data_2;
   *((int *) (p + 0xc0)) = n_2;
   *((void **) (p + 0xc4)) = data_2;
@@ -1145,7 +1145,7 @@ int fn_80265688(void) {
     return 0;
 }
 
-extern void *fn_8012850C(int, void *);
+extern void *operatorNewArray(int, void *);
 extern void *fn_8002F37C(void *, int, int, int);
 extern void Credits_BuildItem(void *, void *);
 extern void fn_80236910(void *);
@@ -1194,7 +1194,7 @@ extern "C" int showCreditsPage(void *valueList) {
     conv.u = (unsigned int)(itemCount + 5);
     capacity = conv.i;
     pageItems = ((void *(*)(void *, void *, int, int, int))fn_8002F37C)(
-        fn_8012850C(capacity * 0x14 + 0x10, lbl_803464B4), fn_802640A0, 0, 0x14, capacity);
+        operatorNewArray(capacity * 0x14 + 0x10, lbl_803464B4), fn_802640A0, 0, 0x14, capacity);
     itemCount = 0;
     fillIdx = 0;
     while ((entry = ((ValList *)valueList)->getItem(fillIdx)) != 0) {

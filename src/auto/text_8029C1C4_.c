@@ -786,7 +786,7 @@ void *fn_8029D148(void *arg0, void *arg1, float *arg2, int arg3) {
 #pragma opt_common_subs off
 #pragma use_lmw_stmw off
     extern double fn_8002F234(float);
-    extern void *fn_8012850C(int, const char *);
+    extern void *operatorNewArray(int, const char *);
     extern void *memset(void *, int, unsigned int);
     extern void fn_802E317C(const char *, ...);
     extern float PSQUATMultiply(float *, float *);
@@ -820,7 +820,7 @@ void *fn_8029D148(void *arg0, void *arg1, float *arg2, int arg3) {
         *(int *)((char *)arg0 + 0x10) < 3 ||
         *(int *)((char *)arg0 + 0xC) * *(int *)((char *)arg0 + 0x10) > 0x200)
         fn_802E317C(base + 0x148, *(int *)((char *)arg0 + 0x10));
-    *(void **)arg0 = fn_8012850C(*(int *)((char *)arg0 + 0x10) * (*(int *)((char *)arg0 + 0xC) * 2) * 2, base + 0x16C);
+    *(void **)arg0 = operatorNewArray(*(int *)((char *)arg0 + 0x10) * (*(int *)((char *)arg0 + 0xC) * 2) * 2, base + 0x16C);
     memset(*(void **)arg0, 0, *(int *)((char *)arg0 + 0x10) * (*(int *)((char *)arg0 + 0xC) * 4));
 
     stepX = lbl_80564658 / (float)(*(int *)((char *)arg0 + 0xC) - 1);
@@ -880,7 +880,7 @@ void *fn_8029D148(void *arg0, void *arg1, float *arg2, int arg3) {
     *(float *)((char *)arg0 + 0x60) = PSQUATMultiply((float *)((char *)arg0 + 0x54), (float *)((char *)arg0 + 0x38));
 
     twice = *(int *)((char *)arg0 + 0xC) << 1;
-    *(void **)((char *)arg0 + 0x70) = fn_8012850C(twice * 0x18, base + 0x178);
+    *(void **)((char *)arg0 + 0x70) = operatorNewArray(twice * 0x18, base + 0x178);
     *(void **)((char *)arg0 + 0x74) = fn_802CAC28(arg3, 0);
 
     f12 = *(float *)((char *)arg2 + 0xC);

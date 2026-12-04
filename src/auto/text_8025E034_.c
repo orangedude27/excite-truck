@@ -977,7 +977,7 @@ struct ParamDir_8025FA18 {
 };
 #pragma cplusplus reset
 extern void *operatorNew(int, const char *);
-extern "C" void *fn_8012850C(int, const char *);
+extern "C" void *operatorNewArray(int, const char *);
 extern void *getValueFile(const char *);
 extern void releaseValueFile(void *);
 extern int RegisterTextureByName(const char *, int);
@@ -1015,7 +1015,7 @@ extern "C" void *fn_8025FA18(void) {
         if (heap != 0) {
             set = (ParamDir_8025FA18 *)getValueFile(lbl_80344760);
             *(int *)((char *)heap + 4) = 0;
-            *(void **)heap = fn_8012850C(0xAF0, lbl_8055C10C);
+            *(void **)heap = operatorNewArray(0xAF0, lbl_8055C10C);
             for (count = 0; (entry = set->getAt(count)) != 0; count++) {
                 if (strcmp(entry->getName(), lbl_8055C108) == 0) {
                     index = 0;

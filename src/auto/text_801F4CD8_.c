@@ -39,7 +39,7 @@ typedef struct ClothEntry {
 } ClothEntry;
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
-extern void *fn_8012850C();
+extern void *operatorNewArray();
 extern float PSVECSquareDistance(float *, float *);
 extern char lbl_8033AD94[];
 // split_file divides it into the game's real files (file_status shows its range).
@@ -456,7 +456,7 @@ void fn_801F5508(void *arg0) {
     int temp_r5 = *(int *)((char *)arg0 + 0x2C);
     int temp_r6 = *(int *)((char *)arg0 + 0x30);
     int temp_r30 = ((temp_r6 - 1) * temp_r5) + (temp_r6 * (temp_r5 - 1));
-    char *temp_r31 = (char *)((void *(*)(int, void *))fn_8012850C)(
+    char *temp_r31 = (char *)((void *(*)(int, void *))operatorNewArray)(
         temp_r30 * 8, lbl_8033AD94);
     int temp_r28, temp_r5_2, temp_r0, temp_r5_3, temp_r0_2, temp_r5_4;
     char *temp_r27, *temp_r24;
@@ -524,7 +524,7 @@ loop_11:
 }
 #pragma pop
 extern void *fn_8002F37C();
-extern void *fn_8012850C();
+extern void *operatorNewArray();
 extern char lbl_8033ADA4[];
 extern char lbl_8033ADC4[];
 extern void fn_801F596C(void);
@@ -588,7 +588,7 @@ void fn_801F5664(void *arg0, int arg1) {
         var_r31 = 0;
         break;
     }
-    temp_r3 = fn_8002F37C(fn_8012850C((var_r31 * 0x10) + 0x10, lbl_8033ADC4), fn_801F596C, 0, 0x10, var_r31);
+    temp_r3 = fn_8002F37C(operatorNewArray((var_r31 * 0x10) + 0x10, lbl_8033ADC4), fn_801F596C, 0, 0x10, var_r31);
     var_r6 = 0;
     var_r4 = 0;
     var_r5 = 0;
@@ -701,12 +701,12 @@ void fn_801F5970(void *arg0, void *arg1) {
     int i, j;
     char *mem;
 
-    mem = fn_8012850C(total * 12 + 0x10, lbl_8033ADD4);
+    mem = operatorNewArray(total * 12 + 0x10, lbl_8033ADD4);
     mem = fn_8002F37C(fn_8001BA68, 0, 12, total);
     *(char **)(self + 0) = mem;
     *(char **)(self + 4) = mem;
     *(char **)(self + 8) = mem + count * 12;
-    *(void **)(self + 0xC) = fn_8012850C(count * 12, lbl_8033ADE8);
+    *(void **)(self + 0xC) = operatorNewArray(count * 12, lbl_8033ADE8);
     *(int *)(self + 0x10) = count;
 
     for (i = 0; i < *(int *)(self + 0x30); i++) {

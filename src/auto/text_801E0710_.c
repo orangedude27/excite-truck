@@ -273,7 +273,7 @@ extern void fn_80160B14(void *);
 extern void fn_80160230(void *, Vec2_801E0890 *);
 extern f32 sampleBaseGroundHeight(f32, f32);
 extern void fn_801EA1E0(f32 *, s32, f32, f32);
-extern void *fn_8012850C(s32, void *);
+extern void *operatorNewArray(s32, void *);
 extern void Abend_Log(const char *, ...);
 extern void *fn_801E0F34(int);
 extern void fn_801E0F78(f32 *, f32 *, f32 *, f32);
@@ -414,7 +414,7 @@ void fn_801E0890(void *arg0) {
                 rec->quad->n = 4;
                 rec->nu = fn_801E0ED4(2, (s32)((k2 + fn_801E0EE4(&rec->quad->p[0], &rec->quad->p[1])) / k3));
                 rec->nv = fn_801E0ED4(2, (s32)((k2 + fn_801E0EE4(&rec->quad->p[1], &rec->quad->p[2])) / k3));
-                rec->cells = fn_8012850C(rec->nu * rec->nv * 0x18, ref + 0x4C);
+                rec->cells = operatorNewArray(rec->nu * rec->nv * 0x18, ref + 0x4C);
                 for (i = 0; i < rec->nv; i++) {
                     temp = (f32)i / (f32)(rec->nv - 1);
                     v = temp;

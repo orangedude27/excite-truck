@@ -33,7 +33,7 @@ extern s32 lbl_8055F88C;
 extern char lbl_80349C88[];
 extern s32 operatorNew(s32, char *);
 extern s32 fn_802A6944(s32, s32, s32);
-extern s32 fn_8012850C();
+extern s32 operatorNewArray();
 extern s32 fn_8002F37C(s32, void *, s32, s32, s32);
 extern void fn_8001BA68(void);
 extern char lbl_80349CAC[];
@@ -807,7 +807,7 @@ check:
 #pragma scheduling on
 void *fn_802A5AE8(void *arg0, s32 arg1, s32 arg2) {
     s32 size = arg1 * 0xC;
-    s32 buffer = ((s32 (*)(s32, void *, s32, s32))fn_8012850C)(size + 0x10, lbl_80349CA0, arg1, arg1 * 0xC);
+    s32 buffer = ((s32 (*)(s32, void *, s32, s32))operatorNewArray)(size + 0x10, lbl_80349CA0, arg1, arg1 * 0xC);
     *(s32 *)arg0 = fn_8002F37C(buffer, (void *)fn_8001BA68, 0, 0xC, arg1);
     *(s32 *)((u8 *)arg0 + 8) = arg1;
     *(s32 *)((u8 *)arg0 + 0xC) = RegisterTextureByName((void *)lbl_8055CBBC, 0);
@@ -1232,13 +1232,13 @@ void fn_802A6838(void *arg0)
 }
 
 #pragma scheduling invalid_target
-extern s32 fn_8012850C(s32, void *);
+extern s32 operatorNewArray(s32, void *);
 #pragma scheduling on
 s32 fn_802A6944(s32 arg0, s32 arg1, s32 arg2) {
     s32 *object = (s32 *)arg0;
 
     object[0] = fn_8002F37C(
-        ((s32 (*)(s32, void *, s32, s32))fn_8012850C)(arg1 * 0xC + 0x10, lbl_80349CAC, arg1, arg1 * 0xC),
+        ((s32 (*)(s32, void *, s32, s32))operatorNewArray)(arg1 * 0xC + 0x10, lbl_80349CAC, arg1, arg1 * 0xC),
         (void *)fn_8001BA68,
         0,
         0xC,
@@ -1693,7 +1693,7 @@ extern "C" s32 fn_802A7370(s32 arg0, void *arg1) {
     s32 size = count * 0xC;
     *(s32 *)(arg0 + 4) = count;
     {
-        s32 buffer = ((s32 (*)(s32, void *, s32))fn_8012850C)(size + 0x10, lbl_80349CB8, size);
+        s32 buffer = ((s32 (*)(s32, void *, s32))operatorNewArray)(size + 0x10, lbl_80349CB8, size);
         *(s32 *)arg0 = fn_8002F37C(buffer, (void *)fn_8001BA68, 0, 0xC, count);
     }
     *(f32 *)(arg0 + 8) = obj->v7(&lbl_8055CBFC);

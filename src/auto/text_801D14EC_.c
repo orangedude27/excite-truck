@@ -396,7 +396,7 @@ extern int lbl_8055ABD8;
 extern float lbl_80562A58;
 void fn_801D183C(int, int);
 void fn_801D153C(void);
-int fn_8012850C(int, int *);
+int operatorNewArray(int, int *);
 int fn_8002F37C(int, int, int, int);
 void fn_801D1B48(void) {
     /* Call fn_801D183C on each 0x9C-byte entry in the table at lbl_8055E918. */
@@ -434,7 +434,7 @@ void fn_801D1C10(void) {
 #define gCarElemCount lbl_8055E8F8
 #define gCarElemArray lbl_8055E918
 #define sCarelemTag lbl_8055ABD8
-#define AllocTagged fn_8012850C
+#define AllocTagged operatorNewArray
 #define InitObjectArray fn_8002F37C
     int count = gCarElemCount;
     int result = AllocTagged(count * 0x9c + 0x10, &sCarelemTag);

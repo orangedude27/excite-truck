@@ -26,7 +26,7 @@ extern char lbl_8055C114, lbl_8055C10C;
 extern char lbl_80344760[];
 extern void *operatorNew(int, void *);
 extern void **getValueFile(void *);
-extern void *fn_8012850C(int, void *);
+extern void *operatorNewArray(int, void *);
 extern void *lbl_8055F2E4;
 extern char lbl_8055C108[], lbl_8055C100[];
 extern char lbl_8055C0FC, lbl_8055C0F8, lbl_8055C0F4, lbl_8055C0F0, lbl_8055C0EC;
@@ -85,7 +85,7 @@ void fn_8025CE78(void) {
         if (list != 0) {
             items = getValueFile(&lbl_80344760);
             *(int *)((char *)list + 4) = 0;
-            *(void **)list = fn_8012850C(0xaf0, &lbl_8055C10C);
+            *(void **)list = operatorNewArray(0xaf0, &lbl_8055C10C);
             for (i = 0; ; i++) {
                 item = ((void *(*)(void *, int))*(void **)((char *)*items + 0xC))(items, i);
                 if (item == 0) break;

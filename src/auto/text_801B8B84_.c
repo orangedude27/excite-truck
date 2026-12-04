@@ -13,12 +13,12 @@ extern int lbl_8055E3C4; /* current DSP frame count */
 #define s_frameCount lbl_8055E3C4
 
 void fn_80128670(int);
-int fn_8012850C(int, int *);
+int operatorNewArray(int, int *);
 #pragma scheduling invalid_target
 /* Initialize the alarm-event queue: allocate the 0x500-byte buffer tagged
    "alarm_event" and reset the pending-event count to zero. */
 void fn_801B8B84(void) {
-    s_alarmEventQueue = (void *)fn_8012850C(0x500, s_alarmEventTag);
+    s_alarmEventQueue = (void *)operatorNewArray(0x500, s_alarmEventTag);
     s_alarmEventCount = 0;
 }
 #pragma scheduling on

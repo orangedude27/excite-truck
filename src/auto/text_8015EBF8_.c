@@ -443,7 +443,7 @@ int fn_8015F3EC(unsigned short *lhsKey, unsigned short *rhsKey) {
 }
 
 extern void *operatorNew(int, const char *);
-extern void *fn_8012850C(int, int);
+extern void *operatorNewArray(int, int);
 extern void qsortWrapper(void *, int, int, void *);
 extern int fn_8015F3EC(unsigned short *, unsigned short *);
 extern char lbl_8032F4A0[];
@@ -465,7 +465,7 @@ void fn_8015F3FC(void *arg0) {
     count = *(unsigned int *)(*(int *)((char *)arg0 + 0x2c) + 0x18) >> 16;
     dst = (int *)operatorNew(0x10, lbl_8032F4A0);
     if (!dst) return;
-    array = (int *)fn_8012850C(count * 4, (int)&lbl_8055A098);
+    array = (int *)operatorNewArray(count * 4, (int)&lbl_8055A098);
     dst[0] = (int)array;
     dst[2] = count;
     dst[1] = 0;
@@ -533,7 +533,7 @@ void fn_8015F584(int *slot) {
    (whose block starts 0x10 before the pointer kept at +0x0C), then the record
    itself, and clears the slot. */
 void fn_8015F5F4(int *slot) {
-    #define Mem_freeArray  fn_80128670   /* free what fn_8012850C allocated */
+    #define Mem_freeArray  fn_80128670   /* free what operatorNewArray allocated */
     #define Mem_freeObject fn_80128668   /* free what operatorNew allocated */
     /* A record of 0x10-byte entries; +0x0C is the array's own pointer, the
        block behind it holding the allocator's cookie 0x10 bytes earlier. */
@@ -609,7 +609,7 @@ extern "C" void fn_8015F670(void **arg0, s32 arg1) {
         if (entryRecord != 0) {
             register int arrayAllocSize = (entryCount << 4) + 0x10;
             register int arrayTag = (int)&lbl_8055A098;
-            entryArray = fn_8012850C(arrayAllocSize, arrayTag);
+            entryArray = operatorNewArray(arrayAllocSize, arrayTag);
             entryArray = fn_8002F37C(entryArray, (void (*)(void *))fn_8015F79C, 0, 0x10, entryCount);
             *(void **)entryRecord = entryArray;
             *(s32 *)((char *)entryRecord + 8) = entryCount;

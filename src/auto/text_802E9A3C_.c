@@ -1091,7 +1091,7 @@ void fn_802EBE2C(void) {
     extern int lbl_8055D25C, lbl_8055D260, lbl_8055D264, lbl_80560088, lbl_8056009C, lbl_805600A8, lbl_805600AC, lbl_805600B0;
     extern char lbl_8055D2D8, lbl_8055D2E0, lbl_8055D2E8, lbl_805584A0, lbl_805584B8, lbl_805544A0;
     extern float lbl_805651C0, lbl_805651CC;
-    extern void *fn_8012850C(int, void *);
+    extern void *operatorNewArray(int, void *);
     extern int fn_802E5DD8();
     extern int fn_802E6058();
     extern void spuSetVoicePan(int, float);
@@ -1112,12 +1112,12 @@ void fn_802EBE2C(void) {
     lbl_8055D264 = 0xAC44;
     lbl_80560078 = (void *)-1;
     lbl_8055D25C = lbl_8055D264;
-    lbl_8056009C = (int)fn_8012850C(0xED80, (char *)&lbl_8034E260 + 0x6BC);
+    lbl_8056009C = (int)operatorNewArray(0xED80, (char *)&lbl_8034E260 + 0x6BC);
     lbl_805600A4 = 0x47FC0;
     ((long (*)(char *, ...))Abend_Log)((char *)&lbl_8034E260 + 0x6C8, (lbl_805600A4 + 512) >> 10);
-    lbl_805600A0 = (int)fn_8012850C((lbl_805600A4 + 0x1200) * 2 - (lbl_805600A4 + 0x1200), &lbl_8055D2D8);
+    lbl_805600A0 = (int)operatorNewArray((lbl_805600A4 + 0x1200) * 2 - (lbl_805600A4 + 0x1200), &lbl_8055D2D8);
     lbl_805600AC = 0x1E000;
-    lbl_805600A8 = (int)fn_8012850C(lbl_805600AC * 2 - lbl_805600AC, &lbl_8055D2E0);
+    lbl_805600A8 = (int)operatorNewArray(lbl_805600AC * 2 - lbl_805600AC, &lbl_8055D2E0);
     lbl_805600B8 = 0x2400;
     i = 0;
     off = 0;

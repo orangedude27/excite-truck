@@ -490,7 +490,7 @@ void fn_801DCA5C(void) {
 extern char lbl_80339444[], lbl_80339458[];
 extern float lbl_80562B60, lbl_80562B64, lbl_80562B80, lbl_80562B84, lbl_80562B88, lbl_80562B8C, lbl_80562B90, lbl_80562B94, lbl_80562B98, lbl_80562B9C, lbl_80562BA0, lbl_80562BA4, lbl_80562BA8;
 extern void *operatorNew(int, const char *);
-extern void *fn_8012850C(int, const char *);
+extern void *operatorNewArray(int, const char *);
 extern void *memset(void *, int, unsigned int);
 extern double fn_8002F234(double);
 #pragma push
@@ -541,7 +541,7 @@ int fn_801DCA60(void)
   object[2] = size;
   do
   {
-    lbl_80446F08[2] = (int) fn_8012850C((lbl_80446F08[0] * lbl_80446F08[1]) * 4, lbl_80339458);  falloff = lbl_80562BA8; range = lbl_80562B98; peak = lbl_80562B90; offset = lbl_80562B94; one = lbl_80562B70; zero = lbl_80562B84; amplitude = lbl_80562B9C; maxR = lbl_80562B8C; minR = lbl_80562B88; row = 0;
+    lbl_80446F08[2] = (int) operatorNewArray((lbl_80446F08[0] * lbl_80446F08[1]) * 4, lbl_80339458);  falloff = lbl_80562BA8; range = lbl_80562B98; peak = lbl_80562B90; offset = lbl_80562B94; one = lbl_80562B70; zero = lbl_80562B84; amplitude = lbl_80562B9C; maxR = lbl_80562B8C; minR = lbl_80562B88; row = 0;
   }
   while (0);
   row2 = 0; offsetRow = 0;

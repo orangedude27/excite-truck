@@ -87,7 +87,7 @@ extern char lbl_80558D5C[8], lbl_80558D64[8], lbl_80558D6C[8];
 extern s32 fn_80131234(s32);
 extern s32 fn_80131810(void*);
 extern void* operatorNew(int, void*);
-extern void* fn_8012850C(int, void*);
+extern void* operatorNewArray(int, void*);
 extern void Abend_Panic(const char*, ...);
 extern void Abend_Log(const char *, ...);
 s32 fn_8001F41C(const char* arg);
@@ -282,7 +282,7 @@ void fn_8001EFF0(void) {
                             if (l.res[1] == 0) {
                                 Abend_Panic(lbl_802FE0FC, l.obj->vt->getName(l.obj));
                             }
-                            l.res[0] = (s32)fn_8012850C(l.res[1] * 8, lbl_802FE0EC);
+                            l.res[0] = (s32)operatorNewArray(l.res[1] * 8, lbl_802FE0EC);
                             l.res[1] = 0;
                             for (l.j = 0; (l.child = l.obj->vt->getChild(l.obj, l.j)) != NULL; l.j++) {
                                 if (stricmp(l.child->vt->getName(l.child), lbl_80558D64) == 0) {

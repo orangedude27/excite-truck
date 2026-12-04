@@ -680,7 +680,7 @@ s32 fn_8023A8B0(void) {
 }
 
 __declspec(section ".data") extern s32 lbl_80341290;
-extern void *fn_8012850C(s32,s32 *);
+extern void *operatorNewArray(s32,s32 *);
 #pragma push
 #pragma small_data off
 #pragma push
@@ -701,7 +701,7 @@ void *fn_8023A8D8(register void *arg0, register s32 arg1, register s32 arg2, ...
         (*(s32 *)((char *)arg0 + 0x14))++;
     } while (va_arg(ap, s32) != 0);
     va_end(ap);
-    *(s32 **)((char *)arg0 + 0x10) = fn_8012850C(*(s32 *)((char *)arg0 + 0x14) * 4, &lbl_80341290);
+    *(s32 **)((char *)arg0 + 0x10) = operatorNewArray(*(s32 *)((char *)arg0 + 0x14) * 4, &lbl_80341290);
     va_start(ap, arg2);
     offset = 0;
     do {
@@ -718,7 +718,7 @@ void *fn_8023A8D8(register void *arg0, register s32 arg1, register s32 arg2, ...
 
 __declspec(section ".data") extern s32 lbl_803410D8;
 __declspec(section ".data") extern s32 lbl_803412A4;
-extern void *fn_8012850C(s32, s32 *);
+extern void *operatorNewArray(s32, s32 *);
 #pragma small_data off
 #pragma push
 #pragma scheduling invalid_target
@@ -736,7 +736,7 @@ void *fn_8023AA2C(register void *obj, register s32 value, register s32 firstItem
     (*(s32 *)((char *)obj + 0x14))++;
   } while (va_arg(ap, s32) != 0);
   va_end(ap);
-  *(s32 **)((char *)obj + 0x10) = fn_8012850C(*(s32 *)((char *)obj + 0x14) * 4, &lbl_803412A4);
+  *(s32 **)((char *)obj + 0x10) = operatorNewArray(*(s32 *)((char *)obj + 0x14) * 4, &lbl_803412A4);
   va_start(ap, firstItem);
   offset = 0;
   do {
@@ -773,7 +773,7 @@ void *fn_8023AB78(register void *arg0, register s32 arg1, register s32 arg2, ...
         (*(s32 *)((char *)arg0 + 0x1C))++;
     } while (va_arg(ap, s32) != 0);
     va_end(ap);
-    *(s32 **)((char *)arg0 + 0x18) = fn_8012850C(*(s32 *)((char *)arg0 + 0x1C) * 4, &lbl_803412B8);
+    *(s32 **)((char *)arg0 + 0x18) = operatorNewArray(*(s32 *)((char *)arg0 + 0x1C) * 4, &lbl_803412B8);
     va_start(ap, arg2);
     offset = 0;
     do {

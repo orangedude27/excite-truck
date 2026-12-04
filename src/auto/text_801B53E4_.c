@@ -51,7 +51,7 @@ extern s32 lbl_8055E6EC;
 extern s32 lbl_8055E6F0;
 extern void *lbl_8055E6F4;
 extern char lbl_80335E88[], lbl_80335EB4[];
-extern void *fn_8012850C(s32, void *);
+extern void *operatorNewArray(s32, void *);
 extern void *fn_8002F37C(void *, void *, void *, s32, s32);
 extern void Abend_Panic(const char *, ...);
 extern void *fn_801B5984(void *);
@@ -201,7 +201,7 @@ void quadTreeAddObject(void *object, s32 index, void *node, s32 depth, f32 x0, f
     #define LeafUsed       lbl_8055E6F0 /* how many of them have been handed out */
     #define LeafTotal      lbl_8055E6EC /* how many objects the tree holds */
     #define NewArray       fn_8002F37C  /* an array of items with init/destroy callbacks */
-    #define AllocBlock     fn_8012850C  /* the block an array is carved from */
+    #define AllocBlock     operatorNewArray  /* the block an array is carved from */
     #define Square_Init    fn_801B5984  /* a fresh square: no objects, no children */
     #define Square_Destroy fn_801B591C  /* a square, its children and its objects */
 
@@ -464,7 +464,7 @@ extern void *lbl_8055E6F4;
 extern u8 lbl_80335EC8[];
 extern u8 lbl_80335ED4[];
 extern u8 lbl_8055A8C8[1];
-extern void *fn_8012850C(s32, void *);
+extern void *operatorNewArray(s32, void *);
 extern void *fn_801284E8(void *, s32);
 extern void fn_80128670(void *);
 #pragma dont_inline on
@@ -483,14 +483,14 @@ void *fn_801B5D30(s32 *arg0)
   linkNearbyBpxObjects(*arg0);
   count = fn_801B5D10((void *) (*arg0));
   size = count * 4;
-  buf = fn_8012850C(size, lbl_80335EC8);
+  buf = operatorNewArray(size, lbl_80335EC8);
   fn_801B5BDC(buf, count, (void *) (*arg0));
   tmp1[1] = 0;
   tmp1[2] = 0;
   tmp1[0] = 0;
   lbl_8055E6E8++;
   lbl_8055E6F0 = 0;
-  lbl_8055E6F4 = fn_8012850C(0x60000, lbl_80335ED4);
+  lbl_8055E6F4 = operatorNewArray(0x60000, lbl_80335ED4);
   fn_801B5B04(tmp1, buf, count);
   fn_80128670(buf);
   fn_80128670(lbl_8055E6F4);
@@ -515,7 +515,7 @@ void *fn_801B5D30(s32 *arg0)
   tmp2[0] = 0;
   lbl_8055E6E8++;
   lbl_8055E6F0 = 0;
-  lbl_8055E6F4 = fn_8012850C(0x60000, lbl_80335ED4);
+  lbl_8055E6F4 = operatorNewArray(0x60000, lbl_80335ED4);
   fn_801B5B04(tmp2, (void **) obj->p, obj->count);
   memset(lbl_80435EC8, 0, 0x1C);
   *((s32 *) lbl_80435EC8) = 0;

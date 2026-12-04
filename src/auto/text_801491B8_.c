@@ -257,7 +257,7 @@ public:
 extern u8 lbl_8032D358[];
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
-extern void *fn_8012850C(s32, void *);
+extern void *operatorNewArray(s32, void *);
 extern f32 lbl_8056163C, lbl_8056164C, lbl_80561670, lbl_805616C8;
 extern f64 lbl_805616A0;
 extern f64 fn_8002EFB4(f64, f64);
@@ -2075,7 +2075,7 @@ extern "C" void fn_80128668(void *);
 extern "C" void *fn_8014E154(void *object, s32 shouldFree) {
     /* One of the 8 per-car race entries the betarace manager builds at
      * +0x9E4 (fn_8014DE50).  initPlaceBonusEntry loads its place-bonus item list
-     * (place_bonus.val) into items/itemCount with fn_8012850C. */
+     * (place_bonus.val) into items/itemCount with operatorNewArray. */
     struct RaceEntry {
         char pad[0x6C];
         void *field_6C;
@@ -2142,7 +2142,7 @@ extern "C" void *fn_8014E154(void *object, s32 shouldFree) {
                     break;
                 entry->count++;
             }
-            entry->items = (void **)fn_8012850C((entry->count + 1) * 4, strings + 0x4f0);
+            entry->items = (void **)operatorNewArray((entry->count + 1) * 4, strings + 0x4f0);
             for (i = 0, offset = 0; i < (lastIndex = entry->count - 1); i++, offset += 4) {
                 ((s32 (*)(char *, s32, char *, ...))fn_801345D8)(name, 0x64, (char *)(strings + 0x4e4), i + 1);
                 *(void **)((u8 *)entry->items + offset) = iter->next(name);
@@ -2157,7 +2157,7 @@ extern "C" void *fn_8014E154(void *object, s32 shouldFree) {
     }
     if (entry->items == 0) {
         ((void (*)(char *, ...))Abend_Log)((char *)(strings + 0x54c));
-        items = (void **)fn_8012850C(4, strings + 0x4f0);
+        items = (void **)operatorNewArray(4, strings + 0x4f0);
         entry->items = items;
         *items = 0;
         entry->count = 1;

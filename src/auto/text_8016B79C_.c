@@ -66,7 +66,7 @@ extern s32 fn_80161C38(void);
 extern s32 fn_801B8514(void);
 extern u8 *fn_80131234(const char *);
 extern s32 fn_801609C4(s32);
-int fn_8012850C(int, int);
+int operatorNewArray(int, int);
 extern char lbl_80330B7C[];
 extern char lbl_80330B8C[];
 extern char lbl_8055A248;
@@ -109,7 +109,7 @@ extern f32 lbl_80561984;
 extern int fn_8000DA10();
 typedef struct { s32 w[12]; } Blk8016C768;
 // A fixed array of same-sized entries, built by fn_8016CD68/fn_8016C768: the
-// entries come from fn_8012850C(count * entrySize + 0x10) and the runtime's
+// entries come from operatorNewArray(count * entrySize + 0x10) and the runtime's
 // array constructor fn_8002F37C, which returns the first entry (0x10 past the
 // array header it keeps there).  data/data2 both hold that pointer, count is
 // how many entries there are and index is the next entry to hand out;
@@ -771,7 +771,7 @@ void fn_8016C55C(void *arg0, void * __restrict arg1) {
  * entries, sets the buffer/capacity pointers and count, clears the size, and
  * returns the container. */
 void *fn_8016C598(void *container, int entryCount, int allocTag) {
-    int buffer = fn_8012850C(entryCount * 16, allocTag);
+    int buffer = operatorNewArray(entryCount * 16, allocTag);
     ((int *)container)[0] = buffer;
     ((int *)container)[3] = buffer;
     ((int *)container)[2] = entryCount;
@@ -895,7 +895,7 @@ extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
             i1++;
         }
         {
-            s32 mem = ((s32 (*)(s32, char *))fn_8012850C)(count1 * 0x44 + 0x10, str + 0x12C);
+            s32 mem = ((s32 (*)(s32, char *))operatorNewArray)(count1 * 0x44 + 0x10, str + 0x12C);
             s32 r = ((s32 (*)(s32, void *, void *, s32, s32))fn_8002F37C)(mem, (void *)fn_8016CD28, (void *)fn_8016C29C, 0x44, count1);
             list->data = r;
             list->count = count1;
@@ -915,7 +915,7 @@ extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
             i2++;
         }
         {
-            s32 mem = ((s32 (*)(s32, char *))fn_8012850C)(count2 * 0x38 + 0x10, str + 0x14C);
+            s32 mem = ((s32 (*)(s32, char *))operatorNewArray)(count2 * 0x38 + 0x10, str + 0x14C);
             s32 r = ((s32 (*)(s32, void *, void *, s32, s32))fn_8002F37C)(mem, (void *)fn_8016CD10, (void *)fn_8016C25C, 0x38, count2);
             list->data = r;
             list->count = count2;
@@ -1014,7 +1014,7 @@ void *fn_8016CD68(void *container, s32 count, s32 allocName) {
     List8016C768 *list = (List8016C768 *)container;
     s32 temp;
     s32 size = count * 0x14;
-    void *buffer = (void *)fn_8012850C(size + 0x10, allocName);
+    void *buffer = (void *)operatorNewArray(size + 0x10, allocName);
     temp = ((s32 (*)(void *, void *, void *, s32, s32))fn_8002F37C)(
         buffer, fn_8016CDE0, fn_8016C168, 0x14, count);
     list->data = temp;

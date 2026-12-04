@@ -857,7 +857,7 @@ extern "C" void fn_80145E70(s32 arg0) {
 #pragma pop
 #pragma dont_inline reset
 extern "C" void *operatorNew(u32, void *);
-extern "C" void *fn_8012850C(u32, void *);
+extern "C" void *operatorNewArray(u32, void *);
 extern "C" void *fn_8002F37C(void *, s32, s32, s32);
 extern "C" s32 fn_80145140(void *, const char *);
 extern "C" void fn_80145438(void *, void *);
@@ -878,7 +878,7 @@ extern "C" void *fn_80145FEC(void *collection, const char *wantedName, s32 unuse
     result = (Result *)operatorNew(0x10, lbl_8032D108);
     if (result != 0) {
         s32 bytes = size * 0x28 + 0x10;
-        s32 allocator = (s32)fn_8012850C(bytes, &lbl_80559E48);
+        s32 allocator = (s32)operatorNewArray(bytes, &lbl_80559E48);
         result->data = ((void *(*)(s32, void *, s32, s32, s32))fn_8002F37C)(allocator, (void *)fn_801460F4, 0, 0x28, size);
         result->size = size;
         result->count = 0;
@@ -922,7 +922,7 @@ extern "C" void *fn_801460F8(void *collection, const char *wantedName, s32 unuse
     result = (Result *)operatorNew(0x10, lbl_8032D108);
     if (result != 0) {
         s32 bytes = (size << 5) + 0x10;
-        s32 allocator = (s32)fn_8012850C(bytes, &lbl_80559E48);
+        s32 allocator = (s32)operatorNewArray(bytes, &lbl_80559E48);
         result->data = ((void *(*)(s32, void *, s32, s32, s32))fn_8002F37C)(allocator, (void *)fn_80146200, 0, 0x20, size);
         result->size = size;
         result->count = 0;
@@ -965,7 +965,7 @@ extern "C" void *fn_80146204(void *collection, const char *wantedName, s32 unuse
     result = (Result *)operatorNew(0x10, lbl_8032D108);
     if (result != 0) {
         s32 bytes = size * 0x1C + 0x10;
-        s32 allocator = (s32)fn_8012850C(bytes, &lbl_80559E48);
+        s32 allocator = (s32)operatorNewArray(bytes, &lbl_80559E48);
         result->data = ((void *(*)(s32, void *, s32, s32, s32))fn_8002F37C)(allocator, (void *)fn_8014630C, 0, 0x1C, size);
         result->size = size;
         result->count = 0;
@@ -1005,7 +1005,7 @@ extern "C" void fn_8014630C(void) {
 #pragma dont_inline on
 extern "C" void *fn_80146310(void *collection, const char *wantedName, s32 unused) {
     /* Builds a result table for items in collection whose name matches wantedName:
-       counts matches, allocates 0x10-byte header and array (0xC per entry) via operatorNew/fn_8012850C/fn_8002F37C,
+       counts matches, allocates 0x10-byte header and array (0xC per entry) via operatorNew/operatorNewArray/fn_8002F37C,
        then appends each matching item with fn_80145670 and returns the header. */
     struct Result {
         void *data;
@@ -1027,7 +1027,7 @@ extern "C" void *fn_80146310(void *collection, const char *wantedName, s32 unuse
     s32 size = fn_80145140(collection, wantedName);
     result = (Result *)operatorNew(0x10, lbl_8032D108);
     if (result != 0) {
-        void *arena = fn_8012850C(size * 0xC + 0x10, lbl_80559E48);
+        void *arena = operatorNewArray(size * 0xC + 0x10, lbl_80559E48);
         result->data = ((void *(*)(void *, void *, void *, s32, s32))fn_8002F37C)(
             arena, (void *)fn_8014647C,
             (void *)__dt__24J3DUMtxAnmCacheTableBaseFv_8014641C, 0xC, size);
@@ -1303,7 +1303,7 @@ extern "C" void fn_80146824(void *arg0) {
         n34, n30 * 4, n30, n2C);
     if (data != 0) {
         s32 total = size34 + size2C + size30 + 1;
-        data->records = (Record *)fn_8012850C(total * 0x18, lbl_80559E48);
+        data->records = (Record *)operatorNewArray(total * 0x18, lbl_80559E48);
         data->capacity = total;
         data->count = 0;
         data->recordsAgain = data->records;
@@ -1499,7 +1499,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
 
             Result *result0 = (Result *)operatorNew(0x10, base + 0x28C);
             if (result0 != 0) {
-                void *data = fn_8012850C(count * 8, lbl_80559E48);
+                void *data = operatorNewArray(count * 8, lbl_80559E48);
                 result0->data = data;
                 result0->size = count;
                 result0->count = 0;
@@ -1540,7 +1540,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
 
             Result *result1 = (Result *)operatorNew(0x10, base + 0x28C);
             if (result1 != 0) {
-                void *data = fn_8012850C(count * 12, lbl_80559E48);
+                void *data = operatorNewArray(count * 12, lbl_80559E48);
                 result1->data = data;
                 result1->size = count;
                 result1->count = 0;
@@ -1582,7 +1582,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
 
             Result *result2 = (Result *)operatorNew(0x10, base + 0x28C);
             if (result2 != 0) {
-                void *data = fn_8012850C(count * 12, lbl_80559E48);
+                void *data = operatorNewArray(count * 12, lbl_80559E48);
                 result2->data = data;
                 result2->size = count;
                 result2->count = 0;
@@ -2756,7 +2756,7 @@ extern "C" void fn_80148DFC(void *slot) {
      * is given -- the member at +0x14 of the "baseline" object fn_80146C2C builds
      * (its "box_cmd" table), released by that object's destructor fn_80148D74.
      * The record array is the table's "end" field: unlike the tables released by
-     * fn_80146638(), it was allocated whole by fn_8012850C() instead of being
+     * fn_80146638(), it was allocated whole by operatorNewArray() instead of being
      * carved out of a block with a 0x10-byte header, so it is freed as it stands
      * (fn_80128670 frees an array block).  The table's header is then cleared and
      * the table block itself (from operatorNew) is freed (fn_80128668 frees an

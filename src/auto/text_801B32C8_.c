@@ -711,7 +711,7 @@ s32 fn_801B3FD0(void) {
 extern char lbl_80335D50[];
 extern u8 lbl_80335D74[];
 extern void Abend_Panic(const char*, ...);
-extern void* fn_8012850C(s32, void*);
+extern void* operatorNewArray(s32, void*);
 void fn_801B3FD8(void* arg0) {
     struct OutRec { s32 a; f32 c; };
     Out801B3FD8* out = (Out801B3FD8*)arg0;
@@ -725,7 +725,7 @@ void fn_801B3FD8(void* arg0) {
         while (pos < 13 && tbl[pos].group == g) pos++;
         n = pos - start;
         if (n < 1) Abend_Panic(lbl_80335D50);
-        out->p = (Ent801B3FD8*)fn_8012850C(n * 8, lbl_80335D74);
+        out->p = (Ent801B3FD8*)operatorNewArray(n * 8, lbl_80335D74);
         out->n = n;
         out->z = 0;
         for (i = 0; i < n; i++) {
