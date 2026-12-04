@@ -1788,7 +1788,7 @@ struct CarUIModelRec {
 
 /* The 0x78-byte view setup getUiCameraView copies out of the camera table
  * (lbl_80498D00, 0x78 bytes per camera) or buildUiViewFromVehicle builds from a vehicle. */
-struct Obj_80256548 {
+struct UiViewSetup {
     char pad[0x24];
     float pos[3];          /* 0x24: where the model is drawn */
     char pad2[0x48];
@@ -1818,7 +1818,7 @@ void CarUIModel_setupScreen(struct CarUIModelRec *model) {
     struct {
         float pos[3];
         unsigned int pad;
-        struct Obj_80256548 view;
+        struct UiViewSetup view;
     } frame;
     char *strings = gStringPool;
     frame.pos[0] = 0.0f;
