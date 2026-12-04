@@ -1806,7 +1806,7 @@ void CarUIModel_setupScreen(struct CarUIModelRec *model) {
      * reports, each printed only the first time through, and the full-screen
      * viewport (0, 0, screen width, screen height) the car is drawn into. */
     extern unsigned char sCurrentUiView, sClearScreenMsgPrinted, sNoBackgroundMsgPrinted, sEnvmapMsgPrinted, sBackbufferMsgPrinted;
-    extern char gStringPool[], lbl_8055C1D0;
+    extern char gStringPool[], sCarUIFormatString;
     extern int sScreenWidth, sScreenHeight;
     extern void fn_80253004(s32, void *);
     extern void fn_802545C4(void *, int, int);
@@ -1837,10 +1837,10 @@ void CarUIModel_setupScreen(struct CarUIModelRec *model) {
     fn_80203E88((void *)model->modelMtx, frame.pos, 0); /* the callee takes no arguments */
     /* printf("%s", ...), once per message: the car preview is what clears the
      * screen here, as the text below lbl_80344A48 explains. */
-    if (!sClearScreenMsgPrinted) { sClearScreenMsgPrinted = 1; fn_802E30C8(&lbl_8055C1D0, strings + 0x314 /* "GC: CarUIModel is clearing screen" */); }
-    if (!sNoBackgroundMsgPrinted) { sNoBackgroundMsgPrinted = 1; fn_802E30C8(&lbl_8055C1D0, strings + 0x338 /* "GC: because this screen has no background right now." */); }
-    if (!sEnvmapMsgPrinted) { sEnvmapMsgPrinted = 1; fn_802E30C8(&lbl_8055C1D0, strings + 0x36C /* "GC: and the GC envmap stomps the backbuffer." */); }
-    if (!sBackbufferMsgPrinted) { sBackbufferMsgPrinted = 1; fn_802E30C8(&lbl_8055C1D0, strings + 0x398 /* "GC: so no one is actually clearing the backbuffer besides me" */); }
+    if (!sClearScreenMsgPrinted) { sClearScreenMsgPrinted = 1; fn_802E30C8(&sCarUIFormatString, strings + 0x314 /* "GC: CarUIModel is clearing screen" */); }
+    if (!sNoBackgroundMsgPrinted) { sNoBackgroundMsgPrinted = 1; fn_802E30C8(&sCarUIFormatString, strings + 0x338 /* "GC: because this screen has no background right now." */); }
+    if (!sEnvmapMsgPrinted) { sEnvmapMsgPrinted = 1; fn_802E30C8(&sCarUIFormatString, strings + 0x36C /* "GC: and the GC envmap stomps the backbuffer." */); }
+    if (!sBackbufferMsgPrinted) { sBackbufferMsgPrinted = 1; fn_802E30C8(&sCarUIFormatString, strings + 0x398 /* "GC: so no one is actually clearing the backbuffer besides me" */); }
     fn_802C86E8(0);
     DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight); /* the whole screen */
     HomeMenu_applySavedFade(-1);
