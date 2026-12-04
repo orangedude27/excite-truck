@@ -1562,7 +1562,7 @@ int fn_80248C94(void *arg0, int arg1) {
 #define FADE_ALPHA_MAX lbl_805638D4 /* 255.0f */
 #define FADE_ROUND     lbl_805638D8 /* 0.5f, added for round-to-nearest */
 extern float lbl_805638D0, lbl_805638D4, lbl_805638D8;
-extern s32 fn_802C942C(s32);
+extern s32 drawFullscreenQuad(s32);
 void updateFadeOverlay(void *effect)
 {
   register s32 elapsed;
@@ -1606,7 +1606,7 @@ void updateFadeOverlay(void *effect)
   truncated = (s32) rounded;
   nonNegative = truncated & (((-truncated) & (~truncated)) >> 31);
   alpha = (nonNegative < 0xFF) ? nonNegative : 0xFF;
-  fn_802C942C((alpha << 24) | 0xFFFFFF);
+  drawFullscreenQuad((alpha << 24) | 0xFFFFFF);
 }
 
 /* An "mdemo" end-of-demo timer: the demo window opens at startMs (a

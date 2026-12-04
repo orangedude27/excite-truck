@@ -805,7 +805,7 @@ void drawTexturedScreenQuad(float u0, float v0, float u1, float v1, int left, in
 
 #pragma dont_inline on
 /* Draw a full-screen quad from (0,0) to the current screen width/height in the given color. */
-void fn_802C942C(int color) {
+void drawFullscreenQuad(int color) {
 #define screenWidth sScreenWidth
 #define screenHeight sScreenHeight
     fn_802C92D0();

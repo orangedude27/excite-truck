@@ -103,7 +103,7 @@ extern void DrawList_drawLetterboxBars(s32);
 extern s32 fn_802787F4(void);
 extern void fn_800073D8(s32);
 extern void fn_80007318(s32);
-extern void fn_802C942C(s32);
+extern void drawFullscreenQuad(s32);
 extern void DrawList_shutdown(void);
 extern void fn_80211F64(void);
 extern void fn_80129AFC(void);
@@ -1055,7 +1055,7 @@ skip16:
         if (lbl_8055D37A == 0)
             fn_80007318(0);
         if (fn_801E8838() != 0) {
-            fn_802C942C(fn_801E8838() << 24);
+            drawFullscreenQuad(fn_801E8838() << 24);
         }
         DrawList_shutdown();
         fn_80211F64();

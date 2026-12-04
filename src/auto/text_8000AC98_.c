@@ -403,7 +403,7 @@ extern void drawWhiteoutFlash(void);
 extern void DrawList_drawLetterboxBars(int);
 extern int fn_801E8838(void);
 extern int fn_800217AC(void);
-extern void fn_802C942C(int);
+extern void drawFullscreenQuad(int);
 extern void DrawList_shutdown(void);
 extern void fn_802D08C4(int);
 extern void fn_802C2B48(void);
@@ -416,7 +416,7 @@ void fn_8000B2AC(void) {
     drawWhiteoutFlash();
     DrawList_drawLetterboxBars(0);
     if (fn_801E8838() != 0 && fn_800217AC() != 0) {
-        fn_802C942C(fn_801E8838() << 24);
+        drawFullscreenQuad(fn_801E8838() << 24);
     }
     DrawList_shutdown();
     fn_801E85A4();

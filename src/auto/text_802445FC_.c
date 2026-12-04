@@ -13,45 +13,56 @@ extern int lbl_80498860[];
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 void fn_802445FC(int arg0, int arg1, int arg2) {
-    int work[0x1B];
+    int text[11];
+    int item[10];
+    int menu[6];
     int *ctx;
+    register int *vp;
     int v0, v1, v2, v3, v4;
-    int s0, s1, s2, s3, s4;
-    work[22] = fn_80012870();
-    work[16] = (int)lbl_80342DC8;
-    ctx = &work[16];
-    work[21] = 0;
-    work[23] = arg2;
-    work[24] = 0;
-    work[25] = 1000;
-    *(float *)&work[26] = fn_8020A5F0();
-    v0 = lbl_802FA320[0];
-    v1 = lbl_802FA320[1];
-    v2 = lbl_802FA320[2];
-    v3 = lbl_802FA320[3];
-    v4 = lbl_802FA320[4];
+    register int five;
+    register int s0, s1, s2;
+    int s3, s4;
+
+    text[6] = fn_80012870();
+    text[0] = (int)lbl_80342DC8;
+    ctx = text;
+    text[5] = 0;
+    text[7] = arg2;
+    text[8] = 0;
+    text[9] = 1000;
+    *(float *)&text[10] = fn_8020A5F0();
+
+    vp = lbl_802FA320;
+    v1 = vp[1];
+    v0 = vp[0];
+    v2 = vp[2];
+    v3 = vp[3];
+    v4 = vp[4];
+
     s0 = lbl_80498860[0];
     s1 = lbl_80498860[1];
     s2 = lbl_80498860[2];
     s3 = lbl_80498860[3];
     s4 = lbl_80498860[4];
-    *(volatile int *)&work[1] = v1;
-    work[7] = 5;
-    work[6] = 0;
-    work[8] = (int)ctx;
-    work[9] = 0;
-    work[10] = 0;
-    work[11] = s0;
-    work[12] = s1;
-    work[13] = s2;
-    work[14] = s3;
-    work[15] = s4;
-    work[0] = v0;
-    work[2] = v2;
-    work[3] = v3;
-    work[4] = v4;
-    work[1] = (int)&work[6];
-    runDescriptorUiFlow(work, -999, -999, 1, v4, v3, v2, v0);
+
+    *(volatile int *)&menu[1] = v1;
+    five = 5;
+    item[1] = five;
+    item[0] = 0;
+    item[2] = (int)ctx;
+    item[3] = 0;
+    item[4] = 0;
+    item[5] = s0;
+    item[6] = s1;
+    item[7] = s2;
+    item[8] = s3;
+    item[9] = s4;
+    menu[0] = v0;
+    menu[2] = v2;
+    menu[3] = v3;
+    menu[4] = v4;
+    menu[1] = (int)item;
+    ((void (*)(int *, int, int, int))runDescriptorUiFlow)(menu, -999, -999, 1);
 }
 #pragma pop
 #pragma scheduling on
@@ -73,7 +84,7 @@ void fn_80244738(void) {
     __AXDSPInitCallback_800216B8();
     fn_80230B5C(displayListBuffer);
     fn_80230AD8(displayListBuffer);
-    fn_802C942C(0xFF000000);
+    drawFullscreenQuad(0xFF000000);
     fn_800216C8();
     fn_80230B38();
     fn_800216C4();
@@ -140,6 +151,6 @@ void fn_802448BC(void *fadeState) {
     scaled = (elapsedMs << 8) - elapsedMs;
     alpha = 0xFF - scaled / (*(int *)((char *)fadeState + 0x24) - 0x32);
     result = alpha & ((-alpha & ~alpha) >> 31);
-    if (result != 0) fn_802C942C(result << 24);
+    if (result != 0) drawFullscreenQuad(result << 24);
 }
 

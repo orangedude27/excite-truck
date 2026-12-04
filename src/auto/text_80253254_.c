@@ -1972,7 +1972,7 @@ void fn_802566A4(void *arg0) {
 void fn_802569DC(void *arg0, int arg1, float scale) {
     struct Matrix { float m[12]; };
     struct Vertex { float x,y,z; unsigned int color; float u,v; };
-    extern void fn_802C942C(int);
+    extern void drawFullscreenQuad(int);
     extern void *DrawList_getCurrentMatrix(void);
     extern void DrawList_loadMatrix(void *);
     extern float fn_801F159C(int);
@@ -1993,7 +1993,7 @@ void fn_802569DC(void *arg0, int arg1, float scale) {
     int i, j;
     int n;
     step = lbl_80563A94;
-    fn_802C942C(-1);
+    drawFullscreenQuad(-1);
     original = *(struct Matrix *)DrawList_getCurrentMatrix();
     ((double *)&adjusted)[0] = ((double *)&original)[0];
     ((double *)&adjusted)[1] = ((double *)&original)[1];
@@ -2019,7 +2019,7 @@ void fn_802569DC(void *arg0, int arg1, float scale) {
         if (*(unsigned char *)((char *)arg0 + 0x118)) { fn_802AC070(); fn_802ABE50(); }
     }
     DrawList_loadMatrix(&original);
-    fn_802C942C(0x40ffffff);
+    drawFullscreenQuad(0x40ffffff);
     obj = *(char **)((char *)arg0 + 8);
     if (*(unsigned char *)obj) height = *(float *)(obj + 0x600) - fn_801F159C(*(int *)(obj + 0x18));
     else height = lbl_80563A04;
