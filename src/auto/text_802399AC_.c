@@ -1315,4 +1315,30 @@ void fn_8023B574(void *option) {
         fn_80214A9C(0x1D);
     }
 }
+#pragma dont_inline on
+/* Menu action 0x1e/0x1d: when either list is active, mute it, then put up the
+ * confirm message box for the secondary list and restore the list states. */
+s32 fn_802399DC(s32 arg0) {
+    s32 flag1E = fn_80214A38(0x1e);
+    s32 flag1D = fn_80214A38(0x1d);
+    s32 bodyMsg;
+    s32 result;
 
+    if (flag1E) {
+        fn_80214A9C(0x1e);
+    }
+    if (flag1D) {
+        fn_80214A9C(0x1d);
+    }
+    bodyMsg = fn_80131234(lbl_80340B58);
+    fn_8000DA10();
+    result = fn_8021521C(fn_8000DB34(), bodyMsg, 0);
+    if (flag1D) {
+        fn_80214AF0(0x1d);
+    }
+    if (flag1E) {
+        fn_80214AF0(0x1e);
+    }
+    return result;
+}
+#pragma dont_inline reset
