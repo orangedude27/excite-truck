@@ -2195,7 +2195,7 @@ extern void setCameraProjection(float,float,float), fn_802B86F8(void), fn_802B67
 extern void fn_802B7D4C(void), fn_802B69FC(void), fn_802B7D1C(void), fn_802B7CF0(void);
 extern void fn_8001123C(s32), fn_80011A2C(void);
 #pragma cplusplus on
-extern "C" void fn_802B8848(void) {
+extern "C" void updateDebugViewer(void) {
     // One per-frame update of the "tedash.val" debug viewer: mode input, panel refresh and the mode label.
 #define uiFrame     lbl_8055FA48 /* the "tedash.val" UI object fn_802B8744() creates */
 #define viewMode    lbl_8055FA38 /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
