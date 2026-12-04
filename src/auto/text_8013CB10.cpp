@@ -4634,7 +4634,7 @@ loop_13_done:
 #pragma pop
 
 extern "C" void destroyEntrySetHolder(int, int);
-extern "C" void fn_80144184(void *arg0) {
+extern "C" void releaseZoneMasterResources(void *arg0) {
  class VObj { public: virtual void destroy(int); };
  /* Frees the resource at +0x140 and destroys owned objects at +0x148..+0x160. */
  int resource = *(int*)((char*)arg0+0x140);
