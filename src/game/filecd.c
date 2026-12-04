@@ -291,11 +291,11 @@ extern int DVDGetCurrentDir(char **, char *);
 // Open "path" from the DVD as a FileDisk node taken from the fdo pool, seed its
 // vtable/owner, strip a leading ".\\" or "\", fetch its info block, then seek to
 // end of file. Invalid nodes are released again; always returns 0.
-extern "C" int FileDisk_open(void *owner, char *path) {
+/* Open a DVD path as a FileDisk node from the fdo pool: seed vtable/owner, strip a leading dot-slash or backslash prefix, fetch its info block, then seek to end of file; invalid nodes are released again. Always returns 0. */ extern "C" int FileDisk_open(void *owner, char *path) {
     char pathBuf[0x100];
     FileDisk *disk;
     char *pathStart;
-    int dvdResult;
+    int dvdStatus;
     pathStart = path;
     disk = (FileDisk *)((void *(*)(int, void *))FileDisk_allocNode)(sizeof(FileDisk), &fdoPoolName);
     if (disk != 0) {
@@ -308,8 +308,8 @@ extern "C" int FileDisk_open(void *owner, char *path) {
         disk->cursor = 0;
         disk->length = 0;
         strcpy(pathBuf, disk->pathText);
-        dvdResult = DVDGetCurrentDir((char **)&pathBuf, disk->info);
-        disk->valid = (unsigned int)(-dvdResult | dvdResult) >> 31;
+        dvdStatus = DVDGetCurrentDir((char **)&pathBuf, disk->info);
+        disk->valid = (unsigned int)(-dvdStatus | dvdStatus) >> 31;
         if (disk->valid != 0) disk->length = *(int *)(disk->info + 0x34);
     }
     switch (disk->valid) {
