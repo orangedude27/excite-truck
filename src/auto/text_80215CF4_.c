@@ -64,3 +64,4 @@ extern "C" void fn_80215CF4(void) {
         p[2] = zero;
     }
 }
+#pragma pop
