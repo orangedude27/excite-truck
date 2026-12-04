@@ -18,7 +18,7 @@ typedef struct {
 extern Unk801E4E44Vertex lbl_80487578[];
 extern u16 lbl_80487B18[];
 extern Unk801E4E44State lbl_80487C88;
-extern s32 lbl_8055EAA8, lbl_8055EAAC, lbl_8055EAB0;
+extern s32 batchVertexCount, lbl_8055EAAC, lbl_8055EAB0;
 void fn_801E4E44(void);
 
 extern void drawFifoTriangles(s32, s32, s32, s32);
@@ -26,17 +26,17 @@ extern void drawFifoTriangles(s32, s32, s32, s32);
 void fn_801E4E44(void)
 {
   s32 new_var;
-  if (((s32) lbl_8055EAA8) > 2)
+  if (((s32) batchVertexCount) > 2)
   {
     {
       register s32 indexCount asm("r6") = lbl_8055EAAC;
       if (indexCount > 2)
       {
-        fn_802D68C4((s32) (&lbl_80487578), lbl_8055EAA8, (s32) (&lbl_80487B18), indexCount);
+        fn_802D68C4((s32) (&lbl_80487578), batchVertexCount, (s32) (&lbl_80487B18), indexCount);
       }
     }
     {
-      register s32 count asm("r4") = lbl_8055EAA8;
+      register s32 count asm("r4") = batchVertexCount;
       register s32 base asm("r6") = (s32) (&lbl_80487578);
       register s32 source asm("r7");
       register s32 first asm("r5");
@@ -55,7 +55,7 @@ void fn_801E4E44(void)
       secondWord = *((s32 *) (source + 4));
       lastOffset = lastIndex * 0x18;
       last = base + lastOffset;
-      lbl_8055EAA8 = 2;
+      batchVertexCount = 2;
       *((s32 *) (base + 4)) = secondWord;
       *((s32 *) base) = first;
       thirdWord = *((s32 *) (source + 8));
@@ -77,7 +77,7 @@ void fn_801E4E44(void)
 #pragma scheduling on
 /* Begin a mode-1 mesh pass: clear the vertex/index counters, set the mesh mode to 1, and report success. */
 s32 beginMeshPass(void) {
-    lbl_8055EAA8 = 0;
+    batchVertexCount = 0;
     lbl_8055EAAC = 0;
     lbl_8055EAB0 = 1;
     return 1;
@@ -89,14 +89,14 @@ s32 beginMeshPass(void) {
 s32 fn_801E4F3C(s32 color, s32 emitTriangle, f32 x, f32 y, f32 z, f32 u, f32 v) {
     Unk801E4E44Vertex* vertex;
     s32 vertexCount;
-    vertex = &lbl_80487578[lbl_8055EAA8++];
+    vertex = &lbl_80487578[batchVertexCount++];
     vertex->x = x;
     vertex->y = y;
     vertex->z = z;
     vertex->unk_0x10 = u;
     vertex->unk_0x14 = v;
     vertex->unk_0xC = color;
-    vertexCount = lbl_8055EAA8;
+    vertexCount = batchVertexCount;
     if (emitTriangle && vertexCount > 2) {
         lbl_80487B18[lbl_8055EAAC++] = vertexCount - 3;
         lbl_80487B18[lbl_8055EAAC++] = vertexCount - 2;
@@ -126,7 +126,7 @@ extern f32 lbl_80487C78[];
     y = *(f32 *)((char *)position + 4);
     z = *(f32 *)((char *)position + 8);
     packedColor = ((u32)alpha << 24) | 0x00FFFFFF;
-    lbl_8055EAA8 = zero;
+    batchVertexCount = zero;
     lbl_8055EAAC = zero;
     for (i = 0; i < 60; i++) lbl_80487578[i].unk_0xC = packedColor;
     lbl_80487C78[0] = x;
@@ -149,11 +149,11 @@ void fn_801E5174(f32 arg0, f32 arg1, f32 arg2)
   s32 count;
   s32 index;
   s32 base;
-  if (((lbl_8055EAA8 + 4) > 60) || ((lbl_8055EAAC + 6) > 174))
+  if (((batchVertexCount + 4) > 60) || ((lbl_8055EAAC + 6) > 174))
   {
     fn_801E4E44();
   }
-  count = (base = lbl_8055EAA8) + 3;
+  count = (base = batchVertexCount) + 3;
   {
     f32 c0 = center[count * 0];
     f32 c1 = center[1];
@@ -180,7 +180,7 @@ void fn_801E5174(f32 arg0, f32 arg1, f32 arg2)
     *((u16 *) ((((u8 *) vertices) + 0x5a0) + ((index + 2) * 2))) = count - 1;
     lbl_8055EAAC = (((((((index & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) + (((3 & 0xFFFFu) & 0xFFFFu) & 0xFFFFu);
   }
-  lbl_8055EAA8 = count - (-1);
+  batchVertexCount = count - (-1);
   if ((count + 1) > 2)
   {
     index = lbl_8055EAAC;
@@ -203,7 +203,7 @@ void fn_801E5348(void) {
 #pragma scheduling on
 s32 fn_801E5370(s32 value, s32 lastIndex, f32 scale) {
     /* Begin a mode-3 mesh pass: clear the vertex/index counters, seed the state (value, index limit + 1, scale), and report success. */
-    lbl_8055EAA8 = 0;
+    batchVertexCount = 0;
     lbl_8055EAAC = 0;
     lbl_80487C88.unk_0x2C = value;
     lbl_80487C88.unk_0x28 = 0;
@@ -255,7 +255,7 @@ void fn_801E53A8(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, f32 arg4) {
         }
 
         step = lbl_80562D48 / (f32)n;
-        if (lbl_8055EAA8 + n * 2 + 2 > 60 || lbl_8055EAAC + n * 6 > 174) {
+        if (batchVertexCount + n * 2 + 2 > 60 || lbl_8055EAAC + n * 6 > 174) {
             fn_801E4E44();
         }
 
@@ -274,7 +274,7 @@ void fn_801E53A8(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, f32 arg4) {
         p1y = state->unk_0x10;
         p1z = state->unk_0x14;
 
-        count = lbl_8055EAA8;
+        count = batchVertexCount;
         vtx = &verts[count];
         vtx->x = p0x;
         vtx->y = p0y;
@@ -291,7 +291,7 @@ void fn_801E53A8(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, f32 arg4) {
         vtx->unk_0x14 = lbl_80562D44;
         vtx->unk_0xC = color;
         count++;
-        lbl_8055EAA8 = count;
+        batchVertexCount = count;
 
         index = lbl_8055EAAC;
         prev4 = state->unk_0x24;
@@ -353,7 +353,7 @@ void fn_801E53A8(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, f32 arg4) {
                 lbl_8055EAAC = index;
             }
         }
-        lbl_8055EAA8 = count;
+        batchVertexCount = count;
     }
 
     state->unk_0x20 = arg1[2];
