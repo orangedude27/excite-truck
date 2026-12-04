@@ -14,7 +14,7 @@ public:
     virtual void m6(int);
 };
 #pragma cplusplus off
-// A DVD file node.  One of the 16 slots of the "fdo" pool (fn_802E3EBC) is
+// A DVD file node.  One of the 16 slots of the "fdo" pool (FileDisk_allocNode) is
 // carved into this; the vtable is lbl_8034D130.  This ABI puts the first
 // declared method in slot 0x8 (two leading destructor slots), which is how the
 // offsets below line up with the functions that make up the table.
@@ -77,7 +77,7 @@ extern void OSReport(const char *, ...);
 extern unsigned char fdoPool[0x10 * 0x91];
 extern unsigned int lbl_8055D1B4;
 extern unsigned int lbl_8055D1B8;
-#define fdoPoolName lbl_8055D1B4    /* "fdo": the node pool fn_802E3EBC hands out */
+#define fdoPoolName lbl_8055D1B4    /* "fdo": the node pool FileDisk_allocNode hands out */
 #define dotSlashPrefix lbl_8055D1B8 /* ".\\": path prefix the file layer strips */
 #pragma small_data off
 extern char lbl_8034D130[];
@@ -111,7 +111,7 @@ void fn_802E3EB8(void) {}
 
 #pragma processor 750
 #pragma scheduling invalid_target
-void *fn_802E3EBC(void)
+void *FileDisk_allocNode(void)
 {
   unsigned char *p = fdoPool;
   int stride = 0x91;
@@ -132,7 +132,7 @@ void *fn_802E3EBC(void)
 #pragma scheduling on
 
 #pragma scheduling invalid_target
-/* Release a DVD file node back to the 16-slot "fdo" pool (fn_802E3EBC hands
+/* Release a DVD file node back to the 16-slot "fdo" pool (FileDisk_allocNode hands
  * them out).  The node is the slot base plus one; if it isn't one of our
  * slots, panic with the owner pointer. */
 /* Return a FileDisk node to the fdo pool by clearing its slot's used flag; panic if the pointer is not one of our 16 nodes. */ void FileDisk_freeNode(void *node) {
@@ -203,7 +203,7 @@ int fn_802E4070(void) {
     char *pathName;
     int dvdResult;
     pathName = path;
-    file = (FileDisk *)((void *(*)(int, void *))fn_802E3EBC)(sizeof(FileDisk), &fdoPoolName);
+    file = (FileDisk *)((void *(*)(int, void *))FileDisk_allocNode)(sizeof(FileDisk), &fdoPoolName);
     if (file != 0) {
         *(void **)file = &FileDiskVTable;
         file->owner = owner;
@@ -297,7 +297,7 @@ extern "C" int FileDisk_open(void *owner, char *path) {
     char *pathStart;
     int dvdResult;
     pathStart = path;
-    disk = (FileDisk *)((void *(*)(int, void *))fn_802E3EBC)(sizeof(FileDisk), &fdoPoolName);
+    disk = (FileDisk *)((void *(*)(int, void *))FileDisk_allocNode)(sizeof(FileDisk), &fdoPoolName);
     if (disk != 0) {
         *(void **)disk = &FileDiskVTable;
         disk->owner = owner;
