@@ -350,7 +350,6 @@ struct Obj3910 {
 };
 #pragma scheduling invalid_target
 void fn_801D3910(void *arg0) {
-#pragma scheduling on
     char *p;
     int i;
 
@@ -358,8 +357,8 @@ void fn_801D3910(void *arg0) {
     p = (char *)arg0 + 0x248;
     *(void **)((char *)arg0 + 0x244) = p;
     if (p != 0) {
-        float value = lbl_80562AAC;
-        float zero = lbl_80562AB8;
+        float value = 1.0f;
+        float zero = 0.0f;
         volatile float temp[3];
         void *initialVtable = lbl_80333B98;
 
@@ -393,7 +392,8 @@ void fn_801D3910(void *arg0) {
     }
     fn_80179F94(arg0, *(void **)((char *)arg0 + 0x244));
     *(char *)((char *)arg0 + 0x1E8) = 1;
-    lbl_804421D8[(i = *(int *)&lbl_8055E940)] = arg0;
+    i = *(int *)&lbl_8055E940;
+    lbl_804421D8[i] = arg0;
     *(int *)&lbl_8055E940 = i + 1;
 }
 
