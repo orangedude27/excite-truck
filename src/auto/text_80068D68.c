@@ -111,7 +111,7 @@ typedef struct {
     } u;
 } MX_FRAME;
 extern s32 lbl_805590A0;
-extern void fn_8006B330(void);
+extern void wudInitSub(void);
 extern void l2cu_release_ccb(void *);
 extern void l2cu_send_peer_connect_req(void *);
 extern void *iosAllocAligned(s32, u32, u32);
@@ -2077,7 +2077,7 @@ void fn_80069FE8(void)
                 lbl_8055DC44 = second;
                 BTM_VendorSpecificCommand(0xFC4F, 1, &lbl_8055DC38, (tBTM_VSC_CMPL_CB *)fn_8006AED4);
             } else {
-                fn_8006B330();
+                wudInitSub();
             }
             state = 4;
         } else {
@@ -2631,7 +2631,7 @@ void fn_8006AED4(s32 arg0) {
     struct { s32 length; s32 i; } L;
     u32 header;
     if (arg0 == 0) {
-        fn_8006B330();
+        wudInitSub();
         return;
     }
     L.length = (u8)(lbl_8055DC44 >= 0xFB ? 0xFB : lbl_8055DC44);
@@ -2696,7 +2696,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
         BTM_VendorSpecificCommand(0xFC4C, (u8)(chunk.length + 4), downloadPacket, (tBTM_VSC_CMPL_CB *)WUDiDownloadPatchCallback);
         return;
     }
-    fn_8006B330();
+    wudInitSub();
 }
 
 /* Continuation callback for the Nintendo BT install-patch VSC (0xFC4F): sends the
@@ -2706,14 +2706,14 @@ void fn_8006B26C(tBTM_VSC_CMPL *p_vsc_cmpl) {
     extern u8 lbl_8055DC39; /* sInstallPatchSentCount */
     extern u8 lbl_8055DC3A; /* sInstallPatchTotalCount */
     extern u8 lbl_80313600[]; /* sInstallPatchData */
-    extern void fn_8006B330(void); /* WUDiInstallPatchComplete */
+    extern void wudInitSub(void); /* WUDiInstallPatchComplete */
     s32 count;
     s32 size;
     u8 packet[0x100];
 
     if (p_vsc_cmpl != 0) {
         if (lbl_8055DC3A == lbl_8055DC39) {
-            fn_8006B330();
+            wudInitSub();
             return;
         }
         count = lbl_8055DC3A - lbl_8055DC39;
@@ -2726,10 +2726,10 @@ void fn_8006B26C(tBTM_VSC_CMPL *p_vsc_cmpl) {
         BTM_VendorSpecificCommand(0xFC4F, size + 1, packet, fn_8006B26C);
         return;
     }
-    fn_8006B330();
+    wudInitSub();
 }
 
-void fn_8006B330(void) {
+void wudInitSub(void) {
     /* Configure local BT device state/callbacks and initialize active device entries. */
     extern u8 lbl_80560CF0;
     extern u8 lbl_80560CF1;
