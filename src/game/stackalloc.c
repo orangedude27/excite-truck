@@ -466,29 +466,31 @@ void StackAlloc_copyInt(int arg0, void *arg1, int arg2) {
 
 #pragma push
 #pragma scheduling invalid_target
-/* Initializes the global BoneHandleAlloc stack allocator and its associated bone
- * matrix tables, setting the main table to repeated identity-like 4-float blocks
- * and the tail table to a 3x3 identity diagonal. */
-/* Initialize the global BoneHandleAlloc stack allocator with a 0x19000-byte arena and its three callbacks, then pattern the bone matrix table gBoneMatrixTable and set the tail table gBoneTailMatrix to a 3x3 identity. */ void BoneHandleAlloc_init(void) {
-    void *allocator;
-    void *arena;
+/* Initializes the global BoneHandleAlloc stack allocator: a 0x28-byte StackAlloc
+ * object over a 0x19000-byte "StackAlloc::buf" arena, wired to the Vec3/matrix/int
+ * table-copy callbacks; then fills the 11 entries of gBoneMatrixTable with repeated
+ * {1,0,0,0} 4-float blocks (the two constants are deliberately swapped here) and
+ * sets the tail table gBoneTailMatrix to the 3x3 identity diagonal. */
+void BoneHandleAlloc_init(void) {
+    struct StackAlloc *allocator;
+    unsigned char *arena;
     float *boneMatrix;
     int matrixCount;
     int matrixIndex;
     float oneValue;
     float zeroValue;
     float *tailMatrix;
-    allocator = operatorNew(0x28, bonemgrName);
+    allocator = (struct StackAlloc *)operatorNew(0x28, bonemgrName);
     if (allocator != 0) {
-        arena = (void *)operatorNewArray(0x19000, stackAllocBufName);
-        *(void **)((char *)allocator + 8) = boneHandleAllocName;
-        *(int *)((char *)allocator + 0x10) = 0;
-        *(int *)((char *)allocator + 0xC) = 0x19000;
-        *(void **)((char *)allocator + 4) = arena;
-        *(void **)allocator = StackAlloc_vtable;
-        *(void **)((char *)allocator + 0x14) = (void *)StackAlloc_copyVec3;
-        *(void **)((char *)allocator + 0x18) = (void *)StackAlloc_copyMtx;
-        *(void **)((char *)allocator + 0x1C) = (void *)StackAlloc_copyInt;
+        arena = (unsigned char *)operatorNewArray(0x19000, stackAllocBufName);
+        allocator->name = boneHandleAllocName;
+        allocator->used = 0;
+        allocator->capacity = 0x19000;
+        allocator->buffer = arena;
+        allocator->vtable = StackAlloc_vtable;
+        allocator->copyVec3 = (void *)StackAlloc_copyVec3;
+        allocator->copyMtx = (void *)StackAlloc_copyMtx;
+        allocator->copyInt = (void *)StackAlloc_copyInt;
     }
     boneHandleAlloc = allocator;
     zeroValue = floatOne;
