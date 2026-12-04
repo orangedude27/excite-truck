@@ -115,7 +115,7 @@ extern char lbl_803425B8[];
 extern s32 lbl_80498810[];
 extern s32 lbl_802FA30C[];
 extern u8 lbl_8055FC8C;
-extern char lbl_80342618[];
+extern char sMRollRecordOptionVtable[];
 extern char lbl_803426B0[];
 extern s32 lbl_8055F1F4;
 }
@@ -170,7 +170,7 @@ struct MRollRecordOpt {
     char recordName[0x20];
     s32 result;
     ~MRollRecordOpt() {
-        vtable = lbl_80342618;
+        vtable = sMRollRecordOptionVtable;
         if (records != 0) {
             ((MRollRecordCol *)records)->destroy(1);
         }
@@ -424,7 +424,7 @@ focus1_done:
     }
 }
 #pragma pop
-extern char lbl_80342618[];
+extern char sMRollRecordOptionVtable[];
 /* CodeWarrior deleting-destructor helper: when deleteFlag > 0, free a non-null object via operator delete (fn_80128668), then return the object. */ s32 fn_802407B0(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
@@ -441,12 +441,12 @@ s32 fn_802407F0(s32 object, s32 deleteFlag) {
 }
 
 /* One player's record (truck) choice, built by MRollRecordOption_constructor and destroyed by fn_80240830.
-   Vtable lbl_80342618 sits at +0xC (the shared base covers +0x00..+0x0B: u8 flag,
+   Vtable sMRollRecordOptionVtable sits at +0xC (the shared base covers +0x00..+0x0B: u8 flag,
    s32 id = -1, u8 active).  fn_8023FF1C places two of them, one per player slot
    in g_MRollPlayerSlots (gMRollPlayerSlots). */
 typedef struct MRollRecordOption {
     u8 base[0xC];        /* +0x00: shared non-virtual base */
-    void *vtable;        /* +0x0C: lbl_80342618 */
+    void *vtable;        /* +0x0C: sMRollRecordOptionVtable */
     void *valueSink;     /* +0x10: written with the record's +0x9C field */
     s32 *desiredId;      /* +0x14: id to select, matched against record+0x4 */
     void *ctx;           /* +0x18: selection context (record, index, name) */
@@ -495,7 +495,7 @@ extern "C" void *fn_80240830(MRollRecordOption *self, s32 shouldFree) {
     void *ownedRecords;
     if (self != 0) {
         ownedRecords = self->records;
-        self->vtable = lbl_80342618;
+        self->vtable = sMRollRecordOptionVtable;
         if (ownedRecords != 0) {
             ((RecordCollection *)ownedRecords)->destroy(1);
         }
@@ -506,7 +506,7 @@ extern "C" void *fn_80240830(MRollRecordOption *self, s32 shouldFree) {
     return self;
 }
 #pragma cplusplus reset
-extern char lbl_80342618[];
+extern char sMRollRecordOptionVtable[];
 extern char lbl_803426B0[];
 extern s32 lbl_8055F1F4;
 extern s32 fn_80235380(s32, s32);
@@ -824,7 +824,7 @@ extern "C" void *MRollRecordOption_constructor(void *arg0, s32 arg1, void *arg2,
     self->field04 = -1;
     self->field00 = 0;
     self->field08 = 0;
-    self->vtable = lbl_80342618;
+    self->vtable = sMRollRecordOptionVtable;
     self->field14 = desired;
     self->ctx = (CtxObj_80240BA4 *)arg3;
     self->infoDst = (InfoDstObj_80240BA4 *)arg4;
