@@ -15540,6 +15540,7 @@ found:
 extern char lbl_803173A8[];
 void gap_congestion_ind(u16 cid, u16 congest) {
     u8 *p;
+    u8 *res;
     u16 i;
 
     if (lbl_803C3740[0x28] >= 4) {
@@ -15547,14 +15548,16 @@ void gap_congestion_ind(u16 cid, u16 congest) {
     }
     p = lbl_803C3740 + 0xAC;
     for (i = 0; i < 8; i++, p += 0x60) {
-        if (p[0] != 0 && *(u16 *)(p + 6) == cid)
+        if (p[0] != 0 && *(u16 *)(p + 6) == cid) {
+            res = p;
             goto found;
+        }
     }
-    p = NULL;
+    res = NULL;
 found:
-    if (p != NULL) {
-        ((void (*)(u16, u16))*(void **)(p + 0x20))(
-            *(u16 *)(p + 4), (u16)(0x104 + ((-(s32)congest | (s32)congest) >> 31)));
+    if (res != NULL) {
+        ((void (*)(u16, u16))*(void **)(res + 0x20))(
+            *(u16 *)(res + 4), (u16)(0x104 + ((-(s32)congest | (s32)congest) >> 31)));
     }
 }
 
