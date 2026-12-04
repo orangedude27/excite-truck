@@ -1363,14 +1363,14 @@ extern "C" int fn_800A6048(void) {
     return 0;
 }
 
-extern "C" s32 acquireResourceSlot(void *loader, s32 *outRecord) {
+/* Find a free 0x3C-byte slot (max 26, live count u16 at resourceManagerState+2), load an 8-byte resource via the loader's slot-0 callback into resourceLoadBuffer, copy it into the record, init the record's embedded semaphore spec {1,1,&sem at +0x30}, store the handle at +0x14, set the in-use flag and return the record. */ extern "C" s32 acquireResourceSlot(void *loader, s32 *outRecord) {
     u16 slotIndex;
-    u32 pair;
-    u8 *resource;
-    u8 *entryBase;
+    u32 pairIndex;
+    u8 *loadedResource;
+    u8 *slot;
     u8 *record;
-    u32 params[3];
-    s32 allocResult;
+    u32 semSpec[3];
+    s32 semaphore;
 
     /* Find a free 0x3C-byte slot (count at resourceManagerState+2, max 0x1A), load resource, allocate/init record, mark used, and return it. */
     *outRecord = 0;
@@ -1379,7 +1379,7 @@ extern "C" s32 acquireResourceSlot(void *loader, s32 *outRecord) {
     }
 
     slotIndex = 0;
-    for (pair = 0; pair < 13; pair++) {
+    for (pairIndex = 0; pairIndex < 13; pairIndex++) {
         if ((*(u32 *)(resourceManagerState + (u32)slotIndex * 0x3C + 4) & 1) == 0) {
             break;
         }
@@ -1394,24 +1394,24 @@ extern "C" s32 acquireResourceSlot(void *loader, s32 *outRecord) {
         return 8;
     }
 
-    resource = resourceLoadBuffer + (u32)slotIndex * 8;
+    loadedResource = resourceLoadBuffer + (u32)slotIndex * 8;
     ((s32 (*)(void *, s32))(*(u32 *)loader))(
-        resource, *(s32 *)((u8 *)loader + 4));
+        loadedResource, *(s32 *)((u8 *)loader + 4));
 
-    entryBase = resourceManagerState + (u32)slotIndex * 0x3C;
-    record = entryBase + 4;
-    *(u32 *)(entryBase + 8) = *(u32 *)resource;
-    *(u32 *)(entryBase + 0xC) = *(u32 *)(resource + 4);
-    params[0] = 1;
-    params[1] = 1;
-    params[2] = (u32)(record + 0x30);
+    slot = resourceManagerState + (u32)slotIndex * 0x3C;
+    record = slot + 4;
+    *(u32 *)(slot + 8) = *(u32 *)loadedResource;
+    *(u32 *)(slot + 0xC) = *(u32 *)(loadedResource + 4);
+    semSpec[0] = 1;
+    semSpec[1] = 1;
+    semSpec[2] = (u32)(record + 0x30);
 
-    allocResult = initSemaphore(params);
-    if (allocResult == 0) {
+    semaphore = initSemaphore(semSpec);
+    if (semaphore == 0) {
         return 0x13;
     }
 
-    *(u32 *)(record + 0x14) = allocResult;
+    *(u32 *)(record + 0x14) = semaphore;
     *(u32 *)record |= 1;
     *(u16 *)(resourceManagerState + 2) += 1;
     *outRecord = (s32)record;
