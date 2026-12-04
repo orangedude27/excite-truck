@@ -137,7 +137,6 @@ int fn_802E1804(void *dst, void *src, int count, int outerBytes, int stride)
 }
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
-#pragma optimize_for_size reset
 #pragma optimization_level reset
 /* Initialize a GX texture object with nearest filtering, the same wrap mode on
  * both axes, no mipmaps, and all LOD/bias values zeroed. */
