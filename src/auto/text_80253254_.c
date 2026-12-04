@@ -1501,7 +1501,7 @@ __declspec(section ".sdata") extern char sEmptyString[];
 __declspec(section ".sdata") extern float sExpiredTime;
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void fn_80255928(void *arg0, char *arg1) {
+void CarUIModel_setResourceName(void *arg0, char *arg1) {
     typedef struct {
         char pad0[0x58];
         char name[1];
