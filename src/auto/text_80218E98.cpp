@@ -7609,87 +7609,89 @@ typedef struct MenuDesc {
 } MenuDesc;
 
 #pragma scheduling on
-extern "C" void *fn_8022553C(void *arg0, void *arg1, void *arg2)
+/* Constructs a scrolling text-list widget (a results/credits roller): installs
+ * its vtable, borrows the UI font, clamps the drawn-row count to 1..3, and lays
+ * the row table's rows out rowHeight apart inside [yMin, yMax], wrapping by
+ * loopHeight; the leading rows are placed last so the list starts out full. */
+extern "C" void *fn_8022553C(void *self, void *rowTable, void *setup)
 {
-  u8 *obj = (u8 *) arg0;
+  ScrollList *list = (ScrollList *) self;
   s32 count;
-  register s32 offset;
-  register s32 row;
-  register s32 frame;
-  f32 half;
+  register s32 byteOffset;
+  register s32 rowIndex;
+  register s32 slot;
+  f32 halfLoop;
   f32 value;
-  f32 element;
-  f32 temp_f4;
-  f32 temp_f3;
-  f32 temp_f2;
-  f32 temp_f1;
-  ((void (*)(void *, void *)) fn_80218F80)(arg0, arg2);
-  *((s32 *) (obj + 0x244)) = (s32) arg1;
-  *((void **) obj) = lbl_8033E140;
-  *((s32 *) (obj + 0x248)) = loadFontTexture((s32) lbl_8033DA84);
+  f32 y;
+  f32 halfW;
+  f32 screenH;
+  ((void (*)(void *, void *))Widget_construct)(self, setup);
+  list->rowTable = (ScrollRowTable *)rowTable;
+  *(void **)self = ScrollList_vtable;
+  list->fontRes = (void *)loadFontTexture((s32)UI_FONT_FILE);
   count = 1;
-  if ((*((s32 *) (((u8 *) arg2) + 0x9C))) > count)
+  if (((MenuDesc *)setup)->drawRows > count)
   {
-    count = *((s32 *) (((u8 *) arg2) + 0x9C));
+    count = ((MenuDesc *)setup)->drawRows;
   }
   count = (count < 3) ? (count) : (3);
-  *((s32 *) (obj + 0x24C)) = count;
-  temp_f3 = ((f32) screenWidthPx) / (-2.0f);
-  *((f32 *) (obj + 0x254)) = temp_f3 + ((f32) (*((s32 *) (obj + 4))));
-  temp_f2 = (f32) screenHeightPx;
-  *((f32 *) (obj + 0x258)) = (temp_f2 / 2.0f) - ((f32) (*((s32 *) (obj + 8))));
-  *((f32 *) (obj + 0x25C)) = ((f32) fn_80232B70(*((s32 *) (obj + 0x248)))) + 5.0f;
-  value = (*((f32 *) (obj + 0x25C))) * ((f32) (*((s32 *) ((*((s32 *) (obj + 0x244))) + 8))));
-  half = 0.5f * value;
-  *((f32 *) (obj + 0x260)) = value;
-  *((f32 *) (obj + 0x264)) = (*((f32 *) (obj + 0x258))) + half;
-  *((f32 *) (obj + 0x268)) = (*((f32 *) (obj + 0x258))) - half;
-  frame = 0;
-  *((s32 *) (obj + 0x278)) = fn_8012850C((void *) ((*((s32 *) ((*((s32 *) (obj + 0x244))) + 8))) * 0xC), (const char *) lbl_8033DAEC);
-  count = *((s32 *) ((*((s32 *) (obj + 0x244))) + 0xC));
-  offset = count * 0xC;
-  row = count;
-  while (row < (*((s32 *) ((*((s32 *) (obj + 0x244))) + 8))))
+  list->drawRows = count;
+  halfW = ((f32)screenWidthPx) / (-2.0f);
+  list->x = halfW + ((f32)(list->left));
+  screenH = (f32)screenHeightPx;
+  list->yCenter = (screenH / 2.0f) - ((f32)(list->top));
+  list->rowHeight = ((f32)getFontHeight((s32)list->fontRes)) + 5.0f;
+  value = (list->rowHeight) * ((f32)(list->rowTable->rowCount));
+  halfLoop = 0.5f * value;
+  list->loopHeight = value;
+  list->yMax = (list->yCenter) + halfLoop;
+  list->yMin = (list->yCenter) - halfLoop;
+  slot = 0;
+  list->rows = (ScrollRow *)debugNew((void *)((list->rowTable->rowCount) * 0xC), (const char *)BUTTON_INFO_TAG);
+  count = list->rowTable->topRowCount;
+  byteOffset = count * 0xC;
+  rowIndex = count;
+  while (rowIndex < (list->rowTable->rowCount))
   {
-    *((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset)) = (*((f32 *) (obj + 0x258))) - ((*((f32 *) (obj + 0x25C))) * ((f32) frame));
-    element = *((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset));
-    if (element < (*((f32 *) (obj + 0x268))))
+    ((ScrollRow *)((u8 *)list->rows + byteOffset))->y = (list->yCenter) - ((list->rowHeight) * ((f32)slot));
+    y = ((ScrollRow *)((u8 *)list->rows + byteOffset))->y;
+    if (y < (list->yMin))
     {
-      *((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset)) = element + (*((f32 *) (obj + 0x260)));
+      ((ScrollRow *)((u8 *)list->rows + byteOffset))->y = y + (list->loopHeight);
     }
-    frame++;
-    row++;
-    value = *((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset));
-    *((f32 *) ((((u8 *) (*((s32 *) (obj + 0x278)))) + offset) + 8)) = value;
-    *((f32 *) ((((u8 *) (*((s32 *) (obj + 0x278)))) + offset) + 4)) = value;
-    offset += 0xC;
+    slot++;
+    rowIndex++;
+    value = ((ScrollRow *)((u8 *)list->rows + byteOffset))->y;
+    ((ScrollRow *)((u8 *)list->rows + byteOffset))->toY = value;
+    ((ScrollRow *)((u8 *)list->rows + byteOffset))->fromY = value;
+    byteOffset += 0xC;
   }
 
-  row = 0;
-  offset = 0;
-  while (row < (*((s32 *) ((*((s32 *) (obj + 0x244))) + 0xC))))
+  rowIndex = 0;
+  byteOffset = 0;
+  while (rowIndex < (list->rowTable->topRowCount))
   {
-    *((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset)) = (*((f32 *) (obj + 0x258))) - ((*((f32 *) (obj + 0x25C))) * ((f32) frame));
-    element = *((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset));
-    if (element < (*((f32 *) (obj + 0x268))))
+    ((ScrollRow *)((u8 *)list->rows + byteOffset))->y = (list->yCenter) - ((list->rowHeight) * ((f32)slot));
+    y = ((ScrollRow *)((u8 *)list->rows + byteOffset))->y;
+    if (y < (list->yMin))
     {
-      *((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset)) = element + (*((f32 *) (obj + 0x260)));
+      ((ScrollRow *)((u8 *)list->rows + byteOffset))->y = y + (list->loopHeight);
     }
-    frame++;
-    row++;
-    value = *((f32 *) (((u8 *) (*((s32 *) (obj + 0x278)))) + offset));
-    *((f32 *) ((((u8 *) (*((s32 *) (obj + 0x278)))) + offset) + 8)) = value;
-    *((f32 *) ((((u8 *) (*((s32 *) (obj + 0x278)))) + offset) + 4)) = value;
-    offset += 0xC;
+    slot++;
+    rowIndex++;
+    value = ((ScrollRow *)((u8 *)list->rows + byteOffset))->y;
+    ((ScrollRow *)((u8 *)list->rows + byteOffset))->toY = value;
+    ((ScrollRow *)((u8 *)list->rows + byteOffset))->fromY = value;
+    byteOffset += 0xC;
   }
 
-  *((s32 *) (obj + 0x274)) = 0;
-  *((f32 *) (obj + 0x250)) = fn_8023659C();
-  *((f32 *) (obj + 0x26C)) = 0.0f;
-  *((f32 *) (obj + 0x270)) = fn_8023659C();
-  *((s32 *) (obj + 0x27C)) = 0;
-  *((s32 *) (obj + 0x280)) = fn_80228F40(*((s32 *) (obj + 4)), *((s32 *) (obj + 8)));
-  return arg0;
+  list->scrollDir = 0;
+  list->scrollStart = activeTime();
+  list->fade = 0.0f;
+  list->time = activeTime();
+  list->entry = 0;
+  list->elementId = packGridId(list->left, list->top);
+  return self;
 }
 
 /* Deleting destructor of the scrolling text-list widget fn_8022553C builds (this
