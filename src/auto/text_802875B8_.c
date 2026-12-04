@@ -915,19 +915,20 @@ void fn_802885F0(void)
     struct Pair vecpair;
     s32 last;
   } local[4];
-  s32 j;
-  s32 flag;
-  u8 *currentVector;
-  s32 i;
+  struct Entry *source;
+  s32 ids[4];
+  u8 *current;
+  s32 count;
+  u8 *result;
+  struct Entry *other;
+  s32 *otherId;
   struct Entry *entry;
   s32 *id;
-  u8 *result;
-  s32 count;
-  u8 *current;
-  struct Entry *source;
-  struct Entry *other;
-  s32 ids[4];
-  s32 *otherId;
+  s32 i;
+  s32 i_b;
+  u8 *currentVector;
+  s32 flag;
+  s32 j;
   f32 scale;
   f32 scaleSquared;
   f32 best;
@@ -936,9 +937,9 @@ void fn_802885F0(void)
   count = fn_801E85A4();
   entry = local;
   id = ids;
-  for (i = 0; i < count; i++)
+  for (i_b = 0; i_b < count; i_b++)
   {
-    source = (struct Entry *) fn_801E8718(i);
+    source = (struct Entry *) fn_801E8718(i_b);
     entry->first[0] = source->first[0];
     entry->first[1] = source->first[1];
     entry->first[2] = source->first[2];
@@ -946,7 +947,7 @@ void fn_802885F0(void)
     entry->word8 = source->word8;
     entry->vecpair = source->vecpair;
     entry->last = source->last;
-    *id = fn_801E866C(i);
+    *id = fn_801E866C(i_b);
     entry++;
     id++;
   }
@@ -960,39 +961,27 @@ void fn_802885F0(void)
     scaleSquared = scale * scale;
     distance = PSVECSquareDistance(currentVector, &local[0].vecpair);
     best = distance * scaleSquared;
-    flag = 0;
-    if ((i == ids[0]) && (fn_801E8954(0) != 0))
+    flag = (i != ids[0]) || (fn_801E8954(0) != 0);
+    other = &local[1];
+    otherId = ids + 1;
+    j = 1;
+    while ((flag != 0) && (j < count))
     {
-      flag = 1;
-      other = &local[1];
-      otherId = ids + 1;
-      j = 1;
-      while ((flag != 0) && (j < count))
-      {
-        scale = fn_801E88F0(j);
-        scaleSquared = scale * scale;
-        distance = PSVECSquareDistance(currentVector, &other->vecpair);
-        candidate = distance * scaleSquared;
-        best = (best < candidate) ? (best) : (candidate);
-        flag = 0;
-        if ((i == (*otherId)) && (fn_801E8954(j) != 0))
-        {
-          flag = 1;
-        }
-        other++;
-        otherId++;
-        j++;
-      }
-
+      scale = fn_801E88F0(j);
+      scaleSquared = scale * scale;
+      distance = PSVECSquareDistance(currentVector, &other->vecpair);
+      candidate = distance * scaleSquared;
+      best = (best < candidate) ? (best) : (candidate);
+      flag = (i != (*otherId)) || (fn_801E8954(j) != 0);
+      other++;
+      otherId++;
+      j++;
     }
-    if (flag != 0)
-    {
-      *((s32 *) result) = (s32) current;
-      *(result + 4) = i;
-      *((f32 *) (result + 8)) = best;
-      result[0xC] = flag;
-      result += 0x10;
-    }
+    *((s32 *) result) = (s32) current;
+    *((s32 *) (result + 4)) = i;
+    *((f32 *) (result + 8)) = best;
+    result[0xC] = flag;
+    result += 0x10;
   }
 
   if (source->first || count)
