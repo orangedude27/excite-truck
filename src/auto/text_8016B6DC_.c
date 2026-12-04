@@ -17,7 +17,6 @@ void fn_8016B834(void);
 void fn_8016B8CC(void);
 void __register_global_object(InitObj *, void (*)(void), InitObj *);
 
-#pragma scheduling invalid_target
 void fn_8016B6DC(void) {
     char *base = (char *)lbl_804302E0;
     InitObj *obj;
