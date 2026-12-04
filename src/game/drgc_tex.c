@@ -1129,7 +1129,6 @@ extern float lbl_80565028;
 #pragma paired off
 #pragma paired_single off
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 #pragma unroll off
 void fn_802D94E4(void *arg0, void *arg1, void *arg2, float farg0) {
     struct TexWrap { u8 pad[0x24]; u8 tex; } *t0 = arg0;
@@ -1138,8 +1137,9 @@ void fn_802D94E4(void *arg0, void *arg1, void *arg2, float farg0) {
     unsigned int *dst, *src1, *src2;
     int wrapS, wrapT, count, i;
     unsigned int blend, inv;
+    unsigned int *invs = &inv;
     unsigned int a, b;
-    unsigned int c3, c2, c1, c0;
+    unsigned int c0, c1, c2, c3, out;
     wrapS = GXGetTexObjWrapS(&t0->tex);
     wrapT = GXGetTexObjWrapT(&t0->tex);
     count = (wrapT * wrapS * 16) / 32;
@@ -1153,15 +1153,19 @@ void fn_802D94E4(void *arg0, void *arg1, void *arg2, float farg0) {
         src1++;
         b = *src2;
         src2++;
-        c0 = (a & 255) * inv + (b & 255) * blend;
+        c0 = inv * (a & 255) + (b & 255) * blend;
         a >>= 8;
         b >>= 8;
-        c1 = (a & 255) * inv + (b & 255) * blend;
+        c1 = inv * (a & 255) + (b & 255) * blend;
         a >>= 8;
         b >>= 8;
-        c2 = (a & 255) * inv + (b & 255) * blend;
-        c3 = ((a >> 8) & 255) * inv + ((b >> 8) & 255) * blend;
-        *dst = ((c3 << 16) & 0xFF000000) | ((c2 << 8) & 0xFFFF0000) | (c1 & 0xFFFFFF00) | (c0 >> 8);
+        c2 = inv * (a & 255) + (b & 255) * blend;
+        c3 = inv * ((a >> 8) & 255) + ((b >> 8) & 255) * blend;
+        out = c0 >> 8;
+        out |= c1 & 0xFFFFFF00;
+        out |= (c2 << 8) & 0xFFFF0000;
+        out |= (c3 << 16) & 0xFF000000;
+        *dst = out;
         dst++;
     }
 }
