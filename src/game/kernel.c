@@ -85,7 +85,8 @@ void fn_802E1780(void *arg0, unsigned int arg1, int arg2) {
         }
     }
 }
-#pragma optimization_level 3
+#pragma optimization_level 4
+#pragma optimize_for_size on
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 int fn_802E1804(void *dst, void *src, int count, int outerBytes, int stride)
