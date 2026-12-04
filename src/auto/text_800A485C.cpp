@@ -878,7 +878,7 @@ public:
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern "C" int fn_800A6048();
-extern "C" s32 fn_800A61D0(void *);
+extern "C" s32 releaseResourceSlot(void *);
 s32 fn_800B75C4(void);
 void fn_800C4BD0(void) __attribute__((noreturn));
 extern "C" void fn_80128668(void);
@@ -951,9 +951,9 @@ extern "C" s32 fn_800A5958(void *loader, s32 *outRecord) {
     return result & ((-result | result) >> 31);
 }
 
-/* Wrapper: forward a resource handle to fn_800A61D0, which validates and releases its slot; nonzero means failure. */
+/* Wrapper: forward a resource handle to releaseResourceSlot, which validates and releases its slot; nonzero means failure. */
 extern "C" s32 fn_800A5990(s32 handle) {
-    return fn_800A61D0((void *)handle);
+    return releaseResourceSlot((void *)handle);
 }
 /* Register a handle for loader with the given parameter, store it through outHandle, and return the status code. */
 extern "C" s32 fn_800A5994(void *loader, s32 param, s32 *outHandle) {
@@ -1419,7 +1419,7 @@ extern "C" s32 acquireResourceSlot(void *loader, s32 *outRecord) {
 }
 
 extern "C" s32 fn_800B7FC4(s32);
-extern "C" s32 fn_800A61D0(void *arg0) {
+extern "C" s32 releaseResourceSlot(void *arg0) {
     /* Validate and release a slot entry: return error codes if busy fields are set or fn_800B7FC4 fails, else clear in-use flag and decrement global count at resourceManagerState+2. */
     volatile u32 *flags = (volatile u32 *)arg0;
     if (*(s16 *)((u8 *)arg0 + 0xC) != 0) return 0x10;
