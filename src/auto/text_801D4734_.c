@@ -358,37 +358,39 @@ void *fn_801D4B34(void *object) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void *destroyActionSequence(void *arg0, int arg1) {
+extern "C" void *destroyActionSequence(void *sequence, int deleteFlag) {
     extern char ActionSequenceVtable[], sUnloadSequenceName[];
-    struct Ref { virtual void release(int); };
-    struct ResetFields { char pad[0x30]; int buffer; int count; int capacity; };
+    struct AseElement { virtual void destroy(int); };
+    struct SequenceFields { char pad[0x30]; void **elements; int elementCount; int elementCapacity; };
     char *src;
     int i;
     char *dst;
     int count;
     int offset;
     void **items;
-    Ref *entry;
+    AseElement *entry;
 
-    /* Destructor/cleanup: clear owned refs, reset to "UNLOADED_SEQUENCE", and optionally delete. */
-    if (arg0) {
-        *(void **)arg0 = ActionSequenceVtable;
-        if (*(int *)((char *)arg0 + 4)) {
-            count = *(int *)((char *)arg0 + 0x34);
-            *(int *)((char *)arg0 + 4) = 0;
+    /* ActionSequence destructor (vtable slot +0x8): unload the sequence - release
+       its elements, reset state and name to "UNLOADED_SEQUENCE", clear the element
+       storage, and delete the object when deleteFlag is set. */
+    if (sequence) {
+        *(void **)sequence = ActionSequenceVtable;
+        if (*(int *)((char *)sequence + 4)) {
+            count = *(int *)((char *)sequence + 0x34);
+            *(int *)((char *)sequence + 4) = 0;
             offset = count * 4;
             goto cleanup_check;
 cleanup_body:
-            items = *(void ***)((char *)arg0 + 0x30);
-            entry = (Ref *)items[count];
-            if (count >= 0 && count < *(int *)((char *)arg0 + 0x34)) {
-                if (count != *(int *)((char *)arg0 + 0x34) - 1) {
-                    items[count] = items[*(int *)((char *)arg0 + 0x34) - 1];
+            items = *(void ***)((char *)sequence + 0x30);
+            entry = (AseElement *)items[count];
+            if (count >= 0 && count < *(int *)((char *)sequence + 0x34)) {
+                if (count != *(int *)((char *)sequence + 0x34) - 1) {
+                    items[count] = items[*(int *)((char *)sequence + 0x34) - 1];
                 }
-                *(int *)((char *)arg0 + 0x34) = *(int *)((char *)arg0 + 0x34) - 1;
+                *(int *)((char *)sequence + 0x34) = *(int *)((char *)sequence + 0x34) - 1;
             }
             if (entry) {
-                entry->release(1);
+                entry->destroy(1);
             }
 cleanup_check:
             if (count-- > 0) {
@@ -397,7 +399,7 @@ cleanup_check:
             }
         }
         src = sUnloadSequenceName;
-        dst = (char *)arg0 + 8;
+        dst = (char *)sequence + 8;
         i = 0x14;
         goto copy_body;
 copy_check:
@@ -413,18 +415,18 @@ copy_body:
             goto copy_check;
         }
 copied:
-        if ((int)arg0 + 0x30) {
-            if ((int)arg0 + 0x30) {
-                ((ResetFields *)arg0)->buffer = 0;
-                ((ResetFields *)arg0)->count = 0;
-                ((ResetFields *)arg0)->capacity = 0;
+        if ((int)sequence + 0x30) {
+            if ((int)sequence + 0x30) {
+                ((SequenceFields *)sequence)->elements = 0;
+                ((SequenceFields *)sequence)->elementCount = 0;
+                ((SequenceFields *)sequence)->elementCapacity = 0;
             }
         }
-        if (arg1 > 0) {
-            ((void (*)(void *))fn_80128668)(arg0);
+        if (deleteFlag > 0) {
+            ((void (*)(void *))fn_80128668)(sequence);
         }
     }
-    return arg0;
+    return sequence;
 }
 #pragma cplusplus reset
 #pragma pop
