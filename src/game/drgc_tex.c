@@ -234,43 +234,54 @@ int fn_802D76DC(int texFormat) {
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_802D7780(void *arg0, void *arg1) {
-char *__repair_addr;
-
-    u32 filter = *(u32 *)((u8 *)arg1 + 0x10);
-    u32 opts = *(u32 *)((u8 *)arg1 + 0x18);
-    int wrapS = filter & 1;
-    int wrapT = (filter & 2) != 0;
-    u32 firstMode;
-    u32 transfer;
-    u32 id;
-
-    if ((opts & 2) == 0) {
-        GXInitTexObjFilter((u8 *)arg0 + 0x24, 0, 0);
-        if (*(u8 *)((u8 *)arg0 + 0xCC) != 0)
-            GXInitTexObjFilter((u8 *)arg0 + 0x78, 0, 0);
+void fn_802D7780(const void *arg0, const void *arg1)
+{
+  volatile short filter = *((u32 *) (((u8 *) arg1) + 0x10));
+  u32 opts = *((u32 *) (((u8 *) arg1) + 0x18));
+  int wrapS = filter & 1;
+  int wrapT = (filter & 2) != 0;
+  u32 firstMode;
+  u32 transfer;
+  u32 id;
+  if ((opts & 2) == 0)
+  {
+    GXInitTexObjFilter(((u8 *) arg0) + 0x24, 0, 0);
+    if ((*((u8 *) (((u8 *) arg0) + 0xCC))) != 0)
+    {
+      GXInitTexObjFilter(((u8 *) arg0) + 0x78, 0, 0);
     }
-    GXInitTexObjWrapMode((u8 *)arg0 + 0x24, wrapS, wrapT);
-    if (*(u8 *)((u8 *)arg0 + 0xCC) != 0)
-        GXInitTexObjWrapMode((u8 *)arg0 + 0x78, wrapS, wrapT);
-__repair_addr = (char *)((u8 *)arg1 + 0x14);
-
-
-    firstMode = *(u32 *)(__repair_addr);
-    transfer = *(u32 *)((u8 *)arg1 + 0x0C);
-    *(u32 *)((u8 *)arg0 + 0xDC) = transfer;
-    *(u8 *)((u8 *)arg0 + 0xE4) = *(u8 *)((u8 *)arg1 + 0x1C);
-    *(u32 *)((u8 *)arg0 + 0xE0) = 0;
-    if (firstMode & 1) *(u32 *)((u8 *)arg0 + 0xE0) |= 4;
-    if (*(u32 *)((u8 *)arg1 + 0x14) & 2)
-        *(u32 *)((u8 *)arg0 + 0xE0) |= 2;
-    if (*(u32 *)((u8 *)arg1 + 0x14) == 7)
-        *(u32 *)((u8 *)arg0 + 0xE0) |= 8;
-    if (*(u32 *)((u8 *)arg1 + 0x18) & 4)
-        *(u32 *)((u8 *)arg0 + 0xE0) |= 0x40;
-    id = *(u32 *)arg1;
-    if (fn_802D76DC(id & 0xFF) != 0)
-        *(u32 *)((u8 *)arg0 + 0xE0) |= 0x100;
+  }
+  GXInitTexObjWrapMode(((u8 *) arg0) + 0x24, wrapS, wrapT);
+  if ((*((u8 *) (((u8 *) arg0) + 0xCC))) != 0)
+  {
+    GXInitTexObjWrapMode(((u8 *) arg0) + 0x78, wrapS, wrapT);
+  }
+  firstMode = *((u32 *) (((u8 *) arg1) + 0x14));
+  transfer = *((u32 *) (((u8 *) arg1) + 0x0C));
+  *((u32 *) (((u8 *) arg0) + 0xDC)) = transfer;
+  *((u8 *) (((u8 *) arg0) + 0xE4)) = *((u8 *) (((u8 *) arg1) + 0x1C));
+  *((u32 *) (((u8 *) arg0) + 0xE0)) = 0;
+  if (firstMode & 1)
+  {
+    *((u32 *) (((u8 *) arg0) + 0xE0)) |= 4;
+  }
+  if ((*((u32 *) (((u8 *) arg1) + 0x14))) & 2)
+  {
+    *((u32 *) (((u8 *) arg0) + 0xE0)) |= 2;
+  }
+  if ((*((u32 *) (((u8 *) arg1) + 0x14))) == 7)
+  {
+    *((u32 *) (((u8 *) arg0) + 0xE0)) |= 8;
+  }
+  if ((*((u32 *) (((u8 *) arg1) + 0x18))) & 4)
+  {
+    *((u32 *) (((u8 *) arg0) + 0xE0)) |= 0x40;
+  }
+  id = *((u32 *) arg1);
+  if (fn_802D76DC(id & 0xFF) != 0)
+  {
+    *((u32 *) (((u8 *) arg0) + 0xE0)) |= 0x100;
+  }
 }
 #pragma pop
 
@@ -310,195 +321,237 @@ void fn_802D78D4(void *arg0, void *arg1, unsigned int arg2, unsigned int arg3)
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void *fn_802D7B5C(void *arg0, void *arg1) {
-    char *name = (char *)arg1;
-    int palBytes;
-    int entries;
-    void *obj = arg0;
-    void *texture;
-    int isCi4;
-    int width;
-    int height;
-    char *texData;
-    int count;
-    char *dst;
-    unsigned char ch;
-    int size;
-    unsigned int type;
-    int fmt;
-    type = *(unsigned int *)obj;
-    isCi4 = 1;
-    if (type != 0 && type != 0x40) {
-        isCi4 = 0;
-    }
-    texture = *(void **)((char *)obj + 0x30);
-    switch ((unsigned int)texture) {
+void *fn_802D7B5C(void *arg0, void *arg1)
+{
+  int palBytes;
+  void *obj = arg0;
+  int isCi4;
+  int width;
+  char __repair_width_1;
+  int height;
+  char *texData;
+  int count;
+  char *dst;
+  unsigned char ch;
+  int size;
+  char *name = (char *) arg1;
+  unsigned int type;
+  void *texture;
+  unsigned long long fmt;
+  type = *((unsigned int *) obj);
+  isCi4 = 1;
+  if ((type != 0) && (type != 0x40))
+  {
+    isCi4 = 0;
+  }
+  texture = *((void **) (((char *) obj) + 0x30));
+  switch ((unsigned int) texture)
+  {
     case 0:
-        texture = fn_802D7600(name);
-        break;
+      texture = fn_802D7600(name);
+      break;
+
     default:
-        break;
-    }
-    count = 0x20;
-    dst = (char *)texture;
+      break;
+
+  }
+
+  count = 0x20;
+  dst = (char *) texture;
+  goto copy_char;
+  count_down:
+  count--;
+
+  if (count > 0)
+  {
     goto copy_char;
-count_down:
-    count--;
-    if (count > 0) {
-        goto copy_char;
-    }
-    dst[-1] = 0;
-    goto copied_name;
-copy_char:
-    ch = (unsigned char)*name;
-    name++;
-    *dst = (char)ch;
-    dst++;
-    if ((signed char)ch != 0) {
-        goto count_down;
-    }
-copied_name:
-    entries = 0x100;
-    if (isCi4 != 0) {
-        entries = 0x10;
-    }
-    width = *(int *)(*(char **)((char *)obj + 0x2C));
-    fn_801282EC(0x20);
-    palBytes = entries * 2;
-    *(void **)((char *)texture + 0x70) = fn_8012850C((void *)palBytes, lbl_8034C4DC);
-    fn_801282EC(0x20);
-    dst = (char *)fn_8012850C((void *)palBytes, lbl_8034C4E8);
-    *(void **)((char *)texture + 0xC4) = dst;
-    *(char *)((char *)texture + 0xCC) = 1;
-    *(int *)((char *)texture + 0xD8) = width;
-    *(int *)((char *)texture + 0x74) = palBytes;
-    fn_802D78D4(*(void **)((char *)texture + 0x70), dst, width, entries);
-    DCFlushRange(*(void **)((char *)texture + 0x70), *(unsigned int *)((char *)texture + 0x74));
-    GXInitTlutObj((char *)texture + 0x64, *(void **)((char *)texture + 0x70), 1, (unsigned short)entries);
-    *(int *)((char *)texture + 0xC8) = palBytes;
-    DCFlushRange(*(void **)((char *)texture + 0xC4), palBytes);
-    GXInitTlutObj((char *)texture + 0xB8, *(void **)((char *)texture + 0xC4), 0, (unsigned short)entries);
-    width = *(int *)((char *)obj + 0x24);
-    height = *(int *)((char *)obj + 0x28);
-    if (isCi4 == 0) {
-        fmt = 9;
-    } else {
-        fmt = 8;
-    }
-    GXGetTexBufferSize((unsigned short)width, (unsigned short)height, fmt, 0, 1);
-    texData = *(char **)((char *)obj + 0x2C);
-    dst = *(char **)(texData + 4);
-    *(char **)((char *)texture + 0xD0) = dst;
-    size = (width * height) / ((isCi4 != 0) + 1);
-    *(int *)((char *)texture + 0xD4) = size;
-    DCFlushRange(dst, size);
-    if (isCi4 == 0) {
-        fmt = 9;
-    } else {
-        fmt = 8;
-    }
-    GXInitTexObjCI((char *)texture + 0x24, *(void **)(texData + 4),
-                   (unsigned short)width, (unsigned short)height,
-                   fmt, 1, 1, 0, 0);
-    if (isCi4 == 0) {
-        fmt = 9;
-    } else {
-        fmt = 8;
-    }
-    GXInitTexObjCI((char *)texture + 0x78, *(void **)(texData + 4),
-                   (unsigned short)width, (unsigned short)height,
-                   fmt, 1, 1, 0, 1);
-    GXInvalidateTexAll();
-    fn_802D7780(texture, obj);
-    return texture;
+  }
+  dst[-1] = 0;
+  goto copied_name;
+  copy_char:
+  ch = (unsigned char) (*name);
+
+  name++;
+  *dst = (char) ch;
+  dst++;
+  if (((signed char) ch) != 0)
+  {
+    goto count_down;
+  }
+  copied_name:
+  count = 0x100;
+
+  if (isCi4 != 0)
+  {
+    count = 0x10;
+  }
+  width = *((int *) (*((char **) (((char *) obj) + 0x2C))));
+  fn_801282EC(0x20);
+  palBytes = count * 2;
+  *((void **) (((char *) texture) + 0x70)) = fn_8012850C((void *) palBytes, lbl_8034C4DC);
+  fn_801282EC(0x20);
+  dst = (char *) fn_8012850C((void *) palBytes, lbl_8034C4E8);
+  *((void **) (((char *) texture) + 0xC4)) = dst;
+  *((char *) (((char *) texture) + 0xCC)) = 1;
+  *((int *) (((char *) texture) + 0xD8)) = width;
+  *((int *) (((char *) texture) + 0x74)) = palBytes;
+  fn_802D78D4(*((void **) (((char *) texture) + 0x70)), dst, width, count);
+  DCFlushRange(*((void **) (((char *) texture) + 0x70)), *((unsigned int *) (((char *) texture) + 0x74)));
+  GXInitTlutObj(((char *) texture) + 0x64, *((void **) (((char *) texture) + 0x70)), 1, (unsigned short) count);
+  *((int *) (((char *) texture) + 0xC8)) = palBytes;
+  DCFlushRange(*((void **) (((char *) texture) + 0xC4)), palBytes);
+  GXInitTlutObj(((char *) texture) + 0xB8, *((void **) (((char *) texture) + 0xC4)), 0, (unsigned short) count);
+  __repair_width_1 = *((int *) (((char *) obj) + 0x24));
+  height = *((int *) (((char *) obj) + 0x28));
+  if (isCi4 != 0)
+  {
+    fmt = 8;
+  }
+  else
+  {
+    fmt = 9;
+  }
+  GXGetTexBufferSize((unsigned short) __repair_width_1, (unsigned short) height, fmt, 0, 1);
+  texData = *((char **) (((char *) obj) + 0x2C));
+  dst = *((char **) (texData + 4));
+  *((char **) (((char *) texture) + 0xD0)) = dst;
+  size = (__repair_width_1 * height) / ((isCi4 != 0) + 1);
+  *((int *) (((char *) texture) + 0xD4)) = size;
+  DCFlushRange(dst, size);
+  if (isCi4 == 0)
+  {
+    fmt = 9;
+  }
+  else
+  {
+    fmt = 8;
+  }
+  GXInitTexObjCI(((char *) texture) + 0x24, *((void **) (texData + 4)), (unsigned short) __repair_width_1, (unsigned short) height, fmt, 1, 1, 0, 0);
+  if (isCi4 == 0)
+  {
+    fmt = 9;
+  }
+  else
+  {
+    fmt = 8;
+  }
+  GXInitTexObjCI(((char *) texture) + 0x78, *((void **) (texData + 4)), (unsigned short) __repair_width_1, (unsigned short) height, fmt, 1 & 0xFFFFFFFF, 1, 0, 1);
+  GXInvalidateTexAll();
+  fn_802D7780(texture, obj);
+  return texture;
 }
 #pragma pop
 
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void *fn_802D7D98(void *arg0, void *arg1) {
-    void *texture;
-    void *obj = arg0;
-    int format;
-    int width;
-    int height;
-    int count;
-    char *dst;
-    unsigned char ch;
-    int mult;
-    u32 type;
-    unsigned int size;
-    unsigned int lod;
-    char *buf;
-    char *name = (char *)arg1;
-    format = -1;
-    type = *(u32 *)obj;
-    if (type == 0x47 || type == 3) {
-        format = 6;
-    } else if (type == 0x45 || type == 2) {
-        format = 4;
-    } else {
-        Abend_Panic(lbl_8034C4F8);
-    }
-    texture = *(void **)((char *)obj + 0x30);
-    switch ((int)texture) {
-    case 0: goto alloc_texture;
-    default: goto got_texture;
-    }
-alloc_texture:
-    texture = fn_802D7600(name);
-got_texture:
-    dst = (char *)texture;
-    count = 0x20;
+void *fn_802D7D98(void *arg0, void *arg1)
+{
+  void *texture;
+  void *obj = arg0;
+  int format;
+  int width;
+  s32 height;
+  int count;
+  char *dst;
+  unsigned char ch;
+  int mult;
+  u32 type;
+  unsigned int size;
+  unsigned int lod;
+  char *buf;
+  char *name = (char *) arg1;
+  format = -1;
+  type = *((u32 *) obj);
+  if ((type == 0x47) || (type == 3))
+  {
+    format = 6;
+  }
+  else
+    if ((type == 0x45) || (type == 2))
+  {
+    format = 4;
+  }
+  else
+  {
+    Abend_Panic(lbl_8034C4F8);
+  }
+  texture = *((void **) (((char *) obj) + 0x30));
+  switch ((int) texture)
+  {
+    case 0:
+      goto alloc_texture;
+
+    default:
+      goto got_texture;
+
+  }
+
+  alloc_texture:
+  texture = fn_802D7600(name);
+
+  got_texture:
+  dst = (char *) texture;
+
+  count = 0x20;
+  goto copy_char;
+  count_down:
+  count--;
+
+  if (count > 0)
+  {
     goto copy_char;
-count_down:
-    count--;
-    if (count > 0) {
-        goto copy_char;
-    }
-    dst[-1] = 0;
-    goto copied_name;
-copy_char:
-    ch = (unsigned char)*name;
-    name++;
-    *dst = (char)ch;
-    dst++;
-    if ((signed char)ch != 0) {
-        goto count_down;
-    }
-copied_name:
-    *(int *)((char *)texture + 0x70) = 0;
-    width = *(int *)((char *)obj + 0x24);
-    *(int *)((char *)texture + 0xC4) = 0;
-    height = *(int *)((char *)obj + 0x28);
-    *(char *)((char *)texture + 0xCC) = 0;
-    size = GXGetTexBufferSize((unsigned short)width, (unsigned short)height, format, 0, 1);
-    if (*(unsigned int *)((char *)obj + 4) == 3) {
-        fn_801282F4();
-        fn_801282EC(0x80);
-        buf = (char *)fn_801284E8(lbl_8034C528, (int)size);
-        *(char **)((char *)texture + 0xE8) = buf;
-    } else {
-        buf = *(char **)(*(char **)((char *)obj + 0x2C) + 4);
-    }
-    *(char **)((char *)texture + 0xD0) = buf;
-    mult = 2;
-    if (format == 6) {
-        mult = 4;
-    }
-    mult = mult * (width * height);
-    *(int *)((char *)texture + 0xD4) = mult;
-    DCFlushRange(*(void **)((char *)texture + 0xD0), mult);
-    mult = *(int *)((char *)obj + 0x20);
-    lod = (unsigned int)((((mult ^ 2) >> 1) - ((mult ^ 2) & mult))) >> 31;
-    GXInitTexObj((char *)texture + 0x24, buf, (unsigned short)width, (unsigned short)height, format, 1, 1, lod);
-    if (lod != 0) {
-        GXInitTexObjLOD((char *)((unsigned int)texture + 0x24), 5, 1, lbl_80565018, (float)(*(int *)((char *)obj + 0x20) - 1), lbl_8056501C, 1, 1, 0);
-    }
-    GXInvalidateTexAll();
-    fn_802D7780(texture, obj);
-    return texture;
+  }
+  dst[-1] = 0;
+  goto copied_name;
+  copy_char:
+  ch = (unsigned char) (*name);
+
+  name++;
+  *dst = (char) ch;
+  dst++;
+  if (((signed char) ch) != 0)
+  {
+    goto count_down;
+  }
+  copied_name:
+  *((int *) (((char *) texture) + 0x70)) = 0;
+
+  width = *((int *) (((char *) obj) + 0x24));
+  *((int *) (((char *) texture) + 0xC4)) = 0;
+  *((char *) (((char *) texture) + 0xCC)) = 0;
+  height = *((int *) (((char *) obj) + 0x28));
+  size = GXGetTexBufferSize((unsigned short) width, (unsigned short) height, format, 0, 1);
+  if ((*((unsigned int *) (((char *) obj) + 4))) == 3)
+  {
+    fn_801282F4();
+    fn_801282EC(0x80);
+    buf = (char *) fn_801284E8(lbl_8034C528, (int) size);
+    *((char **) (((char *) texture) + 0xE8)) = buf;
+  }
+  else
+  {
+    buf = *((char **) ((*((char **) (((char *) obj) + 0x2C))) + 4));
+  }
+  *((char **) (((char *) texture) + 0xD0)) = buf;
+  mult = 2;
+  if (format == 6)
+  {
+    mult = 4;
+  }
+  mult = (mult & 0xFFFF) * (width * height);
+  *((int *) (((char *) texture) + 0xD4)) = mult;
+  DCFlushRange(*((void **) (((char *) texture) + 0xD0)), mult);
+  mult = *((int *) (((char *) obj) + 0x20));
+  lod = ((unsigned int) ((((char) (mult ^ 2)) >> 1) - (((long) (mult ^ 2)) & mult))) >> 31;
+  GXInitTexObj(((char *) texture) + 0x24, buf, (unsigned short) width, (unsigned short) height, format, 1, 1, lod);
+  if (lod != 0)
+  {
+    GXInitTexObjLOD((char *) (((unsigned int) texture) + 0x24), 5, 1, lbl_80565018, (float) ((*((int *) (((char *) obj) + 0x20))) - 1), lbl_8056501C, 1, 1, 0);
+  }
+  GXInvalidateTexAll();
+  fn_802D7780(texture, obj);
+  return texture;
 }
 
 extern int stricmp(const char *, const char *);
@@ -788,22 +841,22 @@ extern void fn_802D81C4(void *, int);
 extern void prepareC8TextureForGx(void *, int);
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_802D8DCC(void * __restrict arg0, int arg1) {
+void fn_802D8DCC(void *arg0, int arg1) {
  unsigned char *p = *(unsigned char **)((char *)arg0 + 0x2C);
  unsigned char t;
  unsigned int kind;
- t=p[0]; p[0]=p[3]; p[3]=t;
- t=p[1]; p[1]=p[2]; p[2]=t;
- if (*(int *)(p+0) != 0) *(unsigned char **)(p+0) = p + *(int *)(p+0);
- t=p[4]; p[4]=p[7]; p[7]=t;
- t=p[5]; p[5]=p[6]; p[6]=t;
- if (*(int *)(p+4) != 0) *(unsigned char **)(p+4) = p + *(int *)(p+4);
- t=p[8]; p[8]=p[11]; p[11]=t;
- t=p[9]; p[9]=p[10]; p[10]=t;
- if (*(int *)(p+8) != 0) *(unsigned char **)(p+8) = p + *(int *)(p+8);
- kind=*(unsigned int *)arg0;
- if (kind == 0x40 || kind == 0) fn_802D81C4(arg0,arg1);
- else if (kind == 0x41 || kind == 1) prepareC8TextureForGx(arg0,arg1);
+t=p[0]; p[0]=p[3]; p[3]=t;
+t=p[1]; (*(unsigned char **)((char *)arg0 + 0x2C))[1]=p[2]; p[2]=t;
+if (*(int *)(p+0) != 0) *(unsigned char **)(p+0) = p + *(int *)(p+0);
+t=p[4]; p[4]=p[7]; p[7]=t;
+t=p[5]; p[5]=p[6]; p[6]=t;
+if (*(int *)(p+4) != 0) *(unsigned char **)(p+4) = p + *(int *)(p+4);
+t=p[8]; p[8]=p[11]; p[11]=t;
+t=p[9]; p[9]=p[10]; p[10]=t;
+if (*(int *)(p+8) != 0) *(unsigned char **)(p+8) = p + *(int *)(p+8);
+kind=*(unsigned int *)arg0;
+if (kind == 0x40 || kind == 0) fn_802D81C4(arg0,arg1);
+else if (kind == 0x41 || kind == 1) fn_802D86BC(arg0,arg1);
 }
 extern void *fn_802D7B5C(void *, void *);
 extern void *fn_802D7FA0(void *, void *);
@@ -1221,7 +1274,7 @@ extern double lbl_80565020;
 #pragma opt_propagation off
 #pragma push
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
+#pragma scheduling on
 void *fn_802D8C00(void *arg0, void *arg1)
 {
   void *obj;
