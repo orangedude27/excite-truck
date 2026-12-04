@@ -166,7 +166,6 @@ void* fn_8013184C(void) {
     if (lbl_8055E060 == 0) {
         void *tmp = (void*)lbl_8032B64C;
         ((void* volatile*)lbl_8042F53C)[0] = tmp;
-tmp = 0;
         tmp = (void*)lbl_8032B574;
         ((void* volatile*)lbl_8042F53C)[0] = tmp;
         ((void* volatile*)lbl_8042F53C)[5] = 0;
@@ -913,16 +912,17 @@ extern "C" struct Unk80132968Vector fn_80132968(void *arg1, s32 arg2, struct Unk
         virtual void v10();
         virtual struct Unk80132968Vector getVector(s32 key);
     };
-    struct Unk80132968Vector copy;
-    struct Unk80132968Vector value;
     struct Unk80132968Vector result;
+    struct Unk80132968Vector value;
+    struct Unk80132968Vector copy;
     if (((A *)arg1)->hasEntry(arg2)) {
         value = ((A *)arg1)->getVector(arg2);
         result = value;
     } else {
         result = *arg3;
     }
-    return copy = result;
+    copy = result;
+    return *(struct Unk80132968Vector *)&copy;
 }
 #pragma cplusplus off
 
