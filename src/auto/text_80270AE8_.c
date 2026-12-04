@@ -114,7 +114,7 @@ extern int fn_801B526C(void);
 extern void fn_80136414(void *, void *, int);
 extern int fn_801363A0(void *, void *);
 extern void Abend_Log(const char *, ...);
-extern int fn_80272C74(void *, void *, float *, int);
+extern int scoreCameraRegion(void *, void *, float *, int);
 extern int findBestRegion(void *, int);
 /* Zero all four components of vec (a 4-float vector). lbl_80563E78 is 0.0f. */
 void fn_80270AE8(void *vec) {
@@ -419,9 +419,9 @@ int fn_80270EC4(void *arg0, int arg1) {
  *
  * When the table was built with a camera (lbl_8055F564), the point the camera
  * ray hits is worked out first and left in lbl_8055F568, which is what
- * fn_80272C74 scores the regions against.  Every slot of the live table
+ * scoreCameraRegion scores the regions against.  Every slot of the live table
  * lbl_8049F9D8 (stride 0x1C, lbl_8055F554 of them) is then scored once:
- *   - the highest-scoring region fn_80272C74 accepts wins outright
+ *   - the highest-scoring region scoreCameraRegion accepts wins outright
  *     (bestScore / bestIndex);
  *   - otherwise the highest-scoring region that is switched on (its +0x58) is
  *     kept as a fallback (fallbackScore / fallbackIndex);
@@ -465,7 +465,7 @@ int fn_80270EC4(void *arg0, int arg1) {
     p = lbl_8049F9D8;
     for (i = 0; i < lbl_8055F554; p = (char *)p + 0x1C, i++) {
         score = scoreWhenUnscored;
-        if (fn_80272C74(p, subject, &score, group) != 0) {
+        if (scoreCameraRegion(p, subject, &score, group) != 0) {
             if (found == 0 || bestScore < score) {
                 bestScore = score;
                 bestIndex = i;
@@ -1492,7 +1492,7 @@ extern int fn_80272C24(float, float, float, float);
    value lies in either of the slot's period-wrapped ranges. Otherwise score by the
    distance from the region's point past its radius, 1.0 inside and 1/(1+dist) beyond.
    Writes the score to *outScore and returns nonzero when the region is accepted. */
-extern "C" int fn_80272C74(void *regionSlot, void *subject, float *outScore, int group) {
+extern "C" int scoreCameraRegion(void *regionSlot, void *subject, float *outScore, int group) {
     struct CameraManager {
         virtual void slot0() = 0;
         virtual void slot1() = 0;

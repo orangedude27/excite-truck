@@ -23,7 +23,7 @@ extern void fn_80015A20(void *, float *, float, float);
 extern void PSVECCrossProduct(void *, void *, void *);
 extern void PSVECNormalize(void *, void *);
 extern float lbl_802FA788[];
-/* Callback table for the 32-record pool: fn_80273978 (delete), fn_80272C74, fn_80272738. */
+/* Callback table for the 32-record pool: fn_80273978 (delete), scoreCameraRegion, fn_80272738. */
 extern char lbl_80347364[];
 extern char lbl_8049A2C8[];
 extern char lbl_8049F9D8[];
@@ -868,45 +868,77 @@ void fn_802751AC(void *arg0)
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_80275410(void *arg0) {
-    extern float lbl_802FA7A4[], lbl_80564028, lbl_8056402C;
-    extern const float lbl_80563FE8;
-    struct Matrix { int v[12]; };
-    struct Params { float a[7]; };
-    char *self = (char *)arg0;
-    char *state = *(char **)(self+0x140);
-    struct Params params = *(struct Params *)lbl_802FA7A4;
-    float axis[4], input[4], matrix[12];
-    float mag, scale, x, y, z, s, c, t;
-    axis[0] = *(float *)(state+0x2450) + lbl_80563FE8;
-    axis[1] = *(float *)(state+0x2454) + lbl_80564028;
-    axis[2] = *(float *)(state+0x2458) + lbl_8056402C;
-    *(struct Matrix *)(self+0x58) = *(struct Matrix *)(self+0xC0);
-    input[0] = lbl_80564024 * params.a[3];
-    input[1] = lbl_80564024 * params.a[4];
-    input[2] = lbl_80564024 * params.a[5];
-    mag = PSVECMag(input);
-    if (mag > lbl_80564020) {
-        scale = lbl_80563FAC / mag;
-        x = scale * input[0]; y = scale * input[1]; z = scale * input[2];
-        s = (float)sin(mag); c = (float)cos(mag); t = lbl_80563FAC - c;
-        matrix[0] = c + t * (x*x);
-        matrix[1] = y * (t*x) + s*z;
-        matrix[2] = z * (t*x) - s*y;
-        matrix[3] = y * (t*x) - s*z;
-        matrix[4] = c + t * (y*y);
-        matrix[5] = z * (t*y) + s*x;
-        matrix[6] = z * (t*x) + s*y;
-        matrix[7] = z * (t*y) - s*x;
-        matrix[8] = c + t * (z*z);
-    } else {
-        matrix[0]=lbl_80563FAC; matrix[1]=lbl_80563FB0; matrix[2]=lbl_80563FB0;
-        matrix[3]=lbl_80563FB0; matrix[4]=lbl_80563FAC; matrix[5]=lbl_80563FB0;
-        matrix[6]=lbl_80563FB0; matrix[7]=lbl_80563FB0; matrix[8]=lbl_80563FAC;
-    }
-    fn_801BFD34(self+0x7C, axis, self+0xC0);
-    fn_80015B20(self+0x58, matrix, self+0xC0);
-    *(float *)(self+0xBC) = lbl_80564024 * params.a[6];
+void fn_80275410(const void *arg0)
+{
+  extern float lbl_802FA7A4[];
+  extern float lbl_80564028;
+  extern float lbl_8056402C;
+  extern const float lbl_80563FE8;
+  struct Matrix
+  {
+    int v[12];
+  };
+  struct Params
+  {
+    float a[7];
+  };
+  struct Work
+  {
+    float input[3];
+    float ofs[3];
+    Vec dir;
+    struct Params params;
+    float matrix[9];
+    float axis[3];
+  };
+  char *self = (char *) arg0;
+  char *state = *((char **) (((char *) arg0) + 0x140));
+  struct Work w;
+  float scale;
+  float x;
+  float y;
+  float z;
+  float mag;
+  float s;
+  float c;
+  float t;
+  w.dir = *((Vec *) (state + 0x2450));
+  w.params = *((struct Params *) lbl_802FA7A4);
+  *((struct Matrix *) (self + 0x58)) = *((struct Matrix *) (self + 0xC0));
+  w.ofs[0] = lbl_80563FE8;
+  w.ofs[1] = lbl_80564028;
+  w.ofs[2] = lbl_8056402C;
+  w.axis[0] = w.dir.x + w.ofs[0];
+  w.axis[1] = w.dir.y + w.ofs[1];
+  w.axis[2] = w.dir.z + w.ofs[2];
+  w.input[0] = lbl_80564024 * w.params.a[3];
+  w.input[1] = lbl_80564024 * w.params.a[4];
+  w.input[2] = lbl_80564024 * (&w.params)->a[5 & 0xFF];
+  mag = PSVECMag(w.input);
+  if (mag > lbl_80564020)
+  {
+    scale = lbl_80563FAC / mag;
+    x = scale * w.input[0]; y = scale * w.input[1]; z = scale * w.input[2];
+    s = (float) sin(mag); c = (float) cos(mag); t = lbl_80563FAC - c;
+    w.matrix[0] = c + (t * (x * x));
+    w.matrix[1] = (y * (t * x)) + (s * z);
+    w.matrix[2] = (z * (t * x)) - (y * s);
+    w.matrix[3] = (y * (t * x)) - (s * z);
+    w.matrix[4] = c + (t * (y * y));
+    w.matrix[5] = (s * x) + (z * (y * t));
+    w.matrix[6] = (z * (t * x)) + (s * y);
+    w.matrix[7] = (z * (t * y)) - (s * x);
+    w.matrix[8] = c + (t * ((0, z * z)));
+  }
+  else
+  {
+    w.matrix[0] = lbl_80563FAC; w.matrix[1] = lbl_80563FB0; w.matrix[2] = lbl_80563FB0;
+    w.matrix[3] = lbl_80563FB0; w.matrix[4] = lbl_80563FAC; w.matrix[5] = lbl_80563FB0;
+    w.matrix[6] = lbl_80563FB0; w.matrix[7] = lbl_80563FB0; w.matrix[8] = lbl_80563FAC;
+  }
+  fn_801BFD34(self + 0x7C, w.axis, self + 0xC0);
+  fn_80015B20(self + 0x58, w.matrix, self + 0xC0);
+  *((float *) (self + 0xBC)) = w.params.a[6] * lbl_80564024;
 }
 #pragma pop
 
@@ -1060,53 +1092,58 @@ extern double lbl_80564038;
 extern double fn_8002EFB4(float, double);
 extern int fn_801E9E30(void *, float *);
 #pragma processor 750
-void fn_80275B9C(void *arg0, float farg0, float farg1, float farg2) {
-    struct Vec3 { float x, y, z; };
-    struct Vec3 pos;
-    struct Vec3 offset;
-    struct Vec3 temp;
-    struct Vec3 up;
-    char *p = (char *)arg0;
-    float angle;
-    float s;
-    float c;
-    float py;
-    float factor;
-
-    angle = (float)fn_8002EFB4(farg2 * lbl_8055E3C8, 6.2831854820251465);
-    *(float *)(p + 0x15C) = angle;
-    s = farg0 * (float)sin(angle);
-    c = farg0 * (float)cos(*(float *)(p + 0x15C));
-
-    offset.y = lbl_80563FB0;
-    offset.z = s;
-    offset.x = c;
-
-    pos.x = *(float *)(p + 0xE4) + offset.x;
-    pos.y = *(float *)(p + 0xE8) + offset.y;
-    pos.z = *(float *)(p + 0xEC) + offset.z;
-
-    if (fn_801E9E30(p + 0x1EC, (float *)&pos) == 0) {
-        factor = lbl_80563FC4;
-        py = lbl_80563FD8 + lbl_8055F588;
-        pos.y = py;
-        temp.z = pos.z + factor * (*(float *)(p + 0xEC) - pos.z);
-        temp.x = pos.x + factor * (*(float *)(p + 0xE4) - pos.x);
-        temp.y = pos.y + factor * (*(float *)(p + 0xE8) - pos.y);
-        pos.x = temp.x;
-        pos.y = temp.y;
-        pos.z = temp.z;
-    } else {
-        lbl_8055F588 = pos.y;
-    }
-
-    pos.y += farg1;
-    up.x = lbl_80563FB0;
-    up.y = lbl_80563FAC;
-    up.z = lbl_80563FB0;
-
-    fn_8026E850((float *)&pos, (float *)(p + 0xE4), arg0, (float *)&up);
-    *(float *)(p + 0xBC) = lbl_80564040;
+void fn_80275B9C(void *arg0, float farg0, float farg1, float farg2)
+{
+  struct Vec3
+  {
+    float x;
+    float y;
+    float z;
+  };
+  struct Vec3 pos;
+  struct Vec3 offset;
+  struct Vec3 temp;
+  struct Vec3 up;
+  char *p = (char *) arg0;
+  float angle;
+  float s;
+  float c;
+  float py;
+  float factor;
+  angle = (float) fn_8002EFB4(farg2 * lbl_8055E3C8, 6.2831854820251465);
+  *((float *) (p + 0x15C)) = angle;
+  s = farg0 * ((float) sin(angle));
+  c = farg0 * ((float) cos(*((float *) (p + 0x15C))));
+  offset.y = lbl_80563FB0;
+  offset.z = s;
+  offset.x = c;
+  pos.x = (*((float *) (p + 0xE4))) + offset.x;
+  pos.y = (*((float *) (p + 0xE8))) + offset.y;
+  pos.z = (*((float *) (p + 0xEC))) + offset.z;
+  if (fn_801E9E30(p + 0x1EC, (float *) (&pos)) == 0)
+  {
+    float temp2;
+    factor = lbl_80563FC4;
+    py = lbl_80563FD8 + lbl_8055F588;
+    pos.y = py;
+    temp2 = pos.z;
+    temp.z = temp2 + (factor * ((*((float *) (p + 0xEC))) - temp2));
+    temp.y = pos.y + (factor * ((*((float *) (p + 0xE8))) - pos.y));
+    temp.x = pos.x + (factor * ((*((float *) (p + 0xE4))) - ((0, pos.x))));
+    pos.x = temp.x;
+    pos.y = temp.y;
+    pos.z = temp.z;
+  }
+  else
+  {
+    lbl_8055F588 = pos.y;
+  }
+  pos.y += farg1;
+  up.x = lbl_80563FB0;
+  up.y = lbl_80563FAC;
+  up.z = lbl_80563FB0;
+  do { fn_8026E850((float *) (&pos), (float *) (p + 0xE4), arg0, (float *) (&up)); } while (0);
+  *((float *) (p + 0xBC)) = lbl_80564040;
 }
 #pragma push
 #pragma use_lmw_stmw off
