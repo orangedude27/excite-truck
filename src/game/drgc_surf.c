@@ -60,7 +60,7 @@ extern void GXSetArray(u32, void *, u32);
 extern void GXLoadPosMtxImm(void *, u32);
 extern void PSMTXRotTrig(void *, void *, f32, f32, f32);
 extern f32 lbl_80565008;
-extern long fn_802CFF64(long);
+extern long gxAllocDisplayListBuffer(long);
 extern u8 lbl_804D6C44[];
 extern f32 lbl_804C56F0[];
 extern f32 gSurfAngleTable[];
@@ -168,13 +168,13 @@ void drDrawSurfLayout12(struct SurfDraw *surface) {
 }
 #pragma scheduling invalid_target
 void fn_802D4060(void *arg0) {
-    extern s32 fn_802CFF64(s32);
+    extern s32 gxAllocDisplayListBuffer(s32);
     extern f32 lbl_804DB068[];
     extern f32 lbl_80564FF0;
     register void *object = arg0;
     register volatile u8 *src = *(u8 **)((u8 *)object + 0x20);
     register s32 count = *(s32 *)((u8 *)object + 0x1C);
-    f32 *base = (f32 *)(u32)fn_802CFF64(count * 12);
+    f32 *base = (f32 *)(u32)gxAllocDisplayListBuffer(count * 12);
     s32 i;
     if (base == 0) return;
     {
@@ -245,13 +245,13 @@ void drDrawSurfLayout14(struct SurfDraw *surface) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 void fn_802D42E4(void *arg0) {
-    extern s32 fn_802CFF64(s32);
+    extern s32 gxAllocDisplayListBuffer(s32);
     extern f32 lbl_804DB068[];
     extern f32 lbl_80564FF0;
     register void *object = arg0;
     register volatile u8 *src = *(u8 **)((u8 *)object + 0x20);
     register s32 count = *(s32 *)((u8 *)object + 0x1C);
-    f32 *base = (f32 *)(u32)fn_802CFF64(count * 12);
+    f32 *base = (f32 *)(u32)gxAllocDisplayListBuffer(count * 12);
     s32 i;
     if (base == 0) {
         drDrawSurfLayout14(object);
@@ -299,11 +299,11 @@ void fn_802D42E4(void *arg0) {
 #pragma opt_propagation off
 void fn_802D4458(void *arg0) {
     extern f32 lbl_804DB068[];
-    extern s32 fn_802CFF64(s32);
+    extern s32 gxAllocDisplayListBuffer(s32);
     register void *object = arg0;
     register volatile u8 *src = *(u8 **)((u8 *)object + 0x20);
     register long count = *(s32 *)((u8 *)object + 0x1C);
-    register f32 *base = (f32 *)fn_802CFF64(count * 12);
+    register f32 *base = (f32 *)gxAllocDisplayListBuffer(count * 12);
     s32 i;
     if (!base) return;
     {
@@ -345,14 +345,14 @@ void fn_802D4458(void *arg0) {
     /* Source vertices of this layout: a position plus how far along lbl_804C56F0
        (the renderer's shared normalized offset direction) to push it. */
     struct WeightedPos { f32 x, y, z, weight; };
-    extern s32 fn_802CFF64(s32);
+    extern s32 gxAllocDisplayListBuffer(s32);
     extern u8 lbl_804CEC3C[];
     extern f32 lbl_804C56F0[];
     register void *object = surface;
     register struct WeightedPos *src = ((struct SurfDraw *)object)->positions;
     register s32 count = ((struct SurfDraw *)object)->vertexCount;
     /* Fresh position array for this frame's vertices, 12 bytes each. */
-    f32 *newPositions = (f32 *)(u32)fn_802CFF64(count * 12);
+    f32 *newPositions = (f32 *)(u32)gxAllocDisplayListBuffer(count * 12);
     s32 queueIndex;
     s32 didQueue;
     f32 *dest;
@@ -405,7 +405,7 @@ void fn_802D479C(const void *arg0)
   s32 count = *((s32 *) (((u8 *) arg0) + 0x1C));
   u8 *src = *((u8 **) (((u8 *) arg0) + 0x20));
   f32 b[3];
-  f32 *base = (f32 *) fn_802CFF64(count * 12);
+  f32 *base = (f32 *) gxAllocDisplayListBuffer(count * 12);
   s32 i;
   u8 *vertex;
   f32 *out;
@@ -461,7 +461,7 @@ void fn_802D4988(void *arg0) {
     PSQUATMultiply(lbl_804C56C0 + 9, src);
     count = *(s32 *)((u8 *)object + 0x1C);
     gTotalYmorphVerts += count;
-    base = (f32 *)fn_802CFF64(count * 12);
+    base = (f32 *)gxAllocDisplayListBuffer(count * 12);
     if (base) {
         register u8 *cache = lbl_804D2C40;
         index = *(s32 *)(cache + 0x4000);
@@ -518,12 +518,12 @@ void fn_802D4988(void *arg0) {
 #pragma push
 #pragma processor 750
 void fn_802D4C44(void *arg0) {
-    extern s32 fn_802CFF64(s32);
+    extern s32 gxAllocDisplayListBuffer(s32);
     extern f32 lbl_804DB068[];
     register void *object = arg0;
     register u8 *src = *(u8 **)((u8 *)object + 0x20);
     register s32 count = *(s32 *)((u8 *)object + 0x1C);
-    f32 *base = (f32 *)fn_802CFF64(count * 12);
+    f32 *base = (f32 *)gxAllocDisplayListBuffer(count * 12);
     register f32 *out;
     s32 i;
     f32 factor;
@@ -570,14 +570,14 @@ void fn_802D4ECC(void *arg0) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 #pragma opt_common_subs off
-    extern s32 fn_802CFF64(s32);
+    extern s32 gxAllocDisplayListBuffer(s32);
     extern f32 lbl_804DB068[];
     extern f32 lbl_804CA308[];
     extern f32 lbl_80564FF0;
     register void *object = arg0;
     register u8 *src = *(u8 **)((u8 *)object + 0x20);
     register s32 count = *(s32 *)((u8 *)object + 0x1C);
-    f32 *base = (f32 *)(u32)fn_802CFF64(count * 12);
+    f32 *base = (f32 *)(u32)gxAllocDisplayListBuffer(count * 12);
     s32 i;
     volatile f32 sp8, spc, sp10;
 
@@ -620,7 +620,7 @@ void fn_802D50B4(void *arg0) {
     register u8 *src = *(u8 **)((u8 *)arg0 + 0x20);
     register s32 count = *(s32 *)((u8 *)arg0 + 0x1C);
     register void *object = arg0;
-    f32 *base = (f32 *)fn_802CFF64(count * 12);
+    f32 *base = (f32 *)gxAllocDisplayListBuffer(count * 12);
     s32 index;
     s32 cached;
     register s32 i;
@@ -680,12 +680,12 @@ void fn_802D50B4(void *arg0) {
 }
 #pragma pop
 void fn_802D5270(void *arg0) {
-    extern s32 fn_802CFF64(s32);
+    extern s32 gxAllocDisplayListBuffer(s32);
     extern f32 gBoneMatrixTable[];
     extern f32 lbl_80564FF0;
     s32 count = *(s32 *)((u8 *)arg0 + 0x1C);
     u8 *src = *(u8 **)((u8 *)arg0 + 0x20);
-    f32 *dst = (f32 *)fn_802CFF64(count * 12);
+    f32 *dst = (f32 *)gxAllocDisplayListBuffer(count * 12);
 
     if (dst != 0) {
         f32 *out = dst;
@@ -768,20 +768,20 @@ void fn_802D5270(void *arg0) {
 }
 #pragma pop
 
-extern s32 fn_802CFF64(s32);
+extern s32 gxAllocDisplayListBuffer(s32);
 extern f32 lbl_804DB068[];
 extern f32 lbl_80564FF0;
 extern f64 lbl_80564FF8;
 #pragma scheduling invalid_target
 #pragma dont_inline on
 void drDrawSurfPosNormalsMorph(void *arg0) {
-    extern s32 fn_802CFF64(s32);
+    extern s32 gxAllocDisplayListBuffer(s32);
     extern f32 lbl_804DB068[];
     extern f32 lbl_80564FF0;
     register void *object = arg0;
     register u8 *src = *(u8 **)((u8 *)object + 0x20);
     register s32 count = *(s32 *)((u8 *)object + 0x1C);
-    f32 *base = (f32 *)fn_802CFF64(count * 12);
+    f32 *base = (f32 *)gxAllocDisplayListBuffer(count * 12);
     s32 i;
     if (base == 0) {
         drDrawSurfPosNormals(object);
@@ -832,7 +832,7 @@ void fn_802D5838(void *arg0)
   count = *((s32 *) (((u8 *) arg0) + 0x1C));
   src = *((f32 **) (((u8 *) arg0) + 0x20));
   norm = *((f32 **) (((u8 *) arg0) + 0x24));
-  base = (f32 *) fn_802CFF64(count * 12);
+  base = (f32 *) gxAllocDisplayListBuffer(count * 12);
   if (base)
   {
     m = gxGetDefaultLightDirection();
@@ -923,8 +923,8 @@ void fn_802D5ACC(void *surface) {
 #pragma use_lmw_stmw off
 void fn_802D5B8C(void *arg0) {
     s32 count = *(s32 *)((char *)arg0 + 0x1C);
-    u32 *colors = (u32 *)fn_802CFF64(count * 4);
-    f32 *uvs = (f32 *)fn_802CFF64(count * 8);
+    u32 *colors = (u32 *)gxAllocDisplayListBuffer(count * 4);
+    f32 *uvs = (f32 *)gxAllocDisplayListBuffer(count * 8);
     if (colors != 0 && uvs != 0) {
         f32 *pos = *(f32 **)((char *)arg0 + 0x20);
         u32 *srcColor = *(u32 **)((char *)arg0 + 0x24);

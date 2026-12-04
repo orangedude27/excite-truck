@@ -198,7 +198,7 @@ void fn_802DD754(void)
 extern float lbl_8056508C, lbl_80565090, lbl_80565094, lbl_80565098;
 extern float lbl_805650A8, lbl_805650AC, lbl_805650B0, lbl_805650B4;
 extern float lbl_805650B8, lbl_805650BC, lbl_805650C0, lbl_805650C4;
-extern int fn_802CFF64(int);
+extern int gxAllocDisplayListBuffer(int);
 extern void GXSetArray(unsigned int, void *, unsigned int);
 extern void GXBegin(unsigned char, unsigned char, unsigned short);
 extern float lbl_8056508C,lbl_80565090,lbl_80565094,lbl_80565098;
@@ -223,7 +223,7 @@ void fn_802DD898(void *arg0,float farg0,float farg1) {
     color=tempColor | -0x100;
     f31=((*(float *)((char *)box+0x14)-*(float *)((char *)box+0x10))*farg0*lbl_80565094*lbl_80565098)/lbl_805650AC;
     f30=((*(float *)((char *)box+0x1C)-*(float *)((char *)box+0x18))*farg0*lbl_80565094*lbl_80565098)/lbl_805650AC;
-    v=(float *)fn_802CFF64(0x240);
+    v=(float *)gxAllocDisplayListBuffer(0x240);
     i=0;
     t0=lbl_80565090; z=lbl_80565094;
     xh=*(float *)((char *)box+0x4); xl=*(float *)((char *)box+0x0); *(float *)((char *)v+i*24)=xl+(xh-xl)*t0;

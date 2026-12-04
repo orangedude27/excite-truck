@@ -1170,7 +1170,7 @@ void fn_802CFF5C(void* flags) {
 }
 
 /* Bump-allocates size bytes (rounded up to 32) from the GX dynamic-data display-list buffer, wrapping to its start when full. */
-/* Bump-allocate size bytes, rounded up to 32, from the GX dynamic-data display-list buffer; return the previous offset and advance it, wrapping back to the buffer start when the 0x177000-byte capacity would be exceeded. */ int fn_802CFF64(int size) {
+/* Bump-allocate size bytes, rounded up to 32, from the GX dynamic-data display-list buffer; return the previous offset and advance it, wrapping back to the buffer start when the 0x177000-byte capacity would be exceeded. */ int gxAllocDisplayListBuffer(int size) {
     int newOffset;
     int oldOffset = GX_DYNAMIC_OFFSET;
     int alignedSize = (size + 0x1F) & ~0x1F;
@@ -1185,9 +1185,9 @@ void fn_802CFF5C(void* flags) {
 
 #pragma dont_inline on
 /* Allocate `size` bytes from the GX dynamic-data display-list buffer by
- * forwarding to fn_802CFF64. Kept out-of-line so the call is a tail branch. */
+ * forwarding to gxAllocDisplayListBuffer. Kept out-of-line so the call is a tail branch. */
 int fn_802CFFA0(int size) {
-    return fn_802CFF64(size);
+    return gxAllocDisplayListBuffer(size);
 }
 #pragma dont_inline reset
 
@@ -3613,7 +3613,7 @@ extern unsigned long lbl_8055FD94;
 extern unsigned long lbl_8055FDA0;
 extern unsigned char gGxFogState[];
 extern unsigned long gxPackRGBA();
-extern int fn_802CFF64(int);
+extern int gxAllocDisplayListBuffer(int);
 extern unsigned char lbl_8055FD78;
 extern int gTileGridWidth;
 extern int gTileGridHeight;

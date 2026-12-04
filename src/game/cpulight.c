@@ -439,14 +439,15 @@ void fn_802DBDE8(int arg0, void *arg1) {
 
 #pragma scheduling invalid_target
 void fn_802DBE4C(void) {
-    unsigned char one;
+    int i;
     fn_802D0610(0);
     drawFifoTriangles(0, 0, 0, 0);
-    one = 1;
-    GXSetZMode(one, 3, one);
-    GXSetNumChans(one);
-    GXSetChanCtrl(4, 0, one, one, 0, 0, 2);
-    lbl_8055FEB8 = one;
+    for (i = 0; i < 1; i++) {
+        GXSetZMode(1, 3, 1);
+        GXSetNumChans(1);
+        GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
+    }
+    lbl_8055FEB8 = i;
 }
 #pragma scheduling on
 
@@ -747,7 +748,7 @@ extern void fn_802CADD0(int, int);
 extern void GXLoadPosMtxImm(float (*)[4], unsigned int);
 extern void GXCallDisplayList(void *, unsigned int);
 extern void PSMTXScale(float (*)[4], float, float, float);
-extern int fn_802CFF64();
+extern int gxAllocDisplayListBuffer();
 extern void fn_802D0E48(int);
 extern void fn_802D2ED8(int, int);
 extern void fn_802D2F70(int);
@@ -832,8 +833,8 @@ void fn_802DC8B4(void)
   g = lbl_804DB480;
   if ((*((int *) (g + 4))) > 0)
   {
-    colors = (unsigned int *) fn_802CFF64(0x28);
-    coords = (float *) fn_802CFF64(0x50);
+    colors = (unsigned int *) gxAllocDisplayListBuffer(0x28);
+    coords = (float *) gxAllocDisplayListBuffer(0x50);
     if ((colors != 0) && (coords != 0))
     {
       if ((*((unsigned char *) (g + 0x218))) != 0)
@@ -926,7 +927,7 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
     float temp_f30;
     float temp_f29;
     float alpha;
-    unsigned int count;
+    int count;
     unsigned int first;
     unsigned int *dstWords;
     unsigned int *srcWords;
@@ -939,12 +940,12 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
         srcWords = (unsigned int *)input;
         first = srcWords[0];
         dstWords = *(unsigned int **)g;
-        count = *(unsigned int *)(g + 4);
+        count = *(int *)(g + 4);
         *(void **)(g + 0x214) = state;
         dstWords += count * 0xD;
+        dstWords[1] = srcWords[1];
         *(int *)(g + 4) = count + 1;
         dstWords[0] = first;
-        dstWords[1] = srcWords[1];
         dstWords[2] = srcWords[2];
         dstWords[3] = srcWords[3];
         dstWords[4] = srcWords[4];
@@ -957,11 +958,11 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
         dstWords[11] = srcWords[11];
         *(float *)(dstWords + 12) = alpha;
         if (*(int *)(lbl_804DB480 + 4) + 1 > *(int *)(lbl_804DB480 + 8)) {
-            colors = (unsigned int *)fn_802CFF64(0x28);
-            coords = (float *)fn_802CFF64(0x50);
+            colors = (unsigned int *)gxAllocDisplayListBuffer(0x28);
+            coords = (float *)gxAllocDisplayListBuffer(0x50);
             if (colors != 0 && coords != 0) {
                 if (*(unsigned char *)(lbl_804DB480 + 0x218) != 0)
-                    drUpdateDisplayList(*(void **)(lbl_804DB480 + 0x214));
+                    fn_802D6B54(*(void **)(lbl_804DB480 + 0x214));
                 data = ((void *(*)(void *))fn_802DC628)(*(void **)(lbl_804DB480 + 0x214));
                 n = *(int *)(lbl_804DB480 + 4);
                 temp_f29 = lbl_80565040;
@@ -1026,7 +1027,7 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
                 int masked = raw & ((-raw & ~raw) >> 31);
                 if (masked < 0xFF) a = masked;
             }
-            pixel = sampleCpuLightTexelPair(((int)*(float *)((unsigned char *)input + 0x24) / 4) + 0x100,
+            pixel = fn_802DC6AC(((int)*(float *)((unsigned char *)input + 0x24) / 4) + 0x100,
                                 ((int)*(float *)((unsigned char *)input + 0x2C) / 4) + 0x100);
             col.r = (unsigned char)(pixel >> 16);
             col.g = (unsigned char)(pixel >> 8);
@@ -1046,7 +1047,7 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
             matrix[1][2] = lbl_80565048;
             matrix[0][3] = lbl_80565044 + x / scale;
             matrix[1][3] = lbl_80565044 + y / scale;
-            gxLoadTexMtx(0, (int)matrix);
+            fn_802D3D94(0, (int)matrix);
             {
                 fn_802DCAE4_GXColor col;
                 float t = lbl_80565040 * alpha;
@@ -1064,7 +1065,7 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
                 }
                 if ((unsigned char)a != lbl_8055FEA0) {
                     fn_802DCAE4_GXColor color;
-                    color.r = 0xFF; color.g = 0xFF; color.b = 0xFF; color.a = a;
+                    color.a = a; color.b = 0xFF; color.g = 0xFF; color.r = 0xFF;
                     GXSetTevKColor(1, color);
                 }
             }
@@ -1224,5 +1225,5 @@ void CpuLight_DrawIndexedTriangles(LightVtx *__restrict vertices, s32 vertexCoun
  * display-list buffer: the caller passes the byte size (0x6000) in r3, which
  * this thunk forwards to the display-list allocator, whose returned base it
  * passes back as the vertex array. */
-void fn_802DD42C(void) { fn_802CFF64(); }
+void fn_802DD42C(void) { gxAllocDisplayListBuffer(); }
 
