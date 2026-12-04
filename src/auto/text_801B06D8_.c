@@ -1579,7 +1579,7 @@ void updateGreenFlag(void) {
                 resetIndex++;
             }
             if (lbl_8055E691) {
-                fn_801B84F8();
+                activateArenaEventMaster();
             }
         }
     }
