@@ -1049,7 +1049,7 @@ extern float clothSplitNegHalf;
 #pragma processor 750
 #pragma paired reset
 #pragma paired_single reset
-void relaxClothConstraints(void *arg0) {
+void relaxClothConstraints(void *cloth) {
     // Relax one pass of the cloth's distance constraints: for every edge, pull
     // its two grid vertices toward each other in proportion to how far the edge
     // is stretched from its rest length (0.5 / -0.5 split between the two ends).
@@ -1067,9 +1067,9 @@ void relaxClothConstraints(void *arg0) {
     goto check;
 
 loop:
-    edge = (ClothEdge *)(*(unsigned char **)((char *)arg0 + 0x14) + offset);
-    vA = (float *)(*(unsigned char **)((char *)arg0 + 4) + edge->from * 0xC);
-    vB = (float *)(*(unsigned char **)((char *)arg0 + 4) + edge->to * 0xC);
+    edge = (ClothEdge *)(*(unsigned char **)((char *)cloth + 0x14) + offset);
+    vA = (float *)(*(unsigned char **)((char *)cloth + 4) + edge->from * 0xC);
+    vB = (float *)(*(unsigned char **)((char *)cloth + 4) + edge->to * 0xC);
     delta[0] = vB[0] - vA[0];
     delta[1] = vB[1] - vA[1];
     delta[2] = vB[2] - vA[2];
@@ -1085,7 +1085,7 @@ loop:
     vB[1] += delta[1] * (negHalf * stiffness);
     vB[2] += delta[2] * (negHalf * stiffness);
 check:
-    if (i < *(int *)((char *)arg0 + 0x18)) goto loop;
+    if (i < *(int *)((char *)cloth + 0x18)) goto loop;
 }
 #pragma pop
 
