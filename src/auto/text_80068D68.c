@@ -15515,26 +15515,28 @@ psm_found:
 }
 
 void gap_data_ind(u16 cid, void *p_buf) {
+#pragma optimization_level 3
     u8 *conn = lbl_803C3740 + 0xAC;
+    u8 *res;
     u8 i;
 
-    for (i = 0; i < 8; i++) {
-        if (conn[0] != 0) {
-            if (*(u16 *)(conn + 6) == cid)
-                goto found;
+    for (i = 0; i < 8; i++, conn += 0x60) {
+        if (conn[0] != 0 && *(u16 *)(conn + 6) == cid) {
+            res = conn;
+            goto found;
         }
-        conn += 0x60;
     }
-    conn = NULL;
+    res = NULL;
 found:
-    if (conn == NULL) {
+    if (res == NULL) {
         GKI_freebuf(p_buf);
-    } else if (conn[0] == 4) {
-        ((void (*)(u16, u16))*(void **)(conn + 0x20))(*(u16 *)(conn + 4), 0x102);
-        GKI_enqueue((BUFFER_Q *)(conn + 0x14), p_buf);
+    } else if (res[0] == 4) {
+        GKI_enqueue((BUFFER_Q *)(res + 0x14), p_buf);
+        ((void (*)(u16, u16))*(void **)(res + 0x20))(*(u16 *)(res + 4), 0x102);
     } else {
         GKI_freebuf(p_buf);
     }
+#pragma optimization_level 4
 }
 
 extern char lbl_803173A8[];
@@ -26216,8 +26218,8 @@ u8 *sdpu_build_uuid_seq(u8 *out, u32 count, u8 *uuid) {
     u32 i = 0;
     s32 j;
     u16 len;
-    u8 *start;
     u8 *p;
+    u8 *start;
 
     p = out + 1;
     start = p;
