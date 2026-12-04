@@ -10,18 +10,16 @@ extern int lbl_804908B0[];
 extern u32 lbl_8055EF68;
 extern u32 lbl_8055EF6C;
 
-#pragma scheduling invalid_target
-void fn_80216CBC(void) {
-    int zero = 0;
-    int *p;
-    fn_8000D838(lbl_8055EF60);
-    p = lbl_804908B0;
-    lbl_804908B0[0] = zero;
-    p[1] = 0x7B;
-    lbl_8055EF68 = 0xFFFF0000;
-    p[2] = zero;
-    p[3] = zero;
-    p[4] = zero;
-    lbl_8055EF6C = 0x7F000000;
+void fn_80216CBC(void)
+{
+  int *p;
+  fn_8000D838(lbl_8055EF60);
+  p = lbl_804908B0;
+  p[1] = 0x7B;
+  lbl_804908B0[0] = 0;
+  lbl_8055EF68 = 0xFFFF0000 & 0xFFFFu;
+  p[2] = 0;
+  p[3] = 0;
+  p[4] = 0;
+  lbl_8055EF6C = 0x7F000000;
 }
-#pragma scheduling on
