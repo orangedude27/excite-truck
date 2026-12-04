@@ -7843,42 +7843,47 @@ extern "C" void fn_80226570(void *, s32);
 extern "C" s32 fn_8022DBE8(void *);
 extern "C" s32 fn_8022DBFC(void *);
 extern "C" s32 fn_8022DC20(void *);
-extern "C" s32 handleScrollListMessage(void *arg0, s32 arg1) {
-    /* Handles UI/menu input events for this widget: validates the active selection, then
-       dispatches button/action codes (0xD/0x125-0x128) to step/select items, update state and
-       timestamp, or invoke a confirm callback. Returns 1 if handled, 0 otherwise. */
-    void *activeEntry = *(void **)((u8 *)arg0 + 0x27C);
+/* Handles the scroll list widget's menu messages: only while its linked state
+ * object is this instance (or none is linked).  LEFT/RIGHT step the menu group's
+ * selection while the row table is enabled; UP/DOWN step the row table's
+ * selector and move every row one rowHeight (setting the tween direction and
+ * stamping the scroll start); RETURN confirms - it reads the selector's current
+ * tag, runs the row table's optional gate callback and, unless it vetoes,
+ * requests the fade/transition with that tag.  Returns 1 when handled. */
+extern "C" s32 handleScrollListMessage(void *self, s32 message) {
+    ScrollList *list = (ScrollList *)self;
+    void *activeEntry = list->entry;
     s32 result;
-    if (activeEntry != 0 && (s32)*(void **)((u8 *)arg0 + 0x280) != (s32)*(void **)activeEntry)
+    if (activeEntry != 0 && list->elementId != (s32)*(void **)activeEntry)
         return 0;
 
-    switch (arg1) {
-    case 0x127:
-        if (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x244) + 0x18) == 0)
+    switch (message) {
+    case MENU_KEY_RIGHT:
+        if (list->rowTable->enabled == 0)
             goto default_case;
-        fn_80217C4C(*(s32 *)((u8 *)arg0 + 0x2C));
+        fn_80217C4C(*(s32 *)((u8 *)self + 0x2C));
         return 1;
-    case 0x125:
-        if (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x244) + 0x18) == 0)
+    case MENU_KEY_LEFT:
+        if (list->rowTable->enabled == 0)
             goto default_case;
-        fn_80217D84(*(s32 *)((u8 *)arg0 + 0x2C));
+        fn_80217D84(*(s32 *)((u8 *)self + 0x2C));
         return 1;
-    case 0x128:
-        fn_8022DBFC(*(void **)((u8 *)arg0 + 0x244));
-        fn_80226570(arg0, -1);
-        *(s32 *)((u8 *)arg0 + 0x274) = 2;
-        *(f32 *)((u8 *)arg0 + 0x250) = fn_8023659C();
+    case MENU_KEY_DOWN:
+        fn_8022DBFC(list->rowTable);
+        fn_80226570(self, -1);
+        list->scrollDir = 2;
+        list->scrollStart = activeTime();
         return 1;
-    case 0x126:
-        fn_8022DC20(*(void **)((u8 *)arg0 + 0x244));
-        fn_80226570(arg0, 1);
-        *(s32 *)((u8 *)arg0 + 0x274) = 1;
-        *(f32 *)((u8 *)arg0 + 0x250) = fn_8023659C();
+    case MENU_KEY_UP:
+        fn_8022DC20(list->rowTable);
+        fn_80226570(self, 1);
+        list->scrollDir = 1;
+        list->scrollStart = activeTime();
         return 1;
-    case 0xD: {
-        void *obj = *(void **)((u8 *)arg0 + 0x244);
-        s32 (*callback)(void) = *(s32 (**)(void))((u8 *)obj + 0x14);
-        result = fn_8022DBE8(obj);
+    case MENU_KEY_RETURN: {
+        ScrollRowTable *table = list->rowTable;
+        s32 (*callback)(void) = table->callback;
+        result = fn_8022DBE8(table);
         if (callback == 0 || callback() != 0)
             fn_802168BC((void *)(u32)result);
         return 1;
