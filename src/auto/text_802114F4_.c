@@ -21,7 +21,7 @@ struct Root_802114F4 {
 #pragma scheduling invalid_target
 void fn_802114F4(void) {
     struct Object_802114F4 *obj;
-    unsigned int *words = (unsigned int *)lbl_80489C88;
+    volatile unsigned int *words = (volatile unsigned int *)lbl_80489C88;
     unsigned char *base = lbl_80489C88;
     fn_8000D838(lbl_8055EEB0);
     words[0] = 0;
@@ -41,4 +41,3 @@ void fn_802114F4(void) {
     obj->zero = 0;
     __register_global_object((void *)obj, fn_802115AC, base + 0x6630);
 }
-#pragma scheduling on
