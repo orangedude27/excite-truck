@@ -11,7 +11,6 @@ void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-#pragma opt_lifetimes off
 void fn_80144DE0(void) {
     s32 v;
     s32 *p;
