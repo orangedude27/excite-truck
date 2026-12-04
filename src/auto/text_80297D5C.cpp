@@ -1322,7 +1322,7 @@ extern "C" void fn_80299FE0(void *unused, void *strip, float unusedTime) {
     }
 }
 /* The 0x44-byte shadow record shared by the functions below (fn_8029A114,
- * fn_8029A17C, fn_8029A208, fn_8029A4B4, fn_8029A60C):
+ * fn_8029A17C, fn_8029A208, attachVehicleShadow, fn_8029A60C):
  *   +0x00 9 floats  the vehicle's 3x3 orientation, copied from its object record
  *   +0x24 3 floats  the object record's translation (transformShadowAnchor's a[9..11])
  *   +0x30 3 floats  anchor point: the model's bounding-box min corner (a[12..14])
@@ -1374,14 +1374,14 @@ extern "C" void fn_8029A17C(void* arg0) {
     }
 }
 
-extern "C" void fn_8029A4B4(void*, int);
+extern "C" void attachVehicleShadow(void*, int);
 extern "C" void fn_8029A208(void *arg0, int arg1, int arg2) {
     int index;
     unsigned char *entry;
-    /* If arg2 is set and slot +0x40 is free (-1), assign via fn_8029A4B4(arg0,arg1).
+    /* If arg2 is set and slot +0x40 is free (-1), assign via attachVehicleShadow(arg0,arg1).
        If arg2 is clear and arg1 matches +0x3C, release the active +0x40 slot in lbl_8055F7C0. */
     if (arg2 != 0 && *(int *)((char *)arg0 + 0x40) == -1) {
-        fn_8029A4B4(arg0, arg1);
+        attachVehicleShadow(arg0, arg1);
         return;
     }
     if (arg2 == 0 && arg1 == *(int *)((char *)arg0 + 0x3C)) {
@@ -1468,7 +1468,7 @@ extern "C" int lbl_80488648[];     /* up to 8 live vehicle render objects, by ve
 extern "C" float lbl_80564608;     /* 20.0f: life a freshly reserved shadow slot is given */
 #pragma dont_inline off
 #pragma auto_inline off
-extern "C" void fn_8029A4B4(void *shadow, int vehicleIdx) {
+extern "C" void attachVehicleShadow(void *shadow, int vehicleIdx) {
     /* Attach the shadow record `shadow` to the vehicle with index `vehicleIdx`.
      * Copies the vehicle's 3x3 orientation and its translation/anchor pair, then
      * replaces the anchor with the model's bounding-box min corner (the point of
@@ -1684,14 +1684,12 @@ extern "C" void fn_8029A904(void* arg0, int arg1, void* arg2, float farg0, float
     int i;
     unsigned j;
     float dt;
-    register float gravity;
-    double x, y, z;
     float delta[3];
     float pos[3];
     entry = (unsigned char*)arg0 + arg1 * 0x2C;
     if (!((float)fabs(*(float*)((char*)arg2 + 0x58)) <= lbl_80558DC4)) {
         entry[0x28] = 0;
-        *(float*)(entry + 0x24) = lbl_8056459C;
+        *(float*)(((unsigned char*)arg0 + arg1 * 0x2C) + 0x24) = 0.0f;
     }
     if (entry[0x28] != 0 || *(float*)(entry + 0x24) > lbl_8056459C) {
         if (farg1 < lbl_80564610) {
@@ -1703,21 +1701,18 @@ extern "C" void fn_8029A904(void* arg0, int arg1, void* arg2, float farg0, float
             limit = 4;
             if (count < 4) limit = count;
             dt = farg0 / (float)limit;
-            gravity = lbl_80564614;
             for (i = 0; i < limit; i++) {
+                float square;
                 float time = (float)-i * dt;
-                float square = time * time;
+                square = time * time;
                 delta[2] = velocity[2] * time;
                 delta[0] = velocity[0] * time;
-                delta[1] = velocity[1] * time + gravity * square;
-                x = delta[0];
-                y = delta[1];
-                z = delta[2];
+                delta[1] = velocity[1] * time + -0.5f * square;
                 point = (float*)entry;
                 for (j = 0; j < 2; j++, point += 3) {
-                    pos[0] = point[0] + (float)x;
-                    pos[1] = point[1] + (float)y;
-                    pos[2] = point[2] + (float)z;
+                    pos[0] = point[0] + delta[0];
+                    pos[1] = point[1] + delta[1];
+                    pos[2] = point[2] + delta[2];
                     ((void (*)(void*, float*, float*))fn_8028E584)(*(void**)((char*)arg0 + 0x160), pos, velocity);
                 }
             }
