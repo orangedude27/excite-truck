@@ -4497,13 +4497,12 @@ extern "C" void *fn_8021F678(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     s32 count;
     s32 len;
     fn_80218F34(arg0, arg1, arg2, arg1 + arg3, arg2 + arg4, 0);
+    *(void **)arg0 = lbl_8033E878;
     *(s32 *)((u8 *)arg0 + 0x250) = arg5;
-    size = ((arg6 >> 31) ^ arg6) - (arg6 >> 31);
     *(f32 *)((u8 *)arg0 + 0x248) = farg0;
     *(f32 *)((u8 *)arg0 + 0x24C) = farg1;
-    *(void **)arg0 = lbl_8033E878;
     *(u8 *)((u8 *)arg0 + 0x244) = 0;
-    *(s32 *)((u8 *)arg0 + 0x254) = size;
+    *(s32 *)((u8 *)arg0 + 0x254) = (arg6 < 0) ? -arg6 : arg6;
     *(u8 *)((u8 *)arg0 + 0x258) = (u32)arg6 >> 31;
     *(s32 *)((u8 *)arg0 + 0x25C) = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D9B0);
     *(s32 *)((u8 *)arg0 + 0x260) = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D9BC);
