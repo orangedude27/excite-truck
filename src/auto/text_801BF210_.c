@@ -21,27 +21,29 @@ void fn_801BF210(void) {
 }
 
 #pragma scheduling invalid_target
-void *fn_801BF214(void) {
-    extern void *operatorNew(int, void *);
-    extern void fn_8017B0B0(void);
-    extern int fn_801C1BA4(int, int, int, void *, int);
-    extern int lbl_8055A948;
-    extern char lbl_80336A90[];
-    extern char lbl_80437D48[];
-    extern int lbl_8055E7BC;
-    void *p = operatorNew(0x278, &lbl_8055A948);
-    if (p != 0) {
-        int index;
-        fn_8017B0B0();
-        *(char **)p = lbl_80336A90;
-        *(int *)((char *)p + 0x1EC) = 0;
-        *(int *)((char *)p + 0x1F0) = -1;
-        index = lbl_8055E7BC;
-        *(void **)(lbl_80437D48 + index * 4) = p;
-        lbl_8055E7BC = index + 1;
-        *(int *)((char *)p + 0x214) = fn_801C1BA4(4, 6, 2, lbl_80437D48, index + 1);
-    }
-    return p;
+void *fn_801BF214(void)
+{
+  extern void *fn_801284F8(int, void *);
+  extern void fn_8017B0B0(void);
+  extern int fn_801C1BA4(int, int, int, void *, int);
+  extern int lbl_8055A948;
+  extern char lbl_80336A90[];
+  extern char lbl_80437D48[];
+  extern int lbl_8055E7BC;
+  void *p = fn_801284F8(0x278, &lbl_8055A948);
+  if (p != 0)
+  {
+    unsigned int index;
+    fn_8017B0B0();
+    *((char **) p) = lbl_80336A90;
+    *((int *) (((char *) p) + 0x1EC)) = 0;
+    *((int *) (((char *) p) + 0x1F0)) = -1;
+    index = lbl_8055E7BC;
+    *((void **) (lbl_80437D48 + (index * 4))) = p;
+    lbl_8055E7BC = ++index;
+    *((int *) (((char *) p) + 0x214)) = fn_801C1BA4(4, 6, 2, lbl_80437D48, index);
+  }
+  return p;
 }
 
 #pragma push
