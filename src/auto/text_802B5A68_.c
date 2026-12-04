@@ -2189,7 +2189,7 @@ void fn_802B87F4(void) {
 #pragma pop
 extern char gDrawModelFlag;
 extern float lbl_80564CA0, lbl_80564CA4;
-extern char lbl_8034A6C0[];
+extern char strModeButton[];
 extern void fn_802B773C(void), DrawModelInstance(s32), fn_80230B5C(void *), DrawList_loadMatrix(void *);
 extern void setCameraProjection(float,float,float), fn_802B86F8(void), fn_802B676C(void), fn_802B6804(void);
 extern void fn_802B7D4C(void), fn_802B69FC(void), fn_802B7D1C(void), fn_802B7CF0(void);
@@ -2218,7 +2218,7 @@ extern "C" void updateDebugViewer(void) {
         if (viewMode != 2 && viewMode != 3) fn_802B6804();
         switch (viewMode) { case 0: fn_802B7D4C(); break; case 1: fn_802B69FC(); break; case 2: fn_802B7D1C(); break; case 3: fn_802B7CF0(); break; }
         label = fn_802B5B18(viewMode % 4);
-        formatDebugTextEntry(((UiFrame *)uiFrame)->v1(lbl_8034A6C0), (const char *)label);
+        formatDebugTextEntry(((UiFrame *)uiFrame)->v1(strModeButton), (const char *)label);
         ((UiFrame *)uiFrame)->v5();
         fn_8001123C(0); fn_80011A2C();
     }
