@@ -1536,7 +1536,7 @@ void fn_801B235C(void) {
 
 extern s32 sRaceActiveFlag;
 extern f32 lbl_805625DC;
-extern char lbl_80335B94[];
+extern char sDeityGreenFlagMsg[];
 #pragma dont_inline fn_801B146C
 #pragma push
 #pragma processor 750
@@ -1569,7 +1569,7 @@ void updateGreenFlag(void) {
             sGreenFlagDeadline += lbl_805625DC;
         }
         if (sRaceActiveFlag == 1 && currentTime > sGreenFlagDeadline) {
-            Abend_Log(lbl_80335B94);
+            Abend_Log(sDeityGreenFlagMsg);
             sRaceActiveFlag = 0;
             resetIndex = 0;
             resetOffset = 0;
