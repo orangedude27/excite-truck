@@ -119,7 +119,7 @@ int solveMotionCrossingTime(MotionPair *motion, float *out_time, float *out_dist
 }
 #pragma push
 #pragma scheduling on
-float fn_80138DF4(void *arg0) {
+float fn_80138DF4(const void *arg0) {
     const MotionPair *m = (const MotionPair *)arg0;
     float spC;
     float sp8;
