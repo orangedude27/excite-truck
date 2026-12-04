@@ -631,7 +631,7 @@ extern float lbl_80564C78;        /* 0.5f: half-width factor for centered text *
  * state (integer x/y at lbl_804BFF80+4/+8) lies inside the entry's text box. The text
  * width/height come from the UI font metrics; the entry's alignment flags shift the
  * box horizontally (left, right or centered). */
-s32 hitTestDebugTextEntry(const void *entryObj, s32 text) {
+/* Hit test: 1 when the debug-menu cursor (lbl_804BFF80+4/+8) is inside the text entry's alignment-shifted box. */ s32 hitTestDebugTextEntry(const void *entryObj, s32 text) {
     const struct Entry {
         f32 unk0;
         f32 x;
