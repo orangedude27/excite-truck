@@ -328,7 +328,7 @@ s32 fn_80216244(void) {
 #pragma pop
 extern s32 fn_80127A50(void *);
 extern s32 sScreenWidth, sScreenHeight;
-extern f32 lbl_8056347C, lbl_80563480;
+extern f32 sPointerScaleWidth, lbl_80563480;
 extern void fn_80217590(void *,s32,s32), fn_802176D4(void *,s32,s32), fn_8021749C(void *,s32,s32), fn_802175F0(void *,s32,s32), fn_80217734(void *,s32,s32);
 extern void fn_80217834(void *), fn_80217854(void *);
 extern s32 fn_802E47B8(void), fn_802E46F0(void);
@@ -338,7 +338,7 @@ s32 processUiInput(void) {
 
     /* Poll pointer events, scale to screen coords, dispatch to active UI object, then handle key input. */
     if (fn_80127A50(event)) {
-        s32 x = (s32)((lbl_8056347C * (f32)event[1]) / (f32)sScreenWidth);
+        s32 x = (s32)((sPointerScaleWidth * (f32)event[1]) / (f32)sScreenWidth);
         s32 y = (s32)((lbl_80563480 * (f32)event[2]) / (f32)sScreenHeight);
         sPointerScreenX = x;
         sPointerScreenY = y;
