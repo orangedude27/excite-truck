@@ -36,7 +36,7 @@ extern s32 lbl_8055E688;
 extern s32 lbl_8055E66C;
 extern s32 lbl_8055E670;
 extern void *lbl_8055E680;
-extern void *lbl_8055E684; /* base of the deity (AI truck) slot table; one 0x80-byte slot per index */
+extern void *sDeitySlotTable; /* base of the deity (AI truck) slot table; one 0x80-byte slot per index */
 extern f32 lbl_8055E3C8;
 extern f32 sGreenFlagDeadline;
 extern s32 lbl_80435C30[]; /* order table: up to 8 slot indices, sorted by fn_801B11DC (fn_801B1318) */
@@ -376,7 +376,7 @@ extern void fn_801B08FC(void *, void *);
         u32 raw[3]; s32 value; f32 weight; s32 limit;
         u8 request[0x20]; u8 pad[0x20]; s16 marker;
     } scratch;
-    void *slotTable = lbl_8055E684;
+    void *slotTable = sDeitySlotTable;
     SlotObject *slot = (SlotObject *)((u8 *)slotTable + (slotIndex << 7));
     void *metadata;
     bool isPcarResource;
@@ -391,7 +391,7 @@ extern void fn_801B08FC(void *, void *);
     if (fn_801B8928(slotIndex, scratch.request, 0) != 0) goto done;
     if (lbl_8055E68C != 0 &&
         ((RequestValidator *)lbl_8055E68C)->validate(scratch.request, slotIndex,
-            *(s32 *)((u8 *)*(void * volatile *)&lbl_8055E684 + 0x7C), 0) != 0) goto done;
+            *(s32 *)((u8 *)*(void * volatile *)&sDeitySlotTable + 0x7C), 0) != 0) goto done;
     scratch.value = 0;
     scratch.limit = 0x2710;
     scratch.weight = lbl_805625BC;
@@ -430,8 +430,8 @@ extern "C" s32 fn_801B0DF0(s32 arg0) {
         virtual void *d5(void *);
         virtual void *d6(void *);
     };
-    Dummy *slot = (Dummy *)((u8 *)lbl_8055E684 + (arg0 << 7));
-    void *resource = slot->d6(lbl_8055E684);
+    Dummy *slot = (Dummy *)((u8 *)sDeitySlotTable + (arg0 << 7));
+    void *resource = slot->d6(sDeitySlotTable);
     return *(u32 *)((u8 *)resource + 0x10) == 0x50434152;
 }
 #pragma cplusplus reset
@@ -456,7 +456,7 @@ extern "C" s32 fn_801B0E40(s32 slotIndex, s32 *minRank) {
      * with 1. fn_801B2F40(rank - 1) reads the order table (lbl_80435C30) and its
      * result stays in r3 as fn_801B0DF0's slot index -- the cast-call keeps that
      * (a normal call would let the compiler inline the test). */
-    void *slotTable = lbl_8055E684;
+    void *slotTable = sDeitySlotTable;
     DeitySlot *slot = (DeitySlot *)((u8 *)slotTable + (slotIndex << 7));
     void *rankNode;
 
@@ -486,8 +486,8 @@ extern "C" s32 fn_801B0E40(s32 slotIndex, s32 *minRank) {
 #pragma cplusplus reset
 s32 fn_801B0F18(void) {
     /* Return the +0x4C value field of the deity/AI-truck slot selected by
-     * fn_80179630() out of the 0x80-byte-slot table lbl_8055E684. */
-    return *(s32 *)((u8 *)lbl_8055E684 + (fn_80179630() << 7) + 0x4C);
+     * fn_80179630() out of the 0x80-byte-slot table sDeitySlotTable. */
+    return *(s32 *)((u8 *)sDeitySlotTable + (fn_80179630() << 7) + 0x4C);
 }
 
 #pragma dont_inline on
@@ -525,7 +525,7 @@ u32 fn_801B0F48(u32 a, u32 b) {
     State state;
     u32 scratch[3];
     Request request;
-    Item *item = (Item *)((u8 *)lbl_8055E684 + (itemIndex << 7));
+    Item *item = (Item *)((u8 *)sDeitySlotTable + (itemIndex << 7));
     void *result = item->getMetadata();
     bool isResource = *(u32 *)((u8 *)result + 0x10) == 0x50434152;
 
@@ -598,7 +598,7 @@ extern "C" s32 fn_801B1130(s32 slotIndex) {
     matched = 0;
     if (lbl_8055E68C != 0) {
         Dummy *obj = (Dummy *)lbl_8055E68C;
-        if (obj->f3(slotIndex, *(s32 *)((u8 *)lbl_8055E684 + (slotIndex << 7) + 0x7C)) != 0)
+        if (obj->f3(slotIndex, *(s32 *)((u8 *)sDeitySlotTable + (slotIndex << 7) + 0x7C)) != 0)
             matched = 1;
     }
     if (matched == 0) {
@@ -629,7 +629,7 @@ extern "C" s32 fn_801B11DC(const void *aSlotIndex, const void *bSlotIndex) {
     u32 idxA = *(const u32 *)aSlotIndex;
     u32 cutoff = *(u32 *)&lbl_8055E680;
     u32 offA = idxA << 7;
-    void *base = *(void **)&lbl_8055E684;
+    void *base = *(void **)&sDeitySlotTable;
     u32 idxB = *(const u32 *)bSlotIndex;
     u32 offB = idxB << 7;
     DeitySlot *slotA = (DeitySlot *)((u8 *)base + offA);
@@ -675,7 +675,7 @@ extern void qsort(void *, unsigned long, unsigned long, s32 (*)(const void *, co
 void fn_801B1318(void) {
 #define deitySlotOrderTable lbl_80435C30
 #define deitySlotCount sDeitySlotCount
-#define deitySlotBase lbl_8055E684
+#define deitySlotBase sDeitySlotTable
 #define CompareDeitySlotRanks fn_801B11DC
     s32 *p;
     s32 i;
@@ -713,7 +713,7 @@ void fn_801B1390(s32 trackIndex, s32 offset) {
     } else {
         s32 mappedIndex = 0;
         if (currentIndex >= 0 && currentIndex < (s32)sDeitySlotCount) {
-            Dummy *entry = (Dummy *)((u8 *)lbl_8055E684 + (currentIndex << 7));
+            Dummy *entry = (Dummy *)((u8 *)sDeitySlotTable + (currentIndex << 7));
             void *result = entry->d2();
             mappedIndex = *(s32 *)((u8 *)result + 4) - 1;
         }
@@ -882,7 +882,7 @@ extern "C" void fn_801B15A8(s32 arg0, f32 farg0) {
                                 s32 offset, i;
                                 Abend_Log(lbl_80335B04);
                                 for (i = 0, offset = 0; i < (s32)sDeitySlotCount; i++, offset += 0x80) {
-                                    u8 *base = (u8 *)lbl_8055E684;
+                                    u8 *base = (u8 *)sDeitySlotTable;
                                     *(base + offset + 0x78) = one;
                                 }
                             }
@@ -1065,7 +1065,7 @@ extern void fn_80135F4C(void *);
 #pragma push
 #pragma cplusplus on
 extern "C" void fn_801B1A5C(void *arg0) {
-    /* One pass over a 0x80-byte slot of the AI-truck slot table (lbl_8055E684).
+    /* One pass over a 0x80-byte slot of the AI-truck slot table (sDeitySlotTable).
      * The resource manager singleton (fn_80156A40) answers for the slot's index
      * (slot+0x60): its +0x10 method returns the id held by the manager's helper
      * object and its +0x14 method picks one of the configured objects for that
@@ -1314,7 +1314,7 @@ loop_25:
         var_r27 = 0;
         var_r29_2 = 0;
         for (; var_r27 < (s32) sDeitySlotCount; var_r29_2 += 0x80, var_r27++) {
-        G *item = (G *)((u8 *)lbl_8055E684 + var_r29_2);
+        G *item = (G *)((u8 *)sDeitySlotTable + var_r29_2);
         temp_r3_9 = item->f8();
         if ((var_r27 != (s32) M2C_FIELD(arg0, s32 *, 0x60)) && ((u32) (M2C_FIELD(temp_r3_9, s32 *, 0x10) + 0xAFBD0000) == 0x4152U)) {
             temp_r31 = M2C_FIELD(item->f4(), s32 *, 4);
@@ -1406,7 +1406,7 @@ extern "C" void fn_801B2024(void *arg0) {
     sDeitySlotCount = (void *)itemCount;
     lbl_8055E67C = 0;
     poolMemory = operatorNewArray((itemCount << 7) + 0x10, resourceBase + 0x130);
-    lbl_8055E684 =
+    sDeitySlotTable =
         ((void *(*)(s32, void *(*)(void *), void (*)(void), s32, s32))fn_8002F37C)(
             poolMemory, fn_801B21B8, (void (*)(void))fn_801B2118, 0x80, itemCount);
     __AXFXGetLfoSinTable_801769CC();
@@ -1493,11 +1493,11 @@ extern "C" void fn_80139E18(void *);
 #pragma cplusplus on
 extern "C" void fn_801B228C(void) {
     /* Shut down the deity/AI truck subsystem: destroy the 0x80-byte slot pool
-     * (lbl_8055E684) with fn_801B2118, clear the slot base/count, destroy the
+     * (sDeitySlotTable) with fn_801B2118, clear the slot base/count, destroy the
      * primary init object (lbl_8055E68C) via its deleting virtual method, then
      * release the two loaded resource containers (lbl_8055E66C, lbl_8055E670). */
-    fn_8002F6AC(lbl_8055E684, (void (*)(void))fn_801B2118);
-    lbl_8055E684 = 0;
+    fn_8002F6AC(sDeitySlotTable, (void (*)(void))fn_801B2118);
+    sDeitySlotTable = 0;
     sDeitySlotCount = 0;
     if (lbl_8055E68C != 0) {
         if (lbl_8055E68C != 0) {
@@ -1560,7 +1560,7 @@ void updateGreenFlag(void) {
         if (state == 0) {
             fn_801E89F4(1);
             for (entryIndex = 0, entryOffset = 0; entryIndex < (s32)sDeitySlotCount; entryOffset += 0x80, entryIndex++) {
-                entry = (u8 *)lbl_8055E684 + entryOffset;
+                entry = (u8 *)sDeitySlotTable + entryOffset;
                 fn_8018B0D0(*(s32 *)((u8 *)entry + 0x5C), 2);
                 fn_801CB3AC(*(s32 *)((u8 *)entry + 0x60));
             }
@@ -1574,7 +1574,7 @@ void updateGreenFlag(void) {
             resetIndex = 0;
             resetOffset = 0;
             while (resetIndex < (s32)sDeitySlotCount) {
-                *(s32 *)((u8 *)lbl_8055E684 + resetOffset + 0x28) = sRaceActiveFlag;
+                *(s32 *)((u8 *)sDeitySlotTable + resetOffset + 0x28) = sRaceActiveFlag;
                 resetOffset += 0x80;
                 resetIndex++;
             }
@@ -1611,7 +1611,7 @@ void fn_801B24B8(void) {
 first_loop:
     objectIndex = entryPtr[0];
     baseTime = *(volatile s32 *)&lbl_8055E688;
-    object = (u8 *)lbl_8055E684 + (objectIndex << 7);
+    object = (u8 *)sDeitySlotTable + (objectIndex << 7);
     scheduledTime = baseTime - i + 9;
     if (*(u8 *)((u8 *)object + 0x78) == 0)
         *(s32 *)((u8 *)object + 0x74) = scheduledTime;
@@ -1630,7 +1630,7 @@ second_loop:
     {
         s32 queuedIndex = pendingTable->entries[0];
         f32 amount = *(f32 *)((u8 *)pendingTable + 4);
-        object = (u8 *)lbl_8055E684 + (queuedIndex << 7);
+        object = (u8 *)sDeitySlotTable + (queuedIndex << 7);
         fn_801B15A8((s32)object, amount);
     }
     pendingTable = (struct Table *)((u8 *)pendingTable + 8);
@@ -1672,7 +1672,7 @@ extern "C" s32 fn_801B25B0(s32 *arg0, s32 *arg1) {
         virtual void *get();
     };
     register s32 index1 = *arg1, index0 = *arg0;
-    void *base = lbl_8055E684;
+    void *base = sDeitySlotTable;
     First *obj0 = (First *)((u8 *)base + (index0 << 7));
     Second *obj1 = (Second *)((u8 *)base + (index1 << 7));
     void *result0 = obj0->get(index1, base);
@@ -1738,13 +1738,13 @@ extern "C" void fn_801B265C(void) {
     memset(lbl_80435C30, -1, 0x20);
     ((Mgr *)fn_80156A40())->v6();
     for (i = 0, j = 0; i < (s32)sDeitySlotCount; j += 0x80, i++) {
-        fn_801B1A5C((u8 *)lbl_8055E684 + j);
+        fn_801B1A5C((u8 *)sDeitySlotTable + j);
     }
     {
         u8 *obj;
         s32 off, n;
         for (n = 0, off = 0; n < (s32)sDeitySlotCount; off += 0x80, n++) {
-            obj = (u8 *)lbl_8055E684 + off;
+            obj = (u8 *)sDeitySlotTable + off;
             {
                 f32 value = lbl_805625F0;
                 f32 other;
@@ -1766,7 +1766,7 @@ extern "C" void fn_801B265C(void) {
     }
     qsort(order, (unsigned long)sDeitySlotCount, 4, (s32 (*)(const void *, const void *))fn_801B25B0);
     for (i = 0; i < (s32)sDeitySlotCount; i++) {
-        *(s32 *)((u8 *)lbl_8055E684 + (order[i] << 7) + 0x6C) = i;
+        *(s32 *)((u8 *)sDeitySlotTable + (order[i] << 7) + 0x6C) = i;
     }
 }
 #pragma dont_inline on
@@ -1792,10 +1792,10 @@ extern "C" void fn_801B2910(void) {
     fn_801E89F4(0);
     *(s32 *)((u8 *)&lbl_80435BE8 + 0x40) = 0;
     for (i = 0, j = 0; i < (s32)sDeitySlotCount; j += 0x80, i++) {
-        ((Obj *)((u8 *)lbl_8055E684 + j))->v0();
+        ((Obj *)((u8 *)sDeitySlotTable + j))->v0();
     }
     for (i = 0; i < (s32)sDeitySlotCount; i++) {
-        u32 idx = *(s32 *)((u8 *)lbl_8055E684 + (i << 7) + 8) - 1;
+        u32 idx = *(s32 *)((u8 *)sDeitySlotTable + (i << 7) + 8) - 1;
         lbl_80435C30[idx] = i;
     }
     if (lbl_8055E68C != 0) {
@@ -1817,7 +1817,7 @@ extern "C" void fn_801B2910(void) {
     a = 0;
     b = 0;
     for (i = 0; i < (s32)sDeitySlotCount; i++, p++) {
-        u8 *o = (u8 *)lbl_8055E684 + (*p << 7);
+        u8 *o = (u8 *)sDeitySlotTable + (*p << 7);
         if (!(i & 1) && one) {
             *(s32 *)(o + 0x34) = a;
             *(f32 *)(o + 0x38) = f30;
@@ -1900,7 +1900,7 @@ s32 fn_801B2C70(void *outTable) {
     slotOffset = 0;
     while (i < (s32)sDeitySlotCount) {
         i = i + 1;
-        entry->value = *(s32 *)((u8 *)lbl_8055E684 + slotOffset + 8);
+        entry->value = *(s32 *)((u8 *)sDeitySlotTable + slotOffset + 8);
         slotOffset = slotOffset + 0x80;
         entry->unknown8 = zero;
         entry->flag = zero;
@@ -1952,7 +1952,7 @@ extern "C" void fillRaceStateSnapshot(void *raceState) {
     *(void **)((u8 *)raceState + 0x568) = lbl_8055E680;
     deitySlotOffset = 0;
     while (deityIndex < (s32)sDeitySlotCount) {
-        Item *deity = (Item *)((u8 *)lbl_8055E684 + deitySlotOffset);
+        Item *deity = (Item *)((u8 *)sDeitySlotTable + deitySlotOffset);
         void *deityState = deity->getState();
 
         *(u32 *)(standingsRecord + 0x3A0) = *(u32 *)((u8 *)deityState + 0x00);
@@ -1992,7 +1992,7 @@ extern "C" void fillRaceStateSnapshot(void *raceState) {
 #pragma scheduling on
 /* Return the 0x80-byte deity (AI truck) slot at slotIndex from the slot table. */
 void *getDeitySlot(s32 slotIndex) {
-#define sDeitySlotBase lbl_8055E684
+#define sDeitySlotBase sDeitySlotTable
     return (void *)((u8 *)sDeitySlotBase + (slotIndex << 7));
 #undef sDeitySlotBase
 }
@@ -2011,10 +2011,10 @@ void* fn_801B2ED4(void) {
 }
 
 s32 fn_801B2EDC(s32 arg0, s32 arg1) {
-    /* Compute the element at lbl_8055E684 + (arg0 << 7), initialize it via fn_801B179C, and return it. */
+    /* Compute the element at sDeitySlotTable + (arg0 << 7), initialize it via fn_801B179C, and return it. */
     void *var_r31;
 
-    var_r31 = (void *)((u8 *)lbl_8055E684 + (arg0 << 7));
+    var_r31 = (void *)((u8 *)sDeitySlotTable + (arg0 << 7));
     fn_801B179C(var_r31, arg0, arg1);
     return (s32)var_r31;
 }
@@ -2028,7 +2028,7 @@ void* getDeitySlotCount(void) {
 
 u8 fn_801B2F2C(s32 slotIndex) {
     /* Return the +0x79 completion flag of the given AI-truck (deity) slot. */
-#define sDeitySlotBase lbl_8055E684
+#define sDeitySlotBase sDeitySlotTable
     return ((u8 *)sDeitySlotBase)[(slotIndex << 7) + 0x79];
 #undef sDeitySlotBase
 }
@@ -2042,7 +2042,7 @@ s32 fn_801B2F40(s32 rankIndex) {
 }
 
 typedef void (*VFnPtr)(void *);
- #define sDeitySlotBase lbl_8055E684 /* base of the 0x80-byte deity (AI truck) slot table */
+ #define sDeitySlotBase sDeitySlotTable /* base of the 0x80-byte deity (AI truck) slot table */
  #define DEITY_SLOT_RANK 0x6C /* +0x6C: qualifying rank/placement, assigned by the fn_801B25B0 sort */
 
 #pragma cplusplus on
@@ -2063,7 +2063,7 @@ extern f32 fn_801365C4(void *, void *);
 extern double __fabs(double);
 #pragma scheduling on
 f32 fn_801B2F90(s32 arg0, s32 arg1) {
-    void *base = lbl_8055E684;
+    void *base = sDeitySlotTable;
     void *obj0 = (u8 *)base + (arg0 << 7);
     void *obj1 = (u8 *)base + (arg1 << 7);
     void *first;
@@ -2134,13 +2134,13 @@ extern void fn_801B196C(s32, s32);
 #pragma dont_inline on
 /* Update the deity (AI truck) in the 0x80-byte slot at slotIndex, forwarding arg1/arg2 to its position renderer. */
 void fn_801B30C0(s32 slotIndex, s32 arg1, s32 arg2) {
-    fn_801B18B8((void *)((u8 *)lbl_8055E684 + (slotIndex << 7)), arg1, arg2);
+    fn_801B18B8((void *)((u8 *)sDeitySlotTable + (slotIndex << 7)), arg1, arg2);
 }
 #pragma dont_inline reset
 /* Run one processing pass over the 0x80-byte AI-truck (deity) slot at
-   `slotIndex` in the slot table based at lbl_8055E684. */
+   `slotIndex` in the slot table based at sDeitySlotTable. */
 void fn_801B30D0(s32 slotIndex) {
-    fn_801B196C((s32)((u8 *)lbl_8055E684 + (slotIndex << 7)), (s32)lbl_8055E684);
+    fn_801B196C((s32)((u8 *)sDeitySlotTable + (slotIndex << 7)), (s32)sDeitySlotTable);
 }
 
 #pragma cplusplus on
@@ -2148,7 +2148,7 @@ extern "C" void fn_801B30E0(s32 recordIndex) {
     /* For the record at recordIndex, find the node in its parent's circular list whose value at
        +0x10 is closest to the reference node's value, then pass the scaled position data to
        fn_801353C8 along with that closest node. */
-    void *record = (u8 *)lbl_8055E684 + (recordIndex << 7);
+    void *record = (u8 *)sDeitySlotTable + (recordIndex << 7);
     void *header = ((Dummy_801B30E0 *)record)->d5();
     void *referenceNode = *(void **)((u8 *)record + 0x40);
     void *closestNode;
@@ -2195,11 +2195,11 @@ extern "C" void fn_801B30E0(s32 recordIndex) {
 
 #pragma push
 #pragma processor 750
-/* Log deity-stuff qualify info for entryIndex and store id/float into the entry table at lbl_8055E684. */
+/* Log deity-stuff qualify info for entryIndex and store id/float into the entry table at sDeitySlotTable. */
 void fn_801B3208(s32 entryIndex, s32 id, f32 qualifyValue) {
     ((void (*)(const char *, ...))Abend_Panic)(lbl_80335BD8, entryIndex, id, qualifyValue);
-    *(s32 *)((u8 *)lbl_8055E684 + (entryIndex << 7) + 0x6C) = id;
-    *(f32 *)((u8 *)lbl_8055E684 + (entryIndex << 7) + 0x24) = qualifyValue;
+    *(s32 *)((u8 *)sDeitySlotTable + (entryIndex << 7) + 0x6C) = id;
+    *(f32 *)((u8 *)sDeitySlotTable + (entryIndex << 7) + 0x24) = qualifyValue;
 }
 #pragma pop
 /* Constant predicate (returns 0 / false); likely a virtual getter reached through a dispatch table. */

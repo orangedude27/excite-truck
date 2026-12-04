@@ -2276,7 +2276,7 @@ void fn_8018956C(void *arg0, float *arg1, float *arg2, int mode, void *obj, int 
 
 #pragma cplusplus on
 /* The truck's per-car race-progress entry: the 0x80-byte block
- * lbl_8055E684 + carIndex * 0x80 that the truck keeps at +0x270.  Its slot 0x10
+ * sDeitySlotTable + carIndex * 0x80 that the truck keeps at +0x270.  Its slot 0x10
  * hands back the progress record kept inline in the entry (entry + 4); that
  * record's +0x24 is the car's state: 0 racing, 1 just reset, 3 every checkpoint
  * done. */
@@ -2570,7 +2570,7 @@ int fn_8018A100(void *truck) {
 /* fn_80155700 calls this on a truck just after queueing the hit sound for it:
    unless that truck's car slot has already finished the race -- fn_801B2F2C reads
    the "finished" byte at 0x79 of the slot's 0x80-byte record in the slot table
-   lbl_8055E684, and the truck keeps its slot index at +0x1EC -- it clears the
+   sDeitySlotTable, and the truck keeps its slot index at +0x1EC -- it clears the
    truck's +0x25BC timer and raises the flag of the sound set the truck owns at
    +0x2584.  That call is vtable slot 0x38 of that class (CarSound_RequestInvulnerable, which sets
    CarSound+0x72); its per-frame update uses the flag to start or stop the
