@@ -4496,7 +4496,7 @@ extern "C" char lbl_8033D9BC[];
  * store the bound float value, its min/max limits and the step count (whose sign
  * marks reversal), load the slider1.img track / slider2.img fill images, size the
  * track from the fill image height, and register the initial menu cursor id. */
-extern "C" void *constructHSlider(void *self, s32 left, s32 top, s32 width, s32 height,
+/* Build a horizontal slider widget over the rect (left, top, width, height): store the bound value pointer and its min/max limits, the step count (negative steps marks reversal), load the slider1.img track / slider2.img fill images, size the track from them, and register the initial menu cursor id. */ extern "C" void *constructHSlider(void *self, s32 left, s32 top, s32 width, s32 height,
                              f32 *valuePtr, s32 steps, f32 minValue, f32 maxValue) {
     #define HSlider_vtable lbl_8033E878
     #define TrackImageName lbl_8033D9B0
