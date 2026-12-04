@@ -14054,7 +14054,7 @@ extern "C" s32 fn_800BA238(s32 arg0) {
     return 0;
 }
 
-extern "C" s32 fn_800BA874(u32 *, u16 *);
+extern "C" s32 getSdCardCapacity(u32 *, u16 *);
 extern "C" s32 getSdCardInfo(s32 arg0, u32 *arg1) {
     /* Query SD device state/capacity into arg1, validating device presence and readiness; returns 0 on success or an error/status code. */
     u32 statusFlags;
@@ -14087,7 +14087,7 @@ extern "C" s32 getSdCardInfo(s32 arg0, u32 *arg1) {
     arg1[3] = 4;
     if (statusFlags & 4)
         arg1[3] |= 1;
-    result = fn_800BA874(arg1, (u16 *)((u8 *)arg1 + 8));
+    result = getSdCardCapacity(arg1, (u16 *)((u8 *)arg1 + 8));
     if (result != 0) {
         OSReport(logBase + 0x354);
         return 0x15;
@@ -14388,7 +14388,7 @@ struct IosDevice;
 extern "C" s32 fn_800BBEA4(IosDevice *, s32, s32 *, s32);
 extern "C" const char lbl_8031B7F8[];
 #pragma scheduling on
-extern "C" s32 fn_800BA874(u32 *outSize, u16 *outBlockSize) {
+extern "C" s32 getSdCardCapacity(u32 *outSize, u16 *outBlockSize) {
     u32 info[4];
     u32 word0;
     u32 one;
