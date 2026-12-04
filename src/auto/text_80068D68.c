@@ -2356,7 +2356,7 @@ void fn_8006A7D0(s32 arg0, s32 arg1) {
     OSRestoreInterrupts(saved);
 }
 
-void fn_8006A81C(void) {
+void wudShutdown(void) {
     extern char lbl_80313490[];
     u8 *wudControl = lbl_80392960;
     BOOL interrupts;
