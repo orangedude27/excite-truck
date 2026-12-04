@@ -394,7 +394,7 @@ extern float lbl_8055C4C0;
 extern float lbl_80563C2C;
 extern float lbl_8055C4C4;
 extern int sScreenWidth;
-extern int lbl_8055CFF4;
+extern int sScreenHeight;
 void SplineCursor_Reset(void *arg0);
 int fn_80178CA4(void);
 float PSQUATMultiply(float *arg0, int arg1);
@@ -723,7 +723,7 @@ void fn_802670A0(int *cellRect, int index) {
     cols = (count > 1) ? 2 : 1;
     div = (count + cols - 1) / cols;
     cellWidth = sScreenWidth / cols;
-    cellHeight = lbl_8055CFF4 / div;
+    cellHeight = sScreenHeight / div;
     cellRect[16] = cellWidth;
     cellRect[17] = cellHeight;
     cellRect[14] = cellWidth * (index / div);

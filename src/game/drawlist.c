@@ -77,7 +77,7 @@ extern char lbl_8034B514[];
 extern void *fn_801284F8(int, const char *);
 extern void *fn_8012A13C(void *, const char *, int, int);
 extern void *fn_8012A2D8(void *);
-extern int lbl_8055CFF4;
+extern int sScreenHeight;
 extern float lbl_80564F18;
 extern double lbl_80564F10;
 extern void fn_802D01E0(int, int, int);
@@ -392,7 +392,7 @@ void DrawList_setViewport(int x, int y, int width, int height) {
     #define sLetterboxMode lbl_8055FC8D
     #define sScaleY lbl_8055D024
     #define gRadPerDeg lbl_80564F18
-    #define sReferenceHeight lbl_8055CFF4
+    #define sReferenceHeight sScreenHeight
     #define gViewportWidth lbl_8055FC64
     #define gViewportX lbl_8055FC5C
     #define gViewportY lbl_8055FC60
@@ -755,7 +755,7 @@ extern int selectTexture(void);
 extern char lbl_8055FC74;
 extern char lbl_8055FC75;
 extern int sScreenWidth;
-extern int lbl_8055CFF4;
+extern int sScreenHeight;
 extern void fn_802C92DC(int, int, int, int, int);
 #pragma dont_inline on
 /* Set up drawlist/GX state through DrawList_BeginProjection with mode -1. The surrounding
@@ -807,7 +807,7 @@ void drawTexturedScreenQuad(float u0, float v0, float u1, float v1, int left, in
 /* Draw a full-screen quad from (0,0) to the current screen width/height in the given color. */
 void fn_802C942C(int color) {
 #define screenWidth sScreenWidth
-#define screenHeight lbl_8055CFF4
+#define screenHeight sScreenHeight
     fn_802C92D0();
     fn_802C92DC(0, 0, screenWidth, screenHeight, color);
     fn_802C92D8();
@@ -1231,7 +1231,7 @@ char fn_802C9A68(void) {
     return lbl_8055FC8E;
 }
 
-extern int sScreenWidth, lbl_8055CFF4;
+extern int sScreenWidth, sScreenHeight;
 extern float lbl_80564F18, lbl_80564F28;
 #pragma dont_inline on
 /* Draw letterbox/pillarbox bars when viewport scaling flags are set.
@@ -1243,7 +1243,7 @@ void DrawList_drawLetterboxBars(int drawBars) {
     #define sWidescreenMode lbl_8055FC8C
     #define sLetterboxMode lbl_8055FC8D
     #define screenWidth sScreenWidth
-    #define screenHeight lbl_8055CFF4
+    #define screenHeight sScreenHeight
     #define gRoundBias lbl_80564F18
     #define sScaleX lbl_8055D020
     #define sScaleY lbl_8055D024

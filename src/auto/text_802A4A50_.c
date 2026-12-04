@@ -162,7 +162,7 @@ static inline void VecMtxMult_802A53B0(const f32 *m, const f32 *src, f32 *dst) {
 extern f32 __fabsf(f32);
 extern char lbl_80558DC4[];
 extern f32 lbl_80564854;
-extern s32 sScreenWidth, lbl_8055CFF4;
+extern s32 sScreenWidth, sScreenHeight;
 void fn_802A5A90(void);
 void fn_802A6D68(void *);
 void gxDisableFog(void);
@@ -308,7 +308,7 @@ void fn_802A4D08(void) {
         DrawList_setupMode3(lbl_8055F89C);
         ((void (*)(f32, f32, f32, f32, s32, s32, s32, s32, s32))drawTexturedScreenQuad)(
             lbl_80564858, lbl_80564858, lbl_8056485C, lbl_8056485C,
-            0, 0, sScreenWidth, lbl_8055CFF4,
+            0, 0, sScreenWidth, sScreenHeight,
             (alpha << 24) | 0x00FFFFFF);
         DrawList_endOverlayPass();
     }
@@ -333,7 +333,7 @@ typedef struct SnowLayer {
 #define FADE_TO_BRIGHTNESS lbl_80564860        /* 2.0f: snow fade -> model brightness */
 #define SNOW_TINT_RGB 0x00E6F0FF               /* pale blue snow tint; alpha is OR'd on top */
 #define RENDER_WIDTH sScreenWidth              /* 640 */
-#define RENDER_HEIGHT lbl_8055CFF4             /* 480 */
+#define RENDER_HEIGHT sScreenHeight             /* 480 */
 /* drawTexturedScreenQuad really takes UVs, then the screen rectangle and a packed RGBA colour. */
 typedef void DrawTexturedQuad(f32, f32, f32, f32, s32, s32, s32, s32, s32);
 
@@ -976,10 +976,10 @@ void fn_802A5FE4(void *arg0) {
         i = 0;
         while (i < sScreenWidth / 64 + 1) {
             j = 0;
-            while (j < lbl_8055CFF4 / 64 + 1) {
+            while (j < sScreenHeight / 64 + 1) {
                 s32 y1 = (j + 1) << 6;
                 s32 x1 = (i + 1) << 6;
-                if (lbl_8055CFF4 < y1) y1 = lbl_8055CFF4;
+                if (sScreenHeight < y1) y1 = sScreenHeight;
                 if (sScreenWidth < x1) x1 = sScreenWidth;
                 ((void (*)(s32, s32, s32, s32, u32, f32, f32, f32, f32))drawTexturedScreenQuad)(
                     i << 6, j << 6, x1, y1, 0x6EFFFFFF,
@@ -2005,7 +2005,7 @@ s32 fn_802A79CC(s32 arg0)
 }
 #pragma scheduling on
 extern f32 lbl_80564850, lbl_80564854, lbl_80564858, lbl_8056485C;
-extern s32 sScreenWidth, lbl_8055CFF4;
+extern s32 sScreenWidth, sScreenHeight;
 extern s32 DrawList_setupMode3(s32);
 extern void DrawList_endOverlayPass(void);
 extern void drawTexturedScreenQuad(s32, s32, f32, f32, u32, f32, f32, f32, f32);

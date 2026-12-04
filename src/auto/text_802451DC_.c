@@ -90,7 +90,7 @@ int fn_80245264(struct MenuTextContext *context) {
 #pragma scheduling on
 #pragma pop
 
-extern int sScreenWidth, lbl_8055CFF4, screenWidthPx, screenHeightPx;
+extern int sScreenWidth, sScreenHeight, screenWidthPx, screenHeightPx;
 extern const float lbl_80563834, lbl_80563838, lbl_8056383C, lbl_80563840, lbl_80563844, lbl_80563848, lbl_8056384C, lbl_80563850, lbl_80563854, lbl_80563858, lbl_8056385C, lbl_80563860, lbl_80563864, lbl_80563868, lbl_8056386C, lbl_80563870, lbl_80563874, lbl_80563878, lbl_8056387C, lbl_80563888, lbl_8056388C, lbl_80563890;
 extern const double lbl_80563880;
 extern char lbl_80343080[];
@@ -198,7 +198,7 @@ int fn_80245360(int *a, struct Menu *b)
     float x1;
     char *desc;
     DrawList_beginFrame();
-    DrawList_setViewport(0, 0, sScreenWidth, lbl_8055CFF4);
+    DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
     HomeMenu_applySavedFade(2);
     fn_80230B5C(obj);
     DrawList_loadMatrix(obj);
@@ -395,7 +395,7 @@ void fn_8024590C(int *a, int *b) {
     char *s, *split, *p, *line;
     float step, shadow, limit, y, h, w, f, x1, x0;
     DrawList_beginFrame();
-    DrawList_setViewport(0, 0, sScreenWidth, lbl_8055CFF4);
+    DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
     HomeMenu_applySavedFade(2);
     fn_80230B5C(obj);
     DrawList_loadMatrix(obj);

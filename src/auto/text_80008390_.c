@@ -118,7 +118,7 @@ extern char lbl_8034F44C[];
 extern u8 lbl_8055D39C;
 extern u8 lbl_8055D39D;
 extern s32 sScreenWidth;
-extern s32 lbl_8055CFF4;
+extern s32 sScreenHeight;
 extern f32 lbl_805601D4;
 extern f32 lbl_805601D8;
 extern f32 lbl_805601E8;
@@ -522,7 +522,7 @@ void fn_80008F98(void)
   float var_f24;
   extern char lbl_802FB8F0[];
   extern int sScreenWidth;
-  extern int lbl_8055CFF4;
+  extern int sScreenHeight;
   extern float lbl_805601B8;
   extern float lbl_805601D4;
   extern float lbl_805601D8;
@@ -562,9 +562,9 @@ void fn_80008F98(void)
     }
     fn_801E7E48();
     fn_802C8530();
-    fn_802C87B4(0, 0, sScreenWidth, lbl_8055CFF4);
+    fn_802C87B4(0, 0, sScreenWidth, sScreenHeight);
     fn_801E81B8(1, 0);
-    fn_802C87B4(0, 0, sScreenWidth, lbl_8055CFF4);
+    fn_802C87B4(0, 0, sScreenWidth, sScreenHeight);
     fn_80230B5C((void *) tmp);
     fn_802C8638((void *) tmp);
     fn_802C974C(lbl_805601B8, lbl_805601D4, lbl_805601D8);
@@ -580,7 +580,7 @@ void fn_80008F98(void)
     if ((fn_802787F4() == 0) || (var_r31 == 0))
     {
       var_f25 = (var_f29 * ((float) sScreenWidth)) - var_f30;
-      var_f24 = (var_f29 * ((float) lbl_8055CFF4)) - var_f30;
+      var_f24 = (var_f29 * ((float) sScreenHeight)) - var_f30;
       fn_80010188(-1, 10, lbl_805589F0, lbl_805601B8, var_f25, var_f24, var_f1);
       var_f24 += var_f31;
       if (fn_80278358() != 0)
@@ -1019,13 +1019,13 @@ skip16:
     after_first:
         var15 = updateUiModeFromPad();
         DrawList_beginFrame();
-        DrawList_setViewport(0, 0, sScreenWidth, lbl_8055CFF4);
+        DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
         fn_801E7E48();
         fn_8026A1F0(var15, 0, var20);
         var20 = 0;
         updateGameFrame(1, 0);
         KERNEL_GetTimeMs();
-        DrawList_setViewport(0, 0, sScreenWidth, lbl_8055CFF4);
+        DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
         fn_80230B5C(view);
         DrawList_loadMatrix(view);
         setCameraProjection(lbl_805601B8, lbl_805601D4, lbl_805601D8);

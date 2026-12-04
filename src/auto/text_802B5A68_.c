@@ -1911,7 +1911,7 @@ extern s32 fn_802B5B74(void *);
 extern f32 fn_802B822C(s32);
 extern float lbl_80564C9C;
 extern s32 sScreenWidth;
-extern s32 lbl_8055CFF4;
+extern s32 sScreenHeight;
 /* Adjust the selected item's lower value by the step for deltaIndex, clamping it
  * between 0.05f and the item's upper value, and mark it dirty if it changes. */
 s32 fn_802B825C(s32 deltaIndex) {
@@ -2000,7 +2000,7 @@ void fn_802B84E4(void *state) {
 #define REF_WIDTH  0x280
 #define REF_HEIGHT 0x1E0
 #define CUR_FB_WIDTH  sScreenWidth
-#define CUR_FB_HEIGHT lbl_8055CFF4
+#define CUR_FB_HEIGHT sScreenHeight
     *(s32 *)((u8 *)state + 4) = (*(s32 *)((u8 *)state + 4) * REF_WIDTH) / CUR_FB_WIDTH;
     *(s32 *)((u8 *)state + 8) = (*(s32 *)((u8 *)state + 8) * REF_HEIGHT) / CUR_FB_HEIGHT;
 #undef CUR_FB_HEIGHT

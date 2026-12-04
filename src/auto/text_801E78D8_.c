@@ -40,7 +40,7 @@ extern void fn_802A4D00(void);
 extern void fn_80287978(void);
 extern long lbl_8055EB1C;
 extern void *lbl_8055EB2C;
-extern long sScreenWidth, lbl_8055CFF4;
+extern long sScreenWidth, sScreenHeight;
 extern unsigned char lbl_80487D00[];
 extern void *lbl_80488648[];
 extern float lbl_80562DB4, lbl_80562DD0;
@@ -567,7 +567,7 @@ extern "C" void fn_801E8148(void) {
                 ((long)lbl_8055EB2C - 1) == 0);
     fn_8001A1F0();
     fn_801EA394();
-    DrawList_setViewport(0, 0, sScreenWidth, lbl_8055CFF4);
+    DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
     fn_802CC73C((int)((long)lbl_8055EB2C <= 2));
     playerIndex = 0;
     goto first_check;
@@ -588,7 +588,7 @@ second_check:
     fn_802CC73C(1);
     lbl_8055AF0C = (void *)-1;
     if (fn_801B89F8() == 0 && (long)lbl_8055EB2C > 1) {
-        DrawList_setViewport(0, 0, sScreenWidth, lbl_8055CFF4);
+        DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
         fn_801E88B4(&values[3], &values[2], &values[1], &values[0], 1);
         fn_8020625C();
     }
@@ -661,7 +661,7 @@ extern "C" void fn_801E8410(void) {
     extern void fn_80203EC4(void);
     extern void fn_80287A6C(long);
     extern void *lbl_8055AF0C;
-    extern long sScreenWidth, lbl_8055CFF4, lbl_8055EB34;
+    extern long sScreenWidth, sScreenHeight, lbl_8055EB34;
     extern long *lbl_8055EB3C;
     extern unsigned char lbl_80487D00[];
     extern void *lbl_80488648[];
@@ -683,7 +683,7 @@ extern "C" void fn_801E8410(void) {
         a = zero;
         b = 0;
         c = sScreenWidth;
-        d = lbl_8055CFF4;
+        d = sScreenHeight;
         count = (long)(*(void * volatile *)&lbl_8055AF0C);
         count *= 0x38;
         base = lbl_80487D00 + count;

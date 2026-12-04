@@ -22,7 +22,7 @@ extern f32 fn_8023659C();
 extern void fn_80230AB8(u32, u8 *, u8 *, u8 *, u8 *);
 extern void *fn_8022EDC4(void);
 extern f64 lbl_80563650;
-extern s32 sScreenWidth, lbl_8055CFF4;
+extern s32 sScreenWidth, sScreenHeight;
 extern f32 lbl_80563640, lbl_80563644;
 extern void DrawList_setViewport(s32, s32, s32, s32);
 extern void HomeMenu_applySavedFade(s32);
@@ -400,7 +400,7 @@ void fn_80230AB8(u32 packedColor, u8 *outRed, u8 *outGreen, u8 *outBlue, u8 *out
 
 /* Configure the 2D UI/camera state for the given display list index. */
 void fn_80230AD8(s32 displayListIndex) {
-    DrawList_setViewport(0, 0, sScreenWidth, lbl_8055CFF4);
+    DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
     HomeMenu_applySavedFade(3);
     DrawList_beginFrame();
     DrawList_loadMatrix(displayListIndex);

@@ -15,7 +15,7 @@ extern float lbl_805636F0; /* uiTextScale: 0.4f, the scale overlay text is drawn
 extern float lbl_805636F4;
 extern unsigned char lbl_8055F0D8;
 __declspec(section ".sdata") extern unsigned int sScreenWidth;
-__declspec(section ".sdata") extern unsigned int lbl_8055CFF4;
+__declspec(section ".sdata") extern unsigned int sScreenHeight;
 extern int fn_802328D4(void);
 extern int fn_80230B5C(void *);
 extern int setCameraProjection(float, float, float);
@@ -48,13 +48,13 @@ void fn_8023875C(int x, int y, const char *text, int arg3, int arg4)
     goto long_text;
   }
   halfWidth = ((int) sScreenWidth) / 2;
-  halfHeight = ((int) lbl_8055CFF4) / 2;
+  halfHeight = ((int) sScreenHeight) / 2;
   queueTextDraw((int) text, arg3 & 0xFFFFFFFF, arg4, 0, (float) (x - halfWidth), (float) (halfHeight - y), lbl_805636F0);
   return;
   long_text:
   halfWidth = (int) (((unsigned int) sScreenWidth >> 31) + sScreenWidth);
   halfWidth >>= 1;
-  halfHeight = ((int) lbl_8055CFF4) / 2;
+  halfHeight = ((int) sScreenHeight) / 2;
   drawTextLine((int) text, lbl_8055F0D4, arg3, arg4, halfWidth, (float) (x - halfWidth), (float) (halfHeight - y), lbl_805636F0, lbl_805636F4, lbl_805636F8);
 }
 /* Tries candidate UI font texture names in order and loads the first one that exists. */
@@ -170,7 +170,7 @@ void fn_80238B44(int x0, int y0, int x1, int y1, int screen) {
     int halfHeight;
     int halfWidth;
     fn_802C8BD0(-1);
-    halfHeight = (int)lbl_8055CFF4 / 2;
+    halfHeight = (int)sScreenHeight / 2;
     halfWidth = (int)sScreenWidth / 2;
     fn_802C92DC(x0 - halfWidth, halfHeight - y0, x1 - halfWidth, halfHeight - y1, screen);
     DrawList_RestoreNormalMode();

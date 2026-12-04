@@ -1807,7 +1807,7 @@ void CarUIModel_setupScreen(struct CarUIModelRec *model) {
      * viewport (0, 0, screen width, screen height) the car is drawn into. */
     extern unsigned char sCurrentUiView, sClearScreenMsgPrinted, sNoBackgroundMsgPrinted, sEnvmapMsgPrinted, sBackbufferMsgPrinted;
     extern char lbl_803447C0[], lbl_8055C1D0;
-    extern int sScreenWidth, lbl_8055CFF4;
+    extern int sScreenWidth, sScreenHeight;
     extern void fn_80253004(s32, void *);
     extern void fn_802545C4(void *, int, int);
     extern void fn_80203E88(void *, float *, int);
@@ -1842,7 +1842,7 @@ void CarUIModel_setupScreen(struct CarUIModelRec *model) {
     if (!sEnvmapMsgPrinted) { sEnvmapMsgPrinted = 1; fn_802E30C8(&lbl_8055C1D0, strings + 0x36C /* "GC: and the GC envmap stomps the backbuffer." */); }
     if (!sBackbufferMsgPrinted) { sBackbufferMsgPrinted = 1; fn_802E30C8(&lbl_8055C1D0, strings + 0x398 /* "GC: so no one is actually clearing the backbuffer besides me" */); }
     fn_802C86E8(0);
-    DrawList_setViewport(0, 0, sScreenWidth, lbl_8055CFF4); /* the whole screen */
+    DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight); /* the whole screen */
     HomeMenu_applySavedFade(-1);
 }
 

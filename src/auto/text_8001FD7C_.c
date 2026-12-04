@@ -573,7 +573,7 @@ void fn_800207B0(void) {
 }
 
 extern int sScreenWidth;
-extern int lbl_8055CFF4;
+extern int sScreenHeight;
 extern double lbl_805604E8;
 extern float lbl_805604F0;
 extern float lbl_805604F4;
@@ -587,7 +587,7 @@ void drawLoadbackPicture(int arg0) {
     f32 t5;
 
     t4 = lbl_805604F0 * (f32)sScreenWidth / lbl_805604F4;
-    t5 = (f32)lbl_8055CFF4;
+    t5 = (f32)sScreenHeight;
     drawPictureScaled(lbl_8055D654, 0, (arg0 << 24) | 0xFF0000 | 0xFFFF,
                 lbl_805604F8 * t4,
                 lbl_805604FC * t5,
@@ -636,7 +636,7 @@ loop_body:
 
 extern int fn_802C9A58(void);
 extern void drawTexturedQuad(int, int, float, float, float, float, float, float, float, float);
-extern int lbl_8055CFF4, lbl_8055D66C;
+extern int sScreenHeight, lbl_8055D66C;
 extern unsigned char lbl_8055D646;
 extern float lbl_805604B8, lbl_805604F8, lbl_805604FC, lbl_80560500, lbl_80560504;
 extern float lbl_80560508, lbl_8056050C, lbl_80560510, lbl_80560514, lbl_80560518;
@@ -690,7 +690,7 @@ void fn_800209A0(int arg0, float arg1)
   char ch;
   char *base = lbl_802FE138;
   f5 = (fn_802C9A58() != 0) ? (lbl_80560500) : (lbl_805604B4);
-  t1 = (f32) lbl_8055CFF4;
+  t1 = (f32) sScreenHeight;
   f27 = lbl_805604FC * t1;
   t0 = (f32) sScreenWidth;
   f25 = (lbl_805604F8 * t0) + f5;
@@ -794,7 +794,7 @@ void fn_800209A0(int arg0, float arg1)
       g = u - v;
     }
     g2done:
-    f24 = (((f32) lbl_8055CFF4) * ((0, lbl_8056051C * g))) - lbl_8056053C;
+    f24 = (((f32) sScreenHeight) * ((0, lbl_8056051C * g))) - lbl_8056053C;
 
     alpha = ((arg0 * 0xC0) / 255) << 24;
     alpha |= 0xFF0000 | 0xFFFF;

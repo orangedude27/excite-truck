@@ -26,7 +26,7 @@ extern float lbl_80563194, lbl_805631A8, lbl_805631B8, lbl_805631BC, lbl_805631C
 #pragma dont_inline on
 extern void fn_802C8E00(float, float, float, float, float, float, float);
 extern int sScreenWidth;
-extern int lbl_8055CFF4;
+extern int sScreenHeight;
 extern float lbl_80563190, lbl_80563194, lbl_80563198, lbl_8056319C;
 extern float lbl_805631A0, lbl_805631A4, lbl_805631A8;
 #pragma scheduling invalid_target
@@ -68,7 +68,7 @@ void fn_802057A8(int arg0, int arg1, float arg2, float arg3, float arg4, float a
   converted = raw ^ 0x80000000U;
   local.conv1.words.lo = converted;
   local.conv1.words.hi = high;
-  raw = (unsigned int) lbl_8055CFF4;
+  raw = (unsigned int) sScreenHeight;
   raw ^= 0x80000000U;
   local.conv2.words.lo = raw;
   local.conv2.words.hi = high;
@@ -319,12 +319,12 @@ void fn_80205D5C(void)
   off[3] = f0;
   for (i = 0; i < 4; i++)
   {
-    a[1] = ((float) lbl_8055CFF4) * (*((float *) (&rawr[i])));
+    a[1] = ((float) sScreenHeight) * (*((float *) (&rawr[i])));
     a[0] = f31 + off[i];
     a[2] = f29;
     new_var2 = a[2];
     ((void (*)(int, int, float, float, float, float, float)) fn_802C8E00)(0x404040, i > 0, a[0], a[1], new_var2, f29, f29);
-    b[1] = ((float) lbl_8055CFF4) * (*((float *) (&rawr[i])));
+    b[1] = ((float) sScreenHeight) * (*((float *) (&rawr[i])));
     b[0] = f31;
     b[2] = f29;
     ((void (*)(int, int, float, float, float, float, float)) fn_802C8E00)(0xFF404040, i > 0, f31, b[1], f29, f29, f29);
@@ -333,11 +333,11 @@ void fn_80205D5C(void)
   f30 = lbl_805631A8;
   for (i = 0; i < 4; i++)
   {
-    c[1] = ((float) lbl_8055CFF4) * (*((float *) (&rawr[i])));
+    c[1] = ((float) sScreenHeight) * (*((float *) (&rawr[i])));
     c[0] = f31 - off[i];
     c[2] = f30;
     ((void (*)(int, int, float, float, float, float, float)) fn_802C8E00)(0x404040, i > 0, c[0], c[1], c[2], f30, f30);
-    d[1] = ((float) lbl_8055CFF4) * (*((float *) (&rawr[i])));
+    d[1] = ((float) sScreenHeight) * (*((float *) (&rawr[i])));
     d[0] = f31;
     d[2] = f30;
     ((void (*)(int, int, float, float, float, float, float)) fn_802C8E00)(0xFF404040, i > 0, f31, d[1], f30, f30, f30);
@@ -353,7 +353,7 @@ extern char lbl_804891D0[];
 extern char lbl_804891DC[];
 extern char lbl_8033BC18[];
 extern char lbl_8033BC2C[];
-extern int sScreenWidth, lbl_8055CFF4;
+extern int sScreenWidth, sScreenHeight;
 extern unsigned int lbl_8055E044;
 extern unsigned char lbl_8055ED70, lbl_8055ED71;
 extern void *DrawList_getCurrentMatrix(void);
@@ -394,8 +394,8 @@ void fn_80205FCC(void) {
         lbl_8055ED71 = 1;
     }
     if (*(unsigned int *)(lbl_804891DC + 8) != lbl_8055E044) ((void (*)(void *))fn_80131318)(lbl_804891DC);
-    fn_80010188(-1, 0xC, *(int *)(lbl_804891DC + 4), lbl_805631F0, lbl_80563198 * (float)sScreenWidth, lbl_805631CC + lbl_805631E4 * (float)lbl_8055CFF4);
-    f31 = lbl_805631A0 * (float)lbl_8055CFF4 + lbl_805631F4;
+    fn_80010188(-1, 0xC, *(int *)(lbl_804891DC + 4), lbl_805631F0, lbl_80563198 * (float)sScreenWidth, lbl_805631CC + lbl_805631E4 * (float)sScreenHeight);
+    f31 = lbl_805631A0 * (float)sScreenHeight + lbl_805631F4;
     if (*(unsigned int *)(lbl_804891D0 + 8) != lbl_8055E044) ((void (*)(void *))fn_80131318)(lbl_804891D0);
     fn_80010188(-1, 0x24, *(int *)(lbl_804891D0 + 4), lbl_805631F0, lbl_80563198 * (float)sScreenWidth, f31);
     DrawList_loadMatrix(&cam);

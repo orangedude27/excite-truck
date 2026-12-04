@@ -1979,16 +1979,16 @@ extern "C" void fn_801345D8(void *, s32, void *, ...);
 }
 
 extern s32 sScreenWidth;
-extern u32 lbl_8055CFF4;
+extern u32 sScreenHeight;
 extern const f32 lbl_80563964, lbl_80563980, lbl_8056398C, lbl_80563990, lbl_80563994, lbl_80563998, lbl_8056399C, lbl_805639A0, lbl_805639A4, lbl_805639A8, lbl_805639AC, lbl_805639B0, lbl_805639B4, lbl_805639B8, lbl_805639BC;
 extern void drawTexturedQuad(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" s32 sScreenWidth;
-extern "C" u32 lbl_8055CFF4;
+extern "C" u32 sScreenHeight;
 extern "C" const f32 lbl_80563964, lbl_80563980, lbl_8056398C, lbl_80563990, lbl_80563994, lbl_80563998, lbl_8056399C, lbl_805639A0, lbl_805639A4, lbl_805639A8, lbl_805639AC, lbl_805639B0, lbl_805639B4, lbl_805639B8, lbl_805639BC;
 extern "C" double __fabs(double);
 extern "C" void fn_80251B04(void *arg0) {
     extern s32 sScreenWidth;
-    extern u32 lbl_8055CFF4;
+    extern u32 sScreenHeight;
     extern f32 lbl_80563960;
     extern const f32 lbl_80563964, lbl_80563980, lbl_8056398C, lbl_80563990, lbl_80563994, lbl_80563998, lbl_8056399C, lbl_805639A0, lbl_805639A4, lbl_805639A8, lbl_805639AC, lbl_805639B0, lbl_805639B4, lbl_805639B8, lbl_805639BC;
     extern double __fabs(double);
@@ -1997,10 +1997,10 @@ extern "C" void fn_80251B04(void *arg0) {
     f32 temp_f3, temp_f10, f27, f26, f23;
     s32 off, i;
 
-    temp_f10 = (f32)((s32)lbl_8055CFF4 / 2);
+    temp_f10 = (f32)((s32)sScreenHeight / 2);
     temp_f3 = (lbl_80563990 * (f32)sScreenWidth) / lbl_80563994;
     f27 = temp_f10 - lbl_8056398C;
-    drawTexturedQuad(*(s32 *)((char *)arg0 + 0x20), -1, lbl_8055CFF4,
+    drawTexturedQuad(*(s32 *)((char *)arg0 + 0x20), -1, sScreenHeight,
                 lbl_80563998 * temp_f3, lbl_8056399C, temp_f3, lbl_805639A0,
                 lbl_80563960, lbl_80563960, lbl_805639A4, lbl_80563964);
     f26 = fn_80216CB4();

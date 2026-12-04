@@ -741,7 +741,7 @@ extern void fn_802D0610(int);
 extern void fn_802D9230(void);
 extern void fn_802D92B8(void);
 extern unsigned int sScreenWidth;
-extern unsigned int lbl_8055CFF4;
+extern unsigned int sScreenHeight;
 extern unsigned short lbl_8055FD0A;
 extern char lbl_8055FD25;
 extern unsigned char lbl_8055FD85;
@@ -815,7 +815,7 @@ void fn_802CF850(void) {
     extern int VIFlush(void);
     extern int VIWaitForRetrace(void);
     extern unsigned int sScreenWidth;
-    extern unsigned int lbl_8055CFF4;
+    extern unsigned int sScreenHeight;
     extern unsigned short lbl_8055FD0A;
     extern char lbl_8055FD25;
     extern char lbl_8055FD70;
@@ -888,7 +888,7 @@ void fn_802CF850(void) {
     spC[1] = lbl_80564F90;
     spC[2] = lbl_80564F88;
     fn_802D01B0(spC, lbl_80564F8C);
-    fn_802D01E0(0, 0, sScreenWidth, lbl_8055CFF4);
+    fn_802D01E0(0, 0, sScreenWidth, sScreenHeight);
     fn_802D0368(lbl_80564F94, lbl_80564F98, lbl_80564F9C, lbl_80564F8C);
 
     sp18[0] = lbl_80564F8C; sp18[1] = lbl_80564F88; sp18[2] = lbl_80564F88; sp18[3] = lbl_80564F88;
