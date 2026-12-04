@@ -98,7 +98,7 @@ u32 fn_80202BE4(void) {
 }
 
 extern s32 kNoTexSlot, kBlackColor, kWhiteColor;
-extern f32 kShadowQuadMin, lbl_805630CC, lbl_805630D0, lbl_805630D4;
+extern f32 kShadowQuadMin, lbl_805630CC, kShadowQuadMax, lbl_805630D4;
 extern u16 lbl_802F9D48[];
 extern void fn_802C8C04(s32);
 extern void DrawList_SubmitTriangles(f32*, s32, u16*, s32);
@@ -133,7 +133,7 @@ void drawShadowMapPasses(s32 mapSlot) {
     coefB = lbl_805630CC;
     iter = 0;
     work.pair2[0] = *(volatile s32 *)&kBlackColor;
-    coefC = lbl_805630D0;
+    coefC = kShadowQuadMax;
     work.pair2[1] = *(volatile s32 *)&kWhiteColor;
     coefD = lbl_805630D4;
     do {
