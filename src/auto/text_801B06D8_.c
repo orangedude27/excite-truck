@@ -726,7 +726,7 @@ void fn_801B1390(s32 trackIndex, s32 offset) {
 #pragma cplusplus off
 #pragma dont_inline on
 /* Applies any pending track-selection delta for each of the four player slots. */
-void fn_801B146C(void) {
+void applyTrackSelectionDeltas(void) {
     s32 slotIndex = 0;
     do {
         s32 pendingDelta = fn_8026A27C(slotIndex);
@@ -1537,7 +1537,7 @@ void fn_801B235C(void) {
 extern s32 sRaceActiveFlag;
 extern f32 sFrameSeconds;
 extern char sDeityGreenFlagMsg[];
-#pragma dont_inline fn_801B146C
+#pragma dont_inline applyTrackSelectionDeltas
 #pragma push
 #pragma processor 750
 void updateGreenFlag(void) {
@@ -1550,7 +1550,7 @@ void updateGreenFlag(void) {
     s32 resetIndex;
 
     /* Per-frame update: advance state and, after timeout, activate/dispatch entries and finish. */
-    fn_801B146C();
+    applyTrackSelectionDeltas();
     if (isPhysicsReady() != 0) {
         return;
     }
