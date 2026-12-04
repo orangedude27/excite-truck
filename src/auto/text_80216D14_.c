@@ -68,7 +68,7 @@ struct UiMenuGroup {
     void (*notifyCb)(void *, void *); /* 0x440: fn_8021747C calls it with two arguments */
     unsigned char gap3[4];
     void *hovered;     /* 0x448: widget the pointer is over (fn_80217734) */
-    void *pressed;     /* 0x44C: widget the pointer went down on (fn_8021749C) */
+    void *pressed;     /* 0x44C: widget the pointer went down on (UiGroup_PointerDown) */
     void *current;     /* 0x450: the widget the menu is on (fn_80218198) */
     int originX;       /* 0x454: where the group is drawn; pointer coords are relative to it */
     int originY;       /* 0x458 */
@@ -313,7 +313,7 @@ void fn_8021747C(void *menuGroup, void *callbackArg0, void *callbackArg1) {
 extern void fn_80218198(void *, void **);
 extern int fn_80218214(void *, int, int);
 #pragma cplusplus on
-extern "C" void fn_8021749C(void *menuGroup, int screenX, int screenY) {
+extern "C" void UiGroup_PointerDown(void *menuGroup, int screenX, int screenY) {
     class Dummy {
     public:
         virtual void v0();
@@ -432,7 +432,7 @@ extern "C" void fn_802175F0(void *menuGroup, int screenX, int screenY) {
 #pragma scheduling on
 /* Forwards a pointer-release event to the held widget in group-local coordinates,
  * then clears the held-widget pointer. */
-extern "C" void UiGroup_PointerUpAlt(void *menuGroup, int screenX, int screenY) {
+extern "C" void fn_802176D4(void *menuGroup, int screenX, int screenY) {
     class HeldWidget {
     public:
         virtual void v0();

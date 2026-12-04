@@ -3308,7 +3308,7 @@ extern "C" void fn_8021D568(void *arg0, s32 arg1) {
 #pragma dont_inline reset
 extern "C" void fn_8021D614(void *widget, s32 x, s32 y) {
     /* OptionWidget's override of the base widget's onPress(widget, x, y) virtual
-     * (fn_80215464) at vtable slot +0x3C, called by fn_8021749C / fn_802175F0
+     * (fn_80215464) at vtable slot +0x3C, called by UiGroup_PointerDown / fn_802175F0
      * when the pointer goes down on the widget. The option widget does not react
      * to a press itself, so this handler is intentionally empty. */
 }
@@ -5628,9 +5628,10 @@ extern "C" void fn_80221EA0(void *panel, s32 fieldId, void *value, s32 size) {
     fn_80219440(*(void **)((u8 *)panel + 0x14), fieldId, value, size);
 }
 #pragma dont_inline reset
+extern "C" char lbl_8033DA2C[];
+#pragma opt_common_subs off
 extern "C" s32 fn_80221EA8(void *arg0) {
-    extern char lbl_8033DA2C[];
-    u32 value = *(u32*)((u8*)*(void**)((u8*)arg0 + 0x14) + 0x238);
+    u32 value = *(u32 *)((u8 *)*(void **)((u8 *)arg0 + 0x14) + 0x238);
     for (s32 i = 0; i < 32; i++) {
         if (value == (1u << i)) {
             return i;
@@ -5639,7 +5640,7 @@ extern "C" s32 fn_80221EA8(void *arg0) {
     Abend_Panic(lbl_8033DA2C);
     return 0;
 }
-
+#pragma opt_common_subs reset
 extern "C" void fn_80221F94(void *context, s32 result) {
     /* Callback thunk: ignore the context and request a fade with the given result. */
     fn_802168BC((void *)result);
