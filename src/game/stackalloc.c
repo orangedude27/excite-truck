@@ -469,7 +469,7 @@ void fn_802DA1F4(int arg0, void *arg1, int arg2) {
 /* Initializes the global BoneHandleAlloc stack allocator and its associated bone
  * matrix tables, setting the main table to repeated identity-like 4-float blocks
  * and the tail table to a 3x3 identity diagonal. */
-/* Initialize the global BoneHandleAlloc stack allocator with a 0x19000-byte arena and its three callbacks, then pattern the bone matrix table lbl_804DAC48 and set the tail table lbl_804DB434 to a 3x3 identity. */ void fn_802DA2F4(void) {
+/* Initialize the global BoneHandleAlloc stack allocator with a 0x19000-byte arena and its three callbacks, then pattern the bone matrix table lbl_804DAC48 and set the tail table lbl_804DB434 to a 3x3 identity. */ void BoneHandleAlloc_init(void) {
     void *allocator;
     void *arena;
     float *boneMatrix;
