@@ -707,11 +707,6 @@ void fn_8028B4CC(void) {
 #undef gPaintSplatEmitter
 }
 
-/* Clamp a rounded spark count so it never goes negative. */
-static s32 clampMin0(s32 v) {
-    if (v <= 0) return 0;
-    return v;
-}
 #pragma cplusplus on
 extern "C" f32 lbl_8056432C, lbl_80564330, lbl_80564348, lbl_8056434C, lbl_80564364, lbl_8056436C, lbl_80564370, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
 extern "C" s32 lbl_8055F6F0, lbl_8055F6F4;
