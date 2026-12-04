@@ -1893,7 +1893,7 @@ extern "C" void fn_80147940(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #pragma dont_inline reset
 #pragma pop
-  extern "C" void fn_80147CEC(void *, s32, s32, f64);
+  extern "C" void fn_80147CEC(void *, s32, s32, f32);
 /* Formats a message with vsprintf, checks for overflow, builds a prefix via fn_80147CEC, then forwards it for output. */
 extern "C" void fn_801479A8(void *param0, void *param1, const char *format, f64 value, ...) {
     char formattedText[0x200];
@@ -1903,7 +1903,7 @@ extern "C" void fn_801479A8(void *param0, void *param1, const char *format, f64 
     vsprintf(formattedText, format, args);
     if (strlen(formattedText) >= 0x200)
         Abend_Panic(lbl_8032D1A4, strlen(formattedText), format);
-    fn_80147CEC(prefix, (s32)param0, (s32)param1, value);
+    ((void (*)(void *, s32, s32, f64))fn_80147CEC)(prefix, (s32)param0, (s32)param1, value);
     fn_80147230(prefix, (const char *)&lbl_80559E1C, formattedText);
 }
 
@@ -1916,7 +1916,7 @@ extern "C" void fn_80147ABC(void *arg0, void *arg1, const char *format, f64 valu
     vsprintf(text, format, args);
     if (strlen(text) >= 0x200)
         Abend_Panic(lbl_8032D1A4, strlen(text), format);
-    fn_80147CEC(prefixBuffer, (s32)arg0, (s32)arg1, value);
+    ((void (*)(void *, s32, s32, f64))fn_80147CEC)(prefixBuffer, (s32)arg0, (s32)arg1, value);
     fn_80147314(prefixBuffer, (const char *)&lbl_80559E1C, text);
 }
 
@@ -1963,7 +1963,7 @@ extern "C" s32 fn_80147C50(u32 arg0, u32 arg1, f32 arg2) {
     return lo | hi;
 }
 #pragma scheduling invalid_target
-extern "C" void fn_80147CEC(void *arg0, s32 arg1, s32 arg2, f64 arg3)
+extern "C" void fn_80147CEC(void *arg0, s32 arg1, s32 arg2, f32 arg3)
 {
   union Pair
   {
