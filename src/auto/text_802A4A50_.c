@@ -408,7 +408,7 @@ extern void PSVECCrossProduct(float *, float *, float *);
 extern float PSVECMag(float *);
 extern void Abend_Panic(const char *, ...);
 extern const char strDropletSourceTooSmall[];
-extern const char KEY_DROPLET_N, KEY_DROPLET_ORIG, lbl_8055CBDC, lbl_8055CBE0;
+extern const char KEY_DROPLET_N, KEY_DROPLET_ORIG, KEY_DROPLET_SV, lbl_8055CBE0;
 extern float lbl_80564860, lbl_80564864;
 #pragma scheduling invalid_target
 #pragma cplusplus on
@@ -436,7 +436,7 @@ extern "C" s32 readDropletSource(float *out, void *object) {
         out[0] = v0.x; out[1] = v0.y; out[2] = v0.z;
         const Vec3 &v1 = ((Dummy *)object)->get(&KEY_DROPLET_ORIG);
         out[3] = v1.x; out[4] = v1.y; out[5] = v1.z;
-        const Vec3 &v2 = ((Dummy *)object)->get(&lbl_8055CBDC);
+        const Vec3 &v2 = ((Dummy *)object)->get(&KEY_DROPLET_SV);
         out[6] = v2.x; out[7] = v2.y; out[8] = v2.z;
         const Vec3 &v3 = ((Dummy *)object)->get(&lbl_8055CBE0);
         out[9] = v3.x; out[10] = v3.y; out[11] = v3.z;
