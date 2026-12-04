@@ -1360,7 +1360,6 @@ void fn_8025567C(void) {
     releaseAlarmObject();
     releaseCachedRes();
     resetCarModelFlag();
-    #undef sCurrentUiView
     #undef resetUiSubsystems
     #undef resetViewState
     #undef freeStunParts
