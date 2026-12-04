@@ -160,7 +160,7 @@ extern float lbl_80562F1C;
 extern char lbl_8033A420[];
 
 #pragma scheduling invalid_target
-extern "C" void fn_801F0148(void *out, void *source) {
+extern "C" void readWheelModDimensions(void *out, void *source) {
     class Fn801F0148VTable {
     public:
         virtual void v0();
@@ -526,7 +526,7 @@ extern "C" void initWheelMod(int arg0, const char *arg1) {
         Abend_Panic(lbl_8033A4A4, arg1);
     }
     resource = (Fn801F08ACResource *)getValueFile(nameBuffer);
-    fn_801F0148((void *)arg0, resource->lookup(lbl_8033A4C8));
+    readWheelModDimensions((void *)arg0, resource->lookup(lbl_8033A4C8));
     readWheelModLods((void *)arg0, resource->lookup((const char *)&lbl_8055B108), nameBuffer);
     ((void (*)(void *, void *))loadWheelModels)((void *)arg0, resource->lookup((const char *)&lbl_8055B0F0));
     if (resource->has((const char *)&lbl_8055B10C) != 0) {
@@ -572,67 +572,139 @@ extern int operatorNewArray(int, void *);
 extern char lbl_8033A4D4[];
 extern float lbl_80562F2C;
 #pragma scheduling on
-int fn_801F0AA0(void) {
-    int *p;
-    int off1, off2, count, i;
-    float value;
-
-    lbl_8055EBEC = operatorNewArray(0x9C0, lbl_8033A4D4);
-    lbl_8055EBF0 = 0;
-    value = lbl_80562F2C;
-    off1 = 0;
-
-    for (i = 0; i < 4; i++) {
-        count = i * 2;
-        p = (int *)(lbl_8055EBEC + off1);
-        *(char *)p = 0;
-        off2 = off1 + 0x138;
-        p[4] = count;
-        p[5] = count + 1;
-        p[10] = -1; p[12] = -1; p[11] = -1; p[13] = -1;
-        *(float *)((char *)p + 0x38) = value; *(char *)((char *)p + 0x3C) = 0;
-        p[16] = -1; p[18] = -1; p[17] = -1; p[19] = -1;
-        *(float *)((char *)p + 0x50) = value; *(char *)((char *)p + 0x54) = 0;
-        p[22] = -1; p[24] = -1; p[23] = -1; p[25] = -1;
-        *(float *)((char *)p + 0x68) = value; *(char *)((char *)p + 0x6C) = 0;
-        p[28] = -1; p[30] = -1; p[29] = -1; p[31] = -1;
-        *(float *)((char *)p + 0x80) = value; *(char *)((char *)p + 0x84) = 0;
-        p[34] = -1; p[36] = -1; p[35] = -1; p[37] = -1;
-        *(float *)((char *)p + 0x98) = value; *(char *)((char *)p + 0x9C) = 0;
-        p[40] = -1; p[42] = -1; p[41] = -1; p[43] = -1;
-        *(float *)((char *)p + 0xB0) = value; *(char *)((char *)p + 0xB4) = 0;
-        p[46] = -1; p[48] = -1; p[47] = -1; p[49] = -1;
-        *(float *)((char *)p + 0xC8) = value; *(char *)((char *)p + 0xCC) = 0;
-        p[52] = -1; p[54] = -1; p[53] = -1; p[55] = -1;
-        *(float *)((char *)p + 0xE0) = value; *(char *)((char *)p + 0xE4) = 0;
+int fn_801F0AA0(void)
+{
+  int *p;
+  int off1;
+  int off2;
+  int count;
+  int i;
+  float value;
+  lbl_8055EBEC = fn_8012850C(0x9C0, lbl_8033A4D4);
+  lbl_8055EBF0 = 0;
+  value = lbl_80562F2C;
+  off1 = 0;
+  for (i = 0; i < 4; i++)
+  {
+    count = i * 2;
+    if (1)
+    {
+      p = (int *) (lbl_8055EBEC + off1);
+      *((char *) p) = 0;
+      off2 = off1; off2 += 0x138;
+      p[5] = count + 1;
+      p[4] = count;
+      p[10] = -1;
+      p[12] = -1;
+      p[11] = -1;
+      p[13] = -1;
+      *((float *) (((char *) p) + 0x38)) = value;
+      *((char *) (((char *) p) + 0x3C)) = 0;
+      p[16] = -1;
+      p[18] = -1;
+      p[17] = -1;
+      p[19] = -1;
+      *((float *) (((char *) p) + 0x50)) = value;
+      *((char *) (((char *) p) + 0x54)) = 0;
+      p[22] = -1;
+      p[24] = -1;
+      p[23] = -1;
+      p[25] = -1;
+      *((float *) (((char *) p) + 0x68)) = value;
+      if (1)
+      {
+        *((char *) (((char *) p) + 0x6C)) = 0;
+        p[28] = -1;
+        p[30] = -1;
+        p[29] = -1;
+        p[31] = -1;
+        *((float *) (((char *) p) + 0x80)) = value;
+        *((char *) (((char *) p) + 0x84)) = 0;
+        p[34] = -1;
+        p[36] = -1;
+        p[35] = -1;
+        p[37] = -1;
+        *((float *) (((char *) p) + 0x98)) = value;
+        *((char *) (((char *) p) + 0x9C)) = 0;
+        p[40] = -1;
+        p[42] = -1;
+        p[41] = -1;
+        p[43] = -1;
+        *((float *) (((char *) p) + 0xB0)) = value;
+        *((char *) (((char *) p) + 0xB4)) = 0;
+        p[46] = -1;
+        p[48] = -1;
+        p[47] = -1;
+        p[49] = -1;
+        *((float *) (((char *) p) + 0xC8)) = value;
+        *((char *) (((char *) p) + 0xCC)) = 0;
+        p[52] = -1;
+        p[54] = -1;
+        p[53] = -1;
+        p[55] = -1;
+        *((float *) (((char *) p) + 0xE0)) = value;
+        *((char *) (((char *) p) + 0xE4)) = 0;
         p[58] = 0;
         p[75] = 0;
-
-        p = (int *)(lbl_8055EBEC + off2);
-        *(char *)p = 0;
+        *((char *) (p = (int *) (lbl_8055EBEC + off2))) = 0;
         off1 = off2 + 0x138;
         p[4] = count + 2;
+        p[12] = -1;
+        p[11] = -1;
+        p[13] = -1;
         p[5] = count + 3;
-        p[10] = -1; p[12] = -1; p[11] = -1; p[13] = -1;
-        *(float *)((char *)p + 0x38) = value; *(char *)((char *)p + 0x3C) = 0;
-        p[16] = -1; p[18] = -1; p[17] = -1; p[19] = -1;
-        *(float *)((char *)p + 0x50) = value; *(char *)((char *)p + 0x54) = 0;
-        p[22] = -1; p[24] = -1; p[23] = -1; p[25] = -1;
-        *(float *)((char *)p + 0x68) = value; *(char *)((char *)p + 0x6C) = 0;
-        p[28] = -1; p[30] = -1; p[29] = -1; p[31] = -1;
-        *(float *)((char *)p + 0x80) = value; *(char *)((char *)p + 0x84) = 0;
-        p[34] = -1; p[36] = -1; p[35] = -1; p[37] = -1;
-        *(float *)((char *)p + 0x98) = value; *(char *)((char *)p + 0x9C) = 0;
-        p[40] = -1; p[42] = -1; p[41] = -1; p[43] = -1;
-        *(float *)((char *)p + 0xB0) = value; *(char *)((char *)p + 0xB4) = 0;
-        p[46] = -1; p[48] = -1; p[47] = -1; p[49] = -1;
-        *(float *)((char *)p + 0xC8) = value; *(char *)((char *)p + 0xCC) = 0;
-        p[52] = -1; p[54] = -1; p[53] = -1; p[55] = -1;
-        *(float *)((char *)p + 0xE0) = value; *(char *)((char *)p + 0xE4) = 0;
-        p[58] = 0;
-        p[75] = 0;
+        p[10] = -1;
+        *((float *) (((char *) p) + 0x38)) = value;
+        *((char *) (((char *) p) + 0x3C)) = 0;
+        p[16] = -1;
+        p[18] = -1;
+        p[17] = -1;
+        p[19] = (-1) & 0xFFu;
+        *((float *) (((char *) p) + 0x50)) = value;
+        *((char *) (((char *) p) + 0x54)) = 0;
+        p[22] = -1;
+        p[24] = (-1) & 0xFF;
+        p[23] = -1;
+        p[25] = -1;
+        *((float *) (((char *) p) + 0x68)) = value;
+        *((char *) (((char *) p) + 0x6C)) = 0;
+        p[28] = -1;
+        p[30] = (-1) & 0xFFu;
+        p[29] = -1;
+        p[31] = -1;
+        *((float *) (((char *) p) + 0x80)) = value;
+        *((char *) (((char *) p) + 0x84)) = 0;
+        p[34] = -1;
+        p[36] = -1;
+        p[35] = -1;
+        p[37] = -1;
+        *((float *) (((char *) p) + 0x98)) = value;
+        *((char *) (((char *) p) + 0x9C)) = 0;
+        p[40] = -1;
+        p[42] = -1;
+        p[41] = -1;
+        p[43] = -1;
+        *((float *) (((char *) p) + 0xB0)) = value;
+        *((char *) (((char *) p) + 0xB4)) = 0;
+        p[46] = -1;
+        p[48] = (-1) & 0xFF;
+      }
+      p[47] = -1;
+      p[49] = -1;
+      *((float *) (((char *) p) + 0xC8)) = value;
+      *((char *) (((char *) p) + 0xCC)) = 0;
+      p[52] = -1;
+      p[54] = -1;
     }
-    return (int)p;
+    p[53] = -1;
+    p[55] = -1;
+    *((float *) (((char *) p) + 0xE0)) = value;
+    *((char *) (((char *) p) + 0xE4)) = 0;
+    p[58] = 0;
+    p[75] = 0;
+  }
+
+  return (int) p;
 }
 int fn_80128670(int);
 void fn_802C6CF8(int);
