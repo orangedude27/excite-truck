@@ -18,7 +18,7 @@ typedef struct {
 extern Unk801E4E44Vertex lbl_80487578[];
 extern u16 lbl_80487B18[];
 extern Unk801E4E44State lbl_80487C88;
-extern s32 batchVertexCount, batchIndexCount, lbl_8055EAB0;
+extern s32 batchVertexCount, batchIndexCount, batchDrawMode;
 void fn_801E4E44(void);
 
 extern void drawFifoTriangles(s32, s32, s32, s32);
@@ -79,7 +79,7 @@ void fn_801E4E44(void)
 s32 beginMeshPass(void) {
     batchVertexCount = 0;
     batchIndexCount = 0;
-    lbl_8055EAB0 = 1;
+    batchDrawMode = 1;
     return 1;
 }
 
@@ -106,10 +106,10 @@ s32 fn_801E4F3C(s32 color, s32 emitTriangle, f32 x, f32 y, f32 z, f32 u, f32 v) 
     return 0;
 }
 /* End the current mesh pass: flush/compact the vertex and index buffers
- * (fn_801E4E44) and reset the mesh mode (lbl_8055EAB0) to 0 (idle). */
+ * (fn_801E4E44) and reset the mesh mode (batchDrawMode) to 0 (idle). */
 void endMeshPass(void) {
     fn_801E4E44();
-    lbl_8055EAB0 = 0;
+    batchDrawMode = 0;
 }
 
 extern f32 lbl_80562D40;
@@ -133,7 +133,7 @@ extern f32 lbl_80487C78[];
     lbl_80487C78[1] = y;
     lbl_80487C78[2] = z;
     lbl_80487C78[3] = size;
-    lbl_8055EAB0 = 2;
+    batchDrawMode = 2;
     return 1;
 }
 extern f32 lbl_80562D44, lbl_80562D48;
@@ -192,10 +192,10 @@ void fn_801E5174(f32 arg0, f32 arg1, f32 arg2)
 }
 #pragma pop
 /* End the current mesh pass: flush/compact the vertex and index buffers
- * (fn_801E4E44) and reset the mesh mode (lbl_8055EAB0) to 0 (idle). */
+ * (fn_801E4E44) and reset the mesh mode (batchDrawMode) to 0 (idle). */
 void fn_801E5348(void) {
     fn_801E4E44();
-    lbl_8055EAB0 = 0;
+    batchDrawMode = 0;
 }
 
 #pragma push
@@ -209,7 +209,7 @@ s32 fn_801E5370(s32 value, s32 lastIndex, f32 scale) {
     lbl_80487C88.unk_0x28 = 0;
     lbl_80487C88.unk_0x30 = lastIndex + 1;
     lbl_80487C88.unk_0x34 = scale;
-    lbl_8055EAB0 = 3;
+    batchDrawMode = 3;
     return 1;
 }
 
@@ -370,9 +370,9 @@ void fn_801E53A8(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, f32 arg4) {
 }
 #pragma pop
 /* End the current mesh pass: flush/compact the vertex and index buffers
- * (fn_801E4E44) and reset the mesh mode (lbl_8055EAB0) to 0 (idle). */
+ * (fn_801E4E44) and reset the mesh mode (batchDrawMode) to 0 (idle). */
 void fn_801E58FC(void) {
     fn_801E4E44();
-    lbl_8055EAB0 = 0;
+    batchDrawMode = 0;
 }
 
