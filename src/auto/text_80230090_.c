@@ -726,68 +726,33 @@ void *fn_8023139C(void *buf, int len, u32 val)
   int temp = len - 1;
   int n = temp - ((temp - 1) / 3);
   int p;
-  int used;
   int i;
   u32 max;
   char *dst;
   int digits;
+
   p = 1;
-  used = 0;
-  if (n > 0)
-  {
-    int m = (0, n - 8);
-    if (n > 8)
-    {
-      int ok = 0;
-      if ((n >= 0) && (n <= 0x7FFFFFFE))
-      {
-        ok = 1;
-      }
-      if (ok)
-      {
-        u32 count = ((u32) (m + 7)) >> 3;
-        if (m > 0)
-        {
-          do
-          {
-            p *= 100000000;
-            used += 8;
-          }
-          while ((--count) != 0);
-        }
-      }
-    }
-    i = n - used;
-    if (used < n)
-    {
-      do
-      {
-        p *= 10;
-      }
-      while ((--i) != 0);
-    }
+  for (i = 0; i < n; i++) {
+    p *= 10;
   }
   max = p - 1;
-  if (val < max)
-  {
+  if (val < max) {
     max = val;
   }
   (dst = ((char *) buf) + len)[-1] = '\0';
+  val = max;
   digits = 4;
   dst -= 2;
-  do
-  {
-    if ((--digits) == 0)
-    {
+  do {
+    if ((--digits) == 0) {
       *dst = ',';
       digits = 3;
       dst--;
     }
-    *dst = (max % 10) + '0';
-    max /= 10;
+    *dst = (val % 10) + '0';
+    val /= 10;
     dst--;
-  }
-  while (max != 0);
+  } while (val != 0);
   return dst + 1;
 }
 #pragma pop
