@@ -123,7 +123,7 @@ void fn_8013B950(void) {
                 *(int *)((char *)bestItem + 4)) {
                 score = fn_801B2F90(selected, bestIndex);
                 rounded = score;
-                *(float *)lbl_8042F8A8 = score;
+                *(float *)lbl_8042F8A8 = rounded;
                 *(int *)((char *)lbl_8042F8A8 + 0xc) = bestIndex;
                 *((u8 *)lbl_8042F8A8 + 4) = (rounded < lbl_80561470);
             }
@@ -151,7 +151,6 @@ void fn_8013B950(void) {
 }
 #pragma cplusplus reset
 
-#pragma scheduling invalid_target
 void fn_8013BAE4(int arg0) {
     float sp10[12];
     int spC;
