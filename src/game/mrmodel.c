@@ -652,19 +652,18 @@ extern void MRModel_InitDisplayEntryRefCount(s32 *);
 #pragma push
 #pragma scheduling on
 #pragma optimize_for_size on
-#pragma opt_propagation off
-#pragma opt_common_subs off
+#pragma optimization_level 2
 void fn_802C5F48(void) {
     struct SubList {
-        unsigned int count;
+        int count;
         int capacity;
         void *buf;
     };
     register struct SubList *e64;
-    register struct SubList *e00;
-    register struct SubList *e70;
-    register struct SubList *e58;
-    register struct SubList *e7c;
+    struct SubList *e00;
+    struct SubList *e70;
+    struct SubList *e58;
+    struct SubList *e7c;
     char *base = (char *)gDisplayEntryPool;
     char *jumpTable = jumptable_8034B1B8;
     int zero;
