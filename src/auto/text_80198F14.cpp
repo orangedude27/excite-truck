@@ -4238,7 +4238,7 @@ extern "C" void fn_801A1F44(void* arg0, void* arg1) {
 }
 
 #pragma use_lmw_stmw off
-extern "C" void fn_801A1F98(const void *box, f32 *outMin, f32 *outMax)
+extern "C" void computeBoxBounds(const void *box, f32 *outMin, f32 *outMax)
 {
   f32 worldPoint[3];
   f32 localCorners[24];
