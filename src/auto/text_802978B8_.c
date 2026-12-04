@@ -199,60 +199,58 @@ extern float GetPlayerSpeed(int);
 extern double fn_8002F234(void);
 extern float PSVECSquareDistance(void *, void *);
 extern void fn_802C7AE0(int, void *, int);
-extern float lbl_80564580;
-extern float lbl_80564584;
-extern float lbl_80564588;
+extern const float lbl_80564580;
+extern const float lbl_80564584;
+extern const float lbl_80564588;
 extern char lbl_80558DC4[];
 #pragma paired_single off
 extern double __fabs(double);
 #pragma push
 #pragma processor 750
 void fn_80297AFC(void) {
-    int cameraPosition[3];
+    typedef struct { int x, y, z; } TmpVec;
+    TmpVec cameraPosition;
     void *camera;
     int offset;
     int i;
     char *record;
+    float zero;
+    float one;
+    float five;
     float speed;
-    float maximum;
-    float minimum;
-    float divisor;
     float value;
 
     camera = DrawList_getCurrentMatrix();
-    cameraPosition[0] = *(int *)((char *)camera + 0x24);
+    cameraPosition = *(TmpVec *)((char *)camera + 0x24);
     i = 0;
-    cameraPosition[1] = *(int *)((char *)camera + 0x28);
     offset = 0;
-    maximum = lbl_80564584;
-    minimum = lbl_80564580;
-    divisor = lbl_80564588;
-    cameraPosition[2] = *(int *)((char *)camera + 0x2C);
+    zero = lbl_80564584;
+    one = lbl_80564580;
+    five = lbl_80564588;
 
     for (; i < lbl_8055F7AC; offset += 0x40, i++) {
         float cur;
         float tmp;
+        float t;
         record = (char *)lbl_8055F7A8 + offset;
         speed = GetPlayerSpeed(-1);
         speed = speed * speed;
-        if (PSVECSquareDistance(cameraPosition, record + 0x2C) * speed >
+        if (PSVECSquareDistance(&cameraPosition, record + 0x2C) * speed >
             *(float *)(record + 0x3C) * *(float *)(record + 0x3C)) {
             tmp = (float)fn_8002F234();
             cur = *(float *)(record + 0x38);
-            value = tmp - *(float *)(record + 0x3C);
-            value = (value - maximum) / divisor;
-            if (value < minimum) {
-                value = minimum;
+            t = ((tmp - *(float *)(record + 0x3C)) - zero) / five;
+            if (one < t) {
+                t = one;
             }
-            if (value > maximum) {
-                value = maximum;
-            }
-            value = cur + value * (maximum - cur);
+            t = (t > zero) ? t : zero;
+            cur += t * (zero - cur);
+            value = cur;
         } else {
             value = *(float *)(record + 0x38);
         }
 
-        if (!((float)__fabs((double)value) <= *(float *)lbl_80558DC4)) {
+        if (!((float)__fabs(value) <= *(float *)lbl_80558DC4)) {
             fn_802C7AE0(*(int *)record, record + 8, *(int *)(record + 4));
         }
     }
