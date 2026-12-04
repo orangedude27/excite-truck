@@ -1350,9 +1350,9 @@ void fn_8025567C(void) {
     #define releaseAlarmObject fn_801EFF70
     #define releaseCachedRes   fn_80203DC8
     #define resetCarModelFlag  mrModelClearNameOverrides
-    extern u8 sCurrentUiView;
+    extern u8 lbl_8055F330;
     /* Tear down the active UI view (if any), then free all cached UI and resource state. */
-    if (sCurrentUiView != 0) {
+    if (lbl_8055F330 != 0) {
         resetUiSubsystems();
         resetViewState();
     }
