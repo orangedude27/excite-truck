@@ -1261,7 +1261,7 @@ void fn_8017353C(unsigned char *arg0, void *arg_sp0)
 extern void destroyEntrySetHolder(int, int);
 extern void deleteThreads__6SystemFv_80173A2C(void *);
 #pragma cplusplus on
-extern "C" void fn_801738D4(void *object) {
+extern "C" void releaseOwnedResources(void *object) {
     /* Release owned subobjects/resources at fixed offsets and delete thread list at +0x1A8. */
     class VObj { public: virtual void destroy(int); };
     VObj *subObject;
