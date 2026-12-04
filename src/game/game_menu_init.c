@@ -49,7 +49,7 @@ extern void fn_80265D4C(void);
 extern void ProbeEventMenus(void) DECOMP_DONT_INLINE;
 extern void fn_80004E20(void);
 extern void InitGameMenuSubsystems(void);
-extern void fn_80004CB4(void);
+extern void ShutdownGameMenuSubsystems(void);
 
 extern void fn_8020A634(void);
 extern void fn_8020CA30(void);
@@ -297,7 +297,7 @@ int fn_80004D64(char* args) {
     return 1;
 }
 
-/* Initialize the game/menu subsystems in boot order (core services, resources/UI, audio/DSP, game modules), register the scene callbacks, then finalize setup; paired with fn_80004CB4's shutdown. */ void InitGameMenuSubsystems(void) {
+/* Initialize the game/menu subsystems in boot order (core services, resources/UI, audio/DSP, game modules), register the scene callbacks, then finalize setup; paired with ShutdownGameMenuSubsystems's shutdown. */ void InitGameMenuSubsystems(void) {
     /* Runs the main game/menu initialization sequence: core subsystems, resources/UI,
        audio/DSP, game modules, then registers scene/callback handlers and finalizes setup. */
     void* menuData = lbl_802FAEA0;
@@ -394,7 +394,7 @@ int resolveMenuEntry(const char *menuName)
     return 0;
 }
 /* Shutdown/reset sequence for game/menu subsystems during bootstrap teardown. */
-/* Shut down all game and menu subsystems during bootstrap teardown, calling each subsystem's reset/teardown routine in order. */ void fn_80004CB4(void) {
+/* Shut down all game and menu subsystems during bootstrap teardown, calling each subsystem's reset/teardown routine in order. */ void ShutdownGameMenuSubsystems(void) {
     fn_8020A634();
     fn_802E9880(0);
     fn_802E9884(0);
@@ -446,7 +446,7 @@ int resolveMenuEntry(const char *menuName)
     } else {
         fn_8023B6B0();
     }
-    fn_80004CB4();
+    ShutdownGameMenuSubsystems();
     fn_80129BF8();
     fn_80265D4C();
 }

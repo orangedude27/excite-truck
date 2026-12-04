@@ -59,7 +59,7 @@ typedef struct RoadSndParamDir Dir_8020CA3C;
 
 /* Road-sound module start-up hook, empty in this build.  The bootstrap init
  * InitGameMenuSubsystems calls it once among the other subsystem starts (just after
- * fn_802789A8), and its teardown fn_80004CB4 calls the matching empty
+ * fn_802789A8), and its teardown ShutdownGameMenuSubsystems calls the matching empty
  * shutdown hook fn_8020CA34; the third empty hook fn_8020CA38 is called by
  * fn_8000AA38 when it releases the sound/UI state.  Nothing to do here: the
  * road-sound container is built per owner by RoadSnd_createContainer and released by
@@ -69,7 +69,7 @@ void fn_8020CA30(void) {
 }
 
 /* Road-sound module shutdown hook, empty in this build.  It is the twin of
- * the start-up hook fn_8020CA30: the bootstrap teardown fn_80004CB4 calls it
+ * the start-up hook fn_8020CA30: the bootstrap teardown ShutdownGameMenuSubsystems calls it
  * among the other subsystem stops (between fn_800218F8 and fn_802789B0).
  * Nothing to release here -- every road-sound container is destroyed by
  * fn_8020CC78 through its own vtable, so the module holds no global state. */
