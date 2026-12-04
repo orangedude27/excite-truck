@@ -2738,7 +2738,7 @@ void wudInitSub(void) {
     extern u8 lbl_80560CF4;
     extern u8 lbl_80560CF5;
     extern u8 lbl_80560CF6;
-    extern char lbl_80313644[];
+    extern char sWudInitSubMsg[];
     extern void BTA_DmSetDeviceName(char *);
     extern s32 btmRegisterVSEvents(s32);
     extern s32 btmRegisterDeviceStatusNotif(s32);
@@ -2763,7 +2763,7 @@ void wudInitSub(void) {
     deviceClass[0] = lbl_80560CF4;
     deviceClass[1] = lbl_80560CF5;
     deviceClass[2] = lbl_80560CF6;
-    DBPrintf_8006CFA8(lbl_80313644, lbl_80560CF5, lbl_80560CF4,
+    DBPrintf_8006CFA8(sWudInitSubMsg, lbl_80560CF5, lbl_80560CF4,
                       lbl_80560CF3, lbl_80560CF2, lbl_80560CF1, lbl_80560CF0);
     BTA_DmSetDeviceName((char *)deviceName);
     BTM_SetDeviceClass(deviceClass);
