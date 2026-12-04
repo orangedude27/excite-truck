@@ -2,7 +2,7 @@
 // Symbol guide (the project cannot rename game symbols yet): initShotHooks
 // (fn_802E46AC), initShot (fn_802E46B0), invalidateSavedState (fn_802E46E4),
 // checkScreenshotHotkey (fn_802E46F0), anyInputPending (fn_802E47B8),
-// (fn_802E47E8), recordInput (recordInputHistory), matchKeySequence
+// (ClearKeyHistory), recordInput (recordInputHistory), matchKeySequence
 // (MatchKeySequence), inputNibble (fn_802E4A10), keyPressed (isKeyPressed),
 // pollInput (fn_802E4A2C), restoreSavedState (restoreSavedInputState).
 // Recovered TU window 0x802E46AC..0x802E4C0C (see docs/attribution_analysis.md).
@@ -21,7 +21,7 @@ extern u16 lbl_8055FF5A;
 extern u16 lbl_804FC418[];
 extern s32 fn_802ECC10(void);
 extern s32 KERNEL_GetTimeMs(void);
-extern void fn_802E47E8(void);
+extern void ClearKeyHistory(void);
 #pragma dont_inline on
 /* No-op screenshot subsystem init hook, called once at boot by fn_802E46B0. */
 void fn_802E46AC(void) {}
@@ -36,7 +36,7 @@ void fn_802E46B0(void) {
 #define lastInputTime  lbl_8055FF5C
 #define gSavedStatePtr lbl_8055D1C0
     lastInputTime = 0;
-    fn_802E47E8();
+    ClearKeyHistory();
     gSavedStatePtr = (void *)-1;
     fn_802E46AC();
 #undef lastInputTime
@@ -114,7 +114,7 @@ s32 fn_802E47B8(void) {
 }
 
 /* Clear the four-entry (8-byte) recent-key history used for screenshot combos. */
-/* Clears the four-entry recent-key history ring used for screenshot combos. */ void fn_802E47E8(void) {
+/* Clears the four-entry recent-key history ring used for screenshot combos. */ void ClearKeyHistory(void) {
     memset(&gKeyHistory, 0, 8);
 }
 

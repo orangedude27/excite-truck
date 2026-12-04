@@ -97,7 +97,7 @@ extern char songIdParamName;
 extern float fn_8020A5F0(void);
 extern void fn_8023D704(s32);
 extern void fn_80129AFC(void);
-extern void fn_802E47E8(void);
+extern void ClearKeyHistory(void);
 extern void InitMenuSelectionState(void);
 extern s32 fn_80246E4C(void);
 extern s32 fn_80278A1C(const char *);
@@ -468,7 +468,7 @@ extern "C" void runKioskDemoSelection(void) {
     lbl_8055F260 = 1;
     fn_8023D704(0);
     fn_80129AFC();
-    fn_802E47E8();
+    ClearKeyHistory();
     InitMenuSelectionState();
 
     demoIndex = 0;

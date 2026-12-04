@@ -69,7 +69,7 @@ extern void fn_80230114(void);
 extern void fn_80232230(void);
 extern void fn_8023243C(void);
 extern void KERNEL_GetTimeMs(void);
-extern void fn_802E47E8(void);
+extern void ClearKeyHistory(void);
 extern void fn_802E712C(void);
 extern void fn_802E986C(void*);
 extern void fn_802E9870(void*);
@@ -351,7 +351,7 @@ int fn_80004D64(char* args) {
     fn_802E9888((void*)fn_8023ED30);
     fn_802789AC();
     fn_80127464();
-    fn_802E47E8();
+    ClearKeyHistory();
     fn_800049C0();
 }
 

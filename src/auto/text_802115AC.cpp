@@ -114,7 +114,7 @@ extern "C" void fn_80236918(void *, void *, void (*)(void));
 extern "C" void fn_80236950(void);
 extern "C" void fn_802D08C4(s32);
 extern "C" void fn_802E3D00(void);
-extern "C" void fn_802E47E8(void);
+extern "C" void ClearKeyHistory(void);
 extern "C" char lbl_8033D1E0[];
 extern "C" u8 *lbl_8055B6BC;
 
@@ -1731,7 +1731,7 @@ extern "C" s32 runDescriptorUiFlow(void *descriptor, s32 arg1, s32 arg2, s32 arg
     heapBefore = fn_80128314(0);
     fn_802141A0(&window, descriptor, arg1, arg2, arg3, 0);
     fn_80127A24();
-    fn_802E47E8();
+    ClearKeyHistory();
     savedResultCallback = lbl_8055EF0C;
     fn_80218D54(window, 0);
     lbl_8055EF0C = *(s32 (**)(s32 *))((char *)descriptor + 8);

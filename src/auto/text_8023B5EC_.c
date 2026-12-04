@@ -33,7 +33,7 @@ extern void fn_80012788(void);
 extern void runKioskDemoSelection(void);
 extern void fn_80012778(void);
 extern void fn_80129AEC(int);
-extern void fn_802E47E8(void);
+extern void ClearKeyHistory(void);
 extern void fn_80127A24(void);
 extern void fn_8027B690(void);
 extern int fn_8012742C(void);
@@ -70,7 +70,7 @@ void fn_8023B670(void) {
    tear the mode down. */
 void fn_8023B6B0(void) {
     fn_80129AEC(0);
-    fn_802E47E8();
+    ClearKeyHistory();
     fn_80127A24();
     fn_8023B618();
     fn_8027B690();

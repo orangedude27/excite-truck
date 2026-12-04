@@ -4341,7 +4341,7 @@ extern "C" char lbl_80490934[];
 extern "C" void fn_801A7844(s32);
 extern "C" s32 getNextTriggeredInput(s32);
 extern "C" void fn_801A7E54(void *, s32, s32);
-extern "C" void fn_802E47E8(void);
+extern "C" void ClearKeyHistory(void);
 /* A control the player can bind: which kind of input, from which of the four
    devices, and which key, button or axis of it.  The input-binding helpers of
    the text_801A75B4 unit look a descriptor like this up in the binding table,
@@ -4365,7 +4365,7 @@ typedef struct KeyPrompt {
 #define Input_Update     fn_801A7844  /* re-read the devices (1: reset them) and the pointer */
 #define Input_NextKey    getNextTriggeredInput  /* next triggered control -> its descriptor */
 #define Input_KeyName    fn_801A7E54  /* descriptor -> display name */
-#define KeyHistory_Clear fn_802E47E8  /* drop the typed-key history */
+#define KeyHistory_Clear ClearKeyHistory  /* drop the typed-key history */
 #pragma push
 #pragma small_data off
 extern "C" void *fn_8021F394(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
