@@ -14,7 +14,7 @@ static inline void fn_80216244_rotate(const f32 *m, f32 *out, const f32 *v) {
     }
 }
 
-extern void *lbl_8055EF88;
+extern void *sPrimaryUiGroup;
 extern s32 lbl_8055EF78;
 extern u32 lbl_8055EF7C;
 extern u32 lbl_8055EF8C;
@@ -218,7 +218,7 @@ s32 fn_802160AC(void)
   f32 a;
   f32 *new_var;
   f32 b;
-  register s32 cond = (s32)lbl_8055EF88;
+  register s32 cond = (s32)sPrimaryUiGroup;
   if (cond != 0)
   {
     temp_r31 = fn_8021832C();
@@ -260,7 +260,7 @@ void fn_80216194(void) {
 }
 
 #define sWindowGroupTable lbl_804908C8
-#define sPrimaryGroup     lbl_8055EF88
+#define sPrimaryGroup     sPrimaryUiGroup
 #define updateGroup       fn_80218464
 #pragma dont_inline on
 void fn_802161CC(s32 includePrimary) {
@@ -319,7 +319,7 @@ s32 fn_80216244(void) {
             matrix[10] += pos[1];
             matrix[11] += pos[2];
             DrawList_loadMatrix(matrix);
-            fn_8023108C(obj == lbl_8055EF88);
+            fn_8023108C(obj == sPrimaryUiGroup);
             UiMenu_RenderChildren(obj);
         }
     }
@@ -342,21 +342,21 @@ s32 processUiInput(void) {
         s32 y = (s32)((lbl_80563480 * (f32)event[2]) / (f32)sScreenHeight);
         sPointerScreenX = x;
         sPointerScreenY = y;
-        if (lbl_8055EF88) {
+        if (sPrimaryUiGroup) {
             switch (event[0]) {
-            case 0: fn_80217590(lbl_8055EF88, x, y); break;
-            case 1: fn_802176D4(lbl_8055EF88, x, y); break;
-            case 2: fn_8021749C(lbl_8055EF88, x, y); break;
-            case 3: fn_802175F0(lbl_8055EF88, x, y); break;
-            case 4: fn_80217734(lbl_8055EF88, x, y); break;
-            case 7: fn_80217834(lbl_8055EF88); break;
-            case 8: fn_80217854(lbl_8055EF88); break;
+            case 0: fn_80217590(sPrimaryUiGroup, x, y); break;
+            case 1: fn_802176D4(sPrimaryUiGroup, x, y); break;
+            case 2: fn_8021749C(sPrimaryUiGroup, x, y); break;
+            case 3: fn_802175F0(sPrimaryUiGroup, x, y); break;
+            case 4: fn_80217734(sPrimaryUiGroup, x, y); break;
+            case 7: fn_80217834(sPrimaryUiGroup); break;
+            case 8: fn_80217854(sPrimaryUiGroup); break;
             }
         }
     }
     if (fn_802E47B8()) {
         s32 key = fn_802E46F0();
-        if (lbl_8055EF88) fn_80217874(lbl_8055EF88, key);
+        if (sPrimaryUiGroup) fn_80217874(sPrimaryUiGroup, key);
     }
 }
 
@@ -368,10 +368,10 @@ void fn_8021662C(void) {
     fn_80211F64();
     if (lbl_8055EF90 != NULL) lbl_8055EF90();
     processUiInput();
-    if (lbl_8055EF88 != 0) fn_80129AFC();
+    if (sPrimaryUiGroup != 0) fn_80129AFC();
     fn_802161CC(0);
-    if (lbl_8055EF88 != 0) {
-        fn_80218370(lbl_8055EF88);
+    if (sPrimaryUiGroup != 0) {
+        fn_80218370(sPrimaryUiGroup);
     }
     if (savedFrameState == (s32)lbl_8055EF78) {
         if ((s32)lbl_8055EF70 == 0) fn_802166B8();
@@ -406,7 +406,7 @@ u32 *fn_80216708(void) {
 /* Clears a 16-entry state array and related counters/flags to zero. */
 void fn_80216710(void) {
     int index;
-    lbl_8055EF88 = 0;
+    sPrimaryUiGroup = 0;
     for (index = 0; index < 16; index++) {
         lbl_804908C8[index] = 0;
     }
@@ -503,10 +503,10 @@ void fn_802168E0(void) {
     fn_80218B88();
 }
 
-extern void *lbl_8055EF88;
+extern void *sPrimaryUiGroup;
 /* UIGetActiveWindow: return the currently active UI window (NULL when none). */
 void* fn_802168E4(void) {
-    return lbl_8055EF88;
+    return sPrimaryUiGroup;
 }
 
 void fn_802168EC(void *parent, void *child, int id) {
@@ -557,9 +557,9 @@ s32 fn_802168F0(void *arg0) {
     fn_802D3E9C(0);
     *(u8 *)&lbl_8055EF98 = 1;
     fn_80127A84(&sPointerScreenX, &sPointerScreenY, &sp8);
-    prev = lbl_8055EF88;
+    prev = sPrimaryUiGroup;
     sp[0] = lbl_80563458;
-    lbl_8055EF88 = arg0;
+    sPrimaryUiGroup = arg0;
     sp[1] = lbl_80563458;
     fn_80236780();
     fn_8021734C(arg0);
@@ -567,7 +567,7 @@ s32 fn_802168F0(void *arg0) {
     fn_801282E8();
     lbl_8055EF70 = 0;
     if (prev != 0) lbl_8055EF74 = 0;
-    fn_80217734(lbl_8055EF88, sPointerScreenX, sPointerScreenY);
+    fn_80217734(sPrimaryUiGroup, sPointerScreenX, sPointerScreenY);
     fn_80211F64();
     fn_80211F64();
     f2 = sp[0] > lbl_80563484 ? sp[0] : lbl_80563484;
@@ -580,17 +580,17 @@ s32 fn_802168F0(void *arg0) {
     f31 = lbl_80563488;
     while (lbl_8055EF70 == 0) {
         fn_80236674();
-        if (lbl_8055EF88 != 0) {
-            void (*cb)(void *) = *(void (**)(void *))((u8 *)lbl_8055EF88 + 0x434);
-            if (cb != 0) cb(lbl_8055EF88);
+        if (sPrimaryUiGroup != 0) {
+            void (*cb)(void *) = *(void (**)(void *))((u8 *)sPrimaryUiGroup + 0x434);
+            if (cb != 0) cb(sPrimaryUiGroup);
             if (f28 < f30) {
-                fn_8021747C(lbl_8055EF88, 1, sp, f28);
+                fn_8021747C(sPrimaryUiGroup, 1, sp, f28);
             } else {
                 if (flag == 0) {
                     flag = 1;
                     fn_80230E90(0);
                 }
-                fn_8021747C(lbl_8055EF88, 2, sp, lbl_80563468);
+                fn_8021747C(sPrimaryUiGroup, 2, sp, lbl_80563468);
             }
         }
         if (f31 > f28) {
@@ -626,7 +626,7 @@ s32 fn_802168F0(void *arg0) {
         }
         if (sp[1] > f28) {
             fn_80236674();
-            if (lbl_8055EF88 != 0) fn_8021747C(lbl_8055EF88, 3, sp, f30);
+            if (sPrimaryUiGroup != 0) fn_8021747C(sPrimaryUiGroup, 3, sp, f30);
         }
         fn_802161CC(1);
         fn_802166B8();
@@ -637,10 +637,10 @@ s32 fn_802168F0(void *arg0) {
     fn_80216194();
     lbl_8055EF70 = 0;
     fn_802173F8(arg0);
-    lbl_8055EF88 = prev;
+    sPrimaryUiGroup = prev;
     if (prev != 0) {
         fn_80217734(prev, sPointerScreenX, sPointerScreenY);
-        if (*(u8 *)((u8 *)arg0 + 0xDE4) == 0) fn_80217478(lbl_8055EF88);
+        if (*(u8 *)((u8 *)arg0 + 0xDE4) == 0) fn_80217478(sPrimaryUiGroup);
     }
     fn_80236848();
     if (*(u8 *)((u8 *)arg0 + 0xDE4) == 0) fn_80236600();
