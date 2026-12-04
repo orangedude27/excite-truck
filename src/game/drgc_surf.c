@@ -1002,8 +1002,6 @@ void fn_802D5B8C(void *arg0) {
 }
 
 #pragma dont_inline on
-#pragma push
-#pragma processor 750
 void fn_802D5F88(s32 arg0) {
     u32 flags = *(u32 *)((u8 *)arg0 + 0xC);
     u32 normalized = flags & 0xFFCFFFFF;
@@ -1014,7 +1012,6 @@ void fn_802D5F88(s32 arg0) {
         gCachedVertexMode = mode;
     }
 }
-#pragma pop
 
 #pragma push
 #pragma dont_inline on
