@@ -29,7 +29,7 @@ extern char lbl_80335BFC[];
 extern f32 lbl_80562604;
 extern f32 lbl_80562610;
 extern void *memset(void *, int, unsigned long);
-extern void *lbl_8055E678; /* count (s32) of deity slot indices in the order table lbl_80435C30 */
+extern void *sDeitySlotCount; /* count (s32) of deity slot indices in the order table lbl_80435C30 */
 extern u8 sDeadlineArmed;
 extern f32 sDeadline;
 extern s32 lbl_8055E688;
@@ -463,7 +463,7 @@ extern "C" s32 fn_801B0E40(s32 slotIndex, s32 *minRank) {
     rankNode = slot->getRankNode();
     rank = *(s32 *)((u8 *)rankNode + 4);
     forwardRank = rank;
-    while (forwardRank <= (s32)lbl_8055E678) {
+    while (forwardRank <= (s32)sDeitySlotCount) {
         fn_801B2F40(forwardRank - 1);
         if (((s32 (*)(void))fn_801B0DF0)() != 0) return 0;
         forwardRank++;
@@ -674,7 +674,7 @@ extern void qsort(void *, unsigned long, unsigned long, s32 (*)(const void *, co
 #pragma dont_inline on
 void fn_801B1318(void) {
 #define deitySlotOrderTable lbl_80435C30
-#define deitySlotCount lbl_8055E678
+#define deitySlotCount sDeitySlotCount
 #define deitySlotBase lbl_8055E684
 #define CompareDeitySlotRanks fn_801B11DC
     s32 *p;
@@ -708,16 +708,16 @@ void fn_801B1390(s32 trackIndex, s32 offset) {
     };
     s32 currentIndex = fn_8026A344();
     if (fn_801B526C() != 0) {
-        s32 newIndex = ((s32)lbl_8055E678 + offset + currentIndex) % (s32)lbl_8055E678;
+        s32 newIndex = ((s32)sDeitySlotCount + offset + currentIndex) % (s32)sDeitySlotCount;
         fn_8026A248(newIndex, trackIndex);
     } else {
         s32 mappedIndex = 0;
-        if (currentIndex >= 0 && currentIndex < (s32)lbl_8055E678) {
+        if (currentIndex >= 0 && currentIndex < (s32)sDeitySlotCount) {
             Dummy *entry = (Dummy *)((u8 *)lbl_8055E684 + (currentIndex << 7));
             void *result = entry->d2();
             mappedIndex = *(s32 *)((u8 *)result + 4) - 1;
         }
-        mappedIndex = ((s32)lbl_8055E678 + offset + mappedIndex) % (s32)lbl_8055E678;
+        mappedIndex = ((s32)sDeitySlotCount + offset + mappedIndex) % (s32)sDeitySlotCount;
         fn_8026A248(lbl_80435C30[mappedIndex], trackIndex);
     }
 }
@@ -881,7 +881,7 @@ extern "C" void fn_801B15A8(s32 arg0, f32 farg0) {
                             if (lbl_8055E69C == lbl_8055E67C) {
                                 s32 offset, i;
                                 Abend_Log(lbl_80335B04);
-                                for (i = 0, offset = 0; i < (s32)lbl_8055E678; i++, offset += 0x80) {
+                                for (i = 0, offset = 0; i < (s32)sDeitySlotCount; i++, offset += 0x80) {
                                     u8 *base = (u8 *)lbl_8055E684;
                                     *(base + offset + 0x78) = one;
                                 }
@@ -1313,7 +1313,7 @@ loop_25:
         var_f31 = lbl_805625BC;
         var_r27 = 0;
         var_r29_2 = 0;
-        for (; var_r27 < (s32) lbl_8055E678; var_r29_2 += 0x80, var_r27++) {
+        for (; var_r27 < (s32) sDeitySlotCount; var_r29_2 += 0x80, var_r27++) {
         G *item = (G *)((u8 *)lbl_8055E684 + var_r29_2);
         temp_r3_9 = item->f8();
         if ((var_r27 != (s32) M2C_FIELD(arg0, s32 *, 0x60)) && ((u32) (M2C_FIELD(temp_r3_9, s32 *, 0x10) + 0xAFBD0000) == 0x4152U)) {
@@ -1403,7 +1403,7 @@ extern "C" void fn_801B2024(void *arg0) {
     lbl_8055E690 = modeIndex;
     lbl_8055E691 = (flags >> 9) & 1;
     itemCount = *fn_801769D8(modeIndex);
-    lbl_8055E678 = (void *)itemCount;
+    sDeitySlotCount = (void *)itemCount;
     lbl_8055E67C = 0;
     poolMemory = operatorNewArray((itemCount << 7) + 0x10, resourceBase + 0x130);
     lbl_8055E684 =
@@ -1498,7 +1498,7 @@ extern "C" void fn_801B228C(void) {
      * release the two loaded resource containers (lbl_8055E66C, lbl_8055E670). */
     fn_8002F6AC(lbl_8055E684, (void (*)(void))fn_801B2118);
     lbl_8055E684 = 0;
-    lbl_8055E678 = 0;
+    sDeitySlotCount = 0;
     if (lbl_8055E68C != 0) {
         if (lbl_8055E68C != 0) {
             ((VSingle *)lbl_8055E68C)->m(1);
@@ -1559,7 +1559,7 @@ void updateGreenFlag(void) {
     if (sDeadlineArmed && currentTime >= sDeadline) {
         if (state == 0) {
             fn_801E89F4(1);
-            for (entryIndex = 0, entryOffset = 0; entryIndex < (s32)lbl_8055E678; entryOffset += 0x80, entryIndex++) {
+            for (entryIndex = 0, entryOffset = 0; entryIndex < (s32)sDeitySlotCount; entryOffset += 0x80, entryIndex++) {
                 entry = (u8 *)lbl_8055E684 + entryOffset;
                 fn_8018B0D0(*(s32 *)((u8 *)entry + 0x5C), 2);
                 fn_801CB3AC(*(s32 *)((u8 *)entry + 0x60));
@@ -1573,7 +1573,7 @@ void updateGreenFlag(void) {
             sRaceActiveFlag = 0;
             resetIndex = 0;
             resetOffset = 0;
-            while (resetIndex < (s32)lbl_8055E678) {
+            while (resetIndex < (s32)sDeitySlotCount) {
                 *(s32 *)((u8 *)lbl_8055E684 + resetOffset + 0x28) = sRaceActiveFlag;
                 resetOffset += 0x80;
                 resetIndex++;
@@ -1737,13 +1737,13 @@ extern "C" void fn_801B265C(void) {
     sDeadlineArmed = 0;
     memset(lbl_80435C30, -1, 0x20);
     ((Mgr *)fn_80156A40())->v6();
-    for (i = 0, j = 0; i < (s32)lbl_8055E678; j += 0x80, i++) {
+    for (i = 0, j = 0; i < (s32)sDeitySlotCount; j += 0x80, i++) {
         fn_801B1A5C((u8 *)lbl_8055E684 + j);
     }
     {
         u8 *obj;
         s32 off, n;
-        for (n = 0, off = 0; n < (s32)lbl_8055E678; off += 0x80, n++) {
+        for (n = 0, off = 0; n < (s32)sDeitySlotCount; off += 0x80, n++) {
             obj = (u8 *)lbl_8055E684 + off;
             {
                 f32 value = lbl_805625F0;
@@ -1761,11 +1761,11 @@ extern "C" void fn_801B265C(void) {
             }
         }
     }
-    for (i = 0; i < (s32)lbl_8055E678; i++) {
+    for (i = 0; i < (s32)sDeitySlotCount; i++) {
         order[i] = i;
     }
-    qsort(order, (unsigned long)lbl_8055E678, 4, (s32 (*)(const void *, const void *))fn_801B25B0);
-    for (i = 0; i < (s32)lbl_8055E678; i++) {
+    qsort(order, (unsigned long)sDeitySlotCount, 4, (s32 (*)(const void *, const void *))fn_801B25B0);
+    for (i = 0; i < (s32)sDeitySlotCount; i++) {
         *(s32 *)((u8 *)lbl_8055E684 + (order[i] << 7) + 0x6C) = i;
     }
 }
@@ -1791,10 +1791,10 @@ extern "C" void fn_801B2910(void) {
     sDeadlineArmed = 0;
     fn_801E89F4(0);
     *(s32 *)((u8 *)&lbl_80435BE8 + 0x40) = 0;
-    for (i = 0, j = 0; i < (s32)lbl_8055E678; j += 0x80, i++) {
+    for (i = 0, j = 0; i < (s32)sDeitySlotCount; j += 0x80, i++) {
         ((Obj *)((u8 *)lbl_8055E684 + j))->v0();
     }
-    for (i = 0; i < (s32)lbl_8055E678; i++) {
+    for (i = 0; i < (s32)sDeitySlotCount; i++) {
         u32 idx = *(s32 *)((u8 *)lbl_8055E684 + (i << 7) + 8) - 1;
         lbl_80435C30[idx] = i;
     }
@@ -1802,7 +1802,7 @@ extern "C" void fn_801B2910(void) {
         ((Obj *)lbl_8055E68C)->v7();
     }
     fn_801B234C(lbl_8055E3C8 + lbl_80562618);
-    one = (s32)lbl_8055E678 == 1;
+    one = (s32)sDeitySlotCount == 1;
     if (one) {
         f31 = lbl_805625BC;
     } else {
@@ -1816,7 +1816,7 @@ extern "C" void fn_801B2910(void) {
     p = lbl_80435C30;
     a = 0;
     b = 0;
-    for (i = 0; i < (s32)lbl_8055E678; i++, p++) {
+    for (i = 0; i < (s32)sDeitySlotCount; i++, p++) {
         u8 *o = (u8 *)lbl_8055E684 + (*p << 7);
         if (!(i & 1) && one) {
             *(s32 *)(o + 0x34) = a;
@@ -1883,7 +1883,7 @@ s32 fn_801B2C70(void *outTable) {
     s32 slotOffset;
     s32 i;
     memset(outTable, 0, 0xB0);
-    *(s32 *)outTable = (s32)lbl_8055E678;
+    *(s32 *)outTable = (s32)sDeitySlotCount;
     *(s32 *)((u8 *)outTable + 4) = lbl_8055E67C;
     zero = 0;
     *(u8 *)((u8 *)outTable + 0xC) = zero;
@@ -1898,7 +1898,7 @@ s32 fn_801B2C70(void *outTable) {
     entry = (struct CompetitorEntry *)((u8 *)outTable + 0x10);
     i = 0;
     slotOffset = 0;
-    while (i < (s32)lbl_8055E678) {
+    while (i < (s32)sDeitySlotCount) {
         i = i + 1;
         entry->value = *(s32 *)((u8 *)lbl_8055E684 + slotOffset + 8);
         slotOffset = slotOffset + 0x80;
@@ -1951,7 +1951,7 @@ extern "C" void fillRaceStateSnapshot(void *raceState) {
     deityIndex = 0;
     *(void **)((u8 *)raceState + 0x568) = lbl_8055E680;
     deitySlotOffset = 0;
-    while (deityIndex < (s32)lbl_8055E678) {
+    while (deityIndex < (s32)sDeitySlotCount) {
         Item *deity = (Item *)((u8 *)lbl_8055E684 + deitySlotOffset);
         void *deityState = deity->getState();
 
@@ -2020,7 +2020,7 @@ s32 fn_801B2EDC(s32 arg0, s32 arg1) {
 }
 
 void* getDeitySlotCount(void) {
-#define deitySlotCount lbl_8055E678
+#define deitySlotCount sDeitySlotCount
     /* Return the number of deity slot indices held in the order table lbl_80435C30. */
     return deitySlotCount;
 #undef deitySlotCount
