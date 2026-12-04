@@ -12,7 +12,7 @@ extern char stackAllocBufName[];
 __declspec(section ".sdata") extern char bonemgrName[];
 extern float floatOne;
 extern float lbl_80565034;
-extern float lbl_804DAC48[];
+extern float gBoneMatrixTable[];
 extern float lbl_804DB434[];
 extern char lbl_80346798[];
 extern void Abend_Panic(char *, ...);
@@ -167,7 +167,7 @@ void fn_802D9DE4(int arg0, void *arg1, int arg2) {
             if ((arg2 >= 0) && (arg2 <= 0x7ffffffe)) safe = 1;
             if (safe) {
                 src = (unsigned int *)arg1;
-                dest = (unsigned int *)((char *)lbl_804DAC48 + arg0 * 0x30);
+                dest = (unsigned int *)((char *)gBoneMatrixTable + arg0 * 0x30);
                 while (i < n) {
                 t0 = src[0];
                 t1 = src[1];
@@ -369,7 +369,7 @@ void fn_802D9DE4(int arg0, void *arg1, int arg2) {
         }
         ctr = arg2 - i;
         src = (unsigned int *)((char *)arg1 + i * 0x30);
-        dest = (unsigned int *)((char *)lbl_804DAC48 + i * 0x30 + arg0 * 0x30);
+        dest = (unsigned int *)((char *)gBoneMatrixTable + i * 0x30 + arg0 * 0x30);
         if (i < arg2) do {
             t0 = src[0];
             t1 = src[1];
@@ -469,7 +469,7 @@ void fn_802DA1F4(int arg0, void *arg1, int arg2) {
 /* Initializes the global BoneHandleAlloc stack allocator and its associated bone
  * matrix tables, setting the main table to repeated identity-like 4-float blocks
  * and the tail table to a 3x3 identity diagonal. */
-/* Initialize the global BoneHandleAlloc stack allocator with a 0x19000-byte arena and its three callbacks, then pattern the bone matrix table lbl_804DAC48 and set the tail table lbl_804DB434 to a 3x3 identity. */ void BoneHandleAlloc_init(void) {
+/* Initialize the global BoneHandleAlloc stack allocator with a 0x19000-byte arena and its three callbacks, then pattern the bone matrix table gBoneMatrixTable and set the tail table lbl_804DB434 to a 3x3 identity. */ void BoneHandleAlloc_init(void) {
     void *allocator;
     void *arena;
     float *boneMatrix;
@@ -493,7 +493,7 @@ void fn_802DA1F4(int arg0, void *arg1, int arg2) {
     boneHandleAlloc = allocator;
     zeroValue = floatOne;
     oneValue = lbl_80565034;
-    boneMatrix = lbl_804DAC48;
+    boneMatrix = gBoneMatrixTable;
     matrixCount = 0xB;
     for (matrixIndex = 0; matrixIndex < matrixCount; matrixIndex++) {
         boneMatrix[0] = zeroValue;
@@ -724,7 +724,7 @@ void *fn_802DA704(int owner, void *data, int count) {
 #pragma scheduling invalid_target
 /* Queues a deferred StackAlloc write of `count` 3x4 bone matrices (0x30 bytes
    each) from `data`, starting at element `index` of the shared bone matrix
-   table lbl_804DAC48.  Allocates the record from the BoneHandleAlloc arena and
+   table gBoneMatrixTable.  Allocates the record from the BoneHandleAlloc arena and
    returns it, or 0 if the arena is full; fn_802DAA18 applies it later through
    the copyMtx callback (elemType 1). */
 struct StackAllocRecord *fn_802DA80C(int index, void *data, int count) {

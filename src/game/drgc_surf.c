@@ -681,7 +681,7 @@ void fn_802D50B4(void *arg0) {
 #pragma pop
 void fn_802D5270(void *arg0) {
     extern s32 fn_802CFF64(s32);
-    extern f32 lbl_804DAC48[];
+    extern f32 gBoneMatrixTable[];
     extern f32 lbl_80564FF0;
     s32 count = *(s32 *)((u8 *)arg0 + 0x1C);
     u8 *src = *(u8 **)((u8 *)arg0 + 0x20);
@@ -694,9 +694,9 @@ void fn_802D5270(void *arg0) {
                 volatile f32 sp14[3];
                 volatile f32 sp8[3];
                 f32 f = lbl_80564FF0 * (f32)src[0xE];
-                f32 *m1 = (f32 *)((u8 *)lbl_804DAC48 + ((s32)src[0xC] >> 2) * 0x30);
+                f32 *m1 = (f32 *)((u8 *)gBoneMatrixTable + ((s32)src[0xC] >> 2) * 0x30);
                 f32 g = lbl_80564FF0 * (f32)src[0xF];
-                f32 *m2 = (f32 *)((u8 *)lbl_804DAC48 + ((s32)src[0xD] >> 2) * 0x30);
+                f32 *m2 = (f32 *)((u8 *)gBoneMatrixTable + ((s32)src[0xD] >> 2) * 0x30);
                 f32 sx, sy, sz;
                 f32 ox, oy, oz;
 
