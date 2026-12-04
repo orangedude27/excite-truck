@@ -554,12 +554,12 @@ copied:
 }
 #pragma pop
 extern float lbl_80564ACC;
-extern float lbl_8055E3C8;
+extern float sCurrentGameTime;
 extern int lbl_8055CD70;
 extern char lbl_80349FA4[];
 extern void fn_802AD4C4(void *, int, float);
 extern int strcmp(const char *, const char *);
-extern float lbl_8055E3C8;
+extern float sCurrentGameTime;
 extern int lbl_8055CD70;
 extern char lbl_80349FB0[];
 extern void Abend_Log(const char *, ...);
@@ -622,37 +622,47 @@ void fn_802AD30C(void *arg0) {
 }
 
 #pragma scheduling invalid_target
-void fn_802AD414(void *arg0, float farg0) {
-    struct Entry {
-        volatile float lower;
-        char pad[0x30];
-        int *out;
-    };
-    float base = lbl_80564ACC;
-    int offset = 0;
-    int outer = 0;
-    while (outer < *(int *)((char *)arg0 + 0x24)) {
-        int byteOffset = 0;
-        int inner = 0;
-        char *group = *(char **)((char *)arg0 + 0x28) + offset;
-        int count = *(int *)(group + 4);
-        for (; inner < count - 1; inner++) {
-            float a = *(volatile float *)((char *)*(struct Entry **)(group + 8) + byteOffset);
-            float b = (*(struct Entry **)(group + 8))[inner + 1].lower;
-            char *entry = (char *)*(struct Entry **)(group + 8) + byteOffset;
-            if (farg0 >= a && farg0 <= base + b) {
-                int idx = *(int *)group;
-                char *records = *(char **)((char *)arg0 + 0x20);
-                char *record = records + idx * 0x28;
-                int *p = *(int **)(record + 4);
-                if (p) *p = *(int *)((char *)entry + 0x34);
-                break;
-            }
-            byteOffset += 0x38;
+void fn_802AD414(void *arg0, float farg0)
+{
+  struct Entry
+  {
+    volatile float lower;
+    char pad[0x30];
+    int *out;
+  };
+  float base = lbl_80564ACC;
+  int offset;
+  int outer = 0;
+  offset = 0;
+  while (outer < (*((int *) (((char *) arg0) + 0x24))))
+  {
+    char *group = (*((char **) (((char *) arg0) + 0x28))) + offset;
+    int inner = 0;
+    int byteOffset = 0;
+    int count = *((int *) (group + 4));
+    for (; inner < (count - 1); inner++)
+    {
+      float a = *((volatile float *) (((char *) (*((struct Entry **) (group + 8)))) + byteOffset));
+      float b = (*((struct Entry **) (group + 8)))[inner + 1].lower;
+      if ((farg0 >= a) && (farg0 <= (base + b)))
+      {
+        int idx = *((int *) group);
+        char *records = *((char **) (((char *) arg0) + 0x20));
+        char *record = records + (idx * 0x28);
+        int *p = *((int **) (record + 4));
+        if (p)
+        {
+          *p = *((int *) (((char *) (*((struct Entry **) (group + 8)))) + byteOffset + 0x34));
         }
-        offset += 0xC;
-        outer++;
+        break;
+      }
+      byteOffset += 0x38;
     }
+
+    offset += 0xC;
+    outer++;
+  }
+
 }
 
 extern float lbl_80564AB4, lbl_80564ACC, lbl_80564AD0, lbl_80564AD4, lbl_80564AD8, lbl_80564AC0;
@@ -981,7 +991,7 @@ void *fn_802ADDD8(void *out, int count) {
         obj[3] = data;
     }
     *(int **)out = obj;
-    *(float *)((char *)out + 4) = lbl_8055E3C8;
+    *(float *)((char *)out + 4) = sCurrentGameTime;
     return out;
 }
 
@@ -1058,7 +1068,7 @@ copied:
 }
 #pragma scheduling on
 void fn_802ADFF4(int **manager, int animIndex) {
-#define CurrentGameTime lbl_8055E3C8
+#define CurrentGameTime sCurrentGameTime
     unsigned char *entry = *(unsigned char **)*manager + animIndex * 0x74;
     /* ArtAnimManager::StartAnim: if animation `animIndex` has not started yet,
      * mark it running and unpaused and record the current game time as its start. */
@@ -1131,12 +1141,12 @@ void fn_802AE118(void *arg0) {
 #pragma use_lmw_stmw off
 /* Update each active entry's accumulated and previous time from the current time value. */
 void fn_802AE168(void *arg0) {
-    extern float lbl_8055E3C8;
+    extern float sCurrentGameTime;
     extern void fn_802AD414(void *, float);
     int offset = 0;
     int i = 0;
     unsigned char *entry;
-    *(float *)((char *)arg0 + 4) = lbl_8055E3C8;
+    *(float *)((char *)arg0 + 4) = sCurrentGameTime;
     while (i < *(int *)(*(char **)arg0 + 4)) {
         entry = (unsigned char *)*(char **)*(char **)arg0 + offset;
         if (entry[0x69]) {

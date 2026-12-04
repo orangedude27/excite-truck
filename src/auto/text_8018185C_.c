@@ -71,7 +71,7 @@ extern float lbl_80561F28;
 __declspec(section ".data") extern float lbl_80558DC4;
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern int fn_8017D2C8();
-extern float lbl_8055E3C8;
+extern float sCurrentGameTime;
 extern float lbl_80561D2C;
 extern int fn_801C1BA4(int, int);
 extern int fn_801C1C1C();
@@ -2540,9 +2540,9 @@ void fn_8018A088(void) {
 
 }
 
-/* Reset this object's float field at +0x26D8 to the shared zero value held in lbl_8055E3C8. */
+/* Reset this object's float field at +0x26D8 to the shared zero value held in sCurrentGameTime. */
 void fn_8018A08C(void *object) {
-    *(float *)((unsigned char *)object + 0x26d8) = lbl_8055E3C8;
+    *(float *)((unsigned char *)object + 0x26d8) = sCurrentGameTime;
 }
 
 #pragma push
@@ -2875,7 +2875,7 @@ void fn_8018A8A8(void *object) {
     zeroVector[1] = 0.0f;
     zeroVector[2] = 0.0f;
     if (*(int *)((char *)object + 0x26C4) != 0) {
-        time = lbl_8055E3C8;
+        time = sCurrentGameTime;
         phase = (float)fn_8002EFB4(time, lbl_80561F20);
         centered = phase - lbl_80561D00;
         zWave = lbl_80561F28 * centered;
@@ -3310,9 +3310,9 @@ int fn_8018B084(void *car) {
 
 void fn_8018B09C(void *object) {
     /* Run the physics helper, then reset this object's float field at +0x26DC
-       to the shared zero value held in lbl_8055E3C8. */
+       to the shared zero value held in sCurrentGameTime. */
     fn_8017D2C8();
-    *(float *)((unsigned char *)object + 0x26dc) = lbl_8055E3C8;
+    *(float *)((unsigned char *)object + 0x26dc) = sCurrentGameTime;
 }
 
 /* Set this object's integer field at offset 0x2610 to value. */

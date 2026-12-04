@@ -42,7 +42,7 @@ extern float lbl_805620AC;
 extern float lbl_80562080;
 extern int lbl_8055E3C4;
 extern int lbl_8055E524;
-extern f32 lbl_8055E3C8;
+extern f32 sCurrentGameTime;
 extern f32 lbl_80562084;
 extern f32 lbl_80562088;
 extern f32 lbl_80562094;
@@ -760,7 +760,7 @@ extern "C" void fn_80190388(void *arg0)
     unsigned char sp8;
 
     unit = ((Car *)*(void **)(self + 0x14))->c10();
-    limit = lbl_8055E3C8;
+    limit = sCurrentGameTime;
     driver = *(Driver **)(self + 4);
     f30 = getFramePlayerSpeed(*(void **)(self + 0x20));
     idx = lbl_8055E3C4;
@@ -819,7 +819,7 @@ extern "C" void fn_80190388(void *arg0)
         (*(Driver **)(self + 4))->d7C();
     }
     if (lbl_8055E529 == 0) {
-        diff = lbl_8055E3C8 - *(f32 *)((char *)*(void **)(self + 0x20) + 0x26D8);
+        diff = sCurrentGameTime - *(f32 *)((char *)*(void **)(self + 0x20) + 0x26D8);
         isLess = (diff < lbl_80562098) ? 1 : 0;
         if (*(int *)((char *)unit + 0x24) == 3 || lbl_8055E528 != 0 ||
             fn_80019B54() != 0) {
@@ -2035,7 +2035,7 @@ extern void fn_801B86A4(s32);
 extern s32 fn_801CF050(void);
 extern void **fn_801D0BF8(s32, M2C_UNK);
 extern s32 lbl_8055D430;
-extern f32 lbl_8055E3C8;
+extern f32 sCurrentGameTime;
 extern u8 lbl_8055E52B, lbl_8055E52C;
 extern f32 lbl_80562098, lbl_805620A8, lbl_805620BC, lbl_805620C0;
 extern f32 lbl_805620DC, lbl_805620E0, lbl_805620E4, lbl_805620E8;
@@ -2471,7 +2471,7 @@ void fn_80191AB4(void *arg0) {
     fn_8018AE54(M2C_FIELD(arg0, void **, 0x34), temp_f1_12);
     temp_r29 = ((u32) lbl_8055E3C4 >> 1U) & 1;
     if ((fn_801796B4() == 0) && (fn_801CF050() != 0) && (fn_801796C4() == 0) && (temp_r30_3 = M2C_FIELD(arg0, void **, 0x34), __fabsf(M2C_FIELD(temp_r30_3, f32 *, 0x2690)) <= lbl_80558DC4)) {
-        fn_8002EFB4(lbl_8055E3C8, lbl_80562120);
+        fn_8002EFB4(sCurrentGameTime, lbl_80562120);
         if (temp_r29 != 0) {
             var_f2_2 = lbl_80562094;
         } else {

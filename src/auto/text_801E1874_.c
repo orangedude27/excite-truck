@@ -1,6 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 extern char lbl_8055EA21;
-extern float lbl_8055E3C8;
+extern float sCurrentGameTime;
 __declspec(section ".data") extern float lbl_80558DC4;
 extern float lbl_80562CB0, lbl_80562CB4, lbl_80562CB8, lbl_80562CBC, lbl_80562CC0, lbl_80562CC4;
 extern int fn_80129D18(int, int);
@@ -174,7 +174,7 @@ extern double __fabs(double);
  * time, eases the volume toward its target, and asks the thunder sound to play at the
  * scheduled instant. The force flag makes the change happen immediately. */
 /* Steps the rain/thunder sound state each frame, easing rain volume and triggering thunder at its scheduled time. */ void stepWeatherSounds(void) {
-    float currentTime = lbl_8055E3C8;
+    float currentTime = sCurrentGameTime;
     char *sound = gWeatherSound;
     int zero = 0;
 
@@ -309,9 +309,9 @@ extern "C" void fn_801E1EA4(void *arg0) {
     float c1;
     float c3;
     float c2;
-    c1 = (0.0f, lbl_80562CD4);
-    c2 = lbl_80562CCC;
     c3 = lbl_80562CD0;
+    c1 = lbl_80562CD4;
+    c2 = lbl_80562CCC;
     var_r6 = (char *)arg0 + 4;
     var_r7 = 0;
     goto check;
@@ -348,7 +348,7 @@ int *fn_801E1F44(void) {
 }
 
 extern char lbl_8055EA21;
-extern float lbl_8055E3C8;
+extern float sCurrentGameTime;
 extern float lbl_80558DC4;
 extern float lbl_80562CB0, lbl_80562CB4, lbl_80562CB8, lbl_80562CBC, lbl_80562CC0, lbl_80562CC4;
 extern int fn_80129D18(int, int);

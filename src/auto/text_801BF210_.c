@@ -524,7 +524,8 @@ void GXInitLightAttnA_801BFEBC(void *lightObj, float aa, float ab, float ac) {
     ((float *)lightObj)[2] = ac;
 }
 
-#pragma scheduling on
+#pragma push
+#pragma processor 750
 void fn_801BFECC(void *arg0, void *arg1) {
     int a11, a10, a9, a8, a7, a6, a5, a4, a3, a2, a1, a0;
     a3 = *(volatile int *)((char *)arg1 + 0x0C);
@@ -553,6 +554,7 @@ void fn_801BFECC(void *arg0, void *arg1) {
     *(int *)((char *)arg0 + 0x68) = a11;
     ((void (*)(void *, void *, int, int, int, int, int, int))fn_8017A580)(arg0, arg1, a10, a9, a8, a7, a6, a5);
 }
+#pragma pop
 static inline void inline_transform_vec(float *out, const float *in, const float *m) {
     if (out == in) {
         float y0 = m[3] * in[1];
@@ -697,8 +699,8 @@ int fn_801C0170(void *object) { return *(int *)((char *)object + 0x59C); }
 /* Returns the shared game clock (seconds since start), used to timestamp
    scene-state records such as the one stamped at +0x218 by the caller. */
 float fn_801C0178(void) {
-    extern float lbl_8055E3C8; /* current game time */
-    return lbl_8055E3C8;
+    extern float sCurrentGameTime; /* current game time */
+    return sCurrentGameTime;
 }
 
 extern void fn_801C1C7C(void *, int);

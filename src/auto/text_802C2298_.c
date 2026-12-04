@@ -64,8 +64,8 @@ extern "C" void fn_802C2298(void) {
                 (int)((Entry *)entry)->create((void *)&lbl_8055CFE0, temp_r5, *(void **)lbl_804C109C),
                 0, 0);
             const Vec3 &values = ((Entry *)entry)->getVector((void *)&lbl_8055CFE8);
-            value0 = values.x;
             arg1 = lbl_80564E90;
+            value0 = values.x;
             record->position[0] = value0;
             arg2 = lbl_80564E94;
             record->position[1] = values.y;
@@ -108,7 +108,7 @@ extern double sin(float);
 extern void fn_80015A20(void *, float *);
 extern void fn_80015B20(void *, void *, void *);
 extern void MRModel_SetInstanceTransform(int, float *, float, float, float, float, float);
-extern float lbl_8055E3C8;
+extern float sCurrentGameTime;
 extern float lbl_80564E98;
 extern float lbl_80564E9C;
 extern float lbl_80564EA0;
@@ -195,8 +195,8 @@ loop:
     scratch.matrix[9] = c27;
     scratch.matrix[10] = c27;
     scratch.matrix[11] = c27;
-    sine = (float)sin(c28 * (angle + lbl_8055E3C8));
-    theta = lbl_8055E3C8 + scratch.angle;
+    sine = (float)sin(c28 * (angle + sCurrentGameTime));
+    theta = sCurrentGameTime + scratch.angle;
     theta = c28 * theta;
     theta = c29 * theta;
     angleSine = (float)sin(theta);

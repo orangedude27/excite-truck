@@ -304,7 +304,7 @@ extern float lbl_80332840[16];
 extern float lbl_80561F74;
 extern float lbl_80562050;
 extern float lbl_80561F8C;
-extern float lbl_8055E3C8;
+extern float sCurrentGameTime;
 extern float lbl_80561F70;
 extern float PSQUATMultiply(void *, void *);
 extern float lbl_80562038;
@@ -1038,7 +1038,7 @@ extern "C" void fn_8018E330(void *state) {
     linkedObject = (void *)linkedObjectRaw;
     *(float *)((char *)state + 0x2690) = f1;
     *(float *)((char *)state + 0x25BC) = f0;
-    *(float *)((char *)state + 0x26A0) = lbl_8055E3C8;
+    *(float *)((char *)state + 0x26A0) = sCurrentGameTime;
     linkedObject = ((Mgr_8018E330 *)linkedObject)->v2();
     linkedId = (int)*(volatile int *)((char *)linkedObject + 4);
     f0 = (float)*(volatile float *)&lbl_80561F74;
@@ -1328,7 +1328,7 @@ block_11:
             spC4 = M2C_FIELD(arg2, float *, 8);
             temp_f24 = PSVECMag(&spC8);
             if (!(M2C_FIELD(__AXFXGetLfoSinTable_801769CC(), int *, 4) & 0x4000) && (M2C_FIELD(arg0, float *, 0x2690) < lbl_80561FFC)) {
-                if (!(temp_f24 < lbl_80562000) && (lbl_8055E3C8 >= (lbl_80561FE8 + M2C_FIELD(arg0, float *, 0x26D8))) && ((arg4 < 0) || (M2C_FIELD(arg0, float *, 0x25BC) <= lbl_80558DC4))) {
+                if (!(temp_f24 < lbl_80562000) && (sCurrentGameTime >= (lbl_80561FE8 + M2C_FIELD(arg0, float *, 0x26D8))) && ((arg4 < 0) || (M2C_FIELD(arg0, float *, 0x25BC) <= lbl_80558DC4))) {
                     spB4 = spCC;
                     var_f1 = lbl_80561F74;
                     spB0 = spC8;
@@ -1989,7 +1989,7 @@ void fn_8018F9B4(void *sceneState) {
 extern float lbl_80561F74;
 extern float lbl_80562050;
 extern float lbl_80561F8C;
-extern float lbl_8055E3C8;
+extern float sCurrentGameTime;
 extern float lbl_80561F70;
 int fn_80161A38(int, int, int);
 int fn_801DFF1C(int);

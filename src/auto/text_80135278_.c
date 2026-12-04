@@ -6,7 +6,7 @@ typedef unsigned char u8;
 
 void fn_8013605C(void *);
 void fn_80135F64(int, s32, s32, s32, s32);
-extern float lbl_8055E3C8;
+extern float sCurrentGameTime;
 extern float lbl_8056133C;
 void fn_80136714(void *);
 extern float lbl_80561320;
@@ -698,7 +698,7 @@ void fn_80135F64(int arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  fn_801353C8((void *)arg0,arg1,arg2,arg4);
  fn_80136714((void *)arg0);
  if(arg3 != 0 && *(s32 *)((char *)arg0+0x50)!=0) {
-  float a=lbl_8055E3C8;
+  float a=sCurrentGameTime;
   float f=lbl_8056133C+a;
   for(i=0,offset=0;i<*(s32 *)((char *)arg0+0x54);i++,offset+=4)
    *(float *)(*(char **)((char *)arg0+0x50)+offset)=f;
@@ -728,128 +728,158 @@ void fn_8013605C(void *follower) {
 }
 
 #pragma scheduling invalid_target
-int fn_80136068(void *arg0, void *arg1, int arg2) {
-    extern float lbl_8055E3C8;
-    extern float lbl_80561324;
-    extern float lbl_80561338;
-    extern float lbl_80561340;
-    extern float lbl_80561344;
-    extern float lbl_80561348;
-    char *self = (char *)arg0;
-    struct { char *node; float fraction; int saved; } locals;
-    int changed;
-    int status;
-    int base;
-    int base2;
-    unsigned int start;
-    unsigned int end;
-    int keep;
-    char *head;
-    float length;
-    float old48;
-    float old40;
-    float value;
-    float edge;
-    float delta;
-    if (*(void **)(self + 0x2C) == 0) {
-        return 2;
-    }
-    locals.node = *(char **)(self + 4);
-    locals.fraction = *(float *)(self + 8);
-    changed = (((unsigned int)locals.node - (unsigned int)*(char **)(self + 0x60)) | ((unsigned int)*(char **)(self + 0x60) - (unsigned int)locals.node)) >> 31;
-    locals.saved = *(int *)(self + 0xC);
-    status = fn_801353C4();
-    base = *(int *)(self + 0x34);
-    start = *(unsigned int *)(locals.node + 0x10);
-    if (base != 0) {
-        end = *(unsigned int *)((char *)*(void **)(self + 0x2C) + 0x18);
-        start = (end + (start - base)) % end;
-    }
-    head = *(char **)(self + 4);
-    if (status == 0) {
-        if (arg2 != 0) {
-        char *walk = locals.node;
-        float total = lbl_80561324 - locals.fraction;
-        unsigned int index;
-        base2 = *(volatile int *)(self + 0x34);
-        goto kpad_cond;
-kpad_body:
-        total += lbl_80561324;
-kpad_cond:
-        walk = *(char **)(walk + 0x14);
-        index = *(unsigned int *)(walk + 0x10);
-        if (base2 != 0) {
-            unsigned int size = *(unsigned int *)((char *)*(void **)(self + 0x2C) + 0x18);
-            index = (size + (index - base2)) % size;
-        }
-        if (index > start) goto kpad_body;
-        walk = locals.node;
-        length = lbl_80561324 - locals.fraction;
-        goto len_cond;
-len_body:
-        length += lbl_80561324;
-len_cond:
-        walk = *(char **)(walk + 0x14);
-        if (walk != head) goto len_body;
-        *(float *)arg2 = lbl_80561340 * (lbl_80561324 - (total / (length + *(float *)(self + 8))));
-        }
-    }
+volatile int fn_80136068(void *arg0, void *arg1, int arg2)
+{
+  extern float sCurrentGameTime;
+  extern float lbl_80561324;
+  extern float lbl_80561338;
+  extern float lbl_80561340;
+  extern float lbl_80561348;
+  char *self = (char *) arg0;
+  struct 
+  {
+    char *node;
+    float fraction;
+    int saved;
+  } locals;
+  int changed;
+  int status;
+  int base;
+  unsigned int start;
+  extern float lbl_80561344;
+  unsigned int end;
+  int base2;
+  int keep;
+  char *head;
+  float length;
+  float old48;
+  float old40;
+  float value;
+  float edge;
+  float delta;
+  if ((*((void **) (self + 0x2C))) == 0)
+  {
+    return 2;
+  }
+  locals.node = *((char **) (self + 4));
+  locals.fraction = *((float *) (self + 8));
+  changed = ((((unsigned int) locals.node) - ((unsigned int) (*((char **) (self + 0x60))))) | (((unsigned int) (*((char **) (self + 0x60)))) - ((unsigned int) locals.node))) >> 31;
+  locals.saved = *((int *) (self + 0xC));
+  status = fn_801353C4();
+  base = *((int *) (self + 0x34));
+  start = *((unsigned int *) (locals.node + 0x10));
+  if (base != 0)
+  {
+    end = *((unsigned int *) (((char *) (*((void **) (self + 0x2C)))) + 0x18));
+    start = (end + (start - base)) % end;
+  }
+  head = *((char **) (self + 4));
+  if (status == 0)
+  {
+    if (arg2 != 0)
     {
-        char *saved = *(char **)(self + 0x5C);
-        if (saved != 0 && (status == 2 || status == 0)) {
-            int cleanupBase = *(volatile int *)(self + 0x34);
-            float fill = lbl_8055E3C8;
-            unsigned int a = *(unsigned int *)(saved + 0x10);
-            if (cleanupBase != 0) {
-                unsigned int size = *(unsigned int *)((char *)*(void **)(self + 0x2C) + 0x18);
-                a = (size + (a - cleanupBase)) % size;
-            }
-            start = ((int)a) >> 16;
-            {
-                unsigned int b = *(unsigned int *)(*(char **)(self + 4) + 0x10);
-                if (cleanupBase != 0) {
-                    unsigned int size = *(unsigned int *)((char *)*(void **)(self + 0x2C) + 0x18);
-                    b = (size + (b - cleanupBase)) % size;
-                }
-                end = ((int)b) >> 16;
-            }
-            while ((unsigned int)start != (unsigned int)end) {
-                *(float *)(*(char **)(self + 0x50) + start * 4) = fill;
-                start = (start + 1) % *(unsigned int *)(self + 0x54);
-            }
-        }
+      char *walk = locals.node;
+      float total = lbl_80561324 - locals.fraction;
+      unsigned int index;
+      base2 = *((volatile int *) (self + 0x34));
+      goto kpad_cond;
+      kpad_body:
+      total += lbl_80561324;
+
+      kpad_cond:
+      walk = *((char **) (walk + 0x14));
+
+      index = *((unsigned int *) (walk + 0x10));
+      if (base2 != 0)
+      {
+        unsigned int size = *((unsigned int *) (((char *) (*((void **) (self + 0x2C)))) + 0x18));
+        index = (size + (index - base2)) % size;
+      }
+      if (index > start)
+      {
+        goto kpad_body;
+      }
+      walk = locals.node;
+      length = lbl_80561324 - locals.fraction;
+      goto len_cond;
+      len_body:
+      length += lbl_80561324;
+
+      len_cond:
+      walk = *((char **) (walk + 0x14));
+
+      if (walk != head)
+      {
+        goto len_body;
+      }
+      *((float *) arg2) = lbl_80561340 * (lbl_80561324 - (total / (length + (*((float *) (self + 8))))));
     }
-    *(char **)(self + 0x5C) = *(char **)(self + 4);
-    fn_80136714(arg0);
+  }
+  {
+    char *saved = *((char **) (self + 0x5C));
+    if ((saved != 0) && ((status == 2) || (status == 0)))
     {
-        old48 = *(float *)(self + 0x48);
-        old40 = *(float *)(self + 0x40);
-        *(float *)(self + 0x48) = *(float *)(*(char **)(self + 4) + 0x1C) +
-                                  *(float *)(*(char **)(self + 4) + 0x18) * *(float *)(self + 8);
-        *(float *)(self + 0x40) = *(float *)(self + 0x14) * *(float *)(self + 0x18) +
-                                  -*(float *)(self + 0x10) * *(float *)(self + 0x1C);
-        keep = 1;
-        if (!changed) {
-            if (*(unsigned char *)(*(char **)(self + 4) + 0x35) == *(unsigned char *)(locals.node + 0x35) &&
-                *(unsigned char *)(*(char **)(self + 4) + 0x34) == *(unsigned char *)(locals.node + 0x34)) {
-                keep = 0;
-            }
+      int cleanupBase = *((volatile int *) (self + 0x34));
+      float fill = sCurrentGameTime;
+      unsigned int a = *((unsigned int *) (saved + 0x10));
+      if (cleanupBase != 0)
+      {
+        unsigned int size = *((unsigned int *) (((char *) (*((void **) (self + 0x2C)))) + 0x18));
+        a = (size + (a - cleanupBase)) % size;
+      }
+      start = ((int) a) >> 16;
+      {
+        unsigned int b = *((unsigned int *) ((*((char **) (self + 4))) + 0x10));
+        do
+        {
+          if (cleanupBase != 0)
+          {
+            unsigned int size = *((unsigned int *) (((char *) (*((void **) (self + 0x2C)))) + 0x18));
+            b = (size + (b - cleanupBase)) % size;
+          }
+          end = ((int) b) >> 16;
         }
-        if (!keep) {
-            value = *(float *)(self + 0x48) - old48;
-            *(float *)(self + 0x4C) = value;
-            edge = *(float *)(*(char **)(self + 0x2C) +
-                              *(unsigned char *)(*(char **)(self + 4) + 0x34) * 4 + 8);
-            if (value < -edge * lbl_80561338) {
-                *(float *)(self + 0x4C) = value + edge;
-            }
-            delta = lbl_80561344 * (*(float *)(self + 0x40) - old40);
-            *(float *)(self + 0x4C) *= lbl_80561344;
-            *(float *)(self + 0x44) = delta + lbl_80561348 * (*(float *)(self + 0x44) - delta);
-        }
+        while (0);
+      }
+      while (((unsigned int) start) != ((unsigned int) end))
+      {
+        *((float *) ((*((char **) (self + 0x50))) + (start * 4))) = fill;
+        start = (start + 1) % (*((unsigned int *) (self + 0x54)));
+      }
+
     }
-    *(char **)(self + 0x60) = *(char **)(self + 4);
-    return status;
+  }
+  *((char **) (self + 0x5C)) = *((char **) (self + 4));
+  fn_80136714(arg0);
+  {
+    old48 = *((float *) (self + 0x48));
+    old40 = *((float *) (self + 0x40));
+    *((float *) (self + 0x48)) = (*((float *) ((*((char **) (self + 4))) + 0x1C))) + ((*((float *) ((*((char **) (self + 4))) + 0x18))) * (*((float *) (self + 8))));
+    *((float *) (self + 0x40)) = ((*((float *) (self + 0x18))) * (*((float *) (self + 0x14)))) + ((-(*((float *) (self + 0x10)))) * ((0, (double) (*((float *) (self + 0x1C))))));
+    keep = 1;
+    if (!changed)
+    {
+      if ((((*((unsigned char *) ((*((char **) (self + ((0, 4))))) + 0x35))) == (*((unsigned char *) (locals.node + 0x35)))) && ((*((unsigned char *) ((*((char **) (self + 4))) + 0x34))) == (*((unsigned char *) (locals.node + 0x34))))) != 0U)
+      {
+        keep = 0;
+      }
+    }
+    if (!keep)
+    {
+      value = (*((float *) (self + 0x48))) - old48;
+      *((float *) (self + 0x4C)) = value;
+      edge = *((float *) (((*((char **) (self + 0x2C))) + ((*((unsigned char *) ((*((char **) (self + 4))) + 0x34))) * 4)) + 8));
+      if (value < ((-edge) * lbl_80561338))
+      {
+        *((float *) (self + 0x4C)) = value + edge;
+      }
+      delta = lbl_80561344 * ((*((float *) (self + 0x40))) - old40);
+      *((float *) (self + 0x4C)) *= lbl_80561344;
+      *((float *) (self + 0x44)) = delta + (lbl_80561348 * ((*((float *) (self + 0x44))) - delta));
+    }
+  }
+  *((char **) (self + 0x60)) = *((char **) (self + 4));
+  return status;
 }
 #pragma push
 #pragma processor 750
@@ -1000,7 +1030,7 @@ float fn_801365C4(Unk_80135278 *a, Unk_80135278 *b)
   }
   else
   {
-    result = lbl_8055E3C8;
+    result = sCurrentGameTime;
   }
   return result - value;
 }

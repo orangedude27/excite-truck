@@ -5,11 +5,11 @@ extern volatile int lbl_8055F598, lbl_8055F59C, lbl_8055F5A0;
 __declspec(section ".data") extern unsigned char lbl_8049FEE0;
 extern int stricmp(const char *, const char *);
 __declspec(section ".data") extern unsigned char lbl_8049FD58[];
-extern float lbl_8055E3C8, lbl_80564054, lbl_80564060;
+extern float sCurrentGameTime, lbl_80564054, lbl_80564060;
 extern float lbl_8049FD58_float_dummy;
 // Four 0x50-byte camera-blend records, and the blend elapsed-time / no-blend (-1.0f) result.
 #define gCameraBlends lbl_8049FD58
-#define gBlendTime    lbl_8055E3C8
+#define gBlendTime    sCurrentGameTime
 #define BLEND_NONE    lbl_80564054
 extern void *fn_80276A44();
 extern void fn_8026A4A0(int, void *, float *);
@@ -36,7 +36,7 @@ done:
 extern float lbl_80558DC4[], lbl_80564048, lbl_8056404C, lbl_80564050;
 extern double fn_8002F234(float);
 extern float PSVECSquareDistance(void *, void *);
-extern float lbl_80558DC4[], lbl_80564048, lbl_8056404C, lbl_80564050, lbl_8055E3C8;
+extern float lbl_80558DC4[], lbl_80564048, lbl_8056404C, lbl_80564050, sCurrentGameTime;
 extern float PSVECSquareDistance(void *, void *), fabsf(float);
 extern float lbl_80564054, lbl_80564058, lbl_8056405C;
 extern char lbl_80347384[];
@@ -63,7 +63,7 @@ void fn_80276098(void *arg0, void *arg1, float arg2, float arg3, float arg4, int
     off = arg5 * 0x50;
     trace=a[2][2]+(a[0][0]+a[1][1]);
     *(float*)&lbl_8049FD58[off+0x44]=arg4;
-    *(float*)&lbl_8049FD58[off+0x48]=lbl_8055E3C8;
+    *(float*)&lbl_8049FD58[off+0x48]=sCurrentGameTime;
     if(trace>lbl_80564048){
         float d0,d1,d2,w;
         root=fn_8002F234(lbl_8056404C+trace); inv=lbl_80564050/root;

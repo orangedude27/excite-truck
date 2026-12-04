@@ -37,7 +37,7 @@ extern s32 lbl_8055E66C;
 extern s32 lbl_8055E670;
 extern void *lbl_8055E680;
 extern void *sDeitySlotTable; /* base of the deity (AI truck) slot table; one 0x80-byte slot per index */
-extern f32 lbl_8055E3C8;
+extern f32 sCurrentGameTime;
 extern f32 sGreenFlagDeadline;
 extern s32 lbl_80435C30[]; /* order table: up to 8 slot indices, sorted by fn_801B11DC (fn_801B1318) */
 extern s32 lbl_80435BE8[];
@@ -261,7 +261,7 @@ extern "C" void fn_801B08FC(void *arg0, void *arg1)
       {
         Ent *tbl = (Ent *) lbl_80435BE8;
         u32 cnt = (u32) lbl_80435BE8[0x10];
-        f32 key = ((float) lbl_8055E3C8) - ((lbl_805625DC * ((f32) (cur + 1))) * lbl_805625E0);
+        f32 key = ((float) sCurrentGameTime) - ((lbl_805625DC * ((f32) (cur + 1))) * lbl_805625E0);
         if (cnt < 8)
         {
           Ent tmp;
@@ -791,7 +791,7 @@ void fn_801B157C(void *state, s32 eventId) {
     /* Reset a progress entry (mark it active, restart its timer at the default value),
        and, when event dispatch is enabled, notify the event system with its id. */
     p->active = 1;
-    p->timer = lbl_8055E3C8;
+    p->timer = sCurrentGameTime;
     if (lbl_8055E690) fn_801CB6B4(p->id, eventId, 2);
 }
 
@@ -1206,7 +1206,7 @@ extern "C" void fn_801B1B30(void *arg0) {
     void *temp_r4;
     void *temp_r4_2;
     void *object;
-    temp_f31 = lbl_8055E3C8;
+    temp_f31 = sCurrentGameTime;
     temp_r4 = M2C_FIELD(arg0, void **, 0x5C);
     M2C_FIELD(arg0, f32 *, 0x18) = (f32) (temp_f31 - M2C_FIELD(arg0, f32 *, 0x70));
     temp_f6 = M2C_FIELD(temp_r4, f32 *, 0x5BC);
@@ -1555,7 +1555,7 @@ void updateGreenFlag(void) {
         return;
     }
     state = fn_801E89EC();
-    currentTime = lbl_8055E3C8;
+    currentTime = sCurrentGameTime;
     if (sDeadlineArmed && currentTime >= sDeadline) {
         if (state == 0) {
             fn_801E89F4(1);
@@ -1723,11 +1723,11 @@ extern "C" void fn_801B265C(void) {
             Abend_Log((const char *)&lbl_8055A8C0, lbl_80335BA8);
         }
         {
-            f32 t = lbl_8055E3C8;
+            f32 t = sCurrentGameTime;
             sGreenFlagDeadline = lbl_80562614 + t;
         }
     } else {
-        temp_f31 = lbl_8055E3C8;
+        temp_f31 = sCurrentGameTime;
         sGreenFlagDeadline = temp_f31 + fn_801B88BC();
     }
     lbl_8055E698 = 0;
@@ -1801,7 +1801,7 @@ extern "C" void fn_801B2910(void) {
     if (lbl_8055E68C != 0) {
         ((Obj *)lbl_8055E68C)->v7();
     }
-    fn_801B234C(lbl_8055E3C8 + lbl_80562618);
+    fn_801B234C(sCurrentGameTime + lbl_80562618);
     one = (s32)sDeitySlotCount == 1;
     if (one) {
         f31 = lbl_805625BC;
@@ -1977,7 +1977,7 @@ extern "C" void fillRaceStateSnapshot(void *raceState) {
         if (sDeadlineArmed != 0) {
             f32 end;
             f32 start;
-            start = lbl_8055E3C8;
+            start = sCurrentGameTime;
             end = sDeadline;
             *(s32 *)((u8 *)raceState + 0x39C) = (s32)(end - start) + 1;
         } else {
@@ -2100,10 +2100,10 @@ f32 fn_801B3064(void) {
     return sDeadline;
 }
 
-extern f32 lbl_8055E3C8;
+extern f32 sCurrentGameTime;
 extern f32 sGreenFlagDeadline;
 f32 fn_801B306C(void) {
-    register f32 currentTime = lbl_8055E3C8;
+    register f32 currentTime = sCurrentGameTime;
     /* Time remaining until the active event's deadline (deadline - now). */
     return sGreenFlagDeadline - currentTime;
 }

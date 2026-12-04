@@ -296,23 +296,12 @@ extern "C" void Abend_Log(const char *, ...);
 extern "C" char lbl_803369A0[];
 #pragma cplusplus on
 #pragma scheduling invalid_target
+extern "C" void *memcpy(void *, const void *, unsigned long);
 extern "C" void fn_801B8CC0(float *arg0, int arg1, int *arg2, float *arg3, float arg4, float arg5) {
-    unsigned int *dst;
-    unsigned int *src;
-    unsigned int a;
-    unsigned int b;
-    unsigned int c;
     void *p;
     int result;
 
-    dst = (unsigned int *)arg0;
-    src = (unsigned int *)arg3;
-    a = src[0];
-    b = src[1];
-    c = src[2];
-    dst[0] = a;
-    dst[1] = b;
-    dst[2] = c;
+    memcpy(arg0, arg3, 12);
     result = fn_801E320C(arg1, (int)arg2);
     if (result != 0) {
         p = createModelHandle(arg1, (int)arg2, -1);
@@ -433,7 +422,7 @@ extern "C" void *fn_801B8D80(void) {
         fn_801AD28C(&car->spring, towedAnchor, car->player, &car->carPos, lbl_80562758,
                     lbl_80562760, anchorZ);
     }
-    fn_8018A08C(car); /* stamp it with the shared value of lbl_8055E3C8 */
+    fn_8018A08C(car); /* stamp it with the shared value of sCurrentGameTime */
 }
 #pragma push
 #pragma scheduling on

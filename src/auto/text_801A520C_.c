@@ -296,27 +296,28 @@ extern "C" void fn_801A54EC(void *arg0) {
 extern "C" void fn_801A55BC(void *arg0) {
     class Obj {
     public:
-        virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
         virtual void f4(); virtual void f5(); virtual void f6();
+        virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
         virtual void f7();
         virtual void f8(int);
     };
-    Obj *obj;
+    register Obj *obj;
+    int zero = 0;
     fn_8018381C();
-    *(int *)((char *)arg0 + 0x2744) = 0;
-    *(int *)((char *)arg0 + 0x2768) = 0;
-    *(int *)((char *)arg0 + 0x278C) = 0;
-    *(int *)((char *)arg0 + 0x27B0) = 0;
-    *(int *)((char *)arg0 + 0x27D4) = 0;
-    *(int *)((char *)arg0 + 0x27F8) = 0;
-    *(int *)((char *)arg0 + 0x281C) = 0;
-    *(int *)((char *)arg0 + 0x2840) = 0;
-    *(int *)((char *)arg0 + 0x2714) = 1;
-    obj = (Obj *)*(void **)((char *)arg0 + 0x270C);
-    *(int *)((char *)arg0 + 0x2720) = 0;
+    *(int *)((char *)arg0 + 0x2744) = zero;
+    *(int *)((char *)arg0 + 0x2768) = zero;
+    *(int *)((char *)arg0 + 0x278C) = zero;
+    *(int *)((char *)arg0 + 0x27B0) = zero;
+    *(int *)((char *)arg0 + 0x27D4) = zero;
+    *(int *)((char *)arg0 + 0x27F8) = zero;
+    *(int *)((char *)arg0 + 0x281C) = zero;
+    *(int *)((char *)arg0 + 0x2840) = zero;
     *(float *)((char *)arg0 + 0x271C) = lbl_805623C8;
+    *(int *)((char *)arg0 + 0x2714) = 1;
+    obj = (Obj *)*(void * volatile *)((char *)arg0 + 0x270C);
+    *(int *)((char *)arg0 + 0x2720) = zero;
     *(float *)((char *)arg0 + 0x2718) = lbl_805623C8;
-    obj->f8(0);
+    obj->f8(zero);
     obj = (Obj *)*(void **)((char *)arg0 + 0x270C);
     obj->f7();
     *(int *)((char *)arg0 + 0x2700) = 0;
@@ -881,7 +882,7 @@ extern "C" void fn_801A60E0(void *controller, void *body) {
 }
 #pragma scheduling on
 extern void fn_801A60E0(void *, void *);
-extern float lbl_8055E3C8, lbl_805623C8, lbl_805623CC, lbl_805623D4, lbl_80562410, lbl_80562414;
+extern float sCurrentGameTime, lbl_805623C8, lbl_805623CC, lbl_805623D4, lbl_80562410, lbl_80562414;
 #pragma cplusplus on
 extern "C" void fn_801A61B0(void *arg0, void *arg1, float arg2)
 {
@@ -912,7 +913,7 @@ extern "C" void fn_801A61B0(void *arg0, void *arg1, float arg2)
           {
             bound = lbl_805623CC;
             value = bound - ratio;
-            *((float *) (((char *) arg0) + 8)) = lbl_8055E3C8;
+            *((float *) (((char *) arg0) + 8)) = sCurrentGameTime;
             bound = (bound < value) ? (value) : (bound);
             bound = (bound > lbl_805623C8) ? (lbl_805623C8) : (bound);
             tmp = *((float *) (((char *) arg1) + 0xD4));
@@ -941,7 +942,7 @@ extern "C" void fn_801A61B0(void *arg0, void *arg1, float arg2)
   else
   {
     fn_801A60E0(arg0, arg1);
-    if (((*((int *) (((char *) arg1) + 0x2620))) > 0) && ((lbl_8055E3C8 - (*((float *) (((char *) arg0) + 8)))) > lbl_805623CC))
+    if (((*((int *) (((char *) arg1) + 0x2620))) > 0) && ((sCurrentGameTime - (*((float *) (((char *) arg0) + 8)))) > lbl_805623CC))
     {
       zero = lbl_805623C8;
       *((int *) arg0) = 1;

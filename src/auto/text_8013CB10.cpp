@@ -519,7 +519,7 @@ extern "C" char lbl_80559D80[1];
 extern "C" s8 lbl_8055E1C8;
 extern "C" u32 lbl_8055E044;
 extern "C" u8 lbl_8042FB78[], lbl_8032CA74[];
-extern "C" f32 lbl_8055E3C8;
+extern "C" f32 sCurrentGameTime;
 extern "C" void *fn_8013E33C(void *, s32);
 extern "C" void fn_8013E338(void);
 
@@ -530,7 +530,7 @@ extern "C" s32 fn_8013CB10(void) {
     return fn_80176A1C() == 2;
 }
 
-#define GAME_TIME lbl_8055E3C8  /* .sbss: current game time in seconds, advanced every frame */
+#define GAME_TIME sCurrentGameTime  /* .sbss: current game time in seconds, advanced every frame */
 #pragma dont_inline on
 extern "C" f32 fn_8013CB3C(void) {
     /* Return the current game time (seconds played). */
@@ -2039,36 +2039,39 @@ extern "C" void fn_8013F498(void *, void *, f32);
 extern "C" f32 fn_8013EFBC(f32);
 extern "C" void fn_8000FF88(s32, s32, void *, f32, f32, f32);
 #pragma dont_inline fn_8013F438
-extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2) {
-    u8 *a0 = (u8 *)arg0;
-    u8 *b = (u8 *)arg2;
-    f32 outA[3];
-    f32 outB[3];
-    f32 tmp = fn_8001DAE8(b + 0xA8) - *(f32 *)(b + 0xAC);
-    s32 flag = 0;
-    if (tmp >= lbl_805614A4 && tmp < *(f32 *)(b + 0xA8)) flag = 1;
-    if (flag != 0) {
-        f32 v = fn_8001DAF0((f32 *)(b + 0xA8));
-        s32 c = fn_8013F438(v);
-        s32 col = (c << 24) | 0xFF7F00;
-        fn_8013F498(outA, outB, v);
-        f32 f = (v - lbl_805614E4) / lbl_80561554;
-        f = (f < lbl_805614AC) ? f : lbl_805614AC;
-        f = (f > lbl_805614A4) ? lbl_805614A4 : f;
-        f32 g = f * lbl_8056155C;
-        f32 res = lbl_80561558 + g;
-        f32 sp = outA[1];
-        fn_8000FF88(col, 0xC, &lbl_8032C96C, res, lbl_805614A4, fn_8013EFBC(sp));
-    }
-    f32 x = *(f32 *)(b + 0x94);
-    if (x < *(f32 *)(lbl_8042FB3C + 8)) {
-        f32 q = x / *(f32 *)(lbl_8042FB3C + 8);
-        f32 diff = lbl_805614AC - q;
-        s32 c2 = (s32)(lbl_8056151C * diff);
-        c2 = (c2 << 24) | 0xFFFFFF;
-        s32 c3 = (s32)(lbl_80561568 * (lbl_805614AC - diff));
-        fn_80147F30((unsigned long)c2, c3, *(s32 *)(a0 + 0xA8), lbl_80561510, lbl_80561560, lbl_80561548, lbl_805614A4, lbl_80561524, lbl_80561564, lbl_805614A4, lbl_805614A4);
-    }
+extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
+{
+  u8 *a0 = (u8 *) arg0;
+  u8 *b = (u8 *) arg2;
+  f32 outA[2];
+  f32 outB[2];
+  f32 tmp = fn_8001DAE8(b + 0xA8) - (*((f32 *) (b + 0xAC)));
+  s32 flag = 0;
+  if ((tmp >= lbl_805614A4) && (tmp < (*((f32 *) (b + 0xA8)))))
+  {
+    flag = 1;
+  }
+  if (flag != 0)
+  {
+    f32 v = fn_8001DAF0((f32 *) (b + 0xA8));
+    s32 c = fn_8013F438(v);
+    s32 col = 0xFF7F00 | (c << 24);
+    fn_8013F498(outA, outB, v);
+    f32 t = (v - lbl_805614E4) / lbl_80561554;
+    f32 f = lbl_805614AC;
+    f = (f < t) ? (f) : (t);
+    f = (f > lbl_805614A4) ? (f) : (lbl_805614A4);
+    f32 res = lbl_80561558 + (f * lbl_8056155C);
+    ((void (*)(s32, s32, void *, f32, f32, f32, ...)) fn_8000FF88)(col, 0xC, &lbl_8032C96C, res, lbl_805614A4, fn_8013EFBC(outA[1]));
+  }
+  f32 x = *((f32 *) (b + 0x94));
+  if (x < (*((f32 *) (lbl_8042FB3C + 8))))
+  {
+    f32 q = x / (*((f32 *) (lbl_8042FB3C + 8)));
+    f32 one = lbl_805614AC;
+    f32 diff = one - q;
+    ((void (*)(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32)) fn_80147F30)((((s32) (lbl_8056151C * diff)) << 24) | 0xFFFFFF, (s32) (lbl_80561568 * (one - diff)), *((s32 *) (a0 + 0xA8)), lbl_80561510, lbl_80561560, lbl_80561548, lbl_805614A4, lbl_80561524, lbl_80561564, lbl_805614A4, lbl_805614A4, one, one);
+  }
 }
 
 #pragma scheduling on
@@ -2639,7 +2642,7 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
 #define zeroF lbl_805614A4
 #define oneF lbl_805614AC
 #define bonusBaseF lbl_80561498
-#define gameTimeNow lbl_8055E3C8
+#define gameTimeNow sCurrentGameTime
 #define msgLoadedFlag lbl_8055E1C8
 #define messageMgr lbl_8042FB78
 #define timeBonusMsgId lbl_8032CA74
@@ -5005,7 +5008,7 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
     else
       if ((*((volatile int *) (self + 0x134))) != 0)
       {
-        float now = lbl_8055E3C8;
+        float now = sCurrentGameTime;
         if (((*((volatile int *) (self + 0x134))) == 1) && (self[0x144] == 0))
         {
           float time = *((float *) (self + 0x138));

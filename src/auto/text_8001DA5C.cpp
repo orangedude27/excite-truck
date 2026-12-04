@@ -4,7 +4,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern f32 lbl_8055E3C8;
+extern f32 sCurrentGameTime;
 extern f32 lbl_80560470;
 extern f32 lbl_80560474;
 extern f32 lbl_80560490;
@@ -100,7 +100,7 @@ extern f64 lbl_80560468;
 #define OVERLAY_FADE_TIME lbl_80560488  /* 0.4: seconds the text takes to fade in */
 #define OVERLAY_WARN_MIN  lbl_8056048C  /* 0.66: above this the warn pane shows */
 #define FLOAT_EPS         lbl_80558DC4  /* 2^-23: "has this float moved at all" */
-#define sOverlayTime      lbl_8055E3C8  /* the overlay module's clock, fn_8001DAE8() */
+#define sOverlayTime      sCurrentGameTime  /* the overlay module's clock, fn_8001DAE8() */
 #define STR_PERCENT_S     lbl_80558D08  /* "%s" */
 #define overlayPulse      fn_8001DAD8   /* the 0..1 sine pulse fn_8001DA5C(0x40) */
 #pragma push
@@ -130,7 +130,7 @@ extern "C" void fn_8001DAE0(f32* dest, f32 value) {
  * by one NTSC frame, written by fn_80176A34).  Callers subtract the value they
  * stored last frame to get the time step. */
 extern "C" f32 fn_8001DAE8(void) {
-    #define sFrameTime lbl_8055E3C8 /* global clock, in seconds */
+    #define sFrameTime sCurrentGameTime /* global clock, in seconds */
     return sFrameTime;
     #undef sFrameTime
 }

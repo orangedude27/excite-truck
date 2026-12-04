@@ -17,7 +17,7 @@ extern void fn_8017A57C(void *);
 extern void fn_80179EE8(void *, u32);
 extern void fn_80128668(void *);
 extern f32 lbl_80562578;
-extern f32 lbl_8055E3C8;
+extern f32 sCurrentGameTime;
 extern f32 lbl_8056258C;
 extern f32 lbl_80562590;
 extern f32 lbl_80562594;
@@ -257,7 +257,7 @@ void fn_801B0174(void *this_) {
     s32 selectedValue;
 
     fn_8017A57C(this_);
-    threshold = lbl_8055E3C8;
+    threshold = sCurrentGameTime;
     inRange = 0;
     yOffset = *(f32 *)((u8 *)this_ + 0x1EC);
     if (threshold > yOffset && threshold < lbl_8056258C + yOffset) {
@@ -586,7 +586,7 @@ void fn_801AFC44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     effectObject = lbl_80435BA8[(s32)lbl_8055E654];
     baseData = getRegisteredObject((void *)arg0);
     fn_801B04B0(effectObject, arg2, arg3, arg4, (u8 *)baseData + 0x6C);
-    value = lbl_8055E3C8;
+    value = sCurrentGameTime;
     *(s32 *)((u8 *)effectObject + 0x1F0) = arg0;
     *(s32 *)((u8 *)effectObject + 0x1F4) = arg1;
     *(f32 *)((u8 *)effectObject + 0x1EC) = value;

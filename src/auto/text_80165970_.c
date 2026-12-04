@@ -494,22 +494,25 @@ extern float lbl_8055E31C;
 extern char lbl_8032FEC0[];
 extern char lbl_8032FF08[];
 #pragma push
-void fn_801662FC(void) {
-    int flag;
-    int count;
-    count = lbl_8055E330;
-    flag = ((unsigned char)count == 255);
-    lbl_8055E330 = count + 1;
-    lbl_8055E329 = flag;
-    if (flag) {
-        if (lbl_8055E328) {
-            if (!((float)__fabs(lbl_8055E31C - lbl_805618D0) <= lbl_80558DC4)) {
-                Abend_Log(lbl_8032FEC0, lbl_8055E31C, lbl_8055E320, *(float *)((char *)&lbl_8042FE38 + 0x48), fn_80166274());
-            } else {
-                Abend_Log(lbl_8032FF08, lbl_8055E320, *(float *)((char *)&lbl_8042FE38 + 0x48), fn_80166274());
-            }
-        }
+void fn_801662FC(void)
+{
+  unsigned char flag;
+  unsigned char count;
+  count = (((lbl_8055E330 & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu;
+  lbl_8055E330 = ((char) count) + 1;
+  flag = ((((unsigned char) count) == 255) ^ 0) & 0xFFFFFFFFFFFFFFFFu;
+  lbl_8055E329 = (unsigned char) flag;
+  if (flag && lbl_8055E328)
+  {
+    if (!(((float) __fabs(lbl_8055E31C - lbl_805618D0)) <= lbl_80558DC4))
+    {
+      Abend_Log(lbl_8032FEC0, lbl_8055E31C, lbl_8055E320, *((float *) (((char *) (&lbl_8042FE38)) + 0x48)), fn_80166274());
     }
+    else
+    {
+      Abend_Log(lbl_8032FF08, lbl_8055E320, *((float *) (((char *) (&lbl_8042FE38)) + 0x48)), fn_80166274());
+    }
+  }
 }
 
 #pragma push
@@ -716,7 +719,7 @@ void fn_80166898(void) {
 }
 #pragma pop
 extern char lbl_8032FF6C[];
-extern float lbl_8055E3C8;
+extern float sCurrentGameTime;
 extern float fn_801429D0(float, float);
 extern float fn_8014C8B4(float, float, float, float, float);
 extern float fn_8014C8F8(float, float);
@@ -729,7 +732,7 @@ extern void fn_80166F3C(float *);
 extern int fn_80166F78(float *);
 extern float fn_80166F90(float *);
 extern void fn_8016707C(void *, void **);
-extern float lbl_8055E3C8, lbl_80561898, lbl_805618D0, lbl_805618E0, lbl_805618EC;
+extern float sCurrentGameTime, lbl_80561898, lbl_805618D0, lbl_805618E0, lbl_805618EC;
 #pragma push
 #pragma cplusplus on
 #pragma processor 750
@@ -760,7 +763,7 @@ extern "C" void fn_80166A24(void)
     return;
   }
   wasActive = ((int (*)(void)) fn_8016616C)();
-  lbl_8055E318 = lbl_8055E3C8;
+  lbl_8055E318 = sCurrentGameTime;
   lbl_8055E31C = lbl_805618D0;
   temp = *(((unsigned char *) (&lbl_8042FE38)) + 0x4D);
   if (temp != 0)

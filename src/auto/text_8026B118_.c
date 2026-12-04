@@ -12,7 +12,7 @@ extern unsigned char lbl_80346988[];
 typedef struct { unsigned char a[0xA0]; unsigned char b[0x10]; unsigned char c[0xC]; unsigned char d[1]; } T8026B644;
 extern int lbl_8055F4D0, lbl_8055F4CC, lbl_8055F4C8;
 extern float lbl_80563D68;
-extern float lbl_80563D6C, lbl_80563D70, lbl_80563D74, lbl_8055E3C8;
+extern float lbl_80563D6C, lbl_80563D70, lbl_80563D74, sCurrentGameTime;
 extern unsigned char lbl_8049A0E8[];
 extern void *getRegisteredObject(void);
 extern int fn_80178CA4(void);
@@ -183,7 +183,7 @@ extern "C" void fn_8026B260(void) {
      * turn the slot on when the player is in a valid circle and close enough to
      * the centre to trigger the "whosh" sound. */
     struct Ent { unsigned char on; unsigned char pad[3]; float t; float v; int idx; };
-    float t = lbl_8055E3C8;
+    float t = sCurrentGameTime;
     unsigned char *p = (unsigned char *)getRegisteredObject();
     if (fn_80178CA4() == 1 && *(int *)(p + 0x1F0) == 0x50) {
         int off = arg0 << 4;

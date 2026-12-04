@@ -79,13 +79,13 @@ void fn_80206C70(void*);
 /* Returns the shared game clock (seconds since start), used as the time base
    for the AI-truck bodies' timers and decision deadlines. */
 float fn_8017D378(void) {
-    extern float lbl_8055E3C8; /* current game time */
-    return lbl_8055E3C8;
+    extern float sCurrentGameTime; /* current game time */
+    return sCurrentGameTime;
 }
 
 #pragma scheduling invalid_target
 void fn_8017D380(float *arg0, int arg1) {
-    extern void *fn_80178C9C(void);
+    extern void *fn_80178C9C();
     extern float lbl_80561BE0;
     extern float lbl_80561BE4;
     extern double lbl_80561BE8;
@@ -93,10 +93,12 @@ void fn_8017D380(float *arg0, int arg1) {
     void *sub = *(void **)((char *)root + 0x2C);
     int scaled = arg1 * 2;
     volatile float *values = *(volatile float **)((char *)sub + 0x1C);
+    float temp;
 
+    temp = (float)scaled + lbl_80561BE4;
     arg0[0] = values[0];
     arg0[1] = lbl_80561BE0;
-    arg0[1] = lbl_80561BE4 + (float)scaled;
+    arg0[1] = temp;
     arg0[2] = values[1];
 }
 
@@ -339,7 +341,7 @@ long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8017DA34(long this_, long deleteF
     return this_;
 }
 
-extern float lbl_8055E3C8;
+extern float sCurrentGameTime;
 extern void *fn_80178C9C(void);
 extern float lbl_80561BE0;
 extern float lbl_80561BE4;

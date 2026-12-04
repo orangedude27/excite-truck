@@ -1020,10 +1020,10 @@ extern "C" s32 fn_8019A820(void* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4,
     Vec d, dir, v20, delta, v8;
     f32 mag, rem, var4, ret, k, dx, dy, dz;
     s32 obj;
-    const Vec* a = (const Vec*)arg1;
-    const Vec* b = (const Vec*)arg2;
-    dx = a->x - b->x;
+    Vec* a = (Vec*)arg1;
+    Vec* b = (Vec*)arg2;
     dy = a->y - b->y;
+    dx = a->x - b->x;
     d.x = dx;
     dz = a->z - b->z;
     d.y = dy;
@@ -2889,7 +2889,7 @@ extern "C" void fn_801B3B24(void*, Vec*, Vec*);
 extern "C" void fn_8017B3A8(s32, Vec*, s32);
 extern "C" f64 fn_8002EFB4(f32, f64);
 extern "C" f64 sin(f64);
-extern f32 lbl_80562380, lbl_80562384, lbl_80562388, lbl_8055E3C8, lbl_8056238C, lbl_80562398, lbl_8056239C, lbl_805623A0, lbl_805623A4, lbl_805623A8, lbl_805623AC, lbl_805623B0, lbl_805623B4, lbl_8056234C;
+extern f32 lbl_80562380, lbl_80562384, lbl_80562388, sCurrentGameTime, lbl_8056238C, lbl_80562398, lbl_8056239C, lbl_805623A0, lbl_805623A4, lbl_805623A8, lbl_805623AC, lbl_805623B0, lbl_805623B4, lbl_8056234C;
 extern f64 lbl_80562390;
 #pragma push
 #pragma processor 750
@@ -3010,7 +3010,7 @@ extern "C" void fn_8019F780(void *arg0) {
         Vec a, b;
         y = (*(f32 *)(self + 0x50) - *(f32 *)(self + 0x38)) + *(f32 *)(self + 0x24);
         fn_8017B6D4((s32)body, &a, (s32)(self + 0x34));
-        t = lbl_8056238C * lbl_8055E3C8;
+        t = lbl_8056238C * sCurrentGameTime;
         s = (f32)sin((f64)(f32)fn_8002EFB4(*(f32 *)(self + 0x34) + t * lbl_805622E8, lbl_80562390));
         y += lbl_80562398 * (lbl_805622E0 + s);
         if (y > lbl_805622D0) {
@@ -3120,7 +3120,7 @@ extern "C" void fn_801A014C(void* parent) {
     child->Call();
 }
 
-extern s32 lbl_8055E3C4;  // current frame counter; fn_80176A34 sets it (and its seconds form lbl_8055E3C8) once per frame
+extern s32 lbl_8055E3C4;  // current frame counter; fn_80176A34 sets it (and its seconds form sCurrentGameTime) once per frame
 extern "C" void fn_801A0160(void* group) {
     /* Tick the group's children once per frame.  The group keeps at +0x180 the
      * frame counter (lbl_8055E3C4) it last ran on; on a new frame it stores the
@@ -3188,40 +3188,34 @@ extern "C" void fn_801A01E0(void* arg0, void* arg1, void* arg2) {
 
 #pragma optimization_level reset
 extern "C" void fn_801A0258(void *arg0, void *arg1, f32 farg0, f32 farg1, f32 farg2) {
-    struct Object {
-        void *vtable; s32 field4; s32 field8; s32 fieldC; f32 field10; f32 field14;
-        s32 field18; s32 field1C; s32 field20; f32 field24; f32 field28; f32 field2C;
-        f32 field30; f32 field34; f32 field38; f32 field3C; f32 field40; f32 field44;
-        f32 field48; u8 field4C; u8 pad4D[3]; f32 field50;
-    };
-    Object *object = (Object *)operatorNew(0x54, lbl_80333640);
+    u8 *object = (u8 *)operatorNew(0x54, lbl_80333640);
     if (object != 0) {
         s32 type = *(s32 *)((u8 *)arg0 + 4);
-        object->fieldC = *(s32 *)((u8 *)arg0 + 0xC);
-        f32 zero = lbl_805622D0;
-        object->field4 = type;
+        *(s32 *)(object + 0xC) = *(s32 *)((u8 *)arg0 + 0xC);
+        f32 zero = 0.0f;
+        *(s32 *)(object + 4) = type;
         register f32 z;
         register f32 y;
         register f32 x;
         x = *(volatile f32 *)arg1;
-        object->field8 = 0;
+        *(s32 *)(object + 8) = 0;
         y = *(volatile f32 *)((u8 *)arg1 + 4);
-        object->field18 = 0x53504852;
+        *(s32 *)(object + 0x18) = 0x53504852;
         z = *(volatile f32 *)((u8 *)arg1 + 8);
-        object->field10 = farg1;
-        object->field14 = farg2;
-        object->field20 = 100;
-        object->field1C = 0;
-        object->vtable = lbl_80333B48;
-        object->field24 = farg0;
-        object->field34 = zero; object->field38 = zero;
-        object->field3C = zero; object->field40 = zero;
-        object->field44 = zero; object->field48 = zero;
-        object->field4C = 0; object->field50 = zero;
-        object->field28 = x; object->field2C = y; object->field30 = z;
-        if (type != 0) fn_8019EECC((void *)type, (Vec *)((u8 *)object + 0x28));
+        *(f32 *)(object + 0x10) = farg1;
+        *(f32 *)(object + 0x14) = farg2;
+        *(s32 *)(object + 0x20) = 100;
+        *(s32 *)(object + 0x1C) = 0;
+        *(void **)object = lbl_80333B48;
+        *(f32 *)(object + 0x24) = farg0;
+        *(f32 *)(object + 0x34) = zero; *(f32 *)(object + 0x38) = zero;
+        *(f32 *)(object + 0x3C) = zero; *(f32 *)(object + 0x40) = zero;
+        *(f32 *)(object + 0x44) = zero; *(f32 *)(object + 0x48) = zero;
+        *(u8 *)(object + 0x4C) = 0; *(f32 *)(object + 0x50) = zero;
+        *(f32 *)(object + 0x28) = x; *(f32 *)(object + 0x2C) = y; *(f32 *)(object + 0x30) = z;
+        if (type != 0) fn_8019EECC((void *)type, (Vec *)(object + 0x28));
     }
-    fn_801A0378(arg0, object);
+    do { fn_801A0378(arg0, object); } while (0);
 }
 
 /* Store an effect in the manager, dispatch its setup callback, and expand the bounding radius. */
@@ -3871,40 +3865,65 @@ extern "C" void* fn_801A1520(void* self, void* unused, s32 doSwap) {
 #pragma pop
 extern f32 lbl_805622D0, lbl_805622D4, lbl_805622E0;
 #pragma use_lmw_stmw off
-extern "C" s32 fn_801A15CC(void* arg0, Vec* arg1, Vec* arg2, f32* arg3, Vec* arg4) {
-    f32 t0 = lbl_805622D0;
-    f32 t1 = lbl_805622D0;
-    Vec* mat = *(Vec**)((u8*)arg0 + 0xC);
-    Vec* axis = (Vec*)((u8*)mat + 0x18);
-    Vec* center = (Vec*)((u8*)mat + 0x24);
-    if (fn_8019D484(arg1, arg2, center, axis, &t0, &t1) == 0) goto fail;
-    f32 extent = *(f32*)((u8*)arg0 + 0x28);
-    f32 neg_extent = -*(f32*)((u8*)arg0 + 0x28);
-    extent = (extent < t1) ? t1 : extent;
-    extent = (extent > neg_extent) ? neg_extent : extent;
-    t1 = extent;
-    if (!(t0 > lbl_805622D0 && t0 < *arg3)) goto fail;
-    Vec p, q;
-    f32 bx = arg2->x, by = arg2->y, bz = arg2->z;
-    f32 t = (f32)(f64)extent;
-    f32 px = bx * t0, py = by * t0, pz = bz * t0;
-    f32 ax = arg1->x, ay = arg1->y, az = arg1->z;
-    p.x = ax + px; p.y = ay + py; p.z = az + pz;
-    q.x = center->x + axis->x * t;
-    q.y = center->y + axis->y * t;
-    q.z = center->z + axis->z * t;
-    if (PSVECSquareDistance(&p, &q) >= (*(f32*)((u8*)arg0 + 0x24) * *(f32*)((u8*)arg0 + 0x24))) goto fail;
+extern "C" s32 fn_801A15CC(void *arg0, Vec *arg1, Vec *arg2, f32 *arg3, Vec *arg4)
+{
+  f32 t0 = lbl_805622D0;
+  f32 t1 = lbl_805622D0;
+  f32 temp;
+  Vec *mat = *((Vec **) (((u8 *) arg0) + 0xC));
+  Vec *axis = (Vec *) (((u8 *) mat) + 0x18);
+  Vec *center = (Vec *) (((u8 *) mat) + 0x24);
+  f32 temp2;
+  if (fn_8019D484(arg1, arg2, center, axis, &t0, &t1) == 0)
+  {
+    goto fail;
+  }
+  f32 neg_extent = -(*((f32 *) (((u8 *) arg0) + 0x28)));
+  f32 extent = *((f32 *) (((u8 *) arg0) + 0x28));
+  extent = (extent < t1) ? (t1) : (extent);
+  extent = (extent > neg_extent) ? (neg_extent) : (extent);
+  t1 = extent;
+  if (!((t0 > lbl_805622D0) && (t0 < (*arg3))))
+  {
+    goto fail;
+  }
+  Vec p;
+  Vec q;
+  f32 by = arg2->y;
+  f32 bx = arg2->x;
+  f32 bz = arg2->z;
+  f32 t = (f32) ((f64) extent);
+  f32 px = bx * t0;
+  f32 pz = t0 * bz;
+  f32 py = by * t0;
+  f32 ax = arg1->x;
+  f32 ay = arg1->y;
+  f32 az = arg1->z;
+  temp2 = (px) + (ax);
+  p.x = temp2;
+  temp = ay + py;
+  p.y = temp;
+  p.z = az + pz;
+  q.x = center->x + (axis->x * t);
+  q.y = center->y + (axis->y * t);
+  q.z = center->z + (axis->z * t);
+  if (PSVECSquareDistance(&p, &q) < ((*((f32 *) (((u8 *) arg0) + 0x24))) * (*((f32 *) (((u8 *) arg0) + 0x24)))))
+  {
     arg4->x = p.x - q.x;
     arg4->y = p.y - q.y;
     arg4->z = p.z - q.z;
     f32 mag = PSVECMag(arg4);
-    f32 denom = (lbl_805622D4 > mag) ? lbl_805622D4 : mag;
+    f32 denom = (lbl_805622D4 > mag) ? (lbl_805622D4) : (mag);
     f32 scale = lbl_805622E0 / denom;
-    arg4->x *= scale; arg4->y *= scale; arg4->z *= scale;
+    arg4->x *= scale;
+    arg4->y *= scale;
+    arg4->z *= scale;
     *arg3 = t0;
     return 1;
-fail:
-    return 0;
+  }
+  fail:
+  return 0;
+
 }
 /* Draw a solid yellow debug beam along a capsule collision shape's axis, from center - axis*extent to center + axis*extent; the beam width scales with the capsule radius. */
 extern "C" void fn_801A17B8(void* capsule) {

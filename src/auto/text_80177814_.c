@@ -174,11 +174,11 @@ void expireReplayHistory(int forceShift, int mode) {
     typedef struct { Bytes data; float time; int value; } Entry;
     extern Entry lbl_80433880[8];
     extern float lbl_80561B4C;
-    extern float lbl_8055E3C8;
+    extern float sCurrentGameTime;
     int slot;
 
     if ((signed char)lbl_80433880[0].data.b[0] == 0) return;
-    if (lbl_8055E3C8 > lbl_80561B4C + lbl_80433880[0].time || lbl_8055E3C8 < lbl_80433880[0].time
+    if (sCurrentGameTime > lbl_80561B4C + lbl_80433880[0].time || sCurrentGameTime < lbl_80433880[0].time
         || (forceShift != 0 && (signed char)lbl_80433880[7].data.b[0] != 0)) {
         for (slot = 0; slot < 7; slot++) {
             lbl_80433880[slot].data = lbl_80433880[slot + 1].data;
@@ -342,7 +342,7 @@ void fn_80177F40(void)
   extern unsigned char lbl_8055E45C;
   extern int lbl_8055A300;
   extern long lbl_8055E3C4;
-  extern float lbl_8055E3C8;
+  extern float sCurrentGameTime;
   extern int lbl_8055E488;
   extern float lbl_80561B50;
   extern float lbl_80561B54;
@@ -403,7 +403,7 @@ void fn_80177F40(void)
     cur = lbl_8055A300;
     if ((cur >= 0) && (cur < 0x4B))
     {
-      float s = (float) sin(lbl_80561B54 * (lbl_80561B58 * lbl_8055E3C8));
+      float s = (float) sin(lbl_80561B54 * (lbl_80561B58 * sCurrentGameTime));
       fn_80178DBC(cur, lbl_80561B5C + (lbl_80561B5C * s));
     }
     fn_801B8BF4();
@@ -1631,7 +1631,7 @@ void *fn_80179824(void) {
     extern float lbl_8055E460;
     extern void *lbl_8055E444;
     extern float lbl_80561B6C;
-    extern float lbl_8055E3C8;
+    extern float sCurrentGameTime;
     register int *tbl = lbl_80430590;
     register char *p = (char *)lbl_8055E450;
     char *arg;
@@ -1667,7 +1667,7 @@ void *fn_80179824(void) {
         top = lbl_8055E460;
         bottom = lbl_80561B6C;
         scale = lbl_80561B60;
-        center = lbl_8055E3C8;
+        center = sCurrentGameTime;
         diff = top - bottom;
         *(float *)p = center + scale * diff;
     }

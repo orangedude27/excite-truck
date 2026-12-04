@@ -116,7 +116,7 @@ extern char lbl_80430318[];
 extern Ctr804302F0 lbl_804302F0;
 extern f32 lbl_80561958;
 extern f32 lbl_8056195C;
-extern f32 lbl_8055E3C8;
+extern f32 sCurrentGameTime;
 #pragma small_data off
 #pragma scheduling invalid_target
 /* Clears active flags in both object/record tables and resets each record's per-entry state and timer values. */
@@ -176,7 +176,7 @@ s32 fn_8016A15C(const char *name) {
                 record[0x3d] = 0;
                 *(f32 *)(record + 0x40) = resetTime;
                 record[0x3c] = 1;
-                *(f32 *)(record + 0x44) = lbl_8055E3C8;
+                *(f32 *)(record + 0x44) = sCurrentGameTime;
                 recordIdx++;
             }
             found = 1;
@@ -187,7 +187,7 @@ s32 fn_8016A15C(const char *name) {
     return found;
 }
 #pragma pop
-extern f32 lbl_8055E3C8;
+extern f32 sCurrentGameTime;
 #pragma push
 #pragma small_data off
 void fn_8016A240(const char *name) {
@@ -208,7 +208,7 @@ void fn_8016A240(const char *name) {
                 instance = (u8 *)*(s32 *)lbl_80430318 + ((*(s32 *)(group + 0x20) + instanceIndex) * 0x48);
                 if (instance[0x3c] != 0) {
                     instance[0x3c] = 0;
-                    *(f32 *)(instance + 0x44) = lbl_8055E3C8;
+                    *(f32 *)(instance + 0x44) = sCurrentGameTime;
                 }
                 instanceIndex++;
             }
@@ -270,7 +270,7 @@ s32 fn_8016A30C(void)
         {
           entry[0x3d] = 1;
           activated = 1;
-          *(f32 *)(entry + 0x40) = lbl_8055E3C8;
+          *(f32 *)(entry + 0x40) = sCurrentGameTime;
         }
       }
       if (activated)
@@ -344,7 +344,7 @@ void fn_8016A438(void)
           if (((now - (*((f32 *) (rec + 0x40)))) > c7c) && ((*((u8 *) (rec + 0x3C))) != 0))
           {
             *((u8 *) (rec + 0x3C)) = 0;
-            *((f32 *) (rec + 0x44)) = lbl_8055E3C8;
+            *((f32 *) (rec + 0x44)) = sCurrentGameTime;
           }
         }
         else

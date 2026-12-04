@@ -27,7 +27,7 @@ extern float lbl_805624D0;
 
 extern void fn_8017B0B0(void *);
 extern int lbl_8033585C[64];
-extern float lbl_8055E3C8;
+extern float sCurrentGameTime;
 extern void fn_80179EE8(void *, unsigned int);
 extern void fn_80128668(void *);
 extern void *fn_801792F8(void);
@@ -977,7 +977,7 @@ extern "C" void fn_801ABC28(void *arg0) {
     }
     if (*(unsigned char *)(p + 0x220) != 0) {
         if (lbl_8055E3C4 == 1 ||
-            lbl_8055E3C8 > lbl_805624AC + *(float *)(p + 0x21c)) {
+            sCurrentGameTime > lbl_805624AC + *(float *)(p + 0x21c)) {
             fn_801AC254(arg0);
             scale = lbl_8056247C;
             *(float *)(p + 0x124) = scale;
@@ -1237,7 +1237,7 @@ void fn_801AC184(void *arg0) {
 void fn_801AC240(void *obj) {
     /* Set the object's active flag and seed its +0x21C field from the global float. */
     *(unsigned char *)((char *)obj + 0x220) = 1;
-    *(float *)((char *)obj + 0x21C) = lbl_8055E3C8;
+    *(float *)((char *)obj + 0x21C) = sCurrentGameTime;
 }
 #pragma dont_inline off
 
@@ -2265,7 +2265,7 @@ long fn_801ADA8C(long base) { return base + 0x118; }
 /* Return the address of the embedded field at offset 0x60 of base. */
 long fn_801ADA94(long base) { return base + 0x60; }
 
-extern float lbl_8055E3C8;
+extern float sCurrentGameTime;
 typedef void (*Fn801ADA9C)(void *, void *, void *);
 extern unsigned char lbl_8055A8A0;
 extern unsigned char lbl_8055A8B0;

@@ -482,7 +482,7 @@ extern void fn_8017A580();
 extern void fn_8017B164(void *);
 extern void fn_8017B81C(void);
 extern void fn_801D4598(void *, float);
-extern float lbl_8055E3C8;
+extern float sCurrentGameTime;
 extern float lbl_80562AC0;
 #pragma push
 #pragma processor 750
@@ -499,7 +499,7 @@ extern "C" void fn_801D3BF0(void *arg0) {
     float dampingFactor;
     float firstScale;
     float *scaleValues;
-    currentValue = lbl_8055E3C8;
+    currentValue = sCurrentGameTime;
     if (*(int *)((char *)arg0 + 0x230) == 2) {
         fn_8017B81C();
         fn_801D4598(arg0, currentValue);
@@ -529,15 +529,13 @@ extern char lbl_80558DC4[];
 #pragma scheduling on
 void fn_801D3CB8(void *arg0, char *arg1) {
     struct E8 { float f[8]; };
+    struct F2 { float a, blend; } g;
     int off = *(int *)((char *)arg0 + 8);
     char *out = arg1 + off;
     unsigned int w8, w9a, w9b, w11;
-    float g[2];
-    float delta;
-    g[0] = lbl_80562AAC;
-    g[1] = lbl_8055E460;
-    delta = g[1] - g[0];
-    if ((float)fabs((double)delta) <= *(float *)lbl_80558DC4) {
+    g.a = lbl_80562AAC;
+    g.blend = lbl_8055E460;
+    if ((float)fabs((double)(g.blend - g.a)) <= *(float *)lbl_80558DC4) {
         *(struct E8 *)out = *(struct E8 *)((char *)arg0 + 0x70);
         w8 = *(unsigned int *)((char *)arg0 + 0x90);
         *(unsigned int *)(out + 0x20) = w8;
@@ -555,12 +553,12 @@ void fn_801D3CB8(void *arg0, char *arg1) {
         b = (float *)((char *)arg0 + 0xA0);
         a = (float *)((char *)arg0 + 0x70);
         for (i = 0; i < 2; i++) {
-            p[0] = b[0] + g[1] * (a[0] - b[0]);
-            p[1] = b[1] + g[1] * (a[1] - b[1]);
-            p[2] = b[2] + g[1] * (a[2] - b[2]);
-            p[3] = b[3] + g[1] * (a[3] - b[3]);
-            p[4] = b[4] + g[1] * (a[4] - b[4]);
-            p[5] = b[5] + g[1] * (a[5] - b[5]);
+            p[0] = b[0] + g.blend * (a[0] - b[0]);
+            p[1] = b[1] + g.blend * (a[1] - b[1]);
+            p[2] = b[2] + g.blend * (a[2] - b[2]);
+            p[3] = b[3] + g.blend * (a[3] - b[3]);
+            p[4] = b[4] + g.blend * (a[4] - b[4]);
+            p[5] = b[5] + g.blend * (a[5] - b[5]);
             a += 6;
             b += 6;
             p += 6;
@@ -572,7 +570,7 @@ void fn_801D3CB8(void *arg0, char *arg1) {
         w9b = *(volatile unsigned int *)((char *)temp + 0x28);
         *(unsigned int *)(out + 0x24) = w9a;
         *(unsigned int *)(out + 0x28) = w9b;
-        w11 = *(volatile unsigned int *)((char *)temp + 0x2C);
+        w11 = *(unsigned int *)((char *)temp + 0x2C);
         *(unsigned int *)(out + 0x2C) = w11;
     }
     *(short *)(out + 0x30) = *(short *)((char *)arg0 + 0x6C);
@@ -595,10 +593,9 @@ extern void fn_8017D2C8();
 extern void fn_801796CC();
 #pragma processor 750
 void fn_801D3E8C(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
-    float tmp[8];
-
     fn_8017D2C8(arg0, arg1, arg2);
     if (*(int *)((char *)arg0 + 0x238) > 0 && arg4 != 0) {
+        float tmp[8];
         float z_val;
         float y_val;
         float x_val;
@@ -692,7 +689,7 @@ void fn_801D3FA4(void *arg0, int arg1, int arg2, void *arg3, void *arg4, void *a
     *(int *)((char *)arg0 + 0x218) = r0;
     *(int *)((char *)arg0 + 0x21C) = temp_r12;
     *(int *)((char *)arg0 + 0x220) = temp_r6;
-    *(float *)((char *)arg0 + 0x224) = lbl_8055E3C8;
+    *(float *)((char *)arg0 + 0x224) = sCurrentGameTime;
     *(int *)((char *)arg0 + 0x228) = arg6;
     *(int *)((char *)arg0 + 0x22C) = temp_r7;
     *(int *)((char *)arg0 + 0x230) = temp_r4;
@@ -974,50 +971,57 @@ extern float lbl_80562AAC, lbl_80562AB8, lbl_80562ABC, lbl_80562AC8, lbl_80562AC
 #pragma push
 #pragma processor 750
 #pragma opt_common_subs off
-void fn_801D4598(void *arg0, float farg0) {
-    char *p = (char *)arg0;
-    float sp8[3], dot, scale;
-    void *other;
-    dot = PSVECDotProduct(p + 0x54, p + 0x20C);
-    if (farg0 < (*(float *)(p + 0x224) + *(float *)(p + 0x234)) ||
-        dot < lbl_80562AC8 ||
-        ((other = *(void **)(p + 0x22C)) != 0 &&
-         PSVECSquareDistance((char *)other + 0x60, p + 0x218) <
-         ((lbl_80562AAC + *(float *)(p + 0x240)) * (lbl_80562AAC + *(float *)(p + 0x240))))) {
-        float f5, f6, f7;
-        float step;
-        PSVECCrossProduct(p + 0x54, p + 0x20C, sp8);
-        scale = dot - lbl_80562ACC;
-        {
-            float zero = lbl_80562AB8;
-            *(float *)(p + 0x118) = zero;
-            *(float *)(p + 0x11C) = zero;
-            *(float *)(p + 0x120) = zero;
-            zero = (zero < scale) ? zero : scale;
-            scale = lbl_80562AD0 + zero;
-        }
-        scale = (lbl_80562AB8 > scale) ? lbl_80562AB8 : scale;
-        f7 = *(float *)(p + 0x124) * scale;
-        f6 = *(float *)(p + 0x128) * scale;
-        f5 = *(float *)(p + 0x12C) * scale;
-        step = lbl_80562AD4;
-        *(float *)(p + 0x124) = f7;
-        *(float *)(p + 0x128) = f6;
-        *(float *)(p + 0x12C) = f5;
-        {
-            float py = *(float *)(p + 0x21C);
-            float px = *(float *)(p + 0x218);
-            float pz = *(float *)(p + 0x220);
-            *(float *)(p + 0x124) = f7 + sp8[0] * step;
-            *(float *)(p + 0x128) = f6 + sp8[1] * step;
-            f5 += sp8[2] * step;
-            *(float *)(p + 0x64) = py;
-            *(float *)(p + 0x60) = px;
-            *(float *)(p + 0x68) = pz;
-            *(float *)(p + 0x12C) = f5;
-        }
-        fn_8017A580(arg0);
-    } else resetPhobMotionState(arg0);
+void fn_801D4598(void *arg0, float farg0)
+{
+  char *p = (char *) arg0;
+  float sp8[3];
+  float dot;
+  float scale;
+  void *other;
+  dot = PSVECDotProduct(p + 0x54, p + 0x20C);
+  if (((farg0 < ((*((float *) (p + 0x224))) + (*((float *) (p + 0x234))))) || (dot < lbl_80562AC8)) || (((other = *((void **) (p + 0x22C))) != 0) && (PSVECSquareDistance(((char *) other) + 0x60, p + 0x218) < ((lbl_80562AAC + (*((float *) (p + 0x240)))) * (lbl_80562AAC + (*((float *) (p + 0x240))))))))
+  {
+    float f5;
+    float f6;
+    float step;
+    float f7;
+    float py;
+    float px;
+    float pz;
+    PSVECCrossProduct(p + 0x54, p + 0x20C, sp8);
+    scale = dot - lbl_80562ACC;
+    {
+      float zero = lbl_80562AB8;
+      *((float *) (p + 0x118)) = zero;
+      *((float *) (p + 0x11C)) = zero;
+      *((float *) (p + 0x120)) = zero;
+      zero = (zero < scale) ? (zero) : (scale);
+      scale = lbl_80562AD0 + zero;
+    }
+    scale = (lbl_80562AB8 > scale) ? (lbl_80562AB8) : (scale);
+    f7 = (*((float *) (p + 0x124))) * scale;
+    f6 = (*((float *) (p + 0x128))) * scale;
+    f5 = (*((float *) (p + 0x12C))) * scale;
+    step = lbl_80562AD4;
+    *((float *) (p + 0x124)) = f7;
+    py = *((float *) (p + 0x21C));
+    *((float *) (p + 0x128)) = f6;
+    px = *((float *) (p + 0x218));
+    *((float *) (p + 0x12C)) = f5;
+    pz = *((float *) (p + 0x220));
+    *((float *) (p + 0x124)) = f7 + (sp8[0] * step);
+    *((float *) (p + 0x128)) = f6 + (sp8[1] * step);
+    f5 += sp8[2] * step;
+    *((float *) (p + 0x64)) = py;
+    *((float *) (p + 0x60)) = px;
+    *((float *) (p + 0x68)) = pz;
+    *((float *) (p + 0x12C)) = f5;
+    fn_8017A580(arg0);
+  }
+  else
+  {
+    fn_801D411C(arg0);
+  }
 }
 #pragma pop
 

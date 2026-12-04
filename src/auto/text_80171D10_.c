@@ -129,7 +129,7 @@ extern float lbl_80558DC4[];
 extern char lbl_80330F54[];
 extern char lbl_804303B8[];
 #pragma pop
-extern float lbl_8055E3C8,lbl_80561A38,lbl_80561A78,lbl_80561A80,lbl_80561AB4,lbl_80561ABC,lbl_80561AC8,lbl_80561AF8,lbl_80561AFC,lbl_80561B00,lbl_80561B04,lbl_80561B08,lbl_80561B0C;
+extern float sCurrentGameTime,lbl_80561A38,lbl_80561A78,lbl_80561A80,lbl_80561AB4,lbl_80561ABC,lbl_80561AC8,lbl_80561AF8,lbl_80561AFC,lbl_80561B00,lbl_80561B04,lbl_80561B08,lbl_80561B0C;
 
 #pragma cplusplus on
 class TObj4C {
@@ -461,7 +461,7 @@ void fn_8017248C(int arg0) {
     sp[2] = *(float *)((char *)state + 0x68);
 
     wave = (float)fn_8002EFB4(
-        (lbl_80561A7C * (lbl_80561A80 * (float)arg0)) + lbl_8055E3C8,
+        (lbl_80561A7C * (lbl_80561A80 * (float)arg0)) + sCurrentGameTime,
         lbl_80561A88) - lbl_80561A40;
     offset = temp_f30 + (temp_f29 * (lbl_80561A40 - ((wave * wave) / lbl_80561A40)));
     sp[1] += offset;
@@ -572,7 +572,7 @@ extern void fn_801CB648(int, int, float);
     extern unsigned char lbl_8055A2A8;     /* "-" */
     extern unsigned int lbl_8055E044;      /* message table stamp */
     extern unsigned char lbl_8055E3AC;     /* the time-bonus caption has been cached */
-    extern float lbl_8055E3C8;             /* current game time */
+    extern float sCurrentGameTime;             /* current game time */
     extern float lbl_80561A40;             /* 1.0f: how long the count-up takes */
     extern float lbl_80561A44;             /* 0.0f */
     extern float lbl_80561A54;             /* 0.5f: rounds the counted value up */
@@ -614,7 +614,7 @@ extern void fn_801CB648(int, int, float);
         if (timeBonus != 0) {
             startTime = round->time;
             if (round->time > lbl_80561A44) {
-                gameTime = lbl_8055E3C8;
+                gameTime = sCurrentGameTime;
                 progress = lbl_80561A40;
                 sinceStart = gameTime - startTime;
                 elapsed = sinceStart - lbl_80561A44;
@@ -756,7 +756,7 @@ extern void fn_801CB648(int, int, float);
             break;
         case 1:
             if ((round->counters[1] != 0) && (round->time < lbl_80561A44)) {
-                round->time = (float) lbl_8055E3C8;
+                round->time = (float) sCurrentGameTime;
             }
             if ((round->counters[1] == 2) && (round->flag20 == 0)) {
                 sound = round->sound1C;
@@ -1335,13 +1335,13 @@ extern "C" void fn_80173ACC(void *arg0) {
     extern float lbl_8043038C[];
     extern char lbl_80330F48[];
     extern unsigned char lbl_8055A2A4;
-    extern float lbl_80561A44, lbl_80561AB8, lbl_80561ABC, lbl_8055E3C8;
+    extern float lbl_80561A44, lbl_80561AB8, lbl_80561ABC, sCurrentGameTime;
     extern float lbl_80558DC4[];
     struct Dummy { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual int f7(); };
     int i, n;
     char *e;
     char *base = lbl_80330F48;
-    const float one = lbl_8055E3C8;
+    const float one = sCurrentGameTime;
     float big, zero;
     float x;
     char *p = (char *)arg0;
@@ -1607,14 +1607,14 @@ extern void fn_802AE0E0(void);
 #pragma processor reset
 #pragma pop
 /* Returns nonzero if the indexed entry at +0x90 is active and the clamped
- * difference (state->field_19C - lbl_8055E3C8) exceeds lbl_80558DC4[0]. */
+ * difference (state->field_19C - sCurrentGameTime) exceeds lbl_80558DC4[0]. */
 int fn_80174298(void *state, int index) {
     extern float lbl_80558DC4[];
-    extern float lbl_8055E3C8;
+    extern float sCurrentGameTime;
     extern float lbl_80561A44;
     int result = *((unsigned char *)state + index * 0x1C + 0x90);
     if (result != 0) {
-        float one = lbl_8055E3C8;
+        float one = sCurrentGameTime;
         float value = *(float *)((char *)state + 0x19C) - one;
         float limit = lbl_80561A44;
         limit = limit > value ? limit : value;
@@ -2312,7 +2312,7 @@ int fn_801758B8(CrushMaster *master) {
 }
 
 extern void fn_802AE118(void);
-extern float lbl_8055E3C8, lbl_80561A40, lbl_80561A44;
+extern float sCurrentGameTime, lbl_80561A40, lbl_80561A44;
 #pragma push
 #pragma scheduling invalid_target
 #pragma cplusplus on
@@ -2335,7 +2335,7 @@ extern "C" int handleCrushMasterAction(void *master, int unused, int action) {
             *((unsigned char *)master + 0x1B5) = 1;
         handled = 1;
     } else if (*(volatile int *)((char *)master + 0x1AC) != 0) {
-        float endTime = lbl_8055E3C8;
+        float endTime = sCurrentGameTime;
         if (*(volatile int *)((char *)master + 0x1AC) == 1 &&
             *((unsigned char *)master + 0x1BC) == 0) {
             if (*(float *)((char *)master + 0x1B0) > lbl_80561A44 &&
@@ -2356,7 +2356,7 @@ extern "C" int handleCrushMasterAction(void *master, int unused, int action) {
                     float finalFloor;
                     float finalEnd;
                     int zero;
-                    finalEnd = lbl_8055E3C8;
+                    finalEnd = sCurrentGameTime;
                     zero = 0;
                     finalFloor = lbl_80561A40;
                     if ((*((volatile unsigned char *)master + 0x1B4) = zero) == 0)
@@ -2435,7 +2435,7 @@ void fn_80175B0C(char *arg0) {
             a = lbl_80561A44;
             b = lbl_80561AFC;
         }
-        f25 = fn_801725C8(lbl_8055E3C8);
+        f25 = fn_801725C8(sCurrentGameTime);
         f26 = lbl_80561A38;
         f24 = lbl_80561B00;
         n = 0x13;
@@ -2475,7 +2475,7 @@ void fn_80175B0C(char *arg0) {
         *(float *)(out + 0x18) = w[0];
         *(float *)(out + 0x1C) = w[1];
         *(float *)(out + 0x20) = f25;
-        *(float *)(out + 0x24) = f26 + lbl_8055E3C8;
+        *(float *)(out + 0x24) = f26 + sCurrentGameTime;
         *(char *)(out + 4) = 0;
         *(int *)(out + 0x14) = -1;
     }
@@ -2514,13 +2514,13 @@ extern "C" void fn_80175D40(void *arg0) {
   old[0]=*(float *)(obj+0x60);old[1]=*(float *)(obj+0x68);
   delta[1]=old[1]-*(float *)(out+0x18);
   delta[0]=old[0]-*(float *)(out+0x14);
-  if(delta[0]*delta[0]+delta[1]*delta[1]<radius*radius||lbl_8055E3C8>*(float *)(out+0x20)) {
+  if(delta[0]*delta[0]+delta[1]*delta[1]<radius*radius||sCurrentGameTime>*(float *)(out+0x20)) {
    obj=(char *)getRegisteredObject(i);
    base[0]=*(float *)(obj+0x60);base[1]=*(float *)(obj+0x68);
    if(fn_80171E3C(base)) {
     a=lbl_80561AF8;
     b=lbl_80561AFC;
-    f25=fn_801725C8(lbl_8055E3C8);
+    f25=fn_801725C8(sCurrentGameTime);
     f26=lbl_80561A38;
     f24=lbl_80561B00;
     n=0x13;
@@ -2559,13 +2559,13 @@ extern "C" void fn_80175D40(void *arg0) {
     *(float *)(out+0x14)=w[0];
     *(float *)(out+0x18)=w[1];
     *(float *)(out+0x1c)=f25;
-    *(float *)(out+0x20)=f26+lbl_8055E3C8;
+    *(float *)(out+0x20)=f26+sCurrentGameTime;
    } else {
     result.bits=fn_80171FF0(base,10,lbl_80561AC8,lbl_80561AC8);
     *(float *)(out+0x14)=result.v[0];
     *(float *)(out+0x18)=result.v[1];
     *(float *)(out+0x1c)=min25;
-    *(float *)(out+0x20)=fallback+lbl_8055E3C8;
+    *(float *)(out+0x20)=fallback+sCurrentGameTime;
    }
   }
  }
@@ -2621,7 +2621,7 @@ void fn_80176040(char *self, int a, int b) {
             p = (char *)fn_801B2EC0(c);
             ((Fn80176040Obj *)p)->vt->m30(p, a);
             fn_80171D94(c);
-            f31 = lbl_8055E3C8;
+            f31 = sCurrentGameTime;
             ent = o + c * 0x1C;
             *(unsigned char *)(ent + 0x90) = 0;
             *(float *)(ent + 0xA8) = f31;

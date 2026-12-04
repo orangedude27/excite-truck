@@ -56,7 +56,7 @@ extern f32 lbl_80563E3C;
 extern f32 lbl_80563E50;
 extern f32 lbl_80563E54;
 extern f32 lbl_80563E58;
-extern f32 lbl_8055E3C8;
+extern f32 sCurrentGameTime;
 extern f32 lbl_80563E4C;
 extern f32 lbl_80563E6C;
 extern f32 lbl_80563E70;
@@ -728,7 +728,7 @@ extern "C" void fn_8026F420(s32 arg0, s32 arg1, void *arg2) {
         fn_8026E870((Vec *)((char *)arg2 + 0x7C), &sp48, arg2, &sp18);
     }
     f27 = is_seven ? lbl_80563EDC : lbl_80563E50;
-    *(f32 *)((char *)arg2 + 0x190) = lbl_8055E3C8;
+    *(f32 *)((char *)arg2 + 0x190) = sCurrentGameTime;
     f28 = *(f32 *)((char *)arg2 + 0x80);
     if (fn_801EA03C(*(char **)((char *)arg2 + 0x140) + 0x6C, (Vec *)((char *)arg2 + 0x7C)) == 0) {
         *(f32 *)((char *)arg2 + 0x18C) = lbl_80563EE0 - lbl_80563EE4 * (lbl_80563EE0 - *(f32 *)((char *)arg2 + 0x18C));

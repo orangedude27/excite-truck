@@ -53,7 +53,7 @@ extern u8 lbl_8032E1D8[];
 extern u8 lbl_8032E1CC[];
 extern u8 lbl_80559FB8[];
 extern s32 lbl_8055E3C4;
-extern f32 lbl_8055E3C8, lbl_8056163C, lbl_8056164C;
+extern f32 sCurrentGameTime, lbl_8056163C, lbl_8056164C;
 extern u8 lbl_80559F04;
 extern u8 lbl_80559F08;
 extern u8 lbl_80559F0C;
@@ -271,7 +271,7 @@ extern f32 lbl_80561628;
 extern f32 lbl_8056162C;
 extern f32 lbl_80561630;
 extern f32 lbl_80561634;
-extern f32 lbl_8055E3C8;
+extern f32 sCurrentGameTime;
 typedef struct { void *pad[14]; s32 (*fn7)(void); } VTableE708;
 typedef struct { VTableE708 *vtable; } ObjE708;
 
@@ -514,7 +514,7 @@ u32 fn_80149658(s32 selfAddr, void *aArg, void *listArg, s32 unused) {
     startValue = *(s32 *)(params + 0x20);
     i = 0;
     if (startValue != 0 && *(f32 *)(self + 4) > lbl_80561648) {
-        f32 now = lbl_8055E3C8;
+        f32 now = sCurrentGameTime;
         clampedSpan = lbl_8056164C;
         ratio = now - *(f32 *)(self + 4);
         ratio = (ratio - lbl_80561648) / clampedSpan;
@@ -587,7 +587,7 @@ u32 fn_80149658(s32 selfAddr, void *aArg, void *listArg, s32 unused) {
     case 1:
         if (*(s32 *)(self + 0x20) != 0 && *(f32 *)(self + 4) < lbl_80561648) {
             Abend_Log(msgTable + 0x70, msgTable + 0xC4, lbl_8055E3C4, *(s32 *)(self + 0x20), *(s32 *)(self + 0x24), *(s32 *)(self + 0x28));
-            *(f32 *)(self + 4) = lbl_8055E3C8;
+            *(f32 *)(self + 4) = sCurrentGameTime;
         }
         if (*(s32 *)(self + 0x24) != 0) {
             Abend_Log(msgTable + 0x70, msgTable + 0xE8, lbl_8055E3C4, *(s32 *)(self + 0x20), *(s32 *)(self + 0x24), *(s32 *)(self + 0x28));
@@ -1030,10 +1030,10 @@ void fn_8014AE1C(void *list, void *newNode) {
     #undef NODE_NEXT
 }
 
-extern f32 lbl_8055E3C8;
+extern f32 sCurrentGameTime;
 /* Stamp the node's timestamp field (+0x10) with the current game time. */
 void fn_8014AE54(void *node) {
-    *(f32 *)((u8 *)node + 0x10) = lbl_8055E3C8;
+    *(f32 *)((u8 *)node + 0x10) = sCurrentGameTime;
 }
 
 /* Removes a node from the doubly-linked list referenced by the iterator/unlink context. */
@@ -1892,7 +1892,7 @@ extern int fn_801CB648();
     struct Callback { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void call(); };
     extern void fn_801CB5DC(void *, int, int);
     extern char lbl_8032D704[];
-    extern float lbl_8055E3C8;
+    extern float sCurrentGameTime;
     struct HL { Lists *p; } lh;
     Lists **listp = &lh.p;
     Node *pending, *node, *nextNode, *neighbor;
@@ -1933,7 +1933,7 @@ extern int fn_801CB648();
         nextNode = nextNode ? nextNode->next : 0;
     }
     *(float *)((char *)owner + 0x14) += elapsed;
-    *(float *)((char *)owner + 0x64) = lbl_8055E3C8;
+    *(float *)((char *)owner + 0x64) = sCurrentGameTime;
     fn_80149CEC((char *)owner + 0x6C, owner);
     if (!*(u8 *)((char *)owner + 0xA0)) {
         a = *(int *)((char *)owner + 0x90);
@@ -2883,7 +2883,7 @@ void fn_80150BDC(void *arg0) {
         r25 = *(void **)(*(char **)(b + 0x14) + r31);
         r23 = *(void **)((char *)r25 + 0xB8);
         if (r23 != 0) {
-            f2 = (f32)sin(f27 * (f32)fn_8002EFB4(lbl_80559EC8 * lbl_8055E3C8, lbl_805616A0));
+            f2 = (f32)sin(f27 * (f32)fn_8002EFB4(lbl_80559EC8 * sCurrentGameTime, lbl_805616A0));
             f26 = f2 * f28 + *(f32 *)((char *)r25 + 0xBC);
             *(f32 *)((char *)r23 + 0x24) = *(f32 *)r25;
             *(f32 *)((char *)r23 + 0x28) = *(f32 *)((char *)r25 + 4);
@@ -3000,13 +3000,13 @@ void fn_80150BDC(void *arg0) {
                 f32 m[12], w[3], q[3];
                 m[0]=f31; m[1]=f30; m[2]=f30; m[3]=f30; m[4]=f31; m[5]=f30; m[6]=f30; m[7]=f30; m[8]=f31; m[9]=f30; m[10]=f30; m[11]=f30;
                 m[9]=*(f32 *)((char *)e + 8); m[10]=*(f32 *)((char *)e + 0xC); m[11]=*(f32 *)((char *)e + 0x10);
-                f25 = (f32)fn_8002EFB4(f29 * lbl_8055E3C8, lbl_805616F0);
+                f25 = (f32)fn_8002EFB4(f29 * sCurrentGameTime, lbl_805616F0);
                 f26 = (f32)cos(f25); f1 = (f32)sin(f25);
                 m[0]=f26; m[1]=f30; m[3]=f30; m[2]=-f1; m[4]=f31; m[5]=f30; m[6]=f1; m[7]=f30; m[8]=f26;
                 if (*(u32 *)((char *)fn_801E87A8() + 0x10) & 2) { m[0]=-m[0]; m[1]=-m[1]; m[2]=-m[2]; }
                 q[0]=f30; q[1]=f30; q[2]=f30; w[0]=f30; w[1]=f30; w[2]=f30;
                 { void **vp = *(void ***)((char *)e + 0); void *vt = *vp; ((SetXf80150BDC)*(void **)((char *)vt + 0x28))(vp, m, w, q); }
-            } else if (((GetFn80150BDC)*(void **)((char *)*(void **)((char *)e + 0x18) + 8))(e) != 0 && lbl_8055E3C8 > *(f32 *)((char *)e + 0x14)) {
+            } else if (((GetFn80150BDC)*(void **)((char *)*(void **)((char *)e + 0x18) + 8))(e) != 0 && sCurrentGameTime > *(f32 *)((char *)e + 0x14)) {
                 f32 m[12], w[3], q[3];
                 *(u8 *)((char *)e + 4) = 1;
                 m[0]=f31; m[1]=f30; m[2]=f30; m[3]=f30; m[4]=f31; m[5]=f30; m[6]=f30; m[7]=f30; m[8]=f31; m[9]=f30; m[10]=f30; m[11]=f30;
@@ -3026,13 +3026,13 @@ void fn_80150BDC(void *arg0) {
                 f32 m[12], w[3], q[3];
                 m[0]=f29; m[1]=f30; m[2]=f30; m[3]=f30; m[4]=f29; m[5]=f30; m[6]=f30; m[7]=f30; m[8]=f29; m[9]=f30; m[10]=f30; m[11]=f30;
                 m[9]=*(f32 *)((char *)e + 8); m[10]=*(f32 *)((char *)e + 0xC); m[11]=*(f32 *)((char *)e + 0x10);
-                f25 = (f32)fn_8002EFB4(f31 * lbl_8055E3C8, lbl_805616F0);
+                f25 = (f32)fn_8002EFB4(f31 * sCurrentGameTime, lbl_805616F0);
                 f26 = (f32)cos(f25); f1 = (f32)sin(f25);
                 m[0]=f26; m[1]=f30; m[3]=f30; m[2]=-f1; m[4]=f29; m[5]=f30; m[6]=f1; m[7]=f30; m[8]=f26;
                 if (*(u32 *)((char *)fn_801E87A8() + 0x10) & 2) { m[0]=-m[0]; m[1]=-m[1]; m[2]=-m[2]; }
                 q[0]=f30; q[1]=f30; q[2]=f30; w[0]=f30; w[1]=f30; w[2]=f30;
                 { void **vp = *(void ***)((char *)e + 0); void *vt = *vp; ((SetXf80150BDC)*(void **)((char *)vt + 0x28))(vp, m, w, q); }
-            } else if (((GetFn80150BDC)*(void **)((char *)*(void **)((char *)e + 0x18) + 8))(e) != 0 && lbl_8055E3C8 > *(f32 *)((char *)e + 0x14)) {
+            } else if (((GetFn80150BDC)*(void **)((char *)*(void **)((char *)e + 0x18) + 8))(e) != 0 && sCurrentGameTime > *(f32 *)((char *)e + 0x14)) {
                 f32 m[12], w[3], q[3];
                 *(u8 *)((char *)e + 4) = 1;
                 m[0]=f29; m[1]=f30; m[2]=f30; m[3]=f30; m[4]=f29; m[5]=f30; m[6]=f30; m[7]=f30; m[8]=f29; m[9]=f30; m[10]=f30; m[11]=f30;
@@ -3044,7 +3044,7 @@ void fn_80150BDC(void *arg0) {
     }
 
     f1 = *(f32 *)(b + 0x10);
-    if (f1 > lbl_80561648 && lbl_8055E3C8 > f1) {
+    if (f1 > lbl_80561648 && sCurrentGameTime > f1) {
         *(u8 *)(b + 0x8E4) = 1;
         *(f32 *)(b + 0x10) = lbl_805616B8;
         *(f32 *)(b + 0x8D4) = *(f32 *)(b + 0x8DC) - lbl_805616F8;
@@ -4960,7 +4960,7 @@ extern "C" void fn_80155700(void *arg0, void *arg1, s32 index) {
                 obj->v8(first,pos1,rot1);
                 obj=*(VObj **)entry;
                 obj->v6(0);
-                *(f32 *)(entry+0x14)=duration+lbl_8055E3C8;
+                *(f32 *)(entry+0x14)=duration+sCurrentGameTime;
                 obj=*(VObj **)entry;
                 value=obj->v0()->v8(lbl_80559FB8,lbl_80561730);
             } else value=lbl_80561648;
@@ -5001,7 +5001,7 @@ extern "C" void fn_80155700(void *arg0, void *arg1, s32 index) {
                 obj->v8(second,pos2,rot2);
                 obj=*(VObj **)entry;
                 obj->v6(0);
-                *(f32 *)(entry+0x14)=duration2+lbl_8055E3C8;
+                *(f32 *)(entry+0x14)=duration2+sCurrentGameTime;
                 active=1;
             } else active=0;
             if (active) {
@@ -5168,7 +5168,7 @@ void *fn_80155E6C(void *owner)
         Node *first;
         Node *list;
     } Owner;
-    extern float lbl_8055E3C8;
+    extern float sCurrentGameTime;
     Owner *ownerRec = (Owner *) owner;
     Node *node = ownerRec->head;
     Node *nextNode;
@@ -5215,7 +5215,7 @@ void *fn_80155E6C(void *owner)
             int minusOne;
             *(((unsigned char *) node) + 4) = usedFlag;
             zeroF = 0.0f;
-            oneF = lbl_8055E3C8;
+            oneF = sCurrentGameTime;
             zeroI = 0;
             minusOne = -1;
             *((float *) (((unsigned char *) node) + 0x10)) = oneF;

@@ -34,7 +34,7 @@ extern char lbl_8055CC38[8], lbl_8055CC40[8], lbl_8055CC48[8], lbl_8055CC50[4], 
 extern f32 lbl_8056492C, lbl_80564930, lbl_80564934, lbl_80564938, lbl_8056493C, lbl_80564940;
 
 
-extern f32 lbl_8055E3C8;
+extern f32 sCurrentGameTime;
 
 extern s32 lbl_804BD6C4[];
 extern f32 lbl_8055F8D4;
@@ -288,7 +288,7 @@ void fn_802A8978(void) {
     s32 objectIndex;
     f32 currentTime;
 
-    currentTime = lbl_8055E3C8;
+    currentTime = sCurrentGameTime;
     lbl_8055F8D4 = currentTime - lbl_8055F8D8;
     if (currentTime < lbl_8055F8D8) {
         lbl_8055F8D4 = lbl_80564954;

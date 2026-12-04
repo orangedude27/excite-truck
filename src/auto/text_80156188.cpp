@@ -477,7 +477,7 @@ s32 fn_80156920(s32 object, s32 deleteFlag) {
 }
 
 extern f32 randFloatInRange(s32, s32, s32, f32, f32);
-extern f32 lbl_8055E3C8;
+extern f32 sCurrentGameTime;
 
 #pragma push
 #pragma processor 750
@@ -486,7 +486,7 @@ void fn_80156960(void *arg0) {
     s32 sampledValue;
     void *out = arg0;
     s32 count = 0;
-    register f32 base = lbl_8055E3C8;
+    register f32 base = sCurrentGameTime;
     do {
         s32 divisor = ((s32 *)arg0)[2];
         s32 *data = (s32 *)((s32 *)arg0)[1];
@@ -682,7 +682,7 @@ extern "C" f32 lbl_80561744;
 #pragma use_lmw_stmw off
 extern "C" s32 fn_80156C84(void *arg0, s32 arg1) {
     s32 off = arg1 * 8;
-    f32 f31 = lbl_8055E3C8;
+    f32 f31 = sCurrentGameTime;
     u8 *element = (u8 *)arg0 + off;
     void *self = arg0;
 
@@ -728,7 +728,7 @@ extern "C" s32 fn_80156C84(void *arg0, s32 arg1) {
 }
 #pragma pop
 extern s32 fn_80129D90(s32, s32, s32);
-#define GAME_TIME lbl_8055E3C8 /* .sbss: current game time in seconds */
+#define GAME_TIME sCurrentGameTime /* .sbss: current game time in seconds */
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -777,9 +777,9 @@ extern "C" void fn_80156E74(void *arg0, s32 arg1, void *arg2) {
     f32 p0;
 
     p0 = ((f32 *)arg2)[0];
-    p1 = ((f32 *)arg2)[2];
-
     point[0] = p0;
+
+    p1 = ((f32 *)arg2)[2];
     point[1] = p1;
     minimum = lbl_80561748;
     while (i < *(s32 *)((u8 *)arg0 + 8)) {
@@ -788,8 +788,9 @@ extern "C" void fn_80156E74(void *arg0, s32 arg1, void *arg2) {
         dy = point[1] - *(f32 *)((u8 *)result + 4);
         dx = point[0] - *(f32 *)result;
         {
-            f32 distance = dy * dy + dx * dx;
+            f32 distance = dx * dx + dy * dy;
             vs1 = dy;
+            dy = vs1;
             vs0 = dx;
             if (distance < minimum) {
                 best = i;
@@ -804,7 +805,7 @@ extern "C" void fn_80156E74(void *arg0, s32 arg1, void *arg2) {
         void *tbl = *(void **)((u8 *)arg0 + 4);
         f32 base;
         offset = *(s32 *)((u8 *)tbl + best * 8);
-        base = lbl_8055E3C8;
+        base = sCurrentGameTime;
         ((f32 *)arg0)[arg1 * 2 + 0x39] = base + ((f32 (*)(s32, f32, f32))randFloatInRange)(
             4, *(f32 *)((u8 *)arg0 + 0xDC), *(f32 *)((u8 *)arg0 + 0xE0));
         *(s32 *)((u8 *)arg0 + arg1 * 8 + 0xE8) = offset;
@@ -814,7 +815,7 @@ extern "C" void fn_80156E74(void *arg0, s32 arg1, void *arg2) {
 
 extern "C" s32 getDeitySlotCount(void);
 extern "C" void *fn_801B2ED0(s32);
-extern "C" f32 lbl_8055E3C8;
+extern "C" f32 sCurrentGameTime;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -832,7 +833,7 @@ extern "C" void fn_80156F6C(void *arg0) {
     s32 total = getDeitySlotCount();
     f32 threshold;
     f32 addValue;
-    addValue = lbl_8055E3C8;
+    addValue = sCurrentGameTime;
     threshold = lbl_80561744;
     out = base;
     i = 0;

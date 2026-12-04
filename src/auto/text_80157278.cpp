@@ -510,7 +510,7 @@ extern f32 lbl_80561754;
 extern f32 lbl_8056177C;
 extern f32 lbl_805617C8;
 extern f32 lbl_80558DC4[];
-extern f32 lbl_8055E3C8;
+extern f32 sCurrentGameTime;
 extern "C" void Abend_Log(const char *, ...);
 extern "C" __declspec(section ".data") char lbl_8032E4E0[];
 extern "C" void *lbl_8055A064;
@@ -1203,7 +1203,9 @@ extern "C" void *fn_80158054(void *arg0, s32 arg1, s32 arg2, void *arg3)
   };
   u8 *end = ((u8 *) arg0) + 0x244;
   u8 *ptr = ((u8 *) arg0) + 0x14;
-  *((void **) arg0) = lbl_8032F2BC;
+  void **temp;
+  temp = (void **) arg0;
+  *temp = lbl_8032F2BC;
   *((void **) (((u8 *) arg0) + 8)) = ptr;
   *((s32 *) (((u8 *) arg0) + 0x10)) = 10;
   *((s32 *) (((u8 *) arg0) + 0x0C)) = 0;
@@ -2155,7 +2157,7 @@ extern "C" u8 fn_80159F24(void* tracker) {
     return ((u8*)tracker)[0x2D1];
 }
 
-extern "C" f32 lbl_8055E3C8;
+extern "C" f32 sCurrentGameTime;
 extern "C" void flushPendingBonusEvent(Unk8015A368C*);
 extern "C" f32 fn_8015A368(void*);
 extern "C" s32 fn_8015A404(void*);
@@ -2166,7 +2168,7 @@ extern "C" f32 fn_80159F2C(void* a, void* arg1, const void* arg2) {
     u8* p = (u8*)a;
     s32 end, last;
     f32 full, value, delay, now;
-    now = lbl_8055E3C8;
+    now = sCurrentGameTime;
     if (p[0x2d1]) {
         f32 limit = lbl_805617A0;
         f32 elapsed = now - *(f32*)(p+0x2d4);
@@ -2385,7 +2387,7 @@ extern "C" void fn_8015A5E0(void *arg0, void *arg1, s32 arg2, u32 arg3)
   }
   lim = lbl_80561788;
   tol = lbl_80558DC4[0];
-  now = lbl_8055E3C8;
+  now = sCurrentGameTime;
   base = ((u8 *) arg0) + 0x26c;
   found = 0;
   p = base;
@@ -2453,10 +2455,10 @@ extern "C" void fn_8015A5E0(void *arg0, void *arg1, s32 arg2, u32 arg3)
   p[8] = found;
   *((u32 *) p) = arg3;
 }
-// lbl_80558DC4 is the "has this float moved at all" tolerance; lbl_8055E3C8 is
+// lbl_80558DC4 is the "has this float moved at all" tolerance; sCurrentGameTime is
 // the running game clock, saved here as the tracker's start time.
 #define MOVE_SPEED_EPS  lbl_80558DC4  // .sdata: 2^-23, "is the player moving" tolerance
-#define GAME_TIME       lbl_8055E3C8  // .sbss: current game time, advanced every frame
+#define GAME_TIME       sCurrentGameTime  // .sbss: current game time, advanced every frame
 // Latch a tree-run bonus tracker's "started" flag and save the current time as its
 // start time the first frame the player's speed rises above the movement tolerance.
 extern "C" void fn_8015A7D8(void* tracker, void* player) {

@@ -609,7 +609,7 @@ extern int fn_80009C84(void);
 extern float PSVECDotProduct(void *, void *);
 extern void *fn_801B83A0(void);
 extern double __fabs(double);
-extern float lbl_8055AE34, lbl_8055AE38, lbl_8055AE3C, lbl_8055E3C8;
+extern float lbl_8055AE34, lbl_8055AE38, lbl_8055AE3C, sCurrentGameTime;
 extern float lbl_80562C58, lbl_80562C5C, lbl_80562C60, lbl_80562C64, lbl_80562C68, lbl_80562C6C, lbl_80562C70, lbl_80562C74;
 __declspec(section ".data") extern float lbl_80558DC4;
 
@@ -618,7 +618,7 @@ extern void fn_8014E61C(int, int, float);
 extern int fn_80009C84(void);
 extern float PSVECDotProduct(void *, void *);
 extern void *fn_801B83A0(void);
-extern float lbl_8055AE34, lbl_8055AE38, lbl_8055AE3C, lbl_8055E3C8;
+extern float lbl_8055AE34, lbl_8055AE38, lbl_8055AE3C, sCurrentGameTime;
 extern float lbl_80562C58, lbl_80562C5C, lbl_80562C60, lbl_80562C64, lbl_80562C68, lbl_80562C6C, lbl_80562C70, lbl_80562C74;
 #pragma push
 #pragma processor 750
@@ -685,7 +685,7 @@ extern float lbl_80562C58, lbl_80562C5C, lbl_80562C60, lbl_80562C64, lbl_80562C6
         }
         {
             float speed = *(float *)(vehicle + 0x25D4);
-            time = lbl_8055E3C8;
+            time = sCurrentGameTime;
             sinceSlip = time - *(float *)(vehicle + 0x26A0);
             slipLimit = lbl_80562C5C;
             if (speed > speedLimit || PSVECDotProduct(vehicle + 0x124, vehicle + 0x124) > spinLimit)

@@ -16,7 +16,7 @@ extern "C" static inline void callPrevDtorCpp_801B3BD4(void *p) {
 #pragma pop
 #pragma cplusplus reset
 
-extern f32 lbl_8055E3C8;
+extern f32 sCurrentGameTime;
 extern f32 lbl_80562630;
 extern f32 lbl_80562650;
 extern s32 lbl_802F9630[39];
@@ -82,7 +82,7 @@ typedef struct SoundSlot801B3DC0 {
     s32            sound;       /* 0x1C: the Sound3D built on those two vectors */
     u32            object;      /* 0x20: object the sound was last played for */
     u32            key;         /* 0x24: that object's pair key */
-    f32            time;        /* 0x28: game time (lbl_8055E3C8) it was played at */
+    f32            time;        /* 0x28: game time (sCurrentGameTime) it was played at */
 } SoundSlot801B3DC0;            /* 0x2C */
 
 void fn_801B435C(void*);
@@ -601,7 +601,7 @@ void fn_801B3DBC(void* collisionManager) {
 
 /* hasRecentSoundSlot: TRUE if one of the manager's 16 sound slots is already
    playing for (object, key) - that is, holds that pair and was started less than
-   half a second (lbl_80562630) ago, lbl_8055E3C8 being the running game time.
+   half a second (lbl_80562630) ago, sCurrentGameTime being the running game time.
    The impact handler uses this to keep one collision from retriggering its
    sound every frame. */
 s32 fn_801B3DC0(void* owner, u32 object, u32 key) {
@@ -612,7 +612,7 @@ s32 fn_801B3DC0(void* owner, u32 object, u32 key) {
     while (found == 0 && i < 0x10) {
         found = 0;
         if (slot->object == object && slot->key == key
-            && slot->time > lbl_8055E3C8 - lbl_80562630) {
+            && slot->time > sCurrentGameTime - lbl_80562630) {
             found = 1;
         }
         slot++;
@@ -671,7 +671,7 @@ extern "C" void fn_801B3E24(void *arg0, void *arg1, void *arg2, s32 arg3, s32 ar
         *(volatile void **)((u8 *)row + 0x31C) = arg2;
         maximum = lbl_8056264C;
         *(volatile s32 *)((u8 *)row + 0x320) = arg3;
-        *(volatile f32 *)((u8 *)row + 0x324) = lbl_8055E3C8;
+        *(volatile f32 *)((u8 *)row + 0x324) = sCurrentGameTime;
         product = farg0 * *(f32 *)((u8 *)selected + 4);
         maximum = (product < maximum) ? product : maximum;
         zero = lbl_80562624;

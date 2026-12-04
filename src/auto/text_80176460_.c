@@ -42,7 +42,7 @@ extern void fn_80176F28(void);
 extern void fn_80176DD4(void);
 extern f32 lbl_8055A2F4;
 extern s32 lbl_8055E3C4;
-extern f32 lbl_8055E3C8;
+extern f32 sCurrentGameTime;
 extern f32 lbl_80561B20;
 extern f32 lbl_8055E460;
 extern f32 lbl_80561B1C;
@@ -725,7 +725,7 @@ f32 fn_80176A2C(void) {
     #undef sTimeScale
 }
 
-#define sFrameTime    lbl_8055E3C8 /* that count expressed in seconds */
+#define sFrameTime    sCurrentGameTime /* that count expressed in seconds */
 #define FRAME_SECONDS lbl_80561B20 /* ~1/59.94 s: one NTSC frame in seconds */
 /* Set the global frame counter and update its equivalent elapsed time in seconds. */
 void fn_80176A34(s32 frameCount) {
@@ -797,7 +797,7 @@ void fn_80176BA8(void) {
 #pragma push
 #pragma processor 750
 void fn_80176BAC(void) {
-    f32 now = lbl_8055E3C8;
+    f32 now = sCurrentGameTime;
     f32 delta = now - lbl_8055E3FC;
     f32 upper = lbl_80561B38;
     f32 lower;

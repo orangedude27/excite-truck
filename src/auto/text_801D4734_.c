@@ -74,7 +74,7 @@ struct TimedEffect {
     int   state;                  /* 0x04: enum TimedEffectState */
     float delay;                  /* 0x08, the value file's "delay" */
     float length;                 /* 0x0C, the value file's "length" */
-    float startTime;              /* 0x10: lbl_8055E3C8 when it was started */
+    float startTime;              /* 0x10: sCurrentGameTime when it was started */
     float interval;               /* 0x14, the value file's "interval" */
     int   index;                  /* 0x18: last (elapsed / interval) step */
 };
@@ -119,7 +119,7 @@ struct TextAseElement {
 extern char lbl_80339038[];
 extern char lbl_8033905C[];
 extern char lbl_8033907C[];
-extern float lbl_8055E3C8;
+extern float sCurrentGameTime;
 extern char lbl_803388D4[];
 extern char lbl_803388F0[];
 extern char lbl_803389B8[];
@@ -279,14 +279,14 @@ void fn_801D4908(void) {
 extern void fn_8000FF88(int, int, const char *, float, float, float, ...);
 extern char lbl_80442310[];
 extern char lbl_8055AD58[3], lbl_8055AD5C[3];
-extern float lbl_8055E3C8, lbl_80562AD8, lbl_80562ADC, lbl_80562AE0, lbl_80562AE4, lbl_80562AE8, lbl_80562AEC, lbl_80562AF0, lbl_80562AF4, lbl_80562AF8, lbl_80562AFC;
+extern float sCurrentGameTime, lbl_80562AD8, lbl_80562ADC, lbl_80562AE0, lbl_80562AE4, lbl_80562AE8, lbl_80562AEC, lbl_80562AF0, lbl_80562AF4, lbl_80562AF8, lbl_80562AFC;
 extern char *strchr(char *, int);
 #pragma push
 #pragma processor 604
 #pragma ppc_psq_save off
 void fn_801D490C(void) {
     float width, right, x, t, edge, dy, y;
-    float limit = lbl_8055E3C8;
+    float limit = sCurrentGameTime;
     char c;
     char *src;
     int n;
@@ -2215,12 +2215,12 @@ int fn_801D6EDC(int textElem) {
 
 #pragma scheduling invalid_target
 /* Triggers a Text_ASE action-sequence element when ready (state == 1): copies its
-   duration (+8), start timestamp (lbl_8055E3C8), 64-byte title (+0xC) and 64-byte
+   duration (+8), start timestamp (sCurrentGameTime), 64-byte title (+0xC) and 64-byte
    body text (+0x4C) into the global display buffer (lbl_80442310), and advances
    its state to 3. */
 int fn_801D6EE4(void *textElem) {
     extern char lbl_80442310[];
-    extern float lbl_8055E3C8;
+    extern float sCurrentGameTime;
     register unsigned char c1;
     register unsigned char *src1;
     register unsigned char *dst1;
@@ -2237,7 +2237,7 @@ int fn_801D6EE4(void *textElem) {
     }
     displayBuf = lbl_80442310;
     duration = *(float *)((char *)textElem + 8);
-    startTime = lbl_8055E3C8;
+    startTime = sCurrentGameTime;
     *(float *)(displayBuf + 4) = duration;
     *(float *)displayBuf = startTime;
     src1 = (unsigned char *)textElem + 0xC;
@@ -2342,7 +2342,7 @@ extern "C" int fn_801D707C(void *arg0, void *arg1) {
     extern float lbl_80562ADC;
     extern float lbl_80562AEC;
     extern int fn_80207848(char *, int);
-    extern void Abend_Log(char *);
+    extern void fn_802E30C8(char *);
     Dummy *obj;
     char *src;
     int remaining;
@@ -2351,7 +2351,7 @@ extern "C" int fn_801D707C(void *arg0, void *arg1) {
 
     obj = (Dummy *)arg1;
     if (obj->check(&lbl_8055AC80) == 0) {
-        ((void (*)(const char *, ...))Abend_Log)(lbl_80338888);
+        ((void (*)(const char *, ...))fn_802E30C8)(lbl_80338888);
         return 0;
     }
     src = obj->get(&lbl_8055AC80);
@@ -2371,9 +2371,12 @@ copy_done:
     second = -1.0f;
     *(float *)((char *)arg0 + 0x30) = obj->value(&lbl_8055ACB0, second);
     *(float *)((char *)arg0 + 0x2C) = 0.0f;
-    *(int *)((char *)arg0 + 4) = 1;
-    *((char *)arg0 + 0x34) = 0;
-    *(int *)((char *)arg0 + 0x38) = fn_80207848(lbl_803388C8, 1);
+    {
+        char *sfx = lbl_803388C8;
+        *(int *)((char *)arg0 + 4) = 1;
+        *((char *)arg0 + 0x34) = 0;
+        *(int *)((char *)arg0 + 0x38) = fn_80207848(sfx, 1);
+    }
     return 1;
 }
 
@@ -2417,10 +2420,10 @@ int fn_801D720C(int element) {
 int fn_801D7214(int self) {
     /* Start method of a RingMaster_ASE action-sequence element: if it is ready
      * (state 1), stamp its +0x2C start-time field with the current global tick
-     * lbl_8055E3C8, switch it to running (state 2) and report success; else fail. */
+     * sCurrentGameTime, switch it to running (state 2) and report success; else fail. */
     if (((int *)self)[1] == 1) {
         ((int *)self)[1] = 2;
-        *(float *)((char *)self + 0x2C) = lbl_8055E3C8;
+        *(float *)((char *)self + 0x2C) = sCurrentGameTime;
         return 1;
     }
     return 0;
@@ -2430,7 +2433,7 @@ int fn_801D7214(int self) {
 /* Advances this action-sequence element from running (state 2): finishes when its remaining time reaches zero or the accumulated time reaches the limit, or triggers the end action when the running time is below the limit. */
 void fn_801D7240(void *arg0) {
     extern float lbl_80562ADC;
-    extern float lbl_8055E3C8;
+    extern float sCurrentGameTime;
     float runningTime;
     float remainingTime;
     float timeLimit;
@@ -2443,7 +2446,7 @@ void fn_801D7240(void *arg0) {
         } else {
             runningTime = *(float *)((char *)arg0 + 0x2C);
             runningTime += *(float *)((char *)arg0 + 0x28);
-            timeLimit = lbl_8055E3C8;
+            timeLimit = sCurrentGameTime;
             if (remainingTime + runningTime < timeLimit) {
                 fn_8016A240((char *)arg0 + 8);
                 *(int *)((char *)arg0 + 4) = 3;
@@ -3753,7 +3756,7 @@ struct SurfaceChangeAse {
     int pad04;         /* 0x04 */
     int groupId;       /* 0x08 the element's "group_id" */
     float delay;       /* 0x0C seconds from start until the change is applied */
-    float startTime;   /* 0x10 game time (lbl_8055E3C8) when it was started */
+    float startTime;   /* 0x10 game time (sCurrentGameTime) when it was started */
     float holdTime;    /* 0x14 seconds the change stays on */
     int state;         /* 0x18 1 = idle, 2 = running */
     int surfaceType;   /* 0x1C fn_801D04D0() of the element's "surftype" */
@@ -3777,10 +3780,10 @@ int fn_801D8734(void) {
 
 int fn_801D873C(int object) {
     /* Reset the object's mode (+0x18) to 2 and its counter (+0x20) to 0, then stamp +0x10
-       with the current game time (lbl_8055E3C8); returns 0. */
+       with the current game time (sCurrentGameTime); returns 0. */
     ((int *)object)[6] = 2;
     ((int *)object)[8] = 0;
-    *(float *)((char *)object + 0x10) = lbl_8055E3C8;
+    *(float *)((char *)object + 0x10) = sCurrentGameTime;
     return 0;
 }
 
@@ -3816,7 +3819,7 @@ extern "C" void fn_801D875C(void *arg0) {
     int i;
     float time;
     if (action->state != TIMED_EFFECT_RUNNING) return;
-    time = lbl_8055E3C8;
+    time = sCurrentGameTime;
     if (action->applied == 0) {
         if (time - action->startTime > action->delay) {
             for (i = 0; i < action->targetCount; i++) {
@@ -4154,7 +4157,7 @@ extern "C" s32 fn_801D8CAC(void *obj) {
     /* Start one timed cue of an action sequence (a TimedEffect element).
 
        A cue that is ready is put into its running state, stamps the moment it
-       started from the frame clock lbl_8055E3C8 -- fn_801D8D00 subtracts that
+       started from the frame clock sCurrentGameTime -- fn_801D8D00 subtracts that
        from the clock every frame to pick the step to run -- and runs its start
        step, the virtual at vtable+0x38, just before the waiting, running and
        finished steps.  Answering whether the cue started makes a trigger that
@@ -4163,7 +4166,7 @@ extern "C" s32 fn_801D8CAC(void *obj) {
     TimedEffect *effect = (TimedEffect *)obj;
     if (effect->state == TIMED_EFFECT_READY) {
         effect->state = TIMED_EFFECT_RUNNING;
-        effect->startTime = lbl_8055E3C8;
+        effect->startTime = sCurrentGameTime;
         effect->onStart();
         return 1;
     }
@@ -4182,7 +4185,7 @@ extern "C" void fn_801D8D00(void *arg0) {
     float elapsed;
     if (effect->state == 2) {
         delay = effect->delay;
-        elapsed = lbl_8055E3C8 - effect->startTime;
+        elapsed = sCurrentGameTime - effect->startTime;
         if (elapsed < delay) {
             effect->onWaiting();
             return;
@@ -4310,11 +4313,11 @@ int fn_801D8EFC(void *object) {
 }
 
 /* Starts a ready timed cue: switches its state from READY to RUNNING and stamps
- * the current game time (lbl_8055E3C8) as its start time. Returns 1 if it started. */
+ * the current game time (sCurrentGameTime) as its start time. Returns 1 if it started. */
 int fn_801D8F04(void *cue) {
     if (*(int *)((char *)cue + 4) == TIMED_EFFECT_READY) {
         *(int *)((char *)cue + 4) = TIMED_EFFECT_RUNNING;
-        *(float *)((char *)cue + 0x20) = lbl_8055E3C8;
+        *(float *)((char *)cue + 0x20) = sCurrentGameTime;
         return 1;
     }
     return 0;
@@ -4330,7 +4333,7 @@ void fn_801D8F30(void *event) {
     struct Obj { char pad[8]; char name; };
     float position[3];
     int sequence;
-    if (*(int *)((char *)event + 4) == 2 && lbl_8055E3C8 - *(float *)((char *)event + 0x20) >= *(float *)((char *)event + 0x1C)) {
+    if (*(int *)((char *)event + 4) == 2 && sCurrentGameTime - *(float *)((char *)event + 0x20) >= *(float *)((char *)event + 0x1C)) {
         sequence = ((int (*)(void *))fn_801D4888)((char *)event + 8);
         if (sequence == 0) {
             ((void (*)(const char *, ...))Abend_Log)(lbl_803390C0, &((struct Obj *)event)->name);

@@ -147,7 +147,7 @@ extern s32 lbl_80499050[12];
 extern s32 lbl_804381F0[12];
 extern s32 lbl_80438220[12];
 extern f32 lbl_8056296C;
-extern f32 lbl_8055E3C8;
+extern f32 sCurrentGameTime;
 extern const f32 lbl_80562970;
 extern f32 cos(f32);
 extern f32 sin(f32);
@@ -415,9 +415,9 @@ void *fn_8001285C(s32);
 extern f32 lbl_80562990;
 extern f32 lbl_8055E7E4;
 /* Return the current event/contest elapsed time: the stored time base (lbl_8055E7E4)
- * plus the current game time (lbl_8055E3C8). */
+ * plus the current game time (sCurrentGameTime). */
 f32 fn_801C3B6C(void) {
-    register f32 gameTime = lbl_8055E3C8;
+    register f32 gameTime = sCurrentGameTime;
     return lbl_8055E7E4 + gameTime;
 }
 
@@ -795,7 +795,7 @@ __repair_literal = 4;
         lbl_8055E7FC = 0;
     }
     if ((u8)lbl_8055E7FC != 0) {
-        lbl_8055E7E4 = -lbl_8055E3C8;
+        lbl_8055E7E4 = -sCurrentGameTime;
     }
     pl = &place;
     liftBase = lbl_805629B0;
@@ -987,7 +987,7 @@ __repair_literal = 4;
         case 7:
             lbl_80437D88.x9C = (s32)(rec + 0x10c);
             lbl_80437D88.xA0 = (s32)(rec + 0xc);
-            lbl_80437D88.xA4 = lbl_8055E3C8;
+            lbl_80437D88.xA4 = sCurrentGameTime;
             break;
         default:
             Abend_Log(str + 0x22c, *(u32 *)(rec + 8));
@@ -3190,10 +3190,10 @@ extern void __AXDSPInitCallback_801769E0(void);
 void fn_801C9514(void) {
     f32 targetTime;
     f32 startTime;
-    startTime = lbl_8055E3C8;
+    startTime = sCurrentGameTime;
     Sound_start();
     targetTime = lbl_805629AC + startTime;
-    while (lbl_8055E3C8 < targetTime && lbl_8055E3C8 >= startTime) {
+    while (sCurrentGameTime < targetTime && sCurrentGameTime >= startTime) {
         fn_80176610();
     }
     __AXDSPInitCallback_801769E0();
@@ -3810,9 +3810,9 @@ void fn_801C6B70(void) {
     const char *name1;
     const char *name0;
 
-    /* If the pending timer at lbl_80437E24[2] is active, either reset it when out of window relative to lbl_8055E3C8, or trigger actions for the two stored string names. */
+    /* If the pending timer at lbl_80437E24[2] is active, either reset it when out of window relative to sCurrentGameTime, or trigger actions for the two stored string names. */
     if (*(f32 *)&lbl_80437E24[2] >= lbl_80562970) {
-        if ((lbl_8055E3C8 < *(f32 *)&lbl_80437E24[2]) || ((lbl_8055E3C8 - *(f32 *)&lbl_80437E24[2]) > lbl_80562978)) {
+        if ((sCurrentGameTime < *(f32 *)&lbl_80437E24[2]) || ((sCurrentGameTime - *(f32 *)&lbl_80437E24[2]) > lbl_80562978)) {
             *(f32 *)&lbl_80437E24[2] = lbl_80562994;
             lbl_80437E24[0] = 0;
             lbl_80437E24[1] = 0;

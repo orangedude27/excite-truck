@@ -247,7 +247,7 @@ extern "C" u8 lbl_8055A208;               /* "%d" */
 extern "C" u8 lbl_8055A20C, lbl_8055A210; /* "" and "-" */
 extern "C" u32 lbl_8055E044;              /* message table stamp */
 extern "C" u8 lbl_8055E374;               /* the time-bonus caption key has been cached */
-extern "C" f32 lbl_8055E3C8, lbl_80561984, lbl_80561988; /* game time, 1.0f (count-up length), 0.5f */
+extern "C" f32 sCurrentGameTime, lbl_80561984, lbl_80561988; /* game time, 1.0f (count-up length), 0.5f */
 extern "C" f64 lbl_80561990;              /* 4503599627370496.0: float->int conversion bias */
 extern "C" u8 lbl_8043036C[];             /* the CachedMessage8016B964 holding the caption */
 
@@ -338,7 +338,7 @@ typedef struct CrushRoundState8016B964 {
     if (timeBonus != 0) {
         startTime = round->time;
         if (startTime > lbl_80561980) {
-            gameTime = lbl_8055E3C8;
+            gameTime = sCurrentGameTime;
             progress = lbl_80561984;
             sinceStart = gameTime - startTime;
             elapsed = sinceStart - lbl_80561980;
@@ -446,7 +446,7 @@ typedef struct CrushRoundState8016B964 {
         break;
     case 1:
         if (round->counters[1] != 0 && round->time < lbl_80561980)
-            round->time = lbl_8055E3C8;
+            round->time = sCurrentGameTime;
         if (round->counters[1] == 2 && round->flag20 == 0) {
             Sound8016B964 *sound = round->sound1C; round->flag20 = 1;
             if (sound != 0) { sound->play = 1; sound->loop = 0; sound->stop = 0; }
@@ -1181,7 +1181,7 @@ void fn_8016D278(void *list) {
  *   +0x6C  number of ring sets
  *   +0x74  difficulty selector: 0 = 5 rings, 1 = 10 rings, 2 = 15 rings
  * A ring-set entry (0x14 bytes) is { list of its 0x44-byte gems (+0), active
- * flag (+9), timer (+0xC, lbl_8055E3C8 == 0.0f), counter (+0x10, volatile) }.
+ * flag (+9), timer (+0xC, sCurrentGameTime == 0.0f), counter (+0x10, volatile) }.
  * The three name formats build the set's name, e.g. "set_3_10"; the last
  * string is the error for an out-of-range difficulty.
  */
@@ -1238,7 +1238,7 @@ void fn_8016D278(void *list) {
             ringSet = RCM_SET_LIST(master) + setIndex * 0x14; /* 0x14-byte set entry */
             ringSet[9] = 1;                    /* set is active */
             gemIndex = 0;
-            *(f32 *)(ringSet + 0xC) = lbl_8055E3C8; /* its timer back to 0.0f */
+            *(f32 *)(ringSet + 0xC) = sCurrentGameTime; /* its timer back to 0.0f */
             gemByteOffset = 0;
             *(volatile s32 *)(ringSet + 0x10) = 0;  /* and its counter to 0 */
             while (gemIndex < *(s32 *)(*(u8 **)ringSet + 4)) { /* its gems */
@@ -1662,7 +1662,7 @@ void refreshRingSetMapMarker(void *controller)
     }
 }
 
-extern f32 lbl_8055E3C8;
+extern f32 sCurrentGameTime;
 extern f32 lbl_80561998;
 extern void fn_8001B450(s32);
 extern void fn_802BAF98(void *, s8);
@@ -1703,7 +1703,7 @@ void fn_8016E06C(void *arg0) {
         item = *baseSlot + index * 0x14;
         item[9] = 1;
         i = 0;
-        *(f32 *)(item + 0xc) = lbl_8055E3C8;
+        *(f32 *)(item + 0xc) = sCurrentGameTime;
         offset = 0;
         *(volatile s32 *)(item + 0x10) = 0;
         while (i < *(s32 *)(*(u8 **)item + 4)) {
@@ -1784,7 +1784,7 @@ void resetChallengeSetEntry(void *set, s32 setIndex) {
         *(u8 *)(entry + 9) = 0;
         i = 0;
         offset = 0;
-        *(f32 *)(entry + 0xc) = lbl_8055E3C8;
+        *(f32 *)(entry + 0xc) = sCurrentGameTime;
         while (i < *(s32 *)((u8 *)*(void **)entry + 4)) {
             u8 *children = (u8 *)*(void **)*(void **)entry;
             void *handle = *(void **)(children + offset + 4);
@@ -2558,9 +2558,9 @@ sF8.color |= (temp_r3 << 0x18);
 
 #pragma scheduling on
 extern f32 fn_8016FD58(void);
-/* Getter for the current game time in seconds (lbl_8055E3C8). */
+/* Getter for the current game time in seconds (sCurrentGameTime). */
 f32 fn_8016FD58(void) {
-    return lbl_8055E3C8;
+    return sCurrentGameTime;
 }
 
 /* Copy a 0x1C-byte UI draw record (4 ints, 2 floats, 1 int) from src to dst,
@@ -2598,7 +2598,7 @@ extern "C" void fn_8016FE1C(void *obj) {
     ((TObj4C *)obj)->v4C();
 }
 
-extern f32 lbl_80561980, lbl_80561984, lbl_805619A4, lbl_80561A0C, lbl_805619D0, lbl_8055E3C8;
+extern f32 lbl_80561980, lbl_80561984, lbl_805619A4, lbl_80561A0C, lbl_805619D0, sCurrentGameTime;
 extern "C" void MRModel_SetInstanceTransform(s32, void *);
 extern "C" void fn_802C9900(void);
 extern "C" void fn_802C9904(void);
@@ -2611,7 +2611,7 @@ extern "C" void fn_8016FE2C(void *arg0, s32 arg1) {
     extern float lbl_805619A4;
     extern float lbl_805619D0;
     extern float lbl_80561A0C;
-    extern float lbl_8055E3C8;
+    extern float sCurrentGameTime;
     extern void MRModel_SetInstanceTransform(s32, void *);
     extern void fn_802C9900(void);
     extern void fn_802C9904(void);
@@ -2663,7 +2663,7 @@ first_check:
     if (*(u8 *)(entry + 9) != 0) {
         goto outer_inc;
     }
-    t = lbl_8055E3C8 - *(f32 *)(entry + 0xC);
+    t = sCurrentGameTime - *(f32 *)(entry + 0xC);
     if (t < v4) {
         v = (t - v0) / v4;
         if (v1 < v) {
@@ -2956,7 +2956,7 @@ extern "C" void fn_8016B964(void *, s32, s32, s32);
 extern "C" void fn_8016E1B4(void *, s32);
 extern "C" char lbl_803306D0[];
 extern "C" u8 lbl_8055A20C;
-extern "C" f32 lbl_8055E3C8;
+extern "C" f32 sCurrentGameTime;
 extern "C" f32 lbl_80561980;
 extern "C" f32 lbl_80561984;
 extern "C" f32 lbl_805619A8;
@@ -3058,7 +3058,7 @@ extern "C" void fn_80170414(void *arg0) {
             M2C_FIELD(temp_r3, s8 *, 0x4A) = 0;
         }
     }
-    temp_f29 = lbl_8055E3C8;
+    temp_f29 = sCurrentGameTime;
     if ((temp_f29 > ((TObj4C *)arg0)->d12()) && ((s32) M2C_FIELD(arg0, s32 *, 0x68) > 0)) {
         temp_f29_2 = lbl_80561A14;
         var_r26 = 0;
@@ -3148,7 +3148,7 @@ loop_83:
             }
             if (((s32) M2C_FIELD(arg0, u8 *, 0x9C) != 0) && ((s32) M2C_FIELD(arg0, u8 *, 0x79) != 0)) {
                 if (M2C_FIELD(arg0, f32 *, 0xA0) < temp_f31) {
-                    M2C_FIELD(arg0, f32 *, 0xA0) = (f32) lbl_8055E3C8;
+                    M2C_FIELD(arg0, f32 *, 0xA0) = (f32) sCurrentGameTime;
                 }
                 if ((s32) M2C_FIELD(arg0, u8 *, 0x78) != 0) {
                     var_r3 = fn_80131234(lbl_803306D0 + 0x744);
@@ -3287,7 +3287,7 @@ loop_80:
                     temp_r8 = M2C_FIELD(temp_r7, s32 *, 4);
                     var_f7 = lbl_80561984;
                     temp_f2 = lbl_805619B0 + (lbl_805619CC + (lbl_805619C8 * (f32) temp_r8)) + (lbl_805619C8 * (f32) (temp_r8 - (temp_r6 - temp_r4_6)));
-                    temp_f0_2 = ((lbl_8055E3C8 - M2C_FIELD(temp_r7, f32 *, 8)) - temp_f2) / ((lbl_805619D0 + temp_f2) - temp_f2);
+                    temp_f0_2 = ((sCurrentGameTime - M2C_FIELD(temp_r7, f32 *, 8)) - temp_f2) / ((lbl_805619D0 + temp_f2) - temp_f2);
                     if (var_f7 < temp_f0_2) {
                         var_f7 = temp_f0_2;
                     }
@@ -3348,7 +3348,7 @@ loop_80:
                     }
                     if (var_f30 != lbl_80561980) {
                         var_f4 = lbl_80561984;
-                        temp_f0_3 = ((lbl_8055E3C8 - *(f32 *)((u8 *)*M2C_FIELD(arg0, s32 **, 0x4C) + temp_r22_2 + 8)) - lbl_80561980) / (var_f29 - lbl_80561980);
+                        temp_f0_3 = ((sCurrentGameTime - *(f32 *)((u8 *)*M2C_FIELD(arg0, s32 **, 0x4C) + temp_r22_2 + 8)) - lbl_80561980) / (var_f29 - lbl_80561980);
                         if (var_f4 < temp_f0_3) {
                             var_f4 = temp_f0_3;
                         }
@@ -3366,7 +3366,7 @@ loop_80:
             }
         }
     }
-    if ((((TObj4C *)arg0)->d7() != 0) && !((lbl_8055E3C8 - M2C_FIELD(arg0, f32 *, 0xA0)) < lbl_80561A1C)) {
+    if ((((TObj4C *)arg0)->d7() != 0) && !((sCurrentGameTime - M2C_FIELD(arg0, f32 *, 0xA0)) < lbl_80561A1C)) {
         temp_r5_2 = M2C_FIELD(arg0, s32 *, 0x60);
         temp_r6_2 = (s32) M2C_FIELD(arg0, f32 *, 0x38);
         updateRingChallengeResults((CrushRoundState8016B964 *)((u8 *)arg0 + 0xAC), temp_r5_2 + temp_r6_2, temp_r5_2, temp_r6_2);
@@ -3502,7 +3502,7 @@ public:
 extern "C" u32 fn_80170FDC(const void *self) {
     s32 status;
     const u8 *bytes = (const u8 *)self;
-    if ((lbl_8055E3C8 - *(const f32 *)(bytes + 0xA0)) < 2.25f) {
+    if ((sCurrentGameTime - *(const f32 *)(bytes + 0xA0)) < 2.25f) {
         ((Q70FDC *)(void *)self)->f17();
     } else {
         if (*(const u8 *)(bytes + 0xB4) != 0)
@@ -3542,7 +3542,7 @@ extern "C" s32 handleTimedAction(void *obj, s32 unused, s32 actionId) {
         return 1;
     }
     if (*(volatile s32 *)((u8 *)obj + 0xAC) != 0) {
-        gameTime = lbl_8055E3C8;
+        gameTime = sCurrentGameTime;
         timerState = *(volatile s32 *)((u8 *)obj + 0xAC);
         if (timerState == 1 && *(u8 *)((u8 *)obj + 0xBC) == 0) {
             startTime = *(f32 *)((u8 *)obj + 0xB0);
@@ -3577,7 +3577,7 @@ extern "C" s32 handleTimedAction(void *obj, s32 unused, s32 actionId) {
                     f32 windowLength;
                     f32 now;
                     s32 zero;
-                    now = lbl_8055E3C8;
+                    now = sCurrentGameTime;
                     zero = 0;
                     windowLength = lbl_80561984;
                     if ((*(volatile u8 *)((u8 *)obj + 0xB4) = zero) == 0)
@@ -3696,7 +3696,7 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
     f32 x, y, dx, dy;
     f32 v;
     result = 0;
-    v = lbl_8055E3C8;
+    v = sCurrentGameTime;
     if (v > ((Base *)arg0)->f12() && *(u8 *)((u8 *)arg0 + 0x78) == 0) {
         index = arg1 * 4;
         data = (void *)getRegisteredObject(*(s32 *)((u8 *)(*(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index)) + 4));

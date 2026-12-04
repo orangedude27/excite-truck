@@ -193,7 +193,7 @@ extern s32 fn_80161E40(s32);
 extern void *lbl_8055E2E0;
 extern int fn_801476C4(void);
 extern float lbl_8056185C;
-extern float lbl_8055E3C8;
+extern float sCurrentGameTime;
 extern float lbl_80561868;
 extern int fn_80161BB8(void);
 extern unsigned char lbl_8032FCB0[];
@@ -1765,7 +1765,7 @@ extern "C" s32 fn_80162800(void *arg0) {
     };
     s32 timeBuf[3];
     TimerDisplay *obj = (TimerDisplay *)arg0;
-    f32 threshold = lbl_8055E3C8;
+    f32 threshold = sCurrentGameTime;
     if (threshold > obj->getValue()) {
         if (obj->isShown() == 0) {
             fn_801476D8((s32)((TimerDisplay *)lbl_8055E2E0)->getArt(lbl_8032FA38), -1, lbl_8055E2F8);
@@ -2124,7 +2124,7 @@ extern "C" s32 fn_801631E0(void *arg0) {
     };
     char timeStr[0x14];
     HudObject *obj = (HudObject *)arg0;
-    f32 playTime = lbl_8055E3C8; // seconds played so far
+    f32 playTime = sCurrentGameTime; // seconds played so far
     if (playTime > obj->getDelay()) {
         if (obj->isOver() == 0) {
             fn_801476D8((s32)((UiManager *)lbl_8055E2E0)->getArt(lbl_8032FA38), -1, lbl_8055E2F8); // "timer_art" + its anim resource
@@ -2509,7 +2509,7 @@ extern "C" s32 fn_80163C38(void *arg0) {
     HudObject *obj = (HudObject *)arg0;
     f32 playTime;
     if (*((u8 *)arg0 + 0x56D) == 0) { // timer not stopped
-        playTime = lbl_8055E3C8; // seconds played so far
+        playTime = sCurrentGameTime; // seconds played so far
         if (playTime > obj->getDelay()) {
             if (obj->isOver() == 0) {
                 fn_801476D8((s32)((UiManager *)lbl_8055E2E0)->getArt(lbl_8032FA38), -1, lbl_8055E2F8); // "timer_art"
@@ -2793,7 +2793,7 @@ extern "C" void fn_80164480(void *arg0) {
     float sp8;
 
     if (((Dummy_801638A0 *)arg0)->f7() != 0) {
-        if ((lbl_8055E3C8 - *((float *)((char *)arg0 + 0xC))) > lbl_80561868) {
+        if ((sCurrentGameTime - *((float *)((char *)arg0 + 0xC))) > lbl_80561868) {
             fn_80020434(sp10, &sp8);
             Camera_SetViewMatrix(sp10, 0, sp8);
             fn_8000C630(0x15, -1);
@@ -2974,12 +2974,12 @@ BOOL fn_80164868(void) {
 }
 
 /* Start this object's timer if it is not running yet: record the id and the
-   current play time (lbl_8055E3C8, seconds played), then mark it active. */
+   current play time (sCurrentGameTime, seconds played), then mark it active. */
 void fn_80164870(void *timer, s32 id) {
     if (*(u8 *)((char *)timer + 0x10) == 0) {
         *(s32 *)((char *)timer + 8) = id;
         *(u8 *)((char *)timer + 0x10) = 1;
-        *(float *)((char *)timer + 0xC) = lbl_8055E3C8;
+        *(float *)((char *)timer + 0xC) = sCurrentGameTime;
     }
 }
 

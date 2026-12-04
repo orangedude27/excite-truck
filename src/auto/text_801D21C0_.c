@@ -102,7 +102,7 @@ s32 fn_801D2C20(s32 arg0) {
 #pragma dont_inline off
 
 extern u8 lbl_80438898[];
-extern f32 lbl_8055E3C8;
+extern f32 sCurrentGameTime;
 extern void fn_801796CC(s32, f32 *, s32);
 #pragma scheduling invalid_target
 void fn_801D2C70(void *arg0, s32 arg1, void *arg2, s32 arg3) {
@@ -152,7 +152,7 @@ void fn_801D2C70(void *arg0, s32 arg1, void *arg2, s32 arg3) {
                     u8 *record;
                     f32 f8val;
                     index = *(s32 *)(object + 0x1EC) * 0x18;
-                    f8val = *(f32 *)(entry + 0xC) + lbl_8055E3C8;
+                    f8val = *(f32 *)(entry + 0xC) + sCurrentGameTime;
                     record = (u8 *)(lbl_80438898 + index);
                     *record++ = (u8)active;
                     *(s32 *)(record + 3) = temp.id;
@@ -357,7 +357,7 @@ extern void *lbl_804348E8[];
 void reportSoeventSpawns(void) {
 #define sSoeventRecords lbl_80438898 /* the 8 spawn records, one per car slot */
 #define sCarTable lbl_804348E8 /* this race's vehicles; getDeitySlotCount() of them */
-#define sGameTime lbl_8055E3C8 /* current game time, in seconds */
+#define sGameTime sCurrentGameTime /* current game time, in seconds */
     SoeventSpawnInfo event;
     f32 now;
     s32 carCount;

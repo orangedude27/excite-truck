@@ -1112,7 +1112,7 @@ extern void fn_801EF024(void *);
 extern void fn_80278288(void);
 extern void fn_802733F0(void);
 extern void fn_80209110(void *);
-extern float lbl_8055E3C8;
+extern float sCurrentGameTime;
 /* Thunk: return the camera/state record at the given index from the sCameras
  * table by forwarding to fn_80267EE4. */
 void *fn_802678E4(int index) {
@@ -1234,7 +1234,7 @@ void fn_80267E40(unsigned int targetId, float value) {
     int index;
     void *slot;
 
-    currentTime = lbl_8055E3C8;
+    currentTime = sCurrentGameTime;
     decayWindow = lbl_80563C6C;
     decayBase = lbl_80563C2C;
     for (index = 0; index < 4; index++) {
@@ -1365,7 +1365,7 @@ void Camera_updateReplaySpin(void *arg0) {
 }
 #pragma pop
 extern char lbl_803467E8[];
-extern float lbl_8055E3C8;
+extern float sCurrentGameTime;
 extern float lbl_8055C4F0;
 extern float lbl_8055C4F4;
 extern void fn_801E9E78(void *, void *, void *, void *);
@@ -1571,7 +1571,7 @@ void fn_80268358(void *arg0) {
         entryPtr += 6;
         accPtr += 9;
     } while (outer < 2);
-    t = lbl_8055E3C8 - *(float *)((char *)arg0 + 0x1E8);
+    t = sCurrentGameTime - *(float *)((char *)arg0 + 0x1E8);
     flag = *(unsigned char *)(lbl_803467E8 + (lbl_8055F4A0 << 5) + 0x1C);
     if (flag != 0) {
         ratio = t / lbl_8055C4F0;
@@ -1820,13 +1820,15 @@ extern float lbl_80563C40, lbl_80563CA0, lbl_80563CA4, lbl_80563CA8, lbl_80563CA
 #pragma processor 750
 void fn_80268E94(void *arg0, int arg1) {
  float *matrix; float v[3], rot[9];
- register float strength, elapsed, weight, phase, mag, x,y,z, sn,cs,one;
+ register float strength, elapsed, phase, weight, mag, x,y,z, sn,cs,one;
  int valid, mode;
  if (fn_8026B0C0(arg1) == 0 && fn_801769F8() == 0) {
- mode = *(int *)((char *)arg0+0x10); valid = 0;
+ int temp;
+ temp = *(int *)((char *)arg0+0x10);
+ mode = temp; valid = 0;
  if ((mode >= 0 && mode < 10) || mode == 14) valid = 1;
  if (valid) {
- elapsed = lbl_8055E3C8 - *(float *)((char *)arg0+0x158);
+ elapsed = sCurrentGameTime - *(float *)((char *)arg0+0x158);
  if (elapsed < lbl_80563C6C) {
  phase = (lbl_80563C6C - elapsed)/lbl_80563C6C;
  if (phase < lbl_80563C28) weight = lbl_80563C28;
@@ -2037,7 +2039,7 @@ void fn_802693F4(char *p, unsigned char *flag, int arg) {
     *(int *)(p + 4) = *(int *)(p + 0x10);
     *(float *)(p + 0x194) = *(float *)(p + 0xbc);
     if (fn_80268BA4(*(int *)(p + 0x10)) != 0 && *(unsigned char *)(p + 0x138) == 0 && *(unsigned char *)(p + 0x139) == 0) {
-        f31 = lbl_8055E3C8;
+        f31 = sCurrentGameTime;
         f2 = (*(float *)(p + 0x1f0) - f31) / ((f31 - lbl_80563CEC) - f31);
         f29 = lbl_80563CE8 * lbl_8055C4B0;
         f4 = lbl_80563C2C;
@@ -2220,7 +2222,7 @@ char fn_8026A38C(void) {
     return lbl_8055F488;
 }
 
-extern float lbl_80563CBC, lbl_80563C2C, lbl_80563C20, lbl_8055E3C8;
+extern float lbl_80563CBC, lbl_80563C2C, lbl_80563C20, sCurrentGameTime;
 #pragma push
 #pragma scheduling on
 /* After a truck respawns, snap the state of the camera following it: arm the
@@ -2305,7 +2307,7 @@ void fn_8026A394(void *subject) {
             dst[0] = word11;
             copy = cam->fov;
             cam->f1F0[1] = copy;
-            copy = lbl_8055E3C8;
+            copy = sCurrentGameTime;
             cam->f1F0[0] = copy;
             return;
         }

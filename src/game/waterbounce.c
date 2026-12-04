@@ -274,7 +274,7 @@ void *fn_8020DE74(void *arg0) {
 }
 
 extern float lbl_80558DC4;
-extern float lbl_8055E3C8;
+extern float sCurrentGameTime;
 extern float lbl_80563374;
 extern float lbl_80563378;
 extern float lbl_8056337C;
@@ -322,7 +322,7 @@ extern double fabs(double);
 #pragma small_data off
 extern "C" float lbl_80558DC4;
 #pragma pop
-extern "C" float lbl_8055E3C8;
+extern "C" float sCurrentGameTime;
 extern "C" float lbl_80563368;
 extern "C" float lbl_80563370;
 extern "C" float lbl_80563374;
@@ -684,7 +684,7 @@ __repair_addr = (char *)((char *)truck + 0x25A0);
             *(unsigned char *)((char *)s38 + 0x4A) = 0;
         }
         s3c = *(void **)((char *)arg0 + 0x3C);
-        if (s3c != 0 && fn_802BF4F0() != 0 && *(unsigned char *)((char *)arg0 + 0x70) != 0 && isHit == 0 && lbl_8055E3C8 > lbl_80563380) {
+        if (s3c != 0 && fn_802BF4F0() != 0 && *(unsigned char *)((char *)arg0 + 0x70) != 0 && isHit == 0 && sCurrentGameTime > lbl_80563380) {
             *(unsigned char *)((char *)s3c + 0x49) = 1;
             *(unsigned char *)((char *)s3c + 0x4B) = 0;
             *(unsigned char *)((char *)s3c + 0x4A) = 0;
