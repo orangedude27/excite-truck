@@ -3515,7 +3515,7 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
     }
 }
 #pragma pop
-/* fn_801CA070 writes the debug interlude timeline out as a text "table" file.
+/* saveInterludeTableFile writes the debug interlude timeline out as a text "table" file.
  * The strings it prints live in the format pool at lbl_80336B00, so they are
  * named here by their offset into that pool. */
 enum {
@@ -3545,7 +3545,7 @@ extern void fn_802E3AD0(s32, const char *, ...);
 /* Save the debug interlude timeline to fileName as a text "table" file: a
  * "table <name>" header, the duration, one block per timeline entry and the
  * "end"/"end" footer; then report on the console whether it was written. */
-extern "C" void fn_801CA070(char *fileName) {
+extern "C" void saveInterludeTableFile(char *fileName) {
  /* Named-variable table of the current scene: slot 0xC looks a name up and
   * slot 0x14 returns that variable's value as a string. */
  struct DebugVarTable {
@@ -3752,7 +3752,7 @@ void fn_801C9514(void);
 #define KEY_CURSOR_RIGHT  0x128
 #define console_text_key  fn_801C9708  /* edits the console line lbl_804380F0 */
 #define physics_switch    fn_80176780  /* new mode + PHYS_FLAG_* bits, extra byte */
-#define save_interlude    fn_801CA070  /* writes the timeline table to a file */
+#define save_interlude    saveInterludeTableFile  /* writes the timeline table to a file */
 #define fast_forward_time fn_801C9514  /* ticks the game on by 0.1 s */
 #define menu_move         fn_801C968C  /* steps the menu item selection, wrapping */
 #define timeline_page     fn_801C96E4  /* entry list page = selection / 10 */
