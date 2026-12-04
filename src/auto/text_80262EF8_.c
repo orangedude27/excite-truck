@@ -9,7 +9,7 @@ typedef struct Obj80262EF8 {
 } Obj80262EF8;
 
 extern void fn_8000D838(void *);
-extern void __register_global_object(void *, void *, void *, void *, int, void *);
+extern void __register_global_object(void *, void *, void *);
 extern void fn_80262F8C(void);
 extern unsigned int lbl_80498F00[];
 extern unsigned char lbl_8033D618[];
@@ -17,8 +17,7 @@ extern unsigned char lbl_80345F70[];
 extern int lbl_8055F3D8;
 extern int lbl_8055F3E0;
 extern float lbl_80563B90;
-#pragma push
-#pragma scheduling invalid_target
+
 void fn_80262EF8(void) {
     typedef struct {
         volatile unsigned int words[8];
@@ -36,6 +35,5 @@ void fn_80262EF8(void) {
     lbl_8055F3E0 = 0x7F000000;
     r->obj.unk_14 = 0;
     r->words[8] = (unsigned int)lbl_80345F70;
-    __register_global_object((void *)&r->obj, fn_80262F8C, (void *)&r->words[5], lbl_80345F70, 0, (void *)&r->words[0]);
+    __register_global_object((void *)&r->obj, fn_80262F8C, (void *)&r->words[5]);
 }
-#pragma pop
