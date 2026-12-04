@@ -85,50 +85,55 @@ void fn_802E1780(void *arg0, unsigned int arg1, int arg2) {
         }
     }
 }
-#pragma optimization_level 2
+#pragma optimization_level 3
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 int fn_802E1804(void *dst, void *src, int count, int outerBytes, int stride)
 {
-    register unsigned int row;
-    register unsigned int outer;
-    register unsigned int dstOffset;
-    register unsigned int outerCount;
-    register unsigned int innerCount;
-    register unsigned int total3;
-    register unsigned int total2;
-    register unsigned int total;
-
-    total = (unsigned int)count * (unsigned int)stride;
-    outerCount = (unsigned int)outerBytes >> 2;
-    innerCount = total >> 3;
-    total2 = total << 1;
-    total3 = (total << 2) - total;
-    dstOffset = 0;
-    outer = 0;
-    row = 0;
-
-    for (; outer < outerCount; outer++) {
-        unsigned int srcOffset = row * total;
-        unsigned int i = innerCount;
-        if (i != 0) {
-            do {
-                unsigned int *s = (unsigned int *)((char *)src + srcOffset);
-                unsigned int *d = (unsigned int *)((char *)dst + dstOffset);
-                d[0] = s[0];
-                d[1] = s[1];
-                d[2] = *(unsigned int *)((char *)s + total);
-                d[3] = *(unsigned int *)((char *)s + total + 4);
-                d[4] = *(unsigned int *)((char *)s + total2);
-                d[5] = *(unsigned int *)((char *)s + total2 + 4);
-                d[6] = *(unsigned int *)((char *)s + total3);
-                d[7] = *(unsigned int *)((char *)s + total3 + 4);
-                dstOffset += 0x20;
-                srcOffset += 8;
-            } while (--i != 0);
-        }
-        row += 4;
+  register unsigned int row;
+  register unsigned int outer;
+  register unsigned int dstOffset;
+  register unsigned int outerCount;
+  register unsigned int innerCount;
+  register unsigned int total3;
+  register unsigned int total2;
+  register unsigned int total;
+  total = ((unsigned int) count) * ((unsigned int) stride);
+  outerCount = ((unsigned int) outerBytes) >> 2;
+  innerCount = total >> 3;
+  total2 = total << 1;
+  total3 = (total << 2) - total;
+  dstOffset = 0;
+  outer = 0;
+  row = 0;
+  for (; outer < outerCount; outer++)
+  {
+    unsigned int srcOffset = row * total;
+    unsigned int i = innerCount;
+    if (i != 0)
+    {
+      do
+      {
+        unsigned int *s = (unsigned int *) (((char *) src) + srcOffset);
+        unsigned int *d = (unsigned int *) (((char *) dst) + dstOffset);
+        unsigned int temp;
+        temp = s[0];
+        d[0] = temp;
+        d[1] = s[1];
+        d[2] = (((((((((((*((unsigned int *) (((char *) s) + total))) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu;
+        d[3] = *((unsigned int *) ((((char *) s) + total) + 4));
+        d[4] = *((unsigned int *) (((char *) s) + total2));
+        d[6] = *((unsigned int *) (((char *) s) + total3));
+        d[5] = *((unsigned int *) ((((char *) s) + total2) + 4));
+        srcOffset += 8;
+        d[7] = *((unsigned int *) ((((char *) s) + total3) + 4));
+        dstOffset += 0x20;
+      }
+      while ((--i) != 0);
     }
+    row += 4;
+  }
+
 }
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
