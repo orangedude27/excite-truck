@@ -102,7 +102,7 @@ extern int lbl_8055F54C;
 extern signed char lbl_8055F558;
 extern float lbl_80563E78;
 extern float lbl_80563F44;
-extern unsigned char lbl_8055F564;
+extern unsigned char cameraDebugFlag;
 extern float lbl_8055F568;
 extern unsigned char lbl_8055F559;
 extern unsigned char lbl_8055F55A;
@@ -190,7 +190,7 @@ void fn_80270C04(void *context, int options) {
     extern char lbl_8049EDC8[];
     extern char lbl_8049F9D8[];
     extern int lbl_8055F550;
-    extern unsigned char lbl_8055F564;
+    extern unsigned char cameraDebugFlag;
     extern void fn_80272738(void *, void *);
     register char *table;
     register char *strings = lbl_80346B00;
@@ -203,7 +203,7 @@ void fn_80270C04(void *context, int options) {
     if (recordCount == 0)
         return;
     printDetails = (options >> 8) & 1;
-    lbl_8055F564 = printDetails;
+    cameraDebugFlag = printDetails;
     DBPrintf_80270B00(strings + 0x1E0, recordCount);
     record = lbl_8049EDC8;
     table = lbl_8049F9D8;
@@ -417,7 +417,7 @@ int fn_80270EC4(void *arg0, int arg1) {
  * subject should be judged by and return its index in the region array
  * lbl_8049EDC8 (stride 0x60), or -1 when there is no region at all.
  *
- * When the table was built with a camera (lbl_8055F564), the point the camera
+ * When the table was built with a camera (cameraDebugFlag), the point the camera
  * ray hits is worked out first and left in lbl_8055F568, which is what
  * scoreCameraRegion scores the regions against.  Every slot of the live table
  * lbl_8049F9D8 (stride 0x1C, lbl_8055F554 of them) is then scored once:
@@ -448,7 +448,7 @@ int fn_80270EC4(void *arg0, int arg1) {
     foundFallback = 0;
     bestIndex = -1;
     fallbackIndex = -1;
-    if (lbl_8055F564 != 0) {
+    if (cameraDebugFlag != 0) {
         float *dest;
         p = (*(Manager **)((char *)subject + 0x270))->getCamera();
         dest = &lbl_8055F568;
@@ -773,7 +773,7 @@ extern "C" void fn_80271624(int mode, void *arg1)
         if (idx >= 0) {
             e = &tbl->ents[*(int *)(o + 0x148)];
             if (e->active != 0) {
-                if (lbl_8055F564 != 0) {
+                if (cameraDebugFlag != 0) {
                     Zone *z = &tbl->zones[idx];
                     float a = z->a0;
                     float b = z->b0;
@@ -1478,7 +1478,7 @@ int valueInWrappedRange(float value, float lower, float upper, float period) {
 }
 #pragma dont_inline reset
 
-extern unsigned char lbl_8055F564;
+extern unsigned char cameraDebugFlag;
 extern float lbl_8055F568;
 extern float lbl_80563F50;
 extern float PSQUATMultiply(void *, void *);
@@ -1507,7 +1507,7 @@ extern "C" int scoreCameraRegion(void *regionSlot, void *subject, float *outScor
     if (*(int *)((char *)*(void **)regionSlot + 0x58) == 0) return 0;
     if (group != -1 && group != *(int *)((char *)*(void **)regionSlot + 0x5C)) return 0;
     accepted = 1;
-    if (lbl_8055F564 != 0) {
+    if (cameraDebugFlag != 0) {
         void *manager = *(void **)((char *)subject + 0x270);
         void *camera = ((CameraManager *)manager)->getCamera();
         camera = *(void **)((char *)camera + 0x2C);
