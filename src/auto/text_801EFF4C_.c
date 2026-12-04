@@ -495,7 +495,7 @@ extern "C" void fn_801345D8(void *, int, const char *, ...);
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
-extern int lbl_8055B100;
+extern int wheelmod_val_file_fmt;
 extern int lbl_8055B108;
 extern int lbl_8055B0F0;
 extern int lbl_8055B10C;
@@ -521,7 +521,7 @@ extern "C" void initWheelMod(int arg0, const char *arg1) {
     /* Initializes a wheel/class record from a named resource (dimensions, sections, optional data). */
     strncpy((char *)arg0, arg1, 0x10);
     *(char *)(arg0 + 0xF) = 0;
-    sprintf(nameBuffer, (const char *)&lbl_8055B100, arg1);
+    sprintf(nameBuffer, (const char *)&wheelmod_val_file_fmt, arg1);
     if (fn_8012C33C(nameBuffer) == 0) {
         Abend_Panic(lbl_8033A4A4, arg1);
     }
