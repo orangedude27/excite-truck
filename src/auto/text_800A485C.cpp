@@ -941,13 +941,13 @@ extern "C" s32 fn_800A71D8(void *);
 extern "C" s32 fn_800A73A0(void *, s32, u32, s32, s32, s32);
 extern "C" s32 fn_800A7338(void *, s32 = 0);
 extern "C" s32 fn_800A7568(void *, s32);
-extern "C" s32 fn_800A607C(void *, s32 *);
+extern "C" s32 acquireResourceSlot(void *, s32 *);
 #pragma dont_inline on
 /* Load a resource record from loader into outRecord and return the loader's status code. */
 extern "C" s32 fn_800A5958(void *loader, s32 *outRecord) {
     s32 result;
     *outRecord = 0;
-    result = fn_800A607C(loader, outRecord);
+    result = acquireResourceSlot(loader, outRecord);
     return result & ((-result | result) >> 31);
 }
 
@@ -1363,7 +1363,7 @@ extern "C" int fn_800A6048(void) {
     return 0;
 }
 
-extern "C" s32 fn_800A607C(void *loader, s32 *outRecord) {
+extern "C" s32 acquireResourceSlot(void *loader, s32 *outRecord) {
     u16 slotIndex;
     u32 pair;
     u8 *resource;
@@ -3970,7 +3970,8 @@ extern "C" void fn_800AA4EC(u8 *p_entry, const u8 *p_buffer) {
         ((s8 *)p_entry)[0x20E] = -0x1B;
     }
 }
-#pragma pop
+#pragma push
+#pragma scheduling on
 extern "C" void VFiPFENT_loadEntryNumericFieldsFromBuf(u8 *p_ent, u8 *p_buf) {
     u32 word;
     u32 h1A;
@@ -3980,8 +3981,8 @@ extern "C" void VFiPFENT_loadEntryNumericFieldsFromBuf(u8 *p_ent, u8 *p_buf) {
     p_ent[0x21D] = p_buf[0xD];
     __sthbrx(*(u16 *)(p_buf + 0xE), p_ent + 0x21E, 0);
     __sthbrx(*(u16 *)(p_buf + 0x10), p_ent + 0x220, 0);
-    word = *(u32 *)(p_buf + 0x1C);
     h1A = *(u16 *)(p_buf + 0x1A);
+    word = *(u32 *)(p_buf + 0x1C);
     __sthbrx(*(u16 *)(p_buf + 0x12), p_ent + 0x222, 0);
     h14 = *(u16 *)(p_buf + 0x14);
     __sthbrx(*(u16 *)(p_buf + 0x16), p_ent + 0x224, 0);
@@ -3989,9 +3990,7 @@ extern "C" void VFiPFENT_loadEntryNumericFieldsFromBuf(u8 *p_ent, u8 *p_buf) {
     *(u32 *)(p_ent + 0x228) = ((*(u32 *)(p_buf + 0x1C)) >> 24) | ((word >> 8) & 0xFF00) | ((word & 0xFF00) << 8) | (word << 24);
     *(u32 *)(p_ent + 0x234) = (h1A >> 8) | ((h1A & 255) << 8) | ((h14 >> 8) << 16) | ((h14 & 255) << 24);
 }
-
-#pragma push
-#pragma scheduling on
+#pragma pop
 extern "C" s32 VFiPFENT_LoadLFNEntryFieldsFromBuf(void *arg0, void *arg1) {
     extern s32 fn_800A4C14(u16 *, s32);
     u8 *dst = (u8 *)arg0;
@@ -15404,10 +15403,10 @@ extern "C" void fn_800BD970(s32 arg0, s32 arg1, s8 arg2, s32 arg3, s32 *arg4) {
 #pragma push
 #pragma scheduling 750
 extern "C" s16 fn_800BDD7C(s32 arg0, s32 arg1, s32 *arg2) {
-    u16 value = ((u16 (*)(s32, s32, s32, s32 *))fn_800BDE18)(arg0, arg1, 0xC, arg2);
-    while (value != 0xFFF) {
-        value = (value * 2) & 0xFFFE;
-        value |= ((u16 (*)(s32, s32, s32, s32 *))fn_800BDE18)(arg0, arg1, 1, arg2);
+    u32 value = ((s32 (*)(s32, s32, s32, s32 *))fn_800BDE18)(arg0, arg1, 0xC, arg2);
+    while ((value & 0xFFFFU) != 0xFFFU) {
+        value = (value * 2) & 0xFFFEU;
+        value |= ((s32 (*)(s32, s32, s32, s32 *))fn_800BDE18)(arg0, arg1, 1, arg2);
         if (*arg2 > 0x3FFF)
             return 0;
     }
@@ -17721,10 +17720,10 @@ extern "C" void fn_800C1E88(const s32 *a, const s32 *b, s32 *out) {
     s32 a3 = a[3];
     s32 i;
     for (i = 0; i < 4; i++) {
-        s32 b1 = b[1];
-        s32 b0 = b[0];
         s32 b3 = b[3];
+        s32 b0 = b[0];
         s32 b2 = b[2];
+        s32 b1 = b[1];
         s32 b5 = b[5];
         s32 b4 = b[4];
         b += 6;
