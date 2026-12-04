@@ -701,7 +701,7 @@ void drawMessageWidget(struct MessageWidget *widget) {
     char buf[0x18];
     int count;
     int height;
-    float w;
+    float textWidth;
     float barWidth;
     float cursorX;
     float sx, sy;
@@ -711,8 +711,8 @@ void drawMessageWidget(struct MessageWidget *widget) {
     } else {
         height = widget->height;
         widget->color = 0xFF000000;
-        w = getTextWidth(widget->font, widget->message, widget->extra);
-        barWidth = widget->scale * w;
+        textWidth = getTextWidth(widget->font, widget->message, widget->extra);
+        barWidth = widget->scale * textWidth;
         drawSolidRect((void *)-1, x, y, x + barWidth, y - (float)height, lbl_80563940);
     }
     sy = y;
@@ -720,8 +720,8 @@ void drawMessageWidget(struct MessageWidget *widget) {
     drawTextLine(widget->text, widget->font, widget->color, widget->unk3C, sx, sy, widget->scale, lbl_80563930, widget->extra);
     count = widget->shown;
     sprintf(buf, &lbl_8055C08C, count, count, widget->message); /* "%*.*s" */
-    w = getTextWidth(widget->font, buf, widget->extra);
-    cursorX = x + widget->scale * w;
+    textWidth = getTextWidth(widget->font, buf, widget->extra);
+    cursorX = x + widget->scale * textWidth;
     drawSolidRect((void *)-0x2FC1, cursorX - lbl_80563930, y, lbl_80563930 + cursorX, y - (float)widget->height, lbl_80563940);
 }
 #pragma scheduling on
