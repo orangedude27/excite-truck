@@ -144,7 +144,7 @@ extern int stricmp(const char *, const char *);
 extern void fn_8012F9E8(void *, void *, void *);
 extern void fn_80128670(int);
 /* Look up an anchor style name in lbl_8033AC9C (5 entries); return 1-based index on match, or 0 after logging "mesh: invalid anchor style %s". */
-int fn_801F4E44(const char *styleName) {
+int getAnchorStyleIndex(const char *styleName) {
     unsigned int index;
     index = 0;
     while (5 > index) {
@@ -1323,7 +1323,7 @@ extern "C" void fn_801F6C04(void *self, int argA, int argB, void *sourceObj, int
     slotCount = *(int *)((char *)self + 0x900);
     slotBase = (unsigned char *)self + slotCount * 0x48;
     obj = (DummyObj_801F7280 *)sourceObj;
-    anchorId = fn_801F4E44(obj->d5(lbl_8055B19C));
+    anchorId = getAnchorStyleIndex(obj->d5(lbl_8055B19C));
     valueFlags = fn_801F4ECC(sourceObj);
     fn_801F602C(slotBase, argA, argB, anchorId, valueFlags);
     *(int *)(slotBase + 0x34) = flags;
@@ -1397,7 +1397,7 @@ check:
 #pragma pop
 
 extern char lbl_8033AE20[], lbl_8033AE48[];
-extern int fn_801F4E44(const char *);
+extern int getAnchorStyleIndex(const char *);
 extern int fn_801F4ECC(void *);
 #pragma push
 #pragma use_lmw_stmw off
@@ -1430,7 +1430,7 @@ extern "C" void addNonUniformFabric(void *arg0, int arg1, int arg2, void *arg3, 
         Abend_Panic(lbl_8033AE20);
     }
     slot = (char *)arg0 + *(int *)((char *)arg0 + 0x2A0) * 0x54;
-    anchorId = ((int (*)(const char *))fn_801F4E44)(
+    anchorId = ((int (*)(const char *))getAnchorStyleIndex)(
         ((DummyDispatch *)arg3)->getName(lbl_8055B19C));
     resolvedId = ((int (*)(void *))fn_801F4ECC)(arg3);
     fn_801F602C(slot, arg1, arg2, anchorId, resolvedId);
@@ -1556,7 +1556,7 @@ extern "C" void addManualFabric(void *table, void *obj, void *context) {
     entry = (char *)table + *(int *)((char *)table + 0x120) * 0x48;
     fabric = (DummyObj_801F7280 *)obj;
     textureValue = (int)fabric->d5(lbl_8055B1C0);
-    anchorStyle = fn_801F4E44(fabric->d5(lbl_8055B19C));
+    anchorStyle = getAnchorStyleIndex(fabric->d5(lbl_8055B19C));
     snapshotClothSetup(setup, obj, context);
     fn_801F602C(entry, (int)setup, textureValue, anchorStyle, flags);
     *(int *)(entry + 0x34) = -1;
