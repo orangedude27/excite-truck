@@ -504,7 +504,7 @@ extern "C" void drawWhiteoutFlash(void) {
 #pragma cplusplus on
 extern "C" void fn_801D0DFC(void *);
 extern "C" void fn_802CAC54(int);
-extern "C" void *fn_801E0150(void *object, int freeFlag) {
+extern "C" void *destroyEffectManager(void *object, int freeFlag) {
     /* Destructor: release owned subobjects/texture refs, clear global, run base dtor, optionally free. */
     struct LocalObj {
         virtual void d0(int);
