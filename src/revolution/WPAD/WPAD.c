@@ -3314,7 +3314,7 @@ BOOL fn_8005D0DC(BOOL final, s32 event) {
     WUDLibStatus status;
     BOOL ret = FALSE;
 
-    status = WUDGetStatus();
+    status = fn_8006A940();
     if (final == 0) {
         if (status == WUD_LIB_STATUS_2 || status == WUD_LIB_STATUS_3) {
             switch (event) {
