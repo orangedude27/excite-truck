@@ -18,7 +18,6 @@ struct Root_802114F4 {
     struct Object_802114F4 reg2;
     struct Object_802114F4 obj2;
 };
-#pragma scheduling invalid_target
 void fn_802114F4(void) {
     struct Object_802114F4 *obj;
     volatile unsigned int *words = (volatile unsigned int *)lbl_80489C88;
