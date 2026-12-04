@@ -1465,7 +1465,7 @@ void fn_80272738(void *arg0, void *arg1) {
 
 #pragma dont_inline on
 /* Returns whether a value lies within an interval, adjusting a wrapped lower/upper bound by the period. */
-int fn_80272C24(float value, float lower, float upper, float period) {
+int valueInWrappedRange(float value, float lower, float upper, float period) {
     int result;
     if (lower == upper) return 1;
     if (lower > upper) {
@@ -1482,7 +1482,7 @@ extern unsigned char lbl_8055F564;
 extern float lbl_8055F568;
 extern float lbl_80563F50;
 extern float PSQUATMultiply(void *, void *);
-extern int fn_80272C24(float, float, float, float);
+extern int valueInWrappedRange(float, float, float, float);
 #pragma cplusplus on
 #pragma push
 #pragma processor 750
@@ -1512,9 +1512,9 @@ extern "C" int scoreCameraRegion(void *regionSlot, void *subject, float *outScor
         void *camera = ((CameraManager *)manager)->getCamera();
         camera = *(void **)((char *)camera + 0x2C);
         cameraHeight = *(float *)((char *)camera + 8);
-        if (fn_80272C24(lbl_8055F568, *(float *)((char *)regionSlot + 4), *(float *)((char *)regionSlot + 8), cameraHeight) != 0 ||
+        if (valueInWrappedRange(lbl_8055F568, *(float *)((char *)regionSlot + 4), *(float *)((char *)regionSlot + 8), cameraHeight) != 0 ||
             (*(unsigned char *)((char *)regionSlot + 0x14) != 0 &&
-             fn_80272C24(lbl_8055F568, *(float *)((char *)regionSlot + 0xC), *(float *)((char *)regionSlot + 0x10), cameraHeight) != 0)) {
+             valueInWrappedRange(lbl_8055F568, *(float *)((char *)regionSlot + 0xC), *(float *)((char *)regionSlot + 0x10), cameraHeight) != 0)) {
             *outScore = 1.0f;
             return 1;
         }
