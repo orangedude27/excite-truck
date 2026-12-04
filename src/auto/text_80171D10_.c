@@ -1262,9 +1262,12 @@ extern void destroyEntrySetHolder(int, int);
 extern void deleteThreads__6SystemFv_80173A2C(void *);
 #pragma cplusplus on
 extern "C" void releaseOwnedResources(void *object) {
-    /* Release owned subobjects/resources at fixed offsets and delete thread list at +0x1A8. */
-    class VObj { public: virtual void destroy(int); };
-    VObj *subObject;
+    /* Releases everything the object owns: the entry-set holder at +0x1B8
+     * (destroyEntrySetHolder), the six destroyable subobjects at +0x1C0..+0x1D8
+     * (each destroyed with deleteFlag 1 and its slot nulled), and finally the
+     * thread holder at +0x1A8 through System::deleteThreads. */
+    class SubObject { public: virtual void destroy(int); };
+    SubObject *sub;
     int resource;
 
     resource = *(int *)((char *)object + 0x1B8);
@@ -1273,18 +1276,18 @@ extern "C" void releaseOwnedResources(void *object) {
         *(int *)((char *)object + 0x1B8) = 0;
     }
 
-    subObject = *(VObj **)((char *)object + 0x1C0);
-    if (subObject != 0) { if (subObject != 0) subObject->destroy(1); *(VObj **)((char *)object + 0x1C0) = 0; }
-    subObject = *(VObj **)((char *)object + 0x1C4);
-    if (subObject != 0) { if (subObject != 0) subObject->destroy(1); *(VObj **)((char *)object + 0x1C4) = 0; }
-    subObject = *(VObj **)((char *)object + 0x1C8);
-    if (subObject != 0) { if (subObject != 0) subObject->destroy(1); *(VObj **)((char *)object + 0x1C8) = 0; }
-    subObject = *(VObj **)((char *)object + 0x1D0);
-    if (subObject != 0) { if (subObject != 0) subObject->destroy(1); *(VObj **)((char *)object + 0x1D0) = 0; }
-    subObject = *(VObj **)((char *)object + 0x1D4);
-    if (subObject != 0) { if (subObject != 0) subObject->destroy(1); *(VObj **)((char *)object + 0x1D4) = 0; }
-    subObject = *(VObj **)((char *)object + 0x1D8);
-    if (subObject != 0) { if (subObject != 0) subObject->destroy(1); *(VObj **)((char *)object + 0x1D8) = 0; }
+    sub = *(SubObject **)((char *)object + 0x1C0);
+    if (sub != 0) { if (sub != 0) sub->destroy(1); *(SubObject **)((char *)object + 0x1C0) = 0; }
+    sub = *(SubObject **)((char *)object + 0x1C4);
+    if (sub != 0) { if (sub != 0) sub->destroy(1); *(SubObject **)((char *)object + 0x1C4) = 0; }
+    sub = *(SubObject **)((char *)object + 0x1C8);
+    if (sub != 0) { if (sub != 0) sub->destroy(1); *(SubObject **)((char *)object + 0x1C8) = 0; }
+    sub = *(SubObject **)((char *)object + 0x1D0);
+    if (sub != 0) { if (sub != 0) sub->destroy(1); *(SubObject **)((char *)object + 0x1D0) = 0; }
+    sub = *(SubObject **)((char *)object + 0x1D4);
+    if (sub != 0) { if (sub != 0) sub->destroy(1); *(SubObject **)((char *)object + 0x1D4) = 0; }
+    sub = *(SubObject **)((char *)object + 0x1D8);
+    if (sub != 0) { if (sub != 0) sub->destroy(1); *(SubObject **)((char *)object + 0x1D8) = 0; }
 
     deleteThreads__6SystemFv_80173A2C((char *)object + 0x1A8);
 }
