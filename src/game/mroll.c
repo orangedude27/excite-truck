@@ -96,7 +96,7 @@ void fn_8013C804(void);
 void fn_802556BC(void *, s32);
 void *fn_802410F8(void *, s32, s32 *, s32);
 void *MRollContainer_init(void *);
-void *fn_80240BA4(void *, s32, void *, void *, void *, void *);
+void *MRollRecordOption_constructor(void *, s32, void *, void *, void *, void *);
 void *MRollMenuItem_constructor(void *, int *, void *);
 void MRollMenuItem_addEntry(void *, s32);
 void fn_802E317C(char *, s32);
@@ -193,7 +193,7 @@ struct MRollPlayerData {
     MRollPlayerData(char *slot, s32 arg0) {
         fn_802410F8(&carIcon, (s32)(slot + 0xC), &value, (s32)this);
         MRollContainer_init(&container);
-        fn_80240BA4(&recordOpt, (s32)(slot + 4), slot + 8, &carIcon, &container, this);
+        MRollRecordOption_constructor(&recordOpt, (s32)(slot + 4), slot + 8, &carIcon, &container, this);
         MRollMenuItem_constructor(&menuItem, (int *)slot, this);
         MRollMenuItem_addEntry(&menuItem, (s32)&recordOpt);
         MRollMenuItem_addEntry(&menuItem, (s32)&carIcon);
@@ -202,7 +202,7 @@ struct MRollPlayerData {
     void init(char *slot, s32 arg0) {
         fn_802410F8(&carIcon, (s32)(slot + 0xC), &value, (s32)this);
         MRollContainer_init(&container);
-        fn_80240BA4(&recordOpt, (s32)(slot + 4), slot + 8, &carIcon, &container, this);
+        MRollRecordOption_constructor(&recordOpt, (s32)(slot + 4), slot + 8, &carIcon, &container, this);
         MRollMenuItem_constructor(&menuItem, (int *)slot, this);
         MRollMenuItem_addEntry(&menuItem, (s32)&recordOpt);
         MRollMenuItem_addEntry(&menuItem, (s32)&carIcon);
@@ -212,7 +212,7 @@ struct MRollPlayerData {
         fn_802556BC(&base, 0);
         fn_802410F8(&carIcon, (s32)(slot + 0xC), &value, (s32)this);
         MRollContainer_init(&container);
-        fn_80240BA4(&recordOpt, (s32)(slot + 4), slot + 8, &carIcon, &container, this);
+        MRollRecordOption_constructor(&recordOpt, (s32)(slot + 4), slot + 8, &carIcon, &container, this);
         MRollMenuItem_constructor(&menuItem, (int *)slot, this);
         MRollMenuItem_addEntry(&menuItem, (s32)&recordOpt);
         MRollMenuItem_addEntry(&menuItem, (s32)&carIcon);
@@ -440,7 +440,7 @@ s32 fn_802407F0(s32 object, s32 deleteFlag) {
     return object;
 }
 
-/* One player's record (truck) choice, built by fn_80240BA4 and destroyed by fn_80240830.
+/* One player's record (truck) choice, built by MRollRecordOption_constructor and destroyed by fn_80240830.
    Vtable lbl_80342618 sits at +0xC (the shared base covers +0x00..+0x0B: u8 flag,
    s32 id = -1, u8 active).  fn_8023FF1C places two of them, one per player slot
    in g_MRollPlayerSlots (gMRollPlayerSlots). */
@@ -796,7 +796,7 @@ static inline void updateInfoDst_80240BA4(InfoDstObj_80240BA4 *infoDst, char *na
         infoDst->texts[4][0] = 0;
     }
 }
-extern "C" void *fn_80240BA4(void *arg0, s32 arg1, void *arg2, void *arg3, void *arg4, void *arg5) {
+extern "C" void *MRollRecordOption_constructor(void *arg0, s32 arg1, void *arg2, void *arg3, void *arg4, void *arg5) {
     struct SelfObj {
         u8 field00;
         s32 field04;
