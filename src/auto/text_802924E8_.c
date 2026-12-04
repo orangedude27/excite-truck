@@ -21,7 +21,7 @@ extern unsigned char lbl_80349278[];
 extern float lbl_8056450C;
 extern void loadTerrainChunkModels(void*, int, int, int);
 extern void fn_80293EB0(void*);
-extern unsigned char lbl_804B4168[];
+extern unsigned char gChunkCache[];
 extern void fn_80292EA8(void *);
 extern void fn_80292EB4(void *);
 extern int fn_80292FB4(unsigned char *, void *);
@@ -52,9 +52,9 @@ public:
     virtual void f2(int);
 };
 #pragma cplusplus off
-// Clear the global chunk cache (lbl_804B4168) by resetting its in-use entry count to zero.
+// Clear the global chunk cache (gChunkCache) by resetting its in-use entry count to zero.
 void fn_802924E8(void) {
-    fn_80292EA8(lbl_804B4168);
+    fn_80292EA8(gChunkCache);
 }
 
 extern double fn_8002F234(float);
@@ -117,7 +117,7 @@ void fn_80292618(void) {
 
 /* Empty the global chunk cache. */
 void fn_8029261C(void) {
-    fn_80292EB4(lbl_804B4168);
+    fn_80292EB4(gChunkCache);
 }
 
 #pragma cplusplus on
@@ -131,9 +131,9 @@ extern "C" void fn_80292628(void) {
     };
     register unsigned char *entry;
     register s32 index;
-    entry = lbl_804B4168;
+    entry = gChunkCache;
     index = 0;
-    for (; index < *(s32 *)(lbl_804B4168 + 0x180); entry += 0x18, index++) {
+    for (; index < *(s32 *)(gChunkCache + 0x180); entry += 0x18, index++) {
         EntryObject *object = *(EntryObject **)(entry + 0x10);
         object->v1();
     }
@@ -201,9 +201,9 @@ extern "C" void fn_80292698(void) {
         }
     }
     {
-        register unsigned char *entry = lbl_804B4168;
+        register unsigned char *entry = gChunkCache;
         register s32 j = 0;
-        for (; j < *(s32 *)(lbl_804B4168 + 0x180); entry += 0x18, ++j) {
+        for (; j < *(s32 *)(gChunkCache + 0x180); entry += 0x18, ++j) {
             Dummy_80292698 *obj = *(Dummy_80292698 **)(entry + 0x10);
             obj->v2();
         }
@@ -221,9 +221,9 @@ extern "C" void fn_80292864(void) {
     };
     register unsigned char *entry;
     register s32 i;
-    entry = lbl_804B4168;
+    entry = gChunkCache;
     i = 0;
-    for (; i < *(s32 *)(lbl_804B4168 + 0x180); entry += 0x18, i++) {
+    for (; i < *(s32 *)(gChunkCache + 0x180); entry += 0x18, i++) {
         Dummy_80292864 *obj = *(Dummy_80292864 **)(entry + 0x10);
         obj->m3();
     }
@@ -253,7 +253,7 @@ typedef struct ChunkSys {
     s32 modelCount;   /* +0x28 how many of the eight models were found */
 } ChunkSys;
 
-/* One row of the chunk-system cache (lbl_804B4168), as chunkCacheFind walks it,
+/* One row of the chunk-system cache (gChunkCache), as chunkCacheFind walks it,
  * chunkCacheInsert fills it and fn_80292FB4 releases it. */
 typedef struct ChunkCacheEntry {
     char name[0x10];  /* +0x00 the name it was requested under (getChunkSys) */
@@ -336,8 +336,8 @@ extern "C" int getChunkSys(const char *name, int unused) {
     };
     register char *strings = lbl_80349170;
     volatile int cacheIndex = -1;
-    if (((int (*)(void *, const char *, int *))chunkCacheFind)(lbl_804B4168, name, (int *)&cacheIndex) != 0) {
-        unsigned char *entry = lbl_804B4168 + cacheIndex * 0x18;
+    if (((int (*)(void *, const char *, int *))chunkCacheFind)(gChunkCache, name, (int *)&cacheIndex) != 0) {
+        unsigned char *entry = gChunkCache + cacheIndex * 0x18;
         int refCount = *(int *)(entry + 0x14);
         *(int *)(entry + 0x14) = refCount + 1;
         return *(int *)(entry + 0x10);
@@ -353,16 +353,16 @@ extern "C" int getChunkSys(const char *name, int unused) {
     int resourceSize = resource->getSize(strings + 0x7C, 0);
     int resourceFlags = resource->getType(strings + 0x88, 0);
     int result = ((int (*)(int, int, int, int, int))buildChunkSys)((int)resource, resourceId, resourceType, resourceSize, resourceFlags);
-    chunkCacheInsert(lbl_804B4168, (void *)result, name);
+    chunkCacheInsert(gChunkCache, (void *)result, name);
     return result;
 }
 #pragma cplusplus off
 #pragma pop
 
 #pragma cplusplus on
-/* Release a cached resource from lbl_804B4168; when its refcount reaches zero, destroy it (vtable slot 2, arg 1). */
+/* Release a cached resource from gChunkCache; when its refcount reaches zero, destroy it (vtable slot 2, arg 1). */
 extern "C" void fn_80292B48(void *resource) {
-    if (fn_80292FB4(lbl_804B4168, resource) != 0 && resource != 0) {
+    if (fn_80292FB4(gChunkCache, resource) != 0 && resource != 0) {
         ((Dummy_80292B48 *)resource)->f0(1);
     }
 }
