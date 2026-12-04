@@ -72,7 +72,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern long fn_801C00F8(void *, long);
   extern long fn_801C00F0(void *);
   extern void fn_801C00B8(void *, float *);
-  extern void fn_801BFF64(float *, const float *);
+  extern void translateTransformByPoint(float *, const float *);
   extern void fn_801BFECC(void *, void *);
   extern void GXInitLightAttnA_801BFEBC(void *, float, float, float);
   extern long fn_801BFEB4(long);
@@ -179,7 +179,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
       }
     }
     fn_80144B54(frame.sp50, fn_8017EB04(arg0));
-    fn_801BFF64(frame.sp50, frame.sp8);
+    translateTransformByPoint(frame.sp50, frame.sp8);
     fn_801BFECC(found, frame.sp50);
     GXInitLightAttnA_801BFEBC(((char *) found) + 0x118, lbl_805628B8, lbl_805628B8, lbl_805628B8);
     GXInitLightAttnA_801BFEBC(((char *) found) + 0x124, lbl_805628B8, lbl_805628B8, lbl_805628B8);
@@ -607,7 +607,7 @@ static inline void inline_transform_vec(float *out, const float *in, const float
  * and add the result into its translation column [9..11].  The in-place case
  * (vec pointing at the caller's own scratch, which is what `moved` is here)
  * reads the vector first so the partial results don't overwrite it. */
-void fn_801BFF64(float *mtx, const float *vec) {
+void translateTransformByPoint(float *mtx, const float *vec) {
     float moved[3];
     if (moved == vec) {
         float x, y, z;
