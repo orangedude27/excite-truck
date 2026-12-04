@@ -696,7 +696,7 @@ extern u8 lbl_8055DC49;
 extern void btaDmSearchCallback(s32, void *);
 extern s32 fn_80069178(void);
 extern s32 fn_800692D0(void);
-extern void fn_8006B488(void);
+extern void wudRegisterDevice(void);
 extern int fn_8006B598(void *);
 extern void *WUDiGetDevInfo(u8 *);
 extern void *WUDiGetNewDevInfo(void);
@@ -1673,7 +1673,7 @@ void fn_80069408(void) {
         {
             void *info = WUDiGetNewDevInfo();
             memcpy(info, base + 0xC68, 0x60);
-            ((void (*)(void *))fn_8006B488)((u8 *)info + 0x40);
+            ((void (*)(void *))wudRegisterDevice)((u8 *)info + 0x40);
             ((void (*)(u8 *))WUDiMoveTopSmpDevInfoPtr)(info);
             state->b[0xC] = 0x17;
             ((void **)(base + 0xCC8))[((u8 *)info)[0x56]] = (u8 *)info + 0x40;
@@ -1693,7 +1693,7 @@ void fn_80069408(void) {
         } else {
             void *info = WUDiGetNewDevInfo();
             memcpy(info, base + 0xC68, 0x60);
-            ((void (*)(void *))fn_8006B488)((u8 *)info + 0x40);
+            ((void (*)(void *))wudRegisterDevice)((u8 *)info + 0x40);
             state->b[0xC] = 7;
             ((void **)(base + 0xCC8))[((u8 *)info)[0x56]] = (u8 *)info + 0x40;
         }
@@ -1715,7 +1715,7 @@ void fn_80069408(void) {
             } else {
                 void *info = WUDiGetNewDevInfo();
                 memcpy(info, base + 0xC68, 0x60);
-                ((void (*)(void *))fn_8006B488)((u8 *)info + 0x40);
+                ((void (*)(void *))wudRegisterDevice)((u8 *)info + 0x40);
                 state->b[0xC] = 7;
                 ((void **)(base + 0xCC8))[((u8 *)info)[0x56]] = (u8 *)info + 0x40;
             }
@@ -2747,7 +2747,7 @@ void wudInitSub(void) {
     extern void WUDDeviceStatusCallback(u32);
     extern void WUDVendorSpecificCallback(u8, u8 *);
     extern void WUDPowerManagerCallback(u8 *, s32, s32, s32);
-    extern void fn_8006B488(void);
+    extern void wudRegisterDevice(void);
     u8 deviceName[4];
     DEV_CLASS deviceClass;
     register u8 *entryFlags;
@@ -2778,7 +2778,7 @@ void wudInitSub(void) {
     index = 0;
     do {
         if (entryFlags[0xBD] == 1)
-            ((void (*)(void *))fn_8006B488)(entryData);
+            ((void (*)(void *))wudRegisterDevice)(entryData);
         index++;
         entryFlags += 0x60;
         entryData += 0x60;
@@ -2795,7 +2795,7 @@ void wudInitSub(void) {
 
 extern u8 BTA_DmAddDevice(u8 *, u8 *, u32, u8);
 extern void BTA_HhAddDev(const u8 *, u16, u8, u8, const void *);
-void fn_8006B488(void) {
+void wudRegisterDevice(void) {
     u8 *const base = lbl_803130C8;
     u8 *control = lbl_80392960;
     u8 *info = (u8 *)((void *(*)(void))WUDiGetDevInfo)();
