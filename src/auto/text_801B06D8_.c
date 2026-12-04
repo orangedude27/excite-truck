@@ -50,6 +50,7 @@ extern char lbl_80335BD8[];
 extern void fn_801B196C(s32, s32);
 extern void fn_801B18B8();
 extern void setRacePhase(s32);
+extern s32 getRacePhase(void);
 extern f32 lbl_805625B8;
 extern f32 lbl_80562618;
 extern void fn_8018A08C(void);
