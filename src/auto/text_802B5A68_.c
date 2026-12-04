@@ -493,7 +493,7 @@ call_c:
 extern char lbl_8034A980[];
 __declspec(section ".data") extern s32 lbl_804BE7D8;
 extern s32 lbl_8055FA00;
-extern s32 lbl_8055FA34;
+extern s32 gDebugModelHandle;
 extern s32 fn_80145E70(char *);
 extern s32 fn_8026E214(void *, void *);
 extern void deleteThreads__6SystemFv(void *);
@@ -2139,21 +2139,21 @@ void fn_802B8744(void)
   lbl_8055FA48 = (void **) (fn_80145E70(lbl_8034A980) & 0xFFu);
   lbl_8055FA40 = 6;
  do { *((s32 *) (((u8 *) (&lbl_804BE7D8)) + 4)) = 0; lbl_8055FA00 = fn_8026E214((void *) fn_802B8728, &lbl_804BE7D8); } while (0);
-  lbl_8055FA34 = -1;
+  gDebugModelHandle = -1;
 }
 #pragma pop
 /* Clears the state of this menu/UI system, as run from the startup reset path:
  * hands the camera's update-check callback back to whatever was installed
  * before fn_802B8744() (lbl_8055FA00 holds the one fn_8026E214() returned for
  * us), destroys the UI handler object and its thread (lbl_8055FA48), releases
- * the model we still hold a handle to (lbl_8055FA34, -1 when none) and empties
+ * the model we still hold a handle to (gDebugModelHandle, -1 when none) and empties
  * the named-record list at lbl_804BFA70 by zeroing its entry count at +4. */
 void fn_802B87A0(void) {
     ((s32 (*)(void *))fn_8026E214)((void *)lbl_8055FA00);
     deleteThreads__6SystemFv((void *)&lbl_8055FA48);
-    if (lbl_8055FA34 != -1) {
-        ((void (*)(s32))fn_802C6CF8)(lbl_8055FA34);
-        lbl_8055FA34 = -1;
+    if (gDebugModelHandle != -1) {
+        ((void (*)(s32))fn_802C6CF8)(gDebugModelHandle);
+        gDebugModelHandle = -1;
     }
     *(s32 *)((u8 *)&lbl_804BFA70 + 4) = 0;
 }
@@ -2211,7 +2211,7 @@ extern "C" void updateDebugViewer(void) {
     s32 scratch[12], label;
     if (uiFrame != 0) {
         if ((u32)(viewMode - 2) <= 1U) fn_802B773C();
-        if ((u8)lbl_8055FA32 != 0 && lbl_8055FA34 != -1) DrawModelInstance(lbl_8055FA34);
+        if ((u8)lbl_8055FA32 != 0 && gDebugModelHandle != -1) DrawModelInstance(gDebugModelHandle);
         fn_80230B5C(scratch); DrawList_loadMatrix(scratch);
         setCameraProjection(lbl_80564CA0, lbl_80564C70, lbl_80564CA4);
         fn_802B86F8(); fn_802B676C();
