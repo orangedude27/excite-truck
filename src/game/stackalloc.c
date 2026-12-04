@@ -11,7 +11,7 @@ extern char boneHandleAllocName[];
 extern char stackAllocBufName[];
 __declspec(section ".sdata") extern char bonemgrName[];
 extern float floatOne;
-extern float lbl_80565034;
+extern float floatZero;
 extern float gBoneMatrixTable[];
 extern float lbl_804DB434[];
 extern char lbl_80346798[];
@@ -492,7 +492,7 @@ void fn_802DA1F4(int arg0, void *arg1, int arg2) {
     }
     boneHandleAlloc = allocator;
     zeroValue = floatOne;
-    oneValue = lbl_80565034;
+    oneValue = floatZero;
     boneMatrix = gBoneMatrixTable;
     matrixCount = 0xB;
     for (matrixIndex = 0; matrixIndex < matrixCount; matrixIndex++) {
@@ -523,7 +523,7 @@ void fn_802DA1F4(int arg0, void *arg1, int arg2) {
         boneMatrix += 24;
     }
     oneValue = floatOne;
-    zeroValue = lbl_80565034;
+    zeroValue = floatZero;
     tailMatrix = lbl_804DB434;
     *tailMatrix++ = oneValue;
     *tailMatrix++ = zeroValue;
