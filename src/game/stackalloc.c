@@ -575,7 +575,6 @@ void *StackAlloc_deletingDestructor(void *self, int deleteFlag) {
 }
 #pragma scheduling on
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 void *fn_802DA550(void *arg0, void *arg1, int arg2, void *arg3, void *arg4, int arg5) {
     volatile struct StackAlloc *ctx;
     register int count1 = arg5;
@@ -828,10 +827,10 @@ void *fn_802DA918(float x, float y, float z) {
 extern void *memset(void *, int, unsigned int);
 #pragma opt_propagation off
 #pragma scheduling on
-void fn_802DAA18(void *arg0) {
+void fn_802DAA18(register void *arg0) {
     extern void *lbl_8055FE60;
     extern char lbl_80346798[];
-    extern void Abend_Panic(char *, ...);
+    extern void fn_802E317C(char *, ...);
     extern int memcpy(void *, const void *, unsigned int);
     unsigned char sp8[0x3C0];
     void *var_r31 = arg0;
@@ -844,7 +843,7 @@ void fn_802DAA18(void *arg0) {
     int size;
 
     lbl_8055FE60 = var_r31;
-    if (!var_r31) {
+    if (var_r31 == 0) {
         entry = (struct StackAllocRecord *)ctx->current;
         if ((unsigned int)entry + 0x10000 == 0xFFFF) {
             memset(sp8, 0, 0x3C0);
@@ -853,7 +852,7 @@ void fn_802DAA18(void *arg0) {
             if (*(volatile int *)&ctx->used + 0x3E0 > *(volatile int *)&ctx->capacity) {
                 format = lbl_80346798;
                 name = ctx->name;
-                Abend_Panic(format, name, 0x3D8, (size = *(volatile int *)&ctx->capacity) / 0x400);
+                fn_802E317C(format, name, 0x3D8, (size = *(volatile int *)&ctx->capacity) / 0x400);
                 var_r29 = 0;
             } else {
                 allocPtr = (int *)(*(volatile unsigned char **)&ctx->buffer + *(volatile int *)&ctx->used);
