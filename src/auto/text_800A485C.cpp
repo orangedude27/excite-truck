@@ -6925,7 +6925,7 @@ extern "C" s32 fn_800AE664(void *arg0, u32 arg1, u32 arg2, s32 *clusterOffset, s
     if (result != 0) {
         return result;
     }
-    result = VFiPFFAT_ReadClusterSector(volume, page, cluster);
+    result = fn_800ACA5C(volume, page, cluster);
     if (result != 0) {
         VFiPFCACHE_FreeFATPage_800A8E10(volume, page);
         return result;
