@@ -1344,7 +1344,6 @@ void fn_80255604(s32 mode) {
 }
 
 void fn_8025567C(void) {
-    #define sCurrentUiView     lbl_8055F330
     #define resetUiSubsystems  fn_802AE9D0
     #define resetViewState     fn_80252BC8
     #define freeStunParts      fn_802ABC2C
