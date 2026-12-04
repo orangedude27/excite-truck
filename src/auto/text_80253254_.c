@@ -1793,7 +1793,7 @@ struct UiViewSetup {
     float pos[3];          /* 0x24: where the model is drawn */
     char pad2[0x48];
 };
-void CarUIModel_setupScreen(struct CarUIModelRec *model) {
+/* Place the UI car at the current view's position and set the full-screen viewport plus saved fade for drawing it. */ void CarUIModel_setupScreen(struct CarUIModelRec *model) {
     /* Put the UI car where the current view wants it and set up the whole
      * screen to draw it on.
      *
@@ -1820,7 +1820,7 @@ void CarUIModel_setupScreen(struct CarUIModelRec *model) {
         unsigned int pad;
         struct UiViewSetup view;
     } frame;
-    char *strings = gStringPool;
+    char *stringPoolBase = gStringPool;
     frame.pos[0] = 0.0f;
     frame.pos[1] = 0.0f;
     frame.pos[2] = 0.0f;
@@ -1837,10 +1837,10 @@ void CarUIModel_setupScreen(struct CarUIModelRec *model) {
     setupCarPreviewScreen((void *)model->modelMtx, frame.pos, 0); /* the callee takes no arguments */
     /* printf("%s", ...), once per message: the car preview is what clears the
      * screen here, as the text below lbl_80344A48 explains. */
-    if (!sClearScreenMsgPrinted) { sClearScreenMsgPrinted = 1; Abend_Log(&sCarUIFormatString, strings + 0x314 /* "GC: CarUIModel is clearing screen" */); }
-    if (!sNoBackgroundMsgPrinted) { sNoBackgroundMsgPrinted = 1; Abend_Log(&sCarUIFormatString, strings + 0x338 /* "GC: because this screen has no background right now." */); }
-    if (!sEnvmapMsgPrinted) { sEnvmapMsgPrinted = 1; Abend_Log(&sCarUIFormatString, strings + 0x36C /* "GC: and the GC envmap stomps the backbuffer." */); }
-    if (!sBackbufferMsgPrinted) { sBackbufferMsgPrinted = 1; Abend_Log(&sCarUIFormatString, strings + 0x398 /* "GC: so no one is actually clearing the backbuffer besides me" */); }
+    if (!sClearScreenMsgPrinted) { sClearScreenMsgPrinted = 1; Abend_Log(&sCarUIFormatString, stringPoolBase + 0x314 /* "GC: CarUIModel is clearing screen" */); }
+    if (!sNoBackgroundMsgPrinted) { sNoBackgroundMsgPrinted = 1; Abend_Log(&sCarUIFormatString, stringPoolBase + 0x338 /* "GC: because this screen has no background right now." */); }
+    if (!sEnvmapMsgPrinted) { sEnvmapMsgPrinted = 1; Abend_Log(&sCarUIFormatString, stringPoolBase + 0x36C /* "GC: and the GC envmap stomps the backbuffer." */); }
+    if (!sBackbufferMsgPrinted) { sBackbufferMsgPrinted = 1; Abend_Log(&sCarUIFormatString, stringPoolBase + 0x398 /* "GC: so no one is actually clearing the backbuffer besides me" */); }
     setSavedFadeColor(0);
     DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight); /* the whole screen */
     HomeMenu_applySavedFade(-1);
