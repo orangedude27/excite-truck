@@ -256,42 +256,45 @@ void fn_8017B4E0(void *arg0, float *arg1, float *arg2, float arg3) {
 #pragma pop
 extern void fn_8017B4E0(void *, float *, float *, float);
 #pragma scheduling on
-void fn_8017B5D4(void *arg0, int arg1, int arg2, float *arg3, float *arg4, int arg5, float *arg6, int arg7, float arg8) {
+void fn_8017B5D4(void *arg0, int arg1, int arg2, const Vec *arg3, const Vec *arg4, int arg5, const Vec *arg6, int arg7, float arg8) {
     int count;
-    int index;
-    void *entry;
+    struct {
+        int f0;
+        int f4;
+        Vec f8;
+        Vec f14;
+        int f20;
+        int f24;
+    } *entry;
     if (*(int *)((char *)arg0 + 0x1E4) < 16) {
         if (lbl_8055E488 < lbl_8055E48C) {
-            index = lbl_8055E488;
-            count = index * 0x28;
-            lbl_8055E488 = index + 1;
-            entry = (char *)lbl_8055E490 + count;
+            entry = (void *)((char *)lbl_8055E490 + (lbl_8055E488++ * 0x28));
         } else {
             entry = 0;
         }
         if (entry != 0) {
-            *(int *)((char *)entry + 0) = arg1;
-            *(int *)((char *)entry + 4) = arg2;
-            *(float *)((char *)entry + 8) = arg3[0] * arg8;
-            *(float *)((char *)entry + 0xC) = arg3[1] * arg8;
-            *(float *)((char *)entry + 0x10) = arg3[2] * arg8;
+            entry->f0 = arg1;
+            entry->f4 = arg2;
+            entry->f8.x = arg3->x * arg8;
+            entry->f8.y = arg3->y * arg8;
+            entry->f8.z = arg3->z * arg8;
             if (arg6 != 0) {
-                *(float *)((char *)entry + 0x14) = arg6[0];
-                *(float *)((char *)entry + 0x18) = arg6[1];
-                *(float *)((char *)entry + 0x1C) = arg6[2];
+                entry->f14.x = arg6->x;
+                entry->f14.y = arg6->y;
+                entry->f14.z = arg6->z;
             } else {
-                *(float *)((char *)entry + 0x14) = arg4[0];
-                *(float *)((char *)entry + 0x18) = arg4[1];
-                *(float *)((char *)entry + 0x1C) = arg4[2];
+                entry->f14.x = arg4->x;
+                entry->f14.y = arg4->y;
+                entry->f14.z = arg4->z;
             }
-            *(int *)((char *)entry + 0x20) = arg5;
-            *(int *)((char *)entry + 0x24) = arg7;
+            entry->f20 = arg5;
+            entry->f24 = arg7;
             count = *(int *)((char *)arg0 + 0x1E4);
             *(void **)((char *)arg0 + 0x1A4 + count * 4) = entry;
             *(int *)((char *)arg0 + 0x1E4) = count + 1;
         }
     }
-    fn_8017B4E0(arg0, arg3, arg4, arg8);
+    fn_8017B4E0(arg0, (float *)arg3, (float *)arg4, arg8);
 }
 extern float lbl_80561BA8;
 #pragma scheduling off
