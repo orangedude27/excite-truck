@@ -649,52 +649,57 @@ extern void *fn_8002F37C(void *, void *, void *, int, int);
 extern char jumptable_8034B1B8[];
 extern void ModelDisplayNode_PoolInit(void *);
 extern void MRModel_InitDisplayEntryRefCount(s32 *);
+#pragma push
+#pragma scheduling on
+#pragma optimize_for_size on
+#pragma scheduling on
+#pragma opt_propagation off
 void fn_802C5F48(void) {
     struct SubList {
         int count;
         int capacity;
         void *buf;
     };
-    register struct SubList *e64;
-    register struct SubList *e70;
-    register struct SubList *e58;
-    register struct SubList *e7c;
-    register char *base = (char *)gDisplayEntryPool;
-    register char *jumpTable = jumptable_8034B1B8;
+    struct SubList *e64;
+    struct SubList *e00;
+    struct SubList *e70;
+    struct SubList *e58;
+    struct SubList *e7c;
+    char *base = (char *)gDisplayEntryPool;
+    char *jumpTable = jumptable_8034B1B8;
     int zero = 0;
     void *memory;
 
     e64 = (struct SubList *)(base + 0x64);
-    e70 = (struct SubList *)(base + 0x70);
-    e58 = (struct SubList *)(base + 0x58);
-    e7c = (struct SubList *)(base + 0x7C);
-
     e64->capacity = 0x280;
     memory = operatorNewArray(0x2810, jumpTable + 0x44);
     e64->buf = fn_8002F37C(memory, (void (*)(void *))MRModel_InitDisplayEntryRefCount, 0, 0x10, 0x280);
-    e64->count = zero;
+    *(int *)(base + 0x64) = zero;
 
-    *(int *)(base + 4) = 0x800;
+    e00 = (struct SubList *)base;
+    e00->capacity = 0x800;
+    e00->buf = operatorNewArray(0xA000, jumpTable + 0x58);
     *(int *)base = zero;
-    *(void **)(base + 8) = operatorNewArray(0xA000, jumpTable + 0x58);
 
+    e70 = (struct SubList *)(base + 0x70);
     e70->capacity = 0x400;
     memory = operatorNewArray(0x4010, jumpTable + 0x70);
     e70->buf = fn_8002F37C(memory, (void (*)(void *))ModelDisplayNode_PoolInit, 0, 0x10, 0x400);
-    e70->count = zero;
+    *(int *)(base + 0x70) = zero;
 
+    e58 = (struct SubList *)(base + 0x58);
     e58->capacity = 0x400;
     e58->buf = operatorNewArray(0x1000, jumpTable + 0x80);
-    e58->count = zero;
+    *(int *)(base + 0x58) = zero;
 
+    e7c = (struct SubList *)(base + 0x7C);
     e7c->capacity = 0x80;
     e7c->buf = operatorNewArray(0x1600, jumpTable + 0x90);
-    e7c->count = zero;
+    *(int *)(base + 0x7C) = zero;
     *(int *)(base + 0x88) = -1;
     gModelMode = 1;
 }
-
-#pragma scheduling on
+#pragma pop
 /* Initialize a fresh ModelDisplayNode from the pool: zero its reference count. */
 void ModelDisplayNode_PoolInit(void *entry) {
     ((struct ModelDisplayNode *)entry)->refs = 0;
