@@ -527,7 +527,7 @@ extern "C" void initWheelMod(int arg0, const char *arg1) {
         Abend_Panic(lbl_8033A4A4, arg1);
     }
     resource = (Fn801F08ACResource *)getValueFile(nameBuffer);
-    fn_801F0148((void *)arg0, resource->lookup(lbl_8033A4C8));
+    readWheelModDimensions((void *)arg0, resource->lookup(lbl_8033A4C8));
     readWheelModLods((void *)arg0, resource->lookup((const char *)&lbl_8055B108), nameBuffer);
     ((void (*)(void *, void *))loadWheelModels)((void *)arg0, resource->lookup((const char *)&lbl_8055B0F0));
     if (resource->has((const char *)&lbl_8055B10C) != 0) {
