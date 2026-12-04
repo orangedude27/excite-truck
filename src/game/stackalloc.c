@@ -400,7 +400,6 @@ void StackAlloc_copyMtx(int arg0, void *arg1, int arg2) {
         } while (ctr != 0);
     }
 }
-#pragma opt_propagation reset
 void StackAlloc_copyInt(int arg0, void *arg1, int arg2) {
     extern int lbl_804DB458[];
     extern signed char lbl_8055FE58;
