@@ -10,7 +10,7 @@ extern void fn_802D9DE4(int, void *, int);
 extern char boneHandleAllocName[];
 extern char stackAllocBufName[];
 __declspec(section ".sdata") extern char bonemgrName[];
-extern float lbl_80565030;
+extern float floatOne;
 extern float lbl_80565034;
 extern float lbl_804DAC48[];
 extern float lbl_804DB434[];
@@ -491,7 +491,7 @@ void fn_802DA1F4(int arg0, void *arg1, int arg2) {
         *(void **)((char *)allocator + 0x1C) = (void *)fn_802DA1F4;
     }
     boneHandleAlloc = allocator;
-    zeroValue = lbl_80565030;
+    zeroValue = floatOne;
     oneValue = lbl_80565034;
     boneMatrix = lbl_804DAC48;
     matrixCount = 0xB;
@@ -522,7 +522,7 @@ void fn_802DA1F4(int arg0, void *arg1, int arg2) {
         boneMatrix[23] = oneValue;
         boneMatrix += 24;
     }
-    oneValue = lbl_80565030;
+    oneValue = floatOne;
     zeroValue = lbl_80565034;
     tailMatrix = lbl_804DB434;
     *tailMatrix++ = oneValue;
@@ -779,7 +779,7 @@ struct StackAllocRecord *fn_802DA80C(int index, void *data, int count) {
 #pragma use_lmw_stmw reset
 #pragma scheduling on
 
-extern float lbl_80565030;
+extern float floatOne;
 extern void Abend_Panic(char *, ...);
 extern int memcpy(void *, const void *, unsigned int);
 extern char lbl_80346798[];
