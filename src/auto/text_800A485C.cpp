@@ -1341,7 +1341,7 @@ extern "C" s32 VFipdm_disk_convert_block_into_sector(void *device, u32 block, u3
     return result;
 }
 
-extern "C" int fn_800A499C(const char *, int, int);
+extern "C" int vfMemset(const char *, int, int);
 
 static inline s32 fn_800ACDF8LookupPage(void *arg0, s32 arg1, void **arg2, s32 *arg3) {
     typedef s32 (*LookupCall)(void *, s32, void **, s32 *);
@@ -1352,14 +1352,14 @@ static inline s32 fn_800ACDF8LookupPage(void *arg0, s32 arg1, void **arg2, s32 *
 static inline s32 fn_800ACDF8ClearPage(void *arg0, s32 arg1) {
     typedef s32 (*ClearCall)(void *, s32);
     typedef s32 (*ClearSymbol)(const char *, int, int);
-    return ((ClearCall)(ClearSymbol)fn_800A499C)(arg0, arg1);
+    return ((ClearCall)(ClearSymbol)vfMemset)(arg0, arg1);
 }
 extern "C" u8 resourceManagerState[];
 extern "C" u8 resourceLoadBuffer[];
 /* Initialize the global resource-manager state: zero its 0xA2C-byte state
  * buffer resourceManagerState with a memset-style clear, then report success. */
 extern "C" int fn_800A6048(void) {
-    fn_800A499C((const char *)&resourceManagerState, 0, 0xA2C);
+    vfMemset((const char *)&resourceManagerState, 0, 0xA2C);
     return 0;
 }
 
@@ -3123,7 +3123,7 @@ extern "C" s32 VFiPFCACHE_InitCaches(void *context) {
     cacheHeader->flags &= ~4U;
 
     s32 totalPages = (s32)cacheHeader->count + (s32)cacheHeader->extra;
-    fn_800A499C((const char *)*(void **)((u8 *)context + 0x1638), 0, totalPages << 9);
+    vfMemset((const char *)*(void **)((u8 *)context + 0x1638), 0, totalPages << 9);
 
     s32 result = fn_800A7774(context, (u8 *)context + 0x1630,
                              *(void **)((u8 *)context + 0x162C),
@@ -4410,7 +4410,7 @@ extern "C" s32 vfFinishFormat(void *arg0) {
         if (result != 0)
             return result;
 
-        fn_800A499C((const char *)*(void **)((u8 *)sp10 + 8), 0, *(u16 *)arg0);
+        vfMemset((const char *)*(void **)((u8 *)sp10 + 8), 0, *(u16 *)arg0);
         var_r30 = *(u32 *)((u8 *)arg0 + 0x2C);
         while (var_r30 < *(u32 *)((u8 *)arg0 + 0x30)) {
             result = ((ReadData)VFiPFCACHE_WriteData)((s32)arg0,
@@ -4614,7 +4614,7 @@ extern "C" s32 VFiPFENT_ITER_seek(void *iter, s32 grow) {
                 result = ((ClaimPage)fn_800A8D08)(it->volume, -1, &page, &pageCached);
                 if (result != 0)
                     return result;
-                fn_800A499C((const char *)VF_PAGE_DATA(page), 0, VF_VOL_SECTOR_SIZE(it->volume));
+                vfMemset((const char *)VF_PAGE_DATA(page), 0, VF_VOL_SECTOR_SIZE(it->volume));
                 for (i = 0; i < VF_VOL_SECTORS_PER_CLUSTER(it->volume); i++) {
                     void *volume = it->volume;
                     result = ((WriteSector)VFiPFCACHE_WriteData)(volume, (s32)VF_PAGE_DATA(page), it->sector + i, 0, VF_VOL_SECTOR_SIZE(volume), &bytesWritten, 0);
@@ -5738,7 +5738,7 @@ test:
 extern s32 fn_800A8D08(void *, s32, void **, s32 *);
 extern s32 readVolumeData(void *, s32, s32, s32, u16, u32 *, s32);
 extern s32 VFiPFCACHE_WriteData(void *, s32, s32, s32, u16, u32 *, s32);
-extern s32 fn_800A499C(s32, s32);
+extern s32 vfMemset(s32, s32);
 #pragma push
 #pragma opt_strength_reduction off
 extern "C" s32 fn_800ACDF8(void *arg0, s32 arg1)
@@ -5761,7 +5761,7 @@ extern "C" s32 fn_800ACDF8(void *arg0, s32 arg1)
     {
       break;
     }
-    fn_800A499C(*((s32 *) (((u8 *) sp10) + 8)), arg1 * 0);
+    vfMemset(*((s32 *) (((u8 *) sp10) + 8)), arg1 * 0);
     if ((VFiPFCACHE_WriteData(arg0, *((s32 *) (((u8 *) sp10) + 8)), base + i, 0, *((u16 *) arg0), &sp8, 1) != 0) || (sp8 != (*((u16 *) arg0))))
     {
       break;
@@ -7174,7 +7174,7 @@ static inline s32 FatSetEndMark(void *ctx, s32 idx, u32 value) {
     u32 entryValue;
     result = ((s32 (*)(void *, s32, void **, s32 *))fn_800A8C90)(volume, -1, &fatPage, &ignoredOut);
     if (result != 0) return result;
-    fn_800A499C((const char *)*(void **)((u8 *)fatPage + 8), 0, *(u16 *)volume);
+    vfMemset((const char *)*(void **)((u8 *)fatPage + 8), 0, *(u16 *)volume);
     sector = *(u16 *)((u8 *)volume + 2);
     while (sector < *(u32 *)((u8 *)volume + 0x2C)) {
         result = ((s32 (*)(void *, s32, u32))VFiPFCACHE_WriteFATSectorAndFreeIfNeeded)(volume, *(s32 *)((u8 *)fatPage + 8), sector);
@@ -7276,7 +7276,7 @@ extern "C" s32 vfClearRootDirectory(void *volume) {
     if (result != 0) return result;
     result = ((AcquirePage)(s32 (*)(s32, void **, s32 *, s32, s32 *))fn_800A8D08)(volume, -1, &page, &pageIndex);
     if (result != 0) return result;
-    fn_800A499C((const char *)VF_PAGE_DATA(page), 0, VF_VOL_SECTOR_SIZE(volume));
+    vfMemset((const char *)VF_PAGE_DATA(page), 0, VF_VOL_SECTOR_SIZE(volume));
     sector = VF_VOL_DATA_START(volume) + ((*(s32 *)((u8 *)volume + 0x10) - VF_FAT_FIRST_CLUSTER) << VF_VOL_CLUSTER_SHIFT(volume));
     for (i = 0; (u32)i < VF_VOL_SECTORS_PER_CLUSTER(volume); i++) {
         result = ((s32 (*)(s32, void *, s32, u16, u32, u32 *, u32))VFiPFCACHE_WriteData)((s32)volume, VF_PAGE_DATA(page), sector + i, 0, VF_VOL_SECTOR_SIZE(volume), &written, 0);
@@ -8395,7 +8395,7 @@ extern "C" s32 fn_800B0DEC(void *arg0, s32 arg1, u32 arg2, s32 *arg3, s32 arg4) 
         ((s32 (*)(void *, void *, s32, s32))fn_800AF530)(freeStream + 4, 0, (s32)VF_ENTRY_VOLUME(entry), (s32)(freeStream + 0x270));
         if (VF_VOL_CHAIN_FLAGS(volume) & 1) {
             VF_CHAIN_TABLE(freeStream + 4) = (u32 *)(VF_VOL_CHAIN_POOL(volume) + freeIndex * VF_VOL_CHAIN_WORDS(volume) * 4);
-            fn_800A499C((const char *)VF_CHAIN_TABLE(freeStream + 4), 0, VF_VOL_CHAIN_WORDS(volume) * 4);
+            vfMemset((const char *)VF_CHAIN_TABLE(freeStream + 4), 0, VF_VOL_CHAIN_WORDS(volume) * 4);
             VF_CHAIN_PAGES(freeStream + 4) = VF_VOL_CHAIN_WORDS(volume);
             VF_CHAIN_PAGE_SIZE(freeStream + 4) = VF_VOL_CHAIN_PAGE_SIZE(volume);
             VF_CHAIN_PAGE_POS(freeStream + 4) = zero;
@@ -11303,7 +11303,7 @@ extern "C" s32 fn_800B5CB4(u32 arg0, void *arg1) {
 
     record = (u8 *)lbl_803D2140 + 0xA0;
     for (i = 0; i < 0x1A; i++, record += 0x1FC8)
-        fn_800A499C((const char *)record, 0, 0x1FC8);
+        vfMemset((const char *)record, 0, 0x1FC8);
 
     fn_800B7710((u8 *)lbl_803D2140 + 0x64);
     __AXDSPInitCallback_800B7860();
@@ -11722,7 +11722,7 @@ extern "C" s32 fn_800A53F8(void *);
     }
     slot->unk38 = -1;
     slot->unk3C = -1;
-    fn_800A499C((const char *)slot, 0, VF_VOLUME_SIZE);
+    vfMemset((const char *)slot, 0, VF_VOLUME_SIZE);
     device = driver->device;
     slot->device = device;
     slot->letter = (s16)slot_index + VF_FIRST_LETTER;
@@ -12799,7 +12799,7 @@ done:
      * FS info sector for FAT32), then clears the rest of the file, closing and
      * deleting it on any write error. */
     if((result=createOrOpenNandFile())!=0)return result;
-    fn_800A499C((const char*)bootSector,0,0x200); clusterCount=0;
+    vfMemset((const char*)bootSector,0,0x200); clusterCount=0;
     buildFATBootSector(fileState,bootSector,&fatType,0);
     if(fatType!=fn_800B8520(bootSector,&clusterCount))buildFATBootSector(fileState,bootSector,&fatType,clusterCount);
     result=NANDWrite((u8*)fileState+0x58,bootSector,0x200);
@@ -12810,7 +12810,7 @@ done:
         if(result<0){NANDClose((u8*)fileState+0x58);NANDDelete((u8*)fileState+4);return result;}
         bytesRemaining-=0x200;
     }
-    fn_800A499C((const char*)zeroSector,0,0x200);
+    vfMemset((const char*)zeroSector,0,0x200);
     while(bytesRemaining>=0x200){
         result=NANDWrite((u8*)fileState+0x58,zeroSector,0x200);
         if(result<0){NANDClose((u8*)fileState+0x58);NANDDelete((u8*)fileState+4);return result;}
@@ -12831,7 +12831,7 @@ done:
     extern s32 NANDGetType(void*);
     extern s32 NANDOpen(void*,void*,s32);
     extern s32 NANDPrivateCreateDir(void*,s32,s32);
-    extern s32 fn_800A499C(void*,s32,s32);
+    extern s32 vfMemset(void*,s32,s32);
     extern s32 fn_800A4AD0(void*,void*);
     extern s32 lbl_80559244;
     extern s32 lbl_80559240;
@@ -12844,7 +12844,7 @@ done:
 
     if (*(u32*)((u8*)ctx + 0xE4) & 4) return 0;
     srcByte = (u8*)ctx + 4;
-    fn_800A499C(filePath, 0, 0x10);
+    vfMemset(filePath, 0, 0x10);
     dstByte = filePath;
 
 loop:
@@ -12879,7 +12879,7 @@ loop:
         return result;
 valid:
         srcByte++;
-        fn_800A499C(filePath, 0, 0x10);
+        vfMemset(filePath, 0, 0x10);
         dstByte = filePath;
         part = 0;
         goto copy;
@@ -12989,7 +12989,7 @@ s32 fn_800B8520(void *bootSector, u32 *clusterCountOut) {
 
 extern "C" s32 fn_800B865C(u8 *buffer) {
     /* Zero a 0x200-byte buffer, then stamp alignment-aware signature words at the header and trailer. */
-    fn_800A499C((const char *)buffer, 0, 0x200);
+    vfMemset((const char *)buffer, 0, 0x200);
     if ((u32)buffer & 3) {
         buffer[0] = 0x52; buffer[1] = 0x52; buffer[2] = 0x61; buffer[3] = 0x41;
     } else *(u32 *)buffer = 0x52526141;
@@ -13028,7 +13028,7 @@ extern "C" s32 buildFATBootSector(void *fileState, u8 *bootSector, s32 *fatType,
         fatSize = ((dataSectors << 2) + 0x1FF) >> 9;
     }
 
-    fn_800A499C((const char *)bootSector, 0, 0x200);
+    vfMemset((const char *)bootSector, 0, 0x200);
 
     bootSector[0] = 0xEB;
     bootSector[2] = 0x90;
@@ -13450,7 +13450,7 @@ extern "C" s32 fn_800B92A8(s32 fileId) {
         slot = (u8 *)lbl_80405D58 + slotIndex * 0xF0;
         if (*(u32 *)slot == (u32)fileId) {
             nandCloseResult = NANDClose(slot + 0x58);
-            fn_800A499C((const char *)slot, 0, 0xF0);
+            vfMemset((const char *)slot, 0, 0xF0);
             break;
         }
     }
@@ -13525,7 +13525,7 @@ extern "C" s32 fn_800B94EC(s32 arg0, s32 arg1) {
     if ((u32)fn_800A4A8C(arg0) >= 0x4C)
         return -0x14;
     if (lbl_8055DD28 == 0) {
-        fn_800A499C((const char *)(base + 0x40), 0, 0x1590);
+        vfMemset((const char *)(base + 0x40), 0, 0x1590);
         volatile u32 *control = (volatile u32 *)(base + 0x15D0);
         initCount = lbl_8055DD28 + 1;
         *(volatile u32 *)&lbl_8055DD28 = initCount;
@@ -13898,7 +13898,7 @@ extern "C" s32 fn_800BB3F4(s32);
     } else {
         if (!(*(volatile u32 *)VFiPFSD_state & 4)) {
             *(s32 *)(VFiPFSD_state + 4) = 0x200;
-            fn_800A499C((const char *)lbl_80407320, 0, 0x28);
+            vfMemset((const char *)lbl_80407320, 0, 0x28);
             if (IPC_initHeap() != 0) {
                 OSReport(errorMessages + 0xBC);
                 return 0x15;
@@ -13970,7 +13970,7 @@ extern "C" s32 initSdCardDevice(s32 doInit) {
         OSReport(logBase + 0x1E4);
         return 0x15;
     }
-    fn_800A499C((const char *)ioctlBuffer, 0, 0x10);
+    vfMemset((const char *)ioctlBuffer, 0, 0x10);
     if (fn_800BBEA4(*(IosDevice **)(VFiPFSD_state + 8), 0xA, ioctlBuffer, 0x10) != 0) {
         OSReport(logBase + 0x214);
         return 0x15;
@@ -14397,7 +14397,7 @@ extern "C" s32 fn_800BA874(u32 *outSize, u16 *outBlockSize) {
     u32 size;
     s32 result;
 
-    fn_800A499C((const char *)info, 0, 0x10);
+    vfMemset((const char *)info, 0, 0x10);
     result = fn_800BBEA4((IosDevice *)M2C_FIELD(VFiPFSD_state, void **, 8), 9, (s32 *)info, 0x10);
     if (result != 0) {
         OSReport(lbl_8031B7F8);
@@ -26630,7 +26630,7 @@ void* VFipf_memcpy(void* dst, void* src, u32 length) {
 #pragma optimize_for_size reset
 
 #pragma optimize_for_size on
-extern "C" int fn_800A499C(const char *dstArg, int fill, int count) {
+extern "C" int vfMemset(const char *dstArg, int fill, int count) {
     u32 words;
     
     u8 *dst;
@@ -27989,7 +27989,7 @@ extern "C" s32 VFiPFENT_searchEmptyTailSFN(void *arg0, u32 firstIndex, void *tem
     u32 *dst = iter.sub;
     u32 a, b;
 
-    fn_800A499C((const char *)bitmap, 0, *(u32 *)((u8 *)context + 0x1F74) * 4);
+    vfMemset((const char *)bitmap, 0, *(u32 *)((u8 *)context + 0x1F74) * 4);
     b = ((u32 *)arg0)[0]; a = ((u32 *)arg0)[1]; dst[0] = b; dst[1] = a;
     a = ((u32 *)arg0)[2]; b = ((u32 *)arg0)[3]; dst[2] = a; dst[3] = b;
     a = ((u32 *)arg0)[4]; b = ((u32 *)arg0)[5]; dst[4] = a; dst[5] = b;
