@@ -1805,7 +1805,7 @@ void CarUIModel_setupScreen(struct CarUIModelRec *model) {
      * matrix.  Then the four "GC: CarUIModel is clearing screen ..." debug
      * reports, each printed only the first time through, and the full-screen
      * viewport (0, 0, screen width, screen height) the car is drawn into. */
-    extern unsigned char sCurrentUiView, lbl_8055F344, lbl_8055F345, lbl_8055F346, lbl_8055F347;
+    extern unsigned char sCurrentUiView, sClearScreenMsgPrinted, lbl_8055F345, lbl_8055F346, lbl_8055F347;
     extern char lbl_803447C0[], lbl_8055C1D0;
     extern int lbl_8055CFF0, lbl_8055CFF4;
     extern void fn_80253004(s32, void *);
@@ -1837,7 +1837,7 @@ void CarUIModel_setupScreen(struct CarUIModelRec *model) {
     fn_80203E88((void *)model->modelMtx, frame.pos, 0); /* the callee takes no arguments */
     /* printf("%s", ...), once per message: the car preview is what clears the
      * screen here, as the text below lbl_80344A48 explains. */
-    if (!lbl_8055F344) { lbl_8055F344 = 1; fn_802E30C8(&lbl_8055C1D0, strings + 0x314 /* "GC: CarUIModel is clearing screen" */); }
+    if (!sClearScreenMsgPrinted) { sClearScreenMsgPrinted = 1; fn_802E30C8(&lbl_8055C1D0, strings + 0x314 /* "GC: CarUIModel is clearing screen" */); }
     if (!lbl_8055F345) { lbl_8055F345 = 1; fn_802E30C8(&lbl_8055C1D0, strings + 0x338 /* "GC: because this screen has no background right now." */); }
     if (!lbl_8055F346) { lbl_8055F346 = 1; fn_802E30C8(&lbl_8055C1D0, strings + 0x36C /* "GC: and the GC envmap stomps the backbuffer." */); }
     if (!lbl_8055F347) { lbl_8055F347 = 1; fn_802E30C8(&lbl_8055C1D0, strings + 0x398 /* "GC: so no one is actually clearing the backbuffer besides me" */); }
