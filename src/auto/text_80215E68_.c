@@ -69,7 +69,7 @@ extern void fn_80218464();
 extern u32 lbl_8055EF98;
 extern char lbl_8055EF99;
 __declspec(section ".data") extern f32 lbl_80558DC4;
-extern u32 lbl_8055EF80;
+extern u32 sPointerScreenX;
 extern u32 lbl_8055EF84;
 
 
@@ -199,7 +199,7 @@ extern void fn_80230B5C(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(f32, f32, f32);
 extern void gxDrawPictureAt(s32, s32, f32, f32, f32);
-extern u32 lbl_8055EF80;
+extern u32 sPointerScreenX;
 extern u32 lbl_8055EF84;
 extern f32 lbl_80563458;
 extern f64 lbl_80563460;
@@ -234,7 +234,7 @@ s32 fn_802160AC(void)
   setCameraProjection(lbl_80563468, lbl_8056346C, lbl_80563470);
   fn_80230B5C(scratch);
   DrawList_loadMatrix(scratch);
-  a = (f32)(lbl_8055EF80 ^ 0x80000000u);
+  a = (f32)(sPointerScreenX ^ 0x80000000u);
   a -= lbl_80563474;
   b = (f32)(lbl_8055EF84 ^ 0x80000000u);
   new_var = &a;
@@ -340,7 +340,7 @@ s32 processUiInput(void) {
     if (fn_80127A50(event)) {
         s32 x = (s32)((lbl_8056347C * (f32)event[1]) / (f32)sScreenWidth);
         s32 y = (s32)((lbl_80563480 * (f32)event[2]) / (f32)sScreenHeight);
-        lbl_8055EF80 = x;
+        sPointerScreenX = x;
         lbl_8055EF84 = y;
         if (lbl_8055EF88) {
             switch (event[0]) {
@@ -556,7 +556,7 @@ s32 fn_802168F0(void *arg0) {
     else fn_8023660C();
     fn_802D3E9C(0);
     *(u8 *)&lbl_8055EF98 = 1;
-    fn_80127A84(&lbl_8055EF80, &lbl_8055EF84, &sp8);
+    fn_80127A84(&sPointerScreenX, &lbl_8055EF84, &sp8);
     prev = lbl_8055EF88;
     sp[0] = lbl_80563458;
     lbl_8055EF88 = arg0;
@@ -567,7 +567,7 @@ s32 fn_802168F0(void *arg0) {
     fn_801282E8();
     lbl_8055EF70 = 0;
     if (prev != 0) lbl_8055EF74 = 0;
-    fn_80217734(lbl_8055EF88, lbl_8055EF80, lbl_8055EF84);
+    fn_80217734(lbl_8055EF88, sPointerScreenX, lbl_8055EF84);
     fn_80211F64();
     fn_80211F64();
     f2 = sp[0] > lbl_80563484 ? sp[0] : lbl_80563484;
@@ -639,7 +639,7 @@ s32 fn_802168F0(void *arg0) {
     fn_802173F8(arg0);
     lbl_8055EF88 = prev;
     if (prev != 0) {
-        fn_80217734(prev, lbl_8055EF80, lbl_8055EF84);
+        fn_80217734(prev, sPointerScreenX, lbl_8055EF84);
         if (*(u8 *)((u8 *)arg0 + 0xDE4) == 0) fn_80217478(lbl_8055EF88);
     }
     fn_80236848();
