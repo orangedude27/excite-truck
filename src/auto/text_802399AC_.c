@@ -747,12 +747,12 @@ void *fn_8023AA2C(register void *obj, register s32 value, register s32 firstItem
   return obj;
 }
 #pragma pop
-__declspec(section ".data") extern s32 lbl_803412B8;
+__declspec(section ".data") extern s32 sVideoListCustomAllocTag;
 __declspec(section ".data") extern s32 lbl_803412C8;
 extern s32 loadFontTexture(s32 *);
 #pragma push
 #pragma small_data off
-extern s32 lbl_803412B8;
+extern s32 sVideoListCustomAllocTag;
 extern s32 lbl_803412C8;
 #pragma push
 #pragma small_data off
@@ -771,7 +771,7 @@ void *constructVideoListCustom(register void *arg0, register s32 arg1, register 
         (*(s32 *)((char *)arg0 + 0x1C))++;
     } while (va_arg(ap, s32) != 0);
     va_end(ap);
-    *(s32 **)((char *)arg0 + 0x18) = operatorNewArray(*(s32 *)((char *)arg0 + 0x1C) * 4, &lbl_803412B8);
+    *(s32 **)((char *)arg0 + 0x18) = operatorNewArray(*(s32 *)((char *)arg0 + 0x1C) * 4, &sVideoListCustomAllocTag);
     va_start(ap, arg2);
     offset = 0;
     do {
