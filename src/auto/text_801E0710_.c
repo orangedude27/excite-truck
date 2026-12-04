@@ -604,7 +604,7 @@ void fn_801E1250(s32 arg0, s8 arg1) {
     if (arg0 == *(s32 *)(p + 0xC)) *(p + 0x10) = arg1;
     if (arg0 == *(s32 *)(p + 0x24)) *(p + 0x28) = arg1;
 }
-#pragma pop
+
 
 
 extern s32 fn_801E85B4(void);
