@@ -3350,55 +3350,63 @@ extern f32 fn_801495D4(s32);
  * oscillation. Eligibility comes from the per-slot state record (mode at +4, float at
  * +0x1C) plus the entry's own zero/enable flags. */
 extern "C" void updatePlayerLightColors(void *managerArg) {
-    struct Dummy {
-        virtual void slot0();
-        virtual void slot1();
-        virtual void slot2();
-        virtual void slot3();
-        virtual void slot4();
-        virtual void slot5();
-        virtual s32 isSlotActive(s32);
-    };
-    void *manager = managerArg;
-    s32 stateRecord;
-    s32 applyColor;
-    register void *entry;
-    void *colorRecordB;
-    void *colorRecordA;
-    s32 entryOffset;
-    s32 slotIndex;
-    s32 entryIndex;
-    f32 blend;
+ struct ManagerVTable {
+     virtual void slot0();
+     virtual void slot1();
+     virtual void slot2();
+     virtual void slot3();
+     virtual void slot4();
+     virtual void slot5();
+     virtual s32 isSlotActive(s32);  /* virtual index 6: vtable offset 0x20 */
+ };
+ /* Animate the manager's light entries for the current player's slot: when the
+    player's 0xC0-byte state entry (manager + carIndex*0xC0 + 0x9E4) allows it
+    (mode word at +4: 0 = never, 1 = always, otherwise the float at +0x1C must
+    be within float-epsilon of 1.0), each entry whose blend float (+0x34) is
+    still near zero and whose enable byte (+0xCC) is set gets its light colour
+    replaced by a blend of the entry's two stored colour records (fn_801538E4),
+    driven by the shared frame-counter sine oscillation of period 0x40
+    (fn_80149650) and applied through fn_80151C98. */
+ void *manager = managerArg;
+ s32 stateEntry;
+ s32 animateColors;
+ register void *entry;
+ void *colorRecordB;
+ void *colorRecordA;
+ s32 entryOffset;
+ s32 carIndex;
+ s32 entryIndex;
+ f32 blend;
 
-    fn_801E85B4();
-    slotIndex = ((s32 (*)(void))GetPlayerCarIndex)();
-    if (((struct Dummy *)manager)->isSlotActive(slotIndex) == 0) goto done;
-    stateRecord = (s32)manager + slotIndex * 0xC0 + 0x9E4;
-    if (!stateRecord) goto done;
-    if (*(s32 *)(stateRecord + 4) == 0) {
-        applyColor = 0;
-    } else if (*(s32 *)(stateRecord + 4) == 1) {
-        applyColor = 1;
-    } else {
-        applyColor = (f32)__fabs((f64)(*(f32 *)(stateRecord + 0x1C) - lbl_8056164C)) <= lbl_80558DC4[0];
-    }
-    entryIndex = 0;
-    entryOffset = 0;
-    while (entryIndex < *(s32 *)((s32)manager + 0x18)) {
-        entry = *(void **)(*(s32 *)((s32)manager + 0x14) + entryOffset);
-        blend = *(f32 *)((u8 *)entry + 0x34);
-        if (fn_80141F7C(blend) != 0 && applyColor != 0 && ((u8 *)entry)[0xCC] != 0) {
-            blend = ((f32 (*)(void))fn_80149650)();
-            colorRecordA = fn_801538E4(entry);
-            colorRecordB = fn_801538E4(entry);
-            fn_80151C98(entry, fn_801537CC(*(s32 *)((char *)colorRecordB + 4), *(s32 *)colorRecordA, blend));
-        }
-        entryOffset += 4;
-        entryIndex += 1;
-    }
+ fn_801E85B4();  /* leaves CurrentPlayerIndex in r3 for GetPlayerCarIndex */
+ carIndex = ((s32 (*)(void))GetPlayerCarIndex)();
+ if (((struct ManagerVTable *)manager)->isSlotActive(carIndex) == 0) goto done;
+ stateEntry = (s32)manager + carIndex * 0xC0 + 0x9E4;
+ if (!stateEntry) goto done;
+ if (*(s32 *)(stateEntry + 4) == 0) {
+     animateColors = 0;
+ } else if (*(s32 *)(stateEntry + 4) == 1) {
+     animateColors = 1;
+ } else {
+     animateColors = (f32)__fabs((f64)(*(f32 *)(stateEntry + 0x1C) - lbl_8056164C)) <= lbl_80558DC4[0];
+ }
+ entryIndex = 0;
+ entryOffset = 0;
+ while (entryIndex < *(s32 *)((s32)manager + 0x18)) {
+     entry = *(void **)(*(s32 *)((s32)manager + 0x14) + entryOffset);
+     blend = *(f32 *)((u8 *)entry + 0x34);
+     if (fn_80141F7C(blend) != 0 && animateColors != 0 && ((u8 *)entry)[0xCC] != 0) {
+         blend = ((f32 (*)(void))fn_80149650)();
+         colorRecordA = fn_801538E4(entry);
+         colorRecordB = fn_801538E4(entry);
+         fn_80151C98(entry, fn_801537CC(*(s32 *)((char *)colorRecordB + 4), *(s32 *)colorRecordA, blend));
+     }
+     entryOffset += 4;
+     entryIndex += 1;
+ }
 done:
-    fn_80167844();
-    fn_8016A438();
+ fn_80167844();
+ fn_8016A438();
 }
 
 #pragma cplusplus off
