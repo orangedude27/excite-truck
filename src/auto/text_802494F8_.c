@@ -957,7 +957,7 @@ extern int stricmp(const char *, const char *);
 extern void *memset(void *, int, unsigned int);
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-void *buildArchiveEntryList(void *archiveList, void *archiveRoot, int unused) {
+/* Build the sorted unique archive entry list: for each 0x18-byte entry of archiveRoot, append (name, flag) when the name is new, then qsort the 8-byte entries with CompareArchiveEntryByName and clear the scratch area. */ void *buildArchiveEntryList(void *archiveList, void *archiveRoot, int unused) {
     /* Build sorted unique archive entry list from archiveRoot into archiveList. */
     typedef struct ArchiveEntry {
         char pad0[0xC];
