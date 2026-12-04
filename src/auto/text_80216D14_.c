@@ -563,7 +563,7 @@ void fn_80218E08(void *arg0, int arg1);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma cplusplus on
-/* Key input for a UI menu group: fn_802164D8 hands this the code fn_802E46F0 read
+/* Key input for a UI menu group: processUiInput hands this the code fn_802E46F0 read
    from the keyboard.  It clears the UI key-sound flag, and while the pointer is
    not held down on a widget asks the widget the menu is on - then every other
    widget that is shown (or whose off timer has run down) and enabled - whether it

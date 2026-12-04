@@ -41,7 +41,7 @@ extern s32 fn_80230DA0(void);
 extern s32 DrawList_shutdown(void);
 extern s32 fn_802C2B48(void);
 extern s32 fn_80211F64(void);
-extern s32 fn_802164D8(void);
+extern s32 processUiInput(void);
 extern s32 fn_80129AFC(void);
 extern void fn_80218370(void *);
 extern s32 fn_802E97B4(void);
@@ -333,7 +333,7 @@ extern void fn_80217590(void *,s32,s32), fn_802176D4(void *,s32,s32), fn_8021749
 extern void fn_80217834(void *), fn_80217854(void *);
 extern s32 fn_802E47B8(void), fn_802E46F0(void);
 extern void fn_80217874(void *,u16);
-s32 fn_802164D8(void) {
+s32 processUiInput(void) {
     s32 event[6];
 
     /* Poll pointer events, scale to screen coords, dispatch to active UI object, then handle key input. */
@@ -367,7 +367,7 @@ void fn_8021662C(void) {
     s32 savedFrameState = lbl_8055EF78;
     fn_80211F64();
     if (lbl_8055EF90 != NULL) lbl_8055EF90();
-    fn_802164D8();
+    processUiInput();
     if (lbl_8055EF88 != 0) fn_80129AFC();
     fn_802161CC(0);
     if (lbl_8055EF88 != 0) {
