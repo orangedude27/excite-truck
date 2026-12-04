@@ -358,7 +358,7 @@ void *fn_801D4B34(void *object) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void *fn_801D4B60(void *arg0, int arg1) {
+extern "C" void *destroyActionSequence(void *arg0, int arg1) {
     extern char ActionSequenceVtable[], sUnloadSequenceName[];
     struct Ref { virtual void release(int); };
     struct ResetFields { char pad[0x30]; int buffer; int count; int capacity; };
