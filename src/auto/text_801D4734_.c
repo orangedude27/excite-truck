@@ -3795,8 +3795,7 @@ int fn_801D873C(int object) {
  * every target of the +0x24 list - each target gets the override its record
  * holds with it - and mark the action applied; once "holdTime" seconds more have
  * gone by, give every target the surface type its record saved with the
- * override cleared again and put the action back to idle.
- * Proposed name: SurfaceChangeAse_update */
+    * override cleared again and put the action back to idle. */
 extern "C" void updateSurfaceChangeAse(void *arg0) {
     /* A target of the action; the two leading virtual slots are the destructor
      * pair, so the effect's two entries are the 6th (surface type) and the 9th
