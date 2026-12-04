@@ -1244,7 +1244,7 @@ s32 fn_802A6944(s32 arg0, s32 arg1, s32 arg2) {
         0xC,
         arg1);
     object[2] = arg1;
-    object[3] = RegisterTextureByName((void *)lbl_8055CBC0, 0);
+    object[3] = fn_802CAC28((void *)lbl_8055CBC0, 0);
     object[4] = arg2;
     fn_802A6A44(object);
     return arg0;
@@ -1454,12 +1454,8 @@ extern f32 lbl_805648B0;
 extern f32 lbl_805648C0;
 #pragma scheduling invalid_target
 void fn_802A6F70(void *arg0, void *arg1) {
-    volatile f32 sp1C;
-    volatile f32 sp18;
-    volatile f32 sp14;
-    volatile f32 sp10;
-    volatile f32 spC;
-    volatile f32 sp8;
+    V3A70E4 offsetVec;
+    V3A70E4 pointVec;
     f32 divisor;
     f32 dt;
     f32 speed;
@@ -1470,71 +1466,41 @@ void fn_802A6F70(void *arg0, void *arg1) {
     f32 xBase;
     f32 yBase;
     f32 zBase;
-    f32 xOffset;
-    f32 yOffset;
-    f32 zOffset;
-    f32 pointX;
-    f32 pointY;
-    f32 pointZ;
     f32 radiusBase;
+    u8 *out;
     s32 offset;
     s32 count;
-    u8 *out;
-    double ddx;
-    double ddy;
-    double ddz;
-    f32 rx;
-    f32 ry;
-    f32 rz;
     divisor = fn_802C9A50();
     dt = *(f32 *)((u8 *)arg0 + 0x14);
     speed = dt / divisor;
     scale = lbl_805648C0 * fn_802A4AD4();
-    count = 0;
-    xVelocity = *(f32 *)((u8 *)arg0 + 0x38) * scale;
     offset = 0;
+    xVelocity = *(f32 *)((u8 *)arg0 + 0x38) * scale;
+    count = 0;
     xBase = *(f32 *)((u8 *)arg1 + 0);
     yVelocity = *(f32 *)((u8 *)arg0 + 0x3C) * scale;
     yBase = *(f32 *)((u8 *)arg1 + 4);
     zVelocity = *(f32 *)((u8 *)arg0 + 0x40) * scale;
-    xOffset = xBase + xVelocity;
+    offsetVec.x = xBase + xVelocity;
     zBase = *(f32 *)((u8 *)arg1 + 8);
-    yOffset = yBase + yVelocity;
+    offsetVec.y = yBase + yVelocity;
     out = *(u8 **)arg0;
-    zOffset = zBase + zVelocity;
-    ddx = xOffset;
-    ddy = yOffset;
-    ddz = zOffset;
-    rx = (f32)ddx;
-    ry = (f32)ddy;
-    rz = (f32)ddz;
-    sp14 = xOffset;
-    sp18 = yOffset;
-    sp1C = zOffset;
+    offsetVec.z = zBase + zVelocity;
     radiusBase = lbl_805648B0;
     goto check;
 loop:
-    {
-        u8 *pointBase = *(u8 **)arg0;
-        pointX = *(f32 *)(pointBase + offset);
-        pointZ = *(f32 *)(pointBase + offset + 8);
-        pointY = *(f32 *)(pointBase + offset + 4);
-        pointX += rx;
-        pointZ += rz;
-        pointY += ry;
-    }
-    sp8 = pointX;
-    spC = pointY;
-    sp10 = pointZ;
-    if (pointZ > *(f32 *)((u8 *)arg0 + 0x18) &&
-        pointZ < *(f32 *)((u8 *)arg0 + 0x1C) &&
-        pointX * pointX < (radiusBase + pointZ * speed) *
-            (radiusBase + pointZ * speed) &&
-        pointY * pointY < (radiusBase + pointZ * dt) *
-            (radiusBase + pointZ * dt)) {
-        *(f32 *)(out + 0) = pointX;
-        *(f32 *)(out + 4) = pointY;
-        *(f32 *)(out + 8) = pointZ;
+    pointVec.x = *(f32 *)(offset + *(u8 **)arg0) + offsetVec.x;
+    pointVec.y = *(f32 *)(offset + *(u8 **)arg0 + 4) + offsetVec.y;
+    pointVec.z = *(f32 *)(offset + *(u8 **)arg0 + 8) + offsetVec.z;
+    if (pointVec.z > *(f32 *)((u8 *)arg0 + 0x18) &&
+        pointVec.z < *(f32 *)((u8 *)arg0 + 0x1C) &&
+        pointVec.x * pointVec.x < (radiusBase + pointVec.z * speed) *
+            (radiusBase + pointVec.z * speed) &&
+        pointVec.y * pointVec.y < (radiusBase + pointVec.z * dt) *
+            (radiusBase + pointVec.z * dt)) {
+        *(f32 *)(out + 0) = pointVec.x;
+        *(f32 *)(out + 4) = pointVec.y;
+        *(f32 *)(out + 8) = pointVec.z;
         out += 0xC;
     }
     offset += 0xC;
