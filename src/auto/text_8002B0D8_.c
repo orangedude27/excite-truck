@@ -1392,32 +1392,23 @@ double floor(double x) {
 }
 
 double frexp(double x, int *eptr) {
-    union { double d; unsigned int i[2]; } u;
-    int highWord;
-    int absHigh;
-    int lowWord;
-
-    u.d = x;
-    highWord = u.i[0];
-    absHigh = highWord & 0x7fffffff;
-    lowWord = u.i[1];
+    int hx, ix, lx;
+    hx = __HI(x);
+    ix = 0x7fffffff & hx;
+    lx = __LO(x);
     *eptr = 0;
-    if (absHigh < 0x7ff00000) {
-        if ((absHigh | lowWord) == 0)
-            return x;
-        if (absHigh < 0x00100000) {
-            double scale = lbl_80560A98;
-            double y;
-            *(volatile int *)eptr = -54;
-            y = x * scale;
-            u.d = y;
-            highWord = u.i[0];
-            absHigh = highWord & 0x7fffffff;
-        }
-        *eptr += (absHigh >> 20) - 0x3fe;
-        u.i[0] = (highWord & 0x800fffff) | 0x3fe00000;
-        return u.d;
+    if (ix >= 0x7ff00000 || ((ix | lx) == 0))
+        return x;
+    if (ix < 0x00100000) {
+        const double two54 = 1.8014398509481984e16;
+        *eptr = -54;
+        x *= two54;
+        hx = __HI(x);
+        ix = hx & 0x7fffffff;
     }
+    *eptr += (ix >> 20) - 1022;
+    hx = (hx & 0x800fffff) | 0x3fe00000;
+    __HI(x) = hx;
     return x;
 }
 
