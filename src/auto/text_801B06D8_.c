@@ -31,7 +31,7 @@ extern f32 lbl_80562610;
 extern void *memset(void *, int, unsigned long);
 extern void *lbl_8055E678; /* count (s32) of deity slot indices in the order table lbl_80435C30 */
 extern u8 lbl_8055E6A0;
-extern f32 lbl_8055E6A4;
+extern f32 sDeadline;
 extern s32 lbl_8055E688;
 extern s32 lbl_8055E66C;
 extern s32 lbl_8055E670;
@@ -1525,7 +1525,7 @@ void fn_801B2320(void) {
 void fn_801B234C(f32 deadline) {
     /* Arm the scheduled race-start deadline: record the time at which the
      * scheduled event fires and mark the deadline as active. */
-    lbl_8055E6A4 = deadline;
+    sDeadline = deadline;
     lbl_8055E6A0 = 1;
 }
 
@@ -1556,7 +1556,7 @@ void updateGreenFlag(void) {
     }
     state = fn_801E89EC();
     currentTime = lbl_8055E3C8;
-    if (lbl_8055E6A0 && currentTime >= lbl_8055E6A4) {
+    if (lbl_8055E6A0 && currentTime >= sDeadline) {
         if (state == 0) {
             fn_801E89F4(1);
             for (entryIndex = 0, entryOffset = 0; entryIndex < (s32)lbl_8055E678; entryOffset += 0x80, entryIndex++) {
@@ -1732,7 +1732,7 @@ extern "C" void fn_801B265C(void) {
     }
     lbl_8055E698 = 0;
     lbl_8055E694 = 0;
-    lbl_8055E6A4 = lbl_805625BC;
+    sDeadline = lbl_805625BC;
     lbl_8055E69C = 0;
     lbl_8055E6A0 = 0;
     memset(lbl_80435C30, -1, 0x20);
@@ -1944,7 +1944,7 @@ extern "C" void fillRaceStateSnapshot(void *raceState) {
         raceActiveFlag = 0;
     *(s32 *)((u8 *)raceState + 0x574) = raceActiveFlag;
     *(s32 *)((u8 *)raceState + 0x578) = raceActiveFlag;
-    *(f32 *)((u8 *)raceState + 0x56C) = lbl_8055E6A4;
+    *(f32 *)((u8 *)raceState + 0x56C) = sDeadline;
     *(f32 *)((u8 *)raceState + 0x570) = fn_801B306C();
 
     standingsRecord = (u8 *)raceState;
@@ -1978,7 +1978,7 @@ extern "C" void fillRaceStateSnapshot(void *raceState) {
             f32 end;
             f32 start;
             start = lbl_8055E3C8;
-            end = lbl_8055E6A4;
+            end = sDeadline;
             *(s32 *)((u8 *)raceState + 0x39C) = (s32)(end - start) + 1;
         } else {
             *(s32 *)((u8 *)raceState + 0x39C) = -1;
@@ -2097,7 +2097,7 @@ s32 fn_801B3050(s32 slotIndex) {
 extern f32 fn_801B3064(void);
 /* Getter for the global event deadline: the time at which the currently armed scheduled event fires. */
 f32 fn_801B3064(void) {
-    return lbl_8055E6A4;
+    return sDeadline;
 }
 
 extern f32 lbl_8055E3C8;
