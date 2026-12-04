@@ -858,7 +858,7 @@ extern "C" void fn_80219264(void *widget, s32 dx, s32 dy) {
         *(s32 *)((u8 *)widget + 8) + dy);
 }
 #pragma scheduling on
-extern "C" void fn_80219284(void *widget, s32 width, s32 height) {
+extern "C" void setWidgetEdges(void *widget, s32 width, s32 height) {
     /* Set the widget's right/bottom edges (+0xC/+0x10) from its left/top position plus the given width and height. */
     *(s32 *)((u8 *)widget + 0xC) = *(s32 *)((u8 *)widget + 4) + width;
     *(s32 *)((u8 *)widget + 0x10) = *(s32 *)((u8 *)widget + 8) + height;
@@ -1118,7 +1118,7 @@ extern "C" void updateWidgetBounds(void *arg0) {
     ((Dispatch19718_1C *)arg0)->set(left, top);
     rightEdge = right - left;
     bottomEdge = bottom - top;
-    fn_80219284(arg0, rightEdge, bottomEdge);
+    setWidgetEdges(arg0, rightEdge, bottomEdge);
 }
 
 extern "C" void *fn_80219870(void *object, s32 arg1, s32 arg2, char *name, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
@@ -4046,10 +4046,10 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8021E884(void *this_,
         rightBound = *(s32 *)((u8 *)widget + 8);
         layoutWidth = *(s32 *)((u8 *)widget + 0x10) - rightBound;
         savedLeft = ((Fn8021E8DCVTable *)widget)->Get();
-        fn_80219284(widget, *(s32 *)((u8 *)widget + 0x26C),
+        setWidgetEdges(widget, *(s32 *)((u8 *)widget + 0x26C),
                     *(s32 *)((u8 *)widget + 0x270));
         drawListWidgetItems(widget, drawContext);
-        fn_80219284(widget, savedLeft, layoutWidth);
+        setWidgetEdges(widget, savedLeft, layoutWidth);
         rightBound = *(s32 *)((u8 *)widget + 8);
         ((Fn80219264VTable *)widget)->Call(
             *(s32 *)((u8 *)widget + 4),
@@ -4098,7 +4098,7 @@ extern "C" void *fn_8021EA64(void *self, s32 x, s32 y, s32 width, s32 height, ch
     fn_80219440(self, 0, textBuffer, words[0x248 / 4] * words[0x24C / 4]);
     if (words[0xA60 / 4] != 0) {
         s32 count = gxGetImageHeight(words[0xA60 / 4]);
-        fn_80219284(self, ((Vf78 *)self)->get(), count);
+        setWidgetEdges(self, ((Vf78 *)self)->get(), count);
     }
     return self;
 }
@@ -4526,7 +4526,7 @@ extern "C" char lbl_8033D9BC[];
     len = *(s32 *)((u8 *)self + 8);
     end = *(s32 *)((u8 *)self + 0x10);
     if (end - len > count) count = end - len;
-    ((void (*)(void *, s32, s32))fn_80219284)(self, ((Vf78 *)self)->get() - 1, count);
+    ((void (*)(void *, s32, s32))setWidgetEdges)(self, ((Vf78 *)self)->get() - 1, count);
     ((void (*)(void *, s32, void *, s32))fn_80219440)(self, 0, (void *)valuePtr, 4);
     slider->cursorPtr = 0;
     slider->cursorId = fn_80228F40(left, top);
@@ -4986,7 +4986,7 @@ extern "C" void *fn_80220778(void *self, s32 x, s32 y, s32 width, s32 height, s3
     *(s32 *)((u8 *)self + 0x24C) = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D9BC);
     if (*(s32 *)((u8 *)self + 0x248) != 0) {
         s32 count = gxGetImageHeight(*(s32 *)((u8 *)self + 0x248));
-        fn_80219284(self, ((Vf78 *)self)->get(), count);
+        setWidgetEdges(self, ((Vf78 *)self)->get(), count);
     }
     *(u8 *)((u8 *)self + 0x258) = 0;
     *(s32 *)((u8 *)self + 0x25C) = 0;
@@ -5238,12 +5238,12 @@ extern "C" void *fn_80220E48(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     }
     ((Dispatch *)arg0)->set(*(s32 *)(p + 4), *(s32 *)(p + 8));
     if (mode == 0) {
-        fn_80219284(arg0, gxGetImageWidth(*(s32 *)(p + 0x248)),
+        setWidgetEdges(arg0, gxGetImageWidth(*(s32 *)(p + 0x248)),
                     *(s32 *)(p + 0x10) - *(s32 *)(p + 8));
     } else {
         s32 width = gxGetImageHeight(*(s32 *)(p + 0x248));
         s32 height = ((Vf78 *)arg0)->get();
-        fn_80219284(arg0, height, width);
+        setWidgetEdges(arg0, height, width);
     }
     *(s32 *)(p + 0x244) = value;
     *(s32 *)(p + 0x254) = mode;
@@ -9773,7 +9773,7 @@ extern "C" void fn_80229BE8(void *this_) {
         s32 ownWidth = ((TextPaneVTable *)this_)->getMinWidth();
         if (ownWidth > textWidth)
             textWidth = ownWidth;
-        fn_80219284(this_, textWidth, fn_801E4BA8(TB(0x348, s32)));
+        setWidgetEdges(this_, textWidth, fn_801E4BA8(TB(0x348, s32)));
         if (TB(0x1A, u8) != 0)
             TB(0x234, u8) = 1;
     }
