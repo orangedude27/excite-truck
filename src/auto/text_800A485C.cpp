@@ -591,14 +591,14 @@ extern "C" s32 fn_800B8048(s32);
 extern "C" s32 prfile2ReadBlocks(s32, s32, s32, s32, s32 *, s32);
 struct FatCopyA { s32 w[4]; };
 struct FatCopyB { s32 w[3]; };
-extern "C" s32 lbl_803D2140[];
+extern "C" s32 vfManagerBlock[];
 struct CacheEnt { u32 flag; s32 key; };
 static inline s32 CacheEntMatch(CacheEnt *e, s32 key) {
     e->flag &= 1;
     return e->flag != 0 && key == e->key;
 }
 static inline s32 CacheEntFind(s32 key) {
-    CacheEnt *e = (CacheEnt *)((u8 *)lbl_803D2140 + 0x88);
+    CacheEnt *e = (CacheEnt *)((u8 *)vfManagerBlock + 0x88);
     if (CacheEntMatch(e, key)) return 1;
     if (CacheEntMatch(e + 1, key)) return 1;
     if (CacheEntMatch(e + 2, key)) return 1;
@@ -3656,11 +3656,11 @@ process:
     }
 
     if (*(u16 *)local.parsed != 0) {
-        if ((((u32)lbl_803D2140[0x60 / 4] & 2U) == 2U)) {
-            lbl_803D2140[0x60 / 4] = (lbl_803D2140[0x60 / 4] & ~3) | 1;
+        if ((((u32)vfManagerBlock[0x60 / 4] & 2U) == 2U)) {
+            vfManagerBlock[0x60 / 4] = (vfManagerBlock[0x60 / 4] & ~3) | 1;
             VFiPFPATH_transformFromUnicodeToNormal(
                 (u16 *)(object + 0x23A), (u16 *)local.parsed);
-            lbl_803D2140[0x60 / 4] = (lbl_803D2140[0x60 / 4] & ~3) | 2;
+            vfManagerBlock[0x60 / 4] = (vfManagerBlock[0x60 / 4] & ~3) | 2;
         } else {
             VFiPFPATH_transformFromUnicodeToNormal(
                 (u16 *)(object + 0x23A), (u16 *)local.parsed);
@@ -3787,14 +3787,14 @@ extern "C" s32 fn_800A9A4C(void *arg0, s32 arg1, s32 arg2) {
     result = VFiPFVOL_UpdateMountState(vol);
     if (result != 0) {
         fn_800B783C((void *)((volatile u8 *)vol + 0x1F90));
-        lbl_803D2140[16] = result;
+        vfManagerBlock[16] = result;
         *(s32 *)((u8 *)vol + 0x1F80) = result;
         return result;
     }
     result = fn_800A98B8(vol, (s32)arg0, arg1, (void *)arg2);
     if (result != 0) {
         *(s32 *)((u8 *)arg2 + 8) = 0;
-        lbl_803D2140[16] = result;
+        vfManagerBlock[16] = result;
         *(s32 *)((u8 *)vol + 0x1F80) = result;
     }
     fn_800B783C((void *)((volatile u8 *)vol + 0x1F90));
@@ -3808,7 +3808,7 @@ extern "C" s32 fn_800A9A4C(void *arg0, s32 arg1, s32 arg2) {
 #pragma opt_common_subs off
 // Ensure the file handle's volume is ready, then resolve/refresh the file state.
 // Holds the volume lock (vol + 0x1F90) across the operation, stores the result
-// as the last VF error (lbl_803D2140[16] and vol + 0x1F80), and returns it.
+// as the last VF error (vfManagerBlock[16] and vol + 0x1F80), and returns it.
 extern "C" void *fn_800A9B0C(void *fileArg) {
     void *volume;
     s32 result;
@@ -3818,13 +3818,13 @@ extern "C" void *fn_800A9B0C(void *fileArg) {
     result = VFiPFVOL_UpdateMountState(volume);
     if (result != 0) {
         fn_800B783C((u8 *)volume + 0x1F90);
-        lbl_803D2140[16] = result;
+        vfManagerBlock[16] = result;
         *(s32 *)((u8 *)volume + 0x1F80) = result;
         return (void *)result;
     }
     result = fn_800A95B4(fileArg);
     if (result != 0) {
-        lbl_803D2140[16] = result;
+        vfManagerBlock[16] = result;
         *(s32 *)((u8 *)volume + 0x1F80) = result;
     }
     fn_800B783C((u8 *)volume + 0x1F90);
@@ -3868,7 +3868,7 @@ extern "C" s32 VFiPFDIR_CheckEntry(u8 *candidate, u8 *fatEntry, s32 searchKey, s
   if (*(u8*)(&candidate[0x20c]) == checksum) reject = fn_800B317C((s32)candidate, searchKey) != 0;
  }
  if (reject == 1) {
-  if (((u32)lbl_803D2140[0x60/4] & 2U) == 2U && !isVolumeLabel) {
+  if (((u32)vfManagerBlock[0x60/4] & 2U) == 2U && !isVolumeLabel) {
    if (!VFiPFPATH_cmpName(&candidate[0x20e], searchKey, 0)) reject = 0;
   } else if (!VFiPFPATH_cmpName(&candidate[0x20e], searchKey, 1)) reject = 0;
  }
@@ -4103,7 +4103,7 @@ extern "C" s32 findVFiPDirectoryEntry(void *dir, void *entryInfo, s32 entryName,
     #define SEEK_ENTRY     fn_800AC1B4
     #define LOAD_ENTRY     fn_800A9DC0
     #define PARSE_PATH_NUM VFiPFFSTR_ParsePathNumber
-    #define FLAGS_WORD     lbl_803D2140[0x60 / 4]
+    #define FLAGS_WORD     vfManagerBlock[0x60 / 4]
     #define PATH_MODE_BIT  2
     #define ENTRY_STATE    iter[0x4C]
     #define LONG_NAME_BIT  0x40
@@ -4224,7 +4224,7 @@ extern "C" s32 fn_800B4D00(s32);
 
 /* Name-encoding flags of the VF instance at 0x60; bit 1 means names are held
  * in Unicode, and the path code switches its conversions on it. */
-#define VF_NAME_FLAGS          ((u32)lbl_803D2140[0x60 / 4])
+#define VF_NAME_FLAGS          ((u32)vfManagerBlock[0x60 / 4])
 #define VF_NAME_UNICODE        2U
 
 /* What looking for room to create an entry can give up with: the name is one
@@ -4434,7 +4434,7 @@ extern "C" s32 vfFinishFormat(void *arg0) {
     }
 
 finish:
-    result = (s32)lbl_803D2140;
+    result = (s32)vfManagerBlock;
     fn_800B77C0((void *)(result + 0x64));
     vfSetVolumeName(arg0, lbl_8031B168);
     fn_800B783C((void *)(result + 0x64));
@@ -4683,7 +4683,7 @@ extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, s
     ((u8 *)arg1)[0x20B] = 0;
     ((u8 *)arg1)[0x20C] = 0;
     *(s16 *)arg1 = 0;
-    if ((*(u32 *)((const u8 *)lbl_803D2140 + 0x60) & 2) == 2) {
+    if ((*(u32 *)((const u8 *)vfManagerBlock + 0x60) & 2) == 2) {
         var_r23 = fn_800B5070(arg2, &sp14);
     }
     if ((u32)var_r23 == 1) {
@@ -8067,7 +8067,7 @@ fetch:
 
 extern "C" void fn_800B0748(void);
 /* Tail-call thunk into the VF file-system/CP932 code-page manager startup
- * fn_800B5CB4: it sets up the manager block at lbl_803D2140 (its list heads,
+ * fn_800B5CB4: it sets up the manager block at vfManagerBlock (its list heads,
  * the OEM<->Unicode conversion callbacks and the 0x1A name records), so the
  * caller's flag and pointer arguments pass straight through the branch. */
 void fn_800B0748(void) {
@@ -8534,7 +8534,7 @@ struct VFiPFDirEntry {
         if (result != 0) {
             return result;
         }
-        nameFlags = (u32 *)lbl_803D2140;
+        nameFlags = (u32 *)vfManagerBlock;
         if ((nameFlags[0x60 / 4] & VF_NAME_UNICODE) == VF_NAME_UNICODE) {
             fn_800B51FC(ent->shortName, *(s32 *)frame.prefix); /* the 8.3 name takes the place in the directory */
         }
@@ -8922,10 +8922,10 @@ enum {
 };
 
 #ifndef VF_LAST_ERROR
-#define VF_LAST_ERROR               (*(s32 *)((u8 *)lbl_803D2140 + 0x40))
+#define VF_LAST_ERROR               (*(s32 *)((u8 *)vfManagerBlock + 0x40))
 #endif
 #ifndef VF_LAST_DEVICE_ERROR
-#define VF_LAST_DEVICE_ERROR        (*(s32 *)((u8 *)lbl_803D2140 + 0x44))
+#define VF_LAST_DEVICE_ERROR        (*(s32 *)((u8 *)vfManagerBlock + 0x44))
 #endif
 
 /* What the device layer answers when the device itself failed, and what the
@@ -9141,7 +9141,7 @@ extern "C" s32 fn_800B1EB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     result = VFiPFVOL_UpdateMountState(file);
     if (result != 0) {
         fn_800B783C((void *)((volatile u8 *)file + 0x1F90));
-        lbl_803D2140[16] = result;
+        vfManagerBlock[16] = result;
         *(s32 *)((u8 *)file + 0x1F80) = result;
         return result;
     }
@@ -9149,7 +9149,7 @@ extern "C" s32 fn_800B1EB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     flags = *(s32 *)fs;
     if ((flags & 1) == 0 || (flags & 2) == 0) {
         fn_800B783C((void *)((volatile u8 *)file + 0x1F90));
-        lbl_803D2140[16] = 0x26;
+        vfManagerBlock[16] = 0x26;
         *(s32 *)((u8 *)file + 0x1F80) = 0x26;
         return 0x26;
     }
@@ -9159,7 +9159,7 @@ extern "C" s32 fn_800B1EB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     *arg4 = bytesRead;
     *(s32 *)((u8 *)file + 0x1644) = 0;
     if (result != 0) {
-        lbl_803D2140[16] = result;
+        vfManagerBlock[16] = result;
         fs = *(void **)((u8 *)arg3 + 8);
         fs = *(void **)((u8 *)fs + 0x38);
         *(s32 *)((u8 *)fs + 0x1F80) = result;
@@ -9384,7 +9384,7 @@ static inline u32 Fn800B25CCWide2(u16 *w) {
         r = 0;
     }
     if (r == 1) {
-        M2C_FIELD(&lbl_803D2140, void (**)(u16 *, u16 *), 0x4C)(w, w);
+        M2C_FIELD(&vfManagerBlock, void (**)(u16 *, u16 *), 0x4C)(w, w);
         r = 1;
     } else {
         r = 0;
@@ -9399,11 +9399,11 @@ static inline u32 Fn800B25CCUpperWide(u16 c, u16 *out) {
     return 0;
 }
 static inline u32 Fn800B25CCToSjis(u16 *c) {
-    M2C_FIELD(&lbl_803D2140, s32 (**)(u16 *, u16 *), 0x4C)(c, c);
+    M2C_FIELD(&vfManagerBlock, s32 (**)(u16 *, u16 *), 0x4C)(c, c);
     return 1;
 }
 static inline u16 Fn800B25CCUpperSjis(u16 *c, u16 *out) {
-    M2C_FIELD(&lbl_803D2140, s32 (**)(u8 *, u16 *, s32 *), 0x48)((u8 *)c, out, (s32 *)lbl_803D2140);
+    M2C_FIELD(&vfManagerBlock, s32 (**)(u8 *, u16 *, s32 *), 0x48)((u8 *)c, out, (s32 *)vfManagerBlock);
     if (Fn800B25CCUpperWide(*out, out) == 1) {
         return Fn800B25CCToSjis(out);
     }
@@ -9434,18 +9434,18 @@ static inline u16 Fn800B25CCUpperSjis(u16 *c, u16 *out) {
         if (((s8) firstByte == 0) || ((u8 *)M2C_FIELD(path, u32 *, 4) < M2C_FIELD(path, u8 **, 0))) {
             return 0U;
         }
-        if (M2C_FIELD(&lbl_803D2140, s32 (**)(s8, s32), 0x54)((s8) firstByte, 1) != 0) {
+        if (M2C_FIELD(&vfManagerBlock, s32 (**)(s8, s32), 0x54)((s8) firstByte, 1) != 0) {
             cursor = M2C_FIELD(path, u8 **, 0);
             scratch[9] = *cursor++;
             M2C_FIELD(path, u8 **, 0) = cursor;
             (*(u16 *)(scratch + 4)) = (scratch[8] << 8) + scratch[9];
-        } else if ((M2C_FIELD(&lbl_803D2140, s32 *, 0x38) & 0x10000) || (scratch[8] >= 0x80U) || ((scratch[8] >= 0x20U) && (((u8 *)lbl_802EEEE0)[scratch[8] - 0x20] & 2))) {
+        } else if ((M2C_FIELD(&vfManagerBlock, s32 *, 0x38) & 0x10000) || (scratch[8] >= 0x80U) || ((scratch[8] >= 0x20U) && (((u8 *)lbl_802EEEE0)[scratch[8] - 0x20] & 2))) {
             (*(u16 *)(scratch + 4)) = (u16) (s8) scratch[8];
         } else {
             (*(u16 *)(scratch + 4)) = 0x5F;
         }
         if (wantUnicode != 0) {
-            M2C_FIELD(&lbl_803D2140, s32 (**)(u8 *, u16 *, s32 *), 0x48)((u8 *)&scratch[8], &(*(u16 *)(scratch + 4)), (s32 *)lbl_803D2140);
+            M2C_FIELD(&vfManagerBlock, s32 (**)(u8 *, u16 *, s32 *), 0x48)((u8 *)&scratch[8], &(*(u16 *)(scratch + 4)), (s32 *)vfManagerBlock);
         }
         goto block_27;
     }
@@ -9458,10 +9458,10 @@ static inline u16 Fn800B25CCUpperSjis(u16 *c, u16 *out) {
     }
     (*(u16 *)(scratch + 4)) = (scratch[9] << 8) + scratch[8];
     if (wantUnicode == 0) {
-        M2C_FIELD(&lbl_803D2140, s32 (**)(u16 *, u16 *), 0x4C)(&(*(u16 *)(scratch + 4)), &(*(u16 *)(scratch + 2)));
-        if (M2C_FIELD(&lbl_803D2140, s32 (**)(s8, s32), 0x54)((s8) ((s32) (*(u16 *)(scratch + 2)) >> 8), 1) != 0) {
+        M2C_FIELD(&vfManagerBlock, s32 (**)(u16 *, u16 *), 0x4C)(&(*(u16 *)(scratch + 4)), &(*(u16 *)(scratch + 2)));
+        if (M2C_FIELD(&vfManagerBlock, s32 (**)(s8, s32), 0x54)((s8) ((s32) (*(u16 *)(scratch + 2)) >> 8), 1) != 0) {
             (*(u16 *)(scratch + 4)) = (*(u16 *)(scratch + 2));
-        } else if ((M2C_FIELD(&lbl_803D2140, s32 *, 0x38) & 0x10000) || (scratch[8] >= 0x80U) || ((scratch[8] >= 0x20U) && (((u8 *)lbl_802EEEE0)[scratch[8] - 0x20] & 2))) {
+        } else if ((M2C_FIELD(&vfManagerBlock, s32 *, 0x38) & 0x10000) || (scratch[8] >= 0x80U) || ((scratch[8] >= 0x20U) && (((u8 *)lbl_802EEEE0)[scratch[8] - 0x20] & 2))) {
             (*(u16 *)(scratch + 4)) = (u16) (s8) scratch[8];
         } else {
             (*(u16 *)(scratch + 4)) = 0x5F;
@@ -9489,7 +9489,7 @@ block_27:
             (*(u16 *)(scratch + 4)) = (*(u16 *)scratch);
         }
     } else {
-        M2C_FIELD(&lbl_803D2140, s32 (**)(u8 *, u16 *, s32 *), 0x48)((u8 *) &(*(u16 *)(scratch + 4)), &(*(u16 *)scratch), (s32 *)lbl_803D2140);
+        M2C_FIELD(&vfManagerBlock, s32 (**)(u8 *, u16 *, s32 *), 0x48)((u8 *) &(*(u16 *)(scratch + 4)), &(*(u16 *)scratch), (s32 *)vfManagerBlock);
         if (((*(u16 *)scratch) >= 0xFF41U) && ((*(u16 *)scratch) <= 0xFF5AU)) {
             isLowerConverted = 1U;
             (*(u16 *)scratch) -= 0x20;
@@ -9497,7 +9497,7 @@ block_27:
             isLowerConverted = 0U;
         }
         if (isLowerConverted == 1U) {
-            M2C_FIELD(&lbl_803D2140, s32 (**)(u16 *, u16 *), 0x4C)(&(*(u16 *)scratch), &(*(u16 *)scratch));
+            M2C_FIELD(&vfManagerBlock, s32 (**)(u16 *, u16 *), 0x4C)(&(*(u16 *)scratch), &(*(u16 *)scratch));
             isLowerConverted = 1U;
         } else {
             isLowerConverted = 0U;
@@ -9559,7 +9559,7 @@ match_loop:
                 s8 ch;
                 sp_pat.idx = idx + 1;
                 ch = *(s8 *)(pat->buf + idx);
-                if (M2C_FIELD(&lbl_803D2140, s32 (**)(s8, s32), 0x54)(ch,1) != 0) {
+                if (M2C_FIELD(&vfManagerBlock, s32 (**)(s8, s32), 0x54)(ch,1) != 0) {
                     u16 i2 = sp_pat.idx; sp_pat.idx = i2 + 1;
                     ch = (s8)(u16)(((ch << 8) & 0xFF00) + sp_pat.buf[i2]);
                 }
@@ -9587,7 +9587,7 @@ adv_pat:
         u16 idx = pat->idx;
         if (idx >= 0xC) c0 = 0; else {
             s8 ch; pat->idx = idx + 1; ch = *(s8 *)(pat->buf + idx);
-            if (M2C_FIELD(&lbl_803D2140, s32 (**)(s8, s32), 0x54)(ch,1) != 0) {
+            if (M2C_FIELD(&vfManagerBlock, s32 (**)(s8, s32), 0x54)(ch,1) != 0) {
                 u16 i2 = pat->idx; pat->idx = i2 + 1;
                 ch = (s8)(u16)(((ch << 8) & 0xFF00) + pat->buf[i2]);
             }
@@ -9613,7 +9613,7 @@ adv_both:
         u16 idx = pat->idx;
         if (idx >= 0xC) c0 = 0; else {
             s8 ch; pat->idx = idx + 1; ch = *(s8 *)(pat->buf + idx);
-            if (M2C_FIELD(&lbl_803D2140, s32 (**)(s8, s32), 0x54)(ch,1) != 0) {
+            if (M2C_FIELD(&vfManagerBlock, s32 (**)(s8, s32), 0x54)(ch,1) != 0) {
                 u16 i2 = pat->idx; pat->idx = i2 + 1;
                 ch = (s8)(u16)(((ch << 8) & 0xFF00) + pat->buf[i2]);
             }
@@ -9631,7 +9631,7 @@ extern "C" s32 VFiPFPATH_cmpNameImpl(u8 *arg0, u8 *arg1, s32 *arg2) {
     s32 var_r31;
     s32 var_r30, var_r29;
     s32 temp_r23;
-    u8 *table = (u8 *)lbl_803D2140;
+    u8 *table = (u8 *)vfManagerBlock;
     s32 one = 1;
     u16 spA, sp8;
     s32 temp_r3, temp_r3_2, temp_r3_3, temp_r3_4;
@@ -9723,7 +9723,7 @@ extern "C" s32 VFiPFPATH_cmpName(void *name, s32 pathEntry, s32 exactMatch) {
 
     pattern = (u8 *)(u32)fn_800A4D74((void *)(u32)pathEntry, 3);
     fn_800A4AAC((char *)scan, (char *)name);
-    if ((((u32)lbl_803D2140[0x60 / 4] & 2U) == 2U) &&
+    if ((((u32)vfManagerBlock[0x60 / 4] & 2U) == 2U) &&
         /* Unicode path contexts (fn_800A4D44 == 2) take the case-insensitive token comparison below. */
         ((u32)fn_800A4D44((void *)(u32)pathEntry) == 2U) &&
         fn_800A4AD0(scan, &lbl_80559210) != 0 &&
@@ -9797,16 +9797,16 @@ struct VFiPFStrPos {
 #define PF_WILDCARD_ONE     lbl_80559228  /* "?"  stands for any character */
 
 /*
- * The VFiPF file system manager at lbl_803D2140.
+ * The VFiPF file system manager at vfManagerBlock.
  *   0x38  bit 0x10000: take any character at all in a name
  *   0x54  s32 isJisByte(s8 ch, s32 which): is ch a lead (1) or trail (2) byte
  *         of a two byte JIS character
  *   0x60  bit 2: Unicode names are enabled
  */
-#define PF_CHECK_NAME_CHARS   ((lbl_803D2140[0x38 / 4] & 0x10000) == 0)
-#define PF_UNICODE_NAMES      ((u32)(lbl_803D2140[0x60 / 4] & 2) == 2U)
+#define PF_CHECK_NAME_CHARS   ((vfManagerBlock[0x38 / 4] & 0x10000) == 0)
+#define PF_UNICODE_NAMES      ((u32)(vfManagerBlock[0x60 / 4] & 2) == 2U)
 #define PF_IS_JIS_BYTE(ch, which) \
-    (((s32 (**)(s8, s32))((u8 *)lbl_803D2140 + 0x54))[0]((s8) (ch), (which)))
+    (((s32 (**)(s8, s32))((u8 *)vfManagerBlock + 0x54))[0]((s8) (ch), (which)))
 
 /* lbl_802EEEE0[c - 0x20] is the class of the ASCII character c; bit 0 marks
    the characters allowed in a name. */
@@ -9998,7 +9998,7 @@ var_r0 = copy[3];
 frame.sp10[2] = temp_r5;
 frame.sp10[3] = var_r0;
 if (fn_800A4D44(var_r29) == 1U) {
-if ((arg2 == 0) && ((M2C_FIELD(lbl_803D2140, u32 *, 0x60) & 2) == 2)) {
+if ((arg2 == 0) && ((M2C_FIELD(vfManagerBlock, u32 *, 0x60) & 2) == 2)) {
 spC[0] = lbl_80559230;
 var_r29 = 0;
 spC[1] = lbl_80559231;
@@ -10018,7 +10018,7 @@ frame.sp10[0] += 2;
 }
 }
 }
-} else if (((M2C_FIELD(lbl_803D2140, u32 *, 0x60) & 2) == 2) &&
+} else if (((M2C_FIELD(vfManagerBlock, u32 *, 0x60) & 2) == 2) &&
 (arg2 == 0) &&
 (VFiPFSTR_StrNCmp((s32)var_r29, &lbl_80559210, 1, 0, 1) != 0) &&
 (VFiPFSTR_StrNCmp((s32)var_r29, &lbl_80559214, 1, 0, 2) != 0) &&
@@ -10060,7 +10060,7 @@ var_r31_2 = 0;
 frame.sp2C = temp_r6 + 1;
 u8 *path_ptr = (u8 *)frame.sp20;
 var_r29_2 = (s8)*(path_ptr + temp_r6);
-if (M2C_FIELD(lbl_803D2140, s32 (**)(s8, s32, void *), 0x54)(var_r29_2, 1, (void *)path_ptr) != 0) {
+if (M2C_FIELD(vfManagerBlock, s32 (**)(s8, s32, void *), 0x54)(var_r29_2, 1, (void *)path_ptr) != 0) {
 temp_r4 = frame.sp2C;
 u8 *base_ptr = (u8 *)frame.sp20;
 frame.sp2C = temp_r4 + 1;
@@ -10222,7 +10222,7 @@ extern "C" s32 VFiPFPATH_GetLengthFromShortname(s8 *shortName) {
 
 typedef s32 (*UnicodeLengthCallback)(const u16 *, void *);
 extern "C" s32 VFiPFPATH_GetLengthFromUnicode(const u16 *text) {
-    /* Compute encoded byte length of a UTF-16 path by converting each character via the callback at lbl_803D2140+0x4C and fn_800A4BF4. */
+    /* Compute encoded byte length of a UTF-16 path by converting each character via the callback at vfManagerBlock+0x4C and fn_800A4BF4. */
     struct Scratch {
         void *state;
         s16 inputLength;
@@ -10233,7 +10233,7 @@ extern "C" s32 VFiPFPATH_GetLengthFromUnicode(const u16 *text) {
     UnicodeLengthCallback callback;
 
     while (text[inputIndex] != 0) {
-        callback = *(UnicodeLengthCallback *)((u8 *)lbl_803D2140 + 0x4C);
+        callback = *(UnicodeLengthCallback *)((u8 *)vfManagerBlock + 0x4C);
         fn_800A4BF4(callback(text + inputIndex, &scratch.state),
                     (u16 *)&scratch.outputLength, &scratch.inputLength);
         outputTotal += scratch.outputLength;
@@ -10245,7 +10245,7 @@ extern "C" s32 VFiPFPATH_GetLengthFromUnicode(const u16 *text) {
 #define fn_800A4B9C_CALL fn_800A4B9C
 /* Convert a UTF-16 path into a NUL-terminated normal (single-byte) filename.
  * With the Unicode flag set, each character becomes '.', ' ' or '_'; otherwise
- * the library's conversion callback at lbl_803D2140+0x4C encodes each character,
+ * the library's conversion callback at vfManagerBlock+0x4C encodes each character,
  * reporting bytes written and UTF-16 units consumed via fn_800A4BF4. */
 extern "C" int VFiPFPATH_transformFromUnicodeToNormal(u16 *normalName, u16 *unicodeName) {
     struct ConvertScratch {
@@ -10261,7 +10261,7 @@ extern "C" int VFiPFPATH_transformFromUnicodeToNormal(u16 *normalName, u16 *unic
     cursor.p = (u8 *)normalName;
     u8 *&dst = cursor.p;
 
-    if (((u32)lbl_803D2140[0x60 / 4] & 2U) == 2U) {
+    if (((u32)vfManagerBlock[0x60 / 4] & 2U) == 2U) {
         u16 *scan;
         state.dot = 0x2E;
         state.zeroDot = 0;
@@ -10281,7 +10281,7 @@ extern "C" int VFiPFPATH_transformFromUnicodeToNormal(u16 *normalName, u16 *unic
     } else {
         s32 offset = 0;
         while (unicodeName[offset] != 0) {
-            s32 result = ((s32 (*)(u8 *, u8 *))lbl_803D2140[0x4C / 4])((u8 *)unicodeName + offset * 2, dst);
+            s32 result = ((s32 (*)(u8 *, u8 *))vfManagerBlock[0x4C / 4])((u8 *)unicodeName + offset * 2, dst);
             fn_800A4BF4(result, (u16 *)&state.outputLength, &state.inputLength);
             dst += state.outputLength;
             offset += state.inputLength >> 1;
@@ -10294,14 +10294,14 @@ extern "C" int VFiPFPATH_transformFromUnicodeToNormal(u16 *normalName, u16 *unic
 
 extern "C" s32 fn_800A4BF4(s32, u16 *, s16 *);
 extern "C" s32 VFiPFPATH_transformInUnicode(s16 *dst, s32 src, s32 unused) {
-    /* Converts a UTF-8/encoded path string to UTF-16 units by repeatedly invoking the character transform callback at lbl_803D2140+0x48. */
+    /* Converts a UTF-8/encoded path string to UTF-16 units by repeatedly invoking the character transform callback at vfManagerBlock+0x48. */
     s32 offset;
     s32 count;
     const char *source = (const char *)src;
     count = 0;
     offset = 0;
     while (source[offset] != 0) {
-        s32 result = ((s32 (*)(const char *, s16 *))(*(u32 *)((u8 *)lbl_803D2140 + 0x48)))(source + offset, dst);
+        s32 result = ((s32 (*)(const char *, s16 *))(*(u32 *)((u8 *)vfManagerBlock + 0x48)))(source + offset, dst);
         s16 inLen;
         s16 outLen;
         fn_800A4BF4(result, (u16 *)&inLen, &outLen);
@@ -10329,7 +10329,7 @@ extern "C" s32 VFiPFPATH_parseShortName(void *arg0, void *arg1) {
     truncated = 0;
     cursor = (u8*)fn_800A4D74(arg1, 3);
     sp8 = (s32)arg1;
-    if ((*(u32 *)((const u8 *)lbl_803D2140 + 0x60) & 2) == 0) {
+    if ((*(u32 *)((const u8 *)vfManagerBlock + 0x60) & 2) == 0) {
 loop_3:
         {
             u8 ch = *cursor;
@@ -10376,7 +10376,7 @@ loop_64:
             if ((s8)ch2 != 0) {
                 if (((sp10 != 8) && ((lastDot == 0) || (i2 != lastDot))) || (countPtr != &spE)) {
                     if (((s8)ch2 != 0x20) && ((s8)ch2 != 0x2E)) {
-                        void *cbv = *(void **)(lbl_803D2140 + 0x50);
+                        void *cbv = *(void **)(vfManagerBlock + 0x50);
                         s32 cbRet = ((s32 (*)(u8 *))cbv)(cursor + i2);
                         s32 mult = cbRet;
                         if (cbRet != 1) {
@@ -10394,7 +10394,7 @@ loop_64:
 loop_45:
                                 if (mult != 0) {
                                     u8* at = cursor + i2;
-                                    void *cbv2 = *(void **)(lbl_803D2140 + 0x48);
+                                    void *cbv2 = *(void **)(vfManagerBlock + 0x48);
                                     ((s32 (*)(u8, u16 *, s32))cbv2)(at[0], &spC, 0);
                                     s32 ok = 0;
                                     if ((s16)spC >= -0xBF && (s16)spC <= -0xA6) {
@@ -10402,7 +10402,7 @@ loop_45:
                                         ok = 1;
                                     }
                                     if (ok) {
-                                        void *cbv3 = *(void **)(lbl_803D2140 + 0x4c);
+                                        void *cbv3 = *(void **)(vfManagerBlock + 0x4c);
                                         if (((s32 (*)(u16 *, u16 *))cbv3)(&spC, &spC) != 0) {
                                             u8* outPos = dest + written;
                                             mult -= 2;
@@ -10428,7 +10428,7 @@ loop_45:
                                 state17 = state18;
                                 state18 = 1;
                             }
-                            if ((*(s32 *)(lbl_803D2140 + 0x38) & 0x10000) != 0 || cursor[i2] >= 0x80 || ((u8)cursor[i2] >= 0x20 && *(u8 *)(lbl_802EEEE0 + cursor[i2] - 0x20) & 2)) {
+                            if ((*(s32 *)(vfManagerBlock + 0x38) & 0x10000) != 0 || cursor[i2] >= 0x80 || ((u8)cursor[i2] >= 0x20 && *(u8 *)(lbl_802EEEE0 + cursor[i2] - 0x20) & 2)) {
                                 u16 before = written;
                                 written += 1;
                                 dest[before] = (u8)fn_800A485C(cursor[i2]);
@@ -10508,7 +10508,7 @@ loop_81:
                 }
             }
             if (sp10 != 0) {
-                if ((*(u32 *)(lbl_803D2140 + 0x60) & 2) != 2) {
+                if ((*(u32 *)(vfManagerBlock + 0x60) & 2) != 2) {
                     dest[goal] = 0x7E;
                     dest[goal + 1] = 0x31;
                 } else {
@@ -10612,7 +10612,7 @@ extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055922C[]; }
 /* Convert the path/pattern `arg2` from its Unicode form into `arg0`.  A single-
  * token name is copied directly (or reduced to "*" for "*.*"); otherwise the
  * Unicode form is copied into `arg1` ("*.*" becomes "*") and transformed to
- * normal form, with the global context at lbl_803D2140 (+0x60 flags, +0x64 lock)
+ * normal form, with the global context at vfManagerBlock (+0x60 flags, +0x64 lock)
  * held across the transform when bit 1 is set. */
 extern "C" void fn_800B4BD8(char *arg0, u16 *arg1, void *arg2) {
     struct Ctrl { u8 pad[0x60]; u32 flags; u8 data[4]; };
@@ -10632,7 +10632,7 @@ extern "C" void fn_800B4BD8(char *arg0, u16 *arg1, void *arg2) {
     } else {
         fn_800A4B78(arg1, *(u16 **)arg2);
     }
-    Ctrl *ctrl = (Ctrl *)lbl_803D2140;
+    Ctrl *ctrl = (Ctrl *)vfManagerBlock;
     if ((u32)(ctrl->flags & 2) == 2U) {
         fn_800B77C0(ctrl->data);
         ctrl->flags = (ctrl->flags & ~3) | 1;
@@ -10898,7 +10898,7 @@ struct VFiPFCACHEPage {
     VFiPFCACHEPage *prev;             /* 0x24 */
 };
 
-/* One of the 26 volume slots of the VF instance (lbl_803D2140): a slot is
+/* One of the 26 volume slots of the VF instance (vfManagerBlock): a slot is
  * 0x1FC8 bytes and its volume object starts 0xA0 into it. */
 struct VFiPFVolume {
     u16 bytesPerSector;               /* 0x0000 size of a sector */
@@ -10958,9 +10958,9 @@ struct VFiPFVolume {
 #define VF_VOL_GIVE_VALUE      0x0040 /* mount: hand the value at 0x1FC4 to the device */
 #define VF_VOL_KEEP_FAT        0x0080 /* mount: leave the FAT as it is */
 
-/* The VF instance (lbl_803D2140) counts the volumes it holds mounted; every
+/* The VF instance (vfManagerBlock) counts the volumes it holds mounted; every
  * mount and every unmount of VFiPFVOL_UpdateMountState/fn_800B6004 moves it. */
-#define VF_MOUNT_COUNT         lbl_803D2140[13]
+#define VF_MOUNT_COUNT         vfManagerBlock[13]
 
 /* One drive slot, and the drive letters 'A'..'Z' they are named by. */
 #define VF_VOLUME_SIZE 0x1FC8
@@ -11167,7 +11167,7 @@ extern "C" s32 fn_800B5988(void *arg0) {
             ((void (*)(s32 *))fn_800B78F0)(&sp8);
             *(u32 *)((u8 *)arg0 + 0x1654) |= 1;
             {
-                CacheEnt *e = (CacheEnt *)lbl_803D2140;
+                CacheEnt *e = (CacheEnt *)vfManagerBlock;
                 s32 key = sp8;
                 e[0x88 / 8].flag &= 1;
                 if (e[0x88 / 8].flag && key == e[0x88 / 8].key) hit = 1;
@@ -11268,12 +11268,12 @@ extern "C" s32 fn_800B5CB4(u32 arg0, void *arg1) {
     s32 i;
 
     if (enabled != 0)
-        *(u32 *)((u8 *)lbl_803D2140 + 0x38) |= 0x10000;
+        *(u32 *)((u8 *)vfManagerBlock + 0x38) |= 0x10000;
     else
-        *(u32 *)((u8 *)lbl_803D2140 + 0x38) &= 0xFFFEFFFF;
+        *(u32 *)((u8 *)vfManagerBlock + 0x38) &= 0xFFFEFFFF;
 
-    state = (u8 *)lbl_803D2140;
-    first = *(u32 *)lbl_803D2140;
+    state = (u8 *)vfManagerBlock;
+    first = *(u32 *)vfManagerBlock;
     entries = state + 0xA0;
     zero = 0;
     first |= 1;
@@ -11281,7 +11281,7 @@ extern "C" s32 fn_800B5CB4(u32 arg0, void *arg1) {
     *(void **)(state + 0x14) = entries;
     *(void **)(state + 0x20) = entries;
     *(void **)(state + 0x2C) = entries;
-    *(u32 *)lbl_803D2140 = first;
+    *(u32 *)vfManagerBlock = first;
     *(u32 *)(state + 0x30) = zero;
     *(u32 *)(state + 0x34) = zero;
 
@@ -11290,22 +11290,22 @@ extern "C" s32 fn_800B5CB4(u32 arg0, void *arg1) {
     else
         *(u32 *)(state + 0x38) &= 0xFFFEFFFF;
 
-    *(void **)((u8 *)lbl_803D2140 + 0x3C) = arg1;
-    *(u32 *)((u8 *)lbl_803D2140 + 0x40) = zero;
-    *(u32 *)((u8 *)lbl_803D2140 + 0x44) = zero;
-    *(u32 *)((u8 *)lbl_803D2140 + 0x60) = 1;
-    *(void **)((u8 *)lbl_803D2140 + 0x48) = (void *)VFiPFCODE_CP932_OEM2Unicode;
-    *(void **)((u8 *)lbl_803D2140 + 0x4C) = (void *)VFiPFCODE_CP932_Unicode2OEM;
-    *(void **)((u8 *)lbl_803D2140 + 0x50) = (void *)fn_800B7200;
-    *(void **)((u8 *)lbl_803D2140 + 0x54) = (void *)VFiPFCODE_CP932_isOEMMBchar;
-    *(void **)((u8 *)lbl_803D2140 + 0x58) = (void *)fn_800B72B0;
-    *(void **)((u8 *)lbl_803D2140 + 0x5C) = (void *)fn_800B72E4;
+    *(void **)((u8 *)vfManagerBlock + 0x3C) = arg1;
+    *(u32 *)((u8 *)vfManagerBlock + 0x40) = zero;
+    *(u32 *)((u8 *)vfManagerBlock + 0x44) = zero;
+    *(u32 *)((u8 *)vfManagerBlock + 0x60) = 1;
+    *(void **)((u8 *)vfManagerBlock + 0x48) = (void *)VFiPFCODE_CP932_OEM2Unicode;
+    *(void **)((u8 *)vfManagerBlock + 0x4C) = (void *)VFiPFCODE_CP932_Unicode2OEM;
+    *(void **)((u8 *)vfManagerBlock + 0x50) = (void *)fn_800B7200;
+    *(void **)((u8 *)vfManagerBlock + 0x54) = (void *)VFiPFCODE_CP932_isOEMMBchar;
+    *(void **)((u8 *)vfManagerBlock + 0x58) = (void *)fn_800B72B0;
+    *(void **)((u8 *)vfManagerBlock + 0x5C) = (void *)fn_800B72E4;
 
-    record = (u8 *)lbl_803D2140 + 0xA0;
+    record = (u8 *)vfManagerBlock + 0xA0;
     for (i = 0; i < 0x1A; i++, record += 0x1FC8)
         vfMemset((const char *)record, 0, 0x1FC8);
 
-    fn_800B7710((u8 *)lbl_803D2140 + 0x64);
+    fn_800B7710((u8 *)vfManagerBlock + 0x64);
     __AXDSPInitCallback_800B7860();
     return 0;
 }
@@ -11431,7 +11431,7 @@ extern "C" s32 fn_800B6004(void *arg0)
         *((u16 *) (((u8 *) arg0) + 0x1F8C)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x1F8C))) & 0xFFFFFFF7);
       }
       fn_800A53E8(arg0);
-      lbl_803D2140[13] = lbl_803D2140[13] - 1;
+      vfManagerBlock[13] = vfManagerBlock[13] - 1;
     }
     if (fn_800A53C0(arg0) != 0)
     {
@@ -11443,7 +11443,7 @@ extern "C" s32 fn_800B6004(void *arg0)
           case 0:
             *((u16 *) (((u8 *) arg0) + 0x1FAC)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x1FAC))) & 0xFFF8);
             fn_800A53E8(arg0);
-            lbl_803D2140[13] = lbl_803D2140[13] + 1;
+            vfManagerBlock[13] = vfManagerBlock[13] + 1;
             goto block_13;
 
           default:
@@ -11490,7 +11490,7 @@ extern "C" s32 fn_800B6004(void *arg0)
         *((u16 *) (((u8 *) arg0) + 0x1F8C)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x1F8C))) & 0xFFFFFFF7);
       }
       fn_800A53E8(arg0);
-      lbl_803D2140[13] = lbl_803D2140[13] - 1;
+      vfManagerBlock[13] = vfManagerBlock[13] - 1;
     }
     if (fn_800A53C0(arg0) != 0)
     {
@@ -11524,7 +11524,7 @@ static inline s32 CacheKeyMatch(CacheKey *e, s32 key) {
     return e->flag != 0 && key == e->key;
 }
 static inline s32 CacheKeyFind(s32 key) {
-    CacheKey *e = (CacheKey *)((u8 *)lbl_803D2140 + 0x88);
+    CacheKey *e = (CacheKey *)((u8 *)vfManagerBlock + 0x88);
     if (CacheKeyMatch(e, key)) return 1;
     if (CacheKeyMatch(e + 1, key)) return 1;
     if (CacheKeyMatch(e + 2, key)) return 1;
@@ -11538,7 +11538,7 @@ extern "C" s32 fn_800B6200(void *arg0, void *arg1) {
     CacheSlot *slots;
     CacheKey *cache;
     if ((*(u16 *)((u8 *)arg0 + 0x1F8C) & 8) == 0) return 9;
-    fn_800B77C0((u8 *)lbl_803D2140 + 0x64);
+    fn_800B77C0((u8 *)vfManagerBlock + 0x64);
     ((void (*)(s32 *))fn_800B78F0)(&key);
     slots = (CacheSlot *)((u8 *)arg0 + 0x1654);
     for (i = 1; i < 4; i++) {
@@ -11549,7 +11549,7 @@ extern "C" s32 fn_800B6200(void *arg0, void *arg1) {
     }
     if (i == 4) {
         found = 0;
-        cache = (CacheKey *)((u8 *)lbl_803D2140 + 0x88);
+        cache = (CacheKey *)((u8 *)vfManagerBlock + 0x88);
         for (j = 0; j < 3; j++) {
             cache[j].flag &= 1;
             if (cache[j].flag && cache[j].key == key) {
@@ -11570,7 +11570,7 @@ extern "C" s32 fn_800B6200(void *arg0, void *arg1) {
             *(CacheSlotData *)arg1 = slots[0].data;
         }
     }
-    fn_800B783C((u8 *)lbl_803D2140 + 0x64);
+    fn_800B783C((u8 *)vfManagerBlock + 0x64);
     return 0;
 }
 #pragma unroll reset
@@ -11581,16 +11581,16 @@ extern "C" s32 fn_800B63FC(void) {
     u32 i;
     s32 *p;
     s32 key;
-    fn_800B77C0((u8 *)lbl_803D2140 + 0x64);
+    fn_800B77C0((u8 *)vfManagerBlock + 0x64);
     result = 0;
     ((void (*)(s32 *))fn_800B78F0)(&key);
-    p = lbl_803D2140 + 3;
+    p = vfManagerBlock + 3;
     for (i = 1; i < 4; p += 3, i++) {
-        if ((p[0] & 1) && key == p[1]) { result = lbl_803D2140[i * 3 + 2]; break; }
+        if ((p[0] & 1) && key == p[1]) { result = vfManagerBlock[i * 3 + 2]; break; }
     }
     if (i == 4) {
         s32 k = key;
-        s32 *e = lbl_803D2140;
+        s32 *e = vfManagerBlock;
         e[0x22] &= 1;
         if (e[0x22] && k == e[0x23]) found = 1;
         else {
@@ -11604,18 +11604,18 @@ extern "C" s32 fn_800B63FC(void) {
             }
         }
         if (found) {
-            p = lbl_803D2140 + 3;
+            p = vfManagerBlock + 3;
             for (i = 1; i < 4; p += 3, i++) {
                 if (!(p[0] & 1)) {
-                    lbl_803D2140[i * 3] |= 1;
-                    lbl_803D2140[i * 3 + 1] = key;
-                    result = lbl_803D2140[i * 3 + 2];
+                    vfManagerBlock[i * 3] |= 1;
+                    vfManagerBlock[i * 3 + 1] = key;
+                    result = vfManagerBlock[i * 3 + 2];
                     break;
                 }
             }
-        } else result = lbl_803D2140[2];
+        } else result = vfManagerBlock[2];
     }
-    fn_800B783C(&lbl_803D2140[25]);
+    fn_800B783C(&vfManagerBlock[25]);
     return result;
 }
 #pragma opt_propagation reset
@@ -11623,13 +11623,13 @@ extern "C" s32 fn_800A485C(s32);
 extern "C" void *fn_800B65A0(s8 driveLetter) {
     /* Returns the volume slot for a drive letter, or NULL if out of range. */
     s16 index = (s16)(fn_800A485C(driveLetter) - 0x41);
-    fn_800B77C0((void *)(lbl_803D2140 + 0x19));
+    fn_800B77C0((void *)(vfManagerBlock + 0x19));
     if (index < 0 || index >= 0x1A) {
-        fn_800B783C((void *)(lbl_803D2140 + 0x19));
+        fn_800B783C((void *)(vfManagerBlock + 0x19));
         return 0;
     }
-    fn_800B783C((void *)(lbl_803D2140 + 0x19));
-    return (u8 *)lbl_803D2140 + index * 0x1FC8 + 0xA0;
+    fn_800B783C((void *)(vfManagerBlock + 0x19));
+    return (u8 *)vfManagerBlock + index * 0x1FC8 + 0xA0;
 }
 
 
@@ -11653,11 +11653,11 @@ struct VFiPFDriverParams {
     s32 sectorsPerCluster;            /* 0x10 -> volume sectorsPerCluster */
 };
 
-/* The VF instance (lbl_803D2140). */
-#define VF_ATTACHED_DEVICES (*(s32 *)((u8 *)lbl_803D2140 + 0x30))
-#define VF_MOUNTED_VOLUMES (*(s32 *)((u8 *)lbl_803D2140 + 0x34))
-#define VF_LAST_ERROR      (*(s32 *)((u8 *)lbl_803D2140 + 0x40))
-#define VF_LOCK            ((u8 *)lbl_803D2140 + 0x64)
+/* The VF instance (vfManagerBlock). */
+#define VF_ATTACHED_DEVICES (*(s32 *)((u8 *)vfManagerBlock + 0x30))
+#define VF_MOUNTED_VOLUMES (*(s32 *)((u8 *)vfManagerBlock + 0x34))
+#define VF_LAST_ERROR      (*(s32 *)((u8 *)vfManagerBlock + 0x40))
+#define VF_LOCK            ((u8 *)vfManagerBlock + 0x64)
 #define VF_ERR_NO_SLOT     0x4  /* no volume slot, or too many drives attached */
 #define VF_ERR_NO_DEVICE   0xA /* nothing mounted at that drive letter */
 #define VF_ERR_NAME        0x11 /* the drive name could not be registered */
@@ -11671,7 +11671,7 @@ extern "C" s32 fn_800A53F8(void *);
 /* Attach driver's device as a drive of the file system, mounting the volume on
  * it at once when the drive holds media.
  *
- * The VF instance (lbl_803D2140) holds 26 volume slots, one per drive letter
+ * The VF instance (vfManagerBlock) holds 26 volume slots, one per drive letter
  * 'A'..'Z'.  name, when given, is registered with the device table first
  * (fn_800B94EC, which stores index with it); a refusal is VF_ERR_NAME, and a
  * run with no free slot or with 26 drives attached already is VF_ERR_NO_SLOT.
@@ -11698,7 +11698,7 @@ extern "C" s32 fn_800A53F8(void *);
     if (params->cacheSectors == 0) params->cacheSectors = 1;
     params2 = driver->params;
     if (params2->sectorsPerCluster == 0) params2->sectorsPerCluster = 1;
-    base = (u8 *)lbl_803D2140;
+    base = (u8 *)vfManagerBlock;
     driver->flags = 0;
     driver->letter = 0;
     fn_800B77C0(base + 0x64);
@@ -11707,7 +11707,7 @@ extern "C" s32 fn_800A53F8(void *);
         *(s32 *)(base + 0x40) = VF_ERR_NAME;
         return VF_ERR_NAME;
     }
-    p = (u8 *)lbl_803D2140 + 0xA0;
+    p = (u8 *)vfManagerBlock + 0xA0;
     for (slot_index = 0; slot_index < VF_MAX_VOLUMES; p += VF_VOLUME_SIZE, slot_index++) {
         slot = (VFiPFVolume *)p;
         if ((slot->flags & VF_VOL_IN_USE) == 0) {
@@ -11746,7 +11746,7 @@ extern "C" s32 fn_800A53F8(void *);
         return result;
     }
     slot->flags |= VF_VOL_IN_USE;
-    base = (u8 *)lbl_803D2140;
+    base = (u8 *)vfManagerBlock;
     driver->flags |= 1;
     slot->letter = slot_index + VF_FIRST_LETTER;
     driver->letter = slot_index + VF_FIRST_LETTER;
@@ -11805,10 +11805,10 @@ s32 mountDriveByLetter(s8 driveLetter) {
     s32 mountResult;
     u8 *vfState;
 
-    vf = (u8 *)lbl_803D2140;
+    vf = (u8 *)vfManagerBlock;
     fn_800B77C0(vf + 0x64);
     if (driveIndex < 0 || driveIndex >= 0x1A) {
-        fn_800B783C((u8 *)lbl_803D2140 + 0x64);
+        fn_800B783C((u8 *)vfManagerBlock + 0x64);
         volume = 0;
     } else {
         fn_800B783C(vf + 0x64);
@@ -11817,16 +11817,16 @@ s32 mountDriveByLetter(s8 driveLetter) {
     }
     volFlags = volume->flags;
     if (volFlags & 8) {
-        *(s32 *)((u8 *)lbl_803D2140 + 0x40) = 10;
+        *(s32 *)((u8 *)vfManagerBlock + 0x40) = 10;
         volume->result = 10;
         return 10;
     }
     if (!(volFlags & 1)) {
-        *(s32 *)((u8 *)lbl_803D2140 + 0x40) = 10;
+        *(s32 *)((u8 *)vfManagerBlock + 0x40) = 10;
         volume->result = 10;
         return 10;
     }
-    fn_800B77C0((u8 *)lbl_803D2140 + 0x64);
+    fn_800B77C0((u8 *)vfManagerBlock + 0x64);
     result = fn_800A54AC(volume);
     if (result == 0) {
         goto no_result;
@@ -11840,7 +11840,7 @@ check_result:
     if (mountResult == 0) {
         goto clear_flags;
     }
-    vfOut = (u8 *)lbl_803D2140;
+    vfOut = (u8 *)vfManagerBlock;
     fn_800B783C(vfOut + 0x64);
     *(s32 *)(vfOut + 0x40) = mountResult;
     result = mountResult;
@@ -11848,7 +11848,7 @@ check_result:
     return result;
 clear_flags:
     volume->flags &= 0xFFFE;
-    vfState = (u8 *)lbl_803D2140;
+    vfState = (u8 *)vfManagerBlock;
     result = *(s32 *)(vfState + 0x30);
     *(s32 *)(vfState + 0x30) = result - 1;
     fn_800B783C(vfState + 0x64);
@@ -11860,7 +11860,7 @@ clear_flags:
 extern "C" s32 fn_800B5B94(void *, s32);
 /* Unmount the drive whose letter is arg0 ('A'..'Z').
  *
- * The volume is the 0x1FC8-byte slot of the VF instance (lbl_803D2140) that
+ * The volume is the 0x1FC8-byte slot of the VF instance (vfManagerBlock) that
  * belongs to that letter.  Whatever the media-change callbacks left pending on
  * it is carried out first: a pending unmount (VF_VOL_UNMOUNT_PENDING) closes
  * every file and directory and the device itself, and a pending mount
@@ -11880,10 +11880,10 @@ extern "C" s32 fn_800B5B94(void *, s32);
     s32 unmount_result;
     result = 0;
     index = fn_800A485C((s32)driveLetter) - 0x41;
-    vol = (u8 *)lbl_803D2140;
+    vol = (u8 *)vfManagerBlock;
     fn_800B77C0(vol + 0x64);
     if ((index < 0) || (index >= 0x1A)) {
-        fn_800B783C((u8 *)lbl_803D2140 + 0x64);
+        fn_800B783C((u8 *)vfManagerBlock + 0x64);
         vol = 0;
     } else {
         fn_800B783C(vol + 0x64);
@@ -12170,7 +12170,7 @@ extern "C" s16 fn_800B72B0(s32 unicode) {
 extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32, u32*);
 extern "C" s32 fn_800A4BF4(s32, u16*, s16*);
 /* CP932 code-conversion callback installed in the codec table at
- * lbl_803D2140+0x5C; this implementation reports a default of 0. */
+ * vfManagerBlock+0x5C; this implementation reports a default of 0. */
 extern "C" s32 fn_800B72E4(void) { return 0; }
 
 extern "C" s32 VFiPFAPI_ParseOpenModeString(char *modeString) {
@@ -12235,15 +12235,15 @@ extern "C" s32 fn_800B73E4(s32 status) {
 extern "C" s32 fn_800B73BC(s32);
 
 #pragma dont_inline on
-/* Attaches/mounts a NULL-terminated list of VF drivers (VFiPFDRV_Attach). Optional context at +0x50 is passed as the third argument; on empty list sets lbl_803D2140+0x40 (last error) to 10 and returns fn_800B73BC(result). */
+/* Attaches/mounts a NULL-terminated list of VF drivers (VFiPFDRV_Attach). Optional context at +0x50 is passed as the third argument; on empty list sets vfManagerBlock+0x40 (last error) to 10 and returns fn_800B73BC(result). */
 extern "C" void fn_800B7408(s32* drivers, void* context) {
     extern s32 VFiPFDRV_Attach(void*, void*, s32);
     extern s32 fn_800B73BC(s32);
-    extern s32 lbl_803D2140[];
+    extern s32 vfManagerBlock[];
     s32 result;
     if ((drivers == 0) || (*drivers == 0)) {
         result = 10;
-        *(s32*)((u8*)lbl_803D2140 + 0x40) = 10;
+        *(s32*)((u8*)vfManagerBlock + 0x40) = 10;
     } else {
         while (*drivers != 0) {
             if (context != 0)
@@ -12330,7 +12330,7 @@ extern "C" s32 fn_800A4E80(void *, s32, u32);
 extern "C" s32 fn_800A9A4C(void *, s32, s32);
 /* Opens a file/path handle with fn_800A4E80 (mode 1) and, on success, performs
  * an additional setup/operation via fn_800A9A4C on the local handle; on failure
- * stores the error code in lbl_803D2140's field at offset 0x40, then finalizes
+ * stores the error code in vfManagerBlock's field at offset 0x40, then finalizes
  * via fn_800B73BC. */
 extern "C" void fn_800B7610(void *path, s32 arg1, s32 arg2) {
     s32 handle;
@@ -12338,7 +12338,7 @@ extern "C" void fn_800B7610(void *path, s32 arg1, s32 arg2) {
     if (result == 0) {
         fn_800A9A4C(&handle, arg1, arg2);
     } else {
-        M2C_FIELD(lbl_803D2140, s32 *, 0x40) = result;
+        M2C_FIELD(vfManagerBlock, s32 *, 0x40) = result;
     }
     ((void (*)(void))fn_800B73BC)();
 }
@@ -14142,7 +14142,7 @@ extern "C" u8 fn_800BA974(s32 arg0, u8 *arg1, s32 arg2) {
         return 0;
 
     record = (u8 *)resourceManagerState + 0x61C;
-    groupBase = (u8 *)lbl_803D2140;
+    groupBase = (u8 *)vfManagerBlock;
     out = arg1;
     count = 0;
     i = 0;
@@ -26877,7 +26877,7 @@ extern "C" void VFiPFSTR_MoveStrPos(void *strPos, s16 charCount, s32 unused) {
     s16 byteOffset = 0;
     if (cursor->mode == 1) {
         p = cursor->pos;
-        codePage = (CodePageFuncs *)lbl_803D2140;
+        codePage = (CodePageFuncs *)vfManagerBlock;
         while (charCount != 0) {
             if (codePage->isMultiByteLead((s8)*p, 1) != 0)
                 byteOffset = (s16)(byteOffset + 1);
@@ -26887,7 +26887,7 @@ extern "C" void VFiPFSTR_MoveStrPos(void *strPos, s16 charCount, s32 unused) {
     } else {
         s16 i = 0;
         u8 *p2 = cursor->pos;
-        codePage = (CodePageFuncs *)lbl_803D2140;
+        codePage = (CodePageFuncs *)vfManagerBlock;
         while (i < charCount) {
             s32 charWidth = codePage->getCharWidth(p2);
             p2 += charWidth * 2;
@@ -26934,7 +26934,7 @@ extern "C" u16 VFiPFSTR_StrNumChar(s32 context, s32 selector) {
     if (*(u32 *)((u8 *)context + 0xC) == 1U) {
         count = 0;
         while ((s8)*str != 0) {
-            if (((s32 (**)(s8, s32))((u8 *)lbl_803D2140 + 0x54))[0]((s8)*str, 1) != 0) {
+            if (((s32 (**)(s8, s32))((u8 *)vfManagerBlock + 0x54))[0]((s8)*str, 1) != 0) {
                 str++;
             }
             str++;
@@ -26943,7 +26943,7 @@ extern "C" u16 VFiPFSTR_StrNumChar(s32 context, s32 selector) {
     } else {
         count = 0;
         while ((s8)str[0] != 0 || (s8)str[1] != 0) {
-            str += ((s32 (**)(u8 *))((u8 *)lbl_803D2140 + 0x58))[0](str);
+            str += ((s32 (**)(u8 *))((u8 *)vfManagerBlock + 0x58))[0](str);
             count++;
         }
     }
@@ -26966,7 +26966,7 @@ extern "C" s32 VFiPFSTR_StrCmp(void *arg0, s32 arg1) {
     default:
         break;
     }
-    table = (u8 *)lbl_803D2140;
+    table = (u8 *)vfManagerBlock;
     cursor = *(u16 **)arg0;
 loop:
     ((UnicodeCompareCallback *)(table + 0x48))[0](code, &converted);
@@ -26996,7 +26996,7 @@ extern "C" s32 VFiPFSTR_StrNCmp(s32 arg0_, const void *arg1_, s32 arg2_, s32 arg
     if (arg2 == 1) p = (u16 *)(*(u8 **)arg0 + arg3 * 2);
     else p = (u16 *)(*(u8 **)((u8 *)arg0 + 4) + arg3 * 2);
     do {
-        ((void (*)(u8 *, u16 *))(*(u32 *)((u8 *)lbl_803D2140 + 0x48)))(arg1, &sp8);
+        ((void (*)(u8 *, u16 *))(*(u32 *)((u8 *)vfManagerBlock + 0x48)))(arg1, &sp8);
         result = *p;
         arg1++;
         count--;
@@ -27015,7 +27015,7 @@ extern "C" void vfSetVolumeName(void *volume, const void *name) {
 #pragma opt_propagation off
 extern "C" void fn_800A52DC(u32 arg0) {
     s32 i;
-    u8 *ptr = (u8 *)lbl_803D2140 + 0xA0;
+    u8 *ptr = (u8 *)vfManagerBlock + 0xA0;
     for (i = 0; i < 13; i++, ptr += 0x3F90) {
         if (i == 13) continue;
         if (*(u32 *)(ptr + 0x1FBC) == arg0) {
@@ -27037,7 +27037,7 @@ extern "C" void fn_800A52DC(u32 arg0) {
 #pragma opt_propagation reset
 extern "C" void fn_800A535C(u32 arg0)
 {
-  u8 *ptr = ((u8 *) lbl_803D2140) + 0xA0;
+  u8 *ptr = ((u8 *) vfManagerBlock) + 0xA0;
   s32 i;
   for (i = 0; i < 13; i++, ptr += 0x3F90)
   {
@@ -27100,7 +27100,7 @@ extern "C" s32 fn_800A53F8(void *volume) {
         fn_800A76A0(*(void **)((u8 *)volume + 0x1FBC));
         if (status == 0x15) {
             deviceError = fn_800A71D8(*(void **)((u8 *)volume + 0x1FBC));
-            *(s32 *)((u8 *)lbl_803D2140 + 0x44) = deviceError;
+            *(s32 *)((u8 *)vfManagerBlock + 0x44) = deviceError;
             *(s32 *)((u8 *)volume + 0x1F84) = deviceError;
             return 0x1000;
         }
@@ -27126,7 +27126,7 @@ continue_check:
     if (status != 21)
         goto error;
     devErr = fn_800A71D8(*(void **)((u8 *)volume + 0x1FBC));
-    *(s32 *)((u8 *)lbl_803D2140 + 0x44) = devErr;
+    *(s32 *)((u8 *)vfManagerBlock + 0x44) = devErr;
     *(s32 *)((u8 *)volume + 0x1F84) = devErr;
     return 0x1000;
 error:
@@ -27246,7 +27246,7 @@ extern "C" s32 fn_800A5788(void *volume, s32 arg) {
     if (result != 21)
         goto fail;
     status = ((s32 (*)(void *))fn_800A71D8)(*(void **)((u8 *)volume + 0x1FBC));
-    *(s32 *)((u8 *)lbl_803D2140 + 0x44) = status;
+    *(s32 *)((u8 *)vfManagerBlock + 0x44) = status;
     *(s32 *)((u8 *)volume + 0x1F84) = status;
     return 0x1000;
 fail:
@@ -27256,7 +27256,7 @@ notReady:
 }
 #pragma dont_inline reset
 extern "C" s32 fn_800A5800(void *arg0, s32 arg1) {
-#define gParserContext lbl_803D2140
+#define gParserContext vfManagerBlock
 #define ParserStep fn_800A7338
 #define GetParsedValue fn_800A71D8
     /* Queries parser state for arg1; on command 21 caches the parsed value in the global context and object, returning 0x1000. */
@@ -27280,7 +27280,7 @@ extern "C" s32 fn_800A71A0(s32 *);
 extern "C" s32 fn_800A7610(void *);
 extern "C" s32 fn_800A76A0(void *);
 /* Read from the volume's device and, on a 0x15 (partial/OK) result, record the
- * device status in the global at lbl_803D2140+0x44 and in the volume at 0x1F84.
+ * device status in the global at vfManagerBlock+0x44 and in the volume at 0x1F84.
  * Returns 0x1000 on that result, -1 on other non-zero results, or 0 on zero. */
 extern "C" s32 fn_800A586C(void *arg0, s32 a, s32 b, s32 c, s32 d) {
     s32 result;
@@ -27289,7 +27289,7 @@ extern "C" s32 fn_800A586C(void *arg0, s32 a, s32 b, s32 c, s32 d) {
     if (result == 0) goto zero;
     if (result != 21) goto fail;
     value = ((s32 (* volatile)(void *))fn_800A71D8)(*(void **)((u8 *)arg0 + 0x1FBC));
-    *(s32 *)((u8 *)lbl_803D2140 + 0x44) = value;
+    *(s32 *)((u8 *)vfManagerBlock + 0x44) = value;
     *(s32 *)((u8 *)arg0 + 0x1F84) = value;
     return 0x1000;
 fail: return -1;
@@ -27307,7 +27307,7 @@ extern "C" s32 fn_800A58E0(void *ctx, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (result == 0) goto zero;
     if (result != 21) goto fail;
     value = ((s32 (* volatile)(void *))fn_800A71D8)(*(void **)((u8 *)ctx + 0x1FBC));
-    *(s32 *)((u8 *)lbl_803D2140 + 0x44) = value;
+    *(s32 *)((u8 *)vfManagerBlock + 0x44) = value;
     *(s32 *)((u8 *)ctx + 0x1F84) = value;
     return 0x1000;
 fail: return -1;
