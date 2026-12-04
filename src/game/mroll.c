@@ -797,59 +797,6 @@ static inline void updateInfoDst_80240BA4(InfoDstObj_80240BA4 *infoDst, char *na
     }
 }
 extern "C" void *fn_80240BA4(void *arg0, s32 arg1, void *arg2, void *arg3, void *arg4, void *arg5) {
-    struct Pair8 {
-        s32 a, b;
-    };
-    struct Info2C {
-        s32 header;
-        Pair8 pairs[5];
-    };
-    struct Collection {
-        virtual s32 f0() = 0;
-        virtual s32 f1() = 0;
-        virtual s32 f2() = 0;
-        virtual s32 getCount() = 0;
-        virtual void *getItem(s32) = 0;
-        virtual s32 getResult(s32) = 0;
-        virtual void f8() = 0;
-        virtual void f9() = 0;
-        virtual void f10() = 0;
-        virtual void f11() = 0;
-        virtual void f12() = 0;
-        virtual void f13() = 0;
-        virtual void f14() = 0;
-        virtual void f15() = 0;
-        virtual void f16() = 0;
-        virtual void f17() = 0;
-        virtual void f18() = 0;
-        virtual void f19() = 0;
-        virtual void f20() = 0;
-        virtual void f21() = 0;
-        virtual void f22() = 0;
-        virtual void f23() = 0;
-        virtual void draw(s32, void *, void *) = 0;
-    };
-    struct CtxObj {
-        u8 pad00[0x28];
-        void *record;
-        s32 idx;
-        s32 *field30;
-        void **field34;
-        void *field38;
-        s32 field3C;
-        u8 pad40[8];
-        s32 field48;
-        float field4C;
-        float field50;
-        u8 pad54[8];
-        char name5C[0x40];
-    };
-    struct InfoDstObj {
-        Info2C info;
-        u8 widgets[5][0x28];
-        char texts[5][0x64];
-        u8 tail2E8[4];
-    };
     struct SelfObj {
         u8 field00;
         s32 field04;
@@ -857,22 +804,17 @@ extern "C" void *fn_80240BA4(void *arg0, s32 arg1, void *arg2, void *arg3, void 
         void *vtable;
         s32 *field10;
         s32 *field14;
-        CtxObj *ctx;
-        InfoDstObj *infoDst;
+        CtxObj_80240BA4 *ctx;
+        InfoDstObj_80240BA4 *infoDst;
         u8 *field20;
-        Collection *col;
+        Collection_80240BA4 *col;
         s32 index;
         char name2C[0x20];
         char name4C[0x20];
         s32 result;
     };
 
-    InfoDstObj *infoDst;
-    CtxObj *ctx;
-    s32 i;
     s32 count, j, index;
-    void *item;
-    void *record;
     s32 *desired;
     SelfObj *self;
 
@@ -884,18 +826,18 @@ extern "C" void *fn_80240BA4(void *arg0, s32 arg1, void *arg2, void *arg3, void 
     self->field08 = 0;
     self->vtable = lbl_80342618;
     self->field14 = desired;
-    self->ctx = (CtxObj *)arg3;
-    self->infoDst = (InfoDstObj *)arg4;
+    self->ctx = (CtxObj_80240BA4 *)arg3;
+    self->infoDst = (InfoDstObj_80240BA4 *)arg4;
     self->field20 = (u8 *)arg5;
-    self->col = (Collection *)fn_8027DB40(6);
+    self->col = (Collection_80240BA4 *)fn_8027DB40(6);
     self->field08 = 1;
     self->index = 0;
 
     count = self->col->getCount();
     j = 0;
     while (j < count) {
-        item = self->col->getItem(j);
-        record = fn_8001668C(item, 0);
+        void *item = self->col->getItem(j);
+        void *record = fn_8001668C(item, 0);
         if (*(s32 *)((u8 *)record + 4) == *desired) {
             self->index = j;
             break;
@@ -907,8 +849,9 @@ extern "C" void *fn_80240BA4(void *arg0, s32 arg1, void *arg2, void *arg3, void 
     if (index >= 0 && index < self->col->getCount()) {
         void *item = self->col->getItem(index);
         void *record = fn_8001668C(item, 0);
-        *self->field14 = *(s32 *)((u8 *)record + 4);
-        *self->field10 = *(s32 *)((u8 *)record + 0x9C);
+        u8 *recordBytes = (u8 *)record;
+        *self->field14 = *(s32 *)(recordBytes + 4);
+        *self->field10 = *(s32 *)(recordBytes + 0x9C);
 
         {
             s32 n = 0x20;
@@ -937,76 +880,8 @@ extern "C" void *fn_80240BA4(void *arg0, s32 arg1, void *arg2, void *arg3, void 
         self->result = self->col->getResult(self->index);
         *(bool *)(self->field20 + 0xDD) = (self->result == 0);
 
-        ctx = self->ctx;
-        if (ctx->record != 0) {
-            s32 savedIdx = ctx->idx;
-            void *sub = fn_80016BC8(ctx->record, ctx->field3C);
-            *(s32 *)((u8 *)sub + 4) = savedIdx;
-        }
-        ctx->record = record;
-        s32 curIdx = ctx->idx;
-        if (*(s32 *)((u8 *)record + 0x98) - 1 < curIdx) {
-            curIdx = *(s32 *)((u8 *)record + 0x98) - 1;
-        }
-        ctx->idx = curIdx;
-
-        s32 idx = *(s32 *)((u8 *)fn_80016BC8(ctx->record, ctx->field3C) + 4);
-        ctx->idx = idx;
-        ctx->name5C[0] = 0;
-        if (idx >= 0 && idx < *(s32 *)((u8 *)ctx->record + 0x98)) {
-            void *val = *(void **)((u8 *)ctx->record + 0x64 + idx * 4);
-            *ctx->field34 = val;
-            fn_80255918(ctx->field38, val);
-            ((int (*)(void *, int, void *, ...))fn_801345D8)(
-                ctx->name5C, 0x40, lbl_8034287C,
-                ctx->idx + 1);
-            {
-                char *src = (char *)fn_80131234((s32 *)ctx->name5C);
-                char *dst = ctx->name5C;
-                s32 n = 0x40;
-                while ((*dst++ = *src++) != 0) {
-                    if (--n <= 0) {
-                        dst[-1] = 0;
-                        break;
-                    }
-                }
-            }
-        }
-
-        *ctx->field30 = ctx->idx;
-        ctx->field48 = -0xFA;
-        ctx->field4C = (float)ctx->idx;
-        ctx->field50 = (float)ctx->idx;
-
-        infoDst = self->infoDst;
-        void *info = ((void *(*)(void *))fn_80018A8C)(self->name2C);
-        if (info != 0) {
-            infoDst->info = *(Info2C *)info;
-
-            for (i = 0; i < 5; i++) {
-                char *src = (char *)infoDst->info.pairs[i].a;
-                if (src != 0) {
-                    char *dst = infoDst->texts[i];
-                    s32 n = 0x64;
-                    while ((*dst++ = *src++) != 0) {
-                        if (--n <= 0) {
-                            dst[-1] = 0;
-                            break;
-                        }
-                    }
-                } else {
-                    infoDst->texts[i][0] = 0;
-                }
-                ((Collection *)infoDst->widgets[i])->draw(i, &infoDst->info.pairs[i].b, infoDst->tail2E8);
-            }
-        } else {
-            memset(infoDst, 0, 0x2C);
-            infoDst->texts[0][0] = 0;
-            infoDst->texts[1][0] = 0;
-            infoDst->texts[2][0] = 0;
-            infoDst->texts[3][0] = 0;
-            infoDst->texts[4][0] = 0;
-        }
+        updateCtx_80240BA4(self->ctx, record);
+        updateInfoDst_80240BA4(self->infoDst, self->name2C);
     }
 
     return self;
