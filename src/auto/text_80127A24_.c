@@ -19,7 +19,7 @@ void fn_80127A24(void) {
     lbl_8055DF50 = 0;
 }
 
-void fn_80127A50(int record) {
+void PumpAndPopPointerEvent(int record) {
     /* Forward to the alarm helper, then pop the next 5-word record from the
        16-entry ring (lbl_8041DF58) into the caller's buffer. */
     PumpSystemTasks(record);

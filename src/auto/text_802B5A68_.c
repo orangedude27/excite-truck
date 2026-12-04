@@ -137,21 +137,22 @@ void fn_802B5B6C(void) {
 
 extern void *lbl_8055FA44;
 s32 fn_802B5B74(void *arg0) {
-#pragma opt_propagation off
+#pragma push
+#pragma opt_propagation on
     s32 workspace[51];
     s32 result;
     s32 index;
     void *object;
 
-    workspace[2] = 0x10;
     workspace[0] = (s32)&workspace[3];
+    workspace[2] = 0x10;
     workspace[1] = 0;
     object = ((void *(*)(void))fn_802B5B6C)();
     ((void (*)(void *, s32, s32, s32))fn_802B321C)(
         workspace, 0, *(s32 *)((u8 *)object + 8), lbl_8055FA40);
 
-    index = (s32)lbl_8055FA44;
     result = 0;
+    index = (s32)lbl_8055FA44;
     if (index >= 0 && index < workspace[1]) {
         result = 1;
     }
@@ -165,6 +166,8 @@ s32 fn_802B5B74(void *arg0) {
     workspace[1] = 0;
     workspace[2] = 0;
     return result;
+#pragma pop
+#pragma opt_propagation off
 }
 
 #pragma push
@@ -279,7 +282,7 @@ typedef struct {
 extern s32 lbl_804BFF80[26];
 extern void fn_802B83CC(void);
 extern s32 fn_802B8510(s32);
-extern s32 fn_80127A50(void *);
+extern s32 PumpAndPopPointerEvent(void *);
 extern s32 lbl_8055FA28;
 extern float lbl_8055FA08;
 extern float lbl_80564C5C;
@@ -2083,7 +2086,7 @@ void fn_802B8624(void *config) {
 extern void fn_802B83CC(void);
 extern void fn_802B84E4(void *);
 extern s32 fn_802B8510(s32);
-extern s32 fn_80127A50(void *);
+extern s32 PumpAndPopPointerEvent(void *);
 #pragma cplusplus on
 class Dummy_802B869C {
 public:
@@ -2101,7 +2104,7 @@ extern "C" void fn_802B869C(void) {
     /* Poll for an input event and apply its UI config when the active handler allows it. */
     s32 event[6];
     if (((Dummy_802B869C *)lbl_8055FA48)->f8() == 0) {
-        if (fn_80127A50(event) != 0) {
+        if (PumpAndPopPointerEvent(event) != 0) {
             fn_802B8624(event);
         } else {
             fn_802B8624(0);

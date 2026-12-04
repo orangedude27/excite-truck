@@ -2503,7 +2503,7 @@ extern "C" void fn_80148610(void *obj) {
 /* Return this object's "enabled" boolean flag (the byte at offset 4). */
 extern "C" u8 fn_80148624(void *obj) { return ((u8 *)obj)[4]; }
 
-extern "C" s32 fn_80127A50(void *);
+extern "C" s32 PumpAndPopPointerEvent(void *);
 extern "C" void fn_80010B80(s32, f32, f32, f32, f32);
 extern "C" f32 lbl_80558DC4;
 extern "C" f32 __fabsf(f32);
@@ -2551,7 +2551,7 @@ extern "C" void fn_8014862C(void *arg0)
   f32 eps = lbl_80558DC4;
   f32 zero = lbl_805615D4;
   (void) zero;
-  while (fn_80127A50(arg0) != 0)
+  while (PumpAndPopPointerEvent(arg0) != 0)
   {
     struct Cur *cur = obj->cur;
     u8 sbuf[0x40];
