@@ -255,7 +255,7 @@ typedef struct ChunkSys {
     s32 modelCount;   /* +0x28 how many of the eight models were found */
 } ChunkSys;
 
-/* One row of the chunk-system cache (lbl_804B4168), as fn_80292EC0 walks it,
+/* One row of the chunk-system cache (lbl_804B4168), as chunkCacheFind walks it,
  * fn_80292F40 fills it and fn_80292FB4 releases it. */
 typedef struct ChunkCacheEntry {
     char name[0x10];  /* +0x00 the name it was requested under (getChunkSys) */
@@ -316,7 +316,7 @@ void fn_802929D8(int chunkType, int chunkData, int initArg0, int initArg1) {
 }
 
 #pragma cplusplus on
-extern "C" int fn_80292EC0(void *, const char *, int *, int);
+extern "C" int chunkCacheFind(void *, const char *, int *, int);
 extern "C" int fn_80292DE8(const char *);
 extern "C" void *fn_802AE414(void *);
 extern "C" void fn_80292F40(void *, void *, const char *);
@@ -338,7 +338,7 @@ extern "C" int getChunkSys(const char *name, int unused) {
     };
     register char *strings = lbl_80349170;
     volatile int cacheIndex = -1;
-    if (((int (*)(void *, const char *, int *))fn_80292EC0)(lbl_804B4168, name, (int *)&cacheIndex) != 0) {
+    if (((int (*)(void *, const char *, int *))chunkCacheFind)(lbl_804B4168, name, (int *)&cacheIndex) != 0) {
         unsigned char *entry = lbl_804B4168 + cacheIndex * 0x18;
         int refCount = *(int *)(entry + 0x14);
         *(int *)(entry + 0x14) = refCount + 1;
@@ -528,7 +528,7 @@ void fn_80292EB4(void *cache) {
 /* Finds the cache row whose name matches `name` (case-insensitive, at most the
  * 15 characters a row holds), stores its index in *outIndex and returns 1;
  * returns 0 when the cache holds no such system. */
-int fn_80292EC0(void *cache, const char *name, s32 *outIndex, s32 unused) {
+int chunkCacheFind(void *cache, const char *name, s32 *outIndex, s32 unused) {
     ChunkCacheEntry *entry;
     int i;
     entry = ((ChunkCache *)cache)->entry;
