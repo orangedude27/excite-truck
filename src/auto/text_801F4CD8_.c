@@ -294,7 +294,7 @@ extern char lbl_8055B170[];
 __declspec(section ".sdata") extern char lbl_8055B168[];
 __declspec(section ".sdata") extern char lbl_8055B170[];
 #pragma cplusplus on
-extern "C" int fn_801F4ECC(void *arg0) {
+extern "C" int getPropertyFlags(void *arg0) {
     /* Query object flags/properties (vtable slot 0x30) and return a bitmask; rigid+flag is invalid. */
     int result = 0;
     Obj_801F4ECC *object = (Obj_801F4ECC *)arg0;
@@ -1324,7 +1324,7 @@ extern "C" void fn_801F6C04(void *self, int argA, int argB, void *sourceObj, int
     slotBase = (unsigned char *)self + slotCount * 0x48;
     obj = (DummyObj_801F7280 *)sourceObj;
     anchorId = getAnchorStyleIndex(obj->d5(lbl_8055B19C));
-    valueFlags = fn_801F4ECC(sourceObj);
+    valueFlags = getPropertyFlags(sourceObj);
     fn_801F602C(slotBase, argA, argB, anchorId, valueFlags);
     *(int *)(slotBase + 0x34) = flags;
     slotBase[0x38] = 1;
@@ -1398,7 +1398,7 @@ check:
 
 extern char lbl_8033AE20[], lbl_8033AE48[];
 extern int getAnchorStyleIndex(const char *);
-extern int fn_801F4ECC(void *);
+extern int getPropertyFlags(void *);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -1432,7 +1432,7 @@ extern "C" void addNonUniformFabric(void *arg0, int arg1, int arg2, void *arg3, 
     slot = (char *)arg0 + *(int *)((char *)arg0 + 0x2A0) * 0x54;
     anchorId = ((int (*)(const char *))getAnchorStyleIndex)(
         ((DummyDispatch *)arg3)->getName(lbl_8055B19C));
-    resolvedId = ((int (*)(void *))fn_801F4ECC)(arg3);
+    resolvedId = ((int (*)(void *))getPropertyFlags)(arg3);
     fn_801F602C(slot, arg1, arg2, anchorId, resolvedId);
     *(int *)(slot + 0x34) = arg4;
     slot[0x38] = 1;
@@ -1549,7 +1549,7 @@ extern "C" void addManualFabric(void *table, void *obj, void *context) {
     if (*(int *)((char *)table + 0x120) >= 4) {
         Abend_Panic(lbl_8033AE54);
     }
-    flags = fn_801F4ECC(obj);
+    flags = getPropertyFlags(obj);
     if (flags & 1) {
         Abend_Panic(lbl_8033AE78);
     }
@@ -1777,7 +1777,7 @@ void fn_801F75A4(void *arg0, void *arg1, void *arg2, int arg3) {
     temp_r29 = ResourceEntry_GetName(*(void **)((char *)*(void **)((char *)arg0 + 8) + 4));
     fn_801F7400(sp8, arg1, temp_r30);
 
-    if ((fn_801F4ECC(temp_r30) & 1) == 0) {
+    if ((getPropertyFlags(temp_r30) & 1) == 0) {
         ((void (*)(void *, void *, void *, void *, int))fn_801F6C04)(
             lbl_8055EC10, sp8, temp_r29, temp_r30, arg3);
         if (arg2 != 0 && lbl_8055EC1C == 0) {
