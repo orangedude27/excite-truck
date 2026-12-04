@@ -95,21 +95,30 @@ extern int __ieee754_rem_pio2(double, double *);
 
 extern unsigned char lbl_802FE850[];
 extern double lbl_805609D8, lbl_805609E0, lbl_805609E8, lbl_805609F0, lbl_805609F8, lbl_80560A00, lbl_80560A08;
-void fn_8002B0D8(unsigned char *s) {
-    register unsigned char *p = s;
-    unsigned char *base = lbl_802FE850;
-    int c;
-    unsigned skip;
-    goto check;
-loop:
-    c = (signed char)*p;
-    skip = 0;
-    if (c < 0 || c >= 256) skip = 1;
-    *p = skip ? c : *(unsigned char *)(*(unsigned int *)(*(unsigned int *)(base + 0x38) + 0x10) + c);
-    p++;
-check:
-    c = (signed char)*p;
-    if (c != 0) goto loop;
+volatile char fn_8002B0D8(unsigned char *s)
+{
+  unsigned char *base = lbl_802FE850;
+  int c;
+  unsigned char *p = s;
+  unsigned skip;
+  goto check;
+  loop:
+  c = (signed char) (*p);
+
+  skip = 0;
+  if ((c < 0) || (c >= 256))
+  {
+    skip = 1;
+  }
+  *p = (skip) ? (c) : (*((unsigned char *) (c + (*((unsigned int *) ((*((unsigned int *) (base + 0x38))) + 0x10))))));
+  p++;
+  check:
+  c = (signed char) (*p);
+
+  if (c != 0)
+  {
+    goto loop;
+  }
 }
 
 int stricmp(unsigned char *str1, unsigned char *str2) {
@@ -1490,13 +1499,16 @@ double sin(double x) {
 #pragma push
 #pragma scheduling on
 double fn_8002EF30(double x) {
-    int hx;
-    double y[2];
-    hx = *(int *)&x & 0x7fffffff;
-    if (hx <= 0x3fe921fb) return __kernel_tan(1, x, 0.0);
-    if (hx >= 0x7ff00000) return x - x;
-    hx = __ieee754_rem_pio2(x, y);
-    return __kernel_tan(1 - ((hx & 1) << 1), y[0], y[1]);
+    double y[2], z = 0.0;
+    int ix, n;
+    ix = __HI(x);
+    ix &= 0x7fffffff;
+    if (ix <= 0x3fe921fb) return __kernel_tan(1, x, z);
+    else if (ix >= 0x7ff00000) return x - x;
+    else {
+        n = __ieee754_rem_pio2(x, y);
+        return __kernel_tan(1 - ((n & 1) << 1), y[0], y[1]);
+    }
 }
 
 extern double __ieee754_acos(double);
