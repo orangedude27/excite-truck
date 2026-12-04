@@ -50,7 +50,7 @@ extern char lbl_8034DB28[];
 extern void fn_802E86D4(void);
 extern void fn_802E870C(void);
 extern int fn_802E8744(void *);
-extern void fn_80127464(void);
+extern void PumpSystemTasks(void);
 extern int NANDDelete(const char *);
 extern char sRmemcardDeletingMsg[];
 extern char sRmemcardDeleteFailedMsg[];
@@ -124,7 +124,7 @@ extern "C" int fn_802E8744(void *request) {
  * keep the system responsive, forwarding to the periodic task pump that drains
  * home-button work and dispatches background tasks. */
 void rmemcardYield(void) {
-    fn_80127464();
+    PumpSystemTasks();
 }
 
 #define nandSaveRefCount lbl_8056002C

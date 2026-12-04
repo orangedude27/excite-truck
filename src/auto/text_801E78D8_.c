@@ -58,7 +58,7 @@ extern float lbl_802F99F8[4];
 struct FourLongs { long w0, w1, w2, w3; };
 extern long lbl_8055AF10;
 extern void fn_802C6CF8(long);
-extern void fn_80127464(void);
+extern void PumpSystemTasks(void);
 extern void fn_801E8D48(void);
 extern void fn_801E8DD4(void);
 extern void fn_801E8E38(void);
@@ -138,35 +138,35 @@ void fn_801E7984(long arg0) {
     lbl_8055EB30 = (void *)fn_800167F4();
     lbl_8055EB2C = (void *)-1;
     fn_8001255C(lbl_8055AF14, lbl_80562DA0);
-    fn_80204460(); fn_80127464();
+    fn_80204460(); PumpSystemTasks();
     lbl_8055EB0C = -1; lbl_8055EB04 = 0; lbl_8055EB1C = 0; lbl_8055EB20 = 0;
     memset(base, 0, 0x10);
     *(long *)(base + 0x10) = 0;
     p[1] = 0; p[2] = 0; p[3] = 0;
     p_b1 = (long *)(base + 0x10);
     fn_801E89FC(); lbl_8055EB10 = 1;
-    fn_80127464(); fn_801EA2E8();
+    PumpSystemTasks(); fn_801EA2E8();
     lbl_8055EB3C = fn_8012850C(0xb40, strings + 0x10);
     lbl_8055EB40 = fn_8012850C(0xb40, strings + 0x20);
     lbl_8055EB38 = 0; lbl_8055EB34 = 0; lbl_8055EB08 = 1;
     fn_8001255C(lbl_8055AF18, lbl_80562DA4);
     fn_801EEFC8(); memset(&sp8, 0, 4); sp8 = *(long *)(arg0 + 0x3e0);
-    fn_80127464(); fn_80204BB8(); fn_80203C50(2); fn_801EFF4C(); fn_801EA4C4();
-    fn_801AEF28(arg0); fn_80127464(); fn_80176460(arg0 + 0x3e4, arg0, &sp8);
+    PumpSystemTasks(); fn_80204BB8(); fn_80203C50(2); fn_801EFF4C(); fn_801EA4C4();
+    fn_801AEF28(arg0); PumpSystemTasks(); fn_80176460(arg0 + 0x3e4, arg0, &sp8);
     if ((unsigned char)lbl_8055EB11 == 0) fn_8000D7F0(arg0);
     fn_801EA1D8(); fn_80287780(arg0); fn_801F4CD8(); fn_801EA31C(arg0 + 0x3e4);
     fn_801EA394(); fn_801FFB6C(); fn_8000A868(); fn_801B826C(arg0);
     fn_80136764(); fn_8013477C(arg0); fn_801F9E04(arg0); fn_80265D8C(arg0);
     fn_8001255C(strings + 0x34, lbl_80562DA0); fn_801DCE0C(0);
-    fn_801FC8DC(arg0); fn_8001285C(*(long *)(arg0 + 0x3e4)); fn_80139F5C(); fn_80127464();
+    fn_801FC8DC(arg0); fn_8001285C(*(long *)(arg0 + 0x3e4)); fn_80139F5C(); PumpSystemTasks();
     fn_801FA298(arg0); fn_801E96D8(arg0); fn_801EC11C(); fn_801E9564(arg0);
-    fn_80127464(); fn_80287800(arg0); fn_80127464(); fn_80176614(); fn_80127464();
-    fn_8027AA50(); fn_801FA9AC(); fn_80127464(); fn_801EEE38(); fn_802C6C30(); fn_80127464();
-    fn_8001255C(strings + 0x40, lbl_80562DA8); fn_801EA38C(); fn_80127464();
-    fn_802023D4(); fn_80127464(); fn_800125D4(strings + 0x4c, 1);
-    fn_8000D878(); fn_802C2C60(1); fn_802C8218(0); fn_80203FEC(); fn_80127464();
+    PumpSystemTasks(); fn_80287800(arg0); PumpSystemTasks(); fn_80176614(); PumpSystemTasks();
+    fn_8027AA50(); fn_801FA9AC(); PumpSystemTasks(); fn_801EEE38(); fn_802C6C30(); PumpSystemTasks();
+    fn_8001255C(strings + 0x40, lbl_80562DA8); fn_801EA38C(); PumpSystemTasks();
+    fn_802023D4(); PumpSystemTasks(); fn_800125D4(strings + 0x4c, 1);
+    fn_8000D878(); fn_802C2C60(1); fn_802C8218(0); fn_80203FEC(); PumpSystemTasks();
     Abend_Log(strings + 0x60, fn_802E2C20() - start);
-    fn_802ECC18(1); fn_80127464();
+    fn_802ECC18(1); PumpSystemTasks();
 }
 #pragma scheduling on
 
@@ -1311,7 +1311,7 @@ void fn_801E8F10(long arg0) {
     p = (struct Rec78 *)cnt;
     for (i = 0; i < *(long *)(cnt + 0x3C0); i++, p++) {
         sprintf(lbl_804881E8, lbl_80339BA0 + 0x1B0, i);
-        fn_80127464();
+        PumpSystemTasks();
         fn_8001255C(lbl_804881E8, lbl_80562DA0);
         X(1a)
         X(1c) X(1d) X(1e) X(1f) Y2 Y3 X(40) X(41) X(42) X(43)
@@ -1361,7 +1361,7 @@ void fn_801E9564(long sceneData) {
     long i;
 
     for (i = 0; i < 5; i++) fn_801E8D48();    // 'WHLP' wheel objects, "wheel" pool
-    fn_80127464();                            // finish pending work, run queued callbacks
+    PumpSystemTasks();                            // finish pending work, run queued callbacks
     fn_801E8F10(sceneData);                   // the objects placed by the track's records
     for (i = 0; i < 0xC; i++) fn_801E8DD4();  // 'Panl' objects, "MutableWob" pool
     for (i = 0; i < 0x40; i++) fn_801E8E38(); // 'MUTP' objects, "MutableWob" pool
@@ -1573,7 +1573,7 @@ void fn_801E96D8(long arg0) {
                         sp5C = sp40;
                         sp60 = sp44;
                     }
-                    fn_80127464();
+                    PumpSystemTasks();
                 } while (var_r19 == 0);
                 Abend_Log(sbase + 0x1E8, var_r17, ((char *(*)(void *))(*(void ***)var_r22)[2])(var_r22));
             }

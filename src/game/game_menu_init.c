@@ -91,7 +91,7 @@ extern void InitMenuSelectionState(void);
 extern void PrepareMenuSelectionLookup(void);
 extern void fn_8023BFBC(int, int);
 extern void WaitForNamedResource(void*);
-extern void fn_80127464(void);
+extern void PumpSystemTasks(void);
 extern void fn_80127434(void);
 
 extern void fn_801303A8(void);
@@ -306,8 +306,8 @@ int fn_80004D64(char* args) {
     WaitForNamedResource((char*)menuData + 0x90);
     fn_80133024();
     InitMenuVideoMode(lbl_80558900);
-    fn_80127464();
-    fn_80127464();
+    PumpSystemTasks();
+    PumpSystemTasks();
     fn_802062E8();
     fn_80230090();
     fn_801303A8();
@@ -315,15 +315,15 @@ int fn_80004D64(char* args) {
     fn_802E712C();
     ResetProgressMessageBlock();
     PostProgressMessage((char*)menuData + 0x128, 1, 1, lbl_80560100);
-    fn_80127464();
+    PumpSystemTasks();
     WaitForNamedResource((char*)menuData + 0x9c);
     fn_80232230();
     fn_80137B20();
     fn_80016354();
     fn_800125C4();
-    fn_80127464();
+    PumpSystemTasks();
     fn_800125C4();
-    fn_80127464();
+    PumpSystemTasks();
     fn_801E3C04();
     fn_80007F40();
     fn_8000D8C8();
@@ -338,7 +338,7 @@ int fn_80004D64(char* args) {
     fn_80018F40();
     fn_802789A8();
     fn_8020CA30();
-    fn_80127464();
+    PumpSystemTasks();
     fn_800218F4();
     fn_80211F44();
     fn_802E986C((void*)fn_8023E7A8);
@@ -350,7 +350,7 @@ int fn_80004D64(char* args) {
     fn_802E9880((void*)fn_8023F2C4);
     fn_802E9888((void*)fn_8023ED30);
     fn_802789AC();
-    fn_80127464();
+    PumpSystemTasks();
     ClearKeyHistory();
     fn_800049C0();
 }

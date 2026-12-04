@@ -114,7 +114,7 @@ extern "C" s32 stricmp(const char *, const char *);
 extern "C" s32 ResourceGetEntry(s32, s32, s32, s32, s32, s32);
 extern "C" const char lbl_805599A4[1];
 extern "C" void *findResourceEntry(char *arg0, s32 *arg1, u32 arg2);
-extern "C" void fn_80127464(void);
+extern "C" void PumpSystemTasks(void);
 extern "C" void Abend_Log(const char *, ...);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" const char lbl_8032AB78[];
@@ -1387,7 +1387,7 @@ extern "C" void *fn_8012BD98(const char *arg0, void **arg1, s32 arg2) {
                 *arg1 = p;
             } else if (lbl_8055DFF9 != 0) {
                 Abend_Log(lbl_8032AB2C, arg0);
-                fn_80127464();
+                PumpSystemTasks();
             }
             if (lbl_8055DFF9 != 0 && p == 0) ++tries;
             else break;
@@ -1559,7 +1559,7 @@ extern "C" s32 fn_8012C33C(char *path) {
  * (raised by fn_8012A7FC when a read of the archive had to wait), asks for
  * `path`'s data carrying the type tag `dataTag` (a fourcc such as 'ETOC') and
  * stops as soon as no read error happened or the data is in hand; a failed
- * read is logged and the background-task pump (fn_80127464) is run so the
+ * read is logged and the background-task pump (PumpSystemTasks) is run so the
  * pending load can finish - up to 10 attempts.  The last lookup result is
  * returned: the entry's data, or 0.  The four arguments after dataTag are the
  * out pointers ResourceGetEntry fills: entry id, data size, first reference and
@@ -1568,7 +1568,7 @@ extern "C" s32 getResourceData(s32 path, s32 dataTag, s32 outId, s32 outSize, s3
 #define sLoadRetryFlag   lbl_8055DFF9
 #define ResourceGetInner ResourceGetEntry
 #define badReadMsg       lbl_8032AB78 /* "ResourceGet(%s): BAD READ, retrying" */
-#define pumpTasks        fn_80127464
+#define pumpTasks        PumpSystemTasks
     s32 result;
     s32 attempt;
     for (attempt = 0; attempt < 10; attempt++) {
@@ -2793,7 +2793,7 @@ extern "C" void fn_8012E2CC(void *arg0) {
     if (currentRequest == 0) return;
     goto check_status;
 retry_status:
-    fn_80127464();
+    PumpSystemTasks();
     KERNEL_WaitMilliseconds(0xA);
 check_status:
     if (fn_8012D838(*(s32 *)((u8 *)currentRequest + 0x4C)) != 2) goto retry_status;
@@ -2988,7 +2988,7 @@ extern "C" s32 fn_8012E674(void *list) {
             start = KERNEL_GetTimeMs();
             deadline = start + 0x7D0;
             while (fn_8012D838(*(s32 *)(req + 0x4C)) != 2) {
-                fn_80127464();
+                PumpSystemTasks();
                 KERNEL_WaitMilliseconds(0xA);
                 now = KERNEL_GetTimeMs();
                 if (now > deadline) {
@@ -3052,7 +3052,7 @@ extern "C" void WaitForNamedResource(s32 arg0) {
             start = KERNEL_GetTimeMs();
             limit = start + 0x7D0;
             do {
-                fn_80127464();
+                PumpSystemTasks();
                 KERNEL_WaitMilliseconds(0xA);
                 current = KERNEL_GetTimeMs();
             } while (current <= limit);
@@ -3673,7 +3673,7 @@ extern "C" void *fn_8012C9C8(void) {
     return item;
 }
   
-  extern "C" void fn_80127464(void);
+  extern "C" void PumpSystemTasks(void);
   extern "C" const char lbl_8032AB78[];
   extern "C" u8 lbl_8055DFF9;
   extern "C" s32 lbl_8055E00C;

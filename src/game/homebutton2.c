@@ -21,7 +21,7 @@ void HomeMenu_setFade(s32 color, s32 on);        /* fade colour (aRGB) and wheth
 void drawFifoTriangles(s32, s32, s32, s32);       /* indexed triangles straight into the GX FIFO */
 void HomeMenu_drawUIAndFlush(void);                     /* draws the home-button UI, flushes the FIFO and waits for the GPU */
 void HomeMenu_endFrame(void);                     /* closes the frame: clears the FIFO state */
-void fn_80127464(void);
+void PumpSystemTasks(void);
   extern s32 ConfigGetAspectRatio(void);
   extern char lbl_80558860[];
   extern char lbl_8034E9E0[];
@@ -494,7 +494,7 @@ void HomeMenu_drainHandover(void) {
     if (wasRequested != 0) {
         while ((u8)gHomeMenuActive != 0) {
             HomeMenu_drawBlackFrame();
-            fn_80127464();
+            PumpSystemTasks();
         }
         HomeMenu_drawBlackFrame();
         gHandoverRequested = 0;

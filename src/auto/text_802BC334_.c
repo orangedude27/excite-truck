@@ -138,128 +138,151 @@ void PSVECNormalize(const Vec *, Vec *);
 void fn_801EA18C(void *, s32, s32);
 #pragma push
 #pragma scheduling invalid_target
-void fn_802BC588(float *arg0, float *arg1, float *arg2, float *arg3, float *arg4) {
-float sp14[3];
-float sp8[3];
-float one, f1, f2, f3, zero, f5;
-
-zero = 0.0f;
-f5 = arg3[0];
-f3 = arg3[1];
-f2 = arg3[2];
-f1 = arg3[3];
-one = lbl_80564D18;
-
-arg0[9] = f5;
-arg0[10] = zero;
-arg0[11] = f3;
-arg0[6] = f2;
-arg0[7] = zero;
-arg0[8] = f1;
-arg0[3] = zero;
-arg0[4] = one;
-arg0[5] = zero;
-PSVECCrossProduct((Vec *)(arg0 + 3), (Vec *)(arg0 + 6), (Vec *)arg0);
-
-sp14[0] = 0.0f;
-sp14[1] = lbl_80564D18;
-sp14[2] = 0.0f;
-fn_801EA18C(arg0 + 9, (s32)sp14, 0);
-arg2[0] = sp14[0];
-arg2[1] = sp14[1];
-arg2[2] = sp14[2];
-arg0[10] -= fn_802BC540((void *)sp14, arg4[21]);
-
-if ((u32)sp8 == (u32)((char *)arg4 + 0x34)) {
-float x0 = arg0[0], x1 = arg0[1], x2 = arg0[2];
-float x3 = arg0[3], x4 = arg0[4], x5 = arg0[5];
-float x6 = arg0[6], x7 = arg0[7], x8 = arg0[8];
-float a = arg4[13], b = arg4[14], c = arg4[15];
-sp8[0] = a * x0 + b * x3 + c * x6;
-sp8[1] = a * x1 + b * x4 + c * x7;
-sp8[2] = a * x2 + b * x5 + c * x8;
-} else {
+void fn_802BC588(float *arg0, float *arg1, float *arg2, const float *arg3, const float *arg4)
 {
-float tb = arg0[3] * arg4[14];
-float ta = arg0[0] * arg4[13];
-float tc = arg0[6] * arg4[15];
-sp8[0] = tc + (ta + tb);
-}
-{
-float tb = arg0[4] * arg4[14];
-float ta = arg0[1] * arg4[13];
-float tc = arg0[7] * arg4[15];
-sp8[1] = tc + (ta + tb);
-}
-{
-float tb = arg0[5] * arg4[14];
-float ta = arg0[2] * arg4[13];
-float tc = arg0[8] * arg4[15];
-sp8[2] = tc + (ta + tb);
-}
-}
-{
-float scale = arg3[4];
-sp8[0] *= scale;
-sp8[1] *= scale;
-sp8[2] *= scale;
-arg1[9] = arg0[9] + sp8[0];
-arg1[10] = arg0[10] + sp8[1];
-arg1[11] = arg0[11] + sp8[2];
-}
-
-if ((u32)(arg1 + 6) == (u32)((char *)arg4 + 0x40)) {
-float x0 = arg0[0], x1 = arg0[1], x2 = arg0[2];
-float x3 = arg0[3], x4 = arg0[4], x5 = arg0[5];
-float x6 = arg0[6], x7 = arg0[7], x8 = arg0[8];
-float a = arg4[16], b = arg4[17], c = arg4[18];
-arg1[6] = a * x0 + b * x3 + c * x6;
-arg1[7] = a * x1 + b * x4 + c * x7;
-arg1[8] = a * x2 + b * x5 + c * x8;
-} else {
-{
-float t1 = arg0[3] * arg4[17];
-float t0 = arg0[0] * arg4[16];
-float t2 = arg0[6] * arg4[18];
-arg1[6] = t2 + (t0 + t1);
-}
-{
-float t1 = arg0[4] * arg4[17];
-float t0 = arg0[1] * arg4[16];
-float t2 = arg0[7] * arg4[18];
-arg1[7] = t2 + (t0 + t1);
-}
-{
-float t1 = arg0[5] * arg4[17];
-float t0 = arg0[2] * arg4[16];
-float t2 = arg0[8] * arg4[18];
-arg1[8] = t2 + (t0 + t1);
-}
-}
-{
-float z = 0.0f;
-float o = lbl_80564D18;
-arg1[1] = z;
-arg1[0] = o;
-arg1[2] = z;
-}
-do { PSVECCrossProduct((Vec *)(arg1 + 6), (Vec *)arg1, (Vec *)(arg1 + 3)); } while (0);
-PSVECCrossProduct((Vec *)(arg1 + 3), (Vec *)(arg1 + 6), (Vec *)arg1);
-PSVECNormalize((Vec *)(arg1 + 3), (Vec *)(arg1 + 3));
-PSVECNormalize((Vec *)arg1, (Vec *)arg1);
-
-{
-float scale = arg3[4];
-arg0[0] *= scale;
-arg0[1] *= scale;
-arg0[2] *= scale;
-arg0[3] *= scale;
-arg0[4] *= scale;
-arg0[5] *= scale;
-arg0[6] *= scale;
-arg0[7] *= scale;
-arg0[8] *= scale;
-}
+  float sp14[3];
+  float sp8[3];
+  float one;
+  float f1;
+  float f2;
+  float f3;
+  volatile int pad;
+  float zero;
+  float f5;
+  f3 = arg3[1];
+  f2 = arg3[2];
+  one = lbl_80564D18;
+  f5 = arg3[0];
+  arg0[9] = f5;
+  zero = (unsigned long long) 0.0f;
+  arg0[10] = zero;
+  arg0[11] = f3;
+  arg0[6] = f2;
+  arg0[7] = 0.0f;
+  f1 = arg3[3];
+  arg0[8] = f1;
+  arg0[3] = 0.0f;
+  arg0[4] = one;
+  arg0[5] = 0.0f;
+  PSVECCrossProduct((Vec *) (arg0 + 3), (Vec *) (arg0 + 6), (Vec *) arg0);
+  sp14[0] = 0.0f;
+  sp14[1] = lbl_80564D18;
+  sp14[2] = 0.0f;
+  fn_801EA18C(9 + arg0, (s32) sp14, 0);
+  arg2[0] = sp14[0];
+  arg2[1] = sp14[1];
+  arg2[2] = sp14[2];
+  arg0[10] -= fn_802BC540((void *) sp14, arg4[21]);
+  if (((u32) sp8) == ((u32) (((char *) arg4) + 0x34)))
+  {
+    float x0 = arg0[0];
+    float x2 = arg0[2];
+    float x3 = arg0[3];
+    float x4 = arg0[4];
+    float x1 = arg0[1];
+    float x5 = arg0[5];
+    float x6 = arg0[6];
+    float x7 = arg0[7];
+    float a = arg4[13];
+    float b = arg4[14];
+    float x8 = arg0[8];
+    float c = arg4[15];
+    sp8[0] = ((x3 * b) + (a * x0)) + (c * x6);
+    sp8[1] = ((b * x4) + (a * x1)) + (c * x7);
+    sp8[2] = ((x2 * a) + (x5 * b)) + (c * x8);
+  }
+  else
+  {
+    {
+      float tb = arg0[3] * arg4[14];
+      float tc = arg0[6] * arg4[15];
+      float ta = arg0[0] * arg4[13];
+      sp8[0] = tc + (ta + tb);
+    }
+    {
+      float tb = arg0[4] * arg4[14];
+      float ta = arg0[1] * arg4[13];
+      float tc = arg0[7] * arg4[15];
+      sp8[1] = tc + (ta + tb);
+    }
+    {
+      float tb = arg0[5] * arg4[14];
+      float ta = arg0[2] * arg4[13];
+      float tc = arg0[8] * arg4[15];
+      sp8[2] = tc + (ta + tb);
+    }
+  }
+  {
+    float scale = arg3[4];
+    sp8[0] *= scale;
+    sp8[1] *= scale;
+    sp8[2] *= scale;
+    arg1[9] = arg0[9] + sp8[0];
+    arg1[10] = arg0[10] + sp8[1];
+    arg1[11] = arg0[11] + sp8[2];
+  }
+  if (((((u32) (arg1 + 6)) == ((u32) (((char *) arg4) + 0x40))) != 0) != 0)
+  {
+    float x0 = arg0[0];
+    float x2 = arg0[2];
+    float x3 = arg0[3];
+    float x4 = arg0[4];
+    float x1 = arg0[1];
+    float x5 = arg0[5];
+    float x6 = arg0[6];
+    float x7 = arg0[7];
+    float x8 = arg0[8];
+    float a = arg4[16];
+    float b = arg4[17];
+    float c = arg4[18];
+    arg1[6] = ((x3 * b) + (a * x0)) + (c * x6);
+    arg1[7] = ((b * x4) + (a * x1)) + (c * x7);
+    arg1[8] = ((a * x2) + (b * x5)) + (c * x8);
+  }
+  else
+  {
+    {
+      float t1 = arg0[3] * arg4[17];
+      float t2 = arg0[6] * arg4[18];
+      float t0 = arg0[0] * arg4[16];
+      arg1[6] = t2 + (t0 + t1);
+    }
+    {
+      float t1 = arg0[4] * arg4[17];
+      float t0 = arg0[1] * arg4[16];
+      float t2 = arg0[7] * arg4[18];
+      arg1[7] = t2 + (t0 + t1);
+    }
+    {
+      float t1 = arg0[5] * arg4[17];
+      float t0 = arg0[2] * arg4[16];
+      float t2 = arg0[8] * arg4[18];
+      arg1[8] = t2 + (t0 + t1);
+    }
+  }
+  {
+    float z = 0.0f;
+    float o = lbl_80564D18;
+    arg1[1] = 0.0f;
+    arg1[0] = o;
+    arg1[2] = 0.0f;
+  }
+  PSVECCrossProduct((Vec *) (arg1 + 6), (Vec *) arg1, (Vec *) (arg1 + 3));
+  PSVECCrossProduct((Vec *) (arg1 + 3), (Vec *) (arg1 + 6), (Vec *) arg1);
+  PSVECNormalize((Vec *) (arg1 + 3), (Vec *) (arg1 + 3));
+  PSVECNormalize((Vec *) arg1, (Vec *) arg1);
+  {
+    float scale = arg3[4];
+    arg0[0] *= scale;
+    arg0[1] *= scale;
+    arg0[2] *= scale;
+    arg0[3] *= scale;
+    arg0[4] *= scale;
+    arg0[5] *= scale;
+    arg0[6] *= scale;
+    arg0[7] *= scale;
+    arg0[8] *= scale;
+  }
 }
 #pragma cplusplus on
 #pragma processor 750
@@ -293,13 +316,14 @@ extern "C" void *fn_802BC9B0(const void *arg0, int arg1, float scale) {
     float b = bInput * scale;
     float a = aInput * scale;
     char *obj = (char *)fn_801284F8(0x2C, (int)&lbl_8034AB54);
+    float d20 = lbl_80564D20;
     if (obj != 0) {
         *(int *)(obj + 0xC) = 0;
         *(int *)(obj + 4) = 0;
         *(int *)(obj + 8) = 0;
         *(int *)(obj + 0x18) = 0x54554245;
         *(float *)(obj + 0x10) = value;
-        *(float *)(obj + 0x14) = lbl_80564D20;
+        *(float *)(obj + 0x14) = d20;
         *(int *)(obj + 0x20) = 100;
         *(int *)(obj + 0x1C) = 0;
         *(float *)(obj + 0x24) = b;
@@ -411,8 +435,8 @@ extern "C" void fn_802BCBDC(void) {
     class Query {
     public:
         virtual void m0();
-        virtual void m1();
         virtual void m2();
+        virtual void m1();
         virtual void m3();
         virtual void m4();
         virtual void m5();
@@ -423,13 +447,13 @@ extern "C" void fn_802BCBDC(void) {
         virtual void m10();
         virtual Vec get(const char *, ...);
     };
-    void *list;
+    char *entry;
+    register s32 count;
+    register unsigned long i;
     register void *item;
-    register int i;
-    int count;
-    register char *entry;
+    void *list;
     register char *rdata = (char *)&lbl_8034AB38;
-    float half;
+    register float half;
     Vec bounds[2];
     Vec center;
     float dx, nx, dy, dz;
@@ -438,14 +462,14 @@ extern "C" void fn_802BCBDC(void) {
 
     list = fn_802B561C(fn_80131810, rdata + 0x28);
     lbl_8055FAB4 = list;
-    if (list == 0)
+    if (!list)
         return;
     half = lbl_80564D2C;
     for (i = 0; (item = ((void *(*)(void *, int))(*(void ***)lbl_8055FAB4)[3])(lbl_8055FAB4, i)) != 0; i++) {
         if (((int (*)(void *))fn_802BC3DC)(item) != 0) {
             count = *(int *)((char *)&lbl_804C00D4 + 4);
-            *(int *)((char *)&lbl_804C00D4 + 4) = count + 1;
             entry = *(char **)&lbl_804C00D4 + count * 0x60;
+            *(int *)((char *)&lbl_804C00D4 + 4) = count + 1;
             *(void **)entry = ((void *(*)(void *, const char *))(*(void ***)item)[5])(item, lbl_8055CF40);
             *(void **)(entry + 4) = ((void *(*)(void *, const char *))(*(void ***)item)[23])(item, rdata + 0x38);
             value = ((void *(*)(void *, const char *))(*(void ***)item)[5])(item, rdata + 0x44);
@@ -466,7 +490,7 @@ extern "C" void fn_802BCBDC(void) {
             *(Vec *)&bounds[0].x = ((Query *)item)->get(lbl_8055CF50);
             *(Vec *)&bounds[1].x = ((Query *)item)->get(lbl_8055CF58, *(unsigned int *)&bounds[0].x, *(unsigned int *)&bounds[0].y, *(unsigned int *)&bounds[0].z);
             {
-                float minX = bounds[0].x, minY = bounds[0].y, minZ = bounds[0].z;
+                register float minX = bounds[0].x, minY = bounds[0].y, minZ = bounds[0].z;
                 float maxX = bounds[1].x, maxY = bounds[1].y, maxZ = bounds[1].z;
                 dx = maxX - minX;
                 nx = minX - maxX;
@@ -479,9 +503,9 @@ extern "C" void fn_802BCBDC(void) {
             *(float *)(entry + 0x34) = cx;
             *(float *)(entry + 0x38) = cy;
             *(float *)(entry + 0x3C) = cz;
+            center.z = cz;
             center.x = cx;
             center.y = cy;
-            center.z = cz;
             *(float *)(entry + 0x40) = nx;
             *(float *)(entry + 0x44) = bounds[0].y - bounds[1].y;
             *(float *)(entry + 0x48) = bounds[0].z - bounds[1].z;
@@ -491,7 +515,7 @@ extern "C" void fn_802BCBDC(void) {
             *(float *)(entry + 0x54) = ((float (*)(void *, const char *))(*(void ***)item)[9])(item, rdata + 0x80);
             *(int *)(entry + 0x58) = 0;
         }
-        i++;
+        ++i;
     }
 }
 
@@ -619,7 +643,7 @@ int fn_802BD210(void *arg0) {
     extern void fn_802BD414(int, volatile int *);
     extern void fn_802BD478(int, volatile int *);
     extern void fn_802BD4DC(void *, int);
-    extern void fn_80127464(void);
+    extern void PumpSystemTasks(void);
     register char *strings = (char *)&lbl_8034AB38;
     unsigned int spC = 0;
     unsigned char sp8;
@@ -671,7 +695,7 @@ int fn_802BD210(void *arg0) {
                                     sp[3] = zValue * scale;
                                     fn_802BCA8C(*(char **)*(void **)wrapper + pointOffset, (void *)sp, (struct Arg2 *)entry);
                                     if ((pointIndex & 0x3F) == 0)
-                                        fn_80127464();
+                                        PumpSystemTasks();
                                     pointOffset += 0x44;
                                     pointIndex += 1;
                                 }
@@ -719,11 +743,13 @@ void fn_802BD478(int arg0, volatile int *arg1)
   volatile int *result = (volatile int *) fn_801284F8(0xC, arg0);
   if (result != 0)
   {
-    int first = (int)arg1[0];
-    result[0] = (int)arg1[1];
+    int second;
+    int first = arg1[0];
+    result[0] = arg1[1];
     result[2] = first;
     result[1] = 0;
-    result[1] = (int)(result[1] + arg1[0]);
+    result[1] = result[1] + arg1[0];
+    (void)0;
   }
 }
 #pragma peephole reset
@@ -811,10 +837,10 @@ void fn_802BD69C(void *arg0, int arg1)
 {
   extern int fn_802BD80C(int, int);
   unsigned char *p = arg0;
-  unsigned char *entry;
-  int offset;
-  unsigned int i;
   unsigned char b7;
+  long i;
+  long offset;
+  unsigned char *entry;
   unsigned char b2;
   unsigned char b3;
   unsigned char b0;
@@ -828,18 +854,18 @@ void fn_802BD69C(void *arg0, int arg1)
   p[4] = b7;
   b0 = p[0];
   b3 = p[3];
-  p[7] = b4;
+  p[7] = (s32)b4;
   b1 = p[1];
   b2 = p[2];
   p[5] = p[6];
   p[6] = b5;
   p[0] = b3;
-  p[3] = b0;
+  p[3] = (s32)b0;
   p[1] = b2;
   p[2] = b1;
   *((int *) (p + 4)) = fn_802BD80C(*((int *) (p + 4)), arg1);
-  i = 0;
   offset = 0;
+  i = 0;
   while (i < (*((unsigned int *) p)))
   {
     int j;
@@ -850,8 +876,8 @@ void fn_802BD69C(void *arg0, int arg1)
       entry[0] = entry[3];
       entry[3] = tmp;
       i = entry[1];
-      tmp = i;
       entry[1] = entry[2];
+      tmp = i;
       entry[2] = tmp;
       tmp = entry[4];
       entry[4] = entry[7];
@@ -864,7 +890,7 @@ void fn_802BD69C(void *arg0, int arg1)
       entry[0xB] = tmp;
       tmp = entry[9];
       entry[9] = entry[0xA];
-      entry[0xA] = tmp;
+      entry[0xA] = (int)tmp;
       offset = 0xC;
       tmp = entry[0xC];
       entry[offset] = entry[0xF];
@@ -887,7 +913,7 @@ void fn_802BD69C(void *arg0, int arg1)
     }
 
     offset += 0x44;
-    i++;
+    i += 1;
   }
 
 }
@@ -1358,9 +1384,7 @@ void *fn_802BE008(void *arg0) {
         if (list != 0) {
             char *item = *(char **)(list + 8);
             found = 0;
-            if ((unsigned)arg0 >= (unsigned)*(int *)item && (unsigned)arg0 < (unsigned)*(int *)item + (unsigned)*(int *)(item + 4) * 0x10) {
-                found = 1;
-            }
+            if ((unsigned)arg0 >= (unsigned)*(int *)item && (unsigned)arg0 < (unsigned)*(int *)item + (unsigned)*(int *)(item + 4) * 0x10) found = 1;
             if (found != 0) {
                 return entry;
             }
@@ -1375,39 +1399,60 @@ extern float lbl_80564D10, lbl_80564D2C;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_802BE07C(void *arg0, float (*arg1)(int, int, int, short, float, float, float)) {
-    float worldZ, worldX, scale, weight;
-    int baseX, baseZ;
-    int zCell, xCell, zOffset, xOffset;
-    void *cell, *node, *obj, *map, *mesh;
-    short ix, iz;
-    float dx, dz;
-    worldX = *(volatile float *)arg0;
-    scale = lbl_80564D10;
-    xOffset = -0x80;
-    worldZ = *(volatile float *)((char *)arg0 + 8);
-    baseX = (short)(((short)(int)(worldX / scale)) / 0x80 * 0x80 + 0x40);
-    weight = lbl_80564D2C;
-    baseZ = (short)(((short)(int)(worldZ / scale)) / 0x80 * 0x80 + 0x40);
-    for (xCell = baseX - 0x80; xOffset <= 0x80; xOffset += 0x80, xCell += 0x80) {
-        for (zOffset = -0x80, zCell = baseZ - 0x80; zOffset <= 0x80; zOffset += 0x80, zCell += 0x80) {
-            cell = fn_802BE844((short)xCell, (short)zCell, 0x40);
-            node = *(void **)((char *)cell + 4);
-            while (node != 0) {
-                obj = fn_802BE008(node);
-                map = *(void **)((char *)obj + 0x58);
-                if (map != 0 && *(int *)((char *)obj + 0x24) <= 10) {
-                    mesh = *(void **)((char *)obj + 0x18);
-                    ix = *(short *)((char *)node + 0xA);
-                    iz = *(short *)((char *)node + 8);
-                    dx = *(float *)((char *)mesh + 0x30) - *(float *)((char *)mesh + 0x2C);
-                    dz = *(float *)((char *)mesh + 0x38) - *(float *)((char *)mesh + 0x34);
-                    arg1(*(int *)((char *)obj + 0x20), ix * 0x44 + *(int *)*(void **)map + 0x30, 0x44, iz, dx * weight, dz, dx);
-                }
-                node = *(void **)node;
-            }
+void fn_802BE07C(void *arg0, float (*arg1)(int, int, int, short, float, float, float))
+{
+  float worldZ;
+  float worldX;
+  float scale;
+  float weight;
+  int baseX;
+  int baseZ;
+  int zCell;
+  int xCell;
+  int xOffset;
+  int zOffset;
+  void *cell;
+  void *node;
+  void *obj;
+  void *map;
+  void *mesh;
+  short ix;
+  short iz;
+  float dx;
+  float dz;
+  worldX = *((volatile float *) arg0);
+  scale = lbl_80564D10;
+  xOffset = -0x80;
+  worldZ = *((volatile float *) (((char *) arg0) + 8));
+  baseX = (short) (((((short) ((int) (worldX / scale))) / 0x80) * 0x80) + 0x40);
+  weight = lbl_80564D2C;
+  baseZ = (short) (((((short) ((int) (worldZ / scale))) / 0x80) * 0x80) + 0x40);
+  for (xCell = baseX - 0x80; xOffset <= 0x80; xOffset += 0x80, xCell += 0x80)
+  {
+    for (zOffset = -0x80, zCell = baseZ - 0x80; zOffset <= 0x80; zOffset += 0x80, zCell += 0x80)
+    {
+      cell = fn_802BE844((short) xCell, (short) zCell, 0x40);
+      node = *((void **) (((char *) cell) + 4));
+      while (node != 0)
+      {
+        obj = fn_802BE008(node);
+        map = *((void **) (((char *) obj) + 0x58));
+        if ((map != 0) && ((*((int *) (((char *) obj) + 0x24))) <= 10))
+        {
+          mesh = *((void **) (((char *) obj) + 0x18));
+          ix = *((short *) (((char *) node) + 0xA));
+          iz = *((short *) (((char *) node) + 8));
+          dx = (*((float *) (((char *) mesh) + 0x30))) - (*((float *) (((char *) mesh) + 0x2C)));
+          dz = (*((float *) (((char *) mesh) + 0x38))) - (*((float *) (((char *) mesh) + 0x34)));
+          arg1(*((int *) (((char *) obj) + 0x20)), (((*((int *) (*((void **) map)))) + (ix * 0x44)) & 0xFFFFFFFF) + 0x30, 0x44, iz, dx * weight, dz, dx);
         }
+        node = *((void **) node);
+      }
+
     }
+
+  }
+
 }
 #pragma pop
 extern int lbl_804C00D4;
@@ -1479,24 +1524,24 @@ extern "C" void fn_802BD814(void)
 {
   float constant40;
   float constant3C;
-  float constant30;
   float constant48;
+  float constant30;
   float new_var3;
   float new_var2;
   float constant44;
   float constant14;
+  float new_var;
+  float constant18;
+  DrawEntriesBD814 *entries = (DrawEntriesBD814 *) (&lbl_804C00D4);
   float constant38;
   float constant34;
-  float constant18;
   float transform[12];
   float matrix[12];
-  DrawEntriesBD814 *entries = (DrawEntriesBD814 *) (&lbl_804C00D4);
   int entryIndex;
-  float new_var;
-  new_var2 = lbl_80564D40;
-  new_var = lbl_80564D14;
   constant18 = lbl_80564D18;
+  new_var = lbl_80564D14;
   constant14 = new_var;
+  new_var2 = lbl_80564D40;
   constant40 = new_var2;
   constant44 = lbl_80564D44;
   constant48 = lbl_80564D48;
@@ -1522,7 +1567,7 @@ extern "C" void fn_802BD814(void)
     fn_802C28C0();
     fn_802C8BD0();
     fn_802DC71C(entry->firstHandle, entry->firstState);
-    for (groupIndex = 0; groupIndex < groups->count; ++groupIndex)
+    for (groupIndex = 1 * 0; groupIndex < groups->count; ++groupIndex)
     {
       DrawGroupBD814 *group = &groups->data[groupIndex];
       float t = (group->time - constant34) / constant38;
@@ -1541,9 +1586,12 @@ extern "C" void fn_802BD814(void)
         int index;
         int handle = entry->firstHandle;
         int cost = entry->firstCost;
+        if (1)
+        {
+        }
         for (index = group->first; index < (group->first + group->count); ++index)
         {
-          DrawInstanceBD814 *instance = &instances->data[index];
+          DrawInstanceBD814 *instance = &instances->data[index & 0xFFFFFFFFFFFFFFFF];
           if (instance->anchor && (instance->position[1] > new_var3))
           {
             instance->position[1] = instance->anchor->height + instance->heightOffset;

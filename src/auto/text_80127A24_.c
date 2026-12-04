@@ -8,13 +8,13 @@ extern int lbl_8055DF5C;
 extern int lbl_8055DF60;
 extern int lbl_8041DF58[][5];
 extern int fn_80127AA0(void);
-extern int fn_80127464(int);
+extern int PumpSystemTasks(int);
 extern int fn_80127AB8(void *);
 void fn_80127A24(void) {
     typedef int (*FlushFn)(void);
-    // Flush pending alarm work through fn_80127464, then clear the 16-entry record ring (lbl_8041DF58)
+    // Flush pending alarm work through PumpSystemTasks, then clear the 16-entry record ring (lbl_8041DF58)
     // by resetting its read (lbl_8055DF50) and write (lbl_8055DF54) indices.
-    ((FlushFn)fn_80127464)();
+    ((FlushFn)PumpSystemTasks)();
     lbl_8055DF54 = 0;
     lbl_8055DF50 = 0;
 }
@@ -22,7 +22,7 @@ void fn_80127A24(void) {
 void fn_80127A50(int record) {
     /* Forward to the alarm helper, then pop the next 5-word record from the
        16-entry ring (lbl_8041DF58) into the caller's buffer. */
-    fn_80127464(record);
+    PumpSystemTasks(record);
     fn_80127AB8((void *)record);
 }
 

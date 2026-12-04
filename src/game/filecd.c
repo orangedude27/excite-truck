@@ -368,7 +368,7 @@ extern int DVDGetCommandBlockStatus(void*);
 extern int DVDGetDriveStatus(void);
 extern void VIFlush(void);
 extern void VIWaitForRetrace(void);
-extern void fn_80127464(void);
+extern void PumpSystemTasks(void);
 extern void* memcpy(void*, const void*, unsigned int);
 #pragma push
 #pragma use_lmw_stmw off
@@ -423,7 +423,7 @@ extern void* memcpy(void*, const void*, unsigned int);
           {
             break;
           }
-          fn_80127464();
+          PumpSystemTasks();
         }
 
         bytesRead = readSize;

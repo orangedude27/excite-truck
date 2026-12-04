@@ -18,7 +18,7 @@ extern float lbl_80563898;
 extern float lbl_805638A8;
 extern double lbl_805638A0;
 void fn_80246CAC(float);
-void fn_80127464(void);
+void PumpSystemTasks(void);
 void KERNEL_WaitMilliseconds(s32);
 void fn_8020A5F8(float);
 void fn_8020A634(void);
@@ -421,7 +421,7 @@ void fn_80247174(void)
     register float divisor;
     register float base;
     fn_80246CAC(1.0f - (((float) step) / 49.0f));
-    fn_80127464();
+    PumpSystemTasks();
     if (0 != 1)
     {
       KERNEL_WaitMilliseconds((char) 0x10);
