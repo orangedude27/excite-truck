@@ -3349,7 +3349,7 @@ extern f32 fn_801495D4(s32);
  * appearance value with a blend of two stored colours driven by a frame-counter
  * oscillation. Eligibility comes from the per-slot state record (mode at +4, float at
  * +0x1C) plus the entry's own zero/enable flags. */
-extern "C" void fn_80151B48(void *managerArg) {
+extern "C" void updatePlayerLightColors(void *managerArg) {
     struct Dummy {
         virtual void slot0();
         virtual void slot1();
