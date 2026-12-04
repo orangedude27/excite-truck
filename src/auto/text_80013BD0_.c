@@ -475,17 +475,9 @@ void fn_80014820(void *arg0) {
     target = *(f32 *)((u8 *)data + 0x4C);
     delta = current - target;
     amount = scale * ((f32)__fabs((f64)delta) / divisor);
-    if (factor < amount) {
-        factor = amount;
-    } else {
-        factor = factor;
-    }
+    factor = factor < amount ? amount : factor;
     cap = lbl_805603AC;
-    if (factor > cap) {
-        factor = cap;
-    } else {
-        factor = factor;
-    }
+    factor = factor > cap ? cap : factor;
     *(f32 *)((u8 *)arg0 + 0x10) =
         *(f32 *)((u8 *)arg0 + 0x10) +
         factor * (*(f32 *)((u8 *)data + 0x4C) -
@@ -775,7 +767,7 @@ extern void fn_8000FBE4(void);
 extern void fn_80010F38(void *, s32, s32, s32, f32);
 extern void fn_800111A4(void *, s32, s32, s32, s32, f32);
 extern void fn_80014820(void *);
-extern void fn_80015364(void *);
+extern void drawCarProgressBars(void *);
 extern void fn_8001A1F4(s32, f32, f32, f32, f32);
 extern void fn_8001DF84(s32);
 extern s32 fn_80130FE0(s32);
@@ -965,7 +957,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
                                     *(f32 *)((u8 *)obj + 0x10), *(f32 *)((u8 *)obj + 0x14));
                     }
                 } else if (gSession->playerIndex == 0) {
-                    fn_80015364(overlay);
+                    drawCarProgressBars(overlay);
                 }
             }
             fn_801D490C();
@@ -1048,7 +1040,7 @@ extern f64 lbl_80560390;
 #pragma dont_inline on
 #pragma use_lmw_stmw off
 /* Draws per-participant progress bars in the results/progress UI. */
-void fn_80015364(void *arg0) {
+void drawCarProgressBars(void *arg0) {
     f32 selected;
     f32 delta;
     f32 total;
@@ -1471,9 +1463,8 @@ extern "C" void fn_80015F30(void* arg0) {
 #pragma processor 750
 s32 fn_80016214(void) {
     register f64 scale = lbl_80560400;
-    register void *manager = lbl_8055D350;
-    f32 speed = *(f32 *)((u8 *)manager + 0x10);
-    f32 value = (f32)((f64 (*)(void *, f32, f64))fn_8002EFB4)(manager, speed, scale);
+    f32 speed = *(f32 *)((u8 *)lbl_8055D350 + 0x10);
+    f32 value = (f32)((f64 (*)(f64, f64))fn_8002EFB4)(speed, scale);
     s32 greater = value > lbl_805603BC;
     if (greater != 0 && lbl_8055E520 != 0) {
         fn_80011E04(0);
