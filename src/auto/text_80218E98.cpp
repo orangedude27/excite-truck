@@ -4507,15 +4507,15 @@ extern "C" void *fn_8021F678(void *self, s32 left, s32 top, s32 width, s32 heigh
     s32 count;
     s32 len;
     fn_80218F34(self, left, top, left + width, top + height, 0);
-    slider->vtable = lbl_8033E878;
+    slider->vtable = HSlider_vtable;
     slider->valuePtr = valuePtr;
     slider->minValue = minValue;
     slider->maxValue = maxValue;
     slider->dragging = 0;
     slider->stepCount = (steps < 0) ? -steps : steps;
     slider->reversed = (u32)steps >> 31;
-    slider->trackImg = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D9B0);
-    slider->fillImg = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D9BC);
+    slider->trackImg = ((s32 (*)(void *))gxGetImageArt)(TrackImageName);
+    slider->fillImg = ((s32 (*)(void *))gxGetImageArt)(FillImageName);
     slider->trackX = *(s32 *)((u8 *)self + 4);
     slider->trackY = *(s32 *)((u8 *)self + 8);
     slider->trackWidth = ((Vf78 *)self)->get();
