@@ -3747,7 +3747,7 @@ void *fn_801D8720(void) {
 }
 
 /* One "SurfaceChange_ASE" action: fn_801D8634 builds it from the *_ASE element's
- * parameters, fn_801D875C steps it every frame -- after "delay" seconds it hands
+ * parameters, updateSurfaceChangeAse steps it every frame -- after "delay" seconds it hands
  * its surface type to every target of the +0x24 list, holds it for "holdTime"
  * seconds and then gives each target its old override (-1) back -- and
  * fn_801D88BC resets it. */
@@ -3766,7 +3766,7 @@ struct SurfaceChangeAse {
 };
 
 /* State getter of a SurfaceChange_ASE action: 1 = idle, 2 = running
- * (fn_801D873C starts it, fn_801D88BC resets it, fn_801D875C steps it while 2). */
+ * (fn_801D873C starts it, fn_801D88BC resets it, updateSurfaceChangeAse steps it while 2). */
 int fn_801D872C(struct SurfaceChangeAse *action) {
     return action->state;
 }
@@ -3797,7 +3797,7 @@ int fn_801D873C(int object) {
  * gone by, give every target the surface type its record saved with the
  * override cleared again and put the action back to idle.
  * Proposed name: SurfaceChangeAse_update */
-extern "C" void fn_801D875C(void *arg0) {
+extern "C" void updateSurfaceChangeAse(void *arg0) {
     /* A target of the action; the two leading virtual slots are the destructor
      * pair, so the effect's two entries are the 6th (surface type) and the 9th
      * (surface override, -1 for none) declared method. */
@@ -4268,15 +4268,23 @@ extern "C" int fn_801D8E10(void *arg0, void *arg1) {
         virtual void f7();
         virtual float get(char *, float);
     };
+    struct Obj {
+        int f0;
+        int f4;
+        char name[0x14];
+        float f1C;
+        float f20;
+    };
     char *src;
-    char *dst;
     int count;
+    char *dst;
     Lookup *lookup;
     Measure *measure;
 
     lookup = (Lookup *)arg1;
     src = lookup->get(&lbl_8055AD50, &lbl_8055ACF0);
-    dst = (char *)arg0 + 8;
+    Obj *obj = (Obj *)arg0;
+    dst = obj->name;
     count = 0x14;
     goto copy;
 count_check:
@@ -4294,9 +4302,10 @@ copied:
         ((void (*)(const char *, ...))Abend_Log)(lbl_8033908C);
         return 0;
     }
-    measure = (Measure *)arg1;
-    *(float *)((char *)arg0 + 0x1C) = measure->get(&lbl_8055ACB8, lbl_80562ADC);
-    *(float *)((char *)arg0 + 0x20) = lbl_80562ADC;
+    float val = ((Measure *)arg1)->get(&lbl_8055ACB8, lbl_80562ADC);
+    float def = lbl_80562ADC;
+    *(float *)((char *)arg0 + 0x1C) = val;
+    *(float *)((char *)arg0 + 0x20) = def;
     *(int *)((char *)arg0 + 4) = 1;
     return 1;
 }
