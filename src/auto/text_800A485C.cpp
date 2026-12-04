@@ -7242,10 +7242,11 @@ s32 vfClearRootDirectory(void *);
 extern "C" s32 VFiPF_setFatEntry12(void *arg0, s32 arg1, s32 arg2);
 extern "C" s32 fn_800AFF28(void *arg0, s32 arg1, u16 arg2);
 extern "C" s32 fn_800B037C(void *arg0, s32 arg1, s32 arg2);
-/* Set a FAT entry (12/16/28-bit, selected by the volume's FAT type) to the given value,
- * then write a run of data sectors to the volume, checking each write's byte count and
- * freeing the FAT page on error. */
-s32 vfClearRootDirectory(void);
+/* Clear the root directory as part of formatting: end the root directory's FAT
+ * chain with the FAT type's end-of-chain value, flush the volume's FAT pages,
+ * then claim a cache page, zero it and write it over every sector of the root
+ * directory's cluster. Returns 0, 0xF for an unknown FAT type, 0x10 when the
+ * end-of-chain value does not fit a FAT entry, or the failing step's error. */
 extern "C" s32 vfClearRootDirectory(void *volume) {
     typedef s32 (*AcquirePage)(void *, s32, void **, s32 *);
     typedef s32 (*SetFatEntry)(void *, s32, u32);
