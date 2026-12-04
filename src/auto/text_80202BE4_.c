@@ -59,7 +59,7 @@ extern s32 lbl_8055ED1C;
 extern f32 lbl_80563130;
 struct lbl_80488B88_t { s32 w[12]; };
 extern struct lbl_80488B88_t lbl_80488B88;
-extern void fn_80202BFC(s32);
+extern void drawShadowMapPasses(s32);
 extern void fn_80203380(void*);
 extern void fn_802036E4(s32, u8*, s32, s32, f32, f32);
 #define LBL_80488B88_F ((f32*)&lbl_80488B88)
@@ -109,7 +109,7 @@ extern void DrawList_SubmitTriangles(f32*, s32, u16*, s32);
 /* Two passes of shadow/SWL-map setup for the given map slot: feed each id to
    fn_802C8C04, then build a 24-value parameter block from the global constants
    and the u16 table and dispatch it via DrawList_SubmitTriangles/DrawList_RestoreNormalMode. */
-void fn_80202BFC(s32 mapSlot) {
+void drawShadowMapPasses(s32 mapSlot) {
     typedef union { f32 f; s32 s; } WorkValue;
     typedef struct { s32 pair2[2]; s32 pair1[2]; u16 table[6]; u16 pad[2]; WorkValue values[24]; } Work;
     Work work;
@@ -610,39 +610,50 @@ void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
     }
 }
 #pragma opt_strength_reduction reset
-void fn_802039CC(s32 arg0, struct lbl_80488B88_t* arg1) {
-    s32 *dest;
-    s32 w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11;
-
-    lbl_8055ED1C = -1;
-    fn_802C8BD0(-1);
-    w0 = arg1->w[0];
-    w1 = arg1->w[1];
-    w2 = arg1->w[2];
-    w3 = arg1->w[3];
-    w4 = arg1->w[4];
-    w5 = arg1->w[5];
-    w6 = arg1->w[6];
-    w7 = arg1->w[7];
-    w8 = arg1->w[8];
-    w9 = arg1->w[9];
-    w10 = arg1->w[10];
-    w11 = arg1->w[11];
-    dest = &lbl_80488B88.w[0];
-    *dest++ = w0;
-    *dest++ = w1;
-    *dest++ = w2;
-    *dest++ = w3;
-    *dest++ = w4;
-    *dest++ = w5;
-    *dest++ = w6;
-    *dest++ = w7;
-    *dest++ = w8;
-    *dest++ = w9;
-    *dest++ = w10;
-    *dest = w11;
-    fn_802BE07C(arg0 + 0x24, (s32)fn_802036E4, w10, w9, w8, w7, w6, w5);
-    DrawList_RestoreNormalMode();
+void fn_802039CC(s32 arg0, struct lbl_80488B88_t *arg1)
+{
+  s32 *dest;
+  s32 w0;
+  s32 w1;
+  s32 w2;
+  s32 w3;
+  s32 w4;
+  s32 w5;
+  s32 w6;
+  s32 w7;
+  s32 w8;
+  s32 w9;
+  s32 w10;
+  unsigned short w11;
+  lbl_8055ED1C = -1;
+  fn_802C8BD0(-1);
+  w0 = arg1->w[0];
+  w1 = arg1->w[1];
+  w2 = arg1->w[2];
+  w3 = arg1->w[3];
+  w4 = arg1->w[4];
+  w6 = arg1->w[6];
+  w7 = arg1->w[7];
+  w8 = arg1->w[8];
+  w9 = arg1->w[9];
+  w11 = arg1->w[11];
+  w5 = arg1->w[5];
+  w10 = arg1->w[10];
+  dest = &lbl_80488B88.w[0];
+  *(dest++) = w0;
+  *(dest++) = w1;
+  *(dest++) = w2;
+  *(dest++) = w3;
+  *(dest++) = w4;
+  *(dest++) = w5;
+  *(dest++) = w6;
+  *(dest++) = w7;
+  *(dest++) = w8;
+  *(dest++) = w9;
+  *(dest++) = w10;
+  *dest = w11;
+  fn_802BE07C(arg0 + 0x24, (s32) fn_802036E4, w10, w9, w8, w7, w6, w5);
+  fn_802C8D74();
 }
 #pragma scheduling invalid_target
 void fn_80203A88(const void* arg0, s32 arg1, unk_80203A88_dest* arg2) {
@@ -842,7 +853,7 @@ void fn_80203EF4(void) {
     if (lbl_8055ED10 == 0) {
         return;
     }
-    fn_80202BFC(lbl_8055ECFC);
+    drawShadowMapPasses(lbl_8055ECFC);
 }
 
 /* Empty hook closing the scene draw group, right after the shadow/SWL-map pass
