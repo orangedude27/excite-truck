@@ -8,7 +8,7 @@ extern int fn_8012850C(int, void *);
 extern void fn_802D9C5C(int, void *, int);
 extern void fn_802D9DE4(int, void *, int);
 extern char boneHandleAllocName[];
-extern char lbl_8034C908[];
+extern char stackAllocBufName[];
 __declspec(section ".sdata") extern char lbl_8055D128[];
 extern float lbl_80565030;
 extern float lbl_80565034;
@@ -480,7 +480,7 @@ void fn_802DA1F4(int arg0, void *arg1, int arg2) {
     float *tailMatrix;
     allocator = fn_801284F8(0x28, lbl_8055D128);
     if (allocator != 0) {
-        arena = (void *)fn_8012850C(0x19000, lbl_8034C908);
+        arena = (void *)fn_8012850C(0x19000, stackAllocBufName);
         *(void **)((char *)allocator + 8) = boneHandleAllocName;
         *(int *)((char *)allocator + 0x10) = 0;
         *(int *)((char *)allocator + 0xC) = 0x19000;
