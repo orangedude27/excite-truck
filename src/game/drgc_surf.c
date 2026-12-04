@@ -755,11 +755,11 @@ void fn_802D5270(void *arg0) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma scheduling on
-/* Static draw of a surface with 16-byte position records and 3-byte s8 normals but no color array: bind both arrays and run the surface's prebuilt display list. Unlike fn_802D56D4, which y-morphs positions into a scratch buffer when fn_802DAC64() reports the bone-handle status byte clear, this draws the raw stored positions. */ void drDrawSurfPosNormals(struct SurfDraw *surface) {
+/* Static draw of a surface with 16-byte position records and 3-byte s8 normals but no color array: bind both arrays and run the surface's prebuilt display list. Unlike drDrawSurfPosNormalsMorph, which y-morphs positions into a scratch buffer when fn_802DAC64() reports the bone-handle status byte clear, this draws the raw stored positions. */ void drDrawSurfPosNormals(struct SurfDraw *surface) {
     /* Static draw of a surface laid out as 16-byte position records (three
      * floats plus four y-morph bytes GX ignores) followed by 3-byte s8 normals,
      * with no color array: bind the arrays and run the surface's prebuilt
-     * display list.  fn_802D56D4 is the variant used when fn_802DAC64() reports
+     * display list.  drDrawSurfPosNormalsMorph is the variant used when fn_802DAC64() reports
      * the bone-handle allocator's status byte clear, y-morphing the positions
      * into a scratch buffer first; this one draws the raw stored positions. */
     GXSetArray(GX_VA_POS, surface->positions, 0x10);
@@ -774,7 +774,7 @@ extern f32 lbl_80564FF0;
 extern f64 lbl_80564FF8;
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void fn_802D56D4(void *arg0) {
+void drDrawSurfPosNormalsMorph(void *arg0) {
     extern s32 fn_802CFF64(s32);
     extern f32 lbl_804DB068[];
     extern f32 lbl_80564FF0;
@@ -1030,7 +1030,7 @@ void fn_802D5F88(s32 arg0) {
     case 2: drDrawSurfLayout12(surface); break;
     case 3: fn_802D4060(surface); break;
     case 6:
-    case 8: if (fn_802DAC64()) drDrawSurfPosNormals(surface); else fn_802D56D4(surface); break;
+    case 8: if (fn_802DAC64()) drDrawSurfPosNormals(surface); else drDrawSurfPosNormalsMorph(surface); break;
     case 7: fn_802D5838(surface); break;
     case 10: fn_802D5ACC(surface); break;
     case 11: fn_802D479C(surface); break;
@@ -1326,7 +1326,7 @@ extern f32 lbl_80565014;
 void fn_802D65F8(s32 arg0, s32 arg1) {
     volatile u8 *bytes=(volatile u8 *)arg0;
     u8 a,b,c,d,e,f,g,h;
-    s32 i;
+    u32 i;
     u8 *entries;
     extern void fn_802D63FC(void *,s32);
     fn_802D63FC((void *)arg0,arg1);
@@ -1334,12 +1334,12 @@ void fn_802D65F8(s32 arg0, s32 arg1) {
     e=bytes[0x30]; f=bytes[0x33]; g=bytes[0x31]; h=bytes[0x32];
     bytes[0x2C]=b; bytes[0x2F]=a; bytes[0x2D]=d; bytes[0x2E]=c;
     bytes[0x30]=f; bytes[0x33]=e; bytes[0x31]=h; bytes[0x32]=g;
-    ((void (*)(s32 *, s32, u8, u8, u8, u8, u8, u8))drRelocateSurfacePtr)((s32 *)((u8 *)arg0+0x30),arg1,f,d,b,a,e,c);
+    ((void (*)(s32 *, s32, u8, u8, u8, u8, u8, u8))drRelocateSurfacePtr)((s32 *)(arg0 + 0x30),arg1,f,d,b,a,e,c);
     if((s8)bytes[8]==0x1A) drSwapSurfaceExt1A((void *)bytes);
     if(bytes[8]==0x13) {
         entries=*(u8 **)(bytes+0x20);
         for(i=0;i<*(s32 *)(bytes+0x1C);i++) {
-            if((entries[0xC]!=0x4C && entries[0xC]!=0x4D) || entries[0xD]!=0) goto second;
+            if((entries[0xC]!=0x4C && entries[0xC]!=0x4D) || entries[0xD]!=0) goto done;
             entries+=0x10;
         }
         Abend_Panic(lbl_8034C3B4);
