@@ -17,7 +17,7 @@ extern u8 lbl_8055E674;
 extern u8 lbl_8055E698;
 extern s32 lbl_8055E69C;
 extern s32 lbl_8055E67C;
-extern s32 lbl_8055E6A8;
+extern s32 sRaceActiveFlag;
 extern u8 lbl_8055E691;
 extern u8 lbl_8055E692;
 extern void *getDeitySlot(s32);
@@ -1269,7 +1269,7 @@ extern "C" void fn_801B1B30(void *arg0) {
         }
     }
     var_r4 = var_r31 == 0;
-    if (((s32) lbl_8055E674 != 0) && ((u32) (M2C_FIELD(M2C_FIELD(arg0, void **, 0x5C), s32 *, 0x10) + 0xAFBD0000) == 0x4152U) && ((s32) lbl_8055E6A8 == 0) && !(lbl_8055E3C4 & 0x3F)) {
+    if (((s32) lbl_8055E674 != 0) && ((u32) (M2C_FIELD(M2C_FIELD(arg0, void **, 0x5C), s32 *, 0x10) + 0xAFBD0000) == 0x4152U) && ((s32) sRaceActiveFlag == 0) && !(lbl_8055E3C4 & 0x3F)) {
         var_r4 = 1;
     }
     if (var_r4 != 0) {
@@ -1536,7 +1536,7 @@ void fn_801B235C(void) {
     fn_801E89F4(3);
 }
 
-extern s32 lbl_8055E6A8;
+extern s32 sRaceActiveFlag;
 extern f32 lbl_805625DC;
 extern char lbl_80335B94[];
 #pragma dont_inline fn_801B146C
@@ -1567,16 +1567,16 @@ void updateGreenFlag(void) {
                 fn_801CB3AC(*(s32 *)((u8 *)entry + 0x60));
             }
         }
-        if (lbl_8055E6A8 == 1 && fn_800216D0() != 0) {
+        if (sRaceActiveFlag == 1 && fn_800216D0() != 0) {
             lbl_8055E6AC += lbl_805625DC;
         }
-        if (lbl_8055E6A8 == 1 && currentTime > lbl_8055E6AC) {
+        if (sRaceActiveFlag == 1 && currentTime > lbl_8055E6AC) {
             Abend_Log(lbl_80335B94);
-            lbl_8055E6A8 = 0;
+            sRaceActiveFlag = 0;
             resetIndex = 0;
             resetOffset = 0;
             while (resetIndex < (s32)lbl_8055E678) {
-                *(s32 *)((u8 *)lbl_8055E684 + resetOffset + 0x28) = lbl_8055E6A8;
+                *(s32 *)((u8 *)lbl_8055E684 + resetOffset + 0x28) = sRaceActiveFlag;
                 resetOffset += 0x80;
                 resetIndex++;
             }
@@ -1718,7 +1718,7 @@ extern "C" void fn_801B265C(void) {
     s32 j, i;
     register f32 temp_f31;
 
-    lbl_8055E6A8 = 1;
+    sRaceActiveFlag = 1;
     if ((*(s32 *)((u8 *)__AXFXGetLfoSinTable_801769CC() + 0x10) & 1) || fn_80019B3C() != 0) {
         if (lbl_8055E6B0 == 0) {
             lbl_8055E6B0 = 1;
@@ -1941,7 +1941,7 @@ extern "C" void fillRaceStateSnapshot(void *raceState) {
     memset((u8 *)raceState + 0x560, 0, 0x1C);
     ((Header *)raceState)->progressSnapshot = fn_801B307C();
     *(s32 *)((u8 *)raceState + 0x564) = fn_801B2F40(0);
-    raceActiveFlag = lbl_8055E6A8;
+    raceActiveFlag = sRaceActiveFlag;
     if (lbl_8055E691)
         raceActiveFlag = 0;
     *(s32 *)((u8 *)raceState + 0x574) = raceActiveFlag;
