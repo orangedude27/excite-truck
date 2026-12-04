@@ -1506,24 +1506,22 @@ void fn_802D0610(int arg0) {
     }
     lbl_8055FD8C = arg0;
 }
-#pragma push
-#pragma opt_common_subs off
 void fn_802D07E4(char* arg0, int arg1) {
-    extern unsigned long tileCaptureIndex;
-    extern int gTileGridWidth;
-    extern int gTileGridHeight;
+    extern unsigned long lbl_8055D0B8;
+    extern int lbl_8055D0BC;
+    extern int lbl_8055D0C0;
     extern signed char lbl_8055FD90;
     extern unsigned char lbl_804C9830[];
-    extern int gXfbBlock[];
+    extern int lbl_804C9760[];
     extern char lbl_8034C0EC[], lbl_8034C108[];
-    extern void Abend_Log(const char*, ...);
+    extern void fn_802E30C8(const char*, ...);
     unsigned char *src = (unsigned char *)arg0;
     register unsigned char c;
     register int count;
     register unsigned char *dst;
-    if ((int)tileCaptureIndex >= 0) {
-        Abend_Log(lbl_8034C0EC);
-        tileCaptureIndex = gTileGridWidth * gTileGridHeight;
+    if ((int)lbl_8055D0B8 >= 0) {
+        fn_802E30C8(lbl_8034C0EC);
+        lbl_8055D0B8 = lbl_8055D0BC * lbl_8055D0C0;
         return;
     }
     lbl_8055FD90 = 1;
@@ -1547,14 +1545,11 @@ copy:
     }
 done:
     if (arg1 != 0) {
-        register const char *fmt = lbl_8034C108;
-        register int *base = gXfbBlock;
-        register int v = gTileGridWidth;
-        Abend_Log(fmt, v * base[2], gTileGridHeight * base[3], base, v);
-        tileCaptureIndex = 0;
+        fn_802E30C8(lbl_8034C108, lbl_8055D0BC * lbl_804C9760[2], lbl_8055D0C0 * lbl_804C9760[3], lbl_804C9760, lbl_8055D0BC);
+        lbl_8055D0B8 = 0;
     }
 }
-#pragma pop
+#pragma scheduling reset
 extern unsigned char lbl_8055FD78;
 extern int GXSetCullMode(int);
 extern void GXLoadTexMtxImm(void *, unsigned int, unsigned char);
