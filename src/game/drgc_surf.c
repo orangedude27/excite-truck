@@ -298,33 +298,33 @@ void fn_802D42E4(void *arg0) {
 
 #pragma opt_propagation off
 void fn_802D4458(void *arg0) {
-    extern s32 fn_802CFF64(s32);
     extern f32 lbl_804DB068[];
+    extern s32 fn_802CFF64(s32);
     register void *object = arg0;
     register volatile u8 *src = *(u8 **)((u8 *)object + 0x20);
-    s32 count = *(s32 *)((u8 *)object + 0x1C);
-    f32 *base = (f32 *)(u32)fn_802CFF64(count * 12);
-    unsigned int i;
-    if (base == 0) return;
+    register long count = *(s32 *)((u8 *)object + 0x1C);
+    register f32 *base = (f32 *)fn_802CFF64(count * 12);
+    s32 i;
+    if (!base) return;
     {
-        f32 *out = base;
+        register f32 *out = base;
         for (i = 0; i < count; i++) {
             u8 a, b, c, d;
-            f32 *dir1, *dir2;
             f32 weight2, weight1;
+            f32 *dir1, *dir2;
             a = src[0xE];
             b = src[0xC];
             dir1 = (f32 *)((u8 *)lbl_804DB068 + b * 12);
-            weight1 = (1.0f / 255.0f) * (f32)a;
             c = src[0xD];
             d = src[0xF];
+            weight1 = (1.0f / 255.0f) * (f32)a;
             weight2 = (1.0f / 255.0f) * (f32)d;
             out[0] = *(f32 *)((u8 *)src + 0x0) + dir1[0] * weight1;
             out[1] = *(f32 *)((u8 *)src + 0x4) + dir1[1] * weight1;
             out[2] = *(f32 *)((u8 *)src + 0x8) + dir1[2] * weight1;
-            dir2 = (f32 *)((u8 *)lbl_804DB068 + c * 12);
             src += 0x10;
             out[0] += dir2[0] * weight2;
+            dir2 = (f32 *)((u8 *)lbl_804DB068 + c * 12);
             out[1] += dir2[1] * weight2;
             out[2] += dir2[2] * weight2;
             out += 3;
@@ -523,36 +523,38 @@ void fn_802D4C44(void *arg0) {
     register void *object = arg0;
     register u8 *src = *(u8 **)((u8 *)object + 0x20);
     register s32 count = *(s32 *)((u8 *)object + 0x1C);
-    f32 *base = (f32 *)(u32)fn_802CFF64(count * 12);
-    register f32 *out = base;
+    f32 *base = (f32 *)fn_802CFF64(count * 12);
+    register f32 *out;
     s32 i;
-    f32 factor = lbl_80564FF0;
+    f32 factor;
+    f32 t0, t1;
     f32 d0[3], d1[3], r[3];
 
     if (base != 0) {
+        factor = lbl_80564FF0;
+        out = base;
         for (i = 0; i < count; i++) {
             f32 wA = factor * (f32)src[0xE];
             f32 wB = factor * (f32)src[0xF];
-            f32 *first = (f32 *)((u8 *)lbl_804DB068 + src[0xC] * 12);
-            f32 *second = (f32 *)((u8 *)lbl_804DB068 + src[0xD] * 12);
-            f32 *t0p, *t1p;
+            register f32 *first = (f32 *)((u8 *)lbl_804DB068 + src[0xC] * 12);
+            register f32 *second = (f32 *)((u8 *)lbl_804DB068 + src[0xD] * 12);
             r[0] = *(f32 *)(src + 0) + first[0] * wA + second[0] * wB;
             r[1] = *(f32 *)(src + 4) + first[1] * wA + second[1] * wB;
             r[2] = *(f32 *)(src + 8) + first[2] * wA + second[2] * wB;
             d0[0] = factor * (f32)*(s16 *)(src + 0x10);
             d0[1] = factor * (f32)*(s16 *)(src + 0x12);
             d0[2] = factor * (f32)*(s16 *)(src + 0x14);
-            t0p = &gSurfAngleTable[src[0x1C]];
-            t1p = &gSurfAngleTable[src[0x1D]];
-            r[0] += d0[0] * *t0p;
-            r[1] += d0[1] * *t0p;
-            r[2] += d0[2] * *t0p;
+            t0 = gSurfAngleTable[src[0x1C]];
+            t1 = gSurfAngleTable[src[0x1D]];
+            r[0] += d0[0] * t0;
+            r[1] += d0[1] * t0;
+            r[2] += d0[2] * t0;
             d1[0] = factor * (f32)*(s16 *)(src + 0x16);
             d1[1] = factor * (f32)*(s16 *)(src + 0x18);
             d1[2] = factor * (f32)*(s16 *)(src + 0x1A);
-            out[0] = r[0] + d1[0] * *t1p;
-            out[1] = r[1] + d1[1] * *t1p;
-            out[2] = r[2] + d1[2] * *t1p;
+            out[0] = r[0] + d1[0] * t1;
+            out[1] = r[1] + d1[1] * t1;
+            out[2] = r[2] + d1[2] * t1;
             src += 0x20;
             out += 3;
         }
@@ -570,7 +572,7 @@ void fn_802D4ECC(void *arg0) {
 #pragma opt_common_subs off
     extern s32 fn_802CFF64(s32);
     extern f32 lbl_804DB068[];
-    extern f32 gSurfAngleTable[];
+    extern f32 lbl_804CA308[];
     extern f32 lbl_80564FF0;
     register void *object = arg0;
     register u8 *src = *(u8 **)((u8 *)object + 0x20);
@@ -596,8 +598,8 @@ void fn_802D4ECC(void *arg0) {
             f32 halfB = (f32)*(s16 *)(src + 0x12);
             u8 tableA = src[0x14];
             u8 tableB = src[0x15];
-            f32 resultY = y2 + factor * (unsigned)halfA * gSurfAngleTable[tableA]
-                          + factor * halfB * gSurfAngleTable[tableB];
+            f32 resultY = y2 + factor * halfA * lbl_804CA308[tableA]
+                          + factor * halfB * lbl_804CA308[tableB];
             spc = y2;
             sp8 = x;
             sp10 = z;
@@ -999,12 +1001,10 @@ void fn_802D5B8C(void *arg0) {
     GXSetVtxDescv(vtxDescList);
 }
 
-#pragma scheduling invalid_target
 #pragma dont_inline on
 void fn_802D5F88(s32 arg0) {
-    u32 flags = *(u32 *)((u8 *)arg0 + 0xC);
-    u32 normalized = flags & 0xFFCFFFFF;
-    u8 mode = *(u8 *)((u8 *)arg0 + 9);
+    register u32 normalized = *(u32 *)((u8 *)arg0 + 0xC) & 0xFFCFFFFF;
+    register u8 mode = *(u8 *)((u8 *)arg0 + 9);
     if (normalized != gCachedVertexFormat) {
         GXCallDisplayList(*(void **)((u8 *)arg0 + 0x10), (u32)*(u8 *)((u8 *)arg0 + 0xB) << 5);
         gCachedVertexFormat = normalized;
@@ -1175,82 +1175,118 @@ void fn_802D62FC(void *__restrict surface, s32 *outOffset, s32 *outSize) {
 }
 #pragma push
 #pragma use_lmw_stmw off
-void fn_802D63FC(void *arg0, s32 arg1) {
-    extern void fn_802D62FC(void *, s32 *, s32 *);
-    extern void drRelocateSurfacePtr(s32 *, s32);
-    u8 *p = (u8 *)arg0;
-    register u8 *p20;
-    s32 sp1C, sp18, sp14, sp10, spC;
-    unsigned sp8;
-    u8 temp_r0, temp_r0_2, temp_r0_3, temp_r0_4, temp_r0_5;
-    u8 b2B, b26, b27, b22, b23, b1E, b1F, b1B, b11, b0D, b19, b29, b25, b21, b1D, b10, b0C, b18, b28, b24, b20, b1C;
-    temp_r0 = p[0x1A];
-    p20 = p + 0x20;
-    b19 = p[0x19];
-    sp1C = temp_r0;
-    temp_r0_2 = p[0x0F];
-    b0C = p[0x0C];
-    spC = temp_r0_2;
-    temp_r0_3 = p[0x0E];
-    b0D = p[0x0D];
-    sp10 = temp_r0_3;
-    temp_r0_4 = p[0x13];
-    b10 = p[0x10];
-    sp14 = temp_r0_4;
-    temp_r0_5 = p[0x12];
-    b11 = p[0x11];
-    sp18 = temp_r0_5;
-    b1C = p[0x1C];
-    b1F = p[0x1F];
-    b1D = p[0x1D];
-    b1E = p[0x1E];
-    b20 = p20[0];
-    b23 = p20[3];
-    b21 = p20[1];
-    b22 = p20[2];
-    b24 = p[0x24];
-    b27 = p[0x27];
-    b25 = p[0x25];
-    b26 = p[0x26];
-    b28 = p[0x28];
-    b2B = p[0x2B];
-    b29 = p[0x29];
-    b18 = p[0x18];
-    b1B = p[0x1B];
-    p[0x19] = (u8)sp1C;
-    p[0x0C] = (u8)spC;
-    p[0x10] = (u8)sp14;
-    p[0x0D] = (u8)sp10;
-    p[0x1C] = b1F;
-    p[0x1D] = b1E;
-    p[0x1E] = b1D;
-    p[0x20] = b23;
-    p[0x1F] = b1C;
-    p[0x21] = b22;
-    p[0x23] = b20;
-    p[0x22] = b21;
-    p[0x24] = b27;
-    p[0x27] = b24;
-    p[0x26] = b25;
-    p[0x25] = b26;
-    p[0x2B] = b28;
-    p[0x28] = b2B;
-    p[0x29] = p[0x2A];
-    p[0x2A] = b29;
-    p[0x18] = b1B;
-    p[0x1B] = b18;
-    p[0x1A] = b19;
-    p[0x0F] = b0C;
-    p[0x0E] = b0D;
-    p[0x13] = b10;
-    p[0x11] = (u8)sp18;
-    p[0x12] = b11;
-    drRelocateSurfacePtr((s32 *)p20, arg1);
-    drRelocateSurfacePtr((s32 *)(p20 + 4), arg1);
-    drRelocateSurfacePtr((s32 *)(p20 + 8), arg1);
-    fn_802D62FC(arg0, (s32 *)(p + 0x10), (s32 *)&sp8);
-    sp8 = sp8 >> 5U;
-    p[0x0B] = (u8)sp8;
+void fn_802D63FC(void *arg0, s32 arg1)
+{
+  extern void fn_802D62FC(void *, s32 *, s32 *);
+  extern void fn_802D657C(s32 *, s32);
+  u8 *p = (u8 *) arg0;
+  register u8 *p20;
+  s32 sp1C;
+  s32 sp18;
+  s32 sp14;
+  s32 sp10;
+  s32 spC;
+  u32 sp8;
+  u8 temp_r0;
+  u8 temp_r0_2;
+  u8 temp_r0_3;
+  u8 temp_r0_4;
+  u8 temp_r0_5;
+  u8 b2B;
+  u8 b26;
+  u8 b27;
+  u8 b22;
+  u8 b23;
+  u8 b1E;
+  u8 b1F;
+  u8 b1B;
+  u8 b11;
+  u8 b0D;
+  u8 b19;
+  u8 b29;
+  u8 b25;
+  u8 b21;
+  u8 b1D;
+  u8 b10;
+  u8 b0C;
+  u8 b18;
+  u8 b28;
+  u8 b24;
+  u8 b20;
+  u8 b1C;
+  u8 temp;
+  u8 temp2;
+  u8 temp3;
+  temp_r0 = p[0x1A];
+  p20 = p + 0x20;
+  temp = p[0x19];
+  b19 = temp;
+  sp1C = temp_r0;
+  temp_r0_2 = p[0x0F];
+  temp2 = p[0x0C];
+  b0C = temp2;
+  spC = temp_r0_2;
+  temp_r0_3 = p[0x0E];
+  b11 = p[0x11];
+  b0D = p[0x0D];
+  sp10 = temp_r0_3;
+  temp_r0_4 = p[0x13];
+  b10 = p[0x10];
+  sp14 = temp_r0_4;
+  temp_r0_5 = p[0x12];
+  sp18 = temp_r0_5;
+  temp3 = p[0x1C];
+  b1C = temp3;
+  b1F = p[0x1F];
+  b1D = p[0x1D];
+  b1E = p[0x1E];
+  b20 = p20[0];
+  b23 = p20[3];
+  b21 = p20[1];
+  b22 = p20[2];
+  b24 = p[0x24];
+  b27 = p[0x27];
+  b25 = p[0x25];
+  b26 = p[0x26];
+  b28 = p[0x28];
+  b2B = p[0x2B];
+  b29 = p[0x29];
+  b18 = p[0x18];
+  b1B = p[0x1B];
+  p[0x19] = (u8) sp1C;
+  p[0x0C] = (u8) spC;
+  p[0x10] = (u8) sp14;
+  p[0x0D] = (u8) sp10;
+  p[0x1D] = b1E;
+  p[0x1C] = b1F;
+  p[0x1E] = b1D;
+  p[0x20] = b23;
+  p[0x1F] = b1C;
+  p[0x21] = b22;
+  p[0x23] = b20;
+  p[0x24] = b27;
+  p[0x27] = b24;
+  p[0x22] = b21;
+  p[0x26] = b25;
+  p[0x25] = b26;
+  p[0x2B] = b28;
+  p[0x28] = b2B;
+  p[0x29] = p[0x2A];
+  p[0x2A] = b29;
+  p[0x18] = b1B;
+  p[0x1B] = b18;
+  p[0x1A] = b19;
+  p[0x0E] = b0D;
+  p[0x0F] = b0C;
+  p[0x13] = b10;
+  p[0x11] = (u8) sp18;
+  p[0x12] = b11;
+  fn_802D657C((s32 *) (p + 0x20), arg1);
+  fn_802D657C((s32 *) ((p + 0x20) + 4), arg1);
+  fn_802D657C((s32 *) (p20 + 8), arg1);
+  fn_802D62FC(arg0, (s32 *) (p + 0x10), (s32 *) (&sp8));
+  sp8 = sp8 >> 5U;
+  p[0x0B] = (u8) sp8;
 }
 #pragma pop
 /* Relocate a stored surface-table pointer by adding delta, leaving a zero (null) field untouched. */ void drRelocateSurfacePtr(s32 *value, s32 delta) {
