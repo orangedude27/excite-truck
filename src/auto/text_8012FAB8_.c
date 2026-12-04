@@ -928,9 +928,6 @@ __declspec(section ".data") extern int lbl_802FE850;
 extern int atoi(const char *);
 extern int strlen(const char *);
 extern int fn_8002B1D8(const char *, const char *, int);
-static inline int isdigit_fn(int c) {
-    return (c < 0 || c >= 256) ? 0 : (*((unsigned short **)(*((int **)(&lbl_802FE850) + 0x38 / 4) + 2)))[c] & 8;
-}
 #pragma scheduling on
 void fn_80131368(char *arg0)
 {
