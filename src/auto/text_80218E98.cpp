@@ -7554,7 +7554,8 @@ extern "C" void *fn_8022553C(void *arg0, void *arg1, void *arg2)
   *((s32 *) (obj + 0x24C)) = count;
   temp_f3 = ((f32) screenWidthPx) / (-2.0f);
   *((f32 *) (obj + 0x254)) = temp_f3 + ((f32) (*((s32 *) (obj + 4))));
-  *((f32 *) (obj + 0x258)) = (((f32) screenHeightPx) * 0.5f) - ((f32) (*((s32 *) (obj + 8))));
+  temp_f2 = (f32) screenHeightPx;
+  *((f32 *) (obj + 0x258)) = (temp_f2 / 2.0f) - ((f32) (*((s32 *) (obj + 8))));
   *((f32 *) (obj + 0x25C)) = ((f32) fn_80232B70(*((s32 *) (obj + 0x248)))) + 5.0f;
   value = (*((f32 *) (obj + 0x25C))) * ((f32) (*((s32 *) ((*((s32 *) (obj + 0x244))) + 8))));
   half = 0.5f * value;
