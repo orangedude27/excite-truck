@@ -117,8 +117,10 @@ int solveMotionCrossingTime(MotionPair *motion, float *out_time, float *out_dist
     }
     return 0;
 }
+#pragma push
+#pragma scheduling on
 float fn_80138DF4(void *arg0) {
-    const void *carg = arg0;
+    const MotionPair *m = (const MotionPair *)arg0;
     float spC;
     float sp8;
     float temp_f1;
@@ -129,14 +131,14 @@ float fn_80138DF4(void *arg0) {
     float var_f31;
     float var_f4;
     int state;
-    if (fn_80138BFC(*(const float *)((const char *)carg + 0xC) - *(const float *)carg) == 0) {
-        float b = *(const float *)((const char *)carg + 8);
-        float a = *(const float *)((const char *)carg + 0x14);
+    if (fn_80138BFC(m->target.position - m->self.position) == 0) {
+        float b = m->self.acceleration;
+        float a = m->target.acceleration;
         if (fn_80138BFC(a - b) == 0) {
-            if (solveMotionCrossingTime(arg0, &spC, &sp8) != 0) {
-                float pos14 = *(const float *)((const char *)carg + 0x14);
+            if (solveMotionCrossingTime((MotionPair *)arg0, &spC, &sp8) != 0) {
+                float pos14 = m->target.acceleration;
                 var_f4 = spC;
-                temp_f1 = (*(const float *)((const char *)carg + 0x10) + (var_f4 * pos14)) - *(const float *)((const char *)carg + 4);
+                temp_f1 = (m->target.velocity + (var_f4 * pos14)) - m->self.velocity;
                 var_f4 = (var_f4 > lbl_805613D0) ? var_f4 : lbl_805613D0;
                 var_f31 = temp_f1 / var_f4;
                 lbl_8055E100 = -5;
@@ -145,16 +147,16 @@ float fn_80138DF4(void *arg0) {
                 lbl_8055E100 = -4;
             }
         } else {
-            temp_f2 = *(const float *)((const char *)carg + 0xC) - *(const float *)carg;
-            temp_f1_2 = *(const float *)((const char *)carg + 0x10) - *(const float *)((const char *)carg + 4);
+            temp_f2 = m->target.position - m->self.position;
+            temp_f1_2 = m->target.velocity - m->self.velocity;
             temp_f3 = temp_f1_2 * temp_f1_2;
             var_f31 = temp_f3 / (lbl_805613C8 * temp_f2);
             if (fn_80138BE4(temp_f1_2, temp_f2) != 0) {
                 var_f31 = -var_f31;
             }
-            temp_f3_2 = *(const float *)((const char *)carg + 0xC);
-            temp_f2 = temp_f3_2 - *(const float *)carg;
-            temp_f1_2 = *(const float *)((const char *)carg + 0x10) - *(const float *)((const char *)carg + 4);
+            temp_f3_2 = m->target.position;
+            temp_f2 = temp_f3_2 - m->self.position;
+            temp_f1_2 = m->target.velocity - m->self.velocity;
             {
                 int result = fn_80138BE4(temp_f1_2, temp_f2);
                 state = -2;
@@ -169,11 +171,10 @@ float fn_80138DF4(void *arg0) {
     }
     return var_f31;
 }
-#pragma scheduling invalid_target
+#pragma pop
 void fn_80138F38(const void *arg0)
 {
   extern int lbl_8055E100;
-  extern float fn_80138DF4(void *);
   float sp8;
   union U
   {
