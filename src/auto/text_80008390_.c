@@ -110,7 +110,7 @@ extern void fn_80129AFC(void);
 extern void fn_802C2B48(void);
 extern void fn_801795B0(void);
 extern void fn_801E86E8(void *, s32);
-extern char lbl_8055D378;
+extern volatile char lbl_8055D378;
 extern char lbl_8055D36D;
 extern char lbl_8055D36C;
 extern char lbl_805589B0;
@@ -766,12 +766,6 @@ void fn_80009534(void) {
     register s32 *p27;
     register char *p28;
     register s32 flag31;
-    f32 frameLimit;
-    double frameBias;
-    union {
-        struct { u32 hi, lo; } word;
-        double value;
-    } biasedFrames;
     f32 view[3][4];
     u32 vv;
     var16 = 0;
@@ -814,8 +808,6 @@ skip16:
     fn_80007210();
     fn_801E7E04(0, 0);
     KERNEL_GetTimeMs();
-    frameBias = lbl_805601C8;
-    frameLimit = lbl_805601E8;
     p28 = lbl_8034F44C;
     var25 = 1;
     var26 = 0;
@@ -1031,9 +1023,7 @@ skip16:
         DrawList_loadMatrix(view);
         setCameraProjection(lbl_805601B8, lbl_805601D4, lbl_805601D8);
         if (var22 != 0) {
-            biasedFrames.word.hi = 0x43300000;
-            biasedFrames.word.lo = (u32)var21 ^ 0x80000000;
-            fn_80012624((float)(biasedFrames.value - frameBias) / frameLimit);
+            fn_80012624((float)var21 / 59.0f);
             fn_80206444();
         }
         DrawList_drawLetterboxBars(0);
