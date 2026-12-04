@@ -88,17 +88,16 @@ void fn_80253254(void) {}
 void fn_80253258(void) {
     extern void PSVECNormalize(float *, float *);
     extern void DrawList_setGlobalDirection(float *);
-    float v[6];
-    float scale;
-    v[0] = 0.0f;
-    v[1] = 250.0f;
-    scale = -1.0f;
-    v[2] = -150.0f;
-    v[3] = v[0] * scale;
-    v[4] = v[1] * scale;
-    v[5] = v[2] * scale;
-    PSVECNormalize(&v[3], &v[3]);
-    DrawList_setGlobalDirection(&v[3]);
+    float v2[3];
+    float v1[3];
+    v1[0] = 0.0f;
+    v1[1] = 250.0f;
+    v1[2] = -150.0f;
+    v2[0] = v1[0] * -1.0f;
+    v2[1] = v1[1] * -1.0f;
+    v2[2] = v1[2] * -1.0f;
+    PSVECNormalize(v2, v2);
+    DrawList_setGlobalDirection(v2);
 }
 void fn_802532BC(void *arg0) {
     #pragma scheduling invalid_target
@@ -1798,7 +1797,7 @@ struct Obj_80256548 {
     float pos[3];          /* 0x24: where the model is drawn */
     char pad2[0x48];
 };
-void fn_80256548(struct CarUIModelRec *model) {
+void CarUIModel_setupScreen(struct CarUIModelRec *model) {
     /* Put the UI car where the current view wants it and set up the whole
      * screen to draw it on.
      *
