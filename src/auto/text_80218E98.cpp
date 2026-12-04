@@ -1092,7 +1092,7 @@ extern "C" void fn_80219660(void *arg0) {
 #pragma pop
 
 extern "C" void screenToViewportRect(s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *);
-extern "C" void updateWidgetBounds(void *arg0) {
+/* Recompute this widget's on-screen bounds from its layout data and update its position and size. */ extern "C" void updateWidgetBounds(void *widget) {
     /* Recompute this label/widget's bounds from its layout data and update its position/size. */
     s32 left;
     s32 top;
@@ -1103,22 +1103,22 @@ extern "C" void updateWidgetBounds(void *arg0) {
     s32 rightEdge;
     s32 bottomEdge;
 
-    screenToViewportRect(*(s32 *)((u8 *)arg0 + 0x250), ((VfObj *)arg0)->vf32(),
-        *(s32 *)((u8 *)arg0 + 0x244) + *(s32 *)((u8 *)arg0 + 4),
-        *(s32 *)((u8 *)arg0 + 0x248) + *(s32 *)((u8 *)arg0 + 8),
+    screenToViewportRect(*(s32 *)((u8 *)widget + 0x250), ((VfObj *)widget)->vf32(),
+        *(s32 *)((u8 *)widget + 0x244) + *(s32 *)((u8 *)widget + 4),
+        *(s32 *)((u8 *)widget + 0x248) + *(s32 *)((u8 *)widget + 8),
         &left, &top, &right, &bottom);
-    left = left < *(s32 *)((u8 *)arg0 + 4) ? left : *(s32 *)((u8 *)arg0 + 4);
-    originY = *(s32 *)((u8 *)arg0 + 4);
-    width = ((VfObj *)arg0)->vf28();
+    left = left < *(s32 *)((u8 *)widget + 4) ? left : *(s32 *)((u8 *)widget + 4);
+    originY = *(s32 *)((u8 *)widget + 4);
+    width = ((VfObj *)widget)->vf28();
     right = right > originY + width ? right : originY + width;
-    top = top < *(s32 *)((u8 *)arg0 + 8) ? top : *(s32 *)((u8 *)arg0 + 8);
-    bottom = bottom > *(s32 *)((u8 *)arg0 + 0x10) ? bottom : *(s32 *)((u8 *)arg0 + 0x10);
-    *(s32 *)((u8 *)arg0 + 0x244) += *(s32 *)((u8 *)arg0 + 4) - left;
-    *(s32 *)((u8 *)arg0 + 0x248) += *(s32 *)((u8 *)arg0 + 8) - top;
-    ((Dispatch19718_1C *)arg0)->set(left, top);
+    top = top < *(s32 *)((u8 *)widget + 8) ? top : *(s32 *)((u8 *)widget + 8);
+    bottom = bottom > *(s32 *)((u8 *)widget + 0x10) ? bottom : *(s32 *)((u8 *)widget + 0x10);
+    *(s32 *)((u8 *)widget + 0x244) += *(s32 *)((u8 *)widget + 4) - left;
+    *(s32 *)((u8 *)widget + 0x248) += *(s32 *)((u8 *)widget + 8) - top;
+    ((Dispatch19718_1C *)widget)->set(left, top);
     rightEdge = right - left;
     bottomEdge = bottom - top;
-    setWidgetEdges(arg0, rightEdge, bottomEdge);
+    setWidgetEdges(widget, rightEdge, bottomEdge);
 }
 
 extern "C" void *fn_80219870(void *object, s32 arg1, s32 arg2, char *name, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
