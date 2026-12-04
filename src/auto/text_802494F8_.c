@@ -952,7 +952,7 @@ check_loop:
 }
 #pragma pop
 extern void qsortWrapper(void *, int, int, void *);
-extern char lbl_80343BD0[];
+extern char ArchiveList_vtable[];
 extern int stricmp(const char *, const char *);
 extern void *memset(void *, int, unsigned int);
 #pragma scheduling invalid_target
@@ -975,7 +975,7 @@ void *buildArchiveEntryList(void *archiveList, void *archiveRoot, int unused) {
     (void)unused;
     *(void **)((char *)archiveList + 0x74) = archiveRoot;
     *(int *)((char *)archiveList + 0x14) = 0;
-    *(char **)archiveList = lbl_80343BD0;
+    *(char **)archiveList = ArchiveList_vtable;
     *(void **)((char *)archiveList + 0x18) = (char *)archiveList + 0x24;
     *(int *)((char *)archiveList + 0x20) = 10;
     *itemCount = 0;
