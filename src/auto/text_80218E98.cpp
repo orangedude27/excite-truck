@@ -4462,7 +4462,7 @@ extern "C" void fn_8021F4F0(void *arg0, void *)
     *(((u8 *) arg0) + 0x234) = 1;
   }
 }
-/* Horizontal slider widget (vtable lbl_8033E878, constructed by fn_8021F678). */
+/* Horizontal slider widget (vtable lbl_8033E878, constructed by constructHSlider). */
 typedef struct SliderWidget {
     void *vtable;       /* 0x000 HSlider vtable (lbl_8033E878) */
     char pad004[0x240];
@@ -4496,7 +4496,7 @@ extern "C" char lbl_8033D9BC[];
  * store the bound float value, its min/max limits and the step count (whose sign
  * marks reversal), load the slider1.img track / slider2.img fill images, size the
  * track from the fill image height, and register the initial menu cursor id. */
-extern "C" void *fn_8021F678(void *self, s32 left, s32 top, s32 width, s32 height,
+extern "C" void *constructHSlider(void *self, s32 left, s32 top, s32 width, s32 height,
                              f32 *valuePtr, s32 steps, f32 minValue, f32 maxValue) {
     #define HSlider_vtable lbl_8033E878
     #define TrackImageName lbl_8033D9B0
@@ -10005,7 +10005,7 @@ extern "C" s32 fn_80229F60(void *widget) {
     return state;
 }
 
-/* Deleting destructor of the horizontal slider widget fn_8021F678 builds
+/* Deleting destructor of the horizontal slider widget constructHSlider builds
  * (vtable lbl_8033E878): restore the widget's own vtable, release the two
  * images it loaded -- the track (slider1.img) at +0x25C and the fill
  * (slider2.img) at +0x260 -- run the base Widget destructor, and free the
