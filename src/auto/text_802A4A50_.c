@@ -408,7 +408,7 @@ extern void PSVECCrossProduct(float *, float *, float *);
 extern float PSVECMag(float *);
 extern void Abend_Panic(const char *, ...);
 extern const char strDropletSourceTooSmall[];
-extern const char lbl_8055CBD0, lbl_8055CBD4, lbl_8055CBDC, lbl_8055CBE0;
+extern const char KEY_DROPLET_N, lbl_8055CBD4, lbl_8055CBDC, lbl_8055CBE0;
 extern float lbl_80564860, lbl_80564864;
 #pragma scheduling invalid_target
 #pragma cplusplus on
@@ -432,7 +432,7 @@ extern "C" s32 readDropletSource(float *out, void *object) {
     };
     /* Fetches four named vectors from an object and validates the cross-product magnitude. */
     if (object != 0) {
-        const Vec3 &v0 = ((Dummy *)object)->get(&lbl_8055CBD0);
+        const Vec3 &v0 = ((Dummy *)object)->get(&KEY_DROPLET_N);
         out[0] = v0.x; out[1] = v0.y; out[2] = v0.z;
         const Vec3 &v1 = ((Dummy *)object)->get(&lbl_8055CBD4);
         out[3] = v1.x; out[4] = v1.y; out[5] = v1.z;
