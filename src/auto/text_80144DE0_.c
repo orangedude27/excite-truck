@@ -8,7 +8,7 @@ extern s32 lbl_8055E1DC;
 extern s32 lbl_8042FB88[];
 void fn_8000D838(void *);
 
-#pragma scheduling invalid_target
+#pragma scheduling off
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 void fn_80144DE0(void) {
