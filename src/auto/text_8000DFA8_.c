@@ -2090,7 +2090,7 @@ f32 fn_80011EDC(void) {
  * volume) is handed to every sound that loaded: a sound whose volume differs
  * gets the new value and its volumeDirty byte set so it passes the volume on to
  * its voice. */
-void InitDashSoundPlayer(void) {
+/* Allocate the dashboard sound player block, load the three press and three accept sounds, then apply the saved effects_volume option to every loaded sound. */ void InitDashSoundPlayer(void) {
     extern s32 *fn_801284F8(s32, const char *);
     extern s32 fn_80207848(void *, s32);
     extern void LoadFloatOption(s32, void *, f32 *);
@@ -2115,7 +2115,7 @@ void InitDashSoundPlayer(void) {
     s32 i;
     s32 j;
     s32 *slot;
-    s32 *slot2;
+    s32 *acceptSlot;
     s32 n;
     void *sound;
 
@@ -2130,13 +2130,13 @@ void InitDashSoundPlayer(void) {
             slot[1] = (s32)sound;
             slot++;
         } while (i < DASH_SLOTS);
-        slot2 = block;
+        acceptSlot = block;
         n = 0;
         do { /* three accept sounds at +0x10, +0x14, +0x18 */
             sound = (void *)fn_80207848(STR_SFX_ACCEPT, 0);
             n++;
-            slot2[4] = (s32)sound;
-            slot2++;
+            acceptSlot[4] = (s32)sound;
+            acceptSlot++;
         } while (n < DASH_SLOTS);
         volume = FULL_VOLUME;
         LoadFloatOption(OPTIONS_SECTION_SOUND, (void *)STR_EFFECTS_VOLUME, &volume);
