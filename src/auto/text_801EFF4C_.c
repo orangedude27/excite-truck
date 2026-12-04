@@ -496,7 +496,7 @@ extern "C" void fn_801345D8(void *, int, const char *, ...);
 #pragma dont_inline on
 #pragma cplusplus on
 extern int wheelmod_val_file_fmt;
-extern int lbl_8055B108;
+extern int wheelmod_key_lod;
 extern int lbl_8055B0F0;
 extern int lbl_8055B10C;
 extern char lbl_8033A4A4[];
@@ -527,7 +527,7 @@ extern "C" void initWheelMod(int arg0, const char *arg1) {
     }
     resource = (Fn801F08ACResource *)getValueFile(nameBuffer);
     readWheelModDimensions((void *)arg0, resource->lookup(lbl_8033A4C8));
-    readWheelModLods((void *)arg0, resource->lookup((const char *)&lbl_8055B108), nameBuffer);
+    readWheelModLods((void *)arg0, resource->lookup((const char *)&wheelmod_key_lod), nameBuffer);
     ((void (*)(void *, void *))loadWheelModels)((void *)arg0, resource->lookup((const char *)&lbl_8055B0F0));
     if (resource->has((const char *)&lbl_8055B10C) != 0) {
         loadWheelLodTable((char *)arg0 + 0xEC, resource->lookup((const char *)&lbl_8055B10C));
