@@ -264,13 +264,13 @@ extern s32 fn_802C83C4(void);
 extern s32 fn_802090CC(void);
 extern s32 fn_80210570(void);
 extern s32 runDescriptorUiFlow(void *, s32, s32, s32);
-extern void *fn_8023AB78(register void *arg0, register s32 arg1, register s32 arg2, ...);
+extern void *constructVideoListCustom(register void *arg0, register s32 arg1, register s32 arg2, ...);
 extern void *fn_8023AA2C(register void *arg0, register s32 arg1, register s32 arg2, ...);
 extern void *constructStringMultiCustom(register void *arg0, register s32 arg1, register s32 arg2, ...);
 extern s32 lbl_804986F8[];
 extern void LoadFloatOption(s32, void *, void *);
 extern void LoadIntOptionValue(s32, void *, void *);
-extern void *fn_8023AB78(register void *, register s32, register s32, ...);
+extern void *constructVideoListCustom(register void *, register s32, register s32, ...);
 extern void *fn_8023AA2C(register void *, register s32, register s32, ...);
 extern void *constructStringMultiCustom(register void *, register s32, register s32, ...);
 extern char lbl_80341038[];
@@ -319,7 +319,7 @@ void fn_80239F74(void) {
     } Frame;
     extern s32 fn_802C83C4(void), fn_802090CC(void), fn_80210570(void);
     extern s32 fn_80131234(void *);
-    extern void *fn_8023AB78(register void *, register s32, register s32, ...);
+    extern void *constructVideoListCustom(register void *, register s32, register s32, ...);
     extern void *fn_8023AA2C(register void *, register s32, register s32, ...);
     extern void *constructStringMultiCustom(register void *, register s32, register s32, ...);
     extern s32 lbl_8055BB08, lbl_8055BB10, lbl_8055BB18, lbl_8055BB20, lbl_8055BB28;
@@ -347,7 +347,7 @@ void fn_80239F74(void) {
     p[1] = t;
     a = fn_80131234(base + 0x134);
     b = fn_80131234(base + 0x120);
-    fn_8023AB78((void *)s.buf0, (s32)p, b, a, 0);
+    constructVideoListCustom((void *)s.buf0, (s32)p, b, a, 0);
     t = fn_802090CC();
     p[2] = t;
     p[3] = t;
@@ -757,7 +757,7 @@ extern s32 lbl_803412C8;
 #pragma push
 #pragma small_data off
 #pragma scheduling invalid_target
-void *fn_8023AB78(register void *arg0, register s32 arg1, register s32 arg2, ...) {
+void *constructVideoListCustom(register void *arg0, register s32 arg1, register s32 arg2, ...) {
     /* Variadic constructor: initializes fields/vtable, counts and copies trailing s32 args until 0 into an allocated array, then stores arg1 and returns arg0. */
     va_list ap;
     s32 offset;
