@@ -36,7 +36,7 @@ struct UiWidget {
     virtual void v16();
     virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20();
     virtual void v21(); virtual void v22();
-    virtual int TakesKey(int);   /* 0x64: does this widget take this key code (fn_80217874) */
+    virtual int TakesKey(int);   /* 0x64: does this widget take this key code (UiGroup_ProcessKey) */
     virtual int IsSelectable();  /* 0x68: the menu can be moved onto this widget */
     virtual void v25();
     virtual int HitTest(int, int); /* 0x70: is this group-local (x, y) on the widget */
@@ -101,7 +101,7 @@ struct VObj2 {
 #pragma cplusplus reset
 // split_file divides it into the game's real files (file_status shows its range).
 
-/* UI key-sound suppression.  fn_80217874 clears it at the head of every key and
+/* UI key-sound suppression.  UiGroup_ProcessKey clears it at the head of every key and
    the game's screens set it when they take the key themselves; while it is set
    fn_80218E08 plays no UI key sound. */
 extern char lbl_8055EFAC;
@@ -601,7 +601,7 @@ void fn_80218E08(void *arg0, int arg1);
    widget that is shown (or whose off timer has run down) and enabled - whether it
    takes this key (UiWidget::TakesKey).  The first widget that does gets the UI
    key sound for that key (fn_80218E08), and no other is asked. */
-extern "C" void fn_80217874(void *menuGroup, int key) {
+extern "C" void UiGroup_ProcessKey(void *menuGroup, int key) {
     UiMenuGroup *group = (UiMenuGroup *)menuGroup;
     char *cursor;
     int i;

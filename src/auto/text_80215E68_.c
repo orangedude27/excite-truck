@@ -332,7 +332,7 @@ extern f32 sPointerScaleWidth, sPointerScaleHeight;
 extern void UiGroup_PointerUp(void *,s32,s32), UiGroup_PointerUpAlt(void *,s32,s32), UiGroup_PointerDown(void *,s32,s32), UiGroup_PointerPress(void *,s32,s32), UiGroup_PointerMove(void *,s32,s32);
 extern void UiGroup_NotifyHovered(void *), UiGroup_NotifyHoveredAlt(void *);
 extern s32 isInputPending(void), readLatestKey(void);
-extern void fn_80217874(void *,u16);
+extern void UiGroup_ProcessKey(void *,u16);
 s32 processUiInput(void) {
     s32 event[6];
 
@@ -356,7 +356,7 @@ s32 processUiInput(void) {
     }
     if (isInputPending()) {
         s32 key = readLatestKey();
-        if (sPrimaryUiGroup) fn_80217874(sPrimaryUiGroup, key);
+        if (sPrimaryUiGroup) UiGroup_ProcessKey(sPrimaryUiGroup, key);
     }
 }
 
