@@ -53,7 +53,6 @@ s32 fn_801E9C84(f32 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5,
     }
     return 0;
 }
-#pragma pop
 s32 fn_801DCE14(void *, void *, s32, s32, s32, s32);
 extern f32 lbl_80562E2C;
 /* Reset a 16-bit index/value to -1 (the invalid-index sentinel). */
