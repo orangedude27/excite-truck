@@ -2740,7 +2740,7 @@ void wudInitSub(void) {
     extern u8 lbl_80560CF6;
     extern char lbl_80313644[];
     extern void BTA_DmSetDeviceName(char *);
-    extern s32 fn_8007A534(s32);
+    extern s32 btmRegisterVSEvents(s32);
     extern s32 fn_8007A3B4(s32);
     extern void fn_800778C8(s16);
     extern void fn_80077C94(s16);
@@ -2767,7 +2767,7 @@ void wudInitSub(void) {
                       lbl_80560CF3, lbl_80560CF2, lbl_80560CF1, lbl_80560CF0);
     BTA_DmSetDeviceName((char *)deviceName);
     BTM_SetDeviceClass(deviceClass);
-    fn_8007A534((s32)WUDVendorSpecificCallback);
+    btmRegisterVSEvents((s32)WUDVendorSpecificCallback);
     fn_8007A3B4((s32)WUDDeviceStatusCallback);
     BTM_PmRegister(3, wudState + 0x68A, (tBTM_PM_STATUS_CBACK *)WUDPowerManagerCallback);
     BTM_WritePageTimeout(0x8000);
@@ -9691,7 +9691,7 @@ extern char lbl_80316464[];
 
 /* Set btm_cb's vendor-specific event handler: return 2 if one is already registered
    and a new handler is supplied, otherwise store it and return 0. */
-s32 fn_8007A534(s32 handler) {
+s32 btmRegisterVSEvents(s32 handler) {
     if (vsb_p_vend_spec_cb(lbl_803C0F78) != 0 && handler != 0)
         return 2;
     vsb_p_vend_spec_cb(lbl_803C0F78) = (void (*)(UINT8, UINT8 *))handler;
