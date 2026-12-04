@@ -1631,7 +1631,6 @@ void fn_80255A84(void *model) {
         *(float *)((char *)model + 0xA4) = posZ;
     }
     #undef gModelCount
-    #undef sCurrentUiView
     #undef gActiveModels
 }
 #pragma scheduling invalid_target
