@@ -349,7 +349,6 @@ extern int Abend_Log();
 extern unsigned char lbl_8055D3D5;
 extern int lbl_8055D3E8;
 extern char lbl_802FBF38[];
-#pragma scheduling invalid_target
 void fn_8000B150(void *arg0) {
     char *entry;
     int i;
@@ -364,7 +363,7 @@ void fn_8000B150(void *arg0) {
     if (lbl_8055D3D5 == 0) {
         lbl_8055D3E8++;
         *(int *)((char *)arg0 + 8) = lbl_8055D3E8;
-        ((void (*)(char *, ...))Abend_Log)(lbl_802FBF38, lbl_8055D3E8);
+        Abend_Log(lbl_802FBF38, lbl_8055D3E8);
     }
     i = 0;
     entry = (char *)arg0;
