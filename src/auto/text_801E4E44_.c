@@ -112,7 +112,7 @@ void endMeshPass(void) {
     batchDrawMode = 0;
 }
 
-extern f32 lbl_80562D40;
+extern f32 pointScaleHalf;
 extern f32 batchCenter[];
 #pragma scheduling invalid_target
 #pragma scheduling on
@@ -122,7 +122,7 @@ extern f32 batchCenter[];
     s32 i;
     s32 zero = 0;
     x = *(f32 *)((char *)position + 0);
-    size = lbl_80562D40 * scale;
+    size = pointScaleHalf * scale;
     y = *(f32 *)((char *)position + 4);
     z = *(f32 *)((char *)position + 8);
     packedColor = ((u32)alpha << 24) | 0x00FFFFFF;
