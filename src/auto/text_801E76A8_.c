@@ -46,12 +46,9 @@ void *__dt__12PhysicsWorldFv_801E7730(void *object, int shouldDelete) {
     return object;
 }
 
-#pragma push
-#pragma scheduling invalid_target
 void fn_801E7790(void *buf, int id, int emit, float x, float y, float z, float u, float v) {
     S76 *b = (S76 *)buf;
     float *dst;
-    int ic;
     dst = (float *)((char *)b->a + b->b * 0x18);
     dst[0] = x;
     dst[1] = y;
@@ -59,18 +56,13 @@ void fn_801E7790(void *buf, int id, int emit, float x, float y, float z, float u
     ((int *)dst)[3] = id;
     dst[4] = u;
     dst[5] = v;
-    ic = b->e;
-    b->b = b->b + 1;
+    b->b++;
     if (emit == 0) return;
     if (b->b <= 1) return;
-    ((short *)b->d)[ic] = (short)(b->b - 3);
-    b->e = ic + 1;
-    ((short *)b->d)[ic + 1] = (short)(b->b - 2);
-    b->e = ic + 2;
-    ((short *)b->d)[ic + 2] = (short)(b->b - 1);
-    b->e = ic + 3;
+    ((short *)b->d)[b->e++] = (short)(b->b - 3);
+    ((short *)b->d)[b->e++] = (short)(b->b - 2);
+    ((short *)b->d)[b->e++] = (short)(b->b - 1);
 }
-#pragma pop
 /* GenericDrawList draw: unpacks the descriptor (vertices, vertexCount, cap, indices, indexCount) and forwards it to the immediate-mode triangle renderer. */
 void fn_801E7828(drawList)
     void *drawList;
