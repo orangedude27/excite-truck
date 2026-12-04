@@ -38,7 +38,7 @@ extern s32 lbl_8055E670;
 extern void *lbl_8055E680;
 extern void *lbl_8055E684; /* base of the deity (AI truck) slot table; one 0x80-byte slot per index */
 extern f32 lbl_8055E3C8;
-extern f32 lbl_8055E6AC;
+extern f32 sGreenFlagDeadline;
 extern s32 lbl_80435C30[]; /* order table: up to 8 slot indices, sorted by fn_801B11DC (fn_801B1318) */
 extern s32 lbl_80435BE8[];
 extern void *lbl_8055E694;
@@ -1568,9 +1568,9 @@ void updateGreenFlag(void) {
             }
         }
         if (sRaceActiveFlag == 1 && fn_800216D0() != 0) {
-            lbl_8055E6AC += lbl_805625DC;
+            sGreenFlagDeadline += lbl_805625DC;
         }
-        if (sRaceActiveFlag == 1 && currentTime > lbl_8055E6AC) {
+        if (sRaceActiveFlag == 1 && currentTime > sGreenFlagDeadline) {
             Abend_Log(lbl_80335B94);
             sRaceActiveFlag = 0;
             resetIndex = 0;
@@ -1726,11 +1726,11 @@ extern "C" void fn_801B265C(void) {
         }
         {
             f32 t = lbl_8055E3C8;
-            lbl_8055E6AC = lbl_80562614 + t;
+            sGreenFlagDeadline = lbl_80562614 + t;
         }
     } else {
         temp_f31 = lbl_8055E3C8;
-        lbl_8055E6AC = temp_f31 + fn_801B88BC();
+        sGreenFlagDeadline = temp_f31 + fn_801B88BC();
     }
     lbl_8055E698 = 0;
     lbl_8055E694 = 0;
@@ -2103,11 +2103,11 @@ f32 fn_801B3064(void) {
 }
 
 extern f32 lbl_8055E3C8;
-extern f32 lbl_8055E6AC;
+extern f32 sGreenFlagDeadline;
 f32 fn_801B306C(void) {
     register f32 currentTime = lbl_8055E3C8;
     /* Time remaining until the active event's deadline (deadline - now). */
-    return lbl_8055E6AC - currentTime;
+    return sGreenFlagDeadline - currentTime;
 }
 
 void* fn_801B307C(void) {
