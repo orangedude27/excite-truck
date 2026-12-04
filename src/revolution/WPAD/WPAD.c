@@ -3294,7 +3294,7 @@ u8 fn_80062458(void) {
     return lbl_8055DC19;
 }
 
-// fn_8005D0DC: WUD initialization helper
+// WPADShutdownHandler: WUD initialization helper
 #pragma push
 #pragma opt_propagation off
 /* WPAD's registered shutdown handler (the OSShutdownFunctionInfo at
@@ -3308,7 +3308,7 @@ u8 fn_80062458(void) {
  * and shut WUD down.  A restart, return-to-menu or app launch (events 1, 4,
  * 5, 6) only asks the Bluetooth device manager to stop before the same alarm,
  * callback and WUD shutdown.  Both paths run at most once (_reset). */
-BOOL fn_8005D0DC(BOOL final, s32 event) {
+BOOL WPADShutdownHandler(BOOL final, s32 event) {
     s32 i;
     void *pDev;
     WUDLibStatus status;
@@ -3501,7 +3501,7 @@ s32 WPADiSendGameInfoReport(s32 chan, WPADGameInfo *pCommand)
  */
 #define wpd_ext_count       lbl_8055DBFD /* u8: 5-tick gate for the extension command queue */
 #define wpd_game_code_count lbl_8055DC00 /* u8[4]: per-channel 5-tick gate to resend the game code */
-#define wpd_shutdown_info   lbl_80312130 /* OSShutdownFunctionInfo: fn_8005D0DC, priority 0x7f */
+#define wpd_shutdown_info   lbl_80312130 /* OSShutdownFunctionInfo: WPADShutdownHandler, priority 0x7f */
 #define wpd_init_msg        lbl_80312158 /* "WPADInit()\n" */
 
 #define WPADiInitInternal WPADiInit
