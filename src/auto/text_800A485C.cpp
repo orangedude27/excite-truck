@@ -349,7 +349,7 @@ class Freeable800C6A1C { public: virtual void free(s32); };
 class Pad1F0_800C6A1C { public: u8 pad[0x1F0]; };
 class Freeable1F0_800C6A1C : public Pad1F0_800C6A1C { public: virtual void free(s32); };
 class Freeable28_800C6A1C { public: virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void free(s32); };
-extern "C" s32 fn_800A8D08(s32, void **, s32 *, s32, s32 *);
+extern "C" s32 vfClaimCachePage(s32, void **, s32 *, s32, s32 *);
 extern "C" s32 fn_800B5260(void *, void *, u32, u32, s32);
 extern "C" s32 readFatClusterSector(void *, void *, u32);
 extern "C" s32 fn_800AFBA8(void *, u16, u32 *, void *);
@@ -1346,7 +1346,7 @@ extern "C" int vfMemset(const char *, int, int);
 static inline s32 fn_800ACDF8LookupPage(void *arg0, s32 arg1, void **arg2, s32 *arg3) {
     typedef s32 (*LookupCall)(void *, s32, void **, s32 *);
     typedef s32 (*LookupSymbol)(s32, void **, s32 *, s32, s32 *);
-    return ((LookupCall)(LookupSymbol)fn_800A8D08)(arg0, arg1, arg2, arg3);
+    return ((LookupCall)(LookupSymbol)vfClaimCachePage)(arg0, arg1, arg2, arg3);
 }
 
 static inline s32 fn_800ACDF8ClearPage(void *arg0, s32 arg1) {
@@ -3172,7 +3172,7 @@ extern "C" s32 VFiPFCACHE_AcquirePage(void *, void **, u32, void **, s32 *);
 /* Returns a page from the volume's data-page cache for the requested sector. If the
  * volume has no data-page list, it initializes the base cache object from the cache
  * buffer and returns that object instead. */
-extern "C" s32 fn_800A8D08(s32 volume, void **sector, s32 *outPage, s32 cached, s32 *unused) {
+extern "C" s32 vfClaimCachePage(s32 volume, void **sector, s32 *outPage, s32 cached, s32 *unused) {
     struct VolumeCacheInfo {
         u8 pad0[0x162C];
         void *cacheObject;
@@ -4406,7 +4406,7 @@ extern "C" s32 vfFinishFormat(void *arg0) {
         goto finish;
     case 0:
     case 1:
-        result = ((LookupPage)fn_800A8D08)(arg0, -1, &sp10, &sp8);
+        result = ((LookupPage)vfClaimCachePage)(arg0, -1, &sp10, &sp8);
         if (result != 0)
             return result;
 
@@ -4587,7 +4587,7 @@ extern "C" u8 fn_800AB2F4(void *dateOut, void *timeOut, s32 unused) {
  * this again, so every call of it in the entry code comes in a pair.
  */
 extern "C" s32 VFiPFENT_ITER_seek(void *iter, s32 grow) {
-    typedef s32 (*ClaimPage)(void *, s32, void **, s32 *);              /* fn_800A8D08: a page of the volume's cache; -1 asks for one held by nobody */
+    typedef s32 (*ClaimPage)(void *, s32, void **, s32 *);              /* vfClaimCachePage: a page of the volume's cache; -1 asks for one held by nobody */
     typedef s32 (*WriteSector)(void *, s32, s32, s32, u16, u32 *, s32); /* VFiPFCACHE_WriteData: write bytes to a sector */
     VFiPFEntIter *it = (VFiPFEntIter *)iter;
     void *page;
@@ -4611,7 +4611,7 @@ extern "C" s32 VFiPFENT_ITER_seek(void *iter, s32 grow) {
             if (!VF_SECTOR_IS_END(it->sector) && !VF_SECTOR_IS_END(lastDirSector)) {
                 /* and clear the new cluster on the disk before anything is
                  * written into it: one page of zeroes, a sector at a time */
-                result = ((ClaimPage)fn_800A8D08)(it->volume, -1, &page, &pageCached);
+                result = ((ClaimPage)vfClaimCachePage)(it->volume, -1, &page, &pageCached);
                 if (result != 0)
                     return result;
                 vfMemset((const char *)VF_PAGE_DATA(page), 0, VF_VOL_SECTOR_SIZE(it->volume));
@@ -5581,7 +5581,7 @@ keepGoing:
  * sector themselves, so a walk over consecutive clusters reads every
  * sector once.
  * ------------------------------------------------------------------- */
-#define VFiPFCACHE_ClaimPage       fn_800A8D08   /* a page of the volume's cache; -1: claimed for nobody */
+#define VFiPFCACHE_ClaimPage       vfClaimCachePage   /* a page of the volume's cache; -1: claimed for nobody */
 #define VFiPFCACHE_ReadPage        fn_800B5260   /* bytes of a volume's cached sector into memory */
 #define VFiPFCACHE_WritePage       fn_800B5618   /* memory into bytes of a volume's cached sector */
 
@@ -5735,7 +5735,7 @@ test:
     return 0;
 }
 #pragma pop
-extern s32 fn_800A8D08(void *, s32, void **, s32 *);
+extern s32 vfClaimCachePage(void *, s32, void **, s32 *);
 extern s32 readVolumeData(void *, s32, s32, s32, u16, u32 *, s32);
 extern s32 VFiPFCACHE_WriteData(void *, s32, s32, s32, u16, u32 *, s32);
 extern s32 vfMemset(s32, s32);
@@ -5749,7 +5749,7 @@ extern "C" s32 fn_800ACDF8(void *arg0, s32 arg1)
   s32 base;
   s32 i;
   s32 ret;
-  ret = fn_800A8D08(arg0, -1, &sp10, &spC);
+  ret = vfClaimCachePage(arg0, -1, &sp10, &spC);
   if (ret != 0)
   {
     return ret;
@@ -6319,7 +6319,7 @@ extern "C" s32 VFiPFFAT_WriteClusterPage(void *object, u32 clusterNum, u32 chain
 #pragma pop
 
 #pragma pop
-extern s32 fn_800A8D08(void *, s32, void **, s32 *);
+extern s32 vfClaimCachePage(void *, s32, void **, s32 *);
 extern "C" s32 findFreeFatRun(void *, s32, s32, s32, u32 *, u32 *);
 extern "C" s32 VFiPFFAT_WriteClusterPage(void *, u32, u32, u32, s32, void *);
 extern "C" s32 VFiPFUpdateFSInfo(void *);
@@ -6327,7 +6327,7 @@ extern s32 fn_800B5618(void *, s32, s32, s32, u16);
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" s32 fn_800ACDF8(void *, s32);
-extern s32 fn_800A8D08(void *, s32, void **, s32 *);
+extern s32 vfClaimCachePage(void *, s32, void **, s32 *);
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" s32 fn_800ACDF8(void *, s32);
@@ -6353,7 +6353,7 @@ extern s32 fn_800B5618(void *, s32, s32, s32, u16);
     typedef s32 (*A8D08Call)(void *, s32, void **, s32 *);
     A8D08Full fnRead;
     if (*(u16 *)((u8 *)volume + 0x1FAC) & 4) {
-        fnRead = fn_800A8D08;
+        fnRead = vfClaimCachePage;
         readResult = ((A8D08Call)fnRead)(volume, -1, &pageHandle, &pageIndex);
         if (readResult != 0)
             return readResult;
@@ -6419,7 +6419,7 @@ extern "C" s32 fn_800ADA24(void *arg0, s32 arg1, u32 arg2, u32 *arg3, u32 *arg4,
         result = fn_800ACDF8(context, first);
         if (result != 0) return result;
     }
-    result = fn_800A8D08(context, -1, &page, &pageIndex);
+    result = vfClaimCachePage(context, -1, &page, &pageIndex);
     if (result != 0) return result;
     result = readFatClusterSector(context, page, first);
     if (result != 0) {
@@ -6505,7 +6505,7 @@ extern "C" s32 VFiPFFreeClusters(void *, s32, s32, s32);
  * whose length the chain is known to cover.
  *
  * Following entries reads them through one FAT page of the cache, held for the
- * whole walk: fn_800A8D08 claims the page and readFatClusterSector reads the FAT sector
+ * whole walk: vfClaimCachePage claims the page and readFatClusterSector reads the FAT sector
  * its entries live in.  An entry that is neither a cluster of the heap nor an
  * end-of-chain value means the FAT is broken (VF_ERR_BROKEN_FAT).  What is left
  * of the walk when the chain ends is how many clusters the file is short, and
@@ -6591,7 +6591,7 @@ extern "C" s32 VFiPFFreeClusters(void *, s32, s32, s32);
     }
     if ((s32)steps != 0) {
         /* follow the chain entry by entry, over one FAT page of the cache */
-        pageResult = ((s32 (*)(void *, s32, void **, s32 *))fn_800A8D08)(
+        pageResult = ((s32 (*)(void *, s32, void **, s32 *))vfClaimCachePage)(
             VF_CHAIN_VOLUME((u8 *)walk), -1, &page, &pageIndex);
         if (pageResult != 0) {
             return pageResult;
@@ -7075,7 +7075,7 @@ extern "C" s32 fn_800AE664(void *arg0, u32 arg1, u32 arg2, s32 *clusterOffset, s
     return 0;
 }
 
-extern "C" s32 fn_800A8D08(s32, void **, s32 *, s32, s32 *);
+extern "C" s32 vfClaimCachePage(s32, void **, s32 *, s32, s32 *);
 extern "C" s32 fn_800AFBA8(void *, u16, u32 *, void *);
 extern "C" s32 fn_800B00E8(void *, s32, u32 *, void *);
 extern "C" s32 VFiPFFAT_GetEntry32Page(void *, s32, u32 *, void *);
@@ -7100,7 +7100,7 @@ extern "C" s32 fn_800AEBA0(void *arg0, u32 arg1, u32 arg2, u32 *arg3, s32 arg_sp
     output = arg3;
     maxValue = *(u32 *)(entry + 4);
     object = arg0;
-    result = ((Fn800A8D08C4 *)(s32 (*)(s32, void **, s32 *, s32, s32 *))fn_800A8D08)(
+    result = ((Fn800A8D08C4 *)(s32 (*)(s32, void **, s32 *, s32, s32 *))vfClaimCachePage)(
         object, -1, &page, &pageIndex);
     if (result != 0)
         return result;
@@ -7274,7 +7274,7 @@ extern "C" s32 vfClearRootDirectory(void *volume) {
     if (result != 0) return result;
     result = ((s32 (*)(void *))fn_800A9104)(volume);
     if (result != 0) return result;
-    result = ((AcquirePage)(s32 (*)(s32, void **, s32 *, s32, s32 *))fn_800A8D08)(volume, -1, &page, &pageIndex);
+    result = ((AcquirePage)(s32 (*)(s32, void **, s32 *, s32, s32 *))vfClaimCachePage)(volume, -1, &page, &pageIndex);
     if (result != 0) return result;
     vfMemset((const char *)VF_PAGE_DATA(page), 0, VF_VOL_SECTOR_SIZE(volume));
     sector = VF_VOL_DATA_START(volume) + ((*(s32 *)((u8 *)volume + 0x10) - VF_FAT_FIRST_CLUSTER) << VF_VOL_CLUSTER_SHIFT(volume));
@@ -22909,7 +22909,7 @@ void nw4hbm::lyt::AnimTransformBasic::Animate(unsigned long arg1, nw4hbm::lyt::P
         case 0x524C5643: {
             s32 itemIndex = 0;
             f32 frame = *(f32 *)((u8 *)this + 0x10);
-            if (record[4] <= 0) break;
+            if ((s32)record[4] <= 0) break;
             while (itemIndex < record[4]) {
                 u8 *item = record + *(s32 *)itemOffsets;
                 if (item[1] >= 0x11) Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0xED, file + 0x138);
@@ -27206,7 +27206,7 @@ struct VFiPFDeviceInfo {
     else VF_VOL_FLAGS(p) &= ~VF_VOL_WRITE_PROTECTED;
     if (info.flags & VF_DEV_HAS_VALUE) { s32 v = info.value; VF_VOL_FLAGS(p) |= VF_VOL_GIVE_VALUE; VF_VOL_DEVICE_VALUE(p) = v; }
     if (info.flags & VF_DEV_KEEP_FAT) VF_VOL_FLAGS(p) |= VF_VOL_KEEP_FAT;
-    ((Fn800A8D08C4 *)(s32 (*)(s32, void **, s32 *, s32, s32 *))fn_800A8D08)(object, -1, (void **)&page, &pageNo);
+    ((Fn800A8D08C4 *)(s32 (*)(s32, void **, s32 *, s32, s32 *))vfClaimCachePage)(object, -1, (void **)&page, &pageNo);
 
     /* The boot sector, read into the page's buffer. */
     result = fn_800A73A0(VF_VOL_DEVICE(p), (s32)page->buffer, 0, 1, 0x200, (s32)&blocksRead);
