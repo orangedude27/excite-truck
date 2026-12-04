@@ -242,7 +242,7 @@ void fn_801E6CC8(void* animData, s8 value) {
 }
 
 typedef unsigned int u32;
-extern int fn_8012EDA8(void *, int, u32 *);
+extern int fn_8012EDA8();
 extern void Abend_Panic(const char *, ...);
 typedef unsigned long long u64;
 typedef struct AnimTrack {
