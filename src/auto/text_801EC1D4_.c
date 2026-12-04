@@ -7,6 +7,7 @@
 typedef struct { float values[12]; } PartPose;
 typedef struct { float rot[9]; } PartPoseRot;
 typedef struct { float pos[3]; } PartPosePos;
+extern void fn_802E317C(const char *, ...);
 extern void fn_802C70AC(int, void *, int, int);
 extern int fn_802C7A34(int, void *, int, float);
 extern float *DrawList_getCurrentMatrix();
