@@ -113,7 +113,7 @@ void endMeshPass(void) {
 }
 
 extern f32 lbl_80562D40;
-extern f32 lbl_80487C78[];
+extern f32 batchCenter[];
 #pragma scheduling invalid_target
 #pragma scheduling on
 /* Begin a point/particle draw batch: reset the vertex and index counts, give all 60 vertices the same packed alpha-over-white color, store the center position and scaled point size, and switch the batch draw mode to 2. */ s32 beginPointBatch(s32 count, const void *position, u8 alpha, f32 scale) {
@@ -129,10 +129,10 @@ extern f32 lbl_80487C78[];
     batchVertexCount = zero;
     batchIndexCount = zero;
     for (i = 0; i < 60; i++) batchVertices[i].unk_0xC = packedColor;
-    lbl_80487C78[0] = x;
-    lbl_80487C78[1] = y;
-    lbl_80487C78[2] = z;
-    lbl_80487C78[3] = size;
+    batchCenter[0] = x;
+    batchCenter[1] = y;
+    batchCenter[2] = z;
+    batchCenter[3] = size;
     batchDrawMode = 2;
     return 1;
 }
