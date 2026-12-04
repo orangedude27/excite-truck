@@ -847,15 +847,12 @@ void fn_802CF850(void) {
     *(volatile unsigned char *)(clear + 0) = (unsigned char)(clearWord >> 24);
     *(volatile unsigned char *)(clear + 3) = (unsigned char)clearWord;
     *(volatile unsigned char *)(clear + 1) = (unsigned char)(clearWord >> 16);
-    *(volatile unsigned char *)(clear + 2) = (unsigned char)((int)clearWord >> 8);
+    *(volatile unsigned char *)(clear + 2) = (unsigned char)(clearWord >> 8);
     GXSetCopyClear(clear, 0xFFFFFF);
     GXSetDither(1);
     VIWaitForRetrace();
-    {
-        void **xfb = (void **)(base + 0x4110);
-        VISetNextFrameBuffer(xfb[0]);
-        xfb[1] = xfb[0];
-    }
+    VISetNextFrameBuffer(sXfbBlock_802CF850[0]);
+    sXfbBlock_802CF850[1] = sXfbBlock_802CF850[0];
     VIFlush();
 
     if ((*(unsigned int *)lbl_8055FD64 & 1) != 0) {
@@ -873,20 +870,17 @@ void fn_802CF850(void) {
     fn_802CF5D4();
     GXSetZCompLoc(0);
 
-    m70 = (float *)(base + 0x70);
-    m40 = (float *)(base + 0x40);
-    mA0 = (float *)(base + 0xA0);
-    m70[0] = lbl_80564F8C; m70[1] = lbl_80564F88; m70[2] = lbl_80564F88; m70[3] = lbl_80564F88;
-    m70[4] = lbl_80564F8C; m70[5] = lbl_80564F88; m70[6] = lbl_80564F88; m70[7] = lbl_80564F88;
-    m70[8] = lbl_80564F8C; m70[9] = lbl_80564F88; m70[10] = lbl_80564F88; m70[11] = lbl_80564F88;
-    m40[0] = lbl_80564F8C; m40[1] = lbl_80564F88; m40[2] = lbl_80564F88; m40[3] = lbl_80564F88;
-    m40[4] = lbl_80564F8C; m40[5] = lbl_80564F88; m40[6] = lbl_80564F88; m40[7] = lbl_80564F88;
-    m40[8] = lbl_80564F8C; m40[9] = lbl_80564F88; m40[10] = lbl_80564F88; m40[11] = lbl_80564F88;
-    mA0[0] = lbl_80564F8C; mA0[1] = lbl_80564F88; mA0[2] = lbl_80564F88;
+    sViewTo_802D18E8[0] = lbl_80564F8C; sViewTo_802D18E8[1] = lbl_80564F88; sViewTo_802D18E8[2] = lbl_80564F88; sViewTo_802D18E8[3] = lbl_80564F88;
+    sViewTo_802D18E8[4] = lbl_80564F8C; sViewTo_802D18E8[5] = lbl_80564F88; sViewTo_802D18E8[6] = lbl_80564F88; sViewTo_802D18E8[7] = lbl_80564F88;
+    sViewTo_802D18E8[8] = lbl_80564F8C; sViewTo_802D18E8[9] = lbl_80564F88; sViewTo_802D18E8[10] = lbl_80564F88; sViewTo_802D18E8[11] = lbl_80564F88;
+    sViewFrom_802D18E8[0] = lbl_80564F8C; sViewFrom_802D18E8[1] = lbl_80564F88; sViewFrom_802D18E8[2] = lbl_80564F88; sViewFrom_802D18E8[3] = lbl_80564F88;
+    sViewFrom_802D18E8[4] = lbl_80564F8C; sViewFrom_802D18E8[5] = lbl_80564F88; sViewFrom_802D18E8[6] = lbl_80564F88; sViewFrom_802D18E8[7] = lbl_80564F88;
+    sViewFrom_802D18E8[8] = lbl_80564F8C; sViewFrom_802D18E8[9] = lbl_80564F88; sViewFrom_802D18E8[10] = lbl_80564F88; sViewFrom_802D18E8[11] = lbl_80564F88;
+    sBssA0_802CF850[0] = lbl_80564F8C; sBssA0_802CF850[1] = lbl_80564F88; sBssA0_802CF850[2] = lbl_80564F88;
     lbl_8055FD70 = 1;
-    base[0xB0] = 1;
+    sBssGap_B0_802CF850[0] = 1;
     ((void (*)(unsigned char, unsigned char, unsigned char, void *, void *, void *, float))fn_802D0188)(
-        0xFF, 0xFF, 0xFF, (void *)mA0, (void *)m70, (void *)m40, lbl_80564F8C);
+        0xFF, 0xFF, 0xFF, (void *)sBssA0_802CF850, (void *)sViewTo_802D18E8, (void *)sViewFrom_802D18E8, lbl_80564F8C);
 
     fn_802D0160(0x20, 0x20, 0x20);
     fn_802D007C(lbl_80564F8C);
@@ -1334,21 +1328,16 @@ void fn_802D2218(void);
 
 #pragma scheduling on
 void HomeMenu_setFade(int arg0, signed char arg1) {
+    typedef struct { unsigned char r, g, b, a; } Color4;
     extern unsigned char lbl_804C9778[];
-    volatile unsigned char s2, s3;
-    unsigned char s0, s1;
-    unsigned int value;
+    Color4 c;
     lbl_804C9778[0x2d] = arg1;
     lbl_804C9778[0x2c] = 1;
-    value = ((unsigned int (*)(unsigned int))gxArgbToRgba)((unsigned int)arg0);
-    lbl_804C9778[0x31] = value;
-    s3 = (value >> 24) & 0xFF;
-    s2 = (value >> 16) & 0xFF;
-    s1 = (value >> 8) & 0xFF;
-    lbl_804C9778[0x2e] = s3;
-    lbl_804C9778[0x2f] = s2;
-    lbl_804C9778[0x30] = s1;
-    s0 = (unsigned char)value;
+    c = ((Color4 (*)(unsigned int))gxArgbToRgba)((unsigned int)arg0);
+    lbl_804C9778[0x31] = c.a;
+    lbl_804C9778[0x2e] = c.r;
+    lbl_804C9778[0x2f] = c.g;
+    lbl_804C9778[0x30] = c.b;
 }
 
 #pragma push
@@ -3432,48 +3421,58 @@ extern float lbl_80564F88;
 void ZQueryPool_Free(void *effect) { ((unsigned char *)effect)[0xC] = 0; }
 
 extern float lbl_80564F88, lbl_80564F8C, lbl_80564FB8, lbl_80564FBC, lbl_80564FE8, lbl_80564FEC;
+extern float lbl_80564F88, lbl_80564F8C, lbl_80564FE8, lbl_80564FEC;
 #pragma processor 750
-int fn_802D3A5C(void *arg0, const float *arg1) {
-    extern unsigned char lbl_804C9778[];
-    float scaledY = 448.0f * arg1[1];
-    float yValue = scaledY / 480.0f;
-    float xValue = arg1[0];
-    int x = (int)xValue;
-    int y = (int)yValue;
-    float target;
-
-    if (*((unsigned char *)arg0 + 0xD))
-        target = lbl_80564F8C;
-    else
-        target = lbl_80564F88;
-
-    if (x >= 0 && x < 640 && y >= 0 && y < 448) {
-        float z, delta, nearZ, farZ, a, b;
-
-        *(int *)arg0 = x;
-        z = -arg1[2];
-        *((int *)arg0 + 1) = y;
-        farZ = *(float *)(lbl_804C9778 + 8);
-        nearZ = *(float *)(lbl_804C9778 + 4);
-        delta = farZ - nearZ;
-        a = -nearZ / delta;
-        b = farZ * nearZ / delta;
-        *((unsigned int *)arg0 + 2) = (unsigned int)(lbl_80564FE8 + lbl_80564FE8 * ((z * a - b) / -z));
-        if (*(int *)(gZQueryPool + 0x700) < 64) {
-            *(void **)(gZQueryPool + 0x600 + *(int *)(gZQueryPool + 0x700) * 4) = arg0;
-            ++*(int *)(gZQueryPool + 0x700);
-        }
-    } else {
-        *((unsigned char *)arg0 + 0xD) = 0;
-    }
-
+int fn_802D3A5C(void *arg0, const float *arg1)
+{
+  extern unsigned char lbl_804C9778[];
+  float xValue = arg1[0];
+  float scaledY = 448.0f * arg1[1];
+  int x = (int) xValue;
+  int y = (int) (scaledY / 480.0f);
+  float target;
+  if (*(((unsigned char *) arg0) + 0xD))
+  {
+    target = lbl_80564F8C;
+  }
+  else
+  {
+    target = lbl_80564F88;
+  }
+  if ((((x >= 0) && (x < 640)) && (y >= 0)) && (448 > y))
+  {
+    float farZ;
+    float z;
+    float delta;
+    float nearZ;
+    float a;
+    float b;
+    *((int *) arg0) = x;
+    z = -arg1[2];
+    *(((int *) arg0) + 1) = y;
+    farZ = *((float *) (lbl_804C9778 + 8));
+    nearZ = *((float *) (lbl_804C9778 + 4));
+    delta = farZ - nearZ;
+    a = (-nearZ) / delta;
+    b = (farZ * nearZ) / delta;
+    *(((unsigned int *) arg0) + 2) = (unsigned int) (lbl_80564FE8 + (lbl_80564FE8 * (((z * a) - ((farZ * nearZ) / delta)) / (-z))));
+    if ((*((int *) (gZQueryPool + 0x700))) < 64)
     {
-        float old = *(float *)((char *)arg0 + 0x14);
-        float step = *(float *)((char *)arg0 + 0x10);
-        float value = step * (target - old) + old;
-        *(float *)((char *)arg0 + 0x14) = value;
-        return value >= 0.00784314f;
+      *((void **) ((gZQueryPool + 0x600) + ((*((int *) (gZQueryPool + 0x700))) * 4))) = arg0;
+      ++(*((int *) (gZQueryPool + 0x700)));
     }
+  }
+  else
+  {
+    *(((unsigned char *) arg0) + 0xD) = 0;
+  }
+  {
+    float old = *((float *) (((char *) arg0) + 0x14));
+    float step = *((float *) (((char *) arg0) + 0x10));
+    float value = (step * (target - old)) + old;
+    *((float *) (((char *) arg0) + 0x14)) = value;
+    return value >= 0.00784314f;
+  }
 }
 /* Empty no-op: called during mode/fade transitions with a state value from
  * lbl_804B4010+0x10, but this build performs no action here. */
