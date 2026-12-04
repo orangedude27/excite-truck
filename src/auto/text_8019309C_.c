@@ -27,7 +27,7 @@ extern int fn_80137788(void *, int, float *);
 extern float lbl_805621C0, lbl_805621F0, lbl_805621F4, lbl_805621F8, lbl_805621FC, lbl_80562200, lbl_80562160, lbl_8056216C;
 extern float lbl_8056214C, lbl_80562150, lbl_80562154, lbl_80562158;
 extern unsigned int lbl_8055D430;
-extern int lbl_8055E0D0;
+extern int defaultProxer;
 typedef float (*Fn931AC)(void *, void *, void *, float, float, float, float);
 typedef float (*Fn948B0)(void *, int, float);
 typedef float (*Fn94FC8)(void *);
@@ -1357,7 +1357,7 @@ void fn_80194FD0(unsigned char *self, float *out, float dt)
   new_var = 0x290;
   if ((ok != 0) && ((*((int *) (self + 0x2C4))) != (-1)))
   {
-    unsigned char *tbl = (unsigned char *) lbl_8055E0D0;
+    unsigned char *tbl = (unsigned char *) defaultProxer;
     void *ent = *((void **) ((((*((unsigned char **) (tbl + 0x10))) + ((*((int *) (self + new_var))) * (*((int *) (tbl + 0xC))))) + ((*((int *) (self + 0x2C4))) * 4)) + 0x18));
     if (F80194FD0(ent, 0x18) < 2500.0f)
     {
@@ -2025,7 +2025,7 @@ void fn_80196250(float *arg0, float *arg1, int *arg2, float farg0, float farg1, 
 #pragma opt_propagation reset
   extern float computeVehicleFactor(int);
   extern int fn_801B89F8(void);
-  extern int lbl_8055E0D0;
+  extern int defaultProxer;
   extern void fn_8018ADAC(void *, float);
   extern void fn_8018AE24(int, int);
   extern void fn_80136EA4(int, int);
@@ -2037,8 +2037,8 @@ void fn_80196328(void *controller) {
     fn_8018ADB4(*(int *)((char *)controller + 0x294), 0.0f);
     fn_8018ADAC(*(void **)((char *)controller + 0x294), 0.0f);
     fn_8018AE24(*(int *)((char *)controller + 0x294), 0);
-    fn_80136EA4(lbl_8055E0D0, *(int *)((char *)controller + 0x290));
-    fn_80136E8C(lbl_8055E0D0, *(int *)((char *)controller + 0x290), 0);
+    fn_80136EA4(defaultProxer, *(int *)((char *)controller + 0x290));
+    fn_80136E8C(defaultProxer, *(int *)((char *)controller + 0x290), 0);
 }
       extern int getDeitySlotCount(void);
     extern void fn_801B2F40(int);
@@ -2060,7 +2060,7 @@ void fn_801963A0(void *state) {
     value = *(float *)((char *)obj + 0x25D4);
     delta = lbl_8056223C * value;
     lbl_8055E57C += delta;
-    ((void (*)(int, int, int, float, float))fn_80136E8C)(lbl_8055E0D0, *(int *)((char *)state + 0x290), 1, delta, value);
+    ((void (*)(int, int, int, float, float))fn_80136E8C)(defaultProxer, *(int *)((char *)state + 0x290), 1, delta, value);
     fn_801958C4(state);
     updateDriverState(state);
     fn_80195CA8(state);
@@ -2621,17 +2621,17 @@ void fn_80196DC4(void *arg0)
   *((float *) (obj + 0xD4)) = x;
   *((u8 *) (obj + 0x11C)) = 0;
   *((float *) (obj + 0x120)) = w;
-  ((void (*)(int, int, float, float, float, float)) fn_80136EA4)(lbl_8055E0D0, *((int *) (obj + 0x290)), v, -1000.0f, x, negx);
+  ((void (*)(int, int, float, float, float, float)) fn_80136EA4)(defaultProxer, *((int *) (obj + 0x290)), v, -1000.0f, x, negx);
   src = (int *) lbl_802F9578;
   c0 = src[0]; c1 = src[1]; c2 = src[2];
   zero = 0.0f;
   L.cnt.a = c0;
-  n = (*((struct Table **) (&lbl_8055E0D0)))->count - 1;
+  n = (*((struct Table **) (&defaultProxer)))->count - 1;
   L.cnt.b = c1;
   L.cnt.c = c2;
   for (i = 0; i < n; i++)
   {
-    struct Table *t = *((struct Table **) (&lbl_8055E0D0));
+    struct Table *t = *((struct Table **) (&defaultProxer));
     struct Entry *e;
     s = *((int *) (obj + 0x290));
     e = *((struct Entry **) ((((i + (t->count * 2)) * 4) + (t->base + (s * t->stride))) + 0x18));
@@ -3270,10 +3270,7 @@ int fn_80197FE4(void *arg0, void *arg1)
   if (!((*((int *) (((char *) arg0) + 0x2D0))) & 4))
   {
     special = 1;
-    {
-      float zscale = lbl_80562290;
-      z_limit = zscale * lbl_8055A488;
-    }
+    z_limit = lbl_80562290 * lbl_8055A488;
     upper = lbl_8055A48C + (lbl_80562184 * lbl_8055A48C);
     mode = *((int *) (((char *) arg0) + 0x268));
     if ((mode != 0) && (mode != 3))
@@ -3802,7 +3799,7 @@ void fn_80198EA0(int slotIndex) {
     void fn_80193138(void *, int);
   extern float computeVehicleFactor(int);
   extern int fn_801B89F8(void);
-  extern int lbl_8055E0D0;
+  extern int defaultProxer;
   extern void fn_8018ADBC(int, float);
   extern void fn_8018ADB4(int, float);
   extern void fn_8018AE24(int, int);

@@ -2011,7 +2011,7 @@ extern void fn_8018ADA4(void *, f32);
 extern void fn_8018ADB4(void *, f32);
 extern void fn_8018ADBC(void *, f32);
 extern volatile f32 lbl_8055E51C;
-extern int lbl_8055E0D0;
+extern int defaultProxer;
 extern f32 lbl_8056208C, lbl_80562090, lbl_80562094, lbl_805620D0;
 extern f32 lbl_805620D4, lbl_805620D8;
 extern u8 lbl_8055E52A;
@@ -2225,7 +2225,7 @@ void fn_80191AB4(void *arg0) {
     }
     temp_r3_2 = M2C_FIELD(arg0, void ***, 0x38);
     M2C_FIELD(*temp_r3_2, M2C_UNK (**)(void **, s32), 8)(temp_r3_2, fn_8018B084(M2C_FIELD(arg0, void **, 0x34)));
-    fn_80136EA4(lbl_8055E0D0, M2C_FIELD(arg0, s32 *, 0x3C));
+    fn_80136EA4(defaultProxer, M2C_FIELD(arg0, s32 *, 0x3C));
     temp_r4_2 = M2C_FIELD(arg0, void **, 0x34);
     temp_r3_3 = M2C_FIELD(arg0, void ***, 0x38);
     temp_f24 = lbl_8056208C;

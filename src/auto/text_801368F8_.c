@@ -6,7 +6,7 @@ typedef float f32;
 typedef signed char s8;
 typedef unsigned char u8;
 
-/* The "proxer" (lbl_8055E0D0 / currentProxer): the pairwise proximity table of
+/* The "proxer" (defaultProxer / currentProxer): the pairwise proximity table of
  * the racing cars. One ProxPair record per unordered pair of cars, plus one
  * ProxRow per car; every row carries three planes of carCount ProxPair
  * pointers, so a car can look up its relation to any other car (its own
@@ -53,7 +53,7 @@ typedef struct Proxer {
 #define I(p,o) (*(s32 *)((char *)(p)+(o)))
 #define B(p,o) (*(unsigned char *)((char *)(p)+(o)))
 extern s32 currentProxer;
-extern s32 lbl_8055E0D0;
+extern s32 defaultProxer;
 extern s32 lbl_80559BF8;
 extern void fn_80136AA8(void*);
 extern s32 fn_80136A18(s32, s32);
@@ -139,7 +139,7 @@ s32 fn_80136A18(s32 self, s32 deleteFlag) {
                 fn_80128670(*(s32 *)(self + 8) - 0x10);
             *(s32 *)(self + 8) = 0;
         }
-        lbl_8055E0D0 = 0;
+        defaultProxer = 0;
         if (deleteFlag > 0)
             fn_80128668((void *)self);
     }
@@ -610,7 +610,7 @@ void fn_80137788(void *pair, s32 carIndex, void *out) {
 
     /* Write a proximity pair's dx/dz into `out`, flipping the sign when the pair
      * points away from `carIndex` (that car's row flag inverts the test). */
-    proxer = lbl_8055E0D0;
+    proxer = defaultProxer;
     rowStride = *(s32 *)((char *)proxer + 0xC);
     pairIndexB = *(s32 *)((char *)pair + 0x14);
     indexDiff = pairIndexB - carIndex;
@@ -653,7 +653,7 @@ void fn_801377EC(void *pair, s32 carIndex, void *out) {
     f32 dSpeed;
     f32 dVelocity;
 
-    proxer = lbl_8055E0D0;
+    proxer = defaultProxer;
     rowStride = *(s32 *)((char *)proxer + 0xC);
     pairIndexB = *(s32 *)((char *)pair + 0x14);
     indexDiff = pairIndexB - carIndex;
@@ -685,9 +685,9 @@ float fn_80137850(void *candidate)
 {
     float time;
     float *relation;
-    int offset = (*(int *)((char *)candidate + 0x18)) * (*(int *)(lbl_8055E0D0 + 0xC));
+    int offset = (*(int *)((char *)candidate + 0x18)) * (*(int *)(defaultProxer + 0xC));
     int base;
-    float *row = (float *)(*(int *)(lbl_8055E0D0 + 0x10) + offset);
+    float *row = (float *)(*(int *)(defaultProxer + 0x10) + offset);
     relation = *(float **)candidate;
     /* Predict a car's future X from its proximity row: row.x + meetingTime * row.speed. */
     return row[0] + ((time = relation[1]) * row[2]);
@@ -698,14 +698,14 @@ void fn_80137884(s32 carCount) {
  s32 instance = operatorNew(0x18, &lbl_80559BF8);
  if (instance != 0) instance = ((s32 (*)(s32, s32))fn_801368F8)(instance, carCount);
  currentProxer = instance;
- lbl_8055E0D0 = instance;
+ defaultProxer = instance;
 }
 
 /* Tear down the global Proxer object: destroy the current instance (freeing it), then clear both global instance pointers. */
 void fn_801378D0(void) {
 #define destroyProxer fn_80136A18
 #define gProxerCurrent currentProxer
-#define gProxerDefault lbl_8055E0D0
+#define gProxerDefault defaultProxer
     destroyProxer(gProxerCurrent, 1);
     gProxerCurrent = 0; gProxerDefault = 0;
 #undef gProxerDefault

@@ -246,6 +246,8 @@ void *fn_801A669C(void *object, int shouldFree) {
 #pragma dont_inline on
 #pragma scheduling reset
 int fn_801A6724(void *arg0) {
+char *__repair_addr;
+
     int flag = *(int *)((char *)arg0 + 0x2704);
     int ret;
     if (flag > 0) {
@@ -253,7 +255,9 @@ int fn_801A6724(void *arg0) {
         ret = (v > lbl_80562434);
     } else {
         ret = 0;
-        if (fn_801E89EC() == 1 && ((int)KERNEL_GetTimeMs() - *(int *)((char *)arg0 + 0x277C) > 0x7D0)) {
+__repair_addr = (char *)((char *)arg0 + 0x277C);
+
+        if (fn_801E89EC() == 1 && ((int)KERNEL_GetTimeMs() - *(int *)(__repair_addr) > 0x7D0)) {
             ret = 1;
         }
     }
@@ -277,7 +281,7 @@ extern void fn_8018ADC4(void *, float);
 extern void fn_8018ADCC(void *, float);
 extern void fn_8018ADD4(void *, int);
 extern void fn_80136EA4(int, int);
-extern int lbl_8055E0D0;
+extern int defaultProxer;
 #pragma cplusplus on
 /* Per-frame update of a camera that follows a move record.
  *
@@ -355,7 +359,7 @@ extern int lbl_8055E0D0;
         fn_8018ADC4(self, lbl_80562430);
         fn_8018ADBC(self, *(float *)(*(char **)(camera + 0x2700) + 0x9));
         fn_8018ADB4(self, *(float *)(*(char **)(camera + 0x2700) + 0x11));
-        fn_80136EA4(lbl_8055E0D0, *(int *)(camera + 0x1EC));
+        fn_80136EA4(defaultProxer, *(int *)(camera + 0x1EC));
         if ((gameState != 2 || *(int *)(camera + 0x2778) != 0) && gameState != 0)
             fn_801A7444(self);
         *(char *)(camera + 0x2741) = 0;
