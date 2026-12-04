@@ -309,7 +309,7 @@ int buildChunkSys(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
 extern int buildChunkSys(int, int, int, int, int, int);
 /* Creates a fresh chunk (no parent) of the requested type via the subsystem
  * dispatcher buildChunkSys, forwarding the data pointer and init parameters. */
-void fn_802929D8(int chunkType, int chunkData, int initArg0, int initArg1) {
+void createChunk(int chunkType, int chunkData, int initArg0, int initArg1) {
     buildChunkSys(0, chunkType, chunkData, initArg0, initArg1, chunkData);
 }
 

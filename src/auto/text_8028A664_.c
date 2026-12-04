@@ -195,7 +195,7 @@ void fn_8028A664(void) {
     extern void *operatorNew(s32, void *);
     extern void *fn_8028BB68(void *, s32, f32);
     extern void *fn_8028C824(void *, s32);
-    extern void *fn_802929D8(s32, void *, s32, s32);
+    extern void *createChunk(s32, void *, s32, s32);
     extern void *createFXSequence(void *);
     extern void initTerrainChunks(void *);
     extern void fn_8028B3CC(void);
@@ -215,7 +215,7 @@ void fn_8028A664(void) {
     handle = operatorNew(0x14, "glass shards\0\0\0");
     if (handle != 0) handle = fn_8028C824(handle, 0x60);
     lbl_8055F6F8 = (s32)handle;
-    lbl_8055F6FC = fn_802929D8(1, &lbl_8055C8A0, 0, 0);
+    lbl_8055F6FC = createChunk(1, &lbl_8055C8A0, 0, 0);
     handle = createFXSequence("expseq.val");
     *(volatile s32 *)&lbl_8055F700 = (s32)handle;
     *(volatile s32 *)&lbl_804B32B8[0x50] = 0;
@@ -442,7 +442,7 @@ extern "C" void initTerrainChunks(void *arg0) {
     extern f32 lbl_80564330;
     extern void fn_801345D8(void *, s32, void *, ...);
     extern void *fn_802AE414(void *);
-    extern void *fn_802929D8(s32, void *, s32, s32);
+    extern void *createChunk(s32, void *, s32, s32);
     extern void fn_80287B38(void (*)(void));
     extern void fn_8028ADF4(void *, s32);
     u8 nameBuffer[0x20];
@@ -458,7 +458,7 @@ extern "C" void initTerrainChunks(void *arg0) {
             terrainObj = ((TerrainChunkQuery *)terrainObj)->v21(&chunkParamName);
         }
         if (terrainObj != 0) {
-            chunkEntry[0] = (s32)fn_802929D8(2, terrainData + 0x44, foundCount,
+            chunkEntry[0] = (s32)createChunk(2, terrainData + 0x44, foundCount,
                                              ((TerrainChunkQuery *)terrainObj)->v4(&textureParamName, &lbl_8055C8B8));
             *(f32 *)&chunkEntry[1] = ((TerrainChunkQuery *)terrainObj)->v8(terrainData + 0x50, lbl_80564330);
             {
