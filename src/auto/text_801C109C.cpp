@@ -863,14 +863,8 @@ loop:
 check:
     if (i < *(int *)((char *)arg0 + 0x14))
         goto loop;
-    fn_801C1B60((int)arg0);
+        fn_801C1B60((int)arg0);
 }
-#pragma push
-#pragma processor 750
-#pragma use_lmw_stmw off
-#pragma opt_common_subs off
-#pragma scheduling invalid_target
-
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
