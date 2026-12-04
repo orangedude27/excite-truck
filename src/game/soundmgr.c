@@ -109,6 +109,7 @@ void fn_80207960(void) {
 #pragma dont_inline reset
 
 #pragma push
+#pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" void *fn_80207990(void *arg0, void *arg1) {
     struct Slot {
