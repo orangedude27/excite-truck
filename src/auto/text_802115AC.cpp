@@ -782,7 +782,7 @@ extern "C" s32 lbl_8055EF24;
 extern "C" char lbl_8033D480[];
 extern void *fn_802241C8(void *, void *);
 extern void *fn_80224B54(s32, void *);
-extern void *fn_8022553C(s32, void *);
+extern void *constructScrollList(s32, void *);
 extern void *fn_802269A8(void *, void *);
 extern void *fn_80226CBC(void *, void *);
 extern void *ColorBackgroundCtor(void *, void *);
@@ -1418,7 +1418,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         extern s32 lbl_8055EF30;
         void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xE);
         void *node = fn_801284F8(0x284, strings + 0x530);
-        if (node != 0) node = (void *)fn_8022553C(child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF30, arg1);
+        if (node != 0) node = (void *)constructScrollList(child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF30, arg1);
         results[0] = node; count = 1; break;
     }
     case 45: {

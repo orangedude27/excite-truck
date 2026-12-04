@@ -7549,7 +7549,7 @@ extern f32 lbl_805634E0;
 #define UI_FONT_FILE      lbl_8033DA84 /* "uifnt.gtx" */
 #define BUTTON_INFO_TAG   lbl_8033DAEC /* "button_info": the row table's tag */
 
-/* The row table the scrolling list walks (built elsewhere; fn_8022553C reads its
+/* The row table the scrolling list walks (built elsewhere; constructScrollList reads its
  * counts and fn_802263CC asks it before accepting a message). */
 typedef struct ScrollRowTable {
     u8   header[8];
@@ -7568,7 +7568,7 @@ typedef struct ScrollRow {
     f32 toY;    /* 0x08: the y the scroll leaves the row at */
 } ScrollRow;
 
-/* The scrolling list of text rows fn_8022553C builds (a results/credits
+/* The scrolling list of text rows constructScrollList builds (a results/credits
  * roller): rows sit rowHeight apart inside the band [yMin, yMax] and wrap by
  * loopHeight.  A scroll message moves every row's target one rowHeight and
  * starts a SCROLL_TWEEN_TIME second settle; only the fields used by the
@@ -7613,7 +7613,7 @@ typedef struct MenuDesc {
  * its vtable, borrows the UI font, clamps the drawn-row count to 1..3, and lays
  * the row table's rows out rowHeight apart inside [yMin, yMax], wrapping by
  * loopHeight; the leading rows are placed last so the list starts out full. */
-extern "C" void *fn_8022553C(void *self, void *rowTable, void *setup)
+extern "C" void *constructScrollList(void *self, void *rowTable, void *setup)
 {
   ScrollList *list = (ScrollList *) self;
   s32 count;
@@ -7694,7 +7694,7 @@ extern "C" void *fn_8022553C(void *self, void *rowTable, void *setup)
   return self;
 }
 
-/* Deleting destructor of the scrolling text-list widget fn_8022553C builds (this
+/* Deleting destructor of the scrolling text-list widget constructScrollList builds (this
  * is slot 0x8 of ScrollList_vtable): frees the row table it allocated, releases
  * the text resource it borrowed, drops its row-table pointer, runs the base
  * class's destructor and, when called through delete (deleting > 0), frees the
