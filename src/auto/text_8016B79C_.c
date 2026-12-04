@@ -1720,8 +1720,6 @@ void fn_8016E118(void *obj)
     }
 }
 
-#pragma push
-#pragma scheduling off
 void fn_8016E15C(void *arg0) {
     f32 f = lbl_80561998;
     int off;
@@ -1738,7 +1736,6 @@ void fn_8016E15C(void *arg0) {
         off += 0x38;
     }
 }
-#pragma pop
 /* Address of the index-th 0x14-byte element in the array whose base pointer is *basePtr. */
 s32 fn_8016E1A4(s32 *basePtr, s32 index) {
     return *basePtr + (index * 0x14);
@@ -2829,10 +2826,10 @@ float dy01 = s.pts[0][1] - s.pts[1][1];
 float dxsq = dx20 * dx20;
 float len1 = dxsq + dy20 * dy20;
 float len2 = dx01 * dx01 + dy01 * dy01;
-s.f18 = dx20;
 s.f1C = dy20;
-s.f10 = dx01;
+s.f18 = dx20;
 s.f14 = dy01;
+s.f10 = dx01;
 if (len2 > len1) {
     len1 = len2;
     idx = 0;
@@ -2852,9 +2849,9 @@ o2 = idx;
 {
     float fraction = lbl_80561988;
     float nextY = s.pts[o1][1];
-    float curY = s.pts[o2][1];
-    float nextX = s.pts[o1][0];
     float curX = s.pts[o2][0];
+    float nextX = s.pts[o1][0];
+    float curY = s.pts[o2][1];
     float deltaX = fraction * (nextX - curX);
     float deltaY = fraction * (nextY - curY);
     o1 = (idx + 2) % 3;
