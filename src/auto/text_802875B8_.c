@@ -61,7 +61,7 @@ extern f32 lbl_80564250;
 #define RNG_SCALE lbl_80564250 /* 0x1FFFF: normalises a 17-bit RNG sample to [0,1] */
 #define RNG_SCALE lbl_80564250 /* 0x1FFFF: normalises a 17-bit RNG sample to [0,1] */
 extern double lbl_80564258;
-extern u8 lbl_804B3150[12];
+extern u8 sCarSnapshotPool[12];
 extern s32 lbl_804B31E0[];
 extern s32 lbl_8055F6C0;
 extern f32 fn_8023659C(void);
@@ -427,15 +427,15 @@ void fn_80287AF0(void* unused) {
 
 s32 fn_80287B14(void) {
     /* Return the active object count from the global object-pool descriptor (the word at +0x04). */
-    #define sObjectPool lbl_804B3150
+    #define sObjectPool sCarSnapshotPool
     return ((s32 *)sObjectPool)[1];
     #undef sObjectPool
 }
 
 #pragma dont_inline on
 s32 GetCarSnapshot(s32 objectIndex) {
-    // Address of the object at objectIndex in the global pool of 0x160-byte records (base at lbl_804B3150).
-    return ((s32*)lbl_804B3150)[0] + objectIndex * 0x160;
+    // Address of the object at objectIndex in the global pool of 0x160-byte records (base at sCarSnapshotPool).
+    return ((s32*)sCarSnapshotPool)[0] + objectIndex * 0x160;
 }
 #pragma dont_inline reset
 
@@ -448,7 +448,7 @@ void fn_80287B38(s32 callback) {
     gCallbackCount = index + 1;
 }
 
-extern u8 lbl_804B3150[12];
+extern u8 sCarSnapshotPool[12];
 extern s32 lbl_8055F6C0;
 extern s32 lbl_804B31E0[];
 /* Void-signature thunk that tail-calls the module's RNG step (fn_80288870).
@@ -729,31 +729,31 @@ s32 fn_80288208(s32 index) {
 extern char lbl_80348A80[];
 extern void fn_8028829C(void);
 extern void fn_80288218(int);
-/* Allocates and initializes the global object pool at lbl_804B3150 for fn_801EA994() entries of 0x160 bytes each, constructing elements with fn_8028829C and zeroing the storage. */
+/* Allocates and initializes the global object pool at sCarSnapshotPool for fn_801EA994() entries of 0x160 bytes each, constructing elements with fn_8028829C and zeroing the storage. */
 void fn_80288218(int arg0) {
     int count = fn_801EA994();
     int size = count * 0x160;
     int memory = operatorNewArray(size + 0x10, lbl_80348A80, size);
-    *(void **)lbl_804B3150 = (void *)fn_8002F37C(memory, fn_8028829C, 0, 0x160, count);
+    *(void **)sCarSnapshotPool = (void *)fn_8002F37C(memory, fn_8028829C, 0, 0x160, count);
     count = fn_801EA994();
-    *(int *)(lbl_804B3150 + 4) = count;
-    lbl_804B3150[8] = 0;
-    memset(*(void **)lbl_804B3150, 0, count * 0x160);
+    *(int *)(sCarSnapshotPool + 4) = count;
+    sCarSnapshotPool[8] = 0;
+    memset(*(void **)sCarSnapshotPool, 0, count * 0x160);
 }
 
 /* No-op element-constructor callback for fn_8002F37C: fn_80288218 passes it
- * when allocating the 0x160-byte car snapshot records at lbl_804B3150, which
+ * when allocating the 0x160-byte car snapshot records at sCarSnapshotPool, which
  * are zeroed by memset afterwards and need no per-element initialization. */
 void fn_8028829C(void) {}
 
 void fn_802882A0(void) {
-    /* Free the object pool at lbl_804B3150 (storage at pool-0x10) and clear
+    /* Free the object pool at sCarSnapshotPool (storage at pool-0x10) and clear
        its pointer, count, and flag fields. */
-    if (*(s32 *)lbl_804B3150)
-        fn_80128670(*(s32 *)lbl_804B3150 - 0x10);
-    *(s32 *)lbl_804B3150 = 0;
-    *(s32 *)(lbl_804B3150 + 4) = 0;
-    lbl_804B3150[8] = 0;
+    if (*(s32 *)sCarSnapshotPool)
+        fn_80128670(*(s32 *)sCarSnapshotPool - 0x10);
+    *(s32 *)sCarSnapshotPool = 0;
+    *(s32 *)(sCarSnapshotPool + 4) = 0;
+    sCarSnapshotPool[8] = 0;
 }
 
 #pragma push
@@ -788,7 +788,7 @@ void fn_802882A0(void) {
     #define ZERO_F        lbl_80564264 /* 0.0f */
     #define ONE_F         lbl_80564260 /* 1.0f */
     #define FLOAT_EPSILON lbl_80558DC4[0] /* "too small to divide by" */
-    #define gCarSnapshotPool  lbl_804B3150
+    #define gCarSnapshotPool  sCarSnapshotPool
     #define gCarRenderObjects lbl_80488648
     typedef struct { s32 words[9]; } IdentityBlock; /* render object +0x04 */
     typedef struct { s32 words[3]; } PositionBlock; /* render object +0x28 */
@@ -953,7 +953,7 @@ void sortCarsByPlayerDistance(void)
   }
 
   result = sCarDistanceRecords;
-  for (i = 0; i < (*((s32 *) (lbl_804B3150 + 4))); i++)
+  for (i = 0; i < (*((s32 *) (sCarSnapshotPool + 4))); i++)
   {
     current = (u8 *) GetCarSnapshot(i);
     currentVector = current + 0x24;
@@ -986,11 +986,11 @@ void sortCarsByPlayerDistance(void)
 
   if (source->first || count)
   {
-    qsort(sCarDistanceRecords, *((s32 *) (lbl_804B3150 + 4)), 0x10, (int (*)(const void *, const void *)) CompareCarDistanceRecords);
+    qsort(sCarDistanceRecords, *((s32 *) (sCarSnapshotPool + 4)), 0x10, (int (*)(const void *, const void *)) CompareCarDistanceRecords);
   }
   else
   {
-    qsort(sCarDistanceRecords, *((s32 *) (lbl_804B3150 + 4)), 0x10, (int (*)(const void *, const void *)) CompareCarDistanceRecords);
+    qsort(sCarDistanceRecords, *((s32 *) (sCarSnapshotPool + 4)), 0x10, (int (*)(const void *, const void *)) CompareCarDistanceRecords);
   }
 }
 #pragma scheduling on
@@ -999,7 +999,7 @@ void sortCarsByPlayerDistance(void)
 #pragma ppc_psq_save on
 #pragma pop
 void fn_802887EC(void) {
-    u8 *base = lbl_804B3150;
+    u8 *base = sCarSnapshotPool;
     void (**callback)(void *, s32) = (void (**)(void *, s32))(base + 0x90);
     s32 *data = (s32 *)((u8 *)callback - 0x90);
     s32 i;
