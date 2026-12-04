@@ -37,7 +37,7 @@ struct StackAlloc {
     /* 0x10 */ int used;        // bytes of the arena taken so far
     /* 0x14 */ void *copyVec3;  // StackAlloc_copyVec3: write 12-byte elements
     /* 0x18 */ void *copyMtx;   // StackAlloc_copyMtx: write 0x30-byte 3x4 matrices
-    /* 0x1C */ void *copyInt;   // fn_802DA1F4: write 4-byte elements
+    /* 0x1C */ void *copyInt;   // StackAlloc_copyInt: write 4-byte elements
     /* 0x20 */ void *current;   // record being applied, -1 when none
     /* 0x24 */ unsigned char status;
     /* 0x25 */ unsigned char initialized;
@@ -400,7 +400,7 @@ void StackAlloc_copyMtx(int arg0, void *arg1, int arg2) {
         } while (ctr != 0);
     }
 }
-void fn_802DA1F4(int arg0, void *arg1, int arg2) {
+void StackAlloc_copyInt(int arg0, void *arg1, int arg2) {
     extern int lbl_804DB458[];
     extern signed char lbl_8055FE58;
     int *var_r3;
@@ -488,7 +488,7 @@ void fn_802DA1F4(int arg0, void *arg1, int arg2) {
         *(void **)allocator = StackAlloc_vtable;
         *(void **)((char *)allocator + 0x14) = (void *)StackAlloc_copyVec3;
         *(void **)((char *)allocator + 0x18) = (void *)StackAlloc_copyMtx;
-        *(void **)((char *)allocator + 0x1C) = (void *)fn_802DA1F4;
+        *(void **)((char *)allocator + 0x1C) = (void *)StackAlloc_copyInt;
     }
     boneHandleAlloc = allocator;
     zeroValue = floatOne;
