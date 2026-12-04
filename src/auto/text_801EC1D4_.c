@@ -1228,7 +1228,7 @@ extern unsigned char lbl_802F9AE0[]; __declspec(section ".sdata") extern char lb
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" void fn_801EE0E0(void *arg0, char *arg1, int arg2, int arg3, char *arg4) {
-    VObj_801EE0E0 * volatile table;
+    VObj_801EE0E0 *table;
     char nameBuf[0x100];
     char big3A0[0x100];
     char big2A0[0x100];
@@ -1238,7 +1238,6 @@ extern "C" void fn_801EE0E0(void *arg0, char *arg1, int arg2, int arg3, char *ar
     char bufE0[0x40];
     char bufA0[0x40];
     char buf60[0x40];
-    char buf20[0x20];
     char buf10[0x10];
     float val;
     volatile int idx;
@@ -1246,7 +1245,8 @@ extern "C" void fn_801EE0E0(void *arg0, char *arg1, int arg2, int arg3, char *ar
     register char *base = lbl_8033A060;
     VObj_801EE0E0 *p29, *p3_6, *p15, *p3_10, *found;
     void *node, *obj;
-    int i, j, k, v, h;
+    int i, v, h;
+    register int j, k;
     char *have;
     register float *out;
     char *cp;
@@ -1275,12 +1275,14 @@ loop1:
 loop8:
     fn_801345D8(bufE0, 0x40, lbl_8055B030, *(int *)((char *)arg0 + 0x148));
     if (p29->mC(bufE0) != 0) {
-        char text[0x20] = "n";
         val = 0.0f;
+        {
+        char text[0x20] = "n";
         if (sscanf(p29->m14(bufE0), lbl_8055B038, &val, text) != 2) {
             Abend_Panic(base + 0xB8, arg1, p29->m14(bufE0));
         }
         cp = strchr(text, 'y');
+        }
         h = *(int *)((char *)arg0 + 0x148) * 8;
         out = (float *)(*(int *)((char *)arg0 + 0x170) + h);
         *out = val;
@@ -1291,22 +1293,23 @@ loop8:
     v = *(int *)((char *)arg0 + 0x148);
     if (*(int *)((char *)arg0 + 0x14C) >= v) *(int *)((char *)arg0 + 0x14C) = v - 1;
     if (table->m10(lbl_8055B040) != 0) {
+        int j2;
         p3_6 = table->m8(lbl_8055B040);
         have = p3_6->m14(lbl_8055B028);
         node = arg0;
-        j = 0;
+        j2 = 0;
 loop16:
-        fn_801345D8(buf10, 0x10, lbl_8055B030, j);
-        fn_801345D8(bufA0, 0x40, base + 0xD8, arg1, have, j + 1);
+        fn_801345D8(buf10, 0x10, lbl_8055B030, j2);
+        fn_801345D8(bufA0, 0x40, base + 0xD8, arg1, have, j2 + 1);
         if (p3_6->mC(buf10) != 0 && fn_8012C33C(bufA0) != 0) {
             *(void **)((char *)node + 0x400) = (void *)fn_802C6FC0(bufA0, 0, (int)arg4);
             *(float *)((char *)node + 0x404) = p3_6->m24(buf10);
-            j++;
+            j2++;
             node = (char *)node + 8;
-            if (0x10 > j) goto loop16;
+            if (0x10 > j2) goto loop16;
         }
-        *(int *)((char *)arg0 + 0x480) = j;
-        if (j > 0) {
+        *(int *)((char *)arg0 + 0x480) = j2;
+        if (j2 > 0) {
             obj = fn_802C6C34(*(int *)((char *)arg0 + 0x400));
             fmag = PSVECMag((char *)obj + 0x20);
             *(float *)((char *)arg0 + 0x484) = *(float *)((char *)obj + 0x1C) + fmag;
@@ -1318,26 +1321,32 @@ loop16:
         *(int *)((char *)arg0 + 0x480) = 0;
     }
     releaseValueFile(table);
-    fn_801345D8(buf20, 0x20, lbl_8055B048, (int)buf120);
-    if (fn_8012C33C(buf20) == 0) fn_801345D8(buf20, 0x20, lbl_8055B050, buf120);
-    node = arg0;
-    k = 0;
-    j = 0;
-    while (j < *(int *)((char *)arg0 + 0x148)) {
-        fn_801345D8(buf60, 0x40, base + 0xE8, (int)buf120, j);
-        *(void **)((char *)node + 0x44) = (void *)fn_802C6FC0(buf60, idx, (int)arg4);
-        v = 0;
-        *(void **)((char *)node + 0x84) = *(void **)((char *)node + 0x44);
-        if (fn_801E320C(*(int *)((char *)node + 0x44), (int)lbl_8055B058) != 0 || fn_801E320C(*(int *)((char *)node + 0x44), (int)lbl_8055B060) != 0) v = 1;
-        *(char *)(*(int *)((char *)arg0 + 0x170) + k + 5) = v;
-        v = fn_801E320C(*(int *)((char *)node + 0x44), (int)lbl_8055B068);
-        node = (char *)node + 4;
-        ++j;
-        *(char *)(*(int *)((char *)arg0 + 0x170) + k + 6) = v;
-        k += 8;
+    {
+        char buf20[0x20];
+        int v3;
+        void *node3;
+        int k3, j3;
+        fn_801345D8(buf20, 0x20, lbl_8055B048, (int)buf120);
+        if (fn_8012C33C(buf20) == 0) fn_801345D8(buf20, 0x20, lbl_8055B050, buf120);
+        node3 = arg0;
+        j3 = 0;
+        k3 = 0;
+        while (j3 < *(int *)((char *)arg0 + 0x148)) {
+            fn_801345D8(buf60, 0x40, base + 0xE8, (int)buf120, j3);
+            *(void **)((char *)node3 + 0x44) = (void *)fn_802C6FC0(buf60, idx, (int)arg4);
+            v3 = 0;
+            *(void **)((char *)node3 + 0x84) = *(void **)((char *)node3 + 0x44);
+            if (fn_801E320C(*(int *)((char *)node3 + 0x44), (int)lbl_8055B058) != 0 || fn_801E320C(*(int *)((char *)node3 + 0x44), (int)lbl_8055B060) != 0) v3 = 1;
+            ((char *)*(int *)((char *)arg0 + 0x170) + k3)[5] = v3;
+            v3 = fn_801E320C(*(int *)((char *)node3 + 0x44), (int)lbl_8055B068);
+            node3 = (char *)node3 + 4;
+            ++j3;
+            ((char *)*(int *)((char *)arg0 + 0x170) + k3)[6] = v3;
+            k3 += 8;
+        }
+        h = *(int *)((char *)arg0 + 0x48);
+        *(void **)((char *)arg0 + 0x178) = (void *)fn_802C6FC0(buf20, idx, (int)arg4);
     }
-    h = *(int *)((char *)arg0 + 0x48);
-    *(void **)((char *)arg0 + 0x178) = (void *)fn_802C6FC0(buf20, idx, (int)arg4);
     *(int *)((char *)arg0 + 0x17C) = createModelHandle(*(int *)((char *)arg0 + 0x178), lbl_8055B068, -1);
     *(int *)((char *)arg0 + 0x180) = createModelHandle(*(int *)((char *)arg0 + 0x178), base + 0xF4, -1);
     *(int *)((char *)arg0 + 0x184) = fn_802002D4((int)arg1, h, idx);
@@ -1347,34 +1356,40 @@ loop16:
     *(int *)((char *)arg0 + 0x3F0) = h;
     fn_801345D8(big2A0, 0x100, base + 0x118, arg1);
     if (fn_8012C33C(big2A0) == 0) fn_801345D8(big2A0, 0x100, base + 0x128, arg1);
-    *(int *)((char *)arg0 + 0x150) = 0;
-    p15 = (VObj_801EE0E0 *)getValueFile(big2A0);
-    node = (char *)arg0 + 0x154;
-    j = 0;
-    k = 0;
+    {
+        void *node4;
+        VObj_801EE0E0 *p15_4;
+        int k4, j4;
+        VObj_801EE0E0 *p3_10_4;
+        *(int *)((char *)arg0 + 0x150) = 0;
+        p15_4 = (VObj_801EE0E0 *)getValueFile(big2A0);
+        node4 = (char *)arg0 + 0x154;
+        k4 = 0;
+        j4 = 0;
 loop36:
-    fn_801345D8(big1A0, 0x100, base + 0x138, j + 1);
-    if (p15->m10(big1A0) != 0) {
-        p3_10 = p15->m8(big1A0);
-        *(int *)((char *)arg0 + 0x150) = j + 1;
-        *(int *)node = p3_10->m1C(base + 0x144);
-        *(int *)((char *)node + 4) = p3_10->m1C(base + 0x150);
-        p3_10->m14(base + 0x15C);
-        h = parseHexString();
-        *(int *)((char *)node + 8) = h;
-        k |= h;
-        node = (char *)node + 0xC;
-        j++;
-        goto loop36;
+        fn_801345D8(big1A0, 0x100, base + 0x138, j4 + 1);
+        if (p15_4->m10(big1A0) != 0) {
+            p3_10_4 = p15_4->m8(big1A0);
+            *(int *)((char *)arg0 + 0x150) = j4 + 1;
+            *(int *)node4 = p3_10_4->m1C(base + 0x144);
+            *(int *)((char *)node4 + 4) = p3_10_4->m1C(base + 0x150);
+            p3_10_4->m14(base + 0x15C);
+            h = parseHexString();
+            *(int *)((char *)node4 + 8) = h;
+            k4 |= h;
+            node4 = (char *)node4 + 0xC;
+            j4++;
+            goto loop36;
+        }
+        *(int *)((char *)arg0 + 0x15C) = *(int *)((char *)arg0 + 0x15C) | (~(k4 | k4) & 1);
+        if (*(int *)((char *)arg0 + 0x150) == 0) {
+            *(int *)((char *)arg0 + 0x150) = 1;
+            *(int *)((char *)arg0 + 0x15C) = -1;
+            *(int *)((char *)arg0 + 0x154) = 0;
+            *(int *)((char *)arg0 + 0x158) = **(int **)((char *)arg0 + 0x188);
+        }
+        releaseValueFile(p15_4);
     }
-    *(int *)((char *)arg0 + 0x15C) = *(int *)((char *)arg0 + 0x15C) | (~(k | k) & 1);
-    if (*(int *)((char *)arg0 + 0x150) == 0) {
-        *(int *)((char *)arg0 + 0x150) = 1;
-        *(int *)((char *)arg0 + 0x15C) = -1;
-        *(int *)((char *)arg0 + 0x154) = 0;
-        *(int *)((char *)arg0 + 0x158) = **(int **)((char *)arg0 + 0x188);
-    }
-    releaseValueFile(p15);
 }
 #pragma pop
 extern char lbl_8033A1C8[];
