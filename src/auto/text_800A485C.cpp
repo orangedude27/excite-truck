@@ -530,7 +530,7 @@ extern "C" s32 fn_800BAA8C(s32, void *);
 extern "C" void fn_800B36D4(s32 arg0);
 extern "C" s32 fn_800B6004(void *);
 extern "C" void vfLockRelease(void *arg0);
-extern "C" s32 fn_800B77C0(void *arg0);
+extern "C" s32 vfLockAcquire(void *arg0);
 extern "C" s32 VFiPFVOL_UpdateMountState(void *arg0);
 extern "C" s32 fn_800A53C0(void *);
 extern "C" s32 fn_800A53DC(void *);
@@ -3783,7 +3783,7 @@ extern "C" s32 fn_800A9A4C(void *arg0, s32 arg1, s32 arg2) {
     s32 result;
 
     vol = ((void *(*)(void))fn_800B36D4)();
-    fn_800B77C0((u8 *)vol + 0x1F90);
+    vfLockAcquire((u8 *)vol + 0x1F90);
     result = VFiPFVOL_UpdateMountState(vol);
     if (result != 0) {
         vfLockRelease((void *)((volatile u8 *)vol + 0x1F90));
@@ -3814,7 +3814,7 @@ extern "C" void *fn_800A9B0C(void *fileArg) {
     s32 result;
 
     volume = *(void **)((u8 *)fileArg + 8);
-    fn_800B77C0((u8 *)volume + 0x1F90);
+    vfLockAcquire((u8 *)volume + 0x1F90);
     result = VFiPFVOL_UpdateMountState(volume);
     if (result != 0) {
         vfLockRelease((u8 *)volume + 0x1F90);
@@ -4435,7 +4435,7 @@ extern "C" s32 vfFinishFormat(void *arg0) {
 
 finish:
     result = (s32)vfManagerBlock;
-    fn_800B77C0((void *)(result + 0x64));
+    vfLockAcquire((void *)(result + 0x64));
     vfSetVolumeName(arg0, lbl_8031B168);
     vfLockRelease((void *)(result + 0x64));
     return 0;
@@ -8908,10 +8908,10 @@ extern "C" void VFiPFFILE_FinalizeAllFiles(u8 *volume) {
 #define VF_VOL_SECTOR_SHIFT(v)      (*(u8 *)((u8 *)(v) + 0x20))     /* 0x0020 log2 of it */
 #define VF_CACHE_ACTIVE             2U    /* the page cache has been set up */
 
-/* The volume lock's two halves: fn_800B77C0 takes it (counting recursions and
+/* The volume lock's two halves: vfLockAcquire takes it (counting recursions and
  * remembering which thread holds it) and vfLockRelease drops it, waking the next
  * waiter when the count reaches zero. */
-#define VFiPFLOCK_Acquire           fn_800B77C0
+#define VFiPFLOCK_Acquire           vfLockAcquire
 #define VFiPFLOCK_Release           vfLockRelease
 #define VFiPFTHREAD_GetCurrentThread(outThread) ((s32 (*)(u32 *))fn_800B7EAC)(outThread)
 
@@ -9030,7 +9030,7 @@ extern "C" FN786C_RET fn_800B786C(void *);
         volume = VF_STREAM_VOLUME(VF_HANDLE_STREAM(file));
     }
 
-    fn_800B77C0(volume + 0x1F90);
+    vfLockAcquire(volume + 0x1F90);
     status = fn_800B6004(volume);
     if (status != 0 && (status != VF_ERR_WRITE_PROTECTED || VF_HANDLE_MODE(file) != VF_MODE_WRITE)) {
         vfLockRelease(volume + 0x1F90);
@@ -9137,7 +9137,7 @@ extern "C" s32 fn_800B1EB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 
     *arg4 = 0;
     file = arg3 == 0 ? 0 : *(void **)((u8 *)*(void **)((u8 *)arg3 + 8) + 0x268);
-    fn_800B77C0((u8 *)file + 0x1F90);
+    vfLockAcquire((u8 *)file + 0x1F90);
     result = VFiPFVOL_UpdateMountState(file);
     if (result != 0) {
         vfLockRelease((void *)((volatile u8 *)file + 0x1F90));
@@ -10604,7 +10604,7 @@ extern "C" char *fn_800A4AAC(char *, char *);
 extern "C" Fn800A4B78Ret fn_800A4B78(u16 *, u16 *);
 extern "C" s32 VFiPFSTR_StrCmp(void *, s32);
 extern "C" VFT_RET VFiPFPATH_transformFromUnicodeToNormal(u16 *, u16 *);
-extern "C" s32 fn_800B77C0(void *);
+extern "C" s32 vfLockAcquire(void *);
 extern "C" void vfLockRelease(void *);
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559224[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055922C[]; }
@@ -10634,7 +10634,7 @@ extern "C" void fn_800B4BD8(char *arg0, u16 *arg1, void *arg2) {
     }
     Ctrl *ctrl = (Ctrl *)vfManagerBlock;
     if ((u32)(ctrl->flags & 2) == 2U) {
-        fn_800B77C0(ctrl->data);
+        vfLockAcquire(ctrl->data);
         ctrl->flags = (ctrl->flags & ~3) | 1;
         VFiPFPATH_transformFromUnicodeToNormal((u16 *)arg0, arg1);
         ctrl->flags = (ctrl->flags & ~3) | 2;
@@ -11538,7 +11538,7 @@ extern "C" s32 fn_800B6200(void *arg0, void *arg1) {
     CacheSlot *slots;
     CacheKey *cache;
     if ((*(u16 *)((u8 *)arg0 + 0x1F8C) & 8) == 0) return 9;
-    fn_800B77C0((u8 *)vfManagerBlock + 0x64);
+    vfLockAcquire((u8 *)vfManagerBlock + 0x64);
     ((void (*)(s32 *))fn_800B78F0)(&key);
     slots = (CacheSlot *)((u8 *)arg0 + 0x1654);
     for (i = 1; i < 4; i++) {
@@ -11581,7 +11581,7 @@ extern "C" s32 fn_800B63FC(void) {
     u32 i;
     s32 *p;
     s32 key;
-    fn_800B77C0((u8 *)vfManagerBlock + 0x64);
+    vfLockAcquire((u8 *)vfManagerBlock + 0x64);
     result = 0;
     ((void (*)(s32 *))fn_800B78F0)(&key);
     p = vfManagerBlock + 3;
@@ -11623,7 +11623,7 @@ extern "C" s32 fn_800A485C(s32);
 extern "C" void *fn_800B65A0(s8 driveLetter) {
     /* Returns the volume slot for a drive letter, or NULL if out of range. */
     s16 index = (s16)(fn_800A485C(driveLetter) - 0x41);
-    fn_800B77C0((void *)(vfManagerBlock + 0x19));
+    vfLockAcquire((void *)(vfManagerBlock + 0x19));
     if (index < 0 || index >= 0x1A) {
         vfLockRelease((void *)(vfManagerBlock + 0x19));
         return 0;
@@ -11701,7 +11701,7 @@ extern "C" s32 fn_800A53F8(void *);
     base = (u8 *)vfManagerBlock;
     driver->flags = 0;
     driver->letter = 0;
-    fn_800B77C0(base + 0x64);
+    vfLockAcquire(base + 0x64);
     if (name != 0 && fn_800B94EC((s32)name, result) != 0) {
         vfLockRelease(base + 0x64);
         *(s32 *)(base + 0x40) = VF_ERR_NAME;
@@ -11806,7 +11806,7 @@ s32 mountDriveByLetter(s8 driveLetter) {
     u8 *vfState;
 
     vf = (u8 *)vfManagerBlock;
-    fn_800B77C0(vf + 0x64);
+    vfLockAcquire(vf + 0x64);
     if (driveIndex < 0 || driveIndex >= 0x1A) {
         vfLockRelease((u8 *)vfManagerBlock + 0x64);
         volume = 0;
@@ -11826,7 +11826,7 @@ s32 mountDriveByLetter(s8 driveLetter) {
         volume->result = 10;
         return 10;
     }
-    fn_800B77C0((u8 *)vfManagerBlock + 0x64);
+    vfLockAcquire((u8 *)vfManagerBlock + 0x64);
     result = fn_800A54AC(volume);
     if (result == 0) {
         goto no_result;
@@ -11881,7 +11881,7 @@ extern "C" s32 fn_800B5B94(void *, s32);
     result = 0;
     index = fn_800A485C((s32)driveLetter) - 0x41;
     vol = (u8 *)vfManagerBlock;
-    fn_800B77C0(vol + 0x64);
+    vfLockAcquire(vol + 0x64);
     if ((index < 0) || (index >= 0x1A)) {
         vfLockRelease((u8 *)vfManagerBlock + 0x64);
         vol = 0;
@@ -11894,7 +11894,7 @@ extern "C" s32 fn_800B5B94(void *, s32);
         VF_LAST_ERROR = VF_ERR_NO_DEVICE;
         return VF_ERR_NO_DEVICE;
     }
-    fn_800B77C0(vol + 0x1F90);
+    vfLockAcquire(vol + 0x1F90);
     if (VFiPFVOL_IsMediaPresent(vol) != 0) {
         if ((fn_800A53DC(vol) != 0) && !(VF_VOLUME(vol)->flags & VF_VOL_MOUNTED)) {
             VFiPFFILE_FinalizeAllFiles(vol);
@@ -12399,7 +12399,7 @@ extern "C" void fn_800B777C(void *object) {
 }
 
 /* VFiPFLOCK_Acquire: acquire a recursive PF lock, waiting on its semaphore if unheld or held by another thread, and return the previous recursion count. */
-extern "C" s32 fn_800B77C0(void *lock) {
+extern "C" s32 vfLockAcquire(void *lock) {
     u32 curThread;
     s32 prevCount;
 
@@ -22863,13 +22863,17 @@ void nw4hbm::lyt::AnimTransformBasic::Animate(unsigned long arg1, nw4hbm::lyt::P
         virtual void f8(); virtual void f9(); virtual void setVertexColor(u8, u8);
     };
     const char *file = lbl_8031EE58;
+    f32 half = lbl_80560E64;
+    s32 blockIndex;
+    u8 *offsetEntry;
+    u8 *record;
+    u8 *block;
+    s32 itemIndex;
     u8 *entries = (u8 *)*(void **)((u8 *)this + 0xC);
     u8 *animation = entries + *(s32 *)(entries + 0x10);
-    u8 *block = animation + *(s32 *)(animation + arg1 * 4);
-    u8 *blockOffsets = block + 0x18;
-    u8 *offsetEntry = blockOffsets;
-    s32 blockIndex = 0;
-    f32 half = lbl_80560E64;
+    block = entries + *(s32 *)(animation + arg1 * 4);
+    offsetEntry = block + 0x18;
+    blockIndex = 0;
     while (blockIndex < block[0x14]) {
         u8 *record = block + *(s32 *)offsetEntry;
         s32 type = *(s32 *)record;
