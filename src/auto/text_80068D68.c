@@ -2730,7 +2730,12 @@ void fn_8006B26C(tBTM_VSC_CMPL *p_vsc_cmpl) {
 }
 
 void wudInitSub(void) {
-    /* Configure local BT device state/callbacks and initialize active device entries. */
+    /* WUDiInitSub(): give the local Bluetooth adapter its name and device class,
+     * register WUD's vendor-specific / device-status / power-manager callbacks,
+     * set the page timeout and link-policy defaults, re-register every stored
+     * standard device whose status is 1 (registered), mark the library status
+     * 3 under interrupt lock, and finally make the adapter connectable but not
+     * discoverable (the inlined WUDSetVisibility(FALSE, TRUE)). */
     extern u8 devName0;
     extern u8 devName1;
     extern u8 devName2;
@@ -2748,10 +2753,10 @@ void wudInitSub(void) {
     extern void WUDVendorSpecificCallback(u8, u8 *);
     extern void WUDPowerManagerCallback(u8 *, s32, s32, s32);
     extern void wudRegisterDevice(void);
-    u8 deviceName[4];
-    DEV_CLASS deviceClass;
-    register u8 *entryFlags;
-    register u8 *entryData;
+    u8 deviceName[4];           /* the four sda21 name bytes, copied to the stack */
+    DEV_CLASS deviceClass;      /* major class 4 (Audio/Video), minor 0x48 (Gaming/Toy) */
+    register u8 *entryStatus;   /* walks stdDevs[i].status, +0xBD from wudCB */
+    register u8 *entryAddr;     /* walks stdDevs[i].devAddr, +0xA4 from wudCB */
     register u8 *wudState = wudCB;
     s32 index;
     BOOL interrupts;
@@ -2771,24 +2776,24 @@ void wudInitSub(void) {
     btmRegisterDeviceStatusNotif((s32)WUDDeviceStatusCallback);
     BTM_PmRegister(3, wudState + 0x68A, (tBTM_PM_STATUS_CBACK *)WUDPowerManagerCallback);
     BTM_WritePageTimeout(0x8000);
-    btmSetDefaultLinkPolicy(5);
-    btmSetDefaultLinkSuperTout(0xC80);
-    entryData = wudState + 0xA4;
-    entryFlags = wudState;
+    btmSetDefaultLinkPolicy(5);          /* master/switch + sniff */
+    btmSetDefaultLinkSuperTout(0xC80);   /* 1600 slots */
+    entryAddr = wudState + 0xA4;
+    entryStatus = wudState;
     index = 0;
     do {
-        if (entryFlags[0xBD] == 1)
-            ((void (*)(void *))wudRegisterDevice)(entryData);
+        if (entryStatus[0xBD] == 1)
+            ((void (*)(void *))wudRegisterDevice)(entryAddr);
         index++;
-        entryFlags += 0x60;
-        entryData += 0x60;
+        entryStatus += 0x60;
+        entryAddr += 0x60;
     } while (index < 10);
     interrupts = OSDisableInterrupts();
-    wudState[0x688] = 3;
+    wudState[0x688] = 3;                 /* libStatus = WUD_LIB_STATUS_3 */
     OSRestoreInterrupts(interrupts);
     interrupts = OSDisableInterrupts();
-    wudCB[0x66B] = 0;
-    wudCB[0x66A] = 1;
+    wudCB[0x66B] = 0;                    /* discoverable = FALSE */
+    wudCB[0x66A] = 1;                    /* connectable  = TRUE  */
     OSRestoreInterrupts(interrupts);
     BTA_DmSetVisibility(0, 1);
 }
