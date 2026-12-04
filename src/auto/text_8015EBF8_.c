@@ -437,14 +437,14 @@ void fn_8015F320(void **nodeGroups, int groupCount, void *context) {
 }
 
 #pragma pop
-/* Sort comparator: order records by their leading unsigned-short key (used by fn_80265DCC). */
+/* Sort comparator: order records by their leading unsigned-short key (used by qsortWrapper). */
 int fn_8015F3EC(unsigned short *lhsKey, unsigned short *rhsKey) {
     return *lhsKey - *rhsKey;
 }
 
 extern void *fn_801284F8(int, const char *);
 extern void *fn_8012850C(int, int);
-extern void fn_80265DCC(void *, int, int, void *);
+extern void qsortWrapper(void *, int, int, void *);
 extern int fn_8015F3EC(unsigned short *, unsigned short *);
 extern char lbl_8032F4A0[];
 extern int lbl_8055A098, lbl_8055E29C, lbl_8055E2A0;
@@ -461,7 +461,7 @@ void fn_8015F3FC(void *arg0) {
     int count;
     int *dst, *array, *out, *items;
     if (*(volatile int *)(lbl_8055E29C + 4) <= 0) return;
-    fn_80265DCC(*(void **)lbl_8055E29C, *(volatile int *)(lbl_8055E29C + 4), 0x10, fn_8015F3EC);
+    qsortWrapper(*(void **)lbl_8055E29C, *(volatile int *)(lbl_8055E29C + 4), 0x10, fn_8015F3EC);
     count = *(unsigned int *)(*(int *)((char *)arg0 + 0x2c) + 0x18) >> 16;
     dst = (int *)fn_801284F8(0x10, lbl_8032F4A0);
     if (!dst) return;
@@ -813,77 +813,76 @@ s32 fn_8015FAB8(s32 *records, s32 startIndex, f32 threshold) {
 extern f32 lbl_80561810;
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_8015FB28(void *arg0, void *arg1) {
-    volatile s32 *dst = (volatile s32 *)arg0;
-    volatile s32 *src = (volatile s32 *)arg1;
-    volatile f32 *dstFloat = (volatile f32 *)arg0;
-    s32 word18;
-    s32 word1C;
-    s32 word20;
-    s32 word24;
-    s32 word28;
-    s32 word2C;
-    s32 word0;
-    s32 word4;
-    s32 word8;
-    s32 wordC;
-    s32 word10;
-    s32 word14;
-    f32 velocityX;
-    f32 velocityY;
-    f32 velocityZ;
-    f32 scale;
-    f32 scaledX;
-    f32 scaledY;
-    f32 scaledZ;
-    f32 positionX;
-    f32 positionY;
-    f32 positionZ;
-    f32 newX;
-    f32 newY;
-    f32 newZ;
-
-    word18 = src[6];
-    word1C = src[7];
-    dst[6] = word18;
-    word20 = src[8];
-    dst[7] = word1C;
-    word28 = src[10];
-    dst[8] = word20;
-    word24 = src[9];
-    word2C = src[11];
-    dst[9] = word24;
-
-    velocityX = dstFloat[6];
-    scale = lbl_80561810;
-    dst[10] = word28;
-    velocityZ = dstFloat[8];
-    scaledX = velocityX * scale;
-    velocityY = dstFloat[7];
-    dst[11] = word2C;
-    scaledZ = velocityZ * scale;
-    scaledY = velocityY * scale;
-    positionY = dstFloat[10];
-    positionX = dstFloat[9];
-    newY = positionY + scaledY;
-    positionZ = dstFloat[11];
-    newX = positionX + scaledX;
-    word0 = src[0];
-    newZ = positionZ + scaledZ;
-    word4 = src[1];
-    word8 = src[2];
-    wordC = src[3];
-    word10 = src[4];
-    word14 = src[5];
+void fn_8015FB28(void *arg0, void *arg1)
+{
+  volatile s32 *dst = (volatile s32 *) arg0;
+  volatile s32 *src = (volatile s32 *) arg1;
+  volatile f32 *dstFloat = (volatile f32 *) arg0;
+  s32 word18;
+  s32 word28;
+  s32 word2C;
+  s32 word0;
+  s32 word4;
+  s32 word8;
+  s32 word10;
+  s32 word14;
+  f32 velocityX;
+  f32 velocityY;
+  f32 velocityZ;
+  f32 scaledX;
+  f32 scaledY;
+  f32 scaledZ;
+  f32 positionX;
+  f32 positionY;
+  f32 positionZ;
+  f32 newX;
+  f32 newY;
+  f32 scale;
+  f32 newZ;
+  word18 = src[6];
+  word14 = src[7];
+  dst[6] = word18;
+  word18 = src[8];
+  dst[7] = word14;
+  word28 = src[10];
+  dst[8] = word18;
+  word10 = src[9];
+  word2C = src[11];
+  dst[9] = word10;
+  velocityX = dstFloat[6];
+  scale = lbl_80561810;
+  dst[(unsigned int) 10] = word28;
+  velocityZ = dstFloat[8];
+  scaledX = velocityX * scale;
+  velocityY = dstFloat[7];
+  dst[11] = word2C;
+  scaledZ = velocityZ * scale;
+  scaledY = velocityY * scale;
+  positionY = dstFloat[10];
+  positionX = dstFloat[9];
+  newY = scaledY + positionY;
+  positionZ = dstFloat[11];
+  newX = positionX + scaledX;
+  word0 = src[0];
+  word4 = src[1];
+  newZ = positionZ + scaledZ;
+  word8 = src[2];
+  word2C = src[3];
+  word10 = src[4];
+  word14 = src[5];
+  do
+  {
     dst[0] = word0;
     dst[1] = word4;
     dst[2] = word8;
-    dst[3] = wordC;
+    dst[3] = word2C;
     dst[4] = word10;
     dst[5] = word14;
     dstFloat[9] = newX;
     dstFloat[10] = newY;
-    dstFloat[11] = newZ;
+  }
+  while (0);
+  dstFloat[11] = newZ;
 }
 
 extern f32 lbl_80561814, lbl_80561818, lbl_8056181C, lbl_80561820, lbl_80561824, lbl_80561800;
@@ -1130,30 +1129,34 @@ void fn_801602D4(void *arg0_, int *arg1_, void *arg2_, unsigned char arg3_, floa
 {
   struct Hit *arg0 = (struct Hit *) arg0_;
   void *arg1 = (void *) arg1_;
+  float new_var;
+  float arg3 = arg4_;
   char *desc4 = ((char *) arg1) + 4;
-  void *arg2 = arg2_;
   float dist;
+  char *new_var2;
   float low;
   float high;
+  void *arg2 = arg2_;
   float height;
   float pos;
   float t;
-  float new_var;
-  float arg3 = arg4_;
-  char *new_var2;
   s16 type;
   int first;
   int i;
   int last;
-  dist = fn_80160588(arg2, desc4, ((char *) arg2) + 0x10) - (*((float *) (((char *) arg1) + 0xC)));
+  float *temp;
+  float temp2;
+  temp = (float *) (((char *) arg1) + 0xC);
+  dist = fn_80160588(arg2, desc4, ((char *) arg2) + 0x10) - (*temp);
   if ((dist > lbl_805617D4) && (dist < arg3))
   {
     pos = fn_801605C8(arg2, desc4, ((char *) arg2) + 0x10);
     height = *((float *) (((char *) arg1) + 0xC));
     low = (-lbl_80561800) * lbl_805617DC;
-    if ((pos + height) > low)
+    temp2 = pos + height;
+    if (temp2 > low)
     {
-      high = lbl_80561800 * lbl_805617DC;
+      high = lbl_80561800 * ((double) lbl_805617DC);
       if ((pos - height) < high)
       {
         type = *((s16 *) (((char *) arg1) + 2));
@@ -1164,28 +1167,28 @@ void fn_801602D4(void *arg0_, int *arg1_, void *arg2_, unsigned char arg3_, floa
             t = pos - height;
             t = (t - low) / (high - t);
             new_var2 = ((char *) arg1) + 0xC;
-            t = (t < lbl_805617E8) ? t : lbl_805617E8;
-            t = (t > lbl_805617D4) ? t : lbl_805617D4;
+            t = (t > lbl_805617E8) ? (t) : (lbl_805617E8);
+            t = (t < lbl_805617D4) ? (t) : (lbl_805617D4);
             first = (int) (lbl_805617D4 + (t * lbl_80561828));
             t = ((lbl_8055E2A4 + (pos + (*((float *) new_var2)))) - ((-lbl_80561800) * lbl_805617DC)) / ((lbl_80561800 * lbl_805617DC) - ((-lbl_80561800) * lbl_805617DC));
             new_var = lbl_805617E8;
-            t = (t < new_var) ? t : lbl_805617E8;
-            t = (t > lbl_805617D4) ? t : lbl_805617D4;
+            t = (new_var < t) ? (t) : (lbl_805617E8);
+            t = (t < lbl_805617D4) ? (t) : (lbl_805617D4);
             last = (int) (lbl_805617D4 + (t * lbl_80561828));
             break;
 
           case 2:
             first = 0;
             t = ((pos + lbl_8055E2A4) - low) / (high - low);
-            t = (t < lbl_805617E8) ? t : lbl_805617E8;
-            t = (t > lbl_805617D4) ? t : lbl_805617D4;
+            t = (t > lbl_805617E8) ? (t) : (lbl_805617E8);
+            t = (t < lbl_805617D4) ? (t) : (lbl_805617D4);
             last = (int) (lbl_805617D4 + (t * lbl_80561828));
             break;
 
           case 1:
             t = (pos - low) / (high - low);
-            t = (t < lbl_805617E8) ? t : lbl_805617E8;
-            t = (t > lbl_805617D4) ? t : lbl_805617D4;
+            t = (t > lbl_805617E8) ? (t) : (lbl_805617E8);
+            t = (t < lbl_805617D4) ? (t) : (lbl_805617D4);
             first = (int) (lbl_805617D4 + (t * lbl_80561828));
             last = 0x40;
             break;
@@ -1212,10 +1215,12 @@ void fn_801602D4(void *arg0_, int *arg1_, void *arg2_, unsigned char arg3_, floa
 
 float fn_80160588(void * __restrict arg0, void * __restrict arg1, void * __restrict arg2) {
     volatile f32 d[2];
-    f32 dy, dx, t1, t0, r;
+    f32 dx, dy, t0, t1, r;
+    f32 temp;
     dx = ((f32 *)arg1)[0] - ((f32 *)arg2)[0];
-    dy = ((f32 *)arg1)[1] - ((f32 *)arg2)[1];
     t0 = ((f32 *)arg0)[0] * dx;
+    temp = ((f32 *)arg1)[1] - ((f32 *)arg2)[1];
+    dy = temp;
     t1 = ((f32 *)arg0)[1] * dy;
     d[0] = dx;
     r = t0 + t1;

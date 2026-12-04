@@ -1333,63 +1333,77 @@ found:
 
 extern f32 lbl_80564CCC, lbl_80564CD8, lbl_80564CEC;
 extern "C" f32 lbl_80564CCC, lbl_80564CD8, lbl_80564CEC;
-extern "C" void fn_802BA848(f32 *out, const f32 *a, const f32 *b, const f32 *c) {
-    f32 x0 = b[0], y1 = a[1], y0 = a[0], x1 = b[1], z0 = c[0];
-    f32 d = y0 * x1 - x0 * y1;
-    f32 hi = x0 + (z0 + y0);
-    f32 k1 = lbl_80564CEC;
-    f32 z1 = c[1];
-    f32 lo = z0 + x0;
-    f32 u, v, w, q;
-    f32 t;
-    f32 v5, n_lo, n_hi;
-    f32 one = lbl_80564CD8;
-    f32 cc = lbl_80564CCC;
-    out[10] = one;
-    u = y0 / d;
-    v = -x0 / d;
-    t = one * k1;
-    out[11] = v;
-    w = -y1 / d;
-    out[14] = t;
-    q = x1 / d;
-    out[9] = q;
-    out[13] = w * k1;
-    out[15] = u * k1;
-    out[12] = -(z0 * q + z1 * v);
-    out[16] = (f32)(-(double)(z1 * u + z0 * w)) * k1 + cc;
-    lo = (lo < hi) ? lo : hi;
-    hi = c[0] + a[0];
-    lo = (hi < lo) ? hi : lo;
-    hi = c[0];
-    v5 = (hi < lo) ? hi : lo;
-    n_lo = c[1] + b[1];
-    n_hi = b[1] + (c[1] + a[1]);
-    out[5] = v5;
-    lo = n_lo; hi = n_hi;
-    lo = (lo < hi) ? lo : hi;
-    hi = c[1] + a[1];
-    lo = (hi < lo) ? hi : lo;
-    hi = c[1];
-    v5 = (hi < lo) ? hi : lo;
-    n_lo = c[0] + b[0];
-    n_hi = b[0] + (c[0] + a[0]);
-    out[6] = v5;
-    lo = n_lo; hi = n_hi;
-    lo = (lo > hi) ? lo : hi;
-    hi = c[0] + a[0];
-    lo = (hi > lo) ? hi : lo;
-    hi = c[0];
-    n_lo = c[1] + b[1];
-    v5 = (hi > lo) ? hi : lo;
-    n_hi = b[1] + (c[1] + a[1]);
-    out[7] = v5;
-    lo = n_lo; hi = n_hi;
-    lo = (lo > hi) ? lo : hi;
-    hi = c[1] + a[1];
-    lo = (hi > lo) ? hi : lo;
-    hi = c[1];
-    out[8] = (hi > lo) ? hi : lo;
+extern "C" void fn_802BA848(f32 *out, const f32 *a, const f32 *b, const f32 *c)
+{
+  f32 k1 = lbl_80564CEC;
+  f32 x0 = b[0];
+  f32 y1 = a[1];
+  f32 y0 = a[0];
+  f32 x1 = b[1];
+  f32 z0 = c[0];
+  f32 d = (y0 * x1) - (x0 * y1);
+  f32 hi = x0 + (z0 + y0);
+  f32 z1 = c[1];
+  f32 lo = x0 + z0;
+  f32 u;
+  f32 v;
+  f32 w;
+  f32 q;
+  f32 t;
+  f32 v5;
+  f32 n_lo;
+  f32 n_hi;
+  f32 one = lbl_80564CD8;
+  f32 temp;
+  out[10] = one;
+  u = y0 / d;
+  t = k1 * one;
+  f32 cc = lbl_80564CCC;
+  out[11] = (-x0) / d;
+  w = (-y1) / d;
+  out[14] = t;
+  temp = x1 / d;
+  q = temp;
+  out[9] = q;
+  out[13] = w * k1;
+  out[15] = k1 * u;
+  out[12] = -((z0 * q) + (z1 * ((-x0) / d)));
+  out[16] = (((f32) (-((double) ((z1 * u) + (z0 * w))))) * k1) + cc;
+  lo = (lo < hi) ? (lo) : (hi);
+  hi = c[0] + a[0];
+  lo = (hi < lo) ? (hi) : (lo);
+  hi = c[0];
+  v5 = (hi < lo) ? (hi) : (lo);
+  n_hi = b[1] + (c[1] + a[1]);
+  n_lo = c[1] + b[1];
+  out[5] = v5;
+  lo = n_lo;
+  hi = n_hi;
+  lo = (lo < hi) ? (lo) : (hi);
+  hi = c[1] + a[1];
+  lo = (hi < lo) ? (hi) : (lo);
+  hi = c[1];
+  v5 = (hi < lo) ? (hi) : (lo);
+  n_hi = b[0] + (c[0] + a[0]);
+  n_lo = c[0] + b[0];
+  out[6] = v5;
+  lo = n_lo;
+  hi = n_hi;
+  lo = (lo > hi) ? (lo) : (hi);
+  hi = c[0] + a[0];
+  lo = (hi > lo) ? (hi) : (lo);
+  hi = c[0];
+  v5 = (hi > lo) ? (hi) : (lo);
+  n_hi = b[1] + (c[1] + a[1]);
+  n_lo = c[1] + b[1];
+  out[7] = v5;
+  lo = n_lo;
+  hi = n_hi;
+  lo = (lo > hi) ? (lo) : (hi);
+  hi = c[1] + a[1];
+  lo = (hi > lo) ? (hi) : (lo);
+  hi = c[1];
+  out[8] = (hi > lo) ? (hi) : (lo);
 }
 
 #pragma cplusplus reset
@@ -1565,7 +1579,7 @@ extern void *lbl_8055FA80;
 extern int KERNEL_GetTimeMs(void *);
 extern void fn_802B9108(short);
 extern void fn_801286A0(void *, int);
-extern void fn_80265DCC(void *, void *, int, int (**)(int **, int **));
+extern void qsortWrapper(void *, void *, int, int (**)(int **, int **));
 extern void fn_802E30C8(void *, ...);
 void fn_802BAE50(void) {
     #pragma scheduling invalid_target
@@ -1607,7 +1621,7 @@ void fn_802BAE50(void) {
         fn_801286A0(((void **)table)[3], n * 4);
         ((int *)table)[2] = ((int *)table)[1];
     }
-    fn_80265DCC(*(void **)lbl_804BFFF4, *((void **)lbl_804BFFF4 + 1), 4,
+    qsortWrapper(*(void **)lbl_804BFFF4, *((void **)lbl_804BFFF4 + 1), 4,
                 (int (**)(int **, int **))fn_802B9B50);
     elapsed = ((int (*)(void))KERNEL_GetTimeMs)() - start;
     if (elapsed > 0x1F4)
@@ -1647,9 +1661,9 @@ void fn_802BAFF8(void ***arg0, int *arg1) {
     int zero = 0;
     arg0 = (void ***)*arg0;
     while (*(void **)arg0 != 0) {
+        int *slot = 0;
         void *entry = *(void **)arg0;
         void *queue = *(void **)((char *)entry + 4);
-        int *slot = 0;
         void *pool = *(void * volatile *)&lbl_8055FA74;
         int count;
         if (queue == 0 || *(volatile int *)((char *)queue + 4) + 1 > *(volatile int *)((char *)queue + 8)) {

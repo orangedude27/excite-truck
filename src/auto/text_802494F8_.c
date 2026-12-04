@@ -951,7 +951,7 @@ check_loop:
     }
 }
 #pragma pop
-extern void fn_80265DCC(void *, int, int, void *);
+extern void qsortWrapper(void *, int, int, void *);
 extern char lbl_80343BD0[];
 extern int stricmp(const char *, const char *);
 extern void *memset(void *, int, unsigned int);
@@ -1012,7 +1012,7 @@ void *buildArchiveEntryList(void *archiveList, void *archiveRoot, int unused) {
         outerOffset += 0x18;
         outerIndex++;
     }
-    fn_80265DCC(*(void **)((char *)archiveList + 0x18),
+    qsortWrapper(*(void **)((char *)archiveList + 0x18),
                 *itemCount, 8, fn_8024B214);
     memset((char *)archiveList + 0x78, 0, 0x208);
     *(int *)((char *)archiveList + 0x280) = -1;

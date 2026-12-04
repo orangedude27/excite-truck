@@ -88,7 +88,7 @@ extern "C" void fn_80018BA4(void) {
     extern unsigned char lbl_80357E0C[12];
     extern void *lbl_802FD2A0 __attribute__((section(".rodata")));
     extern int strcmp(const char *, const char *);
-    extern int fn_80265DCC(void *, int, int, void *);
+    extern int qsortWrapper(void *, int, int, void *);
     extern const char lbl_80558C30[] __attribute__((section(".sdata")));
     extern const char lbl_80558C38[] __attribute__((section(".sdata")));
     extern const char lbl_80558C40[] __attribute__((section(".sdata")));
@@ -114,7 +114,7 @@ extern "C" void fn_80018BA4(void) {
         }
         ++itemIndex;
     }
-    fn_80265DCC(*(void **)lbl_80357E0C, *(int *)(lbl_80357E0C + 4), 0x14, fn_80018B7C);
+    qsortWrapper(*(void **)lbl_80357E0C, *(int *)(lbl_80357E0C + 4), 0x14, fn_80018B7C);
 }
 #pragma cplusplus reset
 #pragma push
@@ -491,9 +491,9 @@ static inline s32 fn_8001931C_find_inl(char *base, const char *name) {
 #pragma small_data off
 #pragma scheduling invalid_target
 void fn_8001931C(s32 name) {
+    register char *p;
     register s32 name_r = name;
     register char *strings = (char *)&lbl_802FD2A0;
-    register char *p;
     s32 i;
 
     i = fn_8001931C_find_inl((char *)&lbl_803580A4, (const char *)name_r);
