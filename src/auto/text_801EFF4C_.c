@@ -160,7 +160,6 @@ extern float lbl_80562F1C;
 extern char lbl_8033A420[];
 
 #pragma scheduling invalid_target
-extern "C" void fn_801F0148(void *out, void *source);
 extern "C" void readWheelModDimensions(void *out, void *source) {
     class Fn801F0148VTable {
     public:
