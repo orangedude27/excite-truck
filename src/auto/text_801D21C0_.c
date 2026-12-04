@@ -290,11 +290,11 @@ typedef struct { u8 first[0x14]; u8 second[0x10]; u8 third[4]; } Blk801D21C0;
 #pragma dont_inline on
 #pragma opt_propagation off
 void fn_801D21C0(void) {
-    register u8 (*base)[0x14] = (u8 (*)[0x14])lbl_803382A8;
+    register u8 *base = lbl_803382A8;
     lbl_8055E930 = 0;
-    fn_801D2AD4(base[0]);
-    fn_801D2AD4((u8 *)base + 0x14);
-    fn_801D2AD4((u8 *)base + 0x24);
+    fn_801D2AD4(base + 0);
+    fn_801D2AD4(base + 0x14);
+    fn_801D2AD4(base + 0x24);
     fn_801D2C04();
 }
 #pragma pop
@@ -521,10 +521,9 @@ extern "C" u8 fn_801D2550(void *arg0, void *arg1) {
         virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
         virtual f32 fn28(void *, f32);
     };
-    f32 value = lbl_80562A90;
     if (arg1 != NULL) {
         *(u8 *)arg0 = 1;
-        *(f32 *)((u8 *)arg0 + 4) = ((Dummy *)arg1)->fn28(lbl_80338300, value);
+        *(f32 *)((u8 *)arg0 + 4) = ((Dummy *)arg1)->fn28(lbl_80338300, 0.0f);
     } else {
         *(u8 *)arg0 = 0;
     }
