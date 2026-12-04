@@ -277,7 +277,7 @@ extern char lbl_80341038[];
 #pragma opt_propagation off
 __declspec(section ".data") extern s32 lbl_80340F78, lbl_80340F18, lbl_80340E58, lbl_80340EB8, lbl_80340DF8;
 __declspec(section ".data") extern s32 lbl_802FA054[], jumptable_80340DAC[];
-__declspec(section ".data") extern s32 lbl_803410D8, lbl_80341108;
+__declspec(section ".data") extern s32 lbl_803410D8, sVideoListCustomVTable;
 void fn_80239F74(void) {
 #pragma scheduling invalid_target
     typedef float f32;
@@ -333,7 +333,7 @@ void fn_80239F74(void) {
     extern s32 fn_8027B77C(void), fn_8000DA80(void), fn_8027B690(void);
     extern s32 fn_8026311C(void), startCredits(s32, s32, s32);
     extern s32 fn_80128670(s32), fn_802328D4(s32);
-    extern s32 lbl_803410D8, lbl_80341108;
+    extern s32 lbl_803410D8, sVideoListCustomVTable;
     extern f32 lbl_80563734;
     Frame s;
     s32 *p;
@@ -554,7 +554,7 @@ void fn_80239F74(void) {
         fn_80128670(s.sC0[4]);
         s.sE0[3] = (s32)&lbl_803410D8;
         fn_80128670(s.sE0[4]);
-        s.buf0[0] = (s32)&lbl_80341108;
+        s.buf0[0] = (s32)&sVideoListCustomVTable;
         fn_80128670(s.buf0[6]);
         fn_802328D4(s.buf0[9]);
         s.buf0[9] = 0;
@@ -626,7 +626,7 @@ s32 fn_8023A734(s32 object, s32 deleteFlag) {
 }
 
 extern s32 fn_80128670(s32);
-__declspec(section ".data") extern s32 lbl_80341108;
+__declspec(section ".data") extern s32 sVideoListCustomVTable;
 extern s32 fn_802328D4(s32);
 #pragma small_data off
 __declspec(section ".data") extern s32 lbl_8034109C;
@@ -660,7 +660,7 @@ void *__dt__Q28PSSystem7SeqHeapFv_8023A7D8(void *this_, s32 shouldDelete) {
 /* Destructor-like cleanup: installs vtable, releases owned resources, optionally deletes the object. */
 void *fn_8023A83C(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        *(s32 **)arg0 = &lbl_80341108;
+        *(s32 **)arg0 = &sVideoListCustomVTable;
         fn_80128670(*(s32 *)((char *)arg0 + 0x18));
         fn_802328D4(*(s32 *)((char *)arg0 + 0x24));
         *(s32 *)((char *)arg0 + 0x24) = 0;
@@ -762,7 +762,7 @@ void *constructVideoListCustom(register void *arg0, register s32 arg1, register 
     va_list ap;
     s32 offset;
     *(s32 *)((char *)arg0 + 0x14) = 0;
-    *(s32 **)arg0 = &lbl_80341108;
+    *(s32 **)arg0 = &sVideoListCustomVTable;
     *(s32 *)((char *)arg0 + 0x24) = loadFontTexture(&lbl_803412C8);
     *(unsigned char *)((char *)arg0 + 0x28) = 0;
     va_start(ap, arg2);
