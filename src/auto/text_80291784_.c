@@ -243,15 +243,15 @@ void fn_80291B14(void *worldPos, float depth)
   }
       *((unsigned char *) (lbl_804B4010 + 0x14)) = visible;
   }
-#pragma scheduling on
+#pragma scheduling 603
 #pragma opt_common_subs off
-void fn_80291B9C(void *arg0, float *__restrict arg1, float arg2) {
-    float c, b, a;
+void fn_80291B9C(void *arg0, float *arg1, float arg2) {
+    float c = arg1[2];
+    float b = arg1[1];
+    float a = arg1[0];
     char *entry;
     int i;
-    a = arg1[0];
-    c = arg1[2];
-    b = arg1[1];
+    int i_b;
     *((float *)((char *)arg0 + 0x130)) = a;
     *((float *)((char *)arg0 + 0x134)) = b;
     *((float *)((char *)arg0 + 0x138)) = c;
@@ -260,11 +260,11 @@ void fn_80291B9C(void *arg0, float *__restrict arg1, float arg2) {
     if (fn_802C8FF4((char *)arg0 + 0x13C, *((float *)((char *)arg0 + 0x12C)))) {
         *((unsigned char *)arg0 + 0x148) = *((int *)((char *)arg0 + 0x120)) > 0;
         entry = (char *)arg0;
-        i = 0;
-        while (i < *((int *)((char *)arg0 + 0x120))) {
+        i_b = 0;
+        while (i_b < *((int *)((char *)arg0 + 0x120))) {
             *((unsigned char *)entry + 0x14) = 1;
             entry += 0x24;
-            i++;
+            i_b++;
         }
     } else {
         *((unsigned char *)arg0 + 0x148) = 0;
