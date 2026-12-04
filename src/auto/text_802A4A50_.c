@@ -412,7 +412,7 @@ extern const char lbl_8055CBD0, lbl_8055CBD4, lbl_8055CBDC, lbl_8055CBE0;
 extern float lbl_80564860, lbl_80564864;
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" s32 fn_802A4FA8(float *out, void *object) {
+extern "C" s32 readDropletSource(float *out, void *object) {
     struct Vec3 {
         float x, y, z;
     };
@@ -519,7 +519,7 @@ extern "C" void fn_802A50F8(void) {
                 void *value;
                 sprintf(name, (char *)(base + 0x8c), *(s32 *)(entry + 0xC0) + 1);
                 value = ((Lookup *)section)->get(name);
-                if (!fn_802A4FA8((float *)(entry + *(s32 *)(entry + 0xC0) * 0x30), value)) break;
+                if (!readDropletSource((float *)(entry + *(s32 *)(entry + 0xC0) * 0x30), value)) break;
                 *(s32 *)(entry + 0xC0) = *(s32 *)(entry + 0xC0) + 1;
             }
         }
