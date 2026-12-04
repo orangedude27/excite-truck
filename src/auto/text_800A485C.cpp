@@ -14055,13 +14055,15 @@ extern "C" s32 fn_800BA238(s32 arg0) {
 }
 
 extern "C" s32 getSdCardCapacity(u32 *, u16 *);
-extern "C" s32 getSdCardInfo(s32 arg0, u32 *arg1) {
-    /* Query SD device state/capacity into arg1, validating device presence and readiness; returns 0 on success or an error/status code. */
+/* Query SD card state and capacity into the caller's info block: check the driver's
+ * ready flag, read the card status word, require a present, healthy and initialized
+ * card, then fetch capacity/geometry; returns 0 on success or an error/status code. */
+extern "C" s32 getSdCardInfo(s32 driveIndex, u32 *info) {
     u32 statusFlags;
     s32 result;
     const char *logBase = lbl_8031B2B0;
 
-    if (arg0 == 0 || arg1 == 0)
+    if (driveIndex == 0 || info == 0)
         return 1;
     if ((*(u32 *)VFiPFSD_state & 2) == 0)
         return 0xF;
@@ -14084,18 +14086,18 @@ extern "C" s32 getSdCardInfo(s32 arg0, u32 *arg1) {
         return 0x15;
     }
 
-    arg1[3] = 4;
+    info[3] = 4;
     if (statusFlags & 4)
-        arg1[3] |= 1;
-    result = getSdCardCapacity(arg1, (u16 *)((u8 *)arg1 + 8));
+        info[3] |= 1;
+    result = getSdCardCapacity(info, (u16 *)((u8 *)info + 8));
     if (result != 0) {
         OSReport(logBase + 0x354);
         return 0x15;
     }
-    *(u16 *)((u8 *)arg1 + 4) = 0;
-    *((u8 *)arg1 + 6) = 0;
-    *((u8 *)arg1 + 7) = 0;
-    arg1[4] = 0;
+    *(u16 *)((u8 *)info + 4) = 0;
+    *((u8 *)info + 6) = 0;
+    *((u8 *)info + 7) = 0;
+    info[4] = 0;
     return 0;
 }
 
