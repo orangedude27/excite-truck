@@ -194,16 +194,14 @@ s32 fn_80239DE4(void) {
 #pragma pop
 #pragma dont_inline on
 s32 fn_80239E5C(void *__restrict arg0, s32 arg1) {
-#pragma scheduling invalid_target
     s32 *p = (s32 *)arg0;
     SetEffectsVolume(*(float *)((char *)arg0 + 0x14));
     fn_8020A5F8(*(float *)((char *)arg0 + 0x10));
-    if (arg1 != 0 || p[0] != p[1]) {
+    if (arg1 != 0 || ((s32 *)arg0)[0] != p[1]) {
         ((s32 (*)(s32, ...))Abend_Log)((s32)&lbl_8055BB00, p[0]);
         fn_802C82C4(p[0]);
     }
     if (arg1 != 0 || p[2] != p[3]) NullMixerSetSoundMode(p[2]);
-#pragma scheduling reset
 }
 #pragma dont_inline reset
 
@@ -268,13 +266,13 @@ extern s32 fn_80210570(void);
 extern s32 runDescriptorUiFlow(void *, s32, s32, s32);
 extern void *fn_8023AB78(register void *arg0, register s32 arg1, register s32 arg2, ...);
 extern void *fn_8023AA2C(register void *arg0, register s32 arg1, register s32 arg2, ...);
-extern void *fn_8023A8D8(register void *arg0, register s32 arg1, register s32 arg2, ...);
+extern void *constructStringMultiCustom(register void *arg0, register s32 arg1, register s32 arg2, ...);
 extern s32 lbl_804986F8[];
 extern void LoadFloatOption(s32, void *, void *);
 extern void LoadIntOptionValue(s32, void *, void *);
 extern void *fn_8023AB78(register void *, register s32, register s32, ...);
 extern void *fn_8023AA2C(register void *, register s32, register s32, ...);
-extern void *fn_8023A8D8(register void *, register s32, register s32, ...);
+extern void *constructStringMultiCustom(register void *, register s32, register s32, ...);
 extern char lbl_80341038[];
 #pragma opt_propagation off
 __declspec(section ".data") extern s32 lbl_80340F78, lbl_80340F18, lbl_80340E58, lbl_80340EB8, lbl_80340DF8;
@@ -323,7 +321,7 @@ void fn_80239F74(void) {
     extern s32 fn_80131234(void *);
     extern void *fn_8023AB78(register void *, register s32, register s32, ...);
     extern void *fn_8023AA2C(register void *, register s32, register s32, ...);
-    extern void *fn_8023A8D8(register void *, register s32, register s32, ...);
+    extern void *constructStringMultiCustom(register void *, register s32, register s32, ...);
     extern s32 lbl_8055BB08, lbl_8055BB10, lbl_8055BB18, lbl_8055BB20, lbl_8055BB28;
     extern s32 fn_8023A8B0(void);
     extern void LoadFloatOption(s32, void *, void *);
@@ -368,7 +366,7 @@ void fn_80239F74(void) {
         d = fn_80131234(base + 0x1B0);
         e = fn_80131234(base + 0x198);
         f = fn_80131234(base + 0x180);
-        fn_8023A8D8((void *)s.sC0, (s32)(p + 6), f, e, d, 0);
+        constructStringMultiCustom((void *)s.sC0, (s32)(p + 6), f, e, d, 0);
     }
     *(f32 *)(p + 4) = lbl_80563730;
     LoadFloatOption(4, base + 0x1C8, p + 4);
@@ -686,7 +684,7 @@ extern void *operatorNewArray(s32,s32 *);
 #pragma push
 #pragma small_data off
 #pragma scheduling invalid_target
-void *fn_8023A8D8(register void *arg0, register s32 arg1, register s32 arg2, ...) {
+void *constructStringMultiCustom(register void *arg0, register s32 arg1, register s32 arg2, ...) {
     va_list ap;
     s32 offset;
 
@@ -1319,11 +1317,13 @@ void fn_8023B574(void *option) {
 /* Menu action 0x1e/0x1d: when either list is active, mute it, then put up the
  * confirm message box for the secondary list and restore the list states. */
 s32 fn_802399DC(s32 arg0) {
-    s32 flag1E = fn_80214A38(0x1e);
-    s32 flag1D = fn_80214A38(0x1d);
-    s32 bodyMsg;
+    s32 flag1E;
     s32 result;
+    s32 flag1D;
+    s32 bodyMsg;
 
+    flag1E = fn_80214A38(0x1e);
+    flag1D = fn_80214A38(0x1d);
     if (flag1E) {
         fn_80214A9C(0x1e);
     }
