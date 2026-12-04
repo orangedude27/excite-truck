@@ -466,76 +466,75 @@ void StackAlloc_copyInt(int arg0, void *arg1, int arg2) {
 
 #pragma push
 #pragma scheduling invalid_target
-/* Initializes the global BoneHandleAlloc stack allocator: a 0x28-byte StackAlloc
- * object over a 0x19000-byte "StackAlloc::buf" arena, wired to the Vec3/matrix/int
- * table-copy callbacks; then fills the 11 entries of gBoneMatrixTable with repeated
- * {1,0,0,0} 4-float blocks (the two constants are deliberately swapped here) and
- * sets the tail table gBoneTailMatrix to the 3x3 identity diagonal. */
+/* Initializes the global BoneHandleAlloc stack allocator: allocates the 0x28-byte
+ * object tagged "bonemgr", backs it with a 0x19000-byte "StackAlloc::buf" arena,
+ * installs the three table-copy callbacks, then fills gBoneMatrixTable with
+ * repeated [1,0,0,0] rows and gBoneTailMatrix with a 3x3 identity. */
 void BoneHandleAlloc_init(void) {
-    struct StackAlloc *allocator;
-    unsigned char *arena;
+    void *allocator;
+    void *arena;
     float *boneMatrix;
     int matrixCount;
     int matrixIndex;
-    float oneValue;
-    float zeroValue;
+    float valueB;
+    float valueA;
     float *tailMatrix;
-    allocator = (struct StackAlloc *)operatorNew(0x28, bonemgrName);
+    allocator = operatorNew(0x28, bonemgrName);
     if (allocator != 0) {
-        arena = (unsigned char *)operatorNewArray(0x19000, stackAllocBufName);
-        allocator->name = boneHandleAllocName;
-        allocator->used = 0;
-        allocator->capacity = 0x19000;
-        allocator->buffer = arena;
-        allocator->vtable = StackAlloc_vtable;
-        allocator->copyVec3 = (void *)StackAlloc_copyVec3;
-        allocator->copyMtx = (void *)StackAlloc_copyMtx;
-        allocator->copyInt = (void *)StackAlloc_copyInt;
+        arena = (void *)operatorNewArray(0x19000, stackAllocBufName);
+        *(void **)((char *)allocator + 8) = boneHandleAllocName;
+        *(int *)((char *)allocator + 0x10) = 0;
+        *(int *)((char *)allocator + 0xC) = 0x19000;
+        *(void **)((char *)allocator + 4) = arena;
+        *(void **)allocator = StackAlloc_vtable;
+        *(void **)((char *)allocator + 0x14) = (void *)StackAlloc_copyVec3;
+        *(void **)((char *)allocator + 0x18) = (void *)StackAlloc_copyMtx;
+        *(void **)((char *)allocator + 0x1C) = (void *)StackAlloc_copyInt;
     }
     boneHandleAlloc = allocator;
-    zeroValue = floatOne;
-    oneValue = floatZero;
+    valueA = floatOne;
+    valueB = floatZero;
     boneMatrix = gBoneMatrixTable;
     matrixCount = 0xB;
     for (matrixIndex = 0; matrixIndex < matrixCount; matrixIndex++) {
-        boneMatrix[0] = zeroValue;
-        boneMatrix[1] = oneValue;
-        boneMatrix[2] = oneValue;
-        boneMatrix[3] = oneValue;
-        boneMatrix[4] = zeroValue;
-        boneMatrix[5] = oneValue;
-        boneMatrix[6] = oneValue;
-        boneMatrix[7] = oneValue;
-        boneMatrix[8] = zeroValue;
-        boneMatrix[9] = oneValue;
-        boneMatrix[10] = oneValue;
-        boneMatrix[11] = oneValue;
-        boneMatrix[12] = zeroValue;
-        boneMatrix[13] = oneValue;
-        boneMatrix[14] = oneValue;
-        boneMatrix[15] = oneValue;
-        boneMatrix[16] = zeroValue;
-        boneMatrix[17] = oneValue;
-        boneMatrix[18] = oneValue;
-        boneMatrix[19] = oneValue;
-        boneMatrix[20] = zeroValue;
-        boneMatrix[21] = oneValue;
-        boneMatrix[22] = oneValue;
-        boneMatrix[23] = oneValue;
+        boneMatrix[0] = valueA;
+        boneMatrix[1] = valueB;
+        boneMatrix[2] = valueB;
+        boneMatrix[3] = valueB;
+        boneMatrix[4] = valueA;
+        boneMatrix[5] = valueB;
+        boneMatrix[6] = valueB;
+        boneMatrix[7] = valueB;
+        boneMatrix[8] = valueA;
+        boneMatrix[9] = valueB;
+        boneMatrix[10] = valueB;
+        boneMatrix[11] = valueB;
+        boneMatrix[12] = valueA;
+        boneMatrix[13] = valueB;
+        boneMatrix[14] = valueB;
+        boneMatrix[15] = valueB;
+        boneMatrix[16] = valueA;
+        boneMatrix[17] = valueB;
+        boneMatrix[18] = valueB;
+        boneMatrix[19] = valueB;
+        boneMatrix[20] = valueA;
+        boneMatrix[21] = valueB;
+        boneMatrix[22] = valueB;
+        boneMatrix[23] = valueB;
         boneMatrix += 24;
     }
-    oneValue = floatOne;
-    zeroValue = floatZero;
+    valueB = floatOne;
+    valueA = floatZero;
     tailMatrix = gBoneTailMatrix;
-    *tailMatrix++ = oneValue;
-    *tailMatrix++ = zeroValue;
-    *tailMatrix++ = zeroValue;
-    *tailMatrix++ = zeroValue;
-    *tailMatrix++ = oneValue;
-    *tailMatrix++ = zeroValue;
-    *tailMatrix++ = zeroValue;
-    *tailMatrix++ = zeroValue;
-    *tailMatrix = oneValue;
+    *tailMatrix++ = valueB;
+    *tailMatrix++ = valueA;
+    *tailMatrix++ = valueA;
+    *tailMatrix++ = valueA;
+    *tailMatrix++ = valueB;
+    *tailMatrix++ = valueA;
+    *tailMatrix++ = valueA;
+    *tailMatrix++ = valueA;
+    *tailMatrix = valueB;
 }
 #pragma pop
 /* Deleting destructor for a StackAlloc: reinstalls its vtable, frees its arena buffer, clears the buffer pointer, and optionally frees the object. */
