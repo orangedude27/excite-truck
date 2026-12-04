@@ -297,13 +297,13 @@ int fn_80004D64(char* args) {
     return 1;
 }
 
-/* Initialize the game/menu subsystems in boot order (core services, resources/UI, audio/DSP, game modules), register the scene callbacks, then finalize setup; paired with ShutdownGameMenuSubsystems's shutdown. */ void InitGameMenuSubsystems(void) {
+/* Initialize the game/menu subsystems in boot order (core services, resources/UI, audio/DSP, game modules), register the scene callbacks, then finalize; paired with ShutdownGameMenuSubsystems. */ /* Initialize the game/menu subsystems in boot order (core services, resources/UI, audio/DSP, game modules), register the scene callbacks, then finalize setup; paired with ShutdownGameMenuSubsystems's shutdown. */ void InitGameMenuSubsystems(void) {
     /* Runs the main game/menu initialization sequence: core subsystems, resources/UI,
        audio/DSP, game modules, then registers scene/callback handlers and finalizes setup. */
-    void* menuData = lbl_802FAEA0;
+    void* menuDataBlock = lbl_802FAEA0;
     KERNEL_GetTimeMs();
     LoadInitTableResources();
-    WaitForNamedResource((char*)menuData + 0x90);
+    WaitForNamedResource((char*)menuDataBlock + 0x90);
     fn_80133024();
     InitMenuVideoMode(lbl_80558900);
     PumpSystemTasks();
@@ -314,9 +314,9 @@ int fn_80004D64(char* args) {
     fn_80245118();
     fn_802E712C();
     ResetProgressMessageBlock();
-    PostProgressMessage((char*)menuData + 0x128, 1, 1, lbl_80560100);
+    PostProgressMessage((char*)menuDataBlock + 0x128, 1, 1, lbl_80560100);
     PumpSystemTasks();
-    WaitForNamedResource((char*)menuData + 0x9c);
+    WaitForNamedResource((char*)menuDataBlock + 0x9c);
     fn_80232230();
     fn_80137B20();
     fn_80016354();
