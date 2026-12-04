@@ -500,7 +500,7 @@ s32 fn_8024A6A4(s32 *outValue) {
 #pragma use_lmw_stmw off
 s32 fn_8024A6EC(s32* arg0, void* arg1) {
     extern int MRollBothControllersReady(void);
-    extern void* fn_8024B3E8(void*, void*, int);
+    extern void* buildArchiveEntryList(void*, void*, int);
     extern void fn_8024B544(void*, char*);
     extern s32 fn_8024B5D4(void*, s32);
     extern s32 fn_8024B5F8(s32, s32);
@@ -521,7 +521,7 @@ s32 fn_8024A6EC(s32* arg0, void* arg1) {
     s32 three = 3;
     s32 r;
     if (MRollBothControllersReady() == 0) return 0;
-    fn_8024B3E8(work + 0x18, (void*)arg1, 0);
+    buildArchiveEntryList(work + 0x18, (void*)arg1, 0);
     fn_8024B544(work + 0x18, (char*)*arg0);
     cfg[8] = (s32)(work + 0x18); cfg[6] = (s32)&lbl_8055BF68; cfg[7] = 5; cfg[9] = 0; cfg[10] = 0;
     cfg[13] = fn_8024B5D4(work + 0x18, 0); cfg[12] = three; cfg[11] = (s32)(base + 0x118);
@@ -834,7 +834,7 @@ s32 fn_8024B178(s32 arg0) {
     void *object;
     char *result;
     char *prefix;
-    s32 comparison;
+    register s32 comparison;
     char *buffer;
     char *suffix;
 
@@ -845,8 +845,8 @@ s32 fn_8024B178(s32 arg0) {
     comparison = strncmp(result, prefix, strlen(prefix));
     if (comparison != 0)
         goto mismatch;
-    result += strlen(prefix);
     suffix = result;
+    result += strlen(prefix);
     buffer = lbl_804989AC;
     ((void (*)(void *, int, const char *, ...))fn_801345D8)(
         buffer, 0x21, (const char *)&lbl_8055BFD0, suffix);
@@ -888,8 +888,6 @@ void *arg0;
     unsigned int entry;
     unsigned int record;
     u8 **strings;
-    entry = 0;
-    record = 0;
     selected = fn_80214D04();
     *(s32 *)((u8 *)arg0 + 0x280) = selected;
     strings = *(u8 ***)((u8 *)arg0 + 0x18);
@@ -914,7 +912,10 @@ loop_body:
             s32 remaining = 0x32;
             char *dst = (char *)record;
             while ((s8)(*dst++ = *src++) != 0) {
-                if (--remaining <= 0) { dst[-1] = zero; break; }
+                if (--remaining <= 0) {
+                    dst[-1] = zero;
+                    break;
+                }
             }
         }
         if (*(u8 *)(entry + 0x14) != 0) {
@@ -922,7 +923,10 @@ loop_body:
             s32 remaining = 0x32;
             char *dst = (char *)(record + 0x32);
             while ((s8)(*dst++ = *src++) != 0) {
-                if (--remaining <= 0) { dst[-1] = zero; break; }
+                if (--remaining <= 0) {
+                    dst[-1] = zero;
+                    break;
+                }
             }
             *(s32 *)(record + 0x64) = one;
         } else {
@@ -930,7 +934,10 @@ loop_body:
             s32 remaining = 0x32;
             char *dst = (char *)(record + 0x32);
             while ((s8)(*dst++ = *src++) != 0) {
-                if (--remaining <= 0) { dst[-1] = zero; break; }
+                if (--remaining <= 0) {
+                    dst[-1] = zero;
+                    break;
+                }
             }
             *(s32 *)(record + 0x64) = zero;
         }
@@ -939,7 +946,9 @@ loop_body:
     i++;
 check_loop:
     list = *(void **)((u8 *)arg0 + 0x74);
-    if (i < *(s32 *)((u8 *)list + 4)) goto loop_body;
+    if (i < *(s32 *)((u8 *)list + 4)) {
+        goto loop_body;
+    }
 }
 #pragma pop
 extern void fn_80265DCC(void *, int, int, void *);
@@ -948,7 +957,7 @@ extern int stricmp(const char *, const char *);
 extern void *memset(void *, int, unsigned int);
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-void *fn_8024B3E8(void *archiveList, void *archiveRoot, int unused) {
+void *buildArchiveEntryList(void *archiveList, void *archiveRoot, int unused) {
     /* Build sorted unique archive entry list from archiveRoot into archiveList. */
     typedef struct ArchiveEntry {
         char pad0[0xC];
