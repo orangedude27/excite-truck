@@ -774,13 +774,16 @@ extern f32 lbl_80564FF0;
 extern f64 lbl_80564FF8;
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void drDrawSurfPosNormalsMorph(void *arg0) {
-    extern s32 gxAllocDisplayListBuffer(s32);
-    extern f32 lbl_804DB068[];
-    extern f32 lbl_80564FF0;
-    register void *object = arg0;
-    register u8 *src = *(u8 **)((u8 *)object + 0x20);
-    register s32 count = *(s32 *)((u8 *)object + 0x1C);
+void drDrawSurfPosNormalsMorph(struct SurfDraw *surface) {
+    /* Static draw of a layout 6/8 surface whose 16-byte position records end in
+     * two morph pairs (direction index + weight byte): add each record's stored
+     * position plus dirA*weightA + dirB*weightB from the global direction table
+     * into a scratch buffer, bind it as GX_VA_POS with the 3-byte s8 normals and
+     * run the surface's display list.  Falls back to the raw drDrawSurfPosNormals
+     * draw when the display-list buffer cannot be allocated. */
+    register void *object = surface;
+    register u8 *src = (u8 *)surface->positions;
+    register s32 count = surface->vertexCount;
     f32 *base = (f32 *)gxAllocDisplayListBuffer(count * 12);
     s32 i;
     if (base == 0) {
@@ -790,17 +793,17 @@ void drDrawSurfPosNormalsMorph(void *arg0) {
     {
         register f32 *out = base;
         for (i = 0; i < count; i++) {
-            u8 a, b, c, d;
+            u8 weightA, dirAIndex, dirBIndex, weightB;
             f32 weight2, weight1;
             f32 *dirA, *dirB;
-            a = src[0xE];
-            b = src[0xC];
-            dirA = (f32 *)((u8 *)lbl_804DB068 + b * 12);
-            c = src[0xD];
-            d = src[0xF];
-            dirB = (f32 *)((u8 *)lbl_804DB068 + c * 12);
-            weight1 = (1.0f / 255.0f) * (f32)a;
-            weight2 = (1.0f / 255.0f) * (f32)d;
+            weightA = src[0xE];
+            dirAIndex = src[0xC];
+            dirA = (f32 *)((u8 *)lbl_804DB068 + dirAIndex * 12);
+            dirBIndex = src[0xD];
+            weightB = src[0xF];
+            dirB = (f32 *)((u8 *)lbl_804DB068 + dirBIndex * 12);
+            weight1 = (1.0f / 255.0f) * (f32)weightA;
+            weight2 = (1.0f / 255.0f) * (f32)weightB;
             out[0] = *(f32 *)((u8 *)src + 0x0) + dirA[0] * weight1;
             out[1] = *(f32 *)((u8 *)src + 0x4) + dirA[1] * weight1;
             out[2] = *(f32 *)((u8 *)src + 0x8) + dirA[2] * weight1;
@@ -811,9 +814,9 @@ void drDrawSurfPosNormalsMorph(void *arg0) {
             out += 3;
         }
     }
-    GXSetArray(9, base, 12);
-    GXSetArray(10, *(void **)((u8 *)object + 0x24), 3);
-    GXCallDisplayList(*(void **)((u8 *)object + 0x30), *(u32 *)((u8 *)object + 0x2C));
+    GXSetArray(GX_VA_POS, base, 12);
+    GXSetArray(GX_VA_NRM, surface->normals, 3);
+    GXCallDisplayList(surface->displayList, surface->listSize);
 }
 #pragma dont_inline reset
 #pragma scheduling on
