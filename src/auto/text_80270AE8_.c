@@ -103,7 +103,7 @@ extern signed char lbl_8055F558;
 extern float lbl_80563E78;
 extern float lbl_80563F44;
 extern unsigned char cameraDebugFlag;
-extern float lbl_8055F568;
+extern float cameraPeriod;
 extern unsigned char lbl_8055F559;
 extern unsigned char lbl_8055F55A;
 extern const char lbl_8055C59C[4];
@@ -418,7 +418,7 @@ int fn_80270EC4(void *arg0, int arg1) {
  * lbl_8049EDC8 (stride 0x60), or -1 when there is no region at all.
  *
  * When the table was built with a camera (cameraDebugFlag), the point the camera
- * ray hits is worked out first and left in lbl_8055F568, which is what
+ * ray hits is worked out first and left in cameraPeriod, which is what
  * scoreCameraRegion scores the regions against.  Every slot of the live table
  * lbl_8049F9D8 (stride 0x1C, lbl_8055F554 of them) is then scored once:
  *   - the highest-scoring region scoreCameraRegion accepts wins outright
@@ -451,7 +451,7 @@ int fn_80270EC4(void *arg0, int arg1) {
     if (cameraDebugFlag != 0) {
         float *dest;
         p = (*(Manager **)((char *)subject + 0x270))->getCamera();
-        dest = &lbl_8055F568;
+        dest = &cameraPeriod;
         if (fn_801B526C() != 0) {
             fn_80136414(&alongRay, p, *(int *)((char *)subject + 0x2678));
             *dest = *(float *)((char *)alongRay.region + 0x1C) + *(float *)((char *)alongRay.region + 0x18) * alongRay.t;
@@ -778,7 +778,7 @@ extern "C" void fn_80271624(int mode, void *arg1)
                     float a = z->a0;
                     float b = z->b0;
                     float t = lbl_80563F48;
-                    float v = lbl_8055F568;
+                    float v = cameraPeriod;
                     float r;
                     if (a >= b) {
                         if (v >= a)
@@ -1479,7 +1479,7 @@ int valueInWrappedRange(float value, float lower, float upper, float period) {
 #pragma dont_inline reset
 
 extern unsigned char cameraDebugFlag;
-extern float lbl_8055F568;
+extern float cameraPeriod;
 extern float lbl_80563F50;
 extern float PSQUATMultiply(void *, void *);
 extern int valueInWrappedRange(float, float, float, float);
@@ -1512,9 +1512,9 @@ extern "C" int scoreCameraRegion(void *regionSlot, void *subject, float *outScor
         void *camera = ((CameraManager *)manager)->getCamera();
         camera = *(void **)((char *)camera + 0x2C);
         cameraHeight = *(float *)((char *)camera + 8);
-        if (valueInWrappedRange(lbl_8055F568, *(float *)((char *)regionSlot + 4), *(float *)((char *)regionSlot + 8), cameraHeight) != 0 ||
+        if (valueInWrappedRange(cameraPeriod, *(float *)((char *)regionSlot + 4), *(float *)((char *)regionSlot + 8), cameraHeight) != 0 ||
             (*(unsigned char *)((char *)regionSlot + 0x14) != 0 &&
-             valueInWrappedRange(lbl_8055F568, *(float *)((char *)regionSlot + 0xC), *(float *)((char *)regionSlot + 0x10), cameraHeight) != 0)) {
+             valueInWrappedRange(cameraPeriod, *(float *)((char *)regionSlot + 0xC), *(float *)((char *)regionSlot + 0x10), cameraHeight) != 0)) {
             *outScore = 1.0f;
             return 1;
         }
