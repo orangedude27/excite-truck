@@ -359,7 +359,7 @@ void *fn_801D4B34(void *object) {
 #pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" void *fn_801D4B60(void *arg0, int arg1) {
-    extern char ActionSequenceVtable[], lbl_80338490[];
+    extern char ActionSequenceVtable[], sUnloadSequenceName[];
     struct Ref { virtual void release(int); };
     struct ResetFields { char pad[0x30]; int buffer; int count; int capacity; };
     char *src;
@@ -396,7 +396,7 @@ cleanup_check:
                 goto cleanup_body;
             }
         }
-        src = lbl_80338490;
+        src = sUnloadSequenceName;
         dst = (char *)arg0 + 8;
         i = 0x14;
         goto copy_body;
