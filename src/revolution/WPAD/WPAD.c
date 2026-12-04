@@ -3308,7 +3308,7 @@ u8 fn_80062458(void) {
  * and shut WUD down.  A restart, return-to-menu or app launch (events 1, 4,
  * 5, 6) only asks the Bluetooth device manager to stop before the same alarm,
  * callback and WUD shutdown.  Both paths run at most once (_reset). */
-BOOL WPADShutdownHandler(BOOL final, s32 event) {
+/* WPAD shutdown handler: on fatal/shutdown/reset events tear WUD down once (hide devices, wipe BT slots, cancel alarm, clear HID callback, shut WUD); restart/menu/app-launch events only stop the BT device manager first. */ BOOL WPADShutdownHandler(BOOL final, s32 event) {
     s32 i;
     void *pDev;
     WUDLibStatus status;
