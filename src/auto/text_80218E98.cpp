@@ -7599,6 +7599,15 @@ typedef struct ScrollList {
     s32            elementId;  /* 0x280: grid id, see fn_80228F40 */
 } ScrollList;
 
+/* Menu-item descriptor the widget factory (fn_802123B8) hands to the widget
+ * constructors: layout bounds at +0x08..+0x18 (read by the base widget ctor),
+ * a child-entry table at +0x20, and a count word at +0x9C that here means the
+ * number of rows to draw. */
+typedef struct MenuDesc {
+    u8   header[0x9C];
+    s32  drawRows;      /* 0x9C: rows drawn, clamped to 1..3 by the list ctor */
+} MenuDesc;
+
 #pragma scheduling on
 extern "C" void *fn_8022553C(void *arg0, void *arg1, void *arg2)
 {
