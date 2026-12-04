@@ -110,7 +110,7 @@ extern void fn_80129AFC(void);
 extern void fn_802C2B48(void);
 extern void fn_801795B0(void);
 extern void fn_801E86E8(void *, s32);
-extern char lbl_8055D378;
+extern volatile char lbl_8055D378;
 extern char lbl_8055D36D;
 extern char lbl_8055D36C;
 extern char lbl_805589B0;
