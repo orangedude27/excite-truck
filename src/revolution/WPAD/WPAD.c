@@ -3330,8 +3330,8 @@ BOOL fn_8005D0DC(BOOL final, s32 event) {
                         memset(pDev, 0, sizeof(SCBtDeviceInfo));
                     }
                     OSCancelAlarm(&_managerAlarm);
-                    WUDSetHidRecvCallback(NULL);
-                    WUDShutdown();
+                    fn_8006ADC4(NULL);
+                    fn_8006A81C();
                 }
                 ret = FALSE;
                 break;
