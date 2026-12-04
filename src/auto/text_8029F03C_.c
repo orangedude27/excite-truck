@@ -91,7 +91,7 @@ extern float lbl_805646B0;
 extern int lbl_8055F824;
 extern unsigned char lbl_8055F73C;
 extern char lbl_8034981C[];
-extern int fn_801769F8(void);
+extern int isPhysicsReady(void);
 #pragma push
 #pragma scheduling invalid_target
 void fn_8029F03C(void) {
@@ -258,7 +258,7 @@ void fn_8029F124(void) {
             *(float *)(effect + EFFECT_VEL_Y) = *(float *)(effect + EFFECT_BASE_Y);
             *(float *)(effect + EFFECT_VEL_Z) = *(float *)(effect + EFFECT_BASE_Z);
         }
-        if (effect[EFFECT_SPAWN_FLAG] != 0 && fn_801769F8() == 0) {
+        if (effect[EFFECT_SPAWN_FLAG] != 0 && isPhysicsReady() == 0) {
             fn_802A0794(effect);
         }
     }

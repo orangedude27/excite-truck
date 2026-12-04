@@ -42,7 +42,7 @@ extern void fn_801345D8(void *, s32, void *, ...);
 extern void fn_801473F8(void *, void *, void *, ...);
 extern void fn_8014819C(void *, f32, f32);
 extern void fn_801481C8(void *, s32);
-extern s32 fn_801769F8(void);
+extern s32 isPhysicsReady(void);
 static inline void check_entry(void *ptr) {
     if (*(u32 *)((char *)ptr + 8) != lbl_8055E044) {
         fn_80131318(ptr);
@@ -404,7 +404,7 @@ void fn_80008684(s32 arg0) {
             }
         }
         fn_801481C8(sp8, -1);
-        if (fn_801769F8() != 0) {
+        if (isPhysicsReady() != 0) {
             if (lbl_8055D380[1] % 1000 < 500) {
                 check_entry(p31 + 0xFC);
                 fn_801473F8(lbl_8055D374, &lbl_805589E4, &lbl_805589E0, *(s32 *)(p31 + 0xFC + 4));
@@ -535,7 +535,7 @@ void fn_80008F98(void)
   __AXDSPInitCallback_801769E0();
   fn_80176734();
   fn_802782C4();
-  var_r25 = fn_801769F8() == 0;
+  var_r25 = isPhysicsReady() == 0;
   var_f27 = lbl_805601BC;
   var_r24 = 0;
   var_f30 = lbl_805601E0;
@@ -547,7 +547,7 @@ void fn_80008F98(void)
   }
   while (var_r26 == 0)
   {
-    unsigned int t = (unsigned int) fn_801769F8();
+    unsigned int t = (unsigned int) isPhysicsReady();
     if (t != var_r25)
     {
       var_r25 = t;
@@ -664,7 +664,7 @@ void fn_80008F98(void)
         case 0x70:
 
         case 0x113:
-          if (fn_801769F8() != 0)
+          if (isPhysicsReady() != 0)
         {
           fn_801769EC();
         }
@@ -828,7 +828,7 @@ skip16:
             fn_80176734();
             var19 = KERNEL_GetTimeMs();
         }
-        vv = fn_801769F8();
+        vv = isPhysicsReady();
         if (vv != var23) {
             var23 = vv;
             if (vv == 0)
@@ -840,7 +840,7 @@ skip16:
         if (vv != lbl_8055D39C) {
             lbl_8055D39C = vv;
             if (vv != 0) {
-                if (fn_801769F8() == 0) {
+                if (isPhysicsReady() == 0) {
                     lbl_8055D39D = var25;
                     __AXDSPInitCallback_801769E0();
                 } else {
@@ -979,7 +979,7 @@ skip16:
                     fn_80176734();
                     break;
                 case 11:
-                    if (fn_801769F8() != 0) {
+                    if (isPhysicsReady() != 0) {
                         fn_801E882C();
                         Sound_start();
                     } else {

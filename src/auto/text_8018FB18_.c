@@ -469,7 +469,7 @@ extern "C" void fn_80190184(void *target, void *source) {
 }
 
 extern "C" int fn_801B526C(void);
-extern "C" int fn_801769F8(void);
+extern "C" int isPhysicsReady(void);
 extern "C" unsigned char lbl_8055E521;
 #pragma cplusplus on
 /* Query the current status/result flags for this object, combining subobject state
@@ -518,7 +518,7 @@ extern "C" int fn_801901F0(void *self) {
     };
     int result;
     if (fn_801B526C() == 0) {
-        if (*(void **)((char *)self + 4) != 0 && fn_801769F8() != 0) {
+        if (*(void **)((char *)self + 4) != 0 && isPhysicsReady() != 0) {
             VT1 *obj = *(VT1 **)((char *)self + 4);
             obj->d28(0);
         }

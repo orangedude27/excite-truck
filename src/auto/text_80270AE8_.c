@@ -670,7 +670,7 @@ extern "C" float lbl_8055C598;
 extern "C" float lbl_80563F40, lbl_80563F50, lbl_80563F54, lbl_80563F58, lbl_80563F5C, lbl_80563F60, lbl_80563F64, lbl_80563F68, lbl_80563F6C, lbl_80563F70, lbl_80563F74, lbl_80563F78;
 extern "C" char lbl_80346E9C[], lbl_80346EC8[];
 extern "C" int lbl_80499050[12];
-extern "C" void *fn_801769F8(void);
+extern "C" void *isPhysicsReady(void);
 extern "C" void NoiseWalk_Advance(void *, int, void *);
 extern "C" void fn_80266070(void *, void *, void *, void *);
 extern "C" void SplineCursor_Advance(void *, int, void *, int, float);
@@ -847,7 +847,7 @@ extern "C" void fn_80271624(int mode, void *arg1)
             if (lbl_8055F54C != e->mode)
                 fn_801E9DC4(o + 0x1EC);
             if (e->flags & 2) {
-                void *s = fn_801769F8();
+                void *s = isPhysicsReady();
                 NoiseWalk_Advance(o + 0x160, KERNEL_GetTimeMs(), s);
                 fn_80266070(o + 0x160, o + 0x4C, o + 0xE4, o + 0x12C);
             } else {
@@ -856,7 +856,7 @@ extern "C" void fn_80271624(int mode, void *arg1)
                 *(float *)(o + 0x54) = *(float *)(o + 0xEC);
             }
             if (e->flags & 1) {
-                void *s = fn_801769F8();
+                void *s = isPhysicsReady();
                 float v;
                 SplineCursor_Advance(o + 0x178, KERNEL_GetTimeMs(), s, changed, *(float *)(o + 0xBC));
                 v = *(float *)(o + 0x180) + *(float *)(o + 0x184) * (*(float *)(o + 0xBC) - *(float *)(o + 0x180));
@@ -928,7 +928,7 @@ extern "C" void fn_80271624(int mode, void *arg1)
             if (e->flags & 1)
                 fn_802662D8(o + 0x178, o + 0x7C, o + 0x7C, o + 0x70, o + 0x4C);
             if (e->flags & 4)
-                fn_80266388(o + 0x188, fn_801769F8(), o + 0x58, e, *(void **)(o + 0x140));
+                fn_80266388(o + 0x188, isPhysicsReady(), o + 0x58, e, *(void **)(o + 0x140));
             if (e->flags & 8) {
                 float d[3];
                 float dot;

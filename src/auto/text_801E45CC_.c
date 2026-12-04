@@ -5,7 +5,7 @@ extern float lbl_8055AEC4;
 extern char lbl_8055AEDC, lbl_8055EA8C, lbl_8055EA8D, lbl_8055EA8E;
 extern const char lbl_803399CC[];
 extern float lbl_80562D30, lbl_80562D34, lbl_80562D38;
-extern int fn_801769F8(void);
+extern int isPhysicsReady(void);
 extern void Abend_Log(const char *, ...);
 extern void fn_801EC1F8(void);
 extern void fn_801EC204(void);
@@ -99,7 +99,7 @@ int handleDebugPanelKey(int key) {
     int toggle;
     switch (key) {
     case 't': /* the DMA test, armed only while the physics are paused */
-        if (fn_801769F8() != 0) {
+        if (isPhysicsReady() != 0) {
             if (DBG_DMA_TEST == 'A') DBG_DMA_TEST = 0;
             else DBG_DMA_TEST = 'A';
         } else {
@@ -107,7 +107,7 @@ int handleDebugPanelKey(int key) {
         }
         break;
     case 'f': /* likewise needs the physics paused; it only complains otherwise */
-        if (fn_801769F8() == 0) Abend_Log(DBG_NEED_PAUSE);
+        if (isPhysicsReady() == 0) Abend_Log(DBG_NEED_PAUSE);
         break;
     case '[': DBG_LOD_FACTOR -= LOD_STEP; break;   /* finer LOD */
     case '\'': DBG_LOD_FACTOR = LOD_DEFAULT; break; /* back to 1.0 */

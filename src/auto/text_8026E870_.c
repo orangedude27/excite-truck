@@ -250,7 +250,7 @@ extern f32 lbl_8055F528;
 extern f32 lbl_80563E60;
 extern f32 lbl_80563E64;
 extern f32 fn_8026EAEC(f32);
-extern int fn_801769F8(void);
+extern int isPhysicsReady(void);
 extern int fn_800216D0(void);
 extern void *fn_801B2ED0(s32);
 #pragma push
@@ -307,7 +307,7 @@ extern "C" f32 selectCameraPitch(void *__restrict camera) {
 
     if (*(s32 *)((char *)camera + 4) != *(s32 *)((char *)camera + 0x10)) {
         pitch = elevated ? pitch : interpolatedPitch;
-    } else if (fn_801769F8() != 0 || fn_800216D0() != 0 || *(s32 *)(*(char **)((char *)camera + 0x140) + 0x2620) < 1) {
+    } else if (isPhysicsReady() != 0 || fn_800216D0() != 0 || *(s32 *)(*(char **)((char *)camera + 0x140) + 0x2620) < 1) {
         pitch = *(f32 *)((char *)camera + 0x194);
     } else {
         if (elevated) {
@@ -417,7 +417,7 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
     f32 *entry;
     sub = *(void **)((char *)arg0 + 0x140);
     entry = lbl_8049A218 + (*(s32 *)arg0 * 4);
-    if (fn_801769F8() == 0) {
+    if (isPhysicsReady() == 0) {
         sp48 = *(Vec *)((char *)sub + 0x60);
         flag = *(s32 *)((char *)sub + 0x2620) > 0;
         f30 = sp48.z;
@@ -617,7 +617,7 @@ extern "C" void fn_8026F420(s32 arg0, s32 arg1, void *arg2) {
         }
     }
     if (arg0 == 0x17) {
-        if (fn_801769F8() == 0) {
+        if (isPhysicsReady() == 0) {
             *(f32 *)((char *)arg2 + 0x8) += lbl_80563E88;
         }
         f30 = lbl_80563E30;
@@ -661,7 +661,7 @@ extern "C" void fn_8026F420(s32 arg0, s32 arg1, void *arg2) {
         sp3C.y = ((Vec *)((char *)arg2 + 0x120))->y * inv_mag;
         sp3C.z = ((Vec *)((char *)arg2 + 0x120))->z * inv_mag;
     }
-    if (fn_801769F8() == 0) {
+    if (isPhysicsReady() == 0) {
         if (flag != 0 || PSVECDotProduct(&sp3C, (Vec *)((char *)arg2 + 0x70)) >= lbl_80563E78) {
             scale = (s32)lbl_80563ECC * PSVECDotProduct(&sp3C, (Vec *)((char *)arg2 + 0x58));
         } else {
@@ -756,7 +756,7 @@ extern "C" void fn_8026F420(s32 arg0, s32 arg1, void *arg2) {
     spC.y = lbl_80563E30;
     spC.z = lbl_80563E78;
     fn_8026E870((Vec *)((char *)arg2 + 0x7C), &sp48, arg2, &spC);
-    if (fn_801769F8() == 0) {
+    if (isPhysicsReady() == 0) {
         f1 = *(f32 *)((char *)arg2 + 0xC) + lbl_80563E88;
         if (f1 > lbl_80563EE8) {
             f1 = lbl_80563EE8;

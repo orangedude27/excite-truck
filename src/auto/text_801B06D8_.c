@@ -1551,7 +1551,7 @@ void updateGreenFlag(void) {
 
     /* Per-frame update: advance state and, after timeout, activate/dispatch entries and finish. */
     fn_801B146C();
-    if (fn_801769F8() != 0) {
+    if (isPhysicsReady() != 0) {
         return;
     }
     state = fn_801E89EC();
@@ -1602,7 +1602,7 @@ void fn_801B24B8(void) {
     register s32 *tableBase;
     register s32 j;
 
-    if (fn_801769F8() != 0)
+    if (isPhysicsReady() != 0)
         return;
     entryPtr = (s32 *)&lbl_80435BE8;
     pendingTable = (struct Table *)entryPtr;

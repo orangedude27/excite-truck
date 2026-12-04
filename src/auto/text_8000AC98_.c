@@ -572,7 +572,7 @@ extern int fn_80137C98(int);
 extern int fn_801DF238(int);
 extern int fn_800075A0(int);
 extern int fn_80265D64(void);
-extern int fn_801769F8(void);
+extern int isPhysicsReady(void);
 extern int fn_801E86E8(int, int);
 extern void fn_8000D000(void *, void *, int);
 extern void Sound_start(void);
@@ -633,7 +633,7 @@ event_1b:
 
 event_50:
     if (fn_80265D64() == 0 && Sound_isActive() == 0) {
-        if (fn_801769F8() != 0) {
+        if (isPhysicsReady() != 0) {
             Sound_start();
             fn_80206454();
         } else {
@@ -652,7 +652,7 @@ event_124:
     goto done;
 
 event_5c:
-    if (fn_801769F8() == 0) {
+    if (isPhysicsReady() == 0) {
         ((int (*)(char *, ...))Abend_Log)(lbl_802FBFB0);
     }
     goto done;

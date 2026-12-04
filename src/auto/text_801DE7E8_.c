@@ -499,7 +499,7 @@ int fn_801DF074(int popupId, int arg1) {
 extern float lbl_80562BF8, lbl_80562BFC, lbl_80562C00, lbl_80562C04, lbl_80562C08, lbl_80562C0C, lbl_80562C10;
 extern int lbl_8055AE28;
 extern char lbl_803395C4[];
-extern int fn_801769F8(void);
+extern int isPhysicsReady(void);
 extern void fn_80011278(int, float, float, float, float);
 extern void fn_800103B8(int, int, float, float, float, float, const char *, ...);
 extern void fn_8000FF88(int, int, const char *, float, float, float, ...);
@@ -512,14 +512,14 @@ extern "C" int fn_801DF110(void) {
        frame's UI: the row's own callback when it has one, otherwise its message
        text, the "Press A to continue" prompt and whatever extra fn_801DE890
        draws for that popup; the row's object, if any, is drawn along with it.
-       Nothing is drawn while the message system (fn_801769F8) is off, though the
+       Nothing is drawn while the message system (isPhysicsReady) is off, though the
        frame is still taken.  Returns 0 when no popup is up. */
     struct PopupObject {
         virtual void unused();  /* vtable +0x8 */
         virtual void draw();    /* vtable +0xC */
     };
     if (lbl_8055E9E8 != 0) {
-        if (fn_801769F8() == 0) {
+        if (isPhysicsReady() == 0) {
             goto return_one;
         }
 
@@ -549,7 +549,7 @@ return_one:
 #pragma cplusplus reset
 
 int fn_801DF238(int eventId) {
-    extern int fn_801769F8(void);
+    extern int isPhysicsReady(void);
     extern void fn_800121A4(void);
     extern void LoadFloatOption(int, int *, float *);
     extern int lbl_804874A8[];
@@ -563,7 +563,7 @@ int fn_801DF238(int eventId) {
     register float sampled;
     int *object;
     if (lbl_8055E9E8 != 0) {
-        if (fn_801769F8() != 0) {
+        if (isPhysicsReady() != 0) {
             if (eventId == 0x58) {
                 goto handle;
             } else if (eventId < 0x58) {

@@ -743,7 +743,7 @@ void fn_8017ED00(f32 dt) {
 }
 #pragma pop
 
-extern int fn_801769F8(void);
+extern int isPhysicsReady(void);
 extern int fn_801B526C(void);
 extern int fn_801C5B60(void);
 extern void fn_802E8528(int, float, float);
@@ -756,7 +756,7 @@ extern float lbl_80561C60;
 void fn_8017F628(void *arg0) {
     /* Updates rumble/audio parameters from the object's state when active; otherwise resets them. */
     float scaleFactor = lbl_8055A334;
-    if (fn_801769F8() == 0 && fn_801B526C() == 0 && fn_801C5B60() == 0 &&
+    if (isPhysicsReady() == 0 && fn_801B526C() == 0 && fn_801C5B60() == 0 &&
         *(unsigned char *)((char *)arg0 + 0x5C) && *(unsigned char *)((char *)arg0 + 0x350)) {
         float scaledBase = *(float *)((char *)arg0 + 0x30C) * scaleFactor;
         fn_802E85AC(*(int *)((char *)arg0 + 8), *(float *)((char *)arg0 + 0x314) + scaledBase,
@@ -1052,7 +1052,7 @@ void fn_8017FF4C(f32 dt) {
     if ((u8)lbl_8055E4B8 == 0) {
         return;
     }
-    if (fn_801769F8() == 0 && fn_801B526C() == 0) {
+    if (isPhysicsReady() == 0 && fn_801B526C() == 0) {
         f32 k78;
         f32 k70;
         f32 k6C;
@@ -2099,7 +2099,7 @@ int fn_80181800(void *object) {
 
 /* Return the audio driver's flag344 control byte at offset 0x344. */
 unsigned char fn_8018184C(void *object) { return ((struct Di718 *)object)->flag344; }
-extern int fn_801769F8(void);
+extern int isPhysicsReady(void);
 extern int fn_801B526C(void);
 extern int fn_801C5B60(void);
 extern void fn_802E8528(int, float, float);

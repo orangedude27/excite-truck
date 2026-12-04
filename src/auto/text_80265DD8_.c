@@ -215,7 +215,7 @@ extern void *getDeitySlot(int);
 typedef double (*DblFn_80266388)(int, float, float);
 void fn_8026A2C8(void);
 extern void fn_80274F74(void);
-extern int fn_801769F8(void);
+extern int isPhysicsReady(void);
 struct VObj_80266388;
 typedef struct VTab_80266388 {
     void *pad[6];
@@ -628,7 +628,7 @@ void fn_80266A0C(float *fs, int unused, void *pos) {
     float q[2];
     float t9, t11, tq0, tq2;
     fn_80274F74();
-    if (fn_801769F8() == 0) {
+    if (isPhysicsReady() == 0) {
         VObj_80266388 *camobj = *(VObj_80266388 **)(*(char **)((char *)fs + 0x140) + 0x270);
         cam = camobj->vt->m18(camobj);
         t9 = fs[0x7C / 4]; t11 = fs[0x84 / 4];
@@ -1123,7 +1123,7 @@ extern void fn_80267EE0(void);
 extern int fn_801C5B68(void *, int);
 extern void fn_8026B768(int, int), fn_80268E94(void *, int), fn_8020655C(void *, int);
 extern void *getRegisteredObject(int);
-extern int fn_801769F8(void), fn_8026B734(int, float *);
+extern int isPhysicsReady(void), fn_8026B734(int, float *);
 extern float fn_801B8950(int), PSVECDotProduct(void *, void *);
 extern double fn_8002EF30(float), fabs(double);
 extern int lbl_8055E3C4;
@@ -1181,7 +1181,7 @@ void fn_802678E8(void *arg0, int arg1) {
    *(V3_80267EF8 *)((char *)arg0+0x24) = *(V3_80267EF8 *)(p+0x7c); }
  *(float *)((char *)arg0+0x30) = *(float *)(p+0xbc);
  *(float *)((char *)arg0+0x34) = fn_8002EF30(0.5f * *(float *)(p+0xbc));
- if (fn_801769F8() == 0) {
+ if (isPhysicsReady() == 0) {
    if (fn_8026B734(*(int *)(p+0x20), &frame.height)) {
      height = frame.height;
      goto set_height;
@@ -1210,7 +1210,7 @@ set_height:
  *(int *)((char *)arg0+0x68)=flags;
  if (frame.flag) *(short *)((char *)arg0+0x64)=*(short *)(p+0x1ec);
  else *(short *)((char *)arg0+0x64)=*(short *)(*(char **)(p+0x140)+0x6c);
- if (!fn_801769F8()) {
+ if (!isPhysicsReady()) {
        float *q=lbl_80499980; float dec=lbl_80563C7C, zero=lbl_80563C20;
     int n = 2;
     i = 0; do {
@@ -1822,7 +1822,7 @@ void fn_80268E94(void *arg0, int arg1) {
  float *matrix; float v[3], rot[9];
  register float strength, elapsed, phase, weight, mag, x,y,z, sn,cs,one;
  int valid, mode;
- if (fn_8026B0C0(arg1) == 0 && fn_801769F8() == 0) {
+ if (fn_8026B0C0(arg1) == 0 && isPhysicsReady() == 0) {
  int temp;
  temp = *(int *)((char *)arg0+0x10);
  mode = temp; valid = 0;
@@ -1962,7 +1962,7 @@ void fn_802693F4(char *p, unsigned char *flag, int arg) {
     *(float *)(p + 0x40) = *(float *)(p + 0xe4);
     *(float *)(p + 0x44) = *(float *)(p + 0xe8);
     *(float *)(p + 0x48) = *(float *)(p + 0xec);
-    if (fn_801769F8() == 0) {
+    if (isPhysicsReady() == 0) {
         t = lbl_80563CBC * *(float *)(*(char **)(p + 0x140) + 0x25d4);
         f3 = lbl_80563C2C;
         f3 = (f3 < t) ? f3 : t;

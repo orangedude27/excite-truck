@@ -129,7 +129,7 @@ typedef struct FadeState {
 #define FADE_MODE_DONE  3 /* faded out, request applied */
 #define sFadeState      lbl_80430558 /* the module's one FadeState */
 #define fader           (*(FadeState *)sFadeState) /* ... reached by field name */
-#define sPhysicsFlag    lbl_8055E3BD /* physics module is up (fn_801769F8); picks the fader's time base */
+#define sPhysicsFlag    lbl_8055E3BD /* physics module is up (isPhysicsReady); picks the fader's time base */
 #define sFrameCount     lbl_8055E3C4 /* global frame/tick counter */
 #define FADE_FULL       0xFF         /* alpha at the end of the ramp == fully faded */
 #define FADE_FROZEN     0xFA         /* alpha an outgoing fade is held at while the Home menu is open */
@@ -689,7 +689,7 @@ void Sound_start(void) {
 
 extern char lbl_8055E3BD;
 /* Returns the global physics flag (set when physics is set up) that gates fader/restart handling. */
-char fn_801769F8(void) {
+char isPhysicsReady(void) {
     return lbl_8055E3BD;
 }
 

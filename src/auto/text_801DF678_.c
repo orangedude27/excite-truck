@@ -429,7 +429,7 @@ extern char lbl_80339738[];
 extern int fn_801E866C(int);
 extern int fn_80179650(void);
 extern int fn_801B8570(int);
-extern int fn_801769F8(void);
+extern int isPhysicsReady(void);
 extern int fn_80161BB8(void);
 extern float fn_801E7E18(void);
 extern float fn_802C9A50(void);
@@ -467,7 +467,7 @@ extern "C" void drawWhiteoutFlash(void) {
 
     manager = gEffectManager;
     subjectIndex = fn_801E866C(0);
-    if (fn_80179650() == 1 && fn_801B8570(subjectIndex) && !fn_801769F8() && !fn_80161BB8()) {
+    if (fn_80179650() == 1 && fn_801B8570(subjectIndex) && !isPhysicsReady() && !fn_80161BB8()) {
         halfWindow = WO_DURATION / WO_DURATION_DIV;
         temp = fn_801E7E18() - *(float *)((char *)manager + subjectIndex * 0x1C + 8);
         temp = halfWindow - temp;
