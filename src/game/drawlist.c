@@ -248,7 +248,6 @@ void fn_802C83CC(void) {
         sDrawlistCallbackId = fn_8013365C((int)&lbl_8055D02C, (int)fn_802C82C0);
     }
 }
-#pragma scheduling on
 extern int fn_80133010(void);
 extern void fn_801336E0(int, void (*)(void));
 extern void fn_802C6080(void);
