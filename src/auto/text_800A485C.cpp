@@ -4627,7 +4627,7 @@ extern "C" s32 VFiPFENT_ITER_seek(void *iter, s32 grow) {
 __declspec(section ".sdata") extern const char lbl_805591F0[], lbl_805591F4[];
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" s32 fn_800AB528(register void *arg0, register void *arg1, register s32 arg2, register u8 arg3, register u8 arg4, register s32 *arg5) {
+extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, s32 *arg5) {
     extern s32 VFiPFSTR_StrCmp(void *, s32);
     extern s32 VFiPFENT_LoadLFNEntryFieldsFromBuf(void *, void *);
     extern s32 VFiPFENT_loadEntryNumericFieldsFromBuf(void *, void *);
@@ -4786,7 +4786,10 @@ loop_106_body:
     if (var_r30 != 0) {
         return var_r30;
     }
-    if (self[0x4C] != 0) {
+    if (self[0x4C] == 0) {
+        goto block_107;
+    }
+    if (1) {
         if (self[0x4C] == 0xE5) {
             ((u8 *)arg1)[0x20A] = 0;
             *(s16 *)arg1 = 0;
@@ -5472,73 +5475,84 @@ extern "C" void fn_800ACA50(s32 parserOut, s32 stateOut, s32 volume, s32 path) {
     ((PathResolveCall)fn_800ABC60)(parserOut, stateOut, volume, path, 1, 1);
 }
 
-extern "C" s32 readFatClusterSector(void *arg0, void *arg1, u32 arg2) {
-    u32 mode = *(u32 *)((u8 *)arg0 + 0x1C);
-    u32 scaled;
+/* Read the FAT sector that holds `cluster`'s entry into `page`.  The FAT type
+ * (volume+0x1C) scales the cluster into a byte offset (1.5 / 2 / 4 bytes per
+ * entry for FAT12/16/32); volume+0x20 is the sector shift and volume+0x28 the
+ * first FAT's first sector, and their sum (masked to 16 bits) is the sector the
+ * page is pointed at.  A read answered with VF_ERR_DEVICE_RETRY (0x1000)
+ * consults the volume's retry handler (volume+0x1FC0, given the device error
+ * stored at volume+0x1F84): 0 re-reads the same sector, 1 steps to the next FAT
+ * copy (volume+0xC sectors ahead) while retries remain (volume+0x22, seeded from
+ * the flags at volume+0x18), anything else gives up.  Any other nonzero result
+ * is returned; 0 means the sector is in the page. */
+extern "C" s32 readFatClusterSector(void *volume, void *page, u32 cluster) {
+    u32 fatType = *(u32 *)((u8 *)volume + 0x1C);
+    u32 entryOffset;   /* byte offset of the cluster's FAT entry */
     s32 result;
-    u32 retries;
+    u32 retryCount;
     u16 flags;
-    u8 shift;
+    u8 sectorShift;
 
-    /* Compute a transfer/window size from mode, issue request via fn_800B5260, retrying via callback/offset rules. */
-    switch (mode) {
-    case 0:
-        scaled = (arg2 + (arg2 >> 1)) & 0xFFFF;
+    switch (fatType) {
+    case 0:  /* FAT12: three halves of a byte per entry */
+        entryOffset = (cluster + (cluster >> 1)) & 0xFFFF;
         break;
-    case 1:
-        scaled = arg2 << 1;
+    case 1:  /* FAT16: two bytes per entry */
+        entryOffset = cluster << 1;
         break;
-    case 2:
-        scaled = arg2 << 2;
+    case 2:  /* FAT32: four bytes per entry */
+        entryOffset = cluster << 2;
         break;
     default:
-        return 0xF;
+        return 0xF;    /* not a FAT volume */
     }
 
-    shift = *(u8 *)((u8 *)arg0 + 0x20);
-    retries = 1;
-    *(u32 *)((u8 *)arg1 + 0x18) =
-        (*(u32 *)((u8 *)arg0 + 0x28) + (scaled >> shift)) & 0xFFFF;
+    sectorShift = *(u8 *)((u8 *)volume + 0x20);
+    retryCount = 1;
+    *(u32 *)((u8 *)page + 0x18) =
+        (*(u32 *)((u8 *)volume + 0x28) + (entryOffset >> sectorShift)) & 0xFFFF;
 
-    flags = *(u16 *)((u8 *)arg0 + 0x18);
+    flags = *(u16 *)((u8 *)volume + 0x18);
     if (flags & 0x80) {
-        retries = flags & 7;
+        retryCount = flags & 7;
     }
 
     for (;;) {
-        result = fn_800B5260(arg0,
-                             *(void **)((u8 *)arg1 + 8),
-                             *(u32 *)((u8 *)arg1 + 0x18),
+        /* fn_800B5260 is VFiPFCACHE_ReadPage (named further down): read one
+         * sector (volume+0 is the sector size) from the volume into the page. */
+        result = fn_800B5260(volume,
+                             *(void **)((u8 *)page + 8),
+                             *(u32 *)((u8 *)page + 0x18),
                              0,
-                             *(u16 *)arg0);
-        if (result == 0x1000) {
-            if (*(s32 (**)(void *))((u8 *)arg0 + 0x1FC0) != 0) {
+                             *(u16 *)volume);
+        if (result == 0x1000) {   /* VF_ERR_DEVICE_RETRY */
+            if (*(s32 (**)(void *))((u8 *)volume + 0x1FC0) != 0) {
                 s32 callbackResult =
-                    (*(s32 (**)(void *))((u8 *)arg0 + 0x1FC0))(
-                        *(void **)((u8 *)arg0 + 0x1F84));
+                    (*(s32 (**)(void *))((u8 *)volume + 0x1FC0))(
+                        *(void **)((u8 *)volume + 0x1F84));
                 if (callbackResult == 0) {
-                    goto block_21;
+                    goto keepGoing;
                 }
                 if (callbackResult != 1) {
-                    goto block_19;
+                    goto giveUp;
                 }
                 {
-                    u8 maxRetries = *((u8 *)arg0 + 0x22);
-                    if (maxRetries < 2 || retries >= maxRetries) {
-                        goto block_19;
+                    u8 maxRetries = *((u8 *)volume + 0x22);
+                    if (maxRetries < 2 || retryCount >= maxRetries) {
+                        goto giveUp;
                     }
                 }
-                retries++;
-                *(u32 *)((u8 *)arg1 + 0x18) +=
-                    *(u32 *)((u8 *)arg0 + 0xC);
-                goto block_21;
+                retryCount++;
+                *(u32 *)((u8 *)page + 0x18) +=
+                    *(u32 *)((u8 *)volume + 0xC);   /* next FAT copy */
+                goto keepGoing;
             }
         }
-block_19:
+giveUp:
         if (result != 0) {
             return result;
         }
-block_21:
+keepGoing:
         if (result == 0) {
             return result;
         }
