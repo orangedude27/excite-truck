@@ -89,24 +89,26 @@ extern float PSVECDotProduct(float *, float *);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-int fn_802CCD0C(void * const arg0, void * const arg1) {
-    int x = getTextureSlotFilter(*(int *)((char *)arg0 + 0x10));
-    int y = getTextureSlotFilter(*(int *)((char *)arg1 + 0x10));
+int fn_802CCD0C(const void *arg0, const void *arg1) {
+    register char *a = (char *)arg0;
+    char *b = (char *)arg1;
+    int x = fn_802CAFC8(*(int *)(a + 0x10));
+    int y = fn_802CAFC8(*(int *)(b + 0x10));
     if (x != y) {
         return x - y;
     }
-    x = TextureSlot_getWrapMode(*(int *)((char *)arg0 + 0x10));
-    y = TextureSlot_getWrapMode(*(int *)((char *)arg1 + 0x10));
+    x = fn_802CAFF0(*(int *)(a + 0x10));
+    y = fn_802CAFF0(*(int *)(b + 0x10));
     if (x != y) {
         return x - y;
     }
-    if (*(int *)((char *)arg0 + 0x10) == -1) {
+    if (*(int *)(a + 0x10) == -1) {
         return 1;
     }
-    if (*(int *)((char *)arg1 + 0x10) == -1) {
+    if (*(int *)(b + 0x10) == -1) {
         return -1;
     }
-    return stricmp((char *)arg0, (char *)arg1);
+    return stricmp(a, b);
 }
 #pragma pop
 
@@ -739,197 +741,235 @@ void fn_802CE2C0(int *, int);
 void fn_802CE2D8(int *, int);
 void fn_802CE2F0(int *, int);
 #pragma scheduling on
-void fn_802CDDC8(void *arg0, int arg1) {
-    volatile unsigned char *base = (volatile unsigned char *)arg0;
-    volatile unsigned char *rec;
-    unsigned char a10, a6, a2, a8, a4, a0, a1, a3, a5, a7, a9, a11;
-    unsigned char t;
-    int i;
-    int index;
-    int offset;
-    {
-        a0 = base[0];
-        a1 = base[3];
-        a2 = base[1];
-        a3 = base[2];
-        a4 = base[4];
-        a5 = base[7];
-        a6 = base[5];
-        a7 = base[6];
-        a8 = base[8];
-        a9 = base[0xB];
-        a10 = base[9];
-        a11 = base[0xA];
-        base[0] = a1; base[3] = a0; base[1] = a3; base[2] = a2;
-        base[4] = a5; base[7] = a4; base[5] = a7; base[6] = a6;
-        base[8] = a9; base[0xB] = a8; base[9] = a11; base[0xA] = a10;
-    }
-        t = base[0x10];
-        base[0x10] = base[0x13];
-        base[0x13] = t;
-        t = base[0x11];
-        base[0x11] = base[0x12];
-        base[0x12] = t;
-        t = base[0x14];
-        base[0x14] = base[0x17];
-        base[0x17] = t;
-        t = base[0x15];
-        base[0x15] = base[0x16];
-        base[0x16] = t;
-        t = base[0x18];
-        base[0x18] = base[0x1b];
-        base[0x1b] = t;
-        t = base[0x19];
-        base[0x19] = base[0x1a];
-        base[0x1a] = t;
-        t = base[0x1c];
-        base[0x1c] = base[0x1f];
-        base[0x1f] = t;
-        t = base[0x1d];
-        base[0x1d] = base[0x1e];
-        base[0x1e] = t;
-        t = base[0x20];
-        base[0x20] = base[0x23];
-        base[0x23] = t;
-        t = base[0x21];
-        base[0x21] = base[0x22];
-        base[0x22] = t;
-        t = base[0x24];
-        base[0x24] = base[0x27];
-        base[0x27] = t;
-        t = base[0x25];
-        base[0x25] = base[0x26];
-        base[0x26] = t;
-        t = base[0x28];
-        base[0x28] = base[0x2b];
-        base[0x2b] = t;
-        t = base[0x29];
-        base[0x29] = base[0x2a];
-        base[0x2a] = t;
-        t = base[0x2c];
-        base[0x2c] = base[0x2f];
-        base[0x2f] = t;
-        t = base[0x2d];
-        base[0x2d] = base[0x2e];
-        base[0x2e] = t;
-        t = base[0x30];
-        base[0x30] = base[0x33];
-        base[0x33] = t;
-        t = base[0x31];
-        base[0x31] = base[0x32];
-        base[0x32] = t;
-        t = base[0x34];
-        base[0x34] = base[0x37];
-        base[0x37] = t;
-        t = base[0x35];
-        base[0x35] = base[0x36];
-        base[0x36] = t;
-    rec = base + 0x38;
-    for (i = 4; i != 0; --i) {
-        t = rec[0x0];
-        rec[0x0] = rec[0x3];
-        rec[0x3] = t;
-        t = rec[0x1];
-        rec[0x1] = rec[0x2];
-        rec[0x2] = t;
-        t = rec[0x4];
-        rec[0x4] = rec[0x7];
-        rec[0x7] = t;
-        t = rec[0x5];
-        rec[0x5] = rec[0x6];
-        rec[0x6] = t;
-        t = rec[0x8];
-        rec[0x8] = rec[0xb];
-        rec[0xb] = t;
-        t = rec[0x9];
-        rec[0x9] = rec[0xa];
-        rec[0xa] = t;
-        t = rec[0xc];
-        rec[0xc] = rec[0xf];
-        rec[0xf] = t;
-        t = rec[0xd];
-        rec[0xd] = rec[0xe];
-        rec[0xe] = t;
-        t = rec[0x10];
-        rec[0x10] = rec[0x13];
-        rec[0x13] = t;
-        t = rec[0x11];
-        rec[0x11] = rec[0x12];
-        rec[0x12] = t;
-        rec += 0x14;
-    }
-    t = base[0x88]; base[0x88] = base[0x8b]; base[0x8b] = t;
-    t = base[0x89]; base[0x89] = base[0x8a]; base[0x8a] = t;
-    t = base[0x8c]; base[0x8c] = base[0x8f]; base[0x8f] = t;
-    t = base[0x8d]; base[0x8d] = base[0x8e]; base[0x8e] = t;
-    t = base[0x90]; base[0x90] = base[0x93]; base[0x93] = t;
-    t = base[0x91]; base[0x91] = base[0x92]; base[0x92] = t;
-    mlistRelocatePointer((int *)(base + 0x14), arg1);
-    mlistRelocatePointer1C((int *)(base + 0x1C), arg1);
-    fn_802CE290((int *)(base + 0x24), arg1);
-    fn_802CE2A8((int *)(base + 0x2C), arg1);
-    index = 0;
-    offset = 0;
-    while (index < *(volatile int *)(base + 0x28)) {
-        rec = *(volatile unsigned char **)(base + 0x2C) + offset;
-        t = rec[0x0];
-        rec[0x0] = rec[0x1];
-        rec[0x1] = t;
-        t = rec[0x2];
-        rec[0x2] = rec[0x3];
-        rec[0x3] = t;
-        t = rec[0x4];
-        rec[0x4] = rec[0x5];
-        rec[0x5] = t;
-        t = rec[0x6];
-        rec[0x6] = rec[0x7];
-        rec[0x7] = t;
-        t = rec[0x8];
-        rec[0x8] = rec[0xb];
-        rec[0xb] = t;
-        t = rec[0x9];
-        rec[0x9] = rec[0xa];
-        rec[0xa] = t;
-        fn_802CE2C0((int *)(rec + 8), arg1);
-        offset += 0xC;
-        index++;
-    }
-    fn_802CE2D8((int *)(base + 0x34), arg1);
-    index = 0;
-    offset = 0;
-    while (index < *(volatile int *)(base + 0x30)) {
-        rec = *(volatile unsigned char **)(base + 0x34) + offset;
-        t = rec[0x14];
-        rec[0x14] = rec[0x17];
-        rec[0x17] = t;
-        t = rec[0x15];
-        rec[0x15] = rec[0x16];
-        rec[0x16] = t;
-        t = rec[0x18];
-        rec[0x18] = rec[0x1b];
-        rec[0x1b] = t;
-        t = rec[0x19];
-        rec[0x19] = rec[0x1a];
-        rec[0x1a] = t;
-        *(volatile int *)(rec + 0x10) = -2;
-        offset += 0x1C;
-        index++;
-    }
-    fn_802CE2F0((int *)(base + 0x90), arg1);
-    index = 0;
-    offset = 0;
-    while (index < *(volatile int *)(base + 0x88)) {
-        rec = *(volatile unsigned char **)(base + 0x90) + offset;
-        t = rec[0x0];
-        rec[0x0] = rec[0x3];
-        rec[0x3] = t;
-        t = rec[0x1];
-        rec[0x1] = rec[0x2];
-        rec[0x2] = t;
-        offset += 4;
-        index++;
-    }
-    *(volatile int *)(base + 8) |= 1;
+void fn_802CDDC8(void *arg0, int arg1)
+{
+  volatile unsigned char *base = (unsigned char *) arg0;
+  volatile unsigned char *rec;
+  unsigned char t_1;
+  unsigned char t_2;
+  unsigned char t_3;
+  unsigned char t_4;
+  unsigned char t_5;
+  unsigned char t_6;
+  unsigned char t_7;
+  unsigned char t_8;
+  unsigned char t_9;
+  unsigned char t_10;
+  unsigned char t_11;
+  unsigned char t_12;
+  unsigned char t_13;
+  unsigned char t_14;
+  unsigned char t_15;
+  unsigned char t_16;
+  unsigned char t_17;
+  unsigned char t_18;
+  unsigned char t_19;
+  unsigned char t_20;
+  unsigned char t_21;
+  unsigned char t_22;
+  unsigned char t_23;
+  unsigned char t_24;
+  unsigned char t_25;
+  unsigned char t_26;
+  unsigned char t_27;
+  unsigned char t_28;
+  unsigned char t_29;
+  unsigned char t_30;
+  int i;
+  int index;
+  int offset;
+    int __repair_offset_1;
+  {
+    long long a0 = base[0];
+    unsigned char a1 = base[3];
+    unsigned char a2 = base[1];
+    unsigned char a3 = base[2];
+    unsigned char a4 = base[4];
+    unsigned char a5 = base[7];
+    unsigned char a6 = base[5];
+    unsigned char a7 = base[6];
+    unsigned char a8 = base[8];
+    unsigned char a9 = base[0xB];
+    unsigned char a10 = base[9];
+    unsigned char a11 = base[0xA];
+    base[0] = a1; base[3] = a0; base[1] = a3; base[2] = a2;
+    base[4] = a5; base[7] = a4; base[8] = a9; base[6] = a6;
+    base[5] = a7; base[0xB] = a8; base[9] = a11; base[0xA] = a10;
+  }
+  t_1 = base[0x10];
+  base[0x10] = base[0x13];
+  base[0x13] = t_1;
+  t_2 = base[0x11];
+  base[0x11] = base[0x12];
+  base[0x12] = t_2;
+  t_3 = base[0x14];
+  base[0x14] = base[0x17];
+  base[0x17] = t_3;
+  t_4 = base[0x15];
+  base[0x15] = base[0x16];
+  base[0x16] = t_4;
+  t_5 = base[0x18];
+  base[0x18] = base[0x1b];
+  base[0x1b] = t_5;
+  t_6 = base[0x19];
+  base[0x19] = base[0x1a];
+  base[0x1a] = t_6;
+  t_7 = base[0x1c];
+  base[0x1c] = base[0x1f];
+  base[0x1f] = t_7;
+  t_8 = base[0x1d];
+  base[0x1d] = base[0x1e];
+  base[0x1e] = t_8;
+  t_9 = base[0x20];
+  base[0x20] = base[0x23];
+  base[0x23] = t_9;
+  t_10 = base[0x21];
+  base[0x21] = base[0x22];
+  base[0x22] = t_10;
+  t_11 = base[0x24];
+  base[0x24] = base[0x27];
+  base[0x27] = t_11;
+  t_12 = base[0x25];
+  base[0x25] = base[0x26];
+  base[0x26] = t_12;
+  t_13 = base[0x28];
+  base[0x28] = base[0x2b];
+  base[0x2b] = t_13;
+  t_14 = base[0x29];
+  base[0x29] = base[0x2a];
+  base[0x2a] = t_14;
+  t_15 = base[0x2c];
+  base[0x2c] = base[0x2f];
+  base[0x2f] = t_15;
+  t_16 = base[0x2d];
+  base[0x2d] = base[0x2e];
+  base[0x2e] = t_16;
+  t_17 = base[0x30];
+  base[0x30] = base[0x33];
+  base[0x33] = t_17;
+  t_18 = base[0x31];
+  base[0x31] = base[0x32];
+  base[0x32] = t_18;
+  t_19 = base[0x34];
+  base[0x34] = base[0x37];
+  base[0x37] = t_19;
+  t_20 = base[0x35];
+  base[0x35] = base[0x36];
+  base[0x36] = t_20;
+  rec = base + 0x38;
+  for (i = 4; i != 0; --i)
+  {
+    t_21 = rec[0x0];
+    rec[0x0] = rec[0x3];
+    rec[0x3] = t_21;
+    t_20 = rec[0x1];
+    rec[0x1] = rec[0x2];
+    rec[0x2] = t_20;
+    t_20 = rec[0x4];
+    rec[0x4] = rec[0x7];
+    rec[0x7] = t_20;
+    t_20 = rec[0x5];
+    rec[0x5] = rec[0x6];
+    rec[0x6] = t_20;
+    t_20 = rec[0x8];
+    rec[0x8] = rec[0xb];
+    rec[0xb] = t_20;
+    t_20 = rec[0x9];
+    rec[0x9] = rec[0xa];
+    rec[0xa] = t_20;
+    t_20 = rec[0xc];
+    rec[0xc] = rec[0xf];
+    rec[0xf] = t_20;
+    t_20 = rec[0xd];
+    rec[0xd] = rec[0xe];
+    rec[0xe] = t_20;
+    t_20 = rec[0x10];
+    rec[0x10] = rec[0x13];
+    rec[0x13] = t_20;
+    t_20 = rec[0x11];
+    rec[0x11] = rec[0x12];
+    rec[0x12] = t_20;
+    rec += 0x14;
+  }
+
+  t_22 = base[0x88]; base[0x88] = base[0x8b]; base[0x8b] = t_22;
+  t_23 = base[0x89]; base[0x89] = base[0x8a]; base[0x8a] = t_23;
+  t_24 = base[0x8c]; base[0x8c] = base[0x8f]; base[0x8f] = t_24;
+  t_25 = base[0x8d]; base[0x8d] = base[0x8e]; base[0x8e] = t_25;
+  t_26 = base[0x90]; base[0x90] = base[0x93]; base[0x93] = t_26;
+  t_27 = base[0x91]; base[0x91] = base[0x92]; base[0x92] = t_27;
+  fn_802CE260((int *) (base + 0x14), arg1);
+  fn_802CE278((int *) (base + 0x1C), arg1);
+  fn_802CE290((int *) (base + 0x24), arg1);
+  fn_802CE2A8((int *) (base + 0x2C), arg1);
+  offset = 0;
+  index = 0;
+  while (index < (*((int *) (base + 0x28))))
+  {
+    rec = (*((unsigned char **) (base + 0x2C))) + offset;
+    t_28 = rec[0x0];
+    rec[0x0] = rec[0x1];
+    rec[0x1] = t_28;
+    t_27 = rec[0x2];
+    rec[0x2] = rec[0x3];
+    rec[0x3] = t_27;
+    t_27 = rec[0x4];
+    rec[0x4] = rec[0x5];
+    rec[0x5] = t_27;
+    t_27 = rec[0x6];
+    rec[0x6] = rec[0x7];
+    rec[0x7] = t_27;
+    t_27 = rec[0x8];
+    rec[0x8] = rec[0xb];
+    rec[0xb] = t_27;
+    t_27 = rec[0x9];
+    rec[0x9] = rec[0xa];
+    rec[0xa] = t_27;
+    fn_802CE2C0((int *) (rec + 8), arg1);
+    offset += 0xC;
+    index++;
+  }
+
+  fn_802CE2D8((int *) (base + 0x34), arg1);
+  index = 0;
+  __repair_offset_1 = 0;
+  while (index < (*((int *) (base + 0x30))))
+  {
+    rec = (*((unsigned char **) (base + 0x34))) + __repair_offset_1;
+    t_29 = rec[0x14];
+    rec[0x14] = rec[0x17];
+    rec[0x17] = t_29;
+    t_27 = rec[0x15];
+    rec[0x15] = rec[0x16];
+    rec[0x16] = t_27;
+    t_27 = rec[0x18];
+    rec[0x18] = rec[0x1b];
+    rec[0x1b] = t_27;
+    t_27 = rec[0x19];
+    rec[0x19] = rec[0x1a];
+    rec[0x1a] = t_27;
+    *((int *) (rec + 0x10)) = -2;
+    __repair_offset_1 += 0x1C;
+    index++;
+  }
+
+  fn_802CE2F0((int *) (base + 0x90), arg1);
+  index = 0;
+  offset = 0;
+  while (index < (*((int *) (base + 0x88))))
+  {
+    rec = (*((unsigned char **) (base + 0x90))) + offset;
+    t_30 = ((unsigned char *) rec)[0x0];
+    rec[0x0] = ((unsigned char *) rec)[0x3];
+    rec[0x3] = t_30;
+    t_27 = ((unsigned char *) rec)[0x1];
+    rec[0x1] = ((unsigned char *) rec)[0x2];
+    rec[0x2] = t_27;
+    offset += 4;
+    index++;
+  }
+
+  *((int *) (base + 8)) |= 1;
 }
 #pragma scheduling invalid_target
 /* Relocate an embedded mlist pointer while its data is byte-swapped/converted: add delta, but leave a zero (null) field untouched. */
