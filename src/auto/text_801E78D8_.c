@@ -21,7 +21,7 @@ extern void KERNEL_GetTimeUs(void);
 extern void fn_802A4CA8(void);
 extern void fn_802C276C(void);
 extern long fn_801E866C(long);
-extern void fn_80203E88(void *, long, long);
+extern void setupCarPreviewScreen(void *, long, long);
 extern void fn_8001A1F0(void);
 extern void fn_801EA394(void);
 extern void DrawList_setViewport(long, long, long, long);
@@ -563,7 +563,7 @@ extern "C" void fn_801E8148(void) {
         carEntry = lbl_80488648[carSlot];
     else
         carEntry = 0;
-    fn_80203E88(lbl_80487D00, (long)((unsigned char *)carEntry + 0x28),
+    setupCarPreviewScreen(lbl_80487D00, (long)((unsigned char *)carEntry + 0x28),
                 ((long)lbl_8055EB2C - 1) == 0);
     fn_8001A1F0();
     fn_801EA394();

@@ -1801,7 +1801,7 @@ void CarUIModel_setupScreen(struct CarUIModelRec *model) {
      * taken from the 0x78-byte view setup: the camera table entry of
      * cameraIndex while a UI view is being drawn (sCurrentUiView), or one built
      * from the vehicle and the loaded model otherwise.  The position at +0x24
-     * of that record is handed to fn_80203E88 together with the model's world
+     * of that record is handed to setupCarPreviewScreen together with the model's world
      * matrix.  Then the four "GC: CarUIModel is clearing screen ..." debug
      * reports, each printed only the first time through, and the full-screen
      * viewport (0, 0, screen width, screen height) the car is drawn into. */
@@ -1810,7 +1810,7 @@ void CarUIModel_setupScreen(struct CarUIModelRec *model) {
     extern int sScreenWidth, sScreenHeight;
     extern void getUiCameraView(s32, void *);
     extern void buildUiViewFromVehicle(void *, int, int);
-    extern void fn_80203E88(void *, float *, int);
+    extern void setupCarPreviewScreen(void *, float *, int);
     extern void fn_802E30C8(void *, ...);
     extern void fn_802C86E8(int);
     extern void DrawList_setViewport(int, int, int, int);
@@ -1834,7 +1834,7 @@ void CarUIModel_setupScreen(struct CarUIModelRec *model) {
         frame.pos[1] = frame.view.pos[1];
         frame.pos[2] = frame.view.pos[2];
     }
-    fn_80203E88((void *)model->modelMtx, frame.pos, 0); /* the callee takes no arguments */
+    setupCarPreviewScreen((void *)model->modelMtx, frame.pos, 0); /* the callee takes no arguments */
     /* printf("%s", ...), once per message: the car preview is what clears the
      * screen here, as the text below lbl_80344A48 explains. */
     if (!sClearScreenMsgPrinted) { sClearScreenMsgPrinted = 1; fn_802E30C8(&sCarUIFormatString, strings + 0x314 /* "GC: CarUIModel is clearing screen" */); }

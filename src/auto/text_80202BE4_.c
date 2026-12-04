@@ -15,7 +15,7 @@ typedef struct {
 
 void fn_80203D84(s32* arg0);
 void fn_80203DC8(void);
-void fn_80203E88(void);
+void setupCarPreviewScreen(void);
 void fn_80203EC4(void);
 extern void fn_802CAC54(s32);
 extern void fn_802CB228(void);
@@ -668,35 +668,38 @@ void fn_80203A88(const void* arg0, s32 arg1, unk_80203A88_dest* arg2) {
 }
 #pragma push
 #pragma scheduling on
-void fn_80203B20(s32 arg0, s32 arg1, s32 arg2) {
-    u8 stack[0x60];
-
-    Texture_BindRenderTarget(lbl_8055ECFC);
-    if (lbl_8055ED08 != 0) {
-        fn_802C9294(lbl_8055ECFC, 0);
-        ((f32 *)(stack + 0x30))[9] = lbl_805630CC;
-        ((f32 *)(stack + 0x30))[10] = lbl_80563134;
-        ((f32 *)(stack + 0x30))[11] = lbl_805630CC;
-        ((f32 *)(stack + 0x30))[0] = lbl_805630D4;
-        ((f32 *)(stack + 0x30))[1] = lbl_805630CC;
-        ((f32 *)(stack + 0x30))[2] = lbl_805630CC;
-        ((f32 *)(stack + 0x30))[3] = lbl_805630CC;
-        ((f32 *)(stack + 0x30))[4] = lbl_805630CC;
-        ((f32 *)(stack + 0x30))[5] = lbl_805630D4;
-        ((f32 *)(stack + 0x30))[6] = lbl_805630CC;
-        ((f32 *)(stack + 0x30))[7] = lbl_805630F4;
-        ((f32 *)(stack + 0x30))[8] = lbl_805630CC;
-        DrawList_loadMatrix((f32 *)(stack + 0x30), lbl_805630D4, lbl_80563134, lbl_805630CC);
-        DrawList_setViewport(0, 0, 0x100, 0x100);
-        setCameraProjection(lbl_805630D4, lbl_80563138, lbl_8056313C);
-        fn_802C86E8(0xFF00FF00);
-        HomeMenu_applySavedFade(-1);
-        fn_80202F58((void *)arg1, (void *)arg0, (s32 *)stack);
-        if (fn_80202BE4() == 0 && arg2 != 0)
-            fn_80203A88((void *)arg1, arg0, (unk_80203A88_dest *)stack);
-        fn_802C9294(-1, 0);
-        lbl_8055ED08 = (u8)(((u32)__cntlzw(lbl_8055ED08) >> 5) & 1);
+void fn_80203B20(s32 arg0, s32 arg1, s32 arg2)
+{
+  u8 stack[0x60];
+  fn_802CB274(lbl_8055ECFC);
+  if (lbl_8055ED08 != 0)
+  {
+    fn_802C9294(lbl_8055ECFC, 0);
+    ((f32 *) (stack + 0x30))[9] = lbl_805630CC;
+    ((f32 *) (stack + 0x30))[10] = lbl_80563134;
+    ((f32 *) (stack + 0x30))[11] = lbl_805630CC;
+    ((f32 *) (stack + 0x30))[0] = lbl_805630D4;
+    ((f32 *) (stack + 0x30))[1] = lbl_805630CC;
+    ((f32 *) (stack + 0x30))[2] = lbl_805630CC;
+    ((f32 *) (stack + 0x30))[3] = lbl_805630CC;
+    ((f32 *) (stack + 0x30))[4] = lbl_805630CC;
+    ((f32 *) (stack + 0x30))[5] = lbl_805630D4;
+    ((f32 *) (stack + 0x30))[6] = lbl_805630CC;
+    ((f32 *) (stack + 0x30))[7] = lbl_805630F4;
+    ((f32 *) (stack + 0x30))[8] = lbl_805630CC;
+    fn_802C8638((f32 *) (stack + 0x30), lbl_805630D4, lbl_80563134, lbl_805630CC);
+    fn_802C87B4(0, 0, 0x100, 0x100);
+    fn_802C974C(lbl_805630D4, lbl_80563138, lbl_8056313C);
+    fn_802C86E8(0xFF00FF00);
+    fn_802C88BC(-1);
+    fn_80202F58((void *) arg1, (void *) arg0, (s32 *) stack);
+    if ((fn_80202BE4() == 0) && (arg2 != 0))
+    {
+      fn_80203A88((void *) arg1, arg0, (unk_80203A88_dest *) stack);
     }
+    fn_802C9294(-1, 0);
+    lbl_8055ED08 = (short) (lbl_8055ED08 == 0);
+  }
 }
 #pragma pop
 extern s32 fn_8012C33C(char *);
@@ -710,43 +713,45 @@ extern u8 lbl_8055ED08;
 #pragma push
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-void fn_80203C50(s32 arg0) {
-    char name[0x20];
-    const char *base = lbl_8033BA88;
-    const char *first = base + 0;
-    s32 i;
-    s32 count;
-    lbl_8048897C_entry *entries;
-    s32 resource;
-
-    lbl_8055ED14 = arg0;
-    lbl_8055ED18 = 1;
-    if (arg0 == 1) {
-        first = base + 0xC;
+void fn_80203C50(unsigned int arg0)
+{
+  char name[0x20];
+  const char *base = lbl_8033BA88;
+  const char *first = base + 0;
+  s32 i;
+  s32 count;
+  lbl_8048897C_entry *entries;
+  s32 resource;
+  lbl_8055ED14 = arg0;
+  lbl_8055ED18 = 1;
+  if (arg0 == 1)
+  {
+    first = base + 0xC;
+  }
+  lbl_8055ED00 = fn_802CAC28(first, 0);
+  lbl_8055ED04 = fn_802CAC28(base + 0x18, 0);
+  lbl_8055ED0C = fn_802CAC28(base + 0x24, 0);
+  for (i = 0; i < 0x5A; i++)
+  {
+    fn_801345D8(name, 0x20, base + 0x30, i);
+    if (fn_8012C33C(name) != 0)
+    {
+      resource = fn_802CAC28(name, 0);
+      count = lbl_8048897C.count;
+      entries = lbl_8048897C.ptr;
+      lbl_8048897C.count = count + 1;
+      entries[count].w0 = resource;
+      entries[count].w1 = i;
     }
-    lbl_8055ED00 = RegisterTextureByName(first, 0);
-    lbl_8055ED04 = RegisterTextureByName(base + 0x18, 0);
-    lbl_8055ED0C = RegisterTextureByName(base + 0x24, 0);
+  }
 
-    for (i = 0; i < 0x5A; i++) {
-        fn_801345D8(name, 0x20, base + 0x30, i);
-        if (fn_8012C33C(name) != 0) {
-            resource = RegisterTextureByName(name, 0);
-            count = lbl_8048897C.count;
-            entries = lbl_8048897C.ptr;
-            lbl_8048897C.count = count + 1;
-            entries[count].w0 = resource;
-            entries[count].w1 = i;
-        }
-    }
-
-    resource = fn_802CB128(0x100, 0x100, 0, 1);
-    lbl_8055ECFC = resource;
-    fn_802CAE98(resource, first);
-    fn_802CAE98(lbl_8055ED00, base + 0x3C);
-    TextureSlot_setModes(lbl_8055ECFC, 6, 0x50);
-    fn_80202BE4();
-    lbl_8055ED08 = 1;
+  resource = fn_802CB128(0x100, 0x100, 0, 1);
+  lbl_8055ECFC = resource;
+  fn_802CAE98(resource, first);
+  fn_802CAE98(lbl_8055ED00, base + 0x3C);
+  fn_802CAF1C(lbl_8055ECFC, 6, 0x50);
+  fn_80202BE4();
+  lbl_8055ED08 = 1;
 }
 #pragma pop
 /* Release a resource handle slot if it is valid and mark it as unused (-2). */
@@ -793,7 +798,7 @@ void fn_80203DC8(void) {
     resourceList->count = 0;
 }
 extern void fn_802D050C(void*);
-void fn_80203E88(void) {
+void setupCarPreviewScreen(void) {
     /* Set up the screen before drawing a UI car preview: draw the shadow/SWL map
      * for this view, bind its environment texture into GX, then restore the
      * normal draw mode. Arguments the callers pass are intentionally ignored. */
