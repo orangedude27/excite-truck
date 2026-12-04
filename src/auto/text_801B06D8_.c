@@ -1974,7 +1974,7 @@ extern "C" void fillRaceStateSnapshot(void *raceState) {
         ++deityIndex;
     }
 
-    if (fn_801E89EC() == 0) {
+    if (getRacePhase() == 0) {
         if (sDeadlineArmed != 0) {
             f32 end;
             f32 start;
