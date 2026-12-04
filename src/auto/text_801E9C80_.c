@@ -15,10 +15,7 @@ extern s32 fn_801DCE14(void *, void *, s32, s32, s32, s32);
 extern f32 PSVECDotProduct(const void *, const void *);
 extern f32 __fabsf(f32);
 extern double __fabs(double);
-#pragma push
-#pragma processor 750
 s32 fn_801E9C84(f32 *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, f32 farg0) {
-    #pragma scheduling invalid_target
     s32 original[3];
     f32 normal[3];
     f32 delta[3];
