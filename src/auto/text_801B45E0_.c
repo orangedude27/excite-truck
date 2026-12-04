@@ -250,25 +250,24 @@ int fn_801B47F0(int pool) {
 // Report the 1 MiB buffer size used by the replay/recording memory manager.
 int fn_801B4818(void) { return 0x100000; }
 
-#pragma push
-#pragma small_data off
-void fn_801B4820(int unused, int *arg0, int *arg1, unsigned int arg2) {
+#pragma scheduling 603
+void fn_801B4820(int unused, int *arg0, unsigned int *arg1, unsigned int arg2) {
     unsigned int value;
-    unsigned int limit;
-    int temp;
+    int limit;
+    int secs;
 
     value = arg2 / ((fn_801B2F24() + 1) * 0x44 + 0xC);
-    limit = 0x7E90;
-    temp = (int)value;
-    if (temp < 0x7E90) {
+    if ((int)value >= 0x7E90) {
+        limit = 0x7E90;
+    } else {
         limit = value;
     }
     *arg0 = 0x5000;
     *arg1 = 0x32;
-    Abend_Log(&lbl_80335DCC, (limit / 9) / 60, (limit / 9) % 60,
+    secs = limit / 9;
+    Abend_Log(&lbl_80335DCC, secs / 60, secs % 60,
                 (*arg1 * 0xC) >> 10, *arg0 / 1024, arg2 >> 10);
 }
-#pragma pop
 
 #pragma push
 #pragma scheduling invalid_target
