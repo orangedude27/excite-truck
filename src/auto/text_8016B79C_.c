@@ -1727,21 +1727,23 @@ void fn_8016E118(void *obj)
     }
 }
 
-void fn_8016E15C(void *arg0) {
-    f32 f = lbl_80561998;
-    int off;
-    int i;
-    *(u8 *)((u8 *)arg0 + 9) = 0;
-    i = 0;
-    off = 0;
-    *(f32 *)((u8 *)arg0 + 0xC) = f;
-    *(s32 *)((u8 *)arg0 + 0x10) = 0;
-    while (i < *(int *)(*(char **)((u8 *)arg0 + 4) + 4)) {
-        unsigned char *base = *(unsigned char **)*(char **)((u8 *)arg0 + 4);
-        i++;
-        base[off + 0x30] = 0;
-        off += 0x38;
-    }
+void fn_8016E15C(const void *arg0)
+{
+  f32 f = lbl_80561998;
+  unsigned int off;
+  int i;
+  *((u8 *) (((u8 *) arg0) + 9)) = 0;
+  i = 0;
+  off = 0;
+  *((f32 *) (((u8 *) arg0) + 0xC)) = f;
+  *((s32 *) (((u8 *) arg0) + 0x10)) = 0;
+  while (i < (*((int *) ((*((char **) (((u8 *) arg0) + 4))) + 4))))
+  {
+    *((unsigned char *) (((*((char **) (*((char **) (((u8 *) arg0) + 4))))) + ((((((((off & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu)) + 0x30)) = 0;
+    off += 0x38;
+    i++;
+  }
+
 }
 /* Address of the index-th 0x14-byte element in the array whose base pointer is *basePtr. */
 s32 fn_8016E1A4(s32 *basePtr, s32 index) {
