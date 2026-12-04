@@ -97,7 +97,7 @@ u32 fn_80202BE4(void) {
     return (u32)((2 - lbl_8055ED14) | (lbl_8055ED14 - 2)) >> 0x1FU;
 }
 
-extern s32 kNoTexSlot, lbl_805630C0, lbl_805630C4;
+extern s32 kNoTexSlot, kBlackColor, lbl_805630C4;
 extern f32 lbl_805630C8, lbl_805630CC, lbl_805630D0, lbl_805630D4;
 extern u16 lbl_802F9D48[];
 extern void fn_802C8C04(s32);
@@ -132,7 +132,7 @@ void drawShadowMapPasses(s32 mapSlot) {
     work.pair1[1] = mapSlot;
     coefB = lbl_805630CC;
     iter = 0;
-    work.pair2[0] = *(volatile s32 *)&lbl_805630C0;
+    work.pair2[0] = *(volatile s32 *)&kBlackColor;
     coefC = lbl_805630D0;
     work.pair2[1] = *(volatile s32 *)&lbl_805630C4;
     coefD = lbl_805630D4;
