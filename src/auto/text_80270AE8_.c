@@ -1492,7 +1492,7 @@ extern int valueInWrappedRange(float, float, float, float);
    value lies in either of the slot's period-wrapped ranges. Otherwise score by the
    distance from the region's point past its radius, 1.0 inside and 1/(1+dist) beyond.
    Writes the score to *outScore and returns nonzero when the region is accepted. */
-extern "C" int scoreCameraRegion(void *regionSlot, void *subject, float *outScore, int group) {
+/* Score a camera region for a subject: reject disabled/wrong-group regions; in camera-debug mode accept via ray-hit range test; otherwise score by distance past the region radius (1.0 inside, 1/(1+dist) beyond). Returns nonzero when accepted. */ extern "C" int scoreCameraRegion(void *regionSlot, void *subject, float *outScore, int group) {
     struct CameraManager {
         virtual void slot0() = 0;
         virtual void slot1() = 0;
@@ -1500,7 +1500,7 @@ extern "C" int scoreCameraRegion(void *regionSlot, void *subject, float *outScor
         virtual void slot3() = 0;
         virtual void *getCamera() = 0;
     };
-    float cameraHeight;
+    float cameraY;
     int accepted;
 
     *outScore = 0.0f;
@@ -1511,10 +1511,10 @@ extern "C" int scoreCameraRegion(void *regionSlot, void *subject, float *outScor
         void *manager = *(void **)((char *)subject + 0x270);
         void *camera = ((CameraManager *)manager)->getCamera();
         camera = *(void **)((char *)camera + 0x2C);
-        cameraHeight = *(float *)((char *)camera + 8);
-        if (valueInWrappedRange(cameraPeriod, *(float *)((char *)regionSlot + 4), *(float *)((char *)regionSlot + 8), cameraHeight) != 0 ||
+        cameraY = *(float *)((char *)camera + 8);
+        if (valueInWrappedRange(cameraPeriod, *(float *)((char *)regionSlot + 4), *(float *)((char *)regionSlot + 8), cameraY) != 0 ||
             (*(unsigned char *)((char *)regionSlot + 0x14) != 0 &&
-             valueInWrappedRange(cameraPeriod, *(float *)((char *)regionSlot + 0xC), *(float *)((char *)regionSlot + 0x10), cameraHeight) != 0)) {
+             valueInWrappedRange(cameraPeriod, *(float *)((char *)regionSlot + 0xC), *(float *)((char *)regionSlot + 0x10), cameraY) != 0)) {
             *outScore = 1.0f;
             return 1;
         }
