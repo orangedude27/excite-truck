@@ -4,7 +4,7 @@
 typedef unsigned int size_t;
 
 // The one progress/loading message the game shows (its own name string is
-// "ProgressUpdate", lbl_802FC600). fn_80012478/fn_80012628 clear it,
+// "ProgressUpdate", lbl_802FC600). ResetProgressMessageBlock/fn_80012628 clear it,
 // PostProgressMessage starts one, fn_8001255C advances it and fn_800125D4 drops it.
 typedef struct {
     unsigned char active;     // +0x00: a message is set
@@ -65,7 +65,7 @@ void fn_800123EC(float arg0) {
 #pragma push
 #pragma scheduling on
 /* Reset the progress/update state block (lbl_80351790) to defaults and mark it active. */
-void fn_80012478(void) {
+void ResetProgressMessageBlock(void) {
     register char *progressState = lbl_80351790;
     register int zero = 0;
     progressState[0] = zero;
