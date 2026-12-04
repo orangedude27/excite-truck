@@ -4634,24 +4634,27 @@ loop_13_done:
 #pragma pop
 
 extern "C" void destroyEntrySetHolder(int, int);
-extern "C" void releaseZoneMasterResources(void *arg0) {
- class VObj { public: virtual void destroy(int); };
- /* Frees the resource at +0x140 and destroys owned objects at +0x148..+0x160. */
- int resource = *(int*)((char*)arg0+0x140);
- if(resource){destroyEntrySetHolder(resource,1);*(int*)((char*)arg0+0x140)=0;}
- VObj *object;
- object=*(VObj**)((char*)arg0+0x148);
- if(object){if(object)object->destroy(1);*(VObj**)((char*)arg0+0x148)=0;}
- object=*(VObj**)((char*)arg0+0x14C);
- if(object){if(object)object->destroy(1);*(VObj**)((char*)arg0+0x14C)=0;}
- object=*(VObj**)((char*)arg0+0x150);
- if(object){if(object)object->destroy(1);*(VObj**)((char*)arg0+0x150)=0;}
- object=*(VObj**)((char*)arg0+0x158);
- if(object){if(object)object->destroy(1);*(VObj**)((char*)arg0+0x158)=0;}
- object=*(VObj**)((char*)arg0+0x15C);
- if(object){if(object)object->destroy(1);*(VObj**)((char*)arg0+0x15C)=0;}
- object=*(VObj**)((char*)arg0+0x160);
- if(object){if(object)object->destroy(1);*(VObj**)((char*)arg0+0x160)=0;}
+extern "C" void releaseZoneMasterResources(void *zone) {
+ class SubObject { public: virtual void destroy(int); };
+ /* Releases the resource block ZoneMaster owns (the sub-object group under
+    +0x134): destroys the entry-set holder at +0x140 through destroyEntrySetHolder,
+    then destroys the six destroyable sub-objects at +0x148..+0x160 (the word at
+    +0x154 is a flag, not a pointer), nulling each slot after use. */
+ int entrySet = *(int*)((char*)zone+0x140);
+ if(entrySet){destroyEntrySetHolder(entrySet,1);*(int*)((char*)zone+0x140)=0;}
+ SubObject *sub;
+ sub=*(SubObject**)((char*)zone+0x148);
+ if(sub){if(sub)sub->destroy(1);*(SubObject**)((char*)zone+0x148)=0;}
+ sub=*(SubObject**)((char*)zone+0x14C);
+ if(sub){if(sub)sub->destroy(1);*(SubObject**)((char*)zone+0x14C)=0;}
+ sub=*(SubObject**)((char*)zone+0x150);
+ if(sub){if(sub)sub->destroy(1);*(SubObject**)((char*)zone+0x150)=0;}
+ sub=*(SubObject**)((char*)zone+0x158);
+ if(sub){if(sub)sub->destroy(1);*(SubObject**)((char*)zone+0x158)=0;}
+ sub=*(SubObject**)((char*)zone+0x15C);
+ if(sub){if(sub)sub->destroy(1);*(SubObject**)((char*)zone+0x15C)=0;}
+ sub=*(SubObject**)((char*)zone+0x160);
+ if(sub){if(sub)sub->destroy(1);*(SubObject**)((char*)zone+0x160)=0;}
 }
 
 /* Empty no-op callback stub of the zone system: virtual slot +0x14 of the
