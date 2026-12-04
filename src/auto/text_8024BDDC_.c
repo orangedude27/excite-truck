@@ -23,7 +23,7 @@ extern void DrawList_SubmitTriangles(float*, int, unsigned short*, int);
 extern void setCameraProjection(float, float, float);
 extern int RegisterTextureByName(void*, int);
 extern void fn_802CAC54(int);
-extern void fn_802E30C8(void*, ...);
+extern void Abend_Log(void*, ...);
 extern unsigned short fn_802E46F0(void);
 extern int fn_802E47B8(void);
 extern char lbl_80343E90[];
@@ -88,7 +88,7 @@ void fn_8024BE04(void) {
     unsigned short idx[6];
     float one, zero, z;
     base = lbl_80343E90;
-    fn_802E30C8(base);
+    Abend_Log(base);
     h = RegisterTextureByName(base + 0xC, 0);
     zero = lbl_8056390C;
     one = lbl_80563908;
@@ -127,10 +127,10 @@ void fn_8024BE04(void) {
         DrawList_RestoreNormalMode();
         DrawList_shutdown();
         fn_802C2B48();
-        if ((i & 0x3f) == 0) fn_802E30C8(base + 0x18, i);
+        if ((i & 0x3f) == 0) Abend_Log(base + 0x18, i);
         fn_80129AFC();
         if (fn_802E47B8() != 0 && fn_802E46F0() == 0x1b) break;
     }
     fn_802CAC54(h);
-    fn_802E30C8(base + 0x24);
+    Abend_Log(base + 0x24);
 }

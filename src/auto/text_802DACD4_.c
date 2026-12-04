@@ -11,7 +11,7 @@ int fn_801282EC(int);
 int fn_801284E8(const void *, int);
 int fn_802D8E9C(void *, void *);
 void *OSGetFontTexture(void *, int *, int *, int *, int *);
-int fn_802E30C8(const char *, ...);
+int Abend_Log(const char *, ...);
 void *memset(void *, int, unsigned int);
 extern char lbl_8034C918[];
 __declspec(section ".sdata") extern char lbl_8055D130[];
@@ -38,9 +38,9 @@ void fn_802DACD4(void) {
  }
  lbl_8055FE78=fn_801284E8((void *)message,font);
  font=OSInitFont();
- if (OSGetFontEncode()==0x120F00) fn_802E30C8(message+0xC);
+ if (OSGetFontEncode()==0x120F00) Abend_Log(message+0xC);
  if (font==0) {
-  fn_802E30C8(message+0x30);
+  Abend_Log(message+0x30);
   fn_80128658(lbl_8055FE78);
   lbl_8055FE78=0;
   return;

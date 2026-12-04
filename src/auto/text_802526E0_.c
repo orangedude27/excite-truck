@@ -23,7 +23,7 @@ void fn_80252B88(s32);
 void fn_802526E0(void *);
 void fn_801BE400(s32, void *, f32);
 void fn_80252C90(void);
-void fn_802E30C8(const char *, const char *);
+void Abend_Log(const char *, const char *);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -257,7 +257,7 @@ extern f32 lbl_805639E8;
 extern f32 lbl_8055F30C, lbl_805639CC, lbl_805639E0, lbl_805639F8;
 extern u8 lbl_8055F310;
 extern void fn_80252C90(void);
-extern void fn_802E30C8(const char *, const char *);
+extern void Abend_Log(const char *, const char *);
 extern const char lbl_803447A8[];
 extern const char lbl_8055C120;
 /* Fixed-timestep vehicle simulation state, run by fn_80252F50. */
@@ -291,7 +291,7 @@ void fn_80252F50(f32 dt) {
         if (steps > kSimMaxSteps) {
             if (!gSimTimeoutWarned) {
                 gSimTimeoutWarned = 1;
-                ((void (*)(const char *, const char *, ...))fn_802E30C8)((const char *)&kLogFormat, kSimTimeoutMsg);
+                ((void (*)(const char *, const char *, ...))Abend_Log)((const char *)&kLogFormat, kSimTimeoutMsg);
             }
             gSimTimeOwed = 0.0f;
             break;
@@ -380,4 +380,4 @@ void fn_80252B88(s32);
 void fn_802526E0(void *);
 void fn_801BE400(s32, void *, f32);
 void fn_80252C90(void);
-void fn_802E30C8(const char *, const char *);
+void Abend_Log(const char *, const char *);

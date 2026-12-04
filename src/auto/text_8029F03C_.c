@@ -37,7 +37,7 @@ extern void fn_802A0794(void *);
 extern void fn_802A042C(void *, Unk802A0794Params *);
 extern void fn_802A01C8(void *, Unk802A0794Params *);
 extern void fn_802A02F4(void *, Unk802A0794Params *);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern char lbl_803498AC[];
 extern void *fn_80131810(void *);
 extern void releaseValueFile(void *);
@@ -224,7 +224,7 @@ void fn_8029F124(void) {
 
     if (gAllowParticleAdd != 1) {
         if (gWarnCounter == 0) {
-            fn_802E30C8(gWarnParticleAddFalse);
+            Abend_Log(gWarnParticleAddFalse);
         }
         gWarnCounter = (gWarnCounter + 1) % 5;
     }
@@ -566,14 +566,13 @@ done:
     {
         float r = lbl_805646C0 * v2copy.x;
         float g = lbl_805646C0 * v2copy.y;
-        float b = lbl_805646C0 * v2copy.z;
+        float b = v2copy.z * lbl_805646C0;
         rPart = (int)r;
-        hi = 0xFF000000 | ((rPart & 0xFF) << 16);
         gPart = (int)g;
         bPart = (int)b;
     }
-    lo = (gPart & 0xFF) << 8;
-    lo |= (unsigned char)bPart;
+    hi = 0xFF000000 | ((rPart & 0xFF) << 16);
+    lo = ((gPart & 0xFF) << 8) | (unsigned char)bPart;
     packed = lo | hi;
     *(int *)(record + 0x4C) = packed;
     *(int *)(record + 0x50) = obj->getProp(lbl_8055CB38, 1);
@@ -944,25 +943,23 @@ extern "C" void fn_802A02F4(void *arg0, Unk802A0794Params *params) {
         virtual void v3() = 0;
         virtual void call(float *, float *, short, int) = 0;
     };
-    struct Arg0 { char pad[0x70]; TargetObj *obj; float f74; };
-    Arg0 *a0 = (Arg0 *)arg0;
     Result_802A0098 out;
     float a[3];
     float b[3];
-    float a0_, a1, a2;
+    float a0, a1, a2;
     float b0, b1, b2;
     int i;
 
     fn_802A0098(&out, arg0, params);
-    out.data[4] += a0->f74;
+    out.data[4] += *(float *)((char *)arg0 + 0x74);
 
     for (i = 0; i < out.count; i++) {
         a2 = out.data[2] + fn_80287BC8(-out.data[6], out.data[6]);
         a1 = out.data[1] + fn_80287BC8(-out.data[7], out.data[7]);
-        a0_ = out.data[0] + fn_80287BC8(-out.data[6], out.data[6]);
+        a0 = out.data[0] + fn_80287BC8(-out.data[6], out.data[6]);
         a[1] = a1;
         a[2] = a2;
-        a[0] = a0_;
+        a[0] = a0;
 
         b2 = out.data[5] + fn_80287BC8(-out.data[8], out.data[8]);
         b1 = out.data[4] + fn_80287BC8(-out.data[9], out.data[9]);
@@ -971,7 +968,8 @@ extern "C" void fn_802A02F4(void *arg0, Unk802A0794Params *params) {
         b[2] = b2;
         b[0] = b0;
 
-        a0->obj->call(a, b, params->unk_0x18, -1);
+        TargetObj *obj = *(TargetObj **)((char *)arg0 + 0x70);
+        obj->call(a, b, params->unk_0x18, -1);
     }
 }
 #pragma pop
@@ -988,94 +986,72 @@ extern "C" float PSVECDotProduct(const float *, const float *);
 extern "C" int fn_801E85A4(void);
 #pragma push
 #pragma scheduling invalid_target
-void fn_802A042C(void *arg0, Unk802A0794Params *arg1)
-{
-  struct Entry
-  {
-    unsigned int words[12];
-  };
-  struct Entry copy;
-  float bias;
-  float scale;
-  float upper;
-  float lower;
-  struct Fn8029Vec point;
-  struct Fn8029Vec delta;
-  void *obj;
-  int i;
-  float radius2;
-  Unk802A0794Params *pos;
-  lower = lbl_805646BC;
-  obj = arg0;
-  upper = lbl_805646B4;
-  pos = arg1;
-  scale = lbl_805646C0;
-  bias = lbl_805646C8;
-  i = 0;
-  goto test;
-  body:
-  {
-    float dot;
-    struct Entry *entry = (struct Entry *) fn_801E8718(i);
-    float radius;
-    copy = *entry;
-    point.x = pos->values[0] + (*((float *) (((char *) obj) + 0x30)));
-    point.y = pos->values[1] + (*((float *) (((char *) obj) + 0x34)));
-    point.z = pos->values[2] + (*((float *) (((char *) obj) + 0x38)));
-    radius = *((float *) (((char *) obj) + 0x44));
-    radius2 = radius * radius;
-    delta.x = point.x - (*((float *) (&copy.words[9])));
-    delta.y = point.y - (*((float *) (&copy.words[10])));
-    delta.z = point.z - (*((float *) (&copy.words[11])));
-    dot = PSVECDotProduct((const float *) (&delta), (const float *) (&delta));
-    if (dot < radius2)
+void fn_802A042C(void *arg0, Unk802A0794Params *arg1) {
+    struct Entry { unsigned int words[12]; };
+    struct Entry copy;
+    float bias, scale, upper, lower;
+    struct Fn8029Vec point;
+    struct Fn8029Vec delta;
+    void *obj;
+    int i;
+    float radius2;
+    Unk802A0794Params *pos;
+
+    lower = lbl_805646BC;
+    obj = arg0;
+    upper = lbl_805646B4;
+    pos = arg1;
+    scale = lbl_805646C0;
+    bias = lbl_805646C8;
+    i = 0;
+
+    goto test;
+body:
     {
-      float base;
-      float amount = dot / radius2;
-      register float next;
-      int clamped;
-      int alpha;
-      unsigned int *colors;
-      unsigned int old;
-      unsigned int objectColor;
-      long output;
-      if (lower < amount)
-      {
-        amount = lower;
-      }
-      amount = (amount > upper) ? (amount) : (upper);
-      base = scale * (*((float *) (((char *) obj) + 0x48)));
-      next = base + (amount * (upper - base));
-      if (next < upper)
-      {
-        next = next - bias;
-      }
-      else
-      {
-        next = bias + next;
-      }
-      colors = (unsigned int *) lbl_8055F820;
-      old = colors[i];
-      alpha = ((int) (old >> 24)) + ((int) next);
-      alpha = alpha & (((-alpha) & (~alpha)) >> 31);
-      clamped = 255;
-      if (255 > alpha)
-      {
-        clamped = alpha;
-      }
-      objectColor = *((unsigned int *) (((char *) obj) + 0x4C));
-      output = ((objectColor & 0x00FF0000) | (((unsigned int) clamped) << 24)) | (objectColor & 0x0000FFFF);
-      colors[i] = output;
+        float dot;
+        struct Entry *entry = (struct Entry *)fn_801E8718(i);
+        float radius;
+        copy = *entry;
+        point.x = pos->values[0] + *(float *)((char *)obj + 0x30);
+        point.y = pos->values[1] + *(float *)((char *)obj + 0x34);
+        point.z = pos->values[2] + *(float *)((char *)obj + 0x38);
+        radius = *(float *)((char *)obj + 0x44);
+        radius2 = radius * radius;
+        delta.x = point.x - *(float *)&copy.words[9];
+        delta.y = point.y - *(float *)&copy.words[10];
+        delta.z = point.z - *(float *)&copy.words[11];
+        dot = PSVECDotProduct((const float *)&delta, (const float *)&delta);
+        if (dot < radius2) {
+            float base;
+            float amount = dot / radius2;
+            register float next;
+            int clamped;
+            int alpha;
+            unsigned int *colors;
+            unsigned int old;
+            unsigned int objectColor;
+            long output;
+            if (lower < amount) amount = lower;
+            amount = (amount > upper) ? amount : upper;
+            base = scale * *(float *)((char *)obj + 0x48);
+            next = base + amount * (upper - base);
+            if (next < upper) next = next - bias;
+            else next = bias + next;
+            colors = (unsigned int *)lbl_8055F820;
+            old = colors[i];
+            alpha = (int)next + (int)(old >> 24);
+            old = ((-alpha & ~alpha) >> 31); alpha = alpha & old;
+            clamped = 255;
+            if (255 > alpha) clamped = alpha;
+            objectColor = *(unsigned int *)((char *)obj + 0x4C);
+            output = (objectColor & 0x00FF0000) | ((unsigned int)clamped << 24) | (objectColor & 0x0000FFFF);
+            colors[i] = output;
+        }
+        i++;
     }
-    i++;
-  }
-
-  test:
-  if (i < fn_801E85A4())
-  {
-    goto body;
-  }
-
+test:
+    if (i < fn_801E85A4())
+        goto body;
 }
 #pragma pop
 
@@ -1169,7 +1145,7 @@ void fn_802A0794(void *request) {
         if (pEffect[0x6C] != 0)
             fn_802A02F4(pEffect, &params);
     } else {
-        fn_802E30C8(lbl_803498AC, params.unk_0x1C);
+        Abend_Log(lbl_803498AC, params.unk_0x1C);
     }
     *(short *)((char *)request + 0x2C) = params.unk_0x18;
 }

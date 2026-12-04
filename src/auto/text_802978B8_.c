@@ -16,7 +16,7 @@ extern void *fn_801E87A8(void);
 extern void fn_802979A4(void);
 extern void fn_80297AFC(void);
 extern void fn_802C9CE0(void);
-extern void fn_802E30C8(void *, ...);
+extern void Abend_Log(void *, ...);
 
 #define gStaticShadowRecords lbl_8055F7A8 /* the "static shadows" heap block */
 #define gStaticShadowCount   lbl_8055F7AC /* entries in use, of the 0x80 allocated */
@@ -82,7 +82,7 @@ void fn_8029790C(void) {
         fn_802C9CE0();
     } else if (shadowVolumeFailLogged == 0) {
         shadowVolumeFailLogged = 1;
-        fn_802E30C8(&printfFormatString, shadowVolumeFailMessage);
+        Abend_Log(&printfFormatString, shadowVolumeFailMessage);
     }
 #undef shadowVolumeFailMessage
 #undef printfFormatString

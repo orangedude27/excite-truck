@@ -1,7 +1,7 @@
 #include "include/MSL/stddef.h"
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 extern float lbl_80563490;
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 struct Rec80216 { int w[12]; float f[3]; };
 struct Pair80216 { unsigned int a, b; };
 #define CPYREC80216(DD, SS, SF) \
@@ -166,7 +166,7 @@ void *fn_80216D40(void *arg0, char *arg1, int arg2, int arg3, int arg4, int arg5
             if (fn_8012C33C(arg1) != 0) {
                 *(int *)(obj + 8) = gxGetImageArt(arg1);
             } else {
-                fn_802E30C8(lbl_8033D808, arg1);
+                Abend_Log(lbl_8033D808, arg1);
             }
         } else if (stricmp(arg1, lbl_8055B870) == 0) {
             *(char *)(obj + 0xDE4) = 1;
@@ -651,9 +651,9 @@ check:
     return;
 error:
     {
-        extern void fn_802E30C8(const char *, ...);
+        extern void Abend_Log(const char *, ...);
         extern char lbl_8033D824[];
-        fn_802E30C8(lbl_8033D824); /* "Couldn't find widget." */
+        Abend_Log(lbl_8033D824); /* "Couldn't find widget." */
     }
 }
 #pragma cplusplus reset
@@ -1002,10 +1002,10 @@ void fn_802180E0(void *menu, int index) {
     /* Sets the current menu selection to the key of the (key,value) pair at
      * `index` in the sorted table at +0x4A0 (count at +0x494); logs and returns
      * if the index is out of range. */
-    extern void fn_802E30C8(const char *, ...);
+    extern void Abend_Log(const char *, ...);
     extern char lbl_8033D83C[];
     if (index < 0 || index >= *(int *)((char *)menu + 0x494)) {
-        fn_802E30C8(lbl_8033D83C, index, *(int *)((char *)menu + 0x494));
+        Abend_Log(lbl_8033D83C, index, *(int *)((char *)menu + 0x494));
         return;
     }
     *(int *)((char *)menu + 0x498) = *(int *)((char *)menu + 0x4A0 + index * 8);
@@ -1015,7 +1015,7 @@ void fn_802180E0(void *menu, int index) {
  * starting at +0x4A0 (count at +0x494); logs and returns 0 if not found. */
 int fn_80218120(void *arg0) {
     extern char lbl_8033D860[];
-    extern void fn_802E30C8(const char *, ...);
+    extern void Abend_Log(const char *, ...);
     char *base = (char *)arg0;
     char *entry = (char *)arg0;
     int i;
@@ -1023,7 +1023,7 @@ int fn_80218120(void *arg0) {
     for (i = 0; i < count; entry += 8, i++) {
         if (*(int *)(base + 0x498) == *(int *)(entry + 0x4A0)) return i;
     }
-    fn_802E30C8(lbl_8033D860);
+    Abend_Log(lbl_8033D860);
     return 0;
 }
 

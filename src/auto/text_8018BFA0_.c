@@ -1064,7 +1064,7 @@ int fn_8018A174(void *);                        /* extern */
 void fn_8018F76C(void *, int);                   /* extern */
 int fn_801B8610(int, int);                      /* extern */
 void fn_801BF2A4(void *, int, float *, void *, void *, int, void *, float, float, float); /* extern */
-void fn_802E30C8(void *, int);                   /* extern */
+void Abend_Log(void *, int);                   /* extern */
 extern float lbl_80558DC4;
 extern float lbl_8055A460;
 extern float lbl_80561F98;
@@ -1731,7 +1731,7 @@ loop_80:
                                         fn_8018F76C(arg0, var_r4_2);
                                     }
                                 }
-                                fn_802E30C8((char *)&lbl_80332758 + 0x6B8, M2C_FIELD(arg0, int *, 0x1EC));
+                                Abend_Log((char *)&lbl_80332758 + 0x6B8, M2C_FIELD(arg0, int *, 0x1EC));
                                 var_r17_2 = 1;
                                 fn_801B8610(M2C_FIELD(arg0, int *, 0x1EC), arg4);
                             }
@@ -1739,7 +1739,7 @@ loop_80:
                     } else if (temp_r0_2 >= 9) {
                         temp_r3_10 = M2C_FIELD(arg0, void ***, 0x270);
                         if (M2C_FIELD(*temp_r3_10, int (**)(void **), 0x38)(temp_r3_10) == 0) {
-                            fn_802E30C8((char *)&lbl_80332758 + 0x6CC, M2C_FIELD(arg0, int *, 0x1EC));
+                            Abend_Log((char *)&lbl_80332758 + 0x6CC, M2C_FIELD(arg0, int *, 0x1EC));
                             var_r17_2 = 1;
                         }
                     }
@@ -1805,8 +1805,9 @@ extern float lbl_80562038;
 extern float lbl_8056203C;
 extern float lbl_80562040;
 #pragma scheduling invalid_target
-void fn_8018F538(unsigned char *arg0, unsigned char *arg1) {
-    struct P { unsigned char *src; unsigned char *dst; int i; } p;
+void fn_8018F538(void *arg0, void *arg1) {
+    unsigned char *src;
+    unsigned char *dst;
     register float bias;
     register float scale;
     register float upper;
@@ -1817,60 +1818,61 @@ void fn_8018F538(unsigned char *arg0, unsigned char *arg1) {
     float first;
     float second;
     int word;
+    int i;
 
-    p.src = arg0;
+    src = (unsigned char *)arg0;
     lower = *(volatile float *)&lbl_80561F88;
-    p.dst = arg1;
-    first = *(float *)(p.src + 0x2690);
+    dst = (unsigned char *)arg1;
+    first = *(float *)(src + 0x2690);
     upper = *(volatile float *)&lbl_80561F74;
-    p.i = 0;
-    *(float *)(p.dst + 0x290) = first;
+    i = 0;
+    *(float *)(dst + 0x290) = first;
     origin = *(volatile float *)&lbl_8056203C;
-    second = *(float *)(p.src + 0x2698);
+    second = *(float *)(src + 0x2698);
     divisor = *(volatile float *)&lbl_80562040;
-    *(float *)(p.dst + 0x294) = second;
+    *(float *)(dst + 0x294) = second;
     scale = *(volatile float *)&lbl_80562038;
-    word = *(volatile int *)(p.src + 0x268C);
+    word = *(volatile int *)(src + 0x268C);
     bias = *(volatile float *)&lbl_80561F8C;
-    *(int *)(p.dst + 0x298) = word;
+    *(int *)(dst + 0x298) = word;
 
-    while (p.i < *(int *)(arg0 + 0x5F8)) {
-        v = (*(float *)(p.src + 0x5FC) - origin) / divisor;
+    while (i < *(int *)((unsigned char *)arg0 + 0x5F8)) {
+        v = (*(float *)(src + 0x5FC) - origin) / divisor;
         v = (lower < v) ? lower : v;
         v = (v > upper) ? v : upper;
-        p.dst[0] = (unsigned char)(int)(bias + (upper + v * scale));
-        v = (*(float *)(p.src + 0x600) - origin) / divisor;
+        dst[0] = (unsigned char)(int)(bias + (upper + v * scale));
+        v = (*(float *)(src + 0x600) - origin) / divisor;
         v = (lower < v) ? lower : v;
         v = (v > upper) ? v : upper;
-        p.dst[1] = (unsigned char)(int)(bias + (upper + v * scale));
-        v = (*(float *)(p.src + 0x604) - origin) / divisor;
+        dst[1] = (unsigned char)(int)(bias + (upper + v * scale));
+        v = (*(float *)(src + 0x604) - origin) / divisor;
         v = (lower < v) ? lower : v;
         v = (v > upper) ? v : upper;
-        p.dst[2] = (unsigned char)(int)(bias + (upper + v * scale));
-        p.src += 0xC;
-        p.dst += 4;
-        p.i++;
+        dst[2] = (unsigned char)(int)(bias + (upper + v * scale));
+        src += 0xC;
+        dst += 4;
+        i++;
     }
 
-    p.dst = arg1;
-    *(unsigned char *)(p.dst + 0x2A0) = *(int *)(arg0 + 0x15A8);
-    *(unsigned char *)(p.dst + 0x2A1) = *(int *)(arg0 + 0x1628);
-    *(unsigned char *)(p.dst + 0x2A2) = *(int *)(arg0 + 0x16A8);
-    *(unsigned char *)(p.dst + 0x2A3) = *(int *)(arg0 + 0x1728);
-    *(unsigned char *)(p.dst + 0x2A4) = *(int *)(arg0 + 0x17A8);
-    *(unsigned char *)(p.dst + 0x2A5) = *(int *)(arg0 + 0x1828);
-    *(unsigned char *)(p.dst + 0x2A6) = *(int *)(arg0 + 0x18A8);
-    *(unsigned char *)(p.dst + 0x2A7) = *(int *)(arg0 + 0x1928);
-    *(unsigned char *)(p.dst + 0x2A8) = *(int *)(arg0 + 0x19A8);
-    *(unsigned char *)(p.dst + 0x2A9) = *(int *)(arg0 + 0x1A28);
-    *(unsigned char *)(p.dst + 0x2AA) = *(int *)(arg0 + 0x1AA8);
-    *(unsigned char *)(p.dst + 0x2AB) = *(int *)(arg0 + 0x1B28);
-    *(unsigned char *)(p.dst + 0x2AC) = *(int *)(arg0 + 0x1BA8);
-    *(unsigned char *)(p.dst + 0x2AD) = *(int *)(arg0 + 0x1C28);
-    *(unsigned char *)(p.dst + 0x2AE) = *(int *)(arg0 + 0x1CA8);
-    *(unsigned char *)(p.dst + 0x2AF) = *(int *)(arg0 + 0x1D28);
-    *(unsigned char *)(p.dst + 0x2B0) = *(int *)(arg0 + 0x1DA8);
-    *(int *)(p.dst + 0x29C) = *(int *)(arg0 + 0x1E3C);
+    dst = (unsigned char *)arg1;
+    *(unsigned char *)(dst + 0x2A0) = *(int *)((unsigned char *)arg0 + 0x15A8);
+    *(unsigned char *)(dst + 0x2A1) = *(int *)((unsigned char *)arg0 + 0x1628);
+    *(unsigned char *)(dst + 0x2A2) = *(int *)((unsigned char *)arg0 + 0x16A8);
+    *(unsigned char *)(dst + 0x2A3) = *(int *)((unsigned char *)arg0 + 0x1728);
+    *(unsigned char *)(dst + 0x2A4) = *(int *)((unsigned char *)arg0 + 0x17A8);
+    *(unsigned char *)(dst + 0x2A5) = *(int *)((unsigned char *)arg0 + 0x1828);
+    *(unsigned char *)(dst + 0x2A6) = *(int *)((unsigned char *)arg0 + 0x18A8);
+    *(unsigned char *)(dst + 0x2A7) = *(int *)((unsigned char *)arg0 + 0x1928);
+    *(unsigned char *)(dst + 0x2A8) = *(int *)((unsigned char *)arg0 + 0x19A8);
+    *(unsigned char *)(dst + 0x2A9) = *(int *)((unsigned char *)arg0 + 0x1A28);
+    *(unsigned char *)(dst + 0x2AA) = *(int *)((unsigned char *)arg0 + 0x1AA8);
+    *(unsigned char *)(dst + 0x2AB) = *(int *)((unsigned char *)arg0 + 0x1B28);
+    *(unsigned char *)(dst + 0x2AC) = *(int *)((unsigned char *)arg0 + 0x1BA8);
+    *(unsigned char *)(dst + 0x2AD) = *(int *)((unsigned char *)arg0 + 0x1C28);
+    *(unsigned char *)(dst + 0x2AE) = *(int *)((unsigned char *)arg0 + 0x1CA8);
+    *(unsigned char *)(dst + 0x2AF) = *(int *)((unsigned char *)arg0 + 0x1D28);
+    *(unsigned char *)(dst + 0x2B0) = *(int *)((unsigned char *)arg0 + 0x1DA8);
+    *(int *)(dst + 0x29C) = *(int *)((unsigned char *)arg0 + 0x1E3C);
 }
 #pragma scheduling on
 void resetSceneLights(void *sceneState) {
@@ -1909,11 +1911,11 @@ void fn_8018F76C(void *arg0, int arg1) {
     char *base = (char *)arg0;
     char *state = base + arg1 * 0x74;
     struct { float tmp08; float tmp0c; void *p; float extra[7]; int itmp[4]; float out[3]; float vel[3]; float quat[4]; float mtx[9]; float pos[3]; } f;
+    int *mi;
     int *qi;
     float *qf;
-    int *mi;
     if (*(int *)(state + 0x241C) & 8)
-        ((void (*)(const char *, ...))fn_802E30C8)(lbl_80332E40, arg1, *(int *)(base + 0x1EC));
+        ((void (*)(const char *, ...))Abend_Log)(lbl_80332E40, arg1, *(int *)(base + 0x1EC));
     fn_801BEB30(*(int *)(base + 0x1EC), (int *)&f.p);
     qi = (int *)((char *)f.p + 0x70);
     f.itmp[3] = qi[3];

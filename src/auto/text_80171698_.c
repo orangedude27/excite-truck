@@ -218,7 +218,7 @@ extern "C" void *readNumberedIntPairs(void);
 extern "C" s32 fn_801D4888(void);
 extern "C" void fn_801E9DC4(void *);
 extern "C" void fn_801E9E30(void *, void *);
-extern "C" void fn_802E30C8(void *, ...);
+extern "C" void Abend_Log(void *, ...);
 extern "C" int strcmp(const char *, const char *);
 extern char lbl_80330F18[];
 extern char lbl_80330F24[];
@@ -335,7 +335,7 @@ extern "C" void fn_80171A80(void *arg0) {
         }
         i++;
     }
-    fn_802E30C8(lbl_80330F24, *(int *)((char *)arg0 + 0xC));
+    Abend_Log(lbl_80330F24, *(int *)((char *)arg0 + 0xC));
 }
 #pragma processor reset
 #pragma pop

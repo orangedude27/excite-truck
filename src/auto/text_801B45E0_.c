@@ -93,7 +93,7 @@ extern int *fn_801B479C();
 extern int fn_801B47BC();
 extern int fn_801B4B9C(int);
 extern int fn_801B47AC(int);
-extern int fn_802E30C8(int *, ...);
+extern int Abend_Log(int *, ...);
 extern int fn_801284F8(int, int *);
 extern int fn_801B4904();
 #pragma push
@@ -255,16 +255,18 @@ int fn_801B4818(void) { return 0x100000; }
 void fn_801B4820(int unused, int *arg0, int *arg1, unsigned int arg2) {
     unsigned int value;
     unsigned int limit;
+    int temp;
 
-    value = arg2 / ((getDeitySlotCount() + 1) * 0x44 + 0xC);
+    value = arg2 / ((fn_801B2F24() + 1) * 0x44 + 0xC);
     limit = 0x7E90;
-    if ((int)value < 0x7E90) {
+    temp = (int)value;
+    if (temp < 0x7E90) {
         limit = value;
     }
     *arg0 = 0x5000;
     *arg1 = 0x32;
-    fn_802E30C8(&lbl_80335DCC, (limit / 9) / 60, (limit / 9) % 60,
-                (*arg1 * 12) >> 10, *arg0 / 1024, arg2 >> 10);
+    Abend_Log(&lbl_80335DCC, (limit / 9) / 60, (limit / 9) % 60,
+                (*arg1 * 0xC) >> 10, *arg0 / 1024, arg2 >> 10);
 }
 #pragma pop
 
@@ -599,7 +601,7 @@ void fn_801B5274(void) {
 void fn_801B52CC(void) {
     int replayQueue;
 
-    fn_802E30C8((int *)&lbl_80335E10);
+    Abend_Log((int *)&lbl_80335E10);
     replayQueue = fn_801284F8(0x2C, (int *)&lbl_80335E28);
     if (replayQueue != 0) {
         replayQueue = ((int (*)(int))fn_801B4904)(replayQueue);

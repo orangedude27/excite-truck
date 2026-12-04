@@ -78,7 +78,7 @@ extern s32 fn_802E47B8(void);
 extern s32 fn_802E46F0(void);
 extern void fn_802E4A10(void);
 extern s32 fn_80137C98(void);
-extern s32 fn_802E30C8(void *, ...);
+extern s32 Abend_Log(void *, ...);
 extern void fn_80008F98(void);
 extern void fn_80230E90(s32);
 extern void fn_8017691C(void);
@@ -528,7 +528,7 @@ void fn_80008F98(void)
   extern float lbl_805601D8;
   extern double lbl_805601C8;
   p27 = lbl_802FB8F0;
-  fn_802E30C8((void *) (0x1B0 + p27));
+  Abend_Log((void *) (0x1B0 + p27));
   fn_80176A00(1);
   fn_80278894(1);
   var_r26 = 0;
@@ -623,16 +623,16 @@ void fn_80008F98(void)
 
         case 0x31:
           fn_8027889C(var_f1);
-          fn_802E30C8((void *) (p27 + 0x1D8));
+          Abend_Log((void *) (p27 + 0x1D8));
           break;
 
         case 0x32:
           fn_802788E0(var_f1);
-          fn_802E30C8((void *) (p27 + 0x1EC));
+          Abend_Log((void *) (p27 + 0x1EC));
           break;
 
         case 0x2B:
-          fn_802E30C8((void *) (p27 + 0x200));
+          Abend_Log((void *) (p27 + 0x200));
           fn_802787E4();
           break;
 
@@ -646,11 +646,11 @@ void fn_80008F98(void)
           lbl_8055D398 = v + 1;
           sprintf(buf, lbl_805589FC, v);
           fn_80278778(buf);
-          fn_802E30C8((void *) (p27 + 0x218), buf);
+          Abend_Log((void *) (p27 + 0x218), buf);
         }
         else
         {
-          fn_802E30C8((void *) (p27 + 0x23C));
+          Abend_Log((void *) (p27 + 0x23C));
         }
           fn_8026A1F0(0x19, 0, 1);
           break;
@@ -858,7 +858,7 @@ skip16:
             if (fn_80137C98() >= 0)
                 goto check54;
         do_print:
-            fn_802E30C8(p24 + 0x268);
+            Abend_Log(p24 + 0x268);
             var15 = 0;
         check54:
             if ((s32)(unsigned short)var15 == 0x54)

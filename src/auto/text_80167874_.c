@@ -158,7 +158,7 @@ extern double lbl_80561930;
 extern char lbl_80330000[];
 extern s32 *readNumberedIntPairs(DummyArg1 *);
 extern s32 fn_80128658(s32 *);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern int stricmp(const char *, const char *);
 extern unsigned long long fn_80139C5C(s32 *);
 extern s32 fn_801698B8(s32, s32, s32, s32);
@@ -922,8 +922,6 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
         virtual s32 check(const char *name);
     };
     register char *strBase = lbl_80330000;
-    const char *prefix;
-    s32 plen;
     DummyPatternTable pats;
     DummyLaneTypes laneTypes;
     DummyVec2 dir;
@@ -935,38 +933,38 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
     DummyVec2 d;
     DummyVec2 d1;
     DummyVec2 dc;
-    register s32 *values;
-    register s32 isRoad;
+    s32 *values;
+    s32 isRoad;
     s32 laneCount;
     s32 laneId;
-    register s32 type;
-    register DummyPattern *pat;
+    s32 type;
+    DummyPattern *pat;
     DummyVec2 *pts;
-    register f32 total;
+    f32 total;
     s32 i;
     s32 n;
     s32 segCount;
-    register f32 step;
-    register s32 id;
-    register DummyEntry *entry;
-    register f32 zero;
-    register f32 half;
-    register f32 one;
-    register f32 pos;
+    f32 step;
+    s32 id;
+    DummyEntry *entry;
+    f32 zero;
+    f32 half;
+    f32 one;
+    f32 pos;
     s32 seg;
     s32 last;
-    register f32 t;
+    f32 t;
     f32 len;
     s32 j;
     s32 sel;
 
     if (((DummyCheck *)arg0)->check(arg1->getName()) == 0) {
-        fn_802E30C8(strBase + 0x298, arg1->getName());
+        Abend_Log(strBase + 0x298, arg1->getName());
         return 0;
     }
     values = readNumberedIntPairs(arg1);
     if (*values < 2) {
-        fn_802E30C8(strBase + 0x2D0, arg1->getName());
+        Abend_Log(strBase + 0x2D0, arg1->getName());
         fn_80128658(values);
         return 0;
     }
@@ -980,14 +978,16 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
         pats = lbl_802F94B8;
         pat = pats.p;
         while (pat->type != 6) {
-            prefix = pat->prefix;
-            plen = strlen(prefix);
-            if (fn_8002B1D8((s32)arg1->getName(), (s32 *)prefix, plen) == 0)
+            const char *prefix = pat->prefix;
+            s32 plen = strlen(prefix);
+            s32 *temp;
+            temp = (s32 *)prefix;
+            if (fn_8002B1D8((s32)arg1->getName(), temp, plen) == 0)
                 break;
             pat++;
         }
         if (pat == 0) {
-            fn_802E30C8(strBase + 0x328, arg1->getName());
+            Abend_Log(strBase + 0x328, arg1->getName());
             type = 1;
         } else {
             sscanf(arg1->getName(), pat->fmt, &laneCount, &laneId);
@@ -1018,10 +1018,12 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
         s32 k;
         f32 *cur;
         f32 z1;
+        f32 temp2;
         entry->byte1C = 1;
         center.u = fn_80139C5C(values);
+        temp2 = center.f[0];
         z1 = lbl_80561924;
-        entry->f8 = center.f[0];
+        entry->f8 = temp2;
         entry->fC = center.f[1];
         entry->f10 = z1;
         cur = (f32 *)values;
@@ -1045,11 +1047,11 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
     entry->recordStart = arg2->recordCount;
     entry->recordCount = 0;
     pos = lbl_80561924;
+    one = lbl_80561928;
     zero = pos;
     half = lbl_80561938;
-    one = lbl_80561928;
-    entry->byte1D = 0;
     entry->id = id;
+    entry->byte1D = 0;
     entry->active = 1;
     arg2->flag1E158 = 1;
 
@@ -1169,12 +1171,12 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
     s32 i;
     s32 j;
     if (((DummyCheck *)arg0)->check(arg1->getName()) == 0) {
-        fn_802E30C8(strBase + 0x370, arg1->getName());
+        Abend_Log(strBase + 0x370, arg1->getName());
         return 0;
     }
     values = readNumberedIntPairs(arg1);
     if (*values < 4 || *values > 4) {
-        fn_802E30C8(strBase + 0x3A4, arg1->getName(), *values);
+        Abend_Log(strBase + 0x3A4, arg1->getName(), *values);
         fn_80128658(values);
         return 0;
     }
@@ -1357,7 +1359,7 @@ s32 fn_80169978(s32 unused, s32 name) {
 #pragma cplusplus on
 extern "C" s32 *readNumberedIntPairs(DummyArg1 *);
 extern "C" s32 fn_80128658(s32 *);
-extern "C" void fn_802E30C8(const char *, ...);
+extern "C" void Abend_Log(const char *, ...);
 extern "C" char lbl_8055A1A8, lbl_8055A1B0;
 extern "C" char lbl_803303EC[], lbl_80330420[];
 /* Read a SinglesPickupMaker table ("coin%d"/"star%d") and add its pickups to
@@ -1379,7 +1381,7 @@ extern "C" char lbl_803303EC[], lbl_80330420[];
     DummyEntry *group;
 
     if (((NameChecker *)checker)->matchesName(table->getName()) == 0) {
-        fn_802E30C8(lbl_803303EC, table->getName());
+        Abend_Log(lbl_803303EC, table->getName());
         return 0;
     }
 
@@ -1388,7 +1390,7 @@ extern "C" char lbl_803303EC[], lbl_80330420[];
     } else if (fn_8002B1D8((s32)&lbl_8055A1A0, (s32 *)table->getName(), 4) == 0) {
         pickupType = 1;
     } else {
-        fn_802E30C8(lbl_80330420, table->getName());
+        Abend_Log(lbl_80330420, table->getName());
         return 0;
     }
 

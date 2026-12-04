@@ -6,7 +6,7 @@ extern int fn_8000DA10(void);
 extern void LoadIntOptionValue(int, int*, int*);
 extern int lbl_8055E9F4;
 extern void *fn_80131810(void *);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern int fn_802090D4(void *);
 extern void *fn_80207848(void *, int);
 extern int stricmp(const char *, const char *);
@@ -304,7 +304,7 @@ extern "C" void fn_801DEC18(void) {
             node = ((Handle *)lbl_8055E9E4)->get(n);
         }
     } else {
-        fn_802E30C8(base + 0xD8, name);
+        Abend_Log(base + 0xD8, name);
     }
     lbl_8055E9EC = fn_802090D4(lbl_8055AE20);
     lbl_8055E9F0 = fn_80207848(base + 0xF8, 0);

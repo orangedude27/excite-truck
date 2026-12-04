@@ -198,12 +198,12 @@ extern f32 lbl_80563E40, lbl_80563E44, lbl_80563E48, lbl_80563E4C;
 f32 fn_8026EA8C(s32 arg0, void *arg1, f32 farg0) {
     f32 value;
     switch (arg0) {
+    case 6:
+        return lbl_80563E48;
     case 4:
         return lbl_80563E40;
     case 5:
         return lbl_80563E44;
-    case 6:
-        return lbl_80563E48;
     case 7:
     case 8:
     case 9:
@@ -784,7 +784,7 @@ void *arg2;
 {
     extern void *__AXFXGetLfoSinTable_801769CC(void);
     extern f32 fn_8026ECE4(void *, f32 *);
-    extern void fn_802E30C8(char *, ...);
+    extern void Abend_Log(char *, ...);
     extern s32 fn_8018B06C(void *);
     extern f32 lbl_80563E44, lbl_80563E58, lbl_80563E68, lbl_80563E6C;
     extern f32 lbl_80563EA8, lbl_80563ED0, lbl_80563EEC, lbl_80563EF0;
@@ -844,7 +844,7 @@ void *arg2;
 
     if (r29 != r28) {
         if (r29 <= 0xB) {
-            fn_802E30C8(lbl_80346AE0, r29, r28, 0xB);
+            Abend_Log(lbl_80346AE0, r29, r28, 0xB);
             *(s32 *)(r31 + 0x114) = *(s32 *)(r31 + 0xE4);
             *(s32 *)(r31 + 0x118) = *(s32 *)(r31 + 0xE8);
             *(s32 *)(r31 + 0x11C) = *(s32 *)(r31 + 0xEC);
@@ -1102,37 +1102,37 @@ extern f32 lbl_80563F28;
 #pragma push
 #pragma processor 750
 void fn_802704E4(Car *car) {
-    Vec sp48;
-    Vec sp3C;
-    register unsigned cond;
-    f32 f7;
+    f32 f0;
+    register f32 f7;
     Vec spC;
     Vec sp18;
-    f32 sp8;
-    Vec sp30;
+    Vec sp48;
     f32 f30;
+    Vec sp3C;
+    unsigned int cond;
+    Vec sp30;
     f32 f29;
-    f32 f0;
+    f32 sp8;
     f32 f1;
-    f32 f2;
+    unsigned cond29;
     Vec sp24;
     f32 f6;
     f32 f31;
-    s32 cond29;
+    f32 f2;
     cond = fn_80178CA4() > 1;
     f0 = lbl_80563E30 - car->unk13C * lbl_80563ED0;
     f1 = *(f32 *)((char *)car->sub + 0x5B4);
     f2 = cond ? lbl_80563ED8 : lbl_80563EC0;
     f1 = f2 + f1 * f0;
     sp8 = f1;
-    f29 = lbl_80563F20 + *(f32 *)((char *)car->sub + 0x5B8);
+    f29 = (*(f32 *)((char *)car->sub + 0x5B8)) + (lbl_80563F20);
     if (car->state != 9) {
         *(s32 *)&car->v114.x = *(s32 *)&car->vE4.x;
         *(s32 *)&car->v114.y = *(s32 *)&car->vE4.y;
         f7 = car->v114.x + car->vD8.x * lbl_80563E44;
-        *(s32 *)&car->v114.z = *(s32 *)&car->vE4.z;
         f6 = car->v114.y + car->vD8.y * lbl_80563E44;
         f2 = car->v114.z + car->vD8.z * lbl_80563E44;
+        *(s32 *)&car->v114.z = *(s32 *)&car->vE4.z;
         car->mF0[0] = car->mC0[0];
         car->mF0[1] = car->mC0[1];
         car->mF0[2] = car->mC0[2];
@@ -1151,9 +1151,9 @@ void fn_802704E4(Car *car) {
     sp48 = car->vE4;
     f0 = *(f32 *)((char *)car->sub + 0x5E4);
     f1 = cond ? lbl_80563F24 : lbl_80563E58;
-    sp48.y += f1 * f0;
+    sp48.y += f0 * f1;
     if ((f32)__fabs(f31 - car->unk19C) <= lbl_80558DC4[0]) {
-        register cond29 = *(f32 *)((char *)car->sub + 0x25D8) < lbl_80563F28;
+        cond29 = *(f32 *)((char *)car->sub + 0x25D8) < lbl_80563F28;
         cond = !((f32)__fabs(f31) <= lbl_80558DC4[0]);
         sp3C.x = sp48.x - car->v114.x;
         sp3C.y = sp48.y - car->v114.y;
@@ -1169,7 +1169,7 @@ void fn_802704E4(Car *car) {
         f1 = lbl_80563E30;
         f1 = f1 < f0 ? f1 : f0;
         f1 = f1 > lbl_80563E78 ? f1 : lbl_80563E78;
-        if (((cond != 0) && (cond29 == 0)) || ((cond29 != 0) && (cond == 0))) {
+        if (((cond) && (!cond29)) || ((cond29) && (!cond))) {
             f1 *= lbl_80563EA8;
         } else {
             f1 = fn_8026FCE0(f1, lbl_80563F08);
@@ -1209,11 +1209,11 @@ void fn_802704E4(Car *car) {
         car->v108.x = f0;
         car->v108.z = f2;
     }
-    f2 = lbl_80563F18 * *(f32 *)((char *)car->sub + 0x5E4);
+    f2 = *(f32 *)((char *)car->sub + 0x5E4) * lbl_80563F18;
     car->v114.x = sp48.x + car->v108.x * f2;
     car->v114.y = sp48.y + car->v108.y * f2;
     car->v114.z = sp48.z + car->v108.z * f2;
-    f1 = -sp8 * *(f32 *)((char *)car->sub + 0x5E4);
+    f1 = *(f32 *)((char *)car->sub + 0x5E4) * -sp8;
     car->v7C.x = car->vE4.x + car->v108.x * f1;
     car->v7C.y = car->vE4.y + car->v108.y * f1;
     car->v7C.z = car->vE4.z + car->v108.z * f1;

@@ -39,7 +39,7 @@ void fn_8012C958(void *); /* finalize/reset stream/load object */
 void fn_8012C90C(void *); /* cancel/stop active stream/load object */
 void fn_80128670(void *); /* free block (heap op 0) */
 void fn_80128668(void *); /* free block (heap op 3) */
-void fn_802E30C8(const char *, ...); /* formatted log/warning */
+void Abend_Log(const char *, ...); /* formatted log/warning */
 #pragma unroll off
 #pragma scheduling invalid_target
 /* Initializes a buffer and an entry table, storing per-entry pointers into the buffer. */
@@ -71,7 +71,7 @@ void *fn_801342B0(LoadPool *pool, s32 deletePool, s32 unused) {
             entry = (LoadPoolEntry *)((char *)pool->entries + i * 0x18);
             if (entry->state != 0) {
                 if (entry->state == 1) {
-                    fn_802E30C8(sLoadPoolCancelStreamMsg);
+                    Abend_Log(sLoadPoolCancelStreamMsg);
                     fn_8012C90C(entry->obj);
                     fn_8012C958(entry->obj);
                 }

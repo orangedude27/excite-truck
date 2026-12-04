@@ -328,7 +328,7 @@ void fn_80236A5C(void *arg0, int arg1) {
     extern void fn_802379EC(void *);
     extern void *fn_80237968(void *, int);
     extern void releaseValueFile(void *);
-    extern void fn_802E30C8(const char *, ...);
+    extern void Abend_Log(const char *, ...);
     register int mode;
     register void *parser;
     register void *list;
@@ -467,10 +467,10 @@ mode_done:
                                     childIndex++;
                                 }
                             } else {
-                                fn_802E30C8(lbl_80340A74, entry->object);
+                                Abend_Log(lbl_80340A74, entry->object);
                             }
                         } else {
-                            fn_802E30C8(lbl_80340A50, entry->object);
+                            Abend_Log(lbl_80340A50, entry->object);
                         }
                         count = entry->keyCount;
                         if (count > 0)
@@ -484,10 +484,10 @@ mode_done:
                 index++;
             }
         } else {
-            fn_802E30C8(lbl_803409F4, lbl_80498664);
+            Abend_Log(lbl_803409F4, lbl_80498664);
         }
         } else {
-            fn_802E30C8(lbl_80340A18, lbl_80498664);
+            Abend_Log(lbl_80340A18, lbl_80498664);
         }
     }
     lbl_8055F0B0 = (int)manager;
@@ -561,10 +561,10 @@ mode_done:
                                     childIndex++;
                                 }
                             } else {
-                                fn_802E30C8(lbl_80340A74, entry->object);
+                                Abend_Log(lbl_80340A74, entry->object);
                             }
                         } else {
-                            fn_802E30C8(lbl_80340A50, entry->object);
+                            Abend_Log(lbl_80340A50, entry->object);
                         }
                         count = entry->keyCount;
                         if (count > 0)
@@ -578,10 +578,10 @@ mode_done:
                 index++;
             }
             } else {
-                fn_802E30C8(lbl_80340A18, lbl_80498664);
+                Abend_Log(lbl_80340A18, lbl_80498664);
             }
         } else {
-            fn_802E30C8(lbl_803409F4, lbl_80498664);
+            Abend_Log(lbl_803409F4, lbl_80498664);
         }
     }
     lbl_8055F0B4 = (int)manager;
@@ -684,10 +684,10 @@ mode_done:
                                         keyCount++;
                                     }
                                 } else {
-                                    fn_802E30C8(lbl_80340A74, trailEntry->field20);
+                                    Abend_Log(lbl_80340A74, trailEntry->field20);
                                 }
                             } else {
-                                fn_802E30C8(lbl_80340A50, trailEntry->field20);
+                                Abend_Log(lbl_80340A50, trailEntry->field20);
                             }
                             trailMgr->count++;
                         }
@@ -698,8 +698,8 @@ mode_done:
             }
         }
         } else {
-            fn_802E30C8(lbl_803409A8, lbl_80498664);
-            fn_802E30C8(lbl_80340984, lbl_80498664);
+            Abend_Log(lbl_803409A8, lbl_80498664);
+            Abend_Log(lbl_80340984, lbl_80498664);
         }
     }
     lbl_8055F0B8 = (int)trailMgr;
@@ -1123,62 +1123,67 @@ void fn_802383FC(TrailMgr *mgr) {
     extern void *fn_8022EE9C(void);
     extern void fn_8022EE98(void *);
     extern void fn_80214C54(void *, void *);
-    extern float lbl_805636E0, lbl_805636E4, lbl_805636E8;
-    float mtx[12];
     float f29 = fn_8023659C();
-    float f30 = lbl_805636E0;
-    float f31 = lbl_805636E4;
+    extern float lbl_805636E0, lbl_805636E4, lbl_805636E8;
+    register float f30 = lbl_805636E0;
+    register float f31 = lbl_805636E4;
     float f27 = lbl_805636E8;
-    int zero = 0;
-    int i;
-    int off;
-    for (i = 0, off = 0; i < mgr->count; i++, off += 0x34) {
+    long off;
+    unsigned int i;
+    float *temp;
+    unsigned temp2;
+    for (i = 0, off = 0; (int)i < mgr->count; i++, off += 0x34) {
         TrailEntry *e = (TrailEntry *)((char *)mgr->entries + off);
         if (e->active == 0) continue;
         {
-            float t = f29 - e->field30;
+            register float t = f29 - e->field30;
             void *obj;
             if (e->keyCount > 0) {
                 int idx = -1;
-                int j;
+                register long j;
                 for (j = 0; j < e->keyCount; j++) {
                     if (t >= e->keys[j].time) idx = j;
                 }
                 if (idx == -1) {
                     TrailKey *k = e->keys;
-                    mtx[9] = k->fc;
+                    float mtx[12];
                     mtx[10] = k->f10;
-                    mtx[11] = f30;
-                    mtx[0] = f31; mtx[1] = f30; mtx[2] = f30; mtx[3] = f30;
+                    mtx[9] = k->fc;
                     mtx[4] = f31; mtx[5] = f30; mtx[6] = f30; mtx[7] = f30;
                     mtx[8] = f31;
+                    mtx[11] = f30;
+                    mtx[0] = f31; mtx[1] = f30; mtx[2] = f30; mtx[3] = f30;
+                    temp = (float *)((char *)obj + 0x38);
+                    *temp = k->f8;
                     obj = fn_8022EDE4(mtx, k->f4);
-                    *(float *)((char *)obj + 0x38) = k->f8;
                 } else if (idx == e->keyCount - 1) {
                     TrailKey *k = &e->keys[e->keyCount - 1];
+                    float mtx[12];
                     mtx[9] = k->fc;
                     mtx[10] = k->f10;
-                    mtx[11] = f30;
                     mtx[0] = f31; mtx[1] = f30; mtx[2] = f30; mtx[3] = f30;
-                    mtx[4] = f31; mtx[5] = f30; mtx[6] = f30; mtx[7] = f30;
                     mtx[8] = f31;
-                    obj = fn_8022EDE4(mtx, k->f4);
+                    mtx[11] = f30;
+                    mtx[4] = f31; mtx[5] = f30; mtx[6] = f30; mtx[7] = f30;
                     *(float *)((char *)obj + 0x38) = k->f8;
+                    obj = fn_8022EDE4(mtx, k->f4);
                 } else {
                     TrailKey *c = &e->keys[idx];
                     TrailKey *n = &e->keys[idx + 1];
-                    float denom = n->time - c->time;
-                    float tt;
+                    register float denom = n->time - c->time;
+                    register float tt;
+                    float mtx[12];
                     if (denom <= f27) denom = f27;
-                    tt = (t - c->time) / denom;
+                    temp2 = (unsigned)denom;
+                    tt = (t - c->time) / temp2;
+                    mtx[4] = f31; mtx[5] = f30; mtx[6] = f30; mtx[7] = f30;
                     mtx[11] = f30;
                     mtx[0] = f31; mtx[1] = f30; mtx[2] = f30; mtx[3] = f30;
-                    mtx[4] = f31; mtx[5] = f30; mtx[6] = f30; mtx[7] = f30;
-                    mtx[8] = f31;
                     mtx[9] = c->fc + tt * (n->fc - c->fc);
+                    mtx[8] = f31;
                     mtx[10] = c->f10 + tt * (n->f10 - c->f10);
-                    obj = fn_8022EDE4(mtx, c->f4 + tt * (n->f4 - c->f4));
                     *(float *)((char *)obj + 0x38) = c->f8 + tt * (n->f8 - c->f8);
+                    obj = fn_8022EDE4(mtx, c->f4 + (unsigned)tt * (n->f4 - c->f4));
                 }
             } else {
                 obj = fn_8022EE9C();
@@ -1186,13 +1191,13 @@ void fn_802383FC(TrailMgr *mgr) {
             fn_80214C54((void *)e->field20, obj);
             fn_8022EE98(obj);
             if (e->flag2C != 0) {
-                float lim;
+                register float lim;
                 if (e->keyCount > 0) {
                     lim = e->keys[e->keyCount - 1].time;
                 } else {
                     lim = f30;
                 }
-                if (t > lim) e->active = zero;
+                if (t > lim) e->active = 0;
             }
         }
     }

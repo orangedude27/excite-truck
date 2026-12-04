@@ -1212,11 +1212,11 @@ extern "C" void fn_8013E19C(void *arg0, float arg1)
   p[4] = unit;
   p[1] = unit;
   float t = arg1 / PSQUATMultiply(arg0, ((char *) arg0) + 0xC);
+  float c = p[4];
   float g = p[0];
   float d = p[1];
   float b = p[2];
   float e = p[3];
-  float c = p[4];
   float a = p[5];
   float y = d + (lbl_80561498 * (c - d));
   float z = g + (lbl_80561498 * (e - g));
@@ -1224,24 +1224,24 @@ extern "C" void fn_8013E19C(void *arg0, float arg1)
   *((float *) (&s[8])) = x;
   *((float *) (&s[6])) = z;
   *((float *) (&s[7])) = y;
-  float qx = x + (t * (b - x));
+  float qx;
   float qy = y + (t * (d - y));
   float qz = z + (t * (g - z));
   float rx = x + (t * (a - x));
   float ry = y + (t * (c - y));
   float rz = z + (t * (e - z));
-  *((float *) (&s[5])) = qx;
+  *((float *) (&s[5])) = x + (t * (b - x));
   *((float *) (&s[3])) = qz;
   *((float *) (&s[4])) = qy;
   *((float *) (&s[0])) = rz;
-  *((float *) (&s[1])) = ry;
   *((float *) (&s[2])) = rx;
-  p[2] = qx;
+  *((float *) (&s[1])) = ry;
+  p[5] = rx;
+  p[2] = x + (t * (b - x));
   p[0] = qz;
   p[1] = qy;
   p[3] = rz;
   p[4] = ry;
-  p[5] = rx;
 }
 #pragma pop
 
@@ -4925,7 +4925,7 @@ struct EventChild433A8 {
     virtual void end(); virtual void d7(); virtual void start();
 };
 struct EventReceiver433A8 { virtual void unused0(); virtual void unused1(); virtual void unused2(); virtual void unused3(); virtual void unused4(); virtual void unused5(); virtual void unused6(); virtual void unused7(); virtual void unused8(); virtual void unused9(); virtual void unused10(); virtual void unused11(); virtual void unused12(); virtual void unused13(); virtual void unused14(); virtual void unused15(); virtual void unused16(); virtual void unused17(); virtual void unused18(); virtual void unused19(); virtual void unused20(); virtual void unused21(); virtual void unused22(); virtual void unused23(); virtual int active(); };
-extern "C" void fn_802E30C8(const char *, ...);
+extern "C" void Abend_Log(const char *, ...);
 extern "C" void fn_802AE118(int);
 extern "C" unsigned char *fn_8017960C(int);
 extern "C" int lbl_8055E3C4;
@@ -4950,39 +4950,39 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
   }
   else
     if (event == 0x65)
-  {
-    int offset = 0;
-    int i = 0;
-    while (i < (*((int *) (self + 0xC))))
     {
-      (*((EventChild433A8 **) (((unsigned char *) (*((void **) (self + 8)))) + offset)))->end();
-      offset += 4;
-      ++i;
-    }
+      int offset = 0;
+      int i = 0;
+      while (i < (*((int *) (self + 0xC))))
+      {
+        (*((EventChild433A8 **) (((unsigned char *) (*((void **) (self + 8)))) + offset)))->end();
+        offset += 4;
+        ++i;
+      }
 
-  }
+    }
   else
     if (event == 9)
-  {
-    *((int *) (self + 4)) = ((*((int *) (self + 4))) + 1) % 2;
-  }
+    {
+      *((int *) (self + 4)) = ((*((int *) (self + 4))) + 1) % 2;
+    }
   if (((EventReceiver433A8 *) self)->active() && (event == 0x58))
   {
     self[0x294] = 1;
   }
   if (event == 0x72)
   {
-    unsigned char *object = getRegisteredObject(0);
-    fn_802E30C8(labels + 0x750, lbl_8055E3C4);
-    fn_802E30C8(labels + 0x764);
-    fn_802E30C8(labels + 0x770, *((float *) (object + 0x64)));
-    fn_802E30C8(labels + 0x780, *((float *) (object + 0x60)), *((float *) (object + 0x68)));
+    unsigned char *object = fn_8017960C(0);
+    Abend_Log(labels + 0x750, lbl_8055E3C4);
+    Abend_Log(labels + 0x764);
+    Abend_Log(labels + 0x770, *((float *) (object + 0x64)));
+    Abend_Log(labels + 0x780, *((float *) (object + 0x60)), *((float *) (object + 0x68)));
     float direction[2];
     direction[0] = *((float *) (object + 0x118));
     direction[1] = *((float *) (object + 0x120));
     unsigned char *vectors = *((unsigned char **) ((*((unsigned char **) ((*((unsigned char **) (self + 0x64))) + 4))) + 4));
     float scale = lbl_80561498 * PSQUATMultiply(vectors, vectors + 0xC);
-    float sum = (direction[1] * direction[1]) + ((new_var = direction[0]) * direction[0]);
+    float sum = (direction[1] * direction[1]) + (((0, new_var = direction[0])) * direction[0]);
     float length = (float) fn_8002F234(sum);
     if (!(((float) __fabs(length)) <= lbl_80558DC4[0]))
     {
@@ -4990,8 +4990,8 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
       direction[0] *= ratio;
       direction[1] *= ratio;
     }
-    fn_802E30C8(labels + 0x798, direction[0], direction[1]);
-    fn_802E30C8(lbl_80559D88);
+    Abend_Log(labels + 0x798, direction[0], direction[1]);
+    Abend_Log(lbl_80559D88);
   }
   if (event == 0x58)
   {
@@ -5004,50 +5004,50 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
     }
     else
       if ((*((volatile int *) (self + 0x134))) != 0)
-    {
-      float now = lbl_8055E3C8;
-      if (((*((volatile int *) (self + 0x134))) == 1) && (self[0x144] == 0))
       {
-        float time = *((float *) (self + 0x138));
-        if ((time > lbl_805614A4) && ((now - time) < lbl_805614AC))
+        float now = lbl_8055E3C8;
+        if (((*((volatile int *) (self + 0x134))) == 1) && (self[0x144] == 0))
         {
-          self[0x144] = 1;
-          if (*((int *) (self + 0x140)))
+          float time = *((float *) (self + 0x138));
+          if ((time > lbl_805614A4) && ((now - time) < lbl_805614AC))
           {
-            fn_802AE118(*((int *) (self + 0x140)));
-          }
-          unsigned char *child = *((unsigned char **) (self + 0x148));
-          if (child)
-          {
-            if (1)
+            self[0x144] = 1;
+            if (*((int *) (self + 0x140)))
             {
+              fn_802AE118(*((int *) (self + 0x140)));
             }
-            child[0x4A] = 1;
-            child[0x4C] = 0;
+            unsigned char *child = *((unsigned char **) (self + 0x148));
+            if (child)
+            {
+              if (1)
+              {
+              }
+              child[0x4A] = 1;
+              child[0x4C] = 0;
+            }
+            child = *((unsigned char **) (self + 0x14C));
+            if (child)
+            {
+              child[0x4A] = 1;
+              child[0x4C] = 0;
+            }
+            child = *((unsigned char **) (self + 0x15C));
+            if (child)
+            {
+              child[0x4A] = 1;
+              child[0x4C] = 0;
+            }
+            child = *((unsigned char **) (self + 0x160));
+            if (child)
+            {
+              child[0x4A] = 1;
+              child[0x4C] = 0;
+            }
+            self[0x13C] = 0;
+            *((float *) (self + 0x138)) = now - lbl_805614AC;
           }
-          child = *((unsigned char **) (self + 0x14C));
-          if (child)
-          {
-            child[0x4A] = 1;
-            child[0x4C] = 0;
-          }
-          child = *((unsigned char **) (self + 0x15C));
-          if (child)
-          {
-            child[0x4A] = 1;
-            child[0x4C] = 0;
-          }
-          child = *((unsigned char **) (self + 0x160));
-          if (child)
-          {
-            child[0x4A] = 1;
-            child[0x4C] = 0;
-          }
-          self[0x13C] = 0;
-          *((float *) (self + 0x138)) = now - lbl_805614AC;
         }
       }
-    }
   }
   return 0;
 }

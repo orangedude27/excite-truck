@@ -39,20 +39,23 @@ copy:
 }
 
 void fn_8000D884(int arg0, int arg1, int arg2, int arg3, int arg4) {
-    char *base;
-    int count;
     int *entry;
-    base = (char *)lbl_8034F650;
+    int count;
+    int offset;
+    int *temp;
+
     count = lbl_8055D464;
-    entry = (int *)(base + count * 0x18);
-    *entry = arg0;
-    entry[1] = arg1;
+    temp = (int *)(lbl_8034F650 + count * 0x18);
+    entry = temp;
+    entry[0] = arg0;
     entry[2] = arg2;
     entry[3] = arg3;
     entry[4] = arg4;
     lbl_8055D464 = count + 1;
+    entry[1] = arg1;
     entry[5] = lbl_80558A88;
-    lbl_80558A88 += arg3 * 4;
+    offset = arg3 * 4;
+    lbl_80558A88 += offset;
 }
 
 #pragma push
@@ -203,7 +206,7 @@ int fn_8000DBAC(int slot) {
 extern int lbl_8055D460;
 extern unsigned int lbl_8034F628[];
 extern char lbl_802FC264[];
-extern void fn_802E30C8();
+extern void Abend_Log();
 #pragma push
 #pragma scheduling invalid_target
 /* Registers an identity callback if not already present; warns on duplicates. */
@@ -215,7 +218,7 @@ void fn_8000DBC8(int callback) {
     entry = lbl_8034F628;
     for (; count > 0; count--) {
         if (*entry == (unsigned int)callback) {
-            ((void (*)(const char *, ...))fn_802E30C8)(lbl_802FC264, callback);
+            ((void (*)(const char *, ...))Abend_Log)(lbl_802FC264, callback);
             return;
         }
         entry++;
@@ -286,97 +289,32 @@ void fn_8000DC84(int event) {
 extern char lbl_80558A8C;
 extern char lbl_802FC298[];
 extern void fn_801345D8(char *, int, const char *, ...);
-#pragma use_lmw_stmw off
-#pragma optimization_level 2
-#pragma scheduling invalid_target
-void fn_8000DD98(void) {
-    register int stringOffset;
-    register int fieldOffset;
-    register int index;
-    register int minusOne;
-    register int zero;
-    register const char *format;
-    int outer;
-    int offset;
-    int remaining;
-    char *src;
-    char *dst;
-    char c;
+#pragma ctrloop on
+void fn_8000DD98(void)
+{
+    int i;
+    int index;
+    int stringOffset;
+    int fieldOffset;
 
-    zero = 0;
-    *lbl_8055D46C = zero;
-    offset = 0;
-    outer = 2;
-    do {
-        *((int *)((char *)lbl_8055D46C + offset + 4)) = zero;
-        src = (char *)&lbl_80558A8C;
-        dst = (char *)lbl_8055D46C + offset + 8;
-        remaining = 0x12;
-        goto copy0;
-limit0:
-        remaining--;
-        if (remaining > 0)
-            goto copy0;
-        dst[-1] = zero;
-        goto done0;
-copy0:
-        c = *src++;
-        *dst++ = c;
-        if ((signed char)c != 0)
-            goto limit0;
-done0:
-        offset += 0x18;
-        *((int *)((char *)lbl_8055D46C + offset + 4)) = zero;
-        src = (char *)&lbl_80558A8C;
-        dst = (char *)lbl_8055D46C + offset + 8;
-        remaining = 0x12;
-        goto copy1;
-limit1:
-        remaining--;
-        if (remaining > 0)
-            goto copy1;
-        dst[-1] = zero;
-        goto done1;
-copy1:
-        c = *src++;
-        *dst++ = c;
-        if ((signed char)c != 0)
-            goto limit1;
-done1:
-        offset += 0x18;
-    } while (--outer != 0);
-
+    *lbl_8055D46C = 0;
+    for (i = 0; i < 4; i++) {
+        *(int *)((char *)lbl_8055D46C + i * 0x18 + 4) = 0;
+        copyName((char *)lbl_8055D46C + i * 0x18 + 8, (char *)&lbl_80558A8C);
+    }
     index = 0;
     stringOffset = 0;
     fieldOffset = 0;
-    format = lbl_802FC298;
-    zero = 0;
-    minusOne = -1;
-    do {
-        dst = (char *)lbl_8055D46C + stringOffset + 0x64;
-        fn_801345D8(dst, 0x12, format, index + 1);
-        src = fn_80131234(dst);
-        remaining = 0x12;
-        goto copy2;
-limit2:
-        remaining--;
-        if (remaining > 0)
-            goto copy2;
-        dst[-1] = (char)zero;
-        goto done2;
-copy2:
-        c = *src++;
-        *dst++ = c;
-        if ((signed char)c != 0)
-            goto limit2;
-done2:
-        *((int *)((char *)lbl_8055D46C + fieldOffset + 0xAC)) = minusOne;
-        index++;
+    for (; index < 4; index++) {
+        fn_801345D8((char *)lbl_8055D46C + stringOffset + 0x64, 0x12, lbl_802FC298, index + 1);
+        copyName((char *)lbl_8055D46C + stringOffset + 0x64,
+            fn_80131234((char *)lbl_8055D46C + stringOffset + 0x64));
+        *(int *)((char *)lbl_8055D46C + fieldOffset + 0xAC) = -1;
         stringOffset += 0x12;
         fieldOffset += 4;
-    } while (index < 4);
+    }
 }
-
+#pragma ctrloop reset
 void fn_8000DF2C(int event) {
     /* Notify every registered callback of event, passing the current context
        (*lbl_8055D46C) and the event id. Callbacks are in lbl_8034F628. */
@@ -403,4 +341,4 @@ void fn_8000DF2C(int event) {
 extern int lbl_8055D460;
 extern unsigned int lbl_8034F628[];
 extern char lbl_802FC264[];
-extern void fn_802E30C8();
+extern void Abend_Log();

@@ -326,7 +326,7 @@ unsigned char fn_802BBD38(int arg0, int arg1, int arg2) {
   extern int lbl_804C0098[];
 extern void fn_802BB8E4(int*);
 extern int fn_802D972C(void *, int, int);
-extern int fn_802E30C8(const char*, ...);
+extern int Abend_Log(const char*, ...);
 extern char lbl_8034AAF0[];
 #pragma scheduling invalid_target
 #pragma push
@@ -335,7 +335,7 @@ void fn_802BBE34(void) {
     #define sBadWeightFmt lbl_8034AAF0
     #define sLayerTextures lbl_804C00B0
     #define sampleTexture fn_802D972C
-    #define logMessage fn_802E30C8
+    #define logMessage Abend_Log
     int *texture;
     int x;
     int y;
@@ -414,7 +414,7 @@ void fn_802BBF44(unsigned char *bytes, int channelIndex) {
     sum += byte4;
     sum += byte5;
     if (sum != 0xFF) {
-        fn_802E30C8(sInvalidChecksumFmt, byte0, byte1, byte2,
+        Abend_Log(sInvalidChecksumFmt, byte0, byte1, byte2,
                     byte3, byte4, byte5, channelIndex);
     }
 #undef sInvalidChecksumFmt

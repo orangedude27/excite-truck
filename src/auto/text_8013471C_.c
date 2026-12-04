@@ -26,7 +26,7 @@ extern void *fn_801792F8(void);
   extern void *fn_801A520C(void *, void *);
   extern void *fn_801B83A0(void);
   extern void *fn_801938F4(void *);
-  extern void fn_802E30C8(const char *, ...);
+  extern void Abend_Log(const char *, ...);
   extern const char lbl_8032BC50[];
   extern const char lbl_8032BC5C[];
   
@@ -152,7 +152,7 @@ void fn_8013477C(void *arg0) {
     }
     f1 = fn_80134B58((s32)(strings + 0x1C), lbl_805612FC);
     f2 = lbl_805612F8;
-    fn_802E30C8(strings + 0x28, (lbl_8055E0A8 = f0 = f2 * f1, f0 / f2), f2);
+    Abend_Log(strings + 0x28, (lbl_8055E0A8 = f0 = f2 * f1, f0 / f2), f2);
     f1 = fn_8013672C();
     f0 = f1 * lbl_80561300;
     lbl_8055E0A4 = fn_80134B58((s32)(strings + 0x44), f0);
@@ -594,7 +594,7 @@ extern "C" void *fn_80134EC8(s32 arenaType)
         case 0x180201:
             return fn_80134E90();
         default:
-            fn_802E30C8(lbl_8032BC5C, (void *)arenaType);
+            Abend_Log(lbl_8032BC5C, (void *)arenaType);
             return fn_80134FF8();
         }
     }

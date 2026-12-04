@@ -13,7 +13,7 @@ __declspec(section ".sdata") extern const char lbl_8055B5B8[], lbl_8055B5C0[];
 extern float lbl_805632BC, lbl_805632C0, lbl_805632C4;
 extern void *fn_802E5AE8(void *);
 extern float SpuSampleGetLength(void *);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern char *strchr(const char *, int);
 extern void Abend_Panic(const char *, ...);
 extern const char lbl_8033C510[];
@@ -539,7 +539,7 @@ appended:                   ;
             return obj;
         }
     }
-    fn_802E30C8(lbl_8033C3E4);
+    Abend_Log(lbl_8033C3E4);
     return 0;
 }
 #pragma pop
@@ -891,7 +891,7 @@ extern void SpuSampleReleaseRef(void *);
 #pragma dont_inline fn_8020A6AC
 extern void *fn_8020A6AC(void *);
 #pragma dont_inline fn_8020A6AC
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern const char lbl_8033C4F0[];
 /* Rebinds the voice sound's SPU resource by name, updating stored resource and lookup entry on success. */
 /* Rebind a voice object's SPU sample by name: allocate the new resource, release the old one at +0x10, store the new resource and its lookup entry at +0x18, returning 1 on success or logging a failure and returning 0. */ int fn_8020B874(void *voice, void *name) {
@@ -903,7 +903,7 @@ extern const char lbl_8033C4F0[];
         *(void **)((char *)voice + 0x18) = fn_8020A6AC(name);
         success = 1;
     } else {
-        fn_802E30C8(lbl_8033C4F0, name);
+        Abend_Log(lbl_8033C4F0, name);
     }
     return success;
 }

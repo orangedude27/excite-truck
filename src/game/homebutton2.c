@@ -275,7 +275,7 @@ extern void fn_800C68B0(void);
 extern s32 fn_802D9BF0(void);
 extern void KERNEL_GetTimeMs(void);
 extern void KERNEL_Reset(s32);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void fn_802E5438(void);
 extern void RjoyUpdateMotorEnabled(void);
 extern s32 RjoyGetKpadStatus(s32);
@@ -312,7 +312,7 @@ void HomeMenu_processRequest(void) {
             isNormalBoot >>= 5;
             gHandoverRequested = isNormalBoot;
             if (isNormalBoot != 0) statusText = menuStrings + 0x198;
-            fn_802E30C8(logFormat, statusText);
+            Abend_Log(logFormat, statusText);
             HomeMenu_active = 1;
             for (channel = 0; channel < 4; channel++) WPADControlMotor(channel, 0);
             fn_800C6774(gHomeBtn2UiRes, gHomeBtn2UiBuffer, 0x19000);
@@ -332,16 +332,16 @@ void HomeMenu_processRequest(void) {
         ConfigCacheWpadSettings();
         RjoyUpdateMotorEnabled();
         fn_802E5438();
-        fn_802E30C8(menuStrings + 0x1A4);
-        fn_802E30C8(menuStrings + 0x1C0, fn_800C673C());
-        fn_802E30C8(menuStrings + 0x1D0, fn_800C6768());
+        Abend_Log(menuStrings + 0x1A4);
+        Abend_Log(menuStrings + 0x1C0, fn_800C673C());
+        Abend_Log(menuStrings + 0x1D0, fn_800C6768());
         switch (fn_800C673C()) {
         case 1:
-            fn_802E30C8(menuStrings + 0x1E0);
+            Abend_Log(menuStrings + 0x1E0);
             KERNEL_Reset(1);
             break;
         case 2:
-            fn_802E30C8(menuStrings + 0x200);
+            Abend_Log(menuStrings + 0x200);
             KERNEL_Reset(0);
             break;
         }

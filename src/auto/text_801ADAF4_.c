@@ -19,7 +19,7 @@ extern void PSVECNormalize(const f32 *, f32 *);
 extern void fn_8017B6D4(void *, f32 *, f32 *);
 extern f32 fn_8019DF88(void *, f32 *, void *, f32 *, f32 *, f32, f32);
 extern void fn_8017B5D4(void *, s32, s32, f32 *, f32 *, s32, s32, s32, f32);
-extern void fn_802E30C8(void *, s32, ...);
+extern void Abend_Log(void *, s32, ...);
 extern char lbl_80335950[];
 extern s32 lbl_8055E3C4;
 extern const f32 lbl_80558DC4[];
@@ -131,7 +131,7 @@ void fn_801ADB44(Ent801ADB44 *a, Obj801ADB44 *b) {
     #pragma scheduling invalid_target
     struct { s32 flag; f32 r[3], e[3], v[3], w[3], t[3], d[3], pos[3], n[3], hit[3]; } s;
     s32 found;
-    f32 dist, dot, k, m, lim, q, pen;
+    f32 dist, dot, k, m, lim, q;
     f32 *av = a->v;
     if (av[1] * F(b, 0x4C) + av[0] * F(b, 0x40) + av[2] * F(b, 0x58) > lbl_80562520) {
         return;
@@ -211,11 +211,10 @@ void fn_801ADB44(Ent801ADB44 *a, Obj801ADB44 *b) {
             s.r[0] = s.n[0] * k;
             s.r[1] = s.n[1] * k;
             s.r[2] = s.n[2] * k;
-            pen = lbl_80562548;
-            pen = (pen > dist) ? pen : dist;
-            fn_8017B5D4(b, b->unk_0x24 > 0 ? b->unk_0x14 : 0, 0, s.r, s.pos, s.flag, 0, 0, pen);
+            fn_8017B5D4(b, b->unk_0x24 > 0 ? b->unk_0x14 : 0, 0, s.r, s.pos, s.flag, 0, 0,
+                        lbl_80562548 > dist ? lbl_80562548 : dist);
             if (b->id == 0x50434152) {
-                fn_802E30C8(lbl_80335950, lbl_8055E3C4, s.pos[0], s.pos[1], s.pos[2]);
+                Abend_Log(lbl_80335950, lbl_8055E3C4, s.pos[0], s.pos[1], s.pos[2]);
             }
         }
     } else {

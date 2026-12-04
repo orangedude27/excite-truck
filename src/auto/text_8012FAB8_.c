@@ -324,13 +324,12 @@ void fn_8013028C(void) {
 
 int fn_801302E0(void *arg0) {
     char *base = (char *)&lbl_804230D0;
-    char **head = (char **)(base + 4);
     int offset, index;
-    if (*head != 0) {
+    if (*(void **)(base + 4) != 0) {
         index = 0;
         offset = 0;
-        while (index < *(int *)(*head + 0x40)) {
-            if (stricmp((const char *)arg0, *(const char **)(*head + offset + 0x44)) == 0)
+        while (index < *(int *)(*(char **)(base + 4) + 0x40)) {
+            if (stricmp((const char *)arg0, *(const char **)(*(char **)(base + 4) + offset + 0x44)) == 0)
                 return *(int *)(*(char **)((char *)&lbl_804230D0 + 4) + index * 8 + 0x48);
             offset += 8;
             index++;
@@ -829,7 +828,7 @@ void fn_801310B4(char *buffer, int bufferSize, int number) {
 extern void *getResourceData(const char *, unsigned int, unsigned int *, int *, int, void **);
 extern void releaseResource(void *);
 extern void fn_8012BEF0(void *);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void fn_8012FAB8(void *);
 extern void fn_80131308(void);
 extern void *memcpy(void *, const void *, unsigned int);
@@ -862,11 +861,11 @@ void fn_8013111C(int langIndex) {
         if (status == 1) {
             fn_801301E0((unsigned char *)(data + 8));
         } else {
-            fn_802E30C8(strings + 0x1C0, path);
+            Abend_Log(strings + 0x1C0, path);
         }
         *(char **)((char *)&lbl_804230D0 + 4) = (char *)&lbl_804230D0 + 8;
     } else {
-        fn_802E30C8(strings + 0x1D4, path);
+        Abend_Log(strings + 0x1D4, path);
     }
     fn_8012FAB8(strings + 0x2F4);
     lbl_804230D0 = langIndex;

@@ -796,10 +796,9 @@ int fn_8028F0C0(int *lists, int index, int excludeTexId) {
 #pragma scheduling invalid_target
 void fn_8028F114(register int *arg0, register int arg1, register int arg2)
 {
-  #pragma opt_lifetimes off
+  register int n3 = 0;
   register int n1 = 0;
   register int n2 = 0;
-  register int n3 = 0;
   void *tmp[64];
   memset(tmp, 0, 0x100);
   if (arg1 != (-2))
@@ -840,6 +839,9 @@ void fn_8028F114(register int *arg0, register int arg1, register int arg2)
         tmp[((*((int *) (((char *) arg0) + 0x100))) - n2) - 1] = item;
         n2++;
       }
+      if (1)
+      {
+      }
     }
 
     src++;
@@ -858,7 +860,7 @@ void fn_8028F114(register int *arg0, register int arg1, register int arg2)
     outer_loop:
     {
       void *item = *((void **) src);
-      int id = *((int *) (((char *) item) + 0xA4));
+      int id = (0, *((int *) (((char *) item) + 0xA4)));
       if ((id != arg1) && (id != arg2))
       {
         int *search = (int *) (tmp + n1);
@@ -1050,21 +1052,22 @@ void fn_8028F608(float *out0, float *out1, float (*matrix)[3], float angle)
   float b;
   float g;
   float e;
-      float c;
-      float y;
+  float c;
+  float y;
   float h;
   union 
   {
     float f;
     unsigned int u;
   } bits;
-    c = matrix[0][1];
   d = (bits.f = ((float) fn_8002EFB4(angle, 6.283185307179586)) - lbl_80564430);
   if (!(bits.u & 0x80000000))
   {
     if (1)
     {
- if (1) { }
+      if (1)
+      {
+      }
       x = lbl_80564424 - ((((lbl_80564434 * d) / lbl_80564430) - lbl_80564424) * (((lbl_80564434 * d) / lbl_80564430) - lbl_80564424));
     }
   }
@@ -1074,7 +1077,7 @@ void fn_8028F608(float *out0, float *out1, float (*matrix)[3], float angle)
     x = -(lbl_80564424 - ((((lbl_80564434 * d) / lbl_80564430) - lbl_80564424) * (((lbl_80564434 * d) / lbl_80564430) - lbl_80564424)));
   }
   d2 = (bits.f = ((float) fn_8002EFB4(lbl_80564438 + angle, 6.283185307179586)) - lbl_80564430);
-  if (!(bits.u & 0x80000000))
+  if (!((bits.u & 0xFFFFFFFFFFFFFFFFu) & 0x80000000))
   {
     y = lbl_80564424 - ((((lbl_80564434 * d2) / lbl_80564430) - lbl_80564424) * (((lbl_80564434 * d2) / lbl_80564430) - lbl_80564424));
   }
@@ -1085,6 +1088,7 @@ void fn_8028F608(float *out0, float *out1, float (*matrix)[3], float angle)
   }
   a = matrix[0][0];
   b = matrix[1][0];
+  c = matrix[0][1];
   e = matrix[1][1];
   g = matrix[0][2];
   h = matrix[1][2];
@@ -1461,7 +1465,7 @@ void initEffectFromArgs(void *effectOut, void *createArgs, int unused) {
 }
 
 extern int fn_80287B5C(int);
-extern int fn_802E30C8(void *, const char *, ...);
+extern int Abend_Log(void *, const char *, ...);
 extern char lbl_8055C918[4];
 extern char lbl_80349024[];
 extern char lbl_80349078[];
@@ -1475,7 +1479,7 @@ void appendParticleEntry(void *emitterPtr, int basePosAddr, float *generatedPos,
     float *basePos = (float *)basePosAddr;
     if (lbl_8055F73C == 0 && lbl_8055F74C == 0) {
         lbl_8055F74C = 1;
-        fn_802E30C8(lbl_8055C918, lbl_80349024);
+        Abend_Log(lbl_8055C918, lbl_80349024);
     }
     entry.p.a.x = basePos[0];
     entry.p.a.y = basePos[1];
@@ -1569,8 +1573,8 @@ void fn_80290160(void *arg0, void *arg1, void *arg2, float farg0)
   float c;
   float ad;
   float k;
-  float ab;
   float ae;
+  float ab;
   float y;
   volatile float spill10;
   volatile float spillC;
@@ -1606,7 +1610,7 @@ void fn_80290160(void *arg0, void *arg1, void *arg2, float farg0)
   ac = *((volatile float *) (((char *) arg2) + 8));
   ad = s * y;
   ae = u * y;
-  af = (new_var = x * y);
+  new_var = x * y; af = new_var;
   ag = v * ab;
   ah = ae * farg0;
   spill8 = ae;

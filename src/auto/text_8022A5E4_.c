@@ -22,7 +22,7 @@ extern int stricmp(const char*, const char*);
 extern void* fn_80131810(const char*, int, int);
 extern void* releaseValueFile(void*);
 extern void fn_80131820(void*);
-extern void fn_802E30C8(void*, ...);
+extern void Abend_Log(void*, ...);
 extern void fn_8022A858(int);
 typedef struct CfgObj CfgObj;
 typedef struct CfgVTab {
@@ -1214,7 +1214,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
                 styleIndex = node->getInt(strBase + 0x70);
             } else {
                 if (node->has(strBase + 0x7c) == 0) {
-                    fn_802E30C8(strBase + 0x88);
+                    Abend_Log(strBase + 0x88);
                     continue;
                 } else {
                     char *s = node->getStr(strBase + 0x7c);
@@ -1222,7 +1222,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
                 }
             }
             if (styleIndex < 0 || styleIndex >= 0x100) {
-                fn_802E30C8(strBase + 0xb4, node->getIntDef(strBase + 0x7c, (int)(strBase + 0xe4)));
+                Abend_Log(strBase + 0xb4, node->getIntDef(strBase + 0x7c, (int)(strBase + 0xe4)));
                 continue;
             }
             styleDesc = styleTemplate;
@@ -1238,7 +1238,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
                 } else if (stricmp(s, AlignCenter) == 0) {
                     hAlign = 4;
                 } else {
-                    fn_802E30C8(strBase + 0x120, s);
+                    Abend_Log(strBase + 0x120, s);
                 }
             }
             vAlign = 8;
@@ -1253,7 +1253,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
                 } else if (stricmp(s, AlignBottom) == 0) {
                     vAlign = 0x40;
                 } else {
-                    fn_802E30C8(strBase + 0x174, s);
+                    Abend_Log(strBase + 0x174, s);
                 }
             }
             styleDesc.w[2] = hAlign | vAlign;

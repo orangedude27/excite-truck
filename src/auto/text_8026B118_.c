@@ -104,7 +104,7 @@ extern void *fn_80028E00(char *, const char *);
 extern int fn_8012C33C(char *);
 extern void *getValueFile(char *);
 extern void releaseValueFile(void *);
-extern int fn_802E30C8(const char *, ...);
+extern int Abend_Log(const char *, ...);
 extern char *strchr(const char *, int);
 extern char *strncpy(char *, const char *, unsigned int);
 extern int stricmp(const char *, const char *);
@@ -148,7 +148,7 @@ extern "C" void fn_8026B260(void) {
         if (dot) *dot = iteratorOrZero;
         fn_80028E00(name, (const char *)&lbl_8055C504);
         if (!fn_8012C33C(name)) {
-            fn_802E30C8(base + 0xC, name);
+            Abend_Log(base + 0xC, name);
             return;
         }
         iteratorOrZero = (int)getValueFile(name);
@@ -162,10 +162,10 @@ extern "C" void fn_8026B260(void) {
             }
         } while (entry);
         releaseValueFile(it);
-        fn_802E30C8(base + 0x34, lbl_8055F4C8, name);
+        Abend_Log(base + 0x34, lbl_8055F4C8, name);
         return;
     }
-    fn_802E30C8(base + 0x5C);
+    Abend_Log(base + 0x5C);
 }
 
 #pragma cplusplus reset

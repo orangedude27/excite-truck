@@ -1366,7 +1366,7 @@ void* fn_8026DDD0(void) {
 extern void fn_801E9DC4(void *);
 extern char lbl_80346A70[];
 extern f32 lbl_80563E18;
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 #pragma push
 #pragma opt_propagation off
 #pragma dont_inline on
@@ -1378,7 +1378,7 @@ void fn_8026DDD8(s32 arg0) {
         if (lbl_8055F4F0 == r23) {
             if (getRegisteredObject(++lbl_8055F4F0) == 0) lbl_8055F4F0 = 0;
         }
-        fn_802E30C8(lbl_80346A70, lbl_8055F4F0, r23);
+        Abend_Log(lbl_80346A70, lbl_8055F4F0, r23);
     }
     if ((s32)lbl_8055F4E0 != arg0) {
         if (arg0 == 2) {

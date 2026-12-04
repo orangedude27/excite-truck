@@ -46,7 +46,7 @@ extern u8 lbl_8041DC10[];
 extern s32 lbl_8041DF30[];
 extern void fn_80127C90(void (*)(void), const char*);
 extern void fn_80127D58(void (*)(void));
-extern void fn_802E30C8(const char*, ...);
+extern void Abend_Log(const char*, ...);
 extern s32 KERNEL_GetTimeMs(void);
 extern u64 lbl_8055DF28;
 extern s32 lbl_8055DF28_unused;
@@ -64,19 +64,15 @@ extern u64 KERNEL_GetTimeUs(void);
 
 #pragma dont_inline on
 s32 fn_801274C8(void) {
-#pragma dont_inline on
-    s32 *p = *(s32 **)&lbl_8041DEE0;
-    s32 count = *(s32 *)((u8 *)&lbl_8041DEE0 + 8);
-    u8 *endp = (u8 *)p + count * 4;
-    s32 i = 0, off = 0;
-    while (count - i - 1 >= 0 && (u8 *)endp - off - 4 != 0) {
-        s32 idx = *p;
-        off += 4;
-        i += 1;
-        p = (s32 *)((u8 *)lbl_8041D790 + idx * 0x48);
-        lbl_8041D790[idx * 0x48 + 0x42] = 1;
+    register u8 *base = lbl_8041D790;
+    s32 * const end = lbl_8041DEE0.next + lbl_8041DEE0.zero;
+    s32 i = 0;
+    s32 *p;
+    while ((p = (lbl_8041DEE0.zero - i - 1 >= 0) ? (end - i - 1) : NULL) != NULL) {
+        base[*p * 0x48 + 0x42] = 1;
+        i++;
     }
-    return 0;
+    return (s32)p;
 }
 #pragma scheduling invalid_target
 s32 fn_80127538(void) {
@@ -105,17 +101,17 @@ s32 fn_80127538(void) {
     fn_80127D58(fn_80127968);
     if (lbl_8055DF44 == 0)
         return;
-    fn_802E30C8(messages + 0xD0);
-    fn_802E30C8(messages + 0x108, lbl_8055DF44);
+    Abend_Log(messages + 0xD0);
+    Abend_Log(messages + 0x108, lbl_8055DF44);
     counter = lbl_8041DF30;
     index = 0;
     while (index < lbl_8055DF44) {
         s32 startTime = counter[2];
-        fn_802E30C8(messages + 0x11C, startTime, counter[5] - startTime, counter[0], counter[1]);
+        Abend_Log(messages + 0x11C, startTime, counter[5] - startTime, counter[0], counter[1]);
         counter += 3;
         index++;
     }
-    fn_802E30C8(messages + 0xD0);
+    Abend_Log(messages + 0xD0);
 }
 
 void fn_8012766C(void) {
@@ -187,7 +183,7 @@ void fn_8012766C(void) {
     lbl_8055DF38 = 0;
 
     idx = 0;
-    for (i = 0; i < 2; i++, idx += 7) {
+    for (i = 0, idx = 0; i < 2; i++, idx += 7) {
         if (r5[0x00] != 0) **(u32**)(r5 + 0x24) = 0;
         if (r5[0x2C] != 0) **(u32**)(r5 + 0x50) = 0;
         if (r5[0x58] != 0) **(u32**)(r5 + 0x7C) = 0;
@@ -199,7 +195,7 @@ void fn_8012766C(void) {
         r5 += 0x160;
     }
 
-    lbl_8055DF40 = KERNEL_GetTimeMs();
+    lbl_8055DF40 = fn_802E2C20();
 
     c.p = (void (**)(s32))(base + 0x480);
     c.n = 0;
@@ -266,7 +262,7 @@ extern u32 lbl_8055DF1C;
 extern s32 lbl_8055DF44;
 extern void fn_80127C90(void (*)(void), const char*);
 extern void fn_80127D58(void (*)(void));
-extern void fn_802E30C8(const char*, ...);
+extern void Abend_Log(const char*, ...);
 extern const char lbl_80329EF4[];
 extern const char lbl_80329E30[];
 extern u8 lbl_8041D790[];

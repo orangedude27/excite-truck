@@ -8,7 +8,7 @@ extern void *fn_8012850C(s32, const char *);
 extern void *fn_8002F37C(void *, void (*)(void), void *, s32, s32);
 extern void *fn_802CE3A4(s32, s32, s32);
 extern s32 fn_802CE630(void *, const char *, s32);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void fn_802025D4(void);
 extern int sprintf(char *, const char *, ...);
 extern char lbl_8033B9F8[];
@@ -204,9 +204,9 @@ void fn_802023D4(void) {
     }
     releaseValueFile(manager);
     lbl_8055ECCC = fn_80202248((int)(config + 0x34));
-    if (lbl_8055ECCC != -1) fn_802E30C8(config + 0x44);
+    if (lbl_8055ECCC != -1) Abend_Log(config + 0x44);
     lbl_8055ECD0 = fn_80202248((int)(config + 0x5C));
-    if (lbl_8055ECD0 != -1) fn_802E30C8(config + 0x6C);
+    if (lbl_8055ECD0 != -1) Abend_Log(config + 0x6C);
     position_defaults = (f32 *)(state + 0xAC);
     flags = (s32 *)(state + 0x18);
     last_flag = (s32 *)(state + 0x28);

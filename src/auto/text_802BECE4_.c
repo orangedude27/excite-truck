@@ -25,7 +25,7 @@ extern int fn_801E85AC(void);
 extern int fn_802C00A4(void);
 extern int fn_8012C33C();
 extern int fn_802C6FC0(int, int, int);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern char lbl_8034AD78[];
 extern int lbl_8055CF68;
 extern void fn_801E866C(int);
@@ -127,7 +127,7 @@ extern "C" void fn_802BEDFC(void) {
             lbl_8055FAE8 = fn_802BECE4(style->setProperty(strings + 0x68, (const char *)&lbl_8055CF80), lbl_8055FAE8);
             lbl_8055FAEC = fn_802BECE4(style->setProperty(strings + 0x78, (const char *)&lbl_8055CF80), lbl_8055FAEC);
             lbl_8055FAF0 = fn_802BECE4(style->setProperty(strings + 0x90, (const char *)&lbl_8055CF80), lbl_8055FAF0);
-            fn_802E30C8(strings + 0xA4, lbl_8055FAE4, lbl_8055FAE8, lbl_8055FAEC, lbl_8055FAF0);
+            Abend_Log(strings + 0xA4, lbl_8055FAE4, lbl_8055FAE8, lbl_8055FAEC, lbl_8055FAF0);
         }
         releaseValueFile(resource);
     }
@@ -214,90 +214,109 @@ extern void gxClearTexCoordMtxFlag(void);
 extern void DrawList_reapplyProjection(void);
 #pragma scheduling invalid_target
 #pragma processor 750
-void fn_802BF160(void) {
-    unsigned int scratch[17];
-    register unsigned int *table;
-    register volatile float *point;
-    register unsigned int *src;
-    register unsigned int i;
-    register float f27, f28, f29, f30, f31;
-    register float f2, f0, f1, f3, f5, f4;
-    register unsigned int m3, m5, m7, m0, m1, m2, m4, m6;
-    float elapsed, rate;
-
-    if (lbl_8055CF6C == -1) return;
-    elapsed = fn_802BEFB4();
-    rate = fn_801E7E24();
-    lbl_8055FAF8 += elapsed * rate;
-    src = lbl_802FABD8;
-    scratch[8] = *src++; scratch[9] = *src++; scratch[10] = *src++;
-    scratch[11] = *src++; scratch[12] = *src++; scratch[13] = *src++;
-    scratch[14] = *src++; scratch[15] = *src++; scratch[16] = *src;
-    fn_802C9648(lbl_80564D98);
-    gxSetTexCoordMtxFlag();
-
-    f31 = lbl_80564D80;
-    f30 = lbl_80564DA8;
-    point = (volatile float *)(scratch + 8);
-    table = lbl_802FAC00;
-    f29 = lbl_80564DAC;
-    f28 = lbl_80564D90;
-    i = 0;
-    do {
-        f1 = lbl_8055FAF8;
-        f0 = point[2];
-        f1 = f1 + f0;
-        f27 = (float)fn_8002EFB4((double)f1, lbl_80564DA0);
-        f1 = f27;
-        f2 = (float)cos((double)f1);
-        f0 = point[0];
-        f1 = f31 - f0;
-        f0 = f2 - f30;
-        f2 = f0 * f29;
-        if (f31 < f2) f2 = f31;
-        f2 = (f2 > f28) ? f2 : f28;
-        f3 = point[0];
-        f0 = f1 - f28;
-        m3 = table[3];
-        f1 = f27;
-        f5 = f31 / f3;
-        m5 = table[5];
-        m7 = table[7];
-        m0 = table[0];
-        m1 = table[1];
-        f2 = f2 * f0;
-        m2 = table[2];
-        f0 = -f5;
-        m4 = table[4];
-        m6 = table[6];
-        f4 = f28 + f2;
-        scratch[3] = m3;
-        f2 = point[1];
-        scratch[5] = m5;
-        f3 = f4 + f3;
-        f4 = f0 * f4;
-        scratch[7] = m7;
-        f0 = f31 - f3;
-        scratch[0] = m0;
-        scratch[1] = m1;
-        f0 = f5 * f0;
-        scratch[2] = m2;
-        f0 = f31 + f0;
-        scratch[4] = m4;
-        f0 = f0 - f4;
-        scratch[6] = m6;
-        ((volatile float *)scratch)[3] = f2;
-        ((volatile float *)scratch)[5] = f0;
-        ((volatile float *)scratch)[7] = f4;
-        fn_802C9900(fn_802BF02C(f27, (int)m6));
-        gxLoadTexMtx(0, (int)scratch);
-        DrawModelInstance(lbl_8055CF6C);
-        ++i;
-        point += 3;
-    } while (i < 3);
-    fn_802C9904();
-    gxClearTexCoordMtxFlag();
-    DrawList_reapplyProjection();
+void fn_802BF160(void)
+{
+  unsigned int scratch[17];
+  register unsigned int *table;
+  register volatile float *point;
+  register unsigned int *src;
+  register unsigned int i;
+  register float f27;
+  register float f28;
+  register float f29;
+  register float f30;
+  register float f31;
+  register float f2;
+  register float f0;
+  register float f1;
+  register float f5;
+  register float f4;
+  register unsigned int m7;
+  register unsigned int m3;
+  register unsigned int m5;
+  register unsigned int m0;
+  register unsigned int m1;
+  register unsigned int m2;
+  register unsigned int m4;
+  register unsigned int m6;
+  float elapsed;
+  float rate;
+  if (lbl_8055CF6C == (-1))
+  {
+    return;
+  }
+  elapsed = fn_802BEFB4();
+  rate = fn_801E7E24();
+  lbl_8055FAF8 += elapsed * rate;
+  src = lbl_802FABD8;
+  scratch[8] = *(src++); scratch[9] = *(src++); scratch[10] = *(src++);
+  scratch[11] = *(src++); scratch[12] = *(src++); scratch[13] = *(src++);
+  scratch[14] = *(src++); scratch[15] = *(src++); scratch[16] = *src;
+  fn_802C9648(lbl_80564D98);
+  fn_802D3D6C();
+  f31 = lbl_80564D80;
+  f30 = lbl_80564DA8;
+  point = (volatile float *) (scratch + 8);
+  table = lbl_802FAC00;
+  f29 = lbl_80564DAC;
+  f28 = lbl_80564D90;
+  i = 0;
+  do
+  {
+    register float f3;
+    f1 = (f1 = lbl_8055FAF8) + (f0 = point[2]);
+    f27 = (float) fn_8002EFB4((double) f1, lbl_80564DA0);
+    f1 = f27;
+    f2 = (float) cos((double) f1);
+    f0 = point[0];
+    f1 = f31 - f0;
+    f0 = f2 - f30;
+    f2 = f0 * f29;
+    f2 = (f31 < f2) ? f31 : f2;
+    f2 = (f2 > f28) ? f2 : f28;
+    f3 = point[0];
+    f0 = f1 - f28;
+    m3 = table[3];
+    f1 = f27;
+    f5 = f31 / f3;
+    m5 = table[5];
+    m7 = table[7];
+    m0 = table[0];
+    m1 = table[1];
+    f2 = f2 * f0;
+    m2 = table[2];
+    f0 = -f5;
+    m4 = table[4];
+    m6 = table[6];
+    f4 = f28 + f2;
+    scratch[3] = m3;
+    f2 = point[1];
+    scratch[5] = m5;
+    f3 = f4 + f3;
+    f4 = f0 * f4;
+    scratch[7] = m7;
+    f0 = f31 - f3;
+    scratch[0] = m0;
+    scratch[1] = m1;
+    f0 = f5 * f0;
+    scratch[2] = m2;
+    f0 = f31 + f0;
+    scratch[4] = m4;
+    f0 = f0 - f4;
+    scratch[6] = m6;
+    ((volatile float *) scratch)[3] = f2;
+    ((volatile float *) scratch)[5] = f0;
+    ((volatile float *) scratch)[7] = f4;
+    fn_802C9900(fn_802BF02C(f27, (int) m6));
+    gxLoadTexMtx(0, (int) scratch);
+    fn_802C7040(lbl_8055CF6C);
+    ++i;
+    point += 3;
+  }
+  while (i < 3);
+  fn_802C9904();
+  fn_802D3D80();
+  fn_802C967C();
 }
 void fn_802BF350(void) {
     // Initializes the water system: resets state, populates per-instance handles, logs activation, and caches an asset handle.
@@ -307,7 +326,7 @@ void fn_802BF350(void) {
     for (i = 0; i < lbl_8055FADC; i++) {
         lbl_804C07F0[i] = (void *)fn_802C00A4();
         if (i == 0 && lbl_804C07F0[i] != 0) {
-            fn_802E30C8(lbl_8034AD78);
+            Abend_Log(lbl_8034AD78);
         }
     }
     if (fn_8012C33C(lbl_8055CF68) != 0) {
@@ -1444,7 +1463,7 @@ extern int fn_801E85AC(void);
 extern int fn_802C00A4(void);
 extern int fn_8012C33C();
 extern int fn_802C6FC0(int, int, int);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern char lbl_8034AD78[];
 extern int lbl_8055CF68;
 extern void fn_801E866C(int);

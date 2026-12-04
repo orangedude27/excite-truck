@@ -13,7 +13,7 @@ extern long KERNEL_GetTimeMs(void);
 extern long *fn_8012850C(long, void *);
 extern void fn_8001255C(const char *, float);
 extern void fn_8000D878(void);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void fn_802ECC18(long);
 extern void fn_801E89FC(void);
 extern void fn_801E9564(long);
@@ -165,7 +165,7 @@ void fn_801E7984(long arg0) {
     fn_8001255C(strings + 0x40, lbl_80562DA8); fn_801EA38C(); fn_80127464();
     fn_802023D4(); fn_80127464(); fn_800125D4(strings + 0x4c, 1);
     fn_8000D878(); fn_802C2C60(1); fn_802C8218(0); fn_80203FEC(); fn_80127464();
-    fn_802E30C8(strings + 0x60, fn_802E2C20() - start);
+    Abend_Log(strings + 0x60, fn_802E2C20() - start);
     fn_802ECC18(1); fn_80127464();
 }
 #pragma scheduling on
@@ -1307,7 +1307,7 @@ void fn_801E8F10(long arg0) {
     fn_8012E81C(lbl_80339BA0 + 0x178);
     fn_8012E81C(lbl_80339BA0 + 0x188);
     cnt = (unsigned)arg0 + 0x20;
-    fn_802E30C8(lbl_80339BA0 + 0x194, *(long *)(cnt + 0x3C0));
+    Abend_Log(lbl_80339BA0 + 0x194, *(long *)(cnt + 0x3C0));
     p = (struct Rec78 *)cnt;
     for (i = 0; i < *(long *)(cnt + 0x3C0); i++, p++) {
         sprintf(lbl_804881E8, lbl_80339BA0 + 0x1B0, i);
@@ -1575,7 +1575,7 @@ void fn_801E96D8(long arg0) {
                     }
                     fn_80127464();
                 } while (var_r19 == 0);
-                fn_802E30C8(sbase + 0x1E8, var_r17, ((char *(*)(void *))(*(void ***)var_r22)[2])(var_r22));
+                Abend_Log(sbase + 0x1E8, var_r17, ((char *(*)(void *))(*(void ***)var_r22)[2])(var_r22));
             }
             var_r23 += 1;
             var_r22 = ((void **(*)(void *, long))(*(void ***)temp_r3_3)[3])(temp_r3_3, var_r23);

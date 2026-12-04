@@ -9,7 +9,7 @@ extern f32 getPictureWidth(int);
 extern f32 lbl_80564EE8;
 extern f32 lbl_80564EEC;
 extern int ArtSetGet(char*);
-extern int fn_802E30C8(const char*, ...);
+extern int Abend_Log(const char*, ...);
 extern unsigned int strlen(const char*);
 extern char gxGetImageLongNameFmt[];
 extern unsigned char gxGetImageWarnedLongName;
@@ -22,7 +22,7 @@ int gxGetImageArt(char* imageName) {
     /* Get an image handle, but reject names longer than 15 characters (once). */
     if (strlen(imageName) > 15) {
         if (WARNED_LONG_NAME == 0) {
-            fn_802E30C8(gxGetImageLongNameFmt, imageName);
+            Abend_Log(gxGetImageLongNameFmt, imageName);
         }
         WARNED_LONG_NAME = 1;
         return 0;

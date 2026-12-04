@@ -141,7 +141,7 @@ extern s32 fn_80265D58(void);
 extern s32 fn_80204024(void);
 extern void fn_8012BF28(void);
 extern void fn_801E952C(void *);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void fn_80129AEC(s32);
 extern s32 fn_802ECEEC(void);
 extern void fn_802ECEC0(void);
@@ -186,7 +186,7 @@ void fn_8023B9EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         frame.context.zero = 0;
         frame.context.arg3 = arg3;
         if (fn_8023B764(arg3, frame.context.value) != 0) {
-            fn_802E30C8(lbl_80341328);
+            Abend_Log(lbl_80341328);
             frame.context.flags |= 2;
         }
         fn_8023B904(&frame.context, (void *)arg2, arg4);
@@ -530,7 +530,7 @@ extern "C" void fn_8023BFBC(s32 eventId, s32 contestIdx) {
     contest = (struct ContestEntry *)fn_80012870(eventId, contestIdx);
     typeName = (const char *)fn_80007FF0(contest->type);
     contestName = ((struct ParamTable *)contest->table)->getName((const char *)&contest_name_key, typeName);
-    fn_802E30C8(lbl_8034137C, event->name, contestName, event->track);
+    Abend_Log(lbl_8034137C, event->name, contestName, event->track);
     players = player_count;
     sign = players >> 31;
     channelCount = (sign ^ players) - sign;

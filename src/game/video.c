@@ -23,7 +23,7 @@ extern void videoRingFlushSlot(void *);
 extern void fn_802E27B8(void *);
 extern u8 fn_802ECC10(void);
 extern char lbl_8034CBE0[], lbl_8034CBF8[];
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void KERNEL_GetTimeMs(void);
 extern void fn_801284F8(void *, void *);
 extern char lbl_8034CB68[];
@@ -884,17 +884,17 @@ void fn_802E0D44(u32 size)
     align = 0;
     while ((current = *scan) != 0)
     {
-      u8 *other = *anchor;
       u32 adjacent = 1;
+      u8 *other = *anchor;
       u32 a = *((u32 *) (head + 4));
-      if (((((other + a) + (*((u32 *) (other + 4)))) + 1) != current) && ((((current + a) + (*((u32 *) (current + 4)))) + 1) != other))
+      if (((((other + 1) + a) + (*((u32 *) (other + 4)))) != current) && ((((current + 1) + a) + (*((u32 *) (current + 4)))) != other))
       {
         adjacent = 0;
       }
       if (adjacent != 0)
       {
         u8 **selected = anchor;
-        if ((((current + a) + (*((u32 *) (current + 4)))) + 1) == other)
+        if ((((current + 1) + a) + (*((u32 *) (current + 4)))) == other)
         {
           selected = scan;
           scan = anchor;
@@ -903,7 +903,7 @@ void fn_802E0D44(u32 size)
           u8 *kept = *selected;
           anchor = selected;
           align = 1;
-          *((u32 *) (kept + 4)) = ((*((u32 *) (kept + new_var))) + (*((u32 *) ((*scan) + 4)))) + ((a + 16) & (~a));
+          *((u32 *) (kept + 4)) = ((*((u32 *) ((*scan) + 4))) + ((a + 16) & (~a))) + (*((u32 *) (kept + new_var)));
           *scan = *((u8 **) ((*scan) + 8));
         }
       }
@@ -955,7 +955,7 @@ extern void fn_801176FC(s32, void *);
     binkHandle = fn_8011770C(video + 8, 0x100400);
     *(s32 *)(video + 4) = binkHandle;
     if (binkHandle != 0) {
-        fn_802E30C8(messages + 0x10, video + 8);
+        Abend_Log(messages + 0x10, video + 8);
         fn_80117618(*(s32 *)(video + 4), video + 0x150);
         fn_80117618(*(s32 *)(video + 4), video + 0x150);
         if (buildImageBankTextures(video + 0x50) == 0) {
@@ -964,7 +964,7 @@ extern void fn_801176FC(s32, void *);
         fn_801176FC(*(s32 *)(video + 4), video + 0x150);
         *(s32 *)(video + 0x4C) = ((s32 (*)(void))KERNEL_GetTimeMs)();
     } else {
-        fn_802E30C8(messages + 0x48, video + 8);
+        Abend_Log(messages + 0x48, video + 8);
     }
 }
 
@@ -1007,25 +1007,25 @@ extern void fn_801176FC(s32, void *);
     heap = (SimpleHeap *)lbl_8055FEE8;
     if (heap != 0) {
         if (heap->allocList != 0) {
-            fn_802E30C8(lbl_8034BBA8, lbl_8034BB1C); /* "SimpleHeap dump: %s", "~SimpleHeap" */
-            fn_802E30C8(lbl_8034BB9C);               /* "Allocated:" */
+            Abend_Log(lbl_8034BBA8, lbl_8034BB1C); /* "SimpleHeap dump: %s", "~SimpleHeap" */
+            Abend_Log(lbl_8034BB9C);               /* "Allocated:" */
             block = heap->allocList;
             allocatedTotal = 0;
             while (block != 0) {
-                fn_802E30C8(lbl_8034BB88, (void *)(block + 1), block->size); /* "\tuser ptr %8.8p: %d" */
+                Abend_Log(lbl_8034BB88, (void *)(block + 1), block->size); /* "\tuser ptr %8.8p: %d" */
                 allocatedTotal += block->size;
                 block = block->next;
             }
-            fn_802E30C8(lbl_8034BB7C, allocatedTotal >> 10);  /* "\t%dK total" */
+            Abend_Log(lbl_8034BB7C, allocatedTotal >> 10);  /* "\t%dK total" */
             freeBytes = 0;
-            fn_802E30C8((const char *)&lbl_8055D098); /* "Free:" */
+            Abend_Log((const char *)&lbl_8055D098); /* "Free:" */
             block = heap->freeList;
             while (block != 0) {
-                fn_802E30C8(lbl_8034BB68, (void *)(block + 1), block->size); /* "\tuser ptr %8.8p: %d" */
+                Abend_Log(lbl_8034BB68, (void *)(block + 1), block->size); /* "\tuser ptr %8.8p: %d" */
                 freeBytes += block->size;
                 block = block->next;
             }
-            fn_802E30C8(lbl_8034BB5C, freeBytes >> 10); /* "\t%dK total" */
+            Abend_Log(lbl_8034BB5C, freeBytes >> 10); /* "\t%dK total" */
             Abend_Panic(lbl_8034BAEC); /* panic: "SimpleHeap Destroyed with pending allocations" */
         }
         fn_80128668((void *)heap);
@@ -1095,12 +1095,12 @@ s32 fn_802E11A4(const char *name, u8 mode) {
 #pragma pop
 /* Log and unload a movie: destroy it, run movie teardown, and close its handle. */
 /* Log "drMovieUnload" and tear down a Bink movie: run the free hook, close the loaded Bink handle, then free the movie object. */ void BinkMovie_Unload(void *movie) {
-    extern void fn_802E30C8(const char *, ...);
+    extern void Abend_Log(const char *, ...);
     extern void *fn_802E0BA4(void);
     extern void BinkMovie_FreeObject(void);
     extern void VideoObject_FreeBink();
     extern char lbl_8034CBD0[];
-    fn_802E30C8(lbl_8034CBD0);
+    Abend_Log(lbl_8034CBD0);
     ((void (*)(void *))fn_802E0BA4)(movie);
     VideoObject_FreeBink();
     ((void (*)(void *))BinkMovie_FreeObject)(movie);
@@ -1114,7 +1114,7 @@ void fn_802E12DC(void) {
     s32 nowMs;
     if (movie->binkHandle != 0 &&
         *(s32 *)((char *)movie->binkHandle + 0x1C) != 0) {
-        fn_802E30C8(lbl_8034CBE0);
+        Abend_Log(lbl_8034CBE0);
         VideoObject_FreeBink(movie);
     }
     if (movie->binkHandle == 0)
@@ -1124,7 +1124,7 @@ void fn_802E12DC(void) {
         fn_801186B8((void *)movie->binkHandle);
         nowMs = ((s32 (*)(void))KERNEL_GetTimeMs)();
         if (nowMs - movie->frameTimerMs > 0x96) {
-            fn_802E30C8(lbl_8034CBF8);
+            Abend_Log(lbl_8034CBF8);
             movie->frameTimerMs = nowMs - 0x20;
         }
         if (nowMs - movie->frameTimerMs > 0x1E) {
@@ -1148,125 +1148,177 @@ extern const u8 lbl_805650C8, lbl_805650C9, lbl_805650CA, lbl_805650CB;
 extern const f32 lbl_805650CC, lbl_805650D0, lbl_805650D4, lbl_805650D8, lbl_805650DC, lbl_805650E0;
 extern const u16 lbl_80565238, lbl_8056523A, lbl_8056523C, lbl_8056523E;
 #pragma processor 7400
-void fn_802E13D8(f32 p0, f32 p1, f32 p2, f32 p3, void *arg0) {
-    register f32 v31 = p0;
-    register f32 v28 = p1;
-    register f32 v30 = p2;
-    register f32 v29 = p3;
-    f32 sp30[24];
-    u16 sp20[6];
-    GXColor kColor;
-    u16 tevColor[4];
-    u8 *var_r3;
-    f32 temp_f1;
-    f32 temp_f2;
-    f32 var_f1;
-    f32 var_f1_2;
-    f32 var_f1_3;
-    f32 var_f1_4;
-    f32 var_f1_5;
-    f32 var_f1_6;
-    f32 var_f1_7;
-    f32 var_f1_8;
-    s32 temp_r4;
-    s32 temp_r4_2;
-    s32 temp_r5;
-    s32 temp_r5_2;
-    s32 temp_r6;
-    s32 var_ctr;
-    s32 var_r6;
-    void *temp_r31;
-    u32 *temp_r5_3;
-    u32 *temp_r3;
-    temp_r31 = fn_802E0BA4();
-    gxInitRenderState();
-    if (*(u32 **)((u8 *)temp_r31 + 4) != 0) {
-        fn_802C8C04(-1);
-        var_r3 = (u8 *)sp30;
-        var_r6 = 0;
-        for (var_ctr = 0; var_ctr < 2; var_ctr++) {
-            temp_r4 = var_r6 & 1;
-            if (temp_r4 != 0) var_f1 = lbl_805650CC;
-            else var_f1 = lbl_805650D0;
-            temp_r5 = var_r6 & 2;
-            *(f32 *)(var_r3 + 0) = var_f1;
-            if (temp_r5 != 0) var_f1_2 = lbl_805650D4;
-            else var_f1_2 = lbl_805650D0;
-            *(f32 *)(var_r3 + 4) = var_f1_2;
-            *(f32 *)(var_r3 + 8) = lbl_805650D0;
-            if (temp_r4 != 0) var_f1_3 = lbl_805650D8;
-            else var_f1_3 = lbl_805650D0;
-            *(f32 *)(var_r3 + 0x10) = var_f1_3;
-            if (temp_r5 != 0) var_f1_4 = lbl_805650D8;
-            else var_f1_4 = lbl_805650D0;
-            *(f32 *)(var_r3 + 0x14) = var_f1_4;
-            temp_r6 = var_r6 + 1;
-            temp_r4_2 = temp_r6 & 1;
-            *(s32 *)(var_r3 + 0xC) = -1;
-            if (temp_r4_2 != 0) var_f1_5 = lbl_805650CC;
-            else var_f1_5 = lbl_805650D0;
-            temp_r5_2 = temp_r6 & 2;
-            *(f32 *)(var_r3 + 0x18) = var_f1_5;
-            if (temp_r5_2 != 0) var_f1_6 = lbl_805650D4;
-            else var_f1_6 = lbl_805650D0;
-            *(f32 *)(var_r3 + 0x1C) = var_f1_6;
-            *(f32 *)(var_r3 + 0x20) = lbl_805650D0;
-            if (temp_r4_2 != 0) var_f1_7 = lbl_805650D8;
-            else var_f1_7 = lbl_805650D0;
-            *(f32 *)(var_r3 + 0x28) = var_f1_7;
-            if (temp_r5_2 != 0) var_f1_8 = lbl_805650D8;
-            else var_f1_8 = lbl_805650D0;
-            *(f32 *)(var_r3 + 0x2C) = var_f1_8;
-            var_r6 = temp_r6 + 1;
-            *(s32 *)(var_r3 + 0x24) = -1;
-            var_r3 += 0x30;
-        }
-        {
-            register volatile const u16 *indexPtr = lbl_802FAE28;
-            sp20[0] = *indexPtr++;
-            sp20[1] = *indexPtr++;
-            sp20[2] = *indexPtr++;
-            sp20[3] = *indexPtr++;
-            sp20[4] = *indexPtr++;
-            sp20[5] = *indexPtr++;
-        }
-        DrawList_SubmitTriangles(sp30, 4, sp20, 6, sp20[4], sp20[3], sp20[2], sp20[1]);
-        DrawList_RestoreNormalMode();
-        temp_r5_3 = *(u32 **)((u8 *)temp_r31 + 4);
-        temp_f1 = (f32)temp_r5_3[0];
-        temp_f2 = (f32)temp_r5_3[1];
-        v31 = lbl_805650DC + v31;
-        v28 = lbl_805650E0 + -v28;
-        v30 = v30 / temp_f1;
-        v29 = v29 / temp_f2;
-        GXSetZMode(0, 7, 0);
-        GXSetColorUpdate(1);
-        GXSetAlphaCompare(7, 0, 1, 0, 0);
-        temp_r3 = *(u32 **)((u8 *)temp_r31 + 4);
-        fn_802E1DA4((u8 *)temp_r31 + 0x50, temp_r3[0], temp_r3[1], v31, v28, v30, v29, lbl_805650D8);
-        fn_802D007C(lbl_805650D8);
-        GXSetTevSwapMode(0, 0, 0);
-        GXSetTevSwapMode(1, 0, 0);
-        GXSetTevSwapMode(2, 0, 0);
-        GXSetTevSwapMode(3, 0, 0);
-        tevColor[0] = lbl_80565238;
-        tevColor[1] = lbl_8056523A;
-        tevColor[2] = lbl_8056523C;
-        tevColor[3] = lbl_8056523E;
-        ((void (*)(s32, void *))GXSetTevColorS10)(1, tevColor);
-        kColor.r = lbl_805650C8;
-        kColor.g = lbl_805650C9;
-        kColor.b = lbl_805650CA;
-        kColor.a = lbl_805650CB;
-        GXSetTevKColor(0, kColor);
-        GXSetTevKColor(1, kColor);
-        GXSetTevKColor(2, kColor);
-        GXSetTevSwapModeTable(0, 0, 1, 2, 3);
-        gxInitRenderState();
-        KERNEL_GetTimeMs();
+void fn_802E13D8(f32 p0, f32 p1, f32 p2, f32 p3, void *arg0)
+{
+  register f32 v31 = p0;
+  register f32 v28 = p1;
+  register f32 v30 = p2;
+  register f32 v29 = p3;
+  f32 sp30[24];
+  u16 sp20[6];
+  GXColor kColor;
+  u16 tevColor[4];
+  u8 *var_r3;
+  f32 temp_f1;
+  f32 temp_f2;
+  f32 var_f1;
+  f32 var_f1_2;
+  f32 var_f1_3;
+  f32 var_f1_4;
+  f32 var_f1_5;
+  f32 var_f1_6;
+  f32 var_f1_7;
+  f32 var_f1_8;
+  s32 temp_r4;
+  s32 temp_r4_2;
+  s32 temp_r5;
+  s32 temp_r5_2;
+  s32 temp_r6;
+  s32 var_ctr;
+  s32 var_r6;
+  void *temp_r31;
+  u32 *temp_r5_3;
+  u32 *temp_r3;
+  temp_r31 = fn_802E0BA4();
+  fn_802D3360();
+  if ((*((u32 **) (((u8 *) temp_r31) + 4))) != 0)
+  {
+    fn_802C8C04(-1);
+    var_r3 = (u8 *) sp30;
+    var_r6 = 0;
+    for (var_ctr = 0; var_ctr < 2; var_ctr++)
+    {
+      temp_r4 = var_r6 & 1;
+      if (temp_r4 != 0)
+      {
+        var_f1 = lbl_805650CC;
+      }
+      else
+      {
+        var_f1 = lbl_805650D0;
+      }
+      temp_r5 = var_r6 & 2;
+      *((f32 *) (var_r3 + 0)) = var_f1;
+      if (temp_r5 != 0)
+      {
+        var_f1_2 = lbl_805650D4;
+      }
+      else
+      {
+        var_f1_2 = lbl_805650D0;
+      }
+      *((f32 *) (var_r3 + 4)) = var_f1_2;
+      *((f32 *) (var_r3 + 8)) = lbl_805650D0;
+      if (temp_r4 != 0)
+      {
+        var_f1_3 = lbl_805650D8;
+      }
+      else
+      {
+        var_f1_3 = lbl_805650D0;
+      }
+      *((f32 *) (var_r3 + 0x10)) = var_f1_3;
+      if (temp_r5 != 0)
+      {
+        var_f1_4 = lbl_805650D8;
+      }
+      else
+      {
+        var_f1_4 = lbl_805650D0;
+      }
+      *((f32 *) (var_r3 + 0x14)) = var_f1_4;
+      temp_r6 = var_r6 + 1;
+      temp_r4_2 = temp_r6 & 1;
+      *((s32 *) (var_r3 + 0xC)) = -1;
+      if (temp_r4_2 != 0)
+      {
+        var_f1_5 = lbl_805650CC;
+      }
+      else
+      {
+        var_f1_5 = lbl_805650D0;
+      }
+      temp_r5_2 = temp_r6 & 2;
+      *((f32 *) (var_r3 + 0x18)) = var_f1_5;
+      if (temp_r5_2 != 0)
+      {
+        var_f1_6 = lbl_805650D4;
+      }
+      else
+      {
+        var_f1_6 = lbl_805650D0;
+      }
+      *((f32 *) (var_r3 + 0x1C)) = var_f1_6;
+      *((f32 *) (var_r3 + 0x20)) = lbl_805650D0;
+      if (temp_r4_2 != 0)
+      {
+        var_f1_7 = lbl_805650D8;
+      }
+      else
+      {
+        var_f1_7 = lbl_805650D0;
+      }
+      *((f32 *) (var_r3 + 0x28)) = var_f1_7;
+      if (temp_r5_2 != 0)
+      {
+        var_f1_8 = lbl_805650D8;
+      }
+      else
+      {
+        var_f1_8 = lbl_805650D0;
+      }
+      *((f32 *) (var_r3 + 0x2C)) = var_f1_8;
+      var_r6 = temp_r6 + 1;
+      *((s32 *) (var_r3 + 0x24)) = -1;
+      var_r3 += 0x30;
     }
+
+    {
+      register volatile const u16 *indexPtr = lbl_802FAE28;
+      sp20[0] = *(indexPtr++);
+      sp20[1] = *(indexPtr++);
+      sp20[2] = *(indexPtr++);
+      sp20[3] = *(indexPtr++);
+      sp20[4] = *(indexPtr++);
+      sp20[5] = *(indexPtr++);
+    }
+    fn_802C8DB8(sp30, 4, sp20, 6, sp20[4], sp20[3], sp20[2], sp20[5]);
+    fn_802C8D74();
+    temp_r5_3 = *((u32 **) (((u8 *) temp_r31) + 4));
+    temp_f1 = (f32) temp_r5_3[0];
+    temp_f2 = (f32) temp_r5_3[1];
+    v31 = lbl_805650DC + v31;
+    v28 = lbl_805650E0 + (-v28);
+    v30 = v30 / temp_f1;
+    v29 = v29 / temp_f2;
+    GXSetZMode(0, 7, 0);
+    GXSetColorUpdate(1);
+    GXSetAlphaCompare(7, 0, 1, 0, 0);
+    temp_r3 = *((u32 **) (((u8 *) temp_r31) + 4));
+    fn_802E1DA4(((u8 *) temp_r31) + 0x50, temp_r3[0], temp_r3[1], v31, v28, v30, v29, lbl_805650D8);
+    fn_802D007C(lbl_805650D8);
+    GXSetTevSwapMode(0, 0, 0);
+    GXSetTevSwapMode(1, 0, 0);
+    GXSetTevSwapMode(2, 0, 0);
+    GXSetTevSwapMode(3, 0, 0);
+    tevColor[0] = lbl_80565238;
+    tevColor[1] = lbl_8056523A;
+    tevColor[2] = lbl_8056523C;
+    tevColor[3] = lbl_8056523E;
+    ((void (*)(s32, void *)) GXSetTevColorS10)(1, tevColor);
+    kColor.r = lbl_805650C8;
+    kColor.g = lbl_805650C9;
+    kColor.b = lbl_805650CA;
+    kColor.a = lbl_805650CB;
+    GXSetTevKColor(0, kColor);
+    GXSetTevKColor(1, kColor);
+    GXSetTevKColor(2, kColor);
+    GXSetTevSwapModeTable(0, 0, 1, 2, 3);
+    fn_802D3360();
+    fn_802E2C20();
+  }
 }
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void fn_80119214(void *, void *);
 extern void fn_80116E54(void *, void *);
 extern void fn_801282EC(u32);

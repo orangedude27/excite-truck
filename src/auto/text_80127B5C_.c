@@ -235,14 +235,14 @@ extern int lbl_8041E098[];
 extern char lbl_80329FE8[];
 extern char lbl_80329FC0[];
 extern char lbl_80329FA0[];
-extern void fn_802E30C8();
+extern void Abend_Log();
 void fn_80127EF8(void) {
     /* Log each hook that was not freed before shutdown. */
     int *hookEntry = lbl_8041E098;
     int i;
 
     for (i = 0; i < lbl_8041E098[1]; hookEntry += 4, i++) {
-        ((void (*)(const char *, ...))fn_802E30C8)(lbl_80329FE8, hookEntry[4]);
+        ((void (*)(const char *, ...))Abend_Log)(lbl_80329FE8, hookEntry[4]);
     }
 }
 

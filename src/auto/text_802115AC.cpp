@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-extern "C" void fn_802E30C8(const char *, ...);
+extern "C" void Abend_Log(const char *, ...);
 extern "C" s32 fn_80128314(s32);
 extern "C" void fn_802E0F98(void);
 extern "C" void fn_8012BEF0(const char *);
@@ -439,7 +439,7 @@ extern "C" void fn_80211690(s32 arg0) {
     }
     r25 = (const char *)&lbl_8055B718;
     if (isZero != 0) r25 = base + 0x280;
-    fn_802E30C8(base + 0x28C, r25, (fn_80128314(0) - lbl_8055EF18) / 1024);
+    Abend_Log(base + 0x28C, r25, (fn_80128314(0) - lbl_8055EF18) / 1024);
     fn_802ECC18(1);
 }
 
@@ -504,7 +504,7 @@ extern "C" void shutdownUISubsystem(int mode) {
         s_artSets[9] = 0;
     }
     heapBytesInUse = fn_80128314(0);
-    if (heapBytesInUse != s_heapBytesAtInit) fn_802E30C8(lbl_8033CD88, heapBytesInUse, s_heapBytesAtInit); /* "UI overlap: %d K vs %d K" */
+    if (heapBytesInUse != s_heapBytesAtInit) Abend_Log(lbl_8033CD88, heapBytesInUse, s_heapBytesAtInit); /* "UI overlap: %d K vs %d K" */
     fn_802E1058(); /* SimpleHeap_Destroy */
 
 #undef s_soundSlots
@@ -943,7 +943,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         results[0] = node; count = 1; break;
     }
     case 3:
-        fn_802E30C8(strings + 0x344);
+        Abend_Log(strings + 0x344);
         break;
     case 34: {
         void *node = fn_801284F8(0x258, strings + 0x388);
@@ -952,7 +952,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         results[0] = node; count = 1; break;
     }
     case 17:
-        fn_802E30C8(strings + 0x394);
+        Abend_Log(strings + 0x394);
         break;
     case 33: {
         u32 index = *(u32 *)((char *)arg1 + 4) - 2;
@@ -1526,7 +1526,7 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
         if (lbl_8055EF40 == 0) {
             fn_80276D3C((u8 *)node + 0x28, 1);
         } else {
-            fn_802E30C8((const char *)(base + 0x694), (const char *)((u8 *)node + 0x28));
+            Abend_Log((const char *)(base + 0x694), (const char *)((u8 *)node + 0x28));
         }
     }
     v28 = sScreenWidth;
@@ -1749,7 +1749,7 @@ extern "C" s32 runDescriptorUiFlow(void *descriptor, s32 arg1, s32 arg2, s32 arg
     fn_80212340(descriptor);
     heapAfter = fn_80128314(0);
     if (heapAfter != heapBefore) {
-        fn_802E30C8(lbl_8033D1E0, *(void **)descriptor, heapAfter, heapBefore);
+        Abend_Log(lbl_8033D1E0, *(void **)descriptor, heapAfter, heapBefore);
     }
     fn_802D08C4(0);
 
@@ -1785,7 +1785,7 @@ copy_done:
 
 #pragma scheduling on
 extern "C" s32 fn_802ECEEC(void);
-extern "C" void fn_802E30C8(const char *, ...);
+extern "C" void Abend_Log(const char *, ...);
 extern "C" s32 runDescriptorUiFlow(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" u8 lbl_8033CAE8[];
 extern "C" s32 lbl_80490510[];
@@ -1801,7 +1801,7 @@ extern "C" s32 fn_8021481C(void *arg0) {
     u8 *base = lbl_8033CAE8;
     if (fn_802ECEEC() == 0) {
         s32 m0, m2, m3, m4;
-        fn_802E30C8((const char *)(base + 0x72C), arg0);
+        Abend_Log((const char *)(base + 0x72C), arg0);
         args[6] = 3;
         args[5] = (s32)(base + 0x750);
         values = lbl_80490510;
@@ -1829,7 +1829,7 @@ extern "C" s32 fn_8021481C(void *arg0) {
         args[4] = m4;
         args[1] = (s32)&args[5];
         runDescriptorUiFlow(args, -0x3E7, -0x3E7, 1, m4, m3, m2, m0);
-        fn_802E30C8((const char *)(base + 0x760), arg0);
+        Abend_Log((const char *)(base + 0x760), arg0);
     }
 }
 #pragma scheduling on

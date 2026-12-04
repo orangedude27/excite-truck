@@ -13,7 +13,7 @@ extern __declspec(section ".sdata") char gJBDownLabel[];
 /* Zero-filled sentinel passed as the value to clear a control binding. */
 extern __declspec(section ".sdata") int gEmptyControlName;
 /* Forward a formatted message to the abnormal-end logger's sink without the panic prefix. */
-extern void fn_802E30C8(void *);
+extern void Abend_Log(void *);
 /* No-op rjoy hook from control-scheme setup: passed 1 for schemes 0/2 and 0 for
    schemes 1/3 to toggle rumble; empty in this build. */
 extern void fn_802E8664(int);
@@ -251,7 +251,7 @@ void InitControlOptionSlots(void) {
             SetControlOption(slotIndex + 8, (int)(optionData + 0x1CC), (void *)&gEmptyControlName);
             break;
         case 2:
-            ((void (*)(void *, ...))fn_802E30C8)(optionData + 0x3C0);
+            ((void (*)(void *, ...))Abend_Log)(optionData + 0x3C0);
             fn_802E8664(1);
             SetControlOption(slotIndex + 8, (int)(optionData + 0x1E4), optionData + 0x400);
             SetControlOption(slotIndex + 8, (int)(optionData + 0x208), optionData + 0x40C);
@@ -261,7 +261,7 @@ void InitControlOptionSlots(void) {
             SetControlOption(slotIndex + 8, (int)gBrakingLabel, optionData + 0x418);
             break;
         case 3:
-            ((void (*)(void *, ...))fn_802E30C8)(optionData + 0x424);
+            ((void (*)(void *, ...))Abend_Log)(optionData + 0x424);
             fn_802E8664(0);
             SetControlOption(slotIndex + 8, (int)gBrakingLabel, optionData + 0x468);
             SetControlOption(slotIndex + 8, (int)gHornLabel, optionData + 0x278);
@@ -651,7 +651,7 @@ extern char gJBUpLabel[];
 extern char gJBDownLabel[];
 extern void initControlSlotMap(void);
 
-extern void fn_802E30C8(void *);
+extern void Abend_Log(void *);
 extern void fn_802E8664(int);
 extern void *lbl_8055F19C;
 extern void *lbl_8055F190;
@@ -804,14 +804,15 @@ void fn_8023E33C(void *arg0) {
     fn_801A7E54((char *)arg0 + 0x14, 0x14, &nameInfo);
 }
 
-int fn_8023E3D8(int arg0, int arg1) {
-    s32 max = fn_801A902C();
-    s32 *p = (s32 *)arg0;
-    s32 old = p[4];
-    max += 1;
-    old += 1;
-    p[4] = (old + (max + arg1)) % max - 1;
-    fn_8023E33C(p);
+int fn_8023E3D8(int arg0, int arg1)
+{
+  s32 max = fn_801A902C();
+  s32 *p = (s32 *) arg0;
+  s32 old = p[4];
+  max += 1;
+  old += 1;
+  p[4] = ((old + (max + arg1)) % (max & 0xFFFF)) - 1;
+  fn_8023E33C(p);
 }
 
 /* Initialize a component record and resolve its entry index by matching descriptor fields. */

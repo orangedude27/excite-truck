@@ -29,7 +29,7 @@ extern char lbl_80559CB8;
 extern char lbl_80559CBC;
 extern int fn_8013A9C0(void *, void *, void *, void *);
 extern int fn_8027AA48(void);
-extern void fn_802E30C8(char *, ...);
+extern void Abend_Log(char *, ...);
 extern float fn_8013AA68(void *, void *, void *, void *);
 extern int *fn_801E87A8(void);
 extern int fn_80135108(void);
@@ -215,7 +215,7 @@ extern "C" void fn_8013AB08(float *skill_speed, int *entry) {
         factor = lbl_8056143C;
         skill_speed[0] = range;
         skill_speed[1] = factor;
-        fn_802E30C8(strings + AI_STR_NO_SKILL);
+        Abend_Log(strings + AI_STR_NO_SKILL);
     }
 
     if (fn_8027AA48() == 0) {
@@ -314,7 +314,7 @@ extern "C" void fn_8013AC78(int arg0, int *arg1) {
     if (arg0 == 0) {
         fn_8013AB08(sp8, a);
     } else {
-        fn_802E30C8(base + 0xD8, ((float *)arg0)[1], ((float *)arg0)[0]);
+        Abend_Log(base + 0xD8, ((float *)arg0)[1], ((float *)arg0)[0]);
         sp8[0] = ((float *)arg0)[0];
         sp8[1] = ((float *)arg0)[1];
     }

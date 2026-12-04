@@ -276,20 +276,116 @@ extern void fn_8017AE94(void *, f32 *, f32 *, f32);
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-void fn_8017A028(void *o,u16 *p,u16 *q,s32 *r,s32 *s,f32 angle) {
- f32 va[3],vb[3],a[3],b[3],m[9],n[9],x,y,z,mag,k,c,si,t;
- fn_8017A008((u8*)va,(u8*)p+8,12);fn_8017A008((u8*)vb,(u8*)q+8,12);
- x=((f32)p[2]-lbl_80561B7C)/lbl_80561B80; if(x<lbl_80561B78)x=((f32)p[2]-lbl_80561B7C)/lbl_80561B80; if(x>lbl_80561B7C)x=lbl_80561B7C;
- y=((f32)p[1]-lbl_80561B7C)/lbl_80561B80; if(y<lbl_80561B78)y=((f32)p[1]-lbl_80561B7C)/lbl_80561B80; if(y>lbl_80561B7C)y=lbl_80561B7C;
- z=((f32)p[0]-lbl_80561B7C)/lbl_80561B80; if(z<lbl_80561B78)z=((f32)p[0]-lbl_80561B7C)/lbl_80561B80; if(z>lbl_80561B7C)z=lbl_80561B7C;
- a[0]=lbl_80561B84+z*lbl_80561B88;a[1]=lbl_80561B84+y*lbl_80561B88;a[2]=lbl_80561B84+x*lbl_80561B88;
- x=((f32)q[2]-lbl_80561B7C)/lbl_80561B80;if(x<lbl_80561B78)x=((f32)q[2]-lbl_80561B7C)/lbl_80561B80;if(x>lbl_80561B7C)x=lbl_80561B7C;
- y=((f32)q[1]-lbl_80561B7C)/lbl_80561B80;if(y<lbl_80561B78)y=((f32)q[1]-lbl_80561B7C)/lbl_80561B80;if(y>lbl_80561B7C)y=lbl_80561B7C;
- z=((f32)q[0]-lbl_80561B7C)/lbl_80561B80;if(z<lbl_80561B78)z=((f32)q[0]-lbl_80561B7C)/lbl_80561B80;if(z>lbl_80561B7C)z=lbl_80561B7C;
- b[0]=lbl_80561B84+z*lbl_80561B88;b[1]=lbl_80561B84+y*lbl_80561B88;b[2]=lbl_80561B84+x*lbl_80561B88;
- mag=PSVECMag(a);if(mag>lbl_80561B8C){k=lbl_80561B78/mag;x=k*a[0];y=k*a[1];z=k*a[2];si=(f32)sin(mag);c=(f32)cos(mag);t=lbl_80561B78-c;m[0]=c+t*x*x;m[1]=t*x*y+si*z;m[2]=t*x*z-si*y;m[3]=t*x*y-si*z;m[4]=c+t*y*y;m[5]=t*y*z+si*x;m[6]=t*x*z+si*y;m[7]=t*y*z-si*x;m[8]=c+t*z*z;}else{m[0]=lbl_80561B78;m[1]=lbl_80561B7C;m[2]=lbl_80561B7C;m[3]=lbl_80561B7C;m[4]=lbl_80561B78;m[5]=lbl_80561B7C;m[6]=lbl_80561B7C;m[7]=lbl_80561B7C;m[8]=lbl_80561B78;}
- mag=PSVECMag(b);if(mag>lbl_80561B8C){k=lbl_80561B78/mag;x=k*b[0];y=k*b[1];z=k*b[2];si=(f32)sin(mag);c=(f32)cos(mag);t=lbl_80561B78-c;n[0]=c+t*x*x;n[1]=t*x*y+si*z;n[2]=t*x*z-si*y;n[3]=t*x*y-si*z;n[4]=c+t*y*y;n[5]=t*y*z+si*x;n[6]=t*x*z+si*y;n[7]=t*y*z-si*x;n[8]=c+t*z*z;}else{n[0]=lbl_80561B78;n[1]=lbl_80561B7C;n[2]=lbl_80561B7C;n[3]=lbl_80561B7C;n[4]=lbl_80561B78;n[5]=lbl_80561B7C;n[6]=lbl_80561B7C;n[7]=lbl_80561B7C;n[8]=lbl_80561B78;}
- fn_8017AE94((u8*)o+0x3c,m,n,angle);fn_8017A580(o);*r=20;*s=20;
+void fn_8017A028(void *o, const u16 *p, const u16 *q, s32 *r, s32 *s, f32 angle)
+{
+  f32 va[3];
+  f32 vb[3];
+  f32 a[3];
+  f32 b[3];
+  f32 m[9];
+  f32 n[9];
+  f32 t;
+  f32 si;
+  f32 c;
+  f32 k;
+  f32 mag;
+  f32 z;
+  f32 y;
+  f32 x;
+  fn_8017A008((u8 *) va, ((u8 *) p) + 8, 12);
+  fn_8017A008((u8 *) vb, ((u8 *) q) + 8, 12);
+  x = (((f32) p[2]) - lbl_80561B7C) / lbl_80561B80;
+  x = (lbl_80561B78 < x) ? x : (((f32) p[2]) - lbl_80561B7C) / lbl_80561B80;
+  x = (x > lbl_80561B7C) ? x : lbl_80561B7C;
+  y = (((f32) p[1]) - lbl_80561B7C) / lbl_80561B80;
+  y = (lbl_80561B78 < y) ? y : (((f32) p[1]) - lbl_80561B7C) / lbl_80561B80;
+  y = (y > lbl_80561B7C) ? y : lbl_80561B7C;
+  z = (((f32) p[0]) - lbl_80561B7C) / lbl_80561B80;
+  z = (lbl_80561B78 < z) ? z : (((f32) p[0]) - lbl_80561B7C) / lbl_80561B80;
+  z = (z > lbl_80561B7C) ? z : lbl_80561B7C;
+  a[0] = lbl_80561B84 + (z * lbl_80561B88);
+  a[1] = lbl_80561B84 + (y * lbl_80561B88);
+  a[2] = lbl_80561B84 + (x * lbl_80561B88);
+  x = (((f32) q[2]) - lbl_80561B7C) / lbl_80561B80;
+  x = (lbl_80561B78 < x) ? x : (((f32) q[2]) - lbl_80561B7C) / lbl_80561B80;
+  x = (x > lbl_80561B7C) ? x : lbl_80561B7C;
+  y = (((f32) q[1]) - lbl_80561B7C) / lbl_80561B80;
+  y = (lbl_80561B78 < y) ? y : (((f32) q[1]) - lbl_80561B7C) / lbl_80561B80;
+  y = (y > lbl_80561B7C) ? y : lbl_80561B7C;
+  z = (((f32) q[0]) - lbl_80561B7C) / lbl_80561B80;
+  z = (lbl_80561B78 < z) ? z : (((f32) q[0]) - lbl_80561B7C) / lbl_80561B80;
+  z = (z > lbl_80561B7C) ? z : lbl_80561B7C;
+  b[0] = lbl_80561B84 + (z * lbl_80561B88);
+  b[1] = lbl_80561B84 + (y * lbl_80561B88);
+  b[2] = lbl_80561B84 + (x * lbl_80561B88);
+  mag = PSVECMag(a);
+  if (mag > lbl_80561B8C)
+  {
+    k = lbl_80561B78 / mag;
+    x = k * a[0];
+    y = k * a[1];
+    z = k * a[2];
+    si = (f32) sin(mag);
+    c = (f32) cos(mag);
+    t = lbl_80561B78 - c;
+    m[0] = c + (t * (x * x));
+    m[1] = ((t * x) * y) + (si * z);
+    m[2] = ((t * x) * z) - (si * y);
+    m[3] = ((t * x) * y) - (si * z);
+    m[4] = c + (t * (y * y));
+    m[5] = ((t * y) * z) + (si * x);
+    m[6] = ((t * x) * z) + (si * y);
+    m[7] = ((t * y) * z) - (si * x);
+    m[8] = c + (t * (z * z));
+  }
+  else
+  {
+    m[0] = lbl_80561B78;
+    m[1] = lbl_80561B7C;
+    m[2] = lbl_80561B7C;
+    m[3] = lbl_80561B7C;
+    m[4] = lbl_80561B78;
+    m[5] = lbl_80561B7C;
+    m[6] = lbl_80561B7C;
+    m[7] = lbl_80561B7C;
+    m[8] = lbl_80561B78;
+  }
+  mag = PSVECMag(b);
+  if (mag > lbl_80561B8C)
+  {
+    k = lbl_80561B78 / mag;
+    x = k * b[0];
+    y = k * b[1];
+    z = k * b[2];
+    si = (f32) sin(mag);
+    c = (f32) cos(mag);
+    t = lbl_80561B78 - c;
+    n[0] = c + (t * (x * x));
+    n[1] = ((t * x) * y) + (si * z);
+    n[2] = ((t * x) * z) - (si * y);
+    n[3] = ((t * x) * y) - (si * z);
+    n[4] = c + (t * (y * y));
+    n[5] = ((t * y) * z) + (si * x);
+    n[6] = ((t * x) * z) + (si * y);
+    n[7] = ((t * y) * z) - (si * x);
+    n[8] = c + (t * (z * z));
+  }
+  else
+  {
+    n[0] = lbl_80561B78;
+    n[1] = lbl_80561B7C;
+    n[2] = lbl_80561B7C;
+    n[3] = lbl_80561B7C;
+    n[4] = lbl_80561B78;
+    n[5] = lbl_80561B7C;
+    n[6] = lbl_80561B7C;
+    n[7] = lbl_80561B7C;
+    n[8] = lbl_80561B78;
+  }
+  fn_8017AE94(((u8 *) o) + 0x3c, m, n, angle);
+  fn_8017A580(o);
+  *r = 20;
+  *s = 20;
 }
 #pragma pop
 /* Tail-calls fn_8017A580 with the same object. */
@@ -303,27 +399,32 @@ void fn_8017A57C(void) {
 }
 
 void fn_8017A580(void *arg0) {
+    struct B12 { s32 w[12]; };
+    struct B9 { s32 w[9]; };
     u8 *p = (u8 *)arg0;
     s32 i;
     f32 x, y, z;
     void *v;
     s32 n;
-    for (i = 0; i < 12; i++) ((s32 *)p)[0x28/4 + i] = ((s32 *)p)[0x1C/4 + i];
-    if (p + 0x94 == p + 0x30) {
-        x = *(f32 *)(p+0x30); y = *(f32 *)(p+0x34); z = *(f32 *)(p+0x38);
-        *(f32 *)(p+0x94) = (x * *(f32 *)(p+0x3C) + y * *(f32 *)(p+0x48)) + z * *(f32 *)(p+0x54);
-        *(f32 *)(p+0x98) = (x * *(f32 *)(p+0x40) + y * *(f32 *)(p+0x4C)) + z * *(f32 *)(p+0x58);
-        *(f32 *)(p+0x9C) = (x * *(f32 *)(p+0x44) + y * *(f32 *)(p+0x50)) + z * *(f32 *)(p+0x5C);
+    f32 *dstp = (f32 *)(p + 0x94);
+    f32 *srcp = (f32 *)(p + 0x30);
+    f32 temp;
+    *(struct B12 *)(p + 0xa0) = *(struct B12 *)(p + 0x70);
+    if (dstp == srcp) {
+        y = *(f32 *)(p+0x34); temp = *(f32 *)(p+0x30); x = temp; z = *(f32 *)(p+0x38);
+        *(f32 *)(p+0x94) = (y * *(f32 *)(p+0x48) + x * *(f32 *)(p+0x3C)) + z * *(f32 *)(p+0x54);
+        *(f32 *)(p+0x98) = (y * *(f32 *)(p+0x4C) + x * *(f32 *)(p+0x40)) + z * *(f32 *)(p+0x58);
+        *(f32 *)(p+0x9C) = (y * *(f32 *)(p+0x50) + x * *(f32 *)(p+0x44)) + z * *(f32 *)(p+0x5C);
     } else {
         x = *(f32 *)(p+0x30); y = *(f32 *)(p+0x34); z = *(f32 *)(p+0x38);
-        *(f32 *)(p+0x94) = (x * *(f32 *)(p+0x3C) + y * *(f32 *)(p+0x48)) + z * *(f32 *)(p+0x54);
-        *(f32 *)(p+0x98) = (x * *(f32 *)(p+0x40) + y * *(f32 *)(p+0x4C)) + z * *(f32 *)(p+0x58);
-        *(f32 *)(p+0x9C) = (x * *(f32 *)(p+0x44) + y * *(f32 *)(p+0x50)) + z * *(f32 *)(p+0x5C);
+        *(f32 *)(p+0x94) = (y * *(f32 *)(p+0x48) + x * *(f32 *)(p+0x3C)) + z * *(f32 *)(p+0x54);
+        *(f32 *)(p+0x98) = (y * *(f32 *)(p+0x4C) + x * *(f32 *)(p+0x40)) + z * *(f32 *)(p+0x58);
+        *(f32 *)(p+0x9C) = (y * *(f32 *)(p+0x50) + x * *(f32 *)(p+0x44)) + z * *(f32 *)(p+0x5C);
+        *(f32 *)(p+0x94) += *(f32 *)(p+0x60);
+        *(f32 *)(p+0x98) += *(f32 *)(p+0x64);
+        *(struct B9 *)(p + 0x70) = *(struct B9 *)(p + 0x3c);
+        *(f32 *)(p+0x9C) += *(f32 *)(p+0x68);
     }
-    *(f32 *)(p+0x94) += *(f32 *)(p+0x60);
-    *(f32 *)(p+0x98) += *(f32 *)(p+0x64);
-    *(f32 *)(p+0x9C) += *(f32 *)(p+0x68);
-    for (i=0;i<9;i++) ((s32 *)p)[0x1c+i] = ((s32 *)p)[0x0f+i];
     if (((s32 (**)(void *))*(void **)p)[17](arg0) && ((s32 (**)(void *))*(void **)p)[16](arg0)) {
       for (i=0;i<*(s32 *)(p+0x28);i++) {
         v=*(void **)(p+0x14+i*4);
@@ -476,7 +577,7 @@ void** fn_8017ACCC(void** self) {
 typedef struct { int a, b; } Pair8;
 extern void *fn_801284F8(int, void *);
 extern void fn_80179F94(void *, void *);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern f32 fn_8002F234(void *, int, int, f32, f32, f32, f32, f32, f32, f32);
 extern f32 lbl_80561BA0, lbl_80561BA4;
 extern const char lbl_80331BF8[], lbl_80331C04[], lbl_80333B98[], lbl_803338C0[];
@@ -488,7 +589,6 @@ void fn_8017AD08(void *dst, void *src) {
     unsigned char *srcBytes = (unsigned char *)src;
     unsigned char *dstBytes = (unsigned char *)dst;
     void *obj;
-    void *dstArg, *objArg;
     int box = 0x424F5820;
     int zero = 0;
     float x, y, z;
@@ -527,16 +627,14 @@ void fn_8017AD08(void *dst, void *src) {
             *(int *)((unsigned char *)obj + 0x34) = zero;
             *(float *)((unsigned char *)obj + 0x30) = 0.2f +
                 (float)((double (*)(float))fn_8002F234)(x * x + y * y + z * z);
-            dstArg = dst;
-            objArg = obj;
-            fn_80179F94(dstArg, objArg);
+            fn_80179F94(dst, obj);
             return;
         }
         break;
     default:
         break;
     }
-    fn_802E30C8(lbl_80331C04);
+    Abend_Log(lbl_80331C04);
 }
 
 extern void PSVECCrossProduct(float *, float *, float *);
@@ -550,48 +648,47 @@ void fn_8017AE94(void *arg0, float *arg1, float *arg2, float farg0) {
     float *b = arg2;
     struct Temps { float sp8[3]; float sp14[3]; float sp20[3]; } temp;
     register int i;
+    float t0, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11;
+
     for (i = 0; i < 2; i++) {
-        float vb0, va0, vb1, d0, va1, vb2, d1, va2, p0, vb3;
-        float p1, d2, va3, v0, vb4, d3, p2, va4, d4, vb5;
-        float va5, p3, v1, d5, p4, p5, v2, v3, v4, v5;
-        vb0 = b[0];
-        va0 = a[0];
-        vb1 = b[1];
-        d0 = vb0 - va0;
-        va1 = a[1];
-        vb2 = b[2];
-        d1 = vb1 - va1;
-        va2 = a[2];
-        p0 = farg0 * d0;
-        vb3 = b[3];
-        p1 = farg0 * d1;
-        d2 = vb2 - va2;
-        va3 = a[3];
-        v0 = va0 + p0;
-        vb4 = b[4];
-        d3 = vb3 - va3;
-        p2 = farg0 * d2;
-        va4 = a[4];
-        d4 = vb4 - va4;
-        vb5 = b[5];
-        va5 = a[5];
-        p3 = farg0 * d3;
-        out[0] = v0;
-        v1 = va1 + p1;
+        t0 = b[0];
+        t7 = a[0];
+        t2 = b[1];
+        t3 = t0 - t7;
+        t10 = a[1];
+        t0 = b[2];
+        t4 = t2 - t10;
+        t8 = a[2];
+        t5 = farg0 * t3;
+        t2 = b[3];
+        t9 = farg0 * t4;
+        t3 = t0 - t8;
+        t6 = a[3];
+        t11 = t7 + t5;
+        t0 = b[4];
+        t5 = t2 - t6;
+        t7 = farg0 * t3;
+        t4 = a[4];
+        t3 = t0 - t4;
+        t0 = b[5];
+        t2 = a[5];
+        t5 = farg0 * t5;
+        out[0] = t11;
+        t9 = t10 + t9;
         a += 6;
-        d5 = vb5 - va5;
-        p4 = farg0 * d4;
+        t0 = t0 - t2;
+        t3 = farg0 * t3;
         b += 6;
-        p5 = farg0 * d5;
-        out[1] = v1;
-        v2 = va2 + p2;
-        v3 = va3 + p3;
-        v4 = va4 + p4;
-        out[2] = v2;
-        v5 = va5 + p5;
-        out[3] = v3;
-        out[4] = v4;
-        out[5] = v5;
+        t0 = farg0 * t0;
+        out[1] = t9;
+        t7 = t8 + t7;
+        t5 = t6 + t5;
+        t3 = t4 + t3;
+        out[2] = t7;
+        t0 = t2 + t0;
+        out[3] = t5;
+        out[4] = t3;
+        out[5] = t0;
         out += 6;
     }
     PSVECNormalize(base, base);
@@ -601,8 +698,13 @@ void fn_8017AE94(void *arg0, float *arg1, float *arg2, float farg0) {
         float x, y, z;
         z = base[2]; y = base[1]; x = base[0];
         temp.sp8[0] = x; temp.sp8[1] = y; temp.sp8[2] = z;
-        z = base[8]; y = base[7]; x = base[6];
-        temp.sp20[0] = x; temp.sp20[1] = y; temp.sp20[2] = z;
+    }
+    {
+        float temp_f2 = base[8];
+        float temp_f1 = base[7];
+        temp.sp20[0] = base[6];
+        temp.sp20[1] = temp_f1;
+        temp.sp20[2] = temp_f2;
     }
     PSVECCrossProduct(temp.sp20, temp.sp8, temp.sp14);
     PSVECNormalize(temp.sp8, temp.sp8);

@@ -26,7 +26,7 @@ extern int fn_801345D8(char *, int, const char *, ...);
 extern int fn_802C6FC0(int, int, int);
 extern void fn_801E9DC4(void *);
 extern void fn_801E9E30(void *, void *);
-extern int fn_802E30C8(const char *, ...);
+extern int Abend_Log(const char *, ...);
 extern void releaseValueFile(void *);
 extern int stricmp(const char *, const char *);
 extern char lbl_80349D08[];
@@ -137,7 +137,7 @@ extern "C" void fn_802A81F0(void) {
         obj = (Obj *)mgr->child(index);
         index++;
     }
-    fn_802E30C8(cfg + 0x68, found);
+    Abend_Log(cfg + 0x68, found);
     releaseValueFile(mgr);
 }
 #pragma cplusplus reset
@@ -401,8 +401,8 @@ void fn_802A8DE8(void) {
     f32 fy;
     register s32 i;
     register s32 *table;
-    register s32 vec;
     register s32 offset;
+    register u8 *vec;
     register void *entry;
     register s32 j;
 
@@ -412,11 +412,11 @@ void fn_802A8DE8(void) {
     i = 0;
     offset = 0;
     while (i < table[1]) {
-        entry = *(void **)((u32)lbl_804BD6C4[0] + offset);
         j = 0;
-        vec = 0;
+        vec = (u8 *)0;
+        entry = *(void **)((u32)lbl_804BD6C4[0] + offset);
         while (j < *(s32 *)((u8 *)entry + 0x70)) {
-            f32 *src = (f32 *)(*(u32 *)((u8 *)entry + 0x6C) + vec);
+            f32 *src = (f32 *)(*(u32 *)((u8 *)entry + 0x6C) + (u32)vec);
             vecData[3] = src[0];
             vecData[4] = src[1];
             vecData[5] = src[2];
@@ -433,8 +433,8 @@ void fn_802A8DE8(void) {
             crossIn[1] = fx;
             crossIn[2] = fy;
             PSVECCrossProduct(crossIn, &vecData[0], crossOut);
-            MRModel_SetInstanceTransform(*(s32 *)(*(u32 *)((u8 *)entry + 0x28) + ((j % *(s32 *)((u8 *)entry + 0x2C)) * 4)), crossOut);
-            vec += 0x28;
+            fn_802C744C(*(s32 *)(*(u32 *)((u8 *)entry + 0x28) + ((j % *(s32 *)((u8 *)entry + 0x2C)) * 4)), crossOut);
+            vec = (u8 *)((u32)vec + 0x28);
             j++;
         }
         offset += 4;

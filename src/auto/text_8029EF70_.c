@@ -4,7 +4,7 @@
 extern int fn_8029EFF0(int);
 extern int fn_802CAC54(int);
 extern int RegisterTextureByName(const char *, int);
-extern int fn_802E30C8(const char *, ...);
+extern int Abend_Log(const char *, ...);
 extern int lbl_8055CAE0;
 extern char lbl_803497D8[];
 extern char lbl_803497E8[];
@@ -15,7 +15,7 @@ void fn_8029EF70(void) {
 #define kLineTextureError     lbl_803497E8    /* "drawline: Couldn't get the line texture" */
 #define loadTexture           RegisterTextureByName
 #define isResourceHandleValid fn_8029EFF0
-#define debugPrint            fn_802E30C8
+#define debugPrint            Abend_Log
     /* Load the line-effect texture handle; log an error if the handle is invalid. */
     sLineTextureHandle = loadTexture(kLineTextureName, 0);
     if (isResourceHandleValid(sLineTextureHandle) == 0) {

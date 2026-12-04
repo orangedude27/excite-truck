@@ -51,7 +51,7 @@ typedef struct VehicleInfo {
 #define GetVehicleByNumber        fn_80016544 /* VehicleInfo *by number */
 #define SetDriverVehicleOverride  fn_800168B0 /* driver number, vehicle number */
 #define GetCarClass               fn_8013C8E8 /* car class of a vehicle name */
-#define debug_printf              fn_802E30C8 /* debug console print */
+#define debug_printf              Abend_Log /* debug console print */
 #define STR_UNCLASSIFIED_CAR      lbl_802FD088 /* "DAVMap: WARNING! Player is driving the %s, an unclassified car!" */
 #define AddDriverVehiclePair      fn_800178BC /* append one driver/vehicle number pair */
 #define WarnIfUnclassifiedVehicle fn_8001786C /* warn when a vehicle has no car class */
@@ -62,7 +62,7 @@ typedef struct VehicleInfo {
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void* fn_80016544(s32);
-extern void fn_802E30C8(const char*, ...);
+extern void Abend_Log(const char*, ...);
 extern s32 fn_8013C8E8(s32);
 extern const char lbl_802FD088[];
 extern s32 fn_800168B0(s32, s32);
@@ -258,61 +258,84 @@ extern void fn_80017D5C(void *);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void fn_80017C18(void *arg0, s32 *arg1) {
-    register s32 *entry;
-    register s32 *items;
-    register void *cursor;
-    register s32 i;
-    register s32 n;
-    register void *object;
-    register s32 k;
-    s32 j;
-    s32 offset;
-    unsigned long target;
+void fn_80017C18(void *arg0, s32 *arg1)
+{
+  char *__repair_addr;
+  register s32 *entry;
+  register s32 *items;
+  register void *cursor;
+  register s32 i;
+  register s32 n;
+  register void *object;
+  register s32 k;
+  s32 j;
+  s32 offset;
+  unsigned long target;
+  entry = arg1;
+  object = fn_80016510(0);
+  cursor = object;
+  i = 0;
+  while (i < (*((s32 *) (((char *) object) + 0x98))))
+  {
+    n = *((s32 *) (((char *) arg0) + 4));
+    i++;
+    items = *((s32 **) arg0);
+    *((s32 *) (((char *) arg0) + 4)) = n + 1;
+    items[n] = *((s32 *) (((char *) cursor) + 0x64));
+    cursor = ((char *) cursor) + 4;
+  }
 
-    entry = arg1;
-    object = fn_80016510(0);
-    cursor = object;
-    i = 0;
-    while (i < *(s32 *)((char *)object + 0x98)) {
-        n = *(s32 *)((char *)arg0 + 4);
-        i++;
-        items = *(s32 **)arg0;
-        *(s32 *)((char *)arg0 + 4) = n + 1;
-        items[n] = *(s32 *)((char *)cursor + 0x64);
-        cursor = (char *)cursor + 4;
+  k = 0;
+  while (k < arg1[0])
+  {
+    object = fn_80016474(entry[1]);
+    __repair_addr = (char *) (((char *) arg0) + 4);
+    n = *((s32 *) __repair_addr);
+    j = 0;
+    offset = 0;
+    target = *((unsigned long *) (((char *) object) + 0x50));
+    while (j < n)
+    {
+      if ((*((unsigned long *) (((char *) (*((s32 **) arg0))) + offset))) == target)
+      {
+        if (items)
+        {
+          goto found;
+        }
+        else
+        {
+          goto found;
+        }
+      }
+      offset += 4;
+      j++;
     }
 
-    k = 0;
-    while (k < arg1[0]) {
-        object = fn_80016474(entry[1]);
-        n = *(s32 *)((char *)arg0 + 4);
-        j = 0;
-        offset = 0;
-        target = *(unsigned long *)((char *)object + 0x50);
-        while (j < n) {
-            if (*(unsigned long *)((char *)*(s32 **)arg0 + offset) != target) {
-                offset += 4;
-                j++;
-            } else {
-                goto found;
-            }
-        }
-        j = -1;
-found:
-        if (j == -1) {
-        } else if (j < 0) {
-        } else if (j < *(s32 *)((char *)arg0 + 4)) {
-            if (j != *(s32 *)((char *)arg0 + 4) - 1) {
-                items = *(s32 **)arg0;
-                items[j] = items[*(s32 *)((char *)arg0 + 4) - 1];
-            }
-            *(s32 *)((char *)arg0 + 4) = *(s32 *)((char *)arg0 + 4) - 1;
-        }
-        entry++;
-        k++;
+    j = -1;
+    found:
+    if (j == (-1))
+    {
     }
-    fn_80017D5C(arg0);
+    else
+      if (j < 0)
+    {
+    }
+    else
+      if (j < (*((s32 *) (((char *) arg0) + 4))))
+    {
+      if (j != ((*((s32 *) (((char *) arg0) + 4))) - 1))
+      {
+        items = *((s32 **) arg0);
+        items[j] = items[(*((s32 *) (((char *) arg0) + 4))) - 1];
+      }
+      *((s32 *) (((char *) arg0) + 4)) = (*((s32 *) (((char *) arg0) + 4))) - 1;
+    }
+
+    k++;
+    entry++;
+  }
+
+  fn_80017D5C(arg0);
 }
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
@@ -410,7 +433,7 @@ extern "C" void fn_80018030(void *arg0, s32 arg1) {
     H *obj = (H *)fn_80012820(arg1);
     str = obj->iface->m4(lbl_802FD0C8, lbl_80357DC0);
     if (str != 0 && (signed char)*str != 0) {
-        fn_802E30C8(lbl_802FD0D8, str);
+        Abend_Log(lbl_802FD0D8, str);
         for (i = 0; i < *(s32 *)((char *)arg0 + 0x24); i++) {
             *(s32 *)((char *)arg0 + i * 4 + 0x28) = *(s32 *)((char *)fn_8001668C(str, 0) + 4);
         }
@@ -450,7 +473,7 @@ extern "C" void fn_80018030(void *arg0, s32 arg1) {
     strings = lbl_802FD088;
     nameIface = (DavMapNameInterface *)((DavMapHolder *)fn_80012820(arg1))->iface->get(strings + 0x74);
     if (nameIface == 0) return;
-    fn_802E30C8(strings + 0x80);
+    Abend_Log(strings + 0x80);
     carTypeName = nameIface->get(strings + 0xB0, 0);
     mappedName = nameIface->get(strings + 0xC0, 0);
     entry = (s32 *)arg0;

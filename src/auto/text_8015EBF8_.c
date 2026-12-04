@@ -240,7 +240,7 @@ enum {
 #pragma pop
 
 extern int fn_8015ED54(void **);
-extern void fn_802E30C8(const char *, int, const char *, ...);
+extern void Abend_Log(const char *, int, const char *, ...);
 extern char lbl_8032F488[];
 extern char lbl_8055A080[], lbl_8055A090[], lbl_8055A08C[];
 __declspec(section ".sdata") extern char lbl_8055A094[];
@@ -320,7 +320,7 @@ fetch:
         goto process;
 report:
     if (found > 0) {
-        fn_802E30C8(lbl_8032F488, found, found == 1 ? lbl_8055A08C : lbl_8055A094);
+        Abend_Log(lbl_8032F488, found, found == 1 ? lbl_8055A08C : lbl_8055A094);
     }
 }
 #pragma cplusplus reset

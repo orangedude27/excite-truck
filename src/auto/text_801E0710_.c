@@ -274,7 +274,7 @@ extern void fn_80160230(void *, Vec2_801E0890 *);
 extern f32 sampleBaseGroundHeight(f32, f32);
 extern void fn_801EA1E0(f32 *, s32, f32, f32);
 extern void *fn_8012850C(s32, void *);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void *fn_801E0F34(int);
 extern void fn_801E0F78(f32 *, f32 *, f32 *, f32);
 extern f32 fn_801E0FA4(f32 *, f32 *);
@@ -366,26 +366,27 @@ void fn_801E0890(void *arg0) {
     Vec2_801E0890 sp40, sp38, sp30, sp28;
     Vec2_801E0890 sp20, sp18, sp10, sp8;
     s32 best, j, i;
-    s32 ok;
+    unsigned int ok;
     void *item;
     Poly_801E0890 *poly;
     Rec_801E0890 *rec;
     Vec2_801E0890 *a;
-    void *it;
-    s32 idx;
+    register void *it;
+    long idx;
     f32 k2, w1, d, k1, k3, v, w;
     void *p;
-    Cell_801E0890 *cell;
+    register Cell_801E0890 *cell;
+    f32 temp;
     p = *(void **)((u8 *)fn_8001285C(*(s32 *)__AXFXGetLfoSinTable_801769CC()) + 0x20);
     ((void (*)(void *, void *, void *))(*(void ***)p)[6])(p, ref + 0x2C, ref + 0x3C);
     it = fn_80131810();
-    if (it != 0) {
+    if (it) {
         k1 = lbl_80562C8C;
-        k2 = lbl_80562C84;
         k3 = lbl_80562C88;
+        k2 = lbl_80562C84;
         for (idx = 0; (item = ((void *(*)(void *, s32))(*(void ***)it)[3])(it, idx)) != 0; idx++) {
             rec = &obj->recs[obj->count++];
-            poly = readNumberedIntPairs(item);
+            poly = fn_801399FC(item);
             ok = 0;
             if (poly->n == 3) {
                 best = -1;
@@ -415,7 +416,8 @@ void fn_801E0890(void *arg0) {
                 rec->nv = fn_801E0ED4(2, (s32)((k2 + fn_801E0EE4(&rec->quad->p[1], &rec->quad->p[2])) / k3));
                 rec->cells = fn_8012850C(rec->nu * rec->nv * 0x18, ref + 0x4C);
                 for (i = 0; i < rec->nv; i++) {
-                    v = (f32)i / (f32)(rec->nv - 1);
+                    temp = (f32)i / (f32)(rec->nv - 1);
+                    v = temp;
                     t1 = fn_8014C770(&rec->quad->p[1], &rec->quad->p[2], v);
                     fn_80160288(&sp28, &t1);
                     t2 = fn_8014C770(&rec->quad->p[0], &rec->quad->p[3], v);
@@ -427,7 +429,7 @@ void fn_801E0890(void *arg0) {
                         fn_80160288(&sp38, &t3);
                         cell = &rec->cells[i * rec->nu + j];
                         fn_80160230(cell, &sp38);
-                        cell->y = sampleBaseGroundHeight(cell->x, cell->z);
+                        cell->y = fn_801DD88C(cell->x, cell->z);
                         fn_801EA1E0(&cell->y, 0, cell->x, cell->z);
                         cell->id = -1;
                         cell->u = w;
@@ -446,10 +448,10 @@ void fn_801E0890(void *arg0) {
                 t4 = fn_80139C5C(rec->quad);
                 fn_80160288(&sp40, &t4);
                 fn_80160230(&rec->cx, &sp40);
-                rec->cy = sampleBaseGroundHeight(rec->cx, rec->cz);
+                rec->cy = fn_801DD88C(rec->cx, rec->cz);
                 ok = 1;
             } else {
-                fn_802E30C8((const char *)(ref + 0x58), ((s32 (*)(void *))(*(void ***)item)[2])(item));
+                Abend_Log((const char *)(ref + 0x58), ((s32 (*)(void *))(*(void ***)item)[2])(item));
             }
             fn_80160B14(poly);
             if (ok == 0) {
@@ -462,7 +464,7 @@ void fn_801E0890(void *arg0) {
                 }
             }
         }
-        releaseValueFile(it);
+        fn_80131818(it);
     }
 }
 /* Return the larger of two ints; callers use it to clamp a value to a minimum. */

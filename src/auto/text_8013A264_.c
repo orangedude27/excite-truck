@@ -76,7 +76,7 @@ struct Container {
 void *fn_801284F8(unsigned int, const void *);   /* alloc of that size, tagged with this string */
 void *fn_80128668();                             /* free */
 int stricmp(const char *, const char *);
-void fn_802E30C8(const char *, ...);             /* log */
+void Abend_Log(const char *, ...);             /* log */
 extern f32 lbl_8032C118[]; /* "pushpass_factor", "moveout_factor", "push_sensitivity", "exception",
                                "AIException", "lookahead_f", "landing_f", "ai: track has %d ai-exception%s" */
 /* Offsets of those keys in the string block above. */
@@ -119,8 +119,8 @@ f32 fn_80134B58(f32 *, f32);                     /* value set for this key, or t
 
 #pragma scheduling on
 void *fn_8013A264(void *arg0) {
-    u8 *base = (u8 *)lbl_8032C118;
-    *(f32 *)((u8 *)arg0 + 0xC) = fn_80134B58((f32 *)(base + 0), 1.0f);
+    register u8 *base = (u8 *)lbl_8032C118;
+    *(f32 *)((u8 *)arg0 + 0xC) = fn_80134B58((f32 *)&base[0], 1.0f);
     *(f32 *)((u8 *)arg0 + 8) = fn_80134B58((f32 *)(base + 0x10), 1.0f);
     *(f32 *)((u8 *)arg0 + 0x10) = fn_80134B58((f32 *)(base + 0x20), 1.0f);
     {
@@ -191,7 +191,7 @@ extern "C" void buildAiExceptionList(AiExceptionConfig *aiConfig, struct Contain
             }
         }
 
-        fn_802E30C8(keys + AI_FMT_EXCEPTIONS, entryCount, (entryCount != 1) ? AI_PLURAL_S : AI_PLURAL_NONE);
+        Abend_Log(keys + AI_FMT_EXCEPTIONS, entryCount, (entryCount != 1) ? AI_PLURAL_S : AI_PLURAL_NONE);
     }
 }
 #pragma pop

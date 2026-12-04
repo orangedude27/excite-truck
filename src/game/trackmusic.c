@@ -66,7 +66,7 @@ extern long lbl_8055B674;
 extern char lbl_8033C970[];
 extern char lbl_8033C980[];
 extern void *fn_8001285C(long);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void fn_802EC1D8(void);
 extern float lbl_80563400;
 extern void fn_802EC1C0();
@@ -105,7 +105,7 @@ extern long gSngPathFormat;
             buildSngSongPath((long)gSongName0, (long)pathBuffer, 0x40);
             fn_8012E81C();
             fn_802EC294(0, formatMp3Path((int)gSongName0, (int)pathBuffer, 0x40));
-            fn_802E30C8(gTriedToLoad, pathBuffer);
+            Abend_Log(gTriedToLoad, pathBuffer);
             gSongLoaded0 = 1;
         }
     }
@@ -114,7 +114,7 @@ extern long gSngPathFormat;
             buildSngSongPath((long)gSongName1, (long)pathBuffer, 0x40);
             fn_8012E81C();
             fn_802EC294(1, formatMp3Path((int)gSongName1, (int)pathBuffer, 0x40));
-            fn_802E30C8(gTriedToLoad, pathBuffer);
+            Abend_Log(gTriedToLoad, pathBuffer);
             gSongLoaded1 = 1;
         }
     }
@@ -123,7 +123,7 @@ extern long gSngPathFormat;
             buildSngSongPath((long)gSongName2, (long)pathBuffer, 0x40);
             fn_8012E81C();
             fn_802EC294(2, formatMp3Path((int)gSongName2, (int)pathBuffer, 0x40));
-            fn_802E30C8(gTriedToLoad, pathBuffer);
+            Abend_Log(gTriedToLoad, pathBuffer);
             gSongLoaded2 = 1;
         }
     }
@@ -420,7 +420,7 @@ int fn_8020FC6C(void) {
     eventName = sceneResource->f6(&EVENT_NAME_OUT, NO_EVENT);
     songIndex = ((int (*)(void))fn_8020FC6C)();
     if (songIndex >= 0 && songIndex < TRACK_SONGS.m_count) {
-        fn_802E30C8(FOUND_MSG, songIndex, TRACK_SONGS.m_entries[songIndex], eventName);
+        Abend_Log(FOUND_MSG, songIndex, TRACK_SONGS.m_entries[songIndex], eventName);
     }
     if (songIndex == ((int (*)(int))fn_8020F3B4)(0)) {
         if (CURRENT_SONG == ((int (*)(int))fn_8020F3B4)(1)) {

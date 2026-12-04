@@ -37,11 +37,11 @@ extern char lbl_8033807C[];
 extern char lbl_80338060[];
 #define sLogReplayStart  lbl_80338060 /* "CSReplayStartReplayPlayback" */
 #define sLogReplayEnd    lbl_8033807C /* "CSReplayEndReplayPlayback" */
-extern void fn_802E30C8(char *, ...);
+extern void Abend_Log(char *, ...);
 #pragma scheduling invalid_target
 /* Log that cutscene replay playback has started and set the in-playback flag. */
 void fn_801CEFE8(void) {
-    fn_802E30C8(sLogReplayStart);
+    Abend_Log(sLogReplayStart);
     sReplayPlayback = 1;
 }
 #pragma scheduling on
@@ -49,7 +49,7 @@ void fn_801CF01C(void) {
     /* Log that cutscene replay playback ended and clear the in-playback flag. */
     char *message;
     message = sLogReplayEnd;
-    fn_802E30C8(message);
+    Abend_Log(message);
     sReplayPlayback = 0;
 }
 

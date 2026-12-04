@@ -834,7 +834,7 @@ int fn_8025A1C4(int object, int deleteFlag) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 void fn_8025A204(void) {
-    extern unsigned char *getAchievementLevelName(int, int);
+    extern unsigned char *fn_8001EFAC(int, int);
     struct State {
         char pad0[0x0C]; volatile int state; volatile int object; volatile int selected; volatile int next;
         volatile int index; float number; char shortText[0x14]; char spareText[0x14];
@@ -849,7 +849,7 @@ void fn_8025A204(void) {
     int count;
     char *dst;
     char * volatile text;
-    int zero = 0;
+    register int zero = 0;
     ((void (*)(void))fn_80259148)();
     base = lbl_80563AE4;
     lbl_80498EAC[0] = base;
@@ -872,8 +872,8 @@ void fn_8025A204(void) {
         fn_8001EFB0((void *)&state.object);
         if (lbl_8055F67C != 0) {
             state.next = state.selected + 0x32;
-            firstResult = getAchievementLevel(state.object, state.next);
-            secondResult = getAchievementLevel(state.object, state.selected);
+            firstResult = fn_8001EFA0(state.object, state.next);
+            secondResult = fn_8001EFA0(state.object, state.selected);
         }
         state.difference = (firstResult != secondResult);
         state.number = (float)(int)state.selected;
@@ -882,9 +882,9 @@ void fn_8025A204(void) {
         changed = 1;
         if (state.dialog != 0 && state.flag == 0 && state.difference == 0)
             changed = zero;
-        current = getAchievementLevel(state.object, current);
+        current = fn_8001EFA0(state.object, current);
         state.saved = current;
-        result = getAchievementLevelValue(state.object, current + 1);
+        result = fn_8001EFA4(state.object, current + 1);
         if (result >= 0) {
             fn_80130FCC(state.spareText, 0x14, result);
         } else {
@@ -896,7 +896,7 @@ void fn_8025A204(void) {
                 if (count <= 0) { dst[-1] = (char)zero; break; }
             }
         }
-        src = (char *)getAchievementLevelName(state.object, state.saved);
+        src = (char *)fn_8001EFAC(state.object, state.saved);
         if (src != 0 && changed != 0) {
             dst = state.title;
             count = 0x32;
@@ -1328,7 +1328,7 @@ extern float fn_8025B0A8(void *);
 extern float fn_8025B0C4(float);
 extern void fn_80144D80(void *, float, float, float);
 extern void MRModel_GetBoundingBoxArray(int, void *);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void fn_801C2B9C(void *, void *, void *);
 extern void fn_8001BA68(void *);
 extern void fn_801E67B4(void *, void *, void *);
@@ -1368,7 +1368,7 @@ void fn_8025AE18(void *arg0) {
     *(struct RenderWords5 *)values = *(struct RenderWords5 *)lbl_802FA628;
     index = *(int *)(obj + 0x4C);
     if (index <= 0) {
-        fn_802E30C8(lbl_80345218);
+        Abend_Log(lbl_80345218);
     } else {
         float temp;
         t = lbl_80563B18 * values[index - 1];

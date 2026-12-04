@@ -1003,7 +1003,7 @@ extern "C" void fn_80136414(void *, void *, int);
 extern "C" void fn_8013530C(void *, int);
 extern "C" double fn_8002F234(void *, void *, short, float, float, float);
 extern "C" double fn_8002EFB4(void *, float, double, float);
-extern "C" void fn_802E30C8(void *, ...);
+extern "C" void Abend_Log(void *, ...);
 extern "C" void *lbl_8055FA78;
 extern "C" void *lbl_8055FA84;
 extern "C" char lbl_8034A9C0[];
@@ -1153,7 +1153,7 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
     }
     fn_8013530C(sp + 0x24, -1);
     if (KERNEL_GetTimeMs(sp + 0x24) - *(volatile int *)(sp + 0x14) > 0x1F4) {
-        fn_802E30C8(&lbl_8034A064, *(void *volatile *)(sp + 0x10));
+        Abend_Log(&lbl_8034A064, *(void *volatile *)(sp + 0x10));
     }
 }
 #pragma pop
@@ -1220,7 +1220,7 @@ extern "C" void fn_802BA348(void) {
     s.cap = 0;
     elapsed = ((int (*)(void))KERNEL_GetTimeMs)() - s.start;
     if (elapsed > 0x1F4)
-        fn_802E30C8(lbl_8034A064, s.name, elapsed);
+        Abend_Log(lbl_8034A064, s.name, elapsed);
 }
 #pragma scheduling 750
 
@@ -1580,7 +1580,7 @@ extern int KERNEL_GetTimeMs(void *);
 extern void fn_802B9108(short);
 extern void fn_801286A0(void *, int);
 extern void qsortWrapper(void *, void *, int, int (**)(int **, int **));
-extern void fn_802E30C8(void *, ...);
+extern void Abend_Log(void *, ...);
 void fn_802BAE50(void) {
     #pragma scheduling invalid_target
     /* Build the global object-grid pool (lbl_8055FA80, "gpobject"): size it for
@@ -1625,7 +1625,7 @@ void fn_802BAE50(void) {
                 (int (**)(int **, int **))fn_802B9B50);
     elapsed = ((int (*)(void))KERNEL_GetTimeMs)() - start;
     if (elapsed > 0x1F4)
-        fn_802E30C8(&lbl_8034A064, name, elapsed);
+        Abend_Log(&lbl_8034A064, name, elapsed);
 }
 
 typedef signed char s8;

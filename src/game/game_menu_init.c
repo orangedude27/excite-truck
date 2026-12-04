@@ -33,7 +33,7 @@ extern void fn_800199B8(void);
 extern int  fn_80028F94(char*, const char*, int);
 extern void fn_80265D48(void);
 extern void fn_80129BD4(void);
-extern void fn_802E30C8(const char*, void (*)(void), ...);
+extern void Abend_Log(const char*, void (*)(void), ...);
 extern const char lbl_802FAFE0[];
 extern const char lbl_802FAF24[];
 extern const u32 lbl_802ED680[10];
@@ -123,7 +123,7 @@ extern char lbl_802FAEA0[];
 DECL_SECTION(".sdata") extern u32 lbl_8055D430;
 
 static inline void MenuLog(const char* format, const char* name) {
-    fn_802E30C8(format, (void (*)(void))name);
+    Abend_Log(format, (void (*)(void))name);
 }
 
 static inline void SaveMenuFlag(int* saved) {
@@ -434,7 +434,7 @@ int resolveMenuEntry(const char *menuName)
     fn_80265D48();
     fn_80129BD4();
     fn_80004B5C();
-    fn_802E30C8(lbl_802FAFE0, fn_80004E20);
+    Abend_Log(lbl_802FAFE0, fn_80004E20);
     if (fn_80019B6C() != 0) {
         fn_801E78A0();
     } else if (fn_80019B48() != 0) {

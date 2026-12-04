@@ -7,7 +7,7 @@ extern int strcmp(const char *, const char *);
 extern void *fn_80131810(const char *);
 extern void releaseValueFile(void *);
 extern void *fn_8013184C(void);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern const char lbl_8032C42C[];
 extern const char lbl_8032C43C[];
 #pragma cplusplus on
@@ -266,7 +266,7 @@ extern int strcmp(const char *, const char *);
 extern void *fn_80131810(const char *);
 extern void releaseValueFile(void *);
 extern void *fn_8013184C(void);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern const char lbl_8032C42C[];
 extern const char lbl_8032C43C[];
 typedef struct CacheTableV { CacheEntry entry[8]; int count; } CacheTableV;
@@ -320,7 +320,7 @@ copied:
                 h = obj->open(name);
             else
                 h = 0;
-            if (h != 0) fn_802E30C8(lbl_8032C43C, name);
+            if (h != 0) Abend_Log(lbl_8032C43C, name);
             else h = fn_8013184C();
             res = fn_8013BE64(h, (char *)&key);
             releaseValueFile(obj);

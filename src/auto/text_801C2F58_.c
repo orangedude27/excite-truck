@@ -10,7 +10,7 @@ extern char lbl_8055E7E3;
 extern void __AXDSPInitCallback_801769E0(void);
 extern f32 fn_801C3B6C(void);
 extern void Abend_Panic(void *, ...);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern char lbl_8055AA48[];
 extern void DBPrintf_80179758(const char *, ...);
 
@@ -293,7 +293,7 @@ s32 parseInterludeWhoMask(char *who) {
     extern char lbl_8055A984[5];  // "even"
     extern char lbl_8055A98C[4];  // "odd"
     extern char lbl_80336BCC[];   // "interlude: bad who %s"
-    extern void fn_802E30C8(const char *, ...);
+    extern void Abend_Log(const char *, ...);
     extern s32 fn_80179630(s32);
     extern s32 lbl_8055E804;      // number of players in the game
     extern s32 lbl_8055E808;      // player bit of the Eve leader
@@ -321,7 +321,7 @@ s32 parseInterludeWhoMask(char *who) {
         if (playerNumber > 0) return 1 << playerNumber;
         if (playerNumber < 0) return 1 << (lbl_8055E804 - playerNumber);
     }
-    fn_802E30C8(lbl_80336BCC, who);
+    Abend_Log(lbl_80336BCC, who);
     return 0;
 }
 #pragma dont_inline reset
@@ -529,7 +529,7 @@ void fn_801C3D88(void *arg0) {
     lbl_8055E808 = 0;
     lbl_8055E7F0 = 0;
     if (fn_8012C33C(arg0) == 0) {
-        fn_802E30C8(lbl_80336B00 + 0xe4, arg0);
+        Abend_Log(lbl_80336B00 + 0xe4, arg0);
         Abend_Panic(lbl_80336B00 + 0x100, arg0);
         return;
     } else {
@@ -547,11 +547,11 @@ void fn_801C3D88(void *arg0) {
             val = r;
         }
         if ((*(s32(**)(void *, s32))(*(u8 **)obj + 0x10))(obj, val) == 0) {
-            fn_802E30C8(lbl_80336B00 + 0xe4, val);
+            Abend_Log(lbl_80336B00 + 0xe4, val);
             val = (s32)lbl_8055A990;
         }
         if ((*(s32(**)(void *, s32))(*(u8 **)obj + 0x10))(obj, val) == 0) {
-            fn_802E30C8(lbl_80336B00 + 0xe4, val);
+            Abend_Log(lbl_80336B00 + 0xe4, val);
             releaseValueFile(obj);
             Abend_Panic(lbl_80336B00 + 0x140, val, arg0);
             return;
@@ -778,7 +778,7 @@ int __repair_literal;
     if (t > lbl_8055A958) {
         if ((u8)lbl_8055E7E3 != 0) return;
         lbl_8055E7E3 = 1;
-        fn_802E30C8(str + 0x2a0, t);
+        Abend_Log(str + 0x2a0, t);
         fn_80176780(0x8102, 0);
         return;
     }
@@ -791,7 +791,7 @@ int __repair_literal;
 __repair_literal = 4;
 
     if ((u8)lbl_8055E7FC != 0 && lbl_8055E800 > __repair_literal && fn_80202B00() == 0) {
-        fn_802E30C8(str + 0x2cc);
+        Abend_Log(str + 0x2cc);
         lbl_8055E7FC = 0;
     }
     if ((u8)lbl_8055E7FC != 0) {
@@ -828,7 +828,7 @@ __repair_literal = 4;
             }
             break;
         case 0:
-            fn_802E30C8(str + 0x310, rec + 0xc);
+            Abend_Log(str + 0x310, rec + 0xc);
             DBPrintf_80179758(lbl_8055AA48, rec + 0xc);
             break;
         case 1:
@@ -870,7 +870,7 @@ __repair_literal = 4;
                 fn_80129360(*(s32 *)(rec + 0xc), 0);
                 break;
             case 1:
-                fn_802E30C8(str + 0x320, *(s32 *)(rec + 0xc), *(u8 *)(rec + 0x15), *(u8 *)(rec + 0x14));
+                Abend_Log(str + 0x320, *(s32 *)(rec + 0xc), *(u8 *)(rec + 0x15), *(u8 *)(rec + 0x14));
                 if (*(u8 *)(rec + 0x15) != 0) fn_8020C8FC();
                 if (*(u32 *)(rec + 0xc) == 0xFFFFFFFF) fn_8020C8F8();
                 else fn_8020C8F4();
@@ -990,7 +990,7 @@ __repair_literal = 4;
             lbl_80437D88.xA4 = lbl_8055E3C8;
             break;
         default:
-            fn_802E30C8(str + 0x22c, *(u32 *)(rec + 8));
+            Abend_Log(str + 0x22c, *(u32 *)(rec + 8));
             break;
         }
         if (wait != 0) {
@@ -2288,8 +2288,7 @@ void fn_801C7FE4(void) {
     extern char lbl_80336FB0[];
     Unk_80437D88 *base = &lbl_80437D88;
     void *obj;
-    union { Unk_80437D88 *b; u32 u; } ub;
-    Vec *v;
+    register char *tmp = (char *)base + 0x4E0;
     lbl_8055E83A = 0;
     obj = fn_801C3C80();
     *(s32 *)((char *)obj + 8) = 6;
@@ -2298,11 +2297,9 @@ void fn_801C7FE4(void) {
     strcpy((char *)obj + 0x114, (char *)base + 0x5F8);
     *(s32 *)((char *)obj + 0x10) = fn_801C3954((s32)obj + 0x14);
     *(s32 *)((char *)obj + 0x10) &= ~fn_801C3954((s32)obj + 0x114);
-    ub.b = base;
-    v = (Vec *)(ub.u + 0x4E0);
-    *(f32 *)((char *)obj + 0x214) = *(f32 *)((char *)base + 0x4E0);
-    *(f32 *)((char *)obj + 0x218) = v->y;
-    *(f32 *)((char *)obj + 0x21C) = v->z;
+    *(f32 *)((char *)obj + 0x214) = *(f32 *)tmp;
+    *(f32 *)((char *)obj + 0x218) = *(f32 *)(tmp + 4);
+    *(f32 *)((char *)obj + 0x21C) = *(f32 *)(tmp + 8);
     sprintf((char *)base + 0x238, lbl_80336FB0, *(f32 *)obj);
     qsort((void *)lbl_8055E7F8, lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))fn_801C3B7C);
 }
@@ -3386,11 +3383,12 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
     f32 angle;
     f32 sv;
     f32 scale;
-    s32 i, j, k, kind;
+    s32 i, j, k;
+    s32 mode;
     fn_802E3AD0(handle, base + 0x9b0);
     fn_802E3AD0(handle, base + 0x9c0, *(f32 *)record);
-    kind = *(u32 *)(record + 8);
-    switch (kind) {
+    mode = *(u32 *)(record + 8);
+    switch (mode) {
     case 0:
         fn_802E3AD0(handle, base + 0x9cc);
         fn_802E3AD0(handle, base + 0x9dc, record + 0xC);
@@ -3400,37 +3398,36 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
         fn_802E3AD0(handle, base + 0x9f8, ((f32 (*)(f32))fn_801C34F4)(*(f32 *)(record + 0x54)));
         fn_802E3AD0(handle, base + 0xa08, *(f32 *)(record + 0xC), *(f32 *)(record + 0x10), *(f32 *)(record + 0x14));
         rot = (f32 *)(record + 0x18);
-        trace = rot[0] + rot[4];
-        trace = trace + rot[8];
-        quat = quatBuf;
+        trace = *(f32 *)(record + 0x18) + *(f32 *)(record + 0x28);
+        trace = *(f32 *)(record + 0x38) + trace;
         if (trace > lbl_80562970) {
             root = (f32)fn_8002F234(lbl_8056296C + trace);
-            quat[3] = lbl_80562974 * root;
-            halfRoot = lbl_80562974 / root;
-            quat[0] = halfRoot * (rot[5] - rot[7]);
-            quat[1] = halfRoot * (rot[6] - rot[2]);
-            quat[2] = halfRoot * (rot[1] - rot[3]);
+            quatBuf[3] = lbl_80562974 * root;
+            quatBuf[0] = (halfRoot = lbl_80562974 / root) * (rot[5] - rot[7]);
+            quatBuf[1] = halfRoot * (rot[6] - rot[2]);
+            quatBuf[2] = halfRoot * (rot[1] - rot[3]);
         } else {
             f32 (*m)[3] = (f32 (*)[3])rot;
+            quat = quatBuf;
             i = 0;
             if (m[1][1] > m[0][0]) i = 1;
             if (m[2][2] > m[i][i]) i = 2;
             j = (i + 1) % 3;
             k = (j + 1) % 3;
-            root = (f32)fn_8002F234(lbl_8056296C + m[i][i] - (m[j][k] + m[k][j]));
+            root = (f32)fn_8002F234(lbl_8056296C + (m[i][i] - (m[j][k] + m[k][j])));
             quat[i] = lbl_80562974 * root;
             halfRoot = lbl_80562974 / root;
             quat[3] = halfRoot * (m[j][k] - m[k][j]);
             quat[j] = halfRoot * (m[i][j] + m[j][i]);
             quat[k] = halfRoot * (m[i][k] + m[k][i]);
         }
-        angle = (f32)fn_8002EFA8(quat[3]);
-        sv = sin(angle);
+        angle = (f32)fn_8002EFA8(quatBuf[3]);
+        sv = (f32)sin(angle);
         if ((f32)__fabs((f64)sv) > lbl_80558DC4[0]) {
             scale = (lbl_805629BC * angle) / sv;
-            vec[0] = quat[0] * scale;
-            vec[1] = quat[1] * scale;
-            vec[2] = quat[2] * scale;
+            vec[0] = quatBuf[0] * scale;
+            vec[1] = quatBuf[1] * scale;
+            vec[2] = quatBuf[2] * scale;
         } else {
             vec[0] = lbl_80562970;
             vec[1] = lbl_80562970;
@@ -3458,7 +3455,8 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
         fn_802E3AD0(handle, base + 0xb24, record + 0x10);
         fn_802E3AD0(handle, base + 0xb30, record + 0x110);
         fn_802E3AD0(handle, base + 0xb40, fn_801C98F4((char *)lbl_80562954, *(s32 *)(record + 0x210)));
-        switch (*(s32 *)(record + 0x210)) {
+        mode = *(s32 *)(record + 0x210);
+        switch (mode) {
         case 1:
             fn_802E3AD0(handle, base + 0xb50, *(f32 *)(record + 0x218));
             fn_802E3AD0(handle, base + 0xb60, *(f32 *)(record + 0x21C));
@@ -3474,7 +3472,7 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
             fn_802E3AD0(handle, base + 0xb98, *(f32 *)(record + 0x218), *(f32 *)(record + 0x21C));
             break;
         default:
-            Abend_Panic(base + 0xbb0);
+            fn_802E317C(base + 0xbb0);
             break;
         }
         break;
@@ -3495,10 +3493,15 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
         fn_802E3AD0(handle, base + 0xc44, fn_801C98F4((char *)lbl_8056295C, *(s32 *)(record + 0xC)));
         fn_802E3AD0(handle, base + 0xb24, record + 0x14);
         fn_802E3AD0(handle, base + 0xb30, record + 0x114);
-        if (*(s32 *)(record + 0xC) == 0)
+        mode = *(s32 *)(record + 0xC);
+        switch (mode) {
+        case 0:
             fn_802E3AD0(handle, base + 0xc50, *(f32 *)(record + 0x214), *(f32 *)(record + 0x218), *(f32 *)(record + 0x21C));
-        else
-            Abend_Panic(base + 0xc68);
+            break;
+        default:
+            fn_802E317C(base + 0xc68);
+            break;
+        }
         break;
     case 7:
         fn_802E3AD0(handle, base + 0xc94);
@@ -3506,7 +3509,7 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
         fn_802E3AD0(handle, base + 0xca4, record + 0xC);
         break;
     default:
-        Abend_Panic(base + 0xcb4);
+        fn_802E317C(base + 0xcb4);
         fn_802E3AD0(handle, lbl_8055AAF8);
         break;
     }

@@ -211,7 +211,7 @@ extern int fn_8000AEC8(int);
 extern void fn_80265D74(void), fn_80128678(void), fn_80206454(void), fn_80127930(void);
 extern void gxResetFrameCopyState(int);
 extern void fn_8000AEC4(void);
-extern int fn_802E30C8();
+extern int Abend_Log();
 #pragma push
 #pragma small_data off
 #pragma use_lmw_stmw off
@@ -264,7 +264,7 @@ startupMessage = 0;
     if ((*((int *) (&lbl_8034F5D8))) < 0)
     {
       invalid:
-      ((int (*)(const char *, ...)) fn_802E30C8)(config + 0x248, i);
+      ((int (*)(const char *, ...)) Abend_Log)(config + 0x248, i);
 
       val = *((int *) (&lbl_8034F5D8));
     }
@@ -345,7 +345,7 @@ extern void fn_8017685C(int);
 extern void fn_801AF6FC(void);
 extern void fn_801AF92C(void *);
 extern void *fn_801EA9A0();
-extern int fn_802E30C8();
+extern int Abend_Log();
 extern unsigned char lbl_8055D3D5;
 extern int lbl_8055D3E8;
 extern char lbl_802FBF38[];
@@ -364,7 +364,7 @@ void fn_8000B150(void *arg0) {
     if (lbl_8055D3D5 == 0) {
         lbl_8055D3E8++;
         *(int *)((char *)arg0 + 8) = lbl_8055D3E8;
-        ((void (*)(char *, ...))fn_802E30C8)(lbl_802FBF38, lbl_8055D3E8);
+        ((void (*)(char *, ...))Abend_Log)(lbl_802FBF38, lbl_8055D3E8);
     }
     i = 0;
     entry = (char *)arg0;
@@ -472,7 +472,7 @@ void fn_8000B3DC(unsigned char enabled) {
 
 extern int fn_8016212C(void), fn_80265D64(void), fn_80265D6C(void), fn_80265D50(void);
 extern int fn_80265D54(int), fn_80176734(void), fn_801CB3F8(void), fn_8001EFB8(void);
-extern int fn_802E30C8(void *);
+extern int Abend_Log(void *);
 extern void fn_8000B3DC(unsigned char);
 extern void fn_8000ADE0(int);
 extern unsigned char lbl_8055D3D4, lbl_8055D3D5;
@@ -509,7 +509,7 @@ int fn_8000B42C(int entry) {
         case MENU_RESTART:
             if (MpClientWantsRestart() == 0) fn_80176734();
             else if (MpClientIsRunning() != 0) fn_80265D54(2);
-            else ((int (*)(char *, ...))fn_802E30C8)(kIgnoreRestartMsg);
+            else ((int (*)(char *, ...))Abend_Log)(kIgnoreRestartMsg);
             fn_801CB3F8();
             fn_8001EFB8();
             break;
@@ -654,7 +654,7 @@ event_124:
 
 event_5c:
     if (fn_801769F8() == 0) {
-        ((int (*)(char *, ...))fn_802E30C8)(lbl_802FBFB0);
+        ((int (*)(char *, ...))Abend_Log)(lbl_802FBFB0);
     }
     goto done;
 
@@ -888,13 +888,13 @@ check:
         (*(void (**)(void))((char *)lbl_8055D3D0 + 8))();
     GameLoop_handleHomeAndKeys();
     if (fn_801E89EC() == 3) {
-        ((void (*)(char *, ...))fn_802E30C8)(lbl_802FBFDC);
+        ((void (*)(char *, ...))Abend_Log)(lbl_802FBFDC);
         lbl_8055D3D4 = 0;
     } else if (fn_8012742C() != 0) {
         lbl_8055D3D4 = 0;
     }
     if (fn_8000BB08() != 0) {
-        ((void (*)(char *, ...))fn_802E30C8)(lbl_802FBFF8);
+        ((void (*)(char *, ...))Abend_Log)(lbl_802FBFF8);
         fn_8017691C();
     }
 }
@@ -1022,7 +1022,7 @@ state_check:
     }
 
     ((void (*)(int))fn_8000BD98)(frameCount);
-    ((void (*)(char *, ...))fn_802E30C8)(lbl_802FC02C, lbl_8055D0B4);
+    ((void (*)(char *, ...))Abend_Log)(lbl_802FC02C, lbl_8055D0B4);
     fn_8000B150(frameResult);
     if (arg1 != 0) {
         ((Interface *)arg1)->submit(frameResult);

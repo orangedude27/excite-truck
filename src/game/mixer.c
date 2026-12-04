@@ -297,7 +297,7 @@ extern "C" void fn_80208D80(int closeDevices) {
 
 #pragma cplusplus on
 extern "C" int strncmp(const char *, const char *, unsigned int);
-extern "C" void fn_802E30C8(const char *, ...);
+extern "C" void Abend_Log(const char *, ...);
 /* Register one sound-mixer backend ("Null Mixer", "Voice Mixer", ...) in the
  * mixer's device registry (real name: Mixer_RegisterDevice). The registry holds
  * at most MIXER_DEVICE_MAX (6) device pointers at lbl_80489238 (+0x18 is the
@@ -326,7 +326,7 @@ extern "C" void RegisterMixerDevice(void *devicePtr, int mode) {
     unsigned int count;
 
     if (strncmp(device->name(), messages + MIXER_BOGUS_NAME_OFF, 0xB) == 0) {
-        fn_802E30C8(messages + MIXER_BOGUS_MSG_OFF, device->name());
+        Abend_Log(messages + MIXER_BOGUS_MSG_OFF, device->name());
         if (devicePtr != 0) {
             device->close(1);
         }
@@ -344,7 +344,7 @@ extern "C" void RegisterMixerDevice(void *devicePtr, int mode) {
                 device->close(1);
             }
         } else {
-            fn_802E30C8(messages + MIXER_FULL_MSG_OFF, device->name());
+            Abend_Log(messages + MIXER_FULL_MSG_OFF, device->name());
             if (devicePtr != 0) {
                 device->close(1);
             }
@@ -389,13 +389,13 @@ void* fn_802090B4(void) {
     return gSoundQuality;
 }
 
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern const char lbl_8033C024[];
 #define MIXER_SET_SOUND_MODE_NOOP_MSG lbl_8033C024 /* "mixer: MixerSetSoundMode is a NOOP" */
 #pragma scheduling invalid_target
 /* Null mixer's sound-mode setter: does nothing but log that the requested sound mode is ignored. */
 void NullMixerSetSoundMode(void) {
-    fn_802E30C8(MIXER_SET_SOUND_MODE_NOOP_MSG);
+    Abend_Log(MIXER_SET_SOUND_MODE_NOOP_MSG);
 }
 #undef MIXER_SET_SOUND_MODE_NOOP_MSG
 extern void *lbl_8055B4D8;

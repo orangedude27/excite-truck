@@ -167,7 +167,7 @@ void wpadAlloc(int size) {
 extern float lbl_805651A0, lbl_805651A4;
 extern int fn_8005ED8C(void), fn_8005EE20(void), fn_8005EE7C(void);
 extern int fn_80128684(void);
-extern int fn_802E30C8(const char *, ...);
+extern int Abend_Log(const char *, ...);
 __declspec(section ".rodata") extern int lbl_8034D8B4, lbl_8034D8E8;
 extern int gWpadAllocHandles[], gWpadAllocCount;
 extern int fn_80128658(int, int *);
@@ -199,10 +199,10 @@ int wpadFree(unsigned int handle) {
         } else {
             fn_8005ED8C();
         }
-        ((void (*)(const char *, ...))fn_802E30C8)((const char *)&lbl_8034D8B4);
+        ((void (*)(const char *, ...))Abend_Log)((const char *)&lbl_8034D8B4);
         while (fn_8005EE7C() == 4)
             ;
-        ((void (*)(const char *, ...))fn_802E30C8)((const char *)&lbl_8034D8E8);
+        ((void (*)(const char *, ...))Abend_Log)((const char *)&lbl_8034D8E8);
     }
     return 0;
 }
@@ -320,10 +320,10 @@ extern int lbl_80507268[], gWpadAllocHandles[], gWpadAllocCount;
     } while (shutdownIndex < 4);
 
     fn_8005ED8C();
-    fn_802E30C8((const char *)lbl_8034D908);
+    Abend_Log((const char *)lbl_8034D908);
     while (fn_8005EE7C() == 4) {
     }
-    fn_802E30C8((const char *)&lbl_8034D8E8);
+    Abend_Log((const char *)&lbl_8034D8E8);
 
     controllerHandles = gWpadAllocHandles;
     handleIdx = 0;
@@ -511,7 +511,7 @@ void fn_802E7FD0(void) {
             if (current != old) {
                 result = (int)RjoyStatusName((signed char)current);
                 probe = (int)RjoyStatusName(*(signed char *)lastState);
-                ((void (*)(const char *, ...))fn_802E30C8)(
+                ((void (*)(const char *, ...))Abend_Log)(
                     formatBase + 0x94, channel, probe, result);
                 *lastState = (unsigned char)current;
             }
@@ -520,7 +520,7 @@ void fn_802E7FD0(void) {
                     record[0] = 1;
                     *(int *)(record + 0xB4) = 0;
                     record[0xC5] = 1;
-                    ((void (*)(const char *, ...))fn_802E30C8)(
+                    ((void (*)(const char *, ...))Abend_Log)(
                         formatBase + 0xA8, channel);
                 }
                 record[0x630] = fn_8005EE80(channel);
@@ -530,7 +530,7 @@ void fn_802E7FD0(void) {
             }
         } else if (record[0xC4] == 0 && record[0] != 0) {
             record[0] = 0;
-            ((void (*)(const char *, ...))fn_802E30C8)(
+            ((void (*)(const char *, ...))Abend_Log)(
                 formatBase + 0xC0, channel);
         }
 

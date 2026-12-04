@@ -271,69 +271,166 @@ extern void fn_80138434();
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
 #pragma scheduling invalid_target
-void fn_801381B4(void *arg0) {
-    volatile unsigned char *v = (volatile unsigned char *)arg0;
-    unsigned char *base = (unsigned char *)arg0;
-    unsigned char *p = base + 0x30;
-    unsigned char *r;
-    unsigned char *node;
-    unsigned char t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11;
-    int i0 = 0, i1, mode, found;
-    t0 = v[0]; t3 = v[3]; t1 = v[1]; t2 = v[2]; t4 = v[4]; t7 = v[7]; t5 = v[5]; t6 = v[6];
-    v[0] = t3; v[3] = t0; v[1] = t2; v[2] = t1; v[4] = t7; v[7] = t4; v[5] = t6; v[6] = t5;
-    t0 = v[8]; t1 = v[0xb]; v[8] = t1; v[0xb] = t0;
-    t0 = v[9]; t1 = v[0xa]; v[9] = t1; v[0xa] = t0;
-    t0 = v[0xc]; t1 = v[0xf]; v[0xc] = t1; v[0xf] = t0;
-    t0 = v[0xd]; t1 = v[0xe]; v[0xd] = t1; v[0xe] = t0;
-    t0 = v[0x10]; t1 = v[0x13]; v[0x10] = t1; v[0x13] = t0;
-    t0 = v[0x11]; t1 = v[0x12]; v[0x11] = t1; v[0x12] = t0;
-    t0 = v[0x14]; t1 = v[0x17]; t2 = v[0x15]; t3 = v[0x16];
-    t4 = v[0x18]; t5 = v[0x1b]; t6 = v[0x19]; t7 = v[0x1a];
-    t8 = v[0x2c]; t9 = v[0x2f]; t10 = v[0x2d]; t11 = v[0x2e];
-    v[0x14] = t1; v[0x17] = t0; v[0x15] = t3; v[0x16] = t2;
-    v[0x18] = t5; v[0x1b] = t4; v[0x19] = t7; v[0x1a] = t6;
-    v[0x2c] = t9; v[0x2f] = t8; v[0x2d] = t11; v[0x2e] = t10;
-    for (; i0 < *(int *)(base + 0x2c); i0++) {
-        t0 = p[0]; t1 = p[3]; p[0] = t1; p[3] = t0;
-        t0 = p[1]; t1 = p[2]; p[1] = t1; p[2] = t0;
-        p += 4;
-    }
-    r = ((unsigned char *)arg0);
-    for (i1 = 0; i1 < *(int *)(base + 0x2c); i1++) {
-        unsigned char *t = base + *(int *)(r + 0x30);
-        r += 4;
-        t0 = t[0]; t1 = t[3]; t[0] = t1; t[3] = t0;
-        t0 = t[1]; t1 = t[2]; t[1] = t1; t[2] = t0;
-        *(int *)t = *(int *)t + (int)base;
-    }
-    fn_80138434(base + 0x1C);
-    fn_80138434(base + 0x20);
-    byteSwapLoadedNode(*(void **)(base + 0x1C), (int)base);
-    for (mode = 0; mode < 3; mode++) {
-        found = 0;
-        node = *(unsigned char **)(*(unsigned char **)(base + 0x1C) + 0x14);
-        while (node != *(unsigned char **)(base + 0x1C)) {
-            if (node[0x34] == mode) {
-                found = 1;
-                byteSwapLoadedNode(node, (int)base);
-            } else if (found != 0) {
-                break;
-            }
-            node = *(unsigned char **)(node + 0x14);
+void fn_801381B4(void *arg0)
+{
+  volatile unsigned char *v = (volatile unsigned char *) arg0;
+  unsigned char *base = (unsigned char *) arg0;
+  int mode;
+  unsigned char *p = base + 0x30;
+  unsigned char *r;
+  unsigned char *node;
+  unsigned char t0;
+  unsigned char t1;
+  unsigned char t2;
+  unsigned char t3;
+  unsigned char t4;
+  unsigned char t5;
+  unsigned char t6;
+  unsigned char t7;
+  unsigned char t8;
+  unsigned char t9;
+  unsigned char t10;
+  unsigned char t11;
+  int found;
+  int i0 = 0;
+  int i1;
+  t0 = v[0];
+  t1 = v[1];
+  t4 = v[4];
+  t2 = v[2];
+  t3 = v[3];
+  t5 = v[5];
+  t7 = v[7];
+  t6 = v[6];
+  v[0] = t3;
+  v[1] = t2;
+  v[3] = t0;
+  v[2] = t1;
+  v[4] = t7;
+  v[7] = t4;
+  v[5] = t6;
+  v[6] = t5;
+  t0 = v[8];
+  t1 = v[0xb];
+  v[8] = t1;
+  v[0xb] = t0;
+  t0 = v[9];
+  t1 = v[0xa];
+  v[9] = t1;
+  v[0xa] = t0;
+  t0 = v[0xc];
+  t1 = v[0xf];
+  v[0xc] = t1;
+  v[0xf] = t0;
+  t0 = v[0xd];
+  t1 = v[0xe];
+  v[0xd] = t1;
+  v[0xe] = t0;
+  t0 = v[0x10];
+  t1 = v[0x13];
+  v[0x10] = t1;
+  v[0x13] = t0;
+  t0 = v[0x11];
+  found = (((((((((((v[0x12] & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF); t1 = found & 0xFFFF;
+  v[0x11] = t1;
+  v[0x12] = t0;
+  t0 = v[0x14];
+  t1 = v[0x17];
+  t2 = v[0x15];
+  t3 = v[0x16];
+  t4 = v[0x18];
+  t10 = v[0x2d];
+  t6 = v[0x19];
+  t8 = v[0x2c];
+  t5 = v[0x1b];
+  t7 = v[0x1a];
+  t9 = v[0x2f];
+  t11 = v[0x2e];
+  v[0x14] = t1;
+  v[0x17] = t0;
+  v[0x15] = t3;
+  v[0x16] = t2;
+  v[0x18] = t5;
+  v[0x1b] = t4;
+  v[0x19] = t7;
+  v[0x1a] = t6;
+  v[0x2c] = t9;
+  v[0x2f] = t8;
+  v[0x2d] = t11;
+  v[0x2e] = t10;
+  for (; i0 < (*((int *) (base + 0x2c))); i0++)
+  {
+    t0 = p[0];
+    t1 = (0, p[3]);
+    p[0] = t1;
+    p[3] = t0;
+    t0 = p[1];
+    t1 = p[2];
+    p[1] = t1;
+    p[2] = t0;
+    p += 4;
+  }
+
+  r = base;
+  for (i1 = 0; i1 < (*((int *) (base + 0x2c))); i1++)
+  {
+    unsigned char *t = base + (*((int *) (r + 0x30)));
+    r += 4;
+    t0 = t[0];
+    t1 = t[3] & 0xFFFFFFFF;
+    t[0] = t1;
+    t[3] = t0;
+    t0 = t[1];
+    t1 = t[2];
+    t[1] = t1;
+    t[2] = t0;
+    *((int *) t) = (*((int *) t)) + ((int) base);
+  }
+
+  fn_80138434(base + 0x1C);
+  fn_80138434(base + 0x20);
+  fn_80137D58(*((void **) (base + 0x1C)), (int) base);
+  for (mode = 0; mode < 3; mode++)
+  {
+    found = 0;
+    node = *((unsigned char **) ((*((unsigned char **) (base + 0x1C))) + 0x14));
+    while (node != (*((unsigned char **) (base + 0x1C))))
+    {
+      if (node[0x34] == mode)
+      {
+        found = 1;
+        do { do { do { fn_80137D58(node, (int) base); } while (0); } while (0); } while (0);
+      }
+      else
+        if (found != 0)
+      {
+        if (1)
+        {
+          break;
         }
+      }
+      node = *((unsigned char **) (node + 0x14));
     }
-    node = *(unsigned char **)(base + 0x20);
-    if (node != 0) {
-        while (node[0x34] == 3) {
-            byteSwapLoadedNode(node, (int)base);
-            node = *(unsigned char **)(node + 0x14);
-        }
+
+  }
+
+  node = *((unsigned char **) (base + 0x20));
+  if (node != 0)
+  {
+    while (node[0x34] == 3)
+    {
+      fn_80137D58(node, (int) base);
+      node = *((unsigned char **) (node + 0x14));
     }
-    node = *(unsigned char **)(p - 0xC);
-    while (node != 0) {
-        fn_80138144(node);
-        node = *(unsigned char **)(node + 4);
-    }
+
+  }
+  node = *((unsigned char **) (p - 0xC));
+  while (node != 0)
+  {
+    fn_80138144(node);
+    node = *((unsigned char **) (node + 4));
+  }
+
 }
 #pragma scheduling on
 #pragma opt_common_subs on
@@ -606,12 +703,14 @@ int fn_801386D0(void *arg0, float farg0, float farg1, float farg2)
 #pragma pop
 
 extern float lbl_805613A4;
+#pragma push
+#pragma processor 750
 int fn_801388F4(void *arg0) {
     struct V { float x; float y; } v;
     void *p;
     float t;
     float prod1, prod2, sum;
-    register int result;
+    int result;
     v = *(struct V *)((char *)arg0 + 8);
     p = *(void **)((char *)arg0 + 0x14);
     t = (float)(-(double)v.x);
@@ -624,7 +723,7 @@ int fn_801388F4(void *arg0) {
     if (sum < lbl_805613A4) result = 1;
     return result;
 }
-
+#pragma pop
 /* Forwards an object and the three components of a vec3 (an IDEAL_EXT_POINT's
  * data at +0x8) to fn_801386D0, which applies them to the object's line nodes. */
 void fn_80138958(void *object, float *vec) { fn_801386D0(object, vec[0], vec[1], vec[2]); }
@@ -660,7 +759,7 @@ extern void releaseResource(void *);
 extern void fn_801381B4(void *);
 extern void fn_80138594(void *);
 extern int fn_8013BFE8(int);
-extern void fn_802E30C8(char *, ...);
+extern void Abend_Log(char *, ...);
 extern char lbl_8032BF20[];
 extern char lbl_8032BF70[];
 #pragma dont_inline on
@@ -700,10 +799,10 @@ extern char lbl_8032BF70[];
                     *(int *)((char *)res + 0x28) = fn_8013BFE8(resourceName);
                     accepted = 1;
                 } else {
-                    fn_802E30C8(sIdealSizeMismatchMsg, info.header.ilsegSize, IDEAL_RES_ILSEG_SIZE, info.header.resSize, IDEAL_RES_RES_SIZE, info.swapEndian);
+                    Abend_Log(sIdealSizeMismatchMsg, info.header.ilsegSize, IDEAL_RES_ILSEG_SIZE, info.header.resSize, IDEAL_RES_RES_SIZE, info.swapEndian);
                 }
             } else {
-                fn_802E30C8(sIdealBadVersionMsg, info.version, IDEAL_RES_VERSION);
+                Abend_Log(sIdealBadVersionMsg, info.version, IDEAL_RES_VERSION);
             }
         }
         if (!accepted) {

@@ -40,7 +40,7 @@ extern "C" void *fn_8016CD68(void *, s32, s32);
 extern "C" s32 fn_8016CDF8(void *, void *);
 extern "C" void fn_8016CE94(void *, f32);
 extern "C" int fn_8016C760(void *);
-extern "C" void fn_802E30C8(const char *, ...);
+extern "C" void Abend_Log(const char *, ...);
 extern "C" f32 lbl_8056199C;
 #pragma cplusplus reset
 typedef struct PtrVec { void **data; s32 count; } PtrVec;
@@ -720,7 +720,7 @@ get:
             } while (item);
             releaseValueFile((s32)list);
         } else {
-            fn_802E30C8(base + 0x90, buf);
+            Abend_Log(base + 0x90, buf);
             return;
         }
         *(s32 *)((u8 *)arg0 + 0x3C) = *(s32 *)((u8 *)arg0 + 0x3C) + 1;
@@ -1475,7 +1475,7 @@ extern void resetChallengeSetEntry(void *, s32);
 extern void fn_8016E314(void *);
 extern void fn_80144C54(s32);
 extern void fn_8016A0D4(void);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern char lbl_80330AA4[];
 #pragma scheduling invalid_target
 extern void fn_8016E15C();
@@ -1514,7 +1514,7 @@ extern void fn_8016E15C();
     M2C_FIELD(obj, s8 *, 0x7A) = 1;
     M2C_FIELD(obj, f32 *, 0x58) = 0.0f;
     if (M2C_FIELD(obj, s32 *, 0x6C) < M2C_FIELD(obj, s32 *, 0x68))
-        fn_802E30C8(lbl_80330AA4);
+        Abend_Log(lbl_80330AA4);
     fn_8016E314((u8 *) obj + 0x38);
     for (j = 0; j < M2C_FIELD(obj, s32 *, 0x68); j++)
         resetChallengeSetEntry((u8 *) obj + 0x30, j);

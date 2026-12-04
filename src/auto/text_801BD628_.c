@@ -197,132 +197,162 @@ extern char lbl_8055E7A0_c[];
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_801BDA74(int idx, float *p) {
-    float *o30 = (float *)(lbl_8055E794 + idx * 0xB0);
-    float *o28 = (float *)(lbl_8055E79C + idx * 0x190);
-    float stk[96];
-    float *s = stk;
-    float K1 = lbl_8056283C, Z = lbl_80562838, H = lbl_80562854, A = lbl_8056285C, B = lbl_80562858, M1 = lbl_80562840;
-    float f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13;
-    float f19, f20;
-    int i;
-    ((char *)lbl_8055E7A0)[idx] = 0;
-    f2 = p[1]; f6 = p[2]; f7 = p[3]; f8 = p[0];
-    f9 = K1 / f2; f10 = K1 / f6; f11 = K1 / f7; f1 = K1 / f8;
-    o30[28] = f2; o30[29] = f6; o30[30] = f7; o30[31] = f8;
-    o30[32] = f9; o30[33] = f10; o30[34] = f11; o30[35] = f1;
-    o28[16] = A; o28[17] = A; o28[18] = A; o28[19] = A;
-    o28[20] = B; o28[21] = B; o28[22] = B;
-    s[92] = f2; s[93] = f6; s[94] = f7; s[95] = f8;
-    s[88] = f9; s[89] = f10; s[90] = f11; s[91] = f1;
-    s[84] = A; s[85] = A; s[86] = A; s[87] = A;
-    s[80] = B; s[81] = B; s[82] = B; s[83] = B;
-    o28[23] = B;
-    for (i = 0; i < 4; i += 2) {
-        s[76] = lbl_80562860 * ((i & 1) ? K1 : M1);
-        s[77] = lbl_80562864 - Z;
-        s[78] = lbl_80562868 * ((i & 2) ? M1 : K1);
-        o28[i * 4 + 0] = s[76];
-        o28[i * 4 + 1] = s[77];
-        o28[i * 4 + 2] = s[78];
-        o28[i * 4 + 3] = s[79];
-        s[76] = lbl_80562860 * (((i + 1) & 1) ? K1 : M1);
-        s[77] = lbl_80562864 - Z;
-        s[78] = lbl_80562868 * (((i + 1) & 2) ? M1 : K1);
-        o28[i * 4 + 4] = s[76];
-        o28[i * 4 + 5] = s[77];
-        o28[i * 4 + 6] = s[78];
-        o28[i * 4 + 7] = s[79];
-    }
-    f10 = (float)sin(p[74]);
-    f12 = lbl_8056286C; f13 = lbl_80562870;
-    f7 = -f12; f6 = -f13;
-    f19 = lbl_80562874 * (H * p[10]);
-    o28[72] = f10; o28[73] = f10; o28[74] = Z; o28[75] = Z;
-    o28[76] = f12; o28[77] = f7; o28[78] = f13; o28[79] = f6;
-    f4 = p[71]; f2 = p[72];
-    f9 = f2 * f4; f11 = f2 * (K1 - f4);
-    f2 = p[8] - p[9];
-    o28[80] = Z; o28[81] = Z; o28[82] = Z; o28[83] = Z;
-    o28[84] = Z; o28[85] = Z; o28[86] = H; o28[87] = H;
-    o28[24] = f19; o28[25] = Z; o28[26] = Z;
-    s[72] = f10; s[73] = f10; s[74] = Z; s[75] = Z;
-    s[68] = f12; s[69] = f7; s[70] = f13; s[71] = f6;
-    s[64] = Z; s[65] = Z; s[66] = Z; s[67] = Z;
-    s[60] = Z; s[61] = Z; s[62] = H; s[63] = H;
-    s[56] = f19; s[57] = Z; s[58] = Z; s[59] = f2;
-    o28[27] = f2;
-    o28[88] = f9;
-    f8 = lbl_80562878 * p[68];
-    f10 = p[70];
-    f13 = lbl_80562884 * f8;
-    f12 = lbl_80562880 * f10;
-    f6 = lbl_8056287C * p[69];
-    o28[89] = f9;
-    f4 = lbl_80562888 * f10 - f12;
-    f7 = lbl_80562890 * f8 * f6;
-    o28[90] = f11;
-    f5 = (lbl_8056288C * f8 - f13) / f4;
-    o28[91] = f11;
-    s[52] = f9; s[53] = f9; s[54] = f11; s[55] = f11;
-    f4 = (lbl_80562894 * f8 * f6 - f7) / f4;
-    s[49] = f5;
-    f3 = f13 - f5 * f12;
-    s[51] = f4;
-    o28[40] = f3;
-    f2 = f7 - f4 * f12;
-    o28[41] = f5; o28[42] = f2; o28[43] = f4; o28[44] = f3; o28[45] = f5; o28[46] = f2;
-    s[48] = f3; s[50] = f2;
-    o28[47] = f4;
+void fn_801BDA74(int idx, float *p)
+{
+int __repair_literal;
+
+  float *o30 = (float *) (lbl_8055E794 + (idx * 0xB0));
+  float *o28 = (float *) (lbl_8055E79C + (idx * 0x190));
+  float stk[96];
+  float K1 = lbl_8056283C;
+  float H = lbl_80562854;
+  float A = lbl_8056285C;
+  float B = lbl_80562858;
+  float M1 = lbl_80562840;
+  float f1;
+  float f2;
+  float __repair_f2_2;
+  float f3;
+  float f4;
+  float f5;
+  float f6;
+  float f7;
+  float Z = lbl_80562838;
+  float f8;
+  float f9;
+  float f10;
+  float f11;
+  float f12;
+  float *s = stk;
+  float f13;
+  float f19;
+  float f20;
+  int i;
+  ((char *) lbl_8055E7A0)[idx] = 0;
+  f2 = p[1]; f6 = p[2]; f7 = p[3]; f8 = p[0];
+  f9 = K1 / f2; f10 = K1 / f6; f11 = K1 / f7; f1 = K1 / f8;
+  o30[28] = f2; o30[29] = f6; o30[30] = f7; o30[31] = f8;
+  o30[32] = f9; o30[33] = f10; o30[34] = f11; o30[35] = f1;
+  o28[16] = A; o28[17] = A; o28[18] = A; o28[19] = A;
+  o28[20] = B; o28[21] = B; o28[22] = B;
+  s[92] = f2; s[93] = f6; s[94] = f7; s[95] = f8;
+  s[88] = f9; s[89] = f10; s[90] = f11; s[91] = f1;
+  s[84] = A; s[85] = A; s[86] = A; s[87] = A;
+  s[80] = B; s[81] = B; s[82] = B; s[83] = B;
+  o28[23] = B;
+  for (i = 0; i < 4; i += 2)
+  {
+    s[76] = lbl_80562860 * ((i & 1) ? (K1) : (M1));
+    s[77] = lbl_80562864 - Z;
+    s[78] = lbl_80562868 * ((i & 2) ? (M1) : (K1));
+__repair_literal = 4;
+
+    o28[(i * __repair_literal) + 0] = s[76];
+    o28[(i * 4) + 1] = s[77];
+    o28[((i & 0xFFFF) * 4) + 2] = s[78];
+    o28[(i * 4) + 3] = s[79];
+    s[76] = lbl_80562860 * (((i + 1) & 1) ? (K1) : (M1));
+    s[77] = lbl_80562864 - Z;
+    s[78] = lbl_80562868 * (((i + 1) & 2) ? (M1) : (K1));
+    o28[(i * 4) + 4] = s[76];
+    o28[(i * 4) + 5] = s[77];
+    o28[(i * 4) + 6] = s[78];
+    o28[(i * 4) + 7] = s[79];
+  }
+
+  f10 = (float) sin(p[74]);
+  f12 = lbl_8056286C; f13 = lbl_80562870;
+  f7 = -f12; f6 = -f13;
+  f19 = lbl_80562874 * (H * p[10]);
+  o28[72] = f10; o28[73] = f10; o28[74] = Z; o28[75] = Z;
+  o28[76] = f12; o28[77] = f7; o28[78] = f13; o28[79] = f6;
+  f4 = p[71]; f2 = p[72];
+  f9 = f4 * f2; f11 = f2 * (K1 - f4);
+  __repair_f2_2 = p[8] - p[9];
+  o28[80] = Z;
+  o28[81] = (double) Z;
+  o28[82] = Z; o28[83] = Z;
+  o28[84] = Z; o28[85] = Z; o28[86] = H; o28[87] = H;
+  o28[24] = f19; o28[25] = Z; o28[26] = Z;
+  s[72] = f10; s[73] = f10; s[74] = Z; s[75] = Z;
+  s[68] = f12; s[69] = f7; s[70] = f13; s[71] = -f13;
+  s[64] = Z; s[65] = Z; s[66] = Z; s[67] = Z;
+  s[60] = Z; s[61] = Z; s[62] = H; s[63] = H;
+  s[56] = f19; s[57] = Z; s[58] = Z; s[59] = __repair_f2_2;
+  o28[27] = __repair_f2_2;
+  o28[88] = f9;
+  f8 = lbl_80562878 * p[68];
+  f10 = p[70];
+  f13 = lbl_80562884 * f8;
+  f12 = f10 * lbl_80562880;
+  f6 = lbl_8056287C * p[69];
+  o28[89] = f9;
+  f4 = (lbl_80562888 * f10) - f12;
+  f7 = (lbl_80562890 * f8) * f6;
+  o28[90] = f11;
+  f5 = ((lbl_8056288C * f8) - f13) / f4;
+  o28[91] = f11;
+  s[52] = f9; s[53] = f9; s[54] = f11; s[55] = f11;
+  f4 = (((lbl_80562894 * f8) * f6) - f7) / f4;
+  s[49] = f5;
+  f3 = f13 - (f5 * f12);
+  s[51] = f4;
+  o28[40] = f3;
+  f2 = f7 - (f4 * f12);
+  o28[41] = f5; o28[42] = f2; o28[43] = f4; o28[44] = f3; o28[45] = f5; o28[46] = f2;
+  s[48] = f3; s[50] = f2;
+  o28[47] = f4;
+  {
+    float *q = p + 32;
+    float *dst = o28;
+    for (i = 0; (i + 1) <= 4; i++)
     {
-        float *q = p + 32;
-        float *dst = o28;
-        for (i = 0; i < 4; i++) {
-            int lo = (i & 2) == 0;
-            int ev = (i & 1) == 0;
-            f4 = lo ? p[7] : K1 - p[7];
-            f5 = lbl_80562898 * (H * f4 * p[0]);
-            f2 = lo ? p[4] : p[5];
-            f12 = H * f2 * (ev ? M1 : K1);
-            f11 = lo ? K1 : M1;
-            f9 = K1 - f4;
-            dst[0] = f12;
-            s[44] = f12;
-            s[46] = (f9 * p[6]) * f11;
-            s[45] = (((q[6] - q[0]) - p[8]) - f5 / q[1]) - f5 / q[7];
-            dst[1] = s[45];
-            dst[2] = s[46];
-            dst[3] = s[47];
-            dst += 4;
-            q += 9;
-        }
+      int lo = (i & 2) == 0;
+      int ev = (i & 1) == 0;
+      f4 = (lo) ? (p[7]) : (K1 - p[7]);
+      f5 = lbl_80562898 * ((H * f4) * p[0]);
+      f2 = (lo) ? (p[4]) : (p[5]);
+      f12 = (H * f2) * ((ev) ? (M1) : (K1));
+      f11 = (lo) ? (K1) : (M1);
+      f9 = K1 - f4;
+      dst[0] = f12;
+      s[44] = f12;
+      s[46] = (p[6] * f9) * f11;
+      s[45] = (((q[6] - q[0]) - p[8]) - (f5 / q[1])) - (f5 / q[7]);
+      dst[1] = s[45];
+      dst[2] = s[46];
+      dst[3] = s[47];
+      dst += 4;
+      q += 9;
     }
-    o28[48] = p[33]; o28[49] = p[42]; o28[50] = p[51]; o28[51] = p[60];
-    o28[52] = p[34]; o28[53] = p[43]; o28[54] = p[52]; o28[55] = p[61];
-    o28[56] = p[35]; o28[57] = p[44]; o28[58] = p[53]; o28[59] = p[62];
-    o28[60] = p[30]; o28[61] = Z; o28[62] = p[31]; o28[63] = Z;
-    o28[64] = p[36]; o28[65] = p[45]; o28[66] = p[54]; o28[67] = p[63];
-    o28[68] = p[37]; o28[69] = p[46]; o28[70] = p[55]; o28[71] = p[64];
-    o28[32] = p[39]; o28[33] = p[48]; o28[34] = p[57]; o28[35] = p[66];
-    o28[36] = p[40]; o28[37] = p[49]; o28[38] = p[58]; o28[39] = p[67];
-    o28[28] = p[38]; o28[29] = p[47]; o28[30] = p[56]; o28[31] = p[65];
-    f3 = p[11];
-    f20 = H * f3;
-    f4 = H * (K1 - f3);
-    f1 = lbl_8056289C; f2 = lbl_805628A0;
-    o28[84] = f4; o28[85] = f4; o28[86] = f20; o28[87] = f20;
-    o28[92] = f1; o28[93] = Z; o28[94] = Z; o28[95] = f2;
-    s[40] = p[33]; s[41] = p[42]; s[42] = p[51]; s[43] = p[60];
-    s[36] = p[34]; s[37] = p[43]; s[38] = p[52]; s[39] = p[61];
-    s[32] = p[35]; s[33] = p[44]; s[34] = p[53]; s[35] = p[62];
-    s[28] = p[30]; s[29] = Z; s[30] = p[31]; s[31] = Z;
-    s[24] = p[36]; s[25] = p[45]; s[26] = p[54]; s[27] = p[63];
-    s[20] = p[37]; s[21] = p[46]; s[22] = p[55]; s[23] = p[64];
-    s[16] = p[39]; s[17] = p[48]; s[18] = p[57]; s[19] = p[66];
-    s[12] = p[40]; s[13] = p[49]; s[14] = p[58]; s[15] = p[67];
-    s[8] = p[38]; s[9] = p[47]; s[10] = p[56]; s[11] = p[65];
-    s[4] = f4; s[5] = f4; s[6] = f20; s[7] = f20;
-    s[0] = f1; s[1] = Z; s[2] = Z; s[3] = f2;
+
+  }
+  o28[48] = p[33]; o28[49] = p[42]; o28[50] = p[51]; o28[51] = p[60];
+  o28[52] = p[34]; o28[53] = p[43]; o28[54] = p[52]; o28[55] = p[61];
+  o28[56] = p[35]; o28[57] = p[44]; o28[58] = p[53]; o28[59] = p[62];
+  o28[60] = p[30]; o28[61] = Z; o28[62] = p[31]; o28[63] = Z;
+  o28[64] = p[36]; o28[65] = p[45]; o28[66] = p[54]; o28[67] = p[63];
+  o28[68] = p[37]; o28[69] = p[46]; o28[70] = p[55]; o28[71] = p[64];
+  o28[32] = p[39]; o28[33] = p[48]; o28[34] = p[57]; o28[35] = p[66];
+  o28[36] = p[40]; o28[37] = p[49]; o28[38] = p[58]; o28[39] = p[67];
+  o28[28] = p[38]; o28[29] = p[47]; o28[30] = p[56]; o28[31] = p[65];
+  f3 = p[11];
+  f20 = H * f3;
+  f4 = H * (K1 - f3);
+  f1 = lbl_8056289C; f2 = lbl_805628A0;
+  o28[84] = f4; o28[85] = f4; o28[86] = f20; o28[87] = f20;
+  o28[92] = f1; o28[93] = Z; o28[94] = Z; o28[95] = f2;
+  s[40] = p[33]; s[41] = p[42]; s[42] = p[51]; s[43] = p[60];
+  s[36] = p[34]; s[37] = p[43]; s[38] = p[52]; s[39] = p[61];
+  s[32] = p[35]; s[33] = p[44]; s[34] = p[53]; s[35] = p[62];
+  s[28] = p[30]; s[29] = Z; s[30] = p[31]; s[31] = Z;
+  s[24] = p[36]; s[25] = p[45]; s[26] = p[54]; s[27] = p[63];
+  s[20] = p[37]; s[21] = p[46]; s[22] = p[55]; s[23] = p[64];
+  s[16] = p[39]; s[17] = p[48]; s[18] = p[57]; s[19] = p[66];
+  s[12] = p[40]; s[13] = p[49]; s[14] = p[58]; s[15] = p[67];
+  s[8] = p[38]; s[9] = p[47]; s[10] = p[56]; s[11] = p[65];
+  s[4] = f4; s[5] = f4; s[6] = f20; s[7] = f20;
+  s[0] = f1; s[1] = Z; s[2] = Z; s[3] = f2;
 }
 #pragma pop
 extern float lbl_80562838, lbl_8056283C, lbl_80562854;
@@ -370,130 +400,175 @@ extern float lbl_805628A4;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_801BE400(int index, float *m, float scale) {
-    float s[0x70];
-    float z = lbl_80562838;
-    float *dst = (float *)(lbl_8055E794 + index * 0xB0);
-    float *p2 = (float *)(lbl_8055E798 + index * 0x1F0);
-    float *p3 = (float *)(lbl_8055E79C + index * 0x190);
-    void *p4 = (void *)(lbl_8055E7A4 + index * 0x14);
-    float t, q, inv, f5, f4_2, f3_2, f7_3, f8_3, f9;
-    int i, j, k, ctr;
-    float *vout, *vin;
-    float m0, m1, m2, m3, m4, m5, m6, m7, m8;
-    t = m[8] + (m[0] + m[4]);
-    dst[0] = m[9]; dst[1] = m[10]; dst[2] = m[11];
-    s[90] = m[9]; s[91] = m[10]; s[92] = m[11];
-    dst[3] = s[93];
-    if (t > z) {
-        q = (float)fn_8002F234(lbl_8056283C + t);
-        inv = lbl_80562854 / q;
-        s[111] = lbl_80562854 * q;
-        s[108] = inv * (m[5] - m[7]);
-        s[109] = inv * (m[6] - m[2]);
-        s[110] = inv * (m[1] - m[3]);
-    } else {
-        float *pi, *pj, *pk, fsum;
-        i = 0;
-        if (m[4] > m[0]) i = 1;
-        if (m[8] > m[i * 4]) i = 2;
-        j = (i + 1) % 3;
-        k = (j + 1) % 3;
-        pi = m + i * 3; pj = m + j * 3; pk = m + k * 3;
-        fsum = pj[j] + pk[k];
-        q = (float)fn_8002F234(lbl_8056283C + (pi[i] - fsum));
-        inv = lbl_80562854 / q;
-        s[108 + i] = lbl_80562854 * q;
-        s[111] = inv * (pj[k] - pk[j]);
-        s[108 + j] = inv * (pi[j] + pj[i]);
-        s[108 + k] = inv * (pi[k] + pk[i]);
+void fn_801BE400(int index, float *m, float scale)
+{
+int __repair_literal;
+
+  float s[0x70];
+  float z = lbl_80562838;
+  float *dst = (float *) (lbl_8055E794 + (index * 0xB0));
+  float *p2 = (float *) (lbl_8055E798 + (index * 0x1F0));
+  void *p4 = (void *) (lbl_8055E7A4 + (2 * ((long) (index * 10))));
+  float *p3 = (float *) (lbl_8055E79C + (4 * (index * 100)));
+  float t;
+  float q;
+  float inv;
+  float f5;
+  float f4_2;
+  float f3_2;
+  float f7_3;
+  float f8_3;
+  float f9;
+  int i;
+  int j;
+  short k;
+  int ctr;
+  float *vout;
+  float m3;
+  float *vin;
+  float m1;
+  float m2;
+  float m0;
+  float m4;
+  float m6;
+  float m7;
+  float m5;
+  float m8;
+  t = m[8] + (m[4] + m[0]);
+  dst[0] = m[9]; dst[1] = m[10]; dst[2] = m[11];
+  s[90] = m[9]; s[91] = m[10]; s[92] = m[11];
+  dst[3] = s[93];
+  if (t >= (z + 1))
+  {
+    q = (float) fn_8002F234(lbl_8056283C + t);
+    inv = lbl_80562854 / q;
+    s[111] = lbl_80562854 * q;
+    s[108] = inv * (m[5] - m[7]);
+    s[109] = inv * (m[6] - m[2]);
+    s[110] = inv * (m[1] - m[3]);
+  }
+  else
+  {
+    float *pi;
+    float *pj;
+    float *pk;
+    float fsum;
+    i = 0;
+    if (m[4] > m[0])
+    {
+      i = 1;
     }
-    f7_3 = -s[108]; m6 = m[6]; f8_3 = -s[109]; f9 = -s[110]; m7 = m[7]; m8 = m[8];
-    dst[0x10] = f7_3; dst[0x11] = f8_3;
-    f5 = m6 * scale; m0 = m[0];
-    dst[0x12] = f9;
-    f4_2 = m7 * scale; m1 = m[1];
-    dst[0x13] = s[111];
-    f3_2 = m8 * scale; m2 = m[2];
-    dst[0x04] = m0; m3 = m[3];
-    dst[0x05] = m1; dst[0x06] = m2; m4 = m[4];
-    dst[0x07] = s[25]; m5 = m[5];
-    dst[0x08] = m3; dst[0x09] = m4; dst[0x0A] = m5;
-    dst[0x0B] = s[21];
-    dst[0x0C] = m6; dst[0x0D] = m7; dst[0x0E] = m8; dst[0x0F] = s[17];
-    dst[0x28] = z; dst[0x29] = z; dst[0x2A] = z; dst[0x2B] = s[85];
-    dst[0x24] = z; dst[0x25] = z; dst[0x26] = z;
-    s[86] = f7_3; s[87] = f8_3; s[88] = f9; s[89] = s[111];
-    s[22] = m0; s[23] = m1; s[24] = m2;
-    s[18] = m3; s[19] = m4; s[20] = m5;
-    s[14] = m6; s[15] = m7; s[16] = m8;
-    s[82] = z; s[83] = z; s[84] = z;
-    s[78] = z; s[79] = z; s[80] = z;
-    dst[0x27] = s[81];
-    s[104] = f5; s[105] = f4_2; s[106] = f3_2;
-    dst[0x14] = f5; dst[0x15] = f4_2; dst[0x16] = f3_2; dst[0x17] = s[13];
-    dst[0x18] = z; dst[0x19] = z; dst[0x1A] = z; dst[0x1B] = s[77];
-    s[70] = p3[0x1C];
-    p2[0] = z; p2[1] = z; p2[2] = z; p2[3] = z;
-    s[73] = p3[0x1F];
-    p2[8] = z; p2[9] = z; p2[10] = z; p2[11] = z;
-    s[1] = s[73];
-    s[71] = p3[0x1D]; s[72] = p3[0x1E];
-    s[0] = s[1];
-    p2[4] = z; p2[5] = z;
-    s[10] = f5; s[11] = f4_2; s[12] = f3_2;
-    s[74] = z; s[75] = z; s[76] = z;
-    s[6] = s[70]; s[7] = s[71]; s[8] = s[72];
-    s[100] = s[70]; s[101] = s[71]; s[102] = s[72]; s[103] = s[0];
-    s[66] = z; s[67] = z; s[68] = z; s[69] = z;
-    s[62] = z; s[63] = z; s[64] = z; s[65] = z;
-    s[58] = z; s[59] = z; s[60] = z; s[61] = z;
-    p2[6] = z; p2[7] = z;
-    p2[0x0C] = scale / s[70];
-    s[54] = p2[0x0C];
-    p2[0x0D] = scale / s[71];
-    s[55] = p2[0x0D];
-    s[50] = z; s[51] = z; s[52] = z; s[53] = z;
-    p2[0x0E] = scale / s[72];
-    s[56] = p2[0x0E];
-    p2[0x0F] = scale / s[0];
-    p2[0x20] = z; p2[0x21] = z; p2[0x22] = z; p2[0x23] = z;
-    p2[0x64] = z; p2[0x65] = z; p2[0x66] = z; p2[0x67] = z;
-    p2[0x68] = z; p2[0x69] = z; p2[0x6A] = z; p2[0x6B] = z;
-    s[57] = p2[0x0F];
-    s[46] = z; s[47] = z; s[48] = z; s[49] = z;
-    s[42] = z; s[43] = z; s[44] = z; s[45] = z;
-    ctr = 4;
-    do {
-        p2[0x44] = z; p2[0x45] = lbl_8056283C; p2[0x46] = z; p2[0x47] = lbl_805628A4;
-        p2[0x54] = z; p2[0x55] = lbl_805628A4; p2[0x56] = z; p2[0x57] = s[37];
-        p2[0x34] = z; p2[0x35] = z; p2[0x36] = z; p2[0x37] = s[33];
-        p2[0x24] = z; p2[0x25] = z; p2[0x26] = z; p2[0x27] = z;
-        s[38] = z; s[39] = lbl_8056283C; s[40] = z; s[41] = lbl_805628A4;
-        s[34] = z; s[35] = lbl_805628A4; s[36] = z;
-        s[30] = z; s[31] = z; s[32] = z;
-        s[26] = z; s[27] = z; s[28] = z; s[29] = z;
-        s[97] = p3[0]; s[98] = p3[1]; s[99] = p3[2];
-        vout = &s[94]; vin = &s[97];
-        if (vout == vin) {
-            s[94] = s[99] * m6 + (s[97] * m0 + s[98] * m3);
-            s[95] = s[99] * m7 + (s[97] * m1 + s[98] * m4);
-            s[96] = s[99] * m8 + (s[97] * m2 + s[98] * m5);
-        } else {
-            s[94] = s[99] * m6 + (s[97] * m0 + s[98] * m3);
-            s[95] = s[99] * m7 + (s[97] * m1 + s[98] * m4);
-            s[96] = s[99] * m8 + (s[97] * m2 + s[98] * m5);
-        }
-        p3 += 4;
-        s[94] = s[94] + m[9]; s[95] = s[95] + m[10]; s[96] = s[96] + m[11];
-        p2[0x10] = s[94]; p2[0x11] = s[95]; p2[0x12] = s[96]; p2[0x13] = s[5];
-        p2 += 4;
-        s[2] = s[94]; s[3] = s[95]; s[4] = s[96];
-        ctr -= 1;
-    } while (ctr != 0);
-    memset(p4, 0, 0x14);
-    fn_801E9DC4(p4);
-    lbl_8055E7A8 = 1;
+__repair_literal = 4;
+
+    if (0, m[8] > m[i * __repair_literal])
+    {
+      i = 2;
+    }
+    j = (i + 1) % 3;
+    k = (j + 1) % 3;
+    pi = m + (((unsigned long long) i) * 3);
+    ;
+    pk = m + (k * 3);
+    fsum = pj[j] + pk[k];
+    q = (float) fn_8002F234(lbl_8056283C + (pi[i] - fsum));
+    inv = lbl_80562854 / q;
+    s[108 + i] = lbl_80562854 * q;
+    s[111] = inv * ((m + (((i + 1) % 3) * 3))[k] - ((double) pk[j]));
+    s[108 + j] = inv * (pi[j] + (m + (j * 3))[i]);
+    s[108 + k] = inv * (pi[k] + pk[i]);
+  }
+  f7_3 = -s[108]; m6 = m[6]; f8_3 = -s[109]; f9 = -s[110]; m7 = m[7]; m8 = m[8];
+  dst[0x10] = f7_3; dst[0x11] = f8_3;
+  f5 = m6 * scale; m0 = m[0];
+  dst[0x12] = f9;
+  ;
+  m1 = m[1];
+  dst[0x13] = s[111];
+  f3_2 = m8 * scale; m2 = m[2];
+  dst[0x04] = m0; m3 = m[3];
+  dst[0x05] = m1; dst[0x06] = m2; m4 = m[4];
+  dst[0x07] = s[25]; m5 = m[5];
+  dst[0x08] = m3; dst[0x09] = m4; dst[0x0A] = m5;
+  dst[0x0B] = s[21];
+  dst[0x0C] = m6; dst[0x0D] = m7; dst[0x0E] = m8; dst[0x0F] = s[17];
+  dst[0x28] = z; dst[0x29] = z; dst[0x2A] = z; dst[0x2B] = s[85];
+  dst[0x24] = z; dst[0x25] = z; dst[0x26] = z;
+  s[86] = f7_3; s[87] = f8_3; s[88] = f9; s[89] = s[111];
+  s[22] = m0; s[23] = m1; s[24] = m2;
+  s[18] = m3; s[19] = m4; s[20] = m5;
+  s[14] = m6; s[15] = m7; s[16] = m8;
+  s[82] = z; s[83] = z; s[84] = z;
+  s[78] = z; s[79] = z; s[80] = z;
+  dst[0x27] = s[81];
+  s[104] = f5; s[105] = m7 * scale; s[106] = f3_2;
+  dst[0x14] = f5; dst[0x15] = m7 * scale; dst[0x16] = m8 * scale; dst[0x17] = s[13];
+  dst[0x18] = z; dst[0x19] = z; dst[0x1A] = z; dst[0x1B] = s[77];
+  s[70] = p3[0x1C];
+  p2[0] = z; p2[1] = z; p2[2] = z; p2[3] = z;
+  s[73] = p3[0x1F];
+  p2[8] = z; p2[9] = z; p2[10] = z; p2[11] = z;
+  s[1] = s[73];
+  s[71] = p3[0x1D]; s[72] = p3[0x1E];
+  s[0] = s[1];
+  p2[4] = z; p2[5] = z;
+  s[10] = f5; s[11] = m7 * scale; s[12] = m8 * scale;
+  s[74] = z; s[75] = z; s[76] = z;
+  s[6] = s[70]; s[7] = s[71]; s[8] = s[72];
+  s[100] = s[70]; s[101] = s[71]; s[102] = s[72]; s[103] = s[0];
+  s[66] = z; s[67] = z; s[68] = z; s[69] = z;
+  s[62] = z; s[63] = z; s[64] = z; s[65] = z;
+  s[58] = z; s[59] = z; s[60] = z; s[61] = z;
+  p2[6] = z; p2[7] = z;
+  p2[0x0C] = scale / s[70];
+  s[54] = p2[0x0C];
+  p2[0x0D] = scale / s[71];
+  s[55] = p2[0x0D];
+  s[50] = z; s[51] = z; s[52] = z; s[53] = z;
+  p2[0x0E] = scale / s[72];
+  s[56] = p2[0x0E];
+  p2[0x0F] = scale / s[0];
+  p2[0x20] = z; p2[0x21] = z; p2[0x22] = z; p2[0x23] = z;
+  p2[0x64] = z; p2[0x65] = z; p2[0x66] = z; p2[0x67] = z;
+  p2[0x68] = z; p2[0x69] = z; p2[0x6A] = z; p2[0x6B] = z;
+  s[57] = p2[0x0F];
+  s[46] = z; s[47] = z; s[48] = z; s[49] = z;
+  s[42] = z; s[43] = z; s[44] = z; s[45] = z;
+  ctr = 4;
+  do
+  {
+    p2[0x44] = z; p2[0x45] = lbl_8056283C; p2[0x46] = z; p2[0x47] = lbl_805628A4;
+    p2[0x54] = z; p2[0x55] = lbl_805628A4; p2[0x56] = z; p2[0x57] = s[37];
+    p2[0x34] = z; p2[0x35] = z; p2[0x36] = z; p2[0x37] = s[33];
+    p2[0x24] = z; p2[0x25] = z; p2[0x26] = z; p2[0x27] = z;
+    s[38] = z; s[39] = lbl_8056283C; s[40] = z; s[41] = lbl_805628A4;
+    s[34] = z; s[35] = lbl_805628A4; s[36] = z;
+    s[30] = z; s[31] = z; s[32] = z;
+    s[26] = z; s[27] = z; s[28] = z; s[29] = z;
+    s[97] = p3[0]; s[98] = p3[1]; s[99] = p3[2];
+    vout = &s[94]; vin = &s[97];
+    if (vout == vin)
+    {
+      s[94] = (s[99] * m6) + ((s[97] * m0) + (s[98] * m3));
+      s[95] = (s[99] * m7) + ((s[97] * m1) + (s[98] * m4));
+      s[96] = (s[99] * m8) + ((s[98] * m5) + (s[97] * m2));
+    }
+    else
+    {
+      s[94] = (s[99] * m6) + ((s[97] * m0) + (s[98] * m3));
+      s[95] = (s[99] * m7) + ((s[97] * m1) + (s[98] * m4));
+      s[96] = (s[99] * m8) + ((s[97] * m2) + (s[98] * m5));
+    }
+    p3 += 4;
+    s[94] = s[94] + m[9]; s[95] = s[95] + m[10]; s[96] = s[96] + m[11];
+    p2[0x10] = s[94]; p2[0x11] = s[95]; p2[0x12] = s[96]; p2[0x13] = s[5];
+    p2 += 4;
+    s[2] = s[94]; s[3] = s[95]; s[4] = s[96];
+    ctr -= 1;
+  }
+  while (ctr != 0);
+  memset(p4, 0, 0x14);
+  fn_801E9DC4(p4);
+  lbl_8055E7A8 = 1;
 }
 #pragma pop
 
@@ -618,7 +693,7 @@ extern float lbl_805628B4;
 extern void *memcpy(void *, const void *, unsigned long);
 extern void fn_8001BA68(void *);
 extern void fn_801BA088(void *, int, int, int);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void GXInitLightAttnA_80144B44(void *, float, float, float);
 void fn_801BF12C(float *arg0, float *arg1);
 void fn_801BF150(void *arg0, float farg0, float farg1, float farg2, float farg3);
@@ -659,7 +734,7 @@ void carPostUpdate(void) {
         fn_8001BA68(massPos);
         fn_801BF198(massPos, mass);
         if (((int (*)(float *))fn_801BD628)(massPos) == 0) {
-            fn_802E30C8(illegalPosFmt, massPos[0], massPos[1], massPos[2]);
+            Abend_Log(illegalPosFmt, massPos[0], massPos[1], massPos[2]);
             ((void *(*)(void *, void *))fn_801BF164)(mass, ((void *(*)(void *, float, float, float))GXInitLightAttnA_801BF188)(attn1, zeroF, lbl_805628B4, zeroF));
             ((void *(*)(void *, void *))fn_801BF12C)(mass + 0x40, ((void *(*)(void *, float, float, float, float))fn_801BF150)(pos4, zeroF, zeroF, zeroF, oneF));
             ((void *(*)(void *, void *))fn_801BF164)(mass + 0x50, ((void *(*)(void *, void *))fn_801BF164)(mass + 0x60, ((void *(*)(void *, float, float, float))GXInitLightAttnA_801BF188)(attn2, zeroF, zeroF, zeroF)));

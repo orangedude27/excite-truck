@@ -66,7 +66,7 @@ __declspec(section ".sdata") extern char lbl_8055D0A8[]; /* "modpool" - allocati
 
 int fn_801345A4(int, int);
 void fn_8013436C(int);
-void fn_802E30C8(const char *, ...);
+void Abend_Log(const char *, ...);
 extern char lbl_8034BCF0[]; /* "modpool: oldest_model is NULL (%d)" */
 #pragma push
 #pragma scheduling invalid_target
@@ -116,7 +116,7 @@ void fn_802CE4F4(void *arg0, int arg1) {
                 *(int *)((char *)selected + 0x38) = 3;
             }
         } else {
-            fn_802E30C8(lbl_8034BCF0, *(int *)((char *)manager + 0x10));
+            Abend_Log(lbl_8034BCF0, *(int *)((char *)manager + 0x10));
         }
     }
     fn_8013436C(*(int *)((char *)manager + 4));

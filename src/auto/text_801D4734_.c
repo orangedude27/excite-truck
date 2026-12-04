@@ -491,7 +491,7 @@ int fn_801D4CB8(int object, int deleteFlag) {
     extern char lbl_8055AC80;
     extern char lbl_8055AC88;
     extern void *createASEElement(void *);
-    extern void fn_802E30C8(const char *, const char *);
+    extern void Abend_Log(const char *, const char *);
     extern int stricmp(const char *, const char *);
     char *base = &lbl_80338460;
     Node *node;
@@ -502,7 +502,7 @@ int fn_801D4CB8(int object, int deleteFlag) {
     int remaining;
     char *dst;
     if (obj->has(&lbl_8055AC80) == 0x0) {
-        ((void (*)(const char *, ...))fn_802E30C8)(base + 0x44);
+        ((void (*)(const char *, ...))Abend_Log)(base + 0x44);
         return 0;
     }
     src = obj->get(&lbl_8055AC80);
@@ -530,7 +530,7 @@ loop_body:
             items[n] = r;
         }
     } else {
-        ((void (*)(const char *, ...))fn_802E30C8)(base + 0x88, out->name, node->name());
+        ((void (*)(const char *, ...))Abend_Log)(base + 0x88, out->name, node->name());
     }
     i++;
 loop_test:
@@ -913,14 +913,14 @@ extern "C" void fn_801D5520(char *arg0) {
     struct Manager { virtual void v0(); virtual void *get(int); };
     struct Node { virtual const char *name(); };
     struct Releasable { virtual void release(int); };
-    extern void *fn_80131810(void); extern void releaseValueFile(void *); extern void *fn_801D4B34(void *); extern int ActionSequence_load(void *,void *); extern void *fn_801284F8(int,void *); extern void fn_802E30C8(const char *, const char *); extern int stricmp(const char *,const char *); extern char lbl_80338460; extern int lbl_804423A4[];
+    extern void *fn_80131810(void); extern void releaseValueFile(void *); extern void *fn_801D4B34(void *); extern int ActionSequence_load(void *,void *); extern void *fn_801284F8(int,void *); extern void Abend_Log(const char *, const char *); extern int stricmp(const char *,const char *); extern char lbl_80338460; extern int lbl_804423A4[];
     char *base=(char *)&lbl_80338460;
     void *obj;
     Manager *manager=(Manager *)fn_80131810();
     Node *node;
     const char *name;
     int i;
-    if(!manager) { ((void (*)(const char *, ...))fn_802E30C8)(base+0x120,arg0); return; }
+    if(!manager) { ((void (*)(const char *, ...))Abend_Log)(base+0x120,arg0); return; }
     i=0;
     goto fetch;
 body:
@@ -1281,7 +1281,7 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
     extern float lbl_80562B0C;
     extern void fn_801345D8(char *, int, char *, ...);
     extern void fn_801D0800(s32);
-    extern void fn_802E30C8(const char *, const char *);
+    extern void Abend_Log(const char *, const char *);
     struct Vec3 {
         float x;
         float y;
@@ -1362,7 +1362,7 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
         }
         result = 1;
     } else {
-        ((void (*)(const char *, ...))fn_802E30C8)(base + 0x1BC);
+        ((void (*)(const char *, ...))Abend_Log)(base + 0x1BC);
     }
     return result;
 }
@@ -1682,12 +1682,12 @@ extern "C" int fn_801D6320(void *out, void *object) {
     extern char lbl_8055ACB0, lbl_8055ACB8, lbl_8055ACC0, lbl_8055ACC8;
     extern float lbl_80562ADC, lbl_80562AE4, lbl_80562B0C;
     extern int readNumberedIntPairs(void);
-    extern void fn_802E30C8(const char *, const char *);
+    extern void Abend_Log(const char *, const char *);
     char *messages = &lbl_80338460;
     float a;
     double b;
     Dummy6320 *o = (Dummy6320 *)object;
-    #define LOG ((void (*)(const char *, ...))fn_802E30C8)
+    #define LOG ((void (*)(const char *, ...))Abend_Log)
     if (o->getBool(&lbl_8055ACB0) == 0) { LOG(messages + 0x210); return 0; }
     a = o->getFloat(&lbl_8055ACB0);
     if (a < lbl_80562ADC) { LOG(messages + 0x254, a); return 0; }
@@ -1943,7 +1943,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
     extern float lbl_80562B10;
     extern void *fn_802077A4(int, int, void *, void *);
     extern int fn_80207848(char *, int);
-    extern void fn_802E30C8(char *);
+    extern void Abend_Log(char *);
     struct Vec3 {
         float x;
         float y;
@@ -1989,7 +1989,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
     *(unsigned char *)((char *)out + 0x16) = obj->flag(base + 0x378, 1);
     id = obj->find(base + 0x388, 0);
     if (id == 0) {
-        ((void (*)(const char *, ...))fn_802E30C8)(base + 0x394);
+        ((void (*)(const char *, ...))Abend_Log)(base + 0x394);
         return 0;
     }
     {
@@ -2008,7 +2008,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
         ((volatile int *)out)[12] = fn_80207848((char *)id, 1);
     }
     if (((volatile int *)out)[12] == 0) {
-        ((void (*)(const char *, ...))fn_802E30C8)(base + 0x3D8, id);
+        ((void (*)(const char *, ...))Abend_Log)(base + 0x3D8, id);
         return 0;
     }
     *(int *)((char *)out + 4) = 1;
@@ -2340,7 +2340,7 @@ extern "C" int fn_801D707C(void *arg0, void *arg1) {
     extern float lbl_80562ADC;
     extern float lbl_80562AEC;
     extern int fn_80207848(char *, int);
-    extern void fn_802E30C8(char *);
+    extern void Abend_Log(char *);
     Dummy *obj;
     char *src;
     int remaining;
@@ -2349,7 +2349,7 @@ extern "C" int fn_801D707C(void *arg0, void *arg1) {
 
     obj = (Dummy *)arg1;
     if (obj->check(&lbl_8055AC80) == 0) {
-        ((void (*)(const char *, ...))fn_802E30C8)(lbl_80338888);
+        ((void (*)(const char *, ...))Abend_Log)(lbl_80338888);
         return 0;
     }
     src = obj->get(&lbl_8055AC80);
@@ -2901,37 +2901,39 @@ extern char lbl_8055ACB0, lbl_8055ACB8, lbl_8055AD10, lbl_8055AD18;
 extern float lbl_80562AEC, lbl_80562B0C;
 #pragma cplusplus on
 extern "C" int fn_801D7A0C(void *arg0, void *arg1) {
-    extern void fn_802E30C8(char *);
+    extern void Abend_Log(char *);
     struct Manager { virtual void v0(); virtual int has(char *); virtual void v2(); virtual const char *name(char *); virtual void v4(); virtual int number(char *); virtual void v6(); virtual void v7(); virtual float value(char *, float); };
     struct ManagerAlt { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual float value(char *); };
     struct Output { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void finish(); };
     Manager *obj = (Manager *)arg1;
     char *base = &lbl_80338460;
     const char *name;
-    int index, initial = 0;
+    int index;
     float value;
-    *(int *)((char *)arg0 + 4) = initial;
+    char *key = &lbl_80338460;
+    *(int *)((char *)arg0 + 4) = 0;
     *(int *)((char *)arg0 + 8) = -1;
-    if (obj->has(base + 0x994)) {
+    key += 0x994;
+    if (obj->has(key)) {
         name = obj->name(base + 0x994);
         *(void **)((char *)arg0 + 4) = fn_801D9A54(name);
         if (*(void **)((char *)arg0 + 4) == 0) {
-            ((void (*)(const char *, ...))fn_802E30C8)(base + 0x9A0, name);
+            ((void (*)(const char *, ...))Abend_Log)(base + 0x9A0, name);
             return 0;
         }
     } else {
         if (!obj->has(base + 0x9E0)) {
-            ((void (*)(const char *, ...))fn_802E30C8)(base + 0x9EC);
+            ((void (*)(const char *, ...))Abend_Log)(base + 0x9EC);
             return 0;
         }
         index = obj->number(base + 0x9E0);
         *(int *)((char *)arg0 + 8) = index;
         if (index < 0) {
-            ((void (*)(const char *, ...))fn_802E30C8)(base + 0xA40, index);
+            ((void (*)(const char *, ...))Abend_Log)(base + 0xA40, index);
             return 0;
         }
         if (index >= 0x4B) {
-            ((void (*)(const char *, ...))fn_802E30C8)(base + 0xA90, index, 0x4B);
+            ((void (*)(const char *, ...))Abend_Log)(base + 0xA90, index, 0x4B);
             return 0;
         }
     }
@@ -3173,7 +3175,7 @@ struct PhysPathAse {
         virtual void v18();  virtual void v19();  virtual void v20();
         virtual int getInt(char *);                /* 0x5C */
     };
-    extern void fn_802E30C8(const char *, ...);
+    extern void Abend_Log(const char *, ...);
     extern int readNumberedIntPairs(void);
     extern char lbl_80338460;
     extern char lbl_8055AD20; /* "path" */
@@ -3200,7 +3202,7 @@ struct PhysPathAse {
     float ticks;
     path = table->find(&lbl_8055AD20);
     if (path == 0) {
-        ((void (*)(const char *, ...))fn_802E30C8)(MSG_NO_PATH);
+        ((void (*)(const char *, ...))Abend_Log)(MSG_NO_PATH);
         return 0;
     }
     pathSrc = table->getString(&lbl_8055AD20);
@@ -3238,7 +3240,7 @@ copy_object_done:
     effect->target = 0;
     effect->state = TIMED_EFFECT_READY;
     effect->delay = (int)ticks;
-    ((void (*)(const char *, ...))fn_802E30C8)(MSG_INITIALIZED, effect->objectName, effect->pathName);
+    ((void (*)(const char *, ...))Abend_Log)(MSG_INITIALIZED, effect->objectName, effect->pathName);
     return 1;
 #undef MSG_NO_PATH
 #undef KEY_KILL_BOUND
@@ -3278,7 +3280,7 @@ extern "C" int fn_801D815C(PhysPathAse *cue, int direction) {
     extern char lbl_80339018[];
     extern char lbl_8055AD34;
     extern char lbl_8055AD40;
-    extern void fn_802E30C8();
+    extern void Abend_Log();
     struct Name { virtual void *v0(); virtual void *v1(); virtual void *get(); };
     struct Callback {
         virtual void v0();
@@ -3346,7 +3348,7 @@ extern "C" int fn_801D815C(PhysPathAse *cue, int direction) {
                     callback = (Callback *)fn_801B83A0();
                     callback->run(objectIndex, racerProperty);
                 }
-                ((void (*)(const char *, ...))fn_802E30C8)(
+                ((void (*)(const char *, ...))Abend_Log)(
                     MSG_CAR_KILL_BOUND, objectIndex,
                     insideKillBound != 0 ? STR_INSIDE : STR_OUTSIDE);
                 playerSlot++;
@@ -4242,7 +4244,7 @@ extern "C" int fn_801D8E10(void *arg0, void *arg1) {
     extern char lbl_8055ACB8;
     extern float lbl_80562ADC;
     extern char lbl_8033908C[];
-    extern void fn_802E30C8();
+    extern void Abend_Log();
     struct Lookup {
         virtual void f0();
         virtual void f1();
@@ -4284,7 +4286,7 @@ copy:
         goto count_check;
 copied:
     if ((signed char)*((char *)arg0 + 8) == 0) {
-        ((void (*)(const char *, ...))fn_802E30C8)(lbl_8033908C);
+        ((void (*)(const char *, ...))Abend_Log)(lbl_8033908C);
         return 0;
     }
     measure = (Measure *)arg1;
@@ -4317,7 +4319,7 @@ int fn_801D8F04(void *cue) {
 }
 
 extern char lbl_803390C0[];
-extern void fn_802E30C8();
+extern void Abend_Log();
 extern void fn_801D488C(int, int, int, float *);
 /* TriggerActionSequenceEvent update: when a pending event (state 2) passes its
    wait timer (now - +0x20 >= +0x1C), start the named action sequence with state 1
@@ -4329,7 +4331,7 @@ void fn_801D8F30(void *event) {
     if (*(int *)((char *)event + 4) == 2 && lbl_8055E3C8 - *(float *)((char *)event + 0x20) >= *(float *)((char *)event + 0x1C)) {
         sequence = ((int (*)(void *))fn_801D4888)((char *)event + 8);
         if (sequence == 0) {
-            ((void (*)(const char *, ...))fn_802E30C8)(lbl_803390C0, &((struct Obj *)event)->name);
+            ((void (*)(const char *, ...))Abend_Log)(lbl_803390C0, &((struct Obj *)event)->name);
         } else {
             position[0] = lbl_80562ADC;
             position[1] = lbl_80562ADC;

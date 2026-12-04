@@ -6,7 +6,7 @@
 
 extern char musicPlayFlag;
 extern const char lbl_8033C308[];
-extern void fn_802E30C8(const char*, ...);
+extern void Abend_Log(const char*, ...);
 #pragma dont_inline on
 /* Stop music playback by clearing the global musicPlayFlag set by Music_Play. */ void fn_8020A634(void) {
     /* Clear the global music-play flag (set by fn_8020A600 with "music: play!"), stopping playback. */
@@ -36,7 +36,7 @@ void fn_8020A5F8(f32 volume) {
 #pragma scheduling invalid_target
 /* Music-playback enable: log "music: play!" and set the music-enabled flag. */
 /* Music_Play: log "music: play!" and set the global music-play flag (musicPlayFlag) to 1; paired with fn_8020A634 (stop) and fn_8020A640 (status). */ void fn_8020A600(void) {
-    fn_802E30C8(lbl_8033C308);
+    Abend_Log(lbl_8033C308);
     musicPlayFlag = 1;
 }
 #pragma scheduling on
@@ -53,7 +53,7 @@ extern s32 gSongChangeTimeMs;          /* ms stamp of that request; fn_8020A100 
  * since that stamp. */
 /* Request a song change: if the new index differs from the pending one, log it, set the pending song index (-1 stops music), and stamp the change time for the crossfade. */ void musicRequestSong(s32 songIdx) {
     if (songIdx != gRequestedSongIdx) {
-        fn_802E30C8(gSetSongIdxFmt, songIdx);
+        Abend_Log(gSetSongIdxFmt, songIdx);
         gRequestedSongIdx = songIdx;
         gSongChangeTimeMs = KERNEL_GetTimeMs();
     }
@@ -192,7 +192,7 @@ void fn_8020A100(void) {
                     fn_8012E81C(buf);
                     sprintf(buf, lbl_8033C2A8, *name, zero == 1 ? &lbl_8055B570 : &lbl_8055B574);
                     slot[0] = (s32)fn_802078CC(buf, 0, slot[1], 0x70);
-                    fn_802E30C8(lbl_8033C2B4, i, 0, buf, slot[0]);
+                    Abend_Log(lbl_8033C2B4, i, 0, buf, slot[0]);
                     *flag = 1;
                 }
             }
@@ -312,7 +312,7 @@ extern const char lbl_8055B588;
     s32 trackIdx;
     s32 zero;
 
-    fn_802E30C8(lbl_8033C2DC);
+    Abend_Log(lbl_8033C2DC);
     zero = 0;
     lbl_8055EDE0 = (void *)zero;
     trackIdx = zero;
@@ -324,7 +324,7 @@ extern const char lbl_8055B588;
     do {
         sprintf(local.songPathBuf, &lbl_8055B568, *trackIdPtr);
         *loadedFlagPtr = zero;
-        fn_802E30C8(lbl_8033C2F0, local.songPathBuf);
+        Abend_Log(lbl_8033C2F0, local.songPathBuf);
         fn_8012DDA8(local.songPathBuf);
         trackIdx += 1;
         trackIdPtr++;

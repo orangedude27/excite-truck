@@ -139,7 +139,7 @@ void releaseValueFile(void *table) {
     releaseResource(table);
 }
 
-extern void fn_802E30C8(const char*, ...);
+extern void Abend_Log(const char*, ...);
 extern const char lbl_8032B510[];
 extern char lbl_8032B64C[], lbl_8032B574[], lbl_8042F530[];
 extern int lbl_80559B08, lbl_80559B0C;
@@ -156,9 +156,9 @@ extern char lbl_8032B840[]; /* "Bad real64 value \"%s\" for \"%s\" i" */
 #pragma push
 #pragma scheduling invalid_target
 /* Non-PC stub: logs "Attempt to call ValueFileLoadHumanReadable() from
-   non-PC platform" (lbl_8032B510) via fn_802E30C8, then returns 0. */
+   non-PC platform" (lbl_8032B510) via Abend_Log, then returns 0. */
 s32 fn_8013181C(void) {
-    fn_802E30C8(lbl_8032B510);
+    Abend_Log(lbl_8032B510);
     return 0;
 }
 #pragma scheduling invalid_target
@@ -249,16 +249,16 @@ void *fn_80131960(void *arg0, void *arg1)
   t24 = new_var;
   obj[6] = t25;
   v4 = *((u32 *) (obj + 4));
-  *((u32 *) (new_var2 + 0x14)) = 0;
   *((void **) new_var2) = lbl_8032B5E0;
+  *((u32 *) (new_var2 + 0x14)) = 0;
   obj[0xC] = new_var2[0xF];
-  obj[0xF] = t26;
   obj[0xD] = new_var2[0xE];
   obj[0xE] = t31;
+  obj[0xF] = t26;
   obj[8] = new_var2[0xB];
-  obj[0xB] = t30;
   obj[9] = new_var2[0xA];
   obj[0xA] = t24;
+  obj[0xB] = t30;
   if (v4 != 0)
   {
     *((u32 *) (new_var2 + 4)) = v4 + ((u32) base);
@@ -742,54 +742,68 @@ extern "C" Vec2 fn_801324E0(void *node, s32 index) {
 }
 #pragma cplusplus off
 #pragma small_data off
-void fn_80132584(void *arg0, register void *arg1, const char *arg2) {
-    typedef struct { float x, y, z; } Vec3;
-    Vec3 v1, v2, v3, v4;
-    const char *value;
-    float *out;
-
-    value = ((const char *(**)(void *, const char *))(*(void **)arg1))[5](arg1, arg2);
-    if (fn_8012F9E8(arg0, 0x30, value) != 0) {
-        u8 *p = (u8 *)arg0;
-        int i;
-        for (i = 0; i < 2; i++, p += 0x18) {
-            u8 t;
-            t = p[0]; p[0] = p[3]; p[3] = t;
-            t = p[1]; p[1] = p[2]; p[2] = t;
-            t = p[4]; p[4] = p[7]; p[7] = t;
-            t = p[5]; p[5] = p[6]; p[6] = t;
-            t = p[8]; p[8] = p[0xB]; p[0xB] = t;
-            t = p[9]; p[9] = p[0xA]; p[0xA] = t;
-            t = p[0xC]; p[0xC] = p[0xF]; p[0xF] = t;
-            t = p[0xD]; p[0xD] = p[0xE]; p[0xE] = t;
-            t = p[0x10]; p[0x10] = p[0x13]; p[0x13] = t;
-            t = p[0x11]; p[0x11] = p[0x12]; p[0x12] = t;
-            t = p[0x14]; p[0x14] = p[0x17]; p[0x17] = t;
-            t = p[0x15]; p[0x15] = p[0x16]; p[0x16] = t;
-        }
-        return;
+void fn_80132584(void *arg0, register void *arg1, const char *arg2)
+{
+  typedef struct 
+  {
+    float x;
+    float y;
+    float z;
+  } Vec3;
+  Vec3 v1;
+  Vec3 v2;
+  Vec3 v3;
+  Vec3 v4;
+  const char *value;
+  float *out;
+  value = ((const char *(**)(void *, const char *)) (*((void **) arg1)))[5](arg1, arg2);
+  if (fn_8012F9E8(arg0, 0x30, value) != 0)
+  {
+    u8 *p = (u8 *) arg0;
+    int i;
+    for (i = 0; i < 2; i++, p += 0x18)
+    {
+      u8 t;
+      t = p[0]; p[0] = p[3]; p[3] = t;
+      t = p[1]; p[1] = p[2]; p[2] = t;
+      t = p[4]; p[4] = p[7]; p[7] = t;
+      t = p[5]; p[5] = p[6]; p[6] = t;
+      t = p[8]; p[8] = p[0xB]; p[0xB] = t;
+      t = p[9]; p[9] = p[0xA]; p[0xA] = t;
+      t = p[0xC]; p[0xC] = p[0xF]; p[0xF] = t;
+      t = p[0xD]; p[0xD] = p[0xE]; p[0xE] = t;
+      t = p[0x10]; p[0x10] = p[0x13]; p[0x13] = t;
+      t = p[0x11]; p[0x11] = p[0x12]; p[0x12] = t;
+      t = p[0x14]; p[0x14] = p[0x17]; p[0x17] = t;
+      t = p[0x15]; p[0x15] = p[0x16]; p[0x16] = t;
     }
 
-    out = (float *)arg0;
-    ((void (**)(Vec3 *, void *, const char *))*(void **)arg1)[13](&v1, arg1, lbl_80559B48);
-    out[0] = v1.x;
-    out[1] = v1.y;
-    out[2] = v1.z;
-
-    ((void (**)(Vec3 *, void *, const char *))*(void **)arg1)[13](&v2, arg1, lbl_80559B40);
-    out[3] = v2.x;
-    out[4] = v2.y;
-    out[5] = v2.z;
-
-    ((void (**)(Vec3 *, void *, const char *))*(void **)arg1)[13](&v3, arg1, lbl_80559B38);
-    out[6] = v3.x;
-    out[7] = v3.y;
-    out[8] = v3.z;
-
-    ((void (**)(Vec3 *, void *, const char *))*(void **)arg1)[13](&v4, arg1, lbl_80559B2C);
-    out[9] = v4.x;
-    out[10] = v4.y;
-    out[11] = v4.z;
+    if (arg1)
+    {
+      return;
+    }
+    else
+    {
+      return;
+    }
+  }
+  out = (float *) arg0;
+  ((void (**)(Vec3 *, void *, const char *)) (*((void **) arg1)))[13](&v1, arg1, lbl_80559B48);
+  out[0] = v1.x;
+  out[1] = v1.y;
+  out[2] = v1.z;
+  ((void (**)(Vec3 *, void *, const char *)) (*((void **) arg1)))[13](&v2, arg1, lbl_80559B40);
+  out[3] = v2.x;
+  out[4] = v2.y;
+  out[5] = v2.z;
+  ((void (**)(Vec3 *, void *, const char *)) (*((void **) arg1)))[13](&v3, arg1, lbl_80559B38);
+  out[6] = v3.x;
+  out[7] = v3.y;
+  out[8] = v3.z;
+  ((void (**)(Vec3 *, void *, const char *)) (*((void **) arg1)))[13](&v4, arg1, lbl_80559B2C);
+  out[9] = v4.x;
+  out[10] = v4.y;
+  out[11] = v4.z;
 }
 #pragma cplusplus on
 extern "C" float fn_8013278C(void *arg0, s32 arg1) {

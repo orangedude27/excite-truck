@@ -14,7 +14,7 @@ extern int fn_80019888(void);
 extern int *fn_80019054(int);
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern int sprintf(char *, const char *, ...);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 typedef struct { int label, type, value, flags, id; } Ent2449;
 typedef struct {
     int one;
@@ -53,10 +53,10 @@ void fn_802449A0(void) {
     sprintf(f.buf, base + 0x28, fn_80019888());
     f.sp13C = 0;
     f.sp138 = 0;
-    fn_802E30C8(base + 0x48, f.spB0);
+    Abend_Log(base + 0x48, f.spB0);
     for (i = 0; i < f.spB0; i++) {
         int *t = fn_80019054(i);
-        fn_802E30C8(base + 0x68, i, t[0], t[1], t[2]);
+        Abend_Log(base + 0x68, i, t[0], t[1], t[2]);
     }
     {
         int *tbl = (int *)lbl_802FA338;
@@ -304,7 +304,7 @@ extern float lbl_80563800, lbl_80563804, lbl_80563808, lbl_8056380C, lbl_8056381
         } else if (stricmp((char *)entry[0], &unl_type_track) == 0) {
             strcpy(desc, &unl_desc_track);
         } else {
-            fn_802E30C8(unl_err_type, entry[0], entry[1]);
+            Abend_Log(unl_err_type, entry[0], entry[1]);
         }
         drawTextLine((char *)entry[1], unl_font(win), unl_name_color, unl_style_row, xpos, y1, name_scale, unl_angle, unl_unit);
         icon = unl_icon_locked;

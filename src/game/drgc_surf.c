@@ -1407,7 +1407,7 @@ extern u8 gCachedVertexMode;
 extern s32 gTotalYmorphVerts;
 extern const char sVertexFormatDlLogMsg[];
 extern const char sTotalYmorphVertsLogMsg[];
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void fn_80128670(s32);
 #pragma scheduling invalid_target
 /* Shut down the vertex-format display-list cache: log the recording-buffer usage and
@@ -1415,12 +1415,12 @@ extern void fn_80128670(s32);
 void drVertexFormatCacheShutdown(void) {
     s32 savedYmorphVertCount;
 
-    fn_802E30C8(sVertexFormatDlLogMsg, gVertexFormatDlEnd - gVertexFormatDlStart, gVertexFormatCount);
+    Abend_Log(sVertexFormatDlLogMsg, gVertexFormatDlEnd - gVertexFormatDlStart, gVertexFormatCount);
     fn_80128670(gVertexFormatDlStart);
     savedYmorphVertCount = gTotalYmorphVerts;
     gVertexFormatDlStart = 0;
     gVertexFormatDlEnd = 0;
-    fn_802E30C8(sTotalYmorphVertsLogMsg, savedYmorphVertCount);
+    Abend_Log(sTotalYmorphVertsLogMsg, savedYmorphVertCount);
 }
 #pragma scheduling on
 /* Apply a surface's state command, then draw it through the CPU-lighting path when bit 3 of gxRenderStateFlags is set, otherwise through the standard vertex-layout dispatcher. */
@@ -1820,7 +1820,7 @@ extern s32 gTotalYmorphVerts;
 extern const char sVertexFormatDlLogMsg[];
 extern const char sTotalYmorphVertsLogMsg[];
 extern void drDrawSurfByLayout(void *);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void fn_80128670(s32);
 
 /* Draw an indexed triangle list by pushing its vertices straight into the GX

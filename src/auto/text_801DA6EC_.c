@@ -244,17 +244,17 @@ void *__dt__14CollisionSpaceFv_801DAB70(void *this_, int flag) {
 float fn_801DABD4(void *arg0) {
     float value;
     float max = 0.0f;
-    struct { int i; int offset; } c;
-    c.offset = 0;
-    c.i = 0;
+    register int i = 0;
+    register int offset = 0;
+
     goto check;
 loop:
-    value = fn_801DA6B8(*(int *)((char *)(*(void ***)((char *)arg0 + 4))[c.offset / 4] + 0x28));
+    value = fn_801DA6B8(*(int *)((char *)(*(void ***)((char *)arg0 + 4))[offset / 4] + 0x28));
     max = (max > value) ? max : value;
-    c.i++;
-    c.offset += 4;
+    offset += 4;
+    i = i + 1;
 check:
-    if (c.i < *(int *)((char *)arg0 + 8))
+    if (i < *(int *)((char *)arg0 + 8))
         goto loop;
     return max;
 }
@@ -280,7 +280,7 @@ float fn_801DAC5C(void *arg0)
 #pragma scheduling on
 extern void fn_801DA064(int, void *);
 extern void fn_801DA198(int, float);
-extern void fn_802E30C8(char *, int, void *);
+extern void Abend_Log(char *, int, void *);
 extern char lbl_803392F0[];
 #pragma scheduling invalid_target
 #pragma push
@@ -302,7 +302,7 @@ void fn_801DACA0(void *arg0, float arg1) {
     while (count < ctx->count) {
         entry = *(void **)((char *)ctx->items + offset);
         if (*((unsigned char *)entry + 0x18) != 0)
-            ((void (*)(char *, ...))fn_802E30C8)((char *)lbl_803392F0, count, ctx->info);
+            ((void (*)(char *, ...))Abend_Log)((char *)lbl_803392F0, count, ctx->info);
         *((unsigned char *)entry + 0x18) = 1;
         *((float *)((char *)entry + 0x1C)) = arg1;
         fn_801DA064(*(int *)((char *)entry + 0x28), ctx->info);
@@ -436,7 +436,7 @@ extern int fn_801DA688(int);
             fn_8017CFFC(*(int *)(slot + 0x20), transform, &first.x, &second.x);
         } else if (lbl_8055E980 == 0) {
             lbl_8055E980 = 1;
-            ((void (*)(char *, ...))fn_802E30C8)(&lbl_8055ADB4, lbl_80339318);
+            ((void (*)(char *, ...))Abend_Log)(&lbl_8055ADB4, lbl_80339318);
         }
         if (*(float *)(slot + 0x1C) >= limit) {
             if (fn_801DA648(*(int *)(slot + 0x28)) != 0) {
@@ -498,8 +498,7 @@ int fn_801DB13C(void *arg0, const char *arg1) {
         int one;
         float value;
         char *entry;
-        empty = lbl_8055ADB0;
-        matchAll = strcmp(empty, lbl_8055ADB0) == 0;
+        matchAll = strcmp((empty = lbl_8055ADB0), lbl_8055ADB0) == 0;
         value = lbl_80562B50;
         entry = (char *)arg0 + 8;
         found = 0;

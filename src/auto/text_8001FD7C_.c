@@ -136,7 +136,7 @@ int drawTextLine(int, int, int, int, float, float, float, float, float);
 extern void *fn_80131810(void *);
 extern void releaseValueFile(void *);
 extern int fn_80277960(void *, void *, void *);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void Abend_Panic(const char *, ...);
 extern int fn_80019B84(void);
 extern int fn_80019B90(void);
@@ -401,7 +401,7 @@ struct TipsCamera_8035B758 {
     if (valFile != 0) {
         if (valFile->f10(TIPS_SEQ_NAME) != 0) {
             sequence = (VObj_800201F0 *)valFile->f8(TIPS_SEQ_NAME);
-            fn_802E30C8(TIPS_MSG_GOT_SEQ);
+            Abend_Log(TIPS_MSG_GOT_SEQ);
             for (itemIndex = 0; (item = sequence->f60(itemIndex)) != 0; itemIndex++) {
                 if (strcmp(item->f8(), TIPS_ITEM_CAMERA) == 0) {
                     void *startName = item->f14(TIPS_PROP_START);
@@ -421,7 +421,7 @@ struct TipsCamera_8035B758 {
                 }
             }
         } else {
-            fn_802E30C8(TIPS_MSG_NO_SEQ);
+            Abend_Log(TIPS_MSG_NO_SEQ);
         }
         releaseValueFile(valFile);
     }

@@ -12,7 +12,7 @@ extern void *lbl_8055F244;
 extern int loadFontTexture(void *);
 extern int gxGetImageArt(void *);
 extern int fn_802C519C(void *);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern int fn_802328D4(void *);
 extern int fn_802451DC(void *, int);
 extern int fn_8024521C(void *, int);
@@ -78,7 +78,7 @@ int fn_80245264(struct MenuTextContext *context) {
     result = gxGetImageArt(desc + 0x60); /* the image's name */
     context->image = result;
     if (result == 0) {
-        fn_802E30C8(desc + 0x78); /* printed once when the image is missing */
+        Abend_Log(desc + 0x78); /* printed once when the image is missing */
     }
     context->image2 = 0;
     context->font2 = loadFontTexture(desc + 0xB4); /* the font's .gtx name */

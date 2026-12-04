@@ -10,7 +10,7 @@ extern double fn_8002F234(double);
 extern double atan(double);
 extern double cos(double);
 extern double sin(double);
-extern void fn_802E30C8(char *, ...);
+extern void Abend_Log(char *, ...);
 
 extern void fn_802C6CF8(int);
 
@@ -33,7 +33,7 @@ void fn_802C0D70(float *direction) {
     horizontalLength = (float)fn_8002F234((double)(xSquared + zSquared));
     negY = -vec->y;
     if ((float)atan(negY / horizontalLength) < lbl_8055FB10) {
-        fn_802E30C8(lbl_8034AE98, lbl_80564E30 * (float)atan(negY / horizontalLength) / lbl_80564E34,
+        Abend_Log(lbl_8034AE98, lbl_80564E30 * (float)atan(negY / horizontalLength) / lbl_80564E34,
                     lbl_80564E30 * lbl_8055FB10 / lbl_80564E34, lbl_80564E30);
         vec->x *= (float)cos(lbl_8055FB10) / horizontalLength;
         vec->y = -(float)sin(lbl_8055FB10);

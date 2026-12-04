@@ -7,11 +7,11 @@ extern char lbl_8032A588[0x14], lbl_80559978; /* "SpuQueueLoadBank!" and "%s.bnk
 extern char lbl_8032A59C[]; /* "SpuQueueUnloadBank!" */
 extern int unloadStrmBankEx(int,int,int);
 extern int StrmBank_SetLevel(float);
-extern int fn_802E30C8(const char *, ...);
+extern int Abend_Log(const char *, ...);
 extern int unloadStrmBank(int);
 extern int strmLoadBank(const char *);
 extern int sprintf(char *, const char *, ...);
-#define spuLogPrint fn_802E30C8
+#define spuLogPrint Abend_Log
 #define gLoadBankLog lbl_8032A588 /* "SpuQueueLoadBank!" */
 #define gUnloadBankLog lbl_8032A59C /* "SpuQueueUnloadBank!" */
 #define sBankFileNameFmt lbl_80559978 /* "%s.bnk" */

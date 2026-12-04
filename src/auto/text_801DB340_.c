@@ -1,6 +1,6 @@
 #include "math.h"
 
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void fn_801D02B0(void);
 extern void fn_801DCD28(int);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -410,7 +410,7 @@ void fn_801DC32C(void *base)
     }
   }
 
-  fn_802E30C8(lbl_803393B8, maxX - minX, maxZ - minZ);
+  Abend_Log(lbl_803393B8, maxX - minX, maxZ - minZ);
   for (i = 0; i < (*((int *) (arg0 + 0x14))); i++)
   {
     node = (*((unsigned char **) (arg0 + 0x18))) + (i * 0x894);
@@ -498,71 +498,106 @@ extern double fn_8002F234(double);
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 #pragma opt_propagation off
-int fn_801DCA60(void) {
-    float *object;
-    float pi, amplitude, zero, range, offset, one, peak, maxR, minR, falloff;
-    float scale, size, val, power, radius, factor, sum, amp, base;
-    int row, col, row2, col2, offsetRow, dx, dz, width, octave;
-    lbl_80446F08[1] = 256;
-    lbl_80446F08[0] = 256;
-    object = (float *)fn_801284F8(0x34, lbl_80339444);
-    memset(object, 0, 0x34);
-    scale = lbl_80562B80 * lbl_80562B60;
-    size = scale * lbl_80562B64;
-    object[0] = size;
-    object[1] = size;
-    size = (float)lbl_80446F08[0] / scale;
-    object[3] = size;
-    object[2] = size;
-    lbl_80446F08[2] = (int)fn_8012850C(lbl_80446F08[0] * lbl_80446F08[1] * 4, lbl_80339458);
-    one = lbl_80562B70;
-    pi = lbl_80562BA4;
-    falloff = lbl_80562BA8;
-    peak = lbl_80562B90;
-    offset = lbl_80562B94;
-    range = lbl_80562B98;
-    zero = lbl_80562B84;
-    amplitude = lbl_80562B9C;
-    maxR = lbl_80562B8C;
-    minR = lbl_80562B88;
-    row = 0; row2 = 0; offsetRow = 0;
-    while (row < lbl_80446F08[0]) {
-        dz = row - 128;
-        col = 0; col2 = 0;
-        while (col < lbl_80446F08[1]) {
-            dx = col - 128;
-            val = lbl_80562B84;
-            factor = lbl_80562B70;
-            radius = (float)dz * (float)dz + (float)dx * (float)dx;
-            if (radius > minR && radius < maxR) {
-                radius = (float)fn_8002F234(radius);
-                if (radius > peak) radius = peak - (radius - peak);
-                radius = (radius - offset) / range;
-                if (one < radius) radius = one;
-                radius = radius > zero ? radius : zero;
-                factor = one + radius * amplitude;
-            }
-            width = lbl_80446F08[0];
-            amp = lbl_80562BA0;
-            octave = width / 2;
-            power = falloff * factor;
-            while (octave > 16) {
-                base = val;
-                sum = amp * (one + (float)sin(pi * ((float)row2 / (float)octave)));
-                val = base + sum;
-                val += amp * (one + (float)cos(pi * ((float)col2 / (float)octave)));
-                amp *= power;
-                octave /= 2;
-            }
-            ((float *)lbl_80446F08[2])[width * col + row] = val;
-            col2 += 2;
-            col++;
+int fn_801DCA60(void)
+{
+  float *object;
+  float pi;
+  float amplitude;
+  float zero;
+  float range;
+  float offset;
+  float one;
+  float peak;
+  float maxR;
+  float minR;
+  float falloff;
+  float scale;
+  float val;
+  float size;
+  float power;
+  float radius;
+  float factor;
+  float sum;
+  float amp;
+  float base;
+  int col;
+  int row2;
+  int row;
+  int col2;
+  int offsetRow;
+  int dx;
+  int dz;
+  int octave;
+  lbl_80446F08[1] = 256;
+  lbl_80446F08[0] = 256;
+  object = (float *) fn_801284F8(0x34, lbl_80339444);
+  memset(object, 0, 0x34);
+  scale = lbl_80562B80 * lbl_80562B60;
+  size = scale * lbl_80562B64;
+  object[0] = size;
+  object[1] = size;
+  size = ((float) ((0, lbl_80446F08))[0]) / scale;
+  object[3] = size;
+  object[2] = size;
+  do
+  {
+    lbl_80446F08[2] = (int) fn_8012850C((lbl_80446F08[0] * lbl_80446F08[1]) * 4, lbl_80339458);  falloff = lbl_80562BA8; range = lbl_80562B98; peak = lbl_80562B90; offset = lbl_80562B94; one = lbl_80562B70; zero = lbl_80562B84; amplitude = lbl_80562B9C; maxR = lbl_80562B8C; minR = lbl_80562B88; row = 0;
+  }
+  while (0);
+  row2 = 0; offsetRow = 0;
+  while (row < lbl_80446F08[0])
+  { pi = lbl_80562BA4;
+    dz = row - 128;
+    col2 = 0; col = 0;
+    while (col < lbl_80446F08[1])
+    {
+      dx = col - 128;
+      val = lbl_80562B84;
+      factor = lbl_80562B70;
+      radius = (((float) dx) * ((float) dx)) + (((float) dz) * ((float) dz));
+      if ((radius > minR) && (radius < maxR))
+      {
+        radius = (float) fn_8002F234(radius);
+        if (radius > peak)
+        {
+          if (1)
+          {
+          }
+          radius = peak - (radius - peak);
         }
-        row2 += 2;
-        row++;
-        offsetRow += 4;
+        radius = (radius - offset) / range;
+        if (one < radius)
+        {
+          radius = one;
+        }
+        radius = (radius > zero) ? (radius) : (zero);
+        factor = one + (radius * amplitude);
+      }
+      dx = lbl_80446F08[0];
+      amp = lbl_80562BA0;
+      octave = dx / 2;
+      power = falloff * factor;
+      while (octave > 16)
+      {
+        base = val;
+        sum = amp * (one + ((float) sin(pi * (((float) row2) / ((float) octave)))));
+        val = sum + base;
+        val += amp * (one + ((float) cos(((double) pi) * (((float) col2) / ((float) octave)))));
+        amp *= power;
+        octave /= 2;
+      }
+
+      col2 += 2;
+      ((float *) lbl_80446F08[2])[(col * dx) + row] = (double) val;
+      col++;
     }
-    return (int)object;
+
+    row2 += 2;
+    row++;
+    offsetRow += (0, 4);
+  }
+
+  return (int) object;
 }
 #pragma opt_propagation reset
 
@@ -576,7 +611,7 @@ void fn_801DCD24(void) {
 void fn_801DCD28(int arg0) {
     lbl_8055E998 = 0;
     if (arg0 == 0) {
-        fn_802E30C8(lbl_80339468, lbl_8055E990 = fn_801DC9B0());
+        Abend_Log(lbl_80339468, lbl_8055E990 = fn_801DC9B0());
         lbl_8055E994 = (void (*)(int))fn_801DCA5C;
     } else {
         lbl_8055E990 = fn_801DCA60();
@@ -850,121 +885,171 @@ extern float lbl_80558DC4[];
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma opt_propagation off
-void fn_801DD3BC(float *value, int flag, float x, float z) {
-    float saved[75];
-    float before, base, delta, minimum, t, t1;
-    float zero, one;
-    float *p, *q, *weights;
-    int layer;
-    unsigned char *pair;
-    unsigned char *slot;
-    int i, count, smallest;
-    int depth = (int)lbl_8055E9A8;
-    lbl_8055E9A8 = (void *)(depth + 1);
-    slot = lbl_80446F18 + depth * 0x20;
-    *(float **)slot = value;
-    before = ((float (*)(float,float))fn_801DCF0C)(x,z);
+void fn_801DD3BC(float *value, int flag, float x, float z)
+{
+  float saved[75];
+  float before;
+  float base;
+  float delta;
+  float minimum;
+  float t;
+  float t1;
+  float zero;
+  float one;
+  float *p;
+  float *q;
+  float *weights;
+  int layer;
+  unsigned char *pair;
+  unsigned char *slot;
+  int i;
+  int count;
+  int smallest;
+  int depth = (int) lbl_8055E9A8;
+  lbl_8055E9A8 = (void *) (depth + 1);
+  slot = lbl_80446F18 + (depth * 0x20);
+  *((float **) slot) = value;
+  before = ((float (*)(float, float)) fn_801DCF0C)(x, z);
+  for (i = 0; i < 72; i += 8)
+  {
+    saved[i + 0] = terrainWeights[i + 0]; terrainWeights[i + 0] = lbl_80562B84;
+    saved[i + 1] = terrainWeights[i + 1]; terrainWeights[i + 1] = lbl_80562B84;
+    saved[i + 2] = terrainWeights[i + 2]; terrainWeights[i + 2] = lbl_80562B84;
+    saved[i + 3] = terrainWeights[i + 3]; terrainWeights[i + 3] = lbl_80562B84;
+    saved[i + 4] = terrainWeights[i + 4]; terrainWeights[i + 4] = lbl_80562B84;
+    saved[i + 5] = terrainWeights[i + 5]; terrainWeights[i + 5] = lbl_80562B84;
+    saved[i + 6] = terrainWeights[i + 6]; terrainWeights[i + 6] = lbl_80562B84;
+    saved[i + 7] = terrainWeights[i + 7]; terrainWeights[i + 7] = lbl_80562B84;
+  }
+
+  zero = lbl_80562B84;
+  p = terrainWeights;
+  q = saved;
+  p += i;
+  q += i;
+  t = p[0];
+  p[0] = zero;
+  t1 = p[1];
+  q[0] = t;
+  p[1] = zero;
+  q[1] = t1;
+  q[2] = p[2];
+  p[2] = zero;
+  base = ((float (*)(float, float)) fn_801DCF0C)(x, z);
+  if (flag == 0)
+  {
+    before = base;
+  }
+  *((float *) (slot + 4)) = base + ((*value) - before);
+  count = 0;
+  *((int *) (slot + 8)) = count;
+  *((float *) (slot + 12)) = lbl_80562B84;
+  *((int *) (slot + 16)) = count;
+  *((float *) (slot + 20)) = lbl_80562B84;
+  *((int *) (slot + 24)) = count;
+  *((float *) (slot + 28)) = lbl_80562B84;
+  pair = slot; zero = lbl_80562B84; one = lbl_80562B70;
+  weights = terrainWeights;
+  for (flag = 0; flag < 75; flag++, weights++)
+  {
+    *weights = one;
+    delta = ((float (*)(float, float)) fn_801DCF0C)(x, z) - base;
+    if (!(((float) fabs(delta)) <= lbl_80558DC4[0]))
     {
-        float reset = lbl_80562B84;
-    for (i=0; i<72; i+=8) {
-      saved[i+0] = terrainWeights[i+0]; terrainWeights[i+0] = reset;
-      saved[i+1] = terrainWeights[i+1]; terrainWeights[i+1] = reset;
-      saved[i+2] = terrainWeights[i+2]; terrainWeights[i+2] = reset;
-      saved[i+3] = terrainWeights[i+3]; terrainWeights[i+3] = reset;
-      saved[i+4] = terrainWeights[i+4]; terrainWeights[i+4] = reset;
-      saved[i+5] = terrainWeights[i+5]; terrainWeights[i+5] = reset;
-      saved[i+6] = terrainWeights[i+6]; terrainWeights[i+6] = reset;
-      saved[i+7] = terrainWeights[i+7]; terrainWeights[i+7] = reset;
-    }
-    }
-    zero = lbl_80562B84;
-    p = terrainWeights;
-    q = saved;
-    p += i;
-    q += i;
-    t = p[0];
-    p[0] = zero;
-    t1 = p[1];
-    q[0] = t;
-    p[1] = zero;
-    q[1] = t1;
-    q[2] = p[2];
-    p[2] = zero;
-    base = ((float (*)(float,float))fn_801DCF0C)(x,z);
-    if (flag == 0) before=base;
-    *(float *)(slot+4)=base+(*value-before);
-    count=0;
-    *(int *)(slot+8)=count; *(float *)(slot+12)=lbl_80562B84;
-    *(int *)(slot+16)=count; *(float *)(slot+20)=lbl_80562B84;
-    *(int *)(slot+24)=count; *(float *)(slot+28)=lbl_80562B84;
-    pair=slot; zero=lbl_80562B84; one=lbl_80562B70;
-    weights = terrainWeights;
-    for(flag=0;flag<75;flag++, weights++) {
-        *weights=one;
-        delta=((float (*)(float,float))fn_801DCF0C)(x,z)-base;
-        if (!((float)fabs(delta) <= lbl_80558DC4[0])) {
-            if (count >= 3) {
-                smallest=-1; minimum=lbl_80562B84;
-                if (smallest<0 || (float)fabs(*(float *)(slot+12)) < (float)fabs(minimum)) { smallest=0; minimum=*(float *)(slot+12); }
-                if (smallest<0 || (float)fabs(*(float *)(slot+20)) < (float)fabs(minimum)) { smallest=1; minimum=*(float *)(slot+20); }
-                if (smallest<0 || (float)fabs(*(float *)(slot+28)) < (float)fabs(minimum)) { smallest=2; }
-                {
-                    float magnitude = (float)fabs(delta);
-                    float *best = (float *)(slot + 12 + smallest * 8);
-                    if ((float)fabs(*best) < magnitude) {
-                        *best = delta;
-                        *(int *)(slot+8+smallest*8)=flag;
-                    }
-                }
-            } else if (count < 3) {
-                *(int *)(pair+8)=flag;
-                *(float *)(pair+12)=delta;
-                count++; pair+=8;
-            } else {
-            }
+      if (count >= 3)
+      {
+        smallest = -1; minimum = lbl_80562B84;
+        if ((smallest < 0) || (((float) fabs(*((float *) (slot + 12)))) < ((float) ((0, fabs(minimum))))))
+        {
+          smallest = 0; minimum = *((float *) (slot + 12));
         }
-        *weights=zero;
+        if ((smallest < 0) || (((float) fabs(*((float *) (slot + 20)))) < ((float) fabs(minimum))))
+        {
+          smallest = 1; minimum = *((float *) (slot + 20));
+        }
+        if ((smallest < 0) || (((float) fabs(*((float *) (slot + 28)))) < ((float) fabs(minimum))))
+        {
+          smallest = 2;
+        }
+        {
+          float magnitude = (float) fabs(delta);
+          float *best = (float *) ((slot + 12) + (smallest * 8));
+          if (((float) fabs(*best)) < magnitude)
+          {
+            *best = delta;
+            *((int *) ((slot + 8) + (smallest * 8))) = flag;
+          }
+        }
+      }
+      else
+        if (count < 3)
+      {
+        *((int *) (pair + 8)) = flag;
+        *((float *) (pair + 12)) = delta;
+        count++;
+        pair += 8;
+      }
+      else
+      {
+      }
     }
-    for (i=0;i<72;i+=24) {
-      terrainWeights[i+0]=saved[i+0];
-      terrainWeights[i+1]=saved[i+1];
-      terrainWeights[i+2]=saved[i+2];
-      terrainWeights[i+3]=saved[i+3];
-      terrainWeights[i+4]=saved[i+4];
-      terrainWeights[i+5]=saved[i+5];
-      terrainWeights[i+6]=saved[i+6];
-      terrainWeights[i+7]=saved[i+7];
-      terrainWeights[i+8]=saved[i+8];
-      terrainWeights[i+9]=saved[i+9];
-      terrainWeights[i+10]=saved[i+10];
-      terrainWeights[i+11]=saved[i+11];
-      terrainWeights[i+12]=saved[i+12];
-      terrainWeights[i+13]=saved[i+13];
-      terrainWeights[i+14]=saved[i+14];
-      terrainWeights[i+15]=saved[i+15];
-      terrainWeights[i+16]=saved[i+16];
-      terrainWeights[i+17]=saved[i+17];
-      terrainWeights[i+18]=saved[i+18];
-      terrainWeights[i+19]=saved[i+19];
-      terrainWeights[i+20]=saved[i+20];
-      terrainWeights[i+21]=saved[i+21];
-      terrainWeights[i+22]=saved[i+22];
-      terrainWeights[i+23]=saved[i+23];
-    }
+    *weights = zero;
+  }
+
+  for (i = 0; i < 72; i += 24)
+  {
+    terrainWeights[i + 0] = saved[i + 0];
+    terrainWeights[i + 1] = saved[i + 1];
+    terrainWeights[i + 2] = saved[i + 2];
+    terrainWeights[i + 3] = saved[i + 3];
+    terrainWeights[i + 4] = saved[i + 4];
+    terrainWeights[i + 5] = saved[i + 5];
+    terrainWeights[i + 6] = saved[i + 6];
+    terrainWeights[i + 7] = saved[i + 7];
+    terrainWeights[i + 8] = saved[i + 8];
+    terrainWeights[i + 9] = saved[i + 9];
+    terrainWeights[i + 10] = saved[i + 10];
+    terrainWeights[i + 11] = saved[i + 11];
+    terrainWeights[i + 12] = saved[i + 12];
+    terrainWeights[i + 13] = saved[i + 13];
+    terrainWeights[i + 14] = saved[i + 14];
+    terrainWeights[i + 15] = saved[i + 15];
+    terrainWeights[i + 16] = saved[i + 16];
+    terrainWeights[i + 17] = saved[i + 17];
+    terrainWeights[i + 18] = saved[i + 18];
+    terrainWeights[i + 19] = saved[i + 19];
+    terrainWeights[i + 20] = saved[i + 20];
+    terrainWeights[i + 21] = saved[i + 21];
+    terrainWeights[i + 22] = saved[i + 22];
+    terrainWeights[i + 23] = saved[i + 23];
+  }
+
+  {
+    float threshold = lbl_80558DC4[0];
+    int any = 0;
+    float magnitude = (float) fabs(*((float *) (slot + 12)));
+    p = terrainWeights + i;
+    q = saved + i;
+    p[0] = q[0];
+    p[1] = q[1];
+    p[2] = q[2];
+    if (!(magnitude <= threshold))
     {
-        float threshold = lbl_80558DC4[0];
-        int any=0;
-        float magnitude = (float)fabs(*(float *)(slot+12));
-        p = terrainWeights + i;
-        q = saved + i;
-        p[0] = q[0];
-        p[1] = q[1];
-        p[2] = q[2];
-        if (!(magnitude <= threshold)) any=1;
-        if (!((float)fabs(*(float *)(slot+20)) <= threshold)) any=1;
-        if (!((float)fabs(*(float *)(slot+28)) <= threshold)) any=1;
-        if (!any) lbl_8055E9A8=(void *)((int)lbl_8055E9A8-1);
+      any = 1;
     }
+    if (!(((float) fabs(*((float *) (slot + 20)))) <= threshold))
+    {
+      any = 1;
+    }
+    if (!(((float) fabs(*((float *) (slot + 28)))) <= threshold))
+    {
+      any = 1;
+    }
+    if (!any)
+    {
+      lbl_8055E9A8 = (void *) (((int) lbl_8055E9A8) - 1);
+    }
+  }
 }
 #pragma pop
 
@@ -1079,8 +1164,8 @@ int fn_801DDA84(int unused, int *out, int max, float x, float z, float thr)
   GroundDesc *ground = (GroundDesc *) lbl_8055E990;
   int ix;
   int iz;
-  int qx;
   int qz;
+  int qx;
   int tileX;
   int tileZ;
   int remX;
@@ -1105,19 +1190,22 @@ int fn_801DDA84(int unused, int *out, int max, float x, float z, float thr)
   qx = ix / 32;
   qz = iz / 32;
   tileX = qx - lbl_8055E99C;
-  tileZ = qz - lbl_8055E9A0;
   remX = ix - (qx * 32);
   remZ = iz - (qz * 32);
+  tileZ = qz - lbl_8055E9A0;
   if ((tileX < 0) || (tileZ < 0))
   {
     return 0;
   }
   if ((tileX >= 0x60) || (tileZ >= 0x60))
   {
+    if (1)
+    {
+    }
     return 0;
   }
   tile = ((unsigned short (*)[0x60]) lbl_80442708)[tileX][tileZ];
-  if (tile == 0xFFFF)
+  if ((tile == 0xFFFF) & 0xFFFFFFFFu)
   {
     node = 0;
   }
@@ -1131,7 +1219,7 @@ int fn_801DDA84(int unused, int *out, int max, float x, float z, float thr)
   }
   idx = *((int *) (node + 0x890));
   count = 0;
-  if (idx < 0)
+  if ((idx - 1) < (0 - 1))
   {
     goto done;
   }
@@ -1148,12 +1236,21 @@ int fn_801DDA84(int unused, int *out, int max, float x, float z, float thr)
     idx = layer->next;
     if (0 > idx)
     {
-      break;
+      if (lbl_80562B84)
+      {
+        break;
+      }
+      else
+      {
+        break;
+      }
     }
     map = ((char *) ground->layers) + (idx * 0x810);
   }
-done:
+
+  done:
   return count;
+
 }
 /* Ground height at a world X/Z position: rounds the scaled coordinates into a
  * grid cell, finds the covering tile's node, and sums the weighted overlay

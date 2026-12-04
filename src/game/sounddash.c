@@ -3,7 +3,7 @@
 extern int fn_8020A76C(void);
 extern char *voiceSndGetEntry(int);
 extern void fn_8020BCE4(void);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 
 /* Debug-dash state: display mode and the currently selected entry index. */
 extern int soundDashMode, soundDashSelectedIndex;
@@ -61,7 +61,7 @@ extern void closeFileHandle(int *);
         fn_802E3AD0(outFile, "end\r\n\r\nend\r\n\0\0\0");
         closeFileHandle(&outFile);
     } else {
-        fn_802E30C8("can't write to sounds.txt\0\0");
+        Abend_Log("can't write to sounds.txt\0\0");
     }
 }
 #pragma pop
@@ -108,7 +108,7 @@ extern void closeFileHandle(int *);
         break;
     case SOUND_DASH_CMD_DUMP:
         if (soundDashMode != 0) break;
-        fn_802E30C8(lbl_8033C5B4);
+        Abend_Log(lbl_8033C5B4);
         fn_8020BCE4();
         return 1;
     }

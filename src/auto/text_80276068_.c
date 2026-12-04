@@ -43,7 +43,7 @@ extern char lbl_80347384[];
 extern float fn_80277704(int);
 extern void fn_8026A49C(int, int, float *, float *);
 extern void fn_8012F57C(float *, float *, float *, float);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -130,7 +130,7 @@ extern char lbl_80347384[];
 extern float fn_80277704(int);
 extern void fn_8026A49C(int, int, float *, float *);
 extern void fn_8012F57C(float *, float *, float *, float);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -180,7 +180,7 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2) {
     }
     if (t >= lbl_8056404C || t < lbl_80564048) {
         float x, y, z, w, x2, y2, z2, xx, yy, zz, wx, yz;
-        if (t < lbl_80564048) fn_802E30C8(lbl_80347384);
+        if (t < lbl_80564048) Abend_Log(lbl_80347384);
         x = *(float *)&lbl_8049FD58[off + 0x14];
         y = *(float *)&lbl_8049FD58[off + 0x18];
         z = *(float *)&lbl_8049FD58[off + 0x1C];

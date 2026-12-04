@@ -35,7 +35,7 @@ extern char lbl_8032A448[];
 void fn_801287D0(void *);
 
 s32 fn_801281F4(s32, s32);
-void fn_802E30C8(void *, void *, void *, ...);
+void Abend_Log(void *, void *, void *, ...);
 s32 Abend_Panic(void *, void *);
 void MemAllocRing(void *, void *, s32);
 void fn_802E3DF8(s32, void *, void *);
@@ -505,8 +505,8 @@ void fn_80128714(void *arg0, s32 arg1, s32 arg2) {
     region[4] = zero;
     region[3] = arg1;
     if (arg1 != 0) {
-        fn_802E30C8(strings + 0xE8, (void *)arg1, (void *)arg2);
-        fn_802E30C8(strings + 0x10C, (void *)region[3], (void *)(region[3] + region[2]));
+        Abend_Log(strings + 0xE8, (void *)arg1, (void *)arg2);
+        Abend_Log(strings + 0x10C, (void *)region[3], (void *)(region[3] + region[2]));
         region[7] = zero;
         region[5] = zero;
         region[6] = 0x02000000;
@@ -551,9 +551,9 @@ extern "C" void fn_801287D0(void *arg0) {
     struct S *heap = (struct S *)arg0;
 
     /* Print ring-buffer usage stats and abort if an allocation error was recorded. */
-    fn_802E30C8(lbl_8032A000 + 0x140, (void *)(heap->startOffset / 1024), (void *)heap->capacity, (void *)(heap->capacity >> 10));
-    fn_802E30C8(lbl_8032A000 + 0x178, (void *)heap->highWaterMark, (void *)(heap->highWaterMark >> 10), (void *)((heap->capacity - heap->highWaterMark) >> 10));
-    ((void (*)(void *, ...))fn_802E30C8)(lbl_8032A000 + 0x1AC, (void *)((heap->endOffset - heap->startOffset) / 1024));
+    Abend_Log(lbl_8032A000 + 0x140, (void *)(heap->startOffset / 1024), (void *)heap->capacity, (void *)(heap->capacity >> 10));
+    Abend_Log(lbl_8032A000 + 0x178, (void *)heap->highWaterMark, (void *)(heap->highWaterMark >> 10), (void *)((heap->capacity - heap->highWaterMark) >> 10));
+    ((void (*)(void *, ...))Abend_Log)(lbl_8032A000 + 0x1AC, (void *)((heap->endOffset - heap->startOffset) / 1024));
     if (heap->errorCode != 0) {
         ((Obj *)arg0)->m14(1);
         ((s32 (*)(void *, ...))Abend_Panic)(lbl_8032A000 + 0x1C8, (void *)heap->errorCode);
@@ -713,6 +713,7 @@ extern char lbl_80559970, lbl_80559974;
 #pragma use_lmw_stmw off
 void fn_80128C5C(void *arg0, int arg1, int arg2)
 {
+  void *base = arg0;
   register char *text = lbl_8032A000;
   int used;
   int count;
@@ -722,7 +723,7 @@ void fn_80128C5C(void *arg0, int arg1, int arg2)
   void *message;
   if ((arg1 & 1) != 0)
   {
-    ((void (*)(void *, ...)) fn_802E30C8)(text + 0x348);
+    ((void (*)(void *, ...)) Abend_Log)(text + 0x348);
     offset = 0;
     used = 0;
     count = 0;
@@ -744,12 +745,9 @@ void fn_80128C5C(void *arg0, int arg1, int arg2)
         }
       }
       message = (useAlt) ? ((void *) (&lbl_80559970)) : ((void *) (&lbl_80559974));
-      fn_802E30C8(text + 0x394, message, record + 4, (void *) (*((int *) (record + 0x28))), record);
+      Abend_Log(text + 0x394, message, record + 4, (void *) (*((int *) (record + 0x28))), record);
       if ((*((unsigned char *) (record + 0x24))) == 0)
       {
-        if (1)
-        {
-        }
         used += (*((int *) (record + 0x28))) + 0x40;
       }
       count++;
@@ -766,9 +764,9 @@ void fn_80128C5C(void *arg0, int arg1, int arg2)
       goto loop;
     }
 
-    fn_802E30C8(text + 0x3B4, (void *) ((*((int *) (((char *) arg0) + 4))) / 1024), (void *) ((*((int *) (((char *) arg0) + 8))) / 1024), (void *) (((*((int *) (((char *) arg0) + 8))) - (*((int *) (((char *) arg0) + 4)))) / 1024), (void *) (used / 1024));
-    ((void (*)(void *, ...)) fn_802E30C8)(text + 0x3E8, (void *) count);
-    ((void (*)(void *, ...)) fn_802E30C8)(text + 0x3F8);
+    Abend_Log(text + 0x3B4, (void *) ((*((int *) (((char *) arg0) + 4))) / 1024), (void *) ((*((int *) (((char *) arg0) + 8))) / 1024), (void *) (((*((int *) (((char *) arg0) + 8))) - (*((int *) (((char *) arg0) + 4)))) / 1024), (void *) (used / 1024));
+    ((void (*)(void *, ...)) Abend_Log)(text + 0x3E8, (void *) count);
+    ((void (*)(void *, ...)) Abend_Log)(text + 0x3F8);
   }
 }
 #pragma pop
@@ -841,7 +839,7 @@ extern "C" void fn_80128EF0(void *arg0, s32 arg1) {
 /* Log the light stack allocator's peak usage ("Max alloc <max>K/<total>K"),
  * converting its byte counters at +0x10 and +0xC to KiB. */
 void fn_80128F68(void *allocator) {
-    fn_802E30C8(lbl_8032A448,
+    Abend_Log(lbl_8032A448,
         (void *)(*(s32 *)((u8 *)allocator + 0x10) / 1024),
         (void *)(*(s32 *)((u8 *)allocator + 0xC) / 1024));
 }
@@ -932,7 +930,7 @@ extern char lbl_8032A498[];
 void fn_80129138(void *allocator) {
     /* Log the lite allocator's usage ("using <used>K/<total>K"), converting
      * its byte counters at +8 and +0xC to KiB. */
-    fn_802E30C8(lbl_8032A498,
+    Abend_Log(lbl_8032A498,
         (void *)(*(s32 *)((u8 *)allocator + 8) / 1024),
         (void *)(*(s32 *)((u8 *)allocator + 0xC) / 1024));
 }

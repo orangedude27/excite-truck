@@ -20,7 +20,7 @@ extern int lbl_8055E3C4;
 extern char lbl_80333C20[];
 extern int lbl_80435050[];
 extern void claimWallContact(void *, unsigned int, void *, void *);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 int fn_801E9E30(void *, int *, int *);
 void *fn_801B83A0(void);
 void fn_80265D3C(void *);
@@ -591,13 +591,16 @@ extern "C" void fn_801A5C4C(void *arg0, unsigned int key) {
     int count;
     int i;
     int val;
+    void *record = arg0;
     void *slot = (char *)arg0 + 0x2724;
     void *candidate = 0;
     void *other = 0;
-    void *record = arg0;
+    int temp;
+    int temp2;
 
-    for (count = 4, i = 0; count > 0; count--, i++) {
-        val = *(int *)((char *)record + 0x2744);
+    for (i = 0; i < 4; i++) {
+        temp = *(int *)((char *)record + 0x2744);
+        val = temp;
         if (val != 0 && (unsigned int)val != key)
             other = slot;
         if (candidate == 0 || *(unsigned int *)((char *)candidate + 0x20) != key) {
@@ -605,7 +608,8 @@ extern "C" void fn_801A5C4C(void *arg0, unsigned int key) {
                 candidate = slot;
         }
 
-        val = *(int *)((char *)record + 0x2768);
+        temp2 = *(int *)((char *)record + 0x2768);
+        val = temp2;
         slot = (char *)slot + 0x24;
         if (val != 0 && (unsigned int)val != key)
             other = slot;
@@ -621,7 +625,7 @@ extern "C" void fn_801A5C4C(void *arg0, unsigned int key) {
     if (candidate != 0) {
         claimWallContact(candidate, key, arg0, other);
     } else {
-        fn_802E30C8(lbl_80333C20, lbl_8055E3C4);
+        Abend_Log(lbl_80333C20, lbl_8055E3C4);
     }
 
     values[0] = lbl_805623C8;
@@ -882,7 +886,6 @@ extern float lbl_8055E3C8, lbl_805623C8, lbl_805623CC, lbl_805623D4, lbl_8056241
 extern "C" void fn_801A61B0(void *arg0, void *arg1, float arg2)
 {
   int active;
-  float zero;
   int counter;
   float limit;
   float bound;
@@ -890,6 +893,7 @@ extern "C" void fn_801A61B0(void *arg0, void *arg1, float arg2)
   float value;
   float tmp;
   float scale;
+  float zero;
   if (*((int *) arg0))
   {
     active = 1;

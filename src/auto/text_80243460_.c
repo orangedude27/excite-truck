@@ -269,7 +269,7 @@ void fn_802439E8(void *arg0, s32 arg1, s32 arg2) {
 
 extern s32 loadFontTexture(s32);
 extern s32 gxGetImageArt(s32);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern s32 fn_80131234(const char *);
 #pragma push
 #pragma use_lmw_stmw off
@@ -284,7 +284,7 @@ void fn_80243A38(void *arg0) {
     *(s32 *)((u8 *)arg0 + 0x20) = fn_80232578((s32)(globalBase + 0x3C0));
     *(s32 *)((u8 *)arg0 + 0x24) = fn_802C5130((s32)(globalBase + 0x3CC));
     if (*(s32 *)((u8 *)arg0 + 0x24) == 0)
-        fn_802E30C8(globalBase + 0x3D8);
+        Abend_Log(globalBase + 0x3D8);
     fn_80243938(*(char **)((u8 *)arg0 + 0x18), *(char **)((u8 *)arg0 + 0x1C));
 
     base = (s32 *)globalBase;

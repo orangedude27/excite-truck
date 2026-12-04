@@ -13,7 +13,7 @@ extern unsigned char lbl_8055FFC4;
 extern unsigned char lbl_8055FFC5;
 extern void *memset(void *, int, unsigned long);
 extern void *writeMemCardSaveImage(void);
-extern int fn_802E30C8(const char *, ...);
+extern int Abend_Log(const char *, ...);
 extern char lbl_8034D678[];
 extern int lbl_8055D200;
 extern void *fn_801284E8(void *, int);
@@ -73,7 +73,7 @@ void fn_802E6BD8(unsigned int cookieId, unsigned int recordType, unsigned int re
     int index;
     int count;
 
-    fn_802E30C8(lbl_8034D678, fn_802E6B98(cookieId), recordType, recordSize);
+    Abend_Log(lbl_8034D678, fn_802E6B98(cookieId), recordType, recordSize);
     chunk = gChunkTable;
     index = 0;
     goto loop_check;
@@ -106,133 +106,168 @@ loop_check:
 void fn_802E6CA4(void) {}
 
 #pragma use_lmw_stmw off
-int fn_802E6CA8(void) {
-    unsigned char *allocation;
-    char *messages = lbl_8034D678;
-    int size;
-    int payloadSize;
-    unsigned char flags[10];
-    int success;
-    int readError;
-    int i;
-    int result;
-    int temp;
-    unsigned char *desc;
-    unsigned char *descIt;
-    unsigned char *dataIt;
-    unsigned char *slot;
-    unsigned char *flagIt;
-    void (*callback)(int);
-
-    size = fn_802E7130();
-    payloadSize = size - 0x20D0;
-    allocation = (unsigned char *)fn_801284E8(messages + 0x40, size);
-    memset(allocation, 0, 0x20D0);
-    memset(allocation + 0x20D0, 0, payloadSize);
-    flags[0] = 0; flags[1] = 0; flags[2] = 0; flags[3] = 0; flags[4] = 0;
-    flags[5] = 0; flags[6] = 0; flags[7] = 0; flags[8] = 0; flags[9] = 0;
-    success = 0;
-    readError = 0;
-
-    if (rmemcardReadFile((void *)lbl_8055D200, allocation, size) == 0) {
-        fn_802E30C8(messages + 0x50);
-        readError = 1;
-    } else {
-        temp = *(int *)(allocation + 0x204C);
-        if (temp != payloadSize) {
-            fn_802E30C8(messages + 0x68, temp, payloadSize);
-        } else if (*(unsigned int *)(allocation + 0x2040) != 0x4D435348 ||
-                   *(unsigned int *)(allocation + 0x2044) != 4 ||
-                   *(unsigned int *)(allocation + 0x2048) != 0x20D0 ||
-                   (unsigned int)temp != (unsigned int)payloadSize) {
-            fn_802E30C8(messages + 0x88);
-            fn_802E30C8(messages + 0xB0,
-                        *(unsigned int *)(allocation + 0x2040),
-                        *(unsigned int *)(allocation + 0x2044),
-                        *(unsigned int *)(allocation + 0x2048),
-                        *(unsigned int *)(allocation + 0x204C));
-            fn_802E30C8(messages + 0xC4, payloadSize);
-        } else {
-            result = ((unsigned int (*)(void *))fn_80132E7C)(allocation + 0x20D0);
-            if (result != *(unsigned int *)(allocation + 0x2050)) {
-                fn_802E30C8(messages + 0xD4, result);
-            } else {
-                desc = allocation + 0x2058;
-                descIt = desc;
-                dataIt = allocation + 0x20D0;
-                success = 1;
-                i = 0;
-                goto first_check;
-first_body:
-                if (fn_802E721C(*(unsigned int *)(descIt + 0),
-                                *(unsigned int *)(descIt + 4),
-                                *(int *)(descIt + 8)) < 0) success = 0;
-                descIt += 0xC;
-                i++;
-first_check:
-                if (i < *(int *)(allocation + 0x2054)) goto first_body;
-
-                if (success != 0) {
-                    descIt = desc;
-                    i = 0;
-                    goto second_check;
-second_body:
-                    result = fn_802E721C(*(unsigned int *)(descIt + 0),
-                                         *(unsigned int *)(descIt + 4),
-                                         *(int *)(descIt + 8));
-                    if (result >= 0) {
-                        (&flags[0])[result] = 1;
-                        slot = lbl_804FC8B0 + result * 0x14;
-                        callback = *(void (**)(int))(slot + 0x10);
-                        if (callback != 0) callback(0);
-                        memcpy(*(void **)(slot + 8), dataIt,
-                               *(unsigned int *)(slot + 0xC));
-                        callback = *(void (**)(int))(slot + 0x10);
-                        if (callback != 0) callback(1);
-                    } else {
-                        success = 0;
-                    }
-                    {
-                        unsigned int amount = *(unsigned int *)(descIt + 8);
-                        descIt += 0xC;
-                        i++;
-                        dataIt += amount;
-                    }
-second_check:
-                    if (i < *(int *)(allocation + 0x2054)) goto second_body;
-                }
-            }
+int fn_802E6CA8(void)
+{
+  unsigned char *allocation;
+  char *messages = lbl_8034D678;
+  int size;
+  int payloadSize;
+  unsigned char flags[10];
+  int success;
+  int readError;
+  int i;
+  int __repair_phase_i;
+  unsigned char *dataIt;
+  int result;
+  unsigned char *desc;
+  unsigned char *descIt;
+  unsigned char *slot;
+  unsigned char *flagIt;
+  void (*callback)(int);
+  size = fn_802E7130();
+  payloadSize = size - 0x20D0;
+  allocation = (unsigned char *) fn_801284E8(messages + 0x40, size);
+  memset(allocation, 0, 0x20D0);
+  memset(allocation + 0x20D0, 0, payloadSize);
+  flags[0] = 0; flags[1] = 0; flags[2] = 0; flags[3] = 0; flags[4] = 0;
+  flags[5] = 0; flags[6] = 0; flags[7] = 0; flags[8] = 0; flags[9] = 0;
+  success = 0;
+  readError = 0;
+  if (fn_802E8D8C((void *) lbl_8055D200, allocation, size) == 0)
+  {
+    Abend_Log(messages + 0x50);
+    readError = 1;
+  }
+  else
+  {
+    size = *((int *) (allocation + 0x204C));
+    if (size != payloadSize)
+    {
+      Abend_Log(messages + 0x68, size, payloadSize);
+    }
+    else
+      if (((((*((unsigned int *) (allocation + 0x2040))) != 0x4D435348) || ((*((unsigned int *) (allocation + 0x2044))) != 4)) || ((*((unsigned int *) (allocation + 0x2048))) != 0x20D0)) || (((unsigned int) size) != ((unsigned int) payloadSize)))
+    {
+      Abend_Log(messages + 0x88);
+      Abend_Log(messages + 0xB0, *((unsigned int *) (allocation + 0x2040)), *((unsigned int *) (allocation + 0x2044)), *((unsigned int *) (allocation + 0x2048)), *((unsigned int *) (allocation + 0x204C)));
+      Abend_Log(messages + 0xC4, payloadSize);
+    }
+    else
+    {
+      result = ((unsigned int (*)(void *)) fn_80132E7C)(allocation + 0x20D0);
+      if (result != (*((unsigned int *) (allocation + 0x2050))))
+      {
+        Abend_Log(messages + 0xD4, result);
+      }
+      else
+      {
+        desc = allocation + 0x2058;
+        descIt = desc;
+        dataIt = allocation + 0x20D0;
+        success = 1;
+        i = 0;
+        goto first_check;
+        first_body:
+        if (fn_802E721C(*((unsigned int *) (descIt + 0)), *((unsigned int *) (descIt + 4)), *((int *) (descIt + 8))) < 0)
+        {
+          success = 0;
         }
+
+        descIt += 0xC;
+        i++;
+        first_check:
+        if (i < (*((int *) (allocation + 0x2054))))
+        {
+          goto first_body;
+        }
+
+        if (success != 0)
+        {
+          descIt = desc;
+          i = 0;
+          goto second_check;
+          second_body:
+          __repair_phase_i = fn_802E721C(*((unsigned int *) (descIt + 0)), *((unsigned int *) (descIt + 4)), *((int *) (descIt + 8)));
+
+          if (__repair_phase_i >= 0)
+          {
+            (&flags[0])[__repair_phase_i] = 1;
+            slot = lbl_804FC8B0 + (__repair_phase_i * 0x14);
+            callback = *((void (**)(int)) (slot + 0x10));
+            if (callback != 0)
+            {
+              callback(0);
+            }
+            memcpy(*((void **) (slot + 8)), dataIt, *((unsigned int *) (slot + 0xC)));
+            callback = *((void (**)(int)) (slot + 0x10));
+            if (callback != 0)
+            {
+              callback(1);
+            }
+          }
+          else
+          {
+            success = 0;
+          }
+          {
+            unsigned int amount = *((unsigned int *) (descIt + 8));
+            i++;
+            descIt += 0xC;
+            dataIt += amount;
+          }
+          second_check:
+          if (i < (*((int *) (allocation + 0x2054))))
+          {
+            goto second_body;
+          }
+
+        }
+      }
+    }
+  }
+  fn_80128658(allocation);
+  if (success == 0)
+  {
+    int anyMissing = 0;
+    int scanCount;
+    flagIt = flags;
+    scanCount = lbl_8055FFC0;
+    while (scanCount > 0)
+    {
+      if ((*flagIt) == 0)
+      {
+        anyMissing = 1;
+      }
+      flagIt++;
+      scanCount--;
     }
 
-    fn_80128658(allocation);
-    if (success == 0) {
-        int anyMissing = 0;
-        int scanCount;
-        flagIt = flags;
-        scanCount = lbl_8055FFC0;
-        while (scanCount > 0) {
-            if (*flagIt == 0) anyMissing = 1;
-            flagIt++;
-            scanCount--;
+    if (anyMissing != 0)
+    {
+      slot = lbl_804FC8B0;
+      __repair_phase_i = 0;
+      while (__repair_phase_i < lbl_8055FFC0)
+      {
+        callback = *((void (**)(int)) (slot + 0x10));
+        if (callback != 0)
+        {
+          callback(2);
         }
-        if (anyMissing != 0) {
-            slot = lbl_804FC8B0;
-            i = 0;
-            while (i < lbl_8055FFC0) {
-                callback = *(void (**)(int))(slot + 0x10);
-                if (callback != 0) callback(2);
-                slot += 0x14;
-                i++;
-            }
-        }
-        if (readError == 0) {
-            fn_802E30C8(messages + 0xF8);
-        } else {
-            writeMemCardSaveImage();
-        }
+        slot += 0x14;
+        __repair_phase_i++;
+      }
+
     }
-    return 0;
+    if (readError == 0)
+    {
+      Abend_Log(messages + 0xF8);
+    }
+    else
+    {
+      fn_802E6FBC();
+    }
+  }
+  return 0;
 }
 extern char lbl_8034D6B8[];
 extern char lbl_8034D784[];
@@ -285,7 +320,7 @@ loop_check:
         goto loop_body;
     *(unsigned int *)(saveImage + 0x2050) =
         fn_80132E7C(saveImage + 0x20D0, *(unsigned int *)(saveImage + 0x204C));
-    fn_802E30C8(lbl_8034D784, (imageSize + 0x1FFF) / 0x2000, imageSize);
+    Abend_Log(lbl_8034D784, (imageSize + 0x1FFF) / 0x2000, imageSize);
     writeResult = fn_802E967C(lbl_8055D200, saveImage, imageSize);
     fn_80128658(saveImage);
     return writeResult;
@@ -331,7 +366,7 @@ int fn_802E7130(void) {
     while (chunkCount > 0) {
         if (*(unsigned int *)chunkEntry == chunkId) {
             if (*(unsigned int *)(chunkEntry + 4) != chunkFormat || *(int *)(chunkEntry + 0xC) != chunkSize) {
-                fn_802E30C8((const char *)lbl_8034D7B0, chunkId);
+                Abend_Log((const char *)lbl_8034D7B0, chunkId);
                 return -1;
             }
             return chunkIndex;

@@ -90,7 +90,7 @@ extern s32 fn_80019B78(void);
 #pragma scheduling invalid_target
 extern s32 fn_8012850C(s32, void *);
 extern s32 fn_80137C74(void);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern char lbl_80332E94[], lbl_80332EA0[];
 #pragma use_lmw_stmw off
 #pragma inline off(fn_8018FC38)
@@ -216,7 +216,7 @@ void fn_8018FC38(void) {
         slot++;
         i++;
     }
-    fn_802E30C8(lbl_80332EA0, ((u32)(playerCount * 0x8CA0) >> 7) & 0x3FFFFF);
+    Abend_Log(lbl_80332EA0, ((u32)(playerCount * 0x8CA0) >> 7) & 0x3FFFFF);
 }
 #pragma use_lmw_stmw reset
 void fn_8018FCC4(void) {

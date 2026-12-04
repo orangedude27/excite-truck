@@ -9,7 +9,7 @@ extern int lbl_8055ED80;
 extern unsigned char lbl_8055ED84;
 extern "C" void *fn_80207990(void *, void *);
 extern "C" void fn_8020A368(void);
-extern "C" void fn_802E30C8(const char *, ...);
+extern "C" void Abend_Log(const char *, ...);
 extern char lbl_8033BC50[];
 extern char lbl_8033BC68[];
 extern int lbl_8055D430;
@@ -107,7 +107,7 @@ extern "C" int fn_802062E8(void) {
     initSoundMixer(lbl_8055ED84 == 0);
     GetSelectedMixerDevice();
     mixerName = ((Service *)GetMixerDevice())->f1();
-    fn_802E30C8(lbl_8033BC50, mixerName); /* "using sound mixer %s" */
+    Abend_Log(lbl_8033BC50, mixerName); /* "using sound mixer %s" */
     soundManager = (void *)fn_801284F8(0x118, lbl_8033BC68); /* "SoundManager" */
     if (soundManager != 0) {
         GetSelectedMixerDevice();
@@ -724,19 +724,16 @@ extern "C" void fn_80206EE4(void *arg0, void *arg1, int arg2) {
         virtual void p0(); virtual void p1();
         virtual void upd(void*, int);
     };
-    unsigned char *obj;
-    unsigned char *p;
-    int count;
-    obj = (unsigned char *)arg0;
-    p = (unsigned char *)arg1;
-    count = arg2;
+    unsigned char *obj = (unsigned char *)arg0;
+    unsigned char *p = (unsigned char *)arg1;
+    int count = arg2;
     if (obj[0x64] == 0) return;
     if ((*(Hnd **)(obj + 0xC))->r38() != 0) {
         fn_80206B14(arg0, (int)arg1, arg2);
         (*(Hnd **)(obj + 0xC))->f54(*(int *)(obj + 0x70), *(int *)(obj + 0x74));
         return;
     }
-    ((Obj *)arg0)->upd(arg1, arg2);
+    ((Obj *)arg0)->upd(p, count);
     (*(Hnd **)(obj + 0xC))->s34(*(float *)(obj + 0x68));
     if (obj[0x19] == 0) return;
     float f31, f30, f29, f28, f27, f26, f25, inv, f23;
@@ -765,8 +762,8 @@ extern "C" void fn_80206EE4(void *arg0, void *arg1, int arg2) {
         float mag = PSVECMag(vec);
         if (mag > f29) {
             inv = f30 / mag;
-            vec[0] *= inv;
             float *dotp = *(float **)(p + 4);
+            vec[0] *= inv;
             vec[1] *= inv; vec[2] *= inv;
             f28 += inv;
             float d1 = PSVECDotProduct(vec, dotp);
@@ -1037,12 +1034,12 @@ extern int lbl_8055ED94;
 extern char lbl_8033BD58[];
 extern "C" void fn_80206B14(void *, int, int);
 extern "C" void *fn_802072E4(void *, int, int);
-extern "C" void fn_802E30C8(const char *, ...);
+extern "C" void Abend_Log(const char *, ...);
 extern int lbl_8055ED94;
-extern "C" void fn_802E30C8(const char *, ...);
+extern "C" void Abend_Log(const char *, ...);
 // Reports a sound "grab failed" error, logging the sound name with an incrementing counter.
 // Keep the format label array-typed so MWCC emits the original lis/addi address load.
 extern "C" void fn_80207938(int soundName) {
-    fn_802E30C8(lbl_8033BD58, ++lbl_8055ED94, soundName);
+    Abend_Log(lbl_8033BD58, ++lbl_8055ED94, soundName);
 }
 

@@ -1572,7 +1572,7 @@ extern "C" void *fn_801F981C(void *object, s32 flags) {
        initialize a parameter record, then reject disallowed types (+0x2A0),
        types whose difficulty level differs from the current one (+0x2E0) or
        "Star" (+0x318), otherwise register the object. */
-    extern void fn_802E30C8(const char *, ...);
+    extern void Abend_Log(const char *, ...);
     extern s32 fn_80204CF0(void);
     extern int strcmp(const char *, const char *);
     extern u8 lbl_8055EC42;
@@ -1589,9 +1589,9 @@ extern "C" void *fn_801F981C(void *object, s32 flags) {
         Abend_Panic(logBase + 0x2A0, typeDef);
     }
     if (*(s32 *)(params + 0x38) != fn_80204CF0()) {
-        fn_802E30C8(logBase + 0x2E0, dynoName);
+        Abend_Log(logBase + 0x2E0, dynoName);
     } else if (lbl_8055EC42 != 0 && strcmp(dynoName, (const char *)lbl_8055B37C) == 0) {
-        fn_802E30C8(logBase + 0x318, dynoName);
+        Abend_Log(logBase + 0x318, dynoName);
     } else {
         ((void (*)(void *, void *, u32))fn_801F973C)(typeDef, params, (u32)flags);
     }

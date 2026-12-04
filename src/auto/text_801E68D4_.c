@@ -292,7 +292,7 @@ extern char lbl_80339B48[];
 extern void fn_8012EE80(s32);
 extern s32 fn_8012EE78(s32);
 extern s32 fn_8012EFB0(s32, void *, s32);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern double fn_8002F234(double);
 
 #define NORM(v) (((float)(u32)(v) - lbl_80562D78) / lbl_80562D80)
@@ -399,7 +399,7 @@ void fn_801E6E9C(AnimPlayer *obj, float dt) {
                     raw.hi = src[0];
                 } else if (fn_8012EFB0(obj->stream, &raw, 8) == 0) {
                     if (lbl_8055EAD0 == 0) {
-                        fn_802E30C8(lbl_80339B48, obj->frame, fn_8012EE78(obj->stream));
+                        Abend_Log(lbl_80339B48, obj->frame, fn_8012EE78(obj->stream));
                     }
                     lbl_8055EAD0 = lbl_8055EAD0 + 1;
                     if (lbl_8055EAD0 > 200) {

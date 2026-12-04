@@ -1147,28 +1147,53 @@ void fn_801ABFF8(void *self, int **event) {
 #pragma processor 750
 #pragma scheduling 750
 #pragma use_lmw_stmw off
-void fn_801AC0A0(void *arg0, const float *arg1, const float *arg2, int arg3, int arg4) {
- extern float lbl_805624E8;
- extern int lbl_803357F0[];
- extern void fn_8017D2C8(void *, void *, void *, int, int);
- struct { void *v; float a[3], b[3]; int c,d; } event;
- float value, scale, squared;
- float z2,y2,x2,z,y,x;
- if(arg3>=100 && *((unsigned char *)arg0+0x220)==0) {
- value=*(float *)((char *)arg0+0xD4);
- scale=lbl_805624E8 * value;
- squared=scale*scale;
- if(PSVECDotProduct((Vec *)arg1,(Vec *)arg1)>squared) {
- x=arg1[0]; y=arg1[1]; z=arg1[2];
- x2=arg2[0]; y2=arg2[1]; z2=arg2[2];
- event.v=lbl_803357F0;
- event.a[0]=x; event.a[1]=y; event.a[2]=z;
- event.b[0]=x2; event.b[1]=y2; event.b[2]=z2;
- event.c=arg3; event.d=arg4;
- ((void (*)(void *, void *))fn_801ABFF8)(arg0,&event);
- }
- }
- fn_8017D2C8(arg0,(void *)arg1,(void *)arg2,arg3,0);
+void fn_801AC0A0(void *arg0, const float *arg1, const float *arg2, int arg3, int arg4)
+{
+  extern float lbl_805624E8;
+  extern int lbl_803357F0[];
+  extern void fn_8017D2C8(void *, void *, void *, int, int);
+  struct 
+  {
+    void *v;
+    float a[3];
+    float b[3];
+    int c;
+    int d;
+  } event;
+  float value;
+  float scale;
+  float squared;
+  float z2;
+  float y2;
+  register float x2;
+  float z;
+  float x;
+  if ((arg3 >= 100) && ((*(((unsigned char *) arg0) + 0x220)) == 0))
+  {
+    value = *((float *) (((char *) arg0) + 0xD4));
+    scale = lbl_805624E8 * value;
+    squared = scale * scale;
+    if (PSVECDotProduct((Vec *) arg1, (Vec *) arg1) > squared)
+    {
+      x = arg1[0];
+      z = arg1[1];
+      z = arg1[2];
+      x2 = arg2[0];
+      ;
+      z2 = arg2[2];
+      event.v = lbl_803357F0;
+      event.a[1] = z;
+      event.a[0] = x;
+      event.b[0] = x2;
+      event.b[2] = z2;
+      event.a[2] = z;
+      event.b[1] = arg2[1];
+      event.c = arg3;
+      event.d = arg4;
+      ((void (*)(void *, void *)) fn_801ABFF8)(arg0, &event);
+    }
+  }
+  fn_8017D2C8(arg0, (void *) arg1, (void *) arg2, arg3, 0);
 }
 #pragma pop
 
@@ -1305,7 +1330,7 @@ void **fn_801AC3AC(void **obj, int shouldFree) {
     return obj;
 }
 
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 #pragma scheduling invalid_target
 void fn_801AC454(void *self, void *config) {
     extern float lbl_805624EC;
@@ -1333,7 +1358,7 @@ void fn_801AC454(void *self, void *config) {
         if (PSVECSquareDistance((const Vec *)((char *)candidatePole + 0x60),
                                 (const Vec *)((char *)self + 0x60)) < lbl_805624EC) {
             *(void **)((char *)self + 0x23C) = candidatePole;
-            fn_802E30C8(lbl_80335728, candidatePole);
+            Abend_Log(lbl_80335728, candidatePole);
         }
     }
 }
@@ -1812,7 +1837,6 @@ void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 f
     Vec delta;
     f32 z, y, x;
     f32 distance;
-    f32 *out = (f32 *)((char *)arg0 + 0x28);
     fn_8017AB84(*(void **)((char *)arg0 + 0x34), &sp20, arg1);
     if (arg2 != 0) {
         fn_8017AB84(arg2, &sp14, arg3);
@@ -1828,9 +1852,9 @@ void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 f
     delta.y = sp14.y - sp20.y;
     delta.z = sp14.z - sp20.z;
     distance = PSVECMag(&delta);
-    *out = distance;
+    *(f32 *)((char *)arg0 + 0x28) = distance;
     fn_801AD0E0(arg0, arg3, arg2, arg1, farg1, farg0);
-    *out = distance;
+    *(f32 *)((char *)arg0 + 0x28) = distance;
 }
 
 /* Measure a spring and apply it.  Both ends are brought into the world: the

@@ -247,7 +247,7 @@ void fn_802CEA34(void) {
  * inset, then scroll the picture by nudging two screen-rectangle offsets. */
 void fn_802CEAC4(void) {
     extern int VIGetTvFormat(void), ConfigGetProgressiveMode(void), fn_8005AD9C(void);
-    extern void fn_802E30C8(const char *, ...);
+    extern void Abend_Log(const char *, ...);
     extern void GXDrawCylinder(void *, void *, int, int);
     extern char lbl_8034BD18[], lbl_803038D8[], lbl_80303914[], lbl_80303950[], lbl_8030398C[], lbl_803039C8[];
     extern void *gCurrentRenderMode;
@@ -257,23 +257,23 @@ void fn_802CEAC4(void) {
     switch (tvFormat) {
     case 0:
         if (ConfigGetProgressiveMode() == 0 || fn_8005AD9C() == 0) {
-            fn_802E30C8(strBase + 0xA0);
+            Abend_Log(strBase + 0xA0);
             gCurrentRenderMode = lbl_803038D8;
         } else {
-            fn_802E30C8(strBase + 0xB0);
+            Abend_Log(strBase + 0xB0);
             gCurrentRenderMode = lbl_80303914;
         }
         break;
     case 1:
-        fn_802E30C8(strBase + 0xC0);
+        Abend_Log(strBase + 0xC0);
         gCurrentRenderMode = lbl_8030398C;
         break;
     case 5:
-        fn_802E30C8(strBase + 0xCC);
+        Abend_Log(strBase + 0xCC);
         gCurrentRenderMode = lbl_803039C8;
         break;
     case 2:
-        fn_802E30C8(strBase + 0xE0);
+        Abend_Log(strBase + 0xE0);
         gCurrentRenderMode = lbl_80303950;
         break;
     default:
@@ -641,7 +641,7 @@ void fn_802CF600(void) {
     extern void fn_800591AC(int), fn_80127C90(void (*)(void), void *);
     extern void GXGetLightDir(void (*)(unsigned int)), GXLoadLightObjIndx(void (*)(void));
     extern int VIConfigure(void *), VISetBlack(int), VIFlush(void);
-    extern void fn_802E30C8(const char *, ...);
+    extern void Abend_Log(const char *, ...);
     char *base = lbl_8034BD18;
     int zero = 0;
     int negative;
@@ -676,12 +676,12 @@ void fn_802CF600(void) {
     drVertexFormatCacheInit();
     fn_802CF850();
     fn_80127468();
-    fn_802E30C8(base + 0x2C8);
+    Abend_Log(base + 0x2C8);
     fn_802D0BD8();
-    fn_802E30C8(base + 0x2E0);
+    Abend_Log(base + 0x2E0);
     fn_80127468();
     HomeMenu_endFrame();
-    fn_802E30C8(base + 0x2FC);
+    Abend_Log(base + 0x2FC);
     fn_80127468();
     gxRegisterResetCallback();
     fn_802DACD4();
@@ -940,7 +940,7 @@ void fn_802CFBA8(void) {
     extern void monitorDvdDriveAndPower(void);
     extern void fn_80127D58(void (*)(void));
     extern void fn_800591AC(int);
-    extern void fn_802E30C8(const char *, ...);
+    extern void Abend_Log(const char *, ...);
     extern void fn_802DD5F4(void);
     extern void ZQueryPool_AssertAllReleased(void);
     extern void drVertexFormatCacheShutdown(void);
@@ -955,7 +955,7 @@ void fn_802CFBA8(void) {
     fn_80127D58(monitorDvdDriveAndPower);          /* remove the draw-sync alarm */
     fn_802D9C4C();                     /* AIRegisterDMACallback(0) */
     fn_800591AC(0);                    /* VISetPreRetraceCallback(0) */
-    fn_802E30C8(lbl_8034C038, GX_DYNAMIC_HIGH_WATER);   /* "gx: max dynamic data used = %d" */
+    Abend_Log(lbl_8034C038, GX_DYNAMIC_HIGH_WATER);   /* "gx: max dynamic data used = %d" */
     fn_802DD5F4();                     /* free the cached texture object */
     ZQueryPool_AssertAllReleased();                     /* report visibility tests still in use */
     drVertexFormatCacheShutdown();                     /* free the vertex-format display list; log the ymorph total */
@@ -1516,13 +1516,13 @@ void fn_802D07E4(char* arg0, int arg1) {
     extern unsigned char lbl_804C9830[];
     extern int gXfbBlock[];
     extern char lbl_8034C0EC[], lbl_8034C108[];
-    extern void fn_802E30C8(const char*, ...);
+    extern void Abend_Log(const char*, ...);
     unsigned char *src = (unsigned char *)arg0;
     register unsigned char c;
     register int count;
     register unsigned char *dst;
     if ((int)tileCaptureIndex >= 0) {
-        fn_802E30C8(lbl_8034C0EC);
+        Abend_Log(lbl_8034C0EC);
         tileCaptureIndex = gTileGridWidth * gTileGridHeight;
         return;
     }
@@ -1550,7 +1550,7 @@ done:
         register const char *fmt = lbl_8034C108;
         register int *base = gXfbBlock;
         register int v = gTileGridWidth;
-        fn_802E30C8(fmt, v * base[2], gTileGridHeight * base[3], base, v);
+        Abend_Log(fmt, v * base[2], gTileGridHeight * base[3], base, v);
         tileCaptureIndex = 0;
     }
 }
@@ -1572,7 +1572,7 @@ extern unsigned char lbl_804C9830[];
 void fn_802D0914(int, short, short);
 void fn_802D09E4(void);
 int KERNEL_GetTimeMs(void);
-void fn_802E30C8(const char *, ...);
+void Abend_Log(const char *, ...);
 void closeFileHandle(int *);
 int FileOpenSecondary(unsigned char *);
 /* Configure the tiled offscreen-render grid: set its column count, row count and mode flag. */
@@ -1693,13 +1693,13 @@ void fn_802D09E8(void)
       lbl_8055D10C = r;
       if (r == (-1))
       {
-        fn_802E30C8(base + 0x428, lbl_804C9830);
+        Abend_Log(base + 0x428, lbl_804C9830);
         lbl_8055FD90 = 0;
         tileCaptureIndex = -1;
         return;
       }
       lbl_8055FDC4 = KERNEL_GetTimeMs();
-      fn_802E30C8(base + 0x43C, lbl_804C9830);
+      Abend_Log(base + 0x43C, lbl_804C9830);
       if (gTileGridMode == 0)
       {
         ((void (*)(int, int, int)) fn_802D0914)(lbl_8055D10C, gXfbBlock[2] * gTileGridWidth, gXfbBlock[3] * gTileGridHeight);
@@ -1709,7 +1709,7 @@ void fn_802D09E8(void)
     {
       rem = ((long) tileCaptureIndex) % gTileGridWidth;
       div = ((long) tileCaptureIndex) / gTileGridWidth;
-      fn_802E30C8(base + 0x458, (char *) (tileCaptureIndex + 1));
+      Abend_Log(base + 0x458, (char *) (tileCaptureIndex + 1));
       ((void (*)(int, int, int, int, int, int)) fn_802D0910)(lbl_8055D10C, gXfbBlock[2] * rem, gXfbBlock[3] * div, gXfbBlock[2] * gTileGridWidth, gXfbBlock[3] * gTileGridHeight, gXfbBlock[2]);
       tileCaptureIndex++;
     }
@@ -1722,7 +1722,7 @@ void fn_802D09E8(void)
       val = KERNEL_GetTimeMs();
       cvt.w[0] = 0x43300000;
       cvt.w[1] = ((unsigned int) (val - lbl_8055FDC4)) ^ 0x80000000U;
-      fn_802E30C8(base + 0x468, lbl_804C9830, lbl_8055FDC4, lbl_80564F80 * (cvt.d - lbl_80564FB0));
+      Abend_Log(base + 0x468, lbl_804C9830, lbl_8055FDC4, lbl_80564F80 * (cvt.d - lbl_80564FB0));
     }
   }
 }

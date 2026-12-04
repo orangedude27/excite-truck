@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int sprintf(char *, const char *, ...);
-extern int fn_802E30C8(const char *, ...);
+extern int Abend_Log(const char *, ...);
 int fn_80128668();
 int releaseValueFile();
 int fn_80128658(int);
@@ -44,11 +44,11 @@ extern "C" int fn_8013990C(void *arg0) {
 
     if (slotIndex > 0x400) {
         char *name = namedObject->getName();
-        fn_802E30C8(lbl_8032BFD8, 0x400, name, slotIndex);
+        Abend_Log(lbl_8032BFD8, 0x400, name, slotIndex);
     }
     if (exists != 0) {
         char *name = namedObject->getName();
-        fn_802E30C8(lbl_8032C018, name);
+        Abend_Log(lbl_8032C018, name);
     }
     return slotIndex;
 }
@@ -95,13 +95,13 @@ extern "C" void *readNumberedIntPairs(void *namedObject) {
                 writePair += 2;
                 pairCount++;
             } else {
-                fn_802E30C8(lbl_8032C064, obj->getName(), valueText);
+                Abend_Log(lbl_8032C064, obj->getName(), valueText);
                 break;
             }
         }
     } while (valueText != 0);
     if (pairCount < 3) {
-        fn_802E30C8(lbl_8032C090, obj->getName(), *(int *)result);
+        Abend_Log(lbl_8032C090, obj->getName(), *(int *)result);
         pairCount = 0;
     }
     {
@@ -175,7 +175,7 @@ int fn_80139B70(int arg0, float arg1, float arg2) {
 
 extern float lbl_80561414;
 #pragma scheduling invalid_target
-unsigned long long fn_80139C5C(void *arg0) {
+unsigned long long fn_80139C5C(const void *arg0) {
     register float *point = (float *)((char *)arg0 + 0x10);
     register int count = *(int *)arg0;
     float b[4];
@@ -359,7 +359,7 @@ void fn_8013A074(void) {
     gResourcePath = 0;
 }
 
-extern int fn_802E30C8(const char *, ...);
+extern int Abend_Log(const char *, ...);
 extern __declspec(section ".sdata") int lbl_8055E138;
 extern __declspec(section ".sdata") int lbl_8055E13C;
 extern const char lbl_8032C0F0[];
@@ -398,7 +398,7 @@ extern "C" int *fn_8013A0B0(int *outValue, int context, char *name) {
         if (((Dispatch *)lbl_8055E138)->f2(name) != 0) {
             *outValue = ((Dispatch *)lbl_8055E138)->f0(name);
         } else {
-            fn_802E30C8(lbl_8032C0F0, context, name, &lbl_8042F7C0);
+            Abend_Log(lbl_8032C0F0, context, name, &lbl_8042F7C0);
         }
     }
     if (*outValue == 0)

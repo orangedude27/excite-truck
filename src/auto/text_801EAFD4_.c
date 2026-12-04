@@ -159,7 +159,7 @@ extern "C" void fn_801EB13C(void *, s32);
 extern "C" s32 fn_801EB0F0(s32);
 extern "C" s32 fn_801EB110(void *);
 extern "C" void Abend_Panic(const char *, ...);
-extern "C" void fn_802E30C8(const char *, ...);
+extern "C" void Abend_Log(const char *, ...);
 extern "C" char lbl_80339F7C[];
 extern "C" char lbl_80339FA0[];
 #pragma cplusplus on
@@ -183,7 +183,9 @@ extern "C" void fn_801EB2D4(s32 arg0, register s32 arg1) {
     u8 bb4;
     register s32 nt6;
     while (var_r28 != 0) {
-        temp_r5 = var_r28[0];
+        u8 temp;
+        temp = var_r28[0];
+        temp_r5 = temp;
         var_r28[0] = var_r28[3];
         var_r28[3] = temp_r5;
         temp_r5 = var_r28[1];
@@ -305,7 +307,7 @@ extern "C" void fn_801EB2D4(s32 arg0, register s32 arg1) {
                     struct Dummy { virtual void f0(); virtual void f1(void *); };
                     ((Dummy *)temp_obj)->f1(temp_r27);
                 } else {
-                    fn_802E30C8(lbl_80339F7C, *(s32 *)(temp_r27 + 0x10));
+                    Abend_Log(lbl_80339F7C, *(s32 *)(temp_r27 + 0x10));
                     *(s32 *)(temp_r27 + 0x10) = var_r24;
                 }
             }

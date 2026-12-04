@@ -500,12 +500,12 @@ void fn_8027D96C(int event) {
   extern char lbl_804B2FD8[];
   extern int memset(void *, int, unsigned int);
   extern char lbl_80347DF8[];
-  extern void fn_802E30C8(char *, ...);
+  extern void Abend_Log(char *, ...);
 /* Handles a per-slot career/path event; for event 0 logs the cleared slot and zeroes its 8-byte state entry. */
 void fn_8027D9A4(int slotIndex, int event) {
     switch (event) {
     case 0:
-        fn_802E30C8(lbl_80347DF8, slotIndex);
+        Abend_Log(lbl_80347DF8, slotIndex);
         memset(lbl_804B2FD8 + slotIndex * 8, 0, 8);
         break;
     default:
@@ -565,75 +565,94 @@ void fn_8027DAF4(void) {
 }
 
 #pragma use_lmw_stmw off
-void *fn_8027DB40(int arg0) {
-    int flagA, bit1, bit2;
-    int i;
-    int cnt;
-    int limit;
-    int filtered;
-    int bit1Zero;
-    Ent_8027DB40 *e;
-    int *info;
-    Obj_8027DB40 *obj;
-    int b, c;
+void *fn_8027DB40(int arg0)
+{
+  int flagA;
+  int bit2;
+  int i;
+  int cnt;
+  int limit;
+  int filtered;
+  int bit1;
+  int bit1Zero;
+  Ent_8027DB40 *e;
+  int *info;
+  Obj_8027DB40 *obj;
+  int b;
+  int c;
+  int temp;
+  temp = arg0 & 1;
+  flagA = temp;
+  bit1 = (arg0 >> 1) & 1;
+  bit2 = (arg0 >> 2) & 1;
+  if (fn_80019714() != 0)
+  {
+    flagA = 1;
+  }
+  limit = fn_80018FB4();
+  filtered = 0;
+  if ((flagA == 0) && (((int (*)(int)) fn_8027DE68)(0) == 0))
+  {
+    filtered = 1;
+  }
+  cnt = 0;
+  for (i = 0; i < fn_80019088(); i++)
+  {
+    e = fn_80019054(i);
+    if ((((((filtered & 0xFF) == 0) || (e->val <= limit)) && (e != 0)) && (stricmp(e->name, lbl_8055C794) == 0)) && (fn_80016604(e->id) > 0))
+    {
+      cnt++;
+    }
+  }
 
-    flagA = arg0 & 1;
-    bit1 = (arg0 >> 1) & 1;
-    bit2 = (arg0 >> 2) & 1;
-    if (fn_80019714() != 0) {
-        flagA = 1;
+  if (fn_800194CC() != 0)
+  {
+    cnt++;
+  }
+  if (fn_80019604() != 0)
+  {
+    cnt++;
+  }
+  obj = (0, (Obj_8027DB40 *) fn_8025007C(cnt));
+  bit1Zero = !bit1;
+  for (i = 0; i < fn_80019088(); i++)
+  {
+    e = fn_80019054(i);
+    if (((((filtered == 0) || (e->val <= limit)) && (e != 0)) && (stricmp(e->name, lbl_8055C794) == 0)) && (fn_80016604(e->id) > 0))
+    {
+      info = fn_8001668C(e->id, 0);
+      bit1 = 1;
+      if ((flagA == 0) && (fn_80018FA8(e->id) == 0))
+      {
+        bit1 = 0;
+      }
+      b = 0;
+      if ((!(info[0xA0 / 4] & 2)) && (info[8 / 4] != info[4 / 4]))
+      {
+        b = 1;
+      }
+      if ((bit1 == 0) && (bit2 != 0))
+      {
+        continue;
+      }
+      c = 0;
+      if ((b != 0) && ((flagA != 0) || ((bit1Zero != 0) && (fn_80019144(e->id) != 0))))
+      {
+        c = 1;
+      }
+      obj->vt->add(obj, e->id, bit1, c);
     }
-    limit = fn_80018FB4();
-    filtered = 0;
-    if (flagA == 0 && ((int (*)(int))fn_8027DE68)(0) == 0) {
-        filtered = 1;
-    }
-    cnt = 0;
-    for (i = 0; i < fn_80019088(); i++) {
-        e = fn_80019054(i);
-        if ((filtered == 0 || e->val <= limit) && e != 0 && stricmp(e->name, lbl_8055C794) == 0
-            && fn_80016604(e->id) > 0) {
-            cnt++;
-        }
-    }
-    if (fn_800194CC() != 0) {
-        cnt++;
-    }
-    if (fn_80019604() != 0) {
-        cnt++;
-    }
-    obj = (Obj_8027DB40 *)fn_8025007C(cnt);
-    bit1Zero = (!bit1);
-    for (i = 0; i < fn_80019088(); i++) {
-        e = fn_80019054(i);
-        if ((filtered == 0 || e->val <= limit) && e != 0 && stricmp(e->name, lbl_8055C794) == 0
-            && fn_80016604(e->id) > 0) {
-            info = fn_8001668C(e->id, 0);
-            bit1 = 1;
-            if (flagA == 0 && fn_80018FA8(e->id) == 0) {
-                bit1 = 0;
-            }
-            b = 0;
-            if (!(info[0xA0 / 4] & 2) && info[8 / 4] != info[4 / 4]) {
-                b = 1;
-            }
-            if (bit1 == 0 && bit2 != 0) {
-                continue;
-            }
-            c = 0;
-            if (b != 0 && (flagA != 0 || (bit1Zero != 0 && fn_80019144(e->id) != 0))) {
-                c = 1;
-            }
-            obj->vt->add(obj, e->id, bit1, c);
-        }
-    }
-    if (fn_800194CC() != 0) {
-        obj->vt->add(obj, fn_80019534(), 1, 0);
-    }
-    if (fn_80019604() != 0) {
-        obj->vt->add(obj, fn_80019664(), 1, 0);
-    }
-    return obj;
+  }
+
+  if (fn_800194CC() != 0)
+  {
+    obj->vt->add(obj, fn_80019534(), 1, 0);
+  }
+  if (fn_80019604() != 0)
+  {
+    obj->vt->add(obj, fn_80019664(), 1, 0);
+  }
+  return obj;
 }
 /* Runs fn_8027E0C8's task under "career" mode: switches the current game mode
  * to career (loading it if a different one is active), invokes the task with
@@ -841,189 +860,219 @@ extern void fn_8025A204(void);
 extern void fn_8001EFBC(void);
 extern void fn_802E7128(void);
 #pragma dont_inline on
-void fn_8027E0C8(void *arg0, int arg1) {
-    int chain28b;
-    int chain20;
-    int chain48;
-    int chain40;
-    int info;
-    int idx16;
-    int i17;
-    int bab1;
-    void *list;
-    int v22;
-    int v21;
-    int v20;
-    int v19;
-    int flag18;
-    int a194CC;
-    void *item;
-    int idx14;
-    int spE8;
-    unsigned char buf[0xB0];
-    unsigned char frame[0x14];
-    int z[3];
-    int key;
-    int sp10;
-    int spC;
-    void *cb;
-    int sel;
-    int a19604;
-    void *sub;
-    int flag29;
-    int cnt30;
-    void *obj29;
-    int diff;
-    int a19604new;
-    void *t0;
-    void *t1;
-    int chain28_1;
-    int chain28_2;
-    int flagCheck;
-    int a19604old;
-    int tmpFlag;
-    int tmp20;
-    int flagSecond;
-    int j16;
-
-    cb = arg0;
-    key = -1;
-    spE8 = *(int *)((char *)fn_80016464(0) + 4);
-    sp10 = *(int *)((char *)fn_80016510(*(void **)((char *)fn_80016464(0) + 0x4C)) + 4);
-    spC = *(int *)((char *)fn_80016464(0) + 0x50);
-    list = ((void *(*)(int))cb)(arg1);
-    fn_802840F4();
+void fn_8027E0C8(void *arg0, int arg1)
+{
+  int chain28b;
+  int chain20;
+  int chain48;
+  int chain40;
+  int info;
+  int bab1;
+int __repair_phase_bab1;
+  void *list;
+  int v22;
+  int v21;
+  
+  int v20;
+  int v19;
+  int flag18;
+  int a194CC;
+  void *item;
+  int idx14;
+  int spE8;
+  unsigned char buf[0xB0];
+  unsigned char frame[0x14];
+  int z[3];
+  int key;
+  int sp10;
+  int spC;
+  void *cb;
+  int sel;
+  int a19604;
+  void *sub;
+  int flag29;
+  int cnt30;
+  void *obj29;
+  int diff;
+  int a19604new;
+  void *t0;
+  void *t1;
+  int chain28_1;
+  int chain28_2;
+  int flagCheck;
+  int a19604old;
+  int tmpFlag;
+  int tmp20;
+  int flagSecond;
+  int j16;
+  cb = arg0;
+  key = -1;
+  spE8 = *((int *) (((char *) fn_80016464(0)) + 4));
+  sp10 = *((int *) (((char *) fn_80016510(*((void **) (((char *) fn_80016464(0)) + 0x4C)))) + 4));
+  spC = *((int *) (((char *) fn_80016464(0)) + 0x50));
+  list = ((void *(*)(int)) cb)(arg1);
+  fn_802840F4();
+  memset(frame, 0, 0x14);
+  while (fn_802840FC(&key, list, frame) != 0)
+  {
     memset(frame, 0, 0x14);
-    while (fn_802840FC(&key, list, frame) != 0) {
-        memset(frame, 0, 0x14);
-        if (((int (*)(int *, int *, int, int))fn_8027DEDC)(&sp10, &spC, *(int *)((char *)fn_8001285C(key) + 4), arg1) != 0) {
-            idx14 = -1;
-            idx16 = -1;
-            v22 = 0;
-            v21 = 0;
-            v20 = 0;
-            v19 = 0;
-            flag18 = 1;
-            for (i17 = 0; i17 < ((int (*)(void *))*(void **)((char *)*(void **)list + 0xC))(list); i17++) {
-                item = ((void *(*)(void *, int))*(void **)((char *)*(void **)list + 0x10))(list, i17);
-                bab1 = ((int (*)(void *))*(void **)((char *)*(void **)item + 0x20))(item);
-                flag18 = (flag18 != 0 && bab1 != 0) ? 1 : 0;
-                for (a19604 = 0; a19604 < ((int (*)(void *))*(void **)((char *)*(void **)item + 0x18))(item); a19604++) {
-                    sub = ((void *(*)(void *, int))*(void **)((char *)*(void **)item + 0x1C))(item, a19604);
-                    if (key == ((int (*)(void *))*(void **)((char *)*(void **)sub + 0x20))(sub)) {
-                        idx14 = i17;
-                        idx16 = a19604;
-                        v22 = ((int (*)(void *))*(void **)((char *)*(void **)sub + 0x40))(sub);
-                        v21 = ((int (*)(void *))*(void **)((char *)*(void **)sub + 0x48))(sub);
-                        v20 = bab1;
-                        v19 = ((int (*)(void *))*(void **)((char *)*(void **)item + 0x28))(item);
-                    }
-                }
-            }
-            t0 = ((void *(*)(void *, int))*(void **)((char *)*(void **)list + 0x10))(list, idx14);
-            t1 = ((void *(*)(void *, int))*(void **)((char *)*(void **)t0 + 0x1C))(t0, idx16);
-            chain28_1 = ((int (*)(void *))*(void **)((char *)*(void **)t1 + 0x28))(t1);
-            bab1 = fn_8027BAB8(list);
-            info = (int)fn_80016544(sp10);
-            flag29 = 0;
-            flagCheck = !(*(int *)((char *)info + 0xA0) & 2);
-            if (flagCheck != 0 && fn_80019144(info + 0x2C) != 0) {
-                flag29 = 1;
-            }
-            a194CC = fn_800194CC();
-            a19604old = fn_80019604();
-            fn_802840F8();
-            fn_80016970(0, spE8, sp10, spC);
-            fn_8000DA10();
-            ((void (*)(int, int))fn_800169F8)(((int (*)(void))fn_8000DB34)(), 0);
-            ((void (*)(int, int))fn_80137C84)(((int (*)(void))fn_802E4A10)(), 0);
-            fn_8001FD4C(((int (*)(int))fn_8027DE68)(0) == 0);
-            t0 = ((void *(*)(void *, int))*(void **)((char *)*(void **)list + 0x10))(list, idx14);
-            if (((int (*)(void *))*(void **)((char *)*(void **)t0 + 0x20))(t0) != 0) {
-                sel = 0;
-            } else {
-                t0 = ((void *(*)(void *, int))*(void **)((char *)*(void **)list + 0x10))(list, idx14);
-                t1 = ((void *(*)(void *, int))*(void **)((char *)*(void **)t0 + 0x1C))(t0, idx16);
-                sel = ((int (*)(void *))*(void **)((char *)*(void **)t1 + 0x38))(t1);
-            }
-            lbl_8055C790 = (void *)sel;
-            memset(buf, 0, 0xB0);
-            fn_8027E024((int)buf, key, arg1);
-            lbl_8055C790 = (void *)-1;
-            fn_80016A44(0);
-            fn_8001FD4C(0);
-            list = ((void *(*)(int))cb)(arg1);
-            fn_802840F4();
-            if (((int *)buf)[2] > 0) {
-                fn_8027DA08();
-                t0 = ((void *(*)(void *, int))*(void **)((char *)*(void **)list + 0x10))(list, idx14);
-                t1 = ((void *(*)(void *, int))*(void **)((char *)*(void **)t0 + 0x1C))(t0, idx16);
-                chain28_2 = ((int (*)(void *))*(void **)((char *)*(void **)t1 + 0x28))(t1);
-                cnt30 = 0;
-                if (flagCheck != 0 && fn_80019144(info + 0x2C) != 0) {
-                    cnt30 = 1;
-                }
-                z[0] = 0;
-                z[1] = 0;
-                z[2] = 0;
-                fn_8001EFB0(z);
-                obj29 = fn_8025007C(2);
-                if (flag29 == 0 && cnt30 != 0) {
-                    ((void (*)(void *, int, int, int))*(void **)((char *)*(void **)obj29 + 0xC))(obj29, fn_80019098((char *)info + 0x2C), 1, 0);
-                    info = fn_8001931C((char *)info + 0x2C);
-                    ((void (*)(void *, int, int))*(void **)((char *)*(void **)obj29 + 0x10))(obj29, ((int (*)(void *))*(void **)((char *)*(void **)obj29 + 0x14))(obj29) - 1, info);
-                }
-                if (a194CC == 0 && fn_800194C8() != 0) {
-                    ((void (*)(void *, int, int, int))*(void **)((char *)*(void **)obj29 + 0xC))(obj29, fn_80019534(), 1, 0);
-                    a194CC = fn_800195C0();
-                    ((void (*)(void *, int, int))*(void **)((char *)*(void **)obj29 + 0x10))(obj29, ((int (*)(void *))*(void **)((char *)*(void **)obj29 + 0x14))(obj29) - 1, a194CC);
-                }
-                buildAndPlaySequenceBuffer(z[1], z[2], obj29, &spC);
-                if (obj29 != 0) {
-                    ((void (*)(void *, int))*(void **)((char *)*(void **)obj29 + 8))(obj29, 1);
-                }
-                fn_8025A204();
-                fn_8001EFBC();
-                if (((int (*)(void *))*(void **)((char *)*(void **)list + 0x14))(list) != 0) {
-                    t0 = ((void *(*)(void *, int))*(void **)((char *)*(void **)list + 0x10))(list, idx14);
-                    t1 = ((void *(*)(void *, int))*(void **)((char *)*(void **)t0 + 0x1C))(t0, idx16);
-                    chain40 = ((int (*)(void *))*(void **)((char *)*(void **)t1 + 0x40))(t1);
-                    t0 = ((void *(*)(void *, int))*(void **)((char *)*(void **)list + 0x10))(list, idx14);
-                    t1 = ((void *(*)(void *, int))*(void **)((char *)*(void **)t0 + 0x1C))(t0, idx16);
-                    chain48 = ((int (*)(void *))*(void **)((char *)*(void **)t1 + 0x48))(t1);
-                    t0 = ((void *(*)(void *, int))*(void **)((char *)*(void **)list + 0x10))(list, idx14);
-                    chain20 = ((int (*)(void *))*(void **)((char *)*(void **)t0 + 0x20))(t0);
-                    t0 = ((void *(*)(void *, int))*(void **)((char *)*(void **)list + 0x10))(list, idx14);
-                    chain28b = ((int (*)(void *))*(void **)((char *)*(void **)t0 + 0x28))(t0);
-                    idx14 = fn_8027BAB8(list);
-                    flagSecond = 1;
-                    for (j16 = 0; j16 < ((int (*)(void *))*(void **)((char *)*(void **)list + 0xC))(list); j16++) {
-                        tmpFlag = flagSecond;
-                        flagSecond = 0;
-                        if (tmpFlag) {
-                            t0 = ((void *(*)(void *, int))*(void **)((char *)*(void **)list + 0x10))(list, j16);
-                            tmp20 = ((int (*)(void *))*(void **)((char *)*(void **)t0 + 0x20))(t0);
-                            if (tmp20 != 0) {
-                                flagSecond = 1;
-                            }
-                        }
-                    }
-                    a19604new = fn_80019604();
-                    diff = chain28_2 - chain28_1;
-                    *(int *)(frame + 4) = diff;
-                    *(int *)(frame + 8) = key;
-                    frame[0] = (diff > 0) ? 1 : 0;
-                    frame[0xC] = (v22 == 0 && chain40 != 0) ? 1 : 0;
-                    frame[0xD] = (v21 == 0 && chain48 != 0) ? 1 : 0;
-                    frame[0xE] = (v20 == 0 && chain20 != 0) ? 1 : 0;
-                    frame[0xF] = (v19 == 0 && chain28b != 0) ? 1 : 0;
-                    frame[0x10] = (flag18 == 0 && flagSecond != 0) ? 1 : 0;
-                    frame[0x11] = (bab1 == 0 && idx14 != 0) ? 1 : 0;
-                    frame[0x12] = (a19604old == 0 && a19604new != 0) ? 1 : 0;
-                }
-            }
-            fn_802E7128();
+    if (((int (*)(int *, int *, int, int)) fn_8027DEDC)(&sp10, &spC, *((int *) (((char *) fn_8001285C(key)) + 4)), arg1) != 0)
+    {
+    int idx16;
+      idx14 = -1;
+      idx16 = -1;
+      v22 = 0;
+      v21 = 0;
+      v20 = 0;
+      v19 = 0;
+      flag18 = 1;
+      for (chain28b = 0; chain28b < ((int (*)(void *)) (*((void **) (((char *) (*((void **) list))) + 0xC))))(list); chain28b++)
+      {
+        item = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, chain28b);
+        sel = ((int (*)(void *)) (*((void **) (((char *) (*((void **) item))) + 0x20))))(item);
+        flag18 = ((flag18 != 0) && (sel != 0)) ? (1) : (0);
+        for (a19604 = 0; a19604 < ((int (*)(void *)) (*((void **) (((char *) (*((void **) item))) + 0x18))))(item); a19604++)
+        {
+          sub = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) item))) + 0x1C))))(item, a19604);
+          if (key == ((int (*)(void *)) (*((void **) (((char *) (*((void **) sub))) + 0x20))))(sub))
+          {
+            idx16 = a19604;
+            idx14 = chain28b;
+            v22 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) sub))) + 0x40))))(sub);
+            v21 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) sub))) + 0x48))))(sub);
+            v20 = sel;
+            v19 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) item))) + 0x28))))(item);
+          }
         }
+
+      }
+
+      t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
+      t1 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) t0))) + 0x1C))))(t0, idx16);
+      chain28_1 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t1))) + 0x28))))(t1);
+      __repair_phase_bab1 = fn_8027BAB8(list);
+      info = (int) fn_80016544(sp10);
+      flag29 = 0;
+      flagCheck = !((*((int *) (((char *) info) + 0xA0))) & 2);
+      if ((flagCheck != 0) && (fn_80019144(info + 0x2C) != 0))
+      {
+        flag29 = 1;
+      }
+      a194CC = fn_800194CC();
+      a19604old = fn_80019604();
+      fn_802840F8();
+      fn_80016970(0, spE8, sp10, spC);
+      fn_8000DA10();
+      ((void (*)(int, int)) fn_800169F8)(((int (*)(void)) fn_8000DB34)(), 0);
+      ((void (*)(int, int)) fn_80137C84)(((int (*)(void)) fn_802E4A10)(), 0);
+      fn_8001FD4C(((int (*)(int)) fn_8027DE68)(0) == 0);
+      t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
+      if (((int (*)(void *)) (*((void **) (((char *) (*((void **) t0))) + 0x20))))(t0) != 0)
+      {
+        sel = 0;
+      }
+      else
+        if (arg1 || v21)
+      {
+        t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
+        t1 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) t0))) + 0x1C))))(t0, idx16);
+        sel = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t1))) + 0x38))))(t1);
+      }
+      else
+      {
+        t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
+        t1 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) t0))) + 0x1C))))(t0, idx16);
+        sel = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t1))) + 0x38))))(t1);
+      }
+      lbl_8055C790 = (void *) sel;
+      memset(buf, 0, 0xB0);
+      fn_8027E024((int) buf, key, arg1);
+      lbl_8055C790 = (void *) (-1);
+      fn_80016A44(0);
+      fn_8001FD4C(0);
+      list = ((void *(*)(int)) cb)(arg1);
+      fn_802840F4();
+      if (((int *) buf)[2] > 0)
+      {
+        fn_8027DA08();
+        t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
+        t1 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) t0))) + 0x1C))))(t0, idx16);
+        chain28_2 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t1))) + 0x28))))(t1);
+        cnt30 = 0;
+        if ((flagCheck != 0) && (fn_80019144(info + 0x2C) != 0))
+        {
+          cnt30 = 1;
+        }
+        z[0] = 0;
+        z[1] = 0;
+        z[2] = 0;
+        fn_8001EFB0(z);
+        obj29 = fn_8025007C(2);
+        if ((flag29 == 0) && (cnt30 != 0))
+        {
+          ((void (*)(void *, int, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0xC))))(obj29, fn_80019098(((char *) (info & 0xFFFF)) + 0x2C), 1, 0);
+          info = fn_8001931C(((char *) info) + 0x2C);
+          ((void (*)(void *, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0x10))))(obj29, ((int (*)(void *)) (*((void **) (((char *) (*((void **) obj29))) + 0x14))))(obj29) - 1, info);
+        }
+        if ((a194CC == 0) && (fn_800194C8() != 0))
+        {
+          ((void (*)(void *, int, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0xC))))(obj29, fn_80019534(), 1, 0);
+          a194CC = fn_800195C0();
+          ((void (*)(void *, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0x10))))(obj29, ((int (*)(void *)) (*((void **) (((char *) (*((void **) obj29))) + 0x14))))(obj29) - 1, a194CC);
+        }
+        fn_80284580(z[1], z[2], obj29, &spC);
+        if (obj29 != 0)
+        {
+          ((void (*)(void *, int)) (*((void **) (((char *) (*((void **) obj29))) + 8))))(obj29, 1);
+        }
+        fn_8025A204();
+        fn_8001EFBC();
+        if (((int (*)(void *)) (*((void **) (((char *) (*((void **) list))) + 0x14))))(list) != 0)
+        {
+          t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
+          t1 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) t0))) + 0x1C))))(t0, idx16);
+          chain40 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t1))) + 0x40))))(t1);
+          t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
+          t1 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) t0))) + 0x1C))))(t0, idx16);
+          chain48 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t1))) + 0x48))))(t1);
+          t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
+          chain20 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t0))) + 0x20))))(t0);
+          t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
+          chain28b = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t0))) + 0x28))))(t0);
+          idx14 = fn_8027BAB8(list);
+          flagSecond = 1;
+          for (j16 = 0; j16 < ((int (*)(void *)) (*((void **) (((char *) (*((void **) list))) + 0xC))))(list); j16++)
+          {
+            tmpFlag = flagSecond;
+            flagSecond = 0;
+            if (tmpFlag)
+            {
+              t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, j16);
+              tmp20 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t0))) + 0x20))))(t0);
+              if (tmp20 != 0)
+              {
+                flagSecond = 1;
+              }
+            }
+          }
+
+          a19604new = fn_80019604();
+          diff = chain28_2 - chain28_1;
+          *((int *) (frame + 4)) = diff;
+          frame[0] = (diff > 0) ? (1) : (0);
+          *((int *) (frame + 8)) = key;
+          frame[0xC] = ((v22 == 0) && (chain40 != 0)) ? (1) : (0);
+          frame[0xD] = ((v21 == 0) && (chain48 != 0)) ? (1) : (0);
+          frame[0xE] = ((v20 == 0) && (chain20 != 0)) ? (1) : (0);
+          frame[0xF] = ((v19 == 0) && (chain28b != 0)) ? (1) : (0);
+          frame[0x10] = ((flag18 == 0) && (flagSecond != 0)) ? (1) : (0);
+          frame[0x11] = ((__repair_phase_bab1 == 0) && (idx14 != 0)) ? (1) : (0);
+          frame[0x12] = ((a19604old == 0) && (a19604new != 0)) ? (1) : (0);
+        }
+      }
+      fn_802E7128();
     }
-    fn_802840F8();
+  }
+
+  fn_802840F8();
 }

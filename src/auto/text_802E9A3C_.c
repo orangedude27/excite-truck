@@ -50,7 +50,7 @@ extern char lbl_80560063;
 extern char lbl_8034E95C[];
 extern char lbl_8034E980[];
 extern int KERNEL_GetTimeMs(void);
-extern long fn_802E30C8(char *, long);
+extern long Abend_Log(char *, long);
 /* One song of the table lbl_80508818 (and of its playlist copy lbl_8052E658):
  * the directory it was found in (0x200), its file name (0x208) and that name
  * with every non-ASCII byte replaced by '?' (0x208).  See scanSongDirectory. */
@@ -88,7 +88,7 @@ extern long fn_800B7C08(long, long *);
 #pragma cplusplus on
 /* Open an MP3 stream handle by id/path, populate info, or log and clean up on failure. */
 extern "C" long *fn_802E9A6C(long arg0) {
-    extern long fn_802E30C8(char *, long);
+    extern long Abend_Log(char *, long);
     class Obj {
     public:
         virtual void f(int);
@@ -105,7 +105,7 @@ extern "C" long *fn_802E9A6C(long arg0) {
         if (obj[1] != 0) {
             if (fn_800B7C08(obj[1], info) == 0) obj[2] = info[0];
             else {
-                ((long (*)(char *, ...))fn_802E30C8)((char *)&lbl_8034E260, arg0);
+                ((long (*)(char *, ...))Abend_Log)((char *)&lbl_8034E260, arg0);
                 fn_800B7BDC(obj[1]);
                 obj[1] = 0;
             }
@@ -252,7 +252,7 @@ void fn_802E9DDC(void) {
     #define gCardStatus lbl_805076B8
     #define CardCheckUnmountError fn_800B7E5C
     #define CardCheckDetachError fn_800B7B34
-    #define AbendReport fn_802E30C8
+    #define AbendReport Abend_Log
     #define PanicAbort Abend_Panic
     if (CardCheckUnmountError((signed char)gCardStatus[8], 1) != 0) {
         ((long (*)(char *, ...))AbendReport)((char *)&sFAUnmountFailMsg);
@@ -322,18 +322,17 @@ void fn_802E9EB8(void) {
     extern void spuSetVoiceSurroundPan(int, float);
     extern void fn_802E61D8(int);
     char *strings = (char *)&lbl_8034E260;
-    int *changeCounter = (int *)&lbl_80560070;
-    int *songId = (int *)&lbl_805600B0;
-    int i;
 
     if ((unsigned char)lbl_805600D2 != 0) {
-        ((long (*)(char *, ...))fn_802E30C8)(strings + 0x1A0);
+        int i;
+        ((long (*)(char *, ...))Abend_Log)(strings + 0x1A0);
         for (i = 0; i < 2; i++)
             spuChannelStartLoop((&lbl_80560090)[i]);
         lbl_805600D2 = 0;
     }
 
     if (OSTryLockMutex(&lbl_805584A0) != 0) {
+        int *changeCounter = (int *)&lbl_80560070;
         int changed;
         if (changeCounter[0] != changeCounter[1]) {
             changeCounter[1] = changeCounter[0];
@@ -342,56 +341,68 @@ void fn_802E9EB8(void) {
             changed = 0;
         }
         if (changed != 0) {
-            int count = lbl_8056007C;
+            int count;
+            int i;
+            SongEntry *entry;
+            count = lbl_8056007C;
             *(int *)&gMusicDashSongCount = count;
-            if (count > 0) {
-                SongEntry *src = (SongEntry *)lbl_80508818;
-                SongEntry *dst = (SongEntry *)lbl_8052E658;
-                for (i = 0; i < count; i++)
-                    dst[i] = src[i];
+            for (i = 0; i < count; i++) {
+                SongEntry *src = (SongEntry *)lbl_80508818 + i;
+                SongEntry *dst = (SongEntry *)lbl_8052E658 + i;
+                dst->dirPath = src->dirPath;
+                dst->fileName = src->fileName;
+                dst->safeName = src->safeName;
             }
-            ((long (*)(char *, ...))fn_802E30C8)(strings + 0x1CC);
-            for (i = 0; i < *(int *)&gMusicDashSongCount; i++)
-                ((long (*)(char *, ...))fn_802E30C8)(strings + 0x1DC, i, lbl_8052E658 + i * 0x610 + 0x408);
+            ((long (*)(char *, ...))Abend_Log)(strings + 0x1CC);
+            for (i = 0, entry = (SongEntry *)lbl_8052E658; i < *(int *)&gMusicDashSongCount; i++, entry++)
+                ((long (*)(char *, ...))Abend_Log)(strings + 0x1DC, i, entry->safeName.bytes);
         }
         OSUnlockMutex(&lbl_805584A0);
     }
 
     if ((unsigned char)lbl_805600D1 != 0 || lbl_8055D264 != lbl_8055D260) {
         if (lbl_805600BC >= 0x23FE0 || (unsigned char)lbl_805600D1 == 0) {
-            ((long (*)(char *, ...))fn_802E30C8)(strings + 0x1E8, lbl_805600B8, songId[0], songId[1]);
+            int *songId = (int *)&lbl_805600B0;
+            int song;
+            int i;
+            ((long (*)(char *, ...))Abend_Log)(strings + 0x1E8, lbl_805600B8, songId[0], songId[1]);
             if (songId[0] != songId[1])
-                ((long (*)(char *, ...))fn_802E30C8)(strings + 0x208);
+                ((long (*)(char *, ...))Abend_Log)(strings + 0x208);
+            song = songId[0];
             for (i = 0; i < 2; i++) {
                 fn_802E61D8((&lbl_80560090)[i]);
-                songId[i] = songId[0];
+                songId[i] = song;
                 lbl_805600D2 = 1;
             }
             lbl_805600D1 = 0;
-            for (i = 0; i < 2; i++)
-                spuSetVoiceRate((&lbl_80560090)[i], (float)lbl_8055D264 / lbl_805651B8);
+            {
+                float scale = lbl_805651B8;
+                for (i = 0; i < 2; i++)
+                    spuSetVoiceRate((&lbl_80560090)[i], (float)lbl_8055D264 / scale);
+            }
         }
     }
     lbl_8055D260 = lbl_8055D264;
 
     {
         float f;
+        int i;
         if ((unsigned char)lbl_805600C9 != 0) {
             int delta = KERNEL_GetTimeMs() - lbl_805600CC;
             float t = (lbl_805651BC * (float)delta - lbl_805651C4) / lbl_805651C8;
             f = lbl_805651C0;
-            if (f >= t) f = t;
-            if (f <= lbl_805651C4) f = lbl_805651C4;
+            f = f >= t ? t : f;
+            f = f > lbl_805651C4 ? f : lbl_805651C4;
             f = lbl_805651C0 + f * lbl_805651CC;
         } else {
             f = lbl_805651C0;
         }
         {
-            float vol;
-            int en = 0;
-            if ((unsigned char)lbl_805600D0 != 0 && (unsigned char)lbl_805600D1 == 0) en = 1;
-            vol = en ? lbl_8055D270 * f : lbl_805651C4;
             for (i = 0; i < 2; i++) {
+                float vol;
+                int en = 0;
+                if ((unsigned char)lbl_805600D0 != 0 && (unsigned char)lbl_805600D1 == 0) en = 1;
+                vol = en ? lbl_8055D270 * f : lbl_805651C4;
                 spuSetVoiceVolume((&lbl_80560090)[i], vol);
                 spuSetVoiceSurroundPan((&lbl_80560090)[i], lbl_805651D0);
             }
@@ -448,7 +459,7 @@ int scanSongDirectory(void *dirPath, int maxDepth) {
                             fn_801345D8(childPath, 0x200, &childPathFmt, (char *)dirPath, baseName);
                             scanSongDirectory(childPath, maxDepth - 1);
                         } else {
-                            ((long (*)(char *, ...))fn_802E30C8)(strings + 0x230);
+                            ((long (*)(char *, ...))Abend_Log)(strings + 0x230);
                         }
                     }
                 } else if ((ext = fn_80029004(entryName, 0x2E)) != 0 && stricmp(ext, &mp3Extension) == 0) {
@@ -461,7 +472,7 @@ int scanSongDirectory(void *dirPath, int maxDepth) {
                         destEntry[0x1FF] = 0;
                         songCount++;
                     } else {
-                        ((long (*)(char *, ...))fn_802E30C8)(strings + 0x250);
+                        ((long (*)(char *, ...))Abend_Log)(strings + 0x250);
                     }
                 }
             } else {
@@ -530,8 +541,8 @@ extern "C" long *fn_802EA834(long arg0, long *arg1) {
         if ((index >= 0) && (index < 3)) {
             long off = index * 8;
             table = (long *)(globalBase + 0xA0);
-            if (*(long *)((char *)table + off) != 0) {
-                result = fn_802E9A3C(*(long *)((char *)table + off),
+            if (*(long *)((char *)table + (unsigned)off) != 0) {
+                result = fn_802E9A3C(*(long *)((char *)table + (int)off),
                                      *(long *)((char *)table + off + 4));
             }
         }
@@ -545,21 +556,21 @@ extern "C" long *fn_802EA834(long arg0, long *arg1) {
         base += arg0;
         copy = base + 0x200;
         fn_801345D8(buffer, 0x40A, &lbl_8055D294, base, copy);
-        ((long (*)(char *, ...))fn_802E30C8)(messageBase + 0x280, buffer);
+        ((long (*)(char *, ...))Abend_Log)(messageBase + 0x280, buffer);
         result = fn_802E9A6C((long)buffer);
-        ((long (*)(char *, ...))fn_802E30C8)(messageBase + 0x290, buffer, result);
+        ((long (*)(char *, ...))Abend_Log)(messageBase + 0x290, buffer, result);
         if (result != 0) {
-            ((long (*)(char *, ...))fn_802E30C8)(messageBase + 0x2A0, buffer, ((Obj *)result)->callback());
+            ((long (*)(char *, ...))Abend_Log)(messageBase + 0x2A0, buffer, ((Obj *)result)->callback());
             destination = strncpy(globalBase + 0x40, copy, 0x1F);
             destination[0x1F] = 0;
         } else {
-            ((long (*)(char *, ...))fn_802E30C8)(messageBase + 0x2BC, buffer);
+            ((long (*)(char *, ...))Abend_Log)(messageBase + 0x2BC, buffer);
         }
     }
     if (result != 0) {
         *arg1 = ((Obj *)result)->callback();
     } else {
-        ((long (*)(char *, ...))fn_802E30C8)(messageBase + 0x2D8, selector);
+        ((long (*)(char *, ...))Abend_Log)(messageBase + 0x2D8, selector);
         if ((unsigned char)lbl_80560062 != 0) {
             ((void (*)(int, int))OSSleepTicks)(0,
                 (((*(volatile unsigned int *)0x800000F8) >> 2) / 1000) * 1000);
@@ -638,7 +649,7 @@ void fn_802EAB28(void) {
     extern void fn_802EAA08(void);
     extern int fn_802EAA58(int *, int);
     extern void fn_800C3D9C(long);
-    extern long fn_802E30C8(char *, long);
+    extern long Abend_Log(char *, long);
     extern long *fn_802EA834(long, long *);
     extern long fn_800C3CDC(void *, long, long, long);
     extern void fn_800BEDE0(long, void *);
@@ -722,22 +733,22 @@ void fn_802EAB28(void) {
                 lbl_805600C9 = 1;
             }
             if (curNode != 0) off = consumed;
-            ((long (*)(char *, ...))fn_802E30C8)(base + 0x310);
+            ((long (*)(char *, ...))Abend_Log)(base + 0x310);
             if (curNode == 0) {
                 lbl_805600C8 = zero;
-                ((long (*)(char *, ...))fn_802E30C8)(base + 0x330);
+                ((long (*)(char *, ...))Abend_Log)(base + 0x330);
             }
         }
         if (curNode != 0) {
             unsigned char *buf = (unsigned char *)lbl_805600A8;
             long chunk = consumed - off;
-            if (chunk < 0x780) ((long (*)(char *, ...))fn_802E30C8)(base + 0x360);
+            if (chunk < 0x780) ((long (*)(char *, ...))Abend_Log)(base + 0x360);
             r28 = lbl_805600AC;
             if (r28 > chunk) { } else r28 = chunk;
             r27 = 1;
             if (off >= consumed) {
                 r27 = 1;
-                ((long (*)(char *, ...))fn_802E30C8)(base + 0x384);
+                ((long (*)(char *, ...))Abend_Log)(base + 0x384);
             } else {
                 struct NodeObj *n = (struct NodeObj *)curNode;
                 if (n->vt->seek(curNode, off) != 0) {
@@ -799,11 +810,11 @@ void fn_802EAB28(void) {
                                         if (len == 0) break;
                                     }
                                 } else {
-                                    ((long (*)(char *, ...))fn_802E30C8)(base + 0x398, (unsigned short)field);
+                                    ((long (*)(char *, ...))Abend_Log)(base + 0x398, (unsigned short)field);
                                 }
                                 r21 = r26;
                             } else {
-                                ((long (*)(char *, ...))fn_802E30C8)(base + 0x3b4, (unsigned short)r26, r28);
+                                ((long (*)(char *, ...))Abend_Log)(base + 0x3b4, (unsigned short)r26, r28);
                             }
                             off += r26;
                             r15 = 1;
@@ -815,7 +826,7 @@ void fn_802EAB28(void) {
                                 long bound = r28 > 0x400 ? 0x400 : r28;
                                 if (i >= bound) break;
                                 if (p[0] == 0xff && (p[1] & 0xe0) == 0xe0) {
-                                    if (i != 0) ((long (*)(char *, ...))fn_802E30C8)(base + 0x3e0, (unsigned short)i);
+                                    if (i != 0) ((long (*)(char *, ...))Abend_Log)(base + 0x3e0, (unsigned short)i);
                                     r21 = i;
                                     off += i;
                                     found = 1;
@@ -824,35 +835,35 @@ void fn_802EAB28(void) {
                                 i++;
                                 p++;
                             }
-                            if (found == 0) ((long (*)(char *, ...))fn_802E30C8)(base + 0x408);
+                            if (found == 0) ((long (*)(char *, ...))Abend_Log)(base + 0x408);
                         }
                         if (lbl_80560098 == 0) {
                             if (r15 == 0) {
                                 lbl_80560098 = fn_800C3CDC(buf + r21, r28 - r21, lbl_8056009C, 0xED80);
                                 if (lbl_80560098 == 0) {
-                                    ((long (*)(char *, ...))fn_802E30C8)(base + 0x420);
+                                    ((long (*)(char *, ...))Abend_Log)(base + 0x420);
                                     r27 = 1;
                                 }
                             }
                             if (lbl_80560098 != 0) {
                                 memset(info, 0, 0x14);
                                 fn_800BEDE0(lbl_80560098, info);
-                                ((long (*)(char *, ...))fn_802E30C8)(base + 0x438, info[0]);
-                                ((long (*)(char *, ...))fn_802E30C8)(base + 0x450, info[1]);
-                                ((long (*)(char *, ...))fn_802E30C8)(base + 0x460, info[2]);
-                                ((long (*)(char *, ...))fn_802E30C8)(base + 0x474, info[3]);
-                                ((long (*)(char *, ...))fn_802E30C8)(base + 0x484, info[4]);
-                                ((long (*)(char *, ...))fn_802E30C8)(base + 0x494, 4);
+                                ((long (*)(char *, ...))Abend_Log)(base + 0x438, info[0]);
+                                ((long (*)(char *, ...))Abend_Log)(base + 0x450, info[1]);
+                                ((long (*)(char *, ...))Abend_Log)(base + 0x460, info[2]);
+                                ((long (*)(char *, ...))Abend_Log)(base + 0x474, info[3]);
+                                ((long (*)(char *, ...))Abend_Log)(base + 0x484, info[4]);
+                                ((long (*)(char *, ...))Abend_Log)(base + 0x494, 4);
                                 if (fn_802EAA58(info, retries > 0) == 0) {
                                     fn_800C3D9C(lbl_80560098);
                                     retries++;
                                     lbl_80560098 = zero;
                                     if (retries > 0x10) {
-                                        ((long (*)(char *, ...))fn_802E30C8)(base + 0x4a8);
+                                        ((long (*)(char *, ...))Abend_Log)(base + 0x4a8);
                                         r27 = 1;
                                         ((void (*)(int, int))OSSleepTicks)(0, (*tb >> 2) / 1000 * 100);
                                     } else {
-                                        ((long (*)(char *, ...))fn_802E30C8)(base + 0x4d0, retries);
+                                        ((long (*)(char *, ...))Abend_Log)(base + 0x4d0, retries);
                                         off += 0x780;
                                         ((void (*)(int, int))OSSleepTicks)(0, (*tb >> 2) / 1000 * 30);
                                     }
@@ -863,17 +874,17 @@ void fn_802EAB28(void) {
                             lbl_8055D25C = info[1];
                             lbl_8055D268 = info[2];
                             if (lbl_8055D25C != lbl_8055D260 || lbl_8055D268 != lbl_8055D26C || (unsigned char)lbl_805600C9 != 0) {
-                                ((long (*)(char *, ...))fn_802E30C8)(base + 0x504);
+                                ((long (*)(char *, ...))Abend_Log)(base + 0x504);
                                 while (*(int *)((char *)&lbl_805600C0 + 4) < 4 && (unsigned char)lbl_805600D1 == 0 && (unsigned char)lbl_805600D0 != 0) {
                                     ((void (*)(int, int))OSSleepTicks)(0, (*tb >> 2) / 1000 + (((*tb >> 2) / 250) & 0x0FFFFFFC));
                                 }
                                 lbl_8055D26C = lbl_8055D268;
                                 lbl_8055D264 = lbl_8055D25C;
-                                ((long (*)(char *, ...))fn_802E30C8)(base + 0x528);
+                                ((long (*)(char *, ...))Abend_Log)(base + 0x528);
                                 while (lbl_8055D260 != lbl_8055D264 && (unsigned char)lbl_805600D1 == 0 && (unsigned char)lbl_805600D0 != 0) {
                                     ((void (*)(int, int))OSSleepTicks)(0, (*tb >> 2) / 1000 + (((*tb >> 2) / 250) & 0x0FFFFFFC));
                                 }
-                                ((long (*)(char *, ...))fn_802E30C8)(base + 0x54c);
+                                ((long (*)(char *, ...))Abend_Log)(base + 0x54c);
                                 ((void (*)(int, int))OSSleepTicks)(0, (*tb >> 2) / 1000 * 50);
                                 lbl_805600C9 = zero;
                             }
@@ -892,7 +903,7 @@ void fn_802EAB28(void) {
                                         if (j >= bound) break;
                                         pp = buf + r21 + j;
                                         if (pp[0] == 0xff && (pp[1] & 0xe0) == 0xe0) {
-                                            if (j != 0) ((long (*)(char *, ...))fn_802E30C8)(base + 0x570, j, buf[r21], buf[r21 + 1], buf[r21 + 2], buf[r21 + 3]);
+                                            if (j != 0) ((long (*)(char *, ...))Abend_Log)(base + 0x570, j, buf[r21], buf[r21 + 1], buf[r21 + 2], buf[r21 + 3]);
                                             sync2 = j;
                                             r21 += j;
                                             off += j;
@@ -900,7 +911,7 @@ void fn_802EAB28(void) {
                                         }
                                         j++;
                                     }
-                                    if (sync2 < 0) ((long (*)(char *, ...))fn_802E30C8)(base + 0x408);
+                                    if (sync2 < 0) ((long (*)(char *, ...))Abend_Log)(base + 0x408);
                                     if (sync2 <= 0) {
                                         long res = fn_800BDF4C(lbl_80560098, lbl_805600A0 + lbl_805600B8, buf + r21, 0x780, info[4], &sp8, 0);
                                         if (res == 0) {
@@ -912,7 +923,7 @@ void fn_802EAB28(void) {
                                             continue;
                                         }
                                         retries++;
-                                        ((long (*)(char *, ...))fn_802E30C8)(base + 0x5a0, res, fn_802E9BEC(res), sp8);
+                                        ((long (*)(char *, ...))Abend_Log)(base + 0x5a0, res, fn_802E9BEC(res), sp8);
                                         if (sp8 == 0 || retries > 0x1e) {
                                             r27 = 1;
                                         } else {
@@ -938,21 +949,21 @@ void fn_802EAB28(void) {
                 }
             }
             if (off >= consumed) {
-                ((long (*)(char *, ...))fn_802E30C8)(base + 0x5f0);
+                ((long (*)(char *, ...))Abend_Log)(base + 0x5f0);
                 r27 = 1;
             }
             if (r27 != 0) {
-                ((long (*)(char *, ...))fn_802E30C8)(base + 0x610);
+                ((long (*)(char *, ...))Abend_Log)(base + 0x610);
                 if (lbl_80560098 != 0) { fn_800C3D9C(lbl_80560098); lbl_80560098 = zero; }
                 if (curNode != 0) {
                     fn_802E9BCC(curNode);
-                    ((long (*)(char *, ...))fn_802E30C8)(base + 0x624);
+                    ((long (*)(char *, ...))Abend_Log)(base + 0x624);
                     curNode = 0;
                 }
                 memset(msgBuf, 0, 0x60);
             }
             if ((unsigned char)lbl_805600C8 != 0 && curNode == 0 && lbl_80560098 == 0) {
-                ((long (*)(char *, ...))fn_802E30C8)(base + 0x634);
+                ((long (*)(char *, ...))Abend_Log)(base + 0x634);
                 lbl_805600C8 = zero;
             }
         }
@@ -1042,22 +1053,22 @@ int fn_802EBD40(void) {
     register unsigned int *tb;
     register unsigned int multiplier;
     register int elapsed;
-    register unsigned int clock;
+    unsigned int clock;
     lbl_80560062 = 0;
-    ((void (*)(char *, ...))fn_802E30C8)(base + 0x65C);
-    elapsed = 0;
-    multiplier = 0x10624DD3;
+    ((void (*)(char *, ...))Abend_Log)(base + 0x65C);
     tb = (unsigned int *)0x80000000;
+    multiplier = 0x10624DD3;
+    elapsed = 0;
     while ((unsigned char)lbl_80560063 == 0) {
         clock = tb[0x3E] >> 2;
         ((void (*)(int, int))OSSleepTicks)(0, (clock / 1000) + ((clock / 250) & 0x0FFFFFFC));
         elapsed += 5;
         if (elapsed > 0x3E8) {
-            ((void (*)(char *, ...))fn_802E30C8)(base + 0x67C);
+            ((void (*)(char *, ...))Abend_Log)(base + 0x67C);
             break;
         }
     }
-    ((void (*)(char *, ...))fn_802E30C8)(base + 0x6A8);
+    ((void (*)(char *, ...))Abend_Log)(base + 0x6A8);
 }
 #pragma dont_inline reset
 #pragma scheduling on
@@ -1103,7 +1114,7 @@ void fn_802EBE2C(void) {
     lbl_8055D25C = lbl_8055D264;
     lbl_8056009C = (int)fn_8012850C(0xED80, (char *)&lbl_8034E260 + 0x6BC);
     lbl_805600A4 = 0x47FC0;
-    ((long (*)(char *, ...))fn_802E30C8)((char *)&lbl_8034E260 + 0x6C8, (lbl_805600A4 + 512) >> 10);
+    ((long (*)(char *, ...))Abend_Log)((char *)&lbl_8034E260 + 0x6C8, (lbl_805600A4 + 512) >> 10);
     lbl_805600A0 = (int)fn_8012850C((lbl_805600A4 + 0x1200) * 2 - (lbl_805600A4 + 0x1200), &lbl_8055D2D8);
     lbl_805600AC = 0x1E000;
     lbl_805600A8 = (int)fn_8012850C(lbl_805600AC * 2 - lbl_805600AC, &lbl_8055D2E0);
@@ -1268,20 +1279,24 @@ extern void OSSleepTicks(unsigned long long);
 #pragma push
 #pragma dont_inline on
 void fn_802EC1E4(void) {
+    register unsigned int *timebase;
     register int start;
+    register unsigned int multiplier;
     unsigned int clock;
     int current;
     fn_802EC1D8();
-    ((long (*)(char *, ...))fn_802E30C8)((char *)&lbl_8034E95C);
-    start = KERNEL_GetTimeMs();
+    ((long (*)(char *, ...))Abend_Log)((char *)&lbl_8034E95C);
+    start = fn_802E2C20();
+    multiplier = 0x10624DD3;
+    timebase = (unsigned int *)0x80000000;
     while ((unsigned char)lbl_805600C8 != 0) {
-        current = KERNEL_GetTimeMs();
+        current = fn_802E2C20();
         if (current - start > 0xBB8) {
-            ((long (*)(char *, ...))fn_802E30C8)((char *)&lbl_8034E980);
+            ((long (*)(char *, ...))Abend_Log)((char *)&lbl_8034E980);
             break;
         }
-        clock = *(volatile unsigned int *)0x800000F8 >> 2;
-        OSSleepTicks((unsigned long long)((clock / 1000) + ((clock / 250) & 0x0FFFFFFC)));
+        clock = *(volatile unsigned int *)((char *)timebase + 0xF8) >> 2;
+        ((void (*)(int, int))OSSleepTicks)(0, (clock / 1000) + ((clock / 250) & 0x0FFFFFFC));
     }
 }
 #pragma pop
@@ -1290,7 +1305,7 @@ extern long fn_800B7C60(long, long, long, long);
 extern long lbl_805076A0[];
 extern char lbl_8034E990[];
 extern long getResourceData(long, long, long *, long *, long, long);
-extern long fn_802E30C8(char *, long);
+extern long Abend_Log(char *, long);
 #pragma push
 #pragma scheduling invalid_target
 /* Open MP3 resource by id and store handle in table slot. */
@@ -1313,7 +1328,7 @@ void fn_802EC294(int index, int resourceId) {
         slot[0] = result;
         slot[1] = streamInfo;
     } else {
-        ((long (*)(char *, ...))fn_802E30C8)(lbl_8034E990, resourceId);
+        ((long (*)(char *, ...))Abend_Log)(lbl_8034E990, resourceId);
     }
 }
 #pragma pop
@@ -1377,5 +1392,5 @@ extern long fn_800B7C64(long, long);
 extern long fn_800B7C60(long, long, long, long);
 extern long lbl_805076A0[];
 extern long getResourceData(long, long, long *, long *, long, long);
-extern long fn_802E30C8(char *, long);
+extern long Abend_Log(char *, long);
 extern char lbl_80560060;

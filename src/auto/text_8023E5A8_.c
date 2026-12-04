@@ -145,7 +145,7 @@ extern unsigned char lbl_802FA294[];
 extern unsigned char lbl_80341CF0[];
 extern unsigned char lbl_8055F1AC;
 extern int KERNEL_GetTimeMs(void);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern void fn_8023EC94(void);
 extern void fn_80236914(void);
@@ -190,7 +190,7 @@ void fn_8023E7A8(int mode) {
         strcpy(c, (char *)&lbl_8055BCB8);
         break;
     default:
-        fn_802E30C8(base + 0x1ac);
+        Abend_Log(base + 0x1ac);
         strcpy(name, base + 0x1e8);
         strcpy(a, base + 0x1f8);
         strcpy(b, base + 0x21c);

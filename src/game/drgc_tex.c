@@ -28,7 +28,7 @@ extern void fn_80128670(void *);
 extern void *sDrTexRecordPool;
 extern void *lbl_8055FE18;
 extern void fn_802D7564(void);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void Abend_Panic(const char *, ...);
 extern char lbl_8034C460[];
 extern char lbl_8034C47C[];
@@ -60,14 +60,14 @@ extern void GXInitTlutObj(void *, void *, int, unsigned short);
     unsigned char *texEntry;
     unsigned short wrapT;
 
-    fn_802E30C8(lbl_8034C460);
+    Abend_Log(lbl_8034C460);
     index = 0;
     byteOffset = 0;
     do {
         texEntry = (unsigned char *)sDrTexRecordPool + byteOffset;
         if (texEntry[0x20] != 0) {
             wrapT = GXGetTexObjWrapT(texEntry + 0x24) & 0xFFFF;
-            fn_802E30C8(lbl_8034C47C, index, texEntry,
+            Abend_Log(lbl_8034C47C, index, texEntry,
                         (unsigned short)GXGetTexObjWrapS(texEntry + 0x24), wrapT);
         }
         index++;
@@ -673,7 +673,7 @@ void *fn_802D7FA0(void *arg0, void *arg1)
   {
     if (stricmp(texture, base + 0x104) == 0)
     {
-      fn_802E30C8(base + 0x114, texture);
+      Abend_Log(base + 0x114, texture);
       height = 4;
     }
   }
@@ -1137,7 +1137,6 @@ void fn_802D94E4(void *arg0, void *arg1, void *arg2, float farg0) {
     unsigned int *dst, *src1, *src2;
     int wrapS, wrapT, count, i;
     unsigned int blend, inv;
-    unsigned int *invs = &inv;
     unsigned int a, b;
     unsigned int c0, c1, c2, c3, out;
     wrapS = GXGetTexObjWrapS(&t0->tex);

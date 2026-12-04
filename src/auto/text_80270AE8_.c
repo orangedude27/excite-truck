@@ -113,7 +113,7 @@ extern char lbl_8049EDC8[];
 extern int fn_801B526C(void);
 extern void fn_80136414(void *, void *, int);
 extern int fn_801363A0(void *, void *);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern int fn_80272C74(void *, void *, float *, int);
 extern int findBestRegion(void *, int);
 /* Zero all four components of vec (a 4-float vector). lbl_80563E78 is 0.0f. */
@@ -346,10 +346,10 @@ int fn_80270EC4(void *arg0, int arg1) {
     extern int lbl_8055F554;
     extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
     struct SortEntry entries[64];
-    register int one, zero;
-    register char *name = lbl_80346B00;
+    extern char *lbl_80346B00_;
     register int flags = arg1;
-    register int category, groupOffset, count, byteOffset, i;
+    register int category, groupOffset, one, zero, count, byteOffset, i;
+    register char *name = lbl_80346B00;
     fn_80270C04(arg0, flags);
     if ((flags & 0x100) != 0) {
         category = 0;
@@ -399,7 +399,7 @@ int fn_80270EC4(void *arg0, int arg1) {
         {
             int j;
             char *record = lbl_8049F9D8;
-            for (j = 0; j < *(volatile int *)&lbl_8055F554; j++, record += 0x1C) {
+            for (j = 0; j < *(volatile int *)&lbl_8055F554; record += 0x1C, j++) {
                 DBPrintf_80270B00(name + 0x268, j,
                                   *(float *)(record + 4), *(float *)(record + 8));
                 if (*(unsigned char *)(record + 0x14) != 0) {
@@ -489,13 +489,13 @@ int fn_80270EC4(void *arg0, int arg1) {
         if (group != -1) {
             if (lbl_8055F559 == 0) {
                 lbl_8055F559 = 1;
-                fn_802E30C8(lbl_8055C59C, lbl_80346D90);
+                Abend_Log(lbl_8055C59C, lbl_80346D90);
             }
             return findBestRegion(subject, -1);
         }
         if (lbl_8055F55A == 0) {
             lbl_8055F55A = 1;
-            fn_802E30C8(lbl_8055C59C, lbl_80346DC8);
+            Abend_Log(lbl_8055C59C, lbl_80346DC8);
         }
         return -1;
     }
@@ -531,7 +531,7 @@ extern const char lbl_8055C5A0[];
     extern void fn_80277740(void);
     extern int fn_80277754(void *);
     extern void fn_80277828(void);
-    extern void fn_802E30C8(const char *, ...);
+    extern void Abend_Log(const char *, ...);
     extern int stricmp(const char *, const char *);
     register char *cameraTable;
     register char *regionTable;
@@ -555,7 +555,7 @@ extern const char lbl_8055C5A0[];
                 if (fn_80272028(regionTable + lbl_8055F550 * 0x60, node) != 0)
                     lbl_8055F550 += 1;
             } else if (fn_80277754(node) == 0) {
-                fn_802E30C8(stringBase + 0x30C, node->getName());
+                Abend_Log(stringBase + 0x30C, node->getName());
             }
             index += 1;
         }
@@ -574,10 +574,10 @@ extern const char lbl_8055C5A0[];
                     if (fn_80272DCC(cameraTable + lbl_8055F548 * 0x60, node) != 0)
                         lbl_8055F548 += 1;
                     else
-                        fn_802E30C8(stringBase + 0x340, index);
+                        Abend_Log(stringBase + 0x340, index);
                 } else if (lbl_8055F55B == 0) {
                     lbl_8055F55B = 1;
-                    fn_802E30C8(lbl_8055C59C, stringBase + 0x370);
+                    Abend_Log(lbl_8055C59C, stringBase + 0x370);
                 }
             }
             index += 1;
@@ -746,7 +746,7 @@ extern "C" void fn_80271624(int mode, void *arg1)
     default:
         if (lbl_8055F55C == 0) {
             lbl_8055F55C = 1;
-            fn_802E30C8(lbl_8055C59C, lbl_80346E9C);
+            Abend_Log(lbl_8055C59C, lbl_80346E9C);
         }
     case 0:
         arg = tbl->hdr.count + 2;
@@ -1004,15 +1004,16 @@ extern "C" int fn_80272028(void *arg0, Parser72028 *arg1, int arg_sp0)
   char *path;
   int hash;
   char buffer[0x10];
-  char * const name = lbl_80346B00;
+  register char *name;
   register Parser72028 *parser;
   register void *output;
   char *p;
   int index;
   int j;
   unsigned char bit;
-  output = arg0;
+  name = lbl_80346B00;
   parser = arg1;
+  output = arg0;
   fn_80272354(arg0);
   if (parser->has(name + 0x424) == 0)
   {
@@ -1057,6 +1058,7 @@ extern "C" int fn_80272028(void *arg0, Parser72028 *arg1, int arg_sp0)
     }
     index++;
   }
+
   if (parser->has(name + 0x47C) == 0)
   {
     DBPrintf_80270B00(name + 0x430, name + 0x47C);
@@ -1070,12 +1072,15 @@ extern "C" int fn_80272028(void *arg0, Parser72028 *arg1, int arg_sp0)
     if (parser->has(buffer) == 0)
     {
       DBPrintf_80270B00(name + 0x430, buffer);
-      if (((!name) && (!name)) && (!name)) {}
+      if (((!name) && (!name)) && (!name))
+      {
+      }
       return 0;
     }
     *((int *) (p + 0x18)) = parser->getCount(buffer);
     p += 4;
   }
+
   return 1;
 }
 #pragma cplusplus reset
@@ -1154,10 +1159,18 @@ float fn_80272428(void *arg0, void *arg1, float a, float b, float radius)
   register float argA = a;
   register float argB = b;
   register float argR = radius;
+  float temp;
+  float temp2;
+  float temp3;
+  float temp4;
+  float temp5;
+  float temp6;
   if (argA > argB)
   {
     float span = argB - (argA - period);
-    if ((span * span) < lbl_8055F560)
+    temp3 = span * span;
+    temp = temp3;
+    if (temp < lbl_8055F560)
     {
       return argA;
     }
@@ -1174,9 +1187,13 @@ float fn_80272428(void *arg0, void *arg1, float a, float b, float radius)
   new_var[1] = resultA.node;
   fraction = resultA.fraction;
   new_var[0] = (0, *((void **) (((u8 *) new_var[1]) + 0x14)));
-  x = (*((float *) new_var[1])) + (fraction * ((*((float *) new_var[0])) - (*((float *) new_var[1]))));
-  y = *((float *) (((u8 *) new_var[1]) + 4));
-  y = (*((float *) (((u8 *) new_var[1]) + 4))) + (fraction * ((*((float *) (((u8 *) new_var[0]) + 4))) - y));
+  temp6 = *((float *) (((u8 *) new_var[0]) + 4));
+  temp2 = *((float *) new_var[1]);
+  temp4 = *((float *) (((u8 *) new_var[1]) + 4));
+  y = temp4;
+  x = temp2 + (fraction * ((*((float *) new_var[0])) - temp2));
+  temp5 = fraction * (temp6 - y);
+  y = (*((float *) (((u8 *) new_var[1]) + 4))) + temp5;
   dx = x - (*((float *) arg1));
   pointA.x = x;
   dy = y - (*((float *) (((u8 *) arg1) + 4)));
@@ -1535,81 +1552,101 @@ extern "C" float lbl_80563F94;
 extern "C" float lbl_80563F98;
 extern "C" float lbl_80563F50;
 #pragma processor gekko
-extern "C" int fn_80272DCC(void *arg0, Parser2 *arg1) {
-    int a, b, c, d;
-    int flags;
-    char *name;
-    Parser2 *p = arg1;
-    char *o = (char *)arg0;
-    name = lbl_80346B00;
-
-    if (p->has(lbl_8055C5BC) != 0 && p->has(lbl_8055C5C0) != 0 && p->has(lbl_8055C5C4) != 0
-        && (p->has(lbl_8055C5C8) != 0 || p->has(lbl_8055C5D0) != 0) && p->has(lbl_8055C5D8) != 0) {
-        *(float *)o = p->getFloat(lbl_8055C5BC);
-        *(float *)(o + 4) = p->getFloat(lbl_8055C5C0);
-        *(float *)(o + 8) = p->getFloat(lbl_8055C5C4);
-        if (p->has(lbl_8055C5D0) != 0) {
-            *(float *)(o + 0x18) = p->getFloat(lbl_8055C5D0);
-        } else {
-            *(float *)(o + 0x18) = 0.75f * p->getFloat(lbl_8055C5C8);
-        }
-        *(int *)(o + 0x58) = fn_80271FAC(p->getString(lbl_8055C5D8));
-        *(float *)(o + 0xC) = p->getFloatDef(lbl_8055C5E0, 0.0f);
-        *(float *)(o + 0x10) = p->getFloatDef(lbl_8055C5E8, 0.0f);
-        *(float *)(o + 0x14) = p->getFloatDef(lbl_8055C5F0, 1.0f);
-        a = p->getFlag(name + 0x690, 0);
-        b = p->getFlag(lbl_8055C5F8, 0);
-        c = p->getFlag(lbl_8055C600, 0);
-        d = p->getFlag(name + 0x69C, 0);
-        flags = (a | ((-b | b) >> 31) & 2) | (((-c | c) >> 31) & 4);
-        flags |= (((-d | d) >> 31) & 8);
-        *(unsigned char *)(o + 0x1D) = flags;
-        switch (*(int *)(o + 0x58)) {
-        case 13:
-            *(unsigned char *)(o + 0x1D) = (unsigned char)flags | 2;
-            *(int *)(o + 0x58) = 1;
-            break;
-        case 14:
-            *(int *)(o + 0x58) = 2;
-            *(unsigned char *)(o + 0x1D) = (unsigned char)flags | 2;
-            break;
-        case 15:
-            *(unsigned char *)(o + 0x1D) = (unsigned char)flags | 2;
-            *(int *)(o + 0x58) = 3;
-            break;
-        case 12:
-            *(unsigned char *)(o + 0x1D) = (unsigned char)flags | 4;
-            *(int *)(o + 0x58) = 0;
-            break;
-        }
-        if (p->has(lbl_8055C608) != 0 && p->has(lbl_8055C60C) != 0 && p->has(lbl_8055C610) != 0) {
-            *(unsigned char *)(o + 0x1C) = 1;
-            *(float *)(o + 0x20) = *(volatile float *)o;
-            *(float *)(o + 0x24) = *(float *)(o + 4);
-            *(float *)(o + 0x28) = *(float *)(o + 8);
-            *(float *)(o + 0x38) = *(float *)(o + 0xC);
-            *(float *)(o + 0x3C) = *(float *)(o + 0x10);
-            *(float *)(o + 0x40) = *(float *)(o + 0x14);
-            *(float *)(o + 0x50) = *(float *)(o + 0x18);
-            *(float *)(o + 0x2C) = p->getFloatDef(lbl_8055C608, *(float *)o);
-            *(float *)(o + 0x30) = p->getFloatDef(lbl_8055C60C, 20.0f + *(float *)(o + 4));
-            *(float *)(o + 0x34) = p->getFloatDef(lbl_8055C610, *(float *)(o + 8));
-            if (p->has(name + 0x6A8) != 0) {
-                *(float *)(o + 0x54) = p->getFloat(name + 0x6A8);
-            } else if (p->has(lbl_8055C614) != 0) {
-                *(float *)(o + 0x54) = 0.75f * p->getFloat(lbl_8055C614);
-            } else {
-                *(float *)(o + 0x54) = *(float *)(o + 0x50);
-            }
-            *(float *)(o + 0x44) = p->getFloatDef(lbl_8055C61C, *(float *)(o + 0x38));
-            *(float *)(o + 0x48) = p->getFloatDef(lbl_8055C624, *(float *)(o + 0x3C));
-            *(float *)(o + 0x4C) = p->getFloatDef(lbl_8055C62C, *(float *)(o + 0x40));
-        } else {
-            *(unsigned char *)(o + 0x1C) = 0;
-        }
-        return 1;
+extern "C" int fn_80272DCC(void *arg0, Parser2 *arg1)
+{
+  int a;
+  int b;
+  int c;
+  int d;
+  int flags;
+  char *name = lbl_80346B00;
+  Parser2 *p = arg1;
+  char *o = (char *) arg0;
+  if (((((p->has(lbl_8055C5BC) != 0) && (p->has(lbl_8055C5C0) != 0)) && (p->has(lbl_8055C5C4) != 0)) && ((p->has(lbl_8055C5C8) != 0) || (p->has(lbl_8055C5D0) != 0))) && (p->has(lbl_8055C5D8) != 0))
+  {
+    *((float *) o) = p->getFloat(lbl_8055C5BC);
+    *((float *) (o + 4)) = p->getFloat(lbl_8055C5C0);
+    *((float *) (o + 8)) = p->getFloat(lbl_8055C5C4);
+    if (p->has(lbl_8055C5D0) != 0)
+    {
+      *((float *) (o + 0x18)) = p->getFloat(lbl_8055C5D0);
     }
-    return 0;
+    else
+    {
+      *((float *) (o + 0x18)) = 0.75f * p->getFloat(lbl_8055C5C8);
+    }
+    *((int *) (o + 0x58)) = fn_80271FAC(p->getString(lbl_8055C5D8));
+    *((float *) (o + 0xC)) = p->getFloatDef(lbl_8055C5E0, 0.0f);
+    *((float *) (o + 0x10)) = p->getFloatDef(lbl_8055C5E8, 0.0f);
+    *((float *) (o + 0x14)) = p->getFloatDef(lbl_8055C5F0, 1.0f);
+    a = p->getFlag(name + 0x690, 0);
+    b = p->getFlag(lbl_8055C5F8, 0);
+    c = p->getFlag(lbl_8055C600, 0);
+    d = p->getFlag(name + 0x69C, 0);
+    (flags = (a | ((((-b) | b) >> 31) & 2)) | ((((-c) | c) >> 31) & 4)) |= (((-d) | d) >> 31) & 8;
+    *((unsigned char *) (o + 0x1D)) = flags;
+    switch (*((int *) (o + 0x58)))
+    {
+        int *temp;
+      case 13:
+        *((int *) (o + 0x58)) = 1;
+        temp = (int *) (o + 0x58);
+        *((unsigned char *) (o + 0x1D)) = ((unsigned char) flags) | 2;
+        break;
+
+      case 14:
+        *temp = 2;
+ do { *((unsigned char *) (o + 0x1D)) = ((unsigned char) flags) | 2; break; } while (0);
+
+      case 15:
+        *((int *) (o + 0x58)) = 3;
+        *((unsigned char *) (o + 0x1D)) = ((unsigned char) flags) | 2;
+        break;
+
+      case 12:
+        *((unsigned char *) (o + 0x1D)) = ((unsigned char) flags) | 4;
+        *((int *) (o + 0x58)) = 0;
+        break;
+
+    }
+
+    if (((p->has(lbl_8055C608) != 0) && (p->has(lbl_8055C60C) != 0)) && (p->has(lbl_8055C610) != 0))
+    {
+      *((unsigned char *) (o + 0x1C)) = 1;
+      *((float *) (o + 0x20)) = *((volatile float *) o);
+      *((float *) (o + 0x24)) = *((float *) (o + 4));
+      *((float *) (o + 0x28)) = *((float *) (o + 8));
+      *((float *) (o + 0x38)) = *((float *) (o + 0xC));
+      *((float *) (o + 0x3C)) = *((float *) (o + 0x10));
+      *((float *) (o + 0x40)) = *((float *) (o + 0x14));
+      *((float *) (o + 0x50)) = *((float *) (o + 0x18));
+      *((float *) (o + 0x2C)) = p->getFloatDef(lbl_8055C608, *((float *) o));
+      *((float *) (o + 0x30)) = p->getFloatDef(lbl_8055C60C, 20.0f + (*((float *) (o + 4))));
+      *((float *) (o + 0x34)) = p->getFloatDef(lbl_8055C610, *((float *) (o + 8)));
+      if (p->has(name + 0x6A8) != 0)
+      {
+        *((float *) (o + 0x54)) = p->getFloat(name + 0x6A8);
+      }
+      else
+        if (p->has(lbl_8055C614) != 0)
+      {
+        *((float *) (o + 0x54)) = 0.75f * p->getFloat(lbl_8055C614);
+      }
+      else
+      {
+        *((float *) (o + 0x54)) = *((float *) (o + 0x50));
+      }
+      *((float *) (o + 0x44)) = p->getFloatDef(lbl_8055C61C, *((float *) (o + 0x38)));
+      *((float *) (o + 0x48)) = p->getFloatDef(lbl_8055C624, *((float *) (o + 0x3C)));
+      *((float *) (o + 0x4C)) = p->getFloatDef(lbl_8055C62C, *((float *) (o + 0x40)));
+    }
+    else
+    {
+      *((unsigned char *) (o + 0x1C)) = 0;
+    }
+    return 1;
+  }
+  return 0;
 }
 #pragma cplusplus reset
 
@@ -1618,18 +1655,17 @@ extern "C" int fn_80272DCC(void *arg0, Parser2 *arg1) {
 
 #pragma scheduling invalid_target
 void fn_80273354(void) {
-    int a = 3, b = 2, c = 1;
     unsigned char *ptr = lbl_8049A258;
     memset(ptr, 0, 0x64);
-    *(int *)(ptr + 0x1C) = c;
+    *(int *)(ptr + 0x1C) = 1;
     *(int *)(ptr + 0x18) = 0;
-    *(int *)(ptr + 0x2C) = c;
-    *(int *)(ptr + 0x30) = c;
-    *(int *)(ptr + 0x40) = b;
-    *(int *)(ptr + 0x44) = a;
+    *(int *)(ptr + 0x2C) = 1;
+    *(int *)(ptr + 0x40) = 2;
+    *(int *)(ptr + 0x30) = 1;
+    *(int *)(ptr + 0x44) = 3;
     *(int *)(ptr + 0x54) = 5;
-    *(int *)(ptr + 0x58) = a;
-    ((void (*)(int, int, int, void *))fn_8027156C)(a, b, c, ptr);
+    *(int *)(ptr + 0x58) = 3;
+    ((void (*)(int, int, int, void *))fn_8027156C)(3, 2, 1, ptr);
 }
 extern int lbl_8055F54C;
 /* The CamType the last camera update applied: fn_80271624 compares it with the camera
@@ -1787,109 +1823,160 @@ void fn_802735F4(int objectIndex, signed char state) {
 }
 
 #pragma scheduling invalid_target
-void fn_80273604(void *arg0, s32 arg1) {
-    extern float PSVECMag(float *);
-    extern double sin(float), cos(float);
-    extern void fn_80015B20(void *, float *, void *);
-    extern void fn_801BFD34(void *, float *, void *);
-    extern void fn_802704D0();
-    extern void fn_802704D4(s32, void *);
-    extern s32 fn_80273494(s32);
-    extern void fn_80273BD0(void);
-    extern void placeCameraMode2(void);
-    extern void fn_802E30C8(const char *, ...);
-    extern unsigned char lbl_8049A258[];
-    extern u8 lbl_80346BA0[];
-    extern char lbl_80347310[];
-    extern float lbl_80563F48, lbl_80563F4C, lbl_80563F50, lbl_80563F9C;
-    u8 *table;
-    u8 *state;
-    s32 kind;
-    table = (u8 *)&lbl_8049A258 + arg1 * 0x14;
-    state = lbl_80346BA0 + ((*(s32 *)(table + 4) + *(s32 *)(table + 0xC))) * 0x28;
-    kind = *(s32 *)state;
-    switch (kind) {
-    case 0x22: {
-        struct Scratch { float vec[3]; float pad; float matrix[9]; float pos[3]; } scratch;
-        float mag, nx, ny, nz, sine, oneMinusCos, t0, t1, t2, t3, t4, t5, cosine;
-        register float scale = 0.0174532925f;
-        *(s32 *)((u8 *)arg0 + 88) = *(s32 *)((u8 *)arg0 + 192); *(s32 *)((u8 *)arg0 + 92) = *(s32 *)((u8 *)arg0 + 196); *(s32 *)((u8 *)arg0 + 96) = *(s32 *)((u8 *)arg0 + 200); *(s32 *)((u8 *)arg0 + 100) = *(s32 *)((u8 *)arg0 + 204);
-        *(s32 *)((u8 *)arg0 + 104) = *(s32 *)((u8 *)arg0 + 208); *(s32 *)((u8 *)arg0 + 108) = *(s32 *)((u8 *)arg0 + 212); *(s32 *)((u8 *)arg0 + 112) = *(s32 *)((u8 *)arg0 + 216); *(s32 *)((u8 *)arg0 + 116) = *(s32 *)((u8 *)arg0 + 220);
-        *(s32 *)((u8 *)arg0 + 120) = *(s32 *)((u8 *)arg0 + 224); *(s32 *)((u8 *)arg0 + 124) = *(s32 *)((u8 *)arg0 + 228); *(s32 *)((u8 *)arg0 + 128) = *(s32 *)((u8 *)arg0 + 232); *(s32 *)((u8 *)arg0 + 132) = *(s32 *)((u8 *)arg0 + 236);
-        scratch.pos[0] = *(float *)(state + 8);
-        scratch.pos[1] = *(float *)(state + 0xC);
-        scratch.pos[2] = *(float *)(state + 0x10);
-        scratch.vec[0] = *(float *)(state + 0x14) * scale;
-        scratch.vec[1] = *(float *)(state + 0x18) * scale;
-        scratch.vec[2] = *(float *)(state + 0x1C) * scale;
-        nz = PSVECMag(scratch.vec);
-        if (nz > lbl_80563F9C) {
-            t0 = lbl_80563F50 / nz;
-            nx = t0 * scratch.vec[0]; ny = t0 * scratch.vec[1]; mag = t0 * scratch.vec[2];
-            sine = (float)sin(nz);
-            cosine = (float)cos(nz);
-            oneMinusCos = lbl_80563F50 - cosine;
-            t1 = sine * mag;
-            t2 = oneMinusCos * nx;
-            t3 = ny * t2;
-            scratch.matrix[0] = cosine + (oneMinusCos * (nx * nx));
-            t4 = mag * t2;
-            t5 = sine * ny;
-            scratch.matrix[1] = t3 + t1;
-            t0 = mag * (oneMinusCos * ny);
-            t2 = sine * nx;
-            scratch.matrix[3] = t3 - t1;
-            scratch.matrix[2] = t4 - t5;
-            scratch.matrix[4] = cosine + (oneMinusCos * (ny * ny));
-            scratch.matrix[5] = t0 + t2;
-            scratch.matrix[6] = t4 + t5;
-            scratch.matrix[7] = t0 - t2;
-            scratch.matrix[8] = cosine + (oneMinusCos * (mag * mag));
-        } else {
-            scratch.matrix[1] = lbl_80563F48;
-            scratch.matrix[0] = lbl_80563F50;
-            scratch.matrix[2] = lbl_80563F48;
-            scratch.matrix[3] = lbl_80563F48;
-            scratch.matrix[4] = lbl_80563F50;
-            scratch.matrix[5] = lbl_80563F48;
-            scratch.matrix[6] = lbl_80563F48;
-            scratch.matrix[7] = lbl_80563F48;
-            scratch.matrix[8] = lbl_80563F50;
-        }
-        fn_801BFD34((u8 *)arg0 + 0x7C, scratch.pos, (u8 *)arg0 + 0xC0);
-        fn_80015B20((u8 *)arg0 + 0x58, scratch.matrix, (u8 *)arg0 + 0xC0);
-        *(float *)((u8 *)arg0 + 0xBC) = *(float *)(state + 0x20) * lbl_80563F4C;
-        return;
+void fn_80273604(void *arg0, s32 arg1)
+{
+  extern float PSVECMag(float *);
+  extern double sin(float);
+  extern double cos(float);
+  extern void fn_80015B20(void *, float *, void *);
+  extern void fn_801BFD34(void *, float *, void *);
+  extern void fn_802704D0();
+  extern void fn_802704D4(s32, void *);
+  extern s32 fn_80273494(s32);
+  extern void fn_80273BD0(void);
+  extern void fn_80274268(void);
+  extern void Abend_Log(const char *, ...);
+  extern unsigned char lbl_8049A258[];
+  extern u8 lbl_80346BA0[];
+  extern char lbl_80347310[];
+  extern float lbl_80563F48;
+  extern float lbl_80563F4C;
+  extern float lbl_80563F50;
+  extern float lbl_80563F9C;
+  u8 *table;
+  u8 *state;
+  s32 kind;
+  table = ((u8 *) (&lbl_8049A258)) + (arg1 * 0x14);
+  state = lbl_80346BA0 + (((*((s32 *) (table + 4))) + (*((s32 *) (table + 0xC)))) * 0x28);
+  kind = *((s32 *) state);
+  switch (kind)
+  {
+    case 0x22:
+    {
+      struct Scratch
+      {
+        float vec[3];
+        float pad;
+        float matrix[9];
+        float pos[3];
+      } scratch;
+      float mag;
+      float nx;
+      float ny;
+      float nz;
+      float sine;
+      float oneMinusCos;
+      float t0;
+      float t1;
+      float t2;
+      register float t3;
+      float t4;
+      float t5;
+      float cosine;
+      float scale = 0.0174532925f;
+      *((s32 *) (((u8 *) arg0) + 88)) = *((s32 *) (((u8 *) arg0) + 192));
+      *((s32 *) (((u8 *) arg0) + 92)) = *((s32 *) (((u8 *) arg0) + 196));
+      *((s32 *) (((u8 *) arg0) + 96)) = *((s32 *) (((u8 *) arg0) + 200));
+      *((s32 *) (((u8 *) arg0) + 100)) = *((s32 *) (((u8 *) arg0) + 204));
+      *((s32 *) (((u8 *) arg0) + 104)) = *((s32 *) (((u8 *) arg0) + 208));
+      *((s32 *) (((u8 *) arg0) + 108)) = *((s32 *) (((u8 *) arg0) + 212));
+      *((s32 *) (((u8 *) arg0) + 112)) = *((s32 *) (((u8 *) arg0) + 216));
+      *((s32 *) (((u8 *) arg0) + 116)) = *((s32 *) (((u8 *) arg0) + 220));
+      *((s32 *) (((u8 *) arg0) + 120)) = *((s32 *) (((u8 *) arg0) + 224));
+      *((s32 *) (((u8 *) arg0) + 124)) = *((s32 *) (((u8 *) arg0) + 228));
+      *((s32 *) (((u8 *) arg0) + 128)) = *((s32 *) (((u8 *) arg0) + 232));
+      *((s32 *) (((u8 *) arg0) + 132)) = *((s32 *) (((u8 *) arg0) + 236));
+      scratch.pos[0] = *((float *) (state + 8));
+      scratch.pos[1] = *((float *) (state + 0xC));
+      scratch.pos[2] = *((float *) (state + 0x10));
+      scratch.vec[0] = (*((float *) (state + 0x14))) * scale;
+      scratch.vec[1] = (*((float *) (state + 0x18))) * scale;
+      scratch.vec[2] = (*((float *) (state + 0x1C))) * scale;
+      nz = PSVECMag(scratch.vec);
+      if (nz > lbl_80563F9C)
+      {
+        t0 = lbl_80563F50 / nz;
+        nx = t0 * scratch.vec[0];
+        ny = t0 * scratch.vec[1];
+        mag = t0 * scratch.vec[2];
+        sine = (float) sin(nz);
+        cosine = (float) cos(nz);
+        oneMinusCos = lbl_80563F50 - cosine;
+        t1 = sine * mag;
+        t2 = oneMinusCos * nx;
+        t3 = ny * t2;
+        scratch.matrix[0] = cosine + (oneMinusCos * (nx * nx));
+        t4 = mag * t2;
+        t5 = sine * ny;
+        t0 = mag * (oneMinusCos * ny);
+        scratch.matrix[1] = t3 + t1;
+        ;
+        scratch.matrix[3] = t3 - t1;
+        scratch.matrix[2] = t4 - t5;
+        scratch.matrix[4] = cosine + (oneMinusCos * (ny * ny));
+        scratch.matrix[5] = (mag * (oneMinusCos * ny)) + (sine * nx);
+        scratch.matrix[6] = t4 + t5;
+        scratch.matrix[8] = cosine + (oneMinusCos * (mag * mag));
+        scratch.matrix[7] = t0 - (sine * nx);
+      }
+      else
+      {
+        scratch.matrix[0] = lbl_80563F50;
+        scratch.matrix[1] = lbl_80563F48;
+        scratch.matrix[2] = lbl_80563F48;
+        scratch.matrix[3] = lbl_80563F48;
+        scratch.matrix[4] = lbl_80563F50;
+        scratch.matrix[5] = lbl_80563F48;
+        scratch.matrix[6] = lbl_80563F48;
+        scratch.matrix[7] = lbl_80563F48;
+        scratch.matrix[8] = lbl_80563F50;
+      }
+      fn_801BFD34(((u8 *) arg0) + 0x7C, scratch.pos, ((u8 *) arg0) + 0xC0);
+      fn_80015B20(((u8 *) arg0) + 0x58, scratch.matrix, ((u8 *) arg0) + 0xC0);
+      *((float *) (((u8 *) arg0) + 0xBC)) = (*((float *) (state + 0x20))) * lbl_80563F4C;
+      return;
     }
+
     case 0:
-        fn_80273BD0();
-        return;
+      fn_80273BD0();
+      return;
+
     case 2:
-        placeCameraMode2();
-        return;
+      fn_80274268();
+      return;
+
     case 4:
+
     case 5:
-    case 7: {
-        s32 other = fn_80273494(*(s32 *)((u8 *)arg0 + 4));
-        if (other != 6 && other != 0 && other != arg1) {
-            u8 *otherTable = (u8 *)&lbl_8049A258 + other * 0x14;
-            u8 *otherState = lbl_80346BA0 + ((*(s32 *)(otherTable + 4) + *(s32 *)(otherTable + 0xC))) * 0x28;
-            fn_802704D0(*(s32 *)state, *(s32 *)otherState, arg0, *(s32 *)(otherTable + 4));
-        } else {
-            s32 wrap = *(s32 *)(table + 8);
-            s32 start2 = *(s32 *)(table + 4);
-            s32 count2 = *(s32 *)(table + 0xC);
-            s32 index = start2 + ((wrap + count2 - 1) % wrap);
-            u8 *prevState = lbl_80346BA0 + index * 0x28;
-            fn_802704D0(*(s32 *)state, *(s32 *)prevState, arg0, start2, wrap);
-        }
-        return;
+
+    case 7:
+    {
+      s32 other = fn_80273494(*((s32 *) (((u8 *) arg0) + 4)));
+      if (((other != 6) && (other != 0)) && (other != arg1))
+      {
+        u8 *otherTable = ((u8 *) (&lbl_8049A258)) + (other * 0x14);
+        u8 *otherState = lbl_80346BA0 + (((*((s32 *) (otherTable + 4))) + (*((s32 *) (otherTable + 0xC)))) * 0x28);
+        fn_802704D0(*((s32 *) state), *((s32 *) otherState), arg0, *((s32 *) (otherTable + 4)));
+      }
+      else
+      {
+        s32 wrap = *((s32 *) (table + 8));
+        s32 start2 = *((s32 *) (table + 4));
+        s32 count2 = *((s32 *) (table + 0xC));
+        s32 index = start2 + (((wrap + count2) - 1) % wrap);
+        u8 *prevState = lbl_80346BA0 + (index * 0x28);
+        fn_802704D0(*((s32 *) state), *((s32 *) prevState), arg0, start2, wrap);
+      }
+      return;
     }
+
     default:
-        fn_802E30C8(lbl_80347310, kind);
-        fn_802704D4(4, arg0);
-        return;
-    }
+      Abend_Log(lbl_80347310, kind);
+      fn_802704D4(4, arg0);
+      return;
+
+  }
+
 }
 extern int fn_80128668(void);
 int fn_80273978(int object, int deleteFlag) {

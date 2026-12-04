@@ -492,7 +492,7 @@ void fn_8000F884(void) {
     extern s32 fn_80235FD8(s32);
     extern f32 getPictureWidth(s32, s32);
     extern f32 getPictureHeight(s32, s32);
-    extern void fn_802E30C8(const char *, ...);
+    extern void Abend_Log(const char *, ...);
     extern char lbl_802FC5CC[];
     extern char lbl_802FC590[];
     extern s32 lbl_80558AA0;
@@ -524,9 +524,9 @@ void fn_8000F884(void) {
         handle = ArtSetGet(id);
         lbl_80351738[0x14] = handle;
         if (handle == 0) {
-            fn_802E30C8(lbl_802FC5CC, id);
+            Abend_Log(lbl_802FC5CC, id);
         } else if (fn_80235FD8(handle) < 4) {
-            fn_802E30C8(lbl_802FC590, id);
+            Abend_Log(lbl_802FC590, id);
             fn_80235380(lbl_80351738[0x14]);
         } else {
             lbl_80351738[0x15] = 0x66000000;
@@ -549,9 +549,9 @@ void fn_8000F884(void) {
         handle = ArtSetGet(id);
         lbl_80351738[0x14] = handle;
         if (handle == 0) {
-            fn_802E30C8(lbl_802FC5CC, id);
+            Abend_Log(lbl_802FC5CC, id);
         } else if (fn_80235FD8(handle) < 4) {
-            fn_802E30C8(lbl_802FC590, id);
+            Abend_Log(lbl_802FC590, id);
             fn_80235380(lbl_80351738[0x14]);
         } else {
             lbl_80351738[0x15] = 0x66000000;

@@ -21,7 +21,7 @@ extern void fn_8012A364(void **, void *); /* push an element back onto a pool */
 extern void fn_8012A570(u32, void *);
 extern void fn_8012A5E8(void *);
 extern void Abend_Panic(const char *);
-extern void fn_802E30C8(char *);
+extern void Abend_Log(char *);
 extern void fn_8022ED50(s32);
 extern f32 dotProduct3(f32, f32, f32, f32, f32, f32); /* matrix multiply-accumulate */
 extern void fn_80128668(void *);  /* free */
@@ -142,7 +142,7 @@ void fn_8022EBF0(void) {
     void *node;
 
     if (((s32 *)lbl_8055F004)[1] != 0) {
-        ((void (*)(char *, ...))fn_802E30C8)(lbl_80340308);
+        ((void (*)(char *, ...))Abend_Log)(lbl_80340308);
         node = fn_8022EC7C();
         goto test;
 loop:

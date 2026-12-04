@@ -69,7 +69,7 @@ extern f32 lbl_80560234;
 // Externs for fn_8000D100
 extern char lbl_802FC1CC[];
 extern void fn_80206454(void);
-extern void fn_802E30C8(const char*, ...);
+extern void Abend_Log(const char*, ...);
 extern void Sound_start(void);
 
 // Externs for fn_8000CCB8
@@ -225,7 +225,7 @@ void fn_8000D100(void) {
     ((void (*)(s32, f32))fn_80209190)(lbl_8055D410, lbl_80560218);
     fn_80206454();
     if (lbl_8055D404 != 0) {
-        fn_802E30C8(lbl_802FC1CC);
+        Abend_Log(lbl_802FC1CC);
         lbl_8055D404 = 0;
         return;
     }

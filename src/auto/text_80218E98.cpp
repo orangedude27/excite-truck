@@ -108,7 +108,7 @@ extern "C" char lbl_8055B880;
 #pragma pop
 extern "C" void *lbl_8033E3D4[];
 extern "C" void *lbl_8033DF30[];
-extern "C" void fn_802E30C8(const char *, ...);
+extern "C" void Abend_Log(const char *, ...);
 extern "C" s32 fn_8022D1B4(const char *);
 extern "C" const char lbl_8033D940[];
 
@@ -5562,7 +5562,7 @@ extern "C" void fn_80221970(void *arg0)
         }
         else
         {
-          fn_802E30C8(lbl_8033D9F8);
+          Abend_Log(lbl_8033D9F8);
           gxCanvasFillRect(left, y0, right, y1, lbl_8055FBDC);
           color = lbl_8055FBE0;
           gxCanvasFillRect(left, y1 - 1, right, y1, color);
@@ -5592,7 +5592,7 @@ extern "C" void fn_80221970(void *arg0)
         }
         else
         {
-          fn_802E30C8(lbl_8033D9F8);
+          Abend_Log(lbl_8033D9F8);
           gxCanvasFillRect(left, top, right, bottom, lbl_8055FBDC);
           color = lbl_8055FBE0;
           gxCanvasFillRect(left, bottom - 1, right, bottom, color);
@@ -6971,7 +6971,7 @@ active:
     if (*(s32 *)((u8 *)widget + 0x258) != 0 &&
         ((s32 (*)(s32, s32))fn_802ECF90)(*(s32 *)((u8 *)widget + 0x254), *(s32 *)((u8 *)widget + 0x258)) == 0) {
         fn_802ECFF4(*(s32 *)((u8 *)widget + 0x254));
-        fn_802E30C8(lbl_8033DA90, *(s32 *)((u8 *)widget + 0x258));
+        Abend_Log(lbl_8033DA90, *(s32 *)((u8 *)widget + 0x258));
         *(s32 *)((u8 *)widget + 0x254) = fn_802ECF08(
             *(s32 *)((u8 *)widget + 0x258),
             *(u8 *)((u8 *)widget + 0x25C) == 0);
@@ -7025,7 +7025,7 @@ extern "C" void *fn_802241C8(void *object, void *descriptor) {
     s32 imageRes = ((s32 (*)(void *))gxGetImageArt)(pathBuffer);
     *(s32 *)((u8 *)object + 0x254) = imageRes;
     if (imageRes == 0) {
-        fn_802E30C8(lbl_8033DABC, pathBuffer);
+        Abend_Log(lbl_8033DABC, pathBuffer);
     }
 
     return object;
@@ -7108,7 +7108,7 @@ extern "C" void *fn_8022435C(void *arg0, s32 arg1, void *arg2,
         s32 handle = ((s32 (*)(void *))gxGetImageArt)(name);
         *(s32 *)(self + 0x280) = handle;
         if (handle == 0)
-            fn_802E30C8(lbl_8033DABC, name);
+            Abend_Log(lbl_8033DABC, name);
     }
     return self;
 }
@@ -8027,7 +8027,7 @@ extern "C" u32 fn_802268E8(void *arg0) {
 }
 
 extern char lbl_8033DAF8[];
-extern "C" void fn_802E30C8(const char *, ...);
+extern "C" void Abend_Log(const char *, ...);
 extern "C" void *fn_8022EE9C(void);
 /* Set up a "RotImage" UI element: resolve its named image, grab a draw region,
  * compute centering offsets from its size, and position the region from the
@@ -8051,7 +8051,7 @@ extern "C" void *fn_802269A8(void *obj, void *param) {
     fn_80218F80();
     *(void **)image = ROT_VTABLE;
     if ((image->result = ((s32 (*)(void *))gxGetImageArt)((u8 *)param + 0x40)) == 0)
-        fn_802E30C8(ROT_ERR_MSG, (u8 *)((u32)param + 0x40));
+        Abend_Log(ROT_ERR_MSG, (u8 *)((u32)param + 0x40));
     image->region = fn_8022EE9C();
     screenToCentered(&image->coords[0], &image->coords[1], image->width, image->height);
     image->diff = (f32)(image->total - image->height);
@@ -8186,20 +8186,20 @@ extern "C" void *fn_80226CBC(void *arg0, void *arg1) {
     *(f32 *)(self + 0x254) = (f32)((Vf78 *)self)->get();
     s32 type = *(s32 *)(arg + 0x9C);
     *(s32 *)(self + 0x258) = type;
-    if (type < 0 || type > 15) fn_802E30C8(base + 0x2A4, type);
+    if (type < 0 || type > 15) Abend_Log(base + 0x2A4, type);
     if (*(s32 *)(self + 0x258) == 0 || *(s32 *)(self + 0x258) == 1) {
         if (!lbl_8055EFBC) {
             lbl_8055EFBC = 1;
-            fn_802E30C8(lbl_8055B8A4, base + 0x2D0);
+            Abend_Log(lbl_8055B8A4, base + 0x2D0);
         }
         if (*(s32 *)(self + 0x258) == 0) *(s32 *)(self + 0x258) = 4;
         else *(s32 *)(self + 0x258) = 7;
     }
     char *name = base + 0x328;
     *(s32 *)(self + 0x244) = fn_8023512C((s32)name);
-    if (!*(s32 *)(self + 0x244)) fn_802E30C8(base + 0x338, name);
+    if (!*(s32 *)(self + 0x244)) Abend_Log(base + 0x338, name);
     if (*(s32 *)(self + 0x244) && fn_80235FD8(*(s32 *)(self + 0x244)) != 15) {
-        fn_802E30C8(base + 0x368, name, fn_80235FD8(*(s32 *)(self + 0x244)));
+        Abend_Log(base + 0x368, name, fn_80235FD8(*(s32 *)(self + 0x244)));
         fn_80235380(*(void **)(self + 0x244));
         *(s32 *)(self + 0x244) = 0;
     }
@@ -8311,7 +8311,7 @@ extern "C" void fn_80227044(void *arg0, f32 x, f32 y, f32 z) {
 #define ColorBackground_vtable   lbl_8033DFB4
 #define Screen_toCentre          screenToCentered
 #define LoadTexture              RegisterTextureByName
-#define ReportError              fn_802E30C8
+#define ReportError              Abend_Log
 #define NoTextureMsg             lbl_8033DC20 /* "Widget: ColorBackground can't find texture" */
 #define FadeTime_divisor         lbl_805634C8 /* 10.0f: descriptor count -> seconds */
 #define Time_inSeconds           fn_8023659C
@@ -8553,7 +8553,7 @@ extern "C" void *fn_80227D00(void *object) {
     result = ((s32 (*)(void *, void *))ArtSetGet)(lbl_8033DC4C, lbl_8033DEAC);
     *(s32 *)((u8 *)object + 0x244) = result;
     if (result == 0)
-        fn_802E30C8(lbl_8033DC58);
+        Abend_Log(lbl_8033DC58);
     return object;
 }
 
@@ -8611,15 +8611,15 @@ extern "C" void *fn_80227E84(void *self, s32 arg1, void *arg2, s32 arg3) {
     resource = ((s32 (*)(const char *, s32))loadFontTexture)(base + 0x20C, resource);
     *(s32 *)((u8 *)self + 0x250) = resource;
     if (resource == 0)
-        fn_802E30C8(base + 0x408);
+        Abend_Log(base + 0x408);
     resource = ((s32 (*)(const char *))ArtSetGet)(base + 0x42C);
     *(s32 *)((u8 *)self + 0x254) = resource;
     if (resource == 0)
-        fn_802E30C8(base + 0x438);
+        Abend_Log(base + 0x438);
     resource = ((s32 (*)(const char *))ArtSetGet)(base + 0x3D4);
     *(s32 *)((u8 *)self + 0x258) = resource;
     if (resource == 0)
-        fn_802E30C8(base + 0x3E0);
+        Abend_Log(base + 0x3E0);
     return self;
 }
 

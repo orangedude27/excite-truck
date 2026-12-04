@@ -89,7 +89,7 @@ extern s32 fn_80131810(void*);
 extern void* fn_801284F8(int, void*);
 extern void* fn_8012850C(int, void*);
 extern void Abend_Panic(const char*, ...);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 s32 fn_8001F41C(const char* arg);
 #define VFN(o, off, T) ((T)(*(void***)(o))[(off) / 4])
 typedef struct VObj VObj;
@@ -296,7 +296,7 @@ void fn_8001EFF0(void) {
                     }
                 } else {
                     s32 name = l.obj->vt->getAttr(l.obj, lbl_80558D5C);
-                    fn_802E30C8(l.base + 0x188, l.obj->vt->getName(l.obj), name);
+                    Abend_Log(l.base + 0x188, l.obj->vt->getName(l.obj), name);
                 }
             }
         }
@@ -386,13 +386,13 @@ reset:
 }
 #pragma scheduling on
 extern char lbl_802FE024[];
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 #pragma scheduling invalid_target
 /* Identity callback: clear one profile's achievements statistics block when notified of event 0. */
 void fn_8001F4C4(s32 profileIndex, s32 event) {
     switch (event) {
     case 0:
-        fn_802E30C8(lbl_802FE024, profileIndex);
+        Abend_Log(lbl_802FE024, profileIndex);
         memset(lbl_80358698 + profileIndex * ACH_BLOCK_SIZE, 0, ACH_BLOCK_SIZE);
         break;
     default:
@@ -427,53 +427,55 @@ void fn_8001F578(void) {
 #pragma scheduling on
 extern void *memcpy(void *, const void *, unsigned long);
 #pragma opt_propagation off
-void fn_8001F5BC(void *arg0, void *arg1, int arg2) {
-    int *a = (int *)arg0;
-    int *b = (int *)arg1;
-    char *input = (char *)arg1 + 0x50;
-    char *output = (char *)arg0;
-    char *entry;
-    int sum0, sum7, sum6, sum5, sum4, sum3, sum2, sum1;
-    int found, empty;
-    int e20, value20, value24;
-    unsigned int i, j;
-    sum0 = a[0] + b[0];
-    sum1 = a[1] + b[1];
-    sum2 = a[2] + b[2];
-    sum3 = a[3] + b[3];
-    sum4 = a[4] + b[4];
-    sum5 = a[5] + b[5];
-    sum6 = a[6] + b[6];
-    sum7 = a[7] + b[7];
-    a[0] = sum0;
-    a[1] = sum1;
-    a[2] = sum2;
-    a[3] = sum3;
-    a[4] = sum4;
-    a[5] = sum5;
-    a[6] = sum6;
-    a[7] = sum7;
-    i = 0;
-    for (; i < 0x32; i++, input += 0x28) {
-        entry = output + 0x50;
-        found = 0;
-        empty = -1;
-        for (j = 0; found == 0 && j < 0x32; entry += 0x28, j++) {
-            if (empty < 0 && (signed char)*entry == 0) {
-                empty = (int)j;
-            } else if (stricmp(entry, input) == 0) {
-                e20 = *(int *)(entry + 0x20);
-                found = 1;
-                value20 = e20 + *(int *)(input + 0x20);
-                value24 = *(int *)(input + 0x24);
-                *(int *)(entry + 0x20) = value20;
-                *(int *)(entry + 0x24) += value24;
-            }
-        }
-        if (found == 0) {
-            memcpy(output + 0x50 + empty * 0x28, input, 0x28);
-        }
+void fn_8001F5BC(const void *arg0, const void *arg1, int arg2)
+{
+  int *a = (int *) arg0;
+  int *b = (int *) arg1;
+  char *input = ((char *) arg1) + 0x50;
+  char *output = (char *) arg0;
+  char *entry;
+  int found;
+  int empty;
+  unsigned int i;
+  unsigned int j;
+  int temp;
+  a[0] = (temp = a[0] + b[0]);
+  a[1] = a[1] + b[1];
+  a[2] = a[2] + b[2];
+  a[3] = a[3] + b[3];
+  a[4] = a[4] + b[4];
+  a[5] = a[5] + b[5];
+  a[6] = a[6] + b[6];
+  a[7] = a[7] + b[7];
+  i = 0;
+  for (; i < 0x32; i++, input += 0x28)
+  {
+    entry = output + 0x50;
+    found = 0;
+    empty = -1;
+    for (j = 0; (found == 0) && (j < 0x32); entry += 0x28, j++)
+    {
+      if ((empty < 0) && (((signed char) (*entry)) == 0))
+      {
+        empty = (int) j;
+      }
+      else
+        if (stricmp(entry, input) == 0)
+      {
+        int value20 = ((*((int *) (entry + 0x20))) + (*((int *) (input + 0x20)))) & 0xFFFF;
+        int value24 = *((int *) (input + 0x24));
+        found = 1;
+        *((int *) (entry + 0x20)) = value20;
+        *((int *) (entry + 0x24)) += value24;
+      }
     }
+
+    if (found == 0)
+    {
+      memcpy((output + 0x50) + (empty * 0x28), input, 0x28);
+    }
+  }
+
 }
 /* RealName: Achievements_CommitPendingSessionStats (merge pending session stats into active block, then clear pending)
  * Merges lbl_8035AF38 (pending session achievements/statistics block) into
@@ -518,7 +520,7 @@ void fn_8001F7E4(s32 counterId, s32 amount) {
 #define GetAchCounterValue        fn_8001F89C
 #define CurrentPlayer             fn_8000DA10
 #define sPendingAchievementsBlock lbl_8035AF38
-#define DebugPrint                fn_802E30C8
+#define DebugPrint                Abend_Log
 #define kScoringLimiterMsg        lbl_802FE060
     /* RealName: Achievements_AddPendingCounterValue. Add `amount` to lifetime
        counter `counterId` in this session's pending block while achievements can
@@ -557,21 +559,25 @@ s32 fn_8001F89C(s32 counterId, s32 profileIndex) {
         return *(s32 *)(lbl_8035A718 + counterId * 4)
              + *(s32 *)(lbl_80358698 + profileIndex * 0x820 + counterId * 4);
     }
-    fn_802E30C8(lbl_802FE0A0);
+    Abend_Log(lbl_802FE0A0);
     return 0;
 }
 
 #pragma scheduling invalid_target
-void fn_8001F908(void *arg0) {
-    int *p = (int *)arg0;
-    int *tbl = (int *)lbl_80358698;
-    int idx = fn_8000DA10();
-    if (idx >= 0 && (u32)idx < 4U) {
-        p[1] = tbl[idx * 0x208 + p[0]];
-    } else {
-        p[1] = 0;
-    }
-    p[2] = p[1] + tbl[0x820 + p[0]] + tbl[0xA28 + p[0]];
+void fn_8001F908(void *arg0)
+{
+  int *p = (int *) arg0;
+  int *tbl = (int *) lbl_80358698;
+  int idx = fn_8000DA10();
+  if ((idx >= 0) && (((u32) idx) < 4U))
+  {
+    p[1] = tbl[((0, idx * 0x208)) + p[0]];
+  }
+  else
+  {
+    p[1] = 0;
+  }
+  p[2] = (p[1] + tbl[0x820 + p[0]]) + tbl[0xA28 + p[0, 0]];
 }
 /* How many of a lifetime counter's levels `value` reaches: walks the counter's
  * threshold rows in rising order and stops at the first one above it, so the
@@ -648,7 +654,9 @@ extern void *fn_80016720(const char *);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-int fn_8001FAC8(int arg0, const char *arg1) {
+int fn_8001FAC8(int arg0_in, const char *arg1) {
+  int arg0;
+int __repair_phase_arg0;
     register char *table = lbl_80358698;
     register char *name;
     register int total;
@@ -656,6 +664,7 @@ int fn_8001FAC8(int arg0, const char *arg1) {
     register char *region;
     register char *nameTable;
     register char *valueTable;
+  arg0 = arg0_in;
 
     name = (char *)fn_80016720(arg1);
     total = 0;
@@ -685,12 +694,12 @@ int fn_8001FAC8(int arg0, const char *arg1) {
     region = table + 0x28A0;
     nameTable = region + 0x50;
     valueTable = region + offset;
-    arg0 = 0;
-    for (; (unsigned int)arg0 < 0x32; arg0++) {
+    __repair_phase_arg0 = 0;
+    for (; (unsigned int)__repair_phase_arg0 < 0x32; __repair_phase_arg0++) {
         if (stricmp(nameTable, name) == 0)
             total += *(int *)(valueTable + 0x70);
-        valueTable += 0x28;
         nameTable += 0x28;
+        valueTable += 0x28;
     }
     return total;
 }

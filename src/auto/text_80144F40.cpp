@@ -90,7 +90,7 @@ struct Queue80145D8C {
 extern Queue80145D8C lbl_8042FBC0;
 extern char lbl_8032CEC8[];
 __declspec(section ".sdata") extern char lbl_80559E14[6];
-void fn_802E30C8(const char *);
+void Abend_Log(const char *);
 extern char lbl_8032D0D0[];
 void fn_8000FF88(s32, s32, s32, f32, f32, f32);
 extern char lbl_8032CF48[];
@@ -766,7 +766,7 @@ extern "C" void fn_80145D8C(void *layout) {
         items[slotIndex] = layout;
         return;
     }
-    ((void (*)(const char *, ...))fn_802E30C8)(lbl_8032D0D0);
+    ((void (*)(const char *, ...))Abend_Log)(lbl_8032D0D0);
 }
 
 static inline s32 findLayout80145DD8(void *obj) {

@@ -29,7 +29,7 @@ extern void fn_8027445C(void *);
 extern void fn_80273BD0(void *);
 extern void fn_802704D4(int, void *);
 extern void placeCameraMode2(void *);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern char lbl_803468F8[];
 typedef struct { float x, y, z; } V3_80267EF8;
 typedef struct { V3_80267EF8 r[4]; } M34_80267EF8;
@@ -2120,7 +2120,7 @@ void fn_80269BB0(int idx, unsigned int sel, int *out, float *outf) {
     case 4:
     case 5: fn_802704D4(sel, &r); break;
     case 11:
-    case 17: fn_802E30C8(lbl_803468F8); break;
+    case 17: Abend_Log(lbl_803468F8); break;
     default: break;
     }
     out[0] = r.w58; out[1] = r.w5c; out[2] = r.w60;

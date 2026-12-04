@@ -1798,43 +1798,42 @@ extern "C" s32 fn_801628E8(void *state) {
 #pragma cplusplus off
 #pragma scheduling on
 void *fn_80162938(void *arg0, s32 arg1) {
-    register void *self = arg0;
-    if (self != 0) {
-        *(void **)self = (void *)lbl_8032F858;
-        *((void **)self + 0x56C / 4) = (void *)(lbl_8032F858 + 0x68);
-        if ((u32)self + 0x56C != 0) {
-            if ((u32)self + 0x56C != 0) {
-                fn_8015857C((char *)self + 0x56C);
+    if (arg0 != 0) {
+        *(void **)arg0 = (void *)lbl_8032F858;
+        *((void **)arg0 + 0x56C / 4) = (void *)(lbl_8032F858 + 0x68);
+        if ((u32)arg0 + 0x56C != 0) {
+            if ((u32)arg0 + 0x56C != 0) {
+                fn_8015857C((char *)arg0 + 0x56C);
             }
         }
-        if ((u32)self + 0x570 != 0) {
-            if ((u32)self + 0x570 != 0) {
-                *(s32 *)((char *)self + 0x570) = 0;
-                *(s32 *)((char *)self + 0x574) = 0;
-                *(s32 *)((char *)self + 0x578) = 0;
+        if ((u32)arg0 + 0x570 != 0) {
+            if ((u32)arg0 + 0x570 != 0) {
+                *(s32 *)((char *)arg0 + 0x570) = 0;
+                *(s32 *)((char *)arg0 + 0x574) = 0;
+                *(s32 *)((char *)arg0 + 0x578) = 0;
             }
         }
-        if (self != 0) {
-            if ((u32)self + 0xE0 != 0) {
-                if ((u32)self + 0xE0 != 0) {
-                    *(s32 *)((char *)self + 0xE0) = 0;
-                    *(s32 *)((char *)self + 0xE4) = 0;
-                    *(s32 *)((char *)self + 0xE8) = 0;
+        if (arg0 != 0) {
+            if ((u32)arg0 + 0xE0 != 0) {
+                if ((u32)arg0 + 0xE0 != 0) {
+                    *(s32 *)((char *)arg0 + 0xE0) = 0;
+                    *(s32 *)((char *)arg0 + 0xE4) = 0;
+                    *(s32 *)((char *)arg0 + 0xE8) = 0;
                 }
             }
-            if (self != 0) {
-                if ((u32)self + 0x34 != 0) {
-                    if ((u32)self + 0x34 != 0) {
-                        *(s32 *)((char *)self + 0x34) = 0;
-                        *(s32 *)((char *)self + 0x38) = 0;
-                        *(s32 *)((char *)self + 0x3C) = 0;
+            if (arg0 != 0) {
+                if ((u32)arg0 + 0x34 != 0) {
+                    if ((u32)arg0 + 0x34 != 0) {
+                        *(s32 *)((char *)arg0 + 0x34) = 0;
+                        *(s32 *)((char *)arg0 + 0x38) = 0;
+                        *(s32 *)((char *)arg0 + 0x3C) = 0;
                     }
                 }
             }
         }
-        if (arg1 > 0) fn_80128668(self);
+        if (arg1 > 0) fn_80128668(arg0);
     }
-    return self;
+    return arg0;
 }
 
 #pragma cplusplus on
@@ -2309,20 +2308,20 @@ extern "C" void fn_801636E0(void *arg0) {
     extern void fn_801EA140(void *);
     extern void fn_802A95A8(f32 *, f32 *, f32, f32);
     extern void fn_802A95AC(s32);
-    extern s32 RingChallengeMaster_SelectSet(s32, s32, s32);
+    extern s32 fn_8016D294(s32, s32, s32);
     s32 i;
-    s32 firstOffset;
     u32 j;
+    s32 firstOffset;
     char *obj2;
     s32 secondOffset;
     float resetValue;
     char *self;
 
-    resetValue = lbl_8056184C;
     *(s32 *)((char *)arg0 + 8) = 0;
     self = (char *)arg0;
     i = 0;
     *(u8 *)((char *)arg0 + 0x10) = 0;
+    resetValue = lbl_8056184C;
     firstOffset = 0;
     *(float *)((char *)arg0 + 0xC) = resetValue;
     while (i < *(s32 *)(self + 0x38)) {
@@ -2335,8 +2334,8 @@ extern "C" void fn_801636E0(void *arg0) {
     }
 
     resetValue = lbl_80561848;
-    *(s32 *)(self + 0x94) = 0;
     i = 0;
+    *(s32 *)(self + 0x94) = 0;
     *(float *)(self + 0x98) = resetValue;
     secondOffset = 0;
     *(u8 *)(self + 0x88) = 0;
@@ -2367,7 +2366,7 @@ extern "C" void fn_801636E0(void *arg0) {
     *(u8 *)(self + 0x56D) = 0;
     *(float *)(self + 0x574) = resetValue;
     if (lbl_8055E304 > 0)
-        RingChallengeMaster_SelectSet(0, 0, lbl_8055E304 - 1);
+        fn_8016D294(0, 0, lbl_8055E304 - 1);
 }
 #pragma cplusplus reset
 #pragma scheduling on
@@ -2596,7 +2595,7 @@ unsigned char fn_80163F74(void *hud) {
     return *((unsigned char *)hud + 0x56D);
 }
 
-extern void fn_802E30C8(const char *, const char *);
+extern void Abend_Log(const char *, const char *);
 extern void MRModel_GetBoundingBoxArray(s32, f32 *);
 extern s32 fn_80207848(void *, s32);
 extern void *readNumberedIntPairs(void);
@@ -2628,7 +2627,7 @@ extern "C" void fn_80163F7C(void *arg0) {
 
     *(s32 *)(self + 0xA0) = result;
     if (result == -1) {
-        ((void (*)(const char *, ...))fn_802E30C8)((const char *)(base + 0x598), name);
+        ((void (*)(const char *, ...))Abend_Log)((const char *)(base + 0x598), name);
     } else {
         f32 first, second;
         ((void (*)(s32, f32 *))MRModel_GetBoundingBoxArray)(result, work.bounds);
@@ -3113,7 +3112,7 @@ s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
         best = 1;
       }
       mid.x = pts[best].x + (lbl_8056185C * (pts[(best + 1) % 3].x - pts[best].x));
-      mid.y = pts[best].y + (lbl_8056185C * (pts[(best + 1) % 3].y - pts[best].y));
+      mid.y = pts[best].y + (lbl_8056185C * (pts[(((short) best) + 1) % 3].y - pts[best].y));
       *((double *) (&copy)) = *((double *) (&mid));
       pos.x = copy.x;
       pos.y = copy.y;
@@ -3514,7 +3513,7 @@ extern "C" s32 fn_8016524C(void *a){
       E*e=*(E**)(*(s32*)lbl_8042FDEC+off);
       ((void(*)(R*,const char*,...))fn_80147230)(&c0,(const char*)&lbl_8055A0DC,e->label());
      }else ((void(*)(R*,const char*,...))fn_80147230)(&c0,(const char*)&lbl_8055A0DC,fn_80131234(t+0x66C));
-    }else if(!lbl_8055E308){lbl_8055E308=1;((void(*)(const char*,const char*,...))fn_802E30C8)((const char*)&lbl_8055A0DC,t+0x6E8);}
+    }else if(!lbl_8055E308){lbl_8055E308=1;((void(*)(const char*,const char*,...))Abend_Log)((const char*)&lbl_8055A0DC,t+0x6E8);}
    }
   }
  }

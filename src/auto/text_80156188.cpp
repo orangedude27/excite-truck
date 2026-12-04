@@ -225,7 +225,7 @@ done:
 extern s32 fn_801562BC(void*, s32, s32, s32);
 extern s32 fn_80156248(void*, s32);
 extern s32 loadIdealLineResource(void*);
-extern void fn_802E30C8(const char*, ...);
+extern void Abend_Log(const char*, ...);
 extern s32 fn_80138BA0(s32, s32);
 extern char lbl_8032E270[];
 extern char lbl_8032E2AC[];
@@ -247,12 +247,12 @@ s32 fn_801563BC(s32 nameArg, void *provider) {
     fn_801562BC(path, 0x40, nameArg, 0);
     resource = loadIdealLineResource(path);
     if (resource == 0) {
-        fn_802E30C8(lbl_8032E270, path);
+        Abend_Log(lbl_8032E270, path);
         fn_801562BC(path, 0x40, nameArg, 1);
         resource = loadIdealLineResource(path);
     }
     if (resource == 0) {
-        fn_802E30C8(lbl_8032E2AC, path);
+        Abend_Log(lbl_8032E2AC, path);
         resource = loadIdealLineResource((void *)fn_80156248(path, 0x40));
     } else {
         s32 value = ((Obj *)provider)->get(0);
@@ -434,7 +434,7 @@ extern "C" void fn_801564B0(void) {
                 const char *ocs = oc == 1 ? (const char *)&lbl_80559FC0 : (const char *)&lbl_80559FF0;
                 s32 cnt = resource->count;
                 const char *cs = cnt == 1 ? (const char *)&lbl_80559FC0 : (const char *)&lbl_80559FF0;
-                fn_802E30C8((const char *)base + 0x168, cnt, cs, oc, ocs,
+                Abend_Log((const char *)base + 0x168, cnt, cs, oc, ocs,
                             resource->value0, resource->value1);
             }
             ((ConfigVtable *)resource)->dispose();

@@ -26,7 +26,7 @@ extern void releaseValueFile(void *);
 extern s32 fn_80137C74(void);
 extern void *fn_802077A4(void *, s32, void *, void *);
 extern void *fn_80207848(void *, s32);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void fn_80209904(void);
 extern u8 lbl_8033C1E0[], lbl_8033C1F0[], lbl_8033C1FC[], lbl_8033C208[];
 extern u8 lbl_8033C21C[], lbl_8033C22C[], lbl_8033C238[], lbl_8033C248[];
@@ -97,7 +97,7 @@ if (z != M2C_FIELD(entry, f32 *, 0x68)) { M2C_FIELD(entry, u8 *, 0x6D) = 1; M2C_
 }
 ((Block *)block)->f30 = z;
 entry = ((Block *)block)->entry;
-if (entry == 0) { fn_802E30C8((const char *)&lbl_8033C208, text); result->count--; }
+if (entry == 0) { Abend_Log((const char *)&lbl_8033C208, text); result->count--; }
 else {
 M2C_FIELD(entry, s32 *, 0x10) = M2C_FIELD(arg0, s32 *, 0x1EC);
 text = ((M2CItem *)item)->f23((const char *)&lbl_8033C1FC);

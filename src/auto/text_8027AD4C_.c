@@ -67,7 +67,7 @@ extern char lbl_8055C770;
 long fn_80012854(void);
 void *fn_8001285C(long);
 int stricmp(const char *, const char *);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void fn_8001D8B4(void *, long);
 extern long fn_8027CEC4(long);
 extern long fn_8027CF3C(long);
@@ -129,7 +129,7 @@ extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
             if ((*(Second **)(p + 0x20))->m1(&lbl_8055C758) != 0) {
                 if (stricmp((*(Second **)(p + 0x20))->m3(&lbl_8055C758), name) == 0) {
                     if (found != 0) {
-                        fn_802E30C8(base + 0x1C, name);
+                        Abend_Log(base + 0x1C, name);
                     } else {
                         long id, r, key;
                         key = *(long *)p;
@@ -140,7 +140,7 @@ extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
                         if ((((unsigned long)(-r | r)) >> 31) != 0) {
                             fn_8001D8B4(a0 + 0x14, (*(Second **)(p + 0x20))->m21(id));
                         } else {
-                            fn_802E30C8(base + 0x6C, name, id);
+                            Abend_Log(base + 0x6C, name, id);
                         }
                     }
                 }
@@ -1161,7 +1161,7 @@ struct Ctx8027C2B8 {
 #pragma cplusplus on
 extern "C" void fn_8027C2B8(void *arg0, long arg1, void *arg2) {
     extern char lbl_80347A50[];
-    extern void *getValueFile(void *);
+    extern void *fn_80131808(void *);
     struct Ctx8027C2B8 *ctx = (struct Ctx8027C2B8 *)arg0;
     int tableCount;
     void *outerList;
@@ -1175,7 +1175,7 @@ extern "C" void fn_8027C2B8(void *arg0, long arg1, void *arg2) {
     int innerIndex;
     int itemCount;
     void **tableArray;
-    outerList = getValueFile(arg2);
+    outerList = fn_80131808(arg2);
     if (outerList == 0)
         return;
     outerCount = ctx->outerCount;
@@ -1189,18 +1189,19 @@ outer_loop:
     if (stricmp(name, (const char *)&lbl_8055C760) == 0) {
         tableCount = ctx->tableCount;
         tableArray = ctx->innerArray;
-        record = (char *)tableArray + tableCount * 0xC;
         ctx->tableCount = tableCount + 1;
+        record = (char *)tableArray + tableCount * 0xC;
         fn_8027C0D0(record, arg1, outerItem);
         innerIndex = 0;
         goto fetch_inner;
 inner_loop:
         name = ((char *(*)(void *))(*(void ***)innerItem)[2])(innerItem);
         if (stricmp(name, lbl_80347A50) == 0) {
+            void **tableArray_a1;
             itemCount = ctx->itemCount;
-            tableArray = ctx->tableArray;
+            tableArray_a1 = ctx->tableArray;
             ctx->itemCount = itemCount + 1;
-            fn_8027C014((char *)tableArray + itemCount * 0x14, arg1, *(long *)(record + 4), innerItem);
+            fn_8027C014((char *)tableArray_a1 + itemCount * 0x14, arg1, *(long *)(record + 4), innerItem);
         }
         innerIndex++;
 fetch_inner:
@@ -1250,7 +1251,7 @@ long fn_8027C4B4(long arg0, long arg1) {
         *(long *)(arg0 + 0xAF10) = 0;
         offset = 0;
         while (i < *(long *)(arg0 + 0xB00C)) {
-            releaseValueFile(*(long *)(*(long *)(arg0 + 0xB008) + offset));
+            fn_80131818(*(long *)(*(long *)(arg0 + 0xB008) + offset));
             offset += 4;
             i++;
         }
@@ -1411,7 +1412,9 @@ extern "C" long fn_8027C788(void *recordPtr) {
 long fn_8027C850(void *arg0) {
     char *name;
     long index;
-    name = *(char *volatile *)((char *)arg0 + 4);
+    register void *a;
+    a = *(char *volatile *)((char *)arg0 + 4);
+    name = a;
     index = fn_8027C1C8((void *)*(volatile long *)&lbl_8055F654, name);
     if (index == 0)
         return 1;

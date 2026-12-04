@@ -104,7 +104,7 @@ extern void PSVECCrossProduct(void *, void *, void *);
 extern char lbl_8055FC94;
 __declspec(section ".sdata") extern char lbl_8055D030[];
 extern char lbl_8034B4E0[];
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern float lbl_8055FC44;
 extern float lbl_8055FC48;
 
@@ -179,15 +179,15 @@ extern "C" void fn_802C82C4(int requestedMode) {
     sLetterboxMode = 0;
     switch (mode) {
     case DISPLAY_MODE_NORMAL:
-        fn_802E30C8(LOG_NORMAL_MODE);
+        Abend_Log(LOG_NORMAL_MODE);
         break;
     case DISPLAY_MODE_WIDESCREEN:
-        fn_802E30C8(LOG_WIDESCREEN_MODE);
+        Abend_Log(LOG_WIDESCREEN_MODE);
         sWidescreenMode = 1;
         sScaleX = SCALE_WIDE;
         break;
     case DISPLAY_MODE_LETTERBOX:
-        fn_802E30C8(LOG_LETTERBOX_MODE);
+        Abend_Log(LOG_LETTERBOX_MODE);
         sLetterboxMode = 1;
         sScaleX = SCALE_WIDE;
         sScaleY = SCALE_WIDE;
@@ -819,7 +819,7 @@ void fn_802C942C(int color) {
 #define sFullscreenWarned lbl_8055FC94
 #define sFormatString lbl_8055D030
 #define sUnsupportedMessage lbl_8034B4E0
-#define ReportOnce fn_802E30C8
+#define ReportOnce Abend_Log
     /* Report once that mrFullscreenAdd is unavailable; the one-shot flag keeps
        the message from being printed on every call. */
     if ((unsigned char)sFullscreenWarned != 0) return;
@@ -1536,6 +1536,6 @@ void fn_802CA0A0(void *owner) { drawIfVisible(owner); }
 extern char lbl_8055FC94;
 extern char lbl_8055D030[];
 extern char lbl_8034B4E0[];
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern float lbl_8055FC44;
 extern float lbl_8055FC48;

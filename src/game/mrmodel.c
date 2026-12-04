@@ -43,7 +43,7 @@ extern const char lbl_8034B3DC[];
 extern const char lbl_8034B34C[];
 int MRModel_ReleaseResource(int);
 int DrawList_isOutsideScene(void);
-int fn_802E30C8(const char *, int);
+int Abend_Log(const char *, int);
 int fn_802C6B44(int);
 int fn_802C6DC4(int, int, int, int);
 void fn_802C6C38(int);
@@ -764,8 +764,8 @@ void fn_802C6080(void) {
     e = (struct SubList *)(base + 0x64);
     for (i = 0, offset = 0; i < *(int *)(base + 0x64); i++, offset += 0x10) {
         if (*(int *)((char *)e->buf + offset) > 0) {
-            ((void (*)(const char *, ...))fn_802E30C8)(lbl_8034B258, i);
-            ((void (*)(const char *, ...))fn_802E30C8)(lbl_8034B294, ((int (*)(int))MRModel_GetResourceName)(i));
+            ((void (*)(const char *, ...))Abend_Log)(lbl_8034B258, i);
+            ((void (*)(const char *, ...))Abend_Log)(lbl_8034B294, ((int (*)(int))MRModel_GetResourceName)(i));
         }
     }
 
@@ -1128,7 +1128,7 @@ void fn_802C6C38(int modelId) {
 void fn_802C6CF8(int modelHandle) {
     int groupList;
     if (modelHandle == -1) {
-        ((int (*)(const char *, ...))fn_802E30C8)(lbl_8034B34C);
+        ((int (*)(const char *, ...))Abend_Log)(lbl_8034B34C);
         return;
     }
     groupList = MRModel_GetInstanceGroupList();
@@ -1257,7 +1257,7 @@ extern void mrModelNoopGroupHook(void);
     ((void (*)(void *, void *))VisitGroupIds)(groupList, mrModelNoopGroupHook);
 }
 
-#define Abend_warn(fmt, arg) ((int (*)(const char *, ...))fn_802E30C8)(fmt, arg)
+#define Abend_warn(fmt, arg) ((int (*)(const char *, ...))Abend_Log)(fmt, arg)
 #define sModelLoadInSceneFmt lbl_8034B3DC
 #define mrModelLoadResource fn_802C6B44
 #define mrModelCreateInstance fn_802C6DC4
@@ -1277,7 +1277,7 @@ void fn_802C703C(int modelId) {
 }
 
 int DrawList_isOutsideScene(void);
-int fn_802E30C8(const char*, int);
+int Abend_Log(const char*, int);
 extern const char lbl_8034B34C[];
 int MRModel_GetInstanceGroupList();
 int MRModel_ReleaseResource(int);
@@ -1301,6 +1301,7 @@ void DrawModelInstance(int instanceId) {
 
 #pragma opt_propagation reset
 void fn_802C70AC(int arg0, void *arg1, int arg2, int arg3) {
+    extern void *fn_802C5390(int);
     extern int fn_802D0514(void *);
     struct LocalResult {
         unsigned char status;
@@ -1309,22 +1310,22 @@ void fn_802C70AC(int arg0, void *arg1, int arg2, int arg3) {
         float vector[3];
     } local;
     const float *rot;
-    float *out;
+    register float *out;
     const float *input;
     void *manager;
     void *groupHeader;
-    int previousMask;
-    int ok;
+    unsigned long previousMask;
+    unsigned long ok;
 
     if (arg0 == -1)
         return;
     previousMask = lbl_8055D008;
-    lbl_8055D008 = arg3;
-    manager = MRModel_GetInstance(arg0);
+    lbl_8055D008 = (int)arg3;
+    manager = fn_802C5390(arg0);
     groupHeader = *(void **)((char *)manager + 4);
     rot = (const float *)((char *)groupHeader + 0x20);
-    out = local.vector;
     input = (const float *)arg1;
+    out = local.vector;
     if (out == rot) {
         float x, y, z;
         float m0, m3, m6, m1, m4, m7, m2, m5, m8;
@@ -1352,8 +1353,8 @@ void fn_802C70AC(int arg0, void *arg1, int arg2, int arg3) {
         m11 = input[4];
         m01 = input[1];
         m21 = input[7];
-        m12 = input[5];
         m02 = input[2];
+        m12 = input[5];
         m22 = input[8];
         out[0] = rot[2] * m20 + (rot[0] * m00 + rot[1] * m10);
         y = rot[1];
@@ -1364,14 +1365,14 @@ void fn_802C70AC(int arg0, void *arg1, int arg2, int arg3) {
     {
         float tx = out[0] + input[9];
         float ty = out[1] + input[10];
-        float tz = out[2] + input[11];
+        register float tz = out[2] + input[11];
         out[0] = tx;
         out[1] = ty;
         out[2] = tz;
     }
-    ok = isPointInViewVolume(out, &local.status, &local.scalar, *(float *)((char *)groupHeader + 0x1C));
-    if (ok != 0)
-        MRModel_SubmitInstance(arg0, fn_802D0514(arg1), arg2, local.status, local.scalar);
+    ok = fn_802C94A0(out, &local.status, &local.scalar, *(float *)((char *)groupHeader + 0x1C));
+    if (ok)
+        fn_802C57B4(arg0, fn_802D0514(arg1), arg2, local.status, local.scalar);
     lbl_8055D008 = previousMask;
 }
 extern unsigned char gModelDrawContext[];
@@ -1883,7 +1884,7 @@ void fn_802C7AE0(int arg0, void *arg1, int arg2, float farg0) {
         float tz = input[11] + local.vector[2];
         local.vector[0] = tx;
         local.vector[1] = ty;
-        local.vector[2] = tz + 0.0f;
+        local.vector[2] = tz;
     }
     {
         float *vec = DrawList_getGlobalDrawDirection();

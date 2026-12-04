@@ -96,7 +96,7 @@ extern char *strchr(const char *, int);
 extern char *strcpy(char *, const char *);
 extern int sscanf(const char *, const char *, ...);
 extern char lbl_8032B868[];
-extern int fn_802E30C8(const char *, ...);
+extern int Abend_Log(const char *, ...);
 extern int optionStringToInt(const char *);
 extern float optionStringToFloat(const char *);
 extern int optionStringToBool(const char *);
@@ -313,7 +313,7 @@ int setStringOption(int section, int key, char *valueStr) {
     *((unsigned char *)entry + 8) = optionStringToBool((char *)entry + 0x14);
     *(int *)entry = 3;
     if (strlen(valueStr) > 15) {
-        fn_802E30C8(lbl_8032B8F8, valueStr, (char *)entry + 0x14);
+        Abend_Log(lbl_8032B8F8, valueStr, (char *)entry + 0x14);
     }
 }
 
@@ -382,7 +382,7 @@ static inline int is_line_space(int c) {
         (*(unsigned short *)(*(int *)(table + 8) + c * 2) & 0x100);
 }
 extern int lbl_802F9308[];
-extern int fn_802E30C8(const char *, ...);
+extern int Abend_Log(const char *, ...);
 extern double atof(const char *);
 extern int fn_8002B1D8(void *, void *, int);
 extern int atoi(const char *);
@@ -431,10 +431,9 @@ check_invalid:
 #pragma dont_inline on
 int optionStringToInt(const char *arg0) {
     char *p = fn_801337E4((char *)arg0);
-    unsigned char b = *p;
     int isnum = 0;
     int isDigit;
-    int c = (signed char)b;
+    int c = (signed char)*p;
     int ctypeTable;
 
     if (c < 0) goto set_invalid;
@@ -448,15 +447,12 @@ check_invalid:
         ctypeTable = *(int *)((char *)&lbl_802FE850 + 0x38);
         isDigit = *(unsigned short *)(*(int *)(ctypeTable + 8) + c * 2) & 8;
     }
-    if (isDigit == 0) {
-        if ((signed char)b == '-')
-            return atoi(p);
-        return optionStringToBool(p);
-    }
-    return atoi(p);
+    if (isDigit != 0 || *p == '-')
+        return atoi(p);
+    return optionStringToBool(p);
 }
 
-extern int fn_802E30C8(const char *, ...);
+extern int Abend_Log(const char *, ...);
 extern double atof(const char *);
 #pragma scheduling invalid_target
 #pragma dont_inline on
@@ -550,7 +546,7 @@ int optionSectionFromName(char *sectionName) {
         }
         sectionIndex++;
     } while (sectionIndex < 0x11);
-    fn_802E30C8(lbl_8032B9FC, sectionName);
+    Abend_Log(lbl_8032B9FC, sectionName);
     return 0x12;
 }
 #pragma dont_inline reset
@@ -612,7 +608,7 @@ int readOptionsFile(int path, int ignoreVersion, int wantSection) {
                     section = newSection;
                 } else {
                     // "opt: bad section on line %d"
-                    fn_802E30C8(strings + 0x1B0, pos);
+                    Abend_Log(strings + 0x1B0, pos);
                 }
             } else if (c == ';' || c == 0 || c == '#') {  // comment or blank
             } else {
@@ -637,7 +633,7 @@ int readOptionsFile(int path, int ignoreVersion, int wantSection) {
                             }
                         } else {
                             // "Item %s:%s has no value"
-                            fn_802E30C8(strings + 0x1D0,
+                            Abend_Log(strings + 0x1D0,
                                         optionSectionName(section), buf);
                         }
                     }
@@ -646,7 +642,7 @@ int readOptionsFile(int path, int ignoreVersion, int wantSection) {
                            ignoreVersion != 0) {
                     inSection = 1;  // "version 2" (or told not to care)
                 } else {
-                    fn_802E30C8(strings + 0x1F4, path);  // "Wrong version"
+                    Abend_Log(strings + 0x1F4, path);  // "Wrong version"
                     ok = 0;
                 }
             }
@@ -654,7 +650,7 @@ int readOptionsFile(int path, int ignoreVersion, int wantSection) {
         releaseResource(data);
     } else {
         // "Couldn't open options file: %s"
-        fn_802E30C8(strings + 0x208, path);
+        Abend_Log(strings + 0x208, path);
     }
     return ok;
 }
@@ -700,7 +696,7 @@ check:
         strncpy(newEntry + 0x24, (char *)key, 0x14);
         newEntry[0x37] = 0;
         if (strlen((char *)key) >= 0x14)
-            fn_802E30C8(lbl_8032BA90, (char *)key, newEntry + 0x24);
+            Abend_Log(lbl_8032BA90, (char *)key, newEntry + 0x24);
         {
             register int zero = 0;
             register float initial = 0.0f;
@@ -718,11 +714,11 @@ check:
 #pragma peephole on
 int fn_80133F3C(int arg0) {
     int i = 0;
-    unsigned int offset;
     int *p;
+    int offset;
     goto check;
 loop:
-    offset = i * 0x38;
+    offset = 0x38 * i;
     if (arg0 == *(int *)((char *)p + offset + 0xC)) {
         p[1] = p[1] - 1;
         p = (int *)lbl_8055E07C;
@@ -801,7 +797,7 @@ void optionsRecordCallback(long stage, long unused) {
             if (callback) callback();
         }
     } else if (stage == SAVE_RECORD_LOAD_FAILED) {
-        fn_802E30C8(lbl_8032BAC8);  // "opt: loading error not handled!"
+        Abend_Log(lbl_8032BAC8);  // "opt: loading error not handled!"
     }
     if (stage == SAVE_RECORD_BEFORE_SAVE) fn_801337C8();  // sort the table
 }
@@ -819,7 +815,7 @@ extern void *memmove(void *, const void *, unsigned int);
 void fn_801341B4(int optionValue, int event) {
     switch (event) {
     case 0:
-        fn_802E30C8(lbl_8032BAE8, optionValue);
+        Abend_Log(lbl_8032BAE8, optionValue);
         fn_80133F3C(optionValue + 0xC);
         break;
     default:

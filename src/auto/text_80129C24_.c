@@ -6,7 +6,7 @@ extern void fn_80129C64(int);
 #define RNG_STATE_SIZE 0x19C
 #define InitRngState fn_80129E34       /* initialize RNG state block with two seeds */
 #define IsDebugSeedOverrideEnabled fn_80019B3C /* lbl_8055D5A0 bit 0 */
-#define DebugPrintf fn_802E30C8
+#define DebugPrintf Abend_Log
 #define sSeedLogFormat lbl_8032A5C0    /* "seed[%d]: %d, %d" */
 #define gRngStateBuffer lbl_804223F8   /* array of 0x19C-byte RNG state entries */
 #define Rng_NextFloat fn_8012A080      /* next [0,1) float drawn from a state block */
@@ -50,7 +50,7 @@ extern char lbl_804223F8[];
 #pragma pop
 extern int fn_80129E34(void *, int, int);
 extern int fn_80019B3C(void);
-extern int fn_802E30C8(const char *, int, int, int);
+extern int Abend_Log(const char *, int, int, int);
 extern char lbl_8032A5C0[];
 extern float fn_8012A080(void *);
 #pragma scheduling invalid_target

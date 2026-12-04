@@ -1180,7 +1180,7 @@ void fn_801F3514(void *arg0) {
     extern int setLightAmbientColor();
     extern int fn_802923C4();
     extern int DrawList_setGlobalDirection();
-    extern void fn_802E30C8(const char *, ...);
+    extern void Abend_Log(const char *, ...);
     extern double fn_8002F234(float);
     extern double atan(double);
     extern double sin(double);
@@ -1196,7 +1196,7 @@ void fn_801F3514(void *arg0) {
         *(float *)(p + 4) = a;
         *(float *)(p + 8) = b;
         *(float *)(p + 0xC) = c;
-        fn_802E30C8(lbl_8033ABC4);
+        Abend_Log(lbl_8033ABC4);
     }
     if (*fn_801E1F44() == 1) {
         float c, b, a;
@@ -1216,13 +1216,13 @@ void fn_801F3514(void *arg0) {
     f30 = (float)fn_8002F234(v[0] * v[0] + sq);
     f31 = -v[1];
     if ((float)atan(f31 / f30) < lbl_8055EC04) {
-        fn_802E30C8(lbl_8033AC18, (lbl_80562F84 * (float)atan(f31 / f30)) / lbl_80562F88, (lbl_80562F84 * lbl_8055EC04) / lbl_80562F88);
+        Abend_Log(lbl_8033AC18, (lbl_80562F84 * (float)atan(f31 / f30)) / lbl_80562F88, (lbl_80562F84 * lbl_8055EC04) / lbl_80562F88);
         v[0] = v[0] * ((float)cos(lbl_8055EC04) / f30);
         v[1] = -(float)sin(lbl_8055EC04);
         v[2] = v[2] * ((float)cos(lbl_8055EC04) / f30);
     }
     t = lbl_80562F44 + -v[1];
-    fn_802E30C8(lbl_8033ABF0, lbl_80562F64 + (lbl_80562F8C * -v[0]) / t, lbl_80562F64 + (lbl_80562F8C * -v[2]) / t);
+    Abend_Log(lbl_8033ABF0, lbl_80562F64 + (lbl_80562F8C * -v[0]) / t, lbl_80562F64 + (lbl_80562F8C * -v[2]) / t);
     DrawList_setGlobalDirection(v);
 }
 #pragma pop

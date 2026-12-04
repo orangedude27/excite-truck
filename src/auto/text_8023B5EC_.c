@@ -26,7 +26,7 @@ void fn_8023B618(void) {
     PrepareMenuSelectionLookup();
 }
 
-extern int fn_802E30C8(const char *, ...);
+extern int Abend_Log(const char *, ...);
 extern void runAttractMenu(void);
 extern void fn_80012794(void);
 extern void fn_80012788(void);
@@ -46,18 +46,18 @@ extern char lbl_803412EC[];
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Demo main mode: log entry, then run the demo/attract loop (runAttractMenu).
- * fn_802E30C8 prints "mmain: demo mode!". */
-void fn_8023B640(void) { fn_802E30C8(lbl_803412D8); runAttractMenu(); }
+ * Abend_Log prints "mmain: demo mode!". */
+void fn_8023B640(void) { Abend_Log(lbl_803412D8); runAttractMenu(); }
 #pragma scheduling on
 #pragma push
 #pragma scheduling invalid_target
 #pragma scheduling on
 /* E3 demo main mode: log entry, clear the model list, load setup 0x132,
    run the attract/demo selection flow, clear again, then load setup 0x12F.
-   (fn_802E30C8 prints "mmain: e3 demo mode!"; fn_80012794 flushes models;
+   (Abend_Log prints "mmain: e3 demo mode!"; fn_80012794 flushes models;
    fn_80012788 / fn_80012778 load modes 0x132 / 0x12F.) */
 void fn_8023B670(void) {
-    fn_802E30C8(lbl_803412EC);
+    Abend_Log(lbl_803412EC);
     fn_80012794();
     fn_80012788();
     runKioskDemoSelection();

@@ -7,7 +7,7 @@ extern s32 fn_8001D020(s32, s32, s32, const char *, s32, s32, f32);
 extern char lbl_802FD6D8[];
 extern const char lbl_80558CD0;
 extern u8 lbl_8055D5D8;
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void *fn_801284F8(s32, const char *);
 extern void fn_802E6BD8(u32, s32, void *, u32, void (*)(s32));
 extern void fn_8000DBC8(void *);
@@ -594,6 +594,7 @@ extern const char lbl_802FD750[];
 #pragma scheduling invalid_target
 #pragma scheduling on
 s32 fn_8001C35C(s32 arg0, s32 arg1, s32 arg2) {
+    extern s32 fn_802E317C(const char *);
     char *p;
     char *out;
     s32 room;
@@ -608,7 +609,7 @@ s32 fn_8001C35C(s32 arg0, s32 arg1, s32 arg2) {
     list = lbl_80358658[arg0];
     count = *(s32 *)((u8 *)list + 4);
     if (count + 1 > *(s32 *)((u8 *)list + 8)) {
-        ((s32 (*)(const char *, ...))Abend_Panic)(lbl_802FD750, arg0, 0x280);
+        ((s32 (*)(const char *, ...))fn_802E317C)(lbl_802FD750, arg0, 0x280);
     }
     list = lbl_80358658[arg0];
     count = *(s32 *)((u8 *)list + 4);
@@ -722,7 +723,7 @@ void *fn_8001C540(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg3 == 0) {
         return 0;
     }
-    fn_802E30C8(lbl_802FD894, name);
+    Abend_Log(lbl_802FD894, name);
     if (freeEntry == 0) {
         ((s32 (*)(const char *, ...))Abend_Panic)(lbl_802FD8C4, name);
     }
@@ -780,16 +781,15 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern int fn_80131234();
     extern int fn_801345D8();
     extern int fn_800122B4();
-    extern s32 Abend_Panic(const char *);
+    extern s32 fn_802E317C(const char *);
     char *base = lbl_802FD6D8;
     s32 a3 = arg3;
     s32 a2 = arg2;
     s32 a1 = arg1;
-    s32 sp8 = arg1;
     s32 outer = arg0 & 0x300;
     switch (outer) {
     case 0x100: {
-        f32 f = *(f32 *)&sp8;
+        f32 f = *(f32 *)&a1;
         switch (arg0 & 0x1FC00) {
         case 0x400:
             ((void (*)(void *, s32, f32))fn_80130978)((void *)a2, a3, f);
@@ -798,7 +798,7 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             ((void (*)(void *, s32, s32, f32))fn_801308E4)((void *)a2, a3, 1, f);
             break;
         default:
-            ((void (*)(const char *, ...))Abend_Panic)(base + 0x218, 0);
+            ((void (*)(const char *))fn_802E317C)(base + 0x218);
         case 0x4000:
             ((void (*)(void *, s32, void *, ...))fn_801345D8)((void *)a2, a3, &lbl_80558CA4, f);
             break;
@@ -826,7 +826,7 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             break;
         }
         default:
-            ((void (*)(const char *, ...))Abend_Panic)(base + 0x294, 0);
+            ((void (*)(const char *))fn_802E317C)(base + 0x294);
         case 0x4000:
             ((void (*)(void *, s32, void *, ...))fn_801345D8)((void *)a2, a3, &lbl_80558CCC, a1);
             break;
@@ -834,7 +834,7 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         break;
     }
     default:
-        ((void (*)(const char *, ...))Abend_Panic)(base + 0x2D8, arg0 & 0x300);
+        ((void (*)(const char *, ...))fn_802E317C)(base + 0x2D8, arg0 & 0x300);
         ((void (*)(void *, s32, void *, ...))fn_801345D8)((void *)a2, a3, base + 0x2FC);
         break;
     }
@@ -876,7 +876,7 @@ void fn_8001C9C4(void) {
     s32 slotUnk4 = 0;
     void *descriptor;
 
-    fn_802E30C8(base + 0x344, 0x3E7D0);
+    Abend_Log(base + 0x344, 0x3E7D0);
     lbl_8055D5CC = fn_801284F8(0x3E7D0, (const char *)&lbl_80558CD0);
     memset(lbl_8055D5CC, 0, 0x3E7D0);
     slotDescPtr = lbl_80358658;
@@ -1441,13 +1441,13 @@ void fn_8001D5F0(s32 command) {
     }
 }
 
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern const char lbl_802FDB04[];
 #pragma scheduling invalid_target
 #pragma scheduling on
 /* Stats_onIdentityEvent: identity callback (registered via fn_8000DBC8) that zeroes a player slot's statistics buffer and record count when event 0 (cleared) arrives. */
 void fn_8001D728(s32 slot, s32 event) {
-#define Debug_printf fn_802E30C8
+#define Debug_printf Abend_Log
 #define sStatsIdentityClearedFmt lbl_802FDB04
     switch (event) {
     case 0:

@@ -137,9 +137,8 @@ extern "C" f32 fn_8001DAE8(void) {
 
 #pragma dont_inline on
 extern "C" f32 fn_8001DAF0(void *arg0) {
-    register f32 called = fn_8001DAE8();
-    f32 value = (called - *(f32 *)((u8 *)arg0 + 4)) / *(f32 *)arg0;
-    f32 result = lbl_80560470;
+    register f32 value = (fn_8001DAE8() - *(f32 *)((u8 *)arg0 + 4)) / *(f32 *)arg0;
+    register f32 result = lbl_80560470;
     result = result < value ? result : value;
     result = result > lbl_80560474 ? lbl_80560474 : result;
     return result;
@@ -317,7 +316,7 @@ extern "C" s32 fn_801609C4(s32);
 extern "C" s32 fn_80160A90(void);
 extern "C" s32 fn_800167F4(s32);
 extern "C" s32 fn_80204CF0(void);
-extern "C" void fn_802E30C8(const char *, ...);
+extern "C" void Abend_Log(const char *, ...);
 extern "C" u32 lbl_80558D00;
 #pragma scheduling invalid_target
 /*
@@ -363,7 +362,7 @@ extern "C" u32 lbl_80558D00;
             scoreArtIdx = 4;
             break;
         default:
-            fn_802E30C8(strings + 0x158 /* "stdoverlay: Couldn't find score art idx ..." */,
+            Abend_Log(strings + 0x158 /* "stdoverlay: Couldn't find score art idx ..." */,
                         difficulty);
             scoreArtIdx = 0;
             break;

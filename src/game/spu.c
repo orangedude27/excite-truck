@@ -18,7 +18,7 @@ extern void KERNEL_AddResetCallback(void *arg0, void *arg1);
 extern int TRKReadBuffer_ui32(void);
 extern float ConfigGetWpadSpeakerVolume(void);
 extern void fn_80060CC0(int, int, void (*)());
-extern void fn_802E30C8(char *, int, char *, ...);
+extern void Abend_Log(char *, int, char *, ...);
 extern void *memset(void *, int, unsigned int);
 extern void SpuSpeaker_SpeakerOnCallback(int, int);
 extern void SpuSpeaker_MarkStreamReady();
@@ -268,7 +268,7 @@ struct SpkStream {
     *(int *)(stream + 0x24) = 1;
     *(int *)(stream + 0x28) = 0;
     memset(stream + 1, 0, 0x20);
-    ((void (*)(char *, int, ...))fn_802E30C8)(lbl_8034D384, channel);
+    ((void (*)(char *, int, ...))Abend_Log)(lbl_8034D384, channel);
 }
 #pragma scheduling on
 /* Completion callback for the WPAD_SPEAKER_ON command: if the remote accepted
@@ -284,7 +284,7 @@ struct SpkStream {
  * answered when the speaker is on and queues the play command, whose answer
  * SpuSpeaker_MarkStreamReady uses to mark the stream ready. */
 /* WPAD connect callback for the Wii remote speaker: log connect/disconnect, close the channel's speaker stream, and on connect request WPAD_SPEAKER_ON (queued via SpuSpeaker_SpeakerOnCallback). */ void fn_802E5264(int chan, int status) {
-    fn_802E30C8(spuConnectMsg, chan,
+    Abend_Log(spuConnectMsg, chan,
                  status < 0 ? spuNameDisconnect : spuNameConnect);
     spuStreams[chan].enabled = 0;
     if (status >= 0) fn_80060CC0(chan, WPAD_SPEAKER_ON, (void (*)())SpuSpeaker_SpeakerOnCallback);
@@ -440,7 +440,7 @@ void Spu_Init(void) {
     char *buf;
     long long now;
 
-    ((void (*)(char *, ...))fn_802E30C8)(sBeginLogName);
+    ((void (*)(char *, ...))Abend_Log)(sBeginLogName);
     lbl_8055FF8C = (void *)1;
     gAramSize = SPU_ARAM_SIZE;
     fn_801282F4();
@@ -450,7 +450,7 @@ void Spu_Init(void) {
     gAramBase = aram;
     gAramPos = aram;
     DCInvalidateRange((void *)gAramPos, gAramSize);
-    ((void (*)(char *, ...))fn_802E30C8)(sAramBaseFmt, gAramPos, gAramSize, (unsigned int)gAramSize >> 10);
+    ((void (*)(char *, ...))Abend_Log)(sAramBaseFmt, gAramPos, gAramSize, (unsigned int)gAramSize >> 10);
     TRKPostEvent(0);
     TRKMessageSend();
     fn_80031C6C(0);
@@ -699,7 +699,7 @@ void Spu_CacheVoiceByPath(int dirName, int fileName) {
 #define sResourcePathFmt lbl_8055D1E4      /* "*%s/%s" */
 #define sCachingFmt      lbl_8034D490      /* "Spu: caching %s" */
 #define sCacheFailedFmt  lbl_8034D4A0      /* "Spu: couldn't cache %s" */
-#define Abend_warn ((void (*)(char *, char *, ...))fn_802E30C8)
+#define Abend_warn ((void (*)(char *, char *, ...))Abend_Log)
     /* Build a SPU resource path from a directory and name, log it, and warn if caching fails. */
     char voicePath[0x108];
 
@@ -1122,7 +1122,7 @@ void fn_802E6264(void) {
         flags = 0;
         if ((int)lbl_8055FF8C != lbl_8055D1D0) {
             lbl_8055D1D0 = (int)lbl_8055FF8C;
-            ((void (*)(char *, ...))fn_802E30C8)(msg + 0x3C4);
+            ((void (*)(char *, ...))Abend_Log)(msg + 0x3C4);
             switch ((int)lbl_8055FF8C) {
             case 0:
             case 1:

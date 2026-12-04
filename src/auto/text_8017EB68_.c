@@ -236,7 +236,7 @@ extern f32 fn_801A7F98(void *);
 extern int fn_801A8E38(void *);
 extern int fn_801A8E68(void *);
 extern s32 fn_801A8F10(void *);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void Abend_Panic(const char *, ...);
 extern s32 fn_802E85B0(s32);
 extern const char lbl_80331E28[];
@@ -403,7 +403,7 @@ void fn_8017ED00(f32 dt) {
 #define FloatMin          fn_801429E0
 #define LerpTo            fn_80144C80   /* a + t * (b - a) */
 #define ClampTo           fn_8014C8F8   /* value, low, high */
-#define LogPrint          fn_802E30C8
+#define LogPrint          Abend_Log
 #define PanicPrint        Abend_Panic
 #define PollInput         fn_801A7844
 #define ControllerType    fn_802E85B0   /* rjoy stub: always reports 3 */
@@ -822,16 +822,16 @@ void fn_8017F718(void *arg0) {
     v->level2C[7] = f8C;
     v->flag340 = 0;
     v->flag341 = 0;
-    LoadFloatOption(v->soundId, lbl_80332270, (char *)v + 0x2C);
-    LoadFloatOption(v->soundId, lbl_80332258, (char *)v + 0x38);
-    LoadFloatOption(v->soundId, lbl_80332248, (char *)v + 0x44);
-    LoadFloatOption(v->soundId, lbl_80332238, (char *)v + 0x30);
-    LoadFloatOption(v->soundId, lbl_80332220, (char *)v + 0x3C);
-    LoadFloatOption(v->soundId, lbl_80332210, (char *)v + 0x48);
-    LoadFloatOption(v->soundId, lbl_80332200, (char *)v + 0x34);
-    LoadFloatOption(v->soundId, lbl_803321F0, (char *)v + 0x40);
-    LoadFloatOption(v->soundId, lbl_803321E4, (char *)v + 0x4C);
-    LoadFloatOption(v->soundId, lbl_803321D0, (char *)v + 0x60);
+    fn_801331C4(v->soundId, lbl_80332270, (char *)v + 0x2C);
+    fn_801331C4(v->soundId, lbl_80332258, (char *)v + 0x38);
+    fn_801331C4(v->soundId, lbl_80332248, (char *)v + 0x44);
+    fn_801331C4(v->soundId, lbl_80332238, (char *)v + 0x30);
+    fn_801331C4(v->soundId, lbl_80332220, (char *)v + 0x3C);
+    fn_801331C4(v->soundId, lbl_80332210, (char *)v + 0x48);
+    fn_801331C4(v->soundId, lbl_80332200, (char *)v + 0x34);
+    fn_801331C4(v->soundId, lbl_803321F0, (char *)v + 0x40);
+    fn_801331C4(v->soundId, lbl_803321E4, (char *)v + 0x4C);
+    fn_801331C4(v->soundId, lbl_803321D0, (char *)v + 0x60);
     v->flag5C = 1;
     fn_801333E8(v->soundId, lbl_803321C4, (char *)v + 0x340);
     fn_801333E8(v->soundId, lbl_803321B8, &v->flag341);
@@ -936,12 +936,12 @@ void fn_8017F718(void *arg0) {
     fn_801A7974((char *)v + 0x29C, lbl_803320C8, v->soundId);
     fn_801A7974((char *)v + 0x2AC, lbl_803320BC, v->soundId);
     fn_801A7974((char *)v + 0x2BC, lbl_803320B0, v->soundId);
-    LoadFloatOption(v->soundId, lbl_8033209C, &lbl_8055A330);
-    LoadFloatOption(v->soundId, lbl_8033208C, &lbl_8055A334);
-    LoadFloatOption(v->soundId, lbl_80332078, &lbl_8055A338);
-    LoadFloatOption(v->soundId, lbl_80332064, &lbl_8055A33C);
-    LoadFloatOption(v->soundId, lbl_80332050, &lbl_8055A340);
-    LoadFloatOption(v->soundId, lbl_8033203C, &lbl_8055A344);
+    fn_801331C4(v->soundId, lbl_8033209C, &lbl_8055A330);
+    fn_801331C4(v->soundId, lbl_8033208C, &lbl_8055A334);
+    fn_801331C4(v->soundId, lbl_80332078, &lbl_8055A338);
+    fn_801331C4(v->soundId, lbl_80332064, &lbl_8055A33C);
+    fn_801331C4(v->soundId, lbl_80332050, &lbl_8055A340);
+    fn_801331C4(v->soundId, lbl_8033203C, &lbl_8055A344);
     v->flag341 = 0;
     fn_801333E8(v->soundId, lbl_80332030, (char *)v + 0x341);
     v->pad345[1] = 0;
@@ -951,7 +951,7 @@ void fn_8017F718(void *arg0) {
     flag = 0;
     fn_801333E8(v->soundId, lbl_80331FFC, &flag);
     if (flag != 0) {
-        fn_802E30C8(lbl_80331FF0);
+        Abend_Log(lbl_80331FF0);
         v->pad345[1] = 0;
         v->pad345[0] = 0;
     }
@@ -1008,7 +1008,7 @@ void fn_8017F718(void *arg0) {
         v->slot[41].value = head;
         {
             char buf[96];
-            if (copyPadStateRecord(buf, head) != 0 && ((*(int *)(buf + 0x50) & 0x10) != 0)) {
+            if (fn_801298E8(buf, head) != 0 && ((*(int *)(buf + 0x50) & 0x10) != 0)) {
                 *(volatile unsigned char *)((char *)v + 0x344) = 1;
                 *(volatile unsigned char *)((char *)v + 0x344) = 1u;
             }
@@ -1088,7 +1088,7 @@ void fn_8017FF4C(f32 dt) {
                 continue;
             }
             if (player->axStackHead != __AXGetStackHead_80137CFC(player->index)) {
-                fn_802E30C8(lbl_80332280, player->index);
+                Abend_Log(lbl_80332280, player->index);
                 fn_8017F718(player);
             }
             useAltA = player->pad345[0];
@@ -1499,16 +1499,16 @@ void fn_801808DC(void) {
         v->level2C[7] = f8C;
         v->flag340 = 0;
         v->flag341 = 0;
-        LoadFloatOption(v->soundId, lbl_80332270, (char *)v + 0x2C);
-        LoadFloatOption(v->soundId, lbl_80332258, (char *)v + 0x38);
-        LoadFloatOption(v->soundId, lbl_80332248, (char *)v + 0x44);
-        LoadFloatOption(v->soundId, lbl_80332238, (char *)v + 0x30);
-        LoadFloatOption(v->soundId, lbl_80332220, (char *)v + 0x3C);
-        LoadFloatOption(v->soundId, lbl_80332210, (char *)v + 0x48);
-        LoadFloatOption(v->soundId, lbl_80332200, (char *)v + 0x34);
-        LoadFloatOption(v->soundId, lbl_803321F0, (char *)v + 0x40);
-        LoadFloatOption(v->soundId, lbl_803321E4, (char *)v + 0x4C);
-        LoadFloatOption(v->soundId, lbl_803321D0, (char *)v + 0x60);
+        fn_801331C4(v->soundId, lbl_80332270, (char *)v + 0x2C);
+        fn_801331C4(v->soundId, lbl_80332258, (char *)v + 0x38);
+        fn_801331C4(v->soundId, lbl_80332248, (char *)v + 0x44);
+        fn_801331C4(v->soundId, lbl_80332238, (char *)v + 0x30);
+        fn_801331C4(v->soundId, lbl_80332220, (char *)v + 0x3C);
+        fn_801331C4(v->soundId, lbl_80332210, (char *)v + 0x48);
+        fn_801331C4(v->soundId, lbl_80332200, (char *)v + 0x34);
+        fn_801331C4(v->soundId, lbl_803321F0, (char *)v + 0x40);
+        fn_801331C4(v->soundId, lbl_803321E4, (char *)v + 0x4C);
+        fn_801331C4(v->soundId, lbl_803321D0, (char *)v + 0x60);
         v->flag5C = 1;
         fn_801333E8(v->soundId, lbl_803321C4, (char *)v + 0x340);
         fn_801333E8(v->soundId, lbl_803321B8, &v->flag341);
@@ -1558,7 +1558,7 @@ void fn_801808DC(void) {
         }
         readKey2 = keys2;
         readKey1 = keys1;
-        slot = (int *)&v->slot[(0x2CC - 0x6C) / 0x10];
+        slot = (int *)((char *)v + 0x2CC);
         for (i = 0; i < 4; i++, readKey2++, readKey1++, slot += 4) {
             fn_801A7DFC(*readKey1, *readKey2, v->soundId);
             fn_801A7974((char *)slot, (const char *)*readKey1, v->soundId);
@@ -1594,12 +1594,12 @@ void fn_801808DC(void) {
         fn_801A7974((char *)v + 0x29C, lbl_803320C8, v->soundId);
         fn_801A7974((char *)v + 0x2AC, lbl_803320BC, v->soundId);
         fn_801A7974((char *)v + 0x2BC, lbl_803320B0, v->soundId);
-        LoadFloatOption(v->soundId, lbl_8033209C, &lbl_8055A330);
-        LoadFloatOption(v->soundId, lbl_8033208C, &lbl_8055A334);
-        LoadFloatOption(v->soundId, lbl_80332078, &lbl_8055A338);
-        LoadFloatOption(v->soundId, lbl_80332064, &lbl_8055A33C);
-        LoadFloatOption(v->soundId, lbl_80332050, &lbl_8055A340);
-        LoadFloatOption(v->soundId, lbl_8033203C, &lbl_8055A344);
+        fn_801331C4(v->soundId, lbl_8033209C, &lbl_8055A330);
+        fn_801331C4(v->soundId, lbl_8033208C, &lbl_8055A334);
+        fn_801331C4(v->soundId, lbl_80332078, &lbl_8055A338);
+        fn_801331C4(v->soundId, lbl_80332064, &lbl_8055A33C);
+        fn_801331C4(v->soundId, lbl_80332050, &lbl_8055A340);
+        fn_801331C4(v->soundId, lbl_8033203C, &lbl_8055A344);
         v->flag341 = 0;
         fn_801333E8(v->soundId, lbl_80332030, (char *)v + 0x341);
         v->pad345[1] = 0;
@@ -1609,7 +1609,7 @@ void fn_801808DC(void) {
         flag = 0;
         fn_801333E8(v->soundId, lbl_80331FFC, &flag);
         if (flag != 0) {
-            fn_802E30C8(lbl_80331FF0);
+            Abend_Log(lbl_80331FF0);
             v->pad345[1] = 0;
             v->pad345[0] = 0;
         }
@@ -1666,7 +1666,7 @@ void fn_801808DC(void) {
             v->flag344 = 0;
             {
                 char buf[96];
-                if (copyPadStateRecord(buf, head) != 0 && ((*(int *)(buf + 0x50) & 0x10) != 0)) {
+                if (fn_801298E8(buf, head) != 0 && ((*(int *)(buf + 0x50) & 0x10) != 0)) {
                     *(volatile unsigned char *)((char *)v + 0x344) = 1;
                     *(volatile unsigned char *)((char *)v + 0x344) = 1u;
                 }

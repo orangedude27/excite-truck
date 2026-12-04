@@ -91,7 +91,7 @@ extern char lbl_8034D038[];
 extern char fileCdMsgNodeNotFound[];
 extern unsigned int lbl_8055FF40;
 extern void Abend_Panic(void *, ...);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern char lbl_8034D198[];
 #define fileCdMsgWriteNotSupported lbl_8034D198 /* "filecd: write not supported (%s)" */
 // The "fds" allocator: always hand out this TU's one static FileCd block,
@@ -186,7 +186,7 @@ extern const char lbl_8034D0C0[];
 /* FileCd::create (vtable slot 0x0C): the disc file layer cannot create files,
  * so it only reports the attempt and fails.  The message's %s is never filled in. */
 int fn_802E4070(void) {
-#define logAbnormalEnd fn_802E30C8
+#define logAbnormalEnd Abend_Log
     logAbnormalEnd(fileCdMsgCreateNotSupported);
     return 0;
 #undef logAbnormalEnd
@@ -260,7 +260,7 @@ void *fn_802E41C4(void *dvdFile, int shouldFree) {
             *(void **)dvdFile = &lbl_8034D130;
         }
         if (*((unsigned char *)dvdFile + 0x80) != 0 && DVDClose((char *)dvdFile + 4) == 0) {
-            fn_802E30C8((const char *)&lbl_8034D0E4, (char *)dvdFile + 0x40);
+            Abend_Log((const char *)&lbl_8034D0E4, (char *)dvdFile + 0x40);
         }
         if (shouldFree > 0) {
             releaseNode = FileDisk_freeNode;
@@ -277,7 +277,7 @@ extern const char lbl_8034D104[];
  * write to, so it only reports the attempt and fails.  The message's %s is
  * never filled in -- the path is not passed down. */
 /* FileCd::openWritable (vtable slot 0x14): the disc file layer cannot write, so it only logs the attempt and fails. The message's %s is left unfilled because the path is not passed down. */ int fn_802E4250(void) {
-    fn_802E30C8(fileCdMsgOpenWritableNotSupported);
+    Abend_Log(fileCdMsgOpenWritableNotSupported);
     return 0;
 }
 extern unsigned int lbl_8055D1B4;

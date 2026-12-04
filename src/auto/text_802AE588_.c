@@ -161,7 +161,7 @@ extern void fn_802BE840(void);
 extern void fn_802C10B8(void);
 extern int KERNEL_GetTimeMs();
 extern void fn_802BEB70(void);
-extern int fn_802E30C8(char *, char *, ...);
+extern int Abend_Log(char *, char *, ...);
 extern void fn_802AE774(void);
 extern int lbl_8055F970;
 extern char lbl_8034A048[];
@@ -371,7 +371,7 @@ void fn_802AEA44(void) {
     fn_802BEB70();
     elapsedMs = KERNEL_GetTimeMs() - startTime;
     if (elapsedMs > 0x1F4)
-        fn_802E30C8(lbl_8034A064, name, elapsedMs);
+        Abend_Log(lbl_8034A064, name, elapsedMs);
     fn_802AE774();
 }
 #pragma scheduling on

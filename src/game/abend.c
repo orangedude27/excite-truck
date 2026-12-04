@@ -5,7 +5,7 @@
 #include <stdarg.h>
 
 extern int File_Open(int);            /* opens the log file, returns its handle */
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void *__AXGetStudio_8000D82C(void);
 extern char ABEND_Separator[];
 #define sSeparator     ABEND_Separator /* "================================" */
@@ -25,9 +25,9 @@ void fn_802E3028(const char *fmt, va_list args, int prefix) {}
 int Abend_InitLog(void) {
     /* Opens the log file, writes a separator banner, the studio name, and another separator. */
     sLogFileHandle = File_Open((int)&sLogFileName);
-    fn_802E30C8(sSeparator);
-    fn_802E30C8(&sFmtPercentS, __AXGetStudio_8000D82C());
-    fn_802E30C8(sSeparator);
+    Abend_Log(sSeparator);
+    Abend_Log(&sFmtPercentS, __AXGetStudio_8000D82C());
+    Abend_Log(sSeparator);
     return 1;
 }
 #pragma scheduling on
@@ -44,7 +44,7 @@ extern void closeFileHandle(int *);
 }
 
 /* Forward a formatted message to the abnormal-end logger's sink with no panic prefix. */
-void fn_802E30C8(const char *fmt, ...) {
+void Abend_Log(const char *fmt, ...) {
     va_list args;
     va_start(args, fmt);
     fn_802E3028(fmt, args, 0);
@@ -66,7 +66,7 @@ extern void exit(int);
  * write to address 0 and hang so the process cannot continue. */
 /* Log the ABEND banner with the given label, then fault on a write to address 0 and hang so execution cannot continue. */ void Abend_ReportFatal(void *label) {
     int zero = 0;
-    fn_802E30C8(sAbendFormat, label);
+    Abend_Log(sAbendFormat, label);
     *(int *)0 = zero;
     for (;;) {}
 }

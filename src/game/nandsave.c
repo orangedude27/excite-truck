@@ -43,7 +43,7 @@ extern void *lbl_80560024;
 extern char lbl_80560034;
 extern char lbl_8034DD78[];
 extern char lbl_8034DE94[];
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void rmemcardDeleteFile(const char *);
 extern int fn_802E888C(int);
 extern char lbl_8034DB28[];
@@ -187,7 +187,7 @@ void fn_802E8920(int requestedFreeBytes) {
      * warning for each exceeded limit, then keep running recovery requests until the check
      * comes back clean; a fatal NANDCheck error is logged and reported instead. */
 #define rmemcard_log_strings lbl_8034D9C0
-#define nandLogPrintf        fn_802E30C8
+#define nandLogPrintf        Abend_Log
 #define nandDispatchRequest  fn_802E888C
 #define rmemcardSpaceReady   fn_802E88D8
 #define rmemcardResetHome    fn_802E8918
@@ -250,17 +250,17 @@ void fn_802E8920(int requestedFreeBytes) {
         fileLength = 0;
         if (NANDGetLength(fileInfo, &fileLength) == 0) {
             if (fileLength == 0xF0A0) {
-                fn_802E30C8(lbl_8034D9C0 + 0x3C4);
+                Abend_Log(lbl_8034D9C0 + 0x3C4);
                 bannerValid = 1;
             } else {
-                fn_802E30C8(lbl_8034D9C0 + 0x3EC, fileLength, 0xF0A0);
+                Abend_Log(lbl_8034D9C0 + 0x3EC, fileLength, 0xF0A0);
             }
         } else {
-            fn_802E30C8(lbl_8034D9C0 + 0x428);
+            Abend_Log(lbl_8034D9C0 + 0x428);
         }
         NANDClose(fileInfo);
     } else {
-        fn_802E30C8(lbl_8034D9C0 + 0x460, openResult);
+        Abend_Log(lbl_8034D9C0 + 0x460, openResult);
     }
     return bannerValid;
 }
@@ -279,11 +279,11 @@ void fn_802E8920(int requestedFreeBytes) {
 
 /* Log a NAND delete attempt for path, then report an error if NANDDelete fails. */
 /* Log a NAND delete attempt for path, then report an error if NANDDelete fails. */ /* Log a NAND delete attempt for path, then report an error if NANDDelete fails. */ void rmemcardDeleteFile(const char *path) {
-    fn_802E30C8(sRmemcardDeletingMsg, path);
+    Abend_Log(sRmemcardDeletingMsg, path);
     {
         int nandResult = NANDDelete(path);
         if (nandResult != 0) {
-            fn_802E30C8(sRmemcardDeleteFailedMsg, nandResult, path);
+            Abend_Log(sRmemcardDeleteFailedMsg, nandResult, path);
         }
     }
 }
@@ -297,7 +297,7 @@ void rmemcardDeleteSelectedFile(void) {
         rmemcardDeleteFile((const char *)sSelectedNandFile);
         rmemcardDeleteFile(kBannerBinPath);
     } else {
-        fn_802E30C8(sNoFileSelectedMsg);
+        Abend_Log(sNoFileSelectedMsg);
     }
 #undef sNoFileSelectedMsg
 #undef kBannerBinPath
@@ -524,20 +524,20 @@ u32 fn_802E8D84(void) { return 1; }
     banner_ok = rmemcard_test_banner_ok();
     file_exists = rmemcard_file_exists(path);
     if (banner_ok == 0 && file_exists == 0) {
-        fn_802E30C8(logStrings + 0x560); /* no banner and no file to read */
+        Abend_Log(logStrings + 0x560); /* no banner and no file to read */
         if (was_out_of_space != 0) rmemcard_recover_space(len);
         if (&file.self != 0) rmemcard_current_path = 0;
         return 0;
     }
     if (banner_ok == 0 || file_exists == 0) {
-        fn_802E30C8(logStrings + 0x594); /* one of the two is missing */
+        Abend_Log(logStrings + 0x594); /* one of the two is missing */
         if (((int (*)(void))rmemcardRecover)() != 0) rmemcard_recover_space(len);
         if (&file.self != 0) rmemcard_current_path = 0;
         return 0;
     }
     result = NANDOpen(path, file.info, 1 /* NAND_ACCESS_READ */);
     if (result != 0) {
-        fn_802E30C8(logStrings + 0x5CC, result);
+        Abend_Log(logStrings + 0x5CC, result);
         if (was_out_of_space != 0) rmemcard_recover_space(len);
         if (&file.self != 0) rmemcard_current_path = 0;
         return 0;
@@ -555,7 +555,7 @@ u32 fn_802E8D84(void) { return 1; }
         bytes_read = NANDRead(file.info, buf, len);
     }
     if (bytes_read != len) {
-        fn_802E30C8(logStrings + 0x624, bytes_read);
+        Abend_Log(logStrings + 0x624, bytes_read);
         NANDClose(file.info);
         if (bytes_read == -4 /* NAND_RESULT_CORRUPT */) {
             ((void (*)(void))rmemcardCorruptReset)();
@@ -567,7 +567,7 @@ u32 fn_802E8D84(void) { return 1; }
     }
     result = NANDClose(file.info);
     if (result != 0) {
-        fn_802E30C8(logStrings + 0x644, result);
+        Abend_Log(logStrings + 0x644, result);
         if (&file.self != 0) rmemcard_current_path = 0;
         return 0;
     }
@@ -677,7 +677,7 @@ extern int fn_802E888C(int);
 extern char lbl_8034E130[];
 extern char lbl_8034E108[];
 
-#define nandLogPrintf   fn_802E30C8
+#define nandLogPrintf   Abend_Log
 #define sWriteStartFmt  lbl_8034E130
 
 #pragma scheduling invalid_target
@@ -781,7 +781,7 @@ enum {
         *(int *)(ctxBytes + 0x254) = opStatus;
         nandResult = NANDCreateAsync(ctxBytes + 0xC, 0x30, 0, rmemcardWriteAsyncCallback, ctxBytes + 0x198);
         if (nandResult != 0) {
-            fn_802E30C8(lbl_8034E114, lbl_8034E218, nandResult); /* "rmemcard: %s failed (%d)", "NANDCreateAsync" */
+            Abend_Log(lbl_8034E114, lbl_8034E218, nandResult); /* "rmemcard: %s failed (%d)", "NANDCreateAsync" */
             *(int *)ctxBytes = opStatus;
             *(int *)(ctxBytes + 0x258) = nandResult;
         } else *(int *)ctxBytes = RMEMCARD_WRITE_OPEN;
@@ -794,7 +794,7 @@ enum {
                 *(int *)(ctxBytes + 0x254) = 0;
                 nandResult = NANDOpenAsync(ctxBytes + 0xC, ctxBytes + 0x10C, 2, rmemcardWriteAsyncCallback, ctxBytes + 0x198);
                 if (nandResult != 0) {
-                    fn_802E30C8(lbl_8034E114, lbl_8034E1F8, nandResult); /* "NANDOpenAsync" */
+                    Abend_Log(lbl_8034E114, lbl_8034E1F8, nandResult); /* "NANDOpenAsync" */
                     *(int *)ctxBytes = RMEMCARD_WRITE_IDLE;
                     *(int *)(ctxBytes + 0x258) = nandResult;
                 } else *(int *)ctxBytes = RMEMCARD_WRITE_WRITE;
@@ -804,7 +804,7 @@ enum {
                     fn_802E888C(5);
                 }
                 opStatus = *(int *)(ctxBytes + 0x254);
-                fn_802E30C8(lbl_8034E114, lbl_8034E1E8, opStatus); /* "NANDCreateAsync" */
+                Abend_Log(lbl_8034E114, lbl_8034E1E8, opStatus); /* "NANDCreateAsync" */
                 *(int *)(ctxBytes + 0x258) = opStatus;
                 *(int *)ctxBytes = RMEMCARD_WRITE_IDLE;
             }
@@ -819,13 +819,13 @@ enum {
                 nandResult = NANDWriteAsync(ctxBytes + 0x10C, (const void *)*(int *)(ctxBytes + 8),
                                         *(unsigned int *)(ctxBytes + 4), rmemcardWriteAsyncCallback, ctxBytes + 0x198);
                 if (nandResult != 0) {
-                    fn_802E30C8(lbl_8034E114, lbl_8034E1C4, nandResult); /* "NANDWriteAsync" */
+                    Abend_Log(lbl_8034E114, lbl_8034E1C4, nandResult); /* "NANDWriteAsync" */
                     *(int *)ctxBytes = RMEMCARD_WRITE_IDLE;
                     *(int *)(ctxBytes + 0x258) = nandResult;
                     NANDClose(ctxBytes + 0x10C);
                 } else *(int *)ctxBytes = RMEMCARD_WRITE_CLOSE;
             } else {
-                fn_802E30C8(lbl_8034E114, lbl_8034E1B4, opStatus); /* "NANDOpenAsync" */
+                Abend_Log(lbl_8034E114, lbl_8034E1B4, opStatus); /* "NANDOpenAsync" */
                 *(int *)(ctxBytes + 0x258) = opStatus;
                 *(int *)ctxBytes = RMEMCARD_WRITE_IDLE;
             }
@@ -839,13 +839,13 @@ enum {
                 *(int *)(ctxBytes + 0x254) = 0;
                 nandResult = NANDCloseAsync(ctxBytes + 0x10C, rmemcardWriteAsyncCallback, ctxBytes + 0x198);
                 if (nandResult != 0) {
-                    fn_802E30C8(lbl_8034E114, lbl_8034E194, nandResult); /* "NANDCloseAsync" */
+                    Abend_Log(lbl_8034E114, lbl_8034E194, nandResult); /* "NANDCloseAsync" */
                     *(int *)ctxBytes = RMEMCARD_WRITE_IDLE;
                     *(int *)(ctxBytes + 0x258) = nandResult;
                     NANDClose(ctxBytes + 0x10C);
                 } else *(int *)ctxBytes = RMEMCARD_WRITE_FINISHED;
             } else {
-                fn_802E30C8(lbl_8034E114, lbl_8034E184, opStatus); /* "NANDWriteAsync" */
+                Abend_Log(lbl_8034E114, lbl_8034E184, opStatus); /* "NANDWriteAsync" */
                 *(int *)(ctxBytes + 0x258) = opStatus;
                 *(int *)ctxBytes = RMEMCARD_WRITE_IDLE;
                 NANDClose(ctxBytes + 0x10C);
@@ -857,9 +857,9 @@ enum {
             opStatus = *(int *)(ctxBytes + 0x254);
             if (opStatus == 0) {
                 *(int *)ctxBytes = RMEMCARD_WRITE_DONE;
-                fn_802E30C8(lbl_8034E168, *(int *)(ctxBytes + 4), ctxBytes + 0xC); /* "rmemcard: Wrote %db to %s" */
+                Abend_Log(lbl_8034E168, *(int *)(ctxBytes + 4), ctxBytes + 0xC); /* "rmemcard: Wrote %db to %s" */
             } else {
-                fn_802E30C8(lbl_8034E114, lbl_8034E158, opStatus); /* "NANDCloseAsync" */
+                Abend_Log(lbl_8034E114, lbl_8034E158, opStatus); /* "NANDCloseAsync" */
                 *(int *)(ctxBytes + 0x258) = opStatus;
                 *(int *)ctxBytes = RMEMCARD_WRITE_IDLE;
                 NANDClose(ctxBytes + 0x10C);
@@ -894,7 +894,7 @@ loop:
     {
         int nowMs = KERNEL_GetTimeMs();
         if (nowMs < startMs || nowMs > startMs + 0xFA0) {
-            fn_802E30C8(rmemcard_timeout_msg, name, nowMs - startMs);
+            Abend_Log(rmemcard_timeout_msg, name, nowMs - startMs);
             return 0;
         }
         pump_cb();
@@ -920,7 +920,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 #define rmemcard_wait_async   rmemcardWaitAsync
 #define rmemcard_yield        rmemcardYield
 #define rmemcard_log_strings  lbl_8034D9C0
-#define nandLogPrintf         fn_802E30C8
+#define nandLogPrintf         Abend_Log
 #define gNandSaveInvalid      lbl_80560034
 #define rmemcard_async_buffer lbl_80560020
 #define rmemcard_async_state  lbl_80507288
@@ -988,7 +988,7 @@ void fn_802E97B4(void) {
             case 0: break;
             case -9: fn_802E888C(6); break;
             case -11: fn_802E888C(5); break;
-            default: fn_802E30C8(lbl_8034E0BC); break;
+            default: Abend_Log(lbl_8034E0BC); break;
             }
         }
         ((struct SaveState *)&lbl_80507288)->result = 0;

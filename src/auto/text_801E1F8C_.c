@@ -36,7 +36,7 @@ extern s32 lbl_8055E3C4;
 extern char lbl_8033989C[];
 void gatherPhobLists(void *, s32 *, f32 *);
 s32 fn_801A4E88(void *, f32 *, f32 *, s32, s32 *);
-void fn_802E30C8(const char *, ...);
+void Abend_Log(const char *, ...);
 void fn_801A47C8(void);
 void fn_801A47FC(int);
 void fn_8015F670(int *, int);
@@ -284,7 +284,7 @@ extern "C" void fn_801E22D0(void **arg0, s32 arg1) {
     void *grp;
     s32 j;
     void *it;
-    register void *item;
+    void *item;
     void **node;
     void **cellp;
     void *hits[5];
@@ -574,7 +574,7 @@ extern "C" s32 fn_801E2640(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 *arg4,
         }
         found = queryStorage.found;
     } else {
-        fn_802E30C8((const char *)&lbl_8033989C, lbl_8055E3C4);
+        Abend_Log((const char *)&lbl_8033989C, lbl_8055E3C4);
         for (i = 0; i < arg7; i++) {
             obj = (Node *)arg6[i];
             if (obj && obj->v15()) {

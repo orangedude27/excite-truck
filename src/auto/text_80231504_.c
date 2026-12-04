@@ -201,7 +201,7 @@ static inline void transform_vec_values(const f32 *matrix, const f32 *src, f32 *
 }
 #define transform_vec(matrix, src, dst) transform_vec_values(matrix, src, dst, (src)[0], (src)[1], (src)[2])
 extern s32 fn_802315FC(s32);
-extern void fn_802E30C8(const char *);
+extern void Abend_Log(const char *);
 extern void Abend_Panic(const char *);
 extern void *fn_801284F8(s32, const char *);
 extern char lbl_8034044C[];
@@ -368,7 +368,7 @@ s32 fn_802316A4(void *block) {
         entry += 0xC;
         index++;
     }
-    ((void (*)(const char *, ...))fn_802E30C8)(lbl_8034044C, block);
+    ((void (*)(const char *, ...))Abend_Log)(lbl_8034044C, block);
     return 0;
 }
 #pragma scheduling on
@@ -787,7 +787,7 @@ void fn_802324D8(void) {
      * before its texture resource, the block and its name copy are freed. */
     while (i < ((GTexCache *)gTexBlockTable)->count) {
         u8 *entry = gTexBlockTable + offset;
-        ((void (*)(const char *, ...))fn_802E30C8)(gTexMsgFontGone, ((GTexCacheEntry *)entry)->name);
+        ((void (*)(const char *, ...))Abend_Log)(gTexMsgFontGone, ((GTexCacheEntry *)entry)->name);
         fn_802CB228(((GTexCacheEntry *)entry)->block->resourceIndex);
         releaseResource(((GTexCacheEntry *)entry)->block);
         fn_80128670(((GTexCacheEntry *)entry)->name);
@@ -856,7 +856,7 @@ extern u32 lbl_8055B9D4;
             ((void (*)(const char *, ...))Abend_Panic)(stringBase + GTEX_MSG_NULL_FONT, name);
         }
     } else {
-        ((void (*)(const char *, ...))fn_802E30C8)(stringBase + GTEX_MSG_NO_BLOCK, name);
+        ((void (*)(const char *, ...))Abend_Log)(stringBase + GTEX_MSG_NO_BLOCK, name);
         return 0;
     }
 
@@ -911,7 +911,7 @@ extern u32 lbl_8055B9D4;
     }
     index = RegisterTextureWithResource(nameBuffer.name, ((GTexBlock *)data)->texture);
     if (index == -1) {
-        ((void (*)(const char *, ...))fn_802E30C8)(stringBase + GTEX_MSG_NO_RESOURCE);
+        ((void (*)(const char *, ...))Abend_Log)(stringBase + GTEX_MSG_NO_RESOURCE);
         return 0;
     }
     ((GTexBlock *)data)->resourceIndex = index;
@@ -2017,7 +2017,7 @@ void fn_80234AFC(TextDrawStyle *style, const char *fmt, f32 x, f32 y, ...) {
 }
 #pragma pop
 extern s32 fn_802315FC(s32);
-extern void fn_802E30C8(const char *);
+extern void Abend_Log(const char *);
 extern void Abend_Panic(const char *);
 extern void *fn_801284F8(s32, const char *);
 extern char lbl_8034044C[];

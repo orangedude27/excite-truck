@@ -8,7 +8,7 @@ extern void *fn_801284F8(int, void *);  /* named-heap allocation */
 extern int fn_8012850C(int, void *);    /* named-heap allocation of a byte buffer */
 extern void fn_80128668(void *);       /* free */
 extern void fn_80128670(int);          /* free a named-heap buffer */
-extern void fn_802E30C8(const char *, ...); /* debug/log print */
+extern void Abend_Log(const char *, ...); /* debug/log print */
 extern int lbl_8055D1C8;               /* "vmem" heap tag */
 extern char VirtualMemory_vtable[];            /* VirtualMemory vtable */
 extern char lbl_8034D204[];            /* "vmem_buf" backing-buffer heap tag */
@@ -36,7 +36,7 @@ void *fn_802E4C1C(int size) {
 #define kSizeFormat     lbl_8034D1F0    /* "VirtualMemory: %d K" */
 #define allocObject     fn_801284F8
 #define createBuffer    fn_8012850C
-#define logPrint        fn_802E30C8
+#define logPrint        Abend_Log
     /* Construct a VirtualMemory object: allocate 0xC bytes, install the vtable,
        attach a "vmem_buf" backing buffer of size bytes, record the size, and
        log the allocation in KiB. */

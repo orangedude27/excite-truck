@@ -7,7 +7,7 @@ extern void PSVECCrossProduct(const float *, const float *, float *);
 extern double sin(double), cos(double);
 extern float dotProduct3(float, float, float, float, float, float);
 extern int fn_801E2CCC();
-extern int fn_802E30C8(const char *, ...);
+extern int Abend_Log(const char *, ...);
 extern int lbl_8055ECA8;
 extern char lbl_8033B938[];
 extern char lbl_804888A8[];
@@ -56,7 +56,7 @@ static inline void xformv(float *v, float *m, float *out) {
 char *fn_801FFB08(int arg0, int helperId) {
     char *helperEntry;
     if (fn_801E2CCC(arg0, helperId, &helperEntry) == 0) {
-        fn_802E30C8(lbl_8033B938, helperId, lbl_8055ECA8);
+        Abend_Log(lbl_8033B938, helperId, lbl_8055ECA8);
         return lbl_804888A8;
     }
     return helperEntry + 0x24;
@@ -94,7 +94,7 @@ void *fn_801FFB74(int arg0, int arg1, int arg2) {
     char *base = lbl_8033B938;
     lbl_8055ECA8 = arg0;
     if (fn_801E320C(arg1, &lbl_8055B3E0) == 0) {
-        fn_802E30C8(base + 0x24, arg0);
+        Abend_Log(base + 0x24, arg0);
         return 0;
     }
     o = fn_801284F8(0xD0, base + 0x40);
@@ -237,10 +237,10 @@ void *fn_802002D4(int arg0, int arg1, int arg2) {
     if (!fn_801E320C(arg1, &lbl_8055B408)) return 0;
     o = fn_801284F8(0xD0, base + 0x40);
     memset(o, 0, 0xD0);
-    ((int *)o)[7] = createModelHandle(arg1, &lbl_8055B3E8, -1);
+    ((int *)o)[7] = fn_801E3004(arg1, &lbl_8055B3E8, -1);
     ((int *)o)[8] = fn_801E31D8(arg1, &lbl_8055B3F0, -1);
     ((int *)o)[9] = fn_801E31D8(((int *)o)[7], &lbl_8055B3F8, -1);
-    ((int *)o)[10] = createModelHandle(arg1, &lbl_8055B400, -1);
+    ((int *)o)[10] = fn_801E3004(arg1, &lbl_8055B400, -1);
     ((int *)o)[2] = fn_802C6FC0(base + 0x4C, 0, 0);
     ((int *)o)[3] = fn_801E592C();
     p = fn_801FFB08(arg1, (int)(base + 0x84));
@@ -283,8 +283,7 @@ void *fn_802002D4(int arg0, int arg1, int arg2) {
     bufA[6].v[0] = sp8.P[0]; bufA[6].v[1] = sp8.P[1]; bufA[6].v[2] = sp8.P[2];
     for (i = 0; i < 7; i++) { bufA[i].pad[0] = 1.0f; bufA[i].pad[1] = 1.0f; }
     for (i = 0; i < 12; i++) bufBPair[i] = srcPair[i];
-    tc = (int *)lbl_802F9CC0;
-    for (i = 0; i < 15; i++) bufC_[i] = (int *)tc[i];
+    for (i = 0; i < 15; i++) bufC_[i] = (int *)(tc = (int *)lbl_802F9CC0)[i];
     bufC_[1] = (int *)(o + 37);
     bufC_[4] = (int *)(o + 25);
     bufC_[7] = (int *)(o + 37);

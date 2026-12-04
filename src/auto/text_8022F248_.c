@@ -80,7 +80,7 @@ extern char lbl_803403CC[];
 extern char lbl_80340408[];
 int fn_80230020(void);
 void fn_8022F824(void *);
-void fn_802E30C8(void *);
+void Abend_Log(void *);
 extern void *lbl_8055F014;
 extern float lbl_805635FC;
 extern float lbl_8056360C;
@@ -114,7 +114,7 @@ void fn_8022F294(void) {
     QuadNode *remaining;
     QuadNode *node;
     if (fn_80230020() != 0) {
-        ((void (*)(const char *, ...))fn_802E30C8)(gBackLeakMsg);
+        ((void (*)(const char *, ...))Abend_Log)(gBackLeakMsg);
         remaining = gBackQuadList;
         node = remaining;
         while (remaining != 0) {
@@ -145,7 +145,7 @@ extern char lbl_803403CC[];
 extern char lbl_80340408[];
 int fn_80230020(void);
 void fn_8022F824(void *);
-void fn_802E30C8(void *);
+void Abend_Log(void *);
 
 void *fn_801284F8(int, const char *);
 void fn_80128668(void *);
@@ -302,7 +302,7 @@ void *fn_8022F638(char *textureName, unsigned char paramA, unsigned char paramB,
         *(int *)((char *)quad + 0x80) = intParam;
     } else {
         *(int *)((char *)quad + 0x30) = -1;
-        ((void (*)(const char *, ...))fn_802E30C8)(lbl_803403DC, textureName);
+        ((void (*)(const char *, ...))Abend_Log)(lbl_803403DC, textureName);
         *(int *)((char *)quad + 0x80) = 0;
     }
     strcpy((char *)quad + 0x3c, textureName);

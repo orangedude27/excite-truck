@@ -16,7 +16,7 @@ extern int lbl_8055D038;
 extern int lbl_8055D040;
 extern int fn_8012850C(int, int *);
 extern void fn_802CB424(void);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern int fn_802D92B8(int);
 extern int lbl_8055D03C;
 extern char lbl_8034B5F0[];
@@ -71,13 +71,13 @@ extern void fn_801282F4(void);
     textureId = ((int (*)(int, int))RegisterTextureByName)((int)(messages + 0x60), 0);
     lbl_8055D03C = textureId;
     if (textureId != -1) {
-        fn_802E30C8(messages + 0x6C);
+        Abend_Log(messages + 0x6C);
         lightmapEntry = gTextureSlotTable;
         lightmapEntry += lbl_8055D03C * 0x4C;
         fn_802D92B8(*(int *)(lightmapEntry + 0x28));
         return;
     }
-    fn_802E30C8(messages + 0x88);
+    Abend_Log(messages + 0x88);
 }
 
 /* Shut down the texture system: release the built-in texture handles, report any of the 512 texture slots still in use, and free the slot table. */ void fn_802CA1E0(void) {
@@ -230,7 +230,7 @@ int fn_802CA3F4(void *arg0, int arg1, int arg2, int arg3, int arg4) {
 /* Build a texture-creation request from a descriptor and name, log it in the scene unless it is the default name, then create the texture. */ int fn_802CA4E0(int textureDesc, int textureName, int isRenderTarget, int createParam, int param4) {
     char request[0x34];
     if (DrawList_isOutsideScene() == 0 && (unsigned int)textureName != (unsigned int)defaultTextureName)
-        fn_802E30C8(lbl_8034B618, textureName);
+        Abend_Log(lbl_8034B618, textureName);
     fn_802CA3F4(request, textureDesc, isRenderTarget == 1 ? 3 : 1, createParam, param4);
     return fn_802D8E9C(request, textureName);
 }
@@ -407,7 +407,7 @@ int fn_802CA898(int arg0, int arg1, int arg2, int arg3) {
                 entry->type == arg1 &&
                 flag == 0) {
                 if (((int (*)(int, int, int))fn_802CA7D4)((int)(char *)path_value, arg3, ((struct Entry *)gTextureSlotTable)[count].arg3) == 0) {
-                    fn_802E30C8((const char *)(strings + 0x318), (char *)path_value);
+                    Abend_Log((const char *)(strings + 0x318), (char *)path_value);
                     ((struct Entry *)gTextureSlotTable)[count].size = 0;
                     ((struct Entry *)gTextureSlotTable)[count].arg3 = 0xE;
                 }
@@ -425,7 +425,7 @@ int fn_802CA898(int arg0, int arg1, int arg2, int arg3) {
     if (flag == 0) {
         arg2 = fn_802CA658((int)(char *)path_value, arg3);
         if (arg2 == 0) {
-            fn_802E30C8((const char *)(strings + 0x354), (char *)path_value);
+            Abend_Log((const char *)(strings + 0x354), (char *)path_value);
             arg2 = fn_802CA658((int)(strings + 0x370), 0xE);
         }
     } else {
@@ -465,7 +465,7 @@ copy1_done:
         if (size < 0x3E80)
             entry->size = 0;
     } else {
-        fn_802E30C8((const char *)(strings + 0x380), (char *)path_value);
+        Abend_Log((const char *)(strings + 0x380), (char *)path_value);
         src = (char *)texGetExtractionName((int)(char *)path_value);
         dst = entry->name;
         count = 0x20;
@@ -621,7 +621,7 @@ void texSelectSlot(register int slotIndex) {
 }
 
 extern int DrawList_isOutsideScene(void);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern int fn_802CA3F4(void *, int, int, int, int);
 extern int fn_802D8E9C(void *, unsigned int);
 extern char lbl_8034B618[];
@@ -1108,29 +1108,29 @@ void fn_802CB6B4(void)
       {
         if ((*((int *) (((char *) manager) + 0xC))) != 0)
         {
-          fn_802E30C8(lbl_8034BBA8, lbl_8034BB1C);
-          fn_802E30C8(lbl_8034BB9C);
+          Abend_Log(lbl_8034BBA8, lbl_8034BB1C);
+          Abend_Log(lbl_8034BB9C);
           total = 0;
           record = *((void **) (((char *) manager) + ((0, 0xC))));
           while (record != 0)
           {
-            fn_802E30C8(lbl_8034BB88, ((char *) record) + 0x10, *((int *) (((char *) record) + 4)));
+            Abend_Log(lbl_8034BB88, ((char *) record) + 0x10, *((int *) (((char *) record) + 4)));
             total += *((unsigned int *) (((char *) record) + 4));
             record = *((void **) (((char *) record) + 8));
           }
 
-          fn_802E30C8(lbl_8034BB7C, total >> 10);
+          Abend_Log(lbl_8034BB7C, total >> 10);
           secondTotal = 0;
-          fn_802E30C8(&lbl_8055D098);
+          Abend_Log(&lbl_8055D098);
           record = *((void **) (((char *) manager) + 8));
           while (record != 0)
           {
-            fn_802E30C8(lbl_8034BB68, ((char *) record) + 0x10, *((int *) (((char *) record) + 4)));
+            Abend_Log(lbl_8034BB68, ((char *) record) + 0x10, *((int *) (((char *) record) + 4)));
             secondTotal += *((unsigned int *) (((char *) record) + 4));
             record = *((void **) (((char *) record) + 8));
           }
 
-          fn_802E30C8(lbl_8034BB5C, secondTotal >> 10);
+          Abend_Log(lbl_8034BB5C, secondTotal >> 10);
           Abend_Panic(lbl_8034BAEC);
         }
         fn_80128668(manager);

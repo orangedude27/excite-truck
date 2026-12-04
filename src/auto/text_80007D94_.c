@@ -41,7 +41,7 @@ extern void qsort(void *, u32, u32, int (*)(const void *, const void *));
 const char* fn_80008158(s32);
 void fn_80012794(void);
 void fn_80279488(void);
-void fn_802E30C8(const char*, ...);
+void Abend_Log(const char*, ...);
 extern const char lbl_802FB7A4[];
 /* qsort comparator for race-event names: compares the two name pointers case-insensitively. */
 void compareRaceEventNames(const char** lhs, const char** rhs) {
@@ -183,7 +183,7 @@ u32 fn_80008050(const char* eventName) {
     for (entry = lbl_802FB70C; (eventId = entry->eventId) != 0; ++entry) {
         if (strcmp(entry->name, eventName) == 0) return eventId;
     }
-    fn_802E30C8(lbl_802FB7A4, eventName);
+    Abend_Log(lbl_802FB7A4, eventName);
     return 0;
 }
 #pragma scheduling on

@@ -210,7 +210,7 @@ void fn_801353C8(Unk_80135278 *follower, s32 point, s32 hint, s32 startNode) {
  * two "ideal:" warnings are printed and 0 comes back. */
 void *findPathStretch(float *point, void *unused, void *list) {
     extern double __fabs(double);
-    extern void fn_802E30C8(const char *, ...);
+    extern void Abend_Log(const char *, ...);
     extern const char lbl_8032BDB8[], lbl_8032BDE4[];
     extern float lbl_80561328, lbl_8056132C;
     float startSide;
@@ -278,8 +278,8 @@ void *findPathStretch(float *point, void *unused, void *list) {
         } while (node != PATH_FIRST(list));
     }
     if (bestNode == 0) {
-        fn_802E30C8(MSG_NO_PAIR, point[0], point[1]);
-        fn_802E30C8(MSG_UPSET);
+        Abend_Log(MSG_NO_PAIR, point[0], point[1]);
+        Abend_Log(MSG_UPSET);
     }
     return bestNode;
 }
@@ -364,83 +364,119 @@ done:
 }
 
 #pragma ctrloop on
-s32 fn_801357A4(Unk_80135278 *self, const float *point) {
-    extern double fn_8002F234(float);
-    extern float lbl_80561334;
-    extern float lbl_80561338;
-    s32 result, count, count2;
-    char *node;
-    float x, y, dx, dy, inv, d, t;
-    if (fn_801355B8((void *)self, (void *)point, (void *)&self->unk_4, (void *)&self->unk_8) == 0) {
-        node = (char *)self->unk_4;
+s32 fn_801357A4(Unk_80135278 *self, const float *point)
+{
+  extern double fn_8002F234(float);
+  extern float lbl_80561334;
+  extern float lbl_80561338;
+  s32 result;
+  s32 count;
+  s32 count2;
+  register char *node;
+  float x;
+  float dx;
+  float __repair_phase_dx;
+  float dy;
+  float inv;
+  float d;
+  float t;
+  if (fn_801355B8((void *) self, (void *) point, (void *) (&self->unk_4), (void *) (&self->unk_8)) == 0)
+  {
+    float y;
+    node = (char *) self->unk_4;
+    result = 2;
+    t = self->unk_8;
+    self->unk_20 = (*((float *) node)) + (t * ((*((float *) (*((char **) (node + 0x14))))) - (*((float *) node))));
+    self->unk_24 = (*((float *) (node + 4))) + (t * ((*((float *) ((*((char **) (node + 0x14))) + 4))) - (*((float *) (node + 4)))));
+    self->unk_10 = (*((float *) (node + 8))) + (t * ((*((float *) ((*((char **) (node + 0x14))) + 8))) - (*((float *) (node + 8)))));
+    self->unk_14 = (*((float *) (node + 12))) + (t * ((*((float *) ((*((char **) (node + 0x14))) + 12))) - (*((float *) (node + 12)))));
+    inv = lbl_80561324 / ((float) fn_8002F234((self->unk_10 * self->unk_10) + (self->unk_14 * self->unk_14)));
+    x = self->unk_10 * inv;
+    dx = point[0] - self->unk_20;
+    dy = point[1] - self->unk_24;
+    y = inv * self->unk_14;
+    self->unk_18 = dx; self->unk_14 = y;
+    self->unk_10 = x; self->unk_1c = dy;
+    self->unk_28 = ((float) __fabs((dy * x) + ((-dx) * y))) > (4.575f + ((*((float *) (((char *) self->unk_4) + 0x28))) * 0.5f));
+    d = ((x * dx) + (y * dy)) / (*((float *) (node + 0x18)));
+    if (lbl_80561324 < (t + d))
+    {
+      t = lbl_80561320;
+      count = 1000;
+      while (count--)
+      {
+        node = *((char **) (node + 0x14));
         result = 2;
-        t = self->unk_8;
-        self->unk_20 = *(float *)(node) + t * (*(float *)(*(char **)(node+0x14)) - *(float *)(node));
-        self->unk_24 = *(float *)(node+4) + t * (*(float *)(*(char **)(node+0x14)+4) - *(float *)(node+4));
-        self->unk_10 = *(float *)(node+8) + t * (*(float *)(*(char **)(node+0x14)+8) - *(float *)(node+8));
-        self->unk_14 = *(float *)(node+12) + t * (*(float *)(*(char **)(node+0x14)+12) - *(float *)(node+12));
-        inv = lbl_80561324 / (float)fn_8002F234(self->unk_10*self->unk_10 + self->unk_14*self->unk_14);
-        dx = point[0]-self->unk_20;
-        x = self->unk_10*inv;
-        dy = point[1]-self->unk_24;
-        y = self->unk_14*inv;
-        self->unk_10=x; self->unk_14=y;
-        self->unk_18=dx; self->unk_1c=dy;
-        self->unk_28 = (float)__fabs(dy*x + -dx*y) > 4.575f + *(float *)((char *)self->unk_4+0x28)*0.5f;
-        d=(x*dx+y*dy)/ *(float *)(node+0x18);
-        if (t+d > lbl_80561324) {
-            t=lbl_80561320;
-            count=1000;
-            while (count--) {
-                result=2;
-                node=*(char **)(node+0x14);
-                if (*(s32 *)(node+0x10)==0) result=0;
-                self->unk_20=*(float *)node;
-                dx=point[0]-self->unk_20;
-                self->unk_24=*(float *)(node+4);
-                dy=point[1]-self->unk_24;
-                self->unk_10=*(float *)(node+8);
-                self->unk_14=*(float *)(node+12);
-                self->unk_18=dx; self->unk_1c=dy;
-                d=(self->unk_10*dx+self->unk_14*dy)/ *(float *)(node+0x18);
-                if (d < lbl_80561324) {
-                    t = (t > d) ? t : d;
-                    break;
-                }
-            }
-        } else {
-            t+=d;
-            if (t < lbl_80561320) {
-                result=3; count2=10;
-                if (*(u8 *)(node+0x34)==0) {
-                    while(t < lbl_80561320) {
-                        char *data=(char *)self->unk_2c;
-                        t+=lbl_80561324;
-                        if (node != *(char **)(data+0x1c)) node-=0x3c;
-                        else {
-                            result=1;
-                            node=*(char **)(data+0x1c)+(*(unsigned long *)(data+0x18)>>16)*0x3c-0x3c;
-                        }
-                        if (--count2==0) { t=lbl_80561320; break; }
-                    }
-                } else t=lbl_80561320;
-            }
+        if ((*((s32 *) (node + 0x10))) == 0)
+        {
+          result = 0;
         }
-        self->unk_4=(s32)node;
-        self->unk_8=t;
-        return result;
+        self->unk_20 = *((float *) node);
+        __repair_phase_dx = point[0] - self->unk_20;
+        self->unk_24 = *((float *) (node + 4));
+        dy = point[1] - self->unk_24;
+        self->unk_10 = *((float *) (node + 8));
+        self->unk_14 = *((float *) (node + 12));
+        self->unk_18 = __repair_phase_dx; self->unk_1c = dy;
+        d = ((self->unk_10 * __repair_phase_dx) + (self->unk_14 * dy)) / (*((float *) (node + 0x18)));
+        if (d < lbl_80561324)
+        {
+          t = (t > d) ? (t) : (d);
+          break;
+        }
+      }
+
     }
-    node=(char *)self->unk_4;
-    t=self->unk_8;
-    self->unk_20=*(float *)node+t*(*(float *)(*(char **)(node+0x14))-*(float *)node);
-    self->unk_24=*(float *)(node+4)+t*(*(float *)(*(char **)(node+0x14)+4)-*(float *)(node+4));
-    self->unk_10=*(float *)(node+8)+t*(*(float *)(*(char **)(node+0x14)+8)-*(float *)(node+8));
-    self->unk_14=*(float *)(node+12)+t*(*(float *)(*(char **)(node+0x14)+12)-*(float *)(node+12));
-    inv=lbl_80561324/(float)fn_8002F234(self->unk_10*self->unk_10+self->unk_14*self->unk_14);
-    self->unk_10*=inv; self->unk_14*=inv;
-    self->unk_18=point[0]-self->unk_20;
-    self->unk_1c=point[1]-self->unk_24;
-    return 2;
+    else
+    {
+      t += d;
+      if (t < lbl_80561320)
+      {
+        result = 3; count2 = 10;
+        if ((*((u8 *) (node + 0x34))) == 0)
+        {
+          while (t < lbl_80561320)
+          {
+            char *data = (char *) self->unk_2c;
+            t += lbl_80561324;
+            if (node != (*((char **) (((char *) self->unk_2c) + 0x1c))))
+            {
+              node -= 0x3c;
+            }
+            else
+            {
+              result = 1;
+              node = ((*((char **) (data + 0x1c))) + (((*((unsigned long *) (data + 0x18))) >> 16) * 0x3c)) - 0x3c;
+            }
+            if ((--count2) == 0)
+            {
+              t = lbl_80561320;
+              break;
+            }
+          }
+
+        }
+        else
+        {
+          t = lbl_80561320;
+        }
+      }
+    }
+    self->unk_4 = (s32) node;
+    self->unk_8 = t;
+    return result;
+  }
+  node = (char *) self->unk_4;
+  t = self->unk_8;
+  self->unk_20 = (*((float *) node)) + (t * ((*((float *) (*((char **) (node + 0x14))))) - (*((float *) node))));
+  self->unk_24 = (*((float *) (node + 4))) + (t * ((*((float *) ((*((char **) (node + 0x14))) + 4))) - (*((float *) (node + 4)))));
+  self->unk_10 = (*((float *) (node + 8))) + (t * ((*((float *) ((*((char **) (node + 0x14))) + 8))) - (*((float *) (node + 8)))));
+  self->unk_14 = (*((float *) (node + 12))) + (t * ((*((float *) ((*((char **) (node + 0x14))) + 12))) - (*((float *) (node + 12)))));
+  inv = lbl_80561324 / ((float) fn_8002F234((self->unk_10 * self->unk_10) + (self->unk_14 * self->unk_14)));
+  self->unk_10 *= inv; self->unk_14 *= inv;
+  self->unk_18 = point[0] - self->unk_20;
+  self->unk_1c = point[1] - self->unk_24;
+  return 2;
 }
 /* Fill a path sample by walking the follower's circular stretch list from its
  * current node until a stretch reaches the requested distance (or the chain
@@ -833,13 +869,12 @@ int fn_801363A0(void *follower, void *__restrict sample) {
 #pragma pop
 extern float lbl_80561358;
 extern double lbl_80561360;
-void fn_80136414(void *arg0, void *arg1, s32 arg2) {
+void fn_80136414(void *arg0, const void *arg1, s32 arg2) {
     float divisor = lbl_80561358;
     char *node;
     float fraction;
     char *base;
     unsigned long index;
-    float result;
 
     node = *(char **)((char *)arg1 + 0x2C);
     fraction = (float)(unsigned short)arg2;
@@ -847,12 +882,11 @@ void fn_80136414(void *arg0, void *arg1, s32 arg2) {
     base = *(char **)(node + 0x1C);
     *(char **)arg0 = base + index * 0x3C;
     *(s32 *)((char *)arg0 + 8) = 0;
-    result = fraction / divisor;
-    *(float *)((char *)arg0 + 4) = result;
+    *(float *)((char *)arg0 + 4) = fraction / divisor;
 }
 
 extern double fn_8002EFB4(double, double);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern const char lbl_8032BE30[];
 #pragma push
 #pragma use_lmw_stmw off
@@ -896,7 +930,7 @@ extern "C" void fn_80136468(PathSample *out, Unk_80135278 *self, float distance)
         guard--;
         node = nextNode;
         if (guard <= 0) {
-            fn_802E30C8(lbl_8032BE30, tag, (double)wrappedDistance, (double)*pathLength);
+            Abend_Log(lbl_8032BE30, tag, (double)wrappedDistance, (double)*pathLength);
             wrappedDistance = lbl_80561320;
             node = *(char **)((char *)*(void * volatile *)((char *)self + 0x2c) + 0x1c);
             break;
@@ -927,40 +961,48 @@ void fn_80136594(void *stateOut, s32 path, s32 point) {
 }
 #pragma push
 #pragma scheduling invalid_target
-float fn_801365C4(Unk_80135278 *a, Unk_80135278 *b) {
-    register s32 unk34;
-    register s32 offset;
-    register void *data;
-    register s32 pos;
-    register s32 count;
-    register s32 same;
-    s32 i, j;
-    s32 posShift;
-    unsigned long length;
-    Unk_80135278 *p;
-    float value, result;
-    data = (void *)a->unk_2c;
-    if (data == 0 || b->unk_4 == 0 || a->unk_4 == 0 || b->unk_54 != a->unk_54)
-        return lbl_80561320;
-    p = (Unk_80135278 *)a->unk_4;
-    pos = *(s32 *)((char *)p + 0x10);
-    unk34 = a->unk_34;
-    same = p == (Unk_80135278 *)b->unk_4;
-    offset = ((-same | same) >> 31) - 1;
-    if (unk34 != 0) {
-        length = *(unsigned long *)((char *)data + 0x18);
-        pos = (length + (pos - unk34)) % length;
-    }
-    count = a->unk_54;
-    posShift = pos >> 16;
-    i = (posShift + (count + offset)) % count;
-    j = (i + 1) % count;
-    value = a->unk_8 * (b->unk_50[j] - b->unk_50[i]) + b->unk_50[i];
-    if (same)
-        result = a->unk_8 * (a->unk_50[j] - a->unk_50[i]) + a->unk_50[i];
-    else
-        result = lbl_8055E3C8;
-    return result - value;
+float fn_801365C4(Unk_80135278 *a, Unk_80135278 *b)
+{
+  register s32 unk34;
+  register s32 offset;
+  register void *data;
+  register s32 count;
+  register s32 pos;
+  register s32 same;
+  s32 i;
+  s32 j;
+  unsigned long length;
+  Unk_80135278 *p;
+  float value;
+  float result;
+  data = (void *) a->unk_2c;
+  if ((((data == 0) || (b->unk_4 == 0)) || (a->unk_4 == 0)) || (b->unk_54 != a->unk_54))
+  {
+    return lbl_80561320;
+  }
+  p = (Unk_80135278 *) a->unk_4;
+  unk34 = a->unk_34;
+  same = p == ((Unk_80135278 *) (*b).unk_4);
+  offset = (0, (((-same) | same) >> 31) - 1);
+  pos = *((s32 *) (((char *) p) + 0x10));
+  if (unk34 != 0)
+  {
+    length = *((unsigned long *) (((char *) data) + 0x18));
+    pos = (length + (pos - unk34)) % length;
+  }
+  count = a->unk_54;
+  i = ((pos >> 16) + (count + offset)) % count;
+  j = (i + 1) % count;
+  value = (a->unk_8 * (b->unk_50[j] - b->unk_50[((pos >> 16) + (count + offset)) % count])) + b->unk_50[i];
+  if (same)
+  {
+    result = (a->unk_8 * (a->unk_50[j] - a->unk_50[i])) + a->unk_50[i];
+  }
+  else
+  {
+    result = lbl_8055E3C8;
+  }
+  return result - value;
 }
 #pragma pop
 /* Whether the world vector `vec` points backwards along a path follower's

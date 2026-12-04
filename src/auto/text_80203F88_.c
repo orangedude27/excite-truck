@@ -196,7 +196,7 @@ extern char lbl_8033BAD8[];
 extern void PSVECNormalize(void *, void *);
 extern void fn_801E9DC4(short *);
 extern int fn_801E9E78(void *, void *, int, int);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern double __fabs(double);
 extern double lbl_80563160;
 #pragma push
@@ -291,7 +291,7 @@ s32 fn_80204054(Vec *outPos, Vec *outNormal, s16 *context, f32 *m, s32 screenX, 
             }
             if (dist > maxDist) {
                 noHit = 1;
-                fn_802E30C8(lbl_8033BAD8, orig.x, orig.z);
+                Abend_Log(lbl_8033BAD8, orig.x, orig.z);
             } else if (step > minStep) {
                 continue;
             }

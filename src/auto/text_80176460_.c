@@ -54,7 +54,7 @@ extern s32 lbl_8055E3E0;
 extern s32 lbl_8055E3F4;
 extern u8 lbl_8055E3EC;
 extern char lbl_80331604[];
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern char lbl_803316EC[];
 extern char lbl_8033170C[];
 extern f32 lbl_8055E3FC;
@@ -265,7 +265,7 @@ void fn_80176610(void) {
     s32 ticks;
     lbl_8055E3F4 = 1;
     fn_8012F458(lbl_8055E3E0, -1);
-    fn_802E30C8(lbl_803315A0, fn_8012F450(lbl_8055E3E0), 0x10000);
+    Abend_Log(lbl_803315A0, fn_8012F450(lbl_8055E3E0), 0x10000);
     ticks = 0;
     goto loop_test;
 loop_body:
@@ -303,7 +303,7 @@ void fn_80176734(void) {
     /* If the physics fader is active, log the restart message, then clear the
      * pending physics command to PHYS_MODE_NONE and reinitialize the fade state. */
     if (fn_80176F9C() != 0) {
-        fn_802E30C8(lbl_80331604);
+        Abend_Log(lbl_80331604);
     }
     lbl_804303D4[0] = 4;
     fn_80177048();
@@ -329,7 +329,7 @@ void fn_80176780(int mode, u8 *extraByte) {
     mode = (u8)mode;
     flags = masked & ~(((s32)(-(s32)lbl_8055E3E4 | (s32)lbl_8055E3E4) >> 31) & PHYS_FLAG_100);
     ((void (*)(int, int, int, int))fn_8017677C)(mode, flags, lbl_8055E3E4, masked);
-    if (fn_80176F9C()) fn_802E30C8(STR_PHYS_FADER_ACTIVE);
+    if (fn_80176F9C()) Abend_Log(STR_PHYS_FADER_ACTIVE);
     ((PhysicsCommand *)sPendingCommand)->mode = mode;
     ((PhysicsCommand *)sPendingCommand)->flags = flags;
     if (extraByte) ((PhysicsCommand *)sPendingCommand)->extra = *extraByte;
@@ -769,12 +769,12 @@ loop:
     }
     KERNEL_WaitMilliseconds(0);
     if (KERNEL_GetTimeMs() - startTimeMs > 0x2710) {
-        fn_802E30C8(base + 0x190, fn_8017970C());
+        Abend_Log(base + 0x190, fn_8017970C());
         Abend_Panic(base + 0x1C8, 10);
     }
     loopCount++;
     if ((u16)loopCount == 0) {
-        fn_802E30C8(base + 0x204, loopCount);
+        Abend_Log(base + 0x204, loopCount);
     }
     nowTicks = KERNEL_GetTimeUs();
     goto loop;

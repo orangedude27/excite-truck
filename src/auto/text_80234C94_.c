@@ -254,7 +254,7 @@ extern const char lbl_803406FC[];
 extern const char lbl_80340724[];
 extern const char lbl_80340760[];
 extern int stricmp(const char *, const char *);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void fn_80235380(void *);
 #pragma scheduling invalid_target
 void fn_8023509C(void) {
@@ -269,9 +269,9 @@ void fn_8023509C(void) {
 void fn_802350BC(void) {
     /* Flush the remaining art-resource list, logging each removal and freeing the entries. */
     if (lbl_8055F084 != 0)
-        fn_802E30C8(lbl_80340724);
+        Abend_Log(lbl_80340724);
     while (lbl_8055F084 != 0) {
-        fn_802E30C8(lbl_80340760, *(unsigned int *)lbl_8055F084);
+        Abend_Log(lbl_80340760, *(unsigned int *)lbl_8055F084);
         fn_80235380(*(void **)lbl_8055F084);
     }
 }
@@ -290,7 +290,7 @@ void *ArtSetGet(const char *resourceName) {
     CopyStrB_8023512C(resourceName, 0x80, fullName);
     if (fn_8012C33C(resourceName) == 0) {
         /* Resource missing: log it and fall back to the placeholder art. */
-        fn_802E30C8(tbl + 0x120, resourceName);
+        Abend_Log(tbl + 0x120, resourceName);
         CopyStrI_8023512C(tbl + 0x140, 0x80, fullName);
     }
     artSet = ((void *(*)(char *))fn_80234E88)(fullName);
@@ -371,7 +371,7 @@ void drawPicture(int artSet, int pictureIndex, float x, float y, float z) {
     if (pictureIndex < 0) return;
     pictureNode = ((void *(*)(void *, int))fn_8023505C)((void *)artSet, pictureIndex);
     if (pictureNode == 0) {
-        fn_802E30C8(lbl_80340808, pictureIndex, artSet);
+        Abend_Log(lbl_80340808, pictureIndex, artSet);
         return;
     }
     drawPictureScaled(artSet, pictureIndex, -1, x, y, z, *(float *)((char *)pictureNode + 0x14), *(float *)((char *)pictureNode + 0x10));
@@ -411,7 +411,7 @@ void drawPicture(int artSet, int pictureIndex, float x, float y, float z) {
   picture = fn_8023505C((void *) artSet, pictureIndex);
   if (picture == 0)
   {
-    fn_802E30C8(lbl_80340808, pictureIndex, artSet);
+    Abend_Log(lbl_80340808, pictureIndex, artSet);
     return;
   }
   spanY = height;
@@ -482,7 +482,7 @@ void fn_80235758(int arg0, int arg1, int arg2, float x, float y, float dx, float
 
     node = fn_8023505C((void *)arg0, arg1);
     if (node == 0) {
-        fn_802E30C8(lbl_80340808, arg1, arg0);
+        Abend_Log(lbl_80340808, arg1, arg0);
         return;
     }
 
@@ -630,7 +630,7 @@ extern unsigned short lbl_802FA014[];
         return;
     picture = fn_8023505C(artSet, pictureIndex);
     if (picture == 0) {
-        fn_802E30C8(lbl_80340808, pictureIndex, artSet);
+        Abend_Log(lbl_80340808, pictureIndex, artSet);
         return;
     }
     u0 = picture->s0;
@@ -660,7 +660,7 @@ float getPictureWidth(int resourceSet, int index) {
         return lbl_805636B8;
     node = fn_8023505C((void *)resourceSet, index);
     if (node == 0) {
-        fn_802E30C8(lbl_80340834, resourceSet, index);
+        Abend_Log(lbl_80340834, resourceSet, index);
         return lbl_805636B8;
     }
     return *(float *)((char *)node + 0x14);
@@ -676,7 +676,7 @@ float getPictureHeight(int resourceSet, int index) {
         return lbl_805636B8;
     node = fn_8023505C((void *)resourceSet, index);
     if (node == 0) {
-        fn_802E30C8(lbl_80340878, resourceSet, index);
+        Abend_Log(lbl_80340878, resourceSet, index);
         return lbl_805636B8;
     }
     return *(float *)((char *)node + 0x10);
@@ -809,7 +809,7 @@ void fn_802361E8(void *obj, int key, int a, int b, int c, int d) {
     while (i < *(volatile int *)((char *)obj + 0xC)) {
         entry = (char *)*(void **)((char *)obj + 4) + textOffset;
         if (*(int *)((char *)entry + 0x28) == key) {
-            markTextureSlotUsed(*(int *)((char *)entry + 0x24));
+            fn_802CC5B8(*(int *)((char *)entry + 0x24));
             handle = *(int *)((char *)entry + 0x24);
             break;
         }
@@ -848,8 +848,8 @@ void fn_802361E8(void *obj, int key, int a, int b, int c, int d) {
     t3 = fn_80230A68(renderIdx, sx + dx, sy - dy, lbl_805636B8, n0, lbl_805636B0);
     frame.v[3].a = t3.a; frame.v[3].b = t3.b; frame.v[3].c = t3.c; frame.v[3].d = t3.d; frame.v[3].e = t3.e;
     ids = *(Idx_80235CBC *)lbl_802FA008;
-    DrawList_SubmitTriangles(frame.v, 4, ids.i, 6);
-    DrawList_RestoreNormalMode();
+    fn_802C8DB8(frame.v, 4, ids.i, 6);
+    fn_802C8D74();
     fn_802C9A4C(scale);
 }
 #pragma opt_propagation reset

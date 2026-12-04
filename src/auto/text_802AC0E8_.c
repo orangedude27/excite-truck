@@ -220,7 +220,7 @@ int fn_802AC4A8(const char *name, int table)
     extern void *fn_802AC0E8(void *, const char *, int);
     extern void *fn_802C6FC0(int, int, int);
     extern void *loadFontTexture(const char *);
-    extern void fn_802E30C8(const char *, ...);
+    extern void Abend_Log(const char *, ...);
     extern void Abend_Panic(const char *, ...);
     extern float fn_802AC344(void *, void *, float *);
     extern float fn_802AC454(void *, void *, float *);
@@ -336,7 +336,7 @@ copied:
                 if (ent != 0)
                     rec->w[5].i = ((int *)ent)[2];
                 else
-                    fn_802E30C8(str + 0x40, sub);
+                    Abend_Log(str + 0x40, sub);
             }
         } else if (strcmp(type, lbl_8055CD04) == 0) {
             rec->type = 1;
@@ -361,7 +361,7 @@ copied:
                 if (ent != 0)
                     rec->w[3].i = ((int *)ent)[2];
                 else
-                    fn_802E30C8(str + 0x88, rec->w[3].s + 1);
+                    Abend_Log(str + 0x88, rec->w[3].s + 1);
             }
         } else {
             Abend_Panic(str + 0xA4, type);
@@ -562,7 +562,7 @@ extern int strcmp(const char *, const char *);
 extern float lbl_8055E3C8;
 extern int lbl_8055CD70;
 extern char lbl_80349FB0[];
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void *fn_801284F8(int, void *, void *);
 extern void *fn_8012850C(int, void *);
 extern int fn_802AC4A8(const char *, int);
@@ -1080,7 +1080,7 @@ void fn_802AE02C(void *manager, int animIndex) {
     entry = (unsigned char *)entriesBase + animIndex * 0x74;
     if (!entry[0x69]) {
         if (!entry[0x68]) {
-            fn_802E30C8(lbl_80349FB0, animIndex, animIndex);
+            Abend_Log(lbl_80349FB0, animIndex, animIndex);
             entry[0x68] = 1;
             *(float *)(entry + 0x6c) = *(float *)((char *)manager + 4);
         }

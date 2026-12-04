@@ -31,7 +31,7 @@ s32 fn_8023C2E4(void *context) {
 
 s32 fn_80214D04(void);
 s32 fn_80214BE4(s32, s32);
-void fn_802E30C8(void *);
+void Abend_Log(void *);
 void fn_802C82C4(s32);
 void NullMixerSetSoundMode(void);
 extern s32 lbl_8055F144, lbl_8055F148, lbl_8055F14C, lbl_8055F150, lbl_8055F154;
@@ -65,7 +65,7 @@ s32 fn_8023C308(s32 allowAdjust) {
         s32 displayMode = lbl_8055F148;
         if (displayMode != lbl_8055F150) {
             lbl_8055F150 = displayMode;
-            ((void (*)(void *, s32, ...))fn_802E30C8)(lbl_8055BB48, displayMode);
+            ((void (*)(void *, s32, ...))Abend_Log)(lbl_8055BB48, displayMode);
             fn_802C82C4(lbl_8055F148);
         }
     }

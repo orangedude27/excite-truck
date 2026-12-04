@@ -146,7 +146,7 @@ void fn_802B52B4(void *image) {
 extern void *memset(void *, int, unsigned int);
 extern int FileOpenSecondary(int, int, int);
 extern int File_writeExact(int, void *, int);
-extern void fn_802E30C8(char *, int);
+extern void Abend_Log(char *, int);
 extern char lbl_8034A4EC[]; /* "save_simple_tga: Can't create \"%s\"" error format */
 #define sSaveTgaErr lbl_8034A4EC
 #pragma push
@@ -176,7 +176,7 @@ int fn_802B52C0(int filePath, const void *image) {
         closeFileHandle(&fileHandle);
         result = 1;
     } else {
-        ((void (*)(char *, ...))fn_802E30C8)(lbl_8034A4EC, filePath);
+        ((void (*)(char *, ...))Abend_Log)(lbl_8034A4EC, filePath);
     }
     return result;
 }

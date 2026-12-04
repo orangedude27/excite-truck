@@ -10,7 +10,7 @@ extern void fn_80128670(s32);
 extern void *fn_8012850C(s32, const char *);
 extern void fn_8027974C(void);
 extern void fn_802795E8();
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern char lbl_80347818[];
 extern char lbl_80347824[];
 extern void *memset(void *, int, u32);
@@ -34,7 +34,7 @@ void *arg0;
 
     memset(arg0, 0, 0x2B4);
     value = lbl_805640F0;
-    *(s32 *)((char *)arg0 + 0x298) = (s32)(void *)0;
+    *(s32 *)((char *)arg0 + 0x298) = 0;
     *(f32 *)((char *)arg0 + 0x290) = value;
     p = (unsigned char *)arg0;
     offset = 0;
@@ -172,7 +172,7 @@ void *fn_80279874(s32 vehicleId) {
         if (vehicleId == entry->vehicleId)
             return base + i;
     }
-    fn_802E30C8(lbl_80347824, vehicleId);   /* "carstate: can't find vehicle #%d" */
+    Abend_Log(lbl_80347824, vehicleId);   /* "carstate: can't find vehicle #%d" */
     return 0;
 }
 #pragma scheduling reset

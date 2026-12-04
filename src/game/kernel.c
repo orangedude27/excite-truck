@@ -14,7 +14,7 @@ extern void DCFlushRange(void *, int);
 extern char lbl_8034CD48[];
 extern char sStackUsageFormat[];
 extern void Abend_Panic(const char *, ...);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern char lbl_8034CEE4[];
 extern int sResetCallbacks[];
 extern int sResetCallbackNames[];
@@ -530,7 +530,7 @@ void fn_802E27F0(void) {
     sStackGuardInfo[0] = 0x7400;
     heap[1] = local;
     size = sStackGuardInfo[0];
-    fn_802E30C8(lbl_8034CD00, size / 1024, local);
+    Abend_Log(lbl_8034CD00, size / 1024, local);
     count = sStackGuardInfo[0] / 4;
     for (i = 0; i < count; i++) {
         (*(int **)((char *)sStackGuardInfo + 4))[-i] = 0x53FFEEDD;
@@ -549,7 +549,7 @@ void KERNEL_ReportStackUsage(void) {
     int guardWordCount = stackSizeBytes / 4;
     for (wordIndex = guardWordCount - 1; wordIndex >= 0; --wordIndex) {
         if (guardTop[-wordIndex] != 0x53ffeedd) {
-            fn_802E30C8(sStackUsageFormat, (wordIndex * 4) / 1024, stackSizeBytes / 1024);
+            Abend_Log(sStackUsageFormat, (wordIndex * 4) / 1024, stackSizeBytes / 1024);
             return;
         }
     }
@@ -663,8 +663,8 @@ int KERNEL_Init(void) {
     fn_802CF600();
     initHomeButtonChannel2();
     KERNEL_ReadStartupCalendar(&startTime);
-    fn_802E30C8(KERNEL_DATE_FORMAT, startTime.month, startTime.day, startTime.year, startTime.weekDay);
-    fn_802E30C8(KERNEL_TIME_FORMAT, startTime.hour, startTime.minute, startTime.second);
+    Abend_Log(KERNEL_DATE_FORMAT, startTime.month, startTime.day, startTime.year, startTime.weekDay);
+    Abend_Log(KERNEL_TIME_FORMAT, startTime.hour, startTime.minute, startTime.second);
     fn_802E27F0();
     fn_80127C90(fn_802E2A1C, KERNEL_STACK_CHECK_NAME);
     return 1;
@@ -876,44 +876,44 @@ extern void OSShutdownSystem(void);
     int n;
 
     /* Ask every subsystem whether the reset may go ahead. */
-    fn_802E30C8(KERNEL_LOG_RESET_BEGIN);
+    Abend_Log(KERNEL_LOG_RESET_BEGIN);
     callback = (ResetCallback *)sResetCallbacks;
     for (i = 0; i < sResetCallbackCount; callback++, i++) {
         if ((*callback)(KERNEL_RESET_ASK, mode) == 1) {
-            fn_802E30C8(KERNEL_LOG_CANCELLED, (const char *)sResetCallbackNames[i]);
+            Abend_Log(KERNEL_LOG_CANCELLED, (const char *)sResetCallbackNames[i]);
             return;
         }
     }
     /* Nobody objected: tell them all, last registered first. */
-    fn_802E30C8(KERNEL_LOG_RESET_OKAY);
+    Abend_Log(KERNEL_LOG_RESET_OKAY);
     n = sResetCallbackCount - 1;
     last = (ResetCallback *)sResetCallbacks + n;
     for (; n >= 0; last--, n--) {
         (*last)(KERNEL_RESET_NOTIFY, mode);
     }
-    fn_802E30C8(KERNEL_LOG_CANCEL_DVD);
-    if (fn_80039840()) fn_802E30C8(KERNEL_LOG_DVD_FAIL);
-    fn_802E30C8(KERNEL_LOG_RESET_MODE, mode);
+    Abend_Log(KERNEL_LOG_CANCEL_DVD);
+    if (fn_80039840()) Abend_Log(KERNEL_LOG_DVD_FAIL);
+    Abend_Log(KERNEL_LOG_RESET_MODE, mode);
     if (mode == KERNEL_MODE_RESTART) {
         if (fn_802D9BF0() == 0 || fn_802D9C04() != 0) {
-            fn_802E30C8(KERNEL_LOG_RESTART);
+            Abend_Log(KERNEL_LOG_RESTART);
             fn_800527CC(0);
         } else {
-            fn_802E30C8(KERNEL_LOG_DISC_ERROR);
+            Abend_Log(KERNEL_LOG_DISC_ERROR);
             OSReturnToMenu();
         }
         return;
     }
     if (mode == KERNEL_MODE_STANDBY) {
-        fn_802E30C8(KERNEL_LOG_POWER_DOWN);
+        Abend_Log(KERNEL_LOG_POWER_DOWN);
         fn_8005ED8C();
-        fn_802E30C8(KERNEL_LOG_WAIT_WPAD);
+        Abend_Log(KERNEL_LOG_WAIT_WPAD);
         while (fn_8005EE7C() == KERNEL_WPAD_SHUTTING_DOWN) {}
-        fn_802E30C8(KERNEL_LOG_WPAD_DOWN);
+        Abend_Log(KERNEL_LOG_WPAD_DOWN);
         OSShutdownSystem();
         return;
     }
-    fn_802E30C8(KERNEL_LOG_MENU);
+    Abend_Log(KERNEL_LOG_MENU);
     OSReturnToMenu();
 }
 #pragma pop

@@ -29,39 +29,62 @@ void fn_802D98F8(void) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void fn_802D992C(void) {
-    s32 count = (u32)__cntlzw((u32)(lbl_8055FE3C - 1)) >> 5;
-    s32 driveStatus = DVDGetDriveStatus();
-    switch (driveStatus) {
-    case 0: lbl_8055FE3C = 0; break;
-    case -1: lbl_8055FE3C = 2; break;
-    case 5: lbl_8055FE3C = 4; break;
-    case 6: lbl_8055FE3C = 5; break;
-    case 4: lbl_8055FE3C = 3; break;
-    case 11: lbl_8055FE3C = 6;
-    case 1: case 2: case 3: case 7: case 8: case 9: case 10:
-        if (OSGetResetButtonState()) {
-            lbl_8055FE40 = 1;
-        } else if (lbl_8055FE40) {
-            lbl_8055FE40 = 0;
-            lbl_8055FE3C = 1;
-        }
-        break;
-    default: break;
+void fn_802D992C(void)
+{
+  s32 count = ((u32) __cntlzw((u32) (lbl_8055FE3C - 1))) >> 5;
+  s32 driveStatus = DVDGetDriveStatus();
+  switch (driveStatus)
+  {
+    case -1:
+ do { lbl_8055FE3C = 0; break; do { case 0: lbl_8055FE3C = 2; break; case 1: lbl_8055FE3C = 4; break; case 2: lbl_8055FE3C = 5; break; case 3: lbl_8055FE3C = 3; break; case 4: lbl_8055FE3C = 6; } while (0); } while (0);
+
+    case 5:
+
+    case 6:
+
+    case 7:
+
+    case 8:
+
+    case 9:
+
+    case 10:
+
+    case 11:
+      if (OSGetResetButtonState())
+    {
+      lbl_8055FE40 = 1;
     }
-    if (count != 0 && lbl_8055FE3C != 2)
-        lbl_8055FE3C = 1;
-    if (lbl_8055FE3C != lbl_8055FE44) {
-        char *msg = lbl_8034C838;
-        lbl_8055FE44 = lbl_8055FE3C;
-        OSReport(msg);
+    else
+      if (lbl_8055FE40)
+    {
+      lbl_8055FE40 = 0;
+      lbl_8055FE3C = 1;
     }
-    if (GXGetCurrentGXThread())
-        fn_802D3DAC();
+      break;
+
+    default:
+      break;
+
+  }
+
+  if ((count != 0) && (lbl_8055FE3C != 2))
+  {
+    lbl_8055FE3C = 1;
+  }
+  if (lbl_8055FE3C != lbl_8055FE44)
+  {
+    lbl_8055FE44 = lbl_8055FE3C;
+    OSReport(lbl_8034C838);
+  }
+  if (GXGetCurrentGXThread())
+  {
+    fn_802D3DAC();
+  }
 }
 
 extern void KERNEL_Reset(int);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern void fn_80129AFC(void);
 extern void fn_802E6264(void);
 extern void fn_802E7FD0(void);
@@ -116,10 +139,10 @@ extern void fn_802C2B18(void);
             register subsystemClear = (u32)__cntlzw((u32)lbl_8055FE39) >> 5;
             lbl_8055FE4C++;
             if ((unsigned)subsystemClear != 0) {
-                fn_802E30C8(msgBase + 0x1FC);
+                Abend_Log(msgBase + 0x1FC);
                 KERNEL_Reset(0);
             } else {
-                fn_802E30C8(msgBase + 0x210);
+                Abend_Log(msgBase + 0x210);
                 lbl_8055FE38 = 1;
             }
             break;
@@ -133,7 +156,7 @@ extern void fn_802C2B18(void);
         OSEnableInterrupts();
         if (noFramebuffer != 0 && lbl_8055FE48 == 0) {
             lbl_8055FE48 = flagOn;
-            fn_802E30C8(msgBase + 0x224);
+            Abend_Log(msgBase + 0x224);
             fn_802C2AA8(2);
         }
         gxResetFrameCopyState(0);
@@ -143,7 +166,7 @@ extern void fn_802C2B18(void);
 
     OSDisableInterrupts();
     if (lbl_8055FE48 != 0 && lbl_8055FE3C == 0) {
-        fn_802E30C8(msgBase + 0x240);
+        Abend_Log(msgBase + 0x240);
         lbl_8055FE48 = 0;
         fn_802C2B18();
     }

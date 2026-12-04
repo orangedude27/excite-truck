@@ -115,7 +115,7 @@ extern "C" s32 ResourceGetEntry(s32, s32, s32, s32, s32, s32);
 extern "C" const char lbl_805599A4[1];
 extern "C" void *findResourceEntry(char *arg0, s32 *arg1, u32 arg2);
 extern "C" void fn_80127464(void);
-extern "C" void fn_802E30C8(const char *, ...);
+extern "C" void Abend_Log(const char *, ...);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" const char lbl_8032AB78[];
 extern "C" u8 lbl_8055DFF9;
@@ -207,7 +207,7 @@ extern "C" void fn_8012A46C(void *data, const char *label) {
 #pragma use_lmw_stmw off
 extern "C" s32 fn_8012A470(void *arg0, s32 arg1, void *arg2, void *arg3) {
 #pragma scheduling invalid_target
-    register const char *strings = lbl_8032A630;
+    const char *strings = lbl_8032A630;
     register char *buffer;
     s32 result;
 
@@ -219,15 +219,15 @@ extern "C" s32 fn_8012A470(void *arg0, s32 arg1, void *arg2, void *arg3) {
                                             *(s32 *)((char *)arg2 + 0x28))) >> 5;
     if (result) {
         if (*(u32 *)((char *)arg2 + 0x34) & 8) {
-            fn_802E30C8(strings + 0xC);
-            fn_802E30C8(strings + 0x34);
-            fn_802E30C8(strings + 0x5C);
-            fn_802E30C8(strings + 0xC);
+            Abend_Log(strings + 0xC);
+            Abend_Log(strings + 0x34);
+            Abend_Log(strings + 0x5C);
+            Abend_Log(strings + 0xC);
             Abend_Panic(strings + 0x88, arg0, arg1, arg2);
         }
         *(u32 *)((char *)arg2 + 0x34) |= 8;
     } else {
-        fn_802E30C8(strings + 0xA8, arg0, arg1, arg2);
+        Abend_Log(strings + 0xA8, arg0, arg1, arg2);
     }
     return result;
 }
@@ -311,22 +311,22 @@ extern "C" s32 fn_8012A6C8(s32 arg0, s32 arg1, s32 arg2) {
         magicText[1] = thirdByte;
         magicText[2] = secondByte;
         magicText[4] = 0;
-        fn_802E30C8(messages + 0xDC, (const char *)arg1, value, (const char *)magicText);
+        Abend_Log(messages + 0xDC, (const char *)arg1, value, (const char *)magicText);
         goto failed;
     }
     value = header[2];
     if (value != 8) {
-        fn_802E30C8(messages + 0x114, (const char *)arg1, value, 8);
+        Abend_Log(messages + 0x114, (const char *)arg1, value, 8);
         goto failed;
     }
     value = header[1];
     if (value != 0x34) {
-        fn_802E30C8(messages + 0x148, (const char *)arg1, value, 0x34);
+        Abend_Log(messages + 0x148, (const char *)arg1, value, 0x34);
         goto failed;
     }
     value = header[4];
     if (value != (u32)arg2 && arg2 != 0) {
-        fn_802E30C8(messages + 0x180, (const char *)arg1, value, arg2);
+        Abend_Log(messages + 0x180, (const char *)arg1, value, arg2);
         goto failed;
     }
     return 1;
@@ -564,7 +564,7 @@ extern "C" s32 fn_8012AA60(void *resource, s32 avail, s32 unusedOffset) {
             entry = (char *)entry + 0x44;
         }
     } else {
-        fn_802E30C8(lbl_8032A7E8, resource);
+        Abend_Log(lbl_8032A7E8, resource);
     }
     return valid;
 }
@@ -652,6 +652,7 @@ extern "C" s32 fn_8012ACA0(void *arg0, void *arg1, s32 arg2) {
     u32 temp_r4_11;
     u8 *temp_r26, *var_r25_2, *var_r31;
     char *dot;
+    s8 temp;
     if (lbl_8055DFFC == 0) Abend_Panic(messages + 0x1D0, arg0);
     var_r4 = (char *)arg0; var_r6 = sp10; var_r5 = 0x80;
     goto loop_5_copy;
@@ -663,7 +664,8 @@ loop_5_limit:
 loop_5_copy:
     temp_r3 = *var_r4++;
     *var_r6++ = temp_r3;
-    if ((s8)temp_r3 != 0) goto loop_5_limit;
+    temp = (s8)temp_r3;
+    if (temp != 0) goto loop_5_limit;
 loop_5_done:
     dot = fn_80029004(sp10, 0x2E);
     if ((s8)*dot != 0) {
@@ -902,7 +904,7 @@ extern "C" void *fn_8012B32C(const char *arg0) {
     s32 index;
     void *node;
 
-    fn_802E30C8(lbl_8032A960, arg0);
+    Abend_Log(lbl_8032A960, arg0);
     index = 0;
     for (;;) {
         node = ((void *(*)(void *, void *, s32))fn_8012B314)((void *)arg0, scratch, index);
@@ -1014,7 +1016,7 @@ extern "C" void *findResourceEntry(char *path, s32 *entryIndexOut, u32 flags) {
     path = (char *)fn_8012B4E4((u8 *)path, (s8 *)&hasWildcard);
     fn_8012B3D4(dir, 0x100, name, 0x100, path);
     if (hasWildcard != 0 && (s8)dir[0] == 0) {
-        fn_802E30C8(lbl_8032A970, path);
+        Abend_Log(lbl_8032A970, path);
     }
     *entryIndexOut = -1;
     foundManager = 0;
@@ -1101,10 +1103,10 @@ static inline s32 LoadEntryDataBody(struct ResManager *manager, s32 entryIndex) 
                     entry->object = object;
                     ((void (*)(void *, const char *))fn_8012A46C)(header + 8,
                                                                   strings + 0x3B0); /* "extracted res" */
-                    fn_802E30C8(strings + 0x3C0, manager, entry,
+                    Abend_Log(strings + 0x3C0, manager, entry,
                                 KERNEL_GetTimeMs() - startTime); /* "EXTRACTION: LOADED %s/%s %d msec" */
                 } else {
-                    fn_802E30C8(strings + 0x3E4, entry); /* "res: crc failure on extraction: %s" */
+                    Abend_Log(strings + 0x3E4, entry); /* "res: crc failure on extraction: %s" */
                     fn_8012A7FC();
                 }
                 closeFileHandle(&handle);
@@ -1205,10 +1207,10 @@ extern "C" s32 LoadResourceEntryData(struct ResManager *manager, s32 entryIndex)
                 entryTagText[1] = entryTagText[2];
                 entryTagText[2] = swap1;
                 entryTagText[4] = 0;
-                fn_802E30C8(strings + 0x414, path, (const char *)wantedTagText, (const char *)entryTagText);
+                Abend_Log(strings + 0x414, path, (const char *)wantedTagText, (const char *)entryTagText);
             }
         } else {
-            fn_802E30C8(strings + 0x450, path);
+            Abend_Log(strings + 0x450, path);
         }
     }
     return (s32)result;
@@ -1241,7 +1243,7 @@ extern "C" void fn_8012BA1C(void *resource) {
     while (entryIndex < *(s32 *)((char *)resource + 0x88)) {
         entry = *(u8 **)((char *)resource + 0x60) + entryOffset;
         useCount = *(s32 *)(entry + 0x38);
-        if (useCount > 0) fn_802E30C8(messages + 0x470, resource, (const char *)entry, useCount);
+        if (useCount > 0) Abend_Log(messages + 0x470, resource, (const char *)entry, useCount);
         entryOffset += 0x44;
         entryIndex++;
     }
@@ -1251,7 +1253,7 @@ extern "C" void fn_8012BA1C(void *resource) {
         secondOffset = 0;
         while (secondIndex < *(s32 *)((char *)resource + 0x88)) {
             entry = *(u8 **)((char *)resource + 0x60) + secondOffset;
-            if ((*(u32 *)(entry + 0x34) & 0xA) == 8) fn_802E30C8(messages + 0x4AC, resource, (const char *)entry);
+            if ((*(u32 *)(entry + 0x34) & 0xA) == 8) Abend_Log(messages + 0x4AC, resource, (const char *)entry);
             secondOffset += 0x44;
             secondIndex++;
         }
@@ -1336,7 +1338,7 @@ extern "C" s32 fn_8012BC50(void *ownerPtr, void *onRelease, s32 releaseArg) {
     if (*(s32 *)(controlBlock + 0x38) != 0) {
         *(s32 *)(controlBlock + 0x38) -= 1;
     } else {
-        fn_802E30C8(lbl_8032AAFC, controlBlock);
+        Abend_Log(lbl_8032AAFC, controlBlock);
     }
     if (*(s32 *)(controlBlock + 0x38) == 0) {
         if (onRelease != NULL) {
@@ -1384,14 +1386,14 @@ extern "C" void *fn_8012BD98(const char *arg0, void **arg1, s32 arg2) {
                 *(void **)((char *)p + 0xA8) = *arg1;
                 *arg1 = p;
             } else if (lbl_8055DFF9 != 0) {
-                fn_802E30C8(lbl_8032AB2C, arg0);
+                Abend_Log(lbl_8032AB2C, arg0);
                 fn_80127464();
             }
             if (lbl_8055DFF9 != 0 && p == 0) ++tries;
             else break;
         } while (tries < 10);
         if (p == 0) {
-            fn_802E30C8(lbl_8032AB58, arg0);
+            Abend_Log(lbl_8032AB58, arg0);
             fn_8012748C(2);
         }
     } else ++*(s32 *)((char *)p + 0x9C);
@@ -1445,9 +1447,9 @@ extern "C" u8 lbl_805599D8;
 #pragma scheduling on
 extern "C" void fn_8012BF28(void) {
     s32 paths[3], header[5], inner, size;
-    s32 *table;
+    register s32 *table;
     register s32 handle;
-    register s32 *pathPtr;
+    s32 *pathPtr;
     u32 i;
     char filename[128], name[128];
     char *src_a1;
@@ -1524,17 +1526,17 @@ suffix_done_2:
                         if (data != 0) {
                             if ((u32)header[2] != *(u32 *)(data+8)) {
                                 if ((u32)header[3] == *(u32 *)(data+0xC)) {
-                                    fn_802E30C8(lbl_8032AF4C, filename);
+                                    Abend_Log(lbl_8032AF4C, filename);
                                     *(u32 *)(data+8)=header[2]; *(u32 *)(data+0x10)=header[4];
                                     fn_802E3804(inner, data+0x14, header[3]*0x44);
-                                } else fn_802E30C8(lbl_8032AF0C, filename);
+                                } else Abend_Log(lbl_8032AF0C, filename);
                             }
                             releaseResource(data);
-                        } else fn_802E30C8(lbl_8032AEF4, filename);
+                        } else Abend_Log(lbl_8032AEF4, filename);
                     } else {
-                        fn_802E30C8(lbl_8032AED4, filename); closeFileHandle(&inner); goto read_rest;
+                        Abend_Log(lbl_8032AED4, filename); closeFileHandle(&inner); goto read_rest;
                     }
-                } else fn_802E30C8(lbl_8032AEB4, filename);
+                } else Abend_Log(lbl_8032AEB4, filename);
 read_rest:
                 ;
             } while (fn_802E3C24(handle, filename, 0x80) != 0);
@@ -1574,7 +1576,7 @@ extern "C" s32 getResourceData(s32 path, s32 dataTag, s32 outId, s32 outSize, s3
         result = ResourceGetInner(path, dataTag, outId, outSize, outFirstUse, outNewRequest);
         if (sLoadRetryFlag == 0 || result != 0)
             break;
-        fn_802E30C8(badReadMsg, path);
+        Abend_Log(badReadMsg, path);
         pumpTasks();
     }
     return result;
@@ -2588,7 +2590,7 @@ extern "C" void fn_8012DDA8(s32 resName) {
         mount = mount->next;
     }
     if (found != 0) goto check;
-    fn_802E30C8(lbl_8032ACE0, (const char *)resName);
+    Abend_Log(lbl_8032ACE0, (const char *)resName);
     mount = (ResTocMount *)fn_8012E460((ResTocNodePool *)&manager->pool);
     if (mount == 0) {
         fn_8012E2CC(manager);
@@ -2990,7 +2992,7 @@ extern "C" s32 fn_8012E674(void *list) {
                 KERNEL_WaitMilliseconds(0xA);
                 now = KERNEL_GetTimeMs();
                 if (now > deadline) {
-                    fn_802E30C8(lbl_8032AD88, (const char *)(req + 0xC));
+                    Abend_Log(lbl_8032AD88, (const char *)(req + 0xC));
                     deadline = now + 0x7D0;
                 }
             }
@@ -3016,7 +3018,7 @@ extern "C" s32 fn_8012E674(void *list) {
                 } while (done != 0);
                 self[0xA20] = 0;
             }
-            fn_802E30C8(lbl_8032AD6C, (const char *)(req + 0xC), KERNEL_GetTimeMs() - start);
+            Abend_Log(lbl_8032AD6C, (const char *)(req + 0xC), KERNEL_GetTimeMs() - start);
             break;
         }
     }
@@ -3024,7 +3026,7 @@ extern "C" s32 fn_8012E674(void *list) {
     if (resEntry != 0) {
         *(u8 *)((u8 *)resEntry + 0xAD) = 0;
     } else {
-        fn_802E30C8(lbl_8032AD2C, (const char *)name);
+        Abend_Log(lbl_8032AD2C, (const char *)name);
     }
 }
   #pragma pop
@@ -3054,11 +3056,11 @@ extern "C" void fn_8012E81C(s32 arg0) {
                 KERNEL_WaitMilliseconds(0xA);
                 current = KERNEL_GetTimeMs();
             } while (current <= limit);
-            fn_802E30C8(lbl_8032AD88, (const char *)((u8 *)entry + 0xC));
+            Abend_Log(lbl_8032AD88, (const char *)((u8 *)entry + 0xC));
             limit = current + 0x7D0;
             if (fn_8012D838(*(s32 *)((u8 *)entry + 0x4C)) == 2) {
                 fn_8012DEE4(effect);
-                fn_802E30C8(lbl_8032AD6C,
+                Abend_Log(lbl_8032AD6C,
                             (const char *)((u8 *)entry + 0xC),
                             KERNEL_GetTimeMs() - start);
                 return;
@@ -3073,7 +3075,7 @@ extern "C" void fn_8012E81C(s32 arg0) {
             return;
         }
     }
-    fn_802E30C8(lbl_8032AD2C, (const char *)arg0);
+    Abend_Log(lbl_8032AD2C, (const char *)arg0);
 }
 #pragma pop
 
@@ -3438,7 +3440,7 @@ extern "C" void fn_8012F06C(void *arg0) {
     }
 }
 #pragma scheduling on
-extern "C" void fn_802E30C8(const char *, ...);
+extern "C" void Abend_Log(const char *, ...);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" s32 fn_8012BC50(void *arg0, void *arg1, s32 arg2);
 extern "C" void fn_8012BF24(void *);
@@ -3477,7 +3479,7 @@ extern "C" void fn_8012C4E8(void) {
     lbl_8055DFF8 = 0;
     if (set != NULL) {
         while (set != NULL) {
-            fn_802E30C8(lbl_8032AB9C, (void *)set, set->useCount);
+            Abend_Log(lbl_8032AB9C, (void *)set, set->useCount);
             set = set->next;
         }
         Abend_Panic(lbl_8032ABC8);
@@ -3546,7 +3548,7 @@ extern "C" s32 openResourceStream(s32 path, s32 typeTag, s32 outId) {
             entryTagText[1] = entryTagText[2];
             entryTagText[2] = swap1;
             entryTagText[4] = 0;
-            fn_802E30C8(lbl_8032AC08, wantedTagText, entryTagText);
+            Abend_Log(lbl_8032AC08, wantedTagText, entryTagText);
         }
     }
     return result;
@@ -3587,7 +3589,7 @@ extern "C" void startStreamTransfer(void *request, s32 buffer, s32 size, s32 fil
         *(s32 *)((u8 *)request + 0x10) = buffer + (offset & 0x7FF);
         *(s32 *)((u8 *)request + 0x14) = size;
     } else {
-        fn_802E30C8(lbl_8032AC34, file);
+        Abend_Log(lbl_8032AC34, file);
         file = *(void * volatile *)((u8 *)request + 4);
         memcpy((void *)buffer, (void *)(*(u32 *)((u8 *)file + 0x3C) + 8), *(u32 *)((u8 *)file + 0x28));
         *(s32 *)((u8 *)request + 0x10) = buffer;
@@ -3619,7 +3621,7 @@ extern "C" s32 fn_8012C7FC(void *request, s32 *outValue) {
             result = *(s32 *)((char *)request + 0x10);
             if (outValue) *outValue = *(s32 *)((char *)resource + 0x28);
         } else {
-            fn_802E30C8(lbl_8032AC68, resource);
+            Abend_Log(lbl_8032AC68, resource);
             startStreamTransfer(request, *(s32 *)((char *)request + 0x10) -
                 ((*(s32 *)((char *)*(void **)((char *)request + 4) + 0x2C) +
                   *(s32 *)((char *)*(void **)((char *)request + 8) + 0x80)) & 0x7FF),

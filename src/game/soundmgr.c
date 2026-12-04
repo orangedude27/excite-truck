@@ -210,7 +210,7 @@ extern "C" void *fn_80207990(void *arg0, void *arg1) {
 #pragma pop
 
 extern void fn_80207DE0(void*);
-extern void fn_802E30C8(const char*, ...);
+extern void Abend_Log(const char*, ...);
 extern void fn_80128670(void);
 extern void fn_80127E28(void*);
 extern char lbl_8033BE08[];
@@ -240,7 +240,7 @@ extern char lbl_8033BEE8[];
         index = 0;
         byteOffset = 0;
         while (index < *(signed long*)((char*)self + 0x10)) {
-            fn_802E30C8(lbl_8033BE08, *(signed long*)((char*)*(void***)((char*)self + 0xC) + byteOffset) + 0x37);
+            Abend_Log(lbl_8033BE08, *(signed long*)((char*)*(void***)((char*)self + 0xC) + byteOffset) + 0x37);
             byteOffset += 4;
             index++;
         }
@@ -731,9 +731,11 @@ void fn_80208408(void *arg0, void *arg1)
     typedef struct { char pad0[0xc]; int *base; int total; Ent ents[9]; } Hdr;
     Hdr *h = (Hdr *)arg0;
     int idx = *(int *)((char *)arg1 + 0x44);
+    register void *obj = arg1;
+    register Hdr *ph = h;
     int i;
     Ent *ent = &h->ents[idx];
-    int *p = h->ents[idx].ptr;
+    int *p = ent->ptr;
     memmove(p + 1, p, (h->total - (p - h->base)) * 4);
     for (i = idx + 1; i < 9; i++) {
         h->ents[i].ptr++;
@@ -830,12 +832,12 @@ extern char lbl_8033BE80[];
 #pragma scheduling invalid_target
 void fn_80208620(void *arg0, void *arg1)
 {
-  typedef struct 
+  typedef struct
   {
     int *ptr;
     int count;
   } Ent;
-  typedef struct 
+  typedef struct
   {
     char pad0[0xc];
     int *base;
@@ -926,7 +928,7 @@ extern "C" void fn_80208858(void *soundMgr, signed long soundName, signed long s
         }
         sound = (*(struct SoundDevice **)((char *)soundMgr + 0x90))->createSound(soundName, voice, uiFlag);
         if (voice == SOUND_VOICE_3D && sound == 0) {
-            fn_802E30C8(STR_CREATE_3D_FAILED);
+            Abend_Log(STR_CREATE_3D_FAILED);
             (*(struct SoundDevice **)((char *)soundMgr + 0x90))->createSound(soundName, SOUND_VOICE_2D, uiFlag);
         }
     } else {

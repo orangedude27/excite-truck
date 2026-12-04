@@ -20,7 +20,7 @@ extern int lbl_8055F5B4;
 extern int lbl_8055F5BC;
 extern int lbl_8055F5C0;
 extern char lbl_8055F5B8;
-extern int fn_802E30C8(const char *, ...);
+extern int Abend_Log(const char *, ...);
 extern const char lbl_80347590[];
 extern const char lbl_803475B4[];
 extern const char lbl_80347660[];
@@ -112,7 +112,7 @@ void fn_802782C4(void) {
     sKeyCount = 0;
     sPlayingBack = 0;
     sPlayPending = 0;
-    fn_802E30C8(sMsgBeginRecord, sCurrentTick);
+    Abend_Log(sMsgBeginRecord, sCurrentTick);
     sPlayEndTick = -1;
     sPlayStartTick = -1;
 
@@ -136,7 +136,7 @@ void fn_80278318(void) {
 #define sMsgEndRecord    lbl_803475B4 /* "script: end recording on tick %d" */
 
     /* End the script movie recording: log the final tick and clear the record/playback flags. */
-    fn_802E30C8(sMsgEndRecord, sCurrentTick);
+    Abend_Log(sMsgEndRecord, sCurrentTick);
     sRecording = 0;
     sPlayingBack = 0;
     sPlayPending = 0;
@@ -171,17 +171,20 @@ void fn_80278360(const void *arg0)
   int age;
   int old;
   int first;
-    int __repair_first_1;
+  int first_1;
+  int first_2;
   int second;
   int offset;
   float f;
+  unsigned char temp;
+  temp = *((volatile unsigned char *) (&lbl_8055F5B8));
   state = *((volatile unsigned char *) (&lbl_8055F5B8));
   if (state == 0)
   {
     goto record;
   }
-  count = *((volatile int *) (&lbl_8055F5B4));
-  if (count != 0)
+  first_1 = *((volatile int *) (&lbl_8055F5B4));
+  if (first_1 != 0)
   {
     goto record;
   }
@@ -190,7 +193,7 @@ void fn_80278360(const void *arg0)
   {
     return;
   }
-  if (*((volatile unsigned char *) (&lbl_8055F5B8)) == 0)
+  if (temp == 0)
   {
     goto report_once;
   }
@@ -217,22 +220,22 @@ void fn_80278360(const void *arg0)
   base = (int *) (*((volatile int *) (&lbl_8055F5B0)));
   offset = count * (0x38 & 0xFFFFFFFFFFFFFFFFu);
   now = *((volatile int *) (&lbl_8055E3C4));
-  first = src[0x16];
   second = src[0x17];
+  first_1 = src[0x16];
   *((volatile int *) (&lbl_8055F5B4)) = count + 1;
   dst = (volatile int *) (((char *) base) + offset);
   offset = src[0x18];
   dst[13] = now;
   now = src[0x19];
-  dst[0] = first;
-  __repair_first_1 = src[0x1A];
+  dst[0] = first_1;
+  first_2 = src[0x1A];
   dst[1] = second;
   second = src[0x1B];
   dst[2] = offset;
   offset = src[0x1C];
   dst[3] = now;
   now = src[0x1D];
-  dst[4] = __repair_first_1;
+  dst[4] = first_2;
   first = src[0x1E];
   dst[5] = second;
   second = src[0x1F];
@@ -251,7 +254,7 @@ void fn_80278360(const void *arg0)
   if (((((lbl_8055F5C9 & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) == 0)
   {
     lbl_8055F5C9 = 1;
-    fn_802E30C8(&lbl_8055C660, lbl_803475D8);
+    Abend_Log(&lbl_8055C660, lbl_803475D8);
   }
 
 }
@@ -292,16 +295,16 @@ void fn_8027847C(void *arg0) {
         *(float *)(obj+0xbc)=v+fraction*(nextvalue-v);
         if (*(unsigned char *)&lbl_8055F5B9 && !*(unsigned char *)&lbl_8055F5BA && lbl_8055E3C4>=lbl_8055F5C0 && lbl_8055E3C4<lbl_8055F5C0+10) {
             lbl_8055F5B9=0; lbl_8055F5BA=1; lbl_8055F5C4=-1;
-            fn_802E30C8(base+0x70,lbl_8055F5C0,lbl_8055F5BC);
+            Abend_Log(base+0x70,lbl_8055F5C0,lbl_8055F5BC);
         } else if (*(unsigned char *)&lbl_8055F5BA && lbl_8055E3C4>((struct Key *)lbl_8055F5B0)[lbl_8055F5B4-1].frame) {
             lbl_8055F5BA=0;
-            fn_802E30C8(base+0x90);
+            Abend_Log(base+0x90);
         }
         if (*(unsigned char *)&lbl_8055F5BA && lbl_8055E3C4!=lbl_8055F5C4) {
             lbl_8055F5C4=lbl_8055E3C4;
             frame=lbl_8055E3C4-lbl_8055F5C0;
             if (frame>=0 && frame<=lbl_8055F5BC-lbl_8055F5C0 && lbl_8055F5C0<=lbl_8055F5BC && frame%2==0) {
-                fn_802E30C8(base+0xa8,frame);
+                Abend_Log(base+0xa8,frame);
                 fn_801345D8(buffer,256,base+0xd0,lbl_804A15D0,frame/2);
                 gxSetTileGrid(2,2,1);
                 fn_802D07E4(buffer,1);
@@ -326,7 +329,7 @@ void fn_80278778(char *name) {
     int remaining;
     char *dst;
     if ((unsigned char)lbl_8055F5B8 != 0) {
-        fn_802E30C8(lbl_80347660);
+        Abend_Log(lbl_80347660);
         return;
     }
     dst = lbl_804A15D0;
@@ -451,7 +454,7 @@ void fn_80278894(char demoActive) {
 }
 extern int lbl_8055F5B4;
 extern char lbl_8055F5B8;
-extern int fn_802E30C8(const char *, ...);
+extern int Abend_Log(const char *, ...);
 extern const char lbl_80347590[];
 extern const char lbl_803475B4[];
 extern const char lbl_80347660[];

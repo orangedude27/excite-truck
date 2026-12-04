@@ -35,7 +35,7 @@ extern void* fn_801284F8(s32, const char*);
 extern s32 fn_8012C33C(char*);
 extern void* getValueFile(char*);
 extern void releaseValueFile(void*);
-extern void fn_802E30C8(const char*, ...);
+extern void Abend_Log(const char*, ...);
 extern void Abend_Panic(const char*, ...);
 extern void* fn_8012850C(s32, const char*);
 extern f32 lbl_805640CC;
@@ -237,7 +237,7 @@ extern "C" void fn_80278A64(CarObject* car, File_80279004* file, File_80279004* 
                 f32 def = lbl_805640D0;
                 elem->f28 = res->getFloatDefault(base->dmg_dist, def);
             } else {
-                fn_802E30C8(base->warn_bad_bone, name, i);
+                Abend_Log(base->warn_bad_bone, name, i);
                 fn_80278A28(elem);
             }
         }
@@ -292,7 +292,7 @@ extern "C" void fn_80278A64(CarObject* car, File_80279004* file, File_80279004* 
         }
         return;
     }
-    fn_802E30C8(base->warn_no_bone, name);
+    Abend_Log(base->warn_no_bone, name);
     memset((u8*)car + 4, 0, 0x20E8);
     car->count20F0 = 0;
     memset(car->wheels, 0, 0x40);
@@ -356,7 +356,7 @@ extern "C" void* loadCarResource(s32 name, s32 arg1) {
             boundsDst += 0x18;
         }
     } else {
-        fn_802E30C8(layoutStrings + 0x13C, (s32)resourceName);
+        Abend_Log(layoutStrings + 0x13C, (s32)resourceName);
     }
     releaseValueFile(boneFile);
     if (boneModFile != NULL) releaseValueFile(boneModFile);

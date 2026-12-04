@@ -33,7 +33,7 @@ extern void* getValueFile(const char*);
   extern void releaseValueFile(void*);
   extern void fn_80128668(void*);
 extern void* fn_802077A4(int, int, void*, void*);
-extern int fn_802E30C8(const char*, ...);
+extern int Abend_Log(const char*, ...);
 extern int strcmp(const char*, const char*);
 #pragma cplusplus on
 // One "sound" entry from the roadsnd.val parameter file: typed accessors for
@@ -126,7 +126,7 @@ void fn_8020CA38(void) {
                 sound3d = fn_802077A4(soundId, 4, owner + 0x118, owner + 0x60);
                 *(void**)(entry + 0xC) = sound3d;
                 if (sound3d == 0 && *(int*)(owner + 0x1EC) == 0) {
-                    fn_802E30C8(lbl_8033C678, soundId);
+                    Abend_Log(lbl_8033C678, soundId);
                 }
                 *(int*)(entry + 0x10) = item->getB(lbl_8033C66C);
                 *(f32*)(entry + 0x14) = speedScale * item->getF(lbl_8055B620);

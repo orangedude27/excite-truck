@@ -6,7 +6,7 @@ extern s32 SetEffectsVolume(float);
 extern s32 NullMixerSetSoundMode(s32);
 extern s32 fn_8020A5F8(float);
 extern s32 fn_802C82C4(s32);
-extern s32 fn_802E30C8(s32, ...);
+extern s32 Abend_Log(s32, ...);
 extern s32 fn_80128668();
 extern s32 fn_80128670(s32);
 #pragma push
@@ -199,7 +199,7 @@ s32 fn_80239E5C(void *__restrict arg0, s32 arg1) {
     SetEffectsVolume(*(float *)((char *)arg0 + 0x14));
     fn_8020A5F8(*(float *)((char *)arg0 + 0x10));
     if (arg1 != 0 || p[0] != p[1]) {
-        ((s32 (*)(s32, ...))fn_802E30C8)((s32)&lbl_8055BB00, p[0]);
+        ((s32 (*)(s32, ...))Abend_Log)((s32)&lbl_8055BB00, p[0]);
         fn_802C82C4(p[0]);
     }
     if (arg1 != 0 || p[2] != p[3]) NullMixerSetSoundMode(p[2]);

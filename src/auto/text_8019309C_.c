@@ -117,7 +117,7 @@ extern float lbl_80562178, lbl_8056217C, lbl_8055E558;
 extern float lbl_80562264, lbl_8056224C;
 extern void fn_8017B4E0(void *, float *, float *, float);
 extern void fn_80193D30(void *);
-extern int fn_802E30C8(const char *, ...);
+extern int Abend_Log(const char *, ...);
 extern char lbl_80333198[];
 
 extern char lbl_80333158[];
@@ -473,7 +473,7 @@ extern float lbl_80562140, lbl_80562144, lbl_80562178, lbl_8056217C;
 extern void fn_8017B4E0(void *, float *, float *, float);
 extern void fn_80193D30(void *);
 extern void fn_801942F0(void *, int);
-extern int fn_802E30C8(const char *, ...);
+extern int Abend_Log(const char *, ...);
 extern char lbl_80333198[];
 /* Connects/activates this AI driver for its vehicle: if already connected, logs an
  * error with the car index; otherwise marks it connected, copies the vehicle's
@@ -482,7 +482,7 @@ extern char lbl_80333198[];
 void fn_801939C8(void *driver) {
     void *vehicle;
     if (*(unsigned char *)((unsigned char *)driver + 0x2A4)) {
-        fn_802E30C8(lbl_80333198, *(int *)((unsigned char *)driver + 0x290));
+        Abend_Log(lbl_80333198, *(int *)((unsigned char *)driver + 0x290));
     } else {
         vehicle = *(void **)((unsigned char *)driver + 0x294);
         *(unsigned char *)((unsigned char *)driver + 0x2A4) = 1;
@@ -623,7 +623,7 @@ extern char lbl_80333284[], lbl_80333294[];
 #pragma scheduling invalid_target
 #pragma cplusplus off
 extern int fn_801769A8(void);
-void fn_80193D30(void *arg0){char*p=(char*)arg0;int temp2;int flag=0;int temp;float limit;lbl_8055E57C=lbl_80562144;limit=lbl_8055E3C8;lbl_8055E574=fn_801769B8()==2;memset(p+8,0,0x10);memset(p+0x20,0,0x54);memset(p+0x74,0,0x78);memset(p+0xEC,0,0x30);memset(p+0x11C,0,0x48);memset(p+0x1D4,0,0x34);memset(p+0x21C,0,4);memset(p+0x220,0,0x1C);memset(p+0x23C,0,0xC);memset(p+0x2D4,0,0x28);{float z=lbl_80562144;*(int*)(p+0x260)=0;*(int*)(p+0x2C4)=-1;*(float*)(p+0x2B8)=z;*(float*)(p+0x2C0)=z;*(float*)(p+0x264)=z;*(int*)(p+0x2D0)=0;*(u8*)(p+0x2A7)=0;memset(p+0x218,0,4);*(int*)(p+0x210)=0;}{float u=lbl_805621A0;int id=lbl_8055E3C4;float f=lbl_805621A4;*(int*)(p+0x2B4)=id;*(float*)(p+0x1D4)=u;*(float*)(p+0x1F0)=u;*(float*)(p+0x1E8)=u;*(float*)(p+0x1E0)=u;*(float*)(p+0x1E4)=u;*(float*)(p+0x1EC)=f;*(float*)(p+0x1F4)=u;*(float*)(p+0x1F8)=u;*(float*)(p+0x1FC)=u;*(float*)(p+0x204)=u;{float v=((float(*)(float))fn_80193D20)(u);float z=lbl_80562144;*(float*)(p+0x200)=v;*(float*)(p+0x20C)=z;}}if(fn_801769A8()&0x800){void*veh=*(void**)(p+0x294);if(*(int*)((char*)veh+0x1F0)!=0x50){flag=1;temp2=0;*(u8*)(p+0x2A5)=flag;*(u8*)(p+0x208)=temp2;memset(p+0x26C,0,0x20);}}{void*s=*(void**)(p+0x28C);*(int*)(p+0x288)=((int(**)(void*))*(void**)s)[4](s);}{float z=lbl_80562144;float mn=lbl_80562140;float sp=lbl_80562160;float sc=lbl_805621A8;*(float*)(p+0x25C)=z;*(float*)(p+0x144)=z;*(float*)(p+0x148)=z;*(float*)(p+0x14C)=mn;*(float*)(p+0x150)=z;*(int*)(p+0x140)=temp2;*(float*)(p+0x1C)=sp;*(float*)(p+0x2BC)=sc;}{void*veh=*(void**)(p+0x294);void*cb=*(void**)((char*)veh+0x2C0);if(cb!=0){((void(**)(void*,const char*))*(void**)cb)[10](cb,lbl_80333284);((void(*)(int))fn_8013B6A4)(*(int*)(p+0x290));}}*(int*)(p+0x29C)=fn_8013B578(*(int*)(p+0x290));if(fn_801667F0()!=0)fn_8013B6A4(*(int*)(p+0x290),lbl_80562140);{float z=lbl_80562144;float mx=lbl_8056215C;*(float*)(p+0x254)=z;*(float*)(p+0x258)=mx;*(float*)(p+0x2A8)=z;*(float*)(p+0x2A0)=z;}memset(p+0x2FC,0,0xC);*(u8*)(p+0x74)=0;*(u8*)(p+0x250)=0;{float z=lbl_80562144;float u=lbl_805621A0;float e=lbl_805621AC;*(float*)(p+0xE8)=z;*(float*)(p+0xE0)=z;*(float*)(p+0xF0)=z;*(float*)(p+0xF4)=z;*(int*)(p+0x118)=-1;*(int*)(p+0x114)=-1;*(float*)(p+0x248)=z;*(float*)(p+0x234)=u;*(float*)(p+0x22C)=u;*(float*)(p+0x224)=z;*(float*)(p+0x228)=z;*(float*)(p+0x220)=z;*(float*)(p+0x244)=z;*(float*)(p+0x240)=z;*(float*)(p+0x23C)=z;*(int*)(p+0x13C)=-1;*(u8*)(p+0x11C)=0;*(float*)(p+0x120)=z;*(int*)(p+0x98)=0;*(float*)(p+0x94)=u;*(int*)(p+0xC0)=0;*(float*)(p+0xBC)=e;*(u8*)(p+0x9C)=0;*(u8*)(p+0x74)=0;*(float*)(p+0xC4)=z;*(float*)(p+0xD0)=z;*(float*)(p+0xC8)=z;*(float*)(p+0xD4)=z;*(u8*)(p+0xFC)=0;*(int*)(p+0x100)=0;*(int*)((char*)*(void**)(p+0x164)+0xC)=0;}if(*(int*)((char*)*(void**)(p+0x294)+0x1F0)==0x50){int idx=*(int*)(p+0x290);fn_801B30D0(idx);temp=0;if(fn_801B8570(idx)==0){float th=lbl_8055E3C8;if(fn_801B306C()<th)temp=1;}if(temp!=0){fn_802E30C8(lbl_80333294);fn_801B30E0(idx);}}*(float*)(p+0x1D0)=lbl_80562180;{void*s=p+0x19C;((void(**)(void*,int))*(void**)s)[3](s,0);}{void*s=p+0x168;((void(**)(void*,int))*(void**)s)[3](s,0);}fn_80195D80(arg0,limit);*(int*)(p+0x268)=6;*(u8*)(p+0x2A6)=0;*(float*)(p+0x21C)=lbl_80562140;{float*s=(float*)*(void**)(p+0x2C8);*(float*)(p+0x2E0)=s[0x44/4];*(float*)(p+0x2E4)=s[0x48/4];*(float*)(p+0x2E8)=s[0x4C/4];*(float*)(p+0x2EC)=s[0x50/4];*(float*)(p+0x2F0)=s[0x54/4];*(float*)(p+0x2F4)=s[0x58/4];*(float*)(p+0x2F8)=s[0x5C/4];}*(void**)(p+0x2D4)=p+0x2E0;*(void**)(p+0x2D8)=p+0x2E0;*(float*)(p+0x2DC)=limit;*(int*)(p+4)=*(int*)(p+0x290)*4;}
+void fn_80193D30(void *arg0){char*p=(char*)arg0;int temp2;int flag=0;int temp;float limit;lbl_8055E57C=lbl_80562144;limit=lbl_8055E3C8;lbl_8055E574=fn_801769B8()==2;memset(p+8,0,0x10);memset(p+0x20,0,0x54);memset(p+0x74,0,0x78);memset(p+0xEC,0,0x30);memset(p+0x11C,0,0x48);memset(p+0x1D4,0,0x34);memset(p+0x21C,0,4);memset(p+0x220,0,0x1C);memset(p+0x23C,0,0xC);memset(p+0x2D4,0,0x28);{float z=lbl_80562144;*(int*)(p+0x260)=0;*(int*)(p+0x2C4)=-1;*(float*)(p+0x2B8)=z;*(float*)(p+0x2C0)=z;*(float*)(p+0x264)=z;*(int*)(p+0x2D0)=0;*(u8*)(p+0x2A7)=0;memset(p+0x218,0,4);*(int*)(p+0x210)=0;}{float u=lbl_805621A0;int id=lbl_8055E3C4;float f=lbl_805621A4;*(int*)(p+0x2B4)=id;*(float*)(p+0x1D4)=u;*(float*)(p+0x1F0)=u;*(float*)(p+0x1E8)=u;*(float*)(p+0x1E0)=u;*(float*)(p+0x1E4)=u;*(float*)(p+0x1EC)=f;*(float*)(p+0x1F4)=u;*(float*)(p+0x1F8)=u;*(float*)(p+0x1FC)=u;*(float*)(p+0x204)=u;{float v=((float(*)(float))fn_80193D20)(u);float z=lbl_80562144;*(float*)(p+0x200)=v;*(float*)(p+0x20C)=z;}}if(fn_801769A8()&0x800){void*veh=*(void**)(p+0x294);if(*(int*)((char*)veh+0x1F0)!=0x50){flag=1;temp2=0;*(u8*)(p+0x2A5)=flag;*(u8*)(p+0x208)=temp2;memset(p+0x26C,0,0x20);}}{void*s=*(void**)(p+0x28C);*(int*)(p+0x288)=((int(**)(void*))*(void**)s)[4](s);}{float z=lbl_80562144;float mn=lbl_80562140;float sp=lbl_80562160;float sc=lbl_805621A8;*(float*)(p+0x25C)=z;*(float*)(p+0x144)=z;*(float*)(p+0x148)=z;*(float*)(p+0x14C)=mn;*(float*)(p+0x150)=z;*(int*)(p+0x140)=temp2;*(float*)(p+0x1C)=sp;*(float*)(p+0x2BC)=sc;}{void*veh=*(void**)(p+0x294);void*cb=*(void**)((char*)veh+0x2C0);if(cb!=0){((void(**)(void*,const char*))*(void**)cb)[10](cb,lbl_80333284);((void(*)(int))fn_8013B6A4)(*(int*)(p+0x290));}}*(int*)(p+0x29C)=fn_8013B578(*(int*)(p+0x290));if(fn_801667F0()!=0)fn_8013B6A4(*(int*)(p+0x290),lbl_80562140);{float z=lbl_80562144;float mx=lbl_8056215C;*(float*)(p+0x254)=z;*(float*)(p+0x258)=mx;*(float*)(p+0x2A8)=z;*(float*)(p+0x2A0)=z;}memset(p+0x2FC,0,0xC);*(u8*)(p+0x74)=0;*(u8*)(p+0x250)=0;{float z=lbl_80562144;float u=lbl_805621A0;float e=lbl_805621AC;*(float*)(p+0xE8)=z;*(float*)(p+0xE0)=z;*(float*)(p+0xF0)=z;*(float*)(p+0xF4)=z;*(int*)(p+0x118)=-1;*(int*)(p+0x114)=-1;*(float*)(p+0x248)=z;*(float*)(p+0x234)=u;*(float*)(p+0x22C)=u;*(float*)(p+0x224)=z;*(float*)(p+0x228)=z;*(float*)(p+0x220)=z;*(float*)(p+0x244)=z;*(float*)(p+0x240)=z;*(float*)(p+0x23C)=z;*(int*)(p+0x13C)=-1;*(u8*)(p+0x11C)=0;*(float*)(p+0x120)=z;*(int*)(p+0x98)=0;*(float*)(p+0x94)=u;*(int*)(p+0xC0)=0;*(float*)(p+0xBC)=e;*(u8*)(p+0x9C)=0;*(u8*)(p+0x74)=0;*(float*)(p+0xC4)=z;*(float*)(p+0xD0)=z;*(float*)(p+0xC8)=z;*(float*)(p+0xD4)=z;*(u8*)(p+0xFC)=0;*(int*)(p+0x100)=0;*(int*)((char*)*(void**)(p+0x164)+0xC)=0;}if(*(int*)((char*)*(void**)(p+0x294)+0x1F0)==0x50){int idx=*(int*)(p+0x290);fn_801B30D0(idx);temp=0;if(fn_801B8570(idx)==0){float th=lbl_8055E3C8;if(fn_801B306C()<th)temp=1;}if(temp!=0){Abend_Log(lbl_80333294);fn_801B30E0(idx);}}*(float*)(p+0x1D0)=lbl_80562180;{void*s=p+0x19C;((void(**)(void*,int))*(void**)s)[3](s,0);}{void*s=p+0x168;((void(**)(void*,int))*(void**)s)[3](s,0);}fn_80195D80(arg0,limit);*(int*)(p+0x268)=6;*(u8*)(p+0x2A6)=0;*(float*)(p+0x21C)=lbl_80562140;{float*s=(float*)*(void**)(p+0x2C8);*(float*)(p+0x2E0)=s[0x44/4];*(float*)(p+0x2E4)=s[0x48/4];*(float*)(p+0x2E8)=s[0x4C/4];*(float*)(p+0x2EC)=s[0x50/4];*(float*)(p+0x2F0)=s[0x54/4];*(float*)(p+0x2F4)=s[0x58/4];*(float*)(p+0x2F8)=s[0x5C/4];}*(void**)(p+0x2D4)=p+0x2E0;*(void**)(p+0x2D8)=p+0x2E0;*(float*)(p+0x2DC)=limit;*(int*)(p+4)=*(int*)(p+0x290)*4;}
 #pragma pop
 /* Empty stub (no operation). */
 void fn_8019416C(void) {
@@ -717,58 +717,48 @@ static inline float Cross2D_80194324(float ax, float ay, float bx, float by) {
 #pragma cplusplus on
 extern "C" int fn_800216D0(void);
 extern "C" void *fn_801B83A0(void);
-extern "C" void fn_80194324(void *arg0)
-{
-  char *p = (char *) arg0;
-  int flag;
-  float thresh;
-  float limit;
-  if (fn_800216D0())
-  {
-    *((int *) (p + 0x2D0)) |= 0x10;
-  }
-  flag = 1;
-  thresh = lbl_80562198;
-  limit = lbl_805621B8;
-  if (((*((int *) (p + 0x2D0))) & 0x10) == 0)
-  {
-    flag = (*((float *) ((*((char **) (p + 0x294))) + 0x25D4))) > lbl_805621BC;
-    if (flag)
-    {
-      float v;
-      float t = (*((float *) (p + 0x26C))) - (*((float *) (p + 0x1D0)));
-      int lt = t < lbl_805621C0;
-      if (lt)
-      {
-        float k = t / lbl_805621C0;
-        float a = Cross2D_80194324(*((float *) (p + 0x1B0)), *((float *) (p + 0x1AC)), *((float *) (p + 0x1B4)), *((float *) (p + 0x1B8)));
-        float b = Cross2D_80194324(*((float *) (p + 0x17C)), *((float *) (p + 0x178)), *((float *) (p + 0x180)), *((float *) (p + 0x184)));
-        v = b + (k * (a - b));
-      }
-      else
-      {
-        v = Cross2D_80194324(*((float *) (p + 0x1B0)), *((float *) (p + 0x1AC)), *((float *) (p + 0x1B4)), *((float *) (p + 0x1B8)));
-      }
-      flag = ((float) __fabs(v)) < thresh;
+extern "C" void fn_80194324(void *arg0) {
+    char *p = (char *)arg0;
+    int flag;
+    float thresh;
+    float limit;
+    int *temp;
+    if (fn_800216D0()) {
+        temp = (int *)(p + 0x2D0);
+        *temp |= 0x10;
     }
-    if (!flag)
-    {
-      if ((*((float *) (p + 0x1D8))) >= limit)
-      {
-        ((Vt_80194324 *) fn_801B83A0())->v41(*((void **) (p + 0x290)));
-        *((float *) (p + 0x1D8)) = lbl_80562144;
-      }
+    flag = 1;
+    thresh = lbl_80562198;
+    limit = lbl_805621B8;
+    if (!(*(int *)(p + 0x2D0) & 0x10)) {
+        flag = *(float *)(*(char **)(p + 0x294) + 0x25D4) > lbl_805621BC;
+        if (flag) {
+            float v;
+            float t = *(float *)(p + 0x26C) - *(float *)(p + 0x1D0);
+            int lt = t < lbl_805621C0;
+            if (lt) {
+                float k = t / lbl_805621C0;
+                float a = Cross2D_80194324(*(float *)(p + 0x1B0), *(float *)(p + 0x1AC), *(float *)(p + 0x1B4), *(float *)(p + 0x1B8));
+                float b = Cross2D_80194324(*(float *)(p + 0x17C), *(float *)(p + 0x178), *(float *)(p + 0x180), *(float *)(p + 0x184));
+                v = b + k * (a - b);
+            } else {
+                v = Cross2D_80194324(*(float *)(p + 0x1B0), *(float *)(p + 0x1AC), *(float *)(p + 0x1B4), *(float *)(p + 0x1B8));
+            }
+            flag = (float)__fabs(v) < thresh;
+        }
+        if (!flag) {
+            if (*(float *)(p + 0x1D8) >= limit) {
+                ((Vt_80194324 *)fn_801B83A0())->v41(*(void **)(p + 0x290));
+                *(float *)(p + 0x1D8) = lbl_80562144;
+            }
+        }
     }
-  }
-  if (!flag)
-  {
-    *((float *) (p + 0x1D8)) = (*((float *) (p + 0x1D8))) + lbl_805621C4;
-  }
-  else
-  {
-    float x = (*((float *) (p + 0x1D8))) - lbl_805621C4;
-    *((float *) (p + 0x1D8)) = (x > lbl_80562144) ? (x) : (lbl_80562144);
-  }
+    if (!flag) {
+        *(float *)(p + 0x1D8) = *(float *)(p + 0x1D8) + lbl_805621C4;
+    } else {
+        float x = *(float *)(p + 0x1D8) - lbl_805621C4;
+        *(float *)(p + 0x1D8) = (x > lbl_80562144) ? x : lbl_80562144;
+    }
 }
 #pragma cplusplus reset
 extern void fn_8018AF04(void *);
@@ -1259,12 +1249,8 @@ void fn_80194FD0(unsigned char *self, float *out, float dt)
   s0.b = 0.0f;
   advancePathFollower(P80194FD0(self, 0x164), 0, 0, 0, &s0, F80194FD0(cfg, 0x70) + (F80194FD0(cfg, 0x6C) * F80194FD0(self, 0x270)));
   {
-    void *e1 = s0.a;
-    void *e2 = s0.a;
-    void *n = P80194FD0(e1, 0x14);
-    float v = F80194FD0(e2, 0x24);
     void *x = P80194FD0(P80194FD0(self, 0x164), 0x2C);
-    ret = ((Fn931AC) fn_801931AC)(x, e1, n, v + (s0.b * (F80194FD0(n, 0x24) - v)), F80194FD0(cfg, 0x60), F80194FD0(cfg, 0x64), F80194FD0(x, 0x14));
+    ret = ((Fn931AC) fn_801931AC)(x, s0.a, P80194FD0(s0.a, 0x14), F80194FD0(s0.a, 0x24) + (s0.b * (F80194FD0(P80194FD0(s0.a, 0x14), 0x24) - F80194FD0(s0.a, 0x24))), F80194FD0(cfg, 0x60), F80194FD0(cfg, 0x64), F80194FD0(x, 0x14));
   }
   out[3] = F80194FD0(self, 0x2F0) * ret;
   t = out[3] * F80194FD0(self, 0x270);
@@ -1285,12 +1271,12 @@ void fn_80194FD0(unsigned char *self, float *out, float dt)
     if ((out + 2) != 0)
     {
       k = (f31 - F80194FD0(self, 0x1D0)) / 1.5f;
-      out[2] = r_2[0] + (k * (r_2[1] - r_2[0]));
+      out[2] = (k * (r_2[1] - r_2[0])) + r_2[0];
     }
     if (out != 0)
     {
       k = (f31 - F80194FD0(self, 0x1D0)) / 1.5f;
-      v8.y = p0_2[1] + (k * (p1_2[1] - p0_2[1]));
+      v8.y = p0_2[1] + (k * (p1_2[1] - ((0, p0_2[1]))));
       v8.x = p0_2[0] + (k * (p1_2[0] - p0_2[0]));
       *((double *) (&v28)) = *((double *) (&v8));
       out[0] = v28.x;
@@ -1298,13 +1284,12 @@ void fn_80194FD0(unsigned char *self, float *out, float dt)
     }
     if ((self + 8) != 0)
     {
-      void *ea = a2.a;
       void *eb = b2.a;
       float va;
       float vb;
       k = (f31 - F80194FD0(self, 0x1D0)) / 1.5f;
-      va = F80194FD0(ea, 0x2C) + (a2.b * (F80194FD0(P80194FD0(ea, 0x14), 0x2C) - F80194FD0(ea, 0x2C)));
       vb = F80194FD0(eb, 0x2C) + (b2.b * (F80194FD0(P80194FD0(eb, 0x14), 0x2C) - F80194FD0(eb, 0x2C)));
+      va = F80194FD0(a2.a, 0x2C) + (a2.b * (F80194FD0(P80194FD0(a2.a, 0x14), 0x2C) - F80194FD0(a2.a, 0x2C)));
       F80194FD0(self, 8) = va + (k * (vb - va));
     }
   }
@@ -1315,7 +1300,7 @@ void fn_80194FD0(unsigned char *self, float *out, float dt)
     sc.c = 0x2710;
     sc.b = 0.0f;
     advancePathFollower(self + 0x19C, out, 0, out + 2, &sc, f30);
-    F80194FD0(self, 8) = F80194FD0(sc.a, 0x2C) + (sc.b * (F80194FD0(P80194FD0(sc.a, 0x14), 0x2C) - F80194FD0(sc.a, 0x2C)));
+    F80194FD0(self, 8) = F80194FD0(sc.a, 0x2C) + ((F80194FD0(P80194FD0(sc.a, 0x14), 0x2C) - F80194FD0(sc.a, 0x2C)) * sc.b);
   }
   else
   {
@@ -1354,7 +1339,7 @@ void fn_80194FD0(unsigned char *self, float *out, float dt)
     float w = 1.0f;
     w = (w < u) ? (w) : (u);
     w = (w > 0.0f) ? (w) : (0.0f);
-    out[2] = out[2] * (1.0f + (lbl_805621F4 * (0.0f + (w * 1.0f))));
+    out[2] = out[2] * (1.0f + (((0, 0.0f) + (w * (0, 1.0f))) * lbl_805621F4));
   }
   ret = ((Fn948B0) fn_801948B0)(self, 0, dt);
   out[0] = out[0] + (F80194FD0(self, 0x58) * ret);
@@ -1368,12 +1353,7 @@ void fn_80194FD0(unsigned char *self, float *out, float dt)
     w = (w > 0.0f) ? (w) : (0.0f);
     out[2] = out[2] * (1.0f + (w * (-0.3f)));
   }
-  ok = 0;
-  if ((lbl_8055D430 & 1) && (lbl_8055D430 & 0x20))
-  {
-    ok = 1;
-  }
-  ;
+  ok = ((lbl_8055D430 & 1) && (lbl_8055D430 & 0x20)) ? 1 : 0;
   new_var = 0x290;
   if ((ok != 0) && ((*((int *) (self + 0x2C4))) != (-1)))
   {
@@ -1387,7 +1367,7 @@ void fn_80194FD0(unsigned char *self, float *out, float dt)
       {
         out[0] = F80194FD0(o, 0x60);
         out[1] = F80194FD0(o, 0x68);
-        out[2] = F80194FD0(o, 0x25CC) + 22.2222f;
+        out[2] = ((0, F80194FD0(o, 0x25CC))) + 22.2222f;
       }
       else
       {
@@ -1858,7 +1838,7 @@ extern "C" void fn_80195D80(void *arg0, float arg1) {
 }
 #pragma opt_lifetimes reset
 extern "C" void advancePathFollower(void *, void *, void *, void *, void *, float);
-extern "C" int fn_802E30C8(const char *, ...);
+extern "C" int Abend_Log(const char *, ...);
 void fn_80195F6C(void *arg0, void *arg1) {
     extern float lbl_8055A488, lbl_8055A48C, lbl_8056215C, lbl_805621DC, lbl_80562210, lbl_8056221C;
     extern double lbl_80562220;
@@ -1898,7 +1878,7 @@ void fn_80195F6C(void *arg0, void *arg1) {
             *(float *)(self + 0x274) = *(float *)(self + 0x274) - lbl_805621DC;
         }
         if (*(float *)(self + 0x274) <= lbl_80562144) {
-            fn_802E30C8(lbl_8033332C, u1, u2, (double)lbl_8055A488, lbl_80562220);
+            Abend_Log(lbl_8033332C, u1, u2, (double)lbl_8055A488, lbl_80562220);
         }
         obj = *(char **)(self + 0x164);
         *(float *)(self + 0x278) = *(float *)(obj + 0x40);
@@ -2397,10 +2377,16 @@ void fn_80196AA0(void *arg0)
   float vecA[3];
   float vecB[3];
   difference = (*((float *) (((char *) arg0) + 0x26C))) - (*((float *) (((char *) arg0) + 0x218)));
-  if (difference < limits[0]) goto out;
+  if (difference < limits[0])
+  {
+    goto out;
+  }
   state = 1;
-  if (!(difference < limits[1])) state = 2;
-out:
+  if (!(difference < limits[1]))
+  {
+    state = 2;
+  }
+  out:
   {
     void *flags = *((void **) (((char *) arg0) + 0x298));
     if (((*((unsigned char *) (((char *) flags) + 0x17C))) != 0) && ((*((unsigned char *) (((char *) flags) + 0x108))) == 0))
@@ -2408,6 +2394,7 @@ out:
       state = -1;
     }
   }
+
   if (state == 0)
   {
     goto case0;
@@ -2451,7 +2438,7 @@ out:
     slots[0] = high;
     slots[1] = low;
     value = (value < result) ? (result) : (value);
-    value = (value > lbl_805621A4) ? (lbl_805621A4) : (value);
+    value = (lbl_805621A4 < value) ? (lbl_805621A4) : (value);
     fn_8018ADAC(*((void **) (((char *) arg0) + 0x294)), value);
     fn_8018ADD4(*((void **) (((char *) arg0) + 0x294)), -1);
     fn_8018ADBC(*((int *) (((char *) arg0) + 0x294)), lbl_80562144);
@@ -2484,6 +2471,7 @@ out:
   done:
   ;
 
+  ;
   ;
   ;
 }
@@ -2560,71 +2548,134 @@ extern int fn_80137788(void *, int, float *);
 extern int fn_801377EC(void *, int, float *);
 extern int lbl_802F9578[3];
 #pragma scheduling invalid_target
-void fn_80196DC4(void *arg0) {
-    struct Cnt { int a, b, c; };
-    struct Entry { u8 pad0[8]; u8 b8; u8 pad9[3]; int w0C; u8 b10; u8 pad11[3]; int w14; };
-    struct Info { struct Entry *e; float f[4]; u8 b; int w; };
-    struct Table { int count; int pad4[2]; int stride; char *base; };
-    struct Local { struct Cnt cnt; struct Info info; } L;
-    int c2, c1, c0, *src;
-    char *obj = (char *)arg0;
-    float negx, x, u, v, w;
-    int s, n, i;
-    float zero;
-    fn_80196C90(arg0);
-    x = *(float *)(obj + 0x274);
-    *(u8 *)(obj + 0x9C) = 0;
-    *(u8 *)(obj + 0x74) = 0;
-    negx = -x;
-    u = -1000.0f;
-    v = 1000.0f;
-    w = 0.0f;
-    *(u8 *)(obj + 0xFC) = 0;
-    *(int *)(obj + 0x100) = 0;
-    *(int *)(obj + 0x98) = 0;
-    *(float *)(obj + 0x94) = u;
-    *(int *)(obj + 0xC0) = 0;
-    *(float *)(obj + 0xBC) = v;
-    *(u8 *)(obj + 0x9C) = 0;
-    *(u8 *)(obj + 0x74) = 0;
-    *(float *)(obj + 0xC4) = negx;
-    *(float *)(obj + 0xD0) = negx;
-    *(float *)(obj + 0xC8) = x;
-    *(float *)(obj + 0xD4) = x;
-    *(u8 *)(obj + 0x11C) = 0;
-    *(float *)(obj + 0x120) = w;
-    ((void (*)(int, int, float, float, float, float))fn_80136EA4)(lbl_8055E0D0, *(int *)(obj + 0x290), v, u, x, negx);
-    src = (int *)lbl_802F9578;
-    c0 = src[0]; c1 = src[1]; c2 = src[2];
-    zero = 0.0f;
-    L.cnt.a = c0;
-    n = (*(struct Table **)&lbl_8055E0D0)->count - 1;
-    L.cnt.b = c1;
-    L.cnt.c = c2;
-    for (i = 0; i < n; i++) {
-        struct Table *t = *(struct Table **)&lbl_8055E0D0;
-        struct Entry *e;
-        s = *(int *)(obj + 0x290);
-        e = *(struct Entry **)(((i + t->count * 2) * 4) + (t->base + s * t->stride) + 0x18);
-        if (e == 0) break;
-        if ((s == e->w0C ? e->b8 : e->b10) == 0) break;
-        L.info.e = e;
-        if (e != 0) {
-            fn_80137788(e, s, &L.info.f[0]);
-            fn_801377EC(e, s, &L.info.f[2]);
-            L.info.b = (s == e->w0C) ? e->b8 : e->b10;
-            L.info.w = (s == e->w0C) ? e->w14 : e->w0C;
-        } else {
-            L.info.f[0] = zero; L.info.f[1] = zero; L.info.f[2] = zero; L.info.f[3] = zero;
-            L.info.b = 0; L.info.w = 0;
-        }
-        if (*(u8 *)L.info.e != 0) {
-            if (L.cnt.a > 0 && considerDriverTargetCandidate(arg0, &L.info) != 0) L.cnt.a--;
-        } else {
-            if (L.cnt.c > 0 && fn_80197FE4(arg0, &L.info) != 0) L.cnt.c--;
-            if (L.cnt.b > 0 && fn_8019799C(arg0, &L.info) != 0) L.cnt.b--;
-        }
+void fn_80196DC4(void *arg0)
+{
+  struct Cnt
+  {
+    int a;
+    int b;
+    int c;
+  };
+  struct Entry
+  {
+    u8 pad0[8];
+    u8 b8;
+    u8 pad9[3];
+    int w0C;
+    u8 b10;
+    u8 pad11[3];
+    int w14;
+  };
+  struct Info
+  {
+    struct Entry *e;
+    float f[4];
+    u8 b;
+    int w;
+  };
+  struct Table
+  {
+    int count;
+    int pad4[2];
+    int stride;
+    char *base;
+  };
+  struct Local
+  {
+    struct Cnt cnt;
+    struct Info info;
+  } L;
+  int c2;
+  int c1;
+  int c0;
+  int *src;
+  char *obj = (char *) arg0;
+  float negx;
+  float x;
+  float u;
+  float v;
+  float w;
+  int s;
+  int n;
+  int i;
+  float zero;
+  fn_80196C90(arg0);
+  x = *((float *) (obj + 0x274));
+  *((u8 *) (obj + 0x9C)) = 0;
+  *((u8 *) (obj + 0x74)) = 0;
+  negx = -x;
+  ;
+  v = 1000.0f;
+  w = 0.0f;
+  *((u8 *) (obj + 0xFC)) = 0;
+  *((int *) (obj + 0x100)) = 0;
+  *((int *) (obj + 0x98)) = 0;
+  *((float *) (obj + 0x94)) = -1000.0f;
+  *((int *) (obj + 0xC0)) = 0;
+  *((float *) (obj + 0xBC)) = v;
+  *((u8 *) (obj + 0x9C)) = 0;
+  *((u8 *) (obj + 0x74)) = 0;
+  *((float *) (obj + 0xC4)) = negx;
+  *((float *) (obj + 0xD0)) = negx;
+  *((float *) (obj + 0xC8)) = x;
+  *((float *) (obj + 0xD4)) = x;
+  *((u8 *) (obj + 0x11C)) = 0;
+  *((float *) (obj + 0x120)) = w;
+  ((void (*)(int, int, float, float, float, float)) fn_80136EA4)(lbl_8055E0D0, *((int *) (obj + 0x290)), v, -1000.0f, x, negx);
+  src = (int *) lbl_802F9578;
+  c0 = src[0]; c1 = src[1]; c2 = src[2];
+  zero = 0.0f;
+  L.cnt.a = c0;
+  n = (*((struct Table **) (&lbl_8055E0D0)))->count - 1;
+  L.cnt.b = c1;
+  L.cnt.c = c2;
+  for (i = 0; i < n; i++)
+  {
+    struct Table *t = *((struct Table **) (&lbl_8055E0D0));
+    struct Entry *e;
+    s = *((int *) (obj + 0x290));
+    e = *((struct Entry **) ((((i + (t->count * 2)) * 4) + (t->base + (s * t->stride))) + 0x18));
+    if (e == 0)
+    {
+      break;
     }
+    if (((s == e->w0C) ? (e->b8) : (e->b10)) == 0)
+    {
+      break;
+    }
+    L.info.e = e;
+    if (e != 0)
+    {
+      fn_80137788(e, s, &L.info.f[0]);
+      fn_801377EC(e, s, &L.info.f[2]);
+      L.info.b = (s == e->w0C) ? (e->b8) : (e->b10);
+      L.info.w = (s == e->w0C) ? (e->w14) : (e->w0C);
+    }
+    else
+    {
+      L.info.f[0] = zero; L.info.f[1] = zero; L.info.f[2] = zero; L.info.f[3] = zero;
+      L.info.b = 0; L.info.w = 0;
+    }
+    if ((*((u8 *) L.info.e)) != 0)
+    {
+      if ((L.cnt.a > 0) && (fn_8019703C(arg0, &L.info) != 0))
+      {
+        L.cnt.a--;
+      }
+    }
+    else
+    {
+      if ((L.cnt.c > 0) && (fn_80197FE4(arg0, &L.info) != 0))
+      {
+        L.cnt.c--;
+      }
+      if ((L.cnt.b > 0) && (fn_8019799C(arg0, &L.info) != 0))
+      {
+        L.cnt.b--;
+      }
+    }
+  }
+
 }
 /* Returns 1 when the racer registered at slotIndex is missing or inactive
  * (+0x2A4 clear) -- i.e. the slot has no live racer; 0 when one is active. */
@@ -3272,7 +3323,8 @@ int fn_80197FE4(void *arg0, void *arg1)
   }
   return result;
 }
-#pragma scheduling 603
+#pragma push
+#pragma scheduling gekko
 void fn_8019813C(void *arg0, void *arg1, float arg2, float arg3) {
     int should_update = 1;
     float event_time;
@@ -3291,13 +3343,14 @@ void fn_8019813C(void *arg0, void *arg1, float arg2, float arg3) {
     index = *((int *)((char *)arg1 + 0x18));
     result = (*(float *)((char *)arg0 + 0x270) + event_time) - *((volatile float *)&lbl_805621E4);
 
-    *((volatile u8 *)arg0 + 0x11C) = 1;
+    *((u8 *)arg0 + 0x11C) = 1;
     *((float *)((char *)arg0 + 0x128)) = arg3;
     *((float *)((char *)arg0 + 0x124)) = arg2;
     *((float *)((char *)arg0 + 0x12C)) = weight;
     *((float *)((char *)arg0 + 0x130)) = result;
     *((int *)((char *)arg0 + 0x138)) = index;
 }
+#pragma pop
 extern float lbl_80562298, lbl_8056229C, lbl_805622A0, lbl_805622A4, lbl_8056227C, lbl_8056221C;
 #pragma push
 #pragma opt_common_subs off

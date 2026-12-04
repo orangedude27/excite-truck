@@ -22,7 +22,7 @@ extern char lbl_80336A30[];
 extern void fn_8017B4AC(void *, void *);
 extern void fn_8018ADA4(void *, float);
 extern void applySpringForce(void *);
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern long fn_801796CC(long, long, long);
 extern float PSVECDotProduct(const float *, const float *);
 extern void fn_8018381C(void *);
@@ -292,7 +292,7 @@ extern "C" void *createModelHandle(int, int, int);
 extern "C" void fn_801E3488(void *, void *);
 extern "C" void fn_801E323C(void *);
 extern "C" int MRModel_GetResourceName(int);
-extern "C" void fn_802E30C8(const char *, ...);
+extern "C" void Abend_Log(const char *, ...);
 extern "C" char lbl_803369A0[];
 #pragma cplusplus on
 #pragma scheduling invalid_target
@@ -322,7 +322,7 @@ extern "C" void fn_801B8CC0(float *arg0, int arg1, int *arg2, float *arg3, float
         }
     } else {
         result = MRModel_GetResourceName(arg1);
-        fn_802E30C8(lbl_803369A0, (int)arg2, result);
+        Abend_Log(lbl_803369A0, (int)arg2, result);
     }
 }
 extern "C" void *fn_801B8D80(void) {
@@ -732,7 +732,7 @@ extern "C" void fn_801B97D8(struct TrlrCar *car) {
             player = car->player;
             if (*(f32 *)((char *)player + 0x25D4) > lbl_805627A4) {
                 car->unk2758 = lbl_80562750;
-                fn_802E30C8(lbl_80336A30);
+                Abend_Log(lbl_80336A30);
                 offset.x = car->carPos.x - car->anchorPos.x;
                 offset.y = car->carPos.y - car->anchorPos.y;
                 offset.z = car->carPos.z - car->anchorPos.z;

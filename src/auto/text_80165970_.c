@@ -69,7 +69,7 @@ extern void fn_80165FAC(void);
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern int getDifficultySettingString(const char *);
-extern void fn_802E30C8(char *, ...);
+extern void Abend_Log(char *, ...);
 extern void fn_80163550(int);
 extern void *fn_801284F8(int, void *);
 extern void *fn_8012850C(int, void *);
@@ -315,7 +315,7 @@ extern "C" void fn_80165FAC(void) {
 
     orbitValueFile = (Obj *)getValueFile(lbl_8032FCC0 + 0x1C0);
     orbitSubtableId = getDifficultySettingString(lbl_8032FCC0 + 0x1CC);
-    fn_802E30C8(lbl_8032FCC0 + 0x1D8, orbitSubtableId);
+    Abend_Log(lbl_8032FCC0 + 0x1D8, orbitSubtableId);
     orbitSubtable = orbitValueFile->method(orbitSubtableId);
     ((void (*)(void))fn_80165A30)();
     fn_80165B78(orbitSubtable);
@@ -485,7 +485,7 @@ extern "C" float fn_80166274(void) {
 }
 #pragma cplusplus reset
 #pragma pop
-extern void fn_802E30C8(char *, ...);
+extern void Abend_Log(char *, ...);
 extern int __cntlzw(unsigned int);
 extern int lbl_8055E330;
 extern unsigned char lbl_8055E329;
@@ -504,9 +504,9 @@ void fn_801662FC(void) {
     if (flag) {
         if (lbl_8055E328) {
             if (!((float)__fabs(lbl_8055E31C - lbl_805618D0) <= lbl_80558DC4)) {
-                fn_802E30C8(lbl_8032FEC0, lbl_8055E31C, lbl_8055E320, *(float *)((char *)&lbl_8042FE38 + 0x48), fn_80166274());
+                Abend_Log(lbl_8032FEC0, lbl_8055E31C, lbl_8055E320, *(float *)((char *)&lbl_8042FE38 + 0x48), fn_80166274());
             } else {
-                fn_802E30C8(lbl_8032FF08, lbl_8055E320, *(float *)((char *)&lbl_8042FE38 + 0x48), fn_80166274());
+                Abend_Log(lbl_8032FF08, lbl_8055E320, *(float *)((char *)&lbl_8042FE38 + 0x48), fn_80166274());
             }
         }
     }
@@ -549,7 +549,7 @@ void fn_801663C8(int count, const void *records, const void *config)
   obj = *((void **) (((char *) fn_8001285C(*__AXFXGetLfoSinTable_801769CC())) + 0x20));
   value = (*((float (***)(void *, char *, float)) obj))[10](obj, strings + 0x270, *((float *) (((char *) (&lbl_8042FE38)) + 0xC)));
   *((float *) (((char *) (&lbl_8042FE38)) + 0xC)) = value;
-  fn_802E30C8(strings + 0x280, *((float *) (((char *) (&lbl_8042FE38)) + 8)), (float) ((double) value), *((float *) (((char *) (&lbl_8042FE38)) + 4)), *((float *) (&lbl_8042FE38)));
+  Abend_Log(strings + 0x280, *((float *) (((char *) (&lbl_8042FE38)) + 8)), (float) ((double) value), *((float *) (((char *) (&lbl_8042FE38)) + 4)), *((float *) (&lbl_8042FE38)));
   holder = (0, fn_801284F8(16, 0x2A0 + strings));
   if (holder)
   {
@@ -772,7 +772,7 @@ extern "C" void fn_80166A24(void)
   {
     if (lbl_8055E328 != 0)
     {
-      fn_802E30C8(lbl_8032FF6C);
+      Abend_Log(lbl_8032FF6C);
     }
     for (var_r28 = 0, var_r27 = 0; var_r28 < (*((int *) (((unsigned char *) (*((unsigned char * volatile *) (&lbl_8055E32C)))) + 4))); var_r27 += 0x88, var_r28++)
     {
@@ -1319,8 +1319,8 @@ void fn_80167684(float arg0) {
     if (!lbl_8055E32B && arg0 < *(float *)((char *)&lbl_8042FE38 + 0x5C)) {
         temp_f31 = (lbl_8055E324 - fn_801660C0()) / *(float *)((char *)&lbl_8042FE38 + 0x60);
         if (temp_f31 > arg0) {
-            fn_802E30C8(lbl_8032FF8C);
-            fn_802E30C8(lbl_8032FFC4, arg0, temp_f31);
+            Abend_Log(lbl_8032FF8C);
+            Abend_Log(lbl_8032FFC4, arg0, temp_f31);
             lbl_8055E32B = 1;
         }
     }

@@ -12,7 +12,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *strmBankManager;                 /* global stream-bank manager */
-extern s32 fn_802E30C8(const char *, ...); /* debug/log print */
+extern s32 Abend_Log(const char *, ...); /* debug/log print */
 extern char lbl_8034D808[];                /* "+StrmUnloadBank" */
 extern char lbl_8034D818[];                /* "-StrmUnloadBank" */
 extern s32 fn_80128668(void);              /* free */
@@ -62,9 +62,9 @@ extern "C" void strmLoadBank(s32 bankName) {
 /* Log the +StrmUnloadBank/-StrmUnloadBank markers around the global stream-bank
    manager's virtual unloadBank call. */
 extern "C" void unloadStrmBank(s32 bankId) {
-    fn_802E30C8(lbl_8034D808);
+    Abend_Log(lbl_8034D808);
     ((StrmBankManager *)strmBankManager)->unloadBank(bankId);
-    fn_802E30C8(lbl_8034D818);
+    Abend_Log(lbl_8034D818);
 }
 
 #pragma cplusplus reset
@@ -89,7 +89,7 @@ extern "C" void StrmBank_SetLevel(s32 level) {
 s32 createNullStrmBank(void) {
     void **manager;
     OSGetConsoleType();
-    fn_802E30C8(strCreatingNullManager);
+    Abend_Log(strCreatingNullManager);
     manager = (void **)fn_801284F8(4, strHeapNullStrmBank);
     if (manager != 0) {
         *manager = (void *)vtblNullStrmBank;

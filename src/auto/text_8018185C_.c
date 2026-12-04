@@ -103,7 +103,7 @@ extern void fn_8017B2D0(void *, float, float, float, float);
 extern void fn_801BDA74(int, void *, float);
 extern void fn_801D11D8();
 extern void fn_801D1540();
-extern void fn_802E30C8(const char *, ...);
+extern void Abend_Log(const char *, ...);
 extern int lbl_8055E908, lbl_8055E918;
 extern float lbl_80561CD0, lbl_80561D54, lbl_80561D58;
 extern char lbl_803325E8[];
@@ -674,7 +674,7 @@ void fn_80182074(void *arg0, void *arg1) {
         *(float *)(a + 0x5A8) = lbl_80561D60 * (*(float *)(a + 0x2C8) + ((float (*)(void *, char *, float))(*(void ***)chassis)[10])(chassis, lbl_803322B0 + 0x278, *(float *)(a + 0x5A8)));
     else if (lbl_8055E4F7 == 0) {
         lbl_8055E4F7 = 1;
-        fn_802E30C8(lbl_8055A3D8, lbl_803322B0 + 0x288);
+        Abend_Log(lbl_8055A3D8, lbl_803322B0 + 0x288);
     }
     *(float *)(a + 0x5DC) = ((float (*)(void *, char *, float))(*(void ***)chassis)[10])(chassis, lbl_803322B0 + 0x2B4, lbl_80561CAC);
     *(float *)(a + 0x5E0) = ((float (*)(void *, char *, float))(*(void ***)chassis)[10])(chassis, lbl_803322B0 + 0x2C4, *(float *)(a + 0x5DC));
@@ -1043,9 +1043,9 @@ void fn_801838C8(void *arg0)
   float one;
   float zero;
   int i;
-  char *q;
   void *obj;
   void *v;
+  char *q;
   void *path;
   *((float *) (p + 0x5e4)) = 0.0f;
   fn_8018BE54(p, 1.0f);
@@ -1127,14 +1127,14 @@ void fn_801838C8(void *arg0)
   *((char *) (p + 0x2625)) = 0;
   *((int *) (p + 0x263c)) = 0;
   *((int *) (p + 0x2638)) = 0;
-  *((float *) (p + 0x2628)) = zero;
-  *((float *) (p + 0x262c)) = zero;
-  *((float *) (p + 0x2630)) = zero;
-  *((float *) (p + 0x2634)) = zero;
+  *((float *) (p + 0x2628)) = 0.0f;
+  *((float *) (p + 0x262c)) = 0.0f;
+  *((float *) (p + 0x2630)) = 0.0f;
+  *((float *) (p + 0x2634)) = 0.0f;
   *((int *) (p + 0x2644)) = 0;
   *((char *) (p + 0x2640)) = 0;
   *((float *) (p + 0x264c)) = zero;
-  *((float *) (p + 0x2650)) = zero;
+  *((float *) (p + 0x2650)) = 0.0f;
   *((char *) (p + 0x26ac)) = 0;
   fn_801BF1B8(*((int *) (p + 0x1ec)), 0);
   zero = 0.0f;
@@ -1306,7 +1306,7 @@ void fn_801838C8(void *arg0)
   (*((void (**)(void *)) ((*((char **) obj)) + 0x28)))(obj);
   if ((*fn_801E1F44()) == 1)
   {
-    resetSceneLights(p);
+    fn_8018F6F8(p);
   }
   *((float *) (p + 0x26cc)) = 1.0f;
   *((float *) (p + 0x26d0)) = 1.0f;
@@ -2611,8 +2611,6 @@ extern "C" void fn_8018A180(void *arg0, float a1, float a2, float a3, float a4, 
     float z;
     float y;
     float x;
-    float inv;
-    void *p;
 #pragma unused(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11)
     value = *(int *)((char *)arg0 + 0x328);
     if (value != 0) {
@@ -2620,7 +2618,7 @@ extern "C" void fn_8018A180(void *arg0, float a1, float a2, float a3, float a4, 
         fn_8018F2C0(arg0, (char *)arg0 + 0x1E44);
         if (*(int *)((char *)arg0 + 0x20DC) < 9) {
             if (((Driver *)*(void **)((char *)arg0 + 0x270))->slot38() != 0) {
-                fn_802E30C8(lbl_803325E8, *(int *)((char *)arg0 + 0x1EC));
+                Abend_Log(lbl_803325E8, *(int *)((char *)arg0 + 0x1EC));
                 ((Driver *)*(void **)((char *)arg0 + 0x270))->slot34();
                 fn_8018AF04(arg0);
             }
@@ -2637,12 +2635,21 @@ extern "C" void fn_8018A180(void *arg0, float a1, float a2, float a3, float a4, 
         *(float *)((char *)arg0 + 0x330) / lbl_80561D58,
         *(float *)((char *)arg0 + 0x334) / lbl_80561D58,
         *(float *)((char *)arg0 + 0x338) / lbl_80561D58);
-    x = *(float *)((char *)arg0 + 0x32C);
-    p = (void *)((unsigned int)arg0 + 0x32C);
-    inv = lbl_80561CD0;
-    *(volatile float *)((char *)arg0 + 0xD4) = x;
-    *(volatile float *)((char *)arg0 + 0xE4) = inv / x;
-    fn_801BDA74(*(int *)((char *)arg0 + 0x1EC), p, x);
+    struct Obj {
+        char pad0[0xD4];
+        float fD4;
+        char padD8[0xE4 - 0xD8];
+        float fE4;
+        char padE8[0x1EC - 0xE8];
+        int idx;
+        char pad1F0[0x32C - 0x1F0];
+        float f32C;
+    };
+    Obj *obj = (Obj *)arg0;
+    x = obj->f32C;
+    obj->fD4 = x;
+    obj->fE4 = lbl_80561CD0 / x;
+    fn_801BDA74(obj->idx, &obj->f32C, x);
     fn_801D11D8((char *)lbl_8055E908 + *(int *)((char *)arg0 + 0x1EC) * 0x34, *(int *)((char *)arg0 + 0x1EC));
     fn_801D1540((char *)lbl_8055E918 + *(int *)((char *)arg0 + 0x1EC) * 0x9C, *(int *)((char *)arg0 + 0x1EC));
 }
