@@ -103,32 +103,32 @@ void nw4hbm::ut::Font::InitReaderFunc(nw4hbm::ut::FontEncoding encoding) {
     Row *dst = (Row *)((char *)this + 4);
     switch (encoding) {
     case 0: {
-        u32 addr = (u32)(format + 0x00);
-        u32 x = *(u32 *)addr, y = *(u32 *)(addr + 4);
+        Row *row = (Row *)(format + 0x00);
+        u32 x = row->a, y = row->b;
         dst->a = x; dst->b = y;
-        dst->c = *(u32 *)(addr + 8);
+        dst->c = row->c;
         break;
     }
     case 1: {
-        u32 addr = (u32)(format + 0x0C);
-        u32 x = *(u32 *)addr, y = *(u32 *)(addr + 4);
+        Row *row = (Row *)(format + 0x0C);
+        u32 x = row->a, y = row->b;
         dst->a = x; dst->b = y;
-        dst->c = *(u32 *)(addr + 8);
+        dst->c = row->c;
         break;
     }
     case 2: {
-        u32 addr = (u32)(format + 0x18);
-        u32 x = *(u32 *)addr, y = *(u32 *)(addr + 4);
+        Row *row = (Row *)(format + 0x18);
+        u32 x = row->a, y = row->b;
         dst->a = x; dst->b = y;
-        dst->c = *(u32 *)(addr + 8);
+        dst->c = row->c;
         break;
     }
     case 3:
     default: {
-        u32 addr = (u32)(format + 0x24);
-        u32 x = *(u32 *)addr, y = *(u32 *)(addr + 4);
+        Row *row = (Row *)(format + 0x24);
+        u32 x = row->a, y = row->b;
         dst->a = x; dst->b = y;
-        dst->c = *(u32 *)(addr + 8);
+        dst->c = row->c;
         break;
     }
     }
