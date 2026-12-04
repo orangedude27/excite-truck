@@ -324,35 +324,38 @@ extern char KEY_TYPE;
 #pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" int getChunkSys(const char *name, int unused) {
-    class Object {
+    /* A named resource table: the keys "type", "model_base", "instance" and
+     * "remap_texture" select the fields the chunk system needs. */
+    class ResourceTable {
     public:
         virtual void v0();
         virtual void v1();
         virtual void v2();
-        virtual const char *getName(const char *);
-        virtual int getType(const char *, int);
+        virtual const char *getKeyString(const char *key);  /* vtable +0x14 */
+        virtual int getKeyValue(const char *key, int);      /* vtable +0x18 */
         virtual void v5();
-        virtual int getSize(const char *, int);
+        virtual int getKeySize(const char *key, int);       /* vtable +0x20 */
     };
-    register char *strings = gChunkSysNames;
+    register char *keys = gChunkSysNames;
     volatile int cacheIndex = -1;
+    /* Already cached: bump the row's refcount and return its chunk system. */
     if (((int (*)(void *, const char *, int *))chunkCacheFind)(gChunkCache, name, (int *)&cacheIndex) != 0) {
-        unsigned char *entry = gChunkCache + cacheIndex * 0x18;
-        int refCount = *(int *)(entry + 0x14);
-        *(int *)(entry + 0x14) = refCount + 1;
-        return *(int *)(entry + 0x10);
+        ChunkCacheEntry *entry = (ChunkCacheEntry *)(gChunkCache + cacheIndex * 0x18);
+        int refCount = entry->refCount;
+        entry->refCount = refCount + 1;
+        return (int)entry->system;
     }
-    /* Looks up a named resource in the cache, or loads/registers it if missing. */
-    Object *resource = (Object *)fn_802AE414((void *)name);
+    /* Not cached: resolve the table by name (panics if missing), then build. */
+    ResourceTable *resource = (ResourceTable *)fn_802AE414((void *)name);
     if (resource == 0) {
-        Abend_Panic(strings + 0x50, name);
+        Abend_Panic(keys + 0x50, name); /* "chunk: could not find table %s" */
     }
-    const char *key = resource->getName(&KEY_TYPE);
-    int resourceId = chunkTypeFromName(key);
-    int resourceType = (int)resource->getName(strings + 0x70);
-    int resourceSize = resource->getSize(strings + 0x7C, 0);
-    int resourceFlags = resource->getType(strings + 0x88, 0);
-    int result = ((int (*)(int, int, int, int, int))buildChunkSys)((int)resource, resourceId, resourceType, resourceSize, resourceFlags);
+    const char *typeName = resource->getKeyString(&KEY_TYPE);
+    int typeId = chunkTypeFromName(typeName);
+    int modelBase = (int)resource->getKeyString(keys + 0x70);
+    int instanceSize = resource->getKeySize(keys + 0x7C, 0);
+    int remapFlags = resource->getKeyValue(keys + 0x88, 0);
+    int result = ((int (*)(int, int, int, int, int))buildChunkSys)((int)resource, typeId, modelBase, instanceSize, remapFlags);
     chunkCacheInsert(gChunkCache, (void *)result, name);
     return result;
 }
