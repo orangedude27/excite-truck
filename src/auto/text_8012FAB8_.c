@@ -928,18 +928,21 @@ __declspec(section ".data") extern int lbl_802FE850;
 extern int atoi(const char *);
 extern int strlen(const char *);
 extern int fn_8002B1D8(const char *, const char *, int);
+static inline int isdigit_fn(int c) {
+    return (c < 0 || c >= 256) ? 0 : (*((unsigned short **)(*((int **)(&lbl_802FE850) + 0x38 / 4) + 2)))[c] & 8;
+}
 #pragma scheduling on
 void fn_80131368(char *arg0)
 {
   int flag = 0;
-  int c;
+  char c;
   int signedC;
   int isNumber;
   int *p;
   unsigned int i;
   c = *((unsigned char *) arg0);
   signedC = (signed char) c;
-  if (((signedC < 0) & 0xFFFFu) || (signedC >= 0x100))
+  if ((((((signed char) c) & 0xFFFFFFFF) < 0) & 0xFFFFu) || (((signed char) c) >= 0x100))
   {
     flag = 1;
   }
@@ -949,26 +952,23 @@ void fn_80131368(char *arg0)
   }
   else
   {
-    isNumber = (*((unsigned short *) ((*((int *) ((*((int *) (((char *) (&lbl_802FE850)) + 0x38))) + 8))) + (signedC * 2)))) & 8;
+    isNumber = (*((unsigned short *) ((*((int *) ((*((int *) (((char *) (&lbl_802FE850)) + 0x38))) + 8))) + (((signed char) c) * 2)))) & 8;
   }
   if (isNumber)
   {
     lbl_8055E04C = atoi(arg0);
     return;
   }
-  p = lbl_802F8E60;
   i = 0;
-  do
-  {
-    if (fn_8002B1D8(arg0, (const char *) p[0], strlen(arg0)) == 0)
+  __repair_rows: {
+    if (fn_8002B1D8(arg0, (const char *) (((char *) lbl_802F8E60) + (i * 3))[0], strlen(arg0)) == 0)
     {
       lbl_8055E04C = i;
       return;
     }
     i++;
-    p += 3;
   }
-  while (i < 2);
+if (i < 2) goto __repair_rows;
 }
 extern int lbl_8055E044;
 /* "LocaleUnXlator - really shouldn't use this in non-DEBUG mode" */
