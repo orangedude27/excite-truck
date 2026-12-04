@@ -3270,8 +3270,8 @@ extern WPADCB* lbl_8038F4F0[WPAD_MAX_CONTROLLERS];
 extern WPADCB* _wpdcb[WPAD_MAX_CONTROLLERS];
 
 // Global flags
-extern u8 lbl_8055DC05;
-#define _reset lbl_8055DC05 /* WPADReset guard: set once the subsystem is torn down */
+extern u8 wpadResetDone;
+#define _reset wpadResetDone /* WPADReset guard: set once the subsystem is torn down */
 extern void* lbl_8055DC14;
 extern u8 lbl_80393058[0x468];
 extern OSAlarm lbl_8038F4C0;
@@ -3627,8 +3627,8 @@ void fn_8005ED8C(void) {
 // Tear down the active WPAD manager state once (alarm and HID callbacks)
 // without the device-list clear performed by the full WPAD reset path.
 void fn_8005EE20(void) {
-    if (lbl_8055DC05 == 0) {
-        lbl_8055DC05 = 1;
+    if (wpadResetDone == 0) {
+        wpadResetDone = 1;
         bta_dm_post_request();
         OSCancelAlarm(&lbl_8038F4C0);
         fn_8006ADC4(0);
