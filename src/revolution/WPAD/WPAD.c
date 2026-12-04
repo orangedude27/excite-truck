@@ -47,7 +47,7 @@ extern u8 lbl_8055DC11;
 extern u8 lbl_8055DC1A;
 extern u8 lbl_80392900[];
 extern u8 lbl_8055DBF8;
-extern OSShutdownFunctionInfo lbl_80312130;
+extern OSShutdownFunctionInfo wpdShutdownInfo;
 extern u16 lbl_8055DBFA;
 extern u8 lbl_8055DBFC;
 extern u8 lbl_8055DBFD;
@@ -3298,7 +3298,7 @@ u8 fn_80062458(void) {
 #pragma push
 #pragma opt_propagation off
 /* WPAD's registered shutdown handler (the OSShutdownFunctionInfo at
- * lbl_80312130, priority 0x7f).  OS calls every registered handler once with
+ * wpdShutdownInfo, priority 0x7f).  OS calls every registered handler once with
  * final == FALSE and then again with final == TRUE; returning TRUE means
  * "nothing of mine is left to wait for", so the final pass always returns it.
  * On the first pass, once the WUD library is up (status 2 or 3), a fatal
@@ -3501,7 +3501,7 @@ s32 WPADiSendGameInfoReport(s32 chan, WPADGameInfo *pCommand)
  */
 #define wpd_ext_count       lbl_8055DBFD /* u8: 5-tick gate for the extension command queue */
 #define wpd_game_code_count lbl_8055DC00 /* u8[4]: per-channel 5-tick gate to resend the game code */
-#define wpd_shutdown_info   lbl_80312130 /* OSShutdownFunctionInfo: WPADShutdownHandler, priority 0x7f */
+#define wpd_shutdown_info   wpdShutdownInfo /* OSShutdownFunctionInfo: WPADShutdownHandler, priority 0x7f */
 #define wpd_init_msg        lbl_80312158 /* "WPADInit()\n" */
 
 #define WPADiInitInternal WPADiInit
