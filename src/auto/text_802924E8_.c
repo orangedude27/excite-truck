@@ -318,7 +318,7 @@ extern "C" int chunkCacheFind(void *, const char *, int *, int);
 extern "C" int chunkTypeFromName(const char *);
 extern "C" void *fn_802AE414(void *);
 extern "C" void chunkCacheInsert(void *, void *, const char *);
-extern char lbl_8055C968;
+extern char KEY_TYPE;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -347,7 +347,7 @@ extern "C" int getChunkSys(const char *name, int unused) {
     if (resource == 0) {
         Abend_Panic(strings + 0x50, name);
     }
-    const char *key = resource->getName(&lbl_8055C968);
+    const char *key = resource->getName(&KEY_TYPE);
     int resourceId = chunkTypeFromName(key);
     int resourceType = (int)resource->getName(strings + 0x70);
     int resourceSize = resource->getSize(strings + 0x7C, 0);
