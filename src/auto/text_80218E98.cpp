@@ -4492,36 +4492,37 @@ extern "C" char lbl_8033D9B0[];
 extern "C" char lbl_8033D9BC[];
 #pragma push
 #pragma scheduling on
-extern "C" void *fn_8021F678(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 farg0, f32 farg1) {
+extern "C" void *fn_8021F678(void *self, s32 left, s32 top, s32 width, s32 height,
+                             f32 *valuePtr, s32 steps, f32 minValue, f32 maxValue) {
     s32 size;
     s32 end;
     s32 count;
     s32 len;
-    fn_80218F34(arg0, arg1, arg2, arg1 + arg3, arg2 + arg4, 0);
-    *(void **)arg0 = lbl_8033E878;
-    *(s32 *)((u8 *)arg0 + 0x250) = arg5;
-    *(f32 *)((u8 *)arg0 + 0x248) = farg0;
-    *(f32 *)((u8 *)arg0 + 0x24C) = farg1;
-    *(u8 *)((u8 *)arg0 + 0x244) = 0;
-    *(s32 *)((u8 *)arg0 + 0x254) = (arg6 < 0) ? -arg6 : arg6;
-    *(u8 *)((u8 *)arg0 + 0x258) = (u32)arg6 >> 31;
-    *(s32 *)((u8 *)arg0 + 0x25C) = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D9B0);
-    *(s32 *)((u8 *)arg0 + 0x260) = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D9BC);
-    *(s32 *)((u8 *)arg0 + 0x264) = *(s32 *)((u8 *)arg0 + 4);
-    *(s32 *)((u8 *)arg0 + 0x268) = *(s32 *)((u8 *)arg0 + 8);
-    *(s32 *)((u8 *)arg0 + 0x26C) = ((Vf78 *)arg0)->get();
-    len = *(s32 *)((u8 *)arg0 + 8);
-    end = *(s32 *)((u8 *)arg0 + 0x10);
-    *(s32 *)((u8 *)arg0 + 0x270) = end - len;
-    count = ((s32 (*)(s32))gxGetImageHeight)(*(s32 *)((u8 *)arg0 + 0x25C));
-    len = *(s32 *)((u8 *)arg0 + 8);
-    end = *(s32 *)((u8 *)arg0 + 0x10);
+    fn_80218F34(self, left, top, left + width, top + height, 0);
+    *(void **)self = lbl_8033E878;
+    *(s32 *)((u8 *)self + 0x250) = (s32)valuePtr;
+    *(f32 *)((u8 *)self + 0x248) = minValue;
+    *(f32 *)((u8 *)self + 0x24C) = maxValue;
+    *(u8 *)((u8 *)self + 0x244) = 0;
+    *(s32 *)((u8 *)self + 0x254) = (steps < 0) ? -steps : steps;
+    *(u8 *)((u8 *)self + 0x258) = (u32)steps >> 31;
+    *(s32 *)((u8 *)self + 0x25C) = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D9B0);
+    *(s32 *)((u8 *)self + 0x260) = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D9BC);
+    *(s32 *)((u8 *)self + 0x264) = *(s32 *)((u8 *)self + 4);
+    *(s32 *)((u8 *)self + 0x268) = *(s32 *)((u8 *)self + 8);
+    *(s32 *)((u8 *)self + 0x26C) = ((Vf78 *)self)->get();
+    len = *(s32 *)((u8 *)self + 8);
+    end = *(s32 *)((u8 *)self + 0x10);
+    *(s32 *)((u8 *)self + 0x270) = end - len;
+    count = ((s32 (*)(s32))gxGetImageHeight)(*(s32 *)((u8 *)self + 0x25C));
+    len = *(s32 *)((u8 *)self + 8);
+    end = *(s32 *)((u8 *)self + 0x10);
     if (end - len > count) count = end - len;
-    ((void (*)(void *, s32, s32))fn_80219284)(arg0, ((Vf78 *)arg0)->get() - 1, count);
-    ((void (*)(void *, s32, void *, s32))fn_80219440)(arg0, 0, (void *)arg5, 4);
-    *(s32 *)((u8 *)arg0 + 0x274) = 0;
-    *(s32 *)((u8 *)arg0 + 0x278) = fn_80228F40(arg1, arg2);
-    return arg0;
+    ((void (*)(void *, s32, s32))fn_80219284)(self, ((Vf78 *)self)->get() - 1, count);
+    ((void (*)(void *, s32, void *, s32))fn_80219440)(self, 0, (void *)valuePtr, 4);
+    *(s32 *)((u8 *)self + 0x274) = 0;
+    *(s32 *)((u8 *)self + 0x278) = fn_80228F40(left, top);
+    return self;
 }
 #pragma pop
 /* Initialize this object's cached handle (+0x274) from table entry +0x278
