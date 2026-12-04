@@ -652,7 +652,6 @@ extern void MRModel_InitDisplayEntryRefCount(s32 *);
 #pragma push
 #pragma scheduling on
 #pragma optimize_for_size on
-#pragma peephole off
 void fn_802C5F48(void) {
     struct SubList {
         int count;
