@@ -433,7 +433,7 @@ s32 fn_80287B14(void) {
 }
 
 #pragma dont_inline on
-s32 fn_80287B24(s32 objectIndex) {
+s32 GetCarSnapshot(s32 objectIndex) {
     // Address of the object at objectIndex in the global pool of 0x160-byte records (base at lbl_804B3150).
     return ((s32*)lbl_804B3150)[0] + objectIndex * 0x160;
 }
@@ -955,7 +955,7 @@ void sortCarsByPlayerDistance(void)
   result = sCarDistanceRecords;
   for (i = 0; i < (*((s32 *) (lbl_804B3150 + 4))); i++)
   {
-    current = (u8 *) fn_80287B24(i);
+    current = (u8 *) GetCarSnapshot(i);
     currentVector = current + 0x24;
     scale = GetPlayerSpeed(0);
     scaleSquared = scale * scale;

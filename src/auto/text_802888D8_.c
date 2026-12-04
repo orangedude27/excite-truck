@@ -225,7 +225,7 @@ void *fn_80288B88(void *object, int shouldFree) {
 #pragma scheduling on
 #pragma use_lmw_stmw off
 int fn_80288BF0(int arg0, int arg1, int arg2) {
-    extern void *fn_80287B24(int);
+    extern void *GetCarSnapshot(int);
     extern int fn_8028E584(int, int, int);
     float frame[9];
     float *matrix;
@@ -235,7 +235,7 @@ int fn_80288BF0(int arg0, int arg1, int arg2) {
     float temp2;
 
     if (arg2 == 2) {
-        matrix = (float *)fn_80287B24(arg1);
+        matrix = (float *)GetCarSnapshot(arg1);
         temp = (float *)((char *)arg0 + (arg1 * 0xC));
         vector = temp;
         if (&frame[6] == vector) {
@@ -294,7 +294,7 @@ int fn_80288BF0(int arg0, int arg1, int arg2) {
         frame[8] = t1 + matrix[11];
         return ((int (*)(int, float *, void *, float, float))fn_8028E584)(*(int *)((char *)arg0 + 0x60), &frame[6], (char *)matrix + 0x34, t1, t2);
     } else if ((unsigned)(arg2 - 6) <= 1U) {
-        matrix = (float *)fn_80287B24(arg1);
+        matrix = (float *)GetCarSnapshot(arg1);
         vector = (float *)((char *)arg0 + (arg1 * 0xC));
         if (&frame[3] == vector) {
             float y = vector[1];
@@ -351,7 +351,7 @@ int fn_80288BF0(int arg0, int arg1, int arg2) {
         frame[5] = t1 + matrix[11];
         return ((int (*)(int, float *, void *, float, float))fn_8028E584)(*(int *)((char *)arg0 + 0x64), &frame[3], (char *)matrix + 0x34, t1, t2);
     } else if ((unsigned)(arg2 - 10) <= 1U) {
-        matrix = (float *)fn_80287B24(arg1);
+        matrix = (float *)GetCarSnapshot(arg1);
         vector = (float *)((char *)arg0 + (arg1 * 0xC));
         if (&frame[0] == vector) {
             float y = vector[1];
@@ -867,7 +867,7 @@ int fn_802897E0(int arg0) {
 #pragma push
 #pragma scheduling reset
 void fn_802898CC(void *self, int arg0, int arg1, int arg2) {
-    extern void *fn_80287B24(int);
+    extern void *GetCarSnapshot(int);
     extern int fn_80288208(int);
     extern int fn_80288060(int, int);
     extern float lbl_805642FC;
@@ -878,7 +878,7 @@ void fn_802898CC(void *self, int arg0, int arg1, int arg2) {
     float *mat;
     struct F nv6, nv7, nv8, nw6, nw7, nw8;
 
-    vec = (float *)fn_80287B24(arg1);
+    vec = (float *)GetCarSnapshot(arg1);
     mat = (float *)fn_80288060(fn_80288208(arg1), arg2);
     if (sp14 == (float *)((char *)mat + 0x24)) {
         float m3 = vec[3];
@@ -1428,121 +1428,166 @@ int buildRadiatorSmokeTracks(int smokeMan) {
 void fn_8028A32C(void) {}
 
 extern float lbl_805642B4;
-extern void *fn_80287B24(int);
+extern void *GetCarSnapshot(int);
 #pragma push
 #pragma opt_common_subs off
-int fn_8028A330(int *arg0, int arg1) {
-    float sp14[3], sp8[3];
-    float *mat = (float *)fn_80287B24(arg1);
-    float *vec = *(float **)(*(char **)arg0 + arg1 * 0x68 + 0x64);
-    register float k;
-
-    if (sp14 == vec) {
-        float m3, x, m0, y, m4, m1, z, m6, m7;
-        float m2, m5;
-        float m8;
-        m3 = mat[3];
-        y = vec[1];
-        m4 = mat[4];
-        m5 = mat[5];
-        m0 = mat[0];
-        x = vec[0];
-        m1 = mat[1];
-        m2 = mat[2];
-        m6 = mat[6];
-        z = vec[2];
-        m7 = mat[7];
-        m8 = mat[8];
-        sp14[0] = (z * m6) + ((x * m0) + (y * m3));
-        sp14[1] = (z * m7) + ((x * m1) + (y * m4));
-        sp14[2] = (z * m8) + ((x * m2) + (y * m5));
-    } else {
-        {
-            float nv6 = mat[6];
-            float m6, m0, m3;
-            m3 = mat[3];
-            m0 = mat[0];
-            m6 = nv6;
-            sp14[0] = (vec[2] * m6) + ((vec[0] * m0) + (vec[1] * m3));
-        }
-        {
-            float nv7 = mat[7];
-            float m7, m1, m4;
-            m4 = mat[4];
-            m1 = mat[1];
-            m7 = nv7;
-            sp14[1] = (vec[2] * m7) + ((vec[0] * m1) + (vec[1] * m4));
-        }
-        {
-            float nv8 = mat[8];
-            float m8, m2, m5;
-            m5 = mat[5];
-            m2 = mat[2];
-            m8 = nv8;
-            sp14[2] = (vec[2] * m8) + ((vec[0] * m2) + (vec[1] * m5));
-        }
+int fn_8028A330(int *arg0, int arg1)
+{
+  float sp14[3];
+  float sp8[3];
+  float *mat = (float *) GetCarSnapshot(arg1);
+  float *vec = *((float **) (((*((char **) arg0)) + (arg1 * 0x68)) + 0x64));
+  if (sp14 == vec)
+  {
+    float m3;
+    float x;
+    float m0;
+    float y;
+    float m4;
+    float m1;
+    float z;
+    float m6;
+    float m7;
+    float m2;
+    float m5;
+    float m8;
+    m3 = mat[3];
+    y = vec[1];
+    m4 = mat[4];
+    m0 = mat[0];
+    m5 = mat[5];
+    x = vec[0];
+    m1 = mat[1];
+    m2 = mat[2];
+    m6 = mat[6];
+    z = vec[2];
+    m7 = mat[7];
+    m8 = mat[8];
+    sp14[0] = (z * m6) + ((x * m0) + (y * m3));
+    sp14[1] = (z * m7) + ((x * m1) + (y * m4));
+    sp14[2] = (z * m8) + ((x * m2) + (y * m5));
+  }
+  else
+  {
+    {
+      float nv6 = mat[6];
+      float m6;
+      float m0;
+      float m3;
+      m3 = mat[3];
+      m0 = mat[0];
+      m6 = nv6;
+      sp14[0] = (vec[2] * m6) + ((vec[0] * m0) + (vec[1] * m3));
     }
     {
-        float s2, s1, s0, t2, t1, t0, o2, o1, o0;
-        o0 = sp14[0];
-        t0 = mat[9];
-        s0 = o0 + t0;
-        sp14[0] = s0;
-        o1 = sp14[1];
-        t1 = mat[10];
-        s1 = o1 + t1;
-        sp14[1] = s1;
-        o2 = sp14[2];
-        t2 = mat[11];
-        s2 = o2 + t2;
-        sp14[2] = s2;
-    }
-    k = lbl_805642B4;
-    sp8[0] = vec[3] * k;
-    sp8[1] = vec[4] * k;
-    sp8[2] = vec[5] * k;
-    {
-        volatile float *p = sp8;
-        if (p == (volatile float *)sp8) {
-            float m3, x, m0, y, m4, m1, z, m6, m7;
-            float m2, m5;
-            float m8;
-            m3 = mat[3];
-            y = sp8[1];
-            m4 = mat[4];
-            m5 = mat[5];
-            m0 = mat[0];
-            x = sp8[0];
-            m1 = mat[1];
-            m2 = mat[2];
-            m6 = mat[6];
-            z = sp8[2];
-            m7 = mat[7];
-            m8 = mat[8];
-            sp8[0] = (z * m6) + ((x * m0) + (y * m3));
-            sp8[1] = (z * m7) + ((x * m1) + (y * m4));
-            sp8[2] = (z * m8) + ((x * m2) + (y * m5));
-        } else {
-            sp8[0] = sp8[2] * mat[6] + (sp8[0] * mat[0] + sp8[1] * mat[3]);
-            sp8[1] = sp8[2] * mat[7] + (sp8[0] * mat[1] + sp8[1] * mat[4]);
-            sp8[2] = sp8[2] * mat[8] + (sp8[0] * mat[2] + sp8[1] * mat[5]);
-        }
+      float nv7 = mat[7];
+      float m7;
+      float m1;
+      float m4;
+      m4 = mat[4];
+      m1 = mat[1];
+      m7 = nv7;
+      sp14[1] = (vec[2] * m7) + ((vec[0] * m1) + (vec[1] * m4));
     }
     {
-        float s2, s1, s0, t2, t1, t0, o2, o1, o0;
-        o0 = sp8[0];
-        t0 = mat[13];
-        s0 = o0 + t0;
-        sp8[0] = s0;
-        o1 = sp8[1];
-        t1 = mat[14];
-        s1 = o1 + t1;
-        sp8[1] = s1;
-        o2 = sp8[2];
-        t2 = mat[15];
-        s2 = o2 + t2;
-        sp8[2] = s2;
+      float nv8 = mat[8];
+      float m8;
+      float m2;
+      float m5;
+      m5 = mat[5];
+      m2 = mat[2];
+      m8 = nv8;
+      sp14[2] = (vec[2] * m8) + ((vec[0] * m2) + (vec[1] * m5));
     }
-    fn_8028E584(arg0[1], (int)sp14, (int)sp8);
+  }
+  {
+    float s2;
+    float s1;
+    float s0;
+    float t2;
+    float t1;
+    float t0;
+    float o2;
+    float o1;
+    float o0;
+    o0 = sp14[0];
+    t0 = mat[9];
+    s0 = o0 + t0;
+    sp14[0] = s0;
+    o1 = sp14[1];
+    t1 = mat[10];
+    s1 = o1 + t1;
+    sp14[1] = s1;
+    o2 = sp14[2];
+    t2 = mat[11];
+    s2 = o2 + t2;
+    sp14[2] = s2;
+  }
+  sp8[0] = vec[3] * lbl_805642B4;
+  sp8[2] = vec[5] * lbl_805642B4;
+  sp8[1] = vec[4] * lbl_805642B4;
+  {
+    volatile float *p = sp8;
+    if (p == ((volatile float *) sp8))
+    {
+      float m3;
+      float y;
+      float m4;
+      float m0;
+      float m5;
+      float x;
+      float m1;
+      float m2;
+      float m6;
+      float z;
+      float m7;
+      float m8;
+      m3 = mat[3];
+      y = sp8[1];
+      m4 = mat[4];
+      m0 = mat[0];
+      m5 = mat[5];
+      x = sp8[0];
+      m1 = mat[1];
+      m2 = mat[2];
+      m6 = mat[6];
+      z = sp8[2];
+      m7 = mat[7];
+      m8 = mat[8];
+      sp8[0] = (z * m6) + ((x * m0) + (y * m3));
+      sp8[1] = (z * m7) + ((x * m1) + (y * m4));
+      sp8[2] = (z * m8) + ((x * m2) + (y * m5));
+    }
+    else
+    {
+      sp8[0] = (sp8[2] * mat[6]) + ((sp8[1] * mat[3]) + (sp8[0] * mat[0]));
+      sp8[1] = (sp8[2] * mat[7]) + ((sp8[0] * mat[1]) + (sp8[1] * mat[4]));
+      sp8[2] = (sp8[2] * mat[8]) + ((sp8[0] * mat[2]) + (sp8[1] * mat[5]));
+    }
+  }
+  {
+    float s2;
+    float s1;
+    float s0;
+    float t2;
+    float t1;
+    float t0;
+    float o2;
+    float o1;
+    float o0;
+    o0 = sp8[0];
+    t0 = mat[13];
+    s0 = o0 + t0;
+    sp8[0] = s0;
+    o1 = sp8[1];
+    t1 = mat[14];
+    s1 = o1 + t1;
+    sp8[1] = s1;
+    o2 = sp8[2];
+    t2 = mat[15];
+    s2 = o2 + t2;
+    sp8[2] = s2;
+  }
+  fn_8028E584(arg0[1], (int) sp14, (int) sp8);
 }
 #pragma pop

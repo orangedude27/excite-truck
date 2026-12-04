@@ -117,7 +117,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern void* lbl_8055F7D4;
   extern "C" int fn_8029AF24(int);
     extern "C" float fn_801E7E18(void);
-  extern "C" int fn_80287B24(int);
+  extern "C" int GetCarSnapshot(int);
   extern "C" int fn_8029771C(void*, float*, void*, float);
     extern "C" void fn_80298BBC(void*);
   extern "C" void fn_8029BA8C(void*);
@@ -673,7 +673,7 @@ extern "C" void fn_80298BBC(void *arg0) {
     do {
         char *items = *(char **)arg0;
         if (*(float *)(items + offset + 0x1C) > threshold) {
-            const float *m = (const float *)fn_80287B24(i);
+            const float *m = (const float *)GetCarSnapshot(i);
             float *p = (float *)(*(char **)arg0 + offset);
             XformRot3(m, p, v);
             v[0] += m[9];
@@ -706,7 +706,7 @@ extern "C" void setRaceEffectEntryEnabled(void *container, void *entryIndex, int
             float currentTime = fn_801E7E18();
             char *entryStamped = *(char **)container + byteOffset;
             *(float *)(entryStamped + kStartTime) = currentTime;
-            float *objectPose = (float *)((void *(*)(int, void *))fn_80287B24)((int)entryIndex, (void *)entryStamped);
+            float *objectPose = (float *)((void *(*)(int, void *))GetCarSnapshot)((int)entryIndex, (void *)entryStamped);
             float *local = (float *)(*(char **)container + byteOffset);
             float worldPos[3];
             /* The rotation below is the game's shared pose transform, which copes
@@ -748,7 +748,7 @@ extern "C" void setRaceEffectEntryEnabled(void *container, void *entryIndex, int
     typedef void (*EmitPointFn)(void *emitter, float *position, float *basePosition);
     /* Transform an active effect entry's local position by its object's pose (column-major
      * 3x3 rotation, translation), add per-axis random jitter, then emit the world position. */
-    float *pose = (float *)fn_80287B24(((char *)entry - *(char **)container) / 32);
+    float *pose = (float *)GetCarSnapshot(((char *)entry - *(char **)container) / 32);
     float *local = (float *)entry;
     float worldPos[3];
 
@@ -1393,7 +1393,7 @@ extern "C" void fn_8029A17C(void* arg0) {
     int slotIndex = *(int*)((char*)arg0 + 0x40);
     if (slotIndex != -1) {
         if (*((unsigned char*)lbl_8055F7C0 + slotIndex * 0x2C + 0x28) != 0) {
-            void* target = (void*)fn_80287B24(*(int*)((char*)arg0 + 0x3C));
+            void* target = (void*)GetCarSnapshot(*(int*)((char*)arg0 + 0x3C));
             if (fn_8029A290(arg0, target) != 0) {
                 fn_8029A60C(arg0, target);
             }
@@ -1512,7 +1512,7 @@ extern "C" float lbl_80564608;     /* 20.0f: life a freshly reserved shadow slot
     int renderObject, model;
     float minZ, minX;
 
-    vehicle = (void *)fn_80287B24(index);
+    vehicle = (void *)GetCarSnapshot(index);
     if ((unsigned int)index < 8U)
         renderObject = lbl_80488648[index];
     else
@@ -2001,7 +2001,7 @@ extern "C" int fn_8029AF24(int managerPtr) {
     }
 }
 #pragma pop
-extern "C" int fn_80287B24(int);
+extern "C" int GetCarSnapshot(int);
 extern "C" void fn_801BFD34(void*, void*, int);
 extern "C" void fn_80015B20(void*, void*, int);
 extern "C" float fn_80287BC8(float, float);
@@ -2018,7 +2018,7 @@ extern "C" void fn_8029B044(void* arg0, int arg1, void* arg2) {
     char* item;
     item = (char*)arg0 + arg1 * 0x38;
     if (arg2 != 0) {
-        value = fn_80287B24(arg1);
+        value = GetCarSnapshot(arg1);
         fn_801BFD34(item + 0x24, (char*)arg2 + 0x24, value);
         fn_80015B20(item, arg2, value);
         float f = lbl_80564590 + fn_80287BC8(lbl_80564620, lbl_805645EC);
@@ -2288,7 +2288,7 @@ extern "C" void fn_8029B6E4(void *arg0) {
             noteIndex = 0;
             while (noteIndex < noteCount) {
                 note = (struct Note *)fn_80288060(track, noteIndex);
-                trackMatrix = fn_80287B24(trackIndex);
+                trackMatrix = GetCarSnapshot(trackIndex);
                 fn_801BFD34(&slot->position, &note->position, trackMatrix);
                 fn_80015B20(slot, note, trackMatrix);
                 scale = entry->scale;
@@ -2333,9 +2333,7 @@ extern "C" void fn_8029B824(void *arg0)
   i = 0;
   while (i < fn_80287B14())
   {
-  unsigned char temp;
-    temp = *((unsigned char *) (entry + 0x35));
-    if (temp != 0)
+    if ((*((unsigned char *) (entry + 0x35))) != 0)
     {
       info = fn_80288208(i);
       count = *((int *) (((char *) info) + 0x24));
@@ -2343,7 +2341,7 @@ extern "C" void fn_8029B824(void *arg0)
       while (j < count)
       {
         object = fn_80288060(info, j);
-        value = fn_80287B24(i);
+        value = GetCarSnapshot(i);
         fn_801BFD34(item + 0x24, ((char *) object) + 0x24, value);
         fn_80015B20(item, object, value);
         scale = *((float *) (entry + 0x30));
@@ -2354,8 +2352,7 @@ extern "C" void fn_8029B824(void *arg0)
         scratch[6] = x;
         scratch[5] = z;
         scratch[1] = y;
-                fn_8029B43C(arg0, entry, *((unsigned char *) (entry + 0x34)), scale, az, y, x, (*((float *) (item + 0x0C))) * scale);
-
+        fn_8029B43C(arg0, entry, *((unsigned char *) (entry + 0x34)), scale, az, y, x, (*((float *) (item + 0x0C))) * scale);
         ++j;
       }
 
@@ -2806,13 +2803,13 @@ extern "C" void* fn_802988A4(void* arg0) {
         volatile float sp30;
         volatile float sp34;
     } frame;
-    int i;
-    int count;
-    int off;
     int* srcPtr;
+    int off;
+    int count;
+    int i;
     float f31v;
     float f30v;
-    void* tmp;
+    register void* tmp;
     void* info;
     count = fn_80287B14();
     tmp = operatorNewArray((count << 5) + 0x10, &lbl_803494A4);
@@ -2820,7 +2817,7 @@ extern "C" void* fn_802988A4(void* arg0) {
     f30v = lbl_8056459C;
     f31v = lbl_805645B8;
     srcPtr = (int*)(void*)&frame.sp14;
-    for (i = 0, off = 0; i < count; i++, off += 0x20) {
+    for (off = 0, i = 0; i < count; i++, off += 0x20) {
         int tSp10;
         int tSpC;
         int tSp8;
@@ -2851,7 +2848,7 @@ extern "C" void* fn_802988A4(void* arg0) {
             ((void(*)(void*, void*, int, int, void*))fn_80287F90)((void*)&frame.sp20, info, (int)&lbl_8055CA90, (int)&lbl_8055CA9C, srcPtr);
             {
                 char* d = (char*)*(void**)arg0 + off;
-                *(float*)(d + 0xC) = frame.sp20;
+                *(float*)(((char*)*(void**)arg0 + off) + 0xC) = frame.sp20;
                 *(float*)(d + 0x10) = frame.sp24;
                 *(float*)(d + 0x14) = frame.sp28;
             }

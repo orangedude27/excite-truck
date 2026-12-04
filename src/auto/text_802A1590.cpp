@@ -518,38 +518,37 @@ extern "C" int lbl_803499E8[];
 extern "C" int lbl_803499F4[];
 extern "C" s32 lbl_8055D430;
 extern "C" f32 lbl_80564738, lbl_8056473C;
-#pragma scheduling on
+#pragma scheduling invalid_target
 extern "C" void fn_802A1CC4(void) {
-    u8 config[0x90];
+    EfSettings cfg;
     void *name = lbl_803499E8;
     s32 enabled = ((lbl_8055D430 & 1) && (lbl_8055D430 & 8)) ? 1 : 0;
     if (enabled != 0) {
-        fn_8028E61C(config);
-        *(int *)(config + 0x04) = 0x80;
-        *(f32 *)(config + 0x08) = lbl_8056472C;
-        *(f32 *)(config + 0x0C) = lbl_80564730;
-        s32 zero = 0;
-        *(int *)(config + 0x00) = zero;
-        *(f32 *)(config + 0x10) = lbl_80564730;
-        *(f32 *)(config + 0x14) = lbl_80564730;
-        *(f32 *)(config + 0x18) = lbl_80564730;
-        *(f32 *)(config + 0x1C) = lbl_80564730;
-        *(f32 *)(config + 0x20) = lbl_80564730;
-        *(f32 *)(config + 0x24) = lbl_80564730;
-        *(f32 *)(config + 0x30) = lbl_80564734;
-        *(int *)(config + 0x44) = 5;
-        *(f32 *)(config + 0x50) = lbl_80564730;
-        *(f32 *)(config + 0x54) = lbl_80564738;
-        *(f32 *)(config + 0x58) = lbl_8056473C;
-        *(f32 *)(config + 0x5C) = lbl_80564740;
-        *(f32 *)(config + 0x70) = lbl_80564744;
-        *(f32 *)(config + 0x68) = lbl_80564744;
-        *(f32 *)(config + 0x60) = lbl_80564744;
-        *(f32 *)(config + 0x6C) = lbl_80564730;
-        *(f32 *)(config + 0x64) = lbl_80564730;
-        *(f32 *)(config + 0x74) = lbl_80564744;
+        fn_8028E61C(&cfg);
+        cfg.maxEntries = 0x80;
+        cfg.life = lbl_8056472C;
+        cfg.phaseStep = lbl_80564730;
+        cfg.type = 0;
+        cfg.spawnRadiusX = lbl_80564730;
+        cfg.spawnHeight = lbl_80564730;
+        cfg.spawnRadiusZ = lbl_80564730;
+        cfg.spreadX = lbl_80564730;
+        cfg.spreadY = lbl_80564730;
+        cfg.spreadZ = lbl_80564730;
+        cfg.gravity = lbl_80564734;
+        cfg.priority = 5;
+        cfg.sizeSpeed = lbl_80564730;
+        cfg.size = lbl_80564738;
+        cfg.alphaFade = lbl_8056473C;
+        cfg.alpha = lbl_80564740;
+        cfg.redFade = lbl_80564744;
+        cfg.greenFade = lbl_80564744;
+        cfg.blueFade = lbl_80564744;
+        cfg.green = lbl_80564730;
+        cfg.blue = lbl_80564730;
+        cfg.red = lbl_80564744;
         lbl_8055F870 = ((int (*)(void *, void *, void *, int, f32, f32, f32, f32, f32, f32))fn_8028E2F8)(
-            config, lbl_803499F4, name, 0,
+            &cfg, lbl_803499F4, name, 0,
             lbl_80564740, lbl_8056473C, lbl_80564738,
             lbl_80564734, lbl_80564730, lbl_8056472C);
     } else {
@@ -609,7 +608,7 @@ extern "C" void fn_802A1F00(void *arg0) {
     fn_802A4524(*(void **)((char *)arg0 + 0x10));
 }
 #pragma processor reset
-extern "C" void* fn_80287B24(s32);
+extern "C" void* GetCarSnapshot(s32);
 extern "C" void fn_802A4658(s32);
 extern "C" f32 lbl_80564730, lbl_80564748, lbl_8056474C, lbl_80564750;
 #pragma cplusplus on
@@ -640,7 +639,7 @@ extern "C" void fn_802A1F88(void *arg0) {
     goto loop_test;
 loop_body:
     {
-        void *obj = fn_80287B24(i);
+        void *obj = GetCarSnapshot(i);
         if (fn_802BF4F0() != 0) {
             register s32 active;
             register s32 j;
@@ -780,7 +779,7 @@ extern "C" void fn_802A2434(void *arg0, void *arg1) {
     if (idx < 0 || count <= 0) return;
     float old = *(float *)((char *)arg0 + idx * 0x10 + 0x1C);
     if (lbl_80564778 + old >= now) return;
-    ((void (*)(void))fn_80287B24)();
+    ((void (*)(void))GetCarSnapshot)();
 }
 
 #pragma pop
@@ -1046,25 +1045,25 @@ extern "C" void fn_802A2FCC(const void *arg0, const void *arg1, s32 arg2) {
     f32 factor, adjustment;
     f32 *third;
     u32 vy, vx;
-    if (!(*(f32 *)((char *)arg1 + 8) > 2500.0f)) {
-        if (*(f32 *)(entry + 0x98) < 5.0f)
-            return;
-        lt = *(f32 *)(entry + 0x70) < 0.0f;
-        vy = *(u32 *)(entry + 0x80);
-        vx = *(u32 *)(entry + 0x7C);
-        *(u32 *)&vec.y = vy;
-        vec.x = vx;
-        vec.z = *(u32 *)(entry + 0x84);
-        vec.y = vec.y + lbl_80564740;
-        third = (f32 *)(base + 0x34);
-        factor = lbl_805647E0 * *(f32 *)(entry + 0x94);
-        sign = lt ? 1 : -1;
-        adjustment = factor * (f32)sign;
-        if (*(f32 *)(entry + 0x98) > lbl_805647E4)
-            fn_8028E590(*(s32 *)((char *)arg0 + 8), (f32 *)&vec, third, adjustment);
-        else
-            fn_8028E590(*(s32 *)((char *)arg0 + 4), (f32 *)&vec, third, adjustment);
-    }
+    if (*(f32 *)((char *)arg1 + 8) > 2500.0f)
+        return;
+    if (*(f32 *)(entry + 0x98) < 5.0f)
+        return;
+    lt = *(f32 *)(entry + 0x70) < 0.0f;
+    vy = *(u32 *)(entry + 0x80);
+    vx = *(u32 *)(entry + 0x7C);
+    *(u32 *)&vec.y = vy;
+    vec.x = vx;
+    vec.z = *(u32 *)(entry + 0x84);
+    vec.y = vec.y + lbl_80564740;
+    third = (f32 *)(base + 0x34);
+    factor = lbl_805647E0 * *(f32 *)(entry + 0x94);
+    sign = lt ? 1 : -1;
+    adjustment = factor * (f32)sign;
+    if (*(f32 *)(entry + 0x98) > lbl_805647E4)
+        fn_8028E590(*(s32 *)((char *)arg0 + 8), (f32 *)&vec, third, adjustment);
+    else
+        fn_8028E590(*(s32 *)((char *)arg0 + 4), (f32 *)&vec, third, adjustment);
 }
 #pragma pop
 // Effect creation descriptor for the effect builder fn_8028E2F8.  fn_8028E61C
@@ -1332,38 +1331,72 @@ extern "C" void* __dt__14CollisionSpaceFv_802A366C(void* object, s32 deleting) {
 
 extern "C" f32 lbl_80564730, lbl_80564744, lbl_8056475C, lbl_8056476C, lbl_805647C4, lbl_805647DC, lbl_80564818, lbl_8056481C;
 extern "C" void fn_8028E590(int, f32*, f32*, f32);
-extern "C" void fn_802A36D0(void *arg0, const void *arg1, s32 arg2) {
-    f32 v = *(const f32 *)((const char *)arg1 + 8);
-    f32 limit = lbl_8056476C;
-    unsigned char *base = *(unsigned char **)arg1;
-    unsigned char *base2 = *(unsigned char **)arg1;
-    unsigned char *p = base + arg2 * 0x3C;
-    if (v > limit) goto done;
-    if (!(*(f32*)(p + 0x98) < lbl_805647DC)) goto body;
-    if (!(*(f32*)(p + 0x94) < lbl_80564818)) goto body;
+extern "C" void fn_802A36D0(void *arg0, const void *arg1, s32 arg2)
+{
+  f32 v = *((const f32 *) (((const char *) arg1) + 8));
+  f32 limit = lbl_8056476C;
+  unsigned char *base = *((unsigned char **) arg1);
+  unsigned char *base2 = *((unsigned char **) arg1);
+  unsigned char *p = base + (arg2 * 0x3C);
+  f32 temp;
+  if (v > limit)
+  {
     goto done;
-body:
+  }
+  temp = *((f32 *) (p + 0x98));
+  if (!(temp < lbl_805647DC))
+  {
+    goto body;
+  }
+  if (!((*((f32 *) (p + 0x94))) < lbl_80564818))
+  {
+    do
     {
-        f32 sp[6];
-        f32 t7;
-        if (*(f32 *)(p + 0x70) > lbl_80564744)
-            t7 = lbl_80564730;
-        else
-            t7 = lbl_8056475C;
-        sp[0] = *(f32 *)(base + 0x34) * lbl_805647C4;
-        sp[1] = *(f32 *)(base + 0x38) * lbl_805647C4;
-        sp[2] = *(f32 *)(base + 0x3C) * lbl_805647C4;
-        {
-            f32 t3 = t7 * *(f32 *)(base2 + 0x50);
-            f32 t2 = lbl_8056481C * t3;
-            sp[0] += *(f32 *)(base2 + 0) * t2;
-            sp[1] += *(f32 *)(base2 + 4) * t2;
-            sp[2] += *(f32 *)(base2 + 8) * t2;
-        }
-        fn_8028E590(*(s32 *)((char *)arg0 + 4), (f32 *)(p + 0x7C), sp, lbl_805647DC);
+      goto body;
     }
-done:
+    while (0);
+  }
+  if (base)
+  {
+    goto done;
+  }
+  else
+  {
+    goto done;
+  }
+  body:
+  {
+    f32 sp[6];
+    f32 t7;
+    if ((*((f32 *) (p + 0x70))) > lbl_80564744)
+    {
+      t7 = lbl_80564730;
+    }
+    else
+    {
+      t7 = lbl_8056475C;
+    }
+    sp[0] = (float) ((*((f32 *) (base + 0x34))) * lbl_805647C4);
+    sp[1] = (*((f32 *) ((*((unsigned char **) arg1)) + 0x38))) * lbl_805647C4;
+    sp[2] = (*((f32 *) (base + 0x3C))) * lbl_805647C4;
+    {
+      f32 t3 = t7 * (*((f32 *) (base2 + 0x50)));
+      f32 t2 = lbl_8056481C * t3;
+      sp[0] += (*((f32 *) (base2 + 0))) * t2;
+      sp[1] += (*((f32 *) (base2 + 4))) * t2;
+      sp[2] += (*((f32 *) (base2 + 8))) * t2;
+    }
+    fn_8028E590(*((s32 *) (((char *) arg0) + 4)), (f32 *) (p + 0x7C), sp, lbl_805647DC);
+  }
+
+  if (1 != 0U)
+  {
+    done:
     ;
+
+    ;
+    ;
+  }
 }
 extern "C" void fn_802A37C8(void* arg0, s32 arg1) {
     /* Build an effect descriptor on the stack, initialize it, and create/store the

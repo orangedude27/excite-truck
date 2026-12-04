@@ -1065,9 +1065,9 @@ void fn_802AB5B8(void) {
 void fn_802AB628(float deltaTime) {
     /* Per-frame update for each active object: for each index, run AA1D0 setup
        (index), then update entry at lbl_8055F928 + i*0x108 via AA25C/AA9D4/AAC80
-       with the object returned by fn_80287B24(i). */
+       with the object returned by GetCarSnapshot(i). */
     extern int fn_80287B14(void);              /* object count */
-    extern int fn_80287B24(int);               /* object pointer/data by index */
+    extern int GetCarSnapshot(int);               /* object pointer/data by index */
     extern void fn_802AA1D0(unsigned int);     /* per-index setup using lbl_80488648 */
     extern void fn_802AA25C(void *, void *, float);
     extern void updateStunSparkEmitter(UnkAA9D4 *, void *, float);
@@ -1083,7 +1083,7 @@ void fn_802AB628(float deltaTime) {
     entryOffset = index;
     goto check;
 loop:
-    object = fn_80287B24(index);
+    object = GetCarSnapshot(index);
     entryBase = lbl_8055F928 + entryOffset;
     fn_802AA1D0(index);
     fn_802AA25C((void *)entryBase, (void *)object, deltaTime);
@@ -1107,7 +1107,7 @@ void fn_802AB6D4(void) {
        air-stream trail and entry-puff quads into the current draw list. Each object's
        per-frame effect state lives in the entry at lbl_8055F928 + i*0x108. */
     extern int fn_80287B14(void);              /* number of active objects */
-    extern int fn_80287B24(int);               /* object pointer by index (stride 0x160) */
+    extern int GetCarSnapshot(int);               /* object pointer by index (stride 0x160) */
     extern int DrawList_getCurrentMatrix(void);              /* current draw list */
     extern void fn_802AAD5C(int, int, int);    /* draw the air-stream trail (airstrm.tex) */
     extern void fn_802AAF00(int, int, int);    /* reserved draw step (empty) */
@@ -1117,7 +1117,7 @@ void fn_802AB6D4(void) {
     int drawList = DrawList_getCurrentMatrix();
     int i;
     for (i = 0; i < count; i++) {
-        int object = fn_80287B24(i);
+        int object = GetCarSnapshot(i);
         int entry = lbl_8055F928 + i * 0x108;
         fn_802AAD5C(drawList, entry, object);
         fn_802AAF00(drawList, entry, object);
@@ -1156,7 +1156,7 @@ void fn_802AB770(int arg0) {
     int angleWithinLimit;
     int active;
     state = (char *)(lbl_8055F928 + arg0 * 0x108);
-    obj = fn_80287B24(arg0);
+    obj = GetCarSnapshot(arg0);
     delta = fn_801E7E24();
     if (!((float)__fabs(delta) <= *(float *)(void *)&lbl_80558DC4)) {
         red = (unsigned char)((int (*)(int, int, int))fn_80129D90)(0, 0x8C, 0xFF);

@@ -533,13 +533,13 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
         virtual void f3();
         virtual void call(f32 *, f32 *, s16, s32);
     };
-    u8 *e;
+    register u8 *e;
     s32 i;
     u8 *m;
-    s32 j;
-    u8 *ent;
+    register s32 j;
+    register u8 *tbl_base;
+    register u8 *ent;
     struct V3 *pv;
-    u8 *tbl_base;
     u8 *t;
     s32 n;
     f32 a1[3], b1[3], c1[3];
@@ -560,12 +560,12 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
     k30 = lbl_80564340;
     k31 = lbl_80564360;
     k28 = lbl_80564354;
-    for (i = 0; i < n; i++, ent += 0x10) {
+    for (i = 0; i < n; ent += 0x10, i++) {
         m = *(u8 **)ent;
         if (ent[0xC] != 0 && !(FLD(ent, 8) > k23)) {
             e = m + 0x70;
             for (j = 0; j < 4; j++, e += 0x3C) {
-                s32 type;
+                int type;
                 s32 roll;
                 f32 f4;
                 f32 f22;
@@ -597,8 +597,8 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
                     a1[2] += b1[2];
                     c1[0] = FLD(m, 0x34) * k24;
                     c1[1] = FLD(m, 0x38) * k24;
-                    c1[1] += k25;
                     c1[2] = FLD(m, 0x3C) * k24;
+                    c1[1] += k25;
                     f4 = (FLD(e, 0) > k26) ? lbl_8056432C : lbl_80564340;
                     c1[0] += FLD(m, 0) * f4;
                     c1[1] += FLD(m, 4) * f4;
@@ -609,8 +609,8 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
                     ((VCall *)*(void **)t)->call(a1, c1, *(s16 *)(m + 0x30), i);
                 } else if (FLD(e, 0x24) > k28 && roll < *(s32 *)(t + 0xC)) {
                     f32 r;
-                    a2.x = FLD(e, 0);
                     a2.y = FLD(e, 4);
+                    a2.x = FLD(e, 0);
                     a2.z = FLD(e, 8) - k29;
                     XfmV3((f32 *)m, pv, (struct V3 *)&a2.x);
                     a2.x += FLD(m, 0x24);
@@ -713,10 +713,10 @@ extern "C" s32 lbl_8055F6F0, lbl_8055F6F4;
 extern "C" void *lbl_8055F6FC;
 extern "C" f32 PSVECMag(f32 *);
 extern "C" f32 PSVECDotProduct(f32 *, f32 *);
-extern "C" void *fn_80287B24(s32);
+extern "C" void *GetCarSnapshot(s32);
 extern "C" f32 fn_80287BC8(f32, f32);
 extern "C" void fn_8028BED4(void *, s32, void *, void *, f32);
-extern void *fn_80287B24(s32);
+extern void *GetCarSnapshot(s32);
 extern f32 lbl_8056432C, lbl_80564330, lbl_80564348, lbl_8056434C, lbl_80564364, lbl_8056436C, lbl_80564370, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
 #pragma push
 #pragma use_lmw_stmw off
@@ -744,7 +744,7 @@ extern "C" s32 fn_8028B500(void *arg0) {
     clipped = (s32)raw;
     if (clipped < 0) clipped = 0;
     count = clipped < 0x60 ? clipped : 0x60;
-    param = *(s16 *)((u8 *)fn_80287B24(*(s32 *)((u8 *)arg0 + 0x30)) + 0x30);
+    param = *(s16 *)((u8 *)GetCarSnapshot(*(s32 *)((u8 *)arg0 + 0x30)) + 0x30);
     if (count > 0) {
         s32 i, n;
         amount = lbl_80564378 * magnitude;
