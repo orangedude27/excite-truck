@@ -489,7 +489,7 @@ void fn_801DCA5C(void) {
 
 extern char lbl_80339444[], lbl_80339458[];
 extern float lbl_80562B60, lbl_80562B64, lbl_80562B80, lbl_80562B84, lbl_80562B88, lbl_80562B8C, lbl_80562B90, lbl_80562B94, lbl_80562B98, lbl_80562B9C, lbl_80562BA0, lbl_80562BA4, lbl_80562BA8;
-extern void *fn_801284F8(int, const char *);
+extern void *operatorNew(int, const char *);
 extern void *fn_8012850C(int, const char *);
 extern void *memset(void *, int, unsigned int);
 extern double fn_8002F234(double);
@@ -530,7 +530,7 @@ int fn_801DCA60(void)
   int octave;
   lbl_80446F08[1] = 256;
   lbl_80446F08[0] = 256;
-  object = (float *) fn_801284F8(0x34, lbl_80339444);
+  object = (float *) operatorNew(0x34, lbl_80339444);
   memset(object, 0, 0x34);
   scale = lbl_80562B80 * lbl_80562B60;
   size = scale * lbl_80562B64;

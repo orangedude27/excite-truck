@@ -78,7 +78,7 @@ extern float lbl_80562DBC;
 extern float lbl_8055EB18;
 extern float lbl_8055EB14;
 /* Object allocator: allocate `size` bytes of the pool named by `name`. */
-extern void *fn_801284F8(int size, void *name);
+extern void *operatorNew(int size, void *name);
 /* Constructor of a wheel object ("wheel" pool, 0x84 bytes): base init, install
  * the vtable, record its creation block (fn_80176948) and clear its fields. */
 extern void *fn_801F19FC(void *object, void *initRecord);
@@ -1220,7 +1220,7 @@ void fn_801E8D48(void) {
     init.p1C = 500.0f;
     init.p20 = 0.6f;
     init.p24 = 0.8f;
-    wheel = fn_801284F8(0x84, &lbl_8055AF24);
+    wheel = operatorNew(0x84, &lbl_8055AF24);
     if (wheel != 0) {
         fn_801F19FC(wheel, &init);
     }
@@ -1235,7 +1235,7 @@ void fn_801E8DD4(void) {
     memset(initData, 0, 8);
     initData[0] = 0x50616E6C;
     initData[1] = 8;
-    panelObject = ((void *(*)(int, void *))fn_801284F8)(0x7C, &lbl_80339CB4);
+    panelObject = ((void *(*)(int, void *))operatorNew)(0x7C, &lbl_80339CB4);
     if (panelObject != 0) fn_801EAD6C(panelObject, (long)initData);
     ((void (*)(void))fn_801E87D4)();
 }
@@ -1263,7 +1263,7 @@ void fn_801E8E38(void) {
     data.p14 = 1000.0f;
     data.p10 = 1000.0f;
     data.p0C = 1000.0f;
-    object = ((void *(*)(int, void *))fn_801284F8)(0x7C, &lbl_80339CB4 /* "MutableWob" pool */);
+    object = ((void *(*)(int, void *))operatorNew)(0x7C, &lbl_80339CB4 /* "MutableWob" pool */);
     if (object != 0) fn_801EAD6C(object, (long)&data);
     ((void (*)(void))fn_801E87D4)();
 }
@@ -1332,10 +1332,10 @@ void fn_801E8F10(long arg0) {
         memset((void *)ctx.pad, 0, 0x50);
         fn_801E9DC4((char *)&ctx + 0x58);
         if (p->tag == 0x53) {
-            res = ((int (*)(int, void *))fn_801284F8)(0x4E4, lbl_80339BA0 + 0x1C0);
+            res = ((int (*)(int, void *))operatorNew)(0x4E4, lbl_80339BA0 + 0x1C0);
             if (res) ((void (*)(int, void *, void *))fn_801EEEB0)(res, (void *)&ctx, p);
         } else {
-            res = ((int (*)(int, void *))fn_801284F8)(0x4E4, lbl_80339BA0 + 0x1D0);
+            res = ((int (*)(int, void *))operatorNew)(0x4E4, lbl_80339BA0 + 0x1D0);
             if (res) ((void (*)(int, void *, void *))fn_801EC750)(res, (void *)&ctx, p);
         }
         ((void (*)(void))fn_801E87D4)();
@@ -1548,7 +1548,7 @@ void fn_801E96D8(long arg0) {
                             sp84 = sp84 * temp_f31;
                             sp88 = sp88 * temp_f31;
                         }
-                        temp_r3_4 = ((void *(*)(int, void *))fn_801284F8)(0x38, lbl_8055AF60);
+                        temp_r3_4 = ((void *(*)(int, void *))operatorNew)(0x38, lbl_8055AF60);
                         if (temp_r3_4 != 0) {
                             *(long *)((char *)temp_r3_4 + 0xC) = zero;
                             *(long *)((char *)temp_r3_4 + 0x4) = zero;

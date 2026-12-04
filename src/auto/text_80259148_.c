@@ -95,7 +95,7 @@ struct Loc_8025AA90 {
 int fn_8025921C(void) { /* Achievement/menu predicate stub: always reports false, so callers take their default path. */ int isEnabled = 0; return isEnabled; }
 #pragma pop
 
-extern void *fn_801284F8(int, const char *);
+extern void *operatorNew(int, const char *);
 extern int fn_8001EF9C(int, int, int, const void *, const void *);
 extern int RegisterTextureByName(void *, int, float);
 extern int runDescriptorUiFlow(int *, int, int, int);
@@ -173,7 +173,7 @@ extern "C" int fn_80259224(void **arg0) {
     *(int *)(((char *)frame + 0x10C - 8)) = 5;
 
     if (fn_8025921C() != 0) {
-        buttonA = fn_801284F8(0x78, (char *)lbl_80344DE0 + 0x114);
+        buttonA = operatorNew(0x78, (char *)lbl_80344DE0 + 0x114);
         if (buttonA != 0) {
             int owner = *(int *)((char *)arg0 + 0x18);
             *(int *)((char *)buttonA + 0x14) = 0;
@@ -186,7 +186,7 @@ extern "C" int fn_80259224(void **arg0) {
         }
         button = buttonA;
     } else {
-        buttonB = fn_801284F8(0x78, (char *)lbl_80344DE0 + 0x114);
+        buttonB = operatorNew(0x78, (char *)lbl_80344DE0 + 0x114);
         if (buttonB != 0) {
             int owner;
             size = *(int *)((char *)arg0 + 0xC8);
@@ -1519,7 +1519,7 @@ typedef struct LevelDialog {
     /* 0xA8 */ int context;
 } LevelDialog;
 
-// The "previous/next level" button of that dialog (fn_801284F8 makes it and
+// The "previous/next level" button of that dialog (operatorNew makes it and
 // fn_80259224 fills these in); handleLevelButtonMessage is its message handler.
 typedef struct LevelButton {
     /* 0x00 */ void *vtable;             // lbl_803450F8

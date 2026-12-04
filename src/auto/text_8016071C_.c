@@ -8,7 +8,7 @@ extern int fn_8001D9B4(int *, int);
 extern int fn_8001DA48(void *, int);
 extern int lbl_802F9490[5];
 extern const char lbl_8032F4C8[];
-extern int fn_801284F8(int, const char *);
+extern int operatorNew(int, const char *);
 extern int fn_8001D884(void *);
 extern int fn_80128668(void);
 extern void fn_801607F8(void);
@@ -33,7 +33,7 @@ extern "C" void fn_8016071C(void *sourceObj) {
     int i;
     int head;
     void *gradeHandler;
-    void *mem = (void *)fn_801284F8(0x18, lbl_8032F4C8);
+    void *mem = (void *)operatorNew(0x18, lbl_8032F4C8);
     if (mem != 0) {
         gradeHandler = (void *)((int (*)(void *, void *))fn_8001D884)(mem, sourceObj);
     }

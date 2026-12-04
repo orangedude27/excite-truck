@@ -20,7 +20,7 @@ extern f32 lbl_8056323C;
 extern int strcmp(const char *, const char *);
 extern void *memset(void *, int, unsigned int);
 extern void fn_80127C90(void *, const char *);
-extern void *fn_801284F8(s32, const char *);
+extern void *operatorNew(s32, const char *);
 extern void *getValueFile(void);
 extern void releaseValueFile(void *);
 extern s32 fn_80137C74(void);
@@ -54,7 +54,7 @@ struct M2CItem { virtual const char *f2(); virtual void *f3(); virtual void *f4(
 struct M2CValues { virtual void *f2(); virtual void *f3(); virtual void *f4(); virtual void *f5(); virtual void *f6(); virtual void *f7(); virtual void *f8(); virtual f64 f9(const char *); virtual f32 f10(const char *, f32); };
 MyClass *result; s32 index; void *manager; void *item; register void *text; void *block; void *object; f64 temp_f1;
 f32 z, scale, height; f32 width, half, e, d, c, b, a, y, x;
-result = (MyClass *)fn_801284F8(0x158, (const char *)&lbl_8055B500);
+result = (MyClass *)operatorNew(0x158, (const char *)&lbl_8055B500);
 if (result != 0) {
 result->vtable = (void *)&lbl_8033C1E0;
 if (lbl_8055EDBC == 0) { lbl_8055EDB8 = lbl_80563238; fn_80127C90((void *)fn_80209904, (const char *)&lbl_8055B520); }

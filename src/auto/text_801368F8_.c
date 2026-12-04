@@ -57,7 +57,7 @@ extern s32 lbl_8055E0D0;
 extern s32 lbl_80559BF8;
 extern void fn_80136AA8(void*);
 extern s32 fn_80136A18(s32, s32);
-extern s32 fn_801284F8(s32, s32*);
+extern s32 operatorNew(s32, s32*);
 /* fn_801368F8 (the proxer constructor) is defined below with its real types. */
 extern f32 lbl_80561368;
 extern f32 lbl_8056136C;
@@ -269,7 +269,7 @@ void fn_80136EA4(void *arg0, s32 arg1) {
     stride = *(s32 *)((char *)arg0 + 0xC);
     index = *(s32 *)arg0;
     base = *(s32 *)((char *)arg0 + 0x10);
-    destination = base + arg1 * stride;
+    destination = base; destination += arg1 * stride;
     destination += index * 8;
     destination += 0x18;
     fn_801376A8((s32)arg0, (s32 *)destination, (s32)values, arg1, (s32 *)base);
@@ -543,7 +543,6 @@ s32 arrayVirtualDispatchThunk(void *, s32, s32);
 extern "C" void fn_801376A8(s32 arg0, s32 *arg1, s32 arg2, s32 arg3, s32 *arg4) {
     struct CompareObject { s32 compare(s32, s32); };
     typedef s32 (CompareObject::*CompareMethod)(s32, s32);
-    const s32 *source;
     s32 *item;
     s32 flag;
     s32 start;
@@ -553,8 +552,7 @@ extern "C" void fn_801376A8(s32 arg0, s32 *arg1, s32 arg2, s32 arg3, s32 *arg4) 
     s32 temp;
     CompareMethod *method;
     *(s32 *)(arg0 + 4) = arg3;
-    source = (const s32 *)arg0;
-    length = source[0];
+    length = *(s32 *)arg0;
     method = (CompareMethod *)arg2;
     start = 0;
     do {
@@ -693,7 +691,7 @@ float fn_80137850(void *candidate)
 
 /* Allocate and initialize the global Proxer object for the given car count, storing it as the current and default instance. */
 void fn_80137884(s32 carCount) {
- s32 instance = fn_801284F8(0x18, &lbl_80559BF8);
+ s32 instance = operatorNew(0x18, &lbl_80559BF8);
  if (instance != 0) instance = ((s32 (*)(s32, s32))fn_801368F8)(instance, carCount);
  lbl_8055E0D4 = instance;
  lbl_8055E0D0 = instance;

@@ -8,7 +8,7 @@ extern char lbl_802FD6D8[];
 extern const char lbl_80558CD0;
 extern u8 lbl_8055D5D8;
 extern void Abend_Log(const char *, ...);
-extern void *fn_801284F8(s32, const char *);
+extern void *operatorNew(s32, const char *);
 extern void fn_802E6BD8(u32, s32, void *, u32, void (*)(s32));
 extern void fn_8000DBC8(void *);
 extern s32 getValueFile(const char *);
@@ -877,13 +877,13 @@ void fn_8001C9C4(void) {
     void *descriptor;
 
     Abend_Log(base + 0x344, 0x3E7D0);
-    lbl_8055D5CC = fn_801284F8(0x3E7D0, (const char *)&lbl_80558CD0);
+    lbl_8055D5CC = operatorNew(0x3E7D0, (const char *)&lbl_80558CD0);
     memset(lbl_8055D5CC, 0, 0x3E7D0);
     slotDescPtr = lbl_80358658;
     slotIndex = 0;
     slotOffset = 0;
     do {
-        descriptor = fn_801284F8(0xC, base + 0x374);
+        descriptor = operatorNew(0xC, base + 0x374);
         if (descriptor != 0) {
             *(u8 **)descriptor = lbl_8055D5CC + slotOffset;
             *(s32 *)((u8 *)descriptor + 8) = slotUnk8;
@@ -894,7 +894,7 @@ void fn_8001C9C4(void) {
         slotOffset += 0xDAC4;
         slotDescPtr++;
     } while (slotIndex < 4);
-    descriptor = fn_801284F8(0x14, base + 0x380);
+    descriptor = operatorNew(0x14, base + 0x380);
     if (descriptor != 0) {
         *(u8 **)descriptor = lbl_8055D5CC + 0x3D7D0;
         *(s32 *)((u8 *)descriptor + 4) = 0x1000;

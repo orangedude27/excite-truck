@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern void *fn_801E76A8(void *, int);
 extern void drawFifoTriangles(int, int, int, int);
 extern void fn_80128670(void *);
@@ -87,7 +87,7 @@ void fn_801E7828(drawList)
  */
 void fn_801E7840(void *arg0) {
 #define sGenericDrawListTag lbl_80339B90
-#define GenericDrawList_Alloc fn_801284F8
+#define GenericDrawList_Alloc operatorNew
 #define GenericDrawList_Init fn_801E76A8
     void *drawList;
 

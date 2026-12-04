@@ -80,7 +80,7 @@ extern void fn_80289084();
 extern int fn_80289154(int);
 extern int fn_80289268(int);
 extern int fn_80289394(int);
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern int fn_80287B38(void *);
 extern int lbl_8055F6D8;
 extern char lbl_80348A90[];
@@ -90,16 +90,16 @@ void fn_802888D8(void) {
     int allocResult;
     int lastAlloc;
     char *smokeData = lbl_80348A90;
-    allocResult = (int)fn_801284F8(0x6c, smokeData + 0xc);
+    allocResult = (int)operatorNew(0x6c, smokeData + 0xc);
     if (allocResult) allocResult = fn_80288B40(allocResult);
     lbl_8055F6D8 = allocResult;
-    allocResult = (int)fn_801284F8(8, smokeData + 0x20);
+    allocResult = (int)operatorNew(8, smokeData + 0x20);
     if (allocResult) allocResult = fn_80289BE8(allocResult);
     lbl_8055F6E0 = (void *)allocResult;
-    allocResult = (int)fn_801284F8(0xa8, smokeData + 0x30);
+    allocResult = (int)operatorNew(0xa8, smokeData + 0x30);
     if (allocResult) allocResult = fn_802894B4(allocResult);
     lbl_8055F6DC = allocResult;
-    allocResult = (int)fn_801284F8(8, smokeData + 0x44);
+    allocResult = (int)operatorNew(8, smokeData + 0x44);
     lastAlloc = allocResult;
     if (allocResult) lastAlloc = fn_80289EA0(allocResult);
     lbl_8055F6E4 = lastAlloc;
@@ -231,27 +231,31 @@ int fn_80288BF0(int arg0, int arg1, int arg2) {
     float *matrix;
     float *vector;
     float t2, t1;
+    float *temp;
+    float temp2;
 
     if (arg2 == 2) {
         matrix = (float *)fn_80287B24(arg1);
-        vector = (float *)((char *)arg0 + (arg1 * 0xC));
+        temp = (float *)((char *)arg0 + (arg1 * 0xC));
+        vector = temp;
         if (&frame[6] == vector) {
             float y = vector[1];
             float m3 = matrix[3];
             float m0 = matrix[0];
             float x = vector[0];
             float m4 = matrix[4];
+            float z = vector[2];
             float m1 = matrix[1];
             float m6 = matrix[6];
-            float z = vector[2];
             float m7 = matrix[7];
             {
                 float m2, m5;
                 m5 = matrix[5];
-                m2 = matrix[2];
+                temp2 = matrix[2];
+                m2 = temp2;
                 {
                     float m8 = matrix[8];
-                    frame[6] = (z * m6) + ((x * m0) + (y * m3));
+                    frame[6] = (z * m6) + ((x * m0) + (m3 * y));
                     frame[7] = (z * m7) + ((x * m1) + (y * m4));
                     frame[8] = (z * m8) + ((x * m2) + (y * m5));
                 }
@@ -296,10 +300,10 @@ int fn_80288BF0(int arg0, int arg1, int arg2) {
             float y = vector[1];
             float m3 = matrix[3];
             float m0 = matrix[0];
-            float x = vector[0];
             float m4 = matrix[4];
             float m1 = matrix[1];
             float m6 = matrix[6];
+            float x = vector[0];
             float z = vector[2];
             float m7 = matrix[7];
             {
@@ -353,10 +357,10 @@ int fn_80288BF0(int arg0, int arg1, int arg2) {
             float y = vector[1];
             float m3 = matrix[3];
             float m0 = matrix[0];
-            float x = vector[0];
             float m4 = matrix[4];
             float m1 = matrix[1];
             float m6 = matrix[6];
+            float x = vector[0];
             float z = vector[2];
             float m7 = matrix[7];
             {
@@ -727,7 +731,7 @@ int fn_80289558(int arg0, int arg1)
     if ((e[3] > lbl_805642F0) && (e[0] >= lbl_8056428C))
     {
       float e0;
-      register float b;
+      float b;
       float c3;
       float t;
       float c0;
@@ -740,8 +744,8 @@ int fn_80289558(int arg0, int arg1)
       c3 = new_var;
       t = b * c3;
       c0 = lbl_805642C0;
-      e[0] = e0 + t;
-      e[3] = e[3] * c0;
+      ((float *) (arg0 + (arg1 * 0x14)))[0] = e0 + t;
+      ((float *) (arg0 + (arg1 * 0x14)))[3] = ((float *) (arg0 + (arg1 * 0x14)))[3] * c0;
     }
     else
     {
@@ -867,20 +871,21 @@ void fn_802898CC(void *self, int arg0, int arg1, int arg2) {
     extern int fn_80288208(int);
     extern int fn_80288060(int, int);
     extern float lbl_805642FC;
+    struct F { float v; };
     float sp14[3];
     float sp8[3];
     float *vec;
     float *mat;
-    float nv6, nv7, nv8, nw6, nw7, nw8;
+    struct F nv6, nv7, nv8, nw6, nw7, nw8;
 
     vec = (float *)fn_80287B24(arg1);
     mat = (float *)fn_80288060(fn_80288208(arg1), arg2);
     if (sp14 == (float *)((char *)mat + 0x24)) {
         float m3 = vec[3];
-        float m4 = vec[4];
         float x = mat[9];
         float m0 = vec[0];
         float y = mat[10];
+        float m4 = vec[4];
         float m1 = vec[1];
         float z = mat[11];
         float m6 = vec[6];
@@ -893,29 +898,29 @@ void fn_802898CC(void *self, int arg0, int arg1, int arg2) {
         sp14[1] = (z * m7) + ((x * m1) + (y * m4));
         sp14[2] = (z * m8) + ((x * m2) + (y * m5));
     } else {
-        nv6 = vec[6];
+        nv6.v = vec[6];
         {
             float m6, m0, m3;
             m3 = vec[3];
             m0 = vec[0];
-            m6 = nv6;
+            m6 = nv6.v;
             sp14[0] = (mat[11] * m6) + ((mat[9] * m0) + (mat[10] * m3));
         }
-        nv7 = vec[7];
+        nv7.v = vec[7];
         {
             float m7, m1, m4;
             m4 = vec[4];
             m1 = vec[1];
-            m7 = nv7;
+            m7 = nv7.v;
             sp14[1] = (mat[11] * m7) + ((mat[9] * m1) + (mat[10] * m4));
             if (1) {}
         }
-        nv8 = vec[8];
+        nv8.v = vec[8];
         {
             float m8, m2, m5;
             m5 = vec[5];
             m2 = vec[2];
-            m8 = nv8;
+            m8 = nv8.v;
             sp14[2] = (mat[11] * m8) + ((mat[9] * m2) + (mat[10] * m5));
         }
     }
@@ -924,10 +929,10 @@ void fn_802898CC(void *self, int arg0, int arg1, int arg2) {
     sp14[2] = sp14[2] + vec[11];
     if (sp8 == (float *)((char *)mat + 0xC)) {
         float m3 = vec[3];
-        float m4 = vec[4];
         float x = mat[3];
         float m0 = vec[0];
         float y = mat[4];
+        float m4 = vec[4];
         float m1 = vec[1];
         float z = mat[5];
         float m6 = vec[6];
@@ -940,29 +945,29 @@ void fn_802898CC(void *self, int arg0, int arg1, int arg2) {
         sp8[1] = (z * m7) + ((x * m1) + (y * m4));
         sp8[2] = (z * m8) + ((x * m2) + (y * m5));
     } else {
-        nw6 = vec[6];
+        nw6.v = vec[6];
         {
             float m6, m0, m3;
             m3 = vec[3];
             m0 = vec[0];
-            m6 = nw6;
+            m6 = nw6.v;
             sp8[0] = (mat[5] * m6) + ((mat[3] * m0) + (mat[4] * m3));
         }
-        nw7 = vec[7];
+        nw7.v = vec[7];
         {
             float m7, m1, m4;
             m4 = vec[4];
             m1 = vec[1];
-            m7 = nw7;
+            m7 = nw7.v;
             sp8[1] = (mat[5] * m7) + ((mat[3] * m1) + (mat[4] * m4));
             if (1) {}
         }
-        nw8 = vec[8];
+        nw8.v = vec[8];
         {
             float m8, m2, m5;
             m5 = vec[5];
             m2 = vec[2];
-            m8 = nw8;
+            m8 = nw8.v;
             sp8[2] = (mat[5] * m8) + ((mat[3] * m2) + (mat[4] * m5));
         }
     }

@@ -83,7 +83,7 @@ extern char lbl_804349B0[];
 extern char lbl_80332F40[];
 extern s32 lbl_8055A478;
 extern u8 lbl_8055E528;
-extern void *fn_801284F8(s32, const void *);
+extern void *operatorNew(s32, const void *);
 extern void *getOrCreateDriverInterface(s32);
 extern void *getDeitySlot(s32);
 extern s32 fn_80019B78(void);
@@ -98,7 +98,7 @@ extern char lbl_80332E94[], lbl_80332EA0[];
 extern "C" void *__AXFXGetLfoSinTable_801769CC(void);
 extern "C" void *fn_801B83A0(void);
 extern "C" unsigned char lbl_8055E522;
-extern "C" void *fn_801284F8(s32, const void *);
+extern "C" void *operatorNew(s32, const void *);
 extern "C" void fn_801912B4(void *);
 extern "C" void *fn_8018FD88(void *, s32, s32);
 extern "C" void *fn_80134E90(void);
@@ -195,12 +195,12 @@ extern "C" void fn_8018FB18(void) {
         else if (mode == 0x180201) driver = fn_80134EC8(mode);
         else driver = fn_80135078();
     }
-    ptr = fn_801284F8(0x44, lbl_80332E70);
+    ptr = operatorNew(0x44, lbl_80332E70);
     if (ptr != 0) ptr = ((void *(*)(void *))fn_801912B4)(ptr);
-    hybrid = fn_801284F8(0x3C, lbl_8055A470);
+    hybrid = operatorNew(0x3C, lbl_8055A470);
     if (hybrid != 0) hybrid = fn_8018FD88(hybrid, (s32)driver, (s32)ptr);
     {
-        void *localCar = fn_801284F8(0x2844, lbl_80332E80);
+        void *localCar = operatorNew(0x2844, lbl_80332E80);
         if (localCar != 0) fn_801A520C(localCar, hybrid);
     }
 }
@@ -396,7 +396,7 @@ extern "C" void createReplayDriver(void *self, void *car, void *options) {
     CallbackC *callbackC;
 
     *(s32 *)((u8 *)self + 0x28) = *(u8 *)((u8 *)car + 0x260) & 3;
-    replDi = fn_801284F8(0x24, &lbl_8055A478);
+    replDi = operatorNew(0x24, &lbl_8055A478);
     if (replDi != 0) {
         mode = *(s32 *)((u8 *)self + 0x28);
         *(void **)replDi = lbl_80332F40;

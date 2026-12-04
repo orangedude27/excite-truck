@@ -28,7 +28,7 @@ extern void fn_8017A580(void *, f32);
 extern s32 fn_8017D274(u8 *);
 extern f32 lbl_8056257C, lbl_80562580, lbl_80562584;
 extern char lbl_803359F0[], lbl_80333B48[];
-extern void *fn_801284F8(s32, char *);
+extern void *operatorNew(s32, char *);
 extern void fn_8019EECC(void *, void *);
 extern void fn_80179F94(void *, void *);
 extern void *lbl_80435BA8[];
@@ -151,7 +151,7 @@ void fn_801AFDCC(void *arg0, void *arg1)
   *((f32 *) (((u8 *) arg0) + 0x64)) = temp_f0;
   *((f32 *) (((u8 *) arg0) + 0x68)) = zero;
   ((void (*)(void *, f32, f32, f32, f32, f32)) fn_8017A580)(arg0, zero, temp_f2, temp_f3, temp_f4, temp_f5);
-  allocated = (struct Object *) fn_801284F8(0x54, lbl_803359F0);
+  allocated = (struct Object *) operatorNew(0x54, lbl_803359F0);
   if (allocated != NULL)
   {
     f32 v2;
@@ -349,78 +349,103 @@ extern f32 lbl_805625A0, lbl_805625A4, lbl_805625A8, lbl_805625AC;
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_801B02E0(void *arg0) {
-    u8 *self = (u8 *)arg0;
-    f32 velocityMag, speed, scale, factor;
-    f32 vec[3];
-    s32 result[3];
-    f32 crossAxis[3];
-    f32 axis[3];
-    f32 v120, v11c, v118, v12c, v128, v124;
-    f32 out120, out11c, out118, out12c, out128, out124;
+void fn_801B02E0(void *arg0)
+{
+  u8 *self = (u8 *) arg0;
+  f32 velocityMag;
+  f32 speed;
+  f32 scale;
+  f32 factor;
+  f32 vec[3];
+  s32 result[3];
+  f32 crossAxis[3];
+  f32 v118;
+  f32 axis[3];
+  f32 v120;
+  f32 v128;
+  f32 v124;
+  f32 v11c;
+  f32 out120;
+  f32 out11c;
+  f32 out124;
+  f32 out118;
+  f32 out12c;
+  f32 out128;
+  s32 active;
+  if ((*((u8 *) (self + 0x1F8))) != 0)
+  {
     s32 active;
-    if (*(u8 *)(self + 0x1F8) != 0) {
-        fn_8017B81C();
-        if (*(f32 *)(self + 0x64) < lbl_80562598)
-            *(f32 *)(self + 0x64) = lbl_80562598;
-        v124 = *(f32 *)(self + 0x124);
-        v128 = *(f32 *)(self + 0x128);
-        v12c = *(f32 *)(self + 0x12C);
-        v118 = *(f32 *)(self + 0x118);
-        v11c = *(f32 *)(self + 0x11C);
-        v120 = *(f32 *)(self + 0x120);
-        out124 = 0.99996662f * v124;
-        out128 = 0.99996662f * v128;
-        out12c = 0.99996662f * v12c;
-        out118 = 0.9996674f * v118;
-        out11c = 0.9996674f * v11c;
-        out120 = 0.9996674f * v120;
-        *(f32 *)(self + 0x124) = out124;
-        *(f32 *)(self + 0x128) = out128;
-        *(f32 *)(self + 0x12C) = out12c;
-        *(f32 *)(self + 0x118) = out118;
-        *(f32 *)(self + 0x11C) = out11c;
-        *(f32 *)(self + 0x120) = out120;
-        velocityMag = PSVECMag(self + 0x124);
-        active = 1;
-        if (velocityMag > lbl_805625A4) {
-            speed = *(f32 *)(self + 0x40);
-            crossAxis[0] = lbl_80562578;
-            crossAxis[1] = lbl_80562588;
-            crossAxis[2] = lbl_80562578;
-            PSVECCrossProduct(self + 0x3C, crossAxis, vec);
-            scale = lbl_805625A8 * speed;
-            speed = PSVECMag(vec);
-            {
-                f32 denominator = (lbl_80562588 > speed) ? lbl_80562588 : speed;
-                factor = scale / denominator;
-            }
-            vec[0] *= factor;
-            vec[1] *= factor;
-            vec[2] *= factor;
-            fn_8017B4AC(arg0, vec);
-            scale = PSVECDotProduct(self + 0x3C, self + 0x118) / velocityMag;
-            axis[1] = lbl_805625AC * scale;
-            axis[0] = lbl_80562578;
-            axis[2] = lbl_80562578;
-            fn_8017B4AC(arg0, axis);
-            {
-                s32 x;
-                s32 y;
-                y = *(volatile s32 *)(self + 0x60);
-                x = *(volatile s32 *)(self + 0x64);
-                result[0] = y;
-                result[1] = x;
-                result[2] = *(volatile s32 *)(self + 0x68);
-            }
-            if (fn_801E9E30(self + 0x6C, result) != 0)
-                active = 0;
-        }
-        if (active != 0)
-            *(f32 *)(self + 0x64) = lbl_80562598;
-    } else {
-        *(s32 *)(self + 0x1E4) = 0;
+    f32 v12c;
+    fn_8017B81C();
+    if ((*((f32 *) (self + 0x64))) < lbl_80562598)
+    {
+      *((f32 *) (self + 0x64)) = lbl_80562598;
     }
+    v124 = *((f32 *) (self + 0x124));
+    v12c = *((f32 *) (self + 0x12C));
+    v128 = *((f32 *) (self + 0x128));
+    v118 = *((f32 *) (self + 0x118));
+    v11c = *((f32 *) (self + 0x11C));
+    v120 = *((f32 *) (self + 0x120));
+    out11c = v11c * 0.9996674f;
+    out124 = v124 * 0.99996662f;
+    out128 = v128 * ((0, 0.99996662f));
+    out12c = v12c * 0.99996662f;
+    out118 = v118 * 0.9996674f;
+    out120 = v120 * 0.9996674f;
+    *((f32 *) (self + 0x124)) = out124;
+    *((f32 *) (self + 0x128)) = out128;
+    *((f32 *) (self + 0x12C)) = out12c;
+    *((f32 *) (self + 0x118)) = out118;
+    *((f32 *) (self + 0x11C)) = out11c;
+    *((f32 *) (self + 0x120)) = out120;
+    velocityMag = PSVECMag(self + 0x124);
+    active = 1;
+    if (velocityMag > lbl_805625A4)
+    {
+      speed = *((f32 *) (self + 0x40));
+      crossAxis[0] = lbl_80562578;
+      crossAxis[1] = lbl_80562588;
+      crossAxis[2] = lbl_80562578;
+      PSVECCrossProduct(self + 0x3C, crossAxis, vec);
+      scale = lbl_805625A8 * speed;
+      speed = PSVECMag(vec);
+      {
+        f32 denominator = (lbl_80562588 > speed) ? (lbl_80562588) : (speed);
+        factor = scale / denominator;
+      }
+      vec[0] *= factor;
+      vec[1] *= factor;
+      vec[2] *= factor;
+      fn_8017B4AC(arg0, vec);
+      scale = PSVECDotProduct(self + 0x3C, self + 0x118) / velocityMag;
+      axis[1] = lbl_805625AC * scale;
+      axis[0] = lbl_80562578;
+      axis[2] = lbl_80562578;
+      fn_8017B4AC(arg0, axis);
+      {
+        s32 x;
+        s32 y;
+        y = *((volatile s32 *) (self + 0x60));
+        x = *((volatile s32 *) (self + 0x64));
+        result[0] = y;
+        result[1] = x;
+        result[2] = *((volatile s32 *) (self + 0x68));
+      }
+      if (fn_801E9E30(self + 0x6C, result) != 0)
+      {
+        active = 0;
+      }
+    }
+    if (active != 0)
+    {
+      *((f32 *) (self + 0x64)) = lbl_80562598;
+    }
+  }
+  else
+  {
+    *((s32 *) (self + 0x1E4)) = 0;
+  }
 }
 #pragma pop
 
@@ -523,12 +548,9 @@ extern "C" void fn_801B05E4(void *arg0, u8 *arg1, u8 *arg2, s32 *arg3, s32 *arg4
     f32 resetValue;
     *arg3 = ((Callback0 *)arg0)->get();
     result = ((Callback1 *)arg0)->get(arg2);
-#pragma push
-#pragma scheduling 604
     firstFlag = *arg1;
     *arg4 = result;
     if (firstFlag != 0 && *arg2 != 0) {
-#pragma pop
         *(u8 *)((u8 *)arg0 + 0x1F8) = 1;
         fn_8017D160(arg0, arg1 + 1, arg2 + 1, &spC, &sp8, arg5);
     } else {

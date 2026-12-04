@@ -1703,7 +1703,7 @@ struct DriverInterface30C { u8 pad[0x30c]; f32 field; };
 #pragma dont_inline fn_80181428
 extern void fn_80181418(void *, int);
 extern void fn_80181428(void **);
-extern void *fn_801284F8(s32, const char *);
+extern void *operatorNew(s32, const char *);
 extern s32 fn_8027AA48(void);
 extern u8 lbl_80331E68[];
 extern u8 lbl_80331E78[];
@@ -1727,7 +1727,7 @@ extern f32 lbl_80561C8C;
 
     if ((table = lbl_804348D8,
          *(Unk8017Object **)((u8 *)table + entry_offset)) == 0) {
-        driver = fn_801284F8(sizeof(struct DriverInterface), (const char *)lbl_80331E68);
+        driver = operatorNew(sizeof(struct DriverInterface), (const char *)lbl_80331E68);
         if (driver != 0) {
             fn_80181428(&DRIVER(driver)->vtable);
             DRIVER(driver)->vtable = lbl_80331E78;

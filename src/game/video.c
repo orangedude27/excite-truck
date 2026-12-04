@@ -25,7 +25,7 @@ extern u8 fn_802ECC10(void);
 extern char lbl_8034CBE0[], lbl_8034CBF8[];
 extern void Abend_Log(const char *, ...);
 extern void KERNEL_GetTimeMs(void);
-extern void fn_801284F8(void *, void *);
+extern void operatorNew(void *, void *);
 extern char lbl_8034CB68[];
  extern void *lbl_8055FEEC; /* SimpleHeap backing memory (0x600000 bytes) */
  extern void fn_80128668(); /* free to the system heap */
@@ -756,7 +756,7 @@ void *fn_802E0BA4(void) {
  * block at lbl_8034CB68) and seed its first word with its initial state; the
  * returned pointer is picked up by the caller that opens the movie. */
 /* BinkMovie_Create: allocate a BinkMovie playback object (0x228 bytes, tagged with the "BinkMovie" name at lbl_8034CB68) and seed its state word at +0 to 0x10011001; the caller picks up the pointer through the videoFreeHook thunk. */ void fn_802E0BA8(void) {
-    u32 *movie = ((u32 *(*)(s32, void *))fn_801284F8)(0x228, lbl_8034CB68);
+    u32 *movie = ((u32 *(*)(s32, void *))operatorNew)(0x228, lbl_8034CB68);
     *movie = 0x10011001;
 }
 
@@ -975,7 +975,7 @@ extern void fn_801176FC(s32, void *);
     fn_801282EC(0x80);
     fn_801282F4();
     lbl_8055FEEC = fn_8012850C(0x600000, &lbl_8055D158);
-    heapHead = ((void *(*)(u32, void *))fn_801284F8)(0x10, &lbl_8055D160);
+    heapHead = ((void *(*)(u32, void *))operatorNew)(0x10, &lbl_8055D160);
     if (heapHead != 0) {
         register void *freeBlock = lbl_8055FEEC;
         *(u32 *)((char *)heapHead + 0xC) = 0;
@@ -1324,7 +1324,7 @@ extern void fn_80116E54(void *, void *);
 extern void fn_801282EC(u32);
 extern void fn_801282F4(void);
 extern void *fn_8012850C(u32, void *);
-extern void fn_801284F8(void *, void *);
+extern void operatorNew(void *, void *);
 extern void fn_801282F4(void);
 extern void *fn_802E0C04(u32);
 extern void fn_802E0D44(u32);

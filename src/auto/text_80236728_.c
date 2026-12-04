@@ -51,7 +51,7 @@ typedef struct {
 } AnimMgr;
 extern int stricmp(const char *, const char *);
 extern char lbl_8034094C[];
-extern void *fn_801284F8(int, char *);
+extern void *operatorNew(int, char *);
 extern float lbl_805636E0;
 extern void fn_8002F6AC(void *, void (*)(void));
 extern void fn_80128668(void *);
@@ -320,7 +320,7 @@ void fn_80236A5C(void *arg0, int arg1) {
     extern float lbl_805636E0, lbl_805636E4;
     extern void *fn_80131810(char *);
     extern int fn_8002B1D8(const char *, const char *, int);
-    extern void *fn_801284F8(int, char *);
+    extern void *operatorNew(int, char *);
     extern void *fn_8012850C(int, char *);
     extern void *fn_8002F37C(void *, void (*)(void *), void *, int, int);
     extern void fn_80237A84(void *);
@@ -396,7 +396,7 @@ void fn_80236A5C(void *arg0, int arg1) {
 mode_done:
     if (mode != 0)
         lbl_8055F0C6 = 1;
-    manager = fn_801284F8(0x10, lbl_80340930);
+    manager = operatorNew(0x10, lbl_80340930);
     if (manager != 0) {
         manager->vtable = lbl_80340970;
         manager->entries = 0;
@@ -491,7 +491,7 @@ mode_done:
         }
     }
     lbl_8055F0B0 = (int)manager;
-    manager = fn_801284F8(0x10, lbl_80340930);
+    manager = operatorNew(0x10, lbl_80340930);
     if (manager != 0) {
         manager->vtable = lbl_80340970;
         manager->entries = 0;
@@ -586,7 +586,7 @@ mode_done:
     }
     lbl_8055F0B4 = (int)manager;
 
-    trailMgr = fn_801284F8(0xC, lbl_80340930);
+    trailMgr = operatorNew(0xC, lbl_80340930);
     if (trailMgr != 0) {
         *(void **)trailMgr = lbl_8034095C;
         trailMgr->entries = 0;
@@ -845,10 +845,10 @@ void uiAnime_scriptGetSetValue(int channel, float *valuesOut, float valueIn)
 #pragma pop
 extern int stricmp(const char *, const char *);
 extern char lbl_8034094C[];
-extern void *fn_801284F8(int, char *);
+extern void *operatorNew(int, char *);
 char *fn_80237C40(void) {
     /* Allocate and initialize a 0x34-byte AnimeSetStack node. */
-    char *node = fn_801284F8(0x34, lbl_8034094C);
+    char *node = operatorNew(0x34, lbl_8034094C);
     int *field24;
     int index;
 

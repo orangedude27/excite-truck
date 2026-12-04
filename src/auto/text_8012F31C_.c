@@ -6,7 +6,7 @@
    array. */
 extern void fn_80128668(void);                    /* delete   */
 extern void fn_80128670(s32 block);               /* delete[] */
-extern void *fn_801284F8(s32 size, void *tag);    /* new      */
+extern void *operatorNew(s32 size, void *tag);    /* new      */
 extern s32 fn_8012850C(s32 size, s32 *tag);       /* new[]    */
 
 /* Heap tag strings: cursors are tagged "MemStreamPtr"; stream objects and
@@ -34,7 +34,7 @@ typedef struct MemStreamPtr {
    store the requested buffer size at +4 and allocate the backing buffer at +0.
    Returns NULL on allocation failure. */
 void *fn_8012F31C(s32 bufferSize) {
-    MemStream *stream = fn_801284F8(8, lbl_8032AFB8);
+    MemStream *stream = operatorNew(8, lbl_8032AFB8);
     if (stream != 0) {
         stream->size = bufferSize;
         stream->buffer = (u8 *)fn_8012850C(bufferSize, (s32 *)lbl_8032AFD4);
@@ -56,7 +56,7 @@ void fn_8012F384(MemStream *stream) {
 /* MemStreamPtr_Create: allocate an 8-byte cursor tagged "MemStreamPtr" for the
    given stream, with its byte position set to 0. */
 void fn_8012F3CC(MemStream *stream) {
-    MemStreamPtr *cursor = fn_801284F8(8, lbl_8032AFC4);
+    MemStreamPtr *cursor = operatorNew(8, lbl_8032AFC4);
     if (cursor != 0) { cursor->stream = stream; cursor->pos = 0; }
 }
 /* MemStreamPtr_Destroy: release a cursor block -- clear its stream pointer,

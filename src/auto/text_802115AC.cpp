@@ -29,7 +29,7 @@ extern "C" int lbl_8055EF40;
 extern "C" float lbl_8055EF10;
 extern "C" float lbl_80563434;
 extern "C" void *lbl_8055EF38;
-extern "C" void *fn_801284F8(s32, const char *);
+extern "C" void *operatorNew(s32, const char *);
 struct S12Ptr { char *v[12]; };
 struct S3Word { s32 w[3]; };
 struct Ent18 { const char *name; f32 f; s32 v[4]; };
@@ -351,10 +351,10 @@ extern "C" void fn_80211690(s32 arg0) {
     fn_8022A5E4();
     fn_80216710();
     if (isZero == 0) {
-        void *p = fn_801284F8(0x14, base + 0x158);
+        void *p = operatorNew(0x14, base + 0x158);
         if (p != 0) p = fn_8022D228(p, 0x20, 0x40);
         lbl_8055EF24 = (s32)p;
-        p = fn_801284F8(0x14, base + 0x168);
+        p = operatorNew(0x14, base + 0x168);
         if (p != 0) p = fn_8022D228(p, 8, 0x40);
         lbl_8055EF28 = (s32)p;
         for (i = 0; i < 0x20; i++) {
@@ -369,18 +369,18 @@ extern "C" void fn_80211690(s32 arg0) {
             fn_8022D350(lbl_8055EF28, buf38, i * 4);
         }
         sp8 = lbl_80563430;
-        p = fn_801284F8(0x30, base + 0x194);
+        p = operatorNew(0x30, base + 0x194);
         if (p != 0) p = uiCreateTable(p, 0x14, 1, &sp8);
         lbl_8055EF2C = (s32)p;
         for (i = 0; i < *(s32 *)(lbl_8055EF2C + 0xC); i++) {
             sprintf(buf18, base + 0x1A4, i + 1);
             UITable_WriteCell(lbl_8055EF2C, i, 0, buf18, i % 3);
         }
-        p = fn_801284F8(0x1C, base + 0x1B0);
+        p = operatorNew(0x1C, base + 0x1B0);
         if (p != 0) p = fn_8022DB50(p, base + 0xE8, base + 0x108, 8, 0);
         lbl_8055EF30 = (s32)p;
         w3 = lbl_802F9E98;
-        p = fn_801284F8(0x48, base + 0x1C4);
+        p = operatorNew(0x48, base + 0x1C4);
         if (p != 0) p = fn_8022DCC4(p, w3.w, 3, 0);
         lbl_8055EF34 = (s32)p;
     } else {
@@ -578,7 +578,7 @@ extern "C" void fn_80211FF0(void) {
 #undef RequestResult
 }
 #pragma scheduling on
-extern "C" void *fn_801284F8(s32, const char *);
+extern "C" void *operatorNew(s32, const char *);
 extern "C" s32 fn_8012C33C(s32);
 extern "C" s32 loadStamp(s32);
 extern "C" s32 gxCanvasLoad(s32);
@@ -598,7 +598,7 @@ extern "C" void *makeImageFromPath(char *path, s32 countDivisor, s32 width, s32 
     CanvasImage *canvas;
     void *obj;
     if (stricmp(dot + 1, lbl_8055B724) == 0) {
-        stamp = (StampImage *)fn_801284F8(8, lbl_8055B728);
+        stamp = (StampImage *)operatorNew(8, lbl_8055B728);
         if (stamp) {
             stamp->vtable = lbl_8033D528;
             stamp->value = (void *)loadStamp((s32)path);
@@ -606,7 +606,7 @@ extern "C" void *makeImageFromPath(char *path, s32 countDivisor, s32 width, s32 
         return stamp;
     }
     if (stricmp(dot + 1, lbl_8055B720) == 0) {
-        canvas = (CanvasImage *)fn_801284F8(16, lbl_8055B730);
+        canvas = (CanvasImage *)operatorNew(16, lbl_8055B730);
         if (canvas) {
             canvas->vtable = lbl_8033D504;
             if (fn_8012C33C((s32)path)) {
@@ -622,13 +622,13 @@ extern "C" void *makeImageFromPath(char *path, s32 countDivisor, s32 width, s32 
         return canvas;
     }
     if (stricmp(dot + 1, lbl_8055B738) == 0) {
-        obj = fn_801284F8(16, lbl_8055B73C);
+        obj = operatorNew(16, lbl_8055B73C);
         if (obj)
             return fn_802228B0(obj, (s32)path, width, height);
         return obj;
     }
     if (stricmp(dot + 1, lbl_8055B744) == 0) {
-        obj = fn_801284F8(8, lbl_8055B748);
+        obj = operatorNew(8, lbl_8055B748);
         if (obj)
             return ((void *(*)(void *, s32))fn_802226D4)(obj, (s32)path);
         return obj;
@@ -842,7 +842,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         void *node;
         if (child != 0) {
             void *child2 = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
-            node = fn_801284F8(0x368, strings + 0x2FC);
+            node = operatorNew(0x368, strings + 0x2FC);
             if (node != 0) {
                 s32 value = child2 != 0 ? *(s32 *)((char *)child2 + 8) : 0;
                 node = (void *)fn_8021B2B0(node, *(s32 *)((char *)arg1 + 8),
@@ -851,7 +851,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             }
         } else {
             child = fn_8021227C(arg2, (char *)arg1 + 0x20, 7);
-            node = fn_801284F8(0x2C4, lbl_8055B758);
+            node = operatorNew(0x2C4, lbl_8055B758);
             if (node != 0) node = (void *)fn_8021D044(node,
                 *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
                 *(s32 *)((char *)child + 8), *(s32 *)((char *)child + 0xC),
@@ -870,7 +870,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
                 if (child != 0) {
                     s32 v1 = fn_80212214(*(s32 *)((char *)arg1 + 0x9C));
                     s32 v2 = fn_80212214(*(s32 *)((char *)arg1 + 0xA0));
-                    node = fn_801284F8(0x2C8, strings + 0x308);
+                    node = operatorNew(0x2C8, strings + 0x308);
                     if (node != 0) node = (void *)fn_8021D6A0(node,
                         *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
                         *(s32 *)((char *)child + 8), *(s32 *)((char *)child + 0xC),
@@ -881,7 +881,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             }
             child = fn_8021227C(arg2, (char *)arg1 + 0x41, 2);
         }
-        node = fn_801284F8(0x374, strings + 0x314);
+        node = operatorNew(0x374, strings + 0x314);
         if (node != 0) {
             s32 v1 = child != 0 ? *(s32 *)((char *)child + 8) : 0;
             s32 v2 = primary != 0 && *(s32 *)((char *)primary + 8) != 0 ?
@@ -893,7 +893,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     }
     case 31: {
         void *child = fn_8021227C(arg2, (char *)arg1 + 0x40, 0xD);
-        void *node = fn_801284F8(0x264, lbl_8055B770);
+        void *node = operatorNew(0x264, lbl_8055B770);
         if (node != 0) node = (void *)fn_8021B9AC(node, arg1,
             child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF2C,
             child != 0 ? *(s32 *)((char *)child + 0xC) : 0);
@@ -907,14 +907,14 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         s32 value1 = first != 0 ? *(s32 *)((char *)first + 0xC) : 0;
         s32 value2 = second != 0 ? *(s32 *)((char *)second + 8) : (s32)((char *)arg1 + 0x40);
         s32 value3 = first != 0 ? *(s32 *)((char *)first + 8) : (s32)fn_80212338;
-        void *inner = fn_801284F8(0xC, strings + 0x32C);
+        void *inner = operatorNew(0xC, strings + 0x32C);
         if (inner != 0) {
             *(void **)inner = lbl_8033D54C;
             *(s32 *)((char *)inner + 8) = *(s32 *)((char *)arg1 + 4);
             *(s32 *)((char *)inner + 4) = value2;
         }
         if (*(u32 *)((char *)arg1 + 0x9C) == 1 || fn_80129BC4() == 0) {
-            void *node = fn_801284F8(0x260, lbl_8055B778);
+            void *node = operatorNew(0x260, lbl_8055B778);
             if (node != 0) node = (void *)fn_802224B4(node, value1,
                 *(s32 *)((char *)arg1 + 0x9C), *(s32 *)((char *)arg1 + 8),
                 *(s32 *)((char *)arg1 + 0xC), *(s32 *)((char *)arg1 + 0x14),
@@ -922,7 +922,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
                 (*(s32 *)((char *)arg1 + 0x9C) != 0));
             results[0] = node;
         } else {
-            void *node = fn_801284F8(0x268, lbl_8055B780);
+            void *node = operatorNew(0x268, lbl_8055B780);
             if (node != 0) node = (void *)fn_80226630(node, value1,
                 *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
                 *(s32 *)((char *)arg1 + 0x14), *(s32 *)((char *)arg1 + 0x18),
@@ -938,7 +938,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         s32 value1 = first != 0 ? *(s32 *)((char *)first + 0xC) : 0;
         s32 value2 = first != 0 ? *(s32 *)((char *)first + 8) : (s32)fn_80212338;
         s32 value3 = second != 0 ? *(s32 *)((char *)second + 8) : 0;
-        void *node = fn_801284F8(0x28C, strings + 0x338);
+        void *node = operatorNew(0x28C, strings + 0x338);
         if (node != 0) node = (void *)fn_8022435C(node, value1, arg1, value2, value3);
         results[0] = node; count = 1; break;
     }
@@ -946,7 +946,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         Abend_Log(strings + 0x344);
         break;
     case 34: {
-        void *node = fn_801284F8(0x258, strings + 0x388);
+        void *node = operatorNew(0x258, strings + 0x388);
         if (node != 0) node = (void *)fn_8021A5B8(node, (char *)arg1 + 0x40,
             1, 1, 1, (f32)*(s32 *)((char *)arg1 + 0x10));
         results[0] = node; count = 1; break;
@@ -964,9 +964,9 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             (first != 0 ? *(s32 *)((char *)first + 8) : 0);
         void *node;
         if (strstr(text, lbl_8055B788) != 0) {
-            node = fn_801284F8(0x258, strings + 0x3E4);
+            node = operatorNew(0x258, strings + 0x3E4);
             if (node != 0) {
-                void *child = fn_801284F8(0x10, lbl_8055B790);
+                void *child = operatorNew(0x10, lbl_8055B790);
                 if (child != 0) child = fn_802228B0(child, (s32)text,
                     *(s32 *)((char *)arg1 + 0x14), *(s32 *)((char *)arg1 + 0x18));
                 node = (void *)fn_8021995C(node, *(s32 *)((char *)arg1 + 8),
@@ -974,7 +974,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
                     (s32)child, extra);
             }
         } else {
-            node = fn_801284F8(0x284, strings + 0x3F4);
+            node = operatorNew(0x284, strings + 0x3F4);
             if (node != 0) node = (void *)fn_80219A28(node, arg1, (s32)text, extra);
         }
         results[0] = node; count = 1;
@@ -982,7 +982,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     }
     case 13: {
         void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 1);
-        void *node = fn_801284F8(0x358, strings + 0x400);
+        void *node = operatorNew(0x358, strings + 0x400);
         if (node != 0) node = (void *)fn_80219870(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
             (s32)((char *)arg1 + 0x40),
@@ -993,9 +993,9 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     }
     case 14: {
         void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
-        void *node = fn_801284F8(0x25C, strings + 0x40C);
+        void *node = operatorNew(0x25C, strings + 0x40C);
         if (node != 0) {
-            void *inner = fn_801284F8(0xC, lbl_8055B798);
+            void *inner = operatorNew(0xC, lbl_8055B798);
             s32 value = child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF4C;
             if (inner != 0) {
                 *(void **)inner = lbl_8033D54C;
@@ -1011,7 +1011,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     }
     case 15: {
         void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
-        void *node = fn_801284F8(0x25C, strings + 0x418);
+        void *node = operatorNew(0x25C, strings + 0x418);
         if (node != 0) {
             s32 value = child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF4C;
             void *extra = makeImageFromPath((char *)arg1 + 0x40, 2, -1, -1, 0);
@@ -1041,7 +1041,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
                 text = lbl_8055EF4C; value = 0; flags = 5;
             }
         }
-        void *node = fn_801284F8(0x264, strings + 0x428);
+        void *node = operatorNew(0x264, strings + 0x428);
         if (node != 0) {
             s32 control = ((s32 (*)(s32, s32))fn_80215270)(0, 1);
             node = (void *)fn_8021B0CC(node,
@@ -1051,14 +1051,14 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         results[0] = node; count = 1;
         s32 delta = *(s32 *)((char *)arg1 + 0x14) - 0x25;
         if (delta > 10) {
-            void *node2 = fn_801284F8(0x264, strings + 0x434);
+            void *node2 = operatorNew(0x264, strings + 0x434);
             if (node2 != 0) node2 = (void *)fn_80220778(node2,
                 *(s32 *)((char *)arg1 + 8) + 0x15,
                 *(s32 *)((char *)arg1 + 0xC), delta,
                 *(s32 *)((char *)arg1 + 0x18), text, value, flags);
             results[1] = node2; count = 2;
         }
-        node = fn_801284F8(0x264, strings + 0x428);
+        node = operatorNew(0x264, strings + 0x428);
         if (node != 0) {
             s32 control = ((s32 (*)(s32, s32))fn_80215270)(1, 1);
             node = (void *)fn_8021B0CC(node,
@@ -1082,7 +1082,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         if (diff > lbl_80558DC4 && *(s32 *)((char *)arg1 + 0x9C) != 0) {
             s32 delta = *(s32 *)((char *)arg1 + 0x14) - 0x25;
             if (delta > 10) {
-                void *node = fn_801284F8(0x27C, lbl_8055B7A0);
+                void *node = operatorNew(0x27C, lbl_8055B7A0);
                 if (node != 0) node = (void *)constructHSlider(node,
                     *(s32 *)((char *)arg1 + 8) + 0x15, *(s32 *)((char *)arg1 + 0xC),
                     delta, *(s32 *)((char *)arg1 + 0x18),
@@ -1090,7 +1090,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
                     *(s32 *)((char *)arg1 + 0x9C), value1, value2);
                 results[0] = node; count = 1;
             }
-            void *node0 = fn_801284F8(0x268, strings + 0x440);
+            void *node0 = operatorNew(0x268, strings + 0x440);
             if (node0 != 0) {
                 s32 text = child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF50;
                 s32 control = ((s32 (*)(s32, s32))fn_80215270)(0, 1);
@@ -1100,7 +1100,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
                     text, -1, control, state, value1, value2);
             }
             results[count++] = node0;
-            void *node1 = fn_801284F8(0x268, strings + 0x440);
+            void *node1 = operatorNew(0x268, strings + 0x440);
             if (node1 != 0) {
                 s32 text = child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF50;
                 s32 control = ((s32 (*)(s32, s32))fn_80215270)(1, 1);
@@ -1116,7 +1116,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     }
     case 6: {
         void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 9);
-        void *node = fn_801284F8(0x2B4, lbl_8055B7A8);
+        void *node = operatorNew(0x2B4, lbl_8055B7A8);
         if (node != 0) node = (void *)fn_8021BD98(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
             child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF50,
@@ -1127,7 +1127,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     }
     case 7: {
         void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
-        void *node = fn_801284F8(0x2B4, strings + 0x44C);
+        void *node = operatorNew(0x2B4, strings + 0x44C);
         if (node != 0) node = (void *)fn_8021CEEC(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
             child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF4C,
@@ -1142,20 +1142,20 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             *(s32 *)((char *)data + 0x160);
         s32 mode = *(s32 *)((char *)arg1 + 4);
         if (mode == 4) {
-            void *node = fn_801284F8(0x25C, strings + 0x458);
+            void *node = operatorNew(0x25C, strings + 0x458);
             if (node != 0) node = (void *)fn_8021CA0C(node,
                 *(s32 *)((char *)arg1 + 8) + 0xF,
                 *(s32 *)((char *)arg1 + 0xC),
                 *(s32 *)((char *)arg1 + 0x14) - 0x1E,
                 *(s32 *)((char *)arg1 + 0x18), text);
             results[0] = node;
-            node = fn_801284F8(0x25C, strings + 0x464);
+            node = operatorNew(0x25C, strings + 0x464);
             if (node != 0) node = (void *)fn_8021C97C(node,
                 *(s32 *)((char *)arg1 + 8) + 1,
                 *(s32 *)((char *)arg1 + 0xC) + 2,
                 ((s32 (*)(s32, s32))fn_80215270)(0, 2), -1, text);
             results[1] = node;
-            node = fn_801284F8(0x25C, strings + 0x464);
+            node = operatorNew(0x25C, strings + 0x464);
             if (node != 0) node = (void *)fn_8021C97C(node,
                 *(s32 *)((char *)arg1 + 8) + *(s32 *)((char *)arg1 + 0x14) - 0xF,
                 *(s32 *)((char *)arg1 + 0xC) + 2,
@@ -1164,7 +1164,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         } else {
             fn_80215298(&a, &b, &c, &d, *(s32 *)((char *)arg1 + 8),
                 *(s32 *)((char *)arg1 + 0xC), *(u32 *)((char *)arg1 + 0x14));
-            void *node = fn_801284F8(0x2BC, lbl_8055B7B0);
+            void *node = operatorNew(0x2BC, lbl_8055B7B0);
             if (node != 0) node = (void *)fn_8021BEC0(node, b,
                 *(s32 *)((char *)arg1 + 0xC), text,
                 mode == 1 ? 0x14 : 0xF, a, c, d);
@@ -1176,7 +1176,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 0x10);
         fn_80215298(&a, &b, &c, &d, *(s32 *)((char *)arg1 + 8),
             *(s32 *)((char *)arg1 + 0xC), *(u32 *)((char *)arg1 + 0x14));
-        void *node = fn_801284F8(0x26C, strings + 0x47C);
+        void *node = operatorNew(0x26C, strings + 0x47C);
         if (node != 0) node = (void *)fn_8021D7C8(node, a, b, c, d,
             *(s32 *)((char *)arg1 + 4),
             child != 0 ? *(s32 *)((char *)child + 0xC) : *(s32 *)((char *)data + 0x18C));
@@ -1191,12 +1191,12 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         if (size > 0 && size - 0x25 > 10) {
             fn_80215298(&a, &b, &c, &d, *(s32 *)((char *)arg1 + 8),
                 *(s32 *)((char *)arg1 + 0xC), *(u32 *)((char *)arg1 + 0x14));
-            node = fn_801284F8(0x2C4, lbl_8055B758);
+            node = operatorNew(0x2C4, lbl_8055B758);
             if (node != 0) node = (void *)fn_8021D044(node, b,
                 *(s32 *)((char *)arg1 + 0xC), text, 0xF, a, c, d,
                 (s32)((char *)arg1 + 0x40));
         } else {
-            node = fn_801284F8(0x2C4, lbl_8055B758);
+            node = operatorNew(0x2C4, lbl_8055B758);
             if (node != 0) node = (void *)fn_8021D044(node,
                 *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
                 text, 0, 0, 0, 0, 0);
@@ -1206,10 +1206,10 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     }
     case 16: {
         void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
-        void *node = fn_801284F8(0x25C, strings + 0x48C);
+        void *node = operatorNew(0x25C, strings + 0x48C);
         if (node != 0) {
             s32 value = child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF54;
-            void *inner = fn_801284F8(0xC, lbl_8055B7B8);
+            void *inner = operatorNew(0xC, lbl_8055B7B8);
             if (inner != 0) {
                 *(void **)inner = lbl_8033D54C;
                 *(s32 *)((char *)inner + 8) = *(s32 *)((char *)arg1 + 4);
@@ -1224,7 +1224,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     }
     case 27: {
         void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
-        void *node = fn_801284F8(0x25C, strings + 0x498);
+        void *node = operatorNew(0x25C, strings + 0x498);
         if (node != 0) {
             s32 value = child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF54;
             void *extra = makeImageFromPath((char *)arg1 + 0x40, 1, -1, -1, 0);
@@ -1240,7 +1240,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         s32 text = child != 0 ? *(s32 *)((char *)child + 8) :
             (s32)((char *)data + 0x1A0);
         s32 color = child != 0 ? *(s32 *)((char *)child + 0xC) : 0x40;
-        void *node = fn_801284F8(0xA64, lbl_8055B7C0);
+        void *node = operatorNew(0xA64, lbl_8055B7C0);
         if (node != 0) node = (void *)fn_8021EA64(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
             *(s32 *)((char *)arg1 + 0x14), 0xA, text, color, 1,
@@ -1261,7 +1261,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             lbl_8055EF58 = index;
             ref = (s32 *)((char *)data + 0x200 + index * 0x18);
         }
-        node = fn_801284F8(0x248, lbl_8055B7C8);
+        node = operatorNew(0x248, lbl_8055B7C8);
         if (node != 0) {
             fn_80218F34(node, *(s32 *)((char *)arg1 + 8),
                 *(s32 *)((char *)arg1 + 0xC),
@@ -1281,7 +1281,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     }
     case 35: {
         void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xA);
-        void *node = fn_801284F8(0x258, strings + 0x4A4);
+        void *node = operatorNew(0x258, strings + 0x4A4);
         if (node != 0) node = (void *)fn_80222BDC(node, arg1,
             child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF24);
         results[0] = node; count = 1;
@@ -1291,7 +1291,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         void *first = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
         void *second = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xA);
         void *third = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xB);
-        void *node = fn_801284F8(0x26C, lbl_8055B7D0);
+        void *node = operatorNew(0x26C, lbl_8055B7D0);
         if (node != 0) node = (void *)fn_8021E0C0(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
             *(s32 *)((char *)arg1 + 0x14), *(s32 *)((char *)arg1 + 0x18),
@@ -1305,19 +1305,19 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xB);
         s32 text = child != 0 ? *(s32 *)((char *)child + 8) :
             (s32)((char *)lbl_8033CAE8 + 0x380);
-        void *node = fn_801284F8(0x260, strings + 0x4B0);
+        void *node = operatorNew(0x260, strings + 0x4B0);
         if (node != 0) node = (void *)fn_80220E48(node,
             *(s32 *)((char *)arg1 + 8) - 3,
             *(s32 *)((char *)arg1 + 0xC) + 0x15,
             *(s32 *)((char *)arg1 + 0x14),
             *(s32 *)((char *)arg1 + 0x18) - 0x28, text, 0);
         results[0] = node;
-        void *second = fn_801284F8(0x25C, strings + 0x4BC);
+        void *second = operatorNew(0x25C, strings + 0x4BC);
         if (second != 0) second = (void *)fn_8021B1C4(second,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
             text, -1, ((s32 (*)(s32, s32))fn_80215270)(2, 0));
         results[1] = second;
-        void *third = fn_801284F8(0x25C, strings + 0x4BC);
+        void *third = operatorNew(0x25C, strings + 0x4BC);
         if (third != 0) third = (void *)fn_8021B1C4(third,
             *(s32 *)((char *)arg1 + 8) + *(s32 *)((char *)arg1 + 0x18) - 0x12,
             *(s32 *)((char *)arg1 + 0xC) + 3, text, 1,
@@ -1329,19 +1329,19 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xB);
         s32 text = child != 0 ? *(s32 *)((char *)child + 8) :
             (s32)((char *)lbl_8033CAE8 + 0x380);
-        void *node = fn_801284F8(0x260, strings + 0x4C8);
+        void *node = operatorNew(0x260, strings + 0x4C8);
         if (node != 0) node = (void *)fn_80220E48(node,
             *(s32 *)((char *)arg1 + 8) + 0x15,
             *(s32 *)((char *)arg1 + 0xC),
             *(s32 *)((char *)arg1 + 0x14) - 0x28,
             *(s32 *)((char *)arg1 + 0x18), text, 1);
         results[0] = node;
-        void *second = fn_801284F8(0x25C, strings + 0x4BC);
+        void *second = operatorNew(0x25C, strings + 0x4BC);
         if (second != 0) second = (void *)fn_8021B1C4(second,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
             text, -1, ((s32 (*)(s32, s32))fn_80215270)(0, 0));
         results[1] = second;
-        void *third = fn_801284F8(0x25C, strings + 0x4BC);
+        void *third = operatorNew(0x25C, strings + 0x4BC);
         if (third != 0) third = (void *)fn_8021B1C4(third,
             *(s32 *)((char *)arg1 + 8) + *(s32 *)((char *)arg1 + 0x14) - 0x12,
             *(s32 *)((char *)arg1 + 0xC) + 3, text, 1,
@@ -1352,7 +1352,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     case 12: {
         extern char lbl_8055B7D8[];
             void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 4);
-        void *node = fn_801284F8(0x274, lbl_8055B7D8);
+        void *node = operatorNew(0x274, lbl_8055B7D8);
         if (node != 0) node = (void *)fn_8021F394(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
             child != 0 ? *(s32 *)((char *)child + 0xC) : (s32)((char *)lbl_8033CAE8 + 0x4D4),
@@ -1364,7 +1364,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         extern s32 lbl_8055EF4C;
         void *first = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
         void *second = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xA);
-        void *node = fn_801284F8(0x420, strings + 0x4E8);
+        void *node = operatorNew(0x420, strings + 0x4E8);
         if (node != 0) node = (void *)fn_8021F394(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
             second != 0 ? *(s32 *)((char *)second + 0xC) : lbl_8055EF28,
@@ -1376,7 +1376,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         extern s32 lbl_8055EF4C;
         void *first = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
         void *second = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xA);
-        void *node = fn_801284F8(0x424, &lbl_8055B7E0);
+        void *node = operatorNew(0x424, &lbl_8055B7E0);
         if (node != 0) node = (void *)fn_802230A4(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
             second != 0 ? *(s32 *)((char *)second + 8) : lbl_8055EF28,
@@ -1386,7 +1386,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     case 38: {
         extern s32 lbl_8055EF30;
         void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xE);
-        void *node = fn_801284F8(0x268, strings + 0x4F4);
+        void *node = operatorNew(0x268, strings + 0x4F4);
         if (node != 0) node = (void *)fn_80223AB4(node, arg1,
             child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF30);
         results[0] = node; count = 1; break;
@@ -1395,44 +1395,44 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 3);
         void *node;
         if (child != 0) {
-            node = fn_801284F8(0x268, strings + 0x500);
+            node = operatorNew(0x268, strings + 0x500);
             if (node != 0) node = (void *)MovieWidget_construct(node, arg1, *(s32 *)((char *)child + 8));
         } else {
-            node = fn_801284F8(0x268, strings + 0x500);
+            node = operatorNew(0x268, strings + 0x500);
             if (node != 0) node = (void *)MovieWidget_construct(node, arg1, 0);
         }
         results[0] = node; count = 1; break;
     }
     case 41: {
-        void *node = fn_801284F8(0x258, strings + 0x518);
+        void *node = operatorNew(0x258, strings + 0x518);
         if (node != 0) node = (void *)fn_802241C8(node, arg1);
         results[0] = node; count = 1; break;
     }
     case 43: {
         void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 3);
-        void *node = fn_801284F8(0x2A0, &lbl_8055B7E8);
+        void *node = operatorNew(0x2A0, &lbl_8055B7E8);
         if (node != 0) node = (void *)fn_80224B54(child != 0 ? *(s32 *)((char *)child + 8) : 0, arg1);
         results[0] = node; count = 1; break;
     }
     case 44: {
         extern s32 lbl_8055EF30;
         void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xE);
-        void *node = fn_801284F8(0x284, strings + 0x530);
+        void *node = operatorNew(0x284, strings + 0x530);
         if (node != 0) node = (void *)constructScrollList(child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF30, arg1);
         results[0] = node; count = 1; break;
     }
     case 45: {
-        void *node = fn_801284F8(0x260, strings + 0x53C);
+        void *node = operatorNew(0x260, strings + 0x53C);
         if (node != 0) node = (void *)fn_802269A8(node, arg1);
         results[0] = node; count = 1; break;
     }
     case 46: {
-        void *node = fn_801284F8(0x264, strings + 0x548);
+        void *node = operatorNew(0x264, strings + 0x548);
         if (node != 0) node = (void *)fn_80226CBC(node, arg1);
         results[0] = node; count = 1; break;
     }
     case 47: {
-        void *node = fn_801284F8(0x274, strings + 0x558);
+        void *node = operatorNew(0x274, strings + 0x558);
         if (node != 0) node = (void *)ColorBackgroundCtor(node, arg1);
         results[0] = node; count = 1; break;
     }
@@ -1441,20 +1441,20 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         void *first = fn_8021227C(arg2, (char *)arg1 + 0x20, 0xF);
         void *second = fn_8021227C(arg2, (char *)arg1 + 0x20, 3);
         s32 value = first != 0 ? *(s32 *)((char *)first + 8) : lbl_8055EF34;
-        void *node = fn_801284F8(0x25C, strings + 0x568);
+        void *node = operatorNew(0x25C, strings + 0x568);
         if (node != 0) node = (void *)fn_80227E84(node, value, arg1,
             second != 0 ? *(s32 *)((char *)second + 8) : 0);
         results[0] = node; count = 1; break;
     }
     case 51: {
-        void *node = fn_801284F8(0x248, &lbl_8055B7F0);
+        void *node = operatorNew(0x248, &lbl_8055B7F0);
         if (node != 0) node = (void *)fn_80227D00(node, arg1);
         results[0] = node; count = 1; break;
     }
     case 50: {
         void *first = fn_8021227C(arg2, (char *)arg1 + 0x20, 9);
         void *second = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
-        void *node = fn_801284F8(0x268, strings + 0x578);
+        void *node = operatorNew(0x268, strings + 0x578);
         if (node != 0) {
             f32 height;
             f32 width;
@@ -1471,7 +1471,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     }
     case 52: {
         void *child = fn_8021227C(arg2, (char *)arg1 + 0x20, 0x11);
-        void *node = fn_801284F8(0x24C, strings + 0x588);
+        void *node = operatorNew(0x24C, strings + 0x588);
         if (node != 0) node = (void *)fn_80228418(node, arg1,
             child != 0 ? *(s32 *)((char *)child + 8) : 0);
         results[0] = node; count = 1; break;
@@ -1479,7 +1479,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     case 53: {
         void *first = fn_8021227C(arg2, (char *)arg1 + 0x20, 0x12);
         void *second = fn_8021227C(arg2, (char *)arg1 + 0x20, 2);
-        void *node = fn_801284F8(0x24C, strings + 0x594);
+        void *node = operatorNew(0x24C, strings + 0x594);
         if (node != 0) node = (void *)fn_8022855C(node, arg1,
             first != 0 ? *(s32 *)((char *)first + 8) : 0,
             second != 0 ? *(s32 *)((char *)second + 8) : 0);
@@ -1553,7 +1553,7 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
         arg3 = diff2 / 2;
     }
     if (arg5 != 0) {
-        void *rec = fn_801284F8(0xDE8, (const char *)(base + 0x6c0));
+        void *rec = operatorNew(0xDE8, (const char *)(base + 0x6c0));
         if (rec != NULL) {
             out = fn_80216D40(rec, lbl_8055B7F8, arg2, arg3, v28, v27, arg4);
         } else {
@@ -1589,7 +1589,7 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
                 char *sp = *(char **)q;
                 if (sp != NULL && strcmp(sp, &lbl_8055B6A8) == 0) {
                     *(s32 *)&lbl_8055EF38 = z;
-                    void *rec = fn_801284F8(0x248, lbl_8055B7C8);
+                    void *rec = operatorNew(0x248, lbl_8055B7C8);
                     if (rec != NULL) {
                         void *in8 = *(void **)(q + 8);
                         fn_80218F34(rec, 0, 0, 0, 0, 0);
@@ -1637,7 +1637,7 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
             switch (type) {
             case 6: {
                 *(s32 *)&lbl_8055EF38 = z;
-                void *rec = fn_801284F8(0x250, lbl_8055B7FC);
+                void *rec = operatorNew(0x250, lbl_8055B7FC);
                 if (rec != NULL) {
                     void *a8 = *(void **)(q + 8);
                     s32 aC = *(s32 *)(q + 0xC);
@@ -1677,7 +1677,7 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
             case 5: {
                 if (*(void **)q == NULL) {
                     *(s32 *)&lbl_8055EF38 = z;
-                    void *rec = fn_801284F8(0x248, lbl_8055B7C8);
+                    void *rec = operatorNew(0x248, lbl_8055B7C8);
                     if (rec != NULL) {
                         void *in8 = *(void **)(q + 8);
                         fn_80218F34(rec, 0, 0, 0, 0, 0);

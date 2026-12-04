@@ -73,7 +73,7 @@ struct Container {
 };
 #pragma pop
 
-void *fn_801284F8(unsigned int, const void *);   /* alloc of that size, tagged with this string */
+void *operatorNew(unsigned int, const void *);   /* alloc of that size, tagged with this string */
 void *fn_80128668();                             /* free */
 int stricmp(const char *, const char *);
 void Abend_Log(const char *, ...);             /* log */
@@ -164,7 +164,7 @@ extern "C" void buildAiExceptionList(AiExceptionConfig *aiConfig, struct Contain
 
         for (; (entry = exceptionContainer->GetEntry(entryCount)) != 0; entryCount++) {
             if (stricmp(entry->GetName(), keys + AI_KEY_EXCEPTION) == 0) {
-                AiException &node = *(AiException *)fn_801284F8(sizeof(AiException), keys + AI_EXCEPTION_TAG);
+                AiException &node = *(AiException *)operatorNew(sizeof(AiException), keys + AI_EXCEPTION_TAG);
                 node.onLon = entry->GetFloat(AI_KEY_ON_LON);
                 node.offLon = entry->GetFloat(AI_KEY_OFF_LON);
                 node.params.onT = entry->GetFloatDef(AI_KEY_ON_T, aiConfig->params.onT);
@@ -178,7 +178,7 @@ extern "C" void buildAiExceptionList(AiExceptionConfig *aiConfig, struct Contain
                 aiConfig->list = &node;
 
                 if (node.onLon > node.offLon) {
-                    AiException *wrap = (AiException *)fn_801284F8(sizeof(AiException), keys + AI_EXCEPTION_TAG);
+                    AiException *wrap = (AiException *)operatorNew(sizeof(AiException), keys + AI_EXCEPTION_TAG);
                     if (wrap != 0) {
                         *wrap = node;
                     }

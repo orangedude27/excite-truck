@@ -155,7 +155,7 @@ extern "C" void fn_8023BF4C(void *);
 extern "C" void fn_80016A44(s32);
 extern "C" void fn_8001EFC8(void);
 extern "C" void *fn_8027B878(s32);
-extern "C" void *fn_801284F8(s32, void *);
+extern "C" void *operatorNew(s32, void *);
 extern "C" void *ArtSetGet(void *);
 extern "C" void *loadFontTexture(void *);
 extern "C" void *fn_80207848(void *, s32);
@@ -268,7 +268,7 @@ closeWidgets:
     goto outerCheck;
 outerBody:
     *(void **)(groupList + 0x54) = (void *)VC1(lbl_8055F3E4, 0x10, groupIndex);
-    obj = fn_801284F8(0x2C, strBase + 0x144);
+    obj = operatorNew(0x2C, strBase + 0x144);
     if (obj) {
         item = (void *)VC1(lbl_8055F3E4, 0x10, groupIndex);
         *(s32 *)((char *)obj + 0x14) = 0;
@@ -295,7 +295,7 @@ innerBody:
     count = *(s32 *)(sel + 8);
     *(s32 *)(sel + 0x60 + count * 4) = (s32)item;
     {
-        void *w = fn_801284F8(0x28, strBase + 0x168);
+        void *w = operatorNew(0x28, strBase + 0x168);
         void **widgets;
         if (w) {
             void *group = (void *)VC1(lbl_8055F3E4, 0x10, groupIndex);
@@ -1393,7 +1393,7 @@ void fn_80261AF0(s32 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void *fn_801284F8(s32, void *);
+extern "C" void *operatorNew(s32, void *);
 extern "C" void *fn_80207848(void *, s32);
 extern "C" void *ArtSetGet(void *);
 extern "C" void *loadFontTexture(void *);
@@ -1474,7 +1474,7 @@ outerBody:
     /* the group's data node, kept at 0x54 so the inner loop can reach it */
     *(SelectorDataGroup **)(groupList + 0x54) =
         ((SelectorData *)lbl_8055F3E4)->group(groupIndex);
-    object = fn_801284F8(0x2C, stringBase + 0x144); /* one SelectorGroupRow */
+    object = operatorNew(0x2C, stringBase + 0x144); /* one SelectorGroupRow */
     if (object != 0) {
         item = (void *)((SelectorData *)lbl_8055F3E4)->group(groupIndex);
         ((SelectorGroupRow *)object)->unused_0x14 = 0;
@@ -1500,7 +1500,7 @@ innerBody:
     item = (void *)((SelectorDataGroup *)*(void **)(groupList + 0x54))->item(itemIndex);
     entryCount = ((SelectorView *)view)->item_count;
     ((SelectorView *)view)->group_item_data[entryCount] = (s32)item;
-    item = fn_801284F8(0x28, stringBase + 0x168); /* one SelectorItem */
+    item = operatorNew(0x28, stringBase + 0x168); /* one SelectorItem */
     if (item != 0) {
         object = ((SelectorData *)lbl_8055F3E4)->group(groupIndex);
         object = ((SelectorDataGroup *)object)->item(itemIndex);

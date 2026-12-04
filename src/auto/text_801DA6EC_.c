@@ -22,7 +22,7 @@ extern void *fn_80128668(void *);
 extern void fn_80128670(void *);
 extern int lbl_80339288[];
 extern float fn_801DA6B8(int);
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern void fn_801D0DDC(void *);
 extern int lbl_803381C0[];
 extern int lbl_80339258[];
@@ -38,7 +38,7 @@ void fn_801DA6EC(void) {
 #define sPathManAllocTag lbl_8055AD98
 #define sNw4rEffectVTable_Base lbl_803381C0
 #define sPathManVTable lbl_80339258
-#define AllocWithTag fn_801284F8
+#define AllocWithTag operatorNew
 #define nw4rRegisterEffect fn_801D0DDC
     void *pathMan;
     void **vtable;
@@ -112,7 +112,7 @@ copy_body:
 copied:
 
     *(int *)(record + 0x20) = value;
-    if (fn_801284F8(0x10, &lbl_8055ADA0) != 0)
+    if (operatorNew(0x10, &lbl_8055ADA0) != 0)
         *(int *)(record + 0x28) = (int)fn_801D9F28();
     *(int *)(record + 0x24) = fn_801D9CC4(category);
     fn_801D9F84(*(int *)(record + 0x28), *(int *)(record + 0x24));
@@ -190,7 +190,7 @@ void *fn_801DA8C8(const char *arg0, const char *arg1) {
         int len;
         unsigned char c2;
         unsigned char *src;
-        result = fn_801284F8(0x20, lbl_80339240);
+        result = operatorNew(0x20, lbl_80339240);
         if (result != 0) {
             *(void **)result = lbl_80339288;
             dst = (char *)result + 0x10;

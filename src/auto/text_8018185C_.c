@@ -735,7 +735,7 @@ void fn_80182074(void *arg0, void *arg1) {
     fn_801838C8(a);
 }
 
-extern void *fn_801284F8(int, const char *);
+extern void *operatorNew(int, const char *);
 extern void fn_802C7760(void *, float *, float *, float *, float *, float *, float *);
 extern void *createModelHandle(void *, const char *, int);
 extern float *fn_801E3630(void *);
@@ -843,7 +843,7 @@ extern "C" void fn_80182DF4(void *arg0) {
         maxZ -= lbl_80561D74;
     }
     self->rearZ = maxZ;
-    obj = fn_801284F8(0x184, lbl_803325A0);
+    obj = operatorNew(0x184, lbl_803325A0);
     if (obj != 0) {
         obj = fn_8019FFD8(obj, self->frame, self);
     }
@@ -908,7 +908,7 @@ extern "C" void fn_80182DF4(void *arg0) {
     center.z = 0.5f * (maxZ + minZ);
     center.y = 0.5f * (maxY + minY);
     center.x = 0.5f * (maxX + minX);
-    obj2 = fn_801284F8(0x74, lbl_8055A3F0);
+    obj2 = operatorNew(0x74, lbl_8055A3F0);
     if (obj2 != 0) {
         obj2 = fn_801A2354(obj2, self->frame, &center, self, lbl_80561CF8 * mass, f30,
                            0.5f * (maxX - minX), 0.5f * (maxY - minY),

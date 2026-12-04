@@ -162,7 +162,7 @@ void fn_80249744(void) {
 #pragma push
 #pragma dont_inline on
 s32 fn_8024974C(s32 arg0, s32 arg1, s32 arg2, int arg3) {
-    extern void *fn_801284F8(int, void *);
+    extern void *operatorNew(int, void *);
     extern char lbl_8055BF38[];
     extern s32 lbl_8055BF10, lbl_8055BF14;
     extern void fn_801332D0(s32, s32, s32 *);
@@ -173,7 +173,7 @@ s32 fn_8024974C(s32 arg0, s32 arg1, s32 arg2, int arg3) {
         return 0;
     }
     lbl_8055F290 = (unsigned char)arg3;
-    block = fn_801284F8(0xC0C, lbl_8055BF38);
+    block = operatorNew(0xC0C, lbl_8055BF38);
     if (block != 0) {
         *(void **)block = (char *)block + 0xC;
         *(int *)((char *)block + 8) = 0x80;

@@ -439,7 +439,7 @@ void fn_80005C20(void) {
 
 #pragma pop
 #pragma cplusplus off
-extern void *fn_801284F8(s32, const char *);
+extern void *operatorNew(s32, const char *);
 extern void *fn_80014524(void *, s32);
 extern void fn_80176780(s32, s32);
 extern s32 fn_801B8914(void);
@@ -479,22 +479,22 @@ extern "C" void fn_80005C88(void) {
     s32 count;
     s32 i;
     if (flag != 0) {
-        object = fn_801284F8(4, (const char *)(strings + 0xB0));
+        object = operatorNew(4, (const char *)(strings + 0xB0));
         if (object != 0) {
             *(void **)object = lbl_802FB4E8;
             ((Dummy *)object)->v5();
         }
         *(void **)((u8 *)lbl_8034EEB8 + 0xC) = object;
     } else {
-        object = fn_801284F8(4, (const char *)(strings + 0xC4));
+        object = operatorNew(4, (const char *)(strings + 0xC4));
         if (object != 0) *(void **)object = lbl_802FB4B0;
         *(void **)((u8 *)lbl_8034EEB8 + 0xC) = object;
     }
-    object = fn_801284F8(4, (const char *)(strings + 0xD4));
+    object = operatorNew(4, (const char *)(strings + 0xD4));
     if (object != 0) *(void **)object = lbl_802FB358;
     *(void **)lbl_8034EEB8 = object;
     if (fn_801B8914() != 0) {
-        object = fn_801284F8(8, (const char *)(strings + 0xE8));
+        object = operatorNew(8, (const char *)(strings + 0xE8));
         if (object != 0) {
             *(void **)object = lbl_802FB318;
             ((u8 *)object)[4] = 0;
@@ -506,13 +506,13 @@ extern "C" void fn_80005C88(void) {
         *(void **)((u8 *)lbl_8034EEB8 + 4) = 0;
     }
     if (flag != 0) {
-        object = fn_801284F8(4, (const char *)(strings + 0xF8));
+        object = operatorNew(4, (const char *)(strings + 0xF8));
         if (object != 0) *(void **)object = lbl_802FB408;
     } else {
         object = 0;
     }
     *(void **)((u8 *)lbl_8034EEB8 + 0x50) = object;
-    object = fn_801284F8(4, (const char *)(strings + 0x108));
+    object = operatorNew(4, (const char *)(strings + 0x108));
     if (object != 0) *(void **)object = lbl_802FB440;
     state = (u8 *)lbl_8034EEB8;
     *(void **)(state + 0x54) = object;
@@ -523,7 +523,7 @@ extern "C" void fn_80005C88(void) {
         *(s32 *)(entry + 0x10) = zero;
         *(s32 *)(entry + 0x14) = zero;
         if (i < count) {
-            object = fn_801284F8(0x54, (const char *)(strings + 0x118));
+            object = operatorNew(0x54, (const char *)(strings + 0x118));
             if (object != 0) object = fn_80014524(object, i);
             *(void **)(entry + 0x18) = object;
         } else {
@@ -533,14 +533,14 @@ extern "C" void fn_80005C88(void) {
         else object = *(void **)(entry + 0x18);
         *(void **)(entry + 0x1C) = object;
     }
-    object = fn_801284F8(0x1C, (const char *)(strings + 0x128));
+    object = operatorNew(0x1C, (const char *)(strings + 0x128));
     if (object != 0) {
         *(void **)object = lbl_802FB520;
         ((Dummy *)object)->v5();
     }
     *(void **)((u8 *)lbl_8034EEB8 + 0x58) = object;
     if (fn_801B8900() != 0) {
-        object = fn_801284F8(8, (const char *)(strings + 0x138));
+        object = operatorNew(8, (const char *)(strings + 0x138));
         if (object != 0) {
             *(void **)object = lbl_802FB2DC;
             ((u8 *)object)[4] = 0;
@@ -554,7 +554,7 @@ extern "C" void fn_80005C88(void) {
         ((Dummy *)object)->v1();
         *(void **)((u8 *)lbl_8034EEB8 + 0x5C) = lbl_8055D344;
     } else {
-        object = fn_801284F8(0x20, (const char *)(strings + 0x148));
+        object = operatorNew(0x20, (const char *)(strings + 0x148));
         if (object != 0) {
             *(void **)object = lbl_802FB478;
             *(void **)((u8 *)object + 0x14) = ArtSetGet(lbl_802FB65C);

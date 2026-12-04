@@ -207,7 +207,7 @@ int fn_802AC4A8(const char *name, int table)
     typedef LVec2 (*Vec2Fn)(void *, const char *);
     typedef LVec2 (*Vec2DefFn)(void *, const char *, LVec2);
     typedef int (*LookupFn)(void *, const char *, const char *);
-    extern void *fn_801284F8(int, void *, void *);
+    extern void *operatorNew(int, void *, void *);
     extern void *fn_8012850C(int, void *);
     extern void *getValueFile(const char *);
     extern void releaseValueFile(void *);
@@ -248,7 +248,7 @@ int fn_802AC4A8(const char *name, int table)
     const char *src;
     char c;
 
-    anim = (LAnim *)((void *(*)(int, void *))fn_801284F8)(0x30, lbl_8055CCC0);
+    anim = (LAnim *)((void *(*)(int, void *))operatorNew)(0x30, lbl_8055CCC0);
     memset(anim, 0, 0x30);
     anim->refs = 1;
     src = name;
@@ -563,7 +563,7 @@ extern float lbl_8055E3C8;
 extern int lbl_8055CD70;
 extern char lbl_80349FB0[];
 extern void Abend_Log(const char *, ...);
-extern void *fn_801284F8(int, void *, void *);
+extern void *operatorNew(int, void *, void *);
 extern void *fn_8012850C(int, void *);
 extern int fn_802AC4A8(const char *, int);
 extern void fn_80128668(void *);
@@ -972,7 +972,7 @@ void *fn_802ADDD8(void *out, int count) {
     int data;
     /* Allocate a 0x10-byte header and a count*0x74 entry buffer (tags "anim_list"/"dsa_buf"),
        store {buffer, 0, count, buffer} in the header, and write {header, 0.0f} to out. */
-    obj = (int *)((void *(*)(int, void *))fn_801284F8)(0x10, &lbl_80349FA4);
+    obj = (int *)((void *(*)(int, void *))operatorNew)(0x10, &lbl_80349FA4);
     if (obj) {
         data = (int)fn_8012850C(count * 0x74, &lbl_8055CD70);
         obj[0] = data;

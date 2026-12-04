@@ -575,7 +575,7 @@ void** fn_8017ACCC(void** self) {
 }
 
 typedef struct { int a, b; } Pair8;
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern void fn_80179F94(void *, void *);
 extern void Abend_Log(const char *, ...);
 extern f32 fn_8002F234(void *, int, int, f32, f32, f32, f32, f32, f32, f32);
@@ -606,7 +606,7 @@ void fn_8017AD08(void *dst, void *src) {
     fn_8017A580(dst);
     switch (*(int *)(srcBytes + 0x38)) {
     case 0:
-        obj = fn_801284F8(0x38, (void *)lbl_80331BF8);
+        obj = operatorNew(0x38, (void *)lbl_80331BF8);
         if (obj != 0) {
             z = *(float *)(srcBytes + 0x44);
             y = *(float *)(srcBytes + 0x40);

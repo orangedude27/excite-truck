@@ -261,7 +261,7 @@ s32 fn_801563BC(s32 nameArg, void *provider) {
     return resource;
 }
 #pragma pop
-extern "C" void *fn_801284F8(s32, const char *);
+extern "C" void *operatorNew(s32, const char *);
 extern "C" void WaitForNamedResource(void *);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" void *readNumberedIntPairs(void *);
@@ -327,7 +327,7 @@ extern "C" void fn_801564B0(void) {
     void *wrapper;
 
     WaitForNamedResource(base + 0xAC);
-    helper = fn_801284F8(8, (const char *)&lbl_80559FD0);
+    helper = operatorNew(8, (const char *)&lbl_80559FD0);
     if (helper != 0) {
         *(void **)helper = lbl_8032E46C;
         s32 helperId = loadIdealLineResource((void *)fn_80156248(path, 0x40));
@@ -338,7 +338,7 @@ extern "C" void fn_801564B0(void) {
 
     reader = ((Reader *)(long)fn_8015621C())->open((const char *)base + 0xD8);
     if (reader != 0) {
-        resource = (Config *)fn_801284F8(0x124, (const char *)&lbl_80559FD4);
+        resource = (Config *)operatorNew(0x124, (const char *)&lbl_80559FD4);
         if (resource != 0) {
             resource->vtable = lbl_8032E424;
             resource->entries = (Entry *)((u8 *)resource + 0x10);
@@ -440,7 +440,7 @@ extern "C" void fn_801564B0(void) {
             ((ConfigVtable *)resource)->dispose();
         }
     } else {
-        resource = (Config *)fn_801284F8(8, (const char *)&lbl_80559FD4);
+        resource = (Config *)operatorNew(8, (const char *)&lbl_80559FD4);
         if (resource != 0) {
             resource->vtable = lbl_8032E448;
             TextManager *textManager = (TextManager *)fn_8015621C();
@@ -450,7 +450,7 @@ extern "C" void fn_801564B0(void) {
         }
     }
 
-    wrapper = fn_801284F8(0xC, (const char *)base + 0x1B4);
+    wrapper = operatorNew(0xC, (const char *)base + 0x1B4);
     if (wrapper != 0) {
         *(void **)wrapper = lbl_8032E3F8;
         *(void **)((u8 *)wrapper + 8) = helper;

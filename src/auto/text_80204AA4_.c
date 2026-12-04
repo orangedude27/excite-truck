@@ -4,7 +4,7 @@
 #define M2F(e, t, o) (*(t)((char *)(e) + (o)))
 extern char lbl_8033BBD8[];
 extern void *fn_801E87A8(void);
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern const char lbl_8033BBE4[];
 extern void *getValueFile(const char *);
 extern int fn_80012854(void);
@@ -125,7 +125,7 @@ extern "C" void fn_80204BB8(void)
     DIFFICULTY_READY = 1;
     DIFFICULTY_INFO = 0;
     scene = fn_801E87A8();
-    info = fn_801284F8(INFO_SIZE, DIFFICULTY_TAG);
+    info = operatorNew(INFO_SIZE, DIFFICULTY_TAG);
     if (info == 0) goto done;
     stageIndex = *(int *)scene;
     sceneType = *(int *)((char *)scene + 8);

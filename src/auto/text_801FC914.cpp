@@ -129,7 +129,7 @@ void fn_801FF3AC(void*, float);
     float fabs(float);
     void fn_801FF770(void*);
           void* fn_801FCED8(void*, int);
-    void* fn_801284F8(int, const char*);
+    void* operatorNew(int, const char*);
     void fn_8002F53C(void*, void*, void*, int, int);
     void fn_801FF1C4(void*, int, int);
     void fn_801FF6A4(void*);
@@ -167,7 +167,7 @@ extern "C" void MRModel_SetInstanceTransform(void*, void*);
   #pragma scheduling invalid_target
 /* Allocate and construct an 8-byte HermiteDroneTMH object with its vtable and a zeroed field at +4. */
 extern "C" void fn_801FC9CC(void) {
-    void *object = fn_801284F8(8, (const char *)&lbl_8033B608);
+    void *object = operatorNew(8, (const char *)&lbl_8033B608);
     if (object != 0) {
         *(void **)object = (void *)&lbl_8033B700[0];
         *(int *)((char *)object + 4) = 0;
@@ -178,7 +178,7 @@ extern "C" void fn_801FC9CC(void) {
 extern "C" void* fn_801FE188(void*);
 extern "C" void fn_801FC914(void) {
     /* Allocate a 0x38-byte LinearPathTMH object and install its vtable through fn_801FE188. */
-    void *path = fn_801284F8(0x38, lbl_8033B5D8);
+    void *path = operatorNew(0x38, lbl_8033B5D8);
     if (path != 0) {
         fn_801FE188(path);
     }
@@ -187,7 +187,7 @@ extern "C" void fn_801FC914(void) {
 extern "C" void fn_801FC94C(void) {
     /* Allocate and construct an 8-byte LinearDroneTMH object with its vtable and a zeroed field at +4. */
     void *p;
-    if ((p = fn_801284F8(8, (const char *)&lbl_8033B5E8)) != 0) {
+    if ((p = operatorNew(8, (const char *)&lbl_8033B5E8)) != 0) {
         *(void **)p = (void *)&lbl_8033B730;
         *(int *)((char *)p + 4) = 0;
     }
@@ -197,7 +197,7 @@ extern "C" const char lbl_8033B5F8[];
 extern "C" void fn_801FE550(void *);
 extern "C" void fn_801FC994(void) {
     /* Allocate the 0x98-byte "HermitePathTMH" object and install its vtable through fn_801FE550. */
-    void *path = fn_801284F8(0x98, lbl_8033B5F8);
+    void *path = operatorNew(0x98, lbl_8033B5F8);
     if (path != 0) {
         fn_801FE550(path);
     }
@@ -284,90 +284,102 @@ extern "C" void fn_801FCAE0(void* arg0, void* arg1) {
 
 #pragma push
 #pragma processor 750
-extern "C" void fn_801FCB40(void* arg0, float farg0) {
-    char* a = (char*)arg0;
-    float delta = farg0;
-    int count = *(int*)(a + 0x3C);
-    char* item = *(char**)(a + 4) + (count << 5);
-    float* q = (float*)(a + 0x30);
-    float* q0 = (float*)(item + 0x10);
-    float* q1 = (float*)(item + 0x30);
-    Vec dir;
-    dir.x = q1[0] - q0[0]; dir.y = q1[1] - q0[1]; dir.z = q1[2] - q0[2];
-    float mag = PSVECMag(&dir);
-    float inv = lbl_80563030 / mag;
-    float t = inv * ((float (*)(const void *, const void *))PSQUATMultiply)(a + 0x30, q0);
-    float s = inv * (delta * (q0[6] + t * (q0[7] - q0[6])));
-    Vec pos;
-    pos.x = q[0] + dir.x * s;
-    pos.y = q[1] + dir.y * s;
-    pos.z = q[2] + dir.z * s;
-    
-    Vec d;
-    d.x = q1[0] - pos.x;
-    d.y = q1[1] - pos.y;
-    d.z = q1[2] - pos.z;
-    if (PSVECDotProduct(&dir, &d) <= lbl_80563034) {
-        count = *(int*)(a + 0x3C) + 1;
-        *(int*)(a + 0x3C) = count;
-        char *base = *(char**)(a + 4);
-        int max = *(int*)(base + 0x310);
-        if (count >= max - 1) {
-            fn_801FEA28(arg0);
-            *(int*)(a + 4) = 0;
-            return;
-        }
-        item = base + (count << 5);
-        q0 = q1;
-        q1 = (float*)(item + 0x30);
-        dir.x = q1[0] - q0[0];
-        dir.y = q1[1] - q0[1];
-        dir.z = q1[2] - q0[2];
-        mag = PSVECMag(&dir);
-        inv = lbl_80563030 / mag;
-        float k = inv * PSVECMag(&d);
-        q[0] = q0[0] + dir.x * k;
-        q[1] = q0[1] + dir.y * k;
-        q[2] = q0[2] + dir.z * k;
+extern "C" void fn_801FCB40(void *arg0, float farg0)
+{
+  char *a = (char *) arg0;
+  float delta = farg0;
+  int count = *((int *) (a + 0x3C));
+  char *item = (*((char **) (a + 4))) + (count << 5);
+  float *q = (float *) (a + 0x30);
+  float *q0 = (float *) (item + 0x10);
+  float *q1 = (float *) (item + 0x30);
+  Vec dir;
+  dir.x = q1[0] - q0[0];
+  dir.y = q1[1] - q0[1];
+  dir.z = q1[2] - q0[2];
+  float mag = PSVECMag(&dir);
+  float inv = lbl_80563030 / mag;
+  float t = inv * ((float (*)(const void *, const void *)) PSQUATMultiply)(a + 0x30, q0);
+  float s = inv * (delta * (q0[6] + (t * (q0[7] - q0[6]))));
+  Vec pos;
+  pos.x = q[0] + (dir.x * s);
+  pos.y = q[1] + (dir.y * s);
+  pos.z = q[2] + (dir.z * s);
+  Vec d;
+  d.x = q1[0] - pos.x;
+  d.y = q1[1] - pos.y;
+  d.z = q1[2] - pos.z;
+  if (PSVECDotProduct(&dir, &d) <= lbl_80563034)
+  {
+    count = (*((int *) (a + 0x3C))) + 1;
+    *((int *) (a + 0x3C)) = count;
+    char *base = *((char **) (a + 4));
+    int max = *((int *) (base + 0x310));
+    if (count >= (max - 1))
+    {
+      fn_801FEA28(arg0);
+      *((int *) (a + 4)) = 0;
+      return;
     }
-    else { q[0] = pos.x; q[1] = pos.y; q[2] = pos.z; }
-    count = *(int*)(a + 0x3C) + 2;
-    if (count < *(int*)(*(char**)(a + 4) + 0x310)) {
-        item = *(char**)(a + 4) + (count << 5);
-        float* q2 = (float*)(item + 0x10);
-        Vec v;
-        v.x = q2[0] - q1[0];
-        v.y = q2[1] - q1[1];
-        v.z = q2[2] - q1[2];
-        float t = inv * ((float (*)(const void *, const void *))PSQUATMultiply)(a + 0x30, q0);
-        float* p = (float*)(a + 0xC);
-        Vec up;
-        float uz = q1[5] - q0[5];
-        float uy = q1[4] - q0[4];
-        float ux = q1[3] - q0[3];
-        up.x = q0[3] + t * ux;
-        up.y = q0[4] + t * uy;
-        up.z = q0[5] + t * uz;
-        *(Vec*)p = up;
-        float nz = dir.z + t * (v.z - dir.z);
-        float ny = dir.y + t * (v.y - dir.y);
-        float nx = dir.x + t * (v.x - dir.x);
-        Vec n;
-        n.x = nx;
-        n.y = ny;
-        n.z = nz;
-        *(Vec*)(a + 0x24) = n;
-        PSVECNormalize((Vec*)(a + 0x24), (Vec*)(a + 0x24));
-    } else {
-        float* p = (float*)(a + 0xC);
-        p[0] = q0[3];
-        p[1] = q0[4];
-        p[2] = q0[5];
-        *(float*)(a + 0x24) = dir.x * inv;
-        *(float*)(a + 0x28) = dir.y * inv;
-        *(float*)(a + 0x2C) = dir.z * inv;
-    }
-    PSVECCrossProduct((const Vec*)(a + 0x24), (const Vec*)(a + 0xC), (Vec*)(a + 0x18));
+    item = base + (count << 5);
+    q0 = q1;
+    q1 = (float *) (item + 0x30);
+    dir.z = q1[2] - q0[2];
+    dir.y = ((float *) (item + 0x30))[1] - q0[1];
+    dir.x = ((float *) (item + 0x30))[0] - q0[0];
+    mag = PSVECMag(&dir);
+    inv = lbl_80563030 / mag;
+    float k = inv * PSVECMag(&d);
+    q[0] = q0[0] + (dir.x * k);
+    q[1] = q0[1] + (dir.y * k);
+    q[2] = q0[2] + (dir.z * k);
+  }
+  else
+  {
+    q[0] = pos.x;
+    q[1] = pos.y;
+    q[2] = pos.z;
+  }
+  count = (*((int *) (a + 0x3C))) + 2;
+  if (count < (*((int *) ((*((char **) (a + 4))) + 0x310))))
+  {
+    item = (*((char **) (a + 4))) + (count << 5);
+    float *q2 = (float *) (item + 0x10);
+    Vec v;
+    v.x = q2[0] - q1[0];
+    v.y = q2[1] - q1[1];
+    v.z = q2[2] - q1[2];
+    float t = inv * ((float (*)(const void *, const void *)) PSQUATMultiply)(a + 0x30, q0);
+    float *p = (float *) (a + 0xC);
+    Vec up;
+    float uz = q1[5] - q0[5];
+    float ux = q1[3] - q0[3];
+    float uy = q1[4] - q0[4];
+    up.x = q0[3] + (t * ux);
+    up.y = q0[4] + (t * uy);
+    up.z = q0[5] + (t * uz);
+    *((Vec *) p) = up;
+    float nz = dir.z + (t * (v.z - dir.z));
+    float ny = dir.y + (t * (v.y - dir.y));
+    float nx = dir.x + (t * (v.x - dir.x));
+    Vec n;
+    n.x = nx;
+    n.z = nz;
+    n.y = ny;
+    *((Vec *) (a + 0x24)) = n;
+    PSVECNormalize((Vec *) (a + 0x24), (Vec *) (a + 0x24));
+  }
+  else
+  {
+    float *p = (float *) (a + 0xC);
+    p[0] = q0[3];
+    p[1] = q0[4];
+    p[2] = q0[5];
+    *((float *) (a + 0x24)) = dir.x * inv;
+    *((float *) (a + 0x28)) = dir.y * inv;
+    *((float *) (a + 0x2C)) = dir.z * inv;
+  }
+  PSVECCrossProduct((const Vec *) (a + 0x24), (const Vec *) (a + 0xC), (Vec *) (a + 0x18));
 }
 #pragma pop
 extern "C" void* fn_801FCED8(void* object, int deleteFlag) {
@@ -598,49 +610,61 @@ static inline void MatrixMul801FD5E8(float* dst, const float* left, const float*
 extern "C" void fn_8012F57C(float*, void*, void*, float);
 extern "C" float lbl_80563030;
 #pragma scheduling invalid_target
-extern "C" void fn_801FD320(void* arg0, float t) {
-    float q[4];
-    fn_8012F57C(q, (char*)arg0 + 0x44, (char*)arg0 + 0x54, t);
-    volatile float* pq = q;
-    register float z, y, x2, one, yy, xx, w, x, yz, xw, z2, y2;
-    x = pq[0];
-    y = pq[1];
-    z = pq[2];
-    x2 = x + x;
-    y2 = y + y;
-    w = pq[3];
-    z2 = z + z;
-    xx = x * x2;
-    one = lbl_80563030;
-    yy = y * y2;
-    float zz = z * z2;
-    xw = w * x2;
-    yz = y * z2;
-    float sum0 = yy + zz;
-    float sum1 = xx + zz;
-    float sum2 = xx + yy;
-    float m00 = one - sum0;
-    float m11 = one - sum1;
-    float m22 = one - sum2;
-    float m12 = yz - xw;
-    *(float*)((char*)arg0 + 0xC) = m00;
-    *(float*)((char*)arg0 + 0x1C) = m11;
-    float m21 = yz + xw;
-    float yw = w * y2;
-    float xz = x * z2;
-    float zw = w * z2;
-    float xy = x * y2;
-    float m24 = xz + yw;
-    float m14 = xz - yw;
-    float m18 = xy - zw;
-    float m10 = xy + zw;
-    *(float*)((char*)arg0 + 0x28) = m12;
-    *(float*)((char*)arg0 + 0x24) = m24;
-    *(float*)((char*)arg0 + 0x18) = m18;
-    *(float*)((char*)arg0 + 0x10) = m10;
-    *(float*)((char*)arg0 + 0x14) = m14;
-    *(float*)((char*)arg0 + 0x20) = m21;
-    *(float*)((char*)arg0 + 0x2C) = m22;
+extern "C" void fn_801FD320(void *arg0, float t)
+{
+  float q[4];
+  fn_8012F57C(q, ((char *) arg0) + 0x44, ((char *) arg0) + 0x54, t);
+  volatile float *pq = q;
+  register float z;
+  register float y;
+  register float x2;
+  register float yy;
+  register float xx;
+  register float one;
+  register float z2;
+  register float yz;
+  register float xw;
+  register float y2;
+  register float x;
+  register float w;
+  one = lbl_80563030;
+  x = pq[0];
+  y = pq[1];
+  z = pq[2];
+  x2 = x + x;
+  y2 = y + y;
+  w = pq[3];
+  z2 = z + z;
+  xx = x * x2;
+  yy = y * y2;
+  float zz = z * z2;
+  xw = w * x2;
+  yz = y * z2;
+  float sum0 = yy + zz;
+  float sum1 = xx + zz;
+  float sum2 = xx + yy;
+  float m00 = one - sum0;
+  float m11 = one - sum1;
+  float m22 = one - sum2;
+  float m12 = yz - xw;
+  *((float *) (((char *) arg0) + 0xC)) = m00;
+  *((float *) (((char *) arg0) + 0x1C)) = m11;
+  float m21 = yz + xw;
+  float yw = y2 * w;
+  float xz = x * z2;
+  float m24 = xz + yw;
+  float zw = w * z2;
+  float xy = x * y2;
+  float m14 = xz - yw;
+  float m18 = xy - zw;
+  float m10 = xy + zw;
+  *((float *) (((char *) arg0) + 0x28)) = m12;
+  *((float *) (((char *) arg0) + 0x24)) = m24;
+  *((float *) (((char *) arg0) + 0x18)) = m18;
+  *((float *) (((char *) arg0) + 0x10)) = m10;
+  *((float *) (((char *) arg0) + 0x14)) = m14;
+  *((float *) (((char *) arg0) + 0x20)) = m21;
+  *((float *) (((char *) arg0) + 0x2C)) = m22;
 }
 
 #pragma push
@@ -1091,23 +1115,44 @@ static inline void SwapEndianRecords(unsigned char *b, int count) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling on
-extern "C" void fn_801FE568(void* arg0, unsigned char* p) {
-    unsigned char *records = p + 0x3c;
-    unsigned char a0,a1,a2,a3,a4,a5,a6,a7,a8,a9;
-
-    a0 = p[0x2c]; p[0x2c] = p[0x3b]; p[0x3b] = a0;
-    a1 = p[0x2d]; p[0x2d] = p[0x3a]; p[0x3a] = a1;
-    a2 = p[0x2e]; p[0x2e] = p[0x39]; p[0x39] = a2;
-    a3 = p[0x2f]; p[0x2f] = p[0x38]; p[0x38] = a3;
-    a4 = p[0x30]; p[0x30] = p[0x37]; p[0x37] = a4;
-    a5 = p[0x31]; p[0x31] = p[0x36]; p[0x36] = a5;
-    a6 = p[0x32]; p[0x32] = p[0x35]; p[0x35] = a6;
-    a7 = p[0x33]; p[0x33] = p[0x34]; p[0x34] = a7;
-
-    SwapEndianRecords(records, 0x48);
-
-    a8 = p[0x6fc]; p[0x6fc] = p[0x6ff]; p[0x6ff] = a8;
-    a9 = p[0x6fd]; p[0x6fd] = p[0x6fe]; p[0x6fe] = a9;
+extern "C" void fn_801FE568(void *arg0, unsigned char *p)
+{
+  unsigned char a;
+  unsigned char a_b2;
+    unsigned char __repair_a_2;
+      unsigned char __repair_a3_1;
+          unsigned char __repair_a8_1;
+  a = p[0x2c] & 0xFFFFFFFFu;
+  p[0x2c] = p[0x3b];
+  p[0x3b] = a;
+  a = p[0x2d];
+  p[0x2d] = p[0x3a];
+  p[0x3a] = a;
+  __repair_a_2 = p[0x2e];
+  p[0x2e] = p[0x39];
+  p[0x39] = __repair_a_2;
+  a_b2 = p[0x2f];
+  p[0x2f] = p[0x38];
+  p[0x38] = a_b2;
+  __repair_a3_1 = p[0x30];
+  p[0x30] = p[0x37];
+  p[0x37] = __repair_a3_1;
+  a = p[0x31];
+  p[0x31] = p[0x36];
+  p[0x36] = a;
+  a = p[0x32];
+  p[0x32] = p[0x35];
+  p[0x35] = a;
+  a = p[0x33];
+  p[0x33] = p[0x34];
+  p[0x34] = a;
+  SwapEndianRecords(p + 0x3c, 0x48);
+  a = p[0x6fc];
+  p[0x6fc] = p[0x6ff];
+  p[0x6ff] = a;
+  __repair_a8_1 = p[0x6fd];
+  p[0x6fd] = p[0x6fe];
+  p[0x6fe] = __repair_a8_1;
 }
 #pragma pop
 extern "C" void fn_801FE708(void *container, void *entry) {
@@ -1407,7 +1452,7 @@ extern "C" void fn_801FEEC0(void *slot, int context, int start, int unused) {
     void *obj = *(void **)((char *)slot + 4);
     int end = start + 0x2C;
     if (obj == 0) {
-        obj = fn_801284F8(0x14CC, lbl_8033B86C);
+        obj = operatorNew(0x14CC, lbl_8033B86C);
         if (obj != 0) {
             *(void **)obj = (void *)lbl_8033B880;
             fn_8002F53C((char *)obj + 4, (void *)fn_801FEF80, (void *)fn_801FCA14, 0x40, 0x40);
@@ -1837,7 +1882,7 @@ extern "C" void fn_801FF014(void *arg0, int arg1, int start, int arg3) {
     void *manager = *(void **)((char *)arg0 + 4);
     int end = start + 0x2C;
     if (manager == 0) {
-        manager = fn_801284F8(0x10CC, lbl_8033B86C);
+        manager = operatorNew(0x10CC, lbl_8033B86C);
         if (manager != 0) {
             *(void **)manager = (void *)lbl_8033B898;
             fn_8002F53C((char *)manager + 4, (void *)fn_801FF0D4, (void *)fn_801FCED8, 0x70, 0x20);

@@ -5,7 +5,7 @@
 extern char lbl_8033C258[];
 extern char lbl_8033C268[];
 extern int lbl_8055B548;
-extern void *fn_801284F8(unsigned int, void *);
+extern void *operatorNew(unsigned int, void *);
 extern void *fn_802077A4(void *, int, void *, void *);
 extern void *RoadSnd_createContainer(void *);
 extern float lbl_80563278, lbl_8056327C, lbl_80563280, lbl_80563284, lbl_80563288;
@@ -23,7 +23,7 @@ typedef struct {
 #define kVtable         lbl_8033C258
 #define kSfxName        lbl_8033C268    /* "squeal.sfx" */
 #define kAllocTag       lbl_8055B548    /* "tiresnd" */
-#define allocObject     fn_801284F8
+#define allocObject     operatorNew
 #define createSfx       fn_802077A4
 #define createRoadSound RoadSnd_createContainer
     /* Construct the four-word squeal sound object: record the owning source and

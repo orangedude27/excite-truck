@@ -17,7 +17,7 @@ extern char lbl_8034D808[];                /* "+StrmUnloadBank" */
 extern char lbl_8034D818[];                /* "-StrmUnloadBank" */
 extern s32 fn_80128668(void);              /* free */
 extern s32 OSGetConsoleType(void);
-extern s32 fn_801284F8(s32, void *);       /* allocate from a named heap */
+extern s32 operatorNew(s32, void *);       /* allocate from a named heap */
 extern s32 createNullStrmBank(void);              /* creates the null stream-bank manager */
 extern char strCreatingNullManager[];                /* "StrmBank: creating 'null' manager" */
 extern char strHeapNullStrmBank[];                /* "NullStrmBank" */
@@ -90,7 +90,7 @@ s32 createNullStrmBank(void) {
     void **manager;
     OSGetConsoleType();
     Abend_Log(strCreatingNullManager);
-    manager = (void **)fn_801284F8(4, strHeapNullStrmBank);
+    manager = (void **)operatorNew(4, strHeapNullStrmBank);
     if (manager != 0) {
         *manager = (void *)vtblNullStrmBank;
     }

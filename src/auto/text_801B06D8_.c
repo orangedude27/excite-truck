@@ -6,7 +6,7 @@ typedef s32 M2C_UNK;
 extern void *fn_801B83A0(void);
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 extern void *fn_80156A40(void);
-extern void *fn_801284F8(s32, const char *);
+extern void *operatorNew(s32, const char *);
 extern void *fn_80135DC4(void *, s32, void *);
 extern void *fn_801352B8(void);
 extern char lbl_80335B28[], lbl_80335B3C[];
@@ -924,13 +924,13 @@ extern "C" void fn_801B179C(void *self, s32 index, s32 data) {
     *(s32*)((u8*)self + 0x6C) = index;
     *(s32*)((u8*)self + 8) = size;
     obj = fn_80156A40();
-    first = fn_801284F8(0x68, lbl_80335B28);
+    first = operatorNew(0x68, lbl_80335B28);
     if (first != 0) {
         value = ((Manager *)obj)->getFirst(index);
         first = fn_80135DC4(first, 1, value);
     }
     *(void**)((u8*)self + 0x58) = first;
-    second = fn_801284F8(0x34, lbl_80335B3C);
+    second = operatorNew(0x34, lbl_80335B3C);
     if (second != 0) second = fn_801352B8();
     *(void**)((u8*)self + 0x3C) = second;
     *(void**)((u8*)second + 0x30) = *(void**)((u8*)self + 0x58);
@@ -1057,7 +1057,7 @@ extern "C" void fn_801B196C(s32 arg0, s32 arg1) {
 #pragma dont_inline reset
 
 extern void *fn_80156A40(void);
-extern void *fn_801284F8(s32, const char *);
+extern void *operatorNew(s32, const char *);
 extern void *fn_80135DC4(void *, s32, void *);
 extern void *fn_801352B8(void);
 extern char lbl_80335B28[], lbl_80335B3C[];

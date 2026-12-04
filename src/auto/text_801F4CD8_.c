@@ -52,7 +52,7 @@ extern void *lbl_8055EC20;
 extern char lbl_8033ACE8[32];
 __declspec(section ".data") extern float lbl_80558DC4;
 extern void fn_801E8C84(float *);
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern char lbl_8033AC68[];
 extern char *lbl_8033AC9C[5];
 extern char lbl_8033AD08[];
@@ -82,19 +82,19 @@ void fn_801F4CD8(void) {
     char *poolData = lbl_8033AC68;
     void *allocated;
 
-    allocated = fn_801284F8(0x904, poolData + 0x48);
+    allocated = operatorNew(0x904, poolData + 0x48);
     if (allocated != 0) {
         allocated = fn_801F69C8(allocated);
     }
     lbl_8055EC10 = allocated;
 
-    allocated = fn_801284F8(0x2A4, poolData + 0x5C);
+    allocated = operatorNew(0x2A4, poolData + 0x5C);
     if (allocated != 0) {
         allocated = fn_801F6D20(allocated);
     }
     lbl_8055EC14 = allocated;
 
-    allocated = fn_801284F8(0x124, poolData + 0x70);
+    allocated = operatorNew(0x124, poolData + 0x70);
     if (allocated != 0) {
         allocated = fn_801F7090(allocated);
     }
@@ -136,7 +136,7 @@ void fn_801F4DD4(void *arg0, void *arg1) {
     addManualFabric(lbl_8055EC18, temp_r3, arg1);
 }
 #pragma scheduling on
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern char lbl_8033AC68[];
 extern char *lbl_8033AC9C[5];
 extern char lbl_8033AD08[];
@@ -690,6 +690,7 @@ void fn_801F596C(void) {
 
 #pragma push
 #pragma processor 750
+#pragma use_lmw_stmw off
 void fn_801F5970(void *arg0, void *arg1) {
     char *self = arg0;
     Vertex_801F4F9C *quad = arg1;
@@ -732,7 +733,6 @@ void fn_801F5970(void *arg0, void *arg1) {
         }
     }
 }
-#pragma pop
 extern float PSQUATMultiply(void *, void *);
 extern double fn_8002F208(float);
 extern void fn_801F5970(void *, void *);
@@ -1120,37 +1120,53 @@ extern float fn_80287BC8(float, float);
 extern float lbl_80562FE4;
 #pragma push
 #pragma processor 750
-void fn_801F6778(float *out, int count, float *angles, float offset, float scale) {
-    float buf[4];
-    float d1, m, d0, d2, a1, a0, a2;
-    float f4, f31, f30, f29, f28, f27, f26, f6;
-    int i;
-    buf[0] = lbl_80562FE4;
-    fn_801E8CB8(&buf[1], &buf[0]);
-    d1 = buf[2];
-    m = buf[0];
-    f6 = m * scale;
-    d0 = buf[1];
-    d2 = buf[3];
-    a0 = angles[0];
-    f4 = d1 * f6;
-    a2 = angles[2];
-    f31 = d0 * f6;
-    a1 = angles[1];
-    f29 = d2 * f6;
-    f30 = f4 - offset;
-    buf[0] = f6;
-    f28 = a0 * f6;
-    f27 = a1 * f6;
-    f26 = a2 * f6;
-    i = 0;
-    while (i < count) {
-        out[0] = f31 + fn_80287BC8(-f28, f28);
-        out[1] = f30 + fn_80287BC8(-f27, f27);
-        out[2] = f29 + fn_80287BC8(-f26, f26);
-        i++;
-        out += 3;
-    }
+void fn_801F6778(float *out, int count, float *angles, float offset, float scale)
+{
+  float buf[4];
+  float d1;
+  float m;
+  float d2;
+  float a0;
+  float a1;
+  float a2;
+  float f4;
+  float f31;
+  float d0;
+  float f30;
+  float f29;
+  float f28;
+  float f27;
+  float f26;
+  float f6;
+  int i;
+  buf[0] = lbl_80562FE4;
+  fn_801E8CB8(&buf[1], &buf[0]);
+  d1 = buf[2];
+  m = buf[0];
+  f6 = m * scale;
+  d0 = buf[1];
+  d2 = buf[3];
+  a0 = angles[0];
+  f4 = d1 * f6;
+  a2 = angles[2];
+  f31 = d0 * f6;
+  a1 = angles[1];
+  f29 = d2 * f6;
+  f30 = f4 - offset;
+  buf[0] = f6;
+  f28 = a0 * f6;
+  f27 = a1 * f6;
+  f26 = a2 * f6;
+  i = 0;
+  while (i < count)
+  {
+    out[0] = f31 + fn_80287BC8(-f28, f28);
+    out[1] = f30 + fn_80287BC8(-f27, f27);
+    out[2] = f29 + fn_80287BC8(-f26, f26);
+    i++;
+    out += 3;
+  }
+
 }
 #pragma push
 #pragma processor 750
@@ -1748,9 +1764,9 @@ extern char lbl_8033AF08[];
 #pragma use_lmw_stmw off
 void fn_801F75A4(void *arg0, void *arg1, void *arg2, int arg3) {
     char *data = lbl_8033AC68;
-    void *sp8[0x1A];
     void *temp_r30;
     void *temp_r29;
+    void *sp8[0x1A];
     void **allocated;
     register void * volatile copy4;
 
@@ -1765,7 +1781,7 @@ void fn_801F75A4(void *arg0, void *arg1, void *arg2, int arg3) {
         ((void (*)(void *, void *, void *, void *, int))fn_801F6C04)(
             lbl_8055EC10, sp8, temp_r29, temp_r30, arg3);
         if (arg2 != 0 && lbl_8055EC1C == 0) {
-            allocated = (void **)fn_801284F8(4, data + 0x240);
+            allocated = (void **)operatorNew(4, data + 0x240);
             copy4 = allocated;
             if (allocated != 0) {
                 *allocated = lbl_8033AF20;
@@ -1776,7 +1792,7 @@ void fn_801F75A4(void *arg0, void *arg1, void *arg2, int arg3) {
     } else {
         fn_801F6F3C(lbl_8055EC14, (int)sp8, (int)temp_r29, temp_r30, arg3);
         if (arg2 != 0 && lbl_8055EC20 == 0) {
-            allocated = (void **)fn_801284F8(4, data + 0x254);
+            allocated = (void **)operatorNew(4, data + 0x254);
             copy4 = allocated;
             if (allocated != 0) {
                 *allocated = lbl_8033AF08;
@@ -1789,34 +1805,118 @@ void fn_801F75A4(void *arg0, void *arg1, void *arg2, int arg3) {
 #pragma pop
 
 #pragma use_lmw_stmw off
-void fn_801F76F8(void *arg0, unsigned char *p) {
-    register unsigned char *q = p + 0x3c;
-    unsigned int b0, b1, b2, b3, b4, b5, b6, b7;
-    unsigned int a0, a1, a2, a3, a4, a5, a6, a7;
-    int i;
-    unsigned char c0, d0, c1, d1, c2, d2;
-    a0=p[0x2c]; b0=p[0x3b]; a1=p[0x2d]; b1=p[0x3a];
-    a2=p[0x2e]; b2=p[0x39]; a3=p[0x2f]; b3=p[0x38];
-    a4=p[0x30]; b4=p[0x37]; a5=p[0x31]; b5=p[0x36];
-    a6=p[0x32]; b6=p[0x35]; a7=p[0x33]; b7=p[0x34];
-    p[0x2c]=(unsigned char)b0; p[0x3b]=(unsigned char)a0; p[0x2d]=(unsigned char)b1; p[0x3a]=(unsigned char)a1;
-    p[0x2e]=(unsigned char)b2; p[0x39]=(unsigned char)a2; p[0x2f]=(unsigned char)b3; p[0x38]=(unsigned char)a3;
-    p[0x30]=(unsigned char)b4; p[0x37]=(unsigned char)a4; p[0x31]=(unsigned char)b5; p[0x36]=(unsigned char)a5;
-    p[0x32]=(unsigned char)b6; p[0x35]=(unsigned char)a6; p[0x33]=(unsigned char)b7; p[0x34]=(unsigned char)a7;
-    for (i = 0; i < 3; i++, q += 0x18) {
-        c0=q[0]; q[0]=q[3]; q[3]=c0; c1=q[1]; q[1]=q[2]; q[2]=c1;
-        c2=q[4]; q[4]=q[7]; q[7]=c2; d0=q[5]; q[5]=q[6]; q[6]=d0;
-        d1=q[8]; q[8]=q[0xb]; q[0xb]=d1; d2=q[9]; q[9]=q[0xa]; q[0xa]=d2;
-        c0=q[0xc]; q[0xc]=q[0xf]; q[0xf]=c0; c1=q[0xd]; q[0xd]=q[0xe]; q[0xe]=c1;
-        c2=q[0x10]; q[0x10]=q[0x13]; q[0x13]=c2; d0=q[0x11]; q[0x11]=q[0x12]; q[0x12]=d0;
-        d1=q[0x14]; q[0x14]=q[0x17]; q[0x17]=d1; d2=q[0x15]; q[0x15]=q[0x16]; q[0x16]=d2;
-    }
-    a0=p[0x84]; b0=p[0x8f]; a1=p[0x85]; b1=p[0x8e];
-    a2=p[0x86]; b2=p[0x8d]; a3=p[0x87]; b3=p[0x8c];
-    a4=p[0x88]; b4=p[0x8b]; a5=p[0x89]; b7=p[0x8a];
-    p[0x84]=(unsigned char)b0; p[0x8f]=(unsigned char)a0; p[0x85]=(unsigned char)b1; p[0x8e]=(unsigned char)a1;
-    p[0x86]=(unsigned char)b2; p[0x8d]=(unsigned char)a2; p[0x87]=(unsigned char)b3; p[0x8c]=(unsigned char)a3;
-    p[0x88]=(unsigned char)b4; p[0x8b]=(unsigned char)a4; p[0x89]=(unsigned char)b7; p[0x8a]=(unsigned char)a5;
+void fn_801F76F8(void *arg0, unsigned char *p)
+{
+  register unsigned char *q = p + 0x3c;
+  unsigned int b0;
+  unsigned int b1;
+  unsigned int b2;
+  unsigned int b3;
+  unsigned int b4;
+  unsigned int b5;
+  unsigned int b6;
+  unsigned int a0;
+  unsigned int b7;
+  unsigned int a1;
+  unsigned int a2;
+  unsigned int a3;
+  unsigned int a4;
+  unsigned int a6;
+  unsigned int a7;
+  int i;
+  unsigned char c0;
+  unsigned char d0;
+  unsigned char c1;
+  unsigned int a5;
+  unsigned char d1;
+  unsigned char c2;
+  unsigned char d2;
+  if (a2 != 0U)
+  {
+    a0 = p[0x2c];
+    b0 = p[0x3b];
+    a1 = p[0x2d];
+    b1 = p[0x3a];
+    a2 = p[0x2e];
+    b2 = p[0x39];
+    a3 = p[0x2f];
+    b3 = p[0x38];
+    a4 = p[0x30];
+    b4 = p[0x37];
+    a5 = p[0x31];
+    b5 = p[0x36];
+    a6 = p[0x32];
+    b6 = p[0x35];
+    a7 = p[0x33];
+    b7 = p[0x34];
+    p[0x2c] = (unsigned char) b0;
+    p[0x3b] = (unsigned char) a0;
+    p[0x2d] = (unsigned char) b1;
+    p[0x3a] = (unsigned char) a1;
+    p[0x2e] = (unsigned char) b2;
+    p[0x39] = (unsigned char) a2;
+    p[0x2f] = (unsigned char) b3;
+    p[0x38] = (unsigned char) a3;
+    p[0x30] = (unsigned char) b4;
+    p[0x37] = (unsigned char) a4;
+    p[0x31] = (unsigned char) b5;
+    p[0x36] = (unsigned char) a5;
+    p[0x32] = (unsigned char) b6;
+    p[0x35] = (unsigned char) a6;
+    p[0x33] = (unsigned char) b7;
+    p[0x34] = (unsigned char) a7;
+  }
+  else
+  {
+    a0 = p[0x2c];
+    b0 = p[0x3b];
+    a1 = p[0x2d];
+    b1 = p[0x3a];
+    a2 = p[0x2e];
+    b2 = p[0x39];
+    a3 = p[0x2f];
+    b3 = p[0x38];
+    a4 = p[0x30];
+    b4 = p[0x37];
+    a5 = p[0x31];
+    b5 = p[0x36];
+    a6 = p[0x32];
+    b6 = p[0x35];
+    a7 = p[0x33];
+    b7 = p[0x34];
+    p[0x2c] = (unsigned char) b0;
+    p[0x3b] = (unsigned char) a0;
+    p[0x2d] = (unsigned char) b1;
+    p[0x3a] = (unsigned char) a1;
+    p[0x2e] = (unsigned char) b2;
+    p[0x39] = (unsigned char) a2;
+    p[0x2f] = (unsigned char) b3;
+    p[0x38] = (unsigned char) a3;
+    p[0x30] = (unsigned char) b4;
+    p[0x37] = (unsigned char) a4;
+    p[0x31] = (unsigned char) b5;
+    p[0x36] = (unsigned char) a5;
+    p[0x32] = (unsigned char) b6;
+    p[0x35] = (unsigned char) a6;
+    p[0x33] = (unsigned char) b7;
+    p[0x34] = (unsigned char) a7;
+  }
+  for (i = 0; i < 3; i++, q += 0x18)
+  {
+    c0 = q[0]; q[0] = q[3]; q[3] = c0; c1 = q[1]; q[1] = q[2]; q[2] = c1;
+    c2 = q[4]; q[4] = q[7]; q[7] = c2; d0 = q[5]; q[5] = q[6]; q[6] = d0;
+    d1 = q[8]; q[8] = q[0xb]; q[0xb] = d1; d2 = q[9]; q[9] = q[0xa]; q[0xa] = d2;
+    c0 = q[0xc]; q[0xc] = q[0xf]; q[0xf] = c0; c1 = q[0xd]; q[0xd] = q[0xe]; q[0xe] = c1;
+    c2 = q[0x10]; q[0x10] = q[0x13]; q[0x13] = c2; d0 = q[0x11]; q[0x11] = q[0x12]; q[0x12] = d0;
+    d1 = q[0x14]; q[0x14] = q[0x17]; q[0x17] = d1; d2 = q[0x15]; q[0x15] = q[0x16]; q[0x16] = d2;
+  }
+
+  a0 = p[0x84]; b0 = p[0x8f]; a1 = p[0x85]; b1 = p[0x8e];
+  a2 = p[0x86]; b2 = p[0x8d]; a3 = p[0x87]; b3 = p[0x8c];
+  a4 = p[0x88]; b4 = p[0x8b]; a5 = p[0x89]; b7 = p[0x8a];
+  p[0x84] = (unsigned char) b0; p[0x8f] = (unsigned char) a0; p[0x85] = (unsigned char) b1; p[0x8e] = (unsigned char) a1;
+  p[0x86] = (unsigned char) b2; p[0x8d] = (unsigned char) a2; p[0x87] = (unsigned char) b3; p[0x8c] = (unsigned char) a3;
+  p[0x88] = (unsigned char) b4; p[0x8b] = (unsigned char) a4; p[0x89] = (unsigned char) b7; p[0x8a] = (unsigned char) a5;
 }
 #pragma use_lmw_stmw on
 /* No-op stub. */
@@ -1835,7 +1935,7 @@ extern const char lbl_8033AECC[];
 extern const char lbl_8033AED8[];
 #pragma scheduling invalid_target
 void *fn_801F78F0(void) {
-    void **object = fn_801284F8(4, (void *)lbl_8033AECC);
+    void **object = operatorNew(4, (void *)lbl_8033AECC);
     /* Allocate a FabricTMH instance and point it at its vtable. */
     if (object != 0) {
         *object = (void *)lbl_8033AED8;

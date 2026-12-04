@@ -21,7 +21,7 @@ extern void *memcpy(void *, const void *, unsigned long);
 extern f32 fn_80287BC8(f32, f32);
 extern f32 lbl_80564944, lbl_80564948, lbl_80564950;
 extern void *fn_80131810(void *);
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern int fn_801345D8(char *, int, const char *, ...);
 extern int fn_802C6FC0(int, int, int);
 extern void fn_801E9DC4(void *);
@@ -93,7 +93,7 @@ extern "C" void fn_802A81F0(void) {
         if (stricmp(obj->name(), lbl_8055CC38) == 0) {
             tbl = (int *)lbl_804BD6C4[0];
             off = lbl_804BD6C4[1]++ << 2;
-            entry = (char *)fn_801284F8(0x578, lbl_8055CC38);
+            entry = (char *)operatorNew(0x578, lbl_8055CC38);
             if (entry) {
                 *(char **)(entry + 0x28) = entry + 0x34;
                 *(int *)(entry + 0x30) = 4;

@@ -5,7 +5,7 @@ extern char lbl_8034AE40[];
 extern int lbl_8055FAFC;
 extern void *lbl_8055FB00;
 extern float lbl_80564DA8;
-extern void *fn_801284F8(int, const char *);
+extern void *operatorNew(int, const char *);
 extern int fn_802CB128(int, int, int, int);
 extern char lbl_8055CF84[4];
 extern int fn_801E85A4(void);
@@ -490,9 +490,9 @@ extern "C" int fn_802BF6AC(void) {
         virtual int f1();
         virtual int f2();
     };
-    extern void *fn_801284F8(int, const char *);
+    extern void *operatorNew(int, const char *);
     extern const char lbl_8034AD90[];
-    Dummy *obj = (Dummy *)fn_801284F8(0x18, lbl_8034AD90);
+    Dummy *obj = (Dummy *)operatorNew(0x18, lbl_8034AD90);
     if (obj != 0) {
         obj = (Dummy *)initWaterEnvMap(obj);
     }
@@ -507,7 +507,7 @@ extern "C" int fn_802BF6AC(void) {
 #pragma dont_inline reset
 #pragma scheduling on
 #pragma cplusplus reset
-extern void *fn_801284F8(int, const char*);
+extern void *operatorNew(int, const char*);
 extern const char lbl_8034AD90[];
 extern void* lbl_804C07F0[];
 extern float lbl_80564DA8, lbl_80564DB0, lbl_8055FAE0;
@@ -590,7 +590,7 @@ void *initWaterEnvMap(void *self) {
         ((struct WaterEnvMap *)self)->envModel = -1;
     }
     if (sEnvFacesRef == 0) {
-        table = (char *)fn_801284F8(0x1B8, lbl_8055CF84); /* "skybox" heap */
+        table = (char *)operatorNew(0x1B8, lbl_8055CF84); /* "skybox" heap */
         if (table != 0) {
             sunPath = fileNames + 0x11C; /* "env_sun.tex" */
             if (fn_8012C33C(sunPath) != 0) {
@@ -913,7 +913,7 @@ void fn_802C00A0(void) {
      * float*), but this build leaves the value untouched. */
 }
 
-extern void *fn_801284F8(int, const char *);
+extern void *operatorNew(int, const char *);
 extern void *fn_802C0138(void *);
 extern char lbl_8034ADC8[];
 #pragma cplusplus on
@@ -926,10 +926,10 @@ extern "C" int fn_802C00A4(void) {
         virtual void fn_0x8();
         virtual int GetState();
     };
-    extern void *fn_801284F8(int, const char *);
+    extern void *operatorNew(int, const char *);
     extern void *fn_802C0138(void *);
     extern char lbl_8034ADC8[];
-    WaterQuad *obj = (WaterQuad *)fn_801284F8(0x2c60, lbl_8034ADC8);
+    WaterQuad *obj = (WaterQuad *)operatorNew(0x2c60, lbl_8034ADC8);
     if (obj != 0) {
         obj = (WaterQuad *)fn_802C0138(obj);
     }

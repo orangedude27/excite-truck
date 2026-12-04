@@ -79,7 +79,7 @@ extern void fn_802DC138(int,int,void*,int), fn_802DC280(int,int,void*,int);
 int fn_8012C33C(void);
 extern double cos(double);
 extern double sin(double);
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern void fn_8012850C(int, void *);
 extern void *fn_8002F37C(void *, void *, int, int, int);
 extern void fn_802BAE30(void *);
@@ -198,7 +198,7 @@ void *fn_802B8EF0(int slot, void *source) {
     void **items;
     if (entry == 0) {
         name = (char *)&lbl_8055CEC8;
-        entry = (struct Entry *)fn_801284F8(0x10, (void *)&lbl_8055CECC);
+        entry = (struct Entry *)operatorNew(0x10, (void *)&lbl_8055CECC);
         if (entry) {
             entry->name = name;
             data = *(void * volatile *)((char *)source + 8);
@@ -402,7 +402,7 @@ void fn_802B9108(short arg0) {
     gridCount = (0x400 / (denom = arg0 * 2)) * (0x400 / denom);
     frame.gridCount = gridCount;
     frame.grid = ((void *(*)(void *, void *, int, int, int))fn_8002F37C)(((void *(*)(int, void *))fn_8012850C)(gridCount * 8 + 0x10, lbl_8055CF00), fn_802B9B40, 0, 8, gridCount);
-    mgr = fn_801284F8(0x14, lbl_8034AA84);
+    mgr = operatorNew(0x14, lbl_8034AA84);
     if (mgr) {
         recs = ((void *(*)(void *, void *, int, int, int))fn_8002F37C)(((void *(*)(int, void *))fn_8012850C)((cnt = (gridCount * 6) / 4) * 0x10 + 0x10, &lbl_8055CEF0), fn_802B9B2C, (int)fn_802B9AD4, 0x10, cnt);
         ((void **)mgr)[1] = recs;
@@ -785,7 +785,7 @@ void fn_802B9B68(void) {
     fn_802B8AE0(base + 0xC, &lbl_8055FA6C);
     fn_802B8AE0(base + 0x18, &lbl_8055FA70);
     memset(lbl_804C0088, 0, 0x10);
-    manager = fn_801284F8(0x14, base + 0x24);
+    manager = operatorNew(0x14, base + 0x24);
     if (manager != 0) {
         memory = ((void *(*)(int, void *))fn_8012850C)(0x5010, &lbl_8055CEF0);
         manager->records = ((void *(*)(void *, void (*)(void *),
@@ -1203,7 +1203,7 @@ extern "C" void fn_802BA348(void) {
             } while (p != 0);
         }
     }
-    entry = fn_801284F8(0x10, lbl_8034A9E4);
+    entry = operatorNew(0x10, lbl_8034A9E4);
     if (entry != 0) {
         buffer = ((void *(*)(int, void *))fn_8012850C)(total * 0x54 + 0x10, lbl_8034A9E4);
         items = fn_8002F37C(buffer, (void *)fn_802BA560, 0, 0x54, total);
@@ -1313,7 +1313,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     count=*(int *)((char *)&lbl_804BFFF4+4);
     items=*(int ***)&lbl_804BFFF4;
     *(int *)((char *)&lbl_804BFFF4+4)=count+1;
-    entry=(int *)fn_801284F8(0x10,&lbl_8055CECC);
+    entry=(int *)operatorNew(0x10,&lbl_8055CECC);
     if(entry) {
         entry[0]=(int)name;
         if ((signed char)*name) state=fn_802B110C((void *)fn_802B8E50,name);
@@ -1497,7 +1497,7 @@ cond:
     count=*(int *)((char *)&lbl_804BFFF4+4);
     items=*(int ***)&lbl_804BFFF4;
     *(int *)((char *)&lbl_804BFFF4+4)=count+1;
-    entry=(int *)fn_801284F8(0x10,&lbl_8055CECC);
+    entry=(int *)operatorNew(0x10,&lbl_8055CECC);
     if(entry) {
         entry[0]=(int)name;
         if ((signed char)*name) state=fn_802B110C((void *)fn_802B8E50,name);
@@ -1550,7 +1550,7 @@ float fn_802BAD90(float degrees) {
 extern "C" void fn_802BAE30(void *);
 /* Allocates and initializes a pool of 0x44-byte entries (count arg0), storing the pool pointer in lbl_8055FA7C. */
 extern "C" void fn_802BAD9C(s32 arg0) {
-    void *pool = fn_801284F8(0x10, lbl_8034A9F4);
+    void *pool = operatorNew(0x10, lbl_8034A9F4);
     if (pool != 0) {
         void *buffer = ((void *(*)(int, void *))fn_8012850C)(arg0 * 0x44 + 0x10, lbl_8034A9F4);
         void *items = fn_8002F37C(buffer, fn_802BAE30, 0, 0x44, arg0);
@@ -1604,7 +1604,7 @@ void fn_802BAE50(void) {
         total += (0x400 / (passSize * 2)) * (0x400 / (passSize * 2)) * 5;
     }
     allocationName = (char *)&lbl_8034AA10;
-    table = fn_801284F8(0x10, allocationName);
+    table = operatorNew(0x10, allocationName);
     if (table != 0) {
         items = ((void *(*)(int, void *))fn_8012850C)(total * 4, &lbl_8055CEF0);
         ((void **)table)[0] = items;

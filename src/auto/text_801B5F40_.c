@@ -45,7 +45,7 @@ void __AXPushCallbackStack(void *arg0) {
 
 extern void *fn_8012850C(s32, void *);
 extern s32 fn_8002F37C(void *, void *, s32, s32, s32);
-extern void *fn_801284F8(s32, void *);
+extern void *operatorNew(s32, void *);
 extern void NWC24Data_Init_801B6098(s32 *);
 extern void fn_801B608C(s32 *);
 extern s32 lbl_8055A8D0;
@@ -65,7 +65,7 @@ void fn_801B5FA0(void) {
     lbl_8055E70C = fn_8002F37C(memory, (void *)fn_801B608C, 0, 4, 0x2710);
     count = 0;
     lbl_8055E710 = 0;
-    node = fn_801284F8(4, lbl_80335EE0 + 0x34);
+    node = operatorNew(4, lbl_80335EE0 + 0x34);
     if (node != 0) {
         *(s32 *)node = count;
     }

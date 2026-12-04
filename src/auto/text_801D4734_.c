@@ -913,7 +913,7 @@ extern "C" void fn_801D5520(char *arg0) {
     struct Manager { virtual void v0(); virtual void *get(int); };
     struct Node { virtual const char *name(); };
     struct Releasable { virtual void release(int); };
-    extern void *fn_80131810(void); extern void releaseValueFile(void *); extern void *fn_801D4B34(void *); extern int ActionSequence_load(void *,void *); extern void *fn_801284F8(int,void *); extern void Abend_Log(const char *, const char *); extern int stricmp(const char *,const char *); extern char lbl_80338460; extern int lbl_804423A4[];
+    extern void *fn_80131810(void); extern void releaseValueFile(void *); extern void *fn_801D4B34(void *); extern int ActionSequence_load(void *,void *); extern void *operatorNew(int,void *); extern void Abend_Log(const char *, const char *); extern int stricmp(const char *,const char *); extern char lbl_80338460; extern int lbl_804423A4[];
     char *base=(char *)&lbl_80338460;
     void *obj;
     Manager *manager=(Manager *)fn_80131810();
@@ -926,7 +926,7 @@ extern "C" void fn_801D5520(char *arg0) {
 body:
     name=node->name();
     if(stricmp(name,base+0x150)==0) {
-        obj=fn_801284F8(0x13c,base+0x160);
+        obj=operatorNew(0x13c,base+0x160);
         if(obj) obj=fn_801D4B34(obj);
         if(ActionSequence_load(obj,node)) {
             int n=lbl_804423A4[1];
@@ -2467,7 +2467,7 @@ void fn_801D72D0(void *self) {
     *(unsigned char *)((char *)self + 0x34) = 0;
 }
 
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern void initObstacleASE(void *);
 extern int stricmp(const char *, const char *);
 extern char lbl_80338A40[];
@@ -2550,7 +2550,7 @@ extern "C" void *createASEElement(void *requestObject) {
     register void *object;
 
     if (stricmp(typeName, type_obstacle) == 0) {
-        object = fn_801284F8(0x17C, alloc_Obstacle_ASE);
+        object = operatorNew(0x17C, alloc_Obstacle_ASE);
         if (object != 0) {
             object = ((void *(*)(void *))initObstacleASE)(object); /* Obstacle_ASE ctor */
         }
@@ -2558,7 +2558,7 @@ extern "C" void *createASEElement(void *requestObject) {
         goto done;
     }
     if (stricmp(typeName, type_world_morph) == 0) {
-        object = fn_801284F8(0x2C, alloc_WorldMorph_ASE);
+        object = operatorNew(0x2C, alloc_WorldMorph_ASE);
         if (object != 0) {
             ((WorldMorph_ASE *)object)->vtable = vtable_WorldMorph_ASE;
             ((WorldMorph_ASE *)object)->value = 0;
@@ -2567,7 +2567,7 @@ extern "C" void *createASEElement(void *requestObject) {
         goto done;
     }
     if (stricmp(typeName, type_phys_path) == 0) {
-        object = fn_801284F8(0x44, alloc_PhysPath_ASE);
+        object = operatorNew(0x44, alloc_PhysPath_ASE);
         if (object != 0) {
             ((PhysPath_ASE *)object)->vtable = vtable_PhysPath_ASE;
             ((PhysPath_ASE *)object)->value = 0;
@@ -2576,7 +2576,7 @@ extern "C" void *createASEElement(void *requestObject) {
         goto done;
     }
     if (stricmp(typeName, type_camera_shake) == 0) {
-        object = fn_801284F8(0x20, alloc_CameraShake_ASE);
+        object = operatorNew(0x20, alloc_CameraShake_ASE);
         if (object != 0) {
             object = ((void *(*)(void *))initCameraShakeASE)(object); /* CameraShake_ASE ctor */
         }
@@ -2584,7 +2584,7 @@ extern "C" void *createASEElement(void *requestObject) {
         goto done;
     }
     if (stricmp(typeName, type_track_effect) == 0) {
-        object = fn_801284F8(0x34, alloc_TrackEffect_ASE);
+        object = operatorNew(0x34, alloc_TrackEffect_ASE);
         if (object != 0) {
             object = ((void *(*)(void *))initTrackEffectASE)(object); /* TrackEffect_ASE ctor */
         }
@@ -2592,7 +2592,7 @@ extern "C" void *createASEElement(void *requestObject) {
         goto done;
     }
     if (stricmp(typeName, type_sound_effect) == 0) {
-        object = fn_801284F8(0x34, alloc_SoundEffect_ASE);
+        object = operatorNew(0x34, alloc_SoundEffect_ASE);
         if (object != 0) {
             object = ((void *(*)(void *))initSoundEffectASE)(object); /* SoundEffect_ASE ctor */
         }
@@ -2600,7 +2600,7 @@ extern "C" void *createASEElement(void *requestObject) {
         goto done;
     }
     if (stricmp(typeName, type_text) == 0) {
-        object = fn_801284F8(0x8C, alloc_Text_ASE);
+        object = operatorNew(0x8C, alloc_Text_ASE);
         if (object != 0) {
             object = ((void *(*)(void *))initTextASE)(object); /* Text_ASE ctor */
         }
@@ -2608,7 +2608,7 @@ extern "C" void *createASEElement(void *requestObject) {
         goto done;
     }
     if (stricmp(typeName, type_surfchange) == 0) {
-        object = fn_801284F8(0x1B0, alloc_SurfChange_ASE);
+        object = operatorNew(0x1B0, alloc_SurfChange_ASE);
         if (object != 0) {
             *(void **)object = vtable_SurfChange_ASE;
             *(void **)((char *)object + 4) = (char *)vtable_SurfChange_ASE + 0x38; /* 2nd base */
@@ -2620,7 +2620,7 @@ extern "C" void *createASEElement(void *requestObject) {
         goto done;
     }
     if (stricmp(typeName, type_embedded_effect) == 0) {
-        object = fn_801284F8(0x18, alloc_EmbeddedEffect_ASE);
+        object = operatorNew(0x18, alloc_EmbeddedEffect_ASE);
         if (object != 0) {
             *(void **)object = vtable_EmbeddedEffect_ASE;
             *(int *)((char *)object + 4) = 0;
@@ -2629,7 +2629,7 @@ extern "C" void *createASEElement(void *requestObject) {
         goto done;
     }
     if (stricmp(typeName, type_ring_set) == 0) {
-        object = fn_801284F8(0x3C, alloc_RingMaster_ASE);
+        object = operatorNew(0x3C, alloc_RingMaster_ASE);
         if (object != 0) {
             object = ((void *(*)(void *))initRingMasterASE)(object); /* RingMaster_ASE ctor */
         }
@@ -2637,7 +2637,7 @@ extern "C" void *createASEElement(void *requestObject) {
         goto done;
     }
     if (stricmp(typeName, type_trigger) == 0) {
-        object = fn_801284F8(0x24, alloc_Trigger_ASE);
+        object = operatorNew(0x24, alloc_Trigger_ASE);
         if (object != 0) {
             *(void **)object = vtable_Trigger_ASE;
             *(int *)((char *)object + 4) = 0;
@@ -2646,7 +2646,7 @@ extern "C" void *createASEElement(void *requestObject) {
         goto done;
     }
     if (stricmp(typeName, type_lightning) == 0) {
-        object = fn_801284F8(0x1C, alloc_Lightning_ASE);
+        object = operatorNew(0x1C, alloc_Lightning_ASE);
         if (object != 0) {
             *(int *)((char *)object + 4) = 0;
             *(void **)object = vtable_Lightning_ASE;

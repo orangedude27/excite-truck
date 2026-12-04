@@ -31,7 +31,7 @@ extern float lbl_8055E3C8;
 extern void fn_80179EE8(void *, unsigned int);
 extern void fn_80128668(void *);
 extern void *fn_801792F8(void);
-extern void *fn_801284F8(int, ...);
+extern void *operatorNew(int, ...);
 extern int lbl_8055E5E4;
 extern int lbl_8055E5EC;
 extern int lbl_8055E5F0;
@@ -57,7 +57,7 @@ void *fn_801A9660(void) {
 
     switch (modeIndex) {
     case 6:
-        object = ((void *(*)(int, const char *))fn_801284F8)(0x258, lbl_80335528);
+        object = ((void *(*)(int, const char *))operatorNew)(0x258, lbl_80335528);
         if (object != 0)
             return fn_801AC330(object);
         return object;
@@ -74,7 +74,7 @@ void *fn_801A9660(void) {
         Abend_Panic(lbl_80335538);
         return 0;
     default:
-        object = ((void *(*)(int, int *))fn_801284F8)(0x23c, &lbl_8055A858);
+        object = ((void *(*)(int, int *))operatorNew)(0x23c, &lbl_8055A858);
         if (object != 0)
             return fn_801A9700(object);
         return object;
@@ -245,7 +245,7 @@ void fn_801A9AB0(void *self, void *cfg) {
     switch (type) {
     case 0:
     case 17:
-        object = fn_801284F8(0x54, names + 0x94);
+        object = operatorNew(0x54, names + 0x94);
         if (object != 0) {
             unsigned char *o = (unsigned char *)object;
             x = *(float *)(c + 0x58);
@@ -286,7 +286,7 @@ void fn_801A9AB0(void *self, void *cfg) {
         f27 = z * 0.5f;
         fn_801A9798(self, f25, f26, f27, f29);
         if (type == 1) {
-            object = fn_801284F8(0x38, names + 0xA8);
+            object = operatorNew(0x38, names + 0xA8);
             if (object != 0) {
                 unsigned char *o = (unsigned char *)object;
                 float xx2 = f25 * f25;
@@ -313,7 +313,7 @@ void fn_801A9AB0(void *self, void *cfg) {
             f25 = f27 + f25;
             f25 = f25 / 3.0f;
             f25 = f25 * 0.5f;
-            object = fn_801284F8(0x54, names + 0xB8);
+            object = operatorNew(0x54, names + 0xB8);
             if (object != 0) {
                 unsigned char *o = (unsigned char *)object;
                 *(void **)(o + 0xC) = p + 0x3C;
@@ -487,7 +487,7 @@ void fn_801A9AB0(void *self, void *cfg) {
             node->values[7] = 0.0f; node->values[8] = 0.0f;
             node->next = *(void **)(p + 0xD0); *(void **)(p + 0xD0) = node;
         }
-        object = fn_801284F8(0x54, names + 0x110);
+        object = operatorNew(0x54, names + 0x110);
         if (object != 0) {
             unsigned char *o = (unsigned char *)object;
             *(void **)(o + 0xC) = p + 0x3C;
@@ -520,7 +520,7 @@ void fn_801A9AB0(void *self, void *cfg) {
         y = *(float *)(c + 0x5C);
         halfY = y * 0.5f;
         fn_801A9798(self, x, halfY, x, f29);
-        object = fn_801284F8(0x5C, names + 0x124);
+        object = operatorNew(0x5C, names + 0x124);
         if (object != 0) {
             unsigned char *o = (unsigned char *)object;
             float maximum = x > halfY ? x : halfY;
@@ -600,7 +600,7 @@ void fn_801A9AB0(void *self, void *cfg) {
             node->values[7] = 0.0f; node->values[8] = 0.0f;
             node->next = *(void **)(p + 0xD0); *(void **)(p + 0xD0) = node;
         }
-        object = fn_801284F8(0x184, names + 0x110);
+        object = operatorNew(0x184, names + 0x110);
         if (object != 0) {
             object = fn_8019FFD8(object, p + 0x3C, self);
             fn_801A0258(object, p + 0x3C, p);
@@ -610,7 +610,7 @@ void fn_801A9AB0(void *self, void *cfg) {
         }
         break;
     case 7:
-        object = fn_801284F8(0x2C, names + 0xCC);
+        object = operatorNew(0x2C, names + 0xCC);
         if (object != 0) {
             unsigned char *o = (unsigned char *)object;
             *(void **)(o + 0x0) = lbl_80333918;
@@ -626,7 +626,7 @@ void fn_801A9AB0(void *self, void *cfg) {
         while (scan != 0 && strcmp((const char *)scan, "MRJT") != 0) {
             scan = releaseValueFile(scan);
         }
-        object = fn_801284F8(0xE0, names + 0x104);
+        object = operatorNew(0xE0, names + 0x104);
         if (object != 0) {
             object = fn_801A3190(object, p + 0x3C, (void *)stack.v14c,
                                  scan != 0, (void *)stack.v14c,
@@ -638,10 +638,10 @@ void fn_801A9AB0(void *self, void *cfg) {
         x = *(float *)(c + 0x58);
         y = *(float *)(c + 0x5C);
         z = *(float *)(c + 0x60);
-        object = fn_801284F8(0x54, names + 0x124);
+        object = operatorNew(0x54, names + 0x124);
         if (object != 0) {
             fn_80179F94(self, object);
-            object2 = fn_801284F8(0x74, names + 0x138);
+            object2 = operatorNew(0x74, names + 0x138);
             if (object2 != 0) {
                 object2 = fn_801A2354(object2, p + 0x3C,
                                       (void *)stack.v14c, self,
@@ -668,7 +668,7 @@ void fn_801A9AB0(void *self, void *cfg) {
         }
         break;
     case 12:
-        object = fn_801284F8(0x74, names + 0xE0);
+        object = operatorNew(0x74, names + 0xE0);
         if (object != 0) {
             stack.v14c[0] = 0.0f;
             stack.v14c[1] = *(float *)(c + 0x5C) * 0.5f;
@@ -686,7 +686,7 @@ void fn_801A9AB0(void *self, void *cfg) {
         x = *(float *)(c + 0x58);
         y = *(float *)(c + 0x5C);
         z = *(float *)(c + 0x60);
-        object = fn_801284F8(0x2C, names + 0xCC);
+        object = operatorNew(0x2C, names + 0xCC);
         if (object != 0) {
             unsigned char *o = (unsigned char *)object;
             *(void **)(o + 0x0) = lbl_80333918;
@@ -712,7 +712,7 @@ void fn_801A9AB0(void *self, void *cfg) {
         f26 = y * 0.5f;
         f27 = z * 0.5f;
         fn_801A9798(self, f25, f26, f27, f29);
-        object = fn_801284F8(0x38, names + 0xA8);
+        object = operatorNew(0x38, names + 0xA8);
         if (object != 0) {
             unsigned char *o = (unsigned char *)object;
             *(void **)(o + 0x0) = lbl_803338C0;
@@ -727,7 +727,7 @@ void fn_801A9AB0(void *self, void *cfg) {
         }
         break;
     case 20:
-        object = fn_801284F8(0x40, lbl_8055A888);
+        object = operatorNew(0x40, lbl_8055A888);
         if (object != 0) {
             fn_801A3DAC(object, p + 0x3C, c + 0x58, self);
             *(unsigned char *)(p + 0x221) = 1;
@@ -773,7 +773,7 @@ void fn_801A9AB0(void *self, void *cfg) {
                 difference = (float)__fabs((double)difference);
                 if (difference > 1.19209290e-07f) {
                     float maximum = x > y ? x : y;
-                    object = fn_801284F8(0x5C, names + 0x17C);
+                    object = operatorNew(0x5C, names + 0x17C);
                     if (object != 0) {
                         unsigned char *o = (unsigned char *)object;
                         *(void **)(o + 0xC) = p + 0x3C;
@@ -804,7 +804,7 @@ void fn_801A9AB0(void *self, void *cfg) {
                         *(unsigned int *)(o + 0x18) = 0x464C5352;
                     }
                 } else {
-                    object = fn_801284F8(0x54, names + 0x17C);
+                    object = operatorNew(0x54, names + 0x17C);
                     if (object != 0) {
                         unsigned char *o = (unsigned char *)object;
                         *(void **)(o + 0xC) = p + 0x3C;
@@ -1251,7 +1251,7 @@ void fn_801AC254(void *obj) {
 /* Allocates and constructs a 0x244-byte DynamicObstacle instance with its primary and secondary vtables. */
 void *fn_801AC26C(void) {
     const char *name = lbl_80335718;
-    void *obj = ((void *(*)(int, const char *))fn_801284F8)(0x244, name);
+    void *obj = ((void *(*)(int, const char *))operatorNew)(0x244, name);
     if (obj != 0) {
         fn_801A9700(obj);
         *(void **)obj = &lbl_80335744;

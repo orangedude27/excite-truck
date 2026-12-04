@@ -1208,7 +1208,7 @@ extern float PSVECMag(void *);
 extern char *strchr(const char *, int);
 extern int fn_802C6FC0(void *, int, int);
 extern int parseHexString(void);
-extern int fn_801284F8(int, void *);
+extern int operatorNew(int, void *);
 extern unsigned char lbl_802F9AE0[]; __declspec(section ".sdata") extern char lbl_8055B018[], lbl_8055B020[], lbl_8055B028[], lbl_8055B030[], lbl_8055B038[], lbl_8055B040[], lbl_8055B048[], lbl_8055B050[], lbl_8055B058[], lbl_8055B060[], lbl_8055B068[];
 void fn_801EE0E0(void *arg0, char *arg1, int arg2, int arg3, char *arg4) {
 #define V1(o,sl,t,a) (((t)(*(void ***)(o))[(sl)/4])(o,a))
@@ -1336,7 +1336,7 @@ loop30:
     *(int *)((char *)arg0 + 0x180) = createModelHandle(*(int *)((char *)arg0 + 0x178), base + 0xF4, -1);
     *(int *)((char *)arg0 + 0x184) = fn_802002D4((int)arg1, h, idx);
     node = V2(p29, 0x18, void *(*)(void *, void *, void *), base + 0x100, base + 0x10C);
-    h = fn_801284F8(4, base + 0x100);
+    h = operatorNew(4, base + 0x100);
     if (h != 0) h = fn_801EF1F0((int)node);
     *(int *)((char *)arg0 + 0x3F0) = h;
     fn_801345D8(big2A0, 0x100, base + 0x118, arg1);

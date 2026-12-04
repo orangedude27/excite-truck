@@ -11,7 +11,7 @@ extern void fn_802C9904(void);
 extern unsigned int lbl_8055AD90;
 extern const char lbl_803391EC[];
 extern int strcmp(const char *, const char *);
-extern void *fn_801284F8(int, const char *);
+extern void *operatorNew(int, const char *);
 extern int buildMorphRegions(void *, void *, const char *, int);
 
 #define dtbNameKey lbl_8055AD90     /* "name": a DTB item's own name field */
@@ -311,7 +311,7 @@ extern "C" void fn_801D9394(void **head, DtbManager801D9394 *table, const char *
     char *dest;
     while ((item = (DtbItem801D9394 *)table->getAt(index)) != 0) {
         if (strcmp(item->getName(), name) == 0) {
-            group = (MorphGroup *)fn_801284F8(sizeof(MorphGroup), name);
+            group = (MorphGroup *)operatorNew(sizeof(MorphGroup), name);
             if (group != 0) {
                 group->children = group->childrenInline;
                 group->childLimit = 8;
@@ -394,7 +394,7 @@ struct Node1D94DC {
     const char *regionName;
     while ((item = (DtbItem801D94DC *)((DtbManager801D9394 *)subTable)->getAt(index)) != 0) {
         if (strcmp(item->getName(), name) == 0) {
-            node = (Node1D94DC *)fn_801284F8(0x10, name);
+            node = (Node1D94DC *)operatorNew(0x10, name);
             if (node != 0) {
                 node->field0 = item->getFloat(&lbl_8055AD68);
                 node->field4 = item->getFloat(&lbl_8055AD70);
@@ -442,7 +442,7 @@ extern "C" void fn_801D9654(void **head, DtbManager801D9394 *manager, const char
     DtbItem *item;
     Node *node;
     int i = 0;
-    int slot;
+    
     int result;
     int capacity;
     int limit;
@@ -454,7 +454,7 @@ extern "C" void fn_801D9654(void **head, DtbManager801D9394 *manager, const char
     extern const char lbl_8055AD88;
     while ((item = (DtbItem *)manager->getAt(index)) != 0) {
         if (strcmp(item->getName(), name) == 0) {
-            node = (Node *)fn_801284F8(0x38, name);
+            node = (Node *)operatorNew(0x38, name);
             if (node != 0) {
                 node->children = (void **)((char *)node + 0xC);
                 node->childLimit = 2;
@@ -469,11 +469,11 @@ extern "C" void fn_801D9654(void **head, DtbManager801D9394 *manager, const char
                     if (result < 0)
                         break;
                     value = fn_801D9260(result);
-                    slot = node->childCount;
+                    result = node->childCount;
                     array = node->children;
                     ++i;
-                    node->childCount = slot + 1;
-                    array[slot] = value;
+                    node->childCount = result + 1;
+                    array[result] = value;
                 }
                 capacity = 1 << node->childCount;
                 limit = node->valueCapacity;
@@ -484,11 +484,11 @@ extern "C" void fn_801D9654(void **head, DtbManager801D9394 *manager, const char
                     fn_801345D8(valueName, 0x20, &lbl_8055AD88, i);
                     result = (int)item->getString(valueName);
                     value = (void *)fn_802C6FC0(result, 0, 0);
-                    slot = node->valueCount;
+                    result = node->valueCount;
                     ++i;
                     array = node->values;
-                    node->valueCount = slot + 1;
-                    array[slot] = value;
+                    node->valueCount = result + 1;
+                    array[result] = value;
                 }
                 node->active = 0;
             }

@@ -43,7 +43,7 @@ extern char lbl_8055D07D;
 extern float lbl_80564F30;
 #pragma scheduling invalid_target
 extern void RegisterTextureByName(int, int);
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern int lbl_8055D080;
 extern void fn_801282EC(int);
 extern void fn_801282F4(void);
@@ -782,7 +782,7 @@ void selectTexture(int textureIndex) {
 extern int lbl_8055D070;
 /* Allocate and initialize a 0x18-byte texture descriptor with the given dimensions, format, mip count, texture id and creation flags. */ int fn_802CB2FC(int width, int height, int format, unsigned char mipCount, unsigned short texId, unsigned char createFlags) {
     /* Allocate and initialize a 0x18-byte texture/entry record with the given fields and defaults. */
-    unsigned char *desc = (unsigned char *)fn_801284F8(0x18, &lbl_8055D070);
+    unsigned char *desc = (unsigned char *)operatorNew(0x18, &lbl_8055D070);
     *(unsigned short *)(desc + 0) = width;
     *(unsigned short *)(desc + 2) = height;
     desc[4] = format;
@@ -1007,7 +1007,7 @@ void fn_802CB424(void)
   char *strs = lbl_8034B538;
   int zero;
   int zero2;
-  m = (Mgr *) fn_801284F8(0x284C, strs + 0x488);
+  m = (Mgr *) operatorNew(0x284C, strs + 0x488);
   if (m != 0)
   {
     int v;
@@ -1023,7 +1023,7 @@ void fn_802CB424(void)
     fn_801282EC(0x80);
     fn_801282F4();
     m->heap = (Heap *) fn_8012850C(0x177000, (int *) (strs + 0x494));
-    s = (Sub *) fn_801284F8(0x10, strs + 0x4A0);
+    s = (Sub *) operatorNew(0x10, strs + 0x4A0);
     if (s != 0)
     {
       int mask;

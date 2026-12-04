@@ -507,10 +507,10 @@ int fn_80172624(void *arg0, int arg1) {
 
 /* Allocate and initialize a 0x12C-byte object with vtable, runtime value, and owner pointer. */
 void *fn_801726C4(void *owner) {
-    extern void *fn_801284F8(unsigned int, void *);
+    extern void *operatorNew(unsigned int, void *);
     extern char lbl_80330F48[];
     extern char lbl_80330FE8[];
-    void *object = fn_801284F8(0x12C, lbl_80330F48);
+    void *object = operatorNew(0x12C, lbl_80330F48);
     if (object != 0) {
         *(void **)object = lbl_80330FE8;
         *(int *)((char *)object + 0x124) = fn_801EA994();
@@ -800,7 +800,7 @@ extern void fn_801CB648(int, int, float);
 /* Allocate and initialize the crush-mode "crushmaster" controller: its vtable,
  * buffer and round-result strings, overlay textures and prerace sound. */
 void *createCrushMaster(void) {
-    extern void *fn_801284F8(unsigned int, void *);
+    extern void *operatorNew(unsigned int, void *);
     extern void fn_8001DAE0(void *, float);
     extern int fn_80139D4C(void *);
     extern int fn_80207848(void *, int);
@@ -813,7 +813,7 @@ void *createCrushMaster(void) {
     extern int lbl_8055E3A4;
     char *strings = lbl_80330F48;
     unsigned int zero = 0;
-    void *master = fn_801284F8(0x2BC, strings + 0x2C);
+    void *master = operatorNew(0x2BC, strings + 0x2C);
     if (master != 0) {
         unsigned char *bytes = (unsigned char *)master;
         void *taskBuffer = bytes + 0x10;
@@ -2715,7 +2715,7 @@ extern void *fn_8000AC38(void);
 extern int fn_80145E70(const char *);
 extern int fn_801EA994(void);
 extern char *getDifficultySettingString(const char *);
-extern void *fn_801284F8(unsigned int, void *);
+extern void *operatorNew(unsigned int, void *);
 extern void *fn_802ADDD8(void *, int);
 extern void *memset(void *, int, unsigned long);
 extern void Abend_Log(void *, ...);
@@ -2795,7 +2795,7 @@ extern float lbl_80561AA4, lbl_80561AA8, lbl_80561AAC, lbl_80561AB0;
             }
         }
     }
-    animPlayer = fn_801284F8(8, (void *)(labels + 0x2DC));
+    animPlayer = operatorNew(8, (void *)(labels + 0x2DC));
     if (animPlayer) animPlayer = fn_802ADDD8(animPlayer, 1);
     *(void **)(crush + 0x1B8) = animPlayer;
     ((void (*)(void *))fn_8017353C)(crush + 0x1AC);

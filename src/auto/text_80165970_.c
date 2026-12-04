@@ -71,7 +71,7 @@ extern void releaseValueFile(void *);
 extern int getDifficultySettingString(const char *);
 extern void Abend_Log(char *, ...);
 extern void fn_80163550(int);
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern void *fn_8012850C(int, void *);
 extern void *fn_8002F37C(void *, void (*)(void *), void *, int, int);
 extern float lbl_8055E324;
@@ -550,7 +550,7 @@ void fn_801663C8(int count, const void *records, const void *config)
   value = (*((float (***)(void *, char *, float)) obj))[10](obj, strings + 0x270, *((float *) (((char *) (&lbl_8042FE38)) + 0xC)));
   *((float *) (((char *) (&lbl_8042FE38)) + 0xC)) = value;
   Abend_Log(strings + 0x280, *((float *) (((char *) (&lbl_8042FE38)) + 8)), (float) ((double) value), *((float *) (((char *) (&lbl_8042FE38)) + 4)), *((float *) (&lbl_8042FE38)));
-  holder = (0, fn_801284F8(16, 0x2A0 + strings));
+  holder = (0, operatorNew(16, 0x2A0 + strings));
   if (holder)
   {
     array = fn_8002F37C(fn_8012850C((count * 0x88) + 16, &lbl_8055A190), (void (*)(void *)) fn_80166754, 0, 0x88, count);

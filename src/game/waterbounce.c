@@ -69,7 +69,7 @@ struct Sound {
 };
 extern void *lbl_8033C8C4[];
 extern "C" void fn_80128668(void *);
-extern "C" void *fn_801284F8(int, const char *);
+extern "C" void *operatorNew(int, const char *);
 extern "C" void *fn_802077A4(const char *, int, void *, void *);
 extern "C" void *fn_802076A0(const char *, int, void *, int);
 extern "C" int fn_801345D8(char *, int, const char *, ...);
@@ -100,7 +100,7 @@ void *fn_8020DE74(void *arg0) {
     register float initial asm("f31");
     u32 bit;
 
-    obj = (CarSound *)fn_801284F8(0x74, (const char *)&lbl_8055B648);
+    obj = (CarSound *)operatorNew(0x74, (const char *)&lbl_8055B648);
     if (obj != 0) {
     obj->vtable = lbl_8033C8C4;
     obj->owner = arg0;
@@ -121,8 +121,8 @@ void *fn_8020DE74(void *arg0) {
     memset(obj->boosts, 0, 8);
     obj->lastBoost = 0;
 
-    i = 0;
     initial = lbl_80563368;
+    i = 0;
     offset = 0;
     do {
         fn_801345D8(name, 0x20, labels + 0x2c, i + 1);

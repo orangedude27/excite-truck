@@ -3,7 +3,7 @@
 extern "C" void GetSelectedMixerDevice(void);
 extern "C" void *GetMixerDevice(void);
 extern "C" void fn_80208D80(int);
-extern "C" int fn_801284F8(int, void *);
+extern "C" int operatorNew(int, void *);
 extern "C" void initSoundMixer(int);
 extern int lbl_8055ED80;
 extern unsigned char lbl_8055ED84;
@@ -80,7 +80,7 @@ extern float lbl_805631FC;
 extern float lbl_80563200;
 extern float lbl_80563204;
 extern "C" int fn_8012A364(void*, void*);
-extern "C" int fn_801284F8(int, void*);
+extern "C" int operatorNew(int, void*);
 extern "C" void *fn_8012A13C(void *, void *, int, int);
 extern "C" int fn_8012A2D8(void*);
 extern "C" float PSVECMag(void*);
@@ -108,7 +108,7 @@ extern "C" int fn_802062E8(void) {
     GetSelectedMixerDevice();
     mixerName = ((Service *)GetMixerDevice())->f1();
     Abend_Log(lbl_8033BC50, mixerName); /* "using sound mixer %s" */
-    soundManager = (void *)fn_801284F8(0x118, lbl_8033BC68); /* "SoundManager" */
+    soundManager = (void *)operatorNew(0x118, lbl_8033BC68); /* "SoundManager" */
     if (soundManager != 0) {
         GetSelectedMixerDevice();
         soundManager = fn_80207990(soundManager, GetMixerDevice());
@@ -609,7 +609,7 @@ extern "C" void *fn_80206BF8(int unused0, void *unused1) {
     (void)unused0;
     (void)unused1;
     if (lbl_8055ED8C == 0) {
-        pool = (void *)fn_801284F8(0x20, lbl_8033BD3C);
+        pool = (void *)operatorNew(0x20, lbl_8033BD3C);
         if (pool != 0) {
             pool = fn_8012A13C(pool, lbl_8033BD3C, 0xC0, 0x78);
         }
@@ -954,7 +954,7 @@ extern "C" void *fn_802076A0(int arg0, int arg1, int arg2, int arg3) {
     struct Callback {
         virtual ~Callback();
     };
-    void *soundObj = (void *)fn_801284F8(0x70, lbl_8033BD4C);
+    void *soundObj = (void *)operatorNew(0x70, lbl_8033BD4C);
     if (soundObj != 0)
         soundObj = fn_80207428(soundObj, arg0, arg1, arg2, arg3);
     if (soundObj != 0 && *(int *)((char *)soundObj + 0xC) == 0) {
@@ -1003,7 +1003,7 @@ extern "C" void *fn_802077A4(int arg0, int arg1, int arg2, int arg3) {
 /* Allocate and initialize a sound object; delete and return NULL if initialization produced no handle. */
 extern "C" void *fn_80207848(int soundId, int flags) {
     struct Callback { virtual ~Callback(); };
-    void *obj = (void *)fn_801284F8(0x70, lbl_8055B4C8);
+    void *obj = (void *)operatorNew(0x70, lbl_8055B4C8);
     if (obj != 0)
         obj = fn_802072E4(obj, soundId, flags);
     if (obj != 0 && *(int *)((char *)obj + 0xC) == 0) {

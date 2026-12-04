@@ -27,7 +27,7 @@ typedef struct {
 #define Mem_freeObject      fn_80128668
 extern float lbl_80564578;
 
-extern void *fn_801284F8(s32, const char *);
+extern void *operatorNew(s32, const char *);
 extern s32 FlipBook_create(s32, s32);
 typedef struct { void *pad[5]; s32 (*method)(void *, char *); } Vtbl14;
 typedef struct { void *pad[23]; s32 (*method)(void *, char *); } Vtbl5C;
@@ -66,7 +66,7 @@ extern "C" void *fn_802971B0(void *arg0) {
     };
     s32 value;
     void *obj;
-    obj = fn_801284F8(8, lbl_80349368);
+    obj = operatorNew(8, lbl_80349368);
     if (obj != 0) {
         *(void **)obj = &lbl_803493C0;
         value = ((Dummy *)arg0)->v3(lbl_80349378);
@@ -226,7 +226,7 @@ extern char lbl_803493B4[];
                 seqCount++;
         }
         if (seqCount != 0) {
-            sequence = fn_801284F8(0xC, lbl_803493A8);
+            sequence = operatorNew(0xC, lbl_803493A8);
             *(s32 *)((u8 *)sequence + 4) = seqCount;
             nodesSize = seqCount * 0x18;
             nodesStorage = fn_8012850C(nodesSize + 0x10, lbl_803493B4, nodesSize);

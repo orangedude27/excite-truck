@@ -313,7 +313,7 @@ extern "C" f32 fn_8001DAE8(void *);
 extern "C" void fn_8001DAE8_2(void *, f32);
 extern "C" s32 lbl_802F9398[6];
 struct S6_8013D18C { s32 v[6]; };
-extern "C" void **fn_801284F8(s32, void *);
+extern "C" void **operatorNew(s32, void *);
 extern "C" f32 lbl_80561498;
 extern "C" f32 lbl_805614A4;
 extern "C" f32 lbl_805614AC;
@@ -806,12 +806,12 @@ extern "C" void fn_8013D27C(void *lhs, void *rhs) {
 }
 
 extern "C" u8 lbl_8032CAC0_vt[48];
-extern "C" void **fn_801284F8(s32, void *);
+extern "C" void **operatorNew(s32, void *);
 extern "C" char lbl_80559D18[5];
 #pragma dont_inline on
 #pragma scheduling invalid_target
 extern "C" void fn_8013D288(void) {
-#define RegisterClassSlot fn_801284F8
+#define RegisterClassSlot operatorNew
 #define ZstmTag lbl_80559D18
 #define ZstmVtable lbl_8032CAC0_vt
     /* Register the "zstm" class: look up its 4-byte slot in the class
@@ -898,7 +898,7 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
             attr = ((V08_10 *)docB)->v08(&lbl_80559D28);
         }
         initTimeBonusParams(lbl_8042FB3C, attr);
-        void **p64 = fn_801284F8(8, (void *)(base + 0xC0));
+        void **p64 = operatorNew(8, (void *)(base + 0xC0));
         if (p64 != 0) {
             p64 = (void **)fn_8013D8D0(p64, (TPathDocument *)docA);
         }
@@ -2813,7 +2813,7 @@ extern "C" void *fn_8013D2C4(void *, void *);
  */
 extern "C" void fn_8014145C(void *arg0) {
 #define sZoneMasterTag lbl_8032CA94
-#define ZoneMaster_Alloc fn_801284F8
+#define ZoneMaster_Alloc operatorNew
 #define ZoneMaster_Init fn_8013D2C4
     void **zoneMaster = ZoneMaster_Alloc(0x298, sZoneMasterTag);
     if (zoneMaster != 0) {
@@ -4294,7 +4294,7 @@ extern "C" void fn_80143C54(void *arg0) {
     /* Initialize the ArtAnim manager: allocate an 8-byte handle tagged "ArtAnimManager",
        construct it with fn_802ADDD8, store it at +0x140, then initialize and reset the
        embedded subobject at +0x134. */
-    void *check = fn_801284F8(8, lbl_8032CD54);
+    void *check = operatorNew(8, lbl_8032CD54);
     if (check != 0) {
         check = (void *)((s32 (*)(void *, s32))fn_802ADDD8)(check, 1);
     }

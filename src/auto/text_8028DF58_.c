@@ -101,7 +101,7 @@ extern char lbl_803490D4[];
 extern int fn_80128668(void *);
 extern int lbl_8055C8E0;
 extern int lbl_804B35B4[];
-extern int fn_801284F8(int, void *);
+extern int operatorNew(int, void *);
 extern int fn_8028F7AC(void *, void *, int);
 extern void fn_8028ED8C(void *, int);
 extern void fn_8028F5A0(int, int);
@@ -334,7 +334,7 @@ int fn_8028E2F8(int initData, int postArg, int resourceId) {
     /* Allocate a 0xB0-byte "partman" object, initialize it, register it in both lists, then run the post hook. */
     int object;
 
-    object = fn_801284F8(0xB0, &lbl_8055C8E0);
+    object = operatorNew(0xB0, &lbl_8055C8E0);
     if (object != 0) {
         object = ((int (*)(int, int, int))fn_8028F7AC)(object, initData, resourceId);
     }
@@ -348,7 +348,7 @@ extern float fn_802C9A4C(float);
 extern void fn_802C8BD0(int);
 extern void DrawList_RestoreNormalMode(void);
 extern int fn_8028FA1C(int);
-extern int fn_801284F8(int, void *);
+extern int operatorNew(int, void *);
 extern int fn_8028F7AC(void *, void *, int);
 extern void *fn_8012850C(int, void *);
 extern void *fn_8002F37C(void *, void *, int, int, int);
@@ -386,7 +386,7 @@ extern "C" int fn_8028E61C(void *);
 extern "C" void *fn_802AE414(const char *);
 extern "C" void fn_8028E654(void *, void *);
 extern "C" int Abend_Panic(const char *, ...);
-extern "C" int fn_801284F8(int, void *);
+extern "C" int operatorNew(int, void *);
 extern "C" int fn_8028F7AC(void *, void *, int);
 extern "C" void fn_8028EEB4(void *, int, const char *);
 extern "C" void fn_8028ED8C(void *, int);
@@ -415,7 +415,7 @@ extern "C" int fn_8028E3F4(const char *tableName) {
         Abend_Panic(lbl_80348D04, tableName);
     }
     fn_8028E654(loadState, tableObject);
-    instance = fn_801284F8(0xB0, &lbl_8055C8E0);
+    instance = operatorNew(0xB0, &lbl_8055C8E0);
     if (instance != 0) {
         int resourceId = tableObject->GetResourceId((const char *)&lbl_8055C8E8);
         instance = fn_8028F7AC((void *)instance, loadState, resourceId);

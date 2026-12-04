@@ -15,7 +15,7 @@ extern int lbl_804BE248[128];
 extern char lbl_8034A408[];
 extern void *fn_80131810(void *);
 extern void releaseValueFile(void *);
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern float randFloatInRange(int, float, float);
 extern void *memset(void *, int, unsigned int);
 extern float lbl_80564C48;
@@ -229,7 +229,7 @@ void fn_802B40F8(void)
   if (list != NULL)
   {
     __repair_result___repair_literal = VT(list, 7)(list, cb + 0x68);
-    grid = (int *) fn_801284F8(0x10, cb + 0x78);
+    grid = (int *) operatorNew(0x10, cb + 0x78);
     if (grid != NULL)
     {
       void *p = fn_8012850C(__repair_result___repair_literal * 4, lbl_8055CE08);
@@ -246,7 +246,7 @@ void fn_802B40F8(void)
     f28 = lbl_80564C48;
     for (i = 0; i < GRID[2]; i++)
     {
-      blk = (int *) fn_801284F8(0x10, cb + 0x88);
+      blk = (int *) operatorNew(0x10, cb + 0x88);
       if (blk != NULL)
       {
         int w;
@@ -340,7 +340,7 @@ void fn_802B40F8(void)
       }
     }
 
-    arr2 = (int *) fn_801284F8(0x2004, cb + 0xB0);
+    arr2 = (int *) operatorNew(0x2004, cb + 0xB0);
     if (arr2 != NULL)
     {
       void *g = GRID;
@@ -366,7 +366,7 @@ void fn_802B40F8(void)
         sz = VT(m, 7)(m, &lbl_8055CE00);
         if (((((double) sz) > (0 - 1)) && (((unsigned) sz) < 0x80)) && (sz != 1))
         {
-          int *t = (int *) fn_801284F8(0x2004, cb - (-0xBC));
+          int *t = (int *) operatorNew(0x2004, cb - (-0xBC));
           if (t != NULL)
           {
             char base = lbl_804BE248[sz / 2];
@@ -385,7 +385,7 @@ void fn_802B40F8(void)
                   sp30[__repair_literal] = c + 1;
                 }
 
-                res = fn_801284F8(0x10, cb + 0xC8);
+                res = operatorNew(0x10, cb + 0xC8);
                 if (res != NULL)
                 {
                   res = fn_802B47A0(res, sp20, m, sz, sp30);
@@ -410,14 +410,11 @@ void fn_802B40F8(void)
 }
 #pragma pop
 int fn_80129D90(int, int, int);
-#pragma push
-#pragma scheduling on
-int fn_802B475C(void *arg0)
-{
-  char index = fn_80129D90(0, (0, 0), *((int *) (((char *) arg0) + 4)));
-  return ((int *) (*((void **) arg0)))[index];
+#pragma processor 750
+int fn_802B475C(void* arg0) {
+    int index = fn_80129D90(0, 0, *(int*)((char*)arg0 + 4));
+    return ((int*)*(void**)arg0)[index];
 }
-#pragma pop
 extern void fn_802B4BD8(void);
 extern void *memcpy(void *, const void *, unsigned int);
 extern int fn_80129D90(int, int, int);
@@ -434,88 +431,124 @@ extern float lbl_802FAAD0[];
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void *fn_802B47A0(void *arg0, int *arg1, void *arg2, int arg3, int **arg4) {
-    int sp[4];
-    unsigned short sel[4];
-    float quad[4];
-    float st[2];
-    int *out = (int *)arg0;
-    int a, b, cnt, n, lane, tries, k;
-    int t1, q1, q2;
-    float f28, f27, f29, f30, f25, f26;
-    float *tab = lbl_802FAAD0;
-    int (**vt)(void *, void *) = *(int (***)(void *, void *))arg2;
-    a = vt[7](arg2, lbl_8034A4A0);
-    t1 = arg3 * a;
-    q1 = (arg3 * t1) / 10;
-    b = vt[7](arg2, lbl_8034A4AC);
-    q2 = (arg3 * (arg3 * b)) / 10 + 1;
-    cnt = fn_80129D90(0, q1, q2);
-    fn_8012850C(cnt * 0x24 + 0x10, lbl_8055CE08);
-    out[0] = (int)fn_8002F37C(fn_802B4BD8, 0, 0x24, cnt);
-    out[3] = out[0];
-    out[2] = cnt;
-    out[1] = 0;
-    f28 = (float)(arg3 / 2) * lbl_80564C30;
-    f27 = (float)arg3 * lbl_80564C30;
-    sp[0] = sp[1] = sp[2] = sp[3] = 0;
-    lane = fn_80129D90(0, 0, 4);
-    f29 = lbl_80564C40;
-    f30 = f28 * f29;
-    f25 = f27 * f29;
-    f26 = lbl_80564C44;
-    for (k = 0; k < out[2]; k++) {
-        char *src;
-        char *dst;
-        float x, y, nx, ny, ex, ey, u, v, d0, d1;
-        unsigned short code, s;
-        int *lanep;
-        tries = 0;
-        do {
-            lane = (lane + 1) & 3;
-            tries++;
-        } while (tries < 100 && sp[lane] >= ((int *)arg1[lane])[1]);
-        lanep = (int *)arg1[lane];
-        src = (char *)lanep[0] + sp[lane] * 0x24;
-        dst = (char *)out[0] + out[1] * 0x24;
-        out[1]++;
-        *(unsigned short *)(dst + 8) = *(unsigned short *)(src + 8);
-        memcpy(dst + 0xc, src + 0xc, 0x18);
-        s = *(unsigned short *)(src + 0xa);
-        x = *(float *)src * f28 * f29;
-        y = *(float *)(src + 4) * f28 * f29;
-        nx = f30 + tab[8 + s * 2] * x + tab[8 + ((s + 1) & 3) * 2] * y;
-        ny = f30 + tab[9 + s * 2] * x + tab[9 + ((s + 1) & 3) * 2] * y;
-        quad[0] = nx;
-        quad[1] = ny;
-        ex = nx + f28 * (float)tab[lane];
-        ey = ny + f28 * (float)tab[4 + lane];
-        quad[2] = ex;
-        quad[3] = ey;
-        d0 = ex - f25;
-        d1 = ey - f25;
-        code = 0;
-        if (d0 + d1 >= f26) code |= 1;
-        if (-d0 + d1 >= f26) code |= 2;
-        sel[0] = lbl_80564C38;
-        sel[1] = lbl_80564C3A;
-        sel[2] = lbl_80564C3C;
-        sel[3] = lbl_80564C3E;
-        u = (quad[2] - f25) / f27;
-        v = (quad[3] - f25) / f27;
-        st[0] = u;
-        st[1] = v;
-        s = sel[code];
-        *(unsigned short *)(dst + 0xa) = s;
-        sp[lane] += 1;
-        *(float *)dst = tab[8 + s * 2] * u + tab[9 + s * 2] * v;
-        *(float *)(dst + 4) = tab[8 + ((s + 1) & 3) * 2] * u + tab[9 + ((s + 1) & 3) * 2] * v;
+void *fn_802B47A0(void *arg0, int *arg1, void *arg2, int arg3, int **arg4)
+{
+  int __repair_literal;
+  int sp[4];
+  float st[2];
+  unsigned short sel[4];
+  float quad[4];
+  int *out = (int *) arg0;
+  int a;
+  int cnt;
+  int n;
+  int lane;
+  int __repair_result_lane;
+  int tries;
+  int k;
+  int t1;
+  int q2;
+  float f28;
+  float f27;
+  float f29;
+  float f30;
+  float f25;
+  float f26;
+  float *tab = lbl_802FAAD0;
+  int (**vt)(void *, void *) = *((int (***)(void *, void *)) arg2);
+  a = vt[7](arg2, lbl_8034A4A0);
+  t1 = arg3 * a;
+  a = (arg3 * t1) / 10;
+  t1 = vt[7](arg2, lbl_8034A4AC);
+  t1 = ((arg3 * (arg3 * t1)) / 10) + 1;
+  cnt = fn_80129D90(0, a, t1);
+  fn_8012850C((cnt * 0x24) + 0x10, lbl_8055CE08);
+  out[0] = (int) fn_8002F37C(fn_802B4BD8, 0, 0x24, cnt);
+  out[3] = out[0];
+  out[2] = cnt;
+  out[1] = 0;
+  f28 = ((float) (arg3 / 2)) * lbl_80564C30;
+  f27 = ((float) arg3) * lbl_80564C30;
+  sp[0] = (sp[1] = (sp[2] = (sp[3] = 0)));
+  __repair_result_lane = fn_80129D90(0, 0, 4);
+  f29 = lbl_80564C40;
+  f30 = f28 * f29;
+  f25 = f27 * f29;
+  f26 = lbl_80564C44;
+  lane = cnt;
+  for (k = 0; k < out[2]; k++)
+  {
+    char *src;
+    char *dst;
+    float x;
+    float y;
+    float nx;
+    float ny;
+    float ex;
+    float ey;
+    float u;
+    float v;
+    float d0;
+    float d1;
+    unsigned short code;
+    unsigned short s;
+    int *lanep;
+    tries = 0;
+    do
+    {
+      lane = (lane + 1) & 3;
+      tries++;
     }
-    *arg4[0] = sp[0];
-    *arg4[1] = sp[1];
-    *arg4[2] = sp[2];
-    *arg4[3] = sp[3];
-    return arg0;
+    while (((tries + 1) <= 100) && (sp[lane] >= ((int *) arg1[lane])[1]));
+    lanep = (int *) arg1[lane];
+    src = ((char *) lanep[0]) + (sp[lane] * 0x24);
+    dst = ((char *) out[0]) + (out[1] * 0x24);
+    out[1]++;
+    *((unsigned short *) (dst + 8)) = *((unsigned short *) (src + 8));
+    memcpy(dst + 0xc, src + 0xc, 0x18);
+    s = *((unsigned short *) (src + 0xa));
+    x = ((*((float *) src)) * f28) * f29;
+    y = ((*((float *) (src + 4))) * f28) * f29;
+    __repair_literal = 2;
+    nx = (f30 + (tab[8 + ((((s * __repair_literal) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu)] * x)) + (tab[8 + (((s + 1) & 3) * 2)] * y);
+    ny = (f30 + (tab[9 + (s * 2)] * x)) + (tab[9 + (((s + 1) & 3) * 2)] * y);
+    quad[0] = nx;
+    quad[1] = ny;
+    ex = nx + (f28 * ((float) tab[lane]));
+    ey = ny + (f28 * ((float) tab[4 + lane]));
+    quad[2] = ex;
+    quad[3] = ey;
+    d0 = ex - f25;
+    d1 = ey - f25;
+    code = 0;
+    if ((d0 + d1) >= f26)
+    {
+      code |= 1;
+    }
+    if (((-d0) + d1) >= f26)
+    {
+      code |= 2;
+    }
+    sel[0] = lbl_80564C38;
+    sel[1] = lbl_80564C3A;
+    sel[2] = lbl_80564C3C;
+    sel[3] = lbl_80564C3E;
+    u = (quad[2] - f25) / f27;
+    v = (quad[3] - f25) / f27;
+    st[0] = u;
+    st[1] = v;
+    s = sel[code];
+    *((unsigned short *) (dst + 0xa)) = s;
+    sp[lane] += 1;
+    *((float *) dst) = (tab[8 + (s * 2)] * u) + (tab[9 + (s * 2)] * v);
+    *((float *) (dst + 4)) = (tab[8 + (((s + 1) & 3) * 2)] * u) + (tab[9 + (((s + 1) & 3) * 2)] * v);
+  }
+
+  *arg4[0] = sp[0];
+  *arg4[1] = sp[1];
+  *arg4[2] = sp[2];
+  *arg4[3] = sp[3];
+  return arg0;
 }
 #pragma pop
 int fn_802B4BC0(int base, int x, int y) {

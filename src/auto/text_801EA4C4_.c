@@ -43,14 +43,14 @@ extern s32 lbl_8055EB7C;
 extern char lbl_80339E08[];
 extern s32 fn_80265D7C(void);
 extern void fn_80128668(s32);
-extern void *fn_801284F8(s32, void *);
+extern void *operatorNew(s32, void *);
 extern unsigned int memset(void *, int, unsigned int);
 #pragma scheduling invalid_target
 /* Initialize the car manager info block (0x608 bytes tagged "CarMgr::info") and seed its trailing slot table with indices 0..7. */
 void fn_801EA4C4(void) {
     void *carInfoBlock;
     lbl_8055EB7C = 1;
-    carInfoBlock = fn_801284F8(0x608, lbl_80339E08);
+    carInfoBlock = operatorNew(0x608, lbl_80339E08);
     lbl_8055EB78 = (s32)carInfoBlock;
     memset(carInfoBlock, 0, 0x608);
     *(s32 *)(lbl_8055EB78 + 0x5E8) = 0;
@@ -78,12 +78,14 @@ void fn_801EA56C(void) {
 
 #pragma push
 #pragma use_lmw_stmw off
-void fn_801EA59C(s32 arg0, s32 arg1, void *arg2) {
-    u8 active;
-    s32 allow;
+void fn_801EA59C(s32 arg0, s32 arg1, const void *arg2) {
     u8 *entry;
     s32 version;
-    entry = (u8 *)(*(s32 *)&lbl_8055EB78 + arg0 * 0xBC);
+    s32 allow;
+    u8 active;
+    s32 base;
+    base = lbl_8055EB78;
+    entry = (u8 *)(base + arg0 * 0xBC);
     version = *(s32 *)arg2;
     *(s32 *)(entry + 0x44) = version;
     entry[0x48] = ((u8 *)arg2)[0x4];
@@ -190,14 +192,14 @@ void fn_801EA59C(s32 arg0, s32 arg1, void *arg2) {
     active = 1;
     if (version != 0x50) {
         allow = 0;
-        if (version == 0x52 && fn_80265D7C() != 0) allow = 1;
+        if ((*(s32 *)arg2) == 0x52 && fn_80265D7C() != 0) allow = 1;
         if (allow == 0) active = 0;
     }
     entry[0] = active;
     *(s32 *)(entry + 8) = arg1;
     *(s32 *)(entry + 4) = arg0;
-    if (arg0 >= *(s32 *)((u8 *)(*(s32 *)&lbl_8055EB78) + 0x5E0)) *(s32 *)((u8 *)(*(s32 *)&lbl_8055EB78) + 0x5E0) = arg0 + 1;
-    if (fn_802794AC(*(s32 *)arg2, 0) != 0 && arg0 >= *(s32 *)((u8 *)(*(s32 *)&lbl_8055EB78) + 0x5E4)) *(s32 *)((u8 *)(*(s32 *)&lbl_8055EB78) + 0x5E4) = arg0 + 1;
+    if (arg0 >= *(s32 *)(lbl_8055EB78 + 0x5E0)) *(s32 *)(base + 0x5E0) = arg0 + 1;
+    if (fn_802794AC(*(s32 *)arg2, 0) != 0 && arg0 >= *(s32 *)(base + 0x5E4)) *(s32 *)(base + 0x5E4) = arg0 + 1;
 }
 #pragma pop
 /* Return CarMgrTail.realCount: one past the highest car record whose type is real. */

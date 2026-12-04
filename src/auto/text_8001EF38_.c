@@ -86,7 +86,7 @@ extern char lbl_80558D5C[8], lbl_80558D64[8], lbl_80558D6C[8];
 #pragma use_lmw_stmw off
 extern s32 fn_80131234(s32);
 extern s32 fn_80131810(void*);
-extern void* fn_801284F8(int, void*);
+extern void* operatorNew(int, void*);
 extern void* fn_8012850C(int, void*);
 extern void Abend_Panic(const char*, ...);
 extern void Abend_Log(const char *, ...);
@@ -270,7 +270,7 @@ void fn_8001EFF0(void) {
                 l.idx = fn_8001F41C((char*)l.obj->vt->getAttr(l.obj, lbl_80558D5C));
                 if (l.idx >= 0 && l.idx < 8) {
                     if ((u32)l.idx < 8) {
-                        l.res = (s32*)fn_801284F8(8, l.base + 0x174);
+                        l.res = (s32*)operatorNew(8, l.base + 0x174);
                         if (l.res != NULL) {
                             l.res[0] = 0;
                             l.res[1] = 0;

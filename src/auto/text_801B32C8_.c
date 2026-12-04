@@ -37,7 +37,7 @@ extern void* fn_801B3D24(void*, s32);
 extern void fn_801B42D0(void*);
 extern s32 lbl_8055E6C0;
 extern u8 lbl_80335D3C[];
-extern s32 fn_801284F8(s32, void*);
+extern s32 operatorNew(s32, void*);
 extern s32 fn_801B5364(s32, void*);
 extern s32 fn_801B3398(void*);
 void* fn_801B3B70(void*);
@@ -204,7 +204,7 @@ s32 fn_801B3398(void* src) {
 #pragma push
 #pragma scheduling invalid_target
 void fn_801B3448(void) {
-    void *check = (void *)fn_801284F8(0x5C0, &lbl_80335D3C);
+    void *check = (void *)operatorNew(0x5C0, &lbl_80335D3C);
     if (check != 0) {
         check = fn_801B3B70(check);
     }
@@ -654,10 +654,10 @@ extern "C" void fn_801B3E24(void *arg0, void *arg1, void *arg2, s32 arg3, s32 ar
 
     if (first < 0 || arg4 < 0) {
         packed = 0xFFFFFFFF;
-    } else if (first >= arg4) {
-        packed = ((u32)first & 0xFFFF) | ((u32)arg4 << 16);
+    } else if (first < arg4) {
+        packed = ((u32)first << 16) | ((u32)arg4 & 0xFFFF);
     } else {
-        packed = ((u32)arg4 & 0xFFFF) | ((u32)first << 16);
+        packed = ((u32)arg4 << 16) | ((u32)first & 0xFFFF);
     }
     selected = fn_801B4570(arg0, packed);
     selectedKey = *(s32 *)selected;
@@ -673,7 +673,7 @@ extern "C" void fn_801B3E24(void *arg0, void *arg1, void *arg2, s32 arg3, s32 ar
         *(volatile s32 *)((u8 *)row + 0x320) = arg3;
         *(volatile f32 *)((u8 *)row + 0x324) = lbl_8055E3C8;
         product = farg0 * *(f32 *)((u8 *)selected + 4);
-        maximum = (maximum > product) ? product : maximum;
+        maximum = (product < maximum) ? product : maximum;
         zero = lbl_80562624;
         x = *(f32 *)arg1;
         *(volatile f32 *)((u8 *)row + 0x30C) = zero;

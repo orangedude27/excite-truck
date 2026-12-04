@@ -32,7 +32,7 @@ extern int lbl_8055FED4;
 extern char lbl_8034CB50[];
 extern char lbl_8034CB5C[];
 void *fn_802D2D14(void);
-void *fn_801284F8(int, void *);
+void *operatorNew(int, void *);
 int fn_8012850C(int, void *);
 void GXInitTexObj(void *, void *, unsigned short, unsigned short, int, int, int, int);
 void GXInitTexObjFilter(void *, int, int);
@@ -45,7 +45,7 @@ void fn_802DD4FC(void) {
     lbl_8055FED0 = *(unsigned short *)((char *)renderInfo + 4);
     lbl_8055FED4 = *(unsigned short *)((char *)renderInfo + 6);
     {
-        void *texObj = fn_801284F8(0x50, lbl_8034CB50);
+        void *texObj = operatorNew(0x50, lbl_8034CB50);
         if (texObj != 0) {
             int height, width;
             height = lbl_8055FED4;
@@ -149,7 +149,7 @@ void fn_802DD754(void)
 {
   float *entry;
   register int i;
-  register int j;
+  int j;
   register int one;
   register void *texObj;
   int new_var;

@@ -5,7 +5,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef float f32;
 typedef int M2C_UNK;
-extern void *fn_801284F8(unsigned int, void *);
+extern void *operatorNew(unsigned int, void *);
 extern void *fn_8012850C(s32, void *);
 extern void fn_801312EC(void *, void *);
 __declspec(section ".sdata") extern char lbl_8055C0E0[];
@@ -799,7 +799,7 @@ void *fn_8024F17C(void *arg0, void **arg1, s32 *arg2, s32 *arg3, void *arg4, voi
     extern void *fn_80018A8C(void *, void *);
     extern s32 fn_80019258(void *, s32 *, s32 *);
     extern void *fn_8001EFC0(s32, void *);
-    extern void *fn_801284F8(unsigned int, void *);
+    extern void *operatorNew(unsigned int, void *);
     extern void *fn_8012850C(s32, void *);
     extern void fn_80130FCC(void *, s32, void *);
     extern void *getValueFile(void *);
@@ -852,7 +852,7 @@ void *fn_8024F17C(void *arg0, void **arg1, s32 *arg2, s32 *arg3, void *arg4, voi
     M2C_FIELD(this_obj, void *, 0) = lbl_803444D8;
     M2C_FIELD(this_obj, f32, 0x28) = 0.0f;
     if (lbl_8055F2E8 == 0) {
-        temp_r3_3 = fn_801284F8(8, &lbl_8055C114);
+        temp_r3_3 = operatorNew(8, &lbl_8055C114);
         if (temp_r3_3 != 0) {
             temp_r3_4 = (void **)getValueFile(lbl_80344760);
             M2C_FIELD(temp_r3_3, s32, 4) = 0;
@@ -1296,7 +1296,7 @@ void *fn_8025007C(s32 count) {
     void *list;
     void *elements;
     /* Allocate and initialize a chassis list: object storage, per-chassis entries, and event path subobject. */
-    list = fn_801284F8(0x20, lbl_80344378);
+    list = operatorNew(0x20, lbl_80344378);
     if (list != 0) {
         *(void **)list = lbl_80344384;
         elements = fn_8012850C(count * 0x48, &lbl_8055C0E0);
@@ -2041,7 +2041,7 @@ extern "C" void fn_80251B04(void *arg0) {
 extern void fn_80255904(s32);
 extern void fn_80214A9C(s32, f32);
 extern void fn_80221F94(void *, s32);
-extern void *fn_801284F8(u32, void *);
+extern void *operatorNew(u32, void *);
 extern void *fn_8012850C(s32, void *);
 extern void fn_801312EC(void *, void *);
 extern f32 lbl_80563960, lbl_805639C0;

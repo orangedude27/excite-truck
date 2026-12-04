@@ -226,7 +226,7 @@ extern unsigned char lbl_80498F78[];
        property and dispatches to the string, firetext, extra_delay or allow_keys constructor,
        registering constructed items in the global credits item list. */
     extern char lbl_8055C45C[4], lbl_8055C464[4], lbl_8055C46C[4], lbl_8055C474[4], lbl_8055C47C[4], lbl_8055C484[4];
-    extern void *fn_801284F8(unsigned int, void *);
+    extern void *operatorNew(unsigned int, void *);
     extern void fn_8026523C(void *), fn_80265558(void *), fn_802655A4(void *);
     extern void fn_80265268(void *, int, char *, float), fn_8026557C(void *, float), fn_80265610(void *, float);
     char *strings=lbl_80346338;
@@ -245,7 +245,7 @@ extern unsigned char lbl_80498F78[];
         *(char **)((char *)item+8)=props->getString(lbl_8055C474);
         *(int *)((char *)item+12)=0;
     } else if (stricmp(type,strings+0xf0)==0) {
-        textItem=fn_801284F8(0xbc,strings+0xfc);
+        textItem=operatorNew(0xbc,strings+0xfc);
         if (textItem) textItem=((void *(*)(void *))fn_8026523C)(textItem);
         timer=props->getFloat(lbl_8055C484,lbl_80563BF0);
         line=props->getString(lbl_8055C474);
@@ -256,7 +256,7 @@ extern unsigned char lbl_80498F78[];
         fn_80264098(item,5);
         *(void **)((char *)item+8)=textItem;
     } else if (stricmp(type,strings+0x108)==0) {
-        delayItem=fn_801284F8(0x20,strings+0x114);
+        delayItem=operatorNew(0x20,strings+0x114);
         if(delayItem) delayItem=((void *(*)(void *))fn_80265558)(delayItem);
         timer=props->getFloat(lbl_8055C484,lbl_80563BF0);
         fn_8026557C(delayItem,timer);
@@ -265,7 +265,7 @@ extern unsigned char lbl_80498F78[];
         fn_80264098(item,5);
         *(void **)((char *)item+8)=delayItem;
     } else if (stricmp(type,strings+0x120)==0) {
-        keyItem=fn_801284F8(0x24,strings+0x12c);
+        keyItem=operatorNew(0x24,strings+0x12c);
         if(keyItem) keyItem=((void *(*)(void *))fn_802655A4)(keyItem);
         timer=props->getFloat(lbl_8055C484,lbl_80563BF0);
         fn_80265610(keyItem,timer);
@@ -326,14 +326,14 @@ void fn_80264444(void *arg0) {
 /* Credits-page item that references the "QuitHotkey" handler object: allocates and
  * initializes it, registers it in the global credits item list, then stores it in the item. */
 void fn_80264484(void *arg0) {
-    extern void *fn_801284F8(unsigned int, void *);
+    extern void *operatorNew(unsigned int, void *);
     extern char lbl_803464A8[];
     extern char lbl_803464F8[];
     extern unsigned char lbl_80498F78[];
     void *quitHotkey;
     CreditsItem *item = (CreditsItem *)arg0;
 
-    quitHotkey = fn_801284F8(0x18, lbl_803464A8);
+    quitHotkey = operatorNew(0x18, lbl_803464A8);
     if (quitHotkey != 0) {
         *(int *)((char *)quitHotkey + 0x14) = 0;
         *(void **)quitHotkey = lbl_803464F8;

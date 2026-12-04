@@ -35,7 +35,7 @@ extern char lbl_80558C80[8];
 extern char lbl_80558C88[8];
 extern float lbl_80560420, lbl_80560424;
 extern float lbl_80560428, lbl_8056042C, lbl_80560430, lbl_80560434, lbl_80560438;
-extern void *fn_801284F8(int, void*);
+extern void *operatorNew(int, void*);
 extern void* ArtSetGet(void*);
 extern void findDecalTrackCrossing(void*, float*);
 extern int fn_8012C33C(void*);
@@ -79,9 +79,9 @@ void fn_80019BBC(void) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-inline void *operator new(unsigned long size, char *name) { return fn_801284F8(size, name); }
+inline void *operator new(unsigned long size, char *name) { return operatorNew(size, name); }
 struct HeapName { char name[12]; };
-inline void *operator new(unsigned long size, HeapName &tag) { return fn_801284F8(size, tag.name); }
+inline void *operator new(unsigned long size, HeapName &tag) { return operatorNew(size, tag.name); }
 
 struct TrackMarker {
     int type;
@@ -882,7 +882,7 @@ extern float lbl_8056042C;
 extern float lbl_80560430;
 extern float lbl_80560434;
 extern float lbl_80560438;
-extern void* fn_801284F8(int, void*);
+extern void* operatorNew(int, void*);
 extern void* ArtSetGet(void*);
 extern void findDecalTrackCrossing(void*, float*);
 extern int fn_8012C33C(void*);

@@ -44,7 +44,7 @@ extern "C" void Abend_Log(const char *, ...);
 extern "C" f32 lbl_8056199C;
 #pragma cplusplus reset
 typedef struct PtrVec { void **data; s32 count; } PtrVec;
-extern s32 fn_801284F8(s32, const char *);
+extern s32 operatorNew(s32, const char *);
 extern char lbl_80330A90[];
 extern void fn_80144504(void **);
 extern void *fn_8016CEC0(void *, s32);
@@ -481,7 +481,7 @@ extern "C" void *fn_8016BE60(void *setup) {
      * it, install its vtable and sub-objects, add one "playerdata" entry per slot
      * in setup's count, then initialize the region/difficulty fields and the
      * "chal_prerace.sfx" sound. */
-    u8 *master = (u8 *)fn_801284F8(0x1B4, lbl_803306D0 + 0x20);
+    u8 *master = (u8 *)operatorNew(0x1B4, lbl_803306D0 + 0x20);
     char *strings = lbl_803306D0;
     if (master != 0) {
         fn_80144504((void **)master);
@@ -492,7 +492,7 @@ extern "C" void *fn_8016BE60(void *setup) {
         lbl_8055E378 = (s32)master;
         fn_8016CEFC(master + 4);
         for (s32 entryIndex = 0; entryIndex < *(s32 *)((u8 *)setup + 0x3E0); entryIndex++) {
-            void *newEntry = (void *)fn_801284F8(0x10, strings + 0x30);
+            void *newEntry = (void *)operatorNew(0x10, strings + 0x30);
             if (newEntry != 0) newEntry = fn_8016CEC0(newEntry, entryIndex);
             void *entry = newEntry;
             fn_8016CE9C(master + 4, &entry);
@@ -699,7 +699,7 @@ extern "C" void fn_8016C328(void *arg0) {
         fn_8016CE94((u8 *)arg0 + 8, 120.0f);
     }
     fn_801345D8(buf, 0x1E, base + 0x5C);
-    obj = (void *)fn_801284F8(0x10, base + 0x6C);
+    obj = (void *)operatorNew(0x10, base + 0x6C);
     if (obj) {
         obj = fn_8016CD68(obj, fn_8016CDF8(arg0, cfg), (s32)(base + 0x80));
     }
@@ -728,7 +728,7 @@ get:
     }
     *(s32 *)((u8 *)arg0 + 0x3C) = fn_8016C760(*(void **)((u8 *)arg0 + 0x18));
     *(s32 *)((u8 *)arg0 + 0x38) = ((s32 (*)(void *))countAvailableRingSets)(arg0);
-    obj = (void *)fn_801284F8(0x10, base + 0xE8);
+    obj = (void *)operatorNew(0x10, base + 0xE8);
     if (obj) {
         obj = fn_8016C598(obj, *(s32 *)((u8 *)arg0 + 0x38), (int)(base + 0xE8));
     }
@@ -884,7 +884,7 @@ extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
     List8016C768 **out = (List8016C768 **)arg0;
     Doc *doc = (Doc *)arg1;
     Doc **coll = (Doc **)arg2;
-    list = (List8016C768 *)fn_801284F8(0x10, str + 0x114);
+    list = (List8016C768 *)operatorNew(0x10, str + 0x114);
     if (list != 0) {
         count1 = 0;
         i1 = 0;
@@ -904,7 +904,7 @@ extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
         }
     }
     out[0] = list;
-    list = (List8016C768 *)fn_801284F8(0x10, str + 0x13C);
+    list = (List8016C768 *)operatorNew(0x10, str + 0x13C);
     if (list != 0) {
         count2 = 0;
         i2 = 0;
@@ -1007,7 +1007,7 @@ s32 fn_8016CD4C(void *arg0) {
 /* Builds an "rc_object_files" set: allocates count entries of 0x14 bytes behind
  * the runtime's 0x10-byte array header and has the array constructor
  * fn_8002F37C build each one with fn_8016CDE0 (fn_8016C168 is what takes an
- * entry apart again), then points the 0x10-byte container fn_801284F8 just
+ * entry apart again), then points the 0x10-byte container operatorNew just
  * allocated at them: data/data2 the entries, count how many there are and
  * index the next one fn_8016CD4C hands out. */
 void *fn_8016CD68(void *container, s32 count, s32 allocName) {
@@ -1949,7 +1949,7 @@ f32 fn_8016E878(void) {
 extern char lbl_80330BC8[];
 extern char lbl_80330BD8[];
 extern void *fn_80145E70(const char *);
-extern s32 fn_801284F8(s32, const char *);
+extern s32 operatorNew(s32, const char *);
 extern void *fn_802ADDD8(s32);
 extern void fn_8016EA9C(void *);
 extern void fn_8016E984(void *);
@@ -1992,7 +1992,7 @@ void fn_8016E918(void *owner) {
 
     void *artAnimManager;
     *(void **)((u8 *)owner + 0x98) = fn_80145E70(freestyleConfig);
-    artAnimManager = (void *)fn_801284F8(8, managerTag);
+    artAnimManager = (void *)operatorNew(8, managerTag);
     if (artAnimManager != 0) {
         artAnimManager = ((void *(*)(void *, s32))fn_802ADDD8)(artAnimManager, 1);
     }
@@ -3774,7 +3774,7 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
 extern char lbl_80330BC8[];
 extern char lbl_80330BD8[];
 extern void *fn_80145E70(const char *);
-extern s32 fn_801284F8(s32, const char *);
+extern s32 operatorNew(s32, const char *);
 extern void *fn_802ADDD8(s32);
 extern void fn_8016EA9C(void *);
 extern void fn_8016E984(void *);

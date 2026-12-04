@@ -86,7 +86,7 @@ __declspec(section ".sdata") extern char lbl_8055B860[];
 #pragma use_lmw_stmw off
 void fn_8025E034(void)
 {
-    extern void *fn_801284F8(int, const char *);
+    extern void *operatorNew(int, const char *);
     extern void *lbl_8055F2E4;
     extern int lbl_8055F2E8;
     struct DbgMenu { int w0; DbgMenuItem *items; int w2; int w3; int w4; };
@@ -118,7 +118,7 @@ void fn_8025E034(void)
     {
         int i;
         for (i = 0; i < 6; i++) {
-            void *obj = fn_801284F8(0x30, str + 0xC);
+            void *obj = operatorNew(0x30, str + 0xC);
             if (obj != 0)
                 obj = fn_8025F9C0(obj);
             ctx.objs[i] = obj;
@@ -976,7 +976,7 @@ struct ParamDir_8025FA18 {
     virtual ParamItem_8025FA18 *getAt(int);
 };
 #pragma cplusplus reset
-extern void *fn_801284F8(int, const char *);
+extern void *operatorNew(int, const char *);
 extern "C" void *fn_8012850C(int, const char *);
 extern void *getValueFile(const char *);
 extern void releaseValueFile(void *);
@@ -1011,7 +1011,7 @@ extern "C" void *fn_8025FA18(void) {
     char c;
     int *record;
     if (lbl_8055F2E8 == 0) {
-        heap = fn_801284F8(8, lbl_8055C114);
+        heap = operatorNew(8, lbl_8055C114);
         if (heap != 0) {
             set = (ParamDir_8025FA18 *)getValueFile(lbl_80344760);
             *(int *)((char *)heap + 4) = 0;

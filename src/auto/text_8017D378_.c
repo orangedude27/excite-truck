@@ -15,7 +15,7 @@ __declspec(section ".data") extern float lbl_80558DC4;
 #pragma small_data off
 extern char lbl_80331D18[];
 #pragma small_data on
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern void fn_8017B0F8(void);
 extern void fn_8017A580(void *);
 extern void fn_8019EECC(void *, void *);
@@ -180,10 +180,10 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
 /* Allocate and initialize a 0x230-byte Ball body (vtable lbl_80331D18),
  * returning it with the primary and secondary (+0x1EC) vtable pointers set. */
 void *fn_8017D688(void) {
-    extern void *fn_801284F8(int, void *);
+    extern void *operatorNew(int, void *);
     extern void fn_8017B0B0(void);
     extern int lbl_8055A310;
-    void *obj = fn_801284F8(0x230, &lbl_8055A310);
+    void *obj = operatorNew(0x230, &lbl_8055A310);
     if (obj != 0) {
         fn_8017B0B0();
         *(void **)obj = lbl_80331D18;
@@ -226,7 +226,7 @@ extern "C" void fn_8017D6E0(void *arg0, void *arg1) {
     *(float *)(a + 0x224) = *(float *)(b + 0x34);
     *(float *)(a + 0x228) = *(float *)(b + 0x38);
     *(float *)(a + 0x22C) = *(float *)(b + 0x3C);
-    obj = (char *)fn_801284F8(0x54, lbl_80331DB4);
+    obj = (char *)operatorNew(0x54, lbl_80331DB4);
     if (obj != 0) {
         f32 zero = 0.0f;
         *(void **)(obj + 0xC) = a + 0x3C;
@@ -246,8 +246,8 @@ extern "C" void fn_8017D6E0(void *arg0, void *arg1) {
         *(float *)(obj + 0x44) = zero;
         *(float *)(obj + 0x48) = zero;
         *(char *)(obj + 0x4C) = 0;
-        *(float *)(obj + 0x50) = zero;
         *(float *)(obj + 0x28) = v[0];
+        *(float *)(obj + 0x50) = zero;
         *(float *)(obj + 0x2C) = v[1];
         *(float *)(obj + 0x30) = v[2];
         if (arg0 != 0) fn_8019EECC(arg0, obj + 0x28);
@@ -344,7 +344,7 @@ extern void *fn_80178C9C(void);
 extern float lbl_80561BE0;
 extern float lbl_80561BE4;
 extern double lbl_80561BE8;
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern void fn_8017B0B0(void);
 extern int lbl_8055A310;
 extern char lbl_80331D18[];

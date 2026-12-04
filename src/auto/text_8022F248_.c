@@ -147,7 +147,7 @@ int fn_80230020(void);
 void fn_8022F824(void *);
 void Abend_Log(void *);
 
-void *fn_801284F8(int, const char *);
+void *operatorNew(int, const char *);
 void fn_80128668(void *);
 int fn_8022EDC4(void);
 void fn_801BFD34(void *, void *, int);
@@ -158,14 +158,14 @@ void fn_8022F364(void *quad) {
     if (quad == 0) return;
     node = lbl_8055F014;
     if (node == 0) {
-        node = fn_801284F8(0xc, lbl_803403CC);
+        node = operatorNew(0xc, lbl_803403CC);
         lbl_8055F014 = node;
         *(void **)node = quad;
         *(int *)((char *)lbl_8055F014 + 4) = 1;
         *(void **)((char *)lbl_8055F014 + 8) = 0;
     } else {
         while (*(void **)((char *)node + 8) != 0) node = *(void **)((char *)node + 8);
-        *(void **)((char *)node + 8) = fn_801284F8(0xc, lbl_803403CC);
+        *(void **)((char *)node + 8) = operatorNew(0xc, lbl_803403CC);
         node = *(void **)((char *)node + 8);
         *(void **)node = quad;
         *(int *)((char *)node + 4) = 1;
@@ -296,7 +296,7 @@ void *fn_8022F638(char *textureName, unsigned char paramA, unsigned char paramB,
 
     if (textureName == 0) return 0;
     ((void *(*)(void))fn_8022F2FC)();
-    quad = fn_801284F8(0xb4, &lbl_8055B98C);
+    quad = operatorNew(0xb4, &lbl_8055B98C);
     if (fn_8012C33C(textureName) != 0) {
         *(int *)((char *)quad + 0x30) = RegisterTextureByName(textureName, 0);
         *(int *)((char *)quad + 0x80) = intParam;

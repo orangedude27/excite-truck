@@ -14,7 +14,7 @@ extern char lbl_80340308[]; /* "UIcontext: Some contexts not pop..." */
 extern char lbl_80340344[]; /* "UIContext" */
 extern f32 lbl_805635E0;  /* 1.0f */
 extern f32 lbl_805635E4;
-extern void *fn_801284F8(u32, void *); /* named-heap allocation */
+extern void *operatorNew(u32, void *); /* named-heap allocation */
 extern void *fn_8012A13C(void *, void *, u32, u32); /* build an ObjectPool */
 extern void *fn_8012A2D8(void **);     /* pop an element from a pool */
 extern void fn_8012A364(void **, void *); /* push an element back onto a pool */
@@ -65,7 +65,7 @@ void *fn_8022E9E0(int unused0, void *unused1) {
     (void)unused0;
     (void)unused1;
     if (lbl_8055EFF4 == 0) {
-        pool = fn_801284F8(0x20, lbl_80340280);
+        pool = operatorNew(0x20, lbl_80340280);
         if (pool != 0) {
             pool = fn_8012A13C(pool, lbl_80340280, 0x20, 8);
         }
@@ -97,7 +97,7 @@ int fn_8022EAB8(int unused0, void *unused1) {
     (void)unused0;
     (void)unused1;
     if (sUIContextLiveCount == 0) {
-        uiPool = fn_801284F8(0x20, STR_UICONTEXT_POOL);
+        uiPool = operatorNew(0x20, STR_UICONTEXT_POOL);
         if (uiPool != 0) {
             uiPool = fn_8012A13C(uiPool, STR_UICONTEXT_POOL, 0x20, 0x3c);
         }
@@ -130,7 +130,7 @@ extern "C" void fn_8022EB30(void *context) {
 void fn_8022EB90(void) {
     /* Initialize the global list record: warn if one already exists, allocate an 8-byte {head, tail} block, and clear both links. */
     if (lbl_8055F004 != 0) ((void (*)(const char *, ...))Abend_Panic)(lbl_803402A0);
-    lbl_8055F004 = (s32)fn_801284F8(8, lbl_803402F4);
+    lbl_8055F004 = (s32)operatorNew(8, lbl_803402F4);
     *(s32 *)lbl_8055F004 = 0;
     ((s32 *)lbl_8055F004)[1] = *(s32 *)lbl_8055F004;
 }

@@ -9,7 +9,7 @@ extern char lbl_8055B4F0;
 extern void *lbl_8055B4D8;
 extern int lbl_8055B4DC;
 extern char lbl_8055B4E8;
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern void fn_8000DBC8(void *);
 extern int ConfigGetSCSoundMode(void); /* config.c: the cached SCSoundMode */
 extern void fn_8020A72C(void);
@@ -185,7 +185,7 @@ void initSoundMixer(int initBackends) {
         int count;
 
         memset((void *)MIXER_DEVICES, 0, 0x20);
-        nullMixer = fn_801284F8(0x10, NULL_MIXER_NAME);
+        nullMixer = operatorNew(0x10, NULL_MIXER_NAME);
         if (nullMixer != 0) {
             *(void **)nullMixer = NULL_MIXER_VTABLE;
             memset((char *)nullMixer + 4, 0, 0xC);
@@ -530,7 +530,7 @@ void fn_8020927C(void) {
 
 }
 
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern char lbl_8033C1C0[];
 extern char lbl_8033C0E8[];
 /* Allocate a 12-byte "Null Sound" object: on success install its vtable and set value 3. */
@@ -538,7 +538,7 @@ void SoundCreateNullSource(void) {
 #define sNullSoundTag lbl_8033C1C0
 #define sNullSoundVTable lbl_8033C0E8
     struct Obj { void *vtable; int pad; int value; };
-    struct Obj *soundObj = (struct Obj *)fn_801284F8(12, sNullSoundTag);
+    struct Obj *soundObj = (struct Obj *)operatorNew(12, sNullSoundTag);
 
     if (soundObj) {
         soundObj->vtable = sNullSoundVTable;
@@ -686,6 +686,6 @@ void fn_80209408(void) {
 void fn_8020940C(void *paramBlock) {
 
 }
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern char lbl_8033C1C0[];
 extern char lbl_8033C0E8[];

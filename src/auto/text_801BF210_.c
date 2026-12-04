@@ -22,14 +22,14 @@ void fn_801BF210(void) {
 
 #pragma scheduling invalid_target
 void *fn_801BF214(void) {
-    extern void *fn_801284F8(int, void *);
+    extern void *operatorNew(int, void *);
     extern void fn_8017B0B0(void);
     extern int fn_801C1BA4(int, int, int, void *, int);
     extern int lbl_8055A948;
     extern char lbl_80336A90[];
     extern char lbl_80437D48[];
     extern int lbl_8055E7BC;
-    void *p = fn_801284F8(0x278, &lbl_8055A948);
+    void *p = operatorNew(0x278, &lbl_8055A948);
     if (p != 0) {
         int index;
         fn_8017B0B0();
@@ -59,8 +59,8 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern int fn_8017EAFC(int);
   extern int fn_8017EB04(int);
   extern void fn_801C1CBC(int, int, void *, int, void *, int, void *);
-  extern void fn_801C256C(int, int, int, int);
   extern void fn_801E9DC4(void);
+  extern void fn_801C256C(int, int, int, int);
   extern void GXInitLightAttnA_80144B44(void *, float, float, float);
   extern float fn_801C0178(void);
   extern int fn_801C0170(void *);
@@ -75,10 +75,10 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern void GXInitLightAttnA_801BFEBC(void *, float, float, float);
   extern long fn_801BFEB4(long);
   extern void fn_801BFEB0(void);
-  extern void fn_801BFE7C(float *, float *, float *);
   extern void fn_801BFD34(float *, float *, const float *);
-  extern void buildOrthonormalBasis(char *, float *, FV3 *);
-  extern void composeTransformInv(float *, const float *, const float *, int);
+  extern void fn_801BFE7C(float *, float *, float *);
+  extern void fn_801BFB2C(char *, float *, FV3 *);
+  extern void fn_801BF75C(float *, const float *, const float *, int);
   extern int fn_801BF754(int);
   extern float lbl_805628C0;
   extern float lbl_805628C4;
@@ -105,7 +105,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     int sp130[24];
   } frame;
   register void *found;
-  int cb;
+  long cb;
   if (((float) fabs(arg3[0] - arg4[0])) <= (*((float *) lbl_80558DC4)))
   {
     if (((float) fabs(arg3[1] - arg4[1])) <= (*((float *) lbl_80558DC4)))
@@ -146,7 +146,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
       sc.cnt = lbl_8055E7BC;
       for (j = 0; j < sc.cnt; j++)
       {
-        void *obj = *sc.ptr;
+        register void *obj = *sc.ptr;
         f0val = *((float *) (((char *) obj) + 0x218));
         if (f0val <= f1val)
         {
@@ -158,7 +158,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
 
     }
   }
-  if (found != 0)
+  if (found)
   {
     *((float *) (((char *) found) + 0x218)) = fn_801C0178();
     *((int *) (((char *) found) + 0x1EC)) = arg0;
@@ -201,15 +201,15 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     fn_801BFE7C(frame.sp20, arg4, arg2);
     *((int *) (((char *) found) + 0x21C)) = 0;
     *((int *) (((char *) found) + 0x220)) = 0;
-    *((int *) (((char *) found) + 0x224)) = 1;
     *((int *) (((char *) found) + 0x228)) = 0;
+    *((int *) (((char *) found) + 0x224)) = 1;
     *((int *) (((char *) found) + 0x22C)) = 2;
     new_var = (char *) found;
     fn_8017E388(new_var + 0x230, 1, 0);
     {
-      int c;
+      unsigned c;
       int b;
-      int a;
+      unsigned int a;
       float cond2;
       float cond1;
       a = 1;
@@ -264,7 +264,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
           p[4] = f31v;
           p += 5;
         }
-        while (idx < 4);
+        while (4 > idx);
       }
     }
     fn_8001BA68(frame.sp80);
@@ -285,8 +285,8 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
       while (idx < 4);
     }
     fn_80144DC8(frame.spB0);
-    buildOrthonormalBasis(found, frame.spB0, (FV3 *) frame.sp80);
-    ((void (*)(float *, float *, float *)) composeTransformInv)((float *) (((char *) found) + 0x230), frame.sp50, frame.spB0);
+    fn_801BFB2C(found, frame.spB0, (FV3 *) frame.sp80);
+    ((void (*)(float *, float *, float *)) fn_801BF75C)((float *) (((char *) found) + 0x230), frame.sp50, frame.spB0);
     {
       int idx = 0;
       int *dstp = frame.sp38;
@@ -296,7 +296,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
         dstp[0] = *srcp;
         dstp[1] = fn_801602B4(arg0);
         srcp++;
-        idx++;
+        idx += 1;
         dstp[2] = 0;
         dstp += 3;
       }
@@ -743,7 +743,7 @@ void fn_801C0204(void *obj, int *param) {
     };
     extern void *memset(void *, int, unsigned int);
     extern void fn_8017B0F8(void *, void *);
-    extern void *fn_801284F8(int, void *);
+    extern void *operatorNew(int, void *);
     extern void *fn_801A25F8(void *, void *, int, void *, float);
     extern void fn_80179F94(void *, void *);
     extern float lbl_805628B8, lbl_805628D0, lbl_805628D4, lbl_805628D8;
@@ -781,7 +781,7 @@ void fn_801C0204(void *obj, int *param) {
         frame.stack6 = f3;
         frame.stack1 = f3;
         frame.stack5 = f3;
-        result = ((void *(*)(int, const char *, float, float, float))fn_801284F8)(
+        result = ((void *(*)(int, const char *, float, float, float))operatorNew)(
             0x34, lbl_80336AE4, f1, f2, f3);
     }
     if (result != 0) {
@@ -801,7 +801,7 @@ static inline void helper_801C02F4(void *self, int flag) {
     }
 }
 
-#pragma opt_propagation reset
+#pragma opt_peephole off
 void fn_801C02F4(void *arg0) {
     struct Mat43 {
         float m[4][3];
@@ -858,6 +858,7 @@ void fn_801C02F4(void *arg0) {
         *(float *)((char *)self + 0x274) = f2;
     }
 }
+#pragma opt_peephole reset
 int fn_801C0440(void *sceneLight) {
     // Nonzero if this scene light is in use: +0x1EC holds its owner id (0 when free).
     return *(int *)((char *)sceneLight + 0x1EC) != 0;
@@ -873,7 +874,7 @@ int fn_801C0454(void *arg0) {
     extern int fn_801E9E78(void *, float *, float *, void *, int);
     extern void fn_801C2694(int, void *, int *, float *, float *, void *, void *);
     extern float fn_80144CC8(float);
-    extern void concatTransform34(void *, void *, void *, int);
+    extern void fn_801C092C(void *, void *, void *, int);
     extern void fn_801C0D3C(void *);
     extern void fn_801C0D6C(void *);
     extern float fn_801C0E44(FV3 *v);
@@ -941,7 +942,7 @@ int fn_801C0454(void *arg0) {
                 } else {
                     fn_801C0D3C(&frame.sp100[0]);
                 }
-                ((void (*)(void *, void *, void *))concatTransform34)(frame.sp130, (char *)arg0 + 0x230, &frame.sp100[0]);
+                ((void (*)(void *, void *, void *))fn_801C092C)(frame.sp130, (char *)arg0 + 0x230, &frame.sp100[0]);
                 {
                     struct Pt *dst = (struct Pt *)((char *)arg0 + 0x3C);
                     struct Pt *src = (struct Pt *)frame.sp130;
@@ -1110,71 +1111,79 @@ void fn_801C0E60(float *out, float *lhs, float *rhs) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-void fn_801C0E94(void *arg0, int arg1) {
-    extern float lbl_805628BC, lbl_8055E460;
-    extern char lbl_80558DC4[];
-    unsigned char *src = (unsigned char *)arg0;
-    unsigned char *dst = (unsigned char *)arg1 + *(unsigned int *)(src + 8);
-    float base = lbl_805628BC;
-    float top = lbl_8055E460;
-    float delta = top - base;
-    if ((float)fabs((double)delta) <= *(float *)lbl_80558DC4) {
-        unsigned int v0 = *(unsigned int *)(src + 0x70);
-        unsigned int v1 = *(unsigned int *)(src + 0x74);
-        *(unsigned int *)(dst + 0x00) = v0;
-        *(unsigned int *)(dst + 0x04) = v1;
-        v0 = *(unsigned int *)(src + 0x78);
-        v1 = *(unsigned int *)(src + 0x7C);
-        *(unsigned int *)(dst + 0x08) = v0;
-        *(unsigned int *)(dst + 0x0C) = v1;
-        v0 = *(unsigned int *)(src + 0x80);
-        v1 = *(unsigned int *)(src + 0x84);
-        *(unsigned int *)(dst + 0x10) = v0;
-        *(unsigned int *)(dst + 0x14) = v1;
-        v0 = *(unsigned int *)(src + 0x88);
-        v1 = *(unsigned int *)(src + 0x8C);
-        *(unsigned int *)(dst + 0x18) = v0;
-        *(unsigned int *)(dst + 0x1C) = v1;
-        *(unsigned int *)(dst + 0x20) = *(unsigned int *)(src + 0x90);
-        v0 = *(unsigned int *)(src + 0x94);
-        v1 = *(unsigned int *)(src + 0x98);
-        *(unsigned int *)(dst + 0x24) = v0;
-        *(unsigned int *)(dst + 0x28) = v1;
-        *(unsigned int *)(dst + 0x2C) = *(unsigned int *)(src + 0x9C);
-    } else {
-        struct Blend6 { float v[6]; } tmp[2];
-        float *a = (float *)(src + 0x70);
-        float *b = (float *)(src + 0xA0);
-        int i;
-        for (i = 0; i < 2; i++) {
-            float a0 = a[0], a1 = a[1], a2 = a[2], a3 = a[3], a4 = a[4], a5 = a[5];
-            float b0 = b[0], b1 = b[1], b2 = b[2], b3 = b[3], b4 = b[4], b5 = b[5];
-            tmp[i].v[0] = b0 + lbl_8055E460 * (a0 - b0);
-            tmp[i].v[1] = b1 + lbl_8055E460 * (a1 - b1);
-            tmp[i].v[2] = b2 + lbl_8055E460 * (a2 - b2);
-            tmp[i].v[3] = b3 + lbl_8055E460 * (a3 - b3);
-            tmp[i].v[4] = b4 + lbl_8055E460 * (a4 - b4);
-            tmp[i].v[5] = b5 + lbl_8055E460 * (a5 - b5);
-            a += 6;
-            b += 6;
-        }
-        *(unsigned int *)(dst + 0x00) = *(unsigned int *)&tmp[0].v[0];
-        *(unsigned int *)(dst + 0x04) = *(unsigned int *)&tmp[0].v[1];
-        *(unsigned int *)(dst + 0x08) = *(unsigned int *)&tmp[0].v[2];
-        *(unsigned int *)(dst + 0x0C) = *(unsigned int *)&tmp[0].v[3];
-        *(unsigned int *)(dst + 0x10) = *(unsigned int *)&tmp[0].v[4];
-        *(unsigned int *)(dst + 0x14) = *(unsigned int *)&tmp[0].v[5];
-        *(unsigned int *)(dst + 0x18) = *(unsigned int *)&tmp[1].v[0];
-        *(unsigned int *)(dst + 0x1C) = *(unsigned int *)&tmp[1].v[1];
-        *(unsigned int *)(dst + 0x20) = *(unsigned int *)&tmp[1].v[2];
-        *(unsigned int *)(dst + 0x24) = *(unsigned int *)&tmp[1].v[3];
-        *(unsigned int *)(dst + 0x28) = *(unsigned int *)&tmp[1].v[4];
-        *(unsigned int *)(dst + 0x2C) = *(unsigned int *)&tmp[1].v[5];
+void fn_801C0E94(void *arg0, int arg1)
+{
+  extern float lbl_805628BC;
+  extern float lbl_8055E460;
+  extern char lbl_80558DC4[];
+  unsigned char *src = (unsigned char *) arg0;
+  unsigned char *dst = ((unsigned char *) arg1) + (*((unsigned int *) (src + 8)));
+  float base = lbl_805628BC;
+  float top = lbl_8055E460;
+  float delta = top - base;
+  if (((float) fabs(delta)) <= (*((float *) lbl_80558DC4)))
+  {
+    struct Mtx33
+    {
+      float m[9];
+    };
+    struct Vec3
+    {
+      float v[3];
+    };
+    *((struct Mtx33 *) dst) = *((struct Mtx33 *) (src + 0x70));
+    *((struct Vec3 *) (dst + 0x24)) = *((struct Vec3 *) (src + 0x94));
+  }
+  else
+  {
+    struct Blend6
+    {
+      float v[6];
+    } tmp[2];
+    float *a = (float *) (src + 0x70);
+    float *b = (float *) (src + 0xA0);
+    int i;
+    for (i = 0; i < 2; i++)
+    {
+      float a0 = a[0];
+      float a1 = a[1];
+      float b0 = b[0];
+      float a2 = a[2];
+      float a3 = a[3];
+      float a4 = a[4];
+      float a5 = a[5];
+      float b1 = b[1];
+      float b2 = b[2];
+      float b3 = b[3];
+      float b4 = b[4];
+      float b5 = b[5];
+      tmp[i].v[0] = b0 + (lbl_8055E460 * (a0 - b0));
+      tmp[i].v[1] = b1 + (lbl_8055E460 * (a1 - b1));
+      tmp[i].v[2] = b2 + (lbl_8055E460 * (a2 - b2));
+      tmp[i].v[3] = b3 + (lbl_8055E460 * (a3 - b3));
+      tmp[i].v[4] = b4 + (lbl_8055E460 * (a4 - b4));
+      tmp[i].v[5] = b5 + (lbl_8055E460 * (a5 - b5));
+      a += 6;
+      b += 6;
     }
-    *(short *)(dst + 0x30) = *(short *)(src + 0x6C);
-    dst = (unsigned char *)arg1 + *(unsigned int *)(src + 8);
-    *(unsigned int *)(dst + 0x34) = *(unsigned int *)(src + 0x1F0);
-    *(unsigned int *)(dst + 0x38) = *(unsigned int *)(src + 0x1F4);
-    *(unsigned int *)(dst + 0x3C) = *(unsigned int *)(src + 0x1F8);
+
+    *((unsigned int *) (dst + 0x00)) = *((unsigned int *) (&tmp[0].v[0]));
+    *((unsigned int *) (dst + 0x04)) = *((unsigned int *) (&tmp[0].v[1]));
+    *((unsigned int *) (dst + 0x08)) = *((unsigned int *) (&tmp[0].v[2]));
+    *((unsigned int *) (dst + 0x0C)) = *((unsigned int *) (&tmp[0].v[3]));
+    *((unsigned int *) (dst + 0x10)) = *((unsigned int *) (&tmp[0].v[4]));
+    *((unsigned int *) (dst + 0x14)) = *((unsigned int *) (&tmp[0].v[5]));
+    *((unsigned int *) (dst + 0x18)) = *((unsigned int *) (&tmp[1].v[0]));
+    *((unsigned int *) (dst + 0x1C)) = *((unsigned int *) (&tmp[1].v[1]));
+    *((unsigned int *) (dst + 0x20)) = *((unsigned int *) (&tmp[1].v[2]));
+    *((unsigned int *) (dst + 0x24)) = *((unsigned int *) (&tmp[1].v[3]));
+    *((unsigned int *) (dst + 0x28)) = *((unsigned int *) (&tmp[1].v[4]));
+    *((unsigned int *) (dst + 0x2C)) = *((unsigned int *) (&tmp[1].v[5]));
+  }
+  *((short *) (dst + 0x30)) = *((short *) (src + 0x6C));
+  dst = ((unsigned char *) arg1) + (*((unsigned int *) (src + 8)));
+  *((unsigned int *) (dst + 0x34)) = *((unsigned int *) (src + 0x1F0));
+  *((unsigned int *) (dst + 0x38)) = *((unsigned int *) (src + 0x1F4));
+  *((unsigned int *) (dst + 0x3C)) = *((unsigned int *) (src + 0x1F8));
 }
 #pragma pop

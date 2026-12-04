@@ -73,7 +73,7 @@ extern f32 lbl_80560478;
 extern char lbl_802FDC84[], lbl_802FDC5C[], lbl_802FDC48[], lbl_802FDC34[];
 extern "C" int lbl_802FDC98[];
 extern "C" void* fn_80145E70(void*);
-extern "C" void* fn_801284F8(u32, void*);
+extern "C" void* operatorNew(u32, void*);
 extern "C" void* RegisterTextureByName(void*, s32);
 extern "C" void* fn_80207848(void*, s32);
 extern char lbl_80558D08[4];
@@ -155,18 +155,18 @@ extern "C" void fn_8001DB54(void) {
     lbl_8055D600 = (void**)fn_80145E70((void*)(base + 0x28));
     lbl_8055D604 = (void**)fn_80145E70((void*)(base + 0x38));
 
-    object = fn_801284F8(0xC, (void*)(base + 0x48));
+    object = operatorNew(0xC, (void*)(base + 0x48));
     if (object != 0) {
         *(void**)object = lbl_802FDC98;
         *(void**)((u8*)object + 4) = RegisterTextureByName((void*)(base + 0x58), 0);
     }
     lbl_80358680[0] = object;
 
-    object = fn_801284F8(0x64, (void*)(base + 0x68));
+    object = operatorNew(0x64, (void*)(base + 0x68));
     if (object != 0) *(void**)object = lbl_802FDC84;
     lbl_80358680[1] = object;
 
-    object = fn_801284F8(0x38, (void*)(base + 0x78));
+    object = operatorNew(0x38, (void*)(base + 0x78));
     if (object != 0) {
         f32 initial_value = lbl_80560478;
         *(void**)object = lbl_802FDC70;
@@ -184,15 +184,15 @@ extern "C" void fn_8001DB54(void) {
     }
     lbl_80358680[2] = object;
 
-    object = fn_801284F8(0x44, (void*)(base + 0x98));
+    object = operatorNew(0x44, (void*)(base + 0x98));
     if (object != 0) *(void**)object = lbl_802FDC5C;
     lbl_80358680[3] = object;
 
-    object = fn_801284F8(4, (void*)(base + 0xA8));
+    object = operatorNew(4, (void*)(base + 0xA8));
     if (object != 0) *(void**)object = lbl_802FDC48;
     lbl_80358680[4] = object;
 
-    object = fn_801284F8(4, (void*)(base + 0xB8));
+    object = operatorNew(4, (void*)(base + 0xB8));
     if (object != 0) *(void**)object = lbl_802FDC34;
     lbl_80358680[5] = object;
 }

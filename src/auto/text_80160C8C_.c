@@ -69,7 +69,7 @@ struct Dummy_801616FC_B {
 extern s32 *__AXFXGetLfoSinTable_801769CC(void);
 extern void fn_801796BC(unsigned char);
 extern void *fn_8001285C();
-extern void *fn_801284F8(s32, void *);
+extern void *operatorNew(s32, void *);
 extern char lbl_8032F5DC[];
 extern char lbl_8032F71C[];
 extern char lbl_8032F760[];
@@ -468,7 +468,7 @@ extern "C" void fn_80160CF4(void) {
     text = (char *)lbl_8032F588;
     root = (Root *)fn_8001285C(*__AXFXGetLfoSinTable_801769CC());
     lbl_8055E300 = 0;
-    obj = fn_801284F8(0xC, text + 0x48);
+    obj = operatorNew(0xC, text + 0x48);
     if (obj != 0) *(s32 *)obj = (s32)lbl_8032F790;
     idx = 1;
     lst = *(s32 *)(lbl_8042FDEC + 4);
@@ -481,7 +481,7 @@ extern "C" void fn_80160CF4(void) {
         if (stricmp(n->name(), text + 0x54) != 0) continue;
         kind = n->attr((const char *)&lbl_8055A0C4);
         if (stricmp(kind, (const char *)&lbl_8055A0CC) == 0) {
-            char *o = (char *)fn_801284F8(0x5BC, text + 0x60);
+            char *o = (char *)operatorNew(0x5BC, text + 0x60);
             if (o != 0) {
                 s32 cnt, j, diff, nn, mm, check, flag, hi;
                 const char *names[4];
@@ -549,7 +549,7 @@ extern "C" void fn_80160CF4(void) {
             *(s32 *)(lbl_8042FDEC + 4) = lst + 1;
             *(s32 *)(*(s32 *)lbl_8042FDEC + lst * 4) = (s32)o;
         } else if (stricmp(kind, text + 0x98) == 0) {
-            char *o2 = (char *)fn_801284F8(0x578, text + 0xA4);
+            char *o2 = (char *)operatorNew(0x578, text + 0xA4);
             if (o2 != 0) {
                 s32 diff, nn, mm, check, flag, hi;
                 u32 start, end;
@@ -1201,7 +1201,7 @@ extern "C" void **fn_80161C94(void) {
     table = (struct ContestParamTable *)contest->table;
     result = table->findElement(challenge_element);
     if (((u32)(-result | result) >> 31) != 0) {
-        manager = (void **)fn_801284F8(4, chalsubtaskmgr_tag);
+        manager = (void **)operatorNew(4, chalsubtaskmgr_tag);
         if (manager != 0) {
             *manager = chalsubtaskmgr_vtable;
         }

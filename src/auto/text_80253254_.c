@@ -1172,7 +1172,7 @@ loop_27:
     extern s32 lbl_8055F33C; /* number of live stream records */
     extern void fn_8025539C(void);
     extern void *RegisterTextureByName(void *, s32); /* register a named texture */
-    extern void *fn_801284F8(s32, void *); /* allocate, tagged with a name */
+    extern void *operatorNew(s32, void *); /* allocate, tagged with a name */
     extern void *fn_8012CAA0(s32, void *); /* stream buffer of a size and name */
     extern void fn_80255A84(void *);
     float six, one, oneHalf, zero;
@@ -1218,17 +1218,17 @@ loop_27:
     *(unsigned int *)(base + 0xC) = 0xFF000000; /* opaque black */
     if (reloadParams) fn_8025539C();
     *(void **)(base + 0xE8) = RegisterTextureByName(strings + 0x100, 0);
-    record = fn_801284F8(0x28, strings + 0x110);
+    record = operatorNew(0x28, strings + 0x110);
     if (record) *(void **)((u8 *)record + 0x20) = fn_8012CAA0(0x16E360, strings + 0x11C);
     count = lbl_8055F33C;
     lbl_80498E08[count] = record;
     lbl_8055F33C = count + 1;
-    record = fn_801284F8(0x28, strings + 0x110);
+    record = operatorNew(0x28, strings + 0x110);
     if (record) *(void **)((u8 *)record + 0x20) = fn_8012CAA0(0x16E360, strings + 0x11C);
     count = lbl_8055F33C;
     lbl_80498E08[count] = record;
     lbl_8055F33C = count + 1;
-    record = fn_801284F8(0x698, &lbl_8055C190);
+    record = operatorNew(0x698, &lbl_8055C190);
     if (record) record = fn_8025343C(record); /* the front/rear wheel buffers */
     *(void **)(base + 8) = record;
     fn_80255A84(car);

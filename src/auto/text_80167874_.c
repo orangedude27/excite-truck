@@ -256,7 +256,7 @@ void fn_801678D8(void) {
 #pragma pop
 extern s32 *__AXFXGetLfoSinTable_801769CC(void);
 extern void *fn_8001285C(s32);
-extern void *fn_801284F8(s32, void *, void *, void *);
+extern void *operatorNew(s32, void *, void *, void *);
 extern void fn_8002F53C(void *, void *, void *, s32, s32);
 extern s32 fn_802C6FC0(s32, s32, s32);
 extern void MRModel_GetBoundingBoxArray();
@@ -353,7 +353,7 @@ extern "C" void fn_801679F0(void) {
     local.sp40[2] = &local.sp10;
     local.sp40[3] = &local.spC;
 
-    manager = fn_801284F8(0x1E15C, base + 0x1D8, &local.sp10, &local.sp14);
+    manager = operatorNew(0x1E15C, base + 0x1D8, &local.sp10, &local.sp14);
     if (manager) {
         *(void **)manager = (u8 *)manager + 0xC;
         *(s32 *)((u8 *)manager + 8) = 0x1388;

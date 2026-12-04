@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-extern s32 fn_801284F8(s32, void *);
+extern s32 operatorNew(s32, void *);
 extern void fn_80128668(void *);
 extern void *lbl_8055E604;
 extern char lbl_8033596C[];
@@ -247,7 +247,7 @@ void *fn_801AE180(void) {
     temp_r31 = lbl_8055E604;
     temp_r3_2 = *temp_r31;
     if ((temp_r3_2 == 0) || (*(s32 *)((u8 *)temp_r3_2 + 4) == 0x40)) {
-        temp_r3_3 = (u8 *)fn_801284F8(0xA08, *(void **)((u8 *)temp_r31 + 4));
+        temp_r3_3 = (u8 *)operatorNew(0xA08, *(void **)((u8 *)temp_r31 + 4));
         if (temp_r3_3 != 0) {
             var_r6 = temp_r3_3 + 0x30;
             temp_r5_2 = temp_r3_3 + 0xA08;
@@ -339,7 +339,7 @@ void *fn_801AE180(void) {
  #pragma ctrloop reset
  #pragma scheduling on
 void fn_801AE4C4(void) {
-    void *result = (void *)fn_801284F8(8, &lbl_8033596C);
+    void *result = (void *)operatorNew(8, &lbl_8033596C);
     if (result != NULL) {
         *(s32 *)result = 0;
         *(void **)((u8 *)result + 4) = &lbl_8055A8B8;

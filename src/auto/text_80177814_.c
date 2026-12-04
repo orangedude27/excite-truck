@@ -22,7 +22,7 @@ extern float lbl_80561B60;
 void fn_80179EE8(void*, unsigned int);
 void fn_80128668(void*);
 extern unsigned char lbl_8055E46C;
-extern long fn_801284F8(long, void *);
+extern long operatorNew(long, void *);
 extern long fn_801A6484(void);
 extern unsigned char lbl_8055A304;
 void fn_801DCEC8(int arg0, float arg1);
@@ -511,7 +511,7 @@ unsigned char *fn_801781F4(long code) {
 
 void fn_80178224(void) {
     /* Log a "NetCar" debug event (id 0x2780) via the ring buffer; if accepted, construct the NetCar task object. */
-    if (fn_801284F8(0x2780, &lbl_8055A304) != 0)
+    if (operatorNew(0x2780, &lbl_8055A304) != 0)
         fn_801A6484();
 }
 
@@ -519,7 +519,7 @@ void fn_80178224(void) {
 /* Allocate the 0xD0-byte "PhobStatic" MemorySoundArchive and construct it.
    The freshly allocated object reaches the fn_8017ACCC constructor in r3. */
 void fn_80178258(void) {
-    if (fn_801284F8(0xD0, &lbl_8033192C) != 0) {
+    if (operatorNew(0xD0, &lbl_8033192C) != 0) {
         fn_8017ACCC();
     }
 }
@@ -527,7 +527,7 @@ void fn_80178258(void) {
 /* Allocate the 0x1FC-byte "WheelPhob" DisposeCallbackManager and construct it
    through fn_801AFD20 (the new object stays in r3 for the constructor call). */
 void fn_80178290(void) {
-    void *manager = (void *)fn_801284F8(0x1FC, &lbl_80331938);
+    void *manager = (void *)operatorNew(0x1FC, &lbl_80331938);
     if (manager != 0) {
         fn_801AFD20(manager);
     }
@@ -544,7 +544,7 @@ void *fn_801782C8(void) {
     struct MutablePhob {
         void *vtable;
     };
-#define heapAlloc       fn_801284F8
+#define heapAlloc       operatorNew
 #define phobCtor        fn_8017B0B0
 #define mutablePhobName lbl_80331944
 #define mutablePhobVtbl lbl_80338400
@@ -1109,7 +1109,7 @@ int __repair_result_value;
     fn_80181FEC(); fn_801DF6FC(); fn_801DA6EC(); fn_801D0E0C();
     PumpSystemTasks(); fn_801CEFAC();
     fn_80177814(&lbl_8055E418); fn_80177814(&lbl_8055E420); fn_80177814(&lbl_8055E428);
-    __repair_result_value = fn_801284F8(0x68, table + 0x220);
+    __repair_result_value = operatorNew(0x68, table + 0x220);
     if (__repair_result_value != 0) value = fn_80135DC4(value, 0, 0);
     lbl_8055E414 = (void *)value;
     memset(base + 0x32F0, 0, 0x840);
@@ -1803,7 +1803,7 @@ int fn_80179CB0(void) {
 
 extern unsigned char lbl_8055E46C;
 extern unsigned char lbl_8055A304;
-extern long fn_801284F8(long, void *);
+extern long operatorNew(long, void *);
 extern long fn_801A6484(void);
 extern unsigned char lbl_8055E45E;
 extern long fn_8017873C(long *, long, long, long, long);

@@ -31,7 +31,7 @@ extern f32 lbl_80564858, lbl_8056485C, lbl_80564878;
 extern f32 lbl_8056487C, lbl_80564880, lbl_80564884, lbl_80564864;
 extern s32 lbl_8055F88C;
 extern char lbl_80349C88[];
-extern s32 fn_801284F8(s32, char *);
+extern s32 operatorNew(s32, char *);
 extern s32 fn_802A6944(s32, s32, s32);
 extern s32 fn_8012850C();
 extern s32 fn_8002F37C(s32, void *, s32, s32, s32);
@@ -538,7 +538,7 @@ void fn_802A5270(f32 intensity) {
     norm = 1.0f < intensity ? 1.0f : intensity;
     norm = norm > lbl_80564858 ? norm : lbl_80564858;
     dropCount = (s32)(lbl_80564878 * norm);
-    system = fn_801284F8(0x44, lbl_80349C88);
+    system = operatorNew(0x44, lbl_80349C88);
     if (system != 0) {
         system = fn_802A6944(system, dropCount, 0);
     }
@@ -548,7 +548,7 @@ void fn_802A5270(f32 intensity) {
 #pragma scheduling on
 extern f32 lbl_80564858, lbl_8056485C, lbl_80564878;
 extern char lbl_80349C94[];
-s32 fn_801284F8(s32, char *);
+s32 operatorNew(s32, char *);
 void *fn_802A5AE8(void *, s32, s32);
 #pragma processor 750
 #pragma scheduling on
@@ -563,7 +563,7 @@ void fn_802A52FC(f32 intensity) {
     norm = 1.0f < intensity ? 1.0f : intensity;
     norm = norm > lbl_80564858 ? norm : lbl_80564858;
     flakeCount = (s32)(lbl_80564878 * norm);
-    system = fn_801284F8(0xBC, lbl_80349C94);
+    system = operatorNew(0xBC, lbl_80349C94);
     if (system != 0) system = (s32)fn_802A5AE8((void *)system, flakeCount, 0);
     lbl_8055F888 = system;
 }
@@ -729,7 +729,7 @@ extern "C" s32 fn_802A5878(void) {
         while (listItem->child(childIndex) != 0) {
             childItem = (Item *)listItem->child(childIndex);
             if (strncmp(childItem->name(), &lbl_8055CBF0, 4) == 0) {
-                entry = fn_801284F8(0x40, &lbl_8055CBF0);
+                entry = operatorNew(0x40, &lbl_8055CBF0);
                 if (entry != 0) {
                     entry = fn_802A7370(entry, childItem);
                 }

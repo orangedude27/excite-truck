@@ -55,7 +55,7 @@ void fn_801DF6D0(void* elem) {
     *(int*)((char*)elem + 0x14) = -1;
 }
 #pragma scheduling on
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern int fn_80145E70(void *);
@@ -74,7 +74,7 @@ void fn_801DF6FC(void) {
     float f, keep;
     register int zero = 0;
     char *base = lbl_803395D8;
-    obj = fn_801284F8(0x1B4, base);
+    obj = operatorNew(0x1B4, base);
     if (obj) {
         *(void **)obj = lbl_803381C0;
         fn_801D0DDC(obj);

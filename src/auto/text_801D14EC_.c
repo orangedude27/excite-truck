@@ -24,10 +24,10 @@ extern char lbl_80338238[];
 extern char lbl_80338244[];
 // Allocates and initializes the "carelmgr" object, assigning its vtable when allocation succeeds.
 void fn_801D14EC(void) {
-    extern void *fn_801284F8(int, const char *);
+    extern void *operatorNew(int, const char *);
     extern void fn_801D0FA4(void);
     void *object;
-    object = fn_801284F8(4, (const char *)&lbl_80338238[0]);
+    object = operatorNew(4, (const char *)&lbl_80338238[0]);
     if (object != 0) {
         fn_801D0FA4();
         *(void **)object = &lbl_80338244[0];
@@ -48,77 +48,143 @@ extern float lbl_80562A50, lbl_80562A54, lbl_80562A5C, lbl_80562A60, lbl_80562A6
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_801D1540(Obj801D *p, int idx) {
-    unsigned char *cfg = lbl_804348E8[idx];
-    float *curve = (float *)(lbl_8055E908 + idx * 0x34);
-    unsigned char *ratios = cfg + 0x32c;
-    float limit;
-    float v, base, scale, top;
-    v = *(float *)(cfg + 0x35c);
-    p->mul = v;
-    top = *(float *)(cfg + 0x2544);
-    base = *(float *)(cfg + 0x23e8);
-    scale = *(float *)(cfg + 0x358);
-    p->div = lbl_80562A50 * (base + scale * (top - base)) / v;
-    limit = curve[12];
-    memset(p->rec, 0, 0x70);
-    p->max = *(int *)(ratios + 0x34);
+void fn_801D1540(Obj801D *p, int idx)
+{
+  float new_var2;
+  unsigned char *cfg = lbl_804348E8[idx];
+  float *curve = (float *) (lbl_8055E908 + (idx * 0x34));
+  unsigned char *ratios = cfg + 0x32c;
+  float new_var;
+  float limit;
+  float v;
+  float base;
+  float scale;
+  float top;
+  v = *((float *) (cfg + 0x35c));
+  p->mul = v;
+  top = *((float *) (cfg + 0x2544));
+  base = *((float *) (cfg + 0x23e8));
+  scale = *((float *) (cfg + 0x358));
+  p->div = (.10472f * (base + (scale * (top - base)))) / v;
+  limit = curve[12];
+  memset(p->rec, 0, 0x70);
+  p->max = *((int *) (ratios + 0x34));
+  {
+    unsigned char *src = ratios;
+    unsigned char *dst = (unsigned char *) p;
+    int i;
+    for (i = 0; i < (*((int *) (ratios + 0x34))); i++)
     {
-        unsigned char *src = ratios;
-        unsigned char *dst = (unsigned char *)p;
-        int i;
-        for (i = 0; i < *(int *)(ratios + 0x34); i++) {
-            *(float *)(dst + 0x2c) = *(float *)(src + 0x38);
-            src += 4;
-            dst += 16;
-        }
+      *((float *) (dst + 0x2c)) = *((float *) (src + 0x38));
+      src += 4;
+      dst += 16;
     }
-    {
-    float a, b, x, y, t, u, z;
+
+  }
+  {
+    float a;
+    float b;
+    float x;
+    float y;
+    float t;
+    float u;
+    float z;
     float zero = lbl_80562A58, dscale = lbl_80562A68, cscale = lbl_80562A64, last = lbl_80562A60, step = lbl_80562A5C;
     Rec801D *r = p->rec;
-    unsigned char *prev = (unsigned char *)p;
+    unsigned char *prev = (unsigned char *) p;
     int count;
     int i;
-    for (i = 0; i < (count = p->max); i++, r++, prev += 16) {
-        a = r->a;
-        if (i < count - 1) {
-            b = r[1].a;
-            for (x = lbl_80562A54; x < limit; x += step) {
-                y = x / a * b;
-                if (x > curve[11]) {
-                    z = x - curve[8];
-                    if (zero > z) z = zero;
-                    t = curve[3] + (curve[2] * x + curve[1] * (x*x)) - curve[9] * z;
-                    if (curve[10] > t) t = curve[10];
-                } else {
-                    t = curve[6] + (curve[5] * x + curve[4] * (x*x));
-                }
-                t = a * (t - curve[7] * x);
-                if (y > curve[11]) {
-                    z = y - curve[8];
-                    if (zero > z) z = zero;
-                    u = curve[3] + (curve[2] * y + curve[1] * (y*y)) - curve[9] * z;
-                    if (curve[10] > u) u = curve[10];
-                } else {
-                    u = curve[6] + (curve[5] * y + curve[4] * (y*y));
-                }
-                if (b * (u - curve[7] * y) > t) break;
+    for (i = 0; (count = p->max) > i; r++, prev += 16, i++)
+    {
+      a = r->a;
+      if (i < (count - 1))
+      {
+        b = r[1].a;
+        for (x = lbl_80562A54; x < limit; x += step)
+        {
+          y = (x / a) * b;
+          if (x > ((0, curve[11])))
+          {
+            z = x - curve[8];
+            if (zero > z)
+            {
+              z = zero;
             }
-            r->b = x / a;
-        } else r->b = last;
-        if (i - 1 >= 0) {
-            x = limit / a;
-            y = *(float *)(prev + 0x20);
-            if (y > x) y = x;
-            r->c = cscale * y;
-            r->d = dscale * y;
-        } else {
-            r->c = zero;
-            r->d = zero;
+            t = curve[10];
+            {
+              float tp = (curve[3] + ((curve[1] * (x * x)) + (curve[2] * x))) - (curve[9] * z);
+              if (t > tp)
+              {
+                t = t;
+              }
+              else
+              {
+                t = tp;
+              }
+            }
+          }
+          else
+          {
+            t = curve[6] + ((curve[5] * x) + (curve[4] * (new_var2 = x * x)));
+          }
+          t = a * (t - (curve[7] * x));
+          if (y > curve[11])
+          {
+            z = y - curve[8];
+            if (zero > z)
+            {
+              z = zero;
+            }
+            new_var = curve[9];
+            u = curve[10];
+            {
+              float up = (curve[3] + ((curve[2] * y) + (curve[1] * (y * y)))) - (new_var * z);
+              if (u > up)
+              {
+                u = u;
+              }
+              else
+              {
+                u = up;
+              }
+            }
+          }
+          else
+          {
+            u = curve[6] + ((curve[5] * y) + (curve[4] * ((0, y * y))));
+          }
+          if ((b * (u - (curve[7] * y))) > t)
+          {
+            break;
+          }
         }
+
+        r->b = x / a;
+      }
+      else
+      {
+        r->b = last;
+      }
+      if ((i - 1) >= 0)
+      {
+        x = limit;
+        x = x / a;
+        y = *((float *) (prev + 0x20));
+        if (y > x)
+        {
+          y = x;
+        }
+        r->c = cscale * y;
+        r->d = dscale * y;
+      }
+      else
+      {
+        r->c = zero;
+        r->d = zero;
+      }
     }
-    }
+
+  }
 }
 
 #pragma dont_inline on
@@ -139,94 +205,163 @@ void fn_801D1810(int obj, int idx) {
 
 #pragma pop
 
-void fn_801D183C(int arg0, int idx) {
-    Obj801D *p = (Obj801D *)arg0;
-    unsigned char *cfg = lbl_804348E8[idx];
-    float g = *(float *)(cfg + 0x25F4);
-    int in = p->in;
-    int cur;
-    int tgt;
-    float x;
-    float t1;
-    p->f4 = lbl_80562A58;
-    if (in == -10) {
-        if (p->target < 1) {
-            p->target = 1;
-            p->cur = 1;
+#pragma push
+#pragma processor 750
+#pragma scheduling invalid_target
+void fn_801D183C(int arg0, int idx)
+{
+  Obj801D *p = (Obj801D *) arg0;
+  unsigned char *cfg = lbl_804348E8[idx];
+  float g = *((float *) (cfg + 0x25F4));
+  int in = p->in;
+  int cur;
+  int tgt;
+  float x;
+  int new_var2;
+  float t1;
+  float new_var;
+  p->f4 = 0.0f;
+  if (in == (-10))
+  {
+    if (p->target < 1)
+    {
+      p->target = 1;
+      p->cur = 1;
+    }
+    if (p)
+    {
+    }
+  }
+  else
+  {
+    p->target = in;
+  }
+  cur = p->cur;
+  if (p->in != (-10))
+  {
+    cur = p->in;
+    p->cur = cur;
+  }
+  else
+    if (cur == (*p).target)
+  {
+    Rec801D *r;
+    float lo;
+    float v;
+    float k;
+    float m;
+    float a;
+    float b;
+    float prod;
+    float div;
+    float diff1;
+    float c;
+    float d;
+    if (cur < 1)
+    {
+      cur = 1;
+      p->target = cur;
+    }
+    r = &p->rec[cur - 1];
+    m = *((float *) (cfg + 0x25D8));
+    a = lbl_80562A6C;
+    prod = m * a;
+    k = *((float *) (cfg + 0x25CC));
+    b = lbl_80562A70;
+    div = p->div;
+    diff1 = prod - k;
+    c = r->c;
+    d = r->d;
+    v = (k + (b * diff1)) / div;
+    lo = d + (g * (c - d));
+    if (cur > 0)
+    {
+      if (v > r->b)
+      {
+        if (cur < p->max)
+        {
+          cur++;
         }
-    } else {
-        p->target = in;
-    }
-    cur = p->cur;
-    if (p->in != -10) {
-        cur = p->in;
-        p->cur = cur;
-    } else if (cur == p->target) {
-        Rec801D *r;
-        float lo, v, k, m, a, b, div, c, d;
-        if (cur < 1) {
-            cur = 1;
-            p->target = cur;
+      }
+      else
+        if (v < lo)
+      {
+        if (cur > 1)
+        {
+          cur--;
         }
-        r = &p->rec[cur - 1];
-        m = *(float *)(cfg + 0x25D8);
-        a = lbl_80562A6C;
-        k = *(float *)(cfg + 0x25CC);
-        b = lbl_80562A70;
-        div = p->div;
-        c = r->c;
-        d = r->d;
-        v = (k + b * (a * m - k)) / div;
-        lo = d + g * (c - d);
-        if (cur > 0) {
-            if (v > r->b) {
-                if (cur < p->max) cur++;
-            } else if (v < lo) {
-                if (cur > 1) cur--;
-            }
+      }
+    }
+    p->cur = cur;
+  }
+  tgt = p->target;
+  if (cur != tgt)
+  {
+    float lim;
+    int f = 0;
+    if ((cur == p->prev) && (cur < tgt))
+    {
+      f = 1;
+    }
+    lim = (f) ? (lbl_80562A74) : (lbl_80562A78);
+    if (((cur >= (1 ^ 0)) && (tgt >= 1)) && (!(p->timer2 > lim)))
+    {
+      cur = tgt;
+      p->cur = tgt;
+    }
+  }
+  tgt = p->target;
+  p->timer2 = p->timer2 + lbl_80562A7C;
+  if (tgt != cur)
+  {
+    t1 = p->timer1 + lbl_80562A7C;
+    p->timer1 = t1;
+    if (((cur >= 1) && (tgt >= 1)) && (t1 > lbl_80562A80))
+    {
+      p->prev = p->target;
+      p->target = cur;
+      p->timer1 = 0.0f;
+      p->timer2 = 0.f;
+    }
+    else
+    {
+      new_var2 = cur;
+      if ((cur > 1) && (tgt > new_var2))
+      {
+        p->f4 = lbl_80562A84;
+      }
+      else
+        if ((tgt < cur) && (tgt != 0))
+      {
+        new_var = lbl_80562A88;
+        p->f4 = new_var;
+        if (p)
+        {
         }
-        p->cur = cur;
+      }
     }
-    tgt = p->target;
-    if (cur != tgt) {
-        float lim;
-        int f = 0;
-        if (cur == p->prev && cur < tgt) f = 1;
-        lim = f ? lbl_80562A74 : lbl_80562A78;
-        if (cur >= 1 && tgt >= 1 && !(p->timer2 > lim)) {
-            cur = tgt;
-            p->cur = tgt;
-        }
-    }
-    tgt = p->target;
-    p->timer2 = p->timer2 + lbl_80562A7C;
-    if (tgt != cur) {
-        t1 = p->timer1 + lbl_80562A7C;
-        p->timer1 = t1;
-        if (cur >= 1 && tgt >= 1 && t1 > lbl_80562A80) {
-            p->prev = tgt;
-            p->target = cur;
-            p->timer1 = lbl_80562A58;
-            p->timer2 = lbl_80562A58;
-        } else if (cur > 1 && tgt > cur) {
-            p->f4 = lbl_80562A84;
-        } else if (tgt < cur && tgt != 0) {
-            p->f4 = lbl_80562A88;
-        }
-    } else {
-        p->timer1 = lbl_80562A58;
-    }
-    if (cur != 0) {
-        x = p->rec[fn_800241CC(cur) - 1].a * p->mul;
-    } else {
-        x = lbl_80562A58;
-    }
-    p->out = x;
-    if (cur < 0) {
-        p->out = (float)x * lbl_80562A8C;
-    }
+  }
+  else
+  {
+    p->timer1 = 0.0f;
+  }
+  if (cur != 0)
+  {
+    x = p->rec[fn_800241CC(cur) - 1].a * p->mul;
+  }
+  else
+  {
+    x = 0.0f;
+  }
+  p->out = x;
+  if (cur < 0)
+  {
+    p->out = (float) x;
+    p->out = lbl_80562A8C;
+    p->out = p->out * p->out;
+  }
 }
-
+#pragma pop
 void fn_801D1008(void*, unsigned int);
 void fn_80128668(void*);
 /* Deleting destructor for nw4hbm::snd::MemorySoundArchive: run base destruction, then free storage if requested. */

@@ -18,7 +18,7 @@ public:
     virtual int getBool(const char *, int);
 };
 #pragma pop
-extern void *fn_801284F8(int, const char *);
+extern void *operatorNew(int, const char *);
 extern void fn_801345D8(char *, int, const char *, ...);
 extern void fn_802B2C7C(void *);
 extern void **fn_802B2384(void *, void **__restrict);
@@ -46,7 +46,7 @@ extern char lbl_8034A288[];
 extern char lbl_8034A3F8[];
 extern int lbl_8055CDC0;
 extern void fn_802B8AE0(void *, void *);
-extern void *fn_801284F8(int, const char *);
+extern void *operatorNew(int, const char *);
 extern void *fn_8012850C(int, const char *);
 extern void *fn_8002F37C(void *, void (*)(void *), void *(*)(void *, int), int, int);
 extern void fn_802B1FC0(void *);
@@ -154,7 +154,7 @@ extern "C" char fn_802B1E28(void)
   s32 index;
   fn_802B8AE0(lbl_8034A288 + 0xC, &lbl_8055F9B4);
   fn_802B8AE0(lbl_8034A288 + 0x18, &lbl_8055F9B0);
-  pool = (Pool *) fn_801284F8(0x14, lbl_8034A288 + 0x28);
+  pool = (Pool *) operatorNew(0x14, lbl_8034A288 + 0x28);
   if (pool != 0)
   {
     storage = fn_8012850C(0x610, (const char *) (&lbl_8055CDC0));
@@ -400,7 +400,7 @@ extern "C" void fn_802B224C(void *model) {
     if (listCount + 1 > *(int *)((char *)&lbl_804BE1FC + 8))
         return;
 
-    materials = fn_801284F8(0x28, lbl_8034A2C4);
+    materials = operatorNew(0x28, lbl_8034A2C4);
     if (materials != 0) {
         fn_802B2C7C(materials);
         matIndex = 1;
@@ -408,7 +408,7 @@ extern "C" void fn_802B224C(void *model) {
             fn_801345D8(matName, 0x10, (const char *)&lbl_8055CDC8, matIndex);
             if (((int (*)(void *, void *))fn_802B2C44)(modelObj, matName) == 0)
                 break;
-            material = fn_801284F8(0x454, lbl_8034A2D8);
+            material = operatorNew(0x454, lbl_8034A2D8);
             if (material != 0) {
                 material = fn_802B23A8(material, (void *)modelObj->findMaterial(matName), (void *)(matIndex - 1));
             }
@@ -446,7 +446,7 @@ void **fn_802B2384(void *vec, void **__restrict pValue) {
 
 extern char lbl_8034A2E8[];
 extern char lbl_8055CDD8;
-extern void *fn_801284F8(int, const char *);
+extern void *operatorNew(int, const char *);
 extern void fn_802B2504(int *, int);
 extern void *fn_802B2958(void *, void *);
 extern void **fn_802B2934(void *, void **__restrict);
@@ -495,7 +495,7 @@ extern "C" void *fn_802B23A8(void *arg0, void *arg1, void *arg2) {
     *(char *)((char *)arg0 + 4) = *(char *)((char *)arg0 + 5);
     for (j = 0; (item = ((Obj *)arg1)->v22(j)) != 0; j++) {
         if (fn_802B1DE8(item) != 0) {
-            alloc = fn_801284F8(0x2A8, lbl_8034A2E8);
+            alloc = operatorNew(0x2A8, lbl_8034A2E8);
             if (alloc != 0) {
                 sp8 = fn_802B2958(alloc, item);
                 fn_802B2934((char *)arg0 + 0x408, &sp8);
@@ -678,7 +678,7 @@ extern void Abend_Panic(const char *, ...);
 #pragma dont_inline on
 extern "C" void *fn_802B2958(void *arg0, void *arg1) {
     char *base = lbl_8034A288;
-    char *p = (char *)fn_801284F8(12, base + 0x70);
+    char *p = (char *)operatorNew(12, base + 0x70);
     void *item, *child;
     const char *name;
     int key, value, valid;

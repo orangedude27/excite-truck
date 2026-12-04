@@ -4,7 +4,7 @@
 extern void fn_801E323C(void*);
 extern void fn_802C6CF8(void*);
 extern void fn_80128668(void*);
-extern void *fn_801284F8(int, const char *);
+extern void *operatorNew(int, const char *);
 extern void *fn_802C6FC0(void *, int, int);
 extern void *createModelHandle(void *, const char *, int);
 extern void *fn_801E31D8(void *, const char *, int);
@@ -39,7 +39,7 @@ float fn_801EF190(int boundsId) {
 #pragma scheduling on
 void **fn_801EF1F0(void **arg0, void *arg1) {
     Lbl801EF *L = (Lbl801EF *)lbl_8033A380;
-    *arg0 = fn_801284F8(0x4C, (const char *)&lbl_8033A380);
+    *arg0 = operatorNew(0x4C, (const char *)&lbl_8033A380);
     *(void **)*arg0 = fn_802C6FC0(arg1, 0, 0);
     *((float *)*arg0 + 9) = -1.0f;
     *((void **)*arg0 + 1) = fn_802C6FC0(L->s10, 0, 0);
@@ -201,23 +201,27 @@ void fn_801EFC90(void **arg0, void *arg1, void **arg2) {
     float y = fn_801F159C((void **)arg2[1]) - 0.3556f;
     float x = *(float *)((char *)arg1 + 0xe8) - 0.76835f;
     int n;
+    float temp;
+    float temp2;
     base.pos.x = base.pos.x + base.z.x * z + base.y.x * y;
     base.pos.y = base.pos.y + base.z.y * z + base.y.y * y;
     base.pos.z = base.pos.z + base.z.z * z + base.y.z * y;
     left = base;
     right = base;
     left.pos.x = base.pos.x + base.x.x * -x;
-    left.pos.y = base.pos.y + base.x.y * -x;
+    temp = -x;
+    temp2 = 0.0f;
     left.pos.z = base.pos.z + base.x.z * -x;
+    left.pos.y = base.pos.y + base.x.y * temp;
     right.pos.x = base.pos.x + base.x.x * x;
     right.pos.y = base.pos.y + base.x.y * x;
     right.pos.z = base.pos.z + base.x.z * x;
     offsets[0].x = x;
-    offsets[0].y = 0.0f;
-    offsets[0].z = 0.0f;
+    offsets[0].y = temp2;
+    offsets[0].z = temp2;
     offsets[1].x = -x;
-    offsets[1].y = 0.0f;
-    offsets[1].z = 0.0f;
+    offsets[1].y = temp2;
+    offsets[1].z = temp2;
     n = fn_802C7A34(1, (Vec801EF *)offsets, 2);
     fn_802C70AC(*(void **)*arg0, &base, n, -1);
     fn_801EF53C((char *)*arg0 + 4, (Matrix801EF *)&left, (char *)arg2[0] + 0x18);

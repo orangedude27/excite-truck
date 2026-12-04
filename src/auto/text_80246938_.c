@@ -288,7 +288,7 @@ extern void fn_802ECEC4(void);
 extern void fn_802ECEC0(void);
 extern int gxGetImageArt(const char *);
 extern s32 loadFontTexture(const char *);
-extern void *fn_801284F8(unsigned long, void *);
+extern void *operatorNew(unsigned long, void *);
 extern s32 ArtSetGet();
 #pragma opt_pointer_aliasing on
 s32 fn_80246E4C(void) {
@@ -316,7 +316,7 @@ s32 fn_80246E4C(void) {
     obj.field1C = ArtSetGet(lbl_80343950);
     obj.field20 = gxGetImageArt(lbl_80343944);
 
-    p = (s32 *)fn_801284F8(0x14, &lbl_8055BEF8);
+    p = (s32 *)operatorNew(0x14, &lbl_8055BEF8);
     if (p != 0) {
         p[0] = var_r25;
         p[1] = -1;

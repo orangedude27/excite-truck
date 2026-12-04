@@ -203,7 +203,7 @@ unsigned long long fn_80139C5C(const void *arg0) {
 }
 #pragma scheduling on
 void *fn_80131810(void); /* opens a table from a path in r3; the prototype stays arg-less because fn_80139D4C calls it with no argument, so fn_80139F5C casts at the call */
-void *fn_801284F8(int, const char *);
+void *operatorNew(int, const char *);
 void *readNumberedIntPairs();
 extern const char lbl_8032C0C8[];
 #define kBoundSetTag lbl_8032C0C8  // "bound_set", the allocation tag for the list
@@ -229,7 +229,7 @@ extern "C" void *fn_80139D4C(void) {
     table = fn_80131810();
     if (table != 0) {
         tag = kBoundSetTag;
-        list = fn_801284F8(0x90, tag);
+        list = operatorNew(0x90, tag);
         if (list != 0) {
             *(void **)((char *)list + 4) = (char *)list + 0x10;
             *(int *)((char *)list + 12) = 0x20;

@@ -330,7 +330,7 @@ extern "C" void *fn_801B8D80(void) {
        (lbl_803369D0), clear/init fields at 0x2700/0x2710/0x272C/0x2730/0x2738/0x275C,
        assign the next global index (lbl_8055E774), store in the object table
        (lbl_80436D28), and cache a per-object value from getRegisteredObject at 0x2754. */
-    extern void *fn_801284F8(unsigned int, void *); /* allocate tagged memory */
+    extern void *operatorNew(unsigned int, void *); /* allocate tagged memory */
     extern void fn_80182010(void *);                /* base object constructor/init */
     extern int getRegisteredObject(int);                    /* lookup/init by object index */
     extern char lbl_803369C0[];                     /* alloc tag string "trlr_car" */
@@ -344,7 +344,7 @@ extern "C" void *fn_801B8D80(void) {
     int zero;
     int objectIndex;
 
-    object = fn_801284F8(0x2760, lbl_803369C0);
+    object = operatorNew(0x2760, lbl_803369C0);
     if (object != 0) {
         fn_80182010(object);
         vtable = lbl_803369D0;

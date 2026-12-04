@@ -442,7 +442,7 @@ int fn_8015F3EC(unsigned short *lhsKey, unsigned short *rhsKey) {
     return *lhsKey - *rhsKey;
 }
 
-extern void *fn_801284F8(int, const char *);
+extern void *operatorNew(int, const char *);
 extern void *fn_8012850C(int, int);
 extern void qsortWrapper(void *, int, int, void *);
 extern int fn_8015F3EC(unsigned short *, unsigned short *);
@@ -463,7 +463,7 @@ void fn_8015F3FC(void *arg0) {
     if (*(volatile int *)(lbl_8055E29C + 4) <= 0) return;
     qsortWrapper(*(void **)lbl_8055E29C, *(volatile int *)(lbl_8055E29C + 4), 0x10, fn_8015F3EC);
     count = *(unsigned int *)(*(int *)((char *)arg0 + 0x2c) + 0x18) >> 16;
-    dst = (int *)fn_801284F8(0x10, lbl_8032F4A0);
+    dst = (int *)operatorNew(0x10, lbl_8032F4A0);
     if (!dst) return;
     array = (int *)fn_8012850C(count * 4, (int)&lbl_8055A098);
     dst[0] = (int)array;
@@ -534,7 +534,7 @@ void fn_8015F584(int *slot) {
    itself, and clears the slot. */
 void fn_8015F5F4(int *slot) {
     #define Mem_freeArray  fn_80128670   /* free what fn_8012850C allocated */
-    #define Mem_freeObject fn_80128668   /* free what fn_801284F8 allocated */
+    #define Mem_freeObject fn_80128668   /* free what operatorNew allocated */
     /* A record of 0x10-byte entries; +0x0C is the array's own pointer, the
        block behind it holding the allocator's cookie 0x10 bytes earlier. */
     struct EntryRecord {
@@ -605,7 +605,7 @@ extern "C" void fn_8015F670(void **arg0, s32 arg1) {
     if (entryCount > 0) {
         /* Build and populate the global entry record when any entries are found. */
         register const char *recordName = lbl_8032F4B8;
-        entryRecord = fn_801284F8(0x10, recordName);
+        entryRecord = operatorNew(0x10, recordName);
         if (entryRecord != 0) {
             register int arrayAllocSize = (entryCount << 4) + 0x10;
             register int arrayTag = (int)&lbl_8055A098;

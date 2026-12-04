@@ -24,7 +24,7 @@ extern void *fn_8025D9D0(void *);
 extern int lbl_8055F2E8;
 extern char lbl_8055C114, lbl_8055C10C;
 extern char lbl_80344760[];
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern void **getValueFile(void *);
 extern void *fn_8012850C(int, void *);
 extern void *lbl_8055F2E4;
@@ -81,7 +81,7 @@ void fn_8025CE78(void) {
     fn_8025D9D0(buf0); fn_8025D9D0(buf1); fn_8025D9D0(buf2); fn_8025D9D0(buf3);
     fn_8025D9D0(buf4); fn_8025D9D0(buf5); fn_8025D9D0(buf6);
     if (lbl_8055F2E8 == 0) {
-        list = fn_801284F8(8, &lbl_8055C114);
+        list = operatorNew(8, &lbl_8055C114);
         if (list != 0) {
             items = getValueFile(&lbl_80344760);
             *(int *)((char *)list + 4) = 0;

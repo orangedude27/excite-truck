@@ -83,7 +83,7 @@ static inline void CatStrC_8023512C(const char *src, int n, char *dst) {
     while (*dst != 0) { n--; dst++; }
     if (n > 0) CopyStrB_8023512C(s, n, dst);
 }
-extern void *fn_801284F8(int, const char *);
+extern void *operatorNew(int, const char *);
 /* One picture of an art set, 0x1C bytes: the six floats of its row in the
  * "gArt" resource table (ArtSet_loadPictures) -- the texture rectangle
  * (s0,t0)-(s1,t1) and the size to draw it at -- and the next picture. */
@@ -145,7 +145,7 @@ void fn_80234D44(int value) {
     if (value != 0) {
         node = (int *)lbl_8055F084;
         if (node == 0) {
-            node = fn_801284F8(8, lbl_80340670);
+            node = operatorNew(8, lbl_80340670);
             lbl_8055F084 = node;
             *node = value;
             node = (int *)lbl_8055F084;
@@ -153,7 +153,7 @@ void fn_80234D44(int value) {
         } else {
             while (node[1] != 0)
                 node = (int *)node[1];
-            node[1] = (int)fn_801284F8(8, lbl_80340670);
+            node[1] = (int)operatorNew(8, lbl_80340670);
             node = (int *)node[1];
             node[0] = value;
             node[1] = 0;
@@ -210,7 +210,7 @@ extern void fn_80265940(void);
         void *lastPicture = 0;
         int row;
         for (row = 0; row < rowCount; row++) {
-            void *picture = fn_801284F8(0x1c, lbl_8055B9E0);
+            void *picture = operatorNew(0x1c, lbl_8055B9E0);
             *(float *)picture = (float)atof(fn_8012F2F0(table, row, 0));
             *(float *)((char *)picture + 4) = (float)atof(fn_8012F2F0(table, row, 1));
             *(float *)((char *)picture + 8) = (float)atof(fn_8012F2F0(table, row, 2));
@@ -298,7 +298,7 @@ void *ArtSetGet(const char *resourceName) {
         artSet->refCount += 1;
         return artSet;
     }
-    artSet = fn_801284F8(0x8C, lbl_8055B9E8);
+    artSet = operatorNew(0x8C, lbl_8055B9E8);
     artSet->drawHandle = RegisterTextureByName(fullName, 0);
     if (artSet->drawHandle == -1)
         Abend_Panic(tbl + 0x14C, fullName);

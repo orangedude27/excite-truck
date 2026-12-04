@@ -21,7 +21,7 @@ extern int sprintf(char *, const char *, ...);
 extern int stricmp(const char *, const char *);
 extern char lbl_80559C18, lbl_80559C20, lbl_80559C28, lbl_80559C30; /* val path / "Info" / "car_wid" / "car_len" */
 __declspec(section ".sdata") extern char lbl_80559C38[]; /* heap name "league" */
-extern void *fn_801284F8(int, const char *); /* allocate from a named heap */
+extern void *operatorNew(int, const char *); /* allocate from a named heap */
 extern void *memset(void *, int, unsigned long);
 extern char *strcpy(char *, const char *);
 #pragma push
@@ -124,7 +124,7 @@ void fn_80137B20(void) {
     lbl_8055E0E0 = 1;
     lbl_80559C00 = (void *)-1;  // no league selected
     do {
-        *slot = fn_801284F8(sizeof(League), lbl_80559C38);  // "league"
+        *slot = operatorNew(sizeof(League), lbl_80559C38);  // "league"
         memset(*slot, 0, sizeof(League));
         // fn_80137950: 0 Dirt, 1 Modified, 2 Truck, 3 Cup
         strcpy((char *)*slot + 8, fn_80137950(league));

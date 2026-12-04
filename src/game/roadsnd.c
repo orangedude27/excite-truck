@@ -28,7 +28,7 @@ extern const char lbl_8055B618[4];
 extern const char lbl_8055B620[4];
 extern const char lbl_8055B628[4];
 extern f32 lbl_80563300;
-extern void* fn_801284F8(int, const char*);
+extern void* operatorNew(int, const char*);
 extern void* getValueFile(const char*);
   extern void releaseValueFile(void*);
   extern void fn_80128668(void*);
@@ -108,7 +108,7 @@ void fn_8020CA38(void) {
     void* sound3d;
     int count;
 
-    container = (char*)fn_801284F8(0x12C, lbl_8055B5E0);
+    container = (char*)operatorNew(0x12C, lbl_8055B5E0);
     if (container != 0) {
         *(char**)container = lbl_8033C650;
         *(void**)(container + 4) = ownerCtx;

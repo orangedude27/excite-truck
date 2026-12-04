@@ -1959,7 +1959,7 @@ void fn_8014DE4C(void) {
 }
   // test
 
-extern s32 fn_801284F8(s32, void *);
+extern s32 operatorNew(s32, void *);
 extern s32 fn_80145E70(void *);
 extern void *initPlaceBonusEntry(void *, s32);
 extern void *fn_8014E3CC(void *, s32);
@@ -1996,7 +1996,7 @@ extern "C" void *fn_8014DE50(void) {
         virtual s32 get(char *, s32);
     };
     u8 *strings = lbl_8032D358;
-    s32 raw = fn_801284F8(0xFE8, strings + 0x3D4);
+    s32 raw = operatorNew(0xFE8, strings + 0x3D4);
     u8 *obj = (u8 *)raw;
     if (obj != 0) {
         u32 *vtables = (u32 *)lbl_8032D970;
@@ -2348,7 +2348,7 @@ void fn_8014E740(void *arg0, f32 arg1) {
     u32 zero;
     manager = lbl_8055E268;
     if (manager != 0) {
-        puddleEntry = (void *)fn_801284F8(0x14, &lbl_80559F40);
+        puddleEntry = (void *)operatorNew(0x14, &lbl_80559F40);
         if (puddleEntry != 0) {
             posX = *(f32 *)((u8 *)arg0 + 0);
             zero = 0;
@@ -2720,7 +2720,7 @@ extern void fn_801688FC(s32 arg0);
 extern void fn_80168020(void);
 extern void fn_8016A0D4(void);
 extern void *memset(void *arg0, s32 arg1, s32 arg2);
-extern s32 fn_801284F8(s32 arg0, void *arg1);
+extern s32 operatorNew(s32 arg0, void *arg1);
 extern s32 fn_802ADDD8(s32 arg0);
 extern void fn_8014F194(void *arg0);
 extern s32 fn_80145E70(void *arg0);
@@ -4659,7 +4659,7 @@ void fn_80154D30(char *p) {
     zero=lbl_8056164C;
     for(;i<*(s32 *)(p+0xfe4);table++,entry+=0xc0,i++) {
         iscar=(*(s32 *)((char *)*table+0x10)==0x41434152);
-        obj=(char *)fn_801284F8(0x126c, strings+0xd24);
+        obj=(char *)operatorNew(0x126c, strings+0xd24);
         if(obj) {
             *(void **)obj=lbl_8032E190;
             ((void (*)(void *,void *,void *,s32,s32))fn_8002F53C)(obj+4,(void *)fn_80155318,(void *)fn_8014EFC0,0x124,16);
@@ -4685,7 +4685,7 @@ void fn_80154D30(char *p) {
             if(sound && zero!=*(f32 *)(sound+8)) {sound[0x4d]=1; *(f32 *)(sound+8)=zero;}
         }
         *(void **)(entry+0x9ec)=obj;
-        obj=(char *)fn_801284F8(0xf90,strings+0xd4c);
+        obj=(char *)operatorNew(0xf90,strings+0xd4c);
         if(obj) {
             *(void **)obj=lbl_8032E150; *(void **)(obj+4)=obj+0x10;
             *(s32 *)(obj+0xc)=16; *(s32 *)(obj+8)=0;
@@ -5056,7 +5056,7 @@ extern "C" void registerTargetEntry(void *manager, void *object) {
     subObject = ((VArg1 *)object)->getSubObject();
     matches = subObject->matchesName((void *)lbl_80559FB8);
     if (matches != 0) {
-        entry = (void *)fn_801284F8(0x1c, stringTable + 0xdcc);
+        entry = (void *)operatorNew(0x1c, stringTable + 0xdcc);
         if (entry != 0) {
             *(void **)((u8 *)entry + 0x18) = lbl_8032E1E4;
             *(void **)entry = object;
@@ -5075,7 +5075,7 @@ extern "C" void registerTargetEntry(void *manager, void *object) {
     subObject = ((VArg1 *)object)->getSubObject();
     matches = subObject->matchesName((void *)(stringTable + 0xdd8));
     if (matches != 0) {
-        entry = (void *)fn_801284F8(0x1c, stringTable + 0xde8);
+        entry = (void *)operatorNew(0x1c, stringTable + 0xde8);
         if (entry != 0) {
             *(void **)((u8 *)entry + 0x18) = lbl_8032E1E4;
             *(void **)entry = object;
@@ -5306,7 +5306,7 @@ void fn_8014F108(void *owner) {
     u8 *member = (u8 *)base + 0x454;
     u32 i = 0;
     do {
-        s32 result = fn_801284F8(8, &lbl_8032DB34);
+        s32 result = operatorNew(8, &lbl_8032DB34);
         if (result != 0)
             result = ((s32 (*)(s32, s32))fn_802ADDD8)(result, 2);
         *(s32 *)((u8 *)entry + 0x45C) = result;
@@ -5470,7 +5470,7 @@ extern "C" void fn_8014FC8C(s32 arg0) {
                 check = (void *)fn_80204BB4();
             } else check = r;
             if (check == r) {
-                void *alloc = (void *)fn_801284F8(0xD4, &lbl_80559F80);
+                void *alloc = (void *)operatorNew(0xD4, &lbl_80559F80);
                 if (alloc != 0) alloc = fn_8015011C(alloc, G.e);
                     spC = (s32)alloc;
                 fn_801500F8((void *)(arg0 + 0x14), &spC);
@@ -5483,7 +5483,7 @@ extern "C" void fn_8014FC8C(s32 arg0) {
         G.idx = 0;
         while ((G.e = ((LfoObj *)lfo)->get(G.idx)) != 0) {
             if (((Entry *)G.e)->has(&lbl_80559F88) != 0) {
-                void *alloc = (void *)fn_801284F8(0xD4, &lbl_80559F80);
+                void *alloc = (void *)operatorNew(0xD4, &lbl_80559F80);
                 if (alloc != 0) alloc = fn_8015011C(alloc, G.e);
                     sp8 = (s32)alloc;
                 fn_801500F8((void *)(arg0 + 0x14), &sp8);
@@ -5547,7 +5547,7 @@ extern "C" void fn_8014FC8C(s32 arg0) {
                 sp34 = diag;
                 sp30 = sp20;
                 sp38 = sp24;
-                void *alloc = (void *)fn_801284F8(0x14, &lbl_80559F40);
+                void *alloc = (void *)operatorNew(0x14, &lbl_80559F40);
                 if (alloc != 0) {
                     *(f32 *)alloc = sp30;
                     *(f32 *)((u8 *)alloc + 4) = sp34;

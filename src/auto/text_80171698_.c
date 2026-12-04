@@ -11,7 +11,7 @@ extern void __dt__Q210JASDrumSet5TPercFv(void *, int);
 extern char lbl_80330ED8[];
 void *fn_80171698(void) {
 #pragma scheduling invalid_target
-    extern void *fn_801284F8(int, void *);
+    extern void *operatorNew(int, void *);
     extern void fn_801414A4(void *);
     extern void fn_801777CC(void *);
     extern char lbl_80330EC8[];
@@ -34,7 +34,7 @@ void *fn_80171698(void) {
     s32 check;
     s32 hi;
 
-    obj = (volatile struct Object *)fn_801284F8(0xA1C, lbl_80330EC8);
+    obj = (volatile struct Object *)operatorNew(0xA1C, lbl_80330EC8);
     if (obj != 0) {
         obj->vtable = lbl_80330ED8;
         obj->vtable2 = lbl_80330ED8 + 0x10;

@@ -14,7 +14,7 @@ extern char lbl_804888A8[];
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_801E320C(int, void *);
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern void *memset(void *, int, unsigned long);
 extern int createModelHandle(int, void *, int);
 extern int fn_801E31D8(int, void *, int);
@@ -97,7 +97,7 @@ void *fn_801FFB74(int arg0, int arg1, int arg2) {
         Abend_Log(base + 0x24, arg0);
         return 0;
     }
-    o = fn_801284F8(0xD0, base + 0x40);
+    o = operatorNew(0xD0, base + 0x40);
     memset(o, 0, 0xD0);
     *(char *)((char *)o + 4) = 1;
     ((int *)o)[7] = createModelHandle(arg1, &lbl_8055B3E8, -1);
@@ -199,7 +199,7 @@ void *fn_801FFB74(int arg0, int arg1, int arg2) {
 }
 #pragma pop
 extern int fn_801E320C(int, void *);
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern void *memset(void *, int, unsigned long);
 extern int createModelHandle(int, void *, int);
 extern int fn_801E31D8(int, void *, int);
@@ -235,7 +235,7 @@ void *fn_802002D4(int arg0, int arg1, int arg2) {
     lbl_8055ECA8 = arg0;
     if (fn_801E320C(arg1, &lbl_8055B3E0)) return fn_801FFB74(arg0, arg1, arg2);
     if (!fn_801E320C(arg1, &lbl_8055B408)) return 0;
-    o = fn_801284F8(0xD0, base + 0x40);
+    o = operatorNew(0xD0, base + 0x40);
     memset(o, 0, 0xD0);
     ((int *)o)[7] = fn_801E3004(arg1, &lbl_8055B3E8, -1);
     ((int *)o)[8] = fn_801E31D8(arg1, &lbl_8055B3F0, -1);

@@ -16,7 +16,7 @@ extern void fn_80128668(void *);
 extern int lbl_80344D98;
 __declspec(section ".data") extern int lbl_80344D98;
 extern char lbl_80344D88[];
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern char lbl_8055C258[];
 __declspec(section ".sdata") extern char lbl_8055C258[];
 extern float lbl_80563AC8;
@@ -32,7 +32,7 @@ extern int loadFontTexture(void *); /* gText: font handle for a font name (used 
  * destroyUIObjects (vtable +8) releases what the tables hold and clears the counts.
  * The block is tagged "UIObjects_impl"; callers keep what it returns. */
 void *fn_80258354(void) {
-#define Allocate fn_801284F8            /* size, tag -> new block named for the tag */
+#define Allocate operatorNew            /* size, tag -> new block named for the tag */
 #define sUIObjectsImplName lbl_80344D88 /* "UIObjects_impl" */
 #define UIObjectsVTable lbl_80344D98    /* this class's vtable */
     struct UIObjects {
@@ -239,7 +239,7 @@ copy:
         goto check;
     }
 copied:
-    text = fn_801284F8(0x14, lbl_8055C258);
+    text = operatorNew(0x14, lbl_8055C258);
     if (text != 0) {
         ((int *)text)[0] = 0;
         ((int *)text)[1] = -1;
@@ -320,8 +320,8 @@ void fn_8025878C(void *arg0, const char *arg1, int flags, int arg3, float x, flo
   }
 
   index = (int) ((*((unsigned int *) (((char *) arg0) + 4))) + (index * 0x48));
-  cosine = getPictureWidth(*((int *) (index + new_var)), *((int *) (index + 0x44)));
-  sine = getPictureHeight(*((int *) (index + new_var)), *((int *) (index + 0x44)));
+  cosine = fn_80235EF0(*((int *) (index + new_var)), *((int *) (index + 0x44)));
+  sine = fn_80235F64(*((int *) (index + new_var)), *((int *) (index + 0x44)));
   if (flags & 2)
   {
     x -= cosine;
@@ -332,6 +332,7 @@ void fn_8025878C(void *arg0, const char *arg1, int flags, int arg3, float x, flo
     x -= lbl_80563ACC * cosine;
   }
   new_var2 = *((int *) (index + new_var));
+  new_var2 = *((int *) (index + new_var));
   if (flags & new_var)
   {
     y += sine;
@@ -341,7 +342,7 @@ void fn_8025878C(void *arg0, const char *arg1, int flags, int arg3, float x, flo
   {
     y += lbl_80563ACC * sine;
   }
-  ((void (*)(int, int, int, float, float, float, float, float)) drawPictureScaled)(new_var2, *((int *) (index + 0x44)), arg3, x, y, lbl_80563AD0, cosine, sine);
+  fn_802354A0(new_var2, *((int *) (index + 0x44)), arg3, x, y, lbl_80563AD0, cosine, sine);
 }
 #pragma opt_common_subs off
 void fn_802588C8(void *arg0, const char *arg1, int flags, int arg3, float x, float y, float scale)

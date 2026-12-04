@@ -59,7 +59,7 @@ void fn_801EFF70(void* alarm) {
 #pragma scheduling invalid_target
 void fn_801EFF94(int arg0, int arg1, int arg2) {
     /* Allocate a 0x4C-byte "wheel" object and initialize it if allocation succeeds. */
-    int result = fn_801284F8(0x4C, &lbl_8055B0B8);
+    int result = operatorNew(0x4C, &lbl_8055B0B8);
     if (result != 0) {
         fn_801F0DC0(result, arg0, arg1, arg2);
     }
@@ -72,7 +72,7 @@ void fn_801EFFF8(int wheel) {
 
 int fn_801F0F18(int, int);
 int fn_801F0E88(int, int);
-int fn_801284F8(int, void *);
+int operatorNew(int, void *);
 int fn_801F0DC0(int, int, int, int);
 float fn_801E88F0(int);
 float DrawList_squaredDistanceToCamera(int);
@@ -906,7 +906,7 @@ int fn_801F1494(int arg0, void *arg1, short arg2) {
     Vec vec;
     value = value * squared;
     index = *(int *)(table + 0x40) - 1;
-    cursor = table + index * 8;
+    cursor = (void *)(table); cursor = (void *)((char *)cursor + (s32)(index * 8));
     while (index >= 0 && value < *(float *)(cursor + 4)) {
         cursor -= 8;
         index--;

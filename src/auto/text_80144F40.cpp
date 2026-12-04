@@ -1,6 +1,6 @@
 #include <types.h>
 #include <stdarg.h>
-extern "C" void *fn_801284F8(u32, void *);
+extern "C" void *operatorNew(u32, void *);
 extern "C" void *fn_80131810(s32);
 extern "C" void fn_80146BD4(u8 *, const s8 *, s32);
 extern "C" void fn_80146C08(void *, s32);
@@ -12,7 +12,7 @@ extern "C" void *fn_80146204(void *, const char *, s32);
 extern "C" void *fn_80146310(void *, const char *, s32);
 extern "C" u8 lbl_8055E208;
 
-extern "C" void *fn_801284F8(u32, void *);
+extern "C" void *operatorNew(u32, void *);
 extern "C" void *fn_80131810(s32);
 extern "C" void fn_80146BD4(u8 *, const s8 *, s32);
 extern "C" void fn_80146C08(void *, s32);
@@ -816,7 +816,7 @@ extern "C" void fn_80145E70(s32 arg0) {
         virtual s32 set(const char *, s32);
     };
     u8 *object;
-    object = (u8 *)fn_801284F8(0x50, &lbl_8032D0EC);
+    object = (u8 *)operatorNew(0x50, &lbl_8032D0EC);
     if (object == 0)
         return;
     fn_80146C1C((void **)object);
@@ -856,7 +856,7 @@ extern "C" void fn_80145E70(s32 arg0) {
 #pragma scheduling on
 #pragma pop
 #pragma dont_inline reset
-extern "C" void *fn_801284F8(u32, void *);
+extern "C" void *operatorNew(u32, void *);
 extern "C" void *fn_8012850C(u32, void *);
 extern "C" void *fn_8002F37C(void *, s32, s32, s32);
 extern "C" s32 fn_80145140(void *, const char *);
@@ -875,7 +875,7 @@ extern "C" void *fn_80145FEC(void *collection, const char *wantedName, s32 unuse
     class Item { public: virtual const char *name(); };
     Result *result;
     s32 size = fn_80145140(collection, wantedName);
-    result = (Result *)fn_801284F8(0x10, lbl_8032D108);
+    result = (Result *)operatorNew(0x10, lbl_8032D108);
     if (result != 0) {
         s32 bytes = size * 0x28 + 0x10;
         s32 allocator = (s32)fn_8012850C(bytes, &lbl_80559E48);
@@ -919,7 +919,7 @@ extern "C" void *fn_801460F8(void *collection, const char *wantedName, s32 unuse
     class Item { public: virtual const char *name(); };
     Result *result;
     s32 size = fn_80145140(collection, wantedName);
-    result = (Result *)fn_801284F8(0x10, lbl_8032D108);
+    result = (Result *)operatorNew(0x10, lbl_8032D108);
     if (result != 0) {
         s32 bytes = (size << 5) + 0x10;
         s32 allocator = (s32)fn_8012850C(bytes, &lbl_80559E48);
@@ -962,7 +962,7 @@ extern "C" void *fn_80146204(void *collection, const char *wantedName, s32 unuse
     class Item { public: virtual const char *name(); };
     Result *result;
     s32 size = fn_80145140(collection, wantedName);
-    result = (Result *)fn_801284F8(0x10, lbl_8032D108);
+    result = (Result *)operatorNew(0x10, lbl_8032D108);
     if (result != 0) {
         s32 bytes = size * 0x1C + 0x10;
         s32 allocator = (s32)fn_8012850C(bytes, &lbl_80559E48);
@@ -1005,7 +1005,7 @@ extern "C" void fn_8014630C(void) {
 #pragma dont_inline on
 extern "C" void *fn_80146310(void *collection, const char *wantedName, s32 unused) {
     /* Builds a result table for items in collection whose name matches wantedName:
-       counts matches, allocates 0x10-byte header and array (0xC per entry) via fn_801284F8/fn_8012850C/fn_8002F37C,
+       counts matches, allocates 0x10-byte header and array (0xC per entry) via operatorNew/fn_8012850C/fn_8002F37C,
        then appends each matching item with fn_80145670 and returns the header. */
     struct Result {
         void *data;
@@ -1025,7 +1025,7 @@ extern "C" void *fn_80146310(void *collection, const char *wantedName, s32 unuse
 
     Result *result;
     s32 size = fn_80145140(collection, wantedName);
-    result = (Result *)fn_801284F8(0x10, lbl_8032D108);
+    result = (Result *)operatorNew(0x10, lbl_8032D108);
     if (result != 0) {
         void *arena = fn_8012850C(size * 0xC + 0x10, lbl_80559E48);
         result->data = ((void *(*)(void *, void *, void *, s32, s32))fn_8002F37C)(
@@ -1299,7 +1299,7 @@ extern "C" void fn_80146824(void *arg0) {
     register s32 size2C = n2C * 2;
     register unsigned size30 = n30 * 4 - n30;
     register s32 size34 = n34 * 4 - n34;
-    Data *data = (Data *)((AllocFn)fn_801284F8)(0x10, lbl_8032D114,
+    Data *data = (Data *)((AllocFn)operatorNew)(0x10, lbl_8032D114,
         n34, n30 * 4, n30, n2C);
     if (data != 0) {
         s32 total = size34 + size2C + size30 + 1;
@@ -1309,7 +1309,7 @@ extern "C" void fn_80146824(void *arg0) {
         data->recordsAgain = data->records;
     }
     owner->data = data;
-    Proxy *proxy = (Proxy *)fn_801284F8(0x18, lbl_8032D124);
+    Proxy *proxy = (Proxy *)operatorNew(0x18, lbl_8032D124);
     if (proxy != 0) {
         Data *parent = owner->data;
         proxy->b = 0;
@@ -1469,7 +1469,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
     extern s32 fn_801454E8(void *, const char *);
     s32 i;
     s32 count;
-    Object *object = (Object *)fn_801284F8(0x18, (char *)lbl_8032CEC8 + 0x26C);
+    Object *object = (Object *)operatorNew(0x18, (char *)lbl_8032CEC8 + 0x26C);
     if (object != 0) {
         char *base = lbl_8032CEC8;
         char *search0 = base + 0x280;
@@ -1497,7 +1497,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
             }
             loop_goto_end_1:;
 
-            Result *result0 = (Result *)fn_801284F8(0x10, base + 0x28C);
+            Result *result0 = (Result *)operatorNew(0x10, base + 0x28C);
             if (result0 != 0) {
                 void *data = fn_8012850C(count * 8, lbl_80559E48);
                 result0->data = data;
@@ -1538,7 +1538,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
                 i++;
             }
 
-            Result *result1 = (Result *)fn_801284F8(0x10, base + 0x28C);
+            Result *result1 = (Result *)operatorNew(0x10, base + 0x28C);
             if (result1 != 0) {
                 void *data = fn_8012850C(count * 12, lbl_80559E48);
                 result1->data = data;
@@ -1580,7 +1580,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
                 i++;
             }
 
-            Result *result2 = (Result *)fn_801284F8(0x10, base + 0x28C);
+            Result *result2 = (Result *)operatorNew(0x10, base + 0x28C);
             if (result2 != 0) {
                 void *data = fn_8012850C(count * 12, lbl_80559E48);
                 result2->data = data;
@@ -2759,7 +2759,7 @@ extern "C" void fn_80148DFC(void *slot) {
      * fn_80146638(), it was allocated whole by fn_8012850C() instead of being
      * carved out of a block with a 0x10-byte header, so it is freed as it stands
      * (fn_80128670 frees an array block).  The table's header is then cleared and
-     * the table block itself (from fn_801284F8) is freed (fn_80128668 frees an
+     * the table block itself (from operatorNew) is freed (fn_80128668 frees an
      * object block), leaving the slot empty. */
     NamedItemTable80145FEC *table = *(NamedItemTable80145FEC **)slot;
     if (table != NULL) {

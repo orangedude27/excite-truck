@@ -306,7 +306,7 @@ extern "C" void *fn_802BC9B0(const void *arg0, int arg1, float scale) {
         virtual void m13() = 0;
         virtual void m14(int) = 0;
     };
-    extern void *fn_801284F8(int, int);
+    extern void *operatorNew(int, int);
     extern float lbl_80564D20;
     extern int lbl_8034AB54[], lbl_80333918[];
     float value = 50000.0f;
@@ -315,7 +315,7 @@ extern "C" void *fn_802BC9B0(const void *arg0, int arg1, float scale) {
     aInput = *(const float *)((const char *)arg0 + 0x18);
     float b = bInput * scale;
     float a = aInput * scale;
-    char *obj = (char *)fn_801284F8(0x2C, (int)&lbl_8034AB54);
+    char *obj = (char *)operatorNew(0x2C, (int)&lbl_8034AB54);
     float d20 = lbl_80564D20;
     if (obj != 0) {
         *(int *)(obj + 0xC) = 0;
@@ -639,7 +639,7 @@ void *fn_802BD194(void *treeList, const char *name) {
 int fn_802BD210(void *arg0) {
     #pragma unused(arg0)
     extern void *getResourceData(void *, unsigned int, unsigned int *, int, int, unsigned char *);
-    extern void *fn_801284F8(int, int);
+    extern void *operatorNew(int, int);
     extern void fn_802BD414(int, volatile int *);
     extern void fn_802BD478(int, volatile int *);
     extern void fn_802BD4DC(void *, int);
@@ -663,7 +663,7 @@ int fn_802BD210(void *arg0) {
                     const char *name = *(const char **)entry;
                     void *descriptor = fn_802BD194((void *)lbl_8055FAB8, name);
                     if (descriptor != 0) {
-                        void *wrapper = fn_801284F8(0xC, (int)(strings + 0x9C));
+                        void *wrapper = operatorNew(0xC, (int)(strings + 0x9C));
                         if (wrapper != 0) {
                             *(void **)wrapper = ((void *(*)(int, volatile int *))fn_802BD414)((int)(strings + 0xA8), (volatile int *)((char *)descriptor + 0x20));
                             *(void **)((char *)wrapper + 4) = ((void *(*)(int, volatile int *))fn_802BD478)((int)(strings + 0xB8), (volatile int *)((char *)descriptor + 0x28));
@@ -719,7 +719,7 @@ int fn_802BD210(void *arg0) {
 #pragma pop
 
 #pragma pop
-void *fn_801284F8(int, int);
+void *operatorNew(int, int);
 int strcmp(const char *, const char *);
 int fn_802BA580(int, float *, float);
 #pragma processor 750
@@ -728,7 +728,7 @@ void fn_802BD414(int arg0, volatile int *arg1)
 {
     volatile int *result;
     int first;
-    result = (volatile int *)fn_801284F8(0xC, arg0);
+    result = (volatile int *)operatorNew(0xC, arg0);
     if (result == 0)
         return;
     first = arg1[0];
@@ -740,7 +740,7 @@ void fn_802BD414(int arg0, volatile int *arg1)
 #pragma scheduling on
 void fn_802BD478(int arg0, volatile int *arg1)
 {
-  volatile int *result = (volatile int *) fn_801284F8(0xC, arg0);
+  volatile int *result = (volatile int *) operatorNew(0xC, arg0);
   if (result != 0)
   {
     int second;
@@ -943,7 +943,7 @@ void fn_802BDBA8(void) {
 #define RegisterCounter fn_802B8AE0
 #define HasMapTexture   fn_802B05E4
 #define LoadTreeList    fn_802BD210
-#define AllocNamed      fn_801284F8
+#define AllocNamed      operatorNew
 #define InitDispatch    fn_802C2914
 
     char *strings = (char *)&treeStrings;
@@ -1485,7 +1485,7 @@ void fn_802BE244(void) {
     }
 }
 
-void *fn_801284F8(int, int);
+void *operatorNew(int, int);
 
 /* Two draw passes at 0x802BD814. Layouts below follow the indexed load strides:
  * 0x60 per entry, 0x10 per group, 0x44 per instance. */

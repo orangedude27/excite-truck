@@ -10,7 +10,7 @@ extern int *lbl_8055E624;
 extern unsigned char *fn_801EA9A0(int);
 extern int fn_801B8728(void);
 extern int fn_801B2C70(void *);
-extern int fn_801284F8(int, const char *);
+extern int operatorNew(int, const char *);
 extern void fn_801AFA64(int *);
 extern const char lbl_803359A0[];
 extern char lbl_80558DC4[];
@@ -432,11 +432,12 @@ void fn_801AED74(void)
   register int offset;
   register int **table;
   register int j;
-  register int *entry;
   register int count;
+  register int *entry;
   register int byteOffset;
   register float value;
   register int zero;
+  int selected;
   if ((*((unsigned char *) (&lbl_8055E634))) == 0)
   {
     base = lbl_8055E624;
@@ -445,17 +446,17 @@ void fn_801AED74(void)
     offset = 0;
     for (; i < base[1]; i++)
     {
-      int selected;
       data = ((char *) base[0]) + offset;
       memset(data, 0, 0x1C);
       *((float *) (((char *) data) + 8)) = value;
       count = -100;
       *((short *) (((char *) data) + 0xC)) = count;
-      if (i < getDeitySlotCount())
+      if (i < fn_801B2F24())
       {
         selected = fn_801B3050(i);
       }
       else
+        if (1)
       {
         selected = -1;
       }
@@ -465,7 +466,7 @@ void fn_801AED74(void)
 
     table = (int **) lbl_8055E620;
     zero = 0;
-    for (j = 0; j < 6; j += 3)
+    for (j = 0; (j & 0xFFu) < 8; j += 4)
     {
       entry = table[j + 0];
       if (entry != 0)
@@ -478,6 +479,7 @@ void fn_801AED74(void)
           count++;
           byteOffset += 8;
         }
+
       }
       entry = table[j + 1];
       if (entry != 0)
@@ -490,6 +492,7 @@ void fn_801AED74(void)
           count++;
           byteOffset += 8;
         }
+
       }
       entry = table[j + 2];
       if (entry != 0)
@@ -502,6 +505,7 @@ void fn_801AED74(void)
           count++;
           byteOffset += 8;
         }
+
       }
       entry = table[j + 3];
       if (entry != 0)
@@ -514,8 +518,10 @@ void fn_801AED74(void)
           count++;
           byteOffset += 8;
         }
+
       }
     }
+
   }
   lbl_8055E62C = fn_801B2ED4();
 }
@@ -574,10 +580,10 @@ void fn_801AEF28(Src *arg0) {
     int *p, *q, i, off;
     char *base = (char *)lbl_80435740;
     lbl_8055E635 = 1;
-    p = (int *)fn_801284F8(0x24, lbl_80335980);
+    p = (int *)operatorNew(0x24, lbl_80335980);
     if (p != 0) { memset(p, 0, 0x20); p[8] = 8; }
     lbl_8055E620 = p;
-    q = (int *)fn_801284F8(8, lbl_80335990);
+    q = (int *)operatorNew(8, lbl_80335990);
     if (q != 0) {
         float v;
         q[1] = 8;
@@ -617,7 +623,7 @@ void fn_801AEF28(Src *arg0) {
             (*dcount)++;
             if (fn_801AE600(id) != 0) {
                 int *r = (int *)lbl_8055E620;
-                int *t = (int *)fn_801284F8(8, lbl_803359AC);
+                int *t = (int *)operatorNew(8, lbl_803359AC);
                 if (t != 0) {
                     int k;
                     t[1] = 0x1F5;
@@ -867,7 +873,7 @@ float fn_801AF9EC(int competitorId, float *spareOut) {
 #pragma scheduling invalid_target
 void fn_801AFA20(void) {
 #define kRecordMgrName lbl_803359A0
-#define createObject fn_801284F8
+#define createObject operatorNew
 #define RecordMgr_init fn_801AFA64
     /* Allocate a RecordMgr object and clear its first field. */
     int recordMgr = createObject(4, kRecordMgrName);
@@ -883,7 +889,7 @@ void fn_801AFA20(void) {
  * with deleteFlag = 1 so it frees the object during end-of-race teardown. */
 void fn_801AFA5C(int recordMgr) { fn_801AFA70(recordMgr, 1); }
 
-extern int fn_801284F8(int, const char *);
+extern int operatorNew(int, const char *);
 extern void fn_801AFA64(int *);
 extern const char lbl_803359A0[];
 extern float lbl_80435740[];
@@ -925,7 +931,7 @@ void fn_801AFAB8(void) {
 void fn_801AFAB0(void) {
     /* Empty stub (no operation). */
 }
-extern int fn_801284F8(int, const char *);
+extern int operatorNew(int, const char *);
 extern void fn_801AFA64(int *);
 extern const char lbl_803359A0[];
 extern float lbl_80435740[];

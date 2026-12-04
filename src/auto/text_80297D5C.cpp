@@ -1,4 +1,4 @@
-extern "C" int fn_801284F8(int, const char*);
+extern "C" int operatorNew(int, const char*);
 #include <types.h>
 #include <math.h>
     /* forward declarations for functions used by fn_802988A4 */
@@ -209,25 +209,25 @@ extern "C" void fn_80297ED8(void) {
     char *resourceNames = lbl_80349408;
     int allocatedObject;
 
-    allocatedObject = fn_801284F8(0xC, resourceNames + 0x54);
+    allocatedObject = operatorNew(0xC, resourceNames + 0x54);
     if (allocatedObject != 0) {
         allocatedObject = (int)fn_802988A4((void *)allocatedObject);
     }
     lbl_8055F7C8 = (void *)allocatedObject;
 
-    allocatedObject = fn_801284F8(0xA4, resourceNames + 0x64);
+    allocatedObject = operatorNew(0xA4, resourceNames + 0x64);
     if (allocatedObject != 0) {
         allocatedObject = (int)fn_8029B938((void *)allocatedObject);
     }
     lbl_8055F7D8 = (void *)allocatedObject;
 
-    allocatedObject = fn_801284F8(0xA8, resourceNames + 0x70);
+    allocatedObject = operatorNew(0xA8, resourceNames + 0x70);
     if (allocatedObject != 0) {
         allocatedObject = fn_8029BD14(allocatedObject);
     }
     lbl_8055F7DC = (void *)allocatedObject;
 
-    allocatedObject = fn_801284F8(0x164, resourceNames + 0x80);
+    allocatedObject = operatorNew(0x164, resourceNames + 0x80);
     if (allocatedObject != 0) {
         allocatedObject = (int)fn_8029A6F4((void *)allocatedObject);
     }
@@ -635,9 +635,9 @@ extern "C" void fn_80298BBC(void *arg0) {
     int offset;
     int i;
     now = fn_801E7E18();
-    threshold = lbl_8056459C;
     reset = lbl_805645B8;
     i = 0;
+    threshold = lbl_8056459C;
     offset = 0;
     goto test;
     do {
@@ -2027,7 +2027,7 @@ extern "C" int RegisterTextureByName(int, int);
 extern "C" int fn_80297D5C(void*, int);
 extern "C" int fn_80297D90(void*, int);
 extern "C" int Abend_Panic(const char*, ...);
-extern "C" int fn_801284F8(int, const char*);
+extern "C" int operatorNew(int, const char*);
 extern "C" int fn_8029ADCC(void*);
 extern "C" int fn_8029BA0C(void*);
 extern "C" void* fn_80288208(int);
@@ -2335,7 +2335,7 @@ extern "C" void fn_8029B824(void *arg0) {
 #pragma pop
 /* Allocates and constructs the BackfireMan (0x1FC bytes, tagged "ExhaustTorchMan"): initializes its ExhaustTorchMan, stores it, registers fn_8029BFF8 on event slot 4, resets per-track backfire state, and returns the BackfireMan. */
 extern "C" void* fn_8029B938(void* arg0) {
-    int result = fn_801284F8(0x1FC, lbl_80349550);
+    int result = operatorNew(0x1FC, lbl_80349550);
     if (result != 0) {
         result = fn_8029ADCC((void*)result);
     }
@@ -2412,7 +2412,7 @@ extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
     int size;
     void *info;
     int value;
-    u32 flag;
+    int flag;
 
     if (((const Args *)arg1)->index < 0)
         return;
@@ -2421,7 +2421,7 @@ extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
     if (index >= count)
         return;
     record = (char *)arg0 + index * 0x14;
-    flag = *(u32 *)(record + 4) & 0xF;
+    flag = *(int *)(record + 4) & 0xF;
     switch (flag) {
     case 1:
         info = fn_80288208(index);
@@ -2565,45 +2565,51 @@ extern "C" int fn_8029C054(int*);
 extern "C" void* createFXSequence(char*);
 extern "C" void fn_8029BE54(void*, void*);
 #pragma scheduling invalid_target
-void fn_8029BE54(void* arg0, void* arg1) {
-    register char* scan = (char*)arg0;
-    register int count = *(int*)((char*)arg0 + 0xA4);
-    register unsigned int key;
-    register int i = 0;
-    for (; i < count; ++i) {
-        key = *(volatile unsigned int*)((char*)arg1 + 0xC);
-        if (key == *(unsigned int*)(scan + 0x10)) {
-            i *= 0x14;
-            register unsigned int c;
-            register unsigned int b;
-            register unsigned int a;
-            a = *(volatile unsigned int*)arg1;
-            b = *(volatile unsigned int*)((char*)arg1 + 4);
-            c = *(volatile unsigned int*)((char*)arg1 + 8);
-            register char* dst = (char*)arg0 + i;
-            *(unsigned int*)(dst + 4) = a;
-            register unsigned char d = *(volatile unsigned char*)((char*)arg1 + 0x10);
-            *(unsigned int*)(dst + 8) = b;
-            *(unsigned int*)(dst + 0xC) = c;
-            *(unsigned int*)(dst + 0x10) = key;
-            *(unsigned char*)(dst + 0x14) = d;
-            return;
-        }
-        scan += 0x14;
+void fn_8029BE54(void *arg0, void *arg1)
+{
+  register char *scan = (char *) arg0;
+  register int count = *((int *) (((char *) arg0) + 0xA4));
+  register unsigned int key;
+  register int i = 0;
+  for (; i < count; ++i)
+  {
+    key = *((volatile unsigned int *) (((char *) arg1) + 0xC));
+    if (key == (*((unsigned int *) (scan + 0x10))))
+    {
+      i *= 0x14;
+      register unsigned int c;
+      register unsigned int b;
+      register unsigned int a;
+      a = *((volatile unsigned int *) arg1);
+      b = *((volatile unsigned int *) (((char *) arg1) + 4));
+      c = *((volatile unsigned int *) (((char *) arg1) + 8));
+      char *dst = (char *) arg0;
+      dst += i;
+      *((unsigned int *) (dst + 4)) = a;
+      register unsigned char d = *((volatile unsigned char *) (((char *) arg1) + 0x10));
+      *((unsigned int *) (dst + 8)) = b;
+      *((unsigned int *) (dst + 0xC)) = c;
+      *((unsigned int *) (dst + 0x10)) = key;
+      *((unsigned char *) (dst + 0x14)) = d;
+      return;
     }
-    key = count * 0x14;
-    register char* dst = (char*)arg0 + key;
-    register unsigned int a = *(volatile unsigned int*)arg1;
-    register unsigned int b = *(volatile unsigned int*)((char*)arg1 + 4);
-    register unsigned int c = *(volatile unsigned int*)((char*)arg1 + 8);
-    *(unsigned int*)(dst + 4) = a;
-    key = *(volatile unsigned int*)((char*)arg1 + 0xC);
-    *(unsigned int*)(dst + 8) = b;
-    register unsigned char d = *(volatile unsigned char*)((char*)arg1 + 0x10);
-    *(unsigned int*)(dst + 0xC) = c;
-    *(unsigned int*)(dst + 0x10) = key;
-    *(unsigned char*)(dst + 0x14) = d;
-    *(int*)((char*)arg0 + 0xA4) = *(int*)((char*)arg0 + 0xA4) + 1;
+    scan += 0x14;
+  }
+
+  key = count * 0x14;
+  char *dst = (char *) arg0;
+  dst += key;
+  register unsigned int a = *((volatile unsigned int *) arg1);
+  register unsigned int b = *((volatile unsigned int *) (((char *) arg1) + 4));
+  register unsigned int c = (0, *((volatile unsigned int *) (((char *) arg1) + 8)));
+  *((unsigned int *) (dst + 4)) = a;
+  key = *((volatile unsigned int *) (((char *) arg1) + 0xC));
+  *((unsigned int *) (dst + 8)) = b;
+  register unsigned char d = *((volatile unsigned char *) (((char *) arg1) + 0x10));
+  *((unsigned int *) (dst + 0xC)) = c;
+  *((unsigned int *) (dst + 0x10)) = key;
+  *((unsigned char *) (dst + 0x14)) = d;
+  *((int *) (((char *) arg0) + 0xA4)) = (*((int *) (((char *) arg0) + 0xA4))) + 1;
 }
 /* Build and create the "torch fire" effect (lbl_80349450), storing the result in out. */
 extern "C" void fn_8029BEF8(void *out) {

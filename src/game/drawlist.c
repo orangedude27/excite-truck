@@ -53,7 +53,7 @@ struct DrawListWrapper {
 #define sDrawListPool       lbl_8055FC9C /* the ObjectPool of DrawListWrappers */
 #define sDrawListLiveCount  lbl_8055FC98 /* DrawListWrappers handed out */
 
-#define NamedAlloc  fn_801284F8 /* void *(int size, const char *name) */
+#define NamedAlloc  operatorNew /* void *(int size, const char *name) */
 #define Pool_Init   fn_8012A13C /* (void *pool, const char *name, int count, int stride) */
 #define Pool_Alloc  fn_8012A2D8 /* void *(void *pool): pop one element */
 #define Pool_Free   fn_8012A364 /* (void *pool, void *element): push one back */
@@ -74,7 +74,7 @@ extern void fn_802C8C04(int);
 extern int lbl_8055FC98;
 extern void *lbl_8055FC9C;
 extern char lbl_8034B514[];
-extern void *fn_801284F8(int, const char *);
+extern void *operatorNew(int, const char *);
 extern void *fn_8012A13C(void *, const char *, int, int);
 extern void *fn_8012A2D8(void *);
 extern int sScreenHeight;

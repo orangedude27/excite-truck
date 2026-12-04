@@ -9,7 +9,7 @@ extern float PSVECDotProduct(float *, float *);
 extern double fn_8002EFB0();
 extern void fn_8029231C();
 extern void PSVECNormalize(void *, void *);
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 __declspec(section ".data") extern int lbl_8033A6A0[2];
 __declspec(section ".data") extern int lbl_8033A710[2];
 #pragma push
@@ -109,7 +109,7 @@ int fn_801F1CF0(int arg0) {
 #pragma dont_inline on
 #pragma scheduling invalid_target
 void fn_801F1D68(void) {
-#define RegisterClassSlot fn_801284F8
+#define RegisterClassSlot operatorNew
 #define GenericTag lbl_8055B118
 #define GenericVtable lbl_8033A9E8
     /* Register the "Generic" class: look up its 4-byte slot in the class
@@ -125,7 +125,7 @@ void fn_801F1D68(void) {
 
 void *fn_801F1DA4(void) {
     /* Allocate a PointFacing instance and point it at its vtable. */
-    void **object = (void **)fn_801284F8(4, (void *)&lbl_8033A610);
+    void **object = (void **)operatorNew(4, (void *)&lbl_8033A610);
     if (object != 0) {
         *object = (void *)lbl_8033A988;
     }
@@ -136,7 +136,7 @@ void *fn_801F1DA4(void) {
 void *fn_801F1DE4(void) {
     /* Allocate an AxisFacing instance (tag "AxisFacing", 4 bytes) and point it at its vtable. */
     extern const char lbl_8033A61C[], lbl_8033A9B8[];
-    void **object = (void **)fn_801284F8(4, (void *)lbl_8033A61C);
+    void **object = (void **)operatorNew(4, (void *)lbl_8033A61C);
     if (object != 0) {
         *object = (void *)lbl_8033A9B8;
     }
@@ -147,7 +147,7 @@ void *fn_801F1DE4(void) {
  * with a 3x3 identity matrix (stored as 12 floats starting at +0x0C),
  * flags at +0x08/+0x3C, and zeros elsewhere. */
 void fn_801F1E24(void) {
-    void *object = fn_801284F8(0x40, &lbl_8055B120);
+    void *object = operatorNew(0x40, &lbl_8055B120);
     if (object != 0) {
         float zero;
         float one;
@@ -177,7 +177,7 @@ void fn_801F1EA8(void) {
     #define kSunAllocTag   lbl_8055B124
     #define vtbl_Sun       lbl_8033A8F8
 
-    void *p = fn_801284F8(0x14, &kSunAllocTag);
+    void *p = operatorNew(0x14, &kSunAllocTag);
     if (p != 0) {
         *(void **)p = &vtbl_Sun;
         *(int *)((char *)p + 0x10) = 0;
@@ -205,7 +205,7 @@ __declspec(section ".data") extern int lbl_8033A628;
 __declspec(section ".data") extern int lbl_8033A8C8;
 /* Allocates a 12-byte AmbientColor object (lbl_8033A628 tag) and initializes its vtable to lbl_8033A8C8 with fields cleared. */
 void fn_801F1EEC(void) {
-    void *object = fn_801284F8(12, &lbl_8033A628);
+    void *object = operatorNew(12, &lbl_8033A628);
     if (object != 0) {
         *(void **)object = &lbl_8033A8C8;
         *(int *)((char *)object + 8) = 0;
@@ -218,7 +218,7 @@ __declspec(section ".data") extern int lbl_8033A898;
 // Allocate and initialize a 12-byte object: install lbl_8033A898 at +0,
 // clear the byte flag at +4 and the field at +8.
 void fn_801F1F38(void) {
-    void *p = fn_801284F8(12, &lbl_8033A638);
+    void *p = operatorNew(12, &lbl_8033A638);
     if (p != 0) {
         *(void **)p = &lbl_8033A898;
         *(int *)((char *)p + 8) = 0;
@@ -228,7 +228,7 @@ void fn_801F1F38(void) {
 
 /* Allocate and initialize a 12-byte object with vtable lbl_8033A868. */
 void fn_801F1F84(void) {
-    void *obj = fn_801284F8(0xC, &lbl_8033A644);
+    void *obj = operatorNew(0xC, &lbl_8033A644);
     if (obj != 0) {
         float zero = lbl_80562F40;
         *(void **)obj = &lbl_8033A868;
@@ -241,7 +241,7 @@ __declspec(section ".data") extern int lbl_8033A654;
 __declspec(section ".data") extern int lbl_8033A838;
 /* Allocates and initializes a fog-color object (vtable lbl_8033A838). */
 void fn_801F1FD4(void) {
-    void *object = fn_801284F8(12, &lbl_8033A654);
+    void *object = operatorNew(12, &lbl_8033A654);
     if (object != 0) {
         *(void **)object = &lbl_8033A838;
         *(int *)((char *)object + 8) = 0;
@@ -253,7 +253,7 @@ void fn_801F1FD4(void) {
 #pragma small_data off
 /* Allocate an 8-byte "Rotator" object (tag lbl_8055B128) and initialize its vtable/data fields. */
 void fn_801F2020(void) {
-    void *object = fn_801284F8(8, &lbl_8055B128);
+    void *object = operatorNew(8, &lbl_8055B128);
     if (object != 0) {
         *(void **)object = lbl_8033A808;
         *(int *)((char *)object + 4) = 0;
@@ -263,7 +263,7 @@ void fn_801F2020(void) {
 #pragma scheduling invalid_target
 void *fn_801F2064(void) {
     /* Allocate an 8-byte CollisionSpace object: set its vtable and load "turn.tex". */
-    void *object = fn_801284F8(8, &lbl_8033A660);
+    void *object = operatorNew(8, &lbl_8033A660);
     if (object) { *(void **)object = &lbl_8033A958; *(int *)((char *)object + 4) = RegisterTextureByName(&lbl_8033AC58, 0); }
     return object;
 }
@@ -272,7 +272,7 @@ extern const char lbl_8033A66C[];
 extern const char lbl_8033A7D0[];
 #pragma scheduling invalid_target
 void *fn_801F20C8(void) {
-    void **object = (void **)fn_801284F8(4, (void *)lbl_8033A66C);
+    void **object = (void **)operatorNew(4, (void *)lbl_8033A66C);
     /* Allocate an "OptTerrain" object and point it at its vtable. */
     if (object != 0) {
         *object = (void *)lbl_8033A7D0;
@@ -289,7 +289,7 @@ void fn_801F2108(void) {
     extern int lbl_8033A7A0[];
 #define XFader_name lbl_8055B130
 #define XFader_vtable lbl_8033A7A0
-    void *fader = fn_801284F8(0xC, &XFader_name);
+    void *fader = operatorNew(0xC, &XFader_name);
     if (fader != 0) {
         *(void **)fader = &XFader_vtable;
         *(int *)((char *)fader + 4) = 0;
@@ -303,7 +303,7 @@ extern const char lbl_8033A678[];
 extern const char lbl_8033A770[];
 #pragma scheduling invalid_target
 void *fn_801F2150(void) {
-    void **object = (void **)fn_801284F8(4, (void *)lbl_8033A678);
+    void **object = (void **)operatorNew(4, (void *)lbl_8033A678);
     /* Allocate a FlareSource instance and point it at its vtable. */
     if (object != 0) {
         *object = (void *)lbl_8033A770;
@@ -312,7 +312,7 @@ void *fn_801F2150(void) {
 }
 
 void fn_801F2190(void) {
-#define RegisterClassSlot fn_801284F8
+#define RegisterClassSlot operatorNew
 #define WaterTag lbl_8055B138
 #define WaterVtable lbl_8033A740
     /* Register the "Water" class: look up its 4-byte slot in the class
@@ -330,7 +330,7 @@ void fn_801F2190(void) {
 
 void *fn_801F21CC(void) {
     /* Allocate a PinkTriangle instance (tag "PinkTriangle", 4 bytes) and point it at its vtable, lbl_8033A6E0. */
-    void **object = (void **)fn_801284F8(4, (void *)&lbl_8033A684);
+    void **object = (void **)operatorNew(4, (void *)&lbl_8033A684);
     if (object != 0) {
         *object = (void *)lbl_8033A6E0;
     }
@@ -340,7 +340,7 @@ void *fn_801F21CC(void) {
 #pragma scheduling invalid_target
 void *fn_801F220C(void) {
     extern const char lbl_8033A694[], lbl_8033A6B0[];
-    void **object = (void **)fn_801284F8(4, (void *)lbl_8033A694);
+    void **object = (void **)operatorNew(4, (void *)lbl_8033A694);
     /* Allocate a FacingTest instance and point it at its vtable. */
     if (object != 0) {
         *object = (void *)lbl_8033A6B0;
@@ -359,7 +359,7 @@ void fn_801F224C(void) {
 #define kScrollingTag lbl_8033A6A0
 #define kScrollingVTable lbl_8033A710
     void *p;
-    if ((p = fn_801284F8(8, &kScrollingTag)) != 0) {
+    if ((p = operatorNew(8, &kScrollingTag)) != 0) {
         *(void **)p = &kScrollingVTable;
         *(int *)((char *)p + 4) = 0;
     }
@@ -1506,7 +1506,7 @@ void fn_801F3D34(void *arg0, int arg1, void *arg2) {
     float temp_f1;
     float temp_f0;
     if (*(void **)((char *)arg0 + 4) == 0) {
-        temp_r31 = fn_801284F8(0xC, &lbl_8055B158);
+        temp_r31 = operatorNew(0xC, &lbl_8055B158);
         if (temp_r31 != 0) {
             *(void **)temp_r31 = &lbl_8033AA90;
             temp_r3 = fn_8012850C(0x190, &lbl_8033AA18);
@@ -1642,7 +1642,7 @@ void fn_801F3F8C(void *table, void *node) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 void fn_801F405C(void *arg0, void *arg1, void *arg2, int arg3) {
-    extern void *fn_801284F8(int, void *);
+    extern void *operatorNew(int, void *);
     extern int fn_802E317C(const void *, ...);
     extern void fn_802C77F0(int, float *);
     extern const char lbl_8033AB0C[], lbl_8033AB18[];
@@ -1661,7 +1661,7 @@ void fn_801F405C(void *arg0, void *arg1, void *arg2, int arg3) {
     int count, kind;
     float temp;
     if (owner->pool == 0) {
-        register void *allocated = fn_801284F8(0x548, (void *)lbl_8033AB0C);
+        register void *allocated = operatorNew(0x548, (void *)lbl_8033AB0C);
         if (allocated) {
             *(char **)allocated = lbl_8033AA78;
             *(int *)((char *)allocated + 0x544) = 0;
@@ -1830,7 +1830,7 @@ extern "C" void fn_801F4378(void *arg0, int arg1, void *arg2, int arg3, int arg4
     obj = *(void **)((char *)arg0 + 4);
     path = (char *)arg2 + 0x2C;
     if (!obj) {
-        newobj = fn_801284F8(0x108, (void *)&lbl_8033AAA8);
+        newobj = operatorNew(0x108, (void *)&lbl_8033AAA8);
         if (newobj) {
             *(void **)newobj = (void *)&lbl_8033AA60;
             *(int *)((char *)newobj + 0x104) = 0;
@@ -1890,7 +1890,7 @@ void fn_801F44DC(void *unused, int target, int baseValue, int param) {
 #define mlftoTag      lbl_8055B140
 #define mlftoVTable   lbl_8033AA48
     int adjustedValue = baseValue + 0x2C;
-    void *object = fn_801284F8(0xC, mlftoTag);
+    void *object = operatorNew(0xC, mlftoTag);
     if (object != 0) {
         *(void **)object = (void *)mlftoVTable;
         *(int *)((char *)object + 4) = adjustedValue;

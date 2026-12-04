@@ -169,7 +169,7 @@ extern void NWC24Data_Init_801E1028(void *);
 extern void *fn_801E07E8(void *, s32);
 extern void fn_8002F53C(void *, void *, void *, s32, s32);
 extern void *__AXFXGetLfoSinTable_801769CC(void);
-extern void *fn_801284F8(s32, void *);
+extern void *operatorNew(s32, void *);
 extern void fn_801E1038(void **);
 extern void *fn_801E0FC4(void *);
 extern void fn_801E0890(void *);
@@ -294,7 +294,7 @@ void fn_801E0710(void) {
     void *base;
     void *row;
     if (((u32 *)__AXFXGetLfoSinTable_801769CC())[1] & 0x200000) {
-        obj = fn_801284F8(0xB78, (u8 *)lbl_80339780 + 0);
+        obj = operatorNew(0xB78, (u8 *)lbl_80339780 + 0);
         if (obj != 0) {
             fn_801E1038((void **)obj);
             *(void **)obj = lbl_80339818;

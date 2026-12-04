@@ -250,7 +250,7 @@ extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
         *word |= ((Node *)node)->getInt(lbl_8055CA14);
     }
     if (((Node *)node)->has(lbl_8055C9DC))
-        *(int *)((char *)arg0 + 0x18) = RegisterTextureByName(((Node *)node)->getObject(lbl_8055C9DC), 0);
+        *(int *)((char *)arg0 + 0x18) = fn_802CAC28(((Node *)node)->getObject(lbl_8055C9DC), 0);
     else
         *(int *)((char *)arg0 + 0x18) = *(int *)((char *)arg2 + 0x18);
 
@@ -278,7 +278,7 @@ extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
 extern void fn_802CAC54(int);
 extern void fn_80128670(void *);
 extern void fn_80128668(void *);
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern void *fn_8012850C(int, void *, int);
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
@@ -461,7 +461,7 @@ extern "C" void *FlipBook_create(char *name, void *config) {
             }
             if (frameCount != 0) {
                 valid = 1;
-                book = fn_801284F8(0x30, lbl_80349348);
+                book = operatorNew(0x30, lbl_80349348);
                 *(void **)((char *)book + 0x24) = fn_8002F37C(fn_8012850C(frameCount * 0x30 + 0x10, lbl_80349354, frameCount * 0x30), (void *)fn_80296D24, 0, 0x30, frameCount);
                 *(int *)((char *)book + 0x2C) = frameCount;
                 *(int *)((char *)book + 0x28) = 0;

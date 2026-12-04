@@ -37,7 +37,7 @@ extern char lbl_8033C338[];
 extern int stricmp(const char *, const char *);
 extern char lbl_8033C368[];
 extern char lbl_804892D0[];
-extern int fn_801284F8(int, void *);
+extern int operatorNew(int, void *);
 extern void *fn_8012A13C(void *, int, int);
 extern int fn_8012A2D8(void *);
 extern int fn_8012A364(void *, void *);
@@ -51,7 +51,7 @@ extern void *memset(void *, int, unsigned int);
 #define sVoiceSoundLiveCount     lbl_8055EE0C /* VoiceSounds currently handed out */
 #define VOICESOUND_POOL_CAPACITY 0x200
 #define VOICESOUND_OBJECT_SIZE   0x54
-#define NamedAlloc  fn_801284F8 /* void *(int size, const char *name) */
+#define NamedAlloc  operatorNew /* void *(int size, const char *name) */
 #define Pool_Init   fn_8012A13C /* (void *pool, const char *name, int count, int stride) */
 #define Pool_Alloc  fn_8012A2D8 /* void *(void *pool): pop one element */
 #define Pool_Free   fn_8012A364 /* (void *pool, void *element): push one back */
@@ -94,7 +94,7 @@ typedef struct { char *callbacks; int state; } VoiceMixerDevice;
 
 /* Allocate and construct the voice-mixer device, then register it with the mixer device registry (mode 0). */ void fn_8020A72C(void) {
     /* Create the voice-sound mixer object and register it as a sound device. */
-    void *mixer = (void *)fn_801284F8(0xC, lbl_8033C35C);
+    void *mixer = (void *)operatorNew(0xC, lbl_8033C35C);
     if (mixer != 0)
         mixer = ((void *(*)(void *))VoiceMixerDevice_Init)(mixer);
     ((int (*)(void *, int))RegisterMixerDevice)(mixer, 0);
@@ -1102,7 +1102,7 @@ extern void *gVoiceMixer;
 extern int lbl_8055EE0C;
 extern void *lbl_8055EE10;
 extern int fn_8012A364(void *, void *);
-extern int fn_801284F8(int, void *);
+extern int operatorNew(int, void *);
 extern void *fn_8012A13C(void *, int, int);
 extern int fn_8012A2D8(void *);
 extern char lbl_8033C368[];

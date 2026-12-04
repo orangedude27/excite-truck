@@ -4,7 +4,7 @@
 // auto/text_802E4D7C_.c pending a promotion pass.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *fn_801284F8(int, void *);  /* named-heap allocation */
+extern void *operatorNew(int, void *);  /* named-heap allocation */
 extern int fn_8012850C(int, void *);    /* named-heap allocation of a byte buffer */
 extern void fn_80128668(void *);       /* free */
 extern void fn_80128670(int);          /* free a named-heap buffer */
@@ -34,7 +34,7 @@ void *fn_802E4C1C(int size) {
 #define kAllocTag       lbl_8055D1C8    /* "vmem" */
 #define kBufferTag      lbl_8034D204    /* "vmem_buf" */
 #define kSizeFormat     lbl_8034D1F0    /* "VirtualMemory: %d K" */
-#define allocObject     fn_801284F8
+#define allocObject     operatorNew
 #define createBuffer    fn_8012850C
 #define logPrint        Abend_Log
     /* Construct a VirtualMemory object: allocate 0xC bytes, install the vtable,

@@ -34,7 +34,7 @@ extern long fn_8027D068(long);
 extern void fn_8027D158(long, char *, long);
 long fn_8000DA10(void);
 void *fn_8001BB58(long, long, long, long);
-long fn_801284F8(long, char *);
+long operatorNew(long, char *);
 void *fn_8027C41C(void *, long);
 long fn_8027C4B4(long, long);
 extern long lbl_8055F658;
@@ -1287,7 +1287,7 @@ void fn_8027C59C(long context) {
     long oracle;
 
     if (lbl_8055F654 == 0) {
-        oracle = fn_801284F8(0xB020, lbl_80347B68);
+        oracle = operatorNew(0xB020, lbl_80347B68);
         if (oracle != 0)
             oracle = ((long (*)(long, long))fn_8027C41C)(oracle, context);
         lbl_8055F654 = oracle;

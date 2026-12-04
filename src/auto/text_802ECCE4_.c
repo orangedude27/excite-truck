@@ -48,7 +48,7 @@ extern s32 fn_802ECEEC(void);
 extern s32 fn_802ECDF4(void);
 // fn_802ECEC0 declared at its definition below
 extern char *lbl_8055D300; /* points at "uisingle": the movie to play when none was asked for */
-extern void *fn_801284F8(s32, const char *);
+extern void *operatorNew(s32, const char *);
 extern s32 fn_802ECD68(void *, void *, s32);
 #pragma scheduling reset
 extern unsigned char *fn_80029004(const unsigned char *, int);
@@ -109,7 +109,7 @@ s32 fn_802ECE48(char *movieName) {
      * movie cannot be opened. */
     SingleMovieInfo *node;
 
-    node = fn_801284F8(sizeof(SingleMovieInfo), lbl_8034EC04);
+    node = operatorNew(sizeof(SingleMovieInfo), lbl_8034EC04);
     if (fn_802ECD68(node, movieName, 1) != 0) {
         node->next = (SingleMovieInfo *)lbl_805600F8;
         lbl_805600F8 = (s32)node;
@@ -169,7 +169,7 @@ void *fn_802ECF08(void *movieName, s32 mode) {
     if (fn_802ECEEC() != 0) {
         return (void *)lbl_805600F8;
     }
-    record = fn_801284F8(sizeof(MoviePlayInfo), lbl_8034EC18);
+    record = operatorNew(sizeof(MoviePlayInfo), lbl_8034EC18);
     if (fn_802ECD68(record, movieName, mode) == 0) {
         fn_80128668(record);
         record = 0;

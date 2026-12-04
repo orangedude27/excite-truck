@@ -552,7 +552,7 @@ extern f64 lbl_80563520;
 extern "C" void fn_8023986C(s32);
 extern "C" void fn_8023967C(s32, s32);
 extern "C" s32 fn_80128668(void *);
-extern "C" s32 fn_801284F8(s32, const char *);
+extern "C" s32 operatorNew(s32, const char *);
 extern "C" s32 fn_8023964C(void);
 extern "C" void fn_80239784(s32, void *);
 extern char lbl_8033DDA4[];
@@ -8766,7 +8766,7 @@ extern "C" void *fn_80228418(void *p, void *q, s32 a) {
     if (a) {
         *(s32 *)((u8 *)p + 0x244) = a;
     } else {
-        r = fn_801284F8(0x18, lbl_8033DCDC);
+        r = operatorNew(0x18, lbl_8033DCDC);
         if (r)
             r = fn_8023964C();
         *(s32 *)((u8 *)p + 0x244) = r;
@@ -8850,7 +8850,7 @@ extern "C" void *fn_802286E4(void *widget, void *config, s32 field244) {
     *(u8 *)((u8 *)widget + 0x26C) = 0;
     memset((u8 *)widget + 0x248, 0, 0x20);
 
-    modelView = (void *)fn_801284F8(0x40, lbl_8033DCE8);
+    modelView = (void *)operatorNew(0x40, lbl_8033DCE8);
     if (modelView != 0) {
         f32 initialSpin = lbl_805634A8;
         f32 identityZero, identityOne;

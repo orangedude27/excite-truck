@@ -99,7 +99,7 @@ extern "C" void fn_802B06D4(void) {
 }
 #pragma scheduling on
 #pragma cplusplus off
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern void *fn_8012850C(int, void *);
 extern void *fn_8002F37C(void *, void (*)(void *), void *(*)(void *, int), int, int);
 extern void fn_802B0860(void *);
@@ -117,7 +117,7 @@ int __repair_literal;
     register int i;
     register int offset;
     int *entry;
-    obj = fn_801284F8(0x14, lbl_8034A0A8);
+    obj = operatorNew(0x14, lbl_8034A0A8);
     if (obj != 0) {
         fields = (int *)fn_8002F37C(fn_8012850C(0x550, &lbl_8055CD88),
             fn_802B0860, fn_802B0808, 0x10, n);
@@ -311,7 +311,7 @@ void fn_802B0B20(void *arg0, void *arg1) {
     char *sbase = lbl_8034A078;
     int *tbl = (int *)&gEntryList;
     if (tbl[1] + 1 <= tbl[2]) {
-        char *obj = (char *)fn_801284F8(0xA40, sbase + 0x5C);
+        char *obj = (char *)operatorNew(0xA40, sbase + 0x5C);
         if (obj != 0) {
             int idx;
             char buf[0x10];
@@ -748,7 +748,9 @@ extern float fn_801DCF48(int, float, float);
 #pragma push
 #pragma processor 750
 void fn_802B1758(void *arg0) {
-    register union { void *node; int state; int i; } v;
+char *__repair_addr;
+
+    union { int state; void *node; int i; } v;
     register int cacheCount;
     register void *cache;
     register char *entry;
@@ -764,7 +766,9 @@ void fn_802B1758(void *arg0) {
     unsigned short values[14];
 
     v.node = *(void **)((char *)arg0 + 0x934);
-    if (v.node != 0 && *(int *)((char *)arg0 + 4) != -2) {
+__repair_addr = (char *)((char *)arg0 + 4);
+
+    if (v.node != 0 && *(int *)(__repair_addr) != -2) {
         v.state = *(int *)((char *)arg0 + 4);
         setupA[2] = lbl_80564BD0;
         setupA[0] = lbl_80564BD0 / (lbl_80564BD4 * lbl_80564BB8);
@@ -779,7 +783,7 @@ void fn_802B1758(void *arg0) {
         cacheCount = *(int *)((char *)arg0 + 0x31C);
         v.node = *(void **)((char *)arg0 + 0x934);
         while (v.node) {
-            CpuLight_DrawFadeFans(cache, cacheCount, *(void **)v.node, *(int *)((char *)v.node + 4));
+            fn_802DC464(cache, cacheCount, *(void **)v.node, *(int *)((char *)v.node + 4));
             v.node = *(void **)((char *)v.node + 0xC);
         }
         v.i = 0;
@@ -789,12 +793,12 @@ void fn_802B1758(void *arg0) {
             setupA[2] = *(float *)(entry + 4);
             fn_802DA704(1, setupA, 1);
             fn_802DAA18();
-            CpuLight_DrawFadeFans(cache, cacheCount, *(void **)entry, *(unsigned short *)*(void **)entry + 1);
+            fn_802DC464(cache, cacheCount, *(void **)entry, *(unsigned short *)*(void **)entry + 1);
             offset += 8;
             v.i++;
         }
-        CpuLight_ResetVideoState();
-        DrawList_RestoreNormalMode();
+        fn_802DC440();
+        fn_802C8D74();
     }
 
     if (*(unsigned char *)arg0 != 0) {
@@ -861,9 +865,9 @@ void fn_802B1758(void *arg0) {
                 values[12] = *p++;
                 values[13] = *p++;
             }
-            CpuLight_DrawFadeFans(lbl_804BE190, 8, values, 0xE);
-            CpuLight_ResetVideoState();
-            DrawList_RestoreNormalMode();
+            fn_802DC464(lbl_804BE190, 8, values, 0xE);
+            fn_802DC440();
+            fn_802C8D74();
         }
     }
     *(int *)((char *)arg0 + 0x328) = 0;

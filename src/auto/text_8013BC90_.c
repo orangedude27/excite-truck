@@ -24,7 +24,7 @@ struct CacheVt { void *pad[2]; void *(*m2)(CacheObj *, char *); void *pad3; int 
 extern unsigned char lbl_8042F8C8[];
 extern char *strchr(const char *, int);
 extern char *fn_80029004(char *, int);
-extern void *fn_801284F8(int, const char *);
+extern void *operatorNew(int, const char *);
 extern void fn_8013A264(void *);
 extern void fn_8013BF3C(void);
 extern const char lbl_8032C414[];
@@ -188,7 +188,7 @@ extern "C" void *fn_8013BE64(void *reader, const char *name) {
     int count;
     char *dst;
     unsigned char c;
-    line = (CacheResource *)fn_801284F8(sizeof(CacheResource), LINE_INFO_TAG);
+    line = (CacheResource *)operatorNew(sizeof(CacheResource), LINE_INFO_TAG);
     if (line != 0)
         fn_8013A264(line->blocks);
     dst = (char *)line;
@@ -223,7 +223,7 @@ void fn_8013BF3C(void) {
    line parameters at +0x40 and the default curve parameters at +0x60, and no
    buffer yet.  Returns NULL when the record cannot be allocated. */
 void *fn_8013BF40(char *name) {
-    CacheResource *line = (CacheResource *)fn_801284F8(sizeof(CacheResource), LINE_INFO_TAG);
+    CacheResource *line = (CacheResource *)operatorNew(sizeof(CacheResource), LINE_INFO_TAG);
     int count;
     char *dst;
     unsigned char c;

@@ -94,7 +94,7 @@ extern int fn_801B47BC();
 extern int fn_801B4B9C(int);
 extern int fn_801B47AC(int);
 extern int Abend_Log(int *, ...);
-extern int fn_801284F8(int, int *);
+extern int operatorNew(int, int *);
 extern int fn_801B4904();
 #pragma push
 #pragma small_data off
@@ -597,12 +597,12 @@ void fn_801B5274(void) {
 }
 #pragma push
 #pragma scheduling invalid_target
-/* RealName: InitReplayRecording (tentative). Logs "replay: done creating", allocates/creates the replay packet queue (tag 0x2C, "ReplayPacketQueue::recording") via fn_801284F8/fn_801B4904, and stores it in lbl_8055E6D8 (gReplayPacketQueue?). */
+/* RealName: InitReplayRecording (tentative). Logs "replay: done creating", allocates/creates the replay packet queue (tag 0x2C, "ReplayPacketQueue::recording") via operatorNew/fn_801B4904, and stores it in lbl_8055E6D8 (gReplayPacketQueue?). */
 void fn_801B52CC(void) {
     int replayQueue;
 
     Abend_Log((int *)&lbl_80335E10);
-    replayQueue = fn_801284F8(0x2C, (int *)&lbl_80335E28);
+    replayQueue = operatorNew(0x2C, (int *)&lbl_80335E28);
     if (replayQueue != 0) {
         replayQueue = ((int (*)(int))fn_801B4904)(replayQueue);
     }

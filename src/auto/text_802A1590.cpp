@@ -123,7 +123,7 @@ extern "C" char lbl_8055CB70;
 extern "C" void *fn_802AE414(void *);
 extern "C" void fn_801345D8(void *, s32, const char *, s32);
 extern "C" void *createTerrainTrailHandler(void *);
-extern "C" void *fn_801284F8(u32, void *);
+extern "C" void *operatorNew(u32, void *);
 extern "C" void *fn_802A1DF4(void *, DummyReceiver_802A3314 *);
 extern "C" void *fn_802A2EEC(void *, DummyReceiver_802A3314 *);
 extern "C" void *fn_802A3314(void *, DummyReceiver_802A3314 *);
@@ -350,7 +350,7 @@ extern "C" void *createTerrainTrailHandler(void *terrainObj) {
     while (i < 8) {
         void *slotItem = *handlerSlots;
         if (slotItem != 0 && ((Item *)slotItem)->getType() == (u32)trailType) {
-            result = fn_801284F8(8, nameStrings + 0x2C);
+            result = operatorNew(8, nameStrings + 0x2C);
             if (result != 0) {
                 void *matchedItem = ((void **)lbl_804BCF88)[i];
                 ((Entry *)result)->vtable = lbl_80349BA0;
@@ -364,32 +364,32 @@ extern "C" void *createTerrainTrailHandler(void *terrainObj) {
 
     switch (trailType) {
     case 1:
-        result = fn_801284F8(0x94, nameStrings + 0x40);
+        result = operatorNew(0x94, nameStrings + 0x40);
         if (result != 0)
             return fn_802A1DF4(result, (DummyReceiver_802A3314 *)terrainObj);
         return result;
     case 2:
-        result = fn_801284F8(0x0C, nameStrings + 0x50);
+        result = operatorNew(0x0C, nameStrings + 0x50);
         if (result != 0)
             return fn_802A2EEC(result, (DummyReceiver_802A3314 *)terrainObj);
         return result;
     case 3:
-        result = fn_801284F8(8, nameStrings + 0x68);
+        result = operatorNew(8, nameStrings + 0x68);
         if (result != 0)
             return fn_802A3314(result, (DummyReceiver_802A3314 *)terrainObj);
         return result;
     case 4:
-        result = fn_801284F8(8, nameStrings + 0x78);
+        result = operatorNew(8, nameStrings + 0x78);
         if (result != 0)
             return fn_802A3610(result, (DummyReceiver_802A3314 *)terrainObj);
         return result;
     case 5:
-        result = fn_801284F8(8, nameStrings + 0x88);
+        result = operatorNew(8, nameStrings + 0x88);
         if (result != 0)
             return fn_802A38D0(result, (DummyReceiver_802A3314 *)terrainObj);
         return result;
     case 6:
-        result = fn_801284F8(0x28, nameStrings + 0x98);
+        result = operatorNew(0x28, nameStrings + 0x98);
         if (result != 0)
             return fn_802A3D3C(result, (DummyReceiver_802A3314 *)terrainObj);
         return result;
@@ -528,7 +528,8 @@ extern "C" void fn_802A1CC4(void) {
         *(int *)(config + 0x04) = 0x80;
         *(f32 *)(config + 0x08) = lbl_8056472C;
         *(f32 *)(config + 0x0C) = lbl_80564730;
-        *(int *)(config + 0x00) = 0;
+        s32 zero = 0;
+        *(int *)(config + 0x00) = zero;
         *(f32 *)(config + 0x10) = lbl_80564730;
         *(f32 *)(config + 0x14) = lbl_80564730;
         *(f32 *)(config + 0x18) = lbl_80564730;
@@ -932,7 +933,7 @@ void fn_802A2D04(void *arg0, s32 arg1) {
 }
 
 extern "C" void fn_802A44B4(void);
-extern "C" void *fn_801284F8(u32, void *);
+extern "C" void *operatorNew(u32, void *);
 extern "C" void *fn_802A42C8(void *, void *, s32);
 extern "C" int lbl_80349A34[];
 extern "C" f32 lbl_80564730, lbl_80564734, lbl_80564740, lbl_80564744, lbl_80564780, lbl_805647AC, lbl_805647C0, lbl_805647C4, lbl_805647C8, lbl_805647CC, lbl_805647D0, lbl_805647D4, lbl_805647D8;
@@ -1002,7 +1003,7 @@ extern "C" void fn_802A2E08(void *arg0, s32 arg1) {
     params.peak = peak;
     params.zero1 = zero;
     params.tail = third;
-    void *obj = fn_801284F8(0x68, (void *)lbl_80349A34);
+    void *obj = operatorNew(0x68, (void *)lbl_80349A34);
     if (obj != 0) {
         obj = ((void *(*)(void *, DustCurve *, s32))fn_802A42C8)(obj, &params, arg1);
     }
@@ -1037,7 +1038,7 @@ extern "C" f32 lbl_805647E0, lbl_805647E4;
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-extern "C" void fn_802A2FCC(void *arg0, void *arg1, s32 arg2) {
+extern "C" void fn_802A2FCC(const void *arg0, const void *arg1, s32 arg2) {
     struct Vec { u32 x; f32 y; u32 z; } vec;
     unsigned char *base = *(unsigned char **)arg1;
     unsigned char *entry = base + arg2 * 0x3C;
@@ -1045,15 +1046,14 @@ extern "C" void fn_802A2FCC(void *arg0, void *arg1, s32 arg2) {
     f32 factor, adjustment;
     f32 *third;
     u32 vy, vx;
-    f32 check = *(f32 *)((char *)arg1 + 8);
-    if (check > 2500.0f)
-        return;
-    if (!(*(f32 *)(entry + 0x98) < 5.0f)) {
+    if (!(*(f32 *)((char *)arg1 + 8) > 2500.0f)) {
+        if (*(f32 *)(entry + 0x98) < 5.0f)
+            return;
         lt = *(f32 *)(entry + 0x70) < 0.0f;
         vy = *(u32 *)(entry + 0x80);
         vx = *(u32 *)(entry + 0x7C);
-        vec.x = vx;
         *(u32 *)&vec.y = vy;
+        vec.x = vx;
         vec.z = *(u32 *)(entry + 0x84);
         vec.y = vec.y + lbl_80564740;
         third = (f32 *)(base + 0x34);
@@ -1212,40 +1212,57 @@ extern "C" void* __dt__14CollisionSpaceFv_802A3370(void* self, s32 shouldDelete)
     return self;
 }
 
-extern "C" void fn_802A33D4(void* arg0, void* arg1, s32 arg2) {
-    f32 limit;
-    f32 value;
-    s32 offset;
-    unsigned char* base;
-    unsigned char* item;
-    s32 a[3];
-    f32 p[3];
-    f32 angle;
-    limit = 2500.0f;
-    value = *(f32*)((char*)arg1 + 8);
-    offset = arg2 * 0x3C;
-    base = *(unsigned char**)arg1;
-    item = base + offset;
-    if (value > limit) goto done;
-    if (*(f32*)(item + 0x98) < lbl_805647DC) goto done;
+extern "C" void fn_802A33D4(const void *arg0, const void *arg1, s32 arg2)
+{
+  f32 limit;
+  f32 value;
+  s32 offset;
+  unsigned char *base;
+  unsigned char *item;
+  s32 a[3];
+  f32 p[3];
+  f32 angle;
+  limit = 2500.0f;
+  value = *((f32 *) (((char *) arg1) + 8));
+  offset = arg2 * 0x3C;
+  base = *((unsigned char **) arg1);
+  item = base + arg2 * 0x3C;
+  if (value > limit)
+  {
+    goto done;
+  }
+  if ((*((f32 *) (item + 0x98))) < 5.0f)
+  {
+    if (base)
     {
-        s32 a0 = *(s32*)(item + 0x7C);
-        s32 a1 = *(s32*)(item + 0x80);
-        a[0] = a0; a[1] = a1;
-        a[2] = *(s32*)(item + 0x84);
+      goto done;
     }
-    p[0] = *(f32*)(base + 0x0C) * lbl_80564804;
-    p[1] = *(f32*)(base + 0x10) * lbl_80564804;
-    p[2] = *(f32*)(base + 0x14) * lbl_80564804;
-    p[0] = p[0] + *(f32*)(base + 0x34) * lbl_805647C4;
-    p[1] = p[1] + *(f32*)(base + 0x38) * lbl_805647C4;
-    p[2] = p[2] + *(f32*)(base + 0x3C) * lbl_805647C4;
-    angle = lbl_80564750 * *(f32*)(base + 0x50);
-    p[0] = p[0] + randFloatInRange(0, -angle, angle);
-    p[2] = p[2] + randFloatInRange(0, -angle, angle);
-    fn_8028E590(*(s32*)((char*)arg0 + 4), (f32*)a, p, lbl_805647DC);
-done:
-    ;
+    else
+    {
+      goto done;
+    }
+  }
+  {
+    s32 a0 = *((s32 *) (item + 0x7C));
+    s32 a1 = *((s32 *) (item + 0x80));
+    a[0] = a0;
+    a[1] = a1;
+    a[2] = *((s32 *) (item + 0x84));
+  }
+  p[0] = (*((f32 *) (base + 0x0C))) * lbl_80564804;
+  p[1] = (*((f32 *) (base + 0x10))) * lbl_80564804;
+  p[2] = (*((f32 *) (base + 0x14))) * lbl_80564804;
+  p[0] = p[0] + ((*((f32 *) (base + 0x34))) * lbl_805647C4);
+  p[1] = p[1] + ((*((f32 *) (base + 0x38))) * lbl_805647C4);
+  p[2] = p[2] + ((*((f32 *) (base + 0x3C))) * lbl_805647C4);
+  angle = lbl_80564750 * (*((f32 *) (base + 0x50)));
+  p[0] = p[0] + randFloatInRange(0, -angle, angle);
+  p[2] = p[2] + randFloatInRange(0, -angle, angle);
+  fn_8028E590(*((s32 *) (((char *) arg0) + 4)), (f32 *) a, p, 5.0f);
+  done:
+  ;
+
+  ;
 }
 
 extern "C" void fn_802A3500(void *effectGroup, s32 texture) {

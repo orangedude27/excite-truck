@@ -272,7 +272,7 @@ typedef struct ChunkCache {
 } ChunkCache;
 
 extern char lbl_80349170[];
-extern void *fn_801284F8(int, const void *);
+extern void *operatorNew(int, const void *);
 extern void *fn_80293034(void *, void *, int);
 extern void *fn_80293A00(void *, void *, int, int, int);
 extern void *fn_80294254(void *, void *, int, int, int);
@@ -284,25 +284,25 @@ int fn_802928D4(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
 
     switch (arg1) {
     case 1:
-        ptr = fn_801284F8(0x2FF0, str);
+        ptr = operatorNew(0x2FF0, str);
         if (ptr != 0) {
             return (int)fn_80293034(ptr, (void *)arg0, arg2);
         }
         break;
     case 2:
-        ptr = fn_801284F8(0x4C30, str + 0x10);
+        ptr = operatorNew(0x4C30, str + 0x10);
         if (ptr != 0) {
             return (int)fn_80293A00(ptr, (void *)arg0, arg2, arg3, arg4);
         }
         break;
     case 3:
-        ptr = fn_801284F8(0x2230, str + 0x20);
+        ptr = operatorNew(0x2230, str + 0x20);
         if (ptr != 0) {
             return (int)fn_80294254(ptr, (void *)arg0, arg2, arg3, arg4);
         }
         break;
     default:
-        Abend_Panic(str + 0x30);
+        fn_802E317C(str + 0x30);
         return 0;
     }
     return (int)ptr;
@@ -1490,51 +1490,65 @@ check:
 }
 #pragma scheduling on
 extern int fn_80287B5C(int, void *, float, float, float);
-void fn_80294408(void *arg0, const float *arg1, const float *arg2) {
-    int count;
-    int offset;
-    register int index;
-    register u8 *object;
-    register float *first;
-    register const float *second;
-    register u8 *record;
-    register u8 *template;
-    float x, y, z, a, b, c;
-    object = (u8 *)arg0;
-    first = (float *)arg1;
-    second = arg2;
-    count = *(s32 *)(object + 0x222C);
-    if (count >= 0x80) return;
-    if (*(s32 *)(object + 0x28) != 0) {
-    record = object + count * 0x44;
+void fn_80294408(void *arg0, const float *arg1, const float *arg2)
+{
+  int count;
+  int offset;
+  register int index;
+  register u8 *object;
+  register float *first;
+  register const float *second;
+  register u8 *record;
+  register u8 *template;
+  float x;
+  float z;
+  float a;
+  float b;
+  float c;
+  object = (u8 *) arg0;
+  first = (float *) arg1;
+  second = arg2;
+  count = *((s32 *) (object + 0x222C));
+  if (count >= 0x80)
+  {
+    return;
+  }
+  if ((*((s32 *) (object + 0x28))) != 0)
+  {
+    float y;
+    record = object + (count * 0x44);
     index = fn_80129D18(0, 6);
     offset = index * 0x34;
     x = first[0];
     y = first[1];
-    *(float *)(record + 0x50) = x;
+    *((float *) (record + 0x50)) = x;
     z = first[2];
-    *(float *)(record + 0x54) = y;
+    *((float *) (record + 0x54)) = y;
     template = lbl_804B4030 + offset;
     a = second[0];
-    *(float *)(record + 0x58) = z;
-    first = (float *)index;
+    *((float *) (record + 0x58)) = z;
+    first = (float *) index;
     b = second[1];
-    *(Pair_80293BB4 *)(record + 0x2C) = *(Pair_80293BB4 *)(template + 0x10);
-    *(unsigned int *)(record + 0x34) = *(unsigned int *)(template + 0x18);
-    *(Pair_80293BB4 *)(record + 0x38) = *(Pair_80293BB4 *)(template + 0x1C);
-    *(unsigned int *)(record + 0x40) = *(unsigned int *)(template + 0x24);
-    *(Pair_80293BB4 *)(record + 0x44) = *(Pair_80293BB4 *)(template + 0x28);
-    *(unsigned int *)(record + 0x4C) = *(unsigned int *)(template + 0x30);
-    *(float *)(record + 0x5C) = a;
-    *(float *)(record + 0x60) = b;
+    *((Pair_80293BB4 *) (record + 0x2C)) = *((Pair_80293BB4 *) (template + 0x10));
+    *((unsigned int *) (record + 0x34)) = *((unsigned int *) (template + 0x18));
+    *((Pair_80293BB4 *) (record + 0x38)) = *((Pair_80293BB4 *) (template + 0x1C));
+    *((unsigned int *) (record + 0x40)) = *((unsigned int *) (template + 0x24));
+    *((Pair_80293BB4 *) (record + 0x44)) = *((Pair_80293BB4 *) (template + 0x28));
+    *((unsigned int *) (record + 0x4C)) = *((unsigned int *) (template + 0x30));
+    *((float *) (record + 0x5C)) = a;
+    *((float *) (record + 0x60)) = b;
     c = second[2];
-    *(float *)(record + 0x64) = c;
-    *(float *)(record + 0x68) = lbl_805644D8;
-    *(unsigned char *)(record + 0x6C) = fn_80287B5C(*(int *)(object + 0x28), template, c, b, a);
-    *(unsigned char *)(record + 0x6D) = (unsigned char)first;
-    count = *(int *)(object + 0x222C);
-    *(int *)(object + 0x222C) = count + 1;
-    }
+    *((float *) (record + 0x64)) = c;
+    *((float *) (record + 0x68)) = lbl_805644D8;
+    *((unsigned char *) (record + 0x6C)) = fn_80287B5C(*((int *) (object + 0x28)), template, c, b, a);
+    *((unsigned char *) (record + 0x6D)) = (unsigned char) first;
+    count = *((int *) (object + 0x222C));
+    *((int *) (object + 0x222C)) = count + 1;
+  }
+  else
+  {
+    return;
+  }
 }
 #pragma scheduling on
 

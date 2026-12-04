@@ -27,7 +27,7 @@ void *fn_8023E5A8(void) {
     return lbl_80341CC8;
 }
 
-extern void *fn_801284F8(int, const char *);
+extern void *operatorNew(int, const char *);
 extern int fn_8022D228(int, int);
 extern void fn_8022D350(int, void *, int);
 extern void fn_8022D2BC(int, int);
@@ -64,7 +64,7 @@ extern "C" void fn_8023E5B4(void *arg0, int arg1) {
     lbl_8055F1B4 = now + 0x5dc;
     lbl_8055F1BC = 0;
     lbl_8055F1B8 = now + 0x3e8;
-    handle = (int)fn_801284F8(0x14, (const char *)lbl_80341CE4);
+    handle = (int)operatorNew(0x14, (const char *)lbl_80341CE4);
     if (handle != 0)
         handle = ((int (*)(int, int, int))fn_8022D228)(handle, 14, 0x20);
     for (i = 0; i < 14; i++)

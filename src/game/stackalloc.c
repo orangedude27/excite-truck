@@ -3,7 +3,7 @@
 // Static-init thunk fn_802DAC70 (+ .ctors slot 0x802ED5D0) remains in
 // auto/text_802DAC70_.c pending a promotion pass.
 extern void *boneHandleAlloc;
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern int fn_8012850C(int, void *);
 extern void fn_802D9C5C(int, void *, int);
 extern void fn_802D9DE4(int, void *, int);
@@ -478,7 +478,7 @@ void fn_802DA1F4(int arg0, void *arg1, int arg2) {
     float oneValue;
     float zeroValue;
     float *tailMatrix;
-    allocator = fn_801284F8(0x28, bonemgrName);
+    allocator = operatorNew(0x28, bonemgrName);
     if (allocator != 0) {
         arena = (void *)fn_8012850C(0x19000, stackAllocBufName);
         *(void **)((char *)allocator + 8) = boneHandleAllocName;

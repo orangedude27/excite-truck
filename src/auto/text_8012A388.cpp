@@ -101,7 +101,7 @@ extern "C" u8 lbl_8032ACB0[];
 namespace nw4r { namespace ef { class Effect; } }
 extern "C" nw4r::ef::Effect *lbl_8055E014;
 extern "C" void fn_80127CF4(s32, s32);
-extern "C" void *fn_801284F8(u32, void *);
+extern "C" void *operatorNew(u32, void *);
 extern "C" void **fn_8012A13C(void *, void *, u32, u32);
 extern "C" void *fn_8012A2D8(void **);
 extern "C" void fn_8012A364(void **, void *);
@@ -240,7 +240,7 @@ extern "C" void *fn_8012A570(u32 size, void *name) {
 #define poolObject lbl_8055E008
 #define Pool_NAME lbl_8032A6F8
     if (poolRefCount == 0) {
-        void *value = fn_801284F8(0x20, Pool_NAME);
+        void *value = operatorNew(0x20, Pool_NAME);
         if (value != 0)
             value = fn_8012A13C(value, Pool_NAME, 0x20, 0x18);
         poolObject = (void **)value;
@@ -762,7 +762,7 @@ extern "C" void *loadResourceNode(void *arg0, void *arg1) {
 
     handle = ((s32 (*)(void *, void *))fn_8012ABB0)(arg0, header);
     if (handle != -1) {
-        node = (u8 *)fn_801284F8(0xB0, (void *)lbl_8032A8E8);
+        node = (u8 *)operatorNew(0xB0, (void *)lbl_8032A8E8);
         if (node != 0) {
             var_r31 = ((s32 (*)(void *))fn_8012AC98)(fileName);
             node[0xAC] = 0;
@@ -1403,7 +1403,7 @@ extern "C" s32 fn_8012BE90(void) {
     /* Initialize the TOC library/resources subsystem and its async effect queue; returns success. */
     fn_8012A648();
     lbl_8055DFF8 = 1;
-    void *allocatedObject = fn_801284F8(1, &lbl_805599B8);
+    void *allocatedObject = operatorNew(1, &lbl_805599B8);
     if (allocatedObject)
         fn_8012BEF0((s32)lbl_8032AE9C);
     lbl_8055DFFC = (s32)allocatedObject;
@@ -2460,7 +2460,7 @@ extern "C" void fn_8012DBD0(void) {
     u32 endAddress;
 
     if (lbl_8055DFFC != 0) {
-        queue = fn_801284F8(0xA24, lbl_8032ACA0);
+        queue = operatorNew(0xA24, lbl_8032ACA0);
         if (queue != 0) {
             *(void **)queue = lbl_8032ACB0;
             *(s32 *)((char *)queue + 0xC) = 0x20;
@@ -3241,7 +3241,7 @@ struct ResourceStream {
     s32 boundary;                              // +0x28 offset the reader has reached
 };
 
-// Heap-name tags fn_801284F8/fn_8012850C record with an allocation (strings in .sdata).
+// Heap-name tags operatorNew/fn_8012850C record with an allocation (strings in .sdata).
 #define RES_STREAM_HEAP      ((void *)&lbl_805599C8)  // "resbuf": the stream object
 #define RES_STREAM_DATA_HEAP ((void *)&lbl_805599D0)  // "resbufb": its read-ahead buffer
 
@@ -3251,7 +3251,7 @@ extern "C" ResourceStream *fn_8012EC90(s32 chunkSize) {
        double buffer (2 * chunkSize bytes, 0x80-aligned) from "resbufb", with
        slot 1's buffer starting where slot 0's chunk lands. */
     s32 size = chunkSize;
-    ResourceStream *stream = (ResourceStream *)fn_801284F8(sizeof(ResourceStream), RES_STREAM_HEAP);
+    ResourceStream *stream = (ResourceStream *)operatorNew(sizeof(ResourceStream), RES_STREAM_HEAP);
     memset(stream, 0, sizeof(ResourceStream));
     stream->size = size;
     fn_801282EC(0x80);  // align the next allocation to 0x80
@@ -3662,7 +3662,7 @@ extern "C" void fn_8012C958(void *arg0) {
 extern "C" void *fn_8012C9C8(void) {
     /* Lazily create the shared AsyncResourceSet pool, then pop a block from it and bump the active-use count on success. */
     if (lbl_8055E00C == 0) {
-        void *pool = fn_801284F8(0x20, lbl_8032AC88);
+        void *pool = operatorNew(0x20, lbl_8032AC88);
         if (pool != 0)
             pool = fn_8012A13C(pool, lbl_8032AC88, 0x20, 0xD0);
         lbl_8055E010 = (void **)pool;

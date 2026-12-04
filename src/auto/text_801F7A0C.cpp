@@ -115,7 +115,7 @@ void fn_801F9BE8(void);
 void fn_801B5D30(void *);
 void fn_801792F4(void);
 void *fn_8013184C(void);
-void *fn_801284F8(u32, void *);
+void *operatorNew(u32, void *);
 void *fn_801A4A8C(void *, s32, s32, s32, s32, void *);
 void *fn_801E87A8(void);
 s32 fn_802C9C58(s32);
@@ -802,7 +802,7 @@ extern "C" int sprintf(char *, const char *, ...);
         virtual u8 flag(const char *, s32);
     };
     register const char *base = lbl_8033AF80;
-    u8 *object = (u8 *)fn_801284F8(0x168, (void *)lbl_8055B2E4);
+    u8 *object = (u8 *)operatorNew(0x168, (void *)lbl_8055B2E4);
     char resourceName[0x20];
     if (object != 0) {
         *(void **)(object + 0x108) = lbl_8033B468;
@@ -850,7 +850,7 @@ extern u8 lbl_8033B3F0[];
 extern "C" void *fn_801F861C(void) {
     /* Allocate and initialize a SoundDI object (0x10C bytes): set initial/final vtables,
      * default fields, fill the first 0x30 bytes with 0x61, and mark index -1. */
-    F92Obj *obj = (F92Obj *)fn_801284F8(0x10C, &lbl_8055B2F8);
+    F92Obj *obj = (F92Obj *)operatorNew(0x10C, &lbl_8055B2F8);
     if (obj) {
         f32 b = lbl_80563000;
         f32 a = lbl_80562FF0;
@@ -939,7 +939,7 @@ extern "C" void *fn_801F861C(void) {
     };
     const char *base = lbl_8033AF80;
     void *object;
-    object = fn_801284F8(0x1A0, (void *)OBS_TAG_OBSTACLE);
+    object = operatorNew(0x1A0, (void *)OBS_TAG_OBSTACLE);
     if (object != 0) {
         fn_801F92AC((F92Obj *)object);                 /* what every created object starts with */
         ((Obstacle *)object)->vtable = lbl_8033B440;   /* ... drawn and updated as an obstacle */
@@ -1397,7 +1397,7 @@ extern u8 lbl_8033B200[];
 void *fn_80131810(char *);
 void releaseValueFile(void);
 extern "C" int vsprintf(char *, const char *, va_list);
-extern void *fn_801284F8(u32, void *);
+extern void *operatorNew(u32, void *);
 extern void *fn_80131810(char *);
 extern void releaseValueFile(void);
 /* Format a variadic resource name, turn it into a "class_file" owner with
@@ -1412,7 +1412,7 @@ extern "C" void fn_801F94CC(const char *format, ...) {
     va_list args;
     va_start(args, format);
     vsprintf(buffer, format, args);
-    node = fn_801284F8(8, kClassFilePool);
+    node = operatorNew(8, kClassFilePool);
     if (node != 0) {
         *(void * volatile *)node = fn_80131810((void *)buffer);
     }
@@ -1871,7 +1871,7 @@ extern "C" void fn_801F9E04(void *context) {
     lbl_8055EC42 = (u8)fn_801F9D70(context);
     lbl_8055B1C8 = -0x4E20;
 
-    allocated = fn_801284F8(4, (void *)(stringsBase + 0x3F8));
+    allocated = operatorNew(4, (void *)(stringsBase + 0x3F8));
     if (allocated != 0)
         *(s32 *)allocated = zero;
     lbl_8055EC74 = (void **)allocated;
@@ -2357,7 +2357,7 @@ extern "C" void *fn_801FA8E0(s32 arg0, s32 arg1, s32 arg2) {
     void *context;
     context = fn_8013184C();
     list = lbl_8055EC74;
-    void *node = fn_801284F8(0x4C, lbl_8033B5B8);
+    void *node = operatorNew(0x4C, lbl_8033B5B8);
     if (node != 0) node = fn_801A4A8C(node, id, arg2, arg0, arg1, context);
     *(void **)((u8 *)node + 0x44) = *list;
     *list = node;
@@ -2373,7 +2373,7 @@ void fn_801F9BE8(void);
 void fn_801B5D30(void *);
 void fn_801792F4(void);
 void *fn_8013184C(void);
-void *fn_801284F8(u32, void *);
+void *operatorNew(u32, void *);
 void *fn_801A4A8C(void *, s32, s32, s32, s32, void *);
 void *fn_801E87A8(void);
 s32 fn_802C9C58(s32);
@@ -2784,7 +2784,7 @@ extern "C" void fn_801FB420(void *arg0, void *arg1) {
         fn(r24, *(void **)(self + 0x154));
         r29 = fn_801FBE1C((void **)lbl_8055EC74, cnt, *(s32 *)(self + 0x198), (s32)r24, (s32)par, *(void **)(par + 0x34));
     }
-    obj = (u8 *)fn_801284F8(0x48, (void *)(base + 0x540));
+    obj = (u8 *)operatorNew(0x48, (void *)(base + 0x540));
     if (obj == 0) goto tails;
     fp = (flags & 0x20) != 0 ? (void *)fn_801FBD94 : (((flags & 1) != 0) ? (void *)fn_801FBD0C : (void *)fn_801FBD04);
     *(void **)obj = (void *)fn_802C6FC0(self + 0x61, 0, 0);
@@ -2832,7 +2832,7 @@ needZero:
             r24 = (void *)(s32)vt->f20(o34, lbl_8055B3A0, -1);
         }
     }
-    obj = (u8 *)fn_801284F8(0x48, (void *)(base + 0x540));
+    obj = (u8 *)operatorNew(0x48, (void *)(base + 0x540));
     if (obj == 0) goto tails;
     fp = (flags & 0x20) != 0 ? (void *)fn_801FBD94 : (((flags & 1) != 0) ? (void *)fn_801FBD0C : (void *)fn_801FBD04);
     *(void **)obj = (void *)fn_802C6FC0(self + 0x61, 0, 0);
@@ -2883,7 +2883,7 @@ branchB:
         *(void **)(self + 0x18c) = *(void **)(par + 0x34);
         if ((v30 & 1) != 0) *(u32 *)(self + 0x160) = v30;
         cnt = (flags >> 22) & 1;
-        obj = (u8 *)fn_801284F8(0x58, (void *)(base + 0x54c));
+        obj = (u8 *)operatorNew(0x58, (void *)(base + 0x54c));
         if (obj != 0) {
             fn_801EAC44(obj, self + 0x10c, self + 0x61);
             *(void **)obj = lbl_8033B588;
@@ -2983,7 +2983,7 @@ extern "C" s32 fn_801FBD94(void *object) {
 #pragma use_lmw_stmw off
 extern "C" void *fn_801FBE1C(void **head, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) {
     /* Allocate and initialize an object, prepend it to a linked list, and return a pointer to its payload (+4). */
-    void *object = fn_801284F8(0x4C, lbl_8033B5B8);
+    void *object = operatorNew(0x4C, lbl_8033B5B8);
     if (object != 0) {
         object = fn_801A4A8C(object, arg1, arg2, arg3, arg4, arg5);
     }
@@ -2993,7 +2993,7 @@ extern "C" void *fn_801FBE1C(void **head, s32 arg1, s32 arg2, s32 arg3, s32 arg4
 }
 #pragma scheduling reset
 extern "C" void fn_801FBEA8(void *arg0) {
-    void *obj = fn_801284F8(0x2C, lbl_8033B51C);
+    void *obj = operatorNew(0x2C, lbl_8033B51C);
     if (obj != 0) {
         f32 x, y;
         *(void **)obj = lbl_80333B98;
@@ -3013,7 +3013,7 @@ extern "C" void fn_801FBEA8(void *arg0) {
     }
 }
 extern "C" void fn_801FBF48(void *arg0) {
-    void *obj = fn_801284F8(0x2C, lbl_8033B52C);
+    void *obj = operatorNew(0x2C, lbl_8033B52C);
     if (obj != 0) {
         f32 x, y;
         *(void **)obj = lbl_80333B98;
@@ -3039,7 +3039,7 @@ extern "C" void fn_801FBF48(void *arg0) {
  * and the effect's +0x4C float to the constructor. */
 extern "C" void fn_801FBFE8(void* spawn) {
     register f32 value = 50000.0f;
-    void* effect = fn_801284F8(0xE0, lbl_8033B53C);
+    void* effect = operatorNew(0xE0, lbl_8033B53C);
     if (effect != 0) fn_801A324C(effect, 0, (char*)spawn + 0x58, value, *(f32*)((char*)spawn + 0x4C));
 }
 #pragma pop
@@ -3057,7 +3057,7 @@ extern "C" void fn_801FC048(void *__restrict arg0) {
     volatile f32 sp8;
     register f32 temp_f31 = lbl_80563010;
     void *heap = lbl_8033B54C;
-    void *obj = fn_801284F8(0x54, heap);
+    void *obj = operatorNew(0x54, heap);
     if (obj != 0) {
         f32 value, zero, x;
         value = lbl_80563014;
@@ -3100,7 +3100,7 @@ extern u8 lbl_803338C0[], lbl_3B55C[], lbl_8033B55C[];
 #pragma scheduling invalid_target
 extern "C" void *fn_801FC12C(void *arg0) {
     f32 save = lbl_80563010;
-    u8 *obj = (u8 *)fn_801284F8(0x38, lbl_8033B55C);
+    u8 *obj = (u8 *)operatorNew(0x38, lbl_8033B55C);
     if (obj != 0) {
         f32 half = lbl_80563018;
         f32 val14 = lbl_80563014;
@@ -3185,7 +3185,7 @@ extern "C" void fn_801FC274(void *arg0, void *arg1) {
     *(u32 *)((u8 *)arg0 + 0x134) = w10;
     *(u32 *)((u8 *)arg0 + 0x138) = w11;
 
-    void *object = fn_801284F8(0x6c, (void *)lbl_8055B3A8);
+    void *object = operatorNew(0x6c, (void *)lbl_8055B3A8);
     if (object) {
         Obj5c *o5c = (Obj5c *)object;
         *(const char **)((u8 *)object + 0x64) = lbl_8055B3B0;
@@ -3279,7 +3279,7 @@ extern "C" void fn_801FC4E8(void *self, void *arg1) {
     struct ResourceValue { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual f32 value(const char *); };
     struct ResourceUpdate { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual f32 update(const char *, void *, f32); };
     struct Data { s32 a; s32 b; s32 c; u8 d; u8 pad[3]; void *item; };
-    Data *data = (Data *)fn_801284F8(0x18, (void *)lbl_8055B3B8);
+    Data *data = (Data *)operatorNew(0x18, (void *)lbl_8055B3B8);
     if (data != 0) {
         volatile s32 *input = (volatile s32 *)arg1;
         s32 a = input[9];

@@ -514,7 +514,7 @@ extern f32 lbl_8055E3C8;
 extern "C" void Abend_Log(const char *, ...);
 extern "C" __declspec(section ".data") char lbl_8032E4E0[];
 extern "C" void *lbl_8055A064;
-extern "C" void *fn_801284F8(u32, void *);
+extern "C" void *operatorNew(u32, void *);
 
 extern "C" s32 lbl_8032E540[];
 // 15 bonus-category name strings ("air", "nice_landing", ...), indexed by
@@ -546,7 +546,7 @@ extern "C" void* fn_80158374(void*, s32, s32, s32);
 extern "C" void fn_801584A4(void*);
 extern "C" void fn_801584A8(void*);
 extern "C" void fn_801584C4(void**);
-extern "C" void* fn_801284F8(u32, void*);
+extern "C" void* operatorNew(u32, void*);
 extern "C" char lbl_8032EB0C[];
 extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue) {
     #pragma scheduling invalid_target
@@ -555,7 +555,7 @@ extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue
        holder, then create and register its nine category trackers. */
     s32 initValueCopy;
     lbl_8042FD08[courseIndex] = lbl_80561750;
-    u8* group = (u8*)fn_801284F8(0x5C, (void*)(lbl_8032E4E0 + 0x53C));
+    u8* group = (u8*)operatorNew(0x5C, (void*)(lbl_8032E4E0 + 0x53C));
     if (group != 0) {
         initValueCopy = initValue;
         char* allocLabels = lbl_8032E4E0;
@@ -563,62 +563,62 @@ extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue
         *(void**)group = (void*)lbl_8032EB0C;
         fn_801584A8(group + 4);
         fn_801584A4(&initValueCopy);
-        void* counterSoundHolder = fn_801284F8(0x10, (void*)(allocLabels + 0x54C));
+        void* counterSoundHolder = operatorNew(0x10, (void*)(allocLabels + 0x54C));
         if (counterSoundHolder != 0) {
             counterSoundHolder = fn_80158374(counterSoundHolder, (s32)(allocLabels + 0x558), (s32)(allocLabels + 0x564), courseIndex);
         }
         *(void**)(group + 0x50) = counterSoundHolder;
         void *ringTracker, *crashTracker, *carHitTracker, *jumpComboTracker, *throwTracker, *spinTracker, *closeCallTracker, *driftTracker, *airTracker;
         void* tracker;
-        tracker = fn_801284F8(0x27C, (void*)(allocLabels + 0x570));
+        tracker = operatorNew(0x27C, (void*)(allocLabels + 0x570));
         if (tracker != 0) {
             tracker = fn_801582A4(tracker, configPtr, courseIndex, *(void**)(group + 0x50));
         }
         airTracker = tracker;
         TrackerArray_push(group + 4, (s32*)&airTracker);
-        tracker = fn_801284F8(0x27C, (void*)(allocLabels + 0x57C));
+        tracker = operatorNew(0x27C, (void*)(allocLabels + 0x57C));
         if (tracker != 0) {
             tracker = fn_8015812C(tracker, configPtr, courseIndex, *(void**)(group + 0x50));
         }
         driftTracker = tracker;
         TrackerArray_push(group + 4, (s32*)&driftTracker);
-        tracker = fn_801284F8(0x2DC, (void*)(allocLabels + 0x58C));
+        tracker = operatorNew(0x2DC, (void*)(allocLabels + 0x58C));
         if (tracker != 0) {
             tracker = fn_80158054(tracker, configPtr, courseIndex, *(void**)(group + 0x50));
         }
         closeCallTracker = tracker;
         TrackerArray_push(group + 4, (s32*)&closeCallTracker);
-        tracker = fn_801284F8(0x280, (void*)(allocLabels + 0x59C));
+        tracker = operatorNew(0x280, (void*)(allocLabels + 0x59C));
         if (tracker != 0) {
             tracker = fn_80157F98(tracker, configPtr, courseIndex);
         }
         spinTracker = tracker;
         TrackerArray_push(group + 4, (s32*)&spinTracker);
-        tracker = fn_801284F8(0x2F4, (void*)(allocLabels + 0x5A8));
+        tracker = operatorNew(0x2F4, (void*)(allocLabels + 0x5A8));
         if (tracker != 0) {
             tracker = fn_80157DA0(tracker, configPtr, courseIndex);
         }
         throwTracker = tracker;
         TrackerArray_push(group + 4, (s32*)&throwTracker);
-        tracker = fn_801284F8(0x27C, (void*)(allocLabels + 0x5B8));
+        tracker = operatorNew(0x27C, (void*)(allocLabels + 0x5B8));
         if (tracker != 0) {
             tracker = fn_80157CF0(tracker, configPtr, courseIndex);
         }
         jumpComboTracker = tracker;
         TrackerArray_push(group + 4, (s32*)&jumpComboTracker);
-        tracker = fn_801284F8(0x29C, (void*)(allocLabels + 0x5C8));
+        tracker = operatorNew(0x29C, (void*)(allocLabels + 0x5C8));
         if (tracker != 0) {
             tracker = fn_80157B00(tracker, configPtr, courseIndex);
         }
         carHitTracker = tracker;
         TrackerArray_push(group + 4, (s32*)&carHitTracker);
-        tracker = fn_801284F8(0x254, (void*)(allocLabels + 0x5D8));
+        tracker = operatorNew(0x254, (void*)(allocLabels + 0x5D8));
         if (tracker != 0) {
             tracker = fn_801579F4(tracker, configPtr, courseIndex);
         }
         crashTracker = tracker;
         TrackerArray_push(group + 4, (s32*)&crashTracker);
-        tracker = fn_801284F8(0x27C, (void*)(allocLabels + 0x5E8));
+        tracker = operatorNew(0x27C, (void*)(allocLabels + 0x5E8));
         if (tracker != 0) {
             tracker = fn_8015783C(tracker, configPtr, courseIndex);
         }

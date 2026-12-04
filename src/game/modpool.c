@@ -8,7 +8,7 @@ int fn_801342B0(int, int);
 char *strcpy(char *, const char *);
 void mrModelUnregisterTextures(int);
 void fn_802C703C(int);
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern void *fn_8012850C(int, void *);
 extern void *fn_8013420C(int, int);
 extern void *fn_8002F37C(void *, int, int, int);
@@ -23,11 +23,11 @@ __declspec(section ".sdata") extern char lbl_8055D0A8[]; /* "modpool" - allocati
     void *slotStorage;
 
     /* Allocates and initializes a pooled manager: inner data block, backing storage, and a table of slotCount entries. */
-    manager = fn_801284F8(0x14, lbl_8055D0A8);
+    manager = operatorNew(0x14, lbl_8055D0A8);
     if (manager != 0) {
         *(int *)((char *)manager + 8) = slotCount;
         *(int *)((char *)manager + 0xC) = arg1;
-        loadPool = fn_801284F8(0x10, lbl_8034BCE4);
+        loadPool = operatorNew(0x10, lbl_8034BCE4);
         if (loadPool != 0) loadPool = ((void *(*)(void *, int, int))fn_8013420C)(loadPool, *(int *)((char *)manager + 0xC), arg2);
         *(void **)((char *)manager + 4) = loadPool;
         count = *(int *)((char *)manager + 8);

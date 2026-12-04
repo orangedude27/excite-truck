@@ -1,6 +1,6 @@
 #include <types.h>
 
-extern void *fn_801284F8(u32, const void *);
+extern void *operatorNew(u32, const void *);
 extern f32 lbl_8055E0A8;
 extern void *lbl_8042F758[]; // 8 "AI::AICarInfo" slots: { s32 carIndex; u8 needsReset; }, built by fn_8013477C
 extern void *lbl_8055E0D4;   // global "Proxer" object (fn_80137884/fn_801368F8): +0 car count, +8 pair table, +C entry stride, +10 per-car entries, +14 time
@@ -167,7 +167,7 @@ void fn_8013477C(void *arg0) {
     i = 0;
     while (i < *(s32 *)(obj + 0x3C0)) {
         if (*(s32 *)entry != 0x53) {
-            slot = fn_801284F8(8, strings + 0x58);
+            slot = operatorNew(8, strings + 0x58);
             if (slot != 0) {
                 *out = ((void *(*)(void *, s32))fn_8013471C)(slot, i);
             }
@@ -514,7 +514,7 @@ f32 fn_80134E34(f32 value) {
 #pragma pop
 void *fn_80134E90(void) {
     /* Allocates a 0x30C-byte "AIDriver" object, initializes it, and returns it (0 if allocation fails). */
-    void *driver = fn_801284F8(0x30C, lbl_8032BC50);
+    void *driver = operatorNew(0x30C, lbl_8032BC50);
     if (driver != 0) {
         driver = fn_801938F4(driver);
     }
@@ -624,14 +624,14 @@ void *fn_80134F48(void) {
     {
         register const void *name = lbl_8032BC84;
         register u32 id = 0x2844;
-        result = fn_801284F8(id, name);
+        result = operatorNew(id, name);
     }
     if (result != 0) result = fn_801A520C(result, factory);
     return result;
 }
 #pragma scheduling invalid_target
 void *fn_80134FF8(void) {
-    void **object = fn_801284F8(4, lbl_8032BC94);
+    void **object = operatorNew(4, lbl_8032BC94);
     /* Allocate a NullDriver instance and point it at its vtable. */
     if (object != 0) {
         *object = (void *)lbl_8032BD08;
@@ -651,7 +651,7 @@ void *fn_80135078(void) {
     /* Construct a 0xC-byte ParkDriver object: allocate, set vtable lbl_8032BCC0, clear flag at +4. */
 #define kParkDriverClassName lbl_8032BCA0 /* "ParkDriver" */
 #define kParkDriverVTable lbl_8032BCC0
-    void *p = fn_801284F8(12, kParkDriverClassName);
+    void *p = operatorNew(12, kParkDriverClassName);
     if (p != 0) {
         *(const void**)p = kParkDriverVTable;
         *((u8*)p + 4) = 0;
@@ -665,7 +665,7 @@ void *fn_801350C0(void) {
     /* Construct a 0xC-byte ParkDriver object: allocate, set vtable lbl_8032BCC0, set flag at +4. */
 #define kParkDriverClassName lbl_8032BCA0 /* "ParkDriver" */
 #define kParkDriverVTable lbl_8032BCC0
-    void *p = fn_801284F8(12, kParkDriverClassName);
+    void *p = operatorNew(12, kParkDriverClassName);
     if (p != 0) {
         *(const void**)p = kParkDriverVTable;
         *((u8*)p + 4) = 1;

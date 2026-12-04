@@ -30,7 +30,7 @@ extern void fn_80214CB4(void*);
 extern void* fn_80214D04(void);
 extern int lbl_8055F2E8;
 extern int lbl_8055F2E4;
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern char lbl_803453B8[];
 extern void fn_80235380(void*, void*);
 extern void fn_80128668(void*);
@@ -324,7 +324,7 @@ void fn_8025C204(int arg0, int arg1) {
 
     base = lbl_80345258;
     if (lbl_8055F2E8 == 0) {
-        list = fn_801284F8(8, lbl_8055C114);
+        list = operatorNew(8, lbl_8055C114);
         if (list != 0) {
             items = getValueFile(lbl_80344760);
             *(int *)((char *)list + 4) = 0;

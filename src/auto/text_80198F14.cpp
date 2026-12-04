@@ -4,7 +4,7 @@
 extern int lbl_80333918[64];
 extern "C" s32 fn_8019D618(void*, void*, s32, void*);
 extern "C" char lbl_80333640[];
-extern "C" void* fn_801284F8(s32, const char*);
+extern "C" void* operatorNew(s32, const char*);
 extern "C" void fn_801A0378(void*, void*);
 extern "C" void fn_801A1F44(void*, void*);
 extern "C" s32 fn_8019C854(void*, void*);
@@ -2407,7 +2407,7 @@ extern "C" void fn_8019EBC0(void* owner) {
     part->v16();
 }
 
-#pragma scheduling invalid_target
+#pragma scheduling on
 extern "C" void fn_8019EBE0(void *self, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     s32 obj = *(s32 *)((u8 *)self + 4);
     s32 v1 = (s32)self;
@@ -2416,7 +2416,7 @@ extern "C" void fn_8019EBE0(void *self, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f
     s32 v4 = c;
     s32 v5 = d;
     s32 v6 = e;
-    register s32 v7 = f;
+    s32 v7 = f;
     if (obj != 0) {
         fn_8017B5D4(obj, v1, v2, v3, v4, v5, v6);
     } else {
@@ -2665,7 +2665,7 @@ extern "C" void fn_8019F1B4(void *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_8019DDFC(arg1, arg2, arg3, arg4, (u8 *)obj + 0x34, obj, *(f32 *)((u8 *)obj + 0x24));
 }
 
-#pragma scheduling on
+#pragma processor reset
 extern "C" void fn_8019F1D4(void* arg0, void* arg1, void* arg2) {
     volatile f32* out1 = (volatile f32*)arg1;
     volatile f32* out2 = (volatile f32*)arg2;
@@ -2780,13 +2780,14 @@ extern "C" s32 fn_8019F3D4(s32 ptr, s32 count) {
     return ptr;
 }
 
+#pragma scheduling on
 extern "C" void fn_8019F414(void *arg0) {
 #pragma opt_common_subs off
     extern f32 lbl_8056237C;
-    extern void fn_8019EECC(void*, void*);
     extern void fn_8019EF00(void*);
+    extern void fn_8019EECC(void*, void*);
     u32 sp[3];
-    void *temp_r4;
+    register void *temp_r4;
     void *temp_r6;
     f32 x, y, z, ybase, xpartial, ypartial;
 
@@ -2796,24 +2797,21 @@ extern "C" void fn_8019F414(void *arg0) {
     sp[1] = *(u32*)((u8*)temp_r6 + 0x34);
     sp[2] = *(u32*)((u8*)temp_r6 + 0x38);
     z = ((f32*)sp)[2] - *(f32*)((u8*)temp_r4 + 0x38);
-    ybase = lbl_8056237C + *(f32*)((u8*)arg0 + 0x24);
-    ybase += *(f32*)((u8*)temp_r6 + 0xC);
+    ybase = (lbl_8056237C + *(f32*)((u8*)arg0 + 0x24)) + *(f32*)((u8*)temp_r6 + 0xC);
     xpartial = ((f32*)sp)[0] - *(f32*)((u8*)temp_r4 + 0x30);
     ypartial = ((f32*)sp)[1] - *(f32*)((u8*)temp_r4 + 0x34);
-    x = xpartial + *(f32*)((u8*)arg0 + 0x58);
     y = ypartial + ybase;
+    x = xpartial + *(f32*)((u8*)arg0 + 0x58);
     ((f32*)sp)[0] = x;
     ((f32*)sp)[1] = y;
     ((f32*)sp)[2] = z;
     *(f32*)((u8*)arg0 + 0x28) = x;
-    *(f32*)((u8*)arg0 + 0x2C) = y;
     *(f32*)((u8*)arg0 + 0x30) = z;
-    if (temp_r4 != 0) fn_8019EECC(temp_r4, (u8*)arg0 + 0x28);
+    *(f32*)((u8*)arg0 + 0x2C) = y;
+    if (temp_r4) fn_8019EECC(temp_r4, (u8*)arg0 + 0x28);
     fn_8019EF00(arg0);
 }
-
 #pragma scheduling reset
-#pragma opt_lifetimes off
 extern "C" void fn_8019F4D4(void *arg0, void *arg1) {
     fn_8019EC84(arg0);
     f32 scale = -PSVECDotProduct(
@@ -3196,7 +3194,7 @@ extern "C" void fn_801A0258(void *arg0, void *arg1, f32 farg0, f32 farg1, f32 fa
         f32 field30; f32 field34; f32 field38; f32 field3C; f32 field40; f32 field44;
         f32 field48; u8 field4C; u8 pad4D[3]; f32 field50;
     };
-    Object *object = (Object *)fn_801284F8(0x54, lbl_80333640);
+    Object *object = (Object *)operatorNew(0x54, lbl_80333640);
     if (object != 0) {
         s32 type = *(s32 *)((u8 *)arg0 + 4);
         object->fieldC = *(s32 *)((u8 *)arg0 + 0xC);

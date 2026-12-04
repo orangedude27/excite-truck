@@ -203,7 +203,7 @@ static inline void transform_vec_values(const f32 *matrix, const f32 *src, f32 *
 extern s32 fn_802315FC(s32);
 extern void Abend_Log(const char *);
 extern void Abend_Panic(const char *);
-extern void *fn_801284F8(s32, const char *);
+extern void *operatorNew(s32, const char *);
 extern char lbl_8034044C[];
 extern char lbl_80340488[];
 extern char lbl_803404C0[];
@@ -705,7 +705,7 @@ void fn_802321D8(void) {
        and clear it. (lbl_8055F068 = cache, lbl_80340488 = double-init message,
        lbl_803404C0 = allocation tag; Abend_Panic reports and aborts.) */
     if (lbl_8055F068 != 0) ((void (*)(const char *, ...))Abend_Panic)(lbl_80340488);
-    lbl_8055F068 = fn_801284F8(0x16C, lbl_803404C0);
+    lbl_8055F068 = operatorNew(0x16C, lbl_803404C0);
     memset(lbl_8055F068, 0, 0x16C);
 }
 
@@ -2019,7 +2019,7 @@ void fn_80234AFC(TextDrawStyle *style, const char *fmt, f32 x, f32 y, ...) {
 extern s32 fn_802315FC(s32);
 extern void Abend_Log(const char *);
 extern void Abend_Panic(const char *);
-extern void *fn_801284F8(s32, const char *);
+extern void *operatorNew(s32, const char *);
 extern char lbl_8034044C[];
 extern char lbl_80340488[];
 extern char lbl_803404C0[];

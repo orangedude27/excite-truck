@@ -12,7 +12,7 @@ __declspec(section ".sdata") extern char lbl_8055BAB8[];
 __declspec(section ".sdata") extern char lbl_8055B860[];
 __declspec(section ".sdata") extern char lbl_8055BD3C[];
 extern void fn_80028E00(void *);
-extern void *fn_801284F8(int, void *);
+extern void *operatorNew(int, void *);
 extern void *fn_802439E8(void *, char *, int);
 extern void fn_8022D228(void *, int, int);
 extern void fn_8022D350(void *, void *, int);
@@ -57,7 +57,7 @@ void fn_8023FA9C(void) {
 
 int fn_8023FAD4(char *arg0, int arg1) {
     #pragma use_lmw_stmw off
-    int l[35];
+    unsigned int l[35];
     char buf[0x14];
     W5 h;
     void *obj;
@@ -65,7 +65,7 @@ int fn_8023FAD4(char *arg0, int arg1) {
     char *s = lbl_80342278;
 
     ((void (*)(char *, char *))fn_80028E00)(arg0, lbl_8055BD38);
-    obj = fn_801284F8(0x38, s + 0x10);
+    obj = operatorNew(0x38, s + 0x10);
     if (obj != 0) {
         obj = fn_802439E8(obj, arg0, arg1);
     }
@@ -78,33 +78,33 @@ int fn_8023FAD4(char *arg0, int arg1) {
             i++;
         } while (i < 10);
     }
-    l[0] = (int)lbl_8055BAC0;
-    l[2] = (int)fn_8023FA9C;
+    l[0] = (unsigned int)lbl_8055BAC0;
+    l[2] = (unsigned int)fn_8023FA9C;
     l[1] = 8;
     l[8] = 4;
-    l[5] = (int)lbl_8055BD40;
+    l[5] = (unsigned int)lbl_8055BD40;
     l[6] = 3;
-    l[7] = (int)lbl_8055BD3C;
+    l[7] = (unsigned int)lbl_8055BD3C;
     l[3] = 0;
     l[4] = 0;
     l[9] = 0;
     l[11] = 5;
-    l[10] = (int)(s + 0x2c);
-    l[12] = *(int *)&lbl_8055F1E0;
+    l[10] = (unsigned int)(s + 0x2c);
+    l[12] = *(unsigned int *)&lbl_8055F1E0;
     l[13] = 0;
     l[14] = 0;
     l[16] = 10;
-    l[15] = (int)(s + 0x38);
-    l[17] = (int)buf;
+    l[15] = (unsigned int)(s + 0x38);
+    l[17] = (unsigned int)buf;
     l[18] = 0;
     l[19] = 0;
     l[21] = 8;
-    l[20] = (int)lbl_8055BAB8;
-    l[22] = (int)fn_80236914;
+    l[20] = (unsigned int)lbl_8055BAB8;
+    l[22] = (unsigned int)fn_80236914;
     l[23] = 2;
     l[24] = 0;
     l[26] = 6;
-    l[25] = (int)lbl_8055B860;
+    l[25] = (unsigned int)lbl_8055B860;
     l[27] = 0;
     l[28] = -1;
     l[29] = 0x1b;
@@ -114,8 +114,8 @@ int fn_8023FAD4(char *arg0, int arg1) {
     l[33] = lbl_804987F8[3];
     l[34] = lbl_804987F8[4];
     h = *(W5 *)lbl_802FA2E8;
-    h.w[1] = (int)l;
-    r = runDescriptorUiFlow(&h, -999, -999, 1) != -1;
+    h.w[1] = (unsigned int)l;
+    r = fn_802146BC(&h, -999, -999, 1) != -1;
     if (*(void **)&lbl_8055F1E0 != 0) {
         void *o = *(void **)&lbl_8055F1E0;
         (*(void (**)(void *, int))(*(char **)o + 8))(o, 1);

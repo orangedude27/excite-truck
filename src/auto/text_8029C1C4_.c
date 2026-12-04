@@ -323,7 +323,7 @@ void fn_8029C664(void) {
 #pragma cplusplus on
 extern "C" void *fn_80131810(void *);
 extern "C" void releaseValueFile(void *);
-extern "C" void *fn_801284F8(int, void *);
+extern "C" void *operatorNew(int, void *);
 extern "C" void *fn_8029D148(void *, void *, float *, int);
 extern "C" void *fn_8029E754(void *, void *, int);
 extern "C" void Abend_Panic(const char *, ...);
@@ -402,7 +402,7 @@ extern "C" void *memset(void *, int, unsigned int);
             params.origin = entry->getVec3(&lbl_8055CAB4);
             params.right = entry->getVec2(&lbl_8055CABC);
             params.up = entry->getVec2(&lbl_8055CAC4);
-            pool = fn_801284F8(0x78, base + 0xE0);    /* "water pool" */
+            pool = operatorNew(0x78, base + 0xE0);    /* "water pool" */
             if (pool != 0)
                 pool = fn_8029D148(pool, &init, (float *)&params, texture);
             idx = lbl_8055F7F0;
@@ -466,7 +466,7 @@ void fn_8029C934(void) {
             params.pos = entry->getVec3(&lbl_8055CAB4);
             params.v1 = entry->getVec2(&lbl_8055CABC);
             params.v2 = entry->getVec2(&lbl_8055CAC4);
-            area = (void *)fn_801284F8(0x44, base + 0x11C);
+            area = (void *)operatorNew(0x44, base + 0x11C);
             if (area != 0) area = fn_8029E754(area, &params, texture);
             idx = lbl_8055F7F4; dest[idx] = (int)area; lbl_8055F7F4 = idx + 1;
         }
@@ -1214,7 +1214,6 @@ void fn_8029DDB8(void *arg0)
   int rowPlus;
   int rowMinus;
   short *cell;
-  short *src;
   short *dst;
   int width;
   int y;
@@ -1239,8 +1238,8 @@ void fn_8029DDB8(void *arg0)
   y = 1;
   coeff = lbl_80564694 * (lbl_80564658 - (*((float *) (base + 0x1C))));
   amp = coeff * amp;
-  new_var = base;
   waveSquared = amp * amp;
+  new_var = base;
   wave = lbl_80564640 - (lbl_80564698 * waveSquared);
   while (y < ((*((int *) (new_var + 0x10))) - 1))
   {
@@ -1253,11 +1252,10 @@ void fn_8029DDB8(void *arg0)
       indexPlus = x + (rowPlus * width);
       indexMinus = x + (rowMinus * width);
       new_var2 = *((short **) (new_var + 8));
-      src = *((short **) (new_var + 4));
       dst = new_var2;
-      cell = src + index;
-      neighbors = ((cell[1] + cell[-1]) + src[indexPlus]) + src[indexMinus];
-      result = wave * ((float) src[index]);
+      result = wave * ((float) (*((short **) (new_var + 4)))[index]);
+      cell = (*((short **) (new_var + 4))) + index;
+      neighbors = ((cell[1] + cell[-1]) + (*((short **) (new_var + 4)))[indexPlus]) + (*((short **) (new_var + 4)))[indexMinus];
       result = result + (waveSquared * ((float) neighbors));
       result = result - ((float) dst[index]);
       result = center * result;
@@ -1278,9 +1276,8 @@ void fn_8029DDB8(void *arg0)
     ++y;
   }
 
-  src = *((short **) (new_var + 4));
   dst = new_var2;
-  *((short **) (new_var + 8)) = src;
+  *((short **) (new_var + 8)) = (*((short **) (new_var + 4)));
   *((short **) (new_var + 4)) = dst;
 }
 #pragma pop
@@ -1426,52 +1423,101 @@ extern float lbl_80564660;
 extern float lbl_80564664;
 extern float lbl_80564668;
 extern float lbl_80564674;
-void fn_8029E49C(int unused, void *arg1, int arg2) {
-    struct Locals { float sp8, spC, sp10, sp14, sp18, sp1C; } s;
-    float *f = (float *)arg1;
-    float *wheel = (float *)((char *)arg1 + arg2 * 0x3C);
-    float *m = wheel + 0x1C;
-    float temp_f1, temp_f2, temp_f3, temp_f0_2;
-    float var_f1, var_f31, var_f5;
-    if ((unsigned char *)&s.sp14 == (unsigned char *)m) {
-        float x, y, z;
-        float m00, m10, m20, m01, m11, m21, m02, m12, m22;
-        m10 = f[3]; m11 = f[4]; m12 = f[5];
-        m00 = f[0]; m01 = f[1]; m02 = f[2];
-        m20 = f[6]; m21 = f[7]; m22 = f[8];
-        x = m[0]; y = m[1]; z = m[2];
-        s.sp14 = z * m20 + (x * m00 + y * m10);
-        s.sp18 = z * m21 + (x * m01 + y * m11);
-        s.sp1C = z * m22 + (x * m02 + y * m12);
-    } else {
-        float m00, m10, m20, m01, m11, m21, m02, m12, m22;
-        m10 = f[3]; m00 = f[0]; m20 = f[6];
-        s.sp14 = m[2] * m20 + (m[0] * m00 + m[1] * m10);
-        m11 = f[4]; m01 = f[1]; m21 = f[7];
-        s.sp18 = m[2] * m21 + (m[0] * m01 + m[1] * m11);
-        m12 = f[5]; m02 = f[2]; m22 = f[8];
-        s.sp1C = m[2] * m22 + (m[0] * m02 + m[1] * m12);
+void fn_8029E49C(int unused, void *arg1, int arg2)
+{
+  struct Locals
+  {
+    float sp8;
+    float spC;
+    float sp10;
+    float sp14;
+    float sp18;
+    float sp1C;
+  } s;
+  float *f = (float *) arg1;
+  float *m = (float *) ((((char *) arg1) - (-(arg2 * 0x3C))) + 0x70);
+  float temp_f1;
+  float temp_f2;
+  float temp_f3;
+  float temp_f0_2;
+  float var_f1;
+  float var_f31;
+  float var_f5;
+  if (((unsigned char *) (&s.sp14)) == ((unsigned char *) m))
+  {
+    float x;
+    float y;
+    float z;
+    float m00;
+    float m10;
+    float m20;
+    float m01;
+    float m11;
+    float m21;
+    float m02;
+    float m12;
+    float m22;
+    m10 = f[3]; m11 = f[4]; m12 = f[5];
+    m00 = f[0]; m01 = f[1]; m02 = f[2];
+    m20 = f[6]; m21 = f[7]; m22 = f[8];
+    x = m[0]; y = m[1]; z = m[2];
+    s.sp14 = (z * m20) + ((x * m00) + (y * m10));
+    s.sp18 = (z * m21) + ((x * m01) + (y * m11));
+    s.sp1C = (z * m22) + ((x * m02) + (y * m12));
+  }
+  else
+  {
+    float m00;
+    float m10;
+    float m20;
+    float m01;
+    float m11;
+    float m21;
+    float m02;
+    float m12;
+    float m22;
+    m10 = f[3]; m00 = f[0]; m20 = f[6];
+    s.sp14 = (m[2] * m20) + ((m[0] * m00) + (m[1] * m10));
+    m11 = f[4]; m01 = f[1]; m21 = f[7];
+    s.sp18 = (m[2] * m21) + ((m[0] * m01) + (m[1] * m11));
+    m12 = f[5]; m02 = f[2]; m22 = f[8];
+    s.sp1C = (m[2] * m22) + ((m[0] * m02) + (m[1] * m12));
+  }
+  temp_f2 = s.sp18; temp_f1 = s.sp1C;
+  s.sp14 += f[9];
+  s.sp18 = temp_f2 + f[10];
+  s.sp1C = temp_f1 + f[11];
+  if (fn_8029DFE0((void *) unused, &s.sp14))
+  {
+    s.sp18 += lbl_8056465C;
+    if ((*((float *) m)) > lbl_80564628)
+    {
+      var_f1 = lbl_80564658;
     }
-    temp_f2 = s.sp18; temp_f1 = s.sp1C;
-    s.sp14 += f[9];
-    s.sp18 = temp_f2 + f[10];
-    s.sp1C = temp_f1 + f[11];
-    if (fn_8029DFE0((void *)unused, &s.sp14)) {
-        s.sp18 += lbl_8056465C;
-        if (*(float *)m > lbl_80564628) var_f1 = lbl_80564658; else var_f1 = lbl_80564660;
-        var_f5 = lbl_80564668;
-        temp_f3 = lbl_80564664 + lbl_80564634 * (f[20] * var_f1);
-        s.sp8 = f[13] + f[0] * temp_f3;
-        s.spC = f[14] + f[1] * temp_f3;
-        s.sp10 = f[15] + f[2] * temp_f3;
-        temp_f0_2 = lbl_80564664 + lbl_80564634 * f[20];
-        var_f5 = var_f5 < temp_f0_2 ? var_f5 : temp_f0_2;
-        s.sp8 += f[3] * var_f5;
-        s.spC += f[4] * var_f5;
-        s.sp10 += f[5] * var_f5;
-        if (*(float *)m > lbl_80564628) var_f31 = lbl_80564658; else var_f31 = lbl_80564660;
-        fn_8028E590(lbl_8055F7F8, &s.sp14, &s.sp8, -var_f31 * fn_80287BC8(lbl_80564628, lbl_80564674));
+    else
+    {
+      var_f1 = lbl_80564660;
     }
+    var_f5 = lbl_80564668;
+    temp_f3 = lbl_80564664 + (lbl_80564634 * (f[20] * var_f1));
+    s.sp8 = f[13] + (f[0] * temp_f3);
+    s.spC = f[14] + (f[1] * temp_f3);
+    s.sp10 = f[15] + (f[2] * temp_f3);
+    temp_f0_2 = lbl_80564664 + (lbl_80564634 * f[20]);
+    var_f5 = (var_f5 < temp_f0_2) ? (var_f5) : (temp_f0_2);
+    s.sp8 += f[3] * var_f5;
+    s.spC += f[4] * var_f5;
+    s.sp10 += f[5] * var_f5;
+    if ((*((float *) m)) > lbl_80564628)
+    {
+      var_f31 = lbl_80564658;
+    }
+    else
+    {
+      var_f31 = lbl_80564660;
+    }
+    fn_8028E590(lbl_8055F7F8, &s.sp14, &s.sp8, (-var_f31) * fn_80287BC8(lbl_80564628, lbl_80564674));
+  }
 }
 
 void *fn_8029E754(void *arg0, void *arg1, int arg2) {
@@ -1733,52 +1779,121 @@ int fn_8029EB54(void *arg0, void *arg1)
   return result;
 }
 
-void fn_8029EC64(void *area, void *arg1, int arg2) {
-    struct Locals { float sp8, spC, sp10, sp14, sp18, sp1C; } s;
-    float *f = (float *)arg1;
-    char *base2 = (char *)arg1 + arg2 * 0x3C;
-    float *m = (float *)(base2 + 0x70);
-    float temp_f1, temp_f2, temp_f3, temp_f0_2;
-    float var_f1, var_f31, var_f5;
-    if ((unsigned char *)&s.sp14 == (unsigned char *)m) {
-        float x, y, z;
-        float m00, m10, m20, m01, m11, m21, m02, m12, m22;
-        m10 = f[3]; m11 = f[4]; m12 = f[5];
-        m00 = f[0]; m01 = f[1]; m02 = f[2];
-        m20 = f[6]; m21 = f[7]; m22 = f[8];
-        x = m[0]; y = m[1]; z = m[2];
-        s.sp14 = z * m20 + (x * m00 + y * m10);
-        s.sp18 = z * m21 + (x * m01 + y * m11);
-        s.sp1C = z * m22 + (x * m02 + y * m12);
-    } else {
-        float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-        m10 = f[3]; m00 = f[0]; m20 = f[6];
-        s.sp14 = m[2] * m20 + (m[0] * m00 + m[1] * m10);
-        m11 = f[4]; m01 = f[1]; m21 = f[7];
-        s.sp18 = m[2] * m21 + (m[0] * m01 + m[1] * m11);
-        m12 = f[5]; m02 = f[2]; m22 = f[8];
-        s.sp1C = m[2] * m22 + (m[0] * m02 + m[1] * m12);
+void fn_8029EC64(void *area, void *arg1, int arg2)
+{
+  struct Locals
+  {
+    float sp8;
+    float spC;
+    float sp10;
+    float sp14;
+    float sp18;
+    float sp1C;
+  } s;
+  float *f = (float *) arg1;
+  float *m = (float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70);
+  float temp_f1;
+  float temp_f2;
+  float temp_f3;
+  float temp_f0_2;
+  float var_f1;
+  float var_f31;
+  float *new_var;
+  float var_f5;
+  float new_var3;
+  char *new_var2;
+  new_var = &((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70))[0];
+  if (((unsigned char *) (&s.sp14)) == ((unsigned char *) ((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70))))
+  {
+    float x;
+    float y;
+    float z;
+    float m00;
+    float m10;
+    float m20;
+    float m01;
+    float m11;
+    float m21;
+    float m02;
+    float m12;
+    float m22;
+    m10 = f[3];
+    m11 = f[4];
+    m12 = f[5];
+    m00 = f[0];
+    m01 = f[1];
+    m02 = f[2];
+    m20 = f[6];
+    m21 = f[7];
+    m22 = f[8];
+    x = m[0];
+    y = m[1];
+    z = m[2];
+    s.sp14 = (z * m20) + ((x * m00) + (y * m10));
+    s.sp18 = (z * m21) + ((x * m01) + (y * m11));
+    s.sp1C = (z * m22) + ((x * m02) + (y * m12));
+  }
+  else
+  {
+    float m00;
+    float m01;
+    float m02;
+    float m10;
+    float m11;
+    float m12;
+    float m20;
+    float m21;
+    float m22;
+    m10 = f[3];
+    m00 = f[0];
+    m20 = f[6];
+    s.sp14 = (((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70))[2] * m20) + (((*new_var) * m00) + (((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70))[1] * (new_var3 = m10)));
+    m11 = f[4];
+    m01 = f[1];
+    m21 = f[7];
+    s.sp18 = (((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70))[2] * m21) + (((*new_var) * m01) + (((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70))[1] * m11));
+    m12 = f[5];
+    m02 = f[2];
+    m22 = f[8];
+    new_var2 = ((char *) arg1) + (arg2 * 0x3C);
+    s.sp1C = (((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70))[2] * m22) + (((*new_var) * m02) + (((float *) (new_var2 + 0x70))[1] * m12));
+  }
+  temp_f2 = s.sp18;
+  temp_f1 = s.sp1C;
+  s.sp14 += f[9];
+  s.sp18 = temp_f2 + f[10];
+  s.sp1C = temp_f1 + f[11];
+  if (fn_8029EB54(area, &s.sp14))
+  {
+    s.sp18 += lbl_8056465C;
+    if ((*((float *) m)) > lbl_80564628)
+    {
+      var_f1 = lbl_80564658;
     }
-    temp_f2 = s.sp18; temp_f1 = s.sp1C;
-    s.sp14 += f[9];
-    s.sp18 = temp_f2 + f[10];
-    s.sp1C = temp_f1 + f[11];
-    if (fn_8029EB54(area, &s.sp14)) {
-        s.sp18 += lbl_8056465C;
-        if (*(float *)m > lbl_80564628) var_f1 = lbl_80564658; else var_f1 = lbl_80564660;
-        var_f5 = lbl_80564668;
-        temp_f3 = lbl_80564664 + lbl_80564634 * (f[20] * var_f1);
-        s.sp8 = f[13] + f[0] * temp_f3;
-        s.spC = f[14] + f[1] * temp_f3;
-        s.sp10 = f[15] + f[2] * temp_f3;
-        temp_f0_2 = lbl_80564664 + lbl_80564634 * f[20];
-        var_f5 = var_f5 < temp_f0_2 ? var_f5 : temp_f0_2;
-        s.sp8 += f[3] * var_f5;
-        s.spC += f[4] * var_f5;
-        s.sp10 += f[5] * var_f5;
-        if (*(float *)m > lbl_80564628) var_f31 = lbl_80564658; else var_f31 = lbl_80564660;
-        fn_8028E590(lbl_8055F7F8, &s.sp14, &s.sp8, -var_f31 * fn_80287BC8(lbl_80564628, lbl_80564674));
+    else
+    {
+      var_f1 = lbl_80564660;
     }
+    var_f5 = lbl_80564668;
+    temp_f3 = lbl_80564664 + (lbl_80564634 * (f[20] * var_f1));
+    s.sp8 = f[13] + (f[0] * temp_f3);
+    s.spC = f[14] + (f[1] * temp_f3);
+    s.sp10 = f[15] + (f[2] * temp_f3);
+    temp_f0_2 = lbl_80564664 + (lbl_80564634 * f[20]);
+    var_f5 = (var_f5 < temp_f0_2) ? (var_f5) : (temp_f0_2);
+    s.sp8 += f[3] * var_f5;
+    s.spC += f[4] * var_f5;
+    s.sp10 += f[5] * var_f5;
+    if ((*((float *) ((float *) ((((char *) arg1) + (arg2 * 0x3C)) + 0x70)))) > lbl_80564628)
+    {
+      var_f31 = lbl_80564658;
+    }
+    else
+    {
+      var_f31 = lbl_80564660;
+    }
+    fn_8028E590(lbl_8055F7F8, &s.sp14, &s.sp8, (-var_f31) * fn_80287BC8(lbl_80564628, lbl_80564674));
+  }
 }
 
 /* Default virtual-method stub in the nw4r::ef effect vtable: returns 0 (false). */

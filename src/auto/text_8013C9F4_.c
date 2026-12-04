@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef long s32;
-extern void** fn_801284F8(s32, void*);
+extern void** operatorNew(s32, void*);
 extern char lbl_8032C4F0[];
 extern char lbl_8032C500[];
 extern s32 fn_80128668(void);
@@ -18,7 +18,7 @@ void fn_8013C9F4(s32 arg0) {
     void **object;
 
     if (arg0 == 0) {
-        object = fn_801284F8(4, (void *)csubtasktmgr_tag);
+        object = operatorNew(4, (void *)csubtasktmgr_tag);
         if (object != (void **)0) {
             *object = (void *)csubtasktmgr_vtable;
         }

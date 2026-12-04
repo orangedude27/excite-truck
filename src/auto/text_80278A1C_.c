@@ -31,7 +31,7 @@ typedef Node_80279254 CarResourceNode;
 #define Mem_freeArray        fn_80128670
 #define Mem_freeObject       fn_80128668
 
-extern void* fn_801284F8(s32, const char*);
+extern void* operatorNew(s32, const char*);
 extern s32 fn_8012C33C(char*);
 extern void* getValueFile(char*);
 extern void releaseValueFile(void*);
@@ -323,7 +323,7 @@ extern "C" void* loadCarResource(s32 name, s32 arg1) {
      * layout from the bone .mvl/.val files (plus an optional bonemod .bvl), copy
      * the 32 per-bone min/max bounds out of the "bounds" resource, then push the
      * new resource onto the head of gCarResourceList. */
-    resource = (char*)fn_801284F8(0x2464, carLayoutAllocLabel);
+    resource = (char*)operatorNew(0x2464, carLayoutAllocLabel);
     sprintf(physicsPath, layoutStrings + 0xF4, resourceName);
     *(void**)(resource + 0x2438) = getValueFile(physicsPath);
     sprintf(physicsPath, layoutStrings + 0x108, resourceName);

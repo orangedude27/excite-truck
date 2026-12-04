@@ -103,7 +103,7 @@ void fn_801E69EC(void) {
 extern s32 *fn_801E592C(void);
 extern s32 fn_801E5990(void *);
 extern s32 fn_802C6FC0(s32, s32, s32);
-extern void *fn_801284F8(s32, const char *);
+extern void *operatorNew(s32, const char *);
 extern void *memset(void *, int, unsigned long);
 extern const char lbl_80339A48[];
 extern char lbl_8055AEF8;
@@ -128,7 +128,7 @@ void *fn_801E6A3C(s32 arg0, s32 arg1, s32 arg2) {
     if (entry == 0) {
         ((void (*)(const char *, ...))Abend_Panic)(lbl_80339A48, result, (void *)handle);
     }
-    result = fn_801284F8(0x73C, (const char *)&lbl_8055AEF8);
+    result = operatorNew(0x73C, (const char *)&lbl_8055AEF8);
     memset(result, 0, 0x73C);
     *(s32 *)((u8 *)result + 8) = fn_801E5990(entry);
     initial = 0.0f;

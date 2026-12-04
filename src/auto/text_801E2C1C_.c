@@ -24,7 +24,7 @@ void fn_80128668(void*);
 extern char lbl_803398D8[];
 extern char lbl_80339904[];
 extern void *lbl_8055EA50;
-extern void *fn_801284F8(s32, void *);
+extern void *operatorNew(s32, void *);
 extern void fn_8012A13C(void *, s32, s32);
 void *createModelHandle();
 #pragma push
@@ -163,7 +163,7 @@ s32 fn_801E2DEC(s32 archiveCtx, s32 itemName, s32 valueOut) {
 #pragma pop
 void fn_801E2F00(void) {
     /* Allocate and initialize the global "Joint Pool" object and store it in lbl_8055EA50. */
-    void *jointPool = fn_801284F8(0x20, lbl_803398D8);
+    void *jointPool = operatorNew(0x20, lbl_803398D8);
     if (jointPool != 0) {
         ((void (*)(void *, void *, s32, s32))fn_8012A13C)(jointPool, lbl_803398D8, 0x128, 0x68);
         *(void **)jointPool = lbl_80339904;

@@ -126,7 +126,7 @@ extern const char lbl_8032B9FC[];
 
 extern int lbl_8055E078, lbl_8055E080;
 extern const char lbl_8032B880[], lbl_8032B88C[];
-extern void* fn_801284F8(int, const char*);
+extern void* operatorNew(int, const char*);
 extern void optionsRecordCallback(long, long);
 extern void fn_801341B4(int, int);
 extern void fn_802E6BD8(int, int, int, int, void (*)(void));
@@ -137,7 +137,7 @@ void fn_80133024(void) {
     /* Initialize the options table, load default options, and register save/load callbacks. */
     void *optionsTable;
     lbl_8055E078 = 1;
-    optionsTable = fn_801284F8(0x6D68, lbl_8032B880);
+    optionsTable = operatorNew(0x6D68, lbl_8032B880);
     lbl_8055E07C = (int)optionsTable;
     *(int *)((char *)optionsTable + 4) = 0;
     lbl_8055E080 = 0;

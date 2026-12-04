@@ -27,7 +27,7 @@ extern "C" void fn_801C1218(void *);
 extern "C" void fn_801C1364(int);
 extern "C" void fn_801C1320(void*);
 extern "C" void fn_801C1B60(int);
-extern "C" int fn_801284F8(int, int *);
+extern "C" int operatorNew(int, int *);
 extern int fn_801C109C(int, int, int, int);
 extern "C" int fn_80128668(int);
 extern int lbl_8055A950;
@@ -440,7 +440,7 @@ extern "C" void fn_801C1BA0(void) {
 
 extern "C" int fn_801C1BA4(int arg0, int arg1, int arg2) {
     /* Allocate a 0x70-byte object using the shared tag and initialize it with the given parameters. */
-    int obj = fn_801284F8(0x70, &lbl_8055A950);
+    int obj = operatorNew(0x70, &lbl_8055A950);
     if (obj != 0) {
         fn_801C109C(obj, arg0, arg1, arg2, 0);
     }
@@ -452,7 +452,7 @@ extern "C" int fn_801C109C(int, int, int, int, int);
 /* Allocates a 0x70-byte object from the "ppsys" heap and initializes it
  * using the four 32-bit values stored at offsets 0x10-0x1C of params. */
 extern "C" int fn_801C1C1C(void *params) {
-    int obj = fn_801284F8(0x70, &lbl_8055A950);
+    int obj = operatorNew(0x70, &lbl_8055A950);
     if (obj != 0) {
         fn_801C109C(obj,
                     *(int *)((char *)params + 0x10),
@@ -567,48 +567,56 @@ extern "C" void fn_801C1CBC(void *arg0, int arg1, void *arg2, int arg3, void *ar
     }
     {
         char *rec = (char *)arg6;
-        int i;
-        for (i = 0; i < arg5; i++) {
+        int i = 0;
+        for (; i < arg5; i++) {
             int first = *(int *)rec;
             char *object = *(char **)(rec + 8);
             int index;
             char *q;
-            float dx, dy, dz, x, y, z;
+            float x, y, z;
             if (object != 0) {
                 float *mat = (float *)*(int *)(rec + 4);
+                Vec3 t;
                 index = *(int *)(base + 0x1C);
-                dx = *(float *)object - mat[9];
-                dy = *((float *)object + 1) - mat[10];
-                dz = *((float *)object + 2) - mat[11];
-                x = dz * mat[6] + (dx * mat[0] + dy * mat[3]);
-                y = dz * mat[7] + (dx * mat[1] + dy * mat[4]);
-                z = dz * mat[8] + (dx * mat[2] + dy * mat[5]);
+                t.x = *(float *)object - mat[9];
+                t.y = *((float *)object + 1) - mat[10];
+                t.z = *((float *)object + 2) - mat[11];
+                x = t.z * mat[6] + (t.x * mat[0] + t.y * mat[3]);
+                y = t.z * mat[7] + (t.x * mat[1] + t.y * mat[4]);
+                z = t.z * mat[8] + (t.x * mat[2] + t.y * mat[5]);
                 *(int *)(base + 0x1C) = index + 1;
                 q = *(char **)(base + 0x4C) + index * 0x18;
                 *(unsigned char *)(q + 0x14) = 1;
                 *(int *)q = first;
                 *(float **)(q + 4) = mat;
-                *(float *)(q + 8) = x;
-                *(float *)(q + 0xC) = y;
-                *(float *)(q + 0x10) = z;
+                t.x = x;
+                t.y = y;
+                t.z = z;
+                *(float *)(q + 8) = t.x;
+                *(float *)(q + 0xC) = t.y;
+                *(float *)(q + 0x10) = t.z;
             } else {
                 float *mat = (float *)*(int *)(rec + 4);
                 char *points = *(char **)(base + 0x24) + first * 12;
+                Vec3 t;
                 index = *(int *)(base + 0x1C);
                 q = *(char **)(base + 0x4C) + index * 0x18;
-                dx = *(float *)points - mat[9];
-                dy = *((float *)points + 1) - mat[10];
-                dz = *((float *)points + 2) - mat[11];
-                x = dz * mat[6] + (dx * mat[0] + dy * mat[3]);
-                y = dz * mat[7] + (dx * mat[1] + dy * mat[4]);
-                z = dz * mat[8] + (dx * mat[2] + dy * mat[5]);
+                t.x = *(float *)points - mat[9];
+                t.y = *((float *)points + 1) - mat[10];
+                t.z = *((float *)points + 2) - mat[11];
+                x = t.z * mat[6] + (t.x * mat[0] + t.y * mat[3]);
+                y = t.z * mat[7] + (t.x * mat[1] + t.y * mat[4]);
+                z = t.z * mat[8] + (t.x * mat[2] + t.y * mat[5]);
                 *(int *)(base + 0x1C) = index + 1;
                 *(unsigned char *)(q + 0x14) = 1;
                 *(int *)q = first;
                 *(float **)(q + 4) = mat;
-                *(float *)(q + 8) = x;
-                *(float *)(q + 0xC) = y;
-                *(float *)(q + 0x10) = z;
+                t.x = x;
+                t.y = y;
+                t.z = z;
+                *(float *)(q + 8) = t.x;
+                *(float *)(q + 0xC) = t.y;
+                *(float *)(q + 0x10) = t.z;
             }
             (*(int **)(base + 0x38))[first] = 0;
             rec += 12;
@@ -724,6 +732,7 @@ extern "C" void PSVECCrossProduct(const float *, const float *, float *);
 #pragma use_lmw_stmw off
 extern "C" void fn_801C256C(void *arg0, float *arg1, float *arg2, float *arg3) {
 #pragma opt_common_subs off
+#pragma scheduling invalid_target
     char *base = (char *)arg0;
     volatile float cross[3];
     float delta[3];
@@ -734,16 +743,16 @@ extern "C" void fn_801C256C(void *arg0, float *arg1, float *arg2, float *arg3) {
 loop:
     {
         char *sourceData = *(char **)(base + 0x24);
-        float cx = arg2[0];
         float cy = arg2[1];
+        float cx = arg2[0];
         float cz = arg2[2];
         delta[0] = *(float *)(sourceData + offset) - cx;
         delta[1] = *(float *)(sourceData + offset + 4) - cy;
         delta[2] = *(float *)(sourceData + offset + 8) - cz;
         PSVECCrossProduct(arg3, delta, (float *)cross);
         ++index;
-        float x = cross[0] + arg1[0];
         float y = cross[1] + arg1[1];
+        float x = cross[0] + arg1[0];
         float z = cross[2] + arg1[2];
         cross[0] = x;
         cross[1] = y;
@@ -752,8 +761,7 @@ loop:
         char *srcBase = *(char **)(base + 0x24);
         char *dstBase = *(char **)(base + 0x28);
         char *dst = dstBase + offset;
-        char *src = srcBase + offset;
-        float sourceOutX = *(float *)(srcBase + offset);
+        char *src = srcBase + offset;        float sourceOutX = *(float *)(srcBase + offset);
         *(float *)(dstBase + offset) = sourceOutX + xs;
         offset += 0xC;
         *(float *)(dst + 4) = *(float *)(src + 4) + cross[1] * scale;
