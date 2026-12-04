@@ -565,7 +565,7 @@ extern "C" s32 operatorNewArray(void *, const char *);
 extern "C" void *memcpy(void *, const void *, unsigned long);
 extern "C" char *strcpy(char *, const char *);
 extern "C" void *fn_80219568(void *, s32, s32, s32, s32, s32, s32, s32);
-extern "C" void fn_80219718(void *);
+extern "C" void updateWidgetBounds(void *);
 extern "C" u8 lbl_8033F3B0[];
 extern "C" u8 lbl_8033F434[];
 extern "C" void fn_80219440(void *, s32, void *, s32);
@@ -1092,7 +1092,7 @@ extern "C" void fn_80219660(void *arg0) {
 #pragma pop
 
 extern "C" void fn_8022AC1C(s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *);
-extern "C" void fn_80219718(void *arg0) {
+extern "C" void updateWidgetBounds(void *arg0) {
     /* Recompute this label/widget's bounds from its layout data and update its position/size. */
     s32 left;
     s32 top;
@@ -1128,7 +1128,7 @@ extern "C" void *fn_80219870(void *object, s32 arg1, s32 arg2, char *name, s32 a
     strcpy((char *)object + 0x258, name);
     *(s32 *)((u8 *)object + 0x254) = arg4;
     fn_80219440(object, 0, (void *)arg4, 1);
-    fn_80219718(object);
+    updateWidgetBounds(object);
     return object;
 }
 
@@ -1999,7 +1999,7 @@ extern "C" void fn_8021B224(void *obj) {
 /* Constructs a dynamic text label widget: initializes the base label at (x, y), binds the watched string pointer (+0x254) and caches its initial text (+0x268), stores the state pointer (+0x264), and computes the text bounds. */
 extern "C" void *fn_8021B2B0(void *widget, s32 x, s32 y, const char *textPtr, s32 fontId, s32 statePtr, s32 align) {
 #define UILabel_InitBase fn_80219568
-#define UILabel_UpdateBounds fn_80219718
+#define UILabel_UpdateBounds updateWidgetBounds
 #define gDynamicLabelVtable lbl_8033F20C
     ((void *(*)(void *, s32, s32, s32, s32, s32, s32))UILabel_InitBase)(widget, x, y, align, fontId, 0, 0);
     *(s32 *)((u8 *)widget + 0x254) = (s32)textPtr;
@@ -2020,7 +2020,7 @@ extern "C" void fn_8021B32C(void *widget) {
     textPtr = *(s32 *)((u8 *)widget + 0x254);
     if (strcmp((char *)textPtr, (char *)widget + 0x268) != 0) {
         strcpy((char *)widget + 0x268, (char *)textPtr);
-        fn_80219718(widget);
+        updateWidgetBounds(widget);
         if (*(u8 *)((u8 *)widget + 0x1A) != 0) {
             *(u8 *)((u8 *)widget + 0x234) = 1;
         }
@@ -2107,7 +2107,7 @@ __repair_narrow_0 = (u8) ((u32)*(s32 *)((u8 *)arg1 + 4) >> 31);
 made = fn_8022A86C(parms);
 *(s32 *)((u8 *)arg0 + 0x368) = made;
 *(s32 *)((u8 *)arg0 + 0x250) = made;
-fn_80219718(arg0);
+updateWidgetBounds(arg0);
 matrix[1]=lbl_805634A8;
 matrix[0]=lbl_805634A4;
 matrix[2]=lbl_805634A8; matrix[3]=lbl_805634A8;
@@ -2412,7 +2412,7 @@ extern "C" void fn_8021BE48(void *widget) {
                 value * *(f32 *)((u8 *)widget + 0x254),
             value);
     fn_80130568((char *)widget + 0x264);
-    fn_80219718(widget);
+    updateWidgetBounds(widget);
     if (*(u8 *)((u8 *)widget + 0x1A) != 0)
         *(u8 *)((u8 *)widget + 0x234) = 1;
 }
@@ -2530,7 +2530,7 @@ extern "C" void fn_8021C12C(void *arg0) {
     };
     void *object = *(void **)((u8 *)arg0 + 0x2A4);
     ((Local *)object)->apply((u8 *)arg0 + 0x254, 0x50);
-    fn_80219718(arg0);
+    updateWidgetBounds(arg0);
     if (*(u8 *)((u8 *)arg0 + 0x1A) != 0)
         *(u8 *)((u8 *)arg0 + 0x234) = 1;
 }
@@ -2726,7 +2726,7 @@ extern "C" void fn_8021C6D0(void *arg0) {
     };
     void *object = *(void **)((u8 *)arg0 + 0x2A4);
     ((Local *)object)->apply((u8 *)arg0 + 0x254, 0x50);
-    fn_80219718(arg0);
+    updateWidgetBounds(arg0);
     if (*(u8 *)((u8 *)arg0 + 0x1A) != 0)
         *(u8 *)((u8 *)arg0 + 0x234) = 1;
 }
@@ -3095,7 +3095,7 @@ extern "C" void fn_8021CF9C(void *arg0) {
     volatile char *buf = widget->text;
     sprintf((char *)buf, widget->format, (s32)(widget->offset + value * widget->scale + WIDGET_ROUND_HALF));
     fn_80130568(widget->text);
-    fn_80219718(arg0);
+    updateWidgetBounds(arg0);
     if (widget->live != 0)
         widget->redraw = 1;
 }
@@ -3328,7 +3328,7 @@ extern "C" void fn_8021D61C(void *self) {
     } else {
         strcpy((char *)self + 0x268, (char *)&lbl_8055B87C);
     }
-    fn_80219718(self);
+    updateWidgetBounds(self);
     if (*(u8 *)((u8 *)self + 0x1A) != 0)
         *(u8 *)((u8 *)self + 0x234) = 1;
 }
@@ -3356,7 +3356,7 @@ extern "C" void *fn_8021D6A0(void *self, s32 arg1, s32 arg2, s32 arg3, u8 *arg4,
     }
     *(s32 *)((u8 *)self + 0x2C4) = handle;
     *(s32 *)((u8 *)self + 0x250) = handle;
-    fn_80219718(self);
+    updateWidgetBounds(self);
     return self;
 }
 
@@ -4376,7 +4376,7 @@ extern "C" void *fn_8021F394(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     *(s32 *)((u8 *)arg0 + 0x270) = arg4;
     fn_801A7E54((u8 *)arg0 + 0x254, 0x18, arg4);
     fn_80219440(arg0, 0, (void *)arg4, 0x10);
-    fn_80219718(arg0);
+    updateWidgetBounds(arg0);
     return arg0;
 }
 #pragma pop
@@ -4454,7 +4454,7 @@ extern "C" void fn_8021F4F0(void *arg0, void *)
   if (runDescriptorUiFlow(args, -999, -999, 1, (void *) lbl_802F9EE0[4], lbl_802F9EE0[3], (((lbl_802F9EE0[2] & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu, lbl_802F9EE0[0]) == (-2))
   {
     strcpy(((char *) arg0) + 0x254, (char *) lbl_80490934);
-    fn_80219718(arg0);
+    updateWidgetBounds(arg0);
   }
   fn_802194FC(arg0);
   if ((*(((u8 *) arg0) + 0x1a)) != 0)
@@ -7338,12 +7338,12 @@ extern "C" s32 fn_80224B0C(void *widget, s32 action) {
 extern "C" void *fn_80224B54(void *arg0, s32 arg1, void *arg2) {
     s32 first;
     void *p2 = arg2;
-    volatile u8 *self = (volatile u8 *)arg0;
+    u8 *self = (u8 *)arg0;
     f32 sp10;
     f32 spC;
     f32 sp8;
     ((void *(*)(void *, void *))fn_80218F80)((void *)self, p2);
-    *(void *volatile *)self = lbl_8033E1C4;
+    *(void **)self = lbl_8033E1C4;
     strcpy((char *)(self + 0x259), &lbl_8055B88C);
     self[0x258] = 0;
     switch (*(s32 *)((u8 *)p2 + 0xA0)) {
