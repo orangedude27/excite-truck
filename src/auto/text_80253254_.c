@@ -1501,36 +1501,40 @@ __declspec(section ".sdata") extern char sEmptyString[];
 __declspec(section ".sdata") extern float sExpiredTime;
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void CarUIModel_setResourceName(void *arg0, char *arg1) {
+/* UI-car vtable method: drop the stream record claimed under the car's current
+ * resource name (+0x58), queue newName in the +0x10 field, and (re)start the
+ * 0.45 s rename timer at +0x34 (expired immediately when no name is active). */
+void CarUIModel_setResourceName(void *model, char *newName) {
+    /* Car-record fields used here, see struct CarUIModelRec further down. */
     typedef struct {
         char pad0[0x58];
-        char name[1];
-    } Obj;
+        char pendingName[1];   /* +0x58: resource name currently claimed */
+    } CarRec;
     extern void *gCarStreamRecords[];
     extern s32 gCarStreamRecordCount;
     extern void releaseStreamObject(s32);
     extern int stricmp(const char *, const char *);
-                char *dst;
-    Obj *obj;
-    register void *object;
+    char *dst;
+    CarRec *rec;
+    register void *record;
     register s32 i;
     register void **entries;
 
-    obj = (Obj *)arg0;
-    if (obj->name[0] != 0) {
+    rec = (CarRec *)model;
+    if (rec->pendingName[0] != 0) {
         entries = gCarStreamRecords;
         i = 0;
         goto scan_test;
     scan:
-        if (stricmp((char *)*entries, obj->name) == 0) {
-            object = gCarStreamRecords[i];
+        if (stricmp((char *)*entries, rec->pendingName) == 0) {
+            record = gCarStreamRecords[i];
             {
                 char ch;
                 char *src;
                 s32 count;
-                dst = (char *)object;
-                if (--*(s32 *)((u8 *)object + 0x24) == 0) {
-                    releaseStreamObject(*(s32 *)((u8 *)object + 0x20));
+                dst = (char *)record;
+                if (--*(s32 *)((u8 *)record + 0x24) == 0) { /* refCount +0x24 */
+                    releaseStreamObject(*(s32 *)((u8 *)record + 0x20)); /* stream id +0x20 */
                     src = sEmptyString;
                     count = 0x20;
                     goto name_copy;
@@ -1553,15 +1557,15 @@ void CarUIModel_setResourceName(void *arg0, char *arg1) {
         scan_test:
             if (i < gCarStreamRecordCount) goto scan;
         }
-        obj->name[0] = 0;
+        rec->pendingName[0] = 0;
     }
     {
         char *src;
         char ch;
         s32 count;
         char *dst;
-        dst = (char *)obj + 0x10;
-        src = arg1;
+        dst = (char *)rec + 0x10; /* bounded copy of newName into the +0x10 name field */
+        src = newName;
         count = 0x20;
         goto arg_copy;
     arg_check:
@@ -1575,11 +1579,11 @@ void CarUIModel_setResourceName(void *arg0, char *arg1) {
     arg_end:
         ;
     }
-    *((u8 *)obj + 0x30) = 1;
-    if (*((s8 *)obj + 0x78) != 0) {
-        *(float *)((u8 *)obj + 0x34) = getActiveTimeSeconds();
+    *((u8 *)rec + 0x30) = 1; /* rename pending */
+    if (*((s8 *)rec + 0x78) != 0) {
+        *(float *)((u8 *)rec + 0x34) = getActiveTimeSeconds(); /* wait 0.45 s from now */
     } else {
-        *(float *)((u8 *)obj + 0x34) = sExpiredTime;
+        *(float *)((u8 *)rec + 0x34) = sExpiredTime; /* no active name: apply at once */
     }
 }
 #pragma scheduling on
