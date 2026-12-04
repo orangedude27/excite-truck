@@ -256,7 +256,7 @@ typedef struct ChunkSys {
 } ChunkSys;
 
 /* One row of the chunk-system cache (lbl_804B4168), as chunkCacheFind walks it,
- * fn_80292F40 fills it and fn_80292FB4 releases it. */
+ * chunkCacheInsert fills it and fn_80292FB4 releases it. */
 typedef struct ChunkCacheEntry {
     char name[0x10];  /* +0x00 the name it was requested under (getChunkSys) */
     void *system;     /* +0x10 the ChunkSys fn_802928D4 built for it */
@@ -319,7 +319,7 @@ void fn_802929D8(int chunkType, int chunkData, int initArg0, int initArg1) {
 extern "C" int chunkCacheFind(void *, const char *, int *, int);
 extern "C" int fn_80292DE8(const char *);
 extern "C" void *fn_802AE414(void *);
-extern "C" void fn_80292F40(void *, void *, const char *);
+extern "C" void chunkCacheInsert(void *, void *, const char *);
 extern char lbl_8055C968;
 #pragma push
 #pragma use_lmw_stmw off
@@ -355,7 +355,7 @@ extern "C" int getChunkSys(const char *name, int unused) {
     int resourceSize = resource->getSize(strings + 0x7C, 0);
     int resourceFlags = resource->getType(strings + 0x88, 0);
     int result = ((int (*)(int, int, int, int, int))fn_802928D4)((int)resource, resourceId, resourceType, resourceSize, resourceFlags);
-    fn_80292F40(lbl_804B4168, (void *)result, name);
+    chunkCacheInsert(lbl_804B4168, (void *)result, name);
     return result;
 }
 #pragma cplusplus off
@@ -547,7 +547,7 @@ int chunkCacheFind(void *cache, const char *name, s32 *outIndex, s32 unused) {
 /* Adds a named entry to a table: copies up to 16 bytes of the name into the
  * next 0x18-byte slot (count at offset 0x180), stores the associated pointer
  * and sets the slot flag to 1, then increments the count. */
-void fn_80292F40(void *table, void *object, const char *name) {
+void chunkCacheInsert(void *table, void *object, const char *name) {
     volatile s32 *countPtr = (volatile s32 *)((u8 *)table + 0x180);
     s32 slotIndex;
     s32 charsLeft;
