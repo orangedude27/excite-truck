@@ -498,7 +498,7 @@ extern char lbl_8055E7E9;
 extern char lbl_8055E7E3;
 extern s32 lbl_8055E808;
 
-s32 fn_801C3D5C(void) {
+s32 getContestVarTable(void) {
     /* The contest being raced, looked up in the global contest table: returns
      * its parameter table object (ContestEntry+0x20), which the debug menu here
      * uses as the scene's named-variable table. */
@@ -536,10 +536,10 @@ void fn_801C3D88(void *arg0) {
         void *obj = getValueFile(arg0);
         s32 val = lbl_8055E814;
         if (val == 0) {
-            void *cfg = (void *)fn_801C3D5C();
+            void *cfg = (void *)getContestVarTable();
             s32 r = (*(s32(**)(void *, char *))(*(u8 **)cfg + 0xc))(cfg, lbl_80336B00 + 0x130);
             if (r != 0) {
-                cfg = (void *)fn_801C3D5C();
+                cfg = (void *)getContestVarTable();
                 r = (*(s32(**)(void *, char *))(*(u8 **)cfg + 0x14))(cfg, lbl_80336B00 + 0x130);
             } else {
                 r = (s32)fn_80007F90(__AXFXGetLfoSinTable_801769CC()[1]);
@@ -3566,9 +3566,9 @@ extern "C" void fn_801CA070(char *fileName) {
   tableName=sInterludeTableName;
   switch(tableName) {
   case 0:
-   table=(DebugVarTable*)fn_801C3D5C();
+   table=(DebugVarTable*)getContestVarTable();
    if(table->find(base+OFF_INTERLUDE_VAR_NAME)!=0) {
-    table2=(DebugVarTable*)fn_801C3D5C();
+    table2=(DebugVarTable*)getContestVarTable();
     foundName=(s32)table2->valueOf(base+OFF_INTERLUDE_VAR_NAME);
    } else foundName=(s32)fn_80007F90(__AXFXGetLfoSinTable_801769CC()[1]);
    tableName=foundName;
