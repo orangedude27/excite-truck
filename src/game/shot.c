@@ -1,7 +1,7 @@
 // shot — screenshot capture ("shot%02d.tga").
 // Symbol guide (the project cannot rename game symbols yet): initShotHooks
 // (fn_802E46AC), initShot (fn_802E46B0), invalidateSavedState (fn_802E46E4),
-// checkScreenshotHotkey (readLatestKey), anyInputPending (isInputPending),
+// readLatestKey, isInputPending,
 // (ClearKeyHistory), recordInput (recordInputHistory), matchKeySequence
 // (MatchKeySequence), inputNibble (fn_802E4A10), keyPressed (isKeyPressed),
 // pollInput (fn_802E4A2C), restoreSavedState (restoreSavedInputState).
