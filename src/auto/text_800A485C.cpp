@@ -933,7 +933,7 @@ extern "C" void *fn_800B65A0(s8);
 extern "C" s32 lbl_80559208;
 
 extern "C" void fn_800A5954(void) {
-    /* Wrapper: fn_800A6048 zeroes the 0xA2C-byte archive work buffer at lbl_803D1640. */
+    /* Wrapper: fn_800A6048 zeroes the 0xA2C-byte archive work buffer at resourceManagerState. */
     fn_800A6048();
 }
 
@@ -1354,12 +1354,12 @@ static inline s32 fn_800ACDF8ClearPage(void *arg0, s32 arg1) {
     typedef s32 (*ClearSymbol)(const char *, int, int);
     return ((ClearCall)(ClearSymbol)fn_800A499C)(arg0, arg1);
 }
-extern "C" u8 lbl_803D1640[];
+extern "C" u8 resourceManagerState[];
 extern "C" u8 lbl_803D2070[];
 /* Initialize the global resource-manager state: zero its 0xA2C-byte state
- * buffer lbl_803D1640 with a memset-style clear, then report success. */
+ * buffer resourceManagerState with a memset-style clear, then report success. */
 extern "C" int fn_800A6048(void) {
-    fn_800A499C((const char *)&lbl_803D1640, 0, 0xA2C);
+    fn_800A499C((const char *)&resourceManagerState, 0, 0xA2C);
     return 0;
 }
 
@@ -1372,19 +1372,19 @@ extern "C" s32 acquireResourceSlot(void *loader, s32 *outRecord) {
     u32 params[3];
     s32 allocResult;
 
-    /* Find a free 0x3C-byte slot (count at lbl_803D1640+2, max 0x1A), load resource, allocate/init record, mark used, and return it. */
+    /* Find a free 0x3C-byte slot (count at resourceManagerState+2, max 0x1A), load resource, allocate/init record, mark used, and return it. */
     *outRecord = 0;
-    if (*(u16 *)(lbl_803D1640 + 2) >= 0x1A) {
+    if (*(u16 *)(resourceManagerState + 2) >= 0x1A) {
         return 8;
     }
 
     slotIndex = 0;
     for (pair = 0; pair < 13; pair++) {
-        if ((*(u32 *)(lbl_803D1640 + (u32)slotIndex * 0x3C + 4) & 1) == 0) {
+        if ((*(u32 *)(resourceManagerState + (u32)slotIndex * 0x3C + 4) & 1) == 0) {
             break;
         }
         slotIndex++;
-        if ((*(u32 *)(lbl_803D1640 + (u32)slotIndex * 0x3C + 4) & 1) == 0) {
+        if ((*(u32 *)(resourceManagerState + (u32)slotIndex * 0x3C + 4) & 1) == 0) {
             break;
         }
         slotIndex++;
@@ -1398,7 +1398,7 @@ extern "C" s32 acquireResourceSlot(void *loader, s32 *outRecord) {
     ((s32 (*)(void *, s32))(*(u32 *)loader))(
         resource, *(s32 *)((u8 *)loader + 4));
 
-    entryBase = lbl_803D1640 + (u32)slotIndex * 0x3C;
+    entryBase = resourceManagerState + (u32)slotIndex * 0x3C;
     record = entryBase + 4;
     *(u32 *)(entryBase + 8) = *(u32 *)resource;
     *(u32 *)(entryBase + 0xC) = *(u32 *)(resource + 4);
@@ -1413,20 +1413,20 @@ extern "C" s32 acquireResourceSlot(void *loader, s32 *outRecord) {
 
     *(u32 *)(record + 0x14) = allocResult;
     *(u32 *)record |= 1;
-    *(u16 *)(lbl_803D1640 + 2) += 1;
+    *(u16 *)(resourceManagerState + 2) += 1;
     *outRecord = (s32)record;
     return 0;
 }
 
 extern "C" s32 fn_800B7FC4(s32);
 extern "C" s32 fn_800A61D0(void *arg0) {
-    /* Validate and release a slot entry: return error codes if busy fields are set or fn_800B7FC4 fails, else clear in-use flag and decrement global count at lbl_803D1640+2. */
+    /* Validate and release a slot entry: return error codes if busy fields are set or fn_800B7FC4 fails, else clear in-use flag and decrement global count at resourceManagerState+2. */
     volatile u32 *flags = (volatile u32 *)arg0;
     if (*(s16 *)((u8 *)arg0 + 0xC) != 0) return 0x10;
     if (*(s16 *)((u8 *)arg0 + 0xE) != 0) return 0x11;
     if (fn_800B7FC4(*(s32 *)((u8 *)arg0 + 0x14)) != 0) return 0x13;
     *flags &= ~1;
-    *(volatile u16 *)((u8 *)&lbl_803D1640 + 2) -= 1;
+    *(volatile u16 *)((u8 *)&resourceManagerState + 2) -= 1;
     return 0;
 }
 
@@ -1896,7 +1896,7 @@ extern "C" s32 fn_800A6FC4(void *arg0, s32 arg1, u32 arg2) {
 
 #pragma push
 #pragma opt_propagation off
-/* Allocates a device request slot from the global pool at lbl_803D1640 and binds it to the device. */
+/* Allocates a device request slot from the global pool at resourceManagerState and binds it to the device. */
 extern "C" s32 fn_800A7090(void *device, s32 param, s32 *outHandle) {
     u8 *base;
     u16 slotIndex;
@@ -1908,11 +1908,11 @@ extern "C" s32 fn_800A7090(void *device, s32 param, s32 *outHandle) {
     s32 result;
 
     *outHandle = 0;
-    if (*(u16 *)&lbl_803D1640 >= 0x1A)
+    if (*(u16 *)&resourceManagerState >= 0x1A)
         return 10;
 
     i = 0;
-    base = (u8 *)&lbl_803D1640;
+    base = (u8 *)&resourceManagerState;
     slotIndex = 0;
     for (; i < 13; i++) {
         u8 *entry = base + slotIndex * 0x28;
@@ -1930,14 +1930,14 @@ found:
         return 10;
 
     slotOffset = (u32)slotIndex * 0x28;
-    result = fn_800A625C(device, (s32)((u8 *)&lbl_803D1640 + slotOffset + 0x61C));
+    result = fn_800A625C(device, (s32)((u8 *)&resourceManagerState + slotOffset + 0x61C));
     if (result != 0)
         return result;
 
-    activeCount = *(u16 *)&lbl_803D1640;
-    slotBase = (u8 *)((u32)&lbl_803D1640 + slotOffset);
+    activeCount = *(u16 *)&resourceManagerState;
+    slotBase = (u8 *)((u32)&resourceManagerState + slotOffset);
     slotEntry = (s32 *)(slotBase + 0x61C);
-    *(u16 *)&lbl_803D1640 = activeCount + 1;
+    *(u16 *)&resourceManagerState = activeCount + 1;
     *(u32 *)(slotBase + 0x61C) |= 1;
     *(s32 *)(slotBase + 0x620) = (s32)device;
     *(s32 *)(slotBase + 0x624) = param;
@@ -1949,7 +1949,7 @@ found:
 /* Release a cache handle: clear its in-use flag and decrement the global in-use count. */
 extern "C" s32 fn_800A71A0(s32 *handle) {
     *(volatile u32 *)handle &= 0xFFFFFFFE;
-    *(volatile u16 *)&lbl_803D1640 -= 1;
+    *(volatile u16 *)&resourceManagerState -= 1;
     return 0;
 }
 
@@ -2189,7 +2189,7 @@ extern "C" void fn_800A76B4(void *arg0, s32 arg1) {
     u16 index;
 
     for (index = 0; index < 0x1A; index++) {
-        u8 *entry = (u8 *)lbl_803D1640 + index * 0x28;
+        u8 *entry = (u8 *)resourceManagerState + index * 0x28;
         u8 *flagsAddr = entry + 0x61C;
         s32 flags = *(s32 *)flagsAddr;
 
@@ -14117,7 +14117,7 @@ extern "C" u8 fn_800BA974(s32 arg0, u8 *arg1, s32 arg2) {
     if (arg1 == 0 || arg2 == 0)
         return 0;
 
-    record = (u8 *)lbl_803D1640 + 0x61C;
+    record = (u8 *)resourceManagerState + 0x61C;
     groupBase = (u8 *)lbl_803D2140;
     out = arg1;
     count = 0;
