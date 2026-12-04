@@ -754,7 +754,7 @@ extern int lbl_8055FC70;
 extern int selectTexture(void);
 extern char lbl_8055FC74;
 extern char lbl_8055FC75;
-extern int lbl_8055CFF0;
+extern int sScreenWidth;
 extern int lbl_8055CFF4;
 extern void fn_802C92DC(int, int, int, int, int);
 #pragma dont_inline on
@@ -806,7 +806,7 @@ void drawTexturedScreenQuad(float u0, float v0, float u1, float v1, int left, in
 #pragma dont_inline on
 /* Draw a full-screen quad from (0,0) to the current screen width/height in the given color. */
 void fn_802C942C(int color) {
-#define screenWidth lbl_8055CFF0
+#define screenWidth sScreenWidth
 #define screenHeight lbl_8055CFF4
     fn_802C92D0();
     fn_802C92DC(0, 0, screenWidth, screenHeight, color);
@@ -1231,7 +1231,7 @@ char fn_802C9A68(void) {
     return lbl_8055FC8E;
 }
 
-extern int lbl_8055CFF0, lbl_8055CFF4;
+extern int sScreenWidth, lbl_8055CFF4;
 extern float lbl_80564F18, lbl_80564F28;
 #pragma dont_inline on
 /* Draw letterbox/pillarbox bars when viewport scaling flags are set.
@@ -1242,7 +1242,7 @@ void DrawList_drawLetterboxBars(int drawBars) {
     #define gViewMode lbl_8055FC74
     #define sWidescreenMode lbl_8055FC8C
     #define sLetterboxMode lbl_8055FC8D
-    #define screenWidth lbl_8055CFF0
+    #define screenWidth sScreenWidth
     #define screenHeight lbl_8055CFF4
     #define gRoundBias lbl_80564F18
     #define sScaleX lbl_8055D020

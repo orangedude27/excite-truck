@@ -572,7 +572,7 @@ void fn_800207B0(void) {
     }
 }
 
-extern int lbl_8055CFF0;
+extern int sScreenWidth;
 extern int lbl_8055CFF4;
 extern double lbl_805604E8;
 extern float lbl_805604F0;
@@ -586,7 +586,7 @@ void drawLoadbackPicture(int arg0) {
     f32 t4;
     f32 t5;
 
-    t4 = lbl_805604F0 * (f32)lbl_8055CFF0 / lbl_805604F4;
+    t4 = lbl_805604F0 * (f32)sScreenWidth / lbl_805604F4;
     t5 = (f32)lbl_8055CFF4;
     drawPictureScaled(lbl_8055D654, 0, (arg0 << 24) | 0xFF0000 | 0xFFFF,
                 lbl_805604F8 * t4,
@@ -692,7 +692,7 @@ void fn_800209A0(int arg0, float arg1)
   f5 = (fn_802C9A58() != 0) ? (lbl_80560500) : (lbl_805604B4);
   t1 = (f32) lbl_8055CFF4;
   f27 = lbl_805604FC * t1;
-  t0 = (f32) lbl_8055CFF0;
+  t0 = (f32) sScreenWidth;
   f25 = (lbl_805604F8 * t0) + f5;
   f28 = f27 - lbl_80560504;
   f26 = lbl_80560504 + f25;
@@ -748,7 +748,7 @@ void fn_800209A0(int arg0, float arg1)
 
     alpha |= 0xFF0000 | 0xFFFF;
     f25b = (lbl_805604FC * lbl_80560520) - lbl_80560524;
-    f26b = (((f32) lbl_8055CFF0) * (g * lbl_8056051C)) - lbl_80560528;
+    f26b = (((f32) sScreenWidth) * (g * lbl_8056051C)) - lbl_80560528;
     fn_80011280(alpha, lbl_8055D658, f26b, f25b, lbl_8056052C);
     if (lbl_8055D671 == 0)
     {

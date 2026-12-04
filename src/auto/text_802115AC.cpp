@@ -82,7 +82,7 @@ extern "C" void fn_80236914(void);
 extern "C" char lbl_8033D590[];
 extern "C" char lbl_8055B7F8[8];
 extern "C" char lbl_8055B7FC[8];
-extern "C" s32 lbl_8055CFF0;
+extern "C" s32 sScreenWidth;
 extern "C" s32 lbl_8055CFF4;
 extern "C" void *lbl_8055EF44;
 extern "C" void *lbl_8055EF38;
@@ -102,7 +102,7 @@ extern "C" char lbl_8033D590[];
 extern "C" char lbl_8055B6A8;
 extern "C" char lbl_8055B7F8[8];
 extern "C" char lbl_8055B7FC[8];
-extern "C" s32 lbl_8055CFF0;
+extern "C" s32 sScreenWidth;
 extern "C" s32 lbl_8055CFF4;
 extern "C" void *lbl_8055EF44;
 extern "C" void fn_802141A0(void **, void *, s32, s32, s32, s32);
@@ -1529,7 +1529,7 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
             fn_802E30C8((const char *)(base + 0x694), (const char *)((u8 *)node + 0x28));
         }
     }
-    v28 = lbl_8055CFF0;
+    v28 = sScreenWidth;
     v27 = lbl_8055CFF4;
     {
         char *msg = (char *)((u8 *)(*(void **)((u8 *)arg1 + 0xC)) + 4);
@@ -1545,7 +1545,7 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
         }
     }
     if (arg2 == -999) {
-        s32 diff = lbl_8055CFF0 - v28;
+        s32 diff = sScreenWidth - v28;
         arg2 = diff / 2;
     }
     if (arg3 == -999) {

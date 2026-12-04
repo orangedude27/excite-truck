@@ -346,7 +346,7 @@ extern void fn_80232930(void);
 extern void DrawList_saveViewport(void *, s32, s32, s32, s32);
 extern void DrawList_restoreViewport(void *, s32);
 extern s32 lbl_80558A98;
-extern s32 lbl_8055CFF0, lbl_8055CFF4;
+extern s32 sScreenWidth, lbl_8055CFF4;
 extern f32 lbl_805602CC, lbl_805602D0, lbl_805602D4;
 #pragma cplusplus on
 #pragma processor 750
@@ -374,7 +374,7 @@ extern "C" void fn_8000F4F0(void)
   s32 b4;
   s32 b8;
   strBase = (char *) lbl_802FC2A8;
-  DrawList_saveViewport(scope, 0, 0, lbl_8055CFF0, lbl_8055CFF4);
+  DrawList_saveViewport(scope, 0, 0, sScreenWidth, lbl_8055CFF4);
   time = *((f32 *) (((u8 *) fn_801E7E3C()) + 0x10));
   number = -1;
   *((s32 *) (text + 0)) = 0;
@@ -2555,7 +2555,7 @@ extern void fn_8000E15C(void *, s32, f32, f32);
 extern f32 fn_80011DEC(s32);
 extern f32 fn_80011E34(void);
 extern f32 fn_80011EC8(s32);
-extern s32 lbl_8055CFF0, lbl_8055D48C;
+extern s32 sScreenWidth, lbl_8055D48C;
 extern f32 lbl_80560288, lbl_80560290, lbl_805602A0, lbl_805602A4, lbl_805602A8, lbl_805602AC, lbl_805602B0, lbl_805602B4;
 extern f64 lbl_80560298;
 extern char lbl_80558AAC, lbl_80558AB8, lbl_80558ABC, lbl_80558AC4;
@@ -2587,7 +2587,7 @@ void fn_8000E874(s32 arg0) {
         b = fn_8000DFC0(*(s32 *)(entry + 0x38));
         aWidth = getPictureWidth(lbl_80351214, a) + inset;
         h = getPictureHeight(lbl_80351214, a);
-        x = 5.0f + (f32)lbl_8055CFF0;
+        x = 5.0f + (f32)sScreenWidth;
         x += *(f32 *)(entry + 0x3c) * (width - x);
         getPictureWidth(lbl_80351214, b);
         x1 = 9.0f + x;

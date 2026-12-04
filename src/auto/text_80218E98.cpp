@@ -360,7 +360,7 @@ extern "C" s32 fn_802ECF08(s32, s32);
 extern "C" s32 fn_802ED040(void);
 extern "C" s32 fn_802ECF90(s32);
 extern f64 lbl_805634B8;
-extern s32 lbl_8055CFF0;
+extern s32 sScreenWidth;
 extern s32 lbl_8055CFF4;
 extern f32 lbl_8056357C;
 extern f32 lbl_80563580;
@@ -6838,7 +6838,7 @@ extern "C" f32 lbl_80563538;
 extern "C" void *MovieWidget_construct(void *widget, void *descriptor, s32 movieName, s32 unusedArg) {
 #define IsWidescreen    fn_802C9A58
 #define Screen_toCentre screenToCentered
-#define Screen_width    lbl_8055CFF0
+#define Screen_width    sScreenWidth
 #define Screen_height   lbl_8055CFF4
 #define STRETCH_4_TO_3  lbl_80563538 /* 4/3: what a 4:3 display squashes by */
 #define FLOAT_ZERO      lbl_805634A8
@@ -9035,8 +9035,8 @@ extern "C" void fn_80228AEC(s32 arg0, f32 farg0) {
     temp_f0 = ((f32)*(s32 *)(arg0 + 4) - lbl_805634A8) / lbl_8056357C;
     var_f4 = var_f4 < temp_f0 ? temp_f0 : var_f4;
     var_f4 = var_f4 > lbl_805634A8 ? lbl_805634A8 : var_f4;
-    var_r4 = lbl_8055CFF0 - 2;
-    temp_r0 = (s32)(lbl_805634A8 + (var_f4 * ((f32)lbl_8055CFF0 - lbl_805634A8)));
+    var_r4 = sScreenWidth - 2;
+    temp_r0 = (s32)(lbl_805634A8 + (var_f4 * ((f32)sScreenWidth - lbl_805634A8)));
     var_r4 = temp_r0 < var_r4 ? temp_r0 : var_r4;
     *(s32 *)(arg0 + 0x270) = var_r4;
 
@@ -9049,7 +9049,7 @@ extern "C" void fn_80228AEC(s32 arg0, f32 farg0) {
     var_r0 = temp_r4 < var_r0 ? temp_r4 : var_r0;
     *(s32 *)(arg0 + 0x274) = var_r0;
 
-    temp_r30 = lbl_8055CFF0;
+    temp_r30 = sScreenWidth;
     got = ((Vf78 *)arg0)->get();
     temp_f1 = ((f32)temp_r30 * (f32)got) / lbl_8056357C;
     if (temp_f1 < lbl_805634A8) {

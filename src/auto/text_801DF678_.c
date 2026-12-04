@@ -176,10 +176,10 @@ int fn_801DF93C(int arg0)
   long long pair;
   char m2[0x28];
   register void *mgr;
-  register int subject;
   register char *base;
   register char *entry;
   float f31;
+  register int subject;
   float f27;
   float f30;
   float opacity;
@@ -424,7 +424,7 @@ extern double __fabs(double);
 __declspec(section ".data") extern float lbl_80558DC4;
 extern float lbl_80562C30, lbl_80562C20, lbl_80562C28;
 extern double lbl_80562C50;
-extern int lbl_8055CFF0;
+extern int sScreenWidth;
 extern char lbl_80339738[];
 extern int fn_801E866C(int);
 extern int fn_80179650(void);
@@ -452,7 +452,7 @@ extern "C" void drawWhiteoutFlash(void) {
     #define WO_FADE_SCALE    lbl_80562C30
     #define WO_TIME_OFFSET   lbl_80562C4C
     #define WO_EPSILON       lbl_80558DC4
-    #define WO_REF_WIDTH     lbl_8055CFF0
+    #define WO_REF_WIDTH     sScreenWidth
 
     register int subjectIndex;
     register float halfWindow;

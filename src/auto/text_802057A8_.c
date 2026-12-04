@@ -25,7 +25,7 @@ extern void fn_802057A8(int, int, float, float, float, float);
 extern float lbl_80563194, lbl_805631A8, lbl_805631B8, lbl_805631BC, lbl_805631C0;
 #pragma dont_inline on
 extern void fn_802C8E00(float, float, float, float, float, float, float);
-extern int lbl_8055CFF0;
+extern int sScreenWidth;
 extern int lbl_8055CFF4;
 extern float lbl_80563190, lbl_80563194, lbl_80563198, lbl_8056319C;
 extern float lbl_805631A0, lbl_805631A4, lbl_805631A8;
@@ -64,7 +64,7 @@ void fn_802057A8(int arg0, int arg1, float arg2, float arg3, float arg4, float a
   } local;
   temp_f1 -= lbl_80563194;
   temp_f6 = temp_f1 * lbl_80563198;
-  raw = (unsigned int) lbl_8055CFF0;
+  raw = (unsigned int) sScreenWidth;
   converted = raw ^ 0x80000000U;
   local.conv1.words.lo = converted;
   local.conv1.words.hi = high;
@@ -287,21 +287,23 @@ void fn_80205D5C(void)
   float b[3];
   float c[3];
   float d[3];
-  float f3;
   float f29;
+  float f3;
   float f0;
   float new_var;
   float f31;
   float f30;
   int i;
+  float temp;
   fn_802C8CBC(-1);
-  beginDrawListPass(0x10);
-  f3 = lbl_80563198 * (lbl_805631D4 * ((float) lbl_8055CFF0));
-  new_var = (float) lbl_8055CFF0;
+  fn_802C8DBC(0x10);
+  temp = lbl_805631D4 * ((float) sScreenWidth);
+  f3 = temp * lbl_80563198;
+  new_var = (float) sScreenWidth;
   f31 = new_var * lbl_80563198;
   f29 = lbl_805631A8;
   {
-    typedef struct 
+    typedef struct
     {
       int x0;
       int x1;
@@ -341,8 +343,8 @@ void fn_80205D5C(void)
     ((void (*)(int, int, float, float, float, float, float)) fn_802C8E00)(0xFF404040, i > 0, f31, d[1], f30, f30, f30);
   }
 
-  DrawList_endMeshPass();
-  DrawList_RestoreNormalMode();
+  fn_802C8E48();
+  fn_802C8D74();
 }
 #pragma pop
 extern float lbl_80563198, lbl_805631A0, lbl_805631CC, lbl_805631E4, lbl_805631F0, lbl_805631F4;
@@ -351,7 +353,7 @@ extern char lbl_804891D0[];
 extern char lbl_804891DC[];
 extern char lbl_8033BC18[];
 extern char lbl_8033BC2C[];
-extern int lbl_8055CFF0, lbl_8055CFF4;
+extern int sScreenWidth, lbl_8055CFF4;
 extern unsigned int lbl_8055E044;
 extern unsigned char lbl_8055ED70, lbl_8055ED71;
 extern void *DrawList_getCurrentMatrix(void);
@@ -392,10 +394,10 @@ void fn_80205FCC(void) {
         lbl_8055ED71 = 1;
     }
     if (*(unsigned int *)(lbl_804891DC + 8) != lbl_8055E044) ((void (*)(void *))fn_80131318)(lbl_804891DC);
-    fn_80010188(-1, 0xC, *(int *)(lbl_804891DC + 4), lbl_805631F0, lbl_80563198 * (float)lbl_8055CFF0, lbl_805631CC + lbl_805631E4 * (float)lbl_8055CFF4);
+    fn_80010188(-1, 0xC, *(int *)(lbl_804891DC + 4), lbl_805631F0, lbl_80563198 * (float)sScreenWidth, lbl_805631CC + lbl_805631E4 * (float)lbl_8055CFF4);
     f31 = lbl_805631A0 * (float)lbl_8055CFF4 + lbl_805631F4;
     if (*(unsigned int *)(lbl_804891D0 + 8) != lbl_8055E044) ((void (*)(void *))fn_80131318)(lbl_804891D0);
-    fn_80010188(-1, 0x24, *(int *)(lbl_804891D0 + 4), lbl_805631F0, lbl_80563198 * (float)lbl_8055CFF0, f31);
+    fn_80010188(-1, 0x24, *(int *)(lbl_804891D0 + 4), lbl_805631F0, lbl_80563198 * (float)sScreenWidth, f31);
     DrawList_loadMatrix(&cam);
 }
 #pragma pop

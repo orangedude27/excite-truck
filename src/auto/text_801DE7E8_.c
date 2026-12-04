@@ -110,7 +110,7 @@ extern int KERNEL_GetTimeMs(void);
 extern void fn_801476D8(int, int, int);
 extern void fn_80147F30(int, int, int, float, float, float, float, float, float, float, float, float, float);
 extern void fn_8014E7D8(int, int, int);
-extern int lbl_8055CFF0;
+extern int sScreenWidth;
 extern float lbl_80562BE0, lbl_80562BE4, lbl_80562BE8, lbl_80562BEC, lbl_80562BF0, lbl_80562BF4;
 extern char lbl_803394B0[], lbl_804872B0[];
 #pragma cplusplus on
@@ -157,7 +157,7 @@ extern "C" void fn_801DE890(int arg0) {
         }
         break;
     case 3:
-        fn_8014E7D8(lbl_8055CFF0 / 2, 0x6E, 0x32);
+        fn_8014E7D8(sScreenWidth / 2, 0x6E, 0x32);
         break;
     }
 }

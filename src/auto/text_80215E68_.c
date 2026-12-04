@@ -24,7 +24,7 @@ extern u8 lbl_8055F024;
 extern u32 lbl_804908C8[16];
 extern s32 DrawList_beginFrame(void);
 extern s32 fn_80216244(void);
-extern s32 lbl_8055CFF0, lbl_8055CFF4;
+extern s32 sScreenWidth, lbl_8055CFF4;
 extern void fn_802184D0(void);
 extern void UiMenu_RenderChildren(void *);
 extern void fn_80230B5C(void *);
@@ -298,13 +298,13 @@ s32 fn_80216244(void) {
     callback = (void (*)(void))lbl_8055EF8C;
     if (callback != 0) callback();
     fn_802C86E8(0xFF0000FF);
-    DrawList_setViewport(0, 0, lbl_8055CFF0, lbl_8055CFF4);
+    DrawList_setViewport(0, 0, sScreenWidth, lbl_8055CFF4);
     HomeMenu_applySavedFade(2);
     p = lbl_804908C8;
     for (i = 0; i < 16; i++, p++) {
         if (*p != 0) {
             obj = (u8 *)*p;
-            DrawList_setViewport(0, 0, lbl_8055CFF0, lbl_8055CFF4);
+            DrawList_setViewport(0, 0, sScreenWidth, lbl_8055CFF4);
             fn_80230B5C(matrix);
             setCameraProjection(lbl_80563468, lbl_8056346C, lbl_80563470);
             raw = *(u32 *)(obj + 0x454);
@@ -327,7 +327,7 @@ s32 fn_80216244(void) {
 }
 #pragma pop
 extern s32 fn_80127A50(void *);
-extern s32 lbl_8055CFF0, lbl_8055CFF4;
+extern s32 sScreenWidth, lbl_8055CFF4;
 extern f32 lbl_8056347C, lbl_80563480;
 extern void fn_80217590(void *,s32,s32), fn_802176D4(void *,s32,s32), fn_8021749C(void *,s32,s32), fn_802175F0(void *,s32,s32), fn_80217734(void *,s32,s32);
 extern void fn_80217834(void *), fn_80217854(void *);
@@ -338,7 +338,7 @@ s32 fn_802164D8(void) {
 
     /* Poll pointer events, scale to screen coords, dispatch to active UI object, then handle key input. */
     if (fn_80127A50(event)) {
-        s32 x = (s32)((lbl_8056347C * (f32)event[1]) / (f32)lbl_8055CFF0);
+        s32 x = (s32)((lbl_8056347C * (f32)event[1]) / (f32)sScreenWidth);
         s32 y = (s32)((lbl_80563480 * (f32)event[2]) / (f32)lbl_8055CFF4);
         lbl_8055EF80 = x;
         lbl_8055EF84 = y;
@@ -554,7 +554,7 @@ s32 fn_802168F0(void *arg0) {
     if (fn_8012742C() != 0) return -1;
     if (*(u8 *)((u8 *)arg0 + 0xDE4) != 0) fn_80214D50(5);
     else fn_8023660C();
-    gxResetFrameCopyState(0);
+    fn_802D3E9C(0);
     *(u8 *)&lbl_8055EF98 = 1;
     fn_80127A84(&lbl_8055EF80, &lbl_8055EF84, &sp8);
     prev = lbl_8055EF88;
@@ -593,7 +593,7 @@ s32 fn_802168F0(void *arg0) {
                 fn_8021747C(lbl_8055EF88, 2, sp, lbl_80563468);
             }
         }
-        if (f28 < f31) {
+        if (f31 > f28) {
             while (fn_802E47B8() != 0) fn_802E46F0();
         }
         fn_8021662C();

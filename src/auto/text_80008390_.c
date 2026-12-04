@@ -117,7 +117,7 @@ extern char lbl_805589B0;
 extern char lbl_8034F44C[];
 extern u8 lbl_8055D39C;
 extern u8 lbl_8055D39D;
-extern s32 lbl_8055CFF0;
+extern s32 sScreenWidth;
 extern s32 lbl_8055CFF4;
 extern f32 lbl_805601D4;
 extern f32 lbl_805601D8;
@@ -502,150 +502,247 @@ s32 fn_80008F68(s32 command) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_80008F98(void) {
-    char buf[0x50];
-    char tmp[0x30];
-    float spC;
-    float sp8;
-    char *p27;
-    int var_r26;
-    unsigned int var_r25;
-    int var_r24;
-    int var_r31;
-    float var_f31;
-    float var_f30;
-    float var_f29;
-    float var_f27;
-    float var_f1;
-    float var_f25;
-    float var_f24;
-    extern char lbl_802FB8F0[];
-    extern int lbl_8055CFF0;
-    extern int lbl_8055CFF4;
-    extern float lbl_805601B8;
-    extern float lbl_805601D4;
-    extern float lbl_805601D8;
-    extern double lbl_805601C8;
-    p27 = lbl_802FB8F0;
-    fn_802E30C8((void *)(p27 + 0x1B0));
-    fn_80176A00(1);
-    fn_80278894(1);
-    var_r26 = 0;
-    __AXDSPInitCallback_801769E0();
-    fn_80176734();
-    fn_802782C4();
-    var_r25 = (fn_801769F8() == 0);
-    var_f27 = lbl_805601BC;
-    var_f29 = lbl_805601DC;
-    var_r24 = 0;
-    var_f30 = lbl_805601E0;
-    var_f31 = lbl_805601E4;
+void fn_80008F98(void)
+{
+  char buf[0x50];
+  char tmp[0x30];
+  float spC;
+  float sp8;
+  char *p27;
+  int var_r26;
+  unsigned int var_r25;
+  int var_r24;
+  int var_r31;
+  float var_f30;
+  float var_f29;
+  float var_f31;
+  float var_f27;
+  float var_f1;
+  float var_f25;
+  float var_f24;
+  extern char lbl_802FB8F0[];
+  extern int sScreenWidth;
+  extern int lbl_8055CFF4;
+  extern float lbl_805601B8;
+  extern float lbl_805601D4;
+  extern float lbl_805601D8;
+  extern double lbl_805601C8;
+  p27 = lbl_802FB8F0;
+  fn_802E30C8((void *) (0x1B0 + p27));
+  fn_80176A00(1);
+  fn_80278894(1);
+  var_r26 = 0;
+  __AXDSPInitCallback_801769E0();
+  fn_80176734();
+  fn_802782C4();
+  var_r25 = fn_801769F8() == 0;
+  var_f27 = lbl_805601BC;
+  var_r24 = 0;
+  var_f30 = lbl_805601E0;
+  var_f29 = lbl_805601DC;
+  var_f31 = lbl_805601E4;
+  {
+    double dmag = lbl_805601C8;
+    (void) dmag;
+  }
+  while (var_r26 == 0)
+  {
+    unsigned int t = (unsigned int) fn_801769F8();
+    if (t != var_r25)
     {
-        double dmag = lbl_805601C8;
-        (void)dmag;
+      var_r25 = t;
+      if (t == 0)
+      {
+        fn_80206454();
+      }
+      else
+      {
+        fn_80206444();
+      }
     }
-    while (var_r26 == 0) {
-        unsigned int t = (unsigned int)fn_801769F8();
-        if (t != var_r25) {
-            var_r25 = t;
-            if (t == 0) fn_80206454();
-            else fn_80206444();
-        }
-        fn_801E7E48();
-        DrawList_beginFrame();
-        DrawList_setViewport(0, 0, lbl_8055CFF0, lbl_8055CFF4);
-        updateGameFrame(1, 0);
-        DrawList_setViewport(0, 0, lbl_8055CFF0, lbl_8055CFF4);
-        fn_80230B5C((void *)tmp);
-        DrawList_loadMatrix((void *)tmp);
-        setCameraProjection(lbl_805601B8, lbl_805601D4, lbl_805601D8);
-        spC = var_f27;
-        sp8 = var_f27;
-        fn_80278924(&spC, &sp8);
-        var_f1 = fn_801E7E18();
-        var_r31 = 0;
-        if (var_f1 >= spC && var_f1 <= sp8) var_r31 = 1;
-        if (fn_802787F4() == 0 || var_r31 == 0) {
-            var_f25 = var_f29 * (float)lbl_8055CFF0 - var_f30;
-            var_f24 = var_f29 * (float)lbl_8055CFF4 - var_f30;
-            fn_80010188(-1, 10, lbl_805589F0, lbl_805601B8, var_f25, var_f24, var_f1);
-            var_f24 += var_f31;
-            if (fn_80278358() != 0) {
-                fn_80010188((int)0xFFFF0000, 10, lbl_805589F8, lbl_805601B8, var_f25, var_f24);
-            }
-            var_f24 += var_f31;
-            if (fn_80278358() == 0) {
-                fn_80010188((int)0xFF8040FF, 10, p27 + 0x1C0, lbl_805601B8, var_f25, var_f24, spC);
-            }
-            var_f24 += var_f31;
-            if (fn_80278358() == 0) {
-                fn_80010188((int)0xFF4080FF, 10, p27 + 0x1CC, lbl_805601B8, var_f25, var_f24, sp8);
-            }
-        }
-        DrawList_shutdown();
-        fn_80211F64();
-        fn_80129AFC();
-        fn_802C2B48();
-        if (var_r24 != 0) {
-            var_r24 = 0;
-            __AXDSPInitCallback_801769E0();
-        }
-        if (fn_802E47B8() != 0) {
-            int code = fn_802E46F0();
-            switch ((unsigned short)code) {
-            case 0x1B: var_r26 = 1; break;
-            case 0x2C: case 0x2E: case 0x33: break;
-            case 0x31: fn_8027889C(var_f1); fn_802E30C8((void *)(p27 + 0x1D8)); break;
-            case 0x32: fn_802788E0(var_f1); fn_802E30C8((void *)(p27 + 0x1EC)); break;
-            case 0x2B: fn_802E30C8((void *)(p27 + 0x200)); fn_802787E4(); break;
-            case 0x30:
-                fn_80278318();
-                __AXDSPInitCallback_801769E0();
-                fn_80176734();
-                if ((code & 0xFFFF) == 0x30) {
-                    int v = lbl_8055D398;
-                    lbl_8055D398 = v + 1;
-                    sprintf(buf, lbl_805589FC, v);
-                    fn_80278778(buf);
-                    fn_802E30C8((void *)(p27 + 0x218), buf);
-                } else {
-                    fn_802E30C8((void *)(p27 + 0x23C));
-                }
-                fn_8026A1F0(0x19, 0, 1);
-                break;
-            case 0x72:
-                __AXDSPInitCallback_801769E0();
-                fn_80176734();
-                fn_802782C4();
-                break;
-            case 0x70:
-            case 0x113:
-                if (fn_801769F8() != 0) Sound_start();
-                else __AXDSPInitCallback_801769E0();
-                fn_8027888C(0);
-                break;
-            case 0x73:
-                var_r24 = 1;
-                fn_8027888C(0);
-                Sound_start();
-                break;
-            case 0x46: fn_8027888C(1); break;
-            case 0x66: fn_8027888C(0); break;
-            case 0x74: fn_80278894(0); break;
-            case 0x54: fn_80278894(1); break;
-            case 0x121: fn_801E85CC(0); break;
-            case 0x122: fn_801E85BC(0); break;
-            case 0x170: fn_8026A1F0(4, 0, 0); break;
-            case 0x171: fn_8026A1F0(0x11, 0, 0); fn_8026DDD8(0); break;
-            case 0x172: fn_8026A1F0(0x11, 0, 0); fn_8026DDD8(1); break;
-            case 0x173: fn_8026A1F0(0x11, 0, 0); fn_8026DDD8(2); break;
-            case 0x174: fn_8026A1F0(0x11, 0, 0); fn_8026DDD8(3); break;
-            case 0x175: fn_8026A1F0(0x11, 0, 0); fn_8026DDD8(4); break;
-            default: break;
-            }
-        }
+    fn_801E7E48();
+    fn_802C8530();
+    fn_802C87B4(0, 0, sScreenWidth, lbl_8055CFF4);
+    fn_801E81B8(1, 0);
+    fn_802C87B4(0, 0, sScreenWidth, lbl_8055CFF4);
+    fn_80230B5C((void *) tmp);
+    fn_802C8638((void *) tmp);
+    fn_802C974C(lbl_805601B8, lbl_805601D4, lbl_805601D8);
+    spC = var_f27;
+    sp8 = var_f27;
+    fn_80278924(&spC, &sp8);
+    var_f1 = fn_801E7E18();
+    var_r31 = 0;
+    if ((var_f1 >= spC) && (var_f1 <= sp8))
+    {
+      var_r31 = 1;
     }
-    fn_80278894(0);
+    if ((fn_802787F4() == 0) || (var_r31 == 0))
+    {
+      var_f25 = (var_f29 * ((float) sScreenWidth)) - var_f30;
+      var_f24 = (var_f29 * ((float) lbl_8055CFF4)) - var_f30;
+      fn_80010188(-1, 10, lbl_805589F0, lbl_805601B8, var_f25, var_f24, var_f1);
+      var_f24 += var_f31;
+      if (fn_80278358() != 0)
+      {
+        fn_80010188((int) 0xFFFF0000, 10, lbl_805589F8, lbl_805601B8, var_f25, var_f24);
+      }
+      var_f24 += var_f31;
+      if (fn_80278358() == 0)
+      {
+        fn_80010188((int) 0xFF8040FF, 10, p27 + 0x1C0, lbl_805601B8, var_f25, var_f24, spC);
+      }
+      var_f24 += var_f31;
+      if (fn_80278358() == 0)
+      {
+        fn_80010188((int) 0xFF4080FF, 10, p27 + 0x1CC, lbl_805601B8, var_f25, var_f24, sp8);
+      }
+    }
+    fn_802C855C();
+    fn_80211F64();
+    fn_80129AFC();
+    fn_802C2B48();
+    if (var_r24 != 0)
+    {
+      var_r24 = 0;
+      __AXDSPInitCallback_801769E0();
+    }
+    if (fn_802E47B8() != 0)
+    {
+      int code = fn_802E46F0();
+      switch ((unsigned short) code)
+      {
+        case 0x1B:
+          var_r26 = 1;
+          break;
+
+        case 0x2D:
+
+        case 0x2E:
+          break;
+
+        case 0x31:
+          fn_8027889C(var_f1);
+          fn_802E30C8((void *) (p27 + 0x1D8));
+          break;
+
+        case 0x32:
+          fn_802788E0(var_f1);
+          fn_802E30C8((void *) (p27 + 0x1EC));
+          break;
+
+        case 0x2B:
+          fn_802E30C8((void *) (p27 + 0x200));
+          fn_802787E4();
+          break;
+
+        case 0x30:
+          fn_80278318();
+          __AXDSPInitCallback_801769E0();
+          fn_80176734();
+          if ((code & 0xFFFF) == 0x30)
+        {
+          int v = lbl_8055D398;
+          lbl_8055D398 = v + 1;
+          sprintf(buf, lbl_805589FC, v);
+          fn_80278778(buf);
+          fn_802E30C8((void *) (p27 + 0x218), buf);
+        }
+        else
+        {
+          fn_802E30C8((void *) (p27 + 0x23C));
+        }
+          fn_8026A1F0(0x19, 0, 1);
+          break;
+
+        case 0x72:
+          __AXDSPInitCallback_801769E0();
+          fn_80176734();
+          fn_802782C4();
+          break;
+
+        case 0x70:
+
+        case 0x113:
+          if (fn_801769F8() != 0)
+        {
+          fn_801769EC();
+        }
+        else
+        {
+          __AXDSPInitCallback_801769E0();
+        }
+          fn_8027888C(((var_f29 * ((float) sScreenWidth)) - var_f30) * 0);
+          break;
+
+        case 0x73:
+          var_r24 = 1;
+          fn_8027888C(0);
+          fn_801769EC();
+          break;
+
+        case 0x46:
+          fn_8027888C(1);
+          break;
+
+        case 0x66:
+          fn_8027888C(0);
+          break;
+
+        case 0x74:
+          fn_80278894(0);
+          break;
+
+        case 0x54:
+          fn_80278894(1);
+          break;
+
+        case 0x121:
+          fn_801E85CC(0);
+          break;
+
+        case 0x122:
+          fn_801E85BC(0);
+          break;
+
+        case 0x170:
+          fn_8026A1F0(4, 0, 0);
+          break;
+
+        case 0x171:
+          fn_8026A1F0(0x11, 0, 0);
+          fn_8026DDD8(0);
+          break;
+
+        case 0x172:
+          fn_8026A1F0(0x11, 0, 0);
+          fn_8026DDD8(1);
+          break;
+
+        case 0x173:
+          fn_8026A1F0(0x11, 0, 0);
+          fn_8026DDD8(2);
+          break;
+
+        case 0x174:
+          fn_8026A1F0(0x11, 0, 0);
+          fn_8026DDD8(3);
+          break;
+
+        case 0x175:
+          fn_8026A1F0(0x11, 0, 0);
+          fn_8026DDD8(4);
+          break;
+
+        default:
+          break;
+
+      }
+
+    }
+  }
+
+  fn_80278894(0);
 }
 #pragma pop
 
@@ -922,13 +1019,13 @@ skip16:
     after_first:
         var15 = updateUiModeFromPad();
         DrawList_beginFrame();
-        DrawList_setViewport(0, 0, lbl_8055CFF0, lbl_8055CFF4);
+        DrawList_setViewport(0, 0, sScreenWidth, lbl_8055CFF4);
         fn_801E7E48();
         fn_8026A1F0(var15, 0, var20);
         var20 = 0;
         updateGameFrame(1, 0);
         KERNEL_GetTimeMs();
-        DrawList_setViewport(0, 0, lbl_8055CFF0, lbl_8055CFF4);
+        DrawList_setViewport(0, 0, sScreenWidth, lbl_8055CFF4);
         fn_80230B5C(view);
         DrawList_loadMatrix(view);
         setCameraProjection(lbl_805601B8, lbl_805601D4, lbl_805601D8);

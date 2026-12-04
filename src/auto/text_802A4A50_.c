@@ -162,7 +162,7 @@ static inline void VecMtxMult_802A53B0(const f32 *m, const f32 *src, f32 *dst) {
 extern f32 __fabsf(f32);
 extern char lbl_80558DC4[];
 extern f32 lbl_80564854;
-extern s32 lbl_8055CFF0, lbl_8055CFF4;
+extern s32 sScreenWidth, lbl_8055CFF4;
 void fn_802A5A90(void);
 void fn_802A6D68(void *);
 void gxDisableFog(void);
@@ -308,7 +308,7 @@ void fn_802A4D08(void) {
         DrawList_setupMode3(lbl_8055F89C);
         ((void (*)(f32, f32, f32, f32, s32, s32, s32, s32, s32))drawTexturedScreenQuad)(
             lbl_80564858, lbl_80564858, lbl_8056485C, lbl_8056485C,
-            0, 0, lbl_8055CFF0, lbl_8055CFF4,
+            0, 0, sScreenWidth, lbl_8055CFF4,
             (alpha << 24) | 0x00FFFFFF);
         DrawList_endOverlayPass();
     }
@@ -332,7 +332,7 @@ typedef struct SnowLayer {
 #define FLOAT_ONE lbl_8056485C                 /* 1.0f */
 #define FADE_TO_BRIGHTNESS lbl_80564860        /* 2.0f: snow fade -> model brightness */
 #define SNOW_TINT_RGB 0x00E6F0FF               /* pale blue snow tint; alpha is OR'd on top */
-#define RENDER_WIDTH lbl_8055CFF0              /* 640 */
+#define RENDER_WIDTH sScreenWidth              /* 640 */
 #define RENDER_HEIGHT lbl_8055CFF4             /* 480 */
 /* drawTexturedScreenQuad really takes UVs, then the screen rectangle and a packed RGBA colour. */
 typedef void DrawTexturedQuad(f32, f32, f32, f32, s32, s32, s32, s32, s32);
@@ -470,8 +470,8 @@ extern "C" void fn_802A50F8(void) {
     struct Frame { u8 pad[0x18]; struct Init init; u8 unkTail[0x10]; };
     struct Lookup {
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
-        virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
         virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
+        virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
         virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
         virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
         virtual void f20();
@@ -488,8 +488,8 @@ extern "C" void fn_802A50F8(void) {
     base = lbl_80349BF0;
     fn_8028E61C(&frame.init);
     frame.init.a = 0;
-    frame.init.b = 0x100;
     frame.init.c[0] = lbl_80564868;
+    frame.init.b = 256;
     frame.init.c[1] = lbl_8056485C;
     frame.init.c[2] = lbl_8056486C;
     frame.init.c[3] = lbl_8056486C;
@@ -974,13 +974,13 @@ void fn_802A5FE4(void *arg0) {
         c888 = lbl_80564888;
         c884 = lbl_80564884;
         i = 0;
-        while (i < lbl_8055CFF0 / 64 + 1) {
+        while (i < sScreenWidth / 64 + 1) {
             j = 0;
             while (j < lbl_8055CFF4 / 64 + 1) {
                 s32 y1 = (j + 1) << 6;
                 s32 x1 = (i + 1) << 6;
                 if (lbl_8055CFF4 < y1) y1 = lbl_8055CFF4;
-                if (lbl_8055CFF0 < x1) x1 = lbl_8055CFF0;
+                if (sScreenWidth < x1) x1 = sScreenWidth;
                 ((void (*)(s32, s32, s32, s32, u32, f32, f32, f32, f32))drawTexturedScreenQuad)(
                     i << 6, j << 6, x1, y1, 0x6EFFFFFF,
                     o->x14 + (f32)(i * 7) / c884,
@@ -1578,7 +1578,6 @@ void fn_802A71C4(void *arg0)
   volatile u8 *p = (volatile u8 *) arg0;
   f32 divisor;
   f32 dt;
-  volatile f32 *new_var;
   f32 threshold;
   f32 speed;
   f32 scale;
@@ -1594,9 +1593,9 @@ void fn_802A71C4(void *arg0)
   volatile f32 xStack;
   f32 rx;
   f32 ry;
-  f32 start;
   f32 end;
   f32 newx;
+  f32 temp;
   divisor = fn_802C9A50();
   dt = *((volatile f32 *) (p + 0x14));
   threshold = *((volatile f32 *) (p + 0x34));
@@ -1608,7 +1607,8 @@ void fn_802A71C4(void *arg0)
     while (((*((volatile s32 *) (p + 4))) ^ 0) < (*((volatile s32 *) (p + 8))))
     {
       curve = fn_80287BC8(lbl_80564858, lbl_8056485C);
-      a = scale * curve;
+      temp = scale * curve;
+      a = temp;
       factor = scale - a;
       x = (*((volatile f32 *) (p + 0x38))) * factor;
       ay = *((volatile f32 *) (p + 0x3C));
@@ -1621,18 +1621,19 @@ void fn_802A71C4(void *arg0)
       ay = one - ay;
       rx = fn_80287BC8(-ax, ax);
       ry = fn_80287BC8(-ay, ay);
-      end = (end = *((volatile f32 *) (p + 0x1C)));
-      new_var = (volatile f32 *) (p + 0x18);
-      start = *new_var;
-      newx = start + (curve * (end - start));
+      end = *((volatile f32 *) (p + 0x1C));
       {
+        volatile f32 *new_var = (volatile f32 *) (p + 0x18);
+        f32 start = *new_var;
         f32 v[3];
+        newx = start + (curve * (end - start));
         v[2] = newx;
         v[1] = (dt * newx) * (yStack + ry);
         v[0] = (speed * newx) * (xStack + rx);
         fn_802A70E4(arg0, v);
       }
     }
+
   }
   else
   {
@@ -1640,28 +1641,24 @@ void fn_802A71C4(void *arg0)
     {
       curve = fn_80287BC8(lbl_80564858, lbl_8056485C);
       {
-        f32 squared = curve * curve;
         f32 localThreshold = *((volatile f32 *) (p + 0x34));
-        f32 localEnd = end;
+        f32 squared = curve * curve;
+        f32 localEnd = *((volatile f32 *) (p + 0x1C));
+        f32 localStart = *((volatile f32 *) (p + 0x18));
         f32 negativeThreshold = -localThreshold;
-        f32 localStart = *new_var;
-        f32 curveDelta = squared - curve;
-        f32 endDelta = localEnd - localStart;
-        f32 bend = curveDelta * negativeThreshold;
-        f32 factor2;
-        f32 distance = (curve + bend) * endDelta;
-        newx = localStart + distance;
-      }
-      rx = fn_80287BC8(-newx, newx);
-      ry = fn_80287BC8(-(newx * 1.0f), newx);
-      {
+        f32 bend = (squared - curve) * negativeThreshold;
+        f32 distance = (curve + bend) * (localEnd - localStart);
         f32 v[3];
-        v[2] = newx;
+        f32 newxLocal = localStart + distance;
+        rx = fn_80287BC8(-newxLocal, newxLocal);
+        ry = fn_80287BC8(-newxLocal, newxLocal);
+        v[2] = newxLocal;
         v[0] = speed * rx;
         v[1] = dt * ry;
         fn_802A70E4(arg0, v);
       }
     }
+
   }
 }
 #pragma scheduling on
@@ -1737,7 +1734,7 @@ extern "C" s32 fn_802A7370(s32 arg0, void *arg1) {
     }
     *(f32 *)(arg0 + 0x38) = obj->v7(&lbl_8055CC28);
     if (fn_801EA140((void *)(arg0 + 0xC)) == 0) {
-        Abend_Panic(lbl_80349CC8, obj->v0());
+        do { Abend_Panic(lbl_80349CC8, obj->v0()); } while (0);
     }
     return arg0;
 }
@@ -1764,31 +1761,34 @@ void *fn_802A7614(void *obj, s32 doDelete) {
 
 extern f32 lbl_80564858, lbl_805648C8;
 #pragma scheduling invalid_target
-s32 fn_802A7680(s32 arg0) {
-    u8 *object = (u8 *)arg0;
-    f32 amplitude = 0.7f;
-    s32 offset = 0;
-    s32 i = 0;
-    while (i < *(s32 *)(object + 4)) {
-        f32 angle;
-        f32 y;
-        f32 z;
-        f32 angle2;
-        f32 x;
-        u32 addr;
-        angle = *(f32 *)(object + 0x18);
-        z = *(f32 *)(object + 0x14) + fn_80287BC8(amplitude * -angle, amplitude * angle);
-        y = *(f32 *)(object + 0x10) + fn_80287BC8(0.0f, *(f32 *)(object + 0x1C));
-        angle2 = *(f32 *)(object + 0x18);
-        x = *(f32 *)(object + 0xC) + fn_80287BC8(amplitude * -angle2, amplitude * angle2);
-        addr = *(u32 *)object + offset;
-        i++;
-        offset += 0xC;
-        *(f32 *)(addr + 0) = x;
-        *(f32 *)(addr + 4) = y;
-        *(f32 *)(addr + 8) = z;
-    }
-    *(f32 *)(object + 0x3C) = 0.0f;
+s32 fn_802A7680(s32 arg0)
+{
+  u8 *object = (u8 *) arg0;
+  f32 amplitude = 0.7f;
+  s32 offset = 0;
+  s32 i = 0;
+  while (i < (*((s32 *) (object + 4))))
+  {
+    f32 angle;
+    f32 y;
+    f32 z;
+    f32 angle2;
+    f32 x;
+    u32 addr;
+    angle = *((f32 *) (object + 0x18));
+    z = (*((f32 *) (object + 0x14))) + fn_80287BC8(amplitude * (-angle), amplitude * angle);
+    y = (*((f32 *) (object + 0x10))) + fn_80287BC8(0.0f, *((f32 *) (object + 0x1C)));
+    angle2 = *((f32 *) (object + 0x18));
+    x = (*((f32 *) (object + 0xC))) + fn_80287BC8(amplitude * ((0, -angle2)), amplitude * angle2);
+    addr = (*((u32 *) object)) + offset;
+    i++;
+    offset += 0xC;
+    *((f32 *) (addr + 0)) = x;
+    *((f32 *) (addr + 4)) = y;
+    *((f32 *) (addr + 8)) = z;
+  }
+
+  *((f32 *) (object + 0x3C)) = 0.0f;
 }
 extern f32 PSVECSquareDistance(const void *, const void *);
 extern double fn_8002F234(double);
@@ -1811,9 +1811,11 @@ void fn_802A775C(void *arg0)
   f32 one;
   Obj802A775C *new_var2;
   void *cam;
+  f32 temp;
   cam = ((u8 *) fn_801E8718(0)) + 0x24;
   distSq = PSVECSquareDistance(cam, &obj->posX);
-  if (distSq > (obj->radius * obj->radius))
+  temp = obj->radius * obj->radius;
+  if (distSq > temp)
   {
     f32 t;
     f32 xx;
@@ -1837,13 +1839,13 @@ void fn_802A775C(void *arg0)
     y = obj->dirY;
     xx = x * x;
     sp10.x = x;
-    ;
+    tx = x * t;
     ty = y * t;
     zz = (new_var = z * z);
     sp10.z = z;
     tz = z * t;
     sum = xx + zz;
-    sp18[0] = x * t;
+    sp18[0] = tx;
     sp18[1] = ty;
     sp18[2] = tz;
     len = (f32) fn_8002F234(sum);
@@ -1886,7 +1888,7 @@ void fn_802A775C(void *arg0)
         sp8_z = sp8.z;
         rr = r * r;
         f28 = (one * 1.0f) - rr;
-        ptz = (obj->posZ + (sp8_z * r)) + (sp10.z * f28);
+        ptz = (0, (obj->posZ + (sp8_z * r)) + (sp10.z * f28));
         if (1)
         {
         }
@@ -1911,89 +1913,99 @@ void fn_802A775C(void *arg0)
   {
     f29 = obj->unk38 * (lbl_8056485C - (((f32) fn_8002F234(distSq)) / obj->radius));
   }
-  if (((unsigned int) ((*((f32 *) ((void *) (&lbl_80558DC4)))) >= ((f32) __fabs(f29)))) != ((unsigned int) (((f32) __fabs(obj->unk3C)) <= (*((f32 *) ((void *) (&lbl_80558DC4)))))))
+  if (((unsigned int) ((*((f32 *) ((void *) (&lbl_80558DC4)))) >= ((f32) __fabs(f29)))) != ((unsigned int) ((*((f32 *) ((void *) (&lbl_80558DC4)))) >= ((f32) __fabs(obj->unk3C)))))
   {
     new_var2 = obj;
-    setModelColor(new_var2->unk34);
+    fn_802C990C(new_var2->unk34);
   }
   fn_802C2B78(lbl_80564850, lbl_805648D4, f29);
   obj->unk3C = f29;
 }
-s32 fn_802A79CC(s32 arg0) {
-    u8 *object = (u8 *)arg0;
-    f32 pointScaleFactor = 0;
-    f32 rate;
-    f32 alphaScale;
-    f32 distance;
-    f32 radius;
-    f32 radiusScale;
-    f32 delta;
-    f32 scaled;
-    f32 radiusSquared;
-    s32 raw;
-    s32 magnitude;
-    s32 alpha;
-    s32 offset;
-    s32 i;
-
-    distance = PSQUATMultiply((u8 *)DrawList_getCurrentMatrix() + 0x24, object + 0xC);
-    radiusScale = lbl_80564850;
-    alpha = 0xFF;
-    radius = *(f32 *)(object + 0x18);
-    delta = distance - (radiusScale * radius);
-    scaled = lbl_805648D8 * (lbl_80564854 * delta);
-    raw = (s32)scaled;
-    magnitude = raw & ((-raw & ~raw) >> 31);
-    if (magnitude < 0xFF)
-        alpha = magnitude;
-
-    if (alpha > 0) {
-        rate = fn_802C9A4C(*(f32 *)(object + 0x30));
-        fn_802C8BD0(*(s32 *)(object + 0x2C));
-
-        if (canDrawParticles(*(s32 *)(object + 4)) != 0) {
-            radius = *(f32 *)(object + 0x18);
-            radiusSquared = radius * radius;
-            alphaScale = (f32)alpha / radiusSquared;
-            pointScaleFactor = lbl_80564850;
-            i = 0;
-            offset = 0;
-            goto check;
-
-        loop:
-            {
-                u8 *point = *(u8 **)object + offset;
-                f32 distSq = PSVECSquareDistance(point, object + 0xC);
-                f32 pointScale = pointScaleFactor * *(f32 *)(object + 8);
-                f32 pointX = *(f32 *)(point + 0);
-                f32 pointY = *(f32 *)(point + 4);
-                f32 pointZ = *(f32 *)(point + 8);
-                raw = (s32)((f32)alpha - alphaScale * distSq);
-                magnitude = raw & ((-raw & ~raw) >> 31);
-                if (magnitude < alpha)
-                    raw = magnitude;
-                else
-                    raw = alpha;
-                drawBillboardParticle((void *)((raw << 24) | 0x00FFFFFF), i,
-                            pointScale, pointX, pointY, pointZ);
-                offset += 0xC;
-                i++;
-            }
-        check:
-            if (i < *(s32 *)(object + 4))
-                goto loop;
-            endParticleDraw();
-        }
-
-        DrawList_RestoreNormalMode();
-        fn_802C9A4C(rate);
+s32 fn_802A79CC(s32 arg0)
+{
+  u8 *object = (u8 *) arg0;
+  f32 pointScaleFactor;
+  f32 rate;
+  f32 alphaScale;
+  f32 distance;
+  f32 radius;
+  f32 radiusScale;
+  f32 delta;
+  f32 scaled;
+  f32 radiusSquared;
+  s32 raw;
+  s32 magnitude;
+  s32 alpha;
+  s32 offset;
+  s32 i;
+  distance = PSQUATMultiply(((u8 *) fn_802C86DC()) + 0x24, object + 0xC);
+  radiusScale = lbl_80564850;
+  alpha = 0xFF;
+  radius = *((f32 *) (object + 0x18));
+  delta = distance - (radiusScale * radius);
+  scaled = lbl_805648D8 * (lbl_80564854 * delta);
+  raw = (s32) scaled;
+  magnitude = raw & (((-raw) & (~raw)) >> 31);
+  if (magnitude < 0xFF)
+  {
+    alpha = magnitude;
+  }
+  if (alpha > 0)
+  {
+    do
+    {
+      rate = fn_802C9A4C(*((f32 *) (object + 0x30)));
     }
+    while (0);
+    fn_802C8BD0(*((s32 *) (object + 0x2C)));
+    if (fn_802CE860(*((s32 *) (object + 4))) != 0)
+    {
+      radius = *((f32 *) (object + 0x18));
+      radiusSquared = radius * radius;
+      alphaScale = ((f32) alpha) / radiusSquared;
+      pointScaleFactor = lbl_80564850;
+      i = 0;
+      offset = 0;
+      goto check;
+      loop:
+      {
+        u8 *point = (*((u8 **) object)) + offset;
+        f32 distSq = PSVECSquareDistance(point, object + 0xC);
+        f32 pointScale = pointScaleFactor * (*((f32 *) (object + 8)));
+        f32 pointX = *((f32 *) (point + 0));
+        f32 pointY = *((f32 *) (point + 4));
+        f32 pointZ = *((f32 *) (point + 8));
+        raw = (s32) (((f32) alpha) - ((0, alphaScale * distSq)));
+        magnitude = raw & (((-raw) & (~raw)) >> 31);
+        if (magnitude < alpha)
+        {
+          raw = magnitude;
+        }
+        else
+        {
+          raw = alpha;
+        }
+        fn_802CE86C((void *) ((raw << 24) | 0x00FFFFFF), i, pointScale, pointX, pointY, pointZ);
+        offset += 0xC;
+        i++;
+      }
 
-    gxDisableFog();
+      check:
+      if (i < (*((s32 *) (object + 4))))
+      {
+        goto loop;
+      }
+
+      fn_802CE868();
+    }
+    fn_802C8D74();
+    fn_802C9A4C(rate);
+  }
+  fn_802D3D50();
 }
 #pragma scheduling on
 extern f32 lbl_80564850, lbl_80564854, lbl_80564858, lbl_8056485C;
-extern s32 lbl_8055CFF0, lbl_8055CFF4;
+extern s32 sScreenWidth, lbl_8055CFF4;
 extern s32 DrawList_setupMode3(s32);
 extern void DrawList_endOverlayPass(void);
 extern void drawTexturedScreenQuad(s32, s32, f32, f32, u32, f32, f32, f32, f32);

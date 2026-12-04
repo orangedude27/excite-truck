@@ -393,7 +393,7 @@ void fn_80266070(void *arg0, void *arg1, void *arg2, void *arg3) {
 extern float lbl_8055C4C0;
 extern float lbl_80563C2C;
 extern float lbl_8055C4C4;
-extern int lbl_8055CFF0;
+extern int sScreenWidth;
 extern int lbl_8055CFF4;
 void SplineCursor_Reset(void *arg0);
 int fn_80178CA4(void);
@@ -722,7 +722,7 @@ void fn_802670A0(int *cellRect, int index) {
     count = fn_80178CA4();
     cols = (count > 1) ? 2 : 1;
     div = (count + cols - 1) / cols;
-    cellWidth = lbl_8055CFF0 / cols;
+    cellWidth = sScreenWidth / cols;
     cellHeight = lbl_8055CFF4 / div;
     cellRect[16] = cellWidth;
     cellRect[17] = cellHeight;

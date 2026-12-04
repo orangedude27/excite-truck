@@ -184,7 +184,7 @@ void fn_80204050(void) {
 
 }
 
-extern int lbl_8055CFF0;
+extern int sScreenWidth;
 extern int lbl_8055CFF4;
 extern float lbl_8055FC88;
 extern float lbl_80563148;
@@ -223,8 +223,8 @@ s32 fn_80204054(Vec *outPos, Vec *outNormal, s16 *context, f32 *m, s32 screenX, 
     register f32 step, dist, minStep, maxDist, mult, tol;
     s32 noHit, flagB, found;
 
-    scale = (f32)(lbl_8055CFF0 / 2) / lbl_8055FC88;
-    dx = (f32)(screenX - lbl_8055CFF0 / 2);
+    scale = (f32)(sScreenWidth / 2) / lbl_8055FC88;
+    dx = (f32)(screenX - sScreenWidth / 2);
     dy = (f32)(screenY - lbl_8055CFF4 / 2);
 
     a = m[6] * scale;

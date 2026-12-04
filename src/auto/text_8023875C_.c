@@ -14,7 +14,7 @@ extern int lbl_8055F0D4;   /* uiFont: UI font fn_8023889C loaded, 0 until then *
 extern float lbl_805636F0; /* uiTextScale: 0.4f, the scale overlay text is drawn at */
 extern float lbl_805636F4;
 extern unsigned char lbl_8055F0D8;
-__declspec(section ".sdata") extern unsigned int lbl_8055CFF0;
+__declspec(section ".sdata") extern unsigned int sScreenWidth;
 __declspec(section ".sdata") extern unsigned int lbl_8055CFF4;
 extern int fn_802328D4(void);
 extern int fn_80230B5C(void *);
@@ -47,12 +47,12 @@ void fn_8023875C(int x, int y, const char *text, int arg3, int arg4)
   {
     goto long_text;
   }
-  halfWidth = ((int) lbl_8055CFF0) / 2;
+  halfWidth = ((int) sScreenWidth) / 2;
   halfHeight = ((int) lbl_8055CFF4) / 2;
   queueTextDraw((int) text, arg3 & 0xFFFFFFFF, arg4, 0, (float) (x - halfWidth), (float) (halfHeight - y), lbl_805636F0);
   return;
   long_text:
-  halfWidth = (int) (((unsigned int) lbl_8055CFF0 >> 31) + lbl_8055CFF0);
+  halfWidth = (int) (((unsigned int) sScreenWidth >> 31) + sScreenWidth);
   halfWidth >>= 1;
   halfHeight = ((int) lbl_8055CFF4) / 2;
   drawTextLine((int) text, lbl_8055F0D4, arg3, arg4, halfWidth, (float) (x - halfWidth), (float) (halfHeight - y), lbl_805636F0, lbl_805636F4, lbl_805636F8);
@@ -102,7 +102,7 @@ void fn_8023895C(void) {
 
     setCameraProjection(1.0f, lbl_80563710, lbl_80563714);
     fn_80230B5C(&viewMatrix[0]);
-    viewMatrix[11] = (float)(-((int)lbl_8055CFF0 / 2)) / lbl_8055FC88;
+    viewMatrix[11] = (float)(-((int)sScreenWidth / 2)) / lbl_8055FC88;
     ((void (*)(void *))DrawList_loadMatrix)(&viewMatrix[0]);
     text_pass_active = 1;
     text_queue_enable(1);
@@ -171,7 +171,7 @@ void fn_80238B44(int x0, int y0, int x1, int y1, int screen) {
     int halfWidth;
     fn_802C8BD0(-1);
     halfHeight = (int)lbl_8055CFF4 / 2;
-    halfWidth = (int)lbl_8055CFF0 / 2;
+    halfWidth = (int)sScreenWidth / 2;
     fn_802C92DC(x0 - halfWidth, halfHeight - y0, x1 - halfWidth, halfHeight - y1, screen);
     DrawList_RestoreNormalMode();
 }

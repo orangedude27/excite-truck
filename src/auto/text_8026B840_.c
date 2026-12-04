@@ -60,7 +60,7 @@ extern f32 lbl_80563DCC;
 extern f32 lbl_8055F4F4;
 extern f32 lbl_8055F4F8;
 extern s32 lbl_8055F4FC;
-extern s32 lbl_8055CFF0;
+extern s32 sScreenWidth;
 extern s32 lbl_8055CFF4;
 extern f32 fn_801EA0E8(f32, f32);
 extern void fn_80127A84(s32 *, s32 *, s32 *);
@@ -194,7 +194,7 @@ void fn_8026B8A0(void) {
         if (a < 0x50) {
             f4 = lbl_80563D98 + (f32)a / lbl_80563DC8;
         } else {
-            s32 lim = lbl_8055CFF0 - 0x50;
+            s32 lim = sScreenWidth - 0x50;
             if (a > lim) {
                 f4 = (f32)(a - lim) / lbl_80563DC8;
             }

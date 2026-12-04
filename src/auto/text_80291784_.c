@@ -282,7 +282,7 @@ extern double sin(double);
 extern double cos(double);
 extern double fn_8002EFB4(float, double);
 extern void fn_802D3BB4(int, float *, float *, float *, unsigned int, float);
-extern int lbl_8055CFF0;
+extern int sScreenWidth;
 extern float lbl_80564494, lbl_805644A4, lbl_805644A8, lbl_805644AC;
 extern double lbl_805644B0;
 extern float lbl_805644B8, lbl_805644BC;
@@ -306,9 +306,9 @@ void fn_80291C7C(void *arg0, int arg1) {
 
     float num, den;
 
-    d = __fabs((double)(pos.x - lbl_80564494 * (float)lbl_8055CFF0));
-    num = (float)d - lbl_805644A4 * (float)lbl_8055CFF0;
-    den = lbl_80564494 * (float)lbl_8055CFF0 - lbl_805644A4 * (float)lbl_8055CFF0;
+    d = __fabs((double)(pos.x - lbl_80564494 * (float)sScreenWidth));
+    num = (float)d - lbl_805644A4 * (float)sScreenWidth;
+    den = lbl_80564494 * (float)sScreenWidth - lbl_805644A4 * (float)sScreenWidth;
     ratio = 0.0f;
     target = num / den;
     pos.z = 1.0f;
@@ -372,7 +372,7 @@ void fn_80291E64(void *arg0) {
     w = *(float *)(ctx + 0x128);
     negd = -(w - *(float *)(ctx + 0x124));
     one = lbl_80564480;
-    k = *(float *)(ctx + 0x13C) / (float)lbl_8055CFF0;
+    k = *(float *)(ctx + 0x13C) / (float)sScreenWidth;
     zero = lbl_80564484;
     step = one / (float)*(int *)(ctx + 0x120);
     s[0] = o[0] + d[0] * negd;
@@ -473,10 +473,10 @@ void fn_802921F4(void) {
 
 #pragma processor 750
 void fn_8029222C(void) {
-    register int *base;
-    register char *p;
-    register int count;
-    register char zero;
+    int *base;
+    char *p;
+    int count;
+    char zero;
     if (lbl_8055F75C == 0) return;
     p = (char *)&lbl_804B3EC0;
     base = (int *)p;

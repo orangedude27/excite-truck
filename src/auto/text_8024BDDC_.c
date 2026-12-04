@@ -28,7 +28,7 @@ extern unsigned short fn_802E46F0(void);
 extern int fn_802E47B8(void);
 extern char lbl_80343E90[];
 extern unsigned short lbl_802FA510[];
-extern int lbl_8055CFF0;
+extern int sScreenWidth;
 extern int lbl_8055CFF4;
 extern float lbl_80563908;
 extern float lbl_8056390C;
@@ -98,7 +98,7 @@ void fn_8024BE04(void) {
         m[4] = one; m[5] = zero; m[6] = zero; m[7] = zero;
         m[8] = one; m[9] = zero; m[10] = zero; m[11] = z;
         DrawList_beginFrame();
-        DrawList_setViewport(0, 0, lbl_8055CFF0, lbl_8055CFF4);
+        DrawList_setViewport(0, 0, sScreenWidth, lbl_8055CFF4);
         fn_802C86E8(0xFF7F7F7F);
         HomeMenu_applySavedFade(3);
         setCameraProjection(lbl_80563914, lbl_80563918, lbl_8056391C);

@@ -40,7 +40,7 @@ extern void fn_802A4D00(void);
 extern void fn_80287978(void);
 extern long lbl_8055EB1C;
 extern void *lbl_8055EB2C;
-extern long lbl_8055CFF0, lbl_8055CFF4;
+extern long sScreenWidth, lbl_8055CFF4;
 extern unsigned char lbl_80487D00[];
 extern void *lbl_80488648[];
 extern float lbl_80562DB4, lbl_80562DD0;
@@ -128,9 +128,10 @@ void fn_801E7984(long arg0) {
     long start;
     unsigned sp8;
     long *p;
+    long *p_b1;
     strings = lbl_80339BA0; base = (char *)lbl_80487CE0;
     fn_801E78D8(arg0);
-    start = KERNEL_GetTimeMs();
+    start = fn_802E2C20();
     fn_8012E81C(strings);
     memcpy(base + 0x100, (void *)arg0, 0x3f8);
     lbl_8055EB12 = 1;
@@ -142,14 +143,14 @@ void fn_801E7984(long arg0) {
     memset(base, 0, 0x10);
     *(long *)(base + 0x10) = 0;
     p[1] = 0; p[2] = 0; p[3] = 0;
-    p = (long *)(base + 0x10);
+    p_b1 = (long *)(base + 0x10);
     fn_801E89FC(); lbl_8055EB10 = 1;
     fn_80127464(); fn_801EA2E8();
     lbl_8055EB3C = fn_8012850C(0xb40, strings + 0x10);
     lbl_8055EB40 = fn_8012850C(0xb40, strings + 0x20);
     lbl_8055EB38 = 0; lbl_8055EB34 = 0; lbl_8055EB08 = 1;
     fn_8001255C(lbl_8055AF18, lbl_80562DA4);
-    Event_ClearAllHandlers(); memset(&sp8, 0, 4); sp8 = *(long *)(arg0 + 0x3e0);
+    fn_801EEFC8(); memset(&sp8, 0, 4); sp8 = *(long *)(arg0 + 0x3e0);
     fn_80127464(); fn_80204BB8(); fn_80203C50(2); fn_801EFF4C(); fn_801EA4C4();
     fn_801AEF28(arg0); fn_80127464(); fn_80176460(arg0 + 0x3e4, arg0, &sp8);
     if ((unsigned char)lbl_8055EB11 == 0) fn_8000D7F0(arg0);
@@ -163,8 +164,8 @@ void fn_801E7984(long arg0) {
     fn_8027AA50(); fn_801FA9AC(); fn_80127464(); fn_801EEE38(); fn_802C6C30(); fn_80127464();
     fn_8001255C(strings + 0x40, lbl_80562DA8); fn_801EA38C(); fn_80127464();
     fn_802023D4(); fn_80127464(); fn_800125D4(strings + 0x4c, 1);
-    fn_8000D878(); fn_802C2C60(1); MRModel_SetMode(0); fn_80203FEC(); fn_80127464();
-    fn_802E30C8(strings + 0x60, KERNEL_GetTimeMs() - start);
+    fn_8000D878(); fn_802C2C60(1); fn_802C8218(0); fn_80203FEC(); fn_80127464();
+    fn_802E30C8(strings + 0x60, fn_802E2C20() - start);
     fn_802ECC18(1); fn_80127464();
 }
 #pragma scheduling on
@@ -566,7 +567,7 @@ extern "C" void fn_801E8148(void) {
                 ((long)lbl_8055EB2C - 1) == 0);
     fn_8001A1F0();
     fn_801EA394();
-    DrawList_setViewport(0, 0, lbl_8055CFF0, lbl_8055CFF4);
+    DrawList_setViewport(0, 0, sScreenWidth, lbl_8055CFF4);
     fn_802CC73C((int)((long)lbl_8055EB2C <= 2));
     playerIndex = 0;
     goto first_check;
@@ -587,7 +588,7 @@ second_check:
     fn_802CC73C(1);
     lbl_8055AF0C = (void *)-1;
     if (fn_801B89F8() == 0 && (long)lbl_8055EB2C > 1) {
-        DrawList_setViewport(0, 0, lbl_8055CFF0, lbl_8055CFF4);
+        DrawList_setViewport(0, 0, sScreenWidth, lbl_8055CFF4);
         fn_801E88B4(&values[3], &values[2], &values[1], &values[0], 1);
         fn_8020625C();
     }
@@ -644,12 +645,12 @@ extern "C" void fn_801E8410(void) {
     extern void fn_801E8148(void);
     extern void fn_801E95DC(void);
     extern void fn_801EA404(void *, long);
-    extern void DrawList_setViewport(long, long, long, long);
-    extern void DrawList_loadMatrix(void *);
+    extern void fn_802C87B4(long, long, long, long);
+    extern void fn_802C8638(void *);
     extern void fn_802C2C64(long);
     extern void fn_80203EC0(void);
-    extern void beginModelBatch(void);
-    extern void submitModelBatch(void);
+    extern void fn_802C7A44(void);
+    extern void fn_802C7A50(void);
     extern void fn_802C7AD4(void);
     extern void fn_801FA618(void);
     extern void fn_802BF508(void);
@@ -660,7 +661,7 @@ extern "C" void fn_801E8410(void) {
     extern void fn_80203EC4(void);
     extern void fn_80287A6C(long);
     extern void *lbl_8055AF0C;
-    extern long lbl_8055CFF0, lbl_8055CFF4, lbl_8055EB34;
+    extern long sScreenWidth, lbl_8055CFF4, lbl_8055EB34;
     extern long *lbl_8055EB3C;
     extern unsigned char lbl_80487D00[];
     extern void *lbl_80488648[];
@@ -680,8 +681,8 @@ extern "C" void fn_801E8410(void) {
         if (*(void * volatile *)&lbl_8055AF0C != 0) return;
         zero = 0;
         a = zero;
-        b = zero;
-        c = lbl_8055CFF0;
+        b = 0;
+        c = sScreenWidth;
         d = lbl_8055CFF4;
         count = (long)(*(void * volatile *)&lbl_8055AF0C);
         count *= 0x38;
@@ -691,16 +692,16 @@ extern "C" void fn_801E8410(void) {
             fn_801E88B4(&a, &b, &c, &d,
                         (long)(*(void * volatile *)&lbl_8055AF0C));
         }
-        DrawList_setViewport(a, b, c, d);
-        DrawList_loadMatrix(base);
+        fn_802C87B4(a, b, c, d);
+        fn_802C8638(base);
         fn_801E8854(-1);
         fn_802C2C64((long)(*(void * volatile *)&lbl_8055AF0C));
         fn_801EA404(base, 0);
     }
     fn_80203EC0();
-    beginModelBatch();
+    fn_802C7A44();
     ((void (*)(void))fn_801E8148)();
-    submitModelBatch();
+    fn_802C7A50();
     fn_802C7AD4();
     fn_801FA618();
     {
@@ -1291,13 +1292,13 @@ extern void fn_801E9DC4(void *);
 extern void fn_801EEEB0(void *, void *);
 extern void fn_801EC750(void *, void *);
 void fn_801E8F10(long arg0) {
-    long *e;
-    volatile struct Ctx68 ctx;
+    register long *e;
     volatile struct Loc78 loc;
+    volatile struct Ctx68 ctx;
     struct Rec78 *p;
     long i;
     volatile long cnt;
-    int res;
+    unsigned long res;
 #define X(n) loc.r.b##n = p->b##n;
 #define Y10 X(10) X(11) X(12) X(13) X(14) X(15) X(16) X(17) X(18) X(19)
 #define Y2 X(20) X(21) X(22) X(23) X(24) X(25) X(26) X(27) X(28) X(29)
@@ -1305,7 +1306,7 @@ void fn_801E8F10(long arg0) {
 #define Y5 X(50) X(51) X(52) X(53) X(54) X(55) X(56) X(57) X(58) X(59)
     fn_8012E81C(lbl_80339BA0 + 0x178);
     fn_8012E81C(lbl_80339BA0 + 0x188);
-    cnt = arg0 + 0x20;
+    cnt = (unsigned)arg0 + 0x20;
     fn_802E30C8(lbl_80339BA0 + 0x194, *(long *)(cnt + 0x3C0));
     p = (struct Rec78 *)cnt;
     for (i = 0; i < *(long *)(cnt + 0x3C0); i++, p++) {
@@ -1319,15 +1320,15 @@ void fn_801E8F10(long arg0) {
         X(1b)
         X(5c) X(5d) X(5e) X(5f) X(60) X(61) X(62) X(63)
         loc.r.a64 = p->a64;
-        loc.r.a68 = p->a68;
         loc.r.a6c = p->a6c;
+        loc.r.a68 = p->a68;
         loc.r.c70 = p->c70;
         loc.r.a74 = p->a74;
         X(44) X(45) X(46) X(47) X(48) X(49) X(4a) X(4b) X(4c) X(4d) X(4e) X(4f) Y5
-        loc.idx = i;
+        loc.idx = (int)i;
         e = (long *)fn_801E8EA4(loc.r.tag);
-        ctx.w0 = e[0];
         ctx.w1 = e[2];
+        ctx.w0 = e[0];
         memset((void *)ctx.pad, 0, 0x50);
         fn_801E9DC4((char *)&ctx + 0x58);
         if (p->tag == 0x53) {

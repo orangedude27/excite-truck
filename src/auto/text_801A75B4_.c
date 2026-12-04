@@ -28,7 +28,7 @@ typedef struct Rec2_801A7A5C {
 } Rec2_801A7A5C;
 typedef struct Tail_801A7A5C { float x, y; unsigned char a, b, c; } Tail_801A7A5C;
 extern unsigned char lbl_80435370[]; /* pointer state: f32 x @0, f32 y @4, button bits @8..10 */
-extern int lbl_8055CFF0; /* screen width (640) */
+extern int sScreenWidth; /* screen width (640) */
 extern int lbl_8055CFF4; /* screen height (480) */
 extern double lbl_80562450;
 extern void fn_80127A84(int *, int *, unsigned int *); /* read pointer x/y and button mask */
@@ -185,7 +185,7 @@ void fn_801A7844(int resetControllers) {
         } while (controllerIndex < 4);
     }
     fn_80127A84(&pointerX, &pointerY, &buttons);
-    *(float *)&lbl_80435370[0] = (float)(pointerX - (int)lbl_8055CFF0 / 2) / (float)((int)lbl_8055CFF0 / 2);
+    *(float *)&lbl_80435370[0] = (float)(pointerX - (int)sScreenWidth / 2) / (float)((int)sScreenWidth / 2);
     *(float *)&lbl_80435370[4] = (float)(pointerY - (int)lbl_8055CFF4 / 2) / (float)((int)lbl_8055CFF4 / 2);
     lbl_80435370[8] = buttons & 1;
     lbl_80435370[9] = (buttons >> 1) & 1;
@@ -345,146 +345,154 @@ static inline void copy_recs_801A7A5C(Rec_801A7A5C *src, Rec_801A7A5C *dst, char
         vv->c = u->c;
     }
 }
-void fn_801A7A5C(void) {
-    char *base = (char *)lbl_80435050;
-    Tail_801A7A5C *tail = (Tail_801A7A5C *)(base + 0x320);
-    float zero = 0.0f;
+void fn_801A7A5C(void)
+{
+  char *base = (char *) lbl_80435050;
+  register Tail_801A7A5C *tail = (Tail_801A7A5C *) (base + 0x320);
+  float zero = 0.0f;
+  Rec_801A7A5C *src;
+  Rec_801A7A5C *dst;
+  int i;
+  float fb;
+  unsigned char ba;
+  float fa;
+  unsigned char bb;
+  int wa;
+  int wb;
+  tail->x = zero;
+  tail->y = zero;
+  tail->c = 0;
+  tail->b = 0;
+  tail->a = 0;
+  fn_801A7844(1);
+  fn_801A7844(1);
+  src = (Rec_801A7A5C *) base;
+  dst = src + 4;
+  for (i = 0; i < 4; i++)
+  {
+    float temp;
+    temp = src->f[0];
+    fb = src->f[1];
+    fa = temp;
+    dst->f[0] = fa;
+    fa = src->f[2];
+    dst->f[1] = fb;
+    fb = src->f[3];
+    dst->f[2] = fa;
+    fa = src->f[4];
+    dst->f[3] = fb;
+    fb = src->f[5];
+    dst->f[4] = fa;
+    fa = src->f[6];
+    dst->f[5] = fb;
+    fb = src->f[7];
+    dst->f[6] = fa;
+    ba = src->b[0];
+    dst->f[7] = fb;
+    bb = src->b[1];
+    dst->b[0] = ba;
+    ba = src->b[2];
+    dst->b[1] = bb;
+    bb = src->b[3];
+    dst->b[2] = ba;
+    ba = src->b[4];
+    dst->b[3] = bb;
+    bb = src->b[5];
+    dst->b[4] = ba;
+    ba = src->b[6];
+    dst->b[5] = bb;
+    bb = src->b[7];
+    dst->b[6] = ba;
+    ba = src->b[8];
+    dst->b[7] = bb;
+    bb = src->b[9];
+    dst->b[8] = ba;
+    ba = src->b[10];
+    dst->b[9] = bb;
+    bb = src->b[11];
+    dst->b[10] = ba;
+    ba = src->b[12];
+    dst->b[11] = bb;
+    bb = src->b[13];
+    dst->b[12] = ba;
+    ba = src->b[14];
+    dst->b[13] = bb;
+    bb = src->b[15];
+    dst->b[14] = ba;
+    ba = src->b[16];
+    dst->b[15] = bb;
+    bb = src->b[17];
+    dst->b[16] = ba;
+    ba = src->b[18];
+    dst->b[17] = bb;
+    bb = src->b[19];
+    dst->b[18] = ba;
+    ba = src->b[20];
+    dst->b[19] = bb;
+    bb = src->b[21];
+    dst->b[20] = ba;
+    ba = src->b[22];
+    dst->b[21] = bb;
+    bb = src->b[23];
+    dst->b[22] = ba;
+    ba = src->b[24];
+    dst->b[23] = bb;
+    bb = src->b[25];
+    dst->b[24] = ba;
+    ba = src->b[26];
+    dst->b[25] = bb;
+    bb = src->b[27];
+    dst->b[26] = ba;
+    ba = src->b[28];
+    dst->b[27] = bb;
+    bb = src->b[29];
+    dst->b[28] = ba;
+    ba = src->b[30];
+    dst->b[29] = bb;
+    bb = src->b[31];
+    dst->b[30] = ba;
+    wa = src->w[0];
+    dst->b[31] = bb;
+    wb = src->w[1];
+    dst->w[0] = wa;
+    wa = src->w[2];
+    dst->w[1] = wb;
+    wb = src->w[3];
+    dst->w[2] = wa;
+    wa = src->w[4];
+    dst->w[3] = wb;
+    wb = src->w[5];
+    dst->w[4] = wa;
+    wa = src->w[6];
+    dst->w[5] = wb;
+    wb = src->w[7];
+    dst->w[6] = wa;
+    ba = src->c;
+    src++;
+    dst->w[7] = wb;
+    dst->c = ba;
+    dst++;
+  }
 
-
-    Rec_801A7A5C *src;
-    Rec_801A7A5C *dst;
-    int i;
-    float fa, fb;
-    unsigned char ba, bb;
-    int wa, wb;
-
-    *(float *)(base + 0x320) = zero;
-    tail->y = zero;
-    tail->c = 0;
-    tail->b = 0;
-    tail->a = 0;
-    fn_801A7844(1);
-    fn_801A7844(1);
-    src = (Rec_801A7A5C *)base;
-    dst = src + 4;
-    for (i = 0; i < 4; i++) {
-        fb = src->f[1];
-        fa = src->f[0];
-        dst->f[0] = fa;
-        fa = src->f[2];
-        dst->f[1] = fb;
-        fb = src->f[3];
-        dst->f[2] = fa;
-        fa = src->f[4];
-        dst->f[3] = fb;
-        fb = src->f[5];
-        dst->f[4] = fa;
-        fa = src->f[6];
-        dst->f[5] = fb;
-        fb = src->f[7];
-        dst->f[6] = fa;
-        ba = src->b[0];
-        dst->f[7] = fb;
-        bb = src->b[1];
-        dst->b[0] = ba;
-        ba = src->b[2];
-        dst->b[1] = bb;
-        bb = src->b[3];
-        dst->b[2] = ba;
-        ba = src->b[4];
-        dst->b[3] = bb;
-        bb = src->b[5];
-        dst->b[4] = ba;
-        ba = src->b[6];
-        dst->b[5] = bb;
-        bb = src->b[7];
-        dst->b[6] = ba;
-        ba = src->b[8];
-        dst->b[7] = bb;
-        bb = src->b[9];
-        dst->b[8] = ba;
-        ba = src->b[10];
-        dst->b[9] = bb;
-        bb = src->b[11];
-        dst->b[10] = ba;
-        ba = src->b[12];
-        dst->b[11] = bb;
-        bb = src->b[13];
-        dst->b[12] = ba;
-        ba = src->b[14];
-        dst->b[13] = bb;
-        bb = src->b[15];
-        dst->b[14] = ba;
-        ba = src->b[16];
-        dst->b[15] = bb;
-        bb = src->b[17];
-        dst->b[16] = ba;
-        ba = src->b[18];
-        dst->b[17] = bb;
-        bb = src->b[19];
-        dst->b[18] = ba;
-        ba = src->b[20];
-        dst->b[19] = bb;
-        bb = src->b[21];
-        dst->b[20] = ba;
-        ba = src->b[22];
-        dst->b[21] = bb;
-        bb = src->b[23];
-        dst->b[22] = ba;
-        ba = src->b[24];
-        dst->b[23] = bb;
-        bb = src->b[25];
-        dst->b[24] = ba;
-        ba = src->b[26];
-        dst->b[25] = bb;
-        bb = src->b[27];
-        dst->b[26] = ba;
-        ba = src->b[28];
-        dst->b[27] = bb;
-        bb = src->b[29];
-        dst->b[28] = ba;
-        ba = src->b[30];
-        dst->b[29] = bb;
-        bb = src->b[31];
-        dst->b[30] = ba;
-        wa = src->w[0];
-        dst->b[31] = bb;
-        wb = src->w[1];
-        dst->w[0] = wa;
-        wa = src->w[2];
-        dst->w[1] = wb;
-        wb = src->w[3];
-        dst->w[2] = wa;
-        wa = src->w[4];
-        dst->w[3] = wb;
-        wb = src->w[5];
-        dst->w[4] = wa;
-        wa = src->w[6];
-        dst->w[5] = wb;
-        wb = src->w[7];
-        dst->w[6] = wa;
-        ba = src->c;
-        src++;
-        dst->w[7] = wb;
-        dst->c = ba;
-        dst++;
-    }
-    {
-        Tail_801A7A5C *u = (Tail_801A7A5C *)(base + 0x320);
-        Tail_801A7A5C *vv = (Tail_801A7A5C *)(base + 0x32C);
-        unsigned char c, b, a;
-        float y, x;
-        x = u->x;
-        y = u->y;
-        a = u->a;
-        b = u->b;
-        c = u->c;
-        vv->x = x;
-        vv->y = y;
-        vv->a = a;
-        vv->b = b;
-        vv->c = c;
-    }
+  {
+    register Tail_801A7A5C *u = (Tail_801A7A5C *) (base + 0x320);
+    register Tail_801A7A5C *vv = (Tail_801A7A5C *) (base + 0x32C);
+    unsigned char c;
+    unsigned char b;
+    unsigned char a;
+    float y;
+    float x;
+    x = u->x;
+    y = u->y;
+    a = u->a;
+    b = u->b;
+    c = u->c;
+    vv->x = x;
+    vv->y = y;
+    vv->a = a;
+    vv->b = b;
+    vv->c = c;
+  }
 }
 
 #pragma push
@@ -1295,17 +1303,15 @@ int fn_801A902C(void) {
     return INPUT_BINDING_MAX_INDEX;
 }
 
+#pragma cplusplus on
 void fn_801A9050(void *arg0, int arg1) {
     volatile int zeros[8];
     const char **table = (const char **)lbl_802F9588;
-    register int zero = 0;
-    register int index = arg1 * 8;
-    const char *name = *(const char **)((char *)table + index);
-    zeros[0] = zero; zeros[1] = zero; zeros[2] = zero; zeros[3] = zero;
-    zeros[4] = zero; zeros[5] = zero; zeros[6] = zero; zeros[7] = zero;
+    const char *name = *(const char **)((char *)table + arg1 * 8);
+    zeros[0] = 0; zeros[1] = 0; zeros[2] = 0; zeros[3] = 0;
+    zeros[4] = 0; zeros[5] = 0; zeros[6] = 0; zeros[7] = 0;
     ((void (*)(void *, const char *, int *))fn_801A9110)(arg0, name, (int *)zeros);
 }
-
 /* Copies the display name of the input binding matching keySpec into outName, truncating to maxLen and always NUL-terminating. */
 void fn_801A90A4(char *outName, int maxLen, const char *keySpec) {
     const InputBinding *entry = (const InputBinding *)fn_801A9234(keySpec);

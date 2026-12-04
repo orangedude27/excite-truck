@@ -740,7 +740,7 @@ extern void fn_802D03F4(float *, float);
 extern void fn_802D0610(int);
 extern void fn_802D9230(void);
 extern void fn_802D92B8(void);
-extern unsigned int lbl_8055CFF0;
+extern unsigned int sScreenWidth;
 extern unsigned int lbl_8055CFF4;
 extern unsigned short lbl_8055FD0A;
 extern char lbl_8055FD25;
@@ -814,7 +814,7 @@ void fn_802CF850(void) {
     extern int VISetNextFrameBuffer(void *);
     extern int VIFlush(void);
     extern int VIWaitForRetrace(void);
-    extern unsigned int lbl_8055CFF0;
+    extern unsigned int sScreenWidth;
     extern unsigned int lbl_8055CFF4;
     extern unsigned short lbl_8055FD0A;
     extern char lbl_8055FD25;
@@ -888,7 +888,7 @@ void fn_802CF850(void) {
     spC[1] = lbl_80564F90;
     spC[2] = lbl_80564F88;
     fn_802D01B0(spC, lbl_80564F8C);
-    fn_802D01E0(0, 0, lbl_8055CFF0, lbl_8055CFF4);
+    fn_802D01E0(0, 0, sScreenWidth, lbl_8055CFF4);
     fn_802D0368(lbl_80564F94, lbl_80564F98, lbl_80564F9C, lbl_80564F8C);
 
     sp18[0] = lbl_80564F8C; sp18[1] = lbl_80564F88; sp18[2] = lbl_80564F88; sp18[3] = lbl_80564F88;
@@ -3148,24 +3148,20 @@ void* gxGetSceneTexObj(void) {
 
 #pragma scheduling on
 #pragma dont_inline on
-void fn_802D3144(void)
-{
-  if (!(lbl_8055FD86 == lbl_8055FD08))
-  {
-    int lowMapped;
-    int high;
-    int low;
-    high = lbl_8055FD86 >> 8;
-    low = lbl_8055FD86 & 0xFF;
-    lowMapped = gxRemapBlendFactor(low);
-    GXSetBlendMode(1, gxRemapBlendFactor(high), lowMapped, 5);
-  }
-  else
-  {
-    GXSetBlendMode(0, 0, 0, 5);
-  }
-  lbl_8055FD88 = lbl_8055FD86;
-  gRenderRequest[0] = 1;
+void fn_802D3144(void) {
+    if ((unsigned int)lbl_8055FD86 == (unsigned int)lbl_8055FD08) {
+        GXSetBlendMode(0, 0, 0, 5);
+    } else {
+        int lowMapped;
+        int high;
+        int low;
+        high = lbl_8055FD86 >> 8;
+        low = lbl_8055FD86 & 0xFF;
+        lowMapped = gxRemapBlendFactor(low);
+        GXSetBlendMode(1, gxRemapBlendFactor(high), lowMapped, 5);
+    }
+    lbl_8055FD88 = lbl_8055FD86;
+    gRenderRequest[0] = 1;
 }
 int fn_802D31D8(void)
 {
@@ -3566,15 +3562,15 @@ extern void GXLoadTexMtxImm(void *, unsigned int, unsigned char);
     GXLoadTexMtxImm(mtx, texMtxIndex * 3 + GX_TEXMTX0, GX_MTX_2x4);
 }
 
-#pragma opt_propagation on
+#pragma push
+#pragma processor 604
 void fn_802D3DAC(void) {
     int id;
 
     if ((lbl_8055FDD0 & 0x3F) == 0) {
         OSReport(lbl_8034C204);
     }
-    id = lbl_8055FDD0;
-    lbl_8055FDD0 = id + 1;
+    id = lbl_8055FDD0++;
     GXInitVtxDescList(id);
     GXDisableBreakPt();
 }

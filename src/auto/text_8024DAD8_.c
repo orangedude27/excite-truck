@@ -1978,16 +1978,16 @@ extern "C" void fn_801345D8(void *, s32, void *, ...);
     }
 }
 
-extern s32 lbl_8055CFF0;
+extern s32 sScreenWidth;
 extern u32 lbl_8055CFF4;
 extern const f32 lbl_80563964, lbl_80563980, lbl_8056398C, lbl_80563990, lbl_80563994, lbl_80563998, lbl_8056399C, lbl_805639A0, lbl_805639A4, lbl_805639A8, lbl_805639AC, lbl_805639B0, lbl_805639B4, lbl_805639B8, lbl_805639BC;
 extern void drawTexturedQuad(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern "C" s32 lbl_8055CFF0;
+extern "C" s32 sScreenWidth;
 extern "C" u32 lbl_8055CFF4;
 extern "C" const f32 lbl_80563964, lbl_80563980, lbl_8056398C, lbl_80563990, lbl_80563994, lbl_80563998, lbl_8056399C, lbl_805639A0, lbl_805639A4, lbl_805639A8, lbl_805639AC, lbl_805639B0, lbl_805639B4, lbl_805639B8, lbl_805639BC;
 extern "C" double __fabs(double);
 extern "C" void fn_80251B04(void *arg0) {
-    extern s32 lbl_8055CFF0;
+    extern s32 sScreenWidth;
     extern u32 lbl_8055CFF4;
     extern f32 lbl_80563960;
     extern const f32 lbl_80563964, lbl_80563980, lbl_8056398C, lbl_80563990, lbl_80563994, lbl_80563998, lbl_8056399C, lbl_805639A0, lbl_805639A4, lbl_805639A8, lbl_805639AC, lbl_805639B0, lbl_805639B4, lbl_805639B8, lbl_805639BC;
@@ -1998,7 +1998,7 @@ extern "C" void fn_80251B04(void *arg0) {
     s32 off, i;
 
     temp_f10 = (f32)((s32)lbl_8055CFF4 / 2);
-    temp_f3 = (lbl_80563990 * (f32)lbl_8055CFF0) / lbl_80563994;
+    temp_f3 = (lbl_80563990 * (f32)sScreenWidth) / lbl_80563994;
     f27 = temp_f10 - lbl_8056398C;
     drawTexturedQuad(*(s32 *)((char *)arg0 + 0x20), -1, lbl_8055CFF4,
                 lbl_80563998 * temp_f3, lbl_8056399C, temp_f3, lbl_805639A0,
@@ -2108,9 +2108,9 @@ extern "C" void fn_80251D7C(void *arg0) {
         virtual void t20(); virtual void t21();
         virtual void fill(s32, void *, void *);
     };
+    extern void fn_80255920(void *, s32);
     extern f32 fn_80214D48(void);
     extern void fn_80214AF0(s32);
-    extern void fn_80255920(void *, s32);
     extern s32 fn_8025590C(void *);
     extern void fn_80236954(void *);
     extern double __fabs(double);
@@ -2118,7 +2118,7 @@ extern "C" void fn_80251D7C(void *arg0) {
     extern const f32 lbl_80563970;
     extern unsigned char lbl_803446D4[], lbl_803446E0[], lbl_803446FC[], lbl_80344714[];
     s32 idx;
-    void *save31;
+    u8 *fillDst;
     void *objData;
     s32 copy_a;
     s32 copy_b;
@@ -2126,13 +2126,13 @@ extern "C" void fn_80251D7C(void *arg0) {
     u8 *entryPtr;
     u8 *dstPtr;
     u8 *copyDst;
-    u8 *fillDst;
+    void *save31;
     u8 *tablePtr;
     s32 n;
-    u8 *srcA;
+    u8 *srcB;
     u8 *dstA;
     s32 tempA;
-    u8 *srcB;
+    u8 *srcA;
     u8 *dstB;
     s32 tempB;
     u8 *srcC;
@@ -2140,14 +2140,14 @@ extern "C" void fn_80251D7C(void *arg0) {
     s32 tempC;
     u8 *srcD;
     u8 *dstD;
-    s32 tempD;
+    register s32 tempD;
     u8 *srcE;
-    u8 *dstE;
     s32 tempE;
+    u8 *dstE;
     u8 *srcF;
     u8 *dstF;
     s32 tempF;
-    u8 *srcG;
+    register u8 *srcG;
     u8 *dstG;
     s32 tempG;
     idx = M2C_FIELD(arg0, s32, 0x18C);
@@ -2179,7 +2179,7 @@ copy1_end: ;
                 n = 0x40;
                 goto copy2_body;
 copy2_cnt:
-                n--;
+                n -= 1;
                 if (n > 0) goto copy2_body;
                 M2C_FIELD(dstB, s8, -1) = 0;
                 goto copy2_end;
@@ -2195,7 +2195,7 @@ copy2_end: ;
                     goto copy3_body;
 copy3_cnt:
                     n--;
-                    if (n > 0) goto copy3_body;
+                    if (0 < n) goto copy3_body;
                     M2C_FIELD(dstC, s8, -1) = 0;
                     goto copy3_end;
 copy3_body:
@@ -2211,7 +2211,7 @@ copy3_end: ;
                     goto copy4_body;
 copy4_cnt:
                     n--;
-                    if (n > 0) goto copy4_body;
+                    if (0 < n) goto copy4_body;
                     M2C_FIELD(dstD, s8, -1) = 0;
                     goto copy4_end;
 copy4_body:
@@ -2221,7 +2221,7 @@ copy4_body:
 copy4_end: ;
                     {
                         void *p = M2C_FIELD(arg0, void *, 0x1C);
-                        if (p != 0) {
+                        if (p) {
                             fn_80255918(M2C_FIELD(arg0, void *, 0x20), *(s32*)p);
                         } else {
                             fn_80255918(M2C_FIELD(arg0, void *, 0x20), M2C_FIELD((u8*)save31 + (M2C_FIELD(save31, s32, 0x94) * 4), s32, 0x64));
@@ -2331,7 +2331,7 @@ copy7_end: ;
             dstPtr += 0x64;
             fillDst += 8;
             tablePtr += 0x28;
-        } while (loopCnt < 5);
+        } while (5 > loopCnt);
     } else {
         memset(save31, 0, 0x2C);
         M2C_FIELD(save31, s8, 0xF4) = 0;
