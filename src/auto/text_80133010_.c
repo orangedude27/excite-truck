@@ -135,11 +135,11 @@ extern void *memmove(void *, const void *, unsigned int);
 #pragma scheduling invalid_target
 void fn_80133024(void) {
     /* Initialize the options table, load default options, and register save/load callbacks. */
-    void *optionsTable;
+    void *newTable;
     lbl_8055E078 = 1;
-    optionsTable = operatorNew(0x6D68, lbl_8032B880);
-    lbl_8055E07C = (int)optionsTable;
-    *(int *)((char *)optionsTable + 4) = 0;
+    newTable = operatorNew(0x6D68, lbl_8032B880);
+    lbl_8055E07C = (int)newTable;
+    *(int *)((char *)newTable + 4) = 0;
     lbl_8055E080 = 0;
     lbl_8042F718[1] = 0;
     lbl_8042F718[3] = 0;
@@ -718,7 +718,7 @@ int fn_80133F3C(int arg0) {
     int offset;
     goto check;
 loop:
-    offset = 0x38 * i;
+    offset = i * 0x38;
     if (arg0 == *(int *)((char *)p + offset + 0xC)) {
         p[1] = p[1] - 1;
         p = (int *)lbl_8055E07C;
