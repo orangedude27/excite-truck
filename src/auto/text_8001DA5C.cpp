@@ -707,6 +707,8 @@ extern "C" char lbl_80558D24[];
 __declspec(section ".sdata") extern char lbl_80558D14[];
 __declspec(section ".sdata") extern char lbl_80558D1C[];
 __declspec(section ".sdata") extern char lbl_80558D24[];
+#pragma push
+#pragma dont_inline off
 /* The four lap-title fade thresholds (seconds) at lbl_802ED840. */
 struct LapTitleThresholds {
     f32 time[4];
