@@ -620,7 +620,7 @@ void fn_80117330(void *arg0) {
     }
 }
 
-void fn_80117380(void *arg0, s32 arg1) {
+void BinkMgr_SeekToFrame(void *arg0, s32 arg1) {
     s32 index;
     s32 now;
     s32 *entryOffsets;
@@ -1142,7 +1142,7 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
             *(s32 *)((u8 *)allocated + 0x270) = 0x7D0;
         }
         *(s32 *)((u8 *)allocated + 0x28C) = 1;
-        fn_80117380(allocated, 1);
+        BinkMgr_SeekToFrame(allocated, 1);
         *(s32 *)((u8 *)allocated + 0x2A0) =
             binkGetTimeMs() - *(s32 *)((u8 *)allocated + 0x2A0);
         *(u32 *)(*(u32 **)((u8 *)allocated + 0x2F0) + 0x6C / 4) = 0x10000;
@@ -1536,7 +1536,7 @@ extern s32 BinkMgr_SetStreamsPlaying(void*, s32);
             BinkMgr_RefillStreams(bink);              /* refill every stream's output buffer */
         binkAddPlayTime(bink, binkGetTimeMs());   /* fold this frame's time into the total */
         bufferedFrames = *(u32*)((u8*)bink + 0x0C);
-        fn_80117380(bink, (bufferedFrames < *(u32*)((u8*)bink + 0x08)) ? (s32)(bufferedFrames + 1) : 1);
+        BinkMgr_SeekToFrame(bink, (bufferedFrames < *(u32*)((u8*)bink + 0x08)) ? (s32)(bufferedFrames + 1) : 1);
         *inCallback = 0;
     }
 }
@@ -7198,7 +7198,7 @@ void fn_801233F8(s32 arg0, volatile f32 *input, f32 *arg2)
   s32 temp_r8_3;
   s32 temp_r8_5;
   s32 temp_r9;
-  s32 temp_r9_2;
+  u8 temp_r9_2;
   s32 temp_r9_4;
   s32 temp_r10;
   s32 temp_r10_2;
@@ -7206,10 +7206,8 @@ void fn_801233F8(s32 arg0, volatile f32 *input, f32 *arg2)
   s32 temp_r10_5;
   s32 temp_r11;
   s32 temp_r11_2;
-  s32 temp_r12;
   s32 temp_r28;
   s32 temp_r29;
-  s32 temp_r31;
   register s32 var_r3;
   register u32 var_ctr;
   u8 *var_r30;
@@ -7224,34 +7222,35 @@ void fn_801233F8(s32 arg0, volatile f32 *input, f32 *arg2)
   s32 temp_r0_4;
   s32 temp_r11f;
   s32 temp_r3f;
-  s32 temp_r12f;
   s32 temp_r7p;
+  s32 temp;
   temp_r0_4 = (temp_r7 = arg0 >> 3) - 1;
   temp_r10 = arg0 & 0xFFFFFFF8;
-  temp_r6 = temp_r7 * 2;
+  temp_r4 = temp_r7 * 2;
+  temp_r6 = temp_r4;
   temp_r4 = temp_r7 * 4;
-  temp_r31 = (arg0 * 2) & 0xFFFFFFF0;
-  temp_r11 = temp_r4 + temp_r6;
-  temp_r9 = temp_r11 + 1;
-  temp_r8 = temp_r4 + 1;
+  temp = (arg0 * 2) & 0xFFFFFFF0;
+  temp_r0_2 = temp_r4 + temp_r6;
+  temp_r9 = temp_r0_2 + 1;
+  temp_r0 = temp_r4 + 1;
   temp_r3 = temp_r6 + 1;
-  temp_r12 = temp_r8 * 4;
-  temp_r11 = temp_r11 * 4;
-  temp_r8 = temp_r3 * 4;
+  temp_r4 = temp_r0 * 4;
+  temp_r0_2 = temp_r0_2 * 4;
+  temp_r0 = temp_r3 * 4;
   temp_r9 = temp_r9 * 4;
   var_ctr = ((u32) temp_r0_4) >> 1;
   temp_f1 = arg1[0];
   var_r30 = ((u8 *) arg1) + 8;
-  temp_f0 = *((f32 *) (((u8 *) ((f32 *) input)) + temp_r31));
+  temp_f0 = *((f32 *) (((u8 *) ((f32 *) input)) + temp));
   var_r3 = 2;
   temp_f5 = arg1[1];
-  temp_f4 = *((f32 *) (((u8 *) arg1) + temp_r12));
+  temp_f4 = *((f32 *) (((u8 *) arg1) + temp_r4));
   temp_f6 = temp_f1 + temp_f0;
   temp_f8 = temp_f1 - temp_f0;
   temp_f3 = *((f32 *) (((u8 *) ((f32 *) input)) + temp_r10));
-  temp_f2 = *((f32 *) (((u8 *) ((f32 *) input)) + temp_r11));
+  temp_f2 = *((f32 *) (((u8 *) ((f32 *) input)) + temp_r0_2));
   temp_f7 = temp_f5 + temp_f4;
-  temp_f1_2 = *((f32 *) (((u8 *) ((f32 *) input)) + temp_r8));
+  temp_f1_2 = *((f32 *) (((u8 *) ((f32 *) input)) + temp_r0));
   temp_f0_2 = *((f32 *) (((u8 *) ((f32 *) input)) + temp_r9));
   temp_f5_2 = temp_f5 - temp_f4;
   temp_f9 = temp_f3 + temp_f2;
@@ -7269,40 +7268,49 @@ void fn_801233F8(s32 arg0, volatile f32 *input, f32 *arg2)
   temp_f1_4 = temp_f8 + temp_f11;
   *((f32 *) (((u8 *) arg1) + temp_r10)) = temp_f0_3;
   temp_f0_2 = temp_f5_2 - temp_f10;
-  *((f32 *) (((u8 *) arg1) + temp_r8)) = temp_f4_3;
-  *((f32 *) (((u8 *) arg1) + temp_r31)) = temp_f3_2;
-  *((f32 *) (((u8 *) arg1) + temp_r12)) = temp_f2_3;
-  *((f32 *) (((u8 *) arg1) + temp_r11)) = temp_f1_4;
+  *((f32 *) (((u8 *) arg1) + temp_r0)) = temp_f4_3;
+  *((f32 *) (((u8 *) arg1) + temp)) = temp_f3_2;
+  *((f32 *) (((u8 *) arg1) + temp_r4)) = temp_f2_3;
+  *((f32 *) (((u8 *) arg1) + temp_r0_2)) = temp_f1_4;
   *((f32 *) (((u8 *) arg1) + temp_r9)) = temp_f0_2;
   temp_f0 = arg2[1];
   var_r5 = (u8 *) arg2;
   if (temp_r7 > 2)
   {
+    f32 temp_f6_6_a1;
+    f32 temp_f5_6_a1;
+    f32 temp_f4_6_a1;
+    f32 temp_f3_2_a1;
+    f32 temp_f2_3_a1;
+    f32 temp_f2_2_a1;
+    f32 temp_f1_6_a1;
+    f32 temp_f1_3_a1;
     do
     {
       temp_r10_2 = var_r3 + temp_r6;
       temp_r28 = temp_r6 - var_r3;
       temp_r0 = temp_r10_2 + temp_r6;
-      temp_f3_2 = *((f32 *) var_r30);
+      temp_f3_2_a1 = *((f32 *) var_r30);
       temp_f6_2 = *((f32 *) (var_r30 + 4));
       temp_r11_3 = temp_r0 * 4;
       temp_r31_2 = temp_r10_2 * 4;
-      temp_r12_2 = (temp_r0 + temp_r6) * 4;
+      temp_r0_3 = temp_r0 + temp_r6;
+      temp_r12_2 = temp_r0_3 * 4;
       temp_f1_5 = *((f32 *) (((u8 *) arg1) + temp_r11_3));
       temp_f5_3 = *((f32 *) (((u8 *) arg1) + temp_r31_2));
       temp_r29 = temp_r28 + temp_r6;
-      temp_f2_2 = *((f32 *) (((u8 *) arg1) + temp_r12_2));
-      temp_f8_2 = temp_f3_2 + temp_f1_5;
-      temp_f11_2 = temp_f3_2 - temp_f1_5;
-      temp_f1_6 = *((f32 *) ((((u8 *) arg1) + temp_r11_3) + 4));
-      temp_f31 = temp_f5_3 + temp_f2_2;
+      temp_f2_2_a1 = *((f32 *) (((u8 *) arg1) + temp_r12_2));
+      temp_f8_2 = temp_f3_2_a1 + temp_f1_5;
+      temp_f11_2 = temp_f3_2_a1 - temp_f1_5;
+      temp_f1_6_a1 = *((f32 *) ((((u8 *) arg1) + temp_r11_3) + 4));
+      temp_f31 = temp_f5_3 + temp_f2_2_a1;
       temp_f4_4 = *((f32 *) ((((u8 *) arg1) + temp_r31_2) + 4));
-      temp_f12 = temp_f5_3 - temp_f2_2;
+      temp_f12 = temp_f5_3 - temp_f2_2_a1;
       temp_f3_3 = *((f32 *) ((((u8 *) arg1) + temp_r12_2) + 4));
-      temp_f9_2 = temp_f6_2 + temp_f1_6;
-      temp_f2_3 = *((f32 *) (var_r5 + 0x14));
-      temp_f6_3 = temp_f6_2 - temp_f1_6;
-      temp_f1_3 = *((f32 *) (var_r5 + 0x10));
+      temp_f9_2 = temp_f6_2 + temp_f1_6_a1;
+      temp_f2_3_a1 = *((f32 *) (var_r5 + 0x14));
+      temp_f6_3 = temp_f6_2 - temp_f1_6_a1;
+      temp_f1_3_a1 = *((f32 *) (var_r5 + 0x10));
       temp_f30 = temp_f4_4 + temp_f3_3;
       temp_r8_2 = temp_r29 + temp_r6;
       temp_f4_5 = temp_f4_4 - temp_f3_3;
@@ -7320,16 +7328,16 @@ void fn_801233F8(s32 arg0, volatile f32 *input, f32 *arg2)
       temp_f6_4 = temp_f9_2 + temp_f30;
       *((f32 *) (var_r30 + 4)) = temp_f6_4;
       temp_f11_3 = temp_f11_2 + temp_f4_5;
-      temp_f4_6 = -(*((f32 *) (var_r5 + 0x1C)));
+      temp_f4_6_a1 = -(*((f32 *) (var_r5 + 0x1C)));
       temp_r29_2 = temp_r0_3;
       *((f32 *) (((u8 *) arg1) + temp_r31_2)) = temp_f8_2 - temp_f31;
-      temp_f8_3 = temp_f1_3 * temp_f10_2;
+      temp_f8_3 = temp_f1_3_a1 * temp_f10_2;
       var_r5 += 0x10;
       *((f32 *) ((((u8 *) arg1) + temp_r31_2) + 4)) = temp_f9_2 - temp_f30;
-      *((f32 *) (((u8 *) arg1) + temp_r11_3)) = temp_f8_3 - (temp_f2_3 * temp_f13);
-      *((f32 *) ((((u8 *) arg1) + temp_r11_3) + 4)) = (temp_f1_3 * temp_f13) + (temp_f2_3 * temp_f10_2);
-      *((f32 *) (((u8 *) arg1) + temp_r12_2)) = (temp_f3_4 * temp_f11_3) + (temp_f4_6 * temp_f12_2);
-      *((f32 *) ((((u8 *) arg1) + temp_r12_2) + 4)) = (temp_f3_4 * temp_f12_2) - (temp_f4_6 * temp_f11_3);
+      *((f32 *) (((u8 *) arg1) + temp_r11_3)) = temp_f8_3 - (temp_f2_3_a1 * temp_f13);
+      *((f32 *) ((((u8 *) arg1) + temp_r11_3) + 4)) = (temp_f1_3_a1 * temp_f13) + (temp_f2_3_a1 * temp_f10_2);
+      *((f32 *) (((u8 *) arg1) + temp_r12_2)) = (temp_f3_4 * temp_f11_3) + (temp_f4_6_a1 * temp_f12_2);
+      *((f32 *) ((((u8 *) arg1) + temp_r12_2) + 4)) = (temp_f3_4 * temp_f12_2) - (temp_f4_6_a1 * temp_f11_3);
       temp_f9_3 = *((f32 *) (((u8 *) arg1) + temp_r9_2));
       temp_r9_3 = temp_r9_2;
       temp_f5_5 = *((f32 *) (((u8 *) arg1) + temp_r10_3));
@@ -7339,30 +7347,30 @@ void fn_801233F8(s32 arg0, volatile f32 *input, f32 *arg2)
       temp_f10_3 = temp_f9_3 + temp_f5_5;
       temp_f9_4 = temp_f9_3 - temp_f5_5;
       temp_f6_5 = *((f32 *) (((u8 *) arg1) + temp_r0_3));
-      temp_f5_6 = *((f32 *) (((u8 *) arg1) + temp_r8_3));
+      temp_f5_6_a1 = *((f32 *) (((u8 *) arg1) + temp_r8_3));
       temp_r8_4 = temp_r8_3;
       temp_f12_3 = temp_f8_4 + temp_f7_2;
       temp_f13_2 = temp_f8_4 - temp_f7_2;
-      temp_f7_3 = temp_f6_5 + temp_f5_6;
-      temp_f30_2 = temp_f6_5 - temp_f5_6;
+      temp_f7_3 = temp_f6_5 + temp_f5_6_a1;
+      temp_f30_2 = temp_f6_5 - temp_f5_6_a1;
       temp_f8_5 = *((f32 *) ((((u8 *) arg1) + temp_r29_2) + 4));
-      temp_f6_6 = *((f32 *) ((((u8 *) arg1) + temp_r8_4) + 4));
+      temp_f6_6_a1 = *((f32 *) ((((u8 *) arg1) + temp_r8_4) + 4));
       var_r30 += 8;
-      temp_f31_2 = temp_f8_5 + temp_f6_6;
+      temp_f31_2 = temp_f8_5 + temp_f6_6_a1;
       *((f32 *) (((u8 *) arg1) + temp_r9_3)) = temp_f10_3 + temp_f7_3;
-      temp_f10_4 = temp_f8_5 - temp_f6_6;
+      temp_f10_4 = temp_f8_5 - temp_f6_6_a1;
       var_r3 += 2;
-      temp_f11_4 = temp_f13_2 + temp_f30_2;
+      temp_f11_4 = (0, temp_f13_2 + temp_f30_2);
       temp_f8_6 = temp_f9_4 - temp_f10_4;
       *((f32 *) ((((u8 *) arg1) + temp_r9_3) + 4)) = temp_f12_3 + temp_f31_2;
       temp_f9_5 = temp_f9_4 + temp_f10_4;
       *((f32 *) (((u8 *) arg1) + temp_r29_2)) = temp_f10_3 - temp_f7_3;
       temp_f10_5 = temp_f13_2 - temp_f30_2;
       *((f32 *) ((((u8 *) arg1) + temp_r29_2) + 4)) = temp_f12_3 - temp_f31_2;
-      *((f32 *) (((u8 *) arg1) + temp_r10_4)) = (temp_f2_3 * temp_f8_6) - (temp_f1_3 * temp_f11_4);
-      *((f32 *) ((((u8 *) arg1) + temp_r10_4) + 4)) = (temp_f2_3 * temp_f11_4) + (temp_f1_3 * temp_f8_6);
-      *((f32 *) (((u8 *) arg1) + temp_r8_4)) = (temp_f4_6 * temp_f9_5) + (temp_f3_4 * temp_f10_5);
-      *((f32 *) ((((u8 *) arg1) + temp_r8_4) + 4)) = (temp_f4_6 * temp_f10_5) - (temp_f3_4 * temp_f9_5);
+      *((f32 *) (((u8 *) arg1) + temp_r10_4)) = (temp_f2_3_a1 * temp_f8_6) - (temp_f1_3_a1 * temp_f11_4);
+      *((f32 *) ((((u8 *) arg1) + temp_r10_4) + 4)) = (temp_f2_3_a1 * temp_f11_4) + (temp_f1_3_a1 * temp_f8_6);
+      *((f32 *) (((u8 *) arg1) + temp_r8_4)) = (temp_f4_6_a1 * temp_f9_5) + (temp_f3_4 * temp_f10_5);
+      *((f32 *) ((((u8 *) arg1) + temp_r8_4) + 4)) = (temp_f4_6_a1 * temp_f10_5) - (temp_f3_4 * temp_f9_5);
     }
     while ((--var_ctr) != 0);
   }
@@ -7370,21 +7378,21 @@ void fn_801233F8(s32 arg0, volatile f32 *input, f32 *arg2)
   temp_r9_4 = temp_r7 * 4;
   temp_r3f = temp_r11f + temp_r6;
   temp_r7p = temp_r7 + 1;
-  temp_r12f = temp_r3f + temp_r6;
+  temp_r7 = temp_r3f + temp_r6;
   temp_r5 = temp_r11f * 4;
   temp_r10_5 = temp_r3f * 4;
   temp_r8_5 = (temp_r3f + 1) * 4;
-  temp_r3f = temp_r12f * 4;
-  temp_r3 = (temp_r12f + 1) * 4;
+  temp_r3f = temp_r7 * 4;
+  temp_r3 = (temp_r7 + 1) * 4;
   ;
-  temp_r12f = temp_r7p * 4;
+  temp_r7 = temp_r7p * 4;
   temp_f3_5 = *((f32 *) (((u8 *) arg1) + temp_r9_4));
   temp_f1_6 = *((f32 *) (((u8 *) arg1) + temp_r10_5));
   temp_f6_6 = *((f32 *) (((u8 *) arg1) + temp_r5));
   temp_f5_6 = *((f32 *) (((u8 *) arg1) + temp_r3f));
   temp_f9_6 = temp_f3_5 + temp_f1_6;
   temp_f11_5 = temp_f3_5 - temp_f1_6;
-  temp_f8_7 = *((f32 *) (((u8 *) arg1) + temp_r12f));
+  temp_f8_7 = *((f32 *) (((u8 *) arg1) + temp_r7));
   temp_f12_4 = temp_f6_6 + temp_f5_6;
   temp_f7_4 = *((f32 *) (((u8 *) arg1) + temp_r8_5));
   temp_f4_6 = *((f32 *) (((u8 *) arg1) + temp_r0_3));
@@ -7397,7 +7405,7 @@ void fn_801233F8(s32 arg0, volatile f32 *input, f32 *arg2)
   temp_f13_3 = temp_f4_6 + temp_f3_6;
   temp_f6_7 = temp_f7_5 + temp_f8_8;
   temp_f5_7 = temp_f11_5 - temp_f30_3;
-  *((f32 *) (((u8 *) arg1) + temp_r12f)) = temp_f10_6 + temp_f13_3;
+  *((f32 *) (((u8 *) arg1) + temp_r7)) = temp_f10_6 + temp_f13_3;
   temp_f2_4 = -temp_f0;
   *((f32 *) (((u8 *) arg1) + temp_r5)) = temp_f9_6 - temp_f12_4;
   temp_f5_8 = temp_f11_5 + temp_f30_3;
