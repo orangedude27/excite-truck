@@ -229,44 +229,47 @@ float fn_801931EC(float numerator, float denominator) {
 }
 
 #pragma processor 750
-void fn_8019321C(void *arg0, void *arg1, const void *arg2) {
-    float stack[8];
-    float x = *(const float *)((const char *)arg2 + 0x18);
-    float y = *(const float *)((const char *)arg2 + 0x20);
-    float magnitude = x * x + y * y;
-    float length;
-    float scale;
-    float dx;
-    float dy;
-    double neg;
-    float d;
-    float c;
-    float oy;
-    float ox;
-    stack[2] = x;
-    stack[3] = y;
-    length = (float)fn_8002F234(magnitude);
-    length = lbl_80562148 > length ? lbl_80562148 : length;
-    stack[6] = *(const float *)((const char *)arg2 + 0x24);
-    scale = lbl_80562140 / length;
-    dx = stack[2] * scale;
-    dy = stack[3] * scale;
-    stack[7] = *(const float *)((const char *)arg2 + 0x2C);
-    c = *(float *)arg1;
-    d = *(float *)((char *)arg1 + 4);
-    neg = -(double)dx;
-    stack[2] = dx;
-    stack[3] = dy;
-    stack[4] = dy;
-    stack[5] = (float)neg;
-    ox = dy * c + dx * d;
-    oy = (float)neg * c + dy * d;
-    ox += stack[6];
-    oy += stack[7];
-    *(float *)arg0 = ox;
-    *(float *)((char *)arg0 + 4) = oy;
-    stack[0] = ox;
-    stack[1] = oy;
+void fn_8019321C(void *arg0, void *arg1, const void *arg2)
+{
+  float stack[8];
+  float x = *((const float *) (((const char *) arg2) + 0x18));
+  float y = *((const float *) (((const char *) arg2) + 0x20));
+  float magnitude = (((double) x) * x) + (y * y);
+  float length;
+  float scale;
+  float dx;
+  float ox;
+  double neg;
+  float d;
+  float dy;
+  float c;
+  float oy;
+  float temp;
+  stack[2] = x;
+  stack[3] = y;
+  length = (float) fn_8002F234(magnitude);
+  length = (lbl_80562148 > length) ? (lbl_80562148) : (length);
+  stack[6] = *((const float *) (((const char *) arg2) + 0x24));
+  scale = lbl_80562140 / length;
+  dx = stack[2] * scale;
+  dy = stack[3] * scale;
+  stack[7] = (0, *((const float *) (((const char *) arg2) + 0x2C)));
+  c = *((float *) arg1);
+  d = *((float *) (((char *) arg1) + 4));
+  neg = -((double) dx);
+  temp = ((float) neg) * c;
+  ox = (dy * c) + (dx * d);
+  oy = temp + (dy * d);
+  stack[2] = dx;
+  stack[3] = dy;
+  stack[4] = dy;
+  stack[5] = (float) neg;
+  ox += stack[6];
+  oy += stack[7];
+  *((float *) arg0) = ox;
+  *((float *) (((char *) arg0) + 4)) = oy;
+  stack[0] = ox;
+  stack[1] = oy;
 }
 #pragma processor reset
 extern float lbl_80562140, lbl_80562148;
@@ -284,13 +287,16 @@ void fn_8019330C(void *arg0, void *arg1, const void *arg2)
   float sy;
   float nsx;
   float dx;
+  float temp;
+  float temp2;
   stack[2] = x;
   stack[3] = y;
   length = (float) fn_8002F234(magnitude);
-  stack[6] = *((const float *) (((const char *) arg2) + 0x24));
   denom = (lbl_80562148 > length) ? (lbl_80562148) : (length);
-  scale = lbl_80562140 / denom;
-  sx = scale * stack[2];
+  temp = *((const float *) (((const char *) arg2) + 0x24));
+  stack[6] = temp;
+  temp2 = (scale = lbl_80562140 / denom) * stack[2];
+  sx = temp2;
   scale = stack[3] * scale;
   stack[7] = *((const float *) (((const char *) arg2) + 0x2C));
   dy = (*((const float *) (((const char *) arg1) + 4))) - stack[7];
@@ -300,10 +306,10 @@ void fn_8019330C(void *arg0, void *arg1, const void *arg2)
   nsx = -sx;
   stack[5] = nsx;
   dx = (*((const float *) arg1)) - stack[6];
-  *((float *) (((char *) arg0) + 4)) = (dx * sx) + (scale * dy);
-  *((float *) arg0) = (scale * dx) + (dy * ((float) ((double) (-sx))));
-  stack[0] = dx;
+  *((float *) (((char *) arg0) + 4)) = (dx * sx) + (dy * scale);
+  *((float *) arg0) = ((dy * ((float) ((double) (-sx))))) + ((scale * dx));
   stack[1] = dy;
+  stack[0] = dx;
 }
 
 #pragma scheduling off
@@ -3825,34 +3831,31 @@ struct Dummy_8019684C {
 #pragma cplusplus reset
 void fn_8019340C(void *arg0, void *arg1, float *arg2, int arg3, void *arg4) {
     extern float PSVECDotProduct(const void *, const void *);
-    float sp8, spC, sp10;
+    float vec[3];
     float dot, val;
     float threshold;
-    int flag = 0, gate = 0;
-    int temp, cur;
+    int flag = 0;
+    int temp;
     void *ret;
 
     if (arg4 != 0 && *(unsigned int *)((char *)arg4 + 0x10) + 0xAFBD0000U == 0x4152U) flag = 1;
     if (flag != 0) {
+        int gate = 0;
         *(float *)((char *)arg0 + 0x1F4) = *(float *)((char *)arg0 + 0x26C);
         if ((lbl_8055D430 & 1) && (lbl_8055D430 & 0x20)) gate = 1;
         if (gate != 0) {
             dot = PSVECDotProduct(arg1, arg1);
             threshold = lbl_8056214C;
             if (dot > threshold) {
-                cur = *(int *)((char *)arg0 + 0x2C4);
                 temp = *(int *)((char *)arg4 + 0x1EC);
-                if (temp == cur) {
-                    ret = getRegisteredObject(temp);
+                if (*(int *)((char *)arg0 + 0x2C4) == temp) {
+                    ret = getRegisteredObject(*(int *)((char *)arg0 + 0x2C4));
                     val = lbl_80562150 + dot / lbl_80562154;
-                    if (val > lbl_80562154) {
-                    } else {
-                        val = lbl_80562154;
-                    }
-                    spC = val;
-                    sp8 = lbl_80562158;
-                    sp10 = lbl_80562158;
-                    fn_8017B4E0(ret, &sp8, arg2, lbl_80562140);
+                    val = (val > lbl_80562154) ? val : lbl_80562154;
+                    vec[1] = val;
+                    vec[0] = lbl_80562158;
+                    vec[2] = lbl_80562158;
+                    fn_8017B4E0(ret, vec, arg2, lbl_80562140);
                     *(int *)((char *)arg0 + 0x2C4) = -1;
                 } else {
                     *(int *)((char *)arg0 + 0x2C4) = temp;
