@@ -7,7 +7,7 @@ extern int fn_8027DED0(void);
 extern int fn_8001D9B4(int *, int);
 extern int fn_8001DA48(void *, int);
 extern int defaultGradeBounds[5];
-extern const char lbl_8032F4C8[];
+extern const char gradeScheduleStrings[];
 extern int operatorNew(int, const char *);
 extern int fn_8001D884(void *);
 extern int fn_80128668(void);
@@ -33,7 +33,7 @@ extern "C" void buildGradeHandler(void *sourceObj) {
     int i;
     int head;
     void *gradeHandler;
-    void *mem = (void *)operatorNew(0x18, lbl_8032F4C8);
+    void *mem = (void *)operatorNew(0x18, gradeScheduleStrings);
     if (mem != 0) {
         gradeHandler = (void *)((int (*)(void *, void *))fn_8001D884)(mem, sourceObj);
     }
@@ -129,7 +129,7 @@ extern "C" void initGradeSchedule(void) {
     Resource *resource;
     int result;
 
-    base = lbl_8032F4C8;
+    base = gradeScheduleStrings;
     releaseGradeHandler();
     name = base + 0x10;
     succeeded = 0;
