@@ -1031,7 +1031,7 @@ extern int screenToCentered(float *, float *, int, int);
 extern int boundedSprintf(void *, int, void *, int);
 extern int getLocalizedText(void *);
 extern int drawTextLine(int, int, int, float, float, float, float, float);
-extern int lbl_802FA300[3];
+extern int gStatTierThresholds[3];
 extern char lbl_80342898[];
 extern float lbl_8056375C, lbl_80563760, lbl_80563764;
 #pragma processor 750
@@ -1054,7 +1054,7 @@ void MRoll_drawCarStatLabel(void *statLabel) {
     screenToCentered(&centeredX, &centeredY, *(int *)((char *)statLabel + 4), *(int *)((char *)statLabel + 8));
     if (*(int *)((char *)statLabel + 0x1C) >= 0) {
         valuePtr = *(volatile int * volatile *)((char *)statLabel + MROLL_STAT_VALUE_PTR_OFFSET);
-        tierThresholds = lbl_802FA300;
+        tierThresholds = gStatTierThresholds;
         statValue = *valuePtr;
         tier = 0;
         if (statValue != 0 && statValue >= tierThresholds[0])
