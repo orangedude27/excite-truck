@@ -135,14 +135,14 @@ void fn_80012794(void) {
 }
 #pragma scheduling on
 extern char eveRecordTable[];
-extern char lbl_803551E0[];
+extern char myoEveRecordTable[];
 char *fn_80012820(int id) DECOMP_DONT_INLINE {
     /* Look up a record by signed id: nonnegative ids index the first table,
        negative ids index the second using -1-id. */
     if (id >= 0) {
         return &eveRecordTable[id * 0x84];
     }
-    return &lbl_803551E0[(-1 - id) * 0x88];
+    return &myoEveRecordTable[(-1 - id) * 0x88];
 }
 #pragma scheduling invalid_target
 /* Find the nth active contest entry for an event id in the contest table. */
@@ -575,8 +575,8 @@ extern "C" void fn_8001335C(int a0, int arg1) {
                 if (myoEveCount >= 0x23)
                     Abend_Panic(base + 0x4E4, myoEveCount - 1);
                 if (fn_80012AB4(obj) != 0) {
-                    fn_80012B50(lbl_803551E0 + myoEveCount * 0x88, -1 - myoEveCount, obj, arg1);
-                    *(int *)(lbl_803551E0 + myoEveCount * 0x88 + 0x84) = 0;
+                    fn_80012B50(myoEveRecordTable + myoEveCount * 0x88, -1 - myoEveCount, obj, arg1);
+                    *(int *)(myoEveRecordTable + myoEveCount * 0x88 + 0x84) = 0;
                     myoEveCount = myoEveCount + (1);
                 }
             } else if (stricmp(obj->name(), base + 0x524) == 0 && lbl_8055D514 == 0) {
@@ -731,7 +731,7 @@ void fn_80013724(void)
 extern int myoEveCount;
 #pragma scheduling invalid_target
 void fn_80013A34(void) {
-    int p = (int)lbl_803551E0;
+    int p = (int)myoEveRecordTable;
     int count = myoEveCount;
     int zero = 0;
     int blocks, i;
@@ -763,7 +763,7 @@ void fn_80013A34(void) {
         int x;
         for (x = 0; x < contestEntryCount; entry += 0x28, x++) {
             int y;
-            q = lbl_803551E0;
+            q = myoEveRecordTable;
             for (y = 0; y < myoEveCount; y++, q += 0x88) {
                 if (*(int *)(entry + 4) == *(int *)q)
                     entry[0x24] = zero;
