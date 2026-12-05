@@ -1490,7 +1490,7 @@ extern "C" s32 fn_800A62A8(void *operation) {
 }
 #pragma dont_inline reset
 
-extern "C" s32 fn_800A6358(void *arg0) {
+extern "C" s32 advanceDeviceOperation(void *arg0) {
     /* Advance async operation in state 0: run callbacks, handle errors, update flags/state. */
     s16 state = *(s16 *)((u8 *)arg0 + 0xE);
     s32 result;
@@ -2010,7 +2010,7 @@ mark_ready:
     return 0;
 }
 
-extern "C" s32 fn_800A6358(void *);
+extern "C" s32 advanceDeviceOperation(void *);
 extern "C" s32 fn_800A6728(void *, s32);
 extern "C" s32 fn_800A6B74(void *);
 extern "C" s32 fn_800A728C(void *device) {
@@ -2021,7 +2021,7 @@ extern "C" s32 fn_800A728C(void *device) {
     result = fn_800A625C(*(void **)((u8 *)device + 4), (s32)device);
     if (result != 0)
         return result;
-    result = fn_800A6358(*(void **)((u8 *)device + 4));
+    result = advanceDeviceOperation(*(void **)((u8 *)device + 4));
     if (result != 0)
         return result;
     result = fn_800A6B74(device);
