@@ -55,7 +55,7 @@ extern int stricmp(const char *, const char *);
   extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
 
 extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
-extern int fn_8028E3F4(void);
+extern int loadParticleEmitter(void);
 extern int getChunkSys(void);
 extern int fn_8029F3BC(unsigned char *);
 extern char lbl_8034983C[];
@@ -390,7 +390,7 @@ extern "C" void fn_8029F534(void *arg0, unsigned char *arg1) {
 
     if (((int (*)(unsigned char *, int))fn_8029F510)((unsigned char *)arg0, (int)arg1) != 0) {
         obj->set((const char *)&lbl_8034983C);
-        *(int *)((char *)arg0 + 4) = fn_8028E3F4();
+        *(int *)((char *)arg0 + 4) = loadParticleEmitter();
         *(unsigned char *)((char *)arg0 + 8) = obj->getBool((const char *)&lbl_80349848, 0);
     } else {
         *(int *)((char *)arg0 + 4) = 0;

@@ -391,7 +391,7 @@ extern "C" int fn_8028F7AC(void *, void *, int);
 extern "C" void fn_8028EEB4(void *, int, const char *);
 extern "C" void fn_8028ED8C(void *, int);
 extern "C" void fn_8028F5A0(int, int);
-extern "C" int fn_8028E3F4(const char *tableName) {
+extern "C" int loadParticleEmitter(const char *tableName) {
     class TableObject {
     public:
         virtual void v0();
