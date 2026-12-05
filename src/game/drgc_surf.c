@@ -167,7 +167,7 @@ void drDrawSurfLayout12(struct SurfDraw *surface) {
     GXCallDisplayList(surface->displayList, surface->listSize);
 }
 #pragma scheduling invalid_target
-void fn_802D4060(struct SurfDraw *surface) {
+void drDrawSurfLayout13(struct SurfDraw *surface) {
     register void *object = surface;
     register u8 *src = (u8 *)surface->positions;
     register s32 count = surface->vertexCount;
@@ -1024,7 +1024,7 @@ void fn_802D5F88(s32 arg0) {
     case 1: drDrawSurfLayout11(surface); break;
     case 18: drDrawSurfLayout28(surface); break;
     case 2: drDrawSurfLayout12(surface); break;
-    case 3: fn_802D4060(surface); break;
+    case 3: drDrawSurfLayout13(surface); break;
     case 6:
     case 8: if (fn_802DAC64()) drDrawSurfPosNormals(surface); else drDrawSurfPosNormalsMorph(surface); break;
     case 7: fn_802D5838(surface); break;
