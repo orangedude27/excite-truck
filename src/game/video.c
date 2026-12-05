@@ -32,11 +32,11 @@ extern char lbl_8034CB68[];
  extern void fn_80128670(); /* free to the system heap */
  /* SimpleHeap dump text, shared with the twin heap in texture.c:
     sSimpleHeapDestroyedMsg "SimpleHeap Destroyed with pending allocations" (panic)
-    sSimpleHeapName "~SimpleHeap"          lbl_8034BB9C "Allocated:"
+    sSimpleHeapName "~SimpleHeap"          sAllocatedListHeader "Allocated:"
     sSimpleHeapDumpFmt "SimpleHeap dump: %s"  lbl_8034BB88 "\tuser ptr %8.8p: %d"
     lbl_8034BB7C "\t%dK total"          (lbl_8034BB68/BB5C reuse those two) */
  extern char sSimpleHeapDestroyedMsg[], sSimpleHeapName[], lbl_8034BB5C[], lbl_8034BB68[];
- extern char lbl_8034BB7C[], lbl_8034BB88[], lbl_8034BB9C[], sSimpleHeapDumpFmt[];
+ extern char lbl_8034BB7C[], lbl_8034BB88[], sAllocatedListHeader[], sSimpleHeapDumpFmt[];
  extern char lbl_8034CB68[];
  extern char lbl_8055D098; /* "Free:" */
 
@@ -1008,7 +1008,7 @@ extern void fn_801176FC(s32, void *);
     if (heap != 0) {
         if (heap->allocList != 0) {
             Abend_Log(sSimpleHeapDumpFmt, sSimpleHeapName); /* "SimpleHeap dump: %s", "~SimpleHeap" */
-            Abend_Log(lbl_8034BB9C);               /* "Allocated:" */
+            Abend_Log(sAllocatedListHeader);               /* "Allocated:" */
             block = heap->allocList;
             allocatedTotal = 0;
             while (block != 0) {

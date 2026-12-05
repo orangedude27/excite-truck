@@ -1085,7 +1085,7 @@ extern char lbl_8034BB5C[];
 extern char lbl_8034BB68[];
 extern char lbl_8034BB7C[];
 extern char lbl_8034BB88[];
-extern char lbl_8034BB9C[];
+extern char sAllocatedListHeader[];
 extern char sSimpleHeapDumpFmt[];
 extern char lbl_8055D098;
 #pragma opt_propagation off
@@ -1109,7 +1109,7 @@ void fn_802CB6B4(void)
         if ((*((int *) (((char *) manager) + 0xC))) != 0)
         {
           Abend_Log(sSimpleHeapDumpFmt, sSimpleHeapName);
-          Abend_Log(lbl_8034BB9C);
+          Abend_Log(sAllocatedListHeader);
           total = 0;
           record = *((void **) (((char *) manager) + ((0, 0xC))));
           while (record != 0)
