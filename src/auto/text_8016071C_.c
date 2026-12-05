@@ -18,7 +18,7 @@ typedef struct Obj { void **vtable; } Obj;
 /* Build the active grade handler from the given schedule object: allocate a 0x18-byte
  * "gradeschedule" block, construct it from the object, store it as the active handler,
  * then fill the five-entry bound table from the object's per-stack-head values. */
-extern "C" void fn_8016071C(void *sourceObj) {
+extern "C" void buildGradeHandler(void *sourceObj) {
     #pragma scheduling invalid_target
     class ObjV {
     public:
@@ -139,14 +139,14 @@ extern "C" void initGradeSchedule(void) {
     result = audio->apply(parameter);
     if (((unsigned int)(-result | result) >> 31) != 0) {
         result = audio->apply(parameter);
-        fn_8016071C((Obj *)result);
+        buildGradeHandler((Obj *)result);
         succeeded = 1;
     } else {
         resource = (Resource *)getValueFile(name);
         if (resource != 0) {
             if (resource->validate(key) != 0) {
                 result = resource->get(key);
-                fn_8016071C((Obj *)result);
+                buildGradeHandler((Obj *)result);
                 succeeded = 1;
             } else {
                 Abend_Log(base + 0x28, key, name);
