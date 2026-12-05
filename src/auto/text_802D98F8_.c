@@ -87,7 +87,7 @@ extern void KERNEL_Reset(int);
 extern void Abend_Log(const char *, ...);
 extern void fn_80129AFC(void);
 extern void fn_802E6264(void);
-extern void fn_802E7FD0(void);
+extern void rjoyPollControllers(void);
 extern int OSDisableInterrupts(void);
 extern int OSEnableInterrupts(void);
 extern int GX_IsXFBSet(void);
@@ -150,7 +150,7 @@ extern void fn_802C2B18(void);
 
         fn_80129AFC();
         fn_802E6264();
-        fn_802E7FD0();
+        rjoyPollControllers();
         OSDisableInterrupts();
         noFramebuffer = GX_IsXFBSet() == 0;
         OSEnableInterrupts();

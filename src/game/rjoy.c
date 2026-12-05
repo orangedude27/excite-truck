@@ -422,7 +422,7 @@ extern void *memset(void *, int, unsigned int);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void fn_802E7FD0(void) {
+void rjoyPollControllers(void) {
     extern int lbl_8034D898;
     extern unsigned char lbl_80505978[];
     extern int lbl_80507278[];

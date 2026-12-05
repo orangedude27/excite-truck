@@ -30,7 +30,7 @@ void fn_80129400(void) {
     u8 *snapshot;
     s32 controllerIndex;
 
-    fn_802E7FD0();
+    rjoyPollControllers();
     snapshot = lbl_80422180;
     controllerIndex = 0;
     do {
@@ -145,7 +145,7 @@ void fn_8012960C(void *state) {
 
 extern void fn_80129508(void *, s32, void *);
 #pragma use_lmw_stmw off
-void fn_80129690(register void *arg0, register s32 arg1, register void *arg2)
+void fn_80129690(void *arg0, s32 arg1, void *arg2)
 {
   u16 type;
   u8 value;
@@ -162,8 +162,8 @@ void fn_80129690(register void *arg0, register s32 arg1, register void *arg2)
   {
     active = 1;
   }
-  dst[8] = 0;
-  if (active != 0)
+  ((u8 *) arg0)[8] = 0;
+  if (active)
   {
     fn_80129508(dst, arg1, params);
   }
@@ -190,7 +190,7 @@ void fn_80129690(register void *arg0, register s32 arg1, register void *arg2)
     params += 2;
   }
   while (i < 0xE);
-  ((void (*)(void *)) fn_8012960C)(dst);
+  ((void (*)(void *)) fn_8012960C)((u8 *) arg0);
 }
 /* Initializes audio/session state, registers fn_80129400, resets the 0x38-byte
  * buffer at lbl_804223C0 to -1, and passes it to rjoyInitFieldOffsets. */
