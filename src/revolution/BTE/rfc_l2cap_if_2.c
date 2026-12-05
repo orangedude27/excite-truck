@@ -226,7 +226,7 @@ static void RFCOMM_BufDataInd(UINT16 lcid, BT_HDR *p_buf)
 	GKI_freebuf(p_buf);
 }
 
-static void RFCOMM_CongestionStatusInd(UINT16 lcid, BOOLEAN is_congested)
+/* Handles an L2CAP congestion indication for an LCID: finds its MCB (dropping with an error trace if absent) and passes the congestion state to rfc_process_l2cap_congestion. */ static void RFCOMM_CongestionStatusInd(UINT16 lcid, BOOLEAN is_congested)
 {
 	tRFC_MCB *p_mcb = rfc_find_lcid_mcb(lcid);
 
