@@ -206,54 +206,53 @@ extern float lbl_80564100, lbl_80564104;
 #pragma dont_inline on
 #pragma processor 603
 #pragma scheduling invalid_target
-/* Fade a car-state color block by `amount`, clamping the stored level (+0x298)
- * to [end - amount, end] (end at +0x294, floored to 0.001).  Each RGBA byte of
- * the 0xA4-entry table at +4 is interpolated toward 0x80/0x80/0x80/0 by the
- * resulting factor and the updated level is written to +0x294, with +0x298 and
- * the trailing bytes at +0x2A0 cleared. */
-void carStateFadeColors(void *arg0, float amount) {
+/* Car state: re-blend the car's 0xA4-entry palette (4 bytes per entry, at the start of
+ * the state block) toward grey using (1 - level/end) as the weight, where level is first
+ * raised to at least end - amount (end has a 0.001 floor). The clamped level is stored in
+ * the entry's +0x294 float, the +0x298 word and the eighteen trailing bytes are cleared. */
+void carStateFadeColors(void *entry, float amount) {
     unsigned char *p;
-    unsigned char *base;
-    float current;
+    unsigned char *palette;
+    float level;
     float end;
-    float remaining;
-    float factor;
+    float floorLevel;
+    float weight;
     int i;
 
-    base = (unsigned char *)arg0 + 4;
-    end = *(float *)((unsigned char *)arg0 + 0x294);
-    current = *(float *)((unsigned char *)arg0 + 0x298);
-    remaining = end - amount;
-    current = current > remaining ? current : remaining;
+    palette = (unsigned char *)entry + 4;
+    end = *(float *)((unsigned char *)entry + 0x294);
+    level = *(float *)((unsigned char *)entry + 0x298);
+    floorLevel = end - amount;
+    level = level > floorLevel ? level : floorLevel;
     end = end > lbl_80564100 ? end : lbl_80564100;
-    factor = lbl_80564104 - current / end;
-    *(float *)(base + 0x290) = current;
-    p = base;
-    *(int *)(base + 0x298) = 0;
+    weight = lbl_80564104 - level / end;
+    *(float *)(palette + 0x290) = level;
+    p = palette;
+    *(int *)(palette + 0x298) = 0;
     for (i = 0; i < 0xA4; i++, p += 4) {
-        p[0] = lerpByteClamped(p[0], 0x80, factor);
-        p[1] = lerpByteClamped(p[1], 0x80, factor);
-        p[2] = lerpByteClamped(p[2], 0x80, factor);
-        p[3] = lerpByteClamped(p[3], 0, factor);
+        p[0] = lerpByteClamped(p[0], 0x80, weight);
+        p[1] = lerpByteClamped(p[1], 0x80, weight);
+        p[2] = lerpByteClamped(p[2], 0x80, weight);
+        p[3] = lerpByteClamped(p[3], 0, weight);
     }
-    base[0x2A0] = 0;
-    base[0x2A1] = 0;
-    base[0x2A2] = 0;
-    base[0x2A3] = 0;
-    base[0x2A4] = 0;
-    base[0x2A5] = 0;
-    base[0x2A6] = 0;
-    base[0x2A7] = 0;
-    base[0x2A8] = 0;
-    base[0x2A9] = 0;
-    base[0x2AA] = 0;
-    base[0x2AB] = 0;
-    base[0x2AC] = 0;
-    base[0x2AD] = 0;
-    base[0x2AE] = 0;
-    base[0x2AF] = 0;
-    base[0x2B0] = 0;
-    base[0x2B1] = 0;
+    palette[0x2A0] = 0;
+    palette[0x2A1] = 0;
+    palette[0x2A2] = 0;
+    palette[0x2A3] = 0;
+    palette[0x2A4] = 0;
+    palette[0x2A5] = 0;
+    palette[0x2A6] = 0;
+    palette[0x2A7] = 0;
+    palette[0x2A8] = 0;
+    palette[0x2A9] = 0;
+    palette[0x2AA] = 0;
+    palette[0x2AB] = 0;
+    palette[0x2AC] = 0;
+    palette[0x2AD] = 0;
+    palette[0x2AE] = 0;
+    palette[0x2AF] = 0;
+    palette[0x2B0] = 0;
+    palette[0x2B1] = 0;
 }
 #pragma push
 #pragma optimize_for_size on
