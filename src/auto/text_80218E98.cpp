@@ -8843,7 +8843,7 @@ extern "C" void *fn_8022855C(void *obj, void *config, s32 value244, s32 value248
 
 extern "C" void fn_802361E8(s32, s32, s32, s32, s32, s32);
 extern "C" void drawSolidRect(s32, s32, f32, f32, f32, f32, f32);
-extern "C" void fn_802285B8(void *arg0) {
+extern "C" void drawSwfElement(void *arg0) {
     /* Compute screen bounds for this element and draw via object-specific or
      * default rectangle rendering depending on whether a target handle is set. */
     f32 x, y;
