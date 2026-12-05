@@ -1387,7 +1387,7 @@ void fn_802B01A8(void) {
     fn_802DBECC();
     fn_802AE728();
     fn_80202718();
-    fn_8029790C(0);
+    drawShadowVolumes(0);
     fn_802AE7C0();
 }
 #pragma dont_inline on

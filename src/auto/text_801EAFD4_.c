@@ -755,7 +755,7 @@ extern void fn_801FA6B8(void);
 extern void fn_80202718(void);
 extern void fn_802879E4(s32);
 extern void resetRaceSubsystems(s32);
-extern void fn_8029790C(s32);
+extern void drawShadowVolumes(s32);
 extern void fn_802B01A8(void);
 extern void fn_802C7730(void *);
 extern void beginModelBatch(void);
@@ -804,7 +804,7 @@ void stepEBScene(void) {
         fn_802CDB5C(3);
         submitModelBatch();
         if (!temp_r3) {
-            fn_8029790C(0);
+            drawShadowVolumes(0);
             drawClothEntries();
             fn_802CDB5C(4);
         }

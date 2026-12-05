@@ -70,7 +70,7 @@ void fn_802978E4(void) {
 #pragma push
 #pragma scheduling invalid_target
 /* If the shadow volume handle is ready, apply the current camera flag, draw shadow volumes and notify listeners, then finalize; otherwise log a failure once. */
-void fn_8029790C(void) {
+void drawShadowVolumes(void) {
 #define shadowVolumeHandle      lbl_8055F7B0
 #define shadowVolumeFailLogged  lbl_8055F7B4
 #define printfFormatString      lbl_8055CA60
