@@ -61,7 +61,7 @@ typedef struct SoundMgr {
 } SoundMgr;
 
 /* The nine sound classes the manager keeps a list of, plus their count; the
- * names are the ones in its assert table (lbl_802F9DA0).  fn_802085F0 calls
+ * names are the ones in its assert table (lbl_802F9DA0).  SoundMgr_isPositionalClass calls
  * ENGINE, TIRESQUEAL, CRASH, ENGINE_START and WIND the positional ones, and
  * SoundMgr_isUiClass singles out UI. */
 enum SndClass {
@@ -676,7 +676,7 @@ typedef struct SndClassList {
 #pragma dont_inline on
 /* Re-sort the five positional soundclass lists in place by priority (engine, tyre squeal, crash, engine start, wind); the 2D classes are left alone and an out-of-range class aborts with a fatal report. */ signed long fn_8020835C(void *soundMgr) {
     /* Re-sort the object list of every positional sound class - engine, tyre
-     * squeal, crash, engine start and wind, the ones fn_802085F0 says may be
+     * squeal, crash, engine start and wind, the ones SoundMgr_isPositionalClass says may be
      * voiced in 3D - so the ones the comparator ranks highest come first; the
      * 2D classes (UI, countdown, 2D engine, gear change) keep their order.  A
      * class outside the manager's nine is fatal: its name, the file and this
@@ -814,7 +814,7 @@ extern "C" void fn_802085EC(void) {
 
 /* Return nonzero for the positional sound classes (engine, tyre squeal, crash,
  * engine start, wind) that SoundMgr_playSound may give a 3D voice. */
-/* Return nonzero for the positional sound classes (engine, tyre squeal, crash, engine start, wind) that SoundMgr_playSound may voice in 3D. */ extern "C" signed long fn_802085F0(void* soundMgr, signed long sndClass) {
+/* Return nonzero for the positional sound classes (engine, tyre squeal, crash, engine start, wind) that SoundMgr_playSound may voice in 3D. */ extern "C" signed long SoundMgr_isPositionalClass(void* soundMgr, signed long sndClass) {
     switch (sndClass) {
         case SNDCLASS_ENGINE:
         case SNDCLASS_TIRESQUEAL:
@@ -911,7 +911,7 @@ extern "C" void SoundMgr_playSound(void *soundMgr, signed long soundName, signed
         virtual void slot18();
         virtual signed long createSound(signed long, signed long, signed long);
     };
-    signed long positional = fn_802085F0(soundMgr, sndClass);
+    signed long positional = SoundMgr_isPositionalClass(soundMgr, sndClass);
     signed long uiFlag = SoundMgr_isUiClass(sndClass);
     struct SoundDevState *state = (*(struct SoundDevice **)((char *)soundMgr + 0x90))->resetState();
     unsigned char active = state->active;
