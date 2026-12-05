@@ -199,6 +199,7 @@ void CalcStringRect(ut::Rect* pRect, ut::TextWriterBase<T>* pTextWriter, const T
 namespace nw4hbm {
 namespace lyt {
 
+// Constructs a TextBox: allocates the string buffer, then sets the initial string and font.
 TextBox::TextBox(u16 allocStrLen, const wchar_t* str, const ut::Font* pFont) :
     Pane() {
     Init(allocStrLen);
