@@ -1082,7 +1082,7 @@ void fn_802CB424(void)
 extern char sSimpleHeapDestroyedMsg[];
 extern char sSimpleHeapName[];
 extern char lbl_8034BB5C[];
-extern char lbl_8034BB68[];
+extern char sFreeBlockEntryFmt[];
 extern char sAllocTotalKFmt[];
 extern char sAllocBlockEntryFmt[];
 extern char sAllocatedListHeader[];
@@ -1125,7 +1125,7 @@ void fn_802CB6B4(void)
           record = *((void **) (((char *) manager) + 8));
           while (record != 0)
           {
-            Abend_Log(lbl_8034BB68, ((char *) record) + 0x10, *((int *) (((char *) record) + 4)));
+            Abend_Log(sFreeBlockEntryFmt, ((char *) record) + 0x10, *((int *) (((char *) record) + 4)));
             secondTotal += *((unsigned int *) (((char *) record) + 4));
             record = *((void **) (((char *) record) + 8));
           }
