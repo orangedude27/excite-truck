@@ -256,16 +256,19 @@ void GXSetCPUFifo(GXFifoObj* fifo)
     OSRestoreInterrupts(enabled);
 }
 
+/* The R4QK01 SDK revision takes the FIFO as const; keep both prototypes. */
+#if defined(VERSION_R4QK01)
+typedef const GXFifoObj GXFifoObjIn;
+#else
+typedef GXFifoObj GXFifoObjIn;
+#endif
+
 /* Point the GP (graphics) pipeline at a geometry FIFO: with interrupts off,
  * copy the FIFO descriptor into GPFifo, program the CP FIFO registers
  * (base/top/count/wrPtr/rdPtr/watermarks, low and high halves), then link the
  * CPU and GP FIFOs if CPGPLinkCheck() says they describe the same buffer.
  * A NULL fifo disables the GP FIFO and unlinks it. */
-#if defined(VERSION_R4QK01)
-void GXSetGPFifo(const GXFifoObj* fifo)
-#else
-void GXSetGPFifo(GXFifoObj* fifo)
-#endif
+void GXSetGPFifo(GXFifoObjIn* fifo)
 {
     const __GXFifoObj* realFifo = (const __GXFifoObj*)fifo;
     BOOL enabled = OSDisableInterrupts();
