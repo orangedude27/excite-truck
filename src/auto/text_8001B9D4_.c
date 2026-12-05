@@ -326,7 +326,7 @@ s32 getStatTypeWord(void *stat) {
 }
 
 /* Return the flag byte at offset 0x10 of this record (tested as zero/non-zero by the ARC-data comparison helpers). */
-u8 fn_8001BD30(void *record) {
+u8 getStatSetupFlag(void *record) {
     return *(u8 *)((u8 *)record + 0x10);
 }
 
@@ -435,7 +435,7 @@ s32 evaluateFloatStat(s32 arg0, f32 threshold) {
     s32 mode;
 
     if (statValueIsSet((void *)arg0) == 0 &&
-        ((s32 (*)(void *))fn_8001BD30)((void *)arg0) == 0) {
+        ((s32 (*)(void *))getStatSetupFlag)((void *)arg0) == 0) {
         goto return_one;
     }
     if (statValueIsSet((void *)arg0) != 0) {
@@ -517,7 +517,7 @@ s32 fn_8001C0EC(void *stat, s32 threshold) {
     s32 limit;
     s32 compareType;
     if (statValueIsSet(stat) == 0) {
-        if (((s32 (*)(void *))fn_8001BD30)(stat) == 0)
+        if (((s32 (*)(void *))getStatSetupFlag)(stat) == 0)
             goto return_true;
     }
     if (statValueIsSet(stat) != 0) {
