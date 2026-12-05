@@ -10,9 +10,9 @@ extern f32 lbl_80560474;
 extern f32 lbl_80560490;
 
 extern "C" s32 fn_80128668(void);
-extern void* lbl_80358680[];
+extern void* hudOverlays[];
 
-/* Indices into the HUD overlay table lbl_80358680 (allocated in fn_8001DB54). */
+/* Indices into the HUD overlay table hudOverlays (allocated in fn_8001DB54). */
 enum {
     OVERLAY_SCORE = 0,
     OVERLAY_OVERHEAT = 1,
@@ -160,11 +160,11 @@ extern "C" void fn_8001DB54(void) {
         *(void**)object = lbl_802FDC98;
         *(void**)((u8*)object + 4) = RegisterTextureByName((void*)(base + 0x58), 0);
     }
-    lbl_80358680[0] = object;
+    hudOverlays[0] = object;
 
     object = operatorNew(0x64, (void*)(base + 0x68));
     if (object != 0) *(void**)object = lbl_802FDC84;
-    lbl_80358680[1] = object;
+    hudOverlays[1] = object;
 
     object = operatorNew(0x38, (void*)(base + 0x78));
     if (object != 0) {
@@ -182,19 +182,19 @@ extern "C" void fn_8001DB54(void) {
         *(s32*)((u8*)object + 0x1C) = -1;
         *(s32*)((u8*)object + 0x20) = -1;
     }
-    lbl_80358680[2] = object;
+    hudOverlays[2] = object;
 
     object = operatorNew(0x44, (void*)(base + 0x98));
     if (object != 0) *(void**)object = lbl_802FDC5C;
-    lbl_80358680[3] = object;
+    hudOverlays[3] = object;
 
     object = operatorNew(4, (void*)(base + 0xA8));
     if (object != 0) *(void**)object = lbl_802FDC48;
-    lbl_80358680[4] = object;
+    hudOverlays[4] = object;
 
     object = operatorNew(4, (void*)(base + 0xB8));
     if (object != 0) *(void**)object = lbl_802FDC34;
-    lbl_80358680[5] = object;
+    hudOverlays[5] = object;
 }
 #pragma scheduling on
 
@@ -214,7 +214,7 @@ extern "C" s32 fn_8001DD2C(s32 object, s32 deleteFlag) {
 #define sBetaresLayout     betaresLayout
 #define sBetares2Layout    betares2Layout
 #define sLaptitleLayout    laptitleLayout
-#define sHudOverlays       lbl_80358680
+#define sHudOverlays       hudOverlays
 
 /* HUD/race-overlay teardown: destroy every layout pane container and HUD
  * overlay widget created by fn_8001DB54, then clear all their global slots. */
@@ -245,7 +245,7 @@ extern "C" void fn_8001DEA8(void) {
     };
     void ***overlayPtr;
     u32 index;
-    overlayPtr = (void ***)lbl_80358680;
+    overlayPtr = (void ***)hudOverlays;
     index = 0;
     do {
         HudOverlay *overlay = (HudOverlay *)overlayPtr[0];
@@ -263,8 +263,8 @@ extern "C" void fn_8001DF04(void) {
 /* Notifies the ScoreOverlay and GradeOverlay HUD widgets of a score/star update
    for the given player. */
 extern "C" void fn_8001DF08(s32 playerIndex, s32 stars) {
-    ((CollisionEntry*)lbl_80358680[OVERLAY_SCORE])->apply(playerIndex, stars);
-    ((CollisionEntry*)lbl_80358680[OVERLAY_GRADE])->apply(playerIndex, stars);
+    ((CollisionEntry*)hudOverlays[OVERLAY_SCORE])->apply(playerIndex, stars);
+    ((CollisionEntry*)hudOverlays[OVERLAY_GRADE])->apply(playerIndex, stars);
 }
 
 // Invalid-target scheduling reuses r5 for the object base before passing the zero argument.
@@ -290,7 +290,7 @@ extern "C" void fn_8001DFCC(void) {
 #pragma scheduling on
 /* Update the out-of-time HUD overlay with zeroed arguments (hide/reset it). */
 extern "C" void fn_8001DFF0(void) {
-    ((CollisionEntry*)lbl_80358680[OVERLAY_OUT_OF_TIME])->apply(0, 0);
+    ((CollisionEntry*)hudOverlays[OVERLAY_OUT_OF_TIME])->apply(0, 0);
 }
 
 extern "C" void fn_802CAC54(void*);
