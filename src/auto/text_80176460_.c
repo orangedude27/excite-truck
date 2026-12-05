@@ -741,32 +741,34 @@ void fn_80176A6C(void) {
 }
 
 void *waitForPhysicsInit(void) {
-    /* Wait/pump loop during physics init: snapshots generation and start time, then
-       runs stepPhysicsState until state==2/cancelled/generation changed/isTileCaptureActive!=0.
-       After >10000ms logs progress via base+0x190/0x1C8; on 16-bit wrap via +0x204.
-       Updates smoothed elapsed in lbl_8055E3D0, stores stepFaderAndApplyVolume() at +0xDB0 of
-       fn_80179824()'s result, notifies fadeValueTowardMax, and returns it. */
+    /* Pump the physics module's init one step per iteration until gameplay starts
+     * (flow state 2), the module reports ready (sPhysicsFlag), the global frame
+     * counter moves on (sFrameCount), or tile capture activates. Init gets 10 s:
+     * past that it logs a progress line and panics, and every 65536 spins it logs
+     * a wrap notice too. Afterwards it folds the measured init time into the
+     * EMA-smoothed sSmoothedInitMs (ms), builds the physics world object, seeds
+     * its fader value at +0xDB0 and fades that value toward max. */
     char *base;
-    s32 generationSnap;
+    s32 frameAtEntry;
     s32 startTimeMs;
-    s32 loopCount;
+    s32 spinCount;
     u64 startTicks;
     u64 nowTicks;
     u64 elapsedTicks;
-    f32 elapsedScaled;
+    f32 elapsedMs;
     void *physicsObj;
 
     base = sPhysicsDebugStrings;
-    generationSnap = lbl_8055E3C4;
+    frameAtEntry = sFrameCount;
     startTimeMs = KERNEL_GetTimeMs();
-    loopCount = 0;
+    spinCount = 0;
     startTicks = KERNEL_GetTimeUs();
     nowTicks = startTicks;
 
 loop:
     stepPhysicsState();
-    if ((s32)getGameFlowState() == 2 || (u8)lbl_8055E3BD != 0 ||
-        generationSnap != lbl_8055E3C4 || isTileCaptureActive() != 0) {
+    if ((s32)getGameFlowState() == 2 || (u8)sPhysicsFlag != 0 ||
+        frameAtEntry != sFrameCount || isTileCaptureActive() != 0) {
         goto done;
     }
     KERNEL_WaitMilliseconds(0);
@@ -774,17 +776,17 @@ loop:
         Abend_Log(base + 0x190, fn_8017970C());
         Abend_Panic(base + 0x1C8, 10);
     }
-    loopCount++;
-    if ((u16)loopCount == 0) {
-        Abend_Log(base + 0x204, loopCount);
+    spinCount++;
+    if ((u16)spinCount == 0) {
+        Abend_Log(base + 0x204, spinCount);
     }
     nowTicks = KERNEL_GetTimeUs();
     goto loop;
 
 done:
     elapsedTicks = nowTicks - startTicks;
-    elapsedScaled = lbl_80561B30 * int64ToFloat((u32)(elapsedTicks >> 32), (u32)elapsedTicks);
-    lbl_8055E3D0 = elapsedScaled + lbl_80561B34 * (lbl_8055E3D0 - elapsedScaled);
+    elapsedMs = TIME_SCALE_MIN * int64ToFloat((u32)(elapsedTicks >> 32), (u32)elapsedTicks);
+    sSmoothedInitMs = elapsedMs + SMOOTH_KEEP * (sSmoothedInitMs - elapsedMs);
     physicsObj = fn_80179824();
     ((s32 *)physicsObj)[0x36C] = stepFaderAndApplyVolume();
     fadeValueTowardMax(&((s32 *)physicsObj)[0x36C]);
