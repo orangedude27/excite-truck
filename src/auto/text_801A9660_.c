@@ -959,11 +959,11 @@ extern "C" void fn_801ABC28(void *arg0) {
         float second[3];
         Vec output;
         void *object;
-        unsigned char flag;
+        s32 flag;
     } work;
     char *p = (char *)arg0;
+    register unsigned int flag;
     register int t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0;
-    int flag;
     float scale, first;
     if (*(unsigned char *)(p + 0x222) != 0) {
         *(unsigned char *)(p + 0x1e9) = 0;
@@ -989,14 +989,14 @@ extern "C" void fn_801ABC28(void *arg0) {
         } else if (*(unsigned char *)(p + 0x221) == 0) {
             fn_8017B81C(arg0);
             {
-                float f, e, d, c, b, a;
                 float check, r5, r4, r3, r2, r1, r0;
+                float f, e, d, c, b, a;
                 float s;
-                int needCall;
+                register s32 needCall;
                 a = *(volatile float *)(p + 0x118);
                 s = *(volatile float *)&lbl_805624E4;
-                b = *(volatile float *)(p + 0x11c);
                 r0 = a * s;
+                b = *(volatile float *)(p + 0x11c);
                 c = *(volatile float *)(p + 0x120);
                 r1 = b * s;
                 d = *(volatile float *)(p + 0x124);
@@ -1007,13 +1007,13 @@ extern "C" void fn_801ABC28(void *arg0) {
                 r4 = e * s;
                 r5 = f * s;
                 check = *(volatile float *)(p + 0x238);
-                needCall = check > lbl_8056247C;
                 *(float *)(p + 0x118) = r0;
+                needCall = check > lbl_8056247C;
+                *(float *)(p + 0x12c) = r5;
                 *(float *)(p + 0x11c) = r1;
                 *(float *)(p + 0x120) = r2;
                 *(float *)(p + 0x124) = r3;
                 *(float *)(p + 0x128) = r4;
-                *(float *)(p + 0x12c) = r5;
                 if (needCall)
                     fn_801ABB54(arg0);
             }
@@ -1087,8 +1087,8 @@ extern "C" void fn_801ABC28(void *arg0) {
             f12 = *(volatile float *)(p + 0x90);
             f3 = f3 + f2;
             f4 = f7 * f9;
-            f0 = f1 + f0;
             f2 = f7 * f12;
+            f0 = f1 + f0;
             f5 = f6 + f5;
             f1 = f4 + f3;
             f0 = f2 + f0;
@@ -1096,17 +1096,16 @@ extern "C" void fn_801ABC28(void *arg0) {
             work.output.y = f1;
             work.output.z = f0;
         } else {
-            work.output.x = *(float *)(p + 0x230) * *(float *)(p + 0x88) +
-                (*(float *)(p + 0x228) * *(float *)(p + 0x70) +
-                *(float *)(p + 0x22c) * *(float *)(p + 0x7c));
-            work.output.y = *(float *)(p + 0x230) * *(float *)(p + 0x8c) +
-                (*(float *)(p + 0x228) * *(float *)(p + 0x74) +
-                *(float *)(p + 0x22c) * *(float *)(p + 0x80));
-            work.output.z = *(float *)(p + 0x230) * *(float *)(p + 0x90) +
-                (*(float *)(p + 0x228) * *(float *)(p + 0x78) +
-                *(float *)(p + 0x22c) * *(float *)(p + 0x84));
+            work.output.x = *(float *)(p + 0x7c) * *(float *)(p + 0x22c) +
+                *(float *)(p + 0x70) * *(float *)(p + 0x228) +
+                *(float *)(p + 0x88) * *(float *)(p + 0x230);
+            work.output.y = *(float *)(p + 0x80) * *(float *)(p + 0x22c) +
+                *(float *)(p + 0x74) * *(float *)(p + 0x228) +
+                *(float *)(p + 0x8c) * *(float *)(p + 0x230);
+            work.output.z = *(float *)(p + 0x84) * *(float *)(p + 0x22c) +
+                *(float *)(p + 0x78) * *(float *)(p + 0x228) +
+                *(float *)(p + 0x90) * *(float *)(p + 0x230);
         }
-        #pragma scheduling invalid_target
         work.output.x += *(float *)(p + 0x94);
         work.output.y += *(float *)(p + 0x98);
         work.output.z += *(float *)(p + 0x9c);
@@ -1654,7 +1653,7 @@ extern float lbl_8056247C, lbl_805624AC, lbl_80562510;
 extern void fn_801C2694(void *, int *, float *, float *, float *, float *, float *, float, float);
 extern void fn_801796CC(int, void *, int);
 #pragma scheduling invalid_target
-void fn_801ACF94(void)
+void emitFenceRopeMeshEvents(void)
 {
   char sp8[0x34];
   char sp3c[0x54];
@@ -1971,10 +1970,10 @@ void fn_801AD5EC(void) {
     fn_801AC508();
 }
 
-/* Per-frame forwarding thunk: the effect-list update calls this, which (via fn_801ACF94)
+/* Per-frame forwarding thunk: the effect-list update calls this, which (via emitFenceRopeMeshEvents)
    transforms a mesh from the root object and emits each object's vertex slice as an EFX event. */
 void fn_801AD5F0(void) {
-    fn_801ACF94();
+    emitFenceRopeMeshEvents();
 }
 
 extern float lbl_8056249C;
@@ -2001,33 +2000,25 @@ extern "C" void fn_801AD5F4(void *arg0, void *arg1) {
         virtual void v13();
         virtual void v14();
         virtual void v15();
-        virtual void v16(float *, float *, int, int, float, float, float, float, float, float);
+        virtual void v16(float *, float *, int, int);
     };
-    register char *self = (char *)arg0;
-    register float scale = 5.0f;
-    register float factor = 0.8f;
+    float scale = 5.0f;
+    float factor = 0.8f;
     float sp14[3];
     float sp8[3];
-    register float temp_f2;
-    register float temp_f1;
-    register float temp_f0;
 
-    sp14[0] = *(float *)(self + 4) * scale;
-    sp14[1] = *(float *)(self + 8) * scale;
-    sp14[2] = *(float *)(self + 0xC) * scale;
-    temp_f2 = *(float *)(self + 0x18) + (factor * (*(float *)((char *)arg1 + 0x68) - *(float *)(self + 0x18)));
-    temp_f1 = *(float *)(self + 0x14) + (factor * (*(float *)((char *)arg1 + 0x64) - *(float *)(self + 0x14)));
-    temp_f0 = *(float *)(self + 0x10) + (factor * (*(float *)((char *)arg1 + 0x60) - *(float *)(self + 0x10)));
+    sp14[0] = *(float *)((char *)arg0 + 4) * scale;
+    sp14[1] = *(float *)((char *)arg0 + 8) * scale;
+    sp14[2] = *(float *)((char *)arg0 + 0xC) * scale;
+    float temp_f2 = *(float *)((char *)arg0 + 0x18) + (factor * (*(float *)((char *)arg1 + 0x68) - *(float *)((char *)arg0 + 0x18)));
+    float temp_f1 = *(float *)((char *)arg0 + 0x14) + (factor * (*(float *)((char *)arg1 + 0x64) - *(float *)((char *)arg0 + 0x14)));
+    float temp_f0 = *(float *)((char *)arg0 + 0x10) + (factor * (*(float *)((char *)arg1 + 0x60) - *(float *)((char *)arg0 + 0x10)));
     sp8[2] = temp_f2;
     sp8[0] = temp_f0;
     sp8[1] = temp_f1;
     ((Obj *)arg1)->v16(sp14, sp8,
-                       *(int *)(self + 0x1C),
-                       *(int *)(self + 0x20),
-                       temp_f1, temp_f2, factor,
-                       *(float *)(self + 0x10),
-                       *(float *)(self + 0x14),
-                       *(float *)(self + 0x18));
+                       *(int *)((char *)arg0 + 0x1C),
+                       *(int *)((char *)arg0 + 0x20));
 }
 #pragma scheduling on
 #pragma pop
