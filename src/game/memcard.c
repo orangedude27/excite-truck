@@ -18,7 +18,7 @@ extern char lbl_8034D678[];
 extern int lbl_8055D200;
 extern void *fn_801284E8(void *, int);
 extern void fn_80128658(void *);
-extern unsigned int fn_80132E7C(void *, int);
+extern unsigned int computeCRC32(void *, int);
 extern void *fn_802E967C(int, void *, int);
 extern int fn_802E7130(void);
 extern int fn_802E721C(unsigned int, unsigned int, int);
@@ -154,7 +154,7 @@ int fn_802E6CA8(void)
     }
     else
     {
-      result = ((unsigned int (*)(void *)) fn_80132E7C)(allocation + 0x20D0);
+      result = ((unsigned int (*)(void *)) computeCRC32)(allocation + 0x20D0);
       if (result != (*((unsigned int *) (allocation + 0x2050))))
       {
         Abend_Log(messages + 0xD4, result);
@@ -319,7 +319,7 @@ loop_check:
     if (entryIndex < lbl_8055FFC0)
         goto loop_body;
     *(unsigned int *)(saveImage + 0x2050) =
-        fn_80132E7C(saveImage + 0x20D0, *(unsigned int *)(saveImage + 0x204C));
+        computeCRC32(saveImage + 0x20D0, *(unsigned int *)(saveImage + 0x204C));
     Abend_Log(lbl_8034D784, (imageSize + 0x1FFF) / 0x2000, imageSize);
     writeResult = fn_802E967C(lbl_8055D200, saveImage, imageSize);
     fn_80128658(saveImage);

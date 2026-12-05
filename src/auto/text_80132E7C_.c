@@ -3,7 +3,7 @@
 
 extern unsigned int gCRC32Table[];
 #pragma scheduling invalid_target
-int fn_80132E7C(unsigned char *arg0, int arg1)
+int computeCRC32(unsigned char *arg0, int arg1)
 {
   unsigned int crc;
   unsigned char *p = arg0;

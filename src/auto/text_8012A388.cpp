@@ -196,7 +196,7 @@ extern "C" s32 fn_8012A388(void *entry) {
 #pragma use_lmw_stmw reset
 extern "C" const char lbl_8032A630[];
 extern "C" void fn_8012A46C(void *, const char *);
-extern "C" s32 fn_80132E7C(void *, s32);
+extern "C" s32 computeCRC32(void *, s32);
 /* Debug hook that reports a loaded resource (its data pointer and a label);
  * the release build compiles it away, leaving an empty body. */
 extern "C" void fn_8012A46C(void *data, const char *label) {
@@ -215,7 +215,7 @@ extern "C" s32 fn_8012A470(void *arg0, s32 arg1, void *arg2, void *arg3) {
     *(void **)((char *)arg2 + 0x3C) = buffer;
     fn_8012A46C(buffer + 8, strings);
     result = (u32)__cntlzw((u32)*(s32 *)((char *)arg2 + 0x30) -
-                           (u32)fn_80132E7C((char *)*(void **)((char *)arg2 + 0x3C) + 8,
+                           (u32)computeCRC32((char *)*(void **)((char *)arg2 + 0x3C) + 8,
                                             *(s32 *)((char *)arg2 + 0x28))) >> 5;
     if (result) {
         if (*(u32 *)((char *)arg2 + 0x34) & 8) {
@@ -298,7 +298,7 @@ extern "C" s32 fn_8012A6C8(s32 arg0, s32 arg1, s32 arg2) {
     u8 thirdByte;
     u32 value;
 
-    fn_80132E7C((void *)arg0, 0x30);
+    computeCRC32((void *)arg0, 0x30);
     value = header[0];
     if (value != 0x52535430) {
         *(volatile u32 *)magicText = 0x52535430;
@@ -528,7 +528,7 @@ extern "C" s32 fn_802E7544(s32);
 extern "C" void closeStreamHandle(s32);
 extern "C" const char lbl_8032AC68[];
 extern "C" s32 fn_8012A470(void *, s32, void *, void *);
-extern "C" s32 fn_80132E7C(void *, s32);
+extern "C" s32 computeCRC32(void *, s32);
 extern "C" const char lbl_8032A7E8[];
 extern int __cntlzw(unsigned int);
 #pragma push
@@ -551,7 +551,7 @@ extern "C" s32 fn_8012AA60(void *resource, s32 avail, s32 unusedOffset) {
     entry = *(void **)((char *)resource + 0x60);
     expectedCrc = *(s32 *)((char *)resource + 0x94);
     tableBase = entry;
-    valid = (u32)__cntlzw((u32)(fn_80132E7C(entry, entryCount * 0x44) - expectedCrc)) >> 5;
+    valid = (u32)__cntlzw((u32)(computeCRC32(entry, entryCount * 0x44) - expectedCrc)) >> 5;
     if (valid != 0) {
         for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             fn_8012A388(entry);
@@ -1096,7 +1096,7 @@ static inline s32 LoadEntryDataBody(struct ResManager *manager, s32 entryIndex) 
                 header = (u8 *)object + 0x78;
                 fn_802E3A14(handle, entry->offset + manager->dataOffset);
                 fn_802E3804(handle, header + 8, entry->size);
-                if (entry->crc == (u32)fn_80132E7C(header + 8, entry->size)) {
+                if (entry->crc == (u32)computeCRC32(header + 8, entry->size)) {
                     flags = entry->flags | RES_ENTRY_ALLOCATED | RES_ENTRY_LOADED;
                     entry->flags = flags;
                     entry->header = header;
@@ -3621,7 +3621,7 @@ extern "C" s32 fn_8012C7FC(void *request, s32 *outValue) {
     if (handle == -1 && (loadedData = *(void **)((char *)request + 0x10)) != 0) {
         resource = *(void **)((char *)request + 4);
         if (*(s32 *)((char *)request + 0x14) < *(s32 *)((char *)resource + 0x28) ||
-            *(u32 *)((char *)resource + 0x30) == ((u32 (*)(void *, s32))fn_80132E7C)(loadedData, *(s32 *)((char *)resource + 0x28))) {
+            *(u32 *)((char *)resource + 0x30) == ((u32 (*)(void *, s32))computeCRC32)(loadedData, *(s32 *)((char *)resource + 0x28))) {
             result = *(s32 *)((char *)request + 0x10);
             if (outValue) *outValue = *(s32 *)((char *)resource + 0x28);
         } else {
