@@ -2490,7 +2490,6 @@ void fn_80175B0C(char *arg0) {
         *(int *)(out + 0x14) = -1;
     }
 }
-
 #pragma cplusplus on
 extern "C" void fn_80175D40(void *arg0) {
  class ObjView {
