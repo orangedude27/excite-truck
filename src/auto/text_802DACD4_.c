@@ -208,7 +208,8 @@ extern void *GX_GetXFB(int *, int *);
 extern void gxCanvasSwitch(void *, int, int, int);
 extern void GX_ShowXFB(void);
 extern char *strcpy(char *, const char *);
-void showDriveStatusMessage(char *arg0) {
+/* Show a DVD-drive status message on screen: clear the XFB to a dark background, install a GX canvas over it, draw the message text, then present the frame. */
+void showDriveStatusMessage(char *message) {
     #pragma scheduling invalid_target
     char text[0x400];
     struct {
@@ -231,7 +232,7 @@ void showDriveStatusMessage(char *arg0) {
     register char *p;
     char ch;
 
-    framebuffer = (unsigned char *)fn_802D2F78(&fbWidth, &fbHeight);
+    framebuffer = (unsigned char *)GX_GetXFB(&fbWidth, &fbHeight);
     cursor = framebuffer;
     for (row = 0; row < fbHeight; row++) {
         for (column = 0; column < fbWidth; column++) {
@@ -252,7 +253,7 @@ void showDriveStatusMessage(char *arg0) {
     canvas.height2 = fbHeight;
     ((void (*)(void *))gxCanvasSwitch)(&canvas);
 
-    strcpy(text, arg0);
+    strcpy(text, message);
     p = text;
     while ((ch = *p) != 0) {
         if (ch == '\n') {
@@ -260,8 +261,8 @@ void showDriveStatusMessage(char *arg0) {
         }
         p++;
     }
-    fn_802DAE64(0x140, 0x78, text);
-    fn_802D2FD8();
+    drawStringToCanvas(0x140, 0x78, text);
+    GX_ShowXFB();
 }
 
 __declspec(section ".sdata") extern char lbl_8055D140[];
