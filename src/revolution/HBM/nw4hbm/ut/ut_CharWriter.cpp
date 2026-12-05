@@ -121,6 +121,7 @@ void CharWriter::SetGradationMode(GradationMode mode) {
     UpdateVertexColor();
 }
 
+// Sets the text color (start/end pair) applied to characters drawn afterwards.
 void CharWriter::SetTextColor(Color color) {
     NW4HBMAssertPointerValid_Line(this, 389);
     mTextColor.start = color;
