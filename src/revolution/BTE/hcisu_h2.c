@@ -329,6 +329,11 @@ void hcisu_h2_usb_cback(UINT8 event, INT8 status)
 
 void hcisu_h2_send_msg_now(tHCISU_H2_CB *cb, HC_BT_HDR *p_msg)
 {
+	// Send one stack-to-controller HCI packet to the USB dongle now: pick the H4
+	// packet type (command/ACL/SCO) and send it with UUSB_Write. ACL packets larger
+	// than the HCIT ACL size are fragmented, each fragment re-prefixed with the
+	// handle and fragment length; when the message's segment counter runs out, the
+	// remainder is re-queued as an L2CAP segment-xmit message.
 	UINT8 type = 0;
 	UINT16 handle;
 	UINT16 bytes_to_send;
