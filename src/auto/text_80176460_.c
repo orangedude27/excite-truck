@@ -255,7 +255,7 @@ void fn_801765B8(void) {
 
 #pragma dont_inline on
 /* Step the physics state machine once. */
-void fn_80176610(void) {
+void stepPhysicsState(void) {
     fn_80176CC8();
 }
 #pragma dont_inline reset
@@ -740,7 +740,7 @@ void fn_80176A6C(void) {
 
 void *waitForPhysicsInit(void) {
     /* Wait/pump loop during physics init: snapshots generation and start time, then
-       runs fn_80176610 until state==2/cancelled/generation changed/isTileCaptureActive!=0.
+       runs stepPhysicsState until state==2/cancelled/generation changed/isTileCaptureActive!=0.
        After >10000ms logs progress via base+0x190/0x1C8; on 16-bit wrap via +0x204.
        Updates smoothed elapsed in lbl_8055E3D0, stores stepFaderAndApplyVolume() at +0xDB0 of
        fn_80179824()'s result, notifies fn_801C6AD0, and returns it. */
@@ -762,7 +762,7 @@ void *waitForPhysicsInit(void) {
     nowTicks = startTicks;
 
 loop:
-    fn_80176610();
+    stepPhysicsState();
     if ((s32)fn_80176A1C() == 2 || (u8)lbl_8055E3BD != 0 ||
         generationSnap != lbl_8055E3C4 || isTileCaptureActive() != 0) {
         goto done;

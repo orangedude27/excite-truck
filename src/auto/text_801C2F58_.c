@@ -3175,7 +3175,7 @@ void fn_801C94C0(s32 x, s32 y) {
 }
 
 extern void Sound_start(void);
-extern void fn_80176610(void);
+extern void stepPhysicsState(void);
 extern void __AXDSPInitCallback_801769E0(void);
 #pragma push
 #pragma processor 750
@@ -3189,7 +3189,7 @@ void fn_801C9514(void) {
     Sound_start();
     targetTime = lbl_805629AC + startTime;
     while (sCurrentGameTime < targetTime && sCurrentGameTime >= startTime) {
-        fn_80176610();
+        stepPhysicsState();
     }
     __AXDSPInitCallback_801769E0();
 }
