@@ -6342,17 +6342,17 @@ extern "C" s32 Create__Q46nw4hbm3snd6detail11SoundThreadFl(void *threadObj, s32 
      * requested priority, lazily constructing it and registering its destructor on
      * first use; returns nonzero on success. */
     s32 created;
-    u8 *threadBytes = (u8 *)threadObj;
+    u8 *self = (u8 *)threadObj;
 
-    if (threadBytes[0x2394] != 0) {
+    if (self[0x2394] != 0) {
         return 1;
     }
-    threadBytes[0x2394] = 1;
+    self[0x2394] = 1;
     if (((u8 *)Instance__15EmissionManagerFv())[0x6c30] == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326450, 0x44, lbl_80326464);
     }
-    OSInitThreadQueue(threadBytes + 0x2318);
-    OSInitMutex(threadBytes + 0x2320);
+    OSInitThreadQueue(self + 0x2318);
+    OSInitMutex(self + 0x2320);
     if ((s8)lbl_8055DE68 == 0) {
         void *listNode;
         listNode = (void *)&lbl_80412CC8[0x2388];
@@ -6369,7 +6369,7 @@ extern "C" s32 Create__Q46nw4hbm3snd6detail11SoundThreadFl(void *threadObj, s32 
         lbl_8055DE68 = 1;
     }
     created = OSCreateThread(threadObj, (void *)fn_800FA77C, (void *)lbl_80412CC8,
-                            threadBytes + 0x2318, 0x2000, priority, 0);
+                            self + 0x2318, 0x2000, priority, 0);
     if (created != 0) {
         OSResumeThread(threadObj);
     }
