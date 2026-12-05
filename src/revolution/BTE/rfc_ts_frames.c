@@ -437,7 +437,7 @@ void rfc_send_credit(tRFC_MCB *p_mcb, UINT8 dlci, UINT8 credit)
 	rfc_check_send_cmd(p_mcb, p_buf);
 }
 
-UINT8 rfc_parse_data(tRFC_MCB *p_mcb, MX_FRAME *p_frame, BT_HDR *p_buf)
+/* Parses an RFCOMM frame received from L2CAP: decodes the address/control/type/length fields into p_frame, strips the header from p_buf, and returns the RFC_EVENT_* code matching p_frame->type (or RFC_EVENT_BAD_FRAME when the frame or its FCS is invalid). */ UINT8 rfc_parse_data(tRFC_MCB *p_mcb, MX_FRAME *p_frame, BT_HDR *p_buf)
 {
 	UINT8 ead;
 	UINT8 eal;
