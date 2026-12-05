@@ -52,6 +52,7 @@ u16 CharStrmReader::ReadNextCharUTF16() {
 u16 CharStrmReader::ReadNextCharCP1252() {
     NW4HBMAssertPointerValid_Line(this, 155);
     NW4HBMAssertPointerValid_Line(mCharStrm, 156);
+    // Read the next single-byte CP1252 character and advance past it.
     byte2_t code = GetChar<char_t>(0);
     StepStrm<char_t>(1);
 
