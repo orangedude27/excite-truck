@@ -31,7 +31,7 @@ void hidd_pm_init(void)
 	hd_cb.pm_ctrl_busy = FALSE;
 }
 
-UINT8 hidd_pm_set_now(tHID_DEV_PWR_MD *p_req_mode)
+/* Applies a power-mode request to the peer device now: reject it when another power-mode command is pending or the mode is already satisfied, otherwise switch the ACL link (dropping to active first when leaving sniff/park) and report a failure through the callback. */ UINT8 hidd_pm_set_now(tHID_DEV_PWR_MD *p_req_mode)
 {
 	tHID_DEV_PWR_MD act_pm = {0};
 	tBTM_STATUS st = 0;
