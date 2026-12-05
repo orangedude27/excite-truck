@@ -4,17 +4,6 @@
 extern void fn_8000D838(void *);
 extern unsigned char lbl_8041E098[];
 extern unsigned char lbl_8055DF68;
-
-static inline void init_items(unsigned char *begin, unsigned char *end) {
-    unsigned char *p;
-    for (p = begin; p < end; p += 0x10) {
-        *(int *)(p + 8) = 0;
-        *(int *)(p + 0) = 0;
-        *(int *)(p + 4) = 0;
-        p[0xC] = 0;
-    }
-}
-
 void fn_80127FC8(void) {
     unsigned char *end;
     unsigned char *p;
