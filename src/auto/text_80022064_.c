@@ -1,9 +1,13 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+/* Block sizes by size-class index: 4, 0xC, 0x14, 0x24, 0x34, 0x44 bytes. */
 extern const int lbl_802ED860[];
-/* Initializes a pool header and builds a linked free list of fixed-size blocks in the provided buffer. */
-void fn_80022064(void *arg0, void *arg1, void **arg2, int index, void *arg4, unsigned int size) {
+#define sBlockSizes lbl_802ED860
+
+/* Set up a fixed-size block pool: link it into the pool list, then thread the
+   buffer into a free list of blocks. */
+void initBlockPool(void *pool_, void *prevPool, void **nextLink, int sizeIndex, void *buffer, unsigned int bufferSize) {
     struct Node {
         void *prev;
         void **next;
@@ -11,27 +15,27 @@ void fn_80022064(void *arg0, void *arg1, void **arg2, int index, void *arg4, uns
         void *head;
         int unk10;
     };
-    struct Node *pool = (struct Node *)arg0;
-    unsigned int blockSize = lbl_802ED860[index];
+    struct Node *pool = (struct Node *)pool_;
+    unsigned int blockSize = sBlockSizes[sizeIndex];
     unsigned int blockStride = blockSize + 4;
-    unsigned int blockCount = size / blockStride;
+    unsigned int blockCount = bufferSize / blockStride;
     unsigned int i;
-    unsigned char *currentBlock = (unsigned char *)arg4;
+    unsigned char *currentBlock = (unsigned char *)buffer;
     unsigned char *nextBlock;
 
-    pool->prev = arg1;
-    pool->next = arg2;
-    ((struct Node *)arg1)->next = arg0;
-    *arg2 = arg0;
+    pool->prev = prevPool;
+    pool->next = nextLink;
+    ((struct Node *)prevPool)->next = pool_;
+    *nextLink = pool_;
     pool->entrySize = blockSize;
     for (i = 0; i < blockCount - 1; i++) {
         nextBlock = currentBlock + blockStride;
-        *(void **)currentBlock = arg0;
+        *(void **)currentBlock = pool_;
         *(void **)(currentBlock + 4) = nextBlock;
         currentBlock = nextBlock;
     }
-    *(void **)currentBlock = arg0;
+    *(void **)currentBlock = pool_;
     *(void **)(currentBlock + 4) = 0;
-    pool->head = arg4;
+    pool->head = buffer;
     pool->unk10 = 0;
 }

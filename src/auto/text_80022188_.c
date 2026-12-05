@@ -4,7 +4,7 @@
 extern unsigned int lbl_802ED860[];
 extern void *memAlloc(void *, unsigned int, unsigned int *);
 extern void *fn_80021F88(void *, unsigned int, unsigned int *);
-extern void fn_80022064(void *, void *, void *, int, void *, int);
+extern void initBlockPool(void *, void *, void *, int, void *, int);
 void *fn_80022188(void *arg0, unsigned int arg1, unsigned int *arg2)
 {
   unsigned int spC;
@@ -30,9 +30,7 @@ void *fn_80022188(void *arg0, unsigned int arg1, unsigned int *arg2)
   h = *((unsigned char **) (pool + 8));
   if ((h == 0) || ((*((unsigned int *) (h + 0xC))) == 0))
   {
-#pragma opt_common_subs off
-    cnt = 0xFEC / (lbl_802ED860[i] + 4);
-#pragma opt_common_subs on
+    cnt = 0xFEC / (lbl_802ED860[i & 0xFFFFFFFFFFFFFFFFu] + 4);
     if (cnt > 0x100)
     {
       cnt = 0x100;
@@ -64,12 +62,14 @@ void *fn_80022188(void *arg0, unsigned int arg1, unsigned int *arg2)
         sz2 = tbl[i] + 0x18;
         for (;;)
         {
-          p29 = (unsigned char *) memAlloc(arg0, (n23 * sz) + 0x14, &sp8);
+          unsigned int temp;
+          p29 = (unsigned char *) fn_80021D48(arg0, (n23 * sz) + 0x14, &sp8);
           if (p29 != 0)
           {
             break;
           }
-          n23 = sp8 / sz2;
+          temp = sp8 / sz2;
+          n23 = temp;
           if (n23 < 10)
           {
             if (arg2 != 0)
@@ -98,7 +98,7 @@ void *fn_80022188(void *arg0, unsigned int arg1, unsigned int *arg2)
       *((void **) (pool + 8)) = p29;
       *((void **) (pool + 4)) = p29;
     }
-    fn_80022064(p29, *((void **) (pool + 4)), *((void **) (pool + 8)), i, p29 + 0x14, r8 - 0x14);
+    initBlockPool(p29, *((void **) (pool + 4)), *((void **) (pool + 8)), i, p29 + 0x14, r8 - 0x14);
     *((void **) (pool + 8)) = p29;
   }
   h = *((unsigned char **) (pool + 8));
@@ -110,7 +110,7 @@ void *fn_80022188(void *arg0, unsigned int arg1, unsigned int *arg2)
   if ((*((unsigned int *) (h + 0xC))) == 0)
   {
     *((unsigned int *) (pool + 8)) = *((unsigned int *) (h + 4));
-    *((unsigned int *) (pool + 4)) = *((unsigned int *) ((*((unsigned char **) (pool + 4))) + 4));
+    *((unsigned int *) (pool - -4)) = *((unsigned int *) ((*((unsigned char **) (pool + 4))) + 4));
   }
   if (arg2 != 0)
   {
