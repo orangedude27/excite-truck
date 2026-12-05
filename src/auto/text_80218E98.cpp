@@ -6955,7 +6955,7 @@ extern "C" void* fn_80223FAC(void* self, s32 deletingFlag) {
 }
 
 extern "C" const char lbl_8033DA90[];
-extern "C" void fn_80224028(void *widget) {
+extern "C" void updateMovieWidget(void *widget) {
     s32 movie;
     s32 (*onMovieEnd)(void *);
 
