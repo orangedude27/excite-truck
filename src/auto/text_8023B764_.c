@@ -505,9 +505,10 @@ extern const char lbl_8034137C[]; /* "GameDoEve: eve [%s] contest [%s] at %s" */
  * contest's own name is read from. */
 #define contest_name_key lbl_8055BB34
 extern "C" void gameDoEvent(s32 eventId, s32 contestIdx) {
-    /* The contest's parameter table object (ContestEntry+0x20).  Slot 0x18
-     * reads an element of the table as a string, falling back on the name it
-     * is handed when the table has no such element. */
+    /* Runs one event contest ("GameDoEvent"): log which event, contest and track
+     * this (event, contest) pair picked, then run it with as many players as the
+     * debug console asked for (player_count, |value|): every player channel is set
+     * up first and released again once the race ends. */
     struct ParamTable {
         virtual void f0();
         virtual s32 hasElement(const char *elementName);
@@ -523,9 +524,6 @@ extern "C" void gameDoEvent(s32 eventId, s32 contestIdx) {
     s32 channelCount;
     const char *contestName;
 
-    /* Log which event, contest and track this (event, contest) pair picked,
-     * then run it with as many players as the debug console asked for: every
-     * player channel is set up first and released again once the race ends. */
     event = (struct EventRecord *)fn_80012820(eventId);
     contest = (struct ContestEntry *)fn_80012870(eventId, contestIdx);
     typeName = (const char *)fn_80007FF0(contest->type);
