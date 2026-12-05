@@ -126,7 +126,7 @@ void hcisu_h2_usb_cback(UINT8 event, INT8 status)
 	}
 }
 
-UINT16 hcisu_h2_receive_msg(UINT16 port_index, tHCISU_H2_CB *p_cb)
+/* HCISU H2 (USB transport) receive pump for one port: read bytes and run the per-port receive state machine (reset/idle, preamble, payload, drain), allocating a GKI buffer of the pool matching the packet type, validating the announced length, then queueing each completed HCI message to the HCISU task. */ UINT16 hcisu_h2_receive_msg(UINT16 port_index, tHCISU_H2_CB *p_cb)
 {
 	UINT16 bytes_read = 0;
 	UINT8 byte;
