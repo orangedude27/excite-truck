@@ -3918,13 +3918,13 @@ extern "C" void fn_800FE804(void *arg0);
 extern "C" const char lbl_80324E88[];
 extern "C" s32 fn_800F6F6C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     struct Scratch { s32 bankInfo[4]; s32 seqInfo[4]; } scratch;
-    u32 panicBase = (u32)lbl_80324E88;
+    register const char *panicBase = lbl_80324E88;
     void *soundArchive = *(void **)((u8 *)arg0 + 4);
     void *archive2;
     void *manager;
     void *task;
-    s32 value;
-    s32 has;
+    
+    s32 has = 0;
     if (*(void **)((u8 *)soundArchive + 0x10) == 0) {
         has = 0;
     } else {
@@ -3933,35 +3933,37 @@ extern "C" s32 fn_800F6F6C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     if (has == 0) return 1;
     archive2 = *(void * volatile *)((u8 *)arg0 + 4);
     if (*(s32 *)((u8 *)archive2 + 0x10) == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)panicBase, 0x2AC, (const char *)(panicBase + 0x288));
+        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(panicBase + 0, 0x2AC, panicBase + 0x288);
     }
     archive2 = *(void **)((u8 *)archive2 + 0x10);
-    value = *(s32 *)((u8 *)arg3 + 0x78);
-    if (((s32 (*)(void *, s32, s32 *))fn_800F27EC)(archive2, value, scratch.seqInfo) == 0) {
+    has = *(s32 *)((u8 *)arg3 + 0x78);
+    if (((s32 (*)(void *, s32, s32 *))fn_800F27EC)(archive2, has, scratch.seqInfo) == 0) {
         return 1;
     }
-    if (((s32 (*)(void *, s32, s32 *))fn_800F27F4)(archive2, value, scratch.bankInfo) == 0) {
+    if (((s32 (*)(void *, s32, s32 *))fn_800F27F4)(archive2, has, scratch.bankInfo) == 0) {
         return 1;
     }
-    value = *(s32 *)((u8 *)arg3 + 4);
-    if (value == 0) return 1;
+    has = *(s32 *)((u8 *)arg3 + 4);
+    if (has == 0) return 1;
     manager = fn_800FDE60();
-    if (fn_800FE0DC(manager) >= 0x30) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)panicBase, 0x5A5, (const char *)(panicBase + 0x528));
+    if (fn_800FE0DC(manager) < 0x30) {
+        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(panicBase + 0, 0x5A5, panicBase + 0x528);
     }
     task = Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(fn_800FDE60());
     if (task == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)panicBase, 0x5A7, (const char *)(panicBase + 0x590));
+        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(panicBase + 0, 0x5A7, panicBase + 0x590);
     }
     if (task != 0) {
+        s32 seq0 = scratch.seqInfo[0];
+        s32 bank0 = scratch.bankInfo[0];
         *(s32 *)((u8 *)task + 4) = 0;
         *(s32 *)((u8 *)task + 8) = 0;
         *(void **)((u8 *)task + 0xC) = arg3;
         *(void **)task = (void *)lbl_80325698;
         *(void **)((u8 *)task + 0x14) = archive2;
-        *(s32 *)((u8 *)task + 0x18) = scratch.seqInfo[0];
-        *(s32 *)((u8 *)task + 0x1C) = scratch.bankInfo[0];
-        *(s32 *)((u8 *)task + 0x20) = value;
+        *(s32 *)((u8 *)task + 0x18) = seq0;
+        *(s32 *)((u8 *)task + 0x1C) = bank0;
+        *(s32 *)((u8 *)task + 0x20) = has;
         *(s32 *)((u8 *)task + 0x24) = arg1;
         *(s32 *)((u8 *)task + 0x28) = arg2;
         *(void **)((u8 *)task + 0x2C) = (u8 *)arg0 + 8;
@@ -6230,7 +6232,7 @@ extern "C" u8 SCGetSoundMode(void);
 extern "C" void SetOutputMode__Q46nw4hbm3snd6detail9AxManagerFQ36nw4hbm3snd10OutputMode(s32);
 extern "C" void Setup__Q46nw4hbm3snd6detail20RemoteSpeakerManagerFv(void);
 extern "C" s32 Create__Q46nw4hbm3snd6detail10TaskThreadFl(s32);
-extern "C" s32 fn_800FA4C4(void *, s32);
+extern "C" s32 Create__Q46nw4hbm3snd6detail11SoundThreadFl(void *, s32);
 extern "C" s32 OSCreateThread(void *, void *, void *, void *, u32, s32, u32);
 extern "C" void OSInitThreadQueue(void *);
 extern "C" void OSResumeThread(void *);
@@ -6261,7 +6263,7 @@ extern "C" void InitSoundSystem__Q36nw4hbm3snd11SoundSystemFll(s32 arg0, s32 arg
     Setup__Q46nw4hbm3snd6detail20RemoteSpeakerManagerFv();
     if (((s32 (*)(void *, s32))Create__Q46nw4hbm3snd6detail10TaskThreadFl)(fn_800FE648(), arg1) == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(labels, 0x7e, labels + 0x48);
-    if (fn_800FA4C4(GetInstance__Q46nw4hbm3snd6detail11SoundThreadFv(), arg0) == 0)
+    if (Create__Q46nw4hbm3snd6detail11SoundThreadFl(GetInstance__Q46nw4hbm3snd6detail11SoundThreadFv(), arg0) == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(labels, 0x82, labels + 0x48);
 }
 #pragma pop
@@ -6337,7 +6339,7 @@ extern "C" void* __dt__10TitleSceneFv(void* this_, s32 flag) {
 }
 
 #pragma optimization_level 2
-extern "C" s32 fn_800FA4C4(void *threadObj, s32 priority) {
+extern "C" s32 Create__Q46nw4hbm3snd6detail11SoundThreadFl(void *threadObj, s32 priority) {
     /* SoundThread::Create: start the singleton SoundThread (lbl_80412CC8) at the
      * requested priority, lazily constructing it and registering its destructor on
      * first use; returns nonzero on success. */
@@ -6461,7 +6463,7 @@ extern "C" void fn_800FA6E8(void) {
      * Runs on every DSP sound-mix tick; the sound thread registers it with
      * AxManager (list node at its +0x2378) in its entry fn_800FA77C.  It first
      * runs the singleton SoundThread's lazy construction -- the same inlined
-     * Instance() body GetInstance(), fn_800FA4C4 and Shutdown() carry: clear
+     * Instance() body GetInstance(), Create__Q46nw4hbm3snd6detail11SoundThreadFl and Shutdown() carry: clear
      * the dummy-worker link list (count +0x2384, head/tail node +0x2388 /
      * +0x238c) and the thread's running flag (+0x2394), then queue the object's
      * destructor for exit.  It then posts message 1 to the thread's message

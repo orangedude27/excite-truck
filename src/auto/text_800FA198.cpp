@@ -6230,7 +6230,7 @@ extern "C" u8 SCGetSoundMode(void);
 extern "C" void SetOutputMode__Q46nw4hbm3snd6detail9AxManagerFQ36nw4hbm3snd10OutputMode(s32);
 extern "C" void Setup__Q46nw4hbm3snd6detail20RemoteSpeakerManagerFv(void);
 extern "C" s32 Create__Q46nw4hbm3snd6detail10TaskThreadFl(s32);
-extern "C" s32 fn_800FA4C4(void *, s32);
+extern "C" s32 Create__Q46nw4hbm3snd6detail11SoundThreadFl(void *, s32);
 extern "C" s32 OSCreateThread(void *, void *, void *, void *, u32, s32, u32);
 extern "C" void OSInitThreadQueue(void *);
 extern "C" void OSResumeThread(void *);
@@ -6261,7 +6261,7 @@ extern "C" void InitSoundSystem__Q36nw4hbm3snd11SoundSystemFll(s32 arg0, s32 arg
     Setup__Q46nw4hbm3snd6detail20RemoteSpeakerManagerFv();
     if (((s32 (*)(void *, s32))Create__Q46nw4hbm3snd6detail10TaskThreadFl)(fn_800FE648(), arg1) == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(labels, 0x7e, labels + 0x48);
-    if (fn_800FA4C4(GetInstance__Q46nw4hbm3snd6detail11SoundThreadFv(), arg0) == 0)
+    if (Create__Q46nw4hbm3snd6detail11SoundThreadFl(GetInstance__Q46nw4hbm3snd6detail11SoundThreadFv(), arg0) == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(labels, 0x82, labels + 0x48);
 }
 #pragma pop
@@ -6337,7 +6337,7 @@ extern "C" void* __dt__10TitleSceneFv(void* this_, s32 flag) {
 }
 
 #pragma optimization_level 2
-extern "C" s32 fn_800FA4C4(void *threadObj, s32 priority) {
+extern "C" s32 Create__Q46nw4hbm3snd6detail11SoundThreadFl(void *threadObj, s32 priority) {
     /* SoundThread::Create: start the singleton SoundThread (lbl_80412CC8) at the
      * requested priority, lazily constructing it and registering its destructor on
      * first use; returns nonzero on success. */
@@ -6461,7 +6461,7 @@ extern "C" void fn_800FA6E8(void) {
      * Runs on every DSP sound-mix tick; the sound thread registers it with
      * AxManager (list node at its +0x2378) in its entry fn_800FA77C.  It first
      * runs the singleton SoundThread's lazy construction -- the same inlined
-     * Instance() body GetInstance(), fn_800FA4C4 and Shutdown() carry: clear
+     * Instance() body GetInstance(), Create__Q46nw4hbm3snd6detail11SoundThreadFl and Shutdown() carry: clear
      * the dummy-worker link list (count +0x2384, head/tail node +0x2388 /
      * +0x238c) and the thread's running flag (+0x2394), then queue the object's
      * destructor for exit.  It then posts message 1 to the thread's message

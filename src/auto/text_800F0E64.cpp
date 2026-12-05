@@ -817,13 +817,6 @@ extern "C" void FreeAllChannel__Q46nw4hbm3snd6detail8SeqTrackFv(void *track) {
 #pragma use_lmw_stmw off
 extern "C" void ChannelCallbackFunc__Q46nw4hbm3snd6detail8SeqTrackFPQ46nw4hbm3snd6detail7ChannelQ56nw4hbm3snd6detail7Channel21ChannelCallbackStatusUl(void *channel, s32 status, void *track, u32 arg3) {
     void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...);
-    struct Strings {
-        char file[0xA0];
-        char m209[0x30];
-        char m20A[0x28];
-        char m220[0x2C];
-        char m229[0x40];
-    };
     struct Callback {
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
         virtual void f10(); virtual void f11(); virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15(); virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
@@ -832,11 +825,11 @@ extern "C" void ChannelCallbackFunc__Q46nw4hbm3snd6detail8SeqTrackFPQ46nw4hbm3sn
         virtual void f40(); virtual void f41(); virtual void f42(); virtual void f43(void *);
     };
     register u32 token;
-    register const struct Strings *s = (const struct Strings *)lbl_80324390;
+    register const char *file = lbl_80324390;
     if (channel == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(s->file, 0x209, s->m209);
+        Panic__Q26nw4hbm2dbFPCciPCce(file, 0x209, file + 0xA0);
     if (track == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(s->file, 0x20A, s->m20A);
+        Panic__Q26nw4hbm2dbFPCciPCce(file, 0x20A, file + 0xD0);
     switch (status) {
     case 0:
     case 2:
@@ -858,7 +851,7 @@ extern "C" void ChannelCallbackFunc__Q46nw4hbm3snd6detail8SeqTrackFPQ46nw4hbm3sn
         return;
     }
     if (node == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(s->file, 0x220, s->m220);
+        Panic__Q26nw4hbm2dbFPCciPCce(file, 0x220, file + 0xF8);
     void *next;
     while ((next = *(void **)((u8 *)node + 0xE4)) != 0) {
         if (next == channel) {
@@ -868,7 +861,7 @@ extern "C" void ChannelCallbackFunc__Q46nw4hbm3snd6detail8SeqTrackFPQ46nw4hbm3sn
         }
         node = next;
     }
-    Panic__Q26nw4hbm2dbFPCciPCce(s->file, 0x229, s->m229);
+    Panic__Q26nw4hbm2dbFPCciPCce(file, 0x229, file + 0x124);
     OSRestoreInterrupts(token);
 }
 #pragma pop
@@ -1540,16 +1533,16 @@ copy_if_valid:
 extern "C" const char lbl_80324868[];
 extern "C" void fn_800F2EAC(void *self, void *arg) {
     u8 *object = (u8 *)self;
-    const char (*base)[0x104] = (const char (*)[0x104])lbl_80324868;
+    const char *base = lbl_80324868;
     u8 *bytes = (u8 *)arg;
     u8 *table;
     u32 baseAddress;
     u8 *offsetPtr;
     u32 value;
     if (arg == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(base[0], 0x60, (const char *)base + 0x104);
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80324868, 0x60, base + 0x104);
     if ((*(u32 *)bytes - 0x53590000U) != 0x4d42U)
-        Panic__Q26nw4hbm2dbFPCciPCce(base[0], 0x63, (const char *)base + 0x138);
+        Panic__Q26nw4hbm2dbFPCciPCce(base, 0x63, base + 0x138);
     table = bytes + 8;
     *(u8 **)(object + 0x2c) = table;
     u32 offset = *(u32 *)(bytes + 8);
@@ -3011,9 +3004,20 @@ extern "C" unsigned char lbl_803257A0[];
 #pragma opt_propagation reset
 extern "C" s32 SetupSoundPlayer__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchivePPvPv(void *self, void *archive, void **pBuf, void *end) {
     struct PlayerInfo { s32 count; s32 size; };
-    s32 num = ((s32 (*)(void *))fn_800F27C4)(archive);
-    u8 *base = *(u8 **)pBuf;
-    u32 aligned = (((u32)base + (u32)(num * 0x48)) + 3) & ~3U;
+    s32 num;
+    u8 *player;
+    u32 i;
+    void *curPlayer;
+    s32 j;
+    u32 sz;
+    u8 *heap;
+    u8 *base;
+    u32 aligned;
+    void *vtable = (void *)lbl_803257A0;
+    u32 zero = 0;
+    num = ((s32 (*)(void *))fn_800F27C4)(archive);
+    base = *(u8 **)pBuf;
+    aligned = (((u32)base + (u32)(num * 0x48)) + 3) & ~3U;
     if ((s32)(aligned - (u32)end) > 0) {
         return 0;
     }
@@ -3021,12 +3025,10 @@ extern "C" s32 SetupSoundPlayer__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3s
     *(u8 **)((u8 *)self + 0x74) = base;
     *(s32 *)((u8 *)self + 0x70) = num;
     {
-        void *vtable = (void *)lbl_803257A0;
-        u32 zero = 0;
-        u8 *player = base;
-        u32 i = 0;
+        player = base;
+        i = 0;
         for (; i < (u32)num; i++, player += 0x48) {
-            void *curPlayer = player;
+            curPlayer = player;
             if (player != 0) {
                 curPlayer = ((void *(*)(void *))__ct__Q36nw4hbm3snd11SoundPlayerFv)(player);
             }
@@ -3036,11 +3038,9 @@ extern "C" s32 SetupSoundPlayer__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3s
                     ((void (*)(void *, s32))SetPlayableSoundCount__Q36nw4hbm3snd11SoundPlayerFi)(curPlayer, info.count);
                     ((void (*)(void *, s32))detail_SetPlayableSoundLimit__Q36nw4hbm3snd11SoundPlayerFi)(curPlayer, info.count);
                     if (info.size != 0) {
-                        s32 j = 0;
-                        for (; j < info.count; j++) {
-                            u8 *heap = *(u8 **)pBuf;
+                        for (j = 0; j < info.count; j++) {
+                            heap = *(u8 **)pBuf;
                             u32 next = ((u32)heap + (u32)info.size + 0x3F) & ~3U;
-                            u32 sz;
                             if ((s32)(next - (u32)end) > 0) {
                                 return 0;
                             }
@@ -3048,19 +3048,13 @@ extern "C" s32 SetupSoundPlayer__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3s
                             sz = (u32)info.size;
                             if (heap != 0) {
                                 ((void *(*)(void *))fn_800F8310)(heap);
-                                *(void **)heap = vtable;
-                                *(u32 *)(heap + 0x2C) = zero;
-                                *(u32 *)(heap + 0x30) = zero;
-                                *(u32 *)(heap + 0x34) = zero;
-                                *(u32 *)(heap + 0x38) = zero;
-                                switch (((s32 (*)(void *, void *, u32))fn_800F83C8)(heap, heap + 0x3C, sz)) {
-                                case 0:
-                                    heap = 0;
-                                    break;
-                                default:
-                                    break;
-                                }
+                                *(void **)heap = (void *)lbl_803257A0;
+                                *(u32 *)(heap + 0x2C) = 0;
+                                *(u32 *)(heap + 0x30) = 0;
+                                *(u32 *)(heap + 0x34) = 0;
+                                *(u32 *)(heap + 0x38) = 0;
                             }
+                            heap = ((s32 (*)(void *, void *, u32))fn_800F83C8)(heap, heap + 0x3C, sz) ? heap : 0;
                             if (heap == 0) {
                                 return 0;
                             }
@@ -3527,13 +3521,12 @@ extern "C" s32 fn_800F65F0(void *arg0, void **arg1, u32 arg2, s32 arg3, s32 arg4
             u32 soundInfo[3];
         } local;
     } stack;
-    void *options = arg6;
     register s32 startOffset;
     void *stream;
     void *sound;
-    register s32 playerIndex;
-    register s32 startPosition;
     register s32 soundCount;
+    register s32 startPosition;
+    register s32 playerIndex;
     register u32 soundIndex;
     register s32 loop;
     register s32 result;
@@ -3562,18 +3555,18 @@ extern "C" s32 fn_800F65F0(void *arg0, void **arg1, u32 arg2, s32 arg3, s32 arg4
     startPosition = 1;
     playerIndex = 0;
     startOffset = 1;
-    if (options != 0) {
-        register u32 value = *(u32 *)((u8 *)options + 8);
+    if (arg6 != 0) {
+        register u32 value = *(u32 *)((u8 *)arg6 + 8);
         if (value != -1U) {
             soundIndex = value;
         }
-        result = *(s32 *)((u8 *)options + 0xC);
+        result = *(s32 *)((u8 *)arg6 + 0xC);
         if (result >= 0) {
             soundCount = result;
         }
-        startPosition = *(u32 *)((u8 *)options + 0);
-        playerIndex = *(s32 *)((u8 *)options + 4);
-        startOffset = *(s32 *)((u8 *)options + 0x10);
+        startPosition = *(u32 *)((u8 *)arg6 + 0);
+        playerIndex = *(s32 *)((u8 *)arg6 + 4);
+        startOffset = *(s32 *)((u8 *)arg6 + 0x10);
     }
     loop = soundCount;
     if (arg5 != 0) {
@@ -3594,7 +3587,7 @@ extern "C" s32 fn_800F65F0(void *arg0, void **arg1, u32 arg2, s32 arg3, s32 arg4
             return 1;
         }
         fn_800E9BA4(sound, arg2);
-        register result = PrepareSeqImpl__Q36nw4hbm3snd18SoundArchivePlayerFPQ46nw4hbm3snd6detail8SeqSoundPCQ46nw4hbm3snd12SoundArchive9SoundInfoPCQ46nw4hbm3snd12SoundArchive12SeqSoundInfoi(arg0, sound, stack.local.soundInfo, stack.local.seqInfo, startOffset);
+        result = PrepareSeqImpl__Q36nw4hbm3snd18SoundArchivePlayerFPQ46nw4hbm3snd6detail8SeqSoundPCQ46nw4hbm3snd12SoundArchive9SoundInfoPCQ46nw4hbm3snd12SoundArchive12SeqSoundInfoi(arg0, sound, stack.local.soundInfo, stack.local.seqInfo, startOffset);
         if (result != 0) {
             ((DummyStrmLoadStream *)sound)->f10();
         } else {
@@ -3695,7 +3688,7 @@ extern "C" s32 PrepareSeqImpl__Q36nw4hbm3snd18SoundArchivePlayerFPQ46nw4hbm3snd6
     void *stream;
     void *fileData;
     void *mutex;
-    register void *memory;
+    void *memory;
     u32 fileSize;
     register s32 status;
     void *base;
@@ -3750,77 +3743,104 @@ extern "C" s32 PrepareSeqImpl__Q36nw4hbm3snd18SoundArchivePlayerFPQ46nw4hbm3snd6
 extern "C" void *LoadGroup__Q46nw4hbm3snd6detail18SoundArchiveLoaderFUlPQ36nw4hbm3snd22SoundMemoryAllocatablePPvUl(void *, u32, void *, void **, u32);
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" BOOL fn_800F6C7C(void *arg0, u32 arg1, void *arg2, u32 arg3) {
-    char *fileName = (char *)lbl_80324E88;
-    void *waveDataAddress;
-    u8 loader[0x220];
-    u32 *table;
-
-    if (*(void * volatile *)((u8 *)arg0 + 0x10) == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(fileName, 0x518, fileName + 0x2A0);
+extern "C" BOOL fn_800F6C7C(void *arg0, u32 arg1, void *arg2, u32 arg3)
+{
+  const char *fileName = lbl_80324E88;
+  void *waveDataAddress;
+  u8 loader[0x220];
+  u32 *table;
+  void *temp;
+  temp = *((void * volatile *) (((u8 *) arg0) + 0x10));
+  if (temp == 0)
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce(lbl_80324E88, 0x518, fileName + 0x2A0);
+  }
+  if (arg3 & 0x1F)
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce(lbl_80324E88, 0x519, fileName + 0x4D4, arg3);
+  }
+  {
+    void *archive = *((void * volatile *) (((u8 *) arg0) + 0x10));
+    if ((archive == 0 ? 0 : fn_800F273C(archive)) == 0)
+    {
+      return 0;
     }
-    if (arg3 & 0x1F) {
-        Panic__Q26nw4hbm2dbFPCciPCce(fileName, 0x519, fileName + 0x4D4, arg3);
+  }
+  if (arg1 >= ((u32) fn_800F27CC(*((void * volatile *) (((u8 *) arg0) + 0x10)))))
+  {
+    return 0;
+  }
+  table = *((u32 **) (((u8 *) arg0) + 0x14));
+  u32 loaded;
+  if (table == 0)
+  {
+    if (table == 0)
+    {
+      Warning__Q26nw4hbm2dbFPCciPCce(lbl_80324E88, 0x333, fileName + 0x2D0);
     }
-    if ((*(void * volatile *)((u8 *)arg0 + 0x10) == 0 ? 0 : fn_800F273C(*(void * volatile *)((u8 *)arg0 + 0x10))) == 0) {
-        return 0;
-    }
-    if (arg1 >= (u32)fn_800F27CC(*(void * volatile *)((u8 *)arg0 + 0x10))) {
-        return 0;
-    }
-
-    table = *(u32 **)((u8 *)arg0 + 0x14);
-    u32 loaded = 0;
-    if (table == 0) {
-        if (table == 0)
-            Warning__Q26nw4hbm2dbFPCciPCce(fileName, 0x333, fileName + 0x2D0);
-    } else if (arg1 >= table[0]) {
-        loaded = 0;
-    } else {
-        loaded = *(u32 *)((u8 *)table + arg1 * 8 + 4);
-    }
-    if (loaded != 0) {
-        return 1;
-    }
-    if (arg2 == 0) {
-        return 0;
-    }
-
-    fn_800F41D0(loader, (s32)*(void * volatile *)((u8 *)arg0 + 0x10));
-    arg3 = (u32)LoadGroup__Q46nw4hbm3snd6detail18SoundArchiveLoaderFUlPQ36nw4hbm3snd22SoundMemoryAllocatablePPvUl(
-        loader, arg1, arg2, &waveDataAddress, arg3);
-    if (arg3 == 0) {
-        fn_800F420C((s32)loader, -1);
-        return 0;
-    }
-
-    table = *(u32 **)((u8 *)arg0 + 0x14);
-    if (table == 0) {
-        if (table == 0)
-            Warning__Q26nw4hbm2dbFPCciPCce(fileName, 0x34D, fileName + 0x388);
-    } else {
-        if (arg1 >= table[0]) {
-            Panic__Q26nw4hbm2dbFPCciPCce(fileName, 0x351, fileName + 0x3E0, arg1, 0);
-        }
-        table = *(u32 **)((u8 *)arg0 + 0x14);
-        *(u32 *)((u8 *)table + arg1 * 8 + 4) = arg3;
-    }
-
-    arg3 = (u32)waveDataAddress;
-    table = *(u32 **)((u8 *)arg0 + 0x14);
-    if (table == 0) {
-        if (table == 0)
-            Warning__Q26nw4hbm2dbFPCciPCce(fileName, 0x380, fileName + 0x420);
-    } else {
-        if (arg1 >= table[0]) {
-            Panic__Q26nw4hbm2dbFPCciPCce(fileName, 0x384, fileName + 0x3E0, arg1, 0);
-        }
-        table = *(u32 **)((u8 *)arg0 + 0x14);
-        *(u32 *)((u8 *)table + arg1 * 8 + 8) = arg3;
-    }
-
-    fn_800F420C((s32)loader, -1);
+    loaded = 0;
+  }
+  else
+    if (arg1 >= table[0])
+  {
+    loaded = 0;
+  }
+  else
+  {
+    loaded = *((u32 *) ((((u8 *) table) + (arg1 * 8)) + 4));
+  }
+  if (loaded != 0)
+  {
     return 1;
+  }
+  if (arg2 == 0)
+  {
+    return 0;
+  }
+  fn_800F41D0(loader, (s32) (*((void * volatile *) (((u8 *) arg0) + 0x10))));
+  arg3 = (u32) LoadGroup__Q46nw4hbm3snd6detail18SoundArchiveLoaderFUlPQ36nw4hbm3snd22SoundMemoryAllocatablePPvUl(loader, arg1, arg2, &waveDataAddress, arg3);
+  if (arg3 == 0)
+  {
+    fn_800F420C((s32) loader, -1);
+    return 0;
+  }
+  table = *((u32 * volatile *) (((u8 *) arg0) + 0x14));
+  if (table == 0)
+  {
+    if (table == 0)
+    {
+      Warning__Q26nw4hbm2dbFPCciPCce(lbl_80324E88, 0x34D, fileName + 0x388);
+    }
+  }
+  else
+  {
+    if (arg1 >= table[0])
+    {
+      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80324E88, 0x351, fileName + 0x3E0, arg1, 0);
+    }
+    table = *((u32 * volatile *) (((u8 *) arg0) + 0x14));
+    *((u32 *) ((((u8 *) table) + (arg1 * 8)) + 4)) = arg3;
+  }
+  arg3 = (u32) waveDataAddress;
+  table = *((u32 * volatile *) (((u8 *) arg0) + 0x14));
+  if (table == 0)
+  {
+    if (table == 0)
+    {
+      Warning__Q26nw4hbm2dbFPCciPCce(fileName, 0x380, fileName + 0x420);
+    }
+  }
+  else
+  {
+    if (arg1 >= table[0])
+    {
+      Panic__Q26nw4hbm2dbFPCciPCce(fileName, 0x384, fileName + 0x3E0, arg1, 0);
+    }
+    table = *((u32 * volatile *) (((u8 *) arg0) + 0x14));
+    *((u32 *) ((((u8 *) table) + (arg1 * 8)) + 8)) = arg3;
+  }
+  fn_800F420C((s32) loader, -1);
+  return 1;
 }
 #pragma pop
 /* nw4r::snd::SoundArchivePlayer::InvalidateData(const void *start,
@@ -4139,8 +4159,8 @@ extern "C" s32 fn_800F73E4(void *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 }
 
 extern "C" s32 fn_800F7528(void *self, void *arg1, unsigned long arg2, long arg3, int arg4, unsigned long arg5, long arg6, bool arg7, __StrmLoadCommandRef &arg8, unsigned long arg9, unsigned long arg10, unsigned long arg11) {
-    void *reader = *(void **)((u8 *)self + 4);
     register const char *base = lbl_80324E88;
+    void *reader = *(void **)((u8 *)self + 4);
     void *fileInfo = *(void **)((u8 *)reader + 0x10);
     s32 result;
     if (fileInfo == 0)
@@ -6012,20 +6032,14 @@ extern "C" void SetPlayableSoundCount__Q36nw4hbm3snd11SoundPlayerFi(void *self, 
         virtual void f7();
         virtual void Remove();
     };
-    struct MsgPool {
-        char file[0x84];
-        char m1[0x24];
-        char m2[0x24];
-        char m3[0x24];
-    };
-    register MsgPool *message = (MsgPool *)lbl_80325C50;
+    register u8 *message = lbl_80325C50;
     u8 *p = (u8 *)self;
     if (count < 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(message->file, 0x20F, message->m1);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)message, 0x20F, (const char *)(message + 0x84));
     *(u16 *)(p + 0x24) = (u16)count;
     if (p[0x2D] != 0) {
         if ((u16)count > *(u16 *)(p + 0x26))
-            Warning__Q26nw4hbm2dbFPCciPCce(message->file, 0x217, message->m2);
+            Warning__Q26nw4hbm2dbFPCciPCce((const char *)message, 0x217, (const char *)(message + 0xA8));
         u16 current = *(u16 *)(p + 0x24);
         u16 maximum = *(u16 *)(p + 0x26);
         if (current > maximum)
@@ -6042,7 +6056,7 @@ extern "C" void SetPlayableSoundCount__Q36nw4hbm3snd11SoundPlayerFi(void *self, 
         if (node == 0)
             ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80326378, 0x193, lbl_80326354);
         if (node == 0)
-            ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(message->file, 0x220, message->m3);
+            ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)((const char *)message, 0x220, (const char *)(message + 0xCC));
         ((SoundNode *)node)->Remove();
     }
 }
@@ -6066,68 +6080,44 @@ extern "C" const char lbl_80326384[];
 extern "C" const char lbl_80326378[];
 extern "C" const char lbl_80326354[];
 #pragma opt_propagation off
-extern "C" int CheckPlayableSoundCount__Q36nw4hbm3snd11SoundPlayerFiPQ46nw4hbm3snd6detail19ExternalSoundPlayer(void *self, int priority, void *external)
-{
-  u8 *first;
-  u8 *sound;
-  int limit;
-  if ((*((u16 *) (((u8 *) self) + 0x24))) == 0)
-  {
-    return 0;
-  }
-  while ((*((s32 *) self)) >= (*((u16 *) (((u8 *) self) + 0x24))))
-  {
-    if ((*((s32 *) (((u8 *) self) + 0xC))) == 0)
-    {
-      Panic__Q26nw4hbm2dbFPCciPCce(lbl_803263A8, 0x1F1, lbl_80326384);
-    }
-    first = *((u8 **) (((u8 *) self) + 0x10));
-    if (first == 0)
-    {
-      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326348, 0x23D, lbl_80326324);
-    }
-    sound = first - 0xC8;
-    if (sound == 0)
-    {
-      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326378, 0x193, lbl_80326354);
-    }
-    if (sound == 0)
-    {
-      return 0;
-    }
-    limit = sound[0x74] + (*((s32 *) (sound + 0x40)));
-    limit = (limit > 0x7F) ? (0x7F) : ((limit < 0) ? (0) : (limit));
-    if (priority < limit)
-    {
-      return 0;
-    }
-    ((DummyCheckPlayable *) (first - 0xC8))->f7();
-  }
-
-  if (external != 0)
-  {
-    if ((*((u16 *) (((u8 *) external) + 0xC))) == 0)
-    {
-      return 0;
-    }
-    while ((*((s32 *) external)) >= (*((u16 *) (((u8 *) external) + 0xC))))
-    {
-      sound = (u8 *) GetLowestPrioritySound__Q46nw4hbm3snd6detail19ExternalSoundPlayerFv(external);
-      if (sound == 0)
-      {
+extern "C" int CheckPlayableSoundCount__Q36nw4hbm3snd11SoundPlayerFiPQ46nw4hbm3snd6detail19ExternalSoundPlayer(void *self, int priority, void *external) {
+    u8 *first;
+    u8 *sound = first - 0xC8;
+    int limit;
+    if (*(u16 *)((u8 *)self + 0x24) == 0)
         return 0;
-      }
-      limit = sound[0x74] + (*((s32 *) (sound + 0x40)));
-      limit = (limit > 0x7F) ? (0x7F) : ((limit < 0) ? (0) : (limit));
-      if (priority < limit)
-      {
-        return 0;
-      }
-      ((DummyCheckPlayable *) sound)->f7();
+    while (*(s32 *)self >= *(u16 *)((u8 *)self + 0x24)) {
+        if (*(s32 *)((u8 *)self + 0xC) == 0)
+            Panic__Q26nw4hbm2dbFPCciPCce(lbl_803263A8, 0x1F1, lbl_80326384);
+        first = *(u8 **)((u8 *)self + 0x10);
+        if (first == 0)
+            Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326348, 0x23D, lbl_80326324);
+        sound = first - 0xC8;
+        if (sound == 0)
+            Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326378, 0x193, lbl_80326354);
+        if (sound == 0)
+            return 0;
+        limit = sound[0x74] + *(s32 *)(sound + 0x40);
+        limit = (limit > 0x7F) ? 0x7F : ((limit < 0) ? 0 : limit);
+        if (priority < limit)
+            return 0;
+        ((DummyCheckPlayable *)sound)->f7();
     }
-
-  }
-  return 1;
+    if (external != 0) {
+        if (*(u16 *)((u8 *)external + 0xC) == 0)
+            return 0;
+        while (*(s32 *)external >= *(u16 *)((u8 *)external + 0xC)) {
+            sound = (u8 *)GetLowestPrioritySound__Q46nw4hbm3snd6detail19ExternalSoundPlayerFv(external);
+            if (sound == 0)
+                return 0;
+            limit = sound[0x74] + *(s32 *)(sound + 0x40);
+            limit = (limit > 0x7F) ? 0x7F : ((limit < 0) ? 0 : limit);
+            if (priority < limit)
+                return 0;
+            ((DummyCheckPlayable *)sound)->f7();
+        }
+    }
+    return 1;
 }
 #pragma opt_propagation reset
 extern "C" void detail_AppendPlayerHeap__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3snd6detail10PlayerHeap(void *player, void *heap) {
@@ -6240,7 +6230,7 @@ extern "C" u8 SCGetSoundMode(void);
 extern "C" void SetOutputMode__Q46nw4hbm3snd6detail9AxManagerFQ36nw4hbm3snd10OutputMode(s32);
 extern "C" void Setup__Q46nw4hbm3snd6detail20RemoteSpeakerManagerFv(void);
 extern "C" s32 Create__Q46nw4hbm3snd6detail10TaskThreadFl(s32);
-extern "C" s32 fn_800FA4C4(void *, s32);
+extern "C" s32 Create__Q46nw4hbm3snd6detail11SoundThreadFl(void *, s32);
 extern "C" s32 OSCreateThread(void *, void *, void *, void *, u32, s32, u32);
 extern "C" void OSInitThreadQueue(void *);
 extern "C" void OSResumeThread(void *);
@@ -6271,7 +6261,7 @@ extern "C" void InitSoundSystem__Q36nw4hbm3snd11SoundSystemFll(s32 arg0, s32 arg
     Setup__Q46nw4hbm3snd6detail20RemoteSpeakerManagerFv();
     if (((s32 (*)(void *, s32))Create__Q46nw4hbm3snd6detail10TaskThreadFl)(fn_800FE648(), arg1) == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(labels, 0x7e, labels + 0x48);
-    if (fn_800FA4C4(GetInstance__Q46nw4hbm3snd6detail11SoundThreadFv(), arg0) == 0)
+    if (Create__Q46nw4hbm3snd6detail11SoundThreadFl(GetInstance__Q46nw4hbm3snd6detail11SoundThreadFv(), arg0) == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(labels, 0x82, labels + 0x48);
 }
 #pragma pop
@@ -6347,7 +6337,7 @@ extern "C" void* __dt__10TitleSceneFv(void* this_, s32 flag) {
 }
 
 #pragma optimization_level 2
-extern "C" s32 fn_800FA4C4(void *threadObj, s32 priority) {
+extern "C" s32 Create__Q46nw4hbm3snd6detail11SoundThreadFl(void *threadObj, s32 priority) {
     /* SoundThread::Create: start the singleton SoundThread (lbl_80412CC8) at the
      * requested priority, lazily constructing it and registering its destructor on
      * first use; returns nonzero on success. */
@@ -6471,7 +6461,7 @@ extern "C" void fn_800FA6E8(void) {
      * Runs on every DSP sound-mix tick; the sound thread registers it with
      * AxManager (list node at its +0x2378) in its entry fn_800FA77C.  It first
      * runs the singleton SoundThread's lazy construction -- the same inlined
-     * Instance() body GetInstance(), fn_800FA4C4 and Shutdown() carry: clear
+     * Instance() body GetInstance(), Create__Q46nw4hbm3snd6detail11SoundThreadFl and Shutdown() carry: clear
      * the dummy-worker link list (count +0x2384, head/tail node +0x2388 /
      * +0x238c) and the thread's running flag (+0x2394), then queue the object's
      * destructor for exit.  It then posts message 1 to the thread's message
@@ -6548,7 +6538,7 @@ extern "C" const char lbl_803264AC[];
 extern "C" const char lbl_803264D0[];
 extern "C" void fn_800FA7E0(void *self) {
     unsigned long message;
-    unsigned long state;
+    long state;
     u8 *p = (u8 *)self;
     for (;;) {
         OSReceiveMessage(p + 0x2338, &message, 1);
@@ -6703,11 +6693,10 @@ extern "C" const char lbl_80326738[];
 extern "C" char lbl_805598F8;
 #pragma scheduling 750
 extern "C" s32 fn_800FAB98(void *arg0, void *arg1) {
-    s32 valid = *(s32 *)arg0;
     void *base = arg0;
     void *ref;
     void *data;
-    if (valid == 0)
+    if (*(u32 *)base == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326518, 0x89, lbl_80326688);
     ref = *(void **)((u8 *)base + 4);
     ref = (u8 *)ref + 8;
@@ -6830,8 +6819,8 @@ extern "C" s32 fn_800FAF10(void *arg0, void *arg1, u32 arg2, s32 arg3) {
         virtual void f2();
         virtual u32 f3(void *, u32);
         virtual void f4();
-        virtual void f5();
         virtual void f6();
+        virtual void f5();
         virtual void f7();
         virtual void f8();
         virtual void f9();
@@ -6844,13 +6833,13 @@ extern "C" s32 fn_800FAF10(void *arg0, void *arg1, u32 arg2, s32 arg3) {
     };
     const char *file = lbl_80326518;
     u8 buf[0x5F];
-    s32 *temp_r3_5;
+    u32 temp_r4;
     s32 *temp_r3_6;
     s32 temp_r30;
     s32 temp_r6;
     u16 temp_r0;
     u16 temp_r0_2;
-    u32 temp_r4;
+    s32 *temp_r3_5;
     u32 temp_r4_2;
     u32 temp_r29;
     u32 var_r0;
@@ -6880,8 +6869,7 @@ extern "C" s32 fn_800FAF10(void *arg0, void *arg1, u32 arg2, s32 arg3) {
             if (temp_r0 > 0x100U) {
                 Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x3F, file + 0x8C);
             }
-            temp_r4 = *(volatile u16 *)(temp_r30 + 6);
-            var_r0 = (u32)(~(temp_r4 & ~0x100U) - ((0x100U - temp_r4) >> 1)) >> 0x1FU;
+            var_r0 = (*(volatile u16 *)(temp_r30 + 6) <= 0x100);
         }
     }
     if ((s32)var_r0 == 0) {
@@ -6893,8 +6881,11 @@ extern "C" s32 fn_800FAF10(void *arg0, void *arg1, u32 arg2, s32 arg3) {
     temp_r6 = *(s32 *)(temp_r30 + 0x10);
     temp_r29 = temp_r6 + *(s32 *)(temp_r30 + 0x14);
     (*(DummyStream **)arg0)->f15(0, 0, temp_r6);
-    if ((*(DummyStream **)arg0)->f3(arg1, temp_r29) != temp_r29) {
-        return 0;
+    {
+        u32 readBytes = (*(DummyStream **)arg0)->f3(arg1, temp_r29);
+        if (readBytes != temp_r29) {
+            return 0;
+        }
     }
     if (arg1 == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x5F, file + 0x14);
@@ -6918,15 +6909,13 @@ extern "C" s32 fn_800FAF10(void *arg0, void *arg1, u32 arg2, s32 arg3) {
             if (temp_r0_2 > 0x100U) {
                 Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x3F, file + 0x8C);
             }
-            temp_r4_2 = *(volatile u16 *)((char *)arg1 + 6);
-            var_r0_2 = (u32)(~(temp_r4_2 & ~0x100U) - ((0x100U - temp_r4_2) >> 1)) >> 0x1FU;
+            var_r0_2 = (*(volatile u16 *)((char *)arg1 + 6) <= 0x100);
         }
     }
-    if ((s32)var_r0_2 == 0) {
-        goto ret0;
-    }
+    if ((s32)var_r0_2 != 0)
+    {
     *(void **)((char *)arg0 + 4) = arg1;
-    temp_r3_5 = (s32 *)((u8 *)arg1 + *(s32 *)((char *)arg1 + 0x10));
+    temp_r3_5 = (s32 *)(*(u32 *)((char *)arg1 + 0x10) + (u32)arg1);
     *(s32 **)((char *)arg0 + 8) = temp_r3_5;
     if (*(volatile u32 *)temp_r3_5 != 0x48454144U) {
         Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x68, file + 0xE4);
@@ -6936,13 +6925,11 @@ extern "C" s32 fn_800FAF10(void *arg0, void *arg1, u32 arg2, s32 arg3) {
     if (*(volatile u8 *)((char *)temp_r3_6 + 9) != 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(&lbl_805598F8, 0x6F, lbl_80326738);
     }
-    if ((*(u32 *)((char *)GetDataRefAddressImpl__Q46nw4hbm3snd6detail4UtilFQ56nw4hbm3snd6detail4Util7RefTypeUlPCv(*temp_r27, *(u32 *)(temp_r27 + 4), temp_r27) + 0x18) & 0x1F) == 0) {
-        goto ret0;
+    if ((*(u32 *)((char *)GetDataRefAddressImpl__Q46nw4hbm3snd6detail4UtilFQ56nw4hbm3snd6detail4Util7RefTypeUlPCv(*temp_r27, *(u32 *)(temp_r27 + 4), temp_r27) + 0x18) & 0x1F) != 0) {
+        Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x6C, file + 0x13C);
     }
-    Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x6C, file + 0x13C);
+    }
     return 1;
-ret0:
-    return 0;
 }
 
 extern "C" void fn_8002F53C(void *, void *, void *, int, int);
@@ -7396,11 +7383,11 @@ extern "C" void UpdatePlayingBlockIndex__Q46nw4hbm3snd6detail10StrmPlayerFv(void
     *(s32 *)(self + 0x80) = value;
     if (value > *(s32 *)(self + 0x88)) {
         if (self[0x11] != 0) {
-            s32 block, i;
             u32 irq, loopEnd;
+            s32 block, i;
             block = *(s32 *)(self + 0x54);
             *(s32 *)(self + 0x80) = *(s32 *)(self + 0x84);
-            if (block < 0x7FFFFFFF) *(s32 *)(self + 0x54) = block + 1;
+            if (0x7FFFFFFF > block) *(s32 *)(self + 0x54) = block + 1;
             loopEnd = (u32)(*(s32 *)(self + 0x78) * *(s32 *)(self + 0x30));
             if (*(void **)(self + 0x438) == 0) Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x19E, file + 0x44);
             irq = OSDisableInterrupts();
@@ -7417,11 +7404,11 @@ extern "C" void UpdatePlayingBlockIndex__Q46nw4hbm3snd6detail10StrmPlayerFv(void
     value = *(s32 *)(self + 0x7C) + 1;
     *(s32 *)(self + 0x7C) = value;
     if (value >= *(s32 *)(self + 0x78)) {
-        s32 block, i;
         u32 irq, loopEnd;
+        s32 block, i;
         block = *(s32 *)(self + 0x6C);
-        loopEnd = (u32)(block * *(s32 *)(self + 0x30));
         *(s32 *)(self + 0x7C) = 0;
+        loopEnd = (u32)((int)block * *(s32 *)(self + 0x30));
         *(s32 *)(self + 0x78) = block;
         if (*(void **)(self + 0x438) == 0) Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x19E, file + 0x44);
         irq = OSDisableInterrupts();
@@ -7438,7 +7425,7 @@ extern "C" void UpdatePlayingBlockIndex__Q46nw4hbm3snd6detail10StrmPlayerFv(void
         if (self[0x51] == 0) Warning__Q26nw4hbm2dbFPCciPCce(file + 0, 0x1DC, file + 0xB4);
         if (self[0x50] == 0 && self[0x51] != 0) {
             s32 i;
-            u32 irq;
+            register s32 irq;
             u16 samples[3];
             irq = OSDisableInterrupts();
             p = self;
@@ -7456,21 +7443,21 @@ extern "C" void UpdatePlayingBlockIndex__Q46nw4hbm3snd6detail10StrmPlayerFv(void
         self[0x50] = 0;
     }
     if (*(s32 *)(self + 0x80) == *(s32 *)(self + 0x88) - 1) {
-        s32 next = *(s32 *)(self + 0x7C) + 1;
+        register s32 next = *(s32 *)(self + 0x7C) + 1;
         if (self[0x11] != 0) {
-            s32 i, following, block;
             u32 irq, loopStart, loopEnd;
+            s32 i, following, block;
             following = next + 1;
             block = *(s32 *)(self + 0x78);
             if (following >= block) following -= block;
             irq = OSDisableInterrupts();
-            loopEnd = (u32)(*(s32 *)(self + 0x38) + next * *(s32 *)(self + 0x30));
+            loopEnd = (u32)(*(s32 *)(self + 0x38) + (int)next * *(s32 *)(self + 0x30));
             loopStart = (u32)(following * *(s32 *)(self + 0x30));
             if (*(void **)(self + 0x438) == 0) Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x19E, file + 0x44);
             {
                 u32 innerIrq = OSDisableInterrupts();
                 p = self;
-                for (i = 0; i < *(s32 *)(self + 0x4A0); ++i) {
+                for (i = 0; (int)i < *(s32 *)(self + 0x4A0); ++i) {
                     SetLoopStart__Q46nw4hbm3snd6detail7AxVoiceFiPCvUl(*(void **)(self + 0x438), i, *(void **)(p + 0x4A8), loopStart);
                     SetLoopEnd__Q46nw4hbm3snd6detail7AxVoiceFiPCvUl(*(void **)(self + 0x438), i, *(void **)(p + 0x4A8), loopEnd);
                     p += 0x38;
@@ -7480,8 +7467,8 @@ extern "C" void UpdatePlayingBlockIndex__Q46nw4hbm3snd6detail10StrmPlayerFv(void
             }
             if (self[0x10] == 2) {
                 if (*(u32 *)((u8 *)*(void **)(self + 0x438) + 0x118) == 0) {
+                    register s32 j;
                     SetVoiceType__Q46nw4hbm3snd6detail7AxVoiceFQ56nw4hbm3snd6detail7AxVoice9VoiceType(*(void **)(self + 0x438), 0);
-                    s32 j;
                     p = self + 0x4D8;
                     for (j = 0; j < *(s32 *)(self + 0x4A0); ++j) {
                         fn_800E5A8C(*(void **)(self + 0x438), j, *(u32 *)((u8 *)*(void **)(self + 0x438) + 0x118), p);
@@ -7493,8 +7480,8 @@ extern "C" void UpdatePlayingBlockIndex__Q46nw4hbm3snd6detail10StrmPlayerFv(void
             OSRestoreInterrupts(irq);
             return;
         }
-        s32 i;
-        u32 irq;
+        long i;
+        register u32 irq;
         irq = OSDisableInterrupts();
         p = self;
         for (i = 0; i < *(s32 *)(self + 0x4A0); ++i) {
@@ -7938,219 +7925,236 @@ extern "C" void Setup__Q46nw4hbm3snd6detail10StrmPlayerFPCQ56nw4hbm3snd6detail10
 extern "C" s32 AllocChannels__Q46nw4hbm3snd6detail10StrmPlayerFii(void *, s32, s32);
 extern "C" u32 GetSampleByByte__Q46nw4hbm3snd6detail7AxVoiceFUlQ56nw4hbm3snd6detail7AxVoice6Format(u32, u32);
 extern "C" void Setup__Q46nw4hbm3snd6detail7AxVoiceFRCQ46nw4hbm3snd6detail8WaveData(void *, const void *);
-extern "C" s32 SetupPlayer__Q46nw4hbm3snd6detail10StrmPlayerFPCQ56nw4hbm3snd6detail10StrmPlayer10StrmHeader(void * __restrict arg0, const void * __restrict arg1) {
-    struct ChannelWave {
-        u32 sample;
-        u8 padding[0x10];
-        u16 params[24];
-    };
-    struct WaveData {
-        u8 format;
-        u8 flag;
-        u8 channels;
-        u8 padding;
-        u32 sampleLength;
-        u32 zero;
-        u32 sampleBytes;
-        ChannelWave channelsData[2];
-    };
-    struct PlayerFields {
-        char pad6c[0x6C];
-        s32 f6c;
-        char pad78[8];
-        s32 f78;
-    };
-    const char *base = lbl_80326768;
-    if (*(volatile u32 *)((u8 *)arg0 + 0x42C) == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326768 + 0, 0x3E1, base + 0x1C4);
-
-    register u32 field34, field30, field2C, field28, field24, field20;
-    register u32 field1C, field18, field14, field10, fieldC;
-    register u16 field8;
-    register u32 field4;
-    register s32 channels, mode;
-    register u8 format;
-    u32 rate;
-    format = ((const u8 *)arg1)[0];
-    rate = *(u32 *)((u8 *)*(void **)((u8 *)arg0 + 0x42C) + 8);
-    mode = ((const u8 *)arg1)[1];
-    channels = ((const u8 *)arg1)[2];
-    field4 = *(u32 *)(((const u8 *)arg1) + 4);
-    field8 = *(u16 *)(((const u8 *)arg1) + 8);
-    fieldC = *(u32 *)(((const u8 *)arg1) + 0xC);
-    field10 = *(u32 *)(((const u8 *)arg1) + 0x10);
-    field14 = *(u32 *)(((const u8 *)arg1) + 0x14);
-    field18 = *(u32 *)(((const u8 *)arg1) + 0x18);
-    field1C = *(u32 *)(((const u8 *)arg1) + 0x1C);
-    field20 = *(u32 *)(((const u8 *)arg1) + 0x20);
-    field24 = *(u32 *)(((const u8 *)arg1) + 0x24);
-    field28 = *(u32 *)(((const u8 *)arg1) + 0x28);
-    field2C = *(u32 *)(((const u8 *)arg1) + 0x2C);
-    field30 = *(u32 *)(((const u8 *)arg1) + 0x30);
-    field34 = *(u32 *)(((const u8 *)arg1) + 0x34);
-
-    ((u8 *)arg0)[0x10] = format;
-    ((u8 *)arg0)[0x11] = mode;
-    ((u8 *)arg0)[0x12] = channels;
-    *(u32 *)(((u8 *)arg0) + 0x14) = field4;
-    *(u16 *)(((u8 *)arg0) + 0x18) = field8;
-    *(u32 *)(((u8 *)arg0) + 0x1C) = fieldC;
-    *(u32 *)(((u8 *)arg0) + 0x20) = field10;
-    *(u32 *)(((u8 *)arg0) + 0x24) = field14;
-    *(u32 *)(((u8 *)arg0) + 0x28) = field18;
-    *(u32 *)(((u8 *)arg0) + 0x2C) = field1C;
-    *(u32 *)(((u8 *)arg0) + 0x30) = field20;
-    *(u32 *)(((u8 *)arg0) + 0x34) = field24;
-    *(u32 *)(((u8 *)arg0) + 0x38) = field28;
-    *(u32 *)(((u8 *)arg0) + 0x3C) = field2C;
-    *(u32 *)(((u8 *)arg0) + 0x40) = field30;
-    *(u32 *)(((u8 *)arg0) + 0x44) = field34;
-
-    if (format == 2) {
-        const u16 *src = (const u16 *)arg1;
-        u8 *dst = (u8 *)arg0;
-        for (s32 i = 0; i < ((u8 *)arg0)[0x12]; ++i) {
-                ((u16 *)(dst + 0x4B0))[0] = src[28];
-                ((u16 *)(dst + 0x4B0))[1] = src[29];
-                ((u16 *)(dst + 0x4B0))[2] = src[30];
-                ((u16 *)(dst + 0x4B0))[3] = src[31];
-                ((u16 *)(dst + 0x4B0))[4] = src[32];
-                ((u16 *)(dst + 0x4B0))[5] = src[33];
-                ((u16 *)(dst + 0x4B0))[6] = src[34];
-                ((u16 *)(dst + 0x4B0))[7] = src[35];
-                ((u16 *)(dst + 0x4B0))[8] = src[36];
-                ((u16 *)(dst + 0x4B0))[9] = src[37];
-                ((u16 *)(dst + 0x4B0))[10] = src[38];
-                ((u16 *)(dst + 0x4B0))[11] = src[39];
-                ((u16 *)(dst + 0x4B0))[12] = src[40];
-                ((u16 *)(dst + 0x4B0))[13] = src[41];
-                ((u16 *)(dst + 0x4B0))[14] = src[42];
-                ((u16 *)(dst + 0x4B0))[15] = src[43];
-                ((u16 *)(dst + 0x4B0))[16] = src[44];
-                ((u16 *)(dst + 0x4B0))[17] = src[45];
-                ((u16 *)(dst + 0x4B0))[18] = src[46];
-                ((u16 *)(dst + 0x4B0))[19] = src[47];
-                ((u16 *)(dst + 0x4B0))[20] = src[48];
-                ((u16 *)(dst + 0x4B0))[21] = src[49];
-                ((u16 *)(dst + 0x4B0))[22] = src[50];
-                ((u16 *)(dst + 0x4B0))[23] = src[51];
-            src = (const u16 *)((const u8 *)src + 0x30);
-            dst += 0x38;
-        }
+extern "C" s32 SetupPlayer__Q46nw4hbm3snd6detail10StrmPlayerFPCQ56nw4hbm3snd6detail10StrmPlayer10StrmHeader(void *arg0, const void *arg1)
+{
+  struct ChannelWave
+  {
+    u32 sample;
+    u8 padding[0x10];
+    u16 params[24];
+  };
+  struct WaveData
+  {
+    u8 format;
+    u8 flag;
+    u8 channels;
+    u8 padding;
+    u32 sampleLength;
+    u32 zero;
+    u32 sampleBytes;
+    ChannelWave channelsData[2];
+  };
+  const char *base = lbl_80326768;
+  register u32 token;
+  register u32 irq;
+  if ((*((volatile u32 *) (((u8 *) arg0) + 0x42C))) == 0)
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326768 + 0, 0x3E1, base + 0x1C4);
+  }
+  register u32 field34;
+  register u32 field30;
+  register u32 field2C;
+  register u32 field28;
+  register u32 field24;
+  register u32 field20;
+  register u32 field1C;
+  register u32 field18;
+  register u32 field14;
+  register u32 field10;
+  register u32 fieldC;
+  register u16 field8;
+  register u32 field4;
+  register s32 channels;
+  register s32 mode;
+  register u8 format;
+  u32 rate;
+  format = ((const u8 *) arg1)[0];
+  rate = *((u32 *) (((u8 *) (*((void **) (((u8 *) arg0) + 0x42C)))) + 8));
+  mode = ((const u8 *) arg1)[1];
+  channels = ((const u8 *) arg1)[2];
+  field4 = *((u32 *) (((const u8 *) arg1) + 4));
+  field8 = *((u16 *) (((const u8 *) arg1) + 8));
+  fieldC = *((u32 *) (((const u8 *) arg1) + 0xC));
+  field10 = *((u32 *) (((const u8 *) arg1) + 0x10));
+  field14 = *((u32 *) (((const u8 *) arg1) + 0x14));
+  field18 = *((u32 *) (((const u8 *) arg1) + 0x18));
+  field1C = *((u32 *) (((const u8 *) arg1) + 0x1C));
+  field20 = *((u32 *) (((const u8 *) arg1) + 0x20));
+  field24 = *((u32 *) (((const u8 *) arg1) + 0x24));
+  field28 = *((u32 *) (((const u8 *) arg1) + 0x28));
+  field2C = *((u32 *) (((const u8 *) arg1) + 0x2C));
+  field30 = *((u32 *) (((const u8 *) arg1) + 0x30));
+  field34 = *((u32 *) (((const u8 *) arg1) + 0x34));
+  ((u8 *) arg0)[0x10] = format;
+  ((u8 *) arg0)[0x11] = mode;
+  ((u8 *) arg0)[0x12] = channels;
+  *((u32 *) (((u8 *) arg0) + 0x14)) = field4;
+  *((u16 *) (((u8 *) arg0) + 0x18)) = field8;
+  *((u32 *) (((u8 *) arg0) + 0x1C)) = fieldC;
+  *((u32 *) (((u8 *) arg0) + 0x20)) = field10;
+  *((u32 *) (((u8 *) arg0) + 0x24)) = field14;
+  *((u32 *) (((u8 *) arg0) + 0x28)) = field18;
+  *((u32 *) (((u8 *) arg0) + 0x2C)) = field1C;
+  *((u32 *) (((u8 *) arg0) + 0x30)) = field20;
+  *((u32 *) (((u8 *) arg0) + 0x34)) = field24;
+  *((u32 *) (((u8 *) arg0) + 0x38)) = field28;
+  *((u32 *) (((u8 *) arg0) + 0x3C)) = field2C;
+  *((u32 *) (((u8 *) arg0) + 0x40)) = field30;
+  *((u32 *) (((u8 *) arg0) + 0x44)) = field34;
+  if (format == 2)
+  {
+    const u16 *src = (const u16 *) arg1;
+    u8 *dst = (u8 *) arg0;
+    for (s32 i = 0; i < ((u8 *) arg0)[0x12]; ++i)
+    {
+      ((u16 *) (dst + 0x4B0))[0] = src[28];
+      ((u16 *) (dst + 0x4B0))[1] = src[29];
+      ((u16 *) (dst + 0x4B0))[2] = src[30];
+      ((u16 *) (dst + 0x4B0))[3] = src[31];
+      ((u16 *) (dst + 0x4B0))[4] = src[32];
+      ((u16 *) (dst + 0x4B0))[5] = src[33];
+      ((u16 *) (dst + 0x4B0))[6] = src[34];
+      ((u16 *) (dst + 0x4B0))[7] = src[35];
+      ((u16 *) (dst + 0x4B0))[8] = src[36];
+      ((u16 *) (dst + 0x4B0))[9] = src[37];
+      ((u16 *) (dst + 0x4B0))[10] = src[38];
+      ((u16 *) (dst + 0x4B0))[11] = src[39];
+      ((u16 *) (dst + 0x4B0))[12] = src[40];
+      ((u16 *) (dst + 0x4B0))[13] = src[41];
+      ((u16 *) (dst + 0x4B0))[14] = src[42];
+      ((u16 *) (dst + 0x4B0))[15] = src[43];
+      ((u16 *) (dst + 0x4B0))[16] = src[44];
+      ((u16 *) (dst + 0x4B0))[17] = src[45];
+      ((u16 *) (dst + 0x4B0))[18] = src[46];
+      ((u16 *) (dst + 0x4B0))[19] = src[47];
+      ((u16 *) (dst + 0x4B0))[20] = src[48];
+      ((u16 *) (dst + 0x4B0))[21] = src[49];
+      ((u16 *) (dst + 0x4B0))[22] = src[50];
+      ((u16 *) (dst + 0x4B0))[23] = src[51];
+      src = (const u16 *) (((const u8 *) src) + 0x30);
+      dst += 0x38;
     }
 
-    s32 sampleSize = *(s32 *)(((u8 *)arg0) + 0x2C);
-    *(s32 *)(((u8 *)arg0) + 0x60) = sampleSize;
-    *(s32 *)(((u8 *)arg0) + 0x88) = *(s32 *)(((u8 *)arg0) + 0x28) - 1;
-    *(u32 *)(((u8 *)arg0) + 0x84) = *(u32 *)(((u8 *)arg0) + 0x1C) / *(u32 *)(((u8 *)arg0) + 0x30);
-    if (sampleSize > 0x2000) {
-        Warning__Q26nw4hbm2dbFPCciPCce(lbl_80326768 + 0, 0x3F4, base + 0x1F4);
-        return 0;
+  }
+  s32 sampleSize = *((s32 *) (((u8 *) arg0) + 0x2C));
+  *((s32 *) (((u8 *) arg0) + 0x60)) = sampleSize;
+  *((s32 *) (((u8 *) arg0) + 0x88)) = (*((s32 *) (((u8 *) arg0) + 0x28))) - 1;
+  *((u32 *) (((u8 *) arg0) + 0x84)) = (*((u32 *) (((u8 *) arg0) + 0x1C))) / (*((u32 *) (((u8 *) arg0) + 0x30)));
+  if (sampleSize > 0x2000)
+  {
+    Warning__Q26nw4hbm2dbFPCciPCce(base, 0x3F4, base + 0x1F4);
+    return 0;
+  }
+  s32 frameCount = rate / sampleSize;
+  *((s32 *) (((u8 *) arg0) + 0x64)) = frameCount;
+  if (frameCount < 4)
+  {
+    Warning__Q26nw4hbm2dbFPCciPCce(lbl_80326768 + 0, 0x3FA, base + 0x218);
+    return 0;
+  }
+  if (frameCount > 0x20)
+  {
+    *((s32 *) (((u8 *) arg0) + 0x64)) = 0x20;
+  }
+  s32 blockCount = *((s32 *) (((u8 *) arg0) + 0x64));
+  s32 blockLast = blockCount - 1;
+  *((s32 *) (((u8 *) arg0) + 0x68)) = blockLast;
+  *((s32 *) (((u8 *) arg0) + 0x5C)) = blockLast;
+  s32 samplesPerBlock = 0;
+  u32 stride = *((u32 *) (((u8 *) arg0) + 0x30));
+  if (stride != 0)
+  {
+    s32 mode2 = *((s32 *) (((u8 *) arg0) + 0x8C));
+    if (mode2 == 0)
+    {
+      samplesPerBlock = (*((s32 *) (((u8 *) arg0) + 0x90))) / ((s32) stride);
     }
-
-    s32 frameCount = rate / sampleSize;
-    *(s32 *)(((u8 *)arg0) + 0x64) = frameCount;
-    if (frameCount < 4) {
-        Warning__Q26nw4hbm2dbFPCciPCce(lbl_80326768 + 0, 0x3FA, base + 0x218);
-        return 0;
+    else
+      if (mode2 == 1)
+    {
+      samplesPerBlock = (((*((s32 *) (((u8 *) arg0) + 0x14))) * (*((s32 *) (((u8 *) arg0) + 0x90)))) / 1000) / ((s32) stride);
     }
-    if (frameCount > 0x20)
-        *(s32 *)(((u8 *)arg0) + 0x64) = 0x20;
-
-    s32 blockCount = *(s32 *)(((u8 *)arg0) + 0x64);
-    s32 blockLast = blockCount - 1;
-    *(s32 *)(((u8 *)arg0) + 0x68) = blockLast;
-    *(s32 *)(((u8 *)arg0) + 0x5C) = blockLast;
-
-    s32 samplesPerBlock = 0;
-    u32 stride = *(u32 *)(((u8 *)arg0) + 0x30);
-    if (stride != 0) {
-        s32 mode2 = *(s32 *)(((u8 *)arg0) + 0x8C);
-        if (mode2 == 0) {
-            samplesPerBlock = *(s32 *)(((u8 *)arg0) + 0x90) / (s32)stride;
-        } else if (mode2 == 1) {
-            samplesPerBlock = ((*(s32 *)(((u8 *)arg0) + 0x14) * *(s32 *)(((u8 *)arg0) + 0x90)) / 1000) / (s32)stride;
-        }
+  }
+  *((s32 *) (((u8 *) arg0) + 0x80)) = samplesPerBlock;
+  *((s32 *) (((u8 *) arg0) + 0x74)) = samplesPerBlock;
+  *((s32 *) (((u8 *) arg0) + 0x70)) = 0;
+  *((s32 *) (((u8 *) arg0) + 0x7C)) = 0;
+  if (((u8 *) arg0)[0x4F] != 0)
+  {
+    *((s32 *) (((u8 *) arg0) + 0x6C)) = *((s32 *) (((u8 *) arg0) + 0x28));
+  }
+  else
+  {
+    s32 last = *((volatile s32 *) (((u8 *) arg0) + 0x88));
+    s32 block = *((volatile s32 *) (((u8 *) arg0) + 0x68));
+    s32 next = block + 1;
+    s32 rem = (next - ((last - samplesPerBlock) + 1)) % ((last - ((s32) (*((u32 *) (((u8 *) arg0) + 0x84))))) + 1);
+    if (rem == 0)
+    {
+      *((s32 *) (((u8 *) arg0) + 0x6C)) = next;
     }
-    *(s32 *)(((u8 *)arg0) + 0x80) = samplesPerBlock;
-    *(s32 *)(((u8 *)arg0) + 0x74) = samplesPerBlock;
-    *(s32 *)(((u8 *)arg0) + 0x70) = 0;
-    *(s32 *)(((u8 *)arg0) + 0x7C) = 0;
-
-    if (((u8 *)arg0)[0x4F] != 0) {
-        ((struct PlayerFields *)arg0)->f6c = *(s32 *)(((u8 *)arg0) + 0x28);
-    } else {
-        s32 last = *(s32 *)(((u8 *)arg0) + 0x88);
-        s32 block = *(s32 *)(((u8 *)arg0) + 0x68);
-        s32 next = block + 1;
-        s32 rem = (next - ((last - samplesPerBlock) + 1)) % ((last - (s32)*(u32 *)(((u8 *)arg0) + 0x84)) + 1);
-        if (rem == 0)
-            block = next;
-        ((struct PlayerFields *)arg0)->f6c = block;
-    }
-    ((struct PlayerFields *)arg0)->f78 = ((struct PlayerFields *)arg0)->f6c;
-
-    u32 token = OSDisableInterrupts();
-    s32 requestedChannels = ((u8 *)arg0)[0x12];
-    s32 allocatedChannels = 2;
-    if (requestedChannels <= 2)
-        allocatedChannels = requestedChannels;
-    *(s32 *)(((u8 *)arg0) + 0x4A0) = allocatedChannels;
-    if (AllocChannels__Q46nw4hbm3snd6detail10StrmPlayerFii(arg0, *(s32 *)(((u8 *)arg0) + 0x4A0), *(s32 *)(((u8 *)arg0) + 0x4A4)) == 0) {
-        OSRestoreInterrupts(token);
-        return 0;
-    }
+  }
+  *((s32 *) (((u8 *) arg0) + 0x78)) = *((s32 *) (((u8 *) arg0) + 0x6C));
+  token = OSDisableInterrupts();
+  s32 requestedChannels = ((u8 *) arg0)[0x12];
+  s32 allocatedChannels = 2;
+  if (requestedChannels <= 2)
+  {
+    allocatedChannels = requestedChannels;
+  }
+  *((s32 *) (((u8 *) arg0) + 0x4A0)) = allocatedChannels;
+  if (AllocChannels__Q46nw4hbm3snd6detail10StrmPlayerFii(arg0, *((s32 *) (((u8 *) arg0) + 0x4A0)), *((s32 *) (((u8 *) arg0) + 0x4A4))) == 0)
+  {
     OSRestoreInterrupts(token);
+    return 0;
+  }
+  OSRestoreInterrupts(token);
+  WaveData wave;
+  irq = OSDisableInterrupts();
+  u32 sampleFormat = 0;
+  wave.format = ((u8 *) arg0)[0x10];
+  wave.flag = 1;
+  wave.channels = (u8) (*((s32 *) (((u8 *) arg0) + 0x4A0)));
+  wave.sampleLength = *((u32 *) (((u8 *) arg0) + 0x14));
+  wave.zero = 0;
+  if (((u8 *) arg0)[0x10] == 1)
+  {
+    sampleFormat = 0xA;
+  }
+  else
+    if (((u8 *) arg0)[0x10] == 0)
+  {
+    sampleFormat = 0x19;
+  }
+  wave.sampleBytes = GetSampleByByte__Q46nw4hbm3snd6detail7AxVoiceFUlQ56nw4hbm3snd6detail7AxVoice6Format((u32) ((*((s32 *) (((u8 *) arg0) + 0x60))) * (*((s32 *) (((u8 *) arg0) + 0x78)))), sampleFormat);
+  ChannelWave *out = wave.channelsData;
+  u8 *playerChannel = (u8 *) arg0;
+  for (s32 i = 0; i < (*((s32 *) (((u8 *) arg0) + 0x4A0))); ++i)
+  {
+    out->sample = *((u32 *) (playerChannel + 0x4A8));
+    u16 w1, w0;
+    w0 = *((u16 *) (playerChannel + 0x4B0)); w1 = *((u16 *) (playerChannel + 0x4B2)); out->params[0] = w0; out->params[1] = w1;
+    w1 = *((u16 *) (playerChannel + 0x4B4)); w0 = *((u16 *) (playerChannel + 0x4B6)); out->params[2] = w1; out->params[3] = w0;
+    w1 = *((u16 *) (playerChannel + 0x4B8)); w0 = *((u16 *) (playerChannel + 0x4BA)); out->params[4] = w1; out->params[5] = w0;
+    w1 = *((u16 *) (playerChannel + 0x4BC)); w0 = *((u16 *) (playerChannel + 0x4BE)); out->params[6] = w1; out->params[7] = w0;
+    w1 = *((u16 *) (playerChannel + 0x4C0)); w0 = *((u16 *) (playerChannel + 0x4C2)); out->params[8] = w1; out->params[9] = w0;
+    w1 = *((u16 *) (playerChannel + 0x4C4)); w0 = *((u16 *) (playerChannel + 0x4C6)); out->params[10] = w1; out->params[11] = w0;
+    w1 = *((u16 *) (playerChannel + 0x4C8)); w0 = *((u16 *) (playerChannel + 0x4CA)); out->params[12] = w1; out->params[13] = w0;
+    w1 = *((u16 *) (playerChannel + 0x4CC)); w0 = *((u16 *) (playerChannel + 0x4CE)); out->params[14] = w1; out->params[15] = w0;
+    w0 = *((u16 *) (playerChannel + 0x4D0)); w1 = *((u16 *) (playerChannel + 0x4D2)); out->params[16] = w0; out->params[17] = w1;
+    w0 = *((u16 *) (playerChannel + 0x4D4)); w1 = *((u16 *) (playerChannel + 0x4D6)); out->params[18] = w0; out->params[19] = w1;
+    out->params[20] = *((u16 *) (playerChannel + 0x4D8));
+    out->params[21] = *((u16 *) (playerChannel + 0x4DA));
+    out->params[22] = *((u16 *) (playerChannel + 0x4DC));
+    out->params[23] = *((u16 *) (playerChannel + 0x4DE));
+    playerChannel += 0x38;
+    ++out;
+  }
 
-    WaveData wave;
-    u32 irq = OSDisableInterrupts();
-    wave.format = ((u8 *)arg0)[0x10];
-    wave.flag = 1;
-    wave.channels = (u8)*(s32 *)(((u8 *)arg0) + 0x4A0);
-    wave.sampleLength = *(u32 *)(((u8 *)arg0) + 0x14);
-    wave.zero = 0;
-    u32 sampleFormat = 0;
-    if (((u8 *)arg0)[0x10] == 1)
-        sampleFormat = 0xA;
-    else if (((u8 *)arg0)[0x10] == 0)
-        sampleFormat = 0x19;
-    wave.sampleBytes = GetSampleByByte__Q46nw4hbm3snd6detail7AxVoiceFUlQ56nw4hbm3snd6detail7AxVoice6Format((u32)(*(s32 *)(((u8 *)arg0) + 0x60) * *(s32 *)(((u8 *)arg0) + 0x78)), sampleFormat);
-
-    ChannelWave *out = wave.channelsData;
-    u8 *playerChannel = (u8 *)arg0;
-    for (s32 i = 0; i < *(s32 *)(((u8 *)arg0) + 0x4A0); ++i) {
-        out->sample = *(u32 *)(playerChannel + 0x4A8);
-            out->params[0] = *(u16 *)(playerChannel + 0x4B0 + 0);
-            out->params[1] = *(u16 *)(playerChannel + 0x4B0 + 2);
-            out->params[2] = *(u16 *)(playerChannel + 0x4B0 + 4);
-            out->params[3] = *(u16 *)(playerChannel + 0x4B0 + 6);
-            out->params[4] = *(u16 *)(playerChannel + 0x4B0 + 8);
-            out->params[5] = *(u16 *)(playerChannel + 0x4B0 + 10);
-            out->params[6] = *(u16 *)(playerChannel + 0x4B0 + 12);
-            out->params[7] = *(u16 *)(playerChannel + 0x4B0 + 14);
-            out->params[8] = *(u16 *)(playerChannel + 0x4B0 + 16);
-            out->params[9] = *(u16 *)(playerChannel + 0x4B0 + 18);
-            out->params[10] = *(u16 *)(playerChannel + 0x4B0 + 20);
-            out->params[11] = *(u16 *)(playerChannel + 0x4B0 + 22);
-            out->params[12] = *(u16 *)(playerChannel + 0x4B0 + 24);
-            out->params[13] = *(u16 *)(playerChannel + 0x4B0 + 26);
-            out->params[14] = *(u16 *)(playerChannel + 0x4B0 + 28);
-            out->params[15] = *(u16 *)(playerChannel + 0x4B0 + 30);
-            out->params[16] = *(u16 *)(playerChannel + 0x4B0 + 32);
-            out->params[17] = *(u16 *)(playerChannel + 0x4B0 + 34);
-            out->params[18] = *(u16 *)(playerChannel + 0x4B0 + 36);
-            out->params[19] = *(u16 *)(playerChannel + 0x4B0 + 38);
-            out->params[20] = *(u16 *)(playerChannel + 0x4B0 + 40);
-            out->params[21] = *(u16 *)(playerChannel + 0x4B0 + 42);
-            out->params[22] = *(u16 *)(playerChannel + 0x4B0 + 44);
-            out->params[23] = *(u16 *)(playerChannel + 0x4B0 + 46);
-        playerChannel += 0x38;
-        ++out;
-    }
-    Setup__Q46nw4hbm3snd6detail7AxVoiceFRCQ46nw4hbm3snd6detail8WaveData(*(void **)((u8 *)arg0 + 0x438), &wave);
-    SetVoiceType__Q46nw4hbm3snd6detail7AxVoiceFQ56nw4hbm3snd6detail7AxVoice9VoiceType(*(void **)((u8 *)arg0 + 0x438), 1);
-    OSRestoreInterrupts(irq);
-    return 1;
+  Setup__Q46nw4hbm3snd6detail7AxVoiceFRCQ46nw4hbm3snd6detail8WaveData(*((void **) (((u8 *) arg0) + 0x438)), &wave);
+  SetVoiceType__Q46nw4hbm3snd6detail7AxVoiceFQ56nw4hbm3snd6detail7AxVoice9VoiceType(*((void **) (((u8 *) arg0) + 0x438)), 1);
+  OSRestoreInterrupts(irq);
+  return 1;
 }
 
 extern "C" const char lbl_8032692C[];
