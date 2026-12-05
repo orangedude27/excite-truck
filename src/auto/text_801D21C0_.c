@@ -105,87 +105,115 @@ extern u8 lbl_80438898[];
 extern f32 sCurrentGameTime;
 extern void fn_801796CC(s32, f32 *, s32);
 #pragma scheduling invalid_target
-void fn_801D2C70(void *arg0, s32 arg1, void *arg2, s32 arg3) {
-    struct Temp {
-        f32 position[3];
-        f32 velocity[3];
-        s16 type;
-        s16 pad;
-        s32 id;
-    } temp;
-    register u8 *entry = (u8 *)arg0;
-    register f32 *vec = (f32 *)arg1;
-    register s32 i = 0;
-    register u8 *object = (u8 *)arg2;
-    register s32 id = arg3;
-    register s32 active;
-    register s32 index;
-    register f32 z, y, x;
-    f32 p2, p1, p0;
-    p0 = vec[0];
-    p1 = vec[1];
-    p2 = vec[2];
-    temp.position[0] = p0;
-    temp.position[1] = p1;
-    temp.position[2] = p2;
-    temp.velocity[0] = *(f32 *)(object + 0x118);
-    temp.velocity[1] = *(f32 *)(object + 0x11C);
-    temp.velocity[2] = *(f32 *)(object + 0x120);
-    temp.type = *(s16 *)(object + 0x6C);
-    active = 1;
-    for (; i < *(s32 *)((u8 *)arg0 + 0x28); entry += 8, i++) {
-        if (*(s32 *)(entry + 8) < 0) {
-            temp.id = id;
-            fn_801796CC(10, (f32 *)&temp, 0x20);
-            {
-                s32 isType = 0;
-                u32 type = *(u32 *)(object + 0x10);
-                if (type == 0x43415220) goto valid_type;
-                if (type == 0x50434152) goto valid_type;
-                if (type == 0x41434152) goto valid_type;
-                if (type == 0x4E434152) goto valid_type;
-                goto done_type;
-            valid_type:
-                isType = 1;
-            done_type:
-                if (isType != 0) {
-                    u8 *record;
-                    f32 f8val;
-                    index = *(s32 *)(object + 0x1EC) * 0x18;
-                    f8val = *(f32 *)(entry + 0xC) + sCurrentGameTime;
-                    record = (u8 *)(lbl_80438898 + index);
-                    *record++ = (u8)active;
-                    *(s32 *)(record + 3) = temp.id;
-                    *(f32 *)(lbl_80438898 + index + 8) = f8val;
-                    {
-                        f32 vx = vec[0];
-                        f32 vy = vec[1];
-                        f32 vz = vec[2];
-                        x = vx - *(f32 *)(object + 0x60);
-                        *(f32 *)(record + 0xB) = x;
-                        y = vy - *(f32 *)(object + 0x64);
-                        *(f32 *)(record + 0xF) = y;
-                        z = vz - *(f32 *)(object + 0x68);
-                        *(f32 *)(record + 0x13) = z;
-                    }
-                    {
-                        f32 m40 = *(f32 *)(object + 0x40);
-                        f32 m3c = *(f32 *)(object + 0x3C);
-                        f32 m48 = *(f32 *)(object + 0x48);
-                        f32 m44 = *(f32 *)(object + 0x44);
-                        f32 m4c = *(f32 *)(object + 0x4C);
-                        f32 m50 = *(f32 *)(object + 0x50);
-                        f32 m54 = *(f32 *)(object + 0x54);
-                        f32 m58 = *(f32 *)(object + 0x58);
-                        f32 m5c = *(f32 *)(object + 0x5C);
-                        *(f32 *)(record + 0xB) = z * m44 + (x * m3c + y * m40);
-                        *(f32 *)(record + 0xF) = z * m50 + (x * m48 + y * m4c);
-                        *(f32 *)(record + 0x13) = z * m5c + (x * m54 + y * m58);
-                    }
-                }
-            }
+void fn_801D2C70(void *arg0, s32 arg1, void *arg2, s32 arg3)
+{
+int __repair_literal;
+
+  struct Temp
+  {
+    f32 position[3];
+    f32 velocity[3];
+    s16 type;
+    s16 pad;
+    s32 id;
+  } temp;
+  register u8 *entry = (u8 *) arg0;
+  register f32 *vec = (f32 *) arg1;
+  register s32 i = 0;
+  register u8 *object = (u8 *) arg2;
+  register s32 id = arg3;
+  register s32 active;
+  register s32 index;
+  register f32 z;
+  register f32 y;
+  register f32 x;
+  f32 p2;
+  f32 p1;
+  f32 p0;
+  p0 = vec[0];
+  p1 = vec[1];
+  p2 = vec[2];
+  temp.position[0] = p0;
+  temp.position[1] = p1;
+  temp.position[2] = p2;
+  temp.velocity[0] = *((f32 *) (object + 0x118));
+  temp.velocity[1] = *((f32 *) (object + 0x11C));
+  temp.velocity[2] = *((f32 *) (object + 0x120));
+  temp.type = *((s16 *) (object + 0x6C));
+  active = 1;
+  for (; i < (*((s32 *) (((u8 *) arg0) + 0x28))); entry += 8, i++)
+  {
+__repair_literal = 0;
+
+    if ((*((s32 *) (entry + 8))) < __repair_literal)
+    {
+      temp.id = id;
+      fn_801796CC(10, (f32 *) (&temp), 0x20);
+      {
+        s32 isType = 0;
+        u32 type = *((u32 *) (object + 0x10));
+        if (type == 0x43415220)
+        {
+          goto valid_type;
         }
+        if (type == 0x50434152)
+        {
+          goto valid_type;
+        }
+        if (type == 0x41434152)
+        {
+          goto valid_type;
+        }
+        if (type == 0x4E434152)
+        {
+          goto valid_type;
+        }
+        goto done_type;
+        valid_type:
+        isType = 1;
+
+        done_type:
+        if (isType != 0)
+        {
+          f32 vy = vec[1];
+          u8 *record;
+          f32 f8val;
+          f8val = (sCurrentGameTime) + ((*((f32 *) (entry + 0xC))));
+          index = (*((s32 *) (object + 0x1EC))) * 0x18;
+          record = (u8 *) (lbl_80438898 + index);
+          *(record++) = (u8) active;
+          *((s32 *) (record + 3)) = temp.id;
+          *((f32 *) ((lbl_80438898 + index) + 8)) = f8val;
+          {
+            f32 vz = vec[2];
+            f32 vx = vec[0];
+            x = vx - (*((f32 *) (object + 0x60)));
+            *((f32 *) (record + 0xB)) = x;
+            y = vy - (*((f32 *) (object + 0x64)));
+            *((f32 *) (record + 0xF)) = y;
+            z = vz - (*((f32 *) (object + 0x68)));
+            *((f32 *) (record + 0x13)) = z;
+          }
+          {
+            f32 m40 = *((f32 *) (object + 0x40));
+            f32 m3c = *((f32 *) (object + 0x3C));
+            f32 m48 = *((f32 *) (object + 0x48));
+            f32 m44 = *((f32 *) (object + 0x44));
+            f32 m4c = *((f32 *) (object + 0x4C));
+            f32 m50 = *((f32 *) (object + 0x50));
+            f32 m54 = *((f32 *) (object + 0x54));
+            f32 m58 = *((f32 *) (object + 0x58));
+            f32 m5c = *((f32 *) (object + 0x5C));
+            *((f32 *) (record + 0xB)) = (z * m44) + ((x * m3c) + (y * m40));
+            *((f32 *) (record + 0xF)) = (z * m50) + ((x * m48) + (y * m4c));
+            *((f32 *) (record + 0x13)) = (z * m5c) + ((x * m54) + (y * m58));
+          }
+        }
+
+      }
     }
+  }
+
 }
 
 extern f32 lbl_80562A98;
@@ -531,7 +559,7 @@ extern "C" u8 fn_801D2550(void *arg0, void *arg1) {
 }
 #pragma scheduling on
 #pragma cplusplus reset
-extern void fn_801345D8(char*, int, const char*, ...);
+extern void boundedSprintf(char*, int, const char*, ...);
 extern const char lbl_8033830C[];
 extern u32 lbl_8055ABE4;
 #pragma dont_inline on
@@ -542,8 +570,8 @@ void fn_801D25BC(void *arg0, void *arg1) {
         virtual void f1();
         virtual void f2();
         virtual void f3();
-        virtual s32 fn1C(u32);
         virtual void f4();
+        virtual s32 fn1C(u32);
         virtual void f6();
         virtual void f7();
         virtual f32 fn28(void *, f32);
@@ -563,7 +591,7 @@ void fn_801D25BC(void *arg0, void *arg1) {
     };
     char name[0x20];
     Dummy *item;
-    long index;
+    s32 index;
     f32 value;
     s32 i;
     if (((s32 (*)(void))fn_801D2550)() != 0) {
@@ -571,7 +599,7 @@ void fn_801D25BC(void *arg0, void *arg1) {
         i = 0;
         *(s32 *)((char *)arg0 + 0x28) = i + 1;
         while (*(s32 *)((char *)arg0 + 0x28) < 4) {
-            fn_801345D8(name, 0x20, lbl_8033830C);
+            boundedSprintf(name, 0x20, lbl_8033830C, *(s32 *)((char *)arg0 + 0x28));
             item = (Dummy *)((Dummy *)arg1)->fn5C((u32)name);
             if (item == 0) {
                 break;
@@ -643,7 +671,7 @@ extern "C" void fn_801D26C8(void *arg0, void *arg1) {
         pDef2 = &def2;
         *(int *)(self + 0x490) = 0;
         while (*(int *)(self + 0x490) < 12) {
-            fn_801345D8(name, 32, (const char *)lbl_8055ABF0, *(int *)(self + 0x490) + 1);
+            boundedSprintf(name, 32, (const char *)lbl_8055ABF0, *(int *)(self + 0x490) + 1);
             if (!obj->v21(name))
                 break;
             child = (Scn *)obj->v21(name);

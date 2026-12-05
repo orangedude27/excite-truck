@@ -19,7 +19,7 @@ extern float lbl_80563AE8;
 extern void fn_80216D28(void);
 extern void fn_80214D50(int);
 extern unsigned char *getAchievementLevelName(int, int);
-extern int fn_801345D8(char *, int, const char *, int);
+extern int boundedSprintf(char *, int, const char *, int);
 extern const char lbl_80344F08[];
 extern char lbl_8055C38C;
 static inline int IsLowAndFlagged_(void *obj) {
@@ -130,7 +130,7 @@ __declspec(section ".rodata") extern int lbl_80345158;
 extern "C" int fn_80259224(void **arg0) {
     extern float lbl_80563AE4;
     extern unsigned char *getAchievementLevelName(int, int);
-    extern int fn_801345D8(char *, int, const char *, int);
+    extern int boundedSprintf(char *, int, const char *, int);
     extern int getAchievementLevelValue(int, int);
     extern int fn_8001EF9C(int, int, int, const void *, const void *);
     extern void fn_80259740(int, float);
@@ -223,13 +223,13 @@ extern "C" int fn_80259224(void **arg0) {
         *(unsigned char *)(((char *)frame + 0xC4 - 8)) = 0;
     }
     if (size > 0) {
-        ((int (*)(char *, int, const char *, ...))fn_801345D8)((char *)(((char *)frame + 0xF6 - 8)), 0x14, (char *)lbl_80344DE0 + 0x128, size);
+        ((int (*)(char *, int, const char *, ...))boundedSprintf)((char *)(((char *)frame + 0xF6 - 8)), 0x14, (char *)lbl_80344DE0 + 0x128, size);
     } else {
         *(unsigned char *)(((char *)frame + 0xF6 - 8)) = 0;
     }
     *(unsigned char *)(((char *)frame + 0x10A - 8)) = 1;
     for (i = 1; i <= 5; ++i) {
-        ((int (*)(char *, int, const char *, ...))fn_801345D8)(((char *)frame + 0x20 - 8) + ((i - 1) << 2) + (i - 1), 0x20, lbl_8055C260,
+        ((int (*)(char *, int, const char *, ...))boundedSprintf)(((char *)frame + 0x20 - 8) + ((i - 1) << 2) + (i - 1), 0x20, lbl_8055C260,
                     getAchievementLevelValue(*(int *)((char *)arg0 + 0x18), i));
     }
 
@@ -382,7 +382,7 @@ typedef signed char s8;
 #define FS(t, o) (*(t *)((char *)frame + (o) - 8))
 typedef int (*fn9c8_t)(int, void *, void *, void *, void *, void *, void *, void *);
 #define EF9C8 ((fn9c8_t)fn_8001EF9C)
-#define D8 ((int (*)(char *, int, const char *, ...))fn_801345D8)
+#define D8 ((int (*)(char *, int, const char *, ...))boundedSprintf)
 int fn_8025978C(void **arg0) {
     unsigned int frame[0x190];
     int size, size2, result, n, i;
@@ -1497,10 +1497,10 @@ noSource:
     *((unsigned char *)child + 4) = 0;
 copyDone:
     if (textSize > 0)
-        ((FormatFn)fn_801345D8)((char *)child + 0x36, 0x14, lbl_80344F08, textSize);
+        ((FormatFn)boundedSprintf)((char *)child + 0x36, 0x14, lbl_80344F08, textSize);
     else
         *((unsigned char *)child + 0x36) = 0;
-    ((FormatFn)fn_801345D8)((char *)arg0 + 0x20, 0x50, &lbl_8055C38C, getAchievementLevelName(*(int *)((char *)arg0 + 0x70), *(int *)((char *)arg0 + 0x74)));
+    ((FormatFn)boundedSprintf)((char *)arg0 + 0x20, 0x50, &lbl_8055C38C, getAchievementLevelName(*(int *)((char *)arg0 + 0x70), *(int *)((char *)arg0 + 0x74)));
 }
 
 extern int fn_80214A9C(int);
@@ -1612,11 +1612,11 @@ prev_else:
             dialog->rankName[0] = 0;
 prev_done:
             if (level > 0) {
-                ((Fmt)fn_801345D8)(dialog->levelText, 0x14, lbl_80344F08, level);
+                ((Fmt)boundedSprintf)(dialog->levelText, 0x14, lbl_80344F08, level);
             } else {
                 dialog->levelText[0] = 0;  // below the first threshold: no level
             }
-            ((Fmt)fn_801345D8)(button->description, 0x50, &lbl_8055C38C,
+            ((Fmt)boundedSprintf)(button->description, 0x50, &lbl_8055C38C,
                         getAchievementLevelName(button->achievement, button->level));
         } else {
             fn_80216D28();
@@ -1655,11 +1655,11 @@ next_else:
             dialog2->rankName[0] = 0;
 next_done:
             if (level2 > 0) {
-                ((Fmt)fn_801345D8)(dialog2->levelText, 0x14, lbl_80344F08, level2);
+                ((Fmt)boundedSprintf)(dialog2->levelText, 0x14, lbl_80344F08, level2);
             } else {
                 dialog2->levelText[0] = 0;
             }
-            ((Fmt)fn_801345D8)(button->description, 0x50, &lbl_8055C38C,
+            ((Fmt)boundedSprintf)(button->description, 0x50, &lbl_8055C38C,
                         getAchievementLevelName(button->achievement, button->level));
         } else {
             fn_80216D28();
@@ -2060,7 +2060,7 @@ int handleAchievementRowInput(void *self, int input) {
 }
 
 extern unsigned char *getAchievementLevelName(int, int);
-extern int fn_801345D8(char *, int, const char *, int);
+extern int boundedSprintf(char *, int, const char *, int);
 extern const char lbl_80344F08[];
 /* Copy a bounded achievement-level name into the object's label buffer and format its "Level %d" string. */ void setObjectLevelLabel(void *arg0) {
     /* Copy a bounded text label into the object and format its level string. */
@@ -2100,7 +2100,7 @@ else_copy:
     *((unsigned char *)obj + 4) = 0;
 done:
     if (level > 0)
-        ((Fmt)fn_801345D8)((char *)obj + 0x36, 0x14, lbl_80344F08, level);
+        ((Fmt)boundedSprintf)((char *)obj + 0x36, 0x14, lbl_80344F08, level);
     else
         *((unsigned char *)obj + 0x36) = 0;
 }
@@ -2155,7 +2155,7 @@ void fn_8025BED0(void *arg0) {
         *((unsigned char *)child + 4) = 0;
     done:
         if (level > 0)
-            ((Fmt)fn_801345D8)((char *)child + 0x36, 0x14, lbl_80344F08, level);
+            ((Fmt)boundedSprintf)((char *)child + 0x36, 0x14, lbl_80344F08, level);
         else
             *((unsigned char *)child + 0x36) = 0;
     }

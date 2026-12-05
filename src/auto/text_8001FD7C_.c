@@ -81,7 +81,7 @@ extern int RegisterTextureByName(void*, int);
 extern void fn_802CAC54(int);
 extern void fn_802328D4(int);
 extern void fn_80235380(int);
-extern void fn_801345D8(void*, ...);
+extern void boundedSprintf(void*, ...);
   extern void fn_8000B3DC(s32);
   extern unsigned char lbl_8055D648;
   extern void fn_80230AD8(void*);
@@ -273,16 +273,16 @@ void fn_8001FFD0(int index, int formatId, void *buffer, int bufferSize) {
     char *base = lbl_802FE138;
     switch (formatId) {
         case 0x180303:
-            ((void (*)(void *, int, char *, ...))fn_801345D8)(buffer, bufferSize, base + 0x98, index + 1);
+            ((void (*)(void *, int, char *, ...))boundedSprintf)(buffer, bufferSize, base + 0x98, index + 1);
             return;
         case 0x180201:
-            ((void (*)(void *, int, char *, ...))fn_801345D8)(buffer, bufferSize, base + 0xAC, index + 1);
+            ((void (*)(void *, int, char *, ...))boundedSprintf)(buffer, bufferSize, base + 0xAC, index + 1);
             return;
         case 0x180304:
-            ((void (*)(void *, int, char *, ...))fn_801345D8)(buffer, bufferSize, base + 0xC0, index + 1);
+            ((void (*)(void *, int, char *, ...))boundedSprintf)(buffer, bufferSize, base + 0xC0, index + 1);
             return;
         default:
-            ((void (*)(void *, int, char *, ...))fn_801345D8)(buffer, bufferSize, base + 0xD4, index + 1);
+            ((void (*)(void *, int, char *, ...))boundedSprintf)(buffer, bufferSize, base + 0xD4, index + 1);
             return;
     }
 }

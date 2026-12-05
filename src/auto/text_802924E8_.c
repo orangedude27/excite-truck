@@ -10,7 +10,7 @@ extern float lbl_805644D4;
 extern void loadCarChunkModels(void *, void *);
 extern void *fn_802935A0(void *);
 extern int fn_8012C33C(void *);
-extern void fn_801345D8(void *, int, const char *, int, int);
+extern void boundedSprintf(void *, int, const char *, int, int);
 extern int fn_802C6FC0(void *, int, int);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -702,22 +702,18 @@ void fn_80293178(void *arg0, int unused) {
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 void fn_80293230(void *arg0, float *arg1, float *arg2, short arg3, signed char arg4) {
+    typedef struct { unsigned int a, b; } Pair_80293230;
     int count;
     int index;
     int offset;
-    int mode;
     u8 *object;
     u8 *record;
-    u8 *template;
-    float x, y, z, a, b, c;
-    unsigned int secondWord, firstWord;
+    u8 *tpl;
+    float x, y, z, d, c, b, a;
     object = (u8 *)arg0;
     count = *(s32 *)(object + 0x2FAC);
-    if (count >= 0xA0) return;
-    if (*(s32 *)(object + 0x28) != 0) goto process;
-    return;
-process:
-    record = (void *)(object); record = (void *)((char *)record + (s32)(count * 0x4C));
+    if (count >= 0xA0 || *(s32 *)(object + 0x28) == 0) return;
+    record = object + count * 0x4C;
     index = fn_80129D18(0, 6);
     offset = index * 0x34;
     x = arg1[0];
@@ -725,36 +721,31 @@ process:
     *(float *)(record + 0x50) = x;
     z = arg1[2];
     *(float *)(record + 0x54) = y;
-    template = lbl_804B4030 + offset;
     a = arg2[0];
     *(float *)(record + 0x58) = z;
     arg1 = (float *)index;
     b = arg2[1];
-    firstWord = *(unsigned int *)(template + 0x10);
-    secondWord = *(unsigned int *)(template + 0x14);
-    *(unsigned int *)(record + 0x2C) = firstWord;
-    *(unsigned int *)(record + 0x30) = secondWord;
-    *(unsigned int *)(record + 0x34) = *(unsigned int *)(template + 0x18);
-    secondWord = *(unsigned int *)(template + 0x1C);
-    firstWord = *(unsigned int *)(template + 0x20);
-    *(unsigned int *)(record + 0x38) = secondWord;
-    *(unsigned int *)(record + 0x3C) = firstWord;
-    *(unsigned int *)(record + 0x40) = *(unsigned int *)(template + 0x24);
-    firstWord = *(unsigned int *)(template + 0x28);
-    secondWord = *(unsigned int *)(template + 0x2C);
-    *(unsigned int *)(record + 0x44) = firstWord;
-    *(unsigned int *)(record + 0x48) = secondWord;
-    *(unsigned int *)(record + 0x4C) = *(unsigned int *)(template + 0x30);
+    tpl = lbl_804B4030 + offset;
+    *(unsigned int *)(record + 0x2C) = *(unsigned int *)(tpl + 0x10);
+    *(unsigned int *)(record + 0x30) = *(unsigned int *)(tpl + 0x14);
+    c = arg2[2];
+    d = lbl_805644D8;
+    *(unsigned int *)(record + 0x34) = *(unsigned int *)(tpl + 0x18);
+    *(Pair_80293230 *)(record + 0x38) = *(Pair_80293230 *)(tpl + 0x1C);
+    *(unsigned int *)(record + 0x40) = *(unsigned int *)(tpl + 0x24);
+    *(Pair_80293230 *)(record + 0x44) = *(Pair_80293230 *)(tpl + 0x28);
+    *(unsigned int *)(record + 0x4C) = *(unsigned int *)(tpl + 0x30);
     *(float *)(record + 0x5C) = a;
     *(float *)(record + 0x60) = b;
-    c = arg2[2];
     *(float *)(record + 0x64) = c;
-    *(float *)(record + 0x68) = lbl_805644D8;
+    *(float *)(record + 0x68) = d;
     *(short *)(record + 0x6C) = arg3;
-    mode = 3;
-    if (fn_80287B5C(3, (void *)firstWord, c, b, a) != 0)
-        mode = 2;
-    *(int *)(record + 0x70) = mode;
+    {
+        int res = ((int (*)(int))fn_80287B5C)(3);
+        int mode = 3;
+        if (res != 0) mode = 2;
+        *(int *)(record + 0x70) = mode;
+    }
     *(unsigned char *)(record + 0x74) = ((int (*)(int))fn_80287B5C)(*(int *)(object + 0x28));
     *(unsigned char *)(record + 0x75) = (unsigned char)arg1;
     *(unsigned char *)(record + 0x76) = (unsigned char)arg4;
@@ -775,7 +766,7 @@ process:
     chunkSys->modelCount = 0;
     goto check;
 loop:
-    ((void (*)(void *, int, const char *, ...))fn_801345D8)(name, 0x20, lbl_80349250, (int)modelBase, chunkSys->modelCount + 1);
+    ((void (*)(void *, int, const char *, ...))boundedSprintf)(name, 0x20, lbl_80349250, (int)modelBase, chunkSys->modelCount + 1);
     if (fn_8012C33C(name) == 0)  /* no such resource: the list of models ends here */
         goto padding;
     chunkSys->models[chunkSys->modelCount] = fn_802C6FC0(name, 0, 0);
@@ -853,180 +844,221 @@ check_loop:
     return out;
 }
 #pragma scheduling on
-void fn_802936C4(void *arg0) {
-    struct Rec {
-        unsigned int copy[9];
-        float x, y, z;
-        float vx, vy, vz;
-        float age;
-        short idx;
-        unsigned char pad0[2];
-        s32 mode;
-        unsigned char b48;
-        unsigned char type;
-        unsigned char b4a;
-        unsigned char pad1;
-    };
-    struct Tpl { unsigned int copy[9]; };
-    extern void fn_801E9DD4(void *, void *, float, float);
-    extern void fn_801E9DD8(void);
-    extern int fn_80292BA8(float *, float *, float *, float *);
-    extern float lbl_805644D4;
-    extern float lbl_805644D8;
-    extern float lbl_805644F8;
-    extern float lbl_80564500;
-    extern float lbl_805644FC;
-    extern float lbl_80564504;
-    extern float lbl_80564508;
-    extern void *lbl_8055C958;
-    extern unsigned char lbl_804B4030[];
-    extern void *lbl_8055C964;
-    register float smallF;
-    float two;
-    register float dt2;
-    float oneF;
-    float gravF;
-    float outer;
-    float dt;
-    float scale2;
-    register float ageDt;
-    register float zeroF;
-    float scale;
-    float gravTerm;
-    struct Rec *cur;
-    struct Rec *out;
-    long iter;
-    struct Tpl *src;
-    unsigned kept;
-    int mode;
+void fn_802936C4(void *arg0)
+{
+  struct Rec
+  {
+    unsigned int copy[9];
+    float x;
+    float y;
+    float z;
+    float vx;
+    float vy;
+    float vz;
+    float age;
+    short idx;
+    unsigned char pad0[2];
+    s32 mode;
+    unsigned char b48;
     unsigned char type;
-    float tmp[9];
-    float par[3];
-    short entry;
-    s32 zeroI;
-    unsigned r0;
-    dt = fn_801E7E24(arg0);
-    scale = lbl_805644F8 * dt;
-    scale2 = lbl_805644D4 - scale;
-    fn_801E9DD4(lbl_8055C958, lbl_8055C964, scale, lbl_805644F8);
-    scale = scale2;
-    zeroF = lbl_805644D8;
-    oneF = lbl_805644D4;
-    gravF = lbl_80564500;
-    smallF = lbl_80564508;
-    two = lbl_80564504;
-    dt2 = lbl_805644F8;
-    outer = lbl_805644FC;
-    cur = (struct Rec *)((unsigned char *)arg0 + 0x2C);
-    out = cur;
-    iter = 0;
-    kept = 0;
-    goto check_loop;
-body:
+    unsigned char b4a;
+    unsigned char pad1;
+  };
+  struct Tpl
+  {
+    unsigned int copy[9];
+  };
+  extern void fn_801E9DD4(void *, void *, float, float);
+  extern void fn_801E9DD8();
+  extern int fn_80292BA8(float *, float *, float *, float *);
+  extern float lbl_805644D4;
+  extern float lbl_805644D8;
+  extern float lbl_805644F8;
+  extern float lbl_80564500;
+  extern float lbl_805644FC;
+  extern float lbl_80564504;
+  extern float lbl_80564508;
+  extern void *lbl_8055C958;
+  extern unsigned char lbl_804B4030[];
+  extern void *lbl_8055C964;
+  register float smallF;
+  float two;
+  register float dt2;
+  float oneF;
+  float outer;
+  float gravF;
+  float scale2;
+  register float ageDt;
+  register float zeroF;
+  float scale;
+  struct Rec *out;
+  float gravTerm;
+  struct Rec *cur;
+  float dt;
+  long iter;
+  struct Tpl *src;
+  unsigned kept;
+  int mode;
+  unsigned char type;
+  float tmp[9];
+  float par[3];
+  short entry;
+  int zeroI;
+  unsigned r0;
+  dt = fn_801E7E24(arg0);
+  scale = lbl_805644F8 * dt;
+  scale2 = lbl_805644D4 - scale;
+  fn_801E9DD4(lbl_8055C958, lbl_8055C964, scale, lbl_805644F8);
+  scale = scale2;
+  zeroF = lbl_805644D8;
+  oneF = lbl_805644D4;
+  gravF = lbl_80564500;
+  dt2 = lbl_805644F8;
+  two = lbl_80564504;
+  smallF = lbl_80564508;
+  outer = lbl_805644FC;
+  cur = (struct Rec *) (((unsigned char *) arg0) + 0x2C);
+  out = cur;
+  kept = 0;
+  iter = 0;
+  goto check_loop;
+  body:
+  {
+    register float age;
+    age = cur->age;
+    if (age < zeroF)
     {
-        register float age;
-        age = cur->age;
-        if (age < zeroF) goto next;
-        if (age >= outer) goto next;
-do_work:
-        ageDt = age + dt;
-        mode = cur->mode;
-        type = cur->type;
-        entry = cur->idx;
-        gravTerm = (gravF * dt) * *(float *)((unsigned char *)arg0 + 4);
-        tmp[0] = cur->vx * scale;
-        tmp[2] = cur->vz * scale;
-        tmp[1] = cur->vy * scale;
-        tmp[1] = tmp[1] - gravTerm;
-        ((unsigned int *)tmp)[3] = ((unsigned int *)cur)[9];
-        par[0] = zeroF;
-        ((unsigned int *)tmp)[4] = ((unsigned int *)cur)[10];
-        ((unsigned int *)tmp)[5] = ((unsigned int *)cur)[11];
-        par[1] = oneF;
-        par[2] = zeroF;
-        if (mode == 2) {
-            tmp[3] = tmp[3] + tmp[0] * dt;
-            tmp[4] = tmp[4] + tmp[1] * dt;
-            tmp[5] = tmp[5] + tmp[2] * dt;
-            ((unsigned int *)tmp)[0] = ((unsigned int *)tmp)[3];
-            ((unsigned int *)tmp)[1] = ((unsigned int *)tmp)[4];
-            ((unsigned int *)tmp)[2] = ((unsigned int *)tmp)[5];
-            zeroI = 0;
-            if (fn_801E9E78(&entry, tmp, (unsigned)par, &zeroI) != 0) {
-                if (fn_80292BA8(tmp + 3, tmp + 6, tmp, par) != 0) {
-                    type = (unsigned char)((int (*)(int))fn_80287B5C)(6);
-                    if (tmp[7] < dt2) {
-                        ageDt = lbl_805644D8;
-                        mode = 1;
-                    }
-                }
-            } else {
-                mode = 3;
-            }
-            goto write_out;
-        }
-        if (mode == 3) {
-            tmp[3] = tmp[3] + tmp[0] * dt;
-            tmp[4] = tmp[4] + tmp[1] * dt;
-            tmp[5] = tmp[5] + tmp[2] * dt;
-            goto write_out;
-        }
-        if (ageDt < two) {
-            if (ageDt > zeroF) tmp[4] = tmp[4] - smallF * dt;
-            tmp[6] = zeroF;
-            tmp[7] = zeroF;
-            tmp[8] = zeroF;
-        }
-write_out:
-        out->x = tmp[3];
-        out->y = tmp[4];
-        out->z = tmp[5];
-        r0 = 0;
-        if ((s32)mode == 2 || mode == 3) r0 = 1;
-        if (r0)
-            src = (struct Tpl *)((unsigned char *)lbl_804B4030 + type * 0x34 + 0x10);
-        else
-            src = (struct Tpl *)cur;
-        kept += 1;
-        {
-            unsigned int a, b;
-            b = src->copy[1];
-            a = src->copy[0];
-            out->copy[1] = b;
-            out->copy[0] = (unsigned)a;
-            a = src->copy[2];
-            out->copy[2] = a;
-            a = src->copy[3];
-            b = src->copy[4];
-            out->copy[3] = a;
-            out->copy[4] = b;
-            a = src->copy[5];
-            out->copy[5] = a;
-            a = src->copy[6];
-            b = src->copy[7];
-            out->copy[6] = a;
-            out->copy[7] = b;
-            a = src->copy[8];
-            out->copy[8] = a;
-        }
-        out->vx = tmp[6];
-        out->vy = tmp[7];
-        out->vz = tmp[8];
-        out->age = ageDt;
-        out->idx = entry;
-        out->mode = mode;
-        out->b48 = cur->b48;
-        out->type = type;
-        out->b4a = cur->b4a;
-        out += 1;
+      goto next;
     }
-next:
-    cur += 1;
-    iter += 1;
-check_loop:
-    if (iter < *(int *)((unsigned char *)arg0 + 0x2FAC)) goto body;
-    *(int *)((unsigned char *)arg0 + 0x2FAC) = kept;
-    fn_801E9DD8();
+    if (age >= outer)
+    {
+      goto next;
+    }
+    do_work:
+    ageDt = age + dt;
+    mode = cur->mode;
+    type = cur->type;
+    tmp[6] = cur->vx * scale;
+    tmp[7] = cur->vy * scale;
+    tmp[8] = cur->vz * scale;
+    gravTerm = (gravF * dt) * (*((float *) (((unsigned char *) arg0) + 4)));
+    tmp[7] = tmp[7] - gravTerm;
+    ((unsigned int *) tmp)[3] = ((unsigned int *) cur)[9];
+    ((unsigned int *) tmp)[4] = ((unsigned int *) cur)[10];
+    ((unsigned int *) tmp)[5] = ((unsigned int *) cur)[11];
+    entry = cur->idx;
+    if (mode == 2)
+    {
+      tmp[3] = tmp[3] + (tmp[6] * dt);
+      tmp[4] = tmp[4] + (tmp[7] * dt);
+      tmp[5] = tmp[5] + (tmp[8] * dt);
+      ((unsigned int *) tmp)[0] = ((unsigned int *) tmp)[3];
+      ((unsigned int *) tmp)[1] = ((unsigned int *) tmp)[4];
+      ((unsigned int *) tmp)[2] = ((unsigned int *) tmp)[5];
+      par[0] = zeroF;
+      par[1] = oneF;
+      par[2] = zeroF;
+      zeroI = 0;
+      if (fn_801E9E78(&entry, tmp, (unsigned) par, &zeroI) != 0)
+      {
+        if (fn_80292BA8(tmp + 3, tmp + 6, tmp, par) != 0)
+        {
+          type = (unsigned char) ((int (*)(int)) fn_80287B5C)(6);
+          if (tmp[7] < dt2)
+          {
+            ageDt = lbl_805644D8;
+            mode = 1;
+          }
+        }
+      }
+      else
+      {
+        mode = 3;
+      }
+      goto write_out;
+    }
+    if (mode == 3)
+    {
+      tmp[3] = tmp[3] + (tmp[6] * dt);
+      tmp[4] = tmp[4] + (tmp[7] * dt);
+      tmp[5] = tmp[5] + (tmp[8] * dt);
+      goto write_out;
+    }
+    if (ageDt < two)
+    {
+      if (ageDt > zeroF)
+      {
+        tmp[4] = tmp[4] - (dt * smallF);
+      }
+      tmp[6] = zeroF;
+      tmp[7] = zeroF;
+      tmp[8] = zeroF;
+    }
+    write_out:
+    out->x = tmp[3];
+
+    out->y = tmp[4];
+    out->z = tmp[5];
+    r0 = 0;
+    if ((((s32) mode) == 2) || (mode == 3))
+    {
+      r0 = 1;
+    }
+    if (r0)
+    {
+      src = (struct Tpl *) ((((unsigned char *) lbl_804B4030) + (type * 0x34)) + 0x10);
+    }
+    else
+    {
+      src = (struct Tpl *) cur;
+    }
+    kept += 1;
+    {
+      unsigned int a;
+      unsigned int b;
+      b = src->copy[1];
+      a = src->copy[0];
+      out->copy[1] = b;
+      out->copy[0] = (unsigned) a;
+      a = src->copy[2];
+      out->copy[2] = a;
+      a = src->copy[3];
+      b = src->copy[4];
+      out->copy[3] = a;
+      out->copy[4] = b;
+      a = src->copy[5];
+      out->copy[5] = a;
+      a = src->copy[6];
+      b = src->copy[7];
+      out->copy[6] = a;
+      out->copy[7] = b;
+      a = src->copy[8];
+      out->copy[8] = a;
+    }
+    out->vx = tmp[6];
+    out->vy = tmp[7];
+    out->vz = tmp[8];
+    out->age = ageDt;
+    out->idx = entry;
+    out->mode = mode;
+    out->b48 = cur->b48;
+    out->type = type;
+    out->b4a = cur->b4a;
+    out += 1;
+  }
+
+  next:
+  iter += 1;
+
+  cur += 1;
+  check_loop:
+  if (iter < (*((int *) (((unsigned char *) arg0) + 0x2FAC))))
+  {
+    goto body;
+  }
+
+  *((int *) (((unsigned char *) arg0) + 0x2FAC)) = kept;
+  fn_801E9DD8();
 }
 #pragma pop
 
@@ -1175,7 +1207,7 @@ void fn_80293BB4(void *effect, const float *position, const float *velocity, sho
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 extern int fn_8012C33C(void *);
-extern void fn_801345D8(void *, int, const char *, int, int);
+extern void boundedSprintf(void *, int, const char *, int, int);
 extern void fn_80292CD8(void *, int, u8 *);
 extern int fn_802C6FC0(void *, int, int);
 extern char lbl_80349250[];
@@ -1195,7 +1227,7 @@ extern char lbl_80349250[];
     chunkSys->modelCount = 0;
     goto check;
 loop:
-    ((void (*)(void *, int, const char *, ...))fn_801345D8)(name, 0x20, lbl_80349250, modelBase, chunkSys->modelCount + 1);
+    ((void (*)(void *, int, const char *, ...))boundedSprintf)(name, 0x20, lbl_80349250, modelBase, chunkSys->modelCount + 1);
     if (fn_8012C33C(name) == 0)  /* no such resource: the list of models ends here */
         goto padding;
     if (remapTexture != 0 && *(s8 *)remapTexture != 0)
@@ -1571,7 +1603,7 @@ void fn_80294408(void *arg0, const float *arg1, const float *arg2)
     sys->modelCount = 0;
     goto check;
 loop:
-    ((void (*)(void *, int, const char *, ...))fn_801345D8)(name, 0x20, lbl_80349250, modelBase, sys->modelCount + 1);
+    ((void (*)(void *, int, const char *, ...))boundedSprintf)(name, 0x20, lbl_80349250, modelBase, sys->modelCount + 1);
     if (fn_8012C33C(name) == 0)  /* no such resource: the list of models ends here */
         goto padding;
     if (remapTexture != 0 && *(s8 *)remapTexture != 0)

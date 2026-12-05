@@ -401,7 +401,7 @@ void fn_80130518(void) {
 
 extern void *lbl_80559AA0;
 extern void *lbl_80559AA8;
-extern void fn_801345D8(void *, ...);
+extern void boundedSprintf(void *, ...);
 static inline void format_append(char *dstp, int sizep, char *str) {
     char *dst = dstp;
     int size = sizep;
@@ -446,11 +446,11 @@ void fn_801305C4(char *arg0, int arg1, Rec10 *arg2, int arg3, float farg0)
 {
   if (farg0 == 0)
   {
-    fn_801345D8(arg0, arg1, &lbl_80559AA0, 1, (int) (farg0 * arg2->f2));
+    boundedSprintf(arg0, arg1, &lbl_80559AA0, 1, (int) (farg0 * arg2->f2));
   }
   else
   {
-    fn_801345D8(arg0, arg1, &lbl_80559AA8, 1, farg0, farg0 * arg2->f2);
+    boundedSprintf(arg0, arg1, &lbl_80559AA8, 1, farg0, farg0 * arg2->f2);
   }
   switch (arg3)
   {
@@ -578,7 +578,7 @@ done:
     ;
 }
 
-extern void fn_801345D8(void *, ...);
+extern void boundedSprintf(void *, ...);
 __declspec(section ".sdata") extern char lbl_80559A9C[];
 __declspec(section ".sdata") extern char lbl_80559AE4[];
 __declspec(section ".sdata") extern char lbl_80559AEC[];
@@ -722,43 +722,43 @@ void fn_80130980(char *out, int size, int level, float seconds) {
     buf[0] = 0;
     hasPrev = 0;
     if (level >= 0 && hours > 0) {
-        fn_801345D8(hoursStr, 10, lbl_80559A9C, hours);
+        boundedSprintf(hoursStr, 10, lbl_80559A9C, hours);
         time_append(buf, 100, hoursStr);
         hasPrev = 1;
     }
     if (level >= 1 && (mins > 0 || hasPrev)) {
         if (hasPrev)
-            fn_801345D8(minsStr, 10, lbl_80559AE4, lbl_80559AEC, 2, mins);
+            boundedSprintf(minsStr, 10, lbl_80559AE4, lbl_80559AEC, 2, mins);
         else
-            fn_801345D8(minsStr, 10, lbl_80559A9C, mins);
+            boundedSprintf(minsStr, 10, lbl_80559A9C, mins);
         time_append(buf, 100, minsStr);
         hasPrev = 1;
     }
     if (level >= 2) {
         if (hasPrev)
-            fn_801345D8(secsStr, 10, lbl_80559AE4, lbl_80559AEC, 2, secs);
+            boundedSprintf(secsStr, 10, lbl_80559AE4, lbl_80559AEC, 2, secs);
         else
-            fn_801345D8(secsStr, 10, lbl_80559A9C, secs);
+            boundedSprintf(secsStr, 10, lbl_80559A9C, secs);
         time_append(buf, 100, secsStr);
         hasPrev = 1;
     }
     if (level >= 3) {
-        fn_801345D8(tenthsSep, 8, lbl_80559AF0, *lbl_8055E050);
+        boundedSprintf(tenthsSep, 8, lbl_80559AF0, *lbl_8055E050);
         if (hasPrev)
-            fn_801345D8(tenthsStr, 10, lbl_80559AE4, tenthsSep, 1, tenths);
+            boundedSprintf(tenthsStr, 10, lbl_80559AE4, tenthsSep, 1, tenths);
         else
-            fn_801345D8(tenthsStr, 10, lbl_80559A9C, tenths);
+            boundedSprintf(tenthsStr, 10, lbl_80559A9C, tenths);
         time_append(buf, 100, tenthsStr);
         hasPrev = 1;
     }
     if (level >= 4) {
         if (hasPrev)
-            fn_801345D8(hundredthsStr, 10, lbl_80559AE4, lbl_80559AF4, 1, hundredths);
+            boundedSprintf(hundredthsStr, 10, lbl_80559AE4, lbl_80559AF4, 1, hundredths);
         else
-            fn_801345D8(hundredthsStr, 10, lbl_80559A9C, hundredths);
+            boundedSprintf(hundredthsStr, 10, lbl_80559A9C, hundredths);
         time_append(buf, 100, hundredthsStr);
     }
-    fn_801345D8(out, size, lbl_80559AF0, 1);
+    boundedSprintf(out, size, lbl_80559AF0, 1);
     sepTable = lbl_802F8E78;
     for (p = buf; *p != 0; p++) {
         found = 0;
@@ -782,7 +782,7 @@ extern void *lbl_80559AA0;
  * game-text buffer `dst` (`size` bytes); `\x01` makes the game's text renderer
  * display the number that follows. */
 void fn_80130FCC(char *dst, int size, int value) {
-    fn_801345D8(dst, size, &lbl_80559AA0, 1, value);
+    boundedSprintf(dst, size, &lbl_80559AA0, 1, value);
 }
 #pragma scheduling on
 extern int lbl_802F8EE0[];
@@ -821,7 +821,7 @@ int fn_80130FE0(int arg0) {
 void fn_801310B4(char *buffer, int bufferSize, int number) {
 #define ordinalFormat (&lbl_80559AF8)
     char *suffix = (char *)fn_80130FE0(number);
-    fn_801345D8(buffer, bufferSize, ordinalFormat, number, suffix + 1);
+    boundedSprintf(buffer, bufferSize, ordinalFormat, number, suffix + 1);
 #undef ordinalFormat
 }
 

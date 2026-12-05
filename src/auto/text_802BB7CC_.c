@@ -197,7 +197,7 @@ void fn_802BBBC8(void) {
     #define sLayerTextures lbl_804C00B0
     #define sChannelSuffixes lbl_8055CF30
     #define sSoftWaterMapPresent lbl_8055FA90
-    #define sFormatPath fn_801345D8
+    #define sFormatPath boundedSprintf
     #define sPanic Abend_Panic
     #define sGetTextureIndex getTextureSlotTexObj
     #define sLoadTexture fn_802BB87C

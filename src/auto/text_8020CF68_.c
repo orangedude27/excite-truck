@@ -39,7 +39,7 @@ extern void setCameraProjection(float, float, float);
 extern void fn_800109E4(int, float, float, float, float);
 extern char *getLocalizedText(const char *);
 extern void fn_801473F8(int, const char *, const char *, const char *, ...);
-extern void fn_801345D8(char *, int, const char *, ...);
+extern void boundedSprintf(char *, int, const char *, ...);
 extern char *fn_8000C69C(void);
 extern void fn_80230F78(unsigned char *, float *, unsigned int *, int);
 extern void fn_80147940(int, Item8020D2D4 *, const char *, int, ...);
@@ -379,15 +379,15 @@ extern "C" void fn_8020D2D4(void)
       switch (i)
       {
         case 0:
-          fn_801345D8(buf110, 0x20, fmt + 0x78, name, (int) (f23 + (f22 * lbl_8055EE8C)));
+          boundedSprintf(buf110, 0x20, fmt + 0x78, name, (int) (f23 + (f22 * lbl_8055EE8C)));
           break;
 
         case 1:
-          fn_801345D8(buf110, 0x20, fmt + 0x78, name, (int) (f23 + (f22 * lbl_8055EE90)));
+          boundedSprintf(buf110, 0x20, fmt + 0x78, name, (int) (f23 + (f22 * lbl_8055EE90)));
           break;
 
         case 4:
-          fn_801345D8(buf110, 0x20, fmt + 0x84, fn_8000C69C());
+          boundedSprintf(buf110, 0x20, fmt + 0x84, fn_8000C69C());
           break;
 
         default:
@@ -420,8 +420,8 @@ extern "C" void fn_8020D2D4(void)
 
       }
 
-      fn_801345D8(bufF0, 0x20, fmt + 0x90, i & 0xFFFFu);
-      fn_801345D8(bufD0, 0x20, lbl_8055B63C, i);
+      boundedSprintf(bufF0, 0x20, fmt + 0x90, i & 0xFFFFu);
+      boundedSprintf(bufD0, 0x20, lbl_8055B63C, i);
       isSel = i == lbl_8055EE78;
       {
         Item8020D2D4 *it = ((Dummy_8020D2D4 *) lbl_8055EEA0)->m3(bufD0);
@@ -528,7 +528,7 @@ extern "C" void fn_8020D2D4(void)
           }
           c24 = (((int) (f28 + (f * f27))) << 24) | 0xFFFFFF;
         }
-        fn_801345D8(buf58, 0x20, fmt - (-0xAC), bufD0);
+        boundedSprintf(buf58, 0x20, fmt - (-0xAC), bufD0);
         {
           Item8020D2D4 *it = ((Dummy_8020D2D4 *) lbl_8055EEA0)->m3(buf58);
           if (it != 0)
@@ -552,7 +552,7 @@ extern "C" void fn_8020D2D4(void)
             fn_80147940(lbl_8055EEA0, &sp38, fmt + 0xBC, 1);
           }
         }
-        fn_801345D8(buf58, 0x20, fmt + 0xCC, bufD0);
+        boundedSprintf(buf58, 0x20, fmt + 0xCC, bufD0);
         {
           Item8020D2D4 *it = ((Dummy_8020D2D4 *) lbl_8055EEA0)->m3(buf58);
           if (it != 0)

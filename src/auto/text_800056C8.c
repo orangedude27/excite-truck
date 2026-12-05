@@ -1055,7 +1055,7 @@ extern s32 fn_80010E94(s32 artSet, s32 pictureIndex, f32 x, f32 y, f32 scaleX, f
 extern f32 fn_80011E34(void); /* left edge of the whole-screen layout box */
 extern f32 fn_80011E54(void); /* top edge of the whole-screen layout box */
 extern void *fn_800122B4(s32 number, void *buffer); /* write number as decimal text */
-extern void fn_801345D8(void *buffer, s32 size, const char *fmt, ...); /* snprintf-style formatting */
+extern void boundedSprintf(void *buffer, s32 size, const char *fmt, ...); /* snprintf-style formatting */
 extern s32 fn_801EA994(void); /* number of real car records in the CarMgr table */
 extern void *fn_801EA9B0(s32 slot); /* CarMgr slot table -> car record, rank order */
 extern f32 lbl_80560118, lbl_80560170, lbl_80560178, lbl_8056017C;
@@ -1138,11 +1138,11 @@ void drawAwardsList(void *screen) {
         } else if (flags & 2) {
             bestTime = awardCar->bestTime;
             if (bestTime < zero) {
-                fn_801345D8(timeText, 8, lbl_80558934);
+                boundedSprintf(timeText, 8, lbl_80558934);
             } else {
                 seconds = (s32)bestTime;
                 centis = (s32)(hundred * bestTime) - seconds * 100;
-                fn_801345D8(timeText, 8, lbl_80558940, seconds, centis);
+                boundedSprintf(timeText, 8, lbl_80558940, seconds, centis);
             }
             fn_8000FF88(-0x100, 0x41, (void *)&lbl_80558948,
                         lbl_80560180, textX, (rowY - rowGap) - textLift, timeText);

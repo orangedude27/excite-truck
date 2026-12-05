@@ -534,7 +534,7 @@ void fn_801308F4(void *, int, int);          /* extern */
 void fn_80130980(void *, int, int, float); /* extern */
 void fn_801312EC(void *, void *);      /* extern */
 int fn_80131318();                              /* extern */
-void fn_801345D8(void *, int, void *, float); /* extern */
+void boundedSprintf(void *, int, void *, float); /* extern */
 void buildMessageEntry(void **, int, int, char *, double, ...);
 void fn_80147230(void *, const char *, ...);
 int fn_801609C4(int);                               /* extern */
@@ -635,7 +635,7 @@ extern void fn_801CB648(int, int, float);
                 left = timeBonus - counted;
             }
         }
-        ((void (*)(void *, int, const void *, ...))fn_801345D8)(round->countText, 0x14, &lbl_8055A2A0, counted);
+        ((void (*)(void *, int, const void *, ...))boundedSprintf)(round->countText, 0x14, &lbl_8055A2A0, counted);
         if (round->flag10 != 0) {
             timeDst = (unsigned char *) round->timeText;
             emptySrc = &lbl_8055A2A4;
@@ -1898,7 +1898,7 @@ void fn_80174918(void *arg0, int arg1) {
     extern void fn_80130978(void *, int, float);
     extern void fn_801475D0(void *, void *, void *, void *, ...);
     extern void fn_8014784C(void *, const char *, const char *, int);
-    extern void fn_801345D8(void *, int, void *, float);
+    extern void boundedSprintf(void *, int, void *, float);
     extern void fn_80147230(void *, const char *, ...);
     extern float fn_8001DAE8(void *);
     extern float fn_8001DAF0(void *);
@@ -2008,7 +2008,7 @@ void fn_80174918(void *arg0, int arg1) {
         if (*(unsigned char *)((unsigned char *)lbl_8043038C + 0x18) != 0) {
             x = *(float *)((unsigned char *)arg0 + 0x19C) - fn_801E7E18();
             x = lbl_80561A44 > x ? lbl_80561A44 : x;
-            fn_801345D8(tmpBuf, 0x20, lbl_8055A2DC, x);
+            boundedSprintf(tmpBuf, 0x20, lbl_8055A2DC, x);
         } else {
             x = *(float *)((unsigned char *)arg0 + 0x19C) - fn_801E7E18();
             x = lbl_80561A44 > x ? lbl_80561A44 : x;
@@ -2793,7 +2793,7 @@ extern float lbl_80561AA4, lbl_80561AA8, lbl_80561AAC, lbl_80561AB0;
         if (config2) {
             int j = 0;
             for (;;) {
-                ((void (*)(void *, int, const char *, ...))fn_801345D8)(key, 0x20, lbl_8055A2C0, j);
+                ((void (*)(void *, int, const char *, ...))boundedSprintf)(key, 0x20, lbl_8055A2C0, j);
                 if (!config2->contains( key) || *(int *)(crush + 8) + 1 > *(int *)(crush + 0xC)) break;
                 pair.bits = config2->pair( key);
                 {

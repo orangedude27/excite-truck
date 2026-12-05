@@ -8,7 +8,7 @@ s32 releaseValueFile(s32);
 s32 Abend_Panic(const char *, ...);
 extern void* operatorNewArray(s32, const char*);
 extern void* getValueFile(const char*);
-extern int fn_801345D8(char*, int, const char*, ...);
+extern int boundedSprintf(char*, int, const char*, ...);
 extern void* memset(void*, int, unsigned long);
 extern char lbl_802FD1B0[];
 struct Tbl8001880C {
@@ -89,8 +89,8 @@ extern "C" void fn_8001880C(void)
       n = 0;
       while (1)
       {
-        fn_801345D8(buf1, 0x14, base + 0x28, n + 1);
-        fn_801345D8(buf2, 0x14, base + 0x38, n + 1);
+        boundedSprintf(buf1, 0x14, base + 0x28, n + 1);
+        boundedSprintf(buf2, 0x14, base + 0x38, n + 1);
         if ((item2->hasKey(buf1) == 0) || (item2->hasKey(buf2) == 0))
         {
           break;

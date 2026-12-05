@@ -19,7 +19,7 @@ public:
 };
 #pragma pop
 extern void *operatorNew(int, const char *);
-extern void fn_801345D8(char *, int, const char *, ...);
+extern void boundedSprintf(char *, int, const char *, ...);
 extern void fn_802B2C7C(void *);
 extern void **fn_802B2384(void *, void **__restrict);
 extern void *fn_802B23A8(void *, void *, void *);
@@ -405,7 +405,7 @@ extern "C" void fn_802B224C(void *model) {
         fn_802B2C7C(materials);
         matIndex = 1;
         do {
-            fn_801345D8(matName, 0x10, (const char *)&lbl_8055CDC8, matIndex);
+            boundedSprintf(matName, 0x10, (const char *)&lbl_8055CDC8, matIndex);
             if (((int (*)(void *, void *))fn_802B2C44)(modelObj, matName) == 0)
                 break;
             material = operatorNew(0x454, lbl_8034A2D8);
@@ -798,163 +798,217 @@ extern float lbl_80564C0C, lbl_80564C10, lbl_80564C20;
 extern double lbl_80564C18, lbl_80564C28;
 #pragma push
 #pragma processor 750
-int fn_802B2E08(int arg0) {
-    char *base, *obj, *transform;
-    register float *entry;
-    char *head;
-    float stack[28];
-    double conversion;
-    float scaleX, scaleY, scaleZ, normal, vertical;
-    float angle, radial, radius, x, x2, yz, x3;
-    float product0, product1;
-    double cosine, sine, negSine;
-    float phase, phase2, scale;
-    register int arrayOffset, j, index;
-    int zero, eight, row, byteOffset, n;
-    unsigned char *data, *record;
-    unsigned short selector;
+int fn_802B2E08(int arg0)
+{
+  char *base;
+  char *obj;
+  char *transform;
+  register float *entry;
+  char *head;
+  float stack[24];
+  double conversion;
+  float scaleX;
+  double negSine;
+  float scaleY;
+  float normal;
+  float scaleZ;
+  float vertical;
+  float angle;
+  float radial;
+  float radius;
+  float x;
+  float x2;
+  float yz;
+  double sine;
+  float x3;
+  float product0;
+  float product1;
+  double cosine;
+  float phase;
+  float scale;
+  register int arrayOffset;
+  register int j;
+  register int index;
+  int zero;
+  int eight;
+  int row;
+  int byteOffset;
+  int n;
+  unsigned char *data;
+  unsigned char *record;
+  unsigned short selector;
+  base = (char *) arg0;
+  conversion = lbl_80564C28;
+  scaleY = lbl_80564C10;
+  index = 0;
+  scaleX = lbl_80564C0C;
+  scaleZ = lbl_80564C20;
+  arrayOffset = 0;
+  normal = lbl_80564C00;
+  vertical = lbl_80564C04;
+  zero = 0;
+  eight = 8;
+  goto outer_check;
+  outer_body:
+  obj = *((char **) ((*((char **) (base + 0x408))) + arrayOffset));
 
-    base = (char *)arg0;
-    conversion = lbl_80564C28;
-    scaleX = lbl_80564C0C;
-    index = 0;
-    scaleY = lbl_80564C10;
-    scaleZ = lbl_80564C20;
-    arrayOffset = 0;
-    normal = lbl_80564C00;
-    vertical = lbl_80564C04;
-    zero = 0;
-    eight = 8;
-    goto outer_check;
-
-outer_body:
-    obj = *(char **)(*(char **)(base + 0x408) + arrayOffset);
-    head = *(char **)(obj + 0x10);
-    if (head != 0) {
-        if (*(unsigned char *)(obj + 0x2A0) != 0) {
-            double drad = normal;
-            double dvert = vertical;
-            entry = (float *)(obj + 0x18);
-            radial = (float)drad;
-            vertical = (float)dvert;
-            j = 0;
-            do {
-                radius = ((float (*)(int, float, float))randFloatInRange)(
-                    0, *(float *)(obj + 0x298), *(float *)(obj + 0x29C));
-                entry[9] = radius;
-                angle = ((float (*)(int, float, float))randFloatInRange)(
-                    0, lbl_80564C00, lbl_80564C08);
-                cosine = (float)cos(angle);
-                sine = (float)sin(angle);
-                negSine = -sine;
-                x = entry[9];
-                j++;
-                product1 = radial * x;
-                product0 = (float)cosine * x;
-                entry[0] = product0;
-                entry[1] = product1;
-                entry[2] = (float)negSine * x;
-                x2 = entry[9];
-                yz = radial * x2;
-                entry[3] = yz;
-                entry[4] = vertical * x2;
-                entry[5] = yz;
-                x3 = entry[9];
-                entry[6] = (float)sine * x3;
-                entry[7] = radial * x3;
-                entry[8] = (float)cosine * x3;
-                entry += 10;
-            } while ((unsigned int)j < 16u);
-            *(unsigned char *)(obj + 0x2A0) = (unsigned char)zero;
-        }
-
-        if (*(unsigned char *)(obj + 4) != 0) {
-            fn_801F1C24(stack);
-            entry = (float *)(obj + 0x18);
-            {
-                volatile float *vEntry = (volatile float *)entry;
-                for (j = 0; j < eight; j++) {
-                    scale = vEntry[9];
-                    entry[0] = stack[0] * scale;
-                    entry[1] = stack[1] * scale;
-                    entry[2] = stack[2] * scale;
-                    scale = vEntry[9];
-                    entry[3] = stack[3] * scale;
-                    entry[4] = stack[4] * scale;
-                    entry[5] = stack[5] * scale;
-                    scale = vEntry[9];
-                    entry[6] = stack[6] * scale;
-                    entry[7] = stack[7] * scale;
-                    entry[8] = stack[8] * scale;
-                    scale = vEntry[19];
-                    entry[10] = stack[0] * scale;
-                    entry[11] = stack[1] * scale;
-                    entry[12] = stack[2] * scale;
-                    scale = vEntry[19];
-                    entry[13] = stack[3] * scale;
-                    entry[14] = stack[4] * scale;
-                    entry[15] = stack[5] * scale;
-                    scale = vEntry[19];
-                    entry[16] = stack[6] * scale;
-                    entry[17] = stack[7] * scale;
-                    entry[18] = stack[8] * scale;
-                    entry += 20;
-                    vEntry = (volatile float *)entry;
-                }
-            }
-        } else if (*(float *)(obj + 8) > normal) {
-            phase = fn_801E7E18();
-            phase2 = scaleZ * phase;
-            entry = (float *)(obj + 0x18);
-            j = 0;
-            do {
-                angle = (float)fn_8002EFB4(
-                    (scaleX * (float)j) / scaleY + phase, lbl_80564C18);
-                sine = (float)sin(angle);
-                entry[3] = *(float *)(obj + 8) * (float)sine;
-                angle = (float)fn_8002EFB4(
-                    (scaleX * (float)j) / scaleY + phase2, lbl_80564C18);
-                cosine = (float)cos(angle);
-                j++;
-                entry[5] = *(float *)(obj + 8) * (float)cosine;
-                entry += 10;
-            } while ((unsigned int)j < 16u);
-        }
-
-        fn_802C28C0();
-        fn_802C8BD0();
-        fn_802DC71C(*(int *)(*(char **)(obj + 0xC) + 4),
-                    *(int *)(*(char **)(obj + 0xC) + 8));
-        do {
-            n = *(int *)(head + 4);
-            row = 0;
-            byteOffset = 0;
-            while (row < n) {
-                data = *(unsigned char **)head;
-                record = data + byteOffset;
-                stack[21] = *(float *)(record + 4);
-                stack[22] = *(float *)(record + 8);
-                stack[23] = *(float *)(record + 0xC);
-                selector = *(unsigned short *)record;
-                transform = obj + ((selector & 0xF) * 0x28);
-                ((ParticleVec3 *)(stack+12))[0] = ((ParticleVec3 *)(transform+0x18))[0];
-                ((ParticleVec3 *)(stack+12))[1] = ((ParticleVec3 *)(transform+0x18))[1];
-                ((ParticleVec3 *)(stack+12))[2] = ((ParticleVec3 *)(transform+0x18))[2];
-                fn_802DCAE4(*(int *)(*(char **)(obj + 0xC) + 4), stack + 12, transform,
-                            record, *(float *)(record + 0x10));
-                byteOffset += 0x14;
-                row++;
-            }
-            head = *(char **)(head + 0xC);
-        } while (head != 0);
-        fn_802DC8B4();
-        DrawList_RestoreNormalMode();
+  head = *((char **) (obj + 0x10));
+  if (head != 0)
+  {
+    if ((*((unsigned char *) (obj + 0x2A0))) != 0)
+    {
+      double drad = normal;
+      double dvert = vertical;
+      entry = (float *) (obj + 0x18);
+      radial = (float) drad;
+      vertical = (float) dvert;
+      j = 0;
+      do
+      {
+        float temp;
+        radius = ((float (*)(int, float, float)) randFloatInRange)(0, *((float *) (obj + 0x298)), *((float *) (obj + 0x29C)));
+        entry[9] = radius;
+        angle = ((float (*)(int, float, float)) randFloatInRange)(0, lbl_80564C00, lbl_80564C08);
+        cosine = cos(angle);
+        sine = (float) sin(angle);
+        temp = entry[9];
+        x = temp;
+        j++;
+        product1 = (0, ((double) radial) * x);
+        product0 = ((float) cosine) * x;
+        entry[0] = product0;
+        entry[1] = product1;
+        entry[2] = ((float) (negSine = -sine)) * x;
+        x2 = ((0, entry))[9];
+        yz = radial * x2;
+        entry[3] = yz;
+        entry[4] = vertical * x2;
+        entry[5] = yz;
+        x3 = entry[9];
+        entry[6] = x3 * ((float) sine);
+        entry[7] = radial * x3;
+        entry[8] = ((float) cosine) * x3;
+        entry += 10;
+      }
+      while (((unsigned int) j) < 16U);
+      *((unsigned char *) (obj + 0x2A0)) = (unsigned char) zero;
     }
-    arrayOffset += 4;
-    index++;
-outer_check:
-    if (index < *(int *)(base + 0x40C))
-        goto outer_body;
+    if ((*((unsigned char *) (obj + 4))) != 0)
+    {
+      fn_801F1C24(stack);
+      entry = (float *) (obj + 0x18);
+      {
+        volatile float *vEntry = (volatile float *) entry;
+        for (j = 0; j < eight; j++)
+        {
+          scale = vEntry[9];
+          entry[0] = stack[0] * scale;
+          entry[1] = stack[1] * scale;
+          entry[2] = stack[2] * scale;
+          scale = vEntry[9];
+          entry[3] = stack[3] * scale;
+          entry[4] = stack[4] * scale;
+          entry[5] = stack[5] * scale;
+          scale = vEntry[9];
+          entry[6] = stack[6] * scale;
+          entry[7] = stack[7] * scale;
+          entry[8] = stack[8] * scale;
+          scale = vEntry[19];
+          entry[10] = stack[0] * scale;
+          entry[11] = stack[1] * scale;
+          entry[12] = stack[2] * scale;
+          scale = vEntry[19];
+          entry[13] = stack[3] * scale;
+          entry[14] = stack[4] * scale;
+          entry[15] = stack[5] * scale;
+          scale = vEntry[19];
+          entry[16] = stack[6] * scale;
+          entry[17] = stack[7] * scale;
+          entry[18] = stack[8] * scale;
+          entry += 20;
+          vEntry = (volatile float *) entry;
+        }
+
+      }
+    }
+    else
+      if ((*((float *) (obj + 8))) > normal)
+    {
+      phase = fn_801E7E18();
+      
+      entry = (float *) (obj + 0x18);
+      j = 0;
+      do
+      {
+        angle = (float) fn_8002EFB4(((scaleX * ((float) j)) / scaleY) + phase, lbl_80564C18);
+        sine = (float) sin(angle);
+        entry[3] = (*((float *) (obj + 8))) * ((float) sine);
+        angle = (float) fn_8002EFB4(((scaleX * ((float) j)) / scaleY) + (scaleZ * phase), lbl_80564C18);
+        cosine = (float) cos(angle);
+        j++;
+        entry[5] = (*((float *) (obj + 8))) * ((float) cosine);
+        entry += 10;
+      }
+      while (((unsigned int) j) < 16U);
+    }
+    fn_802C28C0();
+    fn_802C8BD0();
+    fn_802DC71C(*((int *) ((*((char **) (obj + 0xC))) + 4)), *((int *) ((*((char **) (obj + 0xC))) + 8)));
+    do
+    {
+      n = *((int *) (head + 4));
+      row = 0;
+      byteOffset = 0;
+      while (row < n)
+      {
+        if (sine)
+        {
+          data = *((unsigned char **) head);
+          record = data + byteOffset;
+          stack[21] = *((float *) (record + 4));
+          stack[22] = *((float *) (record + 8));
+          stack[23] = *((float *) (record + 0xC));
+          selector = *((unsigned short *) record);
+          transform = obj + ((selector & 0xF) * 0x28);
+          ((ParticleVec3 *) (stack + 12))[0] = ((ParticleVec3 *) (transform + 0x18))[0];
+          ((ParticleVec3 *) (stack + 12))[1] = ((ParticleVec3 *) (transform + 0x18))[1];
+          ((ParticleVec3 *) (stack + 12))[2] = ((ParticleVec3 *) (transform + 0x18))[2];
+          fn_802DCAE4(*((int *) ((*((char **) (obj + 0xC))) + 4)), stack + 12, transform, record, *((float *) (record + 0x10)));
+          byteOffset += 0x14;
+          row++;
+        }
+        else
+        {
+          data = *((unsigned char **) head);
+          record = data + byteOffset;
+          stack[21] = *((float *) (record + 4));
+          stack[22] = *((float *) (record + 8));
+          stack[23] = *((float *) (record + 0xC));
+          selector = *((unsigned short *) record);
+          transform = obj + ((selector & 0xF) * 0x28);
+          ((ParticleVec3 *) (stack + 12))[0] = ((ParticleVec3 *) (transform + 0x18))[0];
+          ((ParticleVec3 *) (stack + 12))[1] = ((ParticleVec3 *) (transform + 0x18))[1];
+          ((ParticleVec3 *) (stack + 12))[2] = ((ParticleVec3 *) (transform + 0x18))[2];
+          fn_802DCAE4(*((int *) ((*((char **) (obj + 0xC))) + 4)), stack + 12, transform, record, *((float *) (record + 0x10)));
+          byteOffset += 0x14;
+          row++;
+        }
+      }
+
+      head = *((char **) (head + 0xC));
+    }
+    while (head != 0);
+    fn_802DC8B4();
+    fn_802C8D74();
+  }
+  arrayOffset += 4;
+  index++;
+  outer_check:
+  if (index < (*((int *) (base + 0x40C))))
+  {
+    goto outer_body;
+  }
+
 }
 #pragma pop
 #pragma push

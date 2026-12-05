@@ -502,7 +502,7 @@ extern "C" f32 lbl_805614F4;
 extern "C" f32 lbl_805614F8;
 extern "C" f64 lbl_805614D8;
 extern "C" f32 getDifficultySettingFloat(const char *);
-extern "C" void fn_801345D8(void *, s32, const char *, ...);
+extern "C" void boundedSprintf(void *, s32, const char *, ...);
 extern "C" void fn_801308F4(void *, s32, s32);
 extern "C" void fn_80130980(void *, s32, s32, f32);
 extern "C" void fn_801312EC(void *, void *);
@@ -883,7 +883,7 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
     s32 res18 = ((V18 *)*(void **)(mgr + 0x20))->v18(base + 0x98, &lbl_80559D20);
     s32 studio = __AXGetStudio_8000AC2C();
     char buf[256];
-    fn_801345D8(buf, 0x100, base + 0xA4, studio, res18);
+    boundedSprintf(buf, 0x100, base + 0xA4, studio, res18);
     void *docA = fn_80131810(buf);
     void *docB = fn_80131810(base + 0xB0);
     if (docA != 0) {
@@ -1557,35 +1557,31 @@ extern "C" void fn_8013EB30(void *arg0) {
     union Vec3 { u32 w[3]; f32 f[3]; };
     u8 *self = (u8 *)arg0;
     f32 elapsed = fn_8013CB3C() - *(f32 *)(self + 0x290);
-    s32 objOffset = GetPlayerCarIndex(0) * 0x12C;
-    u8 *objBase = *(u8 **)(self + 0xB8);
-    u8 *obj = objBase + objOffset;
+    u8 *obj = *(u8 **)(self + 0xB8) + GetPlayerCarIndex(0) * 0x12C;
+    Vec3 b;
     u8 *item = *(u8 **)(obj + 0x104);
     if (item != 0) {
         s32 idx = *(s32 *)(obj + 0xE8);
         s32 total = *(s32 *)(lbl_8042FB3C + 4);
         if (total - idx < 3) {
-            Vec3 a, b;
+            Vec3 a;
             while (item[0x1E] != 0) {
                 PathNode *nodes = PathGroupAt(self)->nodes;
-                PathNode *last = &nodes[PathGroupAt(self)->count] - 1;
+                PathNode *last = &PathGroupAt(self)->nodes[PathGroupAt(self)->count] - 1;
                 item = (PathNode *)item == last ? (u8 *)nodes : item + 0x24;
             }
             {
-                s32 n = idx + 1;
-                if (n < total) {
-                    s32 j;
-                    for (j = n; j < total; j++) {
-                        do {
-                            PathNode *nodes = PathGroupAt(self)->nodes;
-                            PathNode *last = &nodes[PathGroupAt(self)->count] - 1;
-                            item = (PathNode *)item == last ? (u8 *)nodes : item + 0x24;
-                        } while (item[0x1E] != 0);
-                    }
+                s32 j;
+                for (j = idx + 1; j < total; j++) {
+                    do {
+                        PathNode *nodes = PathGroupAt(self)->nodes;
+                        PathNode *last = &PathGroupAt(self)->nodes[PathGroupAt(self)->count] - 1;
+                        item = (PathNode *)item == last ? (u8 *)nodes : item + 0x24;
+                    } while (item[0x1E] != 0);
                 }
             }
             if (item == *(u8 **)(self + 0x28C) ||
-                PSVECSquareDistance(item, (u8 *)DrawList_getCurrentMatrix() + 0x24) < lbl_80561504) {
+                PSVECSquareDistance(item, (0, (u8 *)DrawList_getCurrentMatrix() + 0x24)) < lbl_80561504) {
                 s32 r7, r9;
                 f32 y;
                 if (*(u8 **)(self + 0x28C) != item) {
@@ -1594,7 +1590,7 @@ extern "C" void fn_8013EB30(void *arg0) {
                 }
                 a = *(Vec3 *)item;
                 b = *(Vec3 *)(item + 0xC);
-                y = b.f[1] < a.f[1] ? a.f[1] : b.f[1];
+                y = a.f[1] > b.f[1] ? a.f[1] : b.f[1];
                 y = lbl_80561508 + y;
                 b.f[1] = y;
                 a.f[1] = y;
@@ -2608,7 +2604,7 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
  * (+0x118) is set (3).  The animation manager is advanced afterwards, and the
  * row reports whether it is still running. */
 /* Update one row of the results overlay panel: refresh its text fields (bonus parts, time bonus, mode, total/base score, rank name) and advance its stage/animation. */ extern "C" u32 updateResultsOverlayRow(void *panel, void *item) {
-#define formatInt fn_801345D8
+#define formatInt boundedSprintf
 #define formatScore fn_801308F4
 #define formatTimeMMSS fn_80130980
 #define loadMessage fn_801312EC

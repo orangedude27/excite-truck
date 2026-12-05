@@ -84,7 +84,7 @@ void *fn_801EC204(void) {
 }
 
 extern double fn_8002EFB0(float,float);
-extern void fn_801345D8(void *,int,const char *,...);
+extern void boundedSprintf(void *,int,const char *,...);
 extern int createModelHandle(int,const char *,int);
 extern void Abend_Panic(const char *,...);
 extern float lbl_80562E88;
@@ -129,7 +129,7 @@ extern "C" void fn_801EC214(void *outp, void *obj, int arg2, char *name, int arg
     zero = lbl_80562E88;
     out->count = 0;
     while (out->count < 8) {
-        fn_801345D8(buf, 0x20, lbl_8055AFD4, name, out->count + 1);
+        boundedSprintf(buf, 0x20, lbl_8055AFD4, name, out->count + 1);
         if (!((Unk_801EEA64Iface *)obj)->mC(buf))
             break;
         entry = &out->points[out->count];
@@ -413,7 +413,7 @@ void *fn_801EC750(char *a0, char *a1, char *a2)
   {
     var = 0;
   }
-  fn_801345D8(sp8, 0x40, lbl_8055AFF4, a2 + 0x44);
+  boundedSprintf(sp8, 0x40, lbl_8055AFF4, a2 + 0x44);
   fn_801EE0E0(a0, a2 + 0x44, *((int *) (a2 + 0x6C)), var, sp8);
   fn_801EE974(a0, a1);
   fn_801EEA64(a0, a1, (int) (a2 + 0x44), (int) sp8);
@@ -1251,11 +1251,11 @@ extern "C" void fn_801EE0E0(void *arg0, char *arg1, int arg2, int arg3, char *ar
     register float *out;
     char *cp;
     idx = arg3;
-    fn_801345D8(nameBuf, 0x100, base + 0x64, arg1);
+    boundedSprintf(nameBuf, 0x100, base + 0x64, arg1);
     table = (VObj_801EE0E0 *)getValueFile(nameBuf);
     i = 4;
 loop1:
-    fn_801345D8(small, 0x40, base + 0x74, i + 1);
+    boundedSprintf(small, 0x40, base + 0x74, i + 1);
     found = table->m8(small);
     i -= 1;
     if (found == 0 && i >= 0) goto loop1;
@@ -1268,12 +1268,12 @@ loop1:
     *(int *)((char *)arg0 + 0x14C) = v;
     if (v < *(int *)((char *)arg0 + 0x3FC)) *(int *)((char *)arg0 + 0x3FC) = (int)v;
     *(int *)((char *)arg0 + 0x148) = 0;
-    fn_801345D8(big3A0, 0x100, lbl_8055B018, arg1);
+    boundedSprintf(big3A0, 0x100, lbl_8055B018, arg1);
     p29->m18(base + 0xA0, big3A0);
     p29->m18(base + 0xAC, 0);
-    fn_801345D8(buf120, 0x40, lbl_8055B020, arg4, p29->m14(lbl_8055B028));
+    boundedSprintf(buf120, 0x40, lbl_8055B020, arg4, p29->m14(lbl_8055B028));
 loop8:
-    fn_801345D8(bufE0, 0x40, lbl_8055B030, *(int *)((char *)arg0 + 0x148));
+    boundedSprintf(bufE0, 0x40, lbl_8055B030, *(int *)((char *)arg0 + 0x148));
     if (p29->mC(bufE0) != 0) {
         val = 0.0f;
         {
@@ -1299,8 +1299,8 @@ loop8:
         node = arg0;
         j2 = 0;
 loop16:
-        fn_801345D8(buf10, 0x10, lbl_8055B030, j2);
-        fn_801345D8(bufA0, 0x40, base + 0xD8, arg1, have, j2 + 1);
+        boundedSprintf(buf10, 0x10, lbl_8055B030, j2);
+        boundedSprintf(bufA0, 0x40, base + 0xD8, arg1, have, j2 + 1);
         if (p3_6->mC(buf10) != 0 && fn_8012C33C(bufA0) != 0) {
             *(void **)((char *)node + 0x400) = (void *)fn_802C6FC0(bufA0, 0, (int)arg4);
             *(float *)((char *)node + 0x404) = p3_6->m24(buf10);
@@ -1326,13 +1326,13 @@ loop16:
         int v3;
         void *node3;
         int k3, j3;
-        fn_801345D8(buf20, 0x20, lbl_8055B048, (int)buf120);
-        if (fn_8012C33C(buf20) == 0) fn_801345D8(buf20, 0x20, lbl_8055B050, buf120);
+        boundedSprintf(buf20, 0x20, lbl_8055B048, (int)buf120);
+        if (fn_8012C33C(buf20) == 0) boundedSprintf(buf20, 0x20, lbl_8055B050, buf120);
         node3 = arg0;
         j3 = 0;
         k3 = 0;
         while (j3 < *(int *)((char *)arg0 + 0x148)) {
-            fn_801345D8(buf60, 0x40, base + 0xE8, (int)buf120, j3);
+            boundedSprintf(buf60, 0x40, base + 0xE8, (int)buf120, j3);
             *(void **)((char *)node3 + 0x44) = (void *)fn_802C6FC0(buf60, idx, (int)arg4);
             v3 = 0;
             *(void **)((char *)node3 + 0x84) = *(void **)((char *)node3 + 0x44);
@@ -1354,8 +1354,8 @@ loop16:
     h = operatorNew(4, base + 0x100);
     if (h) h = ((int (*)(int, int))fn_801EF1F0)(h, (int)node);
     *(int *)((char *)arg0 + 0x3F0) = h;
-    fn_801345D8(big2A0, 0x100, base + 0x118, arg1);
-    if (fn_8012C33C(big2A0) == 0) fn_801345D8(big2A0, 0x100, base + 0x128, arg1);
+    boundedSprintf(big2A0, 0x100, base + 0x118, arg1);
+    if (fn_8012C33C(big2A0) == 0) boundedSprintf(big2A0, 0x100, base + 0x128, arg1);
     {
         void *node4;
         VObj_801EE0E0 *p15_4;
@@ -1367,7 +1367,7 @@ loop16:
         k4 = 0;
         j4 = 0;
 loop36:
-        fn_801345D8(big1A0, 0x100, base + 0x138, j4 + 1);
+        boundedSprintf(big1A0, 0x100, base + 0x138, j4 + 1);
         if (p15_4->m10(big1A0) != 0) {
             p3_10_4 = p15_4->m8(big1A0);
             *(int *)((char *)arg0 + 0x150) = j4 + 1;
@@ -1450,7 +1450,7 @@ extern "C" void fn_801EE974(void *car, void *vehicle) {
     } while (i < 4);
 }
 #pragma cplusplus reset
-extern void fn_801345D8(void *, int, const char *, ...);
+extern void boundedSprintf(void *, int, const char *, ...);
 extern void *fn_80131810(void *);
 extern void releaseValueFile(void *);
 extern int fn_802C6FC0(void *, int, int);
@@ -1462,12 +1462,12 @@ extern char lbl_8055B080;
  /* Loads UI/string configuration for the given index from a named resource and fills output fields. */
  char *base = lbl_8033A060;
  char pathBuffer[0x100]; char nameBuf[0x100]; Unk_801EEA64Iface *resource; Unk_801EEA64Iface *obj; int objId; int value, shift;
- fn_801345D8(pathBuffer,0x100,base+0x174,arg2);
+ boundedSprintf(pathBuffer,0x100,base+0x174,arg2);
  resource=(Unk_801EEA64Iface *)fn_80131810(pathBuffer);
  if(resource != 0 && resource->m10(&lbl_8055B080) != 0) {
   obj=resource->m8(&lbl_8055B080);
   objId=obj->m14(base+0x194);
-  fn_801345D8(nameBuf,0x100,base+0x188,arg2,objId);
+  boundedSprintf(nameBuf,0x100,base+0x188,arg2,objId);
   *(int *)((char *)arg0+0x488)=fn_802C6FC0(nameBuf,0,arg3);
   *(int *)((char *)arg0+0x48C)=obj->m1C(base+0x1A0);
   *(int *)((char *)arg0+0x490)=obj->m1C(base+0x1AC);
@@ -1479,7 +1479,7 @@ extern char lbl_8055B080;
   shift=obj->m1C(base+0x1C4);
   *(int *)((char *)arg0+0x49C)=1<<shift;
   value=obj->m14(base+0x1D8);
-  fn_801345D8((char *)arg1+0xEC,0x20,base+0x188,arg2,value);
+  boundedSprintf((char *)arg1+0xEC,0x20,base+0x188,arg2,value);
   releaseValueFile(resource); return;
  }
  *(int *)((char *)arg0+0x488)=-1; *(int *)((char *)arg0+0x494)=0; *((char *)arg1+0xEC)=0;
@@ -1513,7 +1513,7 @@ extern "C" void fn_801EECAC(long arg0, long arg1) {
     struct Property {
         virtual int get(int);
     };
-    int value;
+    register int value;
     void *object;
     long next;
 

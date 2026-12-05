@@ -44,7 +44,7 @@ s32 findRecordByName(s32, s32);
 s32 *fn_80016BC8(s32);
 extern unsigned char lbl_803444D8[];
 extern unsigned char lbl_8055C0C0;
-extern void fn_801345D8(void *, s32, void *, ...);
+extern void boundedSprintf(void *, s32, void *, ...);
 extern void *lbl_8055F2E4;
 extern s32 lbl_8055F2E8;
 extern unsigned int lbl_8055F2EC;
@@ -52,7 +52,7 @@ extern void *fn_80018A8C(void *, void *);
 extern s32 fn_80019258(void *, s32 *, s32 *);
 extern void *fn_8001EFC0(s32, void *);
 extern void fn_80130FCC(void *, s32, void *);
-extern void fn_801345D8(void *, s32, void *, ...);
+extern void boundedSprintf(void *, s32, void *, ...);
 extern void fn_80255918(void *, s32);
 extern void fn_8024739C(void);
 #pragma push
@@ -456,7 +456,7 @@ void *fn_8024E920(void *self, s32 shouldDelete) {
         fn_80255918(targetObject, value);
     }
 
-    fn_801345D8((u8 *)arg0 + 0xE0, 0x100, lbl_8034287C,
+    boundedSprintf((u8 *)arg0 + 0xE0, 0x100, lbl_8034287C,
                 *(s32 *)((u8 *)arg0 + 0x2C) + 1);
     src = getLocalizedText((u8 *)arg0 + 0xE0);
     dst = (u8 *)arg0 + 0xE0;
@@ -642,7 +642,7 @@ copy_loop_a_body:
 copy_loop_a_end:
     if ((*(EntryList **)(base + 0xD0))->isExtreme(index) != 0) {
         // "\\extreme_star %s" on the record's name (record + 0xC, without its first char)
-        fn_801345D8(base + 0x80, 0x40, &lbl_803442E4, record + 0xD);
+        boundedSprintf(base + 0x80, 0x40, &lbl_803442E4, record + 0xD);
     } else {
         // strncpy(base + 0x80, record + 0xC, 0x40): its description
         src2 = record + 0xC;
@@ -741,8 +741,8 @@ copy_loop_c_end: ;
     }
     // "value/record" once records exist for the entry, plain "value" otherwise
     if ((*(EntryList **)(base + 0xD0))->isExtreme(index) == 0 && record0 >= 0 && record1 >= 0) {
-        fn_801345D8(base + 0x3C, 0x10, &lbl_8055C0C0, fn_8001EFC0(0, base + 0x60), record0);
-        fn_801345D8(base + 0x50, 0x10, &lbl_8055C0C0, fn_8001EFC0(1, base + 0x60), record1);
+        boundedSprintf(base + 0x3C, 0x10, &lbl_8055C0C0, fn_8001EFC0(0, base + 0x60), record0);
+        boundedSprintf(base + 0x50, 0x10, &lbl_8055C0C0, fn_8001EFC0(1, base + 0x60), record1);
     } else {
         fn_80130FCC(base + 0x3C, 0x10, fn_8001EFC0(0, base + 0x60));
         fn_80130FCC(base + 0x50, 0x10, fn_8001EFC0(1, base + 0x60));
@@ -804,7 +804,7 @@ void *fn_8024F17C(void *arg0, void **arg1, s32 *arg2, s32 *arg3, void *arg4, voi
     extern void fn_80130FCC(void *, s32, void *);
     extern void *getValueFile(void *);
     extern void releaseValueFile(void *);
-    extern void fn_801345D8(void *, s32, void *, ...);
+    extern void boundedSprintf(void *, s32, void *, ...);
     extern s32 ArtSetGet(void *);
     extern void fn_80255918(void *, s32);
     extern s32 RegisterTextureByName(void *, s32);
@@ -990,7 +990,7 @@ loop_61:
     }
     temp_r3_18 = M2C_FIELD(this_obj, void **, 0xD0);
     if (((s32 (*)(void *, s32))temp_r3_18[9])(temp_r3_18, var_r23_2) != 0) {
-        fn_801345D8((u8 *)this_obj + 0x80, 0x40, (void *)(base_4170 + 0x174), (u8 *)temp_r3_16 + 0xD);
+        boundedSprintf((u8 *)this_obj + 0x80, 0x40, (void *)(base_4170 + 0x174), (u8 *)temp_r3_16 + 0xD);
     } else {
         var_r4_4 = (u8 *)temp_r3_16 + 0xC; var_r6_4 = (u8 *)this_obj + 0x80; var_r5_5 = 0x40;
 loop_67:
@@ -1046,8 +1046,8 @@ loop_76:
     if (fn_80019258(temp_r14, &sp8, &spC) == 0) { spC = -1; sp8 = -1; }
     temp_r3_24 = M2C_FIELD(this_obj, void **, 0xD0);
     if ((((s32 (*)(void *, s32))temp_r3_24[9])(temp_r3_24, var_r23_2) == 0) && (sp8 >= 0) && (spC >= 0)) {
-        fn_801345D8((u8 *)this_obj + 0x3C, 0x10, &lbl_8055C0C0, fn_8001EFC0(0, (u8 *)this_obj + 0x60), sp8);
-        fn_801345D8((u8 *)this_obj + 0x50, 0x10, &lbl_8055C0C0, fn_8001EFC0(1, (u8 *)this_obj + 0x60), spC);
+        boundedSprintf((u8 *)this_obj + 0x3C, 0x10, &lbl_8055C0C0, fn_8001EFC0(0, (u8 *)this_obj + 0x60), sp8);
+        boundedSprintf((u8 *)this_obj + 0x50, 0x10, &lbl_8055C0C0, fn_8001EFC0(1, (u8 *)this_obj + 0x60), spC);
     } else {
         fn_80130FCC((u8 *)this_obj + 0x3C, 0x10, fn_8001EFC0(0, (u8 *)this_obj + 0x60));
         fn_80130FCC((u8 *)this_obj + 0x50, 0x10, fn_8001EFC0(1, (u8 *)this_obj + 0x60));
@@ -1390,7 +1390,7 @@ copy_125_a_count: var_r5 -= 1; if (var_r5 > 0) goto copy_125_a_body; M2C_FIELD(v
 copy_125_a_body: temp_r3_5 = *var_r4++; *var_r6++ = temp_r3_5; if ((s8)temp_r3_5 != 0) goto copy_125_a_count;
 copy_125_a_end: ;
             temp_r3_6 = M2C_FIELD(arg0, void **, 0xD0);
-            if (((Selector*)temp_r3_6)->get3(temp_r27) != 0) fn_801345D8(((u8*)arg0 + 0x80), 0x40, &lbl_803442E4, temp_r3_4 + 0xD);
+            if (((Selector*)temp_r3_6)->get3(temp_r27) != 0) boundedSprintf(((u8*)arg0 + 0x80), 0x40, &lbl_803442E4, temp_r3_4 + 0xD);
             else { var_r4_2 = temp_r3_4 + 0xC; var_r6_2 = ((u8*)arg0 + 0x80); var_r5_2 = 0x40; goto copy_125_b_body;
 copy_125_b_count: var_r5_2 -= 1; if (var_r5_2 > 0) goto copy_125_b_body; M2C_FIELD(var_r6_2, s8, -1) = 0; goto copy_125_b_end;
 copy_125_b_body: temp_r3_7 = *var_r4_2++; *var_r6_2++ = temp_r3_7; if ((s8)temp_r3_7 != 0) goto copy_125_b_count;
@@ -1430,8 +1430,8 @@ copy_c125_continue: ; } while (1);
             if (fn_80019258(temp_r30, &sp18, &sp1C) == 0) { sp1C = -1; sp18 = -1; }
             temp_r3_12 = M2C_FIELD(arg0, void **, 0xD0);
             if ((((Selector*)temp_r3_12)->get3(temp_r27) == 0) && (sp18 >= 0) && (sp1C >= 0)) {
-                fn_801345D8(((u8*)arg0 + 0x3C), 0x10, &lbl_8055C0C0, fn_8001EFC0(0, ((u8*)arg0 + 0x60)), sp18);
-                fn_801345D8(((u8*)arg0 + 0x50), 0x10, &lbl_8055C0C0, fn_8001EFC0(1, ((u8*)arg0 + 0x60)), sp1C);
+                boundedSprintf(((u8*)arg0 + 0x3C), 0x10, &lbl_8055C0C0, fn_8001EFC0(0, ((u8*)arg0 + 0x60)), sp18);
+                boundedSprintf(((u8*)arg0 + 0x50), 0x10, &lbl_8055C0C0, fn_8001EFC0(1, ((u8*)arg0 + 0x60)), sp1C);
             } else {
                 fn_80130FCC(((u8*)arg0 + 0x3C), 0x10, fn_8001EFC0(0, ((u8*)arg0 + 0x60)));
                 fn_80130FCC(((u8*)arg0 + 0x50), 0x10, fn_8001EFC0(1, ((u8*)arg0 + 0x60)));
@@ -1462,7 +1462,7 @@ copy_127_a_count: var_r5_5 -= 1; if (var_r5_5 > 0) goto copy_127_a_body; M2C_FIE
 copy_127_a_body: temp_r3_17 = *var_r4_5++; *var_r6_4++ = temp_r3_17; if ((s8)temp_r3_17 != 0) goto copy_127_a_count;
 copy_127_a_end: ;
             temp_r3_18 = M2C_FIELD(arg0, void **, 0xD0);
-            if (((Selector*)temp_r3_18)->get3(temp_r27_2) != 0) fn_801345D8(((u8*)arg0 + 0x80), 0x40, &lbl_803442E4, temp_r3_16 + 0xD);
+            if (((Selector*)temp_r3_18)->get3(temp_r27_2) != 0) boundedSprintf(((u8*)arg0 + 0x80), 0x40, &lbl_803442E4, temp_r3_16 + 0xD);
             else { var_r4_6 = temp_r3_16 + 0xC; var_r6_5 = ((u8*)arg0 + 0x80); var_r5_6 = 0x40; goto copy_127_b_body;
 copy_127_b_count: var_r5_6 -= 1; if (var_r5_6 > 0) goto copy_127_b_body; M2C_FIELD(var_r6_5, s8, -1) = 0; goto copy_127_b_end;
 copy_127_b_body: temp_r3_19 = *var_r4_6++; *var_r6_5++ = temp_r3_19; if ((s8)temp_r3_19 != 0) goto copy_127_b_count;
@@ -1502,8 +1502,8 @@ copy_c127_continue: ; } while (1);
             if (fn_80019258(temp_r30_2, &sp10, &sp14) == 0) { sp14 = -1; sp10 = -1; }
             temp_r3_24 = M2C_FIELD(arg0, void **, 0xD0);
             if ((((Selector*)temp_r3_24)->get3(temp_r27_2) == 0) && (sp10 >= 0) && (sp14 >= 0)) {
-                fn_801345D8(((u8*)arg0 + 0x3C), 0x10, &lbl_8055C0C0, fn_8001EFC0(0, ((u8*)arg0 + 0x60)), sp10);
-                fn_801345D8(((u8*)arg0 + 0x50), 0x10, &lbl_8055C0C0, fn_8001EFC0(1, ((u8*)arg0 + 0x60)), sp14);
+                boundedSprintf(((u8*)arg0 + 0x3C), 0x10, &lbl_8055C0C0, fn_8001EFC0(0, ((u8*)arg0 + 0x60)), sp10);
+                boundedSprintf(((u8*)arg0 + 0x50), 0x10, &lbl_8055C0C0, fn_8001EFC0(1, ((u8*)arg0 + 0x60)), sp14);
             } else {
                 fn_80130FCC(((u8*)arg0 + 0x3C), 0x10, fn_8001EFC0(0, ((u8*)arg0 + 0x60)));
                 fn_80130FCC(((u8*)arg0 + 0x50), 0x10, fn_8001EFC0(1, ((u8*)arg0 + 0x60)));
@@ -1542,7 +1542,7 @@ copy_128_a_count: var_r5_9 -= 1; if (var_r5_9 > 0) goto copy_128_a_body; M2C_FIE
 copy_128_a_body: temp_r3_30 = *var_r4_9++; *var_r6_7++ = temp_r3_30; if ((s8)temp_r3_30 != 0) goto copy_128_a_count;
 copy_128_a_end: ;
                 temp_r3_31 = M2C_FIELD(arg0, void **, 0xD0);
-                if (((Selector*)temp_r3_31)->get3(temp_r27_3) != 0) fn_801345D8(((u8*)arg0 + 0x80), 0x40, &lbl_803442E4, temp_r3_29 + 0xD);
+                if (((Selector*)temp_r3_31)->get3(temp_r27_3) != 0) boundedSprintf(((u8*)arg0 + 0x80), 0x40, &lbl_803442E4, temp_r3_29 + 0xD);
                 else { var_r4_10 = temp_r3_29 + 0xC; var_r6_8 = ((u8*)arg0 + 0x80); var_r5_10 = 0x40; goto copy_128_b_body;
 copy_128_b_count: var_r5_10 -= 1; if (var_r5_10 > 0) goto copy_128_b_body; M2C_FIELD(var_r6_8, s8, -1) = 0; goto copy_128_b_end;
 copy_128_b_body: temp_r3_32 = *var_r4_10++; *var_r6_8++ = temp_r3_32; if ((s8)temp_r3_32 != 0) goto copy_128_b_count;
@@ -1583,8 +1583,8 @@ copy_c128_continue: ; } while (1);
                 if (fn_80019258(temp_r30_3, &sp8, &spC) == 0) { spC = -1; sp8 = -1; }
                 temp_r3_37 = M2C_FIELD(arg0, void **, 0xD0);
                 if ((((Selector*)temp_r3_37)->get3(temp_r27_3) == 0) && (sp8 >= 0) && (spC >= 0)) {
-                    fn_801345D8(((u8*)arg0 + 0x3C), 0x10, &lbl_8055C0C0, fn_8001EFC0(0, ((u8*)arg0 + 0x60)), sp8);
-                    fn_801345D8(((u8*)arg0 + 0x50), 0x10, &lbl_8055C0C0, fn_8001EFC0(1, ((u8*)arg0 + 0x60)), spC);
+                    boundedSprintf(((u8*)arg0 + 0x3C), 0x10, &lbl_8055C0C0, fn_8001EFC0(0, ((u8*)arg0 + 0x60)), sp8);
+                    boundedSprintf(((u8*)arg0 + 0x50), 0x10, &lbl_8055C0C0, fn_8001EFC0(1, ((u8*)arg0 + 0x60)), spC);
                 } else {
                     fn_80130FCC(((u8*)arg0 + 0x3C), 0x10, fn_8001EFC0(0, ((u8*)arg0 + 0x60)));
                     fn_80130FCC(((u8*)arg0 + 0x50), 0x10, fn_8001EFC0(1, ((u8*)arg0 + 0x60)));
@@ -1731,7 +1731,7 @@ void fn_802514B4(void *arg0, s32 arg1, f32 x, f32 y, f32 w, f32 h) {
 extern "C" void fn_80216D28(void);
 extern "C" s32 fn_80214D50(s32);
 extern "C" void fn_80255918(void *, s32);
-extern "C" void fn_801345D8(void *, s32, void *, ...);
+extern "C" void boundedSprintf(void *, s32, void *, ...);
 #pragma push
 #pragma optimize_for_size off
 #pragma scheduling invalid_target
@@ -1784,7 +1784,7 @@ extern "C" void fn_801345D8(void *, s32, void *, ...);
                          index != 0 ? index :
                          *(s32 *)((u8 *)newIndex + context * 4 + 0x64));
 
-            fn_801345D8(arg0 + 0xE0, 0x100, lbl_8034287C,
+            boundedSprintf(arg0 + 0xE0, 0x100, lbl_8034287C,
                         *(s32 *)(arg0 + 0x2C) + 1);
             source = getLocalizedText(arg0 + 0xE0);
             dest = arg0 + 0xE0;
@@ -1856,7 +1856,7 @@ extern "C" void fn_801345D8(void *, s32, void *, ...);
                          index != 0 ? index :
                          *(s32 *)((u8 *)newIndex + context * 4 + 0x64));
 
-            fn_801345D8(arg0 + 0xE0, 0x100, lbl_8034287C,
+            boundedSprintf(arg0 + 0xE0, 0x100, lbl_8034287C,
                         *(s32 *)(arg0 + 0x2C) + 1);
             source = getLocalizedText(arg0 + 0xE0);
             dest = arg0 + 0xE0;

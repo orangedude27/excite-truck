@@ -123,7 +123,7 @@ extern "C" s32 fn_80218C14(s32, s32);
 extern "C" s32 Abend_Panic(const char *);
 extern "C" s32 fn_80214934(const void *, s32, void *, s32);
 extern "C" s32 fn_80029004(const char *, s32);
-extern "C" s32 fn_801345D8(void *, s32, const char *, s32, s32, const char *);
+extern "C" s32 boundedSprintf(void *, s32, const char *, s32, s32, const char *);
 extern "C" unsigned long strlen(const char *);
 #pragma small_data on
 extern "C" char lbl_8055B808[8];
@@ -1845,7 +1845,7 @@ extern "C" s32 fn_80214934(const void* dir, s32 path, void* out, s32 outSize) {
     if (nameEnd == 0) {
         nameEnd = (s32)((const char*)path + strlen((const char*)path));
     }
-    return ((s32 (*)(void*, s32, const char*, ...))fn_801345D8)(out, outSize, PATH_FORMAT_DIR_NAME, (s32)dir, nameEnd - path, (const char*)path);
+    return ((s32 (*)(void*, s32, const char*, ...))boundedSprintf)(out, outSize, PATH_FORMAT_DIR_NAME, (s32)dir, nameEnd - path, (const char*)path);
 }
 #pragma small_data off
 #pragma pop
@@ -2610,7 +2610,7 @@ extern "C" void* __dt__14CollisionSpaceFv_802155B4(void* arg0, s32 arg1) {
 }
 
 extern "C" s32 fn_80029004(const char *, s32);
-extern "C" s32 fn_801345D8(void *, s32, const char *, s32, s32, const char *);
+extern "C" s32 boundedSprintf(void *, s32, const char *, s32, s32, const char *);
 extern "C" unsigned long strlen(const char *);
 extern "C" s32 stampGetFrameCount(s32);
 extern "C" s32 gxCanvasDrawStamp(s32, s32, s32, s32, s32);

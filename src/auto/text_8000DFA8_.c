@@ -338,7 +338,7 @@ void fn_8000F4BC(void) {
 
 extern f64 ceil(f64);
 extern char *fn_80131268(const char *);
-extern void fn_801345D8(char *, s32, const char *, ...);
+extern void boundedSprintf(char *, s32, const char *, ...);
 extern void fn_80147ABC(void *, void *, const char *, ...);
 extern void *fn_801E7E3C(void);
 extern void fn_80232928(s32);
@@ -400,7 +400,7 @@ extern "C" void fn_8000F4F0(void)
         obj[0x4A] = 0;
       }
       scale = ((f32) number) - time;
-      fn_801345D8(buffer, 20, strBase + 0x190, number);
+      boundedSprintf(buffer, 20, strBase + 0x190, number);
       src = fn_80131268(buffer);
       dst = text;
       count = 32;

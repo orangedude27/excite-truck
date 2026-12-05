@@ -11,7 +11,7 @@ typedef int M2C_UNK;
 extern int getLocalizedText(void *);
 extern void *createRecordCollection(s32);
 extern void *memset(void *, int, unsigned int);
-extern int fn_801345D8(void *, int, void *, int);
+extern int boundedSprintf(void *, int, void *, int);
 extern void *findRecordByName(void *, s32);
 extern void *fn_80016BC8(void *, s32);
 extern void *fn_80018A8C(void *, s32, s32 *, s32);
@@ -753,7 +753,7 @@ static inline void MRollCarIcon_applyRecord(MRollCarIconCtx *ctx, void *record) 
         void *val = *(void **)((u8 *)ctx->record + 0x64 + idx * 4);
         *ctx->field34 = val;
         fn_80255918(ctx->field38, val);
-        ((int (*)(void *, int, void *, ...))fn_801345D8)(
+        ((int (*)(void *, int, void *, ...))boundedSprintf)(
             ctx->name5C, 0x40, lbl_8034287C,
             ctx->idx + 1);
         {
@@ -1028,7 +1028,7 @@ void fn_80241228(void) {
 }
 
 extern int screenToCentered(float *, float *, int, int);
-extern int fn_801345D8(void *, int, void *, int);
+extern int boundedSprintf(void *, int, void *, int);
 extern int getLocalizedText(void *);
 extern int drawTextLine(int, int, int, float, float, float, float, float);
 extern int lbl_802FA300[3];
@@ -1067,7 +1067,7 @@ void fn_8024122C(void *statLabel) {
         statValue = *valuePtr;
         if (statValue != 0 && statValue >= tierThresholds[2])
             tier = 3;
-        ((int (*)(void *, int, void *, ...))fn_801345D8)(msgKey, 0x1E, lbl_80342898, *(int *)((char *)statLabel + 0x1C), tier);
+        ((int (*)(void *, int, void *, ...))boundedSprintf)(msgKey, 0x1E, lbl_80342898, *(int *)((char *)statLabel + 0x1C), tier);
         textScale = lbl_8056375C;
         style = 0xA;
         if (*(unsigned char *)*(void **)((char *)statLabel + MROLL_STAT_FLAG_OFFSET)) {
@@ -1144,7 +1144,7 @@ s32 fn_80241354(void *arg0, s32 arg1)
         child = *((void **) ((((char *) (*((void **) (base + 0x28)))) + 0x64) + (index * 4)));
         *(*((void ***) (base + 0x34))) = child;
         fn_80255918(*((void **) (base + 0x38)), child);
-        ((int (*)(void *, int, char *, ...)) fn_801345D8)(base + 0x5C, 0x40, lbl_8034287C, (*((int *) (base + 0x2C))) + 1);
+        ((int (*)(void *, int, char *, ...)) boundedSprintf)(base + 0x5C, 0x40, lbl_8034287C, (*((int *) (base + 0x2C))) + 1);
         src = (char *) getLocalizedText(base + 0x5C);
         dst = base + 0x5C;
         n = 0x40;
@@ -1214,7 +1214,7 @@ s32 fn_80241354(void *arg0, s32 arg1)
         child = *((void **) ((((char *) (*((void **) (base + 0x28)))) + 0x64) + (index * 4)));
         *(*((void ***) (base + 0x34))) = child;
         fn_80255918(*((void **) (base + 0x38)), child);
-        ((int (*)(void *, int, char *, ...)) fn_801345D8)(base + 0x5C, 0x40, lbl_8034287C, (*((int *) (base + 0x2C))) + 1);
+        ((int (*)(void *, int, char *, ...)) boundedSprintf)(base + 0x5C, 0x40, lbl_8034287C, (*((int *) (base + 0x2C))) + 1);
         src = (char *) getLocalizedText(base + 0x5C);
         dst = base + 0x5C;
         n = 0x40;
@@ -1504,7 +1504,7 @@ static inline void updateCtx_80241EF0(CtxObj_80241EF0 *ctx, void *record) {
         void *val = *(void **)((u8 *)ctx->record + 0x64 + idx * 4);
         *ctx->field34 = val;
         fn_80255918(ctx->field38, val);
-        ((int (*)(void *, int, void *, ...))fn_801345D8)(
+        ((int (*)(void *, int, void *, ...))boundedSprintf)(
             ctx->name5C, 0x40, lbl_8034287C,
             ctx->idx + 1);
         {
@@ -1724,7 +1724,7 @@ extern "C" void fn_802422DC(void *arg0, s32 arg1) {
         item = *(void **)((u8 *)record + 0x64 + index * 4);
         *(void **)(*(void **)((u8 *)ctx + 0x34)) = item;
         fn_80255918(*(void **)((u8 *)ctx + 0x38), item);
-        ((int (*)(void *, int, void *, ...))fn_801345D8)(
+        ((int (*)(void *, int, void *, ...))boundedSprintf)(
             (u8 *)ctx + 0x5C, 0x40, lbl_8034287C,
             *(s32 *)((u8 *)ctx + 0x2C) + 1);
         src = (char *)getLocalizedText((u8 *)ctx + 0x5C);

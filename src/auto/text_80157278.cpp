@@ -654,7 +654,7 @@ extern "C" s32 fn_80157558(void* arrayHolder) {
 extern "C" void* fn_80131810(void*);
 extern "C" void* getValueFile(void*);
 extern "C" void releaseValueFile(void*);
-extern "C" void fn_801345D8(void*, s32, void*, ...);
+extern "C" void boundedSprintf(void*, s32, void*, ...);
 /* loadBonusStuntTable is handed one of the group's bonus trackers (an Unk801577F0) as
    this opaque object pointer; it casts it where it reads the tracker's fields. */
 /* The two stunt value files loadBonusStuntTable reads a tracker's table from, and the
@@ -762,7 +762,7 @@ extern "C" void loadBonusStuntTable(VObj *tracker) {
             *(f32 *)(rec + 12) = zero;
             *(f32 *)(rec + 16) = pts;
             *(s32 *)(rec + 20) = thresh;
-            fn_801345D8(rec + 24, 0x20, STUNT_FMT_ADJ, adj);
+            boundedSprintf(rec + 24, 0x20, STUNT_FMT_ADJ, adj);
             index++;
             entry = group->getEntry(index);
         }
@@ -1203,9 +1203,7 @@ extern "C" void *fn_80158054(void *arg0, s32 arg1, s32 arg2, void *arg3)
   };
   u8 *end = ((u8 *) arg0) + 0x244;
   u8 *ptr = ((u8 *) arg0) + 0x14;
-  void **temp;
-  temp = (void **) arg0;
-  *temp = lbl_8032F2BC;
+  *((void **) arg0) = lbl_8032F2BC;
   *((void **) (((u8 *) arg0) + 8)) = ptr;
   *((s32 *) (((u8 *) arg0) + 0x10)) = 10;
   *((s32 *) (((u8 *) arg0) + 0x0C)) = 0;

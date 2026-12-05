@@ -49,7 +49,7 @@ body:
     *dst++ = c;
     if ((s8)c != 0) goto decr;
 }
-extern void fn_801345D8(void*, s32, void*, s32);
+extern void boundedSprintf(void*, s32, void*, s32);
 extern u8 lbl_80558A14;
 extern void fn_8012DDA8(void*);
 extern void releaseResourceSet(void*);
@@ -244,7 +244,7 @@ void fn_8000A644(void* owner, void* data) {
 void fn_8000A688(void (*callback)(void *), s32 carIndex) DECOMP_DONT_INLINE {
 #define sCarPathFmt lbl_80558A14 /* "%s.car" */
     char pathBuffer[0x20];
-    ((void (*)(void *, s32, void *, s32, ...))fn_801345D8)(pathBuffer, 0x20, &sCarPathFmt, carIndex);
+    ((void (*)(void *, s32, void *, s32, ...))boundedSprintf)(pathBuffer, 0x20, &sCarPathFmt, carIndex);
     callback(pathBuffer);
 #undef sCarPathFmt
 }
@@ -467,7 +467,7 @@ void loadTrackResources(void* track)
     u32 differs;
 
     fn_802E3D00();
-    ((void (*)(void*, s32, void*, ...))fn_801345D8)(base + 0x18, 0x40, &lbl_80558A34, track);
+    ((void (*)(void*, s32, void*, ...))boundedSprintf)(base + 0x18, 0x40, &lbl_80558A34, track);
     resource = fn_8001285C(*(void**)((u8*)track + 0x3E4));
     lbl_8055D3B8 = (u32)resource;
     manager = *(void**)((u8*)resource + 0x20);
@@ -483,10 +483,10 @@ void loadTrackResources(void* track)
 #pragma cplusplus reset
     if (item != 0) {
         lbl_8055D3B4 = 1;
-        ((void (*)(void*, s32, void*, ...))fn_801345D8)(base + 0x58, 0x40, db + 0x4C, track, (s32)item);
+        ((void (*)(void*, s32, void*, ...))boundedSprintf)(base + 0x58, 0x40, db + 0x4C, track, (s32)item);
     } else {
         lbl_8055D3B4 = 0;
-        ((void (*)(void*, s32, void*, ...))fn_801345D8)(base + 0x58, 0x40, &lbl_80558A34, track);
+        ((void (*)(void*, s32, void*, ...))boundedSprintf)(base + 0x58, 0x40, &lbl_80558A34, track);
     }
     manager = *(void**)((u8*)lbl_8055D3B8 + 0x20);
 #pragma cplusplus on
@@ -502,7 +502,7 @@ void loadTrackResources(void* track)
     differs = (u32)(-compareResult | compareResult) >> 31;
     lbl_8055D3B5 = (u8)differs;
     if (differs != 0) {
-        ((void (*)(void*, s32, void*, ...))fn_801345D8)(base + 0x98, 0x40, db + 0x4C, track, (s32)weatherName);
+        ((void (*)(void*, s32, void*, ...))boundedSprintf)(base + 0x98, 0x40, db + 0x4C, track, (s32)weatherName);
     } else {
         base[0x98] = 0;
     }

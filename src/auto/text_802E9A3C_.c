@@ -425,7 +425,7 @@ int scanSongDirectory(void *dirPath, int maxDepth) {
     #define parentDirName  lbl_8055D290 /* ".." */
     #define childPathFmt   lbl_8055D294 /* "%s/%s" */
     #define mp3Extension   lbl_8055D29C /* ".mp3" */
-    extern void fn_801345D8(char *, long, const char *, ...);
+    extern void boundedSprintf(char *, long, const char *, ...);
     extern int fn_800B7C90(char *, int, char *);
     extern int fn_800B7CBC(char *);
     extern char *fn_80029004(char *, int);
@@ -445,7 +445,7 @@ int scanSongDirectory(void *dirPath, int maxDepth) {
     char *destEntry;
     int result;
 
-    fn_801345D8(pattern, 0x100, &findPatternFmt, (char *)dirPath);
+    boundedSprintf(pattern, 0x100, &findPatternFmt, (char *)dirPath);
     result = fn_800B7C90(pattern, 0x71, findData);
     if (result == 0) {
         baseName = findData + 0x22D;
@@ -456,7 +456,7 @@ int scanSongDirectory(void *dirPath, int maxDepth) {
                 if ((findData[0x22C] & 0x10) && maxDepth > 0) {
                     if (*entryName != 0 && strcmp(entryName, &curDirName) != 0 && strcmp(entryName, &parentDirName) != 0) {
                         if (strlen(baseName) + strlen((char *)dirPath) + 1 < 0x200) {
-                            fn_801345D8(childPath, 0x200, &childPathFmt, (char *)dirPath, baseName);
+                            boundedSprintf(childPath, 0x200, &childPathFmt, (char *)dirPath, baseName);
                             scanSongDirectory(childPath, maxDepth - 1);
                         } else {
                             ((long (*)(char *, ...))Abend_Log)(strings + 0x230);
@@ -513,7 +513,7 @@ void fn_802EA7E0(void) {
 extern "C" long *fn_802EA834(long arg0, long *arg1) {
     extern char lbl_8055D294;
     extern char lbl_8055D2A4;
-    extern void fn_801345D8(char *, long, const char *, ...);
+    extern void boundedSprintf(char *, long, const char *, ...);
     extern void OSSleepTicks(unsigned long long);
     extern char *strncpy(char *, const char *, unsigned long);
     class Obj {
@@ -555,7 +555,7 @@ extern "C" long *fn_802EA834(long arg0, long *arg1) {
         base = globalBase + 0x1218;
         base += arg0;
         copy = base + 0x200;
-        fn_801345D8(buffer, 0x40A, &lbl_8055D294, base, copy);
+        boundedSprintf(buffer, 0x40A, &lbl_8055D294, base, copy);
         ((long (*)(char *, ...))Abend_Log)(messageBase + 0x280, buffer);
         result = fn_802E9A6C((long)buffer);
         ((long (*)(char *, ...))Abend_Log)(messageBase + 0x290, buffer, result);
@@ -980,63 +980,77 @@ extern int lbl_8055D26C;
 extern void *memset(void *, int, int);
 #pragma use_lmw_stmw off
 int fn_802EB7D4(void *arg0, int arg1, int arg2) {
-    int idx = arg2 * 4;
-    int elem = lbl_8055D26C;
-    if (*(volatile int *)((char *)&lbl_805600B0 + idx) == lbl_805600B8) {
+    register int elem = *(volatile int *)&lbl_8055D26C;
+    int bytes;
+    int rem;
+    int avail;
+    if (((volatile int *)&lbl_805600B0)[arg2] == lbl_805600B8) {
         memset(arg0, 0, arg1);
-        *(int *)((char *)&lbl_805600C0 + idx) = *(int *)((char *)&lbl_805600C0 + idx) + 1;
+        ((int *)&lbl_805600C0)[arg2] = ((int *)&lbl_805600C0)[arg2] + 1;
         goto done;
     }
-    if (*(volatile int *)((char *)&lbl_805600B0 + idx) < lbl_805600B8) {
-        int bytes = arg1 * elem;
-        int rem = lbl_805600B8 - *(volatile int *)((char *)&lbl_805600B0 + idx);
-        int avail = bytes < rem ? bytes : rem;
-        if (avail < bytes && *(int *)((char *)&lbl_805600C0 + idx) != 0) {
+    if (((volatile int *)&lbl_805600B0)[arg2] < lbl_805600B8) {
+        bytes = arg1 * elem;
+        rem = lbl_805600B8 - ((volatile int *)&lbl_805600B0)[arg2];
+        avail = bytes < rem ? bytes : rem;
+        if (avail < bytes && ((int *)&lbl_805600C0)[arg2] != 0) {
             memset(arg0, 0, arg1);
-            *(int *)((char *)&lbl_805600C0 + idx) = *(int *)((char *)&lbl_805600C0 + idx) + 1;
-            goto done;
+            ((int *)&lbl_805600C0)[arg2] = ((int *)&lbl_805600C0)[arg2] + 1;
+            return arg1;
         }
         {
-            int count = avail / (elem * 2);
-            int i;
             unsigned short *dst = (unsigned short *)arg0;
             unsigned short *src;
-            *(int *)((char *)&lbl_805600C0 + idx) = 0;
-            src = (unsigned short *)(lbl_805600A0 + *(volatile int *)((char *)&lbl_805600B0 + idx));
+            int i;
+            int count = avail / (elem * 2);
+            ((int *)&lbl_805600C0)[arg2] = 0;
+            src = (unsigned short *)(lbl_805600A0 + ((volatile int *)&lbl_805600B0)[arg2]);
             if (elem == 2) {
-                for (i = 0; i < count; i++) dst[i] = src[i * 2 + arg2];
+                for (i = 0; i < count; i++) {
+                    dst[i] = src[i * 2 + arg2];
+                }
             } else {
-                for (i = 0; i < count; i++) dst[i] = src[i];
+                for (i = 0; i < count; i++) {
+                    dst[i] = src[i];
+                }
             }
-            *(volatile int *)((char *)&lbl_805600B0 + idx) = *(volatile int *)((char *)&lbl_805600B0 + idx) + avail;
-            if (*(volatile int *)((char *)&lbl_805600B0 + idx) >= lbl_805600A4) *(volatile int *)((char *)&lbl_805600B0 + idx) = 0;
+            ((volatile int *)&lbl_805600B0)[arg2] = ((volatile int *)&lbl_805600B0)[arg2] + avail;
+            if (((volatile int *)&lbl_805600B0)[arg2] >= lbl_805600A4) {
+                ((volatile int *)&lbl_805600B0)[arg2] = 0;
+            }
             goto done;
         }
     } else {
-        int bytes = arg1 * elem;
-        int rem = lbl_805600A4 - *(volatile int *)((char *)&lbl_805600B0 + idx);
-        int avail = bytes < rem ? bytes : rem;
-        if (avail < bytes && *(int *)((char *)&lbl_805600C0 + idx) != 0) {
+        int remTotal;
+        bytes = arg1 * elem;
+        rem = lbl_805600A4 - ((volatile int *)&lbl_805600B0)[arg2];
+        remTotal = lbl_805600A4 - (((volatile int *)&lbl_805600B0)[arg2] - lbl_805600B8);
+        avail = bytes < rem ? bytes : rem;
+        if (remTotal < bytes && ((int *)&lbl_805600C0)[arg2] != 0) {
             memset(arg0, 0, arg1);
-            *(int *)((char *)&lbl_805600C0 + idx) = *(int *)((char *)&lbl_805600C0 + idx) + 1;
-            goto done;
+            ((int *)&lbl_805600C0)[arg2] = ((int *)&lbl_805600C0)[arg2] + 1;
+            return arg1;
         }
         {
-            int count = avail / (elem * 2);
-            int countBytes = avail / elem;
-            int i;
             unsigned short *dst = (unsigned short *)arg0;
             unsigned short *src;
-            *(int *)((char *)&lbl_805600C0 + idx) = 0;
-            src = (unsigned short *)(lbl_805600A0 + *(volatile int *)((char *)&lbl_805600B0 + idx));
+            int i;
+            int count = avail / (elem * 2);
+            int countBytes = avail / elem;
+            ((int *)&lbl_805600C0)[arg2] = 0;
+            src = (unsigned short *)(lbl_805600A0 + ((volatile int *)&lbl_805600B0)[arg2]);
             if (elem == 2) {
-                for (i = 0; i < count; i++) dst[i] = src[i * 2 + arg2];
+                for (i = 0; i < count; i++) {
+                    dst[i] = src[i * 2 + arg2];
+                }
             } else {
-                for (i = 0; i < count; i++) dst[i] = src[i];
+                for (i = 0; i < count; i++) {
+                    dst[i] = src[i];
+                }
             }
-            *(volatile int *)((char *)&lbl_805600B0 + idx) = *(volatile int *)((char *)&lbl_805600B0 + idx) + avail;
-            if (*(volatile int *)((char *)&lbl_805600B0 + idx) >= lbl_805600A4) {
-                *(volatile int *)((char *)&lbl_805600B0 + idx) = 0;
+            ((volatile int *)&lbl_805600B0)[arg2] += avail;
+            if (((volatile int *)&lbl_805600B0)[arg2] >= lbl_805600A4) {
+                ((volatile int *)&lbl_805600B0)[arg2] = 0;
                 if (arg1 > countBytes) {
                     fn_802EB7D4((char *)arg0 + countBytes, arg1 - countBytes, arg2);
                 }

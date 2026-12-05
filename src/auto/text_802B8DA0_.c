@@ -226,7 +226,7 @@ void *fn_802B8EF0(int slot, void *source) {
 #pragma scheduling invalid_target
 
 extern void *fn_802B59CC();
-extern void fn_801345D8(void *, int, const char *, ...);
+extern void boundedSprintf(void *, int, const char *, ...);
 extern int lbl_804C004C[];
 extern const float lbl_80564CC0;
 extern float lbl_80564CC4;
@@ -299,7 +299,7 @@ extern "C" void *fn_802B8FE0(int road) {
     record->texScaleV = defaultTexScaleV;
 
     rawConfig = fn_802B59CC();
-    fn_801345D8(name, 0x20, (const char *)&lbl_8055CED4, road + 1);
+    boundedSprintf(name, 0x20, (const char *)&lbl_8055CED4, road + 1);
 
     config = (ETConfigAccess *)rawConfig;
     roadConfig = config->find(name);

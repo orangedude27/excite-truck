@@ -38,7 +38,7 @@ extern void fn_80011A2C(void);
 extern s32 getLocalizedText(void *);
 extern void fn_801312EC(void *, void *);
 extern void fn_80131318(void *);
-extern void fn_801345D8(void *, s32, void *, ...);
+extern void boundedSprintf(void *, s32, void *, ...);
 extern void fn_801473F8(void *, void *, void *, ...);
 extern void fn_8014819C(void *, f32, f32);
 extern void fn_801481C8(void *, s32);
@@ -393,8 +393,8 @@ void fn_80008684(s32 arg0) {
             temp_r27 = *(s32 *)var_r26;
             for (var_r22 = 0, var_r25 = 0; var_r22 < *(s32 *)(p28 + 4); var_r22++, var_r25 += 4) {
                 if (temp_r27 == *(s32 *)(*(char **)p28 + var_r25)) {
-                    fn_801345D8(sp50, 0x40, p30 + 0x100, var_r24);
-                    fn_801345D8(sp10, 0x40, &lbl_805589D8, var_r24);
+                    boundedSprintf(sp50, 0x40, p30 + 0x100, var_r24);
+                    boundedSprintf(sp10, 0x40, &lbl_805589D8, var_r24);
                     if (lbl_8055D374 != 0) {
                         fn_801473F8(lbl_8055D374, sp50, &lbl_805589E0, *(void **)(var_r26 + 4));
                         fn_801473F8(lbl_8055D374, sp10, &lbl_805589E0, *(s32 *)(var_r26 + 8));

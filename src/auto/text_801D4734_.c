@@ -165,7 +165,7 @@ extern "C" void fn_801D4734(void) {
     void *manager;
     Mgr *m;
     lbl_8055E954 = 1;
-    obj = fn_802077A4((&lbl_80338460) + 0, 5, lbl_804422F0 + 8, lbl_804422F0 + 0x14);
+    obj = fn_802077A4(&lbl_80338460, 5, lbl_804422F0 + 8, lbl_804422F0 + 0x14);
     *(void **)lbl_804422F0 = obj;
     if (obj != 0) {
         *(float *)((char *)obj + 0x6C) = lbl_80562AD8;
@@ -1281,7 +1281,7 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
     extern char lbl_8055ACA8;
     extern float lbl_80562AEC;
     extern float lbl_80562B0C;
-    extern void fn_801345D8(char *, int, char *, ...);
+    extern void boundedSprintf(char *, int, char *, ...);
     extern void fn_801D0800(s32);
     extern void Abend_Log(const char *, const char *);
     struct Vec3 {
@@ -1315,13 +1315,13 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
             int *entry;
             float f;
             int n;
-            fn_801345D8(name, 0x14, base + 0x17C, i);
+            boundedSprintf(name, 0x14, base + 0x17C, i);
             if (((Dummy *)object)->has(name) != 0) {
                 n = *(int *)((char *)out + 0x14);
                 *(int *)((char *)out + 0x14) = n + 1;
                 entry = (int *)(*(int *)((char *)out + 0x10) + n * 8);
                 entry[0] = ((Dummy *)object)->get(name);
-                fn_801345D8(name, 0x14, base + 0x190, i);
+                boundedSprintf(name, 0x14, base + 0x190, i);
                 f = ((Dummy *)object)->value(name, lbl_80562ADC);
                 ((float *)entry)[1] = f * f;
             }
@@ -1683,13 +1683,13 @@ extern "C" int fn_801D6320(void *out, void *object) {
     extern char lbl_80338460;
     extern char lbl_8055ACB0, lbl_8055ACB8, lbl_8055ACC0, lbl_8055ACC8;
     extern float lbl_80562ADC, lbl_80562AE4, lbl_80562B0C;
-    extern int readNumberedIntPairs(void);
-    extern void Abend_Log(const char *, const char *);
+    extern int fn_801399FC(void);
+    extern void fn_802E30C8(const char *, const char *);
     char *messages = &lbl_80338460;
     float a;
     double b;
     Dummy6320 *o = (Dummy6320 *)object;
-    #define LOG ((void (*)(const char *, ...))Abend_Log)
+    #define LOG ((void (*)(const char *, ...))fn_802E30C8)
     if (o->getBool(&lbl_8055ACB0) == 0) { LOG(messages + 0x210); return 0; }
     a = o->getFloat(&lbl_8055ACB0);
     if (a < lbl_80562ADC) { LOG(messages + 0x254, a); return 0; }
@@ -1701,9 +1701,9 @@ extern "C" int fn_801D6320(void *out, void *object) {
     if (o->getBool(&lbl_8055ACC0) == 0) { LOG(messages + 0x2A4); return 0; }
     b = o->getFloatArg(&lbl_8055ACC0, lbl_80562AE4);
     *(float *)((char *)out + 0x10) = b;
-    if ((float)b < lbl_80562ADC) { LOG(messages + 0x2E8, (float)b); return 0; }
+    if (b < (double)lbl_80562ADC) { LOG(messages + 0x2E8, (float)b); return 0; }
     *(int *)((char *)out + 0x14) = 0;
-    if (o->getBool2(&lbl_8055ACC8)) *(int *)((char *)out + 0x14) = readNumberedIntPairs();
+    if (o->getBool2(&lbl_8055ACC8)) *(int *)((char *)out + 0x14) = fn_801399FC();
     *(signed char *)((char *)out + 0x18) = o->getS8(messages + 0x338, 0);
     *(int *)((char *)out + 4) = 1;
     return 1;

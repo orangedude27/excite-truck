@@ -44,7 +44,7 @@ typedef int M2C_UNK;
 typedef s32 (*UnkFunc)(s32);
 extern s32 lbl_802FA4B0[];
 extern s32 fn_80257BB8(void *, s32);
-extern s32 fn_801345D8(void *, s32, const char *, ...);
+extern s32 boundedSprintf(void *, s32, const char *, ...);
 extern char lbl_80343E70[];
 extern char lbl_8055BFF8;
 
@@ -850,7 +850,7 @@ s32 fn_8024B178(s32 arg0) {
     suffix = result;
     result += strlen(prefix);
     buffer = lbl_804989AC;
-    ((void (*)(void *, int, const char *, ...))fn_801345D8)(
+    ((void (*)(void *, int, const char *, ...))boundedSprintf)(
         buffer, 0x21, (const char *)&lbl_8055BFD0, suffix);
     return (s32)buffer;
 mismatch:
@@ -1305,7 +1305,7 @@ typedef struct RaceMovieSelector {
 extern "C" void fn_8024BA00(RaceMovieSelector *selector) {
     #define sRacePathFormat lbl_80343E70 /* "%s/race.%s" */
     #define sM2vExtension   lbl_8055BFF8 /* "m2v" */
-    #define sSnprintf       fn_801345D8
+    #define sSnprintf       boundedSprintf
     class Base {
     public:
         char pad[0xC];
@@ -1335,7 +1335,7 @@ extern "C" void fn_8024BA00(RaceMovieSelector *selector) {
 extern "C" void fn_8024BAA0(RaceMovieSelector *selector) {
     #define sRacePathFormat lbl_80343E70 /* "%s/race.%s" */
     #define sM2vExtension   lbl_8055BFF8 /* "m2v" */
-    #define sSnprintf       fn_801345D8
+    #define sSnprintf       boundedSprintf
     class Base {
     public:
         char pad[0xC];

@@ -12,7 +12,7 @@ extern float lbl_80564E90;
 extern float lbl_80564E94;
 extern void *fn_80131810(void *);
 extern void releaseValueFile(void *);
-extern void fn_801345D8(void *, int, void *, ...);
+extern void boundedSprintf(void *, int, void *, ...);
 extern int fn_802C6FC0(int, int, int);
 extern float randFloatInRange(int, float, float);
 #pragma scheduling invalid_target
@@ -54,7 +54,7 @@ extern "C" void fn_802C2298(void) {
     if (manager != 0) {
         iterator = ((Manager *)manager)->get((void *)&lbl_8055CFD0);
         index = 0;
-        fn_801345D8(query, 0x20, (void *)&lbl_8055CFD8, index++);
+        boundedSprintf(query, 0x20, (void *)&lbl_8055CFD8, index++);
         entry = ((Iterator *)iterator)->find(query);
         while (entry != 0) {
             temp_r5 = *(int *)((char *)lbl_804C109C + 4);
@@ -71,7 +71,7 @@ extern "C" void fn_802C2298(void) {
             record->position[1] = values.y;
             record->position[2] = values.z;
             record->angle = randFloatInRange(0, arg1, arg2);
-            fn_801345D8(query, 0x20, (void *)&lbl_8055CFD8, index++);
+            boundedSprintf(query, 0x20, (void *)&lbl_8055CFD8, index++);
             entry = ((Iterator *)iterator)->find(query);
         }
         releaseValueFile(manager);

@@ -527,7 +527,7 @@ void fn_802C5C40(int *element, int slot, int sourceItems) {
 }
 #pragma pop
 extern int fn_8012C33C(char *);
-extern void fn_801345D8(char *, int, const char *, ...);
+extern void boundedSprintf(char *, int, const char *, ...);
 extern int registerTexture(char *, int);
 extern int fn_802CAF8C(void);
 extern int TextureSlot_getWrapMode(void);
@@ -544,7 +544,7 @@ __declspec(section ".sdata") extern const char lbl_8055D010[];
     /* Resolve a resource name (optionally with a numbered suffix) to an object handle and store it at arg0 + arg1*4 + 0x14. */
     fn_802C595C(resName, 0x100, (char *)item + 4, slot);
     if (suffix != 0) {
-        fn_801345D8(suffixedName, 0x100, lbl_8055D010, suffix, resName);
+        boundedSprintf(suffixedName, 0x100, lbl_8055D010, suffix, resName);
         if (fn_8012C33C(suffixedName) != 0) {
             char *src = suffixedName;
             int count = 0x100;

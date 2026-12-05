@@ -537,7 +537,7 @@ void *fn_80182010(void *object) {
 extern int fn_802792E4(char *);
 extern void *fn_80279874(int);
 extern int fn_8027AA48(void);
-extern void fn_801345D8(char *, long, char *, ...);
+extern void boundedSprintf(char *, long, char *, ...);
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern void fn_80279F58(void *, void *);
@@ -623,7 +623,7 @@ void fn_80182074(void *arg0, void *arg1) {
     *(int *)(a + 0x2C0) = *(int *)(b + 0x64);
     *(int *)(a + 0x328) = (int)fn_80279874(*(int *)(a + 0x25C));
     if (fn_8027AA48() == 0) *(int *)(a + 0x328) = 0;
-    fn_801345D8(path, 0x50, lbl_803322B0 + 0x1D8, (char *)(a + 0x234));
+    boundedSprintf(path, 0x50, lbl_803322B0 + 0x1D8, (char *)(a + 0x234));
     cfg = getValueFile(path);
     chassis = ((void *(*)(void *, char *))(*(void ***)cfg)[2])(cfg, lbl_8055A3B8);
     *(float *)(a + 0x5B4) = ((float (*)(void *, char *, float))(*(void ***)chassis)[10])(chassis, lbl_803322B0 + 0x1EC, lbl_80561CAC);

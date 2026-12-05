@@ -43,7 +43,7 @@ extern void fn_802AE02C(s32, s32);
 extern void fn_802AE0B8(s32, s32);
 extern void fn_802AE168(s32);
 extern s32 fn_801609C4(s32);
-extern s32 fn_801345D8(void *, s32, ...);
+extern s32 boundedSprintf(void *, s32, ...);
 extern void Abend_Log(void *, ...);
 extern void fn_802AE0E0(void *);
 extern s32 fn_80179650(void);
@@ -503,10 +503,10 @@ u32 fn_80149658(s32 selfAddr, void *aArg, void *listArg, s32 unused) {
     u8 *fillFirst, *fillSecond;
     if (*(s32 *)(self + 8) == 0) return 0;
     id = *(s32 *)(params + 4);
-    fn_801345D8(self + 0x2C, 0x14, lbl_80559F04, id);
+    boundedSprintf(self + 0x2C, 0x14, lbl_80559F04, id);
     StrCopyN80149658(self + 0x40, fn_80130FE0(id), 5);
     if (fn_80179650() == 1) {
-        fn_801345D8(buf, 0x32, msgTable + 0x30, *(s32 *)(params + 4));
+        boundedSprintf(buf, 0x32, msgTable + 0x30, *(s32 *)(params + 4));
         StrCopyN80149658(self + 0x1FD, getLocalizedText(buf), 0x28);
     } else {
         StrCopyN80149658(self + 0x1FD, getLocalizedText(msgTable + 0x50), 0x28);
@@ -529,7 +529,7 @@ u32 fn_80149658(s32 selfAddr, void *aArg, void *listArg, s32 unused) {
     fn_801308F8(self + 0x6D, 0x14, endValue);
     {
         s32 value = *(s32 *)(params + 0x1C);
-        fn_801345D8(self + 0x225, 0x14, value != 0 ? lbl_80559F04 : lbl_80559F08, value);
+        boundedSprintf(self + 0x225, 0x14, value != 0 ? lbl_80559F04 : lbl_80559F08, value);
     }
     {
         s32 value = fn_801609C4(valueDelta);
@@ -1510,14 +1510,14 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
             slot = (Slot *)lbl_802F9410;
             for (k = 0; k < 6; k++, slot++) {
                 Rect *src;
-                fn_801345D8(name40, 0x20, lbl_80559F10, slot->num);
+                boundedSprintf(name40, 0x20, lbl_80559F10, slot->num);
                 src = (Rect *)mgr->rect(name40);
                 if (src != 0) {
                     fn_8014C978(&r120, src);
                     r120.x = r120.x - r120.w * f26 - f25 * r120.w * f26;
                     if (fn_8014C964(&((Slot *)lbl_802F9410)[k].id, fn_8014AEC0((void *)fn_8014C9CC(it))) != 0 && shown[k] == 0) {
                         Text *t;
-                        fn_801345D8(name60, 0x20, strings + 0x1e0, slot->num);
+                        boundedSprintf(name60, 0x20, strings + 0x1e0, slot->num);
                         t = (Text *)mgr->text(name60);
                         if (t != 0) {
                             fn_8014C920(&t80, t);
@@ -1827,9 +1827,9 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
         t = (t > d) ? t : d;
     }
     if (t < lbl_8056164C) return;
-    ((s32 (*)(char *, s32, char *, ...))fn_801345D8)(storage, 0x64, strs + 0x384, arg2);
+    ((s32 (*)(char *, s32, char *, ...))boundedSprintf)(storage, 0x64, strs + 0x384, arg2);
     a = (Rec *)((Acc *)arg1)->get(storage);
-    ((s32 (*)(char *, s32, char *, ...))fn_801345D8)(storage, 0x64, strs + 0x398, arg2);
+    ((s32 (*)(char *, s32, char *, ...))boundedSprintf)(storage, 0x64, strs + 0x398, arg2);
     b = (Rec *)((Acc *)arg1)->get(storage);
     rate = ((f32 (*)(void *, void *))fn_80149F00)((u8 *)arg0 + 0x6C, arg0);
     if (a != 0 && b != 0) {
@@ -2137,14 +2137,14 @@ extern "C" void *fn_8014E154(void *object, s32 shouldFree) {
             found = 1;
             entry->count = 1;
             for (;;) {
-                ((s32 (*)(char *, s32, char *, ...))fn_801345D8)(name, 0x64, (char *)(strings + 0x4e4), entry->count);
+                ((s32 (*)(char *, s32, char *, ...))boundedSprintf)(name, 0x64, (char *)(strings + 0x4e4), entry->count);
                 if (iter->has(name) == 0)
                     break;
                 entry->count++;
             }
             entry->items = (void **)operatorNewArray((entry->count + 1) * 4, strings + 0x4f0);
             for (i = 0, offset = 0; i < (lastIndex = entry->count - 1); i++, offset += 4) {
-                ((s32 (*)(char *, s32, char *, ...))fn_801345D8)(name, 0x64, (char *)(strings + 0x4e4), i + 1);
+                ((s32 (*)(char *, s32, char *, ...))boundedSprintf)(name, 0x64, (char *)(strings + 0x4e4), i + 1);
                 *(void **)((u8 *)entry->items + offset) = iter->next(name);
             }
             entry->items[lastIndex] = 0;
@@ -2436,10 +2436,10 @@ extern "C" f32 getDifficultyValue(s32 stageIndex, s32 difficultyType) {
             (char *)(strings + 0x5D0), &lbl_80559F48);
 
         WaitForNamedResource(strings + 0x5A4);
-        ((s32 (*)(char *, s32, char *, ...))fn_801345D8)(
+        ((s32 (*)(char *, s32, char *, ...))boundedSprintf)(
             pathBuffer, 0x104, (char *)(strings + 0x5DC), entryName, fileText + 8);
         if (fn_8012C33C(pathBuffer) == 0) {
-            ((s32 (*)(char *, s32, char *, ...))fn_801345D8)(
+            ((s32 (*)(char *, s32, char *, ...))boundedSprintf)(
                 pathBuffer, 0x104, (char *)(strings + 0x5E8), entryName, fileText + 8);
         }
 
@@ -4870,12 +4870,12 @@ void fn_80154D30(char *p) {
         *(s32 *)(entry+0xa9c)=RegisterTextureByName(strings+0xd68,0);
         name=fn_80012820(*(s32 *)((char *)fn_8001285C(*__AXFXGetLfoSinTable_801769CC())+4))+8;
         found=0;
-        ((s32 (*)(char *,s32,char *,...))fn_801345D8)(path,0x40,(char *)strings+0xd78);
+        ((s32 (*)(char *,s32,char *,...))boundedSprintf)(path,0x40,(char *)strings+0xd78);
         LoadIntOptionValue((char *)fn_8000DA10()+12,path,&found);
         if(!found) *(s32 *)(entry+0xaa0)=RegisterTextureByName(fallback,0);
         else {
             memset(shortname,0,8); strncpy(shortname,name,3);
-            ((s32 (*)(char *,s32,char *,...))fn_801345D8)(path2,0x40,(char *)strings+0xd84,shortname,found);
+            ((s32 (*)(char *,s32,char *,...))boundedSprintf)(path2,0x40,(char *)strings+0xd84,shortname,found);
             if(fn_8012C33C(path2)) *(s32 *)(entry+0xaa0)=RegisterTextureByName(path2,0);
             else { ((void (*)(char *,...))Abend_Log)((char *)strings+0xd90,path2); *(s32 *)(entry+0xaa0)=RegisterTextureByName(fallback,0); }
         }

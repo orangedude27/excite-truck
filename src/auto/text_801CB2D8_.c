@@ -1807,7 +1807,7 @@ extern s32 fn_8026B0C0(s32);
 extern s32 fn_80204CF0(s32, s32, s32 *);
 extern void fn_80148070(void *, s32, s32, f32);
 extern s32 fn_8001BA6C(void);
-extern s32 fn_801345D8(char *, s32, const char *, ...);
+extern s32 boundedSprintf(char *, s32, const char *, ...);
 extern void fn_80147230(void *, const char *, void *, ...);
 extern void fn_801476C4(void *, f32, f32);
 #pragma processor 750
@@ -1906,8 +1906,8 @@ render_item:
                 local1.field4 += blend;
                 fn_8001BD38(*(s32 *)((char *)item->data), vec, 0x14, recordA->field10);
                 fn_8001BD28(*(s32 *)((char *)item->data));
-                fn_801345D8(out1, 0x40, lbl_8055AB38, fn_8001BA6C());
-                fn_801345D8(out2, 0x10, lbl_8055AB38, vec);
+                boundedSprintf(out1, 0x40, lbl_8055AB38, fn_8001BA6C());
+                boundedSprintf(out2, 0x10, lbl_8055AB38, vec);
                 fn_80147230(&local1, lbl_8055AB38, out1);
                 local1.field0 = recordB->field0; *(s32 *)((char *)&local1 + 4) = *(s32 *)((char *)recordB + 4); local1.field8 = recordB->field8; local1.fieldC = recordB->fieldC;
                 local1.field10 = recordB->field10; *(s32 *)((char *)&local1 + 0x14) = *(s32 *)((char *)recordB + 0x14); local1.field18 = recordB->field18; local1.field1C = recordB->field1C;

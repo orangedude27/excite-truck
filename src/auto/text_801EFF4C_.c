@@ -1,7 +1,7 @@
 #include "revolution/MTX/mtxtypes.h"
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_801345D8(void *, int, const char *, ...);
+extern "C" void boundedSprintf(void *, int, const char *, ...);
 extern "C" int fn_802C6FC0(char *, int, int);
 #pragma pop
 extern int lbl_8055B0C8;
@@ -418,8 +418,8 @@ extern "C" double __fabs(double);
     }
 }
 
-extern void fn_801345D8(void *, int, const char *, ...);
-extern "C" void fn_801345D8(void *, int, const char *, ...);
+extern void boundedSprintf(void *, int, const char *, ...);
+extern "C" void boundedSprintf(void *, int, const char *, ...);
 #pragma push
 #pragma dont_inline on
 #pragma scheduling invalid_target
@@ -466,8 +466,8 @@ extern "C" void fn_801345D8(void *, int, const char *, ...);
     if (((WheelLodResource *)arg1)->has(strings + 0x90)) {
         char *valueName = ((WheelLodResource *)arg1)->find(strings + 0x90);
         for (table->count = 0; table->count < WHEELMOD_MAX_LODS; table->count++) {
-            fn_801345D8(model, 0x40, strings + 0x60, valueName, table->count + 1);
-            fn_801345D8(lodValue, 0x20, (char *)&lbl_8055B0C8, table->count);
+            boundedSprintf(model, 0x40, strings + 0x60, valueName, table->count + 1);
+            boundedSprintf(lodValue, 0x20, (char *)&lbl_8055B0C8, table->count);
             if (!fn_8012C33C(model)) break;
             table->lods[table->count].model = fn_802C6FC0(model, 0, 0);
             value = ((WheelLodResource *)arg1)->getValue(lodValue);
@@ -575,67 +575,139 @@ extern int operatorNewArray(int, void *);
 extern char lbl_8033A4D4[];
 extern float lbl_80562F2C;
 #pragma scheduling on
-int fn_801F0AA0(void) {
-    int *p;
-    int off1, off2, count, i;
-    float value;
-
-    lbl_8055EBEC = operatorNewArray(0x9C0, lbl_8033A4D4);
-    lbl_8055EBF0 = 0;
-    value = lbl_80562F2C;
-    off1 = 0;
-
-    for (i = 0; i < 4; i++) {
-        count = i * 2;
-        p = (int *)(lbl_8055EBEC + off1);
-        *(char *)p = 0;
-        off2 = off1 + 0x138;
-        p[4] = count;
-        p[5] = count + 1;
-        p[10] = -1; p[12] = -1; p[11] = -1; p[13] = -1;
-        *(float *)((char *)p + 0x38) = value; *(char *)((char *)p + 0x3C) = 0;
-        p[16] = -1; p[18] = -1; p[17] = -1; p[19] = -1;
-        *(float *)((char *)p + 0x50) = value; *(char *)((char *)p + 0x54) = 0;
-        p[22] = -1; p[24] = -1; p[23] = -1; p[25] = -1;
-        *(float *)((char *)p + 0x68) = value; *(char *)((char *)p + 0x6C) = 0;
-        p[28] = -1; p[30] = -1; p[29] = -1; p[31] = -1;
-        *(float *)((char *)p + 0x80) = value; *(char *)((char *)p + 0x84) = 0;
-        p[34] = -1; p[36] = -1; p[35] = -1; p[37] = -1;
-        *(float *)((char *)p + 0x98) = value; *(char *)((char *)p + 0x9C) = 0;
-        p[40] = -1; p[42] = -1; p[41] = -1; p[43] = -1;
-        *(float *)((char *)p + 0xB0) = value; *(char *)((char *)p + 0xB4) = 0;
-        p[46] = -1; p[48] = -1; p[47] = -1; p[49] = -1;
-        *(float *)((char *)p + 0xC8) = value; *(char *)((char *)p + 0xCC) = 0;
-        p[52] = -1; p[54] = -1; p[53] = -1; p[55] = -1;
-        *(float *)((char *)p + 0xE0) = value; *(char *)((char *)p + 0xE4) = 0;
+int fn_801F0AA0(void)
+{
+  int *p;
+  int off1;
+  int off2;
+  int count;
+  int i;
+  float value;
+  lbl_8055EBEC = fn_8012850C(0x9C0, lbl_8033A4D4);
+  lbl_8055EBF0 = 0;
+  value = lbl_80562F2C;
+  off1 = 0;
+  for (i = 0; i < 4; i++)
+  {
+    count = i * 2;
+    if (1)
+    {
+      p = (int *) (lbl_8055EBEC + off1);
+      *((char *) p) = 0;
+      off2 = off1; off2 += 0x138;
+      p[5] = count + 1;
+      p[4] = count;
+      p[10] = -1;
+      p[12] = -1;
+      p[11] = -1;
+      p[13] = -1;
+      *((float *) (((char *) p) + 0x38)) = value;
+      *((char *) (((char *) p) + 0x3C)) = 0;
+      p[16] = -1;
+      p[18] = -1;
+      p[17] = -1;
+      p[19] = -1;
+      *((float *) (((char *) p) + 0x50)) = value;
+      *((char *) (((char *) p) + 0x54)) = 0;
+      p[22] = -1;
+      p[24] = -1;
+      p[23] = -1;
+      p[25] = -1;
+      *((float *) (((char *) p) + 0x68)) = value;
+      if (1)
+      {
+        *((char *) (((char *) p) + 0x6C)) = 0;
+        p[28] = -1;
+        p[30] = -1;
+        p[29] = -1;
+        p[31] = -1;
+        *((float *) (((char *) p) + 0x80)) = value;
+        *((char *) (((char *) p) + 0x84)) = 0;
+        p[34] = -1;
+        p[36] = -1;
+        p[35] = -1;
+        p[37] = -1;
+        *((float *) (((char *) p) + 0x98)) = value;
+        *((char *) (((char *) p) + 0x9C)) = 0;
+        p[40] = -1;
+        p[42] = -1;
+        p[41] = -1;
+        p[43] = -1;
+        *((float *) (((char *) p) + 0xB0)) = value;
+        *((char *) (((char *) p) + 0xB4)) = 0;
+        p[46] = -1;
+        p[48] = -1;
+        p[47] = -1;
+        p[49] = -1;
+        *((float *) (((char *) p) + 0xC8)) = value;
+        *((char *) (((char *) p) + 0xCC)) = 0;
+        p[52] = -1;
+        p[54] = -1;
+        p[53] = -1;
+        p[55] = -1;
+        *((float *) (((char *) p) + 0xE0)) = value;
+        *((char *) (((char *) p) + 0xE4)) = 0;
         p[58] = 0;
         p[75] = 0;
-
-        p = (int *)(lbl_8055EBEC + off2);
-        *(char *)p = 0;
+        *((char *) (p = (int *) (lbl_8055EBEC + off2))) = 0;
         off1 = off2 + 0x138;
         p[4] = count + 2;
+        p[12] = -1;
+        p[11] = -1;
+        p[13] = -1;
         p[5] = count + 3;
-        p[10] = -1; p[12] = -1; p[11] = -1; p[13] = -1;
-        *(float *)((char *)p + 0x38) = value; *(char *)((char *)p + 0x3C) = 0;
-        p[16] = -1; p[18] = -1; p[17] = -1; p[19] = -1;
-        *(float *)((char *)p + 0x50) = value; *(char *)((char *)p + 0x54) = 0;
-        p[22] = -1; p[24] = -1; p[23] = -1; p[25] = -1;
-        *(float *)((char *)p + 0x68) = value; *(char *)((char *)p + 0x6C) = 0;
-        p[28] = -1; p[30] = -1; p[29] = -1; p[31] = -1;
-        *(float *)((char *)p + 0x80) = value; *(char *)((char *)p + 0x84) = 0;
-        p[34] = -1; p[36] = -1; p[35] = -1; p[37] = -1;
-        *(float *)((char *)p + 0x98) = value; *(char *)((char *)p + 0x9C) = 0;
-        p[40] = -1; p[42] = -1; p[41] = -1; p[43] = -1;
-        *(float *)((char *)p + 0xB0) = value; *(char *)((char *)p + 0xB4) = 0;
-        p[46] = -1; p[48] = -1; p[47] = -1; p[49] = -1;
-        *(float *)((char *)p + 0xC8) = value; *(char *)((char *)p + 0xCC) = 0;
-        p[52] = -1; p[54] = -1; p[53] = -1; p[55] = -1;
-        *(float *)((char *)p + 0xE0) = value; *(char *)((char *)p + 0xE4) = 0;
-        p[58] = 0;
-        p[75] = 0;
+        p[10] = -1;
+        *((float *) (((char *) p) + 0x38)) = value;
+        *((char *) (((char *) p) + 0x3C)) = 0;
+        p[16] = -1;
+        p[18] = -1;
+        p[17] = -1;
+        p[19] = (-1) & 0xFFu;
+        *((float *) (((char *) p) + 0x50)) = value;
+        *((char *) (((char *) p) + 0x54)) = 0;
+        p[22] = -1;
+        p[24] = (-1) & 0xFF;
+        p[23] = -1;
+        p[25] = -1;
+        *((float *) (((char *) p) + 0x68)) = value;
+        *((char *) (((char *) p) + 0x6C)) = 0;
+        p[28] = -1;
+        p[30] = (-1) & 0xFFu;
+        p[29] = -1;
+        p[31] = -1;
+        *((float *) (((char *) p) + 0x80)) = value;
+        *((char *) (((char *) p) + 0x84)) = 0;
+        p[34] = -1;
+        p[36] = -1;
+        p[35] = -1;
+        p[37] = -1;
+        *((float *) (((char *) p) + 0x98)) = value;
+        *((char *) (((char *) p) + 0x9C)) = 0;
+        p[40] = -1;
+        p[42] = -1;
+        p[41] = -1;
+        p[43] = -1;
+        *((float *) (((char *) p) + 0xB0)) = value;
+        *((char *) (((char *) p) + 0xB4)) = 0;
+        p[46] = -1;
+        p[48] = (-1) & 0xFF;
+      }
+      p[47] = -1;
+      p[49] = -1;
+      *((float *) (((char *) p) + 0xC8)) = value;
+      *((char *) (((char *) p) + 0xCC)) = 0;
+      p[52] = -1;
+      p[54] = -1;
     }
-    return (int)p;
+    p[53] = -1;
+    p[55] = -1;
+    *((float *) (((char *) p) + 0xE0)) = value;
+    *((char *) (((char *) p) + 0xE4)) = 0;
+    p[58] = 0;
+    p[75] = 0;
+  }
+
+  return (int) p;
 }
 int fn_80128670(int);
 void fn_802C6CF8(int);
@@ -772,73 +844,154 @@ void fn_80015B20(void *, void *, void *);
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
-void fn_801F0F78(const void *arg0, const void *arg1, const void *arg2, float scale) {
-    int flags = *(int *)((char *)arg1 + 0x60);
-    float matrix[9], matrix2[9];
-    union { Vec v; unsigned int w[3]; } point;
-    Vec angles, angles2;
-    float *m = (float *)arg2;
-    float x,y,z, a,b,c,d,e,f,g,h,i;
-    unsigned int w8,w7,w6,w5,w4,w3,w2,w1,w0;
-    int mode;
-    if ((*(int *)((char *)arg1 + 0x60)) & 8) {
-        *(int *)((char *)arg0 + 4) = 3;
-        return;
-    }
-    if (flags & 2) *(int *)((char *)arg0 + 4) = 2;
-    else if (flags & 4) *(int *)((char *)arg0 + 4) = 1;
-    else *(int *)((char *)arg0 + 4) = 0;
-    if (*(float *)((char *)arg1 + 0x30) > lbl_80562F30)
-        *(int *)((char *)arg0 + 4) |= 0x10;
-    point.v = *(Vec *)arg1;
-    x = fn_801F159C((void **)arg0);
+void fn_801F0F78(const void *arg0, const void *arg1, const void *arg2, float scale)
+{
+  int flags = *((int *) (((char *) arg1) + 0x60));
+  float matrix[9];
+  float matrix2[9];
+  union 
+  {
+    Vec v;
+    unsigned int w[3];
+  } point;
+  Vec angles;
+  Vec angles2;
+  float *m = (float *) arg2;
+  float x;
+  float __repair_phase_x;
+  float y;
+  float z;
+  float a;
+  float b;
+  float c;
+  float d;
+  float e;
+  float f;
+  float h;
+  float g;
+  float i;
+  unsigned int w8;
+  unsigned int w7;
+  unsigned int w6;
+  unsigned int w5;
+  unsigned int w4;
+  unsigned int w3;
+  unsigned int w2;
+  unsigned int w1;
+  unsigned int w0;
+  int mode;
+  if (flags & 8)
+  {
+    *((int *) (((char *) ((0, arg0))) + 4)) = 3;
+    return;
+  }
+  if (flags & 2)
+  {
+    *((int *) (((char *) arg0) + 4)) = 2;
+  }
+  else
+    if (flags & 4)
+  {
+    *((int *) (((char *) arg0) + 4)) = 1;
+  }
+  else
+  {
+    *((int *) (((char *) arg0) + 4)) = 0;
+  }
+  if ((*((float *) (0x30 + ((char *) arg1)))) > lbl_80562F30)
+  {
+    *((int *) (((char *) arg0) + 4)) |= 0x10;
+  }
+  point.v = *((Vec *) arg1);
+  x = fn_801F159C((void **) arg0);
+  y = point.v.y;
+  z = *((float *) (((char *) arg1) + 0x34));
+  point.v.y = y + x;
+  *((float *) (((char *) arg0) + 0x48)) = z;
+  mode = *((int *) (((char *) arg0) + 0xc));
+  mode = (mode == 0) || (mode == 2);
+  if ((((char *) arg0) + 0x3c) == ((char *) (&point)))
+  {
+    float temp;
+    temp = m[3];
     y = point.v.y;
-    z = *(float *)((char *)arg1 + 0x34);
-    point.v.y = y + x;
-    *(float *)((char *)arg0 + 0x48) = z;
-    mode = *(int *)((char *)arg0 + 0xc);
-    mode = mode == 0 || mode == 2;
-    if ((char *)arg0 + 0x3c == (char *)&point) {
-        y = point.v.y; x = point.v.x; z = point.v.z;
-        d=y*m[3]; e=y*m[4];
-        a=x*m[0]; b=x*m[1]; c=x*m[2]; f=y*m[5];
-        g=z*m[6]; h=z*m[7]; i=z*m[8];
-        ((Vec *)((char *)arg0 + 0x3c))->x=g+(a+d);
-        ((Vec *)((char *)arg0 + 0x3c))->y=h+(b+e);
-        ((Vec *)((char *)arg0 + 0x3c))->z=i+(c+f);
-    } else {
-        ((Vec *)((char *)arg0 + 0x3c))->x=point.v.z*m[6]+(point.v.y*m[3]+point.v.x*m[0]);
-        ((Vec *)((char *)arg0 + 0x3c))->y=point.v.z*m[7]+(point.v.y*m[4]+point.v.x*m[1]);
-        ((Vec *)((char *)arg0 + 0x3c))->z=point.v.z*m[8]+(point.v.y*m[5]+point.v.x*m[2]);
-    }
-    x = ((Vec *)((char *)arg0 + 0x3c))->x + m[9];
-    y = ((Vec *)((char *)arg0 + 0x3c))->y + m[10];
-    w0=((unsigned int *)m)[0]; w1=((unsigned int *)m)[1]; w2=((unsigned int *)m)[2];
-    w3=((unsigned int *)m)[3]; w4=((unsigned int *)m)[4]; w5=((unsigned int *)m)[5];
-    w6=((unsigned int *)m)[6]; w7=((unsigned int *)m)[7]; w8=((unsigned int *)m)[8];
-    ((Vec *)((char *)arg0 + 0x3c))->x = x;
-    z = ((Vec *)((char *)arg0 + 0x3c))->z + m[11];
-    ((Vec *)((char *)arg0 + 0x3c))->y = y;
-    ((unsigned int *)((char *)arg0 + 0x18))[0]=w0;
-    ((Vec *)((char *)arg0 + 0x3c))->z = z;
-    ((unsigned int *)((char *)arg0 + 0x18))[1]=w1; ((unsigned int *)((char *)arg0 + 0x18))[2]=w2;
-    ((unsigned int *)((char *)arg0 + 0x18))[3]=w3; ((unsigned int *)((char *)arg0 + 0x18))[4]=w4;
-    ((unsigned int *)((char *)arg0 + 0x18))[5]=w5; ((unsigned int *)((char *)arg0 + 0x18))[6]=w6;
-    ((unsigned int *)((char *)arg0 + 0x18))[7]=w7; ((unsigned int *)((char *)arg0 + 0x18))[8]=w8;
-    angles.x = lbl_80562F1C; angles.y = lbl_80562F1C; angles.z = *(float *)((char *)arg1 + 0x2c);
-    fn_80015A20(matrix, (float *)&angles);
-    fn_80015B20((char *)arg0 + 0x18, matrix, (char *)arg0 + 0x18);
-    y = *(float *)((char *)arg1 + 0x28) + (mode ? lbl_80562F1C : lbl_80562F34);
-    angles2.x = lbl_80562F1C; angles2.y = y; angles2.z = lbl_80562F1C;
-    fn_80015A20(matrix2, (float *)&angles2);
-    fn_80015B20((char *)arg0 + 0x18, matrix2, (char *)arg0 + 0x18);
-    if (!((float)__fabs(scale - lbl_80562F18) <= lbl_80558DC4)) {
-        c=(*(float *)((char *)arg0 + 32))*scale; b=(*(float *)((char *)arg0 + 28))*scale; a=(*(float *)((char *)arg0 + 24))*scale;
-        d=(*(float *)((char *)arg0 + 36))*scale; e=(*(float *)((char *)arg0 + 40))*scale; f=(*(float *)((char *)arg0 + 44))*scale;
-        g=(*(float *)((char *)arg0 + 48))*scale; h=(*(float *)((char *)arg0 + 52))*scale; i=(*(float *)((char *)arg0 + 56))*scale;
-        (*(float *)((char *)arg0 + 24))=a; (*(float *)((char *)arg0 + 28))=b; (*(float *)((char *)arg0 + 32))=c; (*(float *)((char *)arg0 + 36))=d; (*(float *)((char *)arg0 + 40))=e;
-        (*(float *)((char *)arg0 + 44))=f; (*(float *)((char *)arg0 + 48))=g; (*(float *)((char *)arg0 + 52))=h; (*(float *)((char *)arg0 + 56))=i;
-    }
+    x = point.v.x;
+    z = point.v.z;
+    d = y * temp;
+    e = y * m[4];
+    a = x * m[0];
+    b = x * m[1];
+    c = x * m[2];
+    f = y * m[5];
+    g = z * m[6];
+    h = z * m[7];
+    i = z * m[8];
+    ((Vec *) (((char *) arg0) + 0x3c))->y = h + (b + e);
+    ((Vec *) (((char *) arg0) + 0x3c))->x = g + (a + d);
+    ((Vec *) (((char *) arg0) + 0x3c))->z = i + (c + f);
+  }
+  else
+  {
+    ((Vec *) (((char *) arg0) + 0x3c))->x = (point.v.z * m[6]) + ((point.v.y * m[3]) + (point.v.x * m[0]));
+    ((Vec *) (((char *) arg0) + 0x3c))->y = (point.v.z * m[7]) + ((point.v.y * m[4]) + (m[1] * point.v.x));
+    ((Vec *) (((char *) arg0) + 0x3c))->z = (m[8] * point.v.z) + ((point.v.y * m[5]) + (point.v.x * m[2]));
+  }
+  __repair_phase_x = ((Vec *) (((char *) arg0) + 0x3c))->x + m[9];
+  y = ((Vec *) (((char *) arg0) + 0x3c))->y + m[10];
+  w0 = ((unsigned int *) m)[0];
+  w1 = ((unsigned int *) m)[1];
+  w2 = ((unsigned int *) m)[2];
+  w3 = ((unsigned int *) m)[3];
+  w4 = ((unsigned int *) m)[4];
+  w5 = ((unsigned int *) m)[5];
+  w6 = ((unsigned int *) m)[6];
+  w7 = ((unsigned int *) m)[7];
+  w8 = ((unsigned int *) m)[8];
+  ((Vec *) (((char *) arg0) + 0x3c))->x = __repair_phase_x;
+  z = ((Vec *) (((char *) arg0) + 0x3c))->z + m[11];
+  ((Vec *) (((char *) arg0) + 0x3c))->y = y;
+  ((Vec *) (((char *) arg0) + 0x3c))->z = z;
+  ((unsigned int *) (((char *) arg0) + 0x18))[0] = w0;
+  ((unsigned int *) (((char *) arg0) + 0x18))[1] = w1;
+  ((unsigned int *) (((char *) arg0) + 0x18))[2] = w2;
+  ((unsigned int *) (((char *) arg0) + 0x18))[3] = w3;
+  ((unsigned int *) (((char *) arg0) + 0x18))[4] = w4;
+  ((unsigned int *) (((char *) arg0) + 0x18))[5] = w5;
+  ((unsigned int *) (((char *) arg0) + 0x18))[6] = w6;
+  ((unsigned int *) (((char *) arg0) + 0x18))[7] = w7;
+  ((unsigned int *) (((char *) arg0) + 0x18))[8] = w8;
+  angles.y = lbl_80562F1C;
+  angles.x = lbl_80562F1C;
+  angles.z = *((float *) (((char *) arg1) + 0x2c));
+  fn_80015A20(matrix, (float *) (&angles));
+  fn_80015B20(((char *) arg0) + 0x18, matrix, ((char *) arg0) + 0x18);
+  y = (*((float *) (((char *) arg1) + 0x28))) + ((mode) ? (lbl_80562F1C) : (lbl_80562F34));
+  angles2.x = lbl_80562F1C;
+  angles2.y = y;
+  angles2.z = lbl_80562F1C;
+  fn_80015A20(matrix2, (float *) (&angles2));
+  fn_80015B20(((char *) arg0) + 0x18, matrix2, ((char *) arg0) + 0x18);
+  if (!(((float) __fabs(scale - lbl_80562F18)) <= lbl_80558DC4))
+  {
+    c = (*((float *) (((char *) arg0) + 32))) * scale;
+    b = (*((float *) (((char *) arg0) + 28))) * scale;
+    a = (*((float *) (((char *) arg0) + 24))) * scale;
+    d = (*((float *) (((char *) arg0) + 36))) * scale;
+    e = (*((float *) (((char *) arg0) + 40))) * scale;
+    f = (*((float *) (((char *) arg0) + 44))) * scale;
+    g = (*((float *) (((char *) arg0) + 48))) * scale;
+    h = (*((float *) (((char *) arg0) + 52))) * scale;
+    i = (*((float *) (((char *) arg0) + 56))) * scale;
+    *((float *) (((char *) arg0) + 24)) = a;
+    *((float *) (((char *) arg0) + 28)) = b;
+    *((float *) (((char *) arg0) + 32)) = c;
+    *((float *) (((char *) arg0) + 36)) = d;
+    *((float *) (((char *) arg0) + 40)) = e;
+    *((float *) (((char *) arg0) + 44)) = f;
+    *((float *) (((char *) arg0) + 48)) = g;
+    *((float *) (((char *) arg0) + 52)) = h;
+    *((float *) (((char *) arg0) + 56)) = i;
+  }
 }
 #pragma pop
 /* Draw one detached wheel instance: pick its LOD (nearest by default, or LOD 0

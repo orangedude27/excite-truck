@@ -509,7 +509,7 @@ void fn_8020C91C(s32 songId) {
 }
 
 extern void fn_8012DDA8(s32 *);
-extern void fn_801345D8(char *, s32, const char *, ...);
+extern void boundedSprintf(char *, s32, const char *, ...);
 extern const char sPreRaceMusicStrings[];
 extern s32 sPreRaceTrackTable;
 extern s32 sPreRaceSongName;
@@ -525,7 +525,7 @@ extern s32 lbl_8055B5DC;
     register s32 i;
     register s32 variant;
     songIdCopy = songId;
-    fn_801345D8((char *)&sPreRaceSongName, 0x20, base + 0x34, songId);
+    boundedSprintf((char *)&sPreRaceSongName, 0x20, base + 0x34, songId);
     fn_8012DDA8(&sPreRaceSongName);
     fn_8012DDA8(lbl_8055B5D0);
     fn_8012DDA8(lbl_8055B5D4);
@@ -535,13 +535,13 @@ extern s32 lbl_8055B5DC;
     do {
         switch (i) {
         case 0:
-            fn_801345D8(dst, 0x20, base + 0x40, songIdCopy, variant == 1 ? &lbl_8055B5D8 : &lbl_8055B5DC);
+            boundedSprintf(dst, 0x20, base + 0x40, songIdCopy, variant == 1 ? &lbl_8055B5D8 : &lbl_8055B5DC);
             break;
         case 1:
-            fn_801345D8(dst, 0x20, base + 0x50);
+            boundedSprintf(dst, 0x20, base + 0x50);
             break;
         case 2:
-            fn_801345D8(dst, 0x20, base + 0x60);
+            boundedSprintf(dst, 0x20, base + 0x60);
             break;
         default:
             break;

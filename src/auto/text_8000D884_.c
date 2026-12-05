@@ -286,7 +286,7 @@ void fn_8000DC84(int event) {
 #pragma pop
 extern char emptyName;
 extern char strPlayerNameKey[];
-extern void fn_801345D8(char *, int, const char *, ...);
+extern void boundedSprintf(char *, int, const char *, ...);
 #pragma ctrloop on
 #pragma use_lmw_stmw off
 /* Reset the IdentInfo table: clear all four slots (state + empty name), fill the four localized player-name entries, and mark every id unused (-1). */ void resetIdentInfoTable(void)
@@ -312,7 +312,7 @@ extern void fn_801345D8(char *, int, const char *, ...);
         copyName(((IdentTable *)identSlots)->slots[slotIndex].name, (char *)&emptyName);
     }
     for (nameIndex = 0; nameIndex < 4; nameIndex++) {
-        fn_801345D8(((IdentTable *)identSlots)->names[nameIndex], 0x12, strPlayerNameKey, nameIndex + 1);
+        boundedSprintf(((IdentTable *)identSlots)->names[nameIndex], 0x12, strPlayerNameKey, nameIndex + 1);
         copyName(((IdentTable *)identSlots)->names[nameIndex],
             getLocalizedText(((IdentTable *)identSlots)->names[nameIndex]));
         ((IdentTable *)identSlots)->ids[nameIndex] = -1;

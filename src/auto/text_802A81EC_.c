@@ -22,7 +22,7 @@ extern f32 fn_80287BC8(f32, f32);
 extern f32 lbl_80564944, lbl_80564948, lbl_80564950;
 extern void *fn_80131810(void *);
 extern void *operatorNew(int, void *);
-extern int fn_801345D8(char *, int, const char *, ...);
+extern int boundedSprintf(char *, int, const char *, ...);
 extern int fn_802C6FC0(int, int, int);
 extern void fn_801E9DC4(void *);
 extern void fn_801E9E30(void *, void *);
@@ -67,10 +67,11 @@ extern "C" void fn_802A81F0(void) {
         virtual float getd(const char *, float); virtual void m9(); virtual void m10(); virtual void m11();
         virtual void m12(); virtual long long get2(const char *);
     };
+    struct Cfg { char unk0[0x68]; char unk68[4]; };
     int off;
     int *tbl;
     char *entry;
-    char *cfg = lbl_80349D08;
+    Cfg *cfg = (Cfg *)lbl_80349D08;
     int i;
     Mgr *mgr;
     int index;
@@ -83,7 +84,7 @@ extern "C" void fn_802A81F0(void) {
     char name[0x40];
     char tmp[8];
     lbl_804BD6C4[1] = 0;
-    mgr = (Mgr *)fn_80131810(cfg);
+    mgr = (Mgr *)fn_80131810(cfg->unk0);
     if (!mgr) return;
     index = 1;
     obj = (Obj *)mgr->child(0);
@@ -102,7 +103,7 @@ extern "C" void fn_802A81F0(void) {
                 *(int *)(entry + 0x70) = 0;
                 *(int *)(entry + 0x2c) = 0;
                 for (i = 0; i < *(int *)(entry + 0x30); i++) {
-                    fn_801345D8(name, 0x40, lbl_8055CC40, i);
+                    boundedSprintf(name, 0x40, lbl_8055CC40, i);
                     if (obj->has(name)) {
                         j = fn_802C6FC0((int)obj->get(name), 0, 0);
                         k = *(int *)(entry + 0x2c);
@@ -123,13 +124,13 @@ extern "C" void fn_802A81F0(void) {
                 fn_801E9DC4(tmp);
                 fn_801E9E30(tmp, entry + 0x60);
                 *(float *)(entry + 0x64) += ofs;
-                *(float *)(entry + 0x44) = obj->getd(cfg + 0xc, lbl_8056492C);
-                *(float *)(entry + 0x48) = obj->getd(cfg + 0x18, lbl_80564930);
-                *(float *)(entry + 0x4c) = obj->getd(cfg + 0x24, lbl_80564934);
-                *(float *)(entry + 0x50) = obj->getd(cfg + 0x30, lbl_80564930);
-                *(float *)(entry + 0x54) = obj->getd(cfg + 0x40, lbl_80564938);
-                *(float *)(entry + 0x58) = obj->getd(cfg + 0x50, lbl_8056493C);
-                *(float *)(entry + 0x5c) = obj->getd(cfg + 0x5c, lbl_80564940);
+                *(float *)(entry + 0x44) = obj->getd(cfg->unk0 + 0xc, lbl_8056492C);
+                *(float *)(entry + 0x48) = obj->getd(cfg->unk0 + 0x18, lbl_80564930);
+                *(float *)(entry + 0x4c) = obj->getd(cfg->unk0 + 0x24, lbl_80564934);
+                *(float *)(entry + 0x50) = obj->getd(cfg->unk0 + 0x30, lbl_80564930);
+                *(float *)(entry + 0x54) = obj->getd(cfg->unk0 + 0x40, lbl_80564938);
+                *(float *)(entry + 0x58) = obj->getd(cfg->unk0 + 0x50, lbl_8056493C);
+                *(float *)(entry + 0x5c) = obj->getd(cfg->unk0 + 0x5c, lbl_80564940);
             }
             *(int *)((char *)tbl + off) = (int)entry;
             found++;
@@ -137,7 +138,7 @@ extern "C" void fn_802A81F0(void) {
         obj = (Obj *)mgr->child(index);
         index++;
     }
-    Abend_Log(cfg + 0x68, found);
+    Abend_Log(cfg->unk68, found);
     releaseValueFile(mgr);
 }
 #pragma cplusplus reset
@@ -206,77 +207,106 @@ void fn_802A85C8(void) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_802A86A4(void) {
-    struct { f32 a[4]; f32 p[3]; f32 v[3]; } sp;
-    u8 *entry;
-    s32 j;
-    f32 *v;
-    s32 offset, suboffset, i;
-    f64 a1, z, y, x;
-    f32 speed, z0;
-    f32 half, scale, one, zero;
-    zero = lbl_80564928;
-    one = lbl_8056494C;
-    half = lbl_80564950;
-    i = 0; offset = 0;
-    while (i < lbl_804BD6C4[1]) {
-        entry = *(u8 **)((u32)lbl_804BD6C4[0] + offset);
-        memset(&sp, 0, 0);
-        x = *(f32 *)(entry + 0x60);
-        y = *(f32 *)(entry + 0x64);
-        z = *(f32 *)(entry + 0x68);
-        a1 = *(f32 *)(entry + 0x58);
-        sp.p[0] = x;
-        sp.a[1] = a1;
-        sp.a[0] = *(f32 *)(entry + 0x44);
-        sp.p[1] = y;
-        sp.a[3] = *(f32 *)(entry + 0x4c);
-        sp.p[2] = z;
-        sp.a[2] = *(f32 *)(entry + 0x4c);
-        memcpy(entry + 0x18, &sp, 0x10);
-        ((f32 *)entry)[0] = sp.p[0];
-        ((f32 *)entry)[1] = sp.p[1];
-        ((f32 *)entry)[2] = sp.p[2];
-        z0 = fn_80287BC8(lbl_80564944, lbl_80564948);
-        ((f32 *)entry)[3] = fn_80287BC8(lbl_80564944, lbl_80564948);
-        ((f32 *)entry)[4] = zero;
-        ((f32 *)entry)[5] = z0;
-        if ((f32)__fabs(PSVECDotProduct(entry + 0xc, entry + 0xc)) <= lbl_80558DC4) ((f32 *)entry)[3] = one;
-        PSVECNormalize(entry + 0xc, entry + 0xc);
-        speed = ((f32 *)entry)[8];
-        ((f32 *)entry)[3] *= speed;
-        ((f32 *)entry)[4] *= speed;
-        ((f32 *)entry)[5] *= speed;
-        j = 0; suboffset = 0;
-        sp.a[1] = *(f32 *)(entry + 0x5c);
-        sp.a[0] = *(f32 *)(entry + 0x48);
-        sp.a[3] = *(f32 *)(entry + 0x54);
-        sp.a[2] = *(f32 *)(entry + 0x50);
-        scale = *(f32 *)(entry + 0x48) * half;
-        while (j < *(s32 *)(entry + 0x70)) {
-            f32 p0, p1, p2;
-            v = (f32 *)(*(u32 *)(entry + 0x6c) + suboffset);
-            z = fn_80287BC8(-scale, scale);
-            y = fn_80287BC8(-scale, scale);
-            x = fn_80287BC8(-scale, scale);
-            p0 = ((f32 *)entry)[0] + (f32)x;
-            p1 = ((f32 *)entry)[1] + (f32)y;
-            p2 = ((f32 *)entry)[2] + (f32)z;
-            sp.v[0] = x; sp.v[1] = y; sp.v[2] = z;
-            sp.p[0] = p0; sp.p[1] = p1; sp.p[2] = p2;
-            memcpy(v + 6, &sp, 0x10);
-            v[0] = sp.p[0]; v[1] = sp.p[1]; v[2] = sp.p[2];
-            y = fn_80287BC8(lbl_80564944, lbl_80564948);
-            v[3] = fn_80287BC8(lbl_80564944, lbl_80564948);
-            v[4] = zero; v[5] = y;
-            if ((f32)__fabs(PSVECDotProduct(v + 3, v + 3)) <= lbl_80558DC4) v[3] = one;
-            PSVECNormalize(v + 3, v + 3);
-            speed = v[8];
-            v[3] *= speed; v[4] *= speed; v[5] *= speed;
-            suboffset += 0x28; j++;
-        }
-        offset += 4; i++;
+void fn_802A86A4(void)
+{
+  f32 v_arr[3];
+  f32 p_arr[3];
+  struct 
+  {
+    f32 a[4];
+  } sp;
+  u8 *entry;
+  s32 j;
+  f32 *v;
+  s32 offset;
+  s32 suboffset;
+  s32 i;
+  f64 a1;
+  f64 z;
+  f64 y;
+  f64 x;
+  f32 speed;
+  f32 z0;
+  f32 half;
+  f32 scale;
+  f32 one;
+  f32 zero;
+  zero = lbl_80564928;
+  one = lbl_8056494C;
+  half = lbl_80564950;
+  i = 0; offset = 0;
+  while (i < lbl_804BD6C4[1])
+  {
+    entry = *((u8 **) (((u32) lbl_804BD6C4[0]) + offset));
+    memset(&sp, 0, 0);
+    x = *((f32 *) (entry + 0x60));
+    y = *((f32 *) (entry + 0x64));
+    z = *((f32 *) (entry + 0x68));
+    a1 = *((f32 *) (entry + 0x58));
+    p_arr[0] = x;
+    sp.a[1] = a1;
+    sp.a[0] = *((f32 *) (entry + 0x44));
+    p_arr[1] = y;
+    sp.a[3] = *((f32 *) (entry + 0x4c));
+    p_arr[2] = z;
+    sp.a[2] = *((f32 *) (entry + 0x4c));
+    memcpy(entry + 0x18, &sp, 0x10);
+    ((f32 *) entry)[0] = p_arr[0];
+    ((f32 *) entry)[1] = p_arr[1];
+    ((f32 *) entry)[2] = p_arr[2];
+    z0 = fn_80287BC8(lbl_80564944, lbl_80564948);
+    ((f32 *) entry)[3] = fn_80287BC8(lbl_80564944, lbl_80564948);
+    ((f32 *) entry)[4] = zero;
+    ((f32 *) entry)[5] = z0;
+    if (((f32) __fabs(PSVECDotProduct(entry + 0xc, entry + 0xc))) <= lbl_80558DC4)
+    {
+      ((f32 *) entry)[3] = one;
     }
+    PSVECNormalize(entry + 0xc, entry + 0xc);
+    speed = ((f32 *) entry)[8];
+    ((f32 *) entry)[3] *= speed;
+    ((f32 *) entry)[4] *= speed;
+    ((f32 *) entry)[5] *= speed;
+    j = 0; suboffset = 0;
+    sp.a[1] = *((f32 *) (entry + 0x5c));
+    sp.a[0] = *((f32 *) (entry + 0x48));
+    sp.a[3] = *((f32 *) (entry + 0x54));
+    sp.a[2] = *((f32 *) (entry + 0x50));
+    scale = (*((f32 *) (entry + 0x48))) * half;
+    while (j < (*((s32 *) (entry + 0x70))))
+    {
+      f32 p0;
+      f32 p1;
+      f32 p2;
+      v = (f32 *) ((*((u32 *) (entry + 0x6c))) + suboffset);
+      z = fn_80287BC8(-scale, scale);
+      y = fn_80287BC8(-scale, scale);
+      x = fn_80287BC8(-scale, scale);
+      p0 = ((f32 *) entry)[0] + ((f32) x);
+      p1 = ((f32 *) entry)[1] + ((f32) y);
+      p2 = ((f32 *) entry)[2] + ((f32) z);
+      v_arr[0] = x; v_arr[1] = y; v_arr[2] = z;
+      p_arr[0] = p0; p_arr[1] = p1; p_arr[2] = p2;
+      memcpy(v + 6, &sp, 0x10);
+      v[0] = p_arr[0]; v[1] = p_arr[1]; v[2] = p_arr[2];
+      z0 = fn_80287BC8(lbl_80564944, lbl_80564948);
+      v[3] = fn_80287BC8(lbl_80564944, lbl_80564948);
+      v[4] = zero; v[5] = z0;
+      if (((f32) __fabs(PSVECDotProduct(v + 3, v + 3))) <= lbl_80558DC4)
+      {
+        v[3] = one;
+      }
+      PSVECNormalize(v + 3, v + 3);
+      speed = v[8];
+      v[3] *= speed; v[4] *= speed; v[5] *= speed;
+      suboffset += 0x28;
+      j++;
+    }
+
+    offset += 4;
+    i++;
+  }
+
 }
 #pragma pop
 

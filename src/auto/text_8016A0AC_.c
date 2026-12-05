@@ -47,7 +47,7 @@ extern void* fn_8000AC38(void);
 extern s32 fn_8002F37C(void*, void*, void*, s32, s32);
 extern s32 operatorNewArray(s32, void*);
 extern s32 fn_8012C33C(void*);
-extern void fn_801345D8(void*, s32, void*, ...);
+extern void boundedSprintf(void*, s32, void*, ...);
 extern s32 fn_802C6FC0(void*, s32, s32);
 extern void Abend_Log(void*, ...);
 extern s32 fn_8016A8F8(void*);
@@ -499,9 +499,9 @@ extern "C" s32 fn_8016A8F8(void* alarm) {
             entry->flag = 0;
         }
         if (lbl_8055E364 != 0) {
-            fn_801345D8(entry->name, 0x1e, &lbl_803306B4, var24);
+            boundedSprintf(entry->name, 0x1e, &lbl_803306B4, var24);
         } else {
-            fn_801345D8(entry->name, 0x1e, &lbl_803306A0, var24);
+            boundedSprintf(entry->name, 0x1e, &lbl_803306A0, var24);
         }
         if (fn_8012C33C(entry->name) != 0) {
             entry->handle = fn_802C6FC0(entry->name, 0, 0);

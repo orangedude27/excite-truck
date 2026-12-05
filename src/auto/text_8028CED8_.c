@@ -146,7 +146,7 @@ extern "C" void fn_8028D084(void *arg0, void *arg1) {
 extern char lbl_804B3470[];
 extern char lbl_80348CA0[];
 extern int lbl_8055C8D0;
-extern "C" int fn_801345D8(void *, int, const void *, ...);
+extern "C" int boundedSprintf(void *, int, const void *, ...);
 extern "C" void *fn_802AE414(void *);
 extern void fn_8028D084(void *, void *);
 #pragma use_lmw_stmw off
@@ -177,7 +177,7 @@ int fn_8028D17C(void) {
     terrainIndex = 0;
     invalid = -1;
     for (; terrainIndex < 8; terrainIndex++) {
-        fn_801345D8(terrainName, 0x20, lbl_80348CA0, terrainIndex);
+        boundedSprintf(terrainName, 0x20, lbl_80348CA0, terrainIndex);
         obj = fn_802AE414(terrainName);
         if (obj != 0) {
             obj = ((Obj *)obj)->get(&lbl_8055C8D0);

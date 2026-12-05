@@ -460,7 +460,7 @@ extern "C" void fn_80018030(void *arg0, s32 arg1) {
     struct DavMapHolder { char pad[0x80]; DavMapInterface *iface; };
     extern char lbl_80558C18;
     extern char lbl_80558C1C;
-    extern void fn_801345D8(void *, s32, const char *, ...);
+    extern void boundedSprintf(void *, s32, const char *, ...);
     extern int stricmp(const char *, const char *);
     register const char *strings;
     register s32 *entry;
@@ -492,7 +492,7 @@ extern "C" void fn_80018030(void *arg0, s32 arg1) {
         } else {
             char carKey[0x20];
             char *resultName;
-            fn_801345D8(carKey, 0x20, &lbl_80558C1C, i + 1);
+            boundedSprintf(carKey, 0x20, &lbl_80558C1C, i + 1);
             resultName = nameIface->get(carKey, carTypeName);
             if (stricmp(resultName, &lbl_80558C18) != 0) {
                 entry[10] = *(s32 *)((char *)findRecordByName(resultName, 0) + 4);

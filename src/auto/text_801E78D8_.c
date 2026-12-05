@@ -1425,7 +1425,7 @@ extern int strcmp(const char *, const char *);
 extern char *strstr(const char *, const char *);
 extern float PSVECMag(float *);
 extern void PSVECCrossProduct(float *, float *, float *);
-extern void fn_801345D8(void *, long, const char *, ...);
+extern void boundedSprintf(void *, long, const char *, ...);
 extern char lbl_803338C0[];
 extern char lbl_8055AF2C[];
 extern char lbl_8055AF34[];
@@ -1493,7 +1493,7 @@ void fn_801E96D8(long arg0) {
                 sp60 = ((float *)&sp28)[1];
                 sp5C = fn_801DCF48(0, ((float *)&sp28)[0], ((float *)&sp28)[1]);
                 do {
-                    fn_801345D8(sp48, 16, lbl_8055AF58, var_r18);
+                    boundedSprintf(sp48, 16, lbl_8055AF58, var_r18);
                     var_r25 = 1;
                     if (((long (*)(void *, void *))(*(void ***)var_r22)[3])(var_r22, sp48) != 0) {
                         temp_ret_2 = ((long (*)(void *, void *))(*(void ***)var_r22)[15])(var_r22, sp48);

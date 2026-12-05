@@ -86,7 +86,7 @@ extern char lbl_80330AEC[];
 /* Label-key table for the Crush-mode results overlay: HUD text nodes and
    info panels are looked up by the scene manager using offsets into this. */
 extern char lbl_803306D0[];
-extern void fn_801345D8(void *, s32, const char *, ...);
+extern void boundedSprintf(void *, s32, const char *, ...);
 extern void Abend_Panic(const char *, ...);
 extern void fn_8001B450(s32);
 typedef struct { f32 first; f32 second; } FloatPair8016A6B0;
@@ -349,7 +349,7 @@ typedef struct CrushRoundState8016B964 {
             left = timeBonus - counted;
         }
     }
-    ((void (*)(void *, s32, const void *, ...))fn_801345D8)(round->countText, 0x14, &lbl_8055A208, counted);
+    ((void (*)(void *, s32, const void *, ...))boundedSprintf)(round->countText, 0x14, &lbl_8055A208, counted);
     if ((s8)lbl_8055E374 == 0) {
         fn_801312EC(lbl_8043036C, lbl_803306D0);
         lbl_8055E374 = 1;
@@ -698,7 +698,7 @@ extern "C" void fn_8016C328(void *arg0) {
     } else {
         fn_8016CE94((u8 *)arg0 + 8, 120.0f);
     }
-    fn_801345D8(buf, 0x1E, base + 0x5C);
+    boundedSprintf(buf, 0x1E, base + 0x5C);
     obj = (void *)operatorNew(0x10, base + 0x6C);
     if (obj) {
         obj = fn_8016CD68(obj, fn_8016CDF8(arg0, cfg), (s32)(base + 0x80));
@@ -724,7 +724,7 @@ get:
             return;
         }
         *(s32 *)((u8 *)arg0 + 0x3C) = *(s32 *)((u8 *)arg0 + 0x3C) + 1;
-        fn_801345D8(buf, 0x1E, base + 0xD8, *(s32 *)((u8 *)arg0 + 0x3C));
+        boundedSprintf(buf, 0x1E, base + 0xD8, *(s32 *)((u8 *)arg0 + 0x3C));
     }
     *(s32 *)((u8 *)arg0 + 0x3C) = fn_8016C760(*(void **)((u8 *)arg0 + 0x18));
     *(s32 *)((u8 *)arg0 + 0x38) = ((s32 (*)(void *))countAvailableRingSets)(arg0);
@@ -783,7 +783,7 @@ void *fn_8016C598(void *container, int entryCount, int allocTag) {
 extern "C" void *fn_8000AC38(void);
 extern "C" void *getDifficultySettingString(const char *);
 extern "C" void *fn_80131810(void);
-extern "C" void fn_801345D8(void *, s32, const char *, ...);
+extern "C" void boundedSprintf(void *, s32, const char *, ...);
 extern "C" int strcmp(const char *, const char *);
 extern "C" char *strstr(const char *, const char *);
 extern "C" char lbl_803307C8[];
@@ -824,7 +824,7 @@ extern "C" s32 countAvailableRingSets(void) {
             for (;;) {
                 s32 entryIndex;
                 found = 0;
-                fn_801345D8(setPrefix, 0x1E, lbl_8055A218, ringSetCount);
+                boundedSprintf(setPrefix, 0x1E, lbl_8055A218, ringSetCount);
                 for (entryIndex = 0; sourceList->at(entryIndex) != 0; entryIndex++) {
                     if (strcmp(((Entry *)sourceList->at(entryIndex))->name(), lbl_803307D8) == 0 &&
                         strstr(((Entry *)sourceList->at(entryIndex))->search(lbl_8055A220), setPrefix) != 0) {
@@ -1041,10 +1041,10 @@ extern "C" s32 fn_8016CDF8(void *unused, void *namedObject) {
     };
     char nameBuffer[0x1E];
     s32 nameCount = 0;
-    fn_801345D8(nameBuffer, 0x1E, lbl_8033072C);
+    boundedSprintf(nameBuffer, 0x1E, lbl_8033072C);
     while (((Obj *)namedObject)->v1(nameBuffer) != 0) {
         nameCount++;
-        fn_801345D8(nameBuffer, 0x1E, lbl_803308A0, nameCount);
+        boundedSprintf(nameBuffer, 0x1E, lbl_803308A0, nameCount);
     }
     return nameCount;
 }
@@ -1254,13 +1254,13 @@ void fn_8016D278(void *list) {
         difficulty = RCM_DIFFICULTY(master);
         switch (difficulty) {
         case 0:
-            fn_801345D8(setName, 0x1E, SET_FMT_5, RCM_SET_INDEX(master));
+            boundedSprintf(setName, 0x1E, SET_FMT_5, RCM_SET_INDEX(master));
             break;
         case 1:
-            fn_801345D8(setName, 0x1E, SET_FMT_10, RCM_SET_INDEX(master));
+            boundedSprintf(setName, 0x1E, SET_FMT_10, RCM_SET_INDEX(master));
             break;
         case 2:
-            fn_801345D8(setName, 0x1E, SET_FMT_15, RCM_SET_INDEX(master));
+            boundedSprintf(setName, 0x1E, SET_FMT_15, RCM_SET_INDEX(master));
             break;
         default:
             Abend_Panic(SET_BAD_DIFFICULTY);
@@ -1276,13 +1276,13 @@ void fn_8016D278(void *list) {
         difficulty = RCM_DIFFICULTY(master);
         switch (difficulty) {
         case 0:
-            fn_801345D8(markerName, 0x1E, SET_FMT_5, RCM_SET_INDEX(master));
+            boundedSprintf(markerName, 0x1E, SET_FMT_5, RCM_SET_INDEX(master));
             break;
         case 1:
-            fn_801345D8(markerName, 0x1E, SET_FMT_10, RCM_SET_INDEX(master));
+            boundedSprintf(markerName, 0x1E, SET_FMT_10, RCM_SET_INDEX(master));
             break;
         case 2:
-            fn_801345D8(markerName, 0x1E, SET_FMT_15, RCM_SET_INDEX(master));
+            boundedSprintf(markerName, 0x1E, SET_FMT_15, RCM_SET_INDEX(master));
             break;
         default:
             Abend_Panic(SET_BAD_DIFFICULTY);
@@ -1623,13 +1623,13 @@ void refreshRingSetMapMarker(void *controller)
     difficulty = *(s32 *)((u8 *)ctrl + 0x44);
     switch (difficulty) {
     case 0:
-        fn_801345D8(labelText, 0x1E, strings + 0x264, *(s32 *)((u8 *)ctrl + 0x2C));
+        boundedSprintf(labelText, 0x1E, strings + 0x264, *(s32 *)((u8 *)ctrl + 0x2C));
         break;
     case 1:
-        fn_801345D8(labelText, 0x1E, strings + 0x270, *(s32 *)((u8 *)ctrl + 0x2C));
+        boundedSprintf(labelText, 0x1E, strings + 0x270, *(s32 *)((u8 *)ctrl + 0x2C));
         break;
     case 2:
-        fn_801345D8(labelText, 0x1E, strings + 0x27C, *(s32 *)((u8 *)ctrl + 0x2C));
+        boundedSprintf(labelText, 0x1E, strings + 0x27C, *(s32 *)((u8 *)ctrl + 0x2C));
         break;
     default:
         Abend_Panic(strings + 0x288);
@@ -1675,13 +1675,13 @@ void fn_8016DFB8(void *object) {
     char *formatBase = lbl_803306D0;
     switch (*(s32 *)((u8 *)object + 0x44)) {
     case 0:
-        fn_801345D8(textBuffer, 0x1E, formatBase + 0x264, *(s32 *)((u8 *)object + 0x2C));
+        boundedSprintf(textBuffer, 0x1E, formatBase + 0x264, *(s32 *)((u8 *)object + 0x2C));
         break;
     case 1:
-        fn_801345D8(textBuffer, 0x1E, formatBase + 0x270, *(s32 *)((u8 *)object + 0x2C));
+        boundedSprintf(textBuffer, 0x1E, formatBase + 0x270, *(s32 *)((u8 *)object + 0x2C));
         break;
     case 2:
-        fn_801345D8(textBuffer, 0x1E, formatBase + 0x27C, *(s32 *)((u8 *)object + 0x2C));
+        boundedSprintf(textBuffer, 0x1E, formatBase + 0x27C, *(s32 *)((u8 *)object + 0x2C));
         break;
     default:
         Abend_Panic(formatBase + 0x288);
@@ -1761,13 +1761,13 @@ void resetChallengeSetEntry(void *set, s32 setIndex) {
     s32 state = *(s32 *)((u8 *)set + 0x44);
     switch (state) {
     case 0:
-        fn_801345D8(label, 0x1e, labelTable + 0x264, *(s32 *)((u8 *)set + 0x2c));
+        boundedSprintf(label, 0x1e, labelTable + 0x264, *(s32 *)((u8 *)set + 0x2c));
         break;
     case 1:
-        fn_801345D8(label, 0x1e, labelTable + 0x270, *(s32 *)((u8 *)set + 0x2c));
+        boundedSprintf(label, 0x1e, labelTable + 0x270, *(s32 *)((u8 *)set + 0x2c));
         break;
     case 2:
-        fn_801345D8(label, 0x1e, labelTable + 0x27c, *(s32 *)((u8 *)set + 0x2c));
+        boundedSprintf(label, 0x1e, labelTable + 0x27c, *(s32 *)((u8 *)set + 0x2c));
         break;
     default:
         Abend_Panic(labelTable + 0x288);
@@ -2801,7 +2801,7 @@ float nx;
 void *manager;
 manager = *(void **)((char *)fn_8000AC38() + 0x20);
 if (manager != 0) {
-fn_801345D8(s.sp60, 0x10, lbl_80330DF4, arg2);
+boundedSprintf(s.sp60, 0x10, lbl_80330DF4, arg2);
 obj = ((Mgr *)manager)->make(s.sp60);
 if (obj != 0) {
 p = (float *)s.pts;
@@ -2811,7 +2811,7 @@ s.f3C = lbl_80561980;
 s.f30 = lbl_80561980;
 s.f34 = lbl_80561980;
 do {
-fn_801345D8(s.sp40, 0x10, lbl_8055A270, i);
+boundedSprintf(s.sp40, 0x10, lbl_8055A270, i);
 {
 unsigned long long xy = ((Obj *)obj)->get2(s.sp40);
 ((unsigned int *)s.ret)[0] = (unsigned int)(xy >> 32);
@@ -3443,15 +3443,15 @@ void fn_80170E98(void *source, void *buffer, s32 bufferSize) {
 
     switch (kind) {
     case 0:
-        ((void (*)(void *, s32, const char *, ...))fn_801345D8)(
+        ((void (*)(void *, s32, const char *, ...))boundedSprintf)(
             buffer, bufferSize, messages + 0x264, *(s32 *)((u8 *)source + 0x2c));
         break;
     case 1:
-        ((void (*)(void *, s32, const char *, ...))fn_801345D8)(
+        ((void (*)(void *, s32, const char *, ...))boundedSprintf)(
             buffer, bufferSize, messages + 0x270, *(s32 *)((u8 *)source + 0x2c));
         break;
     case 2:
-        ((void (*)(void *, s32, const char *, ...))fn_801345D8)(
+        ((void (*)(void *, s32, const char *, ...))boundedSprintf)(
             buffer, bufferSize, messages + 0x27c, *(s32 *)((u8 *)source + 0x2c));
         break;
     default:

@@ -140,7 +140,7 @@ extern "C" void fn_801561E8(u8 *path) {
 extern "C" u8 lbl_8032E238[];
 extern "C" char lbl_8032E248[];
 extern "C" char lbl_80559FC0;
-extern "C" s32 fn_801345D8(s32, s32, const char *, ...);
+extern "C" s32 boundedSprintf(s32, s32, const char *, ...);
 extern "C" s32* fn_801E87A8();
 extern "C" void* fn_8001285C(s32);
 #pragma dont_inline fn_8015621C
@@ -166,7 +166,7 @@ s32 fn_80156248(void *outBuffer, s32 bufferSize) {
     };
     Obj *textManager = (Obj *)fn_8015621C();
     char *lineBaseName = textManager->m4((const char *)lbl_8032E238, (const char *)&lbl_80559FC0);
-    fn_801345D8((s32)outBuffer, bufferSize, lbl_8032E248, lineBaseName);
+    boundedSprintf((s32)outBuffer, bufferSize, lbl_8032E248, lineBaseName);
     return (s32)outBuffer;
 }
 #pragma dont_inline off
@@ -174,7 +174,7 @@ s32 fn_80156248(void *outBuffer, s32 bufferSize) {
 
 extern "C" u8 *fn_801E879C(void);
 extern "C" void fn_801561E8(u8 *);
-extern "C" s32 fn_801345D8(s32, s32, const char *, ...);
+extern "C" s32 boundedSprintf(s32, s32, const char *, ...);
 extern "C" char lbl_8032E254[];
 extern "C" char lbl_80559FC0;
 extern "C" char lbl_80559FC4;
@@ -209,14 +209,14 @@ done:
             infix = (const char *)&lbl_80559FC4;
         else
             infix = (const char *)&lbl_80559FC0;
-        fn_801345D8((s32)out, arg1, lbl_8032E254, name, infix, buffer);
+        boundedSprintf((s32)out, arg1, lbl_8032E254, name, infix, buffer);
     } else {
         const char *text;
         if ((s8)*name != 0)
             text = (const char *)name;
         else
             text = (const char *)buffer;
-        fn_801345D8((s32)out, arg1, (const char *)&lbl_80559FC8, text);
+        boundedSprintf((s32)out, arg1, (const char *)&lbl_80559FC8, text);
     }
     return (s32)out;
 }
@@ -351,7 +351,7 @@ extern "C" void fn_801564B0(void) {
             line = 1;
             suffix = (const char *)&lbl_80559FE8;
             for (;; ++line) {
-                fn_801345D8((s32)input, 0x10, (const char *)&lbl_80559FE0, format, line);
+                boundedSprintf((s32)input, 0x10, (const char *)&lbl_80559FE0, format, line);
                 char *result = reader->read(input, 0);
                 if (result == 0)
                     break;

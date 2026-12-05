@@ -121,7 +121,7 @@ class Receiver802A194C { public: virtual void v0(); virtual void v1(); virtual v
 class Item802A194C { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual unsigned int getType(); };
 extern "C" char lbl_8055CB70;
 extern "C" void *fn_802AE414(void *);
-extern "C" void fn_801345D8(void *, s32, const char *, s32);
+extern "C" void boundedSprintf(void *, s32, const char *, s32);
 extern "C" void *createTerrainTrailHandler(void *);
 extern "C" void *operatorNew(u32, void *);
 extern "C" void *fn_802A1DF4(void *, DummyReceiver_802A3314 *);
@@ -161,7 +161,7 @@ extern "C" void fn_802A1590(void) {
     slot = lbl_804BCF88;
     slotIndex = 0;
 loop:
-    ((void (*)(void *, s32, const char *, ...))fn_801345D8)(terrainName, 0x20, lbl_80349928, slotIndex);
+    ((void (*)(void *, s32, const char *, ...))boundedSprintf)(terrainName, 0x20, lbl_80349928, slotIndex);
     {
         void *obj = fn_802AE414(terrainName);
         if (obj != 0)

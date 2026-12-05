@@ -40,7 +40,7 @@ extern char lbl_8034A078[];
 extern char lbl_8034A0B4[], lbl_8034A0C4[];
 extern int lbl_8055F998, lbl_8055F99C;
 extern void fn_8002F53C(void *, void *, void *, int, int);
-extern void fn_801345D8(char *, int, char *, ...);
+extern void boundedSprintf(char *, int, char *, ...);
 extern void Abend_Panic(char *, ...);
 extern int fn_802CAF8C(void);
 extern void *memset(void *, int, int);
@@ -334,7 +334,7 @@ void fn_802B0B20(void *arg0, void *arg1) {
                 int id;
                 char *row;
                 float f0, f1, f2, f3;
-                fn_801345D8(buf, 0x10, lbl_8055CDA8, idx);
+                boundedSprintf(buf, 0x10, lbl_8055CDA8, idx);
                 if (((void *(*)(void *, char *))((void **)*(void ***)arg0)[23])(arg0, buf) == 0)
                     break;
                 mat = ((void *(*)(void *, char *))((void **)*(void ***)arg0)[23])(arg0, buf);
@@ -363,7 +363,7 @@ void fn_802B0B20(void *arg0, void *arg1) {
                     float *pa = &f1;
                     float *pb = &f3;
                     while (1) {
-                        fn_801345D8(tbuf, 0x10, lbl_8055CD90, t);
+                        boundedSprintf(tbuf, 0x10, lbl_8055CD90, t);
                         if (((int (*)(void *, char *))((void **)*(void ***)gr)[3])(gr, tbuf) == 0)
                             break;
                         {

@@ -54,7 +54,7 @@ void fn_80294970(void)
   extern int getNoteTrack(int);
   extern int fn_802CAC28(void *, int);
   extern void *fn_801E1F44();
-  extern void fn_801345D8(char *, int, const char *, int);
+  extern void boundedSprintf(char *, int, const char *, int);
   extern void fn_80295CC4(void *self, int a, int b, Vec80295 *input, int unused, float *pos, float size);
   int i;
   int j;
@@ -111,7 +111,7 @@ void fn_80294970(void)
       for (j = 0; (j + 1) < (8 + 1); j++)
       {
         fn_80295CC4(truck, truck_id, (int) name, &c_acc, 0, (float *) (&p_acc), lbl_80564528);
-        fn_801345D8(name, 0x40, base + 0x58, j + 1);
+        boundedSprintf(name, 0x40, base + 0x58, j + 1);
       }
 
       truck += 0x184;

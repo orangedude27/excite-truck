@@ -72,7 +72,7 @@ extern "C" void fn_80128668(void *);
 extern "C" void *operatorNew(int, const char *);
 extern "C" void *fn_802077A4(const char *, int, void *, void *);
 extern "C" void *fn_802076A0(const char *, int, void *, int);
-extern "C" int fn_801345D8(char *, int, const char *, ...);
+extern "C" int boundedSprintf(char *, int, const char *, ...);
 extern "C" void *fn_80016544(s32);
 extern "C" void *memset(void *, int, unsigned int);
 extern const char lbl_8033C7A0[];
@@ -125,7 +125,7 @@ void *fn_8020DE74(void *arg0) {
     i = 0;
     offset = 0;
     do {
-        fn_801345D8(name, 0x20, labels + 0x2c, i + 1);
+        boundedSprintf(name, 0x20, labels + 0x2c, i + 1);
         slot = (void **)((u8 *)obj + offset);
         child = fn_802077A4(name, 5, left, right);
         slot[4] = child;

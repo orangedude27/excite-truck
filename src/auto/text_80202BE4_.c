@@ -717,7 +717,7 @@ void fn_80203B20(s32 arg0, s32 arg1, s32 arg2)
 }
 #pragma pop
 extern s32 fn_8012C33C(char *);
-extern void fn_801345D8(char *, s32, const char *, ...);
+extern void boundedSprintf(char *, s32, const char *, ...);
 extern s32 RegisterTextureByName(const char *, s32);
 extern s32 fn_802CAE98(s32, const char *);
 extern s32 TextureSlot_setModes(s32, s32, s32);
@@ -747,7 +747,7 @@ void fn_80203C50(unsigned int arg0)
   lbl_8055ED0C = fn_802CAC28(base + 0x24, 0);
   for (i = 0; i < 0x5A; i++)
   {
-    fn_801345D8(name, 0x20, base + 0x30, i);
+    boundedSprintf(name, 0x20, base + 0x30, i);
     if (fn_8012C33C(name) != 0)
     {
       resource = fn_802CAC28(name, 0);

@@ -703,7 +703,7 @@ extern "C" s32 fn_8001E974(s32 object, s32 deleteFlag) {
 extern "C" void* fn_801EA9A0(s32);
 extern "C" f32 fn_801E7E18(void);
 extern "C" void* fn_801E7E3C(void);
-extern "C" void fn_801345D8(char*, s32, const char*, ...);
+extern "C" void boundedSprintf(char*, s32, const char*, ...);
 extern "C" s32 fn_80147ABC(s32, s32, const char*, f64, ...);
 extern "C" u32 lbl_802ED840[];
 extern "C" char lbl_80558D14[];
@@ -752,7 +752,7 @@ extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
             do {
                 const char* suffix = lbl_80558D24;
                 if (row == 0) suffix = lbl_80558D1C;
-                fn_801345D8(work.text, 0x20, lbl_80558D14, suffix, col);
+                boundedSprintf(work.text, 0x20, lbl_80558D14, suffix, col);
                 *out = ((s32 (**)(void*, char*))(*(void***)widget))[3](widget, work.text);
                 col++;
                 out++;
@@ -777,7 +777,7 @@ extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
                 { char c = *text++; *dst++ = c;
                   if ((s8)c != 0) goto count_a; }
             end_a: ;
-                fn_801345D8(work.temp, 0x1E, base + 0x28C, record[1]);
+                boundedSprintf(work.temp, 0x1E, base + 0x28C, record[1]);
                 text = getLocalizedText(work.temp);
                 dst = work.nameB;
                 left = 0x20;

@@ -2864,7 +2864,7 @@ s32 fn_80164634(void *hud) {
 
 extern void *fn_80131810(void *);
 extern void releaseValueFile(void *);
-extern void fn_801345D8(char *, s32, const char *, s32);
+extern void boundedSprintf(char *, s32, const char *, s32);
 extern s32 fn_80146C2C(s32, s32);
 extern char tutorialCmdValueFileName[];
 extern const char lbl_8055A110, lbl_8055A118;
@@ -2923,7 +2923,7 @@ struct TutorialValueEntry {
     do {
         descCount++;
         /* name = "desc<count>" */
-        ((void (*)(char *, s32, const char *, ...))fn_801345D8)(paramName, 0x10, (const char *)&lbl_8055A110, descCount);
+        ((void (*)(char *, s32, const char *, ...))boundedSprintf)(paramName, 0x10, (const char *)&lbl_8055A110, descCount);
     } while (((TutorialParamNameList *)self->list)->hasName(paramName) != 0);
 
     i = 0;
@@ -2931,10 +2931,10 @@ struct TutorialValueEntry {
         s32 index = i + 1;
         entry = &((TutorialValueEntry *)self->entries)[self->entryCount++];
         /* name = "desc<index>": the entry's description object */
-        ((void (*)(char *, s32, const char *, ...))fn_801345D8)(paramName, 0x10, (const char *)&lbl_8055A110, index);
+        ((void (*)(char *, s32, const char *, ...))boundedSprintf)(paramName, 0x10, (const char *)&lbl_8055A110, index);
         entry->object = ((TutorialParamNameList *)self->list)->getValue(paramName);
         /* name = "lyt<index>": the name of the value table entry, if any */
-        ((void (*)(char *, s32, const char *, ...))fn_801345D8)(paramName, 0x10, (const char *)&lbl_8055A118, index);
+        ((void (*)(char *, s32, const char *, ...))boundedSprintf)(paramName, 0x10, (const char *)&lbl_8055A118, index);
         entry->value = 0;
         if (((TutorialParamNameList *)self->list)->hasName(paramName) != 0) {
             void *value = ((TutorialParamNameList *)self->list)->getValue(paramName);
@@ -3079,7 +3079,7 @@ s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
   *((float *) (((char *) scalePtr) + 0x14)) = lbl_80561848;
   if ((*((void **) (((char *) self) + 4))) != 0)
   {
-    ((void (*)(char *, s32, const char *, ...)) fn_801345D8)(place, 0x10, lbl_8032FB9C, arg2);
+    ((void (*)(char *, s32, const char *, ...)) boundedSprintf)(place, 0x10, lbl_8032FB9C, arg2);
     obj2 = ((struct ObjInner_648 *) (*((void **) (((char *) self) + 4))))->i21(place);
     if (obj2 != 0)
     {
@@ -3091,7 +3091,7 @@ s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
       i = 0;
       do
       {
-        ((void (*)(char *, s32, const char *, ...)) fn_801345D8)(bound, 0x10, (char *) (&lbl_8055A120), i);
+        ((void (*)(char *, s32, const char *, ...)) boundedSprintf)(bound, 0x10, (char *) (&lbl_8055A120), i);
         ret = ((struct Obj2_648 *) obj2)->o13(bound);
         p->x = ret.x;
         p->y = ret.y;
@@ -3488,7 +3488,7 @@ extern "C" s32 fn_8016524C(void *a){
    s32 i=1; s32 flag; s32 off=4;
    for(;i<=*(s32*)(lbl_8042FDEC+4);off+=4,i++){
     R*src;
-    ((void(*)(char*,s32,const char*,...))fn_801345D8)(b,10,&lbl_8055A148,i);
+    ((void(*)(char*,s32,const char*,...))boundedSprintf)(b,10,&lbl_8055A148,i);
     src=(R*)((M*)lbl_8055E2E0)->f1(b);
     if(src!=0){
      f32 dy,dx; c0=*src;

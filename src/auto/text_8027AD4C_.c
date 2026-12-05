@@ -1426,7 +1426,7 @@ long fn_8027C850(void *arg0) {
    (the challenge-path handler fn_8027CB20 behaves the same). */
 long fn_8027C8B0(void) { return 1; }
 
-extern void fn_801345D8(void *, int, const char *, ...);
+extern void boundedSprintf(void *, int, const char *, ...);
 #pragma cplusplus on
 /* Write a contest's event-goal status text into outText (at most maxLen bytes):
  * the all-goals-cleared string when its path is complete, the previous-bracket
@@ -1474,7 +1474,7 @@ clear_second:
     }
 
     formatter = *(Fn8027C8B8Formatter **)((char *)object + 8);
-    fn_801345D8(formatBuffer, 0x64, eventGoalBase + 0x160,
+    boundedSprintf(formatBuffer, 0x64, eventGoalBase + 0x160,
                 formatter->format(eventGoalBase + 0xF0));
     source = getLocalizedText(formatBuffer);
     dest = (char *)outText;

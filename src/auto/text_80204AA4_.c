@@ -51,19 +51,17 @@ int fn_80204B2C(const char *name) {
         const char *propertyKey;
     } TypeDesc;
     const TypeDesc *entry;
-    unsigned int index;
+    int index;
     index = 0;
     entry = (const TypeDesc *)sTypeEntries;
     while (3 > index) {
         if (stricmp(name, entry->name) == 0) {
             return index;
         }
-        entry++;
         index++;
-        entry--;
         entry++;
     }
-    Abend_Panic(lbl_8033BBA0, name);
+    fn_802E317C(lbl_8033BBA0, name);
     return 0;
 }
 #pragma dont_inline reset
@@ -171,7 +169,7 @@ extern double atof(const char *);
 __declspec(section ".sdata") extern const char sDifficultyKeyFormat[];
 extern const char sDifficultyNotFoundMsg[];
 #pragma cplusplus on
-extern "C" int fn_801345D8(void *, int, const char *, ...);
+extern "C" int boundedSprintf(void *, int, const char *, ...);
 extern "C" double atof(const char *);
 extern "C" void Abend_Panic(const char *, ...);
 #pragma push
@@ -206,7 +204,7 @@ extern "C" void Abend_Panic(const char *, ...);
     int foundString;
     info = (DifficultyInfo *)sDifficultyInfo;
     if (info->contestName != 0) {
-        fn_801345D8(key, 0x64, sDifficultyKeyFormat, info->contestName, name);
+        boundedSprintf(key, 0x64, sDifficultyKeyFormat, info->contestName, name);
         if (info->stageSet != 0 && info->stageSet->has(key)) {
             foundString = info->stageSet->get(key);
         } else if (info->sceneSet->has(key)) {
@@ -263,7 +261,7 @@ extern "C" void Abend_Panic(const char *, ...);
     int found;
     info = (DifficultyInfo *)sDifficultyInfo;
     if (info->contestName != 0) {
-        fn_801345D8(key, 0x64, sDifficultyKeyFormat, info->contestName, settingName);
+        boundedSprintf(key, 0x64, sDifficultyKeyFormat, info->contestName, settingName);
         if (info->stageSet != 0 && info->stageSet->has(key)) {
             found = info->stageSet->get(key);
         } else if (info->sceneSet->has(key)) {
@@ -326,7 +324,7 @@ __declspec(section ".sdata") extern const char lbl_8055B4B8[];
     info = (DifficultyInfo *)DIFFICULTY_INFO;
     setting = 0;
     if (info->contestName != 0) {
-        fn_801345D8(key, 0x64, KEY_FORMAT, info->contestName, settingName);
+        boundedSprintf(key, 0x64, KEY_FORMAT, info->contestName, settingName);
         if (info->stageSet != 0) {
             if (info->stageSet->has(key)) {
                 text = info->stageSet->get(key);
@@ -462,7 +460,7 @@ extern "C" int getDifficultyProperty(const char *propName, int typeIndex, int st
     contest = lookup.contest;
     if (contest != 0) {
         /* "<contest>_<propName>": the contest-specific spelling of the property. */
-        ((StringFormat)fn_801345D8)(keyBuf, KEY_BUF_SIZE, STAGE_KEY_FORMAT, contest, propName);
+        ((StringFormat)boundedSprintf)(keyBuf, KEY_BUF_SIZE, STAGE_KEY_FORMAT, contest, propName);
         propSet = lookup.stage;
         if (propSet != 0 && ((PropertySet *)propSet)->has(keyBuf) != 0) {
             propSet = lookup.stage;
@@ -591,7 +589,7 @@ inline DiffLookup802054EC::DiffLookup802054EC(int type, int stageIndex) {
     void *contestName = lookup.contest;
     int isYes;
     if (contestName != 0) {
-        ((int (*)(void *, int, const char *, ...))fn_801345D8)(keyBuf, KEY_BUF_SIZE, STAGE_KEY_FORMAT, contestName, propName);
+        ((int (*)(void *, int, const char *, ...))boundedSprintf)(keyBuf, KEY_BUF_SIZE, STAGE_KEY_FORMAT, contestName, propName);
         value = lookup.Find(keyBuf);
     }
     if (value == 0) {

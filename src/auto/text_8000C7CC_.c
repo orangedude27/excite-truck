@@ -16,7 +16,7 @@ extern void fn_80230B5C(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(f32, f32, f32);
 extern void fn_800109E4(s32, f32, f32, f32, f32);
-extern void fn_801345D8(void *, s32, const char *, ...);
+extern void boundedSprintf(void *, s32, const char *, ...);
 extern void fn_80147230(void *, const char *, ...);
 extern void fn_801473F8(void *, const char *, ...);
 extern void fn_80147940(void *, void *, const char *, s32, ...);
@@ -296,8 +296,8 @@ extern "C" void fn_8000D1DC(void) {
         baseVal = lbl_80560218;
         do {
             if (fn_8000C7F4(i) != 0) {
-                fn_801345D8(name0, 0x20, (const char *)base + 0x94, i);
-                fn_801345D8(name1, 0x20, lbl_80558A74, i);
+                boundedSprintf(name0, 0x20, (const char *)base + 0x94, i);
+                boundedSprintf(name1, 0x20, lbl_80558A74, i);
                 selected = (i == lbl_8055D400);
                 obj = ((Dummy *)lbl_8055D414)->get3(name1);
                 item.a = obj[0]; item.b = obj[1]; item.c = obj[2]; item.d = obj[3];
@@ -481,7 +481,7 @@ extern void fn_80230B5C(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(f32, f32, f32);
 extern void fn_800109E4(s32, f32, f32, f32, f32);
-extern void fn_801345D8(void *, s32, const char *, ...);
+extern void boundedSprintf(void *, s32, const char *, ...);
 extern void fn_80147230(void *, const char *, ...);
 extern void fn_801473F8(void *, const char *, ...);
 extern void fn_80147940(void *, void *, const char *, s32, ...);
@@ -529,8 +529,8 @@ i = 0;
 baseVal = lbl_80560218;
 do {
 addr = (int)lbl_802FC058;
-fn_801345D8(name0, 0x20, (char *)(addr + 0x94), i + 1);
-fn_801345D8(name1, 0x20, lbl_80558A74, i + 1);
+boundedSprintf(name0, 0x20, (char *)(addr + 0x94), i + 1);
+boundedSprintf(name1, 0x20, lbl_80558A74, i + 1);
 obj = ((Dummy *)lbl_8055D414)->get3(name1);
 selected = 0;
 item.a = obj[0]; item.b = obj[1]; item.c = obj[2]; item.d = obj[3];

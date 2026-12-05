@@ -410,7 +410,7 @@ extern "C" int fn_8027EE88(void) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 extern "C" void fn_8027EEE4(int arg0) {
-    extern void fn_801345D8(char *, int, const char *, ...);
+    extern void boundedSprintf(char *, int, const char *, ...);
     extern int getLocalizedText(int);
     extern int lbl_802FA85C[];
     extern int lbl_802FA898[];
@@ -442,7 +442,7 @@ extern "C" void fn_8027EEE4(int arg0) {
     register int hash1, hash2;
     volatile int *p;
 
-    fn_801345D8(frame.buffer, 0x64, lbl_803481D0, a);
+    boundedSprintf(frame.buffer, 0x64, lbl_803481D0, a);
     frame.objects[0][0] = zero;
     frame.objects[0][1] = 5;
     index = a - 1;
@@ -511,7 +511,7 @@ extern "C" void fn_8027EEE4(int arg0) {
 
 extern "C" void fn_8027F09C(int arg0) {
 #pragma use_lmw_stmw off
-    extern int fn_801345D8(char *, int, const char *, const char *, int);
+    extern int boundedSprintf(char *, int, const char *, const char *, int);
     extern int getLocalizedText(int);
     extern char lbl_802FA8AC[];
     extern char lbl_804B3018[];
@@ -530,7 +530,7 @@ extern "C" void fn_8027F09C(int arg0) {
     int a0, a2, a3, a4;
     int b0, b1, b2, b3, b4;
 
-    ((int (*)(char *, int, const char *, ...))fn_801345D8)(
+    ((int (*)(char *, int, const char *, ...))boundedSprintf)(
         local.buffer, 0x64, base + 0x3D8, arg0);
     local.args[5] = 0;
     local.args[6] = 5;
@@ -646,7 +646,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     typedef unsigned char (*GetByte0)(void *);
     typedef char *(*GetString0)(void *);
     typedef void (*Draw8)(void *, void *, int, int, int, int, int, int);
-    extern void fn_801345D8(char *, int, const char *, ...);
+    extern void boundedSprintf(char *, int, const char *, ...);
     extern int getLocalizedText(int);
     extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
     extern void *fn_8027ED70(void);
@@ -689,13 +689,13 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     int b0, b1, b2, b3, b4;
 
     if (arg1 != 0) {
-        fn_801345D8(frame.buf84, 0x64, strings + 0x46C,
+        boundedSprintf(frame.buf84, 0x64, strings + 0x46C,
                     ((GetName0)(*(void ***)arg0)[4])(arg0));
     } else if (arg0 != 0 && ((GetInt0)(*(void ***)arg0)[10])(arg0) != 0) {
-        fn_801345D8(frame.buf84, 0x64, strings + 0x488,
+        boundedSprintf(frame.buf84, 0x64, strings + 0x488,
                     ((GetName0)(*(void ***)arg0)[4])(arg0));
     } else {
-        fn_801345D8(frame.buf84, 0x64, strings + 0x4B0,
+        boundedSprintf(frame.buf84, 0x64, strings + 0x4B0,
                     ((GetName0)(*(void ***)arg0)[4])(arg0));
     }
     rr = fn_802168E4();
@@ -740,10 +740,10 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
       struct Raw64 *s = (struct Raw64 *)lbl_802FA8D8; *d = *s; }
 
     if (arg1 != 0)
-        fn_801345D8(frame.buf20, 0x64, strings + 0x4D8,
+        boundedSprintf(frame.buf20, 0x64, strings + 0x4D8,
                     ((GetName0)(*(void ***)arg1)[4])(arg1));
     else
-        fn_801345D8(frame.buf20, 0x64, strings + 0x4D8,
+        boundedSprintf(frame.buf20, 0x64, strings + 0x4D8,
                     ((GetName0)(*(void ***)arg0)[4])(arg0));
 
     mgr = fn_8027ED70();
@@ -1455,7 +1455,7 @@ extern "C" int fn_802808D0(void) {
     };
     extern int fn_80019714(void);
     extern int fn_80214D50(int);
-    extern void fn_801345D8();
+    extern void boundedSprintf();
     extern void fn_80236954(char *);
     extern char lbl_80348480[];
     char buffer[0x1E];
@@ -1472,7 +1472,7 @@ extern "C" int fn_802808D0(void) {
             }
         }
         if (active) {
-            ((void (*)(char *, int, const char *, ...))fn_801345D8)(
+            ((void (*)(char *, int, const char *, ...))boundedSprintf)(
                 buffer, 0x1E, lbl_80348480,
                 ((*(unsigned char *)((char *)lbl_8055F688 + 0x64) != 0)
                     ? 5
@@ -1825,7 +1825,7 @@ static inline int fn_80281138_find(void **items, int count, void *key) {
 }
 
 extern "C" FN81138_RET fn_80281138(void) {
-    extern int fn_801345D8(char *, int, const char *, const char *, int);
+    extern int boundedSprintf(char *, int, const char *, const char *, int);
     extern int fn_802368EC(void);
     extern void fn_80236954(char *);
     extern void *lbl_8055F694;
@@ -1843,7 +1843,7 @@ extern "C" FN81138_RET fn_80281138(void) {
         } else {
             index = fn_80281138_find(lbl_804B3048.items, lbl_804B3048.count, (void *)lbl_8055F688);
         }
-        ((void (*)(char *, int, const char *, ...))fn_801345D8)(
+        ((void (*)(char *, int, const char *, ...))boundedSprintf)(
             buffer1, 0x1E, lbl_8034848C, index + 1);
         fn_80236954(buffer1);
     }
@@ -1857,7 +1857,7 @@ extern "C" FN81138_RET fn_80281138(void) {
         } else {
             idx = fn_80281138_find(lbl_804B3048.items, lbl_804B3048.count, selected);
         }
-        ((void (*)(char *, int, const char *, ...))fn_801345D8)(
+        ((void (*)(char *, int, const char *, ...))boundedSprintf)(
             buffer2, 0x1E, lbl_8034849C, idx + 1);
         fn_80236954(buffer2);
     }
@@ -3019,7 +3019,7 @@ extern "C" char lbl_80348940[];
 extern "C" char lbl_8055C864[1];
 extern "C" unsigned int lbl_8055F688;
 extern "C" float lbl_80564200;
-extern "C" void fn_801345D8(char *, int, const char *, ...);
+extern "C" void boundedSprintf(char *, int, const char *, ...);
 extern "C" void fn_80236954(char *);
 extern "C" void fn_8027F204(char *);
 /* Per-frame update of the ring menu widget: refresh its centre, show flag and context, then fill the earned/total counter, highlighted item name and value readouts from the item list and message manager. */ extern "C" void updateRingMenuInfo(void *widget) {
@@ -3097,7 +3097,7 @@ extern "C" void fn_8027F204(char *);
                     if ((*(Widget **)(p + 0x60))->get(temp)->active() != 0)
                         active++;
                 }
-                fn_801345D8((char *)(p + 0x74), 10, lbl_8055C864, active, n);
+                boundedSprintf((char *)(p + 0x74), 10, lbl_8055C864, active, n);
             } else {
                 p[0x74] = 0;
             }
@@ -3252,7 +3252,7 @@ extern "C" void fn_802849E8(void *arg0) {
             active = 0;
             for (idx = 0; idx < n; idx++)
                 if (w->get(idx)->active() != 0) active++;
-            fn_801345D8((char *)(p + 0x74), 10, lbl_8055C864, active, n);
+            boundedSprintf((char *)(p + 0x74), 10, lbl_8055C864, active, n);
         } else {
             p[0x74] = 0;
         }
@@ -3301,7 +3301,7 @@ extern "C" void fn_802849E8(void *arg0) {
         }
         if (arg0 == lbl_8055F694) {
             char buf[0x1e];
-            fn_801345D8(buf, 0x1e, lbl_8034849C, 1);
+            boundedSprintf(buf, 0x1e, lbl_8034849C, 1);
             if (fn_8023695C(buf) == 2) {
                 lbl_8055F694 = 0;
                 fn_80236958(buf);
@@ -3520,7 +3520,7 @@ void fn_802857A8(void *arg0) {
                             i = -1;
                         found_0:;
                         }
-                        fn_801345D8(tmp0, 0x64, &lbl_8055C86C, base + 0xb00, i + 1);
+                        boundedSprintf(tmp0, 0x64, &lbl_8055C86C, base + 0xb00, i + 1);
                         fn_80236954(tmp0);
                         fn_8027F204(tmp0);
                     }
@@ -3542,7 +3542,7 @@ void fn_802857A8(void *arg0) {
                             i = -1;
                         found_1:;
                         }
-                        fn_801345D8(tmp1, 0x64, &lbl_8055C86C, base + 0xb10, i + 1);
+                        boundedSprintf(tmp1, 0x64, &lbl_8055C86C, base + 0xb10, i + 1);
                         fn_80236954(tmp1);
                         fn_8027F204(tmp1);
                     }
@@ -3570,7 +3570,7 @@ void fn_802857A8(void *arg0) {
                                 i = -1;
                             found_2:;
                             }
-                            fn_801345D8(tmp2, 0x64, &lbl_8055C86C, base + 0xb24, i + 1);
+                            boundedSprintf(tmp2, 0x64, &lbl_8055C86C, base + 0xb24, i + 1);
                             fn_80236954(tmp2);
                             fn_8027F204(tmp2);
                         } else {
@@ -3588,7 +3588,7 @@ void fn_802857A8(void *arg0) {
                                 i = -1;
                             found_3:;
                             }
-                            fn_801345D8(tmp3, 0x64, &lbl_8055C86C, base + 0xb30, i + 1);
+                            boundedSprintf(tmp3, 0x64, &lbl_8055C86C, base + 0xb30, i + 1);
                             fn_80236954(tmp3);
                             fn_8027F204(tmp3);
                         }
@@ -3628,7 +3628,7 @@ extern char lbl_8055C86C;
 /* Formats a message naming `name` and this entry's 1-based slot in the entry list, then posts it. */
 static inline void fn_80285CB8_post(void *entry, const char *name) {
     char text[0x64];
-    fn_801345D8(text, 0x64, &lbl_8055C86C, name,
+    boundedSprintf(text, 0x64, &lbl_8055C86C, name,
                 fn_80283814_find((void **)lbl_804B30D8[0], entry, lbl_804B30D8[1]) + 1);
     fn_80236954(text);
     fn_8027F204(text);

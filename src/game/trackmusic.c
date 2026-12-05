@@ -36,7 +36,7 @@ extern int stricmp(const char *, const char *);
 // (fn_8020F950 fills it from the dash's scanned music table), m_capacity is how
 // many of them fit in the buffer.
 extern struct TrackMusicList { char **m_entries; long m_count; long m_capacity; } gTrackMusicPathList;
-extern void fn_801345D8(void *, ...);
+extern void boundedSprintf(void *, ...);
 extern long gMp3PathFormat;
 extern signed char gTrackMusicSongLoaded0;
 extern signed char gTrackMusicSongLoaded1;
@@ -79,13 +79,13 @@ long fn_8020F3B4(void) { return -1; }
 #pragma scheduling invalid_target
 int formatMp3Path(int songName, int buffer, int bufferSize) {
     /* Build a "<songName>.mp3" streaming path into the caller's buffer and return the buffer. */
-    fn_801345D8((void *)buffer, bufferSize, (void *)&gMp3PathFormat, songName);
+    boundedSprintf((void *)buffer, bufferSize, (void *)&gMp3PathFormat, songName);
     return buffer;
 }
 extern long gSngPathFormat;
 /* Build a "<songName>.sng" track-music path into the caller's buffer and return the buffer. */ int buildSngSongPath(int songName, int buffer, int bufferSize) {
     /* Format a track-music song path ("%s.sng") into the destination buffer and return it. */
-    fn_801345D8((void *)buffer, bufferSize, (void *)&gSngPathFormat, songName);
+    boundedSprintf((void *)buffer, bufferSize, (void *)&gSngPathFormat, songName);
     return buffer;
 }
 
@@ -1248,7 +1248,7 @@ extern void Sound_start(void);
     fn_80206454();
     Sound_start();
 }
-extern void fn_801345D8(void *, ...);
+extern void boundedSprintf(void *, ...);
 extern long gMp3PathFormat;
 extern signed char gTrackMusicSongLoaded0;
 extern signed char gTrackMusicSongLoaded1;

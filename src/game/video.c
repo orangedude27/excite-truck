@@ -12,7 +12,7 @@ extern void *operatorNewArray(u32, void *);
 extern void *fn_802E0C04(u32);
 extern void fn_802E0D44(u32);
 extern u8 lbl_8055D150, lbl_8055D158, lbl_8055D160;
-extern int fn_801345D8(void *, int, const char *, ...);
+extern int boundedSprintf(void *, int, const char *, ...);
 extern char *fn_80029004(char *, int);
 extern void VideoObject_OpenMovie(void *);
 extern char lbl_8034CBC4[];
@@ -1066,7 +1066,7 @@ s32 fn_802E11A4(const char *name, u8 mode) {
     object = (struct BinkMovieInfo *)fn_802E0BA4();
     object->binkHandle = 0;
     object->flags = mode;
-    fn_801345D8(object->name, NAME_CAPACITY, VIDEO_PATH_FMT, name);
+    boundedSprintf(object->name, NAME_CAPACITY, VIDEO_PATH_FMT, name);
     dot = fn_80029004(object->name, DOT_CHAR);
     if (dot != 0)
         *dot = 0;

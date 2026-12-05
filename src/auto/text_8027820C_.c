@@ -3,7 +3,7 @@ extern int lbl_8055F5C4;
 void *fn_802678E4(int);
 extern float lbl_805640A0, lbl_805640A4, lbl_805640A8, lbl_805640AC;
 extern void fn_8026E22C(float *, void *, void *, float);
-extern void fn_801345D8(char *, int, const char *, ...);
+extern void boundedSprintf(char *, int, const char *, ...);
 extern void gxSetTileGrid(int, int, int);
 extern void fn_802D07E4(char *, int);
 extern void fn_80128670(int);
@@ -305,7 +305,7 @@ void fn_8027847C(void *arg0) {
             frame=lbl_8055E3C4-lbl_8055F5C0;
             if (frame>=0 && frame<=lbl_8055F5BC-lbl_8055F5C0 && lbl_8055F5C0<=lbl_8055F5BC && frame%2==0) {
                 Abend_Log(base+0xa8,frame);
-                fn_801345D8(buffer,256,base+0xd0,lbl_804A15D0,frame/2);
+                boundedSprintf(buffer,256,base+0xd0,lbl_804A15D0,frame/2);
                 gxSetTileGrid(2,2,1);
                 fn_802D07E4(buffer,1);
             }

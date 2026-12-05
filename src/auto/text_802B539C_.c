@@ -161,7 +161,7 @@ extern "C" void fn_802B0B20(void *, void *);
 extern "C" void fn_802B224C(void *);
 extern "C" void *fn_802B1138(const char *);
 extern "C" int fn_802B2C98(char *);
-extern "C" void fn_801345D8(char *, int, const char *, ...);
+extern "C" void boundedSprintf(char *, int, const char *, ...);
 extern "C" int fn_802B110C(int (*)(int), int);
 extern "C" int fn_802B2C34(void *, void *);
 extern "C" int fn_802C6DC4(void *, int, int, int);
@@ -205,7 +205,7 @@ __declspec(section ".sdata") extern const char lbl_8055CE20[];
     texEntry = (char *)outSet;
     texIndex = 0;
     do {
-        fn_801345D8(nameBuffer, 0x20, labelTable + 0x60, texIndex + 1);
+        boundedSprintf(nameBuffer, 0x20, labelTable + 0x60, texIndex + 1);
         texItem = manager->getNamed(nameBuffer, texParent);
         *(void **)(texEntry + 0xC) = texItem;
         lookupResult = fn_802B110C((int (*)(int))fn_802B539C, (int)texItem);

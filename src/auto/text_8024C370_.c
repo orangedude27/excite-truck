@@ -17,7 +17,7 @@ int fn_8000DA10(void);
 int fn_8000DB34(int);
 int fn_8000DB8C(int);
 int fn_8000DBAC(int);
-void fn_801345D8(void *, int, const char *, ...);
+void boundedSprintf(void *, int, const char *, ...);
 extern char lbl_80498A00[];
 extern int lbl_80498A48[];
 extern char lbl_8055C018[];
@@ -90,7 +90,7 @@ void fn_8024C464(void) {
     int stateAvailable = 1;
     int stateActive = 2;
     do {
-        fn_801345D8(nameBuf, 0x12, lbl_8055C018, fn_8000DB34(slot));
+        boundedSprintf(nameBuf, 0x12, lbl_8055C018, fn_8000DB34(slot));
         if (fn_8000DBAC(slot) == 0 && slot == fn_8000DA10()) {
             if (fn_8000DB8C(slot) != 0)
                 *stateBuf = stateActive;
@@ -428,7 +428,7 @@ unsigned int fn_8024C768(void)
             const char *src;
             int count;
             char *dst;
-            fn_801345D8(nameFormatBuf, 0x64, lbl_80343FB4, slotIndex + 1);
+            boundedSprintf(nameFormatBuf, 0x64, lbl_80343FB4, slotIndex + 1);
             src = (const char *)getLocalizedText(nameFormatBuf);
             count = 0x12;
             dst = nameDest;

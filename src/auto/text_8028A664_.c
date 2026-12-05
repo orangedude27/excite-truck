@@ -440,7 +440,7 @@ extern "C" void initTerrainChunks(void *arg0) {
     extern char terrainEffectConfig[];
     extern char chunkParamName, textureParamName, lbl_8055C8B8;
     extern f32 lbl_80564330;
-    extern void fn_801345D8(void *, s32, void *, ...);
+    extern void boundedSprintf(void *, s32, void *, ...);
     extern void *fn_802AE414(void *);
     extern void *createChunk(s32, void *, s32, s32);
     extern void fn_80287B38(void (*)(void));
@@ -452,7 +452,7 @@ extern "C" void initTerrainChunks(void *arg0) {
     s32 i = 0;
     do {
         void *terrainObj;
-        fn_801345D8(nameBuffer, 0x20, terrainData + 0x38, i);
+        boundedSprintf(nameBuffer, 0x20, terrainData + 0x38, i);
         terrainObj = fn_802AE414(nameBuffer);
         if (terrainObj != 0) {
             terrainObj = ((TerrainChunkQuery *)terrainObj)->v21(&chunkParamName);

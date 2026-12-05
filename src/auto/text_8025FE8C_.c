@@ -591,8 +591,7 @@ extern "C" void fn_80260954(s32 arg0) {
           void *object;
           s32 value;
           s32 result;
-          
-          
+
         initialMode = fn_80012810();
           if (initialMode != 0x130) {
               if (initialMode != 0x134) {
@@ -1296,7 +1295,7 @@ check:
     if (index < *(s32 *)(lbl_8055F420 + 0xC)) goto loop;
 }
 
-extern void fn_801345D8(char *, s32, const char *, ...);
+extern void boundedSprintf(char *, s32, const char *, ...);
 extern s32 getLocalizedText(const void *);
 #pragma push
 #pragma small_data off
@@ -1337,7 +1336,7 @@ void fn_80261AF0(s32 *arg0, s32 arg1)
   register s32 func = (s32) fn_80261A40;
   s32 hash1;
   s32 hash2;
-  fn_801345D8(frame.buffer, 0x64, lbl_80345DE0, arg1);
+  boundedSprintf(frame.buffer, 0x64, lbl_80345DE0, arg1);
   frame.objects[0][0] = zero;
   frame.objects[0][1] = 5;
   if (1)
@@ -1642,7 +1641,7 @@ extern void fn_80230F78(u8 *, float *, u32 *, s32);
 extern void drawPictureScaled(void *, s32, s32, float, float, float, float, float);
 extern void drawTextLine(char *, s32, s32, s32, float, float, float, float, float);
 extern void fn_801308F4(char *, s32, s32);
-extern void fn_801345D8(char *, s32, const char *, ...);
+extern void boundedSprintf(char *, s32, const char *, ...);
 extern void *__AXGetStackHead(void);
 extern u8 lbl_8055F3F4;
 extern float lbl_8055F3F0;
@@ -1754,11 +1753,11 @@ extern "C" void fn_802621F0(void *arg0) {
 
     obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18);
     if (obj->m8() <= 0) {
-        fn_801345D8(text2, 0x1E, &lbl_8055C42C, &text1[1]);
+        boundedSprintf(text2, 0x1E, &lbl_8055C42C, &text1[1]);
     } else {
         obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18);
         fn_801308F4(text2, 0x1E, obj->m8());
-        fn_801345D8(text2, 0x1E, &lbl_8055C434, text2, &text1[1]);
+        boundedSprintf(text2, 0x1E, &lbl_8055C434, text2, &text1[1]);
     }
 
     drawTextLine(text2, *(s32 *)((u8 *)arg0 + 0x24), output, 0x12, lbl_80563BA0 + width, height + lbl_8055F3F0, lbl_80563B98, lbl_80563B90, lbl_80563B88);

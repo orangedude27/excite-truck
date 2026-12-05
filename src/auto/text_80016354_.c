@@ -553,7 +553,7 @@ done:
 
 extern char sDriverNumberKey, sDriverNameKey, sDriverRankKey;
 extern char sDefaultDriverNameFmt[];
-extern void fn_801345D8(char *, int, const char *, ...);
+extern void boundedSprintf(char *, int, const char *, ...);
 #pragma cplusplus on
 /* Registers a car definition from an interface object into the car definition table (lbl_8055D540) at the current count (lbl_8055D54C). */
 extern "C" void registerDriverFromNode(void *carDefObj) {
@@ -597,7 +597,7 @@ extern "C" void registerDriverFromNode(void *carDefObj) {
             }
         }
     } else {
-        ((void (*)(char *, int, const char *, ...))fn_801345D8)(entry->name, 0x40, sDefaultDriverNameFmt, entry->id);
+        ((void (*)(char *, int, const char *, ...))boundedSprintf)(entry->name, 0x40, sDefaultDriverNameFmt, entry->id);
     }
     entry->value = value;
     entry->unk54 = -1;
@@ -619,7 +619,7 @@ extern "C" char *getLocalizedText(char *);
 extern int fn_80016DD8(const char *);
 extern int fn_8013C8E8(char *);
 extern "C" void Abend_Panic(const char *, ...);
-extern "C" void fn_801345D8(char *, int, const char *, ...);
+extern "C" void boundedSprintf(char *, int, const char *, ...);
 extern "C" void fn_80017010(void *arg0) {
 #pragma dont_inline on
     struct Interface {
@@ -730,7 +730,7 @@ extern "C" void fn_80017010(void *arg0) {
     {
         char sp48[64];
         char *s;
-        fn_801345D8(sp48, 0x40, base + 0x118, (int)(entry + 0xC));
+        boundedSprintf(sp48, 0x40, base + 0x118, (int)(entry + 0xC));
         s = getLocalizedText(sp48);
         {
             int n = 0x20;
@@ -744,7 +744,7 @@ extern "C" void fn_80017010(void *arg0) {
     while (*(int *)(entry + 0x98) < 0xC) {
         char sp28[32];
         char *s;
-        fn_801345D8(sp28, 0x20, base + 0x124, *(int *)(entry + 0x98) + 1);
+        boundedSprintf(sp28, 0x20, base + 0x124, *(int *)(entry + 0x98) + 1);
         s = ((Interface *)arg0)->m4(sp28, 0);
         if (s != (char *)0) {
             *(int *)(entry + 0x64 + *(int *)(entry + 0x98) * 4) = fn_80016DD8(s);
@@ -769,14 +769,14 @@ extern "C" void fn_80017010(void *arg0) {
     while (1) {
         char sp8[32];
         int count2;
-        fn_801345D8(sp8, 0x20, base + 0x158, eidx + 1);
+        boundedSprintf(sp8, 0x20, base + 0x158, eidx + 1);
         count2 = ((Interface *)arg0)->m6(sp8, 0);
         if (count2 == 0) break;
         if (count2 >= 0) *(int *)(entry + 0xA4) |= (1 << count2);
         else *(int *)(entry + 0xA4) &= ~(1 << -count2);
         eidx++;
     }
-    fn_801345D8(entry + 0x5C, 8, lbl_80558BD0, *(int *)(entry + 4) & 0xBFFFFFFF);
+    boundedSprintf(entry + 0x5C, 8, lbl_80558BD0, *(int *)(entry + 4) & 0xBFFFFFFF);
     lbl_8055D550 = (void *)((int)lbl_8055D550 + 1);
 }
 #pragma cplusplus reset
@@ -858,7 +858,7 @@ void fn_8001766C(int arg0)
   int offset8;
   memset(entry, 0, 0x5C);
   *((int *) (entry + 4)) = -1000;
-  ((void (*)(char *, int, const char *, ...)) fn_801345D8)((char *) (entry + 8), 0x40, (const char *) lbl_802FD07C, index + 1);
+  ((void (*)(char *, int, const char *, ...)) boundedSprintf)((char *) (entry + 8), 0x40, (const char *) lbl_802FD07C, index + 1);
   offset68 = index * 0x68;
   *((int *) (entry + 0x48)) = 1000;
   offset8 = index * 8;

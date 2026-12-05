@@ -2,7 +2,7 @@
 extern s32 fn_802B32E0(s32);
 extern s32 fn_802B4E44(s32);
 extern float lbl_8055FA10;
-extern s32 fn_801345D8(char *, s32, const char *, s32);
+extern s32 boundedSprintf(char *, s32, const char *, s32);
 extern s32 sscanf(const char *, const char *, ...);
 __declspec(section ".sdata") extern const char lbl_8055CE38[];
 
@@ -237,7 +237,7 @@ void fn_802B5CCC(void) {
 s32 fn_802B5D2C(const char *name, s32 input) {
     char formatBuf[0x40];
     s32 value;
-    ((s32 (*)(char *, s32, const char *, ...))fn_801345D8)(formatBuf, 0x40, lbl_8055CE38, name);
+    ((s32 (*)(char *, s32, const char *, ...))boundedSprintf)(formatBuf, 0x40, lbl_8055CE38, name);
     if (sscanf((const char *)input, formatBuf, &value) != 1) {
         value = -1;
     }
@@ -263,7 +263,7 @@ u32 fn_802B5DA0(void) {
 
 #pragma pop
 
-extern s32 fn_801345D8(char *, s32, const char *, s32);
+extern s32 boundedSprintf(char *, s32, const char *, s32);
 extern s32 fn_802B05DC(void);
 extern s32 fn_802B5D2C(const char *, s32);
 __declspec(section ".sdata") extern const char lbl_8055CE38[];
@@ -980,7 +980,7 @@ void fn_802B6AC0(void) {
     state[1] = 0;
     *(float *)((u8 *)&lbl_8055FA18) = seconds;
     mode = fn_802B6A70(gDebugViewMode);
-    ((s32 (*)(char *, s32, const char *, ...))fn_801345D8)(scratch.imageBuffer, 0x40, lbl_8055CE88, mode);
+    ((s32 (*)(char *, s32, const char *, ...))boundedSprintf)(scratch.imageBuffer, 0x40, lbl_8055CE88, mode);
     result = FileFindFirst(scratch.imageBuffer, scratch.path, 0x20);
     if ((u32)result + 0x10000U != 0xFFFFU) {
         register char *suffix = (char *)lbl_8055CE98;
@@ -1012,7 +1012,7 @@ void fn_802B6AC0(void) {
             entry->width = 0;
             exists = fn_80128690();
             if ((u8)exists == 0) fn_80128684();
-            ((s32 (*)(char *, s32, const char *, ...))fn_801345D8)(scratch.formatBuffer, 0x40, lbl_8055CE90, mode, scratch.path);
+            ((s32 (*)(char *, s32, const char *, ...))boundedSprintf)(scratch.formatBuffer, 0x40, lbl_8055CE90, mode, scratch.path);
             texture = (struct Texture *)fn_802B5240(scratch.formatBuffer);
             if (texture != 0) {
                 width = texture->width;
@@ -1565,7 +1565,7 @@ extern "C" void setupBrushColumn(void) {
             brushIndex = 0;
             entryByteOffset = 0;
             while (brushIndex < ((s32 *)&kBrushList)[1]) {
-                ((void (*)(char *, s32, const char *, ...))fn_801345D8)(
+                ((void (*)(char *, s32, const char *, ...))boundedSprintf)(
                     rowLabel, 0x20, kRowFormat, brushIndex);
                 row.name = rowLabel;
                 formatDebugTextEntry(&row, kFormatS,
@@ -1698,7 +1698,7 @@ s32 rebuildDebugWaterLayerList(void) {
         if (layerCount > 0) {
             i = 0;
             while (i < fn_802B1C14(layerSet)) {
-                ((void (*)(void *, s32, const char *, ...))fn_801345D8)(label, 0x20, kLayerFormat, i);
+                ((void (*)(void *, s32, const char *, ...))boundedSprintf)(label, 0x20, kLayerFormat, i);
                 row.name = label;
                 formatDebugTextEntry(&row, kFormatS, fn_802B1C1C(layerSet, i));
                 *(f32 *)((u8 *)&row + 8) += rowStep;
@@ -1808,7 +1808,7 @@ extern "C" void fn_802B7D4C(void) {
     offset = 0;
     for (; i < workspace[1]; ++i) {
         entry = (s32 *)((u8 *)workspace[0] + offset);
-        ((void (*)(char *, s32, const char *, ...))(s32 (*)(char *, s32, const char *, s32))fn_801345D8)(name, 32, base + 0x360, i);
+        ((void (*)(char *, s32, const char *, ...))(s32 (*)(char *, s32, const char *, s32))boundedSprintf)(name, 32, base + 0x360, i);
         line.pair = first.pair;
         line.unkC = first.unkC;
         line.unk10 = first.unk10;

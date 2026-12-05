@@ -240,7 +240,7 @@ extern void fn_80130980(char *, int, int, float);
 extern char *getLocalizedText(void *);
 extern void **getValueFile(void *);
 extern void releaseValueFile(void *);
-extern void fn_801345D8(char *, int, const char *, ...);
+extern void boundedSprintf(char *, int, const char *, ...);
 extern void *fn_80214A9C(int);
 extern void *fn_80214AF0(int);
 extern void *fn_802168E4(void);
@@ -431,7 +431,7 @@ void fn_8025C204(int arg0, int arg1) {
         trackName = (char *)getEventDisplayName((int)(fn_80012820(*(int *)((char *)trackEntry + 4)) + 8));
     }
     subName = ((char *(*)(void *, char *))(*(void ***)*(void **)((char *)trackEntry + 0x20))[5])(*(void **)((char *)trackEntry + 0x20), base + 0x3C);
-    fn_801345D8(title, 0x3E8, lbl_8055C3B0, trackName, subName + 1);
+    boundedSprintf(title, 0x3E8, lbl_8055C3B0, trackName, subName + 1);
     isNotSpecial = (*(int *)((char *)fn_8001285C(arg0) + 8) != 0x180302);
     s = getLocalizedText(base + 0x4C);
     if (isNotSpecial) {

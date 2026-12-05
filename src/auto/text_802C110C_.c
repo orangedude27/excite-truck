@@ -256,7 +256,7 @@ check:
     lbl_8055FB2C = 0;
     lbl_8055FB28 = 0;
 }
-extern int fn_801345D8(char *, int, const char *, ...);
+extern int boundedSprintf(char *, int, const char *, ...);
 extern char lbl_8034AF14[];
 
 extern int lbl_8055FB28;
@@ -284,7 +284,7 @@ extern "C" int fn_802C143C(void *modelObject) {
     i = 0;
     do {
         if (modelObject != NULL) {
-            fn_801345D8(paramName, 0x20, lbl_8034AF14, i + 1); /* "efx_event_id%d" */
+            boundedSprintf(paramName, 0x20, lbl_8034AF14, i + 1); /* "efx_event_id%d" */
             entry[0x40 / 4] = ((LevelObject *)modelObject)->getInt(paramName, -1);
         } else {
             entry[0x40 / 4] = -1;

@@ -8,7 +8,7 @@ extern void Abend_Panic(void *arg0, ...);
 extern char lbl_8032BBC0[];
 #pragma push
 #pragma scheduling invalid_target
-void fn_801345D8(char *buffer, int bufferSize, const char *fmt, ...) {
+void boundedSprintf(char *buffer, int bufferSize, const char *fmt, ...) {
     va_list args;
     int writtenChars;
     /* Format into buffer and report fatal overflow if the result does not fit;
@@ -22,17 +22,22 @@ void fn_801345D8(char *buffer, int bufferSize, const char *fmt, ...) {
     buffer[bufferSize - 1] = 0;
 }
 #pragma pop
-void fn_801346B4(char *dst, int len, const char *src) {
-    char *out = dst;
-    signed char c;
-    int i = 0;
-    while (i < len && (c = *src) != 0) {
-        *out = c == ' ' ? '_' : c;
-        ++i;
-        ++src;
-        ++out;
-    }
-    if (len - 1 < i)
-        i = len - 1;
-    dst[i] = 0;
+void fn_801346B4(char *dst, int len, const char *src)
+{
+  char *out = dst;
+  signed char c;
+  int i = 0;
+  while ((i < len) && (0 != (c = *src)))
+  {
+    *out = ((c & 0xFFFF) == ' ') ? ('_') : (c);
+    ++i;
+    ++src;
+    ++out;
+  }
+
+  if ((len - 1) < i)
+  {
+    i = len - 1;
+  }
+  dst[i] = 0;
 }

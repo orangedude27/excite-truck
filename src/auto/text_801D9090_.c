@@ -413,7 +413,7 @@ struct Node1D94DC {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801345D8(char *, int, const char *, ...);
+extern "C" void boundedSprintf(char *, int, const char *, ...);
 extern "C" int fn_802C6FC0(int, int, int);
 extern "C" void fn_801D9654(void **head, DtbManager801D9394 *manager, const char *name) {
     struct DtbItem {
@@ -464,7 +464,7 @@ extern "C" void fn_801D9654(void **head, DtbManager801D9394 *manager, const char
                 node->valueCount = 0;
                 i = 0;
                 while (i < node->childLimit) {
-                    fn_801345D8(key, 0x20, &lbl_8055AD80, i);
+                    boundedSprintf(key, 0x20, &lbl_8055AD80, i);
                     result = item->parse(key, -1);
                     if (result < 0)
                         break;
@@ -481,7 +481,7 @@ extern "C" void fn_801D9654(void **head, DtbManager801D9394 *manager, const char
                     limit = capacity;
                 i = 0;
                 while (i < limit) {
-                    fn_801345D8(valueName, 0x20, &lbl_8055AD88, i);
+                    boundedSprintf(valueName, 0x20, &lbl_8055AD88, i);
                     result = (int)item->getString(valueName);
                     value = (void *)fn_802C6FC0(result, 0, 0);
                     result = node->valueCount;
