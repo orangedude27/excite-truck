@@ -3258,6 +3258,7 @@ void fn_801C96E4(void) {
 }
 
 s32 fn_801C9708(s32 arg0) {
+  u32 temp;
     switch (arg0) {
     case 0xD:
         ((void (*)(void))fn_801C95EC)();
@@ -3282,7 +3283,8 @@ s32 fn_801C9708(s32 arg0) {
             u32 length = strlen(lbl_804380F0);
             if (length < 0xFF) {
                 lbl_804380F0[length] = (char)arg0;
-                *(char *)(length * 1 + (u32)lbl_804380F0 + 1) = 0;
+                temp = (u32)lbl_804380F0;
+                *(char*)(length + temp + 1) = 0;
             }
         }
         break;
