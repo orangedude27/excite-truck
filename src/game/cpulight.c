@@ -372,10 +372,10 @@ extern void fn_802DBC70(int,int);
     }
 }
 
-extern void fn_802DBCFC(int,int);
+extern void cpulightBindPositionArray(int,int);
 /* Sets up the GX position vertex array (GX_VA_POS, XYZ floats, GX_INDEX16) when the
  * cached buffer changes, then flushes the new buffer from the data cache. */
-void fn_802DBCFC(int positionArray, int vertexCount) {
+void cpulightBindPositionArray(int positionArray, int vertexCount) {
     if ((void *)gCpuLightCachedPositionArray != (void *)positionArray) {
         gCpuLightCachedPositionArray = (void *)positionArray;
         gCpuLightCachedVertexCount = (void *)vertexCount;
@@ -567,7 +567,7 @@ void drawCpuLightIndexedMode0(int positionArray, int vertexCount, unsigned short
     int idx;
     volatile unsigned short *fifo = (volatile unsigned short *)0xCC008000;
     cpulightSetupGxForMode(0);
-    fn_802DBCFC(positionArray, vertexCount);
+    cpulightBindPositionArray(positionArray, vertexCount);
     while (indexListSize > 0) {
         runLength = *indexList;
         indexList++;
