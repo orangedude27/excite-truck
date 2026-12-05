@@ -16,7 +16,7 @@ extern int lbl_8055D510;
 extern int lbl_8055D514;
 extern int currentGameMode;
 extern int lbl_8055D508;
-extern void *lbl_8055D504;
+extern void *eveCount;
 extern char lbl_80351828[];
 extern void qsort(void *, int, int, void *);
 extern int lbl_8055D518;
@@ -89,11 +89,11 @@ void* fn_80012810(void) {
     return (void*)currentGameMode;
 }
 
-extern void *lbl_8055D504;
+extern void *eveCount;
 void* fn_80012818(void) {
     /* Return the number of event/menu entries currently registered in the
-     * lbl_803518C0 table (global counter lbl_8055D504, capped at 0x23). */
-    return lbl_8055D504;
+     * lbl_803518C0 table (global counter eveCount, capped at 0x23). */
+    return eveCount;
 }
 
 extern int lbl_8055D508;
@@ -210,7 +210,7 @@ void loadModeResources(int arg0) {
     currentGameMode = *(int *)resourceInfo;
     lbl_8055D508 = 0;
     lbl_8055D51C = 0;
-    lbl_8055D504 = 0;
+    eveCount = 0;
     lbl_8055D518 = 0;
 
     extraPath = *(int *)((char *)resourceInfo + 8);
@@ -224,7 +224,7 @@ void loadModeResources(int arg0) {
         fn_80013618((int)(strBase + 0x138));
     }
     fn_80013724();
-    lbl_8055D50C = (int)lbl_8055D504;
+    lbl_8055D50C = (int)eveCount;
     lbl_8055D510 = lbl_8055D508;
 
     if (*(unsigned char *)((char *)resourceInfo + 0x11) != 0) {
@@ -565,11 +565,11 @@ extern "C" void fn_8001335C(int a0, int arg1) {
                 obj->set(lbl_80558B1C, 0);
                 ((void (*)())fn_80013618)();
             } else if (stricmp(obj->name(), lbl_80558B70) == 0) {
-                if ((int)lbl_8055D504 >= 0x23)
-                    Abend_Panic(base + 0x4B4, (int)lbl_8055D504 - 1);
+                if ((int)eveCount >= 0x23)
+                    Abend_Panic(base + 0x4B4, (int)eveCount - 1);
                 if (fn_80012AB4(obj) != 0) {
-                    fn_80012B50(lbl_803518C0 + (int)lbl_8055D504 * 0x84, (int)lbl_8055D504, obj, arg1);
-                    lbl_8055D504 = (void *)((int)lbl_8055D504 + 1);
+                    fn_80012B50(lbl_803518C0 + (int)eveCount * 0x84, (int)eveCount, obj, arg1);
+                    eveCount = (void *)((int)eveCount + 1);
                 }
             } else if (stricmp(obj->name(), lbl_80558B78) == 0) {
                 if (lbl_8055D518 >= 0x23)
@@ -657,19 +657,19 @@ void fn_80013724(void)
   char *base = lbl_80351828;
   if (currentGameMode == 0x133)
   {
-    qsort(base + 0x98, (int) lbl_8055D504, 0x84, (void *) fn_80013680);
+    qsort(base + 0x98, (int) eveCount, 0x84, (void *) fn_80013680);
     qsort(base + 0x39B8, lbl_8055D518, 0x88, (void *) fn_80013680);
   }
   else
     if (currentGameMode == 0x130)
   {
-    qsort(base + 0x98, (int) lbl_8055D504, 0x84, (void *) fn_800136FC);
+    qsort(base + 0x98, (int) eveCount, 0x84, (void *) fn_800136FC);
     qsort(base + 0x39B8, lbl_8055D518, 0x88, (void *) fn_800136FC);
   }
   {
     int xcount = lbl_8055D508;
     char *entry = base + 0x12a8;
-    int n1 = (int) lbl_8055D504;
+    int n1 = (int) eveCount;
     int n2 = lbl_8055D518;
     int y;
     int x;
@@ -708,7 +708,7 @@ void fn_80013724(void)
 
   }
   {
-    int n = (int) lbl_8055D504;
+    int n = (int) eveCount;
     int i;
     char *p = base + 0x98;
     for (i = 0; i < n; p += 0x84, i++)
