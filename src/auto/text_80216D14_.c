@@ -104,7 +104,7 @@ struct VObj2 {
 /* UI key-sound suppression.  UiGroup_ProcessKey clears it at the head of every key and
    the game's screens set it when they take the key themselves; while it is set
    playUiKeySound plays no UI key sound. */
-extern char lbl_8055EFAC;
+extern char gUiKeySoundSuppressed;
 /* Convert a sound-group id (bit index) into a single-bit mask: 1 << soundId,
  * or 0 for a negative id. Used as SoundIdToMask by the sound-manager helpers. */
 int fn_80216D14(int soundId) {
@@ -114,13 +114,13 @@ int fn_80216D14(int soundId) {
 #pragma dont_inline suppressUiKeySound
 void suppressUiKeySound(void) {
     /* Suppress UI key sounds while a screen handles the key itself (see playUiKeySound). */
-    lbl_8055EFAC = 1;
+    gUiKeySoundSuppressed = 1;
 }
 
 #pragma noinline
 void clearUiKeySoundSuppression(void) {
-    /* Clear the UI key-sound suppression flag (lbl_8055EFAC) so key sounds play again. */
-    lbl_8055EFAC = 0;
+    /* Clear the UI key-sound suppression flag (gUiKeySoundSuppressed) so key sounds play again. */
+    gUiKeySoundSuppressed = 0;
 }
 
 extern char lbl_8055B868[];
@@ -1622,7 +1622,7 @@ extern "C" void fn_80218D54(void *menu, int widgetId) {
 extern void fn_80214D50(int);
 void playUiKeySound(void *menuGroup, int key) {
     /* Play the UI key sound for `key` unless the suppression flag is set: keys 0xD/0x113 use sound 2, 0x1B uses sound 3, the rest sound 0. */
-    if ((unsigned char)lbl_8055EFAC != 0) return;
+    if ((unsigned char)gUiKeySoundSuppressed != 0) return;
     if (key == 0xD || (unsigned int)key == 0x113) fn_80214D50(2);
     else if ((unsigned int)key == 0x1B) fn_80214D50(3);
     else fn_80214D50(0);
