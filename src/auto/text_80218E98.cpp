@@ -8849,7 +8849,7 @@ extern "C" void fn_802285B8(void *arg0) {
 
 #pragma push
 #pragma fp_contract on
-extern "C" void *fn_802286E4(void *widget, void *config, s32 field244) {
+extern "C" void *initSpinningModelWidget(void *widget, void *config, s32 field244) {
     void *modelView;
     u32 itemCount;
 
@@ -10125,11 +10125,11 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8022A0CC(void *self, 
 }
 
 /* Deleting destructor of the spinning 3D model view a text widget builds in
- * fn_802286E4 (vtable lbl_8033DCF8): restore the object's own vtable, release
+ * initSpinningModelWidget (vtable lbl_8033DCF8): restore the object's own vtable, release
  * the mrModel instance it holds at +0x04, and free the object itself when
  * deletingFlag > 0. */
 extern "C" void *fn_8022A124(void *self, s32 deletingFlag) {
-    /* the model view allocated by fn_802286E4, owned by its widget at +0x268 */
+    /* the model view allocated by initSpinningModelWidget, owned by its widget at +0x268 */
     struct ModelView {
         void *vtable;   /* +0x00 */
         s32 modelId;    /* +0x04 mrModel instance id, -1 when none */
