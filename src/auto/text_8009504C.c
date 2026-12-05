@@ -26248,7 +26248,6 @@ u8 *sdpu_build_uuid_seq(u8 *out, u16 count, u8 *uuid) {
     *p_len = (u8)xx;
     return out;
 }
-#pragma opt_propagation reset
 void sdp_snd_service_search_req(tCONN_CB *p_ccb, u8 num_uuid, u8 *p_uuid_list) {
     u8 *p_param_len;
     u8 *p_start;
