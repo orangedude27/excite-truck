@@ -20,6 +20,7 @@ SoundArchiveFileReader::SoundArchiveFileReader() :
 void SoundArchiveFileReader::Init(const void* soundArchiveData) {
     NW4HBMAssertPointerNonnull_Line(soundArchiveData, 50);
 
+    // Keep the reader empty if the blob has no valid file header.
     if (!IsValidFileHeader(soundArchiveData)) {
         return;
     }
