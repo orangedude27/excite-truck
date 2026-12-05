@@ -525,7 +525,7 @@ extern "C" void fn_8013E338(void);
 
 extern "C" s32 fn_8013D1F0(s32);
 
-extern "C" s32 fn_8013CB10(void) {
+extern "C" s32 isActiveGameplay(void) {
     /* 1 while the game-flow state reported by getGameFlowState is 2 (active gameplay). */
     return getGameFlowState() == 2;
 }
@@ -2453,7 +2453,7 @@ extern "C" void drawZoneHudPlayer(void *hud, int playerIndex) {
     int entryIndex = GetPlayerCarIndex(playerIndex);
     Ent *records = *(Ent **)((char *)hud + 0xB8);
     entity = records + entryIndex;
-    if (((int (*)(int))fn_8013CB10)(playerIndex) == 0) {
+    if (((int (*)(int))isActiveGameplay)(playerIndex) == 0) {
         fn_8013F0A0(hud, (void *)playerIndex, entity);
         ((void (*)(void *, void *, void *))fn_8013F434)(hud, (void *)playerIndex, entity);
         fn_8013F580(hud, (void *)playerIndex, entity);
