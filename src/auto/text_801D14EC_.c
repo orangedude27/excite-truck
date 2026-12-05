@@ -215,6 +215,7 @@ void fn_801D183C(int arg0, int idx)
   float g = *((float *) (cfg + 0x25F4));
   int in = p->in;
   int cur;
+  float lim;
   int tgt;
   float x;
   int new_var2;
@@ -248,7 +249,6 @@ void fn_801D183C(int arg0, int idx)
     Rec801D *r;
     float lo;
     float v;
-    float k;
     float m;
     float a;
     float b;
@@ -256,7 +256,7 @@ void fn_801D183C(int arg0, int idx)
     float div;
     float diff1;
     float c;
-    float d;
+    float k;
     if (cur < 1)
     {
       cur = 1;
@@ -268,12 +268,11 @@ void fn_801D183C(int arg0, int idx)
     prod = m * a;
     k = *((float *) (cfg + 0x25CC));
     b = lbl_80562A70;
-    div = p->div;
+    div = (0, p->div);
     diff1 = prod - k;
     c = r->c;
-    d = r->d;
     v = (k + (b * diff1)) / div;
-    lo = d + (g * (c - d));
+    lo = r->d + (g * (c - r->d));
     if (cur > 0)
     {
       if (v > r->b)
@@ -297,7 +296,6 @@ void fn_801D183C(int arg0, int idx)
   tgt = p->target;
   if (cur != tgt)
   {
-    float lim;
     int f = 0;
     if ((cur == p->prev) && (cur < tgt))
     {
@@ -391,7 +389,7 @@ void fn_801D1B44(void) {
 
 }
 
-extern int lbl_8055E8F8;
+extern int activeCarCount;
 extern int lbl_8055ABD8;
 extern float lbl_80562A58;
 void fn_801D183C(int, int);
@@ -402,7 +400,7 @@ void fn_801D1B48(void) {
     /* Call fn_801D183C on each 0x9C-byte entry in the table at lbl_8055E918. */
     int offset = 0;
     int index = 0;
-    while (index < lbl_8055E8F8) {
+    while (index < activeCarCount) {
         fn_801D183C(lbl_8055E918 + offset, index);
         offset += 0x9c;
         index++;
@@ -410,11 +408,11 @@ void fn_801D1B48(void) {
 }
 
 /* Initializes each element in the lbl_8055E918 object table by calling
- * fn_801D1810 on every entry (0x9C bytes each) up to lbl_8055E8F8. */
+ * fn_801D1810 on every entry (0x9C bytes each) up to activeCarCount. */
 void fn_801D1BA4(void) {
     int offset = 0;
     int index = 0;
-    while (index < lbl_8055E8F8) {
+    while (index < activeCarCount) {
         fn_801D1810(lbl_8055E918 + offset, index);
         offset += 0x9c;
         index++;
@@ -428,10 +426,10 @@ void fn_801D1C00(void *unused, int carIndex) {
     ((void (*)(int))fn_801D153C)(lbl_8055E918 + carIndex * 0x9C);
 }
 
-/* Allocates and initializes an array of 0x9C-byte car elements using global count (lbl_8055E8F8),
+/* Allocates and initializes an array of 0x9C-byte car elements using global count (activeCarCount),
  * storing the initialized array pointer in lbl_8055E918. Allocation tag string: "carelem". */
 void fn_801D1C10(void) {
-#define gCarElemCount lbl_8055E8F8
+#define gCarElemCount activeCarCount
 #define gCarElemArray lbl_8055E918
 #define sCarelemTag lbl_8055ABD8
 #define AllocTagged operatorNewArray

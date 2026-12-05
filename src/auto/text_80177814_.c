@@ -5,7 +5,7 @@ extern void *lbl_8055E430;
 extern char lbl_8055E45D;
 extern char lbl_8055E45F;
 extern int gameStateBlock;
-extern int lbl_8055E8F8;
+extern int activeCarCount;
 #include <revolution/MTX/vec.h>
 extern int lbl_8055E43C;
 
@@ -1105,7 +1105,7 @@ int __repair_result_value;
     void *object;
 
     __AXDSPInitCallback_801D0CF0();
-    lbl_8055E8F8 = *fn_801769D8();
+    activeCarCount = *fn_801769D8();
     fn_80181FEC(); fn_801DF6FC(); fn_801DA6EC(); fn_801D0E0C();
     PumpSystemTasks(); fn_801CEFAC();
     fn_80177814(&lbl_8055E418); fn_80177814(&lbl_8055E420); fn_80177814(&lbl_8055E428);
@@ -1306,7 +1306,7 @@ extern "C" void globalShutdown(void) {
     if (lbl_8055E414 != 0) ((Owner *)lbl_8055E414)->destroy(1);
     lbl_8055E414 = 0;
     fn_801CEFC4(); fn_80206550(1); fn_801D0E70();
-    lbl_8055E8F8 = 0;
+    activeCarCount = 0;
     fn_801D0CFC();
 }
 #pragma cplusplus off

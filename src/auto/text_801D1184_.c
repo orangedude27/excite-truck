@@ -98,7 +98,7 @@ void fn_801D139C(void) {
 
 }
 
-extern int lbl_8055E8F8;
+extern int activeCarCount;
 extern char lbl_8055ABD0;
 void fn_801D1250(float*, int);
 void *operatorNewArray(int, void*);
@@ -108,22 +108,22 @@ extern void *operatorNewArray();
 extern void *fn_8002F37C();
 #pragma inline_depth(0)
 /* Call fn_801D1250 for each 0x34-byte entry in the lbl_8055E908 array
- * (count lbl_8055E8F8). */
+ * (count activeCarCount). */
 void fn_801D13A0(void) {
     int entryOffset = 0;
     int index = 0;
-    while (index < lbl_8055E8F8) {
+    while (index < activeCarCount) {
         fn_801D1250((float *)(lbl_8055E908 + entryOffset), index);
         entryOffset += 0x34;
         index++;
     }
 }
-/* Iterates over the array at lbl_8055E908 (0x34 bytes per element, count lbl_8055E8F8)
+/* Iterates over the array at lbl_8055E908 (0x34 bytes per element, count activeCarCount)
  * and calls fn_801D1244 to reset each element's first float. */
 void fn_801D13FC(void) {
     int offset = 0;
     int i = 0;
-    while (i < lbl_8055E8F8) {
+    while (i < activeCarCount) {
         ((void (*)(float *, int))fn_801D1244)((float *)(lbl_8055E908 + offset), i);
         offset += 0x34;
         i++;
@@ -139,10 +139,10 @@ void fn_801D1458(void *arg0, int entryIndex) {
 #undef sEntries
 }
 
-/* Allocates and initializes the lbl_8055E908 array with lbl_8055E8F8 entries of 0x34 bytes,
+/* Allocates and initializes the lbl_8055E908 array with activeCarCount entries of 0x34 bytes,
  * using fn_801D14BC to initialize each element. */
 void fn_801D1468(void) {
-    int count = lbl_8055E8F8;
+    int count = activeCarCount;
     int buffer = (int)operatorNewArray(count * 0x34 + 0x10, &lbl_8055ABD0);
     lbl_8055E908 = ((int (*)(int, void *, int, int, int))fn_8002F37C)(buffer, fn_801D14BC, 0, 0x34, count);
 }
