@@ -167,18 +167,18 @@ void drDrawSurfLayout12(struct SurfDraw *surface) {
     GXCallDisplayList(surface->displayList, surface->listSize);
 }
 #pragma scheduling invalid_target
-void drDrawSurfLayout13(struct SurfDraw *surface) {
-    register void *object = surface;
+/* Draw a layout-13 surface: rebuild each 16-byte vertex record (3-float position, two direction-table indices at +0xC/+0xD and two 0..255 weights at +0xE/+0xF) into a fresh 12-byte position array by adding both weighted direction vectors from the lbl_804DB068 table, then bind POS/TEX0/TEX1 and run the display list. */ void drDrawSurfLayout13(struct SurfDraw *surface) {
+    register void *surfaceRaw = surface;
     register u8 *src = (u8 *)surface->positions;
     register s32 count = surface->vertexCount;
     f32 *base = (f32 *)gxAllocDisplayListBuffer(count * 12);
-    s32 i;
+    s32 vertex;
     if (base == 0) {
         return;
     }
     {
         register f32 *out = base;
-        for (i = 0; i < count; i++) {
+        for (vertex = 0; vertex < count; vertex++) {
             u8 weightA, dirAIndex, dirBIndex, weightB;
             f32 weight2, weight1;
             f32 *dirA, *dirB;
