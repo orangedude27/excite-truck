@@ -4,9 +4,6 @@
 extern void fn_8000D838(void *);
 extern unsigned char lbl_8041E098[];
 extern unsigned char lbl_8055DF68;
-#pragma scheduling invalid_target
-#pragma opt_unroll_loops off
-#pragma ctrloop on
 void fn_80127FC8(void) {
     unsigned char *end;
     unsigned char *p;
@@ -21,8 +18,8 @@ void fn_80127FC8(void) {
     int signedOK;
     int signLength;
     int signRounded;
-    unsigned int bulkCount;
-    unsigned int tailCount;
+    int bulkCount;
+    int tailCount;
 
     fn_8000D838(&lbl_8055DF68);
     end = lbl_8041E098 + 0xA8;
@@ -43,7 +40,7 @@ void fn_80127FC8(void) {
             rangeOK = 0;
             if (start <= end) {
                 signLength = 1;
-                if (!(signLength & (int)0x80000000) && ((length + 0xF) & (int)0x80000000)) {
+                if (!(length & (int)0x80000000) && ((length + 0xF) & (int)0x80000000)) {
                     signLength = 0;
                 }
                 if (signLength != 0) {
@@ -63,8 +60,6 @@ void fn_80127FC8(void) {
             if (bulkOK != 0) {
                 bulkCount = (unsigned int)((bulkEnd + 0x7F) - p) >> 7;
                 if (p < bulkEnd) {
-#pragma ctrloop on
-#pragma unroll off
                     do {
                         *(int *)(p + 8) = 0;
                         *(int *)(p + 0) = 0;
@@ -107,8 +102,6 @@ void fn_80127FC8(void) {
         tailEnd = lbl_8041E098 + 0xA8;
         tailCount = (unsigned int)((tailEnd + 0xF) - p) >> 4;
         if (p < tailEnd) {
-#pragma ctrloop on
-#pragma unroll off
             do {
                 *(int *)(p + 8) = 0;
                 *(int *)(p + 0) = 0;
