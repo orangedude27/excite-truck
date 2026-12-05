@@ -153,7 +153,7 @@ extern int strcmp(const char *, const char *);
 extern float lbl_80561898;
 extern float lbl_805618A0;
 __declspec(section ".sdata") extern char strRoleKey[];
-__declspec(section ".sdata") extern char lbl_8055A158[];
+__declspec(section ".sdata") extern char strCycleTKey[];
 #pragma push
 #pragma small_data on
 __declspec(section ".sdata") extern char lbl_8055A160[];
@@ -195,7 +195,7 @@ extern "C" void fn_80165A30(void *arg0, int arg1) {
             void *b = *(void **)&lbl_8042FEB0;
             *(int *)((char *)&lbl_8042FEB0 + 4) = count + 1;
             entry = (char *)b + count * 0x14;
-            x = item->getValue(lbl_8055A158);
+            x = item->getValue(strCycleTKey);
             y = item->getValue(lbl_8055A160);
             *(float *)entry = item->getValue(lbl_8055A168);
             z = x / 2.0f;
