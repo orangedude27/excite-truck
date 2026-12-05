@@ -289,7 +289,7 @@ extern char strPlayerNameKey[];
 extern void fn_801345D8(char *, int, const char *, ...);
 #pragma ctrloop on
 #pragma use_lmw_stmw off
-void resetIdentInfoTable(void)
+/* Reset the IdentInfo table: clear all four slots (state + empty name), fill the four localized player-name entries, and mark every id unused (-1). */ void resetIdentInfoTable(void)
 {
     typedef struct {
         int state;
@@ -301,21 +301,21 @@ void resetIdentInfoTable(void)
         char names[4][0x12];
         int ids[4];
     } IdentTable;
-    int i;
-    int index;
+    int slotIndex;
+    int nameIndex;
     IdentTable *table;
 
     table = (IdentTable *)identSlots;
     table->activeSlot = 0;
-    for (i = 0; i < 4; i++) {
-        ((IdentTable *)identSlots)->slots[i].state = 0;
-        copyName(((IdentTable *)identSlots)->slots[i].name, (char *)&emptyName);
+    for (slotIndex = 0; slotIndex < 4; slotIndex++) {
+        ((IdentTable *)identSlots)->slots[slotIndex].state = 0;
+        copyName(((IdentTable *)identSlots)->slots[slotIndex].name, (char *)&emptyName);
     }
-    for (index = 0; index < 4; index++) {
-        fn_801345D8(((IdentTable *)identSlots)->names[index], 0x12, strPlayerNameKey, index + 1);
-        copyName(((IdentTable *)identSlots)->names[index],
-            getLocalizedText(((IdentTable *)identSlots)->names[index]));
-        ((IdentTable *)identSlots)->ids[index] = -1;
+    for (nameIndex = 0; nameIndex < 4; nameIndex++) {
+        fn_801345D8(((IdentTable *)identSlots)->names[nameIndex], 0x12, strPlayerNameKey, nameIndex + 1);
+        copyName(((IdentTable *)identSlots)->names[nameIndex],
+            getLocalizedText(((IdentTable *)identSlots)->names[nameIndex]));
+        ((IdentTable *)identSlots)->ids[nameIndex] = -1;
     }
 }
 #pragma ctrloop reset
