@@ -281,7 +281,7 @@ typedef struct {
 } Struct804BFF80;
 extern s32 gDebugInputState[26];
 extern void fn_802B83CC(void);
-extern s32 fn_802B8510(s32);
+extern s32 redrawBrushPreview(s32);
 extern s32 PumpAndPopPointerEvent(void *);
 extern s32 lbl_8055FA28;
 extern float lbl_8055FA08;
@@ -2013,7 +2013,7 @@ void fn_802B84E4(void *state) {
 }
 
 #pragma scheduling invalid_target
-s32 fn_802B8510(s32 arg0)
+s32 redrawBrushPreview(s32 arg0)
 {
   struct Entry
   {
@@ -2079,13 +2079,13 @@ void fn_802B8624(void *config) {
         gDebugInputState[4] = ((s32 *)config)[4];
         fn_802B84E4(gDebugInputState);
         fn_802B83CC();
-        fn_802B8510(gDebugInputState[0]);
+        redrawBrushPreview(gDebugInputState[0]);
     }
 }
 #pragma pop
 extern void fn_802B83CC(void);
 extern void fn_802B84E4(void *);
-extern s32 fn_802B8510(s32);
+extern s32 redrawBrushPreview(s32);
 extern s32 PumpAndPopPointerEvent(void *);
 #pragma cplusplus on
 class Dummy_802B869C {
@@ -2266,7 +2266,7 @@ extern "C" s32 handleDebugViewerInput(s32 inputId) {
             ((Handler *)(void *)gDebugHandler)->method6();
             break;
         case 0x65:
-            fn_802B8510(6);
+            redrawBrushPreview(6);
             break;
         case 0x6d:
             break;
