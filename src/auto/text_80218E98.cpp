@@ -9539,13 +9539,13 @@ extern "C" void fn_8022984C(void *widget) {
     *flag = (u8)((s8)(*flag == 0));
 }
 
-extern "C" void vfWidgetEnable(void *widget) {
+/* Turns this VfWidget on (active flag +0x18 = 1), first requesting a redraw (+0x234) when its layout option (+0x1A) is set. */ extern "C" void vfWidgetEnable(void *pWidget) {
     /* Turn this VfWidget on: set its active flag (+0x18) and, when its layout
      * option (+0x1A) is set, mark it dirty (+0x234) so it gets redrawn. */
-    if ((*(u8 *)((u8 *)widget + 0x1A)) != 0) {
-        (*(u8 *)((u8 *)widget + 0x234)) = 1;
+    if ((*(u8 *)((u8 *)pWidget + 0x1A)) != 0) {
+        (*(u8 *)((u8 *)pWidget + 0x234)) = 1;
     }
-    (*(u8 *)((u8 *)widget + 0x18)) = 1;
+    (*(u8 *)((u8 *)pWidget + 0x18)) = 1;
 }
 
 // Deactivate a UI widget: clear its active flag (+0x18), and if it is still live
