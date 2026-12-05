@@ -192,7 +192,7 @@ void expireReplayHistory(int forceShift, int mode) {
 #pragma dont_inline off
 
 #pragma cplusplus on
-extern "C" void fn_80177CEC(void) {
+extern "C" void refreshNextObjectBasis(void) {
     /* Orthonormalize one object's basis vectors (forward/right/up) from the rotating list. */
     class RotationObject {
     public:
@@ -322,7 +322,7 @@ void fn_801C4CE8(void);
 void fn_801D47F8(void);
 void fn_80134A8C(void);
 void fn_80134B50(void);
-void fn_80177CEC(void);
+void refreshNextObjectBasis(void);
 void fn_80177EE4(void);
 void fn_8017FF4C(float);
 void fn_801778C0(void);
@@ -425,7 +425,7 @@ void fn_80177F40(void)
     {
       fn_80134B50();
     }
-    fn_80177CEC();
+    refreshNextObjectBasis();
     *((int *) (base + 0x22E8)) = 0;
     fn_80177EE4();
     fn_8017FF4C(lbl_80561B60);
