@@ -2569,43 +2569,43 @@ extern "C" void *fn_8012E460(void *);
 extern "C" s32 readListSlot(s32 *);
 extern "C" const char lbl_8032ACE0[];
 #pragma use_lmw_stmw off
-extern "C" void queueResourceSetTocLoad(s32 resName) {
+extern "C" void queueResourceSetTocLoad(s32 setName) {
     /* Queue the named resource set's external TOC ("<set>.toc") for loading:
      * reuse an existing mount and bump its use count, or allocate a fresh node
      * from the manager's pool and enqueue it. On failure fall back to the
      * ordinary resource lookup, which reports the set as not found. */
-    s32 found;
-    ResTocManager *manager;
-    ResTocMount *mount;
-    if (findResourceSetByName(gResourceSetList, (const char *)resName) != 0) goto not_found;
-    manager = (ResTocManager *)gResTocManager;
-    if (manager == 0) goto not_found;
-    found = 0;
-    mount = (ResTocMount *)readListSlot((s32 *)&manager->mounts);
-    while (mount != 0) {
-        if (stricmp(mount->name, (const char *)resName) == 0) {
-            found = 1;
-            mount->uses += 1;
+    s32 alreadyMounted;
+    ResTocManager *tocManager;
+    ResTocMount *mountNode;
+    if (findResourceSetByName(gResourceSetList, (const char *)setName) != 0) goto not_found;
+    tocManager = (ResTocManager *)gResTocManager;
+    if (tocManager == 0) goto not_found;
+    alreadyMounted = 0;
+    mountNode = (ResTocMount *)readListSlot((s32 *)&tocManager->mounts);
+    while (mountNode != 0) {
+        if (stricmp(mountNode->name, (const char *)setName) == 0) {
+            alreadyMounted = 1;
+            mountNode->uses += 1;
             break;
         }
-        mount = mount->next;
+        mountNode = mountNode->next;
     }
-    if (found != 0) goto check;
-    Abend_Log(lbl_8032ACE0, (const char *)resName);
-    mount = (ResTocMount *)fn_8012E460((ResTocNodePool *)&manager->pool);
-    if (mount == 0) {
-        fn_8012E2CC(manager);
-        mount = (ResTocMount *)fn_8012E460((ResTocNodePool *)&manager->pool);
+    if (alreadyMounted != 0) goto check;
+    Abend_Log(lbl_8032ACE0, (const char *)setName);
+    mountNode = (ResTocMount *)fn_8012E460((ResTocNodePool *)&tocManager->pool);
+    if (mountNode == 0) {
+        fn_8012E2CC(tocManager);
+        mountNode = (ResTocMount *)fn_8012E460((ResTocNodePool *)&tocManager->pool);
     }
-    if (mount == 0) goto check;
-    fn_8012DFE8(mount, (const char *)resName, (s32)loadTocFile(&manager->unk_0x4, (const char *)resName));
-    fn_8012DFCC((Unk8012DFCCList *)&manager->mounts, (Unk8012DFCCNode *)mount);
-    fn_8012DEE4(manager);
-    found = 1;
+    if (mountNode == 0) goto check;
+    fn_8012DFE8(mountNode, (const char *)setName, (s32)loadTocFile(&tocManager->unk_0x4, (const char *)setName));
+    fn_8012DFCC((Unk8012DFCCList *)&tocManager->mounts, (Unk8012DFCCNode *)mountNode);
+    fn_8012DEE4(tocManager);
+    alreadyMounted = 1;
 check:
-    if (found == 0) {
+    if (alreadyMounted == 0) {
 not_found:
-        ((void *(*)(const char *, void **))fn_8012BD98)((const char *)resName, &gResourceSetList);
+        ((void *(*)(const char *, void **))fn_8012BD98)((const char *)setName, &gResourceSetList);
     }
 }
 
