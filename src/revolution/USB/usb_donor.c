@@ -542,6 +542,10 @@ static IPCResult __CtrlMsgInt(s32 fd, u8 requestType, u8 request, u16 value,
                               u16 index, u16 length, void* buffer,
                               USBCallback callback, void* callbackArg,
                               u8 async) {
+    /* Send a USB control message over IOS ioctlv: build the 6-in/1-out vector
+       set from the request fields, flush the DC, then either run it synchronously
+       or hand it to the async path with a USBCommandBlock whose clean[] list
+       frees the temporaries in the callback. */
     IPCResult result;
     IPCIOVector* vectors;
     u8* requestTypeWork;
