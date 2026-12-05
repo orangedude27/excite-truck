@@ -672,7 +672,7 @@ extern int lbl_8055A0DC;
 extern f32 lbl_80561844;
 extern void fn_80148070(void *, s32, s32);
 extern void fn_80148134(f32 *, f32 *, s32, f32, f32);
-extern void fn_800103B8(s32, s32, s32 *, s32, f32, f32, f32, f32, ...);
+extern void drawWordWrappedText(s32, s32, s32 *, s32, f32, f32, f32, f32, ...);
 extern void fn_801473F8(void *, const char *, ...);
 #pragma scheduling invalid_target
 #pragma cplusplus on
@@ -710,7 +710,7 @@ extern "C" void fn_80161438(s32 arg0, s32 arg1, s32 arg_sp0) {
         f32 firstValue = *(f32 *)((u8 *)temp_r3 + 0x10);
         f32 settingValue = *(f32 *)((u8 *)temp_r3_3 + 0x10);
         f32 delta = firstValue - lbl_80561844;
-        fn_800103B8(*(s32 *)((u8 *)temp_r3_3 + 0x18),
+        drawWordWrappedText(*(s32 *)((u8 *)temp_r3_3 + 0x18),
             *(s32 *)((u8 *)temp_r3_3 + 0x14), (s32 *)&lbl_8055A0DC, arg1,
             settingValue, spC, sp8, delta);
         fn_801473F8(lbl_8055E2E0, (const char *)text + 0xFC,
@@ -2196,7 +2196,7 @@ extern "C" s32 fn_801631E0(void *arg0) {
         f32 barFill = *(f32 *)((u8 *)artworkBar + 0x10);
         f32 textScale = *(f32 *)((u8 *)bodyTextElem + 0x10);
         f32 fill = barFill - lbl_80561860; // 100.0f = a full bar
-        fn_800103B8(*(s32 *)((u8 *)bodyTextElem + 0x18),
+        drawWordWrappedText(*(s32 *)((u8 *)bodyTextElem + 0x18),
             *(s32 *)((u8 *)bodyTextElem + 0x14), (s32 *)&lbl_8055A0DC /* "%s" */, bodyStr,
             textScale, screenX, screenY, fill);
     }
@@ -2581,7 +2581,7 @@ extern "C" s32 fn_80163C38(void *arg0) {
         fn_80148134(&screenX, &screenY, mode, x, y);
         fill = *(f32 *)(barElem + 0x10) - lbl_80561860;
         scale = *(f32 *)(textElem + 0x10);
-        fn_800103B8(*(s32 *)(textElem + 0x18), *(s32 *)(textElem + 0x14), (s32 *)&lbl_8055A0DC, msgId, scale, screenX, screenY, fill);
+        drawWordWrappedText(*(s32 *)(textElem + 0x18), *(s32 *)(textElem + 0x14), (s32 *)&lbl_8055A0DC, msgId, scale, screenX, screenY, fill);
     }
     if (*(f32 *)((u8 *)hud + 0x8C) > lbl_8056185C) {
         ((UiManager *)lbl_8055E2E0)->getText(uiNames + 0x110);

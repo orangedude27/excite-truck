@@ -601,7 +601,7 @@ extern void fn_80148070(void *, s32, s32);
 extern void fn_80148134(f32 *, f32 *, s32, f32, f32);
 extern s32 getLocalizedText(s32);
 extern void fn_801476C4(void);
-extern void fn_800103B8(s32, s32, f32, f32, f32, f32, const char *, ...);
+extern void drawWordWrappedText(s32, s32, f32, f32, f32, f32, const char *, ...);
 extern void fn_80011A2C(void);
 extern f32 lbl_80560248;
 extern s32 lbl_80560240;
@@ -650,7 +650,7 @@ extern "C" void fn_8000CD24(void) {
     fn_80148134(&out0, &out1, *(s32 *)((u8 *)temp + 0xC), *(f32 *)((u8 *)temp + 4), *(f32 *)((u8 *)temp + 8));
     s32 name = getLocalizedText(names[lbl_8055D420]);
     f32 t10 = *(f32 *)((u8 *)temp + 0x10);
-    ((void (*)(s32, s32, f32, f32, f32, f32, const char *, ...))fn_800103B8)(
+    ((void (*)(s32, s32, f32, f32, f32, f32, const char *, ...))drawWordWrappedText)(
         *(s32 *)((u8 *)temp + 0x18),
         *(s32 *)((u8 *)temp + 0x14),
         t10,

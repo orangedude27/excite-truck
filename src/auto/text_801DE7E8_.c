@@ -501,7 +501,7 @@ extern int lbl_8055AE28;
 extern char lbl_803395C4[];
 extern int isPhysicsReady(void);
 extern void fn_80011278(int, float, float, float, float);
-extern void fn_800103B8(int, int, float, float, float, float, const char *, ...);
+extern void drawWordWrappedText(int, int, float, float, float, float, const char *, ...);
 extern void fn_8000FF88(int, int, const char *, float, float, float, ...);
 extern void fn_801DE890(int);
 extern void fn_80011A2C(void);
@@ -532,7 +532,7 @@ extern "C" int drawPopup(void) {
         } else {
             fn_80011278(-1, lbl_80562BF8, lbl_80562BFC, lbl_80562C00, lbl_80562C04);
             entry = (struct PopupEntry *)(base + gPopupId * 0x1C);
-            fn_800103B8(-1, 0xC, gDefaultEffectsVolume, lbl_80562BE8, lbl_80562C08, lbl_80562C0C, (const char *)&lbl_8055AE28, entry->message);
+            drawWordWrappedText(-1, 0xC, gDefaultEffectsVolume, lbl_80562BE8, lbl_80562C08, lbl_80562C0C, (const char *)&lbl_8055AE28, entry->message);
             fn_8000FF88(-1, 0xC, (const char *)lbl_803395C4, gDefaultEffectsVolume, lbl_80562BE8, lbl_80562C10);
             fn_801DE890(gPopupId);
         }

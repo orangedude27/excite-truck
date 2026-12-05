@@ -862,7 +862,7 @@ void drawDashHelperText(s32 color, s32 fontId, const char *fmt, f32 y, f32 x, f3
    word-wrapped draw of it (Text_drawWordWrapped) with the default UI font (lbl_8055D490) in the
    given color/flags at (x, y), wrapped at `width` and drawn at `scale` times the UI
    scale factor lbl_805602C8. The trailing 1 selects Text_drawWordWrapped's queued-draw mode. */
-void fn_800103B8(s32 color, s32 flags, f32 scale, f32 x, f32 y, f32 width, const char *fmt, ...) {
+void drawWordWrappedText(s32 color, s32 flags, f32 scale, f32 x, f32 y, f32 width, const char *fmt, ...) {
     char buffer[0x200];
     va_list args;
     va_start(args, fmt);
