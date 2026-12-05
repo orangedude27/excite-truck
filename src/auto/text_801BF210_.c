@@ -452,7 +452,7 @@ void buildOrthonormalBasis(char *base, float *out, FV3 *points) {
 
 #pragma scheduling invalid_target
 /* Transform a 3D point by a 3x4 matrix (3x3 rotation/scale in elements 0-8, translation in 9-11) into out; handles out == in. */
-void transformPoint(float *out, float *in, const float *mtx) {
+/* Transform a 3D point by a 3x4 matrix (3x3 rotation/scale in elements 0-8, translation in 9-11) into out; handles out == in. */ void transformPoint(float *out, float *in, const float *mtx) {
     if (out == in) {
         float x, y, z;
         float m0, m3, m6, m1, m4, m7, m2, m5, m8;
