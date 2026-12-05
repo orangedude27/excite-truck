@@ -1911,7 +1911,7 @@ s32 WUDiDeleteDevice(void)
     return WUD_STATE_DELETE_CLEANUP_SETTING;
 }
 
-void fn_80069D80(void) {
+void deleteAllDevicesFiber(void) {
     /* Advances the WUD device-delete state machine (wudCB control block, state at +0xD): clears busy flag (+0xC), steps through visibility off, terminate/delete, SC BT device-info flush, then restores visibility and invokes the completion callback (+8). */
     extern s32 WUDiDeleteDevice(void);
     extern s32 SCCheckStatus(void);
