@@ -228,7 +228,7 @@ static inline void push_fmt(u32 vtxfmt)
     GX_WRITE_CP_STRM_REG(8, (s32)vtxfmt, gx->vatB[vtxfmt]);
 }
 
-void __GXInitRevisionBits(void)
+/* Initialize the GX revision bits: set the vatA/vatB format revision flags and push each vertex-attribute format to the CP, then load XF registers 0x1000/0x1012 and the BP register with their revision values. */ void __GXInitRevisionBits(void)
 {
     u32 i;
 
