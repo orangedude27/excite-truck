@@ -25,7 +25,7 @@ extern void fn_80129C80(int, u32, u32);
 extern int  fn_80129D18(int, int);
 extern int  fn_80278A1C(const char* fmt);
 extern void fn_80130390(void);
-extern void fn_8012DDA8(void);
+extern void queueResourceSetTocLoad(void);
 extern void releaseResourceSet(void);
 extern int  ResolveMenuSelectionByName(const char*);
 extern int  sprintf(char*, const char*, ...);
@@ -228,7 +228,7 @@ void LoadInitTableResources(void) DECOMP_DONT_INLINE {
 
     for (initEntry = sInitTable; *initEntry != 0; initEntry++) {
         fn_80004AB8(*initEntry);
-        fn_8012DDA8();
+        queueResourceSetTocLoad();
     }
 
 #undef sInitTable

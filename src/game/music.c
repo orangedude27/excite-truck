@@ -294,7 +294,7 @@ void fn_8020A400(void) {
 }
 
 extern int sprintf(char*, const char*, ...);
-extern void fn_8012DDA8(void*);
+extern void queueResourceSetTocLoad(void*);
 extern void WaitForNamedResource(void*);
 extern void fn_80127C90(void*, const char*);
 extern const char lbl_8033C2DC[];
@@ -325,7 +325,7 @@ extern const char lbl_8055B588;
         sprintf(local.songPathBuf, &lbl_8055B568, *trackIdPtr);
         *loadedFlagPtr = zero;
         Abend_Log(lbl_8033C2F0, local.songPathBuf);
-        fn_8012DDA8(local.songPathBuf);
+        queueResourceSetTocLoad(local.songPathBuf);
         trackIdx += 1;
         trackIdPtr++;
         loadedFlagPtr++;

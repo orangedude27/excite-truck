@@ -1415,11 +1415,11 @@ extern "C" s32 fn_8012BE90(void) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma scheduling reset
-extern "C" void fn_8012DDA8(s32);
+extern "C" void queueResourceSetTocLoad(s32);
 extern "C" void WaitForNamedResource(s32);
 /* Queue the named resource for loading, then wait until it has finished. */
 extern "C" void fn_8012BEF0(s32 resName) {
-    fn_8012DDA8(resName);
+    queueResourceSetTocLoad(resName);
     WaitForNamedResource(resName);
 }
 
@@ -2314,7 +2314,7 @@ extern "C" void fn_8012D8A8(s32 arg0) {
 struct ResTocMount {  // one resource set whose load is in flight, 0x50 bytes
     void *poolNext;   // 0x00: next node of the pool list it is on, free or in use (fn_8012E460)
     ResTocMount *next;
-    s32 uses;         // 0x08: times this set has been asked for (fn_8012DDA8)
+    s32 uses;         // 0x08: times this set has been asked for (queueResourceSetTocLoad)
     char name[0x40];  // 0x0C: resource set name, e.g. "tracks"
     void *request;    // 0x4C: fn_8012CAA0 request reading the set (fn_8012DFE8)
 };
@@ -2569,7 +2569,7 @@ extern "C" void *fn_8012E460(void *);
 extern "C" s32 readListSlot(s32 *);
 extern "C" const char lbl_8032ACE0[];
 #pragma use_lmw_stmw off
-extern "C" void fn_8012DDA8(s32 resName) {
+extern "C" void queueResourceSetTocLoad(s32 resName) {
     /* Queue the named resource set's external TOC ("<set>.toc") for loading:
      * reuse an existing mount and bump its use count, or allocate a fresh node
      * from the manager's pool and enqueue it. On failure fall back to the
@@ -2613,7 +2613,7 @@ extern "C" s32 fn_8012CC24(void *, void *);
 #pragma push
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-/* Work the manager's load queue (fn_8012DDA8 queues a set and calls this): while
+/* Work the manager's load queue (queueResourceSetTocLoad queues a set and calls this): while
  * the set at the head has no read in flight, start one with fn_8012CC24; once
  * its request has the set in memory, give the loaded resource the use count the
  * queue collected, mark it ready and retire the queue node.  Stops as soon as

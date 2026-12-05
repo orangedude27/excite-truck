@@ -51,7 +51,7 @@ body:
 }
 extern void boundedSprintf(void*, s32, void*, s32);
 extern u8 lbl_80558A14;
-extern void fn_8012DDA8(void*);
+extern void queueResourceSetTocLoad(void*);
 extern void releaseResourceSet(void*);
 extern void fn_801DCDA0(void);
 extern void fn_801DCDA4(void);
@@ -350,7 +350,7 @@ void fn_8000AB48(void* arg0, s32 arg1) {
         fn_8000AA9C(p);
         p += 0x78;
     }
-    fn_8012DDA8(&lbl_802FBC7C);
+    queueResourceSetTocLoad(&lbl_802FBC7C);
     musicPreRaceSetup(arg0);
     fn_802103B8(arg0);
 }
@@ -385,15 +385,15 @@ u32 fn_8000AC38(void) {
 
 // Enters a track: queues the track effect sets whose names loadTrackResources built in
 // the block at lbl_8034F4C8 (+0x18 always, +0x58 while lbl_8055D3B4, +0x98 while
-// lbl_8055D3B5); fn_8012DDA8 loads one by name.  fn_801DCDA0 is an empty stub.
+// lbl_8055D3B5); queueResourceSetTocLoad loads one by name.  fn_801DCDA0 is an empty stub.
 void fn_8000A7A8(void) {
     char* base = (char*)&lbl_8034F4C8;
     if (lbl_8055D3B4 != 0) {
-        fn_8012DDA8(base + 0x58);
+        queueResourceSetTocLoad(base + 0x58);
     }
-    fn_8012DDA8(base + 0x18);
+    queueResourceSetTocLoad(base + 0x18);
     if (lbl_8055D3B5 != 0) {
-        fn_8012DDA8(base + 0x98);
+        queueResourceSetTocLoad(base + 0x98);
     }
     fn_801DCDA0();
 }
@@ -535,7 +535,7 @@ void fn_8000AA9C(void* carName) {
     if (firstChar == 0) {
         return;
     }
-    fn_8000A688(fn_8012DDA8, (s32)carName);
+    fn_8000A688(queueResourceSetTocLoad, (s32)carName);
 }
 
 /* If carName is a non-empty car-name string, release the effect loaded under

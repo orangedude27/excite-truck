@@ -508,7 +508,7 @@ void fn_8020C91C(s32 songId) {
 
 }
 
-extern void fn_8012DDA8(s32 *);
+extern void queueResourceSetTocLoad(s32 *);
 extern void boundedSprintf(char *, s32, const char *, ...);
 extern const char sPreRaceMusicStrings[];
 extern s32 sPreRaceTrackTable;
@@ -526,9 +526,9 @@ extern s32 lbl_8055B5DC;
     register s32 variant;
     songIdCopy = songId;
     boundedSprintf((char *)&sPreRaceSongName, 0x20, base + 0x34, songId);
-    fn_8012DDA8(&sPreRaceSongName);
-    fn_8012DDA8(lbl_8055B5D0);
-    fn_8012DDA8(lbl_8055B5D4);
+    queueResourceSetTocLoad(&sPreRaceSongName);
+    queueResourceSetTocLoad(lbl_8055B5D0);
+    queueResourceSetTocLoad(lbl_8055B5D4);
     dst = (char *)&sPreRaceTrackTable;
     i = 0;
     variant = 0;
