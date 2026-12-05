@@ -19722,7 +19722,7 @@ extern "C" f32 lbl_80560DC4;
 extern "C" void setupUntexturedGxState(void);
 extern "C" void GXSetTevColor(u32, void *);
 extern "C" void GXBegin(u8, u8, u16);
-extern "C" void fn_800C6610(void) {
+extern "C" void drawHomeButtonOverlay(void) {
     s32 i;
     u8 *entry;
     u8 *base = (u8 *)lbl_8055DD98;

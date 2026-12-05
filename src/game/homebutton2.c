@@ -374,7 +374,7 @@ extern void GXSetZMode(int, int, int);
 extern void GXSetCurrentMtx(int);
 extern void C_MTXOrtho(void *, float, float, float, float, float, float);
 extern void GXSetProjection(void *, int);
-extern void fn_800C6610(void);
+extern void drawHomeButtonOverlay(void);
 extern void gxInitRenderState(void);
 extern s32 HomeMenu_isWidescreen(void);
 extern float lbl_805651E0, lbl_805651E8, lbl_805651F0, lbl_805651F4;
@@ -422,7 +422,7 @@ void HomeMenu_setupGXForOverlay(void) {
         else
             C_MTXOrtho(projection, gOrthoTop, gOrthoBottom, gOrthoLeft4x3, gOrthoRight4x3, gOrthoNear, gOrthoFar);
         GXSetProjection(projection, 1);
-        if ((u8)gHomeMenuActive != 0) fn_800C6610();
+        if ((u8)gHomeMenuActive != 0) drawHomeButtonOverlay();
         gxInitRenderState();
     }
 #undef gOrthoFar
