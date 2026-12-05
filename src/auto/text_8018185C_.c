@@ -126,7 +126,7 @@ extern void fn_801BE400(int, float *, float);
 extern void fn_801D1810(int, int);
 extern void fn_801E9DD0(void *, float, float);
 extern void fn_8026A394(void *, int, int);
-extern void fn_8018A8A8();
+extern void applyWaveAnimationOffsets();
 extern double fn_8002EFB4(float, double); /* fmod: frame-time phase wrapped by a wave period */
 extern double lbl_80561F20, lbl_80561F30, lbl_80561F40; /* wave periods 1.575, 1.515, 1.535 */
 extern float lbl_80561F38, lbl_80561F3C, lbl_80561F48, lbl_80561F4C, lbl_80561F50; /* wave scales/centres (z,y,x) and position scale -227.25 */
@@ -233,32 +233,39 @@ void fn_8018185C(void *arg0, const float *arg1)
   float x2;
   float y2;
   float t;
-  x = arg1[1];
+  float temp;
+  float temp2;
+  float temp3;
+  float out10;
+  temp2 = arg1[1];
+  x = temp2;
   out[7] = x;
-  out[10] = arg1[3];
   out[6] = 1.35152f * arg1[5];
+  out[10] = arg1[3];
   x = (x > 1e-05f) ? (x) : (1e-05f);
-  y = (5252.0f * arg1[0]) / x;
-  out[9] = 0.0f;
+  temp3 = arg1[3];
+  delta = out[7] - temp3;
+  temp = 5252.0f * arg1[0];
+  y = 1.35152f * (temp / x);
   first = 1.35152f * arg1[2];
-  y = 1.35152f * y;
-  delta = out[7] - arg1[3];
+  out[9] = 0.0f;
   denom = delta * delta;
   denom = (denom > 1e-05f) ? (denom) : (1e-05f);
   slope1 = (y - first) / denom;
-  out[8] = y / 8000.0f;
   out[0] = slope1;
-  out[1] = out[6] + (((-2.0f) * slope1) * arg1[3]);
-  out[2] = first + (slope1 * (arg1[3] * arg1[3]));
-  x2 = arg1[4] - ((0, out[10]));
+  out[1] = out[6] + (((-2.0f) * slope1) * temp3);
+  out[2] = first + (slope1 * (temp3 * temp3));
+  out[8] = y / 8000.0f;
+  out10 = out[10];
+  x2 = arg1[4] - out10;
   y2 = x2 * x2;
   second = 1.35152f * (0.3f * arg1[2]);
   t = 1.35152f * arg1[2];
   y2 = (y2 > 0.0001f) ? (y2) : (0.0001f);
   second = (second - t) / y2;
+  out[4] = out[6] + (((-2.0f) * second) * out10);
   out[3] = second;
-  out[5] = t + (second * (out[10] * out[10]));
-  out[4] = out[6] + (((-2.0f) * second) * out[10]);
+  out[5] = t + (second * (out10 * out10));
 }
 #pragma scheduling on
 
@@ -1544,9 +1551,9 @@ void fn_80183E7C(void *arg0) {
 // Default callback / stub: always reports failure (0).
 int fn_80186DDC(void) { return 0; }
 
-/* Tail-call wrapper that forwards to fn_8018A8A8. */
+/* Tail-call wrapper that forwards to applyWaveAnimationOffsets. */
 void fn_80186DE4(void) {
-    fn_8018A8A8();
+    applyWaveAnimationOffsets();
 }
 
 extern void fn_80190E6C(void);
@@ -2789,62 +2796,61 @@ void fn_8018A6F4(void *object) {
 extern void fn_801C1CBC(void *, int, void *, int, void *, int, void *);
 void fn_8018A750(void *arg0, int arg_sp0)
 {
-  struct
-  {
-    int entries[4][3];
-    float vectors[4][4];
-    unsigned int records[4][10];
-  } work;
+  struct Point { float x, y, z, a, b; };
+  struct Link { int a, b; float distance, value; };
+  struct Anchor { int index; void *matrix; int unused; };
+  struct Point points[8];
+  struct Link links[4];
+  struct Anchor anchors[4];
   char *base = (char *) arg0;
   int handle = *((int *) (base + 0x26C4));
-  int twice;
   int count;
+  int count2;
+  int twice;
   if (handle != 0)
   {
     fn_801C2170(handle, *((void **) (base + 0x26C0)), base + 0x70);
   }
   if ((*((volatile int *) (base + 0x26C8))) != 0)
   {
+    int i = 0;
     count = *((int *) (((char *) (*((void * volatile *) (base + 0x26C0)))) + 0xC8));
+    count2 = count;
     twice = count * 2;
     if (count > 0)
     {
-      int i = 0;
+      struct Link *vec = links;
       int slot = 0;
+      struct Anchor *entry = anchors;
       int k = 0;
-      unsigned int *record = work.records[0];
-      float *vec = work.vectors[0];
-      int *entry = work.entries[0];
       float one = lbl_80561CD0;
       float half = lbl_80561CDC;
-      for (i = 0; i < (*((int *) (((char *) (*((void * volatile *) (base + 0x26C0)))) + 0xC8))); i += 1)
+      do
       {
-        float *p = (float *) record;
-        p[0] = *((float *) (base + 0x94));
-        p[1] = *((float *) (base + 0x98));
-        p[2] = *((float *) (base + 0x9C));
-        p[3] = one;
-        p[4] = half;
-        record[5] = record[0];
-        record[6] = record[1];
-        record[7] = record[2];
-        p[8] = one;
-        p[9] = half;
-        ((int *) vec)[0] = slot;
-        ((int *) vec)[1] = slot + 1;
-        vec[2] = lbl_80561CAC;
-        vec[3] = one - (*((float *) (((char *) (*((void * volatile *) (base + 0x26C0))) + 0xA8) + k)));
-        entry[0] = slot;
-        entry[1] = (int) (base + 0x70);
-        entry[2] = 0;
-        record += 10;
-        vec += 4;
-        entry += 3;
+        struct Point *pt = &points[i * 2];
+        pt[0].x = *((float *) (base + 0x94));
+        pt[0].y = *((float *) (base + 0x98));
+        pt[0].z = *((float *) (base + 0x9C));
+        pt[0].a = one;
+        pt[0].b = half;
+        *(V3 *)&pt[1] = *(V3 *)&pt[0];
+        vec->a = slot;
+        pt[1].a = one;
+        pt[1].b = half;
+        vec->b = slot + 1;
+        vec->distance = lbl_80561CAC;
+        vec->value = one - (*((float *) (((char *) (*((void * volatile *) (base + 0x26C0))) + 0xA8) + k)));
+        entry->index = slot;
+        entry->matrix = (void *) (base + 0x70);
+        entry->unused = 0;
+        entry += 1;
+        vec += 1;
         slot += 2;
         k += 8;
-      }
+        i += 1;
+      } while (i < (*((int *) (((char *) (*((void * volatile *) (base + 0x26C0)))) + 0xC8))));
     }
-    fn_801C1CBC((void *) (*((int *) (base + 0x26C8))), twice, work.records, count, work.vectors, count, work.entries);
+    fn_801C1CBC((void *) (*((int *) (base + 0x26C8))), twice, points, count, links, count2, anchors);
   }
 }
 
@@ -2854,7 +2860,7 @@ void fn_8018A750(void *arg0, int arg_sp0)
 /* Apply time-varying offsets to an object's two animation resources (handles at
  * +0x26C4/+0x26C8): the first gets a sawtooth wave derived from three fmod phases of
  * the frame time, the second gets the object's position scaled by a fixed constant. */
-void fn_8018A8A8(void *object) {
+void applyWaveAnimationOffsets(void *object) {
     float fallVector[3];
     float upVector[3];
     float zeroVector[3];
@@ -3199,7 +3205,7 @@ extern void fn_801BEB30(int, int *);
 int fn_8018AF04(void *arg0) {
     unsigned char *p = (unsigned char *)arg0;
     void *path;
-    unsigned char *obj;
+    register unsigned char *obj;
     float zero;
     float tailZero;
     struct {
@@ -3232,14 +3238,14 @@ int fn_8018AF04(void *arg0) {
         path = p + 0x20F8;
     fn_8018F2C0(arg0, path);
     a = *(int *)(p + 0x241C);
-    b = *(int *)(p + 0x2490);
     d = *(int *)(p + 0x2578);
     c = *(int *)(p + 0x2504);
-    tx = *(float *)(p + 0x23E8);
     ty = *(float *)(p + 0x245C);
+    tx = *(float *)(p + 0x23E8);
     tz = *(float *)(p + 0x24D0);
     tw = *(float *)(p + 0x2544);
     a &= ~8;
+    b = *(int *)(p + 0x2490);
     b &= ~8;
     c &= ~8;
     d &= ~8;
@@ -3264,11 +3270,13 @@ int fn_8018AF04(void *arg0) {
     zero = lbl_80561CAC;
     *(float *)(obj + 0x7C) = w;
     frame.values[0] = x;
+    obj = (unsigned char *)frame.obj;
     *(float *)(obj + 0x130) = zero;
     *(float *)(obj + 0x134) = zero;
     *(float *)(obj + 0x138) = zero;
     *(float *)(obj + 0x13C) = zero;
     frame.values[1] = y;
+    obj = (unsigned char *)frame.obj;
     *(float *)(obj + 0x140) = zero;
     *(float *)(obj + 0x144) = zero;
     *(float *)(obj + 0x148) = zero;
@@ -3288,7 +3296,7 @@ int fn_8018AF04(void *arg0) {
         *(int *)(p + 0x26B0) = -1;
         *(int *)(p + 0x1E40) = 0;
         if (*fn_801E1F44() == 1)
-            resetSceneLights(arg0);
+            fn_8018F6F8(arg0);
         tailZero = lbl_80561CAC;
         *(float *)(p + 0x2650) = tailZero;
         *(float *)(p + 0x264C) = tailZero;
