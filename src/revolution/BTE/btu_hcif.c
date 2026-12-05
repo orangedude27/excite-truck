@@ -117,7 +117,7 @@ static void btu_hcif_store_cmd(BT_HDR *p_buf)
  * drop everything except command-complete/command-status events. Otherwise pass
  * the parameters to the btu_hcif_* handler for the event code; event 0xEF has no
  * named code and is handled as a vendor-specific event. */
-void btu_hcif_process_event(BT_HDR *p_msg)
+/* Dispatch one HCI event from the controller: parse event code and length, ignore everything except command-complete/command-status while the controller is still waiting for its reset-complete, then hand the parameters to the btu_hcif_* handler for that event code. */ void btu_hcif_process_event(BT_HDR *p_msg)
 {
 	UINT8 *p = (UINT8 *)(p_msg + 1) + p_msg->offset;
 	UINT8 hci_evt_code;
