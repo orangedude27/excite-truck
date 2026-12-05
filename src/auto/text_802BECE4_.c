@@ -152,7 +152,7 @@ float fn_802BEFB4(void) {
 #pragma dont_inline reset
 
 extern u32 lbl_802FABA0[];
-float fn_802BF02C(float x, int unused) {
+float sampleAlphaCurve(float x, int unused) {
     /* Sample the fixed 7-point (x,y) curve from lbl_802FABA0 at x: find the first segment whose
        upper x exceeds x, clamp the segment fraction to [0,1], and linearly interpolate y. */
     struct Pair { float x, y; } points[7];
@@ -205,7 +205,7 @@ extern double fn_8002EFB4(double, double);
 extern double cos(double);
 extern void fn_802C9648(float);
 extern void gxSetTexCoordMtxFlag(void);
-extern float fn_802BF02C(float, int);
+extern float sampleAlphaCurve(float, int);
 extern void fn_802C9900(float);
 extern void gxLoadTexMtx(void *, int);
 extern void DrawModelInstance(int);
@@ -307,7 +307,7 @@ void fn_802BF160(void)
     ((volatile float *) scratch)[3] = f2;
     ((volatile float *) scratch)[5] = f0;
     ((volatile float *) scratch)[7] = f4;
-    fn_802C9900(fn_802BF02C(f27, (int) m6));
+    fn_802C9900(sampleAlphaCurve(f27, (int) m6));
     gxLoadTexMtx(0, (int) scratch);
     fn_802C7040(lbl_8055CF6C);
     ++i;
