@@ -33,7 +33,7 @@ extern "C" void** lbl_8055D5FC;
 extern "C" void** lbl_8055D600;
 extern "C" void** lbl_8055D604;
 extern "C" void** betalytLayout;
-extern "C" void** lbl_8055D5F8;
+extern "C" void** betalyt2Layout;
 
 class CleanupEntry {
 public:
@@ -150,7 +150,7 @@ extern "C" void fn_8001DB54(void) {
     const char* base = lbl_802FDB68;
 
     betalytLayout = (void**)fn_80145E70((void*)(base + 0));
-    lbl_8055D5F8 = (void**)fn_80145E70((void*)(base + 0xC));
+    betalyt2Layout = (void**)fn_80145E70((void*)(base + 0xC));
     lbl_8055D5FC = (void**)fn_80145E70((void*)(base + 0x1C));
     lbl_8055D600 = (void**)fn_80145E70((void*)(base + 0x28));
     lbl_8055D604 = (void**)fn_80145E70((void*)(base + 0x38));
@@ -210,7 +210,7 @@ extern "C" s32 fn_8001DD2C(s32 object, s32 deleteFlag) {
 /* Global layout pane containers built by fn_8001DB54, named after the
  * layout resources they hold ("betalyt.val", "betares.val", etc.). */
 #define sBetalytLayout     betalytLayout
-#define sBetalyt2Layout    lbl_8055D5F8
+#define sBetalyt2Layout    betalyt2Layout
 #define sBetaresLayout     lbl_8055D5FC
 #define sBetares2Layout    lbl_8055D600
 #define sLaptitleLayout    lbl_8055D604
@@ -345,7 +345,7 @@ extern "C" u32 lbl_80558D00;
     char scoreText[0x14];
 
     if (GetRacerCount() == 2)
-        layout = (PaneContainer*)lbl_8055D5F8;   // "betalyt_2.val"
+        layout = (PaneContainer*)betalyt2Layout;   // "betalyt_2.val"
     else
         layout = (PaneContainer*)betalytLayout;   // "betalyt.val"
 
@@ -454,7 +454,7 @@ extern "C" s32 fn_8001E26C(s32 object, s32 deleteFlag) {
     slot[3] = *(f32*)((u8*)truck + 0x25A0);
     PaneContainer* layout;
     if (GetRacerCount() == 2) {
-        layout = (PaneContainer*)lbl_8055D5F8;   /* "betalyt_2.val" */
+        layout = (PaneContainer*)betalyt2Layout;   /* "betalyt_2.val" */
     } else {
         layout = (PaneContainer*)betalytLayout;   /* "betalyt.val" */
     }
@@ -601,7 +601,7 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
 
     value = fn_801609C4(slotId);
     if (GetRacerCount() == 2) {
-        layout = (PaneContainer *)lbl_8055D5F8;
+        layout = (PaneContainer *)betalyt2Layout;
     } else {
         layout = (PaneContainer *)betalytLayout;
     }
