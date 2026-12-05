@@ -99,7 +99,7 @@ struct SparkSystem {
     f32 log2Value;       /* +0x18 log2(40/3) */
 };
 
-/* Settings handed to the particle emitter factory fn_8028E2F8; fn_8028E61C
+/* Settings handed to the particle emitter factory fn_8028E2F8; clearEffectArgs
    clears the first 0x8C bytes and initEffectFromArgs copies them into the new
    emitter, which keeps them at the same offsets.  fn_8028E654 reads the same
    fields from an emitter's parameter file (the key names are quoted below);
@@ -658,13 +658,13 @@ void fn_8028B3CC(void) {
     extern s32 lbl_8055D430, lbl_8055F704;
     extern char lbl_80348C10[], lbl_80348C1C[];
     extern f32 lbl_8056432C, lbl_80564328, lbl_80564330, lbl_80564364, lbl_80564368, lbl_8056436C, lbl_80564370, lbl_8056434C;
-    extern void fn_8028E61C(void *);
+    extern void clearEffectArgs(void *);
     extern s32 fn_8028E2F8(void *, void *, void *);
     struct EfSettings cfg;
     char *texture = lbl_80348C10;
     s32 enabled = ((lbl_8055D430 & 1) && (lbl_8055D430 & 8)) ? 1 : 0;
     if (enabled) {
-        fn_8028E61C(&cfg);
+        clearEffectArgs(&cfg);
         cfg.maxEntries = 0x80;
         cfg.life = lbl_80564328;
         cfg.phaseStep = lbl_8056432C;

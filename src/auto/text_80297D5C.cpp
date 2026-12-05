@@ -216,7 +216,7 @@ extern "C" void fn_80297DC8(void *arg0)
   *((unsigned char *) (((char *) arg0) + 0x89)) = 1;
 }
 
-    extern "C" void* fn_8028E61C(void*);
+    extern "C" void* clearEffectArgs(void*);
     extern "C" void fn_80297DC8(void*);
     extern "C" void* fn_8028E2F8(void*, void*, void*);
     extern "C" char lbl_80349450[];
@@ -224,7 +224,7 @@ extern "C" void fn_80297DC8(void *arg0)
 /* Create the "torch fire" effect instance and store its handle. */
 extern "C" void fn_80297E90(void) {
     char effectInitData[0x98];
-    fn_8028E61C(effectInitData);
+    clearEffectArgs(effectInitData);
     fn_80297DC8(effectInitData);
     lbl_8055F7E0 = fn_8028E2F8(effectInitData, lbl_80349450, lbl_8055CA80);
 }
@@ -809,7 +809,7 @@ extern "C" void fn_802991BC(void *out) {
         char xa0[8];
     } effectDesc;
 
-    fn_8028E61C(&effectDesc.x18);
+    clearEffectArgs(&effectDesc.x18);
     effectDesc.x1C = 0x80;
     effectDesc.x20 = lbl_805645C8;
     effectDesc.x24 = lbl_80564598;
@@ -1255,7 +1255,7 @@ void fn_80299A88(void *arg0, void *out, unsigned int unused, float scale) {
     char *cursor;
     int n;
     (void)arg0;
-    fn_8028E61C(&init[0x68/4]);
+    clearEffectArgs(&init[0x68/4]);
     *(int *)&init[0x6c/4] = 0xA0; init[0x70/4] = lbl_80564590; init[0x74/4] = lbl_80564590;
     *(int *)&init[0x68/4] = 1;
     init[0x14/4] = lbl_805645E4; init[0x18/4] = lbl_805645E4; init[0x1c/4] = lbl_805645E4;
@@ -1620,7 +1620,7 @@ extern "C" void *fn_8029A6F4(void *owner) {
     } args;
 
     fn_8029A8B8(owner);
-    fn_8028E61C(args.desc);
+    clearEffectArgs(args.desc);
     memset(args.desc, 0, 0x8C);
 
     *(int *)args.desc = 1;
@@ -2654,7 +2654,7 @@ extern "C" void fn_8029BEF8(void *out) {
     unsigned char raw[0xA8];
     float b4, b0, g, f, e, d, y, x, c;
     int one, size, size2, count;
-    fn_8028E61C(raw + 0x18);
+    clearEffectArgs(raw + 0x18);
     x = lbl_80564590;
     one = 1;
     y = lbl_805645E4;

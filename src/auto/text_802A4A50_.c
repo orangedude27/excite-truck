@@ -464,7 +464,7 @@ s32 getTrackCount(void);
 void *getNoteTrack(s32);
 s32 fn_80287E20(void *, s32);
 void *fn_80287E80(void *, s32);
-void fn_8028E61C(void *);
+void clearEffectArgs(void *);
 s32 fn_8028E2F8(void *, void *, void *, f32, f32, f32, f32);
 int sprintf(char *, const char *, ...);
 #pragma scheduling on
@@ -490,7 +490,7 @@ extern "C" void fn_802A50F8(void) {
     void *track;
     struct Init *initPtr;
     base = lbl_80349BF0;
-    fn_8028E61C(&frame.init);
+    clearEffectArgs(&frame.init);
     frame.init.a = 0;
     frame.init.c[0] = lbl_80564868;
     frame.init.b = 256;
@@ -976,14 +976,14 @@ void fn_802A5FE4(void *arg0) {
                 off += 0xC;
                 k++;
             }
-            do { fn_801E5348(); } while (0);
+            fn_801E5348();
         }
         DrawList_RestoreNormalMode();
         fn_802C9A4C(saved);
         DrawList_setupMode3(o->unk10);
-        one = lbl_8056485C;
         c888 = lbl_80564888;
         c884 = lbl_80564884;
+        one = lbl_8056485C;
         i = 0;
         while (i < sScreenWidth / 64 + 1) {
             j = 0;

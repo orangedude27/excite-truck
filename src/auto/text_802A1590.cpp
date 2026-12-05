@@ -138,7 +138,7 @@ extern "C" float __fabsf(float);
 __declspec(section ".data") extern f32 lbl_80558DC4;
 extern "C" void fn_802A1B20(void*, s32);
 extern "C" void fn_802A1CC4(void);
-extern "C" void fn_8028E61C(void*);
+extern "C" void clearEffectArgs(void*);
 extern "C" void Event_RegisterHandler(void *, s32);
 #pragma scheduling invalid_target
 extern "C" void fn_802A1590(void) {
@@ -524,7 +524,7 @@ extern "C" void fn_802A1CC4(void) {
     void *name = lbl_803499E8;
     s32 enabled = ((lbl_8055D430 & 1) && (lbl_8055D430 & 8)) ? 1 : 0;
     if (enabled != 0) {
-        fn_8028E61C(&cfg);
+        clearEffectArgs(&cfg);
         cfg.maxEntries = 0x80;
         cfg.life = lbl_8056472C;
         cfg.phaseStep = lbl_80564730;
@@ -814,12 +814,12 @@ extern "C" void fn_802A2A38(void* particleSystem, const void* emitter) {
     *phase += 0.1f;
 }
 extern "C" void fn_802A2AE8(void* arg0, s32 arg1) {
-    /* Builds effect/config params in a stack buffer (0xA8 bytes), initializes via fn_8028E61C,
+    /* Builds effect/config params in a stack buffer (0xA8 bytes), initializes via clearEffectArgs,
        fills many fields from lbl_805647xx float constants, then creates/stores an effect object
        for "small trail dust" (lbl_80349A00) using fn_8028E2F8 into arg0+4. */
     u8 space[0xA8];
     u8* cfg = space;
-    fn_8028E61C(cfg + 0x18);
+    clearEffectArgs(cfg + 0x18);
     *(s32*)(cfg + 0x1C) = 0x200;
     *(f32*)(cfg + 0x20) = lbl_80564740;
     *(f32*)(cfg + 0x24) = lbl_80564730;
@@ -858,7 +858,7 @@ extern "C" void fn_802A2AE8(void* arg0, s32 arg1) {
 extern "C" void fn_802A2BF4(void* arg0, s32 arg1) {
     u8 space[0xA8];
     u8* config = space;
-    fn_8028E61C(config + 0x18);
+    clearEffectArgs(config + 0x18);
     *(s32*)(config + 0x1C) = 0x200;
     *(f32*)(config + 0x20) = lbl_80564730;
     *(f32*)(config + 0x24) = lbl_80564740;
@@ -897,7 +897,7 @@ extern "C" void fn_802A2BF4(void* arg0, s32 arg1) {
 void fn_802A2D04(void *arg0, s32 arg1) {
     char config[0xA8];
 
-    fn_8028E61C(&config[0x18]);
+    clearEffectArgs(&config[0x18]);
     *(s32 *)(config + 0x1c) = 0x100;
     *(f32 *)(config + 0x20) = lbl_80564730;
     *(f32 *)(config + 0x24) = lbl_80564730;
@@ -1066,7 +1066,7 @@ extern "C" void fn_802A2FCC(const void *arg0, const void *arg1, s32 arg2) {
         fn_8028E590(*(s32 *)((char *)arg0 + 4), (f32 *)&vec, third, adjustment);
 }
 #pragma pop
-// Effect creation descriptor for the effect builder fn_8028E2F8.  fn_8028E61C
+// Effect creation descriptor for the effect builder fn_8028E2F8.  clearEffectArgs
 // clears the 0x8C bytes that start at `mode`, and initEffectFromArgs copies them into
 // the new effect object verbatim (there at 0x00-0x89, i.e. 0x18 lower than
 // here); the six words before `mode` are not read by the builder.
@@ -1090,7 +1090,7 @@ extern "C" void fn_802A30BC(void *effectGroup, s32 effectRes) {
     // resolves effectRes and registers the effect under this name) and keep the
     // new effect handle in the group object at +4.
     EffectDesc desc;
-    fn_8028E61C(&desc.mode);
+    clearEffectArgs(&desc.mode);
     desc.emitterCount = 0x80;
     desc.emitRate = lbl_80564730;
     desc.phaseStep = lbl_80564734;
@@ -1142,7 +1142,7 @@ extern "C" void fn_802A30BC(void *effectGroup, s32 effectRes) {
  * keep the new effect handle in the owner's second effect slot (+8). */
 extern "C" void createLargeTrailSmokeEffect(void *effectGroup, s32 effectRes) {
     EffectDesc desc;
-    fn_8028E61C(&desc.mode);
+    clearEffectArgs(&desc.mode);
     desc.emitterCount = 0x40;
     desc.emitRate = lbl_805647D4;
     desc.phaseStep = lbl_805647F4;
@@ -1269,7 +1269,7 @@ extern "C" void fn_802A3500(void *effectGroup, s32 texture) {
     // binds the texture resource looked up by name and registers the effect
     // under its name) and keep the new effect handle in the group object at +4.
     EffectDesc desc;
-    fn_8028E61C(&desc.mode);
+    clearEffectArgs(&desc.mode);
     desc.emitterCount = 0x12c;
     desc.emitRate = lbl_805647C4;
     desc.phaseStep = lbl_80564734;
@@ -1403,7 +1403,7 @@ extern "C" void fn_802A37C8(void* arg0, s32 arg1) {
     u8 descBuf[0xA8];
     u8* desc = descBuf;
 
-    fn_8028E61C(desc + 0x18);
+    clearEffectArgs(desc + 0x18);
     *(s32*)(desc + 0x1C) = 0xC0;
     *(f32*)(desc + 0x20) = lbl_80564820;
     *(f32*)(desc + 0x24) = lbl_8056479C;
@@ -1500,7 +1500,7 @@ extern "C" void fn_802A3990(void *arg0, void *arg1, int arg2) {
     }
 }
 extern "C" s32 fn_8028E2F8(void*, void*, s32, s32);
-extern "C" void fn_8028E61C(void*);
+extern "C" void clearEffectArgs(void*);
 extern "C" int lbl_80349A80[];
 extern "C" f32 lbl_8056472C, lbl_80564730, lbl_80564734, lbl_80564738, lbl_8056475C, lbl_80564764, lbl_80564830;
 #pragma scheduling invalid_target
@@ -1508,7 +1508,7 @@ extern "C" void fn_802A3C50(void *owner, s32 param) {
     /* Initialize and create the "trail water" effect on owner+4. */
     struct Settings { f32 values[42]; } config;
     s32 *configWords = (s32 *)config.values;
-    fn_8028E61C(&config.values[6]);
+    clearEffectArgs(&config.values[6]);
     configWords[6] = 2;
     configWords[7] = 0x100;
     config.values[8] = lbl_80564734;
@@ -1642,7 +1642,7 @@ extern "C" void fn_802A4118(const void *particleSystem, const void *emitter)
     phase[2] += 0.1f;
 }
 #pragma scheduling on
-extern "C" void fn_8028E61C(void *);
+extern "C" void clearEffectArgs(void *);
 extern "C" f32 lbl_8056472C, lbl_80564730, lbl_80564734, lbl_80564738;
 extern "C" f32 lbl_8056475C, lbl_80564760, lbl_805647C8, lbl_80564830;
 extern "C" u8 lbl_80349A8C[];
@@ -1653,7 +1653,7 @@ extern "C" u8 lbl_80349A8C[];
  * effect handle at owner+4 (released by the destructor). */
 extern "C" void fn_802A41D8(void *owner, s32 textureResource) {
     u8 config[0xB0]; /* the 0x8C-byte creation descriptor sits at +0x18 */
-    fn_8028E61C(config + 0x18); /* memset the descriptor to 0 */
+    clearEffectArgs(config + 0x18); /* memset the descriptor to 0 */
     s32 mode = 2;
     s32 size = 0x100;
     *(s32 *)(config + 0x18) = mode; /* emission mode */

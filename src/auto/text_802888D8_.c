@@ -1,5 +1,5 @@
 __declspec(section ".data") extern int lbl_80348AE8;
-extern int fn_8028E61C(int *);
+extern int clearEffectArgs(int *);
 extern int fn_8028E2F8(int *, int *, int, int, float, float, float, float, float, float, float);
 extern float fn_801E7E24(void);
 __declspec(section ".data") extern int lbl_80348B24;
@@ -24,7 +24,7 @@ typedef struct {
 } fn_802897E0Frame;
 
 /* Stack block the smoke-effect creators (fn_80289154 .. fn_8028A084) fill in.
- * The nw4r::ef create-args start at sp20: fn_8028E61C clears the 0x8C bytes
+ * The nw4r::ef create-args start at sp20: clearEffectArgs clears the 0x8C bytes
  * there and fn_8028E2F8 hands them to the new effect, which copies them field
  * by field into itself in initEffectFromArgs.  Offsets into that block:
  *   +0x00 (sp20) int   effect type; initEffectFromArgs switches on it (type 1 looks up
@@ -467,7 +467,7 @@ int fn_80289154(int smokeSlots) {
     register int emitterCount;
     register int effectType;
 
-    fn_8028E61C((int *)&frame.sp20);
+    clearEffectArgs((int *)&frame.sp20);
     one = *(volatile float *)&lbl_8056428C;
     emitterCount = 0x60;
     pointNine = *(volatile float *)&lbl_80564288;
@@ -548,7 +548,7 @@ int fn_80289268(int arg0) {
     register int size;
     register int five;
 
-    fn_8028E61C((int *)&frame.sp20);
+    clearEffectArgs((int *)&frame.sp20);
     f12 = *(volatile float *)&lbl_805642B8;
     size = 0xA0;
     f11 = *(volatile float *)&lbl_805642BC;
@@ -632,7 +632,7 @@ int fn_80289394(int effectOwner) {
     register int size;
     register int five;
 
-    fn_8028E61C((int *)&frame.sp20);
+    clearEffectArgs((int *)&frame.sp20);
     f9 = *(volatile float *)&lbl_805642BC;
     size = 0x100;
     f5 = *(volatile float *)&lbl_805642C8;
@@ -782,7 +782,7 @@ void fn_802896E4(void *smokeSlots) {
     /* Create the "light exhaust" smoke effect (resource lbl_80348B24) from a
      * stack parameter frame and store its handle at +0xA0 of the manager. */
     fn_802897E0Frame frame;
-    fn_8028E61C((int *)&frame.sp20);
+    clearEffectArgs((int *)&frame.sp20);
     frame.sp24 = 0x80;
     frame.sp28 = lbl_80564280;
     frame.sp2C = lbl_8056428C;
@@ -819,7 +819,7 @@ void fn_802896E4(void *smokeSlots) {
             &frame.sp20, (void *)&lbl_80348B24, lbl_8055C880);
 }
 #pragma pop
-extern int fn_8028E61C(int *);
+extern int clearEffectArgs(int *);
 extern int fn_8028E2F8(int *, int *, int, int, float, float, float, float, float, float, float);
 __declspec(section ".data") extern int lbl_80348B34;
 extern int lbl_8055C880;
@@ -831,7 +831,7 @@ extern float lbl_805642B0, lbl_805642F8, lbl_805642FC, lbl_80564300;
 int fn_802897E0(int arg0) {
     /* Create the "dark exhaust" smoke effect (lbl_80348B34) and store its handle at +0xA4. */
     char stack[0xA8];
-    fn_8028E61C((int *)&stack[0x18]);
+    clearEffectArgs((int *)&stack[0x18]);
     *(int *)(stack+0x1c)=0x60;
     *(float *)(stack+0x20)=lbl_805642FC;
     *(float *)(stack+0x24)=lbl_8056428C;
@@ -1009,7 +1009,7 @@ extern float lbl_80564304;
 extern float lbl_80564308;
 void fn_80289C80(int *arg0) {
     /* Create the "small fire smoke" effect and store its handle at *arg0.
-     * The 0x8C-byte create-args block at frame.sp20 is cleared by fn_8028E61C
+     * The 0x8C-byte create-args block at frame.sp20 is cleared by clearEffectArgs
      * and filled here from fixed sdata2 constants (read through volatile so the
      * lfs order below is kept); fn_8028E2F8 builds the effect from it, naming it
      * lbl_80348B44 and taking its texture from lbl_8055C880 ("smoke.tex").
@@ -1032,7 +1032,7 @@ void fn_80289C80(int *arg0) {
     register float onePoint5;
     register int emitterCount;
     register int effectType;
-    fn_8028E61C((int *)&frame.sp20);
+    clearEffectArgs((int *)&frame.sp20);
     one = *(volatile float *)&lbl_8056428C;         /* 1.0f */
     emitterCount = 0x60;
     point35 = *(volatile float *)&lbl_80564304;     /* 0.35f */
@@ -1093,7 +1093,7 @@ extern float lbl_80564308, lbl_8056430C, lbl_80564310;
 int fn_80289D94(void *effectSlots) {
     /* Create the "large fire smoke" effect (name lbl_80348B58) and store its handle in the
      * second slot (+4) of the "misc smoke man" object built by fn_80289BE8. The 0x8C-byte
-     * nw4r::ef create-args block at frame.sp20 is cleared by fn_8028E61C, then filled here
+     * nw4r::ef create-args block at frame.sp20 is cleared by clearEffectArgs, then filled here
      * from fixed sdata2 constants (read through volatile to keep the lfs order); fn_8028E2F8
      * builds the effect from it using the "smoke.tex" texture named by lbl_8055C880.
      * The sibling fn_80289C80 fills the first slot with the small fire smoke effect. */
@@ -1112,7 +1112,7 @@ int fn_80289D94(void *effectSlots) {
     register float twoPoint75;
     register int emitterCount;
     register int effectType;
-    fn_8028E61C((int *)&frame.sp20);
+    clearEffectArgs((int *)&frame.sp20);
     one = *(volatile float *)&lbl_8056428C;       /* 1.0f */
     emitterCount = 0x80;
     half = *(volatile float *)&lbl_80564284;      /* 0.5f */
@@ -1249,7 +1249,7 @@ int fn_8028A084(int slot) {
     register int emitterNum;
     register int param44;
 
-    fn_8028E61C((int *)&frame.sp20);
+    clearEffectArgs((int *)&frame.sp20);
     one = *(volatile float *)&lbl_8056428C;
     emitterNum = 0x80;
     point8 = *(volatile float *)&lbl_80564298;

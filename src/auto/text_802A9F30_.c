@@ -56,7 +56,7 @@ extern int lbl_8055CC60, lbl_8055CC64;
 extern float lbl_805649F0, lbl_805649F4, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, lbl_80564A8C, lbl_80564A90, lbl_80564A94;
 extern void *operatorNewArray(int, const char *);
 extern void *operatorNew(int, const char *);
-extern void fn_8028E61C(void *);
+extern void clearEffectArgs(void *);
 extern void *fn_8002F37C(void *, void (*)(void), void *, int, int);
 extern int RegisterTextureByName(const char *, int);
 extern void fn_802AB500(void);
@@ -905,7 +905,7 @@ void fn_802AB21C(void) {
     lbl_8055F928 = (int)fn_8002F37C(buffer, fn_802AB500, 0, 0x108, 8);
     r29 = (int *)operatorNew(8, base->name2);
     if (r29 != NULL) {
-        fn_8028E61C(&frame.s1);
+        clearEffectArgs(&frame.s1);
         two = 2;
         five = 5;
         frame.s1.field_04 = 0x12C;
@@ -947,7 +947,7 @@ void fn_802AB21C(void) {
         frame.s1.field_78 = lbl_805649F0;
         frame.s1.field_7C = lbl_80564A04;
         r29[0] = ((int (*)(void *, const void *, const void *))fn_8028E2F8)(&frame.s1, lbl_80349E24, lbl_80349E18);
-        fn_8028E61C(&frame.s2);
+        clearEffectArgs(&frame.s2);
         frame.s2.field_04 = 0x60;
         frame.s2.field_08 = lbl_805649F4;
         frame.s2.field_0C = lbl_805649FC;
@@ -1204,7 +1204,7 @@ void fn_802AB9E4(void) { fn_8028E080(); }
 
 extern void fn_8028DFFC(void);
 extern void *operatorNew(int, const char *);
-extern void fn_8028E61C(void *);
+extern void clearEffectArgs(void *);
 extern void fn_8028E024(void);
 extern int fn_8028E2F8(void *, const void *, const void *, ...);
 extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
@@ -1229,7 +1229,7 @@ extern float lbl_8055CC80;
     float t3, t2;
     extern void fn_8028DFFC(void);
     extern void *operatorNew(int, const char *);
-    extern void fn_8028E61C(void *);
+    extern void clearEffectArgs(void *);
     extern void fn_8028E024(void);
     extern int fn_8028E2F8(void *, const void *, const void *, ...);
     extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
@@ -1239,7 +1239,7 @@ extern float lbl_8055CC80;
     fn_8028DFFC();
     parts = (UiStunParts *)operatorNew(8, lbl_80349DFC);
     if (parts != NULL) {
-        fn_8028E61C(&defs.sparkDef);
+        clearEffectArgs(&defs.sparkDef);
         two = 2;
         five = 5;
         defs.sparkDef.field_04 = 0x12C;
@@ -1283,7 +1283,7 @@ extern float lbl_8055CC80;
         defs.sparkDef.field_78 = lbl_805649F0;
         defs.sparkDef.field_7C = lbl_80564A04;
         parts->spark = ((int (*)(void *, const void *, const void *))fn_8028E2F8)(&defs.sparkDef, lbl_80349E24, lbl_80349E18);
-        fn_8028E61C(&defs.puffDef);
+        clearEffectArgs(&defs.puffDef);
         defs.puffDef.field_04 = 0x60;
         defs.puffDef.field_08 = lbl_805649F4;
         defs.puffDef.field_0C = lbl_805649FC;

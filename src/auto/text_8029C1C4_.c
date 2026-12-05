@@ -489,7 +489,7 @@ void fn_8029CB3C(void) {
 }
 
 extern int fn_8028E2F8(void *, void *, void *, float, float, float, float);
-extern void fn_8028E61C(int *);
+extern void clearEffectArgs(int *);
 extern int lbl_8055F7F0, lbl_8055F7F4, lbl_8055F7F8;
 extern int lbl_8055CAC8, lbl_8055CAD0, lbl_8055CAD8;
 extern float lbl_8056464C, lbl_80564654, lbl_80564658, lbl_8056465C, lbl_80564660;
@@ -523,7 +523,7 @@ extern "C" void fn_8029CBA0(void) {
         register float zero, high, scale, low, far;
         register int two, five;
         register unsigned short size;
-        fn_8028E61C((int *)&scratch[6]);
+        clearEffectArgs((int *)&scratch[6]);
         zero = 1.0f;
         two = 2;
         high = 0.75f;
@@ -1118,15 +1118,17 @@ void fn_8029DA24(void *arg0, float *arg1, int x, int z) {
     width = *(int *)((char *)arg0 + 0xC);
     if (x == width - 1)
         goto border;
-    if (z == 0)
+    if (!z)
         goto border;
     if (z != *(int *)((char *)arg0 + 0x10) - 1)
         goto calculate;
 
 border:
     {
-        float y = lbl_80564658;
-        float x0 = lbl_80564628;
+        float y;
+        float x0;
+        x0 = lbl_80564628;
+        y = lbl_80564658;
         arg1[0] = x0;
         arg1[1] = y;
         arg1[2] = x0;
@@ -1144,14 +1146,14 @@ calculate:
         row = z * width;
         heights = *(short **) ((char *)arg0 + 4);
         base = x + row;
-        north = heights[x + (z - 1) * width];
-        east = heights[base + 1];
-        south = heights[x + (z + 1) * width];
-        west = heights[base - 1];
+        north = ((short *) heights)[x + (z - 1) * width];
+        east = ((short *) heights)[base + 1];
+        south = ((short *) heights)[x + (z + 1) * width];
+        west = ((short *) heights)[base - 1];
+        dz = lbl_8056465C * (float)(west - east);
         dx = lbl_8056465C * (float)(north - south);
-        dz = lbl_8056465C * (float)(east - west);
-        nx = lbl_8056468C * dx;
-        nz = lbl_8056468C * dz;
+        nx = lbl_8056468C * dz;
+        nz = lbl_8056468C * dx;
         arg1[0] = nx * *(float *)((char *)arg0 + 0x44) + nz * *(float *)((char *)arg0 + 0x4C);
         arg1[1] = (lbl_80564658 - nx * nx) + (lbl_80564658 - nz * nz);
         arg1[2] = nx * *(float *)((char *)arg0 + 0x48) + nz * *(float *)((char *)arg0 + 0x50);
@@ -1354,19 +1356,19 @@ void fn_8029E130(void *arg0, float *pos, float *vel, float radius) {
  extern double fn_8002F234(float);
  extern float fn_80287BC8(float,float);
  extern void fn_8028E584(int,float *,float *);
- extern float lbl_80564628,lbl_80564634,lbl_80564640,lbl_8056464C,lbl_80564658,lbl_8056465C,lbl_8056466C,lbl_80564670,lbl_80564698,lbl_805646A4;
  float origin[3], outpos[3], outvel[3], delta[2], direction[2], hit[2], perpendicular[2];
- float factor, cap, lift;
- float height, reach, length, inv, scale, x, z, spread, vertical;
- int ix, iz, count, i;
- char *obj = arg0;
+ extern float lbl_80564628,lbl_80564634,lbl_80564640,lbl_8056464C,lbl_80564658,lbl_8056465C,lbl_8056466C,lbl_80564670,lbl_80564698,lbl_805646A4;
+ float cap, lift;
+ float height, reach, length, inv, scale, x, z, vertical;
+ int iz, count, ix, i;
+ register char *obj = arg0;
  float posY = pos[1];
  height = *(float *)(obj+0x3c);
  if (posY-radius > height-lbl_80564634) return;
  {
    float vx = vel[0];
    float vz = vel[2];
-   float magnitude = vx * vx + vz * vz;
+   register float magnitude = vx * vx + vz * vz;
    delta[1] = pos[2] - *(float *)(obj + 0x40);
    delta[0] = pos[0] - *(float *)(obj + 0x38);
    direction[0] = vx;
@@ -1378,35 +1380,35 @@ void fn_8029E130(void *arg0, float *pos, float *vel, float radius) {
  length=fn_8002F234(direction[0]*direction[0]+direction[1]*direction[1]);
  inv=lbl_80564658/length;
  scale=reach*inv;
- hit[0]=delta[0]+direction[0]*scale;
- hit[1]=delta[1]+direction[1]*scale;
+ { __typeof__(direction[0]) t0 = direction[0], t1 = delta[0]; hit[0] = t1+t0*scale; }
+ { __typeof__(direction[1]) t0 = direction[1], t1 = delta[1]; hit[1] = t1+t0*scale; }
  x=hit[0]**(float *)(obj+0x44)+hit[1]**(float *)(obj+0x48);
  ix=(int)(x<lbl_80564628 ? x-lbl_8056465C : lbl_8056465C+x);
  z=hit[0]**(float *)(obj+0x4c)+hit[1]**(float *)(obj+0x50);
  iz=(int)(z<lbl_80564628 ? z-lbl_8056465C : lbl_8056465C+z);
- if (ix < 1) return;
+ if (1 > ix) return;
  if (ix >= *(int *)(obj+0xc)-1) return;
- if (iz < 1) return;
+ if (1 > iz) return;
  if (iz < *(int *)(obj+0x10)-1) {
- (*(short **)(obj+4))[ix+iz**(int *)(obj+0xc)]=-32768;
- perpendicular[0]=direction[1]*inv;
- perpendicular[1]=direction[0]*inv;
  x=lbl_80564670*length;
- origin[2]=*(float *)(obj+0x40)+hit[1];
+ perpendicular[0]=direction[1]*inv;
+ (*(short **)(obj+4))[ix+iz**(int *)(obj+0xc)]=-32768;
+ perpendicular[1]=direction[0]*inv;
  origin[1]=lbl_8056464C+*(float *)(obj+0x3c);
+ origin[2]=*(float *)(obj+0x40)+hit[1];
  origin[0]=*(float *)(obj+0x38)+hit[0];
- spread=lbl_80564640 < x ? lbl_80564640 : x;
+ inv=lbl_80564640 < x ? lbl_80564640 : x;
  count=(int)(lbl_8056464C*length)<10 ? (int)(lbl_8056464C*length):10;
  vertical=lbl_80564634*length;
- factor=lbl_80564698; cap=lbl_805646A4; lift=lbl_80564640;
+ length=lbl_80564698; cap=lbl_805646A4; lift=lbl_80564640;
  for(i=0;i<count;i++) {
    z=origin[2]+perpendicular[1]*fn_80287BC8(lbl_8056466C,lbl_8056465C);
    x=perpendicular[0]*fn_80287BC8(lbl_8056466C,lbl_8056465C);
-   outpos[1]=origin[1]; outpos[2]=z; outpos[0]=origin[0]+x;
-   z=direction[1]+perpendicular[1]*(factor*fn_80287BC8(-spread,spread));
+   outpos[0]=origin[0]+x; outpos[1]=origin[1]; outpos[2]=z;
+   z=direction[1]+perpendicular[1]*(length*fn_80287BC8(-inv,inv));
    x=cap<vertical?cap:vertical;
-   x=x+lift*fn_80287BC8(lbl_80564628,spread);
-   scale=factor*fn_80287BC8(-spread,spread);
+   x=x+lift*fn_80287BC8(lbl_80564628,inv);
+   scale=length*fn_80287BC8(-inv,inv);
    outvel[1]=x; outvel[2]=z; outvel[0]=direction[0]+perpendicular[0]*scale;
    fn_8028E584(lbl_8055F7F8,outpos,outvel);
  }

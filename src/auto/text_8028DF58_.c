@@ -26,7 +26,7 @@ typedef struct { EfPair p; float v6; unsigned char c0, c1, c2; float f0; float f
 
 /* One effect object, seen as the 0x8C-byte create-args block the effect
  * creators (fn_80289C80, fn_80289D94, ... in text_802888D8) fill in on the
- * stack: fn_8028E61C clears it, fn_8028E2F8/fn_8028F7AC build the effect from
+ * stack: clearEffectArgs clears it, fn_8028E2F8/fn_8028F7AC build the effect from
  * it and initEffectFromArgs copies it field by field into the new object and fills in
  * the derived fields at +0xA0, +0xA8 and +0xAC.  The game's own names for the
  * parameters are not known; the fields are named for how the effect code uses
@@ -382,7 +382,7 @@ extern "C" char lbl_80348D04[];
 extern "C" int lbl_8055C8E0;
 extern "C" int lbl_8055C8E8;
 extern "C" int findCacheEntryByName(void *, int, int *);
-extern "C" int fn_8028E61C(void *);
+extern "C" int clearEffectArgs(void *);
 extern "C" void *fn_802AE414(const char *);
 extern "C" void fn_8028E654(void *, void *);
 extern "C" int Abend_Panic(const char *, ...);
@@ -409,7 +409,7 @@ extern "C" int loadParticleEmitter(const char *tableName) {
         return *(int *)(entry + 0x10);
     }
     int loadState[35];
-    fn_8028E61C(loadState);
+    clearEffectArgs(loadState);
     tableObject = (TableObject *)fn_802AE414(tableName);
     if (tableObject == 0) {
         Abend_Panic(lbl_80348D04, tableName);
@@ -486,7 +486,7 @@ int fn_8028E594(const char *typeName) {
 void *memset(void *, int, unsigned int);
 #pragma push
 #pragma small_data off
-int fn_8028E61C(void *effectArgs) {
+int clearEffectArgs(void *effectArgs) {
     /* Zero the 0x8C-byte nw4r::ef effect creation descriptor before its fields are filled. */
     memset(effectArgs, 0, 0x8Cu);
     return (int)effectArgs;
@@ -1120,7 +1120,7 @@ char *__repair_addr;
     void *buffer;
     void *result;
 
-    ((int (*)(void *))fn_8028E61C)(arg0);
+    ((int (*)(void *))clearEffectArgs)(arg0);
     ((void (*)(void *, void *))initEffectFromArgs)(arg0, arg1);
 __repair_addr = (char *)((char *)arg1 + 4);
 
@@ -1348,7 +1348,7 @@ extern double lbl_80564440;
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 /* Start an effect up from its create-args block: copy the 0x8C bytes of
- * parameters the effect creators filled in (fn_8028E61C cleared them) into the
+ * parameters the effect creators filled in (clearEffectArgs cleared them) into the
  * fresh effect object field by field, cache 1.0f / period at +0xA0, clamp the
  * blend float at +0x34 to [0.0f, 1.0f], and for effect type 1 turn the
  * power-of-4 count at +0x84 into its square root at +0xA8 with 1.0f/it at
