@@ -89,7 +89,7 @@ extern void fn_8023F2C4(void);
 extern void fn_8023ED30(void);
 extern void InitMenuSelectionState(void);
 extern void PrepareMenuSelectionLookup(void);
-extern void fn_8023BFBC(int, int);
+extern void gameDoEvent(int, int);
 extern void WaitForNamedResource(void*);
 extern void PumpSystemTasks(void);
 extern void fn_80127434(void);
@@ -384,7 +384,7 @@ int resolveMenuEntry(const char *menuName)
     }
     if (resolved) {
         fn_8020A600();
-        fn_8023BFBC(eventIndex, entryIndex);
+        gameDoEvent(eventIndex, entryIndex);
     } else if (selectionString[0] != '\0') {
         MenuLog(logBase + 0x1dc, selectionString);
     } else {

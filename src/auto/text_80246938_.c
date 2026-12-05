@@ -104,7 +104,7 @@ extern s32 fn_80278A1C(const char *);
 extern s32 fn_80012818(void);
 extern void *fn_80012820(s32);
 extern void fn_8020C91C(s32);
-extern void fn_8023BFBC(s32, s32);
+extern void gameDoEvent(s32, s32);
 extern void fn_802483E0(void);
 extern void fn_80248668(s32);
 extern void Abend_Panic(const char *, ...);
@@ -527,7 +527,7 @@ loop_check:
 loop_done:
     fn_8020C91C(selectedResource);
     fn_8020A634();
-    fn_8023BFBC(selectedRootIndex, 0);
+    gameDoEvent(selectedRootIndex, 0);
     fn_802483E0();
     fn_8020C91C(-1);
     lbl_8055F260 = 0;
