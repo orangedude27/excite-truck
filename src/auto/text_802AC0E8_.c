@@ -909,7 +909,7 @@ void fn_802AD4C4(void *arg0, int arg1, float t)
 
 #pragma push
 #pragma processor 750
-extern void fn_8023895C(void);
+extern void beginOverlayTextPass(void);
 extern void fn_80238B44(int, int, int, int, int);
 extern void fn_80238A80(int, int, int, const char *, ...);
 extern void fn_802389E4(void);
@@ -928,7 +928,7 @@ void drawAnimViewerOverlay(void) {
         sAnimViewerTimerStart = currentTime - sAnimViewerTimerFrozen;
     }
     elapsedSeconds = (float)(currentTime - sAnimViewerTimerStart) * 0.001f;
-    fn_8023895C();
+    beginOverlayTextPass();
     fn_80238B44(0, 0, 0x12C, 0x32, 0xC0000000);
     isValidIndex = (sAnimViewerIndex >= 0 && sAnimViewerIndex < (int)sAnimViewerCount);
     fn_80238A80(10, 10, 0xC0FFFFFF, sAnimViewerIndexFmt, sAnimViewerIndex, isValidIndex ? sAnimViewerAnims[sAnimViewerIndex] : &sEmptyName);

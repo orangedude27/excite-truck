@@ -12,7 +12,7 @@ extern float lbl_805632C8, lbl_805632CC, lbl_805632D0;
 /* "writing sounds.txt..." and the "SOUND DASH" overlay title. */
 extern char lbl_8033C5B4[];
 extern char lbl_8033C5CC[];
-extern void fn_8023895C(void);
+extern void beginOverlayTextPass(void);
 extern void fn_802389E4(void);
 extern void fn_80238A74(int, int, const char *, int);
 extern void fn_80238B44(int, int, int, int, int);
@@ -131,7 +131,7 @@ void drawSoundDash(void) {
 
     /* Draw the SOUND DASH debug overlay: a grid of sound names in mode 1, or a
      * sound-name/volume list with the selected entry highlighted in mode 0. */
-    fn_8023895C();
+    beginOverlayTextPass();
     fn_80238A74(0xC, 0xC, lbl_8033C5CC, 0xFF2D2DC8);
 
     if (soundDashMode == 1) {

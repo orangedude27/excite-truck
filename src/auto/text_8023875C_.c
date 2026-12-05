@@ -93,7 +93,7 @@ void fn_80238920(void) {
 #undef uiFont
 }
 #pragma scheduling dynamic
-void fn_8023895C(void) {
+void beginOverlayTextPass(void) {
     /* Open the overlay/debug text pass: set up the 2D view matrix and depth
      * range, mark the pass active and enable text queuing. The matching closer
      * is fn_802389E4. */
@@ -112,7 +112,7 @@ void fn_8023895C(void) {
 }
 /* Close the overlay/debug text pass: if any lines are still queued, render
  * (flush) them now, then clear the pass-active flag and disable queuing.
- * The matching opener is fn_8023895C. */
+ * The matching opener is beginOverlayTextPass. */
 #define text_queue_has_lines fn_802344B0
 #define text_queue_flush     fn_802346C8
 #define text_pass_active     lbl_8055F0D8

@@ -11,7 +11,7 @@ extern void fn_801EC1F8(void);
 extern void fn_801EC204(void);
 extern void fn_802E4CDC(void);
 
-extern void fn_8023895C(void);
+extern void beginOverlayTextPass(void);
 extern void fn_802389E4(void);
 extern void fn_80238A74(int, int, const char *, int);
 extern void fn_80238B44(int, int, int, int, int);
@@ -58,7 +58,7 @@ extern int sprintf(char *, const char *, ...);
     int i;
     int statusColor;
 
-    fn_8023895C();
+    beginOverlayTextPass();
     fn_80238B44(10, 10, 230, 84, 0x80000000);
     sprintf(textBuf, textBase + 0x4C, DBG_LOD_FACTOR);
     fn_80238A74(15, 15, textBuf, -1);
