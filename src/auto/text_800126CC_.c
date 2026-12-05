@@ -8,7 +8,7 @@ extern void Abend_Panic(void *, ...);
 extern char lbl_802FC638[];
 extern char lbl_802FC69C[];
 extern char lbl_80352AD0[];
-extern char lbl_802FC610[];
+extern char evesValStrings[];
 extern char lbl_802FCB50[];
 extern int lbl_8055D51C;
 extern int lbl_8055D50C;
@@ -198,7 +198,7 @@ void fn_80012954(void) {
  * snapshot counts, format per-entry strings when requested, and finalize setup. */
 void loadModeResources(int arg0) {
     char pathBuf[0x80];
-    register char *strBase = lbl_802FC610;
+    register char *strBase = evesValStrings;
     register char *entry;
     register int i;
     void *resourceInfo;
@@ -316,7 +316,7 @@ void fn_80012B50(void *arg0, int arg1, void *arg2, void *arg3)
   void *a2 = arg2;
   int a1 = arg1;
   void *a3 = arg3;
-  register char *base = lbl_802FC610;
+  register char *base = evesValStrings;
   char spD0[0x100];
   char buf10[0xC0];
   int spC;
@@ -556,7 +556,7 @@ extern "C" void fn_8001335C(int a0, int arg1) {
     };
     int i;
     Dummy *obj;
-    char *base = lbl_802FC610;
+    char *base = evesValStrings;
     if (a0 != 0) {
         for (i = 0; (obj = (Dummy *)((Dummy *)a0)->child(i)) != 0; i++) {
             if (stricmp(obj->name(), lbl_80558B68) == 0) {
