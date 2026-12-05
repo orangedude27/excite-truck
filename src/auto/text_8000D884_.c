@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int *lbl_8055D46C; /* IdentInfo slot table: *it is the slot in use, entries of 0x18 */
+extern int *identSlots; /* IdentInfo slot table: *it is the slot in use, entries of 0x18 */
 extern int lbl_8055D464;  /* IdentInfo: how many entries the resource table holds */
 extern int lbl_80558A88;
 extern unsigned char lbl_8055D470;
@@ -68,7 +68,7 @@ void fn_8000D8C8(void) {
     fn_802E6BD8(0x49646E74, 2,
         (*(volatile int *)&lbl_8055D468 = fn_801284E8(lbl_802FC240, stack)),
         lbl_80558A88, fn_8000DC84);
-    lbl_8055D46C = (int *)lbl_8055D468;
+    identSlots = (int *)lbl_8055D468;
     resetIdentInfoTable();
     for (id = 3; id >= 0; id--) {
         fn_8000D984(id);
@@ -78,7 +78,7 @@ void fn_8000D8C8(void) {
 #pragma pop
 void fn_8000D94C(void) {
 #define gIdentInfoBlock  lbl_8055D468
-#define gIdentInfoSlots  lbl_8055D46C
+#define gIdentInfoSlots  identSlots
 #define MemFree          fn_80128658
     /* Shut the IdentInfo subsystem down: drop its slot table, hand the block
      * it was allocated from (named "IdentInfo") back and forget its address. */
@@ -101,13 +101,13 @@ void fn_8000D984(int selectedIndex) {
     int i;
 
     fn_8000DF2C(2);
-    currentSlotPtr = lbl_8055D46C;
+    currentSlotPtr = identSlots;
     record = (int *)lbl_8034F650;
     *currentSlotPtr = selectedIndex;
     i = 0;
     goto check;
 loop:
-    currentSlotPtr = lbl_8055D46C;
+    currentSlotPtr = identSlots;
     i++;
     *(int *)record[2] = record[3] * *currentSlotPtr + (lbl_8055D468 + record[5]);
     record += 6;
@@ -118,7 +118,7 @@ check:
 #pragma pop
 int fn_8000DA10(void) {
     /* Return the currently selected IdentInfo slot (table of 0x18-byte records). */
-    #define gIdentInfoSlots lbl_8055D46C
+    #define gIdentInfoSlots identSlots
     return *gIdentInfoSlots;
     #undef gIdentInfoSlots
 }
@@ -127,7 +127,7 @@ int fn_8000DA10(void) {
 #pragma optimization_level 2
 void fn_8000DA1C(const char *name) {
     /* Mark the current IdentInfo slot in use (status 2) and copy a name into its 0x12-byte name field. */
-    #define gIdentInfoSlots lbl_8055D46C
+    #define gIdentInfoSlots identSlots
     register int remaining;
     register char *nameDst;
     register char *slot;
@@ -154,7 +154,7 @@ void fn_8000DA80(void) {
     int *entry;
     int i;
 
-    entry = (int *)((char *)lbl_8055D46C + *lbl_8055D46C * 0x18);
+    entry = (int *)((char *)identSlots + *identSlots * 0x18);
     *(volatile int *)&entry[1] = 0;
     fn_8000DF2C(0);
     entry = (int *)lbl_8034F650;
@@ -173,7 +173,7 @@ check:
 /* Mark the currently selected IdentInfo slot as active (state 2). */
 void fn_8000DB18(void) {
     int *currentSlot;
-    currentSlot = (int *)((char *)lbl_8055D46C + *lbl_8055D46C * 0x18);
+    currentSlot = (int *)((char *)identSlots + *identSlots * 0x18);
     currentSlot[1] = 2;
 }
 
@@ -181,7 +181,7 @@ void *fn_8000DB34(int index) {
     /* Return a 0x18-byte table entry's data, loading the fallback resource if not ready. */
     char *entry;
     fn_80247624();
-    entry = (char *)lbl_8055D46C + index * 0x18;
+    entry = (char *)identSlots + index * 0x18;
     if (*(int *)(entry + 4) == 0)
         return getLocalizedText(lbl_802FC24C);
     return entry + 8;
@@ -189,14 +189,14 @@ void *fn_8000DB34(int index) {
 
 /* Return nonzero when IdentInfo slot 'slot' is in the active state (2). */
 int fn_8000DB8C(int slot) {
-#define gIdentInfoSlots lbl_8055D46C
+#define gIdentInfoSlots identSlots
     return *(int *)((char *)gIdentInfoSlots + slot * 0x18 + 4) == 2;
 #undef gIdentInfoSlots
 }
 
 /* Return nonzero when IdentInfo slot 'slot' is unloaded / not ready (state 0). */
 int fn_8000DBAC(int slot) {
-#define gIdentInfoSlots lbl_8055D46C
+#define gIdentInfoSlots identSlots
     return *(int *)((char *)gIdentInfoSlots + slot * 0x18 + 4) == 0;
 #undef gIdentInfoSlots
 }
@@ -227,7 +227,7 @@ void fn_8000DBC8(int callback) {
  * buffer (0x12 bytes at playerNameBase + slotIndex * 0x12 + 0x64), stopping at
  * a NUL terminator and forcing NUL-termination if the source is truncated. */
 void fn_8000DC28(const char *source, int slotIndex) {
-#define playerNameBase lbl_8055D46C
+#define playerNameBase identSlots
     int remaining = 0x12;
     char *slotPtr;
     volatile char *dst;
@@ -246,7 +246,7 @@ void fn_8000DC28(const char *source, int slotIndex) {
 }
 int fn_8000DC70(int identIndex) {
     // Address of the 0x12-byte name string for this identifier in the IdentInfo block.
-    return (int)((char *)lbl_8055D46C + identIndex * 0x12 + 0x64);
+    return (int)((char *)identSlots + identIndex * 0x12 + 0x64);
 }
 
 #pragma push
@@ -260,7 +260,7 @@ void fn_8000DC84(int event) {
      * update the state of each occupied slot. */
     switch (event) {
     case 1:
-        fn_8000D984(*lbl_8055D46C);
+        fn_8000D984(*identSlots);
         break;
     case 2:
         resetIdentInfoTable();
@@ -270,14 +270,14 @@ void fn_8000DC84(int event) {
     case 4:
         slotState = 1;
         for (slotIndex = 1; slotIndex < 20; slotIndex += 6) {
-            slotTable = lbl_8055D46C;
+            slotTable = identSlots;
             if (slotTable[slotIndex] != 0) slotTable[slotIndex] = slotState;
         }
         break;
     case 5:
         slotState = 2;
         for (slotIndex = 1; slotIndex < 20; slotIndex += 6) {
-            slotTable = lbl_8055D46C;
+            slotTable = identSlots;
             if (slotTable[slotIndex] != 0) slotTable[slotIndex] = slotState;
         }
         break;
@@ -305,27 +305,27 @@ void resetIdentInfoTable(void)
     int index;
     IdentTable *table;
 
-    table = (IdentTable *)lbl_8055D46C;
+    table = (IdentTable *)identSlots;
     table->activeSlot = 0;
     for (i = 0; i < 4; i++) {
-        ((IdentTable *)lbl_8055D46C)->slots[i].state = 0;
-        copyName(((IdentTable *)lbl_8055D46C)->slots[i].name, (char *)&lbl_80558A8C);
+        ((IdentTable *)identSlots)->slots[i].state = 0;
+        copyName(((IdentTable *)identSlots)->slots[i].name, (char *)&lbl_80558A8C);
     }
     for (index = 0; index < 4; index++) {
-        fn_801345D8(((IdentTable *)lbl_8055D46C)->names[index], 0x12, lbl_802FC298, index + 1);
-        copyName(((IdentTable *)lbl_8055D46C)->names[index],
-            getLocalizedText(((IdentTable *)lbl_8055D46C)->names[index]));
-        ((IdentTable *)lbl_8055D46C)->ids[index] = -1;
+        fn_801345D8(((IdentTable *)identSlots)->names[index], 0x12, lbl_802FC298, index + 1);
+        copyName(((IdentTable *)identSlots)->names[index],
+            getLocalizedText(((IdentTable *)identSlots)->names[index]));
+        ((IdentTable *)identSlots)->ids[index] = -1;
     }
 }
 #pragma ctrloop reset
 #pragma use_lmw_stmw reset
 void fn_8000DF2C(int event) {
     /* Notify every registered callback of event, passing the current context
-       (*lbl_8055D46C) and the event id. Callbacks are in lbl_8034F628. */
+       (*identSlots) and the event id. Callbacks are in lbl_8034F628. */
 #define callbackTable lbl_8034F628
 #define callbackCount lbl_8055D460
-#define currentContextPtr lbl_8055D46C
+#define currentContextPtr identSlots
     unsigned int *entry;
     int i;
     i = 0;
