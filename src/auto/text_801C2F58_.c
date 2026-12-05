@@ -408,7 +408,7 @@ void *getContestSlotEntry(s32);
 /* __AXFXGetLfoSinTable_801769CC is one of the game's address-of stubs: it hands
  * back the current race's state block, whose first word is the contest being
  * raced (its AX name is a wrong symbol guess).  getContestSlotEntry(i) answers with
- * entry i of the global contest table (lbl_80352AD0, stride 0x28); +0x20 of an
+ * entry i of the global contest table (contestEntryTable, stride 0x28); +0x20 of an
  * entry is that contest's parameter table object. */
 #define current_contest_index (*__AXFXGetLfoSinTable_801769CC())
 #define getContestEntry       getContestSlotEntry

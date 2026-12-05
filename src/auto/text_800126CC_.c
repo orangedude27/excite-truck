@@ -7,7 +7,7 @@ typedef struct HandleTable { void *handles[32]; int count; } HandleTable;
 extern void Abend_Panic(void *, ...);
 extern char lbl_802FC638[];
 extern char lbl_802FC69C[];
-extern char lbl_80352AD0[];
+extern char contestEntryTable[];
 extern char evesValStrings[];
 extern char lbl_802FCB50[];
 extern int lbl_8055D51C;
@@ -98,17 +98,17 @@ void* fn_80012818(void) {
 
 extern int contestEntryCount;
 /* Return the number of registered contest/per-slot entries held in contestEntryCount
- * (the count of 0x28-byte records in the global table lbl_80352AD0), as a void*. */
+ * (the count of 0x28-byte records in the global table contestEntryTable), as a void*. */
 void* getContestSlotCount(void) {
     return (void*)contestEntryCount;
 }
 
 void *getContestSlotEntry(int index) DECOMP_DONT_INLINE {
-    /* Return a pointer to the 0x28-byte entry at the given index in the per-slot state table lbl_80352AD0. */
-    return &lbl_80352AD0[index * 0x28];
+    /* Return a pointer to the 0x28-byte entry at the given index in the per-slot state table contestEntryTable. */
+    return &contestEntryTable[index * 0x28];
 }
 
-extern char lbl_80352AD0[];
+extern char contestEntryTable[];
 extern char lbl_802FC700[];
 extern void releaseValueFile(void *);
 extern char lbl_8035183C[];
@@ -147,14 +147,14 @@ char *fn_80012820(int id) DECOMP_DONT_INLINE {
 #pragma scheduling invalid_target
 /* Find the nth active contest entry for an event id in the contest table. */
 void *fn_80012870(int eventId, int contestIndex) {
-    unsigned char *entryPtr = (unsigned char *)lbl_80352AD0;
+    unsigned char *entryPtr = (unsigned char *)contestEntryTable;
     int matchCount = 0;
     unsigned int entryIndex = 0;
     int count = contestEntryCount;
     for (; count > 0; count--, entryPtr += 0x28, entryIndex++) {
         if (eventId == *(int *)(entryPtr + 4) && entryPtr[0x24] != 0) {
             if (matchCount == contestIndex)
-                return &lbl_80352AD0[entryIndex * 0x28];
+                return &contestEntryTable[entryIndex * 0x28];
             matchCount++;
         }
     }
@@ -228,7 +228,7 @@ void loadModeResources(int arg0) {
     savedContestCount = contestEntryCount;
 
     if (*(unsigned char *)((char *)resourceInfo + 0x11) != 0) {
-        entry = lbl_80352AD0;
+        entry = contestEntryTable;
         for (i = 0; i < savedContestCount; entry += 0x28, i++) {
             boundedSprintf(pathBuf, 0x80, strBase + 0x144,
                         *(int *)((char *)resourceInfo + 4),
@@ -447,7 +447,7 @@ void fn_80012B50(void *arg0, int arg1, void *arg2, void *arg3)
         {
           Abend_Panic(base + 0x31C, obj + 0x28);
         }
-        entry = &lbl_80352AD0[contestEntryCount * 0x28];
+        entry = &contestEntryTable[contestEntryCount * 0x28];
         *((int *) entry) = contestEntryCount;
         *((int *) (entry + 4)) = *((int *) obj);
         entry[0x24] = 1;
@@ -758,7 +758,7 @@ void fn_80013A34(void) {
         }
     }
     {
-        char *entry = lbl_80352AD0;
+        char *entry = contestEntryTable;
         char *q;
         int x;
         for (x = 0; x < contestEntryCount; entry += 0x28, x++) {

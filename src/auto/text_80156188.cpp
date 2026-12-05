@@ -146,7 +146,7 @@ extern "C" void* getContestSlotEntry(s32);
 #pragma dont_inline fn_8015621C
 s32 fn_8015621C(void) {
     // Returns the current manager object (used as a text manager, config reader, etc.): reads a slot index
-    // from the global pointed to by getSceneState, indexes the table of 0x28-byte records at lbl_80352AD0
+    // from the global pointed to by getSceneState, indexes the table of 0x28-byte records at contestEntryTable
     // through getContestSlotEntry, and returns the object pointer stored at offset 0x20 of that record.
     return *(s32*)((char*)getContestSlotEntry(*getSceneState()) + 0x20);
 }

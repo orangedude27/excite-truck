@@ -112,7 +112,7 @@ struct StatRecord {
 #define CONTEST_TYPE_ZONE 0x00180201   /* "zone" */
 #define CONTEST_TYPE_FS 0x00180303     /* "fs" */
 
-/* One contest of the global contest table (lbl_80352AD0, stride 0x28), which
+/* One contest of the global contest table (contestEntryTable, stride 0x28), which
  * getContestSlotEntry indexes; only the head is used here. */
 struct ContestEntry {
     s32 index;   /* +0x00: its index in the table */

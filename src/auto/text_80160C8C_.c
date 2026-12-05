@@ -86,7 +86,7 @@ extern char lbl_8032F760[];
 #define chalsubtaskmgr_tag lbl_8032F71C
 #define chalsubtaskmgr_vtable lbl_8032F760
 
-/* One entry of the global contest table (lbl_80352AD0, stride 0x28, count
+/* One entry of the global contest table (contestEntryTable, stride 0x28, count
  * contestEntryCount); getContestSlotEntry(index) answers with entry `index`. */
 struct ContestEntry {
     /* 0x00 */ s32 index;    /* its index in the table */
