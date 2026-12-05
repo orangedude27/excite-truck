@@ -321,7 +321,7 @@ extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559220[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559224[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559228[]; }
 extern "C" u32 fn_800A4C04(u8 *);
-extern "C" s32 fn_800A4D44(void *);
+extern "C" s32 getStrPosCode(void *);
 extern "C" s32 fn_800A4AD0(u8 *, u8 *);
 extern "C" s32 fn_800A4D74(void *, u32);
 extern "C" s16 parseNumericPathToken(void *, u32, u32);
@@ -3746,7 +3746,7 @@ extern "C" s32 fn_800A98B8(void *volumeContext, s32 pathId, s32 outputIndexByte,
     *((s8 *)outputInfo + 0x1B) = (s8)outputIndexByte;
     *(s32 *)((u8 *)outputInfo + 0x14) = zero;
 
-    if ((u32)fn_800A4D44(scratch) == 1U) {
+    if ((u32)getStrPosCode(scratch) == 1U) {
         ((void (*)(void *, void *, void *))fn_800B4BD8)(
             (u8 *)outputInfo + 0x1C, (void *)zero, scratch);
         *(s32 *)((u8 *)outputInfo + 0x14) |= 1;
@@ -4991,7 +4991,7 @@ extern "C" s32 fn_800ABC60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     temp_r21 = fn_800A4D74(p3, 1);
     fn_800AF530(p0->dir, &sp14, arg2, (s32)&p0->dirCluster);
     p0->dirCluster = p1->cluster;
-    fn_800B3330(&sp20, temp_r21, fn_800A4D44(p3));
+    fn_800B3330(&sp20, temp_r21, getStrPosCode(p3));
     var_r3 = VFiPFPATH_GetNextTokenOfPath(&sp20, (s32)p4);
     while (sp20[0] != 0) {
         if (var_r3 != 0) {
@@ -8523,7 +8523,7 @@ struct VFiPFDirEntry {
         if (result != 0) {
             return result;
         }
-        if ((u32)fn_800A4D44((void *)name) == 1U) {
+        if ((u32)getStrPosCode((void *)name) == 1U) {
             ((s32 (*)(void *, s32))VFiPFPATH_transformInUnicode)(entry, fn_800A4D74((void *)name, 1));
         } else {
             ((void (*)(void *, void *))fn_800A4B78)(entry, (void *)(u32)fn_800A4D74((void *)name, 1));
@@ -8644,7 +8644,7 @@ extern "C" void fn_800B36C4(s32, s32, s32);
     if ((frame.flags4FC & 0x10) == 0)
         return 1;
     {
-        u32 pathType = (u32)fn_800A4D44(frame.pathDir);
+        u32 pathType = (u32)getStrPosCode(frame.pathDir);
         if (pathType == 2U) {
             s32 charCount = (u16)VFiPFSTR_StrNumChar((s32)frame.pathDir, 1);
             if (charCount > 0xFF)
@@ -9390,7 +9390,7 @@ extern "C" s32 VFiPFPATH_SplitDriveAndName(s32 path, s32 outDir, s32 outName, s3
     s32 dirEnd;
     s32 charCode;
     s32 result;
-    charCode = fn_800A4D44((void *)path);
+    charCode = getStrPosCode((void *)path);
     NANDSetUserData((void *)outDir, charCode);
     NANDSetUserData((void *)outName, charCode);
     ((s32 *)outDir)[0] = 0;
@@ -9794,8 +9794,8 @@ extern "C" s32 VFiPFPATH_cmpName(void *name, s32 pathEntry, s32 exactMatch) {
     pattern = (u8 *)(u32)fn_800A4D74((void *)(u32)pathEntry, 3);
     fn_800A4AAC((char *)scan, (char *)name);
     if ((((u32)vfManagerBlock[0x60 / 4] & 2U) == 2U) &&
-        /* Unicode path contexts (fn_800A4D44 == 2) take the case-insensitive token comparison below. */
-        ((u32)fn_800A4D44((void *)(u32)pathEntry) == 2U) &&
+        /* Unicode path contexts (getStrPosCode == 2) take the case-insensitive token comparison below. */
+        ((u32)getStrPosCode((void *)(u32)pathEntry) == 2U) &&
         fn_800A4AD0(scan, &lbl_80559210) != 0 &&
         fn_800A4AD0(scan, &lbl_80559214) != 0 &&
         ((s32 (*)(void *, u32, u32))parseNumericPathToken)((void *)(u32)pathEntry, 3, 1) == 0 &&
@@ -9923,7 +9923,7 @@ extern "C" s32 VFiPFPATH_GetNextTokenOfPath(void *pPath, s32 allowWildcards) {
         return 2;
     }
 
-    code = fn_800A4D44(pPath);
+    code = getStrPosCode(pPath);
     ((VFiPFStrPos *)pPath)->read = ((VFiPFStrPos *)pPath)->pos;
     if (PF_UNICODE_NAMES) {
         /* a name with a wildcard in it is matched as a whole instead */
@@ -10067,7 +10067,7 @@ temp_r5 = copy[2];
 var_r0 = copy[3];
 frame.sp10[2] = temp_r5;
 frame.sp10[3] = var_r0;
-if (fn_800A4D44(var_r29) == 1U) {
+if (getStrPosCode(var_r29) == 1U) {
 if ((arg2 == 0) && ((M2C_FIELD(vfManagerBlock, u32 *, 0x60) & 2) == 2)) {
 spC[0] = lbl_80559230;
 var_r29 = 0;
@@ -10385,7 +10385,7 @@ extern "C" s32 VFiPFPATH_transformInUnicode(s16 *dst, s32 src, s32 unused) {
 
 extern "C" s32 VFiPFPATH_parseShortName(void *arg0, void *arg1) {
     extern s32 fn_800A4D74(void *, u32);
-    extern u32 fn_800A4D44(s32);
+    extern u32 getStrPosCode(s32);
     extern s32 fn_800A485C(s32);
     u16 sp10;
     u16 spE;
@@ -10588,7 +10588,7 @@ loop_81:
             }
             found = 1;
         }
-        if (fn_800A4D44(sp8) == 2) {
+        if (getStrPosCode(sp8) == 2) {
             found = 1;
         }
     } else {
@@ -10668,7 +10668,7 @@ extern "C" s32 VFiPFPATH_parseShortNameNumeric(char *name, u32 num) {
     return 0;
 }
 
-extern "C" s32 fn_800A4D44(void *);
+extern "C" s32 getStrPosCode(void *);
 extern "C" s32 fn_800A4AD0(u8 *, u8 *);
 extern "C" char *fn_800A4AAC(char *, char *);
 extern "C" Fn800A4B78Ret fn_800A4B78(u16 *, u16 *);
@@ -10687,7 +10687,7 @@ extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055922C[]; }
 extern "C" void getNamesFromPathToken(char *arg0, u16 *arg1, void *arg2) {
     struct Ctrl { u8 pad[0x60]; u32 flags; u8 data[4]; };
     u16 wildcard[2];
-    if (fn_800A4D44((u16 **)arg2) == 1U) {
+    if (getStrPosCode((u16 **)arg2) == 1U) {
         if (fn_800A4AD0((u8 *)*(u16 **)arg2, (u8 *)lbl_8055922C) == 0) {
             fn_800A4AAC(arg0, (char *)lbl_80559224);
             return;
@@ -10777,7 +10777,7 @@ charIndex = 2;
 charOffset = 4;
 goto loop_check;
 parse:
-if (fn_800A4D44(p0) == 1U)
+if (getStrPosCode(p0) == 1U)
 digit = (s16)((s8)((u8 *)(u32)fn_800A4D74(p0, selector))[(s16)charIndex] - 0x30);
 else
 digit = (s16)(*((u16 *)((u8 *)(u32)fn_800A4D74(p0, selector) + charOffset)) - 0x30);
@@ -10855,7 +10855,7 @@ extern "C" const u8 lbl_80560D9D;
         index = 2;
         charOffset = 4;
         while ((s16)index < PATH_END_INDEX || VFiPFSTR_StrNCmp(path, PATH_NUL, 1, (s16)index, 1) != 0) {
-            if (fn_800A4D44((void *)path) == 1U)
+            if (getStrPosCode((void *)path) == 1U)
                 digit = (s8)((u8 *)(u32)fn_800A4D74((void *)path, 1))[(s16)index] - 0x30;
             else
                 digit = *(u16 *)((u8 *)(u32)fn_800A4D74((void *)path, 1) + charOffset) - 0x30;
@@ -23496,7 +23496,8 @@ extern "C" void fn_800C7998(void *arg0) {
     flags = ((u8 *)pane)[0xCF];
     ((u8 *)pane)[0xCF] = flags & 0xFE;
 
-    paneNames = (u32 *)(data + 0x9D8 + 8);
+    paneNames = (u32 *)(data + 0x9D8);
+    paneNames += 2;
     for (paneCount = 2; paneCount < 7; paneCount++) {
         pane = (*(LayoutDispatch **)((u8 *)*(void **)(home + 0x1E0) + 0x10))->findPane(*paneNames, 1);
         flags = ((u8 *)pane)[0xCF];
@@ -26924,7 +26925,7 @@ extern "C" void NANDSetUserData(void* block, s32 data) {
 }
 
 /* Returns the character-code mode of a VFiPF path context (VFiPFStrPos.code): 1 = one byte per character, 2 = Unicode. */
-extern "C" s32 fn_800A4D44(void *arg0) {
+extern "C" s32 getStrPosCode(void *arg0) {
     VFiPFStrPos *ctx = (VFiPFStrPos *)arg0;
     return ctx->code;
 }
