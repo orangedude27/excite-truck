@@ -2510,10 +2510,10 @@ static inline int tickDriverShake_signbit(float x) { /* MSL float.h __signbitf()
        (NaN or infinite - fn_801981A0 parks -1.0f there and fires on it), re-arm
        it to now (+0x26C) plus a random offset in [sShakeOffsetMin, sShakeOffsetMax);
      - keep the value at +0x148 for next frame's comparison. */
-void tickDriverShake(void *arg0) {
+/* Advance the driver's shake value one tick: decay, damp on new records, re-arm the random shake timer. */ void tickDriverShake(void *driver) {
     extern float sRecordDampFactor; /* 0.81f */
     extern int __fpclassifyf(float);
-    char *obj = (char *)arg0;
+    char *obj = (char *)driver;
     int recordUpdated = 0;
     double prevMagnitude;
     double curMagnitude;
