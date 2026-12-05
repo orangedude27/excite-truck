@@ -963,7 +963,7 @@ struct ContestEvent {
     /* 0x10 */ void *object;      /* the scene object the event was read from */
 };
 
-/* One entry of the global contest table (lbl_80352AD0, count lbl_8055D508,
+/* One entry of the global contest table (lbl_80352AD0, count contestEntryCount,
  * indexed by getContestSlotEntry / counted by getContestSlotCount; stride 0x28). */
 struct ContestEntry {
     /* 0x00 */ long id;

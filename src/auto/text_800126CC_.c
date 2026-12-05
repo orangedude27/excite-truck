@@ -15,7 +15,7 @@ extern int lbl_8055D50C;
 extern int lbl_8055D510;
 extern int lbl_8055D514;
 extern int currentGameMode;
-extern int lbl_8055D508;
+extern int contestEntryCount;
 extern void *eveCount;
 extern char lbl_80351828[];
 extern void qsort(void *, int, int, void *);
@@ -96,11 +96,11 @@ void* fn_80012818(void) {
     return eveCount;
 }
 
-extern int lbl_8055D508;
-/* Return the number of registered contest/per-slot entries held in lbl_8055D508
+extern int contestEntryCount;
+/* Return the number of registered contest/per-slot entries held in contestEntryCount
  * (the count of 0x28-byte records in the global table lbl_80352AD0), as a void*. */
 void* getContestSlotCount(void) {
-    return (void*)lbl_8055D508;
+    return (void*)contestEntryCount;
 }
 
 void *getContestSlotEntry(int index) DECOMP_DONT_INLINE {
@@ -150,7 +150,7 @@ void *fn_80012870(int eventId, int contestIndex) {
     unsigned char *entryPtr = (unsigned char *)lbl_80352AD0;
     int matchCount = 0;
     unsigned int entryIndex = 0;
-    int count = lbl_8055D508;
+    int count = contestEntryCount;
     for (; count > 0; count--, entryPtr += 0x28, entryIndex++) {
         if (eventId == *(int *)(entryPtr + 4) && entryPtr[0x24] != 0) {
             if (matchCount == contestIndex)
@@ -208,7 +208,7 @@ void loadModeResources(int arg0) {
     resourceInfo = getModeInfo(arg0);
     lbl_8055D514 = 0;
     currentGameMode = *(int *)resourceInfo;
-    lbl_8055D508 = 0;
+    contestEntryCount = 0;
     lbl_8055D51C = 0;
     eveCount = 0;
     lbl_8055D518 = 0;
@@ -225,7 +225,7 @@ void loadModeResources(int arg0) {
     }
     fn_80013724();
     lbl_8055D50C = (int)eveCount;
-    lbl_8055D510 = lbl_8055D508;
+    lbl_8055D510 = contestEntryCount;
 
     if (*(unsigned char *)((char *)resourceInfo + 0x11) != 0) {
         entry = lbl_80352AD0;
@@ -439,7 +439,7 @@ void fn_80012B50(void *arg0, int arg1, void *arg2, void *arg3)
     {
       if (stricmp(((char *(*)(void *)) (*((void **) (((char *) (*((void **) ch))) + 8))))(ch), lbl_80558B40) == 0)
       {
-        if (lbl_8055D508 >= 0xFA)
+        if (contestEntryCount >= 0xFA)
         {
           Abend_Panic(base + 0x2D8);
         }
@@ -447,8 +447,8 @@ void fn_80012B50(void *arg0, int arg1, void *arg2, void *arg3)
         {
           Abend_Panic(base + 0x31C, obj + 0x28);
         }
-        entry = &lbl_80352AD0[lbl_8055D508 * 0x28];
-        *((int *) entry) = lbl_8055D508;
+        entry = &lbl_80352AD0[contestEntryCount * 0x28];
+        *((int *) entry) = contestEntryCount;
         *((int *) (entry + 4)) = *((int *) obj);
         entry[0x24] = 1;
         if (((int (*)(void *, char *)) (*((void **) (((char *) (*((void **) ch))) + 0xC))))(ch, base + 0x244) != 0)
@@ -458,12 +458,12 @@ void fn_80012B50(void *arg0, int arg1, void *arg2, void *arg3)
           *((int *) (entry + 8)) = temp;
           if (temp == 0)
           {
-            Abend_Panic(base + 0x360, obj + 0x28, lbl_8055D508 + 1);
+            Abend_Panic(base + 0x360, obj + 0x28, contestEntryCount + 1);
           }
         }
         else
         {
-          Abend_Panic(base + 0x388, obj + 0x28, lbl_8055D508 + 1);
+          Abend_Panic(base + 0x388, obj + 0x28, contestEntryCount + 1);
         }
         sprintf(buf10, lbl_80558B48, obj + 0x28, fn_80007FF0(*((int *) (entry + 8))));
         *((int *) (entry + 0xC)) = ((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) ch))) + 0x20))))(ch, lbl_80558B24, 0);
@@ -502,7 +502,7 @@ void fn_80012B50(void *arg0, int arg1, void *arg2, void *arg3)
         {
           Abend_Panic(base + 0x428, buf10, *((int *) (entry + 0x10)), *((int *) (entry + 0x10)), 8);
         }
-        lbl_8055D508++;
+        contestEntryCount++;
         *((int *) (obj + 0x70)) += 1;
       }
       __repair_phase_idx++;
@@ -667,7 +667,7 @@ void fn_80013724(void)
     qsort(base + 0x39B8, lbl_8055D518, 0x88, (void *) fn_800136FC);
   }
   {
-    int xcount = lbl_8055D508;
+    int xcount = contestEntryCount;
     char *entry = base + 0x12a8;
     int n1 = (int) eveCount;
     int n2 = lbl_8055D518;
@@ -761,7 +761,7 @@ void fn_80013A34(void) {
         char *entry = lbl_80352AD0;
         char *q;
         int x;
-        for (x = 0; x < lbl_8055D508; entry += 0x28, x++) {
+        for (x = 0; x < contestEntryCount; entry += 0x28, x++) {
             int y;
             q = lbl_803551E0;
             for (y = 0; y < lbl_8055D518; y++, q += 0x88) {

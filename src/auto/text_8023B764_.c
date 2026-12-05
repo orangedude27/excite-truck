@@ -422,7 +422,7 @@ struct EventRecord {
 };
 
 /* One contest (a course of an event) of the table at lbl_80352AD0, 0x28 bytes
- * each, count lbl_8055D508; fn_80012B50 appends one per contest of an event. */
+ * each, count contestEntryCount; fn_80012B50 appends one per contest of an event. */
 struct ContestEntry {
     s32 index;    /* +0x00: its index in the table */
     s32 eventId;  /* +0x04: the event the contest belongs to */
