@@ -603,7 +603,7 @@ void drawCpuLightIndexedMode1(int positionArray, int vertexCount, unsigned short
     while (indexListSize > 0) {
         runLength = *indexList;
         indexList++;
-        GXBegin(0xA0, 0, runLength);
+        GXBegin(GX_TRIANGLEFAN, GX_VTXFMT0, runLength);
         indexListSize -= runLength + 1;
         #pragma unroll 8
         for (idx = 0; idx < runLength; idx++, indexList++) {
