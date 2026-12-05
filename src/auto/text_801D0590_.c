@@ -12,7 +12,7 @@
 typedef struct { void **items; int count; } DispatchList;
 
 /* Scene object tags (object+0x10) of the vehicles that carry soevents -- the
-   same four fn_801D2414 accepts. */
+   same four runVehicleSoeventInstance accepts. */
 #define FOURCC_CAR  0x43415220 /* 'CAR ' */
 #define FOURCC_PCAR 0x50434152 /* 'PCAR' player truck */
 #define FOURCC_ACAR 0x41434152 /* 'ACAR' AI truck */
@@ -123,7 +123,7 @@ extern "C" void fn_801D06C4(void *listener) {
  * virtual at slot 2 with the soevent instance, the truck's slot in the
  * per-object table and the caller's extra argument.  Only the four vehicle
  * tags that carry soevents get through; fn_801A4A10 calls this right after
- * fn_801D2414 has run the event's class record, and only when the instance
+ * runVehicleSoeventInstance has run the event's class record, and only when the instance
  * has a second handler (+0x48).  The truck's position is not passed on. */
 extern "C" void fn_801D0738(void *instance, Vec *position, VehicleObject *object,
                             void *extra) {

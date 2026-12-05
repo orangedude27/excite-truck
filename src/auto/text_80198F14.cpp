@@ -156,7 +156,7 @@ extern s32 trackMesh;
 extern "C" s32 fn_801CFEAC(void*);
 extern s32 lbl_803336EC[];
 extern "C" void fn_801A48E4(void*);
-extern "C" void fn_801D2414(void);
+extern "C" void runVehicleSoeventInstance(void);
 extern "C" void fn_801D0738(void*, void*, void*, void*);
 #pragma push
 #pragma small_data off
@@ -5946,12 +5946,12 @@ void fn_801A49FC(s32 solid) {
 
 #pragma scheduling invalid_target
 /* Sound-event trigger hit by a vehicle: when the trigger instance is active
- * (+0x40), runs its sound event (fn_801D2414 = SoeventTrigger_Update, which
+ * (+0x40), runs its sound event (runVehicleSoeventInstance = SoeventTrigger_Update, which
  * takes instance/position/object straight from r3-r5) and, if it has
  * listeners (+0x48), tells them too (fn_801D0738). */
 extern "C" void fn_801A4A10(s32 instance, s32 position, s32 object, s32 extra) {
     if (*(u8*)((u8*)instance + 0x40) != 0) {
-        fn_801D2414();
+        runVehicleSoeventInstance();
         if (*(s32*)((u8*)instance + 0x48) != 0) {
             fn_801D0738((void*)instance, (void*)position, (void*)object, (void*)extra);
         }
