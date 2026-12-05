@@ -1666,7 +1666,7 @@ status_done:
 }
 
 /* Updates recorded interval durations for an object: when a start tick at +0x274 is set, computes (endTick - startTick), clears the start, and promotes it into the longest (+0x278/+0x27C tag from +0xC) or second-longest (+0x280/+0x284) slot as needed. */
-void fn_80118F1C(void *object, s32 endTick) {
+void binkTrackFrameInterval(void *object, s32 endTick) {
     s32 startTick = *(s32*)((u8*)object + 0x274);
     if (startTick != 0) {
         u32 longestDuration = *(u32*)((u8*)object + 0x278);
@@ -1714,7 +1714,7 @@ s32 binkChangePause(void *bink, s32 paused) {
 
     now = fn_80116D30();
     binkAddPlayTime(bink, now);
-    fn_80118F1C(bink, now);
+    binkTrackFrameInterval(bink, now);
 
     if (paused == 0) {
         if (s->paused != 0) {
