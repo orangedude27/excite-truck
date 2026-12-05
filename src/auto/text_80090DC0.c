@@ -1668,7 +1668,7 @@ void fn_80069408(void) {
         v = state->b[0x13];
         OSRestoreInterrupts(interrupts);
         if (v == 6) {
-            fn_8006B598(*(u8 **)(state->b + 0x18) + 0x40);
+            orphanRemoveDev(*(u8 **)(state->b + 0x18) + 0x40);
         }
         {
             void *info = WUDiGetNewDevInfo();
