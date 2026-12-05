@@ -744,7 +744,7 @@ extern void fn_80166E68(float *, float);
 extern void fn_80166F3C(float *);
 extern int fn_80166F78(float *);
 extern float fn_80166F90(float *);
-extern void fn_8016707C(void *, void **);
+extern void updateEffectEntry(void *, void **);
 extern float sCurrentGameTime, lbl_80561898, lbl_805618D0, lbl_805618E0, lbl_805618EC;
 #pragma push
 #pragma cplusplus on
@@ -808,7 +808,7 @@ extern "C" void fn_80166A24(void)
   {
     temp_r31 = (*((unsigned char * volatile *) (*((unsigned char * volatile *) (&lbl_8055E32C))))) + var_r29;
     object = (unsigned char *) ((int (*)(int)) getDeitySlot)(*((int *) temp_r31));
-    fn_8016707C(temp_r31, (void **) object);
+    updateEffectEntry(temp_r31, (void **) object);
     if ((*((void **) (temp_r31 + 0x58))) != 0)
     {
       time = fn_8016618C(object);
@@ -1013,7 +1013,7 @@ float fn_80166F90(float * __restrict params) {
 extern int fn_801B8570(void);
 extern void *fn_80166040(int);
 extern float lbl_805618A0, lbl_805618DC, lbl_805618E0, lbl_805618E4;
-extern "C" void fn_8016707C(void *arg0, register void **arg1) {
+extern "C" void updateEffectEntry(void *arg0, register void **arg1) {
     /* Update this effect entry's active slot and schedule its next event times:
        release and randomize when inactive, or claim a free slot (when allowed)
        and randomize its times. */
