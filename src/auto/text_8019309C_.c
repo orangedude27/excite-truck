@@ -1793,6 +1793,7 @@ extern "C" void fn_80195D80(void *arg0, float arg1) {
     Shape_80195D80 *shape;
     float dy, dz, dx, s, x, y, z;
     float px, py;
+
     self->f2cc = obj->snap.shape->f14;
     self->f2c8 = obj->snap.shape->f28;
     self->f18 = fn_801388F4(obj->snap.h.w0);
@@ -2509,7 +2510,7 @@ static inline int fn_80196C90_signbit(float x) { /* MSL float.h __signbitf() */
        (NaN or infinite - fn_801981A0 parks -1.0f there and fires on it), re-arm
        it to now (+0x26C) plus a random offset in [lbl_8055E548, lbl_8055E54C);
      - keep the value at +0x148 for next frame's comparison. */
-void fn_80196C90(void *arg0) {
+void tickDriverShake(void *arg0) {
     extern float lbl_80562260; /* 0.81f */
     extern int __fpclassifyf(float);
     char *obj = (char *)arg0;
@@ -2605,7 +2606,7 @@ void fn_80196DC4(void *arg0)
   int n;
   int i;
   float zero;
-  fn_80196C90(arg0);
+  tickDriverShake(arg0);
   x = *((float *) (obj + 0x274));
   *((u8 *) (obj + 0x9C)) = 0;
   *((u8 *) (obj + 0x74)) = 0;
