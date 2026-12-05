@@ -552,7 +552,7 @@ done:
 }
 
 extern char sDriverNumberKey, sDriverNameKey, sDriverRankKey;
-extern char lbl_802FCF10[];
+extern char sDefaultDriverNameFmt[];
 extern void fn_801345D8(char *, int, const char *, ...);
 #pragma cplusplus on
 /* Registers a car definition from an interface object into the car definition table (lbl_8055D540) at the current count (lbl_8055D54C). */
@@ -597,7 +597,7 @@ extern "C" void registerDriverFromNode(void *carDefObj) {
             }
         }
     } else {
-        ((void (*)(char *, int, const char *, ...))fn_801345D8)(entry->name, 0x40, lbl_802FCF10, entry->id);
+        ((void (*)(char *, int, const char *, ...))fn_801345D8)(entry->name, 0x40, sDefaultDriverNameFmt, entry->id);
     }
     entry->value = value;
     entry->unk54 = -1;
