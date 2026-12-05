@@ -4089,7 +4089,7 @@ extern "C" void *initTextEditWidget(void *self, s32 x, s32 y, s32 width, s32 hei
     extern char lbl_8033E988[];
     extern char lbl_8033D96C[];
     extern char lbl_8033D978[];
-    s32 *words = (s32 *)self;
+    s32 *fields = (s32 *)self;
 
     /* Initialize a text edit control: set bounds and vtable, optionally clear the buffer, load slider/caret images, and seed its text content. */
     fn_80218F34(self, x, y, x + width, y + height + 3, 0);
@@ -4098,19 +4098,19 @@ extern "C" void *initTextEditWidget(void *self, s32 x, s32 y, s32 width, s32 hei
         *textBuffer = 0;
     *(char **)((u8 *)self + 0xA54) = textBuffer;
     *(s32 *)((u8 *)self + 0xA58) = unkA8;
-    words[0x248 / 4] = ((columns >> 31) ^ columns) - (columns >> 31);
-    words[0x24C / 4] = rows;
+    fields[0x248 / 4] = ((columns >> 31) ^ columns) - (columns >> 31);
+    fields[0x24C / 4] = rows;
     if (rows == 1 && columns > 0)
-        words[0xA60 / 4] = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D96C);
+        fields[0xA60 / 4] = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D96C);
     else
-        words[0xA60 / 4] = 0;
-    words[0x244 / 4] = 0;
-    words[0xA5C / 4] = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D978);
-    words[0x250 / 4] = strlen(textBuffer);
-    fn_80219440(self, 0, textBuffer, words[0x248 / 4] * words[0x24C / 4]);
-    if (words[0xA60 / 4] != 0) {
-        s32 count = gxGetImageHeight(words[0xA60 / 4]);
-        setWidgetEdges(self, ((Vf78 *)self)->get(), count);
+        fields[0xA60 / 4] = 0;
+    fields[0x244 / 4] = 0;
+    fields[0xA5C / 4] = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D978);
+    fields[0x250 / 4] = strlen(textBuffer);
+    fn_80219440(self, 0, textBuffer, fields[0x248 / 4] * fields[0x24C / 4]);
+    if (fields[0xA60 / 4] != 0) {
+        s32 sliderHeight = gxGetImageHeight(fields[0xA60 / 4]);
+        setWidgetEdges(self, ((Vf78 *)self)->get(), sliderHeight);
     }
     return self;
 }
