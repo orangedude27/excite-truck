@@ -2494,7 +2494,7 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
        at +0x14, +0x220, +0x32C and +0x3B8 and the sounds at +0x444..+0x44C and
        +0x8E8/+0x8EC, clears the singleton pointer betamasterInstance and finally frees
        the object itself when shouldFree is positive. */
-    char *entry;          /* walks the object; the entry fields are absolute offsets */
+    char *entryCursor;    /* walks the race entries; their fields are absolute offsets from master */
     int entryIndex;
     Cleanup8014E9C4 *object;
     char *subObject;
@@ -2524,22 +2524,22 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
         lbl_8055E248 = 0;
         /* the race entries built at +0x9E4, 0xC0 bytes each, *count at +0xFE4:
            their bonus objects, their three loaded resources and their item list */
-        entry = master;
-        for (entryIndex=0; entryIndex<*(s32 *)(master+0xfe4); entry+=0xc0,entryIndex++) {
-            object = *(Cleanup8014E9C4 **)(entry+0x9f4);
+        entryCursor = master;
+        for (entryIndex=0; entryIndex<*(s32 *)(master+0xfe4); entryCursor+=0xc0,entryIndex++) {
+            object = *(Cleanup8014E9C4 **)(entryCursor+0x9f4);
             if (object) object->destroy(1);
-            object = *(Cleanup8014E9C4 **)(entry+0xa90);
+            object = *(Cleanup8014E9C4 **)(entryCursor+0xa90);
             if (object) { if (object) object->destroy(1); }
-            object = *(Cleanup8014E9C4 **)(entry+0xa94);
+            object = *(Cleanup8014E9C4 **)(entryCursor+0xa94);
             if (object) { if (object) object->destroy(1); }
-            fn_802CAC54(*(s32 *)(entry+0xaa0));
-            fn_802CAC54(*(s32 *)(entry+0xa9c));
-            fn_802CAC54(*(s32 *)(entry+0xa98));
-            object = *(Cleanup8014E9C4 **)(entry+0x9f0);
+            fn_802CAC54(*(s32 *)(entryCursor+0xaa0));
+            fn_802CAC54(*(s32 *)(entryCursor+0xa9c));
+            fn_802CAC54(*(s32 *)(entryCursor+0xa98));
+            object = *(Cleanup8014E9C4 **)(entryCursor+0x9f0);
             if (object) object->destroy(1);
-            object = *(Cleanup8014E9C4 **)(entry+0x9ec);
+            object = *(Cleanup8014E9C4 **)(entryCursor+0x9ec);
             if (object) object->destroy(1);
-            *(void **)(entry+0x9ec) = 0;
+            *(void **)(entryCursor+0x9ec) = 0;
         }
         /* the items of the array at +0x14; the last one frees what they share */
         {
