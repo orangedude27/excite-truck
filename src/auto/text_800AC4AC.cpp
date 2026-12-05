@@ -9148,6 +9148,13 @@ queued_write:
     return (void *)result;
 }
 
+/* Read `count` items of `size` bytes from the open file `handle` into `buffer` -
+ * the read behind the file API's fread-style wrapper.  The volume the handle is
+ * read through is locked and brought up to date first, and the stream the handle
+ * is on still has to be open.  The volume is told the handle owns the pages the
+ * read claims, and a failure is left in the VF last error, in the volume's and in
+ * the handle's.  *itemsRead gets the number of items read; 0 or the error is
+ * returned. */
 extern "C" s32 vfReadFile(s32 buffer, s32 size, s32 count, s32 handle, s32 *itemsRead) {
     u32 bytesRead;
     s32 result;
@@ -9162,29 +9169,28 @@ extern "C" s32 vfReadFile(s32 buffer, s32 size, s32 count, s32 handle, s32 *item
     result = VFiPFVOL_UpdateMountState(volume);
     if (result != 0) {
         vfLockRelease((void *)((volatile u8 *)volume + 0x1F90));
-        vfManagerBlock[16] = result;
-        *(s32 *)((u8 *)volume + 0x1F80) = result;
+        VF_LAST_ERROR = result;
+        VF_VOL_ERROR(volume) = result;
         return result;
     }
-    stream = *(void **)((u8 *)handle + 8);
-    flags = *(s32 *)stream;
-    if ((flags & 1) == 0 || (flags & 2) == 0) {
+    stream = VF_HANDLE_STREAM(handle);
+    flags = VF_HANDLE_FLAGS(stream);
+    if ((flags & VF_HANDLE_OPEN) == 0 || (flags & 2) == 0) {
         vfLockRelease((void *)((volatile u8 *)volume + 0x1F90));
-        vfManagerBlock[16] = 0x26;
-        *(s32 *)((u8 *)volume + 0x1F80) = 0x26;
-        return 0x26;
+        VF_LAST_ERROR = VF_ERR_NOT_OPEN;
+        VF_VOL_ERROR(volume) = VF_ERR_NOT_OPEN;
+        return VF_ERR_NOT_OPEN;
     }
-    *(void **)((u8 *)volume + 0x1644) = (void *)handle;
+    VF_VOL_PAGE_OWNER(volume) = (void *)handle;
     result = VFiPFFILE_p_fread(volume, (void *)buffer, (u32)size, (u32)count, (void *)handle, &bytesRead);
     status = result;
     *itemsRead = bytesRead;
-    *(s32 *)((u8 *)volume + 0x1644) = 0;
+    VF_VOL_PAGE_OWNER(volume) = 0;
     if (result != 0) {
-        vfManagerBlock[16] = result;
-        stream = *(void **)((u8 *)handle + 8);
-        stream = *(void **)((u8 *)stream + 0x38);
-        *(s32 *)((u8 *)stream + 0x1F80) = result;
-        *(s32 *)((u8 *)handle + 0x18) = result;
+        VF_LAST_ERROR = result;
+        stream = VF_STREAM_ENTRY_VOLUME(VF_HANDLE_STREAM(handle));
+        VF_VOL_ERROR(stream) = result;
+        VF_HANDLE_ERROR(handle) = result;
     }
     vfLockRelease((void *)((volatile u8 *)volume + 0x1F90));
     return status;
