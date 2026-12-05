@@ -707,6 +707,21 @@ extern "C" char lbl_80558D24[];
 __declspec(section ".sdata") extern char lbl_80558D14[];
 __declspec(section ".sdata") extern char lbl_80558D1C[];
 __declspec(section ".sdata") extern char lbl_80558D24[];
+/* The four lap-title fade thresholds (seconds) at lbl_802ED840. */
+struct LapTitleThresholds {
+    f32 time[4];
+};
+/* Copy src into a dst buffer of size bytes, truncating (and terminating) when it doesn't fit. */
+static inline void copyBoundedString(char* dst, const char* src, s32 size) {
+    while ((*dst++ = *src++) != 0) {
+        if (--size <= 0) {
+            dst[-1] = 0;
+            break;
+        }
+    }
+}
+static inline f32 minFloat(f32 a, f32 b) { return a < b ? a : b; }
+static inline f32 maxFloat(f32 a, f32 b) { return a > b ? a : b; }
 #pragma scheduling on
 extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
     register char* base = lbl_802FDB68;
