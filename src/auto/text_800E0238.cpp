@@ -413,23 +413,23 @@ extern "C" void DrawSelf__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm3lyt8DrawInfo(nw4hbm::
         f64 size[2];     /* WindowFrameSize: the border sizes GetFrameSize returns */
         f64 drawn[2];    /* a copy of it, handed to DrawContent and the frame draws */
     };
-    Scratch s;
+    Scratch scratch;
     ((WindowV*)window)->LoadMtx();
-    GetFrameSize__Q36nw4hbm3lyt6WindowFUcPCQ46nw4hbm3lyt6Window5Frame(s.size, window, window->materialCount, (u32)window->materials);
-    s.drawn[0] = s.size[0];
-    s.drawn[1] = s.size[1];
-    s.vtxPosWords = GetVtxPos__Q34nw4r3lyt4PaneCFv(window);
-    s.pos = *(f64*)&s.vtxPosWords;
-    ((WindowV*)window)->DrawContent(&s.pos, s.drawn, window->alpha);
+    GetFrameSize__Q36nw4hbm3lyt6WindowFUcPCQ46nw4hbm3lyt6Window5Frame(scratch.size, window, window->materialCount, (u32)window->materials);
+    scratch.drawn[0] = scratch.size[0];
+    scratch.drawn[1] = scratch.size[1];
+    scratch.vtxPosWords = GetVtxPos__Q34nw4r3lyt4PaneCFv(window);
+    scratch.pos = *(f64*)&scratch.vtxPosWords;
+    ((WindowV*)window)->DrawContent(&scratch.pos, scratch.drawn, window->alpha);
     switch (window->materialCount) {
     case 1:
-        ((WindowV*)window)->DrawFrame1(&s.pos, (u32)window->materials, s.drawn, window->alpha);
+        ((WindowV*)window)->DrawFrame1(&scratch.pos, (u32)window->materials, scratch.drawn, window->alpha);
         break;
     case 4:
-        ((WindowV*)window)->DrawFrame4(&s.pos, (u32)window->materials, s.drawn, window->alpha);
+        ((WindowV*)window)->DrawFrame4(&scratch.pos, (u32)window->materials, scratch.drawn, window->alpha);
         break;
     case 8:
-        ((WindowV*)window)->DrawFrame8(&s.pos, (u32)window->materials, s.drawn, window->alpha);
+        ((WindowV*)window)->DrawFrame8(&scratch.pos, (u32)window->materials, scratch.drawn, window->alpha);
         break;
     }
 }
