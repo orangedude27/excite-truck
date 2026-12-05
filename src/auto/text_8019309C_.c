@@ -2490,7 +2490,7 @@ enum MslFloatClass { FP_SNAN = 0, FP_QNAN = 1, FP_INFINITE = 2, FP_ZERO = 3, FP_
 
 #pragma push
 #pragma use_lmw_stmw off
-static inline int fn_80196C90_signbit(float x) { /* MSL float.h __signbitf() */
+static inline int tickDriverShake_signbit(float x) { /* MSL float.h __signbitf() */
     return (int)(*(int *)&x & 0x80000000);
 }
 
@@ -2525,7 +2525,7 @@ void tickDriverShake(void *arg0) {
         recordUpdated = 1;
     }
     if (recordUpdated != 0) {
-        if (fn_80196C90_signbit(*(float *)(obj + 0xCC)) == fn_80196C90_signbit(*(float *)(obj + 0x144))) {
+        if (tickDriverShake_signbit(*(float *)(obj + 0xCC)) == tickDriverShake_signbit(*(float *)(obj + 0x144))) {
             *(float *)(obj + 0x144) = *(float *)(obj + 0x144) * lbl_80562260;
         }
     }
