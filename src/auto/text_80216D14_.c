@@ -849,7 +849,7 @@ void fn_80217C4C(void *arg0) {
  * count eligible enabled ones, then searches backward for another eligible enabled
  * entry; if found before the current selection or if more than three are eligible,
  * updates the selected key to that entry. */
-void selectPreviousMenuEntry(void *arg0) {
+/* RealName: UiMenuGroup_SelectPreviousEntry. Move the menu group's selected key one place back through its sorted entry list (at +0x4A0) to the nearest eligible enabled entry, wrapping round the list. */ void selectPreviousMenuEntry(void *self) {
     /* RealName: UiMenuGroup_SelectPreviousEntry.  Step the menu group's selection
        (its entry list's selected key, +0x498) one place back through the sorted
        entry list at +0x4A0.  An entry can be selected while its widget is shown
@@ -860,64 +860,64 @@ void selectPreviousMenuEntry(void *arg0) {
        entry.  That entry becomes the selection only when it really lies before the
        old one, or when more than three entries are offered (so a nearly-empty list
        keeps its selection across a wrap). */
-    struct UiMenuGroup *group = (struct UiMenuGroup *)arg0;
-    char *base = (char *)arg0; /* entry cursor base: the list is at base + 0x4A0 */
-    char *cursor;              /* base + index * 8, walked back from the last entry */
-    int eligible;
+    struct UiMenuGroup *group = (struct UiMenuGroup *)self;
+    char *entryBase = (char *)self; /* entry cursor base: the list is at base + 0x4A0 */
+    char *entryCursor;              /* base + index * 8, walked back from the last entry */
+    int isEligible;
     struct UiWidget *widget;
     int count = group->entryCount;
-    float threshold;
+    float zero;
     int selectedIndex;
-    int selectableCount;
+    int eligibleCount;
     int i;
     float entryTimer;
     if (1 > count) return;
-    threshold = uiMenuZero; /* 0.0f */
-    cursor = base + count * 8;
+    zero = uiMenuZero; /* 0.0f */
+    entryCursor = entryBase + count * 8;
     selectedIndex = -1;
-    selectableCount = 0;
+    eligibleCount = 0;
     i = count;
     goto first_test;
 first_body:
-    if (group->selectedKey == *(int *)(cursor + 0x4A0)) selectedIndex = i;
-    widget = *(struct UiWidget **)(cursor + 0x4A4);
-    eligible = 0;
+    if (group->selectedKey == *(int *)(entryCursor + 0x4A0)) selectedIndex = i;
+    widget = *(struct UiWidget **)(entryCursor + 0x4A4);
+    isEligible = 0;
     if (widget->shown != 0) goto first_yes;
     entryTimer = widget->offTimer;
-    if (entryTimer >= threshold) goto first_yes;
+    if (entryTimer >= zero) goto first_yes;
     goto first_check;
 first_yes:
-    eligible = 1;
+    isEligible = 1;
 first_check:
-    if (eligible != 0 && widget->enabled != 0) selectableCount += 1;
+    if (isEligible != 0 && widget->enabled != 0) eligibleCount += 1;
 first_test:
-    cursor -= 8;
+    entryCursor -= 8;
     if (i-- > 0) goto first_body;
     {
-        int prevIndex = -1;
+        int previousIndex = -1;
         int step;
-        threshold = uiMenuZero; /* 0.0f */
+        zero = uiMenuZero; /* 0.0f */
         for (step = 1; step < count; step++) {
             int scanIndex = (selectedIndex + count - step) % count;
-            char *scan = base + scanIndex * 8;
+            char *scan = entryBase + scanIndex * 8;
             struct UiWidget *candidate;
             float candidateTimer;
             candidate = *(struct UiWidget **)(scan + 0x4A4);
-            eligible = 0;
+            isEligible = 0;
             if (candidate->shown != 0) goto second_yes;
             candidateTimer = candidate->offTimer;
-            if (candidateTimer >= threshold) goto second_yes;
+            if (candidateTimer >= zero) goto second_yes;
             goto second_check;
         second_yes:
-            eligible = 1;
+            isEligible = 1;
         second_check:
-            if (eligible != 0 && candidate->enabled != 0) {
-                prevIndex = scanIndex;
+            if (isEligible != 0 && candidate->enabled != 0) {
+                previousIndex = scanIndex;
                 break;
             }
         }
-        if (prevIndex >= 0 && (prevIndex < selectedIndex || selectableCount > 3)) {
-            group->selectedKey = group->entries[prevIndex].key;
+        if (previousIndex >= 0 && (previousIndex < selectedIndex || eligibleCount > 3)) {
+            group->selectedKey = group->entries[previousIndex].key;
         }
     }
 }
