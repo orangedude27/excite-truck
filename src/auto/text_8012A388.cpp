@@ -287,10 +287,10 @@ extern "C" void fn_8012A67C(void) {
 
 #pragma push
 #pragma scheduling invalid_target
-extern "C" s32 validateRst0Header(s32 arg0, s32 arg1, s32 arg2) {
+/* Validate an RST0 resource header: CRC/init its first 0x30 bytes, then check the 'RST0' magic, header size 8, version 0x34 and, when expectedTag is nonzero, the tag word; log mismatches via Abend_Log and return 0 on failure, 1 on success. */ extern "C" s32 validateRst0Header(s32 headerPtr, s32 resourceName, s32 expectedTag) {
     /* Validates an RSTM/"RST0" header (magic, header size, version, and optional expected field) after running its 0x30-byte checksum/init; logs a mismatch and returns 0 on failure, 1 on success. */
     const char *messages = lbl_8032A630;
-    u32 *header = (u32 *)arg0;
+    u32 *header = (u32 *)headerPtr;
     volatile u8 magicText[5];
     u32 firstByte;
     u8 fourthByte;
@@ -298,7 +298,7 @@ extern "C" s32 validateRst0Header(s32 arg0, s32 arg1, s32 arg2) {
     u8 thirdByte;
     u32 value;
 
-    computeCRC32((void *)arg0, 0x30);
+    computeCRC32((void *)headerPtr, 0x30);
     value = header[0];
     if (value != 0x52535430) {
         *(volatile u32 *)magicText = 0x52535430;
@@ -311,22 +311,22 @@ extern "C" s32 validateRst0Header(s32 arg0, s32 arg1, s32 arg2) {
         magicText[1] = thirdByte;
         magicText[2] = secondByte;
         magicText[4] = 0;
-        Abend_Log(messages + 0xDC, (const char *)arg1, value, (const char *)magicText);
+        Abend_Log(messages + 0xDC, (const char *)resourceName, value, (const char *)magicText);
         goto failed;
     }
     value = header[2];
     if (value != 8) {
-        Abend_Log(messages + 0x114, (const char *)arg1, value, 8);
+        Abend_Log(messages + 0x114, (const char *)resourceName, value, 8);
         goto failed;
     }
     value = header[1];
     if (value != 0x34) {
-        Abend_Log(messages + 0x148, (const char *)arg1, value, 0x34);
+        Abend_Log(messages + 0x148, (const char *)resourceName, value, 0x34);
         goto failed;
     }
     value = header[4];
-    if (value != (u32)arg2 && arg2 != 0) {
-        Abend_Log(messages + 0x180, (const char *)arg1, value, arg2);
+    if (value != (u32)expectedTag && expectedTag != 0) {
+        Abend_Log(messages + 0x180, (const char *)resourceName, value, expectedTag);
         goto failed;
     }
     return 1;
