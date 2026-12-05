@@ -909,38 +909,48 @@ void fn_801D5488(void) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void loadActionSequences(char *arg0) {
-    /* Look up a node named "..." (base+0x150) under the given manager, build
-     * a wrapper object for it, and append it to the global list on success. */
+extern "C" void loadActionSequences(char *valueFile) {
+    /* Load the "action_sequence" table of a value file: for its top-level node named
+     * "action_sequence", allocate an ActionSequence, fill it from that node, append it to
+     * the global actionSequenceList, and release the parsed table afterwards (an
+     * ActionSequence whose load fails is released instead). */
     struct Manager { virtual void v0(); virtual void *get(int); };
     struct Node { virtual const char *name(); };
     struct Releasable { virtual void release(int); };
-    extern void *fn_80131810(void); extern void releaseValueFile(void *); extern void *fn_801D4B34(void *); extern int ActionSequence_load(void *,void *); extern void *operatorNew(int,void *); extern void Abend_Log(const char *, const char *); extern int stricmp(const char *,const char *); extern char lbl_80338460; extern int actionSequenceList[];
-    char *base=(char *)&lbl_80338460;
-    void *obj;
-    Manager *manager=(Manager *)fn_80131810();
+    extern void *fn_80131810(void);
+    extern void releaseValueFile(void *);
+    extern void *fn_801D4B34(void *);
+    extern int ActionSequence_load(void *, void *);
+    extern void *operatorNew(int, void *);
+    extern void Abend_Log(const char *, const char *);
+    extern int stricmp(const char *, const char *);
+    extern char lbl_80338460;
+    extern int actionSequenceList[];
+    char *strings = (char *)&lbl_80338460;
+    void *sequence;
+    Manager *manager = (Manager *)fn_80131810();
     Node *node;
     const char *name;
-    int i;
-    if(!manager) { ((void (*)(const char *, ...))Abend_Log)(base+0x120,arg0); return; }
-    i=0;
+    int index;
+    if (!manager) { ((void (*)(const char *, ...))Abend_Log)(strings + 0x120 /* "ActionSequence: can't load value file %s" */, valueFile); return; }
+    index = 0;
     goto fetch;
 body:
-    name=node->name();
-    if(stricmp(name,base+0x150)==0) {
-        obj=operatorNew(0x13c,base+0x160);
-        if(obj) obj=fn_801D4B34(obj);
-        if(ActionSequence_load(obj,node)) {
-            int n=actionSequenceList[1];
-            void **items=(void **)actionSequenceList[0];
-            actionSequenceList[1]=n+1;
-            items[n]=obj;
-        } else if(obj) ((Releasable *)obj)->release(1);
+    name = node->name();
+    if (stricmp(name, strings + 0x150 /* "action_sequence" */) == 0) {
+        sequence = operatorNew(0x13c, strings + 0x160 /* "ActionSequence" */);
+        if (sequence) sequence = fn_801D4B34(sequence);
+        if (ActionSequence_load(sequence, node)) {
+            int count = actionSequenceList[1];
+            void **items = (void **)actionSequenceList[0];
+            actionSequenceList[1] = count + 1;
+            items[count] = sequence;
+        } else if (sequence) ((Releasable *)sequence)->release(1);
     }
-    i++;
+    index++;
 fetch:
-    node=(Node *)manager->get(i);
-    if(node) goto body;
+    node = (Node *)manager->get(index);
+    if (node) goto body;
     releaseValueFile(manager);
 }
 #pragma cplusplus reset
