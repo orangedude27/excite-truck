@@ -931,10 +931,12 @@ int fn_8029D4CC(void *arg0) {
     register float temp_f0;
     register float temp_f1;
     register int result;
+    float temp;
     temp_f31 = GetPlayerSpeed(-1);
     temp_f31 = temp_f31 * temp_f31;
     temp_f2 = DrawList_squaredDistanceToCamera((char *)object + 0x54);
-    temp_f2 = temp_f2 * temp_f31;
+    temp = temp_f2 * temp_f31;
+    temp_f2 = temp;
     temp_f0 = lbl_80564648;
     temp_f1 = *(float *)((char *)object + 0x60);
     result = 0;
