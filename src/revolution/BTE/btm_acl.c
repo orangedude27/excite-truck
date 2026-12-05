@@ -646,7 +646,7 @@ void btm_process_clk_off_comp_evt(tHCI_HANDLE hci_handle, UINT16 clock_offset)
 		btm_cb.acl_db[xx].clock_offset = clock_offset;
 }
 
-void btm_acl_role_changed(tHCI_STATUS hci_status, BD_ADDR bd_addr,
+/* Role-switch completion handler: records the HCI status/new role in the ACL entry, re-syncs link supervision timeout and encryption, then fires the pending role-switch callback. */ void btm_acl_role_changed(tHCI_STATUS hci_status, BD_ADDR bd_addr,
                           tBTM_ROLE new_role)
 {
 	BD_ADDR_PTR p_bda = bd_addr ? bd_addr : btm_cb.connecting_bda;
