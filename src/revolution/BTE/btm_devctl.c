@@ -285,7 +285,7 @@ void btm_get_local_features(void)
 	}
 }
 
-void btm_dev_timeout(TIMER_LIST_ENT *p_tle)
+/* Device-control timer expired: continue the reset sequence at whichever step it is waiting on, or report a completed read-local-name (TT_DEV_RLN) to its callback. */ void btm_dev_timeout(TIMER_LIST_ENT *p_tle)
 {
 	TIMER_PARAM_TYPE timer_type = p_tle->param;
 
