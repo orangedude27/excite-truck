@@ -208,6 +208,9 @@ bool Layout::Build(const void* lytResBuf, ResourceAccessor* pResAcsr) {
 }
 
 AnimTransform* Layout::CreateAnimTransform(const void* anmResBuf, ResourceAccessor* pResAcsr) {
+    // Parse an animation resource buffer: validate the file header and walk its
+    // data blocks, creating an AnimTransformBasic for a recognized 'pai1'
+    // animation and registering it in the layout's transform list.
     NW4HBMAssertPointerNonnull_Line(mspAllocator, 295);
     NW4HBMAssertPointerNonnull_Line(anmResBuf, 296);
 
