@@ -46,7 +46,7 @@ extern float PSVECDotProduct(float *, float *);
    tuning factors baseRadius/radiusScale and the squared distance from the viewer point
    'view' to the entry's centre at +0x10, then test the entry's first three floats against
    +-radius. Returns a 3-bit mask (bits 0, 2, 4) of bounds that lie inside the radius. */
-/* Visibility test for a 0x20-byte mlist entry: build a cull radius from the tuning factors and the squared viewer-to-centre distance, flag each box extent that falls outside +/-radius, and return a 3-bit mask of the axes still inside. */ int fn_802CCBC4(void *__restrict entry, float *view, float baseRadius, float radiusScale) {
+/* Visibility test for a 0x20-byte mlist entry: build a cull radius from the tuning factors and the squared viewer-to-centre distance, flag each box extent that falls outside +/-radius, and return a 3-bit mask of the axes still inside. */ int MlistTestEntryCullRadius(void *__restrict entry, float *view, float baseRadius, float radiusScale) {
     struct {
         double copies[2];
         unsigned int words[4];
@@ -141,7 +141,6 @@ extern char lbl_8034BBC0[];
 void fn_802CCE24(void *arg0) {
     union SwapTemp { unsigned int word[3]; unsigned short half[6]; };
     union SwapTemp saved;
-    unsigned char *temp_r30;
     {
         int var_r27;
         unsigned char *record;
@@ -167,17 +166,20 @@ loop_2_test:
         goto loop_11_test;
 loop_11_body:
         {
-            int var_r4 = 0;
-            int half;
             unsigned char *dst;
             unsigned char *temp_r5 = *(unsigned char **)((char *)arg0 + 0x34) + var_r11;
             int temp_r7 = *(int *)(temp_r5 + 0x14);
-            int temp_len = *(int *)(temp_r5 + 0x18) - temp_r7;
-            temp_r30 = *(unsigned char **)((char *)arg0 + 0x2C) + temp_r7 * 0xC;
+            unsigned char *other;
+            int temp_len;
+            unsigned char *base;
+            int half;
+            int var_r4;
+            temp_len = *(int *)(temp_r5 + 0x18) - temp_r7;
+            base = *(unsigned char **)((char *)arg0 + 0x2C) + temp_r7 * 0xC;
             half = temp_len / 2;
-            dst = temp_r30;
+            dst = base;
             for (var_r4 = 0; var_r4 < half; var_r4++) {
-                unsigned char *other = temp_r30 + (temp_len - var_r4) * 0xC;
+                other = base + (temp_len - var_r4) * 0xC;
                 saved.word[0] = *(unsigned int *)dst;
                 saved.word[1] = *(unsigned int *)(dst + 4);
                 saved.word[2] = *(unsigned int *)(dst + 8);
@@ -238,6 +240,7 @@ loop_23_body:
             *(int *)(var_r28 + 0x44) += 1;
 loop_23_test:
             if (var_r25_2 < *(int *)((char *)arg0 + 0x88)) goto loop_23_body;
+            goto loop_21_inc;
 loop_21_inc:
             var_r27 += 4;
             var_r25++;
@@ -450,7 +453,7 @@ void fn_802CD37C(void *arg0, void *arg1, float *arg2, int arg3, float farg0, flo
                 float px = f[38], pz = f[40];
                 float pair[2];
                 pair[0] = px; pair[1] = pz;
-                res = fn_802CCBC4(e2, pair, farg0, farg1);
+                res = MlistTestEntryCullRadius(e2, pair, farg0, farg1);
             } else {
                 res = 0;
             }
