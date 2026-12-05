@@ -536,7 +536,7 @@ BOOL DVDLowReset(DVDLowCallback callback) {
     return true;
 }
 
-BOOL DVDLowAudioBufferConfig(BOOL enable, u32 size, DVDLowCallback callback) {
+/* Tell the drive to (de)configure its streaming audio buffer of the given size; queues DI command 0xE4 through IOS and reports the result via callback. */ BOOL DVDLowAudioBufferConfig(BOOL enable, u32 size, DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     s32 rv;
 
