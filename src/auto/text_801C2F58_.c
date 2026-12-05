@@ -3262,10 +3262,19 @@ void fn_801C96E4(void) {
     sTimelinePage = sTimelineSelection / 10;
 }
 
-s32 consoleTextKey(s32 arg0) {
-  u32 temp;
-    switch (arg0) {
-    case 0xD:
+/*
+ * Key handler of the debug console's text field (used while a console input is
+ * active).  `key` is a debug keyboard code: '\r' runs the selected menu entry,
+ * the cursor messages 0x126/0x128 step the menu selection, backspace (0x8) and
+ * delete (0x12E) chop the last character off consoleLine, and any other
+ * printable key - A..z, 0..9, ':', '.', ' ' or '-' - is appended to consoleLine
+ * while it still has room for 255 characters.  Always returns 1: the key was
+ * handled.
+ */
+s32 consoleTextKey(s32 key) {
+    u32 temp;
+    switch (key) {
+    case '\r':
         ((void (*)(void))menuActivate)();
         break;
     case 0x126:
@@ -3281,13 +3290,13 @@ s32 consoleTextKey(s32 arg0) {
         }
         break;
     default:
-        if ((arg0 >= 0x41 && arg0 <= 0x7A) ||
-            (arg0 >= 0x30 && arg0 <= 0x39) ||
-            arg0 == 0x3A || arg0 == 0x2E ||
-            arg0 == 0x20 || arg0 == 0x2D) {
+        if ((key >= 0x41 && key <= 0x7A) ||
+            (key >= 0x30 && key <= 0x39) ||
+            key == 0x3A || key == 0x2E ||
+            key == 0x20 || key == 0x2D) {
             u32 length = strlen(consoleLine);
             if (length < 0xFF) {
-                consoleLine[length] = (char)arg0;
+                consoleLine[length] = (char)key;
                 temp = (u32)consoleLine;
                 *(char*)(length + temp + 1) = 0;
             }
