@@ -45,7 +45,7 @@ struct ResManager {
 };
 
 /* The 0x18-byte async read request popped from the "AsyncResource" pool
- * (lbl_8032ABF8) and returned by openResourceStream. The code accesses it as a flat
+ * (STR_ASYNC_RESOURCE_POOL) and returned by openResourceStream. The code accesses it as a flat
  * volatile s32 array; this enum names the slots it writes. */
 enum AsyncRequestField {
     ASYNC_REQ_MAGIC = 0,   /* 0x00: signature stamp */
@@ -3501,7 +3501,7 @@ extern "C" void *fn_8012C58C(void *arg0) {
     return name;
 }
 
-extern "C" const char lbl_8032ABF8[];
+extern "C" const char STR_ASYNC_RESOURCE_POOL[];
 extern "C" const char lbl_8032AC08[];
 #pragma scheduling reset
 /* Open an async resource stream: find path's entry with the requested type tag,
@@ -3518,7 +3518,7 @@ extern "C" s32 openResourceStream(s32 path, s32 typeTag, s32 outId) {
         entry = (struct ResEntry *)(manager->entries + index * 0x44);
         if (entry->dataTag == (u32)typeTag) {
             *(s32 *)outId = entry->id;
-            register void *allocation = fn_8012A570(0x18, (void *)lbl_8032ABF8);
+            register void *allocation = fn_8012A570(0x18, (void *)STR_ASYNC_RESOURCE_POOL);
             volatile s32 *fields = (volatile s32 *)allocation;
             if (allocation != 0) {
                 fields[ASYNC_REQ_HANDLE] = -1;
