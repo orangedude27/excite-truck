@@ -160,7 +160,7 @@ extern s32 lbl_8055E244;
 extern s32 lbl_8055E248;
 extern s32 lbl_8055E250;
 extern void *betamasterInstance;
-extern u8 lbl_8032D970[];
+extern u8 betamasterVTable[];
 typedef struct { void *pad[2]; void (*destroy)(void *, int); } VTable8014E9C4;
 typedef struct { VTable8014E9C4 *vtable; } Object8014E9C4;
 
@@ -905,7 +905,7 @@ s32 fn_8014ACC4(void) { return 0; }
 
 /* Does nothing: the third of the five trivial callbacks laid out back to back at
  * fn_8014ACBC .. fn_8014ACD4 (two that answer 0, then three empty ones), just
- * before fn_8014ACD8, an entry of this file's big interface table lbl_8032D970.
+ * before fn_8014ACD8, an entry of this file's big interface table betamasterVTable.
  * Nothing in the game's code calls it by name, so it only ever runs through the
  * pointer table its entry sits in. */
 void fn_8014ACCC(void) {
@@ -914,7 +914,7 @@ void fn_8014ACCC(void) {
 
 /* Does nothing: one of the trivial callbacks in the run fn_8014ACBC ..
  * fn_8014ACD4 (two that answer 0 and three empty ones) that sits just before
- * fn_8014ACD8, an entry of this file's big interface table lbl_8032D970.
+ * fn_8014ACD8, an entry of this file's big interface table betamasterVTable.
  * Nothing in the game's code names it, so it runs only through the pointer
  * table its entry sits in. */
 void fn_8014ACD0(void) {
@@ -924,7 +924,7 @@ void fn_8014ACD0(void) {
 /* Does nothing: the last of the five trivial callbacks laid out back to back at
  * fn_8014ACBC .. fn_8014ACD4 (two that answer 0, then three empty ones). It sits
  * directly before fn_8014ACD8, slot 8 of this file's big interface table
- * lbl_8032D970, but is not itself an entry of that table; nothing calls it by
+ * betamasterVTable, but is not itself an entry of that table; nothing calls it by
  * name, so it only ever runs through whichever pointer table holds it. */
 void fn_8014ACD4(void) {
 
@@ -1951,7 +1951,7 @@ extern int fn_801CB648();
 
 /* Empty: the do-nothing destructor that CodeWarrior emits just ahead of
  * createBetamaster, the constructor that installs this file's interface table
- * lbl_8032D970 (and its three sub-tables at +0x100, +0x11C and +0x130) into a
+ * betamasterVTable (and its three sub-tables at +0x100, +0x11C and +0x130) into a
  * new object. Nothing calls it by name; it runs only as the destroy entry of a
  * table, and freeing the object needs no work of its own. */
 void fn_8014DE4C(void) {
@@ -1999,7 +1999,7 @@ extern "C" void *createBetamaster(void) {
     s32 raw = operatorNew(0xFE8, strings + 0x3D4);
     u8 *obj = (u8 *)raw;
     if (obj != 0) {
-        u32 *vtables = (u32 *)lbl_8032D970;
+        u32 *vtables = (u32 *)betamasterVTable;
         *(u32 **)(obj + 0x0) = vtables;
         u32 *table1 = vtables + 0x40;
         void *initFn = fn_8014E4BC;
@@ -2487,7 +2487,7 @@ extern "C" s32 lbl_80559ECC;
 extern "C" s32 lbl_8055E254;
 extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
     /* CodeWarrior's deleting destructor of the "betamaster" object: the 0xFE8-byte
-       manager createBetamaster allocates, whose vtable lbl_8032D970 holds this function
+       manager createBetamaster allocates, whose vtable betamasterVTable holds this function
        in slot +8.  It points the object and its three sub-objects back at their
        tables, releases the five save objects and the coin file, the per-car race
        entries at +0x9E4 and the growcoin arrays at +0x454, the four pointer arrays
@@ -2500,10 +2500,10 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
     char *subObject;
     if (master) {
         /* back to the destructor's tables for the object and its three sub-objects */
-        *(void **)(master+0) = lbl_8032D970;
-        *(void **)(master+4) = lbl_8032D970+0x100;
-        *(void **)(master+8) = lbl_8032D970+0x11c;
-        *(void **)(master+12) = lbl_8032D970+0x130;
+        *(void **)(master+0) = betamasterVTable;
+        *(void **)(master+4) = betamasterVTable+0x100;
+        *(void **)(master+8) = betamasterVTable+0x11c;
+        *(void **)(master+12) = betamasterVTable+0x130;
         /* the file of loadFontTexture and the five save objects of fn_80145E70 */
         fn_802328D4(lbl_8055E250);
         lbl_8055E250 = 0;
@@ -2681,7 +2681,7 @@ static inline void DeleteAll8014E9C4(PtrArray8014E9C4 *a) {
 #pragma use_lmw_stmw off
 extern "C" void *deleteBetaMaster(char *master, s32 shouldFree) {
     /* CodeWarrior's deleting destructor of the "betamaster" object: the 0xFE8-byte
-       manager createBetamaster allocates, whose vtable lbl_8032D970 holds this function
+       manager createBetamaster allocates, whose vtable betamasterVTable holds this function
        in slot +8.  It points the object and its three sub-objects back at their
        tables, releases the five save objects and the coin file, the per-car race
        entries at +0x9E4 and the growcoin arrays at +0x454, the four pointer arrays
@@ -2694,10 +2694,10 @@ extern "C" void *deleteBetaMaster(char *master, s32 shouldFree) {
     char *subObject;
     if (master) {
         /* back to the destructor's tables for the object and its three sub-objects */
-        *(void **)(master+0) = lbl_8032D970;
-        *(void **)(master+4) = lbl_8032D970+0x100;
-        *(void **)(master+8) = lbl_8032D970+0x11c;
-        *(void **)(master+12) = lbl_8032D970+0x130;
+        *(void **)(master+0) = betamasterVTable;
+        *(void **)(master+4) = betamasterVTable+0x100;
+        *(void **)(master+8) = betamasterVTable+0x11c;
+        *(void **)(master+12) = betamasterVTable+0x130;
         /* the file of loadFontTexture and the five save objects of fn_80145E70 */
         fn_802328D4(lbl_8055E250);
         lbl_8055E250 = 0;
@@ -2969,7 +2969,7 @@ s32 fn_8014F088(s32, s32);
 #pragma scheduling off
 #pragma peephole off
 /* Betamaster reset (vtable slot +0x10 of the "betamaster" object whose
- * vtable is lbl_8032D970, built by createBetamaster): clears the per-car coin
+ * vtable is betamasterVTable, built by createBetamaster): clears the per-car coin
  * records when the coin_file feature is present, resets the growcoin /
  * MechaSimpleArray tables, stops the "prerace.sfx" sound and clears the
  * flag saying that sound has been started. */
