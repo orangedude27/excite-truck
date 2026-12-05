@@ -348,7 +348,7 @@ extern "C" void fn_80160A74(void);
 extern "C" s32 fn_80160998(void);
 extern "C" void fn_80130978(void *, s32, f32);
 extern "C" f32 fn_80147204(void *, const char *);
-extern "C" void fn_8014784C(void *, const char *, const char *, s32);
+extern "C" void hudDrawWidgetPair(void *, const char *, const char *, s32);
 extern "C" f32 lbl_805614C0, lbl_805614D0, lbl_8056150C, lbl_80561588, lbl_805615AC;
 class TPathDocument {
 public:
@@ -2162,7 +2162,7 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
         f32 v26;
         fn_80130980(sp20, 0x14, 3, *(f32 *)(b + 0x108));
         fn_801475D0(*(void **)(a + 0x54), base + 0x470, &lbl_80559D68, sp20);
-        fn_8014784C(*(void **)(a + 0x54), base + 0x47C, base + 0x48C, 0);
+        hudDrawWidgetPair(*(void **)(a + 0x54), base + 0x47C, base + 0x48C, 0);
         {
             s32 flag = 0;
             d1 = fn_8001DAE8(a + 0x7C) - *(f32 *)(a + 0x80);
@@ -4236,7 +4236,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
             }
         }
         if(elapsed<tFadeOut2) {
-            fn_8014784C(*(void **)(hud+0x54),base+0x47c,base+0x48c,0);
+            hudDrawWidgetPair(*(void **)(hud+0x54),base+0x47c,base+0x48c,0);
             f32 fade=(elapsed-tFadeIn2)/(tFadeStart-tFadeIn2);
             fade=lbl_805614AC<fade ? lbl_805614AC : fade;
             fade=fade>lbl_805614A4 ? fade : lbl_805614A4;
@@ -5088,7 +5088,7 @@ extern "C" s32 drawScoreHudInfoPanels(void *hudObj, s32 playerIndex) {
             }
         }
         if(elapsed<tFadeOut2) {
-            fn_8014784C(*(void **)(hud+0x54),base+0x47c,base+0x48c,0);
+            hudDrawWidgetPair(*(void **)(hud+0x54),base+0x47c,base+0x48c,0);
             f32 fade=(elapsed-tFadeIn2)/(tFadeStart-tFadeIn2);
             fade=lbl_805614AC<fade ? lbl_805614AC : fade;
             fade=fade>lbl_805614A4 ? fade : lbl_805614A4;

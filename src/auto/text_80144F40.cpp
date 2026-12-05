@@ -1841,7 +1841,7 @@ void fn_801476D8(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern "C" void fn_8014784C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" void hudDrawWidgetPair(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     /* Resolve two virtual slots from arg0 (first() and second(arg2)); if both are non-null, forward them to fn_80145CF4 with arg3. */
     class V {
     public:
@@ -2831,7 +2831,7 @@ extern "C" void deleteThreads__6SystemFv(void *system) {
 #pragma dont_inline on
 /* Refresh a UI screen's contents: when it has a handler at +8, walk its three element
    lists: 0xC-byte art records resolved through the handler and forwarded to fn_80148070,
-   12-byte records via fn_8014784C, and 8-byte text records via fn_801473F8 with the "%s"
+   12-byte records via hudDrawWidgetPair, and 8-byte text records via fn_801473F8 with the "%s"
    format, updating each element in turn. The second parameter is required but ignored. */
 extern "C" void refreshUiScreenElements(void *uiScreen, void *unused) {
     struct ScreenHandler {
@@ -2865,7 +2865,7 @@ extern "C" void refreshUiScreenElements(void *uiScreen, void *unused) {
         }
         for (i = 0; i < (*(ArtList **)(screen + 0x10))->count; i++) {
             ArtRecord *e = &(*(ArtList **)(screen + 0x10))->data[i];
-            fn_8014784C(*(ScreenHandler **)(screen + 8), e->id, e->field4, e->field8);
+            hudDrawWidgetPair(*(ScreenHandler **)(screen + 8), e->id, e->field4, e->field8);
         }
         for (i = 0; i < (*(TextList **)(screen + 0xC))->count; i++) {
             TextRecord *e = &(*(TextList **)(screen + 0xC))->data[i];

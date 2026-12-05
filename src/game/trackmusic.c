@@ -1011,7 +1011,7 @@ extern float scaledTextWidth(char *, float);
 extern void fn_80147230(void *, void *, void *);
 extern void fn_801476C4(void *);
 extern void fn_801473F8(void *, void *, void *, long, long);
-extern void fn_8014784C(void *, void *, void *, long);
+extern void hudDrawWidgetPair(void *, void *, void *, long);
 extern void fn_802C9904(void);
 extern unsigned long strlen(const char *);
 extern char lbl_8033C940[];

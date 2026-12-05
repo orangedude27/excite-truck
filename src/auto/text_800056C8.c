@@ -940,7 +940,7 @@ extern void fn_8027AA48(void);
 extern void fn_80011E70(void);
 extern void fn_80011E90(void);
 extern void fn_800109E4(s32, f32, f32, f32, f32);
-extern void fn_8014784C(void *, void *, s32);
+extern void hudDrawWidgetPair(void *, void *, s32);
 extern f32 sin(f32);
 extern f64 lbl_80560128;
 extern f32 lbl_8056011C, lbl_80560130, lbl_8056013C;
@@ -974,18 +974,18 @@ extern "C" void fn_800066B4(void *arg0) {
     f32 f;
     f32 t0, t1, t2;
     s32 now;
-    s32 i;
-    u8 alpha;
+    long i;
+    register u8 alpha;
     s32 two;
     void *(*get)(void *, s32);
-    void *(*get2)(void *, s32, s32);
     fn_8027AA48();
+    void *(*get2)(void *, s32, s32);
     fn_80011E70();
-    fn_80011E90();
     two = 2;
+    fn_80011E90();
     ((void (*)(u32, f32, f32, f32, f32, f64))fn_800109E4)(0x7F000000, lbl_80560140, lbl_80560144, lbl_80560148, lbl_8056014C, (f64)two);
     obj = *(void **)((u8 *)arg0 + 0x1C);
-    if (obj != 0) ((void (*)(void *, void *, void *, s32))fn_8014784C)(obj, base + 0x1B4, base + 0x1C0, 0);
+    if (obj) ((void (*)(void *, void *, void *, s32))hudDrawWidgetPair)(obj, base + 0x1B4, base + 0x1C0, 0);
     f = (f32)KERNEL_GetTimeMs();
     sin(lbl_80560150 * (lbl_80560154 * f));
     if (*(void **)((u8 *)arg0 + 0x1C) == 0) return;
@@ -993,8 +993,8 @@ extern "C" void fn_800066B4(void *arg0) {
     else now = KERNEL_GetTimeMs();
     f = lbl_80560154 * (f32)(now - *(s32 *)((u8 *)arg0 + 0xC));
     if (f < lbl_8056015C) fn_80230E90(1);
-    *(struct Table *)table = *(struct Table *)lbl_802ED6A8;
     t0 = (f - lbl_8056011C) / lbl_80560158;
+    *(struct Table *)table = *(struct Table *)lbl_802ED6A8;
     t0 = lbl_80560130 < t0 ? lbl_80560130 : t0;
     t0 = t0 > lbl_8056011C ? t0 : lbl_8056011C;
     *(f32 *)&table[1] = lbl_80560160 + t0 * lbl_80560164;
@@ -1016,12 +1016,12 @@ extern "C" void fn_800066B4(void *arg0) {
         *(struct Item *)item = *(struct Item *)obj;
         *(f32 *)&item[1] += *(f32 *)&entry[1];
         {
-            s32 selected = *(s32 *)((u8 *)arg0 + 0x10) == (s32)entry[0];
+            unsigned int selected = *(s32 *)((u8 *)arg0 + 0x10) == entry[0];
             f32 val = zero;
             alpha = 0xFF;
             if (selected) fn_80230F78(&alpha, &val, &item[6], 1);
             obj = *(void **)((u8 *)arg0 + 0x1C);
-            s32 mode = selected ? 1 : 2;
+            unsigned int mode = selected ? 1 : 2;
             obj = ((Menu *)obj)->get2(entry[3], mode);
             {
                 u32 out[7];
@@ -1031,14 +1031,14 @@ extern "C" void fn_800066B4(void *arg0) {
                 *(f32 *)&out[1] += *(f32 *)&entry[1];
                 ((void (*)(void *, void *, void *, s32))fn_80147940)(*(void **)((u8 *)arg0 + 0x1C), out, base + 0x1CC, mode);
                 if (selected) {
-                    f32 h = *(f32 *)&out[4];
-                    f32 w = *(f32 *)&out[5];
-                    f32 q = *(f32 *)&out[1] - half * h * val;
-                    f32 r = *(f32 *)&out[2] - half * w * val;
-                    *(f32 *)&out[4] = h * (one + val);
+                    register f32 h = *(f32 *)&out[4];
+                    register f32 w = *(f32 *)&out[5];
+                    register f32 q = *(f32 *)&out[1] - half * h * val;
+                    register f32 r = *(f32 *)&out[2] - half * w * val;
                     *(f32 *)&out[5] = w * (one + val);
-                    *(f32 *)&out[1] = q;
                     *(f32 *)&out[2] = r;
+                    *(f32 *)&out[1] = q;
+                    *(f32 *)&out[4] = h * (one + val);
                     out[6] = ((u32)alpha << 24) | (out[6] & 0x00FFFF00);
                     ((void (*)(void *, void *, void *, s32))fn_80147940)(*(void **)((u8 *)arg0 + 0x1C), out, base + 0x1CC, 1);
                 }

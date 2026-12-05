@@ -306,7 +306,7 @@ extern "C" void fn_801308F4(void *, s32, s32);
 extern "C" void fn_801308F8(char *, s32, s32);
 extern "C" void fn_801473F8(void *, const char *, ...);
 extern "C" void fn_801476D8(void *, s32, s32);
-extern "C" void fn_8014784C(void *, const char *, const char *, s32);
+extern "C" void hudDrawWidgetPair(void *, const char *, const char *, s32);
 extern "C" s32 fn_801609C4(s32);
 extern "C" s32 fn_80160A90(void);
 extern "C" s32 fn_800167F4(s32);
@@ -362,7 +362,7 @@ extern "C" u32 lbl_80558D00;
             scoreArtIdx = 0;
             break;
         }
-        fn_8014784C(layout, strings + 0x1A0 /* "score_art" */,
+        hudDrawWidgetPair(layout, strings + 0x1A0 /* "score_art" */,
                     strings + 0x1AC /* "excite_artset" */, scoreArtIdx);
         texHandle = *(s32 *)((u8 *)overlay + 4);
         pane = (PaneData *)layout->getPane(strings + 0x1BC /* "star_color_1" */);
@@ -601,7 +601,7 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
         layout = (PaneContainer *)betalytLayout;
     }
     if (layout != 0) {
-        fn_8014784C(layout, stringTable + 0x248, stringTable + 0x258, 0);
+        hudDrawWidgetPair(layout, stringTable + 0x248, stringTable + 0x258, 0);
         if (value > 4) goto done;
         if (value < 0) goto done;
         pick = *(s32 *)((u8 *)slot + playerIndex * 4 + 4);

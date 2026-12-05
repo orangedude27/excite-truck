@@ -72,7 +72,7 @@ extern char lbl_80330B8C[];
 extern char lbl_8055A248;
 extern char lbl_8055A268;
 extern void fn_80130978(void *, s32, f32);
-extern void fn_8014784C(void *, const char *, const char *, s32);
+extern void hudDrawWidgetPair(void *, const char *, const char *, s32);
 extern void fn_801475D0(void *, const char *, const char *, ...);
 extern void fn_8016A438(void);
 extern char lbl_8033072C[];
@@ -1846,7 +1846,7 @@ extern "C" int drawCrushHudInfoPanels(void *master, int playerIndex) {
 #define formatSeconds fn_80130978
 #define lookupMessage getLocalizedText
 #define measureTextWidth fn_80147204
-#define setupUiElement fn_8014784C
+#define setupUiElement hudDrawWidgetPair
 #define drawPanelText hudPrintFormatted
 #define getPlayerNumber GetPlayerCarIndex
 #define getScore fn_80160998
@@ -2589,7 +2589,7 @@ void fn_8016FD9C(const f32 *timeSeconds, void *uiElement) {
     f32 rawTime = *timeSeconds;
     f32 clampedTime = (0.0f > rawTime) ? 0.0f : rawTime;
     fn_80130978(formattedTime, 0x20, clampedTime);
-    fn_8014784C(uiElement, lbl_80330B7C, lbl_80330B8C, 0);
+    hudDrawWidgetPair(uiElement, lbl_80330B7C, lbl_80330B8C, 0);
     fn_801475D0(uiElement, (const char *)&lbl_8055A248, (const char *)&lbl_8055A268, formattedTime);
 }
 #pragma cplusplus on

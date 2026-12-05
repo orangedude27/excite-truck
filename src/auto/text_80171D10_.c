@@ -1897,7 +1897,7 @@ void fn_80174918(void *arg0, int arg1) {
     extern void fn_80147940(void *, void *, void *, int);
     extern void fn_80130978(void *, int, float);
     extern void fn_801475D0(void *, void *, void *, void *, ...);
-    extern void fn_8014784C(void *, const char *, const char *, int);
+    extern void hudDrawWidgetPair(void *, const char *, const char *, int);
     extern void boundedSprintf(void *, int, void *, float);
     extern void fn_80147230(void *, const char *, ...);
     extern float fn_8001DAE8(void *);
@@ -2027,7 +2027,7 @@ void fn_80174918(void *arg0, int arg1) {
         }
         if (i > 0) {
             fn_801475D0(*(void **)((unsigned char *)arg0 + 0x1A8), lbl_8055A2E4, (void *)lbl_8055A2EC, tmpBuf);
-            fn_8014784C(*(void **)((unsigned char *)arg0 + 0x1A8), base + 0x500, base + 0x510, 0);
+            hudDrawWidgetPair(*(void **)((unsigned char *)arg0 + 0x1A8), base + 0x500, base + 0x510, 0);
         }
         {
             x = fn_8001DAE8((unsigned char *)arg0 + 0x184) - *(float *)((unsigned char *)arg0 + 0x188);
@@ -2183,7 +2183,7 @@ extern void fn_8000FBE4(void), fn_80160A74(void), notifyScoreOverlayUpdate(int, 
 extern void *getLocalizedText(const char *);
 extern void fn_80130978(void *, int, float);
 extern float fn_80147204(void *, void *);
-extern void fn_8014784C(void *, const char *, const char *, int);
+extern void hudDrawWidgetPair(void *, const char *, const char *, int);
 extern void hudPrintFormatted(void *, void *, void *, ...);
 extern float lbl_80561A40;
 static inline float HudEase(float t) {
@@ -2239,7 +2239,7 @@ extern "C" int updateCrushResultsHud(void *overlay, int player) {
    }
    if (time < window2) {
      void *panel, *detail;
-     fn_8014784C(*(void **)((char *)overlay+0x1a8),labels+0x500,labels+0x510,0);
+     hudDrawWidgetPair(*(void **)((char *)overlay+0x1a8),labels+0x500,labels+0x510,0);
      fade=(time-startFade2)/(endFade2-startFade2); ease=lbl_80561A40;
      ease = ease < fade ? ease : fade;
      ease = ease > lbl_80561A44 ? ease : lbl_80561A44;
