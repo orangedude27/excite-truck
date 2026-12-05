@@ -17794,7 +17794,8 @@ extern "C" void fn_800C1F6C(volatile u32 *dst, const volatile u32 *a, const vola
 }
 
 extern "C" void combinePairsNegOdd(volatile s32 *output, const volatile s32 *left, const volatile s32 *right) {
-    /* Add 18 input pairs and store results at 0x40-s32 strides, negating every odd-indexed sum. */
+    /* Odd-row companion of fn_800C1F6C: add the 18 input pairs and scatter the
+       results into output at 0x40-word strides, negating every odd-indexed sum. */
     output[0x000] = left[0] + right[0];
     output[0x040] = -(left[1] + right[1]);
     output[0x080] = left[2] + right[2];
