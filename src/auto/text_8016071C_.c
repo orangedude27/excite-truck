@@ -88,7 +88,7 @@ extern char lbl_8055A0A8;
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 /* Initialize audio/effect data: try obtaining it via the audio interface, fall back to loading the named resource by key, and log/reset on failure. */
-extern "C" void fn_80160850(void) {
+extern "C" void initGradeSchedule(void) {
     class Audio {
     public:
         virtual void a0();

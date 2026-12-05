@@ -110,7 +110,7 @@ extern void fn_8013BAE4(s32);
 extern void fn_801663C8(s32, void*, void*);
 extern void fn_8013A1E8(void);
 extern void fn_8015F554(void);
-extern void fn_80160850(void);
+extern void initGradeSchedule(void);
 #pragma dont_inline on
 #pragma push
 #pragma processor 750
@@ -179,7 +179,7 @@ void fn_8013477C(void *arg0) {
 #pragma scheduling on
     fn_8013A1E8();
     fn_8015F554();
-    fn_80160850();
+    initGradeSchedule();
 }
 #pragma use_lmw_stmw reset
 #pragma pop
