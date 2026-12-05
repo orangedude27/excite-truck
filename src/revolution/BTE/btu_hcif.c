@@ -278,7 +278,7 @@ void btu_hcif_process_event(BT_HDR *p_msg)
 		btu_hcif_esco_connection_chg_evt(p, hci_evt_len);
 		break;
 
-	case 0xef:
+	case 0xef: /* no named event code for 0xEF; handled as vendor specific */
 	case HCI_VENDOR_SPECIFIC_EVT:
 		btm_vendor_specific_evt(p, hci_evt_len);
 		break;
