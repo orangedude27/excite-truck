@@ -726,7 +726,7 @@ void drawMessageWidget(struct MessageWidget *widget) {
 }
 #pragma scheduling on
 extern float lbl_80563948, lbl_80563944, lbl_8056394C;
-extern char lbl_8055C094;
+extern char strBackspace;
 extern char msgKeyShiftLower[], msgKeyShiftUpper[];
 #pragma push
 #pragma processor 750
@@ -736,7 +736,7 @@ void keyboardRefreshText(void *keyboard) {
        width of "BS" and the font's glyph height, then reset SHIFT to uppercase
        and copy its localized label into the 10-byte buffer at +0x6D. */
     extern float lbl_8056394C;
-    extern char lbl_8055C094;
+    extern char strBackspace;
     extern char msgKeyShiftLower[], msgKeyShiftUpper[];
     extern int fn_80232B70(int);
     extern int __cntlzw(unsigned int);
@@ -759,7 +759,7 @@ void keyboardRefreshText(void *keyboard) {
     countScale = (countScale - lbl_8056394C) /
           (*(float *)((char *)keyboard + 0x84) *
            ((float (*)(int, const char *, float, float))getTextWidth)(
-               *(int *)((char *)keyboard + 0x78), &lbl_8055C094,
+               *(int *)((char *)keyboard + 0x78), &strBackspace,
                *(float *)((char *)keyboard + 0x88), quarter));
 
     fontHeight = fn_80232B70(*(int *)((char *)keyboard + 0x78));
