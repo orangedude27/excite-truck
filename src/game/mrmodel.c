@@ -533,7 +533,12 @@ extern int fn_802CAF8C(void);
 extern int TextureSlot_getWrapMode(void);
 extern int getTextureSlotFilter(int);
 __declspec(section ".sdata") extern const char lbl_8055D010[];
-/* Resolve an item's resource name (with an optional numbered suffix), register its texture, and store the resulting handle in the item's per-slot handle array. */ void registerItemTexture(void *item, int slot, int subKeyKind, int suffix) {
+/* Resolve an item's texture resource name (optionally with a numbered suffix),
+ * register that texture, and store the resulting texture-cache handle in the
+ * item's per-slot handle array (+0x14 + slot*4).  The 16-bit sub-key that
+ * distinguishes texture variants is built either from the model's difference
+ * flag or from the slot's filter and the global wrap mode. */
+void registerItemTexture(void *item, int slot, int subKeyKind, int suffix) {
     char resName[0x100];
     char suffixedName[0x100];
     int secondKey;
@@ -541,7 +546,6 @@ __declspec(section ".sdata") extern const char lbl_8055D010[];
     int textureIndex;
     u16 subKey;
 
-    /* Resolve a resource name (optionally with a numbered suffix) to an object handle and store it at arg0 + arg1*4 + 0x14. */
     fn_802C595C(resName, 0x100, (char *)item + 4, slot);
     if (suffix != 0) {
         boundedSprintf(suffixedName, 0x100, lbl_8055D010, suffix, resName);
