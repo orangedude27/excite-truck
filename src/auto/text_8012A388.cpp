@@ -2566,7 +2566,7 @@ extern "C" void *fn_8012E3D4(void *);
 extern "C" void fn_8012E40C(void *, s32);
 extern "C" void fn_8012E2CC(void *);
 extern "C" void *fn_8012E460(void *);
-extern "C" s32 fn_8012E490(s32 *);
+extern "C" s32 readListSlot(s32 *);
 extern "C" const char lbl_8032ACE0[];
 #pragma use_lmw_stmw off
 extern "C" void fn_8012DDA8(s32 resName) {
@@ -2581,7 +2581,7 @@ extern "C" void fn_8012DDA8(s32 resName) {
     manager = (ResTocManager *)lbl_8055E014;
     if (manager == 0) goto not_found;
     found = 0;
-    mount = (ResTocMount *)fn_8012E490((s32 *)&manager->mounts);
+    mount = (ResTocMount *)readListSlot((s32 *)&manager->mounts);
     while (mount != 0) {
         if (stricmp(mount->name, (const char *)resName) == 0) {
             found = 1;
@@ -2802,7 +2802,7 @@ check_status:
     obj[0xA20] = 1;
     do {
         currentRequest = 0;
-        entry = (void *)fn_8012E490((s32 *)(obj + 0xA18));
+        entry = (void *)readListSlot((s32 *)(obj + 0xA18));
         if (entry != 0) {
             status = fn_8012D838(*(s32 *)((u8 *)entry + 0x4C));
             switch (status) {
@@ -2887,7 +2887,7 @@ extern "C" void *fn_8012E460(void *poolHeader) {
 }
 
 /* Returns the value stored at slot (used to read an effect's +0xA18 linked-list head). */
-extern "C" s32 fn_8012E490(s32 *slot) {
+extern "C" s32 readListSlot(s32 *slot) {
     return *slot;
 }
 
@@ -2907,7 +2907,7 @@ extern "C" void releaseResourceSet(void *name) {
         effect = (s32)lbl_8055E014;
         if (effect != 0) {
             removed = 0;
-            entry = fn_8012E490((s32 *)(effect + 0xA18));
+            entry = readListSlot((s32 *)(effect + 0xA18));
             while (entry != 0) {
                 if (stricmp((const char *)(entry + 0xC), (const char *)name) == 0) {
                     waitForResourceLoad(effect, (s32)name);
@@ -2915,7 +2915,7 @@ extern "C" void releaseResourceSet(void *name) {
                 }
                 entry = *(s32 *)(entry + 4);
             }
-            entry = fn_8012E490((s32 *)(effect + 0xA18));
+            entry = readListSlot((s32 *)(effect + 0xA18));
             while (entry != 0) {
                 if (stricmp((const char *)(entry + 0xC), (const char *)name) == 0) {
                     Abend_Panic(lbl_8032ACF4);
@@ -3001,7 +3001,7 @@ extern "C" s32 inUseListHead(void *list) {
                 self[0xA20] = 1;
                 do {
                     done = 0;
-                    entry = (void *)fn_8012E490((s32 *)(self + 0xA18));
+                    entry = (void *)readListSlot((s32 *)(self + 0xA18));
                     if (entry != 0) {
                         switch (fn_8012D838(*(s32 *)((u8 *)entry + 0x4C))) {
                         case 0:
@@ -3049,7 +3049,7 @@ extern "C" void WaitForNamedResource(s32 arg0) {
     effect = lbl_8055E014;
 
     if (effect == 0) return;
-    entry = (void *)fn_8012E490((s32 *)((u8 *)effect + 0xA18));
+    entry = (void *)readListSlot((s32 *)((u8 *)effect + 0xA18));
     while (entry != 0) {
         if (stricmp((const char *)arg0,
                     (const char *)((u8 *)entry + 0xC)) == 0) {
@@ -3420,7 +3420,7 @@ extern "C" void fn_8012F06C(void *arg0) {
         loader[0xA20] = (u8)one;
         do {
             done = 0;
-            void *entry = (void *)fn_8012E490((s32 *)(loader + 0xA18));
+            void *entry = (void *)readListSlot((s32 *)(loader + 0xA18));
             if (entry != 0) {
                 s32 state = fn_8012D838(*(s32 *)((u8 *)entry + 0x4C));
                 switch (state) {
