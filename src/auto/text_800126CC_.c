@@ -11,7 +11,7 @@ extern char lbl_80352AD0[];
 extern char evesValStrings[];
 extern char lbl_802FCB50[];
 extern int lbl_8055D51C;
-extern int lbl_8055D50C;
+extern int savedEveCount;
 extern int lbl_8055D510;
 extern int lbl_8055D514;
 extern int currentGameMode;
@@ -224,7 +224,7 @@ void loadModeResources(int arg0) {
         fn_80013618((int)(strBase + 0x138));
     }
     fn_80013724();
-    lbl_8055D50C = (int)eveCount;
+    savedEveCount = (int)eveCount;
     lbl_8055D510 = contestEntryCount;
 
     if (*(unsigned char *)((char *)resourceInfo + 0x11) != 0) {
