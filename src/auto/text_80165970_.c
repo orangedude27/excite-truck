@@ -164,7 +164,11 @@ __declspec(section ".sdata") extern char strMinLonKey[];
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void initRoleEntries(void *arg0, int arg1) {
+extern "C" void initRoleEntries(void *roleList, int unused) {
+    /* Build the global role table: walk the parameter list, and for every object
+       named "role" append a 0x14-byte entry with its min_lon, max_lon and half
+       cycle_t values, a random start time inside the current game-clock cycle,
+       and the unused id -1. */
     struct List {
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
         virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
@@ -180,30 +184,39 @@ extern "C" void initRoleEntries(void *arg0, int arg1) {
         virtual void d4(); virtual void d5(); virtual void d6();
         virtual float getValue(const char *);
     };
-    float y, x, z;
-    void *entry = 0;
+    struct RoleEntry {
+        float minLon;     /* +0x00: from the "min_lon" value */
+        float maxLon;     /* +0x04: from the "max_lon" value */
+        float halfCycle;  /* +0x08: "cycle_t" / 2 */
+        float startTime;  /* +0x0C: gameClock - rand(0..cycle_t) */
+        int id;           /* +0x10: -1 = unused */
+    };
+    float cycleT;
+    float maxLon;
+    float halfCycle;
+    RoleEntry *entry = 0;
     Entry *item = 0;
     int j, count, minusOne;
     List *list;
     *(int *)((char *)&roleEntryTable + 4) = 0;
-    list = (List *)arg0;
+    list = (List *)roleList;
     j = 0;
     minusOne = -1;
     while ((item = (Entry *)list->getAt(j)) != 0) {
         if (strcmp(item->getName(), strRoleKey) == 0) {
             count = *(int *)((char *)&roleEntryTable + 4);
-            void *b = *(void **)&roleEntryTable;
+            void *entries = *(void **)&roleEntryTable;
             *(int *)((char *)&roleEntryTable + 4) = count + 1;
-            entry = (char *)b + count * 0x14;
-            x = item->getValue(strCycleTKey);
-            y = item->getValue(strMaxLonKey);
-            *(float *)entry = item->getValue(strMinLonKey);
-            z = x / 2.0f;
-            *(float *)((char *)entry + 4) = y;
-            *(float *)((char *)entry + 8) = z;
-            *(int *)((char *)entry + 0x10) = minusOne;
-            *(float *)((char *)entry + 0xC) =
-                gameClock - ((float (*)(int, float, float))randFloatInRange)(3, 0.0f, 2.0f * z);
+            entry = (RoleEntry *)((char *)entries + count * 0x14);
+            cycleT = item->getValue(strCycleTKey);
+            maxLon = item->getValue(strMaxLonKey);
+            entry->minLon = item->getValue(strMinLonKey);
+            halfCycle = cycleT / 2.0f;
+            entry->maxLon = maxLon;
+            entry->halfCycle = halfCycle;
+            entry->id = minusOne;
+            entry->startTime =
+                gameClock - ((float (*)(int, float, float))randFloatInRange)(3, 0.0f, 2.0f * halfCycle);
         }
         j++;
     }
