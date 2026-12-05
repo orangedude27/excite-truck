@@ -66,7 +66,7 @@ typedef struct EfEffect {
 
 /* One of the nine emitter lists the effect sorter keeps at lbl_804B34B0
  * (0x104 bytes each): up to 64 emitter pointers with the number held at
- * +0x100.  fn_8028ED8C appends an emitter, fn_8028ED74 empties the list and
+ * +0x100.  appendToList appends an emitter, fn_8028ED74 empties the list and
  * fn_8028EDA8 drops one by identity. */
 typedef struct EfList {
     void *item[64]; /* at 0x00 */
@@ -103,7 +103,7 @@ extern int lbl_8055C8E0;
 extern int lbl_804B35B4[];
 extern int operatorNew(int, void *);
 extern int fn_8028F7AC(void *, void *, int);
-extern void fn_8028ED8C(void *, int);
+extern void appendToList(void *, int);
 extern void fn_8028F5A0(int, int);
 extern float lbl_80564424;
 extern void fn_8028FB98(void *, int, float *, float);
@@ -338,8 +338,8 @@ int fn_8028E2F8(int initData, int postArg, int resourceId) {
     if (object != 0) {
         object = ((int (*)(int, int, int))fn_8028F7AC)(object, initData, resourceId);
     }
-    fn_8028ED8C(&lbl_804B35B4[0], object);
-    fn_8028ED8C(&lbl_804B34B0, object);
+    appendToList(&lbl_804B35B4[0], object);
+    appendToList(&lbl_804B34B0, object);
     fn_8028F5A0(postArg, object);
     return object;
 }
@@ -356,7 +356,7 @@ extern int RegisterTextureByName(int, int);
 extern void initEffectFromArgs(void *, void *, int);
 extern void fn_8028F854(void);
 extern char lbl_80348FC4[];
-extern void fn_8028ED8C(void *, int);
+extern void appendToList(void *, int);
 extern void fn_8028F5A0(int, int);
 extern int lbl_8055C8E0;
 extern int lbl_804B35B4[];
@@ -389,7 +389,7 @@ extern "C" int Abend_Panic(const char *, ...);
 extern "C" int operatorNew(int, void *);
 extern "C" int fn_8028F7AC(void *, void *, int);
 extern "C" void addCacheEntry(void *, int, const char *);
-extern "C" void fn_8028ED8C(void *, int);
+extern "C" void appendToList(void *, int);
 extern "C" void fn_8028F5A0(int, int);
 extern "C" int loadParticleEmitter(const char *tableName) {
     class TableObject {
@@ -421,7 +421,7 @@ extern "C" int loadParticleEmitter(const char *tableName) {
         instance = fn_8028F7AC((void *)instance, loadState, resourceId);
     }
     addCacheEntry(lbl_804B36B8, instance, tableName);
-    fn_8028ED8C(&lbl_804B34B0, instance);
+    appendToList(&lbl_804B34B0, instance);
     fn_8028F5A0((int)tableName, instance);
     return instance;
 }
@@ -611,7 +611,7 @@ void fn_8028ED80(void *list) {
     ((EfList *)list)->count = 0;
 }
 
-void fn_8028ED8C(void *list, int emitter) {
+void appendToList(void *list, int emitter) {
     /* Append an emitter to this effect-emitter list: store it at item[count], then advance the count at +0x100. */
     *(int *)((char *)list + (*(int *)((char *)list + 0x100) << 2)) = emitter;
     *(int *)((char *)list + 0x100) = *(int *)((char *)list + 0x100) + 1;
@@ -723,7 +723,7 @@ void fn_8028EFC4(int buckets, int *srcList) {
 body:
     item = (EfEmitter *)*cursor;
     priority = item->priority;
-    fn_8028ED8C((char *)buckets + (priority - 1) * sizeof(EfList), (int)item);
+    appendToList((char *)buckets + (priority - 1) * sizeof(EfList), (int)item);
     cursor++;
     i++;
 test:
