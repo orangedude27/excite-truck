@@ -2873,7 +2873,7 @@ extern "C" s32 fn_80141E90(f32 *, f32);
 extern "C" void *fn_80141EB0(RingBuf8013D2C4 *);
 extern "C" s32 fn_80141F7C(f32);
 extern "C" u8 fn_80141FA0(void *);
-extern "C" s32 fn_80141FA8(void *, f32);
+extern "C" s32 suddenDeathAdjustLevel(void *, f32);
 extern "C" s32 fn_801420D4(void *);
 extern "C" void fn_80142104(void *);
 extern "C" ZoneState28 fn_80142118(ZoneState28);
@@ -3012,7 +3012,7 @@ extern "C" void fn_80141574(char *arg0) {
                         getRegisteredObject(i);
                         f32 vf = fn_801420D4(e) != 0 ? lbl_80561498 : lbl_805614A4;
                         *(f32 *)(e + 0x108) = fn_801429D0(vf, *(f32 *)(e + 0x108) - f29);
-                        if (fn_80141FA8(e, lbl_80561590) == 0 && ((s32 (*)(void *))fn_80141FA0)((void *)*(s32 *)(self + 0x27C)) == 0)
+                        if (suddenDeathAdjustLevel(e, lbl_80561590) == 0 && ((s32 (*)(void *))fn_80141FA0)((void *)*(s32 *)(self + 0x27C)) == 0)
                             fn_80142B60((void *)*(s32 *)(self + 0x27C));
                         if (lbl_8055E1BC == 0 && fn_80141F7C(*(f32 *)(e + 0x108)) != 0)
                             *(f32 *)(e + 0x94) = f31;
@@ -3290,7 +3290,7 @@ extern "C" f32 fn_8001DAE8(void *);
 extern "C" f32 fn_8013CB3C(void);
 extern "C" void fn_8001DAE8_2(void *, f32);
 #pragma scheduling on
-extern "C" s32 fn_80141FA8(void *entity, f32 delta) {
+extern "C" s32 suddenDeathAdjustLevel(void *entity, f32 delta) {
     /* SuddenDeath_AdjustLevel: while sudden-death mode is active, nudge the
      * entity's 0..1 level (+0x94) by delta/5. An increase is recorded at +0xEC;
      * when the level decays back to zero from a nonzero value, flush the pending
