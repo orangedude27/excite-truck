@@ -290,6 +290,8 @@ void TextBox::Init(u16 allocStrLen) {
     }
 }
 
+// TextBox destructor: release the text font, destroy and free the material
+// unless the user allocated it, and free the string buffer.
 TextBox::~TextBox() {
     SetFont(NULL);
 
