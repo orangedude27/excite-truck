@@ -625,7 +625,7 @@ void fn_801C4B74(void) {
 /* Initialize the debug overlay: reset its flags, time base and timeline cursor,
    fill the built-in parameter tables, then enable debug mode when bit 14 of the
    active physics command's flags is set. */
-void initDebugActionTimeline(void) {
+/* Initialize the debug action timeline: reset its pause/autoplay flags, time base and cursor, fill the built-in overlay parameter tables, flush the pending music request, then enable debug playback when bit 14 of the active physics command's flags is set. */ void initDebugActionTimeline(void) {
 #define sPauseCountdown lbl_8055E800
 #define sPauseFlag      lbl_8055E7FC
 #define sAutoPlay       lbl_8055E7E8
@@ -643,16 +643,16 @@ void initDebugActionTimeline(void) {
     static char bss_00[0x9C];
     static struct { s32 a; s32 b; f32 c; } bss_9C;
     static char bss_A8[0x190];
-    register s32 zero;
-    s32 debugEnabled;
-    zero = 0;
-    sPauseCountdown = zero;
+    register s32 zeroValue;
+    s32 debugFlag;
+    zeroValue = 0;
+    sPauseCountdown = zeroValue;
     sPauseFlag = 1;
-    sAutoPlay = zero;
-    sTimelineCursor = zero;
-    sTimerExpired = zero;
+    sAutoPlay = zeroValue;
+    sTimelineCursor = zeroValue;
+    sTimerExpired = zeroValue;
     sTimeBase = FLOAT_ZERO;
-    memset(sOverlayParams, zero, 0x9C);
+    memset(sOverlayParams, zeroValue, 0x9C);
     *(f32 *)(sOverlayParams + 0x14) = sFloatOne;
     *(f32 *)(sOverlayParams + 0x18) = FLOAT_ZERO;
     *(f32 *)(sOverlayParams + 0x1C) = FLOAT_ZERO;
@@ -677,9 +677,9 @@ void initDebugActionTimeline(void) {
     *(f32 *)(sOverlayParams + 0x94) = FLOAT_ZERO;
     *(f32 *)(sOverlayParams + 0x98) = sHalfPi;
     sPendingTimer.c = sTimerInactive;
-    sPendingTimer.a = zero;
+    sPendingTimer.a = zeroValue;
     if (sTimelineCount == 0) {
-        sDebugEnabled = zero;
+        sDebugEnabled = zeroValue;
         return;
     }
     if ((u8)sPendingFlag != 0) {
@@ -687,10 +687,10 @@ void initDebugActionTimeline(void) {
         fn_8020C8F8();
         sPendingFlag = 0;
     }
-    debugEnabled = (fn_801769A8() >> 14) & 1;
-    sDebugEnabled = debugEnabled;
-    if (debugEnabled != 0) {
-        memset(sActionBuffer, zero, 0xA0);
+    debugFlag = (fn_801769A8() >> 14) & 1;
+    sDebugEnabled = debugFlag;
+    if (debugFlag != 0) {
+        memset(sActionBuffer, zeroValue, 0xA0);
         getRegisteredObject(fn_80179630(0));
     }
 #undef sActionBuffer
