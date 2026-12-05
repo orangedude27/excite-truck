@@ -138,7 +138,6 @@ extern f32 batchCenter[];
 }
 extern f32 lbl_80562D44, lbl_80562D48;
 #pragma push
-#pragma scheduling invalid_target
 #pragma processor 750
 #pragma use_lmw_stmw off
 void fn_801E5174(f32 arg0, f32 arg1, f32 arg2)
