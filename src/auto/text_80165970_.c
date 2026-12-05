@@ -152,7 +152,7 @@ float fn_801659D0(int obj) {
 extern int strcmp(const char *, const char *);
 extern float lbl_80561898;
 extern float lbl_805618A0;
-__declspec(section ".sdata") extern char lbl_8055A150[];
+__declspec(section ".sdata") extern char strRoleKey[];
 __declspec(section ".sdata") extern char lbl_8055A158[];
 #pragma push
 #pragma small_data on
@@ -190,7 +190,7 @@ extern "C" void fn_80165A30(void *arg0, int arg1) {
     j = 0;
     minusOne = -1;
     while ((item = (Entry *)list->getAt(j)) != 0) {
-        if (strcmp(item->getName(), lbl_8055A150) == 0) {
+        if (strcmp(item->getName(), strRoleKey) == 0) {
             count = *(int *)((char *)&lbl_8042FEB0 + 4);
             void *b = *(void **)&lbl_8042FEB0;
             *(int *)((char *)&lbl_8042FEB0 + 4) = count + 1;
