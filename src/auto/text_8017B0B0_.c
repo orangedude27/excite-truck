@@ -19,7 +19,7 @@ extern int fn_8002F37C(void*, int, int, int);
 extern char lbl_80331CB8[16];
 extern void fn_8017D330(void);
 extern void fn_80179E00(void*);
-extern void fn_8017B198(void*);
+extern void resetPhobState(void*);
 extern void fn_80179D94(void);
 extern void fn_8017B2D0(void*, float, float, float, float);
 extern void fn_80179D08(void);
@@ -47,13 +47,13 @@ void fn_8017B0F8(void *self, float *config) {
     *(int *)((char *)self + 0xD0) = 0;
     fn_8017B2D0(self, config[2], config[3], config[4], config[5]);
     *(int *)((char *)self + 0x184) = 0;
-    fn_8017B198(self);
+    resetPhobState(self);
 }
 #pragma scheduling on
 void fn_8017B164(void *object) {
     /* Fully reset the object: refresh per-frame state/child transforms, then restore its default motion and matrix state. */
     fn_80179E00(object);
-    fn_8017B198(object);
+    resetPhobState(object);
 }
 
 #pragma scheduling on
@@ -61,7 +61,7 @@ void fn_8017B164(void *object) {
  * scratch block, restore the default nine-word transform block from +0xF4 to +0x148,
  * unlink the object from its old list (+0x184) and zero the vector of every node in
  * the linked list headed at +0xD0. */
-void fn_8017B198(void *object) {
+void resetPhobState(void *object) {
     struct Block { unsigned int value[9]; };
     float zero;
     int oldList;
@@ -298,7 +298,7 @@ void fn_8017B5D4(void *arg0, int arg1, int arg2, const Vec *arg3, const Vec *arg
 }
 extern float lbl_80561BA8;
 #pragma scheduling off
-/* Reset an object's accumulated motion/force fields (+0x188..+0x1A0) and the flag at +0x1E4 to zero; a subset of fn_8017B198's full reset. */
+/* Reset an object's accumulated motion/force fields (+0x188..+0x1A0) and the flag at +0x1E4 to zero; a subset of resetPhobState's full reset. */
 void fn_8017B6A8(void *object) {
     float zero = lbl_80561BA8;
     *(int *)((char *)object + 0x1E4) = 0;
