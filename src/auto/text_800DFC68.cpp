@@ -97,91 +97,115 @@ extern "C" void Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(void *, void *, u8
 extern "C" void *MEMAllocFromAllocator(int, int);
 extern "C" void *__ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet(void *, void *, void *);
 extern "C" const char lbl_80320C24[];
-extern "C" void *__ct__Q36nw4hbm3lyt6WindowFPCQ46nw4hbm3lyt3res6WindowRCQ36nw4hbm3lyt11ResBlockSet(u8 *self, u8 *res, u8 *set) {
-    u8 *arr;
-    u8 n;
-    u8 cnt;
-    u8 *table;
-    u8 *data;
-    u8 *m;
-    u32 matRes;
-    f32 f0, f1, f2, f3;
-    int w0, w1, w2, w3;
-    int set8;
-    __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(self, res);
-    *(const char **)self = lbl_80320CFC;
-    arr = self + 0xE4;
-    fn_8002F53C(arr, (void *)fn_800D7F6C, (void *)fn_800D2DD4, 4, 4);
-    fn_800D5978(arr + 0x10);
-    set8 = *(int *)(set + 8);
-    f3 = *(f32 *)(res + 0x4C);
-    f2 = *(f32 *)(res + 0x50);
-    f1 = *(f32 *)(res + 0x54);
-    f0 = *(f32 *)(res + 0x58);
-    *(f32 *)(self + 0xD4) = f3;
-    *(f32 *)(self + 0xD8) = f2;
-    *(f32 *)(self + 0xDC) = f1;
-    *(f32 *)(self + 0xE0) = f0;
-    if (set8 == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80320C14, 0xC1, lbl_80320C24);
-    }
-    table = (u8 *)(*(int *)(set + 8) + 0xC);
-    data = res + *(int *)(res + 0x60);
-    n = data[0x12];
-    w0 = *(int *)data;
-    w1 = *(int *)(data + 4);
-    w2 = *(int *)(data + 8);
-    w3 = *(int *)(data + 0xC);
-    *(int *)(self + 0xE4) = w0;
-    *(int *)(self + 0xE8) = w1;
-    *(int *)(self + 0xEC) = w2;
-    *(int *)(self + 0xF0) = w3;
-    if (n != 0) {
-        cnt = 8;
-        if (n <= 8) cnt = n;
-        Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc(self + 0xF4, cnt);
-        if (*(u8 *)(self + 0xF4) != 0) {
-            Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(self + 0xF4, data + 0x14, cnt);
-        }
-    }
-    m = (u8 *)MEMAllocFromAllocator(lbl_8055DDF0, 0x5C);
-    if (m != 0) {
-        matRes = *(int *)(set + 8) + *(int *)(table + *(u16 *)(data + 0x10) * 4);
-        if (m != 0) {
-            m = (u8 *)__ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet(m, (void *)matRes, set);
-        }
-        *(u8 **)(self + 0x28) = m;
-    }
+extern "C" void *__ct__Q36nw4hbm3lyt6WindowFPCQ46nw4hbm3lyt3res6WindowRCQ36nw4hbm3lyt11ResBlockSet(u8 *self, u8 *res, u8 *set)
+{
+  u8 *arr;
+  u8 cnt;
+  u8 *table;
+  u8 *data;
+  u8 *m;
+  u32 matRes;
+  f32 f0;
+  f32 f1;
+  f32 f2;
+  f32 f3;
+  int w2;
+  int w0;
+  int w1;
+  u8 n;
+  int w3;
+  int set8;
+  __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(self, res);
+  *((const char **) self) = lbl_80320CFC;
+  arr = self + 0xE4;
+  fn_8002F53C(arr, (void *) fn_800D7F6C, (void *) fn_800D2DD4, 4, 4);
+  fn_800D5978(arr - (-0x10));
+  set8 = *((int *) (set + 8));
+  f3 = *((f32 *) (res + 0x4C));
+  f2 = *((f32 *) (res + 0x50));
+  f1 = *((f32 *) (res + 0x54));
+  f0 = *((f32 *) (res + 0x58));
+  *((f32 *) (self + 0xD4)) = f3;
+  *((f32 *) (self + 0xD8)) = f2;
+  *((f32 *) (self + 0xDC)) = f1;
+  *((f32 *) (self + 0xE0)) = f0;
+  if (set8 == 0)
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce(lbl_80320C14, 0xC1, lbl_80320C24);
+  }
+  table = (u8 *) ((*((int *) (set + 8))) + 0xC);
+  data = res + (*((int *) (res + 0x60)));
+  n = data[0x12];
+  w0 = *((int *) data);
+  w1 = *((int *) (data + 4));
+  w2 = *((int *) (data + 8));
+  w3 = *((int *) (data + 0xC));
+  *((int *) (self + 0xE4)) = w0;
+  *((int *) (self + 0xE8)) = w1;
+  *((int *) (self + 0xEC)) = w2;
+  *((int *) (self + 0xF0)) = w3;
+  if (n != 0)
+  {
+    cnt = 8;
+    if (n <= 8)
     {
-        int numMat = res[0x5C];
-        *(u8 *)(self + 0x100) = 0;
-        *(int *)(self + 0xFC) = 0;
-        if (numMat != 0) {
-            u8 *a = (u8 *)MEMAllocFromAllocator(lbl_8055DDF0, (u8)numMat << 3);
-            *(u8 **)(self + 0xFC) = a;
-            if (a != 0) {
-                int i;
-                int off;
-                int *p;
-                *(u8 *)(self + 0x100) = res[0x5C];
-                p = (int *)(res + *(int *)(res + 0x64));
-                for (i = 0, off = 0; i < *(u8 *)(self + 0x100); i++, off += 8, p++) {
-                    u8 *entry = res + *p;
-                    *(u8 *)(*(u8 **)(self + 0xFC) + off) = entry[2];
-                    *(int *)(*(u8 **)(self + 0xFC) + off + 4) = 0;
-                    m = (u8 *)MEMAllocFromAllocator(lbl_8055DDF0, 0x5C);
-                    if (m != 0) {
-                        matRes = *(int *)(set + 8) + *(int *)(table + *(u16 *)entry * 4);
-                        if (m != 0) {
-                            m = (u8 *)__ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet(m, (void *)matRes, set);
-                        }
-                        *(u8 **)(*(u8 **)(self + 0xFC) + off + 4) = m;
-                    }
-                }
-            }
-        }
+      cnt = n;
     }
-    return self;
+    Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc(self + 0xF4, cnt);
+    if ((*((u8 *) (self + 0xF4))) != 0)
+    {
+      Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(self + 0xF4, data + 0x14, cnt);
+    }
+  }
+  m = (u8 *) MEMAllocFromAllocator(lbl_8055DDF0, 0x5C);
+  if (m != 0)
+  {
+    matRes = (*((int *) (set + 8))) + (*((int *) (table + ((*((u16 *) (data + 0x10))) * 4))));
+    if (m != 0)
+    {
+      m = (u8 *) __ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet(m, (void *) matRes, set);
+    }
+    *((u8 **) (self + 0x28)) = m;
+  }
+  {
+    int numMat = res[0x5C];
+    *((u8 *) (self + 0x100)) = 0;
+    *((int *) (self + 0xFC)) = 0;
+    if (numMat != (0 & 0xFFFFFFFFFFFFFFFFu))
+    {
+      int off;
+      u8 *a = (u8 *) MEMAllocFromAllocator(lbl_8055DDF0, ((u8) numMat) << 3);
+      *((u8 **) (self + 0xFC)) = a;
+      if (a != 0)
+      {
+        int i;
+        int *p;
+        *((u8 *) (self + 0x100)) = res[0x5C];
+        p = (int *) (res + (*((int *) (res + 0x64))));
+        for (i = 0, off = 0; i < (*((u8 *) (self + 0x100))); i++, off += 8, p++)
+        {
+          u8 *entry = res + (*p);
+          *((u8 *) ((*((u8 **) (self + 0xFC))) + off)) = entry[2];
+          *((int *) (((*((u8 **) (self + 0xFC))) + off) + 4)) = 0;
+          m = (u8 *) MEMAllocFromAllocator(lbl_8055DDF0, 0x5C);
+          if (m != 0)
+          {
+            matRes = (*((int *) (set + 8))) + (*((int *) (table + ((*((u16 *) entry)) * 4))));
+            if (1)
+            {
+              if (m != 0)
+              {
+                m = (u8 *) __ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet(m, (void *) matRes, set);
+              }
+              *((u8 **) (((*((u8 **) (self + 0xFC))) + off) + 4)) = m;
+            }
+          }
+        }
+
+      }
+    }
+  }
+  return self;
 }
 
 extern "C" void* __dt__Q36nw4hbm3lyt6WindowFv(void* self, int shouldDelete) {
@@ -367,7 +391,10 @@ extern "C" u64 GetVtxPos__Q34nw4r3lyt4PaneCFv(void* self);
 /* nw4hbm::lyt::Window::DrawSelf(const DrawInfo&): load the pane's matrix and
  * draw the window's background quad plus its frame border at the pane's corner,
  * picking the border routine that fits the number of frame materials (1, 4, 8). */
-extern "C" void fn_800E0434(nw4hbm::lyt::Window* window) {
+/* Duplicate copy of Window::DrawSelf in an ORPHAN file (not a registered build
+ * unit). Renamed so rename_symbol only rewrites the registered unit copies and
+ * never triggers a build of this orphan's .o (which has no ninja target). */
+extern "C" void dupWindowDrawSelf(nw4hbm::lyt::Window* window) {
     struct WindowV {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -459,22 +486,17 @@ void nw4r::lyt::Window::DrawContent(const nw4r::math::VEC2 &arg1, const nw4r::ly
     const f32 *pos = (const f32 *)&arg1;
     const f32 *frame = (const f32 *)&arg2;
     s32 modulate;
-    s32 useVtxColor;
     void *vtxColor;
+    s32 useVtxColor;
     f32 quad[4];
-    register f32 t0;
-    register f32 t1;
-    register f32 t2;
-    register f32 t3;
-    register f32 t4;
-    register f32 t5;
-    register f32 t6;
+    register f32 t0, t1, t2, t3, t4, t5, t6;
+    // 1
     s32 texture;
     u8 format;
     modulate = IsModulateVertexColor__Q34nw4r3lyt6detailFPQ34nw4r2ut5ColorUc(self + 0xE4, arg3);
     useVtxColor = ((MaterialVTable *)*(void **)(self + 0x28))->draw(modulate, arg3);
     SetVertexFormat__Q34nw4r3lyt6detailFbUc(useVtxColor, self[0xF5]);
-    if (useVtxColor != 0)
+    if (useVtxColor)
         vtxColor = self + 0xE4;
     else
         vtxColor = 0;
@@ -482,8 +504,8 @@ void nw4r::lyt::Window::DrawContent(const nw4r::math::VEC2 &arg1, const nw4r::ly
     t6 = frame[2];
     t0 = *(f32 *)(self + 0x4C);
     t4 = frame[0];
-    t3 = t1 - t6;
     t2 = *(f32 *)(self + 0xDC);
+    t3 = t1 - t6;
     t1 = t0 - t4;
     t0 = *(f32 *)(self + 0xD4);
     t5 = t2 + t3;
@@ -552,7 +574,7 @@ extern "C" void DrawFrame__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2RCQ46nw4hbm
 
 #pragma push
 #pragma scheduling on
-extern "C" void DrawFrame4__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2PCQ46nw4hbm3lyt6Window5FrameRCQ36nw4hbm3lyt15WindowFrameSizeUc(void *arg0, f32 *arg1, void *arg2, void *arg3, u8 arg4) {
+extern "C" void DrawFrame4__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2PCQ46nw4hbm3lyt6Window5FrameRCQ36nw4hbm3lyt15WindowFrameSizeUc(const void *arg0, const f32 *arg1, const void *arg2, const void *arg3, u8 arg4) {
     struct MaterialVTable { virtual void fn0(); virtual s32 fn1(s32, u8); };
     const u8 *frameTable;
     s32 magic2;
