@@ -1819,7 +1819,7 @@ extern "C" float lbl_80561988, lbl_805619A8, lbl_805619AC, lbl_805619B0, lbl_805
 extern "C" void *getGameStateSub(void);
 extern "C" int GetPlayerCarIndex(int);
 extern "C" int fn_80160998(void);
-extern "C" void drawCountdownTimer(void), fn_80160A74(void);
+extern "C" void drawCountdownTimer(void), getStatHandlerRank(void);
 extern "C" void notifyScoreOverlayUpdate(int,int);
 extern "C" unsigned char *getLocalizedText(const char *);
 extern "C" float parseScaledTextNumber(void *, void *);
@@ -1887,7 +1887,7 @@ extern "C" int drawCrushHudInfoPanels(void *master, int playerIndex) {
       notifyScoreGrade(getPlayerNumber(playerIndex),0);
       if (backgroundHandle && foregroundHandle && panelHandle && detailHandle) {
         drawPanelText(backgroundHandle,foregroundHandle,lookupMessage(base+0x490),HudEase(fadeAmount));
-        fn_80160A74(); ((void (*)(void *,int,int))formatScore)(frame.text1,0x14,getScore());
+        getStatHandlerRank(); ((void (*)(void *,int,int))formatScore)(frame.text1,0x14,getScore());
         frame.rect1.a=*(int *)panelHandle;
         { int cword; int bword; bword=*(volatile int *)((char *)panelHandle+4); cword=*(volatile int *)((char *)panelHandle+8); *(int *)&frame.rect1.b=bword; frame.rect1.c=cword; } frame.rect1.d=*(int *)((char *)panelHandle+12); frame.rect1.e=*(float *)((char *)panelHandle+16); frame.rect1.f=*(int *)((char *)panelHandle+20); frame.rect1.g=*(int *)((char *)panelHandle+24); frame.rect1.h=*(int *)((char *)panelHandle+28);
         frame.rect1.b-=textWidthScale*measureTextWidth(&frame.rect1,frame.text1);

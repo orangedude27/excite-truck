@@ -1135,7 +1135,7 @@ void fn_8014AF60(void *dst, void *container, s32 useSecond) {
 
 extern u8 lbl_8042FC70[];
 extern s32 isChallengeTaskActive(void);
-extern s32 fn_80160A74(void);
+extern s32 getStatHandlerRank(void);
 s32 fn_8014AFD4(void *arg0, void *arg1, s32 arg2) {
     volatile u8 scratch[0x370];
     register u8 *text = lbl_8042FC70;
@@ -1164,7 +1164,7 @@ s32 fn_8014AFD4(void *arg0, void *arg1, s32 arg2) {
     status = isChallengeTaskActive();
     if (status == 0 && lbl_8055E4D0 > 1 &&
         frameIndex > *(s32 *)((u8 *)arg0 + 0x24) &&
-        frameIndex <= fn_80160A74() && frameIndex >= 0) {
+        frameIndex <= getStatHandlerRank() && frameIndex >= 0) {
         value += ((s32 (*)(void *, const char *))(*(void ***)arg1)[3])(arg1, (const char *)strings + 0x150);
     }
     sum = flag + value + status + (first != second) + arg2;

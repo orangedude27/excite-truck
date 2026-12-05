@@ -198,7 +198,7 @@ int fn_801609C4(int value) {
 }
 
 /* Return the rank held by the active stat handler (offset 0x14), or 2 when none is bound. */
-int fn_80160A74(void) {
+int getStatHandlerRank(void) {
     if (activeGradeHandler != 0) {
         return *(int *)((char *)activeGradeHandler + 0x14);
     }
@@ -220,7 +220,7 @@ int fn_80160AB4(void *alarm) {
     if (rank != -1) {
         return rank;
     }
-    return fn_80160A74();
+    return getStatHandlerRank();
 }
 #pragma dont_inline reset
 /* Tail-call wrapper that forwards to releaseGradeHandler. */
