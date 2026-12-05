@@ -366,7 +366,7 @@ extern f32 lbl_8056357C;
 extern f32 lbl_80563580;
 extern "C" int lbl_8033F998[];
 extern "C" int lbl_8033E350[];
-extern "C" s32 fn_802ECFF4(s32);
+extern "C" s32 movieDestroy(s32);
 extern "C" void fn_802ECFEC(void);
 extern "C" s32 gxGetImageArt(s32, void *);
 extern "C" s32 gxGetImageWidth(s32);
@@ -834,7 +834,7 @@ struct MovieWidgetLayout {
     s32 movieHandle; /* 0x254 active movie handle opened by movieOpen */
 };
 #define MovieWidget_vtable lbl_8033E350
-#define Movie_destroy      fn_802ECFF4
+#define Movie_destroy      movieDestroy
 #define Widget_dtor        fn_8021915C
 #define Mem_freeObject     fn_80128668
 
@@ -6996,7 +6996,7 @@ active:
     }
     if (*(s32 *)((u8 *)widget + 0x258) != 0 &&
         ((s32 (*)(s32, s32))movieMatchesName)(*(s32 *)((u8 *)widget + 0x254), *(s32 *)((u8 *)widget + 0x258)) == 0) {
-        fn_802ECFF4(*(s32 *)((u8 *)widget + 0x254));
+        movieDestroy(*(s32 *)((u8 *)widget + 0x254));
         Abend_Log(lbl_8033DA90, *(s32 *)((u8 *)widget + 0x258));
         *(s32 *)((u8 *)widget + 0x254) = movieOpen(
             *(s32 *)((u8 *)widget + 0x258),

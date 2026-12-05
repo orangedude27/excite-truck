@@ -4,7 +4,7 @@
 // playSingleMovie (fn_802ECE48), retireSingleMovie (fn_802ECEC0), playUISingle
 // (fn_802ECEC4), hasSingleMovie (fn_802ECEEC), openMovieRecord (movieOpen),
 // movieNameMatches (movieMatchesName), playMovie (fn_802ECFEC), destroyMovie
-// (fn_802ECFF4), setupMovieDraw (fn_802ED038), movieFinished (fn_802ED040).
+// (movieDestroy), setupMovieDraw (fn_802ED038), movieFinished (fn_802ED040).
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -161,7 +161,7 @@ s32 fn_802ECF04(void) {
  * tag "MoviePlayInfo") for the movie file `movieName`, resolve it through
  * fn_802ECD68 (which opens "<name>.bik" with @p mode) and return the record, or
  * NULL when the movie could not be opened. Unlike fn_802ECE48 the record is not
- * chained into the movie list, so the caller owns it (fn_802ECFF4 destroys it).
+ * chained into the movie list, so the caller owns it (movieDestroy destroys it).
  * While one "single_movie_info" record stands in for every movie, that record
  * answers for every name and nothing is allocated. */
 void *movieOpen(void *movieName, s32 mode) {
@@ -198,7 +198,7 @@ void fn_802ECFEC(MoviePlayInfo *record) {
 }
 
 /* Destroy the given movie object when no current movie is set. */
-void fn_802ECFF4(void *movie) {
+void movieDestroy(void *movie) {
     if (lbl_805600F8 == 0) {
         BinkMovie_Unload(((void **)movie)[16]);
         fn_80128668(movie);
