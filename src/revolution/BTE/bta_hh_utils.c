@@ -66,7 +66,7 @@ static UINT8 const vir_key_tbl_2[(0x63 + 1) - 0x49] =
 	0x21, 0x2d, 0x2e,
 };
 
-UINT8 bta_hh_find_cb(BD_ADDR bda)
+/* Find the HID host control block registered for a peer BD_ADDR: return its index, or the first free slot's index after binding the address to it (BTA_HH_MAX_KNOWN when the table is full). */ UINT8 bta_hh_find_cb(BD_ADDR bda)
 {
 	UINT8 xx;
 
