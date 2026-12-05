@@ -4,7 +4,7 @@
 #include <types.h>
 
 void fn_8001F7E4();
-s32 fn_8001FD24(void);
+s32 canRecordAchievements(void);
 extern s8 lbl_8055D614;
 extern s32 lbl_8055D618;
 extern char lbl_802FE060[];
@@ -504,7 +504,7 @@ void fn_8001F780(void) {
 }
 
 void fn_8001F7E4(s32 counterId, s32 amount) {
-#define CanRecordAchievements     fn_8001FD24
+#define CanRecordAchievements     canRecordAchievements
 #define sCapExcitePoints          lbl_8055D614
 #define sMaxExcitePoints          lbl_8055D618
 #define GetAchCounterValue        fn_8001F89C
@@ -703,7 +703,7 @@ int __repair_phase_arg0;
     u32 index;
     s32 blockAddr;
     s32 entryOffset;
-    if (fn_8001FD24() == 0)
+    if (canRecordAchievements() == 0)
         return;
     canonicalName = (char *)resolveRecordName(objectName);
     rowPtr = sPendingAchievementsBlock;
@@ -753,7 +753,7 @@ int __repair_phase_arg0;
 extern s32 fn_801E8838(void);
 // TRUE when the race manager's state field at +0xDB0 is clear (no physics step
 // or transition in progress) — the gate that allows achievements to be recorded.
-s32 fn_8001FD24(void) {
+s32 canRecordAchievements(void) {
     return fn_801E8838() == 0;
 }
 
