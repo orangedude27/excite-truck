@@ -99,6 +99,9 @@ Layout::~Layout() {
     }
 }
 
+// Builds the layout tree from an in-memory lyt1 binary: walks the data blocks, sets the
+// origin type and layout size, records the texture/font/material lists, builds each pane
+// and nests it by pane-start/end blocks, and fills the group container.
 bool Layout::Build(const void* lytResBuf, ResourceAccessor* pResAcsr) {
     NW4HBMAssertPointerNonnull_Line(mspAllocator, 171);
     NW4HBMAssertPointerNonnull_Line(lytResBuf, 172);
