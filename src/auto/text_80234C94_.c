@@ -544,7 +544,7 @@ void fn_80235758(int arg0, int arg1, int arg2, float x, float y, float dx, float
 
 extern double cos(float);
 extern double sin(float);
-extern void fn_80231380(void *, int, float, float, float, float, float);
+extern void fillVertex(void *, int, float, float, float, float, float);
 extern void fn_802C8B98(int, int);
 extern float lbl_805636B0;
 extern float lbl_805636B4;
@@ -590,13 +590,13 @@ extern unsigned short lbl_802FA014[];
     node = ((void *(*)(void *, int))fn_8023505C)(arg0, texNodeIndex);
     halfWidth = width * lbl_805636B4;
     halfHeight = height * lbl_805636B4;
-    fn_80231380(frame.vertices[0], vertexFlags, -halfWidth, halfHeight, zero,
+    fillVertex(frame.vertices[0], vertexFlags, -halfWidth, halfHeight, zero,
                 *(float *)node, *((float *)node + 1));
-    fn_80231380(frame.vertices[1], vertexFlags, halfWidth, halfHeight, zero,
+    fillVertex(frame.vertices[1], vertexFlags, halfWidth, halfHeight, zero,
                 *((float *)node + 2), *((float *)node + 1));
-    fn_80231380(frame.vertices[2], vertexFlags, -halfWidth, -halfHeight, zero,
+    fillVertex(frame.vertices[2], vertexFlags, -halfWidth, -halfHeight, zero,
                 *(float *)node, *((float *)node + 3));
-    fn_80231380(frame.vertices[3], vertexFlags, halfWidth, -halfHeight, zero,
+    fillVertex(frame.vertices[3], vertexFlags, halfWidth, -halfHeight, zero,
                 *((float *)node + 2), *((float *)node + 3));
 
     render = *(volatile int *)((char *)arg0 + 0x84);

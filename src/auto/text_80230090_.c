@@ -91,7 +91,7 @@ void fn_80230114(void) {
 // ---------------------------------------------------------------------------
 // Textured overlay quads (the scrolling 2D banners drawn over the race).
 // A quad is four vertices of six words - x, y, z, packed colour, s, t - filled
-// in by fn_80231380 and submitted with the two-triangle index list below.
+// in by fillVertex and submitted with the two-triangle index list below.
 #define QUAD_TEX_FULL   lbl_80563610  // .sdata2: 1.0f, texture coordinate at the right/bottom edge
 #define QUAD_TEX_EMPTY  lbl_80563614  // .sdata2: 0.0f, texture coordinate at the left/top edge
 #define QUAD_SCREEN_L   lbl_80563618  // .sdata2: -320.0f, left edge of the 640x480 screen box
@@ -133,7 +133,7 @@ struct Quad {
     extern void fn_802C8B98(s32, s32);                            // start a draw: colour, display list
     extern s32 fn_80230B9C(u32);                                  // colour id -> packed RGBA
     extern void fn_80230C9C(f32 *, f32 *, f32, f32, f32);         // wrap a span into the screen box
-    extern void fn_80231380(void *, s32, f32, f32, f32, f32, f32);// fill one vertex
+    extern void fillVertex(void *, s32, f32, f32, f32, f32, f32);// fill one vertex
     extern void DrawList_SubmitTriangles(void *, s32, u16 *, s32);             // draw indexed quads
     extern void DrawList_RestoreNormalMode(void);                                // flush the draw
     extern f32 lbl_80563618, lbl_8056361C, lbl_80563620, lbl_80563624, lbl_80563628;
@@ -159,17 +159,17 @@ struct Quad {
         if (quad.right>screenRight) { copyTop=quad.top; copyLeft=screenLeft; copyBottom=quad.bottom; copyRight=quad.right-(-screenLeft+screenRight); }
         if (quad.top<screenTop) { copyBottom=screenBottom; copyTop=quad.top+(-screenTop+screenBottom); if (QUAD_UNSET_EDGE==copyLeft) { copyLeft=quad.left; copyRight=quad.right; } }
         if (quad.bottom>screenBottom) { copyTop=screenTop; copyBottom=quad.bottom-(-screenTop+screenBottom); if (QUAD_UNSET_EDGE==copyLeft) { copyLeft=quad.left; copyRight=quad.right; } }
-        fn_80231380(quad.wrappedVertex[0],colorId,copyLeft,copyTop,z,QUAD_TEX_EMPTY,QUAD_TEX_EMPTY);
-        fn_80231380(quad.wrappedVertex[1],colorId,copyRight,copyTop,z,QUAD_TEX_FULL,QUAD_TEX_EMPTY);
-        fn_80231380(quad.wrappedVertex[2],colorId,copyLeft,copyBottom,z,QUAD_TEX_EMPTY,QUAD_TEX_FULL);
-        fn_80231380(quad.wrappedVertex[3],colorId,copyRight,copyBottom,z,QUAD_TEX_FULL,QUAD_TEX_FULL);
+        fillVertex(quad.wrappedVertex[0],colorId,copyLeft,copyTop,z,QUAD_TEX_EMPTY,QUAD_TEX_EMPTY);
+        fillVertex(quad.wrappedVertex[1],colorId,copyRight,copyTop,z,QUAD_TEX_FULL,QUAD_TEX_EMPTY);
+        fillVertex(quad.wrappedVertex[2],colorId,copyLeft,copyBottom,z,QUAD_TEX_EMPTY,QUAD_TEX_FULL);
+        fillVertex(quad.wrappedVertex[3],colorId,copyRight,copyBottom,z,QUAD_TEX_FULL,QUAD_TEX_FULL);
         quad.wrappedIndices=QUAD_INDICES_WRAPPED;
         DrawList_SubmitTriangles(quad.wrappedVertex,4,quad.wrappedIndices.index,6);
     }
-    fn_80231380(quad.vertex[0],colorId,quad.left,quad.top,z,QUAD_TEX_EMPTY,QUAD_TEX_EMPTY);
-    fn_80231380(quad.vertex[1],colorId,quad.right,quad.top,z,QUAD_TEX_FULL,QUAD_TEX_EMPTY);
-    fn_80231380(quad.vertex[2],colorId,quad.left,quad.bottom,z,QUAD_TEX_EMPTY,QUAD_TEX_FULL);
-    fn_80231380(quad.vertex[3],colorId,quad.right,quad.bottom,z,QUAD_TEX_FULL,QUAD_TEX_FULL);
+    fillVertex(quad.vertex[0],colorId,quad.left,quad.top,z,QUAD_TEX_EMPTY,QUAD_TEX_EMPTY);
+    fillVertex(quad.vertex[1],colorId,quad.right,quad.top,z,QUAD_TEX_FULL,QUAD_TEX_EMPTY);
+    fillVertex(quad.vertex[2],colorId,quad.left,quad.bottom,z,QUAD_TEX_EMPTY,QUAD_TEX_FULL);
+    fillVertex(quad.vertex[3],colorId,quad.right,quad.bottom,z,QUAD_TEX_FULL,QUAD_TEX_FULL);
     quad.indices=QUAD_INDICES;
     DrawList_SubmitTriangles(quad.vertex,4,quad.indices.index,6);
     DrawList_RestoreNormalMode();
@@ -340,7 +340,7 @@ extern "C" void drawSolidRect(u32 color, f32 left, f32 top, f32 right, f32 botto
 extern "C" void fn_802C8B98(s32, s32);      // begin a draw into a display list
 extern "C" void DrawList_RestoreNormalMode(void);          // end the draw
 extern "C" void DrawList_SubmitTriangles(void *, s32, u16 *, s32); // submit verts: verts, count, indices, index count
-extern "C" void fn_80231380(void *, s32, f32, f32, f32, f32, f32); // fill one vertex: colour, x, y, z, s, t
+extern "C" void fillVertex(void *, s32, f32, f32, f32, f32, f32); // fill one vertex: colour, x, y, z, s, t
 extern "C" s32 fn_80230B9C(u32);            // RGBA colour -> packed, RGB scaled by the global brightness
 extern "C" f32 lbl_80563614;                // .sdata2: 0.0f
 extern "C" u16 lbl_802F9FD8[6];             // QUAD_INDICES_SOLID
@@ -356,10 +356,10 @@ void drawSolidRect(u32 color, f32 left, f32 top, f32 right, f32 bottom, f32 dept
     } __attribute__((aligned(16))) quad;
     fn_802C8B98(-1, (s32)fn_8022EDC4());
     packedColor = fn_80230B9C(color);
-    fn_80231380(quad.vertex[0], packedColor, left, top, depth, QUAD_TEX_EMPTY, QUAD_TEX_EMPTY);
-    fn_80231380(quad.vertex[1], packedColor, right, top, depth, QUAD_TEX_EMPTY, QUAD_TEX_EMPTY);
-    fn_80231380(quad.vertex[2], packedColor, left, bottom, depth, QUAD_TEX_EMPTY, QUAD_TEX_EMPTY);
-    fn_80231380(quad.vertex[3], packedColor, right, bottom, depth, QUAD_TEX_EMPTY, QUAD_TEX_EMPTY);
+    fillVertex(quad.vertex[0], packedColor, left, top, depth, QUAD_TEX_EMPTY, QUAD_TEX_EMPTY);
+    fillVertex(quad.vertex[1], packedColor, right, top, depth, QUAD_TEX_EMPTY, QUAD_TEX_EMPTY);
+    fillVertex(quad.vertex[2], packedColor, left, bottom, depth, QUAD_TEX_EMPTY, QUAD_TEX_EMPTY);
+    fillVertex(quad.vertex[3], packedColor, right, bottom, depth, QUAD_TEX_EMPTY, QUAD_TEX_EMPTY);
     {
         u16 *indexList = QUAD_INDICES_SOLID;
         quad.indices[0] = *indexList++;
@@ -680,7 +680,7 @@ void drawTexturedQuad(void *drawList, s32 packedColor, f32 x, f32 y, f32 w, f32 
     extern void fn_802C8B98(s32, s32);
     extern void DrawList_RestoreNormalMode(void);
     extern void fn_802C8DB8(void *, s32, u16 *, s32);
-    extern void fn_80231380(void *, s32, f32, f32, f32, f32, f32);
+    extern void fillVertex(void *, s32, f32, f32, f32, f32, f32);
     extern s32 fn_80230B9C(u32);
     extern f32 lbl_80563614;
     struct IndexList {
@@ -701,10 +701,10 @@ void drawTexturedQuad(void *drawList, s32 packedColor, f32 x, f32 y, f32 w, f32 
     fn_802C8B98((s32)drawList, (s32)fn_8022EDC4());
     vertexColor = fn_80230B9C((u32)packedColor);
     z = lbl_80563614;
-    fn_80231380(frame.sp20, vertexColor, x, y, z, u0, v0);
-    fn_80231380(frame.sp38, vertexColor, x + w, y, z, u1, v0);
-    fn_80231380(frame.sp50, vertexColor, x, y - h, z, u0, v1);
-    fn_80231380(frame.sp68, vertexColor, x + w, y - h, z, u1, v1);
+    fillVertex(frame.sp20, vertexColor, x, y, z, u0, v0);
+    fillVertex(frame.sp38, vertexColor, x + w, y, z, u1, v0);
+    fillVertex(frame.sp50, vertexColor, x, y - h, z, u0, v1);
+    fillVertex(frame.sp68, vertexColor, x + w, y - h, z, u1, v1);
     frame.indices = lbl_802F9FE4;
     fn_802C8DB8(frame.sp20, 4, frame.indices.idx, 6);
     DrawList_RestoreNormalMode();
@@ -712,7 +712,7 @@ void drawTexturedQuad(void *drawList, s32 packedColor, f32 x, f32 y, f32 w, f32 
 #pragma pop
 
 /* Fill one textured quad vertex: x, y, z, packed colour, then texture s and t. */
-void fn_80231380(void *arg0, s32 color, f32 x, f32 y, f32 z, f32 s, f32 t) {
+void fillVertex(void *arg0, s32 color, f32 x, f32 y, f32 z, f32 s, f32 t) {
     Pack6 *v = (Pack6 *)arg0;
     v->a = x; v->b = y; v->c = z;
     v->d = color;

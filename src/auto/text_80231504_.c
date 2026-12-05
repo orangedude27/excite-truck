@@ -1420,7 +1420,7 @@ void fn_802339A8(f32 x, s32 font, f32 y, s32 color, f32 spacing, f32 scale, s32 
     drawFontText((u8 *)buffer, font, color, flags, x, y, scale, spacing, extra);
 }
 
-extern void fn_80231380(void *, s32, f32, f32, f32, f32, f32); /* fill a 0x18-byte vertex: x, y, z, colour, u, v */
+extern void fillVertex(void *, s32, f32, f32, f32, f32, f32); /* fill a 0x18-byte vertex: x, y, z, colour, u, v */
 extern void DrawList_SubmitTriangles(void *, s32, u16 *, s32, s32, s32, s32, s32);
 typedef struct IndexList_802F9FF0 { u16 idx[6]; } IndexList_802F9FF0; /* quad triangles (0,1,3) and (0,3,2) */
 extern IndexList_802F9FF0 lbl_802F9FF0; /* shared quad index list for glyph billboards */
@@ -1443,13 +1443,13 @@ void fn_80233AA4(void *fontArg, s32 glyphIndex, f32 x0, f32 y0, f32 x1, f32 y1, 
         glyphInfo[0] = glyphIndex * 0x1C;
         glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
         glyphInfo[1] = lbl_8055F050;
-        fn_80231380(vertex00, glyphInfo[1], x0, y0, z, *((f32 *) (glyph + 0xC)), *((f32 *) (glyph + 0x10)));
+        fillVertex(vertex00, glyphInfo[1], x0, y0, z, *((f32 *) (glyph + 0xC)), *((f32 *) (glyph + 0x10)));
         glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
-        fn_80231380(vertex10, glyphInfo[1], x1, y0, z, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x10)));
+        fillVertex(vertex10, glyphInfo[1], x1, y0, z, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x10)));
         glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
-        fn_80231380(vertex01, glyphInfo[1], x0, y1, z, *((f32 *) (glyph + 0xC)), *((f32 *) (glyph + 0x18)));
+        fillVertex(vertex01, glyphInfo[1], x0, y1, z, *((f32 *) (glyph + 0xC)), *((f32 *) (glyph + 0x18)));
         glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
-        fn_80231380(vertex11, glyphInfo[1], x1, y1, z, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x18)));
+        fillVertex(vertex11, glyphInfo[1], x1, y1, z, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x18)));
         indices = lbl_802F9FF0;
         ((void (*)(void *, s32, u16 *, s32))DrawList_SubmitTriangles)(vertex00, 4, indices.idx, 6);
     }
@@ -1554,14 +1554,14 @@ void drawGlyphQuad(void *arg0, s32 glyphIndex, f32 x0, f32 y0, f32 z0, f32 x1, f
     glyphInfo[0] = glyphIndex * 0x1C;
     glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
     glyphInfo[1] = lbl_8055F050;
-    fn_80231380(out0, glyphInfo[1], x0, y0, z0, *((f32 *) (glyph + 0xC)), *((f32 *) (glyph + 0x18)));
+    fillVertex(out0, glyphInfo[1], x0, y0, z0, *((f32 *) (glyph + 0xC)), *((f32 *) (glyph + 0x18)));
     glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
-    fn_80231380(out1, glyphInfo[1], x1, y0, z0, *((f32 *) (glyph + 0xC)), *((f32 *) (glyph + 0x10)));
+    fillVertex(out1, glyphInfo[1], x1, y0, z0, *((f32 *) (glyph + 0xC)), *((f32 *) (glyph + 0x10)));
     glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
  dummy_label_265160: ;
-    fn_80231380(out2, glyphInfo[1], x0, y1, z1, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x18)));
+    fillVertex(out2, glyphInfo[1], x0, y1, z1, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x18)));
     glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
-    fn_80231380(out3, glyphInfo[1], x1, y1, z1, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x10)));
+    fillVertex(out3, glyphInfo[1], x1, y1, z1, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x10)));
     indices = quadIndices;
     ((void (*)(void *, s32, u16 *, s32)) DrawList_SubmitTriangles)(out0, 4, indices.idx, 6);
   }

@@ -14,7 +14,7 @@ extern s32 fn_80128668(void);
 extern s32 KERNEL_GetTimeMs(void);
 extern void fn_80238FCC(u32, u32);
 extern void *fn_8022EDC4(void);
-extern void fn_80231380(void *, s32, f32, f32, f32, f32, f32);
+extern void fillVertex(void *, s32, f32, f32, f32, f32, f32);
 extern void fn_802C8B98(s32, s32, u16, u16, u16, u16, u16, u16);
 extern void DrawList_SubmitTriangles(void *, s32, u16 *, s32);
 extern void DrawList_RestoreNormalMode(void);
@@ -146,11 +146,11 @@ void fn_80238BF4(void *arg0, u8 *arg1) {
     if (c3 < 0xFF) ; else c3 = 0xFF;
     packed = ((u32)c0 << 24) | ((u32)(u8)c1 << 16) | ((u32)(u8)c2 << 8) | (u32)(u8)c3;
     state = (s32)fn_8022EDC4();
-    fn_80231380(&frame.outputs[0], (s32)packed, frame.points[0], frame.points[1], lbl_80563720, lbl_80563720, lbl_80563720);
-    fn_80231380(&frame.outputs[6], (s32)packed, frame.points[3], frame.points[4], lbl_80563720, lbl_8056372C, lbl_80563720);
-    fn_80231380(&frame.outputs[12], (s32)packed, frame.points[6], frame.points[7], lbl_80563720, lbl_80563720, lbl_8056372C);
+    fillVertex(&frame.outputs[0], (s32)packed, frame.points[0], frame.points[1], lbl_80563720, lbl_80563720, lbl_80563720);
+    fillVertex(&frame.outputs[6], (s32)packed, frame.points[3], frame.points[4], lbl_80563720, lbl_8056372C, lbl_80563720);
+    fillVertex(&frame.outputs[12], (s32)packed, frame.points[6], frame.points[7], lbl_80563720, lbl_80563720, lbl_8056372C);
     if (record[2] == 4) {
-        fn_80231380(&frame.outputs[18], (s32)packed, frame.points[9], frame.points[10], lbl_80563720, lbl_8056372C, lbl_8056372C);
+        fillVertex(&frame.outputs[18], (s32)packed, frame.points[9], frame.points[10], lbl_80563720, lbl_8056372C, lbl_8056372C);
     }
     frame.indices3[0] = lbl_80563718;
     frame.indices3[1] = lbl_8056371A;
@@ -199,105 +199,117 @@ void fn_8023905C(void *state) {
 }
 #pragma scheduling on
 #pragma peephole on
-void fn_802390B4(void *arg0, s32 arg1) {
-    s32 unused;
-    u32 version;
-    u8 valid;
-    u8 swap;
-    void *loaded;
-
-    unused = 0;
-    valid = 0;
-    swap = 0;
-    version = 1;
-    loaded = getResourceData(arg1, 0x53574632, &version, &unused, &valid, &swap);
-    *(void **)((u8 *)arg0 + 0x14) = loaded;
-    if (loaded == 0) {
-        Abend_Log(lbl_80340AD0, arg1);
-        return;
-    }
-    if (version != 1) {
-        Abend_Panic(lbl_80340B00, 1, version);
-    }
-    if (swap != 0) {
-        u8 *data = *(u8 **)((u8 *)arg0 + 0x14);
-        u8 *ptr;
-        u8 temp2;
-
-        SWAP32_FIELD(*(u8 **)((u8 *)arg0 + 0x14), 0x00);
-        SWAP32_FIELD(*(u8 **)((u8 *)arg0 + 0x14), 0x04);
-        SWAP32_FIELD(*(u8 **)((u8 *)arg0 + 0x14), 0x08);
-        SWAP32_FIELD(*(u8 **)((u8 *)arg0 + 0x14), 0x0C);
-        SWAP32_FIELD(*(u8 **)((u8 *)arg0 + 0x14), 0x10);
-        SWAP32_FIELD(*(u8 **)((u8 *)arg0 + 0x14), 0x14);
-        SWAP32_FIELD(*(u8 **)((u8 *)arg0 + 0x14), 0x18);
-        SWAP32_FIELD(*(u8 **)((u8 *)arg0 + 0x14), 0x1C);
-        SWAP32_FIELD(*(u8 **)((u8 *)arg0 + 0x14), 0x20);
-        SWAP32_FIELD(*(u8 **)((u8 *)arg0 + 0x14), 0x24);
-
+void fn_802390B4(void *arg0, s32 arg1)
+{
+  s32 unused;
+  u32 version;
+  u8 valid;
+  u8 swap;
+  void *loaded;
+  unused = 0;
+  valid = 0;
+  swap = 0;
+  version = 1;
+  loaded = getResourceData(arg1, 0x53574632, &version, &unused, &valid, &swap);
+  *((void **) (((u8 *) arg0) + 0x14)) = loaded;
+  if (loaded == 0)
+  {
+    Abend_Log(lbl_80340AD0, arg1);
+    return;
+  }
+  if (version != 1)
+  {
+    Abend_Panic(lbl_80340B00, 1, version);
+  }
+  if (swap != 0)
+  {
+    u8 *data = *((u8 **) (((u8 *) arg0) + 0x14));
+    u8 *ptr;
+    u8 temp2;
+    SWAP32_FIELD(*((u8 **) (((u8 *) arg0) + 0x14)), 0x00);
+    SWAP32_FIELD(*((u8 **) (((u8 *) arg0) + 0x14)), 0x04);
+    SWAP32_FIELD(*((u8 **) (((u8 *) arg0) + 0x14)), 0x08);
+    SWAP32_FIELD(*((u8 **) (((u8 *) arg0) + 0x14)), 0x0C);
+    SWAP32_FIELD(*((u8 **) (((u8 *) arg0) + 0x14)), 0x10);
+    SWAP32_FIELD(*((u8 **) (((u8 *) arg0) + 0x14)), 0x14);
+    SWAP32_FIELD(*((u8 **) (((u8 *) arg0) + 0x14)), 0x18);
+    SWAP32_FIELD(*((u8 **) (((u8 *) arg0) + 0x14)), 0x1C);
+    SWAP32_FIELD(*((u8 **) (((u8 *) arg0) + 0x14)), 0x20);
+    SWAP32_FIELD(*((u8 **) (((u8 *) arg0) + 0x14)), 0x24);
+    {
+      u32 offset;
+      u32 i;
+      s32 j;
+      ptr = *((u8 **) (((u8 *) arg0) + 0x14));
+      *((u32 *) (ptr + 0x18)) = (u32) (data + (*((u32 *) (ptr + 0x18))));
+      *((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x1C)) = (u32) (data + (*((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x1C))));
+      *((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x20)) = (u32) (data + (*((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x20))));
+      *((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x24)) = (u32) (data + (*((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x24))));
+      for (offset = 0, i = 0; i < (*((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 4))); offset += 0xC, i++)
+      {
+        u8 *entry = (*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x24))) + offset;
+        *((u32 *) (entry + 8)) = (u32) (data + (*((u32 *) (entry + 8))));
+        if ((*((u32 *) (((*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x24))) + offset) + 4))) != 0)
         {
-            u32 offset;
-            u32 i;
-            s32 j;
-
-            ptr = *(u8 **)((u8 *)arg0 + 0x14);
-            *(u32 *)(ptr + 0x18) = (u32)(data + *(u32 *)(ptr + 0x18));
-            *(u32 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0x1C) = (u32)(data + *(u32 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0x1C));
-            *(u32 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0x20) = (u32)(data + *(u32 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0x20));
-            *(u32 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0x24) = (u32)(data + *(u32 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0x24));
-
-            for (offset = 0, i = 0; i < *(u32 *)(*(u8 **)((u8 *)arg0 + 0x14) + 4); offset += 0xC, i++) {
-                u8 *entry = *(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x24) + offset;
-                *(u32 *)(entry + 8) = (u32)(data + *(u32 *)(entry + 8));
-                if (*(u32 *)(*(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x24) + offset + 4) != 0) {
-                    *(u32 *)(*(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x24) + offset + 4) = (u32)(data + *(u32 *)(*(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x24) + offset + 4));
-                }
-            }
-
-            for (offset = 0, i = 0; i < *(u32 *)(*(u8 **)((u8 *)arg0 + 0x14) + 8); offset += 0x14, i++) {
-                u8 *entry = *(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x18) + offset;
-                u8 t = *(u8 *)(*(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x18) + offset);
-                entry[0] = entry[3];
-                entry[3] = t;
-                t = entry[1];
-                entry[1] = entry[2];
-                entry[2] = t;
-            }
-
-            i = 0;
-            if (*(u32 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0xC) != 0) {
-                for (offset = 0; i < *(u32 *)(*(u8 **)((u8 *)arg0 + 0x14) + 0xC); offset += 0x28, i++) {
-                    u8 *table = *(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x1C);
-                    u8 *entry = table + offset;
-                    u8 t = table[offset];
-                    entry[0] = entry[1];
-                    entry[1] = t;
-                    SWAP32_AT(*(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x1C) + offset, 4);
-                    for (j = 0; j < 0x20; j += 8) {
-                        SWAP32_AT(*(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x1C) + offset + j, 8);
-                        SWAP32_AT(*(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x1C) + offset + j, 12);
-                    }
-                }
-            }
-
-            for (offset = 0, i = 0; i < *(u32 *)(*(u8 **)((u8 *)arg0 + 0x14) + 4); offset += 0xC, i++) {
-                u8 *entry = *(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x24) + offset;
-                s32 subOffset;
-                SWAP16_AT(entry, 0);
-                for (j = 0, subOffset = 0; j < *(u16 *)entry; j++, subOffset += 0x1C) {
-                    u8 *sub = *(u8 **)(entry + 8) + subOffset;
-                    SWAP16_AT(sub, 0);
-                    SWAP16_AT(sub, 2);
-                    SWAP32_AT(sub, 4);
-                    SWAP32_AT(sub, 8);
-                    SWAP32_AT(sub, 0xC);
-                    SWAP32_AT(sub, 0x10);
-                    SWAP32_AT(sub, 0x14);
-                    SWAP32_AT(sub, 0x18);
-                }
-            }
+          *((u32 *) (((*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x24))) + offset) + 4)) = (u32) (data + (*((u32 *) (((*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x24))) + offset) + 4))));
         }
+      }
+
+      for (i = 0, offset = 0; i < (*((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 8))); offset += 0x14, i++)
+      {
+        u8 *entry = (*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x18))) + offset;
+        temp2 = *((u8 *) ((*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x18))) + offset));
+        entry[0] = entry[3];
+        entry[3] = temp2;
+        temp2 = entry[1];
+        entry[1] = entry[2];
+        entry[2] = temp2;
+      }
+
+      i = 0;
+      if ((*((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0xC))) != 0)
+      {
+        s32 j_a1;
+        unsigned short offset_a1;
+        for (offset_a1 = 0; i < (*((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0xC))); offset_a1 += 0x28, i++)
+        {
+          u8 *table = *((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x1C));
+          u8 *entry = table + offset_a1;
+          u8 t = table[offset_a1];
+          entry[0] = entry[1];
+          entry[1] = t;
+          SWAP32_AT((*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x1C))) + offset_a1, 4);
+          for (j_a1 = 0; j_a1 < 0x20; j_a1 += 8)
+          {
+            SWAP32_AT(((*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x1C))) + offset_a1) + j_a1, 8);
+            SWAP32_AT(((*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x1C))) + offset_a1) + j_a1, 12);
+          }
+
+        }
+
+      }
+      for (offset = 0, i = 0; i < (*((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 4))); offset += 0xC, i++)
+      {
+        u8 *entry = (*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x24))) + offset;
+        s32 subOffset;
+        SWAP16_AT(entry, 0);
+        for (j = 0, subOffset = 0; j < (*((u16 *) entry)); j++, subOffset += 0x1C)
+        {
+          u8 *sub = (*((u8 **) (entry + 8))) + subOffset;
+          SWAP16_AT(sub, 0);
+          SWAP16_AT(sub, 2);
+          SWAP32_AT(sub, 4);
+          SWAP32_AT(sub, 8);
+          SWAP32_AT(sub, 0xC);
+          SWAP32_AT(sub, 0x10);
+          SWAP32_AT(sub, 0x14);
+          SWAP32_AT(sub, 0x18);
+        }
+
+      }
+
     }
+  }
 }
 
 #pragma scheduling on

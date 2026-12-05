@@ -1078,7 +1078,7 @@ void fn_800109E4(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     fn_80010B7C();
 }
 
-extern void fn_80231380(void *, s32, f32, f32, f32, f32, f32);
+extern void fillVertex(void *, s32, f32, f32, f32, f32, f32);
 extern void DrawList_SubmitTriangles(void *, s32, u16 *, s32);
 struct IndexList802ED748 {
     u16 idx[6];
@@ -1100,10 +1100,10 @@ void fn_80010A50(f32 left, f32 top, f32 width, f32 height, s32 colorTop, s32 col
         f32 bottomRight[6];
     } __attribute__((aligned(16))) frame;
 
-    fn_80231380(frame.topLeft, colorTop, left, top, lbl_80560264, lbl_80560280, lbl_80560280);
-    fn_80231380(frame.topRight, colorBottom, left + width, top, lbl_80560264, lbl_80560280, lbl_80560280);
-    fn_80231380(frame.bottomLeft, colorTop, left, top - height, lbl_80560264, lbl_80560280, lbl_80560280);
-    fn_80231380(frame.bottomRight, colorBottom, left + width, top - height, lbl_80560264, lbl_80560280, lbl_80560280);
+    fillVertex(frame.topLeft, colorTop, left, top, lbl_80560264, lbl_80560280, lbl_80560280);
+    fillVertex(frame.topRight, colorBottom, left + width, top, lbl_80560264, lbl_80560280, lbl_80560280);
+    fillVertex(frame.bottomLeft, colorTop, left, top - height, lbl_80560264, lbl_80560280, lbl_80560280);
+    fillVertex(frame.bottomRight, colorBottom, left + width, top - height, lbl_80560264, lbl_80560280, lbl_80560280);
     frame.indices = lbl_802ED748;
     DrawList_SubmitTriangles(frame.topLeft, 4, frame.indices.idx, 6);
 }
@@ -1182,22 +1182,26 @@ void fn_80010C74(f32 farg0, f32 farg1, f32 farg2) {
     u32 word;
     s32 a0, a1, a2, b0, b1, b2;
     register s32 value484, value488;
+    s32 temp;
 
     index = lbl_8055D4A8;
     if (index < 0xFF) {
+        u32 *temp2;
         offset = index * 0x18;
         temp_f0 = *(volatile f32 *)&lbl_80560264;
         temp_f8 = (f32)(double)farg0;
-        value484 = *(volatile s32 *)&lbl_8055D484;
+        temp = *(volatile s32 *)&lbl_8055D484;
         value488 = *(volatile s32 *)&lbl_8055D488;
+        value484 = temp;
         base = lbl_8034F6B0;
         temp_f7 = (f32)(double)farg1;
-        configA = (u32 *)&lbl_802ED758;
+        temp2 = (u32 *)&lbl_802ED758;
+        configA = temp2;
         temp_f6 = (f32)(double)farg2;
         temp_f5 = temp_f0 + farg0;
         temp_f4 = farg1 - temp_f0;
         current = (Unk0x18 *)((u8 *)base + offset);
-        word = configA[3];
+        word = ((u32 *)&lbl_802ED758)[3];
         current->unk_0x00 = temp_f8;
         configB = (u32 *)&lbl_802ED770;
         *(volatile u32 *)&sp2C = word;
@@ -1208,16 +1212,16 @@ void fn_80010C74(f32 farg0, f32 farg1, f32 farg2) {
         temp_f9 = sp2C;
         current->unk_0x08 = temp_f6;
         following = (Unk0x18 *)((u8 *)base + offset);
+        b0 = configB[0];
         a1 = configA[1];
         current->unk_0x0C = temp_f9;
         word = configB[3];
         count = next + 1;
         current->unk_0x10 = value484;
-        a2 = configA[2];
         *(volatile u32 *)&sp14 = word;
-        b0 = configB[0];
         current->unk_0x14 = value484;
         b1 = configB[1];
+        a2 = configA[2];
         following->unk_0x00 = temp_f5;
         b2 = configB[2];
         following->unk_0x04 = temp_f4;

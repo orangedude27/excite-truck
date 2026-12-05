@@ -306,7 +306,7 @@ extern void *fn_801E87A8(void);
 extern s32 fn_80230B9C(s32);
 extern void PSVECNormalize(f32 *, f32 *);
 extern void PSVECCrossProduct(f32 *, f32 *, f32 *);
-extern void fn_80231380(void *, s32, f32, f32, f32, f32, f32);
+extern void fillVertex(void *, s32, f32, f32, f32, f32, f32);
 #pragma scheduling invalid_target
 void fn_8001A1F4(void *obj, f32 x, f32 y, f32 width, f32 height) {
     struct Frame {
@@ -487,7 +487,7 @@ subtractCheck:
         px = *(f32 *)((u8 *)&frame + 0x60);
         py = *(f32 *)((u8 *)&frame + 0x64);
         pz = *(f32 *)((u8 *)&frame + 0x68);
-        fn_80231380((u8 *)&frame + 0x280 + flag, color,
+        fillVertex((u8 *)&frame + 0x280 + flag, color,
                     x + px + *(f32 *)((u8 *)&frame + 0x10C),
                     y + py + *(f32 *)((u8 *)&frame + 0x110),
                     pz + *(f32 *)((u8 *)&frame + 0x114),
@@ -510,7 +510,7 @@ subtractCheck:
             px = *(f32 *)((u8 *)&frame + 0x60);
             py = *(f32 *)((u8 *)&frame + 0x64);
             pz = *(f32 *)((u8 *)&frame + 0x68);
-            fn_80231380((u8 *)&frame + 0x280 + (index + 21) * 0x18, color & 0x00FFFFFF,
+            fillVertex((u8 *)&frame + 0x280 + (index + 21) * 0x18, color & 0x00FFFFFF,
                         x + px + *(f32 *)((u8 *)&frame + 0x10C),
                         y + py + *(f32 *)((u8 *)&frame + 0x110),
                         pz + *(f32 *)((u8 *)&frame + 0x114),
@@ -668,12 +668,13 @@ struct EntryData {
     unsigned char occupied;
 };
 #pragma processor gekko
-int fn_8001B308(void *arg0, int arg1, int arg2) {
+int fn_8001B308(const void *arg0, int arg1, int arg2) {
+    int index;
     int group;
     int status;
     unsigned char *base;
-    int index;
 
+    status = 0;
     base = (unsigned char *)&lbl_803583C8;
     index = 0;
     for (group = 0; group < 4; group++) {
@@ -751,8 +752,8 @@ int fn_8001B308(void *arg0, int arg1, int arg2) {
             status = 0;
         }
         if (status != 0) return index;
-        index++;
         base += 0x50;
+        index++;
     }
     return -1;
 }
