@@ -1460,7 +1460,7 @@ void fn_800070D8(void) {
 
 #pragma cplusplus on
 extern "C" void setSoundGroupVolume(s32, f32);
-extern "C" void fn_8001DEA8(void);
+extern "C" void resetHudPaneStates(void);
 extern "C" void resetMessageState(void);
 extern "C" void resetSessionModeFlags(void);
 /* Puts the HUD overlays back the way fn_80005C88 built them.
@@ -1471,7 +1471,7 @@ extern "C" void resetSessionModeFlags(void);
  * It then does the same for every player's own RacingOverlay and, as it goes, forgets which
  * overlay that player was showing (its OverlayEntry::active), so selectPlayerHudOverlays picks a fresh
  * one next frame.  The "dashboard" sound group (lbl_8055D354, registered by name from
- * lbl_802FB0C8 + 0x1F8) is brought back to full volume first; fn_8001DEA8 resets the six
+ * lbl_802FB0C8 + 0x1F8) is brought back to full volume first; resetHudPaneStates resets the six
  * screen managers, resetMessageState the message/text state and resetSessionModeFlags the session's mode
  * flags.  Called once startup finishes (fn_80006D9C), on a mode change (fn_8000AEC4) and
  * from fn_80007210.
@@ -1517,7 +1517,7 @@ extern "C" void resetHudOverlays(void) {
         entryCursor += sizeof(OverlayEntry);
         playerIndex++;
     }
-    fn_8001DEA8();
+    resetHudPaneStates();
     resetMessageState();
     resetSessionModeFlags();
 }

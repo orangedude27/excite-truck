@@ -231,7 +231,7 @@ extern "C" void cleanupRaceOverlays(void) {
 }
 #pragma scheduling invalid_target
 /* Calls virtual method 2 on each of the 6 HUD overlay objects. */
-extern "C" void fn_8001DEA8(void) {
+extern "C" void resetHudPaneStates(void) {
     class HudOverlay {
     public:
         virtual void v0();
