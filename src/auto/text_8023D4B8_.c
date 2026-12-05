@@ -742,7 +742,7 @@ extern "C" void refreshControlBindings(void *controlTable) {
         fn_801A7974((const char *)&frame.lookupResult, (int)*(char **)controlRow, (int)bindingSource->query());
         if (frame.lookupResult == 0) {
             char c;
-            char *src = gNothingLabel;
+            char *fallbackText = gNothingLabel;
             int count = 0x14;
             char *dst = frame.bindingText;
             goto read;
@@ -753,7 +753,7 @@ extern "C" void refreshControlBindings(void *controlTable) {
                     break;
                 }
             read:
-                c = *src++;
+                c = *fallbackText++;
                 *dst++ = c;
             } while ((signed char)c != 0);
         } else {
