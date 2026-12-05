@@ -37,7 +37,7 @@ int fn_801CF064(void);
 int fn_8018FD38(void);
 extern void *lbl_804340C0[];
 extern void **registeredElements;
-extern int lbl_8055E438;
+extern int registeredElementCount;
 extern int lbl_8055E468;
 extern int lbl_8055E448;
 extern unsigned char lbl_8055E44C;
@@ -88,7 +88,7 @@ extern "C" void fn_801778C0(void) {
     int slotOffset = 0;
     int listIndex = 0;
     Obj *obj;
-    for (; listIndex < lbl_8055E438; slotOffset += 4, listIndex++) {
+    for (; listIndex < registeredElementCount; slotOffset += 4, listIndex++) {
         obj = (Obj *)*(void **)((char *)registeredElements + slotOffset);
         if (obj->v15() != 0 && obj->v14() != 0) {
             activeList[lbl_8055E468++] = (void *)obj;
@@ -218,7 +218,7 @@ extern "C" void fn_80177CEC(void) {
     Vec up;
     Vec forward;
     float a, b, c, d, e, f;
-    if (index >= lbl_8055E438) { index = 0; lbl_8055E43C = 0; }
+    if (index >= registeredElementCount) { index = 0; lbl_8055E43C = 0; }
     object = (RotationObject *)registeredElements[index];
     if (object != 0 && object->isValid() != 0) {
         c = *(float *)((char *)object + 0x44);
@@ -272,9 +272,9 @@ extern "C" void fn_80177E14(void) {
         for (elementIndex = 0; elementIndex < lbl_8055E468; element++, elementIndex++) {
             (*element)->preAudio();
         }
-        fn_801B535C(registeredElements, lbl_8055E438);
+        fn_801B535C(registeredElements, registeredElementCount);
     } else {
-        updateReplayAudio(registeredElements, lbl_8055E438);
+        updateReplayAudio(registeredElements, registeredElementCount);
     }
     element = (SoundElement **)lbl_804340C0;
     for (elementIndex = 0; elementIndex < lbl_8055E468; element++, elementIndex++) {
@@ -438,7 +438,7 @@ void fn_80177F40(void)
     __repair_phase_i = 0;
     off = 0;
     zero = 0;
-    while (lbl_8055E438 > __repair_phase_i)
+    while (registeredElementCount > __repair_phase_i)
     {
       void **obj = *((void ***) (((char *) registeredElements) + off));
       char *r = ((char *(*)(void **)) (*((char ***) obj))[0x3C / 4])(obj);
@@ -678,7 +678,7 @@ s32 fn_801784DC(const Vec *position, f32 *outHeight, Vec *outNormal, s32 *outVal
 #pragma cplusplus on
 extern "C" void fn_801B5318(void *);
 extern "C" void fn_801785A4(void *object) {
-    /* Append the object to the global registered-object list (registeredElements / lbl_8055E438),
+    /* Append the object to the global registered-object list (registeredElements / registeredElementCount),
      * then, if its slot-0x40 isValid() virtual reports true, run its post-register hook. */
     struct RegisteredObject {
         virtual void f0();
@@ -697,7 +697,7 @@ extern "C" void fn_801785A4(void *object) {
         virtual void f13();
         virtual int isValid();
     };
-    registeredElements[lbl_8055E438++] = object;
+    registeredElements[registeredElementCount++] = object;
     if (((RegisteredObject *)object)->isValid() != 0) {
         fn_801B5318(object);
     }
@@ -1149,7 +1149,7 @@ int __repair_result_value;
     field[1] = var_r31; field[2] = var_r31; field[3] = var_r31;
     field[4] = var_r31; field[5] = var_r31; field[6] = var_r31; field[7] = var_r31;
     lbl_8055E45E = var_r31; lbl_8055E45F = var_r31; lbl_8055E45C = var_r31; lbl_8055E45D = var_r31;
-    lbl_8055E438 = var_r31;
+    registeredElementCount = var_r31;
     *(int *)(base + 0x22E8) = var_r31;
     *(int *)(base + 0x2E0) = var_r31;
     *(int *)(base + 0x12E4) = var_r31;
@@ -1217,7 +1217,7 @@ extern "C" void fn_80179140(void) {
     s32 byteOffset = 0;
     s32 objectIndex = 0;
     Element *object;
-    while (objectIndex < lbl_8055E438) {
+    while (objectIndex < registeredElementCount) {
         object = (Element *)*(void **)((char *)registeredElements + byteOffset);
         object->f3();
         byteOffset += 4;
@@ -1290,7 +1290,7 @@ extern "C" void globalShutdown(void) {
     lbl_8055E450 = 0;
     index = 0;
     elementOffset = 0;
-    while (index < lbl_8055E438) {
+    while (index < registeredElementCount) {
         element = (Element *)*(void **)((char *)registeredElements + elementOffset);
         if (element != 0) element->disable(1);
         elementOffset += 4;
@@ -1393,7 +1393,7 @@ void fn_80179320(void) {
 
     i = 0;
     offset = 0;
-    while (offset < lbl_8055E438) {
+    while (offset < registeredElementCount) {
         object = *(void **)((char *)registeredElements + i);
         ((void (*)(void *))(*(void ***)object)[4])(object);
         i += 4;
@@ -1671,7 +1671,7 @@ void *fn_80179824(void) {
         diff = top - bottom;
         *(float *)p = center + scale * diff;
     }
-    for (k = 0; k < lbl_8055E438; k++) {
+    for (k = 0; k < registeredElementCount; k++) {
         void **o = ((void ***)registeredElements)[k];
         ((void (*)(void *, void *))(((void **)*o)[10]))(o, arg);
     }
