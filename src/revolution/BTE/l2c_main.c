@@ -60,7 +60,7 @@ void l2c_init(void)
 	l2cb.l2cap_trace_level = BT_TRACE_LEVEL_NONE;
 }
 
-void l2c_rcv_acl_data(BT_HDR *p_msg)
+/* Handle an incoming L2CAP ACL-data packet: validate the start header and lengths, hold signalling for unknown handles, then dispatch to the signalling command processor, the connectionless trace path, or the channel's state machine. */ void l2c_rcv_acl_data(BT_HDR *p_msg)
 {
 	UINT8 *p = (UINT8 *)(p_msg + 1) + p_msg->offset;
 	UINT16 handle;
