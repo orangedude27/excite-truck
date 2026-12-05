@@ -533,7 +533,6 @@ void fn_8001F7E4(s32 counterId, s32 amount) {
 #undef sMaxExcitePoints
 #undef GetAchCounterValue
 #undef CurrentPlayer
-#undef sPendingAchievementsBlock
 #undef DebugPrint
 #undef kScoringLimiterMsg
 }
