@@ -44,7 +44,7 @@ extern void *lbl_80358658[];
 extern s32 lbl_802ED7B8[];
 extern const char lbl_802FD85C[];
 extern s32 Abend_Panic(const char *);
-extern void fn_8001C9C4(void);
+extern void initStatSaveSystem(void);
 extern void fn_8001CAF8(void);
 extern s32 fn_8001D25C(s32);
 extern void fn_8001CD4C(s32, s32, s32);
@@ -57,7 +57,7 @@ extern s32 fn_8001CE74(s32, s32, s32, s32);
 extern s32 lbl_80558C90;
 
 /* --- the "Stat" memory-card section ---------------------------------------
- * fn_8001C9C4 allocates the 0x3E7D0-byte statistics buffer (lbl_8055D5CC) and
+ * initStatSaveSystem allocates the 0x3E7D0-byte statistics buffer (lbl_8055D5CC) and
  * registers it with the memory-card code as the 'Stat' section, with
  * statSectionCallback as its callback; the card code calls that back with 0 before and
  * 1 after the section is read in, 2 when no save was found, and 3 before and
@@ -67,7 +67,7 @@ extern s32 lbl_80558C90;
  * count at +0x6E00 and then holds that many 0x2C-byte records; the records
  * keep pointers into the archive, so they are shifted by the archive's address
  * while the game runs and shifted back before being written to the card.
- * fn_8001C9C4 builds one StatSlot per slot and keeps the four in lbl_80358658. */
+ * initStatSaveSystem builds one StatSlot per slot and keeps the four in lbl_80358658. */
 typedef struct StatSlot {
     u8 *records;     /* 0x00: the slot's records inside the buffer */
     s32 recordCount; /* 0x04: records in use, the buffer's count kept in RAM */
@@ -195,7 +195,7 @@ void fn_8001BA74(void) {
 void fn_8001BA78(void) {
     /* 1 = the stats subsystem is active. */
     s_statsEnabled = 1;
-    fn_8001C9C4();
+    initStatSaveSystem();
 }
 #undef s_statsEnabled
 
@@ -874,7 +874,7 @@ check:
 #pragma scheduling invalid_target
 #pragma scheduling on
 /* Initializes the statistics memory-card save system: allocates the stats buffer, sets up per-slot descriptors and the archive descriptor, registers them for async load/save, and marks the system active. */
-void fn_8001C9C4(void) {
+void initStatSaveSystem(void) {
     char *base = sRealStatInvalidCompareFmt;
     s32 slotOffset;
     void **slotDescPtr;
