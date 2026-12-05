@@ -738,7 +738,7 @@ void fn_80176A6C(void) {
     stepPhysFade();
 }
 
-void *fn_80176A70(void) {
+void *waitForPhysicsInit(void) {
     /* Wait/pump loop during physics init: snapshots generation and start time, then
        runs fn_80176610 until state==2/cancelled/generation changed/isTileCaptureActive!=0.
        After >10000ms logs progress via base+0x190/0x1C8; on 16-bit wrap via +0x204.

@@ -397,7 +397,7 @@ long getGameStateSub(void) {
     return (long)lbl_8055EB04 + 0x560;
 }
 
-extern void *fn_80176A70(void);
+extern void *waitForPhysicsInit(void);
 extern void fn_80176BA8(void);
 extern void fn_80287974(void);
 extern void fn_8028797C(void);
@@ -431,7 +431,7 @@ void fn_801E7E48(void) {
     float scale;
     unsigned long idx;
     t0 = ((long long (*)())KERNEL_GetTimeUs)();
-    obj = (char *)fn_80176A70();
+    obj = (char *)waitForPhysicsInit();
     f = *(float *)obj - lbl_8055EB18;
     g = lbl_80562DB4;
     if (g < f) g = f;
