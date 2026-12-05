@@ -39,7 +39,7 @@ extern void *lbl_8055E680;
 extern void *sDeitySlotTable; /* base of the deity (AI truck) slot table; one 0x80-byte slot per index */
 extern f32 sCurrentGameTime;
 extern f32 sGreenFlagDeadline;
-extern s32 lbl_80435C30[]; /* order table: up to 8 slot indices, sorted by fn_801B11DC (fn_801B1318) */
+extern s32 lbl_80435C30[]; /* order table: up to 8 slot indices, sorted by compareDeitySlotRank (fn_801B1318) */
 extern s32 lbl_80435BE8[];
 extern void *lbl_8055E694;
 extern f32 lbl_805625F0;
@@ -619,7 +619,7 @@ __declspec(section ".data") extern float lbl_80558DC4;
 /* qsort comparator ranking deity/AI-truck slots: slots whose +0x68 matches the
    active cutoff sort by their +0x70 score (within a 52.0 tolerance) and come
    first; the remaining slots sort by resource sort key, then scheduled time. */
-extern "C" s32 fn_801B11DC(const void *aSlotIndex, const void *bSlotIndex) {
+extern "C" s32 compareDeitySlotRank(const void *aSlotIndex, const void *bSlotIndex) {
     extern int __cntlzw(unsigned int);
     struct DeitySlot {
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
@@ -670,14 +670,14 @@ compare_keys:
 /* Address helper: returns a pointer to the field at offset +4 of `obj`. */
 s32 fn_801B1310(s32 obj) { return obj + 4; }
 
-extern s32 fn_801B11DC(const void *, const void *);
+extern s32 compareDeitySlotRank(const void *, const void *);
 extern void qsort(void *, unsigned long, unsigned long, s32 (*)(const void *, const void *));
 #pragma dont_inline on
 void fn_801B1318(void) {
 #define deitySlotOrderTable lbl_80435C30
 #define deitySlotCount sDeitySlotCount
 #define deitySlotBase sDeitySlotTable
-#define CompareDeitySlotRanks fn_801B11DC
+#define CompareDeitySlotRanks compareDeitySlotRank
     s32 *p;
     s32 i;
     qsort(deitySlotOrderTable, (unsigned long)deitySlotCount, 4, CompareDeitySlotRanks);
