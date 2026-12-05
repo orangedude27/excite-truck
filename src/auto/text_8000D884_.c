@@ -290,6 +290,7 @@ extern char lbl_80558A8C;
 extern char lbl_802FC298[];
 extern void fn_801345D8(char *, int, const char *, ...);
 #pragma ctrloop on
+#pragma use_lmw_stmw off
 void fn_8000DD98(void)
 {
     int i;
