@@ -9818,6 +9818,7 @@ struct VFiPFStrPos {
 #define PF_ALT_SEP          lbl_80559220  /* "/"  the same separator */
 #define PF_WILDCARD_ANY     lbl_80559224  /* "*"  stands for any name */
 #define PF_WILDCARD_ONE     lbl_80559228  /* "?"  stands for any character */
+#define PF_WILDCARD_ALL     lbl_8055922C  /* "*.*"  stands for any name and any extension */
 
 /*
  * The VFiPF file system manager at vfManagerBlock.
