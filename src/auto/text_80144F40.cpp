@@ -2830,46 +2830,46 @@ extern "C" void deleteThreads__6SystemFv(void *system) {
 #pragma scheduling on
 #pragma dont_inline on
 /* Refresh a UI screen's contents: when it has a handler at +8, walk its three element
-   lists — 0xC-byte art records resolved through the handler and forwarded to fn_80148070,
+   lists: 0xC-byte art records resolved through the handler and forwarded to fn_80148070,
    12-byte records via fn_8014784C, and 8-byte text records via fn_801473F8 with the "%s"
-   format — updating each element in turn. The second parameter is required but ignored. */
+   format, updating each element in turn. The second parameter is required but ignored. */
 extern "C" void refreshUiScreenElements(void *uiScreen, void *unused) {
-    struct Handler {
+    struct ScreenHandler {
         virtual void v0();
         virtual void v1();
         virtual void v2();
         virtual s32 v3(u32);
         virtual void *v4(u32);
     };
-    struct E12 { u32 a; u32 b; u32 c; };
-    struct E8 { u32 a; u32 b; };
-    struct L12 { E12 *data; s32 count; };
-    struct L8 { E8 *data; s32 count; };
+    struct ArtRecord { u32 id; u32 field4; u32 field8; };
+    struct TextRecord { u32 id; u32 arg; };
+    struct ArtList { ArtRecord *data; s32 count; };
+    struct TextList { TextRecord *data; s32 count; };
     u8 *screen = (u8 *)uiScreen;
     s32 i;
-    s32 firstOffset;
-    u8 *entry;
-    s32 firstIndex;
+    s32 artOffset;
+    u8 *artRecord;
+    s32 artIndex;
     #pragma unused(unused)
-    if (*(Handler **)(screen + 8) != 0) {
-        firstIndex = 0;
-        firstOffset = 0;
-        while (firstIndex < *(s32 *)(*(u8 **)(screen + 0x14) + 4)) {
-            entry = *(u8 **)(*(u8 **)(screen + 0x14)) + firstOffset;
-            void *result = (*(Handler **)(screen + 8))->v4(*(u32 *)(entry + 4));
-            s32 found = (*(Handler **)(screen + 8))->v3(*(u32 *)entry);
-            if (found != 0 && result != 0)
-                fn_80148070((void *)found, *(s32 *)(entry + 8), (s32)result);
-            firstOffset += 0xC;
-            firstIndex++;
+    if (*(ScreenHandler **)(screen + 8) != 0) {
+        artIndex = 0;
+        artOffset = 0;
+        while (artIndex < *(s32 *)(*(u8 **)(screen + 0x14) + 4)) {
+            artRecord = *(u8 **)(*(u8 **)(screen + 0x14)) + artOffset;
+            void *resource = (*(ScreenHandler **)(screen + 8))->v4(*(u32 *)(artRecord + 4));
+            s32 found = (*(ScreenHandler **)(screen + 8))->v3(*(u32 *)artRecord);
+            if (found != 0 && resource != 0)
+                fn_80148070((void *)found, *(s32 *)(artRecord + 8), (s32)resource);
+            artOffset += 0xC;
+            artIndex++;
         }
-        for (i = 0; i < (*(L12 **)(screen + 0x10))->count; i++) {
-            E12 *e = &(*(L12 **)(screen + 0x10))->data[i];
-            fn_8014784C(*(Handler **)(screen + 8), e->a, e->b, e->c);
+        for (i = 0; i < (*(ArtList **)(screen + 0x10))->count; i++) {
+            ArtRecord *e = &(*(ArtList **)(screen + 0x10))->data[i];
+            fn_8014784C(*(ScreenHandler **)(screen + 8), e->id, e->field4, e->field8);
         }
-        for (i = 0; i < (*(L8 **)(screen + 0xC))->count; i++) {
-            E8 *e = &(*(L8 **)(screen + 0xC))->data[i];
-            fn_801473F8(*(Handler **)(screen + 8), e->a, (const char *)&lbl_80559E1C, e->b);
+        for (i = 0; i < (*(TextList **)(screen + 0xC))->count; i++) {
+            TextRecord *e = &(*(TextList **)(screen + 0xC))->data[i];
+            fn_801473F8(*(ScreenHandler **)(screen + 8), e->id, (const char *)&lbl_80559E1C, e->arg);
         }
     }
 }
