@@ -512,7 +512,7 @@ typedef struct BodyPose {
  * body's world position at 0x60, which m[9..11] point at (see BodyPose above).
  * The point is read into temporaries first when dst and src are the same Vec, so
  * the transform can be applied in place. */
-void transformPointToWorld(void *body, Vec *dst, const Vec *src) {
+/* Carry a point from a body's own frame out into the world: rotate by the 3x3 of the body frame at 0x3C, then translate by the world position at 0x60; safe to apply in place. */ void transformPointToWorld(void *body, Vec *dst, const Vec *src) {
     float *m = (float *)((BodyPose *)body)->axes;
     if ((const Vec *)dst == src) {
         float x, y, z;
