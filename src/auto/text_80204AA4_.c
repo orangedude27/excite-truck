@@ -5,7 +5,7 @@
 extern char sDifficultyAllocTag[];
 extern void *fn_801E87A8(void);
 extern void *operatorNew(int, void *);
-extern const char lbl_8033BBE4[];
+extern const char sDifficultyValFile[];
 extern void *getValueFile(const char *);
 extern int getContestSlotCount(void);
 extern char lbl_802F9D68[];
@@ -82,7 +82,7 @@ extern "C" void buildDifficultyInfo(void)
     #define DIFFICULTY_READY  sDifficultyReady   /* info block is valid */
     #define DIFFICULTY_INFO   sDifficultyInfo   /* published info block */
     #define DIFFICULTY_TAG    sDifficultyAllocTag   /* "difficulty" allocation tag */
-    #define DIFFICULTY_VAL    lbl_8033BBE4   /* "difficulty.val" property group */
+    #define DIFFICULTY_VAL    sDifficultyValFile   /* "difficulty.val" property group */
     #define INFO_SIZE         0x14
 
     class PropertyGroup { public: virtual void *get(int) = 0; };
@@ -382,7 +382,7 @@ void fn_80205208(void) {
     }
 }
 
-extern const char lbl_8033BBE4[];
+extern const char sDifficultyValFile[];
 extern void *getValueFile(const char *);
 extern int getContestSlotCount(void);
 #pragma push
@@ -420,7 +420,7 @@ extern "C" int getDifficultyProperty(const char *propName, int typeIndex, int st
     typedef const char *(*ContestNameOf)(int);
     typedef void *(*StageEntryOf)(int);
 
-    #define DIFFICULTY_VAL   lbl_8033BBE4 /* "difficulty.val" value group */
+    #define DIFFICULTY_VAL   sDifficultyValFile /* "difficulty.val" value group */
     #define STAGE_KEY_FORMAT sDifficultyKeyFormat /* "%s_%s" */
     #define NOT_FOUND_PANIC  sDifficultyNotFoundMsg /* 'Difficulty: "%s" was not found' */
     #define KEY_BUF_SIZE     0x64
@@ -561,7 +561,7 @@ inline DiffLookup802054EC::DiffLookup802054EC(int type, int stageIndex) {
     current = 0;
     stage = 0;
     contest = 0;
-    group = getValueFile(lbl_8033BBE4);
+    group = getValueFile(sDifficultyValFile);
     entry = (char *)((void *(*)(int))getSceneTypeEntry)(type);
     current = ((ValueGroup *)group)->get(*(int *)(entry + 8));
     if (stageIndex >= 0 && stageIndex < getContestSlotCount()) {
