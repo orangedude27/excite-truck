@@ -322,7 +322,7 @@ extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559224[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559228[]; }
 extern "C" u32 fn_800A4C04(u8 *);
 extern "C" s32 getStrPosCode(void *);
-extern "C" s32 fn_800A4AD0(u8 *, u8 *);
+extern "C" s32 strCmpBytes(u8 *, u8 *);
 extern "C" s32 fn_800A4D74(void *, u32);
 extern "C" s16 parseNumericPathToken(void *, u32, u32);
 extern "C" u8 lbl_80559210, lbl_80559214, lbl_80559230, lbl_80559231;
@@ -9749,13 +9749,13 @@ extern "C" s32 VFiPFPATH_cmpName(void *name, s32 pathEntry, s32 exactMatch) {
     if ((((u32)vfManagerBlock[0x60 / 4] & 2U) == 2U) &&
         /* Unicode path contexts (getStrPosCode == 2) take the case-insensitive token comparison below. */
         ((u32)getStrPosCode((void *)(u32)pathEntry) == 2U) &&
-        fn_800A4AD0(scan, &lbl_80559210) != 0 &&
-        fn_800A4AD0(scan, &lbl_80559214) != 0 &&
+        strCmpBytes(scan, &lbl_80559210) != 0 &&
+        strCmpBytes(scan, &lbl_80559214) != 0 &&
         ((s32 (*)(void *, u32, u32))parseNumericPathToken)((void *)(u32)pathEntry, 3, 1) == 0 &&
         exactMatch == 0) {
         return 1;
     }
-    if (fn_800A4AD0(pattern, &lbl_80559218) == 0) {
+    if (strCmpBytes(pattern, &lbl_80559218) == 0) {
         goto test;
         do {
             scan = scan + 1;
@@ -9774,9 +9774,9 @@ compare:
 }
 
 /* Returns 1 when the two names differ: the boolean form of the string
- * comparison in fn_800A4AD0 (which returns the first differing byte). */
+ * comparison in strCmpBytes (which returns the first differing byte). */
 extern "C" s32 fn_800B3304(void *left, void *right) {
-    return fn_800A4AD0((u8 *)left, (u8 *)right) != 0;
+    return strCmpBytes((u8 *)left, (u8 *)right) != 0;
 }
 
 extern "C" void fn_800B3330(void *cursor, s32 firstChar, s32 code) {
@@ -10622,7 +10622,7 @@ extern "C" s32 VFiPFPATH_parseShortNameNumeric(char *name, u32 num) {
 }
 
 extern "C" s32 getStrPosCode(void *);
-extern "C" s32 fn_800A4AD0(u8 *, u8 *);
+extern "C" s32 strCmpBytes(u8 *, u8 *);
 extern "C" char *fn_800A4AAC(char *, char *);
 extern "C" Fn800A4B78Ret fn_800A4B78(u16 *, u16 *);
 extern "C" s32 VFiPFSTR_StrCmp(void *, s32);
@@ -10641,7 +10641,7 @@ extern "C" void getNamesFromPathToken(char *arg0, u16 *arg1, void *arg2) {
     struct Ctrl { u8 pad[0x60]; u32 flags; u8 data[4]; };
     u16 wildcard[2];
     if (getStrPosCode((u16 **)arg2) == 1U) {
-        if (fn_800A4AD0((u8 *)*(u16 **)arg2, (u8 *)lbl_8055922C) == 0) {
+        if (strCmpBytes((u8 *)*(u16 **)arg2, (u8 *)lbl_8055922C) == 0) {
             fn_800A4AAC(arg0, (char *)lbl_80559224);
             return;
         }
@@ -12855,7 +12855,7 @@ done:
     extern s32 NANDOpen(void*,void*,s32);
     extern s32 NANDPrivateCreateDir(void*,s32,s32);
     extern s32 vfMemset(void*,s32,s32);
-    extern s32 fn_800A4AD0(void*,void*);
+    extern s32 strCmpBytes(void*,void*);
     extern s32 lbl_80559244;
     extern s32 lbl_80559240;
     u8 filePath[0x10];
@@ -12891,7 +12891,7 @@ loop:
             goto done;
         }
         if (part > 0xB) return -20;
-        result = fn_800A4AD0(filePath, &lbl_80559244);
+        result = strCmpBytes(filePath, &lbl_80559244);
         if (result) result = NANDPrivateCreateDir(filePath, 0x30, 0);
         else result = 0;
         if (result == 0 || result == -6 || result == -1) {
@@ -13566,7 +13566,7 @@ extern "C" s32 fn_800B94EC(s32 arg0, s32 arg1) {
     i = 0;
 loop_6:
     u8 *entry = entries + (u32)(u16)i * 0xF0;
-    if (fn_800A4AD0(entry + 4, (u8 *)arg0) == 0)
+    if (strCmpBytes(entry + 4, (u8 *)arg0) == 0)
         return 0;
     if (*(s32 *)entry == 0) {
         fn_800A4AAC((char *)(entry + 4), (char *)arg0);
@@ -26746,7 +26746,7 @@ extern "C" char *fn_800A4AAC(char *dst, char *src) {
     return dst;
 }
 
-extern "C" s32 fn_800A4AD0(u8 *left, u8 *right) {
+extern "C" s32 strCmpBytes(u8 *left, u8 *right) {
     /* strcmp: compare two NUL-terminated strings, returning the difference of
      * the first differing bytes (0 when the strings are equal). */
     u8 leftByte;
@@ -26993,7 +26993,7 @@ extern "C" s32 VFiPFSTR_StrCmp(void *arg0, s32 arg1) {
 
     switch (*(u32 *)((u8 *)arg0 + 0xC)) {
     case 1:
-        return fn_800A4AD0(*(u8 **)arg0, (u8 *)arg1);
+        return strCmpBytes(*(u8 **)arg0, (u8 *)arg1);
     default:
         break;
     }
