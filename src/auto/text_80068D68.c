@@ -1901,11 +1901,11 @@ s32 WUDiDeleteDevice(void)
 
     for (i = 0, dev = base->stdDevs; i < 10; i++, dev++) {
         if (dev->status == 1)
-            WUDiRemoveDevice(dev->devAddr);
+            fn_8006B598(dev->devAddr);
     }
     for (j = 0, dev2 = base->smpDevs; j < 6; j++, dev2++) {
         if (dev2->status == 1)
-            WUDiRemoveDevice(dev2->devAddr);
+            fn_8006B598(dev2->devAddr);
     }
     return WUD_STATE_DELETE_CLEANUP_SETTING;
 }
