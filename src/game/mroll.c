@@ -1040,7 +1040,7 @@ extern float lbl_8056375C, lbl_80563760, lbl_80563764;
  * "UICar:STAT_%i_TEXT_%i" from the label's rank and tier, pick the flag-driven
  * style and scale, then draw the localized text at the label's screen position.
  * Labels with a negative rank (+0x1C) are skipped. */
-void MRoll_drawCarStatLabel(void *statLabel) {
+/* Draw an MRoll car-stat label: tier 0..3 from the stat value vs gStatTierThresholds, format the "UICar:STAT_%i_TEXT_%i" key from rank and tier, then draw the localized text at the label's screen position. */ void MRoll_drawCarStatLabel(void *statLabel) {
     char msgKey[0x1E];
     float centeredX, centeredY;
     int tier;
