@@ -334,7 +334,7 @@ extern "C" s32 fn_800AF530(void *, void *, s32, s32);
 extern "C" char *strCopyBytes(char *, char *);
 extern "C" s32 fn_800A4A8C(s32);
 extern "C" s32 initSemaphore(void *);
-extern "C" Fn800A4B78Ret fn_800A4B78(u16 *, u16 *);
+extern "C" Fn800A4B78Ret strCopyWide(u16 *, u16 *);
 extern "C" s32 fn_800AA924(void *, void *, s32, s32, s32, s32, s32 *, s32 *);
 extern "C" s32 VFiPFPATH_transformInUnicode(s16 *, s32, s32);
 #define VFT_RET int
@@ -3666,7 +3666,7 @@ process:
                 (u16 *)(object + 0x23A), (u16 *)local.parsed);
         }
         if ((M2C_FIELD(arg0, u32 *, 0x14) & 2) == 2) {
-            fn_800A4B78((u16 *)(object + 0x666), (u16 *)local.parsed);
+            strCopyWide((u16 *)(object + 0x666), (u16 *)local.parsed);
         }
     } else {
         object[0x23A] = 0;
@@ -8526,7 +8526,7 @@ struct VFiPFDirEntry {
         if ((u32)getStrPosCode((void *)name) == 1U) {
             ((s32 (*)(void *, s32))VFiPFPATH_transformInUnicode)(entry, fn_800A4D74((void *)name, 1));
         } else {
-            ((void (*)(void *, void *))fn_800A4B78)(entry, (void *)(u32)fn_800A4D74((void *)name, 1));
+            ((void (*)(void *, void *))strCopyWide)(entry, (void *)(u32)fn_800A4D74((void *)name, 1));
         }
     } else {
         ent->first = 0; /* nothing was parsed out of the name */
@@ -10671,7 +10671,7 @@ extern "C" s32 VFiPFPATH_parseShortNameNumeric(char *name, u32 num) {
 extern "C" s32 getStrPosCode(void *);
 extern "C" s32 strCmpBytes(u8 *, u8 *);
 extern "C" char *strCopyBytes(char *, char *);
-extern "C" Fn800A4B78Ret fn_800A4B78(u16 *, u16 *);
+extern "C" Fn800A4B78Ret strCopyWide(u16 *, u16 *);
 extern "C" s32 VFiPFSTR_StrCmp(void *, s32);
 extern "C" VFT_RET VFiPFPATH_transformFromUnicodeToNormal(u16 *, u16 *);
 extern "C" s32 vfLockAcquire(void *);
@@ -10698,9 +10698,9 @@ extern "C" void getNamesFromPathToken(char *arg0, u16 *arg1, void *arg2) {
     if (VFiPFSTR_StrCmp((u16 **)arg2, (s32)lbl_8055922C) == 0) {
         wildcard[0] = 0x2A;
         wildcard[1] = 0;
-        fn_800A4B78(arg1, wildcard);
+        strCopyWide(arg1, wildcard);
     } else {
-        fn_800A4B78(arg1, *(u16 **)arg2);
+        strCopyWide(arg1, *(u16 **)arg2);
     }
     Ctrl *ctrl = (Ctrl *)vfManagerBlock;
     if ((u32)(ctrl->flags & 2) == 2U) {
@@ -14866,7 +14866,7 @@ extern "C" s32 fn_800BBB58(s32 arg0, void **arg1) {
             return -4;
         }
 
-        if ((u32)*arg1 == 0) {
+        if (*arg1 == 0) {
             OSReport(messages + 0x4BC);
             return -4;
         }
@@ -26855,7 +26855,7 @@ extern "C" s32 fn_800A4B54(s32 str) {
 }
 #pragma pop
 
-extern "C" Fn800A4B78Ret fn_800A4B78(u16 *dest, u16 *source) {
+extern "C" Fn800A4B78Ret strCopyWide(u16 *dest, u16 *source) {
     /* Copy the null-terminated u16 string from `source` to `dest`, including the terminator, and return `dest`. */
     u16 *dst = dest;
     u16 *src = source;
