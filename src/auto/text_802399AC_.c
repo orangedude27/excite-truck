@@ -715,7 +715,7 @@ extern void *operatorNewArray(s32,s32 *);
 #pragma pop
 
 __declspec(section ".data") extern s32 lbl_803410D8;
-__declspec(section ".data") extern s32 lbl_803412A4;
+__declspec(section ".data") extern s32 sStringMultiCustomAllocTag;
 extern void *operatorNewArray(s32, s32 *);
 #pragma small_data off
 #pragma push
@@ -734,7 +734,7 @@ void *fn_8023AA2C(register void *obj, register s32 value, register s32 firstItem
     (*(s32 *)((char *)obj + 0x14))++;
   } while (va_arg(ap, s32) != 0);
   va_end(ap);
-  *(s32 **)((char *)obj + 0x10) = operatorNewArray(*(s32 *)((char *)obj + 0x14) * 4, &lbl_803412A4);
+  *(s32 **)((char *)obj + 0x10) = operatorNewArray(*(s32 *)((char *)obj + 0x14) * 4, &sStringMultiCustomAllocTag);
   va_start(ap, firstItem);
   offset = 0;
   do {
