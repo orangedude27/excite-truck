@@ -330,7 +330,7 @@ void gxDrawDoneCallback(void) {
        sync-done flag, case 2 computes the elapsed time (with smoothing) and
        processes queued depth queries, any other token is reported as unhandled. */
     extern unsigned long long KERNEL_GetTimeUs(void);
-    extern float fn_8002FD54(unsigned int, unsigned int);
+    extern float int64ToFloat(unsigned int, unsigned int);
     extern void fn_802D3900(void);
     extern char lbl_8034BE20[];
     extern float lbl_8055D0B0, lbl_8055D0B4;
@@ -350,7 +350,7 @@ void gxDrawDoneCallback(void) {
     case 2:
         currentTick = KERNEL_GetTimeUs();
         elapsedTicks = currentTick - (lbl_8055FD14 | ((unsigned long long)lbl_8055FD10 << 32));
-        elapsedMs = lbl_80564F80 * fn_8002FD54((unsigned int)(elapsedTicks >> 32), (unsigned int)elapsedTicks);
+        elapsedMs = lbl_80564F80 * int64ToFloat((unsigned int)(elapsedTicks >> 32), (unsigned int)elapsedTicks);
         previousSmoothedMs = lbl_8055D0B4;
         lbl_8055D0B0 = elapsedMs;
         lbl_8055D0B4 = elapsedMs + lbl_80564F84 * (previousSmoothedMs - elapsedMs);

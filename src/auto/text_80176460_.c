@@ -101,7 +101,7 @@ extern u8 lbl_8055E3BC;
 extern u64 KERNEL_GetTimeUs(void);
 extern void KERNEL_WaitMilliseconds(s32);
 extern f32 fn_8017970C(void);
-extern f32 fn_8002FD54(u32, u32);
+extern f32 int64ToFloat(u32, u32);
 extern void *fn_80179824(void);
 extern s32 stepFaderAndApplyVolume(void);
 extern void fn_801C6AD0(s32 *);
@@ -781,7 +781,7 @@ loop:
 
 done:
     elapsedTicks = nowTicks - startTicks;
-    elapsedScaled = lbl_80561B30 * fn_8002FD54((u32)(elapsedTicks >> 32), (u32)elapsedTicks);
+    elapsedScaled = lbl_80561B30 * int64ToFloat((u32)(elapsedTicks >> 32), (u32)elapsedTicks);
     lbl_8055E3D0 = elapsedScaled + lbl_80561B34 * (lbl_8055E3D0 - elapsedScaled);
     physicsObj = fn_80179824();
     ((s32 *)physicsObj)[0x36C] = stepFaderAndApplyVolume();

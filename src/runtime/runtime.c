@@ -476,7 +476,7 @@ asm s64 fn_8002FD30(s64 x, register int n) {
     // clang-format on
 }
 
-asm u64 fn_8002FD54(register u32 hi, register u32 lo) {
+asm u64 int64ToFloat(register u32 hi, register u32 lo) {
     // clang-format off
     nofralloc
     stwu r1, -0x10(r1)
