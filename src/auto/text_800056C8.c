@@ -1484,19 +1484,19 @@ extern "C" void resetHudOverlays(void) {
         virtual void hide();  /* +0x18: give the screen back */
         virtual void init();  /* +0x1C: the ctor fn_80005C88 runs on a built overlay */
     };
-    OverlayManager *mgr;
-    Overlay *overlay;
-    void *overlayObj;
+    OverlayManager *overlayMgr;
+    Overlay *hudOverlay;
+    void *hudOverlayObj;
     u8 *entryCursor;   /* walks the manager's OverlayEntry slots, 0x10 bytes each */
     s32 playerIndex;
     s32 noActiveOverlay;
     fn_80209190(lbl_8055D354, 1.0f); /* the "dashboard" sound group back to full volume */
-    mgr = OVERLAY_MGR;
-    ((Overlay *)mgr->intro)->init();
-    ((Overlay *)mgr->results)->init();
-    ((Overlay *)mgr->closure)->init();
-    if (mgr->arena != 0) {
-        ((Overlay *)mgr->arena)->init();
+    overlayMgr = OVERLAY_MGR;
+    ((Overlay *)overlayMgr->intro)->init();
+    ((Overlay *)overlayMgr->results)->init();
+    ((Overlay *)overlayMgr->closure)->init();
+    if (overlayMgr->arena != 0) {
+        ((Overlay *)overlayMgr->arena)->init();
     }
     if (OVERLAY_MGR->postRace != 0) {
         ((Overlay *)OVERLAY_MGR->postRace)->init();
@@ -1508,9 +1508,9 @@ extern "C" void resetHudOverlays(void) {
     playerIndex = 0;
     noActiveOverlay = 0;
     while (playerIndex < SESSION->playerCount) {
-        overlayObj = *(void **)(entryCursor + 0x18); /* OverlayEntry::racing */
-        overlay = (Overlay *)overlayObj;
-        overlay->init();
+        hudOverlayObj = *(void **)(entryCursor + 0x18); /* OverlayEntry::racing */
+        hudOverlay = (Overlay *)hudOverlayObj;
+        hudOverlay->init();
         *(s32 *)(entryCursor + 0x10) = noActiveOverlay;    /* OverlayEntry::active: none shown */
         entryCursor += sizeof(OverlayEntry);
         playerIndex++;
