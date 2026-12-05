@@ -3220,7 +3220,7 @@ mount_test:
 // One prefetch slot of a ResourceStream, 0x10 bytes.
 struct ResourceStreamEntry {
     s32 buffer;              // +0x00 where the chunk lands in the stream's buffer
-    void *request;           // +0x04 async read of the chunk (startStreamTransfer/fn_8012C7FC)
+    void *request;           // +0x04 async read of the chunk (startStreamTransfer/completeStreamRead)
     s32 position;            // +0x08 file offset the chunk was read from
     s32 state;               // +0x0C StreamSlotState
 };
@@ -3325,7 +3325,7 @@ extern "C" s32 fn_8012EE78(void *arg0) {
     return ((ResourceStream *)arg0)->boundary;
 }
 
-extern "C" s32 fn_8012C7FC(void *, s32 *);
+extern "C" s32 completeStreamRead(void *, s32 *);
 extern "C" void startStreamTransfer(void *, s32, s32, s32);
 #pragma push
 #pragma scheduling invalid_target
@@ -3348,7 +3348,7 @@ extern "C" void runResourceStreamPrefetch(void *arg0) {
     for (i = 0; i < STREAM_SLOT_COUNT; i++, scan++) {
         state = scan->state;
         if (state != STREAM_SLOT_FREE) {
-            if (state == STREAM_SLOT_READING && fn_8012C7FC(scan->request, 0))
+            if (state == STREAM_SLOT_READING && completeStreamRead(scan->request, 0))
                 scan->state = STREAM_SLOT_READY;
             pos = scan->position + stream->size;
             if (pos > end)
@@ -3604,7 +3604,7 @@ extern "C" void startStreamTransfer(void *request, s32 buffer, s32 size, s32 fil
 
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" s32 fn_8012C7FC(void *request, s32 *outValue) {
+extern "C" s32 completeStreamRead(void *request, s32 *outValue) {
     /* Fetch an async resource: drop any live handle, then if loaded data exists compare its CRC
        against the value recorded in the resource entry; return the data on success (optionally
        writing the entry's +0x28 value to outValue), or log a CRC error and reset the request. */

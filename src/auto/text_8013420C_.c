@@ -34,7 +34,7 @@ extern char lbl_8032BB24[]; /* "loadpool: canceling stream..." */
 #define sLoadPoolCancelStreamMsg lbl_8032BB24
 
 s32 operatorNewArray(s32, void *); /* allocate a tagged block (heap op 0) */
-s32 fn_8012C7FC(void *, s32 *); /* poll a stream load for completion */
+s32 completeStreamRead(void *, s32 *); /* poll a stream load for completion */
 void fn_8012C958(void *); /* finalize/reset stream/load object */
 void fn_8012C90C(void *); /* cancel/stop active stream/load object */
 void fn_80128670(void *); /* free block (heap op 0) */
@@ -93,7 +93,7 @@ void fn_8013436C(LoadPool *pool, s32 unused) {
         entry = (LoadPoolEntry *)((char *)pool->entries + i * 0x18);
         if (entry->state == 1) {
             value = 0;
-            result = fn_8012C7FC(entry->obj, &value);
+            result = completeStreamRead(entry->obj, &value);
             if (result != 0) {
                 entry->state = 2;
                 fn_8012C958(entry->obj);

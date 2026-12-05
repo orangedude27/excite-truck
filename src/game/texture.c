@@ -1698,7 +1698,7 @@ int getTextureHeap(void *context) {
     return *(int *)(heapContainer + 4);
 }
 
-extern int fn_8012C7FC(void *, int *);
+extern int completeStreamRead(void *, int *);
 #pragma dont_inline on
 extern char lbl_8055D090;
 #pragma scheduling invalid_target
@@ -1724,7 +1724,7 @@ outer:
     entry = -2;
     while (request != 0) {
         if (request[4] == -1) {
-            loadedBlock = fn_8012C7FC((void *)request[0], &loadedSize);
+            loadedBlock = completeStreamRead((void *)request[0], &loadedSize);
             if (loadedBlock != 0) {
                 entry = gTextureSlotTable + request[1] * 0x4C;
                 *(int *)(entry + 0x44) = request[2];
