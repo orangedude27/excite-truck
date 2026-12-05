@@ -574,7 +574,7 @@ void fn_801A7DFC(int valueId, const char *bindingName, int groupId) {
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void fn_801A7E54(char *dst, int len, const char *name) {
+extern "C" void writeControlBindingText(char *dst, int len, const char *name) {
     /* Resolve an input/action key name to its display string into dst (always null-terminated). */
     void *found = findInputBinding(name);
 

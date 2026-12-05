@@ -4352,7 +4352,7 @@ extern "C" void *lbl_8033E8FC[];
 extern "C" char lbl_80490934[];
 extern "C" void fn_801A7844(s32);
 extern "C" s32 getNextTriggeredInput(s32);
-extern "C" void fn_801A7E54(void *, s32, s32);
+extern "C" void writeControlBindingText(void *, s32, s32);
 extern "C" void ClearKeyHistory(void);
 /* A control the player can bind: which kind of input, from which of the four
    devices, and which key, button or axis of it.  The input-binding helpers of
@@ -4376,7 +4376,7 @@ typedef struct KeyPrompt {
 #define gKeyPrompt       lbl_80490934 /* the KeyPrompt record above */
 #define Input_Update     fn_801A7844  /* re-read the devices (1: reset them) and the pointer */
 #define Input_NextKey    getNextTriggeredInput  /* next triggered control -> its descriptor */
-#define Input_KeyName    fn_801A7E54  /* descriptor -> display name */
+#define Input_KeyName    writeControlBindingText  /* descriptor -> display name */
 #define KeyHistory_Clear ClearKeyHistory  /* drop the typed-key history */
 #pragma push
 #pragma small_data off
@@ -4386,7 +4386,7 @@ extern "C" void *fn_8021F394(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     *(s32 *)((u8 *)arg0 + 0x26C) = arg3;
     *(void **)arg0 = lbl_8033E8FC;
     *(s32 *)((u8 *)arg0 + 0x270) = arg4;
-    fn_801A7E54((u8 *)arg0 + 0x254, 0x18, arg4);
+    writeControlBindingText((u8 *)arg0 + 0x254, 0x18, arg4);
     fn_80219440(arg0, 0, (void *)arg4, 0x10);
     updateWidgetBounds(arg0);
     return arg0;
@@ -4394,7 +4394,7 @@ extern "C" void *fn_8021F394(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
 #pragma pop
 /* Refreshes the key-binding field's display name from its stored control id and marks it changed when active. */
 extern "C" void fn_8021F42C(void *obj) {
-    fn_801A7E54((u8 *)obj + 0x254, 0x18, *(s32 *)((u8 *)obj + 0x270));
+    writeControlBindingText((u8 *)obj + 0x254, 0x18, *(s32 *)((u8 *)obj + 0x270));
     if (*(u8 *)((u8 *)obj + 0x1A) != 0)
         *(u8 *)((u8 *)obj + 0x234) = 1;
 }

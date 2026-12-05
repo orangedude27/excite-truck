@@ -60,7 +60,7 @@ extern void refreshControlBindings(void *);
   extern char lbl_80341B9C[];
   extern s32 Abend_Panic(const char *, ...);
   extern char *gNothingLabel;
-  extern void fn_801A7E54(void *, s32, void *);
+  extern void writeControlBindingText(void *, s32, void *);
 extern void fn_8022D76C();
 extern void fn_8017EBE0(void);
 extern void fn_8017EC30(void);
@@ -757,7 +757,7 @@ extern "C" void refreshControlBindings(void *controlTable) {
                 *outText++ = c;
             } while ((signed char)c != 0);
         } else {
-            fn_801A7E54(bindingState.bindingText, 0x14, &bindingState.lookupResult);
+            writeControlBindingText(bindingState.bindingText, 0x14, &bindingState.lookupResult);
         }
         UITable_WriteCell(controlTable, row, 1, (long)bindingState.bindingText, 0);
     }
@@ -801,7 +801,7 @@ void fn_8023E33C(void *arg0) {
     nameInfo.unk4 = 0;
     nameInfo.unkC = 0;
     fn_801A9050(&nameInfo, *(int *)((char *)arg0 + 0x10));
-    fn_801A7E54((char *)arg0 + 0x14, 0x14, &nameInfo);
+    writeControlBindingText((char *)arg0 + 0x14, 0x14, &nameInfo);
 }
 
 int fn_8023E3D8(int arg0, int arg1)
