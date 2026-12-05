@@ -5,7 +5,7 @@ extern "C" void Close__Q46nw4hbm3snd6detail8SeqTrackFv(void *);
 extern "C" void* __dt__Q46nw4hbm3snd6detail9FrameHeapFv(void*, s32);
 extern u8 lbl_80323058[], lbl_80323070[];
 extern "C" bool ParseNextTick__Q46nw4hbm3snd6detail9SeqPlayerFb(void *, bool);
-extern "C" void InitParam__Q46nw4hbm3snd6detail9SeqPlayerFiPQ46nw4hbm3snd6detail14NoteOnCallback(void *, s32, void *);
+extern "C" void SeqPlayer_InitParam(void *, s32, void *);
 extern "C" void SetSustain__Q46nw4hbm3snd6detail12EnvGeneratorFi_800F0E9C(void *, s32);
 extern "C" void UpdateChannelParam__Q46nw4hbm3snd6detail8SeqTrackFv(void *);
 extern "C" void MEMFreeToFrmHeap(void *, u32);
@@ -2870,7 +2870,7 @@ extern "C" int Setup__Q46nw4hbm3snd6detail9SeqPlayerFPQ46nw4hbm3snd6detail17SeqT
         } while (state < 16);
         *(u8 *)((u8 *)player + 0x15) = 0;
     }
-    InitParam__Q46nw4hbm3snd6detail9SeqPlayerFiPQ46nw4hbm3snd6detail14NoteOnCallback(player, param, callback);
+    SeqPlayer_InitParam(player, param, callback);
     {
         u32 bits = mask;
         s32 ok = 1;
@@ -3131,7 +3131,7 @@ extern "C" void *__dt__Q46nw4hbm3snd6detail9SeqPlayerFv(void *self, s32 freeFlag
 #pragma pop
 
 extern f32 lbl_80561068;
-extern "C" void InitParam__Q46nw4hbm3snd6detail9SeqPlayerFiPQ46nw4hbm3snd6detail14NoteOnCallback(void *self, s32 arg, void *callback) {
+extern "C" void SeqPlayer_InitParam(void *self, s32 arg, void *callback) {
     register f32 zeroValue = lbl_8056106C;
     register f32 baseValue = lbl_80561068;
     u8 *p = (u8 *)self;

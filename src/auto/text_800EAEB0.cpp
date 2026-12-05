@@ -5,7 +5,7 @@ extern "C" void Close__Q46nw4hbm3snd6detail8SeqTrackFv(void *);
 extern "C" void* __dt__Q46nw4hbm3snd6detail9FrameHeapFv(void*, s32);
 extern u8 lbl_80323058[], lbl_80323070[];
 extern "C" bool ParseNextTick__Q46nw4hbm3snd6detail9SeqPlayerFb(void *, bool);
-extern "C" void InitParam__Q46nw4hbm3snd6detail9SeqPlayerFiPQ46nw4hbm3snd6detail14NoteOnCallback(void *, s32, void *);
+extern "C" void SeqPlayer_InitParam(void *, s32, void *);
 extern "C" void SetSustain__Q46nw4hbm3snd6detail12EnvGeneratorFi_800F0E9C(void *, s32);
 extern "C" void UpdateChannelParam__Q46nw4hbm3snd6detail8SeqTrackFv(void *);
 extern "C" void MEMFreeToFrmHeap(void *, u32);
@@ -534,7 +534,7 @@ extern "C" void SetAttack__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *env, int a
 #pragma scheduling on
 void nw4hbm::snd::detail::EnvGenerator::SetDecay(int decay)
 {
-  const char *file = (const char *) lbl_80322B80;
+  const char *const file = (const char *) lbl_80322B80;
   f32 value;
   int valid = 0;
   register f32 factor;
@@ -544,7 +544,7 @@ void nw4hbm::snd::detail::EnvGenerator::SetDecay(int decay)
   }
   if (valid == 0)
   {
-    Panic__Q26nw4hbm2dbFPCciPCce(&file[0], 0x105, file + 0x94, decay, 0, 0x7F);
+    Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x105, file + 0x94, decay, 0, 0x7F);
   }
   valid = 0;
   if ((decay >= 0) && (decay <= 0x7F))
@@ -553,7 +553,7 @@ void nw4hbm::snd::detail::EnvGenerator::SetDecay(int decay)
   }
   if (valid == 0)
   {
-    Panic__Q26nw4hbm2dbFPCciPCce(&file[0], 0x132, file + 0xD0, decay, 0, 0x7F);
+    Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x132, file + 0xD0, decay, 0, 0x7F);
   }
   if (decay == 0x7F)
   {
@@ -697,30 +697,49 @@ extern const char lbl_80322D54[];
 extern void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void *GetLowestPrioritySound__Q46nw4hbm3snd6detail19ExternalSoundPlayerFv(void *self) {
-    register unsigned char *node = *(unsigned char **)((unsigned char *)self + 4);
-    register unsigned char *end = (unsigned char *)self + 4;
-    int candidate;
-    int priority = 0x80;
-    void *result = 0;
-    extern const char lbl_80322CD0[];
-    extern const char lbl_80322CF4[];
-    extern const char lbl_80322D30[];
-    extern const char lbl_80322D54[];
-    while (node != end) {
-        if (node == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322D54, 0x23d, lbl_80322D30);
-        int value = *(unsigned char *)(node - 0x5c) + *(int *)(node - 0x90);
-        if (value <= 0x7f) candidate = value & ~(value >> 31);
-        else candidate = 0x7f;
-        if (priority > candidate) {
-            if (node == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322D54, 0x23d, lbl_80322D30);
-            result = node - 0xd0;
-            if (result == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322CF4, 0x193, lbl_80322CD0);
-            priority = candidate;
-        }
-        node = *(unsigned char **)node;
+extern "C" void *GetLowestPrioritySound__Q46nw4hbm3snd6detail19ExternalSoundPlayerFv(void *self)
+{
+  register unsigned char *node = *((unsigned char **) (((unsigned char *) self) + 4));
+  register unsigned char *end = ((unsigned char *) self) + 4;
+  int candidate;
+  int priority = 0x80;
+  void *result = 0;
+  extern const char lbl_80322CD0[];
+  extern const char lbl_80322CF4[];
+  extern const char lbl_80322D30[];
+  extern const char lbl_80322D54[];
+  while (node != end)
+  {
+    if (node == 0)
+    {
+      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322D54, 0x23d, lbl_80322D30);
     }
-    return result;
+    int value = (*((unsigned char *) (node - 0x5c))) + (*((int *) (node - 0x90)));
+    if (value > 0x7f)
+    {
+      candidate = 0x7f;
+    }
+    else
+    {
+      candidate = (value < 0) ? 0 : value;
+    }
+    if (priority > candidate)
+    {
+      if (node == 0)
+      {
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322D54, 0x23d, lbl_80322D30);
+      }
+      result = node - (0xd0 & 0xFFFFu);
+      if (result == 0)
+      {
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322CF4, 0x193, lbl_80322CD0);
+      }
+      priority = candidate;
+    }
+    node = *((unsigned char **) node);
+  }
+
+  return result;
 }
 #pragma pop
 extern "C" void fn_800EBB88(void *arg0) {
@@ -805,8 +824,6 @@ bool nw4hbm::snd::detail::FrameHeap::Create(void *buffer, unsigned long size) {
     FrameHeapDestroyView *state = (FrameHeapDestroyView *)this;
     struct { FrameHeapDestroyListView *p; } headBox;
     FrameHeapDestroyListView *&head = headBox.p;
-    struct { void *p; } listBox;
-    void *&list = listBox.p;
     if (buffer == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80322D60, 0x4B, (const char *)lbl_80322D74);
     }
@@ -816,10 +833,12 @@ bool nw4hbm::snd::detail::FrameHeap::Create(void *buffer, unsigned long size) {
             head = &state->list;
             goto loop_test;
         loop_body:
-            if (state->count == 0) {
-                Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_8032301C, 0x1FB, (const char *)lbl_80322FF8);
-            }
             {
+                struct { void *p; } listBox;
+                if (state->count == 0) {
+                    Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_8032301C, 0x1FB, (const char *)lbl_80322FF8);
+                }
+                void *&list = listBox.p;
                 list = head->tail;
                 if (list == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80322FBC, 0x23D, (const char *)lbl_80322F98);
                 if (list == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80322FEC, 0x193, (const char *)lbl_80322FC8);
@@ -1032,7 +1051,7 @@ extern "C" u32 MEMGetAllocatableSizeForFrmHeapEx(void *, s32);
 #pragma push
 #pragma use_lmw_stmw off
 void *nw4hbm::snd::detail::FrameHeap::Alloc(unsigned long size, void (*callback)(void *, unsigned long, void *), void *user) {
-    register void (*cb)(void *, unsigned long, void *) = callback;
+    register void *cb = callback;
     register u32 block;
     register void *list;
     register void *link;
@@ -1046,7 +1065,7 @@ void *nw4hbm::snd::detail::FrameHeap::Alloc(unsigned long size, void (*callback)
         *(u32 *)block = 0;
         *((u32 *)block + 1) = 0;
         *((u32 *)block + 2) = size;
-        *(void (**)(void *, unsigned long, void *))((u8 *)block + 0xC) = cb;
+        *((u32 *)block + 3) = (u32)cb;
         *((u32 *)block + 4) = (u32)user;
     }
     if (*(void **)((u8 *)this + 4) == 0)
@@ -1080,29 +1099,40 @@ extern "C" u32 fn_800EC56C(void *__restrict soundHeapRef) {
     return (allocSize - 0x20) & ~31;
 }
 
-extern "C" u32 CreateImpl__Q46nw4hbm3snd6detail8PoolImplFPvUlUl(void* headArg, void* buffer, u32 size, u32 blockSize) {
-    extern u8 lbl_80323058[], lbl_80323070[];
-    void** head = (void**)headArg;
-    u32 start, stride, i, irq, previous;
-    u32 addr = (u32)buffer;
-    if (buffer == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80323058, 0x26, (const char*)lbl_80323070);
-    irq = OSDisableInterrupts();
-    start = (addr + 3) & ~3;
-    i = 0;
-    stride = (blockSize + 3) & ~3;
-    blockSize = (size - (start - addr)) / stride;
+extern "C" u32 CreateImpl__Q46nw4hbm3snd6detail8PoolImplFPvUlUl(void *headArg, void *buffer, u32 size, u32 blockSize)
+{
+  extern u8 lbl_80323058[];
+  extern u8 lbl_80323070[];
+  void **head = (void **) headArg;
+  u32 start;
+  u32 stride;
+  u32 i;
+  u32 irq;
+  u32 previous;
+  u32 addr = (u32) buffer;
+  if (buffer == 0)
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce((const char *) lbl_80323058, 0x26, (const char *) lbl_80323070);
+  }
+  irq = OSDisableInterrupts();
+  start = (addr + 3) & (~3);
+  i = 0;
+  stride = (0, (blockSize + 3) & (~3));
+  blockSize = (size - (start - addr)) / stride;
+  {
+    u32 node = start;
+    previous = (u32) (*head);
+    for (; i < blockSize; i++)
     {
-        u32* node = (u32*)start;
-        previous = (u32)*head;
-        for (; i < blockSize; i++) {
-            *node = previous;
-            *head = (void*)node;
-            previous = (u32)node;
-            node = (u32*)((u32)node + stride);
-        }
+      *((u32 *) node) = previous;
+      *head = (void *) node;
+      previous = node;
+      node += stride;
     }
-    OSRestoreInterrupts(irq);
-    return blockSize;
+
+  }
+  OSRestoreInterrupts(irq);
+  return blockSize;
 }
 #pragma opt_common_subs reset
 void nw4hbm::snd::detail::PoolImpl::DestroyImpl(void* buffer, unsigned long size) {
@@ -1559,172 +1589,230 @@ extern "C" s32 fn_800ED0F4(s32 object, s32 deleteFlag) {
 
 using namespace nw4hbm::snd::detail;
 #pragma use_lmw_stmw off
-int MmlParser::Parse(MmlSeqTrack *track, bool doNoteOn) const {
-    const char *str = (const char *)lbl_80323268;
-    SeqPlayer *player;
-    SeqArgType argType;
-    bool enabled;
-    bool useArg;
-    u8 cmd;
-    s32 a;
-    s32 b;
-    s32 v;
-
-    if (track == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(str, 0x31, str + 0x18);
+int MmlParser::Parse(MmlSeqTrack *track, bool doNoteOn) const
+{
+  const char *str = (const char *) lbl_80323268;
+  SeqPlayer * player;
+  SeqArgType argType;
+  bool enabled;
+  bool useArg;
+  unsigned long cmd;
+  s32 a;
+  s32 b;
+  s32 v;
+  if (track == 0)
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce(str, 0x31, str + 0x18);
+  }
+  player = track->player;
+  if (player == 0)
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce(str, 0x33, str + 0x40);
+  }
+  useArg = false;
+  enabled = true;
+  cmd = *(track->cur++);
+  if (cmd == 0xa2)
+  {
+    cmd = *(track->cur++);
+    enabled = track->field_0xc0 != 0;
+  }
+  if (cmd == 0xa0)
+  {
+    argType = ARG_EXPR;
+    useArg = true;
+    cmd = *(track->cur++);
+  }
+  if (cmd == 0xa1)
+  {
+    argType = ARG_VAR;
+    useArg = true;
+    cmd = *(track->cur++);
+  }
+  if (!(cmd & 0x80))
+  {
+    u8 vel = *(track->cur++);
+    s32 key;
+    a = ReadArg(&track->cur, player, (SeqTrack *) track, (useArg) ? (argType) : (ARG_VLQ));
+    key = cmd + track->transpose;
+    if (!enabled)
+    {
+      return 0;
     }
-    player = track->player;
-    if (player == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(str, 0x33, str + 0x40);
+    key = (key > 127) ? (127) : ((key < 0) ? (0) : (key));
+    if ((track->field_0x5c == 0) && doNoteOn)
+    {
+      NoteOnCommandProc(track, key, vel, (a > 0) ? (a) : (-1), track->field_0xc2);
     }
-    useArg = false;
-    enabled = true;
-    cmd = *track->cur++;
-    if (cmd == 0xa2) {
-        cmd = *track->cur++;
-        enabled = track->field_0xc0 != 0;
+    if (track->field_0xc1 != 0)
+    {
+      track->field_0x58 = a;
+      if (a == 0)
+      {
+        track->field_0x5e = 1;
+      }
     }
-    if (cmd == 0xa0) {
-        argType = ARG_EXPR;
-        useArg = true;
-        cmd = *track->cur++;
-    }
-    if (cmd == 0xa1) {
-        argType = ARG_VAR;
-        useArg = true;
-        cmd = *track->cur++;
-    }
-    if (!(cmd & 0x80)) {
-        u8 vel = *track->cur++;
-        s32 key;
-        a = ReadArg(&track->cur, player, (SeqTrack *)track, useArg ? argType : ARG_VLQ);
-        key = cmd + track->transpose;
-        if (!enabled) {
-            return 0;
-        }
-        key = key > 127 ? 127 : (key < 0 ? 0 : key);
-        if (track->field_0x5c == 0 && doNoteOn) {
-            NoteOnCommandProc(track, key, vel, a > 0 ? a : -1, track->field_0xc2);
-        }
-        if (track->field_0xc1 != 0) {
-            track->field_0x58 = a;
-            if (a == 0) {
-                track->field_0x5e = 1;
-            }
-        }
-    } else {
-        a = 0;
-        b = 0;
-        switch (cmd & 0xf0) {
+  }
+  else
+  {
+    a = 0;
+    b = 0;
+    switch (cmd & 0xf0)
+    {
+      case 0x80:
+        switch (cmd)
+        {
         case 0x80:
-            switch (cmd) {
-            case 0x80:
-                v = ReadArg(&track->cur, player, (SeqTrack *)track, useArg ? argType : ARG_VLQ);
-                if (enabled) {
-                    track->field_0x58 = v;
-                }
-                break;
-            case 0x81:
-                v = ReadArg(&track->cur, player, (SeqTrack *)track, useArg ? argType : ARG_VLQ);
-                if (enabled) {
-                    CommandProc(track, cmd, v, 0);
-                }
-                break;
-            case 0x88: {
-                u32 b0 = *track->cur++;
-                u32 w = *track->cur++ << 8;
-                w |= *track->cur++;
-                s32 b3 = *track->cur++;
-                u32 val = (w << 8) | b3;
-                if (enabled) {
-                    CommandProc(track, cmd, b0, val);
-                }
-                break;
-            }
-            case 0x89: {
-                u32 w = *track->cur++ << 8;
-                w |= *track->cur++;
-                s32 b2 = *track->cur++;
-                u32 val = (w << 8) | b2;
-                if (enabled) {
-                    CommandProc(track, cmd, val, 0);
-                }
-                break;
-            }
-            case 0x8a: {
-                u32 w = *track->cur++ << 8;
-                w |= *track->cur++;
-                s32 b2 = *track->cur++;
-                u32 val = (w << 8) | b2;
-                if (enabled) {
-                    CommandProc(track, cmd, val, 0);
-                }
-                break;
-            }
-            }
-            break;
-        case 0xc0:
-        case 0xd0: {
-            v = ReadArg(&track->cur, player, (SeqTrack *)track, useArg ? argType : ARG_BYTE);
-            if (enabled) {
-                s32 w;
-                if ((s32)cmd < 0xc5 && (s32)cmd >= 0xc3) {
-                    w = (s8)(u8)v;
-                } else {
-                    w = (u8)v;
-                }
-                CommandProc(track, cmd, w, 0);
-            }
-            break;
+          v = ReadArg(&track->cur, player, (SeqTrack *) track, (useArg) ? (argType) : (ARG_VLQ));
+          if (enabled)
+        {
+          track->field_0x58 = v;
         }
-        case 0x90:
-        case 0xb0:
-            if (enabled) {
-                CommandProc(track, cmd, 0, 0);
-            }
-            break;
-        case 0xe0:
-            v = (s16)ReadArg(&track->cur, player, (SeqTrack *)track, useArg ? argType : ARG_WORD);
-            if (enabled) {
-                CommandProc(track, cmd, v, 0);
-            }
-            break;
+          break;
+
+        case 0x81:
+          v = ReadArg(&track->cur, player, (SeqTrack *) track, (useArg) ? (argType) : (ARG_VLQ));
+          if (enabled)
+        {
+          CommandProc(track, cmd, v, 0);
+        }
+          break;
+
+        case 0x88:
+        {
+          u32 b0 = *(track->cur++);
+          u32 w = (*(track->cur++)) << 8;
+          w |= *(track->cur++);
+          u32 b3 = *(track->cur++);
+          u32 val = (w << 8) | b3;
+          if (enabled)
+          {
+            CommandProc(track, cmd, b0, val);
+          }
+          break;
+        }
+
+        case 0x89:
+        {
+          u32 w = (*(track->cur++)) << 8;
+          w |= *(track->cur++);
+          u32 b2 = *(track->cur++);
+          u32 val = (w << 8) | b2;
+          if (enabled)
+          {
+            CommandProc(track, cmd, val, 0);
+          }
+          break;
+        }
+
+        case 0x8a:
+        {
+          u32 w = (*(track->cur++)) << 8;
+          w |= *(track->cur++);
+          char b2 = *(track->cur++);
+          u32 val = (w << 8) | b2;
+          if (enabled)
+          {
+            CommandProc(track, cmd, val, 0);
+          }
+          break;
+        }
+
+        }
+
+        break;
+
+      case 0xc0:
+
+      case 0xd0:
+      {
+        v = ReadArg(&track->cur, player, (SeqTrack *) track, (useArg) ? (argType) : (ARG_BYTE));
+        if (enabled)
+        {
+          s32 w;
+          if ((((s32) cmd) < 0xc5) && (((s32) cmd) >= 0xc3))
+          {
+            w = (s8) ((u8) v);
+          }
+          else
+          {
+            w = (u8) v;
+          }
+          CommandProc(track, cmd, w, 0);
+        }
+        break;
+      }
+
+      case 0x90:
+
+      case 0xb0:
+        if (enabled)
+      {
+        CommandProc(track, cmd, 0, 0);
+      }
+        break;
+
+      case 0xe0:
+        v = (s16) ReadArg(&track->cur, player, (SeqTrack *) track, (useArg) ? (argType) : (ARG_WORD));
+        if (enabled)
+      {
+        CommandProc(track, cmd, v, 0);
+      }
+        break;
+
+      case 0xf0:
+        switch (cmd)
+        {
+        case 0xfe:
+          Panic__Q26nw4hbm2dbFPCciPCce(str, 0x105, str + 0x6c);
+          break;
+
+        case 0xff:
+          return 1;
+
         case 0xf0:
-            switch (cmd) {
-            case 0xfe:
-                Panic__Q26nw4hbm2dbFPCciPCce(str, 0x105, str + 0x6c);
-                break;
-            case 0xff:
-                return 1;
-            case 0xf0: {
-                u8 sub = *track->cur++;
-                switch (sub & 0xf0) {
-                case 0xe0:
-                    a = (s16)ReadArg(&track->cur, player, (SeqTrack *)track, useArg ? argType : ARG_WORD);
-                    if (enabled) {
-                        CommandProc(track, (cmd << 8) + sub, a, 0);
-                    }
-                    break;
-                case 0x80:
-                case 0x90:
-                    a = *track->cur++;
-                    b = (s16)ReadArg(&track->cur, player, (SeqTrack *)track, useArg ? argType : ARG_WORD);
-                    if (enabled) {
-                        CommandProc(track, (cmd << 8) + sub, a, b);
-                    }
-                    break;
-                }
+        {
+          u8 sub = *(track->cur++);
+          switch (sub & 0xf0)
+          {
+            case 0xe0:
+              a = (s16) ReadArg(&track->cur, player, (SeqTrack *) track, (useArg) ? (argType) : (ARG_WORD));
+              if (enabled)
+            {
+              CommandProc(track, (cmd << 8) + sub, a, 0);
             }
-            default:
-                if (enabled) {
-                    CommandProc(track, cmd, a, b);
-                }
-                break;
+              break;
+
+            case 0x80:
+
+            case 0x90:
+              a = *(track->cur++);
+              b = (s16) ReadArg(&track->cur, player, (SeqTrack *) track, (useArg) ? (argType) : (ARG_WORD));
+              if (enabled)
+            {
+              CommandProc(track, (cmd << 8) + sub, a, b);
             }
-            break;
+              break;
+
+          }
+
         }
+
+        default:
+          if (enabled)
+        {
+          CommandProc(track, cmd, a, b);
+        }
+          break;
+
+        }
+
+        break;
+
     }
-    return 0;
+
+  }
+  return 0;
 }
 
 extern "C" s16* GetVariablePtr__Q46nw4hbm3snd6detail9SeqPlayerFi(void*, s32);
@@ -1778,150 +1866,393 @@ static inline s16 *MmlGetVariablePtr(SeqPlayer *player, MmlSeqTrack *track, int 
     return 0;
 }
 
-void MmlParser::CommandProc(MmlSeqTrack *track, u32 command, s32 arg1, s32 arg2) const {
-    const char *const str = (const char *)lbl_80323268;
-    SeqPlayer *player;
-    u8 *param;
+void MmlParser::CommandProc(MmlSeqTrack *track, u32 command, s32 arg1, s32 arg2) const
+{
+  register const char *str = (const char *) lbl_80323268;
+  SeqPlayer *player;
+  u8 *param;
+  if (track == 0)
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce(str, 0x162, str + 0x18);
+  }
+  player = track->player;
+  if (player == 0)
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce(str, 0x164, str + 0x40);
+  }
+  param = ((u8 *) track) + 0xC0;
+  if (command <= 0xFF)
+  {
+    switch (command)
+    {
+      case 0xE1:
+        *((u16 *) (((u8 *) player) + 0x92)) = arg1;
+        break;
 
-    if (track == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(str, 0x162, str + 0x18);
-    }
-    player = track->player;
-    if (player == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(str, 0x164, str + 0x40);
-    }
-    param = (u8 *)track + 0xC0;
+      case 0x81:
+        if (arg1 < 0x10000)
+      {
+        *((u32 *) (((u8 *) track) + 0x64)) = (u16) arg1;
+      }
+      else
+      {
+        Warning__Q26nw4hbm2dbFPCciPCce(str, 0x179, str + 0x98, arg1);
+      }
+        break;
 
-    if (command <= 0xFF) {
-        switch (command) {
-        case 0xE1: *(u16 *)((u8 *)player + 0x92) = arg1; break;
-        case 0x81:
-            if (arg1 < 0x10000) *(u32 *)((u8 *)track + 0x64) = (u16)arg1;
-            else Warning__Q26nw4hbm2dbFPCciPCce(str, 0x179, str + 0x98, arg1);
-            break;
-        case 0xDD: SetMute__Q46nw4hbm3snd6detail8SeqTrackFQ36nw4hbm3snd7SeqMute(track, arg1); break;
-        case 0xC1: *((u8 *)track + 0x80) = arg1; break;
-        case 0xD5: *((u8 *)track + 0x81) = arg1; break;
-        case 0xC2: *((u8 *)player + 0x90) = arg1; break;
-        case 0xC3: *((s8 *)track + 0x87) = arg1; break;
-        case 0xC4: *((s8 *)track + 0x82) = arg1; break;
-        case 0xC5: *((u8 *)track + 0x83) = arg1; break;
-        case 0xC0: if (arg1 <= 1) arg1++; *((s8 *)track + 0x84) = arg1 - 0x40; break;
-        case 0xD7: if (arg1 <= 1) arg1++; *((s8 *)track + 0x85) = arg1 - 0x40; break;
-        case 0xDC: if (arg1 <= 1) arg1++; *((u8 *)track + 0x86) = arg1; break;
-        case 0xC6: *((u8 *)track + 0x88) = arg1; break;
-        case 0xC7: param[1] = arg1 != 0; break;
-        case 0xCF: *((u8 *)track + 0x8A) = arg1; break;
-        case 0xCA: *(f32 *)((u8 *)track + 0x68) = (u8)arg1 / 128.0f; break;
-        case 0xCB: *(f32 *)((u8 *)track + 0x6C) = 0.390625f * (u8)arg1; break;
-        case 0xCC: *((u8 *)track + 0x78) = arg1; break;
-        case 0xCD: *((u8 *)track + 0x74) = arg1; break;
-        case 0xE0: *(u32 *)((u8 *)track + 0x70) = arg1 * 5; break;
-        case 0xE3: *(f32 *)((u8 *)track + 0x7C) = arg1 / 32.0f; break;
-        case 0xD0: *((u8 *)track + 0x8B) = arg1; break;
-        case 0xD1: *((u8 *)track + 0x8C) = arg1; break;
-        case 0xD2: *((u8 *)track + 0x8D) = arg1; break;
-        case 0xD3: *((u8 *)track + 0x8E) = arg1; break;
-        case 0xC8:
-            param[2] = arg1 != 0;
-            ReleaseAllChannel__Q46nw4hbm3snd6detail8SeqTrackFi(track, -1);
-            FreeAllChannel__Q46nw4hbm3snd6detail8SeqTrackFv(track);
-            break;
-        case 0xC9:
-            *((u8 *)track + 0x89) = arg1 + *((s8 *)track + 0x87);
-            *((u8 *)track + 0x5F) = 1;
-            break;
-        case 0xCE: *((u8 *)track + 0x5F) = arg1 != 0; break;
-        case 0xD8: *((u8 *)track + 0x93) = arg1; break;
-        case 0xD9: *((u8 *)track + 0x90) = arg1; break;
-        case 0xDA: *((u8 *)track + 0x91) = arg1; break;
-        case 0xDE: *((u8 *)track + 0x92) = arg1; break;
-        case 0xDB: *((u8 *)track + 0x8F) = arg1; break;
-        case 0xD6:
-            if (lbl_8055DE38) {
-                s16 *var = MmlGetVariablePtr(player, track, arg1);
-                OSReport(str + 0x104, player, *((u8 *)track + 4),
-                         arg1 >= 0x20 ? lbl_80559838 : arg1 >= 0x10 ? lbl_8055983C : lbl_80559840,
-                         arg1 >= 0x20 ? arg1 - 0x20 : arg1 >= 0x10 ? arg1 - 0x10 : arg1,
-                         arg1, *var);
-            }
-            break;
-        case 0x88: {
-            void *dest = (void *)fn_800F016C((s32)player, arg1);
-            if (dest == 0) { Warning__Q26nw4hbm2dbFPCciPCce(str, 0x219, str + 0x12C); break; }
-            if (dest == track) { Warning__Q26nw4hbm2dbFPCciPCce(str, 0x21E, str + 0x168); break; }
-            Close__Q46nw4hbm3snd6detail8SeqTrackFv(dest);
-            fn_800F1080(dest, *(const void **)((u8 *)track + 0x50), arg2);
-            break;
+      case 0xDD:
+        SetMute__Q46nw4hbm3snd6detail8SeqTrackFQ36nw4hbm3snd7SeqMute(track, arg1);
+        break;
+
+      case 0xC1:
+        *(((u8 *) track) + 0x80) = arg1;
+        break;
+
+      case 0xD5:
+        *(((u8 *) track) + 0x81) = arg1;
+        break;
+
+      case 0xC2:
+        *(((u8 *) player) + 0x90) = arg1;
+        break;
+
+      case 0xC3:
+        *(((s8 *) track) + 0x87) = arg1;
+        break;
+
+      case 0xC4:
+        *(((s8 *) track) + 0x82) = arg1;
+        break;
+
+      case 0xC5:
+        *(((u8 *) track) + 0x83) = arg1;
+        break;
+
+      case 0xC0:
+        if (arg1 <= 1)
+      {
+        arg1++;
+      }
+        *(((s8 *) track) + 0x84) = arg1 - 0x40;
+        break;
+
+      case 0xD7:
+        if (arg1 <= 1)
+      {
+        arg1++;
+      }
+        *(((s8 *) track) + 0x85) = arg1 - 0x40;
+        break;
+
+      case 0xDC:
+        if (arg1 <= 1)
+      {
+        arg1++;
+      }
+        *(((u8 *) track) + 0x86) = arg1;
+        break;
+
+      case 0xC6:
+        *(((u8 *) track) + 0x88) = arg1;
+        break;
+
+      case 0xC7:
+        param[1] = arg1 != 0;
+        break;
+
+      case 0xCF:
+        *(((u8 *) track) + 0x8A) = arg1;
+        break;
+
+      case 0xCA:
+        *((f32 *) (((u8 *) track) + 0x68)) = ((u8) arg1) / 128.0f;
+        break;
+
+      case 0xCB:
+        *((f32 *) (((u8 *) track) + 0x6C)) = 0.390625f * ((u8) arg1);
+        break;
+
+      case 0xCC:
+        *(((u8 *) track) + 0x78) = arg1;
+        break;
+
+      case 0xCD:
+        *(((u8 *) track) + 0x74) = arg1;
+        break;
+
+      case 0xE0:
+        *((u32 *) (((u8 *) track) + 0x70)) = arg1 * 5;
+        break;
+
+      case 0xE3:
+        *((f32 *) (((u8 *) track) + 0x7C)) = arg1 / 32.0f;
+        break;
+
+      case 0xD0:
+        *(((u8 *) track) + 0x8B) = arg1;
+        break;
+
+      case 0xD1:
+        *(((u8 *) track) + 0x8C) = arg1;
+        break;
+
+      case 0xD2:
+        *(((u8 *) track) + 0x8D) = arg1;
+        break;
+
+      case 0xD3:
+        *(((u8 *) track) + 0x8E) = arg1;
+        break;
+
+      case 0xC8:
+        param[2] = arg1 != 0;
+        ReleaseAllChannel__Q46nw4hbm3snd6detail8SeqTrackFi(track, -1);
+        FreeAllChannel__Q46nw4hbm3snd6detail8SeqTrackFv(track);
+        break;
+
+      case 0xC9:
+        *(((u8 *) track) + 0x89) = arg1 + (*(((s8 *) track) + 0x87));
+        *(((u8 *) track) + 0x5F) = 1;
+        break;
+
+      case 0xCE:
+        *(((u8 *) track) + 0x5F) = arg1 != 0;
+        break;
+
+      case 0xD8:
+        *(((u8 *) track) + 0x93) = arg1;
+        break;
+
+      case 0xD9:
+        *(((u8 *) track) + 0x90) = arg1;
+        break;
+
+      case 0xDA:
+        *(((u8 *) track) + 0x91) = arg1;
+        break;
+
+      case 0xDE:
+        *(((u8 *) track) + 0x92) = arg1;
+        break;
+
+      case 0xDB:
+        *(((u8 *) track) + 0x8F) = arg1;
+        break;
+
+      case 0xD6:
+        if (lbl_8055DE38)
+      {
+        s16 *var = MmlGetVariablePtr(player, track, arg1);
+        OSReport(str + 0x104, player, *(((u8 *) track) + 4), (arg1 >= 0x20) ? (lbl_80559838) : ((arg1 >= 0x10) ? (lbl_8055983C) : (lbl_80559840)), (arg1 >= 0x20) ? (arg1 - 0x20) : ((arg1 >= 0x10) ? (arg1 - 0x10) : (arg1)), arg1, ((0, (*var) & 0xFFFFFFFFFFFFFFFF)) & 0xFFFFu);
+      }
+        break;
+
+      case 0x88:
+      {
+        void *dest = (void *) fn_800F016C((s32) player, arg1);
+        if (dest == 0)
+        {
+          Warning__Q26nw4hbm2dbFPCciPCce(str, 0x219, str + 0x12C);
+          break;
         }
-        case 0x89: track->cur = *(const u8 **)((u8 *)track + 0x50) + arg1; break;
-        case 0x8A:
-            if (param[6] >= 3) { Warning__Q26nw4hbm2dbFPCciPCce(str, 0x22C, str + 0x19C); break; }
-            ((const u8 **)(param + 8))[param[6]] = track->cur;
-            param[6]++;
-            track->cur = *(const u8 **)((u8 *)track + 0x50) + arg1;
-            break;
-        case 0xFD:
-            if (param[6] == 0) { Warning__Q26nw4hbm2dbFPCciPCce(str, 0x237, str + 0x1DC); break; }
+        if (dest == track)
+        {
+          Warning__Q26nw4hbm2dbFPCciPCce(str, 0x21E, str + 0x168);
+          break;
+        }
+        Close__Q46nw4hbm3snd6detail8SeqTrackFv(dest);
+        fn_800F1080(dest, *((const void **) (((u8 *) track) + 0x50)), arg2);
+        break;
+      }
+
+      case 0x89:
+        track->cur = (*((const u8 **) (((u8 *) track) + 0x50))) + arg1;
+        break;
+
+      case 0x8A:
+        if (param[6] >= 3)
+        {
+          Warning__Q26nw4hbm2dbFPCciPCce(str, 0x22C, str + 0x19C);
+          break;
+        }
+        ((const u8 **) (param + 8))[param[6]] = track->cur;
+        param[6]++;
+        track->cur = (*((const u8 **) (((u8 *) track) + 0x50))) + arg1;
+        break;
+
+      case 0xFD:
+        if (param[6] == 0)
+        {
+          Warning__Q26nw4hbm2dbFPCciPCce(str, 0x237, str + 0x1DC);
+          break;
+        }
+        param[6]--;
+        track->cur = ((const u8 **) (param + 8))[param[6]];
+        break;
+
+      case 0xD4:
+        if (param[6] >= 3)
+        {
+          Warning__Q26nw4hbm2dbFPCciPCce(str, 0x241, str + 0x218);
+          break;
+        }
+        ((const u8 **) (param + 8))[param[6]] = track->cur;
+        param[3 + param[6]] = arg1;
+        param[6]++;
+        break;
+
+      case 0xFC:
+      {
+        u8 count;
+        if (param[6] == 0)
+        {
+          Warning__Q26nw4hbm2dbFPCciPCce(str, 0x24D, str + 0x260);
+          break;
+        }
+        count = param[2 + param[6]];
+        if (count != 0)
+        {
+          count--;
+          if (count == 0)
+          {
             param[6]--;
-            track->cur = ((const u8 **)(param + 8))[param[6]];
             break;
-        case 0xD4:
-            if (param[6] >= 3) { Warning__Q26nw4hbm2dbFPCciPCce(str, 0x241, str + 0x218); break; }
-            ((const u8 **)(param + 8))[param[6]] = track->cur;
-            param[3 + param[6]] = arg1;
-            param[6]++;
-            break;
-        case 0xFC: {
-            u8 count;
-            if (param[6] == 0) { Warning__Q26nw4hbm2dbFPCciPCce(str, 0x24D, str + 0x260); break; }
-            count = param[2 + param[6]];
-            if (count != 0) { count--; if (count == 0) { param[6]--; break; } }
-            param[2 + param[6]] = count;
-            track->cur = ((const u8 **)(param + 8))[param[6] - 1];
-            break;
+          }
         }
-        }
-    } else if (command <= 0xFFFF) {
-        u32 cmd = command >> 8;
-        register s16 *var;
-        command &= 0xFF;
-        if (cmd != 0xF0) Panic__Q26nw4hbm2dbFPCciPCce(str, 0x264, str + 0x2A0);
-        var = 0;
-        if ((command & 0xF0) == 0x80 || (command & 0xF0) == 0x90) {
-            var = MmlGetVariablePtr(player, track, arg1);
-            if (var == 0) return;
-        }
-        switch (command) {
-        case 0x80: *var = arg2; break;
-        case 0x81: *var += arg2; break;
-        case 0x82: *var -= arg2; break;
-        case 0x83: *var *= arg2; break;
-        case 0x84: if (arg2 != 0) *var /= arg2; break;
-        case 0x85: if (arg2 >= 0) *var <<= arg2; else *var >>= -arg2; break;
-        case 0x86: {
-            bool neg = false;
-            s32 r;
-            if (arg2 < 0) { neg = true; arg2 = (s16)-arg2; }
-            r = ((u16)fn_800FEB9C() * (arg2 + 1)) >> 16;
-            if (neg) r = -r;
-            *var = r;
-            break;
-        }
-        case 0x87: *var &= arg2; break;
-        case 0x88: *var |= arg2; break;
-        case 0x89: *var ^= arg2; break;
-        case 0x8A: *var = ~(u16)arg2; break;
-        case 0x8B: if (arg2 != 0) *var %= arg2; break;
-        case 0x90: param[0] = *var == arg2; break;
-        case 0x91: param[0] = *var >= arg2; break;
-        case 0x92: param[0] = *var > arg2; break;
-        case 0x93: param[0] = *var <= arg2; break;
-        case 0x94: param[0] = *var < arg2; break;
-        case 0x95: param[0] = *var != arg2; break;
-        case 0xE0: break;
-        }
+        param[2 + param[6]] = count;
+        track->cur = ((const u8 **) (param + 8))[param[6] - 1];
+        break;
+      }
+
     }
+
+  }
+  else
+    if (command <= 0xFFFF)
+  {
+    u32 cmd = command >> 8;
+    s16 *var;
+    command &= 0xFF;
+    if (cmd != 0xF0)
+    {
+      Panic__Q26nw4hbm2dbFPCciPCce(str, 0x264, str + 0x2A0);
+    }
+    var = 0;
+    if (((command & 0xF0) == 0x80) || ((command & 0xF0) == 0x90))
+    {
+      var = MmlGetVariablePtr(player, track, arg1);
+      if (var == 0)
+      {
+        return;
+      }
+    }
+    switch (command)
+    {
+      case 0x80:
+        *var = arg2;
+        break;
+
+      case 0x81:
+        *var += arg2;
+        break;
+
+      case 0x82:
+        *var -= arg2;
+        break;
+
+      case 0x83:
+        *var *= arg2;
+        break;
+
+      case 0x84:
+        if (arg2 != 0)
+        {
+          *var /= ((u32) arg2) & 0xFFFFFFFFu;
+        }
+        break;
+
+      case 0x85:
+        if (arg2 >= 0)
+        {
+          *var <<= arg2;
+        }
+        else
+        {
+          *var >>= -arg2;
+        }
+        break;
+
+      case 0x86:
+      {
+        bool neg = false;
+        s32 r;
+        if (arg2 < 0)
+        {
+          neg = true;
+          arg2 = (s16) (-arg2);
+        }
+        r = (((u16) fn_800FEB9C()) * (arg2 + 1)) >> 16;
+        if (neg)
+        {
+          r = -r;
+        }
+        *var = r;
+        break;
+      }
+
+      case 0x87:
+        *var &= arg2;
+        break;
+
+      case 0x88:
+        *var |= arg2;
+        break;
+
+      case 0x89:
+        *var ^= arg2;
+        break;
+
+      case 0x8A:
+        *var = ~((u16) arg2);
+        break;
+
+      case 0x8B:
+        if (arg2 != 0)
+        {
+          *var %= arg2;
+        }
+        break;
+
+      case 0x90:
+        param[0] = (*var) == arg2;
+        break;
+
+      case 0x91:
+        param[0] = (*var) >= arg2;
+        break;
+
+      case 0x92:
+        param[0] = (*var) > arg2;
+        break;
+
+      case 0x93:
+        param[0] = (*var) <= arg2;
+        break;
+
+      case 0x94:
+        param[0] = (*var) < arg2;
+        break;
+
+      case 0x95:
+        param[0] = (*var) != arg2;
+        break;
+
+      case 0xE0:
+        break;
+
+    }
+
+  }
 }
 
 #pragma use_lmw_stmw reset
@@ -1949,11 +2280,11 @@ extern "C" s16* GetVariablePtr__Q46nw4hbm3snd6detail8SeqTrackFi(void*, s32);
 #pragma push
 #pragma use_lmw_stmw off
 s32 nw4hbm::snd::detail::MmlParser::ReadArg(const u8 **pp, SeqPlayer *player, SeqTrack *track, SeqArgType type) const {
-    register const u8 **rpp = pp;
-    register SeqPlayer *rplayer = player;
-    register SeqTrack *rtrack = track;
-    register const char *rbase = (const char*)::lbl_80323268;
-    register s32 rcount;
+    const u8 **rpp = pp;
+    SeqPlayer *rplayer = player;
+    SeqTrack *rtrack = track;
+    const char *rbase = (const char*)::lbl_80323268;
+    s32 rcount;
     s32 res;
     switch (type) {
     case (SeqArgType)0: {
@@ -1969,7 +2300,7 @@ s32 nw4hbm::snd::detail::MmlParser::ReadArg(const u8 **pp, SeqPlayer *player, Se
         u8 b0 = *p;
         *rpp = q + 1;
         u8 b1 = *q;
-        res = ((s32)b0 << 8) | b1;
+        res = (b0 << 8) | b1;
         break;
     }
     case (SeqArgType)2: {
@@ -2013,22 +2344,19 @@ s32 nw4hbm::snd::detail::MmlParser::ReadArg(const u8 **pp, SeqPlayer *player, Se
         break;
     }
     case (SeqArgType)3: {
-        union PU { u32 i; const u8 *p; };
-        PU pu0, pu1, pu2, pu3, pu4;
-        pu0.i = (u32)*rpp;
-        pu1.i = pu0.i + 1;
-        *rpp = pu1.p;
-        u8 b0 = *pu0.p;
-        pu2.i = pu1.i + 1;
-        *rpp = pu2.p;
-        u8 b1 = *pu1.p;
+        const u8 *p0 = *rpp;
+        *rpp = p0 + 1;
+        u8 b0 = *p0;
+        const u8 *p1 = *rpp;
+        *rpp = p1 + 1;
+        u8 b1 = *p1;
         s16 first = (s16)((b0 << 8) | b1);
-        pu3.i = pu2.i + 1;
-        *rpp = pu3.p;
-        u8 b2 = *pu2.p;
-        pu4.i = pu3.i + 1;
-        *rpp = pu4.p;
-        u8 b3 = *pu3.p;
+        const u8 *p2 = *rpp;
+        *rpp = p2 + 1;
+        u8 b2 = *p2;
+        const u8 *p3 = *rpp;
+        *rpp = p3 + 1;
+        u8 b3 = *p3;
         u32 secondRaw = (b2 << 8) | b3;
         u32 rnd = fn_800FEB9C();
         s16 second = (s16)secondRaw;
@@ -2481,14 +2809,13 @@ void nw4hbm::snd::detail::RemoteSpeakerManager::Setup() {
             i++;
             p += 0xA0;
         } while (i < 4);
-        OSCreateAlarm((void*)((u8*)this + 8));
+        OSCreateAlarm((u8*)this + 8);
         u64 time = OSGetTime();
         u32 ticks = *(volatile u32*)0x800000F8;
-        u32 slowTicks = ticks >> 2;
-        u32 q = slowTicks / 125000;
+        u32 q = (ticks >> 2) / 125000;
         u32 period = q * 0x0065B9AB;
         u32 interval = period / 8000;
-        OSSetPeriodicAlarm((void*)((u8*)this + 8), q, (u32)(time >> 32), (u32)time,
+        OSSetPeriodicAlarm((u8*)this + 8, q, (u32)(time >> 32), (u32)time,
                            0, interval, (void*)fn_800EEBA8);
         ((u8*)this)[0] = 1;
     }
@@ -2543,7 +2870,7 @@ extern "C" int Setup__Q46nw4hbm3snd6detail9SeqPlayerFPQ46nw4hbm3snd6detail17SeqT
         } while (state < 16);
         *(u8 *)((u8 *)player + 0x15) = 0;
     }
-    InitParam__Q46nw4hbm3snd6detail9SeqPlayerFiPQ46nw4hbm3snd6detail14NoteOnCallback(player, param, callback);
+    SeqPlayer_InitParam(player, param, callback);
     {
         u32 bits = mask;
         s32 ok = 1;
@@ -2613,7 +2940,7 @@ extern "C" void* fn_800EE5E8(void*, void*);
 #pragma push
 #pragma scheduling on
 #pragma use_lmw_stmw off
-extern "C" void fn_800EEBA8(void* __restrict arg0, u64 unused1, u64 unused2) {
+extern "C" void fn_800EEBA8(void* arg0, u64 unused1, u64 unused2) {
     extern u8 lbl_803238F8[];
     const char* message = (const char*)lbl_803238F8;
     u8 sampleBuffer[0x48];
@@ -2661,8 +2988,6 @@ extern "C" void* __ct__Q46nw4hbm3snd6detail13SeqFileReaderFPCv(void* self, const
     u32 magic;
     u32 size;
     u32 valid;
-    u32 mask;
-    u32 diff;
     *(void**)self = 0;
     *(void**)((u8*)self + 4) = 0;
     if (data == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char*)file, 0x47, (const char*)(file + 0xB4));
@@ -2683,9 +3008,7 @@ extern "C" void* __ct__Q46nw4hbm3snd6detail13SeqFileReaderFPCv(void* self, const
     }
     if (size > 0x100) Panic__Q26nw4hbm2dbFPCciPCce((const char*)file, 0x34, (const char*)(file + 0x5C));
     size = *sizeField;
-    diff = (0x100u - size) >> 1;
-    mask = ~(size & ~0x100u);
-    valid = (mask - diff) >> 31;
+    valid = (~(size & ~0x100u) - ((0x100u - size) >> 1)) >> 31;
 check_valid:
     if (valid == 0) return self;
     *(void**)self = (void*)data;
@@ -2808,7 +3131,7 @@ extern "C" void *__dt__Q46nw4hbm3snd6detail9SeqPlayerFv(void *self, s32 freeFlag
 #pragma pop
 
 extern f32 lbl_80561068;
-extern "C" void InitParam__Q46nw4hbm3snd6detail9SeqPlayerFiPQ46nw4hbm3snd6detail14NoteOnCallback(void *self, s32 arg, void *callback) {
+extern "C" void SeqPlayer_InitParam(void *self, s32 arg, void *callback) {
     register f32 zeroValue = lbl_8056106C;
     register f32 baseValue = lbl_80561068;
     u8 *p = (u8 *)self;
