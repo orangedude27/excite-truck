@@ -62,7 +62,7 @@ extern s32 lbl_8055E378;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern s32 fn_80161C38(void);
+extern s32 isChallengeTaskActive(void);
 extern s32 fn_801B8514(void);
 extern u8 *getLocalizedText(const char *);
 extern s32 fn_801609C4(s32);
@@ -1840,7 +1840,7 @@ static inline float HudEase(float t) {
 extern "C" int drawCrushHudInfoPanels(void *master, int playerIndex) {
 #define getRoundClock getGameStateSub
 #define showCountdown drawCountdownTimer
-#define challengeSubtaskActive fn_80161C38
+#define challengeSubtaskActive isChallengeTaskActive
 #define notifyScoreGrade notifyScoreOverlayUpdate
 #define formatScore fn_801308F4
 #define formatSeconds fn_80130978
@@ -2933,7 +2933,7 @@ extern "C" void fn_80142B60(s32);
 extern "C" void fn_80144C54(s32);
 extern "C" s32 fn_8015A404(s32);
 extern "C" s32 fn_801609C4(s32);
-extern "C" s32 fn_80161C38(void);
+extern "C" s32 isChallengeTaskActive(void);
 extern "C" s32 fn_8016A30C(void);
 extern "C" s32 fn_8016A780(void *, s32);
 extern "C" s32 fn_8016A878(void *);
@@ -3051,7 +3051,7 @@ extern "C" void fn_80170414(void *arg0) {
     temp_f1 = fn_801B306C();
     if (((s32) M2C_FIELD(arg0, u8 *, 0xA8) == 0) && (temp_f1 < lbl_805619A8)) {
         M2C_FIELD(arg0, u8 *, 0xA8) = 1U;
-        if (((void *) M2C_FIELD(arg0, void **, 0xA4) != 0) && (fn_80161C38() == 0) && (fn_80179650() == 1) && (fn_80009C84() == 0)) {
+        if (((void *) M2C_FIELD(arg0, void **, 0xA4) != 0) && (isChallengeTaskActive() == 0) && (fn_80179650() == 1) && (fn_80009C84() == 0)) {
             temp_r3 = M2C_FIELD(arg0, void **, 0xA4);
             M2C_FIELD(temp_r3, s8 *, 0x49) = 1;
             M2C_FIELD(temp_r3, s8 *, 0x4B) = 0;

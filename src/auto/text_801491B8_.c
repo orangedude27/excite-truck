@@ -1134,7 +1134,7 @@ void fn_8014AF60(void *dst, void *container, s32 useSecond) {
 }
 
 extern u8 lbl_8042FC70[];
-extern s32 fn_80161C38(void);
+extern s32 isChallengeTaskActive(void);
 extern s32 fn_80160A74(void);
 s32 fn_8014AFD4(void *arg0, void *arg1, s32 arg2) {
     volatile u8 scratch[0x370];
@@ -1161,7 +1161,7 @@ s32 fn_8014AFD4(void *arg0, void *arg1, s32 arg2) {
     else frame = frame - lbl_8056163C;
     frameIndex = (s32)frame;
     value = fn_801609C4(frameIndex);
-    status = fn_80161C38();
+    status = isChallengeTaskActive();
     if (status == 0 && lbl_8055E4D0 > 1 &&
         frameIndex > *(s32 *)((u8 *)arg0 + 0x24) &&
         frameIndex <= fn_80160A74() && frameIndex >= 0) {
@@ -3089,14 +3089,14 @@ void fn_80150BDC(void *arg0) {
     f29 = fn_801B306C();
     if (*(u8 *)(b + 0x450) == 0 && f29 < lbl_805616E4) {
         *(u8 *)(b + 0x450) = 1;
-        if (*(void **)(b + 0x44C) != 0 && fn_80161C38() == 0 && fn_80179650() == 1 && fn_80009C84() == 0) {
+        if (*(void **)(b + 0x44C) != 0 && isChallengeTaskActive() == 0 && fn_80179650() == 1 && fn_80009C84() == 0) {
             void *p = *(void **)(b + 0x44C);
             *(s8 *)((char *)p + 0x49) = 1;
             *(s8 *)((char *)p + 0x4B) = 0;
             *(s8 *)((char *)p + 0x4A) = 0;
         }
     }
-    if (*(u8 *)(b + 0x8E4) == 0 && f29 <= lbl_80561648 && fn_80161C38() == 0) {
+    if (*(u8 *)(b + 0x8E4) == 0 && f29 <= lbl_80561648 && isChallengeTaskActive() == 0) {
         void *p = *(void **)(b + 0x8E8);
         *(u8 *)(b + 0x8E4) = 1;
         if (p != 0) {
@@ -3253,7 +3253,7 @@ s32 fn_80151604(void) { return 0; }
 /* Return a status flag word: 0x5608 when the current race state is active,
    otherwise 0x160B or 0x564B depending on the stored value, with bit 6 masked off. */
 s32 fn_8015160C(void) {
-#define raceStateActive fn_80161C38
+#define raceStateActive isChallengeTaskActive
 #define raceStateValue  fn_80179650
     if (raceStateActive() != 0) {
         return 0x5608;
@@ -4309,7 +4309,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
     { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r28 = ((Dummy *)obj)->method(strings + 0xC34); }
     { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r27 = ((Dummy *)obj)->method(strings + 0xC44); }
     if (x < v9) drawCountdownTimer();
-    if (fn_80161C38() == 0) {
+    if (isChallengeTaskActive() == 0) {
     if (x < smooth) {
         clamped = lbl_8056164C;
         u = (x - v1) / (v2 - v1);

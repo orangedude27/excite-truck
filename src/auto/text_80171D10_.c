@@ -558,7 +558,7 @@ unsigned int strlen(const char *); /* extern */
 extern void *getLocalizedText(const char *);
 extern float fn_8001DAE8(void *);
 extern float fn_801B306C(void);
-extern int fn_80161C38(void);
+extern int isChallengeTaskActive(void);
 extern int fn_80179630(int);
 extern int fn_80179650(void);
 extern int fn_80009C84(void);
@@ -1357,7 +1357,7 @@ extern "C" void fn_80173ACC(void *arg0) {
     char *p = (char *)arg0;
     if (*(unsigned char *)(p + 0x2B8) == 0 && fn_801B306C() < lbl_80561AB8) {
         *(unsigned char *)(p + 0x2B8) = 1;
-        if (*(int *)(p + 0x2B4) != 0 && fn_80161C38() == 0 && fn_80179650() == 1 && fn_80009C84() == 0) {
+        if (*(int *)(p + 0x2B4) != 0 && isChallengeTaskActive() == 0 && fn_80179650() == 1 && fn_80009C84() == 0) {
             char *q = *(char **)(p + 0x2B4);
             *(unsigned char *)(q + 0x49) = 1;
             *(unsigned char *)(q + 0x4B) = 0;
@@ -2177,7 +2177,7 @@ extern float lbl_80561A44, lbl_80561A50, lbl_80561A54, lbl_80561AB8, lbl_80561AD
 extern char lbl_80330F48[];
 __declspec(section ".sdata") extern char lbl_8055A2E4[];
 extern void *getGameStateSub(void);
-extern int fn_80161C38(void), fn_80160998(void), GetPlayerCarIndex(int);
+extern int isChallengeTaskActive(void), fn_80160998(void), GetPlayerCarIndex(int);
 extern float fn_801E7E18(void);
 extern void drawCountdownTimer(void), fn_80160A74(void), notifyScoreOverlayUpdate(int, int);
 extern void *getLocalizedText(const char *);
@@ -2216,7 +2216,7 @@ extern "C" int updateCrushResultsHud(void *overlay, int player) {
  manager=*(struct SceneManager **)((char *)overlay+0x1a8);
  line2=manager->get(labels+0x5e8);
  if (time < endFade2) drawCountdownTimer();
- if (!fn_80161C38()) {
+ if (!isChallengeTaskActive()) {
    if (time < window1) {
      void *panel, *detail;
      fade=(time-startFade1)/(endFade1-startFade1); ease=lbl_80561A40;

@@ -126,7 +126,7 @@ extern void fn_801DF074(int, int);
 extern int getDeitySlotCount(void);
 extern void fn_80276DC8(int);
 extern void fn_80176734(void);
-extern s32 fn_80161C38(void);
+extern s32 isChallengeTaskActive(void);
 
 #pragma cplusplus on
 struct Obj_80164CDC {
@@ -656,7 +656,7 @@ s32 fn_801613A0(s32 object, s32 deleteFlag) {
 #pragma dont_inline on
 /* Handles simple system events when available; event 3 clears a flag and runs cleanup, returning success. */
 s32 fn_801613E0(s32 eventId) {
-    if (fn_80161C38() != 0) {
+    if (isChallengeTaskActive() != 0) {
         switch (eventId) {
         case 3:
             lbl_8055E304 = 0;
@@ -1155,7 +1155,7 @@ void fn_80161C18(void) {
     }
 }
 
-s32 fn_80161C38(void) {
+s32 isChallengeTaskActive(void) {
     // Nonzero while a challenge sub-task is active; lbl_8055E300 holds its pointer.
     return lbl_8055E300 != 0;
 }

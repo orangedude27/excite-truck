@@ -4,7 +4,7 @@
 #include <types.h>
 
 extern void fn_80012158(void);
-extern s32 fn_80161C38(void);
+extern s32 isChallengeTaskActive(void);
 extern s32 fn_8000C848(s32);
 
 extern void fn_8000C964(void);
@@ -380,7 +380,7 @@ done:
         lbl_8055D400 = 0;
     case 0x58:
     case 0xD:
-        if (lbl_8055D400 == 3 && fn_80161C38() == 0) {
+        if (lbl_8055D400 == 3 && isChallengeTaskActive() == 0) {
             lbl_8055D405 = 1;
             lbl_8055D406 = 0;
         } else if (((s32 (*)(s32))fn_8000C840)(lbl_8055D400) != 0) {

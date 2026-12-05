@@ -27,7 +27,7 @@ extern void fn_802CAC54(s32);
 extern void fn_802CA094(s32);
 extern void fn_802A93A4(void);
 extern void *fn_8000AC38(void);
-extern s32 fn_80161C38(void);
+extern s32 isChallengeTaskActive(void);
 extern char lbl_80349900[];
 #pragma push
 #pragma ppc_psq_save off
@@ -119,7 +119,7 @@ extern "C" s32 fn_802A0FBC(void) {
     if (enabled == 0) goto done;
     if (type == 0x180304) goto done;
     if ((type & 0x100) == 0) goto done;
-    if (fn_80161C38() != 0) goto done;
+    if (isChallengeTaskActive() != 0) goto done;
     result = 1;
 done:
     return result;

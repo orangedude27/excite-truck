@@ -630,9 +630,9 @@ extern "C" void fn_801B885C(void *obj) {
 }
 extern "C" int fn_801B8874(void) {
     /* If a certain system state is active, run its handler and report handled; otherwise forward to slot 0x88 of lbl_8055E744. */
-    extern int fn_80161C38(void);
+    extern int isChallengeTaskActive(void);
     extern void fn_80161A70(void);
-    if (fn_80161C38() != 0) {
+    if (isChallengeTaskActive() != 0) {
         fn_80161A70();
         return 1;
     }
@@ -641,9 +641,9 @@ extern "C" int fn_801B8874(void) {
 #pragma cplusplus on
 /* If a specific state is active, run its handler; otherwise forward to the arena master vtable slot f12. */
 extern "C" void fn_801B88BC(void) {
-    extern int fn_80161C38(void);
+    extern int isChallengeTaskActive(void);
     extern void fn_80161B70(void);
-    if (fn_80161C38() != 0) {
+    if (isChallengeTaskActive() != 0) {
         fn_80161B70();
         return;
     }
