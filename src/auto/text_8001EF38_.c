@@ -527,7 +527,7 @@ void fn_8001F7E4(s32 counterId, s32 amount) {
             DebugPrint(kScoringLimiterMsg, amount, clampedAmount);
             amount = clampedAmount;
         }
-        *(s32 *)(sPendingAchievementsBlock + counterId * 4) += amount;
+        *(s32 *)(lbl_8035AF38 + counterId * 4) += amount;
     }
 #undef CanRecordAchievements
 #undef sCapExcitePoints
