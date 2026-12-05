@@ -26853,12 +26853,12 @@ extern "C" s32 fn_800A4BF4(s32 packed, u16 *outLength, s16 *inLength) {
  * the VFiPFPATH name matcher) stored in the two bytes at `bytes`. */
 extern "C" u32 fn_800A4C04(u8 *bytes) { return (bytes[1] << 8) | bytes[0]; }
 
-extern "C" void byteSwapPairs(void *arg0, s32 arg1) {
-    u8 *b = (u8 *)arg0;
-    u32 n = (u32)arg1;
+/* Swap adjacent byte pairs over numBytes bytes (a 16-bit endian conversion for VFiPFENT LFN entry fields). */ extern "C" void byteSwapPairs(void *buffer, s32 numBytes) {
+    u8 *b = (u8 *)buffer;
+    u32 n = (u32)numBytes;
     u32 i;
     for (i = 0; i < n; i += 2) {
-        u8 t = ((u8 *)arg0)[i];
+        u8 t = ((u8 *)buffer)[i];
         b[i] = b[i + 1];
         b[i + 1] = t;
     }
