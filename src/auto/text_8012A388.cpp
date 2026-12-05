@@ -99,7 +99,7 @@ extern "C" u8 lbl_8032ACA0[];
 extern "C" u8 lbl_8032ACD0[];
 extern "C" u8 lbl_8032ACB0[];
 namespace nw4r { namespace ef { class Effect; } }
-extern "C" nw4r::ef::Effect *lbl_8055E014;
+extern "C" nw4r::ef::Effect *gResTocManager;
 extern "C" void fn_80127CF4(s32, s32);
 extern "C" void *operatorNew(u32, void *);
 extern "C" void **fn_8012A13C(void *, void *, u32, u32);
@@ -2298,14 +2298,14 @@ extern "C" void fn_8012D8A8(s32 arg0) {
 
 // --- res: mounted resource sets and their on-disc "ETOC" tables -------------
 //
-// lbl_8055E014 is the external-TOC manager built by fn_8012DBD0 (0xA24 bytes):
+// gResTocManager is the external-TOC manager built by fn_8012DBD0 (0xA24 bytes):
 // a pool of 0x20 mount nodes at +0x8 and the list of mounted sets at +0xA18.
 // Every mounted set has a "<set>.toc" resource whose data is an ETOC block: a
 // ResTocHeader followed by entryCount ResTocEntry records (fn_8012A388 knows an
 // entry's fields).  The block is written little-endian, so its words are
 // byte-reversed in place the first time it is read in.
 
-#define RES_TOC_MANAGER ((ResTocManager *)lbl_8055E014)
+#define RES_TOC_MANAGER ((ResTocManager *)gResTocManager)
 #define RES_TOC_FOURCC 0x45544F43            // 'ETOC'
 #define RES_TOC_HEADER_SIZE 0x14             // ResTocHeader must be this size
 #define RES_TOC_ENTRY_SIZE 0x44              // one ETOC entry
@@ -2367,7 +2367,7 @@ extern "C" void reportGetBeforeWaitError(s32 resName) {
     u8 *nameEntry;
     u8 *entry;
 
-    if (lbl_8055E014 == 0) return;  // no external-TOC manager yet
+    if (gResTocManager == 0) return;  // no external-TOC manager yet
     mount = RES_TOC_MANAGER->mounts.head;
     matched = 0;
     goto mount_test;
@@ -2489,7 +2489,7 @@ extern "C" void fn_8012DBD0(void) {
             fn_80127CF4((s32)queue, (s32)lbl_8032ACD0);
             *(u8 *)((char *)queue + 0xA20) = 0;
         }
-        lbl_8055E014 = (nw4r::ef::Effect *)queue;
+        gResTocManager = (nw4r::ef::Effect *)queue;
     }
 }
 #pragma pop
@@ -2513,14 +2513,14 @@ extern "C" u8 lbl_8032ACB0[];
 namespace nw4r { namespace ef {
 // Effect: the game's effect object.  Its vtable is lbl_8032ACB0 (+0x8 the
 // deleting destructor __dt__Q34nw4r2ef6EffectFv, +0xC fn_8012F06C,
-// +0x18 fn_8012DCC0); the one instance, lbl_8055E014, is the 0xA24-byte
+// +0x18 fn_8012DCC0); the one instance, gResTocManager, is the 0xA24-byte
 // "AsyncSetQ" queue fn_8012DBD0 allocates and fn_8012DD00 deletes.
 class Effect {
 public:
     virtual ~Effect();
 };
 } }
-extern "C" nw4r::ef::Effect *lbl_8055E014;
+extern "C" nw4r::ef::Effect *gResTocManager;
 
 struct Unk8012DFCCNode {
     void *unk_0x0;
@@ -2537,10 +2537,10 @@ struct Unk8012DFCCList {
 extern "C" s32 fn_8012CAA0(s32, void * = 0);
 #pragma dont_inline on
 extern "C" void fn_8012DD00(void) {
-    /* Destroy the singleton AsyncSetQ/external-TOC manager instance (lbl_8055E014) if present. */
-    if (lbl_8055E014) {
-        delete lbl_8055E014;
-        lbl_8055E014 = 0;
+    /* Destroy the singleton AsyncSetQ/external-TOC manager instance (gResTocManager) if present. */
+    if (gResTocManager) {
+        delete gResTocManager;
+        gResTocManager = 0;
     }
 }
 
@@ -2578,7 +2578,7 @@ extern "C" void fn_8012DDA8(s32 resName) {
     ResTocManager *manager;
     ResTocMount *mount;
     if (findResourceSetByName(gResourceSetList, (const char *)resName) != 0) goto not_found;
-    manager = (ResTocManager *)lbl_8055E014;
+    manager = (ResTocManager *)gResTocManager;
     if (manager == 0) goto not_found;
     found = 0;
     mount = (ResTocMount *)readListSlot((s32 *)&manager->mounts);
@@ -2904,7 +2904,7 @@ extern "C" void releaseResourceSet(void *name) {
     WaitForNamedResource((s32)name);
     resource = (s32)findResourceSetByName(gResourceSetList, (const char *)name);
     if (resource != 0 && --*(s32 *)(resource + 0x9C) == 0) {
-        effect = (s32)lbl_8055E014;
+        effect = (s32)gResTocManager;
         if (effect != 0) {
             removed = 0;
             entry = readListSlot((s32 *)(effect + 0xA18));
@@ -3046,7 +3046,7 @@ extern "C" void WaitForNamedResource(s32 arg0) {
     s32 start;
     s32 current;
 
-    effect = lbl_8055E014;
+    effect = gResTocManager;
 
     if (effect == 0) return;
     entry = (void *)readListSlot((s32 *)((u8 *)effect + 0xA18));
@@ -3094,7 +3094,7 @@ extern "C" void fn_8012E96C(s32 arg0) {
     s32 sp8;
     s32 result;
     s32 arg = arg0;
-    nw4r::ef::Effect *entry = lbl_8055E014;
+    nw4r::ef::Effect *entry = gResTocManager;
     if (entry != 0) {
         result = ((s32 (*)(s32, s32 *, s32))findResourceEntry)(arg0, &sp8, 3);
         if (result == 0) {
