@@ -8,7 +8,7 @@
  * creates one from a texture name, fn_8022F2FC finds it by name,
  * fn_8022F364/fn_8022F77C add and remove list nodes, and drawOverlayQuad draws
  * one.  lbl_80497E3C holds the "current" settings a quad is copied in and
- * out of (fn_8022F418 / fn_8022F548).
+ * out of (setCurrentOverlayQuad / fn_8022F548).
  */
 
 /* Affine transform in the row-vector convention: three basis rows followed by
@@ -173,7 +173,7 @@ void fn_8022F364(void *quad) {
     }
 }
 
-void fn_8022F418(arg0)
+void setCurrentOverlayQuad(arg0)
 void *arg0;
 {
     /* Copies a 0xB4-byte configuration/state record from arg0 into the global buffer at lbl_80497E3C, including fixed fields, a string at +0x3C, and trailing float/byte values. */
@@ -226,7 +226,7 @@ void *arg0;
 
 /*
  * Copies a configuration/state record from the global lbl_80497E3C buffer into dst.
- * Mirrors fn_8022F418's field layout but reads from the global buffer (omits string copy and 0x30 write).
+ * Mirrors setCurrentOverlayQuad's field layout but reads from the global buffer (omits string copy and 0x30 write).
  */
 void fn_8022F548(void *dstArg) {
     struct Pair { unsigned int a; unsigned int b; };
@@ -358,7 +358,7 @@ void fn_8022F824(void *quad) {
     /* Release one background overlay quad: copy it to the current-quad buffer,
      * release its texture, unlink its tracker node from the list, and free the
      * quad. */
-    fn_8022F418();
+    setCurrentOverlayQuad();
     fn_802CAC54(*(int *)((char *)quad + 0x30));
     fn_8022F77C(quad);
     fn_80128668(quad);
