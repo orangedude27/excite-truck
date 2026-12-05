@@ -63,7 +63,7 @@ extern void fn_802E6B04(void);
   typedef struct { void **vtable; } Unk8012A570;
     extern void VoiceMixerDevice_Init();
   extern int RegisterMixerDevice(int);
-  extern float lbl_805632B0, lbl_805632B4, gVoiceMasterVolume;
+  extern float lbl_805632B0, fVolumeDefault, gVoiceMasterVolume;
 
   extern void *gVoiceMixer;
 #define gVoiceMixerInstance gVoiceMixer
@@ -166,7 +166,7 @@ int initVoiceMixer(void *mixer) {
     if (fn_80019B60() != 0) {
         gVoiceMasterVolume = lbl_805632B0;
     } else {
-        gVoiceMasterVolume = lbl_805632B4;
+        gVoiceMasterVolume = fVolumeDefault;
     }
     gVoiceMixer = mixer;
     workBuffer = operatorNewArray(kVoiceWorkBufferSize, lbl_8033C37C);
@@ -289,7 +289,7 @@ extern const char strCantGetSoundsVal[];
 DECL_SECTION(".sdata") extern const char strSamples[];
 DECL_SECTION(".sdata") extern const char strName[];
 DECL_SECTION(".sdata") extern const char lbl_8055B5B0[];
-extern float lbl_805632B4;
+extern float fVolumeDefault;
 extern void *getValueFile(const char *);
 extern void releaseValueFile(void *);
 extern void fn_802E58B8(int);
@@ -346,7 +346,7 @@ copy_check:
 copy_done:
                     ;
                 }
-                *((float *)(record + 0x20)) = entry->getValue(lbl_8055B5B0, lbl_805632B4);
+                *((float *)(record + 0x20)) = entry->getValue(lbl_8055B5B0, fVolumeDefault);
             }
             ++entryIndex;
         }
@@ -394,7 +394,7 @@ extern "C" void fn_8020AC2C(void *arg0) {
     now = KERNEL_GetTimeMs();
     lbl_8055EE00 = now - *slot;
     if (lbl_8055EE00 > 200U) lbl_8055EE00 = 200;
-    high = lbl_805632B4;
+    high = fVolumeDefault;
     low = lbl_805632B0;
     *slot = now;
     for (i = 0; i < 512; i++) {
@@ -426,7 +426,7 @@ extern "C" void fn_8020AC2C(void *arg0) {
                     if (high < x) x = high;
                     x = x > low ? x : low;
                     ((void (*)(void *, float))spuSetVoiceVolume)((*(void **)((char *)(p) + (0xc))), volume * x);
-                    spuSetVoicePan((*(void **)((char *)(p) + (0xc))), lbl_805632B4);
+                    spuSetVoicePan((*(void **)((char *)(p) + (0xc))), fVolumeDefault);
                 } else {
                     ((void (*)(void *, float))spuSetVoiceVolume)(handle, volume);
                     spuSetVoicePan((*(void **)((char *)(p) + (8))), (*(float *)((char *)(p) + (0x20))));
@@ -520,7 +520,7 @@ appended:                   ;
                     { float scale = lbl_805632C4, base = lbl_805632C0, n = (float)length;
                     *(float *)(obj + 0x48) = length;
                     *(unsigned int *)(obj + 0x4c) = (unsigned int)(lbl_805632BC * (base + scale * n)); }
-                    { float one, zero; zero = lbl_805632B0; one = lbl_805632B4;
+                    { float one, zero; zero = lbl_805632B0; one = fVolumeDefault;
                     *(float *)(obj + 0x20) = zero;
                     *(float *)(obj + 0x1c) = zero;
                     *(float *)(obj + 0x24) = one;
@@ -729,7 +729,7 @@ typedef struct VoiceSnd {
 #define MASTER_VOLUME gVoiceMasterVolume
 #define VOLUME_SCALE lbl_8055B590
 #define FLOAT_ZERO lbl_805632B0
-#define FLOAT_ONE lbl_805632B4
+#define FLOAT_ONE fVolumeDefault
 #define FLOAT_NEG_ONE lbl_805632B8
 
 #pragma push
@@ -1097,7 +1097,7 @@ extern void *operatorNewArray(unsigned int, void *);
 extern void *memset(void *, int, unsigned int);
 extern char lbl_8033C388[];
 extern char lbl_8033C37C[];
-extern float lbl_805632B0, lbl_805632B4, gVoiceMasterVolume;
+extern float lbl_805632B0, fVolumeDefault, gVoiceMasterVolume;
 extern void *gVoiceMixer;
 extern int lbl_8055EE0C;
 extern void *lbl_8055EE10;
