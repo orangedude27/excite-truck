@@ -26447,25 +26447,23 @@ s32 homebutton::HomeButton::getPaneNo(const char *name) {
 
 extern "C" f32 lbl_80560DCC;
 extern "C" void GXSetCullMode(s32);
-extern "C" void HomeButton_applyLayoutScale(void *homeButton, s32 on) {
-    /* HomeButton::applyLayoutScale(homeButton, on) -- stretch the home-button
-     * overlay or put it back at 1:1.  The scale comes from the two f32s the
-     * init info block (HomeButton+4) carries at +0x2C/+0x30 (1.36842, 1.0 in
-     * this game) when `on`, and from 1.0 (lbl_80560DCC) when it is off.  The
-     * main layout at +0x1E0 always takes it; the four player layouts at
-     * +0x1E4..+0x1F0 only when the info block's +0x20 field is zero.  Each
-     * layout's +0x10 is its root group, whose m_scale.x/.y sit at +0x44/+0x48.
-     * The choice is remembered in HomeButton+0x87 and in bit 0x20 of the byte
-     * at +0x250; culling is then switched off.  The volatile f32 stores are
-     * the compiler's spills of the two scale values, not game code. */
-    s32 signBits = -on; signBits |= on;
-    u32 scaled = (u32)signBits >> 31;
+extern "C" void HomeButton_applyLayoutScale(void *homeButton, s32 enable) {
+    /* HomeButton::applyLayoutScale -- stretch the home-button overlay or put it back
+     * at 1:1.  The scale is the pair of f32s the init info block (HomeButton+4) holds
+     * at +0x2C/+0x30 when enabling, and 1.0 (lbl_80560DCC) when disabling.  The main
+     * layout at +0x1E0 always takes it; the four player layouts at +0x1E4..+0x1F0
+     * only when the info block's +0x20 field is zero.  A layout's +0x10 is its root
+     * group, whose m_scale.x/.y sit at +0x44/+0x48.  The choice is remembered in
+     * HomeButton+0x87 and in bit 0x20 of the byte at +0x250; culling is then off.
+     * The volatile f32 stores are the compiler's spills of the scale values. */
+    s32 signWord = -enable; signWord |= enable;
+    u32 useScale = (u32)signWord >> 31;
     struct ByteFlags { unsigned char pad0 : 2; unsigned char layoutScaled : 1; unsigned char pad1 : 5; };
-    ((ByteFlags *)((u8 *)homeButton + 0x250))->layoutScaled = (unsigned char)scaled;
-    *(u8 *)((u8 *)homeButton + 0x87) = (u8)scaled;
+    ((ByteFlags *)((u8 *)homeButton + 0x250))->layoutScaled = (unsigned char)useScale;
+    *(u8 *)((u8 *)homeButton + 0x87) = (u8)useScale;
     volatile f32 spill[6];
     void *rootGroup;
-    if (scaled) {
+    if (useScale) {
         void *info = *(void **)((u8 *)homeButton + 4);
         f32 scaleX;
         f32 scaleY;
