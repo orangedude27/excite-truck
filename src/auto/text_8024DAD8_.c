@@ -2425,7 +2425,7 @@ static inline void boundedStrCopy(char *src, s32 count, char *dst) {
  * name[0x20], store `arg2`/`arg3` flags, set name2 from `arg1`'s path component
  * (or empty when `arg3` is 0), bump the table's generation at +0x14 if stale,
  * and record the current value (+0x18) at +0x44. */
-void fn_80252320(void *arg0, u8 *arg1, signed char arg2, int arg3) {
+void addChassisRecord(void *arg0, u8 *arg1, signed char arg2, int arg3) {
     struct Entry {
         char name[0x20];
         signed char flag20;
@@ -2512,7 +2512,7 @@ char *fn_80252494(void *table, s32 recordIndex) {
 }
 
 /* Returns the u8 flag at +0x41 of the indexed 0x48-byte chassis record in the
-   ChassisList's array (set by fn_80252320; selects the record's name source). */
+   ChassisList's array (set by addChassisRecord; selects the record's name source). */
 u8 fn_802524A8(void *list, s32 chassisIndex) {
     s32 offset = chassisIndex * 0x48;
     s32 *records = *(s32 **)((char *)list + 4);
