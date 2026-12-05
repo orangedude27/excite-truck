@@ -917,7 +917,7 @@ extern char lbl_80349F84[];
 extern char lbl_80349F98[];
 extern int sEmptyName;
 extern void *sAnimViewerAnims[];
-void fn_802ADBB4(void) {
+void drawAnimViewerOverlay(void) {
     /* Renders a debug overlay for the current animation entry: updates the time offset while
        active, draws index/name and elapsed time, and evaluates the selected animation. */
     int currentTime = KERNEL_GetTimeMs();
