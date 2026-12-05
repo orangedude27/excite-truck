@@ -646,7 +646,7 @@ void fn_800060E0(u8 isMode2, u8 isMode1) {
 /* Per-player car-impaired check: if the player's value is inside the session's
  * [0, window) range, query the arena master and stamp the player's status,
  * showing "Your car is impaired."; otherwise drive the overlay's v7 method. */
-extern "C" void fn_80006110(void *playerData) {
+extern "C" void updateCarImpairedStatus(void *playerData) {
     class VTable {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
