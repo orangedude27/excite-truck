@@ -1103,6 +1103,9 @@ static void btm_initiate_inquiry(tBTM_INQUIRY_VAR_ST *p_inq)
 	}
 }
 
+// Parses an HCI "Inquiry Result" event payload: for each response, filters it,
+// updates/creates its entry in the inquiry database, and reports new results through
+// the results/change callbacks (cancelling the inquiry once max_resps is reached).
 void btm_process_inq_results(UINT8 *p, BOOLEAN with_rssi)
 {
 	UINT8 num_resp;
