@@ -750,7 +750,7 @@ void BTM_SetInquiryFilterCallback(tBTM_FILTER_CB *p_callback)
 	btm_cb.p_inq_filter_cb = p_callback;
 }
 
-void btm_inq_db_reset(void)
+/* Reset inquiry state: stop timers, cancel any active inquiry/remote-name/filter operation with its completion callback, clear the inquiry database and result filter, and restore default discoverable/connectable/scan settings. */ void btm_inq_db_reset(void)
 {
 	tBTM_REMOTE_DEV_NAME rem_name;
 	tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
