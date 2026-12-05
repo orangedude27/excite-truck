@@ -6885,7 +6885,7 @@ extern "C" s32 fn_800AE620(s32 fileInfo, s32 sector, s32 modeFlag, s32 outSector
     }
 }
 
-extern "C" s32 fn_800AE664(void *arg0, u32 arg1, u32 arg2, s32 *clusterOffset, s32 *bytesRemaining) {
+extern "C" s32 VFiPFFAT_LocateReadSpan(void *arg0, u32 arg1, u32 arg2, s32 *clusterOffset, s32 *bytesRemaining) {
     /* Compute the cluster index and remaining bytes for a file offset (arg1), resolving the cluster if needed and extending the chain when the requested size exceeds the current span. */
     void *volume = *(void **)((u8 *)arg0 + 0x34);
     s32 offset = *clusterOffset;
@@ -8209,7 +8209,7 @@ extern "C" s32 VFiPFFILE_ReadWholeSectors(void *cursor, s32 dest, u32 length, u3
     *bytesReadOut = 0;
     volume = cursor == 0 ? 0 : *(u8 **)(*(u8 **)((u8 *)cursor + 8) + 0x268);
     clusterCount = 0;
-    status = fn_800AE664(*(u8 **)((u8 *)cursor + 8) + 4, *(u32 *)((u8 *)cursor + 0x24), length, (s32 *)((volatile u8 *)cursor + 0x20), &clusterCount);
+    status = VFiPFFAT_LocateReadSpan(*(u8 **)((u8 *)cursor + 8) + 4, *(u32 *)((u8 *)cursor + 0x24), length, (s32 *)((volatile u8 *)cursor + 0x20), &clusterCount);
     if (status != 0)
         return status;
     cluster = *(s32 *)((u8 *)cursor + 0x20);
