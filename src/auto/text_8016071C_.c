@@ -78,7 +78,7 @@ void releaseGradeHandler(void) {
 }
 
 extern void **__AXFXGetLfoSinTable_801769CC(void);
-extern void *fn_8001285C(void *);
+extern void *getContestSlotEntry(void *);
 extern void *getDifficultySettingString(const char *);
 extern void *getValueFile(const char *);
 extern void releaseValueFile(void *);
@@ -138,7 +138,7 @@ extern "C" void initGradeSchedule(void) {
     valueFileName = strings + 0x10;   /* "grades.val" */
     succeeded = 0;
     key = (const char *)&gradesKey;   /* "grades" */
-    paramTable = (ContestParams *)*((void **)((char *)fn_8001285C(*__AXFXGetLfoSinTable_801769CC()) + 0x20));
+    paramTable = (ContestParams *)*((void **)((char *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20));
     scheduleName = getDifficultySettingString(strings + 0x1C);   /* the "grade_table" setting's value */
     schedule = paramTable->findElement(scheduleName);
     if (((unsigned int)(-schedule | schedule) >> 31) != 0) {

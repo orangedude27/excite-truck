@@ -1966,7 +1966,7 @@ extern void *destroyGrowcoinArray(void *, s32);
 extern void *fn_8014E4BC(void *);
 extern void *destroyRaceEntry(void *, s32);
 extern void **__AXFXGetLfoSinTable_801769CC(void);
-extern void *fn_8001285C(void *);
+extern void *getContestSlotEntry(void *);
 extern void fn_8002F53C(void *, ...);
 extern f32 getDifficultySettingFloat(void *);
 extern void *fn_80207848(void *, s32);
@@ -2022,7 +2022,7 @@ extern "C" void *createBetamaster(void) {
         *(s32 *)(obj + 0x3C0) = vectorSize;
         *(s32 *)(obj + 0x3BC) = 0;
         ((void (*)(void *, void *, void *, s32, s32, s32, void *))fn_8002F53C)(obj + 0x454, initFn, cleanupFn, 0x240, 2, vectorSize, obj + 0x338);
-        LfoObj *lfo = *(LfoObj **)((u8 *)fn_8001285C(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
+        LfoObj *lfo = *(LfoObj **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
         f64 value = lfo->eval((void *)(strings + 0x344), lbl_805616CC);
         *(f32 *)(obj + 0x8DC) = value;
         *(f32 *)(obj + 0x8E0) = (f32)value;
@@ -2424,7 +2424,7 @@ extern "C" f32 getDifficultyValue(s32 stageIndex, s32 difficultyType) {
     f32 rate;
 
     WaitForNamedResource(lbl_8032D358 + 0x5A4);
-    file = fn_8001285C((void *)stageIndex);
+    file = getContestSlotEntry((void *)stageIndex);
     fileText = fn_80012820(*(s32 *)((u8 *)file + 4));
     entryName = getDifficultyProperty(lbl_8032D358 + 0x5B8, difficultyType, stageIndex);
     register u8 *strings = lbl_8032D358;
@@ -4754,7 +4754,7 @@ extern "C" void fn_80154754(u8 *self) {
     c.base[0x8F0] = c.zero;
     *(f32 *)(c.base + 0x8DC) = *(f32 *)(c.base + 0x8E0);
     {
-        VLfo10_80154754 *lfo = *(VLfo10_80154754 **)((u8 *)fn_8001285C(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
+        VLfo10_80154754 *lfo = *(VLfo10_80154754 **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
         *(f32 *)(c.base + 0x10) = lfo->eval(lbl_8032E05C, -1.0f);
     }
     {
@@ -4868,7 +4868,7 @@ void fn_80154D30(char *p) {
         *(s32 *)(entry+0x9e8)=!iscar;
         *(s32 *)(entry+0xa98)=RegisterTextureByName(strings+0xd5c,0);
         *(s32 *)(entry+0xa9c)=RegisterTextureByName(strings+0xd68,0);
-        name=fn_80012820(*(s32 *)((char *)fn_8001285C(*__AXFXGetLfoSinTable_801769CC())+4))+8;
+        name=fn_80012820(*(s32 *)((char *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC())+4))+8;
         found=0;
         ((s32 (*)(char *,s32,char *,...))boundedSprintf)(path,0x40,(char *)strings+0xd78);
         LoadIntOptionValue((char *)fn_8000DA10()+12,path,&found);
@@ -5630,7 +5630,7 @@ extern "C" void fn_8014FC8C(s32 arg0) {
         }
     }
     fn_8013A198(&sp10p, -1);
-    G.manager = fn_80131810((const char *)((LfoObj *)(*(void **)((u8 *)fn_8001285C(*__AXFXGetLfoSinTable_801769CC()) + 0x20)))->lookup(G.strings + 0xAFC, G.strings + 0xB0C));
+    G.manager = fn_80131810((const char *)((LfoObj *)(*(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20)))->lookup(G.strings + 0xAFC, G.strings + 0xB0C));
     if (G.manager != 0) {
         G.idx = 0;
         while ((G.e = ((Manager *)G.manager)->get(G.idx)) != 0) {
@@ -5650,7 +5650,7 @@ extern "C" void fn_8014FC8C(s32 arg0) {
         }
         releaseValueFile(G.manager);
     } else {
-        void *lfo = *(void **)((u8 *)fn_8001285C(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
+        void *lfo = *(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
         G.idx = 0;
         while ((G.e = ((LfoObj *)lfo)->get(G.idx)) != 0) {
             if (((Entry *)G.e)->has(&lbl_80559F88) != 0) {

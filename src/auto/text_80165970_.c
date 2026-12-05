@@ -64,7 +64,7 @@ public:
 #pragma pop
 extern float fn_801660C0(void);
 extern int *__AXFXGetLfoSinTable_801769CC(void);
-extern void *fn_8001285C(int);
+extern void *getContestSlotEntry(int);
 extern void fn_80165FAC(void);
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
@@ -562,7 +562,7 @@ void fn_801663C8(int count, const void *records, const void *config)
   int notDefault;
   lbl_8055E324 = fn_801659D0((int) config);
   fn_80165FAC();
-  obj = *((void **) (((char *) fn_8001285C(*__AXFXGetLfoSinTable_801769CC())) + 0x20));
+  obj = *((void **) (((char *) getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC())) + 0x20));
   value = (*((float (***)(void *, char *, float)) obj))[10](obj, strings + 0x270, *((float *) (((char *) (&lbl_8042FE38)) + 0xC)));
   *((float *) (((char *) (&lbl_8042FE38)) + 0xC)) = value;
   Abend_Log(strings + 0x280, *((float *) (((char *) (&lbl_8042FE38)) + 8)), (float) ((double) value), *((float *) (((char *) (&lbl_8042FE38)) + 4)), *((float *) (&lbl_8042FE38)));

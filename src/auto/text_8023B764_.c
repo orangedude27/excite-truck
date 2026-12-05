@@ -345,7 +345,7 @@ void fn_8023BEA8(void) {
     fn_8023BE38((int)lbl_80341340, 1);
 }
 #pragma scheduling reset
-extern void *fn_8001285C(void);
+extern void *getContestSlotEntry(void);
 extern void *fn_80012820(s32);
 extern s32 *fn_80012870(s32, s32);
 extern void fn_8023BE38(int, int);
@@ -365,7 +365,7 @@ void fn_8023BEC4(s32 targetId, s32 param) {
     s32 foundIndex;
     s32 index;
 
-    contextId = *(s32 *)((u8 *)fn_8001285C() + 4);
+    contextId = *(s32 *)((u8 *)getContestSlotEntry() + 4);
     foundIndex = -1;
     index = *(s32 *)((u8 *)fn_80012820(contextId) + 0x70);
     goto check;

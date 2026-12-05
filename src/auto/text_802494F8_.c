@@ -407,7 +407,7 @@ extern s32 lbl_8055BF14;
 #pragma scheduling invalid_target
 #pragma processor 750
 s32 fn_8024A4CC(s32 *arg0, s32 *arg1, s32 *arg2) {
-    extern void *fn_8001285C(s32);
+    extern void *getContestSlotEntry(s32);
     struct Buffer {
         void *data;
         s32 count;
@@ -460,7 +460,7 @@ found_entry:
     }
 
     if (((s32 (*)(s32 *, s32 **))fn_8024B070)(&key, (s32 **)&buffer.data)) {
-        *arg0 = *(s32 *)((u8 *)fn_8001285C(key) + 4);
+        *arg0 = *(s32 *)((u8 *)getContestSlotEntry(key) + 4);
         *arg1 = -1;
         index = count;
         count = *(s32 *)((u8 *)fn_80012820(*arg0) + 0x70);
@@ -810,7 +810,7 @@ u8 fn_8024B070(s32 *arg0, s32 **arg1) {
     }
     return lbl_8055F298;
 }
-extern void *fn_8001285C(s32);
+extern void *getContestSlotEntry(s32);
 extern int strlen(const char *);
 extern int strncmp(const char *, const char *, unsigned int);
 extern s32 lbl_8055BFC0;
@@ -840,7 +840,7 @@ s32 fn_8024B178(s32 arg0) {
     char *buffer;
     char *suffix;
 
-    manager = ((void *(*)(s32))fn_8001285C)(arg0);
+    manager = ((void *(*)(s32))getContestSlotEntry)(arg0);
     object = *(void **)((char *)manager + 0x20);
     result = ((Obj *)object)->get((const char *)&lbl_8055BFC0);
     prefix = (char *)&lbl_8055BFC8;

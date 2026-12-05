@@ -401,7 +401,7 @@ void fn_80005B70(void) {
     };
     extern s32 fn_80019B54(void);
     extern s32 *__AXFXGetLfoSinTable_801769CC(void);
-    extern void *fn_8001285C(s32);
+    extern void *getContestSlotEntry(s32);
     extern void drawUiLabel(const char *, s32);
     extern f32 lbl_80560120;
     char message[0x20];
@@ -409,7 +409,7 @@ void fn_80005B70(void) {
     void *object;
     u8 *base = lbl_802FB0C8;
     if (fn_80019B54() != 0) {
-        object = *(void **)((u8 *)fn_8001285C(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
+        object = *(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
         targetTime = ((LfoValue *)object)->getValue((char *)base + 0x24);
         currentTime = *(f32 *)((u8 *)lbl_8055D350 + 0x10);
         if (currentTime > targetTime) {

@@ -371,7 +371,7 @@ extern int fn_801E2CCC(int, void *, void *);
 extern void fn_80279B28();
 extern void fn_80279CD8(void *);
 extern void Abend_Panic(void *, ...);
-extern void *fn_8001285C(int);
+extern void *getContestSlotEntry(int);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -432,7 +432,7 @@ void fn_8018C5A0(char *arg0, char *arg1)
   }
   if ((*((int *) (((char *) arg0) + 0x1F0))) == 0x50)
   {
-    void *o = *((void **) (((char *) fn_8001285C(*((int *) __AXFXGetLfoSinTable_801769CC()))) + 0x20));
+    void *o = *((void **) (((char *) getContestSlotEntry(*((int *) __AXFXGetLfoSinTable_801769CC()))) + 0x20));
     float (*fp)(void *, void *, float) = *((float (**)(void *, void *, float)) ((*((char **) o)) + 0x28));
     float t = fp(o, base + 0x680, lbl_80561F88);
     *((float *) (((char *) arg0) + 0x5F4)) = (*((float *) (((char *) arg0) + 0x5F4))) * t;

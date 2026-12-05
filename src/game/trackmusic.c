@@ -65,7 +65,7 @@ extern long __AXFXGetLfoSinTable_801769CC();
 extern long lbl_8055B674;
 extern char lbl_8033C970[];
 extern char lbl_8033C980[];
-extern void *fn_8001285C(long);
+extern void *getContestSlotEntry(long);
 extern void Abend_Log(const char *, ...);
 extern void fn_802EC1D8(void);
 extern float lbl_80563400;
@@ -422,7 +422,7 @@ int fn_8020FC6C(void) {
     int currentSong;
     void *scene;
     struct Dummy_802113D8 *sceneResource;
-    scene = fn_8001285C(*(long *)SCENE_IDX_PTR());
+    scene = getContestSlotEntry(*(long *)SCENE_IDX_PTR());
     sceneResource = *(struct Dummy_802113D8 **)((char *)scene + 0x20);
     eventName = sceneResource->f6(&EVENT_NAME_OUT, NO_EVENT);
     songIndex = ((int (*)(void))fn_8020FC6C)();
@@ -602,7 +602,7 @@ extern signed char lbl_8055EEEC, lbl_8055EEED;
     fn_802EC12C();
     request = SELECTION;
     if (request == -2) {
-        audioContainer = fn_8001285C(*(long *)__AXFXGetLfoSinTable_801769CC());
+        audioContainer = getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC());
         resourceObj = *(struct Dummy_802113D8 **)((char *)audioContainer + 0x20);
         fn_8020FDE4(0, (const char *)&BLANK_NAME,
                     (char *)resourceObj->f6(&EVENT_NAME_OUT, NO_EVENT));
@@ -610,7 +610,7 @@ extern signed char lbl_8055EEEC, lbl_8055EEED;
             TrackMusic_clearContext(0, fn_8000DA10());
         }
     } else if (request == -1) {
-        audioContainer = fn_8001285C(*(long *)__AXFXGetLfoSinTable_801769CC());
+        audioContainer = getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC());
         resourceObj = *(struct Dummy_802113D8 **)((char *)audioContainer + 0x20);
         fn_8020FDE4(1, (const char *)&BLANK_NAME,
                     (char *)resourceObj->f6(&EVENT_NAME_OUT, NO_EVENT));
@@ -619,7 +619,7 @@ extern signed char lbl_8055EEEC, lbl_8055EEED;
         }
     } else {
         songIndex = request + PAGE * SONGS_PER_PAGE;
-        audioContainer = fn_8001285C(*(long *)__AXFXGetLfoSinTable_801769CC());
+        audioContainer = getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC());
         resourceObj = *(struct Dummy_802113D8 **)((char *)audioContainer + 0x20);
         fn_8020FDE4(2, (const char *)gTrackMusicPathList.m_entries[songIndex],
                     (char *)resourceObj->f6(&EVENT_NAME_OUT, NO_EVENT));
@@ -920,7 +920,7 @@ void trackMusicUpdate(unsigned char mute) {
         if (fn_802EC124() == -1 && holdSongChange == 0) {
             fn_802EC11C(gTrackMusicCurrentSong);
             fn_802EC138();
-            resource = *(struct Dummy_802113D8 **)((char *)fn_8001285C(*(long *)__AXFXGetLfoSinTable_801769CC()) + 0x20);
+            resource = *(struct Dummy_802113D8 **)((char *)getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC()) + 0x20);
             resource->f6(&lbl_8055B674, lbl_8033C970);
             if (*(long *)findTrackMusicEntry() == 1 && lbl_8055EEBC > 0) {
                 gTrackMusicCurrentSong = getNextTrackMusicIndex();
@@ -1121,7 +1121,7 @@ void fn_802112AC(void) {
         trackMusicSelection = SEL_OFF;
         if (trackMusicSongCount > 0) {
             fn_8020FCC4();
-            container = fn_8001285C(*(long *)__AXFXGetLfoSinTable_801769CC());
+            container = getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC());
             resource = *(struct Dummy_802113D8 **)((char *)container + 0x20);
             resource->f6(&EVENT_NAME_OUT, NO_EVENT);
             entryType = *(long *)findTrackMusicEntry();
@@ -1165,7 +1165,7 @@ extern void __AXDSPInitCallback_801769E0(void);
 extern void fn_80206444(void);
 extern void fn_80209190(long, float);
 extern long __AXFXGetLfoSinTable_801769CC(void);
-extern void *fn_8001285C(long);
+extern void *getContestSlotEntry(long);
 extern void *findTrackMusicEntry();
 extern char lbl_8033C970[];
 extern long lbl_8055B65C;
@@ -1207,7 +1207,7 @@ void fn_802113D8(void) {
     trackMusicPrevSong = trackMusicCurrentSong;
     sResetOnStop = zero;
     sResetOnRandom = zero;
-    audioContainer = fn_8001285C(*(long *)__AXFXGetLfoSinTable_801769CC());
+    audioContainer = getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC());
     resourceObj = *(struct Dummy_802113D8 **)((char *)audioContainer + 0x20);
     resourceObj->f6(&EVENT_NAME_OUT, NO_EVENT);
     entryType = *(long *)findTrackMusicEntry();

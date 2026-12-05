@@ -448,7 +448,7 @@ void fn_8000A868(void) {
 void loadTrackResources(void* track)
 {
     extern void fn_802E3D00(void);
-    extern void* fn_8001285C(void*);
+    extern void* getContestSlotEntry(void*);
     extern void PostProgressMessage(void*, s32, s32, f32);
     extern void fn_800125C4(void);
     extern void fn_80206484(void*);
@@ -468,7 +468,7 @@ void loadTrackResources(void* track)
 
     fn_802E3D00();
     ((void (*)(void*, s32, void*, ...))boundedSprintf)(base + 0x18, 0x40, &lbl_80558A34, track);
-    resource = fn_8001285C(*(void**)((u8*)track + 0x3E4));
+    resource = getContestSlotEntry(*(void**)((u8*)track + 0x3E4));
     lbl_8055D3B8 = (u32)resource;
     manager = *(void**)((u8*)resource + 0x20);
 #pragma cplusplus on

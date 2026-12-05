@@ -139,7 +139,7 @@ extern u8 lbl_80345B40[];
 
 extern "C" void *fn_80016464(int);
 extern "C" void *fn_80016510(int);
-extern "C" void *fn_8001285C(void);
+extern "C" void *getContestSlotEntry(void);
 extern void *lbl_8055F3E4;
 extern u8 lbl_8055F3E8;
 extern "C" void *fn_80016544(void *);
@@ -192,7 +192,7 @@ void fn_8026003C(void) {
         found = mgr->selectedItem();
     }
     #pragma pop
-    obj = fn_8001285C();
+    obj = getContestSlotEntry();
     queryId = *(s32 *)((char *)obj + 4);
     parameter = *(s32 *)(lbl_8055F420 + 0x10);
     if (chooseChallengeVehicle((s32)&localC, (s32)&local8, queryId, parameter) == 0) return;

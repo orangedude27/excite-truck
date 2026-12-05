@@ -226,7 +226,7 @@ extern int __AXGetStackHead(int);
 extern int getEventDisplayName(int);
 extern int fn_8000DA10(void);
 extern char *fn_80012820(int);
-extern void *fn_8001285C(int);
+extern void *getContestSlotEntry(int);
 extern char *fn_80016510(int);
 extern void *fn_8001BB58(int, int, int, int);
 extern void fn_8001BBBC(EntryRef_8025C204 *, int);
@@ -424,7 +424,7 @@ void fn_8025C204(int arg0, int arg1) {
         }
         fn_80130980(recs[i].time, 0x14, 3, bestTime);
     }
-    trackEntry = fn_8001285C(arg0);
+    trackEntry = getContestSlotEntry(arg0);
     if (((int (*)(void *, char *))(*(void ***)*(void **)((char *)trackEntry + 0x20))[3])(*(void **)((char *)trackEntry + 0x20), lbl_8055C3A8) != 0) {
         trackName = (char *)getEventDisplayName(((int (*)(void *, char *))(*(void ***)*(void **)((char *)trackEntry + 0x20))[5])(*(void **)((char *)trackEntry + 0x20), lbl_8055C3A8));
     } else {
@@ -432,7 +432,7 @@ void fn_8025C204(int arg0, int arg1) {
     }
     subName = ((char *(*)(void *, char *))(*(void ***)*(void **)((char *)trackEntry + 0x20))[5])(*(void **)((char *)trackEntry + 0x20), base + 0x3C);
     boundedSprintf(title, 0x3E8, lbl_8055C3B0, trackName, subName + 1);
-    isNotSpecial = (*(int *)((char *)fn_8001285C(arg0) + 8) != 0x180302);
+    isNotSpecial = (*(int *)((char *)getContestSlotEntry(arg0) + 8) != 0x180302);
     s = getLocalizedText(base + 0x4C);
     if (isNotSpecial) {
         s = getLocalizedText(base + 0x5C);

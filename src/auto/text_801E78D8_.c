@@ -158,7 +158,7 @@ void fn_801E7984(long arg0) {
     fn_801EA394(); fn_801FFB6C(); fn_8000A868(); fn_801B826C(arg0);
     fn_80136764(); fn_8013477C(arg0); fn_801F9E04(arg0); fn_80265D8C(arg0);
     fn_8001255C(strings + 0x34, lbl_80562DA0); fn_801DCE0C(0);
-    fn_801FC8DC(arg0); fn_8001285C(*(long *)(arg0 + 0x3e4)); fn_80139F5C(); PumpSystemTasks();
+    fn_801FC8DC(arg0); getContestSlotEntry(*(long *)(arg0 + 0x3e4)); fn_80139F5C(); PumpSystemTasks();
     fn_801FA298(arg0); fn_801E96D8(arg0); fn_801EC11C(); fn_801E9564(arg0);
     PumpSystemTasks(); fn_80287800(arg0); PumpSystemTasks(); fn_80176614(); PumpSystemTasks();
     fn_8027AA50(); fn_801FA9AC(); PumpSystemTasks(); fn_801EEE38(); fn_802C6C30(); PumpSystemTasks();
@@ -1458,7 +1458,7 @@ void fn_801E96D8(long arg0) {
     void *temp;
     void *r31base;
     char *sbase;
-    temp = (void *)fn_8001285C(*(long *)(arg0 + 0x3E4));
+    temp = (void *)getContestSlotEntry(*(long *)(arg0 + 0x3E4));
     sbase = lbl_80339BA0;
     if ((((long (*)(void *, void *, long))(*(void ***)(*(void **)((char *)temp + 0x20)))[6])((*(void **)((char *)temp + 0x20)), sbase + 0x1DC, 0)) != 0) {
         temp_r3_3 = getValueFile();

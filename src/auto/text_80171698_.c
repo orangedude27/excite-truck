@@ -11,7 +11,7 @@ extern void __dt__Q210JASDrumSet5TPercFv(void *, int);
 extern char lbl_80330ED8[];
 void *fn_80171698(void) {
 #pragma scheduling invalid_target
-    extern void *operatorNew(int, void *);
+    extern void *fn_801284F8(int, void *);
     extern void fn_801414A4(void *);
     extern void fn_801777CC(void *);
     extern char lbl_80330EC8[];
@@ -34,22 +34,23 @@ void *fn_80171698(void) {
     s32 check;
     s32 hi;
 
-    obj = (volatile struct Object *)operatorNew(0xA1C, lbl_80330EC8);
+    obj = (volatile struct Object *)fn_801284F8(0xA1C, lbl_80330EC8);
     if (obj != 0) {
         obj->vtable = lbl_80330ED8;
         obj->vtable2 = lbl_80330ED8 + 0x10;
         obj->base = (char *)obj + 0x14;
 
-        start = (u32)obj + 0x3C;
         end = (u32)obj + 0xA14;
+        start = (u32)obj + 0x3C;
         valid = start < end;
 
         obj->count = 0x40;
         obj->zero = 0;
         if (valid) {
-            diff = (s32)(end - start);
-            n = (diff + 0x27) / 40;
-            m = n + 1;
+            s32 temp;
+            hi = ((diff = (s32)(end - start)) + 0x27); n = hi / 40;
+            temp = n + 1;
+            m = temp;
             if (m > 8) {
                 check = 0;
                 if (start <= end) {
@@ -61,9 +62,9 @@ void *fn_80171698(void) {
                         check = flag;
                 }
                 if (check != 0) {
-                    hi = n & (s32)0x80000000;
+                    n = n & (s32)0x80000000;
                     flag = 1;
-                    if (hi == 0 && hi != (m & (s32)0x80000000))
+                    if (n == 0 && n != (m & (s32)0x80000000))
                         flag = 0;
                     if (flag != 0)
                         fn_801414A4((char *)obj + 0xA14);
@@ -213,7 +214,7 @@ void fn_80171A4C(void *triggerMaster) {
 #pragma push
 #pragma cplusplus on
 extern "C" s32 *__AXFXGetLfoSinTable_801769CC(void);
-extern "C" void *fn_8001285C(s32);
+extern "C" void *getContestSlotEntry(s32);
 extern "C" void *readNumberedIntPairs(void);
 extern "C" s32 fn_801D4888(void);
 extern "C" void fn_801E9DC4(void *);
@@ -289,7 +290,7 @@ extern "C" void fn_80171A80(void *arg0) {
     int n;
     f32 *o;
     f32 d1, d2;
-    Mgr *mgr = *(Mgr **)((char *)fn_8001285C(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
+    Mgr *mgr = *(Mgr **)((char *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
     int i = 0;
     f32 y = lbl_80561A34;
     Node *node;

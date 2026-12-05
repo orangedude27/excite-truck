@@ -546,7 +546,7 @@ void fn_801CBD04(void *arg0) {
             if (--n_ <= 0) { d_[-1] = 0; break; }      \
         }                                              \
     } while (0)
-extern void *fn_8001285C(s32);
+extern void *getContestSlotEntry(s32);
 extern char *getLocalizedText(char *);
 extern void formatTenthsTime(void *, s32, f32);
 extern void formatGroupedInt(void *, s32, s32);
@@ -588,7 +588,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
         return;
     }
     fn_8001BE94(sp8, fn_8000DA10(), 0x20507, key[0], key[1]);
-    isX = *(s32 *)((u8 *)fn_8001285C(key[0]) + 8) == 0x180302;
+    isX = *(s32 *)((u8 *)getContestSlotEntry(key[0]) + 8) == 0x180302;
     s2 = isX ? getLocalizedText(strings + 0x108) : getLocalizedText(strings + 0x120);
     s1 = isX ? getLocalizedText(strings + 0xC4) : getLocalizedText(strings + 0xE0);
     if (isX) {

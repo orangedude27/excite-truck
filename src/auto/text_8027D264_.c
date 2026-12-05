@@ -3,7 +3,7 @@
 
 extern void *lbl_8055C790;
 extern void fn_8001D9B4(void *);
-extern void *fn_8001285C(int);
+extern void *getContestSlotEntry(int);
 extern void fn_80007FF0(int);
 extern char lbl_80347DE8[];
 extern int getEventNameById(int);
@@ -250,7 +250,7 @@ int fn_8027D6BC(int object, int deleteFlag) {
 
 #pragma cplusplus on
 extern "C" void fn_8027D6FC(void *__restrict arg0) {
-#define getEntry fn_8001285C
+#define getEntry getContestSlotEntry
 #define getRecord fn_80012820
 #define localize getEventDisplayName
 #define kTrackFlagKey lbl_8055C77C
@@ -296,7 +296,7 @@ extern "C" void fn_8027D77C(void *__restrict arg0) {
     /* Look up the 0x28-byte state-table entry for the id carried in arg0, then
      * call the virtual handler stored at entry+0x20 with the "name" key. */
     int id = ((struct InArgs *)arg0)->id;
-    void *entry = fn_8001285C(id);
+    void *entry = getContestSlotEntry(id);
     void *handler = *(void **)((char *)entry + 0x20);
     ((Obj *)handler)->v3((int)&lbl_8055C784);
 }
@@ -305,13 +305,13 @@ extern "C" void fn_8027D7B8(const void *selection) {
     /* UI callback: read the contest id from selection+0xC, look up its 0x28-byte
      * contest entry, and pass the entry's event id (entry+8) to the event-name lookup. */
     int contestId = *(const int *)((const char *)selection + 0xC);
-    getEventNameById(*(int *)((char *)fn_8001285C(contestId) + 8));
+    getEventNameById(*(int *)((char *)getContestSlotEntry(contestId) + 8));
 }
 
 #pragma push
 #pragma processor 750
 extern "C" void fn_8027D7E4(const void *arg0) {
-    #define GetStateEntry fn_8001285C
+    #define GetStateEntry getContestSlotEntry
     #define LookupEventTypeName fn_80007FF0
     /* Validate the event-type id stored at +8 of the per-slot state entry
      * selected by the id at arg0+0xC, by asking for its display name (logs if
@@ -335,7 +335,7 @@ extern "C" void fn_8027D810(void *__restrict arg0) {
      * call the virtual handler stored at entry+0x20 with the "friendly_name"
      * string key (lbl_80347DE8). */
     int id = ((struct InArgs *)arg0)->id;
-    void *entry = fn_8001285C(id);
+    void *entry = getContestSlotEntry(id);
     void *handler = *(void **)((char *)entry + 0x20);
     ((Obj *)handler)->v3((int)lbl_80347DE8);
 }
@@ -816,7 +816,7 @@ void fn_8027E024(int arg0, int arg1, int arg2) {
     int key = arg1;
     void *result;
 
-    result = fn_8001285C(arg1);
+    result = getContestSlotEntry(arg1);
     args.list = *(int *)((char *)result + 4);
     args.found = -1;
     index = *(int *)((char *)((void *(*)(int))fn_80012820)(args.list) + 0x70);
@@ -916,7 +916,7 @@ int __repair_phase_bab1;
   while (fn_802840FC(&key, list, frame) != 0)
   {
     memset(frame, 0, 0x14);
-    if (((int (*)(int *, int *, int, int)) resolveDefaultVehicle)(&sp10, &spC, *((int *) (((char *) fn_8001285C(key)) + 4)), arg1) != 0)
+    if (((int (*)(int *, int *, int, int)) resolveDefaultVehicle)(&sp10, &spC, *((int *) (((char *) getContestSlotEntry(key)) + 4)), arg1) != 0)
     {
     int idx16;
       idx14 = -1;

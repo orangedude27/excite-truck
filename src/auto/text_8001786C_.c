@@ -585,7 +585,7 @@ s32 fn_800183C0(void *entry) {
     return best;
 }
 #pragma pop
-extern void *fn_8001285C(s32);
+extern void *getContestSlotEntry(s32);
 #pragma use_lmw_stmw off
 /* Build a reversed copy of a driver/vehicle pairing list: clear the destination,
  * then copy up to `count` pairs from the end of the source list towards its front
@@ -597,7 +597,7 @@ extern void *fn_8001285C(s32);
   s32 i;
   s32 srcDriverCount;
   s32 listSize;
-  count = fn_800183C0(fn_8001285C(slotIndex));
+  count = fn_800183C0(getContestSlotEntry(slotIndex));
   listSize = 0x48;
   memset(dst, 0, listSize);
   for (i = 0; i < count; i++)

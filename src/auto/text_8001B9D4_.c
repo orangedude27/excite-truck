@@ -1,6 +1,6 @@
 #include <types.h>
 
-extern void *fn_8001285C();
+extern void *getContestSlotEntry();
 extern s32 lbl_80558CDC;
 extern s32 fn_8001D020(s32, s32, s32, const char *, s32, s32, f32);
 
@@ -113,7 +113,7 @@ struct StatRecord {
 #define CONTEST_TYPE_FS 0x00180303     /* "fs" */
 
 /* One contest of the global contest table (lbl_80352AD0, stride 0x28), which
- * fn_8001285C indexes; only the head is used here. */
+ * getContestSlotEntry indexes; only the head is used here. */
 struct ContestEntry {
     s32 index;   /* +0x00: its index in the table */
     s32 eventId; /* +0x04: the event the contest belongs to */
@@ -452,7 +452,7 @@ s32 evaluateFloatStat(s32 stat, f32 threshold) {
     typeWord = getStatTypeWord((void *)stat);
     compareType = typeWord & 0x60000;
     if ((u32)(typeWord - 0x20000) == 0x507 && ARCGetStartOffset((void *)stat) >= 0) {
-        if (*(u32 *)((u8 *)fn_8001285C() + 8) == 0x180302) {
+        if (*(u32 *)((u8 *)getContestSlotEntry() + 8) == 0x180302) {
             compareType = 0x20000;
         } else {
             compareType = 0x40000;
@@ -1101,7 +1101,7 @@ s32 fn_8001CE74(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  * score is smaller-is-better on "excite" contests, which rank a finish time,
  * and larger-is-better on every other contest type. */
 s32 fn_8001CED4(void *arg0, s32 contestIdx, s32 key, f32 score) {
-    struct ContestEntry *contest = (struct ContestEntry *)fn_8001285C(contestIdx);
+    struct ContestEntry *contest = (struct ContestEntry *)getContestSlotEntry(contestIdx);
     s32 count = ((struct StatRecord *)arg0)->entryCount;
     s32 i;
     for (i = 0; i < count; arg0 = (u8 *)arg0 + 0x14, i++) {
@@ -1243,7 +1243,7 @@ void fn_8001D234(s32 packed, s32 *entryIndex, s32 *valueIndex, s32 *flag) {
 
 #pragma cplusplus on
 extern "C" s32 fn_8001D25C(s32 contestIdx) {
-#define getContestEntry fn_8001285C
+#define getContestEntry getContestSlotEntry
 #define kNameKey lbl_80558CDC
     class NamedEntry {
     public:

@@ -8,7 +8,7 @@ extern f32 lbl_80561304;
 extern void *lbl_8055E0B0;
 extern f32 lbl_80560108, lbl_8056010C;
 extern f64 lbl_80561308, lbl_80561310;
-extern void *fn_8001285C(s32);
+extern void *getContestSlotEntry(s32);
 extern s32 *fn_801E87A8(void);
 extern u32 lbl_80559BD8;
 extern const char lbl_8032BC84[], lbl_8032BC94[], lbl_8032BCA0[];
@@ -40,7 +40,7 @@ extern f32 lbl_80561318;
   // split_file divides it into the game's real files (file_status shows its range).
   
   extern void *lbl_8055E0AC;
-  extern void *fn_8001285C(s32);
+  extern void *getContestSlotEntry(s32);
   extern s32 *fn_801E87A8(void);
   extern u32 lbl_80559BD8;
 void fn_8013471C(void *carInfo, s32 carIndex) {
@@ -84,7 +84,7 @@ extern "C" void fn_8013472C(void) {
         virtual void *getService(u32 *);
         virtual void f20();
     };
-    register void *service = *(void **)((u8 *)fn_8001285C(*fn_801E87A8()) + 0x20);
+    register void *service = *(void **)((u8 *)getContestSlotEntry(*fn_801E87A8()) + 0x20);
     lbl_8055E0AC = ((SceneService *)service)->getService(&lbl_80559BD8);
 }
 #pragma cplusplus reset

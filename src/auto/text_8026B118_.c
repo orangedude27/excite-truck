@@ -99,7 +99,7 @@ extern "C" void fn_8026B1D0(void *obj_) {
 #pragma scheduling on
 #pragma cplusplus reset
 extern int *__AXFXGetLfoSinTable_801769CC(void);
-extern void *fn_8001285C(int);
+extern void *getContestSlotEntry(int);
 extern void *fn_80028E00(char *, const char *);
 extern int fn_8012C33C(char *);
 extern void *getValueFile(char *);
@@ -139,7 +139,7 @@ extern "C" void fn_8026B260(void) {
     register Entry *entry;
     char *dot;
     lbl_8055F4C8 = iteratorOrZero;
-    obj = fn_8001285C(*__AXFXGetLfoSinTable_801769CC());
+    obj = getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC());
     nameObj = *(FileName **)((char *)obj + 0x20);
     dot = nameObj->getFileName(base, 0);
     if (dot != 0) {

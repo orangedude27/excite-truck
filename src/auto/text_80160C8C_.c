@@ -68,7 +68,7 @@ struct Dummy_801616FC_B {
 
 extern s32 *__AXFXGetLfoSinTable_801769CC(void);
 extern void fn_801796BC(unsigned char);
-extern void *fn_8001285C();
+extern void *getContestSlotEntry();
 extern void *operatorNew(s32, void *);
 extern char lbl_8032F5DC[];
 extern char lbl_8032F71C[];
@@ -87,7 +87,7 @@ extern char lbl_8032F760[];
 #define chalsubtaskmgr_vtable lbl_8032F760
 
 /* One entry of the global contest table (lbl_80352AD0, stride 0x28, count
- * lbl_8055D508); fn_8001285C(index) answers with entry `index`. */
+ * lbl_8055D508); getContestSlotEntry(index) answers with entry `index`. */
 struct ContestEntry {
     /* 0x00 */ s32 index;    /* its index in the table */
     /* 0x04 */ s32 eventId;  /* the event the contest belongs to */
@@ -476,7 +476,7 @@ extern "C" void fn_80160CF4(void) {
     void *obj;
     s32 lst;
     text = (char *)lbl_8032F588;
-    root = (Root *)fn_8001285C(*__AXFXGetLfoSinTable_801769CC());
+    root = (Root *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC());
     lbl_8055E300 = 0;
     obj = operatorNew(0xC, text + 0x48);
     if (obj != 0) *(s32 *)obj = (s32)lbl_8032F790;
@@ -1203,7 +1203,7 @@ extern "C" void **fn_80161C94(void) {
      * four-byte object that is nothing but the "chalsubtaskmgr" vtable -- to be
      * allocated; without that element there is nothing to manage and 0 comes
      * back. */
-    contest = (struct ContestEntry *)fn_8001285C(current_contest_index);
+    contest = (struct ContestEntry *)getContestSlotEntry(current_contest_index);
     table = (struct ContestParamTable *)contest->table;
     result = table->findElement(challenge_element);
     if (((u32)(-result | result) >> 31) != 0) {
@@ -1251,7 +1251,7 @@ s32 fn_80161D50(void) {
     goto test_loop;
 loop:
     fn_80161E40(index);
-    item = fn_8001285C();
+    item = getContestSlotEntry();
 #pragma cplusplus on
     matched = ((Dummy_80161D50 *)*(void **)((u8 *)item + 0x20))->test(lbl_8032F72C, 0);
 #pragma cplusplus off
@@ -1287,7 +1287,7 @@ s32 fn_80161E40(s32 targetValue) {
     s32 index;
     struct ContestEntry *item;
     for (index = 0; index < getContestSlotCount(); index++) {
-        item = (struct ContestEntry *)fn_8001285C(index);
+        item = (struct ContestEntry *)getContestSlotEntry(index);
 #pragma cplusplus on
         if (((struct ContestParamTable *)item->table)->getInt(lbl_8032F738, -999) == targetValue) {
             return index;
@@ -1316,7 +1316,7 @@ int fn_80161ECC(void) {
 #pragma push
 #pragma use_lmw_stmw off
 extern s32 fn_8000DB34(void);
-extern void *fn_8001285C(void);
+extern void *getContestSlotEntry(void);
 extern void *fn_80016464(s32);
 extern void *fn_800165DC(s32);
 extern void *findRecordByName(s32);
@@ -1366,7 +1366,7 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
 
     fn_80161D14();
     value = fn_80161E40(arg0);
-    obj = fn_8001285C();
+    obj = getContestSlotEntry();
     fn_80137C78(1);
     label1 = lbl_8032F744;
     label2 = lbl_8032F750;
@@ -1403,10 +1403,10 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
 #pragma use_lmw_stmw off
 int fn_8016208C(void) {
     /* Count how many "challenge" elements ("challenge", lbl_8032F5DC) appear in
-     * the contest parameter table returned by fn_8001285C (taking the contest
+     * the contest parameter table returned by getContestSlotEntry (taking the contest
      * index left in r3 by the preceding fn_80161E40 call). */
     extern int stricmp(const char *, const char *);
-    struct ContestEntry *contest = (struct ContestEntry *)fn_8001285C();
+    struct ContestEntry *contest = (struct ContestEntry *)getContestSlotEntry();
     int challengeCount = 0;
     int index = 0;
     struct ContestParamTable *table;
@@ -3476,7 +3476,7 @@ extern "C" s32 fn_8016524C(void *a){
   if(fn_801E8838()>100)fn_80230E90(1);
   fn_801476D8((s32)((M*)lbl_8055E2E0)->f2((const char*)&lbl_8055A0F8),-1,lbl_8055E2E8);
   fn_801476D8((s32)((M*)lbl_8055E2E0)->f2((const char*)&lbl_8055A100),-1,lbl_8055E2EC);
-  h=(H*)((void*(*)(s32))fn_8001285C)(*__AXFXGetLfoSinTable_801769CC());
+  h=(H*)((void*(*)(s32))getContestSlotEntry)(*__AXFXGetLfoSinTable_801769CC());
   ((M*)lbl_8055E2E0)->f1(t+0x694); fn_801476C4();
   fn_801473F8(lbl_8055E2E0,t+0x6A0,(const char*)&lbl_8055A0DC,h->n->g4(t+0x6AC,fn_80012910(h->v)));
   ((M*)lbl_8055E2E0)->f1(t+0x110); fn_801476C4();

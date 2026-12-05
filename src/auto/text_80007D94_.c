@@ -244,7 +244,7 @@ s32 fn_800081F0(void *arg0) {
     typedef struct { s32 pad00[3]; s32 laps; } ContestLaps;
     s32 laps;
     if (((ContestRef *)arg0)->flags & 1) goto done;
-    laps = ((ContestLaps *)fn_8001285C(((ContestRef *)arg0)->contestIndex))->laps;
+    laps = ((ContestLaps *)getContestSlotEntry(((ContestRef *)arg0)->contestIndex))->laps;
     return laps;
 done:
     return 0xC8;
@@ -268,7 +268,7 @@ void fn_8000824C(void *dest, s32 index) {
     void *source;
 
     fn_8000822C(dest);
-    source = (void *)fn_8001285C(index);
+    source = (void *)getContestSlotEntry(index);
     *(u32 *)((u8 *)dest) = *(u32 *)((u8 *)source);
     *(u32 *)((u8 *)dest + 4) = *(u32 *)((u8 *)source + 8);
 }

@@ -7,7 +7,7 @@
  * between fn_801B832C (shut down) and the next event. */
 extern void *lbl_8055E744;
 extern void *operatorNew(int, const char *);
-extern void *fn_8001285C(int);
+extern void *getContestSlotEntry(int);
 extern int fn_801B81E0(void *);
 extern void fn_80161618(void);
 extern char lbl_8033676C[];
@@ -213,7 +213,7 @@ extern "C" void fn_801B826C(void *arg0)
     }
     lbl_8055E744 = object;
   }
-  manager = fn_8001285C(*((int *) (((char *) arg0) + 0x3E4)));
+  manager = getContestSlotEntry(*((int *) (((char *) arg0) + 0x3E4)));
   object = *((void **) (((char *) manager) + 0x20)); } while (0);
   lbl_8055A910 = ((Dummy_801B826C *) object)->d10(lbl_8033677C, lbl_80562740);
   lbl_8055E748 = 0;

@@ -65,7 +65,7 @@ extern char lbl_80347A5C[];
 extern char lbl_8055C758;
 extern char lbl_8055C770;
 long getContestSlotCount(void);
-void *fn_8001285C(long);
+void *getContestSlotEntry(long);
 int stricmp(const char *, const char *);
 extern void Abend_Log(const char *, ...);
 extern void fn_8001D8B4(void *, long);
@@ -125,7 +125,7 @@ extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
         *(long *)(a0 + 0x30) = fn_8027D1F4();
         found = 0;
         for (i = 0; i < getContestSlotCount(); i++) {
-            char *p = (char *)fn_8001285C(i);
+            char *p = (char *)getContestSlotEntry(i);
             if ((*(Second **)(p + 0x20))->m1(&lbl_8055C758) != 0) {
                 if (stricmp((*(Second **)(p + 0x20))->m3(&lbl_8055C758), name) == 0) {
                     if (found != 0) {
@@ -964,7 +964,7 @@ struct ContestEvent {
 };
 
 /* One entry of the global contest table (lbl_80352AD0, count lbl_8055D508,
- * indexed by fn_8001285C / counted by getContestSlotCount; stride 0x28). */
+ * indexed by getContestSlotEntry / counted by getContestSlotCount; stride 0x28). */
 struct ContestEntry {
     /* 0x00 */ long id;
     char pad04[0x1C];
@@ -1014,7 +1014,7 @@ extern "C" void fn_8027C014(void *recordPtr, long eventId, long parentField, voi
     index = 0;
     goto check;
 loop:
-    entry = (struct ContestEntry *)fn_8001285C(index);
+    entry = (struct ContestEntry *)getContestSlotEntry(index);
     if (stricmp(((ContestObject *)entry->child)->getString(ATTR_NAME, ATTR_NAME_DEFAULT),
                 event->contestName) == 0)
         event->contestId = entry->id;
@@ -1340,7 +1340,7 @@ extern "C" long fn_8027C650(void *contest) {
     if (resource != 0) {
         gradeId = getDifficultyProperty(lbl_80347AB0,
                               *(long *)((char *)(long)lbl_8055F654 + 0xB01C), -1);
-        courseManager = fn_8001285C(*(long *)((char *)contest + 4));
+        courseManager = getContestSlotEntry(*(long *)((char *)contest + 4));
         gradeTable = *(GradeTableList **)((char *)courseManager + 0x20);
         fn_8001D884(gradeInfo, gradeTable->lookup(gradeId));
         requiredGrade = *(volatile long *)(gradeInfo + 0x14);
@@ -1765,7 +1765,7 @@ extern "C" long fn_8027CFB4(long arg0) {
     long *entry = fn_8027C120(lbl_8055F654, arg0);
     long gradeId = getDifficultyProperty(lbl_80347AB0,
                                *(long *)((char *)(long)lbl_8055F654 + 0xB01C), -1);
-    void *courseManager = fn_8001285C(*(long *)((char *)entry + 4));
+    void *courseManager = getContestSlotEntry(*(long *)((char *)entry + 4));
     Fn8027CFB4List *gradeTable = *(Fn8027CFB4List **)((char *)courseManager + 0x20);
     char gradeInfo[0x18];
     long i;

@@ -30,7 +30,7 @@ char *getEventDisplayName(void *);
 extern int stricmp(const char *, const char *);
 extern char gNameKey[4];
 int getContestSlotCount(void);
-void *fn_8001285C(int);
+void *getContestSlotEntry(int);
 void *fn_80007FF0(void *);
 void *getEventNameById(void *);
 void fn_80257BB8(void *, int);
@@ -309,7 +309,7 @@ extern "C" void fn_802576EC(void *arg0) {
         ((void (*)(void *))fn_8022D76C)(self + 0x54);
         i = 0;
         while (i < getContestSlotCount()) {
-            entry = (char *)fn_8001285C(i);
+            entry = (char *)getContestSlotEntry(i);
             obj = *(MatchDispatch **)(entry + 0x20);
             if (obj->matches(gNameKey) != 0) {
                 name = getEventEnvironName((*(MatchDispatch **)(entry + 0x20))->fetch((const char *)&lbl_8055C1D8, (char *)fn_80012820(*(int *)(entry + 4)) + 8));

@@ -255,7 +255,7 @@ void fn_801678D8(void) {
 }
 #pragma pop
 extern s32 *__AXFXGetLfoSinTable_801769CC(void);
-extern void *fn_8001285C(s32);
+extern void *getContestSlotEntry(s32);
 extern void *operatorNew(s32, void *, void *, void *);
 extern void fn_8002F53C(void *, void *, void *, s32, s32);
 extern s32 fn_802C6FC0(s32, s32, s32);
@@ -341,7 +341,7 @@ extern "C" void fn_801679F0(void) {
     f32 scale;
 
     base = (u8 *)lbl_80330000;
-    object = (DummyItem *)*(void **)((u8 *)fn_8001285C(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
+    object = (DummyItem *)*(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
     local.sp10 = (DummyParamLocal *)lbl_8033025C;
     local.sp14 = (DummyParamLocal *)lbl_80330270;
     local.sp40[0] = &local.sp8;

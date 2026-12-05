@@ -158,7 +158,7 @@ extern "C" void fn_801D4734(void) {
     extern float lbl_80562AD8;
     extern void *fn_802077A4(void *, int, void *, void *);
     extern void fn_801D5520(char *);
-    extern void *fn_8001285C(void *);
+    extern void *getContestSlotEntry(void *);
     extern void **__AXFXGetLfoSinTable_801769CC(void);
     char *base = &lbl_80338460;
     void *obj;
@@ -171,7 +171,7 @@ extern "C" void fn_801D4734(void) {
         *(float *)((char *)obj + 0x6C) = lbl_80562AD8;
     }
     fn_801D5520(base + 0xC);
-    manager = fn_8001285C(*__AXFXGetLfoSinTable_801769CC());
+    manager = getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC());
     m = *(Mgr **)((char *)manager + 0x20);
     if (m->v1(base + 0x18) != 0) {
         char *r = m->v3(base + 0x18);

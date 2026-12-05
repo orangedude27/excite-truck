@@ -27,7 +27,7 @@ typedef struct KArg {
     char pad[0x10];
     KObj *obj;
 } KArg;
-extern KArg *fn_8001285C(int);
+extern KArg *getContestSlotEntry(int);
 extern int getLocalizedText(void *);
 extern int fn_80131264(void *);
 extern int getDifficultyProperty(void *, int, int);
@@ -1089,7 +1089,7 @@ void fn_80021464(KArg *a, int arg1) {
         lbl_8055D66C = arg1;
         lbl_8055D668 = course;
         lbl_8055D647 = (c != 0x180302);
-        p = fn_8001285C(course);
+        p = getContestSlotEntry(course);
     }
     fn_80012820(p->f4);
     lbl_8035BAD8.f8 = p->fC;

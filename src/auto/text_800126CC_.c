@@ -103,7 +103,7 @@ void* getContestSlotCount(void) {
     return (void*)lbl_8055D508;
 }
 
-void *fn_8001285C(int index) DECOMP_DONT_INLINE {
+void *getContestSlotEntry(int index) DECOMP_DONT_INLINE {
     /* Return a pointer to the 0x28-byte entry at the given index in the per-slot state table lbl_80352AD0. */
     return &lbl_80352AD0[index * 0x28];
 }
@@ -162,7 +162,7 @@ void *fn_80012870(int eventId, int contestIndex) {
     return 0;
 }
 #pragma scheduling on
-extern void *fn_8001285C();
+extern void *getContestSlotEntry();
 extern char *fn_80012820(int);
 extern const char *fn_80007FF0(int);
 extern int fn_80012938(float);
@@ -170,7 +170,7 @@ extern volatile float lbl_80560358;
 /* Look up the display name for the current contest record's event type
  * (field +0x8); the lookup logs a message for unknown IDs. */
 void fn_80012910(void) {
-    fn_80007FF0(*(int *)((char *)fn_8001285C() + 8));
+    fn_80007FF0(*(int *)((char *)getContestSlotEntry() + 8));
 }
 
 #define kClassifyThreshold lbl_80560358
@@ -189,7 +189,7 @@ int fn_80012938(float value) {
 void fn_80012954(void) {
     /* Look up the data record tied to the first contest entry's event id, then
        classify the record's float field at 0x78 against the threshold. */
-    char *record = fn_80012820(*(int *)((char *)fn_8001285C() + 4));
+    char *record = fn_80012820(*(int *)((char *)getContestSlotEntry() + 4));
     fn_80012938(*(float *)(record + 0x78));
 }
 
