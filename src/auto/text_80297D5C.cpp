@@ -2255,11 +2255,6 @@ extern "C" void fn_8029B274(void *arg0, float *arg1, unsigned char arg2, void *a
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-/* Draw one sprite per note now playing: for every track that is switched on,
- * copy each note's transform into that track's slot (with the track's own
- * transform applied), place the sprite above the note by the slot's scale and
- * hand it to fn_8029B274, which emits the camera-facing quad into the draw
- * list. */
 /* Draws one sprite per note now playing: for each switched-on track, place the sprite at the note's transformed position offset along the slot's up axis by its scale, and hand it to fn_8029B274 to emit the camera-facing quad. */ extern "C" void drawNoteSprites(void *manager) {
     float center[3];
     int trackMatrix;
