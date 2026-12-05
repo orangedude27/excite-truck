@@ -158,7 +158,7 @@ extern "C" void fn_801D4734(void) {
     extern float lbl_80562AD8;
     extern void *fn_802077A4(void *, int, void *, void *);
     extern void fn_801D5520(char *);
-    extern void *getContestSlotEntry(void *);
+    extern void *fn_8001285C(void *);
     extern void **__AXFXGetLfoSinTable_801769CC(void);
     char *base = &lbl_80338460;
     void *obj;
@@ -171,7 +171,7 @@ extern "C" void fn_801D4734(void) {
         *(float *)((char *)obj + 0x6C) = lbl_80562AD8;
     }
     fn_801D5520(base + 0xC);
-    manager = getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC());
+    manager = fn_8001285C(*__AXFXGetLfoSinTable_801769CC());
     m = *(Mgr **)((char *)manager + 0x20);
     if (m->v1(base + 0x18) != 0) {
         char *r = m->v3(base + 0x18);
@@ -181,7 +181,7 @@ extern "C" void fn_801D4734(void) {
 #pragma pop
 
 /* Thunk: forwards to fn_801D57F0, which invokes fn_801D4FA0 on every action
- * sequence registered in the global list at lbl_804423A4. */
+ * sequence registered in the global list at actionSequenceList. */
 void fn_801D47F4(void) {
     fn_801D57F0();
 }
@@ -915,7 +915,7 @@ extern "C" void fn_801D5520(char *arg0) {
     struct Manager { virtual void v0(); virtual void *get(int); };
     struct Node { virtual const char *name(); };
     struct Releasable { virtual void release(int); };
-    extern void *fn_80131810(void); extern void releaseValueFile(void *); extern void *fn_801D4B34(void *); extern int ActionSequence_load(void *,void *); extern void *operatorNew(int,void *); extern void Abend_Log(const char *, const char *); extern int stricmp(const char *,const char *); extern char lbl_80338460; extern int lbl_804423A4[];
+    extern void *fn_80131810(void); extern void releaseValueFile(void *); extern void *fn_801D4B34(void *); extern int ActionSequence_load(void *,void *); extern void *operatorNew(int,void *); extern void Abend_Log(const char *, const char *); extern int stricmp(const char *,const char *); extern char lbl_80338460; extern int actionSequenceList[];
     char *base=(char *)&lbl_80338460;
     void *obj;
     Manager *manager=(Manager *)fn_80131810();
@@ -931,9 +931,9 @@ body:
         obj=operatorNew(0x13c,base+0x160);
         if(obj) obj=fn_801D4B34(obj);
         if(ActionSequence_load(obj,node)) {
-            int n=lbl_804423A4[1];
-            void **items=(void **)lbl_804423A4[0];
-            lbl_804423A4[1]=n+1;
+            int n=actionSequenceList[1];
+            void **items=(void **)actionSequenceList[0];
+            actionSequenceList[1]=n+1;
             items[n]=obj;
         } else if(obj) ((Releasable *)obj)->release(1);
     }
@@ -946,30 +946,30 @@ fetch:
 #pragma cplusplus reset
 #pragma pop
 
-              extern int lbl_804423A4[];
+              extern int actionSequenceList[];
 #pragma scheduling invalid_target
                 int fn_801D5650(void *alarm) {
-    /* Tick every action sequence in the global list (lbl_804423A4). */
+    /* Tick every action sequence in the global list (actionSequenceList). */
     int offset;
     int i;
 
     offset = 0;
     i = 0;
-    while (i < lbl_804423A4[1]) {
-        updateActionSequence(*(int *)((char *)lbl_804423A4[0] + offset));
+    while (i < actionSequenceList[1]) {
+        updateActionSequence(*(int *)((char *)actionSequenceList[0] + offset));
         offset += 4;
         i += 1;
     }
 }
 extern void fn_801D52A4();
-/* Calls fn_801D52A4 for each element in the global list at lbl_804423A4. */
+/* Calls fn_801D52A4 for each element in the global list at actionSequenceList. */
 int fn_801D56C0(void *alarm) {
     int offset;
     int index;
     offset = 0;
     index = 0;
-    while (index < lbl_804423A4[1]) {
-        fn_801D52A4(*(int *)((char *)lbl_804423A4[0] + offset));
+    while (index < actionSequenceList[1]) {
+        fn_801D52A4(*(int *)((char *)actionSequenceList[0] + offset));
         offset += 4;
         index += 1;
     }
@@ -1005,16 +1005,16 @@ extern "C" void fn_801D5730(void) {
     struct Entry { virtual void release(int); };
     int count;
     void *entry;
-    count = lbl_804423A4[1];
+    count = actionSequenceList[1];
     goto check;
 loop:
-    entry = ((void **)lbl_804423A4[0])[count];
+    entry = ((void **)actionSequenceList[0])[count];
     fn_801D4F2C(entry);
-    if (count >= 0 && count < lbl_804423A4[1]) {
-        if (count != lbl_804423A4[1] - 1) {
-            ((void **)lbl_804423A4[0])[count] = ((void **)lbl_804423A4[0])[lbl_804423A4[1] - 1];
+    if (count >= 0 && count < actionSequenceList[1]) {
+        if (count != actionSequenceList[1] - 1) {
+            ((void **)actionSequenceList[0])[count] = ((void **)actionSequenceList[0])[actionSequenceList[1] - 1];
         }
-        lbl_804423A4[1] = lbl_804423A4[1] - 1;
+        actionSequenceList[1] = actionSequenceList[1] - 1;
     }
     if (entry != 0) {
         ((Entry *)entry)->release(1);
@@ -1031,13 +1031,13 @@ check:
 extern "C" void fn_801D4FA0(void *);
 #pragma cplusplus reset
 int fn_801D57F0(void *alarm) {
-    /* Call fn_801D4FA0 for each entry in the global object list at lbl_804423A4. */
+    /* Call fn_801D4FA0 for each entry in the global object list at actionSequenceList. */
     int offset;
     int i;
     offset = 0;
     i = 0;
-    while (i < lbl_804423A4[1]) {
-        fn_801D4FA0(*(void **)((char *)lbl_804423A4[0] + offset));
+    while (i < actionSequenceList[1]) {
+        fn_801D4FA0(*(void **)((char *)actionSequenceList[0] + offset));
         offset += 4;
         i += 1;
     }
@@ -1046,9 +1046,9 @@ int fn_801D57F0(void *alarm) {
 extern int strcmp(const char *, const char *);
 #pragma push
 #pragma use_lmw_stmw off
-/* Searches the global ActionSequence list (lbl_804423A4) for an entry whose name field (+0x08) matches name, returning the ActionSequence or 0 if not found. */
+/* Searches the global ActionSequence list (actionSequenceList) for an entry whose name field (+0x08) matches name, returning the ActionSequence or 0 if not found. */
 void *fn_801D5860(const char *name) {
-#define gActionSequenceList lbl_804423A4
+#define gActionSequenceList actionSequenceList
     void **sequences;
     int count;
     int i;
@@ -1070,7 +1070,7 @@ void *fn_801D5860(const char *name) {
 #pragma pop
 extern float lbl_80562B00;
 float fn_801D58DC(void *sequence) {
-#define gActionSequenceList lbl_804423A4
+#define gActionSequenceList actionSequenceList
 #define kActionSequenceDefaultValue lbl_80562B00
     void **entries;
     int count;
@@ -1091,15 +1091,15 @@ float fn_801D58DC(void *sequence) {
 #undef kActionSequenceDefaultValue
 }
 
-/* Return the byte flag at offset 0x21 for obj if it is registered in lbl_804423A4, else 0. */
+/* Return the byte flag at offset 0x21 for obj if it is registered in actionSequenceList, else 0. */
 unsigned char fn_801D592C(void *obj) {
     void **entries;
     int count;
     if (obj == 0) {
         return 0;
     }
-    entries = (void **)lbl_804423A4[0];
-    count = lbl_804423A4[1];
+    entries = (void **)actionSequenceList[0];
+    count = actionSequenceList[1];
     while (count > 0) {
         if (entries[0] == obj) {
             return *(unsigned char *)((char *)obj + 0x21);
@@ -1118,8 +1118,8 @@ void fn_801D597C(void *actionSequence, int startNow) {
     if (actionSequence == 0) {
         return;
     }
-    entries = (void **)lbl_804423A4[0];
-    count = lbl_804423A4[1];
+    entries = (void **)actionSequenceList[0];
+    count = actionSequenceList[1];
     for (i = 0; i < count; i++) {
         if (entries[i] == actionSequence) {
             if (startNow != 0) {
@@ -1133,12 +1133,12 @@ void fn_801D597C(void *actionSequence, int startNow) {
 }
 
 #pragma dont_inline on
-/* Return nonzero if the given object is in lbl_804423A4 and its field at +4 matches arg1. */
+/* Return nonzero if the given object is in actionSequenceList and its field at +4 matches arg1. */
 int fn_801D59C8(int arg0, int arg1) {
     void **entries;
     int count;
-    entries = (void **)lbl_804423A4[0];
-    count = lbl_804423A4[1];
+    entries = (void **)actionSequenceList[0];
+    count = actionSequenceList[1];
     while (count > 0) {
         if (entries[0] == (void *)arg0) {
             return arg1 == *(int *)((char *)arg0 + 4);
@@ -1172,7 +1172,7 @@ int fn_801D5A24(int sequence) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 int fn_801D5A2C(void *actionSequence, int testArg1, int testArg2) {
-#define gActionSequenceList lbl_804423A4
+#define gActionSequenceList actionSequenceList
 #define ActionSequence_test fn_801D5014
     /* If the action sequence is registered, test its sub-elements with the two arguments; otherwise return 0. */
     void **entries = (void **)gActionSequenceList[0];
@@ -1189,10 +1189,10 @@ int fn_801D5A2C(void *actionSequence, int testArg1, int testArg2) {
 }
 
 /* Return the "has_rumble" flag (+0x22) of an action sequence if it is registered
- * in the global ActionSequence list (lbl_804423A4), else 0. */
+ * in the global ActionSequence list (actionSequenceList), else 0. */
 int fn_801D5A68(void *sequence) {
-    void **entries = (void **)lbl_804423A4[0];
-    int count = lbl_804423A4[1];
+    void **entries = (void **)actionSequenceList[0];
+    int count = actionSequenceList[1];
     int i;
     for (i = 0; i < count; i++) {
         if (entries[i] == sequence) {
