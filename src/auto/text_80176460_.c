@@ -139,6 +139,8 @@ typedef struct FadeState {
 #define RAMP_FRAMES_MAX 2            /* ... and at most 2 frames per step while it is down */
 #define TIME_SCALE_NONE lbl_80561B1C /* 1.0f: no time scaling outside gameplay */
 #define TIME_SCALE_MIN  lbl_80561B30 /* 0.001f: floor for the time scale */
+#define sSmoothedInitMs lbl_8055E3D0 /* EMA-smoothed init duration in ms (waitForPhysicsInit) */
+#define SMOOTH_KEEP     lbl_80561B34 /* 0.95f: EMA retention factor of sSmoothedInitMs */
 #define RAMP_PER_FRAME  lbl_80561B40 /* 45.0f: ramp units a frame adds at time scale 1 */
 #define FADE_TO_VOLUME  lbl_80561B44 /* 255.0f: divides a fade level into a mixer volume */
 #define sFaderVolume    lbl_8055E3F0 /* mixer volume handle the fader drives (fn_802090D4/fn_80209190) */
