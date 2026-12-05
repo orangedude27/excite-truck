@@ -401,6 +401,8 @@ BOOL DVDLowUnencryptedRead(void* destAddr, u32 length, u32 wordOffset, DVDLowCal
 }
 
 BOOL DVDLowStopMotor(BOOL eject, BOOL saving, DVDLowCallback callback) {
+    // Issue the DI "stop motor" ioctl (0xE3) asynchronously, with the eject and
+    // saving flags; `callback` runs when the drive has stopped.
     dvdContext_t* dvdContext;
     s32 rv;
 
