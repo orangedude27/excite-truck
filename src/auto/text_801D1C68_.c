@@ -267,47 +267,52 @@ void Abend_Panic(const char *, ...);
 extern char STR_CAR_MESH_LOAD_FAILED[];
 extern char STR_CAR_MESH_VERSION_MISMATCH[];
 #pragma scheduling invalid_target
-void *loadCarMesh(void *arg0) {
-    int error = 0;
-    unsigned char swap = 1;
-    unsigned char *result;
+/* Load the car mesh resource ('CMSh') named by path.  If the archive holding it
+   is stored the other way round, byte-swap the mesh's leading table of eight
+   0x1C-byte records, then relocate its four sub-arrays against the block base.
+   A failed load or a version mismatch aborts. */
+void *loadCarMesh(void *path) {
+    int errorCode = 0;
+    unsigned char swapFlag = 1;
+    unsigned char *mesh;
     register unsigned char *p;
-    unsigned char temp;
+    unsigned char tmp;
     int i;
-    unsigned char temp2;
-    unsigned char temp3;
+    unsigned char tmp0;
+    unsigned char tmp1;
 
-    result = (unsigned char *)((void *(*)(void *, unsigned int, int *, int, int, unsigned char *))getResourceData)(arg0, 0x434D7368, &error, 0, 0, &swap);
-    if (result == 0) {
-        Abend_Panic(STR_CAR_MESH_LOAD_FAILED, arg0);
+    mesh = (unsigned char *)((void *(*)(void *, unsigned int, int *, int, int, unsigned char *))getResourceData)(path, 0x434D7368, &errorCode, 0, 0, &swapFlag);
+    if (mesh == 0) {
+        Abend_Panic(STR_CAR_MESH_LOAD_FAILED, path);
     }
-    if (error != 0) {
-        Abend_Panic(STR_CAR_MESH_VERSION_MISMATCH, error, 0);
+    if (errorCode != 0) {
+        Abend_Panic(STR_CAR_MESH_VERSION_MISMATCH, errorCode, 0);
     }
-    if (swap != 0) {
-        p = result;
+    if (swapFlag != 0) {
+        p = mesh;
+        /* Byte-swap every 32-bit word of the eight leading records. */
         for (i = 0; i < 8; i++) {
-            temp2 = p[0];
-            temp = temp2; p[0] = p[3]; p[3] = temp;
-            temp3 = p[1];
-            temp = temp3; p[1] = p[2]; p[2] = temp;
-            temp = p[4]; p[4] = p[7]; p[7] = temp;
-            temp = p[5]; p[5] = p[6]; p[6] = temp;
-            temp = p[8]; p[8] = p[11]; p[11] = temp;
-            temp = p[9]; p[9] = p[10]; p[10] = temp;
-            temp = p[12]; p[12] = p[15]; p[15] = temp;
-            temp = p[13]; p[13] = p[14]; p[14] = temp;
-            temp = p[16]; p[16] = p[19]; p[19] = temp;
-            temp = p[17]; p[17] = p[18]; p[18] = temp;
-            temp = p[20]; p[20] = p[23]; p[23] = temp;
-            temp = p[21]; p[21] = p[22]; p[22] = temp;
-            temp = p[24]; p[24] = p[27]; p[27] = temp;
-            temp = p[25]; p[25] = p[26]; p[26] = temp;
+            tmp0 = p[0];
+            tmp = tmp0; p[0] = p[3]; p[3] = tmp;
+            tmp1 = p[1];
+            tmp = tmp1; p[1] = p[2]; p[2] = tmp;
+            tmp = p[4]; p[4] = p[7]; p[7] = tmp;
+            tmp = p[5]; p[5] = p[6]; p[6] = tmp;
+            tmp = p[8]; p[8] = p[11]; p[11] = tmp;
+            tmp = p[9]; p[9] = p[10]; p[10] = tmp;
+            tmp = p[12]; p[12] = p[15]; p[15] = tmp;
+            tmp = p[13]; p[13] = p[14]; p[14] = tmp;
+            tmp = p[16]; p[16] = p[19]; p[19] = tmp;
+            tmp = p[17]; p[17] = p[18]; p[18] = tmp;
+            tmp = p[20]; p[20] = p[23]; p[23] = tmp;
+            tmp = p[21]; p[21] = p[22]; p[22] = tmp;
+            tmp = p[24]; p[24] = p[27]; p[27] = tmp;
+            tmp = p[25]; p[25] = p[26]; p[26] = tmp;
             p += 0x1c;
         }
-        relocateCarMesh(result, (int)result);
+        relocateCarMesh(mesh, (int)mesh);
     }
-    return result;
+    return mesh;
 }
 /* Tail-call trampoline into releaseResource. */
 void fn_801D21B4(void) {
