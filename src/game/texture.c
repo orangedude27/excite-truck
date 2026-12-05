@@ -45,8 +45,23 @@ extern float lbl_80564F30;
 extern void RegisterTextureByName(int, int);
 extern void *operatorNew(int, void *);
 extern int lbl_8055D080;
-extern void fn_801282EC(int);
-extern void fn_801282F4(void);
+/* SimpleHeap: the small first-fit heap the texture manager owns (same layout as the
+ * SimpleHeap in video.c). One 0x10-byte header owns two block lists; every block
+ * carries a 0xABCFEED0 signature and the user pointer sits at block + 0x10. */
+typedef struct SimpleHeapBlock {
+    /* +0x00 */ unsigned int magic;              /* 0xABCFEED0 */
+    /* +0x04 */ unsigned int size;               /* usable bytes after the header */
+    /* +0x08 */ struct SimpleHeapBlock *next;
+    /* +0x0C */ struct SimpleHeap *heap;         /* heap this block came from */
+} SimpleHeapBlock;
+
+typedef struct SimpleHeap {
+    /* +0x00 */ unsigned char enabled;           /* set once the free block exists */
+    unsigned char pad[3];
+    /* +0x04 */ unsigned int alignMask;          /* allocation alignment (0x7F here) */
+    /* +0x08 */ SimpleHeapBlock *freeList;       /* free blocks */
+    /* +0x0C */ SimpleHeapBlock *allocList;      /* blocks handed out */
+} SimpleHeap;
 /* Allocate and zero the 512-entry texture-slot table (gTextureSlotTable), then register the built-in "null" and "gclmap" textures; on success select the lightmap and bind its GPU handle. */ /* Initialize the 0x200-entry texture record table, load the null and lightmap textures, and select the lightmap. */ void fn_802CA0E4(void) {
     char *messages = lbl_8034B538;
     int recordOffset;
