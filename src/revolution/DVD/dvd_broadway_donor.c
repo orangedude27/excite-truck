@@ -1009,7 +1009,7 @@ BOOL DVDLowMaskCoverInterrupt(void) {
     return true;
 }
 
-BOOL DVDLowClearCoverInterrupt(DVDLowCallback callback) {
+/* Asynchronously clears the drive's cover interrupt via a 0x86 DI ioctl. */ BOOL DVDLowClearCoverInterrupt(DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     s32 rv;
 
