@@ -176,12 +176,13 @@ copy_chars:
 copy_done:
                     dst = buffer;
                     tableRoot = *(void **)(localeBase + 0x38);
-                    goto scan_loop;
-scan_loop:
+                    goto scan_read;
+scan_next:
                     dst++;
+scan_read:
                     c = (signed char)*dst;
                     if (c == 0)
-                        goto scan_done;
+                        goto scan_stop;
                     flag = 0;
                     if (c < 0)
                         goto invalid_char;
@@ -198,9 +199,9 @@ valid_char:
                     flag = table[c] & 0x100;
 checked_char:
                     if (flag == 0)
-                        goto scan_loop;
+                        goto scan_next;
+scan_stop:
                     *dst = 0;
-scan_done:
                     ((void (*)(char *))entry[2])(buffer);
                 }
             }
@@ -210,10 +211,6 @@ scan_done:
     if (lbl_8055D5A0 & 0x24)
         lbl_8055D5A0 |= 1;
 }
-#pragma unroll reset
-#pragma use_lmw_stmw on
-#pragma optimize_for_size reset
-#pragma scheduling on
 /* Return bit 0 of the locale/language flag word assembled by fn_800199B8. */
 int fn_80019B3C(void) { return lbl_8055D5A0 & 1; }
 
@@ -245,5 +242,5 @@ int fn_80019B90(void) { return (lbl_8055D5A0 >> 12) & 1; }
 int fn_80019B9C(void) { return (lbl_8055D5A0 >> 9) & 1; }
 
 /* Return bit 10 of the locale/language flag word assembled by fn_800199B8. */
-int fn_80019BA8(void) { return (lbl_8055D5A0 >> 10) & 1; }
+int isBootOption400Set(void) { return (lbl_8055D5A0 >> 10) & 1; }
 

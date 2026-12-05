@@ -36,7 +36,7 @@ extern void HomeMenu_applySavedFade(s32);
 extern void setCameraProjection(f32, f32, f32);
 extern s32 fn_802160AC(void);
 extern s32 fn_80211F54(void);
-extern s32 fn_80019BA8(void);
+extern s32 isBootOption400Set(void);
 extern s32 fn_80230DA0(void);
 extern s32 DrawList_shutdown(void);
 extern s32 fn_802C2B48(void);
@@ -385,7 +385,7 @@ void fn_802166B8(void) {
     fn_80216244();
     fn_802160AC();
     if (fn_80211F54() == 0) {
-        fn_80019BA8();
+        isBootOption400Set();
     }
     if (lbl_8055F024 != 0) {
         fn_80230DA0();

@@ -61,7 +61,7 @@ extern float lbl_80561D04, lbl_80561D08, lbl_80561D0C, lbl_80561D10, lbl_80561D1
 extern float lbl_80561D18, lbl_80561D1C, lbl_80561D20, lbl_80561D24, lbl_80561D28;
 extern float lbl_80561D2C, lbl_80561D30;
 extern int *fn_801E1F44(void);
-extern int fn_80019BA8(void);
+extern int isBootOption400Set(void);
 extern void fn_802049DC(int, int, float, float, float);
 extern int isDifficultySettingOn(void *);
 extern char lbl_80434990[];
@@ -380,7 +380,7 @@ init_tuning_blocks_80181AFC((float *)((char *)base + 0x20),
 fn_802049DC((int)(void *)(names), (int)(void *)(&lbl_8055E4F0), lbl_80561CAC, lbl_80561CF8, lbl_80561CFC);
 fn_802049DC((int)(void *)(names + 0x18), (int)(void *)(&lbl_8055A3A4), lbl_80561D00, lbl_80561CD0, lbl_80561D00);
 fn_802049DC((int)(void *)(names + 0x30), (int)(void *)(&lbl_8055A3A8), lbl_80561D00, lbl_80561CD0, lbl_80561D00);
-temp_r3 = fn_80019BA8();
+temp_r3 = isBootOption400Set();
 if (temp_r3 != 0) {
 var_f1 = lbl_80561D04;
 } else {

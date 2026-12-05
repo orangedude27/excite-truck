@@ -38,7 +38,7 @@ extern void fn_80127A24(void);
 extern void fn_8027B690(void);
 extern int fn_8012742C(void);
 extern void fn_80127434(void);
-extern int fn_80019BA8(void);
+extern int isBootOption400Set(void);
 extern void fn_8027B77C(void);
 extern void fn_802ECEC0(void);
 extern char lbl_803412D8[];
@@ -77,7 +77,7 @@ void fn_8023B6B0(void) {
     if (fn_8012742C() != 0) {
         fn_80127434();
     }
-    if (fn_80019BA8() != 0) {
+    if (isBootOption400Set() != 0) {
         fn_8023B670();
     } else {
         fn_8023B640();

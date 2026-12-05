@@ -809,7 +809,7 @@ call_key:
 #undef gLastHomeState
 }
 #pragma pop
-extern int fn_80019BA8(void);
+extern int isBootOption400Set(void);
 extern int copyPadStateRecord(void *, int);
 extern int KERNEL_GetTimeMs(void);
 extern int gLastInputTick;
@@ -817,7 +817,7 @@ int checkPlayerSnooze(void) {
     /* Return 1 if no input activity seen and idle timer exceeds 0xEA60 ticks; otherwise update/clear the idle timestamp and return 0. */
     unsigned char sp8[0x68];
     int temp_r31, var_r30, var_r29, old;
-    if (fn_80019BA8() != 0) {
+    if (isBootOption400Set() != 0) {
         temp_r31 = KERNEL_GetTimeMs();
         var_r30 = 0;
         var_r29 = 0;

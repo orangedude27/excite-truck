@@ -54,7 +54,7 @@ typedef struct {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int fn_80019BA8(void);
+extern int isBootOption400Set(void);
 extern int fn_8000DA10(void);
 extern s32 *__AXFXGetLfoSinTable_801769CC(void);
 extern int fn_800167F4(void);
@@ -102,7 +102,7 @@ extern void fn_801CC470(void);
 extern void resetAwardHandler(void);
 void fn_801CB2D8(void) {
     /* When not blocked and in the default state, mark active and run setup handlers. */
-    if (fn_80019BA8() == 0) {
+    if (isBootOption400Set() == 0) {
         switch (fn_80161C38()) {
         case 0:
             lbl_8055E880 = 1;
@@ -118,14 +118,14 @@ void fn_801CB2D8(void) {
 void fn_801CB320(void) {
     /* Unless a global pause/block guard is set, reset the stats handler state
        and refresh the flags of every active participant. */
-    if (fn_80019BA8() || fn_80161C38()) return;
+    if (isBootOption400Set() || fn_80161C38()) return;
     resetAwardHandler();
     fn_801CB3F8();
 }
 
 void fn_801CB360(int participantIndex) {
     /* Update one participant if awards/overlays are active and in the default mode. */
-    if (fn_80019BA8() != 0) goto done;
+    if (isBootOption400Set() != 0) goto done;
     switch (fn_80161C38()) {
     case 0:
         goto action;
@@ -140,7 +140,7 @@ done:
 
 /* If not blocked and in the active mode, triggers the per-player handler fn_801CCB48 for this index. */
 void fn_801CB3AC(int playerIndex) {
-    if (fn_80019BA8() != 0) goto done;
+    if (isBootOption400Set() != 0) goto done;
     switch (fn_80161C38()) {
     case 0:
         goto action;
@@ -157,13 +157,13 @@ void fn_801CB3F8(void) {
     /* Refresh per-participant flags by iterating all active participants,
        unless the relevant global pause/block flag or another guard is set. */
     int participantCount, participantIndex;
-    if (fn_80019BA8() || fn_80161C38()) return;
+    if (isBootOption400Set() || fn_80161C38()) return;
     participantCount = fn_801EA994();
     for (participantIndex = 0; participantIndex < participantCount; participantIndex++) fn_801CCAEC(participantIndex);
 }
 
 void fn_801CB464(void) {
-#define BootOptionBit_400 fn_80019BA8
+#define BootOptionBit_400 isBootOption400Set
 #define ChallengeSubTask_Active fn_80161C38
 #define StatManager_Pause fn_801CCBA4
     /* Pause the stat manager unless a boot option or an active challenge sub-task blocks it. */
@@ -178,27 +178,27 @@ extern void fn_801CCBB4(void);
 /* If not blocked and in the default mode, clear the byte flag at offset 0x10
  * of the game-state object (fn_801CCBB4). */
 void fn_801CB4A0(void) {
-    if (fn_80019BA8() || fn_80161C38()) return;
+    if (isBootOption400Set() || fn_80161C38()) return;
     fn_801CCBB4();
 }
 
 extern void fn_801CCBC4(void);
 void fn_801CB4DC(void) {
     /* Finalize pending awards when no boot option or challenge sub-task is blocking. */
-    if (fn_80019BA8() || fn_80161C38()) return;
+    if (isBootOption400Set() || fn_80161C38()) return;
     fn_801CCBC4();
 }
 
 /* If not blocked and in the default mode, clears the active flag and runs cleanup. */
 void fn_801CB518(void) {
-    if (fn_80019BA8() || fn_80161C38()) return;
+    if (isBootOption400Set() || fn_80161C38()) return;
     lbl_8055E880 = 0;
     fn_801CCCAC();
 }
 
 /* Queue an award event for a player if awards are active and the player entry is valid. */
 void fn_801CB55C(int playerIndex, int param) {
-    if (fn_80019BA8() || fn_80161C38()) return;
+    if (isBootOption400Set() || fn_80161C38()) return;
     if (fn_801CE874(playerIndex)) {
         fn_801CCDAC(0x22205, playerIndex, param);
         fn_801CD4CC(playerIndex, param);
@@ -212,7 +212,7 @@ extern void pushAward(int, int, int);
 // fn_801CB5DC matches with invalid_target scheduling to preserve argument-copy order.
 void fn_801CB5DC(int arg0, int arg1, int arg2) {
     /* If not blocked and in state 0, forward (arg0, arg1, arg2) to pushAward. */
-    if (fn_80019BA8() != 0) goto done;
+    if (isBootOption400Set() != 0) goto done;
     switch (fn_80161C38()) {
     case 0:
         goto action;
@@ -226,9 +226,9 @@ done:
 }
 #pragma scheduling on
 void fn_801CB648(int playerIndex, int arg1, f32 farg0) {
-    /* Conditionally forwards to pushAwardsRaceTime when not blocked by fn_80019BA8 and
+    /* Conditionally forwards to pushAwardsRaceTime when not blocked by isBootOption400Set and
      * fn_80161C38 indicates case 0. */
-    if (fn_80019BA8() != 0) goto done;
+    if (isBootOption400Set() != 0) goto done;
     switch (fn_80161C38()) {
     case 0:
         goto action;
@@ -242,16 +242,16 @@ done:
 }
 #pragma scheduling on
 void fn_801CB6B4(void) {
-    /* Gate check shared by the neighbouring event dispatchers: probe the flag from fn_80019BA8,
+    /* Gate check shared by the neighbouring event dispatchers: probe the flag from isBootOption400Set,
        and only when it is clear probe fn_80161C38; no action follows either result. */
-    if (fn_80019BA8() == 0) {
+    if (isBootOption400Set() == 0) {
         if (fn_80161C38() != 0) return;
     }
 }
 
 /* Dispatches an event through fn_801CCDAC when not in a blocked state. */
 void fn_801CB6E4(int eventId, int contextId, int param) {
-    if (fn_80019BA8() != 0) goto done;
+    if (isBootOption400Set() != 0) goto done;
     switch (fn_80161C38()) {
     case 0:
         goto action;
@@ -264,9 +264,9 @@ done:
     return;
 }
 
-/* If not blocked by fn_80019BA8, forwards the call to fn_801CD130 when fn_80161C38() returns 0. */
+/* If not blocked by isBootOption400Set, forwards the call to fn_801CD130 when fn_80161C38() returns 0. */
 void fn_801CB750(int arg0, int arg1, f32 farg0) {
-    if (fn_80019BA8() != 0) goto done;
+    if (isBootOption400Set() != 0) goto done;
     switch (fn_80161C38()) {
     case 0:
         goto action;
@@ -280,9 +280,9 @@ done:
 }
 
 extern void fn_801CD970(int);
-/* If not blocked by fn_80019BA8 and mode fn_80161C38 is 0, perform action fn_801CD970. */
+/* If not blocked by isBootOption400Set and mode fn_80161C38 is 0, perform action fn_801CD970. */
 void fn_801CB7BC(int arg0) {
-    if (fn_80019BA8() != 0) goto done;
+    if (isBootOption400Set() != 0) goto done;
     switch (fn_80161C38()) {
     case 0:
         goto action;
@@ -299,7 +299,7 @@ extern void fn_801CDDCC(void);
 /* Set up the stats/awards manager's stat block at startup, unless a boot option
    (bit 0x400) or an active challenge sub-task is holding the game in another mode. */
 void fn_801CB808(void) {
-#define BootOptionBit_400 fn_80019BA8 /* lbl_8055D5A0 bit 10, set by a boot option */
+#define BootOptionBit_400 isBootOption400Set /* lbl_8055D5A0 bit 10, set by a boot option */
 #define ChallengeSubTask_Active fn_80161C38 /* the manager's current sub-task, lbl_8055E300 */
 #define StatManager_InitBlock fn_801CDDCC /* build the manager's stat block once tables are loaded */
     if (BootOptionBit_400() || ChallengeSubTask_Active()) return;
@@ -317,7 +317,7 @@ extern void fn_801CE6F8(void);
    Nothing runs while a boot option (bit 0x400) or a live challenge sub-task
    keeps the stat manager off altogether. */
 void fn_801CB844(void) {
-#define BootOptionBit_400 fn_80019BA8 /* lbl_8055D5A0 bit 10, set by a boot option */
+#define BootOptionBit_400 isBootOption400Set /* lbl_8055D5A0 bit 10, set by a boot option */
 #define ChallengeSubTask_Active fn_80161C38 /* the manager's current sub-task, lbl_8055E300 */
 #define StatManager_Update fn_801CE6F8 /* refresh the results panel; idle while the stat tables load */
     if (BootOptionBit_400() || ChallengeSubTask_Active()) return;
@@ -335,7 +335,7 @@ s32 fn_801CB880(void) {
      * at all while the boot option bit 0x400 is set or the challenge sub-task
      * manager has a sub-task up, and otherwise the wait is over once the stat
      * manager has finished - its block state 3, or nothing loaded (fn_801CE75C). */
-#define BootOptionBit_400 fn_80019BA8 /* lbl_8055D5A0 bit 10, set by a boot option */
+#define BootOptionBit_400 isBootOption400Set /* lbl_8055D5A0 bit 10, set by a boot option */
 #define ChallengeSubTask_Active fn_80161C38 /* the manager's current sub-task, lbl_8055E300 */
 #define StatManager_IsComplete fn_801CE75C
     if ((BootOptionBit_400() != 0) || (ChallengeSubTask_Active() != 0)) {
@@ -351,7 +351,7 @@ extern void fn_801CE7A0(void);
 /* Run the award stat manager's teardown, unless the boot option bit or an active
  * challenge sub-task means the stats should be left in place. */
 void fn_801CB8C0(void) {
-#define BootOptionBit_400 fn_80019BA8
+#define BootOptionBit_400 isBootOption400Set
 #define ChallengeSubTask_Active fn_80161C38
 #define StatManager_ReleaseStats fn_801CE7A0
     if (BootOptionBit_400() || ChallengeSubTask_Active()) return;

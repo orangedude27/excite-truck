@@ -413,10 +413,10 @@ s32 fn_8000D764(void) {
     return fn_8000CCB8();
 }
 
-extern s32 fn_80019BA8(void);
+extern s32 isBootOption400Set(void);
 /* Return 1 when boot option bit 0x400 (lbl_8055D5A0 bit 10) is clear. */
 s32 fn_8000C7CC(void) {
-    return fn_80019BA8() == 0;
+    return isBootOption400Set() == 0;
 }
 
 #pragma dont_inline on
