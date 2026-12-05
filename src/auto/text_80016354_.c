@@ -418,7 +418,7 @@ void fn_800169F8(const char *source, int entryIndex) {
  * number is at +8. */
 void *fn_80016BC8(void *arg0, int slot) {
     /* A vehicle as the driver tables keep it (0xA8 bytes, built by
-     * fn_80016ED4); only the fields this look-up reads are named. */
+     * registerDriverFromNode); only the fields this look-up reads are named. */
     struct VehicleInfo {
         int index;        /* +0x00 its place in the vehicle table */
         int number;       /* +0x04 the number the game hands out */
@@ -498,7 +498,7 @@ void fn_80016C1C(void) {
 }
 __declspec(section ".sdata") extern char lbl_80558BD4[];
 __declspec(section ".sdata") extern char lbl_80558BE0[];
-extern void fn_80016ED4(void *);
+extern void registerDriverFromNode(void *);
 extern void fn_80017010(void *);
 #pragma cplusplus on
 extern "C" void fn_80016D14(void **arg0) {
@@ -515,7 +515,7 @@ extern "C" void fn_80016D14(void **arg0) {
     i = 0;
     for (; (child = ((List *)arg0)->get(i)) != 0; i++) {
         if (stricmp(((Node *)child)->name(), lbl_80558BD4) == 0) {
-            fn_80016ED4(child);
+            registerDriverFromNode(child);
         } else if (stricmp(((Node *)child)->name(), lbl_80558BE0) == 0) {
             fn_80017010(child);
         }
@@ -556,7 +556,7 @@ extern char lbl_802FCF10[];
 extern void fn_801345D8(char *, int, const char *, ...);
 #pragma cplusplus on
 /* Registers a car definition from an interface object into the car definition table (lbl_8055D540) at the current count (lbl_8055D54C). */
-extern "C" void fn_80016ED4(void *carDefObj) {
+extern "C" void registerDriverFromNode(void *carDefObj) {
     struct CarDefInterface {
         virtual void m0();
         virtual void m1();
@@ -785,7 +785,7 @@ extern "C" void fn_80017010(void *arg0) {
 #pragma cplusplus reset
 extern char lbl_802FD00C[];
 extern char lbl_802FD040[];
-/* The two lists fn_80016ED4 and fn_80017010 build up, both allocated under the
+/* The two lists registerDriverFromNode and fn_80017010 build up, both allocated under the
  * names in lbl_802FCEA8 and holding at most 50 entries:
  *   DriverInfo  { int id; int number; char name[0x40]; ... }  0x5C bytes
  *   VehicleInfo { int id; int number; ... char name[]; ... }  0xA8 bytes
