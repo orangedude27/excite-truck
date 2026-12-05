@@ -734,7 +734,7 @@ extern int fn_80145E70(void *);
 extern int fn_8001BA74(int);
 extern void fn_801CC8FC(void *);
 extern void fn_801CC8EC(void *);
-extern void *fn_801CC7A0(void *);
+extern void *initSoundNameBlock(void *);
 extern void **fn_801CC784(void *);
 extern void *fn_801CB954();
 extern void fn_801CC768(void *, float);
@@ -746,6 +746,7 @@ extern float lbl_80562A04;
 #pragma processor 750
 #pragma scheduling invalid_target
 void fn_801CC470(void) {
+    #pragma scheduling reset
     register void *object;
     register int i;
     register s32 *table;
@@ -757,7 +758,7 @@ void fn_801CC470(void) {
     if (object != 0) {
         fn_801CC8FC((char *)object + 0x18);
         fn_801CC8EC((char *)object + 0x29C);
-        fn_801CC7A0((char *)object + 0x2C0);
+        initSoundNameBlock((char *)object + 0x2C0);
         *(int *)((char *)object + 0x40) = fn_80145E70(lbl_80337AC8 + 0x19C);
         *(int *)((char *)object + 0x2A4) = fn_80145E70(lbl_80337AC8 + 0x1AC);
         *((unsigned char *)object + 0x10) = 0;
@@ -904,7 +905,7 @@ void **fn_801CC784(void *vec) {
 }
 
 extern void *memset(void *, int, unsigned long);
-/* Initialize a sound-name sub-block: clear the four leading int fields, then fill every fixed-size name slot with the placeholder string "zzz". */ void *fn_801CC7A0(void *block) {
+/* Initialize a sound-name sub-block: clear the four leading int fields, then fill every fixed-size name slot with the placeholder string "zzz". */ void *initSoundNameBlock(void *block) {
     unsigned char *endPtr;
     unsigned char *slot;
     long zero;
