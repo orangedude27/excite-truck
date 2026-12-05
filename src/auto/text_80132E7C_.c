@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern unsigned int lbl_802F8F08[];
+extern unsigned int gCRC32Table[];
 #pragma scheduling invalid_target
 int fn_80132E7C(unsigned char *arg0, int arg1)
 {
@@ -21,12 +21,12 @@ int fn_80132E7C(unsigned char *arg0, int arg1)
   }
   else
   {
-    crc = lbl_802F8F08[0x80];
+    crc = gCRC32Table[0x80];
   }
 
   for (i = 0; i < len; i++)
   {
-    crc = ((crc << 8) | *p++) ^ lbl_802F8F08[(crc >> 24) & 0xff];
+    crc = ((crc << 8) | *p++) ^ gCRC32Table[(crc >> 24) & 0xff];
   }
 
   return ~crc;
