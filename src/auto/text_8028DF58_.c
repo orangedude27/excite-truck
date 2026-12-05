@@ -378,7 +378,7 @@ void fn_8028E398(int arg0) {
 #pragma cplusplus on
 extern "C" int emitterCache[];
 extern "C" int lbl_804B34B0;
-extern "C" char lbl_80348D04[];
+extern "C" char particleTableNotFound[];
 extern "C" int lbl_8055C8E0;
 extern "C" int lbl_8055C8E8;
 extern "C" int findCacheEntryByName(void *, int, int *);
@@ -412,7 +412,7 @@ extern "C" int loadParticleEmitter(const char *tableName) {
     clearEffectArgs(loadState);
     tableObject = (TableObject *)fn_802AE414(tableName);
     if (tableObject == 0) {
-        Abend_Panic(lbl_80348D04, tableName);
+        Abend_Panic(particleTableNotFound, tableName);
     }
     fn_8028E654(loadState, tableObject);
     instance = operatorNew(0xB0, &lbl_8055C8E0);
