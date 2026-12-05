@@ -75,7 +75,7 @@ extern char lbl_8034BCF0[]; /* "modpool: oldest_model is NULL (%d)" */
 /* Reclaim a model-pool slot when the pool is full: clear entries whose load has
  * finished, pick the oldest idle (state 2) entry as a victim and evict it, then
  * poll the load pool. */
-void fn_802CE4F4(void *arg0, int arg1) {
+void modPoolEvictOldestModel(void *arg0, int arg1) {
     void *entry;
     int best;
     int active;

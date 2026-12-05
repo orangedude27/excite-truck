@@ -356,7 +356,7 @@ extern void *fn_802023C8(void);
 extern int fn_802022E4(const Vec *);
 extern int fn_80202378(int, int, int, int);
 extern int fn_802CE744(int, int);
-extern int fn_802CE4F4(int);
+extern int modPoolEvictOldestModel(int);
 #pragma push
 #pragma scheduling invalid_target
 #pragma dont_inline on
@@ -386,7 +386,7 @@ test:
             goto loop;
     }
     sRequestedPosPending = 0;
-    fn_802CE4F4(lbl_8055ECC8);
+    modPoolEvictOldestModel(lbl_8055ECC8);
 }
 void fn_802029FC(void) {
     /* Compute a color/intensity value from current time and apply it to each active entry in lbl_804888E0. */
@@ -394,7 +394,7 @@ void fn_802029FC(void) {
     extern float lbl_805630A4, lbl_805630B0, lbl_805630B4;
     extern int lbl_804888E0[];
     extern float fn_801E7E18(void);
-    extern double fn_8002EFB4();
+    extern double mslFmod();
     extern int fn_802C7A3C(float, float, float);
     extern void fn_802C70AC(int, float *, int, int);
     float color[12];
@@ -403,7 +403,7 @@ void fn_802029FC(void) {
     int computedValue, index;
 
     timeValue = fn_801E7E18();
-    computedValue = fn_802C7A3C(lbl_805630B0 - (float)fn_8002EFB4(timeValue, lbl_805630A8),
+    computedValue = fn_802C7A3C(lbl_805630B0 - (float)mslFmod(timeValue, lbl_805630A8),
                                 lbl_805630A4, lbl_805630B4);
     color[0] = lbl_805630B0;
     color[1] = lbl_805630A4;
@@ -437,7 +437,7 @@ extern int lbl_8055ECC8, lbl_8055ECCC, lbl_8055ECD0;
 extern int lbl_804888E0[];
 extern float lbl_805630A4, lbl_805630B0, lbl_805630B4;
 extern double lbl_805630A8;
-extern double fn_8002EFB4(double);
+extern double mslFmod(double);
 extern int fn_802C7A3C(float, float, float);
 extern void fn_802C70AC(int, float *, int, int);
 int fn_802CE850(int);
