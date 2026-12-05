@@ -6886,7 +6886,7 @@ extern "C" s32 fn_800AE620(s32 fileInfo, s32 sector, s32 modeFlag, s32 outSector
     }
 }
 
-extern "C" s32 VFiPFFAT_LocateReadSpan(void *arg0, u32 arg1, u32 arg2, s32 *clusterOffset, s32 *bytesRemaining) {
+/* Resolve the FAT cluster covering a file offset, report the bytes remaining in its span, and extend the chain via fn_800AE108 when the requested size exceeds the current span. */ extern "C" s32 VFiPFFAT_LocateReadSpan(void *arg0, u32 arg1, u32 arg2, s32 *clusterOffset, s32 *bytesRemaining) {
     /* Compute the cluster index and remaining bytes for a file offset (arg1), resolving the cluster if needed and extending the chain when the requested size exceeds the current span. */
     void *volume = *(void **)((u8 *)arg0 + 0x34);
     s32 offset = *clusterOffset;
