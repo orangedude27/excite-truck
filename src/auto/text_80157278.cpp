@@ -1348,48 +1348,54 @@ extern "C" void* fn_801582A4(void* self, s32 arg1, s32 arg2, void* arg3) {
 
 extern "C" void *fn_802076A0(void *, s32, s32, s32);
 extern "C" f32 lbl_80561778;
-extern "C" void *createCounterSoundHolder(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    /* Initializes a two-slot object holder at arg0: if the slot type (arg3) is not the special "ACAR" case, allocates two objects and sets their default scale/speed fields (1.2f at +4, 1.0f at +8) with dirty flags (+0x4E/+0x4D) when changed; then marks the holder active (+8 = 1). */
-    s32 should_allocate = (hasAcarTag(arg3) == 0);
-    void *firstObj;
-    void *secondObj;
+/* createCounterSoundHolder - initializes the two-slot counter-sound holder at
+ * "holder": clears both slots, and unless the car at carIndex carries the 'ACAR'
+ * tag (hasAcarTag), creates one SoundDash object per sfx name via fn_802076A0
+ * (first at holder+0, second at holder+4). Each new sound gets the default scale
+ * 1.2f (lbl_80561778) at +4 and speed 1.0f (lbl_80561750) at +8, raising the
+ * sound's dirty flags (+0x4E scale, +0x4D speed) when the value differs. Finally
+ * marks the holder active (holder+8 = 1) and returns it. */
+extern "C" void *createCounterSoundHolder(void *holder, s32 firstSfx, s32 secondSfx, s32 carIndex) {
+    s32 shouldAllocate = (hasAcarTag(carIndex) == 0);
+    void *firstSound;
+    void *secondSound;
 
-    *(void **)((u8 *)arg0 + 4) = 0;
-    *(void **)arg0 = 0;
-    if (should_allocate) {
-        firstObj = fn_802076A0((void *)(u32)arg1, 1, arg3, 0);
-        *(void **)arg0 = firstObj;
-        if (firstObj != 0) {
+    *(void **)((u8 *)holder + 4) = 0;
+    *(void **)holder = 0;
+    if (shouldAllocate) {
+        firstSound = fn_802076A0((void *)(u32)firstSfx, 1, carIndex, 0);
+        *(void **)holder = firstSound;
+        if (firstSound != 0) {
             f32 value = lbl_80561778;
-            if (value != *(f32 *)((u8 *)firstObj + 4)) {
-                *((u8 *)firstObj + 0x4e) = 1;
-                *(f32 *)((u8 *)firstObj + 4) = value;
+            if (value != *(f32 *)((u8 *)firstSound + 4)) {
+                *((u8 *)firstSound + 0x4e) = 1;
+                *(f32 *)((u8 *)firstSound + 4) = value;
             }
-            firstObj = *(void **)arg0;
+            firstSound = *(void **)holder;
             value = lbl_80561750;
-            if (value != *(f32 *)((u8 *)firstObj + 8)) {
-                *((u8 *)firstObj + 0x4d) = 1;
-                *(f32 *)((u8 *)firstObj + 8) = value;
+            if (value != *(f32 *)((u8 *)firstSound + 8)) {
+                *((u8 *)firstSound + 0x4d) = 1;
+                *(f32 *)((u8 *)firstSound + 8) = value;
             }
         }
-        secondObj = fn_802076A0((void *)(u32)arg2, 1, arg3, 0);
-        *(void **)((u8 *)arg0 + 4) = secondObj;
-        if (secondObj != 0) {
+        secondSound = fn_802076A0((void *)(u32)secondSfx, 1, carIndex, 0);
+        *(void **)((u8 *)holder + 4) = secondSound;
+        if (secondSound != 0) {
             f32 value = lbl_80561778;
-            if (value != *(f32 *)((u8 *)secondObj + 4)) {
-                *((u8 *)secondObj + 0x4e) = 1;
-                *(f32 *)((u8 *)secondObj + 4) = value;
+            if (value != *(f32 *)((u8 *)secondSound + 4)) {
+                *((u8 *)secondSound + 0x4e) = 1;
+                *(f32 *)((u8 *)secondSound + 4) = value;
             }
-            secondObj = *(void **)((u8 *)arg0 + 4);
+            secondSound = *(void **)((u8 *)holder + 4);
             value = lbl_80561750;
-            if (value != *(f32 *)((u8 *)secondObj + 8)) {
-                *((u8 *)secondObj + 0x4d) = 1;
-                *(f32 *)((u8 *)secondObj + 8) = value;
+            if (value != *(f32 *)((u8 *)secondSound + 8)) {
+                *((u8 *)secondSound + 0x4d) = 1;
+                *(f32 *)((u8 *)secondSound + 8) = value;
             }
         }
     }
-    *(s32 *)((u8 *)arg0 + 8) = 1;
-    return arg0;
+    *(s32 *)((u8 *)holder + 8) = 1;
+    return holder;
 }
 
 /* No-op reset hook: called with a pointer to the initial score-multiplier value
