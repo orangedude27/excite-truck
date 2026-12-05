@@ -1964,7 +1964,7 @@ void wudDeleteAllFiberCopy(void) {
     }
 }
 
-/* Periodic-alarm handler: switch to the WUD device-delete fiber (deleteAllDevicesFiber)
+/* Periodic-alarm handler: switch to the WUD device-delete fiber (wudDeleteAllFiberCopy)
  * on the shared WUD alarm stack, passing through the alarm and context args. */
 void fn_80069EB4(u32 pAlarm, u32 pContext) {
     OSSwitchFiberEx(pAlarm, pContext, 0, 0, deleteAllDevicesFiber, (u8*)&lbl_80393680 + 0x1000);
