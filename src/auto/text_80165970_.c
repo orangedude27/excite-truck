@@ -93,7 +93,7 @@ extern void *memset(void *, int, unsigned int);
 extern unsigned char lbl_8055E32C;
 extern float lbl_805618F0;
 #define FRAME_TIME_STEP lbl_805618F0 /* ~0.0167s, one 60 Hz frame */
-extern float lbl_8055E318;
+extern float gameClock;
 extern float randFloatInRange(int, float, float, float);
 
 extern unsigned char lbl_8055E32A;
@@ -203,7 +203,7 @@ extern "C" void fn_80165A30(void *arg0, int arg1) {
             *(float *)((char *)entry + 8) = z;
             *(int *)((char *)entry + 0x10) = minusOne;
             *(float *)((char *)entry + 0xC) =
-                lbl_8055E318 - ((float (*)(int, float, float))randFloatInRange)(3, 0.0f, 2.0f * z);
+                gameClock - ((float (*)(int, float, float))randFloatInRange)(3, 0.0f, 2.0f * z);
         }
         j++;
     }
@@ -676,7 +676,7 @@ void fn_80166898(void) {
     offset = 0;
     scale = lbl_805618A0;
     lbl_8055E320 = zero;
-    lbl_8055E318 = zero;
+    gameClock = zero;
     lbl_8055E31C = zero;
     while (i < *(int *)((char *)*(unsigned char * volatile *)&lbl_8055E32C + 4)) {
         holder = *(unsigned char * volatile *)&lbl_8055E32C;
@@ -687,7 +687,7 @@ void fn_80166898(void) {
         *(float *)(p1 + 8) = height;
         *(float *)(p1 + 0x14) = zero;
         *(float *)(p1 + 0x10) = zero;
-        *(float *)(p1 + 0x1C) = lbl_8055E318 + ((float (*)(int, float, float))randFloatInRange)(3, arg1, arg2);
+        *(float *)(p1 + 0x1C) = gameClock + ((float (*)(int, float, float))randFloatInRange)(3, arg1, arg2);
         *(float *)(p1 + 0x20) = zero;
         *(float *)(p1 + 0x24) = height;
         *(float *)(p1 + 0x28) = zero;
@@ -695,7 +695,7 @@ void fn_80166898(void) {
         *(float *)(p1 + 0x34) = zero;
         *(float *)(p1 + 0x40) = zero;
         *(float *)(p1 + 0x3C) = zero;
-        *(float *)(p1 + 0x54) = lbl_8055E318 - ((float (*)(int, float, float))randFloatInRange)(3, zero, scale * *(float *)(p1 + 0x50));
+        *(float *)(p1 + 0x54) = gameClock - ((float (*)(int, float, float))randFloatInRange)(3, zero, scale * *(float *)(p1 + 0x50));
         *(int *)(p1 + 0x58) = zeroInt;
         p1[0x5C] = zeroInt; p1[0x5E] = zeroInt; p1[0x5D] = zeroInt; p1[5] = zeroInt; p1[0x5F] = zeroInt; p1[0x60] = zeroInt; p1[0x2C] = zeroInt;
         *(float *)(p1 + 0x30) = zero;
@@ -712,7 +712,7 @@ void fn_80166898(void) {
         callArg = lbl_8056189C;
         p2 = *(unsigned char **)&lbl_8042FEB0 + offset;
         *(int *)(p2 + 0x10) = minusOne;
-        *(float *)(p2 + 0xC) = lbl_8055E318 - ((float (*)(int, float, float))randFloatInRange)(3, callArg, scale * *(float *)(p2 + 8));
+        *(float *)(p2 + 0xC) = gameClock - ((float (*)(int, float, float))randFloatInRange)(3, callArg, scale * *(float *)(p2 + 8));
         j++;
         offset += 0x14;
     }
@@ -763,7 +763,7 @@ extern "C" void fn_80166A24(void)
     return;
   }
   wasActive = ((int (*)(void)) fn_8016616C)();
-  lbl_8055E318 = sCurrentGameTime;
+  gameClock = sCurrentGameTime;
   lbl_8055E31C = lbl_805618D0;
   temp = *(((unsigned char *) (&lbl_8042FE38)) + 0x4D);
   if (temp != 0)
@@ -881,7 +881,7 @@ float fn_80166DD4(void *entry) {
     rangeEnd = *(float *)((char *)entry + 0xC);
     rangeStart = *(float *)((char *)entry + 8);
     if ((float)__fabs(rangeStart - rangeEnd) <= lbl_80558DC4) return *(float *)entry;
-    normalized = (lbl_8055E318 - rangeStart) / (rangeEnd - rangeStart);
+    normalized = (gameClock - rangeStart) / (rangeEnd - rangeStart);
     outEnd = *(float *)((char *)entry + 4);
     outStart = *(float *)entry;
     t = lbl_805618D0;
@@ -921,7 +921,7 @@ void fn_80166E68(float *ramp, float newTarget)
   {
     oldTarget = ((volatile float *) ramp)[1];
     oldValue = ramp[0];
-    t = (lbl_8055E318 - ramp[2]) / (endTime - ramp[2]);
+    t = (gameClock - ramp[2]) / (endTime - ramp[2]);
     clampedT = lbl_805618D0;
     clampedT = (clampedT < t) ? (clampedT) : (t);
     clampedT = (clampedT > lbl_8056189C) ? (clampedT) : (lbl_8056189C);
@@ -929,25 +929,25 @@ void fn_80166E68(float *ramp, float newTarget)
   }
   ramp[1] = newTarget;
   ramp[0] = value;
-  ramp[2] = lbl_8055E318;
+  ramp[2] = gameClock;
   {
     double targetD = newTarget;
     double currentD = value;
     newTarget = ((float)currentD) - ((float)targetD);
-    ramp[3] = lbl_8055E318 + ((float)__fabs(newTarget) / ramp[4]);
+    ramp[3] = gameClock + ((float)__fabs(newTarget) / ramp[4]);
   }
 }
 
 void fn_80166F3C(float *out) {
-#define gClock lbl_8055E318
+#define gClock gameClock
     /* Store the global clock plus a slot-3 random offset; the caller passes the offset range in the incoming float argument registers. */
     *out = gClock + ((float (*)(int))randFloatInRange)(3);
 #undef gClock
 }
 
 int fn_80166F78(float *time) {
-    /* True once the global clock (lbl_8055E318) has passed *time. */
-    return lbl_8055E318 > *time;
+    /* True once the global clock (gameClock) has passed *time. */
+    return gameClock > *time;
 }
 
 extern double fn_8002EFB4(float, float, float);
@@ -959,7 +959,7 @@ float fn_80166F90(float * __restrict params) {
     /* Compute a smooth ping-pong interpolation between params[0] and params[1]
      * over time, using params[2] as the half-period and params[3] as the phase offset. */
     float period = 2.0f * params[2];
-    float elapsed = lbl_8055E318 - params[3];
+    float elapsed = gameClock - params[3];
     float phase;
     float eased;
     float start;
@@ -1025,11 +1025,11 @@ extern "C" void fn_8016707C(void *arg0, register void **arg1) {
         entry->unk58 = (void *)0;
         randValue = ((float (*)(int, float, float))randFloatInRange)(3, 2.0f, 5.0f);
         randMax = lbl_805618E0;
-        scheduledTime = lbl_8055E318 + randValue;
+        scheduledTime = gameClock + randValue;
         randMin = lbl_805618DC;
         entry->unk1C = scheduledTime;
         nextRandValue = ((float (*)(int, float, float))randFloatInRange)(3, randMin, randMax);
-        entry->unk20 = lbl_8055E318 + nextRandValue;
+        entry->unk20 = gameClock + nextRandValue;
         return;
     }
 
@@ -1051,11 +1051,11 @@ extern "C" void fn_8016707C(void *arg0, register void **arg1) {
     entry->unk58 = slot;
     randValue = ((float (*)(int, float, float))randFloatInRange)(3, lbl_805618A0, lbl_805618E4);
     randMax = lbl_805618E0;
-    scheduledTime = lbl_8055E318 + randValue;
+    scheduledTime = gameClock + randValue;
     randMin = lbl_805618DC;
     entry->unk1C = scheduledTime;
     nextRandValue = ((float (*)(int, float, float))randFloatInRange)(3, randMin, randMax);
-    entry->unk20 = lbl_8055E318 + nextRandValue;
+    entry->unk20 = gameClock + nextRandValue;
 }
 
 #pragma pop
@@ -1166,7 +1166,7 @@ typedef struct LfoEntry {
     char pad_00[0x34];
     float fadeStartValue; /* +0x34 value before / without the fade */
     float fadeEndValue;   /* +0x38 value once the fade is over */
-    float fadeStartTime;  /* +0x3C fade start on the lbl_8055E318 clock */
+    float fadeStartTime;  /* +0x3C fade start on the gameClock clock */
     float fadeEndTime;    /* +0x40 fade end; equal to the start means no fade */
     float unk44;          /* +0x44 */
     float lfoMin;         /* +0x48 LFO output at its lowest point */
@@ -1189,7 +1189,7 @@ typedef struct LfoEntry {
 #pragma processor 750
 #pragma use_lmw_stmw off
 /* Sample an automation entry's triangle LFO into *lfoOut and return its fade weight, both zero while the automation list is off. */ float sampleAutomationEntry(int entryIndex, float *lfoOut) {
-    /* Sample automation entry `entryIndex` on the lbl_8055E318 clock: *lfoOut gets
+    /* Sample automation entry `entryIndex` on the gameClock clock: *lfoOut gets
      * its triangle LFO, smoothed with smoothstep and scaled into [+0x48, +0x4C],
      * and the return value is the entry's fade weight, interpolated from +0x34 to
      * +0x38 across +0x3C..+0x40. Both are 0 while the automation list is off. */
@@ -1202,7 +1202,7 @@ typedef struct LfoEntry {
         holder = *(void **)&lbl_8055E32C;
         entry = (LfoEntry *)((char *)*(void **)holder + entryIndex * 0x88);
         cycleFactor = CYCLE_FACTOR;
-        clock = lbl_8055E318;
+        clock = gameClock;
         period2 = entry->lfoPeriod;
         phaseStart = entry->lfoPhase;
         period2 = cycleFactor * period2;
@@ -1246,7 +1246,7 @@ typedef struct LfoEntry {
         fadeTo = entry->fadeEndValue;
         fadeFrom = entry->fadeStartValue;
         mix = FLOAT_ONE;
-        elapsed = (lbl_8055E318 - fadeStart) / (fadeEnd - fadeStart);
+        elapsed = (gameClock - fadeStart) / (fadeEnd - fadeStart);
         if (mix < elapsed) {
             mix = FLOAT_ONE;
         } else {
@@ -1352,7 +1352,7 @@ extern float lbl_805618EC;
 extern float lbl_805618D8;
 extern float lbl_805618DC;
 extern float lbl_805618E0;
-extern float lbl_8055E318;
+extern float gameClock;
 
 extern float randFloatInRange(int, float, float, float);
 extern void fn_80128670(void *);
