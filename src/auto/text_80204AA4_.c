@@ -37,7 +37,7 @@ int *getSceneContestName(void) {
 
 /* Return the 0xC-byte type descriptor {name, display name, property key}
  * for the given scene/type index. */
-void *fn_80204B18(int typeIndex) {
+void *getSceneTypeEntry(int typeIndex) {
     return sTypeEntries + typeIndex * TYPE_ENTRY_SIZE;
 }
 
@@ -134,7 +134,7 @@ extern "C" void buildDifficultyInfo(void)
     *(int *)((char *)info + 12) = 0;
     *(int *)((char *)info + 16) = 0;
     *groupSlot = getValueFile(DIFFICULTY_VAL);
-    typeEntry = fn_80204B18(sceneType);
+    typeEntry = getSceneTypeEntry(sceneType);
     groupValue = ((PropertyGroup *)*groupSlot)->get(*(int *)((char *)typeEntry + 8));
     *(void **)((char *)info + 8) = groupValue;
     if (stageIndex >= 0 && stageIndex < fn_80012854()) {
@@ -446,7 +446,7 @@ extern "C" int getDifficultyProperty(const char *propName, int typeIndex, int st
     lookup.stage = 0;
     lookup.contest = 0;
     lookup.group = getValueFile(DIFFICULTY_VAL);
-    typeEntry = (char *)fn_80204B18(typeIndex);
+    typeEntry = (char *)getSceneTypeEntry(typeIndex);
     lookup.current = ((ValueGroup *)lookup.group)->get(*(int *)(typeEntry + 8));
     if (stageIndex >= 0 && stageIndex < fn_80012854()) {
         void *stageProps = *(void **)((char *)((StageEntryOf)fn_8001285C)(stageIndex) + 0x20);
@@ -562,7 +562,7 @@ inline DiffLookup802054EC::DiffLookup802054EC(int type, int stageIndex) {
     stage = 0;
     contest = 0;
     group = getValueFile(lbl_8033BBE4);
-    entry = (char *)((void *(*)(int))fn_80204B18)(type);
+    entry = (char *)((void *(*)(int))getSceneTypeEntry)(type);
     current = ((ValueGroup *)group)->get(*(int *)(entry + 8));
     if (stageIndex >= 0 && stageIndex < fn_80012854()) {
         void *props = *(void **)((char *)((void *(*)(int))fn_8001285C)(stageIndex) + 0x20);
