@@ -2840,9 +2840,10 @@ int fn_8006B598(void *addr) {
     u8 *deviceInfo;
     u32 interrupts;
     u8 status;
-    /* Logs and removes a WUD device by address: prints device details, removes HID pairing
-       and security records when matching, updates active device counts, clears the record, and
-       restores interrupts. */
+    /* WUD SDK's WUDiRemoveDevice(): removes a paired device by BD_ADDR. Traces the
+       device's handle and address, drops its HID pairing when the record is a CNT
+       accessory, deletes the Bluetooth security record, decrements the standard or
+       simple-pairing device count, and wipes the record. */
     interrupts = OSDisableInterrupts();
     DBPrintf_8006CFA8((const char *)(strings + 0x600));
     deviceInfo = WUDiGetDevInfo((u8 *)addr);
