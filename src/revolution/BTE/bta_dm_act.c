@@ -1430,7 +1430,7 @@ static void bta_dm_init_compress(void)
 	L2CA_RegisterCompression(&bta_dm_l2cap_server_compress_cback, 0);
 }
 
-static void bta_dm_compress_cback(tBTA_SYS_CONN_STATUS status, UINT8 id,
+/* BTA DM connection-status callback for L2CAP compression: on connect, checks the compression config and marks the matching service slot active (state 1) unless disallowed; on disconnect, resets its slot to state 0. */ static void bta_dm_compress_cback(tBTA_SYS_CONN_STATUS status, UINT8 id,
                                   UINT8 app_id, BD_ADDR peer_addr)
 {
 	// Yes, they are defined like this.
