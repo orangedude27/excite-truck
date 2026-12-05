@@ -277,7 +277,7 @@ extern "C" s32 sdCardBusy;
 extern "C" s32 sdLibHeap;
 extern "C" s32 *sdIoctlBuffer;
 extern "C" void *lbl_8055DD7C;
-extern "C" const char lbl_8031B838[];
+extern "C" const char sdCardMessages[];
 extern "C" const char lbl_8031B878[];
 extern "C" s32 IOS_Open(const char *, s32);
 extern "C" s32 IOS_Ioctl(s32, s32, void *, s32, void *, s32);
@@ -14262,7 +14262,7 @@ extern "C" u8 fn_800BA974(s32 arg0, u8 *arg1, s32 arg2) {
     #define SDCB_HEAP       sdLibHeap    /* SD library heap */
     #define SDCB_BUSY       sdCardBusy    /* "one request at a time" flag */
     #define SDCB_STATUS     sdCardStatus    /* status word: 0x10000 once the card was set up */
-    #define SDCB_MSG        lbl_8031B838
+    #define SDCB_MSG        sdCardMessages
     #define SDCB_RESET_MSG  lbl_8031B878
     #define SDCB_CMD_READ   0x12
     #define SDCB_CMD_WRITE  0x19
@@ -14502,7 +14502,7 @@ extern "C" s32 getSdCardCapacity(u32 *outSize, u16 *outBlockSize) {
    and ioctl 2 reads one (the answer lands in the library's scratch buffer
    sdIoctlBuffer).  Both take the 0x18 byte block the library allocated at
    lbl_8055DD7C.  The game's own report strings name the two helpers
-   ISD_SetHCRegister and ISD_GetHCRegister (lbl_8031B838 +0xC4 and +0x60). */
+   ISD_SetHCRegister and ISD_GetHCRegister (sdCardMessages +0xC4 and +0x60). */
 #define SD_IOCTL_SET_HC_REG 1
 #define SD_IOCTL_GET_HC_REG 2
 
@@ -14515,7 +14515,7 @@ struct SDHostRegIoctl {
 };
 
 extern "C" s32 fn_800BABD0(void *arg0, s32 arg1, s32 *arg2, s32 arg3) {
-    const char *logStrings = lbl_8031B838;
+    const char *logStrings = sdCardMessages;
     s32 result;
 
     /* Issue IOS ioctl 2 for the given device/args; on success return the 4-byte output value via arg2. */
@@ -14544,7 +14544,7 @@ extern "C" s32 fn_800BABD0(void *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     return result;
 }
 
-/* ISD_SetHCRegister - the name this function's own report prints (lbl_8031B838 +
+/* ISD_SetHCRegister - the name this function's own report prints (sdCardMessages +
  * 0xC4).  Writes one SD host-controller register through the IOS SD module's
  * ioctl 1: "device" is the IosDevice whose IOS handle (+0x00) the ioctl goes to,
  * and the library's shared parameter block gets the register at +0x00, arg3 at
@@ -14553,7 +14553,7 @@ extern "C" s32 fn_800BABD0(void *arg0, s32 arg1, s32 *arg2, s32 arg3) {
  * NULL, or IOS failed; every failure ends in the "%s: exit rc is 0x%X" report.
  * SDCard_SetBusWidth read-modify-writes register 0x28 with it to switch the bus width. */
 extern "C" s32 fn_800BACC4(void *device, s32 reg, s32 *value, s32 arg3) {
-    const char *logStrings = lbl_8031B838;
+    const char *logStrings = sdCardMessages;
     s32 result;
     if (sdLibHeap < 0) { /* the SD library's heap: not initialised */
         result = (s32)0xC1000000;
@@ -14580,7 +14580,7 @@ extern "C" s32 fn_800BACC4(void *device, s32 reg, s32 *value, s32 arg3) {
 
 extern "C" s32 readSdCardStatus(void *device, u32 *outValue) {
     /* Issues IOS ioctl 0xB to read a 4-byte value into the shared buffer, serializing access with the shared mutex/busy flag. */
-    const char *logStrings = lbl_8031B838;
+    const char *logStrings = sdCardMessages;
     s32 result = (s32)0xC1000000;
 
     if (sdLibHeap >= 0 && outValue != 0) {
@@ -14650,7 +14650,7 @@ extern "C" s32 *sdIoctlBuffer;
 extern "C" s32 lbl_8055DD78;
 extern "C" void *lbl_8055DD7C;
 extern "C" u8 sdCardMutex[0x18];
-extern "C" const char lbl_8031B838[];
+extern "C" const char sdCardMessages[];
 extern "C" s32 runSdCardCommand(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 SDCard_SetBusWidth(void *, s32, s32);
 extern "C" s32 IOS_Ioctl(s32, s32, void *, s32, void *, s32);
@@ -14747,12 +14747,12 @@ struct SDCmdRequest {
  * sdCardMutex its mutex and sdCardBusy the "one request at a time" flag -
  * cleared when the request ends, which for a callback request is when the
  * callback runs.  sdIoctlBuffer and lbl_8055DD78 are its ioctl scratch buffers.
- * lbl_8031B838 is the base of the library's message strings; the second
+ * sdCardMessages is the base of the library's message strings; the second
  * argument of the "%s: ..." reports is the reporting function's name, here at
  * +0x398 (its write twin fn_800BB81C uses the one at +0x438).
  */
 /* Read whole 0x200-byte blocks from an open SD card into buffer, optionally completing asynchronously via callback; set up an unconfigured card first (read CSD, set block size and 4-bit bus). */ extern "C" s32 readSdCardBlocks(s32 device, s32 offset, s32 buffer, s32 length, s32 callback, s32 callbackArg) {
-const char *messages=lbl_8031B838;
+const char *messages=sdCardMessages;
 u32 blockSize=0x200; /* size of one block of the transfer */
 if((u32)length<=0x200)blockSize=(u32)length;
 u32 blocks=(u32)length>>9;
@@ -14805,12 +14805,12 @@ return result;
  *
  * This is the write twin of fn_800BB4E0: same IosDevice block, same SD library
  * mutex sdCardMutex and "one request at a time" flag sdCardBusy, same
- * message strings lbl_8031B838 - only the MMC command (0x19
+ * message strings sdCardMessages - only the MMC command (0x19
  * WRITE_MULTIPLE_BLOCK), the cache operation and the name the reports print
  * (messages+0x438) differ.
  */
 extern "C" s32 SDCard_writeBlocks(s32 device, s32 offset, s32 buffer, s32 length, s32 callback, s32 callbackArg) {
-const char *messages=lbl_8031B838;
+const char *messages=sdCardMessages;
 u32 blockSize=0x200; /* size of one block of the transfer */
 if((u32)length<=0x200)blockSize=(u32)length;
 u32 blocks=(u32)length>>9;
@@ -14854,7 +14854,7 @@ return result;
 
 extern "C" s32 fn_800BBB58(s32 arg0, void **arg1) {
     const char *pathTable;
-    const char *messages = lbl_8031B838;
+    const char *messages = sdCardMessages;
     s32 handle;
     s32 returnValue = 0;
 
@@ -14903,7 +14903,7 @@ extern "C" s32 runSdCardCommand(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32
 extern "C" s32 sdCardBusy;
 extern "C" s32 *sdIoctlBuffer;
 extern "C" u8 sdCardMutex[0x18];
-extern "C" const char lbl_8031B838[];
+extern "C" const char sdCardMessages[];
 extern "C" s32 readSdCardScr(void *, s32 *);
 extern "C" s32 IOS_Ioctl(s32, s32, void *, s32, void *, s32);
 
@@ -14923,7 +14923,7 @@ extern "C" void *lbl_8055DD84;
 /* One-time IPC/IOS setup: create the shared heap, its mutex and buffers, copy
  * the device path strings, and report -22 if any allocation fails. */
 extern "C" s32 IPC_initHeap(void) {
-#define gIpcErrorText  lbl_8031B838
+#define gIpcErrorText  sdCardMessages
 #define gIpcMutex      sdCardMutex
 #define gIpcPaths      lbl_80407580
 #define gIpcBufferBase lbl_8055DD84
@@ -14993,7 +14993,7 @@ extern "C" s32 IPC_initHeap(void) {
 #pragma opt_strength_reduction off
 extern "C" s32 fn_800BBEA4(IosDevice *dev, s32 arg1, s32 *arg2, s32 arg3) {
     s32 cmd = arg1;
-    const char *str = lbl_8031B838;
+    const char *str = sdCardMessages;
     s32 r30 = 3;
     s32 field10 = dev->field10;
     s32 res;
@@ -15075,7 +15075,7 @@ extern "C" s32 fn_800BACC4(void *, s32, s32 *, s32);
  * a register field via SD ioctls, reporting errors through OSReport.
  */
 /* Select 1- or 4-bit SD card bus width via CMD55/CMD6 and a read-modify-write of host register 0x28. */ extern "C" s32 SDCard_SetBusWidth(void *sdCtx, s32 mode, s32 unused) {
-    const char *sdMsgBase = lbl_8031B838;
+    const char *sdMsgBase = sdCardMessages;
     s32 regValue;
     s32 responseBuf[6];
     s32 result;
@@ -15109,9 +15109,9 @@ extern "C" s32 fn_800BACC4(void *, s32, s32 *, s32);
 
 /* Read the SD card's SCR register into outData: set a 4-byte block length, send CMD55 then ACMD51, log the result, and restore the 512-byte block length. Returns 0 on success or an error code. */ s32 readSdCardScr(void *device, s32 *outData) {
     /* Issues a sequence of SD card ioctl commands via runSdCardCommand to query data
-       into outData (and logs progress/results via OSReport strings in lbl_8031B838).
+       into outData (and logs progress/results via OSReport strings in sdCardMessages).
        Returns 0 on success or an error/status code (0xC1000000 if outData is NULL). */
-    const char *baseStr = lbl_8031B838;
+    const char *baseStr = sdCardMessages;
     s32 ioctlReply[4];
     s32 result = (s32)0xC1000000;
     if (outData != 0) {
@@ -27855,7 +27855,7 @@ extern "C" void fn_800A71D0(void *, s32);
      * is non-zero, allocates a 0x1c-byte async request for sdCommandAsyncComplete and leaves it
      * running; otherwise issues a synchronous ioctlv and copies the first response word
      * to responseOut if provided. Frees the command block on the synchronous/error path. */
-    const char *messages = lbl_8031B838;
+    const char *messages = sdCardMessages;
     s32 inCount, outCount, result;
     s32 *cmdBuf, *ioctlv;
 
@@ -27945,13 +27945,13 @@ extern "C" s32 IOS_IoctlAsync(s32, s32, void *, s32, void *, s32, void *, void *
  * callback, or IOS refused it).  A command that moves data (the 0x19 write of
  * SDCard_writeBlocks) describes its buffer inside the block; the read path
  * uses the ioctlv twin sdCommandIoctlv instead, which hands the buffer to IOS as
- * its own vector.  sdLibHeap is the SD library's heap and lbl_8031B838 its
+ * its own vector.  sdLibHeap is the SD library's heap and sdCardMessages its
  * message strings.
  */
 extern "C" s32 runSdCardCommand(s32 fd, s32 command, s32 type, s32 responseKind,
                                 s32 argument, s32 buffer, s32 count, s32 blockSize,
                                 s32 writeFlag, s32 response, s32 callback, s32 callbackArg) {
-    const char *messages = lbl_8031B838;
+    const char *messages = sdCardMessages;
     s32 res;
     SDCmdBlock *cmd;
     SDCmdRequest *cb;
@@ -28014,7 +28014,7 @@ done:
 extern "C" s32 setupSdCard(void *arg0) {
     /* Reads 4 bytes from IOS device ioctl 4 into the shared buffer and stores the value/status on arg0 while serializing access with the mutex/busy flag. */
     /* Fix note: preserve the device-read result while clearing the shared busy flag on every completed ioctl. */
-    const char *logStrings = lbl_8031B838;
+    const char *logStrings = sdCardMessages;
     s32 ioctlStatus;
 
     if (sdLibHeap < 0) {
