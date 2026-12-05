@@ -728,18 +728,18 @@ extern "C" void refreshControlBindings(void *controlTable) {
         char bindingText[0x14];
     } frame;
     register int zero = 0;
-    register char *controlEntry;
+    register char *controlRow;
     int row;
     Interface *bindingSource;
 
     fn_8022D76C();
     frame.contextId = *(int *)((char *)controlTable + 0x30);
-    controlEntry = &gDefaultControls[zero];
+    controlRow = &gDefaultControls[zero];
     frame.terminator = zero;
-    for (row = 0; row < 0x11; row++, controlEntry += 8) {
-        UITable_WriteCell(controlTable, row, 0, (long)*(char **)getControlInfo(*(char **)controlEntry), 0);
+    for (row = 0; row < 0x11; row++, controlRow += 8) {
+        UITable_WriteCell(controlTable, row, 0, (long)*(char **)getControlInfo(*(char **)controlRow), 0);
         bindingSource = *(Interface **)((char *)controlTable + 0x34);
-        fn_801A7974((const char *)&frame.lookupResult, (int)*(char **)controlEntry, (int)bindingSource->query());
+        fn_801A7974((const char *)&frame.lookupResult, (int)*(char **)controlRow, (int)bindingSource->query());
         if (frame.lookupResult == 0) {
             char c;
             char *src = gNothingLabel;
