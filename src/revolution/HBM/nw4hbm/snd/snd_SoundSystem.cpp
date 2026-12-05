@@ -15,6 +15,7 @@ namespace {
 bool sInitialized = false;
 }
 
+// Initializes the sound system: SYSCONF read, output mode from sound mode, and the task/sound threads; a no-op if already initialized.
 void SoundSystem::InitSoundSystem(s32 soundThreadPriority, s32 dvdThreadPriority) {
     if (sInitialized) {
         return;
