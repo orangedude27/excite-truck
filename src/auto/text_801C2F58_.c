@@ -37,7 +37,7 @@ extern void DBPrintf_80179758(const char *, ...);
 /* Text field the debug menu's "set ..." items read; the strings it copies into
  * hold space-separated name lists, which fn_801C3954 turns into a player mask
  * (the entry mask is mask(sWhoList) & ~mask(sWhoNotList)). */
-#define sInputLine           lbl_804380F0 /* 256-byte line the on-screen text field edits */
+#define sInputLine           consoleLine /* 256-byte line the on-screen text field edits */
 #define sWhoList             lbl_80438280 /* names the entry applies to */
 #define sWhoNotList          lbl_80438380 /* names the entry skips */
 #define sInterludeWhoList     lbl_804384A8 /* names the AI-think interlude entry applies to */
@@ -126,7 +126,7 @@ extern f32 lbl_805629CC;
 extern u8* getRegisteredObject(s32);
 extern Vec lbl_80438268;
 extern Vec lbl_8043848C;
-extern char lbl_804380F0[256];
+extern char consoleLine[256];
 extern f32 lbl_8055E834;
 extern f32 lbl_8055F47C;
 extern s32 lbl_80499050[];
@@ -1710,7 +1710,7 @@ void fn_801C6CB4(void) {
 #pragma inline off
 void fn_801C6CBC(void) {
     /* Appends the nearest-index result for the debug reference position to the debug text buffer. */
-#define debugTextBuffer lbl_804380F0
+#define debugTextBuffer consoleLine
 #define debugTextFormat lbl_8055AA4C
 #define debugRefPosition lbl_80438268
 #define Debug_FindNearestIndex fn_801C6C28
@@ -1751,7 +1751,7 @@ void fn_801C72F0(void) {
     /* Initializes a race/event text entry (type 7), copies its label, formats a timestamp message, sorts the entry table, and refreshes display state. */
     void *entry = fn_801C3C80();
     ((s32 *)entry)[2] = 7;
-    strncpy((char *)entry + 0x10C, lbl_804380F0, 0x1FF);
+    strncpy((char *)entry + 0x10C, consoleLine, 0x1FF);
     sprintf(lbl_80437FC0, lbl_80336EE8, (double)((f32 *)entry)[0]);
     qsort((void *)(s32)lbl_8055E7F8, (size_t)lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))fn_801C3B7C);
     fn_801C957C(0);
@@ -1930,7 +1930,7 @@ void fn_801C7698(void) {
      * entry's time negative, otherwise adjust each following entry's time via
      * fn_801C3450, re-sort the timeline, and close the text field. */
     if (lbl_8055E7F0 > 0) {
-        deltaTime = (f32)atof(lbl_804380F0);
+        deltaTime = (f32)atof(consoleLine);
         entryIndex = lbl_8055E828;
         entryOffset = entryIndex * 0x30C;
         entryTime = *(f32 *)((char *)(*(volatile s32 *)&lbl_8055E7F8) + entryOffset);
@@ -2135,11 +2135,11 @@ extern f64 atof(const char *);
 /* Parses the input line as a float, stores it as the menu position Z with X/Y zeroed,
  * and clears the input line. */
 void fn_801C7A6C(void) {
-    f32 value = (f32)atof(lbl_804380F0);
+    f32 value = (f32)atof(consoleLine);
     lbl_80438498.x = lbl_80562970;
     lbl_80438498.y = lbl_80562970;
     lbl_80438498.z = value;
-    strcpy(lbl_804380F0, lbl_8055AA44);
+    strcpy(consoleLine, lbl_8055AA44);
 }
 
 #pragma push
@@ -2149,14 +2149,14 @@ extern Vec lbl_8043848C;
 /* Save the current string buffer into the "who" buffer, clear the current buffer,
    and default the "who" buffer to "nobody" if it ended up empty. */
 void fn_801C7AC4(void) {
-    strcpy(lbl_80438280, lbl_804380F0);
-    strcpy(lbl_804380F0, lbl_8055AA44);
+    strcpy(lbl_80438280, consoleLine);
+    strcpy(consoleLine, lbl_8055AA44);
     if (lbl_80438280[0] == 0) strcpy(lbl_80438280, lbl_8055A95C);
 }
 void fn_801C7B28(void) {
     /* Save the current console input line, clear it, default the saved line to "nobody" if empty, and reset the menu action state. */
-    strcpy(lbl_80438380, lbl_804380F0);
-    strcpy(lbl_804380F0, lbl_8055AA44);
+    strcpy(lbl_80438380, consoleLine);
+    strcpy(consoleLine, lbl_8055AA44);
     if (lbl_80438380[0] == 0)
         strcpy(lbl_80438380, lbl_8055A95C);
     lbl_8055E868 = fn_801C6CB0;
@@ -2251,11 +2251,11 @@ void fn_801C7EF4(void) {
 }
 
 extern char lbl_8055A964[7];
-/* Saves the current string buffer (lbl_804380F0) into lbl_80438280, clears the
+/* Saves the current string buffer (consoleLine) into lbl_80438280, clears the
  * current buffer, and defaults the saved buffer to "all" if it is empty. */
 void fn_801C7F00(void) {
-    strcpy(lbl_80438280, lbl_804380F0);
-    strcpy(lbl_804380F0, lbl_8055AA44);
+    strcpy(lbl_80438280, consoleLine);
+    strcpy(consoleLine, lbl_8055AA44);
     if (lbl_80438280[0] == 0) strcpy(lbl_80438280, lbl_8055A964);
 }
 
@@ -2449,7 +2449,7 @@ void fn_801C82E0(void) {
 #pragma pop
 void fn_801C83D0(void) {
     /* Set interlude duration from a text buffer and refresh the display string. */
-#define sInterludeDurationText  lbl_804380F0
+#define sInterludeDurationText  consoleLine
 #define sInterludeDurationLabel lbl_80437FC0
 #define sInterludeDurationFmt   lbl_80336FDC
 #define sInterludeDuration      lbl_8055A958
@@ -3205,7 +3205,7 @@ int fn_801C957C(int enabled)
 {
     u8 *table;
     if (enabled != 0) {
-        strcpy(lbl_804380F0, lbl_8055AA44);
+        strcpy(consoleLine, lbl_8055AA44);
         table = (u8 *)lbl_80337474;
         table[lbl_8055E824] = 0x1E;
     } else {
@@ -3276,8 +3276,8 @@ s32 fn_801C9708(s32 arg0) {
         break;
     case 0x8:
     case 0x12E:
-        if (strlen(lbl_804380F0) != 0) {
-            *(char*)((u32)lbl_804380F0 + strlen(lbl_804380F0) - 1) = 0;
+        if (strlen(consoleLine) != 0) {
+            *(char*)((u32)consoleLine + strlen(consoleLine) - 1) = 0;
         }
         break;
     default:
@@ -3285,10 +3285,10 @@ s32 fn_801C9708(s32 arg0) {
             (arg0 >= 0x30 && arg0 <= 0x39) ||
             arg0 == 0x3A || arg0 == 0x2E ||
             arg0 == 0x20 || arg0 == 0x2D) {
-            u32 length = strlen(lbl_804380F0);
+            u32 length = strlen(consoleLine);
             if (length < 0xFF) {
-                lbl_804380F0[length] = (char)arg0;
-                temp = (u32)lbl_804380F0;
+                consoleLine[length] = (char)arg0;
+                temp = (u32)consoleLine;
                 *(char*)(length + temp + 1) = 0;
             }
         }
@@ -3752,7 +3752,7 @@ void fn_801C9514(void);
 #define INTERLUDE_FILE    lbl_8033701C /* 'l' saves the timeline here */
 #define KEY_CURSOR_LEFT   0x126        /* debug keyboard cursor messages */
 #define KEY_CURSOR_RIGHT  0x128
-#define console_text_key  fn_801C9708  /* edits the console line lbl_804380F0 */
+#define console_text_key  fn_801C9708  /* edits the console line consoleLine */
 #define physics_switch    fn_80176780  /* new mode + PHYS_FLAG_* bits, extra byte */
 #define save_interlude    saveInterludeTableFile  /* writes the timeline table to a file */
 #define fast_forward_time fn_801C9514  /* ticks the game on by 0.1 s */
