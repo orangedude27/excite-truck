@@ -1051,8 +1051,15 @@ void fn_802D6170(struct SurfDraw *surface) {
 
 #pragma pop
 
-/* Update surface state/mode flags from a command packet and apply cache-related side effects. */
-/* Apply a surface state command: packet byte 8 selects the pipeline, byte 0xA carries lighting (bit 3), detail-texture (bit 4) and pipeline-class (bits 0-1) flags, and byte 0x14 is an address compared against gTevColor2; then rebuild GX state. */ void drApplySurfStateCommand(void *packet) {
+/* Apply a surf packet's render state to the pending GX render request, then flush it.
+ * Packet byte 8 selects the TEV pipeline class (0x10 = two-stage tex, 0x12 = simple
+ * TEV, anything else = classic surf state); byte 0xA then carries the classic class
+ * select in bits 0-1, a "new TEV colour 2" bit (bit 2), hardware lighting (bit 3) and
+ * detail texture (bit 4), and byte 0x14 is the packed TEV colour 2 value to upload. */
+void drApplySurfStateCommand(void *packet) {
+    #define pktPipelineClass cmd[8]
+    #define pktStateFlags    cmd[0xA]
+    #define pktTevColor2     (*(u32 *)(cmd + 0x14))
     extern u8 gRenderRequest[16];
     extern s32 gGxDirtyStateMask;
     extern volatile u8 gLightingEnabled;
@@ -1064,41 +1071,46 @@ void fn_802D6170(struct SurfDraw *surface) {
     u8 stateFlags;
     u8 detailTexMode;
 
-    gLightingEnabled = (*(u8 *)(cmd + 0xA) >> 3) & 1;
-    detailTexMode = (*(u8 *)(cmd + 0xA) >> 4) & 1;
+    /* Render request layout: +4 = pipeline class, +9 = detail-texture mode. */
+    gLightingEnabled = (pktStateFlags >> 3) & 1;
+    detailTexMode = (pktStateFlags >> 4) & 1;
     *(volatile s32 *)(gRenderRequest + 4) = 6;
     gRenderRequest[9] = detailTexMode;
 
-    switch (*(u8 *)(cmd + 8)) {
-    case 16:
+    switch (pktPipelineClass) {
+    case 0x10:
         *(s32 *)(gRenderRequest + 4) = 2;
         break;
-    case 18:
+    case 0x12:
         *(s32 *)(gRenderRequest + 4) = 1;
         break;
     default:
-        stateFlags = *(u8 *)(cmd + 0xA);
+        stateFlags = pktStateFlags;
         if (stateFlags & 1) {
-            *(s32 *)(gRenderRequest + 4) = 3;
+            *(s32 *)(gRenderRequest + 4) = 3;          /* default (bump) TEV pipeline */
         } else if (stateFlags & 2) {
             if (gUseReflectionTevPipeline != 0)
-                *(s32 *)(gRenderRequest + 4) = 5;
+                *(s32 *)(gRenderRequest + 4) = 5;      /* reflection / env-map pipeline */
             else
-                *(s32 *)(gRenderRequest + 4) = 4;
+                *(s32 *)(gRenderRequest + 4) = 4;      /* scene-lit pipeline */
         } else {
-            *(s32 *)(gRenderRequest + 4) = 0;
+            *(s32 *)(gRenderRequest + 4) = 0;          /* plain textured pipeline */
         }
         break;
     }
 
-    if (*(u8 *)(cmd + 0xA) & 4) {
-        if (gTevColor2 != *(u32 *)(cmd + 0x14))
-            gGxDirtyStateMask |= 0x20;
-        gTevColor2 = *(u32 *)(cmd + 0x14);
+    if (pktStateFlags & 4) {
+        if (gTevColor2 != pktTevColor2)
+            gGxDirtyStateMask |= 0x20;                 /* TEV colour 2 needs re-upload */
+        gTevColor2 = pktTevColor2;
     }
 
     gxPrepareFrame();
     fn_802D2B0C();
+
+    #undef pktPipelineClass
+    #undef pktStateFlags
+    #undef pktTevColor2
 }
 
 #pragma scheduling on
