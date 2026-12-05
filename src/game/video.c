@@ -999,7 +999,7 @@ extern void fn_801176FC(s32, void *);
  * -- and panics with "SimpleHeap Destroyed with pending allocations". Either
  * way the heap header and its backing memory (lbl_8055FEEC) go back to the
  * system heap and both globals are cleared. */
-/* Destroy the global SimpleHeap: if blocks are still allocated, dump both block lists and panic; otherwise free the heap header and its backing memory and clear both globals. */ void fn_802E1058(void) {
+/* Destroy the global SimpleHeap: if blocks are still allocated, dump both block lists and panic; otherwise free the heap header and its backing memory and clear both globals. */ void destroySimpleHeap(void) {
     register u32 allocatedTotal;
     register SimpleHeapBlock *block;
     register SimpleHeap *heap;

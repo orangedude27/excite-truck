@@ -54,7 +54,7 @@ extern "C" void fn_80235380(s32);
 extern "C" void fn_802C519C(s32);
 extern "C" void fn_80238920(void);
 extern "C" void fn_8012BF24(void *);
-extern "C" void fn_802E1058(void);
+extern "C" void destroySimpleHeap(void);
 extern "C" s32 lbl_80490528[];
 extern "C" char lbl_8033CC10[];
 extern "C" char lbl_8033CD88[];
@@ -506,7 +506,7 @@ extern "C" void shutdownUISubsystem(int mode) {
     }
     heapBytesInUse = fn_80128314(0);
     if (heapBytesInUse != s_heapBytesAtInit) Abend_Log(lbl_8033CD88, heapBytesInUse, s_heapBytesAtInit); /* "UI overlap: %d K vs %d K" */
-    fn_802E1058(); /* SimpleHeap_Destroy */
+    destroySimpleHeap(); /* SimpleHeap_Destroy */
 
 #undef s_soundSlots
 #undef s_artSets
