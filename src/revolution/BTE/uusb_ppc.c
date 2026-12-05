@@ -544,6 +544,10 @@ static long uusb_get_devId(int vid, int pid)
 
 void UUSB_Register(tUUSB* uusb)
 {
+    // Initialize the USB Bluetooth transport: reset the control block, bring up the
+    // IOS IPC/IUSB link, find the adapter (Nintendo VID/PID by default), set the
+    // bulk/intr endpoints, create the command and ACL buffer pools, and mark the
+    // device registered (state UUSB_PPC_REGISTERED_ST) waiting for HCI init.
     IPCResult ret = 0;
 
     memset(&usb, 0, sizeof usb);
@@ -604,10 +608,10 @@ void UUSB_Register(tUUSB* uusb)
     usb.at_0x13 = 0;
 
     GKI_init_q(&usb.bulk_buffer_q);
-    usb.bulk_write_count = 0;
+    usb.at_0x38 = 0;
 
     GKI_init_q(&usb.intr_buffer_q);
-    usb.ctrl_write_count = 0;
+    usb.at_0x48 = 0;
 
     usb.cmd_buffer_pool = GKI_create_pool(660, 45, 1, NULL);
     usb.acl_buffer_pool = GKI_create_pool(1800, 30, 1, NULL);
