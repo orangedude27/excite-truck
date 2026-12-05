@@ -832,7 +832,7 @@ void fn_80010188(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f
 #pragma processor 750
 #pragma scheduling invalid_target
 /* Formats text with vsprintf and, if the dash text font/context is set (lbl_8055D494), draws it via fn_802337A0 at (value, scale/last) with the given color/fontId; warns on oversized buffer. */
-void fn_8001027C(s32 color, s32 fontId, const char *fmt, f32 y, f32 x, f32 scale, ...) {
+void drawDashHelperText(s32 color, s32 fontId, const char *fmt, f32 y, f32 x, f32 scale, ...) {
     char buffer[0x200];
     va_list args;
 

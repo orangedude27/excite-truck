@@ -646,7 +646,7 @@ struct TextEntry80145C08 {
 };
 
 extern "C" f32 lbl_80561608;
-extern "C" void fn_8001027C(s32, s32, void *, u32, f32, f32, f32);
+extern "C" void drawDashHelperText(s32, s32, void *, u32, f32, f32, f32);
 extern "C" f32 fn_801452A0(s32, f32);
 extern "C" void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
 extern "C" s32 lbl_80559E1C;
@@ -719,7 +719,7 @@ extern "C" void fn_80145C7C(void * __restrict arg0, u32 arg1) {
     f32 last = *(f32 *)((u8 *)arg0 + 0x10);
     s32 b = *(s32 *)((u8 *)arg0 + 0x14);
     s32 a = *(s32 *)((u8 *)arg0 + 0x18);
-    ((void (*)(s32, s32, s32, ...))fn_8001027C)(a, b, (s32)&lbl_80559E1C, arg1, last, value, scale);
+    ((void (*)(s32, s32, s32, ...))drawDashHelperText)(a, b, (s32)&lbl_80559E1C, arg1, last, value, scale);
 }
 #pragma scheduling on
 #pragma pop
@@ -2059,12 +2059,11 @@ extern "C" void fn_80147DC0(void *dst, s32 srcArg, s32 endArg, f32 t)
   f32 end20;
   f32 diff20;
   f32 end18;
-  f32 end1C;
   f32 diff18;
   f32 end10;
+  f32 src14;
   f32 src20;
   f32 diff1C;
-  f32 src14;
   f32 diff10;
   f32 prod18;
   f32 prod20;
@@ -2088,11 +2087,13 @@ extern "C" void fn_80147DC0(void *dst, s32 srcArg, s32 endArg, f32 t)
   u32 w4;
   u32 w8;
   f64 pair;
+  f32 temp;
   end8 = end->m8;
   src8 = src->m8;
   end4 = end->m4;
   src4 = src->m4;
-  diff8 = end8 - src8;
+  temp = end8 - src8;
+  diff8 = temp;
   src18 = src->m18;
   diff4 = end4 - src4;
   src10 = src->m10;
@@ -2111,10 +2112,9 @@ extern "C" void fn_80147DC0(void *dst, s32 srcArg, s32 endArg, f32 t)
   }
   diff20 = end20 - src20;
   end18 = end->m18;
-  end1C = end->m1C;
   diff18 = end18 - src18;
   end10 = end->m10;
-  diff1C = end1C - src1C;
+  diff1C = end->m1C - src1C;
   src14 = src->m14;
   diff10 = end10 - src10;
   diff18 = t * diff18;
@@ -2139,9 +2139,9 @@ extern "C" void fn_80147DC0(void *dst, s32 srcArg, s32 endArg, f32 t)
   out24 = src24 + prod24;
   out14 = src14 + prod14;
   volatile State *d = (volatile State *) dst;
-  d->m18 = src18;
   d->m1C = src1C;
   d->m10 = src10;
+  d->m18 = src18;
   *((volatile u32 *) (((u8 *) dst) + 4)) = w4;
   *((volatile u32 *) (((u8 *) dst) + 8)) = w8;
   *((volatile u32 *) (((u8 *) dst) + 0)) = w0;
@@ -2152,10 +2152,10 @@ extern "C" void fn_80147DC0(void *dst, s32 srcArg, s32 endArg, f32 t)
     d->m4 = p.f.x;
     d->m8 = p.f.y;
   }
-  d->m18 = out18;
-  d->m20 = out20;
-  d->m1C = out1C;
   d->m24 = out24;
+  d->m18 = out18;
+  d->m1C = out1C;
+  d->m20 = out20;
   d->m10 = out10;
   d->m14 = out14;
 }
