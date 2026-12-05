@@ -1013,7 +1013,7 @@ float fn_80166F90(float * __restrict params) {
 extern int fn_801B8570(void);
 extern void *claimFreeRoleEntry(int);
 extern float lbl_805618A0, lbl_805618DC, lbl_805618E0, lbl_805618E4;
-/* Update this effect entry's role slot: release it and randomize the timers when the racer check fails, otherwise claim a free role slot and randomize the timers. */ extern "C" void updateEffectEntry(void *effectEntry, register void **racerObject) {
+extern "C" void updateEffectEntry(void *effectEntry, register void **racerObject) {
     /* Update this effect entry's active slot and schedule its next event times:
        release and randomize when inactive, or claim a free slot (when allowed)
        and randomize its times. */
