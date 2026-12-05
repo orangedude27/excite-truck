@@ -118,7 +118,7 @@ void suppressUiKeySound(void) {
 }
 
 #pragma noinline
-void fn_80216D34(void) {
+void clearUiKeySoundSuppression(void) {
     /* Clear the UI key-sound suppression flag (lbl_8055EFAC) so key sounds play again. */
     lbl_8055EFAC = 0;
 }
@@ -608,7 +608,7 @@ extern "C" void UiGroup_ProcessKey(void *menuGroup, int key) {
     UiWidget *widget;
     int eligible;
     float timerLimit;
-    void (*clearKeySoundFlag)(void) = fn_80216D34;
+    void (*clearKeySoundFlag)(void) = clearUiKeySoundSuppression;
     clearKeySoundFlag();
     if (group->pressed == 0) {
         widget = (UiWidget *)group->current;
