@@ -2474,7 +2474,7 @@ extern "C" void fn_802CAC54(s32 handle);
 extern "C" void fn_802C6CF8(s32 handle);
 extern "C" void fn_80167838(void);
 extern "C" void shutdownModelSubsystem(void);
-extern "C" void fn_80167EEC(void);
+extern "C" void teardownPickupManager(void);
 extern "C" void fn_801777D0(void *obj);
 extern "C" void fn_801D05B4(void *obj);
 extern "C" void fn_801D0824(void *obj);
@@ -2607,7 +2607,7 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
         if (master+0x8f4 && *(u8 *)(master+0x8f4)) {
             object = *(Cleanup8014E9C4 **)(master+0x9d8);
             if (object) { if (object) object->destroy(1); }
-            fn_80167EEC();
+            teardownPickupManager();
             *(u8 *)(master+0x8f4)=0;
         }
         /* the two sounds loaded for the pre-race show */
@@ -2662,7 +2662,7 @@ static inline void DeleteItem8014E9C4(char *item) {
 }
 extern "C" void fn_802CAC54(s32);
 extern "C" void fn_802C6CF8(s32);
-extern "C" void fn_80167838(void), shutdownModelSubsystem(void), fn_80167EEC(void);
+extern "C" void fn_80167838(void), shutdownModelSubsystem(void), teardownPickupManager(void);
 extern "C" void fn_801777D0(void *), fn_801D05B4(void *), fn_801D0824(void *);
 /* pointer array member (data, count, capacity) */
 struct PtrArray8014E9C4 { void **data; s32 count; s32 capacity; };
@@ -2778,7 +2778,7 @@ extern "C" void *deleteBetaMaster(char *master, s32 shouldFree) {
         if (master+0x8f4 && *(u8 *)(master+0x8f4)) {
             object = *(Cleanup8014E9C4 **)(master+0x9d8);
             if (object) { if (object) object->destroy(1); }
-            fn_80167EEC();
+            teardownPickupManager();
             *(u8 *)(master+0x8f4)=0;
         }
         /* the two sounds loaded for the pre-race show */

@@ -4,7 +4,7 @@
 #pragma ppc_psq_save off
 
 /* One 0x20-byte group entry of the pickup manager behind lbl_8055E354
- * (0x1E15C bytes, allocated by fn_801679F0, freed by fn_80167EEC).  The manager keeps a pool of
+ * (0x1E15C bytes, allocated by fn_801679F0, freed by teardownPickupManager).  The manager keeps a pool of
  * 0x18-byte object records (pool pointer at +0x00, count at +0x04, capacity
  * 0x1388 records at +0x08) and an array of these group entries (array pointer
  * at +0x1D4CC, count at +0x1D4D0, capacity 0x64 entries at +0x1D4D4); each
@@ -496,7 +496,7 @@ extern void fn_802C6CF8(s32);
 #pragma cplusplus on
 void __array_delete(void *, void *, s32, s32);
 void fn_802C6CF8(s32);
-extern "C" void fn_80167EEC(void) {
+extern "C" void teardownPickupManager(void) {
     /* Tear down the pickup manager (lbl_8055E354, the block fn_801679F0 made):
      * forget every placed pickup, reset the placed count of the five pickup
      * types (lbl_80330020), release their models, destroy the record array the
@@ -616,19 +616,19 @@ group_check:
 #pragma opt_common_subs off
 #pragma scheduling invalid_target
 void fn_80168104(void) {
-    extern void *DrawList_getCurrentMatrix(void);
+    extern void *fn_802C86DC(void);
     extern double fn_8002F234(float);
-    extern unsigned int setLightAmbientColor(unsigned int);
-    extern unsigned int setDrawListColor(unsigned int);
+    extern unsigned int fn_802C9994(unsigned int);
+    extern unsigned int fn_802C9950(unsigned int);
     extern void fn_802C9900(float);
     extern void fn_802C9904(void);
-    extern void MRModel_SetInstanceTransform(void *, void *);
+    extern void fn_802C744C(void *, void *);
     extern unsigned char lbl_8042FF60[];
     extern float lbl_8056193C;
     extern float lbl_80561940;
     extern double lbl_80561948;
     struct { float x, y; } pos, d;
-    unsigned char *data = (unsigned char *)DrawList_getCurrentMatrix();
+    unsigned char *data = (unsigned char *)fn_802C86DC();
     int i, offset;
     float scale = lbl_80561940;
     float limit = lbl_8056193C;
@@ -645,18 +645,18 @@ void fn_80168104(void) {
                 unsigned char *obj = *(unsigned char **)record;
                 if (obj != 0 && *(int *)(obj + 0x10) != 0 && record[0x14] == 0) {
                     unsigned int token = obj ? *(unsigned int *)(obj + 8) : (unsigned int)-1;
-                    unsigned int a = setLightAmbientColor(token);
-                    unsigned int b = setDrawListColor((((token >> 25) & 0x7F) << 24) | (((token >> 17) & 0x7F) << 16) | (((token >> 9) & 0x7F) << 8) | ((token >> 1) & 0x7F));
+                    unsigned int a = fn_802C9994(token);
+                    unsigned int b = fn_802C9950((((token >> 25) & 0x7F) << 24) | (((token >> 17) & 0x7F) << 16) | (((token >> 9) & 0x7F) << 8) | ((token >> 1) & 0x7F));
                     fn_802C9900((float)(token >> 24) / scale);
                     {
                         unsigned char *out = lbl_8042FF60 + ((*(int *)record / 12) & 0xF) * 0x30;
                         *(float *)(out + 0x24) = *(float *)(record + 4);
                         *(float *)(out + 0x28) = *(float *)(record + 8);
                         *(float *)(out + 0x2C) = *(float *)(record + 0xC);
-                        MRModel_SetInstanceTransform(*(void **)(*(unsigned int *)record + 0x10), out);
+                        fn_802C744C(*(void **)(*(unsigned int *)record + 0x10), out);
                     }
-                    setLightAmbientColor(a);
-                    setDrawListColor(b);
+                    fn_802C9994(a);
+                    fn_802C9950(b);
                     fn_802C9904();
                 }
             }
