@@ -146,6 +146,11 @@ void StrmPlayer::UpdateBuffer() {
     }
 }
 
+/* Push the stream player's current effect parameters (external volume/pitch/pan,
+ * LPF, main and FX/remote sends) to its AX voice with interrupts locked.
+ * Does nothing if the player is not started; force-stops the voice if it
+ * disappeared. Note: remoteFxSend is fed from mRemoteSend, matching the
+ * original library's known bug. */
 void StrmPlayer::Update() {
     if (!mStartedFlag) {
         return;
