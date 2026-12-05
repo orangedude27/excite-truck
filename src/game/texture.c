@@ -21,7 +21,7 @@ extern int fn_802D92B8(int);
 extern int lbl_8055D03C;
 extern char lbl_8034B5F0[];
 void fn_802CAC54(int);
-void fn_802CB6B4(void);
+void destroyTextureManager(void);
 int fn_80128670(int);
 int fn_802CA2A8(void *, int, int);
 int openResourceStream(void *, int, int *);
@@ -99,7 +99,7 @@ extern void fn_801282F4(void);
         slotIndex++;
         byteOffset += 0x4C;
     } while (slotIndex < 0x200);
-    fn_802CB6B4();
+    destroyTextureManager();
     fn_80128670(gTextureSlotTable);
     gTextureSlotTable = 0;
 }
@@ -1089,7 +1089,7 @@ extern char sAllocatedListHeader[];
 extern char sSimpleHeapDumpFmt[];
 extern char sFreeListHeader;
 #pragma opt_propagation off
-void fn_802CB6B4(void) {
+void destroyTextureManager(void) {
     register void *manager;
     register unsigned int total;
     register void *record_2;
@@ -2037,7 +2037,7 @@ extern char texMsgBadExtractionName[];
 extern int lbl_8055D03C;
 extern char lbl_8034B5F0[];
 void fn_802CAC54(int);
-void fn_802CB6B4(void);
+void destroyTextureManager(void);
 int fn_80128670(int);
 int fn_802CA2A8(void *, int, int);
 int openResourceStream(void *, int, int *);
