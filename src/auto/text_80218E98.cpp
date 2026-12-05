@@ -2610,7 +2610,7 @@ extern "C" s32 fn_8021C318(void *widget) {
     return *statusPtr == *(s32 *)((u8 *)widget + 0x2AC);
 }
 
-extern "C" void *fn_8021C344(void *self, s32 x, s32 y, void *callbackObj, s32 param4, s32 lineHeight, s32 textY, s32 flags, s32 textId, s32 mode) {
+extern "C" void *initScrollListWidget(void *self, s32 x, s32 y, void *callbackObj, s32 param4, s32 lineHeight, s32 textY, s32 flags, s32 textId, s32 mode) {
     struct Callback {
         virtual void v0();
         virtual void Call(s32 *, s32 *);
