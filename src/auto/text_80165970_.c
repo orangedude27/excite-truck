@@ -164,7 +164,7 @@ __declspec(section ".sdata") extern char strMinLonKey[];
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void fn_80165A30(void *arg0, int arg1) {
+extern "C" void initRoleEntries(void *arg0, int arg1) {
     struct List {
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
         virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
@@ -317,7 +317,7 @@ extern "C" void fn_80165FAC(void) {
     orbitSubtableId = getDifficultySettingString(lbl_8032FCC0 + 0x1CC);
     Abend_Log(lbl_8032FCC0 + 0x1D8, orbitSubtableId);
     orbitSubtable = orbitValueFile->method(orbitSubtableId);
-    ((void (*)(void))fn_80165A30)();
+    ((void (*)(void))initRoleEntries)();
     fn_80165B78(orbitSubtable);
     releaseValueFile(orbitValueFile);
 }
