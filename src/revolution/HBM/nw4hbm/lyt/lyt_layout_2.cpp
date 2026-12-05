@@ -308,6 +308,8 @@ void Layout::SetTagProcessor(ut::TagProcessorBase<wchar_t>* pTagProcessor) {
     SetTagProcessorImpl(mpRootPane, pTagProcessor);
 }
 
+// Build a runtime Pane object of the type named by `kind` from its serialized
+// resource block `dataPtr`, using the layout's material block set.
 Pane* Layout::BuildPaneObj(s32 kind, const void* dataPtr, const ResBlockSet& resBlockSet) {
     Pane* pPane;
 
