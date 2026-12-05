@@ -367,7 +367,7 @@ extern f32 lbl_80563580;
 extern "C" int lbl_8033F998[];
 extern "C" int lbl_8033E350[];
 extern "C" s32 movieDestroy(s32);
-extern "C" void fn_802ECFEC(void);
+extern "C" void moviePlay(void);
 extern "C" s32 gxGetImageArt(s32, void *);
 extern "C" s32 gxGetImageWidth(s32);
 extern "C" s32 gxGetImageHeight(s32);
@@ -7005,7 +7005,7 @@ active:
 
 done:
     if (*(s32 *)((u8 *)widget + 0x254) != 0) {
-        ((void (*)(s32))fn_802ECFEC)(*(s32 *)((u8 *)widget + 0x254));
+        ((void (*)(s32))moviePlay)(*(s32 *)((u8 *)widget + 0x254));
     }
 }
 
@@ -7013,7 +7013,7 @@ done:
  * image resource it holds (if any). */
 extern "C" void fn_80224160(void *widget) {
 #define tickGlobalTimers fn_80219354
-#define releaseImageResource fn_802ECFEC
+#define releaseImageResource moviePlay
     s32 imageRes;
     tickGlobalTimers();
     imageRes = *(s32 *)((u8 *)widget + 0x254);
@@ -7025,7 +7025,7 @@ extern "C" void fn_80224160(void *widget) {
 }
 
 extern "C" void fn_802ED038(s32, f32, f32, f32, f32);
-extern "C" void fn_802ECFEC(void);
+extern "C" void moviePlay(void);
 extern "C" void *lbl_8033E2CC[];
 extern "C" void fn_8022419C(void *self) {
     /* If this image widget owns a resource at +0x254, forward it along with the

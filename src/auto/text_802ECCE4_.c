@@ -3,7 +3,7 @@
 // (fn_802ECCE4), initMovieRecord (fn_802ECD68), popSingleMovie (fn_802ECDF4),
 // playSingleMovie (fn_802ECE48), retireSingleMovie (fn_802ECEC0), playUISingle
 // (fn_802ECEC4), hasSingleMovie (fn_802ECEEC), openMovieRecord (movieOpen),
-// movieNameMatches (movieMatchesName), playMovie (fn_802ECFEC), destroyMovie
+// movieNameMatches (movieMatchesName), playMovie (moviePlay), destroyMovie
 // (movieDestroy), setupMovieDraw (fn_802ED038), movieFinished (movieHasFinished).
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -193,7 +193,7 @@ s32 movieMatchesName(char *record, void *movieName) {
     return stricmp(baseName, record) == 0;
 }
 /* Advance/play, for this frame, the movie whose handle the MoviePlayInfo record holds. */
-void fn_802ECFEC(MoviePlayInfo *record) {
+void moviePlay(MoviePlayInfo *record) {
     fn_802E12DC(record->handle);
 }
 
