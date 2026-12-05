@@ -307,31 +307,31 @@ void *__dt__Q28PSSystem7SeqHeapFv_8023C79C(void *object, s32 deleting) {
 extern void *operatorNewArray(s32, s32 *);
 #pragma push
 #pragma scheduling invalid_target
-void *constructStringMultiSequence(register void *obj, register s32 value, register s32 firstItem, ...) {
+/* Construct a StringMulti option-list sequence: SeqHeap vtable, a 0-terminated variadic table of entry ids allocated as "StringMulti", the entry count at +0x14, and the cursor variable pointer at +0x18. */ void *constructStringMultiSequence(register void *sequence, register s32 cursorVar, register s32 firstItem, ...) {
   va_list ap;
-  s32 offset;
+  s32 byteOffset;
   /* Initialize a variadic item-list object: set vtable, count items until 0 sentinel, allocate and copy them, and store value. */
-  *(unsigned char *)obj = 0;
-  *(s32 *)((char *)obj + 4) = -1;
-  *(unsigned char *)((char *)obj + 8) = 0;
-  *(s32 **)((char *)obj + 0xC) = &lbl_80341448;
+  *(unsigned char *)sequence = 0;
+  *(s32 *)((char *)sequence + 4) = -1;
+  *(unsigned char *)((char *)sequence + 8) = 0;
+  *(s32 **)((char *)sequence + 0xC) = &lbl_80341448;
   va_start(ap, firstItem);
-  *(s32 *)((char *)obj + 0x14) = 0;
+  *(s32 *)((char *)sequence + 0x14) = 0;
   do {
-    (*(s32 *)((char *)obj + 0x14))++;
+    (*(s32 *)((char *)sequence + 0x14))++;
   } while (va_arg(ap, s32) != 0);
   va_end(ap);
-  *(s32 **)((char *)obj + 0x10) = operatorNewArray(*(s32 *)((char *)obj + 0x14) * 4, &gStringMultiAllocTag);
+  *(s32 **)((char *)sequence + 0x10) = operatorNewArray(*(s32 *)((char *)sequence + 0x14) * 4, &gStringMultiAllocTag);
   va_start(ap, firstItem);
-  offset = 0;
+  byteOffset = 0;
   do {
-    *(s32 *)((char *)*(s32 **)((char *)obj + 0x10) + offset) = firstItem;
-    offset += 4;
+    *(s32 *)((char *)*(s32 **)((char *)sequence + 0x10) + byteOffset) = firstItem;
+    byteOffset += 4;
     firstItem = va_arg(ap, s32);
   } while (firstItem != 0);
   va_end(ap);
-  *(s32 *)((char *)obj + 0x18) = value;
-  return obj;
+  *(s32 *)((char *)sequence + 0x18) = cursorVar;
+  return sequence;
 }
 #pragma pop
 
