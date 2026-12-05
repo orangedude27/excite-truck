@@ -48,7 +48,6 @@ public:
 #pragma cplusplus reset
 #pragma push
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 void fn_80257284(void)
 {
   typedef struct 
