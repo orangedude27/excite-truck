@@ -21,7 +21,7 @@ extern char lbl_80351828[];
 extern void qsort(void *, int, int, void *);
 extern int myoEveCount;
 extern char resourcesReady;
-extern char lbl_803518C0[];
+extern char eveRecordTable[];
 extern void fn_80013A34(void);
 extern void fn_80013618(int);
 extern void fn_8013C804(void);
@@ -92,7 +92,7 @@ void* fn_80012810(void) {
 extern void *eveCount;
 void* fn_80012818(void) {
     /* Return the number of event/menu entries currently registered in the
-     * lbl_803518C0 table (global counter eveCount, capped at 0x23). */
+     * eveRecordTable table (global counter eveCount, capped at 0x23). */
     return eveCount;
 }
 
@@ -134,13 +134,13 @@ void fn_80012794(void) {
     lbl_8055D514 = 0;
 }
 #pragma scheduling on
-extern char lbl_803518C0[];
+extern char eveRecordTable[];
 extern char lbl_803551E0[];
 char *fn_80012820(int id) DECOMP_DONT_INLINE {
     /* Look up a record by signed id: nonnegative ids index the first table,
        negative ids index the second using -1-id. */
     if (id >= 0) {
-        return &lbl_803518C0[id * 0x84];
+        return &eveRecordTable[id * 0x84];
     }
     return &lbl_803551E0[(-1 - id) * 0x88];
 }
@@ -232,7 +232,7 @@ void loadModeResources(int arg0) {
         for (i = 0; i < savedContestCount; entry += 0x28, i++) {
             boundedSprintf(pathBuf, 0x80, strBase + 0x144,
                         *(int *)((char *)resourceInfo + 4),
-                        lbl_803518C0 + *(int *)(entry + 4) * 0x84 + 8,
+                        eveRecordTable + *(int *)(entry + 4) * 0x84 + 8,
                         getEventNameById(*(int *)(entry + 8)));
         }
     }
@@ -568,7 +568,7 @@ extern "C" void fn_8001335C(int a0, int arg1) {
                 if ((int)eveCount >= 0x23)
                     Abend_Panic(base + 0x4B4, (int)eveCount - 1);
                 if (fn_80012AB4(obj) != 0) {
-                    fn_80012B50(lbl_803518C0 + (int)eveCount * 0x84, (int)eveCount, obj, arg1);
+                    fn_80012B50(eveRecordTable + (int)eveCount * 0x84, (int)eveCount, obj, arg1);
                     eveCount = (void *)((int)eveCount + 1);
                 }
             } else if (stricmp(obj->name(), lbl_80558B78) == 0) {

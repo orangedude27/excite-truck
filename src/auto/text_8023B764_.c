@@ -409,7 +409,7 @@ void fn_8023BF68(const char *countText) {
 extern void fn_8000824C(void *, s32);
 extern u32 lbl_8055BB3C; /* the string "track": the table element a contest's track is read from */
 
-/* One event (a cup) of the event table at lbl_803518C0, 0x84 bytes each;
+/* One event (a cup) of the event table at eveRecordTable, 0x84 bytes each;
  * fn_80012B50 fills a record from the event's parameter table object.  Only
  * the fields this unit reads are named. */
 struct EventRecord {
