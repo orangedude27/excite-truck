@@ -316,6 +316,7 @@ void fn_8000DD98(void)
     }
 }
 #pragma ctrloop reset
+#pragma use_lmw_stmw reset
 void fn_8000DF2C(int event) {
     /* Notify every registered callback of event, passing the current context
        (*lbl_8055D46C) and the event id. Callbacks are in lbl_8034F628. */
