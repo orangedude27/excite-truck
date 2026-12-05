@@ -158,7 +158,7 @@ extern f32 lbl_8056171C;
 extern f32 lbl_805616CC;
 extern s32 lbl_8055E244;
 extern s32 lbl_8055E248;
-extern s32 lbl_8055E250;
+extern s32 betamasterFontTexture;
 extern void *betamasterInstance;
 extern u8 betamasterVTable[];
 typedef struct { void *pad[2]; void (*destroy)(void *, int); } VTable8014E9C4;
@@ -2061,7 +2061,7 @@ extern "C" void *createBetamaster(void) {
         *(void * *)(obj + 0x448) = fn_80207848(strings + 0x498, 1);
         *(void * *)(obj + 0x44C) = fn_80207848(strings + 0x4A8, 1);
         obj[0x450] = 0;
-        lbl_8055E250 = loadFontTexture(strings + 0x4B4);
+        betamasterFontTexture = loadFontTexture(strings + 0x4B4);
         fn_80167834();
         fn_8016A0B0();
     }
@@ -2505,8 +2505,8 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
         *(void **)(master+8) = betamasterVTable+0x11c;
         *(void **)(master+12) = betamasterVTable+0x130;
         /* the file of loadFontTexture and the five save objects of fn_80145E70 */
-        fn_802328D4(lbl_8055E250);
-        lbl_8055E250 = 0;
+        fn_802328D4(betamasterFontTexture);
+        betamasterFontTexture = 0;
         object = (Cleanup8014E9C4 *)lbl_8055E238;
         if (object) object->destroy(1);
         lbl_8055E238 = 0;
@@ -2699,8 +2699,8 @@ extern "C" void *deleteBetaMaster(char *master, s32 shouldFree) {
         *(void **)(master+8) = betamasterVTable+0x11c;
         *(void **)(master+12) = betamasterVTable+0x130;
         /* the file of loadFontTexture and the five save objects of fn_80145E70 */
-        fn_802328D4(lbl_8055E250);
-        lbl_8055E250 = 0;
+        fn_802328D4(betamasterFontTexture);
+        betamasterFontTexture = 0;
         object = (Cleanup8014E9C4 *)lbl_8055E238;
         if (object) object->destroy(1);
         lbl_8055E238 = 0;
