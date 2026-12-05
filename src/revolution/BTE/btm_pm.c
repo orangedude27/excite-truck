@@ -120,7 +120,7 @@ tBTM_STATUS BTM_PmRegister(UINT8 mask, UINT8 *p_pm_id,
 	return BTM_NO_RESOURCES;
 }
 
-tBTM_STATUS BTM_SetPowerMode(UINT8 pm_id, BD_ADDR remote_bda,
+/* Sets the power mode (active/hold/sniff/park) for a link: validates the mode against local features, stores per-id registered requests, and either returns early or sends the mode-change HCI request. */ tBTM_STATUS BTM_SetPowerMode(UINT8 pm_id, BD_ADDR remote_bda,
                              tBTM_PM_PWR_MD *p_mode)
 {
 	UINT8 *p_features;
