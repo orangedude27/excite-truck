@@ -509,7 +509,6 @@ void fn_8001F7E4(s32 counterId, s32 amount) {
 #define sMaxExcitePoints          lbl_8055D618
 #define GetAchCounterValue        fn_8001F89C
 #define CurrentPlayer             fn_8000DA10
-#define sPendingAchievementsBlock lbl_8035AF38
 #define DebugPrint                Abend_Log
 #define kScoringLimiterMsg        lbl_802FE060
     /* RealName: Achievements_AddPendingCounterValue. Add `amount` to lifetime
