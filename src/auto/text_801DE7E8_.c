@@ -17,7 +17,7 @@ __declspec(section ".sdata") extern char lbl_8055AE18[];
 __declspec(section ".sdata") extern char lbl_8055AE20[];
 extern int fn_80133348(int, int, int);
 extern int lbl_8055E9DC;
-extern int lbl_8055E9E0;
+extern int gPopupQueueIndex;
 extern int lbl_8055E9EC;
 extern int lbl_8055E9E4;
 extern int lbl_804874A8[];
@@ -178,14 +178,14 @@ void fn_801DE9F0(int popupId, int playSound) {
     unsigned long long start;
 
     if (popupId != POPUP_QUEUED ||
-        lbl_8055E9E0 < ((struct PopupQueue *)lbl_804873B8)->count) {
+        gPopupQueueIndex < ((struct PopupQueue *)lbl_804873B8)->count) {
         if (popupId == POPUP_QUEUED) {
-            int next = lbl_8055E9E0;
+            int next = gPopupQueueIndex;
             struct PopupEntry *entries = ((struct PopupQueue *)lbl_804873B8)->entries;
             memcpy(lbl_804872B0 + POPUP_QUEUED * sizeof(struct PopupEntry),
                    (char *)entries + next * sizeof(struct PopupEntry),
                    sizeof(struct PopupEntry));
-            lbl_8055E9E0 = lbl_8055E9E0 + 1;
+            gPopupQueueIndex = gPopupQueueIndex + 1;
         }
         seenBits = lbl_8055E9DC;
         gPopupId = popupId;
@@ -215,7 +215,7 @@ void fn_801DE9F0(int popupId, int playSound) {
 void fn_801DEB10(void) {
     unsigned long long result;
     if (gPopupId == 8) {
-        lbl_8055E9E0 = 0;
+        gPopupQueueIndex = 0;
         *(int *)(lbl_804873B8 + 4) = 0;
     }
     gPopupId = 0;
@@ -421,7 +421,7 @@ extern "C" void shutdownPopups(void) {
 void fn_801DEF98(void) {
     /* Load saved "popups_seen" flags, reset popup cursor and clear queued popup count. */
 #define sPopupsSeenFlags lbl_8055E9DC
-#define sPopupQueueIndex lbl_8055E9E0
+#define sPopupQueueIndex gPopupQueueIndex
 #define sPopupQueue      lbl_804873B8
 #define GetSaveDataBase  fn_8000DA10
 #define LoadIntOption    LoadIntOptionValue
@@ -469,7 +469,7 @@ extern int lbl_8055E9DC;
 extern int lbl_8055E9EC;
 extern int lbl_8055ADF0;
 extern int lbl_8055ADF4;
-extern int lbl_8055E9E0;
+extern int gPopupQueueIndex;
 extern float lbl_80562BE8;
 extern float lbl_80562BF4;
 extern char lbl_804872B0[];
@@ -577,7 +577,7 @@ int fn_801DF238(int eventId) {
                 goto event_done;
             }
 handle:
-            if (gPopupId == 8 && lbl_8055E9E0 < *(int *)((char *)&lbl_804873B8 + 4))
+            if (gPopupId == 8 && gPopupQueueIndex < *(int *)((char *)&lbl_804873B8 + 4))
                 fn_801DE9F0(8, 0);
             else
                 fn_801DEB10();
@@ -634,5 +634,5 @@ extern int lbl_80339570;
 extern int fn_8000DA10(void);
 extern void LoadIntOptionValue(int, int*, int*);
 extern int lbl_8055E9DC;
-extern int lbl_8055E9E0;
+extern int gPopupQueueIndex;
 extern char lbl_804873B8[];
