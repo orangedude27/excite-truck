@@ -1757,7 +1757,7 @@ void fn_80069408(void) {
     case 0xA: {
         s32 result = 0xA;
         if (state->b[0xE] == 0) {
-            fn_8006B598(state->b + 0x67C);
+            orphanRemoveDev(state->b + 0x67C);
             result = 0x14;
         }
         state->b[0xC] = result;
