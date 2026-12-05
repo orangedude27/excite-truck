@@ -3523,7 +3523,7 @@ extern "C" s32 VFiPFFAT_SeekCluster(void *, u32, s32, s32 *, u32 *, s32);
  * the first cluster (+0x270), the file size (+0x264), a cached cluster step count
  * (+0x14) and the volume (+0x268).  Returns 0x26 when the stream is not in use and
  * open, 0 on success, or an error from one of the FAT chain helpers. */
-extern "C" s32 VFiPFFAT_GetChainTailBytes(void *handle, void *out) {
+/* Compute the byte length of a file's FAT cluster-chain tail for VFiPFFILE_p_finfo and write it through *out; returns 0x26 when the stream is closed, 0 on success, or a FAT-helper error. */ extern "C" s32 VFiPFFAT_GetChainTailBytes(void *handle, void *out) {
     volatile s32 *pResult = (volatile s32 *)out;
     u8 *stream;
     void *volume;
