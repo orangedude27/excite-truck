@@ -82,7 +82,7 @@ extern void fn_801C811C(void);
 extern void fn_801C8150(void);
 extern void fn_801C73DC(void);
 extern void fn_801C7480(void);
-extern void fn_801C756C(void);
+extern void confirmTimelineTimeEdit(void);
 extern void fn_801C7698(void);
 extern void fn_801C84E0(void);
 extern void fn_801C8500(void);
@@ -1872,7 +1872,7 @@ void fn_801C7524(void) {
 #pragma paired reset
 #pragma paired_single reset
 #pragma scheduling reset
-void fn_801C756C(void) {
+void confirmTimelineTimeEdit(void) {
     /* Parse the input string into a time, update the selected entry's score/rank, sort entries, then refresh display. */
     register f64 parsedValue;
     register u32 entryOffset;
@@ -3099,7 +3099,7 @@ void fn_801C855C(void) {
     items = (struct Entry *)operatorNewArray(0x20, &lbl_8055AA78);
     *(struct Entry **)((char *)root + 0x1d0) = items;
     items[0].name = (void *)(base + 0x95c);
-    items[0].callback = (void *)fn_801C756C;
+    items[0].callback = (void *)confirmTimelineTimeEdit;
     items[0].id = 0xb;
     items[0].flags = 0x0;
     items = (struct Entry *)*(volatile struct Entry **)((char *)root + 0x1d0);
