@@ -51,6 +51,7 @@ CharWriter::LoadingTexture CharWriter::mLoadingTexture;
 CharWriter::~CharWriter() {}
 
 void CharWriter::SetFont(const Font& font) {
+    // Set the font used for subsequent text drawing.
     // clang-format off
     NW4HBMAssertPointerValid_Line(this, 133);
     NW4HBMAssertPointerValid_Line(& font, 134);
