@@ -13,7 +13,7 @@ extern float lbl_805632C8, lbl_805632CC, lbl_805632D0;
 extern char lbl_8033C5B4[];
 extern char lbl_8033C5CC[];
 extern void beginOverlayTextPass(void);
-extern void fn_802389E4(void);
+extern void endOverlayTextPass(void);
 extern void fn_80238A74(int, int, const char *, int);
 extern void fn_80238B44(int, int, int, int, int);
 extern void fn_802E6B38(int, char *);
@@ -191,6 +191,6 @@ void drawSoundDash(void) {
         }
     }
 
-    fn_802389E4();
+    endOverlayTextPass();
 }
 #pragma scheduling on

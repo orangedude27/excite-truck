@@ -912,7 +912,7 @@ void fn_802AD4C4(void *arg0, int arg1, float t)
 extern void beginOverlayTextPass(void);
 extern void fn_80238B44(int, int, int, int, int);
 extern void fn_80238A80(int, int, int, const char *, ...);
-extern void fn_802389E4(void);
+extern void endOverlayTextPass(void);
 extern char sAnimViewerIndexFmt[];
 extern char sAnimViewerTimeFmt[];
 extern int sEmptyName;
@@ -933,7 +933,7 @@ void drawAnimViewerOverlay(void) {
     isValidIndex = (sAnimViewerIndex >= 0 && sAnimViewerIndex < (int)sAnimViewerCount);
     fn_80238A80(10, 10, 0xC0FFFFFF, sAnimViewerIndexFmt, sAnimViewerIndex, isValidIndex ? sAnimViewerAnims[sAnimViewerIndex] : &sEmptyName);
     fn_80238A80(10, 30, 0xC0FFFFFF, sAnimViewerTimeFmt, elapsedSeconds);
-    fn_802389E4();
+    endOverlayTextPass();
     if (sAnimViewerIndex >= 0 && sAnimViewerIndex < (int)sAnimViewerCount) {
         fn_802AD4C4(sAnimViewerAnims[sAnimViewerIndex], 0, elapsedSeconds);
     }

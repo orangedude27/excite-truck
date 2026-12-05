@@ -96,7 +96,7 @@ void fn_80238920(void) {
 void beginOverlayTextPass(void) {
     /* Open the overlay/debug text pass: set up the 2D view matrix and depth
      * range, mark the pass active and enable text queuing. The matching closer
-     * is fn_802389E4. */
+     * is endOverlayTextPass. */
 #define text_pass_active lbl_8055F0D8
 #define text_queue_enable fn_802344C4
     float viewMatrix[12];
@@ -117,7 +117,7 @@ void beginOverlayTextPass(void) {
 #define text_queue_flush     fn_802346C8
 #define text_pass_active     lbl_8055F0D8
 #define text_queue_enable    fn_802344C4
-void fn_802389E4(void) {
+void endOverlayTextPass(void) {
     if (text_queue_has_lines())
         text_queue_flush();
     text_pass_active = 0;

@@ -12,7 +12,7 @@ extern void fn_801EC204(void);
 extern void fn_802E4CDC(void);
 
 extern void beginOverlayTextPass(void);
-extern void fn_802389E4(void);
+extern void endOverlayTextPass(void);
 extern void fn_80238A74(int, int, const char *, int);
 extern void fn_80238B44(int, int, int, int, int);
 extern int fn_802CC744(void);
@@ -87,7 +87,7 @@ extern int sprintf(char *, const char *, ...);
             i++;
         }
     }
-    fn_802389E4();
+    endOverlayTextPass();
 }
 
 /* Key handler of the debug overlay panel (drawDebugPanel): takes one typed key as
