@@ -972,7 +972,7 @@ extern s32 dashFont;
   extern s32 lbl_80558AA4;
   extern void fn_802337A0(f32, s32, f32, s32, f32, f32, s32, f32, const char *, ...);
 typedef void (*RegisterTextEntry)(s32 name, s32 id);
-void fn_8001071C(s32 name) {
+void registerImpairedText(s32 name) {
     /* Register a text entry under the fixed id 0xD (13). */
     ((RegisterTextEntry)fn_80010FDC)(name, 0xD);
 }

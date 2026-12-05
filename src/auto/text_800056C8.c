@@ -659,7 +659,7 @@ extern "C" void updateCarImpairedStatus(void *playerData) {
         virtual void v22();
         virtual s32 v23();
     };
-    extern void fn_8001071C(void *, s32);
+    extern void registerImpairedText(void *, s32);
     extern u8 lbl_802FB69C[];
     f32 zero;
     bool inWindow;
@@ -698,7 +698,7 @@ extern "C" void updateCarImpairedStatus(void *playerData) {
         if (*(u8 *)((u8 *)hudObject + 0x28) != 0)
             message = lbl_802FB69C;
         if (message != 0)
-            fn_8001071C(message, playerIdx2);
+            registerImpairedText(message, playerIdx2);
     }
 }
 #pragma cplusplus reset
