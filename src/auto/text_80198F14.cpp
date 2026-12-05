@@ -5219,32 +5219,32 @@ extern int fn_8019A788(void *, int, void *, void *, int, int, float, float, floa
 #pragma fp_contract off
 #pragma scheduling on
 #pragma use_lmw_stmw off
-extern "C" void resolveObstacleShapeContacts(int arg0, void *arg1) {
-    u8 *base = (u8 *)arg1;
-    f32 q[3];
-    f32 n1[3];
-    f32 n0[3];
-    f32 n3[3];
-    f32 n2[3];
-    f32 zero0[3];
-    f32 zero1[3];
+/* Resolve obstacle shape contacts: for FLSR shapes lerp floor influence toward the target value, then test each shape vertex and the shape box against the actor and emit contact responses. */ extern "C" void resolveObstacleShapeContacts(int obstacle, void *shape) {
+    u8 *shapeRec = (u8 *)shape;
+    f32 worldPt[3];
+    f32 hitNormal[3];
+    f32 hitPos[3];
+    f32 normal2[3];
+    f32 pos2[3];
+    f32 zeroVec[3];
+    f32 zeroVec2[3];
     f32 axis[3];
-    f32 depth0;
-    f32 depth1;
-    switch (*(s32 *)(base + 0x18)) {
+    f32 hitDepth;
+    f32 depth2;
+    switch (*(s32 *)(shapeRec + 0x18)) {
     case 0x464c5352: {
         f32 dot;
-        f32 cur;
-        f32 a;
-        f32 hi;
+        f32 currentValue;
+        f32 blend;
+        f32 targetValue;
         axis[0] = lbl_805622D0;
         axis[1] = lbl_805622DC;
         axis[2] = lbl_805622D0;
-        dot = PSVECDotProduct(axis, (u8 *)*(void **)(base + 0xc) + 0xc);
-        a = __fabs(dot);
-        hi = *(f32 *)(base + 0x58);
-        cur = *(f32 *)(base + 0x54);
-        *(f32 *)(base + 0x24) = cur + a * (hi - cur);
+        dot = PSVECDotProduct(axis, (u8 *)*(void **)(shapeRec + 0xc) + 0xc);
+        blend = __fabs(dot);
+        targetValue = *(f32 *)(shapeRec + 0x58);
+        currentValue = *(f32 *)(shapeRec + 0x54);
+        *(f32 *)(shapeRec + 0x24) = currentValue + blend * (targetValue - currentValue);
         break;
     }
     case 0x53504852:
@@ -5253,56 +5253,56 @@ extern "C" void resolveObstacleShapeContacts(int arg0, void *arg1) {
         return;
     }
     {
-        u8 *owner = *(u8 **)(base + 4);
+        u8 *owner = *(u8 **)(shapeRec + 4);
         if (owner != 0) {
             u8 *node = *(u8 **)(owner + 0xd0);
             if (node != 0) {
-                f32 z;
-                f32 c = lbl_805623C0;
-                f32 *m = (f32 *)(owner + 0x3c);
-                z = lbl_805622D0;
+                f32 zero;
+                f32 radius = lbl_805623C0;
+                f32 *matrix = (f32 *)(owner + 0x3c);
+                zero = lbl_805622D0;
                 while (node != 0) {
-                    f32 *v = (f32 *)(node + 4);
-                    if (q == v) {
+                    f32 *vertex = (f32 *)(node + 4);
+                    if (worldPt == vertex) {
                         f32 x, y, zz;
                         f32 m00, m10, m20, m01, m11, m21, m02, m12, m22;
-                        m10 = m[3]; m11 = m[4]; m12 = m[5];
-                        m00 = m[0]; m01 = m[1]; m02 = m[2];
-                        m20 = m[6]; m21 = m[7]; m22 = m[8];
-                        x = v[0]; y = v[1]; zz = v[2];
-                        q[0] = zz * m20 + (x * m00 + y * m10);
-                        q[1] = zz * m21 + (x * m01 + y * m11);
-                        q[2] = zz * m22 + (x * m02 + y * m12);
+                        m10 = matrix[3]; m11 = matrix[4]; m12 = matrix[5];
+                        m00 = matrix[0]; m01 = matrix[1]; m02 = matrix[2];
+                        m20 = matrix[6]; m21 = matrix[7]; m22 = matrix[8];
+                        x = vertex[0]; y = vertex[1]; zz = vertex[2];
+                        worldPt[0] = zz * m20 + (x * m00 + y * m10);
+                        worldPt[1] = zz * m21 + (x * m01 + y * m11);
+                        worldPt[2] = zz * m22 + (x * m02 + y * m12);
                     } else {
                         f32 y0, x0, m00, m10, m20, z0;
-                        m10 = m[3]; y0 = v[1]; m00 = m[0]; x0 = v[0]; m20 = m[6]; z0 = v[2];
-                        q[0] = z0 * m20 + (x0 * m00 + y0 * m10);
+                        m10 = matrix[3]; y0 = vertex[1]; m00 = matrix[0]; x0 = vertex[0]; m20 = matrix[6]; z0 = vertex[2];
+                        worldPt[0] = z0 * m20 + (x0 * m00 + y0 * m10);
                         {
                             f32 y1, x1, m01, m11, m21, z1;
-                            m11 = m[4]; y1 = v[1]; m01 = m[1]; x1 = v[0]; m21 = m[7]; z1 = v[2];
-                            q[1] = z1 * m21 + (x1 * m01 + y1 * m11);
+                            m11 = matrix[4]; y1 = vertex[1]; m01 = matrix[1]; x1 = vertex[0]; m21 = matrix[7]; z1 = vertex[2];
+                            worldPt[1] = z1 * m21 + (x1 * m01 + y1 * m11);
                         }
                         {
                             f32 y2, x2, m02, m12, m22, z2;
-                            m12 = m[5]; y2 = v[1]; m02 = m[2]; x2 = v[0]; m22 = m[8]; z2 = v[2];
-                            q[2] = z2 * m22 + (x2 * m02 + y2 * m12);
+                            m12 = matrix[5]; y2 = vertex[1]; m02 = matrix[2]; x2 = vertex[0]; m22 = matrix[8]; z2 = vertex[2];
+                            worldPt[2] = z2 * m22 + (x2 * m02 + y2 * m12);
                         }
                     }
-                    q[0] = q[0] + *(f32 *)(owner + 0x60);
-                    q[1] = q[1] + *(f32 *)(owner + 0x64);
-                    q[2] = q[2] + *(f32 *)(owner + 0x68);
-                    q[1] = q[1] + c;
-                    zero0[0] = z; zero0[1] = z; zero0[2] = z;
-                    if (fn_80198F64(q, arg0, n0, &depth0, n1, zero0, c)) {
-                        fn_8019A788(arg1, (void *)arg0, n0, (Vec *)n1, 0, 0, depth0, lbl_805622D0, lbl_805622D0);
+                    worldPt[0] = worldPt[0] + *(f32 *)(owner + 0x60);
+                    worldPt[1] = worldPt[1] + *(f32 *)(owner + 0x64);
+                    worldPt[2] = worldPt[2] + *(f32 *)(owner + 0x68);
+                    worldPt[1] = worldPt[1] + radius;
+                    zeroVec[0] = zero; zeroVec[1] = zero; zeroVec[2] = zero;
+                    if (fn_80198F64(worldPt, obstacle, hitPos, &hitDepth, hitNormal, zeroVec, radius)) {
+                        fn_8019A788(shape, (void *)obstacle, hitPos, (Vec *)hitNormal, 0, 0, hitDepth, lbl_805622D0, lbl_805622D0);
                     }
                     node = *(u8 **)node;
                 }
             }
         }
-        zero1[0] = lbl_805622D0; zero1[1] = lbl_805622D0; zero1[2] = lbl_805622D0;
-        if (fn_80198F64(base + 0x34, arg0, n2, &depth1, n3, zero1, *(f32 *)(base + 0x24))) {
-            fn_8019A788(arg1, (void *)arg0, n2, (Vec *)n3, 0, 0, depth1, lbl_805622D0, lbl_805622D0);
+        zeroVec2[0] = lbl_805622D0; zeroVec2[1] = lbl_805622D0; zeroVec2[2] = lbl_805622D0;
+        if (fn_80198F64(shapeRec + 0x34, obstacle, pos2, &depth2, normal2, zeroVec2, *(f32 *)(shapeRec + 0x24))) {
+            fn_8019A788(shape, (void *)obstacle, pos2, (Vec *)normal2, 0, 0, depth2, lbl_805622D0, lbl_805622D0);
         }
     }
     }
