@@ -816,9 +816,9 @@ extern int gLastInputTick;
 int checkPlayerSnooze(void) {
     /* Return 1 if no input activity seen and idle timer exceeds 0xEA60 ticks; otherwise update/clear the idle timestamp and return 0. */
     unsigned char sp8[0x68];
-    int temp_r31, var_r30, var_r29, old;
+    int nowMs, var_r30, var_r29, old;
     if (isBootOption400Set() != 0) {
-        temp_r31 = KERNEL_GetTimeMs();
+        nowMs = KERNEL_GetTimeMs();
         var_r30 = 0;
         var_r29 = 0;
         do {
@@ -838,13 +838,13 @@ int checkPlayerSnooze(void) {
         old = gLastInputTick;
         if (old == 0) goto update;
         if (old == 0) goto update_end;
-        if (temp_r31 <= old) goto update_end;
-        if (temp_r31 - old <= 0xEA60) goto update_end;
+        if (nowMs <= old) goto update_end;
+        if (nowMs - old <= 0xEA60) goto update_end;
         return 1;
     }
     goto exit;
 update:
-    gLastInputTick = temp_r31;
+    gLastInputTick = nowMs;
 update_end:
     return 0;
 exit:
