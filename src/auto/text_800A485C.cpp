@@ -19706,7 +19706,7 @@ extern "C" void fn_800C65C4(void) {
 }
 
 extern "C" void fn_800C81F0(void*, s32);
-extern "C" void fn_800CEBE0(void*, s32);
+extern "C" void HomeButton_applyLayoutScale(void*, s32);
 /* RealName: HBMUpdateHomeButtonManager (tentative). Updates the Home Button manager with the given input/state arg, returning the manager's result value at +0xAC when state (+0x10) is 0x12, otherwise -1. */
 extern "C" s32 fn_800C65CC(s32 updateArg) {
     fn_800C81F0(lbl_8055DD98, updateArg);
@@ -19777,9 +19777,9 @@ extern "C" s32 fn_800C673C(void) {
     return *(s32*)((u8*)lbl_8055DD98 + 0xAC);
 }
 
-// Applies the home-button layout scale to the HBM manager singleton via fn_800CEBE0.
+// Applies the home-button layout scale to the HBM manager singleton via HomeButton_applyLayoutScale.
 extern "C" void fn_800C675C(u32 on) {
-    fn_800CEBE0(lbl_8055DD98, on);
+    HomeButton_applyLayoutScale(lbl_8055DD98, on);
 }
 
 // Returns the status/setting byte at offset 0x88 of the Home Button (HBM) manager singleton.
@@ -26400,7 +26400,7 @@ s32 homebutton::HomeButton::getPaneNo(const char *name) {
 
 extern "C" f32 lbl_80560DCC;
 extern "C" void GXSetCullMode(s32);
-extern "C" void fn_800CEBE0(void *homeButton, s32 on) {
+extern "C" void HomeButton_applyLayoutScale(void *homeButton, s32 on) {
     /* HomeButton::applyLayoutScale(homeButton, on) -- stretch the home-button
      * overlay or put it back at 1:1.  The scale comes from the two f32s the
      * init info block (HomeButton+4) carries at +0x2C/+0x30 (1.36842, 1.0 in
