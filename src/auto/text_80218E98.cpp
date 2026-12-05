@@ -1610,7 +1610,7 @@ extern "C" void *fn_8021A808(void *object, s32 x, s32 y, s32 cursorId, s32 *curs
 
 #pragma dont_inline reset
 extern "C" void *fn_8021D044(void *, s32, s32, s32, const char *, s32, s32, s32, s32);
-extern "C" s32 fn_8022A86C(void *);
+extern "C" s32 UIStyle_allocate(void *);
 extern "C" void fn_8021818C(s32);
 extern "C" void fn_80218198(s32, void *);
 /* Notify this widget of a state change, clear its bound value, and if its cursor still selects it, mark this widget as the current selection. */
@@ -2103,7 +2103,7 @@ __repair_narrow_0 = (u8) ((u32)*(s32 *)((u8 *)arg1 + 4) >> 31);
 *(s32 *)(parms + 0x28) = *(s32 *)((u8 *)arg1 + 0x94);
 *(s32 *)(parms + 0x2C) = *(s32 *)((u8 *)arg1 + 0x94);
 *(s32 *)(parms + 0x38) = *(s32 *)((u8 *)arg1 + 0x84);
-made = fn_8022A86C(parms);
+made = UIStyle_allocate(parms);
 *(s32 *)((u8 *)arg0 + 0x368) = made;
 *(s32 *)((u8 *)arg0 + 0x250) = made;
 updateWidgetBounds(arg0);
@@ -2243,7 +2243,7 @@ extern "C" void initColumnWidget(void *setup, s32 width, s32 arg2, s32 buffer, s
     params[13] = halfWidth;
     params[14] = halfHeight;
 
-    stride = fn_8022A86C(params);
+    stride = UIStyle_allocate(params);
     *(s32 *)((u8 *)setup + 0x244) = stride;
     stride = UIStyle_getTextHeight(stride, &SAMPLE_TEXT_FOO) - 0x17;
     *(s32 *)((u8 *)setup + 0x260) = stride / 2;
@@ -3359,7 +3359,7 @@ extern "C" void *fn_8021D6A0(void *self, s32 arg1, s32 arg2, s32 arg3, u8 *arg4,
         config[10] = arg7;
         config[11] = arg7;
         config[12] = arg8;
-        handle = fn_8022A86C(config);
+        handle = UIStyle_allocate(config);
     }
     *(s32 *)((u8 *)self + 0x2C4) = handle;
     *(s32 *)((u8 *)self + 0x250) = handle;
