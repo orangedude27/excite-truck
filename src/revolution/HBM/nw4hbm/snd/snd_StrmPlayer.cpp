@@ -100,6 +100,9 @@ void StrmPlayer::Pause(bool flag) {
     }
 }
 
+// Per-frame streaming buffer update: watches the DVD drive state to raise/clear the disk
+// error and load-wait flags, enters or leaves the loading-delay pause, and advances the
+// playing/loading block indices while the playback position runs ahead of the buffer.
 void StrmPlayer::UpdateBuffer() {
     if (!mStartedFlag) {
         return;
