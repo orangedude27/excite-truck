@@ -813,7 +813,7 @@ extern int fn_80019BA8(void);
 extern int copyPadStateRecord(void *, int);
 extern int KERNEL_GetTimeMs(void);
 extern int lbl_8055D3D8;
-int fn_8000BB08(void) {
+int checkPlayerSnooze(void) {
     /* Return 1 if no input activity seen and idle timer exceeds 0xEA60 ticks; otherwise update/clear the idle timestamp and return 0. */
     unsigned char sp8[0x68];
     int temp_r31, var_r30, var_r29, old;
@@ -892,7 +892,7 @@ check:
     } else if (fn_8012742C() != 0) {
         lbl_8055D3D4 = 0;
     }
-    if (fn_8000BB08() != 0) {
+    if (checkPlayerSnooze() != 0) {
         ((void (*)(char *, ...))Abend_Log)(lbl_802FBFF8);
         fn_8017691C();
     }
