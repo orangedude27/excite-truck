@@ -766,7 +766,7 @@ tBTM_STATUS btm_set_packet_types(tACL_CONN *p, tBTM_ACL_PACKET_TYPES pkt_types)
 	return BTM_CMD_STARTED;
 }
 
-UINT16 btm_get_max_packet_size(BD_ADDR addr)
+/* Return the largest ACL packet payload usable on this link: pick the biggest packet type the connection (or the local controller, when addr is our own address) supports, capped at the HCI ACL data buffer size. */ UINT16 btm_get_max_packet_size(BD_ADDR addr)
 {
 	tACL_CONN *p = btm_bda_to_acl(addr);
 	tBTM_ACL_PACKET_TYPES pkt_types = 0;
