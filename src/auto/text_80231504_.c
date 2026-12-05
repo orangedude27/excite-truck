@@ -43,7 +43,7 @@ typedef struct {
 extern s32 gCurrentDrawColor;
 extern s8 lbl_8055F074;
 extern f32 lbl_80563690;
-extern void fn_80233AA4(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
+extern void renderGlyphQuad(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
 extern void fn_80231D84(char *, void *, f32, f32, f32, f32, f32, f32, f32);
 extern u8 lbl_8055F064;
 extern u8 *lbl_8055F068;
@@ -563,7 +563,7 @@ have:
         } else {
             ((void (*)(f32 *, f32 *, f32, f32))lbl_8055F070)(&spC, &sp8, x, y);
         }
-        fn_80233AA4(ctx, code, spC, sp8 + w, spC + sx * *(f32 *)((u8 *)((Fn80231AF0_Ctx *)ctx)->glyphs + off + 4), sp8, z);
+        renderGlyphQuad(ctx, code, spC, sp8 + w, spC + sx * *(f32 *)((u8 *)((Fn80231AF0_Ctx *)ctx)->glyphs + off + 4), sp8, z);
         x += sx * *(f32 *)((u8 *)((Fn80231AF0_Ctx *)ctx)->glyphs + off + 4);
         x += sp + sy * (sx * *(f32 *)((u8 *)((Fn80231AF0_Ctx *)ctx)->glyphs + off + 8));
     }
@@ -608,7 +608,7 @@ void fn_80231D84(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f32 sx, f32 
         text += next - text;
         g = (u8 *)((Fn80231AF0_Ctx *)ctx)->glyphs;
         x += sy * (sx * *(f32 *)(g + off));
-        fn_80233AA4(ctx, code, x, y + w, x + sx * *(f32 *)(g + off + 4), y, z);
+        renderGlyphQuad(ctx, code, x, y + w, x + sx * *(f32 *)(g + off + 4), y, z);
         g = (u8 *)((Fn80231AF0_Ctx *)ctx)->glyphs + off;
         x += sx * *(f32 *)(g + 4);
         x += sp + sy * (sx * *(f32 *)(g + 8));
@@ -1089,7 +1089,7 @@ extern f32 lbl_8056368C;
 extern f32 lbl_80563684;
 extern void fn_80232040(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 extern void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
-extern void fn_80233AA4(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
+extern void renderGlyphQuad(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
 extern void applyTextAlignmentOffset(u8 *arg0, u8 *arg1, f32 *arg2, f32 *arg3, s32 arg4, f32 farg0, f32 farg1);
 extern void fn_80233E80(s32 *arg0, s32 arg1);
 extern void fn_80233EBC(void);
@@ -1165,7 +1165,7 @@ void fn_80232D3C(u8 *text, s32 font, s32 color, s32 x, s32 flags, f32 y, f32 sca
                     code = (u16)code;
                     offset = code * 0x1C;
                     sp8 += scale * *(f32 *)(*(u8 **)(curFont + 0x10) + offset) * extra;
-                    fn_80233AA4((void *)curFont, code, sp8, spC - fontHeight, sp8 + scale * *(f32 *)(*(u8 **)(curFont + 0x10) + offset + 4), spC, spacing);
+                    renderGlyphQuad((void *)curFont, code, sp8, spC - fontHeight, sp8 + scale * *(f32 *)(*(u8 **)(curFont + 0x10) + offset + 4), spC, spacing);
                     sp8 += scale * *(f32 *)(*(u8 **)(curFont + 0x10) + offset + 4);
                     textOffset += end - start;
                     sp8 += extra * (scale * *(f32 *)(*(u8 **)(curFont + 0x10) + offset + 8));
@@ -1430,7 +1430,7 @@ extern IndexList_802F9FF0 gQuadIndexList; /* shared quad index list for glyph bi
 /* Build and submit a textured quad for one font glyph (spaces draw nothing): four
  * Pack6 vertices are filled from the corner positions (x0,y0)-(x1,y1), a common depth
  * and the glyph's UV rectangle, then drawn with the shared quad index list. */
-void fn_80233AA4(void *fontArg, s32 glyphIndex, f32 x0, f32 y0, f32 x1, f32 y1, f32 z) {
+void renderGlyphQuad(void *fontArg, s32 glyphIndex, f32 x0, f32 y0, f32 x1, f32 y1, f32 z) {
     register void *font = fontArg;
     s32 glyphInfo[2];
     u8 vertex11[0x18];
