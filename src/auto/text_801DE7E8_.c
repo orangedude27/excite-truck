@@ -550,7 +550,7 @@ return_one:
 
 int handlePopupEvent(int eventId) {
     extern int isPhysicsReady(void);
-    extern void fn_800121A4(void);
+    extern void playNextDashSound(void);
     extern void LoadFloatOption(int, int *, float *);
     extern int gPopupSounds[];
     extern int gPopupSoundIndex;
@@ -612,7 +612,7 @@ handle:
                 sound->loop = 0;
                 sound->releasePending = 0;
             } else {
-                fn_800121A4();
+                playNextDashSound();
             }
             gPopupSoundIndex = (gPopupSoundIndex + 1) & 3;
 event_done:

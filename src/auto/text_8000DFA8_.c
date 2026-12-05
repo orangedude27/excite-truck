@@ -2085,7 +2085,7 @@ f32 fn_80011EDC(void) {
  * dashboard sounds play from (+0x00) and two groups of three sounds -- the
  * "rd_press.sfx" button sounds at +0x04..+0x0C and the "rd_accept.sfx" ones at
  * +0x10..+0x18, each loaded by fn_80207848 (0 when it will not load).  fn_80012158
- * and fn_800121A4 play the next slot of either group and wrap the index at
+ * and playNextDashSound play the next slot of either group and wrap the index at
  * three.  The block is allocated under the "DashSoundPlayer" pool tag, then the
  * saved "effects_volume" option (defaulting to, and being written back as, full
  * volume) is handed to every sound that loaded: a sound whose volume differs
@@ -2226,7 +2226,7 @@ void fn_80012158(void) {
 }
 
 /* Activate the next queued object in slot group 2 of the state at gDashSoundPlayerBlock: set its flags (0x49=1, 0x4B=0, 0x4A=0) and advance the index, wrapping at 3. */
-void fn_800121A4(void) {
+void playNextDashSound(void) {
     u8 *object;
     s32 *state;
     state = (s32 *)gDashSoundPlayerBlock;

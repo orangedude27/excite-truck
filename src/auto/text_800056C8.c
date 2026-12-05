@@ -12,7 +12,7 @@ extern u8 lbl_802FB5D8[];
 extern s32 fn_801B880C(void);
 extern s32 fn_80006580();
 extern s32 fn_801CB880(void);
-extern void fn_800121A4(void);
+extern void playNextDashSound(void);
 extern void fn_80012158(void);
 extern void fn_8027AA48(void);
 extern void fn_80230E90(s32);
@@ -905,7 +905,7 @@ s32 fn_80006580(void *obj, u32 unused, u32 msg, u32 param) {
             if (event == 0x58) {
                 s32 selection = *(s32 *)((u8 *)obj + 0x10);
                 ((void (*)(s32, s32))fn_800060E0)((selection - 2) == 0, (selection - 1) == 0);
-                fn_800121A4();
+                playNextDashSound();
                 result = 1;
             } else if ((u32)event == 0x126 || (u32)event == 0x128) {
                 direction = (u32)event == 0x126 ? -1 : 1;
