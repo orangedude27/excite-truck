@@ -37,7 +37,7 @@ extern s32 fn_802C6FC0(void *, s32, s32);
 extern s32 lbl_802F9A08[];
 extern s32 lbl_804885E8[];
 extern f32 lbl_80562E68;
-extern f32 lbl_8055EB98[2];
+extern f32 gRenderScaleFactors[2];
 extern void fn_801EB9A4(s32 *);
 extern void fn_801EBB7C(void *, s32);
 #pragma dont_inline on
@@ -116,8 +116,8 @@ s32 fn_801EB110(void *node) {
 #pragma dont_inline on
 /* Reset the pair of global float scale factors (passed to the scene render call) to 1.0. */
 void fn_801EB128(void) {
-    lbl_8055EB98[0] = lbl_80562E68;
-    lbl_8055EB98[1] = lbl_80562E68;
+    gRenderScaleFactors[0] = lbl_80562E68;
+    gRenderScaleFactors[1] = lbl_80562E68;
 }
 #pragma dont_inline off
 
@@ -785,7 +785,7 @@ void stepEBScene(void) {
         } else {
             var_r3 = gEBSceneContext[1];
         }
-        fn_802CD37C(var_r3, 0, 0, 0, lbl_8055EB98[0], lbl_8055EB98[1]);
+        fn_802CD37C(var_r3, 0, 0, 0, gRenderScaleFactors[0], gRenderScaleFactors[1]);
         fn_802CDB5C(0);
         fn_802C7A94(1);
         if (!temp_r3) {
@@ -819,7 +819,7 @@ extern void fn_802B0144(void);
 void fn_801EB634_keep(void);
 /* Store the square of scale into the first of the two global render scale factors. */
 void fn_801EBEF4(f32 scale) {
-    lbl_8055EB98[0] = scale * scale;
+    gRenderScaleFactors[0] = scale * scale;
 }
 
 extern f32 lbl_80558DC4[];
