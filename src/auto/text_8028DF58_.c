@@ -376,7 +376,7 @@ void fn_8028E398(int arg0) {
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" int lbl_804B36B8[];
+extern "C" int emitterCache[];
 extern "C" int lbl_804B34B0;
 extern "C" char lbl_80348D04[];
 extern "C" int lbl_8055C8E0;
@@ -403,8 +403,8 @@ extern "C" int loadParticleEmitter(const char *tableName) {
     TableObject *tableObject;
     volatile int cachedIndex = -1;
     /* Look up a named table entry in the cache, or load and register a new instance if it is not found. */
-    if (findCacheEntryByName(lbl_804B36B8, (int)tableName, (int *)&cachedIndex) != 0) {
-        char *entry = (char *)&lbl_804B36B8[0] + cachedIndex * 0x18;
+    if (findCacheEntryByName(emitterCache, (int)tableName, (int *)&cachedIndex) != 0) {
+        char *entry = (char *)&emitterCache[0] + cachedIndex * 0x18;
         *(int *)(entry + 0x14) += 1;
         return *(int *)(entry + 0x10);
     }
@@ -420,7 +420,7 @@ extern "C" int loadParticleEmitter(const char *tableName) {
         int resourceId = tableObject->GetResourceId((const char *)&lbl_8055C8E8);
         instance = fn_8028F7AC((void *)instance, loadState, resourceId);
     }
-    addCacheEntry(lbl_804B36B8, instance, tableName);
+    addCacheEntry(emitterCache, instance, tableName);
     appendToList(&lbl_804B34B0, instance);
     noopPostCreateHook((int)tableName, instance);
     return instance;
@@ -429,10 +429,10 @@ extern "C" int loadParticleEmitter(const char *tableName) {
 #pragma pop
 
 extern int fn_8028EF44(void *, unsigned int);
-extern int lbl_804B36B8[];
+extern int emitterCache[];
 void fn_8028E528(int emitter) {
-    /* If the emitter is in the lbl_804B36B8 pool, remove it from the global emitter list and destroy it. */
-    if (fn_8028EF44(&lbl_804B36B8[0], (unsigned int)emitter) != 0) {
+    /* If the emitter is in the emitterCache pool, remove it from the global emitter list and destroy it. */
+    if (fn_8028EF44(&emitterCache[0], (unsigned int)emitter) != 0) {
         fn_8028EF44(&lbl_804B34B0, (unsigned int)emitter);
         fn_8028F858(emitter, 1);
     }
