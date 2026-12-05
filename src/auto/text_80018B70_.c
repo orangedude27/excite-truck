@@ -86,7 +86,7 @@ extern "C" void collectScheduleUnlockables(void) {
     };
     extern void *lbl_8055D58C;
     extern unsigned char lbl_80357E0C[12];
-    extern void *lbl_802FD2A0 __attribute__((section(".rodata")));
+    extern void *sUnlockableItemNames __attribute__((section(".rodata")));
     extern int strcmp(const char *, const char *);
     extern int qsortWrapper(void *, int, int, void *);
     extern const char lbl_80558C30[] __attribute__((section(".sdata")));
@@ -102,7 +102,7 @@ extern "C" void collectScheduleUnlockables(void) {
         item = (Item *)((Manager *)lbl_8055D58C)->get(itemIndex);
         if (item == 0)
             break;
-        if (strcmp(item->name(), (const char *)&lbl_802FD2A0) == 0) {
+        if (strcmp(item->name(), (const char *)&sUnlockableItemNames) == 0) {
             record = (int *)((char *)*(void **)lbl_80357E0C +
                             *(int *)(lbl_80357E0C + 4) * 0x14);
             *(int *)(lbl_80357E0C + 4) = *(int *)(lbl_80357E0C + 4) + 1;
@@ -131,11 +131,11 @@ extern "C" void fn_80018CCC(void) {
         virtual const char *property(const char *);
     };
     extern void *lbl_8055D58C;
-    extern void *lbl_802FD2A0 __attribute__((section(".rodata")));
+    extern void *sUnlockableItemNames __attribute__((section(".rodata")));
     extern void *lbl_803580A4 __attribute__((section(".data")));
     extern const char lbl_80558C48[] __attribute__((section(".sdata")));
     extern s32 stricmp(const char *, const char *);
-    register char *strings = (char *)&lbl_802FD2A0;
+    register char *strings = (char *)&sUnlockableItemNames;
     char *name;
     register int row;
     register int offset;
@@ -446,7 +446,7 @@ s32 fn_80019144(s32 arg0) {
 }
 #pragma pop
 __declspec(section ".data") extern void *lbl_803580A4;
-__declspec(section ".data") extern void *lbl_802FD2A0;
+__declspec(section ".data") extern void *sUnlockableItemNames;
 static inline s32 fn_80019258_find_inl(const char *name) {
     s32 offset;
     s32 i;
@@ -478,7 +478,7 @@ int fn_80019258(const char *name, int *outValue0, int *outValue1, int unused) {
 }
 #pragma pop
 extern s32 fn_8001EFC0(s32, s32);
-extern void *lbl_802FD2A0;
+extern void *sUnlockableItemNames;
 __declspec(section ".data") extern void *lbl_803580A4;
 static inline s32 fn_8001931C_find_inl(char *base, const char *name) {
     s32 offset;
@@ -496,7 +496,7 @@ static inline s32 fn_8001931C_find_inl(char *base, const char *name) {
 void fn_8001931C(s32 name) {
     register char *p;
     register s32 name_r = name;
-    register char *strings = (char *)&lbl_802FD2A0;
+    register char *strings = (char *)&sUnlockableItemNames;
     s32 i;
 
     i = fn_8001931C_find_inl((char *)&lbl_803580A4, (const char *)name_r);
