@@ -355,7 +355,7 @@ s32 doPrepareCoverRegisterCallback(s32 ret, void* context) {
     return true;
 }
 
-BOOL DVDLowClosePartition(DVDLowCallback callback) {
+/* Queue an asynchronous DVD close-partition command (0x8C) to the drive, invoking callback when the transaction completes. */ BOOL DVDLowClosePartition(DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     s32 rv;
 
