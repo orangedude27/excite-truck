@@ -725,7 +725,7 @@ static void btu_hcif_hdl_command_status(UINT16 opcode, UINT8 status,
 	}
 }
 
-static void btu_hcif_command_status_evt(UINT8 *p, UINT16 evt_len)
+/* Handle an HCI Command Status event: match it against the queued command buffer (warn on opcode mismatch), (re)start the command-complete timer, then report status and send the next queued command. */ static void btu_hcif_command_status_evt(UINT8 *p, UINT16 evt_len)
 {
 	UINT8 status;
 	UINT16 opcode;
