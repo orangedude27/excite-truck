@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_8055F798[4];
-float lbl_8055F7A0;
+extern float lbl_8055F7A0;
 extern float lbl_8056458C;
 void fn_8000D838(void *);
 #pragma scheduling 603
