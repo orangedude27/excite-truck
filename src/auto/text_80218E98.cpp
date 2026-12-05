@@ -6954,7 +6954,7 @@ extern "C" void* fn_80223FAC(void* self, s32 deletingFlag) {
     return self;
 }
 
-extern "C" const char lbl_8033DA90[];
+extern "C" const char STR_MOVIE_LOAD_FAILED[];
 extern "C" void updateMovieWidget(void *widget) {
     s32 movie;
     s32 (*onMovieEnd)(void *);
@@ -6997,7 +6997,7 @@ active:
     if (*(s32 *)((u8 *)widget + 0x258) != 0 &&
         ((s32 (*)(s32, s32))movieMatchesName)(*(s32 *)((u8 *)widget + 0x254), *(s32 *)((u8 *)widget + 0x258)) == 0) {
         movieDestroy(*(s32 *)((u8 *)widget + 0x254));
-        Abend_Log(lbl_8033DA90, *(s32 *)((u8 *)widget + 0x258));
+        Abend_Log(STR_MOVIE_LOAD_FAILED, *(s32 *)((u8 *)widget + 0x258));
         *(s32 *)((u8 *)widget + 0x254) = movieOpen(
             *(s32 *)((u8 *)widget + 0x258),
             *(u8 *)((u8 *)widget + 0x25C) == 0);
