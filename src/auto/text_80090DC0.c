@@ -697,7 +697,7 @@ extern void btaDmSearchCallback(s32, void *);
 extern s32 fn_80069178(void);
 extern s32 fn_800692D0(void);
 extern void wudRegisterDevice(void);
-extern int fn_8006B598(void *);
+extern int orphanRemoveDev(void *);
 extern void *WUDiGetDevInfo(u8 *);
 extern void *WUDiGetNewDevInfo(void);
 extern void WUDiMoveTopSmpDevInfoPtr(u8 *, void *);
