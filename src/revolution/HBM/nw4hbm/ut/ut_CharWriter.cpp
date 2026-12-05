@@ -115,6 +115,7 @@ void CharWriter::ResetTextureCache() {
 }
 
 void CharWriter::SetGradationMode(GradationMode mode) {
+    // Select the text colour gradation mode and refresh the cached vertex colour.
     NW4HBMAssertPointerValid_Line(this, 355);
     NW4HBMAssertHeaderClampedLRValue_Line(mode, 0, 2, 356);
     mTextColor.gradationMode = mode;
