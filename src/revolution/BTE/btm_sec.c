@@ -703,6 +703,9 @@ tBTM_STATUS BTM_SetEncryption(BD_ADDR bd_addr, tBTM_SEC_CBACK *p_callback,
 	return rc;
 }
 
+// Handles an incoming/outgoing Multi-channel Adaptation Layer (MPL/MX) access
+// request: finds or allocates the device record, matches the MX service, records the
+// callback, and starts the security procedure (name/auth/encrypt/authorize) if needed.
 void btm_sec_mx_access_request(BD_ADDR bd_addr, UINT16 psm,
                                BOOLEAN is_originator, UINT32 mx_proto_id,
                                UINT32 mx_chan_id, tBTM_SEC_CALLBACK *p_callback,
