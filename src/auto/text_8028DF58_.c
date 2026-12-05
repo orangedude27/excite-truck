@@ -380,7 +380,7 @@ extern "C" int emitterCache[];
 extern "C" int lbl_804B34B0;
 extern "C" char particleTableNotFound[];
 extern "C" int partmanAllocTag;
-extern "C" int lbl_8055C8E8;
+extern "C" int textureResourceName;
 extern "C" int findCacheEntryByName(void *, int, int *);
 extern "C" int clearEffectArgs(void *);
 extern "C" void *fn_802AE414(const char *);
@@ -417,7 +417,7 @@ extern "C" int loadParticleEmitter(const char *tableName) {
     fn_8028E654(loadState, tableObject);
     instance = operatorNew(0xB0, &partmanAllocTag);
     if (instance != 0) {
-        int resourceId = tableObject->GetResourceId((const char *)&lbl_8055C8E8);
+        int resourceId = tableObject->GetResourceId((const char *)&textureResourceName);
         instance = fn_8028F7AC((void *)instance, loadState, resourceId);
     }
     addCacheEntry(emitterCache, instance, tableName);
