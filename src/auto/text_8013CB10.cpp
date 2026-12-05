@@ -5046,4 +5046,78 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
   }
   return 0;
 }
+
+#pragma push
+#pragma processor 750
+#pragma use_lmw_stmw off
+extern "C" s32 fn_801436E0(void *hudObj, s32 playerIndex) {
+    void *style;
+    u8 *hud=(u8 *)hudObj;
+    /* lbl_8032C530 is the zone HUD layout table: its slots at +0x470..+0x808 hold
+     * localized string ids, text-style handles and the sliding-panel text offsets. */
+    char *base=(char *)lbl_8032C530;
+    f32 tTotal,tFadeOut1,elapsed,tFadeIn1,tFadeOut2,tFadeIn2,tFadeStart;
+    elapsed=*(f32 *)((u8 *)fn_801E7E3C()+0x10);
+    tTotal=lbl_80561588;
+    tFadeOut1=tTotal-lbl_805614C0;
+    tFadeIn1=tFadeOut1-lbl_80561550;
+    tFadeOut2=tFadeIn1-lbl_805615AC;
+    tFadeIn2=tFadeOut2-lbl_805614C0;
+    tFadeStart=tFadeIn2-lbl_80561550;
+    void *bgHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7a8));
+    void *fgHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7b8));
+    if(elapsed<tFadeStart)fn_8000FBE4();
+    if(fn_80161C38()==0) {
+        if(elapsed<tTotal) {
+            f32 fade=(elapsed-tFadeOut1)/(tFadeIn1-tFadeOut1);
+            fade=lbl_805614AC<fade ? lbl_805614AC : fade;
+            fade=fade>lbl_805614A4 ? fade : lbl_805614A4;
+            fade=lbl_805614A4+fade*lbl_805614AC;
+            style=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7c8));
+            void *detailHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7d4));
+            fn_8001DF08(GetPlayerCarIndex(playerIndex),0);
+            if(bgHandle && fgHandle && style && detailHandle) {
+                fn_801479A8(bgHandle,fgHandle,(const char *)getLocalizedText(base+0x7e0),HudEase(fade));
+                fn_80160A74();
+                char text[0x14];
+                fn_801308F4(text,0x14,fn_80160998());
+                HudTextStyle local;
+                HudTextStyle *src=(HudTextStyle *)style;
+                local.a=src->a;
+                { int cword; int bword; bword=*(volatile int *)((char *)src+4); cword=*(volatile int *)((char *)src+8); *(int *)&local.b=bword; local.c=cword; }
+                local.d=src->d;local.size=src->size;
+                local.f=src->f;local.g=src->g;local.h=src->h;
+                *(f32 *)&local.b-=lbl_80561498*fn_80147204(&local,text);
+                fn_801479A8(&local,detailHandle,text,HudEase(fade));
+            }
+        }
+        if(elapsed<tFadeOut2) {
+            fn_8014784C(*(void **)(hud+0x54),base+0x47c,base+0x48c,0);
+            f32 fade=(elapsed-tFadeIn2)/(tFadeStart-tFadeIn2);
+            fade=lbl_805614AC<fade ? lbl_805614AC : fade;
+            fade=fade>lbl_805614A4 ? fade : lbl_805614A4;
+            fade=lbl_805614A4+fade*lbl_805614AC;
+            style=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7fc));
+            void *detailHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x470));
+            if(bgHandle && fgHandle && style && detailHandle) {
+                fn_801479A8(bgHandle,fgHandle,(const char *)getLocalizedText(base+0x808),HudEase(fade));
+                int player=GetPlayerCarIndex(0);
+                f32 number=*(f32 *)(*(u8 **)(hud+0xb8)+player*0x12c+0x108);
+                char text[0x14];
+                fn_80130978(text,0x14,number);
+                HudTextStyle local;
+                HudTextStyle *src=(HudTextStyle *)style;
+                local.a=src->a;
+                { int cword; int bword; bword=*(volatile int *)((char *)src+4); cword=*(volatile int *)((char *)src+8); *(int *)&local.b=bword; local.c=cword; }
+                local.d=src->d;local.size=src->size;
+                local.f=src->f;local.g=src->g;local.h=src->h;
+                *(f32 *)&local.b+=lbl_80561498*fn_80147204(&local,text);
+                fn_801479A8(&local,detailHandle,text,HudEase(fade));
+            }
+        }
+    }
+    return 1;
+}
+#pragma pop
+
 #pragma pop
