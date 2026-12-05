@@ -270,7 +270,7 @@ public:
     virtual void *bindPane(void *, bool);
     virtual void *bindMaterial(void *, bool);
 };
-extern "C" u8 lbl_80407560[0x18];
+extern "C" u8 sdCardMutex[0x18];
 extern "C" u8 lbl_80407580[];
 extern "C" const char lbl_8031E9A0[];
 extern "C" s32 lbl_8055DD6C;
@@ -14533,12 +14533,12 @@ extern "C" s32 readSdCardStatus(void *device, u32 *outValue) {
     s32 result = (s32)0xC1000000;
 
     if (sdLibHeap >= 0 && outValue != 0) {
-        OSLockMutex(lbl_80407560);
+        OSLockMutex(sdCardMutex);
         if (lbl_8055DD6C != 0) {
-            OSUnlockMutex(lbl_80407560);
+            OSUnlockMutex(sdCardMutex);
         } else {
             lbl_8055DD6C = 1;
-            OSUnlockMutex(lbl_80407560);
+            OSUnlockMutex(sdCardMutex);
             result = IOS_Ioctl(*(s32 *)device, 0xB, 0, 0, lbl_8055DD70, 4);
             if (result != 0) {
                 OSReport(logStrings + 0x124);
@@ -14598,7 +14598,7 @@ extern "C" s32 lbl_8055DD6C;
 extern "C" s32 *lbl_8055DD70;
 extern "C" s32 lbl_8055DD78;
 extern "C" void *lbl_8055DD7C;
-extern "C" u8 lbl_80407560[0x18];
+extern "C" u8 sdCardMutex[0x18];
 extern "C" const char lbl_8031B838[];
 extern "C" s32 runSdCardCommand(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 SDCard_SetBusWidth(void *, s32, s32);
@@ -14693,7 +14693,7 @@ struct SDCmdRequest {
  * "dev" is an IosDevice: the IOS handle at 0x00, the argument its commands
  * carry at 0x10, an offset limit at 0x20 (0: none) and the state at 0x24.
  * sdLibHeap is the SD library's heap (>= 0 once it was initialised),
- * lbl_80407560 its mutex and lbl_8055DD6C the "one request at a time" flag -
+ * sdCardMutex its mutex and lbl_8055DD6C the "one request at a time" flag -
  * cleared when the request ends, which for a callback request is when the
  * callback runs.  lbl_8055DD70 and lbl_8055DD78 are its ioctl scratch buffers.
  * lbl_8031B838 is the base of the library's message strings; the second
@@ -14712,10 +14712,10 @@ else if((u32)offset!=((u32)offset&0xFFFFFE00)){OSReport(messages+0x3C8,messages+
 else if((*(u32*)((u8*)dev+0x20)!=0)&&((u32)offset>*(u32*)((u8*)dev+0x20))){OSReport(messages+0x3E0,messages+0x398,offset);result=-4;} /* past the card */
 else if(*(s32*)((u8*)dev+0x24)==0){OSReport(messages+0x3FC,messages+0x398);result=(s32)0xC1000000;} /* the card is closed */
 else {
-OSLockMutex(lbl_80407560);
-if(lbl_8055DD6C!=0){OSUnlockMutex(lbl_80407560);result=(s32)0xC1000000;} /* another request is on the card */
+OSLockMutex(sdCardMutex);
+if(lbl_8055DD6C!=0){OSUnlockMutex(sdCardMutex);result=(s32)0xC1000000;} /* another request is on the card */
 else {
-lbl_8055DD6C=1; OSUnlockMutex(lbl_80407560);
+lbl_8055DD6C=1; OSUnlockMutex(sdCardMutex);
 if(*(u32*)((u8*)dev+0x24)==2){ /* set the card up before reading */
 result=runSdCardCommand(*(s32*)dev,7,3,2,*(s32*)((u8*)dev+0x10),0,0,0,0,(s32)csdOut,0,0);
 if(result!=0) OSReport(messages+0x338,result);
@@ -14753,7 +14753,7 @@ return result;
  * unconfigured (state 2) is set up first, exactly as the read path does it.
  *
  * This is the write twin of fn_800BB4E0: same IosDevice block, same SD library
- * mutex lbl_80407560 and "one request at a time" flag lbl_8055DD6C, same
+ * mutex sdCardMutex and "one request at a time" flag lbl_8055DD6C, same
  * message strings lbl_8031B838 - only the MMC command (0x19
  * WRITE_MULTIPLE_BLOCK), the cache operation and the name the reports print
  * (messages+0x438) differ.
@@ -14770,10 +14770,10 @@ else if((u32)offset!=((u32)offset&0xFFFFFE00)){OSReport(messages+0x454,messages+
 else if((dev->offset_limit!=0)&&((u32)offset>dev->offset_limit)){OSReport(messages+0x3E0,messages+0x438,offset);result=-4;} /* past the card */
 else if(dev->state==0){OSReport(messages+0x3FC,messages+0x438);result=(s32)0xC1000000;} /* the card is closed */
 else {
-OSLockMutex(lbl_80407560);
-if(lbl_8055DD6C!=0){OSUnlockMutex(lbl_80407560);result=(s32)0xC1000000;} /* another request is on the card */
+OSLockMutex(sdCardMutex);
+if(lbl_8055DD6C!=0){OSUnlockMutex(sdCardMutex);result=(s32)0xC1000000;} /* another request is on the card */
 else {
-lbl_8055DD6C=1; OSUnlockMutex(lbl_80407560);
+lbl_8055DD6C=1; OSUnlockMutex(sdCardMutex);
 if(dev->state==2){ /* set the card up before writing */
 result=runSdCardCommand(dev->fd,SD_CMD_SEND_CSD,3,2,dev->field10,0,0,0,0,(s32)csdOut,0,0);
 if(result!=0) OSReport(messages+0x338,result);
@@ -14851,7 +14851,7 @@ extern "C" s32 fn_800BBB58(s32 arg0, void **arg1) {
 extern "C" s32 runSdCardCommand(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 lbl_8055DD6C;
 extern "C" s32 *lbl_8055DD70;
-extern "C" u8 lbl_80407560[0x18];
+extern "C" u8 sdCardMutex[0x18];
 extern "C" const char lbl_8031B838[];
 extern "C" s32 readSdCardScr(void *, s32 *);
 extern "C" s32 IOS_Ioctl(s32, s32, void *, s32, void *, s32);
@@ -14873,7 +14873,7 @@ extern "C" void *lbl_8055DD84;
  * the device path strings, and report -22 if any allocation fails. */
 extern "C" s32 IPC_initHeap(void) {
 #define gIpcErrorText  lbl_8031B838
-#define gIpcMutex      lbl_80407560
+#define gIpcMutex      sdCardMutex
 #define gIpcPaths      lbl_80407580
 #define gIpcBufferBase lbl_8055DD84
 #define gIpcHeap       sdLibHeap
@@ -14953,13 +14953,13 @@ extern "C" s32 fn_800BBEA4(IosDevice *dev, s32 arg1, s32 *arg2, s32 arg3) {
     } else if (dev->state == 0) {
         res = (s32)0xC1000000;
     } else {
-        OSLockMutex(lbl_80407560);
+        OSLockMutex(sdCardMutex);
         if (lbl_8055DD6C != 0) {
-            OSUnlockMutex(lbl_80407560);
+            OSUnlockMutex(sdCardMutex);
             res = (s32)0xC1000000;
         } else {
             lbl_8055DD6C = 1;
-            OSUnlockMutex(lbl_80407560);
+            OSUnlockMutex(sdCardMutex);
             if (dev->state == 1) {
                 s32 sp18[6];
                 res = runSdCardCommand(dev->fd, 7, 3, 2, 0, 0, 0, 0, 0, (s32)sp18, 0, 0);
@@ -27971,13 +27971,13 @@ extern "C" s32 setupSdCard(void *arg0) {
     if (sdLibHeap < 0) {
         ioctlStatus = (s32)0xC1000000;
     } else {
-        OSLockMutex(lbl_80407560);
+        OSLockMutex(sdCardMutex);
         if (lbl_8055DD6C != 0) {
-            OSUnlockMutex(lbl_80407560);
+            OSUnlockMutex(sdCardMutex);
             ioctlStatus = (s32)0xC1000000;
         } else {
             lbl_8055DD6C = 1;
-            OSUnlockMutex(lbl_80407560);
+            OSUnlockMutex(sdCardMutex);
             ioctlStatus = IOS_Ioctl(*(s32 *)arg0, 4, 0, 0, lbl_8055DD70, 4);
             if (ioctlStatus != 0) {
                 if ((u32)(ioctlStatus + 0x3F000000) == 0x20)
