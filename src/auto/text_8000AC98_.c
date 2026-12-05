@@ -129,7 +129,7 @@ struct PlayerRecord {
 
 extern int lbl_8034F5B8[];
 extern int lbl_8034F5D8[];
-extern int lbl_8055D3D8, lbl_8055D3DC, lbl_8055D3E8;
+extern int gLastInputTick, lbl_8055D3DC, lbl_8055D3E8;
 extern unsigned char lbl_8055D3D4, lbl_8055D3D5;
 extern int lbl_8055D3E0;
 #define ALLOWED_VALUES lbl_8034F5D8 /* ring buffer of legal values for this setting */
@@ -228,7 +228,7 @@ void fn_8000AF1C(void *arg0)
   int limit = 0x22;
   void (*callback)(void);
   void *startupMessage;
-  lbl_8055D3D8 = zero;
+  gLastInputTick = zero;
   lbl_8055D3E8 = zero;
   active = fn_80204024();
   lbl_8055D3DC = zero;
@@ -812,7 +812,7 @@ call_key:
 extern int fn_80019BA8(void);
 extern int copyPadStateRecord(void *, int);
 extern int KERNEL_GetTimeMs(void);
-extern int lbl_8055D3D8;
+extern int gLastInputTick;
 int checkPlayerSnooze(void) {
     /* Return 1 if no input activity seen and idle timer exceeds 0xEA60 ticks; otherwise update/clear the idle timestamp and return 0. */
     unsigned char sp8[0x68];
@@ -835,7 +835,7 @@ int checkPlayerSnooze(void) {
             var_r29++;
         } while (var_r29 < 4);
         if (var_r30 != 0) goto update;
-        old = lbl_8055D3D8;
+        old = gLastInputTick;
         if (old == 0) goto update;
         if (old == 0) goto update_end;
         if (temp_r31 <= old) goto update_end;
@@ -844,7 +844,7 @@ int checkPlayerSnooze(void) {
     }
     goto exit;
 update:
-    lbl_8055D3D8 = temp_r31;
+    gLastInputTick = temp_r31;
 update_end:
     return 0;
 exit:
