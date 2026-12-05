@@ -96,7 +96,7 @@ struct DronePoolTable {
 #define DMGR_PATH_MAX      0x40                             /* segments per manager */
 #define STR_PATH_DRONE_LIMIT lbl_8033B8C8 /* "path: exceeded total drone limit" */
 #define STR_PATH_END_BEHAVIOR lbl_8033B618 /* "path: unknown end behavior %d." */
-extern "C" void fn_801FEA28(void*);
+extern "C" void releaseDroneToPool(void*);
 class SHMainMenu { public: ~SHMainMenu(); };
 extern "C" {
 extern void* lbl_8055EC98;
@@ -317,7 +317,7 @@ extern "C" void fn_801FCB40(void *arg0, float farg0)
     int max = *((int *) (base + 0x310));
     if (count >= (max - 1))
     {
-      fn_801FEA28(arg0);
+      releaseDroneToPool(arg0);
       *((int *) (a + 4)) = 0;
       return;
     }
@@ -502,51 +502,65 @@ extern "C" void fn_801FD024(void* arg0, void* arg1) {
 }
 
 #pragma scheduling invalid_target
-extern "C" void fn_801FD144(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, float farg0) {
-    Vec dA;
-    Vec dB;
-    float s[3];
-    Vec *a = (Vec *)arg3;
-    Vec *b = (Vec *)arg2;
-    if (arg1 != 0) {
-        Vec *prev = (Vec *)arg1;
-        dA.x = a->x - prev->x;
-        dA.y = a->y - prev->y;
-        dA.z = a->z - prev->z;
-    } else {
-        dA.x = a->x - b->x;
-        dA.y = a->y - b->y;
-        dA.z = a->z - b->z;
-    }
-    if (arg4 != 0) {
-        Vec *next = (Vec *)arg4;
-        dB.x = next->x - b->x;
-        dB.y = next->y - b->y;
-        dB.z = next->z - b->z;
-    } else {
-        dB.x = a->x - b->x;
-        dB.y = a->y - b->y;
-        dB.z = a->z - b->z;
-    }
-    float t2 = farg0 * farg0;
-    float t3 = farg0 * t2;
-    float c38 = lbl_80563038;
-    float c40 = lbl_80563040;
-    float h01helper = lbl_8056303C * t2;
-    float h00 = lbl_80563030 + (c38 * t3 - h01helper);
-    float h10 = c40 * (farg0 + (t3 - c38 * t2));
-    float h01 = c40 * (t3 - t2);
-    float c44t3 = lbl_80563044 * t3;
-    float bx = b->x, by = b->y, bz = b->z;
-    float dax = dA.x, day = dA.y, daz = dA.z;
-    float dbx = dB.x, dby = dB.y, dbz = dB.z;
-    float h11 = c44t3 + h01helper;
-    s[0] = (bx*h00 + dax*h10) + dbx*h01;
-    s[1] = (by*h00 + day*h10) + dby*h01;
-    s[2] = (bz*h00 + daz*h10) + dbz*h01;
-    ((float *)arg0)[12] = s[0] + a->x*h11;
-    ((float *)arg0)[13] = s[1] + a->y*h11;
-    ((float *)arg0)[14] = s[2] + a->z*h11;
+extern "C" void fn_801FD144(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, float farg0)
+{
+#pragma opt_propagation off
+  Vec dA;
+  Vec dB;
+  float s[3];
+  Vec *a = (Vec *) arg3;
+  Vec *b = (Vec *) arg2;
+  if (arg1 != 0)
+  {
+    Vec *prev = (Vec *) arg1;
+    dA.x = a->x - prev->x;
+    dA.y = a->y - prev->y;
+    dA.z = a->z - prev->z;
+  }
+  else
+  {
+    dA.x = a->x - b->x;
+    dA.y = a->y - b->y;
+    dA.z = a->z - b->z;
+  }
+  if (arg4)
+  {
+    Vec *next = (Vec *) arg4;
+    dB.x = next->x - b->x;
+    dB.y = next->y - b->y;
+    dB.z = next->z - b->z;
+  }
+  else
+  {
+    dB.x = a->x - b->x;
+    dB.y = a->y - b->y;
+    dB.z = a->z - b->z;
+  }
+  float t2 = farg0 * farg0;
+  float t3 = farg0 * t2;
+  float c38 = lbl_80563038;
+  float c40 = lbl_80563040;
+  float daz = dA.z;
+  float h01helper = lbl_8056303C * t2;
+  float h00 = lbl_80563030 + ((c38 * t3) - h01helper);
+  float h10 = c40 * (farg0 + ((0, t3 - (c38 * t2))));
+  float h01 = c40 * (t3 - t2);
+  float c44t3 = lbl_80563044 * t3;
+  float bz = b->z;
+  float day = dA.y;
+  float dax = dA.x;
+  float by = b->y;
+  float bx = b->x;
+  float dbx = dB.x;
+  float dby = dB.y;
+  float dbz = dB.z;
+  float h11 = c44t3 + h01helper;
+  s[2] = ((0, (h00 * bz) + (daz * h10))) + (dbz * (c40 * (t3 - t2)));
+  s[0] = ((bx * h00) + (dax * h10)) + (h01 * dbx);
+  s[1] = ((by * h00) + (day * h10)) + (dby * (c40 * (t3 - t2)));
+  ((float *) arg0)[12] = s[0] + (a->x * h11);
+  ((float *) arg0)[13] = s[1] + (a->y * h11);
+  ((float *) arg0)[14] = s[2] + (a->z * h11);
 }
 extern "C" double cos(double);
 extern "C" double sin(double);
@@ -673,54 +687,59 @@ extern "C" void fn_801FD3F0(void *arg0, float farg0)
 {
   char *obj = (char *) arg0;
   char **slot = *((char ***) (obj + 4));
-  register float old_pos = *((float *) (obj + 0x40));
+  float old_pos = *((float *) (obj + 0x40));
+  int index = *((int *) (obj + 0x3C));
+  float pos = old_pos + farg0;
   char *track = *((char * volatile *) slot);
-  register int index = *((int *) (obj + 0x3C));
-  register float pos = old_pos + farg0;
-  register int count = *((int *) (track + 0x6D0));
-  char *base = track + (((count + index) % count) * 0x24);
-  char *node = base + 0x10;
+  int count = *((int *) (track + 0x6D0));
+  char *node = track + (((count + index) % count) * 0x24) + 0x10;
   float length = *((float *) (node + 0x20));
-  register float step = length * pos;
-  register float one = 1.0f;
-  if (step < one)
+  float step = length * pos;
+  if (step < 1.0f)
   {
-    *((float *) (obj + 0x40)) = pos;
+    float *temp;
+    temp = (float *) (obj + 0x40);
+    *temp = pos;
   }
   else
   {
-    float inv_length = one / length;
+    float inv_length = 1.0f / length;
     index++;
-    float old58 = *((float *) (obj + 0x58));
     float old54 = *((float *) (obj + 0x54));
+    float old58 = *((float *) (obj + 0x58));
     float old5c = *((float *) (obj + 0x5C));
     float old60 = *((float *) (obj + 0x60));
-    float delta = farg0 - inv_length;
     float old68 = *((float *) (obj + 0x68));
-    step -= one;
-    *((float *) (obj + 0x40)) = old_pos + delta;
+    step -= 1.0f;
+    *((float *) (obj + 0x40)) = old_pos + (farg0 - inv_length);
     count = *((volatile int *) (track + 0x6D0));
     index %= count;
     *((int *) (obj + 0x3C)) = index;
     char *track2 = *((char * volatile *) slot);
+    int count2 = *((int *) (track2 + 0x6D0));
+    node = track2 + (((count2 + index) % count2) * 0x24) + 0x10;
     *((float *) (obj + 0x44)) = old54;
     *((float *) (obj + 0x48)) = old58;
     *((float *) (obj + 0x4C)) = old5c;
     *((float *) (obj + 0x50)) = old60;
     *((float *) (obj + 0x64)) = old68;
-    char *nodes2 = track2 + 0x10;
-    node = nodes2 + (((count + index) % (count & 0xFFFFFFFFFFFFFFFF)) * 0x24);
-    char *end_node = nodes2 + ((((count + index) + 1) % count) * 0x24);
-    *((float *) (obj + 0x54)) = *((float *) (end_node + 0x1C));
-    *((float *) (obj + 0x58)) = *((float *) (end_node + 0x20));
-    *((float *) (obj + 0x5C)) = *((float *) (end_node + 0x24));
-    *((float *) (obj + 0x60)) = *((float *) (end_node + 0x28));
-    *((float *) (obj + 0x68)) = *((float *) (end_node + 0x2C));
+    char *track3 = *((char * volatile *) slot);
+    int count3 = *((int *) (track3 + 0x6D0));
+    char *end_node = track3 + ((((count3 + index) + 1) % count3) * 0x24) + 0x10;
+    *((float *) (obj + 0x54)) = *((float *) (end_node + 0x0C));
+    *((float *) (obj + 0x58)) = *((float *) (end_node + 0x10));
+    *((float *) (obj + 0x5C)) = *((float *) (end_node + 0x14));
+    *((float *) (obj + 0x60)) = *((float *) (end_node + 0x18));
+    char *track4 = *((char * volatile *) slot);
+    int count4 = *((int *) (track4 + 0x6D0));
+    char *end_node2 = track4 + ((((count4 + index) + 1) % count4) * 0x24) + 0x10;
+    *((float *) (obj + 0x68)) = *((float *) (end_node2 + 0x1C));
   }
-  char *call_track = *((char * volatile *) slot);
-  char *call_nodes = call_track + 0x10;
+  char *call_track = **((char ** volatile *) (obj + 4));
+  int call_index = *((int *) (obj + 0x3C));
   int call_count = *((int *) (call_track + 0x6D0));
-  int base2 = call_count + index;
+  char *call_nodes = call_track + 0x10;
+  int base2 = call_count + call_index;
   char *prev = call_nodes + (((base2 - 1) % call_count) * 0x24);
   char *next = call_nodes + (((base2 + 1) % call_count) * 0x24);
   char *next2 = call_nodes + (((base2 + 2) % call_count) * 0x24);
@@ -728,9 +747,7 @@ extern "C" void fn_801FD3F0(void *arg0, float farg0)
   fn_801FD320(arg0, step);
   float end = *((float *) (obj + 0x68));
   float begin = *((float *) (obj + 0x64));
-  float difference = end - begin;
-  float result = begin + (step * difference);
-  *((float *) (obj + 0x6C)) = result;
+  *((float *) (obj + 0x6C)) = begin + (step * (end - begin));
 }
 #pragma pop
 
@@ -951,51 +968,107 @@ extern "C" void* fn_801FE188(void* obj) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling on
-extern "C" void fn_801FE1D8(void* arg0, unsigned char* p) {
-    register unsigned char (*q)[0x18] = (unsigned char (*)[0x18])(p + 0x3C);
-    register unsigned int a=p[0x2C];
-    register unsigned int x0=p[0x3B];
-    register unsigned int b=p[0x2D];
-    register unsigned int x1=p[0x3A];
-    register unsigned int c=p[0x2E];
-    register unsigned int x2=p[0x39];
-    register unsigned int d=p[0x2F];
-    register unsigned int x3=p[0x38];
-    register unsigned int e=p[0x30];
-    register unsigned int x4=p[0x37];
-    register unsigned int f=p[0x31];
-    register unsigned int x5=p[0x36];
-    register unsigned int g=p[0x32];
-    register unsigned int x6=p[0x35];
-    register unsigned int h=p[0x33];
-    register unsigned int x7=p[0x34];
-    p[0x2C]=x0; p[0x3B]=a; p[0x2D]=x1; p[0x3A]=b;
-    p[0x2E]=x2; p[0x39]=c; p[0x2F]=x3; p[0x38]=d;
-    p[0x32]=x6; p[0x35]=g; p[0x33]=x7; p[0x34]=h;
-    p[0x30]=x4; p[0x37]=e; p[0x31]=x5; p[0x36]=f;
-    for (int i=0; i<32; i++, q++) {
-      unsigned int x;
-      x=(*q)[0];(*q)[0]=(*q)[3];(*q)[3]=x; x=(*q)[1];(*q)[1]=(*q)[2];(*q)[2]=x;
-      x=(*q)[4];(*q)[4]=(*q)[7];(*q)[7]=x; x=(*q)[5];(*q)[5]=(*q)[6];(*q)[6]=x;
-      x=(*q)[8];(*q)[8]=(*q)[11];(*q)[11]=x; x=(*q)[9];(*q)[9]=(*q)[10];(*q)[10]=x;
-      x=(*q)[12];(*q)[12]=(*q)[15];(*q)[15]=x; x=(*q)[13];(*q)[13]=(*q)[14];(*q)[14]=x;
-      x=(*q)[16];(*q)[16]=(*q)[19];(*q)[19]=x; x=(*q)[17];(*q)[17]=(*q)[18];(*q)[18]=x;
-      x=(*q)[20];(*q)[20]=(*q)[23];(*q)[23]=x; x=(*q)[21];(*q)[21]=(*q)[22];(*q)[22]=x;
-    }
-    volatile unsigned char *v = p;
-    unsigned char i0=v[0x33C], i1=v[0x33F];
-    unsigned char i2=v[0x33D], i3=v[0x33E];
-    unsigned char i4=v[0x340], i5=v[0x343];
-    unsigned char i6=v[0x341], i7=v[0x342];
-    unsigned char i8=v[0x344], i9=v[0x347];
-    unsigned char i10=v[0x345], i11=v[0x346];
-    v[0x347]=i8;
-    v[0x33C]=i1; v[0x33F]=i0;
-    v[0x33D]=i3; v[0x33E]=i2;
-    v[0x340]=i5; v[0x343]=i4;
-    v[0x341]=i7; v[0x342]=i6;
-    v[0x344]=i9; v[0x345]=i11;
-    v[0x346]=i10;
+extern "C" void fn_801FE1D8(void *arg0, unsigned char *p)
+{
+  register unsigned char *q = p + 0x3C;
+  register unsigned char a = p[0x2C];
+  register unsigned char x0 = p[0x3B];
+  register unsigned char x1 = p[0x3A];
+  register unsigned char x2 = p[0x39];
+  register unsigned char c = p[0x2E];
+  register unsigned char b = p[0x2D];
+  register unsigned char d = p[0x2F];
+  register unsigned char x3 = p[0x38];
+  register unsigned char x4 = p[0x37];
+  register unsigned char e = p[0x30];
+  register unsigned char f = p[0x31];
+  register unsigned char x5 = p[0x36];
+  register unsigned char g = p[0x32];
+  register unsigned char x6 = p[0x35];
+  register unsigned char h = p[0x33];
+  register unsigned char x7 = p[0x34];
+  p[0x2C] = x0;
+  p[0x3B] = a;
+  p[0x3A] = b;
+  p[0x2D] = x1;
+  p[0x39] = c;
+  p[0x2F] = x3;
+  p[0x2E] = x2;
+  p[0x32] = x6;
+  p[0x38] = d;
+  p[0x35] = g;
+  p[0x33] = x7;
+  p[0x34] = h;
+  p[0x30] = x4;
+  p[0x37] = e;
+  p[0x31] = x5;
+  p[0x36] = f;
+  for (int i = 0; i < 32; i++, q += 0x18)
+  {
+    unsigned char x;
+    x = q[0];
+    q[0] = q[3];
+    q[3] = x;
+    x = q[1];
+    q[1] = q[2];
+    q[2] = x;
+    x = q[4];
+    q[4] = q[7];
+    q[7] = x;
+    x = q[5];
+    q[5] = q[6];
+    q[6] = x;
+    x = q[8];
+    q[8] = q[11];
+    q[11] = x;
+    x = q[9];
+    q[9] = q[10];
+    q[10] = x;
+    x = q[12];
+    q[12] = q[15];
+    q[15] = x;
+    x = q[13];
+    q[13] = q[14];
+    q[14] = x;
+    x = q[16];
+    q[16] = q[19];
+    q[19] = x;
+    x = q[17];
+    q[17] = q[18];
+    q[18] = x;
+    x = q[20];
+    q[20] = q[23];
+    q[23] = x;
+    x = q[21];
+    q[21] = q[22];
+    q[22] = x;
+  }
+
+  volatile unsigned char *v = p;
+  unsigned char i0 = v[0x33C];
+  unsigned char i1 = v[0x33F];
+  unsigned char i2 = v[0x33D];
+  unsigned char i3 = v[0x33E];
+  unsigned char i4 = v[0x340];
+  unsigned char i5 = v[0x343];
+  unsigned char i6 = v[0x341];
+  unsigned char i8 = v[0x344];
+  unsigned char i10 = v[0x345];
+  unsigned char i7 = v[0x342];
+  unsigned char i9 = v[0x347];
+  unsigned char i11 = v[0x346];
+  v[0x33D] = i3;
+  v[0x33C] = i1;
+  v[0x33F] = i0;
+  v[0x347] = i8;
+  v[0x33E] = i2;
+  v[0x340] = i5;
+  v[0x343] = i4;
+  v[0x341] = i7;
+  v[0x342] = i6;
+  v[0x344] = i9;
+  v[0x345] = i11;
+  v[0x346] = i10;
 }
 #pragma cplusplus on
 #pragma pop
@@ -1276,7 +1349,7 @@ extern "C" void* fn_801FE9E8(void* object, int deleteFlag) {
 #undef MemFreeObject
 }
 
-extern "C" void fn_801FEA28(void* pEntry) {
+extern "C" void releaseDroneToPool(void* pEntry) {
     /* Remove an object from the menu's object pool list */
     char* poolBase = (char*)lbl_8055EC94;
     char* name = *(char**)pEntry;
