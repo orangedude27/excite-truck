@@ -289,6 +289,9 @@ f32 Channel::GetSweepValue() const {
     return sweep;
 }
 
+/* AxVoice completion callback: maps the voice callback status to a channel
+   callback status (finish/cancel/drop), notifies the channel's client callback,
+   then resets the channel state and frees it from the ChannelManager. */
 void Channel::VoiceCallback(AxVoice* voice, AxVoice::CallbackStatus status, void* arg) {
     ChannelCallbackStatus channelStatus;
 
