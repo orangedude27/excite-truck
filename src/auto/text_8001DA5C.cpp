@@ -216,22 +216,22 @@ extern "C" s32 fn_8001DD2C(s32 object, s32 deleteFlag) {
 #define sLaptitleLayout    laptitleLayout
 #define sHudOverlays       hudOverlays
 
-/* HUD/race-overlay teardown: destroy every layout pane container and HUD
- * overlay widget created by fn_8001DB54, then clear all their global slots. */
+/* HUD/race-overlay teardown: destroy the five layout pane containers and the six
+ * HUD overlay widgets that fn_8001DB54 built, then clear their global slots. */
 extern "C" void cleanupRaceOverlays(void) {
-    if (sLaptitleLayout != 0) ((CleanupEntry*)sLaptitleLayout)->cleanup(1);
-    sLaptitleLayout = 0;
-    if (sBetaresLayout != 0) ((CleanupEntry*)sBetaresLayout)->cleanup(1);
-    sBetaresLayout = 0;
-    if (sBetares2Layout != 0) ((CleanupEntry*)sBetares2Layout)->cleanup(1);
-    sBetares2Layout = 0;
-    if (sBetalytLayout != 0) ((CleanupEntry*)sBetalytLayout)->cleanup(1);
-    sBetalytLayout = 0;
-    if (sBetalyt2Layout != 0) ((CleanupEntry*)sBetalyt2Layout)->cleanup(1);
-    sBetalyt2Layout = 0;
+    if (laptitleLayout != 0) ((CleanupEntry*)laptitleLayout)->cleanup(1);
+    laptitleLayout = 0;
+    if (betaresLayout != 0) ((CleanupEntry*)betaresLayout)->cleanup(1);
+    betaresLayout = 0;
+    if (betares2Layout != 0) ((CleanupEntry*)betares2Layout)->cleanup(1);
+    betares2Layout = 0;
+    if (betalytLayout != 0) ((CleanupEntry*)betalytLayout)->cleanup(1);
+    betalytLayout = 0;
+    if (betalyt2Layout != 0) ((CleanupEntry*)betalyt2Layout)->cleanup(1);
+    betalyt2Layout = 0;
     for (s32 i = 0; i < OVERLAY_COUNT; i++) {
-        if (sHudOverlays[i] != 0) ((CleanupEntry*)sHudOverlays[i])->cleanup(1);
-        sHudOverlays[i] = 0;
+        if (hudOverlays[i] != 0) ((CleanupEntry*)hudOverlays[i])->cleanup(1);
+        hudOverlays[i] = 0;
     }
 }
 #pragma scheduling invalid_target
