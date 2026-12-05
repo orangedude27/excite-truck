@@ -7166,7 +7166,7 @@ extern "C" double sin(double);
  * fn_8022435C builds one of these (vtable lbl_8033E248) from a resource whose
  * +0x9C word gives the fade rate, its sign picking the mode.  fn_80224864
  * starts a fade when the effect starts or stops playing, updateIntensityFade runs it
- * every frame and fn_802248FC hands the value to the effect slot at +0x284,
+ * every frame and renderIntensityFade hands the value to the effect slot at +0x284,
  * whose +0x30 float scales what is drawn through it.  Only the fields the fade
  * uses are named; the ones around them belong to the functions here.
  */
@@ -7266,7 +7266,7 @@ after_state_update:
 #pragma push
 #pragma ppc_psq_save off
 #pragma scheduling invalid_target
-extern "C" void fn_802248FC(void *arg0) {
+extern "C" void renderIntensityFade(void *arg0) {
     /* Render the intensity-fade effect: set the effect slot's scale, combine it
      * with the current draw context, and submit the image for this frame. */
     u8 *self = (u8 *)arg0;
