@@ -19,6 +19,12 @@ struct NoteOnInfo;
 class NoteOnCallback;
 class SeqTrack;
 class SeqTrackAllocator;
+class SeqPlayer;
+
+/* The original game exported this player initializer with C linkage
+ * (symbol "SeqPlayer_InitParam"); keep it a friend so a free function
+ * with that name can reset the private members. */
+extern "C" void SeqPlayer_InitParam(SeqPlayer* self, int voices, NoteOnCallback* callback);
 
 class SeqPlayer : public BasicPlayer, public DisposeCallback {
 public:
