@@ -936,7 +936,8 @@ extern const char lbl_8032BE30[];
 extern "C" void samplePathAtDistance(PathSample *out, Unk_80135278 *self, float distance) {
     /* Sample a path at a (possibly negative) distance: wrap it into one path
      * period, walk the node list to find the stretch that contains it, and output
-     * that node, the 0..1 fraction along it and the follower's tag. */
+     * that node, the 0..1 fraction along it and the follower's tag.  Leaves tag
+     * 0x2710 and a null node when the follower has no path. */
     char *path = (char *)*(void **)((char *)self + 0x2c);
     char *node;
     char *nextNode;
