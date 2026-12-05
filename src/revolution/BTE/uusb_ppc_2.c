@@ -65,11 +65,14 @@ typedef struct
     char pad4_[1];
     UINT8 reading_intr_data;
     BUFFER_Q bulk_buffer_q;
-    UINT8 at_0x38;
+    UINT8 bulk_write_count; /* outstanding bulk writes (fed from bulk_buffer_q) */
     BUFFER_Q intr_buffer_q;
-    UINT8 at_0x48;
+    UINT8 ctrl_write_count; /* outstanding control writes (fed from intr_buffer_q) */
     char pad8_[3];
 } tUUSB_CB;
+
+#define at_0x38 bulk_write_count
+#define at_0x48 ctrl_write_count
 
 static void uusb_ReleaseCmdBufferPool(void);
 static void uusb_ReleaseAclBufferPool(void);
