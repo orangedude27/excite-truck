@@ -994,13 +994,12 @@ extern void fn_801176FC(s32, void *);
     gSimpleHeap = heapHead;
 }
 
-/* Destroys the SimpleHeap (gSimpleHeap): if any block is still handed out it
- * first dumps the heap -- "SimpleHeap dump: ~SimpleHeap", then every allocated
- * and every free block with its user pointer and size and the two totals in K
- * -- and panics with "SimpleHeap Destroyed with pending allocations". Either
- * way the heap header and its backing memory (gSimpleHeapMem) go back to the
- * system heap and both globals are cleared. */
-/* Destroy the global SimpleHeap: if blocks are still allocated, dump both block lists and panic; otherwise free the heap header and its backing memory and clear both globals. */ void destroySimpleHeap(void) {
+/* Destroy the global SimpleHeap (gSimpleHeap): if blocks are still handed out, dump
+ * the allocated and free lists -- each block's user pointer and size, then the total
+ * in K -- and panic with "SimpleHeap Destroyed with pending allocations"; either way
+ * return the heap header and its backing memory (gSimpleHeapMem) to the system heap
+ * and clear both globals. */
+void destroySimpleHeap(void) {
     register u32 allocatedTotal;
     register SimpleHeapBlock *block;
     register SimpleHeap *heap;
@@ -1029,10 +1028,10 @@ extern void fn_801176FC(s32, void *);
             Abend_Log(sFreeTotalKFmt, freeBytes >> 10); /* "\t%dK total" */
             Abend_Panic(sSimpleHeapDestroyedMsg); /* panic: "SimpleHeap Destroyed with pending allocations" */
         }
-        fn_80128668((void *)heap);
+        fn_80128668((void *)heap); /* free the heap header through the C++ "new" allocator (source id 3) */
     }
     gSimpleHeap = 0;
-    fn_80128670(gSimpleHeapMem);
+    fn_80128670(gSimpleHeapMem); /* free the backing memory through the new[] allocator (source id 0) */
     gSimpleHeapMem = 0;
 }
 
