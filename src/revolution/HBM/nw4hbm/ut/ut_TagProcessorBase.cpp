@@ -10,9 +10,9 @@ template <typename T> TagProcessorBase<T>::TagProcessorBase() {}
 
 template <typename T> TagProcessorBase<T>::~TagProcessorBase() {}
 
+// Handles the whitespace formatting tags below ' ': a linefeed starts a new line, a tab
+// is consumed without taking any character space, anything else is left to the caller.
 template <typename T> Operation TagProcessorBase<T>::Process(u16 code, PrintContext<T>* context) {
-    /* Handle one layout tag character: '\n' starts a new line, '\t' advances to
-       the next tab stop; any other code is reported as a plain character. */
     NW4HBMAssert_Line(code < ' ', 85);
     NW4HBMAssertPointerValid_Line(context, 86);
 
