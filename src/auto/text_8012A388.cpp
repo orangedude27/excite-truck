@@ -1263,13 +1263,13 @@ extern "C" void fn_8012BA1C(void *resource) {
 extern "C" void fn_8012BC24(void **, void *);
 extern "C" void releaseResource(void *);
 extern "C" s32 fn_80128668(void *);
-/* Always-true gate used by fn_8012BB20: it is called through a u32(void*) pointer
+/* Always-true gate used by freeResourceSetNode: it is called through a u32(void*) pointer
  * with a resource-set pointer, ignores that argument, and never vetoes cleanup. */
 extern "C" u32 fn_8012BB18(void) { return 1; }
 
 #pragma scheduling invalid_target
 /* Frees a resource-set node: reports issues, unlinks it, releases any still-allocated entry data, and frees the node. */
-extern "C" void fn_8012BB20(s32 listHead, void *node) {
+extern "C" void freeResourceSetNode(s32 listHead, void *node) {
     u8 *entry;
     s32 i;
     s32 entryOffset;
@@ -2934,7 +2934,7 @@ extern "C" void releaseResourceSet(void *name) {
             }
             if (removed != 0) return;
         }
-        fn_8012BB20((s32)&lbl_8055E000, (void *)resource);
+        freeResourceSetNode((s32)&lbl_8055E000, (void *)resource);
     }
 }
 #pragma pop
