@@ -366,7 +366,7 @@ void fn_80259740(int mode, float value) {
 #pragma use_lmw_stmw off
 extern int getAchievementLevel(int, int);
 extern void fn_8001EFB0(void *);
-extern int fn_80131234(void *);
+extern int getLocalizedText(void *);
 extern void fn_80236910(void *);
 extern char lbl_80345038[];
 extern char lbl_8055C294[];
@@ -477,7 +477,7 @@ int fn_8025978C(void **arg0) {
     }
     D8((char *)&FS(char, 0x98), 0x20, lbl_8055C294,
        *(int *)((char *)arg0 + 0x20) - *(int *)((char *)arg0 + 0x1C),
-       fn_80131234((char *)lbl_80344DE0 + 0x160) + 1);
+       getLocalizedText((char *)lbl_80344DE0 + 0x160) + 1);
     for (i = 0; i < 7; i++) {
         int v = *(int *)((char *)lbl_80344DE0 + 0xC0 + i * 8);
         if (v == *(int *)((char *)arg0 + 0x18)) {

@@ -411,7 +411,7 @@ extern "C" int fn_8027EE88(void) {
 #pragma scheduling invalid_target
 extern "C" void fn_8027EEE4(int arg0) {
     extern void fn_801345D8(char *, int, const char *, ...);
-    extern int fn_80131234(int);
+    extern int getLocalizedText(int);
     extern int lbl_802FA85C[];
     extern int lbl_802FA898[];
     extern char lbl_803481D0[];
@@ -450,7 +450,7 @@ extern "C" void fn_8027EEE4(int arg0) {
     frame.objects[0][3] = zero;
     frame.objects[0][4] = zero;
 
-    hash1 = ((int (*)(int, int))fn_80131234)(
+    hash1 = ((int (*)(int, int))getLocalizedText)(
         (int)lbl_803481F8, (int)lbl_804B3018);
     frame.objects[1][2] = hash1;
     frame.objects[1][1] = three;
@@ -458,7 +458,7 @@ extern "C" void fn_8027EEE4(int arg0) {
     frame.objects[1][3] = zero1;
     frame.objects[1][4] = zero;
 
-    hash2 = fn_80131234((int)frame.buffer);
+    hash2 = getLocalizedText((int)frame.buffer);
     p = (volatile int *)lbl_802FA85C;
     frame.prefix[0] = *p++;
     frame.prefix[1] = *p++;
@@ -512,7 +512,7 @@ extern "C" void fn_8027EEE4(int arg0) {
 extern "C" void fn_8027F09C(int arg0) {
 #pragma use_lmw_stmw off
     extern int fn_801345D8(char *, int, const char *, const char *, int);
-    extern int fn_80131234(int);
+    extern int getLocalizedText(int);
     extern char lbl_802FA8AC[];
     extern char lbl_804B3018[];
     extern int lbl_8055C7D0;
@@ -537,18 +537,15 @@ extern "C" void fn_8027F09C(int arg0) {
     local.args[7] = (int)lbl_804B3018;
     local.args[8] = 0;
     local.args[9] = 0;
-    result1 = ((int (*)(int, int))fn_80131234)(
+    result1 = ((int (*)(int, int))getLocalizedText)(
         (int)(base + 0x40C), (int)lbl_804B3018);
     local.args[12] = result1;
     local.args[10] = (int)&lbl_8055C7D0;
     local.args[11] = 3;
     local.args[13] = 0;
     local.args[14] = 0;
-    result2 = fn_80131234((int)local.buffer);
-    local.args[17] = result2;
+    result2 = getLocalizedText((int)local.buffer);
     local.args[16] = 3;
-    local.args[18] = 0;
-    local.args[19] = 0;
 
     c7d8 = (int)&lbl_8055C7D8;
     six = 6;
@@ -566,6 +563,9 @@ extern "C" void fn_8027F09C(int arg0) {
     a3 = atable[2];
     a4 = atable[3];
     local.args[15] = c7d8;
+    local.args[17] = result2;
+    local.args[18] = 0;
+    local.args[19] = 0;
     local.args[21] = six;
     local.args[20] = b860;
     local.args[22] = 0;
@@ -647,7 +647,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     typedef char *(*GetString0)(void *);
     typedef void (*Draw8)(void *, void *, int, int, int, int, int, int);
     extern void fn_801345D8(char *, int, const char *, ...);
-    extern int fn_80131234(int);
+    extern int getLocalizedText(int);
     extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
     extern void *fn_8027ED70(void);
     extern int fn_802168E4(void);
@@ -790,12 +790,12 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     frame.obj[6].value = &frame.widget.unkB0;
     frame.obj[6].flags = zero;
     frame.obj[6].id = zero;
-    frame.obj[7].value = (void *)fn_80131234((int)(strings + 0x3A8));
+    frame.obj[7].value = (void *)getLocalizedText((int)(strings + 0x3A8));
     frame.obj[7].label = (void *)&lbl_8055C7D0;
     frame.obj[7].type = three;
     frame.obj[7].flags = zero;
     frame.obj[7].id = zero;
-    frame.obj[8].value = (void *)fn_80131234((int)frame.buf84);
+    frame.obj[8].value = (void *)getLocalizedText((int)frame.buf84);
     frame.obj[8].label = c7D8;
     frame.obj[8].type = three;
     frame.obj[8].flags = zero;
@@ -921,7 +921,7 @@ int fn_8027F958(int *selection, void *collection) {
     extern void *lbl_8055F694;
     extern unsigned char lbl_8055F6A0;
     extern float lbl_805641F8, lbl_805641FC, lbl_80564200;
-    extern int fn_80131234(int);
+    extern int getLocalizedText(int);
     extern int fn_802808D0(void), goBackToListEntry(void), returnToPageEntry(void), fn_80280F7C(void);
     extern FN81138_RET fn_80281138(void);
     extern int nextEntryOnPage(void), fn_80280898(void);
@@ -1200,7 +1200,7 @@ int fn_8027F958(int *selection, void *collection) {
     stack.menu.entries[23].value = (void *)(stack.textIds[1][mode]);
     stack.menu.entries[23].flags = (int)(0);
     stack.menu.entries[23].id = (int)(0);
-    stack.menu.entries[24].value = (void *)(fn_80131234(stack.textIds[0][mode]));
+    stack.menu.entries[24].value = (void *)(getLocalizedText(stack.textIds[0][mode]));
     stack.menu.entries[24].label = (void *)(strings + 0x620);
     stack.menu.entries[24].type = (int)(3);
     stack.menu.entries[24].flags = (int)(0);
@@ -2602,7 +2602,7 @@ extern "C" int fn_8001BCF0(void *);
 extern "C" int fn_8001BE94(void *, int, int, int, int);
 extern "C" int fn_8001BEE8(void *);
 extern "C" int fn_80130980(void *, int, int);
-extern "C" int fn_80131234(int);
+extern "C" int getLocalizedText(int);
 int fn_80283B58(void) {
     char *base = (char *)&lbl_804B2FF8;
     struct Fn80283E28List *list = (struct Fn80283E28List *)(base + 0xE0);
@@ -2648,7 +2648,7 @@ int fn_80283B58(void) {
                     fn_8001BEE8(tmp);
                     fn_80130980(base + 0x140, 0x14, 3);
                 } else {
-                    s = (char *)fn_80131234((int)lbl_8034862C);
+                    s = (char *)getLocalizedText((int)lbl_8034862C);
                     d = base + 0x140;
                     for (c = 0x14;;) { char ch = *s++; *d++ = ch; if (ch == 0) break; if (--c <= 0) { d[-1] = 0; break; } }
                 }
@@ -2671,8 +2671,6 @@ int fn_80283B58(void) {
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" int fn_80283E28(void) {
-int __repair_literal;
-
     class Child {
     public:
         virtual void d0();
@@ -2686,6 +2684,7 @@ int __repair_literal;
     struct List { Obj **items; int count; };
     char *base = (char *)&lbl_804B2FF8;
     List &list = *(List *)(base + 0xE0);
+                int n;
     int count;
     int idx;
     Obj **items;
@@ -2696,9 +2695,7 @@ int __repair_literal;
     items = list.items;
     value = (unsigned int)lbl_8055F698;
     idx = fn_80283B58_find((struct Fn80283E28List *)&list, value);
-__repair_literal = 0;
-
-    if (idx >= __repair_literal) {
+    if (idx >= 0) {
         i = idx;
         do {
             i--;
@@ -2714,13 +2711,12 @@ __repair_literal = 0;
             if (obj != 0) {
                 const char *s;
                 char *d;
-                int n;
                 int a, b;
                 unsigned char c;
                 char tmp[0x20];
                 s = obj->sub->f3();
-                d = base + 0x100;
                 n = 0x20;
+                d = base + 0x100;
                 goto copyText;
                 for (;;) {
                     if (--n <= 0) { d[-1] = 0; break; }
@@ -2747,7 +2743,7 @@ __repair_literal = 0;
                     fn_8001BEE8(tmp);
                     fn_80130980(base + 0x140, 0x14, 3);
                 } else {
-                    s = (const char *)fn_80131234((int)lbl_8034862C);
+                    s = (const char *)getLocalizedText((int)lbl_8034862C);
                     d = base + 0x140;
                     n = 0x14;
                     goto copyIcon;
@@ -2804,7 +2800,7 @@ extern "C" int startCredits(int, int, int);
 extern "C" void fn_8027F09C(int);
 extern "C" void *memset(void *, int, unsigned int);
 #pragma cplusplus on
-extern "C" int fn_802840FC(int *a0, void *a1, int *a2, void *a3) {
+extern "C" int fn_802840FC(int *arg0, void *arg1, const int *arg2, const void *arg3) {
     class Child {
     public:
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
@@ -2834,61 +2830,58 @@ extern "C" int fn_802840FC(int *a0, void *a1, int *a2, void *a3) {
         virtual void setup(int, int, int);
         virtual void finish(int, int);
     };
+    int var_r31 = 0;
     struct Options { int fields[5]; } options;
-    int c0;
-    int c1;
-    int c2;
-    int c3;
-    int c4;
-    Sequence *sequence;
+    register int copy0;
+    unsigned long copy1;
+    register int copy2;
+    unsigned copy3;
+    register unsigned long copy4;
+    int var_r26_2;
     Node *node2;
-    Node *node;
-    Child *child;
+    int var_r0;
     List *list;
     int spC;
-    int sp8;
     int temp_r25;
+    int sp8;
     int temp_r26;
-    int var_r0;
+    Node *node;
+    unsigned char *stateBytes;
     int var_r26;
-    int var_r26_2;
     int var_r26_3;
     int var_r30;
-    int var_r31;
-    unsigned char *stateBytes;
+    Child *child;
+    Sequence *sequence;
 
     lbl_8055F67C = 0;
-    c0 = a2[0];
-    c1 = a2[1];
-    c2 = a2[2];
-    c3 = a2[3];
-    c4 = a2[4];
-    options.fields[0] = c0;
-    options.fields[1] = c1;
-    options.fields[2] = c2;
-    options.fields[3] = c3;
-    options.fields[4] = c4;
+    options.fields[0] = (copy0 = arg2[0]);
+    options.fields[1] = (copy1 = arg2[1]);
+    copy2 = arg2[2];
+    options.fields[2] = copy2;
+    copy3 = arg2[3];
+    options.fields[3] = copy3;
+    options.fields[4] = (copy4 = arg2[4]);
     spC = -1;
-    temp_r25 = (*a0 + 1) == 0;
+    temp_r25 = (*arg0 + 1) == 0;
     sp8 = -1;
-    list = (List *)a1;
-    if (temp_r25 != 0) {
+    list = (List *)arg1;
+    if ((unsigned)temp_r25 != 0) {
         var_r26 = 0;
         while (var_r26 < list->count()) {
             node = list->at(var_r26);
             if (node->isEmpty() == 0) {
                 spC = var_r26;
-                var_r26_2 = 0;
-                while (var_r26_2 < node->count()) {
-                    child = node->at(var_r26_2);
+                var_r26_3 = 0;
+                while (var_r26_3 < node->count()) {
+                    child = node->at(var_r26_3);
                     if (child->isZero() == 0) {
-                        sp8 = var_r26_2;
+                        sp8 = var_r26_3;
                         break;
                     }
-                    var_r26_2++;
+                    var_r26_3++;
                 }
             } else {
-                var_r26++;
+                var_r26 += 1;
                 continue;
             }
             break;
@@ -2896,7 +2889,7 @@ extern "C" int fn_802840FC(int *a0, void *a1, int *a2, void *a3) {
         if (spC < 0) {
             spC = 0;
         }
-        if (sp8 < 0) {
+        if (0 > sp8) {
             sp8 = 0;
         }
     } else {
@@ -2906,11 +2899,11 @@ extern "C" int fn_802840FC(int *a0, void *a1, int *a2, void *a3) {
             var_r30 = 0;
             while (var_r30 < node->count()) {
                 child = node->at(var_r30);
-                if (*a0 == child->value()) {
+                if (*arg0 == child->value()) {
                     spC = var_r26_3;
                     sp8 = var_r30;
                 }
-                var_r30++;
+                var_r30 += 1;
             }
             var_r26_3++;
         }
@@ -2918,12 +2911,12 @@ extern "C" int fn_802840FC(int *a0, void *a1, int *a2, void *a3) {
     var_r0 = temp_r25 == 0;
     var_r31 = 0;
     var_r30 = spC;
-    do {
+    while (var_r0 != 0 || fn_8027F958(&spC, arg1) != 0) {
         node2 = list->at(spC);
         if (spC != var_r30) {
-            sp8 = temp_r25;
+            sp8 = 0;
             var_r30 = spC;
-            temp_r26 = fn_802812B4(&sp8, node2, options.fields, a1);
+            temp_r26 = fn_802812B4(&sp8, node2, options.fields, arg1);
         }
         stateBytes = (unsigned char *)&options.fields[4];
         if (stateBytes[1] != 0) {
@@ -2934,17 +2927,17 @@ extern "C" int fn_802840FC(int *a0, void *a1, int *a2, void *a3) {
             sequence->setup(fn_80019664(), 1, 0);
             sequence->finish(0, fn_800196F0());
             buildAndPlaySequenceBuffer(0, 0, sequence, 0);
-            if (sequence != 0) {
+            if (sequence) {
                 sequence->hide(1);
             }
         }
         if ((stateBytes[0] != 0 && node2->state() == 1) ||
             (stateBytes[1] != 0 && node2->state() == 2)) {
-            startCredits(stateBytes[2] == 0, node2->state() == 2, 1);
+            int flag = stateBytes[2] == 0;
+            startCredits(flag, node2->state() == 2, 1);
         }
         if (stateBytes[1] != 0) {
-            var_r31 = 0;
-            goto exit_loop;
+            return 0;
         }
         if (stateBytes[0] != 0 && node2->state() < 2) {
             fn_8027F09C(node2->state() + 1);
@@ -2952,17 +2945,15 @@ extern "C" int fn_802840FC(int *a0, void *a1, int *a2, void *a3) {
         memset(options.fields, 0, 0x14);
         if (temp_r26 != 0) {
             child = node2->at(sp8);
-            *a0 = child->value();
+            *arg0 = child->value();
             var_r31 = 1;
             goto exit_loop;
         }
         var_r0 = 0;
-    } while (fn_8027F958(&spC, a1) != 0);
+    }
 exit_loop:
     return var_r31;
 }
-
-#pragma cplusplus on
 extern "C" int fn_80019088(void);
 extern "C" void *fn_80019054(int);
 extern "C" int fn_8024FBD8(void *, int);
@@ -4004,7 +3995,7 @@ class Fn86A34Draw { public:
     virtual void v12(); virtual void use(char *);
 };
 extern "C" int fn_80214AF0(int);
-extern "C" int fn_80131234(int);
+extern "C" int getLocalizedText(int);
 #pragma cplusplus off
 /* Handles control request 13 by storing the span length of the linked object as a float. */
 int fn_802869CC(void *obj, int request) {
@@ -4091,13 +4082,13 @@ extern "C" void fn_80286A34(void *arg0) {
                         char text[0xc8];
                         if (lo < e[2] && hi >= e[2]) {
                             if (((int (*)(char *, char *))stricmp)((char *)e[0], (char *)&lbl_8055C860) == 0) {
-                                char *s = (char *)fn_80131234((int)(strs + 0xB3C));
+                                char *s = (char *)getLocalizedText((int)(strs + 0xB3C));
                                 char *d = name; int c;
                                 for (c = 0x14;;) { char ch = *s++; *d++ = ch; if (ch == 0) break; if (--c <= 0) { d[-1] = 0; break; } }
                                 s = (char *)e[1]; d = text;
                                 for (c = 0xc8;;) { char ch = *s++; *d++ = ch; if (ch == 0) break; if (--c <= 0) { d[-1] = 0; break; } }
                             } else if (((int (*)(char *, char *))stricmp)((char *)e[0], lbl_8055C874) == 0) {
-                                char *s = (char *)fn_80131234((int)(strs + 0xB58));
+                                char *s = (char *)getLocalizedText((int)(strs + 0xB58));
                                 char *d = name; int c;
                                 for (c = 0x14;;) { char ch = *s++; *d++ = ch; if (ch == 0) break; if (--c <= 0) { d[-1] = 0; break; } }
                                 s = (char *)e[1]; d = text;
@@ -4141,7 +4132,7 @@ static inline void fn_80286A34_select(int idx) {
                 fn_8001BEE8(tmp);
                 fn_80130980(base + 0x140, 0x14, 3);
             } else {
-                s = (char *)fn_80131234((int)lbl_8034862C);
+                s = (char *)getLocalizedText((int)lbl_8034862C);
                 d = base + 0x140;
                 for (c = 0x14;;) { char ch = *s++; *d++ = ch; if (ch == 0) break; if (--c <= 0) { d[-1] = 0; break; } }
             }

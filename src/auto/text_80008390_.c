@@ -35,7 +35,7 @@ extern f32 lbl_805601B4;
 extern f32 lbl_805601C0;
 extern double lbl_805601C8;
 extern void fn_80011A2C(void);
-extern s32 fn_80131234(void *);
+extern s32 getLocalizedText(void *);
 extern void fn_801312EC(void *, void *);
 extern void fn_80131318(void *);
 extern void fn_801345D8(void *, s32, void *, ...);
@@ -425,19 +425,19 @@ void fn_80008684(s32 arg0) {
             }
             switch (var_r29) {
             case 13:
-                fn_801473F8(lbl_8055D374, p30 + 0x10C, &lbl_805589E0, fn_80131234(p30 + 0x118));
+                fn_801473F8(lbl_8055D374, p30 + 0x10C, &lbl_805589E0, getLocalizedText(p30 + 0x118));
                 break;
             case 12:
-                fn_801473F8(lbl_8055D374, p30 + 0x10C, &lbl_805589E0, fn_80131234(p30 + 0x12C));
+                fn_801473F8(lbl_8055D374, p30 + 0x10C, &lbl_805589E0, getLocalizedText(p30 + 0x12C));
                 break;
             case 14:
-                fn_801473F8(lbl_8055D374, p30 + 0x10C, &lbl_805589E0, fn_80131234(p30 + 0x140));
+                fn_801473F8(lbl_8055D374, p30 + 0x10C, &lbl_805589E0, getLocalizedText(p30 + 0x140));
                 break;
             case 7:
-                fn_801473F8(lbl_8055D374, p30 + 0x10C, &lbl_805589E0, fn_80131234(p30 + 0x154));
+                fn_801473F8(lbl_8055D374, p30 + 0x10C, &lbl_805589E0, getLocalizedText(p30 + 0x154));
                 break;
             default:
-                fn_801473F8(lbl_8055D374, p30 + 0x10C, &lbl_805589E0, fn_80131234(p30 + 0x168));
+                fn_801473F8(lbl_8055D374, p30 + 0x10C, &lbl_805589E0, getLocalizedText(p30 + 0x168));
                 break;
             }
         }

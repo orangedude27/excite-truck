@@ -49,7 +49,7 @@ extern char lbl_80347B78[];
 extern char lbl_80347C14[];
 extern char lbl_80347C38[];
 extern char lbl_80347C70[];
-extern char *fn_80131234(char *);
+extern char *getLocalizedText(char *);
 long fn_8027CB28(void *);
 extern long lbl_8055F654;
 long fn_8027C1C8(void *, const char *);
@@ -1442,7 +1442,7 @@ extern "C" void formatEventGoalStatus(void *record, unsigned char *outText, int 
     char *source;
 
     if (fn_8027C788(object) != 0) {
-        source = fn_80131234(eventGoalBase + 0x128);
+        source = getLocalizedText(eventGoalBase + 0x128);
         dest = (char *)outText;
         goto copy_first;
 count_first:
@@ -1458,7 +1458,7 @@ clear_first:
     }
 
     if (fn_8027C850(object) != 0) {
-        source = fn_80131234(eventGoalBase + 0x13C);
+        source = getLocalizedText(eventGoalBase + 0x13C);
         dest = (char *)outText;
         goto copy_second;
 count_second:
@@ -1476,7 +1476,7 @@ clear_second:
     formatter = *(Fn8027C8B8Formatter **)((char *)object + 8);
     fn_801345D8(formatBuffer, 0x64, eventGoalBase + 0x160,
                 formatter->format(eventGoalBase + 0xF0));
-    source = fn_80131234(formatBuffer);
+    source = getLocalizedText(formatBuffer);
     dest = (char *)outText;
     goto copy_third;
 count_third:
@@ -1614,7 +1614,7 @@ void fn_8027CBF8(long unused, char *dst, long maxLen) {
     char ch;
     /* Copies a bounded string into dst, choosing source by fn_8027CB28() (lbl_80347B78 or lbl_80347C14). */
     if (((long (*)(void))fn_8027CB28)()) {
-        src = fn_80131234(lbl_80347B78);
+        src = getLocalizedText(lbl_80347B78);
         goto copy_a;
     check_a:
         if (--maxLen > 0)
@@ -1628,7 +1628,7 @@ void fn_8027CBF8(long unused, char *dst, long maxLen) {
             goto done;
         goto check_a;
     } else {
-        src = fn_80131234(lbl_80347C14);
+        src = getLocalizedText(lbl_80347C14);
         goto copy_b;
     check_b:
         if (--maxLen > 0)

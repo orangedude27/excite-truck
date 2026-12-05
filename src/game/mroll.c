@@ -8,7 +8,7 @@ typedef unsigned char u8;
 typedef int M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((char *)(expr) + (offset)))
 #define MROLL_OFF(base, off) ((char *)(base) + (off))
-extern int fn_80131234(void *);
+extern int getLocalizedText(void *);
 extern void *createRecordCollection(s32);
 extern void *memset(void *, int, unsigned int);
 extern int fn_801345D8(void *, int, void *, int);
@@ -757,7 +757,7 @@ static inline void MRollCarIcon_applyRecord(MRollCarIconCtx *ctx, void *record) 
             ctx->name5C, 0x40, lbl_8034287C,
             ctx->idx + 1);
         {
-            char *src = (char *)fn_80131234((s32 *)ctx->name5C);
+            char *src = (char *)getLocalizedText((s32 *)ctx->name5C);
             char *dst = ctx->name5C;
             s32 n = 0x40;
             while ((*dst++ = *src++) != 0) {
@@ -1029,7 +1029,7 @@ void fn_80241228(void) {
 
 extern int screenToCentered(float *, float *, int, int);
 extern int fn_801345D8(void *, int, void *, int);
-extern int fn_80131234(void *);
+extern int getLocalizedText(void *);
 extern int drawTextLine(int, int, int, float, float, float, float, float);
 extern int lbl_802FA300[3];
 extern char lbl_80342898[];
@@ -1074,7 +1074,7 @@ void fn_8024122C(void *statLabel) {
             textScale = lbl_80563760;
             style = 9;
         }
-        localizedText = fn_80131234(msgKey);
+        localizedText = getLocalizedText(msgKey);
         ((int (*)(int, int, int, int, float, float, float, float, float))drawTextLine)(localizedText, *(int *)((char *)statLabel + MROLL_STAT_FONT_OFFSET), -0x100, style, centeredX, centeredY, textScale, lbl_80563758, lbl_80563764);
     }
 }
@@ -1145,7 +1145,7 @@ s32 fn_80241354(void *arg0, s32 arg1)
         *(*((void ***) (base + 0x34))) = child;
         fn_80255918(*((void **) (base + 0x38)), child);
         ((int (*)(void *, int, char *, ...)) fn_801345D8)(base + 0x5C, 0x40, lbl_8034287C, (*((int *) (base + 0x2C))) + 1);
-        src = (char *) fn_80131234(base + 0x5C);
+        src = (char *) getLocalizedText(base + 0x5C);
         dst = base + 0x5C;
         n = 0x40;
         goto copy_body_forward;
@@ -1215,7 +1215,7 @@ s32 fn_80241354(void *arg0, s32 arg1)
         *(*((void ***) (base + 0x34))) = child;
         fn_80255918(*((void **) (base + 0x38)), child);
         ((int (*)(void *, int, char *, ...)) fn_801345D8)(base + 0x5C, 0x40, lbl_8034287C, (*((int *) (base + 0x2C))) + 1);
-        src = (char *) fn_80131234(base + 0x5C);
+        src = (char *) getLocalizedText(base + 0x5C);
         dst = base + 0x5C;
         n = 0x40;
         goto copy_body_backward;
@@ -1508,7 +1508,7 @@ static inline void updateCtx_80241EF0(CtxObj_80241EF0 *ctx, void *record) {
             ctx->name5C, 0x40, lbl_8034287C,
             ctx->idx + 1);
         {
-            char *src = (char *)fn_80131234((s32 *)ctx->name5C);
+            char *src = (char *)getLocalizedText((s32 *)ctx->name5C);
             char *dst = ctx->name5C;
             s32 n = 0x40;
             while ((*dst++ = *src++) != 0) {
@@ -1727,7 +1727,7 @@ extern "C" void fn_802422DC(void *arg0, s32 arg1) {
         ((int (*)(void *, int, void *, ...))fn_801345D8)(
             (u8 *)ctx + 0x5C, 0x40, lbl_8034287C,
             *(s32 *)((u8 *)ctx + 0x2C) + 1);
-        src = (char *)fn_80131234((u8 *)ctx + 0x5C);
+        src = (char *)getLocalizedText((u8 *)ctx + 0x5C);
         dst = (char *)ctx + 0x5C;
         n = 0x40;
         do {

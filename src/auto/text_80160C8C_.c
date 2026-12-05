@@ -361,7 +361,7 @@ extern int lbl_8055E2E4;
 extern int lbl_8055A0F8;
 extern int lbl_8055A100;
 extern f32 lbl_80561860;
-extern s32 fn_80131234(void *);
+extern s32 getLocalizedText(void *);
 extern int lbl_8055E2E8;
 extern int lbl_8055E2EC;
 extern int lbl_8055E2F0;
@@ -371,7 +371,7 @@ extern int lbl_8055E2FC;
 extern unsigned char lbl_8032F588[];
 
 // Names inside the UI string pool at lbl_8032F588, as offsets into it.  The
-// HUD manager (lbl_8055E2E0) looks elements up by name; fn_80131234() looks a
+// HUD manager (lbl_8055E2E0) looks elements up by name; getLocalizedText() looks a
 // message up in the game's message table by its "Group:NAME" key.
 #define UI_RESULTS_ART   0x4C8 // "results_art":  banner graphic
 #define UI_RESULTS_TITLE 0x4D4 // "results1":     banner title text element
@@ -442,7 +442,6 @@ extern "C" char *lbl_802F94A8[];
 extern void *memset(void *, s32, u32);
 extern void *memset(void *, int, unsigned int);
 extern "C" void fn_80160CF4(void) {
-#pragma scheduling invalid_target
     struct Node {
         virtual const char *name();
         virtual void f1(); virtual void f2();
@@ -457,45 +456,57 @@ extern "C" void fn_80160CF4(void) {
         virtual Node *child(s32);
     };
     struct Root { s32 pad[8]; Node *node; };
+    struct Base1 { virtual void b1(); u8 pad[0x56C - 4]; };
+    struct Base2 { virtual void b2(); };
+    struct Derived : Base1, Base2 {};
+    char *text;
     Root *root;
-    Node *n, *c;
-    s32 idx;
-    f32 f31;
+    char *o;
+    char *o2;
+    Node *c;
     s32 i;
+    s32 j;
+    const char *a;
+    s32 *ent;
+    const char * const *p;
+    const char *kind;
+    s32 idx;
+    Node *n;
+    f32 f31;
     void *obj;
     s32 lst;
-    char *text;
     text = (char *)lbl_8032F588;
     root = (Root *)fn_8001285C(*__AXFXGetLfoSinTable_801769CC());
     lbl_8055E300 = 0;
     obj = operatorNew(0xC, text + 0x48);
     if (obj != 0) *(s32 *)obj = (s32)lbl_8032F790;
-    idx = 1;
-    lst = *(s32 *)(lbl_8042FDEC + 4);
-    *(s32 *)(lbl_8042FDEC + 4) = lst + 1;
-    *(s32 *)(*(s32 *)lbl_8042FDEC + lst * 4) = (s32)obj;
-    n = root->node->child(0);
+    idx = 0;
+    {
+        s32 *arr = *(s32 **)lbl_8042FDEC;
+        lst = *(s32 *)(lbl_8042FDEC + 4);
+        *(s32 *)(lbl_8042FDEC + 4) = lst + 1;
+        arr[lst] = (s32)obj;
+    }
+    n = root->node->child(idx++);
     f31 = lbl_8056183C;
     for (; n != 0; n = root->node->child(idx++)) {
-        const char *kind;
         if (stricmp(n->name(), text + 0x54) != 0) continue;
         kind = n->attr((const char *)&lbl_8055A0C4);
         if (stricmp(kind, (const char *)&lbl_8055A0CC) == 0) {
-            char *o = (char *)operatorNew(0x5BC, text + 0x60);
+            o = (char *)operatorNew(0x5BC, text + 0x60);
             if (o != 0) {
-                s32 cnt, j, diff, nn, mm, check, flag, hi;
-                const char *names[4];
+                s32 cnt, diff, nn, mm, check, flag, hi;
                 u32 start, end;
                 s32 valid;
                 *(s32 *)(o + 0x34) = (s32)(o + 0x40);
-                *(s32 *)(o + 0x38) = 0;
                 *(s32 *)(o + 0x3C) = 8;
+                *(s32 *)(o + 0x38) = 0;
                 start = (u32)o + 0x134; end = (u32)o + 0x56C; valid = start < end;
                 *(s32 *)(o + 4) = (s32)n;
                 *(s32 *)o = (s32)lbl_8032F8D0;
                 *(s32 *)(o + 0xE0) = (s32)(o + 0xEC);
-                *(s32 *)(o + 0xE4) = 0;
                 *(s32 *)(o + 0xE8) = 0x10;
+                *(s32 *)(o + 0xE4) = 0;
                 if (valid) {
                     diff = (s32)(end - start); nn = (diff + 0x47) / 72; mm = nn + 1;
                     if (mm > 8) {
@@ -526,16 +537,11 @@ extern "C" void fn_80160CF4(void) {
                 c = n->child(i);
                 while (c != 0) {
                     if (stricmp(c->name(), (const char *)&lbl_8055A0CC) == 0) {
-                        s32 *ent;
-                        const char *a;
-                        cnt = *(s32 *)(o + 0x574);
-                        ent = (s32 *)(*(s32 *)(o + 0x570) + cnt * 0xC);
-                        names[0] = lbl_802F94A8[0]; names[1] = lbl_802F94A8[1];
-                        names[2] = lbl_802F94A8[2]; names[3] = lbl_802F94A8[3];
-                        *(s32 *)(o + 0x574) = cnt + 1;
+                        const char *names[4] = { "nice_landing", "turbo_jump", "pow_item", "morph_trigger" };
+                        ent = (s32 *)(*(s32 *)(o + 0x570) + (*(s32 *)(o + 0x574))++ * 0xC);
                         a = c->attr((const char *)&lbl_8055A0C4);
                         ent[0] = -1;
-                        for (j = 0; j < 4; j++) if (stricmp(a, names[j]) == 0) ent[0] = j + 0x10;
+                        for (j = 0, p = names; j < 4; j++, p++) if (stricmp(a, *p) == 0) ent[0] = j + 0x10;
                         if (ent[0] == -1) ent[0] = fn_80158618((s32)a);
                         ent[1] = c->attrInt((const char *)&lbl_8055A0D4);
                     }
@@ -543,26 +549,26 @@ extern "C" void fn_80160CF4(void) {
                     c = n->child(i);
                 }
                 *(f32 *)(o + 0x5B8) = n->attrF(text + 0x88, lbl_80561840);
-                fn_80158558(o != 0 ? o + 0x56C : o);
+                fn_80158558((Base2 *)(Derived *)o);
             }
             lst = *(s32 *)(lbl_8042FDEC + 4);
             *(s32 *)(lbl_8042FDEC + 4) = lst + 1;
             *(s32 *)(*(s32 *)lbl_8042FDEC + lst * 4) = (s32)o;
         } else if (stricmp(kind, text + 0x98) == 0) {
-            char *o2 = (char *)operatorNew(0x578, text + 0xA4);
+            o2 = (char *)operatorNew(0x578, text + 0xA4);
             if (o2 != 0) {
                 s32 diff, nn, mm, check, flag, hi;
                 u32 start, end;
                 s32 valid;
                 *(s32 *)(o2 + 0x34) = (s32)(o2 + 0x40);
-                *(s32 *)(o2 + 0x38) = 0;
                 *(s32 *)(o2 + 0x3C) = 8;
+                *(s32 *)(o2 + 0x38) = 0;
                 start = (u32)o2 + 0x134; end = (u32)o2 + 0x56C; valid = start < end;
                 *(s32 *)(o2 + 4) = (s32)n;
                 *(s32 *)o2 = (s32)lbl_8032F8D0;
                 *(s32 *)(o2 + 0xE0) = (s32)(o2 + 0xEC);
-                *(s32 *)(o2 + 0xE4) = 0;
                 *(s32 *)(o2 + 0xE8) = 0x10;
+                *(s32 *)(o2 + 0xE4) = 0;
                 if (valid) {
                     diff = (s32)(end - start); nn = (diff + 0x47) / 72; mm = nn + 1;
                     if (mm > 8) {
@@ -2166,19 +2172,19 @@ extern "C" s32 fn_801631E0(void *arg0) {
         artBar = ((UiManager *)lbl_8055E2E0)->getBar(namePool + UI_RESULTS_ART);
         fn_801476D8((s32)artBar, -1, lbl_8055E2F0); // passing artwork
         fn_801473F8(lbl_8055E2E0, namePool + UI_RESULTS_TITLE,
-            fn_80131234(namePool + MSG_PASSED_HEAD));
-        bodyStr = fn_80131234(namePool + MSG_PASSED_BODY);
+            getLocalizedText(namePool + MSG_PASSED_HEAD));
+        bodyStr = getLocalizedText(namePool + MSG_PASSED_BODY);
     } else {
         artBar = ((UiManager *)lbl_8055E2E0)->getBar(namePool + UI_RESULTS_ART);
         fn_801476D8((s32)artBar, -1, lbl_8055E2F4); // failing artwork
         fn_801473F8(lbl_8055E2E0, namePool + UI_RESULTS_TITLE,
-            fn_80131234(namePool + MSG_FAILED_HEAD));
+            getLocalizedText(namePool + MSG_FAILED_HEAD));
         if (*(s32 *)((u8 *)hudBanner + 8) == FAIL_REASON_STUNT)
-            bodyStr = fn_80131234(namePool + MSG_FAILED_STUNT);
+            bodyStr = getLocalizedText(namePool + MSG_FAILED_STUNT);
         else if (*(s32 *)((u8 *)hudBanner + 8) == FAIL_REASON_CRASH)
-            bodyStr = fn_80131234(namePool + MSG_FAILED_CRASH);
+            bodyStr = getLocalizedText(namePool + MSG_FAILED_CRASH);
         else
-            bodyStr = fn_80131234(namePool + MSG_FAILED_TIME);
+            bodyStr = getLocalizedText(namePool + MSG_FAILED_TIME);
     }
     bodyTextElem = ((UiManager *)lbl_8055E2E0)->getText(namePool + UI_RESULTS_BODY);
     artworkBar = ((UiManager *)lbl_8055E2E0)->getBar(namePool + UI_RESULTS_ART);
@@ -2550,18 +2556,18 @@ extern "C" s32 fn_80163C38(void *arg0) {
     fn_801476D8((s32)((UiManager *)lbl_8055E2E0)->getBar((const char *)&lbl_8055A100), -1, lbl_8055E2EC);
     if (((HudObject *)hud)->isOn() != 0) {
         fn_801476D8((s32)((UiManager *)lbl_8055E2E0)->getBar(uiNames + 0x4C8), -1, lbl_8055E2F0);
-        fn_801473F8(lbl_8055E2E0, uiNames + 0x4D4, fn_80131234(uiNames + 0x4E0));
-        msgId = fn_80131234(uiNames + 0x4F8);
+        fn_801473F8(lbl_8055E2E0, uiNames + 0x4D4, getLocalizedText(uiNames + 0x4E0));
+        msgId = getLocalizedText(uiNames + 0x4F8);
     } else {
         fn_801476D8((s32)((UiManager *)lbl_8055E2E0)->getBar(uiNames + 0x4C8), -1, lbl_8055E2F4);
-        fn_801473F8(lbl_8055E2E0, uiNames + 0x4D4, fn_80131234(uiNames + 0x510));
+        fn_801473F8(lbl_8055E2E0, uiNames + 0x4D4, getLocalizedText(uiNames + 0x510));
         pastTarget = *(f32 *)((u8 *)hud + 0x98) > *(f32 *)((u8 *)hud + 0x84);
         if (pastTarget) {
-            msgId = fn_80131234(uiNames + 0x560);
+            msgId = getLocalizedText(uiNames + 0x560);
         } else if (*((u8 *)hud + 0x91) != 0) {
-            msgId = fn_80131234(uiNames + 0x544);
+            msgId = getLocalizedText(uiNames + 0x544);
         } else {
-            msgId = fn_80131234(uiNames + 0x528);
+            msgId = getLocalizedText(uiNames + 0x528);
         }
     }
     textElem = (u8 *)((UiManager *)lbl_8055E2E0)->getText(uiNames + 0x57C);
@@ -3319,7 +3325,7 @@ struct LevelSelectMenu {
  * keys held in the UI string pool. */
 void fn_80164F50(void *arg0) {
     extern void fn_801796BC(unsigned char);
-    extern s32 fn_80131234(void *);
+    extern s32 getLocalizedText(void *);
     extern void fn_802A95A8(f32 *, f32 *, f32, f32);
     extern void fn_80276CB0(void *, s32);
     extern void fn_801DF380(void *, s32, void (*)(void), s32);
@@ -3362,8 +3368,8 @@ void fn_80164F50(void *arg0) {
     inPtr[1] = floorValue;
     fn_802A95A8(outPtr, inPtr, lower, upper);
     fn_80276CB0(uiStrings + 0x630, 0);
-    popupMessage = fn_80131234(uiStrings + 0x654);
-    popupArg = fn_80131234(uiStrings + 0x63C);
+    popupMessage = getLocalizedText(uiStrings + 0x654);
+    popupArg = getLocalizedText(uiStrings + 0x63C);
     fn_801DF380((void *)popupArg, popupMessage, (void (*)())fn_80161438, 0);
 }
 extern void fn_801796BC(unsigned char);
@@ -3465,7 +3471,7 @@ extern "C" s32 fn_8016524C(void *a){
 #define FX(r)(*(f32*)&(r).p.x)
 #define FY(r)(*(f32*)&(r).p.y)
  char*t=(char*)lbl_8032F588; H*h; void*r24,*r25,*r26,*r27; R7 c3,c2,c1; R c0; char b[10]; f32 amt; u8 al;
- if(*((u8*)a+6)!=0){s32 f=fn_80131234(t+0x680);s32 s=fn_80131234(t+0x66C);((void(*)(s32,s32))fn_80161438)(s,f);}
+ if(*((u8*)a+6)!=0){s32 f=getLocalizedText(t+0x680);s32 s=getLocalizedText(t+0x66C);((void(*)(s32,s32))fn_80161438)(s,f);}
  else{
   if(fn_801E8838()>100)fn_80230E90(1);
   fn_801476D8((s32)((M*)lbl_8055E2E0)->f2((const char*)&lbl_8055A0F8),-1,lbl_8055E2E8);
@@ -3512,7 +3518,7 @@ extern "C" s32 fn_8016524C(void *a){
      if(i<*(s32*)(lbl_8042FDEC+4)){
       E*e=*(E**)(*(s32*)lbl_8042FDEC+off);
       ((void(*)(R*,const char*,...))fn_80147230)(&c0,(const char*)&lbl_8055A0DC,e->label());
-     }else ((void(*)(R*,const char*,...))fn_80147230)(&c0,(const char*)&lbl_8055A0DC,fn_80131234(t+0x66C));
+     }else ((void(*)(R*,const char*,...))fn_80147230)(&c0,(const char*)&lbl_8055A0DC,getLocalizedText(t+0x66C));
     }else if(!lbl_8055E308){lbl_8055E308=1;((void(*)(const char*,const char*,...))Abend_Log)((const char*)&lbl_8055A0DC,t+0x6E8);}
    }
   }

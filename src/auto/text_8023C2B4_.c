@@ -98,7 +98,7 @@ __declspec(section ".data") extern s32 lbl_80341448;
 extern s32 fn_802C83C4(void);
 extern s32 fn_80128670(s32);
 extern s32 fn_802090CC(void);
-extern s32 fn_80131234(char *);
+extern s32 getLocalizedText(char *);
 extern void *constructStringMultiSequence(register void *arg0, register s32 arg1, register s32 arg2, ...);
 extern s32 lbl_80498788[];
 extern s32 lbl_8055B860;
@@ -229,10 +229,10 @@ void fn_8023C55C(void *arg0) {
 
     lbl_8055F148 = fn_802C83C4();
     lbl_8055F150 = lbl_8055F148;
-    constructStringMultiSequence(obj1, (s32)&lbl_8055F148, fn_80131234(base + 0x10), fn_80131234(base + 0x24), 0);
+    constructStringMultiSequence(obj1, (s32)&lbl_8055F148, getLocalizedText(base + 0x10), getLocalizedText(base + 0x24), 0);
     lbl_8055F144 = fn_802090CC();
     lbl_8055F14C = lbl_8055F144;
-    constructStringMultiSequence(obj2, (s32)&lbl_8055F144, fn_80131234(base + 0x38), fn_80131234(base + 0x44), fn_80131234(base + 0x54), 0);
+    constructStringMultiSequence(obj2, (s32)&lbl_8055F144, getLocalizedText(base + 0x38), getLocalizedText(base + 0x44), getLocalizedText(base + 0x54), 0);
 
     data[0] = (s32)lbl_8055BB50;
     data[3] = (s32)obj1;

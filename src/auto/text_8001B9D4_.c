@@ -166,7 +166,7 @@ void fn_8001BA68(void *element) {
 void fn_8001BA6C(void) {
     /* Tail-call the handler that returns the localized display name of the current
      * stat type: it reads the message key from the current stat-type info entry
-     * (fn_8001C4E0) and resolves it through the locale message table (fn_80131234). */
+     * (fn_8001C4E0) and resolves it through the locale message table (getLocalizedText). */
 #define getStatTypeDisplayName fn_8001C714
     getStatTypeDisplayName();
 #undef getStatTypeDisplayName
@@ -761,9 +761,9 @@ void *fn_8001C540(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 typedef s32 *(*StatTypeGetter)(void);
 /* Pass the message-pointer field (+8) of the stat-type entry returned by
- * fn_8001C4E0 to the message mapper fn_80131234. */
+ * fn_8001C4E0 to the message mapper getLocalizedText. */
 void fn_8001C714(void) {
-    fn_80131234(*(s32 *)((u8 *)((StatTypeGetter)fn_8001C4E0)() + 8));
+    getLocalizedText(*(s32 *)((u8 *)((StatTypeGetter)fn_8001C4E0)() + 8));
 }
 
 #pragma processor 750
@@ -778,7 +778,7 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern char lbl_80558CCC;
     extern int fn_80130978();
     extern int fn_801308E4();
-    extern int fn_80131234();
+    extern int getLocalizedText();
     extern int fn_801345D8();
     extern int fn_800122B4();
     extern s32 fn_802E317C(const char *);
@@ -816,12 +816,12 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             ((s32 (*)(s32, s32))fn_800122B4)(a1, a2);
             break;
         case 0x8000: {
-            s32 v = ((s32 (*)(void *))fn_80131234)(base + 0x260);
+            s32 v = ((s32 (*)(void *))getLocalizedText)(base + 0x260);
             ((void (*)(void *, s32, void *, ...))fn_801345D8)((void *)a2, a3, &lbl_80558CC4, a1 * 0x168, (void *)(v + 1));
             break;
         }
         case 0x10000: {
-            s32 v = ((s32 (*)(void *))fn_80131234)(base + 0x278);
+            s32 v = ((s32 (*)(void *))getLocalizedText)(base + 0x278);
             ((void (*)(void *, s32, void *, ...))fn_801345D8)((void *)a2, a3, &lbl_80558CAC, a1, (void *)(v + 1));
             break;
         }

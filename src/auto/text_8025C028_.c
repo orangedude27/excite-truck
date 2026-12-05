@@ -237,7 +237,7 @@ extern void *operatorNewArray(int, void *);
 extern void fn_80128670(void *);
 extern void fn_801308F4(char *, int, int);
 extern void fn_80130980(char *, int, int, float);
-extern char *fn_80131234(void *);
+extern char *getLocalizedText(void *);
 extern void **getValueFile(void *);
 extern void releaseValueFile(void *);
 extern void fn_801345D8(char *, int, const char *, ...);
@@ -433,15 +433,15 @@ void fn_8025C204(int arg0, int arg1) {
     subName = ((char *(*)(void *, char *))(*(void ***)*(void **)((char *)trackEntry + 0x20))[5])(*(void **)((char *)trackEntry + 0x20), base + 0x3C);
     fn_801345D8(title, 0x3E8, lbl_8055C3B0, trackName, subName + 1);
     isNotSpecial = (*(int *)((char *)fn_8001285C(arg0) + 8) != 0x180302);
-    s = fn_80131234(base + 0x4C);
+    s = getLocalizedText(base + 0x4C);
     if (isNotSpecial) {
-        s = fn_80131234(base + 0x5C);
+        s = getLocalizedText(base + 0x5C);
     }
     fn_8001BE94(rec48, fn_8000DA10(), 0x20507, arg0, arg1);
     if (fn_8001BCF0(rec48) != 0) {
         fn_80130980(str14, 0x14, 3, fn_8001BEE8(rec48));
     } else {
-        copyStr_8025C204(str14, fn_80131234(base + 0x70), 0x14);
+        copyStr_8025C204(str14, getLocalizedText(base + 0x70), 0x14);
     }
     menu.entries[0].label = base + 0x88;
     menu.entries[0].type = 3;

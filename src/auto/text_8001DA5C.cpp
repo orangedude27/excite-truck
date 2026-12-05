@@ -58,7 +58,7 @@ struct PaneData {
     u32 w1c;
 };
 
-extern "C" const char* fn_80131234(const char*);
+extern "C" const char* getLocalizedText(const char*);
 extern "C" void fn_80147230(void*, const char*, ...);
 extern "C" void fn_801476C4(...);
 extern "C" s32 fn_80147C50(u32, u32, f32);
@@ -479,7 +479,7 @@ extern "C" s32 fn_8001E26C(s32 object, s32 deleteFlag) {
             u32 endColor = (u32)fn_80147C50(*(u32*)((u8*)endPane + 0x18), *(u32*)((u8*)textPane + 0x18), pulse2);
             u32 endColorRgb = __rlwinm(endColor, 0, 8, 31);
             fn_80232928((int)(endColorRgb | (u32)playerIndex));
-            fn_80147230(&textData, STR_PERCENT_S, fn_80131234(strings + 0x220));   /* "RaceOverlay:OVERHEAT" */
+            fn_80147230(&textData, STR_PERCENT_S, getLocalizedText(strings + 0x220));   /* "RaceOverlay:OVERHEAT" */
             fn_80232930();
         }
     } else if (slot[3] > OVERLAY_WARN_MIN) {
@@ -764,7 +764,7 @@ extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
         if (current != 1 && current <= 3) {
             s32 count = *(s32*)((u8*)menu + 8);
             if (current < count) {
-                const char* text = fn_80131234(base + 0x278);
+                const char* text = getLocalizedText(base + 0x278);
                 char* dst = work.nameA;
                 s32 left = 0x20;
                 goto copy_a;
@@ -778,7 +778,7 @@ extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
                   if ((s8)c != 0) goto count_a; }
             end_a: ;
                 fn_801345D8(work.temp, 0x1E, base + 0x28C, record[1]);
-                text = fn_80131234(work.temp);
+                text = getLocalizedText(work.temp);
                 dst = work.nameB;
                 left = 0x20;
                 goto copy_b;
@@ -793,7 +793,7 @@ extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
             end_b: ;
             } else {
                 if (current == count) {
-                const char* text = fn_80131234(base + 0x2A4);
+                const char* text = getLocalizedText(base + 0x2A4);
                 char* dst = work.nameA;
                 s32 left = 0x20;
                 goto copy_c;
@@ -806,7 +806,7 @@ extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
                 { char c = *text++; *dst++ = c;
                   if ((s8)c != 0) goto count_c; }
             end_c: ;
-                text = fn_80131234(base + 0x2B8);
+                text = getLocalizedText(base + 0x2B8);
                 dst = work.nameB;
                 left = 0x20;
                 goto copy_d;

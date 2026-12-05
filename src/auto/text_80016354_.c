@@ -615,7 +615,7 @@ __declspec(section ".sdata") extern char lbl_80558C08[];
 __declspec(section ".sdata") extern char lbl_80558C10[];
 __declspec(section ".sdata") extern char lbl_80558BD0[];
 extern char *fn_80029004(char *, int);
-extern "C" char *fn_80131234(char *);
+extern "C" char *getLocalizedText(char *);
 extern int fn_80016DD8(const char *);
 extern int fn_8013C8E8(char *);
 extern "C" void Abend_Panic(const char *, ...);
@@ -731,7 +731,7 @@ extern "C" void fn_80017010(void *arg0) {
         char sp48[64];
         char *s;
         fn_801345D8(sp48, 0x40, base + 0x118, (int)(entry + 0xC));
-        s = fn_80131234(sp48);
+        s = getLocalizedText(sp48);
         {
             int n = 0x20;
             char *dst = entry + 0xC;

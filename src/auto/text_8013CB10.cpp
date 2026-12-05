@@ -700,36 +700,30 @@ skip:
 extern "C" f32 lbl_805614B4;
 extern "C" f32 lbl_805614B8;
 extern "C" f32 PSVECDotProduct(const f32 *, const f32 *);
-extern "C" s32 fn_8013CFF0(f32 *arg0, f32 *arg1, f32 *arg2) {
-    f32 dx, dy, dz;
-    f32 vx, vy, vz;
+extern "C" s32 fn_8013CFF0(const f32 *arg0, const f32 *arg1, f32 *arg2) {
     f32 dot;
-    f32 sp10, spC, sp8;
-    f32 sp18, sp14, sp1C;
-    dx = arg0[5] - arg0[2];
-    dy = arg0[4] - arg0[1];
-    dz = arg0[3] - arg0[0];
-    vx = arg0[2] + lbl_80561498 * dx;
-    vy = arg0[1] + lbl_80561498 * dy;
-    vz = arg0[0] + lbl_80561498 * dz;
-    sp8 = vz - arg1[9];
-    spC = vy - arg1[10];
-    sp10 = vx - arg1[11];
-    sp14 = vz;
-    sp18 = vy;
-    sp1C = vx;
-    dot = PSVECDotProduct(&sp8, &sp8);
-    if (dot < lbl_805614B4) {
-        s32 outside = PSVECDotProduct(&sp8, arg1 + 6) > lbl_805614B8;
-        if (outside == 0) {
-            sp8 = arg0[3] - arg1[9];
-            spC = arg0[4] - arg1[10];
-            sp10 = arg0[5] - arg1[11];
-            s32 intersects = PSVECDotProduct(&sp8, arg1 + 6) > lbl_805614B8;
-            if (intersects != 0 && arg2 != 0) *arg2 = dot;
+    f32 mid[3];
+    f32 diff[3];
+    s32 ret;
+    mid[0] = arg0[0] + (arg0[3] - arg0[0]) * 0.5f;
+    mid[1] = arg0[1] + (arg0[4] - arg0[1]) * 0.5f;
+    mid[2] = arg0[2] + (arg0[5] - arg0[2]) * 0.5f;
+    diff[0] = mid[0] - arg1[9];
+    diff[1] = mid[1] - arg1[10];
+    diff[2] = mid[2] - arg1[11];
+    dot = PSVECDotProduct(diff, diff);
+    ret = 0;
+    if (dot < 275625.0f) {
+        ret = PSVECDotProduct(diff, arg1 + 6) > -0.1f;
+        if (!ret) {
+            diff[0] = arg0[3] - arg1[9];
+            diff[1] = arg0[4] - arg1[10];
+            diff[2] = arg0[5] - arg1[11];
+            ret = PSVECDotProduct(diff, arg1 + 6) > -0.1f;
         }
+        if (ret && arg2 != 0) *arg2 = dot;
     }
-    return 0;
+    return ret;
 }
 
 extern "C" u32 fn_8013D148(u8 *arg0, f32 arg1) {
@@ -3079,7 +3073,7 @@ extern "C" void fn_80141C84(void *owner, s32 index) {
 
 extern "C" double floor(double);
 extern "C" f32 lbl_805614AC;
-extern "C" u8 *fn_80131234(const char *);
+extern "C" u8 *getLocalizedText(const char *);
 extern "C" char lbl_80559D80[1];
 extern "C" char lbl_8032CC1C[];
 extern "C" char lbl_8032CC40[];
@@ -3095,7 +3089,7 @@ extern "C" f32 fn_80141C9C(f32 value) {
    offsets 0xC6 and 0xDA from looked-up names, and 0xEE from a default string. */
 extern "C" void fn_80141CC0(char *arg0) {
     {
-        char *src = (char *)fn_80131234(lbl_8032CC1C);
+        char *src = (char *)getLocalizedText(lbl_8032CC1C);
         char c;
         long len = 20;
         char *dst = arg0 + 0xC6;
@@ -3117,7 +3111,7 @@ extern "C" void fn_80141CC0(char *arg0) {
     }
 
     {
-        char *src = (char *)fn_80131234(lbl_8032CC40);
+        char *src = (char *)getLocalizedText(lbl_8032CC40);
         char c;
         long len = 20;
         char *dst = arg0 + 0xDA;
@@ -3167,7 +3161,7 @@ extern "C" void fn_80141CC0(char *arg0) {
 // Initializes several fixed-size string fields on a record (copies a results overlay timeout label and two empty strings).
 extern "C" void fn_80141DAC(char *arg0) {
     {
-        char *src = (char *)fn_80131234(lbl_8032CC64);
+        char *src = (char *)getLocalizedText(lbl_8032CC64);
         char c;
         long len = 20;
         char *dst = arg0 + 0xEE;
@@ -4231,7 +4225,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
             void *detailHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7d4));
             fn_8001DF08(GetPlayerCarIndex(playerIndex),0);
             if(bgHandle && fgHandle && style && detailHandle) {
-                fn_801479A8(bgHandle,fgHandle,(const char *)fn_80131234(base+0x7e0),HudEase(fade));
+                fn_801479A8(bgHandle,fgHandle,(const char *)getLocalizedText(base+0x7e0),HudEase(fade));
                 fn_80160A74();
                 char text[0x14];
                 fn_801308F4(text,0x14,fn_80160998());
@@ -4254,7 +4248,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
             style=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7fc));
             void *detailHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x470));
             if(bgHandle && fgHandle && style && detailHandle) {
-                fn_801479A8(bgHandle,fgHandle,(const char *)fn_80131234(base+0x808),HudEase(fade));
+                fn_801479A8(bgHandle,fgHandle,(const char *)getLocalizedText(base+0x808),HudEase(fade));
                 int player=GetPlayerCarIndex(0);
                 f32 number=*(f32 *)(*(u8 **)(hud+0xb8)+player*0x12c+0x108);
                 char text[0x14];

@@ -53,7 +53,7 @@ typedef struct Sound {
 
 /* A message key with the text it resolved to, cached until the message table
    changes (lbl_8055E044): fn_801312EC stores the key, fn_80131318 resolves it
-   and stamps the current table, fn_80131234 looks a key up. */
+   and stamps the current table, getLocalizedText looks a key up. */
 typedef struct CachedMessage {
     const char *key;            /* +0x00 */
     char *text;                 /* +0x04 */
@@ -555,7 +555,7 @@ unsigned int strlen(const char *); /* extern */
         if ((signed char)c_ == 0) break; \
     } } while (0)
 #define COPY_STR20(dst, src) COPY_STRN(dst, src, 0x14)
-extern void *fn_80131234(const char *);
+extern void *getLocalizedText(const char *);
 extern float fn_8001DAE8(void *);
 extern float fn_801B306C(void);
 extern int fn_80161C38(void);
@@ -1408,7 +1408,7 @@ extern "C" void fn_80173ACC(void *arg0) {
                 }
                 *(unsigned char *)(p + 0x194) = 1;
                 {
-                    const unsigned char *s = (const unsigned char *)fn_80131234(base + 0x460);
+                    const unsigned char *s = (const unsigned char *)getLocalizedText(base + 0x460);
                     int c1n = 0x14, c1c;
                     unsigned char *d = (unsigned char *)(p + 0x25E);
                     goto c1body;
@@ -1420,7 +1420,7 @@ extern "C" void fn_80173ACC(void *arg0) {
                 c1end: ;
                 }
                 {
-                    const unsigned char *s = (const unsigned char *)fn_80131234(base + 0x484);
+                    const unsigned char *s = (const unsigned char *)getLocalizedText(base + 0x484);
                     int c2n = 0x14, c2c;
                     unsigned char *d = (unsigned char *)(p + 0x272);
                     goto c2body;
@@ -1455,7 +1455,7 @@ extern "C" void fn_80173ACC(void *arg0) {
             }
             if (n > 0) {
                 {
-                    const unsigned char *s = (const unsigned char *)fn_80131234(base + 0x4A8);
+                    const unsigned char *s = (const unsigned char *)getLocalizedText(base + 0x4A8);
                     int c4n = 0x14, c4c;
                     unsigned char *d = (unsigned char *)(p + 0x286);
                     goto c4body;
@@ -2180,7 +2180,7 @@ extern void *fn_801E7E3C(void);
 extern int fn_80161C38(void), fn_80160998(void), GetPlayerCarIndex(int);
 extern float fn_801E7E18(void);
 extern void fn_8000FBE4(void), fn_80160A74(void), fn_8001DF08(int, int);
-extern void *fn_80131234(const char *);
+extern void *getLocalizedText(const char *);
 extern void fn_80130978(void *, int, float);
 extern float fn_80147204(void *, void *);
 extern void fn_8014784C(void *, const char *, const char *, int);
@@ -2229,7 +2229,7 @@ extern "C" int updateCrushResultsHud(void *overlay, int player) {
      detail=manager->get(labels+0x604);
      fn_8001DF08(GetPlayerCarIndex(player),0);
      if (line1 && line2 && panel && detail) {
-       fn_801479A8(line1,line2,fn_80131234(labels+0x610),HudEase(ease));
+       fn_801479A8(line1,line2,getLocalizedText(labels+0x610),HudEase(ease));
        fn_80160A74(); ((void (*)(void *,int,int))fn_801308F4)(frame.text1,0x14,fn_80160998());
        frame.rect1.a=*(int *)panel;
        { int cword; int bword; bword=*(volatile int *)((char *)panel+4); cword=*(volatile int *)((char *)panel+8); *(int *)&frame.rect1.b=bword; frame.rect1.c=cword; } frame.rect1.d=*(int *)((char *)panel+12); frame.rect1.e=*(float *)((char *)panel+16); frame.rect1.f=*(int *)((char *)panel+20); frame.rect1.g=*(int *)((char *)panel+24); frame.rect1.h=*(int *)((char *)panel+28);
@@ -2249,7 +2249,7 @@ extern "C" int updateCrushResultsHud(void *overlay, int player) {
      manager=*(struct SceneManager **)((char *)overlay+0x1a8);
      detail=manager->get(lbl_8055A2E4);
      if (line1 && line2 && panel && detail) {
-       fn_801479A8(line1,line2,fn_80131234(labels+0x638),HudEase(ease));
+       fn_801479A8(line1,line2,getLocalizedText(labels+0x638),HudEase(ease));
        fade=*(float *)((char *)overlay+0x19c)-fn_801E7E18();
        seconds=lbl_80561A44; seconds = seconds > fade ? seconds : fade;
        fn_80130978(frame.text2,0x14,seconds);

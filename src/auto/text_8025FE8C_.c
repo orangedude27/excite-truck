@@ -1311,7 +1311,7 @@ check:
 }
 
 extern void fn_801345D8(char *, s32, const char *, ...);
-extern s32 fn_80131234(const void *);
+extern s32 getLocalizedText(const void *);
 #pragma push
 #pragma small_data off
 extern char lbl_80345DE0[];
@@ -1329,67 +1329,71 @@ extern u8 lbl_8055C420;
 void fn_80261AE8(s32 *dst, s32 value) { *dst = value; }
 
 #pragma scheduling invalid_target
-void fn_80261AF0(s32 *arg0, s32 arg1) {
-    struct Frame {
-        s32 args[6];
-        s32 objects[6][5];
-        char buffer[116];
-    } frame;
-    register s32 zero = 0;
-    register s32 zero1 = 0;
-    register s32 zero2 = 0;
-    register s32 three = 3;
-    register s32 two = 2;
-    register s32 six = 6;
-    register s32 minusTwo = -2;
-    register s32 thirteen = 13;
-    register s32 eight = 8;
-    register s32 *b = (s32*)lbl_80498F00;
-    register s32 func = (s32)fn_80261A40;
-    s32 hash1;
-    s32 hash2;
-    fn_801345D8(frame.buffer, 0x64, lbl_80345DE0, arg1);
-    frame.objects[0][0] = zero;
-    frame.objects[0][1] = 5;
-    frame.objects[0][2] = (s32)lbl_80498F20;
-    frame.objects[0][3] = zero;
+void fn_80261AF0(s32 *arg0, s32 arg1)
+{
+  struct Frame
+  {
+    s32 args[6];
+    s32 objects[6][5];
+    char buffer[116];
+  } frame;
+  register s32 zero1 = 0;
+  register s32 zero2 = 0;
+  register s32 three = 3;
+  register s32 two = 2;
+  register s32 six = 6;
+  register s32 zero = 0;
+  register s32 minusTwo = -2;
+  register s32 thirteen = 13;
+  register s32 eight = 8;
+  register s32 *a = lbl_802FA6D4;
+  register s32 *b = (s32 *) lbl_80498F00;
+  register s32 func = (s32) fn_80261A40;
+  s32 hash1;
+  s32 hash2;
+  fn_801345D8(frame.buffer, 0x64, lbl_80345DE0, arg1);
+  frame.objects[0][0] = zero;
+  frame.objects[0][1] = 5;
+  if (1)
+  {
+    frame.objects[0][2] = (s32) lbl_80498F20;
+    frame.objects[0][3] = zero1;
     frame.objects[0][4] = zero;
-    hash1 = fn_80131234(lbl_80345E0C);
-    frame.objects[1][0] = (s32)&lbl_8055C418;
+    hash1 = getLocalizedText(lbl_80345E0C);
+    frame.objects[1][0] = (s32) (&lbl_8055C418);
     frame.objects[1][1] = three;
     frame.objects[1][2] = hash1;
     frame.objects[1][3] = zero1;
     frame.objects[1][4] = zero;
-    hash2 = fn_80131234(frame.buffer);
-    frame.objects[2][0] = (s32)&lbl_8055C420;
+    hash2 = getLocalizedText(frame.buffer);
+    frame.objects[2][0] = (s32) (&lbl_8055C420);
     frame.objects[2][1] = three;
     frame.objects[2][2] = hash2;
     frame.objects[2][3] = zero2;
     frame.objects[2][4] = zero;
-    frame.objects[3][0] = (s32)&lbl_8055B860;
+    frame.objects[3][0] = (s32) (&lbl_8055B860);
     frame.objects[3][1] = six;
     frame.objects[3][2] = zero;
     frame.objects[3][3] = minusTwo;
     frame.objects[3][4] = thirteen;
-    frame.objects[4][0] = (s32)&lbl_8055BAB8;
     frame.objects[4][1] = eight;
     frame.objects[4][2] = func;
+    frame.objects[4][0] = (s32) (&lbl_8055BAB8);
     frame.objects[4][3] = two;
     frame.objects[4][4] = zero;
-    frame.objects[5][0] = ((s32*)lbl_80498F00)[0];
-    frame.objects[5][1] = ((s32*)lbl_80498F00)[1];
-    frame.objects[5][2] = ((s32*)lbl_80498F00)[2];
-    frame.objects[5][3] = ((s32*)lbl_80498F00)[3];
-    frame.objects[5][4] = ((s32*)lbl_80498F00)[4];
-    {
-        s32 *a = lbl_802FA6D4;
-        frame.args[0] = a[0];
-        frame.args[2] = a[2];
-        frame.args[3] = a[3];
-        frame.args[4] = a[4];
-    }
-    frame.args[1] = (s32)frame.objects;
+    frame.args[0] = a[0];
+    frame.args[1] = a[1];
+    frame.args[2] = a[2];
+    frame.args[3] = a[3];
+    frame.args[4] = a[4];
+    frame.objects[5][0] = ((s32 *) lbl_80498F00)[0];
+    frame.objects[5][1] = ((s32 *) lbl_80498F00)[1];
+    frame.objects[5][2] = ((s32 *) lbl_80498F00)[2];
+    frame.objects[5][3] = ((s32 *) lbl_80498F00)[3];
+    frame.objects[5][4] = ((s32 *) lbl_80498F00)[4];
+    frame.args[1] = (s32) frame.objects;
     runDescriptorUiFlow(frame.args, -0x3E7, -0x3E7, 1);
+  }
 }
 
 #pragma cplusplus on

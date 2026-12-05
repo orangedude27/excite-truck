@@ -64,7 +64,7 @@ extern s32 lbl_8055E378;
 
 extern s32 fn_80161C38(void);
 extern s32 fn_801B8514(void);
-extern u8 *fn_80131234(const char *);
+extern u8 *getLocalizedText(const char *);
 extern s32 fn_801609C4(s32);
 int operatorNewArray(int, int);
 extern char lbl_80330B7C[];
@@ -266,7 +266,7 @@ typedef struct Sound8016B964 {
 
 /* A message key with the text it resolved to, cached until the message table
    changes (lbl_8055E044): fn_801312EC stores the key, fn_80131318 resolves it
-   and stamps the current table, fn_80131234 looks a key up. */
+   and stamps the current table, getLocalizedText looks a key up. */
 typedef struct CachedMessage8016B964 {
     const char *key;          /* +0x00 */
     char *text;               /* +0x04 */
@@ -1821,7 +1821,7 @@ extern "C" int GetPlayerCarIndex(int);
 extern "C" int fn_80160998(void);
 extern "C" void fn_8000FBE4(void), fn_80160A74(void);
 extern "C" void fn_8001DF08(int,int);
-extern "C" unsigned char *fn_80131234(const char *);
+extern "C" unsigned char *getLocalizedText(const char *);
 extern "C" float fn_80147204(void *, void *);
 extern "C" void fn_801479A8(void *, void *, void *, ...);
 static inline float HudEase(float t) {
@@ -1844,7 +1844,7 @@ extern "C" int drawCrushHudInfoPanels(void *master, int playerIndex) {
 #define notifyScoreGrade fn_8001DF08
 #define formatScore fn_801308F4
 #define formatSeconds fn_80130978
-#define lookupMessage fn_80131234
+#define lookupMessage getLocalizedText
 #define measureTextWidth fn_80147204
 #define setupUiElement fn_8014784C
 #define drawPanelText fn_801479A8
@@ -2927,7 +2927,7 @@ return 1;
 return 0;
 }
 extern "C" s32 fn_80009C84(void);
-extern "C" u8 *fn_80131234(const char *);
+extern "C" u8 *getLocalizedText(const char *);
 extern "C" s32 fn_80141FA0(void);
 extern "C" void fn_80142B60(s32);
 extern "C" void fn_80144C54(s32);
@@ -3151,7 +3151,7 @@ loop_83:
                     M2C_FIELD(arg0, f32 *, 0xA0) = (f32) sCurrentGameTime;
                 }
                 if ((s32) M2C_FIELD(arg0, u8 *, 0x78) != 0) {
-                    var_r3 = fn_80131234(lbl_803306D0 + 0x744);
+                    var_r3 = getLocalizedText(lbl_803306D0 + 0x744);
                     var_r6 = (u8 *)arg0 + 0x15E;
                     var_r5 = 0x14;
 loop_59:
@@ -3167,7 +3167,7 @@ loop_59:
                             goto loop_59;
                         }
                     }
-                    var_r3_2 = fn_80131234(lbl_803306D0 + 0x768);
+                    var_r3_2 = getLocalizedText(lbl_803306D0 + 0x768);
                     var_r6_2 = (u8 *)arg0 + 0x172;
                     var_r5_2 = 0x14;
 loop_63:
@@ -3200,7 +3200,7 @@ loop_67:
                         }
                     }
                 } else {
-                    var_r3_3 = fn_80131234(lbl_803306D0 + 0x78C);
+                    var_r3_3 = getLocalizedText(lbl_803306D0 + 0x78C);
                     var_r6_4 = (u8 *)arg0 + 0x186;
                     var_r5_4 = 0x14;
 loop_72:

@@ -14,7 +14,7 @@ extern unsigned char lbl_8055C0E8;
 extern unsigned int lbl_8055E044;
 extern unsigned char *fn_80019098(unsigned char *);
 extern int fn_80131318(void *);
-extern u8 *fn_80131234(void *);
+extern u8 *getLocalizedText(void *);
 extern unsigned char lbl_8034287C[];
 extern char *strncpy(char *, const char *, unsigned int);
 #define M2C_FIELD(p,T,o) (*(T*)((u8*)(p)+(o)))
@@ -458,7 +458,7 @@ void *fn_8024E920(void *self, s32 shouldDelete) {
 
     fn_801345D8((u8 *)arg0 + 0xE0, 0x100, lbl_8034287C,
                 *(s32 *)((u8 *)arg0 + 0x2C) + 1);
-    src = fn_80131234((u8 *)arg0 + 0xE0);
+    src = getLocalizedText((u8 *)arg0 + 0xE0);
     dst = (u8 *)arg0 + 0xE0;
     count = 0x100;
     goto copy_loop;
@@ -1786,7 +1786,7 @@ extern "C" void fn_801345D8(void *, s32, void *, ...);
 
             fn_801345D8(arg0 + 0xE0, 0x100, lbl_8034287C,
                         *(s32 *)(arg0 + 0x2C) + 1);
-            source = fn_80131234(arg0 + 0xE0);
+            source = getLocalizedText(arg0 + 0xE0);
             dest = arg0 + 0xE0;
             count = 0x100;
             goto copy_loop_1;
@@ -1858,7 +1858,7 @@ extern "C" void fn_801345D8(void *, s32, void *, ...);
 
             fn_801345D8(arg0 + 0xE0, 0x100, lbl_8034287C,
                         *(s32 *)(arg0 + 0x2C) + 1);
-            source = fn_80131234(arg0 + 0xE0);
+            source = getLocalizedText(arg0 + 0xE0);
             dest = arg0 + 0xE0;
             count = 0x100;
             goto copy_loop_2;
@@ -2229,7 +2229,7 @@ copy4_end: ;
                     }
                 }
                 {
-                    u8 *res = fn_80131234((u8*)((s32)arg0 + 0x88));
+                    u8 *res = getLocalizedText((u8*)((s32)arg0 + 0x88));
                     if (res != (u8*)((s32)arg0 + 0x88)) {
                         srcE = res;
                         dstE = (u8*)((s32)arg0 + 0x88);

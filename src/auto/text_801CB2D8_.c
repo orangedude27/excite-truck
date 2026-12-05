@@ -547,7 +547,7 @@ void fn_801CBD04(void *arg0) {
         }                                              \
     } while (0)
 extern void *fn_8001285C(s32);
-extern char *fn_80131234(char *);
+extern char *getLocalizedText(char *);
 extern void fn_80130978(void *, s32, f32);
 extern void fn_801308F4(void *, s32, s32);
 extern char *__AXGetStackHead(s32);
@@ -589,12 +589,12 @@ void fn_801CBD48(void *arg0, void *arg1) {
     }
     fn_8001BE94(sp8, fn_8000DA10(), 0x20507, key[0], key[1]);
     isX = *(s32 *)((u8 *)fn_8001285C(key[0]) + 8) == 0x180302;
-    s2 = isX ? fn_80131234(strings + 0x108) : fn_80131234(strings + 0x120);
-    s1 = isX ? fn_80131234(strings + 0xC4) : fn_80131234(strings + 0xE0);
+    s2 = isX ? getLocalizedText(strings + 0x108) : getLocalizedText(strings + 0x120);
+    s1 = isX ? getLocalizedText(strings + 0xC4) : getLocalizedText(strings + 0xE0);
     if (isX) {
-        STRNCPY_801CBD48(obj + 0x276, fn_80131234(strings + 0x140), 0x40);
+        STRNCPY_801CBD48(obj + 0x276, getLocalizedText(strings + 0x140), 0x40);
     } else {
-        STRNCPY_801CBD48(obj + 0x276, fn_80131234(strings + 0x154), 0x40);
+        STRNCPY_801CBD48(obj + 0x276, getLocalizedText(strings + 0x154), 0x40);
     }
     if (*((u8 *)lbl_8055E884 + 0x2BC) != 0 &&
         ((s32 (*)(void *, f32))fn_8001BF34)(sp8, *(f32 *)((u8 *)lbl_8055E884 + 0x2B8)) != 0) {

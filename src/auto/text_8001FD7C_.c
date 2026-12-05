@@ -28,7 +28,7 @@ typedef struct KArg {
     KObj *obj;
 } KArg;
 extern KArg *fn_8001285C(int);
-extern int fn_80131234(void *);
+extern int getLocalizedText(void *);
 extern int fn_80131264(void *);
 extern int getDifficultyProperty(void *, int, int);
 extern void fn_8001D884(void *, int);
@@ -838,7 +838,7 @@ void fn_800209A0(int arg0, float arg1)
           break;
 
         case 6:
-          textId = fn_80131234(&base[0x1b4]);
+          textId = getLocalizedText(&base[0x1b4]);
           fn_80130FCC(buf, 0x40, lbl_8035BAD8.f8);
           break;
 
@@ -856,7 +856,7 @@ void fn_800209A0(int arg0, float arg1)
         }
         else
         {
-          textId = fn_80131234(&base[((((((((0x1c4 & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu]);
+          textId = getLocalizedText(&base[((((((((0x1c4 & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu]);
           fn_80130FCC(buf, 0x40, lbl_8035BAD8.f4);
         }
           break;
@@ -864,7 +864,7 @@ void fn_800209A0(int arg0, float arg1)
         case 8:
           if (fn_800167F4() == 1)
         {
-          textId = fn_80131234(&base[0x1d4]);
+          textId = getLocalizedText(&base[0x1d4]);
           fn_80130980(buf, 0x40, 2, lbl_8035BAD8.f0);
         }
         else
@@ -903,7 +903,7 @@ void fn_800209A0(int arg0, float arg1)
             d[-1] = 0;
           }
         }
-          textId = fn_80131234(&base[0x1e8]);
+          textId = getLocalizedText(&base[0x1e8]);
           break;
 
         case 10:
@@ -932,7 +932,7 @@ void fn_800209A0(int arg0, float arg1)
             d[-1] = 0;
           }
         }
-          textId = fn_80131234(&base[0x1fc]);
+          textId = getLocalizedText(&base[0x1fc]);
           break;
 
         default:
@@ -1081,7 +1081,7 @@ void fn_80021464(KArg *a, int arg1) {
     lbl_8055D664 = a->obj->vt->f18(a->obj, base + 0x284, vhh);
     lbl_8055D646 = a->obj->vt->f0C(a->obj, base + 0x294);
     if (lbl_8055D646 != 0) {
-        lbl_8055D660 = fn_80131234(base + 0x2A0);
+        lbl_8055D660 = getLocalizedText(base + 0x2A0);
     }
     {
         int course = a->f0;
@@ -1121,7 +1121,7 @@ void fn_80021464(KArg *a, int arg1) {
     }
     lbl_80558DA4 = vhh;
     fn_8001FFD0(vhh, c, lbl_8035BB18, 0x40);
-    lbl_8055D65C = fn_80131234(lbl_8035BB18);
+    lbl_8055D65C = getLocalizedText(lbl_8035BB18);
 }
 #pragma scheduling on
 #pragma opt_common_subs on

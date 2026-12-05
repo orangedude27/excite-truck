@@ -122,7 +122,7 @@ int fn_8023FAD4(void *, int);
 extern int lbl_8055F2C4;
 extern char lbl_80343F78[];
 extern char lbl_80343F68[];
-int fn_80131234(const char *);
+int getLocalizedText(const char *);
 int fn_80215214(void *, void *, int);
 #pragma dont_inline on
 int fn_8024C550(void) {
@@ -213,7 +213,7 @@ void fn_8024C628(void) {
 int fn_8024C6F4(void) {
     int confirmId;
     int needsCreate = 0;
-    if (((int (*)())fn_8000DBAC)() == 0 || ((int (*)(int, int, int))fn_80215214)(fn_80131234(lbl_80343F68), (confirmId = fn_80131234(lbl_80343F78)), 0) != 0) {
+    if (((int (*)())fn_8000DBAC)() == 0 || ((int (*)(int, int, int))fn_80215214)(getLocalizedText(lbl_80343F68), (confirmId = getLocalizedText(lbl_80343F78)), 0) != 0) {
         needsCreate = 1;
     }
     return needsCreate;
@@ -408,7 +408,7 @@ void fn_8024CAAC(int arg0) {
 
     do {
         if (fn_8000DBAC(slotIndex) != 0) {
-            const char *src = (const char *)fn_80131234(lbl_80343FA0);
+            const char *src = (const char *)getLocalizedText(lbl_80343FA0);
             int count = 0x12;
             char *dst = nameDest;
             goto copy_char1;
@@ -429,7 +429,7 @@ void fn_8024CAAC(int arg0) {
             int count;
             char *dst;
             fn_801345D8(nameFormatBuf, 0x64, lbl_80343FB4, slotIndex + 1);
-            src = (const char *)fn_80131234(nameFormatBuf);
+            src = (const char *)getLocalizedText(nameFormatBuf);
             count = 0x12;
             dst = nameDest;
             goto copy_char2;
@@ -776,7 +776,7 @@ void keyboardRefreshText(void *keyboard) {
     if (shiftUpper) {
         src = msgKeyShiftUpper;
     }
-    src = (const char *)fn_80131234(src);
+    src = (const char *)getLocalizedText(src);
 
     count = 10;
     dst = (char *)keyboard + 0x6D;
@@ -813,7 +813,7 @@ int fn_8024D394(void *arg0, int arg1) {
         text = base + 0x38;
         if (on != 0)
             text = base + 0x20;
-        text = (char *)fn_80131234(text);
+        text = (char *)getLocalizedText(text);
         dst = (char *)arg0 + 0x6D;
         count = 0xA;
         goto copy_char;

@@ -37,7 +37,7 @@ extern void fn_80230B5C(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(float, float, float);
 extern void fn_800109E4(int, float, float, float, float);
-extern char *fn_80131234(const char *);
+extern char *getLocalizedText(const char *);
 extern void fn_801473F8(int, const char *, const char *, const char *, ...);
 extern void fn_801345D8(char *, int, const char *, ...);
 extern char *fn_8000C69C(void);
@@ -348,7 +348,7 @@ extern "C" void fn_8020D2D4(void)
   fn_800109E4(0x7F000000 & 0xFFu, lbl_80563330, lbl_80563334, lbl_80563338, lbl_8056333C);
   if (lbl_8055EEA0 != 0)
   {
-    fn_801473F8(lbl_8055EEA0, lbl_8055B630, lbl_8055B638, fn_80131234(fmt + 0x68));
+    fn_801473F8(lbl_8055EEA0, lbl_8055B630, lbl_8055B638, getLocalizedText(fmt + 0x68));
   }
   Names8020D2D4 names = lbl_802F9E58;
   if (lbl_8055EEA0 != 0)
@@ -375,7 +375,7 @@ extern "C" void fn_8020D2D4(void)
         }
 
       }
-      name = fn_80131234(names.s[i]);
+      name = getLocalizedText(names.s[i]);
       switch (i)
       {
         case 0:

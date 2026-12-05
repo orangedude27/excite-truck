@@ -17,11 +17,11 @@ extern unsigned char lbl_8034F650[];
 extern void fn_8000DF2C(int);
 extern void *memset(void *, int, unsigned int);
 extern void fn_80247624(void);
-extern void *fn_80131234(const char *);
+extern void *getLocalizedText(const char *);
 extern char lbl_802FC24C[];
 extern int fn_80128658(int);
 extern void fn_80247624(void);
-extern void *fn_80131234(const char *);
+extern void *getLocalizedText(const char *);
 extern char lbl_802FC24C[];
 extern int fn_80128658(int);
 static inline void copyName(char *dst, const char *src) {
@@ -185,7 +185,7 @@ void *fn_8000DB34(int index) {
     fn_80247624();
     entry = (char *)lbl_8055D46C + index * 0x18;
     if (*(int *)(entry + 4) == 0)
-        return fn_80131234(lbl_802FC24C);
+        return getLocalizedText(lbl_802FC24C);
     return entry + 8;
 }
 
@@ -308,7 +308,7 @@ void fn_8000DD98(void)
     for (; index < 4; index++) {
         fn_801345D8((char *)lbl_8055D46C + stringOffset + 0x64, 0x12, lbl_802FC298, index + 1);
         copyName((char *)lbl_8055D46C + stringOffset + 0x64,
-            fn_80131234((char *)lbl_8055D46C + stringOffset + 0x64));
+            getLocalizedText((char *)lbl_8055D46C + stringOffset + 0x64));
         *(int *)((char *)lbl_8055D46C + fieldOffset + 0xAC) = -1;
         stringOffset += 0x12;
         fieldOffset += 4;

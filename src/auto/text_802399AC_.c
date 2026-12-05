@@ -18,7 +18,7 @@ extern s32 fn_80214CB4(void *);
 extern s32 fn_80214A38(s32);
 extern s32 fn_80214A9C(s32);
 extern s32 fn_80214AF0(s32);
-extern s32 fn_80131234(void *);
+extern s32 getLocalizedText(void *);
 extern s32 fn_8000DA10(void);
 extern s32 fn_8000DB34(void);
 extern s32 fn_8021521C(s32, s32, s32);
@@ -84,7 +84,7 @@ extern s32 fn_80214CB4(void *);
 extern s32 fn_80214A38(s32);
 extern s32 fn_80214A9C(s32);
 extern s32 fn_80214AF0(s32);
-extern s32 fn_80131234(void *);
+extern s32 getLocalizedText(void *);
 extern s32 fn_8000DA10(void);
 extern s32 fn_8000DB34(void);
 extern s32 fn_8021521C(s32, s32, s32);
@@ -177,12 +177,12 @@ void fn_80239AC0(void)
  * Nothing to confirm: 1. */
 s32 fn_80239DE4(void) {
 #define gOptionsState lbl_8049870C /* settings screen state, see fn_80239F74 */
-#define MessageLookup fn_80131234  /* message id of a "Group:NAME" text */
+#define MessageLookup getLocalizedText  /* message id of a "Group:NAME" text */
 #define ConfirmDialog fn_8021521C  /* message box: heading, body, flag */
     s32 *state = (s32 *)gOptionsState;
     if (state[6] != state[7] && hasTrackMusicSongs()) {
-        s32 bodyMsg = fn_80131234(lbl_80340C44); /* TrackMusic:CONFIRM_CHANGE_BODY */
-        s32 headMsg = fn_80131234(lbl_80340C24); /* TrackMusic:CONFIRM_CHANGE_HEAD */
+        s32 bodyMsg = getLocalizedText(lbl_80340C44); /* TrackMusic:CONFIRM_CHANGE_BODY */
+        s32 headMsg = getLocalizedText(lbl_80340C24); /* TrackMusic:CONFIRM_CHANGE_HEAD */
         return ConfirmDialog(headMsg, bodyMsg, 0);
     }
 
@@ -318,7 +318,7 @@ void fn_80239F74(void) {
         s32 s288, s28C, s290, s294, s298;
     } Frame;
     extern s32 fn_802C83C4(void), fn_802090CC(void), fn_80210570(void);
-    extern s32 fn_80131234(void *);
+    extern s32 getLocalizedText(void *);
     extern void *constructVideoListCustom(register void *, register s32, register s32, ...);
     extern void *fn_8023AA2C(register void *, register s32, register s32, ...);
     extern void *constructStringMultiCustom(register void *, register s32, register s32, ...);
@@ -345,17 +345,17 @@ void fn_80239F74(void) {
     p = g + 5;
     g[5] = t;
     p[1] = t;
-    a = fn_80131234(base + 0x134);
-    b = fn_80131234(base + 0x120);
+    a = getLocalizedText(base + 0x134);
+    b = getLocalizedText(base + 0x120);
     constructVideoListCustom((void *)s.buf0, (s32)p, b, a, 0);
     t = fn_802090CC();
     p[2] = t;
     p[3] = t;
     {
         s32 d, e, f;
-        d = fn_80131234(base + 0x164);
-        e = fn_80131234(base + 0x154);
-        f = fn_80131234(base + 0x148);
+        d = getLocalizedText(base + 0x164);
+        e = getLocalizedText(base + 0x154);
+        f = getLocalizedText(base + 0x148);
         fn_8023AA2C((void *)s.sE0, (s32)(p + 2), f, e, d, 0);
     }
     t = fn_80210570();
@@ -363,9 +363,9 @@ void fn_80239F74(void) {
     p[7] = t;
     {
         s32 d, e, f;
-        d = fn_80131234(base + 0x1B0);
-        e = fn_80131234(base + 0x198);
-        f = fn_80131234(base + 0x180);
+        d = getLocalizedText(base + 0x1B0);
+        e = getLocalizedText(base + 0x198);
+        f = getLocalizedText(base + 0x180);
         constructStringMultiCustom((void *)s.sC0, (s32)(p + 6), f, e, d, 0);
     }
     *(f32 *)(p + 4) = lbl_80563730;
@@ -380,8 +380,8 @@ void fn_80239F74(void) {
     p[8] = 0;
     t = fn_8000DA10();
     LoadIntOptionValue(t + 0xc, base + 0x1E8, p + 8);
-    a = fn_80131234(base + 0x204);
-    b = fn_80131234(base + 0x1F4);
+    a = getLocalizedText(base + 0x204);
+    b = getLocalizedText(base + 0x1F4);
     fn_8023AA2C((void *)s.sA0, (s32)(p + 8), b, a, 0);
 
     s.s98 = 0;
@@ -954,7 +954,7 @@ void fn_8023AFD0(void *widget) {
     height = *(s32 *)((char *)row + 0xC);
     y = *(s32 *)((char *)row + 8);
     x = *(s32 *)((char *)row + 4);
-    labelText = fn_80131234(&lbl_8034127C[0]);
+    labelText = getLocalizedText(&lbl_8034127C[0]);
     drawTextIntArgs(0xCB, x, y, 0, height, param5, labelText, *(s32 *)((char *)row + 0x1C), 0, 1.0f);
 }
 #pragma pop
@@ -1028,7 +1028,7 @@ void fn_8023B0BC(void *widget) {
     height = *(s32 *)((char *)p + 0xC);
     y = *(s32 *)((char *)p + 8);
     x = *(s32 *)((char *)p + 4);
-    labelText = fn_80131234(&lbl_80341268[0]);
+    labelText = getLocalizedText(&lbl_80341268[0]);
     drawTextIntArgs(0xC9, x, y, 0, height, param5, labelText, *(s32 *)((char *)p + 0x18), 0, 1.0f);
 }
 #pragma pop
@@ -1095,7 +1095,7 @@ void fn_8023B1A0(void *widget) {
     height = *(s32 *)((char *)p + 0xC);
     y = *(s32 *)((char *)p + 8);
     x = *(s32 *)((char *)p + 4);
-    labelText = fn_80131234(&lbl_80341250[0]);
+    labelText = getLocalizedText(&lbl_80341250[0]);
     drawTextIntArgs(0xC9, x, y, 0, height, param5, labelText, *(s32 *)((char *)p + 0x18), 0, 1.0f);
 }
 #pragma pop
@@ -1179,7 +1179,7 @@ void fn_8023B2EC(void *widget) {
     height = *(s32 *)((char *)p + 0xC);
     y = *(s32 *)((char *)p + 8);
     x = *(s32 *)((char *)p + 4);
-    labelText = fn_80131234(&lbl_80341240[0]);
+    labelText = getLocalizedText(&lbl_80341240[0]);
     drawTextIntArgs(0xC9, x, y, 0, height, param5, labelText, *(s32 *)((char *)p + 0x18), 0, 1.0f);
 }
 #pragma pop
@@ -1300,7 +1300,7 @@ void fn_8023B4F8(void *widget) {
     height = *(s32 *)((char *)p + 0xC);
     y = *(s32 *)((char *)p + 8);
     x = *(s32 *)((char *)p + 4);
-    labelText = fn_80131234(&lbl_80341228[0]);
+    labelText = getLocalizedText(&lbl_80341228[0]);
     drawTextIntArgs(0xC9, x, y, 0, height, param5, labelText, *(s32 *)((char *)p + 0x18), 0, 1.0f);
 }
 #pragma pop
@@ -1330,7 +1330,7 @@ s32 fn_802399DC(s32 arg0) {
     if (flag1D) {
         fn_80214A9C(0x1d);
     }
-    bodyMsg = fn_80131234(lbl_80340B58);
+    bodyMsg = getLocalizedText(lbl_80340B58);
     fn_8000DA10();
     result = fn_8021521C(fn_8000DB34(), bodyMsg, 0);
     if (flag1D) {

@@ -7,7 +7,7 @@ s32 fn_80019088(void);
 s32 fn_80019098(s32);
 s32 fn_80019144(s32);
 s32 fn_8027DE68(s32);
-void fn_80131234(void *);
+void getLocalizedText(void *);
 void releaseValueFile(s32);
 s32 fn_80018E44(const char *, s32);
 s32 Abend_Panic(void *, void *);
@@ -131,12 +131,12 @@ extern "C" void fn_80018CCC(void) {
         virtual const char *property(const char *);
     };
     extern void *lbl_8055D58C;
-    extern void *lbl_803580A4 __attribute__((section(".data")));
     extern void *lbl_802FD2A0 __attribute__((section(".rodata")));
+    extern void *lbl_803580A4 __attribute__((section(".data")));
     extern const char lbl_80558C48[] __attribute__((section(".sdata")));
     extern s32 stricmp(const char *, const char *);
-    register char *name;
     register char *strings = (char *)&lbl_802FD2A0;
+    char *name;
     register int row;
     register int offset;
     register Item *object;
@@ -150,8 +150,11 @@ check_object:
         offset = 0;
         goto check_count;
 search:
-        if (stricmp(*(const char **)((char *)*(void **)&lbl_803580A4 + offset), name) == 0)
+        if (stricmp(*(const char **)((char *)*(void **)&lbl_803580A4 + offset), name) != 0)
+            goto search_advance;
+        else
             goto found;
+search_advance:
         offset += 0x10;
         row++;
 check_count:
@@ -173,8 +176,8 @@ found:
         *(void **)(name + 0xC) =
             (void *)object->value(strings + 0x10);
     }
-get_next:
     outer++;
+get_next:
     object = (Item *)((Manager *)lbl_8055D58C)->get(outer);
     if (object != 0)
         goto check_object;
@@ -293,7 +296,7 @@ void fn_800196FC(void) {
 /* Fire the "career completed" car-unlock event path. */
 void fn_800196F0(void) {
 #define EVENT_CAR_UNLOCK_CAREER_COMPLETED lbl_802FD404
-    fn_80131234(EVENT_CAR_UNLOCK_CAREER_COMPLETED);
+    getLocalizedText(EVENT_CAR_UNLOCK_CAREER_COMPLETED);
 #undef EVENT_CAR_UNLOCK_CAREER_COMPLETED
 }
 
@@ -338,10 +341,10 @@ extern "C" s32 fn_80019664(void) {
 /* Displays the "all satisfied" or "not all satisfied" unlockable-status message based on fn_80019438. */
 void fn_800195C0(void) {
     if (fn_80019438() != 0) {
-        fn_80131234(lbl_802FD3CC);
+        getLocalizedText(lbl_802FD3CC);
         return;
     }
-    fn_80131234(lbl_802FD404);
+    getLocalizedText(lbl_802FD404);
 }
 
 #pragma cplusplus on
@@ -504,15 +507,15 @@ void fn_8001931C(s32 name) {
         s32 inRange = *(s32 *)p <= fn_8001EFC0(0, name_r);
         s32 pastEnd = fn_8001EFC0(1, name_r) >= *(s32 *)(p + 4);
         if (pastEnd) {
-            fn_80131234(strings + 0x94);
+            getLocalizedText(strings + 0x94);
             return;
         }
         if (inRange) {
-            fn_80131234(strings + 0xBC);
+            getLocalizedText(strings + 0xBC);
             return;
         }
     }
-    fn_80131234(strings + 0xE4);
+    getLocalizedText(strings + 0xE4);
 }
 #pragma pop
 /* Returns 1 when no "CAR" unlockable entry is currently blocking; returns 0 if

@@ -66,7 +66,7 @@ typedef struct {
 extern Obj *getValueFile(void *arg);
 extern void releaseValueFile(Obj *arg);
 extern void fn_80131318(int *arg);
-extern void *fn_80131234();
+extern void *getLocalizedText();
 extern void fn_8013072C(char *, int, int);
 #pragma inline off(fn_801302E0)
 #pragma inline off(fn_801305C4)
@@ -559,7 +559,7 @@ void fn_801308F8(char *dst, int size, int score) {
     unsigned char c;
     if (score < 1000)
         goto formatNumber;
-    src = (char *)fn_80131234(lbl_8032B224);
+    src = (char *)getLocalizedText(lbl_8032B224);
     goto copy;
 size_check:
     if (--size > 0)
@@ -700,7 +700,7 @@ void fn_80130980(char *out, int size, int level, float seconds) {
      * 4=hundredths), localizing digits/separators via the separator table;
      * the negative-time sentinel instead prints the localized empty string. */
     if (seconds == -lbl_80558DC0) {
-        src = fn_80131234(lbl_8032B240);
+        src = getLocalizedText(lbl_8032B240);
         goto copy;
     count_check:
         if (--size > 0)
@@ -808,10 +808,10 @@ int fn_80130FE0(int arg0) {
     ordinalTable[9] = *entry++;
     tens = arg0 / 10;
     if (tens == 1) {
-        fn_80131234(lbl_8032B300);
+        getLocalizedText(lbl_8032B300);
     } else {
         ones = arg0 % 10;
-        fn_80131234((void *)ordinalTable[ones]);
+        getLocalizedText((void *)ordinalTable[ones]);
     }
 }
 #pragma scheduling on
@@ -874,7 +874,7 @@ void fn_8013111C(int langIndex) {
 #pragma use_lmw_stmw on
 /* Locale string lookup: return the localized message registered for `key` in
    the loaded message table, or the literal "???" (lbl_80559B00) if not found. */
-void *fn_80131234(void *key) {
+void *getLocalizedText(void *key) {
     int message = fn_801302E0(key);
     switch (message) {
     case 0:
@@ -890,9 +890,9 @@ int fn_80131264(void *key) {
     return fn_801302E0(key);
 }
 
-/* Tail-call wrapper: resolve a message key to its localized text via fn_80131234. */
+/* Tail-call wrapper: resolve a message key to its localized text via getLocalizedText. */
 void fn_80131268(void *key) {
-    fn_80131234(key);
+    getLocalizedText(key);
 }
 
 extern int lbl_8055E044;
@@ -957,7 +957,8 @@ void fn_80131368(char *arg0)
     return;
   }
   i = 0;
-  __repair_rows: {
+  do
+  {
     if (fn_8002B1D8(arg0, (const char *) (((char *) lbl_802F8E60) + (i * 3))[0], strlen(arg0)) == 0)
     {
       lbl_8055E04C = i;
@@ -965,7 +966,7 @@ void fn_80131368(char *arg0)
     }
     i++;
   }
-if (i < 2) goto __repair_rows;
+  while (i < 2);
 }
 extern int lbl_8055E044;
 /* "LocaleUnXlator - really shouldn't use this in non-DEBUG mode" */

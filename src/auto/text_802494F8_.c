@@ -307,7 +307,7 @@ void fn_8024A304(void *arg0, void **arg1, int arg2, int arg3) {
         offset = zero;
         goto outer_check;
 outer_body:
-        if (stricmp((char *)getEventEnvironName(
+        if (stricmp((char *)fn_800081BC(
                         *(void **)((char *)*(void **)*list + offset)),
                     *(char **)((char *)object + 0x1C)) == 0) {
             void *header = *list;
@@ -326,9 +326,9 @@ outer_body:
                 if (record != (void *)fn_80012870(
                         *(int *)((char *)record + 4), archiveIndex)) {
                     archiveIndex++;
-                    continue;
+                } else {
+                    goto archive_done;
                 }
-                goto archive_done;
             }
             archiveIndex = -1;
 archive_done:
@@ -336,12 +336,14 @@ archive_done:
                      *(int *)((char *)object + 0x14) * 0xC + 0x24) =
                 archiveIndex;
             {
-                int tableIndex = 0;
                 int tableOffset = 0;
+                int tableIndex = 0;
                 void *table = lbl_8055F28C;
                 int tableCount = *(int *)((char *)table + 4);
                 while (tableIndex < tableCount) {
-                    if (*(int *)(*(char **)table + tableOffset) !=
+  int temp;
+                    temp = *(int *)(*(char **)table + tableOffset);
+                    if (temp !=
                         *(int *)record) {
                         tableOffset += 0x18;
                         tableIndex += 1;
@@ -612,12 +614,12 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     register s32 zero = 0;
     register s32 three = 3;
     register s32 five = 5;
-    register s32 minusOne = -1;
-    register s32 hex12 = 0x12;
+    s32 minusOne = -1;
+    s32 hex12 = 0x12;
     register const char *label = (const char *)arg1;
     s32 result;
 
-    if (MRollBothControllersReady() == 0) return 0;
+    if (fn_802411D4() == 0) return 0;
     fn_8024B73C((char *)config.words + 0x18, label, work);
     fn_8024B830((char *)config.words + 0x18, *output);
     config.words[49] = zero;
@@ -699,16 +701,16 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     config.words[109] = zero;
     config.words[110] = zero;
     config.words[113] = fn_8024B874((s32)work);
-    config.words[111] = (s32)(name + 0xBC);
     config.words[112] = three;
-    config.words[114] = zero;
+    config.words[111] = (s32)(name + 0xBC);
     config.words[115] = zero;
+    config.words[114] = zero;
     config.words[117] = 6;
     config.words[116] = (s32)&lbl_8055B860;
     config.words[118] = zero;
     config.words[119] = minusOne;
-    config.words[120] = 0x1B;
     config.words[121] = lbl_80498998[0];
+    config.words[120] = 0x1B;
     config.words[122] = lbl_80498998[1];
     config.words[123] = lbl_80498998[2];
     config.words[124] = lbl_80498998[3];
@@ -716,7 +718,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     config.parts.header = *(const ConfigTemplate *)lbl_802FA4FC;
     config.words[1] = (s32)&config.words[46];
 
-    result = runDescriptorUiFlow(config.words, -0x3E7, -0x3E7, 1,
+    result = fn_802146BC(config.words, -0x3E7, -0x3E7, 1,
                          config.words[4], config.words[3],
                          config.words[2], config.words[0]);
     if (result != -1) {
@@ -871,7 +873,7 @@ int fn_8024B214(char *arg0, char *arg1) {
 #undef CompareArchiveEntryByName
 }
 
-extern void *fn_80131234(void *);
+extern void *getLocalizedText(void *);
 extern char lbl_80343B54[];
 #pragma push
 #pragma use_lmw_stmw off
@@ -930,7 +932,7 @@ loop_body:
             }
             *(s32 *)(record + 0x64) = one;
         } else {
-            char *src = (char *)fn_80131234(lbl_80343B54);
+            char *src = (char *)getLocalizedText(lbl_80343B54);
             s32 remaining = 0x32;
             char *dst = (char *)(record + 0x32);
             while ((s8)(*dst++ = *src++) != 0) {

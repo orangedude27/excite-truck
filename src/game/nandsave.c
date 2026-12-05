@@ -83,7 +83,7 @@ extern "C" void fn_802E86D4(void) {
 #undef gNandSaveInterface
 }
 #pragma cplusplus off
-extern int fn_80131234(int, int, int, int, int, int, int, int);
+extern int getLocalizedText(int, int, int, int, int, int, int, int);
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -99,7 +99,7 @@ extern "C" int fn_802E8744(void *request) {
     int *dest;
     int wordIndex;
 
-    /* Copy a NAND-save request entry, normalize selected fields via fn_80131234, then dispatch it. */
+    /* Copy a NAND-save request entry, normalize selected fields via getLocalizedText, then dispatch it. */
     v0 = p[0]; v1 = p[1]; v2 = p[2]; v3 = p[3];
     v4 = p[4]; v5 = p[5]; v6 = p[6]; v7 = p[7];
     v8 = p[8]; v9 = p[9]; v10 = p[10]; v11 = p[11];
@@ -108,12 +108,12 @@ extern "C" int fn_802E8744(void *request) {
     normalizedRequest[4] = v4; normalizedRequest[5] = v5; normalizedRequest[6] = v6; normalizedRequest[7] = v7;
     normalizedRequest[8] = v8; normalizedRequest[9] = v9; normalizedRequest[10] = v10; normalizedRequest[11] = v11;
     normalizedRequest[12] = v12; normalizedRequest[13] = v13;
-    normalizedRequest[1] = fn_80131234(v1, v12, v11, v10, v9, v8, v7, v6);
+    normalizedRequest[1] = getLocalizedText(v1, v12, v11, v10, v9, v8, v7, v6);
     dest = normalizedRequest;
     p = (volatile int *)request;
     for (wordIndex = 0; wordIndex < 4; wordIndex++) {
         int stringKey = p[6];
-        if (stringKey != 0) dest[6] = ((int (*)(int))fn_80131234)(stringKey);
+        if (stringKey != 0) dest[6] = ((int (*)(int))getLocalizedText)(stringKey);
         p += 2;
         dest += 2;
     }

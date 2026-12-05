@@ -201,7 +201,7 @@ s32 fn_80131920(s32 object, s32 deleteFlag) {
 }
 
 extern char lbl_8032B5E0[];
-extern s32 fn_80131234(char *);
+extern s32 getLocalizedText(char *);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -288,7 +288,7 @@ void *fn_80131960(void *arg0, void *arg1)
     *((u32 *) (entry + 4)) += (u32) base;
     if (((s8) (*((u8 *) (base + new_var3)))) == 0x7C)
     {
-      *((u32 *) (entry + 4)) = (u32) fn_80131234(((char *) (base + new_var3)) + 1);
+      *((u32 *) (entry + 4)) = (u32) getLocalizedText(((char *) (base + new_var3)) + 1);
     }
     else if (((s8) (*((u8 *) (base + new_var3)))) == 0x7E)
     {

@@ -1,7 +1,7 @@
 typedef signed long s32;
 extern s32 fn_802E4A10(void);
 extern void runDescriptorUiFlow(void *, s32, s32, s32);
-extern s32 fn_80131234(s32 *);
+extern s32 getLocalizedText(s32 *);
 extern s32 lbl_802FA378[5];
 extern s32 lbl_804988F0[5];
 extern char lbl_80343720[];
@@ -120,48 +120,49 @@ s32 fn_80246938(void) {
     register s32 zero asm("r22");
     struct {
         volatile s32 args[5];
-        s32 text;
+        long text;
         s32 pad0[4];
-        s32 zero;
-        s32 itemIndex;
+        unsigned long zero;
+        long itemIndex;
         s32 pad1[2];
         s32 values[20];
     } frame;
+    s32 *args_src = lbl_802FA378;
 
     index = fn_802E4A10();
     if (index >= 0 && index < 4) {
-        zero = 0;
         fn_80214A9C(0x1F);
-        z14 = 0;
+        zero = 0;
         z18 = 0;
+        z14 = 0;
         while (((s32 (*)(s32))RjoyIsReady)(index) != 0) {
-            frame.zero = zero;
             frame.text = (s32)lbl_80343720;
-            frame.itemIndex = index;
-            frame.values[0] = zero;
+            frame.zero = (s32)zero;
+            frame.itemIndex = (int)index;
             frame.values[1] = 5;
+            frame.values[0] = zero;
             frame.values[2] = (s32)&frame.text;
             frame.values[3] = zero;
             frame.values[4] = zero;
-            frame.values[7] = fn_80131234((s32 *)lbl_80343280);
+            frame.values[7] = getLocalizedText((s32 *)lbl_80343280);
             frame.values[6] = 3;
-            frame.values[5] = (s32)&lbl_8055BE80;
             frame.values[8] = z14;
+            frame.values[5] = (s32)&lbl_8055BE80;
             frame.values[9] = zero;
-            frame.values[12] = fn_80131234((s32 *)lbl_80343294);
+            frame.values[12] = getLocalizedText((s32 *)lbl_80343294);
             frame.values[11] = 3;
             frame.values[10] = (s32)&lbl_8055BE88;
             frame.values[13] = z18;
             frame.values[14] = zero;
-            frame.values[15] = lbl_804988F0[0];
             frame.values[16] = lbl_804988F0[1];
-            frame.values[17] = lbl_804988F0[2];
-            frame.values[18] = lbl_804988F0[3];
+            frame.values[15] = lbl_804988F0[0];
             frame.values[19] = lbl_804988F0[4];
+            frame.values[18] = lbl_804988F0[3];
+            frame.values[17] = lbl_804988F0[2];
             frame.args[0] = lbl_802FA378[0];
             frame.args[1] = lbl_802FA378[1];
-            frame.args[2] = lbl_802FA378[2];
             frame.args[3] = lbl_802FA378[3];
+            frame.args[2] = lbl_802FA378[2];
             frame.args[4] = lbl_802FA378[4];
             frame.args[1] = (s32)&frame.values[0];
             runDescriptorUiFlow((s32 *)frame.args, -0x3E7, -0x3E7, 1);
@@ -968,20 +969,66 @@ extern s32 lbl_802FA404[5];
 #pragma push
 #pragma use_lmw_stmw off
 void fn_80247AD0(void) {
-    s32 args[5];
-    s32 values[30];
-    values[0]=(s32)&lbl_8055BAC0; values[1]=8; values[2]=0; values[3]=0;
-    values[4]=(s32)&lbl_8055BABC; values[5]=(s32)fn_80247AAC;
-    values[6]=1; values[7]=0; values[8]=0; values[9]=(s32)lbl_80343544;
-    values[10]=0; values[11]=6; values[12]=0; values[13]=0;
-    values[14]=(s32)lbl_80343550; values[15]=0; values[16]=7; values[17]=0;
-    values[18]=(s32)&lbl_8055B860; values[19]=6; values[20]=0;
-    values[21]=-1; values[22]=0x1b; values[23]=lbl_804988F0[0];
-    values[24]=lbl_804988F0[1]; values[25]=lbl_804988F0[2];
-    values[26]=lbl_804988F0[3]; values[27]=lbl_804988F0[4];
-    args[0]=lbl_802FA404[0]; args[1]=(s32)values;
-    args[2]=lbl_802FA404[2]; args[3]=lbl_802FA404[3]; args[4]=lbl_802FA404[4];
-    runDescriptorUiFlow(args,-999,-999,1);
+    struct Header {
+        s32 v[5];
+    };
+    struct MenuEntry {
+        void *label;
+        s32 type;
+        void *value;
+        s32 flags;
+        s32 id;
+    };
+    struct Menu {
+        struct MenuEntry entries[5];
+        struct Header footer;
+    };
+    struct Menu menu;
+    struct Header header;
+    register s32 f0 = lbl_804988F0[0];
+    register s32 f1 = lbl_804988F0[1];
+    register s32 f2 = lbl_804988F0[2];
+    register s32 f3 = lbl_804988F0[3];
+    register s32 f4 = lbl_804988F0[4];
+
+    menu.entries[0].type = 8;
+    menu.entries[0].label = &lbl_8055BAC0;
+    menu.entries[0].value = (void *)fn_80247A0C;
+    menu.entries[0].flags = 0;
+    menu.entries[0].id = 0;
+
+    menu.entries[1].type = 8;
+    menu.entries[1].label = &lbl_8055BABC;
+    menu.entries[1].value = (void *)fn_80247AAC;
+    menu.entries[1].flags = 1;
+    menu.entries[1].id = 0;
+
+    menu.entries[2].type = 0;
+    menu.entries[2].id = 0;
+    menu.entries[2].value = 0;
+    menu.entries[2].flags = 6;
+
+    menu.entries[3].type = 0;
+    menu.entries[3].id = 0;
+    menu.entries[3].value = 0;
+    menu.entries[3].flags = 7;
+
+    menu.entries[4].type = 6;
+    menu.entries[4].label = &lbl_8055B860;
+    menu.entries[4].value = 0;
+    menu.entries[4].flags = -1;
+    menu.entries[4].id = 0x1b;
+
+    menu.footer.v[0] = f0;
+    menu.footer.v[1] = f1;
+    menu.footer.v[2] = f2;
+    menu.footer.v[3] = f3;
+    menu.footer.v[4] = f4;
+    header = *(struct Header *)lbl_802FA404;
+    menu.entries[3].label = lbl_80343550;
+    menu.entries[2].label = lbl_80343544;
+    header.v[1] = (s32)&menu;
+    runDescriptorUiFlow(header.v, -999, -999, 1);
 }
 
 #pragma push
@@ -1334,9 +1381,9 @@ void fn_80248668(s32 arg0) {
     if (fn_8020A640() != 0)
         return;
     fn_8020A600();
-    text[5] = 0;
     text[0] = (s32)lbl_803436C0;
     text[8] = 30000;
+    text[5] = 0;
     text[9] = 1;
     text[10] = 0;
     text[7] = ((s32 (*)(void *))KERNEL_GetTimeMs)(lbl_803436C0);

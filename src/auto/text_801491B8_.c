@@ -37,7 +37,7 @@ extern u8 *__AXGetStackHead();
 extern void fn_801308F4(void *, s32, s32);
 extern void fn_801308F8(void *, s32, s32);
 extern u8 *fn_80130FE0(s32);
-extern u8 *fn_80131234(void *);
+extern u8 *getLocalizedText(void *);
 extern void fn_802ADFF4(s32, s32);
 extern void fn_802AE02C(s32, s32);
 extern void fn_802AE0B8(s32, s32);
@@ -507,9 +507,9 @@ u32 fn_80149658(s32 selfAddr, void *aArg, void *listArg, s32 unused) {
     StrCopyN80149658(self + 0x40, fn_80130FE0(id), 5);
     if (fn_80179650() == 1) {
         fn_801345D8(buf, 0x32, msgTable + 0x30, *(s32 *)(params + 4));
-        StrCopyN80149658(self + 0x1FD, fn_80131234(buf), 0x28);
+        StrCopyN80149658(self + 0x1FD, getLocalizedText(buf), 0x28);
     } else {
-        StrCopyN80149658(self + 0x1FD, fn_80131234(msgTable + 0x50), 0x28);
+        StrCopyN80149658(self + 0x1FD, getLocalizedText(msgTable + 0x50), 0x28);
     }
     startValue = *(s32 *)(params + 0x20);
     i = 0;
@@ -3846,27 +3846,26 @@ void fn_801537C8(s32 *light) {
 s32 fn_801537CC(s32 arg0, s32 arg1, f32 t) {
     u8 *a = (u8 *)&arg0;
     u8 *b = (u8 *)&arg1;
-    f32 b0 = (f32)b[0];
-    f32 a0 = (f32)a[0];
-    f32 b1 = (f32)b[1];
-    f32 a1 = (f32)a[1];
-    f32 b2 = (f32)b[2];
-    f32 a2 = (f32)a[2];
-    f32 b3 = (f32)b[3];
-    f32 a3 = (f32)a[3];
-    f32 delta0 = b0 - a0;
-    f32 delta1 = b1 - a1;
-    f32 delta2 = b2 - a2;
-    f32 delta3 = b3 - a3;
-    s32 c0 = (s32)(a0 + t * delta0);
-    s32 c1 = (s32)(a1 + t * delta1);
-    s32 c2 = (s32)(a2 + t * delta2);
-    s32 c3 = (s32)(a3 + t * delta3);
+    f32 a0, a1, a2, a3;
+    f32 b0, b1, b2, b3;
+    f32 delta0, delta1, delta2, delta3;
     u8 out[4];
-    out[0] = (u8)c0;
-    out[1] = (u8)c1;
-    out[2] = (u8)c2;
-    out[3] = (u8)c3;
+    b0 = (f32)b[0];
+    a0 = (f32)a[0];
+    b1 = (f32)b[1];
+    a1 = (f32)a[1];
+    b2 = (f32)b[2];
+    a2 = (f32)a[2];
+    b3 = (f32)b[3];
+    a3 = (f32)a[3];
+    delta0 = b0 - a0;
+    delta1 = b1 - a1;
+    delta2 = b2 - a2;
+    delta3 = b3 - a3;
+    out[0] = (u8)((s32)(a0 + t * delta0));
+    out[1] = (u8)((s32)(a1 + t * delta1));
+    out[2] = (u8)((s32)(a2 + t * delta2));
+    out[3] = (u8)((s32)(a3 + t * delta3));
     return *(s32 *)out;
 }
 void *fn_801538E4(void *entry) {
@@ -4160,7 +4159,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
         if (r28 != 0 && r27 != 0 && r30 != 0 && r26 != 0) {
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
-            fn_801479A8((void *)r28, r27, fn_80131234(strings + 0xC74), smooth);
+            fn_801479A8((void *)r28, r27, getLocalizedText(strings + 0xC74), smooth);
             fn_801308F4(buf80, 0x14, fn_80160A90());
             *(s32 *)(buf60 + 0) = *(s32 *)r30;
             *(s32 *)(buf60 + 4) = *(s32 *)(r30 + 4);
@@ -4203,7 +4202,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
             fn_80147CEC(buf40, r26, v344, smooth);
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
-            fn_801479A8((void *)r28, r27, fn_80131234(strings + 0xC9C), smooth);
+            fn_801479A8((void *)r28, r27, getLocalizedText(strings + 0xC9C), smooth);
             ((void (*)(void *, f32))fn_80149588)(buf40, maxv);
         }
     }
@@ -4219,7 +4218,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
         if (r28 != 0 && r27 != 0 && r30 != 0 && r26 != 0) {
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
-            fn_801479A8((void *)r28, r27, fn_80131234(strings + 0xCB8), smooth);
+            fn_801479A8((void *)r28, r27, getLocalizedText(strings + 0xCB8), smooth);
             r27 = *(s32 *)((u8 *)fn_801E7E3C() + 8);
             fn_80130FCC(buf28, 0x14, r27);
             *(s32 *)(buf8 + 0) = *(s32 *)r30;

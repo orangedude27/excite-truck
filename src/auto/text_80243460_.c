@@ -270,7 +270,7 @@ void fn_802439E8(void *arg0, s32 arg1, s32 arg2) {
 extern s32 loadFontTexture(s32);
 extern s32 gxGetImageArt(s32);
 extern void Abend_Log(const char *, ...);
-extern s32 fn_80131234(const char *);
+extern s32 getLocalizedText(const char *);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma optimize_for_size on
@@ -296,15 +296,15 @@ void fn_80243A38(void *arg0) {
             switch (entry[2]) {
             case 3:
                 if (entry[0] == 0 || strlen((char *)entry[0]) < 1)
-                    entry[0] = fn_80131234(globalBase + 0x3FC);
+                    entry[0] = getLocalizedText(globalBase + 0x3FC);
                 break;
             case 2:
                 if (entry[0] == 0 || strlen((char *)entry[0]) < 1)
-                    entry[0] = fn_80131234(globalBase + 0x410);
+                    entry[0] = getLocalizedText(globalBase + 0x410);
                 break;
             case 5:
                 if (entry[0] == 0 || strlen((char *)entry[0]) < 1)
-                    entry[0] = fn_80131234(globalBase + 0x420);
+                    entry[0] = getLocalizedText(globalBase + 0x420);
                 break;
             default:
                 break;

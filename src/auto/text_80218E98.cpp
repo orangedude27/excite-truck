@@ -31,7 +31,7 @@ enum {
 extern "C" f64 lbl_805634B8;
 extern "C" char lbl_8033DAD8[];
 extern "C" s32 fn_80129D90(s32, s32, s32);
-extern "C" s32 fn_80131234(void *);
+extern "C" s32 getLocalizedText(void *);
 extern "C" void fn_80224DDC(void *, f32, f32, f32);
 extern f32 lbl_805634E0;
 extern "C" s32 lbl_80490920[];
@@ -1201,7 +1201,7 @@ extern "C" void *fn_80219A28(void *label, LayoutEntry *entry, s32 text, s32 watc
     return label;
 }
 
-extern "C" s32 fontGlyphHeight(s32);
+extern "C" s32 fn_80232B70(s32);
 extern "C" f32 getTextWidth(s32, s32, f32);
 extern "C" s32 ArtSetGet(s32);
 extern "C" void fn_80235380(void *);
@@ -1233,7 +1233,7 @@ extern char lbl_8033D8B8[];
      * string -- kinds 2 and 5 pair those two the other way round.  An unknown kind
      * is only reported. */
     #define GTexLoadFont   loadFontTexture /* gText: the font texture of an archive file name */
-    #define GTexFontHeight fontGlyphHeight /* gText: a font's nominal glyph height */
+    #define GTexFontHeight fn_80232B70 /* gText: a font's nominal glyph height */
     #define GTexMeasure    getTextWidth /* gText: how wide a string is in a font */
     #define ArtSetLoad     ArtSetGet /* the ArtSet picture set of a resource name */
     #define WatchValue     fn_80219440 /* start following the value at a pointer */
@@ -5951,7 +5951,7 @@ extern "C" void fn_8022264C(void *item, s32 gridX, s32 gridY, s32 *outLeft, s32 
     *outTop = gridY;
     s32 textWidth = (s32)getTextWidth(*(s32 *)((u8 *)item + 4), *(s32 *)((u8 *)item + 8), textScale);
     *outRight = gridX + textWidth;
-    *outBottom = gridX + fontGlyphHeight(*(s32 *)((u8 *)item + 4));
+    *outBottom = gridX + fn_80232B70(*(s32 *)((u8 *)item + 4));
 }
 #pragma scheduling on
 extern "C" void *fn_802226D4(void *self, s32 resourceId) {
@@ -6494,7 +6494,7 @@ extern "C" void fn_80223280(void *arg0, s32 arg1)
   temp_f2 = temp_f29 - ((*((f32 *) (temp_r30_2 + 0x2F4))) * lbl_805634C4);
   temp_f1 = temp_f2 - ((*((f32 *) (((u8 *) arg0) + 0x400))) * lbl_805634C4);
   temp_f30_2 = lbl_80563534 + temp_f1;
-  scratch[3] = fontGlyphHeight(*((s32 *) (((u8 *) arg0) + 0x3FC))) ^ 0x80000000;
+  scratch[3] = fn_80232B70(*((s32 *) (((u8 *) arg0) + 0x3FC))) ^ 0x80000000;
   temp_f6 = (*((f32 *) (((u8 *) arg0) + 0x404))) * ((f32) ((*((f64 *) (&scratch[2]))) - lbl_805634B8));
   temp_f28_2 = (*((f32 *) (((u8 *) arg0) + 0x400))) + (*((f32 *) (temp_r30_2 + 0x2F4)));
   temp_f27_2 = lbl_805634EC + temp_f6;
@@ -7373,13 +7373,13 @@ extern "C" void *fn_80224B54(void *arg0, s32 arg1, void *arg2) {
     if (arg1 != 0) {
         *(s32 *)(self + 0x244) = arg1;
     } else {
-        *(s32 *)(self + 0x244) = fn_80131234((u8 *)p2 + 0x20);
+        *(s32 *)(self + 0x244) = getLocalizedText((u8 *)p2 + 0x20);
     }
     *(s32 *)(self + 0x248) = loadFontTexture((s32)((u8 *)p2 + 0x40));
     *(s32 *)(self + 0x24C) = *(s32 *)((u8 *)p2 + 0x90);
     *(s32 *)(self + 0x250) = *(s32 *)((u8 *)p2 + 4);
     {
-        s32 ticks = ((s32 (*)(void))fontGlyphHeight)();
+        s32 ticks = ((s32 (*)(void))fn_80232B70)();
         *(u8 *)(self + 0x299) = 0;
         *(s32 *)(self + 0x29C) = 0;
         *(f32 *)(self + 0x254) = *(f32 *)((u8 *)p2 + 0x1C) / (f32)ticks;
@@ -7491,7 +7491,7 @@ extern "C" void fn_80224E74(void *this_) {
         }
         f32 lh = (f32)(TB(0x10, s32) - TB(8, s32));
         yy += lbl_805634C4 * lh;
-        yy -= lbl_805634C4 * (f32)(n - 1) * TB(0x254, f32) * (f32)fontGlyphHeight(TB(0x248, s32));
+        yy -= lbl_805634C4 * (f32)(n - 1) * TB(0x254, f32) * (f32)fn_80232B70(TB(0x248, s32));
     }
     f64 f31 = yy;
     p = TB(0x244, char *);
@@ -7529,7 +7529,7 @@ extern "C" void fn_80224E74(void *this_) {
         s32 W = screenWidthPx;
         s32 H = screenHeightPx;
         f32 x = (f32)W / inv + xx;
-        f32 y = (f32)H * half - ((f32)f31 + (f32)row * (TB(0x254, f32) * (f32)fontGlyphHeight(TB(0x248, s32))));
+        f32 y = (f32)H * half - ((f32)f31 + (f32)row * (TB(0x254, f32) * (f32)fn_80232B70(TB(0x248, s32))));
         row++;
         if (TB(0x258, u8) == 0 && y < (f32)H * half - (hf + (f32)TB(8, s32))) {
             drawTextLine((char *)this_ + 0x259, TB(0x248, s32), TB(0x24C, s32), 10, x + hh, y, TB(0x254, f32) - lbl_805634B0, lbl_805634A8, lbl_805634A4);
@@ -7556,7 +7556,7 @@ extern f32 lbl_805634E0;
 
 /* Local names for the generated symbols the scrolling-list constructor uses. */
 #define Widget_construct  fn_80218F80  /* base widget ctor: vtable, bounds, flags */
-#define getFontHeight     fontGlyphHeight  /* font glyph height byte */
+#define getFontHeight     fn_80232B70  /* font glyph height byte */
 #define debugNew          operatorNewArray  /* tagged heap allocate ("new[]" source) */
 #define activeTime        getActiveTimeSeconds  /* accumulated active time, in seconds */
 #define packGridId        fn_80228F40  /* (column, row) -> grid element id */

@@ -493,7 +493,7 @@ extern "C" void fn_801CB750(s32, s32);
 extern "C" s32 fn_80179650();
 extern "C" s32 fn_801CF064();
 extern "C" void fn_8001EF5C(s32, s32);
-extern "C" void fn_80131234(void*);
+extern "C" void getLocalizedText(void*);
 extern "C" void fn_801CB6E4(void*, s32);
 extern void* lbl_8032E668[];
 extern "C" void *fn_802076A0(void *, s32, s32, s32);
@@ -2110,8 +2110,8 @@ extern "C" f32 fn_80159C34(Fn80159C34Obj* arg0, const void* arg1) {
 }
 #pragma pop
 extern "C" void fn_80159E2C(Unk8015A368C* object) {
-    /* Look up the per-type entry in lbl_8032E668 by GetType() and pass it to fn_80131234. */
-    fn_80131234(lbl_8032E668[object->GetType()]);
+    /* Look up the per-type entry in lbl_8032E668 by GetType() and pass it to getLocalizedText. */
+    getLocalizedText(lbl_8032E668[object->GetType()]);
 }
 
 /* Bonus-tracker type getter: returns category index 4 ("close_call"), the
@@ -4028,20 +4028,20 @@ extern "C" f32 fn_8015D5A4(void *arg0) {
 }
 #pragma pop
 extern "C" void fn_8015D6BC(Unk8015A368C* object) {
-    /* Look up the per-type entry in lbl_8032E668 by GetType() and pass it to fn_80131234. */
-    fn_80131234(lbl_8032E668[object->GetType()]);
+    /* Look up the per-type entry in lbl_8032E668 by GetType() and pass it to getLocalizedText. */
+    getLocalizedText(lbl_8032E668[object->GetType()]);
 }
 
 extern void* lbl_8032E7F8[];
 /* Looks up the stunt name for the object's type and passes it to the string/label handler. */
 extern "C" void fn_8015D6FC(Unk8015A368C* object) {
-    fn_80131234(lbl_8032E7F8[object->GetType()]);
+    getLocalizedText(lbl_8032E7F8[object->GetType()]);
 }
 
 extern void* lbl_8032E9E0[];
 /* Looks up the stunt name for the object's type and passes it to the string/label handler. */
 extern "C" void fn_8015D73C(Unk8015A368C* object) {
-    fn_80131234(lbl_8032E9E0[object->GetType()]);
+    getLocalizedText(lbl_8032E9E0[object->GetType()]);
 }
 
 extern "C" s32 fn_8015D77C(void* list) {

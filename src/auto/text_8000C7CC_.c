@@ -28,7 +28,7 @@ extern f32 lbl_8056021C, lbl_80560220, lbl_80560224, lbl_80560228;
 extern f32 lbl_8056022C, lbl_80560230, lbl_80560234, lbl_80560238;
 
 extern const char lbl_80558A70[];
-extern s32 fn_80131234(s32);
+extern s32 getLocalizedText(s32);
 extern void fn_801476C4(void);
 extern void fn_80011A2C(void);
 
@@ -289,7 +289,7 @@ extern "C" void fn_8000D1DC(void) {
         goto done;
     }
     if (lbl_8055D414 != 0) {
-        fn_801473F8(lbl_8055D414, lbl_80558A7C, lbl_80558A70, fn_80131234((s32)(base + 0x198)));
+        fn_801473F8(lbl_8055D414, lbl_80558A7C, lbl_80558A70, getLocalizedText((s32)(base + 0x198)));
         factor = lbl_80560234;
         scale = lbl_80560238;
         i = 0;
@@ -332,7 +332,7 @@ extern "C" void fn_8000D1DC(void) {
                             temp_f1_2, temp_f2, temp_f3, temp_f4, temp_f5, selectedVal, temp_f7);
                     }
                 }
-                fn_80147230(&item, lbl_80558A70, (const char *)fn_80131234(*(s32 *)(base + 0x40 + i * 4)));
+                fn_80147230(&item, lbl_80558A70, (const char *)getLocalizedText(*(s32 *)(base + 0x40 + i * 4)));
             }
             ++i;
         } while (i < 4);
@@ -520,8 +520,8 @@ fn_800109E4(0x7F000000, lbl_80560224, lbl_80560228, lbl_8056022C, lbl_80560230);
 if (lbl_8055D414 != 0) {
 labels[0] = lbl_80560210;
 labels[1] = lbl_80560214;
-fn_801473F8(lbl_8055D414, (const char *)base + 0x68, lbl_80558A70, fn_80131234(((Base *)base)->entry[lbl_8055D400]));
-fn_801473F8(lbl_8055D414, (const char *)base + 0x78, lbl_80558A70, fn_80131234((s32)(base + 0x84)));
+fn_801473F8(lbl_8055D414, (const char *)base + 0x68, lbl_80558A70, getLocalizedText(((Base *)base)->entry[lbl_8055D400]));
+fn_801473F8(lbl_8055D414, (const char *)base + 0x78, lbl_80558A70, getLocalizedText((s32)(base + 0x84)));
 factor = lbl_80560234;
 labelp = labels;
 scale = lbl_80560238;
@@ -566,7 +566,7 @@ addr = (int)lbl_802FC058;
 ((void (*)(void *, void *, const char *, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32))fn_80147940)(lbl_8055D414, &out, (char *)(addr + 0xA4), 1, alpha, temp_r8, temp_f1_2, temp_f2, temp_f3, temp_f4, temp_f5, selectedVal, temp_f7);
 }
 }
-fn_80147230(&item, lbl_80558A70, (const char *)fn_80131234(*labelp));
+fn_80147230(&item, lbl_80558A70, (const char *)getLocalizedText(*labelp));
 ++i; ++labelp;
 } while (i < 2);
 ((Dummy *)lbl_8055D414)->get3((const char *)base + 0xB0);
@@ -599,7 +599,7 @@ compare:
 
 extern void fn_80148070(void *, s32, s32);
 extern void fn_80148134(f32 *, f32 *, s32, f32, f32);
-extern s32 fn_80131234(s32);
+extern s32 getLocalizedText(s32);
 extern void fn_801476C4(void);
 extern void fn_800103B8(s32, s32, f32, f32, f32, f32, const char *, ...);
 extern void fn_80011A2C(void);
@@ -617,10 +617,18 @@ struct ConfigService {
     virtual void *open(const char *);
     virtual void *find(const char *);
 };
+#pragma opt_strength_reduction off
 extern "C" void fn_8000CD24(void) {
+    struct ConfigService {
+        virtual void slot0();
+        virtual void *lookup(const char *);
+        virtual void slot2();
+        virtual void *open(const char *);
+        virtual void *find(const char *);
+    };
+    void *object;
     ConfigService *service;
     u8 *base = lbl_802FC058;
-    void *object;
     void *temp;
     f32 out0;
     f32 out1;
@@ -639,17 +647,17 @@ extern "C" void fn_8000CD24(void) {
     if (temp == 0) return;
     names[0] = lbl_80560240;
     names[1] = lbl_80560244;
-    fn_80148134(&out0, &out1, *(volatile s32 *)((u8 *)temp + 0xC), *(f32 *)((u8 *)temp + 4), *(f32 *)((u8 *)temp + 8));
+    fn_80148134(&out0, &out1, *(s32 *)((u8 *)temp + 0xC), *(f32 *)((u8 *)temp + 4), *(f32 *)((u8 *)temp + 8));
+    s32 name = getLocalizedText(names[lbl_8055D420]);
+    f32 t10 = *(f32 *)((u8 *)temp + 0x10);
     ((void (*)(s32, s32, f32, f32, f32, f32, const char *, ...))fn_800103B8)(
         *(s32 *)((u8 *)temp + 0x18),
         *(s32 *)((u8 *)temp + 0x14),
-        *(f32 *)((u8 *)temp + 0x10),
+        t10,
         out0,
         out1,
         *(f32 *)((u8 *)object + 0x10) - lbl_80560248,
         lbl_80558A70,
-        fn_80131234(names[lbl_8055D420]));
+        name);
     fn_80011A2C();
 }
-#pragma scheduling on
-#pragma cplusplus off

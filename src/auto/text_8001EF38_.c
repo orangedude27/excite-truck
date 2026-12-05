@@ -11,7 +11,7 @@ extern char lbl_802FE060[];
 
 /* One of the 8 lifetime counters (lbl_802FDF30): the short key a caller
  * looks it up by ("score", "win", ...), its "Achievements:<KEY>" archive
- * key, the id resolved by fn_80131234 and the value list fn_8001EFF0 builds. */
+ * key, the id resolved by getLocalizedText and the value list fn_8001EFF0 builds. */
 typedef struct SrcCoef {
     s32 unk0;
     s32 unk4;
@@ -84,7 +84,7 @@ extern char lbl_802FDE68[];
 extern char lbl_802FE0D4[], lbl_802FE0E0[], lbl_802FE0EC[], lbl_802FE0FC[];
 extern char lbl_80558D5C[8], lbl_80558D64[8], lbl_80558D6C[8];
 #pragma use_lmw_stmw off
-extern s32 fn_80131234(s32);
+extern s32 getLocalizedText(s32);
 extern s32 fn_80131810(void*);
 extern void* operatorNew(int, void*);
 extern void* operatorNewArray(int, void*);
@@ -258,7 +258,7 @@ void fn_8001EFF0(void) {
     l.base = lbl_802FDE68;
     l.p = (SrcCoef*)(l.base + 0xC8);
     do {
-        l.p->unk8 = fn_80131234(l.p->unk4);
+        l.p->unk8 = getLocalizedText(l.p->unk4);
         l.n++;
         l.p++;
     } while (l.n < 8);
