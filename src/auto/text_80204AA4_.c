@@ -77,7 +77,7 @@ int fn_80204BB4(const char *name) {
 /* Build the 0x14-byte "difficulty" info block for the current scene (scene type,
  * property group, current difficulty value, stage value and contest name) and
  * publish it through sDifficultyInfo. */
-extern "C" void fn_80204BB8(void)
+extern "C" void buildDifficultyInfo(void)
 {
     #define DIFFICULTY_READY  lbl_8055ED58   /* info block is valid */
     #define DIFFICULTY_INFO   sDifficultyInfo   /* published info block */
@@ -175,7 +175,7 @@ extern "C" void Abend_Panic(const char *, ...);
 #pragma push
 #pragma scheduling invalid_target
 /* Read one difficulty setting of the current scene as a number.  The setting is
- * looked up in the difficulty info block fn_80204BB8 published in sDifficultyInfo:
+ * looked up in the difficulty info block buildDifficultyInfo published in sDifficultyInfo:
  * first as "<contest>_<name>" in the stage's difficulty set, then in the
  * scene's, and if neither has it as the plain "<name>" in both.  A setting none
  * of them has is reported with the 'Difficulty: "%s" was not found' message and
@@ -189,7 +189,7 @@ extern "C" void Abend_Panic(const char *, ...);
         virtual void unused2();
         virtual int get(void *);
     };
-    /* The 0x14-byte block fn_80204BB8 publishes in sDifficultyInfo. */
+    /* The 0x14-byte block buildDifficultyInfo publishes in sDifficultyInfo. */
     struct DifficultyInfo {
         int sceneType;           /* +0x00 */
         void *propertyGroup;     /* +0x04 the "difficulty.val" group */
@@ -230,7 +230,7 @@ extern "C" void Abend_Panic(const char *, ...);
 }
 #pragma pop
 /* Read one difficulty setting of the current scene as its value string.  The
- * setting is looked up in the difficulty info block fn_80204BB8 published in
+ * setting is looked up in the difficulty info block buildDifficultyInfo published in
  * sDifficultyInfo: first as "<contest>_<name>" in the stage's difficulty set, then
  * in the scene's, and if neither has it as the plain "<name>" in both.  A
  * setting none of them has is reported with the 'Difficulty: "%s" was not
@@ -247,7 +247,7 @@ extern "C" void Abend_Panic(const char *, ...);
         virtual void unused2();
         virtual int get(void *);
     };
-    /* The 0x14-byte block fn_80204BB8 publishes in sDifficultyInfo. */
+    /* The 0x14-byte block buildDifficultyInfo publishes in sDifficultyInfo. */
     struct DifficultyInfo {
         int sceneType;           /* +0x00 */
         void *propertyGroup;     /* +0x04 the "difficulty.val" group */
@@ -290,7 +290,7 @@ __declspec(section ".sdata") extern const char lbl_8055B4B4[];
 __declspec(section ".sdata") extern const char lbl_8055B4B8[];
 #pragma cplusplus on
 /* Is the current scene's difficulty setting `name` switched on?  The setting is
- * looked up in the difficulty info block fn_80204BB8 published in sDifficultyInfo:
+ * looked up in the difficulty info block buildDifficultyInfo published in sDifficultyInfo:
  * first as "<contest>_<name>" in the stage's difficulty set, then in the scene's,
  * and if neither has it as the plain "<name>" in both.  A setting none of them
  * has is reported with the 'Difficulty: "%s" was not found' message and reads as
@@ -308,7 +308,7 @@ __declspec(section ".sdata") extern const char lbl_8055B4B8[];
         virtual void unused2();
         virtual int get(const char *);
     };
-    /* The 0x14-byte block fn_80204BB8 builds for the scene that is starting. */
+    /* The 0x14-byte block buildDifficultyInfo builds for the scene that is starting. */
     struct DifficultyInfo {
         int sceneType;             /* +0x00 */
         void *propertyGroup;       /* +0x04 the "difficulty.val" group */
