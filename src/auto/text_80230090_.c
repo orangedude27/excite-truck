@@ -354,8 +354,9 @@ void drawSolidRect(u32 color, f32 left, f32 top, f32 right, f32 bottom, f32 dept
         u8 pad[4];
         f32 vertex[4][6]; // x, y, z, packed colour, s, t
     } __attribute__((aligned(16))) quad;
-    fn_802C8B98(-1, (s32)getCurrentUIContext());
+    fn_802C8B98(-1, (s32)getCurrentUIContext()); /* begin a mode-2 draw in the overlay's display list */
     packedColor = applyGlobalBrightness(color);
+    /* the corners in index order: top-left, top-right, bottom-left, bottom-right */
     fillVertex(quad.vertex[0], packedColor, left, top, depth, QUAD_TEX_EMPTY, QUAD_TEX_EMPTY);
     fillVertex(quad.vertex[1], packedColor, right, top, depth, QUAD_TEX_EMPTY, QUAD_TEX_EMPTY);
     fillVertex(quad.vertex[2], packedColor, left, bottom, depth, QUAD_TEX_EMPTY, QUAD_TEX_EMPTY);
@@ -370,7 +371,7 @@ void drawSolidRect(u32 color, f32 left, f32 top, f32 right, f32 bottom, f32 dept
         quad.indices[5] = *indexList++;
     }
     DrawList_SubmitTriangles(quad.vertex, 4, quad.indices, 6);
-    DrawList_RestoreNormalMode();
+    DrawList_RestoreNormalMode(); /* hand the draw lists back to the game's normal GX state */
 }
 #pragma scheduling on
 #pragma ppc_psq_save reset
