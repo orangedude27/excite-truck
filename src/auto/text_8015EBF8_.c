@@ -359,7 +359,7 @@ extern f32 lbl_805617D4, lbl_805617D8, lbl_805617DC, lbl_805617E0;
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 #pragma processor 750
-void fn_8015F1E4(void *out, void * __restrict candidate)
+void fillTubeParamEntry(void *out, void * __restrict candidate)
 {
   /* Fills a 0x10-byte parameter entry: a speed-derived angle at +0xC, a velocity-extrapolated
    * X/Z position at +4/+8, and a value type of 0 at +2. */
@@ -399,11 +399,11 @@ void fn_8015F1E4(void *out, void * __restrict candidate)
   *((f32 *) (((char *) out) + 8)) = predicted[4];
   *((u16 *) (((char *) out) + 2)) = 0;
 }
-void fn_8015F1E4();
+void fillTubeParamEntry();
 extern f64 fn_8002F234(f32, f32, f32);
 void fn_8015EC50(unsigned short *, void *);
 int fn_8015ECC0(void *);
-void fn_8015F1E4(void *, void *);
+void fillTubeParamEntry(void *, void *);
 #pragma scheduling invalid_target
 /* Collects valid tube-related entries from a list of node groups into the global entry buffer. */
 void fn_8015F320(void **nodeGroups, int groupCount, void *context) {
@@ -428,7 +428,7 @@ void fn_8015F320(void **nodeGroups, int groupCount, void *context) {
                     entryArray = (void *)entryRecord[0];
                     entryIndex = entryRecord[1]++;
                     node = (char *)entryArray + entryIndex * 0x10;
-                    fn_8015F1E4(node, candidate);
+                    fillTubeParamEntry(node, candidate);
                     fn_8015EC50((unsigned short *)node, processContext);
                 }
             }
