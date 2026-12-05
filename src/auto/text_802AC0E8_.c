@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *lbl_8055F93C;
+extern void *sAnimViewerCount;
 extern int lbl_8055F940;
 extern int lbl_8055F944;
 extern int lbl_8055F948;
@@ -162,7 +162,7 @@ float fn_802AC454(void *segment, void *root, float *baseTime) {
 
 /* Initialize the animation state globals (count/index/timestamps and playback flag). */
 void fn_802AC458(void) {
-    lbl_8055F93C = 0;
+    sAnimViewerCount = 0;
     lbl_8055F944 = KERNEL_GetTimeMs();
     lbl_8055F948 = 0;
     lbl_8055F940 = 0;
@@ -171,7 +171,7 @@ void fn_802AC458(void) {
 
 void fn_802AC49C(void) {
     /* Reset the loaded-animation count to zero, emptying the animation table. */
-#define sAnimCount lbl_8055F93C
+#define sAnimCount sAnimViewerCount
     sAnimCount = 0;
 #undef sAnimCount
 }
@@ -231,7 +231,7 @@ int fn_802AC4A8(const char *name, int table)
     extern double cos(double);
     extern void fn_802AD308(void);
     extern void *lbl_804BD7C0[];
-    extern void *lbl_8055F93C;
+    extern void *sAnimViewerCount;
     extern char lbl_80349E38[];
     extern float lbl_80558DC4[];
     extern int lbl_8055CD1C;
@@ -548,8 +548,8 @@ copied:
     }
     fn_802AC2B4(root, (int)(str + 0x13C), &anim->length);
     releaseValueFile(set);
-    lbl_804BD7C0[(int)lbl_8055F93C] = anim;
-    lbl_8055F93C = (char *)lbl_8055F93C + 1;
+    lbl_804BD7C0[(int)sAnimViewerCount] = anim;
+    sAnimViewerCount = (char *)sAnimViewerCount + 1;
     return (int)anim;
 }
 #pragma pop
@@ -595,7 +595,7 @@ void fn_802AD30C(void *arg0) {
     refCount = *(int *)((char *)arg0 + 0x18) - 1;
     *(int *)((char *)arg0 + 0x18) = refCount;
     if (refCount <= 0) {
-        lbl_8055F93C = (char *)lbl_8055F93C - 1;
+        sAnimViewerCount = (char *)sAnimViewerCount - 1;
         for (i = 0; i < *(int *)((char *)arg0 + 0x1C); i++) {
             if ((*(struct Record **)((char *)arg0 + 0x20))[i].type == 1) {
                 fn_802328D4((*(struct Record **)((char *)arg0 + 0x20))[i].ptr);
@@ -930,11 +930,11 @@ void fn_802ADBB4(void) {
     elapsedSeconds = (float)(currentTime - lbl_8055F944) * 0.001f;
     fn_8023895C();
     fn_80238B44(0, 0, 0x12C, 0x32, 0xC0000000);
-    isValidIndex = (lbl_8055F940 >= 0 && lbl_8055F940 < (int)lbl_8055F93C);
+    isValidIndex = (lbl_8055F940 >= 0 && lbl_8055F940 < (int)sAnimViewerCount);
     fn_80238A80(10, 10, 0xC0FFFFFF, lbl_80349F84, lbl_8055F940, isValidIndex ? lbl_804BD7C0[lbl_8055F940] : &lbl_8055CD1C);
     fn_80238A80(10, 30, 0xC0FFFFFF, lbl_80349F98, elapsedSeconds);
     fn_802389E4();
-    if (lbl_8055F940 >= 0 && lbl_8055F940 < (int)lbl_8055F93C) {
+    if (lbl_8055F940 >= 0 && lbl_8055F940 < (int)sAnimViewerCount) {
         fn_802AD4C4(lbl_804BD7C0[lbl_8055F940], 0, elapsedSeconds);
     }
 }
@@ -954,7 +954,7 @@ int fn_802ADCF8(int key) {
         lbl_8055F940 = nextIndex < -1 ? -1 : nextIndex;
         return 1;
     case 0x5D: /* move down */
-        maxIndexMinus1 = (int)lbl_8055F93C - 1;
+        maxIndexMinus1 = (int)sAnimViewerCount - 1;
         newIndex = lbl_8055F940 + 1;
         if (maxIndexMinus1 < newIndex) {
             newIndex = maxIndexMinus1;
