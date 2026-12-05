@@ -413,7 +413,7 @@ extern s64 OSGetTime(void);
 extern s32 lbl_8055DEC0;
 extern u32 lbl_8055DEC4;
 #pragma dont_inline on
-s32 fn_80116D30(void) {
+s32 binkGetTimeMs(void) {
     u64 time = (u64)OSGetTime();
     u32 saved_low;
     u32 saved_high;
@@ -608,11 +608,11 @@ u32 fn_80116F8C(void *arg0)
 }
 
 #pragma pop
-extern s32 fn_80116D30(void);
+extern s32 binkGetTimeMs(void);
 /* Initialize decode timing for the current block if it has not been started yet. */
 void fn_80117330(void *arg0) {
     if (*(s32 *)((u8 *)arg0 + 0x268) == 0) {
-        s32 startTick = fn_80116D30();
+        s32 startTick = binkGetTimeMs();
         s32 blockCount = *(s32 *)((u8 *)arg0 + 0x258);
         *(s32 *)((u8 *)arg0 + 0x268) = startTick;
         *(s32 *)((u8 *)arg0 + 0x26C) = blockCount - 1;
@@ -641,7 +641,7 @@ void fn_80117380(void *arg0, s32 arg1) {
     *(s32 *)((u8 *)arg0 + 0x10) = *(s32 *)((u8 *)arg0 + 0xC);
 
     if (index == 0) {
-        now = fn_80116D30();
+        now = binkGetTimeMs();
         if (*(s32 *)((u8 *)arg0 + 0x2D8) == 0) *(s32 *)((u8 *)arg0 + 0x2D8) = now;
         if ((u32)(now - *(u32 *)((u8 *)arg0 + 0x2D8)) > 0x493E0U) {
             *(s32 *)((u8 *)arg0 + 0x2D8) = now;
@@ -840,7 +840,7 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
         lbl_80559944 = 1;
         *(volatile u32 *)&lbl_8041D608 = 0;
         memset(local.state, 0, 0x388);
-        *(s32 *)(local.state + 0x2A0) = fn_80116D30();
+        *(s32 *)(local.state + 0x2A0) = binkGetTimeMs();
     }
     lbl_8041D508[0] = 0;
     if (arg1 & 0x04000000) {
@@ -1144,7 +1144,7 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
         *(s32 *)((u8 *)allocated + 0x28C) = 1;
         fn_80117380(allocated, 1);
         *(s32 *)((u8 *)allocated + 0x2A0) =
-            fn_80116D30() - *(s32 *)((u8 *)allocated + 0x2A0);
+            binkGetTimeMs() - *(s32 *)((u8 *)allocated + 0x2A0);
         *(u32 *)(*(u32 **)((u8 *)allocated + 0x2F0) + 0x6C / 4) = 0x10000;
         *(u32 *)((u8 *)allocated + 0x2E8) = 0;
         if (*(s32 *)((u8 *)allocated + 0xD0) != 0 && lbl_80559944 != 0) {
@@ -1274,7 +1274,7 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
 }
 
 extern signed long BinkMgr_SetStreamsPlaying(void*, signed long);
-extern signed long fn_80116D30(void);
+extern signed long binkGetTimeMs(void);
 extern unsigned long fn_80116BD4(signed long, signed long, signed long);
 extern void fn_80117330(void*);
 extern void fn_8011B94C(void*, signed long*, signed long*, signed long, signed long*, signed long, unsigned long*, unsigned long, float, signed long);
@@ -1319,7 +1319,7 @@ signed long fn_801186B8(void* arg0) {
     *(signed long*)(m + 0x2F8) = 0;
     *(signed long*)(m + 0x11C) = 1;
     {
-        curTick = fn_80116D30();
+        curTick = binkGetTimeMs();
         n = *(signed long*)(m + 0x2B0);
         *(signed long*)(m + 0x260) = curTick;
         tmp = n - 1;
@@ -1410,7 +1410,7 @@ signed long fn_801186B8(void* arg0) {
         }
         {
             signed long t;
-            t = fn_80116D30();
+            t = binkGetTimeMs();
             if (*(signed long*)(m + 0x28C) != 0 && *(signed long*)(m + 0xB8) != 0) {
                 if (*(signed long*)(m + 0x2F4) == 0) memset((void*)(*(signed long*)(m + 0xBC)), 0, *(unsigned long*)(m + 0xC4));
                 if (*(signed long*)(m + 0xE8) == 0 && *(signed long*)(m + 0x114) == 0) {
@@ -1430,7 +1430,7 @@ signed long fn_801186B8(void* arg0) {
             {
                 signed long t2;
                 signed long c;
-                t2 = fn_80116D30();
+                t2 = binkGetTimeMs();
                 c = *(signed long*)(m + 0xC);
                 *(signed long*)(m + 0x264) = t2;
                 *(signed long*)(m + 0x298) = *(signed long*)(m + 0x298) + (t - *(signed long*)(m + 0x260));
@@ -1534,7 +1534,7 @@ extern s32 BinkMgr_SetStreamsPlaying(void*, s32);
         *inCallback = 1;
         if (*(s32*)((u8*)bink + 0x2E8) != 0)
             BinkMgr_RefillStreams(bink);              /* refill every stream's output buffer */
-        binkAddPlayTime(bink, fn_80116D30());   /* fold this frame's time into the total */
+        binkAddPlayTime(bink, binkGetTimeMs());   /* fold this frame's time into the total */
         bufferedFrames = *(u32*)((u8*)bink + 0x0C);
         fn_80117380(bink, (bufferedFrames < *(u32*)((u8*)bink + 0x08)) ? (s32)(bufferedFrames + 1) : 1);
         *inCallback = 0;
@@ -1712,7 +1712,7 @@ s32 binkChangePause(void *bink, s32 paused) {
         return 0;
     }
 
-    now = fn_80116D30();
+    now = binkGetTimeMs();
     binkAddPlayTime(bink, now);
     binkTrackFrameInterval(bink, now);
 
@@ -1748,7 +1748,7 @@ s32 binkChangePause(void *bink, s32 paused) {
     }
 
     if (resuming != 0) {
-        tick = fn_80116D30();
+        tick = binkGetTimeMs();
         s->timeBase = tick - s->savedElapsed;
     }
 
@@ -1993,7 +1993,7 @@ void fn_80119558(void *voices) {
     *(s32 *)((u8 *)voices + 0x34) = 1;
     fn_80119498(voices);
     *(s32 *)((u8 *)voices + 0x48) = fn_801194E4(voices);
-    *(s32 *)((u8 *)voices + 0x50) = fn_80116D30();
+    *(s32 *)((u8 *)voices + 0x50) = binkGetTimeMs();
 }
 
 void fn_801195A0(void *voices) {
@@ -2165,10 +2165,10 @@ typedef struct StreamPlayer {
         return 0;
     }
     readPos = player->readPos;
-    if ((u32)(fn_80116D30() - player->readPosTime) > 0xC) {
+    if ((u32)(binkGetTimeMs() - player->readPosTime) > 0xC) {
     resample:
         readPos = fn_801194E4(&player->voices);
-        now = fn_80116D30();
+        now = binkGetTimeMs();
         sinceSample = now - player->readPosTime;
         player->readPos = readPos;
         if ((u32)sinceSample < (u32)player->resyncInterval) {
@@ -2726,12 +2726,12 @@ void dvdStreamPaceRead(void *arg0, s32 arg1, s32 arg2) {
     volatile s32 *waitTicks = (volatile s32 *)((u8 *)arg0 + 0xC0);
 
     scaledTicks = fn_80116BD4(arg1, 0x3E8, *(s32 *)((u8 *)arg0 + 0xBC));
-    now = fn_80116D30();
+    now = binkGetTimeMs();
     lastTime = now;
     *waitTicks = *waitTicks + (scaledTicks - (now - arg2));
     while (*waitTicks > 0) {
         do {
-            now2 = fn_80116D30();
+            now2 = binkGetTimeMs();
             temp_r0 = *waitTicks;
             elapsed = now2 - lastTime;
         } while (elapsed < temp_r0);
@@ -2782,7 +2782,7 @@ void dvdStreamPaceRead(void *arg0, s32 arg1, s32 arg2) {
             stream->peakFill = stream->fill;
         if (stream->rate != 0)
             dvdStreamPaceRead(stream, size, stream->readStart);
-        elapsed = fn_80116D30() - stream->readStart;
+        elapsed = binkGetTimeMs() - stream->readStart;
         stream->readStart = elapsed;
         stream->readTime += elapsed;
         if (stream->timeModeUsed != 0 || stream->timeMode != 0)
@@ -2829,7 +2829,7 @@ done:
 read_valid:
     if (*(u32*)((u8*)arg0 + 0xA0) >= 0x8000 && bytesRemaining != 0) {
         *(s32*)((u8*)arg0 + 0xC8) = *(s32*)((u8*)arg0 + 0x2C);
-        *(s32*)((u8*)arg0 + 0xCC) = fn_80116D30();
+        *(s32*)((u8*)arg0 + 0xCC) = binkGetTimeMs();
         *(s32*)((u8*)arg0 + 0x24) = 1;
         if ((u32)bytesRemaining > 0x8000)
             bytesRemaining = 0x8000;
@@ -2915,7 +2915,7 @@ u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
     u32 first;
     if (stream->error != 0)
         return 0;
-    t0 = fn_80116D30();
+    t0 = binkGetTimeMs();
     if ((s32)seek != -1 && stream->consumerOffset != (u32)seek) {
         if ((u32)seek > stream->consumerOffset && (u32)seek <= (u32)stream->readOffset) {
             BOOL en = OSDisableInterrupts();
@@ -2952,7 +2952,7 @@ u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
         }
     }
     if (stream->bufferStart == 0) {
-        work = fn_80116D30();
+        work = binkGetTimeMs();
         total = fn_8011A240(&stream->fileInfo, (u32)stream->readOffset, (s32)arg3, arg4);
         if (total < arg4) {
             stream->error = 1;
@@ -2974,7 +2974,7 @@ u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
                 fn_8011A45C(arg0, total, work);
         }
         {
-            u32 now = fn_80116D30();
+            u32 now = binkGetTimeMs();
             volatile DvdStream *timing = stream;
             timing->readTime += now - work;
             timing->totalTime += now - t0;
@@ -3016,7 +3016,7 @@ u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
                 }
             }
         }
-        stream->totalTime += fn_80116D30() - t0;
+        stream->totalTime += binkGetTimeMs() - t0;
     }
     {
         u32 rem = (u32)stream->endOffset - *rd;
