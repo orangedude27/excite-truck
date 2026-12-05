@@ -8063,7 +8063,7 @@ extern "C" void *fn_8022EE9C(void);
 /* Set up a "RotImage" UI element: resolve its named image, grab a draw region,
  * compute centering offsets from its size, and position the region from the
  * current f28() value using a half scale. */
-extern "C" void *fn_802269A8(void *obj, void *param) {
+extern "C" void *constructRotImage(void *obj, void *param) {
     #define ROT_VTABLE   lbl_8033E0BC
     #define ROT_ERR_MSG  lbl_8033DAF8   /* "RotImage: couldn't find image %s!" */
     #define ROT_SCALE    floatHalf   /* 0.5f */

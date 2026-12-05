@@ -784,7 +784,7 @@ extern "C" char lbl_8033D480[];
 extern void *fn_802241C8(void *, void *);
 extern void *fn_80224B54(s32, void *);
 extern void *constructScrollList(s32, void *);
-extern void *fn_802269A8(void *, void *);
+extern void *constructRotImage(void *, void *);
 extern void *fn_80226CBC(void *, void *);
 extern void *ColorBackgroundCtor(void *, void *);
 extern void *fn_80227E84(void *, s32, void *, s32);
@@ -1424,7 +1424,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     }
     case 45: {
         void *node = operatorNew(0x260, strings + 0x53C);
-        if (node != 0) node = (void *)fn_802269A8(node, arg1);
+        if (node != 0) node = (void *)constructRotImage(node, arg1);
         results[0] = node; count = 1; break;
     }
     case 46: {
