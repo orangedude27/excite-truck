@@ -545,7 +545,7 @@ struct SpuSample {
  * channel's voice object back to the allocator, frees the channel, sample and
  * slot pools, resets the debugger event state and the mix buffer size, and
  * frees the mix buffer itself. */
-void fn_802E56F0(void) {
+void Spu_Shutdown(void) {
     extern void OSCancelAlarm(void *);
     extern void fn_802E6B34(void);
     extern void TRKGetFreeBuffer(void *);
@@ -1359,7 +1359,7 @@ int fn_802E6AD0(int resetRequest) {
 #undef registerResetCallback
 }
 #pragma scheduling on
-/* No-op sound-system teardown hook: called from the SPU shutdown (fn_802E56F0)
+/* No-op sound-system teardown hook: called from the SPU shutdown (Spu_Shutdown)
  * and VoiceSoundMixer::End (fn_8020A8E8); this build leaves it empty. */
 void fn_802E6B34(void) {
 }
