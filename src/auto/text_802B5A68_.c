@@ -2236,6 +2236,8 @@ extern char gDebugAltDrawPath;
 #pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" s32 handleDebugViewerInput(s32 inputId) {
+    /* Handler: the debug panel root object (gDebugHandler) with the panel
+     * actions this input dispatcher calls on it. */
     struct Handler {
         virtual void method0();
         virtual void method2();
@@ -2247,20 +2249,22 @@ extern "C" s32 handleDebugViewerInput(s32 inputId) {
         virtual void method7();
         virtual void method8();
     };
-
-    /* Handles UI/menu input events while a handler is active: processes navigation/selection
-       cases (0x125/0x127), dispatches virtual actions for 0x5/0x73, triggers mode changes, toggles
-       flags for 0x6e/0x77, and returns 1 when handled or 0 for unrecognized input. */
+#define inputState gDebugInputState /* shared debug-UI input state: +4/+8 cursor x/y, +0xC flags, +0x14/+0x34 text buffers */
+#define modelFlag  gDrawModelFlag   /* toggle for drawing the model overlay */
+    /* One input event for the "tedash.val" debug viewer while its panel is up:
+     * left/right steps the selected object (and restarts the input state), 0x5 and
+     * 0x73 run the panel's actions, 0x65 redraws the brush preview, 0x6e and 0x77
+     * flip display options.  Returns 1 when the event was consumed, 0 otherwise. */
     if (gDebugHandler) {
         switch (inputId) {
         case 0x125:
         case 0x127:
             if (gDebugViewMode == 0)
                 selectNextDebugObject(inputId == 0x125U ? -1 : 1);
-            *(s32 *)&gDebugInputState = 8;
-            *(u8 *)((u8 *)&gDebugInputState + 0x34) = 0;
+            *(s32 *)&inputState = 8;
+            *(u8 *)((u8 *)&inputState + 0x34) = 0;
             *(s32 *)&gDebugEntryIndex = -1;
-            *(u8 *)((u8 *)&gDebugInputState + 0x14) = 0;
+            *(u8 *)((u8 *)&inputState + 0x14) = 0;
             break;
         case 0x5:
             ((Handler *)(void *)gDebugHandler)->method6();
@@ -2277,7 +2281,7 @@ extern "C" s32 handleDebugViewerInput(s32 inputId) {
             gDebugAltDrawPath = ((u8)gDebugAltDrawPath == 0);
             break;
         case 0x77:
-            gDrawModelFlag = ((u8)gDrawModelFlag == 0);
+            modelFlag = ((u8)modelFlag == 0);
             break;
         default:
             return 0;
@@ -2285,6 +2289,8 @@ extern "C" s32 handleDebugViewerInput(s32 inputId) {
         return 1;
     }
     return 0;
+#undef inputState
+#undef modelFlag
 }
 #pragma cplusplus reset
 #pragma pop
