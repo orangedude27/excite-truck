@@ -2565,7 +2565,7 @@ extern "C" void fn_8019EECC(void* source, Vec* vec) {
  * (the float matrix at +0xC: m[0..8] are the 3x3 axes, m[9..11] the translation),
  * writing the result to the output Vec (+0x34).  The two branches compute the same
  * transform with different load/multiply scheduling for the in-place case. */
-extern "C" void fn_8019EF00(void* object) {
+extern "C" void transformInputToWorld(void* object) {
     struct Object {
         char pad0[0xC];
         f32* matrix;
@@ -2784,7 +2784,7 @@ extern "C" s32 fn_8019F3D4(s32 ptr, s32 count) {
 extern "C" void fn_8019F414(void *arg0) {
 #pragma opt_common_subs off
     extern f32 lbl_8056237C;
-    extern void fn_8019EF00(void*);
+    extern void transformInputToWorld(void*);
     extern void fn_8019EECC(void*, void*);
     u32 sp[3];
     register void *temp_r4;
@@ -2809,7 +2809,7 @@ extern "C" void fn_8019F414(void *arg0) {
     *(f32*)((u8*)arg0 + 0x30) = z;
     *(f32*)((u8*)arg0 + 0x2C) = y;
     if (temp_r4) fn_8019EECC(temp_r4, (u8*)arg0 + 0x28);
-    fn_8019EF00(arg0);
+    transformInputToWorld(arg0);
 }
 #pragma scheduling reset
 extern "C" void fn_8019F4D4(void *arg0, void *arg1) {
@@ -5935,7 +5935,7 @@ extern "C" s32 fn_8019EA7C(void*, void*);
 extern f32 lbl_8056237C;
 extern f32 lbl_80562300;
 extern void fn_8019EECC(void*, void*);
-extern void fn_8019EF00(void*);
+extern void transformInputToWorld(void*);
 extern void fn_801E3FC8(void*, s32, f32);
 void fn_801A49FC(s32 solid) {
     /* If the solid/instance has a notify interface at +0x48, dispatch it to every listener in the first dispatch list (fn_801D06C4). */
