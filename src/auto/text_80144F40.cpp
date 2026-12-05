@@ -2833,7 +2833,7 @@ extern "C" void deleteThreads__6SystemFv(void *system) {
    lists — 0xC-byte art records resolved through the handler and forwarded to fn_80148070,
    12-byte records via fn_8014784C, and 8-byte text records via fn_801473F8 with the "%s"
    format — updating each element in turn. The second parameter is required but ignored. */
-extern "C" void fn_80148FA4(void *uiScreen, void *unused) {
+extern "C" void refreshUiScreenElements(void *uiScreen, void *unused) {
     struct Handler {
         virtual void v0();
         virtual void v1();
