@@ -557,7 +557,7 @@ extern "C" void* fn_80298868(void* slotPool) {
     return 0;
 }
 
-extern "C" void fn_8029B6E4(void *);
+extern "C" void drawNoteSprites(void *);
 extern "C" void fn_8029B824(void *);
 extern "C" float fn_802C9A4C(float);
 extern float lbl_80564618;
@@ -1987,7 +1987,7 @@ extern "C" int fn_8029AF24(int managerPtr) {
         float converted = ((float (*)(float))fn_802C9A4C)(ratio);
         fn_802C8BD0(*(int *)((char *)manager + 0x1E8));
         if (beginDrawListPass(totalCount * 4)) {
-            fn_8029B6E4(manager);
+            drawNoteSprites(manager);
             DrawList_endMeshPass();
         }
         DrawList_RestoreNormalMode();
@@ -2203,7 +2203,7 @@ extern "C" void fn_8029B43C(void *arg0, void *entry, unsigned char arg2, float f
 }
 #pragma pop
 /* One 0x38-byte drawing slot per track of the note renderer: the object the
- * fn_8029B6E4 / fn_8029B824 / fn_8029BA0C family walks starts with an array
+ * drawNoteSprites / fn_8029B824 / fn_8029BA0C family walks starts with an array
  * of these, getTrackCount() of them, one per track. */
 struct NoteSlot {
     Vec3f xAxis;          /* 0x00 transform, the note's with the track's applied */
@@ -2260,7 +2260,7 @@ extern "C" void fn_8029B274(void *arg0, float *arg1, unsigned char arg2, void *a
  * transform applied), place the sprite above the note by the slot's scale and
  * hand it to fn_8029B274, which emits the camera-facing quad into the draw
  * list. */
-extern "C" void fn_8029B6E4(void *arg0) {
+extern "C" void drawNoteSprites(void *arg0) {
     float center[3];
     int trackMatrix;
     struct NoteSlot *entry;
