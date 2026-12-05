@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *activeGradeHandler;
-extern int lbl_8042FD60[5];
+extern int gradeBounds[5];
 extern int fn_8027DED0(void);
 extern int fn_8001D9B4(int *, int);
 extern int fn_8001DA48(void *, int);
@@ -41,11 +41,11 @@ extern "C" void buildGradeHandler(void *sourceObj) {
     ObjV *obj = (ObjV *)sourceObj;
     for (i = 0; i < 5; i++) {
         head = __AXGetStackHead(i);
-        lbl_8042FD60[i] = obj->meth(head, -1);
+        gradeBounds[i] = obj->meth(head, -1);
     }
 }
 #pragma cplusplus off
-/* Restore the fallback five-entry rank-bound table lbl_8042FD60 to its default
+/* Restore the fallback five-entry rank-bound table gradeBounds to its default
  * thresholds from the constant table lbl_802F9490 (used when no handler is bound). */
 void resetGradeDefaults(void) {
     int default0 = lbl_802F9490[0];
@@ -53,11 +53,11 @@ void resetGradeDefaults(void) {
     int default2 = lbl_802F9490[2];
     int default3 = lbl_802F9490[3];
     int default4 = lbl_802F9490[4];
-    lbl_8042FD60[0] = default0;
-    lbl_8042FD60[1] = default1;
-    lbl_8042FD60[2] = default2;
-    lbl_8042FD60[3] = default3;
-    lbl_8042FD60[4] = default4;
+    gradeBounds[0] = default0;
+    gradeBounds[1] = default1;
+    gradeBounds[2] = default2;
+    gradeBounds[3] = default3;
+    gradeBounds[4] = default4;
 }
 
 #pragma dont_inline on
@@ -70,11 +70,11 @@ void releaseGradeHandler(void) {
         }
         activeGradeHandler = 0;
     }
-    lbl_8042FD60[0] = -1;
-    lbl_8042FD60[1] = -1;
-    lbl_8042FD60[2] = -1;
-    lbl_8042FD60[3] = -1;
-    lbl_8042FD60[4] = -1;
+    gradeBounds[0] = -1;
+    gradeBounds[1] = -1;
+    gradeBounds[2] = -1;
+    gradeBounds[3] = -1;
+    gradeBounds[4] = -1;
 }
 
 extern void **__AXFXGetLfoSinTable_801769CC(void);
@@ -170,7 +170,7 @@ extern "C" void initGradeSchedule(void) {
 int fn_80160998(int index) {
     if (activeGradeHandler != 0)
         return fn_8001DA48(activeGradeHandler, index);
-    return lbl_8042FD60[index];
+    return gradeBounds[index];
 }
 #pragma dont_inline off
 
@@ -180,7 +180,7 @@ int fn_801609C4(int value) {
     int *boundPtr;
     if (activeGradeHandler != 0)
         return fn_8001D9B4((int *)activeGradeHandler, value);
-    boundPtr = lbl_8042FD60;
+    boundPtr = gradeBounds;
     for (index = 0; index < 5; index++) {
         int bound = *boundPtr++;
         if (bound >= 0 && value >= bound)
