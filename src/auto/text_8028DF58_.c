@@ -85,7 +85,7 @@ typedef struct EfEmitter {
 } EfEmitter;
 
 /* Cache of loaded effect tables: up to 40 0x18-byte entries keyed by resource
- * name, with the number of live entries held at +0x600.  fn_8028EE34 looks an
+ * name, with the number of live entries held at +0x600.  findCacheEntryByName looks an
  * entry up, fn_8028EEB4 adds one and fn_8028EF44 releases one; fn_8028EE1C and
  * fn_8028EE28 reset the count to empty the whole cache. */
 typedef struct EfTableCache {
@@ -381,7 +381,7 @@ extern "C" int lbl_804B34B0;
 extern "C" char lbl_80348D04[];
 extern "C" int lbl_8055C8E0;
 extern "C" int lbl_8055C8E8;
-extern "C" int fn_8028EE34(void *, int, int *);
+extern "C" int findCacheEntryByName(void *, int, int *);
 extern "C" int fn_8028E61C(void *);
 extern "C" void *fn_802AE414(const char *);
 extern "C" void fn_8028E654(void *, void *);
@@ -403,7 +403,7 @@ extern "C" int loadParticleEmitter(const char *tableName) {
     TableObject *tableObject;
     volatile int cachedIndex = -1;
     /* Look up a named table entry in the cache, or load and register a new instance if it is not found. */
-    if (fn_8028EE34(lbl_804B36B8, (int)tableName, (int *)&cachedIndex) != 0) {
+    if (findCacheEntryByName(lbl_804B36B8, (int)tableName, (int *)&cachedIndex) != 0) {
         char *entry = (char *)&lbl_804B36B8[0] + cachedIndex * 0x18;
         *(int *)(entry + 0x14) += 1;
         return *(int *)(entry + 0x10);
@@ -654,7 +654,7 @@ void fn_8028EE28(void *table) {
 #pragma use_lmw_stmw off
 #pragma scheduling off
 /* Search a table of 0x18-byte entries for one whose name matches (first 15 bytes) and return its index. */
-int fn_8028EE34(void *table, int name, int *outIndex) {
+int findCacheEntryByName(void *table, int name, int *outIndex) {
     char *entry;
     int index;
     entry = (char *)table;
