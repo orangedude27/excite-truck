@@ -2444,28 +2444,32 @@ extern "C" void drawGateStarArt(void *, int, void *);
  * player's 0x12C-byte record, apply the nine setup helpers, and in sudden-death
  * mode draw its effect when the HUD's scene object has one. */
 extern "C" void drawZoneHudPlayer(void *hud, int playerIndex) {
+    /* One stage of the zone-HUD draw pass, run for each player while gameplay is
+       not active: select this player's 0x12C-byte record out of the HUD's table,
+       run the nine per-record setup helpers, and in sudden-death mode also draw
+       the record's effect when the HUD's scene object has one. */
     extern char lbl_8032CA64[];
     class VObj { public: virtual void d0(); virtual void d1(); virtual int check(const char *); };
     struct Ent { char pad[0x12C]; };
-    void *entity;
-    void *sceneObject;
+    void *playerRecord;
+    void *scene;
     int effect;
-    int entryIndex = GetPlayerCarIndex(playerIndex);
+    int recordIndex = GetPlayerCarIndex(playerIndex);
     Ent *records = *(Ent **)((char *)hud + 0xB8);
-    entity = records + entryIndex;
+    playerRecord = records + recordIndex;
     if (((int (*)(int))isActiveGameplay)(playerIndex) == 0) {
-        fn_8013F0A0(hud, (void *)playerIndex, entity);
-        ((void (*)(void *, void *, void *))fn_8013F434)(hud, (void *)playerIndex, entity);
-        fn_8013F580(hud, (void *)playerIndex, entity);
-        drawGateStarArt(hud, playerIndex, entity);
-        ((void (*)(void *, void *, void *))fn_8013FDB0)(hud, (void *)playerIndex, entity);
-        fn_8013F918(hud, (void *)playerIndex, entity);
-        fn_8014052C(hud, playerIndex, (unsigned char *)entity);
-        updateQueuedStringItem(hud, (void *)playerIndex, entity);
-        fn_80140614(hud, (void *)playerIndex, entity);
+        fn_8013F0A0(hud, (void *)playerIndex, playerRecord);
+        ((void (*)(void *, void *, void *))fn_8013F434)(hud, (void *)playerIndex, playerRecord);
+        fn_8013F580(hud, (void *)playerIndex, playerRecord);
+        drawGateStarArt(hud, playerIndex, playerRecord);
+        ((void (*)(void *, void *, void *))fn_8013FDB0)(hud, (void *)playerIndex, playerRecord);
+        fn_8013F918(hud, (void *)playerIndex, playerRecord);
+        fn_8014052C(hud, playerIndex, (unsigned char *)playerRecord);
+        updateQueuedStringItem(hud, (void *)playerIndex, playerRecord);
+        fn_80140614(hud, (void *)playerIndex, playerRecord);
         if (lbl_8055E1BC != 0) {
-            sceneObject = *(void **)((char *)hud + 0x54);
-            effect = ((VObj *)sceneObject)->check(lbl_8032CA64);
+            scene = *(void **)((char *)hud + 0x54);
+            effect = ((VObj *)scene)->check(lbl_8032CA64);
             if (effect != 0)
                 fn_801476D8((void *)effect, (void *)-1, *(int *)((char *)hud + 0xA0));
         }
