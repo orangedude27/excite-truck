@@ -147,6 +147,8 @@ u32 SoundArchivePlayer::GetRequiredStrmBufferSize(const SoundArchive* arc) {
 }
 
 bool SoundArchivePlayer::SetupMram(const SoundArchive* arc, void* buffer, u32 size) {
+    // Load the sound archive into the MRAM setup buffer: players, group table,
+    // seq/strm/wave sounds and seq tracks, then remember archive and buffer.
     // clang-format off
     NW4HBMAssertPointerNonnull_Line(arc, 313);
     NW4HBMAssertPointerNonnull_Line(buffer, 314);
