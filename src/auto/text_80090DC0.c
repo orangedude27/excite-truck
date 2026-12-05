@@ -1818,7 +1818,7 @@ void fn_80069408(void) {
 
 extern u8 lbl_80393680[];
 extern void fn_80069408(void);
-extern void wudDeleteAllFiberCopy(void);
+extern void deleteAllDevicesFiber(void);
 /* Periodic-alarm handler: switch to the WUD sync-device fiber (fn_80069408)
  * on the shared WUD alarm stack. */
 void fn_80069C14(u32 pAlarm, u32 pContext) {
