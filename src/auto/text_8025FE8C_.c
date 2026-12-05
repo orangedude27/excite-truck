@@ -566,7 +566,6 @@ extern s32 table[];
 #pragma cplusplus on
 extern "C" s32 fn_80260DC4(s32, s32);
 #pragma push
-#pragma scheduling invalid_target
 extern "C" void fn_80260954(s32 arg0) {
     struct Dummy { virtual void destroy(s32); };
           typedef struct {
@@ -579,19 +578,19 @@ extern "C" void fn_80260954(s32 arg0) {
               Obj20 objects[19];
           } Frame;
       
+          s32 *table = lbl_802FA6C0;
+          s32 initialMode;
+          u8 *stringBase = (u8 *)&lbl_80345B40;
           Frame frame;
-        s32 *header;
+          register s32 *header;
           s32 sp8;
           s32 args[5];
-          s32 initialMode;
           s32 currentMode;
           s32 i;
           s32 offset;
-          u8 *stringBase = (u8 *)&lbl_80345B40;
           void *object;
           s32 value;
           s32 result;
-          s32 *table;
           
           
         initialMode = fn_80012810();
@@ -613,19 +612,19 @@ extern "C" void fn_80260954(s32 arg0) {
           Selector_buildWidgetLists(header);
           table = lbl_802FA6C0;
       
-      loop_6:
+      do {
           ((void (*)(void))fn_8026003C)();
           if (lbl_8055F3E8 != 0) {
-              fn_80261AF0(header, header[4] + 1);
+              fn_80261AF0(frame.header, frame.header[4] + 1);
               lbl_8055F3E8 = 0;
-              if (header[4] == 0) {
+              if (frame.header[4] == 0) {
                   lbl_8055F3EB = 0;
                   result = -1;
                   goto loop_end;
               }
           }
       
-          fn_80261AE8(&sp8, header[4]);
+          fn_80261AE8(&sp8, frame.header[4]);
           fn_80261A7C(&frame.objects[0], (s32)fn_80261AA0);
           fn_80261A18(&frame.objects[1], (s32)fn_80261A40);
       
@@ -665,56 +664,43 @@ extern "C" void fn_80260954(s32 arg0) {
           args[4] = table[4];
           args[1] = (s32)&frame.objects[0];
       
-      loop_10:
-         result = runDescriptorUiFlow(args, -0x3E7, -0x3E7, 1);
-         if (result == -1) {
-             goto result_minus_one;
-         }
-         if (result >= 0) {
-             goto result_retry;
-         }
-         if (result >= -2) {
-             goto result_minus_two;
-         }
-         goto result_retry;
-
-     result_retry:
-         Abend_Panic(stringBase + 0x268);
-         goto loop_10;
-
-     result_minus_two:
-         fn_80260DC4((s32)&sp8, -1);
-         result = -2;
-         goto result_done;
-
-     result_minus_one:
-         fn_80260DC4((s32)&sp8, -1);
-         result = -1;
-         goto result_done;
-
-     result_done:
-     loop_end:
-          if (result != -1) {
-              goto loop_6;
+          for (;;) {
+              result = runDescriptorUiFlow(args, -0x3E7, -0x3E7, 1);
+              switch (result) {
+              case -2:
+                  fn_80260DC4((s32)&sp8, -1);
+                  result = -2;
+                  goto result_done;
+              case -1:
+                  fn_80260DC4((s32)&sp8, -1);
+                  result = -1;
+                  goto result_done;
+              default:
+                  Abend_Panic(stringBase + 0x268);
+                  continue;
+              }
           }
+      result_done:;
+      loop_end:;
+      } while (result != -1);
       
           *(void **)&lbl_8055F420 = 0;
-          if (header[5] != 0) {
-              if (header[5] != 0) {
-                  object = (void *)header[5];
+          if (frame.header[5] != 0) {
+              if (frame.header[5] != 0) {
+                  object = (void *)frame.header[5];
                                   ((Dummy *)object)->destroy(1);
               }
-              header[5] = 0;
+              frame.header[5] = 0;
           }
           lbl_8055F3EC = 0;
       
-          for (i = 0, offset = 0; i < header[2]; offset += 4, i++) {
+          for (i = 0, offset = 0; i < frame.header[2]; offset += 4, i++) {
               object = *(void **)((u8 *)(u32)frame.bufA[0] + offset);
               if (object != 0) {
                                   ((Dummy *)object)->destroy(1);
               }
           }
-          for (i = 0, offset = 0; i < header[3]; offset += 4, i++) {
+          for (i = 0, offset = 0; i < frame.header[3]; offset += 4, i++) {
               object = *(void **)((u8 *)(u32)frame.bufB[0] + offset);
               if (object != 0) {
                                   ((Dummy *)object)->destroy(1);
@@ -1672,7 +1658,111 @@ extern float lbl_80563B98;
 extern float lbl_80563B9C;
 extern float lbl_80563BA0;
 #pragma cplusplus on
-extern "C" void fn_802621F0(void *arg0) { struct Dummy { virtual void m0() = 0; virtual char *m1() = 0; virtual void m2() = 0; virtual char *m3() = 0; virtual void m4() = 0; virtual void m5() = 0; virtual void m6() = 0; virtual void m7() = 0; virtual s32 m8() = 0; virtual s32 m9() = 0; virtual s32 m10() = 0; virtual s32 m11() = 0; virtual void m12() = 0; virtual s32 m13() = 0; virtual void m14() = 0; virtual s32 m15() = 0; }; char text2[0x1E]; char text1[0x1E]; u8 alpha; float width; float height; s32 output; float scale; s32 mode; s32 color2; s32 marker; Dummy *obj; char *name; if ((signed char)lbl_8055F3F4 == 0) { s32 initial = *(s32 *)((u8 *)arg0 + 0x10); float initialFloat = (float)initial; lbl_8055F3F4 = 1; lbl_8055F3F0 = -initialFloat * lbl_80563B8C; } screenToCentered(&width, &height, *(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8)); output = -1; mode = 0; marker = -1; color2 = -1; if (*(u8 *)((u8 *)arg0 + 0x1C) != 0) { output = -1; mode = 1; marker = -1; color2 = -1; } else if (*(u8 *)((u8 *)arg0 + 0x1D) != 0) { output = -1; marker = -1; color2 = -1; } drawPictureScaled(*(void **)((u8 *)arg0 + 0x20), mode, color2, width, height, lbl_80563B90, (float)*(s32 *)((u8 *)arg0 + 0xC), (float)*(s32 *)((u8 *)arg0 + 0x10)); if (*(u8 *)((u8 *)arg0 + 0x1C) != 0 && lbl_8055F3EA == 0) { fn_80230F78(&alpha, &scale, (u32 *)&output, 0); { s32 xValue = *(s32 *)((u8 *)arg0 + 0xC); s32 yValue = *(s32 *)((u8 *)arg0 + 0x10); float xFloat = (float)xValue; float yFloat = (float)yValue; float xUnit = lbl_80563B8C * xFloat; float yUnit = lbl_80563B8C * yFloat; float xScaled = scale * xUnit; float yScaled = scale * yUnit; float ratio = lbl_80563B88 + scale; float right = ratio * xFloat; float bottom = ratio * yFloat; u32 packedColor = ((u32)color2 & 0xFF00) | ((u32)alpha << 24) | ((u32)color2 & 0xFFFF); drawPictureScaled(*(void **)((u8 *)arg0 + 0x20), mode, packedColor, width - xScaled, height + yScaled, lbl_80563B90, right, bottom); } } obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18); drawTextLine(obj->m1(), *(s32 *)((u8 *)arg0 + 0x24), output, 0x11, lbl_80563B94 + width, height + lbl_8055F3F0, lbl_80563B98, lbl_80563B90, lbl_80563B88); obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18); if (obj->m9() != -1) { obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18); obj->m9(); name = (char *)__AXGetStackHead(); } else { name = &lbl_8055C428; } drawTextLine(name, *(s32 *)((u8 *)arg0 + 0x24), marker, 0x14, lbl_80563B9C + width, height + lbl_8055F3F0, lbl_80563B98, lbl_80563B90, lbl_80563B88); obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18); fn_801308F4(text1, 0x1E, obj->m13()); obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18); if (obj->m8() <= 0) { fn_801345D8(text2, 0x1E, &lbl_8055C42C, &text1[1]); } else { obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18); fn_801308F4(text2, 0x1E, obj->m8()); fn_801345D8(text2, 0x1E, &lbl_8055C434, text2, &text1[1]); } drawTextLine(text2, *(s32 *)((u8 *)arg0 + 0x24), output, 0x12, lbl_80563BA0 + width, height + lbl_8055F3F0, lbl_80563B98, lbl_80563B90, lbl_80563B88); }
+extern "C" void fn_802621F0(void *arg0) {
+    struct Dummy {
+        virtual void m0() = 0;
+        virtual char *m1() = 0;
+        virtual void m2() = 0;
+        virtual char *m3() = 0;
+        virtual void m4() = 0;
+        virtual void m5() = 0;
+        virtual void m6() = 0;
+        virtual void m7() = 0;
+        virtual s32 m8() = 0;
+        virtual s32 m9() = 0;
+        virtual s32 m10() = 0;
+        virtual s32 m11() = 0;
+        virtual void m12() = 0;
+        virtual s32 m13() = 0;
+        virtual void m14() = 0;
+        virtual s32 m15() = 0;
+    };
+    char text2[0x1E];
+    char text1[0x1E];
+    u8 alpha;
+    float width;
+    float height;
+    s32 output;
+    float scale;
+    s32 mode;
+    s32 color2;
+    s32 marker;
+    Dummy *obj;
+    char *name;
+
+    if ((signed char)lbl_8055F3F4 == 0) {
+        s32 initial = *(s32 *)((u8 *)arg0 + 0x10);
+        float initialFloat = (float)initial;
+        lbl_8055F3F4 = 1;
+        lbl_8055F3F0 = -initialFloat * lbl_80563B8C;
+    }
+
+    screenToCentered(&width, &height, *(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8));
+
+    output = -1;
+    mode = 0;
+    marker = -1;
+    color2 = -1;
+    if (*(u8 *)((u8 *)arg0 + 0x1C) != 0) {
+        output = -1;
+        mode = 1;
+        marker = -1;
+        color2 = -1;
+    } else if (*(u8 *)((u8 *)arg0 + 0x1D) != 0) {
+        output = -1;
+        marker = -1;
+        color2 = -1;
+    }
+
+    drawPictureScaled(*(void **)((u8 *)arg0 + 0x20), mode, color2, width, height, lbl_80563B90, (float)*(s32 *)((u8 *)arg0 + 0xC), (float)*(s32 *)((u8 *)arg0 + 0x10));
+
+    if (*(u8 *)((u8 *)arg0 + 0x1C) != 0 && lbl_8055F3EA == 0) {
+        fn_80230F78(&alpha, &scale, (u32 *)&output, 0);
+        {
+            s32 xValue = *(s32 *)((u8 *)arg0 + 0xC);
+            s32 yValue = *(s32 *)((u8 *)arg0 + 0x10);
+            float xFloat = (float)xValue;
+            float yFloat = (float)yValue;
+            float xUnit = lbl_80563B8C * xFloat;
+            float yUnit = lbl_80563B8C * yFloat;
+            float xScaled = scale * xUnit;
+            float yScaled = scale * yUnit;
+            float ratio = lbl_80563B88 + scale;
+            float right = ratio * xFloat;
+            float bottom = ratio * yFloat;
+            u32 packedColor = ((u32)color2 & 0xFF00) | ((u32)alpha << 24) | ((u32)color2 & 0xFFFF);
+            drawPictureScaled(*(void **)((u8 *)arg0 + 0x20), mode, packedColor, width - xScaled, height + yScaled, lbl_80563B90, right, bottom);
+        }
+    }
+
+    obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18);
+    drawTextLine(obj->m1(), *(s32 *)((u8 *)arg0 + 0x24), output, 0x11, lbl_80563B94 + width, height + lbl_8055F3F0, lbl_80563B98, lbl_80563B90, lbl_80563B88);
+
+    obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18);
+    if (obj->m9() != -1) {
+        obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18);
+        obj->m9();
+        name = (char *)__AXGetStackHead();
+    } else {
+        name = &lbl_8055C428;
+    }
+
+    drawTextLine(name, *(s32 *)((u8 *)arg0 + 0x24), marker, 0x14, lbl_80563B9C + width, height + lbl_8055F3F0, lbl_80563B98, lbl_80563B90, lbl_80563B88);
+
+    obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18);
+    fn_801308F4(text1, 0x1E, obj->m13());
+
+    obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18);
+    if (obj->m8() <= 0) {
+        fn_801345D8(text2, 0x1E, &lbl_8055C42C, &text1[1]);
+    } else {
+        obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18);
+        fn_801308F4(text2, 0x1E, obj->m8());
+        fn_801345D8(text2, 0x1E, &lbl_8055C434, text2, &text1[1]);
+    }
+
+    drawTextLine(text2, *(s32 *)((u8 *)arg0 + 0x24), output, 0x12, lbl_80563BA0 + width, height + lbl_8055F3F0, lbl_80563B98, lbl_80563B90, lbl_80563B88);
+}
 #pragma cplusplus reset
 /* No-op handler stub, paired with fn_80262578 and the zero-returning
  * fn_8026257C; this build supplies no behaviour for it. */
