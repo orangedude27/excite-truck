@@ -24,7 +24,7 @@ SeqPlayer::~SeqPlayer() {
     }
 }
 
-extern "C" void SeqPlayer_InitParam(SeqPlayer* self, int voices, NoteOnCallback* callback) {
+/* Initialize a SeqPlayer's playback parameters to defaults: flags off, tempo 120-equivalent defaults, unity volume/pitch/pan, zero sends, and empty track/local-variable state. */ extern "C" void SeqPlayer_InitParam(SeqPlayer* self, int voices, NoteOnCallback* callback) {
     self->mPreparedFlag = false;
     self->mStartedFlag = false;
     self->mPauseFlag = false;
