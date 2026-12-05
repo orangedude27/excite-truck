@@ -727,7 +727,7 @@ void drawMessageWidget(struct MessageWidget *widget) {
 #pragma scheduling on
 extern float lbl_80563948, lbl_80563944, lbl_8056394C;
 extern char lbl_8055C094;
-extern char msgKeyShiftLower[], lbl_80343F20[];
+extern char msgKeyShiftLower[], msgKeyShiftUpper[];
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
@@ -737,7 +737,7 @@ void keyboardRefreshText(void *keyboard) {
        and copy its localized label into the 10-byte buffer at +0x6D. */
     extern float lbl_8056394C;
     extern char lbl_8055C094;
-    extern char msgKeyShiftLower[], lbl_80343F20[];
+    extern char msgKeyShiftLower[], msgKeyShiftUpper[];
     extern int fn_80232B70(int);
     extern int __cntlzw(unsigned int);
 
@@ -774,7 +774,7 @@ void keyboardRefreshText(void *keyboard) {
     shiftUpper = (unsigned int)__cntlzw(0) >> 5;
     *(char *)((char *)keyboard + 0x6C) = shiftUpper;
     if (shiftUpper) {
-        src = lbl_80343F20;
+        src = msgKeyShiftUpper;
     }
     src = (const char *)fn_80131234(src);
 
