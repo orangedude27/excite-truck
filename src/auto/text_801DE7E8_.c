@@ -496,7 +496,7 @@ int fn_801DF074(int popupId, int arg1) {
     return 0;
 }
 
-extern float popupFrameX, popupFrameY, popupFrameWidth, popupFrameHeight, lbl_80562C08, lbl_80562C0C, lbl_80562C10;
+extern float popupFrameX, popupFrameY, popupFrameWidth, popupFrameHeight, popupTextY, lbl_80562C0C, lbl_80562C10;
 extern int fmtString;
 extern char pressAToContinue[];
 extern int isPhysicsReady(void);
@@ -532,7 +532,7 @@ extern "C" int drawPopup(void) {
         } else {
             drawUiFrameAlt(-1, popupFrameX, popupFrameY, popupFrameWidth, popupFrameHeight);
             entry = (struct PopupEntry *)(base + gPopupId * 0x1C);
-            drawWordWrappedText(-1, 0xC, gDefaultEffectsVolume, lbl_80562BE8, lbl_80562C08, lbl_80562C0C, (const char *)&fmtString, entry->message);
+            drawWordWrappedText(-1, 0xC, gDefaultEffectsVolume, lbl_80562BE8, popupTextY, lbl_80562C0C, (const char *)&fmtString, entry->message);
             drawScaledText(-1, 0xC, (const char *)pressAToContinue, gDefaultEffectsVolume, lbl_80562BE8, lbl_80562C10);
             drawPopupExtras(gPopupId);
         }
