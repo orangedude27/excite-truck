@@ -410,7 +410,7 @@ extern "C" void fn_80253824(void *object) {
 
 extern "C" void *fn_80131810(void *);
 extern "C" int parseHexString(void);
-extern "C" int fn_801D2008(char *);
+extern "C" int loadCarMesh(char *);
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" void *memset(void *, int, unsigned long);
 extern "C" void Abend_Panic(const char *, ...);
@@ -499,7 +499,7 @@ void fn_80253890(void *arg0, void *arg1) {
         }
     }
     ((void (*)(void *))releaseValueFile)(manager);
-    if (path[0] != 0) *(int *)((char *)arg0 + 0x3FC) = fn_801D2008(path);
+    if (path[0] != 0) *(int *)((char *)arg0 + 0x3FC) = loadCarMesh(path);
     else *(int *)((char *)arg0 + 0x3FC) = 0;
     }
 }

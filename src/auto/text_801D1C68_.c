@@ -267,7 +267,7 @@ void Abend_Panic(const char *, ...);
 extern char lbl_80338268[];
 extern char lbl_80338284[];
 #pragma scheduling invalid_target
-void *fn_801D2008(void *arg0) {
+void *loadCarMesh(void *arg0) {
     int error = 0;
     unsigned char swap = 1;
     unsigned char *result;

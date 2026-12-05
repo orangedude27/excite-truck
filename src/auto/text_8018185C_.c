@@ -75,7 +75,7 @@ extern float sCurrentGameTime;
 extern float lbl_80561D2C;
 extern int fn_801C1BA4(int, int);
 extern int fn_801C1C1C();
-extern void *fn_801D2008(void *);
+extern void *loadCarMesh(void *);
 extern int fn_801C1C7C(int);
 extern void fn_801D21B4();
 extern void *__AXFXGetLfoSinTable_801769CC(void);
@@ -2764,7 +2764,7 @@ void fn_8018A654(void *arg0, void *arg1) {
     int count;
 
     if (*(volatile signed char *)((char *)arg1 + 0xec) != 0) {
-        result = fn_801D2008((char *)arg1 + 0xec);
+        result = loadCarMesh((char *)arg1 + 0xec);
         *(void **)((char *)arg0 + 0x26c0) = result;
         if (*(int *)((char *)result + 0x10) > 0) {
             *(int *)((char *)arg0 + 0x26c4) = fn_801C1C1C();
@@ -3552,94 +3552,128 @@ static inline float BA54_Clamp(float lo, float x) {
     return v;
 }
 
-extern "C" int fn_8018BA54(void *arg0, void *arg1) {
-    float temp_f0, temp_f0_2, temp_f0_3, temp_f0_4, temp_f3;
-    float color, value3, second_offset, second_scale, scaled1, middle1, output1;
-    float var_f0, var_f0_2, var_f0_3, var_f0_4;
-    register float var_f2;
-    float var_f3, var_f3_2, var_f4;
-    float loop_y_scale, loop_x_scale, loop_x, loop_height_scale, loop_height;
-    float loop_scale, loop_base, loop_max, loop_min;
-    int i, var_r5;
-    unsigned char *var_r3, *var_r4;
-    void *obj, *ret;
-
-    fn_8017D274();
-    var_f2 = lbl_80561CD0;
-    temp_f0 = (*(float *)((char *)arg0 + 0x25D0) - lbl_80561F58) / lbl_80561F5C;
-    var_f2 = (var_f2 < temp_f0) ? var_f2 : temp_f0;
-    var_f2 = (var_f2 > lbl_80561CAC) ? lbl_80561CAC : var_f2;
-    var_f4 = lbl_80561CD0;
-    second_offset = lbl_80561F64;
-    second_scale = lbl_80561E60;
-    scaled1 = var_f2 * lbl_80561F54;
-    middle1 = (scaled1) + (lbl_80561CAC);
-    output1 = lbl_80561CDC + middle1;
-    *(short *)((char *)arg1 + 0x20) = (short)output1;
-    temp_f0_2 = (*(float *)((char *)arg0 + 0x25F0) - second_offset) / second_scale;
-    var_f4 = (var_f4 < temp_f0_2) ? var_f4 : temp_f0_2;
-    var_f4 = (var_f4 > lbl_80561CAC) ? lbl_80561CAC : var_f4;
-    var_f3 = lbl_80561CD0;
-    *(signed char *)((char *)arg1 + 0x22) = (signed char)(lbl_80561CDC + (lbl_80561CAC + (var_f4 * lbl_80561F60)));
-    temp_f0_3 = (*(float *)((char *)arg0 + 0x25F4) - lbl_80561CAC) / var_f3;
-    var_f3 = (var_f3 < temp_f0_3) ? var_f3 : temp_f0_3;
-    var_f3 = (var_f3 > lbl_80561CAC) ? lbl_80561CAC : var_f3;
-    var_f3_2 = lbl_80561CD0;
-    *(signed char *)((char *)arg1 + 0x23) = (signed char)(lbl_80561CDC + (lbl_80561CAC + (var_f3 * lbl_80561F60)));
-    temp_f0_4 = (*(float *)((char *)arg0 + 0x25E4) - lbl_80561CAC) / var_f3_2;
-    var_f3_2 = (var_f3_2 < temp_f0_4) ? var_f3_2 : temp_f0_4;
-    var_f3_2 = (var_f3_2 > lbl_80561CAC) ? lbl_80561CAC : var_f3_2;
-    temp_f3 = lbl_80561CAC + (var_f3_2 * lbl_80561F60);
-    color = lbl_80561CDC + temp_f3;
-    value3 = lbl_80561CDC + (lbl_80561CAC + (lbl_80561CD0 * lbl_80561F60));
-    *(signed char *)((char *)arg1 + 0x24) = (signed char)color;
-    *(signed char *)((char *)arg1 + 0x3C) = (signed char)value3;
-    obj = *(void **)((char *)arg0 + 0x270);
-    ret = ((BA54CallObj *)obj)->method4(color, lbl_80561CDC);
-    *(int *)((char *)arg1 + 0x40) = ((int (*)(void *, void *))fn_801363A0)(ret, (char *)ret + 4);
-    if (*(unsigned char *)((char *)arg1 + 0x3C) == 0) *(unsigned char *)((char *)arg1 + 0x3C) = 1;
-
-    *(short *)((char *)arg1 + 0x3A) = *(int *)((char *)arg0 + 4);
-    loop_min = lbl_80561CAC;
-    loop_max = lbl_80561CD0;
-    var_r4 = (unsigned char *)arg1 + 0x26;
-    loop_base = lbl_80561CDC;
+extern "C" int fn_8018BA54(void *arg0, void *arg1)
+{
+  float temp_f0;
+  float second_offset;
+  float temp_f0_2;
+  float temp_f0_3;
+  float temp_f0_4;
+  float temp_f3;
+  float color;
+  float value3;
+  float second_scale;
+  float scaled1;
+  float middle1;
+  float output1;
+  float var_f0;
+  float var_f0_2;
+  float var_f0_3;
+  float var_f0_4;
+  register float var_f2;
+  float loop_max;
+  float loop_height;
+  float var_f3;
+  float var_f3_2;
+  float var_f4;
+  float loop_x_scale;
+  float loop_y_scale;
+  float loop_x;
+  float loop_height_scale;
+  float loop_scale;
+  float loop_base;
+  float loop_min;
+  int i;
+  char var_r5;
+  unsigned char *var_r3;
+  unsigned char *var_r4;
+  void *obj;
+  void *ret;
+  fn_8017D274();
+  var_f2 = lbl_80561CD0;
+  temp_f0 = ((*((float *) (((char *) arg0) + 0x25D0))) - lbl_80561F58) / lbl_80561F5C;
+  var_f2 = (var_f2 < temp_f0) ? (var_f2) : (temp_f0);
+  var_f2 = (var_f2 > lbl_80561CAC) ? (var_f2) : (lbl_80561CAC);
+  var_f4 = lbl_80561CD0;
+  second_scale = lbl_80561E60;
+  scaled1 = var_f2 * lbl_80561F54;
+  second_offset = lbl_80561F64;
+  middle1 = scaled1 + lbl_80561CAC;
+  output1 = lbl_80561CDC + middle1;
+  *((short *) (((char *) arg1) + 0x20)) = (short) output1;
+  temp_f0_2 = ((*((float *) (((char *) arg0) + 0x25F0))) - second_offset) / second_scale;
+  var_f4 = (var_f4 < temp_f0_2) ? (var_f4) : (temp_f0_2);
+  var_f4 = (var_f4 > lbl_80561CAC) ? (var_f4) : (lbl_80561CAC);
+  var_f3 = lbl_80561CD0;
+  middle1 = lbl_80561CAC;
+  *((signed char *) (((char *) arg1) + 0x22)) = (signed char) (lbl_80561CDC + (middle1 + (var_f4 * lbl_80561F60)));
+  temp_f0_3 = ((*((float *) (((char *) arg0) + 0x25F4))) - middle1) / var_f3;
+  var_f3 = (var_f3 < temp_f0_3) ? (var_f3) : (temp_f0_3);
+  var_f3 = (var_f3 > lbl_80561CAC) ? (var_f3) : (lbl_80561CAC);
+  var_f3_2 = lbl_80561CD0;
+  middle1 = lbl_80561CAC;
+  *((signed char *) (((char *) arg1) + 0x23)) = (signed char) (lbl_80561CDC + (middle1 + (var_f3 * lbl_80561F60)));
+  temp_f0_4 = ((*((float *) (((char *) arg0) + 0x25E4))) - middle1) / var_f3_2;
+  var_f3_2 = (var_f3_2 < temp_f0_4) ? (var_f3_2) : (temp_f0_4);
+  var_f3_2 = (var_f3_2 > lbl_80561CAC) ? (var_f3_2) : (lbl_80561CAC);
+  temp_f3 = lbl_80561CAC + (var_f3_2 * lbl_80561F60);
+  color = lbl_80561CDC + temp_f3;
+  value3 = lbl_80561CDC + (lbl_80561CAC + (lbl_80561F60 * lbl_80561CD0));
+  *((signed char *) (((char *) arg1) + 0x24)) = (signed char) color;
+  *((signed char *) (((char *) arg1) + 0x3C)) = (0, (signed char) value3);
+  obj = *((void **) (((char *) arg0) + ((0, 0x270))));
+  ret = ((BA54CallObj *) obj)->method4(color, lbl_80561CDC);
+  *((int *) (((char *) arg1) + 0x40)) = ((int (*)(void *, void *)) fn_801363A0)(ret, ((char *) ret) + 4);
+  if ((*((unsigned char *) (((char *) arg1) + 0x3C))) == 0)
+  {
+    *((unsigned char *) (((char *) arg1) + 0x3C)) = 1;
+  }
+  *((short *) (((char *) arg1) + 0x3A)) = *((int *) (((char *) arg0) + 4));
+  loop_base = lbl_80561CDC;
+  loop_min = lbl_80561CAC;
+  loop_max = lbl_80561CD0;
+  var_r4 = ((unsigned char *) arg1) + 0x26;
+  {
+    int idx = *((int *) (((char *) arg0) + 0x1EC));
+    int table = lbl_8055E918;
+    *((unsigned char *) (((char *) arg1) + 0x25)) = *((int *) ((((((table + (idx * 0x9C)) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) + 0x14));
+  }
+  loop_scale = lbl_80561F60;
+  loop_height = lbl_80561F68;
+  loop_x = lbl_80561EE4;
+  var_r3 = ((unsigned char *) arg0) + 0x23AC;
+  loop_y_scale = lbl_80561D34;
+  loop_x_scale = lbl_80561D28;
+  loop_height_scale = lbl_80561F6C;
+  for (i = 0; i < 4; i++)
+  {
+    var_r5 = *((int *) (var_r3 + 0x70));
+    if ((*((unsigned char *) (var_r3 + 0x20))) != 0)
     {
-        int idx = *(int *)((char *)arg0 + 0x1EC);
-        int table = lbl_8055E918;
-        *(unsigned char *)((char *)arg1 + 0x25) = *(int *)(table + idx * 0x9C + 0x14);
+      var_r5 |= 1;
     }
-    loop_scale = lbl_80561F60;
-    loop_height = lbl_80561F68;
-    var_r3 = (unsigned char *)arg0 + 0x23AC;
-    loop_height_scale = lbl_80561F6C;
-    loop_x = lbl_80561EE4;
-    loop_x_scale = lbl_80561D28;
-    loop_y_scale = lbl_80561D34;
-    for (i = 0; i < 4; i++) {
-        var_r5 = *(int *)(var_r3 + 0x70);
-        if (*(unsigned char *)(var_r3 + 0x20) != 0) var_r5 |= 1;
-        var_f0 = (*(float *)(var_r3 + 0xC) - loop_min) * loop_base;
-        var_f0 = (loop_max < var_f0) ? loop_max : var_f0;
-        var_f0 = (var_f0 > loop_min) ? loop_min : var_f0;
-        var_r4[2] = (signed char)(loop_base + (loop_min + (var_f0 * loop_scale)));
-        var_f0_2 = (*(float *)(var_r3 + 8) - loop_height) / loop_height_scale;
-        var_f0_2 = (loop_max < var_f0_2) ? loop_max : var_f0_2;
-        var_f0_2 = (var_f0_2 > loop_min) ? loop_min : var_f0_2;
-        var_r4[0] = (signed char)(loop_base + (loop_min + (var_f0_2 * loop_scale)));
-        var_f0_3 = (*(float *)(var_r3 + 0) - loop_x) / loop_x_scale;
-        var_f0_3 = (loop_max < var_f0_3) ? loop_max : var_f0_3;
-        var_f0_3 = (var_f0_3 > loop_min) ? loop_min : var_f0_3;
-        var_r4[1] = (signed char)(loop_base + (loop_min + (var_f0_3 * loop_scale)));
-        var_f0_4 = (*(float *)(var_r3 + 0x68) - loop_min) / loop_y_scale;
-        var_f0_4 = (loop_max < var_f0_4) ? loop_max : var_f0_4;
-        var_f0_4 = (var_f0_4 > loop_min) ? loop_min : var_f0_4;
-        var_r3 += 0x74;
-        var_r4[3] = (signed char)(loop_base + (loop_min + (var_f0_4 * loop_scale)));
-        var_r4[4] = (signed char)var_r5;
-        var_r4 += 5;
-    }
-    return 0x44;
+    var_f0 = ((*((float *) (var_r3 + 0xC))) - loop_min) * loop_base;
+    var_f0 = (var_f0 > loop_max) ? (loop_max) : (var_f0);
+    var_f0 = (var_f0 > loop_min) ? (var_f0) : (loop_min);
+    var_r4[2] = (signed char) (loop_base + (loop_min + (var_f0 * loop_scale)));
+    var_f0_2 = ((*((float *) (var_r3 + 8))) - loop_height) / loop_height_scale;
+    var_f0_2 = (loop_max < var_f0_2) ? (loop_max) : (var_f0_2);
+    var_f0_2 = (var_f0_2 > loop_min) ? (var_f0_2) : (loop_min);
+    var_r4[0] = (signed char) (loop_base + (loop_min + (var_f0_2 * loop_scale)));
+    var_f0_3 = ((*((float *) (var_r3 + 0))) - loop_x) / loop_x_scale;
+    var_f0_3 = (loop_max < var_f0_3) ? (loop_max) : (var_f0_3);
+    var_f0_3 = (var_f0_3 > loop_min) ? (var_f0_3) : (loop_min);
+    var_r4[1] = (signed char) (loop_base + (loop_min + (var_f0_3 * loop_scale)));
+    var_f0_4 = ((*((float *) (var_r3 + 0x68))) - loop_min) / loop_y_scale;
+    var_f0_4 = (loop_max < var_f0_4) ? (loop_max) : (var_f0_4);
+    var_f0_4 = (var_f0_4 > loop_min) ? (var_f0_4) : (loop_min);
+    var_r3 += 0x74;
+    var_r4[3] = (signed char) (loop_base + (loop_min + (var_f0_4 * loop_scale)));
+    var_r4[4] = (signed char) var_r5;
+    var_r4 += 5;
+  }
+
+  return 0x44;
 }
 #pragma scheduling on
 #pragma cplusplus reset
