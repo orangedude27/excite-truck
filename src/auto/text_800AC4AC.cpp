@@ -12862,7 +12862,7 @@ done:
 /* Formats a NAND-backed FAT image: writes the boot sector (plus the FS-info sector for FAT32), zeroes all remaining sectors, and closes/deletes the file on any write error. */ extern "C" s32 formatNandFatImage(void *fileState) {
     extern s32 NANDClose(void *); extern s32 NANDDelete(void *);
     extern s32 createOrOpenNandFile(void); extern s32 buildFATBootSector(void *,u8*,s32*,s32);
-    extern s32 fn_800B8520(void *,u32 *); extern void fn_800B865C(void *);
+    extern s32 getFATTypeFromBootSector(void *,u32 *); extern void fn_800B865C(void *);
     u8 zeroSector[0x200] __attribute__((aligned(32))), bootSector[0x200] __attribute__((aligned(32))), fsInfoSector[0x200] __attribute__((aligned(32)));
     s32 fatType,result; u32 clusterCount,bytesRemaining;
     /* Initializes a NAND-backed FAT image for fileState: writes the boot sector (and
@@ -12871,7 +12871,7 @@ done:
     if((result=createOrOpenNandFile())!=0)return result;
     vfMemset((const char*)bootSector,0,0x200); clusterCount=0;
     buildFATBootSector(fileState,bootSector,&fatType,0);
-    if(fatType!=fn_800B8520(bootSector,&clusterCount))buildFATBootSector(fileState,bootSector,&fatType,clusterCount);
+    if(fatType!=getFATTypeFromBootSector(bootSector,&clusterCount))buildFATBootSector(fileState,bootSector,&fatType,clusterCount);
     result=NANDWrite((u8*)fileState+0x58,bootSector,0x200);
     if(result<0){NANDClose((u8*)fileState+0x58);NANDDelete((u8*)fileState+4);return result;}
     bytesRemaining=*(u32*)((u8*)fileState+0x54)-0x200;
@@ -12973,7 +12973,7 @@ done:
     return result;
 }
 #pragma pop
-s32 fn_800B8520(void *bootSector, u32 *clusterCountOut) {
+s32 getFATTypeFromBootSector(void *bootSector, u32 *clusterCountOut) {
     /* VFiPFAT_GetTypeFromBootSector: parse a FAT BPB, output its data-cluster count and
      * return the FAT type (0 = FAT12, 1 = FAT16, 2 = FAT32). */
     u8 *bpb = (u8 *)bootSector;
