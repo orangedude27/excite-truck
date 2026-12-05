@@ -295,7 +295,7 @@ BOOL DVDLowReadDiskID(DVDDiskID* diskID, DVDLowCallback callback) {
     return true;
 }
 
-BOOL DVDLowOpenPartition(const u32 partitionWordOffset, const ESPTicket* const eTicket, const u32 numCertBytes, const void* const certificates,
+/* Submits an asynchronous DVD Low ioctlv request (command 0x8B) to open a partition, validating ticket/certificate/TMD alignment and queuing the transaction. */ BOOL DVDLowOpenPartition(const u32 partitionWordOffset, const ESPTicket* const eTicket, const u32 numCertBytes, const void* const certificates,
                          ESPTmd* tmd, DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     s32 rv;
