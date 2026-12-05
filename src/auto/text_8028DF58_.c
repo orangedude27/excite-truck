@@ -104,7 +104,7 @@ extern int lbl_804B35B4[];
 extern int operatorNew(int, void *);
 extern int fn_8028F7AC(void *, void *, int);
 extern void appendToList(void *, int);
-extern void fn_8028F5A0(int, int);
+extern void noopPostCreateHook(int, int);
 extern float lbl_80564424;
 extern void fn_8028FB98(void *, int, float *, float);
 extern float lbl_8055F738;
@@ -340,7 +340,7 @@ int fn_8028E2F8(int initData, int postArg, int resourceId) {
     }
     appendToList(&lbl_804B35B4[0], object);
     appendToList(&lbl_804B34B0, object);
-    fn_8028F5A0(postArg, object);
+    noopPostCreateHook(postArg, object);
     return object;
 }
 
@@ -357,7 +357,7 @@ extern void initEffectFromArgs(void *, void *, int);
 extern void fn_8028F854(void);
 extern char lbl_80348FC4[];
 extern void appendToList(void *, int);
-extern void fn_8028F5A0(int, int);
+extern void noopPostCreateHook(int, int);
 extern int lbl_8055C8E0;
 extern int lbl_804B35B4[];
 extern int fn_8028F858(int, int);
@@ -390,7 +390,7 @@ extern "C" int operatorNew(int, void *);
 extern "C" int fn_8028F7AC(void *, void *, int);
 extern "C" void addCacheEntry(void *, int, const char *);
 extern "C" void appendToList(void *, int);
-extern "C" void fn_8028F5A0(int, int);
+extern "C" void noopPostCreateHook(int, int);
 extern "C" int loadParticleEmitter(const char *tableName) {
     class TableObject {
     public:
@@ -422,7 +422,7 @@ extern "C" int loadParticleEmitter(const char *tableName) {
     }
     addCacheEntry(lbl_804B36B8, instance, tableName);
     appendToList(&lbl_804B34B0, instance);
-    fn_8028F5A0((int)tableName, instance);
+    noopPostCreateHook((int)tableName, instance);
     return instance;
 }
 #pragma cplusplus off
@@ -1024,7 +1024,7 @@ int fn_8028F534(int bitValue) {
 }
 /* No-op post-creation hook: called with the caller's name/argument and the
  * newly created partman object, but its body is empty. */
-void fn_8028F5A0(int nameOrArg, int object) {
+void noopPostCreateHook(int nameOrArg, int object) {
 }
 
 #pragma pop
