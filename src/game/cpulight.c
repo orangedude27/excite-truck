@@ -562,7 +562,7 @@ void fn_802DC134(void) {
 /* Submit indexed GX triangle-fan primitives (mode 0): apply the mode 0 CPU-light
    state and position array, then for each run in the index list read its length,
    begin a fan of that many indices, and stream the indices to the GP FIFO. */
-void fn_802DC138(int positionArray, int vertexCount, unsigned short *__restrict indexList, int indexListSize) {
+void drawCpuLightIndexedMode0(int positionArray, int vertexCount, unsigned short *__restrict indexList, int indexListSize) {
     int runLength;
     int idx;
     volatile unsigned short *fifo = (volatile unsigned short *)0xCC008000;
