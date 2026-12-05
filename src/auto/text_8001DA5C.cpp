@@ -285,7 +285,7 @@ extern "C" void fn_8001DFA8(s32 playerIndex) {
 /* Show the continue-prompt HUD overlay via its virtual apply; the two arguments
  * are placeholders and are ignored by the overlay. */
 extern "C" void fn_8001DFCC(void) {
-    ((CollisionEntry *)sHudOverlays[OVERLAY_CONTINUE])->apply(9, 17);
+    ((CollisionEntry *)hudOverlays[OVERLAY_CONTINUE])->apply(9, 17);
 }
 #pragma scheduling on
 /* Update the out-of-time HUD overlay with zeroed arguments (hide/reset it). */
