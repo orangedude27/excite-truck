@@ -2009,7 +2009,7 @@ extern "C" int fn_80287B5C(int);
 extern float lbl_80564620;
 extern float lbl_805645EC;
 extern float lbl_8056461C;
-extern "C" void fn_8029B044(void* arg0, int arg1, void* arg2) {
+extern "C" void updateRaceEffectSlot(void* arg0, int arg1, void* arg2) {
     /* Set or clear the slot at arg1 in the 0x38-byte entry table: when arg2 is
      * non-null, copy its data into the slot, compute and store a scaled value and
      * a random byte, and mark the slot active (updating the active count); when
@@ -2480,7 +2480,7 @@ extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
 /* Advance one 0x14-byte behaviour record in 'mgr' (record 'recordIndex'). 'update' == 0
    resets the record's state and clears its item pointer; otherwise a state-3 record becomes 1
    and a state-2 record waits out its cooldown before picking a pseudo-random item from the
-   table for this index. Always notifies the owner through fn_8029B044 with the record's item. */
+   table for this index. Always notifies the owner through updateRaceEffectSlot with the record's item. */
 extern "C" void updateRaceEffectRecord(void *__restrict mgr, void *__restrict recordIndex, int update) {
     void *base = mgr;
     char *record = (char *)base + (int)recordIndex * 0x14;
@@ -2519,7 +2519,7 @@ extern "C" void updateRaceEffectRecord(void *__restrict mgr, void *__restrict re
     int value = seed % size;
     *(void **)(record + 0x14) = getTrackNote(info, value);
 done:
-    fn_8029B044(*(void **)base, idx, *(void **)(record + 0x14));
+    updateRaceEffectSlot(*(void **)base, idx, *(void **)(record + 0x14));
 }
 
 #pragma scheduling on
