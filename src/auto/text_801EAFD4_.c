@@ -754,7 +754,7 @@ extern void drawClothEntries(void);
 extern void fn_801FA6B8(void);
 extern void fn_80202718(void);
 extern void fn_802879E4(s32);
-extern void fn_80287A34(s32);
+extern void resetRaceSubsystems(s32);
 extern void fn_8029790C(s32);
 extern void fn_802B01A8(void);
 extern void fn_802C7730(void *);
@@ -793,7 +793,7 @@ void stepEBScene(void) {
             fn_802CDB5C(1);
             fn_802C7A94(2);
             fn_802C7A94(3);
-            fn_80287A34(0);
+            resetRaceSubsystems(0);
             DrawList_reapplyProjection();
             fn_802CDB5C(2);
             fn_802879E4(0);

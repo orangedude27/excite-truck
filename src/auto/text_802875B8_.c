@@ -392,7 +392,7 @@ void fn_802879E4(s32 mode) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80287A34(void) {
+extern "C" void resetRaceSubsystems(void) {
     /* Reset gameplay subsystems after a race: refresh the boost manager's color
        lists, clear the decal draw list, then ping the arena master (+0x48 slot). */
     struct ArenaMaster {

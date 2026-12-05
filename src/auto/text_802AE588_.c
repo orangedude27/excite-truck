@@ -212,7 +212,7 @@ float fn_802AE6E0(const void *pointA, const void *pointB) {
 extern void beginModelBatch(void);
 extern float lbl_80564B3C;
 extern void fn_802C9648(float);
-extern void fn_80287A34(int);
+extern void resetRaceSubsystems(int);
 extern void DrawList_reapplyProjection(void);
 extern void fn_802879E4(int);
 extern void fn_801FA6B8(void);
@@ -224,7 +224,7 @@ void fn_802AE728(void) {
        (lbl_80564B3C), toggle HUD/input modes, and run finalizers. */
     beginModelBatch();
     fn_802C9648(lbl_80564B3C);
-    fn_80287A34(0);
+    resetRaceSubsystems(0);
     DrawList_reapplyProjection();
     fn_802879E4(0);
     fn_801FA6B8();
