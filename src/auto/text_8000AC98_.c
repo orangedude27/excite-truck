@@ -814,32 +814,35 @@ extern int copyPadStateRecord(void *, int);
 extern int KERNEL_GetTimeMs(void);
 extern int gLastInputTick;
 int checkPlayerSnooze(void) {
-    /* Return 1 if no input activity seen and idle timer exceeds 0xEA60 ticks; otherwise update/clear the idle timestamp and return 0. */
-    unsigned char sp8[0x68];
-    int nowMs, var_r30, var_r29, old;
+    /* With boot option 0x400 set: scan all four pads' button flags; when no input
+       was seen and the last-input tick (gLastInputTick, 0 = unset) is more than
+       0xEA60 (60000) ms in the past, return 1 ("snoozing"); otherwise stamp the
+       current time and return 0. */
+    unsigned char padState[0x68];
+    int nowMs, inputSeen, padIndex, lastTick;
     if (isBootOption400Set() != 0) {
         nowMs = KERNEL_GetTimeMs();
-        var_r30 = 0;
-        var_r29 = 0;
+        inputSeen = 0;
+        padIndex = 0;
         do {
-            if (copyPadStateRecord(sp8, var_r29) != 0) {
-                if (sp8[0x20]) var_r30 = 1;
-                if (sp8[0x21]) var_r30 = 1;
-                if (sp8[0x22]) var_r30 = 1;
-                if (sp8[0x23]) var_r30 = 1;
-                if (sp8[0x24]) var_r30 = 1;
-                if (sp8[0x25]) var_r30 = 1;
-                if (sp8[0x26]) var_r30 = 1;
-                if (sp8[0x27]) var_r30 = 1;
+            if (copyPadStateRecord(padState, padIndex) != 0) {
+                if (padState[0x20]) inputSeen = 1;
+                if (padState[0x21]) inputSeen = 1;
+                if (padState[0x22]) inputSeen = 1;
+                if (padState[0x23]) inputSeen = 1;
+                if (padState[0x24]) inputSeen = 1;
+                if (padState[0x25]) inputSeen = 1;
+                if (padState[0x26]) inputSeen = 1;
+                if (padState[0x27]) inputSeen = 1;
             }
-            var_r29++;
-        } while (var_r29 < 4);
-        if (var_r30 != 0) goto update;
-        old = gLastInputTick;
-        if (old == 0) goto update;
-        if (old == 0) goto update_end;
-        if (nowMs <= old) goto update_end;
-        if (nowMs - old <= 0xEA60) goto update_end;
+            padIndex++;
+        } while (padIndex < 4);
+        if (inputSeen != 0) goto update;
+        lastTick = gLastInputTick;
+        if (lastTick == 0) goto update;
+        if (lastTick == 0) goto update_end;
+        if (nowMs <= lastTick) goto update_end;
+        if (nowMs - lastTick <= 0xEA60) goto update_end;
         return 1;
     }
     goto exit;
