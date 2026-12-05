@@ -1415,7 +1415,7 @@ extern u8 lbl_8055D5D8;
  * and back off the string archive around a transfer: fn_8001D5D8 adds the
  * archive's address (records hold offsets on the card), fn_8001D5E4 takes it
  * back off. */
-void statSectionCallback(s32 command) {
+/* Memory-card callback for the 'Stat' section: on load/write events it syncs the four slots' record counts and relocates record pointers between archive pointers and card offsets. */ void statSectionCallback(s32 command) {
     switch (command) {
     case 1: /* the section has just been read off the card */
         fn_8001D5D8();
