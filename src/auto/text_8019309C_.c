@@ -2504,14 +2504,14 @@ static inline int tickDriverShake_signbit(float x) { /* MSL float.h __signbitf()
             - when a new best record was just set on either side this frame (+0x9C for
        the positive side, +0x74 for the negative one, both raised by considerDriverTargetCandidate
        together with the record's signed Y at +0xCC) and that Y has the same sign
-       as the shake value, damp the value further by lbl_80562260 (0.81f);
+       as the shake value, damp the value further by sRecordDampFactor (0.81f);
      - when the value has lost magnitude since last frame (+0x148 holds it) and
        the time the next random shake is due at +0x150 is not a usable number
        (NaN or infinite - fn_801981A0 parks -1.0f there and fires on it), re-arm
        it to now (+0x26C) plus a random offset in [lbl_8055E548, lbl_8055E54C);
      - keep the value at +0x148 for next frame's comparison. */
 void tickDriverShake(void *arg0) {
-    extern float lbl_80562260; /* 0.81f */
+    extern float sRecordDampFactor; /* 0.81f */
     extern int __fpclassifyf(float);
     char *obj = (char *)arg0;
     int recordUpdated = 0;
@@ -2526,7 +2526,7 @@ void tickDriverShake(void *arg0) {
     }
     if (recordUpdated != 0) {
         if (tickDriverShake_signbit(*(float *)(obj + 0xCC)) == tickDriverShake_signbit(*(float *)(obj + 0x144))) {
-            *(float *)(obj + 0x144) = *(float *)(obj + 0x144) * lbl_80562260;
+            *(float *)(obj + 0x144) = *(float *)(obj + 0x144) * sRecordDampFactor;
         }
     }
     prevMagnitude = __fabs(*(float *)(obj + 0x148));
