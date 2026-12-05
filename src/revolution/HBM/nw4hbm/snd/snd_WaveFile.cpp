@@ -8,6 +8,9 @@ namespace detail {
 WaveFileReader::WaveFileReader(WaveFile::WaveInfo const* waveInfo) :
     mWaveInfo(waveInfo) {}
 
+// Fill in a WaveData playback description (format, loop points, per-channel
+// volumes and ADPCM info) from the wave header `mWaveInfo` and the sample data
+// pointed to by `waveAddr`.
 bool WaveFileReader::ReadWaveParam(WaveData* waveData, const void* waveAddr) const {
     waveData->format = mWaveInfo->format;
     waveData->numChannels = mWaveInfo->numChannels;
