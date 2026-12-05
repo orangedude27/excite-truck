@@ -1079,7 +1079,7 @@ void fn_8024122C(void *statLabel) {
     }
 }
 #pragma processor reset
-extern void fn_80216D28(void);
+extern void suppressUiKeySound(void);
 extern int fn_80214D50(int);
 extern float getActiveTimeSeconds(int *);
 extern float lbl_80563764, lbl_80563768, lbl_8056376C, lbl_80563770;
@@ -1127,7 +1127,7 @@ s32 fn_80241354(void *arg0, s32 arg1)
       }
         if (boundary != 0)
       {
-        fn_80216D28();
+        suppressUiKeySound();
         fn_80214D50(1);
         goto done;
       }
@@ -1197,7 +1197,7 @@ s32 fn_80241354(void *arg0, s32 arg1)
       }
         if (boundary != 0)
       {
-        fn_80216D28();
+        suppressUiKeySound();
         fn_80214D50(1);
         goto done;
       }
@@ -2337,7 +2337,7 @@ s32 fn_80242F68(void *arg0, s32 arg1) {
             *(s32 *)(slot + 0x34) -= 1;
             if (*(s32 *)(slot + 0x34) == 1) {
                 if (active == 0) { lbl_8055F1FC = 1; lbl_8055F200 = 0; }
-                else { fn_80216D28(); fn_80214D50(1); }
+                else { suppressUiKeySound(); fn_80214D50(1); }
                 *(s32 *)(slot + 0x34) = 2;
             }
             {
@@ -2379,7 +2379,7 @@ mode_b_ok:
 mode_done:;
             if (mode != 0) {
                 if (channel == 0) { lbl_8055F1FC = 1; lbl_8055F200 = 2; }
-                else { fn_80216D28(); fn_80214D50(1); }
+                else { suppressUiKeySound(); fn_80214D50(1); }
                 ret = 1; goto finish;
             }
         }

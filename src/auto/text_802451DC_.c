@@ -824,7 +824,7 @@ void fn_802464A8(void *widget) {
 }
 
 extern int updateUiAnimationClock(int);
-extern int fn_80216D28(void);
+extern int suppressUiKeySound(void);
 /* Handle directional input events (0x125-0x128) for a widget, using flag at +0x19
  * to choose between selection/value changes and the alternate action path. */
 int fn_802464B4(void *arg0, int eventId) {
@@ -832,22 +832,22 @@ int fn_802464B4(void *arg0, int eventId) {
     case 0x125:
         if (*(unsigned char *)((char *)arg0 + 0x19) == 0) {
             fn_80214CB4(0); updateUiAnimationClock(0);
-        } else fn_80216D28();
+        } else suppressUiKeySound();
         goto done;
     case 0x127:
         if (*(unsigned char *)((char *)arg0 + 0x19) == 0) {
             fn_80214CB4(1); updateUiAnimationClock(0);
-        } else fn_80216D28();
+        } else suppressUiKeySound();
         goto done;
     case 0x126:
         if (*(unsigned char *)((char *)arg0 + 0x19) != 0) {
             fn_80214CB4(0); updateUiAnimationClock(0);
-        } else fn_80216D28();
+        } else suppressUiKeySound();
         goto done;
     case 0x128:
         if (*(unsigned char *)((char *)arg0 + 0x19) != 0) {
             fn_80214CB4(1); updateUiAnimationClock(0);
-        } else fn_80216D28();
+        } else suppressUiKeySound();
         goto done;
     default: return 0;
     }

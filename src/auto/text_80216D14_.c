@@ -111,8 +111,8 @@ int fn_80216D14(int soundId) {
     return soundId < 0 ? 0 : 1 << soundId;
 }
 
-#pragma dont_inline fn_80216D28
-void fn_80216D28(void) {
+#pragma dont_inline suppressUiKeySound
+void suppressUiKeySound(void) {
     /* Suppress UI key sounds while a screen handles the key itself (see fn_80218E08). */
     lbl_8055EFAC = 1;
 }
@@ -290,7 +290,7 @@ extern "C" void fn_802173F8(void *menuGroup) {
         widgetSlot -= 4;
         index--;
     }
-    fn_80216D28();
+    suppressUiKeySound();
 }
 #pragma dont_inline reset
 #pragma cplusplus off
@@ -301,7 +301,7 @@ void fn_80217478(void) {
 }
 
 extern int fn_802368B4(int);
-extern void fn_80216D28(void);
+extern void suppressUiKeySound(void);
 void fn_8021747C(void *menuGroup, void *callbackArg0, void *callbackArg1) {
     /* Invoke the menu group's notification callback (menuGroup+0x440) with two arguments, if set. */
     void (*notifyCb)(void *, void *) = ((struct UiMenuGroup *)menuGroup)->notifyCb;

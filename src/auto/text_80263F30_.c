@@ -51,7 +51,7 @@ extern void fn_8022ACFC(int, void *, float *, float *, float *, float *, float, 
 extern int fn_8022AA84(int);
 extern void fn_8022BD40(int, void *, int, int, float, float, float, float, float, float);
 extern int fn_80265B5C(void);
-extern void fn_80216D28(void);
+extern void suppressUiKeySound(void);
 extern void *lbl_8055F444;
 extern void *lbl_8055F448;
 extern void fn_80235380(void *);
@@ -1141,7 +1141,7 @@ int fn_80265688(void) {
         requestFade(-1);
         return 1;
     }
-    fn_80216D28();
+    suppressUiKeySound();
     return 0;
 }
 

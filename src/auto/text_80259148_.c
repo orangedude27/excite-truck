@@ -16,7 +16,7 @@ __declspec(section ".sdata") extern unsigned char lbl_8055C380[];
 extern unsigned char lbl_8055F67C;
 
 extern float lbl_80563AE8;
-extern void fn_80216D28(void);
+extern void suppressUiKeySound(void);
 extern void fn_80214D50(int);
 extern unsigned char *getAchievementLevelName(int, int);
 extern int boundedSprintf(char *, int, const char *, int);
@@ -1619,7 +1619,7 @@ prev_done:
             ((Fmt)boundedSprintf)(button->description, 0x50, &lbl_8055C38C,
                         getAchievementLevelName(button->achievement, button->level));
         } else {
-            fn_80216D28();
+            suppressUiKeySound();
             fn_80214D50(1);
         }
         return 1;
@@ -1662,7 +1662,7 @@ next_done:
             ((Fmt)boundedSprintf)(button->description, 0x50, &lbl_8055C38C,
                         getAchievementLevelName(button->achievement, button->level));
         } else {
-            fn_80216D28();
+            suppressUiKeySound();
             fn_80214D50(1);
         }
         return 1;
@@ -2008,7 +2008,7 @@ int handleAchievementRowInput(void *self, int input) {
        (force-complete, cancel, or the two navigation directions). */
     AchievementRow *row = (AchievementRow *)self;
     if (row->done != 0 || IsLowAndFlagged_(row) != 0) {
-        fn_80216D28();
+        suppressUiKeySound();
     }
     switch (input) {
     case 0xD:

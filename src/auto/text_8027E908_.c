@@ -1414,11 +1414,11 @@ int fn_8027F958(int *selection, void *collection) {
 #undef lbl_804B3048
  #pragma scheduling invalid_target
 
-extern int fn_80216D28(void);
+extern int suppressUiKeySound(void);
 /* Menu action: report 1 while a UI object is selected; with no selection, signal back and report 0. */
 int fn_80280898(void) {
 #define SELECTED_OBJECT lbl_8055F688
-#define SignalBack fn_80216D28
+#define SignalBack suppressUiKeySound
     extern unsigned int lbl_8055F688;
     if (SELECTED_OBJECT == 0) {
         SignalBack();
@@ -1480,11 +1480,11 @@ extern "C" int fn_802808D0(void) {
             fn_80236954(buffer);
             return 1;
         }
-        fn_80216D28();
+        suppressUiKeySound();
         fn_80214D50(1);
         return 0;
     }
-    fn_80216D28();
+    suppressUiKeySound();
     return 0;
 }
 #pragma cplusplus reset
@@ -1736,7 +1736,7 @@ clear:
     lbl_8055F688 = 0;
     goto finish;
 reset:
-    fn_80216D28();
+    suppressUiKeySound();
 finish:
     return 0;
 }
@@ -1744,7 +1744,7 @@ finish:
 #pragma cplusplus off
 #pragma push
 #pragma cplusplus on
-extern "C" int fn_80216D28(void);
+extern "C" int suppressUiKeySound(void);
 #pragma push
 #pragma scheduling invalid_target
 extern "C" int fn_80280F7C(void) {
@@ -1810,7 +1810,7 @@ reset:
     *(volatile unsigned int *)&lbl_8055F688 = 0;
     goto finish;
 finish:
-    fn_80216D28();
+    suppressUiKeySound();
     return 0;
 }
 #pragma scheduling reset
@@ -2429,7 +2429,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
 
 #pragma pop
 
-extern int fn_80216D28();
+extern int suppressUiKeySound();
 extern int fn_8025C204(int);
 extern unsigned char lbl_8055F684;
 extern void *lbl_8055F698;
@@ -2515,7 +2515,7 @@ void *fn_80283938(void *self, int shouldFree) {
 extern "C" int fn_802839D0(void) {
     /* If the active UI/context object is valid, invoke its vtable slots at
      * +0x24 (next) and +0x20 (get, with lbl_8055F698 as arg), then pass the
-     * results to fn_8025C204(result, value). Otherwise fall back to fn_80216D28. */
+     * results to fn_8025C204(result, value). Otherwise fall back to suppressUiKeySound. */
     class Object {
     public:
         virtual void v0(); virtual void v1(); virtual void v2();
@@ -2531,7 +2531,7 @@ extern "C" int fn_802839D0(void) {
         result = obj->get(lbl_8055F698);
         ((int (*)(int, int))fn_8025C204)(result, value);
     } else {
-        fn_80216D28();
+        suppressUiKeySound();
     }
     return 0;
 }
@@ -2551,7 +2551,7 @@ int fn_80283A50(void) {
     int index;
     index = fn_80283A50_find((void **)lbl_804B30D8[0], (unsigned int)lbl_8055F698, (int)lbl_804B30D8[1]);
     if (index >= 0) return 1;
-    fn_80216D28();
+    suppressUiKeySound();
     return 0;
 }
 
@@ -2579,7 +2579,7 @@ int fn_80283AC8(void) {
     if (selectedIndex >= 0 && *(int *)((char *)((void **)lbl_804B30D8[0])[selectedIndex] + 0x60)) {
         return 1;
     }
-    fn_80216D28();
+    suppressUiKeySound();
     return 0;
 }
 
@@ -2664,7 +2664,7 @@ int fn_80283B58(void) {
             lbl_8055C7E0 = -1;
         }
     } else {
-        fn_80216D28();
+        suppressUiKeySound();
     }
     return 0;
 }
@@ -2767,7 +2767,7 @@ extern "C" int fn_80283E28(void) {
             lbl_8055C7E0 = -1;
         }
     } else {
-        fn_80216D28();
+        suppressUiKeySound();
     }
     return 0;
 }

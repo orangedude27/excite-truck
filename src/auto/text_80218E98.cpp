@@ -394,7 +394,7 @@ extern "C" void *lbl_8033EC2C[];
 #pragma pop
 extern "C" f32 getActiveTimeSeconds(void);
 extern "C" s32 fn_80228F40(s32, s32);
-extern "C" s32 fn_80216D28();
+extern "C" s32 suppressUiKeySound();
 extern "C" s32 selectNextMenuEntry(s32);
 extern "C" s32 selectPreviousMenuEntry(s32);
 extern "C" s32 getCurrentUIContext(void);
@@ -2578,14 +2578,14 @@ extern "C" char lbl_80558DC4[];
     case 0x127:
         ((Selector *)*(void **)((u8 *)widget + 0x2A4))->moveNext();
         /* lbl_80558DC4 is an epsilon (0x34 read as a float, about 7e-43), so this
-           is "the position did not change": fn_80216D28 mutes the UI key sound */
+           is "the position did not change": suppressUiKeySound mutes the UI key sound */
         if ((f32)FN8021C18C_ABS((double)(before - ((Selector *)*(void **)((u8 *)widget + 0x2A4))->value())) <= *(f32 *)&lbl_80558DC4)
-            fn_80216D28();
+            suppressUiKeySound();
         return 1;
     case 0x125:
         ((Selector *)*(void **)((u8 *)widget + 0x2A4))->movePrev();
         if ((f32)FN8021C18C_ABS((double)(before - ((Selector *)*(void **)((u8 *)widget + 0x2A4))->value())) <= *(f32 *)&lbl_80558DC4)
-            fn_80216D28();
+            suppressUiKeySound();
         return 1;
     case 0x126:
         if (*(s32 *)((u8 *)*(void **)((u8 *)widget + 0x2C) + 0x494) > 1) {
@@ -2810,7 +2810,7 @@ extern "C" f32 fabsf(f32);
     case MENU_KEY_RIGHT:
         if (item->editing) {
             item->value->increment();
-            if ((f32)__fabs((double)(valueBefore - item->value->get())) <= *(f32 *)&lbl_80558DC4) fn_80216D28();
+            if ((f32)__fabs((double)(valueBefore - item->value->get())) <= *(f32 *)&lbl_80558DC4) suppressUiKeySound();
             return 1;
         }
         if (item->screen->entryCount > 1) { ((void (*)(MenuScreen *))MoveSelectionRight)(item->screen); return 1; }
@@ -2818,7 +2818,7 @@ extern "C" f32 fabsf(f32);
     case MENU_KEY_LEFT:
         if (item->editing) {
             item->value->decrement();
-            if ((f32)__fabs((double)(valueBefore - item->value->get())) <= *(f32 *)&lbl_80558DC4) fn_80216D28();
+            if ((f32)__fabs((double)(valueBefore - item->value->get())) <= *(f32 *)&lbl_80558DC4) suppressUiKeySound();
             return 1;
         }
         if (item->screen->entryCount > 1) { ((void (*)(MenuScreen *))MoveSelectionLeft)(item->screen); return 1; }
@@ -3458,7 +3458,7 @@ extern "C" s32 fn_8021D8D4(void *self) {
     return 4;
 }
 
-extern "C" s32 fn_80216D28();
+extern "C" s32 suppressUiKeySound();
 extern "C" s32 updateUiAnimationClock(s32);
 extern "C" f32 getActiveTimeSeconds();
 /* Handle a menu/navigation input for this widget: verify resource state, then trigger actions (0x125/0x127) or navigate the parent list (0x126/0x128), returning 1 when handled. */ extern "C" s32 routeMenuInput(void *widget, s32 command) {
@@ -3498,7 +3498,7 @@ extern "C" f32 getActiveTimeSeconds();
             (*(ClassB **)((u8 *)widget + 0x254))->v7();
             *(f32 *)((u8 *)widget + 0x264) = getActiveTimeSeconds();
         } else {
-            fn_80216D28();
+            suppressUiKeySound();
         }
         return 1;
 
@@ -3507,7 +3507,7 @@ extern "C" f32 getActiveTimeSeconds();
             (*(ClassB **)((u8 *)widget + 0x254))->v6();
             *(f32 *)((u8 *)widget + 0x260) = getActiveTimeSeconds();
         } else {
-            fn_80216D28();
+            suppressUiKeySound();
         }
         return 1;
 
@@ -4588,7 +4588,7 @@ extern "C" s32 fn_8021F848(void *arg0, s32 arg1) {
         if (t < min) t = min;
         if (t > *(f32 *)((u8 *)arg0 + 0x24c)) t = *(f32 *)((u8 *)arg0 + 0x24c);
         *value = t;
-        if ((f32)__fabs((double)(**(f32 **)((u8 *)arg0 + 0x250) - old)) <= *(f32 *)&lbl_80558DC4) fn_80216D28();
+        if ((f32)__fabs((double)(**(f32 **)((u8 *)arg0 + 0x250) - old)) <= *(f32 *)&lbl_80558DC4) suppressUiKeySound();
         return 1;
     }
     case 0x125: {
@@ -4602,7 +4602,7 @@ extern "C" s32 fn_8021F848(void *arg0, s32 arg1) {
         if (t < min) t = min;
         if (t > *(f32 *)((u8 *)arg0 + 0x24c)) t = *(f32 *)((u8 *)arg0 + 0x24c);
         *value = t;
-        if ((f32)__fabs((double)(**(f32 **)((u8 *)arg0 + 0x250) - old)) <= *(f32 *)&lbl_80558DC4) fn_80216D28();
+        if ((f32)__fabs((double)(**(f32 **)((u8 *)arg0 + 0x250) - old)) <= *(f32 *)&lbl_80558DC4) suppressUiKeySound();
         return 1;
     }
     case 0x126: {
@@ -5072,7 +5072,7 @@ extern "C" s32 fn_80220948(void *menu, s32 msg) {
         if (*index < *(s32 *)((u8 *)menu + 0x254) - 1)
             *index = *index + 1;
         else
-            fn_80216D28();
+            suppressUiKeySound();
         return 1;
     }
     case 0x125: {
@@ -5080,7 +5080,7 @@ extern "C" s32 fn_80220948(void *menu, s32 msg) {
         if (*index > *(s32 *)((u8 *)menu + 0x250))
             *index = *index - 1;
         else
-            fn_80216D28();
+            suppressUiKeySound();
         return 1;
     }
     case 0x126:

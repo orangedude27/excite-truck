@@ -514,7 +514,7 @@ extern "C" s32 fn_8024EC3C(void) {
     extern unsigned int lbl_8055F2EC;
     extern s32 fn_80129800(void *, int);
     extern s32 fn_802E4A10(void);
-    extern void fn_80216D28(void);
+    extern void suppressUiKeySound(void);
     extern s32 fn_80214D50(s32);
     s32 flagsSatisfied = 0;
     if (fn_80129800((void *)fn_802E4A10(), 5) != 0) {
@@ -528,7 +528,7 @@ extern "C" s32 fn_8024EC3C(void) {
     }
     return 1;
 do_fallback:
-    fn_80216D28();
+    suppressUiKeySound();
     fn_80214D50(1);
     return 0;
 }
@@ -1354,7 +1354,7 @@ __declspec(section ".data") extern f32 lbl_80558DC4;
 extern "C" s32 fn_80250204(void *arg0, s32 arg1, M2C_UNK arg_sp0) {
     typedef signed char s8;
     extern f32 lbl_80558DC4;
-    extern void fn_80216D28(void);
+    extern void suppressUiKeySound(void);
     extern s32 fn_80214D50(s32);
     class Selector { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void *get0(s32); virtual s32 get1(s32); virtual void *get2(s32); virtual s32 get3(s32); };
     class Table { public: virtual void t0(); virtual void t1(); virtual void t2(); virtual void t3(); virtual void t4(); virtual void t5(); virtual void t6(); virtual void t7(); virtual void t8(); virtual void t9(); virtual void t10(); virtual void t11(); virtual void t12(); virtual void t13(); virtual void t14(); virtual void t15(); virtual void t16(); virtual void t17(); virtual void t18(); virtual void t19(); virtual void t20(); virtual void t21(); virtual void fill(s32, void *, void *); };
@@ -1442,7 +1442,7 @@ copy_c125_continue: ; } while (1);
             var_r4_4 = M2C_FIELD(((u8 *)M2C_FIELD(arg0, s32 *, 0xCC) + (M2C_FIELD(arg0, s32, 0x2C) * 0x14)), s32, 0x10);
             if (var_r4_4 == 0) var_r4_4 = M2C_FIELD((temp_r21_2 + (var_r5_4 * 4)), s32, 0x64);
             fn_80255918(M2C_FIELD(arg0, void **, 0x4C), var_r4_4);
-        } else { fn_80216D28(); fn_80214D50(1); }
+        } else { suppressUiKeySound(); fn_80214D50(1); }
         return 1;
     case 0x127:
         temp_r27_2 = temp_r22 + 1;
@@ -1514,7 +1514,7 @@ copy_c127_continue: ; } while (1);
             var_r4_8 = M2C_FIELD(((u8 *)M2C_FIELD(arg0, s32 *, 0xCC) + (M2C_FIELD(arg0, s32, 0x2C) * 0x14)), s32, 0x10);
             if (var_r4_8 == 0) var_r4_8 = M2C_FIELD((temp_r21_3 + (var_r5_8 * 4)), s32, 0x64);
             fn_80255918(M2C_FIELD(arg0, void **, 0x4C), var_r4_8);
-        } else { fn_80216D28(); fn_80214D50(1); }
+        } else { suppressUiKeySound(); fn_80214D50(1); }
         return 1;
     case 0x126:
     case 0x128:
@@ -1596,8 +1596,8 @@ copy_c128_continue: ; } while (1);
                 var_r4_12 = M2C_FIELD(((u8 *)M2C_FIELD(arg0, s32 *, 0xCC) + (M2C_FIELD(arg0, s32, 0x2C) * 0x14)), s32, 0x10);
                 if (var_r4_12 == 0) var_r4_12 = M2C_FIELD((temp_r22_2 + (var_r5_12 * 4)), s32, 0x64);
                 fn_80255918(M2C_FIELD(arg0, void **, 0x4C), var_r4_12);
-            } else fn_80216D28();
-        } else { fn_80216D28(); fn_80214D50(1); }
+            } else suppressUiKeySound();
+        } else { suppressUiKeySound(); fn_80214D50(1); }
         return 1;
     default:
         return 0;
@@ -1728,7 +1728,7 @@ void fn_802514B4(void *arg0, s32 arg1, f32 x, f32 y, f32 w, f32 h) {
 #pragma scheduling on
 
 #pragma cplusplus on
-extern "C" void fn_80216D28(void);
+extern "C" void suppressUiKeySound(void);
 extern "C" s32 fn_80214D50(s32);
 extern "C" void fn_80255918(void *, s32);
 extern "C" void boundedSprintf(void *, s32, void *, ...);
@@ -1807,7 +1807,7 @@ extern "C" void boundedSprintf(void *, s32, void *, ...);
             goto done_1;
         }
 
-        fn_80216D28();
+        suppressUiKeySound();
         fn_80214D50(1);
     done_1:
         return 1;
@@ -1879,7 +1879,7 @@ extern "C" void boundedSprintf(void *, s32, void *, ...);
             goto done_2;
         }
 
-        fn_80216D28();
+        suppressUiKeySound();
         fn_80214D50(1);
     done_2:
         return 1;
