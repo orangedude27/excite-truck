@@ -304,7 +304,7 @@ void *fn_801B591C(void *self, s32 deleteFlag) {
 
 extern s32 lbl_8055E6E8;
 extern s32 lbl_8055E6EC;
-extern u8 lbl_80435EC8[];
+extern u8 gBpxBuildWorkspace[];
 extern void fn_801A49FC(void *);
 extern void fn_80128658(void *);
 /* Init callback for fn_8002F37C: zero a quad-tree node's three words (nodes,
@@ -317,32 +317,32 @@ void *fn_801B5984(void *node) {
 }
 
 void fn_801B59A4(void *arg0, s32 arg1, s32 arg2) {
-    extern u8 lbl_80435EC8[];
+    extern u8 gBpxBuildWorkspace[];
     struct Entry { struct Entry *nodes; s32 count; struct Entry *children; } *entry = (struct Entry *)arg0;
     struct Holder { s32 p; } idxHolder;
     s32 *idx = &idxHolder.p;
     u16 *records; u16 *record; struct Entry *node; u16 value;
     s32 offset; s32 childStart; s32 w;
-    s32 max = *(s32 *)(lbl_80435EC8 + 4);
-    if (arg2 >= max) { *(s32 *)(lbl_80435EC8 + 4) = arg2 + 1; }
-    records = *(u16 **)(lbl_80435EC8 + 0xC);
-    records[arg2 * 4] = *(s32 *)lbl_80435EC8;
+    s32 max = *(s32 *)(gBpxBuildWorkspace + 4);
+    if (arg2 >= max) { *(s32 *)(gBpxBuildWorkspace + 4) = arg2 + 1; }
+    records = *(u16 **)(gBpxBuildWorkspace + 0xC);
+    records[arg2 * 4] = *(s32 *)gBpxBuildWorkspace;
     record = records + arg2 * 4;
-    record[1] = *(s32 *)lbl_80435EC8 + (u16)entry->count;
+    record[1] = *(s32 *)gBpxBuildWorkspace + (u16)entry->count;
     record[3] = 0;
-    if (entry->children != NULL) { record[2] = *(s32 *)(lbl_80435EC8 + 4); } else { record[2] = 0; }
+    if (entry->children != NULL) { record[2] = *(s32 *)(gBpxBuildWorkspace + 4); } else { record[2] = 0; }
     node = entry->nodes;
     while (node != NULL) {
         value = (u16)node->count;
-        *idx = *(s32 *)(lbl_80435EC8 + 0x10);
-        (*(u16 **)(lbl_80435EC8 + 0x18))[(*idx)++] = value;
-        *(s32 *)(lbl_80435EC8 + 0x10) = *idx;
+        *idx = *(s32 *)(gBpxBuildWorkspace + 0x10);
+        (*(u16 **)(gBpxBuildWorkspace + 0x18))[(*idx)++] = value;
+        *(s32 *)(gBpxBuildWorkspace + 0x10) = *idx;
         node = *(struct Entry **)((u8 *)node + 8);
     }
-    *(s32 *)lbl_80435EC8 = *(s32 *)lbl_80435EC8 + entry->count;
+    *(s32 *)gBpxBuildWorkspace = *(s32 *)gBpxBuildWorkspace + entry->count;
     if (entry->children != NULL) {
         childStart = record[2];
-        *(s32 *)(lbl_80435EC8 + 4) += 4;
+        *(s32 *)(gBpxBuildWorkspace + 4) += 4;
         w = 0; offset = 0;
         do {
             fn_801B59A4((u8 *)entry->children + offset, arg1 + 1, childStart++);
@@ -355,7 +355,7 @@ void fn_801B5AE4(void) {
     /* Reset the BPX quad-tree linking allocator: zero both node counters and clear its 0x1C-byte state block. */
     u8 *workspace;
     lbl_8055E6E8 = 0;
-    workspace = lbl_80435EC8;
+    workspace = gBpxBuildWorkspace;
     lbl_8055E6EC = 0;
     memset(workspace, 0, 0x1C);
 }
@@ -517,12 +517,12 @@ void *fn_801B5D30(s32 *arg0)
   lbl_8055E6F0 = 0;
   lbl_8055E6F4 = operatorNewArray(0x60000, lbl_80335ED4);
   fn_801B5B04(tmp2, (void **) obj->p, obj->count);
-  memset(lbl_80435EC8, 0, 0x1C);
-  *((s32 *) lbl_80435EC8) = 0;
-  *((s32 *) (lbl_80435EC8 + 8)) = lbl_8055E6E8;
-  *((s32 *) (lbl_80435EC8 + 0xC)) = obj->tail;
-  *((s32 *) (lbl_80435EC8 + 0x14)) = obj->e6ec;
-  *((s32 *) (lbl_80435EC8 + 0x18)) = obj->q;
+  memset(gBpxBuildWorkspace, 0, 0x1C);
+  *((s32 *) gBpxBuildWorkspace) = 0;
+  *((s32 *) (gBpxBuildWorkspace + 8)) = lbl_8055E6E8;
+  *((s32 *) (gBpxBuildWorkspace + 0xC)) = obj->tail;
+  *((s32 *) (gBpxBuildWorkspace + 0x14)) = obj->e6ec;
+  *((s32 *) (gBpxBuildWorkspace + 0x18)) = obj->q;
   fn_801B59A4(tmp2, 0, 0);
   fn_80128670(lbl_8055E6F4);
   lbl_8055E6F4 = NULL;
