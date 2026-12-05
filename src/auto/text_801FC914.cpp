@@ -24,7 +24,7 @@ struct PathPoolTable {
 
 // One entry of a path spawner's list (the spawner object keeps 4 of them at +4,
 // count at +0x94; fn_801FE88C fills one from the archive). fn_801FEDA4 spawns a
-// prop from the pool named here, fn_801FEC74 hands it back.
+// prop from the pool named here, restockPathObject hands it back.
 struct PathSpawnEntry {
     void *source;          // +0x00: object to place the prop at (position +0x10, quaternion +0x1C)
     char poolName[0x10];   // +0x04: pool the prop is taken from, matched with stricmp
@@ -164,7 +164,7 @@ extern "C" void fn_801FD3F0(void*, float);
 
 extern "C" void fn_801FD5E8(void* = 0, float = 0);
 extern "C" void advanceLinearPathTMH(void*, float);
-extern "C" void fn_801FEC74(void*);
+extern "C" void restockPathObject(void*);
 extern "C" void Abend_Panic(const char*, ...);
 extern "C" const char lbl_8033B618[];
 extern "C" float fn_802C99E8(float);
@@ -935,7 +935,7 @@ extern "C" void fn_801FD5E8(void* arg0, float farg0) {
         char* nextNode2 = GetTrackNodeLinear(*(char**)(*(char* volatile*)(tmh + 4)), *(int*)(tmh + 0x3C) + 1);
         *(float*)(tmh + 0x68) = *(float*)(nextNode2 + 0x1C);
     } else {
-        fn_801FEC74(tmh);
+        restockPathObject(tmh);
         *(void**)(tmh + 4) = 0;
         *(int*)(tmh + 0x3C) = -1;
         return;
@@ -1443,7 +1443,7 @@ found:
     }
 }
 
-extern "C" void fn_801FEC74(void *arg) {
+extern "C" void restockPathObject(void *arg) {
     // Return a path object to the pool named by its first field: find that pool,
     // remove the object from the pool's in-use list, and push it back onto the
     // unused list. Logs (and carries on) if the pool or the in-use slot is missing.
