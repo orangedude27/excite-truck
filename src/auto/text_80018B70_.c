@@ -91,7 +91,7 @@ extern "C" void collectScheduleUnlockables(void) {
     extern int qsortWrapper(void *, int, int, void *);
     extern const char sUnlockableKeyType[] __attribute__((section(".sdata")));
     extern const char sUnlockableKeyName[] __attribute__((section(".sdata")));
-    extern const char lbl_80558C40[] __attribute__((section(".sdata")));
+    extern const char sUnlockableKeyPoints[] __attribute__((section(".sdata")));
     int *record;
     register int matchCount = 0;
     register int itemIndex = 0;
@@ -108,7 +108,7 @@ extern "C" void collectScheduleUnlockables(void) {
             *(int *)(lbl_80357E0C + 4) = *(int *)(lbl_80357E0C + 4) + 1;
             record[0] = (int)item->value(sUnlockableKeyType);
             record[1] = (int)item->value(sUnlockableKeyName);
-            record[2] = (int)item->other(lbl_80558C40);
+            record[2] = (int)item->other(sUnlockableKeyPoints);
             *((char *)record + 0xC) = (char)zeroValue;
             record[4] = matchCount++;
         }
