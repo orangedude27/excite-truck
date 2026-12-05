@@ -344,7 +344,7 @@ extern "C" void fn_80165FAC(void) {
 #pragma scheduling invalid_target
 /* Finds the first free slot (0x14-byte entries at roleEntryTable, field +0x10 == -1),
  * marks it with the given id, and returns a pointer to that slot, or NULL if none. */
-void *fn_80166040(int id) {
+void *claimFreeRoleEntry(int id) {
     void *base;
     void *cur;
     void *found;
@@ -1011,7 +1011,7 @@ float fn_80166F90(float * __restrict params) {
 #pragma push
 #pragma cplusplus on
 extern int fn_801B8570(void);
-extern void *fn_80166040(int);
+extern void *claimFreeRoleEntry(int);
 extern float lbl_805618A0, lbl_805618DC, lbl_805618E0, lbl_805618E4;
 /* Update this effect entry's role slot: release it and randomize the timers when the racer check fails, otherwise claim a free role slot and randomize the timers. */ extern "C" void updateEffectEntry(void *effectEntry, register void **racerObject) {
     /* Update this effect entry's active slot and schedule its next event times:
@@ -1054,7 +1054,7 @@ extern float lbl_805618A0, lbl_805618DC, lbl_805618E0, lbl_805618E4;
         return;
     }
 
-    slot = fn_80166040(entry->unk0);
+    slot = claimFreeRoleEntry(entry->unk0);
     {
         void *oldSlot = entry->unk58;
         if (oldSlot != 0) {
