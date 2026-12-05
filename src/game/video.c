@@ -31,11 +31,11 @@ extern char lbl_8034CB68[];
  extern void fn_80128668(); /* free to the system heap */
  extern void fn_80128670(); /* free to the system heap */
  /* SimpleHeap dump text, shared with the twin heap in texture.c:
-    lbl_8034BAEC "SimpleHeap Destroyed with pending allocations" (panic)
+    sSimpleHeapDestroyedMsg "SimpleHeap Destroyed with pending allocations" (panic)
     lbl_8034BB1C "~SimpleHeap"          lbl_8034BB9C "Allocated:"
     lbl_8034BBA8 "SimpleHeap dump: %s"  lbl_8034BB88 "\tuser ptr %8.8p: %d"
     lbl_8034BB7C "\t%dK total"          (lbl_8034BB68/BB5C reuse those two) */
- extern char lbl_8034BAEC[], lbl_8034BB1C[], lbl_8034BB5C[], lbl_8034BB68[];
+ extern char sSimpleHeapDestroyedMsg[], lbl_8034BB1C[], lbl_8034BB5C[], lbl_8034BB68[];
  extern char lbl_8034BB7C[], lbl_8034BB88[], lbl_8034BB9C[], lbl_8034BBA8[];
  extern char lbl_8034CB68[];
  extern char lbl_8055D098; /* "Free:" */
@@ -1026,7 +1026,7 @@ extern void fn_801176FC(s32, void *);
                 block = block->next;
             }
             Abend_Log(lbl_8034BB5C, freeBytes >> 10); /* "\t%dK total" */
-            Abend_Panic(lbl_8034BAEC); /* panic: "SimpleHeap Destroyed with pending allocations" */
+            Abend_Panic(sSimpleHeapDestroyedMsg); /* panic: "SimpleHeap Destroyed with pending allocations" */
         }
         fn_80128668((void *)heap);
     }

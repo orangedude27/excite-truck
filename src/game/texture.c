@@ -1079,7 +1079,7 @@ void fn_802CB424(void)
   }
   *((void **) lbl_8055FCBC) = m;
 }
-extern char lbl_8034BAEC[];
+extern char sSimpleHeapDestroyedMsg[];
 extern char lbl_8034BB1C[];
 extern char lbl_8034BB5C[];
 extern char lbl_8034BB68[];
@@ -1131,7 +1131,7 @@ void fn_802CB6B4(void)
           }
 
           Abend_Log(lbl_8034BB5C, secondTotal >> 10);
-          Abend_Panic(lbl_8034BAEC);
+          Abend_Panic(sSimpleHeapDestroyedMsg);
         }
         fn_80128668(manager);
       }
@@ -1618,54 +1618,67 @@ int fn_802CC10C(void *arg0, int arg1, int arg2, int arg3) {
 #pragma optimization_level reset
 
 extern char lbl_8034BB28[];
-void *fn_802CC2C8(void *arg0, int arg1) {
-    volatile int *manager = (volatile int *)arg0;
-    int size = manager[1];
-    int mask = ~size;
-    int aligned = (arg1 + size) & mask;
-    char *node = (char *)0x80000000;
-    char **link = (char **)((char *)arg0 + 8);
-    int best = (int)node - 1;
-    char **choice = 0;
-    void *result = 0;
-    int s2;
-    while (node != 0) {
-        int start = *(int *)(node + 4);
-        if (start >= aligned && best > start) {
-            choice = link;
-            best = start;
-        }
-        link = (char **)(node + 8);
-        node = *link;
+void *fn_802CC2C8(void *arg0, int arg1)
+{
+  volatile int *manager = (volatile int *) arg0;
+  int size = manager[1];
+  int mask = ~size;
+  int aligned = (((unsigned char) arg1) + size) & mask;
+  char *node = (char *) 0x80000000;
+  void *result = 0;
+  char **link = (char **) (((char *) arg0) + 8);
+  int best = ((int) node) - 1;
+  char **choice = 0;
+  int s2;
+  int temp;
+  while (node != 0)
+  {
+    int start = *((int *) (node + 4));
+    if ((start >= aligned) && (best > start))
+    {
+      choice = link;
+      best = start;
     }
-    if (choice != 0) {
-        char *block = *choice;
-        char *next = *(char **)(block + 8);
-        char *split = 0;
-        int remaining = *(int *)(block + 4) - aligned;
-        if (remaining > (((size + 0x10) & mask) + 0x20)) {
-            char *p = block + size + aligned;
-            *(int *)(p + 1) = 0xABCFEED0;
-            split = p + 1;
-            *(int *)(p + 9) = 0;
-            s2 = manager[1];
-            *(int *)(p + 5) = remaining - ((s2 + 0x10) & ~s2);
-            *(void **)(p + 0xD) = arg0;
-            *(int *)(block + 4) = aligned;
-        }
-        if (split != 0) {
-            *(char **)(split + 8) = next;
-            *choice = split;
-        } else {
-            *choice = next;
-        }
-        *(char **)(block + 8) = *(char **)((char *)arg0 + 0xC);
-        *(char **)((char *)arg0 + 0xC) = block;
-        result = block + manager[1] + 1;
+    link = (char **) (node + 8);
+    node = *link;
+  }
+
+  if (choice != 0)
+  {
+    char *block = *choice;
+    char *next = *((char **) (block + 8));
+    char *split = 0;
+    int remaining = (*((int *) (block + 4))) - aligned;
+    temp = (mask & (size + 0x10)) + 0x20;
+    if (remaining > temp)
+    {
+      char *p = (block + size) + aligned;
+      *((int *) (p + 1)) = 0xABCFEED0;
+      split = p + 1;
+      *((int *) (p + 9)) = 0;
+      s2 = manager[1];
+      *((int *) (p + 5)) = remaining - ((s2 + 0x10) & (~s2));
+      *((void **) (p + 0xD)) = arg0;
+      *((int *) (block + 4)) = aligned;
     }
-    if (result == 0 && *(unsigned char *)arg0 != 0)
-        Abend_Panic(lbl_8034BB28);
-    return result;
+    if (split != 0)
+    {
+      *((char **) (split + 8)) = next;
+      *choice = split;
+    }
+    else
+    {
+      *choice = next;
+    }
+    *((char **) (block + 8)) = *((char **) (((char *) arg0) + 0xC));
+    *((char **) (((char *) arg0) + 0xC)) = block;
+    result = (block + manager[1]) + 1;
+  }
+  if ((result == 0) && ((*((unsigned char *) arg0)) != 0))
+  {
+    Abend_Panic(lbl_8034BB28);
+  }
+  return result;
 }
 
 /* Return the SimpleHeap handle used for texture allocations: the scene context
