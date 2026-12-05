@@ -26,7 +26,7 @@ extern void *fn_802B23A8(void *, void *, void *);
 extern int fn_802B2C44(void *);
 extern char lbl_8034A2C4[];
 extern char lbl_8034A2D8[];
-extern char lbl_8055CDC8;
+extern char matNameFmtStr;
 extern char lbl_8055CDD0;
 
 #pragma dont_inline on
@@ -405,7 +405,7 @@ extern "C" void buildMatListFromModel(void *model) {
         fn_802B2C7C(materials);
         matIndex = 1;
         do {
-            boundedSprintf(matName, 0x10, (const char *)&lbl_8055CDC8, matIndex);
+            boundedSprintf(matName, 0x10, (const char *)&matNameFmtStr, matIndex);
             if (((int (*)(void *, void *))fn_802B2C44)(modelObj, matName) == 0)
                 break;
             material = operatorNew(0x454, lbl_8034A2D8);
