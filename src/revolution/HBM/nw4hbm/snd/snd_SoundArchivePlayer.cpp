@@ -210,6 +210,9 @@ detail::PlayerHeap* SoundArchivePlayer::CreatePlayerHeap(void* buffer, u32 buffe
 }
 
 bool SoundArchivePlayer::SetupSoundPlayer(const SoundArchive* arc, void** buffer, void* end) {
+    // Carve the SoundPlayer array and each player's per-sound heaps out of the
+    // supplied memory buffer, placement-newing the players and copying each
+    // archive player's info; returns false if the buffer would overrun `end`.
     u32 playerCount = arc->GetPlayerCount();
     u32 requireSize = playerCount * sizeof(SoundPlayer);
 
