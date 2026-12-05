@@ -27,7 +27,7 @@ extern void Abend_Log(const char *, ...);
 extern void KERNEL_GetTimeMs(void);
 extern void operatorNew(void *, void *);
 extern char lbl_8034CB68[];
- extern void *lbl_8055FEEC; /* SimpleHeap backing memory (0x600000 bytes) */
+ extern void *gSimpleHeapMem; /* SimpleHeap backing memory (0x600000 bytes) */
  extern void fn_80128668(); /* free to the system heap */
  extern void fn_80128670(); /* free to the system heap */
  /* SimpleHeap dump text, shared with the twin heap in texture.c:
@@ -974,10 +974,10 @@ extern void fn_801176FC(s32, void *);
     fn_80116E54(&fn_8011A168, &lbl_8055D150);
     fn_801282EC(0x80);
     fn_801282F4();
-    lbl_8055FEEC = operatorNewArray(0x600000, &lbl_8055D158);
+    gSimpleHeapMem = operatorNewArray(0x600000, &lbl_8055D158);
     heapHead = ((void *(*)(u32, void *))operatorNew)(0x10, &lbl_8055D160);
     if (heapHead != 0) {
-        register void *freeBlock = lbl_8055FEEC;
+        register void *freeBlock = gSimpleHeapMem;
         *(u32 *)((char *)heapHead + 0xC) = 0;
         *(u32 *)((char *)heapHead + 4) = 0x1F;
         *(u32 *)freeBlock = 0xABCFEED0;
@@ -997,7 +997,7 @@ extern void fn_801176FC(s32, void *);
  * first dumps the heap -- "SimpleHeap dump: ~SimpleHeap", then every allocated
  * and every free block with its user pointer and size and the two totals in K
  * -- and panics with "SimpleHeap Destroyed with pending allocations". Either
- * way the heap header and its backing memory (lbl_8055FEEC) go back to the
+ * way the heap header and its backing memory (gSimpleHeapMem) go back to the
  * system heap and both globals are cleared. */
 /* Destroy the global SimpleHeap: if blocks are still allocated, dump both block lists and panic; otherwise free the heap header and its backing memory and clear both globals. */ void destroySimpleHeap(void) {
     register u32 allocatedTotal;
@@ -1031,8 +1031,8 @@ extern void fn_801176FC(s32, void *);
         fn_80128668((void *)heap);
     }
     gSimpleHeap = 0;
-    fn_80128670(lbl_8055FEEC);
-    lbl_8055FEEC = 0;
+    fn_80128670(gSimpleHeapMem);
+    gSimpleHeapMem = 0;
 }
 
 #pragma push
@@ -1330,7 +1330,7 @@ extern void *fn_802E0C04(u32);
 extern void fn_802E0D44(u32);
 extern char lbl_8034CBD0[];
 extern u8 lbl_8055D150, lbl_8055D158, lbl_8055D160;
-extern void *gSimpleHeap, *lbl_8055FEEC;
+extern void *gSimpleHeap, *gSimpleHeapMem;
 /* Movie-layer query stub: always answers 0.  The movie player's wrapper
  * fn_802ED040 hands it the handle stored in its MoviePlayInfo record (the one
  * fn_802E11A4 opened) and drops the answer, so whatever movie state this would
