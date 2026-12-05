@@ -306,14 +306,14 @@ extern s32 fontGlyphHeight(s32);
 extern s32 lbl_8055D490;
 extern f32 lbl_805602C8;
 extern f64 lbl_80560268;
-/* The UI's 9-slice frame art set: fn_8000F498 opens it by name, fn_80011278
+/* The UI's 9-slice frame art set: fn_8000F498 opens it by name, drawUiFrameAlt
  * lays its nine pictures as a frame, fn_8000F4BC releases it. */
 extern s32 lbl_8055D4D4;
 #define frameArtSet lbl_8055D4D4
 /**
  * Caches the UI's 9-slice frame art set: opens the ArtSet named by `name`
  * (forwarded in r3 from the UI config table) and stores its handle in
- * frameArtSet for later use by fn_80011278 / fn_8000F4BC.
+ * frameArtSet for later use by drawUiFrameAlt / fn_8000F4BC.
  */
 void fn_8000F498(const char *name) {
     frameArtSet = ArtSetGet(name);
@@ -322,7 +322,7 @@ void fn_8000F498(const char *name) {
 
 /* Shuts the UI frame art down: drops this module's reference to the 9-slice
  * frame art set that fn_8000F498 cached at startup (ArtSetGet opens it by
- * name, fn_80011278 lays its nine pictures as the frame) and clears the slot,
+ * name, drawUiFrameAlt lays its nine pictures as the frame) and clears the slot,
  * so the art set is freed once nothing else holds it.  Called by the UI module's
  * shutdown fn_8000FB44. */
 void fn_8000F4BC(void) {
@@ -1549,7 +1549,7 @@ void fn_8001123C(s32 playerIndex) {
 #undef DrawHudList_2
 }
 
-void fn_80011278(s32 color) {
+void drawUiFrameAlt(s32 color) {
     /* Alternate entry to the 9-slice frame drawer: tail-call fn_80011280 with the
        cached frame art-set handle (lbl_8055D4D4) in its second slot, forwarding
        color and the four float coords/scales still live in the float registers. */

@@ -63,7 +63,7 @@ extern "C" void *lbl_8032D1D8;
 extern "C" f32 fn_801451DC(s32, f32);
 extern "C" f32 fn_801452B4(f32);
 extern "C" void fn_800104B0(s32, s32, s32, f32, f32, f32);
-extern "C" void fn_80011278(s32, f32, f32, f32, f32);
+extern "C" void drawUiFrameAlt(s32, f32, f32, f32, f32);
 extern "C" f32 lbl_805615D4;
 extern "C" void drawScreenQuad(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void fn_80148DFC(void *);
@@ -2196,7 +2196,7 @@ extern "C" void fn_80147F30(s32 color, s32 param1, s32 layer,
     fn_80011630(color, param1, layer, transformedX, transformedY, z, scaleX,
                 scaleY, rot, param7, param8, param9, param10);
 }
-/* Draw the 9-slice frame the style describes: fn_80011278 lays the default
+/* Draw the 9-slice frame the style describes: drawUiFrameAlt lays the default
  * art set's nine pictures (four corners, four edges, centre) over the box,
  * tinted with the packed colour `color`.  The width is unscaled by the
  * aspect ratio when the style's 0x20 placement flag is set, and the position
@@ -2213,7 +2213,7 @@ extern "C" void fn_80147FF0(void * __restrict arg0, s32 color) {
     f32 x = style->x;
     s32 placeMode = style->mode;
     f32 screenX = ((f32 (*)(s32, f32))fn_801451DC)(placeMode, x);
-    fn_80011278(color, screenX, screenY, scaledWidth, style->height);
+    drawUiFrameAlt(color, screenX, screenY, scaledWidth, style->height);
 }
 
 extern "C" void fn_80011280(s32, s32, f64, f64, f32, f32);
