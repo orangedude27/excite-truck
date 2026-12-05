@@ -58,6 +58,8 @@ u16 CharStrmReader::ReadNextCharCP1252() {
 }
 
 u16 CharStrmReader::ReadNextCharSJIS() {
+    // Read the next Shift-JIS character, consuming two bytes for a multi-byte
+    // lead byte or a single byte otherwise, and return the resulting code.
     NW4HBMAssertPointerValid_Line(this, 180);
     NW4HBMAssertPointerValid_Line(mCharStrm, 181);
     byte2_t code;
