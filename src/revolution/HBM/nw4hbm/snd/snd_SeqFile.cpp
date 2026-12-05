@@ -48,6 +48,7 @@ SeqFileReader::SeqFileReader(const void* seqData) :
     mDataBlock(NULL) {
     NW4HBMAssertPointerNonnull_Line(seqData, 71);
 
+    // Leave the reader empty if the blob has no valid seq file header.
     if (!IsValidFileHeader(seqData)) {
         return;
     }
