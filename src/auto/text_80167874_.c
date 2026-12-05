@@ -501,30 +501,30 @@ extern "C" void teardownPickupManager(void) {
      * forget every placed pickup, reset the placed count of the five pickup
      * types (lbl_80330020), release their models, destroy the record array the
      * manager holds inline at +0xC and free the manager itself. */
-    PickupTypeInfo *entry;
-    PickupTypeInfo *types;
-    s32 i;
+    PickupTypeInfo *typeInfo;
+    PickupTypeInfo *typeTable;
+    s32 index;
     DummyManager *manager = (DummyManager *)(u32)lbl_8055E354;
     if (manager != 0) {
-        types = (PickupTypeInfo *)lbl_80330020;
-        types[0].placedCount = 0;
-        types[1].placedCount = 0;
-        types[2].placedCount = 0;
-        types[3].placedCount = 0;
-        types[4].placedCount = 0;
-        i = manager->recordCount;
-        while (i-- > 0) {
-            manager->records[i].obj = 0;
+        typeTable = (PickupTypeInfo *)lbl_80330020;
+        typeTable[0].placedCount = 0;
+        typeTable[1].placedCount = 0;
+        typeTable[2].placedCount = 0;
+        typeTable[3].placedCount = 0;
+        typeTable[4].placedCount = 0;
+        index = manager->recordCount;
+        while (index-- > 0) {
+            manager->records[index].obj = 0;
         }
         manager->recordCount = 0;
         manager->entryCount = 0;
         manager->flag1E158 = 0;
-        entry = (PickupTypeInfo *)lbl_80330020;
-        i = 0;
-        for (; i < 5; i++, entry++) {
-            if (entry->modelHandle != -1) {
-                fn_802C6CF8(entry->modelHandle);
-                entry->modelHandle = -1;
+        typeInfo = (PickupTypeInfo *)lbl_80330020;
+        index = 0;
+        for (; index < 5; index++, typeInfo++) {
+            if (typeInfo->modelHandle != -1) {
+                fn_802C6CF8(typeInfo->modelHandle);
+                typeInfo->modelHandle = -1;
             }
         }
         if (&manager->entries != 0 && &manager->entries != 0) {
