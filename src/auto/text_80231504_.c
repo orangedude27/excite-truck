@@ -40,7 +40,7 @@ typedef struct {
     Fn80231D84_Rec *recs;
     s32 count;
 } Fn80231D84_Table;
-extern s32 lbl_8055F050;
+extern s32 gCurrentDrawColor;
 extern s8 lbl_8055F074;
 extern f32 lbl_80563690;
 extern void fn_80233AA4(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
@@ -247,7 +247,7 @@ static inline s32 fn_80231AF0_escape(char *text, f32 w, f32 *adv) {
     s32 eo;
     s32 flag;
     *adv = w;
-    flag = lbl_8055F050;
+    flag = gCurrentDrawColor;
     if (*text == '\\') {
         eo = 0;
         i = 0;
@@ -1348,7 +1348,7 @@ void fn_80233354(u8 *text, u8 *ctx, s32 arg2, s32 flags, f32 x, f32 y, f32 sx, f
 
 #pragma scheduling reset
 extern void fn_8022C8B98(void);
-extern s32 lbl_8055F050;
+extern s32 gCurrentDrawColor;
 extern void fn_80232040(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 extern void fn_80233600(u8 *, s32, s32, s32, f32, f32, f32);
 /* Draw text at (x, y) using the given font, with no picture, default color, and no extra offset. */
@@ -1442,7 +1442,7 @@ void fn_80233AA4(void *fontArg, s32 glyphIndex, f32 x0, f32 y0, f32 x1, f32 y1, 
     if (glyphIndex != 0x20) {
         glyphInfo[0] = glyphIndex * 0x1C;
         glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
-        glyphInfo[1] = lbl_8055F050;
+        glyphInfo[1] = gCurrentDrawColor;
         fillVertex(vertex00, glyphInfo[1], x0, y0, z, *((f32 *) (glyph + 0xC)), *((f32 *) (glyph + 0x10)));
         glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
         fillVertex(vertex10, glyphInfo[1], x1, y0, z, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x10)));
@@ -1506,19 +1506,19 @@ void applyTextAlignmentOffset(u8 *text, u8 *font, f32 *x, f32 *y, s32 flags, f32
 /* Set the current draw color and submit the object to the draw list. */
 void fn_80233DD8(s32 *object, s32 color) {
     s32 drawContext = fn_8022EDC4();
-    lbl_8055F050 = fn_80230B9C(color);
+    gCurrentDrawColor = fn_80230B9C(color);
     fn_802C8B98(*object, (s32)drawContext);
 }
 #pragma scheduling reset
 /* Set the current text/UI draw color from an RGBA value and apply it to the target's draw state. */
 void fn_80233E34(s32 *arg0, s32 arg1, s32 arg2) {
-    lbl_8055F050 = fn_80230B9C(arg2);
+    gCurrentDrawColor = fn_80230B9C(arg2);
     fn_802C8B98(*arg0, arg1);
 }
 
 extern void fn_802C8C04(s32);
 /* Current text/UI draw color, packed RGBA with brightness-scaled red. */
-#define CurrentDrawColor lbl_8055F050
+#define CurrentDrawColor gCurrentDrawColor
 void fn_80233E80(s32 *font, s32 color) {
     /* Set the current draw color from an RGBA value, then submit the font object to the draw list. */
     CurrentDrawColor = fn_80230B9C(color);
@@ -1537,7 +1537,7 @@ extern IndexList_80233EC0 quadIndices;
 #pragma processor 750
 #pragma scheduling invalid_target
 /* Draw one glyph quad for a non-space character: build four vertices from the glyph's
- * UV bounds in the font's 0x1C-byte glyph record (color from CurrentDrawColor/lbl_8055F050),
+ * UV bounds in the font's 0x1C-byte glyph record (color from CurrentDrawColor/gCurrentDrawColor),
  * placed at the rectangle (x0,y0,z0)-(x1,y1,z1), and submit them with index list quadIndices. */
 void drawGlyphQuad(void *arg0, s32 glyphIndex, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1)
 {
@@ -1553,7 +1553,7 @@ void drawGlyphQuad(void *arg0, s32 glyphIndex, f32 x0, f32 y0, f32 z0, f32 x1, f
   {
     glyphInfo[0] = glyphIndex * 0x1C;
     glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
-    glyphInfo[1] = lbl_8055F050;
+    glyphInfo[1] = gCurrentDrawColor;
     fillVertex(out0, glyphInfo[1], x0, y0, z0, *((f32 *) (glyph + 0xC)), *((f32 *) (glyph + 0x18)));
     glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
     fillVertex(out1, glyphInfo[1], x1, y0, z0, *((f32 *) (glyph + 0xC)), *((f32 *) (glyph + 0x10)));
