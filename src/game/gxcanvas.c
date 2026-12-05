@@ -1090,30 +1090,6 @@ void fn_802C4388(int src, s32 x, s32 y, s32 x2, s32 y2, s32 dst, s32 dx, s32 dy)
   }
 }
 #pragma scheduling on
-static __inline u32 gxCanvasBlendRGBA(u32 src, u32 dst)
-{
-  u32 alpha = src >> 24;
-  u32 invAlpha;
-  s32 r;
-  s32 g;
-  s32 b;
-  if (alpha == 0)
-  {
-    return dst;
-  }
-  if (alpha == 0xFF)
-  {
-    return (dst & 0xFF000000) | (src & 0x00FFFFFF);
-  }
-  invAlpha = 0xFF - alpha;
-  r = ((invAlpha * (u8)(dst >> 16)) + (alpha * (u8)(src >> 16))) >> 8;
-  r += r >> 7;
-  g = ((invAlpha * (u8)(dst >> 8)) + (alpha * (u8)(src >> 8))) >> 8;
-  g += g >> 7;
-  b = ((invAlpha * (u8)dst) + (alpha * (u8)src)) >> 8;
-  b += b >> 7;
-  return ((dst & 0xFF000000) | (b & 0xFF)) | (((r & 0xFF) << 16) | ((g & 0xFF) << 8));
-}
 void fn_802C4610(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
 {
   s32 sp1C;
