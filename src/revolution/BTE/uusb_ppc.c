@@ -599,10 +599,10 @@ void UUSB_Register(tUUSB* uusb)
     usb.at_0x13 = 0;
 
     GKI_init_q(&usb.bulk_buffer_q);
-    usb.at_0x38 = 0;
+    usb.bulk_write_count = 0;
 
     GKI_init_q(&usb.intr_buffer_q);
-    usb.at_0x48 = 0;
+    usb.ctrl_write_count = 0;
 
     usb.cmd_buffer_pool = GKI_create_pool(660, 45, 1, NULL);
     usb.acl_buffer_pool = GKI_create_pool(1800, 30, 1, NULL);
