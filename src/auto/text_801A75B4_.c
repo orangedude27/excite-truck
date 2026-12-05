@@ -14,7 +14,7 @@ extern float lbl_8056246C;
 extern int isKeyPressed(unsigned char);
 extern float lbl_80562470;
 extern char lbl_8055A850;
-extern void *fn_801A9234(const char *);
+extern void *findInputBinding(const char *);
 extern int lbl_80435050[]; /* 4 controller configs of 0x64 bytes, reset by the caller's flag */
 typedef struct Rec_801A7A5C { float f[8]; unsigned char b[0x20]; int w[8]; unsigned char c; } Rec_801A7A5C;
 #define CB4_801A7A5C(n) dst->b[n] = src->b[n]; dst->b[n+1] = src->b[n+1]; dst->b[n+2] = src->b[n+2]; dst->b[n+3] = src->b[n+3];
@@ -75,11 +75,11 @@ enum HidKey {
 
 /* A control's binding the way the options code keeps it: the kind of input and
  * the key/axis within it.  fn_801A9110 builds one from a binding's display
- * name, fn_801A9234 finds the table entry one describes, and fn_801A90A4 turns
+ * name, findInputBinding finds the table entry one describes, and fn_801A90A4 turns
  * one back into the name written to the options file. */
 typedef struct InputKeySpec {
     int type;  /* +0x00 binding type (1..6, 0 = unbound) */
-    int unk4;  /* +0x04 zeroed by the callers; fn_801A9234 never compares it */
+    int unk4;  /* +0x04 zeroed by the callers; findInputBinding never compares it */
     int value; /* +0x08 key code, compared as a byte for type 1 */
 } InputKeySpec;
 
@@ -218,7 +218,7 @@ extern int setStringOption(int, int, char *);
 #pragma push
 #pragma scheduling invalid_target
 /* Save a control's binding in the options: resolve the input binding the key
- * spec (an InputKeySpec, see fn_801A9234) describes to its display name, then
+ * spec (an InputKeySpec, see findInputBinding) describes to its display name, then
  * write that name as the string value of option (groupId, valueId). */
 void fn_801A7A08(const char *keySpec, int valueId, int groupId) {
     char bindingName[0x20];
@@ -576,7 +576,7 @@ void fn_801A7DFC(int valueId, const char *bindingName, int groupId) {
 #pragma cplusplus on
 extern "C" void fn_801A7E54(char *dst, int len, const char *name) {
     /* Resolve an input/action key name to its display string into dst (always null-terminated). */
-    void *found = fn_801A9234(name);
+    void *found = findInputBinding(name);
 
     if (found != 0) {
         const char **entry = fn_801A75B4(*(const char **)found);
@@ -1288,7 +1288,7 @@ int fn_801A8F10(int *__restrict control) {
 }
 extern void initInputBindings(void);
 extern void fn_801A9110(void *, const char *);
-extern void *fn_801A9234(const char *);
+extern void *findInputBinding(const char *);
 extern void fn_801A91B0(void *, const void *);
 extern int stricmp(const char *, const char *);
 extern const char *lbl_802F9588[];
@@ -1314,7 +1314,7 @@ void fn_801A9050(void *arg0, int arg1) {
 }
 /* Copies the display name of the input binding matching keySpec into outName, truncating to maxLen and always NUL-terminating. */
 void fn_801A90A4(char *outName, int maxLen, const char *keySpec) {
-    const InputBinding *entry = (const InputBinding *)fn_801A9234(keySpec);
+    const InputBinding *entry = (const InputBinding *)findInputBinding(keySpec);
     if (entry != 0)
         strncpy(outName, entry->name, maxLen);
     else
@@ -1372,7 +1372,7 @@ void fn_801A91B0(void *dst, const void *src) {
 
 #pragma push
 #pragma scheduling invalid_target
-void *fn_801A9234(const char *arg0) {
+void *findInputBinding(const char *arg0) {
     /* Find an input binding table entry matching the given key spec (type and value). */
     extern int lbl_8055E5D0;
     extern const char **lbl_8055E5CC;
