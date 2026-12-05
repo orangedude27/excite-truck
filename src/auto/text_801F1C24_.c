@@ -1090,7 +1090,7 @@ struct Camera {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma opt_loop_invariants off
-void fn_801F3288(struct Sky *sky) {
+void updateSkyPlaneMask(struct Sky *sky) {
     /* Works out which of the sky dome's 32 direction planes the camera looks
      * along: a plane counts when the camera's view axis lies nearer to its
      * normal than the plane's own angle, widened by the scene's sky parameter.
@@ -1748,7 +1748,7 @@ void fn_801F4270(void) {
 
 /* FlareSource::Draw -- slot +0x20 of the FlareSource vtable (lbl_8033A770), the
  * per-frame draw method the other scene objects implement (Sky's is
- * fn_801F3288, PointFacing's fn_801F2DD4).  Flares draw nothing at all:
+ * updateSkyPlaneMask, PointFacing's fn_801F2DD4).  Flares draw nothing at all:
  * trackmod has no support for local flare sources, which the class's
  * +0x10 method (fn_801F4270) reports by panicking. */
 void fn_801F4280(void) {
