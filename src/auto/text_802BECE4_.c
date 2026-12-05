@@ -141,7 +141,7 @@ float fn_802BEFB4(void) {
     float value;
     float limit;
     float result;
-    GetPlayerCarIndex(-1);
+    fn_801E866C(-1);
     value = (*(float *)((char *)*(void **)((char *)fn_801EA9A0() + 8) + 0x64) - lbl_80564D88) / lbl_80564D8C;
     limit = lbl_80564D80;
     limit = limit < value ? value : limit;
@@ -863,7 +863,9 @@ extern void fn_80015B20(float *, void *, float *);
 extern void fn_802C8B98(int, float *);
 extern void DrawList_SubmitTriangles(void *, int, unsigned short *, int);
 extern void DrawList_RestoreNormalMode(void);
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling reset
+#pragma cplusplus on
 void fn_802BFE48(void *arg0, void *arg1, float arg2) {
     if (*(int *)((char *)arg0 + 0x18) != -2) {
         struct V { float x, y, z; int color; float u, v; } v[4];
@@ -875,7 +877,7 @@ void fn_802BFE48(void *arg0, void *arg1, float arg2) {
         float *mat = matbuf;
         register int i;
         struct V *p;
-        float m11, m10, m9;
+        float m11;
         idx = *(const struct Idx *)lbl_802FAC20;
         for (p = v, i = 0; i < 4; i++, p++) {
             p->x = (i & 1) ? x : -x;
@@ -885,11 +887,9 @@ void fn_802BFE48(void *arg0, void *arg1, float arg2) {
             p->v = (i & 2) ? lbl_80564D80 : lbl_80564D90;
             p->color = -1;
         }
-        m9 = ((float *)arg1)[9];
-        m10 = ((float *)arg1)[10];
+        mat[9] = (((float *)arg1)[9]);
         m11 = ((float *)arg1)[11];
-        mat[9] = m9;
-        mat[10] = m10;
+        mat[10] = (((float *)arg1)[10]);
         mat[11] = m11;
         mat[0] = lbl_80564D80; mat[1] = lbl_80564D90; mat[2] = lbl_80564D90; mat[3] = lbl_80564D90;
         mat[4] = lbl_80564D80; mat[5] = lbl_80564D90; mat[6] = lbl_80564D90; mat[7] = lbl_80564D90;
@@ -902,6 +902,8 @@ void fn_802BFE48(void *arg0, void *arg1, float arg2) {
         DrawList_RestoreNormalMode();
     }
 }
+#pragma cplusplus reset
+#pragma pop
 void fn_802C0054(void *dst, const void *src) {
     /* Copy a 36-byte block (9 32-bit words) from src to dst. */
     struct Copy {
@@ -946,105 +948,88 @@ extern "C" int fn_802C00A4(void) {
     return (int)obj;
 }
 #pragma cplusplus reset
-void *fn_802C0138(void *arg0) {
-    register char *resourceB;
-    register char *resourceA;
-    void *vtable = lbl_8034AE08;
-    float initial = lbl_80564DF0;
-    short *out;
-    register int row;
-    register int rowBase;
-    int innerBase;
-    int zero = 0;
+void *fn_802C0138(void *arg0)
+{
+  char *resourceB;
+  char *resourceA;
+  float initial = lbl_80564DF0;
+  short *out;
+  int row;
+  void *vtable = lbl_8034AE08;
 
-    *(unsigned char *)((char *)arg0 + 0x2C5C) = zero;
-    *(void **)arg0 = vtable;
-    resourceA = lbl_8034ACA0 + 0x134;
-    *(int *)((char *)arg0 + 0x2C50) = -2;
-    resourceB = lbl_8034ACA0 + 0x144;
-    *(int *)((char *)arg0 + 0x2C54) = -2;
-    *(int *)((char *)arg0 + 0x2C58) = zero;
-    lbl_8055FB04 = initial;
-    if (fn_8012C33C(lbl_8034ACA0 + 0x154, 0, vtable, lbl_8034ACA0) == 0)
-        return arg0;
-    if (fn_8012C33C(resourceA) != 0)
-        *(int *)((char *)arg0 + 0x2C50) = RegisterTextureByName(resourceA, 0);
-    *(int *)((char *)arg0 + 0x2C58) = fn_802BF6AC();
-    if (fn_8012C33C(resourceB) != 0)
-        *(int *)((char *)arg0 + 0x2C54) = RegisterTextureByName(resourceB, 0);
-
-    out = (short *)((char *)arg0 + 4);
-    row = 0;
-    rowBase = 0;
-    do {
-        int r7 = (row + 1) << 4;
-        int r6 = r7;
-        int count;
-        innerBase = 0;
-        for (count = 0; count < 3; count++) {
-            int r4 = innerBase + rowBase;
-            int r3 = r4;
-            int r9;
-            int r8;
-            int r10;
-            int r12;
-            int r29;
-            int r11;
-            int r30;
-            out[0] = r4;
-            r3 = r3 + 1;
-            out[1] = r3;
-            r9 = innerBase + r7;
-            r8 = innerBase + r7;
-            out[2] = r6;
-            r11 = r9;
-            r30 = r9;
-            out[3] = r6;
-            r8 = r8 + 1;
-            r10 = r4 + 2;
-            out[4] = r3;
-            r12 = r4 + 3;
-            r29 = r4 + 4;
-            out[5] = r8;
-            r11 = r11 + 3;
-            r30 = r30 + 4;
-            out[6] = r3;
-            r3 = r9;
-            r9 = r9 + 2;
-            out[7] = r10;
-            r4 = r4 + 5;
-            r3 = r3 + 5;
-            out[8] = r8;
-            r6 = r6 + 5;
-            innerBase = innerBase + 5;
-            out[9] = r8;
-            out[10] = r10;
-            out[11] = r9;
-            out[12] = r10;
-            out[13] = r12;
-            out[14] = r9;
-            out[15] = r9;
-            out[16] = r12;
-            out[17] = r11;
-            out[18] = r12;
-            out[19] = r29;
-            out[20] = r11;
-            out[21] = r11;
-            out[22] = r29;
-            out[23] = r30;
-            out[24] = r29;
-            out[25] = r4;
-            out[26] = r30;
-            out[27] = r30;
-            out[28] = r4;
-            out[29] = r3;
-            out += 30;
-        }
-        row++;
-        rowBase += 16;
-    } while (row < 63);
-    *(unsigned char *)((char *)arg0 + 0x2C5C) = 1;
+  *((unsigned char *) (((char *) arg0) + 0x2C5C)) = 0;
+  *((void **) arg0) = vtable;
+  resourceA = lbl_8034ACA0 + 0x134;
+  *((int *) (((char *) arg0) + 0x2C50)) = -2;
+  resourceB = lbl_8034ACA0 + 0x144;
+  *((int *) (((char *) arg0) + 0x2C54)) = -2;
+  *((int *) (((char *) arg0) + 0x2C58)) = 0;
+  lbl_8055FB04 = initial;
+  if (fn_8012C33C(lbl_8034ACA0 + 0x154) == 0)
+  {
     return arg0;
+  }
+  if (fn_8012C33C(resourceA) != 0)
+  {
+    *((int *) (((char *) arg0) + 0x2C50)) = fn_802CAC28(resourceA, 0);
+  }
+  *((int *) (((char *) arg0) + 0x2C58)) = fn_802BF6AC();
+  if (fn_8012C33C(resourceB) != 0)
+  {
+    *((int *) (((char *) arg0) + 0x2C54)) = fn_802CAC28(resourceB, 0);
+  }
+
+  out = (short *) (((char *) arg0) + 4);
+  row = 0;
+  do
+  {
+    int nextRow = (row + 1) << 4;
+    int b0 = nextRow;
+    int col = 0;
+    int count;
+    for (count = 0; count < 3; count++)
+    {
+      int a = col + (row * 16);
+      int b = col + nextRow;
+      out[0] = a;
+      out[1] = a + 1;
+      out[2] = b0;
+      out[3] = b0;
+      out[4] = a + 1;
+      out[5] = b + 1;
+      out[6] = a + 1;
+      out[7] = a + 2;
+      out[8] = b + 1;
+      out[9] = b + 1;
+      out[10] = a + 2;
+      out[11] = b + 2;
+      out[12] = a + 2;
+      out[13] = a + 3;
+      out[14] = b + 2;
+      out[15] = b + 2;
+      out[16] = a + 3;
+      out[17] = b + 3;
+      out[18] = a + 3;
+      out[19] = a + 4;
+      out[20] = b + 3;
+      out[21] = b + 3;
+      out[22] = a + 4;
+      out[23] = b + 4;
+      out[24] = a + 4;
+      out[25] = a + 5;
+      out[26] = b + 4;
+      out[27] = b + 4;
+      out[28] = a + 5;
+      out[29] = b + 5;
+      b0 += 5;
+      col += 5;
+      out += 30;
+    }
+    row++;
+  }
+  while (row < 63);
+  *((unsigned char *) (((char *) arg0) + 0x2C5C)) = 1;
+  return arg0;
 }
 
 extern char lbl_8034AE08[];
