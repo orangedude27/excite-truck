@@ -146,6 +146,12 @@ void AxVoice::Update() {
     }
 }
 
+/* Acquire channelCount x voiceOutCount AX voices (clamped to 1..2 / 1..4) at the
+ * mapped priority; if voices at that priority run out, check the global voice
+ * list for enough lower-priority capacity and retry one priority level down.
+ * On success the VPBs are stored in mVpb, parameters are initialized and the
+ * voice is registered with the dispose-callback manager; on failure everything
+ * already acquired is freed and false is returned. */
 bool AxVoice::Acquire(int channelCount, int voiceOutCount, int priority, AxVoiceCallback callback, void* callbackArg) {
     NW4HBMAssertHeaderClampedLRValue_Line(channelCount, 1, 2, 292);
     channelCount = ut::Clamp(channelCount, 1, CHANNEL_MAX);
