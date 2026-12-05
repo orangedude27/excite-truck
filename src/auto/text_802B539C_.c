@@ -158,7 +158,7 @@ void fn_802B561C(void (*callback)(void *), void *arg) {
 }
 
 extern "C" void fn_802B0B20(void *, void *);
-extern "C" void fn_802B224C(void *);
+extern "C" void buildMatListFromModel(void *);
 extern "C" void *fn_802B1138(const char *);
 extern "C" int fn_802B2C98(char *);
 extern "C" void boundedSprintf(char *, int, const char *, ...);
@@ -198,7 +198,7 @@ __declspec(section ".sdata") extern const char lbl_8055CE20[];
     *(void **)outSet = manager->getName(lbl_8055CE18);
     texItem = manager->getLarge(labelTable + 0x40);
     fn_802B0B20(manager, texItem);
-    fn_802B224C(manager);
+    buildMatListFromModel(manager);
     *(void **)((char *)outSet + 4) = fn_802B1138(*(const char **)outSet);
     *(int *)((char *)outSet + 8) = fn_802B2C98(*(char **)outSet);
     texParent = manager->getNamed(labelTable + 0x54, (void *)lbl_8055CE20);

@@ -18,7 +18,7 @@ extern void fn_802B3F6C(void);
 /* 12-byte link node __register_global_object chains this object's destructor with. */
 extern int lbl_804BE1F0[];
 #pragma pop
-/* Global list of the "umat-DLO-SetPlacer" objects fn_802B224C creates. */
+/* Global list of the "umat-DLO-SetPlacer" objects buildMatListFromModel creates. */
 extern PtrTable lbl_804BE1FC;
 /* This module's static-record (tag byte at +0, next pointer at +4) that
  * fn_8000D838 pushes onto the list headed by lbl_8055D450. */

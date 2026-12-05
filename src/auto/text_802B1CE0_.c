@@ -358,7 +358,7 @@ void fn_802B21D4(void **arg0) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 #pragma opt_common_subs off
-extern "C" void fn_802B224C(void *model) {
+extern "C" void buildMatListFromModel(void *model) {
     /* RealName: MatList_BuildFromModel
      * Builds a named list of the materials (mat1, mat2, ...) exposed by the model
      * object and registers the list in the global material-list table. */
