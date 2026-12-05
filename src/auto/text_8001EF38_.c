@@ -707,59 +707,59 @@ int __repair_phase_arg0;
 /* Adds amount to statistic `stat` of the object named `objectName` in this
  * session's pending achievements block, giving the object an entry of its own
  * (its canonical name copied in) the first time it is scored. */
-void addPendingNamedValue(s32 stat, const char *objectName, s32 amount) {
-    char *row;
-    AchEntry *entry;
-    char *name;
-    s32 count;
-    char *dst;
-    s32 found;
-    s32 empty;
-    u32 i;
-    s32 address;
-    s32 rowOffset;
+/* Adds `amount` to lifetime statistic `statId` of the object whose canonical name `objectName` resolves to, in the pending achievements block: the object gets the first free entry (name copied in) the first time it is scored, otherwise its existing value is incremented. Does nothing unless scoring is currently allowed. */ void addPendingNamedValue(s32 statId, const char *objectName, s32 amount) {
+    char *rowPtr;
+    AchEntry *curEntry;
+    char *canonicalName;
+    s32 copyLimit;
+    char *copyDst;
+    s32 foundIndex;
+    s32 freeIndex;
+    u32 index;
+    s32 blockAddr;
+    s32 entryOffset;
     if (fn_8001FD24() == 0)
         return;
-    name = (char *)fn_80016720(objectName);
-    row = lbl_8035AF38;
-    entry = (AchEntry *)(row + ACH_NAME_OFFSET);
-    found = -1;
-    empty = -1;
-    i = 0;
+    canonicalName = (char *)fn_80016720(objectName);
+    rowPtr = lbl_8035AF38;
+    curEntry = (AchEntry *)(rowPtr + ACH_NAME_OFFSET);
+    foundIndex = -1;
+    freeIndex = -1;
+    index = 0;
     do {
-        if (empty < 0 && (signed char)row[ACH_NAME_OFFSET] == 0)
-            empty = i;
-        else if (stricmp(entry->name, name) == 0)
-            found = i;
-        i++;
-        row += ACH_ENTRY_SIZE;
-        entry++;
-    } while (i < ACH_ENTRY_COUNT);
-    if (found < 0) {
-        rowOffset = empty * ACH_ENTRY_SIZE;
-        address = (s32)lbl_8035AF38;
-        address += rowOffset;
-        dst = (char *)(address + ACH_NAME_OFFSET);
-        count = ACH_NAME_SIZE;
+        if (freeIndex < 0 && (signed char)rowPtr[ACH_NAME_OFFSET] == 0)
+            freeIndex = index;
+        else if (stricmp(curEntry->name, canonicalName) == 0)
+            foundIndex = index;
+        index++;
+        rowPtr += ACH_ENTRY_SIZE;
+        curEntry++;
+    } while (index < ACH_ENTRY_COUNT);
+    if (foundIndex < 0) {
+        entryOffset = freeIndex * ACH_ENTRY_SIZE;
+        blockAddr = (s32)lbl_8035AF38;
+        blockAddr += entryOffset;
+        copyDst = (char *)(blockAddr + ACH_NAME_OFFSET);
+        copyLimit = ACH_NAME_SIZE;
         goto copy;
         do {
-            count--;
-            if (count <= 0) {
-                dst[-1] = 0;
+            copyLimit--;
+            if (copyLimit <= 0) {
+                copyDst[-1] = 0;
                 break;
             }
         copy:
-            *dst++ = *name++;
-        } while ((signed char)dst[-1] != 0);
-        address = (s32)lbl_8035AF38;
-        address += rowOffset;
-        address += stat * 4;
-        *(s32 *)(address + ACH_VALUE_OFFSET) = amount;
+            *copyDst++ = *canonicalName++;
+        } while ((signed char)copyDst[-1] != 0);
+        blockAddr = (s32)lbl_8035AF38;
+        blockAddr += entryOffset;
+        blockAddr += statId * 4;
+        *(s32 *)(blockAddr + ACH_VALUE_OFFSET) = amount;
     } else {
-        address = (s32)lbl_8035AF38;
-        address += found * ACH_ENTRY_SIZE;
-        address += stat * 4;
-        *(s32 *)(address + ACH_VALUE_OFFSET) += amount;
+        blockAddr = (s32)lbl_8035AF38;
+        blockAddr += foundIndex * ACH_ENTRY_SIZE;
+        blockAddr += statId * 4;
+        *(s32 *)(blockAddr + ACH_VALUE_OFFSET) += amount;
     }
 }
 
