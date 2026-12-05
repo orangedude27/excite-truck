@@ -31,7 +31,7 @@ extern void modPoolReleaseLoadedSlot(int);
 extern int modPoolDestroy(int);
 extern int fn_802CE850(int);
 extern int fn_80128670(int);
-extern void *fn_801E87A8(void);
+extern void *getSceneState(void);
 extern int fn_802C9C58(int);
 extern void beginModelBatch(void);
 extern int DrawModelInstance(int);
@@ -272,7 +272,7 @@ test:
 void fn_8020268C(void) {
     /* Draw the two cached model handles (if set) in the mode selected by the current frame flags, restoring the previous draw mode. */
     int savedMode;
-    unsigned int frameFlags = *(unsigned int *)((char *)fn_801E87A8() + 16);
+    unsigned int frameFlags = *(unsigned int *)((char *)getSceneState() + 16);
     int drawMode = 2;
     if ((frameFlags >> 1) & 1) drawMode = 1;
     savedMode = fn_802C9C58(drawMode);
@@ -445,7 +445,7 @@ void modPoolReleaseLoadedSlot(int);
 int modPoolDestroy(int);
 int fn_80128670(int);
 void fn_802022A0(int *);
-void *fn_801E87A8(void);
+void *getSceneState(void);
 int fn_802C9C58(int);
 void beginModelBatch(void);
 int DrawModelInstance(int);

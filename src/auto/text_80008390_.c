@@ -6,7 +6,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
-extern void *fn_801E87A8(void);
+extern void *getSceneState(void);
 extern s32 fn_8026E20C(void);
 extern void fn_8026E204(s32);
 #pragma small_data off
@@ -280,9 +280,9 @@ s32 updateUiModeFromPad(void) {
 
 #pragma dont_inline on
 /* Return the active scene's mirror/reverse flag: bit 1 of the flags word at
- * +0x10 of the scene context returned by fn_801E87A8. */
+ * +0x10 of the scene context returned by getSceneState. */
 s32 fn_8000865C(void) {
-#define getSceneContext fn_801E87A8
+#define getSceneContext getSceneState
     return (*(u32 *)((char *)getSceneContext() + 0x10) >> 1) & 1;
 #undef getSceneContext
 }

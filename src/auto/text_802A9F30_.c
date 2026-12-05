@@ -62,7 +62,7 @@ extern int RegisterTextureByName(const char *, int);
 extern void fn_802AB500(void);
 extern void fn_802AB5B8(void);
 extern void Event_RegisterHandler(void *, int);
-extern void *fn_801E87A8(void);
+extern void *getSceneState(void);
 extern int fn_8028E2F8(void *, const void *, const void *, ...);
 
 void fn_8028E240(int);
@@ -991,7 +991,7 @@ void fn_802AB21C(void) {
     fn_801EEFDC(fn_802A9F30, 0xF);
     fn_801EEFDC(fn_802A9F90, 0x10);
     fn_801EEFDC(fn_802A9FB0, 0x11);
-    *(char *)&lbl_8055F92C = (*(int *)((char *)fn_801E87A8() + 4) == 0x180304);
+    *(char *)&lbl_8055F92C = (*(int *)((char *)getSceneState() + 4) == 0x180304);
 }
 #pragma pop
 

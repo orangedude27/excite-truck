@@ -56,12 +56,12 @@ void fn_802A8FEC(const void *arg0, const void *arg1)
 }
 s32 fn_802A9048(void) {
     /* Returns nonzero when the flag at bit 8 of the mode word (offset +4 of
-     * fn_801E87A8()) is set and the mode ID, after subtracting 0x180000, is
+     * getSceneState()) is set and the mode ID, after subtracting 0x180000, is
      * neither 0x303 nor 0x304. */
     u32 modeWord;
     s32 isMatch;
 
-    modeWord = *((u32 *)fn_801E87A8() + 1);
+    modeWord = *((u32 *)getSceneState() + 1);
     isMatch = 0;
     if (modeWord & 0x100) {
         modeWord -= 0x180000;
@@ -169,7 +169,7 @@ void fn_802A9090(f32 *pos, f32 *dir)
   PSVECNormalize(m, m);
   PSVECNormalize(m + 6, m + 6);
   PSVECCrossProduct(m + 6, m, m + 3);
-  if ((*((u32 *) (((char *) fn_801E87A8()) + 0x10))) & 2)
+  if ((*((u32 *) (((char *) getSceneState()) + 0x10))) & 2)
   {
     m[0] *= lbl_80564980;
     m[1] *= lbl_80564980;

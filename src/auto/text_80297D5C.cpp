@@ -8,7 +8,7 @@ extern "C" int operatorNew(int, const char*);
     extern "C" void* fn_8029B938(void*);
 extern "C" int fn_8029BD14(int);
 extern "C" void* fn_8029A6F4(void*);
-extern "C" void* fn_801E87A8(void);
+extern "C" void* getSceneState(void);
 extern "C" void fn_80287B38(void*);
 extern "C" char lbl_80349408[];
 extern "C" char lbl_803494A4[];
@@ -263,7 +263,7 @@ extern "C" void fn_80297ED8(void) {
     }
     lbl_8055F7D4 = (void *)allocatedObject;
 
-    if ((unsigned int)(*(unsigned int *)((char *)fn_801E87A8() + 4) - 0x00180000) == 0x201) {
+    if ((unsigned int)(*(unsigned int *)((char *)getSceneState() + 4) - 0x00180000) == 0x201) {
         fn_80297E90();
     } else {
         lbl_8055F7E0 = 0;
@@ -871,83 +871,95 @@ extern int fn_802996B0(int *);
 extern int lbl_8055CA70, lbl_8055CA7C;
 extern float lbl_8056459C, lbl_805645D8, lbl_805645DC;
 extern "C" int fn_802996B0(void *, int *);
-#pragma scheduling on
-#pragma ppc_psq_save off
-extern "C" void fn_80299338(void *arg0, unsigned int arg1, void *arg2, void *arg3, void *arg4, short arg5) {
-    struct Work {
-        short angle;
-        char pad[2];
-        int index;
-        float points[12];
-    } work;
-    char *dst;
-    float result;
-    float x, y, z;
-    float x3, y3, z3;
-    float x4, y4, z4;
-    float x34, y34, z34;
-    float *src;
-    float *out;
-    float step;
-    
-
-    work.angle = arg5;
-    if (fn_802996B0(arg0, &work.index) == 0)
-        return;
-
-    dst = (char *)arg0 + (work.index << 6);
-    *(unsigned int *)dst = arg1;
-    *(int *)(dst + 0x34) = 1;
-    result = fn_801E7E18();
-
-    y = ((float *)arg2)[1] + ((float *)arg3)[1];
-    z = ((float *)arg2)[2] + ((float *)arg3)[2];
-    x = (((float *)arg2)[0] + ((float *)arg3)[0]) + ((float *)arg4)[0];
-    *(float *)(dst + 0x38) = result;
-    y += ((float *)arg4)[1];
-    z += ((float *)arg4)[2];
-    *(float *)(dst + 0x3C) = lbl_8056459C;
-    y3 = y + ((float *)arg3)[1] * lbl_805645D8;
-    z3 = z + ((float *)arg3)[2] * lbl_805645D8;
-    x3 = x + ((float *)arg3)[0] * lbl_805645D8;
-    x4 = x + ((float *)arg4)[0] * lbl_805645D8;
-    y4 = y + ((float *)arg4)[1] * lbl_805645D8;
-    z4 = z + ((float *)arg4)[2] * lbl_805645D8;
-    x34 = x4 + ((float *)arg3)[0] * lbl_805645D8;
-    y34 = y4 + ((float *)arg3)[1] * lbl_805645D8;
-    z34 = z4 + ((float *)arg3)[2] * lbl_805645D8;
-
-    work.points[0] = x;
-    work.points[1] = y;
-    work.points[2] = z;
-    work.points[3] = x3;
-    work.points[4] = y3;
-    work.points[5] = z3;
-    work.points[6] = x4;
-    work.points[7] = y4;
-    work.points[8] = z4;
-    work.points[9] = x34;
-    work.points[10] = y34;
-    work.points[11] = z34;
-
-    fn_801E9DD4(lbl_8055CA70, lbl_8055CA7C);
-
+#pragma push
+#pragma processor 750
+#pragma paired_single off
+#pragma use_lmw_stmw off
+extern "C" void fn_80299338(void *arg0, unsigned int arg1, void *arg2, void *arg3, void *arg4, short arg5)
+{
+  struct Work
+  {
+    short angle;
+    char pad[2];
+    int index;
+    float points[12];
+  } work;
+  char *dst;
+  float result;
+  float x;
+  float y;
+  float y3;
+  float z;
+  float x3;
+  float z3;
+  float x4;
+  float y4;
+  float z4;
+  float x34;
+  float y34;
+  float z34;
+  float *src;
+  float *out;
+  int i;
+  work.angle = arg5;
+  if (fn_802996B0(arg0, &work.index) == 0)
+  {
+    return;
+  }
+  dst = ((char *) arg0) + (work.index << 6);
+  *((unsigned int *) dst) = arg1;
+  *((int *) (dst + 0x34)) = 1;
+  result = fn_801E7E18();
+  y = ((float *) arg2)[1] + ((float *) arg3)[1];
+  z = ((float *) arg2)[2] + ((float *) arg3)[2];
+  x = (((float *) arg2)[0] + ((float *) arg3)[0]) + ((float *) arg4)[0];
+  *((float *) (dst + 0x38)) = result;
+  y = y + ((float *) arg4)[1];
+  z += ((float *) arg4)[2];
+  *((float *) (dst + 0x3C)) = lbl_8056459C;
+  x4 = x + (((float *) arg4)[0] * lbl_805645D8);
+  z3 = z + (((float *) arg3)[2] * lbl_805645D8);
+  x3 = x + (((float *) arg3)[0] * lbl_805645D8);
+  y4 = y + (((float *) arg4)[1] * lbl_805645D8);
+  x34 = x4 + (((float *) arg3)[0] * lbl_805645D8);
+  y3 = y + (((float *) arg3)[1] * lbl_805645D8);
+  z4 = z + (((float *) arg4)[2] * lbl_805645D8);
+  z34 = z4 + (((float *) arg3)[2] * lbl_805645D8);
+  y34 = y4 + (((float *) arg3)[1] * lbl_805645D8);
+  work.points[0] = x;
+  work.points[1] = y;
+  work.points[2] = z;
+  work.points[3] = x3;
+  work.points[4] = y3;
+  work.points[5] = z3;
+  work.points[6] = x4;
+  work.points[7] = y4;
+  work.points[8] = z4;
+  work.points[11] = z34;
+  work.points[9] = x34;
+  work.points[10] = y34;
+  fn_801E9DD4(lbl_8055CA70, lbl_8055CA7C);
+  {
+    float step = lbl_805645DC;
     src = work.points;
-    out = (float *)dst;
-    step = lbl_805645DC;
-    arg1 = 0;
-    do {
-        fn_801E9E30((void *)&work.angle, src);
-        src[1] = src[1] + step;
-        out[1] = src[0];
-        out[2] = src[1];
-        out[3] = src[2];
-        src += 3;
-        out += 3;
-        ++arg1;
-    } while (arg1 < 4);
-    fn_801E9DD8();
+    out = (float *) dst;
+    i = 0;
+    do
+    {
+      fn_801E9E30((void *) (&work.angle), src);
+      src[1] = src[1] + step;
+      out[1] = src[0];
+      out[2] = src[1];
+      out[3] = src[2];
+      src += 3;
+      out += 3;
+      ++i;
+    }
+    while (i < 4);
+  }
+  fn_801E9DD8();
 }
+#pragma pop
   extern "C" float fn_801E7E18(void);
 extern "C" void* fn_802997F4(void*, int);
 /* Initializes an entry returned by fn_802997F4: clears id, sets state to 2, records current time. */
@@ -2778,7 +2790,7 @@ extern "C" float lbl_80564598;
 extern "C" float lbl_805645C8;
 extern "C" float lbl_805645E8;
 extern "C" void* fn_8029A6F4(void*);
-extern "C" void* fn_801E87A8(void);
+extern "C" void* getSceneState(void);
 
 #pragma push
 #pragma processor 750

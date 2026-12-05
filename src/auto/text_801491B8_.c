@@ -3020,7 +3020,7 @@ extern f32 fn_801B306C(void);
 extern s32 fn_801B2F2C(s32), fn_80179630(s32), fn_8016A30C(s32);
 extern void fn_80168328(void), fn_80167840(void), fn_80167684(f32);
 extern void fn_801688B4(s32);
-extern void *fn_801E87A8(void);
+extern void *getSceneState(void);
 typedef void (*SetXf80150BDC)(void *, f32 *, f32 *, f32 *);
 typedef s32 (*GetFn80150BDC)(void *);
 
@@ -3167,7 +3167,7 @@ void fn_80150BDC(void *arg0) {
                 f25 = (f32)fn_8002EFB4(f29 * sCurrentGameTime, lbl_805616F0);
                 f26 = (f32)cos(f25); f1 = (f32)sin(f25);
                 m[0]=f26; m[1]=f30; m[3]=f30; m[2]=-f1; m[4]=f31; m[5]=f30; m[6]=f1; m[7]=f30; m[8]=f26;
-                if (*(u32 *)((char *)fn_801E87A8() + 0x10) & 2) { m[0]=-m[0]; m[1]=-m[1]; m[2]=-m[2]; }
+                if (*(u32 *)((char *)getSceneState() + 0x10) & 2) { m[0]=-m[0]; m[1]=-m[1]; m[2]=-m[2]; }
                 q[0]=f30; q[1]=f30; q[2]=f30; w[0]=f30; w[1]=f30; w[2]=f30;
                 { void **vp = *(void ***)((char *)e + 0); void *vt = *vp; ((SetXf80150BDC)*(void **)((char *)vt + 0x28))(vp, m, w, q); }
             } else if (((GetFn80150BDC)*(void **)((char *)*(void **)((char *)e + 0x18) + 8))(e) != 0 && sCurrentGameTime > *(f32 *)((char *)e + 0x14)) {
@@ -3193,7 +3193,7 @@ void fn_80150BDC(void *arg0) {
                 f25 = (f32)fn_8002EFB4(f31 * sCurrentGameTime, lbl_805616F0);
                 f26 = (f32)cos(f25); f1 = (f32)sin(f25);
                 m[0]=f26; m[1]=f30; m[3]=f30; m[2]=-f1; m[4]=f29; m[5]=f30; m[6]=f1; m[7]=f30; m[8]=f26;
-                if (*(u32 *)((char *)fn_801E87A8() + 0x10) & 2) { m[0]=-m[0]; m[1]=-m[1]; m[2]=-m[2]; }
+                if (*(u32 *)((char *)getSceneState() + 0x10) & 2) { m[0]=-m[0]; m[1]=-m[1]; m[2]=-m[2]; }
                 q[0]=f30; q[1]=f30; q[2]=f30; w[0]=f30; w[1]=f30; w[2]=f30;
                 { void **vp = *(void ***)((char *)e + 0); void *vt = *vp; ((SetXf80150BDC)*(void **)((char *)vt + 0x28))(vp, m, w, q); }
             } else if (((GetFn80150BDC)*(void **)((char *)*(void **)((char *)e + 0x18) + 8))(e) != 0 && sCurrentGameTime > *(f32 *)((char *)e + 0x14)) {
@@ -3900,7 +3900,7 @@ void fn_80151E60(void *arg0, s32 arg1, s32 arg2) {
 extern "C" void DrawList_getCurrentMatrix(void);
 extern "C" void MRModel_GetBoundingBoxArray(void *, f32 *);
 extern "C" void MRModel_SetInstanceTransform(s32, f32 *);
-extern "C" void *fn_801E87A8(void);
+extern "C" void *getSceneState(void);
 #pragma cplusplus off
 extern s32 lbl_80559ED4, lbl_80559ED8;
 extern f32 lbl_8056163C, lbl_80561648, lbl_8056164C, lbl_805616B8;
@@ -3989,7 +3989,7 @@ void fn_801533E8(void *arg0, f32 *arg1) {
     values.m[6] = t15;
     values.m[7] = t16;
     values.m[8] = t17;
-    if ((*(u32 *)((u8 *)fn_801E87A8() + 0x10) & 2) != 0) {
+    if ((*(u32 *)((u8 *)getSceneState() + 0x10) & 2) != 0) {
         values.m[0] = -values.m[0]; values.m[1] = -values.m[1]; values.m[2] = -values.m[2];
         mat.m[0] = -mat.m[0]; mat.m[1] = -mat.m[1]; mat.m[2] = -mat.m[2];
     }

@@ -3,7 +3,7 @@
 
 #define M2F(e, t, o) (*(t)((char *)(e) + (o)))
 extern char sDifficultyAllocTag[];
-extern void *fn_801E87A8(void);
+extern void *getSceneState(void);
 extern void *operatorNew(int, void *);
 extern const char sDifficultyValFile[];
 extern void *getValueFile(const char *);
@@ -122,7 +122,7 @@ extern "C" void buildDifficultyInfo(void)
     int stageValue;
     DIFFICULTY_READY = 1;
     DIFFICULTY_INFO = 0;
-    scene = fn_801E87A8();
+    scene = getSceneState();
     info = operatorNew(INFO_SIZE, DIFFICULTY_TAG);
     if (info == 0) goto done;
     stageIndex = *(int *)scene;

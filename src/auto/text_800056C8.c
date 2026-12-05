@@ -1,6 +1,6 @@
 #include <types.h>
 extern void fn_8000FF88(s32, s32, void *, f32, f32, f32, ...);
-extern void *fn_801E87A8(void);
+extern void *getSceneState(void);
 extern s32 fn_801B87A0(s32, s32);
 extern s32 fn_801769A8(void);
 extern s32 fn_80005580(s32);
@@ -117,7 +117,7 @@ typedef struct OverlayManager {
 
 typedef struct SessionState { /* lbl_8034EE84, what lbl_8055D350 points at */
     u8 pad0[0x08];
-    void *field08;   /* 0x08: the object fn_801E87A8 hands out at startup; the
+    void *field08;   /* 0x08: the object getSceneState hands out at startup; the
                       * word at its +4 holds flags the HUD code tests (0x80000) */
     u8 pad0C[0x08];
     s32 playerCount; /* 0x14: how many of the four slots are in use */
@@ -1192,7 +1192,7 @@ extern f32 lbl_8055892C; /* the "effects_volume" setting; startup reads it with 
  * It opens the subsystems shutdownGameManagers closes again at its end - Tips_LoadCameraSequence
  * (shut by fn_80020430), the HUD font read from "uifnt_o.gtx" (freed by
  * fn_8000F158), fn_8000F884 (fn_8000FB44) and InitDashSoundPlayer (fn_800120BC) -
- * fills the session's state block with the object fn_801E87A8 hands out and the
+ * fills the session's state block with the object getSceneState hands out and the
  * number of players this session has, registers the "dashboard" sound group by
  * name (its handle is lbl_8055D354, which resetHudOverlays brings back to full
  * volume), reads the saved "effects_volume" with 1.0 as its default, clears the
@@ -1238,7 +1238,7 @@ extern "C" void fn_80006D9C(void) {
     fn_8000F884();
     InitDashSoundPlayer();
     session = lbl_8034EE84;
-    ((SessionState *)session)->field08 = fn_801E87A8();
+    ((SessionState *)session)->field08 = getSceneState();
     ((SessionState *)session)->playerCount = fn_80137C74();
     lbl_8055D354 = fn_802090D4((u8 *)names + 0x1F8);     /* the "dashboard" sound group */
     LoadFloatOption(4, (u8 *)names + 0x204, &lbl_8055892C);  /* saved "effects_volume", else 1.0 */
@@ -1809,7 +1809,7 @@ s32 fn_800077A4(s32 value, s32 count) {
 
 extern s32 allPlayersPassGate(void *, void *);
 extern void fn_80276DC8(s32);
-extern void *fn_801E87A8(void);
+extern void *getSceneState(void);
 extern s32 fn_801CB8FC(void);
 #pragma scheduling on
 void fn_800077E4(void *arg0) {
@@ -1965,7 +1965,7 @@ extern "C" void fn_80007AC4(void *arg0) {
 
     /* Initialize object state from game mode/id and global flags, and set lbl_8055D340[1]. */
     ((Obj *)arg0)->v5();
-    temp_r3 = ((s32 *)fn_801E87A8())[1];
+    temp_r3 = ((s32 *)getSceneState())[1];
     if (((s32 *)lbl_8055D350)[5] > 1) ((s32 *)arg0)[1] = 3;
     else {
         temp_r0 = temp_r3 + 0xFFE80000;

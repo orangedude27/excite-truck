@@ -86,7 +86,7 @@ enum CamType {
 extern float lbl_80563F48;
 extern float lbl_80563F88;
 extern void *memset(void *, int, unsigned int);
-void *fn_801E87A8(void);
+void *getSceneState(void);
 extern void fn_80136468(void **, void *, float);
 void fn_8027156C();
 #pragma push
@@ -132,8 +132,8 @@ void DBPrintf_80270B00(const char *format, ...) {
 
 #pragma dont_inline on
 int fn_80270B50(void) {
-    /* Return the mode/type (a CamType) at +4 of the current camera object from fn_801E87A8. */
-    return *(int *)((char *)fn_801E87A8() + 4);
+    /* Return the mode/type (a CamType) at +4 of the current camera object from getSceneState. */
+    return *(int *)((char *)getSceneState() + 4);
 }
 #pragma dont_inline reset
 

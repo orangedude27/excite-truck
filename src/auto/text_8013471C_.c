@@ -9,7 +9,7 @@ extern void *lbl_8055E0B0;
 extern f32 lbl_80560108, lbl_8056010C;
 extern f64 lbl_80561308, lbl_80561310;
 extern void *getContestSlotEntry(s32);
-extern s32 *fn_801E87A8(void);
+extern s32 *getSceneState(void);
 extern u32 lbl_80559BD8;
 extern const char lbl_8032BC84[], lbl_8032BC94[], lbl_8032BCA0[];
 extern const char lbl_8032BD08[], lbl_8032BCC0[];
@@ -41,7 +41,7 @@ extern f32 lbl_80561318;
   
   extern void *lbl_8055E0AC;
   extern void *getContestSlotEntry(s32);
-  extern s32 *fn_801E87A8(void);
+  extern s32 *getSceneState(void);
   extern u32 lbl_80559BD8;
 void fn_8013471C(void *carInfo, s32 carIndex) {
     /* Initialize an AI::AICarInfo slot: set its car index and flag it for reset. */
@@ -84,7 +84,7 @@ extern "C" void fn_8013472C(void) {
         virtual void *getService(u32 *);
         virtual void f20();
     };
-    register void *service = *(void **)((u8 *)getContestSlotEntry(*fn_801E87A8()) + 0x20);
+    register void *service = *(void **)((u8 *)getContestSlotEntry(*getSceneState()) + 0x20);
     lbl_8055E0AC = ((SceneService *)service)->getService(&lbl_80559BD8);
 }
 #pragma cplusplus reset
@@ -157,7 +157,7 @@ void fn_8013477C(void *arg0) {
     f0 = f1 * lbl_80561300;
     lbl_8055E0A4 = fn_80134B58((s32)(strings + 0x44), f0);
     fn_80137884(*(s32 *)&lbl_8055E0B0);
-    fn_801E87A8();
+    getSceneState();
     fn_80139044();
     fn_8013BAE4(*(s32 *)&lbl_8055E0B0);
     fn_801663C8(*(s32 *)&lbl_8055E0B0, obj, (unsigned char *)arg0 + 0x3E4);

@@ -412,7 +412,7 @@ extern void setRequestedPos(long);
 extern void fn_801EAB90(long, void *);
 extern long fn_801EA994(void);
 extern void fn_801EA9DC(long, void *);
-extern void *fn_801E87A8(void);
+extern void *getSceneState(void);
 extern void fn_801E8CE4(void);
 extern void updateWind(void);
 #pragma processor 750
@@ -451,7 +451,7 @@ void fn_801E7E48(void) {
     i = 0; j = 0;
     while (i < (long)lbl_8055EB2C) {
         src = (char *)lbl_8055EB04 + j;
-        if (*(long *)((char *)fn_801E87A8() + 0x10) & 2) {
+        if (*(long *)((char *)getSceneState() + 0x10) & 2) {
             *(float *)(src + 4) *= scale;
             *(float *)(src + 8) *= scale;
             *(float *)(src + 12) *= scale;
@@ -890,13 +890,13 @@ long fn_801E8758(long playerIndex) {
 }
 #pragma scheduling on
 // Returns a pointer to the global 0x3F8-byte state block cleared at startup by fn_801E952C
-// (holds the ghost name and related ranking data; see fn_801E87A8 for the +0x3E4 sub-object).
+// (holds the ghost name and related ranking data; see getSceneState for the +0x3E4 sub-object).
 void *fn_801E879C(void) {
     return lbl_80487DE0;
 }
 
 /* Returns a pointer to the sub-object at offset 0x3E4 of the global 0x3F8-byte state block (lbl_80487DE0). */
-void *fn_801E87A8(void) {
+void *getSceneState(void) {
     return lbl_80487DE0 + 0x3E4;
 }
 
@@ -1407,7 +1407,7 @@ void fn_801E95DC(void) {
         else entry = 0;
         transformMtx[10] = *(float *)(entry + 0x2c);
         offsetY = (float)baseY - transformMtx[10] / fn_80203FE0();
-        flags = *(long *)((char *)fn_801E87A8() + 0x10);
+        flags = *(long *)((char *)getSceneState() + 0x10);
         drawMode = 2;
         if (flags & 2) drawMode = 1;
         fn_802C7D54(lbl_8055AF10, transformMtx, drawMode, offsetX, offsetY, lbl_80562E18);

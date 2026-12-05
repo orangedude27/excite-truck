@@ -777,7 +777,7 @@ extern void fn_801D490C(void);
 extern void fn_801DF93C(s32);
 extern s32 fn_801E7E34(void);
 extern s32 GetPlayerCarIndex(s32);
-extern void fn_801E87A8(void);
+extern void getSceneState(void);
 extern s32 fn_801E89C8(s32);
 extern s32 getRacePhase(void);
 extern s32 fn_8026B0C0(s32);
@@ -856,7 +856,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
                     skipGauge = 1;
                 }
             }
-            fn_801E87A8();
+            getSceneState();
             if (skipGauge == 0 && (gSession->hudMask & HUD_SPEED)) {
                 if (Sound_isActive() == 0) {
                     fn_80014820(overlay);

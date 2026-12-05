@@ -31,7 +31,7 @@ extern int fn_8013A9C0(void *, void *, void *, void *);
 extern int fn_8027AA48(void);
 extern void Abend_Log(char *, ...);
 extern float fn_8013AA68(void *, void *, void *, void *);
-extern int *fn_801E87A8(void);
+extern int *getSceneState(void);
 extern int fn_80135108(void);
 extern void fn_801E879C(void);
 extern void *fn_80016464(int);
@@ -274,7 +274,7 @@ extern "C" void fn_8013AC2C(int *__restrict arg0) {
     Target *target = *(Target **)((char *)owner + 0x80);
     target->f8(lbl_8032C264, lbl_80561440);
 }
-extern int *fn_801E87A8(void);
+extern int *getSceneState(void);
 extern int fn_80135108(void);
 extern void fn_801E879C(void);
 extern void *fn_80016464(int);
@@ -282,7 +282,7 @@ extern int fn_80016508(void *);
 extern int fn_80129D90(int, int, int);
 extern void qsort(void *, int, int, int (*)(void *, void *));
 extern int fn_8013A6C4(void *, void *);
-extern "C" int *fn_801E87A8(void);
+extern "C" int *getSceneState(void);
 extern "C" int fn_80135108(void);
 extern "C" void fn_801E879C(void);
 extern "C" void *fn_80016464(int);
@@ -312,7 +312,7 @@ extern "C" void fn_8013AC78(int arg0, int *arg1) {
     int count, n, i, pairs;
     int *q;
     int *pp;
-    a = fn_801E87A8();
+    a = getSceneState();
     count = fn_80135108();
     fn_801E879C();
     if (arg0 == 0) {

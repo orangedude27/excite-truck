@@ -141,14 +141,14 @@ extern "C" u8 lbl_8032E238[];
 extern "C" char lbl_8032E248[];
 extern "C" char lbl_80559FC0;
 extern "C" s32 boundedSprintf(s32, s32, const char *, ...);
-extern "C" s32* fn_801E87A8();
+extern "C" s32* getSceneState();
 extern "C" void* getContestSlotEntry(s32);
 #pragma dont_inline fn_8015621C
 s32 fn_8015621C(void) {
     // Returns the current manager object (used as a text manager, config reader, etc.): reads a slot index
-    // from the global pointed to by fn_801E87A8, indexes the table of 0x28-byte records at lbl_80352AD0
+    // from the global pointed to by getSceneState, indexes the table of 0x28-byte records at lbl_80352AD0
     // through getContestSlotEntry, and returns the object pointer stored at offset 0x20 of that record.
-    return *(s32*)((char*)getContestSlotEntry(*fn_801E87A8()) + 0x20);
+    return *(s32*)((char*)getContestSlotEntry(*getSceneState()) + 0x20);
 }
 
 #pragma push

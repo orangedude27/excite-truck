@@ -14,14 +14,14 @@ void fn_80279488(void* alarm) {
     fn_802793AC(fn_80279D3C(alarm));
 }
 
-extern void *fn_801E87A8(void);
+extern void *getSceneState(void);
 extern void Abend_Panic(char *, ...);
 extern char lbl_803477F0[]; // "CarTypeIsReal: Unrecognized CarType"
 #pragma push
 #pragma scheduling invalid_target
 /* Return whether the given car type is considered "real"/valid (1) or not (0).
  * For type 0x53, checks bit 0 of the flag word at offset 0x10 in carInfo;
- * if carInfo is NULL, uses the default context from fn_801E87A8(). */
+ * if carInfo is NULL, uses the default context from getSceneState(). */
 int fn_802794AC(int carType, void *carInfo) {
     switch (carType) {
     case 0x50:
@@ -32,7 +32,7 @@ int fn_802794AC(int carType, void *carInfo) {
         return 0;
     case 0x53:
         if (carInfo == 0) {
-            carInfo = fn_801E87A8();
+            carInfo = getSceneState();
         }
         return *(unsigned int *)((char *)carInfo + 0x10) & 1;
     default:

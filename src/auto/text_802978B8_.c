@@ -12,7 +12,7 @@ extern void *lbl_8055CA60;
 extern const char lbl_803493D8[];
 extern int fn_802C9C8C(void *);
 extern void fn_802C7ADC(int);
-extern void *fn_801E87A8(void);
+extern void *getSceneState(void);
 extern void fn_802979A4(void);
 extern void fn_80297AFC(void);
 extern void fn_802C9CE0(void);
@@ -76,7 +76,7 @@ void fn_8029790C(void) {
 #define printfFormatString      lbl_8055CA60
 #define shadowVolumeFailMessage lbl_803493D8
     if (fn_802C9C8C(shadowVolumeHandle)) {
-        fn_802C7ADC((*(unsigned int *)((char *)fn_801E87A8() + 0x10) >> 1) & 1);
+        fn_802C7ADC((*(unsigned int *)((char *)getSceneState() + 0x10) >> 1) & 1);
         fn_80297AFC();
         fn_802979A4();
         fn_802C9CE0();
@@ -250,8 +250,11 @@ void fn_80297AFC(void) {
             value = *(float *)(record + 0x38);
         }
 
-        if (!((float)__fabs(value) <= *(float *)lbl_80558DC4)) {
-            fn_802C7AE0(*(int *)record, record + 8, *(int *)(record + 4));
+        {
+            double d = (double)value;
+            if (!((float)__fabs(d) <= *(float *)lbl_80558DC4)) {
+                fn_802C7AE0(*(int *)record, record + 8, *(int *)(record + 4));
+            }
         }
     }
 }

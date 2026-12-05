@@ -117,7 +117,7 @@ void fn_801792F4(void);
 void *fn_8013184C(void);
 void *operatorNew(u32, void *);
 void *fn_801A4A8C(void *, s32, s32, s32, s32, void *);
-void *fn_801E87A8(void);
+void *getSceneState(void);
 s32 fn_802C9C58(s32);
 void beginModelBatch(void);
 void submitModelBatch(void);
@@ -2226,7 +2226,7 @@ extern "C" void fn_801FA550(void) {
 
 /* The model manager's batched-draw API (src/game/mrmodel.c) and the render
  * state, as this file's draw passes use them. */
-#define GetRenderState      fn_801E87A8  /* the game's render-state block */
+#define GetRenderState      getSceneState  /* the game's render-state block */
 #define RENDER_FLAG_MIRROR  2            /* its +0x10 bit 1: the view is mirrored, so front and back culling swap */
 #define ModelSetCullMode    fn_802C9C58  /* GXSetCullMode for the next draws; returns the mode it replaced */
 #define ModelBeginBatch     beginModelBatch  /* start a batched submit run */
@@ -2289,7 +2289,7 @@ extern "C" void fn_801FA6B8(void) {
 
 extern "C" void fn_801FA738(void) {
     // Selects mode from game flags, then iterates lbl_8055EC4C nodes (flag +0x41 set, +0x40 set) to trigger fn_802C70AC while audio/state is prepared.
-    u32 flags = *(u32 *)((u8 *)fn_801E87A8() + 0x10);
+    u32 flags = *(u32 *)((u8 *)getSceneState() + 0x10);
     s32 mode = 2;
     if (flags & 2) mode = 1;
     s32 old = fn_802C9C58(mode);
@@ -2401,7 +2401,7 @@ void fn_801792F4(void);
 void *fn_8013184C(void);
 void *operatorNew(u32, void *);
 void *fn_801A4A8C(void *, s32, s32, s32, s32, void *);
-void *fn_801E87A8(void);
+void *getSceneState(void);
 s32 fn_802C9C58(s32);
 void beginModelBatch(void);
 void submitModelBatch(void);

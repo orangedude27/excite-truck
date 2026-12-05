@@ -34,7 +34,7 @@ __declspec(section ".sdata") extern char lbl_8055AFEC[];
 __declspec(section ".sdata") extern char lbl_8055AFF4[];
 void fn_801EE974(void *, void *);
 void loadResourceConfig(void *, void *, int, int);
-void *fn_801E87A8(void);
+void *getSceneState(void);
 void refreshVehicleEffectState(void *, long);
 long fn_80179CB0(void);
 void fn_801EECAC(long, long);
@@ -428,7 +428,7 @@ void *fn_801EC750(char *a0, char *a1, char *a2)
   {
     fn_801333E8(1, lbl_8033A0B0, a0 + 0x3F4);
   }
-  if ((((unsigned) ((*((int *) a1)) - 0x50430000)) == 0x4152) && (((unsigned) ((*((int *) (((char *) fn_801E87A8()) + 4))) - 0x180000)) == 0x304))
+  if ((((unsigned) ((*((int *) a1)) - 0x50430000)) == 0x4152) && (((unsigned) ((*((int *) (((char *) getSceneState()) + 4))) - 0x180000)) == 0x304))
   {
     lbl_8055EBC8 = (unsigned int) a0;
   }
@@ -680,7 +680,7 @@ void drawVehicleParts(void *vehicleRender) {
      * again with the vehicle's own pose (+0x4A0) unless SkipRestOfParts is set.
      * fn_801ECC70 sets the model's draw scale for the pass and drawLeftoverVehicleParts
      * submits what it leaves over. */
-    extern void *fn_801E87A8(void);   /* the render state's flags block */
+    extern void *getSceneState(void);   /* the render state's flags block */
     extern void drawLeftoverVehicleParts(void *);
     extern void fn_802DAC54(void);
     extern int fn_802C7A40(int, void *, int, int, void *, int);
@@ -714,7 +714,7 @@ void drawVehicleParts(void *vehicleRender) {
     char *self = vehicleRender;
     if (!(*(float *)(Model+0x22C) < ModelDrawMin)) {
         SetDrawScale(self);
-        mirrored = (*(unsigned long *)((char *)fn_801E87A8()+0x10) >> 1) & 1;
+        mirrored = (*(unsigned long *)((char *)getSceneState()+0x10) >> 1) & 1;
         entry = (long *)(self+0x154);
         keyParam = PartKeyParam;
         mirrorScale = MirrorScale;
