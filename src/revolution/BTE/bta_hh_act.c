@@ -374,7 +374,7 @@ void bta_hh_data_act(tBTA_HH_DEV_CB *p_cb, tBTA_HH_DATA *p_data)
 	utl_freebuf((void **)&pdata);
 }
 
-void bta_hh_handsk_act(tBTA_HH_DEV_CB *p_cb, tBTA_HH_DATA *p_data)
+/* Handles a received Bluetooth HID handshake response: forwards get/set protocol, report, idle-bypass and open results to the HH callback, then releases the BTA_SYS idle resource. */ void bta_hh_handsk_act(tBTA_HH_DEV_CB *p_cb, tBTA_HH_DATA *p_data)
 {
 	tBTA_HH_CBDATA cback_data;
 	tBTA_HH_HSDATA hs_data;
