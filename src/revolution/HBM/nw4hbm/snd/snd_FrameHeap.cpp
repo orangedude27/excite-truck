@@ -25,6 +25,9 @@ FrameHeap::~FrameHeap()
     }
 }
 
+/* Create the frame heap over [startAddress, startAddress + size), rounding the
+ * start up to a 4-byte boundary; destroys an existing heap first, creates the
+ * MEM frame heap and its first section, and returns false on any failure. */
 bool FrameHeap::Create(void* startAddress, u32 size)
 {
     NW4HBMAssertPointerNonnull_Line(startAddress, 75);
