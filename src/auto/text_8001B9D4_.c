@@ -13,7 +13,7 @@ extern void fn_802E6BD8(u32, s32, void *, u32, void (*)(s32));
 extern void fn_8000DBC8(void *);
 extern s32 getValueFile(const char *);
 extern void memset(void *, s32, u32);
-extern void fn_8001D5F0(s32);
+extern void statSectionCallback(s32);
 extern void fn_8001D728(s32, s32);
 
 extern void *lbl_8055D5D4;
@@ -59,7 +59,7 @@ extern s32 lbl_80558C90;
 /* --- the "Stat" memory-card section ---------------------------------------
  * fn_8001C9C4 allocates the 0x3E7D0-byte statistics buffer (lbl_8055D5CC) and
  * registers it with the memory-card code as the 'Stat' section, with
- * fn_8001D5F0 as its callback; the card code calls that back with 0 before and
+ * statSectionCallback as its callback; the card code calls that back with 0 before and
  * 1 after the section is read in, 2 when no save was found, and 3 before and
  * 4 (or 5) after it is written out.
  * The buffer is four 0xDAC4-byte slots followed by the string archive at
@@ -907,7 +907,7 @@ void fn_8001C9C4(void) {
         *(s32 *)((u8 *)descriptor + 4) = 0x1000;
     }
     lbl_8055D5D0 = descriptor;
-    fn_802E6BD8(0x53746174, 7, lbl_8055D5CC, 0x3E7D0, fn_8001D5F0);
+    fn_802E6BD8(0x53746174, 7, lbl_8055D5CC, 0x3E7D0, statSectionCallback);
     fn_8000DBC8(fn_8001D728);
     lbl_8055D5D4 = (void *)getValueFile(base + 0x390);
     lbl_8055D5D8 = 1;
@@ -1415,7 +1415,7 @@ extern u8 lbl_8055D5D8;
  * and back off the string archive around a transfer: fn_8001D5D8 adds the
  * archive's address (records hold offsets on the card), fn_8001D5E4 takes it
  * back off. */
-void fn_8001D5F0(s32 command) {
+void statSectionCallback(s32 command) {
     switch (command) {
     case 1: /* the section has just been read off the card */
         fn_8001D5D8();
