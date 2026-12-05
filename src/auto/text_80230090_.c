@@ -131,7 +131,7 @@ struct Quad {
 // so the scroll tiles seamlessly.
 /* Draw one textured, scroll-wrapped quad of the 2D overlay into the current display list. */ void drawScrollingOverlayQuad(s32 colorId, u32 flags, f32 x, f32 y, f32 z, f32 w, f32 h, f32 speed, f32 time, f32 margin) {
     extern void fn_802C8B98(s32, s32);                            // start a draw: colour, display list
-    extern s32 fn_80230B9C(u32);                                  // colour id -> packed RGBA
+    extern s32 applyGlobalBrightness(u32);                                  // colour id -> packed RGBA
     extern void fn_80230C9C(f32 *, f32 *, f32, f32, f32);         // wrap a span into the screen box
     extern void fillVertex(void *, s32, f32, f32, f32, f32, f32);// fill one vertex
     extern void DrawList_SubmitTriangles(void *, s32, u16 *, s32);             // draw indexed quads
@@ -149,7 +149,7 @@ struct Quad {
     if (flags & 4) z=z+time*speed;                                            // sink away from the screen
     screenLeft=QUAD_SCREEN_L; screenRight=QUAD_SCREEN_R; screenTop=QUAD_SCREEN_T; screenBottom=QUAD_SCREEN_B;
     fn_802C8B98(-1,(s32)getCurrentUIContext());
-    colorId=fn_80230B9C(colorId);
+    colorId=applyGlobalBrightness(colorId);
     if (flags & 8) { screenLeft-=margin; screenRight+=margin; screenTop-=margin; screenBottom+=margin; }
     if ((flags & 8) || (flags & 0x10)) {
         fn_80230C9C(&quad.left,&quad.right,screenLeft,screenRight,-screenLeft+screenRight);
@@ -341,7 +341,7 @@ extern "C" void fn_802C8B98(s32, s32);      // begin a draw into a display list
 extern "C" void DrawList_RestoreNormalMode(void);          // end the draw
 extern "C" void DrawList_SubmitTriangles(void *, s32, u16 *, s32); // submit verts: verts, count, indices, index count
 extern "C" void fillVertex(void *, s32, f32, f32, f32, f32, f32); // fill one vertex: colour, x, y, z, s, t
-extern "C" s32 fn_80230B9C(u32);            // RGBA colour -> packed, RGB scaled by the global brightness
+extern "C" s32 applyGlobalBrightness(u32);            // RGBA colour -> packed, RGB scaled by the global brightness
 extern "C" f32 lbl_80563614;                // .sdata2: 0.0f
 extern "C" u16 lbl_802F9FD8[6];             // QUAD_INDICES_SOLID
 // Draws one untextured quad of the 2D overlay: the box (left,top)-(right,bottom)
@@ -355,7 +355,7 @@ void drawSolidRect(u32 color, f32 left, f32 top, f32 right, f32 bottom, f32 dept
         f32 vertex[4][6]; // x, y, z, packed colour, s, t
     } __attribute__((aligned(16))) quad;
     fn_802C8B98(-1, (s32)getCurrentUIContext());
-    packedColor = fn_80230B9C(color);
+    packedColor = applyGlobalBrightness(color);
     fillVertex(quad.vertex[0], packedColor, left, top, depth, QUAD_TEX_EMPTY, QUAD_TEX_EMPTY);
     fillVertex(quad.vertex[1], packedColor, right, top, depth, QUAD_TEX_EMPTY, QUAD_TEX_EMPTY);
     fillVertex(quad.vertex[2], packedColor, left, bottom, depth, QUAD_TEX_EMPTY, QUAD_TEX_EMPTY);
@@ -434,7 +434,7 @@ void fn_80230B5C(void *out) {
 
 #pragma scheduling invalid_target
 #pragma dont_inline on
-s32 fn_80230B9C(u32 arg0) {
+s32 applyGlobalBrightness(u32 arg0) {
     /* Unpack a 32-bit RGBA color, scale the top byte by the global brightness at getCurrentUIContext()->+0x30, and repack as RGBA. */
     u8 spB, spA, sp9, sp8;
     void *object;
@@ -681,7 +681,7 @@ void drawTexturedQuad(void *drawList, s32 packedColor, f32 x, f32 y, f32 w, f32 
     extern void DrawList_RestoreNormalMode(void);
     extern void fn_802C8DB8(void *, s32, u16 *, s32);
     extern void fillVertex(void *, s32, f32, f32, f32, f32, f32);
-    extern s32 fn_80230B9C(u32);
+    extern s32 applyGlobalBrightness(u32);
     extern f32 lbl_80563614;
     struct IndexList {
         u16 idx[6];
@@ -699,7 +699,7 @@ void drawTexturedQuad(void *drawList, s32 packedColor, f32 x, f32 y, f32 w, f32 
     f32 z;
 
     fn_802C8B98((s32)drawList, (s32)getCurrentUIContext());
-    vertexColor = fn_80230B9C((u32)packedColor);
+    vertexColor = applyGlobalBrightness((u32)packedColor);
     z = lbl_80563614;
     fillVertex(frame.sp20, vertexColor, x, y, z, u0, v0);
     fillVertex(frame.sp38, vertexColor, x + w, y, z, u1, v0);

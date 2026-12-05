@@ -49,7 +49,7 @@ extern u8 lbl_8055F064;
 extern u8 *lbl_8055F068;
 extern s32 lbl_8049846C[];
 extern s32 getCurrentUIContext(void);
-extern s32 fn_80230B9C(s32);
+extern s32 applyGlobalBrightness(s32);
 extern void fn_802C8B98(s32, s32);
 extern u8 lbl_80497F14[];
 __declspec(section ".sdata") extern char lbl_8055B9B0[];
@@ -435,7 +435,7 @@ loop_body:
     if (object[0x14] != 0)
         color = *(s32 *)(record + 0x18);
     else
-        color = fn_80230B9C((*(s32 *)(record + 0x18) & 0xFF000000) | 0x00FFFFFF);
+        color = applyGlobalBrightness((*(s32 *)(record + 0x18) & 0xFF000000) | 0x00FFFFFF);
 
     if (*(s32 *)(object + 0x0C) != 0) {
         z = *(f32 *)(record + 0x0C);
@@ -1506,13 +1506,13 @@ void applyTextAlignmentOffset(u8 *text, u8 *font, f32 *x, f32 *y, s32 flags, f32
 /* Set the current draw color and submit the object to the draw list. */
 void fn_80233DD8(s32 *object, s32 color) {
     s32 drawContext = getCurrentUIContext();
-    gCurrentDrawColor = fn_80230B9C(color);
+    gCurrentDrawColor = applyGlobalBrightness(color);
     fn_802C8B98(*object, (s32)drawContext);
 }
 #pragma scheduling reset
 /* Set the current text/UI draw color from an RGBA value and apply it to the target's draw state. */
 void fn_80233E34(s32 *arg0, s32 arg1, s32 arg2) {
-    gCurrentDrawColor = fn_80230B9C(arg2);
+    gCurrentDrawColor = applyGlobalBrightness(arg2);
     fn_802C8B98(*arg0, arg1);
 }
 
@@ -1521,7 +1521,7 @@ extern void fn_802C8C04(s32);
 #define CurrentDrawColor gCurrentDrawColor
 void fn_80233E80(s32 *font, s32 color) {
     /* Set the current draw color from an RGBA value, then submit the font object to the draw list. */
-    CurrentDrawColor = fn_80230B9C(color);
+    CurrentDrawColor = applyGlobalBrightness(color);
     fn_802C8C04(*font);
 }
 

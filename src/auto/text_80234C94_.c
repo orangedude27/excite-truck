@@ -340,14 +340,14 @@ void fn_80235380(void *artSet) {
     }
 }
 
-/* A draw-list vertex: x, y, z, an RGBA colour packed by fn_80230B9C and the
+/* A draw-list vertex: x, y, z, an RGBA colour packed by applyGlobalBrightness and the
  * texture coordinates.  The frame copies move x and y together as one double,
  * which is what the double field stands for. */
 typedef struct Vtx_80235CBC { double a; int b, c; float d, e; } Vtx_80235CBC;
 /* The frame's four vertices as two triangles: {0, 1, 3, 3, 2, 0}. */
 typedef struct Idx_80235CBC { unsigned short i[6]; } Idx_80235CBC;
 extern Vtx_80235CBC fn_80230A68(int, float, float, float, float, float);
-extern int fn_80230B9C(int);
+extern int applyGlobalBrightness(int);
 extern void fn_802C8C04(int);
 extern unsigned short lbl_802FA008[6];
 extern Idx_80235CBC lbl_802FA020;
@@ -423,7 +423,7 @@ void drawPicture(int artSet, int pictureIndex, float x, float y, float z) {
   drawHandle = *((int *) (((char *) artSet) + 0x84));
   drawObj = getCurrentUIContext();
   fn_802C8B98(drawHandle, (int) drawObj);
-  color = fn_80230B9C(colorIndex);
+  color = applyGlobalBrightness(colorIndex);
   objScale = *((float *) (((char *) drawObj) + 0x38));
   unitScale = lbl_805636B0;
   scaleDiff = objScale - unitScale;
@@ -510,7 +510,7 @@ void fn_80235758(int arg0, int arg1, int arg2, float x, float y, float dx, float
     handle = *(int *)((char *)arg0 + 0x84);
     obj = getCurrentUIContext();
     fn_802C8B98(handle, (int)obj);
-    index = fn_80230B9C(arg2);
+    index = applyGlobalBrightness(arg2);
 
     skip = 0;
     if ((float)__fabs(*(float *)((char *)obj + 0x38) - lbl_805636B0) <= lbl_80558DC4) {
@@ -638,7 +638,7 @@ extern unsigned short lbl_802FA014[];
     u1 = picture->s1;
     v1 = picture->t1;
     fn_802C8C04(artSet->drawHandle);
-    packedColor = fn_80230B9C(rgba);
+    packedColor = applyGlobalBrightness(rgba);
     t3 = fn_80230A68(packedColor, x, y, z, u0, v0);
     frame.v[0].a = t3.a; frame.v[0].b = t3.b; frame.v[0].c = t3.c; frame.v[0].d = t3.d; frame.v[0].e = t3.e;
     t2 = fn_80230A68(packedColor, x + width, y, z, u1, v0);
@@ -826,7 +826,7 @@ void fn_802361E8(void *obj, int key, int a, int b, int c, int d) {
     sx = (float)a;
     transform = getCurrentUIContext();
     fn_802C8B98(handle, (int)transform);
-    renderIdx = fn_80230B9C(-1);
+    renderIdx = applyGlobalBrightness(-1);
     is_close = 0;
     if ((float)__fabs(*(float *)((char *)transform + 0x38) - lbl_805636B0) <= lbl_80558DC4) {
         is_close = 1;

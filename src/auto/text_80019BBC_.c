@@ -303,7 +303,7 @@ extern void *getRegisteredObject(s32);
 extern void *fn_802678E4(s32);
 extern f32 lbl_80560418, lbl_80560420, lbl_80560424, lbl_8056043C, lbl_80560440;
 extern void *fn_801E87A8(void);
-extern s32 fn_80230B9C(s32);
+extern s32 applyGlobalBrightness(s32);
 extern void PSVECNormalize(f32 *, f32 *);
 extern void PSVECCrossProduct(f32 *, f32 *, f32 *);
 extern void fillVertex(void *, s32, f32, f32, f32, f32, f32);
@@ -459,7 +459,7 @@ subtractCheck:
         frame.output[0] *= lbl_80560440;
         frame.output[1] *= lbl_80560440;
         frame.output[2] *= lbl_80560440;
-        color = fn_80230B9C(-1);
+        color = applyGlobalBrightness(-1);
     }
     ring = (u32 *)&lbl_803582C0;
     flag = 0;

@@ -25,7 +25,7 @@ typedef struct OverlayQuad {
     QuadMtx mtx;      /* 0x00: transform, composed with the current one on draw */
     s32 texIndex;     /* 0x30: texture table entry (RegisterTextureByName), -1 if unknown */
     u32 color;        /* 0x34: RGBA color; fn_8022FF90 starts it at white */
-    s32 colorIndex;   /* 0x38: palette entry fn_80230B9C turns into a color */
+    s32 colorIndex;   /* 0x38: palette entry applyGlobalBrightness turns into a color */
     char name[0x40];  /* 0x3C: texture name, compared case-insensitively */
     f32 z;            /* 0x7C: depth the corners are drawn at */
     s32 texScale;     /* 0x80: S/T of the far corner; the near one is (0, 0) */
@@ -376,13 +376,13 @@ void fn_8022F868(void *dst, void *src) {
 #pragma processor 750
 #pragma dont_inline on
 /* Draws one overlay quad.  Builds its four corners at the quad's z, half-width
- * and half-height, all with the color fn_80230B9C reads from the quad's palette
+ * and half-height, all with the color applyGlobalBrightness reads from the quad's palette
  * entry and texture coordinates running from (0, 0) to (texScale, texScale),
  * points the texture matrix at the quad's transform composed with the current
  * one, then pushes the quad as two triangles through the GX FIFO. */
 /* Draw one overlay quad: build its four textured, colored corners at the given depth and size, compose its transform with the current one, and push it to the GX FIFO as two triangles. */ void drawOverlayQuad(OverlayQuad *quad) {
     extern void fn_80230A68(QuadVtx *, int, f32, f32, f32, f32, f32);
-    extern int fn_80230B9C(int);
+    extern int applyGlobalBrightness(int);
     extern void fn_8022F868(void *, void *);
     extern void fn_802C8B98(int, QuadMtx *);
     extern void DrawList_SubmitTriangles(QuadVtx *, int, u16 *, int);
@@ -397,7 +397,7 @@ void fn_8022F868(void *dst, void *src) {
 
     texScale = quad->texScale;
     z = quad->z;
-    color = fn_80230B9C(quad->colorIndex);
+    color = applyGlobalBrightness(quad->colorIndex);
     x = quad->width;
     y = quad->height;
 

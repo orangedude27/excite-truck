@@ -36,7 +36,7 @@ extern void *fn_8022ECC0(s32);
 typedef struct UIContext {
     f32 mtx[3][3];    /* 0x00 rotation/scale */
     f32 pos[3];       /* 0x24 x, y, z offset added to what is drawn */
-    f32 brightness;   /* 0x30 scales the colour's top byte (fn_80230B9C) */
+    f32 brightness;   /* 0x30 scales the colour's top byte (applyGlobalBrightness) */
     f32 scale;        /* 0x34 scales the drawn size */
     f32 rate;         /* 0x38 line/text width rate */
 } UIContext;          /* 0x3c bytes */
