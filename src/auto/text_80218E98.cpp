@@ -2180,15 +2180,15 @@ extern "C" void fn_8021B944(void *arg0) {
         fn_8022EDB8();
     }
 }
-extern "C" void fn_8021BA64(void *, s32, s32, s32, s32, void *, s32, s32, s32, s32, s32, s32, s32);
+extern "C" void initColumnWidget(void *, s32, s32, s32, s32, void *, s32, s32, s32, s32, s32, s32, s32);
 
 #pragma push
 #pragma small_data off
 extern "C" void *fn_8021B9AC(void *self, void *desc, s32 arg2, s32 arg3) {
-    /* Construct an object from descriptor fields, set vtable lbl_8033F0FC, and initialize via fn_8021BA64. */
+    /* Construct an object from descriptor fields, set vtable lbl_8033F0FC, and initialize via initColumnWidget. */
     fn_80218F80();
     *(u32 *)self = (u32)(void *)&lbl_8033F0FC;
-    fn_8021BA64(
+    initColumnWidget(
         self,
         *(s32 *)((u8 *)desc + 0x14),
         *(s32 *)((u8 *)desc + 0x18),
@@ -2208,7 +2208,7 @@ extern "C" void *fn_8021B9AC(void *self, void *desc, s32 arg2, s32 arg3) {
 extern "C" char lbl_8055B878;
 extern "C" void fn_8022D924(void *, s32);
 /* Initializes a render/texture setup record (arg0) with stride/sizing derived from format flags and calls setup helpers. */
-extern "C" void fn_8021BA64(void *setup, s32 width, s32 arg2, s32 buffer, s32 arg4, void *data,
+extern "C" void initColumnWidget(void *setup, s32 width, s32 arg2, s32 buffer, s32 arg4, void *data,
                               s32 formatFlags, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 height, s32 arg12) {
     s32 halfWidth = 0;
     s32 halfHeight = 0;
@@ -2253,7 +2253,7 @@ extern "C" void fn_8021BA64(void *setup, s32 width, s32 arg2, s32 buffer, s32 ar
 
 #pragma pop
 extern "C" void fn_8022A8E4(s32);
-extern "C" void fn_8021BA64(void *, s32, s32, s32, s32, void *, s32, s32, s32, s32, s32, s32, s32);
+extern "C" void initColumnWidget(void *, s32, s32, s32, s32, void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 getCurrentUIContext(void);
 extern "C" void UIContext_combine(void *, s32, s32);
 extern "C" void fn_8022ED00(void *);
