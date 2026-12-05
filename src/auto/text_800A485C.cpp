@@ -642,7 +642,7 @@ extern "C" s32 IOS_Close(s32);
 extern "C" u8 fn_800BA974(s32,u8*,s32);
 extern "C" void fn_800A68DC(s32);
 extern "C" s32 sdLibHeap;
-extern "C" u32 lbl_8055DD68;
+extern "C" u32 sdCardStatus;
 extern "C" u8 VFiPFSD_state[];
 extern "C" s32 lbl_8055DD2C;
 struct IosDevice;
@@ -14210,7 +14210,7 @@ extern "C" u8 fn_800BA974(s32 arg0, u8 *arg1, s32 arg2) {
 extern "C" s32 sdCommandAsyncComplete(s32 result, void *request) {
     #define SDCB_HEAP       sdLibHeap    /* SD library heap */
     #define SDCB_BUSY       lbl_8055DD6C    /* "one request at a time" flag */
-    #define SDCB_STATUS     lbl_8055DD68    /* status word: 0x10000 once the card was set up */
+    #define SDCB_STATUS     sdCardStatus    /* status word: 0x10000 once the card was set up */
     #define SDCB_MSG        lbl_8031B838
     #define SDCB_RESET_MSG  lbl_8031B878
     #define SDCB_CMD_READ   0x12
@@ -14567,7 +14567,7 @@ extern "C" s32 fn_800BB3F4(s32 arg0) {
             if (flags & 0x10000) result = 0;
             else {
                 result = setupSdCard(context);
-                if (lbl_8055DD68 == 0x10000) result = 0;
+                if (sdCardStatus == 0x10000) result = 0;
             }
         }
         void* closeContext = context;
@@ -14586,7 +14586,7 @@ extern "C" s32 IOS_Close(s32);
 extern "C" u8 fn_800BA974(s32,u8*,s32);
 extern "C" void fn_800A68DC(s32);
 extern "C" s32 sdLibHeap;
-extern "C" u32 lbl_8055DD68;
+extern "C" u32 sdCardStatus;
 extern "C" u8 VFiPFSD_state[];
 /* Synchronous SD-card read: read "length" bytes at byte "offset" from the
  * opened "device" into "buffer", with no callback so the transfer is waited on. */
@@ -27988,7 +27988,7 @@ extern "C" s32 setupSdCard(void *arg0) {
                 lbl_8055DD6C = 0;
             } else {
                 *(u32 *)((u8 *)arg0 + 0x10) = *lbl_8055DD70;
-                lbl_8055DD68 = 0x10000;
+                sdCardStatus = 0x10000;
                 *(u32 *)((u8 *)arg0 + 0x24) = 2;
                 lbl_8055DD6C = 0;
             }
