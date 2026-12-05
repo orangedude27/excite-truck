@@ -287,7 +287,7 @@ extern const char lbl_8033C3B4[];
 extern const char lbl_8033C3C0[];
 #include <macros.h>
 DECL_SECTION(".sdata") extern const char strSamples[];
-DECL_SECTION(".sdata") extern const char lbl_8055B5A8[];
+DECL_SECTION(".sdata") extern const char strName[];
 DECL_SECTION(".sdata") extern const char lbl_8055B5B0[];
 extern float lbl_805632B4;
 extern void *getValueFile(const char *);
@@ -326,7 +326,7 @@ extern int strcmp(const char *, const char *);
                 char *record = records + recordIndex * 0x24;
                 const char *source;
                 sVoiceEntryCount = (void *)(recordIndex + 1);
-                source = entry->getString(lbl_8055B5A8, recordIndex);
+                source = entry->getString(strName, recordIndex);
                 {
                     int remaining = 0x20;
                     char *dest = record;
