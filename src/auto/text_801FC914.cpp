@@ -1354,47 +1354,51 @@ extern "C" void* fn_801FE9E8(void* object, int deleteFlag) {
 #undef MemFreeObject
 }
 
-extern "C" void releaseDroneToPool(void* pEntry) {
-    /* Remove an object from the menu's object pool list */
-    char* poolBase = (char*)lbl_8055EC94;
-    char* name = *(char**)pEntry;
-    int entryIdx = 0;
-    char* poolEntry = poolBase;
-    while (entryIdx < *(int*)(poolBase + 0x4C0)) {
-        if (stricmp(name, poolEntry) == 0) {
-            poolBase += entryIdx * 0x98;
-            goto foundEntry;
+extern "C" void releaseDroneToPool(void* object) {
+    /* Hands a drone object back to the named pool it was taken from (the drone
+       manager's pool table at lbl_8055EC94): looks the pool up by the object's
+       name string, finds the object in the pool's in-use list, compacts that
+       list and pushes the object onto the pool's unused list. Panics if either
+       the pool or the in-use entry cannot be found. */
+    char* pool = (char*)lbl_8055EC94;
+    char* name = *(char**)object;
+    int poolIdx = 0;
+    char* poolName = pool;
+    while (poolIdx < *(int*)(pool + 0x4C0)) {
+        if (stricmp(name, poolName) == 0) {
+            pool += poolIdx * DMGR_POOL_SIZE;
+            goto foundPool;
         }
-        poolEntry += 0x98;
-        entryIdx++;
+        poolName += DMGR_POOL_SIZE;
+        poolIdx++;
     }
-    poolBase = NULL;
-foundEntry:
-    if (poolBase == NULL) {
-        Abend_Panic(lbl_8033B7F0, *(char**)pEntry);
+    pool = NULL;
+foundPool:
+    if (pool == NULL) {
+        Abend_Panic(lbl_8033B7F0, *(char**)object);
     }
-    int usedCount = *(int*)(poolBase + 0x94);
+    int inUseCount = *(int*)(pool + DMGR_POOL_INUSE_COUNT);
     int foundIdx = 0;
-    void* searchPtr = poolBase;
-    for (int k = usedCount; k > 0; k--) {
-        if (*(void**)((char*)searchPtr + 0x50) == pEntry) {
+    void* inUseEntry = pool;
+    for (int k = inUseCount; k > 0; k--) {
+        if (*(void**)((char*)inUseEntry + DMGR_POOL_INUSE) == object) {
             break;
         }
-        searchPtr = (char*)searchPtr + 4;
+        inUseEntry = (char*)inUseEntry + 4;
         foundIdx++;
     }
-    if (foundIdx >= usedCount) {
-        Abend_Panic(lbl_8033B820, usedCount, *(int*)(poolBase + 0x90));
+    if (foundIdx >= inUseCount) {
+        Abend_Panic(lbl_8033B820, inUseCount, *(int*)(pool + DMGR_POOL_UNUSED_COUNT));
     }
-    int* shiftPtr = (int*)(poolBase + (foundIdx + 1) * 4);
+    int* shiftPtr = (int*)(pool + (foundIdx + 1) * 4);
     int j = foundIdx + 1;
-    for (; j < *(int*)(poolBase + 0x94); j++, shiftPtr++) {
+    for (; j < *(int*)(pool + DMGR_POOL_INUSE_COUNT); j++, shiftPtr++) {
         shiftPtr[19] = shiftPtr[20];
     }
-    *(int*)(poolBase + 0x94) -= 1;
-    int freeCount = *(int*)(poolBase + 0x90);
-    *(void**)(poolBase + 0x10 + freeCount * 4) = pEntry;
-    *(int*)(poolBase + 0x90) = freeCount + 1;
+    *(int*)(pool + DMGR_POOL_INUSE_COUNT) -= 1;
+    int unusedCount = *(int*)(pool + DMGR_POOL_UNUSED_COUNT);
+    *(void**)(pool + DMGR_POOL_UNUSED + unusedCount * 4) = object;
+    *(int*)(pool + DMGR_POOL_UNUSED_COUNT) = unusedCount + 1;
 }
 
 extern const char lbl_8033B84C[];
