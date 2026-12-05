@@ -29,7 +29,7 @@ extern void fn_802CAC54(void);
 extern void fn_80209110(void *);
 extern void releaseValueFile(void);
 extern int lbl_8055ADF0, lbl_8055ADF4, gPopupId;
-extern float lbl_80562BF4;
+extern float gDefaultEffectsVolume;
 extern void *memcpy(void *, const void *, unsigned int);
 extern unsigned long long KERNEL_GetTimeUs(int);
 extern void LoadFloatOption(int, int *, float *);
@@ -111,7 +111,7 @@ extern void fn_801476D8(int, int, int);
 extern void fn_80147F30(int, int, int, float, float, float, float, float, float, float, float, float, float);
 extern void fn_8014E7D8(int, int, int);
 extern int sScreenWidth;
-extern float lbl_80562BE0, lbl_80562BE4, lbl_80562BE8, lbl_80562BEC, lbl_80562BF0, lbl_80562BF4;
+extern float lbl_80562BE0, lbl_80562BE4, lbl_80562BE8, lbl_80562BEC, lbl_80562BF0, gDefaultEffectsVolume;
 extern char lbl_803394B0[], gPopupTable[];
 #pragma cplusplus on
 extern "C" void fn_801DE890(int arg0) {
@@ -148,7 +148,7 @@ extern "C" void fn_801DE890(int arg0) {
                 t5 = r14 * be4;
                 r4v = *(float *)((char *)result + 4);
                 r8v = *(float *)((char *)result + 8);
-                bf4 = lbl_80562BF4;
+                bf4 = gDefaultEffectsVolume;
                 be0 = lbl_80562BE0;
                 fn_80147F30(0xFFC8C800, 0x3E8, -1, r4v + t6, r8v + t5, be0 * t6,
                     lbl_80562BE8, lbl_80562BEC, lbl_80562BF0, lbl_80562BE8, lbl_80562BE8,
@@ -194,7 +194,7 @@ void fn_801DE9F0(int popupId, int playSound) {
         lbl_8055ADF4 = (int)start;
         lbl_8055ADF0 = (int)(start >> 32);
         if (gPopupSound != 0 && playSound != 0) {
-            volume = lbl_80562BF4;
+            volume = gDefaultEffectsVolume;
             LoadFloatOption(4, (int *)lbl_803394FC, &volume); /* "effects_volume" */
             newVolume = volume;
             sound = (struct SoundObject *)gPopupSound;
@@ -308,7 +308,7 @@ extern "C" void fn_801DEC18(void) {
     }
     lbl_8055E9EC = fn_802090D4(lbl_8055AE20);
     gPopupSound = fn_80207848(base + 0xF8, 0);
-    sp8 = lbl_80562BF4;
+    sp8 = gDefaultEffectsVolume;
     LoadFloatOption(4, (int *)(base + 0x4C), &sp8);
     obj = gPopupSound;
     if (obj != 0) {
@@ -439,14 +439,14 @@ void fn_801DEF98(void) {
 /* If enabled (gPopupId), run the AX DSP init callback and apply level
  * lbl_80562BE8 to lbl_8055E9EC. Otherwise, when the 64-bit value at
  * lbl_8055ADF0/lbl_8055ADF4 is non-negative, run Sound_start, apply
- * lbl_80562BF4 to lbl_8055E9EC, then clear both to -1. */
+ * gDefaultEffectsVolume to lbl_8055E9EC, then clear both to -1. */
 void fn_801DEFE0(void) {
     extern int gPopupId;
     extern int lbl_8055E9EC;
     extern int lbl_8055ADF0;
     extern int lbl_8055ADF4;
     extern float lbl_80562BE8;
-    extern float lbl_80562BF4;
+    extern float gDefaultEffectsVolume;
     extern void __AXDSPInitCallback_801769E0(void);
     extern void Sound_start(void);
     extern int fn_80209190(int, float);
@@ -458,7 +458,7 @@ void fn_801DEFE0(void) {
     }
     if (*(long long *)&lbl_8055ADF0 >= 0) {
         Sound_start();
-        fn_80209190(lbl_8055E9EC, lbl_80562BF4);
+        fn_80209190(lbl_8055E9EC, gDefaultEffectsVolume);
         lbl_8055ADF4 = -1;
         lbl_8055ADF0 = -1;
     }
@@ -471,7 +471,7 @@ extern int lbl_8055ADF0;
 extern int lbl_8055ADF4;
 extern int gPopupQueueIndex;
 extern float lbl_80562BE8;
-extern float lbl_80562BF4;
+extern float gDefaultEffectsVolume;
 extern char gPopupTable[];
 extern char gPopupQueue[];
 extern int GetRacerCount(void);
@@ -532,8 +532,8 @@ extern "C" int fn_801DF110(void) {
         } else {
             fn_80011278(-1, lbl_80562BF8, lbl_80562BFC, lbl_80562C00, lbl_80562C04);
             entry = (struct PopupEntry *)(base + gPopupId * 0x1C);
-            fn_800103B8(-1, 0xC, lbl_80562BF4, lbl_80562BE8, lbl_80562C08, lbl_80562C0C, (const char *)&lbl_8055AE28, entry->message);
-            fn_8000FF88(-1, 0xC, (const char *)lbl_803395C4, lbl_80562BF4, lbl_80562BE8, lbl_80562C10);
+            fn_800103B8(-1, 0xC, gDefaultEffectsVolume, lbl_80562BE8, lbl_80562C08, lbl_80562C0C, (const char *)&lbl_8055AE28, entry->message);
+            fn_8000FF88(-1, 0xC, (const char *)lbl_803395C4, gDefaultEffectsVolume, lbl_80562BE8, lbl_80562C10);
             fn_801DE890(gPopupId);
         }
 
@@ -554,7 +554,7 @@ int handlePopupEvent(int eventId) {
     extern void LoadFloatOption(int, int *, float *);
     extern int gPopupSounds[];
     extern int gPopupSoundIndex;
-    extern float lbl_80562BF4;
+    extern float gDefaultEffectsVolume;
     /* Handles popup/input events 0x0D and 0x58 while the UI is active: advances or resets
        popup state, samples a value into the current queued object (or advances the queue on
        failure), marks it updated, and rotates the active object index. Returns 1 if active,
@@ -583,7 +583,7 @@ handle:
                 fn_801DEB10();
             object = (int *)gPopupSounds[gPopupSoundIndex];
             if (object != 0 && *(unsigned char *)((char *)object + 0x19) == 0) {
-                value = lbl_80562BF4;
+                value = gDefaultEffectsVolume;
                 LoadFloatOption(4, (int *)lbl_803394FC, &value);
                 sampled = value;
                 object = (int *)gPopupSounds[gPopupSoundIndex];
