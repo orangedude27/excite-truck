@@ -24,7 +24,7 @@ extern int lbl_804874A8[];
 extern char gPopupQueue[];
 extern char lbl_803394FC[];
 extern void *lbl_8055E9F0;
-extern char lbl_804872B0[];
+extern char gPopupTable[];
 extern void fn_802CAC54(void);
 extern void fn_80209110(void *);
 extern void releaseValueFile(void);
@@ -34,12 +34,12 @@ extern void *memcpy(void *, const void *, unsigned int);
 extern unsigned long long KERNEL_GetTimeUs(int);
 extern void LoadFloatOption(int, int *, float *);
 
-/* Popup ids: the nine rows of lbl_804872B0.  Id 8 is the run-time queue pushed by
+/* Popup ids: the nine rows of gPopupTable.  Id 8 is the run-time queue pushed by
    fn_801DF380 (level-up and friends); showing it copies the next queued entry into
    row 8, so it repeats for as long as the queue holds entries. */
 #define POPUP_QUEUED 8
 
-/* One popup: a row of lbl_804872B0 or an entry of the run-time queue. */
+/* One popup: a row of gPopupTable or an entry of the run-time queue. */
 struct PopupEntry {
     unsigned char always;        /* 0x00: show again even when already seen */
     char *message;               /* 0x04: text drawn when there is no callback */
@@ -73,12 +73,12 @@ struct SoundObject {
 };
 
 #pragma scheduling invalid_target
-/* Load popup resources into the popupId-th row (stride 0x1c) of lbl_804872B0:
+/* Load popup resources into the popupId-th row (stride 0x1c) of gPopupTable:
  * load the "betalyt.val" message object into the PopupEntry text field (+0xC);
  * popup id 2 also registers "zonetex.tex" into the state field (+0x14). */
 void fn_801DE7E8(int popupId) {
 #pragma opt_common_subs off
-    extern char lbl_804872B0[];
+    extern char gPopupTable[];
     extern char lbl_803394B0[], lbl_803394BC[];
     extern int fn_80145E70(const char *);
     extern int RegisterTextureByName(const char *, int);
@@ -88,14 +88,14 @@ void fn_801DE7E8(int popupId) {
     case 1:
         resource = fn_80145E70(lbl_803394B0);
         entryOffset = popupId * 0x1c;
-        *(int *)(lbl_804872B0 + entryOffset + 0xc) = resource;
+        *(int *)(gPopupTable + entryOffset + 0xc) = resource;
         break;
     case 2:
         entryOffset = popupId * 0x1c;
         resource = fn_80145E70(lbl_803394B0);
-        *(int *)(lbl_804872B0 + entryOffset + 0xc) = resource;
+        *(int *)(gPopupTable + entryOffset + 0xc) = resource;
         resource = RegisterTextureByName(lbl_803394BC, 0);
-        *(int *)(lbl_804872B0 + entryOffset + 0x14) = resource;
+        *(int *)(gPopupTable + entryOffset + 0x14) = resource;
         break;
     }
 }
@@ -112,7 +112,7 @@ extern void fn_80147F30(int, int, int, float, float, float, float, float, float,
 extern void fn_8014E7D8(int, int, int);
 extern int sScreenWidth;
 extern float lbl_80562BE0, lbl_80562BE4, lbl_80562BE8, lbl_80562BEC, lbl_80562BF0, lbl_80562BF4;
-extern char lbl_803394B0[], lbl_804872B0[];
+extern char lbl_803394B0[], gPopupTable[];
 #pragma cplusplus on
 extern "C" void fn_801DE890(int arg0) {
     struct Dummy {
@@ -121,7 +121,7 @@ extern "C" void fn_801DE890(int arg0) {
         virtual void *call(const char *);
     };
     char *text = lbl_803394B0;
-    char *entry = lbl_804872B0 + arg0 * 0x1C;
+    char *entry = gPopupTable + arg0 * 0x1C;
     switch (arg0) {
     case 1:
         fn_801473F8(*(void **)(entry + 0xC), text + 0x18, text + 0x28);
@@ -182,7 +182,7 @@ void fn_801DE9F0(int popupId, int playSound) {
         if (popupId == POPUP_QUEUED) {
             int next = gPopupQueueIndex;
             struct PopupEntry *entries = ((struct PopupQueue *)gPopupQueue)->entries;
-            memcpy(lbl_804872B0 + POPUP_QUEUED * sizeof(struct PopupEntry),
+            memcpy(gPopupTable + POPUP_QUEUED * sizeof(struct PopupEntry),
                    (char *)entries + next * sizeof(struct PopupEntry),
                    sizeof(struct PopupEntry));
             gPopupQueueIndex = gPopupQueueIndex + 1;
@@ -296,7 +296,7 @@ extern "C" void fn_801DEC18(void) {
         node = h->get(0);
         while (node != 0) {
             if (stricmp(node->m0(), lbl_8055AE00) == 0) {
-                name = lbl_804872B0 + fn_801DEB6C((const char *)node->m3(lbl_8055AE08)) * 0x1C;
+                name = gPopupTable + fn_801DEB6C((const char *)node->m3(lbl_8055AE08)) * 0x1C;
                 *(int *)(name + 4) = node->m3(lbl_8055AE10);
                 *(char *)name = node->m10(lbl_8055AE18, 0);
             }
@@ -359,7 +359,7 @@ extern "C" void shutdownPopups(void) {
        then clear the persisted popups-seen flags. */
     register int clearValue = -1;
     register int zeroValue = 0;
-    register char *rowPtr = lbl_804872B0;
+    register char *rowPtr = gPopupTable;
     register unsigned int rowIndex = 0;
     PopupObject *popupObject;
 
@@ -472,7 +472,7 @@ extern int lbl_8055ADF4;
 extern int gPopupQueueIndex;
 extern float lbl_80562BE8;
 extern float lbl_80562BF4;
-extern char lbl_804872B0[];
+extern char gPopupTable[];
 extern char gPopupQueue[];
 extern int GetRacerCount(void);
 extern int fn_80209190(int, float);
@@ -489,7 +489,7 @@ int fn_801DF060(void) {
 
 int fn_801DF074(int popupId, int arg1) {
     /* Attempts to show popup 7 or 8 when allowed; delegates to fn_801DE9F0 and returns 1 on success. */
-    if ((unsigned int)(popupId - 7) <= 1U && GetRacerCount() == 1 && gPopupId == 0 && (((unsigned char *)lbl_804872B0)[popupId * 0x1C] != 0 || !(gPopupsSeen & (1 << popupId)))) {
+    if ((unsigned int)(popupId - 7) <= 1U && GetRacerCount() == 1 && gPopupId == 0 && (((unsigned char *)gPopupTable)[popupId * 0x1C] != 0 || !(gPopupsSeen & (1 << popupId)))) {
         fn_801DE9F0(popupId, arg1);
         return 1;
     }
@@ -508,7 +508,7 @@ extern void fn_80011A2C(void);
 #pragma cplusplus on
 extern "C" int fn_801DF110(void) {
     /* Draw the popup the game is showing (gPopupId, its row in the popup
-       table lbl_804872B0) and return 1, so the caller skips the rest of the
+       table gPopupTable) and return 1, so the caller skips the rest of the
        frame's UI: the row's own callback when it has one, otherwise its message
        text, the "Press A to continue" prompt and whatever extra fn_801DE890
        draws for that popup; the row's object, if any, is drawn along with it.
@@ -523,7 +523,7 @@ extern "C" int fn_801DF110(void) {
             goto return_one;
         }
 
-        char *base = lbl_804872B0;
+        char *base = gPopupTable;
         struct PopupEntry *entry = (struct PopupEntry *)(base + gPopupId * 0x1C);
         int (*callback)(int, int) = entry->callback;
 
@@ -537,7 +537,7 @@ extern "C" int fn_801DF110(void) {
             fn_801DE890(gPopupId);
         }
 
-        entry = (struct PopupEntry *)(lbl_804872B0 + gPopupId * 0x1C);
+        entry = (struct PopupEntry *)(gPopupTable + gPopupId * 0x1C);
         if (entry->object != 0)
             ((PopupObject *)entry->object)->draw();
         fn_80011A2C();

@@ -42,7 +42,7 @@ struct Root {
     struct Container c;
 };
 
-extern struct Root lbl_804872B0;
+extern struct Root gPopupTable;
 extern unsigned char lbl_8055AE2C;
 extern unsigned char lbl_8055E9D0;
 extern int lbl_8055E9D8;
@@ -50,7 +50,7 @@ extern int lbl_8055E9D8;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 void fn_801DF3BC(void) {
-    register char *base asm("r31") = (char *)&lbl_804872B0;
+    register char *base asm("r31") = (char *)&gPopupTable;
     struct Container *c = (struct Container *)(base + 0x108);
     struct Elem *p;
 
