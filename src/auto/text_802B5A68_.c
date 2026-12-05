@@ -16,7 +16,7 @@ typedef s32 (*UnkFunc)(s32);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern s32 lbl_8055FA38;
+extern s32 gDebugViewMode;
 extern float lbl_8055FA18;
 extern s32 lbl_8055FA2C;
 extern u8 lbl_8055FA58;
@@ -366,13 +366,13 @@ void fn_802B5EC4(void) {
 #pragma scheduling on
 void fn_802B5EE8(void)
 {
-  register s32 v = lbl_8055FA38 + 1;
+  register s32 v = gDebugViewMode + 1;
   lbl_8055FA18 = lbl_80564C5C;
   v %= 4;
-  lbl_8055FA38 = v & 0xFFFF;
+  gDebugViewMode = v & 0xFFFF;
   *((s32 *) (((u8 *) (&lbl_804BE7D8)) + 4)) = 0;
 }
-extern s32 lbl_8055FA38;
+extern s32 gDebugViewMode;
 extern float lbl_8055FA18;
 __declspec(section ".data") extern s32 lbl_804BE7D8;
 extern s32 fn_80128678(void);
@@ -466,7 +466,7 @@ void fn_802B618C(void) {
  * (3) reloads the road-opacity texture, Material-Map (2) rebuilds the matmap images;
  * "Objects" and "Advanced" need no extra setup. */
 void fn_802B61B8(void) {
-#define viewMode lbl_8055FA38 /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
+#define viewMode gDebugViewMode /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
 #define setupMaterialMap fn_802BBEE4  /* rebuilds the "matmap"/"matmap2" images */
 #define reloadRoadOpacity fn_802C21C0 /* reloads the "roadopac.tga" texture */
     if (viewMode == 3) {
@@ -979,7 +979,7 @@ void fn_802B6AC0(void) {
     state = (s32 *)&lbl_804BE7D8;
     state[1] = 0;
     *(float *)((u8 *)&lbl_8055FA18) = seconds;
-    mode = fn_802B6A70(lbl_8055FA38);
+    mode = fn_802B6A70(gDebugViewMode);
     ((s32 (*)(char *, s32, const char *, ...))fn_801345D8)(scratch.imageBuffer, 0x40, lbl_8055CE88, mode);
     result = FileFindFirst(scratch.imageBuffer, scratch.path, 0x20);
     if ((u32)result + 0x10000U != 0xFFFFU) {
@@ -1084,9 +1084,9 @@ s32 fn_802B6E00(s32 x, s32 y) {
 }
 
 s32 fn_802B6E30(void) {
-    /* Return a scale/step value based on lbl_8055FA38 (view mode): 2->2, 3->4,
+    /* Return a scale/step value based on gDebugViewMode (view mode): 2->2, 3->4,
        5->1, 4 or any other value -> 0. */
-    switch (lbl_8055FA38) {
+    switch (gDebugViewMode) {
     case 2: return 2;
     case 3: return 4;
     case 5: return 1;
@@ -1146,7 +1146,7 @@ void fn_802B6F34(void *arg0, void *arg1, void (*arg2)(s16, s16, u8)) {
         yBase = (s16)rounded & ~scale;
         width = lbl_8055CEA0 * *(u32 *)((u8 *)arg1 + 0x20);
         height = lbl_8055CEA0 * *(u32 *)((u8 *)arg1 + 0x24);
-        if (lbl_8055FA38 == 5) {
+        if (gDebugViewMode == 5) {
             temp = lbl_80564C58 * (f32)fn_802B6ED8(yBase, 0, height);
             raw = (f32)fn_802B6E7C(xBase, 0, width);
             sp[2] = lbl_80564C58 * raw;
@@ -1208,7 +1208,7 @@ void fn_802B6F34(void *arg0, void *arg1, void (*arg2)(s16, s16, u8)) {
             }
         }
 
-        if (lbl_8055FA38 == 5)
+        if (gDebugViewMode == 5)
             endSampleOverlay();
     }
 }
@@ -1277,7 +1277,7 @@ void fn_802B7434(void) {
     s32 endX, endY, xMinusSize, start, step;
     s16 size, x, y;
 
-    if (lbl_8055FA38 != 2)
+    if (gDebugViewMode != 2)
         return;
     for (size = 4; size <= 0x40; size *= 2) {
         start = size - 0x200;
@@ -1322,7 +1322,7 @@ void fn_802B7434(void) {
  *   5 (unnamed mode, grid step 1) - report the sample together with the cell's
  *     world position to a debug-draw hook, an empty stub in this build.
  * Every other mode ignores the sample. */
-#define viewMode       lbl_8055FA38 /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
+#define viewMode       gDebugViewMode /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
 #define brushLayer     lbl_8055FA28 /* water layer the viewer paints, from its drop-down */
 #define dirtyBounds    lbl_8055FA50 /* s16[4]: minX, maxX, minY, maxY painted since the last rebuild */
 #define paintLayer     paintWaterLayer  /* blend a value into one cell of a water layer */
@@ -2166,7 +2166,7 @@ void fn_802B87A0(void) {
  * the viewer (skipped while it is on "All Objects"). */
 void fn_802B87F4(void) {
 #define uiFrame     gDebugHandler /* the "tedash.val" UI object fn_802B8744() creates */
-#define viewMode    lbl_8055FA38 /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
+#define viewMode    gDebugViewMode /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
 #define matSetIndex lbl_8055FA3C /* which UMatSet (material set) the viewer is on */
 #define objectIndex lbl_8055FA40 /* which object it shows; 6 is "All Objects" */
     extern void fn_802B0288(void *matSet); /* fn_802AE588: switch to this material set */
@@ -2198,7 +2198,7 @@ extern void fn_8001123C(s32), fn_80011A2C(void);
 extern "C" void updateDebugViewer(void) {
     // One per-frame update of the "tedash.val" debug viewer: mode input, panel refresh and the mode label.
 #define uiFrame     gDebugHandler /* the "tedash.val" UI object fn_802B8744() creates */
-#define viewMode    lbl_8055FA38 /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
+#define viewMode    gDebugViewMode /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
 #define modelFlag   gDrawModelFlag   /* toggle for drawing the model overlay */
 #define modelHandle gDebugModelHandle /* the viewer's model instance, -1 when none */
     class UiFrame {
@@ -2255,7 +2255,7 @@ extern "C" s32 handleDebugViewerInput(s32 inputId) {
         switch (inputId) {
         case 0x125:
         case 0x127:
-            if (lbl_8055FA38 == 0)
+            if (gDebugViewMode == 0)
                 fn_802B5C24(inputId == 0x125U ? -1 : 1);
             *(s32 *)&lbl_804BFF80 = 8;
             *(u8 *)((u8 *)&lbl_804BFF80 + 0x34) = 0;
