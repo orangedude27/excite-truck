@@ -628,7 +628,7 @@ found:
 extern float getEffectiveMasterVolume(void);
 /* Find a named sub-object entry on this object, apply its timed value, and update
  * playback/control flags based on whether the entry requests a restart. */
-/* Find the named entry in root's table at +0xD9C (count +0xDA0, stride 0x2C); apply its timed value to the referenced object and set its playback/control flags, requesting a restart when the entry's flag at +0x24 is set. */ void fn_80258E64(void *root, const char *name) {
+/* Find the named entry in root's table at +0xD9C (count +0xDA0, stride 0x2C); apply its timed value to the referenced object and set its playback/control flags, requesting a restart when the entry's flag at +0x24 is set. */ void playNamedSound(void *root, const char *name) {
     int index = 0;
     int offset = 0;
     void *obj;
