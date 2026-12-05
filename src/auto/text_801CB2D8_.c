@@ -328,7 +328,7 @@ void fn_801CB844(void) {
 }
 
 extern int fn_801CE75C(void);
-s32 fn_801CB880(void) {
+s32 areAwardStatsReady(void) {
     /* Gate the awards screen asks before letting the confirm button (event 0x58)
      * move it out of its waiting step (handleAwardsScreenMessage, state 1 -> 2 -> 3): 1 when
      * there is nothing left to wait for.  The award stat manager is not running

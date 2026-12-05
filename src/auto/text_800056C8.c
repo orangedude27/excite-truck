@@ -11,7 +11,7 @@ extern u8 lbl_802FB5F0[];
 extern u8 lbl_802FB5D8[];
 extern s32 fn_801B880C(void);
 extern s32 handleAwardsScreenMessage();
-extern s32 fn_801CB880(void);
+extern s32 areAwardStatsReady(void);
 extern void playNextDashSound(void);
 extern void fn_80012158(void);
 extern void fn_8027AA48(void);
@@ -889,7 +889,7 @@ void fn_80006550(void *menu, s32 delta) {
 
 #pragma push
 #pragma dont_inline on
-/* Handles UI message 0x3E8 for a menu/state object: state at +4, selection at +0x10. 0x58 advances states 1->2->3 (state 2 gated by fn_801CB880), and in state 3 applies selection via fn_800060E0. 0x126/0x128 step selection down/up in state 3, clamped by fn_80006550, triggering feedback and fn_80230E90/fn_80012158. */
+/* Handles UI message 0x3E8 for a menu/state object: state at +4, selection at +0x10. 0x58 advances states 1->2->3 (state 2 gated by areAwardStatsReady), and in state 3 applies selection via fn_800060E0. 0x126/0x128 step selection down/up in state 3, clamped by fn_80006550, triggering feedback and fn_80230E90/fn_80012158. */
 s32 handleAwardsScreenMessage(void *obj, u32 unused, u32 msg, u32 param) {
     s32 state;
     s32 event;
@@ -919,7 +919,7 @@ s32 handleAwardsScreenMessage(void *obj, u32 unused, u32 msg, u32 param) {
             }
             break;
         case 2:
-            if (event == 0x58 && fn_801CB880() != 0) {
+            if (event == 0x58 && areAwardStatsReady() != 0) {
                 *(s32 *)((u8 *)obj + 4) = 3;
                 result = 1;
             }
