@@ -40,7 +40,7 @@ extern int buildMorphRegions(void *, void *, const char *, int);
 #define nameWlMapMod 0x94    /* "wlmap.mod": the model to load */
 
 #pragma cplusplus on
-// One "morph_group" item of the mmorph.val DTB, built by fn_801D9394 and linked
+// One "morph_group" item of the mmorph.val DTB, built by buildMorphGroupList and linked
 // into the list at lbl_8055E96C; drawMorphMapScene walks the same nodes.
 struct MorphGroup {
     char name[0x20];         // 0x00 the item's "name", copied in when the node is built
@@ -84,7 +84,7 @@ struct DtbItem801D9394 {
     virtual const char *getString(const char *);
 };
 // A DTB value table as opened by fn_80131810: get() returns the named
-// sub-table inside it (fn_801D9394 walks the same objects item by item).
+// sub-table inside it (buildMorphGroupList walks the same objects item by item).
 struct DtbTable {
     virtual void *get(const char *);
 };
@@ -184,7 +184,7 @@ void fn_801D9120(float *out, float *values, int count, float weight)
   else
   {
     fn_801D9120(out, values, (count & 0xFF) - 1, weight * (lbl_80562B28 - value));
-    fn_801D9120(out + (1 << (count - 1)), values, count - 1, weight * value);
+    fn_801D9120(out + ((0, 1 << (count - 1))), values, count - 1, weight * value);
   }
 }
 #pragma pop
@@ -259,7 +259,7 @@ extern "C" void fn_801D9284(void) {
     extern void *lbl_8055AD60;         // the string "oml"; only its address is passed on
     extern void *fn_80131810(void *);  // open a DTB value table by name
     extern void releaseValueFile(void *);   // release a DTB value table again
-    extern void fn_801D9394(void **head, void *table, const char *name, void *regionTable);
+    extern void buildMorphGroupList(void **head, void *table, const char *name, void *regionTable);
     extern void fn_801D9654(void *head, void *table, void *name, int);
     extern int fn_802C6FC0(void *name, int, int); // mrmodel: load a model
     register char *base = wlDataNames;
@@ -274,7 +274,7 @@ extern "C" void fn_801D9284(void) {
         morphTable = fn_80131810(base + nameMorphVal);
         if (morphTable != 0) {
             subTable = ((struct DtbTable *)morphTable)->get(base + nameMorphGroups);
-            fn_801D9394((void **)&morphGroupList, subTable, base + nameMorphGroup, regionTable);
+            buildMorphGroupList((void **)&morphGroupList, subTable, base + nameMorphGroup, regionTable);
             modelTable = fn_80131810(base + nameModelsVal);
             if (modelTable != 0) {
                 subTable = ((struct DtbTable *)modelTable)->get(base + nameOmlLists);
@@ -297,7 +297,7 @@ extern "C" void fn_801D9284(void) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void fn_801D9394(void **head, DtbManager801D9394 *table, const char *name, int regionTable) {
+extern "C" void buildMorphGroupList(void **head, DtbManager801D9394 *table, const char *name, int regionTable) {
     // Build the morph group list: for every item of the DTB `table` whose type is
     // `name` ("morph_group" of mmorph.val), allocate a MorphGroup, copy the item's
     // own "name" into it, hang its "morph_region" sub-list off it and push it on
