@@ -1443,12 +1443,12 @@ found:
     }
 }
 
-extern "C" void restockPathObject(void *arg) {
+extern "C" void restockPathObject(void *object) {
     // Return a path object to the pool named by its first field: find that pool,
     // remove the object from the pool's in-use list, and push it back onto the
     // unused list. Logs (and carries on) if the pool or the in-use slot is missing.
     PathPool *pool = (PathPool *)lbl_8055EC98;
-    char *name = *(char **)arg;
+    char *name = *(char **)object;
     int i = 0;
     PathPool *scan = pool;
     while (i < ((PathPoolTable *)pool)->poolCount) {
@@ -1462,13 +1462,13 @@ extern "C" void restockPathObject(void *arg) {
     pool = 0;
 foundEntry:
     if (pool == 0) {
-        Abend_Panic(lbl_8033B7F0, *(char **)arg);
+        Abend_Panic(lbl_8033B7F0, *(char **)object);
     }
     int inUseCount = pool->inUseCount;
     int slotIdx = 0;
     void *scanPtr = pool;
     for (int k = inUseCount; k > 0; k--) {
-        if (*(void **)((char *)scanPtr + 0x30) == arg) {
+        if (*(void **)((char *)scanPtr + 0x30) == object) {
             break;
         }
         scanPtr = (char *)scanPtr + 4;
@@ -1484,7 +1484,7 @@ foundEntry:
     }
     pool->inUseCount -= 1;
     int freeCount = pool->unusedCount;
-    *(void **)((char *)pool + 0x10 + freeCount * 4) = arg;
+    *(void **)((char *)pool + 0x10 + freeCount * 4) = object;
     pool->unusedCount = freeCount + 1;
 }
 
