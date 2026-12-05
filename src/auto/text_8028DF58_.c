@@ -110,7 +110,7 @@ extern void fn_8028FB98(void *, int, float *, float);
 extern float lbl_8055F738;
 extern unsigned char lbl_8055F73C;
 extern int lbl_804B34B0;
-extern void fn_8028F8E0(int, float);
+extern void advanceEmitterPlayback(int, float);
 extern void fn_8028F5A4(void);
 extern void fn_8028EE28(void *);
 extern void fn_8028ED80(void *);
@@ -205,7 +205,7 @@ void fn_8028E080(void) {
     i = 0;
     goto test;
 body:
-    fn_8028F8E0(*emitter, gParticleTime);
+    advanceEmitterPlayback(*emitter, gParticleTime);
     emitter++;
     i++;
 test:
@@ -284,7 +284,7 @@ void fn_8028E1D0(void) {
     i = 0;
     goto test;
 body:
-    fn_8028F8E0(*emitter, gParticleTime);
+    advanceEmitterPlayback(*emitter, gParticleTime);
     emitter++;
     i++;
 test:
@@ -915,47 +915,60 @@ void fn_8028F114(register int *arg0, register int arg1, register int arg2)
   memcpy(arg0, tmp, (*((int *) (((char *) arg0) + 0x100))) * 4);
 }
 #pragma unroll off
-void fn_8028F2EC(int *arg0) {
-    int records[9][65];
-    char *p;
-    char *end;
-    int b0, b1;
-    int last, index, i, size, result;
-    int *block;
-
-    records[0][64] = 0;
-    p = (char *)&records[1][0];
-    end = (char *)&records[9][0];
-    if (p < end) {
-        b0 = 0;
-        b1 = 0;
-        if (p <= end) {
-            b1 = 1;
-        }
-        if (b1 != 0) {
-            b0 = 1;
-        }
-        if (b0 != 0) {
-            for (; p < end; p += 0x104) {
-                *(int *)(p + 0x100) = 0;
-            }
-        }
+void fn_8028F2EC(int *arg0)
+{
+  int result;
+  int *block;
+  int last;
+  int records[9][65];
+  char *p;
+  char *end;
+  int b0;
+  int b1;
+  int index;
+  int size;
+  int i;
+  records[0][64] = 0;
+  p = (char *) (&records[1][0]);
+  end = (char *) (&records[9][0]);
+  if (p < end)
+  {
+    b0 = 0;
+    b1 = 0;
+    if (p <= end)
+    {
+      b1 = 1;
     }
-    fn_8028EFC4((int)records, arg0);
-    block = records[0];
-    last = -2;
-    index = 0;
-    i = 0;
-    do {
-        result = fn_8028F0C0(records[0], i, last);
-        fn_8028F114(block, last, result);
-        size = block[64];
-        memcpy((char *)arg0 + index * 4, block, size * 4);
-        i++;
-        last = result;
-        index += block[64];
-        block = (int *)((char *)block + 0x104);
-    } while (i < 9);
+    if (b1 != 0)
+    {
+      b0 = 1;
+    }
+    if (b0 != 0)
+    {
+      for (; p < end; p += 0x104)
+      {
+        *((int *) (p + 0x100)) = 0;
+      }
+
+    }
+  }
+  fn_8028EFC4((int) records, arg0);
+  block = records[0];
+  last = -2;
+  index = 0;
+  i = 0;
+  do
+  {
+    result = fn_8028F0C0(records[0], i, last);
+    fn_8028F114(block, last, result);
+    size = block[64];
+    memcpy(((char *) arg0) + (index * 4), block, size * 4);
+    i++;
+    last = result;
+    index += block[64];
+    block = (int *) (((char *) block) + 0x104);
+  }
+  while (i < 9);
 }
 extern float randFloatInRange(int, float, float);
 #pragma push
@@ -1101,17 +1114,24 @@ void fn_8028F608(float *out0, float *out1, float (*matrix)[3], float angle)
 }
 #pragma pop
 int fn_8028F7AC(void *arg0, void *arg1, int arg2) {
+char *__repair_addr;
+
     int count;
     void *buffer;
     void *result;
 
     ((int (*)(void *))fn_8028E61C)(arg0);
     ((void (*)(void *, void *))initEffectFromArgs)(arg0, arg1);
-    count = *(int *)((char *)arg1 + 4);
+__repair_addr = (char *)((char *)arg1 + 4);
+
+    count = *(int *)(__repair_addr);
     buffer = operatorNewArray(count * 0x28 + 0x10, lbl_80348FC4);
-    result = fn_8002F37C(buffer, (void *)fn_8028F854, 0, 0x28, count);
+    result = fn_8002F37C(buffer, (void *)fn_8028F854, 0, 0x28, (*(int *)((char *)arg1 + 4)));
     *(void **)((char *)arg0 + 0x8c) = result;
-    *(int *)((char *)arg0 + 0x98) = count;
+    {
+        int tmp = count;
+        *(int *)((char *)arg0 + 0x98) = tmp;
+    }
     *(void **)((char *)arg0 + 0xa4) = (void *)RegisterTextureByName(arg2, 0);
     return (int)arg0;
 }
@@ -1144,7 +1164,7 @@ void fn_8028F8C4(int playbackState) {
 extern float lbl_80558DC4;
 __declspec(section ".data") extern float lbl_80558DC4;
 /* Advances a timed playback cursor (arg0+0x90/0x94/0x98, entries at arg0+0x8C stride 0x28) over entries whose time (entry+0x18) is below (timeNow - startOffset at arg0+8), wrapping/accumulating the phase at arg0+0x9C. */
-void fn_8028F8E0(int playbackState, float timeNow) {
+void advanceEmitterPlayback(int playbackState, float timeNow) {
     char *p = (char *)playbackState;
     float *phase = (float *)(p + 0x9C);
     float threshold;
@@ -2081,7 +2101,7 @@ extern int lbl_8055F748;
 extern float lbl_8055F738;
 extern unsigned char lbl_8055F73C;
 extern int lbl_804B34B0;
-extern void fn_8028F8E0(int, float);
+extern void advanceEmitterPlayback(int, float);
 extern void fn_8028F5A4(void);
 extern void fn_8028F2EC();
 extern int lbl_8055F740;
