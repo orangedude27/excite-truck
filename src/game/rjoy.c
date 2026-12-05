@@ -458,20 +458,25 @@ void rjoyPollControllers(void) {
     int filtered;
     int timeNow;
 
-    formatBase = (char *)&lbl_8034D898;
+    /* Polls all four controller channels (throttled to one poll per 15 ms):
+     * re-requests async WPAD status for channels that look dead, probes and
+     * reads each pad, logs status changes, refreshes rumble, and converts
+     * fresh samples into the gWiimoteStateTable records. A channel whose
+     * input stays "filtered" for over a second resets the console. */
+    formatBase = (char *)&gStatusStrings;
     now = KERNEL_GetTimeMs();
-    previous = lbl_80560010;
+    previous = gLastPollTime;
     if (previous < now) {
         elapsed = now - previous;
         if (elapsed < 0xF)
             return;
     }
-    count = lbl_80560014;
-    lbl_80560010 = now;
-    lbl_80560014 = count + 1;
+    count = gPollCount;
+    gLastPollTime = now;
+    gPollCount = count + 1;
     changed = HomeMenu_isActive();
-    if ((unsigned int)changed != (unsigned int)lbl_80560009) {
-        lbl_80560009 = changed;
+    if ((unsigned int)changed != (unsigned int)gHomeMenuWasActive) {
+        gHomeMenuWasActive = changed;
         queueIndex = 0;
         do {
             if (changed != 0)
@@ -482,11 +487,11 @@ void rjoyPollControllers(void) {
         } while (queueIndex < 4);
     }
 
-    record = lbl_80505978;
-    devices = lbl_80507278;
+    record = gWiimoteStateTable;
+    devices = gControllerDevices;
     base = record;
     channel = 0;
-    lastState = &lbl_8055D230;
+    lastState = &gLastLoggedStatus;
     do {
         memset(record + 0xC8, 0, 0x550);
         active = 0;
