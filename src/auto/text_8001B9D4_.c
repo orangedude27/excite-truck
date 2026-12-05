@@ -271,7 +271,7 @@ s32 ARCGetStartOffset(void *info) { return ((s32 *)info)[2]; }
 s32 fn_8001BC18(s32 record) { return record + 0x14; }
 
 /* Address helper: returns a pointer to the field at offset +0x1C of `record`.
- * Called through casts by field accessors such as fn_8001BEE8 / fn_8001C0C4. */
+ * Called through casts by field accessors such as getStatCurrentValue / fn_8001C0C4. */
 s32 fn_8001BC20(s32 record) { return record + 0x1C; }
 
 void fn_8001BC28(void *record, s32 value) {
@@ -411,7 +411,7 @@ f32 getStatBaseValue(s32 record) {
 
 /* Read the float field at offset 0x1C of a resource record, via its
  * address helper. */
-f32 fn_8001BEE8(s32 record) {
+f32 getStatCurrentValue(s32 record) {
     return *(f32 *)((s32 (*)(s32))fn_8001BC20)(record);
 }
 
@@ -439,7 +439,7 @@ s32 evaluateFloatStat(s32 arg0, f32 threshold) {
         goto return_one;
     }
     if (statValueIsSet((void *)arg0) != 0) {
-        limit = fn_8001BEE8(arg0);
+        limit = getStatCurrentValue(arg0);
     } else {
         limit = getStatBaseValue(arg0);
     }

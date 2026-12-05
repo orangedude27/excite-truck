@@ -551,7 +551,7 @@ extern char *getLocalizedText(char *);
 extern void fn_80130978(void *, s32, f32);
 extern void fn_801308F4(void *, s32, s32);
 extern char *__AXGetStackHead(s32);
-extern f32 fn_8001BEE8(void *);
+extern f32 getStatCurrentValue(void *);
 extern void fn_8001BB0C(int, s32, s32);
 extern char *fn_8000DB34(int);
 extern void fn_802ADFF4(s32, s32);
@@ -605,7 +605,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
         STRNCPY_801CBD48(obj + 0x200, lbl_8055AB30, 100);
         STRNCPY_801CBD48(obj + 0x19C, s2, 100);
         if (statValueIsSet(sp8)) {
-            fn_80130978(obj + 0x188, 0x14, fn_8001BEE8(sp8));
+            fn_80130978(obj + 0x188, 0x14, getStatCurrentValue(sp8));
         } else {
             fn_80130978(obj + 0x188, 0x14, -lbl_80558DC0[0]);
         }

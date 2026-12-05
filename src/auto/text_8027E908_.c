@@ -2600,7 +2600,7 @@ increment:
 extern "C" int fn_8000DA10(void);
 extern "C" int statValueIsSet(void *);
 extern "C" int fn_8001BE94(void *, int, int, int, int);
-extern "C" int fn_8001BEE8(void *);
+extern "C" int getStatCurrentValue(void *);
 extern "C" int fn_80130980(void *, int, int);
 extern "C" int getLocalizedText(int);
 int fn_80283B58(void) {
@@ -2645,7 +2645,7 @@ int fn_80283B58(void) {
                 b = obj->sub->vt->v8(obj->sub);
                 fn_8001BE94(tmp, fn_8000DA10(), 0x20507, b, a);
                 if (statValueIsSet(tmp) != 0) {
-                    fn_8001BEE8(tmp);
+                    getStatCurrentValue(tmp);
                     fn_80130980(base + 0x140, 0x14, 3);
                 } else {
                     s = (char *)getLocalizedText((int)lbl_8034862C);
@@ -2740,7 +2740,7 @@ extern "C" int fn_80283E28(void) {
                 b = obj->sub->f8();
                 fn_8001BE94(tmp, fn_8000DA10(), 0x20507, b, a);
                 if (statValueIsSet(tmp) != 0) {
-                    fn_8001BEE8(tmp);
+                    getStatCurrentValue(tmp);
                     fn_80130980(base + 0x140, 0x14, 3);
                 } else {
                     s = (const char *)getLocalizedText((int)lbl_8034862C);
@@ -4129,7 +4129,7 @@ static inline void fn_80286A34_select(int idx) {
             b = obj->sub->vt->v8(obj->sub);
             fn_8001BE94(tmp, fn_8000DA10(), 0x20507, b, a);
             if (statValueIsSet(tmp) != 0) {
-                fn_8001BEE8(tmp);
+                getStatCurrentValue(tmp);
                 fn_80130980(base + 0x140, 0x14, 3);
             } else {
                 s = (char *)getLocalizedText((int)lbl_8034862C);

@@ -232,7 +232,7 @@ extern void *fn_8001BB58(int, int, int, int);
 extern void fn_8001BBBC(EntryRef_8025C204 *, int);
 extern int statValueIsSet(void *);
 extern void *fn_8001BE94(void *, int, int, int, int);
-extern float fn_8001BEE8(void *);
+extern float getStatCurrentValue(void *);
 extern void *operatorNewArray(int, void *);
 extern void fn_80128670(void *);
 extern void fn_801308F4(char *, int, int);
@@ -439,7 +439,7 @@ void fn_8025C204(int arg0, int arg1) {
     }
     fn_8001BE94(rec48, fn_8000DA10(), 0x20507, arg0, arg1);
     if (statValueIsSet(rec48) != 0) {
-        fn_80130980(str14, 0x14, 3, fn_8001BEE8(rec48));
+        fn_80130980(str14, 0x14, 3, getStatCurrentValue(rec48));
     } else {
         copyStr_8025C204(str14, getLocalizedText(base + 0x70), 0x14);
     }
