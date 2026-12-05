@@ -4,7 +4,7 @@
 __declspec(section ".data") extern int lbl_80339570;
 extern int fn_8000DA10(void);
 extern void LoadIntOptionValue(int, int*, int*);
-extern int lbl_8055E9F4;
+extern int gPopupSoundIndex;
 extern void *fn_80131810(void *);
 extern void Abend_Log(const char *, ...);
 extern int fn_802090D4(void *);
@@ -331,7 +331,7 @@ extern "C" void fn_801DEC18(void) {
         }
         name += 4;
     }
-    lbl_8055E9F4 = 0;
+    gPopupSoundIndex = 0;
     gPopupId = 0;
     lbl_8055ADF4 = -1;
     lbl_8055ADF0 = -1;
@@ -553,7 +553,7 @@ int fn_801DF238(int eventId) {
     extern void fn_800121A4(void);
     extern void LoadFloatOption(int, int *, float *);
     extern int gPopupSounds[];
-    extern int lbl_8055E9F4;
+    extern int gPopupSoundIndex;
     extern float lbl_80562BF4;
     /* Handles popup/input events 0x0D and 0x58 while the UI is active: advances or resets
        popup state, samples a value into the current queued object (or advances the queue on
@@ -581,24 +581,24 @@ handle:
                 fn_801DE9F0(8, 0);
             else
                 fn_801DEB10();
-            object = (int *)gPopupSounds[lbl_8055E9F4];
+            object = (int *)gPopupSounds[gPopupSoundIndex];
             if (object != 0 && *(unsigned char *)((char *)object + 0x19) == 0) {
                 value = lbl_80562BF4;
                 LoadFloatOption(4, (int *)lbl_803394FC, &value);
                 sampled = value;
-                object = (int *)gPopupSounds[lbl_8055E9F4];
+                object = (int *)gPopupSounds[gPopupSoundIndex];
                 if (sampled != *(float *)((char *)object + 8)) {
                     *((unsigned char *)object + 0x4D) = 1;
                     *(float *)((char *)object + 8) = sampled;
                 }
-                object = (int *)gPopupSounds[lbl_8055E9F4];
+                object = (int *)gPopupSounds[gPopupSoundIndex];
                 *((unsigned char *)object + 0x49) = 1;
                 *((unsigned char *)object + 0x4B) = 0;
                 *((unsigned char *)object + 0x4A) = 0;
             } else {
                 fn_800121A4();
             }
-            lbl_8055E9F4 = (lbl_8055E9F4 + 1) & 3;
+            gPopupSoundIndex = (gPopupSoundIndex + 1) & 3;
 event_done:
             ;
         }
