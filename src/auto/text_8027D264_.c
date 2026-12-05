@@ -565,7 +565,7 @@ void fn_8027DAF4(void) {
 }
 
 #pragma use_lmw_stmw off
-void *fn_8027DB40(int arg0)
+void *createRecordCollection(int arg0)
 {
   int flagA;
   int bit2;
@@ -719,14 +719,14 @@ void* fn_8027DED0(void) {
 void fn_8027DED8(int arg0, void *arg1, float arg2) {
 }
 
-extern void *fn_8027DB40(int);
+extern void *createRecordCollection(int);
 extern void *fn_8025007C(int);
 extern int fn_8024DAE0(int, int, int, void *, int);
 extern char lbl_80347E30[];
 extern char lbl_80347E40[];
 #pragma cplusplus on
 /* Look up the "vehicle_map"/"default_vehicle" entry for the given record and pass it to fn_8024DAE0:
- * if present wrap the found vehicle id in a handle (fn_8025007C), otherwise build a default list (fn_8027DB40). */
+ * if present wrap the found vehicle id in a handle (fn_8025007C), otherwise build a default list (createRecordCollection). */
 extern "C" int fn_8027DEDC(int arg0, int arg1, int arg2, int arg3, int arg4) {
     extern void fn_800167FC(int);
     extern int fn_80012820(int);
@@ -789,7 +789,7 @@ extern "C" int fn_8027DEDC(int arg0, int arg1, int arg2, int arg3, int arg4) {
         }
     }
     if (found == 0) {
-        manager = fn_8027DB40(0);
+        manager = createRecordCollection(0);
     } else {
         manager = fn_8025007C(1);
         ((Handle *)manager)->vfunc_0c(found, 1, 0);

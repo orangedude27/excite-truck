@@ -9,7 +9,7 @@ typedef int M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((char *)(expr) + (offset)))
 #define MROLL_OFF(base, off) ((char *)(base) + (off))
 extern int fn_80131234(void *);
-extern void *fn_8027DB40(s32);
+extern void *createRecordCollection(s32);
 extern void *memset(void *, int, unsigned int);
 extern int fn_801345D8(void *, int, void *, int);
 extern void *findRecordByName(void *, s32);
@@ -452,7 +452,7 @@ typedef struct MRollRecordOption {
     void *ctx;           /* +0x18: selection context (record, index, name) */
     void *playerInfo;    /* +0x1C: 0x2E8-byte player info block filled from the record */
     void *field20;       /* +0x20: block whose +0xDD is cleared when the result is 0 */
-    void *records;       /* +0x24: record collection from fn_8027DB40(6); owned, deleted here */
+    void *records;       /* +0x24: record collection from createRecordCollection(6); owned, deleted here */
     s32 index;           /* +0x28: index of the selected record */
     char name[0x20];     /* +0x2C: item name */
     char recordName[0x20]; /* +0x4C: record's own name (record+0xC) */
@@ -808,7 +808,7 @@ static inline void MRollContainer_showInfo(MRollInfoPanel *infoDst, char *itemNa
     }
 }
 /* Builds a player's record (truck) choice option: installs the class vtable,
-   builds the record collection (fn_8027DB40(6)), selects the entry whose record
+   builds the record collection (createRecordCollection(6)), selects the entry whose record
    id matches *desiredId, copies the item name and the record's own name into
    name/recordName, stores the collection result (setting playerData+0xDD when
    it is 0) and refreshes the car-icon context and the player-info panel.
@@ -824,7 +824,7 @@ extern "C" void *MRollRecordOption_constructor(void *selfObj, s32 valueSinkPtr, 
         MRollCarIconCtx *ctx;     /* +0x18: car-icon selection context */
         MRollInfoPanel *infoDst;  /* +0x1C: player-info panel filled from the record */
         u8 *playerData;           /* +0x20: +0xDD set when the result is 0 */
-        MRollRecordCollection *col; /* +0x24: record collection from fn_8027DB40(6) */
+        MRollRecordCollection *col; /* +0x24: record collection from createRecordCollection(6) */
         s32 index;                /* +0x28: index of the selected record */
         char name[0x20];          /* +0x2C: item name */
         char recordName[0x20];    /* +0x4C: record's own name (record+0xC) */
@@ -846,7 +846,7 @@ extern "C" void *MRollRecordOption_constructor(void *selfObj, s32 valueSinkPtr, 
     self->ctx = (MRollCarIconCtx *)ctxObj;
     self->infoDst = (MRollInfoPanel *)infoDstObj;
     self->playerData = (u8 *)playerDataObj;
-    self->col = (MRollRecordCollection *)fn_8027DB40(6);
+    self->col = (MRollRecordCollection *)createRecordCollection(6);
     self->active = 1;
     self->index = 0;
 

@@ -249,7 +249,7 @@ select_event:
 
 #pragma dont_inline reset
 #pragma scheduling on
-extern int fn_8027DB40(int);
+extern int createRecordCollection(int);
 extern int fn_8024DAE0(int, int, int, int, int);
 #pragma push
 #pragma cplusplus on
@@ -257,7 +257,7 @@ extern "C" int fn_8023BC24(int ignored, int paramA, int paramB) {
     struct Object { virtual void destroy(int); };
     /* Allocate a temporary effect object, run the fn_8024DAE0 state machine with it
      * and the caller's two parameters, then release the object and return the result. */
-    Object *effect = (Object *)fn_8027DB40(1);
+    Object *effect = (Object *)createRecordCollection(1);
     int result = fn_8024DAE0(paramA, paramB, 0, (int)effect, 0);
     if (effect != 0) {
         effect->destroy(1);
