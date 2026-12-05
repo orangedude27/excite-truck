@@ -1856,15 +1856,8 @@ typedef struct {
 
 /* include/revolution/WUD/WUDInternal.h's WUDDeleteState; spelled out here because this
    unit does not include the WUD headers. */
-/* WUD "delete all devices" state machine, named as include/revolution/WUD/WUDInternal.h
-   names it (this TU includes the BTE headers, not WUDInternal.h). */
-#define WUD_STATE_DELETE_START 0
-#define WUD_STATE_DELETE_DISALLOW_INCOMING 1
-#define WUD_STATE_DELETE_DISCONNECT_ALL 2
 #define WUD_STATE_DELETE_CLEANUP_DATABASE 3
 #define WUD_STATE_DELETE_CLEANUP_SETTING 5
-#define WUD_STATE_DELETE_WAIT_FOR_SC_FLUSH 6
-#define WUD_STATE_DELETE_DONE 8
 
 #pragma push
 #pragma dont_inline on
