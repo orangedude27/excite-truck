@@ -168,7 +168,7 @@ extern "C" char lbl_8055B8A4[4];
 extern "C" s32 fn_80235FD8(s32);
 extern "C" void fn_80227044(void *, f32, f32, f32);
 
-extern "C" s32 fn_8022F638(s32, s32, s32, s32, f32);
+extern "C" s32 createOverlayQuad(s32, s32, s32, s32, f32);
 extern f32 lbl_805634E4;
 
 extern "C" void *fn_8021525C(void);
@@ -1536,7 +1536,7 @@ extern "C" void fn_8021A6EC(void *object) {
     *(u8 *)(p + 0x251) = 1;
     *(f32 *)(p + 0x24C) = 30.0f;
     *(s32 *)(p + 0x254) = 1;
-    *(s32 *)(p + 0x244) = fn_8022F638(*(s32 *)(p + 0x248), 1, 1, 1, 30.0f);
+    *(s32 *)(p + 0x244) = createOverlayQuad(*(s32 *)(p + 0x248), 1, 1, 1, 30.0f);
 }
 
 extern "C" void fn_8022F824(s32);
@@ -1560,7 +1560,7 @@ extern "C" void *fn_8021A77C(void *self, s32 x, s32 y, s32 cursorId, s32 cursorP
     return self;
 }
 
-extern "C" s32 fn_8022F638(s32, s32, s32, s32, f32);
+extern "C" s32 createOverlayQuad(s32, s32, s32, s32, f32);
 extern "C" s32 drawOverlayQuad(s32);
 extern "C" s32 fn_8022FFE8(s32);
 extern f32 lbl_805634E4;

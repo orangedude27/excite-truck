@@ -4,7 +4,7 @@
 #include "types.h"
 
 /* --- Named overlay quads -------------------------------------------
- * A list of 0xB4-byte textured quads hangs off lbl_8055F014: fn_8022F638
+ * A list of 0xB4-byte textured quads hangs off lbl_8055F014: createOverlayQuad
  * creates one from a texture name, fn_8022F2FC finds it by name,
  * fn_8022F364/fn_8022F77C add and remove list nodes, and drawOverlayQuad draws
  * one.  lbl_80497E3C holds the "current" settings a quad is copied in and
@@ -32,14 +32,14 @@ typedef struct OverlayQuad {
     s32 width;        /* 0x84: corners span -width..width (0x2D0 = 720 on NTSC) */
     s32 height;       /* 0x88: corners span -height..height (0x1E0 = 480) */
     /* 0x8C..0xB0: scroll/drift state, walked every frame by updateOverlayQuadWander and
-     * applied by applyOverlayQuadScrollDrift; the defaults come from .sdata2 in fn_8022F638. */
+     * applied by applyOverlayQuadScrollDrift; the defaults come from .sdata2 in createOverlayQuad. */
     f32 scrollOffset; /* 0x8C: random-walk offset, kept inside +-scrollLimit;
                        * applyOverlayQuadScrollDrift turns the quad about Z by scrollOffset * dt */
     f32 unused90;     /* 0x90: only ever copied from and to the current quad */
     f32 driftVelX;    /* 0x94: drift velocity x, kept inside +-driftLimit */
     f32 driftVelY;    /* 0x98: drift velocity y, kept inside +-driftLimit */
-    u8 scrollOn;      /* 0x9C: scroll this quad (fn_8022F638's arg1) */
-    u8 driftOn;       /* 0x9D: drift this quad (fn_8022F638's arg2) */
+    u8 scrollOn;      /* 0x9C: scroll this quad (createOverlayQuad's arg1) */
+    u8 driftOn;       /* 0x9D: drift this quad (createOverlayQuad's arg2) */
     f32 driftRange;   /* 0xA0: how far the quad may move before its drift is
                        * pushed back (0x805635E8 = 30.0f) */
     f32 scrollStep;   /* 0xA4: biggest scroll step one frame takes (0.0015f) */
@@ -289,7 +289,7 @@ void fn_8022FF90(void *);
  * name, then either fill in a fresh 720x480 quad with the default layout or copy the
  * shared default record when the name matches it; finally register it in the gBack
  * tracker list. */
-void *fn_8022F638(char *textureName, unsigned char paramA, unsigned char paramB, int intParam, float floatParam) {
+void *createOverlayQuad(char *textureName, unsigned char paramA, unsigned char paramB, int intParam, float floatParam) {
     void *quad;
     int width, height;
     float fineScale, tinyScale, largeScale, mediumScale, margin;
