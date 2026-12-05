@@ -19,7 +19,7 @@ extern int contestEntryCount;
 extern void *eveCount;
 extern char lbl_80351828[];
 extern void qsort(void *, int, int, void *);
-extern int lbl_8055D518;
+extern int myoEveCount;
 extern char lbl_8055D500;
 extern char lbl_803518C0[];
 extern void fn_80013A34(void);
@@ -211,7 +211,7 @@ void loadModeResources(int arg0) {
     contestEntryCount = 0;
     lbl_8055D51C = 0;
     eveCount = 0;
-    lbl_8055D518 = 0;
+    myoEveCount = 0;
 
     extraPath = *(int *)((char *)resourceInfo + 8);
     if (extraPath != 0) {
@@ -572,12 +572,12 @@ extern "C" void fn_8001335C(int a0, int arg1) {
                     eveCount = (void *)((int)eveCount + 1);
                 }
             } else if (stricmp(obj->name(), lbl_80558B78) == 0) {
-                if (lbl_8055D518 >= 0x23)
-                    Abend_Panic(base + 0x4E4, lbl_8055D518 - 1);
+                if (myoEveCount >= 0x23)
+                    Abend_Panic(base + 0x4E4, myoEveCount - 1);
                 if (fn_80012AB4(obj) != 0) {
-                    fn_80012B50(lbl_803551E0 + lbl_8055D518 * 0x88, -1 - lbl_8055D518, obj, arg1);
-                    *(int *)(lbl_803551E0 + lbl_8055D518 * 0x88 + 0x84) = 0;
-                    lbl_8055D518 = lbl_8055D518 + (1);
+                    fn_80012B50(lbl_803551E0 + myoEveCount * 0x88, -1 - myoEveCount, obj, arg1);
+                    *(int *)(lbl_803551E0 + myoEveCount * 0x88 + 0x84) = 0;
+                    myoEveCount = myoEveCount + (1);
                 }
             } else if (stricmp(obj->name(), base + 0x524) == 0 && lbl_8055D514 == 0) {
                 lbl_8055D514 = (int)obj;
@@ -658,19 +658,19 @@ void fn_80013724(void)
   if (currentGameMode == 0x133)
   {
     qsort(base + 0x98, (int) eveCount, 0x84, (void *) fn_80013680);
-    qsort(base + 0x39B8, lbl_8055D518, 0x88, (void *) fn_80013680);
+    qsort(base + 0x39B8, myoEveCount, 0x88, (void *) fn_80013680);
   }
   else
     if (currentGameMode == 0x130)
   {
     qsort(base + 0x98, (int) eveCount, 0x84, (void *) fn_800136FC);
-    qsort(base + 0x39B8, lbl_8055D518, 0x88, (void *) fn_800136FC);
+    qsort(base + 0x39B8, myoEveCount, 0x88, (void *) fn_800136FC);
   }
   {
     int xcount = contestEntryCount;
     char *entry = base + 0x12a8;
     int n1 = (int) eveCount;
-    int n2 = lbl_8055D518;
+    int n2 = myoEveCount;
     int y;
     int x;
     int found;
@@ -718,7 +718,7 @@ void fn_80013724(void)
 
   }
   {
-    int n = lbl_8055D518;
+    int n = myoEveCount;
     int i;
     for (i = 0; i < n; i++)
     {
@@ -728,11 +728,11 @@ void fn_80013724(void)
   }
 }
 
-extern int lbl_8055D518;
+extern int myoEveCount;
 #pragma scheduling invalid_target
 void fn_80013A34(void) {
     int p = (int)lbl_803551E0;
-    int count = lbl_8055D518;
+    int count = myoEveCount;
     int zero = 0;
     int blocks, i;
     if (count > 0) {
@@ -764,7 +764,7 @@ void fn_80013A34(void) {
         for (x = 0; x < contestEntryCount; entry += 0x28, x++) {
             int y;
             q = lbl_803551E0;
-            for (y = 0; y < lbl_8055D518; y++, q += 0x88) {
+            for (y = 0; y < myoEveCount; y++, q += 0x88) {
                 if (*(int *)(entry + 4) == *(int *)q)
                     entry[0x24] = zero;
             }
