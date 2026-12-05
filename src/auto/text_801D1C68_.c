@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma scheduling invalid_target
-void fn_801D1C68(void *arg0, long arg1)
+void relocateCarMesh(void *arg0, long arg1)
 {
   unsigned int *fields = (unsigned int *) arg0;
   int offset;
@@ -305,7 +305,7 @@ void *loadCarMesh(void *arg0) {
             temp = p[25]; p[25] = p[26]; p[26] = temp;
             p += 0x1c;
         }
-        fn_801D1C68(result, (int)result);
+        relocateCarMesh(result, (int)result);
     }
     return result;
 }
