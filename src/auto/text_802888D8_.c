@@ -527,7 +527,7 @@ int fn_80289154(int smokeSlots) {
 
 /* Initialize a parameter frame from global constants and create/store a sub-object
  * handle for arg0 at offset 0x64 via fn_8028E2F8. */
-int createHeavyEngineSmoke(int arg0) {
+/* Fill nw4r::ef smoke-effect creation args (stack frame from sp20) with fixed sdata2 constants, create the 'heavy engine smoke' effect via fn_8028E2F8 (template lbl_80348AFC, smoke.tex lbl_8055C880) and store the handle at effectOwner+0x64. */ int createHeavyEngineSmoke(int effectOwner) {
     fn_802897E0Frame frame;
     register float f0;
     register float f1;
@@ -601,7 +601,7 @@ int createHeavyEngineSmoke(int arg0) {
     frame.sp74 = f2;
     frame.sp98 = f1;
     frame.sp9C = f0;
-    *(int *)((char *)arg0 + 0x64) =
+    *(int *)((char *)effectOwner + 0x64) =
         ((int (*)(int *, int *, int, float, float, float, float, float, float, float))fn_8028E2F8)(
             (int *)&frame.sp20, (int *)(void *)lbl_80348AFC, lbl_8055C880,
             f1, f2, f3, f4, f5, f6, f7);
