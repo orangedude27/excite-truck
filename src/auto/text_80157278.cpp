@@ -547,7 +547,7 @@ extern "C" void fn_801584A4(void*);
 extern "C" void fn_801584A8(void*);
 extern "C" void fn_801584C4(void**);
 extern "C" void* operatorNew(u32, void*);
-extern "C" char lbl_8032EB0C[];
+extern "C" char sArrayTrackerVTable[];
 extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue) {
     #pragma scheduling invalid_target
     /* Build the per-course group of bonus trackers (ArrayTracker): reset this
@@ -560,7 +560,7 @@ extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue
         initValueCopy = initValue;
         char* allocLabels = lbl_8032E4E0;
         fn_801584C4((void**)group);
-        *(void**)group = (void*)lbl_8032EB0C;
+        *(void**)group = (void*)sArrayTrackerVTable;
         fn_801584A8(group + 4);
         fn_801584A4(&initValueCopy);
         void* counterSoundHolder = operatorNew(0x10, (void*)(allocLabels + 0x54C));
@@ -3184,7 +3184,7 @@ struct BonusDisplay {
 // every call to the trackers in its array (fn_8015E2C8, fn_8015E4CC, fn_8015E568,
 // fn_8015E5F4, fn_8015E674, fn_8015E778, fn_8015E80C, fn_8015EA24, fn_8015EB28).
 struct ArrayTracker {
-    void* mVtable;                        // 0x00 vtable of the group (lbl_8032EB0C variant)
+    void* mVtable;                        // 0x00 vtable of the group (sArrayTrackerVTable variant)
     BonusTracker** mTrackers;             // 0x04 array; == &mInlineTrackers while it fits
     s32 mCount;                           // 0x08 trackers held
     s32 mCapacity;                        // 0x0C 16 slots
@@ -4294,12 +4294,12 @@ extern "C" s32 fn_8015E108(void) {
 extern "C" void *destroyArrayTracker(void *arg0, s32 arg1) {
     /* Destructor: destroy items in the owned list, destroy/free subobject at +0x50, clear fields, optionally free self. */
     struct Item { virtual void destroy(s32); };
-    extern char lbl_8032EB0C[];
+    extern char sArrayTrackerVTable[];
     void *obj = arg0;
     Item *offset;
     s32 count;
     if (obj != 0) {
-        *(void **)obj = lbl_8032EB0C;
+        *(void **)obj = sArrayTrackerVTable;
         count = 0;
         offset = (Item *)0;
         goto loop_test;
@@ -4337,7 +4337,7 @@ loop_test:
 
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-/* ArrayTracker's slot-0xC tracker method (vtable lbl_8032EB0C+0xC), the group's
+/* ArrayTracker's slot-0xC tracker method (vtable sArrayTrackerVTable+0xC), the group's
  * "reset": take the group back part in scoring (mActive at +0x54), set this
  * course's row of the score-multiplier table back to 1.0, and call slot 0xC on
  * every tracker in the array, which zeroes its records and progress counters
