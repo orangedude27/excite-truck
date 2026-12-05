@@ -7,7 +7,7 @@ extern char lbl_8055E45F;
 extern int gameStateBlock;
 extern int activeCarCount;
 #include <revolution/MTX/vec.h>
-extern int lbl_8055E43C;
+extern int gRotationSweepIndex;
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -212,13 +212,13 @@ extern "C" void refreshNextObjectBasis(void) {
         virtual void f13();
         virtual int isValid();
     };
-    int index = lbl_8055E43C;
+    int index = gRotationSweepIndex;
     RotationObject *object;
     Vec right;
     Vec up;
     Vec forward;
     float a, b, c, d, e, f;
-    if (index >= registeredElementCount) { index = 0; lbl_8055E43C = 0; }
+    if (index >= registeredElementCount) { index = 0; gRotationSweepIndex = 0; }
     object = (RotationObject *)registeredElements[index];
     if (object != 0 && object->isValid() != 0) {
         c = *(float *)((char *)object + 0x44);
@@ -243,7 +243,7 @@ extern "C" void refreshNextObjectBasis(void) {
         *(float *)((char *)object + 0x58) = right.y;
         *(float *)((char *)object + 0x5C) = right.z;
     }
-    lbl_8055E43C++;
+    gRotationSweepIndex++;
 }
 
 #pragma cplusplus on
@@ -1132,7 +1132,7 @@ int __repair_result_value;
 
     lbl_8055E430 = (void *)fn_80137C74();
     var_r31 = 0;
-    lbl_8055E43C = var_r31;
+    gRotationSweepIndex = var_r31;
     PumpSystemTasks(); fn_801B5274(); fn_801B5FA0(); fn_801B3448();
     fn_801A4E28(); fn_801AFAC8(); fn_801B06C8(); fn_801B8B84();
     fn_801CEC80(); fn_80181F30(); fn_801DE0A4();
@@ -1365,7 +1365,7 @@ void fn_80179320(void) {
     int *field;
     char *bytes;
 
-    lbl_8055E43C = 0;
+    gRotationSweepIndex = 0;
     lbl_8055E460 = initial;
     lbl_8055E44C = 0;
     lbl_8055E458 = 0;
@@ -1855,4 +1855,4 @@ extern char *fn_80178374(long);
 extern long Abend_Panic(const char *, long, ...);
 extern const char lbl_80331B40[];
 #include <revolution/MTX/vec.h>
-extern int lbl_8055E43C;
+extern int gRotationSweepIndex;
