@@ -4291,7 +4291,7 @@ extern "C" s32 fn_8015E108(void) {
     return 0;
 }
 
-extern "C" void *fn_8015E110(void *arg0, s32 arg1) {
+extern "C" void *destroyArrayTracker(void *arg0, s32 arg1) {
     /* Destructor: destroy items in the owned list, destroy/free subobject at +0x50, clear fields, optionally free self. */
     struct Item { virtual void destroy(s32); };
     extern char lbl_8032EB0C[];
