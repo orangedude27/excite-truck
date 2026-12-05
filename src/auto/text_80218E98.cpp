@@ -8060,46 +8060,46 @@ extern "C" u32 fn_802268E8(void *arg0) {
 extern char lbl_8033DAF8[];
 extern "C" void Abend_Log(const char *, ...);
 extern "C" void *pushIdentityUIContext(void);
-/* Set up a "RotImage" UI element: resolve its named image, grab a draw region,
- * compute centering offsets from its size, and position the region from the
- * current f28() value using a half scale. */
-extern "C" void *constructRotImage(void *obj, void *param) {
-    #define ROT_VTABLE   lbl_8033E0BC
-    #define ROT_ERR_MSG  lbl_8033DAF8   /* "RotImage: couldn't find image %s!" */
-    #define ROT_SCALE    floatHalf   /* 0.5f */
+/* Build a "RotImage" widget: install its vtable, resolve its named image (aborting if
+ * missing), take a fresh identity draw context, centre the region on the widget's
+ * layout box, and place the region from the widget's current f28() time at half scale. */
+extern "C" void *constructRotImage(void *obj, void *resource) {
+    #define ROT_IMAGE_VTABLE   lbl_8033E0BC
+    #define ROT_IMAGE_ERR_MSG  lbl_8033DAF8   /* "RotImage: couldn't find image %s!" */
+    #define ROT_IMAGE_HALF     floatHalf   /* 0.5f */
 
-    class Obj28 { public:
+    class RotImage { public:
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
         virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
         virtual void f10(); virtual void f11(); virtual void f12(); virtual void f13(); virtual void f14();
         virtual void f15(); virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
         virtual void f20(); virtual void f21(); virtual void f22(); virtual void f23(); virtual void f24();
         virtual void f25(); virtual void f26(); virtual void f27(); virtual s32 f28();
-        s32 width; s32 height; s32 padC; s32 total; u8 pad14[0x230];
-        s32 result; void *region; f32 coords[2]; f32 diff; f32 elapsedTime; s32 count;
+        s32 left; s32 top; s32 right; s32 bottom; u8 pad14[0x230];
+        s32 imageHandle; void *region; f32 centredX; f32 centredY; f32 heightDiff; f32 startTime; s32 count;
     };
-    register Obj28 *image = (Obj28 *)obj;
+    register RotImage *image = (RotImage *)obj;
     fn_80218F80();
-    *(void **)image = ROT_VTABLE;
-    if ((image->result = ((s32 (*)(void *))gxGetImageArt)((u8 *)param + 0x40)) == 0)
-        Abend_Log(ROT_ERR_MSG, (u8 *)((u32)param + 0x40));
+    *(void **)image = ROT_IMAGE_VTABLE;
+    if ((image->imageHandle = ((s32 (*)(void *))gxGetImageArt)((u8 *)resource + 0x40)) == 0)
+        Abend_Log(ROT_IMAGE_ERR_MSG, (u8 *)((u32)resource + 0x40));
     image->region = pushIdentityUIContext();
-    screenToCentered(&image->coords[0], &image->coords[1], image->width, image->height);
-    image->diff = (f32)(image->total - image->height);
+    screenToCentered(&image->centredX, &image->centredY, image->left, image->top);
+    image->heightDiff = (f32)(image->bottom - image->top);
     struct { f32 value; } scaleStorage;
     f32 &factor = scaleStorage.value;
     f32 elapsedNow;
     elapsedNow = (f32)image->f28();
-    factor = ROT_SCALE;
-    image->elapsedTime = elapsedNow;
-    *(f32 *)((u8 *)image->region + 0x24) = image->coords[0] + elapsedNow * factor;
-    *(f32 *)((u8 *)image->region + 0x28) = image->coords[1] - image->diff * factor;
-    image->count = *(s32 *)((u8 *)param + 0x9C);
+    factor = ROT_IMAGE_HALF;
+    image->startTime = elapsedNow;
+    *(f32 *)((u8 *)image->region + 0x24) = image->centredX + elapsedNow * factor;
+    *(f32 *)((u8 *)image->region + 0x28) = image->centredY - image->heightDiff * factor;
+    image->count = *(s32 *)((u8 *)resource + 0x9C);
     return obj;
 
-    #undef ROT_VTABLE
-    #undef ROT_ERR_MSG
-    #undef ROT_SCALE
+    #undef ROT_IMAGE_VTABLE
+    #undef ROT_IMAGE_ERR_MSG
+    #undef ROT_IMAGE_HALF
 }
 
 extern "C" void *fn_80226AD0(void *arg0, s32 arg1) {
