@@ -207,14 +207,9 @@ extern "C" s32 fn_8001DD2C(s32 object, s32 deleteFlag) {
 }
 
 #pragma scheduling on
-/* Global layout pane containers built by fn_8001DB54, named after the
- * layout resources they hold ("betalyt.val", "betares.val", etc.). */
-#define sBetalytLayout     betalytLayout
-#define sBetalyt2Layout    betalyt2Layout
-#define sBetaresLayout     betaresLayout
-#define sBetares2Layout    betares2Layout
-#define sLaptitleLayout    laptitleLayout
-#define sHudOverlays       hudOverlays
+/* The five layout pane containers and the six HUD overlay widgets below are the
+ * globals fn_8001DB54 builds, named after the layout resources they hold
+ * ("betalyt.val", "betares.val", etc.). */
 
 /* HUD/race-overlay teardown: destroy the five layout pane containers and the six
  * HUD overlay widgets that fn_8001DB54 built, then clear their global slots. */
