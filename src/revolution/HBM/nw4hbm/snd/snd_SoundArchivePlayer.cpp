@@ -57,6 +57,8 @@ bool SoundArchivePlayer::IsAvailable() const {
 
 bool SoundArchivePlayer::Setup(const SoundArchive* arc, void* buffer, u32 mramBufferSize, void* strmBuffer,
                                u32 strmBufferSize) {
+    // Set up the player for an archive: load the MRAM sound buffer and the
+    // stream buffer, returning false if either step fails.
     // clang-format off
     NW4HBMAssertPointerNonnull_Line(arc, 162);
     NW4HBMAssertPointerNonnull_Line(buffer, 163);
