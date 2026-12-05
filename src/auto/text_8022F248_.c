@@ -7,7 +7,7 @@
  * A list of 0xB4-byte textured quads hangs off lbl_8055F014: createOverlayQuad
  * creates one from a texture name, fn_8022F2FC finds it by name,
  * fn_8022F364/fn_8022F77C add and remove list nodes, and drawOverlayQuad draws
- * one.  lbl_80497E3C holds the "current" settings a quad is copied in and
+ * one.  gCurrentQuad holds the "current" settings a quad is copied in and
  * out of (setCurrentOverlayQuad / fn_8022F548).
  */
 
@@ -93,7 +93,7 @@ void fn_80015AA0(void *, float);
 char *stricmp(const char *, const char *);
 void Abend_Panic();
 extern char lbl_80340350[];
-extern char lbl_80497E3C[];
+extern char gCurrentQuad[];
 extern char lbl_8055B988;
 #pragma scheduling invalid_target
 /* gBack init: warn if started twice, then reset the current quad's name to empty. */
@@ -101,7 +101,7 @@ void fn_8022F248(void) {
     if (gBackQuadList != 0) {
         ((void (*)(const char *, ...))Abend_Panic)(lbl_80340350);
     }
-    strcpy(lbl_80497E3C + 0x3c, &lbl_8055B988);
+    strcpy(gCurrentQuad + 0x3c, &lbl_8055B988);
 }
 /* Background-quad (gBack) shutdown cleanup: if the list still holds quads when
  * the overlay system is torn down, report the leak and deallocate them -
@@ -176,10 +176,10 @@ void fn_8022F364(void *quad) {
 void setCurrentOverlayQuad(arg0)
 void *arg0;
 {
-    /* Copies a 0xB4-byte configuration/state record from arg0 into the global buffer at lbl_80497E3C, including fixed fields, a string at +0x3C, and trailing float/byte values. */
+    /* Copies a 0xB4-byte configuration/state record from arg0 into the global buffer at gCurrentQuad, including fixed fields, a string at +0x3C, and trailing float/byte values. */
     struct Pair { unsigned int a; unsigned int b; };
     struct Pair *sourcePairs = (struct Pair *)arg0;
-    struct Pair *destPairs = (struct Pair *)lbl_80497E3C;
+    struct Pair *destPairs = (struct Pair *)gCurrentQuad;
     unsigned int *sourceWords = (unsigned int *)arg0;
     float value;
     unsigned char byteValue;
@@ -194,43 +194,43 @@ void *arg0;
     destPairs[6].a = (unsigned int)-1;
     destPairs[6].b = sourceWords[13];
     destPairs[7].a = sourceWords[14];
-    strcpy((char *)lbl_80497E3C + 0x3c, (char *)arg0 + 0x3c);
+    strcpy((char *)gCurrentQuad + 0x3c, (char *)arg0 + 0x3c);
     value = *(float *)((char *)arg0 + 0x7c);
-    *(float *)((char *)lbl_80497E3C + 0x7c) = value;
-    *(unsigned int *)((char *)lbl_80497E3C + 0x80) = *(unsigned int *)((char *)arg0 + 0x80);
-    *(unsigned int *)((char *)lbl_80497E3C + 0x84) = *(unsigned int *)((char *)arg0 + 0x84);
-    *(unsigned int *)((char *)lbl_80497E3C + 0x88) = *(unsigned int *)((char *)arg0 + 0x88);
+    *(float *)((char *)gCurrentQuad + 0x7c) = value;
+    *(unsigned int *)((char *)gCurrentQuad + 0x80) = *(unsigned int *)((char *)arg0 + 0x80);
+    *(unsigned int *)((char *)gCurrentQuad + 0x84) = *(unsigned int *)((char *)arg0 + 0x84);
+    *(unsigned int *)((char *)gCurrentQuad + 0x88) = *(unsigned int *)((char *)arg0 + 0x88);
     value = *(float *)((char *)arg0 + 0x8c);
-    *(float *)((char *)lbl_80497E3C + 0x8c) = value;
+    *(float *)((char *)gCurrentQuad + 0x8c) = value;
     value = *(float *)((char *)arg0 + 0x90);
-    *(float *)((char *)lbl_80497E3C + 0x90) = value;
+    *(float *)((char *)gCurrentQuad + 0x90) = value;
     value = *(float *)((char *)arg0 + 0x94);
-    *(float *)((char *)lbl_80497E3C + 0x94) = value;
+    *(float *)((char *)gCurrentQuad + 0x94) = value;
     value = *(float *)((char *)arg0 + 0x98);
-    *(float *)((char *)lbl_80497E3C + 0x98) = value;
+    *(float *)((char *)gCurrentQuad + 0x98) = value;
     byteValue = *((unsigned char *)arg0 + 0x9c);
-    *((unsigned char *)lbl_80497E3C + 0x9c) = byteValue;
+    *((unsigned char *)gCurrentQuad + 0x9c) = byteValue;
     byteValue = *((unsigned char *)arg0 + 0x9d);
-    *((unsigned char *)lbl_80497E3C + 0x9d) = byteValue;
+    *((unsigned char *)gCurrentQuad + 0x9d) = byteValue;
     value = *(float *)((char *)arg0 + 0xa0);
-    *(float *)((char *)lbl_80497E3C + 0xa0) = value;
+    *(float *)((char *)gCurrentQuad + 0xa0) = value;
     value = *(float *)((char *)arg0 + 0xa4);
-    *(float *)((char *)lbl_80497E3C + 0xa4) = value;
+    *(float *)((char *)gCurrentQuad + 0xa4) = value;
     value = *(float *)((char *)arg0 + 0xa8);
-    *(float *)((char *)lbl_80497E3C + 0xa8) = value;
+    *(float *)((char *)gCurrentQuad + 0xa8) = value;
     value = *(float *)((char *)arg0 + 0xac);
-    *(float *)((char *)lbl_80497E3C + 0xac) = value;
+    *(float *)((char *)gCurrentQuad + 0xac) = value;
     value = *(float *)((char *)arg0 + 0xb0);
-    *(float *)((char *)lbl_80497E3C + 0xb0) = value;
+    *(float *)((char *)gCurrentQuad + 0xb0) = value;
 }
 
 /*
- * Copies a configuration/state record from the global lbl_80497E3C buffer into dst.
+ * Copies a configuration/state record from the global gCurrentQuad buffer into dst.
  * Mirrors setCurrentOverlayQuad's field layout but reads from the global buffer (omits string copy and 0x30 write).
  */
 void fn_8022F548(void *dstArg) {
     struct Pair { unsigned int a; unsigned int b; };
-    unsigned int *srcWords = (unsigned int *)lbl_80497E3C;
+    unsigned int *srcWords = (unsigned int *)gCurrentQuad;
     struct Pair *dstPairs = (struct Pair *)dstArg;
     struct Pair *srcPairs = (struct Pair *)srcWords;
     float value;
@@ -306,7 +306,7 @@ void *createOverlayQuad(char *textureName, unsigned char scrollOn, unsigned char
         *(int *)((char *)quad + 0x80) = 0;
     }
     strcpy((char *)quad + 0x3c, textureName);
-    if (strcmp(textureName, lbl_80497E3C + 0x3c) != 0) {
+    if (strcmp(textureName, gCurrentQuad + 0x3c) != 0) {
         fn_8022FF90(quad);
         *((unsigned char *)quad + 0x9d) = driftOn;
         width = 0x2d0;
