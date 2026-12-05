@@ -12,7 +12,7 @@ extern char evesValStrings[];
 extern char lbl_802FCB50[];
 extern int lbl_8055D51C;
 extern int savedEveCount;
-extern int lbl_8055D510;
+extern int savedContestCount;
 extern int lbl_8055D514;
 extern int currentGameMode;
 extern int contestEntryCount;
@@ -225,11 +225,11 @@ void loadModeResources(int arg0) {
     }
     fn_80013724();
     savedEveCount = (int)eveCount;
-    lbl_8055D510 = contestEntryCount;
+    savedContestCount = contestEntryCount;
 
     if (*(unsigned char *)((char *)resourceInfo + 0x11) != 0) {
         entry = lbl_80352AD0;
-        for (i = 0; i < lbl_8055D510; entry += 0x28, i++) {
+        for (i = 0; i < savedContestCount; entry += 0x28, i++) {
             boundedSprintf(pathBuf, 0x80, strBase + 0x144,
                         *(int *)((char *)resourceInfo + 4),
                         lbl_803518C0 + *(int *)(entry + 4) * 0x84 + 8,
