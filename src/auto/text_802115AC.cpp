@@ -117,6 +117,7 @@ extern "C" void fn_802E3D00(void);
 extern "C" void ClearKeyHistory(void);
 extern "C" char lbl_8033D1E0[];
 extern "C" u8 *lbl_8055B6BC;
+extern "C" void fn_8022BAD0(s32, s32, s32, s32, s32, s32, s32, long long, s32, f32);
 
 extern "C" s32 fn_80218C14(s32, s32);
 extern "C" s32 Abend_Panic(const char *);
@@ -2577,11 +2578,10 @@ extern "C" void fn_80215500(void) {
 }
 
 #pragma scheduling off
-extern "C" void fn_80215504(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    f32 rate = lbl_80563450;
-    ((void (*)(s32, s32, s32, s32, s32, s32, s32, s32, s32, f32))drawTextIntArgs)(
-        *(s32 *)((u8 *)arg0 + 8), arg1, arg2, 0, arg4, arg5,
-        *(s32 *)((u8 *)arg0 + 4), arg6, 0, rate);
+extern "C" void fn_80215504(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, long long arg6)
+{
+  f32 rate = lbl_80563450;
+  fn_8022BAD0(*((s32 *) (((u8 *) arg0) + 8)), arg1, arg2, 0, arg4, arg5, *((s32 *) (((u8 *) arg0) + 4)), arg6, 0, rate);
 }
 #pragma scheduling on
 extern "C" void fn_80215544(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
