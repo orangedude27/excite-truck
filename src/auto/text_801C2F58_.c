@@ -3262,7 +3262,7 @@ void fn_801C96E4(void) {
     sTimelinePage = sTimelineSelection / 10;
 }
 
-s32 fn_801C9708(s32 arg0) {
+s32 consoleTextKey(s32 arg0) {
   u32 temp;
     switch (arg0) {
     case 0xD:
@@ -3736,7 +3736,7 @@ extern char lbl_8055E7E0;
 extern char lbl_8055E7E1;
 extern char lbl_8055E80C;
 extern char lbl_8033701C[]; /* "intrlude.txt" */
-s32 fn_801C9708();
+s32 consoleTextKey();
 s32 fn_80176780(s32, s32);
 void fn_801C9514(void);
 
@@ -3752,7 +3752,7 @@ void fn_801C9514(void);
 #define INTERLUDE_FILE    lbl_8033701C /* 'l' saves the timeline here */
 #define KEY_CURSOR_LEFT   0x126        /* debug keyboard cursor messages */
 #define KEY_CURSOR_RIGHT  0x128
-#define console_text_key  fn_801C9708  /* edits the console line consoleLine */
+#define console_text_key  consoleTextKey  /* edits the console line consoleLine */
 #define physics_switch    fn_80176780  /* new mode + PHYS_FLAG_* bits, extra byte */
 #define save_interlude    saveInterludeTableFile  /* writes the timeline table to a file */
 #define fast_forward_time fn_801C9514  /* ticks the game on by 0.1 s */
