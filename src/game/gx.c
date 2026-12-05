@@ -1887,7 +1887,7 @@ typedef struct {
 
 void fn_802D0EEC(void) {
     extern unsigned int lbl_8055FD74;
-    extern unsigned int lbl_8055FD28;
+    extern unsigned int gTevColor2;
     extern unsigned char lbl_8055FE58;
     extern int lbl_804DB458[];
     extern float lbl_80564FC4;
@@ -1943,7 +1943,7 @@ void fn_802D0EEC(void) {
         if (diff & 0x10)
             GXSetAlphaUpdate((unsigned char)(((unsigned int)gxRenderStateFlags >> 4) & 1));
         if (diff & 0x20) {
-            tevWord = (int)lbl_8055FD28;
+            tevWord = (int)gTevColor2;
             ((void (*)(int, void *))GXSetTevColor)(2, &tevWord);
         }
         if (diff & 0x40) {

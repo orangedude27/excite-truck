@@ -1052,11 +1052,11 @@ void fn_802D6170(struct SurfDraw *surface) {
 #pragma pop
 
 /* Update surface state/mode flags from a command packet and apply cache-related side effects. */
-/* Apply a surface state command: packet byte 8 selects the pipeline, byte 0xA carries lighting (bit 3), detail-texture (bit 4) and pipeline-class (bits 0-1) flags, and byte 0x14 is an address compared against lbl_8055FD28; then rebuild GX state. */ void drApplySurfStateCommand(void *packet) {
+/* Apply a surface state command: packet byte 8 selects the pipeline, byte 0xA carries lighting (bit 3), detail-texture (bit 4) and pipeline-class (bits 0-1) flags, and byte 0x14 is an address compared against gTevColor2; then rebuild GX state. */ void drApplySurfStateCommand(void *packet) {
     extern u8 gRenderRequest[16];
     extern s32 gGxDirtyStateMask;
     extern volatile u8 gLightingEnabled;
-    extern u32 lbl_8055FD28;
+    extern u32 gTevColor2;
     extern u8 lbl_8055FDFC;
     extern void gxPrepareFrame(void);
     extern void fn_802D2B0C(void);
@@ -1092,9 +1092,9 @@ void fn_802D6170(struct SurfDraw *surface) {
     }
 
     if (*(u8 *)(cmd + 0xA) & 4) {
-        if (lbl_8055FD28 != *(u32 *)(cmd + 0x14))
+        if (gTevColor2 != *(u32 *)(cmd + 0x14))
             gGxDirtyStateMask |= 0x20;
-        lbl_8055FD28 = *(u32 *)(cmd + 0x14);
+        gTevColor2 = *(u32 *)(cmd + 0x14);
     }
 
     gxPrepareFrame();
