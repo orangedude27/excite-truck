@@ -3523,7 +3523,7 @@ extern "C" s32 VFiPFFAT_SeekCluster(void *, u32, s32, s32 *, u32 *, s32);
  * the first cluster (+0x270), the file size (+0x264), a cached cluster step count
  * (+0x14) and the volume (+0x268).  Returns 0x26 when the stream is not in use and
  * open, 0 on success, or an error from one of the FAT chain helpers. */
-extern "C" s32 fn_800A9470(void *handle, void *out) {
+extern "C" s32 VFiPFFAT_GetChainTailBytes(void *handle, void *out) {
     volatile s32 *pResult = (volatile s32 *)out;
     u8 *stream;
     void *volume;
@@ -8785,7 +8785,7 @@ extern "C" s32 VFiPFFILE_p_fread(void *, void *buffer, u32 count, u32 size, void
     return ret;
 }
 
-extern "C" s32 fn_800A9470(void *,void *);
+extern "C" s32 VFiPFFAT_GetChainTailBytes(void *,void *);
 /* File info filled in by VFiPFFILE_p_finfo. */
 typedef struct PFFileInfo {
     u32 size;        /* 0x00 */
@@ -8797,7 +8797,7 @@ typedef struct PFFileInfo {
     u32 unk18;       /* 0x18 */
     u32 unk1C;       /* 0x1C */
 } PFFileInfo;
-/* Fill a PFFileInfo from a file handle's stream: copy its size, position, FAT-chain byte counts and attributes, using fn_800A9470 to compute the chain tail when the stream has a first cluster (otherwise the chain fields are zeroed). Returns 0 or an error from fn_800A9470. */
+/* Fill a PFFileInfo from a file handle's stream: copy its size, position, FAT-chain byte counts and attributes, using VFiPFFAT_GetChainTailBytes to compute the chain tail when the stream has a first cluster (otherwise the chain fields are zeroed). Returns 0 or an error from VFiPFFAT_GetChainTailBytes. */
 extern "C" s32 VFiPFFILE_p_finfo(void *fileObj, void *info) {
     s32 error, remainder;
     u32 clusterBytes;
@@ -8809,7 +8809,7 @@ extern "C" s32 VFiPFFILE_p_finfo(void *fileObj, void *info) {
     ((PFFileInfo *)info)->position = *(s32 *)((u8 *)fileObj + 0x1C);
     clusterBytes = *(u16 *)volume << *((u8 *)volume + 0x21);
     if (*(s32 *)((u8 *)*(void **)((u8 *)fileObj + 8) + 0x270) != 0) {
-        error = fn_800A9470(fileObj, (void *)((u32)info + 0xC));
+        error = VFiPFFAT_GetChainTailBytes(fileObj, (void *)((u32)info + 0xC));
         if (error != 0) return error;
         remainder = *(u32 *)((u8 *)*(void **)((u8 *)fileObj + 8) + 0x264) % clusterBytes;
         ((PFFileInfo *)info)->allocated = ((PFFileInfo *)info)->chainBytes + (remainder != 0 ? clusterBytes - remainder : 0);

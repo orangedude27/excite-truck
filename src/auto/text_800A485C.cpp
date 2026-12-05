@@ -3523,7 +3523,7 @@ extern "C" s32 VFiPFFAT_SeekCluster(void *, u32, s32, s32 *, u32 *, s32);
  * the first cluster (+0x270), the file size (+0x264), a cached cluster step count
  * (+0x14) and the volume (+0x268).  Returns 0x26 when the stream is not in use and
  * open, 0 on success, or an error from one of the FAT chain helpers. */
-extern "C" s32 fn_800A9470(void *handle, void *out) {
+extern "C" s32 VFiPFFAT_GetChainTailBytes(void *handle, void *out) {
     volatile s32 *pResult = (volatile s32 *)out;
     u8 *stream;
     void *volume;
@@ -4909,14 +4909,40 @@ block_107:
 }
 
 extern "C" s32 fn_800ABC60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-     u8 sp30buf[0x240];
+    struct LocalIter {
+        s32 position;
+        void *volume;
+        u8 dir[4];
+        u32 dirCluster;
+        s32 *unk10;
+        u8 pad14[0x28];
+        void *unk3C;
+        s32 index;
+        u32 sector;
+        u16 sectorOff;
+        s16 entriesPerSectorMask;
+        u8 buf[0x20];
+        u8 shift;
+    };
+    struct LocalEntry {
+        u8 pad0[0xC];
+        u32 unkC;
+        u8 pad10[0x1FE];
+        u8 shortname[2];
+        u8 pad210[0xC];
+        u8 attr;
+        u8 pad21D[0x13];
+        s32 unk230;
+        u32 cluster;
+    };
+    u8 sp30buf[0x240];
     s32 sp20[4];
-    int sp14[2];
+    int sp14[3];
     s32 sp10;
     u32 spC;
     u32 sp8;
-    s32 temp_r21;
     s32 temp_r22;
+    s32 var_r22;
     s32 temp_r27;
     s32 temp_r27_2;
     s32 temp_r3;
@@ -4932,7 +4958,6 @@ extern "C" s32 fn_800ABC60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     s32 temp_r5_2;
     s32 temp_r5_4;
     s32 var_r21;
-    s32 var_r22;
     s32 var_r3;
     s32 var_r4;
     s32 var_r4_2;
@@ -4940,9 +4965,12 @@ extern "C" s32 fn_800ABC60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     u8 temp_r6_2;
     void *temp_r5;
     void *temp_r5_3;
-    void *p0 = (void *)arg0;
-    void *p1 = (void *)arg1;
+    LocalIter *p0 = (LocalIter *)arg0;
+    LocalEntry *p1 = (LocalEntry *)arg1;
+    void *p4 = (void *)arg4;
+    void *p5 = (void *)arg5;
     void *p3 = (void *)arg3;
+    s32 temp_r21;
     if (VFiPFSTR_StrNCmp(arg3, &lbl_805591F8, 1, 1, 1) == 0) {
         ((void (*)(void *, s32))VFiPFSTR_MoveStrPos)(p3, 2);
     }
@@ -4954,143 +4982,131 @@ extern "C" s32 fn_800ABC60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
         if ((VFiPFSTR_StrNumChar(arg3, 1) == 1) && (VFiPFSTR_StrNCmp(arg3, &lbl_80559204, 2, 0, 1) == 0)) {
             return 0;
         }
-        goto block_11;
+    } else {
+        temp_r3_4 = fn_800B6200((void *)arg2, p1);
+        if (temp_r3_4 != 0) {
+            return temp_r3_4;
+        }
     }
-    temp_r3_4 = fn_800B6200((void *)arg2, p1);
-    if (temp_r3_4 != 0) {
-        return temp_r3_4;
-    }
-block_11:
     temp_r21 = fn_800A4D74(p3, 1);
-    fn_800AF530((u8 *)p0 + 8, &sp14, arg2, (s32)((u8 *)p0 + 0xC));
-    M2C_FIELD(p1, u32 *, 0xC) = 0;
-    M2C_FIELD(p0, u32 *, 0xC) = (u32) M2C_FIELD(p1, u32 *, 0x234);
+    fn_800AF530(p0->dir, &sp14, arg2, (s32)&p0->dirCluster);
+    p0->dirCluster = p1->cluster;
     fn_800B3330(&sp20, temp_r21, fn_800A4D44(p3));
-    var_r3 = VFiPFPATH_GetNextTokenOfPath(&sp20, arg4);
-loop_64:
-    if (sp20[0] == 0) {
-        goto block_65;
-    }
-    if (var_r3 != 0) {
-        return var_r3;
-    }
-    if ((arg5 == 0) || (VFiPFSTR_StrNCmp((s32)&sp20, &lbl_80559204, 2, 0, 1) != 0)) {
-        if (!(M2C_FIELD(p1, u8 *, 0x21C) & 0x10)) {
-            return 2;
+    var_r3 = VFiPFPATH_GetNextTokenOfPath(&sp20, (s32)p4);
+    while (sp20[0] != 0) {
+        if (var_r3 != 0) {
+            return var_r3;
         }
-        if (fn_800A4F08(&sp20) == 0) {
-            return 2;
-        }
-        M2C_FIELD(p0, u32 *, 0xC) = (u32) M2C_FIELD(p1, u32 *, 0x234);
-        fn_800AF4F0((u8 *)p0 + 8, (s32)((u8 *)p0 + 0xC));
-        temp_r5 = M2C_FIELD(p0, void **, 0x3C);
-        temp_r27 = M2C_FIELD(p0, s32 *, 0);
-        M2C_FIELD(p0, void **, 4) = temp_r5;
-        temp_r6 = M2C_FIELD(temp_r5, u8 *, 0x20) - 5;
-        M2C_FIELD(p0, s32 *, 0x40) = -1;
-        temp_r5_2 = 1 << temp_r6;
-        M2C_FIELD(p0, u8 *, 0x6C) = temp_r6;
-        M2C_FIELD(p0, s16 *, 0x4A) = (s16) (temp_r5_2 - 1);
-        M2C_FIELD(p0, s32 *, 0) = 0;
-        temp_r3_6 = ((s32 (*)(void *, s32, s32, s32))VFiPFENT_ITER_seek)(p0, 0, temp_r5_2, temp_r6);
-        var_r22 = temp_r3_6;
-        if (temp_r3_6 != 0) {
-            M2C_FIELD(p0, s32 *, 0) = temp_r27;
-            VFiPFENT_ITER_seek(p0, 0);
-        } else {
-            if ((u32) (M2C_FIELD(p0, s32 *, 0x44) + 0x10000) == -1U) {
-                var_r4 = 0x10;
+        if (((s32)p5 == 0) || (VFiPFSTR_StrNCmp((s32)&sp20, &lbl_80559204, 2, 0, 1) != 0)) {
+            if (!(p1->attr & 0x10)) {
+                return 2;
+            }
+            if (fn_800A4F08(&sp20) == 0) {
+                return 2;
+            }
+            p0->dirCluster = p1->cluster;
+            fn_800AF4F0(p0->dir, (s32)&p0->dirCluster);
+            temp_r5 = p0->unk3C;
+            temp_r27 = p0->position;
+            p0->volume = temp_r5;
+            temp_r6 = M2C_FIELD(temp_r5, u8 *, 0x20) - 5;
+            p0->index = -1;
+            temp_r5_2 = 1 << temp_r6;
+            p0->shift = temp_r6;
+            p0->entriesPerSectorMask = (s16)(temp_r5_2 - 1);
+            p0->position = 0;
+            temp_r3_6 = ((s32 (*)(void *, s32, s32, s32))VFiPFENT_ITER_seek)(p0, 0, temp_r5_2, temp_r6);
+            var_r22 = temp_r3_6;
+            if (temp_r3_6 != 0) {
+                p0->position = temp_r27;
+                VFiPFENT_ITER_seek(p0, 0);
             } else {
-                temp_r3_7 = readVolumeData(M2C_FIELD(p0, void **, 4), (u8 *)p0 + 0x4C, M2C_FIELD(p0, u32 *, 0x44), M2C_FIELD(p0, u32 *, 0x48), 0x20, &spC, 0);
-                var_r4 = 0x11;
-                if (spC == 0x20U) {
-                    var_r4 = temp_r3_7;
-                }
-            }
-            var_r22 = var_r4 & ((s32) (-var_r4 | var_r4) >> 0x1F);
-        }
-        if (var_r22 != 0) {
-            return var_r22;
-        }
-        temp_r27_2 = *M2C_FIELD(p0, s32 **, 0x10);
-        temp_r3_3 = fn_800AB528(p0, p1, sp20[0], 0x7F, 0, &sp10);
-        if (temp_r3_3 != 0) {
-            return temp_r3_3;
-        }
-        if (sp10 == 0) {
-            temp_r3_2 = VFiPFPATH_GetNextTokenOfPath(&sp20, arg4);
-            if (temp_r3_2 != 0) {
-                return temp_r3_2;
-            }
-            return (sp20[0] == 0) + 2;
-        }
-        if (arg4 == 0) {
-            temp_r3_8 = M2C_FIELD(p1, u8 *, 0x21C) & 0x10;
-            if ((temp_r3_8 != 0) && ((u32) M2C_FIELD(p1, u32 *, 0x234) == 1U)) {
-                M2C_FIELD(p1, s32 *, 0x230) = 3;
-                goto block_63;
-            }
-            if ((temp_r3_8 != 0) && ((s32) M2C_FIELD(p1, u8 *, 0x20E) == 0x2E) && ((s32) M2C_FIELD(p1, u8 *, 0x20F) == 0x2E)) {
-                fn_800AF4F0((u8 *)p0 + 8, (s32)((u8 *)p1 + 0x234));
-                temp_r5_3 = M2C_FIELD(p0, void **, 0x3C);
-                temp_r22 = M2C_FIELD(p0, s32 *, 0);
-                M2C_FIELD(p0, void **, 4) = temp_r5_3;
-                temp_r6_2 = M2C_FIELD(temp_r5_3, u8 *, 0x20) - 5;
-                M2C_FIELD(p0, s32 *, 0x40) = -1;
-                temp_r5_4 = 1 << temp_r6_2;
-                M2C_FIELD(p0, u8 *, 0x6C) = temp_r6_2;
-                M2C_FIELD(p0, s16 *, 0x4A) = (s16) (temp_r5_4 - 1);
-                M2C_FIELD(p0, s32 *, 0) = 0;
-                temp_r3_9 = ((s32 (*)(void *, s32, s32, s32))VFiPFENT_ITER_seek)(p0, 0, temp_r5_4, temp_r6_2);
-                var_r21 = temp_r3_9;
-                if (temp_r3_9 != 0) {
-                    M2C_FIELD(p0, s32 *, 0) = temp_r22;
-                    VFiPFENT_ITER_seek(p0, 0);
+                if (p0->sector == -1U) {
+                    var_r4 = 0x10;
                 } else {
-                    if ((u32) (M2C_FIELD(p0, s32 *, 0x44) + 0x10000) == -1U) {
-                        var_r4_2 = 0x10;
-                    } else {
-                        temp_r3_10 = readVolumeData(M2C_FIELD(p0, void **, 4), (u8 *)p0 + 0x4C, M2C_FIELD(p0, u32 *, 0x44), M2C_FIELD(p0, u32 *, 0x48), 0x20, &sp8, 0);
-                        var_r4_2 = 0x11;
-                        if (sp8 == 0x20U) {
-                            var_r4_2 = temp_r3_10;
-                        }
+                    temp_r3_7 = readVolumeData(p0->volume, p0->buf, p0->sector, p0->sectorOff, 0x20, &spC, 0);
+                    var_r4 = 0x11;
+                    if (spC == 0x20U) {
+                        var_r4 = temp_r3_7;
                     }
-                    var_r21 = var_r4_2 & ((s32) (-var_r4_2 | var_r4_2) >> 0x1F);
                 }
-                if (var_r21 != 0) {
-                    return var_r21;
-                }
-                sp30buf[0x21C] = M2C_FIELD(p1, u8 *, 0x21C);
-                *(u32 *)(sp30buf + 0x234) = M2C_FIELD(p1, u32 *, 0x234);
-                temp_r3 = fn_800AC708(p0, sp30buf, (u32)temp_r27_2, &sp10);
-                if (temp_r3 != 0) {
-                    return temp_r3;
-                }
-                if (sp10 == 0) {
-                    return 2;
-                }
-                if (sp30buf[0x20A] != 0) {
-                    M2C_FIELD(p1, s32 *, 0x230) = (s32) (M2C_FIELD(p1, s32 *, 0x230) - VFiPFPATH_GetLengthFromUnicode((const u16 *)sp30buf));
-                } else {
-                    M2C_FIELD(p1, s32 *, 0x230) = (s32) (M2C_FIELD(p1, s32 *, 0x230) - VFiPFPATH_GetLengthFromShortname((s8 *)(sp30buf + 0x20E)));
-                }
-                M2C_FIELD(p1, s32 *, 0x230) = (s32) (M2C_FIELD(p1, s32 *, 0x230) - 1);
-                goto block_63;
+                var_r22 = var_r4 & ((s32)(-var_r4 | var_r4) >> 0x1F);
             }
-            if ((temp_r3_8 == 0) || ((s32) M2C_FIELD(p1, u8 *, 0x20E) != 0x2E)) {
-                M2C_FIELD(p1, s32 *, 0x230) = (s32) (VFiPFSTR_StrNumChar((s32)&sp20, 1) + M2C_FIELD(p1, s32 *, 0x230) + 1);
-                if (VFiPFSTR_StrNCmp((s32)&sp20, &lbl_80559204, 2, 0, 1) != 0) {
-                    M2C_FIELD(p1, s32 *, 0x230) = (s32) (M2C_FIELD(p1, s32 *, 0x230) - VFiPFSTR_StrNumChar((s32)&sp20, 2));
+            if (var_r22 != 0) {
+                return var_r22;
+            }
+            temp_r27_2 = *p0->unk10;
+            temp_r3_3 = fn_800AB528(p0, p1, (s32)&sp20, 0x7F, 0, &sp10);
+            if (temp_r3_3 != 0) {
+                return temp_r3_3;
+            }
+            if (sp10 == 0) {
+                temp_r3_2 = VFiPFPATH_GetNextTokenOfPath(&sp20, (s32)p4);
+                if (temp_r3_2 != 0) {
+                    return temp_r3_2;
+                }
+                return (sp20[0] == 0) + 2;
+            }
+            if (p4 == 0) {
+                temp_r3_8 = p1->attr & 0x10;
+                if ((temp_r3_8 != 0) && (p1->cluster == 1U)) {
+                    p1->unk230 = 3;
+                } else if ((temp_r3_8 != 0) && ((s32)p1->shortname[0] == 0x2E) && ((s32)p1->shortname[1] == 0x2E)) {
+                    fn_800AF4F0(p0->dir, (s32)&p1->cluster);
+                    temp_r5_3 = p0->unk3C;
+                    temp_r22 = p0->position;
+                    p0->volume = temp_r5_3;
+                    temp_r6_2 = M2C_FIELD(temp_r5_3, u8 *, 0x20) - 5;
+                    p0->index = -1;
+                    temp_r5_4 = 1 << temp_r6_2;
+                    p0->shift = temp_r6_2;
+                    p0->entriesPerSectorMask = (s16)(temp_r5_4 - 1);
+                    p0->position = 0;
+                    temp_r3_9 = ((s32 (*)(void *, s32, s32, s32))VFiPFENT_ITER_seek)(p0, 0, temp_r5_4, temp_r6_2);
+                    var_r21 = temp_r3_9;
+                    if (temp_r3_9 != 0) {
+                        p0->position = temp_r22;
+                        VFiPFENT_ITER_seek(p0, 0);
+                    } else {
+                        if (p0->sector == -1U) {
+                            var_r4_2 = 0x10;
+                        } else {
+                            temp_r3_10 = readVolumeData(p0->volume, p0->buf, p0->sector, p0->sectorOff, 0x20, &sp8, 0);
+                            var_r4_2 = 0x11;
+                            if (sp8 == 0x20U) {
+                                var_r4_2 = temp_r3_10;
+                            }
+                        }
+                        var_r21 = var_r4_2 & ((s32)(-var_r4_2 | var_r4_2) >> 0x1F);
+                    }
+                    if (var_r21 != 0) {
+                        return var_r21;
+                    }
+                    sp30buf[0x21C] = p1->attr;
+                    *(u32 *)(sp30buf + 0x234) = p1->cluster;
+                    temp_r3 = fn_800AC708(p0, sp30buf, (u32)temp_r27_2, &sp10);
+                    if (temp_r3 != 0) {
+                        return temp_r3;
+                    }
+                    if (sp10 == 0) {
+                        return 2;
+                    }
+                    if (sp30buf[0x20A] != 0) {
+                        p1->unk230 -= VFiPFPATH_GetLengthFromUnicode((const u16 *)sp30buf);
+                    } else {
+                        p1->unk230 -= VFiPFPATH_GetLengthFromShortname((s8 *)(sp30buf + 0x20E));
+                    }
+                    p1->unk230 -= 1;
+                } else if ((temp_r3_8 == 0) || ((s32)p1->shortname[0] != 0x2E)) {
+                    p1->unk230 = VFiPFSTR_StrNumChar((s32)&sp20, 1) + p1->unk230 + 1;
+                    if (VFiPFSTR_StrNCmp((s32)&sp20, &lbl_80559204, 2, 0, 1) != 0) {
+                        p1->unk230 -= VFiPFSTR_StrNumChar((s32)&sp20, 2);
+                    }
                 }
             }
-            goto block_63;
         }
-block_63:
-        var_r3 = VFiPFPATH_GetNextTokenOfPath(&sp20, arg4);
-        goto loop_64;
+        var_r3 = VFiPFPATH_GetNextTokenOfPath(&sp20, (s32)p4);
     }
-block_65:
     return 0;
 }
 
@@ -8770,7 +8786,7 @@ extern "C" s32 VFiPFFILE_p_fread(void *, void *buffer, u32 count, u32 size, void
     return ret;
 }
 
-extern "C" s32 fn_800A9470(void *,void *);
+extern "C" s32 VFiPFFAT_GetChainTailBytes(void *,void *);
 /* File info filled in by VFiPFFILE_p_finfo. */
 typedef struct PFFileInfo {
     u32 size;        /* 0x00 */
@@ -8782,7 +8798,7 @@ typedef struct PFFileInfo {
     u32 unk18;       /* 0x18 */
     u32 unk1C;       /* 0x1C */
 } PFFileInfo;
-/* Fill a PFFileInfo from a file handle's stream: copy its size, position, FAT-chain byte counts and attributes, using fn_800A9470 to compute the chain tail when the stream has a first cluster (otherwise the chain fields are zeroed). Returns 0 or an error from fn_800A9470. */
+/* Fill a PFFileInfo from a file handle's stream: copy its size, position, FAT-chain byte counts and attributes, using VFiPFFAT_GetChainTailBytes to compute the chain tail when the stream has a first cluster (otherwise the chain fields are zeroed). Returns 0 or an error from VFiPFFAT_GetChainTailBytes. */
 extern "C" s32 VFiPFFILE_p_finfo(void *fileObj, void *info) {
     s32 error, remainder;
     u32 clusterBytes;
@@ -8794,7 +8810,7 @@ extern "C" s32 VFiPFFILE_p_finfo(void *fileObj, void *info) {
     ((PFFileInfo *)info)->position = *(s32 *)((u8 *)fileObj + 0x1C);
     clusterBytes = *(u16 *)volume << *((u8 *)volume + 0x21);
     if (*(s32 *)((u8 *)*(void **)((u8 *)fileObj + 8) + 0x270) != 0) {
-        error = fn_800A9470(fileObj, (void *)((u32)info + 0xC));
+        error = VFiPFFAT_GetChainTailBytes(fileObj, (void *)((u32)info + 0xC));
         if (error != 0) return error;
         remainder = *(u32 *)((u8 *)*(void **)((u8 *)fileObj + 8) + 0x264) % clusterBytes;
         ((PFFileInfo *)info)->allocated = ((PFFileInfo *)info)->chainBytes + (remainder != 0 ? clusterBytes - remainder : 0);
@@ -19178,15 +19194,15 @@ void fn_800C5430(s32 *a, s32 *b, s32 *coeff) {
     s32 c2 = coeff[2];
     s32 c3 = coeff[3];
     for (s32 i = 0; i < 4; i++) {
-        s32 bb, aa, dd, sum;
+        s32 bb, aa, dd;
         bb = b[0]; aa = a[0]; dd = aa - bb;
-        sum = aa + bb; a[0] = sum; b[0] = (s32)(((s64)dd * c0) >> 24);
+        a[0] = aa + bb; b[0] = (s32)(((s64)dd * c0) >> 24);
         bb = b[1]; aa = a[1]; dd = aa - bb;
-        sum = aa + bb; a[1] = sum; b[1] = (s32)(((s64)dd * c1) >> 24);
+        a[1] = aa + bb; b[1] = (s32)(((s64)dd * c1) >> 24);
         bb = b[2]; aa = a[2]; dd = aa - bb;
-        sum = aa + bb; a[2] = sum; b[2] = (s32)(((s64)dd * c2) >> 24);
+        a[2] = aa + bb; b[2] = (s32)(((s64)dd * c2) >> 24);
         bb = b[3]; aa = a[3]; dd = aa - bb;
-        sum = aa + bb; a[3] = sum; b[3] = (s32)(((s64)dd * c3) >> 24);
+        a[3] = aa + bb; b[3] = (s32)(((s64)dd * c3) >> 24);
         a += 8;
         b += 8;
     }
