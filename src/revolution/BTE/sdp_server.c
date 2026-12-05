@@ -418,6 +418,9 @@ static void process_service_attr_req(tCONN_CB *p_ccb, UINT16 trans_num,
 }
 
 
+/* Handle a combined service-search + attribute request: build the service
+ * record list from the SDP database, wrap it in a ServiceSearchAttribute
+ * response and send it back (with a continuation parameter if truncated). */
 static void process_service_search_attr_req(tCONN_CB *p_ccb, UINT16 trans_num,
                                             UINT16 param_len, UINT8 *p_req,
                                             UINT8 *p_req_end)
@@ -510,7 +513,8 @@ static void process_service_search_attr_req(tCONN_CB *p_ccb, UINT16 trans_num,
 				if (!p_attr)
 					continue;
 
-				rem_len = 1000 - (UINT16)(p_rsp - p_ccb->rsp_list);
+				rem_len = SDP_BUILD_MAX_LIST_BYTE_COUNT
+				          - (UINT16)(p_rsp - p_ccb->rsp_list);
 
 				if (p_attr->len > rem_len - 6)
 				{
@@ -535,7 +539,11 @@ static void process_service_search_attr_req(tCONN_CB *p_ccb, UINT16 trans_num,
 
 			if (seq_len)
 			{
-				UINT8_TO_BE_STREAM(p_seq_start, 54); // TODO
+				/* Attribute ID list data element header:
+				 * (DATA_ELE_SEQ_DESC_TYPE << 3) | SIZE_IN_NEXT_WORD = 0x36 */
+				UINT8_TO_BE_STREAM(p_seq_start,
+				                   (DATA_ELE_SEQ_DESC_TYPE << 3)
+				                   | SIZE_IN_NEXT_WORD);
 				UINT16_TO_BE_STREAM(p_seq_start, seq_len);
 			}
 			else
