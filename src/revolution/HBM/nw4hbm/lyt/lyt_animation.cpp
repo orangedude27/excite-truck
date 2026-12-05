@@ -279,6 +279,7 @@ AnimTransformBasic::~AnimTransformBasic() {
     }
 }
 
+// Bind this transform to an animation block: fetch its texture resources by name and construct the animation-link array.
 void AnimTransformBasic::SetResource(const res::AnimationBlock* pRes, ResourceAccessor* pResAccessor) {
     NW4HBMAssert_Line(mpFileResAry == 0, 422);
     NW4HBMAssert_Line(mAnimLinkAry == 0, 423);
