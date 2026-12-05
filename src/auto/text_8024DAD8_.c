@@ -10,7 +10,7 @@ extern void *operatorNewArray(s32, void *);
 extern void fn_801312EC(void *, void *);
 __declspec(section ".sdata") extern char lbl_8055C0E0[];
 extern char lbl_80344378[], lbl_80344384[], lbl_80344690[];
-extern unsigned char lbl_8055C0E8;
+extern unsigned char emptyString;
 extern unsigned int lbl_8055E044;
 extern unsigned char *fn_80019098(unsigned char *);
 extern int fn_80131318(void *);
@@ -2459,7 +2459,7 @@ copied1:
     } else {
         char *d;
         d = record->name2;
-        src = (char *)&lbl_8055C0E8;
+        src = (char *)&emptyString;
         count = 0x20;
         goto copy3;
     check3:
