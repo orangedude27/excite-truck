@@ -1104,51 +1104,51 @@ extern char sAllocatedListHeader[];
 extern char sSimpleHeapDumpFmt[];
 extern char sFreeListHeader;
 #pragma opt_propagation off
-void destroyTextureManager(void) {
-    register void *manager;
-    register unsigned int total;
-    register void *record_2;
-    register void *record_1;
-    register void *root = *(void **)gTextureManager;
-    register unsigned int secondTotal;
+/* Destroy the global texture manager: free its big-block list (+8) and node list (+0x14), destroy its simple heap (+0x24) -- dumping allocated/free block lists and panicking if any block is still handed out -- then free its heap array (+0x20), free the manager itself and clear gTextureManager. */ void destroyTextureManager(void) {
+    register void *heap;
+    register unsigned int allocBytes;
+    register void *freeBlock;
+    register void *allocBlock;
+    register void *mgr = *(void **)gTextureManager;
+    register unsigned int freeBytes;
 
-    if (root != 0) {
-        if (root != 0) {
-            fn_80128670(*(int *)((char *)root + 8));
-            fn_80128670(*(int *)((char *)root + 0x14));
-            *(int *)((char *)root + 0x38) = 0;
-            manager = *(void **)((char *)root + 0x24);
-            if (manager != 0) {
-                if (*(int *)((char *)manager + 0xC) != 0) {
+    if (mgr != 0) {
+        if (mgr != 0) {
+            fn_80128670(*(int *)((char *)mgr + 8));
+            fn_80128670(*(int *)((char *)mgr + 0x14));
+            *(int *)((char *)mgr + 0x38) = 0;
+            heap = *(void **)((char *)mgr + 0x24);
+            if (heap != 0) {
+                if (*(int *)((char *)heap + 0xC) != 0) {
                     Abend_Log(sSimpleHeapDumpFmt, sSimpleHeapName);
                     Abend_Log(sAllocatedListHeader);
-                    total = 0;
-                    record_1 = *(void **)((char *)manager + 0xC);
-                    while (record_1 != 0) {
-                        Abend_Log(sAllocBlockEntryFmt, (char *)record_1 + 0x10, *(int *)((char *)record_1 + 4));
-                        total += *(unsigned int *)((char *)record_1 + 4);
-                        record_1 = *(void **)((char *)record_1 + 8);
+                    allocBytes = 0;
+                    allocBlock = *(void **)((char *)heap + 0xC);
+                    while (allocBlock != 0) {
+                        Abend_Log(sAllocBlockEntryFmt, (char *)allocBlock + 0x10, *(int *)((char *)allocBlock + 4));
+                        allocBytes += *(unsigned int *)((char *)allocBlock + 4);
+                        allocBlock = *(void **)((char *)allocBlock + 8);
                     }
-                    Abend_Log(sAllocTotalKFmt, total >> 10);
-                    secondTotal = 0;
+                    Abend_Log(sAllocTotalKFmt, allocBytes >> 10);
+                    freeBytes = 0;
                     Abend_Log(&sFreeListHeader);
-                    record_2 = *(void **)((char *)manager + 8);
-                    while (record_2 != 0) {
-                        Abend_Log(sFreeBlockEntryFmt, (char *)record_2 + 0x10, *(int *)((char *)record_2 + 4));
-                        secondTotal += *(unsigned int *)((char *)record_2 + 4);
-                        record_2 = *(void **)((char *)record_2 + 8);
+                    freeBlock = *(void **)((char *)heap + 8);
+                    while (freeBlock != 0) {
+                        Abend_Log(sFreeBlockEntryFmt, (char *)freeBlock + 0x10, *(int *)((char *)freeBlock + 4));
+                        freeBytes += *(unsigned int *)((char *)freeBlock + 4);
+                        freeBlock = *(void **)((char *)freeBlock + 8);
                     }
-                    Abend_Log(sFreeTotalKFmt, secondTotal >> 10);
+                    Abend_Log(sFreeTotalKFmt, freeBytes >> 10);
                     Abend_Panic(sSimpleHeapDestroyedMsg);
                 }
-                fn_80128668(manager);
+                fn_80128668(heap);
             }
-            fn_80128670(*(int *)((char *)root + 0x20));
-            *(int *)((char *)root + 0x20) = 0;
-            *(void **)((char *)root + 0x24) = 0;
-            *(int *)((char *)root + 0x28) = 0;
+            fn_80128670(*(int *)((char *)mgr + 0x20));
+            *(int *)((char *)mgr + 0x20) = 0;
+            *(void **)((char *)mgr + 0x24) = 0;
+            *(int *)((char *)mgr + 0x28) = 0;
         }
-        fn_80128668(root);
+        fn_80128668(mgr);
     }
     *(void **)gTextureManager = 0;
 }
