@@ -395,7 +395,7 @@ extern "C" char lbl_80559D40[4];
 extern "C" char lbl_80559D58[7];
 extern "C" char lbl_80559D60[7];
 
-extern "C" void fn_80140A6C(void *, int);
+extern "C" void drawZoneHudPlayer(void *, int);
 extern "C" s32 fn_801B8514(void);
   extern "C" u8 *getRegisteredObject(s32);
   extern "C" u32 fn_8013D148(u8 *, f32);
@@ -1782,10 +1782,10 @@ extern "C" s32 fn_8013F088(void *zoneMaster) {
     return (*(s32 *)((u8 *)zoneMaster + 0x134) - 2) == 0;
 }
 
-/* Tail-call thunk: forwards to fn_80140A6C, the per-player HUD effect update.
+/* Tail-call thunk: forwards to drawZoneHudPlayer, the per-player HUD effect update.
  * The no-argument function-pointer cast makes the compiler emit a tail branch. */
 extern "C" void fn_8013F09C(void) {
-    ((void(*)())fn_80140A6C)();
+    ((void(*)())drawZoneHudPlayer)();
 }
 
 extern "C" f32 lbl_80561520;
@@ -1889,7 +1889,7 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
     }
 }
 #pragma scheduling on
-/* Empty no-op stage of the zone HUD draw pass (fn_80140A6C): called with no
+/* Empty no-op stage of the zone HUD draw pass (drawZoneHudPlayer): called with no
  * arguments between the progress-gauge stage fn_8013F0A0 and the icon/text
  * stage fn_8013F580, and its body compiles to a bare 'blr'.  The original
  * kept the call site, so the (empty) function has to stay in the build. */
@@ -2443,7 +2443,7 @@ extern "C" void drawGateStarArt(void *, int, void *);
 /* One stage of the zone-HUD draw pass outside active gameplay: select this
  * player's 0x12C-byte record, apply the nine setup helpers, and in sudden-death
  * mode draw its effect when the HUD's scene object has one. */
-extern "C" void fn_80140A6C(void *hud, int playerIndex) {
+extern "C" void drawZoneHudPlayer(void *hud, int playerIndex) {
     extern char lbl_8032CA64[];
     class VObj { public: virtual void d0(); virtual void d1(); virtual int check(const char *); };
     struct Ent { char pad[0x12C]; };
