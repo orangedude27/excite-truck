@@ -1474,7 +1474,7 @@ extern "C" void resetSessionModeFlags(void);
  * flags.  Called once startup finishes (fn_80006D9C), on a mode change (fn_8000AEC4) and
  * from fn_80007210.
  */
-extern "C" void resetHudOverlays(void) {
+/* Re-inits every HUD overlay the session built and clears each player's active overlay so a fresh one is chosen next frame. */ extern "C" void resetHudOverlays(void) {
     class Overlay {
     public:
         virtual void v0();
@@ -1487,9 +1487,9 @@ extern "C" void resetHudOverlays(void) {
     OverlayManager *mgr;
     Overlay *overlay;
     void *overlayObj;
-    u8 *cursor;   /* walks the manager's OverlayEntry slots, 0x10 bytes each */
-    s32 player;
-    s32 noOverlay;
+    u8 *entryCursor;   /* walks the manager's OverlayEntry slots, 0x10 bytes each */
+    s32 playerIndex;
+    s32 noActiveOverlay;
     fn_80209190(lbl_8055D354, 1.0f); /* the "dashboard" sound group back to full volume */
     mgr = OVERLAY_MGR;
     ((Overlay *)mgr->intro)->init();
@@ -1504,16 +1504,16 @@ extern "C" void resetHudOverlays(void) {
     if (OVERLAY_MGR->preRace != 0) {
         ((Overlay *)OVERLAY_MGR->preRace)->init();
     }
-    cursor = (u8 *)lbl_8034EEB8;
-    player = 0;
-    noOverlay = 0;
-    while (player < SESSION->playerCount) {
-        overlayObj = *(void **)(cursor + 0x18); /* OverlayEntry::racing */
+    entryCursor = (u8 *)lbl_8034EEB8;
+    playerIndex = 0;
+    noActiveOverlay = 0;
+    while (playerIndex < SESSION->playerCount) {
+        overlayObj = *(void **)(entryCursor + 0x18); /* OverlayEntry::racing */
         overlay = (Overlay *)overlayObj;
         overlay->init();
-        *(s32 *)(cursor + 0x10) = noOverlay;    /* OverlayEntry::active: none shown */
-        cursor += sizeof(OverlayEntry);
-        player++;
+        *(s32 *)(entryCursor + 0x10) = noActiveOverlay;    /* OverlayEntry::active: none shown */
+        entryCursor += sizeof(OverlayEntry);
+        playerIndex++;
     }
     fn_8001DEA8();
     fn_80011A50();
