@@ -342,6 +342,11 @@ extern u32 lbl_8037B5B0;
 
 #pragma dont_inline on
 void fn_80058A60(s16 intr, OSContext *context) {
+    register u16 *regBase asm("r30") = regs;
+    register OSContext *ctx asm("r28") = context;
+    register u16 *regLoop asm("r26") = regs;
+    register u8 *mmio asm("r27");
+    register s32 negOne asm("r31");
     OSContext exceptionContext;
     BOOL intr1;
     s16 spA;
@@ -374,6 +379,7 @@ void fn_80058A60(s16 intr, OSContext *context) {
     void *temp_r3_8;
     void *temp_r3_9;
     void *temp_r6_3;
+    SomeVIStruct *hv = (SomeVIStruct *)(regBase + 0x78 / 2);
     temp_r3 = *(u16 *)0xCC002030;
     var_r6 = 0;
     if (temp_r3 & 0x8000) {
@@ -409,7 +415,7 @@ void fn_80058A60(s16 intr, OSContext *context) {
             lbl_8055DB58(spA, sp8);
         }
         OSClearContext(&exceptionContext);
-        OSSetCurrentContext(context);
+        OSSetCurrentContext(ctx);
         return;
     }
     temp_r4 = lbl_8055DBD0;
@@ -444,19 +450,22 @@ void fn_80058A60(s16 intr, OSContext *context) {
             var_r6_2 = 0;
         } else {
 block_28:
+            regLoop = regBase;
+            negOne = -1;
+            mmio = (u8 *)0xCC000000;
             while (lbl_8055DB78 != 0) {
                 var_r4_3 = cntlzd(lbl_8055DB78);
                 temp_r3_6 = var_r4_3 * 2;
-                temp_r6_3 = (void*)(temp_r3_6 + 0xCC000000);
-                *(volatile u16*)(0xCC002000 + temp_r3_6) = regs[var_r4_3];
+                temp_r6_3 = (void*)(mmio + temp_r3_6);
+                *(volatile u16*)(mmio + 0x2000 + temp_r3_6) = regLoop[var_r4_3];
                 temp_ret = fn_8002FD30(0, 1, 0x3F - var_r4_3, temp_r6_3);
                 lbl_8055DB78 &= ~((u64)1 << (63 - var_r4_3));
             }
-            temp_r3_8 = &HorVer;
+            temp_r3_8 = hv;
             var_r6_2 = 1;
             lbl_8055DB70 = 0U;
-            lbl_8055DBA0 = HorVer.timing;
-            CurrTvMode = HorVer.tv;
+            lbl_8055DBA0 = hv->timing;
+            CurrTvMode = hv->tv;
             lbl_8055DB94 = lbl_8055DB98;
         }
         if (var_r6_2 != 0) {
@@ -545,16 +554,16 @@ loop_79:
     }
     OSWakeupThread(&lbl_8055DBB0);
     OSClearContext(&exceptionContext);
-    OSSetCurrentContext(context);
+    OSSetCurrentContext(ctx);
     if (((s32) lbl_8055DB44 == 1) && (__OSSetVIForceDimming(0, 0, 0) == 1)) {
         lbl_8055DB44 = 0;
         lbl_8055DB50 = 0U;
     }
-    var_r3 = (s32*)HorVer.unk_0x58;
+    var_r3 = (s32*)((u8*)hv + 0x58);
     var_ctr = 0xA;
 loop_87:
     if ((s32) *var_r3 == 0) {
-        ((s32*)HorVer.unk_0x58)[0] = 0;
+        ((s32*)((u8*)hv + 0x58))[0] = 0;
     } else {
         var_r3 += 1;
         var_ctr -= 1;
@@ -562,11 +571,11 @@ loop_87:
             goto loop_87;
         }
     }
-    if (((s32) lbl_8055DBBC != 0) && ((s32) lbl_8055DBB8 != 0) && (((s32*)HorVer.unk_0x58)[0] != 0)) {
-        if (((s32) lbl_8055DBC4 == 1) && ((u32) lbl_8055DB50 < -1U)) {
+    if (((s32) lbl_8055DBBC != 0) && ((s32) lbl_8055DBB8 != 0) && (((s32*)((u8*)hv + 0x58))[0] != 0)) {
+        if (((s32) lbl_8055DBC4 == 1) && ((u32) lbl_8055DB50 < (u32)negOne)) {
             lbl_8055DB50 += 1;
         }
-        if (((s32) lbl_8055DBC0 == 1) && ((u32) lbl_8055DB54 < -1U)) {
+        if (((s32) lbl_8055DBC0 == 1) && ((u32) lbl_8055DB54 < (u32)negOne)) {
             lbl_8055DB54 += 1;
         }
     } else {
@@ -603,7 +612,7 @@ loop_87:
     if ((u32) lbl_8055DB54 == (u32) lbl_8055DB4C) {
         fn_80039CD8(&lbl_8037B5B0, 0);
     }
-    temp_r3_9 = (s32*)HorVer.unk_0x58;
+    temp_r3_9 = (s32*)((u8*)hv + 0x58);
     lbl_8055DBBC = 1;
     lbl_8055DBB8 = 1;
     ((s32*)temp_r3_9)[0] = 1;
@@ -755,142 +764,178 @@ void __VIInit(VITVMode mode)
 }
 
 void fn_8005954C(void)
- {
-     extern u16 lbl_803118DC[];
-     extern SomeVIStruct lbl_8038F398;
-     extern u16 lbl_8038F418[];
-     register u32 bootTv;
-     register s32 tv;
-     register VITiming* tm;
-     register u32 value;
-     register BOOL screenSaver;
-     s32 prog;
-     u16 dspCfg;
-     BOOL enabled;
-     s32 coeff, frac;
-     u16 scanBit;
-     u16 acv;
- 
-     if (lbl_8055DB38) return;
-     OSRegisterVersion(lbl_80558F98);
-     lbl_8055DB38 = TRUE;
-     if (!(__VIRegs[1] & 1)) __VIInit(VI_TVMODE_NTSC_INT);
-     lbl_8055DBD0 = 0;
-     lbl_8055DB68 = 0;
-     lbl_8055DB78 = 0;
-     lbl_8055DB60 = 0;
-     lbl_8055DB70 = 0;
-     lbl_8055DBCC = 0;
-     lbl_8055DBC8 = 0;
-     __VIRegs[39] = lbl_803118DC[0] | ((lbl_803118DC[1] & 0x3F) << 10);
-     __VIRegs[38] = (lbl_803118DC[1] >> 6) | (lbl_803118DC[2] << 4);
-     __VIRegs[41] = lbl_803118DC[3] | ((lbl_803118DC[4] & 0x3F) << 10);
-     __VIRegs[40] = (lbl_803118DC[4] >> 6) | (lbl_803118DC[5] << 4);
-     __VIRegs[43] = lbl_803118DC[6] | ((lbl_803118DC[7] & 0x3F) << 10);
-     __VIRegs[42] = (lbl_803118DC[7] >> 6) | (lbl_803118DC[8] << 4);
-     __VIRegs[45] = lbl_803118DC[9] | (lbl_803118DC[10] << 8);
-     __VIRegs[44] = lbl_803118DC[11] | (lbl_803118DC[12] << 8);
-     __VIRegs[47] = lbl_803118DC[13] | (lbl_803118DC[14] << 8);
-     __VIRegs[46] = lbl_803118DC[15] | (lbl_803118DC[16] << 8);
-     __VIRegs[49] = lbl_803118DC[17] | (lbl_803118DC[18] << 8);
-     __VIRegs[48] = lbl_803118DC[19] | (lbl_803118DC[20] << 8);
-     __VIRegs[51] = lbl_803118DC[21] | (lbl_803118DC[22] << 8);
-     __VIRegs[50] = lbl_803118DC[23] | (lbl_803118DC[24] << 8);
-     __VIRegs[56] = 0x280;
-     lbl_8055DB5C = SCGetDisplayOffsetH();
-     lbl_8055DB5E = 0;
-     bootTv = *(u32*)0x800000CC;
-     dspCfg = __VIRegs[1];
-     enabled = OSDisableInterrupts();
-     if (((u32)__VIRegs[54] & 1) == 1) value = 2;
-     else { scanBit = (__VIRegs[1] >> 2) & 1; value = -scanBit; value |= scanBit; value >>= 31; }
-     OSRestoreInterrupts(enabled);
-     lbl_8038F398.nonInter = value;
-     lbl_8038F398.tv = (dspCfg >> 8) & 3;
-     if (bootTv == 5 || (bootTv == 1 && lbl_8038F398.tv == 0)) lbl_8038F398.tv = 5;
-     tv = lbl_8038F398.tv == 3 ? 0 : lbl_8038F398.tv;
-     tm = (VITiming*)fn_80059234((tv << 2) + lbl_8038F398.nonInter);
-     lbl_8038F398.timing = tm;
-     lbl_8055DBA0 = tm;
-     lbl_8038F418[1] = dspCfg;
-     CurrTvMode = lbl_8038F398.tv;
-     lbl_8038F398.DispSizeX = 640;
-     lbl_8038F398.DispSizeY = tm->acv * 2;
-     lbl_8038F398.DispPosX = (720 - lbl_8038F398.DispSizeX) / 2;
-     lbl_8038F398.DispPosY = 0;
-     acv = tm->acv;
-     lbl_8038F398.AdjustedDispPosX = (s16)lbl_8038F398.DispPosX + lbl_8055DB5C > 720 - lbl_8038F398.DispSizeX
-         ? 720 - lbl_8038F398.DispSizeX : (s16)lbl_8038F398.DispPosX + lbl_8055DB5C < 0
-         ? 0 : (s16)lbl_8038F398.DispPosX + lbl_8055DB5C;
-     coeff = lbl_8038F398.FBMode == VI_XFBMODE_SF ? 2 : 1;
-     frac = lbl_8038F398.DispPosY & 1;
-     lbl_8038F398.AdjustedDispPosY = MAX((s16)lbl_8038F398.DispPosY + lbl_8055DB5E, frac);
-     lbl_8038F398.AdjustedDispSizeY = lbl_8038F398.DispSizeY
-         + MIN((s16)lbl_8038F398.DispPosY + lbl_8055DB5E - frac, 0)
-         - MAX((s16)lbl_8038F398.DispPosY + (s16)lbl_8038F398.DispSizeY + lbl_8055DB5E - (((s16)acv * 2) - frac), 0);
-     lbl_8038F398.AdjustedPanPosY = lbl_8038F398.PanPosY
-         - MIN((s16)lbl_8038F398.DispPosY + lbl_8055DB5E - frac, 0) / coeff;
-     lbl_8038F398.AdjustedPanSizeY = lbl_8038F398.PanSizeY
-         + MIN((s16)lbl_8038F398.DispPosY + lbl_8055DB5E - frac, 0) / coeff
-         - MAX((s16)lbl_8038F398.DispPosY + (s16)lbl_8038F398.DispSizeY + lbl_8055DB5E - (((s16)acv * 2) - frac), 0) / coeff;
-     lbl_8038F398.FBSizeX = 640;
-     lbl_8038F398.FBSizeY = tm->acv * 2;
-     lbl_8038F398.PanPosX = 0;
-     lbl_8038F398.PanPosY = 0;
-     lbl_8038F398.PanSizeX = 640;
-     lbl_8038F398.PanSizeY = tm->acv * 2;
-     lbl_8038F398.FBMode = 0;
-     lbl_8038F398.wordPerLine = 40;
-     lbl_8038F398.std = 40;
-     lbl_8038F398.wpl = 40;
-     lbl_8038F398.xof = 0;
-     lbl_8038F398.black = 1;
-     lbl_8038F398.threeD = 0;
-     OSInitThreadQueue(&lbl_8055DBB0);
-     value = __VIRegs[24];
-     __VIRegs[24] = value & ~0x8000;
-     value = __VIRegs[26];
-     __VIRegs[26] = value & ~0x8000;
-     lbl_8055DBAC = NULL;
-     lbl_8055DBA8 = NULL;
-     __OSSetInterruptHandler(0x18, fn_80058A60);
-     __OSUnmaskInterrupts(0x80);
-     OSRegisterShutdownFunction(&lbl_80311910);
-     enabled = OSDisableInterrupts();
-     tv = CurrTvMode;
-     switch (tv) {
-     case 0: case 3: case 6: case 7:
-         prog = 0;
-         break;
-     case 1: case 4:
-         prog = 1;
-         break;
-     case 2: case 5:
-         prog = tv;
-         break;
-     }
-     OSRestoreInterrupts(enabled);
-     switch (prog) {
-     case 1:
-         lbl_8055DB48 = 15000;
-         lbl_8055DB4C = 90000;
-         break;
-     default:
-         lbl_8055DB48 = 18000;
-         lbl_8055DB4C = 108000;
-         break;
-     }
-     lbl_8055DB50 = 0;
-     lbl_8055DB54 = 0;
-     lbl_8055DB44 = 1;
-     screenSaver = TRUE;
-     (void)lbl_8055DBC4;
-     if (SCGetScreenSaverMode() == 0) screenSaver = FALSE;
-     lbl_8055DBC4 = screenSaver;
-     (void)lbl_8055DBC0;
-     lbl_8055DBC0 = 0;
-     __VISetRevolutionModeSimple();
- }
+{
+  extern u16 lbl_803118DC[];
+  extern SomeVIStruct lbl_8038F398;
+  extern u16 lbl_8038F418[];
+  register u32 bootTv;
+  register s32 tv;
+  register VITiming *tm;
+  register u32 value;
+  s32 prog;
+  u16 dspCfg;
+  BOOL enabled;
+  unsigned char pad;
+  s32 coeff;
+  s32 frac;
+  BOOL screenSaver;
+  u16 scanBit;
+  u16 acv;
+  if (lbl_8055DB38 != 0)
+  {
+    return;
+  }
+  OSRegisterVersion(lbl_80558F98);
+  lbl_8055DB38 = TRUE;
+  if ((__VIRegs[1] & 1) == 0)
+  {
+    __VIInit(VI_TVMODE_NTSC_INT);
+  }
+  lbl_8055DBD0 = 0;
+  lbl_8055DB68 = 0;
+  lbl_8055DB78 = 0;
+  lbl_8055DB60 = 0;
+  lbl_8055DB70 = 0;
+  lbl_8055DBCC = 0;
+  lbl_8055DBC8 = 0;
+  __VIRegs[39] = lbl_803118DC[0] | ((lbl_803118DC[1] & 0x3F) << 10);
+  __VIRegs[38] = (lbl_803118DC[1] >> 6) | (lbl_803118DC[2] << 4);
+  __VIRegs[41] = lbl_803118DC[3] | ((lbl_803118DC[4] & 0x3F) << 10);
+  __VIRegs[40] = (lbl_803118DC[4] >> 6) | (lbl_803118DC[5] << 4);
+  __VIRegs[43] = lbl_803118DC[6] | ((lbl_803118DC[7] & 0x3F) << 10);
+  __VIRegs[42] = (lbl_803118DC[7] >> 6) | (lbl_803118DC[8] << 4);
+  __VIRegs[45] = lbl_803118DC[9] | (lbl_803118DC[10] << 8);
+  __VIRegs[44] = lbl_803118DC[11] | (lbl_803118DC[12] << 8);
+  __VIRegs[47] = lbl_803118DC[13] | (lbl_803118DC[14] << 8);
+  __VIRegs[46] = lbl_803118DC[15] | (lbl_803118DC[16] << 8);
+  __VIRegs[49] = lbl_803118DC[17] | (lbl_803118DC[18] << 8);
+  __VIRegs[48] = (lbl_803118DC[20] << 8) | lbl_803118DC[19];
+  __VIRegs[51] = lbl_803118DC[21] | (lbl_803118DC[22] << 8);
+  __VIRegs[50] = lbl_803118DC[23] | (lbl_803118DC[24] << 8);
+  __VIRegs[56] = 0x280;
+  lbl_8055DB5C = SCGetDisplayOffsetH();
+  lbl_8055DB5E = 0;
+  bootTv = *((u32 *) 0x800000CC);
+  dspCfg = __VIRegs[1];
+  enabled = OSDisableInterrupts();
+  if ((((u32) __VIRegs[54]) & 1) == 1)
+  {
+    if (1)
+    {
+      value = 2;
+    }
+  }
+  else
+  {
+    scanBit = (__VIRegs[1] >> 2) & 1;
+    value = (-scanBit) | scanBit;
+    value >>= 31;
+  }
+  OSRestoreInterrupts(enabled);
+  lbl_8038F398.nonInter = value;
+  lbl_8038F398.tv = (dspCfg >> 8) & 3;
+  if ((bootTv == 5) || ((bootTv == 1) && (lbl_8038F398.tv == 0)))
+  {
+    lbl_8038F398.tv = 5;
+  }
+  tv = (lbl_8038F398.tv == 3) ? (0) : (lbl_8038F398.tv);
+  tm = (VITiming *) fn_80059234((tv << 2) + lbl_8038F398.nonInter);
+  lbl_8038F398.timing = tm;
+  lbl_8055DBA0 = tm;
+  lbl_8038F418[1] = dspCfg;
+  CurrTvMode = lbl_8038F398.tv;
+  lbl_8038F398.DispSizeX = 640;
+  lbl_8038F398.DispSizeY = tm->acv * 2;
+  lbl_8038F398.DispPosX = (720 - lbl_8038F398.DispSizeX) / 2;
+  lbl_8038F398.DispPosY = 0;
+  acv = tm->acv;
+  lbl_8038F398.AdjustedDispPosX = ((((s16) lbl_8038F398.DispPosX) + lbl_8055DB5C) > (720 - lbl_8038F398.DispSizeX)) ? (720 - lbl_8038F398.DispSizeX) : (((((s16) lbl_8038F398.DispPosX) + lbl_8055DB5C) < 0) ? (0) : (((s16) lbl_8038F398.DispPosX) + lbl_8055DB5C));
+  coeff = (lbl_8038F398.FBMode == VI_XFBMODE_SF) ? (2) : (1);
+  frac = lbl_8038F398.DispPosY & 1;
+  lbl_8038F398.AdjustedDispPosY = MAX(((s16) lbl_8038F398.DispPosY) + lbl_8055DB5E, lbl_8038F398.DispPosY & 1);
+  lbl_8038F398.AdjustedDispSizeY = (lbl_8038F398.DispSizeY + MIN((((s16) lbl_8038F398.DispPosY) + lbl_8055DB5E) - frac, 0)) - MAX(((((s16) lbl_8038F398.DispPosY) + ((s16) lbl_8038F398.DispSizeY)) + lbl_8055DB5E) - ((((s16) acv) * 2) - frac), 0);
+  lbl_8038F398.AdjustedPanPosY = lbl_8038F398.PanPosY - (MIN((lbl_8055DB5E + ((s16) lbl_8038F398.DispPosY)) - frac, 0) / coeff);
+  lbl_8038F398.AdjustedPanSizeY = (lbl_8038F398.PanSizeY + (MIN((((s16) lbl_8038F398.DispPosY) + lbl_8055DB5E) - frac, 0) / coeff)) - (MAX(((((s16) lbl_8038F398.DispPosY) + ((s16) lbl_8038F398.DispSizeY)) + lbl_8055DB5E) - ((((s16) acv) * 2) - frac), 0) / coeff);
+  lbl_8038F398.FBSizeX = 640;
+  lbl_8038F398.FBSizeY = tm->acv * 2;
+  lbl_8038F398.PanPosX = 0;
+  lbl_8038F398.PanPosY = 0;
+  lbl_8038F398.PanSizeX = 640;
+  lbl_8038F398.PanSizeY = tm->acv * 2;
+  lbl_8038F398.FBMode = 0;
+  lbl_8038F398.wordPerLine = 40;
+  lbl_8038F398.std = 40;
+  lbl_8038F398.wpl = 40;
+  lbl_8038F398.xof = 0;
+  lbl_8038F398.black = 1;
+  lbl_8038F398.threeD = 0;
+  OSInitThreadQueue(&lbl_8055DBB0);
+  value = __VIRegs[24];
+  __VIRegs[24] = value & (~0x8000);
+  value = __VIRegs[26];
+  __VIRegs[26] = value & (~0x8000);
+  lbl_8055DBAC = NULL;
+  lbl_8055DBA8 = NULL;
+  __OSSetInterruptHandler(0x18, fn_80058A60);
+  __OSUnmaskInterrupts(0x80);
+  OSRegisterShutdownFunction(&lbl_80311910);
+  enabled = OSDisableInterrupts();
+  tv = CurrTvMode;
+  switch (tv)
+  {
+    case 0:
+
+    case 3:
+
+    case 6:
+
+    case 7:
+      prog = 0;
+      break;
+
+    case 1:
+
+    case 4:
+      prog = 1;
+      break;
+
+    case 2:
+
+    case 5:
+      prog = tv;
+      break;
+
+  }
+
+  OSRestoreInterrupts(enabled);
+  switch (prog)
+  {
+    case 1:
+      lbl_8055DB48 = 15000;
+      lbl_8055DB4C = 90000;
+      break;
+
+    default:
+      lbl_8055DB48 = 18000;
+      lbl_8055DB4C = 108000;
+      break;
+
+  }
+
+  lbl_8055DB50 = 0;
+  lbl_8055DB54 = 0;
+  lbl_8055DB44 = 1;
+  screenSaver = TRUE;
+  (void) lbl_8055DBC4;
+  if (SCGetScreenSaverMode() == 0)
+  {
+    screenSaver = FALSE;
+  }
+  lbl_8055DBC4 = screenSaver;
+  (void) lbl_8055DBC0;
+  lbl_8055DBC0 = 0;
+  __VISetRevolutionModeSimple();
+}
 
 /* Blocks the calling thread until the next video retrace (vertical blank).
 
@@ -961,20 +1006,17 @@ void fn_80059AD8(SomeVIStruct* HorVer, u32* tfbb, u32* bfbb, u32* rtfbb, u32* rb
    timing's odd/even porch values (equ: equalizing pulses, acv: total active
    lines). With black set the picture window is collapsed to zero height, so the
    display shows black while keeping the same TV timing. */
-void fn_80059D90(s32 dispPosY, s32 dispSizeY, u8 equ, s32 acv, s32 prbOdd, s32 prbEven, s32 psbOdd, s32 psbEven, BOOL black)
+void fn_80059D90(u16 dispPosY, u16 dispSizeY, u8 equ, u16 acv, u16 prbOdd, u16 prbEven, u16 psbOdd, u16 psbEven, int black)
 {
-    BOOL b = black;
-    s32 c, d;
-    s32 temp_r31;
-    s32 temp_r3;
-    s32 temp_r8;
     u16 actualPrbOdd;
     u16 actualPrbEven;
     u16 actualPsbOdd;
     u16 actualPsbEven;
-    u16 psb;
+    u16 actualAcv;
+    u16 c;
+    u16 d;
 
-    if (shdwRegs[54] & 1) {
+    if ((regs[54] & 1) != 0) {
         c = 1;
         d = 2;
     } else {
@@ -982,41 +1024,38 @@ void fn_80059D90(s32 dispPosY, s32 dispSizeY, u8 equ, s32 acv, s32 prbOdd, s32 p
         d = 1;
     }
 
-    if (dispPosY % 2 == 0) {
-        temp_r31 = d * (((c * acv) - dispSizeY) - dispPosY);
-        temp_r3 = d * dispPosY;
-        actualPsbOdd = psbOdd + temp_r31;
-        actualPrbOdd = prbOdd + temp_r3;
-        actualPsbEven = psbEven + temp_r31;
-        actualPrbEven = prbEven + temp_r3;
+    if ((dispPosY % 2) == 0) {
+        actualPrbOdd = prbOdd + (d * dispPosY);
+        actualPsbOdd = psbOdd + (d * (((c * acv) - dispSizeY) - dispPosY));
+        actualPsbEven = psbEven + (d * (((c * acv) - dispSizeY) - dispPosY));
+        actualPrbEven = prbEven + (d * dispPosY);
     } else {
-        temp_r31 = d * (((c * acv) - dispSizeY) - dispPosY);
-        temp_r3 = d * dispPosY;
-        actualPsbOdd = psbEven + temp_r31;
-        actualPrbOdd = prbEven + temp_r3;
-        actualPrbEven = prbOdd + temp_r3;
-        actualPsbEven = psbOdd + temp_r31;
+        actualPrbOdd = prbEven + (d * dispPosY);
+        actualPsbOdd = psbEven + (d * (((c * acv) - dispSizeY) - dispPosY));
+        actualPrbEven = prbOdd + (d * dispPosY);
+        actualPsbEven = psbOdd + (d * (((c * acv) - dispSizeY) - dispPosY));
     }
 
-    psb = (u16)(dispSizeY / c);
-    if (b) {
-        temp_r8 = ((psb * 2) & 0x1FFFE) - 2;
-        psb = 0;
+    actualAcv = dispSizeY / c;
+
+    if (black) {
         actualPsbOdd += 2;
         actualPsbEven += 2;
-        actualPrbOdd += temp_r8;
-        actualPrbEven += temp_r8;
+        actualPrbOdd += (actualAcv * 2) - 2;
+        actualPrbEven += (actualAcv * 2) - 2;
+        actualAcv = 0;
     }
 
+    actualAcv = equ | (actualAcv << 4);
+    regs[7] = actualPrbOdd;
     MARK_CHANGED(0);
-    shdwRegs[7] = actualPrbOdd;
     MARK_CHANGED(7);
-    shdwRegs[0] = equ | (psb << 4);
+    regs[0] = actualAcv;
     MARK_CHANGED(6);
-    shdwRegs[6] = actualPsbOdd;
+    regs[6] = actualPsbOdd;
     MARK_CHANGED(9);
-    shdwRegs[9] = actualPrbEven;
-    shdwRegs[8] = actualPsbEven;
+    regs[9] = actualPrbEven;
+    regs[8] = actualPsbEven;
     MARK_CHANGED(8);
 }
 static void setInterruptRegs(VITiming *tm)
@@ -1155,107 +1194,142 @@ static void setHorizontalRegs(VITiming *tm, u16 dispPosX, u16 dispSizeX)
 extern char lbl_803116F0[];
 void VIConfigure(const GXRenderModeObj *rm)
 {
-    char *msgBase = lbl_803116F0;
-    VITiming *tm;
-    u32 reg;
-    int enabled;
-    u32 newNonInter;
-    s32 tvInBootrom;
-    u32 tvInGame;
-    u16 dispSizeY;
-    enabled = OSDisableInterrupts();
-    newNonInter = rm->tvInfo & 3;
-    if (HorVer.nonInter != newNonInter) {
-        HorVer.nonInter = newNonInter;
-        lbl_8055DB60 = 1;
-    }
-    tvInBootrom = *(s32*)0x800000CC;
-    tvInGame = (u32)rm->tvInfo >> 2;
-    if (tvInGame == 4 && lbl_8055DB90 == 0) {
-        lbl_8055DB90 = 1;
-        OSReport(msgBase + 0x2ec);
-        OSReport(msgBase + 0x318);
-        OSReport(msgBase + 0x344);
-        OSReport(msgBase + 0x370);
-        OSReport(msgBase + 0x39c);
-        OSReport(msgBase + 0x3c8);
-        OSReport(msgBase + 0x2ec);
-    }
-    switch (tvInBootrom) {
+  u32 var_r10 = shdwRegs[54];
+  VITiming *tm;
+  u32 reg;
+  volatile unsigned char enabled;
+  u32 newNonInter;
+  s32 tvInBootrom;
+  u16 dispSizeY;
+  struct MsgPtr
+  {
+    char *p;
+  } mb;
+  mb.p = lbl_803116F0;
+  enabled = OSDisableInterrupts();
+  tvInBootrom = rm->tvInfo & 3;
+  if (HorVer.nonInter != tvInBootrom)
+  {
+    HorVer.nonInter = tvInBootrom;
+    lbl_8055DB60 = 1;
+  }
+  tvInBootrom = *((s32 *) 0x800000CC);
+  newNonInter = ((u32) rm->tvInfo) >> 2;
+  if ((newNonInter == 4) && (lbl_8055DB90 == 0))
+  {
+    lbl_8055DB90 = 1;
+    OSReport(mb.p + 0x2ec);
+    OSReport(mb.p + 0x318);
+    OSReport(mb.p + 0x344);
+    OSReport(mb.p + 0x370);
+    OSReport(mb.p + 0x39c);
+    OSReport(mb.p + 0x3c8);
+    OSReport(mb.p + 0x2ec);
+  }
+  switch (tvInBootrom)
+  {
     case 0:
+
     case 2:
+
     case 6:
+
     case 7:
-        if (tvInGame != 0 && tvInGame != 2 && tvInGame != 6 && tvInGame != 7) {
-            goto panic;
-        }
-        break;
-    case 1:
-    case 5:
-        if (tvInGame != 1 && tvInGame != 5) {
-            goto panic;
-        }
-        break;
-    default:
-    panic:
-        OSPanic(lbl_80558FAC, 0x9A1, msgBase + 0x3f4, tvInBootrom, tvInGame);
-        break;
-    }
-    if (tvInGame == 0 || tvInGame == 2) {
-        HorVer.tv = tvInBootrom;
-    } else {
-        HorVer.tv = tvInGame;
-    }
-    HorVer.DispPosX = rm->viXOrigin;
-    HorVer.DispPosY = (HorVer.nonInter == 1) ? (u16)(rm->viYOrigin * 2) : rm->viYOrigin;
-    HorVer.DispSizeX = rm->viWidth;
-    HorVer.FBSizeX = rm->fbWidth;
-    HorVer.FBSizeY = rm->xfbHeight;
-    HorVer.FBMode = rm->xfbMode;
-    HorVer.PanSizeX = rm->fbWidth;
-    HorVer.PanSizeY = rm->xfbHeight;
-    HorVer.PanPosX = 0;
-    HorVer.PanPosY = 0;
-    dispSizeY = HorVer.PanSizeY;
-    if (HorVer.nonInter == 2 || HorVer.nonInter == 3) {
-    } else if (HorVer.FBMode == VI_XFBMODE_SF) {
-        dispSizeY = (u16)(HorVer.PanSizeY * 2);
-    }
-    HorVer.DispSizeY = dispSizeY;
-    HorVer.threeD = (HorVer.nonInter == 3);
-    tm = (VITiming*)fn_80059234(HorVer.tv * 4 + HorVer.nonInter);
-    HorVer.timing = tm;
-    AdjustPosition(tm->acv);
-    setInterruptRegs(tm);
+      if ((((newNonInter != 0) && (newNonInter != 2)) && (newNonInter != 6)) && (newNonInter != 7))
     {
-        u32 var_r5_2 = shdwRegs[1];
-        u32 var_r10 = shdwRegs[54];
-        u32 var_r9;
-        if (HorVer.nonInter == 2 || HorVer.nonInter == 3) {
-            var_r5_2 = (var_r5_2 & ~4) | 4;
-            var_r10 = (var_r10 & ~1) | 1;
-        } else {
-            var_r10 = var_r10 & ~1;
-            var_r5_2 = (var_r5_2 & ~4) | ((HorVer.nonInter << 2) & 4);
-        }
-        var_r9 = ((var_r5_2 & ~8) | (HorVer.threeD * 8)) & ~0x300;
-        if (HorVer.tv == 1 || HorVer.tv == 2 || HorVer.tv == 3) {
-            var_r9 |= HorVer.tv << 8;
-        }
-        MARK_CHANGED(1);
-        shdwRegs[1] = var_r9;
-        MARK_CHANGED(54);
-        shdwRegs[54] = var_r10;
+      goto panic;
     }
-    setScalingRegs(HorVer.PanSizeX, HorVer.DispSizeX, HorVer.threeD);
-    setHorizontalRegs(tm, HorVer.AdjustedDispPosX, HorVer.DispSizeX);
-    setBBIntervalRegs(tm);
-    setPicConfig(HorVer.FBSizeX, HorVer.FBMode, HorVer.PanPosX, HorVer.PanSizeX, &HorVer.wordPerLine, &HorVer.std, &HorVer.wpl, &HorVer.xof);
-    if (FBSet != 0) {
-        fn_80059AD8(&HorVer, &HorVer.tfbb, &HorVer.bfbb, &HorVer.rtfbb, &HorVer.rbfbb);
+      break;
+
+    case 1:
+
+    case 5:
+      if ((newNonInter != 1) && (newNonInter != 5))
+    {
+      goto panic;
     }
-    fn_80059D90(HorVer.AdjustedDispPosY, HorVer.AdjustedDispSizeY, tm->equ, tm->acv, tm->prbOdd, tm->prbEven, tm->psbOdd, tm->psbEven, HorVer.black);
-    OSRestoreInterrupts(enabled);
+      break;
+
+    default:
+      panic:
+    OSPanic(lbl_80558FAC, 0x9A1, mb.p + 0x3f4, tvInBootrom, newNonInter);
+
+      break;
+
+  }
+
+  if ((newNonInter == 0) || (newNonInter == 2))
+  {
+    HorVer.tv = tvInBootrom;
+  }
+  else
+  {
+    HorVer.tv = newNonInter;
+  }
+  HorVer.DispPosX = rm->viXOrigin;
+  HorVer.DispPosY = (HorVer.nonInter == 1) ? ((u16) (rm->viYOrigin * 2)) : (rm->viYOrigin);
+  HorVer.DispSizeX = rm->viWidth;
+  HorVer.FBSizeX = rm->fbWidth;
+  HorVer.FBSizeY = rm->xfbHeight;
+  HorVer.FBMode = rm->xfbMode;
+  HorVer.PanSizeX = rm->fbWidth;
+  HorVer.PanSizeY = rm->xfbHeight;
+  HorVer.PanPosX = 0;
+  HorVer.PanPosY = 0;
+  dispSizeY = HorVer.PanSizeY;
+  if (HorVer.nonInter == 2)
+  {
+    dispSizeY = HorVer.PanSizeY;
+  }
+  else
+    if (HorVer.nonInter == 3)
+  {
+    dispSizeY = HorVer.PanSizeY;
+  }
+  else
+    if (HorVer.FBMode == VI_XFBMODE_SF)
+  {
+    dispSizeY = (u16) (HorVer.PanSizeY * 2);
+  }
+  HorVer.DispSizeY = dispSizeY;
+  HorVer.threeD = HorVer.nonInter == 3;
+  tm = (VITiming *) fn_80059234((HorVer.tv * 4) + HorVer.nonInter);
+  HorVer.timing = tm;
+  AdjustPosition(tm->acv);
+  setInterruptRegs(tm);
+  {
+    u32 var_r5_2 = shdwRegs[1];
+    u32 var_r9;
+    if ((HorVer.nonInter == 2) || (HorVer.nonInter == 3))
+    {
+      var_r5_2 = (var_r5_2 & (~4)) | 4;
+      var_r10 = (var_r10 & (~1)) | 1;
+    }
+    else
+    {
+      var_r10 = var_r10 & (~1);
+      var_r5_2 = (var_r5_2 & (~4)) | ((HorVer.nonInter << 2) & 4);
+    }
+    var_r9 = ((var_r5_2 & (~8)) | (HorVer.threeD * 8)) & (~0x300);
+    if (((HorVer.tv == 1) || (HorVer.tv == 2)) || (HorVer.tv == 3))
+    {
+      var_r9 |= HorVer.tv << 8;
+    }
+    MARK_CHANGED(1);
+    shdwRegs[1] = var_r9;
+    shdwRegs[54] = var_r10;
+    MARK_CHANGED(54);
+  }
+  setScalingRegs(HorVer.PanSizeX, HorVer.DispSizeX, HorVer.threeD);
+  setHorizontalRegs(tm, HorVer.AdjustedDispPosX, HorVer.DispSizeX);
+  setBBIntervalRegs(tm);
+  setPicConfig(HorVer.FBSizeX, HorVer.FBMode, HorVer.PanPosX, HorVer.PanSizeX, &HorVer.wordPerLine, &HorVer.std, &HorVer.wpl, &HorVer.xof);
+  if (FBSet != 0)
+  {
+    fn_80059AD8(&HorVer, &HorVer.tfbb, &HorVer.bfbb, &HorVer.rtfbb, &HorVer.rbfbb);
+  }
+  fn_80059D90(HorVer.AdjustedDispPosY, HorVer.AdjustedDispSizeY, tm->equ, tm->acv, tm->prbOdd, tm->prbEven, tm->psbOdd, tm->psbEven, HorVer.black);
+  OSRestoreInterrupts(enabled);
 }
 
 /* Points the display at a sub-rectangle of the frame buffer (the pan-and-scan
@@ -1298,19 +1372,16 @@ void VIFlush(void)
 {
     BOOL interrupts;
     s32 regIndex;
-    u64 mask;
-    u32 tmp;
-
+    u32 mode;
     interrupts = OSDisableInterrupts();
-    tmp = lbl_8055DB60 | lbl_8055DB70;
-    lbl_8055DB70 = tmp;
-    lbl_8055DB60 = 0;
+    mode = lbl_8055DB60;
+    *(volatile u32 *)&lbl_8055DB70 |= mode;
+    *(volatile u32 *)&lbl_8055DB60 = 0;
     shdwChanged |= changed;
     while (changed != 0) {
         regIndex = cntlzd(changed);
         regs[regIndex] = shdwRegs[regIndex];
-        mask = fn_8002FD30(0, 1, 0x3F - regIndex, (void*)(regIndex * 2));
-        changed &= ~mask;
+        changed &= ~((u64)1 << (63 - regIndex));
     }
     lbl_8055DBCC = 1;
     lbl_8055DBC8 = 1;
@@ -1450,7 +1521,7 @@ VITVFormat VIGetTvFormat(void)
  * bit 0 (VI_VISEL_COMPONENT) is set when a component cable is connected.  The
  * register is sampled with interrupts disabled; the low two bits are latched
  * first, then bit 0 is extracted.  Used to pick the YUV output source. */
-u32 fn_8005AD9C(void)
+u32 getComponentCableStatus(void)
 {
     BOOL intEnabled;
     u32 viStatus;
@@ -1804,936 +1875,61 @@ void __VISetClosedCaption(void)
 }
 
 void __VISetMacrovision(void) {
-    register u8 *base asm("r3") = (u8*)lbl_80311B50;
-    volatile u8 payload0[0x1B];
-    volatile u8 payload1[0x1B];
-    volatile u8 payload2[0x1B];
-    volatile u8 payload3[0x1B];
-    volatile u8 payload4[0x1B];
-    volatile u8 payload5[0x1B];
-    volatile u8 payload6[0x1B];
-    volatile u8 payload7[0x1B];
-    volatile u8 payload8[0x1B];
-    volatile u8 payload9[0x1B];
-    volatile u8 payload10[0x1B];
-    volatile u8 payload11[0x1B];
+    u8 *base = (u8*)lbl_80311B50;
+    volatile u8 payload0[0x1B], payload1[0x1B], payload2[0x1B], payload3[0x1B];
+    volatile u8 payload4[0x1B], payload5[0x1B], payload6[0x1B], payload7[0x1B];
+    volatile u8 payload8[0x1B], payload9[0x1B], payload10[0x1B], payload11[0x1B];
     volatile u8 payload12[0x1B];
+#define COPY(PAY, SRC) { \
+    register volatile u8 *src = (SRC); \
+    u32 t7, t6, t5, t4, t3, t2, t1, t0; \
+    u8 t8, t9; \
+    t0 = src[0]; t1 = src[1]; t2 = src[2]; t3 = src[3]; \
+    t4 = src[4]; t5 = src[5]; t6 = src[6]; t7 = src[7]; \
+    PAY[1] = t0; t0 = src[8]; PAY[2] = t1; t1 = src[9]; \
+    PAY[3] = t2; t2 = src[10]; PAY[4] = t3; t3 = src[11]; \
+    PAY[5] = t4; t4 = src[12]; PAY[6] = t5; t5 = src[13]; \
+    PAY[7] = t6; t6 = src[14]; PAY[8] = t7; t7 = src[15]; \
+    PAY[9] = t0; t0 = src[16]; PAY[10] = t1; t1 = src[17]; \
+    PAY[11] = t2; t2 = src[18]; PAY[12] = t3; t3 = src[19]; \
+    PAY[13] = t4; t4 = src[20]; PAY[14] = t5; t5 = src[21]; \
+    PAY[15] = t6; t6 = src[22]; PAY[16] = t7; t7 = src[23]; \
+    t8 = src[24]; t9 = src[25]; \
+    PAY[0] = 0x40; \
+    PAY[17] = t0; PAY[18] = t1; PAY[19] = t2; PAY[20] = t3; \
+    PAY[21] = t4; PAY[22] = t5; PAY[23] = t6; PAY[24] = t7; \
+    PAY[25] = t8; PAY[26] = t9; \
+    __VISendI2CData(0xE0, (u8*)PAY, 0x1B); \
+    WaitMicroTime(2); \
+    return; \
+}
     switch ((s32)lbl_8055DBEC) {
     case 2:
         switch ((s32)lbl_80558FCC) {
-        case 0: {
-            register volatile u8 *src asm("r30") = (volatile u8 *)(base + 0x420);
-            register u32 header asm("r31") = 0x40;
-            u32 t0;
-            u32 t1;
-            u32 t2;
-            u32 t3;
-            u32 t4;
-            u32 t5;
-            u32 t6;
-            u32 t7;
-            u8 t8;
-            u8 t9;
-            t0 = src[0];
-            t1 = src[1];
-            t2 = src[2];
-            t3 = src[3];
-            t4 = src[4];
-            t5 = src[5];
-            t6 = src[6];
-            t7 = src[7];
-            payload0[1] = t0;
-            t0 = src[8];
-            payload0[2] = t1;
-            t1 = src[9];
-            payload0[3] = t2;
-            t2 = src[10];
-            payload0[4] = t3;
-            t3 = src[11];
-            payload0[5] = t4;
-            t4 = src[12];
-            payload0[6] = t5;
-            t5 = src[13];
-            payload0[7] = t6;
-            t6 = src[14];
-            payload0[8] = t7;
-            t7 = src[15];
-            payload0[9] = t0;
-            t0 = src[16];
-            payload0[10] = t1;
-            t1 = src[17];
-            payload0[11] = t2;
-            t2 = src[18];
-            payload0[12] = t3;
-            t3 = src[19];
-            payload0[13] = t4;
-            t4 = src[20];
-            payload0[14] = t5;
-            t5 = src[21];
-            payload0[15] = t6;
-            t6 = src[22];
-            payload0[16] = t7;
-            t7 = src[23];
-            t8 = src[24];
-            t9 = src[25];
-            payload0[0] = header;
-            payload0[17] = t0;
-            payload0[18] = t1;
-            payload0[19] = t2;
-            payload0[20] = t3;
-            payload0[21] = t4;
-            payload0[22] = t5;
-            payload0[23] = t6;
-            payload0[24] = t7;
-            payload0[25] = t8;
-            payload0[26] = t9;
-            __VISendI2CData(0xE0, (u8*)payload0, 0x1B);
-            WaitMicroTime(2);
-            return;
-        }
-        case 1: {
-            volatile u8 *src = (volatile u8 *)(base + 0x474);
-            u32 t7;
-            u32 t6;
-            u32 t5;
-            u32 t4;
-            u32 t3;
-            u32 t2;
-            u32 t1;
-            u32 t0;
-            u8 t8;
-            u8 t9;
-            t0 = src[0];
-            t1 = src[1];
-            t2 = src[2];
-            t3 = src[3];
-            t4 = src[4];
-            t5 = src[5];
-            t6 = src[6];
-            t7 = src[7];
-            payload1[1] = t0;
-            t0 = src[8];
-            payload1[2] = t1;
-            t1 = src[9];
-            payload1[3] = t2;
-            t2 = src[10];
-            payload1[4] = t3;
-            t3 = src[11];
-            payload1[5] = t4;
-            t4 = src[12];
-            payload1[6] = t5;
-            t5 = src[13];
-            payload1[7] = t6;
-            t6 = src[14];
-            payload1[8] = t7;
-            t7 = src[15];
-            payload1[9] = t0;
-            t0 = src[16];
-            payload1[10] = t1;
-            t1 = src[17];
-            payload1[11] = t2;
-            t2 = src[18];
-            payload1[12] = t3;
-            t3 = src[19];
-            payload1[13] = t4;
-            t4 = src[20];
-            payload1[14] = t5;
-            t5 = src[21];
-            payload1[15] = t6;
-            t6 = src[22];
-            payload1[16] = t7;
-            t7 = src[23];
-            t8 = src[24];
-            t9 = src[25];
-            payload1[0] = 0x40;
-            payload1[17] = t0;
-            payload1[18] = t1;
-            payload1[19] = t2;
-            payload1[20] = t3;
-            payload1[21] = t4;
-            payload1[22] = t5;
-            payload1[23] = t6;
-            payload1[24] = t7;
-            payload1[25] = t8;
-            payload1[26] = t9;
-            __VISendI2CData(0xE0, (u8*)payload1, 0x1B);
-            WaitMicroTime(2);
-            return;
-        }
-        case 2: {
-            volatile u8 *src = (volatile u8 *)(base + 0x51C);
-            u32 t7;
-            u32 t6;
-            u32 t5;
-            u32 t4;
-            u32 t3;
-            u32 t2;
-            u32 t1;
-            u32 t0;
-            u8 t8;
-            u8 t9;
-            t0 = src[0];
-            t1 = src[1];
-            t2 = src[2];
-            t3 = src[3];
-            t4 = src[4];
-            t5 = src[5];
-            t6 = src[6];
-            t7 = src[7];
-            payload2[1] = t0;
-            t0 = src[8];
-            payload2[2] = t1;
-            t1 = src[9];
-            payload2[3] = t2;
-            t2 = src[10];
-            payload2[4] = t3;
-            t3 = src[11];
-            payload2[5] = t4;
-            t4 = src[12];
-            payload2[6] = t5;
-            t5 = src[13];
-            payload2[7] = t6;
-            t6 = src[14];
-            payload2[8] = t7;
-            t7 = src[15];
-            payload2[9] = t0;
-            t0 = src[16];
-            payload2[10] = t1;
-            t1 = src[17];
-            payload2[11] = t2;
-            t2 = src[18];
-            payload2[12] = t3;
-            t3 = src[19];
-            payload2[13] = t4;
-            t4 = src[20];
-            payload2[14] = t5;
-            t5 = src[21];
-            payload2[15] = t6;
-            t6 = src[22];
-            payload2[16] = t7;
-            t7 = src[23];
-            t8 = src[24];
-            t9 = src[25];
-            payload2[0] = 0x40;
-            payload2[17] = t0;
-            payload2[18] = t1;
-            payload2[19] = t2;
-            payload2[20] = t3;
-            payload2[21] = t4;
-            payload2[22] = t5;
-            payload2[23] = t6;
-            payload2[24] = t7;
-            payload2[25] = t8;
-            payload2[26] = t9;
-            __VISendI2CData(0xE0, (u8*)payload2, 0x1B);
-            WaitMicroTime(2);
-            return;
-        }
-        case 5: {
-            volatile u8 *src = (volatile u8 *)(base + 0x4C8);
-            u32 t7;
-            u32 t6;
-            u32 t5;
-            u32 t4;
-            u32 t3;
-            u32 t2;
-            u32 t1;
-            u32 t0;
-            u8 t8;
-            u8 t9;
-            t0 = src[0];
-            t1 = src[1];
-            t2 = src[2];
-            t3 = src[3];
-            t4 = src[4];
-            t5 = src[5];
-            t6 = src[6];
-            t7 = src[7];
-            payload3[1] = t0;
-            t0 = src[8];
-            payload3[2] = t1;
-            t1 = src[9];
-            payload3[3] = t2;
-            t2 = src[10];
-            payload3[4] = t3;
-            t3 = src[11];
-            payload3[5] = t4;
-            t4 = src[12];
-            payload3[6] = t5;
-            t5 = src[13];
-            payload3[7] = t6;
-            t6 = src[14];
-            payload3[8] = t7;
-            t7 = src[15];
-            payload3[9] = t0;
-            t0 = src[16];
-            payload3[10] = t1;
-            t1 = src[17];
-            payload3[11] = t2;
-            t2 = src[18];
-            payload3[12] = t3;
-            t3 = src[19];
-            payload3[13] = t4;
-            t4 = src[20];
-            payload3[14] = t5;
-            t5 = src[21];
-            payload3[15] = t6;
-            t6 = src[22];
-            payload3[16] = t7;
-            t7 = src[23];
-            t8 = src[24];
-            t9 = src[25];
-            payload3[0] = 0x40;
-            payload3[17] = t0;
-            payload3[18] = t1;
-            payload3[19] = t2;
-            payload3[20] = t3;
-            payload3[21] = t4;
-            payload3[22] = t5;
-            payload3[23] = t6;
-            payload3[24] = t7;
-            payload3[25] = t8;
-            payload3[26] = t9;
-            __VISendI2CData(0xE0, (u8*)payload3, 0x1B);
-            WaitMicroTime(2);
-            return;
-        }
-        default:
-            return;
+        case 0: COPY(payload0, (volatile u8 *)(base + 0x420));
+        case 1: COPY(payload1, (volatile u8 *)(base + 0x474));
+        case 2: COPY(payload2, (volatile u8 *)(base + 0x51C));
+        case 5: COPY(payload3, (volatile u8 *)(base + 0x4C8));
+        default: return;
         }
     case 3:
         switch ((s32)lbl_80558FCC) {
-        case 0: {
-            volatile u8 *src = (volatile u8 *)(base + 0x3CC);
-            u32 t7;
-            u32 t6;
-            u32 t5;
-            u32 t4;
-            u32 t3;
-            u32 t2;
-            u32 t1;
-            u32 t0;
-            u8 t8;
-            u8 t9;
-            t0 = src[0];
-            t1 = src[1];
-            t2 = src[2];
-            t3 = src[3];
-            t4 = src[4];
-            t5 = src[5];
-            t6 = src[6];
-            t7 = src[7];
-            payload4[1] = t0;
-            t0 = src[8];
-            payload4[2] = t1;
-            t1 = src[9];
-            payload4[3] = t2;
-            t2 = src[10];
-            payload4[4] = t3;
-            t3 = src[11];
-            payload4[5] = t4;
-            t4 = src[12];
-            payload4[6] = t5;
-            t5 = src[13];
-            payload4[7] = t6;
-            t6 = src[14];
-            payload4[8] = t7;
-            t7 = src[15];
-            payload4[9] = t0;
-            t0 = src[16];
-            payload4[10] = t1;
-            t1 = src[17];
-            payload4[11] = t2;
-            t2 = src[18];
-            payload4[12] = t3;
-            t3 = src[19];
-            payload4[13] = t4;
-            t4 = src[20];
-            payload4[14] = t5;
-            t5 = src[21];
-            payload4[15] = t6;
-            t6 = src[22];
-            payload4[16] = t7;
-            t7 = src[23];
-            t8 = src[24];
-            t9 = src[25];
-            payload4[0] = 0x40;
-            payload4[17] = t0;
-            payload4[18] = t1;
-            payload4[19] = t2;
-            payload4[20] = t3;
-            payload4[21] = t4;
-            payload4[22] = t5;
-            payload4[23] = t6;
-            payload4[24] = t7;
-            payload4[25] = t8;
-            payload4[26] = t9;
-            __VISendI2CData(0xE0, (u8*)payload4, 0x1B);
-            WaitMicroTime(2);
-            return;
-        }
-        case 1: {
-            volatile u8 *src = (volatile u8 *)(base + 0x474);
-            u32 t7;
-            u32 t6;
-            u32 t5;
-            u32 t4;
-            u32 t3;
-            u32 t2;
-            u32 t1;
-            u32 t0;
-            u8 t8;
-            u8 t9;
-            t0 = src[0];
-            t1 = src[1];
-            t2 = src[2];
-            t3 = src[3];
-            t4 = src[4];
-            t5 = src[5];
-            t6 = src[6];
-            t7 = src[7];
-            payload5[1] = t0;
-            t0 = src[8];
-            payload5[2] = t1;
-            t1 = src[9];
-            payload5[3] = t2;
-            t2 = src[10];
-            payload5[4] = t3;
-            t3 = src[11];
-            payload5[5] = t4;
-            t4 = src[12];
-            payload5[6] = t5;
-            t5 = src[13];
-            payload5[7] = t6;
-            t6 = src[14];
-            payload5[8] = t7;
-            t7 = src[15];
-            payload5[9] = t0;
-            t0 = src[16];
-            payload5[10] = t1;
-            t1 = src[17];
-            payload5[11] = t2;
-            t2 = src[18];
-            payload5[12] = t3;
-            t3 = src[19];
-            payload5[13] = t4;
-            t4 = src[20];
-            payload5[14] = t5;
-            t5 = src[21];
-            payload5[15] = t6;
-            t6 = src[22];
-            payload5[16] = t7;
-            t7 = src[23];
-            t8 = src[24];
-            t9 = src[25];
-            payload5[0] = 0x40;
-            payload5[17] = t0;
-            payload5[18] = t1;
-            payload5[19] = t2;
-            payload5[20] = t3;
-            payload5[21] = t4;
-            payload5[22] = t5;
-            payload5[23] = t6;
-            payload5[24] = t7;
-            payload5[25] = t8;
-            payload5[26] = t9;
-            __VISendI2CData(0xE0, (u8*)payload5, 0x1B);
-            WaitMicroTime(2);
-            return;
-        }
-        case 2: {
-            volatile u8 *src = (volatile u8 *)(base + 0x51C);
-            u32 t7;
-            u32 t6;
-            u32 t5;
-            u32 t4;
-            u32 t3;
-            u32 t2;
-            u32 t1;
-            u32 t0;
-            u8 t8;
-            u8 t9;
-            t0 = src[0];
-            t1 = src[1];
-            t2 = src[2];
-            t3 = src[3];
-            t4 = src[4];
-            t5 = src[5];
-            t6 = src[6];
-            t7 = src[7];
-            payload6[1] = t0;
-            t0 = src[8];
-            payload6[2] = t1;
-            t1 = src[9];
-            payload6[3] = t2;
-            t2 = src[10];
-            payload6[4] = t3;
-            t3 = src[11];
-            payload6[5] = t4;
-            t4 = src[12];
-            payload6[6] = t5;
-            t5 = src[13];
-            payload6[7] = t6;
-            t6 = src[14];
-            payload6[8] = t7;
-            t7 = src[15];
-            payload6[9] = t0;
-            t0 = src[16];
-            payload6[10] = t1;
-            t1 = src[17];
-            payload6[11] = t2;
-            t2 = src[18];
-            payload6[12] = t3;
-            t3 = src[19];
-            payload6[13] = t4;
-            t4 = src[20];
-            payload6[14] = t5;
-            t5 = src[21];
-            payload6[15] = t6;
-            t6 = src[22];
-            payload6[16] = t7;
-            t7 = src[23];
-            t8 = src[24];
-            t9 = src[25];
-            payload6[0] = 0x40;
-            payload6[17] = t0;
-            payload6[18] = t1;
-            payload6[19] = t2;
-            payload6[20] = t3;
-            payload6[21] = t4;
-            payload6[22] = t5;
-            payload6[23] = t6;
-            payload6[24] = t7;
-            payload6[25] = t8;
-            payload6[26] = t9;
-            __VISendI2CData(0xE0, (u8*)payload6, 0x1B);
-            WaitMicroTime(2);
-            return;
-        }
-        case 5: {
-            volatile u8 *src = (volatile u8 *)(base + 0x4C8);
-            u32 t7;
-            u32 t6;
-            u32 t5;
-            u32 t4;
-            u32 t3;
-            u32 t2;
-            u32 t1;
-            u32 t0;
-            u8 t8;
-            u8 t9;
-            t0 = src[0];
-            t1 = src[1];
-            t2 = src[2];
-            t3 = src[3];
-            t4 = src[4];
-            t5 = src[5];
-            t6 = src[6];
-            t7 = src[7];
-            payload7[1] = t0;
-            t0 = src[8];
-            payload7[2] = t1;
-            t1 = src[9];
-            payload7[3] = t2;
-            t2 = src[10];
-            payload7[4] = t3;
-            t3 = src[11];
-            payload7[5] = t4;
-            t4 = src[12];
-            payload7[6] = t5;
-            t5 = src[13];
-            payload7[7] = t6;
-            t6 = src[14];
-            payload7[8] = t7;
-            t7 = src[15];
-            payload7[9] = t0;
-            t0 = src[16];
-            payload7[10] = t1;
-            t1 = src[17];
-            payload7[11] = t2;
-            t2 = src[18];
-            payload7[12] = t3;
-            t3 = src[19];
-            payload7[13] = t4;
-            t4 = src[20];
-            payload7[14] = t5;
-            t5 = src[21];
-            payload7[15] = t6;
-            t6 = src[22];
-            payload7[16] = t7;
-            t7 = src[23];
-            t8 = src[24];
-            t9 = src[25];
-            payload7[0] = 0x40;
-            payload7[17] = t0;
-            payload7[18] = t1;
-            payload7[19] = t2;
-            payload7[20] = t3;
-            payload7[21] = t4;
-            payload7[22] = t5;
-            payload7[23] = t6;
-            payload7[24] = t7;
-            payload7[25] = t8;
-            payload7[26] = t9;
-            __VISendI2CData(0xE0, (u8*)payload7, 0x1B);
-            WaitMicroTime(2);
-            return;
-        }
-        default:
-            return;
+        case 0: COPY(payload4, (volatile u8 *)(base + 0x3CC));
+        case 1: COPY(payload5, (volatile u8 *)(base + 0x490));
+        case 2: COPY(payload6, (volatile u8 *)(base + 0x538));
+        case 5: COPY(payload7, (volatile u8 *)(base + 0x4C8));
+        default: return;
         }
     case 4:
         switch ((s32)lbl_80558FCC) {
-        case 0: {
-            volatile u8 *src = (volatile u8 *)(base + 0x420);
-            u32 t7;
-            u32 t6;
-            u32 t5;
-            u32 t4;
-            u32 t3;
-            u32 t2;
-            u32 t1;
-            u32 t0;
-            u8 t8;
-            u8 t9;
-            t0 = src[0];
-            t1 = src[1];
-            t2 = src[2];
-            t3 = src[3];
-            t4 = src[4];
-            t5 = src[5];
-            t6 = src[6];
-            t7 = src[7];
-            payload8[1] = t0;
-            t0 = src[8];
-            payload8[2] = t1;
-            t1 = src[9];
-            payload8[3] = t2;
-            t2 = src[10];
-            payload8[4] = t3;
-            t3 = src[11];
-            payload8[5] = t4;
-            t4 = src[12];
-            payload8[6] = t5;
-            t5 = src[13];
-            payload8[7] = t6;
-            t6 = src[14];
-            payload8[8] = t7;
-            t7 = src[15];
-            payload8[9] = t0;
-            t0 = src[16];
-            payload8[10] = t1;
-            t1 = src[17];
-            payload8[11] = t2;
-            t2 = src[18];
-            payload8[12] = t3;
-            t3 = src[19];
-            payload8[13] = t4;
-            t4 = src[20];
-            payload8[14] = t5;
-            t5 = src[21];
-            payload8[15] = t6;
-            t6 = src[22];
-            payload8[16] = t7;
-            t7 = src[23];
-            t8 = src[24];
-            t9 = src[25];
-            payload8[0] = 0x40;
-            payload8[17] = t0;
-            payload8[18] = t1;
-            payload8[19] = t2;
-            payload8[20] = t3;
-            payload8[21] = t4;
-            payload8[22] = t5;
-            payload8[23] = t6;
-            payload8[24] = t7;
-            payload8[25] = t8;
-            payload8[26] = t9;
-            __VISendI2CData(0xE0, (u8*)payload8, 0x1B);
-            WaitMicroTime(2);
-            return;
+        case 0: COPY(payload8, (volatile u8 *)(base + 0x420));
+        case 1: COPY(payload9, (volatile u8 *)(base + 0x4AC));
+        case 2: COPY(payload10, (volatile u8 *)(base + 0x554));
+        case 5: COPY(payload11, (volatile u8 *)(base + 0x500));
+        default: return;
         }
-        case 1: {
-            volatile u8 *src = (volatile u8 *)(base + 0x4AC);
-            u32 t7;
-            u32 t6;
-            u32 t5;
-            u32 t4;
-            u32 t3;
-            u32 t2;
-            u32 t1;
-            u32 t0;
-            u8 t8;
-            u8 t9;
-            t0 = src[0];
-            t1 = src[1];
-            t2 = src[2];
-            t3 = src[3];
-            t4 = src[4];
-            t5 = src[5];
-            t6 = src[6];
-            t7 = src[7];
-            payload9[1] = t0;
-            t0 = src[8];
-            payload9[2] = t1;
-            t1 = src[9];
-            payload9[3] = t2;
-            t2 = src[10];
-            payload9[4] = t3;
-            t3 = src[11];
-            payload9[5] = t4;
-            t4 = src[12];
-            payload9[6] = t5;
-            t5 = src[13];
-            payload9[7] = t6;
-            t6 = src[14];
-            payload9[8] = t7;
-            t7 = src[15];
-            payload9[9] = t0;
-            t0 = src[16];
-            payload9[10] = t1;
-            t1 = src[17];
-            payload9[11] = t2;
-            t2 = src[18];
-            payload9[12] = t3;
-            t3 = src[19];
-            payload9[13] = t4;
-            t4 = src[20];
-            payload9[14] = t5;
-            t5 = src[21];
-            payload9[15] = t6;
-            t6 = src[22];
-            payload9[16] = t7;
-            t7 = src[23];
-            t8 = src[24];
-            t9 = src[25];
-            payload9[0] = 0x40;
-            payload9[17] = t0;
-            payload9[18] = t1;
-            payload9[19] = t2;
-            payload9[20] = t3;
-            payload9[21] = t4;
-            payload9[22] = t5;
-            payload9[23] = t6;
-            payload9[24] = t7;
-            payload9[25] = t8;
-            payload9[26] = t9;
-            __VISendI2CData(0xE0, (u8*)payload9, 0x1B);
-            WaitMicroTime(2);
-            return;
-        }
-        case 2: {
-            volatile u8 *src = (volatile u8 *)(base + 0x554);
-            u32 t7;
-            u32 t6;
-            u32 t5;
-            u32 t4;
-            u32 t3;
-            u32 t2;
-            u32 t1;
-            u32 t0;
-            u8 t8;
-            u8 t9;
-            t0 = src[0];
-            t1 = src[1];
-            t2 = src[2];
-            t3 = src[3];
-            t4 = src[4];
-            t5 = src[5];
-            t6 = src[6];
-            t7 = src[7];
-            payload10[1] = t0;
-            t0 = src[8];
-            payload10[2] = t1;
-            t1 = src[9];
-            payload10[3] = t2;
-            t2 = src[10];
-            payload10[4] = t3;
-            t3 = src[11];
-            payload10[5] = t4;
-            t4 = src[12];
-            payload10[6] = t5;
-            t5 = src[13];
-            payload10[7] = t6;
-            t6 = src[14];
-            payload10[8] = t7;
-            t7 = src[15];
-            payload10[9] = t0;
-            t0 = src[16];
-            payload10[10] = t1;
-            t1 = src[17];
-            payload10[11] = t2;
-            t2 = src[18];
-            payload10[12] = t3;
-            t3 = src[19];
-            payload10[13] = t4;
-            t4 = src[20];
-            payload10[14] = t5;
-            t5 = src[21];
-            payload10[15] = t6;
-            t6 = src[22];
-            payload10[16] = t7;
-            t7 = src[23];
-            t8 = src[24];
-            t9 = src[25];
-            payload10[0] = 0x40;
-            payload10[17] = t0;
-            payload10[18] = t1;
-            payload10[19] = t2;
-            payload10[20] = t3;
-            payload10[21] = t4;
-            payload10[22] = t5;
-            payload10[23] = t6;
-            payload10[24] = t7;
-            payload10[25] = t8;
-            payload10[26] = t9;
-            __VISendI2CData(0xE0, (u8*)payload10, 0x1B);
-            WaitMicroTime(2);
-            return;
-        }
-        case 5: {
-            volatile u8 *src = (volatile u8 *)(base + 0x500);
-            u32 t7;
-            u32 t6;
-            u32 t5;
-            u32 t4;
-            u32 t3;
-            u32 t2;
-            u32 t1;
-            u32 t0;
-            u8 t8;
-            u8 t9;
-            t0 = src[0];
-            t1 = src[1];
-            t2 = src[2];
-            t3 = src[3];
-            t4 = src[4];
-            t5 = src[5];
-            t6 = src[6];
-            t7 = src[7];
-            payload11[1] = t0;
-            t0 = src[8];
-            payload11[2] = t1;
-            t1 = src[9];
-            payload11[3] = t2;
-            t2 = src[10];
-            payload11[4] = t3;
-            t3 = src[11];
-            payload11[5] = t4;
-            t4 = src[12];
-            payload11[6] = t5;
-            t5 = src[13];
-            payload11[7] = t6;
-            t6 = src[14];
-            payload11[8] = t7;
-            t7 = src[15];
-            payload11[9] = t0;
-            t0 = src[16];
-            payload11[10] = t1;
-            t1 = src[17];
-            payload11[11] = t2;
-            t2 = src[18];
-            payload11[12] = t3;
-            t3 = src[19];
-            payload11[13] = t4;
-            t4 = src[20];
-            payload11[14] = t5;
-            t5 = src[21];
-            payload11[15] = t6;
-            t6 = src[22];
-            payload11[16] = t7;
-            t7 = src[23];
-            t8 = src[24];
-            t9 = src[25];
-            payload11[0] = 0x40;
-            payload11[17] = t0;
-            payload11[18] = t1;
-            payload11[19] = t2;
-            payload11[20] = t3;
-            payload11[21] = t4;
-            payload11[22] = t5;
-            payload11[23] = t6;
-            payload11[24] = t7;
-            payload11[25] = t8;
-            payload11[26] = t9;
-            __VISendI2CData(0xE0, (u8*)payload11, 0x1B);
-            WaitMicroTime(2);
-            return;
-        }
-        default:
-            return;
-        }
-    case 1: {
-        volatile u8 *src = (volatile u8 *)lbl_8038F490;
-        u32 t7;
-        u32 t6;
-        u32 t5;
-        u32 t4;
-        u32 t3;
-        u32 t2;
-        u32 t1;
-        u32 t0;
-        u8 t8;
-        u8 t9;
-        t0 = src[0];
-        t1 = src[1];
-        t2 = src[2];
-        t3 = src[3];
-        t4 = src[4];
-        t5 = src[5];
-        t6 = src[6];
-        t7 = src[7];
-        payload12[1] = t0;
-        t0 = src[8];
-        payload12[2] = t1;
-        t1 = src[9];
-        payload12[3] = t2;
-        t2 = src[10];
-        payload12[4] = t3;
-        t3 = src[11];
-        payload12[5] = t4;
-        t4 = src[12];
-        payload12[6] = t5;
-        t5 = src[13];
-        payload12[7] = t6;
-        t6 = src[14];
-        payload12[8] = t7;
-        t7 = src[15];
-        payload12[9] = t0;
-        t0 = src[16];
-        payload12[10] = t1;
-        t1 = src[17];
-        payload12[11] = t2;
-        t2 = src[18];
-        payload12[12] = t3;
-        t3 = src[19];
-        payload12[13] = t4;
-        t4 = src[20];
-        payload12[14] = t5;
-        t5 = src[21];
-        payload12[15] = t6;
-        t6 = src[22];
-        payload12[16] = t7;
-        t7 = src[23];
-        t8 = src[24];
-        t9 = src[25];
-        payload12[0] = 0x40;
-        payload12[17] = t0;
-        payload12[18] = t1;
-        payload12[19] = t2;
-        payload12[20] = t3;
-        payload12[21] = t4;
-        payload12[22] = t5;
-        payload12[23] = t6;
-        payload12[24] = t7;
-        payload12[25] = t8;
-        payload12[26] = t9;
-        __VISendI2CData(0xE0, (u8*)payload12, 0x1B);
-        WaitMicroTime(2);
-        return;
-    }
-    default:
-        return;
+    case 1: COPY(payload12, (volatile u8 *)lbl_8038F490);
+    default: return;
     }
 }
 
@@ -2836,70 +2032,125 @@ void fn_8005CC68(void)
 
 void __VISetRevolutionModeSimple(void)
 {
-    u8 a[2], b[2], c[2], d[3], e[2], f[3], g[3], h[5], j[2], k[2];
-    volatile u8 i[27];
-    a[0]=0x6a; a[1]=1; __VISendI2CData(0xe0,a,2); WaitMicroTime(2);
-    b[0]=0x65; b[1]=1; __VISendI2CData(0xe0,b,2); WaitMicroTime(2);
-    __VISetYUVSEL((u8)fn_8005AD9C());
-    c[0]=0; c[1]=0; __VISendI2CData(0xe0,c,2); WaitMicroTime(2);
-    d[0]=0x71; d[1]=0x8e; d[2]=0x8e; __VISendI2CData(0xe0,d,3); WaitMicroTime(2);
-    e[0]=2; e[1]=7; __VISendI2CData(0xe0,e,2); WaitMicroTime(2);
-    lbl_80558FC0=0; lbl_80558FC1=0; lbl_80558FC2=0;
-    f[0]=5; f[1]=0; f[2]=0; __VISendI2CData(0xe0,f,3); WaitMicroTime(2);
-    if (lbl_80558FC3 || lbl_80558FC4 || lbl_80558FC5 || lbl_80558FC6) {
-      lbl_80558FC3=0; lbl_80558FC4=0; lbl_80558FC5=0; lbl_80558FC6=0; lbl_8055DBE0 |= 2;
-    }
-    g[0]=8; g[1]=((lbl_80558FC4 & 15)<<4)|(lbl_80558FC3 & 15);
-    g[2]=((lbl_80558FC6 & 7)<<3)|(lbl_80558FC5 & 7);
-    __VISendI2CData(0xe0,g,3); WaitMicroTime(2);
-    if (lbl_80558FC7 || lbl_80558FC8 || lbl_80558FC9 || lbl_80558FCA) {
-      lbl_80558FC7=0; lbl_80558FC8=0; lbl_80558FC9=0; lbl_80558FCA=0; lbl_8055DBE0 |= 4;
-    }
-    h[0]=0x7a; h[1]=lbl_80558FC7&127; h[2]=lbl_80558FC8&127; h[3]=lbl_80558FC9&127; h[4]=lbl_80558FCA&127;
-    __VISendI2CData(0xe0,h,5); WaitMicroTime(2);
-    { volatile u8 *src = lbl_8038F490; u8 t7,t6,t5,t4,t3,t2,t1,t0; u8 t8,t9;
-t0=src[0];
-t1=src[1];
-t2=src[2];
-t3=src[3];
-t4=src[4];
-t5=src[5];
-t6=src[6];
-t7=src[7];
-i[1]=t0; t0=src[8];
-i[2]=t1; t1=src[9];
-i[3]=t2; t2=src[10];
-i[4]=t3; t3=src[11];
-i[5]=t4; t4=src[12];
-i[6]=t5; t5=src[13];
-i[7]=t6; t6=src[14];
-i[8]=t7; t7=src[15];
-i[9]=t0; t0=src[16];
-i[10]=t1; t1=src[17];
-i[11]=t2; t2=src[18];
-i[12]=t3; t3=src[19];
-i[13]=t4; t4=src[20];
-i[14]=t5; t5=src[21];
-i[15]=t6; t6=src[22];
-i[16]=t7; t7=src[23];
-t8=src[24]; t9=src[25]; i[0]=0x40;
-i[17]=t0;
-i[18]=t1;
-i[19]=t2;
-i[20]=t3;
-i[21]=t4;
-i[22]=t5;
-i[23]=t6;
-i[24]=t7;
-i[25]=t8;
-i[26]=t9;
-    }
-    __VISendI2CData(0xe0,(u8*)i,27); WaitMicroTime(2);
-    if ((s32)lbl_8055DBE4 != 1) { lbl_8055DBE4=1; lbl_8055DBE0 |= 0x40; }
-    if ((s32)lbl_8055DBF0 == 3) { j[0]=10; j[1]=(lbl_8055DBE4<<1)|1; __VISendI2CData(0xe0,j,2); WaitMicroTime(2); }
-    else { j[0]=10; j[1]=0; __VISendI2CData(0xe0,j,2); WaitMicroTime(2); }
-    k[0]=3; k[1]=1; __VISendI2CData(0xe0,k,2); WaitMicroTime(2);
-    __VISetGammaImm(lbl_80311B50+0x154);
+  u8 a[2];
+  u8 b[2];
+  u8 c[2];
+  u8 d[3];
+  u8 e[2];
+  u8 f[3];
+  u8 g[3];
+  u8 h[5];
+  u8 j[2];
+  u8 k[2];
+  volatile u8 i[27];
+  u8 value;
+  value = 1;
+  a[0] = 0x6a;
+  a[1] = value;
+  __VISendI2CData(0xe0, a, 2);
+  WaitMicroTime(2);
+  b[0] = 0x65;
+  b[1] = value;
+  __VISendI2CData(0xe0, b, 2);
+  WaitMicroTime(2);
+  __VISetYUVSEL((u8) getComponentCableStatus());
+  value = 0;
+  c[0] = value;
+  c[1] = value;
+  __VISendI2CData(0xe0, c, 2);
+  WaitMicroTime(2);
+  d[0] = 0x71;
+  d[1] = 0x8e;
+  d[2] = 0x8e;
+  __VISendI2CData(0xe0, d, 3);
+  WaitMicroTime(2);
+  e[0] = 2;
+  e[1] = 7;
+  __VISendI2CData(0xe0, e, 2);
+  WaitMicroTime(2);
+  lbl_80558FC0 = value;
+  lbl_80558FC1 = value;
+  lbl_80558FC2 = value;
+  f[0] = 5;
+  f[1] = value;
+  f[2] = value;
+  __VISendI2CData(0xe0, f, 3);
+  WaitMicroTime(2);
+  if (((lbl_80558FC3 || lbl_80558FC4) || lbl_80558FC5) || lbl_80558FC6)
+  {
+    lbl_80558FC3 = 0;
+    lbl_80558FC4 = 0;
+    lbl_80558FC5 = 0;
+    lbl_80558FC6 = 0;
+    lbl_8055DBE0 |= 2;
+  }
+  g[0] = 8;
+  g[1] = ((lbl_80558FC4 & 15) << 4) | (lbl_80558FC3 & 15);
+  g[2] = ((lbl_80558FC6 & 7) << 3) | (lbl_80558FC5 & 7);
+  __VISendI2CData(0xe0, g, 3);
+  WaitMicroTime(2);
+  if (((lbl_80558FC7 || lbl_80558FC8) || lbl_80558FC9) || lbl_80558FCA)
+  {
+    lbl_80558FC7 = 0;
+    lbl_80558FC8 = 0;
+    lbl_80558FC9 = 0;
+    lbl_80558FCA = 0;
+    lbl_8055DBE0 |= 4;
+  }
+  h[0] = 0x7a;
+  h[1] = lbl_80558FC7 & 127;
+  h[2] = lbl_80558FC8 & 127;
+  h[3] = lbl_80558FC9 & 127;
+  h[4] = lbl_80558FCA & 127;
+  __VISendI2CData(0xe0, h, 5);
+  WaitMicroTime(2);
+  {
+    register volatile u8 *src = (volatile u8 *) lbl_8038F490;
+    u32 t7, t6, t5, t4, t3, t2, t1, t0;
+    u8 t8, t9;
+    value = 0x40;
+    t0 = src[0]; t1 = src[1]; t2 = src[2]; t3 = src[3];
+    t4 = src[4]; t5 = src[5]; t6 = src[6]; t7 = src[7];
+    i[1] = t0; t0 = src[8]; i[2] = t1; t1 = src[9];
+    i[3] = t2; t2 = src[10]; i[4] = t3; t3 = src[11];
+    i[5] = t4; t4 = src[12]; i[6] = t5; t5 = src[13];
+    i[7] = t6; t6 = src[14]; i[8] = t7; t7 = src[15];
+    i[9] = t0; t0 = src[16]; i[10] = t1; t1 = src[17];
+    i[11] = t2; t2 = src[18]; i[12] = t3; t3 = src[19];
+    i[13] = t4; t4 = src[20]; i[14] = t5; t5 = src[21];
+    i[15] = t6; t6 = src[22]; i[16] = t7; t7 = src[23];
+    t8 = src[24]; t9 = src[25];
+    i[0] = value;
+    i[17] = t0; i[18] = t1; i[19] = t2; i[20] = t3;
+    i[21] = t4; i[22] = t5; i[23] = t6; i[24] = t7;
+    i[25] = t8; i[26] = t9;
+  }
+  __VISendI2CData(0xe0, (u8 *) i, 27);
+  WaitMicroTime(2);
+  if (((s32) lbl_8055DBE4) != 1)
+  {
+    lbl_8055DBE4 = 1;
+    lbl_8055DBE0 |= 0x40;
+  }
+  if (((s32) lbl_8055DBF0) == 3)
+  {
+    j[0] = 10;
+    j[1] = (lbl_8055DBE4 << 1) | 1;
+    __VISendI2CData(0xe0, j, 2);
+    WaitMicroTime(2);
+  }
+  else
+  {
+    j[0] = 10;
+    j[1] = 0;
+    __VISendI2CData(0xe0, j, 2);
+    WaitMicroTime(2);
+  }
+  k[0] = 3;
+  k[1] = 1;
+  __VISendI2CData(0xe0, k, 2);
+  WaitMicroTime(2);
+  __VISetGammaImm(lbl_80311B50 + 0x154);
 }
 
 #pragma dont_inline reset
