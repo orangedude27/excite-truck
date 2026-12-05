@@ -813,7 +813,7 @@ static inline void MRollContainer_showInfo(MRollInfoPanel *infoDst, char *itemNa
    name/recordName, stores the collection result (setting playerData+0xDD when
    it is 0) and refreshes the car-icon context and the player-info panel.
    Returns the option object. */
-extern "C" void *MRollRecordOption_constructor(void *selfObj, s32 valueSinkPtr, void *desiredIdObj, void *ctxObj, void *infoDstObj, void *playerDataObj) {
+/* Build a player's record-choice option: create the 6-entry record collection, select the record matching *desiredId, copy item/record names, store the result, refresh car-icon context and info panel. */ extern "C" void *MRollRecordOption_constructor(void *selfObj, s32 valueSinkPtr, void *desiredIdObj, void *ctxObj, void *infoDstObj, void *playerDataObj) {
     struct SelfObj {
         u8 flag;                  /* +0x00 */
         s32 id;                   /* +0x04: -1 until a record is selected */
