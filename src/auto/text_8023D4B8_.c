@@ -706,7 +706,7 @@ extern char gRestoreDefaultsLabel[];
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void refreshControlBindings(void *table) {
+extern "C" void refreshControlBindings(void *controlTable) {
     /* Rebuild the control-bindings list (17 controls + "Restore Defaults"): for
        each row set column 0 to the control's display name and column 1 to its
        current binding string (or the default/empty string when unbound). */
@@ -733,12 +733,12 @@ extern "C" void refreshControlBindings(void *table) {
     Interface *bindingSource;
 
     fn_8022D76C();
-    frame.contextId = *(int *)((char *)table + 0x30);
+    frame.contextId = *(int *)((char *)controlTable + 0x30);
     controlEntry = &gDefaultControls[zero];
     frame.terminator = zero;
     for (row = 0; row < 0x11; row++, controlEntry += 8) {
-        UITable_WriteCell(table, row, 0, (long)*(char **)getControlInfo(*(char **)controlEntry), 0);
-        bindingSource = *(Interface **)((char *)table + 0x34);
+        UITable_WriteCell(controlTable, row, 0, (long)*(char **)getControlInfo(*(char **)controlEntry), 0);
+        bindingSource = *(Interface **)((char *)controlTable + 0x34);
         fn_801A7974((const char *)&frame.lookupResult, (int)*(char **)controlEntry, (int)bindingSource->query());
         if (frame.lookupResult == 0) {
             char c;
@@ -759,9 +759,9 @@ extern "C" void refreshControlBindings(void *table) {
         } else {
             fn_801A7E54(frame.bindingText, 0x14, &frame.lookupResult);
         }
-        UITable_WriteCell(table, row, 1, (long)frame.bindingText, 0);
+        UITable_WriteCell(controlTable, row, 1, (long)frame.bindingText, 0);
     }
-    UITable_WriteCell(table, 0x11, 0, (long)gRestoreDefaultsLabel, 0);
+    UITable_WriteCell(controlTable, 0x11, 0, (long)gRestoreDefaultsLabel, 0);
 }
 #pragma cplusplus reset
 #pragma pop
