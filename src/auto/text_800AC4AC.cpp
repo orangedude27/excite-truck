@@ -1224,7 +1224,7 @@ extern "C" s32 fn_800A5AE4(register void *arg0, void *arg1)
  *   0x1EC  next free cluster,   0xFFFFFFFF when unknown
  *   0x1FE  0x55AA              trailing signature
  *
- * fn_800B865C stamps that sector out when a volume is formatted.
+ * writeFSInfoSector stamps that sector out when a volume is formatted.
  * ------------------------------------------------------------------- */
 #define VF_FSINFO_SIG1    0x41615252 /* "RRaA" at 0x000 */
 #define VF_FSINFO_SIG2    0x61417272 /* "rrAa" at 0x1E4 */
@@ -12862,7 +12862,7 @@ done:
 /* Formats a NAND-backed FAT image: writes the boot sector (plus the FS-info sector for FAT32), zeroes all remaining sectors, and closes/deletes the file on any write error. */ extern "C" s32 formatNandFatImage(void *fileState) {
     extern s32 NANDClose(void *); extern s32 NANDDelete(void *);
     extern s32 createOrOpenNandFile(void); extern s32 buildFATBootSector(void *,u8*,s32*,s32);
-    extern s32 getFATTypeFromBootSector(void *,u32 *); extern void fn_800B865C(void *);
+    extern s32 getFATTypeFromBootSector(void *,u32 *); extern void writeFSInfoSector(void *);
     u8 zeroSector[0x200] __attribute__((aligned(32))), bootSector[0x200] __attribute__((aligned(32))), fsInfoSector[0x200] __attribute__((aligned(32)));
     s32 fatType,result; u32 clusterCount,bytesRemaining;
     /* Initializes a NAND-backed FAT image for fileState: writes the boot sector (and
@@ -12876,7 +12876,7 @@ done:
     if(result<0){NANDClose((u8*)fileState+0x58);NANDDelete((u8*)fileState+4);return result;}
     bytesRemaining=*(u32*)((u8*)fileState+0x54)-0x200;
     if(fatType==2){
-        fn_800B865C(fsInfoSector); result=NANDWrite((u8*)fileState+0x58,fsInfoSector,0x200);
+        writeFSInfoSector(fsInfoSector); result=NANDWrite((u8*)fileState+0x58,fsInfoSector,0x200);
         if(result<0){NANDClose((u8*)fileState+0x58);NANDDelete((u8*)fileState+4);return result;}
         bytesRemaining-=0x200;
     }
@@ -13057,7 +13057,7 @@ done:
     return fatType;
 }
 
-extern "C" s32 fn_800B865C(u8 *buffer) {
+extern "C" s32 writeFSInfoSector(u8 *buffer) {
     /* Zero a 0x200-byte buffer, then stamp alignment-aware signature words at the header and trailer. */
     vfMemset((const char *)buffer, 0, 0x200);
     if ((u32)buffer & 3) {
