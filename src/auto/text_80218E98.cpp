@@ -8843,24 +8843,27 @@ extern "C" void *fn_8022855C(void *obj, void *config, s32 value244, s32 value248
 
 extern "C" void fn_802361E8(s32, s32, s32, s32, s32, s32);
 extern "C" void drawSolidRect(s32, s32, f32, f32, f32, f32, f32);
-extern "C" void drawSwfElement(void *arg0) {
-    /* Compute screen bounds for this element and draw via object-specific or
-     * default rectangle rendering depending on whether a target handle is set. */
+extern "C" void drawSwfElement(void *element) {
+    /* Per-frame draw of an SWF-animation UI element: converts its screen
+       position to the screen-centred space, reads the extra state word the
+       element's +0x248 pointer refers to, then draws the animation handle at
+       +0x244 with the element's width and height, or, when the element owns no
+       animation, a filled rectangle of the same bounds. */
     f32 x, y;
     s32 stateValue;
     s32 *statePtr;
-    screenToCentered(&x, &y, *(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8));
-    statePtr = *(s32 **)((u8 *)arg0 + 0x248);
+    screenToCentered(&x, &y, *(s32 *)((u8 *)element + 4), *(s32 *)((u8 *)element + 8));
+    statePtr = *(s32 **)((u8 *)element + 0x248);
     stateValue = statePtr ? *statePtr : 0;
-    if (*(s32 *)((u8 *)arg0 + 0x244) != 0) {
-        fn_802361E8(*(s32 *)((u8 *)arg0 + 0x244), stateValue, (s32)x, (s32)y,
-                    ((Vf78 *)arg0)->get(),
-                    *(s32 *)((u8 *)arg0 + 0x10) - *(s32 *)((u8 *)arg0 + 8));
+    if (*(s32 *)((u8 *)element + 0x244) != 0) {
+        fn_802361E8(*(s32 *)((u8 *)element + 0x244), stateValue, (s32)x, (s32)y,
+                    ((Vf78 *)element)->get(),
+                    *(s32 *)((u8 *)element + 0x10) - *(s32 *)((u8 *)element + 8));
         return;
     }
-    drawSolidRect(0x8FAFBFCF, *(s32 *)((u8 *)arg0 + 8), x, y,
-                x + (f32)((Vf78 *)arg0)->get(),
-                y - (f32)(*(s32 *)((u8 *)arg0 + 0x10) - *(s32 *)((u8 *)arg0 + 8)),
+    drawSolidRect(0x8FAFBFCF, *(s32 *)((u8 *)element + 8), x, y,
+                x + (f32)((Vf78 *)element)->get(),
+                y - (f32)(*(s32 *)((u8 *)element + 0x10) - *(s32 *)((u8 *)element + 8)),
                 zeroScalar);
 }
 
