@@ -1909,34 +1909,34 @@ void fn_80119288(void *arg0, f32 arg1) {
  * cache after each memset.  If +4 is set the buffer is split into two channel
  * halves (+8, +0xC), so offsets and sizes are halved; a range that runs past
  * the buffer size (+0x18) is clamped and the remainder is cleared from 0. */
-s32 clearVoicePcmRange(void *buffer, s32 offset, s32 count) {
+/* Zero a byte range of a stream's PCM ring buffer and flush it from the data cache; when the pair has a right voice (stereo) the two channel buffers are cleared in halves, and a range past the ring end wraps back to its start. */ s32 clearVoicePcmRange(void *voices, s32 byteOffset, s32 byteCount) {
     s32 clearLen;
     s32 halfLen;
-    u32 bufSize;
-    clearLen = count;
-    bufSize = *(u32 *)((u8 *)buffer + 0x18);
-    if ((u32)(count + offset) > bufSize) clearLen = (s32)(bufSize - (u32)offset);
-    if (*(s32 *)((u8 *)buffer + 4) != 0) {
-        offset = (s32)((u32)offset >> 1);
+    u32 ringSize;
+    clearLen = byteCount;
+    ringSize = *(u32 *)((u8 *)voices + 0x18);
+    if ((u32)(byteCount + byteOffset) > ringSize) clearLen = (s32)(ringSize - (u32)byteOffset);
+    if (*(s32 *)((u8 *)voices + 4) != 0) {
+        byteOffset = (s32)((u32)byteOffset >> 1);
         halfLen = (s32)((u32)clearLen >> 1);
-        memset((u8 *)*(void **)((u8 *)buffer + 8) + offset, 0, (u32)halfLen);
-        DCFlushRange((u8 *)*(void **)((u8 *)buffer + 8) + offset, (u32)halfLen);
-        memset((u8 *)*(void **)((u8 *)buffer + 0xC) + offset, 0, (u32)halfLen);
-        DCFlushRange((u8 *)*(void **)((u8 *)buffer + 0xC) + offset, (u32)halfLen);
-        if ((u32)clearLen < (u32)count) {
-            clearLen = (s32)((u32)(count - clearLen) >> 1);
-            memset(*(void **)((u8 *)buffer + 8), 0, (u32)clearLen);
-            DCFlushRange(*(void **)((u8 *)buffer + 8), (u32)clearLen);
-            memset(*(void **)((u8 *)buffer + 0xC), 0, (u32)clearLen);
-            DCFlushRange(*(void **)((u8 *)buffer + 0xC), (u32)clearLen);
+        memset((u8 *)*(void **)((u8 *)voices + 8) + byteOffset, 0, (u32)halfLen);
+        DCFlushRange((u8 *)*(void **)((u8 *)voices + 8) + byteOffset, (u32)halfLen);
+        memset((u8 *)*(void **)((u8 *)voices + 0xC) + byteOffset, 0, (u32)halfLen);
+        DCFlushRange((u8 *)*(void **)((u8 *)voices + 0xC) + byteOffset, (u32)halfLen);
+        if ((u32)clearLen < (u32)byteCount) {
+            clearLen = (s32)((u32)(byteCount - clearLen) >> 1);
+            memset(*(void **)((u8 *)voices + 8), 0, (u32)clearLen);
+            DCFlushRange(*(void **)((u8 *)voices + 8), (u32)clearLen);
+            memset(*(void **)((u8 *)voices + 0xC), 0, (u32)clearLen);
+            DCFlushRange(*(void **)((u8 *)voices + 0xC), (u32)clearLen);
         }
     } else {
-        memset((u8 *)*(void **)((u8 *)buffer + 8) + offset, 0, (u32)clearLen);
-        DCFlushRange((u8 *)*(void **)((u8 *)buffer + 8) + offset, (u32)clearLen);
-        if ((u32)clearLen < (u32)count) {
-            clearLen = count - clearLen;
-            memset(*(void **)((u8 *)buffer + 8), 0, (u32)clearLen);
-            DCFlushRange(*(void **)((u8 *)buffer + 8), (u32)clearLen);
+        memset((u8 *)*(void **)((u8 *)voices + 8) + byteOffset, 0, (u32)clearLen);
+        DCFlushRange((u8 *)*(void **)((u8 *)voices + 8) + byteOffset, (u32)clearLen);
+        if ((u32)clearLen < (u32)byteCount) {
+            clearLen = byteCount - clearLen;
+            memset(*(void **)((u8 *)voices + 8), 0, (u32)clearLen);
+            DCFlushRange(*(void **)((u8 *)voices + 8), (u32)clearLen);
         }
     }
 }
