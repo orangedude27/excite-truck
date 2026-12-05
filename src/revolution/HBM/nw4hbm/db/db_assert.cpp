@@ -150,6 +150,8 @@ DECL_WEAK void VWarning(char const* file, int line, char const* fmt, va_list vli
     }
 }
 
+// Print a warning (to the assertion console when one exists, else OSReport),
+// then arm the alarm that hides the assertion console again after sWarningTime.
 DECL_WEAK void Warning(char const* file, int line, char const* msg, ...) {
     static bool sInitializedAlarm = false;
     static OSAlarm sWarningAlarm;
