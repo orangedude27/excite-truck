@@ -1423,7 +1423,7 @@ void fn_802339A8(f32 x, s32 font, f32 y, s32 color, f32 spacing, f32 scale, s32 
 extern void fillVertex(void *, s32, f32, f32, f32, f32, f32); /* fill a 0x18-byte vertex: x, y, z, colour, u, v */
 extern void DrawList_SubmitTriangles(void *, s32, u16 *, s32, s32, s32, s32, s32);
 typedef struct IndexList_802F9FF0 { u16 idx[6]; } IndexList_802F9FF0; /* quad triangles (0,1,3) and (0,3,2) */
-extern IndexList_802F9FF0 lbl_802F9FF0; /* shared quad index list for glyph billboards */
+extern IndexList_802F9FF0 gQuadIndexList; /* shared quad index list for glyph billboards */
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
@@ -1450,7 +1450,7 @@ void fn_80233AA4(void *fontArg, s32 glyphIndex, f32 x0, f32 y0, f32 x1, f32 y1, 
         fillVertex(vertex01, glyphInfo[1], x0, y1, z, *((f32 *) (glyph + 0xC)), *((f32 *) (glyph + 0x18)));
         glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
         fillVertex(vertex11, glyphInfo[1], x1, y1, z, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x18)));
-        indices = lbl_802F9FF0;
+        indices = gQuadIndexList;
         ((void (*)(void *, s32, u16 *, s32))DrawList_SubmitTriangles)(vertex00, 4, indices.idx, 6);
     }
 }
