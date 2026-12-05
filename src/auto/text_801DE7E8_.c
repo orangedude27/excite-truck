@@ -28,7 +28,7 @@ extern char lbl_804872B0[];
 extern void fn_802CAC54(void);
 extern void fn_80209110(void *);
 extern void releaseValueFile(void);
-extern int lbl_8055ADF0, lbl_8055ADF4, lbl_8055E9E8;
+extern int lbl_8055ADF0, lbl_8055ADF4, gPopupId;
 extern float lbl_80562BF4;
 extern void *memcpy(void *, const void *, unsigned int);
 extern unsigned long long KERNEL_GetTimeUs(int);
@@ -131,15 +131,15 @@ extern "C" void fn_801DE890(int arg0) {
             struct Dummy *object = *(struct Dummy **)(entry + 0xC);
             void *result = object->call(text + 0x38);
             if (result != 0) {
+                float r14;
                 float r10;
                 float be4;
-                float r14;
-                float t6;
-                float t5;
+                float bf4;
                 float r4v;
                 float r8v;
-                float bf4;
                 float be0;
+                float t5;
+                float t6;
                 fn_801476D8((int)result, -1, *(int *)(entry + 0x14));
                 r10 = *(float *)((char *)result + 0x10);
                 be4 = lbl_80562BE4;
@@ -188,7 +188,7 @@ void fn_801DE9F0(int popupId, int playSound) {
             lbl_8055E9E0 = lbl_8055E9E0 + 1;
         }
         seenBits = lbl_8055E9DC;
-        lbl_8055E9E8 = popupId;
+        gPopupId = popupId;
         lbl_8055E9DC = seenBits | (1 << popupId);
         start = KERNEL_GetTimeUs(seenBits); /* time in us; the argument is left over */
         lbl_8055ADF4 = (int)start;
@@ -214,11 +214,11 @@ void fn_801DE9F0(int popupId, int playSound) {
 /* Finalizes popup state 8: clears queued popup state, resets current popup to 0, sets seen-flag bit 0, and records the current time. */
 void fn_801DEB10(void) {
     unsigned long long result;
-    if (lbl_8055E9E8 == 8) {
+    if (gPopupId == 8) {
         lbl_8055E9E0 = 0;
         *(int *)(lbl_804873B8 + 4) = 0;
     }
-    lbl_8055E9E8 = 0;
+    gPopupId = 0;
     lbl_8055E9DC |= 1;
     result = ((unsigned long long (*)(void))KERNEL_GetTimeUs)();
     lbl_8055ADF4 = (unsigned int)result;
@@ -332,7 +332,7 @@ extern "C" void fn_801DEC18(void) {
         name += 4;
     }
     lbl_8055E9F4 = 0;
-    lbl_8055E9E8 = 0;
+    gPopupId = 0;
     lbl_8055ADF4 = -1;
     lbl_8055ADF0 = -1;
     for (j = 0; j < 9; j++)
@@ -411,7 +411,7 @@ extern "C" void shutdownPopups(void) {
         lbl_8055E9E4 = 0;
     }
     clearValue = 0;
-    lbl_8055E9E8 = clearValue;
+    gPopupId = clearValue;
     fn_80133348(fn_8000DA10() + 0xC, (int)&lbl_80339570, lbl_8055E9DC);
     lbl_8055E9DC = clearValue;
 }
@@ -436,12 +436,12 @@ void fn_801DEF98(void) {
 #undef GetSaveDataBase
 #undef LoadIntOption
 }
-/* If enabled (lbl_8055E9E8), run the AX DSP init callback and apply level
+/* If enabled (gPopupId), run the AX DSP init callback and apply level
  * lbl_80562BE8 to lbl_8055E9EC. Otherwise, when the 64-bit value at
  * lbl_8055ADF0/lbl_8055ADF4 is non-negative, run Sound_start, apply
  * lbl_80562BF4 to lbl_8055E9EC, then clear both to -1. */
 void fn_801DEFE0(void) {
-    extern int lbl_8055E9E8;
+    extern int gPopupId;
     extern int lbl_8055E9EC;
     extern int lbl_8055ADF0;
     extern int lbl_8055ADF4;
@@ -451,7 +451,7 @@ void fn_801DEFE0(void) {
     extern void Sound_start(void);
     extern int fn_80209190(int, float);
 
-    if (lbl_8055E9E8 != 0) {
+    if (gPopupId != 0) {
         __AXDSPInitCallback_801769E0();
         fn_80209190(lbl_8055E9EC, lbl_80562BE8);
         return;
@@ -464,7 +464,7 @@ void fn_801DEFE0(void) {
     }
 }
 
-extern int lbl_8055E9E8;
+extern int gPopupId;
 extern int lbl_8055E9DC;
 extern int lbl_8055E9EC;
 extern int lbl_8055ADF0;
@@ -480,16 +480,16 @@ extern void __AXDSPInitCallback_801769E0(void);
 extern void Sound_start(void);
 extern int fn_8000DA10(void);
 extern void LoadIntOptionValue(int, int*, int*);
-/* Return nonzero while a popup is being shown (lbl_8055E9E8 holds the active popup id, 0 when none). */
+/* Return nonzero while a popup is being shown (gPopupId holds the active popup id, 0 when none). */
 int fn_801DF060(void) {
-    int popupId = lbl_8055E9E8;
+    int popupId = gPopupId;
     unsigned int bits = (unsigned int)(-popupId) | (unsigned int)popupId;
     return (int)(bits >> 31);
 }
 
 int fn_801DF074(int popupId, int arg1) {
     /* Attempts to show popup 7 or 8 when allowed; delegates to fn_801DE9F0 and returns 1 on success. */
-    if ((unsigned int)(popupId - 7) <= 1U && GetRacerCount() == 1 && lbl_8055E9E8 == 0 && (((unsigned char *)lbl_804872B0)[popupId * 0x1C] != 0 || !(lbl_8055E9DC & (1 << popupId)))) {
+    if ((unsigned int)(popupId - 7) <= 1U && GetRacerCount() == 1 && gPopupId == 0 && (((unsigned char *)lbl_804872B0)[popupId * 0x1C] != 0 || !(lbl_8055E9DC & (1 << popupId)))) {
         fn_801DE9F0(popupId, arg1);
         return 1;
     }
@@ -507,7 +507,7 @@ extern void fn_801DE890(int);
 extern void fn_80011A2C(void);
 #pragma cplusplus on
 extern "C" int fn_801DF110(void) {
-    /* Draw the popup the game is showing (lbl_8055E9E8, its row in the popup
+    /* Draw the popup the game is showing (gPopupId, its row in the popup
        table lbl_804872B0) and return 1, so the caller skips the rest of the
        frame's UI: the row's own callback when it has one, otherwise its message
        text, the "Press A to continue" prompt and whatever extra fn_801DE890
@@ -518,26 +518,26 @@ extern "C" int fn_801DF110(void) {
         virtual void unused();  /* vtable +0x8 */
         virtual void draw();    /* vtable +0xC */
     };
-    if (lbl_8055E9E8 != 0) {
+    if (gPopupId != 0) {
         if (isPhysicsReady() == 0) {
             goto return_one;
         }
 
         char *base = lbl_804872B0;
-        struct PopupEntry *entry = (struct PopupEntry *)(base + lbl_8055E9E8 * 0x1C);
+        struct PopupEntry *entry = (struct PopupEntry *)(base + gPopupId * 0x1C);
         int (*callback)(int, int) = entry->callback;
 
         if (callback != 0) {
             callback(entry->arg, (int)entry->message);
         } else {
             fn_80011278(-1, lbl_80562BF8, lbl_80562BFC, lbl_80562C00, lbl_80562C04);
-            entry = (struct PopupEntry *)(base + lbl_8055E9E8 * 0x1C);
+            entry = (struct PopupEntry *)(base + gPopupId * 0x1C);
             fn_800103B8(-1, 0xC, lbl_80562BF4, lbl_80562BE8, lbl_80562C08, lbl_80562C0C, (const char *)&lbl_8055AE28, entry->message);
             fn_8000FF88(-1, 0xC, (const char *)lbl_803395C4, lbl_80562BF4, lbl_80562BE8, lbl_80562C10);
-            fn_801DE890(lbl_8055E9E8);
+            fn_801DE890(gPopupId);
         }
 
-        entry = (struct PopupEntry *)(lbl_804872B0 + lbl_8055E9E8 * 0x1C);
+        entry = (struct PopupEntry *)(lbl_804872B0 + gPopupId * 0x1C);
         if (entry->object != 0)
             ((PopupObject *)entry->object)->draw();
         fn_80011A2C();
@@ -562,7 +562,7 @@ int fn_801DF238(int eventId) {
     float value;
     register float sampled;
     int *object;
-    if (lbl_8055E9E8 != 0) {
+    if (gPopupId != 0) {
         if (isPhysicsReady() != 0) {
             if (eventId == 0x58) {
                 goto handle;
@@ -577,7 +577,7 @@ int fn_801DF238(int eventId) {
                 goto event_done;
             }
 handle:
-            if (lbl_8055E9E8 == 8 && lbl_8055E9E0 < *(int *)((char *)&lbl_804873B8 + 4))
+            if (gPopupId == 8 && lbl_8055E9E0 < *(int *)((char *)&lbl_804873B8 + 4))
                 fn_801DE9F0(8, 0);
             else
                 fn_801DEB10();
