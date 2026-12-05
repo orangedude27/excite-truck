@@ -189,7 +189,7 @@ void fn_80244D0C(void *window) {
 #pragma scheduling reset
 extern void screenToCentered(float *, float *, int, int);
 extern int gxGetImageWidth(int);
-extern int fn_80232B70(int);
+extern int fontGlyphHeight(int);
 extern void fn_8013C8E8(int);
 extern int fn_8013C9C8(void);
 extern int stricmp(const char *, const char *);
@@ -281,8 +281,8 @@ extern float lbl_80563800, lbl_80563804, lbl_80563808, lbl_8056380C, lbl_8056381
     }
     xrating = xicon - unl_rating_inset;
     mid = xpos + width / unl_desc_div;
-    name_scale = unl_name_size / (float)fn_80232B70(unl_font(win));
-    desc_scale = unl_desc_size / (float)fn_80232B70(unl_font(win));
+    name_scale = unl_name_size / (float)fontGlyphHeight(unl_font(win));
+    desc_scale = unl_desc_size / (float)fontGlyphHeight(unl_font(win));
     rating = fn_80019888(); /* the player's Game Reputation Rating */
     row = y;
     dy_name = unl_name_dy; dy_desc = unl_desc_dy; dy_icon = unl_icon_dy; step = unl_row_step;

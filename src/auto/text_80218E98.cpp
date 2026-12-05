@@ -1201,7 +1201,7 @@ extern "C" void *fn_80219A28(void *label, LayoutEntry *entry, s32 text, s32 watc
     return label;
 }
 
-extern "C" s32 fn_80232B70(s32);
+extern "C" s32 fontGlyphHeight(s32);
 extern "C" f32 getTextWidth(s32, s32, f32);
 extern "C" s32 ArtSetGet(s32);
 extern "C" void fn_80235380(void *);
@@ -1233,7 +1233,7 @@ extern char lbl_8033D8B8[];
      * string -- kinds 2 and 5 pair those two the other way round.  An unknown kind
      * is only reported. */
     #define GTexLoadFont   loadFontTexture /* gText: the font texture of an archive file name */
-    #define GTexFontHeight fn_80232B70 /* gText: a font's nominal glyph height */
+    #define GTexFontHeight fontGlyphHeight /* gText: a font's nominal glyph height */
     #define GTexMeasure    getTextWidth /* gText: how wide a string is in a font */
     #define ArtSetLoad     ArtSetGet /* the ArtSet picture set of a resource name */
     #define WatchValue     fn_80219440 /* start following the value at a pointer */
@@ -1387,13 +1387,16 @@ extern "C" void fn_80219F14(void *arg0) {
     }
 }
 
-#pragma opt_common_subs reset
+#pragma push
+#pragma optimization_level 4
 extern "C" void fn_80219FE0(void *arg0) {
     u8 *self = (u8 *)arg0;
     f32 time = getActiveTimeSeconds();
     f32 zero = lbl_805634A8;
-    f32 x = zero;
-    f32 y = zero;
+    f32 x;
+    f32 y;
+    x = zero;
+    y = zero;
     screenToCentered(&x, &y, *(s32 *)(self + 4), *(s32 *)(self + 8));
     switch (*(u32 *)(self + 0x244)) {
     case 0:
@@ -1440,13 +1443,11 @@ extern "C" void fn_80219FE0(void *arg0) {
                 f32 t = (f32)fn_8002EFB4(getActiveTimeSeconds(), lbl_805634D0);
                 f32 s = (f32)sin(lbl_805634D8 * t);
                 f32 amp = size * (lbl_805634C4 + lbl_805634C4 * s) - size * lbl_805634C4;
-                s32 w = ((VfObj *)self)->vf28();
-                s32 h = *(s32 *)(self + 0x10) - *(s32 *)(self + 8);
-                drawPictureScaled(obj, sel, -1, x - lbl_805634C4 * amp, y + lbl_805634C4 * amp, lbl_805634A8, amp + (f32)w, amp + (f32)h);
+                drawPictureScaled(obj, sel, -1, x - lbl_805634C4 * amp, y + lbl_805634C4 * amp, lbl_805634A8,
+                    amp + (f32)((VfObj *)self)->vf28(), amp + (f32)(*(s32 *)(self + 0x10) - *(s32 *)(self + 8)));
             } else {
-                s32 w = ((VfObj *)self)->vf28();
-                s32 h = *(s32 *)(self + 0x10) - *(s32 *)(self + 8);
-                drawPictureScaled(obj, sel, -1, x, y, lbl_805634A8, (f32)w, (f32)h);
+                drawPictureScaled(obj, sel, -1, x, y, lbl_805634A8,
+                    (f32)((VfObj *)self)->vf28(), (f32)(*(s32 *)(self + 0x10) - *(s32 *)(self + 8)));
             }
         }
         break;
@@ -1465,9 +1466,8 @@ extern "C" void fn_80219FE0(void *arg0) {
                 f32 ww = getPictureWidth(obj, sel);
                 drawPictureScaled(obj, sel, -1, x, y, lbl_805634A8, ww, hh);
             } else {
-                s32 w = ((VfObj *)self)->vf28();
-                s32 h = *(s32 *)(self + 0x10) - *(s32 *)(self + 8);
-                drawPictureScaled(obj, sel, -1, x, y, lbl_805634A8, (f32)w, (f32)h);
+                drawPictureScaled(obj, sel, -1, x, y, lbl_805634A8,
+                    (f32)((VfObj *)self)->vf28(), (f32)(*(s32 *)(self + 0x10) - *(s32 *)(self + 8)));
             }
         }
         break;
@@ -1488,9 +1488,8 @@ extern "C" void fn_80219FE0(void *arg0) {
                         zero, *(f32 *)(self + 0x27C), (f32)*(s32 *)(self + 0x250), time, lbl_805634E0);
         break;
     case 7: {
-        s32 w = ((VfObj *)self)->vf28();
-        s32 h = *(s32 *)(self + 0x10) - *(s32 *)(self + 8);
-        ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(*(s32 *)(self + 0x254), x, y, x + (f32)w, y - (f32)h, zero);
+        ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(*(s32 *)(self + 0x254), x, y,
+            x + (f32)((VfObj *)self)->vf28(), y - (f32)(*(s32 *)(self + 0x10) - *(s32 *)(self + 8)), zero);
         break;
     }
     }
@@ -3884,7 +3883,7 @@ body:
     result = fn_8022D3F8(*(s32 *)((u8 *)self + 0x244),
                          item, 0, flagMask, equal);
     local.sp8 = 0;
-    combined = equal | (flagMask & 2);
+    combined = equal | ((flagMask & 2) >> 1);
     drawTextIntArgs(7, xBase + 2,
                 yBase + i * *(s32 *)((u8 *)self + 0x258) + 2,
                 0, 0, 0, result, combined, lbl_805634A4);
@@ -4711,7 +4710,7 @@ extern "C" s32 fn_802C5334(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 #pragma use_lmw_stmw off
 extern "C" void fn_8021FD68(void *arg0, s32 arg1) {
     s32 *temp_r5;
-    s32 progress;
+    unsigned int progress;
     s32 var_r29;
     f32 stepf;
     f32 fRange;
@@ -4720,6 +4719,7 @@ extern "C" void fn_8021FD68(void *arg0, s32 arg1) {
     f32 y;
     s32 centerX;
     s32 centerY;
+    s32 temp;
 
     stepf = (f32)(((VfObj *)arg0)->vf28() - 11);
     progress = (s32)((stepf * (**(f32 **)((u8 *)arg0 + 0x250) - *(f32 *)((u8 *)arg0 + 0x248))) /
@@ -4731,11 +4731,12 @@ extern "C" void fn_8021FD68(void *arg0, s32 arg1) {
 
     if (var_r29 != 0) {
         fRange = (f32)((VfObj *)arg0)->vf28();
-        z = (f32)(*(s32 *)((u8 *)arg0 + 0x10) - *(s32 *)((u8 *)arg0 + 8));
-        centerX = ((s32)(screenWidthPx + ((u32)screenWidthPx >> 31)) >> 1);
-        centerY = ((s32)(screenHeightPx + ((u32)screenHeightPx >> 31)) >> 1);
+        temp = *(s32 *)((u8 *)arg0 + 8);
+        z = (f32)(*(s32 *)((u8 *)arg0 + 0x10) - temp);
+        centerX = ((s32) screenWidthPx / 2);
+        centerY = ((s32) screenHeightPx / 2);
         x = (f32)(*(s32 *)((u8 *)arg0 + 4) - centerX);
-        y = (f32)(centerY - *(s32 *)((u8 *)arg0 + 8));
+        y = (f32)(centerY - temp);
         gxDrawPicture(*(s32 *)((u8 *)arg0 + 0x25C), var_r29, x, y, lbl_805634A8, fRange, z);
         ((s32 (*)(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_802C5334)(*(s32 *)((u8 *)arg0 + 0x260), var_r29, x, y, lbl_805634A8, (f32)progress, z, lbl_805634A8, lbl_805634A8, (f32)progress / fRange, lbl_805634A4);
     }
@@ -5950,7 +5951,7 @@ extern "C" void fn_8022264C(void *item, s32 gridX, s32 gridY, s32 *outLeft, s32 
     *outTop = gridY;
     s32 textWidth = (s32)getTextWidth(*(s32 *)((u8 *)item + 4), *(s32 *)((u8 *)item + 8), textScale);
     *outRight = gridX + textWidth;
-    *outBottom = gridX + fn_80232B70(*(s32 *)((u8 *)item + 4));
+    *outBottom = gridX + fontGlyphHeight(*(s32 *)((u8 *)item + 4));
 }
 #pragma scheduling on
 extern "C" void *fn_802226D4(void *self, s32 resourceId) {
@@ -6321,32 +6322,30 @@ outer_test:
 #pragma ppc_psq_save off
 #pragma scheduling invalid_target
 extern "C" void *fn_802230A4(u8 *obj, s32 arg1, s32 arg2, u8 *input, s32 arg4) {
-    register s32 data = arg4;
-    register s32 i;
-    register u8 *row;
     register s32 offset;
-    register s32 zero;
+    register u8 *row;
+    register s32 i;
+    register s32 data = arg4;
+    register f32 defaultValue;
+    s32 zero;
     register s32 one;
     register s32 minusOne;
     s32 scratch;
     s32 count;
-    s32 texture;
-    register f32 defaultValue;
+    long texture;
     f32 baseValue;
-    f32 scale;
-    f32 lastValue;
+    register f32 scale;
+    register f32 lastValue;
     f32 resetValue;
 
     fn_80218F34(obj, arg1, arg2, 0, 0, 0);
     count = *(s32 *)(input + 8);
-    *(s32 *)(obj + 0x2CC) = data;
     *(void **)obj = lbl_8033E4DC;
+    *(s32 *)(obj + 0x2CC) = data;
     *(s32 *)(obj + 0x2C8) = count;
     texture = ((s32 (*)(const char *, const char *))loadFontTexture)(
         (const char *)lbl_8033DA84, lbl_8033E4DC);
     scale = lbl_8056352C;
-    i = 0;
-    baseValue = lbl_805634A4;
     offset = 0;
     *(s32 *)(obj + 0x3FC) = texture;
     defaultValue = lbl_805634A8;
@@ -6354,7 +6353,9 @@ extern "C" void *fn_802230A4(u8 *obj, s32 arg1, s32 arg2, u8 *input, s32 arg4) {
     *(f32 *)(obj + 0x400) = scale;
     one = 1;
     minusOne = -1;
+    baseValue = lbl_805634A4;
     *(f32 *)(obj + 0x404) = baseValue;
+    i = 0;
 
 loop:
     *(u8 *)(obj + i + 0x2D0) = zero;
@@ -6362,7 +6363,7 @@ loop:
     scratch = 0;
     data = ((s32 (*)(void *, s32, s32 *))fn_8022D3F8)(input, i, &scratch);
     if ((scratch & 3) != 1)
-        *(u8 *)(obj + i + 0x2D0) = one;
+        *(u8 *)(obj + (unsigned)i + 0x2D0) = one;
     row = obj + offset;
     *(s32 *)(row + 0x378) = (scratch >> 2) & 0x3F;
     {
@@ -6373,7 +6374,7 @@ loop:
     goto next;
 empty:
     row = obj + offset;
-    *(s32 *)(row + 0x244) = zero;
+    *(s32 *)(row + 0x244) = (int)zero;
     *(f32 *)(row + 0x2F4) = defaultValue;
     *(s32 *)(row + 0x378) = minusOne;
 next:
@@ -6426,73 +6427,84 @@ extern "C" f32 lbl_805634F4;
 extern "C" f32 lbl_80563534;
 #pragma push
 #pragma processor 750
-extern "C" void fn_80223280(void *arg0, s32 arg1) {
-    s32 temp_r4;
-    s32 var_r28;
-    s32 temp_r29;
-    char *temp_r30_2;
-    u32 scratch[4];
-    register f32 temp_f31;
-    register f32 temp_f30;
-    register f32 temp_f29;
-    register f32 temp_f28;
-    register f32 temp_f27;
-    register f32 temp_f2;
-    register f32 temp_f1;
-    register f32 temp_f30_2;
-    register f32 temp_f6;
-    register f32 temp_f28_2;
-    register f32 temp_f27_2;
-    temp_f30 = *(f32 *)((u8 *)arg0 + 0x408);
-    temp_f29 = temp_f30;
-    var_r28 = 0;
-    temp_f27 = lbl_805634EC;
-    temp_f28 = lbl_805634C4;
-    temp_f31 = lbl_805634F4 - (f32)*(s32 *)((u8 *)arg0 + 8);
-    scratch[0] = 0x43300000;
-    scratch[2] = 0x43300000;
-    goto loop_test;
-loop_body:
-        {
-        char *item = (char *)arg0 + var_r28 * 4;
-        if (var_r28 == **(s32 **)((u8 *)arg0 + 0x2CC)) {
-            temp_f29 = temp_f30;
-            temp_f30 += *(f32 *)((u8 *)arg0 + 0x400) + (*(f32 *)(item + 0x2F4) * temp_f28);
-            if (var_r28 + 1 < temp_r4) {
-                temp_f30 += *(f32 *)(item + 0x2F8) * temp_f28;
-            }
-        } else {
-            drawTextLine((char *)*(s32 **)(item + 0x244), *(s32 *)((u8 *)arg0 + 0x3FC), 0xFF000000, 0xC, temp_f27 + temp_f30, temp_f31 - temp_f27, *(f32 *)((u8 *)arg0 + 0x404), lbl_805634A8, lbl_805634A4);
-            drawTextLine((char *)*(s32 **)(item + 0x244), *(s32 *)((u8 *)arg0 + 0x3FC), fn_802236C8(arg0, var_r28), 0xC, temp_f30, temp_f31, *(f32 *)((u8 *)arg0 + 0x404), lbl_805634A8, lbl_805634A4);
-            temp_f30 += *(f32 *)((u8 *)arg0 + 0x400) + (*(f32 *)(item + 0x2F4) * temp_f28);
-            if (var_r28 + 1 < *(s32 *)((u8 *)arg0 + 0x2C8)) {
-                temp_f30 += *(f32 *)(item + 0x2F8) * temp_f28;
-            }
-        }
-        }
-        var_r28++;
-loop_test:
-    temp_r4 = *(s32 *)((u8 *)arg0 + 0x2C8);
-    if (var_r28 < temp_r4) goto loop_body;
-    var_r28 = **(s32 **)((u8 *)arg0 + 0x2CC);
-    temp_r29 = var_r28 * 4;
-    scratch[3] = screenWidthPx ^ 0x80000000;
-    temp_r30_2 = (char *)arg0 + temp_r29;
-    scratch[1] = screenHeightPx ^ 0x80000000;
-    temp_f2 = temp_f29 - (*(f32 *)(temp_r30_2 + 0x2F4) * lbl_805634C4);
-    temp_f1 = temp_f2 - (*(f32 *)((u8 *)arg0 + 0x400) * lbl_805634C4);
-    temp_f30_2 = lbl_80563534 + temp_f1;
-    scratch[3] = fn_80232B70(*(s32 *)((u8 *)arg0 + 0x3FC)) ^ 0x80000000;
-    temp_f6 = *(f32 *)((u8 *)arg0 + 0x404) * (f32)(*(f64 *)&scratch[2] - lbl_805634B8);
-    temp_f28_2 = *(f32 *)((u8 *)arg0 + 0x400) + *(f32 *)(temp_r30_2 + 0x2F4);
-    temp_f27_2 = lbl_805634EC + temp_f6;
-    ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(0x96646464, temp_f30_2, temp_f31 - lbl_805634EC, temp_f30_2 + temp_f28_2, temp_f31 - temp_f27_2 - lbl_80563534, lbl_805634A8);
-    ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(0x96282828, temp_f30_2, temp_f31 - lbl_805634EC, lbl_805634EC + temp_f30_2, temp_f31 - temp_f27_2 - lbl_80563534, lbl_805634A8);
-    ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(0x96282828, temp_f30_2, temp_f31 - lbl_805634EC, temp_f30_2 + temp_f28_2, temp_f31 - lbl_80563534, lbl_805634A8);
-    ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(0x96AAAAAA, temp_f30_2, (temp_f31 - temp_f27_2) - lbl_805634EC, temp_f30_2 + temp_f28_2, (temp_f31 - temp_f27_2) - lbl_80563534, lbl_805634A8);
-    ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(0x96AAAAAA, temp_f30_2 + temp_f28_2 - lbl_805634EC, temp_f31 - lbl_805634EC, temp_f30_2 + temp_f28_2, temp_f31 - temp_f27_2 - lbl_80563534, lbl_805634A8);
-    drawTextLine((char *)*(s32 *)((u8 *)arg0 + temp_r29 + 0x244), *(s32 *)((u8 *)arg0 + 0x3FC), 0xFF000000, 0xC, lbl_80563534 + temp_f29, temp_f31 - lbl_80563534, *(f32 *)((u8 *)arg0 + 0x404), lbl_805634A8, lbl_805634A4);
-    drawTextLine((char *)*(s32 *)(temp_r30_2 + 0x244), *(s32 *)((u8 *)arg0 + 0x3FC), fn_802236C8(arg0, var_r28), 0xC, lbl_805634EC + temp_f29, temp_f31 - lbl_805634EC, *(f32 *)((u8 *)arg0 + 0x404), lbl_805634A8, lbl_805634A4);
+extern "C" void fn_80223280(void *arg0, s32 arg1)
+{
+  s32 temp_r4;
+  s32 var_r28;
+  s32 temp_r29;
+  char *temp_r30_2;
+  u32 scratch[4];
+  register f32 temp_f31;
+  register f32 temp_f30;
+  register f32 temp_f29;
+  register f32 temp_f28;
+  register f32 temp_f27;
+  register f32 temp_f2;
+  register f32 temp_f1;
+  register f32 temp_f30_2;
+  register f32 temp_f6;
+  register f32 temp_f28_2;
+  register f32 temp_f27_2;
+  temp_f30 = *((f32 *) (((u8 *) arg0) + 0x408));
+  temp_f29 = temp_f30;
+  var_r28 = 0;
+  temp_f27 = lbl_805634EC;
+  temp_f28 = lbl_805634C4;
+  temp_f31 = lbl_805634F4 - ((f32) (*((s32 *) (((u8 *) arg0) + 8))));
+  scratch[0] = 0x43300000;
+  scratch[2] = 0x43300000;
+  goto loop_test;
+  loop_body:
+  {
+    char *item = ((char *) arg0) + (var_r28 * 4);
+    if (var_r28 == (*(*((s32 **) (((u8 *) arg0) + 0x2CC)))))
+    {
+      temp_f29 = temp_f30;
+      temp_f30 += (*((f32 *) (((u8 *) arg0) + 0x400))) + ((*((f32 *) (item + 0x2F4))) * temp_f28);
+      if ((var_r28 + 1) < temp_r4)
+      {
+        temp_f30 += (*((f32 *) (item + 0x2F8))) * temp_f28;
+      }
+    }
+    else
+    {
+      drawTextLine((char *) (*((s32 **) (item + 0x244))), *((s32 *) (((u8 *) arg0) + 0x3FC)), 0xFF000000, 0xC, temp_f27 + temp_f30, temp_f31 - temp_f27, *((f32 *) (((u8 *) arg0) + 0x404)), lbl_805634A8, lbl_805634A4);
+      drawTextLine((char *) (*((s32 **) (item + 0x244))), *((s32 *) (((u8 *) arg0) + 0x3FC)), fn_802236C8(arg0, var_r28), 0xC, temp_f30, temp_f31, *((f32 *) (((u8 *) arg0) + 0x404)), lbl_805634A8, lbl_805634A4);
+      temp_f30 += (*((f32 *) (((u8 *) arg0) + 0x400))) + ((*((f32 *) (item + 0x2F4))) * temp_f28);
+      if ((var_r28 + 1) < (*((s32 *) (((u8 *) arg0) + 0x2C8))))
+      {
+        temp_f30 += (*((f32 *) (item + 0x2F8))) * temp_f28;
+      }
+    }
+  }
+
+  var_r28++;
+  loop_test:
+  temp_r4 = *((s32 *) (((u8 *) arg0) + 0x2C8));
+
+  if (var_r28 < temp_r4)
+  {
+    goto loop_body;
+  }
+  var_r28 = *(*((s32 **) (((u8 *) arg0) + 0x2CC)));
+  temp_r29 = var_r28 * 4;
+  scratch[3] = screenWidthPx ^ 0x80000000;
+  temp_r30_2 = ((char *) arg0) + temp_r29;
+  scratch[1] = screenHeightPx ^ 0x80000000;
+  temp_f2 = temp_f29 - ((*((f32 *) (temp_r30_2 + 0x2F4))) * lbl_805634C4);
+  temp_f1 = temp_f2 - ((*((f32 *) (((u8 *) arg0) + 0x400))) * lbl_805634C4);
+  temp_f30_2 = lbl_80563534 + temp_f1;
+  scratch[3] = fontGlyphHeight(*((s32 *) (((u8 *) arg0) + 0x3FC))) ^ 0x80000000;
+  temp_f6 = (*((f32 *) (((u8 *) arg0) + 0x404))) * ((f32) ((*((f64 *) (&scratch[2]))) - lbl_805634B8));
+  temp_f28_2 = (*((f32 *) (((u8 *) arg0) + 0x400))) + (*((f32 *) (temp_r30_2 + 0x2F4)));
+  temp_f27_2 = lbl_805634EC + temp_f6;
+  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96646464, temp_f30_2, temp_f31 - lbl_805634EC, temp_f30_2 + temp_f28_2, (temp_f31 - temp_f27_2) - lbl_80563534, lbl_805634A8);
+  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96282828, temp_f30_2, temp_f31 - lbl_805634EC, lbl_805634EC + temp_f30_2, (temp_f31 - temp_f27_2) - lbl_80563534, lbl_805634A8);
+  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96282828, temp_f30_2, temp_f31 - lbl_805634EC, temp_f30_2 + temp_f28_2, temp_f31 - lbl_80563534, lbl_805634A8);
+  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96AAAAAA, temp_f30_2, (temp_f31 - temp_f27_2) - lbl_805634EC, temp_f30_2 + temp_f28_2, (temp_f31 - temp_f27_2) - lbl_80563534, lbl_805634A8);
+  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96AAAAAA, (temp_f30_2 + temp_f28_2) - lbl_805634EC, temp_f31 - lbl_805634EC, temp_f30_2 + temp_f28_2, (temp_f31 - temp_f27_2) - lbl_80563534, lbl_805634A8);
+  drawTextLine((char *) (*((s32 *) (((u8 *) arg0) + ((var_r28 * 4) + 0x244)))), *((s32 *) (((u8 *) arg0) + 0x3FC)), 0xFF000000, 0xC, lbl_80563534 + temp_f29, temp_f31 - lbl_80563534, *((f32 *) (((u8 *) arg0) + 0x404)), lbl_805634A8, lbl_805634A4);
+  drawTextLine((char *) (*((s32 *) (temp_r30_2 + 0x244))), *((s32 *) (((u8 *) arg0) + 0x3FC)), fn_802236C8(arg0, var_r28), 0xC, lbl_805634EC + temp_f29, temp_f31 - lbl_805634EC, *((f32 *) (((u8 *) arg0) + 0x404)), lbl_805634A8, lbl_805634A4);
 }
 #pragma pop
 extern "C" void fn_802235B4(void *arg0) {
@@ -7065,18 +7077,18 @@ extern "C" void *fn_8022435C(void *arg0, s32 arg1, void *arg2,
     register u8 *self = (u8 *)arg0;
     register s32 length = arg3;
     register s32 *link = arg4;
-    register s32 zero = 0;
+    s32 zero;
     char name[0x100];
 
     ((void *(*)(void *, void *))fn_80218F80)(self, resource);
     *(void **)self = lbl_8033E248;
     screenToCentered((f32 *)(self + 0x270), (f32 *)(self + 0x274),
-                *(s32 *)(resource + 8), *(s32 *)(resource + 0xc));
+                     *(s32 *)(resource + 8), *(s32 *)(resource + 0xc));
 
     *(f32 *)(self + 0x278) = (f32)*(s32 *)(resource + 0x14);
-    *(u8 *)(self + 0x260) = zero;
+    *(u8 *)(self + 0x260) = 0;
     *(f32 *)(self + 0x27c) = (f32)*(s32 *)(resource + 0x18);
-    *(u8 *)(self + 0x261) = zero;
+    *(u8 *)(self + 0x261) = 0;
 
     u32 top = *(u32 *)(resource + 0x9c) >> 31;
     *(u32 *)(self + 0x248) = top;
@@ -7091,6 +7103,7 @@ extern "C" void *fn_8022435C(void *arg0, s32 arg1, void *arg2,
 
     *(s32 *)(self + 0x254) =
         fn_80228F40(*(s32 *)(self + 4), *(s32 *)(self + 8));
+    zero = 0;
     *(s32 *)(self + 0x258) = zero;
     *(s32 *)(self + 0x25c) = length;
     *(s32 *)(self + 0x250) = initial;
@@ -7366,7 +7379,7 @@ extern "C" void *fn_80224B54(void *arg0, s32 arg1, void *arg2) {
     *(s32 *)(self + 0x24C) = *(s32 *)((u8 *)p2 + 0x90);
     *(s32 *)(self + 0x250) = *(s32 *)((u8 *)p2 + 4);
     {
-        s32 ticks = ((s32 (*)(void))fn_80232B70)();
+        s32 ticks = ((s32 (*)(void))fontGlyphHeight)();
         *(u8 *)(self + 0x299) = 0;
         *(s32 *)(self + 0x29C) = 0;
         *(f32 *)(self + 0x254) = *(f32 *)((u8 *)p2 + 0x1C) / (f32)ticks;
@@ -7478,7 +7491,7 @@ extern "C" void fn_80224E74(void *this_) {
         }
         f32 lh = (f32)(TB(0x10, s32) - TB(8, s32));
         yy += lbl_805634C4 * lh;
-        yy -= lbl_805634C4 * (f32)(n - 1) * TB(0x254, f32) * (f32)fn_80232B70(TB(0x248, s32));
+        yy -= lbl_805634C4 * (f32)(n - 1) * TB(0x254, f32) * (f32)fontGlyphHeight(TB(0x248, s32));
     }
     f64 f31 = yy;
     p = TB(0x244, char *);
@@ -7516,7 +7529,7 @@ extern "C" void fn_80224E74(void *this_) {
         s32 W = screenWidthPx;
         s32 H = screenHeightPx;
         f32 x = (f32)W / inv + xx;
-        f32 y = (f32)H * half - ((f32)f31 + (f32)row * (TB(0x254, f32) * (f32)fn_80232B70(TB(0x248, s32))));
+        f32 y = (f32)H * half - ((f32)f31 + (f32)row * (TB(0x254, f32) * (f32)fontGlyphHeight(TB(0x248, s32))));
         row++;
         if (TB(0x258, u8) == 0 && y < (f32)H * half - (hf + (f32)TB(8, s32))) {
             drawTextLine((char *)this_ + 0x259, TB(0x248, s32), TB(0x24C, s32), 10, x + hh, y, TB(0x254, f32) - lbl_805634B0, lbl_805634A8, lbl_805634A4);
@@ -7543,7 +7556,7 @@ extern f32 lbl_805634E0;
 
 /* Local names for the generated symbols the scrolling-list constructor uses. */
 #define Widget_construct  fn_80218F80  /* base widget ctor: vtable, bounds, flags */
-#define getFontHeight     fn_80232B70  /* font glyph height byte */
+#define getFontHeight     fontGlyphHeight  /* font glyph height byte */
 #define debugNew          operatorNewArray  /* tagged heap allocate ("new[]" source) */
 #define activeTime        getActiveTimeSeconds  /* accumulated active time, in seconds */
 #define packGridId        fn_80228F40  /* (column, row) -> grid element id */

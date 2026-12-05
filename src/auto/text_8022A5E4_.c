@@ -79,7 +79,7 @@ struct Record74 {
 };
 extern char *strstr(const char *, const char *);
 extern void fn_8022C9D0(void);
-extern int fn_80232B70(int);
+extern int fontGlyphHeight(int);
 extern void fn_8022A8E4(int);
 extern double lbl_80563590;
 extern float lbl_80563598;
@@ -432,10 +432,10 @@ void fn_8022ACFC(int unused, char *str, float *outMinX, float *outMinY, float *o
         n = *(int *)(p + 8);
         if (n != 0) {
             if (*(float *)(p + 0x34) < lbl_80563588) {
-                w = (float)n_a1 * (float)fn_80232B70(n);
+                w = (float)n_a1 * (float)fontGlyphHeight(n);
             } else {
-                d = (float)fn_80232B70(n);
-                w = (*(float *)(p + 0x34) * (float)(n_a1 * fn_80232B70(n))) / d;
+                d = (float)fontGlyphHeight(n);
+                w = (*(float *)(p + 0x34) * (float)(n_a1 * fontGlyphHeight(n))) / d;
             }
         }
         hgt = w;
@@ -455,7 +455,7 @@ void fn_8022ACFC(int unused, char *str, float *outMinX, float *outMinY, float *o
                     v = ((float (*)(void *, char *, int))fn_8022ABC8)(*(void **)(p + 8), str, len);
                     wid = (wid > v) ? wid : v;
                 } else {
-                    d = (float)fn_80232B70(*(int *)(p + 8));
+                    d = (float)fontGlyphHeight(*(int *)(p + 8));
                     v = (*(float *)(p + 0x34) * ((float (*)(void *, char *, int))fn_8022ABC8)(*(void **)(p + 8), str, len)) / d;
                     wid = (wid > v) ? wid : v;
                 }
@@ -559,7 +559,7 @@ void fn_8022B390(const char *unusedLabel, const char *text, int maxChars, int *o
             }
         } else {
             if (*(int *)((char *)ctx + 8) != 0) {
-                y += fn_80232B70(*(int *)((char *)ctx + 8));
+                y += fontGlyphHeight(*(int *)((char *)ctx + 8));
             } else if (*(int *)((char *)ctx + 4) != 0) {
                 y += fn_801E4BA8(*(int **)((char *)ctx + 4));
             }
@@ -609,7 +609,7 @@ int UIStyle_getTextOffsetX(int unused, const char *text)
             if (*(float *)((char *)style + 0x34) < lbl_80563588) {
                 scale = lbl_80563588;
             } else {
-                scale = *(float *)((char *)style + 0x34) / (float)fn_80232B70(*(int *)((char *)style + 8));
+                scale = *(float *)((char *)style + 0x34) / (float)fontGlyphHeight(*(int *)((char *)style + 8));
             }
             textWidth = (int)(scale * ((float (*)(void *, const char *, float))getTextWidth)(*(void **)((char *)style + 8), text, lbl_80563588));
         }
@@ -735,14 +735,14 @@ struct UIStyle {
             if (align & UI_VALIGN_TOP) {
                 float f = style->fontSize;
                 if (f < UI_FONT_SIZE_MIN) {
-                    above = fn_80232B70(style->vectorFont);
+                    above = fontGlyphHeight(style->vectorFont);
                 } else {
                     above = (int)f;
                 }
             } else if (align & UI_VALIGN_MIDDLE) {
                 float f = style->fontSize;
                 if (f < UI_FONT_SIZE_MIN) {
-                    int t = fn_80232B70(style->vectorFont);
+                    int t = fontGlyphHeight(style->vectorFont);
                     above = ((int)((unsigned int)t >> 31) + t) >> 1;
                 } else {
                     above = (int)(UI_HALF * f);
@@ -776,16 +776,16 @@ struct UIStyle {
                 scale = UI_FONT_SIZE_MIN;
             } else {
                 scale = style->fontSize /
-                    (float)fn_80232B70(style->vectorFont);
+                    (float)fontGlyphHeight(style->vectorFont);
             }
             align = style->align;
             if (align & UI_VALIGN_MIDDLE) {
-                prod = scale * (float)fn_80232B70(style->vectorFont);
+                prod = scale * (float)fontGlyphHeight(style->vectorFont);
                 below = (int)(prod * UI_HALF);
             } else if (align & UI_VALIGN_BASELINE) {
                 below = (int)(scale * (float)fn_80232B78(style->vectorFont));
             } else if (align & UI_VALIGN_BOTTOM) {
-                below = (int)(scale * (float)fn_80232B70(style->vectorFont));
+                below = (int)(scale * (float)fontGlyphHeight(style->vectorFont));
             } else {
                 below = 0;
             }
@@ -1058,7 +1058,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
         drawSolidRect(*(int *)(entry + 0x20), sp18, sp14, sp18 + farg3, sp14 - farg4, farg2);
     }
     if ((i19 != 0) && (*(int *)((char *)base + 8) != 0)) {
-        i30 = fn_80232B70(*(int *)((char *)base + 8));
+        i30 = fontGlyphHeight(*(int *)((char *)base + 8));
         tret = fn_8022AB94(i19, 0xA);
         fl = *(int *)((char *)base + 0x38);
         i24 = tret + 1;
@@ -1299,7 +1299,7 @@ float fn_8022CA40(void *obj) {
     if (*(float *)((char *)obj + 0x34) < 1.0f)
         return 1.0f;
     else {
-        int count = fn_80232B70(*(int *)((char *)obj + 8));
+        int count = fontGlyphHeight(*(int *)((char *)obj + 8));
         return *(float *)((char *)obj + 0x34) / (float)count;
     }
 }
@@ -1390,7 +1390,7 @@ float fn_8022CA40(void *obj) {
 }
 
 extern double lbl_80563590;
-extern int fn_80232B70(int);
+extern int fontGlyphHeight(int);
 extern char lbl_8033FF98[];
 extern int stricmp(const char *, const char *);
 /* Look up a UI/style name in the style table (name/id pairs) and return its id,

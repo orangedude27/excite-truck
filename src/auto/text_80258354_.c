@@ -558,7 +558,7 @@ found:
 
 #pragma pop
 extern int stricmp(const char *, const char *);
-extern int fn_80232B70(int, int, int);
+extern int fontGlyphHeight(int, int, int);
 extern double lbl_80563AD8;
 
 /* The per-text object UIObjects_impl keeps (0x14 bytes, alloc name "gText";
@@ -617,7 +617,7 @@ found:
         mask = (unsigned int)flags & 0x78;
         temp = __rlwimi(temp, old, 0, 0, 28);
         text->flags = (temp & ~0x58U) | mask;
-        divisor = fn_80232B70((int)text->font, temp, old);
+        divisor = fontGlyphHeight((int)text->font, temp, old);
         text->scale = (float)height / (float)divisor;
         text->value = value;
         return text;

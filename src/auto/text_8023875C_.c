@@ -3,7 +3,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_8023875C(int, int, const char *, int, int);
-extern int fn_80232B70(int); /* fontHeight: a font's height byte (u8 at font+4) */
+extern int fontGlyphHeight(int); /* fontHeight: a font's height byte (u8 at font+4) */
 extern int fn_802344B0(void);
 extern int fn_802346C8(void);
 extern int fn_802344C4(int);
@@ -138,7 +138,7 @@ void fn_802389E4(void) {
 int fn_80238A20(void) {
     #define uiFont      lbl_8055F0D4 /* the UI font handle, 0 until loaded */
     #define uiTextScale lbl_805636F0 /* 0.4f */
-    #define fontHeight  fn_80232B70  /* a font's height byte */
+    #define fontHeight  fontGlyphHeight  /* a font's height byte */
 
     return (int)(uiTextScale * (float)fontHeight(uiFont));
 

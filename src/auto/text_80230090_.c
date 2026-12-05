@@ -287,7 +287,7 @@ void fn_80230650(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
 void drawTextWithYWrap(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
                  f32 farg0, f32 farg1, f32 farg2, f32 farg3,
                  f32 farg4, f32 farg5, f32 farg6, s32 arg_sp0) {
-    extern s32 fn_80232B70(s32);
+    extern s32 fontGlyphHeight(s32);
     extern void drawTextLine(s32, s32, s32, s32, f32, f32, f32, f32, f32);
     extern f32 lbl_80563620, lbl_80563624;
     f32 clampedY, wrappedBaseY;
@@ -297,7 +297,7 @@ void drawTextWithYWrap(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
     s32 needsWrap;
     (void)arg_sp0;
     heightScale = farg3;
-    temp_f1 = (f32)fn_80232B70(arg1);
+    temp_f1 = (f32)fontGlyphHeight(arg1);
     textOffsetY = farg5 * farg4;
     heightOffset = heightScale * temp_f1;
     minY = lbl_80563620 - farg6;

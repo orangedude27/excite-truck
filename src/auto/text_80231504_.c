@@ -1032,7 +1032,7 @@ char_test:
     return (width + height) * *(f32 *)((u8 *)fn_8022EDC4() + 0x38);
 }
 /* Return a font's height byte (stored at offset 4), used as the glyph size for text layout and scaling. */
-u8 fn_80232B70(void *font) {
+u8 fontGlyphHeight(void *font) {
     return ((u8 *)font)[4];
 }
 
@@ -1177,12 +1177,12 @@ void fn_80232D3C(u8 *text, s32 font, s32 color, s32 x, s32 flags, f32 y, f32 sca
     }
 }
 #pragma pop
-extern u8 fn_80232B70(void *);
+extern u8 fontGlyphHeight(void *);
 extern void queueTextDraw(s32, s32, s32, s32, f32, f32, f32);
 extern f32 getTextWidth(s32, char *, f32);
 /* Readable aliases for the pieces Text_drawWordWrapped wraps text with; the game's own
  * symbols keep their placeholder names. */
-#define gTextFontHeight fn_80232B70   /* the font's line height, one byte into the font */
+#define gTextFontHeight fontGlyphHeight   /* the font's line height, one byte into the font */
 #define gTextMeasureWidth getTextWidth /* pixel width of a string in a font, plus extra spacing */
 #define gTextDrawLine drawTextLine     /* draw one line of text now */
 #define gTextQueueDraw queueTextDraw    /* queue one line of text to be drawn */

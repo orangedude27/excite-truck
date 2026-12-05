@@ -32,7 +32,7 @@ extern void queueTextDraw(char *, s32, s32, s32, f32, f32, f32);
 extern f64 lbl_80560268;
 extern f64 lbl_805602D8;
 extern s32 fn_8023441C(void);
-extern s32 fn_80232B70(s32);
+extern s32 fontGlyphHeight(s32);
 extern f32 fn_80011EDC(void);
 extern s32 loadFontTexture(s32);
 extern char lbl_802FC414[];
@@ -283,7 +283,7 @@ extern s32 lbl_80558A90;
 extern f32 lbl_805602C8;
 extern f64 lbl_80560268;
 extern s32 fn_8023441C(void);
-extern s32 fn_80232B70(s32);
+extern s32 fontGlyphHeight(s32);
 extern f32 fn_80011EDC(void);
 extern s32 loadFontTexture(s32);
 extern char lbl_802FC414[];
@@ -302,7 +302,7 @@ void fn_8000F464(void) {
     }
 }
 
-extern s32 fn_80232B70(s32);
+extern s32 fontGlyphHeight(s32);
 extern s32 lbl_8055D490;
 extern f32 lbl_805602C8;
 extern f64 lbl_80560268;
@@ -654,7 +654,7 @@ void fn_8000FBE8(f32 arg0, f32 arg1, f32 arg2) {
 #pragma processor 750
 #pragma paired_single off
 void drawValueBanner(s32 value, s32 arg1) {
-    extern s32 fn_80232B70(s32);
+    extern s32 fontGlyphHeight(s32);
     extern f32 fn_80011E54(void);
     extern f32 fn_80011E70(void);
     extern f32 getPictureWidth(s32, s32);
@@ -675,7 +675,7 @@ void drawValueBanner(s32 value, s32 arg1) {
 
     /* Draw the value banner: a centered value string with a black shadow, flanked
      * by two frames from the interlude-art sheet when that sheet is present. */
-    temp_f1 = (f32)fn_80232B70(lbl_8055D4C4);
+    temp_f1 = (f32)fontGlyphHeight(lbl_8055D4C4);
     textScale = lbl_80560300 / temp_f1;
     baseX = fn_80011E70();
     baseY = fn_80011E54();
@@ -741,7 +741,7 @@ extern f32 lbl_805602B0, lbl_805602E8;
     extern void fn_80010E94(f32, f32, f32, f32, s32, s32);
     /* Scale the UI font so a line is INTERLUDE_TEXT_HEIGHT pixels tall, and lay
      * the text out centred on the screen's horizontal middle. */
-    f32 textScale = INTERLUDE_TEXT_HEIGHT / (f32)fn_80232B70(INTERLUDE_FONT);
+    f32 textScale = INTERLUDE_TEXT_HEIGHT / (f32)fontGlyphHeight(INTERLUDE_FONT);
     f32 centerX = fn_80011E70();
     f32 baseY = INTERLUDE_BOTTOM_GAP + fn_80011E60();
     f32 textWidth = textScale * ((f32 (*)(s32, const char *, f32))getTextWidth)(
@@ -1030,7 +1030,7 @@ f32 scaledTextHeight(f32 value) {
     /* Scale a value by the UI text scale factor (lbl_805602C8) and a count
      * queried from the UI/font object (lbl_8055D490). */
     f32 count;
-    count = (f32)fn_80232B70(lbl_8055D490);
+    count = (f32)fontGlyphHeight(lbl_8055D490);
     return lbl_805602C8 * (value * count);
 }
 #pragma pop
@@ -1039,14 +1039,14 @@ f32 scaledTextHeight(f32 value) {
 s32 fn_80010964(s32 value) {
 #define gDefaultFont lbl_8055D490
 #define gScaleDivisor lbl_80558A90
-#define getFontMetric fn_80232B70
+#define getFontMetric fontGlyphHeight
     return (s32)(value * getFontMetric(gDefaultFont)) / (s32)gScaleDivisor;
 #undef getFontMetric
 #undef gDefaultFont
 #undef gScaleDivisor
 }
 
-extern s32 fn_80232B70(s32);
+extern s32 fontGlyphHeight(s32);
 extern s32 lbl_8055D490;
 extern s32 lbl_80558A90;
 extern f32 lbl_805602C8;
@@ -2789,7 +2789,7 @@ void fn_8000F0E4(void) {
 
     fontHandle = fn_8023441C();
     defaultUiFontHandle = fontHandle;
-    fontSize = (f32)fn_80232B70(fontHandle);
+    fontSize = (f32)fontGlyphHeight(fontHandle);
     uiTextScaleMetric = (s32)(uiTextScaleMultiplier * fontSize);
     *(f32 *)&uiScaleFactor = fn_80011EDC();
     bigTextTextureHandle = loadFontTexture((s32)bigTextTextureName);
