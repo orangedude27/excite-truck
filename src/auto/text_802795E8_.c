@@ -34,10 +34,10 @@ void *arg0;
 
     memset(arg0, 0, 0x2B4);
     value = lbl_805640F0;
+    offset = 0;
     *(s32 *)((char *)arg0 + 0x298) = 0;
     *(f32 *)((char *)arg0 + 0x290) = value;
     p = (unsigned char *)arg0;
-    offset = 0;
     for (count = 10; count != 0; --count) {
         p[0] = 0x80;
         p[1] = 0x80;
@@ -185,7 +185,7 @@ extern f32 lbl_805640F0;
 extern f32 lbl_805640F4;
 extern f32 lbl_805640F0;
 #pragma opt_propagation off
-unsigned char fn_802798F0(u32 from, u32 to, f32 weight) {
+unsigned char lerpByteClamped(u32 from, u32 to, f32 weight) {
     /* Interpolate two byte values by weight, bias by +/-0.5 to round to the
        nearest integer, then clamp that integer to [0,255] and return it as a byte. */
     s32 masked;
@@ -201,7 +201,7 @@ unsigned char fn_802798F0(u32 from, u32 to, f32 weight) {
     return (unsigned char)((masked < 0xFF) ? masked : 0xFF);
 }
 #pragma opt_propagation reset
-extern unsigned char fn_802798F0(unsigned int, unsigned int, float);
+extern unsigned char lerpByteClamped(unsigned int, unsigned int, float);
 extern float lbl_80564100, lbl_80564104;
 #pragma dont_inline on
 #pragma processor 603
@@ -231,10 +231,10 @@ void fn_802799EC(void *arg0, float amount) {
     p = base;
     *(int *)(base + 0x298) = 0;
     for (i = 0; i < 0xA4; i++, p += 4) {
-        p[0] = fn_802798F0(p[0], 0x80, factor);
-        p[1] = fn_802798F0(p[1], 0x80, factor);
-        p[2] = fn_802798F0(p[2], 0x80, factor);
-        p[3] = fn_802798F0(p[3], 0, factor);
+        p[0] = lerpByteClamped(p[0], 0x80, factor);
+        p[1] = lerpByteClamped(p[1], 0x80, factor);
+        p[2] = lerpByteClamped(p[2], 0x80, factor);
+        p[3] = lerpByteClamped(p[3], 0, factor);
     }
     base[0x2A0] = 0;
     base[0x2A1] = 0;
