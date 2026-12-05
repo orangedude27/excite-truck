@@ -3507,20 +3507,20 @@ extern "C" const char STR_RESOURCE_TYPE_MISMATCH[];
 /* Open an async resource stream: find path's entry with the requested type tag,
  * write its id to *outId and return an "AsyncResource" request holding the entry
  * and its manager; on a tag mismatch log "ResourceGetStream" and return 0. */
-extern "C" s32 openResourceStream(s32 path, s32 typeTag, s32 outId) {
-    long index;
-    long result = 0;
+/* Open an async resource stream for path with the expected type tag: write the entry's id to *idOut and return an 0x18-byte "AsyncResource" request bound to the entry and its manager; a type mismatch logs "ResourceGetStream: type mismatch" and returns 0. */ extern "C" s32 openResourceStream(s32 path, s32 typeTag, s32 idOut) {
+    long entryIndex;
+    long request = 0;
     struct ResManager *manager;
     struct ResEntry *entry;
 
-    manager = (struct ResManager *)((struct ResManager *(*)(s32, s32 *, s32))findResourceEntry)(path, &index, 1);
+    manager = (struct ResManager *)((struct ResManager *(*)(s32, s32 *, s32))findResourceEntry)(path, &entryIndex, 1);
     if (manager != 0) {
-        entry = (struct ResEntry *)(manager->entries + index * 0x44);
+        entry = (struct ResEntry *)(manager->entries + entryIndex * 0x44);
         if (entry->dataTag == (u32)typeTag) {
-            *(s32 *)outId = entry->id;
-            register void *allocation = fn_8012A570(0x18, (void *)STR_ASYNC_RESOURCE_POOL);
-            volatile s32 *fields = (volatile s32 *)allocation;
-            if (allocation != 0) {
+            *(s32 *)idOut = entry->id;
+            register void *newRequest = fn_8012A570(0x18, (void *)STR_ASYNC_RESOURCE_POOL);
+            volatile s32 *fields = (volatile s32 *)newRequest;
+            if (newRequest != 0) {
                 fields[ASYNC_REQ_HANDLE] = -1;
                 fields[ASYNC_REQ_DATA] = 0;
                 fields[ASYNC_REQ_ENTRY] = 0;
@@ -3529,33 +3529,33 @@ extern "C" s32 openResourceStream(s32 path, s32 typeTag, s32 outId) {
                 fields[ASYNC_REQ_MAGIC] = ASYNC_RESOURCE_MAGIC;
             }
             fields[ASYNC_REQ_ENTRY] = (s32)entry;
-            result = (s32)allocation;
+            request = (s32)newRequest;
             fields[ASYNC_REQ_MANAGER] = (s32)manager;
         } else {
-            u8 wantedTagText[5];
-            u8 entryTagText[5];
-            u8 swap0;
-            u8 swap1;
-            *(u32 *)wantedTagText = (u32)typeTag;
-            swap0 = wantedTagText[0];
-            wantedTagText[0] = wantedTagText[3];
-            wantedTagText[3] = swap0;
-            swap1 = wantedTagText[1];
-            wantedTagText[1] = wantedTagText[2];
-            wantedTagText[2] = swap1;
-            wantedTagText[4] = 0;
-            *(u32 *)entryTagText = entry->dataTag;
-            swap0 = entryTagText[0];
-            entryTagText[0] = entryTagText[3];
-            entryTagText[3] = swap0;
-            swap1 = entryTagText[1];
-            entryTagText[1] = entryTagText[2];
-            entryTagText[2] = swap1;
-            entryTagText[4] = 0;
-            Abend_Log(STR_RESOURCE_TYPE_MISMATCH, wantedTagText, entryTagText);
+            u8 wantedTag[5];
+            u8 entryTag[5];
+            u8 tagByte0;
+            u8 tagByte1;
+            *(u32 *)wantedTag = (u32)typeTag;
+            tagByte0 = wantedTag[0];
+            wantedTag[0] = wantedTag[3];
+            wantedTag[3] = tagByte0;
+            tagByte1 = wantedTag[1];
+            wantedTag[1] = wantedTag[2];
+            wantedTag[2] = tagByte1;
+            wantedTag[4] = 0;
+            *(u32 *)entryTag = entry->dataTag;
+            tagByte0 = entryTag[0];
+            entryTag[0] = entryTag[3];
+            entryTag[3] = tagByte0;
+            tagByte1 = entryTag[1];
+            entryTag[1] = entryTag[2];
+            entryTag[2] = tagByte1;
+            entryTag[4] = 0;
+            Abend_Log(STR_RESOURCE_TYPE_MISMATCH, wantedTag, entryTag);
         }
     }
-    return result;
+    return request;
 }
 /* Return the 0x800-aligned size of an open resource: round_up(base + size) - round_down(base). */
 extern "C" s32 getResourceSizeAligned(void *handle) {
