@@ -21355,7 +21355,7 @@ extern "C" void fn_800D1300(void *arg0) {
     ((homebutton::Controller *)arg0)->m_stopTiming = 0;
 }
 
-extern "C" u8 fn_8005EE80(s32);
+extern "C" u8 WPADGetDeviceHandle(s32);
 // Watches this controller's remote-speaker tone: while a tone is active it
 // tracks whether it is still playing, drops the request after a 1 s gap, and
 // schedules the soundOn callback alarm once the tone has run for 8 minutes or
@@ -21394,7 +21394,7 @@ extern "C" void updateSound__Q210homebutton10ControllerFv(void *arg0) {
                 soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext);
             self->m_alarmPending = 1;
         }
-    } else if (self->m_alarmPending == 0 && fn_8005EE80(sound) <= 0x55) {
+    } else if (self->m_alarmPending == 0 && WPADGetDeviceHandle(sound) <= 0x55) {
         s32 id = self->m_channel;
         if (fn_80060C7C((void *)id) != 0) {
             OSAlarm *alarm;

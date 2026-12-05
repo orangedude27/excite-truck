@@ -411,7 +411,7 @@ extern int KPADRead(int, void *, int);
 extern int WPADProbe(int, int *);
 extern void WPADiClearQueue(int);
 extern void WPADiDisableRecalibration(int);
-extern unsigned char fn_8005EE80(int);
+extern unsigned char WPADGetDeviceHandle(int);
 extern int WPADiRequestStatusAsync(int, int, void *);
 extern int HomeMenu_isActive(void);
 extern void HomeMenu_processRequest(void);
@@ -523,7 +523,7 @@ void rjoyPollControllers(void) {
                     ((void (*)(const char *, ...))Abend_Log)(
                         formatBase + 0xA8, channel);
                 }
-                record[0x630] = fn_8005EE80(channel);
+                record[0x630] = WPADGetDeviceHandle(channel);
                 if (HomeMenu_isActive() == 0)
                     ((void (*)(int, int))fn_802E7920)(channel, 0x3091);
                 fn_802E7DDC(record, record + 0xC8);
