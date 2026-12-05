@@ -42,6 +42,7 @@ u16 CharStrmReader::ReadNextCharUTF16() {
     NW4HBMAssertPointerValid_Line(this, 129);
     NW4HBMAssertPointerValid_Line(mCharStrm, 130);
     NW4HBMAlign2_Line(mCharStrm, 131);
+    // Read the next UTF-16 character from the stream and advance past it.
     byte2_t code = GetChar<u16>(0);
     StepStrm<u16>(1);
 
