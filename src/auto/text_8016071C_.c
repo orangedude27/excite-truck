@@ -47,7 +47,7 @@ extern "C" void buildGradeHandler(void *sourceObj) {
 #pragma cplusplus off
 /* Restore the fallback five-entry rank-bound table lbl_8042FD60 to its default
  * thresholds from the constant table lbl_802F9490 (used when no handler is bound). */
-void fn_801607BC(void) {
+void resetGradeDefaults(void) {
     int default0 = lbl_802F9490[0];
     int default1 = lbl_802F9490[1];
     int default2 = lbl_802F9490[2];
@@ -158,7 +158,7 @@ extern "C" void initGradeSchedule(void) {
     }
     if (succeeded == 0) {
         Abend_Log(base + 0x88);
-        fn_801607BC();
+        resetGradeDefaults();
     }
 }
 #pragma use_lmw_stmw on
