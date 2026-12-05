@@ -5435,7 +5435,7 @@ void fn_80120084(void *block) {
 }
 
 void fn_80120834(s32, s32 *, f32 *);
-void fn_80120B6C(s32, s32 *, f32 *);
+void buildFFTTrigTable(s32, s32 *, f32 *);
 void fftForwardTransform(s32, void *, s32, s32, void *);
 void fftInverseRadix4Core(s32, void *, s32, s32, void *);
 void fn_801250CC(s32, s32, s32, s32);
@@ -5455,7 +5455,7 @@ void fn_801252D8(s32, f32 *, s32, f32 *);
     size2 = *(s32 *)(table + 4);
     if (length > size2 * 4) {
         size2 = length >> 2;
-        fn_80120B6C(size2, (s32 *)table, (f32 *)((u8 *)work + size1 * 4));
+        buildFFTTrigTable(size2, (s32 *)table, (f32 *)((u8 *)work + size1 * 4));
     }
     if (direction >= 0) {
         if (length > 4) {
@@ -5491,7 +5491,7 @@ void fn_801252D8(s32, f32 *, s32, f32 *);
 void fn_801254E4(s32, f32 *, s32, f32 *);
 /* Ooura in-place real FFT/DCT of count floats in data: sign >= 0 is forward,
  * sign < 0 is inverse.  info holds the twiddle/cosine table sizes and a
- * bit-reversal map; work holds the tables.  fn_80120834/fn_80120B6C build them,
+ * bit-reversal map; work holds the tables.  fn_80120834/buildFFTTrigTable build them,
  * fftForwardTransform/fftInverseRadix4Core are the complex-FFT stages, and fn_801250CC/
  * fn_801252D8/fn_801254E4 are the real-FFT folds; the two-point passes apply
  * the DCT symmetry. */
@@ -5510,7 +5510,7 @@ void fn_801254E4(s32, f32 *, s32, f32 *);
     cosLen = *(s32 *)(params + 4);
     if (count > cosLen) {
         cosLen = count;
-        fn_80120B6C(count, (s32 *)params, (f32 *)tables + twiddleLen);
+        buildFFTTrigTable(count, (s32 *)params, (f32 *)tables + twiddleLen);
     }
     if (sign < 0) {
         endValue = *(f32 *)((u8 *)samples + (count - 1) * 4);
@@ -5632,7 +5632,7 @@ extern f64 sin(f64);
 extern f32 lbl_80561210;
 extern f32 lbl_80561214;
 extern f64 lbl_80561228;
-void fn_80120B6C(s32 arg0, s32 *arg1, f32 *arg2) {
+void buildFFTTrigTable(s32 arg0, s32 *arg1, f32 *arg2) {
     /* Builds a trig lookup table for length arg0: stores cos(π/2*i/half)*0.5
        in arg2[i] and sin(π/2*i/half)*0.5 in arg2[arg0-i] for i in [1,half). */
     s32 i;
