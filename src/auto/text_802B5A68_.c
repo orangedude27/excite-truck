@@ -23,7 +23,7 @@ extern u8 lbl_8055FA58;
 extern s32 fn_80204054(void *, s32, s32, void *, s32, s32);
 extern void *DrawList_getCurrentMatrix(void);
 __declspec(section ".data") extern s32 lbl_804BE7D8;
-extern void **lbl_8055FA48;
+extern void **gDebugHandler;
 __declspec(section ".sdata") extern const char lbl_8055CE68[], lbl_8055CEB8[], lbl_8055CEC0[];
 extern void fn_801473F8(void *, const char *, const char *, ...);
 extern void fn_801476C4(void *);
@@ -751,7 +751,7 @@ extern "C" void fn_802B676C(void) {
         virtual Dummy_802B676C *m1(void *);
     };
     s32 *state = ((s32 *(*)())fn_802B5B6C)();
-    Dummy_802B676C *uiRoot = (Dummy_802B676C *)lbl_8055FA48;
+    Dummy_802B676C *uiRoot = (Dummy_802B676C *)gDebugHandler;
     uiRoot = uiRoot->m1(lbl_8034A6A0);
     formatDebugTextEntry(uiRoot, lbl_8034A790, *state);
 }
@@ -769,7 +769,7 @@ extern "C" void fn_802B67C8(s32 index) {
         virtual void v0(); virtual void v1(); virtual void v2();
         virtual void *getStyle(s32);
     };
-    StyleFactory *system = (StyleFactory *)lbl_8055FA48;
+    StyleFactory *system = (StyleFactory *)gDebugHandler;
     void *style = system->getStyle(index);
     ((void (*)(void *, s32))fn_80147FF0)(style, *(s32 *)((char *)style + 0x18));
 }
@@ -816,15 +816,15 @@ extern "C" void fn_802B6804(void) {
     Record second;
 
     {
-        Dummy *obj = (Dummy *)lbl_8055FA48;
+        Dummy *obj = (Dummy *)gDebugHandler;
         void *timing;
 
         fn_802B67C8((s32)(strs + 0x208));
-        obj = (Dummy *)lbl_8055FA48;
+        obj = (Dummy *)gDebugHandler;
         recordA = obj->call(strs + 0x218);
-        obj = (Dummy *)lbl_8055FA48;
+        obj = (Dummy *)gDebugHandler;
         recordB = obj->call(strs + 0x228);
-        obj = (Dummy *)lbl_8055FA48;
+        obj = (Dummy *)gDebugHandler;
         timing = obj->get(strs + 0x238);
         step = *(f32 *)((u8 *)timing + 0x14);
     }
@@ -895,11 +895,11 @@ extern "C" void fn_802B69FC(void) {
         virtual Dummy_802B69FC *m1(void *);
     };
     char *base = lbl_8034A598;
-    Dummy_802B69FC *manager = (Dummy_802B69FC *)lbl_8055FA48;
+    Dummy_802B69FC *manager = (Dummy_802B69FC *)gDebugHandler;
 
     manager = manager->m1(base + 0x134);
     formatDebugTextEntry(manager, base + 0x244);
-    manager = (Dummy_802B69FC *)lbl_8055FA48;
+    manager = (Dummy_802B69FC *)gDebugHandler;
     manager = manager->m1(base + 0x160);
     formatDebugTextEntry(manager, base + 0x258);
 }
@@ -1458,11 +1458,11 @@ extern "C" void fn_802B7884(void *arg0) {
     };
     register char *base = lbl_8034A598;
     register void *saved = arg0;
-    Dummy *obj = (Dummy *)lbl_8055FA48;
+    Dummy *obj = (Dummy *)gDebugHandler;
     void *result = obj->call(base + 0x144);
     formatDebugTextEntry(result, (const char *)saved);
     char *selection = fn_802B6270() ? base + 0x288 : base + 0x294;
-    obj = (Dummy *)lbl_8055FA48;
+    obj = (Dummy *)gDebugHandler;
     result = obj->call(base + 0x150);
     formatDebugTextEntry(result, selection);
 }
@@ -1472,7 +1472,7 @@ extern "C" void fn_802B7884(void *arg0) {
 extern "C" void setupBrushColumn(void) {
     /* Refresh the brush column of the "tedash.val" debug panel.
      *
-     * lbl_8055FA48 is the panel root; virtual +0x04 looks a pane up by name and
+     * gDebugHandler is the panel root; virtual +0x04 looks a pane up by name and
      * +0x0C looks a data object up by name.  Used here:
      *   "matmap_col" - object whose +0x14 float is one row's vertical step
      *   kBrushColumn - the column whose own 0x20-byte row is the template that
@@ -1512,7 +1512,7 @@ extern "C" void setupBrushColumn(void) {
 #define kNoSelection    (base + 0x2D0) /* shown when the index is out of range */
 #define kBrushesCaption lbl_8055CEA8   /* "Brushes" */
 #define kFormatS        lbl_8055CE70   /* "%s" */
-#define kPanelRoot      lbl_8055FA48   /* the "tedash.val" debug panel */
+#define kPanelRoot      gDebugHandler   /* the "tedash.val" debug panel */
 #define kBrushList      lbl_804BE7D8   /* { entries; count; capacity }, 0x128 each */
 #define kSelectedBrush  lbl_8055FA2C   /* brush picked from the drop-down */
 #define kRefSeconds     lbl_8055FA10   /* reference time, fn_802B6228() */
@@ -1610,7 +1610,7 @@ extern "C" s32 fn_802B1C1C(s32, s32);
 __declspec(section ".sdata") extern const char lbl_8055CEB0[];
 /* Debug overlay: rebuild the water-layer list in the "tedash.val" debug panel.
  *
- * lbl_8055FA48 is the panel root; virtual +0x04 looks a pane up by name and
+ * gDebugHandler is the panel root; virtual +0x04 looks a pane up by name and
  * +0x0C looks a data object up by name.  Used here:
  *   "matmap_col"   - object whose +0x14 float is one row's vertical step
  *   "layer_dropdown" - the drop-down whose caption is set to "Layers"
@@ -1648,7 +1648,7 @@ s32 rebuildDebugWaterLayerList(void) {
 #define kNoLayers      (base + 0x2F4)  /* "No Layers" */
 #define kLayersCaption lbl_8055CEB0    /* "Layers" */
 #define kFormatS       lbl_8055CE70    /* "%s" */
-#define kPanelRoot     lbl_8055FA48    /* the "tedash.val" debug panel */
+#define kPanelRoot     gDebugHandler    /* the "tedash.val" debug panel */
 #define kSelectedLayer lbl_8055FA28    /* layer picked from the drop-down */
 #define kRefSeconds    lbl_8055FA08    /* reference time, fn_802B61E0() */
 #define kBaseSeconds   ((f32 *)&lbl_8055FA08)[1] /* base stamp */
@@ -1769,7 +1769,7 @@ extern "C" void fn_802B7D4C(void) {
 
     if (lbl_8055FA40 == 6) {
 
-        formatDebugTextEntry(((Dummy *)lbl_8055FA48)->call(lbl_8055CE68), base + 0x32C);
+        formatDebugTextEntry(((Dummy *)gDebugHandler)->call(lbl_8055CE68), base + 0x32C);
         return;
     }
     object = ((void *(*)(void))fn_802B5B6C)();
@@ -1781,9 +1781,9 @@ extern "C" void fn_802B7D4C(void) {
     status = base + 0x338;
     if (*state != 0) status = lbl_8055CEB8;
 
-    formatDebugTextEntry(((Dummy *)lbl_8055FA48)->call(base + 0x118), lbl_8055CE70, status);
+    formatDebugTextEntry(((Dummy *)gDebugHandler)->call(base + 0x118), lbl_8055CE70, status);
 
-    object = ((Dummy *)lbl_8055FA48)->call(base + 0x344);
+    object = ((Dummy *)gDebugHandler)->call(base + 0x344);
     first.name = *(void **)object;
     ((s32 *)&first)[1] = ((s32 *)object)[1];
     ((s32 *)&first)[2] = ((s32 *)object)[2];
@@ -1793,7 +1793,7 @@ extern "C" void fn_802B7D4C(void) {
     first.unk18 = ((s32 *)object)[6];
     first.unk1C = ((s32 *)object)[7];
 
-    object = ((Dummy *)lbl_8055FA48)->call(base + 0x354);
+    object = ((Dummy *)gDebugHandler)->call(base + 0x354);
     second.name = *(void **)object;
     ((s32 *)&second)[1] = ((s32 *)object)[1];
     ((s32 *)&second)[2] = ((s32 *)object)[2];
@@ -1803,7 +1803,7 @@ extern "C" void fn_802B7D4C(void) {
     second.unk18 = ((s32 *)object)[6];
     second.unk1C = ((s32 *)object)[7];
 
-    step = *(f32 *)((u8 *)((Dummy *)lbl_8055FA48)->get(base + 0x238) + 0x14);
+    step = *(f32 *)((u8 *)((Dummy *)gDebugHandler)->get(base + 0x238) + 0x14);
     i = 0;
     offset = 0;
     for (; i < workspace[1]; ++i) {
@@ -1832,15 +1832,15 @@ extern "C" void fn_802B7D4C(void) {
     if (fn_802B5B74(selected)) {
         fn_802B67C8((s32)(base + 0x36C));
 
-        fn_801476C4(((Dummy *)lbl_8055FA48)->call(base + 0x378));
-        fn_801473F8(lbl_8055FA48, base + 0x384, lbl_8055CE70, selected[0]);
+        fn_801476C4(((Dummy *)gDebugHandler)->call(base + 0x378));
+        fn_801473F8(gDebugHandler, base + 0x384, lbl_8055CE70, selected[0]);
 
-        formatDebugTextEntry(((Dummy *)lbl_8055FA48)->call(base + 0x390), lbl_8055CEC0, ((f32 *)selected[2])[0]);
+        formatDebugTextEntry(((Dummy *)gDebugHandler)->call(base + 0x390), lbl_8055CEC0, ((f32 *)selected[2])[0]);
 
-        formatDebugTextEntry(((Dummy *)lbl_8055FA48)->call(base + 0x3A0), lbl_8055CEC0, ((f32 *)selected[2])[1]);
+        formatDebugTextEntry(((Dummy *)gDebugHandler)->call(base + 0x3A0), lbl_8055CEC0, ((f32 *)selected[2])[1]);
     }
 
-    formatDebugTextEntry(((Dummy *)lbl_8055FA48)->call(lbl_8055CE68), base + 0x3B0, lbl_8055FA40 + 1);
+    formatDebugTextEntry(((Dummy *)gDebugHandler)->call(lbl_8055CE68), base + 0x3B0, lbl_8055FA40 + 1);
     workspace[0] = 0;
     workspace[1] = 0;
     workspace[2] = 0;
@@ -2103,7 +2103,7 @@ public:
 extern "C" void fn_802B869C(void) {
     /* Poll for an input event and apply its UI config when the active handler allows it. */
     s32 event[6];
-    if (((Dummy_802B869C *)lbl_8055FA48)->f8() == 0) {
+    if (((Dummy_802B869C *)gDebugHandler)->f8() == 0) {
         if (PumpAndPopPointerEvent(event) != 0) {
             fn_802B8624(event);
         } else {
@@ -2136,7 +2136,7 @@ s32 fn_802B8728(void) {
 #pragma scheduling on
 void fn_802B8744(void)
 {
-  lbl_8055FA48 = (void **) (fn_80145E70(lbl_8034A980) & 0xFFu);
+  gDebugHandler = (void **) (fn_80145E70(lbl_8034A980) & 0xFFu);
   lbl_8055FA40 = 6;
  do { *((s32 *) (((u8 *) (&lbl_804BE7D8)) + 4)) = 0; lbl_8055FA00 = fn_8026E214((void *) fn_802B8728, &lbl_804BE7D8); } while (0);
   gDebugModelHandle = -1;
@@ -2145,12 +2145,12 @@ void fn_802B8744(void)
 /* Clears the state of this menu/UI system, as run from the startup reset path:
  * hands the camera's update-check callback back to whatever was installed
  * before fn_802B8744() (lbl_8055FA00 holds the one fn_8026E214() returned for
- * us), destroys the UI handler object and its thread (lbl_8055FA48), releases
+ * us), destroys the UI handler object and its thread (gDebugHandler), releases
  * the model we still hold a handle to (gDebugModelHandle, -1 when none) and empties
  * the named-record list at lbl_804BFA70 by zeroing its entry count at +4. */
 void fn_802B87A0(void) {
     ((s32 (*)(void *))fn_8026E214)((void *)lbl_8055FA00);
-    deleteThreads__6SystemFv((void *)&lbl_8055FA48);
+    deleteThreads__6SystemFv((void *)&gDebugHandler);
     if (gDebugModelHandle != -1) {
         ((void (*)(s32))fn_802C6CF8)(gDebugModelHandle);
         gDebugModelHandle = -1;
@@ -2165,7 +2165,7 @@ void fn_802B87A0(void) {
  * every view but "Advanced", narrows the skagbag tables to the object selected in
  * the viewer (skipped while it is on "All Objects"). */
 void fn_802B87F4(void) {
-#define uiFrame     lbl_8055FA48 /* the "tedash.val" UI object fn_802B8744() creates */
+#define uiFrame     gDebugHandler /* the "tedash.val" UI object fn_802B8744() creates */
 #define viewMode    lbl_8055FA38 /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
 #define matSetIndex lbl_8055FA3C /* which UMatSet (material set) the viewer is on */
 #define objectIndex lbl_8055FA40 /* which object it shows; 6 is "All Objects" */
@@ -2197,7 +2197,7 @@ extern void fn_8001123C(s32), fn_80011A2C(void);
 #pragma cplusplus on
 extern "C" void updateDebugViewer(void) {
     // One per-frame update of the "tedash.val" debug viewer: mode input, panel refresh and the mode label.
-#define uiFrame     lbl_8055FA48 /* the "tedash.val" UI object fn_802B8744() creates */
+#define uiFrame     gDebugHandler /* the "tedash.val" UI object fn_802B8744() creates */
 #define viewMode    lbl_8055FA38 /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
 #define modelFlag   gDrawModelFlag   /* toggle for drawing the model overlay */
 #define modelHandle gDebugModelHandle /* the viewer's model instance, -1 when none */
@@ -2251,7 +2251,7 @@ extern "C" s32 handleDebugViewerInput(s32 inputId) {
     /* Handles UI/menu input events while a handler is active: processes navigation/selection
        cases (0x125/0x127), dispatches virtual actions for 0x5/0x73, triggers mode changes, toggles
        flags for 0x6e/0x77, and returns 1 when handled or 0 for unrecognized input. */
-    if (lbl_8055FA48) {
+    if (gDebugHandler) {
         switch (inputId) {
         case 0x125:
         case 0x127:
@@ -2263,7 +2263,7 @@ extern "C" s32 handleDebugViewerInput(s32 inputId) {
             *(u8 *)((u8 *)&lbl_804BFF80 + 0x14) = 0;
             break;
         case 0x5:
-            ((Handler *)(void *)lbl_8055FA48)->method6();
+            ((Handler *)(void *)gDebugHandler)->method6();
             break;
         case 0x65:
             fn_802B8510(6);
@@ -2271,7 +2271,7 @@ extern "C" s32 handleDebugViewerInput(s32 inputId) {
         case 0x6d:
             break;
         case 0x73:
-            ((Handler *)(void *)lbl_8055FA48)->method8();
+            ((Handler *)(void *)gDebugHandler)->method8();
             break;
         case 0x6e:
             lbl_8055FA59 = ((u8)lbl_8055FA59 == 0);
