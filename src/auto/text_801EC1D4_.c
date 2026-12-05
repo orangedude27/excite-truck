@@ -1553,6 +1553,7 @@ extern "C" void fn_801EECAC(long arg0, long arg1) {
                 *(int *)((char *)arg0 + 0x3C) + 0x2B8, lbl_80562E90, lbl_80562E88);
 }
 #pragma cplusplus reset
+#pragma pop
 #pragma scheduling on
 
 #pragma scheduling on
