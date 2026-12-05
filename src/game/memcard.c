@@ -19,7 +19,7 @@ extern int lbl_8055D200;
 extern void *fn_801284E8(void *, int);
 extern void fn_80128658(void *);
 extern unsigned int computeCRC32(void *, int);
-extern void *fn_802E967C(int, void *, int);
+extern void *nandBeginWrite(int, void *, int);
 extern int fn_802E7130(void);
 extern int fn_802E721C(unsigned int, unsigned int, int);
 extern int rmemcardReadFile(void *, void *, int);
@@ -321,7 +321,7 @@ loop_check:
     *(unsigned int *)(saveImage + 0x2050) =
         computeCRC32(saveImage + 0x20D0, *(unsigned int *)(saveImage + 0x204C));
     Abend_Log(lbl_8034D784, (imageSize + 0x1FFF) / 0x2000, imageSize);
-    writeResult = fn_802E967C(lbl_8055D200, saveImage, imageSize);
+    writeResult = nandBeginWrite(lbl_8055D200, saveImage, imageSize);
     fn_80128658(saveImage);
     return writeResult;
 }
