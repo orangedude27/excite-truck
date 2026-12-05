@@ -697,7 +697,7 @@ extern void btaDmSearchCallback(s32, void *);
 extern s32 fn_80069178(void);
 extern s32 fn_800692D0(void);
 extern void wudRegisterDevice(void);
-extern int fn_8006B598(void *);
+extern int wudRemoveDevice(void *);
 extern void *WUDiGetDevInfo(u8 *);
 extern void *WUDiGetNewDevInfo(void);
 extern void WUDiMoveTopSmpDevInfoPtr(u8 *, void *);
@@ -1606,7 +1606,7 @@ void fn_80069408(void) {
         switch (v) {
         case 0: case 2: case 4: case 5:
             if (state->b[0x669] == 0) {
-                fn_8006B598(info + 0x40);
+                wudRemoveDevice(info + 0x40);
                 state->b[0xC] = 0x11;
             } else {
                 info[0x5B] = 4;
@@ -1615,7 +1615,7 @@ void fn_80069408(void) {
             break;
         case 1: case 3:
             WUDiMoveBottomSmpDevInfoPtr_8006B98C(info);
-            fn_8006B598(*(u8 **)(state->b + 0x18) + 0x40);
+            wudRemoveDevice(*(u8 **)(state->b + 0x18) + 0x40);
             state->b[0xC] = 0x11;
             break;
         default:
@@ -1668,7 +1668,7 @@ void fn_80069408(void) {
         v = state->b[0x13];
         OSRestoreInterrupts(interrupts);
         if (v == 6) {
-            fn_8006B598(*(u8 **)(state->b + 0x18) + 0x40);
+            wudRemoveDevice(*(u8 **)(state->b + 0x18) + 0x40);
         }
         {
             void *info = WUDiGetNewDevInfo();
@@ -1701,7 +1701,7 @@ void fn_80069408(void) {
     }
     case 0x15: {
         WUDiMoveBottomSmpDevInfoPtr_8006B98C(base + 0xC68);
-        fn_8006B598(*(u8 **)(state->b + 0x18) + 0x40);
+        wudRemoveDevice(*(u8 **)(state->b + 0x18) + 0x40);
         {
             BOOL interrupts;
             u8 v;
@@ -1757,7 +1757,7 @@ void fn_80069408(void) {
     case 0xA: {
         s32 result = 0xA;
         if (state->b[0xE] == 0) {
-            fn_8006B598(state->b + 0x67C);
+            wudRemoveDevice(state->b + 0x67C);
             result = 0x14;
         }
         state->b[0xC] = result;
@@ -1858,7 +1858,7 @@ typedef struct {
    unit does not include the WUD headers. */
 #define WUD_STATE_DELETE_CLEANUP_DATABASE 3
 #define WUD_STATE_DELETE_CLEANUP_SETTING 5
-#define WUDiRemoveDevice fn_8006B598 /* drops a paired device given its BD_ADDR */
+#define WUDiRemoveDevice wudRemoveDevice /* drops a paired device given its BD_ADDR */
 
 #pragma push
 #pragma dont_inline on
@@ -2831,7 +2831,7 @@ void wudRegisterDevice(void) {
 
 extern void BTA_HhRemoveDev(u8);
 extern u8 fn_80073E5C(u8 *);
-int fn_8006B598(void *addr) {
+int wudRemoveDevice(void *addr) {
     register u8 *strings = lbl_803130C8;
     register u8 *state = wudCB;
     u8 *deviceInfo;
@@ -26212,41 +26212,42 @@ BOOLEAN SDP_DeleteAttribute(UINT32 handle, UINT16 attr_id) {
     return FALSE;
 }
 
-u8 *sdpu_build_uuid_seq(u8 *out, u16 count, u8 *uuid) {
-    u8 *p;
-    u16 xx;
-    u8 *p_len;
+UINT8 *sdpu_build_uuid_seq(UINT8 *p_out, UINT16 num_uuids, void *p_uuids) {
+    tSDP_UUID *p_uuid_list = (tSDP_UUID *)p_uuids;
+    UINT16 xx;
+    UINT8 *p_len;
 
-    p = out;
-    p_len = ++out;
-    *p = 0x35;
-    out += 1;
+    UINT8 *p = p_out++;
+    p_len = p_out;
+    p_out += 1;
+    *p = (DATA_ELE_SEQ_DESC_TYPE << 3) | SIZE_IN_NEXT_BYTE;
 
-    for (xx = 0; xx < count; xx++, uuid += 0x14) {
-        if (*(u16 *)uuid == 2) {
-            *out++ = 0x19;
-            *out++ = (u8)(*(u16 *)(uuid + 4) >> 8);
-            *out++ = (u8)*(u16 *)(uuid + 4);
-        } else if (*(u16 *)uuid == 4) {
-            *out++ = 0x1A;
-            *out++ = (u8)(*(u32 *)(uuid + 4) >> 24);
-            *out++ = (u8)(*(u32 *)(uuid + 4) >> 16);
-            *out++ = (u8)(*(u32 *)(uuid + 4) >> 8);
-            *out++ = (u8)*(u32 *)(uuid + 4);
+    for (xx = 0; xx < num_uuids; xx++, p_uuid_list++) {
+        if (p_uuid_list->len == 2) {
+            *p_out++ = (UUID_DESC_TYPE << 3) | SIZE_TWO_BYTES;
+            *p_out++ = (UINT8)(p_uuid_list->uu.uuid16 >> 8);
+            *p_out++ = (UINT8)p_uuid_list->uu.uuid16;
+        } else if (p_uuid_list->len == 4) {
+            *p_out++ = (UUID_DESC_TYPE << 3) | SIZE_FOUR_BYTES;
+            *p_out++ = (UINT8)(p_uuid_list->uu.uuid32 >> 24);
+            *p_out++ = (UINT8)(p_uuid_list->uu.uuid32 >> 16);
+            *p_out++ = (UINT8)(p_uuid_list->uu.uuid32 >> 8);
+            *p_out++ = (UINT8)p_uuid_list->uu.uuid32;
         } else {
-            *out++ = 0x1C;
+            *p_out++ = (UUID_DESC_TYPE << 3) | SIZE_SIXTEEN_BYTES;
             {
                 int ijk;
-                for (ijk = 0; ijk < *(u16 *)uuid; ijk++) {
-                    *out++ = uuid[4 + ijk];
+                for (ijk = 0; ijk < p_uuid_list->len; ijk++) {
+                    *p_out++ = (UINT8)p_uuid_list->uu.uuid128[ijk];
                 }
             }
         }
     }
 
-    xx = (u16)(out - p_len - 1);
-    *p_len = (u8)xx;
-    return out;
+    xx = (UINT16)(p_out - p_len - 1);
+    *p_len = (UINT8)xx;
+
+    return p_out;
 }
 void sdp_snd_service_search_req(tCONN_CB *p_ccb, u8 num_uuid, u8 *p_uuid_list) {
     u8 *p_param_len;
@@ -29371,7 +29372,7 @@ void fn_8006CAA8(u32 event, u8 *data) {
             DBPrintf_8006CFA8((char *)strings + 0x70, data[6]);
             if (memcmp(data, lbl_803935C8 + 0x40, 6) == 0 && base[0xC] != 0 && lbl_803935C8[0x59] == 2) {
                 if (WUDiGetDevInfo(data) != 0 && data[6] == 12) {
-                    fn_8006B598(data);
+                    wudRemoveDevice(data);
                     base[0x665]--;
                     base[0xC] = 0xFF;
                 }
