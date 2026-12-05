@@ -119,54 +119,62 @@ int solveMotionCrossingTime(MotionPair *motion, float *out_time, float *out_dist
 }
 #pragma push
 #pragma scheduling on
+/* Classify a MotionPair's relative motion and report how (or whether) the two
+ * meet: solve the quadratic crossing when both position and acceleration differ
+ * (state -5 with a crossing time / -4 with a shortfall distance), fall back to
+ * the linear estimate when the acceleration difference vanishes (state -2/-3),
+ * or report no crossing (state -1).  The state code goes to motionStateCode
+ * (lbl_8055E100); the return value is the crossing time, the shortfall
+ * distance, or 0. */
 float classifyMotionCrossing(const void *arg0) {
     const MotionPair *m = (const MotionPair *)arg0;
-    float spC;
-    float sp8;
-    float temp_f1;
-    float temp_f1_2;
-    float temp_f2;
-    float temp_f3;
-    float temp_f3_2;
+    float returnValue;
+    float crossingTime;
+    float shortfall;
+    float relVelAtCrossing;
+    float relVel;
+    float relPos;
+    float relVelSq;
+    float targetPos;
     float var_f31;
     float var_f4;
-    int state;
-    if (fn_80138BFC(m->target.position - m->self.position) == 0) {
+    int linearState;
+    if (motion_is_zero(m->target.position - m->self.position) == 0) {
         float b = m->self.acceleration;
         float a = m->target.acceleration;
-        if (fn_80138BFC(a - b) == 0) {
-            if (solveMotionCrossingTime((MotionPair *)arg0, &spC, &sp8) != 0) {
+        if (motion_is_zero(a - b) == 0) {
+            if (solveMotionCrossingTime((MotionPair *)arg0, &crossingTime, &shortfall) != 0) {
                 float pos14 = m->target.acceleration;
-                var_f4 = spC;
-                temp_f1 = (m->target.velocity + (var_f4 * pos14)) - m->self.velocity;
+                var_f4 = crossingTime;
+                relVelAtCrossing = (m->target.velocity + (var_f4 * pos14)) - m->self.velocity;
                 var_f4 = (var_f4 > lbl_805613D0) ? var_f4 : lbl_805613D0;
-                var_f31 = temp_f1 / var_f4;
+                var_f31 = relVelAtCrossing / var_f4;
                 motionStateCode = -5;
             } else {
-                var_f31 = sp8;
+                var_f31 = shortfall;
                 motionStateCode = -4;
             }
         } else {
-            temp_f2 = m->target.position - m->self.position;
-            temp_f1_2 = m->target.velocity - m->self.velocity;
-            temp_f3 = temp_f1_2 * temp_f1_2;
-            var_f31 = temp_f3 / (lbl_805613C8 * temp_f2);
-            if (fn_80138BE4(temp_f1_2, temp_f2) != 0) {
+            relPos = m->target.position - m->self.position;
+            relVel = m->target.velocity - m->self.velocity;
+            relVelSq = relVel * relVel;
+            var_f31 = relVelSq / (TWO * relPos);
+            if (opposite_signs(relVel, relPos) != 0) {
                 var_f31 = -var_f31;
             }
-            temp_f3_2 = m->target.position;
-            temp_f2 = temp_f3_2 - m->self.position;
-            temp_f1_2 = m->target.velocity - m->self.velocity;
+            targetPos = m->target.position;
+            relPos = targetPos - m->self.position;
+            relVel = m->target.velocity - m->self.velocity;
             {
-                int result = fn_80138BE4(temp_f1_2, temp_f2);
-                state = -2;
+                int result = opposite_signs(relVel, relPos);
+                linearState = -2;
                 if (result != 0)
-                    state = -3;
+                    linearState = -3;
             }
-            motionStateCode = state;
+            motionStateCode = linearState;
         }
     } else {
-        var_f31 = lbl_805613B8;
+        var_f31 = ZERO;
         motionStateCode = -1;
     }
     return var_f31;
