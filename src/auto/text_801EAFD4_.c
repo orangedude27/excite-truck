@@ -768,27 +768,27 @@ extern void fn_802CD37C(s32, s32, s32, s32, f32, f32);
 extern void MlistClearCurrentContext(void);
 extern void fn_802CDB5C(s32);
 extern f32 gClipPlaneScale;
-void stepEBScene(void) {
+/* Step the EB scene: build the camera basis, cull and draw the material lists, run the model/race/cloth passes and submit the model batches; fall back when no EB context is loaded. */ void stepEBScene(void) {
     /* Run the render/scene update sequence when a scene context exists; fallback otherwise. */
-    s32 stack[10];
-    s32 temp_r3;
-    s32 var_r3;
+    s32 cameraBasis[10];
+    s32 isFixedView;
+    s32 materialList;
 
     if (gEBSceneContext != 0) {
         beginModelBatch();
         fn_80202718();
-        buildCameraBasis(&stack[0]);
-        fn_802C7730(&stack[0]);
-        temp_r3 = isFixedViewMode();
-        if (temp_r3) {
-            var_r3 = gEBSceneContext[2];
+        buildCameraBasis(&cameraBasis[0]);
+        fn_802C7730(&cameraBasis[0]);
+        isFixedView = isFixedViewMode();
+        if (isFixedView) {
+            materialList = gEBSceneContext[2];
         } else {
-            var_r3 = gEBSceneContext[1];
+            materialList = gEBSceneContext[1];
         }
-        fn_802CD37C(var_r3, 0, 0, 0, gRenderScaleFactors[0], gRenderScaleFactors[1]);
+        fn_802CD37C(materialList, 0, 0, 0, gRenderScaleFactors[0], gRenderScaleFactors[1]);
         fn_802CDB5C(0);
         fn_802C7A94(1);
-        if (!temp_r3) {
+        if (!isFixedView) {
             fn_802C9648(gClipPlaneScale);
             fn_802CDB5C(1);
             fn_802C7A94(2);
@@ -800,10 +800,10 @@ void stepEBScene(void) {
             fn_802C7A94(4);
         }
         fn_801FA6B8();
-        fn_802C7730(&stack[0]);
+        fn_802C7730(&cameraBasis[0]);
         fn_802CDB5C(3);
         submitModelBatch();
-        if (!temp_r3) {
+        if (!isFixedView) {
             drawShadowVolumes(0);
             drawClothEntries();
             fn_802CDB5C(4);
