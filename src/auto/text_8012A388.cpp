@@ -3329,11 +3329,11 @@ extern "C" s32 completeStreamRead(void *, s32 *);
 extern "C" void startStreamTransfer(void *, s32, s32, s32);
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void runResourceStreamPrefetch(void *arg0) {
+extern "C" void runResourceStreamPrefetch(void *streamObj) {
     // Run the ResourceStream prefetch machine once: retire the reads that have
     // finished, then give every free or already-read-past slot the next chunk of
     // the file, reading it into that slot's half of the stream buffer.
-    ResourceStream *stream = (ResourceStream *)arg0;
+    ResourceStream *stream = (ResourceStream *)streamObj;
     ResourceStreamEntry *slot = stream->entries;
     ResourceStreamEntry *scan = slot;
     s32 i;
