@@ -5215,7 +5215,7 @@ extern "C" void fn_80220E08(void *widget, s32 canvasState) {
 }
 
 /* Initializes a UI panel with textures based on mode. */
-extern "C" void *fn_80220E48(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+extern "C" void *initPanelWidget(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     struct Dispatch {
         virtual void method0();
         virtual void method1();
@@ -10082,12 +10082,12 @@ extern "C" void fn_8022A034(void *widget) {
 
 extern "C" void *lbl_8033E770[];
 /* Scroll bar widget deleting destructor (vtable lbl_8033E770, widget built by
- * fn_80220E48): restore the widget's own vtable, release the two images it
+ * initPanelWidget): restore the widget's own vtable, release the two images it
  * loaded -- the bar (vscroll/hscroll.img) at +0x248 and the thumb
  * (vthumb/hthumb.img) at +0x24C -- run the base Widget destructor, and free the
  * widget when deletingFlag > 0. */
 extern "C" void *fn_8022A054(void *self, s32 deletingFlag) {
-    /* the scroll bar widget built by fn_80220E48; mode 0 is the vertical bar */
+    /* the scroll bar widget built by initPanelWidget; mode 0 is the vertical bar */
     struct ScrollBarWidget {
         void *vtable;     /* +0x00 */
         u8 widget[0x240]; /* +0x04 base Widget state */

@@ -774,7 +774,7 @@ extern "C" s32 fn_8021EA64(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 fn_80218F34(void *, s32, s32, s32, s32, s32);
 extern "C" s32 fn_80222BDC(void *, void *, s32);
 extern "C" s32 fn_8021E0C0(void *, s32, s32, s32, s32, s32, s32, s32);
-extern "C" s32 fn_80220E48(void *, s32, s32, s32, s32, s32, s32);
+extern "C" s32 initPanelWidget(void *, s32, s32, s32, s32, s32, s32);
 extern "C" s32 fn_8021B1C4(void *, s32, s32, s32, s32, s32);
 extern "C" char lbl_8055B7C0[];
 extern "C" char lbl_8055B7C8[8];
@@ -1307,7 +1307,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         s32 text = child != 0 ? *(s32 *)((char *)child + 8) :
             (s32)((char *)lbl_8033CAE8 + 0x380);
         void *node = operatorNew(0x260, strings + 0x4B0);
-        if (node != 0) node = (void *)fn_80220E48(node,
+        if (node != 0) node = (void *)initPanelWidget(node,
             *(s32 *)((char *)arg1 + 8) - 3,
             *(s32 *)((char *)arg1 + 0xC) + 0x15,
             *(s32 *)((char *)arg1 + 0x14),
@@ -1331,7 +1331,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         s32 text = child != 0 ? *(s32 *)((char *)child + 8) :
             (s32)((char *)lbl_8033CAE8 + 0x380);
         void *node = operatorNew(0x260, strings + 0x4C8);
-        if (node != 0) node = (void *)fn_80220E48(node,
+        if (node != 0) node = (void *)initPanelWidget(node,
             *(s32 *)((char *)arg1 + 8) + 0x15,
             *(s32 *)((char *)arg1 + 0xC),
             *(s32 *)((char *)arg1 + 0x14) - 0x28,
