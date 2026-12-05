@@ -516,7 +516,7 @@ BOOL DVDLowNotifyReset(void) {
     return true;
 }
 
-BOOL DVDLowReset(DVDLowCallback callback) {
+/* Asynchronously resets the DVD drive via a 0x8A DI ioctl, passing the configured spin-up value. */ BOOL DVDLowReset(DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     s32 rv;
 
