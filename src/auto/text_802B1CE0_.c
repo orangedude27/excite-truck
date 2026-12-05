@@ -358,7 +358,7 @@ void fn_802B21D4(void **arg0) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 #pragma opt_common_subs off
-extern "C" void buildMatListFromModel(void *model) {
+/* Build a named material list for a model object: for i=1,2,... format "mat%d", stop when the model has no such material, allocate and fill a material item, append it to a new 0x28-byte list vector, store the list's "name" key, and register the list in the global material-list table. */ extern "C" void buildMatListFromModel(void *model) {
     /* RealName: MatList_BuildFromModel
      * Builds a named list of the materials (mat1, mat2, ...) exposed by the model
      * object and registers the list in the global material-list table. */
