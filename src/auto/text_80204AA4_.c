@@ -77,7 +77,7 @@ int fn_80204BB4(const char *name) {
 /* Build the 0x14-byte "difficulty" info block for the current scene (scene type,
  * property group, current difficulty value, stage value and contest name) and
  * publish it through sDifficultyInfo. */
-extern "C" void buildDifficultyInfo(void)
+/* Build the 0x14-byte difficulty info block for the current scene (type, value-file group, stage value, contest name) and publish it via sDifficultyInfo. */ extern "C" void buildDifficultyInfo(void)
 {
     #define DIFFICULTY_READY  sDifficultyReady   /* info block is valid */
     #define DIFFICULTY_INFO   sDifficultyInfo   /* published info block */
