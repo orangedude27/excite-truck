@@ -1053,7 +1053,7 @@ extern "C" s32 fn_80219658(void) { return 0; }
 
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void fn_80219660(void *arg0) {
+extern "C" void drawWidgetText(void *arg0) {
     struct Dispatch {
         virtual s32 v0(); virtual s32 v1(); virtual s32 v2(); virtual s32 v3();
         virtual s32 v4(); virtual s32 v5(); virtual s32 v6(); virtual s32 v7();
@@ -2175,7 +2175,7 @@ extern "C" void fn_8021B944(void *arg0) {
         UIContext_combine(localContext, (s32)*(void **)((u8 *)arg0 + 0x370), getCurrentUIContext());
         fn_8022ED00(localContext);
     }
-    fn_80219660(arg0);
+    drawWidgetText(arg0);
     if (*(void **)((u8 *)arg0 + 0x370) != 0) {
         fn_8022EDB8();
     }
@@ -2489,7 +2489,7 @@ extern "C" void updateSelectorWidget(void *arg0) {
     s32 handleB;
     f32 scale;
 
-    fn_80219660(arg0);
+    drawWidgetText(arg0);
     if (*(s32 *)((u8 *)arg0 + 0x2B0) != *(s32 *)((u8 *)arg0 + 0x2B4)) {
         statePtr = *(s32 **)((u8 *)arg0 + 0x2A8);
         isActive = 0;
@@ -2665,7 +2665,7 @@ extern "C" void fn_8021C478(void *self) {
     s32 handleB;
     f32 posX;
     f32 posY;
-    fn_80219660((void *)self);
+    drawWidgetText((void *)self);
     statusPtr = *(s32 **)(self + 0x2A8);
     isActive = 0;
     if (statusPtr != 0) {
@@ -3264,7 +3264,7 @@ enum IndicatorSide { INDICATOR_LEFT = 0, INDICATOR_RIGHT = 1, INDICATOR_UP = 2, 
     s32 *selectedId;
     s32 leftArt, rightArt;
 
-    fn_80219660(widgetObj);
+    drawWidgetText(widgetObj);
     if (widget->leftX == widget->rightX)
         return;
     selectedId = widget->selectedId;
@@ -3566,7 +3566,7 @@ extern "C" void paintValueRows(u8 *self) {
     f32 frameIndex = (f32)((VfObj *)self)->vf28();
     rowHeight = *(f32 *)((u8 *)lbl_8055E050 + 0x70) + frameIndex;
     f32 rectHeight = (f32)(*(s32 *)(self + 0x10) - *(s32 *)(self + 8));
-    fn_80219660(self);
+    drawWidgetText(self);
     s32 row0Style;
     if (selection != 0) {
         if (lbl_805634E8 + *(f32 *)(self + 0x260) >= getActiveTimeSeconds())
