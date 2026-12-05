@@ -116,9 +116,7 @@ int fn_802E1804(void *dst, void *src, int count, int outerBytes, int stride)
       {
         unsigned int *s = (unsigned int *) (((char *) src) + srcOffset);
         unsigned int *d = (unsigned int *) (((char *) dst) + dstOffset);
-        unsigned int temp;
-        temp = s[0];
-        d[0] = temp;
+        d[0] = s[0];
         d[1] = s[1];
         d[2] = (((((((((((*((unsigned int *) (((char *) s) + total))) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu;
         d[3] = *((unsigned int *) ((((char *) s) + total) + 4));
@@ -854,7 +852,7 @@ typedef int (*ResetCallback)(int request, int mode);
 #define KERNEL_LOG_WPAD_DOWN (base + 0x1C8) /* "kernel: WPAD has shut down" */
 #define KERNEL_LOG_MENU (base + 0x1E4) /* "kernel: doing return to menu" */
 
-extern int fn_80039840(void); /* DVDCancelAll: non-zero when the cancel failed */
+extern int dvdCancelAll(void); /* DVDCancelAll: non-zero when the cancel failed */
 extern int fn_802D9BF0(void); /* the disc/drive error state is set */
 extern int fn_802D9C04(void); /* that state is 1: the reset button, not a bad disc */
 extern int fn_8005EE7C(void); /* WPAD shutdown status */
@@ -897,7 +895,7 @@ extern void OSShutdownSystem(void);
         (*last)(KERNEL_RESET_NOTIFY, mode);
     }
     Abend_Log(KERNEL_LOG_CANCEL_DVD);
-    if (fn_80039840()) Abend_Log(KERNEL_LOG_DVD_FAIL);
+    if (dvdCancelAll()) Abend_Log(KERNEL_LOG_DVD_FAIL);
     Abend_Log(KERNEL_LOG_RESET_MODE, mode);
     if (mode == KERNEL_MODE_RESTART) {
         if (fn_802D9BF0() == 0 || fn_802D9C04() != 0) {

@@ -598,72 +598,38 @@ extern void DSPSendMailToDSP(u32);
 extern void DBPrintf_800343C8(const char *, ...);
 extern char lbl_80301E30[];
 #pragma optimization_level 2
-void __DSP_boot_task(void *arg0)
-{
-  volatile u32 mail;
-  u32 *task;
-  const char *fmt = lbl_80301E30;
-  while (DSPCheckMailFromDSP() == 0)
-  {
-  }
-
-  mail = DSPReadMailFromDSP();
-  DSPSendMailToDSP(0x80F3A001);
-  while (DSPCheckMailToDSP() != 0)
-  {
-  }
-
-  DSPSendMailToDSP(((u32 *) arg0)[3]);
-  while (DSPCheckMailToDSP() != 0)
-  {
-  }
-
-  DSPSendMailToDSP(0x80F3C002);
-  while (DSPCheckMailToDSP() != 0)
-  {
-  }
-
-  DSPSendMailToDSP((u16) ((u32 *) arg0)[5]);
-  while (DSPCheckMailToDSP() != 0)
-  {
-  }
-
-  DSPSendMailToDSP(0x80F3A002);
-  while (DSPCheckMailToDSP() != 0)
-  {
-  }
-
-  DSPSendMailToDSP(((u32 *) arg0)[4]);
-  while (DSPCheckMailToDSP() != 0)
-  {
-  }
-
-  DSPSendMailToDSP(0x80F3B002);
-  while (DSPCheckMailToDSP() != 0)
-  {
-  }
-
-  DSPSendMailToDSP(0);
-  while (DSPCheckMailToDSP() != 0)
-  {
-  }
-
-  DSPSendMailToDSP(0x80F3D001);
-  while (DSPCheckMailToDSP() != 0)
-  {
-  }
-
-  DSPSendMailToDSP(*((u16 *) (((u8 *) arg0) + 0x24)));
-  while (DSPCheckMailToDSP() != 0)
-  {
-  }
-
-  DBPrintf_800343C8(fmt + 0, arg0);
-  DBPrintf_800343C8(fmt + 0x20, ((u32 *) arg0)[3]);
-  DBPrintf_800343C8(fmt + 0x50, ((u32 *) arg0)[5]);
-  DBPrintf_800343C8(fmt + 0x80, ((u32 *) arg0)[4]);
-  DBPrintf_800343C8(fmt + 0xB0, ((u32 *) arg0)[7]);
-  DBPrintf_800343C8(fmt + 0xE0, *((u16 *) (((u8 *) arg0) + 0x24)));
+void __DSP_boot_task(void *arg0) {
+    volatile u32 mail;
+    u32 *task = (u32 *)arg0;
+    const char *fmt = lbl_80301E30;
+    while (DSPCheckMailFromDSP() == 0) {}
+    mail = DSPReadMailFromDSP();
+    DSPSendMailToDSP(0x80F3A001);
+    while (DSPCheckMailToDSP() != 0) {}
+    DSPSendMailToDSP(task[3]);
+    while (DSPCheckMailToDSP() != 0) {}
+    DSPSendMailToDSP(0x80F3C002);
+    while (DSPCheckMailToDSP() != 0) {}
+    DSPSendMailToDSP((u16)task[5]);
+    while (DSPCheckMailToDSP() != 0) {}
+    DSPSendMailToDSP(0x80F3A002);
+    while (DSPCheckMailToDSP() != 0) {}
+    DSPSendMailToDSP(task[4]);
+    while (DSPCheckMailToDSP() != 0) {}
+    DSPSendMailToDSP(0x80F3B002);
+    while (DSPCheckMailToDSP() != 0) {}
+    DSPSendMailToDSP(0);
+    while (DSPCheckMailToDSP() != 0) {}
+    DSPSendMailToDSP(0x80F3D001);
+    while (DSPCheckMailToDSP() != 0) {}
+    DSPSendMailToDSP(*(u16 *)((u8 *)arg0 + 0x24));
+    while (DSPCheckMailToDSP() != 0) {}
+    DBPrintf_800343C8(fmt + (0U * 1U), arg0);
+    DBPrintf_800343C8(fmt + 0x20, task[3]);
+    DBPrintf_800343C8(fmt + 0x50, task[5]);
+    DBPrintf_800343C8(fmt + 0x80, task[4]);
+    DBPrintf_800343C8(fmt + 0xB0, task[7]);
+    DBPrintf_800343C8(fmt + 0xE0, *(u16 *)((u8 *)arg0 + 0x24));
 }
 #pragma optimization_level reset
 void __DSP_insert_task(void *arg0) {
@@ -1079,94 +1045,113 @@ s32 DVDClose(void) {
 }
 
 #pragma scheduling reset
-u32 DVDConvertEntrynumToPath(s32 entry, char *path, u32 max) {
-    u32 pos;
-    u8 *parentTable;
-    u8 *strings;
-    u8 *fst;
-    u32 offset;
-    u32 parentIndex;
-    u32 nextParent;
-    u32 n;
-    u32 start;
-    char *dst;
-    u32 left;
-    u32 initialLeft;
-    char *parentName;
-    char *name;
-    char *grandparentName;
-    char *src;
-
-    if (entry == 0) return 0;
-    fst = (u8 *)FstStart_8055D840;
-    offset = entry * 12;
-    strings = (u8 *)FstStringStart_8055D83C;
-    parentTable = fst + 4;
-    parentIndex = *(u32 *)(parentTable + offset);
-    name = (char *)(strings + (*(u32 *)(fst + offset) & 0xFFFFFF));
-    if (parentIndex == 0) {
-        pos = 0;
-        goto append_name;
+u32 DVDConvertEntrynumToPath(s32 entry, char *path, u32 max)
+{
+  u8 *parentTable;
+  u8 *strings;
+  u8 *fst;
+  u32 offset;
+  u32 parentIndex;
+  u32 nextParent;
+  u32 n;
+  u32 start;
+  u32 __repair_phase_start;
+  char *dst;
+  u32 left;
+  u32 initialLeft;
+  char *parentName;
+  char *name;
+  char *grandparentName;
+  char *src;
+  if (entry == 0)
+  {
+    return 0;
+  }
+  fst = (u8 *) FstStart_8055D840;
+  offset = entry * 12;
+  strings = (u8 *) FstStringStart_8055D83C;
+  parentTable = fst + 4;
+  parentIndex = *((u32 *) (parentTable + offset));
+  name = (char *) (strings + ((*((u32 *) (fst + offset))) & 0xFFFFFF));
+  if (parentIndex == 0)
+  {
+    offset = 0;
+    goto append_name;
+  }
+  offset = parentIndex * 12;
+  nextParent = *((u32 *) (parentTable + offset));
+  parentName = (char *) (strings + ((*((u32 *) (fst + offset))) & 0xFFFFFF));
+  if (nextParent == 0)
+  {
+    if (1)
+    {
+      offset = 0;
+      goto append_parent;
     }
-
-    offset = parentIndex * 12;
-    nextParent = *(u32 *)(parentTable + offset);
-    parentName = (char *)(strings + (*(u32 *)(fst + offset) & 0xFFFFFF));
-    if (nextParent == 0) {
-        pos = 0;
-        goto append_parent;
-    }
-
-    offset = nextParent * 12;
-    n = *(u32 *)(parentTable + offset);
-    grandparentName = (char *)(strings + (*(u32 *)(fst + offset) & 0xFFFFFF));
-    n = DVDConvertEntrynumToPath(n, path, max);
-    pos = n;
-    if (pos != max) goto copy_grandparent;
-    goto append_parent;
+  }
+  offset = nextParent * 12;
+  n = *((u32 *) (parentTable + offset));
+  grandparentName = (char *) (strings + ((*((u32 *) (fst + offset))) & 0xFFFFFF));
+  n = DVDConvertEntrynumToPath(n, path, max);
+  offset = n;
+  if (offset != max)
+  {
+    start = offset + 1; goto copy_grandparent;
+  }
+  goto append_parent;
+  start = offset + 1;
 copy_grandparent:
-    start = pos + 1;
-    initialLeft = max - start;
-    path[pos] = '/';
-    dst = path + start;
+
+  initialLeft = (((((((((((max - start) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu;
+  path[offset] = '/';
+  dst = path + start;
+  left = initialLeft;
+  src = grandparentName;
+  while ((left != 0) && ((*src) != 0))
+  {
+    *(dst++) = *(src++);
+    left--;
+  }
+
+  offset = start + (initialLeft - left);
+  append_parent:
+  if (offset != max)
+  {
+    u32 start_a1;
+    start_a1 = offset + 1;
+    initialLeft = max - start_a1;
+    path[offset] = '/';
+    dst = path + (start_a1 & 0xFFFF);
     left = initialLeft;
-    src = grandparentName;
-    while (left != 0 && *src != 0) {
-        *dst++ = *src++;
-        left--;
-    }
-    pos = start + (initialLeft - left);
-
-append_parent:
-    if (pos != max) {
-        start = pos + 1;
-        initialLeft = max - start;
-        path[pos] = '/';
-        dst = path + start;
-        left = initialLeft;
-        src = parentName;
-        while (left != 0 && *src != 0) {
-            *dst++ = *src++;
-            left--;
-        }
-        pos = start + (initialLeft - left);
+    src = parentName;
+    while ((left != 0) && ((*src) != 0))
+    {
+      *(dst++) = *(src++);
+      left--;
     }
 
-append_name:
-    if (pos != max) {
-        start = pos + 1;
-        initialLeft = max - start;
-        path[pos] = '/';
-        dst = path + start;
-        left = initialLeft;
-        src = name;
-        while (left != 0 && *src != 0) {
-            *dst++ = *src++;
-            left--;
-        }
-        pos = start + (initialLeft - left);
+    offset = start_a1 + (initialLeft - left);
+  }
+
+  append_name:
+  if (offset != max)
+  {
+    __repair_phase_start = offset + 1;
+    initialLeft = max - __repair_phase_start;
+    path[offset] = '/';
+    dst = path + __repair_phase_start;
+    left = initialLeft & 0xFFu;
+    src = name;
+    while ((left != 0) && ((*src) != 0))
+    {
+      *(dst++) = *(src++);
+      left--;
     }
-    return pos;
+
+    offset = __repair_phase_start + (initialLeft - left);
+  }
+
+  return offset;
 }
 extern void OSPanic(const char *, s32, const char *);
 extern s32 DVDReadAbsAsyncPrio(void *, void *, s32, s32, void *, s32);
@@ -1864,7 +1849,7 @@ extern void fn_80036D24(u32);
 extern void __DVDHandleMotorError(u32);
 extern int memcmp(const void *, const void *, u32);
 void fn_8003684C(void) {
-    s32 enabled;
+    u32 enabled;
     u8 *idBase = lbl_80376A80;
 #define LOG_ENTRY(a, b, c)                                                                      \
     {                                                                                           \
@@ -3019,7 +3004,7 @@ void fn_80038870(u32 arg0) {
                 if (cmd_valid) {
                     block = (char *)executing_8055D8C8;
                     if (*(u32 *)(block + 0x20) != *(u32 *)(block + 0x14)) {
-                        __DVDStateBusy(block);
+                        fn_80038368(block);
                         return;
                     }
                     executing_8055D8C8 = (s32)DummyCommandBlock_80376AA0;
@@ -3400,7 +3385,7 @@ void fn_80039838(void) {
     OSWakeupThread(__DVDThreadQueue);
 }
 
-s32 fn_80039840(void) {
+s32 dvdCancelAll(void) {
     /* RealName: DVDCancelAll (RVL SDK DVD.cpp, source/os/dvd/dvdcancel.c).
      * Pause the drive, cancel every command still on the waiting queue and the
      * one the drive is running, then sleep on the DVD thread queue until
@@ -3481,28 +3466,33 @@ void fn_8003998C(void* status) {
     lbl_8055D88C = status;
 }
 
-u32 __DVDGetCoverStatus(void) {
-    u32 status;
-    u64 now;
-    u32 hi;
-    u32 lo;
-    lbl_8055D88C = 0;
-    fn_8003BB58((void (*)(void))fn_8003998C);
-    while (*(volatile u32 *)&lbl_8055D88C == 0) {
-    }
-    if ((*(volatile u32 *)&lbl_8055D88C & 1) == 0) {
-        return 0;
-    }
-    status = fn_8003BB48();
-    now = __OSGetSystemTime();
-    hi = lbl_8055D8A0;
-    lo = lbl_8055D8A4;
-    if ((s64)now - (s64)(((u64)hi << 32) | lo) < (s64)(((*(volatile u32 *)0x800000F8 >> 2) / 1000) * 100)) {
-        return 0;
-    }
-    status &= 1;
-    status = -status;
-    return status + 2;
+u32 __DVDGetCoverStatus(void)
+{
+  u32 status;
+  u32 hi;
+  u64 now;
+  u32 lo;
+  lbl_8055D88C = 0;
+  fn_8003BB58((void (*)(void)) fn_8003998C);
+  while ((*((volatile u32 *) (&lbl_8055D88C))) == 0)
+  {
+  }
+
+  if (((*((volatile u32 *) (&lbl_8055D88C))) & 1) == 0)
+  {
+    return 0;
+  }
+  status = fn_8003BB48();
+  now = __OSGetSystemTime();
+  hi = lbl_8055D8A0;
+  lo = (unsigned short) lbl_8055D8A4;
+  if ((((s64) now) - ((s64) ((((u64) hi) << 32) | lo))) < ((s64) ((((*((volatile u32 *) 0x800000F8)) >> 2) / 1000) * 100)))
+  {
+    return 0;
+  }
+  status &= 1;
+  status = -status;
+  return status + 2;
 }
 
 void fn_80039A5C(void (*callback)(s32, void *)) {
