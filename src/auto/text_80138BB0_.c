@@ -7,10 +7,10 @@ extern char lbl_8055E0E8[8];
 extern int fn_8000D838(void*);
 extern unsigned int lbl_8055E0F0;
 extern unsigned int lbl_8055E0F4;
-#pragma scheduling invalid_target
 unsigned int fn_80138BB0(void) {
-    fn_8000D838(lbl_8055E0E8);
-    lbl_8055E0F4 = 0x7F000000;
-    lbl_8055E0F0 = 0xFFFF0000;
+    unsigned int *p = &lbl_8055E0F0;
+    fn_8000D838(&lbl_8055E0E8);
+    p[1] = 0x7F000000;
+    p[0] = 0xFFFF0000;
     return 0xFFFF0000;
 }
