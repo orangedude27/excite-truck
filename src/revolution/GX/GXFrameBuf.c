@@ -287,7 +287,7 @@ void GXSetCopyClear(GXColor clear_clr, u32 clear_z)
     __GXData->bpSentNot = GX_FALSE;
 }
 
-void GXSetCopyFilter(GXBool aa, const u8 sample_pattern[12][2], GXBool vf, const u8 vfilter[7])
+/* Sets the copy filter: the 3x3 sample pattern (or the default 0x666666 one) in the four RAS registers, and the vertical 7-tap filter coefficients (or the default 0,0,21,22,21,0,0). */ void GXSetCopyFilter(GXBool aa, const u8 sample_pattern[12][2], GXBool vf, const u8 vfilter[7])
 {
     u32 msLoc[4];
     u32 coeff0;
