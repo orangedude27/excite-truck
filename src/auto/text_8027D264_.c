@@ -727,7 +727,7 @@ extern char lbl_80347E40[];
 #pragma cplusplus on
 /* Look up the "vehicle_map"/"default_vehicle" entry for the given record and pass it to fn_8024DAE0:
  * if present wrap the found vehicle id in a handle (fn_8025007C), otherwise build a default list (createRecordCollection). */
-extern "C" int resolveDefaultVehicle(int arg0, int arg1, int arg2, int arg3, int arg4) {
+/* Look up the "vehicle_map"/"default_vehicle" entry for a record and pass it on: if present wrap the found vehicle id in a handle, otherwise build a default record collection, then release the handle. */ extern "C" int resolveDefaultVehicle(int arg0, int arg1, int arg2, int arg3, int arg4) {
     extern void fn_800167FC(int);
     extern int fn_80012820(int);
 
