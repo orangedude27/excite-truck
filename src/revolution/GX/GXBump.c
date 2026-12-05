@@ -23,56 +23,56 @@ void GXSetTevIndirect(GXTevStageID tevStage, GXIndTexStageID texStage,
     gxdt->lastWriteWasXF = FALSE;
 }
 
-void GXSetIndTexMtx(GXIndTexMtxID id, const f32 offset[2][3], s8 scaleExp) {
-    u32 index;
-    u32 cmd;
+/* Load one of the nine indirect-texture matrices (0/1/2, S0-S2, T0-T2) into the IndTexMtx A/B/C register pair via three BP loads; matrix entries are scaled by 1024 and the exponent biased by 17. Invalid ids index matrix 0. */ void GXSetIndTexMtx(GXIndTexMtxID id, const f32 offset[2][3], s8 scaleExp) {
+    u32 mtxIndex;
+    u32 bpCmd;
 
     switch (id) {
     case GX_ITM_0:
     case GX_ITM_1:
     case GX_ITM_2:
-        index = id - GX_ITM_0;
+        mtxIndex = id - GX_ITM_0;
         break;
     case GX_ITM_S0:
     case GX_ITM_S1:
     case GX_ITM_S2:
-        index = id - GX_ITM_S0;
+        mtxIndex = id - GX_ITM_S0;
         break;
     case GX_ITM_T0:
     case GX_ITM_T1:
     case GX_ITM_T2:
-        index = id - GX_ITM_T0;
+        mtxIndex = id - GX_ITM_T0;
         break;
     case 4:
     case 8:
     default:
-        index = 0;
+        mtxIndex = 0;
     }
 
     scaleExp += 17;
 
-    cmd = 0;
-    GX_BP_SET_INDMTXA_M00(cmd, 1024.0f * offset[0][0]);
-    GX_BP_SET_INDMTXA_M10(cmd, 1024.0f * offset[1][0]);
-    GX_BP_SET_INDMTXA_EXP(cmd, scaleExp);
-    GX_BP_SET_OPCODE(cmd, index * 3 + GX_BP_REG_INDMTX0A);
-    GX_BP_LOAD_REG(cmd);
+    bpCmd = 0;
+    GX_BP_SET_INDMTXA_M00(bpCmd, 1024.0f * offset[0][0]);
+    GX_BP_SET_INDMTXA_M10(bpCmd, 1024.0f * offset[1][0]);
+    GX_BP_SET_INDMTXA_EXP(bpCmd, scaleExp);
+    GX_BP_SET_OPCODE(bpCmd, mtxIndex * 3 + GX_BP_REG_INDMTX0A);
+    GX_BP_LOAD_REG(bpCmd);
 
     // TODO: Match using GX_BP_SET_INDMTXB_EXP
-    cmd = 0;
-    GX_BP_SET_INDMTXB_M01(cmd, 1024.0f * offset[0][1]);
-    GX_BP_SET_INDMTXB_M11(cmd, 1024.0f * offset[1][1]);
-    cmd = __rlwimi(cmd, scaleExp, 20, 8, 9);
-    GX_BP_SET_OPCODE(cmd, index * 3 + GX_BP_REG_INDMTX0B);
-    GX_BP_LOAD_REG(cmd);
+    bpCmd = 0;
+    GX_BP_SET_INDMTXB_M01(bpCmd, 1024.0f * offset[0][1]);
+    GX_BP_SET_INDMTXB_M11(bpCmd, 1024.0f * offset[1][1]);
+    bpCmd = __rlwimi(bpCmd, scaleExp, 20, 8, 9);
+    GX_BP_SET_OPCODE(bpCmd, mtxIndex * 3 + GX_BP_REG_INDMTX0B);
+    GX_BP_LOAD_REG(bpCmd);
 
     // TODO: Match using GX_BP_SET_INDMTXC_EXP
-    cmd = 0;
-    GX_BP_SET_INDMTXC_M02(cmd, 1024.0f * offset[0][2]);
-    GX_BP_SET_INDMTXC_M12(cmd, 1024.0f * offset[1][2]);
-    cmd = __rlwimi(cmd, scaleExp, 18, 8, 9);
-    GX_BP_SET_OPCODE(cmd, index * 3 + GX_BP_REG_INDMTX0C);
-    GX_BP_LOAD_REG(cmd);
+    bpCmd = 0;
+    GX_BP_SET_INDMTXC_M02(bpCmd, 1024.0f * offset[0][2]);
+    GX_BP_SET_INDMTXC_M12(bpCmd, 1024.0f * offset[1][2]);
+    bpCmd = __rlwimi(bpCmd, scaleExp, 18, 8, 9);
+    GX_BP_SET_OPCODE(bpCmd, mtxIndex * 3 + GX_BP_REG_INDMTX0C);
+    GX_BP_LOAD_REG(bpCmd);
 
     gxdt->lastWriteWasXF = FALSE;
 }
