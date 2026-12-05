@@ -513,13 +513,16 @@ static inline s32 _ES_GetTitleId(s32 *fd, u64 *tidOut) {
 }
 
 void __ESRelaunchTitle(void) {
-    u8 views[0xD8] ALIGN(32);
+    /* Restart the current title through ES: query its single ticket view,
+       relaunch via _ES_LaunchTitle, then spin forever on success. */
+    typedef s32 (*GetViewsFn)(s32 *, u64, void *, u32 *);
+    typedef s32 (*LaunchFn)(s32 *, u64, void *);
+    u8 ticketViews[0xD8] ALIGN(32);
     u64 titleId ALIGN(32);
-    u32 count = 1;
+    u32 viewCount = 1;
     s32 fd = -1;
     s32 result;
 
-    /* Restart current title via ES and loop forever on success */
     if (_ES_InitLib(&fd) != 0) {
         return;
     }
@@ -528,16 +531,16 @@ void __ESRelaunchTitle(void) {
         return;
     }
 
-    result = ((s32 (*)(s32 *, u64, void *, u32 *))_ES_GetTicketViews)(&fd, titleId, NULL, &count);
-    if (count != 1 || result != 0) {
+    result = ((GetViewsFn)_ES_GetTicketViews)(&fd, titleId, NULL, &viewCount);
+    if (viewCount != 1 || result != 0) {
         return;
     }
 
-    if (((s32 (*)(s32 *, u64, void *, u32 *))_ES_GetTicketViews)(&fd, titleId, views, &count) != 0) {
+    if (((GetViewsFn)_ES_GetTicketViews)(&fd, titleId, ticketViews, &viewCount) != 0) {
         return;
     }
 
-    if (((s32 (*)(s32 *, u64, void *))_ES_LaunchTitle)(&fd, titleId, views) != 0) {
+    if (((LaunchFn)_ES_LaunchTitle)(&fd, titleId, ticketViews) != 0) {
         return;
     }
 
