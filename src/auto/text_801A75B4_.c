@@ -1372,10 +1372,12 @@ void fn_801A91B0(void *dst, const void *src) {
 
 #pragma push
 #pragma scheduling invalid_target
-/* Find the input-binding table entry that matches keySpec (same binding type and key/axis code); returns a pointer to the InputBinding, or 0 when the key is not bound. */ void *findInputBinding(const char *keySpec) {
-    /* Find an input binding table entry matching the given key spec (type and value). */
+void *findInputBinding(const char *arg0) {
+    /* Find the input-binding table entry matching `keySpec` (same binding type and
+     * key/axis code); returns a pointer to that InputBinding, or 0 if the key is not bound. */
     extern int lbl_8055E5D0;
     extern const char **lbl_8055E5CC;
+    const InputKeySpec *keySpec = (const InputKeySpec *)arg0;
     const char *entry;
     const char **tableBase;
     int index;
@@ -1387,7 +1389,7 @@ void fn_801A91B0(void *dst, const void *src) {
     index = 0;
     entry = (const char *)(tableBase = *(const char **volatile *)&lbl_8055E5CC);
     for (; index < count; index++) {
-        type = *(int *)keySpec;
+        type = keySpec->type;
         if (type == *(int *)(entry + 8)) {
             switch (type) {
             case 4: goto check_word_b;
@@ -1399,27 +1401,27 @@ void fn_801A91B0(void *dst, const void *src) {
             default: goto next;
             }
 check_word_a:
-            if (*(int *)(keySpec + 8) == *(int *)(entry + 0xC))
+            if (keySpec->value == *(int *)(entry + 0xC))
                 return (char *)tableBase + index * 0x18;
             goto next;
 check_word_b:
-            if (*(int *)(keySpec + 8) == *(int *)(entry + 0xC))
+            if (keySpec->value == *(int *)(entry + 0xC))
                 return (char *)tableBase + index * 0x18;
             goto next;
 check_word_c:
-            if (*(int *)(keySpec + 8) == *(int *)(entry + 0xC))
+            if (keySpec->value == *(int *)(entry + 0xC))
                 return (char *)tableBase + index * 0x18;
             goto next;
 check_word_d:
-            if (*(int *)(keySpec + 8) == *(int *)(entry + 0xC))
+            if (keySpec->value == *(int *)(entry + 0xC))
                 return (char *)tableBase + index * 0x18;
             goto next;
 check_word_e:
-            if (*(int *)(keySpec + 8) == *(int *)(entry + 0xC))
+            if (keySpec->value == *(int *)(entry + 0xC))
                 return (char *)tableBase + index * 0x18;
             goto next;
 check_byte:
-            if (*(unsigned char *)(keySpec + 8) == (unsigned char)*(int *)(entry + 0xC))
+            if (*(const unsigned char *)&keySpec->value == (unsigned char)*(int *)(entry + 0xC))
                 return (char *)tableBase + index * 0x18;
         }
 next:
