@@ -75,7 +75,7 @@ typedef struct RoadObject {
 extern int lbl_802FAB40[];
 extern void fn_802C21B8(void), fn_802C28C0(void), fn_802C8BD0(void), DrawList_RestoreNormalMode(void), fn_802DC130(void), fn_802DC134(void), fn_802DC278(void), fn_802DC27C(void);
 extern void fn_802CADD0(int,int), gxLoadTexMtx(int,void*,...);
-extern void fn_802DC138(int,int,void*,int), fn_802DC280(int,int,void*,int);
+extern void fn_802DC138(int,int,void*,int), drawCpuLightIndexedMode1(int,int,void*,int);
 int fn_8012C33C(void);
 extern double cos(double);
 extern double sin(double);
@@ -1754,7 +1754,7 @@ void fn_802BB0FC(int a, int b) {
                     do {
                         for (j = 0; j < batch->count; j++) {
                             items = batch->items;
-                            fn_802DC280(a,b,items[j],*items[j]+1);
+                            drawCpuLightIndexedMode1(a,b,items[j],*items[j]+1);
                             v = *items[j] - 1;
                             lbl_8055FA6C += v & ~(v >> 31);
                         }
@@ -1826,7 +1826,7 @@ void fn_802BB3B8(int a, int b) {
                     do {
                         for (j = 0; j < batch->count; j++) {
                             items = batch->items;
-                            fn_802DC280(a,b,items[j],*items[j]+1);
+                            drawCpuLightIndexedMode1(a,b,items[j],*items[j]+1);
                             v = *items[j] - 1;
                             lbl_8055FA6C += v & ~(v >> 31);
                         }
