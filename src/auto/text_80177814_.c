@@ -193,7 +193,9 @@ void expireReplayHistory(int forceShift, int mode) {
 
 #pragma cplusplus on
 extern "C" void refreshNextObjectBasis(void) {
-    /* Orthonormalize one object's basis vectors (forward/right/up) from the rotating list. */
+    /* Per-frame sweep step: take the next registered object and re-orthonormalize
+       its basis -- forward (+0x3C) and right (+0x54) are crossed into up (+0x48),
+       forward and up are normalized, and right is rebuilt from forward x up. */
     class RotationObject {
     public:
         virtual void f0();
@@ -212,23 +214,23 @@ extern "C" void refreshNextObjectBasis(void) {
         virtual void f13();
         virtual int isValid();
     };
-    int index = gRotationSweepIndex;
+    int sweepIndex = gRotationSweepIndex;
     RotationObject *object;
     Vec right;
     Vec up;
     Vec forward;
-    float a, b, c, d, e, f;
-    if (index >= registeredElementCount) { index = 0; gRotationSweepIndex = 0; }
-    object = (RotationObject *)registeredElements[index];
+    float forwardX, forwardY, forwardZ, rightX, rightY, rightZ;
+    if (sweepIndex >= registeredElementCount) { sweepIndex = 0; gRotationSweepIndex = 0; }
+    object = (RotationObject *)registeredElements[sweepIndex];
     if (object != 0 && object->isValid() != 0) {
-        c = *(float *)((char *)object + 0x44);
-        b = *(float *)((char *)object + 0x40);
-        a = *(float *)((char *)object + 0x3C);
-        forward.x = a; forward.y = b; forward.z = c;
-        f = *(float *)((char *)object + 0x5C);
-        e = *(float *)((char *)object + 0x58);
-        d = *(float *)((char *)object + 0x54);
-        right.x = d; right.y = e; right.z = f;
+        forwardZ = *(float *)((char *)object + 0x44);
+        forwardY = *(float *)((char *)object + 0x40);
+        forwardX = *(float *)((char *)object + 0x3C);
+        forward.x = forwardX; forward.y = forwardY; forward.z = forwardZ;
+        rightZ = *(float *)((char *)object + 0x5C);
+        rightY = *(float *)((char *)object + 0x58);
+        rightX = *(float *)((char *)object + 0x54);
+        right.x = rightX; right.y = rightY; right.z = rightZ;
         PSVECCrossProduct(&right, &forward, &up);
         PSVECNormalize(&forward, &forward);
         PSVECNormalize(&up, &up);
