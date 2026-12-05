@@ -66,7 +66,7 @@ extern int fn_80128668(void *);
 extern char lbl_80338024[];
 extern char lbl_80338038[];
 #pragma pop
-extern int fn_8001BF34(int);
+extern int evaluateFloatStat(int);
 extern void fn_8001BF0C(int, f32);
 extern int fn_80161C38(void);
 extern void pushAwardsRaceTime(int, int, f32);
@@ -597,7 +597,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
         STRNCPY_801CBD48(obj + 0x276, getLocalizedText(strings + 0x154), 0x40);
     }
     if (*((u8 *)lbl_8055E884 + 0x2BC) != 0 &&
-        ((s32 (*)(void *, f32))fn_8001BF34)(sp8, *(f32 *)((u8 *)lbl_8055E884 + 0x2B8)) != 0) {
+        ((s32 (*)(void *, f32))evaluateFloatStat)(sp8, *(f32 *)((u8 *)lbl_8055E884 + 0x2B8)) != 0) {
         STRNCPY_801CBD48(obj + 0x19C, lbl_8055AB30, 100);
         STRNCPY_801CBD48(obj + 0x200, s1, 100);
         fn_80130978(obj + 0x188, 0x14, *(f32 *)((u8 *)lbl_8055E884 + 0x2B8));
@@ -2322,15 +2322,15 @@ void fn_801CEB94(void *arg0) {
 #undef FreeOwnedBuffer
 }
 
-/* Check/apply a float value against up to three handles stored at +0x0, +0x8, +0xC: requires +0x0 to pass fn_8001BF34, applies fn_8001BF0C to it, and optional handles at +0x8/+0xC must also pass fn_8001BF34 when non-null. */
+/* Check/apply a float value against up to three handles stored at +0x0, +0x8, +0xC: requires +0x0 to pass evaluateFloatStat, applies fn_8001BF0C to it, and optional handles at +0x8/+0xC must also pass evaluateFloatStat when non-null. */
 s32 fn_801CEBD8(void *obj, f32 value) {
     s32 primaryHandle = *(s32 *)obj;
-    if (((s32 (*)(s32, f32))fn_8001BF34)(primaryHandle, value) == 0) goto fail;
+    if (((s32 (*)(s32, f32))evaluateFloatStat)(primaryHandle, value) == 0) goto fail;
     fn_8001BF0C(primaryHandle, value);
     if (*(s32 *)((char *)obj + 8) != 0 &&
-        ((s32 (*)(s32, f32))fn_8001BF34)(*(s32 *)((char *)obj + 8), value) == 0) goto fail;
+        ((s32 (*)(s32, f32))evaluateFloatStat)(*(s32 *)((char *)obj + 8), value) == 0) goto fail;
     if (*(s32 *)((char *)obj + 0xC) != 0 &&
-        ((s32 (*)(s32, f32))fn_8001BF34)(*(s32 *)((char *)obj + 0xC), value) == 0) goto fail;
+        ((s32 (*)(s32, f32))evaluateFloatStat)(*(s32 *)((char *)obj + 0xC), value) == 0) goto fail;
     return 1;
 fail:
     return 0;

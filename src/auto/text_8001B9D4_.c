@@ -429,7 +429,7 @@ void fn_8001BF0C(s32 record, f32 value) {
 #pragma paired off
 #pragma paired_single off
 /* Compares a threshold against a value derived from ARC data. */
-s32 fn_8001BF34(s32 arg0, f32 threshold) {
+s32 evaluateFloatStat(s32 arg0, f32 threshold) {
     f32 limit;
     s32 temp_r3;
     s32 mode;
