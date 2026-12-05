@@ -71,7 +71,7 @@ extern s32 lbl_80558948;
 extern f32 lbl_80560134;
 extern f32 lbl_80560190;
 extern u8 lbl_802FB0C8[];
-extern s32 lbl_8055D354;
+extern s32 dashboardVolumeHandle;
 extern s32 fn_80007554(s32, s32, s32);
 
 /* --- HUD overlay manager -------------------------------------------------
@@ -1194,7 +1194,7 @@ extern f32 lbl_8055892C; /* the "effects_volume" setting; startup reads it with 
  * fn_8000F158), fn_8000F884 (fn_8000FB44) and InitDashSoundPlayer (fn_800120BC) -
  * fills the session's state block with the object getSceneState hands out and the
  * number of players this session has, registers the "dashboard" sound group by
- * name (its handle is lbl_8055D354, which resetHudOverlays brings back to full
+ * name (its handle is dashboardVolumeHandle, which resetHudOverlays brings back to full
  * volume), reads the saved "effects_volume" with 1.0 as its default, clears the
  * mode flags (resetSessionModeFlags) and builds the HUD overlay managers (fn_80005C88)
  * that resetHudOverlays then resets to their starting state.  The current mode's
@@ -1240,7 +1240,7 @@ extern "C" void fn_80006D9C(void) {
     session = lbl_8034EE84;
     ((SessionState *)session)->field08 = getSceneState();
     ((SessionState *)session)->playerCount = fn_80137C74();
-    lbl_8055D354 = fn_802090D4((u8 *)names + 0x1F8);     /* the "dashboard" sound group */
+    dashboardVolumeHandle = fn_802090D4((u8 *)names + 0x1F8);     /* the "dashboard" sound group */
     LoadFloatOption(4, (u8 *)names + 0x204, &lbl_8055892C);  /* saved "effects_volume", else 1.0 */
     resetSessionModeFlags();                        /* the session's mode flags off */
     fn_80005C88();                        /* build the HUD overlay managers */
@@ -1437,7 +1437,7 @@ loop_test:
     }
 
     memset(lbl_8034EEB8, 0, 0x64);        /* the whole table is empty now */
-    fn_80209110(&lbl_8055D354);           /* the subsystems fn_80006D9C started */
+    fn_80209110(&dashboardVolumeHandle);           /* the subsystems fn_80006D9C started */
     fn_8000FB44();
     fn_800120BC();
     fn_8000F158();
@@ -1470,7 +1470,7 @@ extern "C" void resetSessionModeFlags(void);
  * ClosureOverlay, and on the Arena-, PreRace- and PostRaceOverlay when this mode has them.
  * It then does the same for every player's own RacingOverlay and, as it goes, forgets which
  * overlay that player was showing (its OverlayEntry::active), so selectPlayerHudOverlays picks a fresh
- * one next frame.  The "dashboard" sound group (lbl_8055D354, registered by name from
+ * one next frame.  The "dashboard" sound group (dashboardVolumeHandle, registered by name from
  * lbl_802FB0C8 + 0x1F8) is brought back to full volume first; resetHudPaneStates resets the six
  * screen managers, resetMessageState the message/text state and resetSessionModeFlags the session's mode
  * flags.  Called once startup finishes (fn_80006D9C), on a mode change (fn_8000AEC4) and
@@ -1492,7 +1492,7 @@ extern "C" void resetHudOverlays(void) {
     u8 *entryCursor;   /* walks the manager's OverlayEntry slots, 0x10 bytes each */
     s32 playerIndex;
     s32 noActiveOverlay;
-    setSoundGroupVolume(lbl_8055D354, 1.0f); /* the "dashboard" sound group back to full volume */
+    setSoundGroupVolume(dashboardVolumeHandle, 1.0f); /* the "dashboard" sound group back to full volume */
     overlayMgr = OVERLAY_MGR;
     ((Overlay *)overlayMgr->intro)->init();
     ((Overlay *)overlayMgr->results)->init();
