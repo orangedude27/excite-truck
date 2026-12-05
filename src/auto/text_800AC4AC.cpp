@@ -10684,7 +10684,7 @@ extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055922C[]; }
  * Unicode form is copied into `arg1` ("*.*" becomes "*") and transformed to
  * normal form, with the global context at vfManagerBlock (+0x60 flags, +0x64 lock)
  * held across the transform when bit 1 is set. */
-extern "C" void fn_800B4BD8(char *arg0, u16 *arg1, void *arg2) {
+extern "C" void getNamesFromPathToken(char *arg0, u16 *arg1, void *arg2) {
     struct Ctrl { u8 pad[0x60]; u32 flags; u8 data[4]; };
     u16 wildcard[2];
     if (fn_800A4D44((u16 **)arg2) == 1U) {
