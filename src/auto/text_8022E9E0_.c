@@ -274,7 +274,7 @@ void fn_8022EE98(void *context) {
     fn_8022EB30(context);
 }
 
-void fn_8022EE9C(void) {
+void pushIdentityUIContext(void) {
     /* Build an identity 3x3 rotation/translation matrix and install it as the current UI context. */
     f32 identityMatrix[12];
     identityMatrix[0] = 1.0f;

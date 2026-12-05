@@ -128,7 +128,7 @@ extern char lbl_8055B870[];
 extern char lbl_8033D808[];
 extern int fn_8012C33C(char *);
 extern int gxGetImageArt(char *);
-extern void *fn_8022EE9C(int);
+extern void *pushIdentityUIContext(int);
 extern void fn_8022EE98(int, void *);
 extern void gxCanvasCreateDefault(void *, int, int);
 extern int stricmp(char *, char *);
@@ -180,7 +180,7 @@ void *fn_80216D40(void *arg0, char *arg1, int arg2, int arg3, int arg4, int arg5
         *(int *)(obj + 0x498) = -1;
     }
     {
-        struct Rec80216 *rec = (struct Rec80216 *)fn_8022EE9C(0);
+        struct Rec80216 *rec = (struct Rec80216 *)pushIdentityUIContext(0);
         char *dest = obj;
         int slot = 0;
         int iter;

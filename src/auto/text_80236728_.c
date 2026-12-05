@@ -1021,7 +1021,7 @@ float fn_80238084(void *arg0) {
 
 extern float lbl_805636E8;
 extern void *fn_8022EDE4(float *, float);
-extern void *fn_8022EE9C(void);
+extern void *pushIdentityUIContext(void);
 extern void fn_8022EE98(void *);
 extern void fn_80214C54(void *, void *);
 #pragma push
@@ -1088,7 +1088,7 @@ void fn_8023808C(void *arg0, float value) {
                 cp[10]=ipos.p.y; cp[9]=ipos.p.x; cp[11]=zero; cp[0]=one; cp[1]=zero; cp[2]=zero; cp[3]=zero; cp[4]=one; cp[5]=zero; cp[6]=zero; cp[7]=zero; cp[8]=one;
                 result=fn_8022EDE4(cp,scale); ((float*)result)[14]=z;
             }
-        } else result=fn_8022EE9C();
+        } else result=pushIdentityUIContext();
         fn_80214C54(track->object,result);
         fn_8022EE98(result);
         offset += 12;
@@ -1120,7 +1120,7 @@ float fn_802383F4(void) { return lbl_805636E0; }
 void fn_802383FC(TrailMgr *mgr) {
     extern float getActiveTimeSeconds(void);
     extern void *fn_8022EDE4(float *, float);
-    extern void *fn_8022EE9C(void);
+    extern void *pushIdentityUIContext(void);
     extern void fn_8022EE98(void *);
     extern void fn_80214C54(void *, void *);
     float f29 = getActiveTimeSeconds();
@@ -1186,7 +1186,7 @@ void fn_802383FC(TrailMgr *mgr) {
                     obj = fn_8022EDE4(mtx, c->f4 + (unsigned)tt * (n->f4 - c->f4));
                 }
             } else {
-                obj = fn_8022EE9C();
+                obj = pushIdentityUIContext();
             }
             fn_80214C54((void *)e->field20, obj);
             fn_8022EE98(obj);

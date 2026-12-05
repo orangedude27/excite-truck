@@ -142,7 +142,7 @@ extern "C" char lbl_8055B88C;
 #pragma pop
 
 
-extern "C" void *fn_8022EE9C(void);
+extern "C" void *pushIdentityUIContext(void);
 
 extern "C" char lbl_8033F880[];
 extern "C" char lbl_8033DAAC[];
@@ -6801,7 +6801,7 @@ extern "C" void *fn_80223AB4(void *arg0, const void *arg1, s32 arg2) {
     f32 second = *(s32 *)((u8 *)arg1 + 0x14);
     *(f32 *)((u8 *)arg0 + 0x25C) = scale;
     *(f32 *)((u8 *)arg0 + 0x258) = (f32)second;
-    *(s32 *)((u8 *)arg0 + 0x260) = (s32)fn_8022EE9C();
+    *(s32 *)((u8 *)arg0 + 0x260) = (s32)pushIdentityUIContext();
     *(s32 *)((u8 *)arg0 + 0x264) = arg2;
     return arg0;
 }
@@ -7128,8 +7128,8 @@ extern "C" void *fn_8022435C(void *arg0, s32 arg1, void *arg2,
     s32 sign = flags >> 31;
     *(s32 *)(self + 0x264) = (sign ^ flags) - sign;
 
-    *(void **)(self + 0x284) = fn_8022EE9C();
-    *(void **)(self + 0x288) = fn_8022EE9C();
+    *(void **)(self + 0x284) = pushIdentityUIContext();
+    *(void **)(self + 0x288) = pushIdentityUIContext();
     *(f32 *)(self + 0x24c) = zeroScalar;
 
     if (link != 0) {
@@ -7442,7 +7442,7 @@ extern "C" void fn_80224DDC(void *arg0, f32 x, f32 y, f32 z) {
     f32 result[11];
     f32 scaled[3];
     *(u8 *)((u8 *)arg0 + 0x299) = 1;
-    void *tmp = fn_8022EE9C();
+    void *tmp = pushIdentityUIContext();
     f32 c = lbl_805634F8;
     f32 *ps = scaled;
     *(void **)((u8 *)arg0 + 0x29C) = tmp;
@@ -8059,7 +8059,7 @@ extern "C" u32 fn_802268E8(void *arg0) {
 
 extern char lbl_8033DAF8[];
 extern "C" void Abend_Log(const char *, ...);
-extern "C" void *fn_8022EE9C(void);
+extern "C" void *pushIdentityUIContext(void);
 /* Set up a "RotImage" UI element: resolve its named image, grab a draw region,
  * compute centering offsets from its size, and position the region from the
  * current f28() value using a half scale. */
@@ -8083,7 +8083,7 @@ extern "C" void *constructRotImage(void *obj, void *param) {
     *(void **)image = ROT_VTABLE;
     if ((image->result = ((s32 (*)(void *))gxGetImageArt)((u8 *)param + 0x40)) == 0)
         Abend_Log(ROT_ERR_MSG, (u8 *)((u32)param + 0x40));
-    image->region = fn_8022EE9C();
+    image->region = pushIdentityUIContext();
     screenToCentered(&image->coords[0], &image->coords[1], image->width, image->height);
     image->diff = (f32)(image->total - image->height);
     struct { f32 value; } scaleStorage;
@@ -8306,7 +8306,7 @@ extern "C" void fn_80227044(void *arg0, f32 x, f32 y, f32 z) {
     f32 result[11];
     f32 scaled[3];
     *(u8 *)((u8 *)arg0 + 0x260) = 1;
-    void *tmp = fn_8022EE9C();
+    void *tmp = pushIdentityUIContext();
     f32 k = lbl_805634F8;
     *(void **)((u8 *)arg0 + 0x25C) = tmp;
     f32 sx = k * x;
@@ -8346,7 +8346,7 @@ extern "C" void fn_80227044(void *arg0, f32 x, f32 y, f32 z) {
 #define NoTextureMsg             lbl_8033DC20 /* "Widget: ColorBackground can't find texture" */
 #define FadeTime_divisor         lbl_805634C8 /* 10.0f: descriptor count -> seconds */
 #define Time_inSeconds           getActiveTimeSeconds
-#define UiMatrix_identity        fn_8022EE9C
+#define UiMatrix_identity        pushIdentityUIContext
     u8 *self = (u8 *)widgetMem;
     u8 *widgetDesc = (u8 *)descriptor;
 
