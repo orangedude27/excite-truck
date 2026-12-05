@@ -16,7 +16,7 @@ extern int *sDifficultyInfo;
 extern int lbl_8055B468;
 extern int lbl_8055B470;
 extern int lbl_8055B478;
-extern signed char lbl_8055ED58;
+extern signed char sDifficultyReady;
 extern int stricmp(const char *, const char *);
 extern void Abend_Panic(const char *, ...);
 extern void *getContestSlotEntry(void);
@@ -79,7 +79,7 @@ int fn_80204BB4(const char *name) {
  * publish it through sDifficultyInfo. */
 extern "C" void buildDifficultyInfo(void)
 {
-    #define DIFFICULTY_READY  lbl_8055ED58   /* info block is valid */
+    #define DIFFICULTY_READY  sDifficultyReady   /* info block is valid */
     #define DIFFICULTY_INFO   sDifficultyInfo   /* published info block */
     #define DIFFICULTY_TAG    lbl_8033BBD8   /* "difficulty" allocation tag */
     #define DIFFICULTY_VAL    lbl_8033BBE4   /* "difficulty.val" property group */
@@ -371,7 +371,7 @@ __declspec(section ".sdata") extern const char lbl_8055B4B8[];
 /* Clear the active contest configuration and release its resources. */
 void fn_80205208(void) {
     int *contestConfig = sDifficultyInfo;
-    lbl_8055ED58 = 0;
+    sDifficultyReady = 0;
     if (contestConfig != 0) {
         contestConfig[4] = 0;
         contestConfig[2] = 0;
