@@ -533,7 +533,7 @@ extern int fn_802CAF8C(void);
 extern int TextureSlot_getWrapMode(void);
 extern int getTextureSlotFilter(int);
 __declspec(section ".sdata") extern const char lbl_8055D010[];
-/* Resolve an item's resource name (with an optional numbered suffix), register its texture, and store the resulting handle in the item's per-slot handle array. */ void fn_802C5CC4(void *item, int slot, int subKeyKind, int suffix) {
+/* Resolve an item's resource name (with an optional numbered suffix), register its texture, and store the resulting handle in the item's per-slot handle array. */ void registerItemTexture(void *item, int slot, int subKeyKind, int suffix) {
     char resName[0x100];
     char suffixedName[0x100];
     int secondKey;
@@ -1220,7 +1220,7 @@ int fn_802C6DC4(int arg0, int arg1, int arg2, int arg3) {
                     if (*(u32 *)item == 7) {
                         fn_802C5C40((int *)item, *(int *)(empty + 8), *(int *)items);
                     } else {
-                        fn_802C5CC4(item, *(int *)(empty + 8), temp, arg3);
+                        registerItemTexture(item, *(int *)(empty + 8), temp, arg3);
                     }
                 }
             }
@@ -1527,8 +1527,8 @@ void fn_802C74D8(int arg0, void *arg1, int arg2) {
         float mz2 = rot[2] * z2;
 
         out[0] = mz0 + (mx0 + my0);
-        out[1] = mz1 + (mx1 + my1);
         out[2] = mz2 + (mx2 + my2);
+        out[1] = mz1 + (mx1 + my1);
     } else {
         out[0] = rot[2] * input[6] + (rot[0] * input[0] + rot[1] * input[3]);
         out[1] = rot[2] * input[7] + (rot[1] * input[4] + rot[0] * input[1]);
@@ -1542,7 +1542,7 @@ void fn_802C74D8(int arg0, void *arg1, int arg2) {
         out[1] = ty;
         out[2] = tz;
     }
-    if (isPointInViewVolume(out, &local.status, &local.scalar, *(float *)((char *)entry + 0x1C))) {
+    if (fn_802C94A0(out, &local.status, &local.scalar, *(float *)((char *)entry + 0x1C))) {
         if ((u8)gModelBatchActive != 0) {
             node = fn_802C5EFC(a2);
             a1 = (void *)fn_802D0514(a1);
