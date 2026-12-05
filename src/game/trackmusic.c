@@ -1048,7 +1048,7 @@ extern "C" void fn_8021095C(void) {
 }
 #pragma cplusplus reset
 
-extern long applyTrackMusicRequest(void);
+extern long fn_802100AC(void);
 extern long fn_80012158(void);
 #pragma scheduling invalid_target
 long fn_802111E4(long keyCode) {
