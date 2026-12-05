@@ -230,7 +230,7 @@ int fn_802AC4A8(const char *name, int table)
     extern double sin(double);
     extern double cos(double);
     extern void fn_802AD308(void);
-    extern void *lbl_804BD7C0[];
+    extern void *sAnimViewerAnims[];
     extern void *sAnimViewerCount;
     extern char lbl_80349E38[];
     extern float lbl_80558DC4[];
@@ -548,7 +548,7 @@ copied:
     }
     fn_802AC2B4(root, (int)(str + 0x13C), &anim->length);
     releaseValueFile(set);
-    lbl_804BD7C0[(int)sAnimViewerCount] = anim;
+    sAnimViewerAnims[(int)sAnimViewerCount] = anim;
     sAnimViewerCount = (char *)sAnimViewerCount + 1;
     return (int)anim;
 }
@@ -916,7 +916,7 @@ extern void fn_802389E4(void);
 extern char lbl_80349F84[];
 extern char lbl_80349F98[];
 extern int lbl_8055CD1C;
-extern void *lbl_804BD7C0[];
+extern void *sAnimViewerAnims[];
 void fn_802ADBB4(void) {
     /* Renders a debug overlay for the current animation entry: updates the time offset while
        active, draws index/name and elapsed time, and evaluates the selected animation. */
@@ -931,11 +931,11 @@ void fn_802ADBB4(void) {
     fn_8023895C();
     fn_80238B44(0, 0, 0x12C, 0x32, 0xC0000000);
     isValidIndex = (sAnimViewerIndex >= 0 && sAnimViewerIndex < (int)sAnimViewerCount);
-    fn_80238A80(10, 10, 0xC0FFFFFF, lbl_80349F84, sAnimViewerIndex, isValidIndex ? lbl_804BD7C0[sAnimViewerIndex] : &lbl_8055CD1C);
+    fn_80238A80(10, 10, 0xC0FFFFFF, lbl_80349F84, sAnimViewerIndex, isValidIndex ? sAnimViewerAnims[sAnimViewerIndex] : &lbl_8055CD1C);
     fn_80238A80(10, 30, 0xC0FFFFFF, lbl_80349F98, elapsedSeconds);
     fn_802389E4();
     if (sAnimViewerIndex >= 0 && sAnimViewerIndex < (int)sAnimViewerCount) {
-        fn_802AD4C4(lbl_804BD7C0[sAnimViewerIndex], 0, elapsedSeconds);
+        fn_802AD4C4(sAnimViewerAnims[sAnimViewerIndex], 0, elapsedSeconds);
     }
 }
 #pragma pop
