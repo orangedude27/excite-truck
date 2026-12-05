@@ -8,7 +8,7 @@
 #include "revolution/OS/OSFastCast.h"
 extern void Abend_Panic(const char *, ...);
 extern s32 fn_802DAC64(void);
-extern void fn_802D61BC(void *);
+extern void drApplySurfStateCommand(void *);
 extern const char lbl_8034C2F8[];
 extern const char lbl_8034C334[];
 typedef struct CacheEntry {
@@ -1052,7 +1052,7 @@ void fn_802D6170(struct SurfDraw *surface) {
 #pragma pop
 
 /* Update surface state/mode flags from a command packet and apply cache-related side effects. */
-/* Apply a surface state command: packet byte 8 selects the pipeline, byte 0xA carries lighting (bit 3), detail-texture (bit 4) and pipeline-class (bits 0-1) flags, and byte 0x14 is an address compared against lbl_8055FD28; then rebuild GX state. */ void fn_802D61BC(void *packet) {
+/* Apply a surface state command: packet byte 8 selects the pipeline, byte 0xA carries lighting (bit 3), detail-texture (bit 4) and pipeline-class (bits 0-1) flags, and byte 0x14 is an address compared against lbl_8055FD28; then rebuild GX state. */ void drApplySurfStateCommand(void *packet) {
     extern u8 gRenderRequest[16];
     extern s32 gGxDirtyStateMask;
     extern volatile u8 lbl_8055FD25;
@@ -1415,7 +1415,7 @@ void drVertexFormatCacheShutdown(void) {
 #pragma scheduling on
 /* Apply a surface's state command, then draw it through the CPU-lighting path when bit 3 of gxRenderStateFlags is set, otherwise through the standard vertex-layout dispatcher. */
 void fn_802D6B08(void *surface) {
-    fn_802D61BC(surface);
+    drApplySurfStateCommand(surface);
     if (gxRenderStateFlags & 8) {
         fn_802D6170(surface);
         return;
@@ -1796,7 +1796,7 @@ void fn_802D754C(u8 value) {
 
 extern u8 lbl_8055FDFC;
 void fn_802D7554(u8 value) {
-    // Sets the global byte flag consulted by the surf packet handler (fn_802D61BC).
+    // Sets the global byte flag consulted by the surf packet handler (drApplySurfStateCommand).
     lbl_8055FDFC = value;
 }
 extern s32 gTotalYmorphVerts;
