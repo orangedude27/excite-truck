@@ -82,6 +82,8 @@ void SoundPlayer::detail_InsertPriorityList(detail::BasicSound* sound) {
 void SoundPlayer::detail_RemovePriorityList(detail::BasicSound* sound) { mPriorityList.Erase(sound); }
 
 void SoundPlayer::detail_SortPriorityList() {
+    // Stably re-sort the priority list by redistributing every sound into a
+    // per-priority bucket, then concatenating the buckets back in priority order.
     detail::BasicSoundPlayerPrioList listsByPrio[detail::BasicSound::PRIORITY_MAX + 1];
 
     while (!mPriorityList.IsEmpty()) {
