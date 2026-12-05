@@ -83,7 +83,7 @@ extern void *getDifficultySettingString(const char *);
 extern void *getValueFile(const char *);
 extern void releaseValueFile(void *);
 extern void Abend_Log(const char *, ...);
-extern char lbl_8055A0A8;
+extern char gradesKey;
 #pragma cplusplus on
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
@@ -133,7 +133,7 @@ extern "C" void initGradeSchedule(void) {
     releaseGradeHandler();
     name = base + 0x10;
     succeeded = 0;
-    key = (const char *)&lbl_8055A0A8;
+    key = (const char *)&gradesKey;
     audio = (Audio *)*((void **)((char *)fn_8001285C(*__AXFXGetLfoSinTable_801769CC()) + 0x20));
     parameter = getDifficultySettingString(base + 0x1C);
     result = audio->apply(parameter);
