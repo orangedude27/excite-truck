@@ -29,7 +29,7 @@ public:
     virtual void apply(s32, s32);
 };
 extern s32 lbl_8055E3C4;
-extern "C" void** lbl_8055D5FC;
+extern "C" void** betaresLayout;
 extern "C" void** lbl_8055D600;
 extern "C" void** lbl_8055D604;
 extern "C" void** betalytLayout;
@@ -151,7 +151,7 @@ extern "C" void fn_8001DB54(void) {
 
     betalytLayout = (void**)fn_80145E70((void*)(base + 0));
     betalyt2Layout = (void**)fn_80145E70((void*)(base + 0xC));
-    lbl_8055D5FC = (void**)fn_80145E70((void*)(base + 0x1C));
+    betaresLayout = (void**)fn_80145E70((void*)(base + 0x1C));
     lbl_8055D600 = (void**)fn_80145E70((void*)(base + 0x28));
     lbl_8055D604 = (void**)fn_80145E70((void*)(base + 0x38));
 
@@ -211,7 +211,7 @@ extern "C" s32 fn_8001DD2C(s32 object, s32 deleteFlag) {
  * layout resources they hold ("betalyt.val", "betares.val", etc.). */
 #define sBetalytLayout     betalytLayout
 #define sBetalyt2Layout    betalyt2Layout
-#define sBetaresLayout     lbl_8055D5FC
+#define sBetaresLayout     betaresLayout
 #define sBetares2Layout    lbl_8055D600
 #define sLaptitleLayout    lbl_8055D604
 #define sHudOverlays       lbl_80358680
@@ -885,7 +885,7 @@ extern "C" s32 GetRacerCount(void);
 extern "C" char lbl_802FDE38[];
 extern "C" char lbl_802FDE48[];
 extern "C" char lbl_802FDE54[];
-extern "C" void** lbl_8055D5FC;
+extern "C" void** betaresLayout;
 extern "C" void** lbl_8055D600;
 // The array label, typed virtual call, and fixed-arity cleanup call preserve the target instructions.
 extern "C" void fn_8001EDB8(void) {
@@ -896,7 +896,7 @@ extern "C" void fn_8001EDB8(void) {
     if (GetRacerCount() == 2) {
         target = lbl_8055D600;
     } else {
-        target = lbl_8055D5FC;
+        target = betaresLayout;
     }
     ((Obj *)target)->v1(data);
     ((void (*)(void))fn_801476C4)();
@@ -923,7 +923,7 @@ extern "C" void fn_8001EE54(void) {
     if (GetRacerCount() == 2)
         targetPane = lbl_8055D600;
     else
-        targetPane = lbl_8055D5FC;
+        targetPane = betaresLayout;
     ((Pane*)targetPane)->set(paneText);
     ((void (*)(void))fn_801476C4)();
 
@@ -931,7 +931,7 @@ extern "C" void fn_8001EE54(void) {
     if (GetRacerCount() == 2)
         targetPane = lbl_8055D600;
     else
-        targetPane = lbl_8055D5FC;
+        targetPane = betaresLayout;
     ((Pane*)targetPane)->set(paneText);
     ((void (*)(void))fn_801476C4)();
 }
