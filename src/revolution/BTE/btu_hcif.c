@@ -131,7 +131,8 @@ void btu_hcif_process_event(BT_HDR *p_msg)
 	{
 		p_cc = p;
 
-		if (hci_evt_code != 14 && hci_evt_code != 15)
+		if (hci_evt_code != HCI_COMMAND_COMPLETE_EVT &&
+		    hci_evt_code != HCI_COMMAND_STATUS_EVT)
 			return;
 	}
 
