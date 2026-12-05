@@ -831,8 +831,11 @@ void fn_80010188(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-/* Formats text with vsprintf and, if the dash text font/context is set (dashFont), draws it via fn_802337A0 at (value, scale/last) with the given color/fontId; warns on oversized buffer. */
-/* Format a printf-style dash-helper message into a 512-byte buffer and draw it with the dash font via fn_802337A0 (spacing 0, alpha 1, "%s" passthrough) in the given color/font at the scaled position; panics with "dashhelper: oversized text elem" if the buffer overflows, and does nothing until dashFont is loaded. */ void drawDashHelperText(s32 color, s32 fontId, const char *fmt, f32 y, f32 x, f32 scale, ...) {
+/* Format a printf-style dash-helper message into a 512-byte buffer and draw it with the
+   dash font via fn_802337A0 (spacing 0, alpha 1, "%s" passthrough) in the given color/font
+   at the scaled position; panics with "dashhelper: oversized text elem" if the buffer
+   overflows, and does nothing until dashFont is loaded. */
+void drawDashHelperText(s32 color, s32 fontId, const char *fmt, f32 y, f32 x, f32 scale, ...) {
     char buffer[0x200];
     va_list args;
 
