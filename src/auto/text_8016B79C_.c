@@ -3613,42 +3613,42 @@ extern f32 lbl_80561A24;
    clear the selected item's flags, validate the current entry/record, copy base
    transform via fn_801B8060, scale its position (x/y/z by 26.666666) and adjust
    Y offset (+7.625); returns 1 on success, 0 if no valid record. */
-s32 computeNextWaypointTransform(void *arg0, s32 arg1, void *arg2) {
-    s32 count;
-    register void *item;
-    register void *entry;
-    register void *record;
-    s32 index;
+/* Clear the given player's waypoint progress (state +8 = 0, timer +0xC = 0) and, when its current route entry still has an active waypoint, build the transform outTransform of the following waypoint: base transform from the waypoint record, facing direction scaled by 26.666666 into +0x30..+0x38, and +7.625 added to Y. Returns 1 when a waypoint was used, 0 otherwise. */ s32 computeNextWaypointTransform(void *self, s32 playerIndex, void *outTransform) {
+    s32 setIndex;
+    register void *playerState;
+    register void *waypointSet;
+    register void *waypoint;
+    s32 currentWaypoint;
     void *list;
-    f32 x;
-    f32 scaledX;
-    f32 scale;
+    f32 dirX;
+    f32 scaledDirX;
+    f32 waypointScale;
 
-    item = ((void **)M2C_FIELD(arg0, void **, 4))[arg1];
-    M2C_FIELD(item, u8 *, 8) = 0;
-    M2C_FIELD(item, f32 *, 0xC) = 0.0f;
-    count = M2C_FIELD(arg0, s32 *, 0x5C);
-    if (count < M2C_FIELD(arg0, s32 *, 0x6C)) {
-        list = M2C_FIELD(arg0, void **, 0x48);
-        entry = (u8 *)M2C_FIELD(list, void **, 0) + count * 0x14;
-        list = M2C_FIELD(entry, void **, 4);
+    playerState = ((void **)M2C_FIELD(self, void **, 4))[playerIndex];
+    M2C_FIELD(playerState, u8 *, 8) = 0;
+    M2C_FIELD(playerState, f32 *, 0xC) = 0.0f;
+    setIndex = M2C_FIELD(self, s32 *, 0x5C);
+    if (setIndex < M2C_FIELD(self, s32 *, 0x6C)) {
+        list = M2C_FIELD(self, void **, 0x48);
+        waypointSet = (u8 *)M2C_FIELD(list, void **, 0) + setIndex * 0x14;
+        list = M2C_FIELD(waypointSet, void **, 4);
         if (list != 0 && M2C_FIELD(list, s32 *, 4) > 0 &&
             *((u8 *)M2C_FIELD(list, void **, 0) +
-              *(volatile s32 *)((u8 *)entry + 0x10) * 0x38 + 0x30) != 0) {
-            void *list2 = *(void * volatile *)((u8 *)entry + 4);
-            index = *(volatile s32 *)((u8 *)entry + 0x10);
-            if (index + 1 < M2C_FIELD(list2, s32 *, 4))
-                record = (u8 *)M2C_FIELD(list2, void * volatile *, 0) + (index + 1) * 0x38;
+              *(volatile s32 *)((u8 *)waypointSet + 0x10) * 0x38 + 0x30) != 0) {
+            void *waypointList = *(void * volatile *)((u8 *)waypointSet + 4);
+            currentWaypoint = *(volatile s32 *)((u8 *)waypointSet + 0x10);
+            if (currentWaypoint + 1 < M2C_FIELD(waypointList, s32 *, 4))
+                waypoint = (u8 *)M2C_FIELD(waypointList, void * volatile *, 0) + (currentWaypoint + 1) * 0x38;
             else
-                record = (u8 *)M2C_FIELD(list2, void * volatile *, 0) + index * 0x38;
-            fn_801B8060(arg2, record);
-            x = *(volatile f32 *)((u8 *)record + 0x18);
-            scale = 26.666666f;
-            scaledX = x * scale;
-            *(f32 *)((u8 *)arg2 + 0x30) = scaledX;
-            *(f32 *)((u8 *)arg2 + 0x34) = *(f32 *)((u8 *)record + 0x1C) * scale;
-            *(f32 *)((u8 *)arg2 + 0x38) = *(f32 *)((u8 *)record + 0x20) * scale;
-            *(f32 *)((u8 *)arg2 + 0x28) += 7.625f;
+                waypoint = (u8 *)M2C_FIELD(waypointList, void * volatile *, 0) + currentWaypoint * 0x38;
+            fn_801B8060(outTransform, waypoint);
+            dirX = *(volatile f32 *)((u8 *)waypoint + 0x18);
+            waypointScale = 26.666666f;
+            scaledDirX = dirX * waypointScale;
+            *(f32 *)((u8 *)outTransform + 0x30) = scaledDirX;
+            *(f32 *)((u8 *)outTransform + 0x34) = *(f32 *)((u8 *)waypoint + 0x1C) * waypointScale;
+            *(f32 *)((u8 *)outTransform + 0x38) = *(f32 *)((u8 *)waypoint + 0x20) * waypointScale;
+            *(f32 *)((u8 *)outTransform + 0x28) += 7.625f;
             return 1;
         }
         return 0;
