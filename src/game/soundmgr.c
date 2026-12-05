@@ -31,7 +31,7 @@ struct LoopItem_80207E70 {
 #pragma cplusplus reset
 
 extern void fn_80208408(void *, void *);
-extern void fn_80208858(void *, signed long, signed long);
+extern void SoundMgr_playSound(void *, signed long, signed long);
 extern signed long fn_80128668(void);
 extern void* fn_802090B4(void);
 extern signed long Abend_Panic(const char*, ...);
@@ -89,7 +89,7 @@ void fn_80207960(void) {
 }
 #pragma dont_inline reset
 
-/* Return nonzero only for the UI sound class; fn_80208858 uses this to flag
+/* Return nonzero only for the UI sound class; SoundMgr_playSound uses this to flag
    UI voices separately from the positional sound classes. */
 /* Return 1 for the UI sound class, 0 for every other class; callers use this as the sound's UI flag. */ signed long SoundMgr_isUiClass(signed long sndClass) {
     switch (sndClass) {
@@ -191,6 +191,7 @@ extern "C" void *fn_80207990(void *arg0, void *arg1) {
         i += 1;
     } while (i < 4);
     memset(object->tail94, 0, 0x84);
+    i = 0;
     object->slots[0].ptr = object->fieldC;
     object->slots[1].ptr = object->fieldC;
     object->slots[2].ptr = object->fieldC;
@@ -200,8 +201,8 @@ extern "C" void *fn_80207990(void *arg0, void *arg1) {
     object->slots[6].ptr = object->fieldC;
     object->slots[7].ptr = object->fieldC;
     object->slots[8].ptr = object->fieldC;
-    object->field8 = 0;
-    fn_80127CF4(object, lbl_8033BDF0, 0);
+    object->field8 = i;
+    fn_80127CF4(object, lbl_8033BDF0, i);
     object->field4 = ((struct Callback *)arg1)->f4();
     return arg0;
 }
@@ -375,7 +376,7 @@ signed long SoundMgr_readyForUpdate(SoundMgr* soundMgr) {
  * the manager's emitter context at +0x5C. */
 extern "C" void SoundMgr_update(SoundMgr *soundMgr) {
     /* The mixer device of src/game/mixer.c (its vtable is documented there and
-     * in fn_80208858); only the slots this file reaches through are declared. */
+     * in SoundMgr_playSound); only the slots this file reaches through are declared. */
     struct SoundDevice {
         virtual void close(signed long);                                   /* +0x08 */
         virtual const char *name();                                        /* +0x0C */
@@ -753,19 +754,19 @@ extern "C" void fn_802085E8(void) {
 	((void (*)(void))fn_80208408)();
 }
 #pragma force_active reset
-/* Trampoline for the sound-play helper: tail-calls fn_80208858 (which plays a
+/* Trampoline for the sound-play helper: tail-calls SoundMgr_playSound (which plays a
  * sound on the manager's device) with no adaptation. */
 extern "C" void fn_80208994(void) {
-	((void (*)(void))fn_80208858)();
+	((void (*)(void))SoundMgr_playSound)();
 }
 
-/* Second trampoline for the sound-play helper fn_80208858 (plays a sound on the
+/* Second trampoline for the sound-play helper SoundMgr_playSound (plays a sound on the
  * manager's device and hands back the created sound): tail-calls it with no
  * adaptation.  The sound-object initializer fn_80207218 in text_802062E8.cpp
  * calls this stub and keeps the returned handle at object+0xC; fn_80208994 is
  * the identical stub the other initializer uses. */
 extern "C" void fn_80208998(void) {
-	((void (*)(void))fn_80208858)();
+	((void (*)(void))SoundMgr_playSound)();
 }
 
 #pragma push
@@ -812,8 +813,8 @@ extern "C" void fn_802085EC(void) {
 }
 
 /* Return nonzero for the positional sound classes (engine, tyre squeal, crash,
- * engine start, wind) that fn_80208858 may give a 3D voice. */
-/* Return nonzero for the positional sound classes (engine, tyre squeal, crash, engine start, wind) that fn_80208858 may voice in 3D. */ extern "C" signed long fn_802085F0(void* soundMgr, signed long sndClass) {
+ * engine start, wind) that SoundMgr_playSound may give a 3D voice. */
+/* Return nonzero for the positional sound classes (engine, tyre squeal, crash, engine start, wind) that SoundMgr_playSound may voice in 3D. */ extern "C" signed long fn_802085F0(void* soundMgr, signed long sndClass) {
     switch (sndClass) {
         case SNDCLASS_ENGINE:
         case SNDCLASS_TIRESQUEAL:
@@ -879,7 +880,7 @@ void fn_80208620(void *arg0, void *arg1)
  * (src/game/mixer.c).  Its vtable is +0x08 destroy, +0x0C getName,
  * +0x10 resetState, +0x14 slot14, +0x18 isEnabled, +0x1C createSound.
  * resetState clears the device's shared sound state and hands it back;
- * fn_80208858 reads it to decide how the new sound is to be voiced: */
+ * SoundMgr_playSound reads it to decide how the new sound is to be voiced: */
 struct SoundDevState {
     unsigned char active; /* +0x00 device already holds a live sound */
     signed long allow3D;  /* +0x04 positional classes may ask for a 3D voice */
@@ -901,7 +902,7 @@ extern char lbl_8033BEB0[];
  * the device allows, a 2D voice where supported, else a plain voice; retry as 2D
  * if 3D creation fails, and fall back to plain when the device is already active
  * and the class is not positional. */
-extern "C" void fn_80208858(void *soundMgr, signed long soundName, signed long sndClass) {
+extern "C" void SoundMgr_playSound(void *soundMgr, signed long soundName, signed long sndClass) {
     struct SoundDevice {
         virtual void slot8();
         virtual void slotC();
