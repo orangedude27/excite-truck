@@ -1684,10 +1684,11 @@ void binkTrackFrameInterval(void *object, s32 endTick) {
     }
 }
 
+/* BinkChangePause: set a movie's paused state. Pausing stores how long the
+ * movie played since its clock was anchored, resuming re-anchors the clock so
+ * the paused span is skipped, and every frame is told the new state. */
 s32 binkChangePause(void *bink, s32 paused) {
-    /* BinkChangePause: set a movie's paused state, recording elapsed play time
-       on pause/resume and forwarding the flag to every frame's SetPaused. */
-    struct S {
+    struct Movie {
         char pad0[0xDC];
         s32 paused;
         char pad1[0x268 - 0xE0];
@@ -1699,11 +1700,11 @@ s32 binkChangePause(void *bink, s32 paused) {
         char pad4[0x330 - 0x2F4];
         s32 savedElapsed;
         char pad5[0x340 - 0x334];
-        char tickNode[1];
-    } *s = (struct S *)bink;
-    s32 tick;
+        BinkTickNode tickNode;
+    } *movie = (struct Movie *)bink;
+    s32 stamp;
     s32 now;
-    s32 frameOff;
+    s32 frameOffset;
     u32 frameIndex;
     s32 resuming;
 
@@ -1717,42 +1718,42 @@ s32 binkChangePause(void *bink, s32 paused) {
     binkTrackFrameInterval(bink, now);
 
     if (paused == 0) {
-        if (s->paused != 0) {
+        if (movie->paused != 0) {
             resuming = 1;
         }
-    } else if (s->paused == 0) {
-        tick = s->timeBase;
-        if (tick != 0) {
-            s->savedElapsed = now - tick;
+    } else if (movie->paused == 0) {
+        stamp = movie->timeBase;
+        if (stamp != 0) {
+            movie->savedElapsed = now - stamp;
         } else {
-            s->savedElapsed = 0;
+            movie->savedElapsed = 0;
         }
     }
 
-    s->paused = paused;
-    binkTickLock(lbl_8055DED4, s->tickNode);
+    movie->paused = paused;
+    binkTickLock(lbl_8055DED4, &movie->tickNode);
 
     frameIndex = 0;
-    frameOff = 0;
-    while (frameIndex < (u32)s->frameCount) {
-        void *frame = (u8 *)s->frames + frameOff;
-        (*(void (**)(void *, s32))((u8 *)frame + 0x14))(frame, paused);
-        frameOff += 0x17C;
+    frameOffset = 0;
+    while (frameIndex < (u32)movie->frameCount) {
+        BinkFrame *frame = (BinkFrame *)((u8 *)movie->frames + frameOffset);
+        frame->SetPaused(frame, paused);
+        frameOffset += 0x17C;
         frameIndex++;
     }
 
-    binkTickUnlock(lbl_8055DED4, s->tickNode);
+    binkTickUnlock(lbl_8055DED4, &movie->tickNode);
     if (*(s32 *)((u8 *)bink + 0x258) != 0 &&
-        s->frameCount != 0) {
+        movie->frameCount != 0) {
         BinkMgr_RefillStreams(bink);
     }
 
     if (resuming != 0) {
-        tick = binkGetTimeMs();
-        s->timeBase = tick - s->savedElapsed;
+        stamp = binkGetTimeMs();
+        movie->timeBase = stamp - movie->savedElapsed;
     }
 
-    return s->paused;
+    return movie->paused;
 }
 
 #pragma push
