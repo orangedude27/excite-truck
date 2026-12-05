@@ -47,7 +47,7 @@ typedef struct {
 #include <revolution/DVD/dvd.h>
 #include "revolution/OS/OSCache.h"
 void fn_8011C120();
-extern s32 fn_80119300(void *, s32, s32);
+extern s32 clearVoicePcmRange(void *, s32, s32);
 void fn_8011C274(s32, void *);
 void fn_8011C2EC(s32, void *);
 void feedStreamVoices();
@@ -332,14 +332,13 @@ u32 fn_80116BD4(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_r4;
     s32 temp_r4_2;
     s32 temp_r8;
-    u32 temp_r10;
+    register u32 temp_r10;
     u32 temp_r9_2;
     u32 temp_r0;
     u32 temp_r0_2;
     u32 temp_r5;
     u32 temp_r5_2;
     u32 temp_r6;
-    u32 temp_r7;
     u32 temp_r8_2;
     u32 temp_r8_3;
     u32 temp_r9;
@@ -359,15 +358,16 @@ u32 fn_80116BD4(s32 arg0, s32 arg1, s32 arg2) {
     temp_r4_2 = __cntlzw((u32)arg2);
     temp_r10 = (u32)arg2 << temp_r4_2;
     temp_r3 = temp_r8 << temp_r4_2;
-    temp_r0 = temp_r9 >> (0x20 - temp_r4_2);
     temp_r9_2 = temp_r9 << temp_r4_2;
-    temp_r8 = temp_r3 + temp_r0;
+    temp_r8 = temp_r3 + (temp_r0 = temp_r9 >> (0x20 - temp_r4_2));
     temp_r5 = temp_r10 >> 16;
-    temp_r6 = temp_r10 & 0xFFFF;
+    var_r4 = temp_r10 & 0xFFFF;
+    temp_r6 = var_r4;
     var_r4 = (u32)temp_r8 / temp_r5;
+    var_r7 = temp_r9_2 >> 16;
     temp_r0_2 = var_r4 * temp_r5;
-    var_r7 = ((temp_r9_2 >> 16) & 0xFFFF) | ((((u32)temp_r8 - temp_r0_2) & 0xFFFF) << 16);
     temp_r0 = var_r4 * temp_r6;
+    var_r7 = (var_r7 & 0xFFFF) | (((u32)temp_r8 - temp_r0_2) << 16);
     if (var_r7 < temp_r0) {
         var_r7 += temp_r10;
         var_r4 -= 1;
@@ -376,9 +376,9 @@ u32 fn_80116BD4(s32 arg0, s32 arg1, s32 arg2) {
             var_r4 -= 1;
         }
     }
-    temp_r7 = var_r7 - temp_r0;
-    var_r3 = temp_r7 / temp_r5;
-    temp_r8_2 = temp_r7 - var_r3 * temp_r5;
+    temp_r0_2 = var_r7 - temp_r0;
+    var_r3 = temp_r0_2 / temp_r5;
+    temp_r8_2 = temp_r0_2 - var_r3 * temp_r5;
     temp_r5_2 = var_r3 * temp_r6;
     temp_r8_3 = (temp_r9_2 & 0xFFFF) | ((temp_r8_2 & 0xFFFF) << 16);
     if (temp_r8_3 < temp_r5_2) {
@@ -1909,7 +1909,7 @@ void fn_80119288(void *arg0, f32 arg1) {
  * cache after each memset.  If +4 is set the buffer is split into two channel
  * halves (+8, +0xC), so offsets and sizes are halved; a range that runs past
  * the buffer size (+0x18) is clamped and the remainder is cleared from 0. */
-s32 fn_80119300(void *buffer, s32 offset, s32 count) {
+s32 clearVoicePcmRange(void *buffer, s32 offset, s32 count) {
     s32 clearLen;
     s32 halfLen;
     u32 bufSize;
@@ -2090,7 +2090,7 @@ void fn_801195A0(void *voices) {
 }
 
 /* The pair of AX voices a stream is played through, plus the PCM ring buffers
-   they read. fn_8011943C sets both voices' AX state, fn_80119300 clears a range
+   they read. fn_8011943C sets both voices' AX state, clearVoicePcmRange clears a range
    of the buffers and fn_801199A4 re-applies their sample-range parameters.
    The start/stop helpers (fn_80119498, fn_80119558, fn_801195A0) reach further
    into this block, to +0x34, +0x38, +0x48 and +0x50: those are the owning
@@ -2202,7 +2202,7 @@ enough:
     }
 skipAhead:
     player->resynced = 1;
-    fn_80119300(&player->voices, player->writePos, player->blockBytes * 2);
+    clearVoicePcmRange(&player->voices, player->writePos, player->blockBytes * 2);
     ringSize = player->voices.length;
     writePos = player->writePos + player->blockBytes * 2;
     player->writePos = writePos;
@@ -2222,7 +2222,7 @@ extern f64 lbl_805611A8;
 extern f32 lbl_805611A0;
 extern f64 fn_8002EFBC(f32, f64);
 extern void fn_80119288(void *, f32);
-extern s32 fn_80119300(void *, s32, s32);
+extern s32 clearVoicePcmRange(void *, s32, s32);
 extern s32 fn_801199A4(void *, s32);
 
 /* Default no-op callback in the stream-player dispatch table: reports 0. */
@@ -2316,11 +2316,11 @@ extern f64 lbl_805611A8;
 extern f32 lbl_805611A0;
 extern f64 fn_8002EFBC(f32, f64);
 extern void fn_80119288(void *, f32);
-extern s32 fn_80119300(void *, s32, s32);
+extern s32 clearVoicePcmRange(void *, s32, s32);
 extern s32 fn_801199A4(void *, s32);
 
 /* The pair of AX voices a stream is played through, plus the PCM ring buffers
-   they read. fn_8011943C sets both voices' AX state, fn_80119300 clears a range
+   they read. fn_8011943C sets both voices' AX state, clearVoicePcmRange clears a range
    of the buffers and fn_801199A4 re-applies their sample-range parameters.
    The start/stop helpers (fn_80119498, fn_80119558, fn_801195A0) reach further
    into this block, to +0x34, +0x38, +0x48 and +0x50: those are the owning
@@ -2348,7 +2348,7 @@ s32 fn_80119C0C(StreamPlayer *arg0, s32 start) {
         VoicePair *voices = &arg0->voices;
         fn_8011943C(voices, 0);
         fn_801199A4(&self->voices, 1);
-        fn_80119300(&self->voices, 0, self->voices.length);
+        clearVoicePcmRange(&self->voices, 0, self->voices.length);
         self->playing = 0;
     }
 exit:
@@ -2501,7 +2501,7 @@ s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) 
         fn_80033918(*buffer, scratch.work);
         ++buffer;
     }
-    fn_80119300(ctx + 0x7C, 0, *(u32 *)(ctx + 0x94));
+    clearVoicePcmRange(ctx + 0x7C, 0, *(u32 *)(ctx + 0x94));
     *(u32 *)(ctx + 0xB8) = 0;
     frames = *(u32 *)(ctx + 0x94);
     *(u32 *)(ctx + 0xB0) = 0;
@@ -8626,70 +8626,31 @@ void fn_801252D8(s32 n, f32 *a, s32 m, f32 *w) {
     }
 }
 
-void fn_801254E4(s32 arg0, f32 *arg1, s32 arg2, f32 *arg3) {
-    f32 *tw;
-    f32 *out;
-    s32 i;
-    s32 j;
-    s32 step;
-    s32 half;
-    u32 count;
-    u32 pairs;
-    f32 a;
-    f32 b;
-    f32 c;
-    f32 d;
-    f32 e;
-    f32 f;
+void fn_801254E4(s32 arg0, f32 *arg1, s32 arg2, f32 *arg3)
+{
+  f32 *tw = arg3;
+  f32 *out = arg1 + 1;
+  s32 i;
+  s32 j = 0;
+  s32 step = arg2 / arg0;
+  s32 half = arg0 >> 1;
+  f32 temp;
 
-    tw = arg3;
-    out = arg1 + 1;
-    i = 1;
-    j = 0;
-    step = arg2 / arg0;
-    half = arg0 >> 1;
-    count = (u32)(half - 1);
-    if (half <= 1) goto finish;
-    pairs = count >> 1;
-    for (; pairs != 0; pairs--) {
-        j += step;
-        a = arg3[arg2 - j];
-        b = *(tw += step);
-        e = b - a;
-        f = b + a;
-        c = out[0];
-        d = arg1[arg0 - i];
-        out[0] = e * c + f * d;
-        arg1[arg0 - i] = f * c - e * d;
-        i++;
-
-        j += step;
-        a = arg3[arg2 - j];
-        b = *(tw += step);
-        e = b - a;
-        f = b + a;
-        c = out[1];
-        d = arg1[arg0 - i];
-        out[1] = e * c + f * d;
-        arg1[arg0 - i] = f * c - e * d;
-        i++;
-        out += 2;
-    }
-    if (count & 1) {
-        j += step;
-        a = arg3[arg2 - j];
-        b = *(tw += step);
-        e = b - a;
-        f = b + a;
-        c = *out;
-        d = arg1[arg0 - i];
-        *out = e * c + f * d;
-        arg1[arg0 - i] = f * c - e * d;
-        out++;
-        i++;
-    }
-finish:
-    arg1[half] *= *arg3;
+  for (i = 1; i < half; i++)
+  {
+    f32 b, a, e, f, c, d;
+    j += step;
+    b = *(tw += step);
+    temp = arg3[arg2 - j];
+    a = temp;
+    e = b - a;
+    f = b + a;
+    c = *out;
+    d = arg1[arg0 - i];
+    *out++ = (e * c) + (f * d);
+    arg1[arg0 - i] = (f * c) - (e * d);
+  }
+  arg1[half] *= *arg3;
 }
 
 void fn_80125664(void *outp, void *stridep, void *inp, void *quantp) {
@@ -9717,6 +9678,6 @@ extern f64 lbl_805611A8;
 extern f32 lbl_805611A0;
 extern f64 fn_8002EFBC(f32, f64);
 extern void fn_80119288(void *, f32);
-extern s32 fn_80119300(void *, s32, s32);
+extern s32 clearVoicePcmRange(void *, s32, s32);
 extern s32 fn_801199A4(void *, s32);
 extern void fn_8011C4A0(s32, s32, s32, s32);
