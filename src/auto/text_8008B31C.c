@@ -2831,7 +2831,7 @@ void wudRegisterDevice(void) {
 
 extern void BTA_HhRemoveDev(u8);
 extern u8 fn_80073E5C(u8 *);
-int fn_8006B598(void *addr) {
+int orphanRemoveDev(void *addr) {
     register u8 *strings = lbl_803130C8;
     register u8 *state = wudCB;
     u8 *deviceInfo;
