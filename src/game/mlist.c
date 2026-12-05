@@ -42,17 +42,17 @@ extern float PSVECDotProduct(float *, float *);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-/* Visibility test for one 0x20-byte mlist entry 'entry': build a radius from the two
-   tuning factors baseRadius/radiusScale and the squared distance from the viewer point
-   'view' to the entry's centre at +0x10, then test the entry's first three floats against
-   +-radius. Returns a 3-bit mask (bits 0, 2, 4) of bounds that lie inside the radius. */
-/* Visibility test for a 0x20-byte mlist entry: build a cull radius from the tuning factors and the squared viewer-to-centre distance, flag each box extent that falls outside +/-radius, and return a 3-bit mask of the axes still inside. */ int MlistTestEntryCullRadius(void *__restrict entry, float *view, float baseRadius, float radiusScale) {
+/* Test one 0x20-byte mlist entry against the viewer's cull radius: the radius grows
+ * as radiusScale * (baseRadius + |entry.centre - view|^2), and each box extent that
+ * sticks out past +-radius sets a bit of outsideMask. Returns the per-axis mask of
+ * the +x/+y/+z extents that stay inside the radius (~outsideMask & 0x15). */
+int MlistTestEntryCullRadius(void *__restrict entry, float *view, float baseRadius, float radiusScale) {
     struct {
-        double copies[2];
+        double copies[2];    /* the four box floats reinterpreted as pairs of doubles */
         unsigned int words[4];
-        float delta[3];
+        float delta[3];      /* entry centre minus the viewer point */
         unsigned int pad;
-        float box[4];
+        float box[4];        /* entry's bounding extents (entry +0x00) */
     } scratch;
     register float dx;
     register float dy;
