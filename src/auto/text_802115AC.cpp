@@ -1891,7 +1891,7 @@ extern "C" s32 fn_80214A38(s32 groupId) {
     return isVisible;
 }
 #pragma scheduling on
-extern "C" void fn_802192AC(void);
+extern "C" void updateWidgetBindings(void);
 extern "C" void fn_80219354(void);
 #pragma scheduling invalid_target
 /* UIHideGroup(groupId): hides one widget group of the currently active UI
@@ -2763,7 +2763,7 @@ extern "C" void fn_802158F0(void *wrapper) {
 
 extern "C" void fn_80215904(void *wrapper) {
     /* Refresh the wrapper's tracked widget slots, then call vf5 on its widget at +0x244. */
-    fn_802192AC();
+    updateWidgetBindings();
     ((VfObj *)*(void **)((char *)wrapper + 0x244))->vf5();
 }
 

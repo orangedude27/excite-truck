@@ -373,7 +373,7 @@ extern "C" s32 gxGetImageWidth(s32);
 extern "C" s32 gxGetImageHeight(s32);
 extern "C" void *lbl_8033E878[];
 extern "C" void *lbl_8033DCF8[];
-extern "C" void fn_802192AC(void *);
+extern "C" void updateWidgetBindings(void *);
 extern "C" f32 fn_80214D48(void);
 extern "C" f32 lbl_80563504;
 extern "C" f32 lbl_80563510;
@@ -880,7 +880,7 @@ extern "C" void *memcpy(void *, const void *, size_t);
 #pragma use_lmw_stmw off
 /* For each tracked slot, copy changed source data to destination and
  * invoke the slot callback; then update this object's internal timers/state. */
-extern "C" void fn_802192AC(void *arg0) {
+extern "C" void updateWidgetBindings(void *arg0) {
     char *slot = (char *)arg0;
     size_t size;
     void *src;
@@ -1352,7 +1352,7 @@ extern "C" void fn_80219F14(void *arg0) {
     Object *object = (Object *)arg0;
 
     /* Refresh watched fields, then update cached source text/handle for active states. */
-    fn_802192AC(arg0);
+    updateWidgetBindings(arg0);
     switch (object->state) {
     case 3:
     case 6:
@@ -2015,7 +2015,7 @@ extern "C" int strcmp(const char *, const char *);
 extern "C" void fn_8021B32C(void *widget) {
     /* Refresh a dynamic text label: if the watched string changed, copy it into the cache, recompute bounds, and mark dirty when active. */
     s32 textPtr;
-    fn_802192AC(widget);
+    updateWidgetBindings(widget);
     textPtr = *(s32 *)((u8 *)widget + 0x254);
     if (strcmp((char *)textPtr, (char *)widget + 0x268) != 0) {
         strcpy((char *)widget + 0x268, (char *)textPtr);
@@ -3752,7 +3752,7 @@ extern "C" void fn_8021E1C8(void *arg0, s32 arg1, s32 arg2)
    resulting index (or end index for positive step) through an output pointer. */
 extern "C" void fn_8021E2A0(void *self) {
     f32 zero, previousTime, delta, time, upperBound, currentTime, clampedTime, overflow;
-    fn_802192AC(self);
+    updateWidgetBindings(self);
     if (*(void **)((u8 *)self + 0x248) == 0) goto reset;
     if (*(s32 *)((u8 *)self + 0x260) == 0) goto reset;
     delta = fn_80214D48();
@@ -6599,7 +6599,7 @@ extern "C" s32 fn_802236C8(void *arg0, s32 arg1) {
 
 extern "C" void fn_80223728(void *menu) {
     /* Commit pending tracked changes, then set the +0x414 marker to 1.0 so the current entry highlights. */
-    fn_802192AC(menu);
+    updateWidgetBindings(menu);
     *(f32 *)((u8 *)menu + 0x414) = oneScalar;
 }
 
@@ -6836,7 +6836,7 @@ extern "C" void fn_80223C20(void *widget) {
     }
 }
 #pragma processor pop
-/* Refresh this widget's match flag: store 0.0f at +0x25C when the cached id at +0x24C equals the watched object's id at +0xC, otherwise 1.0f, then notify watchers through fn_802192AC. */
+/* Refresh this widget's match flag: store 0.0f at +0x25C when the cached id at +0x24C equals the watched object's id at +0xC, otherwise 1.0f, then notify watchers through updateWidgetBindings. */
 extern "C" void fn_80223CC4(void *widget) {
 #define FLOAT_ZERO zeroScalar
 #define FLOAT_ONE  oneScalar
@@ -6847,7 +6847,7 @@ extern "C" void fn_80223CC4(void *widget) {
         *(f32 *)((u8 *)widget + 0x25C) = FLOAT_ZERO;
     else
         *(f32 *)((u8 *)widget + 0x25C) = FLOAT_ONE;
-    fn_802192AC(widget);
+    updateWidgetBindings(widget);
 }
 
 extern "C" s32 fn_802C9A58(s32, void *);
@@ -6962,7 +6962,7 @@ extern "C" void updateMovieWidget(void *widget) {
     /* Per-frame MovieWidget update: keep the requested movie loaded (reload it
        when the name changes), fire the completion callback when playback ends
        or a load fails, and advance the active movie at the end. */
-    fn_802192AC(widget);
+    updateWidgetBindings(widget);
     movie = *(s32 *)((u8 *)widget + 0x254);
     if (movie != 0) {
         goto active;
@@ -7202,7 +7202,7 @@ extern f32 lbl_8056353C, lbl_80563540;
  * with the time since the fade started but never above a sine of the same rate
  * (so it pulses its way up); going out, it falls from the value it had when the
  * fade started at that same rate down to the mode's resting level, and clears
- * the flag once it is within a hair of it.  fn_802192AC then refreshes the
+ * the flag once it is within a hair of it.  updateWidgetBindings then refreshes the
  * links this object drives. */
 /* Advance an intensity fade one frame: ramp or pulse its value toward the mode's resting level in the current mode, then refresh the links this object drives. */ extern "C" void updateIntensityFade(IntensityFade *fade) {
     if (getActiveTimeSeconds() < fade->startTime)
@@ -7241,7 +7241,7 @@ extern f32 lbl_8056353C, lbl_80563540;
         }
         break;
     }
-    fn_802192AC(fade);
+    updateWidgetBindings(fade);
 }
 #pragma pop
 extern "C" void fn_80224864(void *arg0) {
@@ -7760,10 +7760,10 @@ extern "C" void fn_802258C8(void *arg0) {
 }
 
 #pragma pop
-/* C-linkage thunk: forwards to fn_802192AC to flush this widget's changed
+/* C-linkage thunk: forwards to updateWidgetBindings to flush this widget's changed
  * tracked slots (copy src to dst and notify watchers). */
 extern "C" void fn_80225918(void *widget) {
-    fn_802192AC(widget);
+    updateWidgetBindings(widget);
 }
 
 extern "C" f32 lbl_80563548;
@@ -9501,7 +9501,7 @@ extern "C" s32 fn_802296C0(void *self) {
     return state;
 }
 
-extern "C" void fn_802192AC(void *);
+extern "C" void updateWidgetBindings(void *);
 extern "C" void fn_80229750(void *self) {
     /* Turns this widget on: runs its virtual update (vtable slot +0x84) and then
      * sets its active flag (+0x18). fn_80229790 is the mirror that clears it. */
@@ -9533,7 +9533,7 @@ extern "C" void fn_80229790(void *self) {
 #pragma scheduling on
 extern "C" void fn_802297D0(void *self) {
     /* If active/busy flags (+0x257, +0x254, +0x18) are set and the optional callback at +0x258
-     * allows it, notifies via fn_802168BC with the status value at +0x25C, then updates tracked slots via fn_802192AC. */
+     * allows it, notifies via fn_802168BC with the status value at +0x25C, then updates tracked slots via updateWidgetBindings. */
     s32 (*callback)(s32);
     if (*(u8 *)((u8 *)self + 0x257) != 0 &&
         *(u8 *)((u8 *)self + 0x254) != 0 &&
@@ -9543,7 +9543,7 @@ extern "C" void fn_802297D0(void *self) {
             fn_802168BC((void *)*(s32 *)((u8 *)self + 0x25C));
         }
     }
-    fn_802192AC(self);
+    updateWidgetBindings(self);
 }
 extern "C" void fn_8022984C(void *widget) {
     /* Toggle the boolean flag this widget points to through its +0x254 field:
@@ -9770,7 +9770,7 @@ extern "C" void * __dt__Q34Game10MemoryCard8ResourceFv_80229B78(void *arg0, s32 
 /*
  * Text pane: bring the drawn string up to date.
  *
- * First flushes the values bound to this pane (fn_802192AC() copies every
+ * First flushes the values bound to this pane (updateWidgetBindings() copies every
  * watched block that changed and calls the notification slot for it). Then, if
  * the string the pane was asked to show (this+0x244, a char*) differs from the
  * one it currently draws (the buffer at this+0x248), the new string is copied
@@ -9792,7 +9792,7 @@ extern "C" void fn_80229BE8(void *this_) {
         virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
         virtual s32 getMinWidth();
     };
-    fn_802192AC(this_);
+    updateWidgetBindings(this_);
     char *text = TB(0x244, char *);
     if (strcmp(text, (char *)this_ + 0x248) != 0) {
         strcpy((char *)this_ + 0x248, text);
