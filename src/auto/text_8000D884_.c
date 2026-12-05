@@ -25,8 +25,8 @@ extern void *getLocalizedText(const char *);
 extern char lbl_802FC24C[];
 extern int fn_80128658(int);
 static inline void copyName(char *dst, const char *src) {
-    int n = 0x12;
     char *d = dst;
+    int n = 0x12;
     char c;
     goto copy;
 check:
@@ -304,21 +304,6 @@ void fn_8000DD98(void)
         char names[4][0x12];
         int ids[4];
     } IdentTable;
-    #define COPY_NAME(dst_expr, src_expr) do { \
-        int _n = 0x12; \
-        char *_d = (dst_expr); \
-        const char *_s = (src_expr); \
-        char _c; \
-        goto _copy; \
-    _check: \
-        if (--_n > 0) goto _copy; \
-        _d[-1] = 0; \
-        break; \
-    _copy: \
-        _c = *_s++; \
-        *_d++ = _c; \
-        if (_c != 0) goto _check; \
-    } while (0)
     int i;
     int index;
     IdentTable *table;
