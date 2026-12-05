@@ -643,10 +643,12 @@ void fn_800060E0(u8 isMode2, u8 isMode1) {
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
-/* Per-player car-impaired check: if the player's value is inside the session's
- * [0, window) range, query the arena master and stamp the player's status,
- * showing "Your car is impaired."; otherwise drive the overlay's v7 method. */
-extern "C" void updateCarImpairedStatus(void *playerData) {
+/* Car-impaired status of the current player: while the player's per-player
+ * value sits inside the session's [0, time window) range the game master
+ * decides the impaired flag (arena/crush rules) and, when the player's car data
+ * allows it, the "Your car is impaired." text is queued; outside that range the
+ * player's own overlay simply gets its per-frame update (v7). */
+extern "C" void updateCarImpairedStatus(void *playerState) {
     class VTable {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -663,42 +665,42 @@ extern "C" void updateCarImpairedStatus(void *playerData) {
     extern u8 lbl_802FB69C[];
     f32 zero;
     bool inWindow;
-    s32 *gameState;
+    s32 *session;
     s32 playerIndex;
     f32 playerValue;
     zero = 0.0f;
-    gameState = (s32 *)lbl_8055D350;
-    playerIndex = gameState[7];
-    playerValue = *(f32 *)((s8 *)playerData + playerIndex * 4 + 4);
-    inWindow = playerValue >= zero && (*(f32 *)(gameState + 4) - playerValue) > zero;
+    session = (s32 *)lbl_8055D350;
+    playerIndex = session[7];
+    playerValue = *(f32 *)((s8 *)playerState + playerIndex * 4 + 4);
+    inWindow = playerValue >= zero && (*(f32 *)(session + 4) - playerValue) > zero;
     if (!inWindow) {
         if (hasArenaOverlay() == 0) {
-            void **arenaObjects = (void **)lbl_8034EEB8;
-            s32 playerIdx = ((s32 *)lbl_8055D350)[7];
-            void *overlay = arenaObjects[playerIdx * 4 + 7];
+            void **overlayManager = (void **)lbl_8034EEB8;
+            s32 index = ((s32 *)lbl_8055D350)[7];
+            void *overlay = overlayManager[index * 4 + 7];
             ((VTable *)overlay)->v7();
         }
     } else {
         if (hasArenaOverlay() != 0) {
             VTable *master = (VTable *)fn_801B83A0();
-            s32 queryResult = master->v23();
-            if (queryResult != 0) {
+            s32 answer = master->v23();
+            if (answer != 0) {
                 VTable *master2 = (VTable *)fn_801B83A0();
-                queryResult = master2->v21(((s32 *)lbl_8055D350)[7]);
-                s32 denied = (queryResult == 0);
-                *(s8 *)((s8 *)playerData + 0x14) = denied;
+                answer = master2->v21(((s32 *)lbl_8055D350)[7]);
+                s32 impaired = (answer == 0);
+                *(s8 *)((s8 *)playerState + 0x14) = impaired;
                 return;
             }
         }
-        *(u8 *)((u8 *)playerData + 0x14) = 1;
-        s32 *gameState2 = (s32 *)lbl_8055D350;
-        void *hudObject = *(void **)((u8 *)gameState2 + 0x30);
-        s32 playerIdx2 = gameState2[7];
+        *(u8 *)((u8 *)playerState + 0x14) = 1;
+        s32 *session2 = (s32 *)lbl_8055D350;
+        void *carData = *(void **)((u8 *)session2 + 0x30);
+        s32 index2 = session2[7];
         u8 *message = 0;
-        if (*(u8 *)((u8 *)hudObject + 0x28) != 0)
+        if (*(u8 *)((u8 *)carData + 0x28) != 0)
             message = lbl_802FB69C;
         if (message != 0)
-            registerImpairedText(message, playerIdx2);
+            registerImpairedText(message, index2);
     }
 }
 #pragma cplusplus reset
