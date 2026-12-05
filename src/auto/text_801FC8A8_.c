@@ -17,7 +17,7 @@ void fn_801FC8A8(void) {
 
 /* Shut the "track.grf" EB resource down: tail-call the shared EB teardown
  * (fn_801EBBB4), which releases the two resource handles lbl_8055AFBC and
- * lbl_8055AFB8, then destroys the gEBContext singleton lbl_8055EBA0 and
+ * lbl_8055AFB8, then destroys the gEBContext singleton gEBSceneContext and
  * frees its block -- or, when no context is loaded, brings down the whole
  * list of engine subsystems (fn_802AE9D0) instead. */
 void fn_801FC8D8(void) {
@@ -37,7 +37,7 @@ int fn_801FC8DC(void) {
  * is fn_801FC8A8 / fn_801FC8DC.  Tail-calls fn_801FC8D8 (-> fn_801EBBB4), which
  * releases the two resource handles lbl_8055AFBC / lbl_8055AFB8, clears the
  * 24-entry cached subsystem table lbl_804885E8 and frees the EB context
- * lbl_8055EBA0 (or resets the UI subsystems when there is none).  The race's
+ * gEBSceneContext (or resets the UI subsystems when there is none).  The race's
  * WorldEndCommon (endWorldCommon) calls this while tearing the world down. */
 void fn_801FC900(void) {
 #define ReleaseTrackGrf fn_801FC8D8
@@ -46,7 +46,7 @@ void fn_801FC900(void) {
 }
 
 /* Scene step for the case where no EB scene context (gEBContext,
- * lbl_8055EBA0) is loaded: tail-call fn_801EBD70, which ticks the UI
+ * gEBSceneContext) is loaded: tail-call fn_801EBD70, which ticks the UI
  * (fn_802B0144) and, when the UI flag lbl_8055EB2C is 1, hands the current
  * player's progress (player config +0x34, fn_801E8738) to the active screen
  * object (fn_802BF598).  The per-frame scene step fn_801EA404 calls it
@@ -59,7 +59,7 @@ void fn_801FC904(void) {
 
 /* Per-frame scene step for the loaded-context case: tail-call stepEBScene,
  * which runs the engine update sequence while the EB scene context
- * (gEBContext, lbl_8055EBA0) exists -- subsystem refresh, the projection
+ * (gEBContext, gEBSceneContext) exists -- subsystem refresh, the projection
  * setup picked by the camera-mode flag (fn_801EA470) and the scene object
  * tick -- or, with no context loaded, the menu-side update fn_802B01A8.
  * fn_801EA404 calls it after its sibling step for the empty case,

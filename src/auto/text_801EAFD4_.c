@@ -20,7 +20,7 @@ public:
 #pragma cplusplus reset
 extern char lbl_8033A048[];
 extern char lbl_80339E88[];
-extern s32 *lbl_8055EBA0;
+extern s32 *gEBSceneContext;
 extern s32 lbl_8055AFB8;
 extern s32 lbl_8055AFBC;
 extern f32 lbl_8055EBA4;
@@ -426,7 +426,7 @@ state4:
             if (child[0] == 1) {
                 FirstDispatch *first = (FirstDispatch *)fn_801EB110(child);
                 first->dispatch(child);
-                context = lbl_8055EBA0;
+                context = gEBSceneContext;
                 SecondDispatch *second = (SecondDispatch *)fn_801EB110(child);
                 second->dispatch(child, context[1], child[7], context[2], child[6]);
             }
@@ -563,7 +563,7 @@ extern "C" void fn_801EB9A4(s32 *arg0) {
     char *archivePath;
     s32 handle;
 
-#define gEBContext lbl_8055EBA0
+#define gEBContext gEBSceneContext
 #define gEBDefaultValue lbl_8055EBA4
 #define gParamHandle lbl_8055AFB8
 #define gSoundHandle lbl_8055AFBC
@@ -637,7 +637,7 @@ void fn_801EBB7C(void *word, s32 base) {
 
 extern s32 lbl_8055AFB8;
 extern s32 lbl_8055AFBC;
-extern s32 *lbl_8055EBA0;
+extern s32 *gEBSceneContext;
 extern s32 releaseResource(s32);
 extern void fn_802AE9D0(void);
 extern void fn_802AEA44(void);
@@ -651,20 +651,20 @@ void fn_801EBBB4(void) {
         fn_802C6CF8(lbl_8055AFB8);
         lbl_8055AFB8 = -1;
     }
-    if (lbl_8055EBA0 != 0) {
-        fn_801EB824(*lbl_8055EBA0);
+    if (gEBSceneContext != 0) {
+        fn_801EB824(*gEBSceneContext);
         fn_801EB8BC();
-        releaseResource((s32)lbl_8055EBA0);
-        lbl_8055EBA0 = 0;
+        releaseResource((s32)gEBSceneContext);
+        gEBSceneContext = 0;
         return;
     }
     fn_802AE9D0();
 }
 void fn_801EBC2C(void) {
     /* If an EB context is active, prepare its two subordinate resource lists; otherwise run the fallback cleanup. */
-    if (lbl_8055EBA0 != 0) {
-        fn_802CCE24(((s32 *)lbl_8055EBA0)[1]);
-        fn_802CCE24(((s32 *)lbl_8055EBA0)[2]);
+    if (gEBSceneContext != 0) {
+        fn_802CCE24(((s32 *)gEBSceneContext)[1]);
+        fn_802CCE24(((s32 *)gEBSceneContext)[2]);
         return;
     }
     fn_802AEA44();
@@ -674,7 +674,7 @@ typedef struct {
     void **vt;
 } Obj;
 
-#define gEBContext lbl_8055EBA0
+#define gEBContext gEBSceneContext
 #define MLIST_Clear fn_802CD254
 
 typedef struct {
@@ -709,7 +709,7 @@ extern "C" void fn_801EBCAC(void) {
         virtual void v4();
         virtual void v5();
     };
-    if (lbl_8055EBA0 != 0) {
+    if (gEBSceneContext != 0) {
         s32 *entryPtr = lbl_804885E8;
         u32 index = 0;
         for (; index < 0x18; index++, entryPtr++) {
@@ -738,7 +738,7 @@ void fn_801EBD18(s32 playerIndex) {
  * and apply the default player's stored value to the current slot object. */
 void fn_801EBD70(void) {
     f32 value;
-    if (lbl_8055EBA0 == 0) {
+    if (gEBSceneContext == 0) {
         fn_802B0144();
         if (GetRacerCount() == 1) {
             value = fn_801E8738(-1);
@@ -774,16 +774,16 @@ void stepEBScene(void) {
     s32 temp_r3;
     s32 var_r3;
 
-    if (lbl_8055EBA0 != 0) {
+    if (gEBSceneContext != 0) {
         beginModelBatch();
         fn_80202718();
         fn_801F1C24(&stack[0]);
         fn_802C7730(&stack[0]);
         temp_r3 = fn_801EA470();
         if (temp_r3) {
-            var_r3 = lbl_8055EBA0[2];
+            var_r3 = gEBSceneContext[2];
         } else {
-            var_r3 = lbl_8055EBA0[1];
+            var_r3 = gEBSceneContext[1];
         }
         fn_802CD37C(var_r3, 0, 0, 0, lbl_8055EB98[0], lbl_8055EB98[1]);
         fn_802CDB5C(0);
@@ -858,7 +858,7 @@ extern double __fabs(double);
     f32 *viewMtx;
     f32 scale, sine, tmp, fade, magnitude, cosine;
     s32 scaled, intensity;
-    if (lbl_8055EBA0 != 0) {
+    if (gEBSceneContext != 0) {
         ((EBF00Widget *)lbl_804885E8[3])->setVisible(0);
         if (lbl_8055AFB8 != -1) {
             DrawList_copyCurrentMatrix(l.modelMtx);
@@ -928,7 +928,7 @@ f32 fn_801EC114(void) {
 
 void fn_801EC11C(void) {
     // If the EB resource context was never loaded, run its fallback path.
-    if (*(s32 *)&lbl_8055EBA0 == 0) {
+    if (*(s32 *)&gEBSceneContext == 0) {
         fn_802AEAA8();
     }
 }
