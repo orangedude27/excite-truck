@@ -71,6 +71,7 @@ template <typename charT> u32 TextWriterBase<charT>::GetDrawFlag() const { retur
 template <typename charT> void TextWriterBase<charT>::SetTagProcessor(TagProcessorBase<charT>* tagProcessor) {
     NW4HBMAssertPointerValid_Line(this, 114);
     NW4HBMAssertPointerValid_Line(tagProcessor, 115);
+    // Set the tag processor that interprets control tags in printed text.
     mTagProcessor = tagProcessor;
 }
 
