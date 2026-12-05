@@ -1136,12 +1136,11 @@ extern "C" void fn_802A30BC(void *effectGroup, s32 effectRes) {
 #pragma paired_single off
 #pragma scheduling invalid_target
 
-/* Initializes a "large trail smoke" particle emitter config and stores the created emitter handle at offset 8 of the owner. */
-/* "large trail smoke": fill this effect's creation descriptor, hand it to the particle-effect builder (which allocates the effect, copies the descriptor in, resolves effectRes in the texture table and registers the effect) and keep the new effect handle in the owner's second effect slot (+8). */ extern "C" void createLargeTrailSmokeEffect(void *effectGroup, s32 effectRes) {
-    // "large trail smoke": fill this effect's creation descriptor, hand it to
-    // the effect builder (which allocates the effect, copies the descriptor in,
-    // resolves texturePath in the texture table and registers the effect) and
-    // keep the new effect handle in the group object at +8.
+/* "large trail smoke": fill this effect's creation descriptor, hand it to the
+ * particle-effect builder (which allocates the effect, copies the descriptor
+ * in, resolves effectRes in the texture table and registers the effect) and
+ * keep the new effect handle in the owner's second effect slot (+8). */
+extern "C" void createLargeTrailSmokeEffect(void *effectGroup, s32 effectRes) {
     EffectDesc desc;
     fn_8028E61C(&desc.mode);
     desc.emitterCount = 0x40;
