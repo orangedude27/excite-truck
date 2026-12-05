@@ -918,8 +918,10 @@ extern char sAnimViewerTimeFmt[];
 extern int sEmptyName;
 extern void *sAnimViewerAnims[];
 void drawAnimViewerOverlay(void) {
-    /* Renders a debug overlay for the current animation entry: updates the time offset while
-       active, draws index/name and elapsed time, and evaluates the selected animation. */
+    /* Animation-viewer debug overlay: while the viewer is paused the clock start is
+       shifted by the frozen offset, then a 300x50 dark panel is drawn with the current
+       entry ("ANIM: <index> <name>") and the elapsed time, and the selected animation
+       is evaluated at that time. */
     int currentTime = KERNEL_GetTimeMs();
     float elapsedSeconds;
     int isValidIndex;
@@ -929,13 +931,13 @@ void drawAnimViewerOverlay(void) {
     }
     elapsedSeconds = (float)(currentTime - sAnimViewerTimerStart) * 0.001f;
     beginOverlayTextPass();
-    drawScreenRect(0, 0, 0x12C, 0x32, 0xC0000000);
+    drawScreenRect(0, 0, 0x12C, 0x32, 0xC0000000); /* 300x50 background, half-transparent black */
     isValidIndex = (sAnimViewerIndex >= 0 && sAnimViewerIndex < (int)sAnimViewerCount);
     drawOverlayText(10, 10, 0xC0FFFFFF, sAnimViewerIndexFmt, sAnimViewerIndex, isValidIndex ? sAnimViewerAnims[sAnimViewerIndex] : &sEmptyName);
     drawOverlayText(10, 30, 0xC0FFFFFF, sAnimViewerTimeFmt, elapsedSeconds);
     endOverlayTextPass();
     if (sAnimViewerIndex >= 0 && sAnimViewerIndex < (int)sAnimViewerCount) {
-        fn_802AD4C4(sAnimViewerAnims[sAnimViewerIndex], 0, elapsedSeconds);
+        fn_802AD4C4(sAnimViewerAnims[sAnimViewerIndex], 0, elapsedSeconds); /* pose it at the new time */
     }
 }
 #pragma pop
