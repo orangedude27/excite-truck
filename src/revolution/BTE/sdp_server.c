@@ -42,6 +42,9 @@
 #define SDP_MAX_ATTR_RSPHDR_LEN		10
 #define SDP_MAX_SERVATTR_RSPHDR_LEN	10
 
+/* Upper bound on bytes accumulated in the p_ccb->rsp_list scratch buffer. */
+#define SDP_BUILD_MAX_LIST_BYTE_COUNT	1000
+
 #ifndef SDP_TEXT_BAD_HEADER
 # define SDP_TEXT_BAD_HEADER		NULL
 #endif
