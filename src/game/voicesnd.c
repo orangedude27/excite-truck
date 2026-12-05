@@ -36,7 +36,7 @@ extern char lbl_8033C35C[];
 extern char lbl_8033C338[];
 extern int stricmp(const char *, const char *);
 extern char lbl_8033C368[];
-extern char lbl_804892D0[];
+extern char voiceEntryTable[];
 extern int operatorNew(int, void *);
 extern void *fn_8012A13C(void *, int, int);
 extern int fn_8012A2D8(void *);
@@ -77,9 +77,9 @@ typedef struct { char *callbacks; int state; } VoiceMixerDevice;
 #pragma scheduling invalid_target
 #pragma dont_inline on
 #pragma scheduling invalid_target
-/* Find a 0x24-byte voice entry in lbl_804892D0 by name (case-insensitive); return its pointer or a default label. */
-/* Find a 0x24-byte voice entry by case-insensitive name in the table at lbl_804892D0; return its pointer, or a default label if not found. */ void *fn_8020A6AC(void *name) {
-    char *entry = lbl_804892D0;
+/* Find a 0x24-byte voice entry in voiceEntryTable by name (case-insensitive); return its pointer or a default label. */
+/* Find a 0x24-byte voice entry by case-insensitive name in the table at voiceEntryTable; return its pointer, or a default label if not found. */ void *fn_8020A6AC(void *name) {
+    char *entry = voiceEntryTable;
     int index = 0;
     while (index < (int)sVoiceEntryCount) {
         if (stricmp((const char *)name, entry) == 0)
@@ -105,9 +105,9 @@ void* fn_8020A76C(void) {
     return sVoiceEntryCount;
 }
 
-/* Return a pointer to the 0x24-byte voice-sound entry at `index` in the shared entry table (lbl_804892D0). */
+/* Return a pointer to the 0x24-byte voice-sound entry at `index` in the shared entry table (voiceEntryTable). */
 void *voiceSndGetEntry(int index) {
-    return lbl_804892D0 + index * 0x24;
+    return voiceEntryTable + index * 0x24;
 }
 
 /* Acquire a VoiceSound from the shared pool, creating it on first use, and bump the live count on success. */
@@ -315,7 +315,7 @@ extern int strcmp(const char *, const char *);
     char *records;
     List *list = (List *)getValueFile(lbl_8033C3B4);
     if (list != 0) {
-        records = lbl_804892D0;
+        records = voiceEntryTable;
         Entry *entry;
         int entryIndex = 0;
         /* Scans list entries named lbl_8055B5A0, copies their string/value into records, then finalizes. */
@@ -1107,6 +1107,6 @@ extern void *fn_8012A13C(void *, int, int);
 extern int fn_8012A2D8(void *);
 extern char lbl_8033C368[];
 extern char lbl_8033C35C[];
-extern char lbl_804892D0[];
+extern char voiceEntryTable[];
 extern void VoiceMixerDevice_Init();
 extern int RegisterMixerDevice(int);
