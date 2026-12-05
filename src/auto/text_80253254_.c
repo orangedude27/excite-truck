@@ -2281,4 +2281,9 @@ void fn_80257204(void *obj) { *(u8 *)((u8 *)obj + 0x18) = 0; }
  * 0x802571F0 (reports false), 0x802571F8 (set true) and 0x80257204 (set false);
  * intentionally does nothing in this build. */
 void fn_80257210(void) {}
-
+/* fn_80255D3C (still open, 91.8%): the target addresses the two globals as small data
+ * (`lbz r0, sCurrentUiView@sda21` and `li r4, sEmptyString@sda21`) while this source
+ * declares them as plain `lbl_8055F330` / `lbl_8055C1C0` externs, so it emits
+ * lis/addi pairs. lbl_8055F330 is a u8 (sCurrentUiView). Remaining diff after that:
+ * prologue saves f29/f30/f31 with stfd+psq_st (frame 0x110) vs target stfd only
+ * (frame 0x100), and the five GPR args land one register low (r25-r29 vs r26-r30). */
