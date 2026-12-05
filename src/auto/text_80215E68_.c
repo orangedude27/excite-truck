@@ -458,7 +458,7 @@ void fn_8021683C(u32 windowPtr) {
 }
 #pragma small_data on
 /* Request a fade/transition: store the requested result and signal the fade loop to proceed. */
-void fn_802168BC(s32 result) {
+void requestFade(s32 result) {
     #define s_fadeActive lbl_8055EF70
     #define s_fadeResult lbl_8055EF74
     s_fadeResult = result;

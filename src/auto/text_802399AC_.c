@@ -924,7 +924,7 @@ s32 fn_8023AF6C(void *context, s32 command) {
             goto zero_a;
         if (fn_802399DC(0) == 0)
             goto zero_a;
-        fn_802168BC(6);
+        requestFade(6);
         goto success;
     default:
         goto zero_b;

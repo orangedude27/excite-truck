@@ -6,7 +6,7 @@ extern int fn_80128668();
 extern int fn_8023695C(void *);
 
 extern void fn_80216CA8(void);
-extern void fn_802168BC(int);
+extern void requestFade(int);
 extern float getPictureHeight(void *, int);
 extern float getPictureWidth(void *, int);
 extern void drawArtPictureRotated(void *, int, unsigned int, float, float, float, float, float, float);
@@ -1138,7 +1138,7 @@ int fn_80265688(void) {
     /* Gate on fn_80265B5C: when a transition is pending, submit -1 and
      * report 1; otherwise raise the ready flag and report 0. */
     if (fn_80265B5C() != 0) {
-        fn_802168BC(-1);
+        requestFade(-1);
         return 1;
     }
     fn_80216D28();
@@ -1241,7 +1241,7 @@ void fn_80265904(void) {
     fn_80236914();
     if (fn_8023695C(lbl_8055C4A8) == 2) {
         fn_80216CA8();
-        fn_802168BC(0);
+        requestFade(0);
     }
 }
 
@@ -1284,7 +1284,7 @@ void fn_80265940(void) {
 extern void fn_80236954(void *);
 extern int fn_8023695C(void *);
 extern void fn_80216CA8(void);
-extern void fn_802168BC(int);
+extern void requestFade(int);
 extern char lbl_803464EC[];
 #define sFadeOutTrailName lbl_803464EC /* "fade_out" trail/achievement name */
 extern void *lbl_8055F44C;
@@ -1303,7 +1303,7 @@ void fn_80265A34(void) {
     fn_80236914();
     if (fn_8023695C(lbl_803464EC) == 2) {
         fn_80216CA8();
-        fn_802168BC(0);
+        requestFade(0);
     }
 }
 

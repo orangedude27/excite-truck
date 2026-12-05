@@ -3930,7 +3930,7 @@ extern "C" void fn_802869B8(void* plane) {
 #pragma cplusplus off
 extern float lbl_80558DC4[];
 extern float fn_80214D48(void);
-extern void fn_802168BC(int);
+extern void requestFade(int);
 extern char lbl_8055C874[];
 static inline void fn_80286A34_select(int idx);
 #pragma cplusplus on
@@ -4005,7 +4005,7 @@ extern "C" void fn_80286A34(void *arg0) {
                 if (*(unsigned char *)(self + 0x34) != 0)
                     fn_8027F09C(*(int *)(self + 0x38));
                 if (*(unsigned char *)(self + 0x3C) != 0)
-                    fn_802168BC(-1);
+                    requestFade(-1);
             }
         }
         if (lbl_8055F684 != 0) {
@@ -4051,7 +4051,7 @@ extern "C" void fn_80286A34(void *arg0) {
 #pragma cplusplus off
 extern float lbl_80558DC4[];
 extern float fn_80214D48(void);
-extern void fn_802168BC(int);
+extern void requestFade(int);
 extern char lbl_8055C874[];
 static inline void fn_80286A34_select(int idx) {
     char *base = (char *)&lbl_804B2FF8;

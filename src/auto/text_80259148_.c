@@ -1847,7 +1847,7 @@ extern float fn_80214D48(void);           // seconds since the last frame
 extern int fn_8001EFA8(int achievement);  // how many thresholds an achievement has
 extern void fn_80236954(void *);          // marks the achievement of this name as reached
 extern void fn_80236958(void *);          // clears the "reached" flag of this achievement name
-extern void fn_802168BC(int);             // asks for a result sound to be played
+extern void requestFade(int);             // asks for a result sound to be played
 extern float lbl_80563B34;                // 0.8f: seconds the value waits before it starts climbing
 
 // (AchievementRow is declared above resetAchievementRow.)
@@ -1922,7 +1922,7 @@ shown_done:;
     }
     if (row->soundPending) {
         fn_80236958(ctx + 0x464);
-        fn_802168BC(row->soundId);
+        requestFade(row->soundId);
     }
     value = (int)(row->progress + lbl_80558DC4);
     fn_80130FCC(row->progressText, 0x14, value);

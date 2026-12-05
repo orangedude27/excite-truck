@@ -243,7 +243,7 @@ extern "C" char *lbl_8055B6B0;
 
 extern "C" s32 fn_80128668(void);
 extern "C" s32 (*lbl_8055EF0C)(s32 *);
-extern "C" s32 fn_802168BC(s32);
+extern "C" s32 requestFade(s32);
 extern "C" void *fn_802115AC(void *arg0, s32 arg1) {
     /* Reset the object's three 32-bit fields to 0, then free it when arg1 > 0 (deleting-destructor helper). */
     if (arg0 != 0) {
@@ -564,7 +564,7 @@ extern "C" void fn_80211F64(void) {
 #pragma scheduling invalid_target
 extern "C" void fn_80211FF0(void) {
 #define sResultCallback lbl_8055EF0C
-#define RequestResult fn_802168BC
+#define RequestResult requestFade
     /* Query an optional callback for a result value and, if provided, request it. */
     s32 result;
     s32 (*callback)(s32 *);
@@ -2391,7 +2391,7 @@ extern "C" s32 __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80215348(void *self, s3
 extern "C" void fn_802153A0(void) {
 }
 
-extern "C" s32 fn_802168BC(s32);
+extern "C" s32 requestFade(s32);
 extern "C" void fn_8021915C(void *, unsigned int);
 extern "C" s32 fn_802153A4(void) {
     /* Stub predicate in the nw4hbm::snd sound-archive group: always reports failure/zero. */
@@ -2399,12 +2399,12 @@ extern "C" s32 fn_802153A4(void) {
 }
 
 extern "C" s32 fn_802153AC(void *obj, u32 expectedId) {
-    /* If the object's pending id matches expectedId, optionally invoke its callback on the stored value; on success/free path notify fn_802168BC(value) and return 1. */
+    /* If the object's pending id matches expectedId, optionally invoke its callback on the stored value; on success/free path notify requestFade(value) and return 1. */
     s32 (*callback)(s32);
     if (expectedId == *(u16 *)((char *)obj + 0x244)) {
         callback = *(s32 (**)(s32))((char *)obj + 0x248);
         if (callback == 0 || callback(*(s32 *)((char *)obj + 0x24C)) != 0) {
-            fn_802168BC(*(s32 *)((char *)obj + 0x24C));
+            requestFade(*(s32 *)((char *)obj + 0x24C));
         }
         return 1;
     }

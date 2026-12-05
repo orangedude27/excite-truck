@@ -530,7 +530,7 @@ public:
 };
 
 extern "C" void fn_8023976C(s32);
-extern "C" void fn_802168BC(void *);
+extern "C" void requestFade(void *);
 extern "C" void *fn_8022D97C(s32);
 extern "C" void *lbl_8033F90C[];
 extern "C" int lbl_8033FA28[];
@@ -5657,7 +5657,7 @@ extern "C" s32 fn_80221EA8(void *arg0) {
 #pragma opt_common_subs reset
 extern "C" void fn_80221F94(void *context, s32 result) {
     /* Callback thunk: ignore the context and request a fade with the given result. */
-    fn_802168BC((void *)result);
+    requestFade((void *)result);
 }
 
 extern "C" s32 lbl_8055FBE4;
@@ -5740,7 +5740,7 @@ extern "C" void fn_80222178(void *arg0) {
     s32 primaryIndex;
     void *entry;
     s32 (*callback)(void *);
-    /* Confirms the pending selection (indices at +0x24C/+0x250): looks up the entry, invokes its callback with its target (+0x20) and, if accepted (or no callback), triggers fn_802168BC; then clears the selection and marks dirty if +0x1A is set. */
+    /* Confirms the pending selection (indices at +0x24C/+0x250): looks up the entry, invokes its callback with its target (+0x20) and, if accepted (or no callback), triggers requestFade; then clears the selection and marks dirty if +0x1A is set. */
     ((VfObj *)arg0)->vf17();
     primaryIndex = *(s32 *)((u8 *)arg0 + 0x24C);
     *(u8 *)((u8 *)arg0 + 0x248) = 0;
@@ -5752,7 +5752,7 @@ extern "C" void fn_80222178(void *arg0) {
     entry = ((void *(*)(void *, s32))fn_8022D97C)(*(void **)(*(s32 *)((u8 *)arg0 + 0x244) + primaryIndex * 0x24), secondaryIndex);
     callback = *(s32 (**)(void *))((u8 *)entry + 0x24);
     if (callback == 0 || callback(*(void **)((u8 *)entry + 0x20)) != 0)
-        fn_802168BC(*(void **)((u8 *)entry + 0x20));
+        requestFade(*(void **)((u8 *)entry + 0x20));
 done:
     *(s32 *)((u8 *)arg0 + 0x24C) = -1;
     *(s32 *)((u8 *)arg0 + 0x250) = -1;
@@ -6981,7 +6981,7 @@ extern "C" void updateMovieWidget(void *widget) {
     }
     onMovieEnd = *(s32 (**)(void *))((u8 *)widget + 0x260);
     if ((onMovieEnd == 0) || (onMovieEnd(*(void **)((u8 *)widget + 0x264)) != 0)) {
-        fn_802168BC(*(void **)((u8 *)widget + 0x264));
+        requestFade(*(void **)((u8 *)widget + 0x264));
     }
     goto done;
 
@@ -6990,7 +6990,7 @@ active:
         if (((s32 (*)(s32))movieHasFinished)(movie) != 0) {
             onMovieEnd = *(s32 (**)(void *))((u8 *)widget + 0x260);
             if ((onMovieEnd == 0) || (onMovieEnd(*(void **)((u8 *)widget + 0x264)) != 0)) {
-                fn_802168BC(*(void **)((u8 *)widget + 0x264));
+                requestFade(*(void **)((u8 *)widget + 0x264));
             }
         }
     }
@@ -7313,7 +7313,7 @@ after_state_update:
 //   +0x25C s32 (*)(s32) confirm callback, called with +0x250; returning 0
 //                       swallows the confirm
 //
-// fn_802168BC hands the value to the dialog loop waiting in fn_802168F0, and
+// requestFade hands the value to the dialog loop waiting in fn_802168F0, and
 // selectPreviousMenuEntry / selectNextMenuEntry step the list at +0x2C back / forward one entry.
 // The same three actions, on another widget, are fn_802267C4.
 #define ACTION_CONFIRM 0xD    // the confirm action
@@ -7339,7 +7339,7 @@ extern "C" s32 fn_80224A38(void *widget, s32 action) {
         if (confirm != 0 && confirm(*(s32 *)((u8 *)widget + 0x250)) == 0) {
             return 1;
         }
-        fn_802168BC((void *)*(s32 *)((u8 *)widget + 0x250));
+        requestFade((void *)*(s32 *)((u8 *)widget + 0x250));
         return 1;
     case ACTION_PREV:
         selectPreviousMenuEntry(*(s32 *)((u8 *)widget + 0x2C));
@@ -7912,7 +7912,7 @@ extern "C" s32 handleScrollListMessage(void *self, s32 message) {
         s32 (*callback)(void) = table->callback;
         result = fn_8022DBE8(table);
         if (callback == 0 || callback() != 0)
-            fn_802168BC((void *)(u32)result);
+            requestFade((void *)(u32)result);
         return 1;
     }
     default_case:
@@ -7995,12 +7995,12 @@ extern "C" void fn_80226758(void *self) {
 }
 
 extern "C" void fn_80226768(void *self) {
-    /* If active (+0x18) and the optional callback at +0x258 allows it, notify via fn_802168BC with the value at +0x25C. */
+    /* If active (+0x18) and the optional callback at +0x258 allows it, notify via requestFade with the value at +0x25C. */
     s32 (*callback)(s32);
     if (*(u8 *)((u8 *)self + 0x18) != 0) {
         callback = *(s32 (**)(s32))((u8 *)self + 0x258);
         if (callback == 0 || callback(*(s32 *)((u8 *)self + 0x25C)) != 0)
-            fn_802168BC((void *)*(s32 *)((u8 *)self + 0x25C));
+            requestFade((void *)*(s32 *)((u8 *)self + 0x25C));
     }
 }
 
@@ -8014,7 +8014,7 @@ extern "C" s32 fn_802267C4(void *arg0, s32 arg1) {
     case 0xD:
         confirmCallback = *(s32 (**)(s32))((u8 *)arg0 + 0x258);
         if (confirmCallback == 0 || confirmCallback(*(s32 *)((u8 *)arg0 + 0x25C)) != 0)
-            fn_802168BC((void *)*(s32 *)((u8 *)arg0 + 0x25C));
+            requestFade((void *)*(s32 *)((u8 *)arg0 + 0x25C));
         return 1;
     case 0x126: selectPreviousMenuEntry(*(s32 *)((u8 *)arg0 + 0x2C)); fn_80230E90(0); return 1;
     case 0x128: selectNextMenuEntry(*(s32 *)((u8 *)arg0 + 0x2C)); fn_80230E90(0); return 1;
@@ -9465,7 +9465,7 @@ extern "C" void fn_80229640(void *self) {
     /* Update via vf31, clear busy flag (+0x254), and if enabled (+0x18) and the
      * value at +0x25C is not the sentinel (value + 0x20000 == 0xFB96), invoke an
      * optional callback at +0x258 (returning nonzero to proceed) then notify with
-     * fn_802168BC(+0x25C). */
+     * requestFade(+0x25C). */
     s32 (*callback)();
     ((VfObj *)self)->vf31();
     *(u8 *)((u8 *)self + 0x254) = 0;
@@ -9475,7 +9475,7 @@ extern "C" void fn_80229640(void *self) {
     if (callback != 0) {
         if (callback() == 0) return;
     }
-    fn_802168BC((void *)*(s32 *)((u8 *)self + 0x25C));
+    requestFade((void *)*(s32 *)((u8 *)self + 0x25C));
 }
 
 extern "C" s32 fn_802296C0(void *self) {
@@ -9533,14 +9533,14 @@ extern "C" void fn_80229790(void *self) {
 #pragma scheduling on
 extern "C" void fn_802297D0(void *self) {
     /* If active/busy flags (+0x257, +0x254, +0x18) are set and the optional callback at +0x258
-     * allows it, notifies via fn_802168BC with the status value at +0x25C, then updates tracked slots via updateWidgetBindings. */
+     * allows it, notifies via requestFade with the status value at +0x25C, then updates tracked slots via updateWidgetBindings. */
     s32 (*callback)(s32);
     if (*(u8 *)((u8 *)self + 0x257) != 0 &&
         *(u8 *)((u8 *)self + 0x254) != 0 &&
         *(u8 *)((u8 *)self + 0x18) != 0) {
         callback = *(s32 (**)(s32))((u8 *)self + 0x258);
         if (callback == 0 || callback(*(s32 *)((u8 *)self + 0x25C)) != 0) {
-            fn_802168BC((void *)*(s32 *)((u8 *)self + 0x25C));
+            requestFade((void *)*(s32 *)((u8 *)self + 0x25C));
         }
     }
     updateWidgetBindings(self);

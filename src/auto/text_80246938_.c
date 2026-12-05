@@ -1771,7 +1771,7 @@ void fn_80249104(void *arg0) {
     struct WaitTimer *wait = (struct WaitTimer *)arg0;
 
     if (wait->waited == 0 && KERNEL_GetTimeMs() - wait->startTime >= 15000) {
-        fn_802168BC(-2);
+        requestFade(-2);
     }
 }
 
@@ -1788,7 +1788,7 @@ s32 fn_80249154(void *arg0) {
     struct WaitTimer *wait = (struct WaitTimer *)arg0;
 
     if (wait->waited == 0 && KERNEL_GetTimeMs() - wait->startTime >= 1500) {
-        fn_802168BC(-2);
+        requestFade(-2);
     }
     return 1;
 }
