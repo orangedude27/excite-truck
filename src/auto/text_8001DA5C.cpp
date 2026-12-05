@@ -724,6 +724,7 @@ static inline void copyBoundedString(char* dst, const char* src, s32 size) {
 }
 static inline f32 minFloat(f32 a, f32 b) { return a < b ? a : b; }
 static inline f32 maxFloat(f32 a, f32 b) { return a > b ? a : b; }
+#pragma pop
 #pragma scheduling on
 extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
     register char* base = lbl_802FDB68;
