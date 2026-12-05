@@ -657,9 +657,12 @@ UINT16 UUSB_Read(UINT8 param_1, void* param_2, UINT16 param_3)
     return 0;
 }
 
-UINT16 UUSB_Write(UINT8 param_1, void* p_data, UINT16 len, void* param_4)
+/* Sends one HCI packet to the USB Bluetooth dongle. type 0 goes out on the control
+ * endpoint (command buffer pool), type 2 on the bulk endpoint (ACL buffer pool):
+ * start an async write, or queue the buffer when too many writes are outstanding. */
+UINT16 UUSB_Write(UINT8 type, void* p_data, UINT16 len, void* p_hdr)
 {
-    UINT16 sp18 = 0;
+    UINT16 i = 0;
     IPCResult ret = 0;
     void* p_buffer = NULL;
     HC_BT_HDR* p_buf = NULL;
@@ -672,14 +675,14 @@ UINT16 UUSB_Write(UINT8 param_1, void* p_data, UINT16 len, void* param_4)
 
 #if UUSB_DBG
     UUSBDBG("HCISU_LOG: buffer size = %d\n",
-        GKI_get_buf_size(param_4) - sizeof(HC_BT_HDR));
-    UUSBDBG("HCISU_LOG: UUSB_Write: ep(%d) len(%d) data = ", param_1, len);
-    for (sp18 = 0; sp18 < len; ++sp18)
-        UUSBDBG("%02x ", *((UINT8*)p_data + sp18));
+        GKI_get_buf_size(p_hdr) - sizeof(HC_BT_HDR));
+    UUSBDBG("HCISU_LOG: UUSB_Write: ep(%d) len(%d) data = ", type, len);
+    for (i = 0; i < len; ++i)
+        UUSBDBG("%02x ", *((UINT8*)p_data + i));
     UUSBDBG0("\n");
 #endif
 
-    switch (param_1)
+    switch (type)
     {
     case 0:
         p_buf = GKI_getpoolbuf(usb.cmd_buffer_pool);
@@ -816,7 +819,7 @@ UINT16 UUSB_Write(UINT8 param_1, void* p_data, UINT16 len, void* param_4)
         break;
     }
 
-    (void)param_4;
+    (void)p_hdr;
 
     return ret;
 }
