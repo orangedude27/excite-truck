@@ -613,7 +613,7 @@ tBTM_STATUS BTM_SetEncryption(BD_ADDR bd_addr, tBTM_SEC_CBACK *p_callback,
 	return rc;
 }
 
-tBTM_STATUS btm_sec_l2cap_access_req(BD_ADDR bd_addr, UINT16 psm, UINT16 handle,
+/* Security Manager entry for an L2CAP access request on a PSM: look up or allocate the device record, find the service record that requested security, remember the callback and required security level, and start the security procedure (or report the failure through the callback). */ tBTM_STATUS btm_sec_l2cap_access_req(BD_ADDR bd_addr, UINT16 psm, UINT16 handle,
                                      BOOLEAN is_originator,
                                      tBTM_SEC_CALLBACK *p_callback)
 {
