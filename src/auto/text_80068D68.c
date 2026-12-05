@@ -1915,11 +1915,8 @@ s32 WUDiDeleteDevice(void)
    state machine in wudCB at +0xD.  The busy flag (+0xC) is cleared first; the states
    then walk visibility off (1), ACL-link termination (2), device-record removal (3),
    the SC BT device-info flush (5), and finally (8) restore the saved visibility,
-   cancel the leftover alarm and invoke the completion callback stored at wudCB +8.
-   Name kept generated: this auto unit exists as many near-identical copies and
-   rename_symbol on it rewrites every copy and fails the build. */
+   cancel the leftover alarm and invoke the completion callback stored at wudCB +8. */
 void deleteAllDevicesFiber(void) {
-    /* Advances the WUD device-delete state machine (wudCB control block, state at +0xD): clears busy flag (+0xC), steps through visibility off, terminate/delete, SC BT device-info flush, then restores visibility and invokes the completion callback (+8). */
     extern s32 WUDiDeleteDevice(void);
     extern s32 SCCheckStatus(void);
     extern s32 SCSetBtDeviceInfoArray(void *);
