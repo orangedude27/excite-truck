@@ -1013,11 +1013,11 @@ float fn_80166F90(float * __restrict params) {
 extern int fn_801B8570(void);
 extern void *fn_80166040(int);
 extern float lbl_805618A0, lbl_805618DC, lbl_805618E0, lbl_805618E4;
-extern "C" void updateEffectEntry(void *arg0, register void **arg1) {
+/* Update this effect entry's role slot: release it and randomize the timers when the racer check fails, otherwise claim a free role slot and randomize the timers. */ extern "C" void updateEffectEntry(void *effectEntry, register void **racerObject) {
     /* Update this effect entry's active slot and schedule its next event times:
        release and randomize when inactive, or claim a free slot (when allowed)
        and randomize its times. */
-    Entry8016707C *entry = (Entry8016707C *)arg0;
+    Entry8016707C *entry = (Entry8016707C *)effectEntry;
     void *slot;
     float randMin;
     float randMax;
@@ -1050,7 +1050,7 @@ extern "C" void updateEffectEntry(void *arg0, register void **arg1) {
         return;
     }
 
-    if (((Dummy8016707C *)arg1)->v2()->unk24 != 0) {
+    if (((Dummy8016707C *)racerObject)->v2()->unk24 != 0) {
         return;
     }
 
