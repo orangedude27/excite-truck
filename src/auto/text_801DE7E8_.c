@@ -167,7 +167,7 @@ extern "C" void fn_801DE890(int arg0) {
 /* Show popup `popupId`.  The queued popup (POPUP_QUEUED) first copies the next entry
    of the run-time queue into row 8 of the popup table and stops once the queue is
    empty.  The popup is remembered as seen in the saved popups_seen mask, its id and
-   the time it was raised are kept for fn_801DEFE0/fn_801DF238, and - when playSound
+   the time it was raised are kept for fn_801DEFE0/handlePopupEvent, and - when playSound
    is set - the level-up sound is given the effects_volume setting and started once
    without looping. */
 void fn_801DE9F0(int popupId, int playSound) {
@@ -548,7 +548,7 @@ return_one:
 }
 #pragma cplusplus reset
 
-int fn_801DF238(int eventId) {
+int handlePopupEvent(int eventId) {
     extern int isPhysicsReady(void);
     extern void fn_800121A4(void);
     extern void LoadFloatOption(int, int *, float *);

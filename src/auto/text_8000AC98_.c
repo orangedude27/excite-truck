@@ -569,7 +569,7 @@ int fn_8000B5A8(int event, int param) {
 }
 
 extern int fn_80137C98(int);
-extern int fn_801DF238(int);
+extern int handlePopupEvent(int);
 extern int fn_800075A0(int);
 extern int fn_80265D64(void);
 extern int isPhysicsReady(void);
@@ -590,7 +590,7 @@ void dispatchGameLoopKey(int key, int inputNibble) {
 
     playerIndex = fn_80137C98(inputNibble);
     if (playerIndex < 0) goto done;
-    if (fn_801DF238(key) != 0) goto done;
+    if (handlePopupEvent(key) != 0) goto done;
     if (fn_8000AD84() != 0 && inputNibble != lbl_8055D3E4) goto done;
 
     eventFilter = *(int (**)(int))((char *)lbl_8055D3D0 + 4);
