@@ -2473,7 +2473,7 @@ extern "C" void fn_802328D4(s32 handle);
 extern "C" void fn_802CAC54(s32 handle);
 extern "C" void fn_802C6CF8(s32 handle);
 extern "C" void fn_80167838(void);
-extern "C" void fn_8016A68C(void);
+extern "C" void shutdownModelSubsystem(void);
 extern "C" void fn_80167EEC(void);
 extern "C" void fn_801777D0(void *obj);
 extern "C" void fn_801D05B4(void *obj);
@@ -2600,7 +2600,7 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
         /* no manager any more, and the systems fn_80167834 / fn_8016A0B0 started */
         betamasterInstance = 0;
         fn_80167838();
-        fn_8016A68C();
+        shutdownModelSubsystem();
         /* the 8 race entries themselves, through their cleanup destroyRaceEntry */
         __array_delete(master+0x9e4,(void *)destroyRaceEntry,0xc0,8);
         /* the coin file was there: release its object and stop the coin system */
@@ -2662,7 +2662,7 @@ static inline void DeleteItem8014E9C4(char *item) {
 }
 extern "C" void fn_802CAC54(s32);
 extern "C" void fn_802C6CF8(s32);
-extern "C" void fn_80167838(void), fn_8016A68C(void), fn_80167EEC(void);
+extern "C" void fn_80167838(void), shutdownModelSubsystem(void), fn_80167EEC(void);
 extern "C" void fn_801777D0(void *), fn_801D05B4(void *), fn_801D0824(void *);
 /* pointer array member (data, count, capacity) */
 struct PtrArray8014E9C4 { void **data; s32 count; s32 capacity; };
@@ -2771,7 +2771,7 @@ extern "C" void *deleteBetaMaster(char *master, s32 shouldFree) {
         /* no manager any more, and the systems fn_80167834 / fn_8016A0B0 started */
         betamasterInstance = 0;
         fn_80167838();
-        fn_8016A68C();
+        shutdownModelSubsystem();
         /* the 8 race entries themselves, through their cleanup destroyRaceEntry */
         __array_delete(master+0x9e4,(void *)destroyRaceEntry,0xc0,8);
         /* the coin file was there: release its object and stop the coin system */

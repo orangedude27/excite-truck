@@ -1401,7 +1401,7 @@ int fn_8000DA10();
 extern "C" char lbl_80330990[];
 extern "C" char lbl_80330A90[];
 extern "C" s32 lbl_8055E378;
-extern "C" void fn_8016A68C(void);
+extern "C" void shutdownModelSubsystem(void);
 extern "C" void fn_80128670(s32);
 extern "C" void releaseValueFile(s32);
 extern "C" void fn_80235380(void *, char *);
@@ -1424,7 +1424,7 @@ extern "C" void *fn_8016D658(void *arg0, s32 arg1) {
    if (p != 0) { fn_8000DA10(); fn_80128668(p); }
    offset += 4; i += 1;
   }
-  lbl_8055E378 = 0; fn_8016A68C();
+  lbl_8055E378 = 0; shutdownModelSubsystem();
   if ((u8 *)arg0 + 0xAC != 0) {
    s32 value = *(s32 *)((u8 *)arg0 + 0xB8);
    if (value != 0) { destroyEntrySetHolder(value, 1); *(s32 *)((u8 *)arg0 + 0xB8) = 0; }

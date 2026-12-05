@@ -366,7 +366,7 @@ void fn_8016B634(s32 arg0);
 
 /* Shut down the model subsystem: clear the two manager pools (fn_8016B598),
    then release the model-entry pool (fn_8016B634). */
-void fn_8016A68C(void* arg0) {
+void shutdownModelSubsystem(void* arg0) {
     fn_8016B634(fn_8016B598(arg0));
 }
 
