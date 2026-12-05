@@ -83,6 +83,8 @@ void FrameHeap::Clear()
 
 void* FrameHeap::Alloc(u32 size, FreeCallback callback, void* callbackArg)
 {
+    // Allocate a block of at least size bytes from the frame heap and append it
+    // to the section list; returns NULL if the heap is exhausted.
     NW4HBMAssert_Line(IsValid(), 162);
     void* buffer = MEMAllocFromFrmHeapEx(mHandle, BLOCK_BUFFER_SIZE + ut::RoundUp(size, HEAP_ALIGN), HEAP_ALIGN);
 
