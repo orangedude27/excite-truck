@@ -1581,12 +1581,13 @@ extern void fn_802B9108(short);
 extern void fn_801286A0(void *, int);
 extern void qsortWrapper(void *, void *, int, int (**)(int **, int **));
 extern void Abend_Log(void *, ...);
+/* Build the global object-grid pool (lbl_8055FA80, "gpobject"): size it for
+   4..64 cell grids over 1024 units, allocate the slot buffer, run fn_802B9108
+   for each grid size to populate it, trim unused slots, sort the object list
+   in lbl_804BFFF4, and warn if "XLEndAddObjects" took over 500 ms.
+   The scheduling pragma below is load-bearing: without it the code drops to 90.6%. */
 void initObjectGridPool(void) {
     #pragma scheduling invalid_target
-    /* Build the global object-grid pool (lbl_8055FA80, "gpobject"): size it for
-       4..64 cell grids over 1024 units, allocate the slot buffer, run fn_802B9108
-       for each grid size to populate it, trim unused slots, sort the object list
-       in lbl_804BFFF4, and warn if "XLEndAddObjects" took over 500 ms. */
     int total;
     volatile int start;
     int n;
