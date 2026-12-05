@@ -11,6 +11,12 @@ extern unsigned char lbl_80505978[];
  * lbl_80505978 - Wiimote/controller state table, 0x638 bytes per controller. */
 #define gPrevSamplingCallbacks lbl_80507268
 #define gWiimoteStateTable     lbl_80505978
+#define gControllerDevices     lbl_80507278 /* WPAD device type per channel (WPADProbe out) */
+#define gLastLoggedStatus      lbl_8055D230 /* last status byte logged per channel */
+#define gHomeMenuWasActive     lbl_80560009 /* HomeMenu_active at the previous poll */
+#define gLastPollTime          lbl_80560010 /* timestamp of the previous poll, ms */
+#define gPollCount             lbl_80560014 /* number of polls completed */
+#define gStatusStrings         lbl_8034D898 /* rodata string base for rjoy status logs */
 #define WPAD_ERR_NONE          0
 #define WPAD_ERR_NO_CONTROLLER (-1)
 // split_file divides it into the game's real files (file_status shows its range).
