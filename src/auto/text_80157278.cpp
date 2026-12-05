@@ -542,7 +542,7 @@ extern "C" void* fn_80158054(void*, s32, s32, void*);
 extern "C" void* fn_8015812C(void*, s32, s32, void*);
 extern "C" void* fn_801582A4(void*, s32, s32, void*);
 extern "C" void* TrackerArray_push(void*, s32*);
-extern "C" void* fn_80158374(void*, s32, s32, s32);
+extern "C" void* createCounterSoundHolder(void*, s32, s32, s32);
 extern "C" void fn_801584A4(void*);
 extern "C" void fn_801584A8(void*);
 extern "C" void fn_801584C4(void**);
@@ -565,7 +565,7 @@ extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue
         fn_801584A4(&initValueCopy);
         void* counterSoundHolder = operatorNew(0x10, (void*)(allocLabels + 0x54C));
         if (counterSoundHolder != 0) {
-            counterSoundHolder = fn_80158374(counterSoundHolder, (s32)(allocLabels + 0x558), (s32)(allocLabels + 0x564), courseIndex);
+            counterSoundHolder = createCounterSoundHolder(counterSoundHolder, (s32)(allocLabels + 0x558), (s32)(allocLabels + 0x564), courseIndex);
         }
         *(void**)(group + 0x50) = counterSoundHolder;
         void *ringTracker, *crashTracker, *carHitTracker, *jumpComboTracker, *throwTracker, *spinTracker, *closeCallTracker, *driftTracker, *airTracker;
@@ -654,7 +654,7 @@ extern "C" s32 fn_80157558(void* arrayHolder) {
 extern "C" void* fn_80131810(void*);
 extern "C" void* getValueFile(void*);
 extern "C" void releaseValueFile(void*);
-extern "C" void boundedSprintf(void*, s32, void*, ...);
+extern "C" void fn_801345D8(void*, s32, void*, ...);
 /* loadBonusStuntTable is handed one of the group's bonus trackers (an Unk801577F0) as
    this opaque object pointer; it casts it where it reads the tracker's fields. */
 /* The two stunt value files loadBonusStuntTable reads a tracker's table from, and the
@@ -762,7 +762,7 @@ extern "C" void loadBonusStuntTable(VObj *tracker) {
             *(f32 *)(rec + 12) = zero;
             *(f32 *)(rec + 16) = pts;
             *(s32 *)(rec + 20) = thresh;
-            boundedSprintf(rec + 24, 0x20, STUNT_FMT_ADJ, adj);
+            fn_801345D8(rec + 24, 0x20, STUNT_FMT_ADJ, adj);
             index++;
             entry = group->getEntry(index);
         }
@@ -1203,7 +1203,9 @@ extern "C" void *fn_80158054(void *arg0, s32 arg1, s32 arg2, void *arg3)
   };
   u8 *end = ((u8 *) arg0) + 0x244;
   u8 *ptr = ((u8 *) arg0) + 0x14;
-  *((void **) arg0) = lbl_8032F2BC;
+  void **temp;
+  temp = (void **) arg0;
+  *temp = lbl_8032F2BC;
   *((void **) (((u8 *) arg0) + 8)) = ptr;
   *((s32 *) (((u8 *) arg0) + 0x10)) = 10;
   *((s32 *) (((u8 *) arg0) + 0x0C)) = 0;
@@ -1346,7 +1348,7 @@ extern "C" void* fn_801582A4(void* self, s32 arg1, s32 arg2, void* arg3) {
 
 extern "C" void *fn_802076A0(void *, s32, s32, s32);
 extern "C" f32 lbl_80561778;
-extern "C" void *fn_80158374(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" void *createCounterSoundHolder(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     /* Initializes a two-slot object holder at arg0: if the slot type (arg3) is not the special "ACAR" case, allocates two objects and sets their default scale/speed fields (1.2f at +4, 1.0f at +8) with dirty flags (+0x4E/+0x4D) when changed; then marks the holder active (+8 = 1). */
     s32 should_allocate = (fn_80157278(arg3) == 0);
     void *firstObj;
