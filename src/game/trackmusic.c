@@ -1098,7 +1098,7 @@ long fn_802111E4(long keyCode) {
 /* After the dash's song list changed, re-sync the track-music menu selection
  * (OFF / RANDOM / song row + page) to the song in use, then rebuild the page
  * count (10 songs per page, always at least one) and reset an out-of-range page. */
-void resyncTrackMusicMenuSelection(void) {
+/* After the dash's song list changed, re-sync the track-music menu selection (OFF / RANDOM / song row + page) to the song in use, then rebuild the page count (10 songs per page, always at least one) and reset an out-of-range page. */ void resyncTrackMusicMenuSelection(void) {
 #define trackMusicSongListChanged gTrackMusicListChanged /* the song list was just rebuilt */
 #define trackMusicSelection       lbl_8055EEE0 /* -2 = OFF, -1 = RANDOM, >= 0 = row on the page */
 #define trackMusicPage            lbl_8055EEE4 /* song-list page the menu is on */
@@ -1114,16 +1114,16 @@ void resyncTrackMusicMenuSelection(void) {
     long page;
     long row;
     long pageCount;
-    void *container;
-    struct Dummy_802113D8 *resource;
+    void *scene;
+    struct Dummy_802113D8 *sceneResource;
 
     if (trackMusicSongListChanged != 0) {
         trackMusicSelection = SEL_OFF;
         if (trackMusicSongCount > 0) {
             fn_8020FCC4();
-            container = getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC());
-            resource = *(struct Dummy_802113D8 **)((char *)container + 0x20);
-            resource->f6(&EVENT_NAME_OUT, NO_EVENT);
+            scene = getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC());
+            sceneResource = *(struct Dummy_802113D8 **)((char *)scene + 0x20);
+            sceneResource->f6(&EVENT_NAME_OUT, NO_EVENT);
             entryType = *(long *)findTrackMusicEntry();
             if (entryType == 1) {
                 trackMusicSelection = SEL_RANDOM;
