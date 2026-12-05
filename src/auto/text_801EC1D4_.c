@@ -1499,7 +1499,7 @@ void fn_801EEC68(void *object) {
     }
 }
 
-#pragma scheduling on
+#pragma scheduling off
 #pragma cplusplus on
 extern "C" void fn_801EECAC(long arg0, long arg1) {
     extern void fn_801EAB10(int, int);
