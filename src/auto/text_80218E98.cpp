@@ -570,7 +570,7 @@ extern "C" u8 lbl_8033F3B0[];
 extern "C" u8 lbl_8033F434[];
 extern "C" void fn_80219440(void *, s32, void *, s32);
 extern f32 oneScalar;
-extern "C" f32 lbl_805634A8;
+extern "C" f32 zeroScalar;
 extern "C" void fn_802C5280(void *, s32, s32, s32, s32, void *);
 extern char lbl_8033D878[];
 extern "C" void *lbl_8033E770[];
@@ -588,7 +588,7 @@ extern "C" void gxDrawPicture(s32, s32, f32, f32, f32, f32, f32);
 extern "C" s32 gxGetImageWidth(s32);
 extern "C" s32 gxGetImageHeight(s32);
 extern "C" s32 gxCanvasSwitch(s32);
-extern f32 lbl_805634A8;
+extern f32 zeroScalar;
 extern f32 lbl_805634E8;
 extern int lbl_8033F6E0[];
 extern "C" char lbl_8033EBA0[];
@@ -757,7 +757,7 @@ extern "C" void fn_80219044(void *obj) {
     f32 dt2;
     f32 remaining2;
     if (*(u8 *)(p + 0x1A) != 0) {
-        if (*(f32 *)(p + 0x1C) >= lbl_805634A8) {
+        if (*(f32 *)(p + 0x1C) >= zeroScalar) {
             dt = fn_80214D48();
             decayRate = *(f32 *)(p + 0x24);
             timer = *(f32 *)(p + 0x1C);
@@ -780,7 +780,7 @@ extern "C" void fn_80219044(void *obj) {
         *(f32 *)(p + 0x1C) = lbl_805634A0;
     }
     if (*(u8 *)(p + 0x1A) == 0) {
-        if (*(f32 *)(p + 0x20) >= lbl_805634A8) {
+        if (*(f32 *)(p + 0x20) >= zeroScalar) {
             dt2 = fn_80214D48();
             decayRate2 = *(f32 *)(p + 0x28);
             timer2 = *(f32 *)(p + 0x20);
@@ -1392,7 +1392,7 @@ extern "C" void fn_80219F14(void *arg0) {
 extern "C" void fn_80219FE0(void *arg0) {
     u8 *self = (u8 *)arg0;
     f32 time = getActiveTimeSeconds();
-    f32 zero = lbl_805634A8;
+    f32 zero = zeroScalar;
     f32 x;
     f32 y;
     x = zero;
@@ -1443,10 +1443,10 @@ extern "C" void fn_80219FE0(void *arg0) {
                 f32 t = (f32)fn_8002EFB4(getActiveTimeSeconds(), lbl_805634D0);
                 f32 s = (f32)sin(lbl_805634D8 * t);
                 f32 amp = size * (floatHalf + floatHalf * s) - size * floatHalf;
-                drawPictureScaled(obj, sel, -1, x - floatHalf * amp, y + floatHalf * amp, lbl_805634A8,
+                drawPictureScaled(obj, sel, -1, x - floatHalf * amp, y + floatHalf * amp, zeroScalar,
                     amp + (f32)((VfObj *)self)->vf28(), amp + (f32)(*(s32 *)(self + 0x10) - *(s32 *)(self + 8)));
             } else {
-                drawPictureScaled(obj, sel, -1, x, y, lbl_805634A8,
+                drawPictureScaled(obj, sel, -1, x, y, zeroScalar,
                     (f32)((VfObj *)self)->vf28(), (f32)(*(s32 *)(self + 0x10) - *(s32 *)(self + 8)));
             }
         }
@@ -1464,9 +1464,9 @@ extern "C" void fn_80219FE0(void *arg0) {
             if (self[0x280] != 0) {
                 f32 hh = getPictureHeight(obj, sel);
                 f32 ww = getPictureWidth(obj, sel);
-                drawPictureScaled(obj, sel, -1, x, y, lbl_805634A8, ww, hh);
+                drawPictureScaled(obj, sel, -1, x, y, zeroScalar, ww, hh);
             } else {
-                drawPictureScaled(obj, sel, -1, x, y, lbl_805634A8,
+                drawPictureScaled(obj, sel, -1, x, y, zeroScalar,
                     (f32)((VfObj *)self)->vf28(), (f32)(*(s32 *)(self + 0x10) - *(s32 *)(self + 8)));
             }
         }
@@ -1636,10 +1636,10 @@ extern "C" void fn_8021A910(void *arg0, s32 arg1) {
     s32 soundId = *(s32 *)((u8 *)arg0 + 0x258);
     if (*(s32 *)*(s32 **)((u8 *)arg0 + 0x254) == soundId) {
         fn_80218968(*(s32 *)((u8 *)arg0 + 0x2C), soundId,
-                    arg1 == 2 ? lbl_805634A8 : lbl_805634E8);
+                    arg1 == 2 ? zeroScalar : lbl_805634E8);
     } else {
         fn_8021889C(*(s32 *)((u8 *)arg0 + 0x2C), soundId,
-                    arg1 == 2 ? lbl_805634A8 : lbl_805634E8);
+                    arg1 == 2 ? zeroScalar : lbl_805634E8);
     }
     ((VfObj *)arg0)->vf31();
 }
@@ -1788,7 +1788,7 @@ extern "C" void fn_8021AD10(void *arg0) {
     screenY = screenHeightPx / 2 - *(s32 *)((u8 *)arg0 + 8);
 
     gxDrawPictureAt(*(s32 *)((u8 *)arg0 + 0x250), value,
-        (f32)screenX, (f32)screenY, lbl_805634A8);
+        (f32)screenX, (f32)screenY, zeroScalar);
 }
 #pragma scheduling on
 #pragma pop
@@ -1833,7 +1833,7 @@ extern "C" void fn_8021AE18(AnimClock_8021AE18 *clock) {
     if (clock->animating != 0 && clock->visible != 0) {
         f32 frameTime = fn_80214D48();
         f32 time = clock->time;
-        zero = *(volatile f32 *)&lbl_805634A8;
+        zero = *(volatile f32 *)&zeroScalar;
         time -= frameTime;
         clock->time = time;
         if (time < zero) {
@@ -1858,7 +1858,7 @@ extern "C" void fn_8021AE18(AnimClock_8021AE18 *clock) {
     } else {
         f32 initialStep;
         f32 initialTime;
-        initialTime = lbl_805634A8;
+        initialTime = zeroScalar;
         initialStep = lbl_805634E8;
         clock->time = initialTime;
         clock->step = initialStep;
@@ -2078,10 +2078,10 @@ f32 t2, t0, t5, t3, t6;
 struct Transform1 {
     void run(f32 *o, f32 *v, f32 a, f32 b) const {
         if (o == v) {
-            f32 f5 = b*lbl_805634A8; f32 f3 = a*lbl_805634A8; f32 f6 = v[2]*lbl_805634A8;
+            f32 f5 = b*zeroScalar; f32 f3 = a*zeroScalar; f32 f6 = v[2]*zeroScalar;
             o[0] = (unsigned)f6+((a*oneScalar)+f5); o[1] = f6+(f3+(b*oneScalar)); o[2] = (v[2]*oneScalar)+(f3+f5);
         } else {
-            f32 f5 = b*lbl_805634A8; f32 f3 = a*lbl_805634A8; f32 f6 = v[2]*lbl_805634A8;
+            f32 f5 = b*zeroScalar; f32 f3 = a*zeroScalar; f32 f6 = v[2]*zeroScalar;
             o[0] = f6+((a*oneScalar)+(s32)f5); o[1] = f6+(f3+(b*oneScalar)); o[2] = (v[2]*oneScalar)+(f3+f5);
         }
     }
@@ -2107,11 +2107,11 @@ made = UIStyle_allocate(parms);
 *(s32 *)((u8 *)arg0 + 0x368) = made;
 *(s32 *)((u8 *)arg0 + 0x250) = made;
 updateWidgetBounds(arg0);
-matrix[1]=lbl_805634A8;
+matrix[1]=zeroScalar;
 matrix[0]=oneScalar;
-matrix[2]=lbl_805634A8; matrix[3]=lbl_805634A8;
-matrix[4]=oneScalar; matrix[5]=lbl_805634A8; matrix[6]=lbl_805634A8; matrix[7]=lbl_805634A8;
-matrix[8]=oneScalar; matrix[9]=lbl_805634A8; matrix[10]=lbl_805634A8; matrix[11]=lbl_805634A8;
+matrix[2]=zeroScalar; matrix[3]=zeroScalar;
+matrix[4]=oneScalar; matrix[5]=zeroScalar; matrix[6]=zeroScalar; matrix[7]=zeroScalar;
+matrix[8]=oneScalar; matrix[9]=zeroScalar; matrix[10]=zeroScalar; matrix[11]=zeroScalar;
 t2=(f32)*(s32 *)((u8 *)arg1+8)-lbl_805634F0;
 vector[0]=t2;
 t0=lbl_805634F4-(f32)*(s32 *)((u8 *)arg1+0xC);
@@ -2125,7 +2125,7 @@ matrix[9]=matrix[9]+transformed[0]; matrix[10]=matrix[10]+transformed[1]; matrix
 memcpy(vector2+2,(u8 *)arg1+0xA4,4);
 memcpy(vector2+1,(u8 *)arg1+0xA8,4);
 memcpy(vector2,(u8 *)arg1+0xAC,4);
-if(lbl_805634A8==vector2[2] && lbl_805634A8==vector2[1] && lbl_805634A8==vector2[0]) {
+if(zeroScalar==vector2[2] && zeroScalar==vector2[1] && zeroScalar==vector2[0]) {
 *(s32 *)((u8 *)arg0+0x370)=0;
 } else {
 rot[0]=lbl_805634F8*vector2[2];
@@ -2317,7 +2317,7 @@ extern "C" void fn_8021BC20(void *widget, void *unused) {
             if (*(s32 *)((u8 *)widget + 0x258) != 0) {
                 gxDrawPicture(*(s32 *)((u8 *)widget + 0x258),
                     tag % gxGetImageFrameCount(*(s32 *)((u8 *)widget + 0x258)),
-                    iconX, iconY, lbl_805634A8, lbl_805634FC, lbl_805634FC);
+                    iconX, iconY, zeroScalar, lbl_805634FC, lbl_805634FC);
             }
         }
         flags = zero;
@@ -2502,7 +2502,7 @@ extern "C" void updateSelectorWidget(void *widget) {
         }
         picture0 = fn_8021165C(0, 2);
         picture1 = fn_8021165C(1, 2);
-        scale = lbl_805634A8;
+        scale = zeroScalar;
         markX = scale;
         markY = scale;
         screenToCentered(&markX, &markY, *(s32 *)((u8 *)widget + 0x2B0), *(s32 *)((u8 *)widget + 0x2B8));
@@ -2698,14 +2698,14 @@ extern "C" void fn_8021C478(void *self) {
             markerActive = 1;
         handleA = fn_8021165C(0, 2);
         handleB = fn_8021165C(1, 2);
-        posX = lbl_805634A8;
-        posY = lbl_805634A8;
+        posX = zeroScalar;
+        posY = zeroScalar;
         screenToCentered(&posX, &posY, *(s32 *)(self + 0x2B0), *(s32 *)(self + 0x2B8));
         if (((Fn8021C4D4VTable *)*(void **)(self + 0x2A4))->At20() != 0)
-            gxDrawPictureAt(handleA, markerActive, posX, posY, lbl_805634A8);
+            gxDrawPictureAt(handleA, markerActive, posX, posY, zeroScalar);
         screenToCentered(&posX, &posY, *(s32 *)(self + 0x2B4), *(s32 *)(self + 0x2B8));
         if (((Fn8021C4D4VTable *)*(void **)(self + 0x2A4))->At1C() != 0)
-            gxDrawPictureAt(handleB, markerActive, posX, posY, lbl_805634A8);
+            gxDrawPictureAt(handleB, markerActive, posX, posY, zeroScalar);
     }
 }
 
@@ -3008,7 +3008,7 @@ extern "C" void drawSlider(void *widget) {
 /* Set a slider's value from a screen point: cache the original value on the first call, restore it outside the widget's padded box, and scrub to the point's position along the tab's travel when inside. */
 extern "C" void updateSliderFromPoint(void *widget, s32 x, s32 y) {
     #define FLOAT_ONE  oneScalar /* 1.0f: the slider's far end */
-    #define FLOAT_ZERO lbl_805634A8 /* 0.0f: its near end */
+    #define FLOAT_ZERO zeroScalar /* 0.0f: its near end */
     /* The value this slider drives (+0x248): get() at vtable +0x24, set() at
      * +0x28.  V24x is the project's name for the class up to get(). */
     class SliderValue : public V24x {
@@ -3282,7 +3282,7 @@ checked:
     leftArt = fn_8021165C(INDICATOR_LEFT, INDICATOR_SET_BLINKER);
     rightArt = fn_8021165C(INDICATOR_RIGHT, INDICATOR_SET_BLINKER);
     scale = *(f32 *)((u8 *)getCurrentUIContext() + 0x34);
-    zero = lbl_805634A8;
+    zero = zeroScalar;
     x = zero;
     y = zero;
     screenToCentered(&x, &y, widget->leftX, widget->arrowY);
@@ -3564,8 +3564,8 @@ extern "C" void paintValueRows(u8 *self) {
         if (selectionPtr != 0 && *(s32 *)(self + 0x25C) == *selectionPtr)
             selection = 1;
     }
-    f32 originX = lbl_805634A8;
-    f32 originY = lbl_805634A8;
+    f32 originX = zeroScalar;
+    f32 originY = zeroScalar;
     screenToCentered(&originX, &originY, *(s32 *)(self + 4), *(s32 *)(self + 8));
     f32 frameIndex = (f32)((VfObj *)self)->vf28();
     rowHeight = *(f32 *)((u8 *)lbl_8055E050 + 0x70) + frameIndex;
@@ -3592,16 +3592,16 @@ extern "C" void paintValueRows(u8 *self) {
     s32 row1Art = fn_80211660(1);
     f32 nowSlide0 = getActiveTimeSeconds();
     f32 slideFade0 = oneScalar;
-    f32 slideT0 = ((lbl_805634E8 + *(f32 *)(self + 0x260)) - nowSlide0 - lbl_805634A8) / lbl_805634E8;
+    f32 slideT0 = ((lbl_805634E8 + *(f32 *)(self + 0x260)) - nowSlide0 - zeroScalar) / lbl_805634E8;
     slideFade0 = (slideFade0 < slideT0) ? slideFade0 : slideT0;
-    slideFade0 = (slideFade0 > lbl_805634A8) ? slideFade0 : lbl_805634A8;
-    slide0 = lbl_805634A8 + slideFade0 * lbl_805634C8;
+    slideFade0 = (slideFade0 > zeroScalar) ? slideFade0 : zeroScalar;
+    slide0 = zeroScalar + slideFade0 * lbl_805634C8;
     f32 nowSlide1 = getActiveTimeSeconds();
     f32 slideFade1 = oneScalar;
-    f32 slideT1 = ((lbl_805634E8 + *(f32 *)(self + 0x264)) - nowSlide1 - lbl_805634A8) / lbl_805634E8;
+    f32 slideT1 = ((lbl_805634E8 + *(f32 *)(self + 0x264)) - nowSlide1 - zeroScalar) / lbl_805634E8;
     slideFade1 = (slideFade1 < slideT1) ? slideFade1 : slideT1;
-    slideFade1 = (slideFade1 > lbl_805634A8) ? slideFade1 : lbl_805634A8;
-    slide1 = lbl_805634A8 + slideFade1 * lbl_805634C8;
+    slideFade1 = (slideFade1 > zeroScalar) ? slideFade1 : zeroScalar;
+    slide1 = zeroScalar + slideFade1 * lbl_805634C8;
     s32 textPad = fn_8022AB18(*(s32 *)(self + 0x268), 0, 3);
     f32 textPadF = (f32)textPad;
     arrow1X = originX + textPadF;
@@ -3628,29 +3628,29 @@ extern "C" void paintValueRows(u8 *self) {
     if (source0 == 0 || source0->isRow0Hidden() == 0) {
         f32 nowColor = getActiveTimeSeconds();
         f32 alphaFade = oneScalar;
-        f32 alphaT = ((nowColor - *(f32 *)(self + 0x260)) - lbl_805634A8) / lbl_80563504;
+        f32 alphaT = ((nowColor - *(f32 *)(self + 0x260)) - zeroScalar) / lbl_80563504;
         alphaFade = (alphaFade < alphaT) ? alphaFade : alphaT;
-        alphaFade = (alphaFade > lbl_805634A8) ? alphaFade : lbl_805634A8;
+        alphaFade = (alphaFade > zeroScalar) ? alphaFade : zeroScalar;
         color0 = ((s32)(lbl_80563508 + alphaFade * lbl_8056350C) << 24) | 0xFFFFFF;
     }
     ValueSource *source1 = *(ValueSource **)(self + 0x254);
     if (source1 == 0 || source1->isRow1Hidden() == 0) {
         f32 nowColor = getActiveTimeSeconds();
         f32 alphaFade = oneScalar;
-        f32 alphaT = ((nowColor - *(f32 *)(self + 0x264)) - lbl_805634A8) / lbl_80563504;
+        f32 alphaT = ((nowColor - *(f32 *)(self + 0x264)) - zeroScalar) / lbl_80563504;
         alphaFade = (alphaFade < alphaT) ? alphaFade : alphaT;
-        alphaFade = (alphaFade > lbl_805634A8) ? alphaFade : lbl_805634A8;
+        alphaFade = (alphaFade > zeroScalar) ? alphaFade : zeroScalar;
         color1 = ((s32)(lbl_80563508 + alphaFade * lbl_8056350C) << 24) | 0xFFFFFF;
     }
     if ((*(ValueSource **)(self + 0x254) == 0 || (*(ValueSource **)(self + 0x254))->isRow0Hidden() != 0 || (f32)__fabs((double)slide0) > *(f32 *)&lbl_80558DC4) && row0Art != 0) {
         f32 arrowWidth = getPictureWidth(row0Art, row0Style);
         f32 arrowHeight = getPictureHeight(row0Art, row0Style);
-        drawPictureScaled(row0Art, row0Style, color0, arrow0X, originY + arrowHeight * floatHalf, lbl_805634A8, arrowWidth, arrowHeight);
+        drawPictureScaled(row0Art, row0Style, color0, arrow0X, originY + arrowHeight * floatHalf, zeroScalar, arrowWidth, arrowHeight);
     }
     if ((*(ValueSource **)(self + 0x254) == 0 || (*(ValueSource **)(self + 0x254))->isRow1Hidden() != 0 || (f32)__fabs((double)slide1) > *(f32 *)&lbl_80558DC4) && row1Art != 0) {
         f32 arrowWidth = getPictureWidth(row1Art, row1Style);
         f32 arrowHeight = getPictureHeight(row1Art, row1Style);
-        drawPictureScaled(row1Art, row1Style, color1, arrow1X, originY + arrowHeight * floatHalf, lbl_805634A8, arrowWidth, arrowHeight);
+        drawPictureScaled(row1Art, row1Style, color1, arrow1X, originY + arrowHeight * floatHalf, zeroScalar, arrowWidth, arrowHeight);
     }
 }
 #pragma pop
@@ -3661,7 +3661,7 @@ extern "C" void paintValueRows(u8 *self) {
 extern "C" void *fn_8021E0C0(void *obj, s32 x, s32 y, s32 width, s32 height, void *table, void *indexPtr, void *valuePtr, s32 arg8) {
     // Initialize a text/option list object and register its widgets.
     fn_80218F34(obj, x, y, x + width, y + height, 0);
-    f32 alpha = lbl_805634A8;
+    f32 alpha = zeroScalar;
     void *vtable = lbl_8033EA90;
     *(u8 *)((u8 *)obj + 0x268) = 0;
     *(void **)obj = vtable;
@@ -3752,7 +3752,7 @@ extern "C" void fn_8021E2A0(void *self) {
     if (*(s32 *)((u8 *)self + 0x260) == 0) goto reset;
     delta = fn_80214D48();
     previousTime = *(f32 *)((u8 *)self + 0x264);
-    zero = lbl_805634A8;
+    zero = zeroScalar;
     time = previousTime + delta;
     *(f32 *)((u8 *)self + 0x264) = time;
     if (time < zero) goto adjust;
@@ -3783,7 +3783,7 @@ adjust:
     *(s32 *)*(s32 **)((u8 *)self + 0x25C) = range[2] + range[1] - 1;
     goto done;
 reset:
-    *(f32 *)((u8 *)self + 0x264) = lbl_805634A8;
+    *(f32 *)((u8 *)self + 0x264) = zeroScalar;
 done:
     ;
 }
@@ -4185,7 +4185,7 @@ extern "C" void drawTextBox(void *self) {
         u8 padA5C[4];                /* 0xA5C the "ibeam.img" cursor graphic */
         s32 sliderArt;               /* 0xA60 "slider.img", single-row boxes */
     };
-#define kZeroFloat   lbl_805634A8
+#define kZeroFloat   zeroScalar
 #define kOneFloat    oneScalar
 #define kThreeFloat  lbl_80563514
     TextBox *box = (TextBox *)self;
@@ -4745,8 +4745,8 @@ extern "C" void fn_8021FD68(void *arg0, s32 arg1) {
         centerY = ((s32) screenHeightPx / 2);
         x = (f32)(*(s32 *)((u8 *)arg0 + 4) - centerX);
         y = (f32)(centerY - temp);
-        gxDrawPicture(*(s32 *)((u8 *)arg0 + 0x25C), var_r29, x, y, lbl_805634A8, fRange, z);
-        ((s32 (*)(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_802C5334)(*(s32 *)((u8 *)arg0 + 0x260), var_r29, x, y, lbl_805634A8, (f32)progress, z, lbl_805634A8, lbl_805634A8, (f32)progress / fRange, oneScalar);
+        gxDrawPicture(*(s32 *)((u8 *)arg0 + 0x25C), var_r29, x, y, zeroScalar, fRange, z);
+        ((s32 (*)(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_802C5334)(*(s32 *)((u8 *)arg0 + 0x260), var_r29, x, y, zeroScalar, (f32)progress, z, zeroScalar, zeroScalar, (f32)progress / fRange, oneScalar);
     }
 }
 #pragma pop
@@ -4807,8 +4807,8 @@ extern "C" void fn_802200AC(void *arg0) {
     } else {
         scale = oneScalar;
     }
-    f32 sp14 = lbl_805634A8;
-    f32 sp10 = lbl_805634A8;
+    f32 sp14 = zeroScalar;
+    f32 sp10 = zeroScalar;
     f32 sp8 = oneScalar;
     screenToCentered(&sp14, &sp10, *(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8));
     f32 step = (f32)((VfObj *)arg0)->vf28();
@@ -4827,7 +4827,7 @@ extern "C" void fn_802200AC(void *arg0) {
     s32 colorA;
     s32 colorB;
     ((s32 (*)(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_802C5334)(
-        *(s32 *)((u8 *)arg0 + 0x254), enabled, sp14 + t, sp10 + (height - range) * floatHalf, lbl_805634A8, progress, height, lbl_805634A8, lbl_805634A8, scale, sp14, t);
+        *(s32 *)((u8 *)arg0 + 0x254), enabled, sp14 + t, sp10 + (height - range) * floatHalf, zeroScalar, progress, height, zeroScalar, zeroScalar, scale, sp14, t);
     a = fn_80211660(0);
     b = fn_80211660(1);
     s32 check = 0;
@@ -4856,16 +4856,16 @@ extern "C" void fn_802200AC(void *arg0) {
     }
     f32 timeA = getActiveTimeSeconds();
     f32 cA = oneScalar;
-    f32 tA = ((lbl_805634E8 + *(f32 *)((u8 *)arg0 + 0x260)) - timeA - lbl_805634A8) / lbl_805634E8;
+    f32 tA = ((lbl_805634E8 + *(f32 *)((u8 *)arg0 + 0x260)) - timeA - zeroScalar) / lbl_805634E8;
     cA = (cA < tA) ? cA : tA;
-    cA = (cA > lbl_805634A8) ? cA : lbl_805634A8;
-    height = lbl_805634A8 + cA * lbl_805634C8;
+    cA = (cA > zeroScalar) ? cA : zeroScalar;
+    height = zeroScalar + cA * lbl_805634C8;
     f32 timeB = getActiveTimeSeconds();
     f32 cB = oneScalar;
-    f32 tB = ((lbl_805634E8 + *(f32 *)((u8 *)arg0 + 0x264)) - timeB - lbl_805634A8) / lbl_805634E8;
+    f32 tB = ((lbl_805634E8 + *(f32 *)((u8 *)arg0 + 0x264)) - timeB - zeroScalar) / lbl_805634E8;
     cB = (cB < tB) ? cB : tB;
-    cB = (cB > lbl_805634A8) ? cB : lbl_805634A8;
-    progress = lbl_805634A8 + cB * lbl_805634C8;
+    cB = (cB > zeroScalar) ? cB : zeroScalar;
+    progress = zeroScalar + cB * lbl_805634C8;
     height = (sp14 - getPictureWidth(a, enabled)) - height;
     step = progress + (sp14 + step);
     colorA = -1;
@@ -4873,28 +4873,28 @@ extern "C" void fn_802200AC(void *arg0) {
     if (scale <= *(f32 *)&lbl_80558DC4) {
         f32 timeC = getActiveTimeSeconds();
         f32 c = oneScalar;
-        f32 t2 = ((timeC - *(f32 *)((u8 *)arg0 + 0x260)) - lbl_805634A8) / lbl_80563504;
+        f32 t2 = ((timeC - *(f32 *)((u8 *)arg0 + 0x260)) - zeroScalar) / lbl_80563504;
         c = (c < t2) ? c : t2;
-        c = (c > lbl_805634A8) ? c : lbl_805634A8;
+        c = (c > zeroScalar) ? c : zeroScalar;
         colorA = ((s32)(lbl_80563508 + c * lbl_8056350C) << 24) | 0xFFFFFF;
     }
     if (scale >= oneScalar - *(f32 *)&lbl_80558DC4) {
         f32 timeD = getActiveTimeSeconds();
         f32 c = oneScalar;
-        f32 t2 = ((timeD - *(f32 *)((u8 *)arg0 + 0x264)) - lbl_805634A8) / lbl_80563504;
+        f32 t2 = ((timeD - *(f32 *)((u8 *)arg0 + 0x264)) - zeroScalar) / lbl_80563504;
         c = (c < t2) ? c : t2;
-        c = (c > lbl_805634A8) ? c : lbl_805634A8;
+        c = (c > zeroScalar) ? c : zeroScalar;
         colorB = ((s32)(lbl_80563508 + c * lbl_8056350C) << 24) | 0xFFFFFF;
     }
     if (a != 0) {
         f32 e = getPictureWidth(a, enabled);
         f32 h = getPictureHeight(a, enabled);
-        drawPictureScaled(a, enabled, colorA, height, sp10 + floatHalf * (h - range), lbl_805634A8, e, h);
+        drawPictureScaled(a, enabled, colorA, height, sp10 + floatHalf * (h - range), zeroScalar, e, h);
     }
     if (b != 0) {
         f32 e = getPictureWidth(b, stateB);
         f32 h = getPictureHeight(b, stateB);
-        drawPictureScaled(b, stateB, colorB, step, sp10 + floatHalf * (h - range), lbl_805634A8, e, h);
+        drawPictureScaled(b, stateB, colorB, step, sp10 + floatHalf * (h - range), zeroScalar, e, h);
     }
 }
 #pragma pop
@@ -5204,9 +5204,9 @@ extern "C" void fn_80220B5C(void *widget, s32 canvas) {
   y = (f32)(screenHeightPx / 2 - (*(s32 *) (((u8 *) self) + 8)));
   trackHeight = (f32)gxGetImageHeight(*(s32 *) (((u8 *) self) + 0x248));
   f32 width = (f32)((Vf78 *) self)->get();
-  gxDrawPicture(*(s32 *) (((u8 *) self) + 0x248), highlighted, x, y, lbl_805634A8, width, trackHeight);
+  gxDrawPicture(*(s32 *) (((u8 *) self) + 0x248), highlighted, x, y, zeroScalar, width, trackHeight);
   f32 fillHeight = (f32)gxGetImageHeight(*(s32 *) (((u8 *) self) + 0x24C));
-  gxDrawPicture(*(s32 *) (((u8 *) self) + 0x24C), highlighted, lbl_805634E0 + x, y - lbl_805634E0, lbl_805634A8, (f32)fillWidth, fillHeight);
+  gxDrawPicture(*(s32 *) (((u8 *) self) + 0x24C), highlighted, lbl_805634E0 + x, y - lbl_805634E0, zeroScalar, (f32)fillWidth, fillHeight);
 }
 #pragma pop
 
@@ -5546,7 +5546,7 @@ extern "C" void fn_80221970(void *arg0)
   f32 sp8;
   spC = (f32) (self->x - (screenWidthPx / 2));
   sp8 = (f32) ((screenHeightPx / 2) - self->y);
-  gxDrawPicture(((Object *) arg0)->texture, 0, spC, sp8, lbl_805634A8, (f32) ((Vf78 *) arg0)->get(), (f32) (((Object *) arg0)->end - ((Object *) arg0)->y));
+  gxDrawPicture(((Object *) arg0)->texture, 0, spC, sp8, zeroScalar, (f32) ((Vf78 *) arg0)->get(), (f32) (((Object *) arg0)->end - ((Object *) arg0)->y));
   child = self->child;
   base = child->base;
   if (child->length < base)
@@ -5567,7 +5567,7 @@ extern "C" void fn_80221970(void *arg0)
         {
           diff = gxGetImageWidth(self->texture) - gxGetImageWidth(self->overlay);
           screenToCentered(&spC, &sp8, left + (diff / 2), y0);
-          gxDrawPicture(self->overlay, 0, spC, sp8, lbl_805634A8, (f32) gxGetImageWidth(self->overlay), (f32) (y1 - y0));
+          gxDrawPicture(self->overlay, 0, spC, sp8, zeroScalar, (f32) gxGetImageWidth(self->overlay), (f32) (y1 - y0));
         }
         else
         {
@@ -5597,7 +5597,7 @@ extern "C" void fn_80221970(void *arg0)
         {
           diff = gxGetImageHeight(self->texture) - gxGetImageHeight(self->overlay);
           screenToCentered(&spC, &sp8, left, top + (diff / 2));
-          gxDrawPicture(self->overlay, 0, spC, sp8, lbl_805634A8, (f32) (right - left), (f32) gxGetImageHeight(self->overlay));
+          gxDrawPicture(self->overlay, 0, spC, sp8, zeroScalar, (f32) (right - left), (f32) gxGetImageHeight(self->overlay));
         }
         else
         {
@@ -5946,7 +5946,7 @@ extern "C" void fn_802225E8(void *obj, s32 gridX, s32 gridY) {
     f32 worldY;
 
     screenToCentered(&worldX, &worldY, gridX, gridY);
-    f32 z = lbl_805634A8;
+    f32 z = zeroScalar;
     fn_802336AC(*(s32 *)((u8 *)obj + 4), -1, 9, lbl_8055B8A4, worldX, worldY, z,
                 *(s32 *)((u8 *)obj + 8));
 }
@@ -5995,7 +5995,7 @@ extern "C" void fn_80222788(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
     f32 outY;
 
     if (*(s32 *)((u8 *)arg0 + 4) != 0) {
-        f32 scale = lbl_805634A8;
+        f32 scale = zeroScalar;
         screenToCentered(&outX, &outY, arg1, arg2);
         drawPicture(*(s32 *)((u8 *)arg0 + 4), arg4, outX, outY, scale);
     }
@@ -6060,7 +6060,7 @@ extern "C" void fn_80222A3C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
 
     /* If object has a valid image/resource, compute screen coords and draw frame arg4 (when not -1). */
     if (gxGetImageFrameCount(*(s32 *)((u8 *)arg0 + 4)) != 0) {
-        value = lbl_805634A8;
+        value = zeroScalar;
         spC = value;
         sp8 = value;
         screenToCentered(&spC, &sp8, arg1, arg2);
@@ -6204,7 +6204,7 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
     temp_f31 = temp_f0 * temp_f1;
     if (temp_r31 <= 0) return;
 
-    temp_f28 = lbl_805634A8;
+    temp_f28 = zeroScalar;
     var_r21 = 0;
     goto loop3_test;
 loop3_body:
@@ -6230,7 +6230,7 @@ loop3_test:
     var_r22 = &stack.sp14;
     var_r23 = &stack.sp2C;
 
-    var_f28_2 = lbl_805634A8;
+    var_f28_2 = zeroScalar;
     var_r30 = 0;
     var_r21 = 0;
     goto outer_test;
@@ -6309,7 +6309,7 @@ inner_body:
     callScale = *(f32 *)((u8 *)temp_r25 + 0x250);
     callHeight = *(s32 *)((u8 *)temp_r25 + 0x24C);
     drawTextLine(stack.sp8, callWidth, callHeight, 9,
-        lbl_805634A8, callScale, oneScalar, lbl_805634A8, oneScalar);
+        zeroScalar, callScale, oneScalar, zeroScalar, oneScalar);
     popUIContext();
     var_f28_2 += getTextWidth(*(s32 *)((u8 *)temp_r25 + 0x248),
         (s32)stack.sp8, oneScalar);
@@ -6356,7 +6356,7 @@ extern "C" void *fn_802230A4(u8 *obj, s32 arg1, s32 arg2, u8 *input, s32 arg4) {
     scale = lbl_8056352C;
     offset = 0;
     *(s32 *)(obj + 0x3FC) = texture;
-    defaultValue = lbl_805634A8;
+    defaultValue = zeroScalar;
     zero = 0;
     *(f32 *)(obj + 0x400) = scale;
     one = 1;
@@ -6390,7 +6390,7 @@ next:
     offset += 4;
     if (i < 0x21) goto loop;
 
-    resetValue = lbl_805634A8;
+    resetValue = zeroScalar;
     lastValue = lbl_80563530;
     *(f32 *)(obj + 0x414) = resetValue;
     *(f32 *)(obj + 0x410) = resetValue;
@@ -6476,8 +6476,8 @@ extern "C" void fn_80223280(void *arg0, s32 arg1)
     }
     else
     {
-      drawTextLine((char *) (*((s32 **) (item + 0x244))), *((s32 *) (((u8 *) arg0) + 0x3FC)), 0xFF000000, 0xC, temp_f27 + temp_f30, temp_f31 - temp_f27, *((f32 *) (((u8 *) arg0) + 0x404)), lbl_805634A8, oneScalar);
-      drawTextLine((char *) (*((s32 **) (item + 0x244))), *((s32 *) (((u8 *) arg0) + 0x3FC)), fn_802236C8(arg0, var_r28), 0xC, temp_f30, temp_f31, *((f32 *) (((u8 *) arg0) + 0x404)), lbl_805634A8, oneScalar);
+      drawTextLine((char *) (*((s32 **) (item + 0x244))), *((s32 *) (((u8 *) arg0) + 0x3FC)), 0xFF000000, 0xC, temp_f27 + temp_f30, temp_f31 - temp_f27, *((f32 *) (((u8 *) arg0) + 0x404)), zeroScalar, oneScalar);
+      drawTextLine((char *) (*((s32 **) (item + 0x244))), *((s32 *) (((u8 *) arg0) + 0x3FC)), fn_802236C8(arg0, var_r28), 0xC, temp_f30, temp_f31, *((f32 *) (((u8 *) arg0) + 0x404)), zeroScalar, oneScalar);
       temp_f30 += (*((f32 *) (((u8 *) arg0) + 0x400))) + ((*((f32 *) (item + 0x2F4))) * temp_f28);
       if ((var_r28 + 1) < (*((s32 *) (((u8 *) arg0) + 0x2C8))))
       {
@@ -6506,13 +6506,13 @@ extern "C" void fn_80223280(void *arg0, s32 arg1)
   temp_f6 = (*((f32 *) (((u8 *) arg0) + 0x404))) * ((f32) ((*((f64 *) (&scratch[2]))) - lbl_805634B8));
   temp_f28_2 = (*((f32 *) (((u8 *) arg0) + 0x400))) + (*((f32 *) (temp_r30_2 + 0x2F4)));
   temp_f27_2 = lbl_805634EC + temp_f6;
-  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96646464, temp_f30_2, temp_f31 - lbl_805634EC, temp_f30_2 + temp_f28_2, (temp_f31 - temp_f27_2) - lbl_80563534, lbl_805634A8);
-  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96282828, temp_f30_2, temp_f31 - lbl_805634EC, lbl_805634EC + temp_f30_2, (temp_f31 - temp_f27_2) - lbl_80563534, lbl_805634A8);
-  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96282828, temp_f30_2, temp_f31 - lbl_805634EC, temp_f30_2 + temp_f28_2, temp_f31 - lbl_80563534, lbl_805634A8);
-  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96AAAAAA, temp_f30_2, (temp_f31 - temp_f27_2) - lbl_805634EC, temp_f30_2 + temp_f28_2, (temp_f31 - temp_f27_2) - lbl_80563534, lbl_805634A8);
-  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96AAAAAA, (temp_f30_2 + temp_f28_2) - lbl_805634EC, temp_f31 - lbl_805634EC, temp_f30_2 + temp_f28_2, (temp_f31 - temp_f27_2) - lbl_80563534, lbl_805634A8);
-  drawTextLine((char *) (*((s32 *) (((u8 *) arg0) + ((var_r28 * 4) + 0x244)))), *((s32 *) (((u8 *) arg0) + 0x3FC)), 0xFF000000, 0xC, lbl_80563534 + temp_f29, temp_f31 - lbl_80563534, *((f32 *) (((u8 *) arg0) + 0x404)), lbl_805634A8, oneScalar);
-  drawTextLine((char *) (*((s32 *) (temp_r30_2 + 0x244))), *((s32 *) (((u8 *) arg0) + 0x3FC)), fn_802236C8(arg0, var_r28), 0xC, lbl_805634EC + temp_f29, temp_f31 - lbl_805634EC, *((f32 *) (((u8 *) arg0) + 0x404)), lbl_805634A8, oneScalar);
+  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96646464, temp_f30_2, temp_f31 - lbl_805634EC, temp_f30_2 + temp_f28_2, (temp_f31 - temp_f27_2) - lbl_80563534, zeroScalar);
+  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96282828, temp_f30_2, temp_f31 - lbl_805634EC, lbl_805634EC + temp_f30_2, (temp_f31 - temp_f27_2) - lbl_80563534, zeroScalar);
+  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96282828, temp_f30_2, temp_f31 - lbl_805634EC, temp_f30_2 + temp_f28_2, temp_f31 - lbl_80563534, zeroScalar);
+  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96AAAAAA, temp_f30_2, (temp_f31 - temp_f27_2) - lbl_805634EC, temp_f30_2 + temp_f28_2, (temp_f31 - temp_f27_2) - lbl_80563534, zeroScalar);
+  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96AAAAAA, (temp_f30_2 + temp_f28_2) - lbl_805634EC, temp_f31 - lbl_805634EC, temp_f30_2 + temp_f28_2, (temp_f31 - temp_f27_2) - lbl_80563534, zeroScalar);
+  drawTextLine((char *) (*((s32 *) (((u8 *) arg0) + ((var_r28 * 4) + 0x244)))), *((s32 *) (((u8 *) arg0) + 0x3FC)), 0xFF000000, 0xC, lbl_80563534 + temp_f29, temp_f31 - lbl_80563534, *((f32 *) (((u8 *) arg0) + 0x404)), zeroScalar, oneScalar);
+  drawTextLine((char *) (*((s32 *) (temp_r30_2 + 0x244))), *((s32 *) (((u8 *) arg0) + 0x3FC)), fn_802236C8(arg0, var_r28), 0xC, lbl_805634EC + temp_f29, temp_f31 - lbl_805634EC, *((f32 *) (((u8 *) arg0) + 0x404)), zeroScalar, oneScalar);
 }
 #pragma pop
 extern "C" void fn_802235B4(void *arg0) {
@@ -6693,7 +6693,7 @@ struct MenuSoundList {
 };
 
 // Unmutes the sound of the row the cursor is on and mutes every other row's.
-// lbl_805634A8 is 0.0 and lbl_805634E8 is 0.3: mode 2 switches the sounds at
+// zeroScalar is 0.0 and lbl_805634E8 is 0.3: mode 2 switches the sounds at
 // once, any other mode fades them over 0.3 (see fn_80219358 / fn_802193C8).
 #pragma push
 #pragma processor 750
@@ -6703,12 +6703,12 @@ extern "C" void fn_802238D0(MenuSoundList *list, s32 mode) {
     s32 row = 0;
     while (row < fn_802237E8(list)) {
         if (row == *list->selected) {
-            if (mode == 2) level = lbl_805634A8;
+            if (mode == 2) level = zeroScalar;
             else level = lbl_805634E8;
             soundMgr = list->soundMgr;
             fn_80218968(soundMgr, fn_802237F0((s32)list, row), level);
         } else {
-            if (mode == 2) level = lbl_805634A8;
+            if (mode == 2) level = zeroScalar;
             else level = lbl_805634E8;
             soundMgr = list->soundMgr;
             fn_8021889C(soundMgr, fn_802237F0((s32)list, row), level);
@@ -6833,7 +6833,7 @@ extern "C" void fn_80223C20(void *widget) {
 #pragma processor pop
 /* Refresh this widget's match flag: store 0.0f at +0x25C when the cached id at +0x24C equals the watched object's id at +0xC, otherwise 1.0f, then notify watchers through fn_802192AC. */
 extern "C" void fn_80223CC4(void *widget) {
-#define FLOAT_ZERO lbl_805634A8
+#define FLOAT_ZERO zeroScalar
 #define FLOAT_ONE  oneScalar
     void *watchedObj = *(void **)((u8 *)widget + 0x264);
     s32 cachedId = *(s32 *)((u8 *)widget + 0x24C);
@@ -6862,7 +6862,7 @@ extern "C" void *MovieWidget_construct(void *widget, void *descriptor, s32 movie
 #define Screen_width    sScreenWidth
 #define Screen_height   sScreenHeight
 #define STRETCH_4_TO_3  lbl_80563538 /* 4/3: what a 4:3 display squashes by */
-#define FLOAT_ZERO      lbl_805634A8
+#define FLOAT_ZERO      zeroScalar
     f32 scaledLeft;
     f32 scaledTop;
     f32 rawHeight;
@@ -7070,11 +7070,11 @@ extern "C" void *fn_802242A4(void *self, s32 deleteFlag) {
 
 /* Draw this UI image's owned resource (the handle at +0x254), if present,
  * using the cached position/size floats at +0x244..+0x250 and z=0
- * (lbl_805634A8) through the image draw wrapper gxDrawPicture. */
+ * (zeroScalar) through the image draw wrapper gxDrawPicture. */
 extern "C" void fn_80224328(void *self) {
     s32 resource = *(s32 *)((u8 *)self + 0x254);
     if (resource)
-        gxDrawPicture(resource, 0, *(f32 *)((u8 *)self + 0x244), *(f32 *)((u8 *)self + 0x248), lbl_805634A8, *(f32 *)((u8 *)self + 0x24C), *(f32 *)((u8 *)self + 0x250));
+        gxDrawPicture(resource, 0, *(f32 *)((u8 *)self + 0x244), *(f32 *)((u8 *)self + 0x248), zeroScalar, *(f32 *)((u8 *)self + 0x24C), *(f32 *)((u8 *)self + 0x250));
 }
 
 #pragma scheduling invalid_target
@@ -7102,7 +7102,7 @@ extern "C" void *fn_8022435C(void *arg0, s32 arg1, void *arg2,
     *(u32 *)(self + 0x248) = top;
     f32 color;
     if (top == 0) {
-        color = lbl_805634A8;
+        color = zeroScalar;
     } else {
         color = lbl_805634B0;
     }
@@ -7121,7 +7121,7 @@ extern "C" void *fn_8022435C(void *arg0, s32 arg1, void *arg2,
 
     *(void **)(self + 0x284) = fn_8022EE9C();
     *(void **)(self + 0x288) = fn_8022EE9C();
-    *(f32 *)(self + 0x24c) = lbl_805634A8;
+    *(f32 *)(self + 0x24c) = zeroScalar;
 
     if (link != 0) {
         zero = *link;
@@ -7184,7 +7184,7 @@ typedef struct IntensityFade {
 } IntensityFade;
 
 extern f32 lbl_8056353C, lbl_80563540;
-#define FADE_OFF     lbl_805634A8  /* 0.0f: where mode 0 rests */
+#define FADE_OFF     zeroScalar  /* 0.0f: where mode 0 rests */
 #define FADE_IDLE    lbl_805634B0  /* 0.1f: where mode 1 rests */
 #define FADE_HALF    floatHalf  /* 0.5f: mode 0 wave centre and swing */
 #define FADE_DONE_0  lbl_80563518  /* 0.005f: mode 0 is done fading out below this */
@@ -7276,7 +7276,7 @@ extern "C" void renderIntensityFade(void *arg0) {
     else if (self[0x260] != 0)
         *(f32 *)(*(u8 **)(self + 0x284) + 0x30) = *(f32 *)(self + 0x268);
     else
-        *(f32 *)(*(u8 **)(self + 0x284) + 0x30) = (*(s32 *)(self + 0x248) == 1) ? oneScalar : lbl_805634A8;
+        *(f32 *)(*(u8 **)(self + 0x284) + 0x30) = (*(s32 *)(self + 0x248) == 1) ? oneScalar : zeroScalar;
     UIContext_combine(*(void **)(self + 0x288), getCurrentUIContext(), (s32)*(u32 *)(self + 0x284));
     pushUIContext(*(void **)(self + 0x288));
     s32 delta;
@@ -7289,7 +7289,7 @@ extern "C" void renderIntensityFade(void *arg0) {
     f32 gotFloat = (f32)got;
     f32 remFloat = (f32)rem;
     gxDrawPicture(*(s32 *)(self + 0x280), delta, *(f32 *)(self + 0x270),
-        *(f32 *)(self + 0x274), lbl_805634A8, gotFloat, remFloat);
+        *(f32 *)(self + 0x274), zeroScalar, gotFloat, remFloat);
     popUIContext();
 }
 #pragma scheduling on
@@ -7540,15 +7540,15 @@ extern "C" void fn_80224E74(void *this_) {
         f32 y = (f32)H * half - ((f32)f31 + (f32)row * (TB(0x254, f32) * (f32)fn_80232B70(TB(0x248, s32))));
         row++;
         if (TB(0x258, u8) == 0 && y < (f32)H * half - (hf + (f32)TB(8, s32))) {
-            drawTextLine((char *)this_ + 0x259, TB(0x248, s32), TB(0x24C, s32), 10, x + hh, y, TB(0x254, f32) - lbl_805634B0, lbl_805634A8, oneScalar);
+            drawTextLine((char *)this_ + 0x259, TB(0x248, s32), TB(0x24C, s32), 10, x + hh, y, TB(0x254, f32) - lbl_805634B0, zeroScalar, oneScalar);
             break;
         }
         u32 flags = TB(0x250, u32);
         if (flags & 4) x += hh * half;
         if (flags & 2) {
-            fn_80232C50(buf2, TB(0x248, s32), TB(0x24C, s32), 9, x, y, TB(0x254, f32), hh, lbl_805634A8, oneScalar);
+            fn_80232C50(buf2, TB(0x248, s32), TB(0x24C, s32), 9, x, y, TB(0x254, f32), hh, zeroScalar, oneScalar);
         } else {
-            drawTextLine(buf2, TB(0x248, s32), TB(0x24C, s32), 0, x, y, TB(0x254, f32), lbl_805634A8, oneScalar);
+            drawTextLine(buf2, TB(0x248, s32), TB(0x24C, s32), 0, x, y, TB(0x254, f32), zeroScalar, oneScalar);
         }
     }
     if (TB(0x299, u8) != 0) popUIContext();
@@ -7857,7 +7857,7 @@ extern "C" void updateScrollListTween(void *);
 #pragma processor 750
 #pragma use_lmw_stmw off
 extern "C" void fn_80225B6C(void *arg0){u8*o=(u8*)arg0;f32 sp68[9];f32 sp44v,sp48v,sp4Cv,sp50v;s32 sp54v;f32 sp58v,sp5Cv,sp60v,sp64v;u8 sp14v[9],sp8v[9];f32 sp20v;s32 sp24v,sp28v,sp2Cv,sp30v,sp34v,sp38v,sp3Cv,sp40v;f32*tab=(f32*)&lbl_802F9EE0;updateScrollListTween(arg0);if(*(u8*)(o+0x1B)==0){
-  f32 *temp;temp = (f32*)(o+0x26C); if((f32)FN8021C18C_ABS((double)*temp)<=*(f32*)&lbl_80558DC4||getActiveTimeSeconds()<*(f32*)(o+0x270))*(f32*)(o+0x270)=getActiveTimeSeconds();f32 v=oneScalar;f32 t=*(f32*)(o+0x26C)+lbl_80563534*(getActiveTimeSeconds()-*(f32*)(o+0x270));v=(v<t)?v:t;v=(v>lbl_8056354C)?v:lbl_8056354C;*(f32*)(o+0x26C)=v;*(f32*)(o+0x270)=getActiveTimeSeconds();}else{if((f32)FN8021C18C_ABS((double)(*(f32*)(o+0x26C)-oneScalar))<=*(f32*)&lbl_80558DC4||getActiveTimeSeconds()<*(f32*)(o+0x270))*(f32*)(o+0x270)=getActiveTimeSeconds();f32 v=lbl_80563550;f32 t=*(f32*)(o+0x26C)-lbl_80563534*(getActiveTimeSeconds()-*(f32*)(o+0x270));v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;*(f32*)(o+0x26C)=v;*(f32*)(o+0x270)=getActiveTimeSeconds();}f32 f11=*(f32*)(o+0x258);f32 f3=*(f32*)(o+0x25C);f32 f4=lbl_80563534*f3;f32 f2=lbl_80563514*f3;f32 f03=lbl_805634EC*f3;sp44v=tab[5];sp48v=tab[6];sp4Cv=tab[7];sp50v=tab[8];sp54v=*(s32*)&tab[9];sp58v=tab[10];sp5Cv=tab[11];sp60v=tab[12];sp64v=tab[13];sp68[0]=f11+f4;sp68[1]=f11+f2;sp68[2]=f11+f03;sp68[3]=f11+f3;sp68[4]=f11;sp68[5]=f11-f3;sp68[6]=f11-f03;sp68[7]=f11-f2;sp68[8]=f11-f4;{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_80563514)/v;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp44v=lbl_805634A8+v*lbl_80563504;}{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_805634EC)/v;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp48v=lbl_805634A8+v*lbl_80563504;}{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-v)*floatHalf;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp4Cv=lbl_805634A8+v*lbl_80563554;}{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_805634A8)/lbl_80563514;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp50v=lbl_805634A8+v*lbl_80563558;}sp54v=*(s32*)&tab[9];{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_805634A8)/lbl_80563514;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp58v=lbl_805634A8+v*lbl_80563558;}{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-v)*floatHalf;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp5Cv=lbl_805634A8+v*lbl_80563554;}{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_805634EC)/v;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp60v=lbl_805634A8+v*lbl_80563504;}{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_80563514)/v;v=(v<t)?v:t;v=(v>lbl_805634A8)?v:lbl_805634A8;sp64v=lbl_805634A8+v*lbl_80563504;}u8*srcTable=(u8*)&lbl_802F9EE0+0x38;u8*srcTable2=(u8*)&lbl_802F9EE0+0x44;for(s32 i=0;i<9;i++){sp14v[i]=srcTable[i];sp8v[i]=srcTable2[i];}sp20v=*(f32*)((u8*)&lbl_802F9EE0+0x50);sp24v=*(s32*)((u8*)&lbl_802F9EE0+0x54);sp28v=*(s32*)((u8*)&lbl_802F9EE0+0x58);sp2Cv=*(s32*)((u8*)&lbl_802F9EE0+0x5C);sp30v=*(s32*)((u8*)&lbl_802F9EE0+0x60);sp34v=*(s32*)((u8*)&lbl_802F9EE0+0x64);sp38v=*(s32*)((u8*)&lbl_802F9EE0+0x68);sp3Cv=*(s32*)((u8*)&lbl_802F9EE0+0x6C);sp40v=*(s32*)((u8*)&lbl_802F9EE0+0x70);s32 swapped=0;if(*(s32**)(o+0x27C)!=0&&*(s32*)(o+0x280)!=**(s32**)(o+0x27C))swapped=1;u8*useC=swapped?sp8v:sp14v;f32*useB=swapped?&sp20v:&sp44v;s32 r14=0,r20=0;for(;r14<*(s32*)((u8*)*(void**)(o+0x244)+8);r14++,r20+=0xC){f32 v=*(f32*)((u8*)*(void**)(o+0x278)+r20);if((f32)FN8021C18C_ABS((double)(v-*(f32*)(o+0x258)))<=floatHalf+lbl_80563514* *(f32*)(o+0x25C)){s32 i=0,r6=0,r5=0;f32 f2=lbl_805634A8,f4=lbl_805634A8;for(;i<9;i++){if(v<=sp68[i]&&v>sp68[i+1]){r6=useC[i];f4=useB[i];f2=useB[i+1];r5=useC[i+1];break;}}f32 ratio=(f32)FN8021C18C_ABS((double)(v-sp68[i]))/(f32)FN8021C18C_ABS((double)(sp68[i+1]-sp68[i]));f32 f26=f4+ratio*(f2-f4);ratio=(ratio<oneScalar)?oneScalar:ratio;ratio=(ratio>lbl_805634A8)?ratio:lbl_805634A8;s32 t21=(s32)((f32)r6+ratio*((f32)r5-(f32)r6));s32 t5=0xFF-(u8)t21;s32 packed=((t5<<8)&0xFF00)|((t5<<16)&0xFF0000)|(t5&0xFF)|(((s32)(lbl_80563508*f26))<<24);fn_8022DC68((void*)r14,t5);fn_80233600((u8*)*(void**)(o+0x248),0,packed,0xC,lbl_80563508+*(f32*)(o+0x254),v-lbl_80563508,lbl_805634A8);fn_8022DC68(*(void**)(o+0x244),r14);s32 packed2=((t21<<8)&0xFF00)|((t21<<16)&0xFF0000)|(t21&0xFF)|(((s32)(lbl_80563508*f26))<<24);fn_80233600((u8*)*(void**)(o+0x248),0,packed2,0xC,*(f32*)(o+0x254),v,lbl_805634A8);}}}
+  f32 *temp;temp = (f32*)(o+0x26C); if((f32)FN8021C18C_ABS((double)*temp)<=*(f32*)&lbl_80558DC4||getActiveTimeSeconds()<*(f32*)(o+0x270))*(f32*)(o+0x270)=getActiveTimeSeconds();f32 v=oneScalar;f32 t=*(f32*)(o+0x26C)+lbl_80563534*(getActiveTimeSeconds()-*(f32*)(o+0x270));v=(v<t)?v:t;v=(v>lbl_8056354C)?v:lbl_8056354C;*(f32*)(o+0x26C)=v;*(f32*)(o+0x270)=getActiveTimeSeconds();}else{if((f32)FN8021C18C_ABS((double)(*(f32*)(o+0x26C)-oneScalar))<=*(f32*)&lbl_80558DC4||getActiveTimeSeconds()<*(f32*)(o+0x270))*(f32*)(o+0x270)=getActiveTimeSeconds();f32 v=lbl_80563550;f32 t=*(f32*)(o+0x26C)-lbl_80563534*(getActiveTimeSeconds()-*(f32*)(o+0x270));v=(v<t)?v:t;v=(v>zeroScalar)?v:zeroScalar;*(f32*)(o+0x26C)=v;*(f32*)(o+0x270)=getActiveTimeSeconds();}f32 f11=*(f32*)(o+0x258);f32 f3=*(f32*)(o+0x25C);f32 f4=lbl_80563534*f3;f32 f2=lbl_80563514*f3;f32 f03=lbl_805634EC*f3;sp44v=tab[5];sp48v=tab[6];sp4Cv=tab[7];sp50v=tab[8];sp54v=*(s32*)&tab[9];sp58v=tab[10];sp5Cv=tab[11];sp60v=tab[12];sp64v=tab[13];sp68[0]=f11+f4;sp68[1]=f11+f2;sp68[2]=f11+f03;sp68[3]=f11+f3;sp68[4]=f11;sp68[5]=f11-f3;sp68[6]=f11-f03;sp68[7]=f11-f2;sp68[8]=f11-f4;{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_80563514)/v;v=(v<t)?v:t;v=(v>zeroScalar)?v:zeroScalar;sp44v=zeroScalar+v*lbl_80563504;}{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_805634EC)/v;v=(v<t)?v:t;v=(v>zeroScalar)?v:zeroScalar;sp48v=zeroScalar+v*lbl_80563504;}{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-v)*floatHalf;v=(v<t)?v:t;v=(v>zeroScalar)?v:zeroScalar;sp4Cv=zeroScalar+v*lbl_80563554;}{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-zeroScalar)/lbl_80563514;v=(v<t)?v:t;v=(v>zeroScalar)?v:zeroScalar;sp50v=zeroScalar+v*lbl_80563558;}sp54v=*(s32*)&tab[9];{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-zeroScalar)/lbl_80563514;v=(v<t)?v:t;v=(v>zeroScalar)?v:zeroScalar;sp58v=zeroScalar+v*lbl_80563558;}{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-v)*floatHalf;v=(v<t)?v:t;v=(v>zeroScalar)?v:zeroScalar;sp5Cv=zeroScalar+v*lbl_80563554;}{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_805634EC)/v;v=(v<t)?v:t;v=(v>zeroScalar)?v:zeroScalar;sp60v=zeroScalar+v*lbl_80563504;}{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_80563514)/v;v=(v<t)?v:t;v=(v>zeroScalar)?v:zeroScalar;sp64v=zeroScalar+v*lbl_80563504;}u8*srcTable=(u8*)&lbl_802F9EE0+0x38;u8*srcTable2=(u8*)&lbl_802F9EE0+0x44;for(s32 i=0;i<9;i++){sp14v[i]=srcTable[i];sp8v[i]=srcTable2[i];}sp20v=*(f32*)((u8*)&lbl_802F9EE0+0x50);sp24v=*(s32*)((u8*)&lbl_802F9EE0+0x54);sp28v=*(s32*)((u8*)&lbl_802F9EE0+0x58);sp2Cv=*(s32*)((u8*)&lbl_802F9EE0+0x5C);sp30v=*(s32*)((u8*)&lbl_802F9EE0+0x60);sp34v=*(s32*)((u8*)&lbl_802F9EE0+0x64);sp38v=*(s32*)((u8*)&lbl_802F9EE0+0x68);sp3Cv=*(s32*)((u8*)&lbl_802F9EE0+0x6C);sp40v=*(s32*)((u8*)&lbl_802F9EE0+0x70);s32 swapped=0;if(*(s32**)(o+0x27C)!=0&&*(s32*)(o+0x280)!=**(s32**)(o+0x27C))swapped=1;u8*useC=swapped?sp8v:sp14v;f32*useB=swapped?&sp20v:&sp44v;s32 r14=0,r20=0;for(;r14<*(s32*)((u8*)*(void**)(o+0x244)+8);r14++,r20+=0xC){f32 v=*(f32*)((u8*)*(void**)(o+0x278)+r20);if((f32)FN8021C18C_ABS((double)(v-*(f32*)(o+0x258)))<=floatHalf+lbl_80563514* *(f32*)(o+0x25C)){s32 i=0,r6=0,r5=0;f32 f2=zeroScalar,f4=zeroScalar;for(;i<9;i++){if(v<=sp68[i]&&v>sp68[i+1]){r6=useC[i];f4=useB[i];f2=useB[i+1];r5=useC[i+1];break;}}f32 ratio=(f32)FN8021C18C_ABS((double)(v-sp68[i]))/(f32)FN8021C18C_ABS((double)(sp68[i+1]-sp68[i]));f32 f26=f4+ratio*(f2-f4);ratio=(ratio<oneScalar)?oneScalar:ratio;ratio=(ratio>zeroScalar)?ratio:zeroScalar;s32 t21=(s32)((f32)r6+ratio*((f32)r5-(f32)r6));s32 t5=0xFF-(u8)t21;s32 packed=((t5<<8)&0xFF00)|((t5<<16)&0xFF0000)|(t5&0xFF)|(((s32)(lbl_80563508*f26))<<24);fn_8022DC68((void*)r14,t5);fn_80233600((u8*)*(void**)(o+0x248),0,packed,0xC,lbl_80563508+*(f32*)(o+0x254),v-lbl_80563508,zeroScalar);fn_8022DC68(*(void**)(o+0x244),r14);s32 packed2=((t21<<8)&0xFF00)|((t21<<16)&0xFF0000)|(t21&0xFF)|(((s32)(lbl_80563508*f26))<<24);fn_80233600((u8*)*(void**)(o+0x248),0,packed2,0xC,*(f32*)(o+0x254),v,zeroScalar);}}}
 #pragma pop
 extern "C" s32 fn_80217C4C(s32);
 extern "C" s32 selectPreviousMenuEntry(s32);
@@ -8138,7 +8138,7 @@ extern "C" void fn_80226B6C(void *arg0) {
     f32 delta2;
 
     one = oneScalar;
-    zero = lbl_805634A8;
+    zero = zeroScalar;
     matrix[0] = one;
     scale = now / lbl_805634E4;
     matrix[1] = zero;
@@ -8188,7 +8188,7 @@ extern "C" void fn_80226B6C(void *arg0) {
         f32 a = *(f32 *)(p + 0x258);
         f32 b = *(f32 *)(p + 0x254);
         gxDrawPicture(*(s32 *)(p + 0x244), 0, -a * floatHalf,
-                    b * floatHalf, lbl_805634A8, a, b);
+                    b * floatHalf, zeroScalar, a, b);
         popUIContext();
     }
 }
@@ -8283,7 +8283,7 @@ extern "C" void fn_80226F94(void *arg0) {
     screenToCentered(&widget->x, &widget->y, widget->width, widget->height);
     if (widget->drawable != 0 && widget->index >= 0 && widget->index < 0xF) {
         drawPictureScaled((s32)widget->drawable, widget->index, -1,
-                    widget->x, widget->y, lbl_805634A8, widget->scaleW, widget->scaleZ);
+                    widget->x, widget->y, zeroScalar, widget->scaleW, widget->scaleZ);
     }
     if (widget->useMatrix != 0) {
         popUIContext();
@@ -8473,9 +8473,9 @@ extern "C" void fn_802272D4(void *arg0) {
 extern "C" void fn_80227880(s32 unused, f32 x, f32 y, f32 width, f32 height) {
     /* Draw a filled rectangle (x,y)-(x+width,y-height) with two passes: light overlay then dark overlay. */
     ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(
-        0x40FFFFFF, x, y, x + width, y - height, lbl_805634A8);
+        0x40FFFFFF, x, y, x + width, y - height, zeroScalar);
     ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(
-        0x99000000, x, y, x + width, y - height, lbl_805634A8);
+        0x99000000, x, y, x + width, y - height, zeroScalar);
 }
 #pragma pop
 extern "C" void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
@@ -8488,14 +8488,14 @@ extern "C" void drawBoxBorder(s32 imageSet, f32 x, f32 y, f32 width, f32 height)
      * the four corner frames. */
     if (imageSet) {
         {
-            f32 pos = lbl_805634A8;
+            f32 pos = zeroScalar;
             s32 frame = 8;
             while (pos < width) {
                 f32 frameWidth = getPictureWidth(imageSet, frame);
                 if (frameWidth - 1.0f < width - pos) {
-                    drawPicture(imageSet, frame, x + pos, y, lbl_805634A8);
+                    drawPicture(imageSet, frame, x + pos, y, zeroScalar);
                 } else {
-                    drawPictureScaled(imageSet, frame, -1, x + pos, y, lbl_805634A8, width - pos, getPictureHeight(imageSet, frame));
+                    drawPictureScaled(imageSet, frame, -1, x + pos, y, zeroScalar, width - pos, getPictureHeight(imageSet, frame));
                 }
                 pos += frameWidth - 1.0f;
                 if (++frame >= 10)
@@ -8503,16 +8503,16 @@ extern "C" void drawBoxBorder(s32 imageSet, f32 x, f32 y, f32 width, f32 height)
             }
         }
         {
-            f32 pos = lbl_805634A8;
+            f32 pos = zeroScalar;
             s32 frame = 10;
             f32 frameHeight = getPictureHeight(imageSet, 10);
             f32 yPos = frameHeight + (y - height);
             while (pos < width) {
                 f32 frameWidth = getPictureWidth(imageSet, frame);
                 if (frameWidth - 1.0f < width - pos) {
-                    drawPicture(imageSet, frame, x + pos, yPos, lbl_805634A8);
+                    drawPicture(imageSet, frame, x + pos, yPos, zeroScalar);
                 } else {
-                    drawPictureScaled(imageSet, frame, -1, x + pos, yPos, lbl_805634A8, width - pos, frameHeight);
+                    drawPictureScaled(imageSet, frame, -1, x + pos, yPos, zeroScalar, width - pos, frameHeight);
                 }
                 pos += frameWidth - 1.0f;
                 if (++frame >= 12)
@@ -8520,14 +8520,14 @@ extern "C" void drawBoxBorder(s32 imageSet, f32 x, f32 y, f32 width, f32 height)
             }
         }
         {
-            f32 pos = lbl_805634A8;
+            f32 pos = zeroScalar;
             s32 frame = 4;
             while (pos < height) {
                 f32 frameHeight = getPictureHeight(imageSet, frame);
                 if (frameHeight - 1.0f < height - pos) {
-                    drawPicture(imageSet, frame, x, y - pos, lbl_805634A8);
+                    drawPicture(imageSet, frame, x, y - pos, zeroScalar);
                 } else {
-                    drawPictureScaled(imageSet, frame, -1, x, y - pos, lbl_805634A8, getPictureWidth(imageSet, frame), height - pos);
+                    drawPictureScaled(imageSet, frame, -1, x, y - pos, zeroScalar, getPictureWidth(imageSet, frame), height - pos);
                 }
                 pos += frameHeight - 1.0f;
                 if (++frame >= 6)
@@ -8535,26 +8535,26 @@ extern "C" void drawBoxBorder(s32 imageSet, f32 x, f32 y, f32 width, f32 height)
             }
         }
         {
-            f32 pos = lbl_805634A8;
+            f32 pos = zeroScalar;
             s32 frame = 4;
             f32 xPos = (x + width) - getPictureWidth(imageSet, 4);
             while (pos < height) {
                 f32 frameHeight = getPictureHeight(imageSet, frame);
                 if (frameHeight - 1.0f < height - pos) {
-                    drawPicture(imageSet, frame, xPos, y - pos, lbl_805634A8);
+                    drawPicture(imageSet, frame, xPos, y - pos, zeroScalar);
                 } else {
-                    drawPictureScaled(imageSet, frame, -1, xPos, y - pos, lbl_805634A8, getPictureWidth(imageSet, frame), height - pos);
+                    drawPictureScaled(imageSet, frame, -1, xPos, y - pos, zeroScalar, getPictureWidth(imageSet, frame), height - pos);
                 }
                 pos += frameHeight - 1.0f;
                 if (++frame >= 8)
                     frame = 6;
             }
         }
-        drawPicture(imageSet, 0, x - lbl_805634EC, lbl_805634EC + y, lbl_805634A8);
-        drawPicture(imageSet, 1, (lbl_805634EC + (x + width)) - getPictureWidth(imageSet, 1), lbl_805634EC + y, lbl_805634A8);
-        drawPicture(imageSet, 2, x - lbl_805634EC, ((y - height) - lbl_805634EC) + getPictureHeight(imageSet, 2), lbl_805634A8);
+        drawPicture(imageSet, 0, x - lbl_805634EC, lbl_805634EC + y, zeroScalar);
+        drawPicture(imageSet, 1, (lbl_805634EC + (x + width)) - getPictureWidth(imageSet, 1), lbl_805634EC + y, zeroScalar);
+        drawPicture(imageSet, 2, x - lbl_805634EC, ((y - height) - lbl_805634EC) + getPictureHeight(imageSet, 2), zeroScalar);
         y = ((y - height) - lbl_805634EC) + getPictureHeight(imageSet, 3);
-        drawPicture(imageSet, 3, (lbl_805634EC + (x + width)) - getPictureWidth(imageSet, 3), y, lbl_805634A8);
+        drawPicture(imageSet, 3, (lbl_805634EC + (x + width)) - getPictureWidth(imageSet, 3), y, zeroScalar);
     }
 }
 
@@ -8711,7 +8711,7 @@ f32 scale = floatHalf;
 s32 index;
 f32 radiusScale = radius * scale;
 f32 step = lbl_80563570 + initial;
-f32 charWidthDefault = lbl_805634A8;
+f32 charWidthDefault = zeroScalar;
 for (index = 0; index < count; index++) {
 s32 isLast = index == lastIndex;
 s32 glyph = fn_8022DD90(*(s32*)((u8*)arg0 + 0x248), index);
@@ -8720,17 +8720,17 @@ oneScalar);
 f32 charWidth = charWidthDefault > width ? charWidthDefault : width;
 f32 y = sp8;
 drawPicture(*(s32*)((u8*)arg0 + 0x254), 0, progress, y,
-lbl_805634A8);
+zeroScalar);
 progress += duration;
 drawPictureScaled(*(s32*)((u8*)arg0 + 0x254), 1, -1, progress, y,
-lbl_805634A8, charWidth, radius);
+zeroScalar, charWidth, radius);
 drawTextLine((char*)glyph, *(s32*)((u8*)arg0 + 0x250),
 isLast ? -1 : 0xFF707070, 0x14,
 progress + charWidth * scale, y - radiusScale,
-oneScalar, lbl_805634A8, oneScalar);
+oneScalar, zeroScalar, oneScalar);
 progress += charWidth;
 drawPicture(*(s32*)((u8*)arg0 + 0x254), 2, progress, y,
-lbl_805634A8);
+zeroScalar);
 progress += step;
 }
 }
@@ -8742,7 +8742,7 @@ f32 top = sp8 - radius;
 f32 topAdjusted = top - lbl_80563574;
 f32 offset3 = getPictureWidth(*(s32*)((u8*)arg0 + 0x254), 3);
 f32 offset4 = getPictureWidth(*(s32*)((u8*)arg0 + 0x254), 4);
-f32 padding = flag != 0 ? offset3 + offset4 : lbl_805634A8;
+f32 padding = flag != 0 ? offset3 + offset4 : zeroScalar;
 f32 remaining = virtualPos - padding;
 f32 width5 = getPictureHeight(*(s32*)((u8*)arg0 + 0x254), 5);
 s32 span = *(s32*)((u8*)arg0 + 0x10) - *(s32*)((u8*)arg0 + 8);
@@ -8750,21 +8750,21 @@ fn_80227880(span, endPos, sp8 - radius, virtualPos, (f32)span);
 f32 phase3Pos = endPos;
 if (flag != 0) {
 drawPicture(*(s32*)((u8*)arg0 + 0x254), 3, endPos, topAdjusted,
-lbl_805634A8);
+zeroScalar);
 phase3Pos = endPos + offset3;
 }
 drawPictureScaled(*(s32*)((u8*)arg0 + 0x254), 5, -1, phase3Pos, topAdjusted,
-lbl_805634A8, remaining, width5);
+zeroScalar, remaining, width5);
 f32 finalX = phase3Pos + floatHalf * remaining;
 s32 text = *(s32*)((u8*)arg0 + 0x24C);
 if (text == 0)
 text = fn_8022DD90(*(s32*)((u8*)arg0 + 0x248), lastIndex);
 drawTextLine((char*)text, *(s32*)((u8*)arg0 + 0x250), -1, 0x14, finalX,
 (lbl_805634E0 + topAdjusted) - floatHalf * width5,
-lbl_80563578, lbl_805634A8, oneScalar);
+lbl_80563578, zeroScalar, oneScalar);
 if (flag != 0)
 drawPicture(*(s32*)((u8*)arg0 + 0x254), 4, phase3Pos + remaining,
-topAdjusted, lbl_805634A8);
+topAdjusted, zeroScalar);
 drawBoxBorder(*(s32*)((u8*)arg0 + 0x258), endPos, negTop, virtualPos,
 (f32)span);
 }
@@ -8852,7 +8852,7 @@ extern "C" void fn_802285B8(void *arg0) {
     drawSolidRect(0x8FAFBFCF, *(s32 *)((u8 *)arg0 + 8), x, y,
                 x + (f32)((Vf78 *)arg0)->get(),
                 y - (f32)(*(s32 *)((u8 *)arg0 + 0x10) - *(s32 *)((u8 *)arg0 + 8)),
-                lbl_805634A8);
+                zeroScalar);
 }
 
 #pragma push
@@ -8874,7 +8874,7 @@ extern "C" void fn_802285B8(void *arg0) {
 
     modelView = (void *)operatorNew(0x40, lbl_8033DCE8);
     if (modelView != 0) {
-        f32 initialSpin = lbl_805634A8;
+        f32 initialSpin = zeroScalar;
         f32 identityZero, identityOne;
         *(void **)modelView = lbl_8033DCF8;
         *(s32 *)((u8 *)modelView + 4) = -1;
@@ -8891,7 +8891,7 @@ extern "C" void fn_802285B8(void *arg0) {
         }
 
         identityOne = oneScalar;
-        identityZero = lbl_805634A8;
+        identityZero = zeroScalar;
         *(f32 *)((u8 *)modelView + 8) = identityOne;
         *(f32 *)((u8 *)modelView + 0xC) = identityZero;
         *(f32 *)((u8 *)modelView + 0x10) = identityZero;
@@ -9054,27 +9054,27 @@ extern "C" void fn_80228AEC(s32 arg0, f32 farg0) {
     s32 got;
 
     var_f4 = oneScalar;
-    temp_f0 = ((f32)*(s32 *)(arg0 + 4) - lbl_805634A8) / lbl_8056357C;
+    temp_f0 = ((f32)*(s32 *)(arg0 + 4) - zeroScalar) / lbl_8056357C;
     var_f4 = var_f4 < temp_f0 ? temp_f0 : var_f4;
-    var_f4 = var_f4 > lbl_805634A8 ? lbl_805634A8 : var_f4;
+    var_f4 = var_f4 > zeroScalar ? zeroScalar : var_f4;
     var_r4 = sScreenWidth - 2;
-    temp_r0 = (s32)(lbl_805634A8 + (var_f4 * ((f32)sScreenWidth - lbl_805634A8)));
+    temp_r0 = (s32)(zeroScalar + (var_f4 * ((f32)sScreenWidth - zeroScalar)));
     var_r4 = temp_r0 < var_r4 ? temp_r0 : var_r4;
     *(s32 *)(arg0 + 0x270) = var_r4;
 
     var_f4_2 = oneScalar;
-    temp_f0_2 = ((f32)*(s32 *)(arg0 + 8) - lbl_805634A8) / lbl_80563580;
+    temp_f0_2 = ((f32)*(s32 *)(arg0 + 8) - zeroScalar) / lbl_80563580;
     var_f4_2 = var_f4_2 < temp_f0_2 ? temp_f0_2 : var_f4_2;
-    var_f4_2 = var_f4_2 > lbl_805634A8 ? lbl_805634A8 : var_f4_2;
+    var_f4_2 = var_f4_2 > zeroScalar ? zeroScalar : var_f4_2;
     var_r0 = sScreenHeight - 2;
-    temp_r4 = (s32)(lbl_805634A8 + (var_f4_2 * ((f32)sScreenHeight - lbl_805634A8)));
+    temp_r4 = (s32)(zeroScalar + (var_f4_2 * ((f32)sScreenHeight - zeroScalar)));
     var_r0 = temp_r4 < var_r0 ? temp_r4 : var_r0;
     *(s32 *)(arg0 + 0x274) = var_r0;
 
     temp_r30 = sScreenWidth;
     got = ((Vf78 *)arg0)->get();
     temp_f1 = ((f32)temp_r30 * (f32)got) / lbl_8056357C;
-    if (temp_f1 < lbl_805634A8) {
+    if (temp_f1 < zeroScalar) {
         var_f0 = temp_f1 - floatHalf;
     } else {
         var_f0 = floatHalf + temp_f1;
@@ -9086,7 +9086,7 @@ extern "C" void fn_80228AEC(s32 arg0, f32 farg0) {
     *(s32 *)(arg0 + 0x278) = var_r0_2;
 
     temp_f1_2 = ((f32)sScreenHeight * (f32)(*(s32 *)(arg0 + 0x10) - *(s32 *)(arg0 + 8))) / lbl_80563580;
-    if (temp_f1_2 < lbl_805634A8) {
+    if (temp_f1_2 < zeroScalar) {
         var_f0_2 = temp_f1_2 - floatHalf;
     } else {
         var_f0_2 = floatHalf + temp_f1_2;
@@ -9839,7 +9839,7 @@ extern "C" void fn_80229CD8(void *widget) {
 }
 
 extern "C" void fn_802C5280(void *, s32, s32, s32, s32, void *);
-extern "C" f32 lbl_805634A8;
+extern "C" f32 zeroScalar;
 extern "C" void fn_80229CF8(void *widget) {
     /* Show a UI widget: set its visible flag (+0x18), restart its animation
      * timer at zero (+0x248), and mark it dirty (+0x234) so it gets redrawn
@@ -10211,7 +10211,7 @@ extern "C" void fn_8022A210(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, 
     first = source[0]; second = source[1];
     axisValue = *(f32 *)((u8 *)obj + 0x38);
     *(u32 *)((u8 *)obj + 8) = first;
-    axisZero = lbl_805634A8;
+    axisZero = zeroScalar;
     *(u32 *)((u8 *)obj + 0xC) = second;
     second = source[2]; first = source[3];
     *(u32 *)((u8 *)obj + 0x10) = second; *(u32 *)((u8 *)obj + 0x14) = first;
