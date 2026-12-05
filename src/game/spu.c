@@ -557,35 +557,35 @@ void Spu_Shutdown(void) {
     extern char lbl_8055FFA5;   /* SPU layer running */
     extern int lbl_8055FF84;    /* mix buffer size */
     extern void *lbl_8055FFB0;  /* mix buffer */
-    int channelOffset;
+    int channelByteOffset;
     int idx;
-    int sampleIndex;
+    int sampleCount;
     OSCancelAlarm(lbl_804FC690);
     lbl_8055FFA5 = 0;
     fn_802E6B34();
     idx = 0;
-    channelOffset = 0;
+    channelByteOffset = 0;
     do {
-        struct SpuChannel *channel = (struct SpuChannel *)(lbl_8055FF94 + channelOffset);
+        struct SpuChannel *channel = (struct SpuChannel *)(lbl_8055FF94 + channelByteOffset);
         if (channel->active != 0) {
             Abend_Panic(lbl_8034D450, channel->sample);
         }
         /* the voice object is reached through the pool base each time */
-        TRKGetFreeBuffer(((struct SpuChannel *)(lbl_8055FF94 + channelOffset))->voice);
+        TRKGetFreeBuffer(((struct SpuChannel *)(lbl_8055FF94 + channelByteOffset))->voice);
         idx++;
-        ((struct SpuChannel *)(lbl_8055FF94 + channelOffset))->voice = 0;
-        channelOffset += 0x2C;
+        ((struct SpuChannel *)(lbl_8055FF94 + channelByteOffset))->voice = 0;
+        channelByteOffset += 0x2C;
     } while (idx < 0x20);
-    sampleIndex = 0;
+    sampleCount = 0;
     idx = 0;
     do {
         struct SpuSample *sample = (struct SpuSample *)((unsigned char *)lbl_8055FF90 + idx);
         if (sample->refCount > 0) {
             Abend_Panic(lbl_8034D470, sample->name);
         }
-        sampleIndex++;
+        sampleCount++;
         idx += 0xB0;
-    } while (sampleIndex < 0x100);
+    } while (sampleCount < 0x100);
     fn_80128670((int)lbl_8055FF94);
     lbl_8055FF94 = 0;
     fn_80128670((int)lbl_8055FF90);
