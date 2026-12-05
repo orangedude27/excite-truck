@@ -2055,7 +2055,7 @@ extern "C" int operatorNew(int, const char*);
 extern "C" int fn_8029ADCC(void*);
 extern "C" int fn_8029BA0C(void*);
 extern "C" void* getNoteTrack(int);
-extern "C" void* fn_80288060(void*, int);
+extern "C" void* getTrackNote(void*, int);
 extern "C" int fn_801EF024(void*);
 extern "C" int fn_8029C190(void*);
 extern "C" void* __dt__Q210JASDrumSet5TPercFv_8029AE88(void*, int);
@@ -2222,7 +2222,7 @@ struct Track {
     int noteCount; /* 0x24 */
 };
 
-/* fn_80288060's note: the transform the track's own matrix is applied to. */
+/* getTrackNote's note: the transform the track's own matrix is applied to. */
 struct Note {
     Vec3f xAxis;    /* 0x00 */
     Vec3f yAxis;    /* 0x0C */
@@ -2287,7 +2287,7 @@ extern "C" void fn_8029B6E4(void *arg0) {
             noteCount = track->noteCount;
             noteIndex = 0;
             while (noteIndex < noteCount) {
-                note = (struct Note *)fn_80288060(track, noteIndex);
+                note = (struct Note *)getTrackNote(track, noteIndex);
                 trackMatrix = GetCarSnapshot(trackIndex);
                 transformPoint(&slot->position, &note->position, trackMatrix);
                 fn_80015B20(slot, note, trackMatrix);
@@ -2306,7 +2306,7 @@ extern "C" void fn_8029B6E4(void *arg0) {
     }
 }
 #pragma pop
-extern "C" void* fn_80288060(void*, int);
+extern "C" void* getTrackNote(void*, int);
 extern "C" void fn_8029B43C(void*, void*, unsigned char, float, float, float, float, float);
 #pragma push
 #pragma processor 750
@@ -2340,7 +2340,7 @@ extern "C" void fn_8029B824(void *arg0)
       j = 0;
       while (j < count)
       {
-        object = fn_80288060(info, j);
+        object = getTrackNote(info, j);
         value = GetCarSnapshot(i);
         transformPoint(item + 0x24, ((char *) object) + 0x24, value);
         fn_80015B20(item, object, value);
@@ -2426,7 +2426,7 @@ extern "C" void fn_8029BA8C(void* backfireMan) {
     fn_8029AF24(*(int*)backfireMan);
 }
 
-extern "C" void *fn_80288060(void *, int);
+extern "C" void *getTrackNote(void *, int);
 extern "C" int lbl_802FA9F0[];
 extern float lbl_805645C4;
 #pragma scheduling invalid_target
@@ -2467,14 +2467,14 @@ extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
             value = fn_80287B5C(size);
             *(int *)(record + 0x10) = value;
             value = ((int *)lbl_802FA9F0)[value] % size;
-            *(int *)(record + 0x14) = (int)fn_80288060(info, value);
+            *(int *)(record + 0x14) = (int)getTrackNote(info, value);
         } else {
             *(int *)(record + 4) = 0x12;
             *(float *)(record + 8) = ((const Args *)arg1)->rate;
             *(float *)(record + 0xC) = fn_80287BC8(lbl_805645C4, lbl_805645C0);
             *(int *)(record + 0x10) = 0;
             value = ((const Args *)arg1)->value % size;
-            *(int *)(record + 0x14) = (int)fn_80288060(info, value);
+            *(int *)(record + 0x14) = (int)getTrackNote(info, value);
         }
         break;
     default:
@@ -2522,7 +2522,7 @@ extern "C" void fn_8029BBD4(void *__restrict mgr, void *__restrict recordIndex, 
     int seed = ((int *)lbl_802FA9F0)[sequence];
     *(int *)(record + 0x10) = sequence;
     int value = seed % size;
-    *(void **)(record + 0x14) = fn_80288060(info, value);
+    *(void **)(record + 0x14) = getTrackNote(info, value);
 done:
     fn_8029B044(*(void **)base, idx, *(void **)(record + 0x14));
 }

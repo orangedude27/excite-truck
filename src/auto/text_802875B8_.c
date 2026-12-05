@@ -653,7 +653,7 @@ extern "C" Vec3i_80287F90 fn_80287F90(void **arg1, s32 arg2, s32 arg3, s32 *src)
 }
 #pragma cplusplus off
 #pragma use_lmw_stmw reset
-s32 fn_80288060(s32 table, s32 index) {
+s32 getTrackNote(s32 table, s32 index) {
     /* Return element `index` from the 4-byte-entry table whose data starts at table+4. */
     return *(s32 *)(table + (index << 2) + 4);
 }

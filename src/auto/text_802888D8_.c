@@ -869,7 +869,7 @@ int fn_802897E0(int arg0) {
 void fn_802898CC(void *self, int arg0, int arg1, int arg2) {
     extern void *GetCarSnapshot(int);
     extern int getNoteTrack(int);
-    extern int fn_80288060(int, int);
+    extern int getTrackNote(int, int);
     extern float lbl_805642FC;
     struct F { float v; };
     float sp14[3];
@@ -879,7 +879,7 @@ void fn_802898CC(void *self, int arg0, int arg1, int arg2) {
     struct F nv6, nv7, nv8, nw6, nw7, nw8;
 
     vec = (float *)GetCarSnapshot(arg1);
-    mat = (float *)fn_80288060(getNoteTrack(arg1), arg2);
+    mat = (float *)getTrackNote(getNoteTrack(arg1), arg2);
     if (sp14 == (float *)((char *)mat + 0x24)) {
         float m3 = vec[3];
         float x = mat[9];
