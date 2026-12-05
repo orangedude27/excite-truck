@@ -1459,7 +1459,7 @@ void fn_800070D8(void) {
 #pragma cplusplus on
 extern "C" void setSoundGroupVolume(s32, f32);
 extern "C" void fn_8001DEA8(void);
-extern "C" void fn_80011A50(void);
+extern "C" void resetMessageState(void);
 extern "C" void resetSessionModeFlags(void);
 /* Puts the HUD overlays back the way fn_80005C88 built them.
  *
@@ -1470,7 +1470,7 @@ extern "C" void resetSessionModeFlags(void);
  * overlay that player was showing (its OverlayEntry::active), so selectPlayerHudOverlays picks a fresh
  * one next frame.  The "dashboard" sound group (lbl_8055D354, registered by name from
  * lbl_802FB0C8 + 0x1F8) is brought back to full volume first; fn_8001DEA8 resets the six
- * screen managers, fn_80011A50 the message/text state and resetSessionModeFlags the session's mode
+ * screen managers, resetMessageState the message/text state and resetSessionModeFlags the session's mode
  * flags.  Called once startup finishes (fn_80006D9C), on a mode change (fn_8000AEC4) and
  * from fn_80007210.
  */
@@ -1516,7 +1516,7 @@ extern "C" void resetHudOverlays(void) {
         playerIndex++;
     }
     fn_8001DEA8();
-    fn_80011A50();
+    resetMessageState();
     resetSessionModeFlags();
 }
 #pragma cplusplus reset
@@ -1648,9 +1648,9 @@ void fn_800073D8(s32 mode) {
 }
 
 void fn_80007498(void) {
-    /* Dispatch hook: forward to fn_80011A50, which zero s_quadCount (no quads
+    /* Dispatch hook: forward to resetMessageState, which zero s_quadCount (no quads
      * buffered) and flushes the buffered quads through fn_80234AEC. */
-    fn_80011A50();
+    resetMessageState();
 }
 
 /* DSP init config bytes: [0] mode-2 flag, [1] DSP-initialized flag, [2] mode-1 flag. */
