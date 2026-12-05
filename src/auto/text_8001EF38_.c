@@ -38,7 +38,7 @@ typedef struct AchThresholdList {
  * Statistics live in ACH_BLOCK_SIZE-byte blocks: ACH_COUNTER_COUNT lifetime
  * counters at the head, then ACH_ENTRY_COUNT named per-object entries.
  * lbl_80358698 holds one block per profile (4 of them, indexed by
- * fn_8000DA10), lbl_8035A718 the block in play and lbl_8035AF38 this
+ * fn_8000DA10), lbl_8035A718 the block in play and sPendingAchievementsBlock this
  * session's pending additions, merged into it by fn_8001F724/fn_8001F5BC. */
 #define ACH_BLOCK_SIZE 0x820  /* size of one statistics block */
 #define ACH_COUNTER_COUNT 0x14 /* lifetime counters, indexed by counter id */
@@ -66,7 +66,7 @@ s32 fn_8001F3AC();
 s32 stricmp(const char*, const char*);
 extern void* memset(void*, int, unsigned long);
 extern char lbl_80358698[0x2080];
-extern char lbl_8035AF38[0x820];
+extern char sPendingAchievementsBlock[0x820];
 
 void fn_8001F578();
 void addPendingNamedValue();
@@ -415,7 +415,7 @@ extern char lbl_8035A718[0x820];
 void fn_8001F578(void) {
 #define sActiveAchievementsBlock lbl_8035A718
     memset(sActiveAchievementsBlock, 0, 0x820);
-    memset(lbl_8035AF38, 0, 0x820);
+    memset(sPendingAchievementsBlock, 0, 0x820);
 #undef sActiveAchievementsBlock
 }
 #pragma scheduling on
@@ -472,14 +472,14 @@ void fn_8001F5BC(const void *arg0, const void *arg1, int arg2)
 
 }
 /* RealName: Achievements_CommitPendingSessionStats (merge pending session stats into active block, then clear pending)
- * Merges lbl_8035AF38 (pending session achievements/statistics block) into
+ * Merges sPendingAchievementsBlock (pending session achievements/statistics block) into
  * lbl_8035A718 (active achievements block) and resets the pending block.
  */
 void fn_8001F724(void) {
 #define AchMergeBlocks fn_8001F5BC
 #define sActiveAchievementsBlock lbl_8035A718
-    ((void (*)())AchMergeBlocks)(sActiveAchievementsBlock, lbl_8035AF38);
-    memset(lbl_8035AF38, 0, 0x820);
+    ((void (*)())AchMergeBlocks)(sActiveAchievementsBlock, sPendingAchievementsBlock);
+    memset(sPendingAchievementsBlock, 0, 0x820);
 #undef AchMergeBlocks
 #undef sActiveAchievementsBlock
 }
@@ -488,7 +488,7 @@ void fn_8001F724(void) {
 #pragma scheduling invalid_target
 void fn_8001F76C(void) {
     /* Clear this session's pending achievements/statistics block. */
-    memset(lbl_8035AF38, 0, ACH_BLOCK_SIZE);
+    memset(sPendingAchievementsBlock, 0, ACH_BLOCK_SIZE);
 }
 
 extern void fn_8000DB18(void);
@@ -526,7 +526,7 @@ void fn_8001F7E4(s32 counterId, s32 amount) {
             DebugPrint(kScoringLimiterMsg, amount, clampedAmount);
             amount = clampedAmount;
         }
-        *(s32 *)(lbl_8035AF38 + counterId * 4) += amount;
+        *(s32 *)(sPendingAchievementsBlock + counterId * 4) += amount;
     }
 #undef CanRecordAchievements
 #undef sCapExcitePoints
@@ -706,7 +706,7 @@ int __repair_phase_arg0;
     if (fn_8001FD24() == 0)
         return;
     canonicalName = (char *)fn_80016720(objectName);
-    rowPtr = lbl_8035AF38;
+    rowPtr = sPendingAchievementsBlock;
     curEntry = (AchEntry *)(rowPtr + ACH_NAME_OFFSET);
     foundIndex = -1;
     freeIndex = -1;
@@ -722,7 +722,7 @@ int __repair_phase_arg0;
     } while (index < ACH_ENTRY_COUNT);
     if (foundIndex < 0) {
         entryOffset = freeIndex * ACH_ENTRY_SIZE;
-        blockAddr = (s32)lbl_8035AF38;
+        blockAddr = (s32)sPendingAchievementsBlock;
         blockAddr += entryOffset;
         copyDst = (char *)(blockAddr + ACH_NAME_OFFSET);
         copyLimit = ACH_NAME_SIZE;
@@ -736,12 +736,12 @@ int __repair_phase_arg0;
         copy:
             *copyDst++ = *canonicalName++;
         } while ((signed char)copyDst[-1] != 0);
-        blockAddr = (s32)lbl_8035AF38;
+        blockAddr = (s32)sPendingAchievementsBlock;
         blockAddr += entryOffset;
         blockAddr += statId * 4;
         *(s32 *)(blockAddr + ACH_VALUE_OFFSET) = amount;
     } else {
-        blockAddr = (s32)lbl_8035AF38;
+        blockAddr = (s32)sPendingAchievementsBlock;
         blockAddr += foundIndex * ACH_ENTRY_SIZE;
         blockAddr += statId * 4;
         *(s32 *)(blockAddr + ACH_VALUE_OFFSET) += amount;
