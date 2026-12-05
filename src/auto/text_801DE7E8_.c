@@ -23,7 +23,7 @@ extern int lbl_8055E9E4;
 extern int gPopupSounds[];
 extern char gPopupQueue[];
 extern char lbl_803394FC[];
-extern void *lbl_8055E9F0;
+extern void *gPopupSound;
 extern char gPopupTable[];
 extern void fn_802CAC54(void);
 extern void fn_80209110(void *);
@@ -193,16 +193,16 @@ void fn_801DE9F0(int popupId, int playSound) {
         start = KERNEL_GetTimeUs(seenBits); /* time in us; the argument is left over */
         lbl_8055ADF4 = (int)start;
         lbl_8055ADF0 = (int)(start >> 32);
-        if (lbl_8055E9F0 != 0 && playSound != 0) {
+        if (gPopupSound != 0 && playSound != 0) {
             volume = lbl_80562BF4;
             LoadFloatOption(4, (int *)lbl_803394FC, &volume); /* "effects_volume" */
             newVolume = volume;
-            sound = (struct SoundObject *)lbl_8055E9F0;
+            sound = (struct SoundObject *)gPopupSound;
             if (newVolume != sound->volume) {
                 sound->volumeChanged = 1;
                 sound->volume = newVolume;
             }
-            sound = (struct SoundObject *)lbl_8055E9F0;
+            sound = (struct SoundObject *)gPopupSound;
             sound->play = 1;
             sound->stopMode = 0;
             sound->loop = 0;
@@ -307,10 +307,10 @@ extern "C" void fn_801DEC18(void) {
         Abend_Log(base + 0xD8, name);
     }
     lbl_8055E9EC = fn_802090D4(lbl_8055AE20);
-    lbl_8055E9F0 = fn_80207848(base + 0xF8, 0);
+    gPopupSound = fn_80207848(base + 0xF8, 0);
     sp8 = lbl_80562BF4;
     LoadFloatOption(4, (int *)(base + 0x4C), &sp8);
-    obj = lbl_8055E9F0;
+    obj = gPopupSound;
     if (obj != 0) {
         float v = sp8;
         if (v != *(float *)((char *)obj + 8)) {
@@ -383,11 +383,11 @@ extern "C" void shutdownPopups(void) {
     } while (rowIndex < 9);
 
     fn_80209110((void *)&lbl_8055E9EC);
-    popupObject = (PopupObject *)lbl_8055E9F0;
+    popupObject = (PopupObject *)gPopupSound;
     if (popupObject != 0) {
         if (popupObject != 0)
             popupObject->destroy(1);
-        lbl_8055E9F0 = (void *)zeroValue;
+        gPopupSound = (void *)zeroValue;
     }
 
     {
