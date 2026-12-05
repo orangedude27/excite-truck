@@ -359,45 +359,64 @@ extern f32 lbl_805617D4, lbl_805617D8, lbl_805617DC, lbl_805617E0;
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 #pragma processor 750
+/* Writes one 0x10-byte TUBE registry entry: the two parameter floats are the object's
+ * X/Z position extrapolated along its velocity over a signed time delta (negated when
+ * velY >= 0), and the parameter value is a heading angle grown by the object's
+ * horizontal speed; the type field is set to 0 (plain value). */
 void fillTubeParamEntry(void *out, void * __restrict candidate)
 {
-  /* Fills a 0x10-byte parameter entry: a speed-derived angle at +0xC, a velocity-extrapolated
-   * X/Z position at +4/+8, and a value type of 0 at +2. */
-  f32 baseAngle = *(const f32 *)((const char *)candidate + 0x24);
-  void *motion = *(void **)((char *)candidate + 0xC);
-  f32 velX = *(f32 *)((char *)motion + 0x18);
-  f32 velZ = *(f32 *)((char *)motion + 0x20);
-  f32 predicted[5];
-  f32 speed;
-  f32 scaledSpeed;
-  f32 angle;
-  predicted[0] = velX;
-  predicted[1] = velZ;
-  speed = (f32) ((double (*)(f32)) fn_8002F234)((velX * velX) + (velZ * velZ));
-  scaledSpeed = 3.05f * speed;
-  angle = baseAngle + (0.5f * scaledSpeed);
-  *((f32 *) (((char *) out) + 0xC)) = angle;
-  {
-    void *motion2 = *(void **)((char *)candidate + 0xC);
-    f32 velY = *((f32 *) (((char *) motion2) + 0x1C));
-    if (velY < 0.0f)
+    struct Motion {
+        f32 pad[6];      /* 0x00-0x17: unused here */
+        f32 velX;        /* 0x18 */
+        f32 velY;        /* 0x1C */
+        f32 velZ;        /* 0x20 */
+        f32 posX;        /* 0x24 */
+        f32 posY;        /* 0x28 */
+        f32 posZ;        /* 0x2C */
+    };
+    struct Tube {
+        char pad0[0xC];
+        struct Motion *motion;   /* 0x0C */
+        char pad1[0x14];
+        f32 baseAngle;           /* 0x24 */
+        f32 time;                /* 0x28 */
+    };
+    struct Tube *tube = (struct Tube *)candidate;
+    struct Motion *motion = tube->motion;
+    f32 baseAngle = tube->baseAngle;
+    f32 velX = motion->velX;
+    f32 velZ = motion->velZ;
+    f32 predicted[5];
+    f32 speed;
+    f32 scaledSpeed;
+    f32 angle;
+    predicted[0] = velX;
+    predicted[1] = velZ;
+    speed = (f32) ((double (*)(f32)) fn_8002F234)((velX * velX) + (velZ * velZ));
+    scaledSpeed = 3.05f * speed;
+    angle = baseAngle + (0.5f * scaledSpeed);
+    *((f32 *) (((char *) out) + 0xC)) = angle;
     {
-      f32 timeDelta = (*((f32 *) (((char *) candidate) + 0x28))) - lbl_805617E0;
-      predicted[2] = (*((f32 *) (((char *) motion2) + 0x24))) + ((*((f32 *) (((char *) motion2) + 0x18))) * timeDelta);
-      predicted[3] = (*((f32 *) (((char *) motion2) + 0x28))) + ((*((f32 *) (((char *) motion2) + 0x1C))) * timeDelta);
-      predicted[4] = (*((f32 *) (((char *) motion2) + 0x2C))) + ((*((f32 *) (((char *) motion2) + 0x20))) * timeDelta);
+        struct Motion *motion2 = tube->motion;
+        f32 velY = motion2->velY;
+        if (velY < 0.0f)
+        {
+            f32 timeDelta = tube->time - lbl_805617E0;   /* 1.525f */
+            predicted[2] = motion2->posX + (motion2->velX * timeDelta);
+            predicted[3] = motion2->posY + (motion2->velY * timeDelta);
+            predicted[4] = motion2->posZ + (motion2->velZ * timeDelta);
+        }
+        else
+        {
+            f32 timeDelta = -(tube->time - lbl_805617E0);
+            predicted[2] = motion2->posX + (motion2->velX * timeDelta);
+            predicted[3] = motion2->posY + (motion2->velY * timeDelta);
+            predicted[4] = motion2->posZ + (motion2->velZ * timeDelta);
+        }
     }
-    else
-    {
-      f32 timeDelta = -((*((f32 *) (((char *) candidate) + 0x28))) - lbl_805617E0);
-      predicted[2] = (*((f32 *) (((char *) motion2) + 0x24))) + ((*((f32 *) (((char *) motion2) + 0x18))) * timeDelta);
-      predicted[3] = (*((f32 *) (((char *) motion2) + 0x28))) + ((*((f32 *) (((char *) motion2) + 0x1C))) * timeDelta);
-      predicted[4] = (*((f32 *) (((char *) motion2) + 0x2C))) + ((*((f32 *) (((char *) motion2) + 0x20))) * timeDelta);
-    }
-  }
-  *((f32 *) (((char *) out) + 4)) = predicted[2];
-  *((f32 *) (((char *) out) + 8)) = predicted[4];
-  *((u16 *) (((char *) out) + 2)) = 0;
+    *((f32 *) (((char *) out) + 4)) = predicted[2];
+    *((f32 *) (((char *) out) + 8)) = predicted[4];
+    *((u16 *) (((char *) out) + 2)) = 0;
 }
 void fillTubeParamEntry();
 extern f64 fn_8002F234(f32, f32, f32);
