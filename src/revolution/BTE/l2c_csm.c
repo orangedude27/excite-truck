@@ -789,7 +789,7 @@ static void l2c_csm_w4_l2ca_disconnect_rsp(tL2C_CCB *p_ccb, UINT16 event,
 	}
 }
 
-void forward_peer_data(tL2C_CCB *p_ccb, BT_HDR *p_buf)
+/* Drains the CCB's xmit-hold queue (or the given buffer), prepending an 8-byte HCI ACL data header (handle, flags, lengths, remote CID) to each and handing it to the link for transmission. */ void forward_peer_data(tL2C_CCB *p_ccb, BT_HDR *p_buf)
 {
 	UINT8 *p;
 
