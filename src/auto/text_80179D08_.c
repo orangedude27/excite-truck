@@ -495,7 +495,7 @@ s32 fn_8017A804(void *arg0, void *arg1) {
 }
 #pragma pop
 
-/* A moving body's pose, whose frame fn_8017AB84 transforms points into: the
+/* A moving body's pose, whose frame transformPointToWorld transforms points into: the
  * body's world frame as three axes (the columns of the 3x3 at 0x3C) and its
  * world position at 0x60 -- the layout the RigidBody note in
  * src/auto/text_8017B0B0_.c describes. */
@@ -512,7 +512,7 @@ typedef struct BodyPose {
  * body's world position at 0x60, which m[9..11] point at (see BodyPose above).
  * The point is read into temporaries first when dst and src are the same Vec, so
  * the transform can be applied in place. */
-void fn_8017AB84(void *body, Vec *dst, const Vec *src) {
+void transformPointToWorld(void *body, Vec *dst, const Vec *src) {
     float *m = (float *)((BodyPose *)body)->axes;
     if ((const Vec *)dst == src) {
         float x, y, z;
@@ -641,78 +641,114 @@ extern void PSVECCrossProduct(float *, float *, float *);
 extern void PSVECNormalize(float *, float *);
 #pragma optimize_for_size on
 #pragma unroll off
-void fn_8017AE94(void *arg0, float *arg1, float *arg2, float farg0) {
-    float *base = (float *)arg0;
-    float *out = base;
-    float *a = arg1;
-    float *b = arg2;
-    struct Temps { float sp8[3]; float sp14[3]; float sp20[3]; } temp;
-    register int i;
-    float t0, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11;
+void fn_8017AE94(void *arg0, float *arg1, float *arg2, float farg0)
+{
+  float *base = (float *) arg0;
+  float *out = base;
+  float *a = arg1;
+  float *b = arg2;
+  struct Temps
+  {
+    float sp8[3];
+    float sp14[3];
+    float sp20[3];
+  } temp;
+  register int i;
+  float t0, t2, t3, t4_1, t4_2, t5, t6, t7, t8, t9, t10, t11;
+  for (i = 0; i < 2; i++)
+  {
+    t0 = b[0];
+    t7 = a[0];
+    t2 = b[1];
+    t3 = t0 - t7;
+    t10 = a[1];
+    t0 = b[2];
+    t4_1 = t2 - t10;
+    t8 = a[2];
+    t5 = farg0 * t3;
+    t2 = b[3];
+    t9 = farg0 * t4_1;
+    t3 = t0 - t8;
+    t6 = a[3];
+    t11 = t7 + t5;
+    t0 = b[4];
+    t5 = t2 - t6;
+    t7 = farg0 * t3;
+    t4_2 = a[4];
+    t3 = t0 - t4_2;
+    t0 = b[5];
+    t2 = a[5];
+    t5 = farg0 * t5;
+    out[0] = t11;
+    t9 = t10 + t9;
+    a += 6;
+    t0 = t0 - t2;
+    t3 = farg0 * t3;
+    b += 6;
+    t0 = farg0 * t0;
+    out[1] = t9;
+    t7 = t8 + t7;
+    t5 = (t5) + (t6);
+    t3 = t4_2 + t3;
+    out[2] = t7;
+    t0 = t2 + t0;
+    out[3] = t5;
+    out[4] = t3;
+    out[5] = t0;
+    out += 6;
+  }
 
-    for (i = 0; i < 2; i++) {
-        t0 = b[0];
-        t7 = a[0];
-        t2 = b[1];
-        t3 = t0 - t7;
-        t10 = a[1];
-        t0 = b[2];
-        t4 = t2 - t10;
-        t8 = a[2];
-        t5 = farg0 * t3;
-        t2 = b[3];
-        t9 = farg0 * t4;
-        t3 = t0 - t8;
-        t6 = a[3];
-        t11 = t7 + t5;
-        t0 = b[4];
-        t5 = t2 - t6;
-        t7 = farg0 * t3;
-        t4 = a[4];
-        t3 = t0 - t4;
-        t0 = b[5];
-        t2 = a[5];
-        t5 = farg0 * t5;
-        out[0] = t11;
-        t9 = t10 + t9;
-        a += 6;
-        t0 = t0 - t2;
-        t3 = farg0 * t3;
-        b += 6;
-        t0 = farg0 * t0;
-        out[1] = t9;
-        t7 = t8 + t7;
-        t5 = t6 + t5;
-        t3 = t4 + t3;
-        out[2] = t7;
-        t0 = t2 + t0;
-        out[3] = t5;
-        out[4] = t3;
-        out[5] = t0;
-        out += 6;
-    }
-    PSVECNormalize(base, base);
-    PSVECNormalize(base + 3, base + 3);
-    PSVECNormalize(base + 6, base + 6);
+  PSVECNormalize(base, base);
+  PSVECNormalize(base + 3, base + 3);
+  PSVECNormalize(base + 6, base + 6);
+  {
+    float x;
+    float y;
+    float z;
+    if (t5)
     {
-        float x, y, z;
-        z = base[2]; y = base[1]; x = base[0];
-        temp.sp8[0] = x; temp.sp8[1] = y; temp.sp8[2] = z;
+      z = base[2];
+      y = base[1];
+      x = base[0];
+      temp.sp8[0] = x;
+      temp.sp8[1] = y;
+      temp.sp8[2] = z;
+      z = base[8];
+      y = base[7];
+      x = base[6];
+      temp.sp20[0] = x;
+      temp.sp20[1] = y;
+      temp.sp20[2] = z;
     }
+    else
     {
-        float temp_f2 = base[8];
-        float temp_f1 = base[7];
-        temp.sp20[0] = base[6];
-        temp.sp20[1] = temp_f1;
-        temp.sp20[2] = temp_f2;
+      z = base[2];
+      y = base[1];
+      x = base[0];
+      temp.sp8[0] = x;
+      temp.sp8[1] = y;
+      temp.sp8[2] = z;
+      z = base[8];
+      y = base[7];
+      x = base[6];
+      temp.sp20[0] = x;
+      temp.sp20[1] = y;
+      temp.sp20[2] = z;
     }
-    PSVECCrossProduct(temp.sp20, temp.sp8, temp.sp14);
-    PSVECNormalize(temp.sp8, temp.sp8);
-    PSVECNormalize(temp.sp14, temp.sp14);
-    PSVECCrossProduct(temp.sp8, temp.sp14, temp.sp20);
-    base[0] = temp.sp8[0]; base[1] = temp.sp8[1]; base[2] = temp.sp8[2];
-    base[3] = temp.sp14[0]; base[4] = temp.sp14[1]; base[5] = temp.sp14[2];
-    base[6] = temp.sp20[0]; base[7] = temp.sp20[1]; base[8] = temp.sp20[2];
+  }
+  PSVECCrossProduct(temp.sp20, temp.sp8, temp.sp14);
+  PSVECNormalize(temp.sp8, temp.sp8);
+  PSVECNormalize(temp.sp14, temp.sp14);
+  PSVECCrossProduct(temp.sp8, temp.sp14, temp.sp20);
+  base[0] = temp.sp8[0];
+  base[1] = temp.sp8[1];
+  base[2] = temp.sp8[2];
+  base[3] = temp.sp14[0];
+  base[4] = temp.sp14[1];
+  base[5] = temp.sp14[2];
+  base[6] = temp.sp20[0];
+  base[7] = temp.sp20[1];
+  base[8] = temp.sp20[2];
 }
 #pragma unroll reset
 #pragma optimize_for_size reset

@@ -315,7 +315,7 @@ extern float PSVECDotProduct(const void *, const void *);
 extern void PSVECCrossProduct();
 
 /* Moving body these accessors work on: a column-major 3x3 rotation at 0x3C and
-   world position at 0x60 (see fn_8017AB84), the linear velocity at 0x118 and
+   world position at 0x60 (see transformPointToWorld), the linear velocity at 0x118 and
    angular velocity at 0x124, and a second pair of the same at 0x16C / 0x178. */
 typedef struct RigidBody {
     /* 0x00 */ void *vtable;

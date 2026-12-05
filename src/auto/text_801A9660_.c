@@ -46,7 +46,7 @@ extern int lbl_8055A858;
 extern int jumptable_80335578[];
 extern void *fn_801AC330(void *);
 extern void *fn_801AC26C(void);
-extern void fn_8017AB84(void *, Vec *, void *);
+extern void transformPointToWorld(void *, Vec *, void *);
 #pragma scheduling invalid_target
 /* Create/return an obstacle object for the current mode (mode id at fn_801792F8()+0x50): selects constructor/path by (mode-6), logs fatal error for modes reserved to SOL, and returns NULL or the initialized object. */
 void *fn_801A9660(void) {
@@ -1805,7 +1805,7 @@ void fn_801AD148(void *arg0, void *arg1, void *arg2, f32 farg0, f32 farg1) {
     f32 diffX, diffY, diffZ;
     f32 outX, outY, outZ;
 
-    fn_8017AB84(*(void **)((char *)arg0 + 0x34), &sp14, arg1);
+    transformPointToWorld(*(void **)((char *)arg0 + 0x34), &sp14, arg1);
     if (arg2 != 0) {
         diffX = sp14.x - *(f32 *)((char *)arg2 + 0x60);
         sp8.x = diffX;
@@ -1836,9 +1836,9 @@ void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 f
     Vec delta;
     f32 z, y, x;
     f32 distance;
-    fn_8017AB84(*(void **)((char *)arg0 + 0x34), &sp20, arg1);
+    transformPointToWorld(*(void **)((char *)arg0 + 0x34), &sp20, arg1);
     if (arg2 != 0) {
-        fn_8017AB84(arg2, &sp14, arg3);
+        transformPointToWorld(arg2, &sp14, arg3);
     } else {
         x = arg3->x;
         y = arg3->y;
@@ -1893,9 +1893,9 @@ void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 f
     /* Where the two ends of the spring are in the world: the anchor goes
        through the body's frame, the target through the second body's when the
        spring hangs off another body rather than off a fixed point. */
-    fn_8017AB84(spring->body, &anchorPos, &spring->anchor);
+    transformPointToWorld(spring->body, &anchorPos, &spring->anchor);
     if (spring->other != 0) {
-        fn_8017AB84(spring->other, &targetPos, &spring->target);
+        transformPointToWorld(spring->other, &targetPos, &spring->target);
     } else {
         targetPos.x = spring->target.x;
         targetPos.y = spring->target.y;
