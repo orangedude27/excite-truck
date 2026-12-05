@@ -10680,39 +10680,45 @@ extern "C" void vfLockRelease(void *);
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_80559224[]; }
 extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055922C[]; }
 #pragma opt_lifetimes off
-/* Convert the path/pattern `arg2` from its Unicode form into `arg0`.  A single-
- * token name is copied directly (or reduced to "*" for "*.*"); otherwise the
- * Unicode form is copied into `arg1` ("*.*" becomes "*") and transformed to
- * normal form, with the global context at vfManagerBlock (+0x60 flags, +0x64 lock)
- * held across the transform when bit 1 is set. */
-extern "C" void getNamesFromPathToken(char *arg0, u16 *arg1, void *arg2) {
-    struct Ctrl { u8 pad[0x60]; u32 flags; u8 data[4]; };
-    u16 wildcard[2];
-    if (getStrPosCode((u16 **)arg2) == 1U) {
-        if (strCmpBytes((u8 *)*(u16 **)arg2, (u8 *)lbl_8055922C) == 0) {
-            strCopyBytes(arg0, (char *)lbl_80559224);
+/*
+ * Build the short (byte) and long (Unicode) names of one path/pattern token.
+ * "token" is a VFiPFStrPos-like context whose code says how its string is
+ * stored: 1 = one byte per character, 2 = Unicode.  A byte-code token is
+ * copied straight into shortName, except that the pattern "*.*" collapses to
+ * "*".  Otherwise the wide token name goes into longName ("*.*" becomes "*")
+ * and is transformed from Unicode into the manager's normal form; the
+ * vfManagerBlock name lock is held across that transform when Unicode names
+ * are enabled (name flags at +0x60, bit 1 marks "transforming", the lock
+ * itself sits at +0x64).
+ */
+extern "C" void getNamesFromPathToken(char *shortName, u16 *longName, void *token) {
+    struct VfManagerState { u8 pad[0x60]; u32 nameFlags; u32 lock; };
+    u16 star[2];
+    if (getStrPosCode(token) == 1U) {
+        if (strCmpBytes((u8 *)*(u16 **)token, (u8 *)PF_WILDCARD_ALL) == 0) {
+            strCopyBytes(shortName, (char *)PF_WILDCARD_ANY);
             return;
         }
-        strCopyBytes(arg0, (char *)*(u16 **)arg2);
+        strCopyBytes(shortName, (char *)*(u16 **)token);
         return;
     }
-    if (VFiPFSTR_StrCmp((u16 **)arg2, (s32)lbl_8055922C) == 0) {
-        wildcard[0] = 0x2A;
-        wildcard[1] = 0;
-        strCopyWide(arg1, wildcard);
+    if (VFiPFSTR_StrCmp((u16 **)token, (s32)PF_WILDCARD_ALL) == 0) {
+        star[0] = '*';
+        star[1] = 0;
+        strCopyWide(longName, star);
     } else {
-        strCopyWide(arg1, *(u16 **)arg2);
+        strCopyWide(longName, *(u16 **)token);
     }
-    Ctrl *ctrl = (Ctrl *)vfManagerBlock;
-    if ((u32)(ctrl->flags & 2) == 2U) {
-        vfLockAcquire(ctrl->data);
-        ctrl->flags = (ctrl->flags & ~3) | 1;
-        VFiPFPATH_transformFromUnicodeToNormal((u16 *)arg0, arg1);
-        ctrl->flags = (ctrl->flags & ~3) | 2;
-        vfLockRelease(ctrl->data);
+    VfManagerState *vf = (VfManagerState *)vfManagerBlock;
+    if ((u32)(vf->nameFlags & 2) == 2U) {
+        vfLockAcquire((void *)&vf->lock);
+        vf->nameFlags = (vf->nameFlags & ~3) | 1;
+        VFiPFPATH_transformFromUnicodeToNormal((u16 *)shortName, longName);
+        vf->nameFlags = (vf->nameFlags & ~3) | 2;
+        vfLockRelease((void *)&vf->lock);
         return;
     }
-    VFiPFPATH_transformFromUnicodeToNormal((u16 *)arg0, arg1);
+    VFiPFPATH_transformFromUnicodeToNormal((u16 *)shortName, longName);
 }
 #pragma opt_lifetimes reset
 extern "C" u8 lbl_80559230;
