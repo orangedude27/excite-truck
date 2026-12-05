@@ -898,7 +898,7 @@ BOOL DVDLowSetMaximumRotation(u32 subcmd, DVDLowCallback callback) {
     return true;
 }
 
-BOOL DVDLowRead(void* destAddr, u32 length, u32 wordOffset, DVDLowCallback callback) {
+/* Issues an async DVD read (ioctl 0x71) of `length` bytes at `wordOffset` into a 32-byte-aligned buffer, queuing the caller's callback on a DVD context. */ BOOL DVDLowRead(void* destAddr, u32 length, u32 wordOffset, DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     s32 rv;
 
