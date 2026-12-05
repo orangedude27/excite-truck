@@ -356,7 +356,7 @@ extern "C" void fn_80015A20(void *, f32 *, s32, f32, f32, f32);
 extern "C" void fn_80015B20(void *, void *, void *);
 extern "C" s32 fn_8022D3F8(s32, s32, s32 *, s32, s32);
 extern "C" void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
-extern "C" s32 fn_802ECF08(s32, s32);
+extern "C" s32 movieOpen(s32, s32);
 extern "C" s32 fn_802ED040(void);
 extern "C" s32 fn_802ECF90(s32);
 extern f64 lbl_805634B8;
@@ -831,7 +831,7 @@ extern "C" void *fn_8021915C(void *self, u32 deletingFlag) {
 struct MovieWidgetLayout {
     void *vtable;    /* 0x000 */
     u8 pad_004[0x250];
-    s32 movieHandle; /* 0x254 active movie handle opened by fn_802ECF08 */
+    s32 movieHandle; /* 0x254 active movie handle opened by movieOpen */
 };
 #define MovieWidget_vtable lbl_8033E350
 #define Movie_destroy      fn_802ECFF4
@@ -6970,7 +6970,7 @@ extern "C" void updateMovieWidget(void *widget) {
     if (*(s32 *)((u8 *)widget + 0x258) == 0) {
         goto done;
     }
-    movie = fn_802ECF08(*(s32 *)((u8 *)widget + 0x258),
+    movie = movieOpen(*(s32 *)((u8 *)widget + 0x258),
         *(u8 *)((u8 *)widget + 0x25C) == 0);
     *(s32 *)((u8 *)widget + 0x254) = movie;
     if (movie != 0) {
@@ -6998,7 +6998,7 @@ active:
         ((s32 (*)(s32, s32))fn_802ECF90)(*(s32 *)((u8 *)widget + 0x254), *(s32 *)((u8 *)widget + 0x258)) == 0) {
         fn_802ECFF4(*(s32 *)((u8 *)widget + 0x254));
         Abend_Log(lbl_8033DA90, *(s32 *)((u8 *)widget + 0x258));
-        *(s32 *)((u8 *)widget + 0x254) = fn_802ECF08(
+        *(s32 *)((u8 *)widget + 0x254) = movieOpen(
             *(s32 *)((u8 *)widget + 0x258),
             *(u8 *)((u8 *)widget + 0x25C) == 0);
     }

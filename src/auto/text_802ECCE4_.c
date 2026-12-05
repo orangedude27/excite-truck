@@ -2,7 +2,7 @@
 // Symbol guide (the project cannot rename game symbols yet): copyMovieName
 // (fn_802ECCE4), initMovieRecord (fn_802ECD68), popSingleMovie (fn_802ECDF4),
 // playSingleMovie (fn_802ECE48), retireSingleMovie (fn_802ECEC0), playUISingle
-// (fn_802ECEC4), hasSingleMovie (fn_802ECEEC), openMovieRecord (fn_802ECF08),
+// (fn_802ECEC4), hasSingleMovie (fn_802ECEEC), openMovieRecord (movieOpen),
 // movieNameMatches (fn_802ECF90), playMovie (fn_802ECFEC), destroyMovie
 // (fn_802ECFF4), setupMovieDraw (fn_802ED038), movieFinished (fn_802ED040).
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -104,7 +104,7 @@ s32 fn_802ECDF4(void) {
 s32 fn_802ECE48(char *movieName) {
     /* Play one movie by itself: make a node for it and put it at the head of the
      * single-movie list lbl_805600F8, whose head record answers every movie request
-     * (fn_802ECF08 hands that record out instead of opening one, and fn_802ECF90
+     * (movieOpen hands that record out instead of opening one, and fn_802ECF90
      * finds any name a match for it). The node is freed and 0 returned when the
      * movie cannot be opened. */
     SingleMovieInfo *node;
@@ -164,7 +164,7 @@ s32 fn_802ECF04(void) {
  * chained into the movie list, so the caller owns it (fn_802ECFF4 destroys it).
  * While one "single_movie_info" record stands in for every movie, that record
  * answers for every name and nothing is allocated. */
-void *fn_802ECF08(void *movieName, s32 mode) {
+void *movieOpen(void *movieName, s32 mode) {
     MoviePlayInfo *record;
     if (fn_802ECEEC() != 0) {
         return (void *)lbl_805600F8;
