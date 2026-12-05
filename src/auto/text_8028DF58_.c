@@ -392,6 +392,11 @@ extern "C" void addCacheEntry(void *, int, const char *);
 extern "C" void appendToList(void *, int);
 extern "C" void noopPostCreateHook(int, int);
 extern "C" int loadParticleEmitter(const char *tableName) {
+    /* Resolve a particle table name to its emitter.  A cache hit bumps the entry's
+     * refcount and returns the cached emitter; a miss resolves the table resource
+     * (fn_802AE414), parses it into 0x8C bytes of effect args, builds a new 0xB0-byte
+     * "partman" emitter from them, then caches it by name and files it in the main
+     * emitter list. */
     class TableObject {
     public:
         virtual void v0();
@@ -399,31 +404,30 @@ extern "C" int loadParticleEmitter(const char *tableName) {
         virtual void v2();
         virtual int GetResourceId(const char *name);
     };
-    int instance;
-    TableObject *tableObject;
+    int emitter;
+    TableObject *table;
     volatile int cachedIndex = -1;
-    /* Look up a named table entry in the cache, or load and register a new instance if it is not found. */
     if (findCacheEntryByName(emitterCache, (int)tableName, (int *)&cachedIndex) != 0) {
         char *entry = (char *)&emitterCache[0] + cachedIndex * 0x18;
         *(int *)(entry + 0x14) += 1;
         return *(int *)(entry + 0x10);
     }
-    int loadState[35];
-    clearEffectArgs(loadState);
-    tableObject = (TableObject *)fn_802AE414(tableName);
-    if (tableObject == 0) {
+    int effectArgs[35];
+    clearEffectArgs(effectArgs);
+    table = (TableObject *)fn_802AE414(tableName);
+    if (table == 0) {
         Abend_Panic(particleTableNotFound, tableName);
     }
-    fn_8028E654(loadState, tableObject);
-    instance = operatorNew(0xB0, &partmanAllocTag);
-    if (instance != 0) {
-        int resourceId = tableObject->GetResourceId((const char *)&textureResourceName);
-        instance = fn_8028F7AC((void *)instance, loadState, resourceId);
+    fn_8028E654(effectArgs, table);
+    emitter = operatorNew(0xB0, &partmanAllocTag);
+    if (emitter != 0) {
+        int resourceId = table->GetResourceId((const char *)&textureResourceName);
+        emitter = fn_8028F7AC((void *)emitter, effectArgs, resourceId);
     }
-    addCacheEntry(emitterCache, instance, tableName);
-    appendToList(&lbl_804B34B0, instance);
-    noopPostCreateHook((int)tableName, instance);
-    return instance;
+    addCacheEntry(emitterCache, emitter, tableName);
+    appendToList(&lbl_804B34B0, emitter);
+    noopPostCreateHook((int)tableName, emitter);
+    return emitter;
 }
 #pragma cplusplus off
 #pragma pop
