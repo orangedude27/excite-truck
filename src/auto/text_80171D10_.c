@@ -1895,7 +1895,7 @@ void fn_80174918(void *arg0, int arg1) {
     extern int fn_80171D38(int);
     extern void fn_80139318(void *, int, int, float);
     extern void fn_80147940(void *, void *, void *, int);
-    extern void fn_80130978(void *, int, float);
+    extern void formatTenthsTime(void *, int, float);
     extern void fn_801475D0(void *, void *, void *, void *, ...);
     extern void hudDrawWidgetPair(void *, const char *, const char *, int);
     extern void boundedSprintf(void *, int, void *, float);
@@ -2012,7 +2012,7 @@ void fn_80174918(void *arg0, int arg1) {
         } else {
             x = *(float *)((unsigned char *)arg0 + 0x19C) - fn_801E7E18();
             x = lbl_80561A44 > x ? lbl_80561A44 : x;
-            fn_80130978(tmpBuf, 0x20, x);
+            formatTenthsTime(tmpBuf, 0x20, x);
         }
         count = *(int *)((unsigned char *)arg0 + 0x170);
         i = 0;
@@ -2181,7 +2181,7 @@ extern int isChallengeTaskActive(void), getStatTableValue(void), GetPlayerCarInd
 extern float fn_801E7E18(void);
 extern void drawCountdownTimer(void), getStatHandlerRank(void), notifyScoreOverlayUpdate(int, int);
 extern void *getLocalizedText(const char *);
-extern void fn_80130978(void *, int, float);
+extern void formatTenthsTime(void *, int, float);
 extern float parseScaledTextNumber(void *, void *);
 extern void hudDrawWidgetPair(void *, const char *, const char *, int);
 extern void hudPrintFormatted(void *, void *, void *, ...);
@@ -2252,7 +2252,7 @@ extern "C" int updateCrushResultsHud(void *overlay, int player) {
        hudPrintFormatted(line1,line2,getLocalizedText(labels+0x638),HudEase(ease));
        fade=*(float *)((char *)overlay+0x19c)-fn_801E7E18();
        seconds=lbl_80561A44; seconds = seconds > fade ? seconds : fade;
-       fn_80130978(frame.text2,0x14,seconds);
+       formatTenthsTime(frame.text2,0x14,seconds);
        frame.rect2.a=*(int *)panel;
        { int cword; int bword; bword=*(volatile int *)((char *)panel+4); cword=*(volatile int *)((char *)panel+8); *(int *)&frame.rect2.b=bword; frame.rect2.c=cword; } frame.rect2.d=*(int *)((char *)panel+12); frame.rect2.e=*(float *)((char *)panel+16); frame.rect2.f=*(int *)((char *)panel+20); frame.rect2.g=*(int *)((char *)panel+24); frame.rect2.h=*(int *)((char *)panel+28);
        frame.rect2.b+=lbl_80561A54*parseScaledTextNumber(&frame.rect2,frame.text2);

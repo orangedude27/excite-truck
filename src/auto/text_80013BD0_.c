@@ -62,7 +62,7 @@ extern f32 fn_80011EB0(s32);
 extern f32 lbl_80560378, lbl_8056037C, lbl_80560380, lbl_80560384, lbl_80560388;
 extern void Abend_Panic(void *, ...);
 extern void fn_80147230(void *, void *, ...);
-extern void fn_80130978(void *, s32, f32);
+extern void formatTenthsTime(void *, s32, f32);
 typedef struct { char pad0[4]; int f4; char pad8[4]; void *fC; char pad10[0x20]; void *f30; } State148;
 f32 fn_80013D60(f32);
 void updateLapInfoHudDisplay(void *);
@@ -283,7 +283,7 @@ void fn_80013EDC(void *arg0, void *name, s32 mode, char *first, char *second, f3
             CP8(R5, q);
             R5.x = L.x + L.e;
             R5.y = L.y + L.f * (f32)n;
-            fn_80130978(b2, 20, farg1);
+            formatTenthsTime(b2, 20, farg1);
             fn_80147230(&R5, b2);
         }
         n++;
@@ -304,7 +304,7 @@ void fn_80013EDC(void *arg0, void *name, s32 mode, char *first, char *second, f3
             CP8(R7, q);
             R7.x = L.x + L.e;
             R7.y = L.y + L.f * (f32)n;
-            fn_80130978(b3, 20, farg2);
+            formatTenthsTime(b3, 20, farg2);
             fn_80147230(&R7, b3);
         }
     }

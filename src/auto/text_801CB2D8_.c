@@ -548,7 +548,7 @@ void fn_801CBD04(void *arg0) {
     } while (0)
 extern void *fn_8001285C(s32);
 extern char *getLocalizedText(char *);
-extern void fn_80130978(void *, s32, f32);
+extern void formatTenthsTime(void *, s32, f32);
 extern void formatGroupedInt(void *, s32, s32);
 extern char *__AXGetStackHead(s32);
 extern f32 getStatCurrentValue(void *);
@@ -600,14 +600,14 @@ void fn_801CBD48(void *arg0, void *arg1) {
         ((s32 (*)(void *, f32))evaluateFloatStat)(sp8, *(f32 *)((u8 *)lbl_8055E884 + 0x2B8)) != 0) {
         STRNCPY_801CBD48(obj + 0x19C, lbl_8055AB30, 100);
         STRNCPY_801CBD48(obj + 0x200, s1, 100);
-        fn_80130978(obj + 0x188, 0x14, *(f32 *)((u8 *)lbl_8055E884 + 0x2B8));
+        formatTenthsTime(obj + 0x188, 0x14, *(f32 *)((u8 *)lbl_8055E884 + 0x2B8));
     } else {
         STRNCPY_801CBD48(obj + 0x200, lbl_8055AB30, 100);
         STRNCPY_801CBD48(obj + 0x19C, s2, 100);
         if (statValueIsSet(sp8)) {
-            fn_80130978(obj + 0x188, 0x14, getStatCurrentValue(sp8));
+            formatTenthsTime(obj + 0x188, 0x14, getStatCurrentValue(sp8));
         } else {
-            fn_80130978(obj + 0x188, 0x14, -lbl_80558DC0[0]);
+            formatTenthsTime(obj + 0x188, 0x14, -lbl_80558DC0[0]);
         }
     }
     formatGroupedInt(obj + 0x14C, 0x14, *(s32 *)((u8 *)lbl_8055E884 + 0x2AC));
@@ -616,9 +616,9 @@ void fn_801CBD48(void *arg0, void *arg1) {
         STRNCPY_801CBD48(obj + 0x160, v != -1 ? __AXGetStackHead(v) : lbl_8055AB30, 0x14);
     }
     if (*((u8 *)lbl_8055E884 + 0x2BC) != 0) {
-        fn_80130978(obj + 0x174, 0x14, *(f32 *)((u8 *)lbl_8055E884 + 0x2B8));
+        formatTenthsTime(obj + 0x174, 0x14, *(f32 *)((u8 *)lbl_8055E884 + 0x2B8));
     } else {
-        fn_80130978(obj + 0x174, 0x14, -lbl_80558DC0[0]);
+        formatTenthsTime(obj + 0x174, 0x14, -lbl_80558DC0[0]);
     }
     fn_8001BB0C(fn_8000DA10(), key[0], key[1]);
     slot = obj + 0x20;
@@ -627,11 +627,11 @@ void fn_801CBD48(void *arg0, void *arg1) {
         if (e != 0) {
             formatGroupedInt(slot, 0x14, e[1]);
             STRNCPY_801CBD48(slot + 0x14, e[2] != -1 ? __AXGetStackHead(e[2]) : lbl_8055AB30, 0x14);
-            fn_80130978(slot + 0x28, 0x14, *(f32 *)&e[3]);
+            formatTenthsTime(slot + 0x28, 0x14, *(f32 *)&e[3]);
         } else {
             STRNCPY_801CBD48(slot, lbl_8055AB34, 0x14);
             STRNCPY_801CBD48(slot + 0x14, lbl_8055AB34, 0x14);
-            fn_80130978(slot + 0x28, 0x14, -lbl_80558DC0[0]);
+            formatTenthsTime(slot + 0x28, 0x14, -lbl_80558DC0[0]);
         }
     }
     STRNCPY_801CBD48(obj + 0x264, fn_8000DB34(fn_8000DA10()), 0x12);

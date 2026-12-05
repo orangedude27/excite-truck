@@ -677,7 +677,7 @@ static inline void time_append2(char *dstp, int sizep, char *str) {
 void fn_80130980(char *out, int size, int level, float t);
 /* Format `seconds` into `out` (capacity `size`) down to tenths of a second:
  * convenience wrapper that calls the general time formatter at level 3. */
-void fn_80130978(char *out, int size, float seconds) { fn_80130980(out, size, 3, seconds); }
+void formatTenthsTime(char *out, int size, float seconds) { fn_80130980(out, size, 3, seconds); }
 
 void fn_80130980(char *out, int size, int level, float seconds) {
     char buf[100];

@@ -783,7 +783,7 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern char lbl_80558CBC;
     extern char lbl_80558CC4;
     extern char lbl_80558CCC;
-    extern int fn_80130978();
+    extern int formatTenthsTime();
     extern int fn_801308E4();
     extern int getLocalizedText();
     extern int boundedSprintf();
@@ -799,7 +799,7 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         f32 f = *(f32 *)&a1;
         switch (arg0 & 0x1FC00) {
         case 0x400:
-            ((void (*)(void *, s32, f32))fn_80130978)((void *)a2, a3, f);
+            ((void (*)(void *, s32, f32))formatTenthsTime)((void *)a2, a3, f);
             break;
         case 0x800:
             ((void (*)(void *, s32, s32, f32))fn_801308E4)((void *)a2, a3, 1, f);

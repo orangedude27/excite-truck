@@ -11,7 +11,7 @@ extern void fn_8001BC38(void *, void *, void *, void *, int);
 extern int fn_8001BD6C(void *, void *);
 extern int statValueIsSet(void *);
 extern void fn_8001BD38(void *, void *, int);
-extern void fn_80130978(void *, int, float);
+extern void formatTenthsTime(void *, int, float);
 extern void fn_8001BD54(void *, void *);
 extern void *fn_80016510(int);
 extern int stricmp(const char *, const char *);
@@ -327,7 +327,7 @@ extern "C" int fn_8025E678(void) {
                     fn_8001BD38(buf2, dest3, 0x14);
                     *(int *)(recPtr + 0x144) = 2;
                 } else {
-                    fn_80130978(dest3, 0x14, -lbl_80558DC0[0]);
+                    formatTenthsTime(dest3, 0x14, -lbl_80558DC0[0]);
                     *(int *)(recPtr + 0x144) = 0;
                     *(unsigned char *)(*(char **)(base + 0x300) + 0x25) = 0;
                 }
@@ -574,7 +574,7 @@ extern "C" int fn_8025ECBC(void)
         }
         else
         {
-          fn_80130978(dest3, 0x14, -lbl_80558DC0[0]);
+          formatTenthsTime(dest3, 0x14, -lbl_80558DC0[0]);
           *((int *) (recPtr_a1 + 0x144)) = 0;
           *((unsigned char *) ((*((char **) (base + 0x300))) + 0x25)) = 0;
         }
@@ -802,7 +802,7 @@ extern void fn_8001BC38(void *, void *, void *, void *, int);
 extern int fn_8001BD6C(void *, void *);
 extern int statValueIsSet(void *);
 extern void fn_8001BD38(void *, void *, int);
-extern void fn_80130978(void *, int, float);
+extern void formatTenthsTime(void *, int, float);
 extern void fn_8001BD54(void *, void *);
 extern void *fn_80016510(int);
 extern int stricmp(const char *, const char *);
@@ -998,7 +998,7 @@ extern "C" void fn_8025F46C(void *arg0)
                 fn_8001BD38(buf2, dest3, 0x14);
                 *(int *) (recPtr + 0x144) = 2;
             } else {
-                fn_80130978(dest3, 0x14, -lbl_80558DC0[0]);
+                formatTenthsTime(dest3, 0x14, -lbl_80558DC0[0]);
                 *(int *) (recPtr + 0x144) = 0;
             }
         } else if (fn_8001BD6C(buf1, buf2) != 0) {
@@ -1008,7 +1008,7 @@ extern "C" void fn_8025F46C(void *arg0)
             fn_8001BD38(buf2, dest3, 0x14);
             *(int *) (recPtr + 0x144) = 2;
         } else {
-            fn_80130978(dest3, 0x14, -lbl_80558DC0[0]);
+            formatTenthsTime(dest3, 0x14, -lbl_80558DC0[0]);
             *(int *) (recPtr + 0x144) = 0;
         }
         *((unsigned char *) (*(void **) (walk + 0x300)) + 0x25) = 0;

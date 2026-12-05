@@ -71,7 +71,7 @@ extern char lbl_80330B7C[];
 extern char lbl_80330B8C[];
 extern char lbl_8055A248;
 extern char lbl_8055A268;
-extern void fn_80130978(void *, s32, f32);
+extern void formatTenthsTime(void *, s32, f32);
 extern void hudDrawWidgetPair(void *, const char *, const char *, s32);
 extern void fn_801475D0(void *, const char *, const char *, ...);
 extern void fn_8016A438(void);
@@ -1843,7 +1843,7 @@ extern "C" int drawCrushHudInfoPanels(void *master, int playerIndex) {
 #define challengeSubtaskActive isChallengeTaskActive
 #define notifyScoreGrade notifyScoreOverlayUpdate
 #define formatScore formatGroupedInt
-#define formatSeconds fn_80130978
+#define formatSeconds formatTenthsTime
 #define lookupMessage getLocalizedText
 #define measureTextWidth parseScaledTextNumber
 #define setupUiElement hudDrawWidgetPair
@@ -2588,7 +2588,7 @@ void fn_8016FD9C(const f32 *timeSeconds, void *uiElement) {
     char formattedTime[0x20];
     f32 rawTime = *timeSeconds;
     f32 clampedTime = (0.0f > rawTime) ? 0.0f : rawTime;
-    fn_80130978(formattedTime, 0x20, clampedTime);
+    formatTenthsTime(formattedTime, 0x20, clampedTime);
     hudDrawWidgetPair(uiElement, lbl_80330B7C, lbl_80330B8C, 0);
     fn_801475D0(uiElement, (const char *)&lbl_8055A248, (const char *)&lbl_8055A268, formattedTime);
 }

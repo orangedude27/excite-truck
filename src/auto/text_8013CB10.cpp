@@ -346,7 +346,7 @@ extern "C" void drawCountdownTimer(void);
 extern "C" s32 isChallengeTaskActive(void);
 extern "C" void getStatHandlerRank(void);
 extern "C" s32 getStatTableValue(void);
-extern "C" void fn_80130978(void *, s32, f32);
+extern "C" void formatTenthsTime(void *, s32, f32);
 extern "C" f32 parseScaledTextNumber(void *, const char *);
 extern "C" void hudDrawWidgetPair(void *, const char *, const char *, s32);
 extern "C" f32 lbl_805614C0, lbl_805614D0, lbl_8056150C, lbl_80561588, lbl_805615AC;
@@ -4248,7 +4248,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
                 int player=GetPlayerCarIndex(0);
                 f32 number=*(f32 *)(*(u8 **)(hud+0xb8)+player*0x12c+0x108);
                 char text[0x14];
-                fn_80130978(text,0x14,number);
+                formatTenthsTime(text,0x14,number);
                 HudTextStyle local;
                 HudTextStyle *src=(HudTextStyle *)style;
                 local.a=src->a;
@@ -5100,7 +5100,7 @@ extern "C" s32 drawScoreHudInfoPanels(void *hudObj, s32 playerIndex) {
                 int player=GetPlayerCarIndex(0);
                 f32 number=*(f32 *)(*(u8 **)(hud+0xb8)+player*0x12c+0x108);
                 char text[0x14];
-                fn_80130978(text,0x14,number);
+                formatTenthsTime(text,0x14,number);
                 HudTextStyle local;
                 HudTextStyle *src=(HudTextStyle *)style;
                 local.a=src->a;
