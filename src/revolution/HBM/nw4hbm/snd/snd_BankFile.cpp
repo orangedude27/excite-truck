@@ -35,6 +35,9 @@ bool BankFileReader::IsValidFileHeader(const void* bankData) {
     return true;
 }
 
+// Construct a BankFileReader over a bank file: validate the header, then
+// resolve the data block and wave block pointers from the header's offsets,
+// asserting each block's signature.
 BankFileReader::BankFileReader(const void* bankData) :
     mHeader(NULL),
     mDataBlock(NULL),
