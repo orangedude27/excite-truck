@@ -30,7 +30,7 @@ typedef struct DefaultControl {
 } DefaultControl;
 #define NUM_DEFAULT_CONTROLS 0x11
 
-/* One row of the control list at lbl_802FA0A8 (0x1D rows), which get_control_info
+/* One row of the control list at gControlInfoTable (0x1D rows), which get_control_info
    (fn_8023DC38) searches by name; see the "get_control_info: %s was not found in
    all_controls." check there. */
 typedef struct ControlInfo {
@@ -56,7 +56,7 @@ extern void refreshControlBindings(void *);
   extern s32 fn_8023DD4C(void);
   extern char gDefaultControls[];
   extern s32 stricmp(const char *, const char *);
-  extern char lbl_802FA0A8[];
+  extern char gControlInfoTable[];
   extern char lbl_80341B9C[];
   extern s32 Abend_Panic(const char *, ...);
   extern char *lbl_8055BBA0;
@@ -327,7 +327,7 @@ void applyControlDefaults(void *context, int skipLookup, int flag) {
     locals.spC = (int)context;
     locals.sp14 = (char)zero;
     targetBase = (char *)context + 8;
-    entry = (Entry *)lbl_802FA0A8;
+    entry = (Entry *)gControlInfoTable;
     index = 0;
     do {
         foundEntry = fn_8023DCCC(entry->name);
@@ -404,11 +404,11 @@ char *fn_8023DC38(char *controlName) {
     char **entry;
     s32 index;
 
-    entry = (char **)&lbl_802FA0A8;
+    entry = (char **)&gControlInfoTable;
     index = 0;
     while (index < 0x1D) {
         if (stricmp(*(char **)(entry + 1), controlName) == 0) {
-            return (char *)&lbl_802FA0A8 + (index * 8);
+            return (char *)&gControlInfoTable + (index * 8);
         }
         entry += 2;
         index += 1;
@@ -886,7 +886,7 @@ void fn_8023E550(int record) {
   extern s32 fn_8023DD4C(void);
   extern char gDefaultControls[];
   extern s32 stricmp(const char *, const char *);
-  extern char lbl_802FA0A8[];
+  extern char gControlInfoTable[];
   extern char lbl_80341B9C[];
   extern s32 Abend_Panic(const char *, ...);
   #pragma cplusplus on
