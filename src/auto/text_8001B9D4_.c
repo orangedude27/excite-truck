@@ -267,7 +267,7 @@ void fn_8001BBBC(EntryRef *out, s32 encoded) {
 s32 ARCGetStartOffset(void *info) { return ((s32 *)info)[2]; }
 
 /* Address helper: returns a pointer to the field at offset +0x14 of `record`.
- * Called through casts by field accessors such as fn_8001BEC4 / fn_8001C0A0. */
+ * Called through casts by field accessors such as getStatBaseValue / fn_8001C0A0. */
 s32 fn_8001BC18(s32 record) { return record + 0x14; }
 
 /* Address helper: returns a pointer to the field at offset +0x1C of `record`.
@@ -405,7 +405,7 @@ void *fn_8001BE94(void *dest, int val, size_t count) {
 s32 fn_8001BC18(s32 arg0);
 #pragma dont_inline reset
 /* Read the f32 field at offset +0x14 of record via its accessor. */
-f32 fn_8001BEC4(s32 record) {
+f32 getStatBaseValue(s32 record) {
     return *(f32 *)((s32 (*)(s32))fn_8001BC18)(record);
 }
 
@@ -441,7 +441,7 @@ s32 evaluateFloatStat(s32 arg0, f32 threshold) {
     if (statValueIsSet((void *)arg0) != 0) {
         limit = fn_8001BEE8(arg0);
     } else {
-        limit = fn_8001BEC4(arg0);
+        limit = getStatBaseValue(arg0);
     }
     temp_r3 = getStatTypeWord((void *)arg0);
     mode = temp_r3 & 0x60000;
