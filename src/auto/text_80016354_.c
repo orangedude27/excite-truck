@@ -197,7 +197,7 @@ void *findRecordByName(const char *name, int matchIndex) {
 /* Look up the 0xA8-byte entry whose +0x2C name matches `name`; if its flags at
  * +0xA0 mark it as an alias (bit 1), follow the target id at +0x8 to the real
  * entry. Return the resolved entry's name field (+0x2C). */
-void *fn_80016720(const char *name) {
+void *resolveRecordName(const char *name) {
     void *entry = findRecordByName(name, 0);
     if (*(int *)((char *)entry + 0xA0) & 2) {
         entry = (void *)fn_80016544(*(int *)((char *)entry + 8));

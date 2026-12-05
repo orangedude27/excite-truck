@@ -638,7 +638,7 @@ zero:
     return 0;
 }
 
-extern void *fn_80016720(const char *);
+extern void *resolveRecordName(const char *);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -654,7 +654,7 @@ int __repair_phase_arg0;
     register char *valueTable;
   arg0 = arg0_in;
 
-    name = (char *)fn_80016720(arg1);
+    name = (char *)resolveRecordName(arg1);
     total = 0;
     region = table + fn_8000DA10() * 0x820;
     offset = arg0 * 4;
@@ -705,7 +705,7 @@ int __repair_phase_arg0;
     s32 entryOffset;
     if (fn_8001FD24() == 0)
         return;
-    canonicalName = (char *)fn_80016720(objectName);
+    canonicalName = (char *)resolveRecordName(objectName);
     rowPtr = sPendingAchievementsBlock;
     curEntry = (AchEntry *)(rowPtr + ACH_NAME_OFFSET);
     foundIndex = -1;
