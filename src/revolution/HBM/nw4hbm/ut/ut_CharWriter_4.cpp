@@ -366,6 +366,8 @@ void CharWriter::SetupGXDefault() {
 }
 
 void CharWriter::SetupGXWithColorMapping(Color min, Color max) {
+    // Two TEV stages: modulate the glyph texture by a min-to-max colour
+    // gradient, then restore the vertex format.
     SetupGXCommon();
 
     GXSetNumTevStages(2);
