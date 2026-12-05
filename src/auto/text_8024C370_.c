@@ -731,7 +731,7 @@ extern char lbl_80343F38[], lbl_80343F20[];
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_8024D248(void *keyboard) {
+void keyboardRefreshText(void *keyboard) {
     /* On-screen keyboard: recompute the text scale at +0x84 from the measured
        width of "BS" and the font's glyph height, then reset SHIFT to uppercase
        and copy its localized label into the 10-byte buffer at +0x6D. */
