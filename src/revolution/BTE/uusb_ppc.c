@@ -481,7 +481,7 @@ static void uusb_WriteBulkDataCB(long result, void* p_data)
         GKI_enable();
     }
 
-    if (usb.at_0x38 >= 5)
+    if (usb.bulk_write_count >= 5)
         return;
 
     if (usb.bulk_buffer_q.count == 0)
