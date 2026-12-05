@@ -1000,6 +1000,8 @@ SoundArchivePlayer::SeqLoadTask::SeqLoadTask(detail::SeqSound::NotifyAsyncEndCal
     Task(taskId),
     mMutex(mutex) {}
 
+// Loads the stream header file from the archive on the task thread and reports the
+// result (base address and header offset, or failure) through the completion callback.
 void SoundArchivePlayer::SeqLoadTask::Execute() {
     detail::SoundArchiveLoader loader(mSoundArchive);
     {
