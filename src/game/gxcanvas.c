@@ -863,7 +863,7 @@ void fn_802C3F00(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
             do {
                 i = sp1C;
                 do {
-                                          pixel = *src++;
+                    pixel = *src += 1;
                     i--;
                     {
                         s32 part = ((pixel >> 6) & 0x3E0) |
@@ -1090,63 +1090,118 @@ void fn_802C4388(int src, s32 x, s32 y, s32 x2, s32 y2, s32 dst, s32 dx, s32 dy)
   }
 }
 #pragma scheduling on
-void fn_802C4610(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    s32 sp1C, sp18, sp14, sp10, spC, sp8;
-    s32 i, widthBytes, skipSrc, skipDst, var_r6;
-    u32 *var_r31, *var_r3;
-    u32 temp_r8, temp_r30, var_r0, var_r7;
-    s32 temp_r29, temp_r10, temp_r11, temp_r12;
-    u8 red, green, blue;
+static inline u32 gxCanvasBlendRGBA(u32 src, u32 dst)
+{
+  u32 alpha = src >> 24;
+  u32 invAlpha;
+  s32 r;
+  s32 g;
+  s32 b;
+  if (alpha == 0)
+  {
+    return dst;
+  }
+  if (alpha == 0xFF)
+  {
+    return (dst & 0xFF000000) | (src & 0x00FFFFFF);
+  }
+  invAlpha = 0xFF - alpha;
+  r = ((invAlpha * (u8)(dst >> 16)) + (alpha * (u8)(src >> 16))) >> 8;
+  r += r >> 7;
+  g = ((invAlpha * (u8)(dst >> 8)) + (alpha * (u8)(src >> 8))) >> 8;
+  g += g >> 7;
+  b = ((invAlpha * (u8)dst) + (alpha * (u8)src)) >> 8;
+  b += b >> 7;
+  return ((dst & 0xFF000000) | (b & 0xFF)) | (((r & 0xFF) << 16) | ((g & 0xFF) << 8));
+}
+void fn_802C4610(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
+{
+  s32 sp1C;
+  s32 sp18;
+  s32 sp14;
+  s32 sp10;
+  s32 spC;
+  s32 sp8;
+  s32 i;
+  s32 widthBytes;
+  s32 skipSrc;
+  s32 skipDst;
+  u32 *var_r31;
+  u32 *var_r3;
+  u32 temp_r8;
+  u32 temp_r30;
+  u32 var_r0;
+  u32 var_r7;
+  s32 var_r6;
+  s32 temp_r29;
+  s32 temp_r10;
+  s32 temp_r11;
+  s32 temp_r12;
+  u8 red;
+  u8 green;
+  s32 blue;
+  sp8 = arg1;
+  spC = arg2;
+  sp10 = arg6;
+  sp14 = arg7;
+  sp1C = arg3 - arg1;
+  sp18 = arg4 - arg2;
+  if (fn_802C3170((void *) arg5, &sp10, &sp14, &sp8, &spC, &sp1C, &sp18) != 0)
+  {
+    var_r31 = (u32 *) fn_802C3060((void *) arg0, sp8, spC);
+    var_r3 = (u32 *) fn_802C3060((void *) arg5, sp10, sp14);
+    widthBytes = sp1C * 4;
+    skipSrc = ((*((s32 *) (((u8 *) arg0) + 0x10))) - widthBytes) / 4;
+    widthBytes = ((*((s32 *) (((u8 *) arg5) + 0x10))) - widthBytes) / 4;
+    do
+    {
+      var_r6 = sp1C;
+      loop_3:
+      temp_r8 = *var_r31;
 
-    sp8 = arg1;
-    spC = arg2;
-    sp10 = arg6;
-    sp14 = arg7;
-    sp1C = arg3 - arg1;
-    sp18 = arg4 - arg2;
-    if (gxCanvasClipBlitRect((void *)arg5, &sp10, &sp14, &sp8, &spC, &sp1C, &sp18) != 0) {
-        var_r31 = (u32 *)gxCanvasGetPixelAddr32((void *)arg0, sp8, spC);
-        var_r3 = (u32 *)gxCanvasGetPixelAddr32((void *)arg5, sp10, sp14);
-        widthBytes = sp1C * 4;
-        skipSrc = (*(s32 *)((u8 *)arg0 + 0x10) - widthBytes) / 4;
-        skipDst = (*(s32 *)((u8 *)arg5 + 0x10) - widthBytes) / 4;
-        do {
-            var_r6 = sp1C;
-loop_3:
-            temp_r8 = *var_r31;
-            var_r31++;
-            var_r0 = *var_r3;
-            temp_r30 = temp_r8 >> 24;
-            if (temp_r30 != 0) {
-                if (temp_r30 == 0xFF) {
-                    var_r0 = (var_r0 & 0xFF000000) | (temp_r8 & 0x00FFFFFF);
-                } else {
-                    temp_r29 = 0xFF - temp_r30;
-                    temp_r10 = (u8)(((temp_r29 * (u8)(var_r0 >> 16)) + (temp_r30 * (u8)(temp_r8 >> 16))) >> 8);
-                    red = (u8)temp_r10;
-                    temp_r10 = red + ((s32)red >> 7);
-                    temp_r11 = (u8)(((temp_r29 * (u8)(var_r0 >> 8)) + (temp_r30 * (u8)(temp_r8 >> 8))) >> 8);
-                    green = (u8)temp_r11;
-                    temp_r11 = green + ((s32)green >> 7);
-                    temp_r12 = (u8)(((temp_r29 * (u8)var_r0) + (temp_r30 * (u8)temp_r8)) >> 8);
-                    blue = (u8)temp_r12;
-                    temp_r12 = blue + ((s32)blue >> 7);
-                    var_r7 = ((u32)temp_r10 << 16);
-                    var_r7 |= (u32)temp_r11 << 8;
-                    var_r0 = (var_r0 & 0xFF000000) | (temp_r12 & 0xFF);
-                    var_r0 |= var_r7;
-                }
-            }
-            var_r6--;
-            *var_r3 = var_r0;
-            var_r3++;
-            if (var_r6 > 0) goto loop_3;
-            var_r31 += skipSrc;
-            var_r3 += skipDst;
-            i = sp18 - 1;
-            sp18 = i;
-        } while (i > 0);
+      var_r31++;
+      var_r0 = *var_r3;
+      temp_r30 = temp_r8 >> 24;
+      do {
+        if (temp_r30 == 0)
+        {
+          break;
+        }
+        if (temp_r30 == 0xFF)
+        {
+          var_r0 = (var_r0 & 0xFF000000) | (temp_r8 & 0x00FFFFFF);
+          break;
+        }
+        temp_r29 = 0xFF - temp_r30;
+        temp_r10 = (u8) (((temp_r29 * ((u8) (var_r0 >> 16))) + (temp_r30 * ((u8) (temp_r8 >> 16)))) >> 8);
+        red = (u8) temp_r10;
+        temp_r10 = red + (((s32) red) >> 7);
+        temp_r11 = (u8) (((temp_r29 * ((u8) (var_r0 >> 8))) + (temp_r30 * ((u8) (temp_r8 >> 8)))) >> 8);
+        green = (u8) temp_r11;
+        temp_r11 = green + (((s32) green) >> 7);
+        var_r7 = (u8) temp_r8;
+        temp_r12 = (u8) (((temp_r29 * ((u8) var_r0)) + (temp_r30 * (var_r7))) >> 8);
+        var_r7 = ((u32) temp_r10) << 16;
+        blue = (u8) temp_r12;
+        temp_r12 = blue + (((s32) blue) >> 7);
+        var_r0 = (var_r0 & 0xFF000000) | (temp_r12 & 0xFF);
+        var_r7 |= ((u32) temp_r11) << 8;
+        var_r0 |= var_r7 & 0xFFFF;
+      } while (0);
+      var_r6--;
+      *var_r3 = var_r0;
+      var_r3++;
+      if (var_r6 > 0)
+      {
+        goto loop_3;
+      }
+      var_r31 += skipSrc;
+      var_r3 += widthBytes;
+      i = sp18 - 1;
+      sp18 = i;
     }
+    while (i > 0);
+  }
 }
 
 extern int fn_800241CC(int); /* abs(): (v >> 31) ^ v - (v >> 31) */
