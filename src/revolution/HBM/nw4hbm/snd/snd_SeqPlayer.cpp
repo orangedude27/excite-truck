@@ -24,7 +24,52 @@ SeqPlayer::~SeqPlayer() {
     }
 }
 
+extern "C" void SeqPlayer_InitParam(SeqPlayer* self, int voices, NoteOnCallback* callback) {
+    self->mPreparedFlag = false;
+    self->mStartedFlag = false;
+    self->mPauseFlag = false;
+    self->mSkipFlag = false;
+    self->mHomeButtonMenuFlag = false;
+    self->mTempoRatio = 1.0f;
+    self->mTempoCounter = 416;
+    self->mExtVolume = 1.0f;
+    self->mExtPitch = 1.0f;
+    self->mExtPan = 0.0f;
+    self->mExtSurroundPan = 0.0f;
+    self->mExtPan2 = 0.0f;
+    self->mExtSurroundPan2 = 0.0f;
+    self->mPanRange = 1.0f;
+    self->mExtLpfFreq = 0.0f;
+    self->mOutputLineFlag = OUTPUT_LINE_MAIN;
+    self->mMainSend = 0.0f;
+    self->mMainOutVolume = 1.0f;
+
+    for (int i = 0; i < AUX_BUS_NUM; i++) {
+        self->mFxSend[i] = 0.0f;
+    }
+    for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++) {
+        self->mRemoteSend[i] = 0.0f;
+        self->mRemoteFxSend[i] = 0.0f;
+    }
+
+    self->mTickCounter = 0;
+    self->mVoiceOutCount = voices;
+
+    self->mParserParam.tempo = SeqPlayer::DEFAULT_TEMPO;
+    self->mParserParam.volume = 127;
+    self->mParserParam.priority = 64;
+    self->mParserParam.callback = callback;
+
+    for (int i = 0; i < SeqPlayer::LOCAL_VARIABLE_NUM; i++) {
+        self->mLocalVariable[i] = SeqPlayer::DEFAULT_VARIABLE_VALUE;
+    }
+    for (int i = 0; i < SeqPlayer::TRACK_NUM; i++) {
+        self->mTracks[i] = NULL;
+    }
+}
+
 void SeqPlayer::InitParam(int voices, NoteOnCallback* callback) {
+    // Reset all player parameters to their defaults and install the note-on callback.
     mPreparedFlag = false;
     mStartedFlag = false;
     mPauseFlag = false;
@@ -44,13 +89,17 @@ void SeqPlayer::InitParam(int voices, NoteOnCallback* callback) {
     mMainSend = 0.0f;
     mMainOutVolume = 1.0f;
 
-    for (int i = 0; i < AUX_BUS_NUM; i++) {
-        mFxSend[i] = 0.0f;
-    }
-    for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++) {
-        mRemoteSend[i] = 0.0f;
-        mRemoteFxSend[i] = 0.0f;
-    }
+    mFxSend[0] = 0.0f;
+    mFxSend[1] = 0.0f;
+    mFxSend[2] = 0.0f;
+    mRemoteSend[0] = 0.0f;
+    mRemoteFxSend[0] = 0.0f;
+    mRemoteSend[1] = 0.0f;
+    mRemoteFxSend[1] = 0.0f;
+    mRemoteSend[2] = 0.0f;
+    mRemoteFxSend[2] = 0.0f;
+    mRemoteSend[3] = 0.0f;
+    mRemoteFxSend[3] = 0.0f;
 
     mTickCounter = 0;
     mVoiceOutCount = voices;
@@ -60,12 +109,39 @@ void SeqPlayer::InitParam(int voices, NoteOnCallback* callback) {
     mParserParam.priority = 64;
     mParserParam.callback = callback;
 
-    for (int i = 0; i < LOCAL_VARIABLE_NUM; i++) {
-        mLocalVariable[i] = DEFAULT_VARIABLE_VALUE;
-    }
-    for (int i = 0; i < TRACK_NUM; i++) {
-        mTracks[i] = NULL;
-    }
+    mLocalVariable[0] = DEFAULT_VARIABLE_VALUE;
+    mLocalVariable[1] = DEFAULT_VARIABLE_VALUE;
+    mLocalVariable[2] = DEFAULT_VARIABLE_VALUE;
+    mLocalVariable[3] = DEFAULT_VARIABLE_VALUE;
+    mLocalVariable[4] = DEFAULT_VARIABLE_VALUE;
+    mLocalVariable[5] = DEFAULT_VARIABLE_VALUE;
+    mLocalVariable[6] = DEFAULT_VARIABLE_VALUE;
+    mLocalVariable[7] = DEFAULT_VARIABLE_VALUE;
+    mLocalVariable[8] = DEFAULT_VARIABLE_VALUE;
+    mLocalVariable[9] = DEFAULT_VARIABLE_VALUE;
+    mLocalVariable[10] = DEFAULT_VARIABLE_VALUE;
+    mLocalVariable[11] = DEFAULT_VARIABLE_VALUE;
+    mLocalVariable[12] = DEFAULT_VARIABLE_VALUE;
+    mLocalVariable[13] = DEFAULT_VARIABLE_VALUE;
+    mLocalVariable[14] = DEFAULT_VARIABLE_VALUE;
+    mLocalVariable[15] = DEFAULT_VARIABLE_VALUE;
+
+    mTracks[0] = NULL;
+    mTracks[1] = NULL;
+    mTracks[2] = NULL;
+    mTracks[3] = NULL;
+    mTracks[4] = NULL;
+    mTracks[5] = NULL;
+    mTracks[6] = NULL;
+    mTracks[7] = NULL;
+    mTracks[8] = NULL;
+    mTracks[9] = NULL;
+    mTracks[10] = NULL;
+    mTracks[11] = NULL;
+    mTracks[12] = NULL;
+    mTracks[13] = NULL;
+    mTracks[14] = NULL;
+    mTracks[15] = NULL;
 }
 
 /* Set up the sequence player: finish any previous setup, initialize parameters,
