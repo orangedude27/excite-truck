@@ -26837,9 +26837,10 @@ extern "C" u32 fn_800A4C04(u8 *bytes) { return (bytes[1] << 8) | bytes[0]; }
 
 extern "C" void fn_800A4C14(void *arg0, s32 arg1) {
     u8 *b = (u8 *)arg0;
+    u32 n = (u32)arg1;
     u32 i;
-    for (i = 0; i < (u32)arg1; i += 2) {
-        u8 t = b[i];
+    for (i = 0; i < n; i += 2) {
+        u8 t = ((u8 *)arg0)[i];
         b[i] = b[i + 1];
         b[i + 1] = t;
     }
