@@ -3217,7 +3217,7 @@ int fn_801C957C(int enabled)
 }
 
 #pragma pop
-void fn_801C95EC(f32 arg0) {
+void menuActivate(f32 arg0) {
     struct Entry {
         void *name;
         void (*callback)(void *);
@@ -3266,7 +3266,7 @@ s32 consoleTextKey(s32 arg0) {
   u32 temp;
     switch (arg0) {
     case 0xD:
-        ((void (*)(void))fn_801C95EC)();
+        ((void (*)(void))menuActivate)();
         break;
     case 0x126:
         fn_801C968C(-1);
@@ -3758,7 +3758,7 @@ void fn_801C9514(void);
 #define fast_forward_time fn_801C9514  /* ticks the game on by 0.1 s */
 #define menu_move         fn_801C968C  /* steps the menu item selection, wrapping */
 #define timeline_page     fn_801C96E4  /* entry list page = selection / 10 */
-#define menu_activate     fn_801C95EC  /* runs the selected menu entry */
+#define menu_activate     menuActivate  /* runs the selected menu entry */
 /* Key handler of the debug interlude overlay.  `key` is a debug keyboard code: a
  * typed character, or one of the cursor/Enter messages above 0x100.  While a
  * console text field is being typed into the key goes to the line editor
