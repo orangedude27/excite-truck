@@ -453,7 +453,7 @@ static void uusb_WriteCtrlDataCB(long result, void* p_data)
     {
         GKI_disable();
 
-        ++usb.at_0x48;
+        ++usb.ctrl_write_count;
 
         GKI_enable();
     }
