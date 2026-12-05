@@ -60,7 +60,7 @@ void fn_80018B70(void) {
 
 /* qsort comparator for unlockable records: order by value ascending, using the
  * original collection index as a stable tiebreaker when values are equal. */
-s32 fn_80018B7C(void *arg0, void *arg1) {
+s32 compareUnlockableEntries(void *arg0, void *arg1) {
     s32 diff;
 
     diff = ((UnlockableEntry *)arg0)->value - ((UnlockableEntry *)arg1)->value;
@@ -114,7 +114,7 @@ extern "C" void collectScheduleUnlockables(void) {
         }
         ++itemIndex;
     }
-    qsortWrapper(*(void **)lbl_80357E0C, *(int *)(lbl_80357E0C + 4), 0x14, fn_80018B7C);
+    qsortWrapper(*(void **)lbl_80357E0C, *(int *)(lbl_80357E0C + 4), 0x14, compareUnlockableEntries);
 }
 #pragma cplusplus reset
 #pragma push
