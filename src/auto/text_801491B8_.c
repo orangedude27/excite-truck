@@ -4253,7 +4253,7 @@ extern void *fn_801E7E3C(void);
 extern void fn_8000FBE4(void);
 extern void notifyScoreOverlayUpdate(s32, s32);
 extern s32 fn_80160A90(void);
-extern f32 fn_80147204(void *, void *);
+extern f32 parseScaledTextNumber(void *, void *);
 extern void hudPrintFormatted(void *, s32, void *, ...);
 extern void fn_80147CEC(void *, s32, s32, f32);
 extern void *fn_80013DF0(s32, f32);
@@ -4334,7 +4334,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
             *(s32 *)(buf60 + 0x18) = *(s32 *)(r30 + 0x18);
             *(s32 *)(buf60 + 0x1C) = *(s32 *)(r30 + 0x1C);
             GetRacerCount();
-            *(f32 *)(buf60 + 4) -= lbl_8056163C * fn_80147204(buf60, buf80);
+            *(f32 *)(buf60 + 4) -= lbl_8056163C * parseScaledTextNumber(buf60, buf80);
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
             hudPrintFormatted(buf60, r26, buf80, smooth);
@@ -4394,7 +4394,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
             *(s32 *)(buf8 + 0x18) = *(s32 *)(r30 + 0x18);
             *(s32 *)(buf8 + 0x1C) = *(s32 *)(r30 + 0x1C);
             GetRacerCount();
-            *(f32 *)(buf8 + 4) -= lbl_8056163C * fn_80147204(buf8, buf28);
+            *(f32 *)(buf8 + 4) -= lbl_8056163C * parseScaledTextNumber(buf8, buf28);
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
             hudPrintFormatted(buf8, r26, buf28, smooth);

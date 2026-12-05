@@ -1652,7 +1652,7 @@ extern "C" void DrawList_RestoreNormalMode(void);
 #pragma scheduling on
 #pragma pop
 #pragma dont_inline reset
-extern "C" f32 fn_80147204(void *value, const char *text) {
+extern "C" f32 parseScaledTextNumber(void *value, const char *text) {
     /* Parse a number from text (skipping a leading 0x01 tag byte), scaled by the
        value object's +0x10 field; return 0.0f when there is no value object. */
     if (value != 0) {

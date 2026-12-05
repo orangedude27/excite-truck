@@ -1822,7 +1822,7 @@ extern "C" int fn_80160998(void);
 extern "C" void fn_8000FBE4(void), fn_80160A74(void);
 extern "C" void notifyScoreOverlayUpdate(int,int);
 extern "C" unsigned char *getLocalizedText(const char *);
-extern "C" float fn_80147204(void *, void *);
+extern "C" float parseScaledTextNumber(void *, void *);
 extern "C" void hudPrintFormatted(void *, void *, void *, ...);
 static inline float HudEase(float t) {
     if (t < lbl_805619A4) return lbl_805619A4;
@@ -1845,7 +1845,7 @@ extern "C" int drawCrushHudInfoPanels(void *master, int playerIndex) {
 #define formatScore fn_801308F4
 #define formatSeconds fn_80130978
 #define lookupMessage getLocalizedText
-#define measureTextWidth fn_80147204
+#define measureTextWidth parseScaledTextNumber
 #define setupUiElement hudDrawWidgetPair
 #define drawPanelText hudPrintFormatted
 #define getPlayerNumber GetPlayerCarIndex
