@@ -114,7 +114,7 @@ int fn_802B1DA0(void *model) {
 
 extern void *lbl_8055F9BC;
 extern struct Unk802B2C98 lbl_804BE1FC;
-void fn_802B21D4(void **);
+void releaseItemResource(void **);
 void destroyMaterialPool(void **);
 void fn_80128668(void *);
 extern int lbl_8055CDB8;
@@ -254,7 +254,7 @@ void destroyMaterialRegistry(void) {
                     for (itemIndex = 0, itemOffset = 0; itemIndex < *(int *)((char *)material + 0x40c); itemOffset += 4, itemIndex++) {
                         item = *(void **)(*(char **)((char *)material + 0x408) + itemOffset);
                         if (item != 0) {
-                            fn_802B21D4((void **)((char *)item + 0xc));
+                            releaseItemResource((void **)((char *)item + 0xc));
                             fn_80128668(item);
                         }
                     }
@@ -331,7 +331,7 @@ void fn_802B218C(void *object) {
 
 #pragma push
 #pragma opt_common_subs off
-void fn_802B21D4(void **arg0) {
+void releaseItemResource(void **arg0) {
     void *ptr = *arg0;
     if (ptr != 0) {
         if (ptr != 0) {
