@@ -131,7 +131,7 @@ extern "C" const char lbl_8032ADDC[];
 extern "C" void *fn_8012CB44(void *, s32);
 extern "C" void fn_8012CA40(void *);
 extern "C" void waitForResourceLoad(s32, s32);
-extern "C" void fn_8012E5E4(void *, void *);
+extern "C" void removeNodeToFreeList(void *, void *);
 extern "C" void destroyMountRequest(void *);
 extern "C" s32 inUseListHead(void *);
 extern "C" void releaseStreamObject(s32);
@@ -1376,7 +1376,7 @@ extern "C" const char lbl_8032AB58[];
 extern "C" void *fn_8012BD98(const char *arg0, void **arg1, s32 arg2) {
     void *p;
     s32 tries;
-    p = findResourceSetByName(*arg1, arg0);
+    p = fn_8012BD3C(*arg1, arg0);
     if (p == 0) {
         tries = 0;
         do {
@@ -1386,14 +1386,14 @@ extern "C" void *fn_8012BD98(const char *arg0, void **arg1, s32 arg2) {
                 *(void **)((char *)p + 0xA8) = *arg1;
                 *arg1 = p;
             } else if (lbl_8055DFF9 != 0) {
-                Abend_Log(lbl_8032AB2C, arg0);
-                PumpSystemTasks();
+                fn_802E30C8(lbl_8032AB2C, arg0);
+                fn_80127464();
             }
             if (lbl_8055DFF9 != 0 && p == 0) ++tries;
             else break;
         } while (tries < 10);
         if (p == 0) {
-            Abend_Log(lbl_8032AB58, arg0);
+            fn_802E30C8(lbl_8032AB58, arg0);
             fn_8012748C(2);
         }
     } else ++*(s32 *)((char *)p + 0x9C);
@@ -2926,7 +2926,7 @@ extern "C" void releaseResourceSet(void *name) {
             while (entry != 0) {
                 if (stricmp((const char *)(entry + 0xC), (const char *)name) == 0) {
                     destroyMountRequest((void *)entry);
-                    fn_8012E5E4((void *)(effect + 8), (void *)entry);
+                    removeNodeToFreeList((void *)(effect + 8), (void *)entry);
                     removed = 1;
                     break;
                 }
@@ -2941,7 +2941,7 @@ extern "C" void releaseResourceSet(void *name) {
 #pragma scheduling reset
 
 /* RealName: ListRemoveNodeToFreeList (tentative). Removes targetNode from a singly-linked list whose head pointer is at list+0x8; if found, pushes it onto a free list whose head pointer is at list+0xC. */
-extern "C" void fn_8012E5E4(void *list, void *targetNode) {
+extern "C" void removeNodeToFreeList(void *list, void *targetNode) {
     void *node;
     s32 found;
     void **link;
