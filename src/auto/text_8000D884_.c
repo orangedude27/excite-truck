@@ -26,15 +26,16 @@ extern char lbl_802FC24C[];
 extern int fn_80128658(int);
 static inline void copyName(char *dst, const char *src) {
     int n = 0x12;
+    char *d = dst;
     char c;
     goto copy;
 check:
     if (--n > 0) goto copy;
-    dst[-1] = 0;
+    d[-1] = 0;
     return;
 copy:
     c = *src++;
-    *dst++ = c;
+    *d++ = c;
     if (c != 0) goto check;
 }
 
@@ -293,26 +294,46 @@ extern void fn_801345D8(char *, int, const char *, ...);
 #pragma use_lmw_stmw off
 void fn_8000DD98(void)
 {
+    typedef struct {
+        int state;
+        char name[0x14];
+    } IdentSlot;
+    typedef struct {
+        int activeSlot;
+        IdentSlot slots[4];
+        char names[4][0x12];
+        int ids[4];
+    } IdentTable;
+    #define COPY_NAME(dst_expr, src_expr) do { \
+        int _n = 0x12; \
+        char *_d = (dst_expr); \
+        const char *_s = (src_expr); \
+        char _c; \
+        goto _copy; \
+    _check: \
+        if (--_n > 0) goto _copy; \
+        _d[-1] = 0; \
+        break; \
+    _copy: \
+        _c = *_s++; \
+        *_d++ = _c; \
+        if (_c != 0) goto _check; \
+    } while (0)
     int i;
     int index;
-    int stringOffset;
-    int fieldOffset;
+    IdentTable *table;
 
-    *lbl_8055D46C = 0;
+    table = (IdentTable *)lbl_8055D46C;
+    table->activeSlot = 0;
     for (i = 0; i < 4; i++) {
-        *(int *)((char *)lbl_8055D46C + i * 0x18 + 4) = 0;
-        copyName((char *)lbl_8055D46C + i * 0x18 + 8, (char *)&lbl_80558A8C);
+        ((IdentTable *)lbl_8055D46C)->slots[i].state = 0;
+        copyName(((IdentTable *)lbl_8055D46C)->slots[i].name, (char *)&lbl_80558A8C);
     }
-    index = 0;
-    stringOffset = 0;
-    fieldOffset = 0;
-    for (; index < 4; index++) {
-        fn_801345D8((char *)lbl_8055D46C + stringOffset + 0x64, 0x12, lbl_802FC298, index + 1);
-        copyName((char *)lbl_8055D46C + stringOffset + 0x64,
-            getLocalizedText((char *)lbl_8055D46C + stringOffset + 0x64));
-        *(int *)((char *)lbl_8055D46C + fieldOffset + 0xAC) = -1;
-        stringOffset += 0x12;
-        fieldOffset += 4;
+    for (index = 0; index < 4; index++) {
+        fn_801345D8(((IdentTable *)lbl_8055D46C)->names[index], 0x12, lbl_802FC298, index + 1);
+        copyName(((IdentTable *)lbl_8055D46C)->names[index],
+            getLocalizedText(((IdentTable *)lbl_8055D46C)->names[index]));
+        ((IdentTable *)lbl_8055D46C)->ids[index] = -1;
     }
 }
 #pragma ctrloop reset
