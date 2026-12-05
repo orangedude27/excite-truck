@@ -744,17 +744,17 @@ extern "C" void refreshControlBindings(void *controlTable) {
             char c;
             char *fallbackText = gNothingLabel;
             int count = 0x14;
-            char *dst = frame.bindingText;
+            char *outText = frame.bindingText;
             goto read;
             do {
                 count--;
                 if (count <= 0) {
-                    dst[-1] = zero;
+                    outText[-1] = zero;
                     break;
                 }
             read:
                 c = *fallbackText++;
-                *dst++ = c;
+                *outText++ = c;
             } while ((signed char)c != 0);
         } else {
             fn_801A7E54(frame.bindingText, 0x14, &frame.lookupResult);
