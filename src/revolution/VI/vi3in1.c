@@ -477,6 +477,10 @@ static inline void __VISetTiming(VITiming timing) {
     WaitMicroTime(2);
 }
 
+/* Puts the VI into "Revolution mode" with default video settings: clocks the
+ * external DAC over I2C (CCSEL/oversampling, YUV selection from the DTV status,
+ * game timing, volume, VBI, CGMS/WSS/closed-caption/macrovision reset, 1.0 gamma)
+ * and pushes the cached values with the matching __VISet* senders. */
 void __VISetRevolutionModeSimple(void) {
     u32 dtv;
 
