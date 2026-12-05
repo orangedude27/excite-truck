@@ -194,28 +194,30 @@ void fn_80012954(void) {
 }
 
 #pragma use_lmw_stmw off
-/* Initialize/load resource data for the given id, append optional extra paths,
- * snapshot counts, format per-entry strings when requested, and finalize setup. */
-void loadModeResources(int arg0) {
+/* Initialize/load resource data for the given mode id: look up the mode info,
+ * reset the eve/contest counters, register optional extra value-file objects,
+ * sort the eve tables, and format per-contest-entry strings when the mode
+ * requests it; finally mark the resources ready. */
+void loadModeResources(int modeId) {
     char pathBuf[0x80];
     register char *strBase = evesValStrings;
     register char *entry;
     register int i;
-    void *resourceInfo;
-    int extraPath;
+    void *modeInfo;
+    int includeObject;
 
     fn_8013C804();
-    resourceInfo = getModeInfo(arg0);
+    modeInfo = getModeInfo(modeId);
     lbl_8055D514 = 0;
-    currentGameMode = *(int *)resourceInfo;
+    currentGameMode = *(int *)modeInfo;
     contestEntryCount = 0;
     lbl_8055D51C = 0;
     eveCount = 0;
     myoEveCount = 0;
 
-    extraPath = *(int *)((char *)resourceInfo + 8);
-    if (extraPath != 0) {
-        fn_80013618(extraPath);
+    includeObject = *(int *)((char *)modeInfo + 8);
+    if (includeObject != 0) {
+        fn_80013618(includeObject);
     }
     if (fn_8019B3C() != 0) {
         fn_80013618((int)(strBase + 0x128));
@@ -227,11 +229,11 @@ void loadModeResources(int arg0) {
     savedEveCount = (int)eveCount;
     savedContestCount = contestEntryCount;
 
-    if (*(unsigned char *)((char *)resourceInfo + 0x11) != 0) {
+    if (*(unsigned char *)((char *)modeInfo + 0x11) != 0) {
         entry = contestEntryTable;
         for (i = 0; i < savedContestCount; entry += 0x28, i++) {
             boundedSprintf(pathBuf, 0x80, strBase + 0x144,
-                        *(int *)((char *)resourceInfo + 4),
+                        *(int *)((char *)modeInfo + 4),
                         eveRecordTable + *(int *)(entry + 4) * 0x84 + 8,
                         getEventNameById(*(int *)(entry + 8)));
         }
