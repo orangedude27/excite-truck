@@ -265,9 +265,11 @@ end:
     uusb_issue_intr_read();
 }
 
+/* Bulk-read completion callback: on success copies the received ACL packet into a
+   pool-3 buffer, L2CAP-checks it, hands it to the HCI message-handler fiber,
+   frees the receive buffer and queues the next bulk read. */
 static void uusb_ReadBulkDataCB(long ret, void* p_args)
 {
-    HC_BT_HDR* p_buf = NULL;
     HC_BT_HDR* p_buf1 = NULL;
     HC_BT_HDR* p_recv_buf = p_args;
     int i;
