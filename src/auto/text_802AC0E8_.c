@@ -234,7 +234,7 @@ int fn_802AC4A8(const char *name, int table)
     extern void *sAnimViewerCount;
     extern char lbl_80349E38[];
     extern float lbl_80558DC4[];
-    extern int lbl_8055CD1C;
+    extern int sEmptyName;
     char *str = lbl_80349E38;
     LAnim *anim;
     void *set;
@@ -347,7 +347,7 @@ copied:
                 rec->ptr = loadFontTexture(str + 0x6C);
                 rec->w[2].f = scale * ((FltDefFn)(*(void ***)e)[10])(e, lbl_8055CCE8, lbl_80564AB4);
             }
-            rec->w[1].i = fn_802AC174(((StrDefFn)(*(void ***)e)[6])(e, lbl_8055CD14, (const char *)&lbl_8055CD1C));
+            rec->w[1].i = fn_802AC174(((StrDefFn)(*(void ***)e)[6])(e, lbl_8055CD14, (const char *)&sEmptyName));
             rec->w[0].i = fn_802AC1BC(((StrDefFn)(*(void ***)e)[6])(e, lbl_8055CD20, str + 0x78), 0);
             rec->w[3].s = ((StrFn)(*(void ***)e)[5])(e, lbl_8055CD04);
             if (*rec->w[3].s == '#') {
@@ -915,7 +915,7 @@ extern void fn_80238A80(int, int, int, const char *, ...);
 extern void fn_802389E4(void);
 extern char lbl_80349F84[];
 extern char lbl_80349F98[];
-extern int lbl_8055CD1C;
+extern int sEmptyName;
 extern void *sAnimViewerAnims[];
 void fn_802ADBB4(void) {
     /* Renders a debug overlay for the current animation entry: updates the time offset while
@@ -931,7 +931,7 @@ void fn_802ADBB4(void) {
     fn_8023895C();
     fn_80238B44(0, 0, 0x12C, 0x32, 0xC0000000);
     isValidIndex = (sAnimViewerIndex >= 0 && sAnimViewerIndex < (int)sAnimViewerCount);
-    fn_80238A80(10, 10, 0xC0FFFFFF, lbl_80349F84, sAnimViewerIndex, isValidIndex ? sAnimViewerAnims[sAnimViewerIndex] : &lbl_8055CD1C);
+    fn_80238A80(10, 10, 0xC0FFFFFF, lbl_80349F84, sAnimViewerIndex, isValidIndex ? sAnimViewerAnims[sAnimViewerIndex] : &sEmptyName);
     fn_80238A80(10, 30, 0xC0FFFFFF, lbl_80349F98, elapsedSeconds);
     fn_802389E4();
     if (sAnimViewerIndex >= 0 && sAnimViewerIndex < (int)sAnimViewerCount) {
