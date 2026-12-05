@@ -620,51 +620,58 @@ void fn_80117330(void *arg0) {
     }
 }
 
-void BinkMgr_SeekToFrame(void *arg0, s32 arg1) {
+void BinkMgr_SeekToFrame(void *bink, s32 frame) {
+    /* Seek the movie to frame `frame` (1-based; 0 also means the first frame):
+     * clear the in-callback flag at +0x2F8, refill the streams, and when going to
+     * the first frame stamp the restart watchdog (+0x2D8/+0x2DC: a restart more
+     * than 300000 ms after the previous one sets the +0x2DC flag).  The play
+     * offset at +0xE4 then moves to that frame's file position - taken from the
+     * per-frame offset table at +0xEC against the in-memory base at +0xE8 when
+     * the movie sits in a buffer, else through the +0xF4 seek callback - the
+     * streams refill once more and +0xC records the new frame. */
     s32 index;
     s32 now;
     s32 *entryOffsets;
-    s32 baseOffset;
+    s32 bufferBase;
     u32 startOffsetField;
     u32 endOffsetField;
     s32 startOffset;
     s32 endOffset;
     s32 (*seekCallback)(void *, s32, s32, s32, s32);
 
-    /* Seek to the requested block: update the current offset, refresh stream state, and run timeout checks. */
-    index = arg1;
-    if (arg1 != 0) index = arg1 - 1;
+    index = frame;
+    if (frame != 0) index = frame - 1;
 
-    *(s32 *)((u8 *)arg0 + 0x2F8) = 0;
-    if (*(s32 *)((u8 *)arg0 + 0x2E8) != 0) BinkMgr_RefillStreams(arg0);
+    *(s32 *)((u8 *)bink + 0x2F8) = 0;
+    if (*(s32 *)((u8 *)bink + 0x2E8) != 0) BinkMgr_RefillStreams(bink);
 
-    *(s32 *)((u8 *)arg0 + 0x10) = *(s32 *)((u8 *)arg0 + 0xC);
+    *(s32 *)((u8 *)bink + 0x10) = *(s32 *)((u8 *)bink + 0xC);
 
     if (index == 0) {
         now = binkGetTimeMs();
-        if (*(s32 *)((u8 *)arg0 + 0x2D8) == 0) *(s32 *)((u8 *)arg0 + 0x2D8) = now;
-        if ((u32)(now - *(u32 *)((u8 *)arg0 + 0x2D8)) > 0x493E0U) {
-            *(s32 *)((u8 *)arg0 + 0x2D8) = now;
-            *(s32 *)((u8 *)arg0 + 0x2DC) = 1;
+        if (*(s32 *)((u8 *)bink + 0x2D8) == 0) *(s32 *)((u8 *)bink + 0x2D8) = now;
+        if ((u32)(now - *(u32 *)((u8 *)bink + 0x2D8)) > 0x493E0U) {
+            *(s32 *)((u8 *)bink + 0x2D8) = now;
+            *(s32 *)((u8 *)bink + 0x2DC) = 1;
         }
     }
 
-    baseOffset = *(s32 *)((u8 *)arg0 + 0xE8);
-    if (baseOffset != 0) {
-        entryOffsets = *(s32 **)((u8 *)arg0 + 0xEC);
-        *(s32 *)((u8 *)arg0 + 0xE4) = baseOffset + ((entryOffsets[index] & ~1) - (entryOffsets[0] & ~1));
+    bufferBase = *(s32 *)((u8 *)bink + 0xE8);
+    if (bufferBase != 0) {
+        entryOffsets = *(s32 **)((u8 *)bink + 0xEC);
+        *(s32 *)((u8 *)bink + 0xE4) = bufferBase + ((entryOffsets[index] & ~1) - (entryOffsets[0] & ~1));
     } else {
-        entryOffsets = *(s32 **)((u8 *)arg0 + 0xEC);
+        entryOffsets = *(s32 **)((u8 *)bink + 0xEC);
         startOffsetField = index << 2;
         endOffsetField = (index + 1) << 2;
         startOffset = *(s32 *)((u8 *)entryOffsets + startOffsetField) & ~1;
         endOffset = *(s32 *)((u8 *)entryOffsets + endOffsetField) & ~1;
-        seekCallback = *(s32 (**)(void *, s32, s32, s32, s32))((u8 *)arg0 + 0xF4);
-        seekCallback((u8 *)arg0 + 0xF0, index, startOffset, *(s32 *)((u8 *)arg0 + 0xE4), endOffset - startOffset);
+        seekCallback = *(s32 (**)(void *, s32, s32, s32, s32))((u8 *)bink + 0xF4);
+        seekCallback((u8 *)bink + 0xF0, index, startOffset, *(s32 *)((u8 *)bink + 0xE4), endOffset - startOffset);
     }
 
-    if (*(s32 *)((u8 *)arg0 + 0x2E8) != 0) BinkMgr_RefillStreams(arg0);
-    *(s32 *)((u8 *)arg0 + 0xC) = index + 1;
+    if (*(s32 *)((u8 *)bink + 0x2E8) != 0) BinkMgr_RefillStreams(bink);
+    *(s32 *)((u8 *)bink + 0xC) = index + 1;
 }
 
 u32 fn_80116BD4(s32, s32, s32);
