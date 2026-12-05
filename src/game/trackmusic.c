@@ -938,7 +938,7 @@ void trackMusicUpdate(unsigned char mute) {
 }
 
  
-extern long fn_80145E70(void *);
+extern long createSaveObject(void *);
 extern long fn_802090D4(void *);
 extern long fn_80209110(void *);
 #pragma cplusplus on
@@ -956,7 +956,7 @@ extern long gTrackMusicCurrentSong;
 void fn_802108C8(void) {
 #define sTrackMusicResource lbl_8055EED4
 #define sTrackMusicHandle lbl_8055EEF0
-#define OverlayLayoutCreate fn_80145E70
+#define OverlayLayoutCreate createSaveObject
 #define sound_volume_open fn_802090D4
 #define kTrackMusicLayoutName lbl_8033C9BC  /* "tmuslyt.val" */
 #define kTrackMusicSoundName lbl_8033C9C8   /* "TrkMusDash" */

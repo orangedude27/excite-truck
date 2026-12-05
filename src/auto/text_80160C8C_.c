@@ -386,7 +386,7 @@ extern unsigned char lbl_8032F588[];
 // How the tutorial was lost, in the HUD object's word at +8.
 #define FAIL_REASON_STUNT 4
 #define FAIL_REASON_CRASH 2
-extern void *fn_80145E70(void *);
+extern void *createSaveObject(void *);
 extern void *RegisterTextureByName(void *, int);
 extern void *ArtSetGet(void *);
 void* fn_80160C8C(void* arg0, s32 arg1) {
@@ -832,8 +832,8 @@ extern "C" void fn_801617BC(void) {
     s32 *itemCountPtr;
     void *itemPtr;
 
-    lbl_8055E2E0 = fn_80145E70(lbl_8032F588 + 0x11C);
-    lbl_8055E2E4 = (int)fn_80145E70(lbl_8032F588 + 0x12C);
+    lbl_8055E2E0 = createSaveObject(lbl_8032F588 + 0x11C);
+    lbl_8055E2E4 = (int)createSaveObject(lbl_8032F588 + 0x12C);
     lbl_8055E2E8 = (int)RegisterTextureByName(lbl_8032F588 + 0x138, 0);
     lbl_8055E2EC = (int)RegisterTextureByName(lbl_8032F588 + 0x148, 0);
     lbl_8055E2F0 = (int)RegisterTextureByName(lbl_8032F588 + 0x158, 0);

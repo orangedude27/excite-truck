@@ -2724,7 +2724,7 @@ virtual Config73058 *section(const char *);
 };
 #pragma cplusplus reset
 extern void *fn_8000AC38(void);
-extern int fn_80145E70(const char *);
+extern int createSaveObject(const char *);
 extern int fn_801EA994(void);
 extern char *getDifficultySettingString(const char *);
 extern void *operatorNew(unsigned int, void *);
@@ -2756,7 +2756,7 @@ extern float lbl_80561AA4, lbl_80561AA8, lbl_80561AAC, lbl_80561AB0;
     unsigned char *entry;
     int carIndex;
     void *animPlayer;
-    *(int *)(crush + 0x1A8) = fn_80145E70(labels + 0x1FC);
+    *(int *)(crush + 0x1A8) = createSaveObject(labels + 0x1FC);
     *(int *)(crush + 0x170) = fn_801EA994();
     record = crush;
     initialTime = -1.0f;

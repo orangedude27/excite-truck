@@ -730,7 +730,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
 }
 #pragma pop
 
-extern int fn_80145E70(void *);
+extern int createSaveObject(void *);
 extern int fn_8001BA74(int);
 extern void fn_801CC8FC(void *);
 extern void fn_801CC8EC(void *);
@@ -759,8 +759,8 @@ void fn_801CC470(void) {
         fn_801CC8FC((char *)object + 0x18);
         fn_801CC8EC((char *)object + 0x29C);
         initSoundNameBlock((char *)object + 0x2C0);
-        *(int *)((char *)object + 0x40) = fn_80145E70(lbl_80337AC8 + 0x19C);
-        *(int *)((char *)object + 0x2A4) = fn_80145E70(lbl_80337AC8 + 0x1AC);
+        *(int *)((char *)object + 0x40) = createSaveObject(lbl_80337AC8 + 0x19C);
+        *(int *)((char *)object + 0x2A4) = createSaveObject(lbl_80337AC8 + 0x1AC);
         *((unsigned char *)object + 0x10) = 0;
         table = __AXFXGetLfoSinTable_801769CC();
         *(s32 *)object = table[0];

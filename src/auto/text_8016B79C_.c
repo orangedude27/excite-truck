@@ -1950,7 +1950,7 @@ f32 fn_8016E878(void) {
 
 extern char lbl_80330BC8[];
 extern char lbl_80330BD8[];
-extern void *fn_80145E70(const char *);
+extern void *createSaveObject(const char *);
 extern s32 operatorNew(s32, const char *);
 extern void *fn_802ADDD8(s32);
 extern void fn_8016EA9C(void *);
@@ -1993,7 +1993,7 @@ void fn_8016E918(void *owner) {
 #define managerTag      lbl_80330BD8
 
     void *artAnimManager;
-    *(void **)((u8 *)owner + 0x98) = fn_80145E70(freestyleConfig);
+    *(void **)((u8 *)owner + 0x98) = createSaveObject(freestyleConfig);
     artAnimManager = (void *)operatorNew(8, managerTag);
     if (artAnimManager != 0) {
         artAnimManager = ((void *(*)(void *, s32))fn_802ADDD8)(artAnimManager, 1);
@@ -3775,7 +3775,7 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
 }
 extern char lbl_80330BC8[];
 extern char lbl_80330BD8[];
-extern void *fn_80145E70(const char *);
+extern void *createSaveObject(const char *);
 extern s32 operatorNew(s32, const char *);
 extern void *fn_802ADDD8(s32);
 extern void fn_8016EA9C(void *);

@@ -60,7 +60,7 @@ extern void fn_80137C74(void);
 extern s32 __AXGetStackHead_80137CFC(s32);
 extern void fn_80129AEC(void);
 extern void *fn_801E86F8(s32);
-extern void *fn_80145E70(void *);
+extern void *createSaveObject(void *);
 extern s32 KERNEL_GetTimeMs(void);
 extern void fn_80176A00(s32);
 extern void fn_80179588(void);
@@ -778,7 +778,7 @@ void fn_80009534(void) {
     __AXGetStackHead_80137CFC(0);
     fn_80129AEC();
     p14 = fn_801E86F8(0);
-    lbl_8055D374 = fn_80145E70(p24 + 0x258);
+    lbl_8055D374 = createSaveObject(p24 + 0x258);
     var15 = 1;
     lbl_8055D36D = var15;
     lbl_8055D36C = var16;

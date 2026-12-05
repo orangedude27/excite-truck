@@ -800,7 +800,7 @@ extern "C" void fn_80145DD8(void *layout) {
 #pragma processor 750
 #pragma scheduling on
 #pragma small_data off
-extern "C" void fn_80145E70(s32 arg0) {
+extern "C" void createSaveObject(s32 arg0) {
     struct Config {
         virtual void *getObject(const char *);
         virtual void a1();
@@ -2319,7 +2319,7 @@ extern "C" void fn_80148244(void) {
 }
 
 /* Default answer of the adapter sub-object's virtual at slot 0x34 of vtable
-   lbl_8032D214 (installed by fn_80146C08 at +0x40 of the object fn_80145E70
+   lbl_8032D214 (installed by fn_80146C08 at +0x40 of the object createSaveObject
    builds).  That sub-object forwards most of its calls to its owner (kept at
    +4, see fn_80148250) and answers the rest with defaults (-1 index,
    DISABLED_ITEM_COLOR); this query has nothing to report, so it says no. */

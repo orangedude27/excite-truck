@@ -488,7 +488,7 @@ extern "C" void fn_8000F4F0(void)
 #pragma cplusplus reset
 void fn_8000F884(void) {
     extern s32 fn_800167F4(void);
-    extern s32 fn_80145E70(s32);
+    extern s32 createSaveObject(s32);
     extern s32 fn_80235FD8(s32);
     extern f32 getPictureWidth(s32, s32);
     extern f32 getPictureHeight(s32, s32);
@@ -517,7 +517,7 @@ void fn_8000F884(void) {
     ((void (*)(s32))fn_8000F3E8)((s32)(base + 0x238));
     ((void (*)(s32))fn_8000F498)((s32)(base + 0x244));
     dashFont = loadFontTexture((s32)(base + 0x250));
-    lbl_8055D4B0 = (UnkF22C *)fn_80145E70((s32)(base + 0x260));
+    lbl_8055D4B0 = (UnkF22C *)createSaveObject((s32)(base + 0x260));
     count = fn_800167F4();
     if (count > 1) {
         id = lbl_80558AA0;

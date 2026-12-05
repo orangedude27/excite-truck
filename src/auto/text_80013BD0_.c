@@ -29,7 +29,7 @@ extern u8 lbl_802FCBEC[], lbl_802FCBF8[], lbl_802FCBC8[];
 extern s32 fn_802C9A58(void);
 /* The race HUD ("RaceOverlay"): one object per screen, registered by
  * fn_80014524 and cleared by fn_80014664. Its +0x50 is the "raceovr.val"
- * layout (fn_80145E70) whose elements the lap readout looks up by name. */
+ * layout (createSaveObject) whose elements the lap readout looks up by name. */
 #define sRaceOverlays lbl_803577E0       /* RaceOverlay *, indexed by screen */
 #define MSG_LAP_BODY_0 lbl_802FCBEC      /* "lap_body_0" */
 #define MSG_LAP_BODY_1_WS lbl_802FCBF8   /* "lap_body_1_ws", the widescreen lap number */
@@ -316,7 +316,7 @@ extern void *RegisterTextureByName(void *, s32);
 extern void fn_801333E8(s32, void *, void *);
 extern void *fn_80019C68(s32);
 extern s32 fn_800167F4(void);
-extern void *fn_80145E70(void *);
+extern void *createSaveObject(void *);
 #pragma push
 #pragma cplusplus on
 /* Constructor/initializer for a game object: sets vtable and slot, clears flags,
@@ -339,9 +339,9 @@ extern "C" void *fn_80014524(void *object, s32 index) {
     fn_801333E8(5, &lbl_80558B80, self + 0x4C);
     *(void **)(self + 0x48) = fn_80019C68(index);
     if (fn_800167F4() == 1)
-        *(void **)(self + 0x50) = fn_80145E70(strBase + 0x178);
+        *(void **)(self + 0x50) = createSaveObject(strBase + 0x178);
     else
-        *(void **)(self + 0x50) = fn_80145E70(strBase + 0x184);
+        *(void **)(self + 0x50) = createSaveObject(strBase + 0x184);
     ((Obj *)self)->v5();
     return object;
 }

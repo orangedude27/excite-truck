@@ -72,7 +72,7 @@ extern char lbl_802FDB68[], lbl_802FDC70[];
 extern f32 lbl_80560478;
 extern char lbl_802FDC84[], lbl_802FDC5C[], lbl_802FDC48[], lbl_802FDC34[];
 extern "C" int lbl_802FDC98[];
-extern "C" void* fn_80145E70(void*);
+extern "C" void* createSaveObject(void*);
 extern "C" void* operatorNew(u32, void*);
 extern "C" void* RegisterTextureByName(void*, s32);
 extern "C" void* fn_80207848(void*, s32);
@@ -149,11 +149,11 @@ extern "C" void fn_8001DB54(void) {
     register void* object;
     const char* base = lbl_802FDB68;
 
-    betalytLayout = (void**)fn_80145E70((void*)(base + 0));
-    betalyt2Layout = (void**)fn_80145E70((void*)(base + 0xC));
-    betaresLayout = (void**)fn_80145E70((void*)(base + 0x1C));
-    betares2Layout = (void**)fn_80145E70((void*)(base + 0x28));
-    laptitleLayout = (void**)fn_80145E70((void*)(base + 0x38));
+    betalytLayout = (void**)createSaveObject((void*)(base + 0));
+    betalyt2Layout = (void**)createSaveObject((void*)(base + 0xC));
+    betaresLayout = (void**)createSaveObject((void*)(base + 0x1C));
+    betares2Layout = (void**)createSaveObject((void*)(base + 0x28));
+    laptitleLayout = (void**)createSaveObject((void*)(base + 0x38));
 
     object = operatorNew(0xC, (void*)(base + 0x48));
     if (object != 0) {

@@ -58,7 +58,7 @@ void fn_801DF6D0(void* elem) {
 extern void *operatorNew(int, void *);
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
-extern int fn_80145E70(void *);
+extern int createSaveObject(void *);
 extern void fn_801D0DDC(void *);
 extern int fn_80207848(void *, int);
 extern int RegisterTextureByName(void *, int);
@@ -68,26 +68,35 @@ __declspec(section ".sdata") extern const char lbl_8055AE44[], lbl_8055AE4C[];
 extern void *gEffectManager;
 #pragma use_lmw_stmw off
 void fn_801DF6FC(void) {
-    void *obj, *iter, *list, *entry;
-    int i, j, n;
-    char *p, *q;
+    void *entry;
+    void *list;
+    void *iter;
+    char *p;
+    int zero;
+    char *base;
+    void *obj;
+    int j;
+    int i;
+    char *q;
+    char *entry_dst;
+    int n;
     float f, keep;
-    register int zero = 0;
-    char *base = lbl_803395D8;
+    base = lbl_803395D8;
+    
     obj = operatorNew(0x1B4, base);
     if (obj) {
         *(void **)obj = lbl_803381C0;
-        fn_801D0DDC(obj);
+        fn_801D0DDC((zero = 0, obj));
         *(void **)obj = lbl_80339744;
         gEffectManager = obj;
-        *(int *)((char *)obj + 0xE4) = fn_80145E70(base + 0xC);
+        *(int *)((char *)obj + 0xE4) = createSaveObject(base + 0xC);
         *(int *)((char *)obj + 0xF0) = RegisterTextureByName(base + 0x1C, 0);
         *(int *)((char *)obj + 0xE8) = RegisterTextureByName(base + 0x28, 0);
         *(int *)((char *)obj + 0xEC) = RegisterTextureByName(base + 0x34, 0);
         *(int *)((char *)obj + 0xF4) = RegisterTextureByName(base + 0x40, 0);
         *(int *)((char *)obj + 0xF8) = fn_80207848(base + 0x50, 1);
         for (i = 0; i < 3; i++) {
-            ((int *)((char *)obj + 0xFC))[i] = fn_80207848(base + 0x60, 1);
+            *(int *)((char *)obj + i * 4 + 0xFC) = fn_80207848(base + 0x60, 1);
         }
         *(int *)((char *)obj + 0x108) = zero;
         *(int *)((char *)obj + 0x10C) = fn_80207848(base + 0x70, 1);
@@ -103,18 +112,17 @@ void fn_801DF6FC(void) {
                     f = ((float (*)(void *, const char *))(*(void ***)entry)[9])(entry, base + 0x9C);
                     n = *(int *)((char *)obj + 0x1B0);
                     *(int *)((char *)obj + 0x1B0) = n + 1;
-                    q = (char *)obj + n * 0x28 + 0x114;
-                    *(float *)(q - 4) = f;
+                    entry_dst = (char *)obj + n * 0x28;
+                    *(float *)(entry_dst + 0x110) = f;
+                    q = entry_dst + 0x114;
                     i = 0x20;
-                    while (1) {
-                        *q++ = *p++;
-                        if (q[-1] == 0) break;
+                    while ((*q++ = *p++) != 0) {
                         if (--i <= 0) {
                             q[-1] = zero;
                             break;
                         }
                     }
-                    *(float *)(q + 0x1C) = keep;
+                    *(float *)(entry_dst + 0x134) = keep;
                 }
             }
             releaseValueFile(iter);

@@ -47,7 +47,7 @@ int fn_80204354(void) {
 }
 
 int KERNEL_GetTimeMs(void);
-extern int fn_80145E70(void*);
+extern int createSaveObject(void*);
 extern char lbl_8033BB18[];
 extern int lbl_8055ED3C, lbl_8055ED40, lbl_8055ED44;
 struct Obj80204 { void (*dtor)(void *, int); };
@@ -105,7 +105,7 @@ void fn_80204460(void) {
 #define sGuiSelectedRow lbl_8055ED40
 #define sGuiTimestamp lbl_8055ED48
 #define sGuiObject lbl_8055ED44
-#define OverlayLayoutCreate fn_80145E70
+#define OverlayLayoutCreate createSaveObject
 #define kLayoutName lbl_8033BB18
     sGuiObjectCount = 0;
     sGuiSelectedRow = 0;
@@ -146,8 +146,9 @@ extern "C" int fn_802044E8(void) {
  int normal, selected;
  struct Text80204 *a, *b, *c;
  char *area, *entry;
- int count, result, start, end, i;
+ int start, count, result, end, i;
  float step;
+ int temp;
  fn_80230B5C(matrix);
  DrawList_loadMatrix(matrix);
  setCameraProjection(lbl_80563168, lbl_80563170, lbl_80563188);
@@ -160,7 +161,8 @@ extern "C" int fn_802044E8(void) {
    c = (struct Text80204 *)((Gui80204 *)lbl_8055ED44)->v1(lbl_8055B438);
    area = (char *)((Gui80204 *)lbl_8055ED44)->v3(lbl_8055B440);
    if (a && b && c && area) {
-    normal = a->color; selected = b->color;
+    temp = a->color;
+    normal = temp; selected = b->color;
     fn_802043B0(&normal); fn_802043B0(&selected);
     step = b->y - a->y;
     count = (int)(*(float *)(area+0x14)/step);

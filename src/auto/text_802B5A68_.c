@@ -494,7 +494,7 @@ extern char lbl_8034A980[];
 __declspec(section ".data") extern s32 lbl_804BE7D8;
 extern s32 lbl_8055FA00;
 extern s32 gDebugModelHandle;
-extern s32 fn_80145E70(char *);
+extern s32 createSaveObject(char *);
 extern s32 fn_8026E214(void *, void *);
 extern void deleteThreads__6SystemFv(void *);
 extern s32 fn_802C6CF8(void);
@@ -2136,7 +2136,7 @@ s32 fn_802B8728(void) {
 #pragma scheduling on
 void fn_802B8744(void)
 {
-  gDebugHandler = (void **) (fn_80145E70(lbl_8034A980) & 0xFFu);
+  gDebugHandler = (void **) (createSaveObject(lbl_8034A980) & 0xFFu);
   lbl_8055FA40 = 6;
  do { *((s32 *) (((u8 *) (&lbl_804BE7D8)) + 4)) = 0; lbl_8055FA00 = fn_8026E214((void *) fn_802B8728, &lbl_804BE7D8); } while (0);
   gDebugModelHandle = -1;

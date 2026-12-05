@@ -73,7 +73,7 @@ extern int fn_80265D64(void);
 extern void __AXDSPInitCallback_801769E0(void);
 extern void fn_80230E90(int);
 extern void *fn_802090D4(void *);
-extern void *fn_80145E70(void *);
+extern void *createSaveObject(void *);
 extern void fn_80209110(void *);
 #pragma cplusplus on
 class Dummy_8020D1C8 {
@@ -219,7 +219,7 @@ void fn_8020D178(void) {
     fn_80209190(s_volMenuHandle, VOLUME_FULL);
     s_volMenuCallback = 0;
     s_volMenuDrawCallback = 0;
-    s_volMenuLayout = (int)fn_80145E70(lbl_8033C6BC);
+    s_volMenuLayout = (int)createSaveObject(lbl_8033C6BC);
 
     #undef s_volMenuHandle
     #undef s_volMenuCallback

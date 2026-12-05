@@ -80,19 +80,19 @@ void fn_801DE7E8(int popupId) {
 #pragma opt_common_subs off
     extern char gPopupTable[];
     extern char lbl_803394B0[], lbl_803394BC[];
-    extern int fn_80145E70(const char *);
+    extern int createSaveObject(const char *);
     extern int RegisterTextureByName(const char *, int);
     int entryOffset;
     int resource;
     switch (popupId) {
     case 1:
-        resource = fn_80145E70(lbl_803394B0);
+        resource = createSaveObject(lbl_803394B0);
         entryOffset = popupId * 0x1c;
         *(int *)(gPopupTable + entryOffset + 0xc) = resource;
         break;
     case 2:
         entryOffset = popupId * 0x1c;
-        resource = fn_80145E70(lbl_803394B0);
+        resource = createSaveObject(lbl_803394B0);
         *(int *)(gPopupTable + entryOffset + 0xc) = resource;
         resource = RegisterTextureByName(lbl_803394BC, 0);
         *(int *)(gPopupTable + entryOffset + 0x14) = resource;

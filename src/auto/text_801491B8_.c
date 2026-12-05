@@ -1960,7 +1960,7 @@ void fn_8014DE4C(void) {
   // test
 
 extern s32 operatorNew(s32, void *);
-extern s32 fn_80145E70(void *);
+extern s32 createSaveObject(void *);
 extern void *initPlaceBonusEntry(void *, s32);
 extern void *destroyGrowcoinArray(void *, s32);
 extern void *fn_8014E4BC(void *);
@@ -2047,11 +2047,11 @@ extern "C" void *createBetamaster(void) {
         }
         ((void (*)(void *, void *, void *, s32, s32))fn_8002F53C)(obj + 0x9E4, initPlaceBonusEntry, destroyRaceEntry, 0xC0, 8);
         betamasterInstance = obj;
-        lbl_8055E238 = fn_80145E70(strings + 0x424);
-        lbl_8055E23C = fn_80145E70(strings + 0x430);
-        lbl_8055E240 = fn_80145E70(fn_802C9A58() == 0 ? strings + 0x458 : strings + 0x440);
-        lbl_8055E244 = fn_80145E70(strings + 0x46C);
-        lbl_8055E248 = fn_80145E70(strings + 0x478);
+        lbl_8055E238 = createSaveObject(strings + 0x424);
+        lbl_8055E23C = createSaveObject(strings + 0x430);
+        lbl_8055E240 = createSaveObject(fn_802C9A58() == 0 ? strings + 0x458 : strings + 0x440);
+        lbl_8055E244 = createSaveObject(strings + 0x46C);
+        lbl_8055E248 = createSaveObject(strings + 0x478);
         obj[0x9E0] = 0;
         *(s32 *)(obj + 0xFE4) = 0;
         if (obj != 0) fn_801777CC(obj + 4);
@@ -2504,7 +2504,7 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
         *(void **)(master+4) = betamasterVTable+0x100;
         *(void **)(master+8) = betamasterVTable+0x11c;
         *(void **)(master+12) = betamasterVTable+0x130;
-        /* the file of loadFontTexture and the five save objects of fn_80145E70 */
+        /* the file of loadFontTexture and the five save objects of createSaveObject */
         fn_802328D4(betamasterFontTexture);
         betamasterFontTexture = 0;
         object = (Cleanup8014E9C4 *)lbl_8055E238;
@@ -2698,7 +2698,7 @@ extern "C" void *deleteBetaMaster(char *master, s32 shouldFree) {
         *(void **)(master+4) = betamasterVTable+0x100;
         *(void **)(master+8) = betamasterVTable+0x11c;
         *(void **)(master+12) = betamasterVTable+0x130;
-        /* the file of loadFontTexture and the five save objects of fn_80145E70 */
+        /* the file of loadFontTexture and the five save objects of createSaveObject */
         fn_802328D4(betamasterFontTexture);
         betamasterFontTexture = 0;
         object = (Cleanup8014E9C4 *)lbl_8055E238;
@@ -2887,7 +2887,7 @@ extern void *memset(void *arg0, s32 arg1, s32 arg2);
 extern s32 operatorNew(s32 arg0, void *arg1);
 extern s32 fn_802ADDD8(s32 arg0);
 extern void fn_8014F194(void *arg0);
-extern s32 fn_80145E70(void *arg0);
+extern s32 createSaveObject(void *arg0);
 extern char lbl_8032DB34[];
 extern char lbl_8032DB40[];
 #pragma push
@@ -5486,7 +5486,7 @@ void fn_8014F108(void *owner) {
         entry = (u8 *)entry + 0x240;
         member += 0x240;
     } while (i < 2);
-    *(s32 *)((u8 *)base + 0x9D8) = fn_80145E70(lbl_8032DB40);
+    *(s32 *)((u8 *)base + 0x9D8) = createSaveObject(lbl_8032DB40);
 }
 
 extern u8 lbl_80559F54;

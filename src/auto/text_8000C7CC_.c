@@ -54,7 +54,7 @@ void fn_80209110(s32);
 extern u8 lbl_802FC058[];
 extern s32 fn_802090D4(void*);
 extern void fn_80209190(f32);
-extern s32 fn_80145E70(void*);
+extern s32 createSaveObject(void*);
 extern s32 fn_80207848(void*, s32);
 extern f32 lbl_80560218;
 
@@ -140,7 +140,7 @@ void fn_8000CE60(void) {
     lbl_8055D40C = 0;
     lbl_8055D410 = fn_802090D4((void*)(lbl_802FC058 + 0x140));
     fn_80209190(lbl_80560218);
-    lbl_8055D414 = (void**)fn_80145E70((void*)(lbl_802FC058 + 0x14C));
+    lbl_8055D414 = (void**)createSaveObject((void*)(lbl_802FC058 + 0x14C));
     lbl_8055D418 = (void**)fn_80207848((void*)(lbl_802FC058 + 0x158), 0);
     lbl_8055D41C = (void**)fn_80207848((void*)(lbl_802FC058 + 0x164), 0);
     lbl_8055D420 = -1;

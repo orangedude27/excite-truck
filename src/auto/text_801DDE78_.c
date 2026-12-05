@@ -27,7 +27,7 @@ typedef struct TunableParam {
     /* 0x14 */ f32 max;            // highest the right key may take it
     /* 0x18 */ f32 step;           // how far one key press moves it
 } TunableParam;
-s32 fn_80145E70(void*);
+s32 createSaveObject(void*);
 extern u32 lbl_804348E8[];
 s32 fn_80179630(s32);
 s32 fn_801DDE78(void);
@@ -75,40 +75,47 @@ extern f32 lbl_80562BC0;
 extern f32 lbl_80562BC4;
 extern u8 lbl_803394A4[];
 extern void *lbl_8055E9C8;
-void fn_801DDF0C(void) {
-    void *sp8;
-    u32 value;
-    u8 *entry;
-    s32 i;
-    f32 x;
-    f32 rounded;
-    f32 *ptr;
-    f32 off;
-    f32 thr;
-    value = fn_801DDE78();
-    if (value != (u32)lbl_8055E9C8) {
-        lbl_8055E9C4 = 0;
-        lbl_8055E9C8 = (void *)value;
-        sp8 = lbl_803394A4;
-        CarPhysics_registerTunables(&sp8);
-        thr = lbl_80562BC4;
-        off = lbl_80562BC0;
-        entry = (u8 *)lbl_80486F30;
-        i = 0;
-        while (i < lbl_8055E9C4) {
-            ptr = *(f32 **)(entry + 8);
-            x = *ptr / *(f32 *)(entry + 0x18);
-            if (x < thr) {
-                rounded = x - off;
-            } else {
-                rounded = off + x;
-            }
-            *ptr = *(f32 *)(entry + 0x18) * (f32)(s32)rounded;
-            *(f32 *)(entry + 0xC) = **(f32 **)(entry + 8);
-            entry += 0x1C;
-            i++;
-        }
+void fn_801DDF0C(void)
+{
+  void *sp8;
+  u32 value;
+  u8 *entry;
+  unsigned int i;
+  f32 x;
+  f32 rounded;
+  f32 *ptr;
+  f32 off;
+  f32 thr;
+  value = fn_801DDE78();
+  if (value != ((u32) lbl_8055E9C8))
+  {
+    sp8 = lbl_803394A4;
+    lbl_8055E9C8 = (void *) (value & 0xFFu);
+    lbl_8055E9C4 = 0;
+    fn_8018A2C0(&sp8);
+    thr = lbl_80562BC4;
+    off = lbl_80562BC0;
+    entry = (u8 *) lbl_80486F30;
+    i = 0;
+    while (((long) i) < lbl_8055E9C4)
+    {
+      ptr = *((f32 **) (entry + 8));
+      x = (*ptr) / (*((f32 *) (entry + 0x18)));
+      if (x < thr)
+      {
+        rounded = x - off;
+      }
+      else
+      {
+        rounded = off + x;
+      }
+      *ptr = (*((f32 *) (entry + 0x18))) * ((f32) ((s32) rounded));
+      *((f32 *) (entry + 0xC)) = *(*((f32 **) (entry + 8)));
+      entry += 0x1C;
+      i++;
     }
+
+  }
 }
 
 #pragma push
@@ -171,7 +178,7 @@ void fn_801DE0A4(void) {
 #define entryCount      lbl_8055E9C4 /* entries gathered in lbl_80486F30 */
 #define lastEditMs      lbl_8055E9CC /* ms of the last edit, see KERNEL_GetTimeMs */
 #define garageValName   lbl_80339478 /* "garage.val" */
-#define OverlayLayoutCreate fn_80145E70 /* OverlayLayout* by .val file name */
+#define OverlayLayoutCreate createSaveObject /* OverlayLayout* by .val file name */
 #define GetTimeMs       KERNEL_GetTimeMs  /* ms since the timer's first call */
 
     editRow = 0;
