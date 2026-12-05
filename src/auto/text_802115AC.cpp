@@ -2927,7 +2927,7 @@ extern "C" s32 fn_80215BC0(void) {
 }
 
 extern "C" void fn_80214CB4(s32);
-extern "C" void fn_80230E90(s32);
+extern "C" void updateUiAnimationClock(s32);
 extern "C" s32 fn_80215BC8(WidgetRect *rect, s32 x, s32 y) {
     /* Hit test: answers 1 when the point (x, y) falls inside this widget's
      * rectangle.  The left and top edges belong to the rectangle, the right
@@ -2957,11 +2957,11 @@ extern "C" s32 fn_80215C28(s32 unused, s32 command) {
     switch (command) {
     case 0x125:
         fn_80214CB4(0);
-        fn_80230E90(0);
+        updateUiAnimationClock(0);
         goto done;
     case 0x127:
         fn_80214CB4(1);
-        fn_80230E90(0);
+        updateUiAnimationClock(0);
         goto done;
     case 0x126:
     case 0x128:

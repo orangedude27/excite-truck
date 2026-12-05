@@ -823,7 +823,7 @@ void fn_802464A8(void *widget) {
     *((signed char *)widget + 0x19) = 0;
 }
 
-extern int fn_80230E90(int);
+extern int updateUiAnimationClock(int);
 extern int fn_80216D28(void);
 /* Handle directional input events (0x125-0x128) for a widget, using flag at +0x19
  * to choose between selection/value changes and the alternate action path. */
@@ -831,22 +831,22 @@ int fn_802464B4(void *arg0, int eventId) {
     switch (eventId) {
     case 0x125:
         if (*(unsigned char *)((char *)arg0 + 0x19) == 0) {
-            fn_80214CB4(0); fn_80230E90(0);
+            fn_80214CB4(0); updateUiAnimationClock(0);
         } else fn_80216D28();
         goto done;
     case 0x127:
         if (*(unsigned char *)((char *)arg0 + 0x19) == 0) {
-            fn_80214CB4(1); fn_80230E90(0);
+            fn_80214CB4(1); updateUiAnimationClock(0);
         } else fn_80216D28();
         goto done;
     case 0x126:
         if (*(unsigned char *)((char *)arg0 + 0x19) != 0) {
-            fn_80214CB4(0); fn_80230E90(0);
+            fn_80214CB4(0); updateUiAnimationClock(0);
         } else fn_80216D28();
         goto done;
     case 0x128:
         if (*(unsigned char *)((char *)arg0 + 0x19) != 0) {
-            fn_80214CB4(1); fn_80230E90(0);
+            fn_80214CB4(1); updateUiAnimationClock(0);
         } else fn_80216D28();
         goto done;
     default: return 0;

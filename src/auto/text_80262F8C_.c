@@ -12,7 +12,7 @@ extern const u8 lbl_80346048[];
 extern s32 lbl_8055F434;
 extern s32 lbl_8055C440;
 extern f32 lbl_80563BC8;
-extern s32 fn_80230E90(s32);
+extern s32 updateUiAnimationClock(s32);
 extern f32 getActiveTimeSeconds(void);
 extern s32 fn_80214AF0(s32);
 extern s32 fn_80128668(void);
@@ -59,7 +59,7 @@ s32 fn_80263070(void *obj) {
 
 s32 fn_80263080(void) {
 #define menuPageIndex lbl_8055F434
-#define Menu_RefreshState fn_80230E90
+#define Menu_RefreshState updateUiAnimationClock
     /* Decrement the menu page index, clamping at 0, then refresh the menu state. */
     s32 newPageIndex;
     newPageIndex = menuPageIndex - 1;
@@ -77,7 +77,7 @@ s32 fn_802630C0(void) {
     /* Advances the menu page index by one, clamping it to the maximum, then refreshes menu state. */
 #define menuPageIndex lbl_8055F434
 #define menuPageMax lbl_8055C440
-#define Menu_RefreshState fn_80230E90
+#define Menu_RefreshState updateUiAnimationClock
     s32 current = menuPageIndex;
     s32 bound = menuPageMax;
     current++;

@@ -9,7 +9,7 @@ extern float lbl_80563B88;
 extern void fn_80214A9C(s32);
 extern s32 fn_8025C204(s32);
 extern void fn_80214AF0(s32);
-extern void fn_80230E90(s32);
+extern void updateUiAnimationClock(s32);
 extern void fn_80236914(void);
 extern u8 lbl_8055F3E9;
 extern u8 lbl_8055F3EA;
@@ -891,7 +891,7 @@ extern "C" s32 fn_802610C8(void) {
         param = manager->getParam((u8 *)managerBase);
         ((s32 (*)(s32, s32))fn_8025C204)(param, value);
         fn_80214AF0(30);
-        fn_80230E90(0);
+        updateUiAnimationClock(0);
         lbl_8055F3EA = 0;
     }
     return 0;
@@ -1623,10 +1623,10 @@ s32 fn_80262160(void) {
 
 void fn_80262168(void *obj) {
     /* If the object's flag at +0x1E is set while lbl_8055F3E9 is set and lbl_8055F3EA is clear,
-       clear that flag and call fn_80230E90(0). Then enable UI element 0x1E with fn_80214AF0 if
+       clear that flag and call updateUiAnimationClock(0). Then enable UI element 0x1E with fn_80214AF0 if
        lbl_8055F3EB is set and lbl_8055F3EA is clear, otherwise disable it with fn_80214A9C. */
     if (*(u8 *)((u8 *)obj + 0x1E) && lbl_8055F3E9 && !lbl_8055F3EA) {
-        fn_80230E90(0);
+        updateUiAnimationClock(0);
         *(u8 *)((u8 *)obj + 0x1E) = 0;
     }
     if (lbl_8055F3EB && !lbl_8055F3EA) {
@@ -1781,7 +1781,7 @@ s32 fn_8026257C(void) {
 /* Clear the object's pending flag at +0x1F and reset timing state when a global flag is set. */
 void fn_80262584(void *obj) {
     if (*(u8 *)((u8 *)obj + 0x1F) && lbl_8055F3E9) {
-        fn_80230E90(0);
+        updateUiAnimationClock(0);
         *(u8 *)((u8 *)obj + 0x1F) = 0;
     }
 }

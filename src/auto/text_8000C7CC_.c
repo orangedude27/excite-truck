@@ -63,7 +63,7 @@ extern f32 fn_80209028(void);
 extern s32 fn_80265D64(void);
 extern void __AXDSPInitCallback_801769E0(void);
 extern void fn_80206444(void);
-extern void fn_80230E90(s32);
+extern void updateUiAnimationClock(s32);
 extern f32 lbl_80560234;
 
 // Externs for fn_8000D100
@@ -203,7 +203,7 @@ void fn_8000D070(void) {
     fn_80206444();
     lbl_8055D400 = 0;
     ((void (*)(s32, f32))fn_80209190)(lbl_8055D410, lbl_80560234);
-    fn_80230E90(1);
+    updateUiAnimationClock(1);
 }
 
 #pragma scheduling invalid_target
@@ -367,14 +367,14 @@ done:
         while (fn_8000C7F4(lbl_8055D400) == 0 || ((s32 (*)(s32))fn_8000C840)(lbl_8055D400) == 0) {
             lbl_8055D400 = (lbl_8055D400 + 3) % 4;
         }
-        fn_80230E90(1);
+        updateUiAnimationClock(1);
         break;
     case 0x128:
         lbl_8055D400 = (lbl_8055D400 + 1) % 4;
         while (fn_8000C7F4(lbl_8055D400) == 0 || ((s32 (*)(s32))fn_8000C840)(lbl_8055D400) == 0) {
             lbl_8055D400 = (lbl_8055D400 + 1) % 4;
         }
-        fn_80230E90(1);
+        updateUiAnimationClock(1);
         break;
     case 0x53:
         lbl_8055D400 = 0;
@@ -452,10 +452,10 @@ s32 fn_8000C848(s32 messageId) {
     /* Handle UI/input state messages: toggle or clear state flags, invoke the state callback when enabled, then refresh; returns 1 if handled. */
     switch (messageId) {
     case 0x126:
-        if (lbl_8055D406 == 0) { lbl_8055D406 = 1; fn_80230E90(1); }
+        if (lbl_8055D406 == 0) { lbl_8055D406 = 1; updateUiAnimationClock(1); }
         goto done;
     case 0x128:
-        if (lbl_8055D406 != 0) { lbl_8055D406 = 0; fn_80230E90(1); }
+        if (lbl_8055D406 != 0) { lbl_8055D406 = 0; updateUiAnimationClock(1); }
         goto done;
     case 0x1B:
     case 0x53:

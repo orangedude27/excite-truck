@@ -71,7 +71,7 @@ extern float fn_80209028(void);
 extern float fn_8020A5F0(void);
 extern int fn_80265D64(void);
 extern void __AXDSPInitCallback_801769E0(void);
-extern void fn_80230E90(int);
+extern void updateUiAnimationClock(int);
 extern void *fn_802090D4(void *);
 extern void *createSaveObject(void *);
 extern void fn_80209110(void *);
@@ -200,7 +200,7 @@ void fn_8020D0CC(int arg0) {
     if (r == 2 && (((int (*)(void))fn_8020CF68)() == 0)) {
         lbl_8055EE78 = (arg0 + lbl_8055EE78 + 3) % 3;
     }
-    fn_80230E90(1);
+    updateUiAnimationClock(1);
     lbl_8055EE9C = lbl_80563320;
     lbl_8055EE98 = lbl_80563320;
 }
@@ -285,7 +285,7 @@ void fn_8020D224(void) {
     volMenuSelection = 0;
     volTimeVolumeUp = VOLUME_MIN;
     volTimeVolumeDn = VOLUME_MIN;
-    fn_80230E90(1); /* start the panel's transition (records the start time) */
+    updateUiAnimationClock(1); /* start the panel's transition (records the start time) */
 #undef volMenuHandle
 #undef volMenuSelection
 #undef volMusicSaved

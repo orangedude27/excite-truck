@@ -15,7 +15,7 @@ extern s32 areAwardStatsReady(void);
 extern void playNextDashSound(void);
 extern void activateDashSoundSlot(void);
 extern void fn_8027AA48(void);
-extern void fn_80230E90(s32);
+extern void updateUiAnimationClock(s32);
 extern void fn_801B84C0(void *);
 extern s32 fn_801769B8(void);
 extern s32 fn_8000C630(s32, s32);
@@ -889,7 +889,7 @@ void stepMenuSelection(void *menu, s32 delta) {
 
 #pragma push
 #pragma dont_inline on
-/* Handles UI message 0x3E8 for a menu/state object: state at +4, selection at +0x10. 0x58 advances states 1->2->3 (state 2 gated by areAwardStatsReady), and in state 3 applies selection via fn_800060E0. 0x126/0x128 step selection down/up in state 3, clamped by stepMenuSelection, triggering feedback and fn_80230E90/activateDashSoundSlot. */
+/* Handles UI message 0x3E8 for a menu/state object: state at +4, selection at +0x10. 0x58 advances states 1->2->3 (state 2 gated by areAwardStatsReady), and in state 3 applies selection via fn_800060E0. 0x126/0x128 step selection down/up in state 3, clamped by stepMenuSelection, triggering feedback and updateUiAnimationClock/activateDashSoundSlot. */
 s32 handleAwardsScreenMessage(void *obj, u32 unused, u32 msg, u32 param) {
     s32 state;
     s32 event;
@@ -914,7 +914,7 @@ s32 handleAwardsScreenMessage(void *obj, u32 unused, u32 msg, u32 param) {
                     if (*(s32 *)((u8 *)obj + 0x10) == 2)
                         fn_8027AA48();
                 }
-                fn_80230E90(1);
+                updateUiAnimationClock(1);
                 activateDashSoundSlot();
             }
             break;
@@ -948,7 +948,7 @@ extern f32 lbl_80560140, lbl_80560144, lbl_80560148, lbl_8056014C;
 extern f32 lbl_80560150, lbl_80560154, lbl_80560158, lbl_8056015C;
 extern f32 lbl_80560160, lbl_80560164, lbl_80560168, lbl_8056016C;
 extern u32 lbl_802ED6A8[];
-extern void fn_80230E90(s32);
+extern void updateUiAnimationClock(s32);
 extern void fn_80230F78(u8 *, f32 *, u32 *, s32);
 extern void fn_80147940(void *, void *, void *, s32, ...);
 extern void fn_801476C4(void *);
@@ -992,7 +992,7 @@ extern "C" void fn_800066B4(void *arg0) {
     if (fn_80009C84()) now = lbl_8055D348;
     else now = KERNEL_GetTimeMs();
     f = lbl_80560154 * (f32)(now - *(s32 *)((u8 *)arg0 + 0xC));
-    if (f < lbl_8056015C) fn_80230E90(1);
+    if (f < lbl_8056015C) updateUiAnimationClock(1);
     t0 = (f - lbl_8056011C) / lbl_80560158;
     *(struct Table *)table = *(struct Table *)lbl_802ED6A8;
     t0 = lbl_80560130 < t0 ? lbl_80560130 : t0;

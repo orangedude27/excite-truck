@@ -543,7 +543,7 @@ float fn_80230E54(float currentTime, float period) {
 }
 
 #pragma dont_inline on
-void fn_80230E90(s32 useTickTime) {
+void updateUiAnimationClock(s32 useTickTime) {
     /* Update timing state using the tick counter when requested, otherwise the frame timer. */
     if (useTickTime == 1) {
         s32 ticks = KERNEL_GetTimeMs();

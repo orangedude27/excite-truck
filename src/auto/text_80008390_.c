@@ -80,7 +80,7 @@ extern void fn_802E4A10(void);
 extern s32 fn_80137C98(void);
 extern s32 Abend_Log(void *, ...);
 extern void fn_80008F98(void);
-extern void fn_80230E90(s32);
+extern void updateUiAnimationClock(s32);
 extern void fn_8017691C(void);
 extern s32 fn_801E8838(void);
 extern s32 SoundTest_keyToCommand(s32);
@@ -871,12 +871,12 @@ skip16:
                 case 0x126:
                     if (var16 > 0)
                         var16--;
-                    fn_80230E90(1);
+                    updateUiAnimationClock(1);
                     break;
                 case 0x128:
                     if (var16 < 2)
                         var16++;
-                    fn_80230E90(1);
+                    updateUiAnimationClock(1);
                     break;
                 case 0x1B:
                     lbl_8055D37A = var26;

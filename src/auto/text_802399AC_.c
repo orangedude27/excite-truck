@@ -898,14 +898,14 @@ void fn_8023AEEC(void *selector) {
     *(s32 *)((char *)selector + 0x18) = -1;
 }
 
-s32 fn_80230E90(s32);
+s32 updateUiAnimationClock(s32);
 /* If the current mode (fn_80214D04) being 4 differs from the stored flag, updates the flag and sets state at offset 0x1C accordingly. */
 void fn_8023AEF8(void *obj) {
     unsigned int temp_r31;
 
     temp_r31 = fn_80214D04() == 4;
     if (*((unsigned char *)obj + 0x20) != temp_r31) {
-        fn_80230E90(0);
+        updateUiAnimationClock(0);
         if (temp_r31 != 0) {
             *(s32 *)((char *)obj + 0x1C) = 1;
         } else {

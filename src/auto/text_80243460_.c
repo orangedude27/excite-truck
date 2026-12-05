@@ -137,7 +137,7 @@ __declspec(section ".sdata") extern s32 lbl_8055BE0C; /* s_cursorHoldGroup */
 __declspec(section ".sdata") extern s32 lbl_8055BE10; /* s_cursorHoldEntry */
 #define s_cursorHoldGroup lbl_8055BE0C
 #define s_cursorHoldEntry lbl_8055BE10
-extern s32 fn_80230E90(s32);
+extern s32 updateUiAnimationClock(s32);
 extern s32 getMenuTableEntryOffset(s32, s32);
 extern s32 getMenuTableEntryAtOffset(s32, s32);
 extern s32 isMenuTableEntryIndexValid(s32, s32);
@@ -147,7 +147,7 @@ extern s32 isMenuTableEntryIndexValid(s32, s32);
  * group and groupDelta between the five groups, both wrapping. Switching
  * groups keeps the same cumulative entry width and swaps the remembered hold
  * entry so stepping back restores the old entry. Returns 1 (and refreshes the
- * menu timer through fn_80230E90) when the cursor moved. */
+ * menu timer through updateUiAnimationClock) when the cursor moved. */
 s32 moveMenuCursor(s32 *entryIndex, volatile s32 *groupIndex, s32 entryDelta, s32 groupDelta) {
     s32 oldEntry = *entryIndex;
     s32 oldGroup = *groupIndex;
@@ -188,7 +188,7 @@ s32 moveMenuCursor(s32 *entryIndex, volatile s32 *groupIndex, s32 entryDelta, s3
         s_cursorHoldEntry = -1;
     }
     if (oldEntry != *entryIndex || oldGroup != *groupIndex) {
-        fn_80230E90(0);
+        updateUiAnimationClock(0);
         return 1;
     }
     return 0;

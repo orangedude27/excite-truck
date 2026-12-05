@@ -3455,7 +3455,7 @@ extern "C" s32 fn_8021D8D4(void *self) {
 }
 
 extern "C" s32 fn_80216D28();
-extern "C" s32 fn_80230E90(s32);
+extern "C" s32 updateUiAnimationClock(s32);
 extern "C" f32 getActiveTimeSeconds();
 /* Handle a menu/navigation input for this widget: verify resource state, then trigger actions (0x125/0x127) or navigate the parent list (0x126/0x128), returning 1 when handled. */ extern "C" s32 routeMenuInput(void *widget, s32 command) {
     /* Handle a menu/navigation input for this object: verify its bound resource state,
@@ -3510,7 +3510,7 @@ extern "C" f32 getActiveTimeSeconds();
     case 0x126:
         if ((*(ClassB **)((u8 *)widget + 0x254))->v0() == 0 && *(s32 *)((u8 *)*(void **)((u8 *)widget + 0x2C) + 0x494) > 1) {
             selectPreviousMenuEntry(*(s32 *)((u8 *)widget + 0x2C));
-            fn_80230E90(0);
+            updateUiAnimationClock(0);
             return 1;
         }
         break;
@@ -3518,7 +3518,7 @@ extern "C" f32 getActiveTimeSeconds();
     case 0x128:
         if ((*(ClassB **)((u8 *)widget + 0x254))->v0() == 0 && *(s32 *)((u8 *)*(void **)((u8 *)widget + 0x2C) + 0x494) > 1) {
             selectNextMenuEntry(*(s32 *)((u8 *)widget + 0x2C));
-            fn_80230E90(0);
+            updateUiAnimationClock(0);
             return 1;
         }
         break;
@@ -4958,7 +4958,7 @@ extern "C" s32 handleValueSliderKey(void *slider, s32 key) {
     case MENU_KEY_UP:
         if (*(s32 *)((u8 *)*(s32 **)((u8 *)slider + 0x2C) + 0x494) > 1) {
             selectPreviousMenuEntry(*(s32 *)((u8 *)slider + 0x2C)); /* previous entry */
-            fn_80230E90(0);
+            updateUiAnimationClock(0);
         } else {
             return 0;
         }
@@ -4966,7 +4966,7 @@ extern "C" s32 handleValueSliderKey(void *slider, s32 key) {
     case MENU_KEY_DOWN:
         if (*(s32 *)((u8 *)*(s32 **)((u8 *)slider + 0x2C) + 0x494) > 1) {
             selectNextMenuEntry(*(s32 *)((u8 *)slider + 0x2C)); /* next entry */
-            fn_80230E90(0);
+            updateUiAnimationClock(0);
         } else {
             return 0;
         }
@@ -8016,8 +8016,8 @@ extern "C" s32 fn_802267C4(void *arg0, s32 arg1) {
         if (confirmCallback == 0 || confirmCallback(*(s32 *)((u8 *)arg0 + 0x25C)) != 0)
             requestFade((void *)*(s32 *)((u8 *)arg0 + 0x25C));
         return 1;
-    case 0x126: selectPreviousMenuEntry(*(s32 *)((u8 *)arg0 + 0x2C)); fn_80230E90(0); return 1;
-    case 0x128: selectNextMenuEntry(*(s32 *)((u8 *)arg0 + 0x2C)); fn_80230E90(0); return 1;
+    case 0x126: selectPreviousMenuEntry(*(s32 *)((u8 *)arg0 + 0x2C)); updateUiAnimationClock(0); return 1;
+    case 0x128: selectNextMenuEntry(*(s32 *)((u8 *)arg0 + 0x2C)); updateUiAnimationClock(0); return 1;
     default: return 0;
     }
 }

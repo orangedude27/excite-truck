@@ -3412,7 +3412,7 @@ s32 handleMenuNavigationInput(void *menu, s32 button) {
                     else if ((previousIndex > fn_80160CE4()) && (previousIndex < *(s32 *)(menuLimits + 4)))
                         *(s32 *)((u8 *)menu + 8) = fn_80160CE4();
                 }
-                fn_80230E90(1);
+                updateUiAnimationClock(1);
                 return 1;
             case 0x128:
                 nextIndex = *(s32 *)((u8 *)menu + 8) + 1;
@@ -3420,7 +3420,7 @@ s32 handleMenuNavigationInput(void *menu, s32 button) {
                 if (nextIndex < 1) *(s32 *)((u8 *)menu + 8) = *(s32 *)((u8 *)&lbl_8042FDEC + 4);
                 else if (nextIndex > *(s32 *)((u8 *)&lbl_8042FDEC + 4)) *(s32 *)((u8 *)menu + 8) = 1;
                 else if ((nextIndex > fn_80160CE4()) && (nextIndex < *(s32 *)((u8 *)&lbl_8042FDEC + 4))) *(s32 *)((u8 *)menu + 8) = *(s32 *)((u8 *)&lbl_8042FDEC + 4);
-                fn_80230E90(1);
+                updateUiAnimationClock(1);
                 return 1;
             case 0x58: *(u8 *)((u8 *)menu + 4) = 1; return 1;
             case 0x1B: lbl_8055E2DD = 1; return 1;
@@ -3456,7 +3456,7 @@ extern void fn_80230F78(void *, void *, void *, s32);
 extern void fn_80147230(void *, const char *, s32);
 extern int fn_801E8838(void);
 extern s32 fn_80012910(s32);
-extern int fn_80230E90();
+extern int updateUiAnimationClock();
 extern char lbl_8055A130, lbl_8055A138, lbl_8055A140, lbl_8055A148;
 extern u8 lbl_8055E308;
 #pragma cplusplus on
@@ -3473,7 +3473,7 @@ extern "C" s32 fn_8016524C(void *a){
  char*t=(char*)lbl_8032F588; H*h; void*r24,*r25,*r26,*r27; R7 c3,c2,c1; R c0; char b[10]; f32 amt; u8 al;
  if(*((u8*)a+6)!=0){s32 f=getLocalizedText(t+0x680);s32 s=getLocalizedText(t+0x66C);((void(*)(s32,s32))fn_80161438)(s,f);}
  else{
-  if(fn_801E8838()>100)fn_80230E90(1);
+  if(fn_801E8838()>100)updateUiAnimationClock(1);
   fn_801476D8((s32)((M*)lbl_8055E2E0)->f2((const char*)&lbl_8055A0F8),-1,lbl_8055E2E8);
   fn_801476D8((s32)((M*)lbl_8055E2E0)->f2((const char*)&lbl_8055A100),-1,lbl_8055E2EC);
   h=(H*)((void*(*)(s32))getContestSlotEntry)(*__AXFXGetLfoSinTable_801769CC());

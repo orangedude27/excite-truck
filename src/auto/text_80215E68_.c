@@ -527,7 +527,7 @@ extern void fn_80236780(void);
 extern void fn_8021734C(void *);
 extern void fn_8021747C(void *, s32, f32 *, f32);
 extern void fn_80236674(void);
-extern void fn_80230E90(s32);
+extern void updateUiAnimationClock(s32);
 extern f32 fn_80214D48(void);
 extern void fn_80236900(void);
 extern void fn_802368D0(void);
@@ -588,7 +588,7 @@ s32 fn_802168F0(void *arg0) {
             } else {
                 if (flag == 0) {
                     flag = 1;
-                    fn_80230E90(0);
+                    updateUiAnimationClock(0);
                 }
                 fn_8021747C(sPrimaryUiGroup, 2, sp, lbl_80563468);
             }
