@@ -25,7 +25,7 @@ extern void fn_80128668(void *);
 #pragma dont_inline fn_80204B2C
 int fn_80204B2C(const char *);
 /* Return the contest-name string for the current scene's type, or 0 if unknown. */
-int *fn_80204AA4(void) {
+int *getSceneContestName(void) {
     int value = *(int *)((char *)fn_8001285C() + 8);
     switch (value) {
     case 0x180302: return &lbl_8055B468; /* "excite" */
@@ -143,7 +143,7 @@ extern "C" void buildDifficultyInfo(void)
         if (((unsigned int)(-stageValue | stageValue) >> 31) != 0)
             *(int *)((char *)info + 12) = stageProps->get(*(int *)((char *)typeEntry + 8));
         nameSlot = (void **)((char *)info + 16);
-        *nameSlot = ((void *(*)(int))fn_80204AA4)(stageIndex);
+        *nameSlot = ((void *(*)(int))getSceneContestName)(stageIndex);
     }
 done:
     DIFFICULTY_INFO = (int *)info;
@@ -454,7 +454,7 @@ extern "C" int getDifficultyProperty(const char *propName, int typeIndex, int st
         if (stageHasValue) {
             lookup.stage = ((StageProps *)stageProps)->get(*(int *)(typeEntry + 8));
         }
-        lookup.contest = (void *)((ContestNameOf)fn_80204AA4)(stageIndex);
+        lookup.contest = (void *)((ContestNameOf)getSceneContestName)(stageIndex);
     }
     result = 0;
     contest = lookup.contest;
@@ -570,7 +570,7 @@ inline DiffLookup802054EC::DiffLookup802054EC(int type, int stageIndex) {
         if (ok) {
             stage = ((StageProps *)props)->get(*(int *)(entry + 8));
         }
-        contest = ((void *(*)(int))fn_80204AA4)(stageIndex);
+        contest = ((void *(*)(int))getSceneContestName)(stageIndex);
     }
 }
 #pragma dont_inline off

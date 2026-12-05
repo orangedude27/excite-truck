@@ -106,7 +106,7 @@ struct StatRecord {
     u8 inUse;                  /* +0x70: the record holds a contest */
 };
 
-/* Contest type word, ContestEntry+0x08; fn_80204AA4 gives the names the game's
+/* Contest type word, ContestEntry+0x08; getSceneContestName gives the names the game's
  * data uses for them. */
 #define CONTEST_TYPE_EXCITE 0x00180302 /* "excite": ranked by a smaller value (a time) */
 #define CONTEST_TYPE_ZONE 0x00180201   /* "zone" */
