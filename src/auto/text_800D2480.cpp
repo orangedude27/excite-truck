@@ -331,7 +331,7 @@ extern "C" u32 VFiPFPATH_DoMatchFileNameWithPattern(u16, s32 *, u16, s32 *, s32)
 extern "C" s32 fn_800A4E80(void *, s32, u32);
 extern "C" void fn_800A4D4C(void *, void *);
 extern "C" s32 fn_800AF530(void *, void *, s32, s32);
-extern "C" char *fn_800A4AAC(char *, char *);
+extern "C" char *strCopyBytes(char *, char *);
 extern "C" s32 fn_800A4A8C(s32);
 extern "C" s32 initSemaphore(void *);
 extern "C" Fn800A4B78Ret fn_800A4B78(u16 *, u16 *);
@@ -3649,7 +3649,7 @@ process:
         }
     }
 
-    fn_800A4AAC((char *)(object + 0x22D), (char *)(local.parsed + 0x20E));
+    strCopyBytes((char *)(object + 0x22D), (char *)(local.parsed + 0x20E));
     if ((M2C_FIELD(arg0, u32 *, 0x14) & 2) == 2) {
         ((s32 (*)(s16 *, s32))VFiPFPATH_transformInUnicode)(
             (s16 *)(object + 0x64C), (s32)(object + 0x22D));
@@ -9743,7 +9743,7 @@ extern "C" s32 VFiPFPATH_cmpName(void *name, s32 pathEntry, s32 exactMatch) {
     u8 ch;
 
     pattern = (u8 *)(u32)fn_800A4D74((void *)(u32)pathEntry, 3);
-    fn_800A4AAC((char *)scan, (char *)name);
+    strCopyBytes((char *)scan, (char *)name);
     if ((((u32)vfManagerBlock[0x60 / 4] & 2U) == 2U) &&
         /* Unicode path contexts (getStrPosCode == 2) take the case-insensitive token comparison below. */
         ((u32)getStrPosCode((void *)(u32)pathEntry) == 2U) &&
@@ -10621,7 +10621,7 @@ extern "C" s32 VFiPFPATH_parseShortNameNumeric(char *name, u32 num) {
 
 extern "C" s32 getStrPosCode(void *);
 extern "C" s32 strCmpBytes(u8 *, u8 *);
-extern "C" char *fn_800A4AAC(char *, char *);
+extern "C" char *strCopyBytes(char *, char *);
 extern "C" Fn800A4B78Ret fn_800A4B78(u16 *, u16 *);
 extern "C" s32 VFiPFSTR_StrCmp(void *, s32);
 extern "C" VFT_RET VFiPFPATH_transformFromUnicodeToNormal(u16 *, u16 *);
@@ -10640,10 +10640,10 @@ extern "C" void getNamesFromPathToken(char *arg0, u16 *arg1, void *arg2) {
     u16 wildcard[2];
     if (getStrPosCode((u16 **)arg2) == 1U) {
         if (strCmpBytes((u8 *)*(u16 **)arg2, (u8 *)lbl_8055922C) == 0) {
-            fn_800A4AAC(arg0, (char *)lbl_80559224);
+            strCopyBytes(arg0, (char *)lbl_80559224);
             return;
         }
-        fn_800A4AAC(arg0, (char *)*(u16 **)arg2);
+        strCopyBytes(arg0, (char *)*(u16 **)arg2);
         return;
     }
     if (VFiPFSTR_StrCmp((u16 **)arg2, (s32)lbl_8055922C) == 0) {
@@ -13567,7 +13567,7 @@ loop_6:
     if (strCmpBytes(entry + 4, (u8 *)arg0) == 0)
         return 0;
     if (*(s32 *)entry == 0) {
-        fn_800A4AAC((char *)(entry + 4), (char *)arg0);
+        strCopyBytes((char *)(entry + 4), (char *)arg0);
         *(s32 *)(entry + 0x54) = arg1;
         goto block_11;
     }
@@ -26734,7 +26734,7 @@ extern "C" s32 fn_800A4A8C(s32 str) {
     return p - start;
 }
 #pragma pop
-extern "C" char *fn_800A4AAC(char *dst, char *src) {
+extern "C" char *strCopyBytes(char *dst, char *src) {
     /* strcpy: copy the NUL-terminated string src into dst (including the terminator) and return dst. */
     char *d = dst;
     while ((*d = *src) != 0) {
@@ -28048,7 +28048,7 @@ extern "C" s32 VFiPFENT_searchEmptyTailSFN(void *arg0, u32 firstIndex, void *tem
                         state = (s32)shortName[end - i] + state * 10 - 0x30;
                         i--;
                     }
-                    fn_800A4AAC(local0, (char *)templateArg);
+                    strCopyBytes(local0, (char *)templateArg);
                     VFiPFPATH_parseShortNameNumeric(local0, (u32)state);
                     if (fn_800B3304(shortName, local0) == 0 &&
                         (u32)state >= firstIndex &&
