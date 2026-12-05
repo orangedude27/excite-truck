@@ -433,7 +433,7 @@ static void uusb_WriteCtrlDataCB(long result, void* p_data)
         GKI_enable();
     }
 
-    if (usb.at_0x48 >= 5)
+    if (usb.ctrl_write_count >= 5)
         return;
 
     if (usb.intr_buffer_q.count == 0)
