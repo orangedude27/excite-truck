@@ -129,7 +129,7 @@ struct ZoneTextures {
 extern "C" u8 lbl_8032CAF0[];
 /* ZoneMaster - the zone system's owner object (vtable lbl_8032CAF0).
  * It loads zlmain/zlclosure/zlresult, the zone textures and the zone table
- * it allocates from the heap it names "ZoneMaster::tab" (lbl_8032C530+0x78);
+ * it allocates from the heap it names "ZoneMaster::tab" (zoneHudLayout+0x78);
  * the game keeps its single instance in lbl_8055E1C0. */
 struct ZoneMaster {
     void *vt;
@@ -492,7 +492,7 @@ public:
     virtual f32 v28(const char *, f32);
 };
 
-extern "C" u8 lbl_8032C530[0x500];
+extern "C" u8 zoneHudLayout[0x500];
 extern "C" f32 lbl_805614E0;
 extern "C" f32 lbl_805614E4;
 extern "C" f32 lbl_805614E8;
@@ -836,7 +836,7 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
     };
     ZoneMaster *obj = (ZoneMaster *)arg0;
     u8 *src = (u8 *)arg1;
-    const char *base = (const char *)lbl_8032C530;
+    const char *base = (const char *)zoneHudLayout;
     u8 *self = (u8 *)obj;
     f32 fc0 = lbl_805614C0;
     obj->vt = lbl_8032CAF0;
@@ -988,7 +988,7 @@ extern "C" f32 fn_8013E300(void *);
 extern "C" void *fn_8013D8D0(void *out, TPathDocument *document) {
     char name[32];
     PathData *data=(PathData *)out;
-    const char *base=(const char *)lbl_8032C530;
+    const char *base=(const char *)zoneHudLayout;
     int n=fn_8013DDD4((TObjC *)document,base+0x1a8);
     data->count=n;
     data->groups=(PathGroup *)fn_8002F37C(operatorNewArray(n*0x14+0x10,base+0x1b4),0,(void (*)())fn_8013E33C,0x14,n);
@@ -1325,9 +1325,9 @@ extern "C" void *fn_8013E33C(void *object, s32 deleteFlag) {
  * lbl_8042FB3C, 0x3C bytes).  initTimeBonusParams fills it from the zone's attribute
  * set; the HUD, the path-following code and the scoring code read it back.
  * The four fields the debug menu exposes carry the names at
- * lbl_8032C530+0xE8 ("Time-Bonus Freeze"), +0xFC ("Time-Bonus Fadeout"),
+ * zoneHudLayout+0xE8 ("Time-Bonus Freeze"), +0xFC ("Time-Bonus Fadeout"),
  * +0x110 ("Time-Bonus X") and +0x120 ("Start Time").  Each comment gives the
- * attribute key (an offset into the lbl_8032C530 string block) and the value
+ * attribute key (an offset into the zoneHudLayout string block) and the value
  * used when the key or the whole attribute set is missing. */
 struct TimeBonusParams {
     f32 f00;          /* key +0x230, default 0.95 */
@@ -1358,7 +1358,7 @@ struct TimeBonusParams {
 // bonus is scaled by the table's global factor.
 /* Fill the global TimeBonusParams block from the zone's attribute set, using documented defaults for missing keys, then read two values from the global numeric table and scale the checkpoint bonus by its factor. */ extern "C" void initTimeBonusParams(void *params, void *attrs) {
     TimeBonusParams *p = (TimeBonusParams *)params;
-    const char *keys = (const char *)lbl_8032C530;
+    const char *keys = (const char *)zoneHudLayout;
     s32 intValue;
     f32 floatValue;
     f32 scale;
@@ -1842,7 +1842,7 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
     RenderData data;
     enabled = *(s32 *)((u8 *)arg2 + 0x104);
     dataObj = (u8 *)arg2;
-    labels = (char *)lbl_8032C530;
+    labels = (char *)zoneHudLayout;
     if (enabled != 0) {
         delta = fn_8001DAE8(dataObj + 0xC8) - *(f32 *)(dataObj + 0xCC);
         scale = lbl_805614A4;
@@ -1955,7 +1955,7 @@ extern "C" void fn_8013F580(void *arg0, void *arg1, void *arg2) {
     struct DrawStyle { u32 a; u32 b[2]; u32 d; f32 size, f, g, h, i, j; };
     u8 *self = (u8 *)arg0;
     u8 *other = (u8 *)arg2;
-    char *labels = (char *)lbl_8032C530;
+    char *labels = (char *)zoneHudLayout;
     f32 diff, ratio, opacity;
     void *item, *icon;
     s32 active, i;
@@ -2122,7 +2122,7 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
     struct VStr2 { virtual void d0(); virtual void *lookup(const char *); };
     u8 *a = (u8 *)arg0;
     u8 *b = (u8 *)arg2;
-    char *base = (char *)lbl_8032C530;
+    char *base = (char *)zoneHudLayout;
     void *node;
     f32 x, y, h, w;
     if (lbl_8055E1BC != 0) {
@@ -2354,7 +2354,7 @@ extern f32 fn_8013CB3C(void);
     /* Per-frame update of one queued string item: when its time window has
      * elapsed, hand its string states to the draw list. */
     struct VString { virtual void d0(); virtual void d1(); virtual u8 *get(const char *); };
-    u8 *base = lbl_8032C530;
+    u8 *base = zoneHudLayout;
     f32 temp_f1 = fn_8001DAE8((u8 *)item + 0xD8) - *(f32 *)((u8 *)item + 0xDC);
     unsigned var_r0 = 0;
     void *temp_r29;
@@ -4197,9 +4197,9 @@ static inline float HudEase(float t) {
 extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
     void *style;
     u8 *hud=(u8 *)hudObj;
-    /* lbl_8032C530 is the zone HUD layout table: its slots at +0x470..+0x808 hold
+    /* zoneHudLayout is the zone HUD layout table: its slots at +0x470..+0x808 hold
      * localized string ids, text-style handles and the sliding-panel text offsets. */
-    char *base=(char *)lbl_8032C530;
+    char *base=(char *)zoneHudLayout;
     f32 tTotal,tFadeOut1,elapsed,tFadeIn1,tFadeOut2,tFadeIn2,tFadeStart;
     elapsed=*(f32 *)((u8 *)getGameStateSub()+0x10);
     tTotal=lbl_80561588;
@@ -4416,7 +4416,7 @@ extern "C" void fn_80143DC8(void *arg0) {
     void *temp_r29;
 
     obj = (u8 *)arg0;
-    base = (char *)lbl_8032C530;
+    base = (char *)zoneHudLayout;
     var_r4 = (volatile s32 *)&stack[47].i;
     for (var_ctr = 0; var_ctr < 0x19; var_ctr++) {
         var_r4[1] = 0;
@@ -4843,7 +4843,7 @@ struct TObj24A { virtual void d0(); virtual void d1(); virtual void d2(); virtua
 struct S3FAC4 { s32 a, b, c, d; f32 e, f, g, h, i, j; };
 struct S32_80140728 { s32 v[8]; f32 f[6]; };
 extern "C" f32 lbl_805614C4;
-extern "C" u8 lbl_8032C530[0x500];
+extern "C" u8 zoneHudLayout[0x500];
 extern "C" void fn_80147BD0(s32, s32, s32, s32, s32, f32);
 
 #pragma processor 750
@@ -4926,7 +4926,7 @@ extern "C" __declspec(section ".sdata") char lbl_80559D88[];
 extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
 {
   float new_var;
-  const char *labels = (const char *) lbl_8032C530;
+  const char *labels = (const char *) zoneHudLayout;
   if (event == 0x73)
   {
     int i = 0;
@@ -5049,9 +5049,9 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
 extern "C" s32 drawScoreHudInfoPanels(void *hudObj, s32 playerIndex) {
     void *style;
     u8 *hud=(u8 *)hudObj;
-    /* lbl_8032C530 is the zone HUD layout table: its slots at +0x470..+0x808 hold
+    /* zoneHudLayout is the zone HUD layout table: its slots at +0x470..+0x808 hold
      * localized string ids, text-style handles and the sliding-panel text offsets. */
-    char *base=(char *)lbl_8032C530;
+    char *base=(char *)zoneHudLayout;
     f32 tTotal,tFadeOut1,elapsed,tFadeIn1,tFadeOut2,tFadeIn2,tFadeStart;
     elapsed=*(f32 *)((u8 *)getGameStateSub()+0x10);
     tTotal=lbl_80561588;
