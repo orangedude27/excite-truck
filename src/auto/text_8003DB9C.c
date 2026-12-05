@@ -374,54 +374,53 @@ done:
 }
 
 void __GXInitRevisionBits(void) {
-    volatile unsigned int *p = __GXData;
+    unsigned int *p = __GXData;
     unsigned int n = 0;
     volatile unsigned char *b = (volatile unsigned char *)0xCC008000;
     volatile unsigned int *w = (volatile unsigned int *)0xCC008000;
     unsigned int i;
-    unsigned int code;
-    unsigned int reg = 0;
+    unsigned int code_1;
+    unsigned int code_2;
+    unsigned int code_3;
 
     for (i = 0; i < 2; i++) {
-        code = 0x80 | n++;
         p[7] |= 0x40000000;
-        p[15] |= 0x80000000;
         *b = 8;
-        *b = (unsigned char)code;
+        code_1 = 0x80 | n++;
+        *b = (unsigned char)code_1;
+        p[15] |= 0x80000000;
 
-        code = 0x80 | n++;
         *w = p[15];
         p[8] |= 0x40000000;
         p[16] |= 0x80000000;
         *b = 8;
-        *b = (unsigned char)code;
+        *b = (unsigned char)(code_1 = 0x80 | n++);
 
-        code = 0x80 | n++;
+        code_2 = 0x80 | n++;
         *w = p[16];
         p[9] |= 0x40000000;
         p[17] |= 0x80000000;
         *b = 8;
-        *b = (unsigned char)code;
+        *b = (unsigned char)code_2;
 
-        code = 0x80 | n++;
+        code_3 = 0x80 | n++;
         *w = p[17];
         p[10] |= 0x40000000;
         p[18] |= 0x80000000;
         *b = 8;
-        *b = (unsigned char)code;
+        *b = (unsigned char)code_3;
         *w = p[18];
         p += 4;
     }
 
     *b = 0x10;
     *w = 0x1000;
-    *w = (reg & ~0xFFu) | 0x3F;
     *b = 0x10;
+    *w = 0x3F;
     *w = 0x1012;
-    *w = (reg & ~0xFFu) | 1;
     *b = 0x61;
-    reg = (reg & ~0xFu) | 0xF;
-    *w = (reg & ~0xFF000000u) | (0x58 << 24);
+    *w = 1;
+    *w = 0x5800000F;
 }
 
 void GXSetMisc(s32, u32);
@@ -718,7 +717,7 @@ void __GXInitGX(void) {
         u16 viXOrigin;
         u16 viYOrigin;
         u16 viWidth;
-        u16 viHeight;
+        s32 viHeight;
         u16 unk12;
         u16 unk14;
         u16 unk16;
@@ -739,7 +738,6 @@ void __GXInitGX(void) {
     unsigned char *base;
     int tv;
     register u32 i;
-    register u32 zero = 0;
     f32 mtx[3][4];
     unsigned int texObj[8];
 
@@ -798,12 +796,12 @@ void __GXInitGX(void) {
     GXSetScissorBoxOffset(0, 0);
     GXSetNumChans(0);
     GXSetChanCtrl(4, 0, 0, 1, 0, 0, 2);
-    ambBlack4 = zero;
+    ambBlack4 = 0;
     GXSetChanAmbColor_Internal(4, &ambBlack4);
     matTmp4 = *(u32 *)&matColor;
     GXSetChanMatColor_Internal(4, &matTmp4);
     GXSetChanCtrl(5, 0, 0, 1, 0, 0, 2);
-    ambBlack5 = zero;
+    ambBlack5 = 0;
     GXSetChanAmbColor_Internal(5, &ambBlack5);
     matTmp5 = *(u32 *)&matColor;
     GXSetChanMatColor_Internal(5, &matTmp5);
@@ -850,7 +848,7 @@ void __GXInitGX(void) {
     GXSetIndTexCoordScale(1, 0, 0);
     GXSetIndTexCoordScale(2, 0, 0);
     GXSetIndTexCoordScale(3, 0, 0);
-    *(u32 *)&fogColor = zero;
+    *(u32 *)&fogColor = 0;
     GXSetFog(0, fogColor, 0.0f, lbl_80560B2C, lbl_80560B30, lbl_80560B2C);
     GXSetFogRangeAdj(0, 0, 0);
     GXSetBlendMode(0, 4, 5, 0);
@@ -1133,100 +1131,142 @@ typedef struct GPFifoCopy {
 } GPFifoCopy;
 #pragma push
 #pragma opt_pointer_aliasing on
-void GXSetGPFifo(unsigned int *fifo) {
-    unsigned int a, b;
-    unsigned int tmp;
-    int intStatus;
-
-    intStatus = OSDisableInterrupts();
-
-    tmp = __GXData[2];
-    tmp = tmp & 0xFFFFFFFEu;
-    __GXData[2] = tmp;
-    __cpReg[1] = tmp;
-    tmp = __GXData[2] & 0xFFFFFFF3u;
-    __GXData[2] = tmp;
-    __cpReg[1] = tmp;
-
-    if (fifo == 0) {
-        lbl_8055D949 = 0;
-        lbl_8055D960 = 0;
-        tmp = __GXData[2] & 0xFFFFFFEFu;
-        __GXData[2] = tmp;
-        __cpReg[1] = tmp;
-        ((unsigned char *)lbl_8037C0C0)[0x21] = 0;
-        ((unsigned char *)lbl_8037C0C0)[0x22] = 0;
-        ((void (*)(int))OSRestoreInterrupts)(intStatus);
-        return;
-    }
-
+void GXSetGPFifo(unsigned int *fifo)
+{
+  unsigned int a;
+  unsigned int b;
+  unsigned int tmp;
+    unsigned int __repair_tmp_1;
+  int intStatus;
+  intStatus = OSDisableInterrupts();
+  tmp = __GXData[2];
+  tmp = tmp & 0xFFFFFFFEu;
+  __GXData[2] = tmp;
+  __cpReg[1] = tmp;
+  __repair_tmp_1 = __GXData[2] & 0xFFFFFFF3u;
+  __GXData[2] = __repair_tmp_1;
+  __cpReg[1] = __repair_tmp_1;
+  if (fifo == 0)
+  {
+    lbl_8055D949 = 0;
+    lbl_8055D960 = 0;
+    __repair_tmp_1 = __GXData[2] & 0xFFFFFFEFu;
+    __GXData[2] = __repair_tmp_1;
+    __cpReg[1] = __repair_tmp_1;
+    ((unsigned char *) lbl_8037C0C0)[0x21] = 0;
+    ((unsigned char *) lbl_8037C0C0)[0x22] = 0;
+    ((void (*)(int)) OSRestoreInterrupts)(intStatus);
+    return;
+  }
+  if (__repair_tmp_1)
+  {
     a = fifo[0];
     b = fifo[1];
-    ((unsigned int *)lbl_8037C0C0)[0] = a;
-    ((unsigned int *)lbl_8037C0C0)[1] = b;
+    ((unsigned int *) lbl_8037C0C0)[0] = a;
+    ((unsigned int *) lbl_8037C0C0)[1] = b;
     b = fifo[2];
     a = fifo[3];
-    ((unsigned int *)lbl_8037C0C0)[2] = b;
-    ((unsigned int *)lbl_8037C0C0)[3] = a;
+    ((unsigned int *) lbl_8037C0C0)[2] = b;
+    ((unsigned int *) lbl_8037C0C0)[3] = a;
     b = fifo[4];
     a = fifo[5];
-    ((unsigned int *)lbl_8037C0C0)[4] = b;
-    ((unsigned int *)lbl_8037C0C0)[5] = a;
+    ((unsigned int *) lbl_8037C0C0)[4] = b;
+    ((unsigned int *) lbl_8037C0C0)[5] = a;
     b = fifo[6];
     a = fifo[7];
-    ((unsigned int *)lbl_8037C0C0)[6] = b;
-    ((unsigned int *)lbl_8037C0C0)[7] = a;
-    ((unsigned int *)lbl_8037C0C0)[8] = fifo[8];
+    ((unsigned int *) lbl_8037C0C0)[6] = b;
+    ((unsigned int *) lbl_8037C0C0)[7] = a;
+    ((unsigned int *) lbl_8037C0C0)[8] = fifo[8];
     lbl_8055D949 = 1;
-    ((unsigned char *)lbl_8037C0C0)[0x22] = 1;
-
-    __cpReg[0x20 / 2] = ((unsigned int *)lbl_8037C0C0)[0];
-    __cpReg[0x24 / 2] = ((unsigned int *)lbl_8037C0C0)[1];
-    __cpReg[0x30 / 2] = ((unsigned int *)lbl_8037C0C0)[7];
-    __cpReg[0x34 / 2] = ((unsigned int *)lbl_8037C0C0)[6];
-    __cpReg[0x38 / 2] = ((unsigned int *)lbl_8037C0C0)[5];
-    __cpReg[0x28 / 2] = ((unsigned int *)lbl_8037C0C0)[3];
-    __cpReg[0x2C / 2] = ((unsigned int *)lbl_8037C0C0)[4];
-    __cpReg[0x22 / 2] = (((unsigned int *)lbl_8037C0C0)[0] >> 16) & 0x3FFF;
-    __cpReg[0x26 / 2] = (((unsigned int *)lbl_8037C0C0)[1] >> 16) & 0x3FFF;
-    __cpReg[0x32 / 2] = ((int)((unsigned int *)lbl_8037C0C0)[7] >> 16);
-    __cpReg[0x36 / 2] = (((unsigned int *)lbl_8037C0C0)[6] >> 16) & 0x3FFF;
-    __cpReg[0x3A / 2] = (((unsigned int *)lbl_8037C0C0)[5] >> 16) & 0x3FFF;
-    __cpReg[0x2A / 2] = ((unsigned int *)lbl_8037C0C0)[3] >> 16;
-    __cpReg[0x2E / 2] = ((unsigned int *)lbl_8037C0C0)[4] >> 16;
-
+    ((unsigned char *) lbl_8037C0C0)[0x22] = 1;
+    __cpReg[0x20 / 2] = ((unsigned int *) lbl_8037C0C0)[0];
+    __cpReg[0x24 / 2] = ((unsigned int *) lbl_8037C0C0)[1];
+    __cpReg[0x30 / 2] = ((unsigned int *) lbl_8037C0C0)[7];
+    __cpReg[0x34 / 2] = ((unsigned int *) lbl_8037C0C0)[6];
+    __cpReg[0x38 / 2] = ((unsigned int *) lbl_8037C0C0)[5];
+    __cpReg[0x28 / 2] = ((unsigned int *) lbl_8037C0C0)[3];
+    __cpReg[0x2C / 2] = ((unsigned int *) lbl_8037C0C0)[4];
+    __cpReg[0x22 / 2] = (((unsigned int *) lbl_8037C0C0)[0] >> 16) & 0x3FFF;
+    __cpReg[0x26 / 2] = (((unsigned int *) lbl_8037C0C0)[1] >> 16) & 0x3FFF;
+    __cpReg[0x32 / 2] = ((int) ((unsigned int *) lbl_8037C0C0)[7]) >> 16;
+    __cpReg[0x36 / 2] = (((unsigned int *) lbl_8037C0C0)[6] >> 16) & 0x3FFF;
+    __cpReg[0x3A / 2] = (((unsigned int *) lbl_8037C0C0)[5] >> 16) & 0x3FFF;
+    __cpReg[0x2A / 2] = ((unsigned int *) lbl_8037C0C0)[3] >> 16;
+    __cpReg[0x2E / 2] = ((unsigned int *) lbl_8037C0C0)[4] >> 16;
     PPCSync();
-
-    if ((CPGPLinkCheck() & 0xFF) != 0) {
-        lbl_8055D960 = 1;
-        ((unsigned char *)lbl_8037C0C0)[0x21] = 1;
-        tmp = (__GXData[2] | 4u) & 0xFFFFFFF7u;
-        __GXData[2] = tmp;
-        __cpReg[1] = tmp;
-        tmp = __GXData[2] | 0x10u;
-        __GXData[2] = tmp;
-        __cpReg[1] = tmp;
-    } else {
-        lbl_8055D960 = 0;
-        ((unsigned char *)lbl_8037C0C0)[0x21] = 0;
-        tmp = __GXData[2] & 0xFFFFFFF3u;
-        __GXData[2] = tmp;
-        __cpReg[1] = tmp;
-        tmp = __GXData[2] & 0xFFFFFFEFu;
-        __GXData[2] = tmp;
-        __cpReg[1] = tmp;
+  }
+  else
+  {
+    a = fifo[0];
+    b = fifo[1];
+    ((unsigned int *) lbl_8037C0C0)[0] = a;
+    ((unsigned int *) lbl_8037C0C0)[1] = b;
+    b = fifo[2];
+    a = fifo[3];
+    ((unsigned int *) lbl_8037C0C0)[2] = b;
+    ((unsigned int *) lbl_8037C0C0)[3] = a;
+    b = fifo[4];
+    a = fifo[5];
+    ((unsigned int *) lbl_8037C0C0)[4] = b;
+    ((unsigned int *) lbl_8037C0C0)[5] = a;
+    b = fifo[6];
+    a = fifo[7];
+    ((unsigned int *) lbl_8037C0C0)[6] = b;
+    ((unsigned int *) lbl_8037C0C0)[7] = a;
+    ((unsigned int *) lbl_8037C0C0)[8] = fifo[8];
+    lbl_8055D949 = 1;
+    ((unsigned char *) lbl_8037C0C0)[0x22] = 1;
+    __cpReg[0x20 / 2] = ((unsigned int *) lbl_8037C0C0)[0];
+    __cpReg[0x24 / 2] = ((unsigned int *) lbl_8037C0C0)[1];
+    __cpReg[0x30 / 2] = ((unsigned int *) lbl_8037C0C0)[7];
+    __cpReg[0x34 / 2] = ((unsigned int *) lbl_8037C0C0)[6];
+    __cpReg[0x38 / 2] = ((unsigned int *) lbl_8037C0C0)[5];
+    __cpReg[0x28 / 2] = ((unsigned int *) lbl_8037C0C0)[3];
+    __cpReg[0x2C / 2] = ((unsigned int *) lbl_8037C0C0)[4];
+    __cpReg[0x22 / 2] = (((unsigned int *) lbl_8037C0C0)[0] >> 16) & 0x3FFF;
+    __cpReg[0x26 / 2] = (((unsigned int *) lbl_8037C0C0)[1] >> 16) & 0x3FFF;
+    __cpReg[0x32 / 2] = ((int) ((unsigned int *) lbl_8037C0C0)[7]) >> 16;
+    __cpReg[0x36 / 2] = (((unsigned int *) lbl_8037C0C0)[6] >> 16) & 0x3FFF;
+    __cpReg[0x3A / 2] = (((unsigned int *) lbl_8037C0C0)[5] >> 16) & 0x3FFF;
+    __cpReg[0x2A / 2] = ((unsigned int *) lbl_8037C0C0)[3] >> 16;
+    __cpReg[0x2E / 2] = ((unsigned int *) lbl_8037C0C0)[4] >> 16;
+    PPCSync();
+  }
+  if ((CPGPLinkCheck() & 0xFF) != 0)
+  {
+    lbl_8055D960 = 1;
+    ((unsigned char *) lbl_8037C0C0)[0x21] = 1;
+    __repair_tmp_1 = (__GXData[2] | 4u) & 0xFFFFFFF7u;
+    __GXData[2] = __repair_tmp_1;
+    __cpReg[1] = __repair_tmp_1;
+    __repair_tmp_1 = __GXData[2] | 0x10u;
+    __GXData[2] = __repair_tmp_1;
+    __cpReg[1] = __repair_tmp_1;
+  }
+  else
+  {
+    lbl_8055D960 = 0;
+    ((unsigned char *) lbl_8037C0C0)[0x21] = 0;
+    __repair_tmp_1 = __GXData[2] & 0xFFFFFFF3u;
+    __GXData[2] = __repair_tmp_1;
+    do
+    {
+      __cpReg[1] = __repair_tmp_1; __repair_tmp_1 = __GXData[2] & 0xFFFFFFEFu;
     }
-
-    tmp = __GXData[2] & 0xFFFFFFFDu;
-    __cpReg[1] = tmp & 0xFFFFFFDFu;
-    __cpReg[1] = __GXData[2];
-    tmp = __GXData[4] | 3u;
-    __GXData[4] = tmp;
-    __cpReg[2] = tmp;
-    tmp = __GXData[2] | 1u;
-    __GXData[2] = tmp;
-    __cpReg[1] = tmp;
-    ((void (*)(int))OSRestoreInterrupts)(intStatus);
+    while (0 != 0U);
+    __GXData[2] = __repair_tmp_1;
+    __cpReg[1] = __repair_tmp_1;
+  }
+  tmp = __GXData[2] & 0xFFFFFFFDu;
+  __cpReg[1] = tmp & 0xFFFFFFDFu;
+  __cpReg[1] = __GXData[2];
+  tmp = __GXData[4] | 3u;
+  __GXData[4] = tmp;
+  __cpReg[2] = tmp;
+  tmp = __GXData[2] | 1u;
+  __GXData[2] = tmp;
+  __cpReg[1] = tmp;
+  ((void (*)(int)) OSRestoreInterrupts)(intStatus);
 }
 #pragma pop
 void __GXSaveFifo(void) {
@@ -1881,7 +1921,6 @@ void __GXCalculateVLim(void) {
     register unsigned int *gx = __GXData;
     register unsigned int flags;
     register int extra;
-    register int mode;
     register unsigned char *table;
     register unsigned int vtx;
     register int sum;
@@ -1891,12 +1930,11 @@ void __GXCalculateVLim(void) {
 
     flags = gx[0x14 / 4];
     extra = gx[0x1C / 4];
-    mode = (extra >> 9) & 1;
     table = &lbl_80558E40;
 
     sum = flags & 1;
     sum += (flags >> 1) & 1;
-    sum += (flags >> 2) & 1;
+    sum = sum + ((flags >> 2) & 1);
     sum += (flags >> 3) & 1;
     sum += (flags >> 4) & 1;
     vtx = gx[0x18 / 4];
@@ -1905,12 +1943,12 @@ void __GXCalculateVLim(void) {
     sum += (flags >> 6) & 1;
     sum += (flags >> 7) & 1;
 
-    sum += (flags >> 8) & 1;
+    sum = (((flags >> 8) & 1)) + (sum);
     sum += table[(flags >> 9) & 3];
-    sum += tableValue * (mode == 1 ? 3 : 1);
+    sum += tableValue * (((extra >> 9) & 1) == 1 ? 3 : 1);
 
     table = &lbl_80558E38;
-    sum += table[(flags >> 13) & 3];
+    do { sum += table[(flags >> 13) & 3];
     sum += table[(flags >> 15) & 3];
 
     table = &lbl_80558E3C;
@@ -1920,7 +1958,7 @@ void __GXCalculateVLim(void) {
     sum += table[(vtx >> 6) & 3];
     sum += table[(vtx >> 8) & 3];
     sum += table[(vtx >> 10) & 3];
-    sum += table[(vtx >> 12) & 3];
+    sum += table[(vtx >> 12) & 3]; } while (0);
     sum += table[(vtx >> 14) & 3];
 
     *(unsigned short *)((char *)gx + 6) = sum;
@@ -3297,7 +3335,7 @@ void GXSetCoPlanar(s32 enable) {
  * the same record) and re-fits its screen rectangle for a border of insetX
  * pixels and insetY lines left around the picture.  This is the record the
  * game keeps in gCurrentRenderMode - the five modes at lbl_803038D8..lbl_803039C8
- * and the working copy lbl_804C9724 that fn_802CEAC4 builds - and the fields
+ * and the working copy lbl_804C9724 that gxSelectRenderMode builds - and the fields
  * are the ones the GX setup calls read: +0x04/+0x06/+0x08 are the frame-buffer
  * width, efb height and xfb height GXSetScissor, GXSetDispCopySrc and
  * GXGetYScaleFactor take, and +0x0A/+0x0C is a rectangle origin with its size
@@ -3420,62 +3458,75 @@ void GXSetDispCopyDst(s32 width, s32 height) {
     dispCopyDst->fields.constant = 0x4D;
 }
 void __GetImageTileCount(unsigned int, int, int, int *, int *, int *);
-void GXSetTexCopyDst(u16 width, u16 height, int format, int depth) {
-    typedef struct {
-        u32 unusedTop : 15;
-        u32 copyMode : 2;
-        u32 unusedMiddle : 5;
-        u32 depthBit : 1;
-        u32 unusedLowMiddle : 2;
-        u32 formatLow : 3;
-        u32 formatHigh : 1;
-        u32 unusedLow : 3;
-    } CopyControlReg;
-    union {
-        u32 reg;
-        struct {
-            u32 constant : 8;
-            u32 pad : 14;
-            u32 stride : 10;
-        } f;
-    } data;
-    int tilesX;
-    int tilesY;
-    int compressed;
-    int fmt;
-    unsigned int *gx = __GXData;
-    unsigned int *gx2;
-    CopyControlReg *reg;
-
-    *((u8 *)gx + 0x250) = 0;
-    fmt = format & 0xF;
-    if (format == 0x13)
-        fmt = 0xB;
-    switch (format) {
+void GXSetTexCopyDst(u16 width, u16 height, int format, int depth)
+{
+  typedef struct 
+  {
+    u32 unusedTop : 15;
+    u32 copyMode : 2;
+    u32 unusedMiddle : 5;
+    u32 depthBit : 1;
+    u32 unusedLowMiddle : 2;
+    u32 formatLow : 3;
+    u32 formatHigh : 1;
+    u32 unusedLow : 3;
+  } CopyControlReg;
+  union 
+  {
+    u32 reg;
+    struct 
+    {
+      u32 constant : 8;
+      u32 pad : 14;
+      u32 stride : 10;
+    } f;
+  } data;
+  int tilesX;
+  int tilesY;
+  int compressed;
+  CopyControlReg *reg;
+  unsigned int *gx = __GXData;
+  unsigned int *gx2;
+  int fmt;
+  *(((u8 *) gx) + 0x250) = 0;
+  fmt = format & 0xF;
+  if (format == 0x13)
+  {
+    fmt = 0xB;
+  }
+  switch (format)
+  {
     case 0x0:
+
     case 0x1:
+
     case 0x2:
+
     case 0x3:
+
     case 0x26:
-        reg = (CopyControlReg *)((u8 *)gx + 0x24C);
-        reg->copyMode = 3;
-        break;
+      reg = (CopyControlReg *) (((u8 *) gx) + 0x24C);
+      reg->copyMode = 3;
+      break;
+
     default:
-        reg = (CopyControlReg *)((u8 *)gx + 0x24C);
-        reg->copyMode = 2;
-        break;
-    }
-    *((u8 *)gx + 0x250) = (format >> 4) & 1;
-    reg->formatHigh = (fmt >> 3) & 1;
-    gx2 = *(unsigned int *volatile *)&__GXData;
-    __GetImageTileCount(format, width, height, &tilesX, &tilesY, &compressed);
-    gx2[0x248 / 4] = 0;
-    data.reg = 0;
-    data.f.stride = tilesX * compressed;
-    data.f.constant = 0x4D;
-    gx2[0x248 / 4] = data.reg;
-    reg->depthBit = depth;
-    reg->formatLow = fmt;
+      reg = (CopyControlReg *) (((u8 *) gx) + 0x24C);
+      reg->copyMode = 2;
+      break;
+
+  }
+
+  *(((u8 *) gx) + 0x250) = (format >> 4) & 1;
+  reg->formatHigh = (fmt >> 3) & 1;
+  gx2 = *((unsigned int * volatile *) (&__GXData));
+  __GetImageTileCount(format, width, height, &tilesX, &tilesY, &compressed);
+  gx2[0x248 / 4] = 0;
+  data.reg = 0;
+  data.f.stride = tilesX * compressed;
+  data.f.constant = 0x4D;
+  gx2[0x248 / 4] = data.reg;
+  reg->depthBit = depth;
+  reg->formatLow = fmt;
 }
 
 void GXSetDispCopyFrame2Field(s32 mode) {
@@ -3794,13 +3845,15 @@ void GXCopyDisp(unsigned int source, int clear) {
 
     if (clear != 0) {
         u32 marker = 0x61;
+        unsigned int temp;
         gx = __GXData;
         zmode = gx[0x228 / 4] | 0xF;
         GXCopyWGFifo.u8 = marker;
         GXCopyWGFifo.u32 = zmode;
         value = gx[0x220 / 4];
+        temp = value & ~3u;
         GXCopyWGFifo.u8 = marker;
-        GXCopyWGFifo.u32 = value & ~3u;
+        GXCopyWGFifo.u32 = temp;
     }
 
     changed = 0;
@@ -4398,67 +4451,123 @@ void __GetImageTileCount(unsigned int format, int width, int height, int *tilesX
 }
 
 extern void *jumptable_80303BF0[];
-void GXInitTexObj(void *obj, void *image, unsigned short width, unsigned short height, int format, int wrapS, int wrapT, int mipmap) {
-#pragma opt_common_subs off
-    typedef struct {
-        u32 mode0, mode1, image0, image3;
-        void *userData;
-        u32 fmt, tlutName;
-        u16 loadCnt;
-        u8 loadFmt, flags;
-    } GXTexObjInt;
-    GXTexObjInt *t = (GXTexObjInt *)obj;
-    u32 mode, image0, image3, maxLOD;
-    int rowShift, colShift;
-    memset(t, 0, 0x20);
-    mode = t->mode0;
-    mode = __rlwimi(mode, wrapS, 0, 30, 31);
-    mode = __rlwimi(mode, wrapT, 2, 28, 29);
-    mode |= 0x10;
-    t->mode0 = mode;
-    if (mipmap != 0) {
-        t->flags |= 1;
-        if ((u32)(format - 8) <= 2)
-            t->mode0 = __rlwimi(mode, 5, 5, 24, 26);
-        else
-            t->mode0 = __rlwimi(mode, 6, 5, 24, 26);
-        if (width > height) maxLOD = 31 - __cntlzw(width);
-        else maxLOD = 31 - __cntlzw(height);
-        t->mode1 = __rlwimi(t->mode1, (u8)(16.0f * (f32)maxLOD), 8, 16, 23);
-    } else {
-        t->mode0 = __rlwimi(mode, 4, 5, 24, 26);
-    }
-    t->fmt = format;
-    image0 = t->image0;
-    image0 = __rlwimi(image0, width - 1, 0, 22, 31);
-    image3 = t->image3;
-    image3 = __rlwimi(image3, (u32)image, 27, 8, 31);
-    image0 = __rlwimi(image0, height - 1, 10, 12, 21);
-    image0 = __rlwimi(image0, format, 20, 8, 11);
-    t->image3 = image3;
-    t->image0 = image0;
-    switch (format & 15) {
-    case 0: case 8:
-        t->loadFmt = 1; rowShift = 3; colShift = 3; break;
-    case 1: case 2: case 9:
-        t->loadFmt = 2; rowShift = 3; colShift = 2; break;
-    case 3: case 4: case 5: case 10:
-        t->loadFmt = 2; rowShift = 2; colShift = 2; break;
-    case 6:
-        t->loadFmt = 3; rowShift = 2; colShift = 2; break;
-    case 14:
-        t->loadFmt = 0; rowShift = 3; colShift = 3; break;
-    default:
-        t->loadFmt = 2; rowShift = 2; colShift = 2; break;
-    }
+void GXInitTexObj(void *obj, void *image, unsigned short width, unsigned short height, int format, int wrapS, int wrapT, int mipmap)
+{
+  typedef struct 
+  {
+    u32 mode0;
+    u32 mode1;
+    volatile int image0;
+    volatile short image3;
+    void *userData;
+    u32 fmt;
+    u32 tlutName;
+    u16 loadCnt;
+    u8 loadFmt;
+    u8 flags;
+  } GXTexObjInt;
+  GXTexObjInt *t = (GXTexObjInt *) obj;
+  u32 mode;
+  u32 image0;
+  u32 image3;
+  u32 maxLOD;
+  int rowShift;
+  int colShift;
+  memset(t, 0, 0x20);
+  mode = t->mode0;
+  mode = __rlwimi(mode, wrapS, 0, 30, 31);
+  mode = __rlwimi(mode, wrapT, 2, 28, 29);
+  mode |= 0x10;
+  t->mode0 = mode;
+  if (mipmap != 0)
+  {
+    t->flags |= 1;
+    if (((u32) (format - 8)) <= 2)
     {
-        u32 cw = (width + (1 << rowShift) - 1) >> rowShift;
-        u16 count;
-        t->flags |= 2;
-        count = (cw * ((height + (1 << colShift) - 1) >> colShift)) & 0x7fff;
-        t->loadCnt = count;
+      t->mode0 = __rlwimi(mode, 5, 5, 24, 26);
     }
-#pragma opt_common_subs reset
+    else
+    {
+      t->mode0 = __rlwimi(mode, 6, 5, 24, 26);
+    }
+    if (width > height)
+    {
+      maxLOD = 31 - __cntlzw(width);
+    }
+    else
+    {
+      maxLOD = 31 - __cntlzw(height);
+    }
+    t->mode1 = __rlwimi(t->mode1, (u8) (16.0f * ((f32) maxLOD)), 8, 16, 23);
+  }
+  else
+  {
+    t->mode0 = __rlwimi(mode, 4, 5, 24, 26);
+  }
+  t->fmt = format;
+  image0 = t->image0;
+  image0 = __rlwimi(image0, width - 1, 0, 22, 31);
+  t->fmt = format;
+  image0 = __rlwimi(image0, height - 1, 10, 12, 21);
+  image3 = t->image3;
+  image3 = __rlwimi((short) image3, (u32) image, 27, 8, 31);
+  image0 = __rlwimi(image0, format, 20, 8, 11);
+  t->image3 = image3;
+  t->image0 = image0;
+  switch (format & 15)
+  {
+    case 0:
+
+    case 8:
+      t->loadFmt = 1;
+      rowShift = 3;
+      colShift = 3;
+      break;
+
+    case 1:
+
+    case 2:
+
+    case 9:
+      t->loadFmt = 2;
+      rowShift = 3;
+      colShift = 2;
+      break;
+
+    case 3:
+
+    case 4:
+
+    case 5:
+
+    case 10:
+      t->loadFmt = 2;
+      rowShift = 2;
+      colShift = 2;
+      break;
+
+    case 6:
+      t->loadFmt = 3;
+      rowShift = 2;
+      colShift = 2;
+      break;
+
+    case 14:
+      t->loadFmt = 0;
+      rowShift = 3;
+      colShift = 3;
+      break;
+
+    default:
+      t->loadFmt = 2;
+      rowShift = 2;
+      colShift = 2;
+      break;
+
+  }
+
+  t->loadCnt = ((((width + (1 << rowShift)) - 1) >> rowShift) * (((height + (1 << colShift)) - 1) >> colShift)) & 0x7fff;
+  t->flags |= 2;
 }
 
 extern void GXInitTexObj(void *, void *, unsigned short, unsigned short, int, int, int, int);
@@ -5068,11 +5177,11 @@ void GXSetTevIndirect(s32 tevStage, s32 indStage, s32 format, s32 biasSel, s32 m
 }
 
 void GXSetIndTexMtx(s32 type, f32 *matrix, s32 scale) {
-    register s32 index3;
-    register s32 scaleField;
-    register u32 first;
-    register u32 second;
-    register u32 third;
+    s32 index3;
+    u32 first;
+    u32 second;
+    u32 third;
+    s32 scaleField;
     volatile u8 *fifo8 = (volatile u8 *)0xCC010000;
     volatile u32 *fifo32 = (volatile u32 *)0xCC010000;
     switch (type) {
@@ -5093,8 +5202,8 @@ void GXSetIndTexMtx(s32 type, f32 *matrix, s32 scale) {
     scaleField = scale + 0x11;
     first = __rlwimi(0, (s32)(lbl_80560B88 * matrix[0]), 0, 21, 31);
     first = __rlwimi(first, (s32)(lbl_80560B88 * matrix[3]), 11, 10, 20);
-    first = __rlwimi(first, scaleField, 22, 8, 9);
     first = __rlwimi(first, index3 + 6, 24, 0, 7);
+    first = __rlwimi(first, scaleField, 22, 8, 9);
     second = __rlwimi(0, (s32)(lbl_80560B88 * matrix[1]), 0, 21, 31);
     second = __rlwimi(second, (s32)(lbl_80560B88 * matrix[4]), 11, 10, 20);
     second = __rlwimi(second, scaleField, 20, 8, 9);
@@ -5709,8 +5818,8 @@ void GXSetFog(int type, GXColor color, f32 start, f32 end, f32 near, f32 far) {
     register u32 fogParamReg2 = 0;
     u32 fogParamReg3 = 0;
 
-    u32 fsel = GX_FOG_GET_FSEL(type);
-    int ortho = GX_FOG_GET_PROJ(type);
+    register u32 fsel = GX_FOG_GET_FSEL(type);
+    register u32 ortho = GX_FOG_GET_PROJ(type);
 
     if (ortho) {
         if (far == near || end == start) {
@@ -5779,7 +5888,7 @@ void GXSetFog(int type, GXColor color, f32 start, f32 end, f32 near, f32 far) {
     GX_BP_LOAD_REG(fogParamReg3);
     GX_BP_LOAD_REG(fogColorReg);
 
-    *(volatile u16 *)((u8 *)__GXData + 2) = 0;
+    *(u16 *)((u8 *)__GXData + 2) = 0;
 }
 
 void GXSetFogRangeAdj(int adjEnable, u16 center, const u16 *rangeAdjTable) {
