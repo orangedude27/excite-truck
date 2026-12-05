@@ -99,7 +99,7 @@ extern s32 fn_802C83C4(void);
 extern s32 fn_80128670(s32);
 extern s32 fn_802090CC(void);
 extern s32 fn_80131234(char *);
-extern void *fn_8023C800(register void *arg0, register s32 arg1, register s32 arg2, ...);
+extern void *constructStringMultiSequence(register void *arg0, register s32 arg1, register s32 arg2, ...);
 extern s32 lbl_80498788[];
 extern s32 lbl_8055B860;
 extern s32 lbl_8055BAB8;
@@ -112,49 +112,51 @@ extern void runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void fn_8023C3D4(void) {
-    s32 data[46];
-    s32 *v = lbl_802FA068;
-    s32 *w = lbl_80498788;
-
+void fn_8023C3D4(void)
+{
+  s32 *w = lbl_80498788;
+  s32 data[46];
+  s32 *v = lbl_802FA068;
+  if (!(v || w))
+  {
     data[0] = v[0];
-    data[1] = (s32)&data[6];
-    data[2] = v[2];
+    data[1] = (s32) (&data[6]);
     data[3] = v[3];
+    data[2] = v[2];
     data[4] = v[4];
-    data[6] = (s32)&lbl_8055B860;
+    data[6] = (s32) (&lbl_8055B860);
     data[7] = 6;
-    data[8] = (s32)fn_8023C2E4;
+    data[8] = (s32) fn_8023C2E4;
     data[9] = -1;
     data[10] = 0x1B;
+    data[11] = (s32) (&lbl_8055B860);
     data[12] = 6;
-    data[11] = (s32)&lbl_8055B860;
-    data[13] = (s32)fn_8023C3CC;
+    data[13] = (s32) fn_8023C3CC;
     data[14] = -10;
     data[15] = 0x126;
+    data[16] = (s32) (&lbl_8055B860);
     data[17] = 6;
-    data[16] = (s32)&lbl_8055B860;
-    data[18] = (s32)fn_8023C3CC;
+    data[18] = (s32) fn_8023C3CC;
     data[19] = 10;
     data[20] = 0x128;
+    data[21] = (s32) (&lbl_8055B860);
     data[22] = 6;
-    data[21] = (s32)&lbl_8055B860;
-    data[23] = (s32)fn_8023C3CC;
+    data[23] = (s32) fn_8023C3CC;
     data[24] = -1;
     data[25] = 0x125;
+    data[26] = (s32) (&lbl_8055B860);
     data[27] = 6;
-    data[26] = (s32)&lbl_8055B860;
-    data[28] = (s32)fn_8023C3CC;
+    data[28] = (s32) fn_8023C3CC;
     data[29] = 1;
     data[30] = 0x127;
+    data[31] = (s32) (&lbl_8055BAB8);
     data[32] = 8;
-    data[31] = (s32)&lbl_8055BAB8;
-    data[33] = (s32)fn_80236914;
+    data[33] = (s32) fn_80236914;
     data[34] = 2;
     data[35] = 0;
+    data[36] = (s32) (&lbl_8055BAC0);
     data[37] = 8;
-    data[36] = (s32)&lbl_8055BAC0;
-    data[38] = (s32)fn_8023C2B4;
+    data[38] = (s32) fn_8023C2B4;
     data[39] = 0;
     data[40] = 0;
     data[41] = w[0];
@@ -162,7 +164,57 @@ void fn_8023C3D4(void) {
     data[43] = w[2];
     data[44] = w[3];
     data[45] = w[4];
-    runDescriptorUiFlow(data, -0x3E7, -0x3E7, 1, v[3], v[2], v[0], w[4]);
+    fn_802146BC(data, -0x3E7, -0x3E7, 1, v[3], v[2], v[0], w[4]);
+  }
+  else
+  {
+    data[0] = v[0];
+    data[1] = (s32) (&data[6]);
+    data[3] = v[3];
+    data[2] = v[2];
+    data[4] = v[4];
+    data[6] = (s32) (&lbl_8055B860);
+    data[7] = 6;
+    data[8] = (s32) fn_8023C2E4;
+    data[9] = -1;
+    data[10] = 0x1B;
+    data[11] = (s32) (&lbl_8055B860);
+    data[12] = 6;
+    data[13] = (s32) fn_8023C3CC;
+    data[14] = -10;
+    data[15] = 0x126;
+    data[16] = (s32) (&lbl_8055B860);
+    data[17] = 6;
+    data[18] = (s32) fn_8023C3CC;
+    data[19] = 10;
+    data[20] = 0x128;
+    data[21] = (s32) (&lbl_8055B860);
+    data[22] = 6;
+    data[23] = (s32) fn_8023C3CC;
+    data[24] = -1;
+    data[25] = 0x125;
+    data[26] = (s32) (&lbl_8055B860);
+    data[27] = 6;
+    data[28] = (s32) fn_8023C3CC;
+    data[29] = 1;
+    data[30] = 0x127;
+    data[31] = (s32) (&lbl_8055BAB8);
+    data[32] = 8;
+    data[33] = (s32) fn_80236914;
+    data[34] = 2;
+    data[35] = 0;
+    data[36] = (s32) (&lbl_8055BAC0);
+    data[37] = 8;
+    data[38] = (s32) fn_8023C2B4;
+    data[39] = 0;
+    data[40] = 0;
+    data[41] = w[0];
+    data[42] = w[1];
+    data[43] = w[2];
+    data[44] = w[3];
+    data[45] = w[4];
+    fn_802146BC(data, -0x3E7, -0x3E7, 1, v[3], v[2], v[0], w[4]);
+  }
 }
 
 #pragma scheduling on
@@ -177,10 +229,10 @@ void fn_8023C55C(void *arg0) {
 
     lbl_8055F148 = fn_802C83C4();
     lbl_8055F150 = lbl_8055F148;
-    fn_8023C800(obj1, (s32)&lbl_8055F148, fn_80131234(base + 0x10), fn_80131234(base + 0x24), 0);
+    constructStringMultiSequence(obj1, (s32)&lbl_8055F148, fn_80131234(base + 0x10), fn_80131234(base + 0x24), 0);
     lbl_8055F144 = fn_802090CC();
     lbl_8055F14C = lbl_8055F144;
-    fn_8023C800(obj2, (s32)&lbl_8055F144, fn_80131234(base + 0x38), fn_80131234(base + 0x44), fn_80131234(base + 0x54), 0);
+    constructStringMultiSequence(obj2, (s32)&lbl_8055F144, fn_80131234(base + 0x38), fn_80131234(base + 0x44), fn_80131234(base + 0x54), 0);
 
     data[0] = (s32)lbl_8055BB50;
     data[3] = (s32)obj1;
@@ -255,7 +307,7 @@ void *__dt__Q28PSSystem7SeqHeapFv_8023C79C(void *object, s32 deleting) {
 extern void *operatorNewArray(s32, s32 *);
 #pragma push
 #pragma scheduling invalid_target
-void *fn_8023C800(register void *obj, register s32 value, register s32 firstItem, ...) {
+void *constructStringMultiSequence(register void *obj, register s32 value, register s32 firstItem, ...) {
   va_list ap;
   s32 offset;
   /* Initialize a variadic item-list object: set vtable, count items until 0 sentinel, allocate and copy them, and store value. */
