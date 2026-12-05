@@ -8,7 +8,7 @@ extern unsigned char lbl_8055D470;
 extern char lbl_802FC240[];
 extern int fn_801284E8(const char *, int);
 extern void fn_802E6BD8(int, int, int, int, void *);
-extern void fn_8000DD98(void);
+extern void resetIdentInfoTable(void);
 extern void fn_8000D984(int);
 extern void fn_8000DA80(void);
 extern void fn_8000DC84(int);
@@ -69,7 +69,7 @@ void fn_8000D8C8(void) {
         (*(volatile int *)&lbl_8055D468 = fn_801284E8(lbl_802FC240, stack)),
         lbl_80558A88, fn_8000DC84);
     lbl_8055D46C = (int *)lbl_8055D468;
-    fn_8000DD98();
+    resetIdentInfoTable();
     for (id = 3; id >= 0; id--) {
         fn_8000D984(id);
         fn_8000DA80();
@@ -263,7 +263,7 @@ void fn_8000DC84(int event) {
         fn_8000D984(*lbl_8055D46C);
         break;
     case 2:
-        fn_8000DD98();
+        resetIdentInfoTable();
         break;
     case 3:
         fn_8000DF2C(1);
@@ -289,7 +289,7 @@ extern char lbl_802FC298[];
 extern void fn_801345D8(char *, int, const char *, ...);
 #pragma ctrloop on
 #pragma use_lmw_stmw off
-void fn_8000DD98(void)
+void resetIdentInfoTable(void)
 {
     typedef struct {
         int state;
