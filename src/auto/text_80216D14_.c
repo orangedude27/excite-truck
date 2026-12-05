@@ -849,7 +849,7 @@ void fn_80217C4C(void *arg0) {
  * count eligible enabled ones, then searches backward for another eligible enabled
  * entry; if found before the current selection or if more than three are eligible,
  * updates the selected key to that entry. */
-void fn_80217D84(void *arg0) {
+void selectPreviousMenuEntry(void *arg0) {
     /* RealName: UiMenuGroup_SelectPreviousEntry.  Step the menu group's selection
        (its entry list's selected key, +0x498) one place back through the sorted
        entry list at +0x4A0.  An entry can be selected while its widget is shown
@@ -1144,7 +1144,7 @@ int fn_8021832C(void *menuGroup) {
     return 0;
 }
 
-extern void fn_80217D84(void *);
+extern void selectPreviousMenuEntry(void *);
 #pragma cplusplus on
 extern "C" void fn_80218370(void *menuGroup) {
     class Entry {
@@ -1194,7 +1194,7 @@ checkFirst:
         }
     }
     if (!foundActiveEntry)
-        fn_80217D84(menuGroup);
+        selectPreviousMenuEntry(menuGroup);
 }
 #pragma cplusplus on
 struct Dummy80218464 {
