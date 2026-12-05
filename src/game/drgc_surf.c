@@ -1057,7 +1057,7 @@ void fn_802D6170(struct SurfDraw *surface) {
     extern s32 gGxDirtyStateMask;
     extern volatile u8 gLightingEnabled;
     extern u32 gTevColor2;
-    extern u8 lbl_8055FDFC;
+    extern u8 gUseReflectionTevPipeline;
     extern void gxPrepareFrame(void);
     extern void fn_802D2B0C(void);
     u8 *cmd = (u8 *)packet;
@@ -1081,7 +1081,7 @@ void fn_802D6170(struct SurfDraw *surface) {
         if (stateFlags & 1) {
             *(s32 *)(gRenderRequest + 4) = 3;
         } else if (stateFlags & 2) {
-            if (lbl_8055FDFC != 0)
+            if (gUseReflectionTevPipeline != 0)
                 *(s32 *)(gRenderRequest + 4) = 5;
             else
                 *(s32 *)(gRenderRequest + 4) = 4;
@@ -1794,10 +1794,10 @@ void fn_802D754C(u8 value) {
     lbl_8055FDE4 = value;
 }
 
-extern u8 lbl_8055FDFC;
+extern u8 gUseReflectionTevPipeline;
 void fn_802D7554(u8 value) {
     // Sets the global byte flag consulted by the surf packet handler (drApplySurfStateCommand).
-    lbl_8055FDFC = value;
+    gUseReflectionTevPipeline = value;
 }
 extern s32 gTotalYmorphVerts;
 extern const char sVertexFormatDlLogMsg[];
