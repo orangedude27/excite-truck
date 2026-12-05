@@ -33,9 +33,10 @@ extern int lbl_8056370C;
 extern int drawTextLine(int, int, int, int, int, float, float, float, float, float);
 extern int queueTextDraw(int, int, int, int, float, float, float);
 #pragma scheduling invalid_target
-/* Draw text centered at (x, y): queue via queueTextDraw for short strings when
-   the text queue is ready, otherwise draw directly via drawTextLine. */
-void drawTextCentered(int x, int y, const char *text, int arg3, int arg4)
+/* Draw text centered at (x, y) with the given font set and color: strings
+   shorter than 64 bytes are queued via queueTextDraw when the text queue is
+   ready, longer ones are drawn directly with the UI font via drawTextLine. */
+void drawTextCentered(int x, int y, const char *text, int fontSet, int color)
 {
   int halfWidth;
   int halfHeight;
@@ -49,13 +50,13 @@ void drawTextCentered(int x, int y, const char *text, int arg3, int arg4)
   }
   halfWidth = ((int) sScreenWidth) / 2;
   halfHeight = ((int) sScreenHeight) / 2;
-  queueTextDraw((int) text, arg3 & 0xFFFFFFFF, arg4, 0, (float) (x - halfWidth), (float) (halfHeight - y), lbl_805636F0);
+  queueTextDraw((int) text, fontSet & 0xFFFFFFFF, color, 0, (float) (x - halfWidth), (float) (halfHeight - y), lbl_805636F0);
   return;
   long_text:
   halfWidth = (int) (((unsigned int) sScreenWidth >> 31) + sScreenWidth);
   halfWidth >>= 1;
   halfHeight = ((int) sScreenHeight) / 2;
-  drawTextLine((int) text, lbl_8055F0D4, arg3, arg4, halfWidth, (float) (x - halfWidth), (float) (halfHeight - y), lbl_805636F0, lbl_805636F4, lbl_805636F8);
+  drawTextLine((int) text, lbl_8055F0D4, fontSet, color, halfWidth, (float) (x - halfWidth), (float) (halfHeight - y), lbl_805636F0, lbl_805636F4, lbl_805636F8);
 }
 /* Tries candidate UI font texture names in order and loads the first one that exists. */
 void fn_8023889C(void) {
