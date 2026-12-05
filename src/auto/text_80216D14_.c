@@ -782,62 +782,62 @@ void *fn_80217BD8(void *arg0, int key, int value) {
    the second walks forward from it, wrapping round, to the next offered entry. That entry
    becomes the selection only when it really lies after the old one, or when more than three
    entries are offered (so a nearly-empty list keeps its selection across a wrap). */
-void selectNextMenuEntry(void *arg0) {
-    char *base = (char *)arg0;
-    char *cursor;
+/* RealName: UiMenuGroup_SelectNextEntry. Move the menu group's selected key one place forward through its sorted entry list (at +0x4A0) to the next offered entry (shown, or still fading in, and enabled), wrapping round the list. */ void selectNextMenuEntry(void *self) {
+    char *groupBase = (char *)self;
+    char *entryCursor;
     int count;
-    float threshold;
-    int eligible;
+    float zero;
+    int isEligible;
     struct UiWidget *widget;
     int selectedIndex;
-    int selectableCount;
+    int eligibleCount;
     int i;
-    count = *(int *)(base + 0x494);
+    count = *(int *)(groupBase + 0x494);
     if (1 > count) return;
-    threshold = uiMenuZero;
-    cursor = base;
+    zero = uiMenuZero;
+    entryCursor = groupBase;
     selectedIndex = -1;
-    selectableCount = 0;
+    eligibleCount = 0;
     i = 0;
-    for (; i < count; cursor += 8, i++) {
+    for (; i < count; entryCursor += 8, i++) {
         float entryTimer;
-        if (*(int *)(base + 0x498) == *(int *)(cursor + 0x4A0)) selectedIndex = i;
-        widget = *(struct UiWidget **)(cursor + 0x4A4);
-        eligible = 0;
+        if (*(int *)(groupBase + 0x498) == *(int *)(entryCursor + 0x4A0)) selectedIndex = i;
+        widget = *(struct UiWidget **)(entryCursor + 0x4A4);
+        isEligible = 0;
         if (widget->shown != 0) goto first_yes;
         entryTimer = widget->offTimer;
-        if (entryTimer >= threshold) goto first_yes;
+        if (entryTimer >= zero) goto first_yes;
         goto first_check;
     first_yes:
-        eligible = 1;
+        isEligible = 1;
     first_check:
-        if (eligible != 0 && widget->enabled != 0) selectableCount += 1;
+        if (isEligible != 0 && widget->enabled != 0) eligibleCount += 1;
     }
     {
-        int nextIndex = -1;
-        int step;
-        threshold = uiMenuZero;
-        for (step = 1; step < count; step++) {
-            int scanIndex = (selectedIndex + step) % count;
-            char *scan = base + scanIndex * 8;
+        int nextEntryIndex = -1;
+        int forward;
+        zero = uiMenuZero;
+        for (forward = 1; forward < count; forward++) {
+            int scanIndex = (selectedIndex + forward) % count;
+            char *scan = groupBase + scanIndex * 8;
             struct UiWidget *candidate;
             float candidateTimer;
             candidate = *(struct UiWidget **)(scan + 0x4A4);
-            eligible = 0;
+            isEligible = 0;
             if (candidate->shown != 0) goto second_yes;
             candidateTimer = candidate->offTimer;
-            if (candidateTimer >= threshold) goto second_yes;
+            if (candidateTimer >= zero) goto second_yes;
             goto second_check;
         second_yes:
-            eligible = 1;
+            isEligible = 1;
         second_check:
-            if (eligible != 0 && candidate->enabled != 0) {
-                nextIndex = scanIndex;
+            if (isEligible != 0 && candidate->enabled != 0) {
+                nextEntryIndex = scanIndex;
                 break;
             }
         }
-        if (nextIndex >= 0 && (nextIndex > selectedIndex || selectableCount > 3)) {
-            *(int *)(base + 0x498) = *(int *)(base + nextIndex * 8 + 0x4A0);
+        if (nextEntryIndex >= 0 && (nextEntryIndex > selectedIndex || eligibleCount > 3)) {
+            *(int *)(groupBase + 0x498) = *(int *)(groupBase + nextEntryIndex * 8 + 0x4A0);
         }
     }
 }
