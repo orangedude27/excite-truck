@@ -2934,7 +2934,7 @@ extern "C" void fn_80144C54(s32);
 extern "C" s32 fn_8015A404(s32);
 extern "C" s32 fn_801609C4(s32);
 extern "C" s32 isChallengeTaskActive(void);
-extern "C" s32 fn_8016A30C(void);
+extern "C" s32 activateNearbyRecords(void);
 extern "C" s32 fn_8016A780(void *, s32);
 extern "C" s32 fn_8016A878(void *);
 extern "C" void refreshRingSetMapMarker(void *);
@@ -3078,7 +3078,7 @@ loop_83:
                     temp_f30 = fn_80170E80((f32 *)((u8 *)arg0 + 0x38));
                     *(f32 *)(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), M2C_FIELD(arg0, s32 *, 0x5C)) + 3) = temp_f30;
                     fn_80170E78((void *)temp_r22);
-                    temp_r23_2 = fn_8016A30C();
+                    temp_r23_2 = activateNearbyRecords();
                     temp_r3_3 = fn_8016A780(&sp8, fn_80170E78((void *)temp_r22));
                     if ((temp_r3_3 == 0) && ((s32) M2C_FIELD(arg0, u8 *, 0x7A) == 0)) {
                         M2C_FIELD(arg0, u8 *, 0x7A) = 1U;

@@ -3017,7 +3017,7 @@ extern f32 lbl_805616F8, lbl_80559EC8;
 extern f64 lbl_805616F0;
 extern double sin(double), cos(double), floor(double);
 extern f32 fn_801B306C(void);
-extern s32 fn_801B2F2C(s32), fn_80179630(s32), fn_8016A30C(s32);
+extern s32 fn_801B2F2C(s32), fn_80179630(s32), activateNearbyRecords(s32);
 extern void fn_80168328(void), fn_80167840(void), fn_80167684(f32);
 extern void fn_801688B4(s32);
 extern void *getSceneState(void);
@@ -3123,7 +3123,7 @@ void fn_80150BDC(void *arg0) {
                         *(s8 *)(r31p + 0x8F8) = 1;
                     }
                     if (fn_800167F4() == 1) { getRegisteredObject(r29); fn_80167840(); }
-                    tmp = fn_8016A30C(r29);
+                    tmp = activateNearbyRecords(r29);
                     if (tmp > 0) fn_8014E61C(r29, 5, (f32)tmp);
                 }
             } else if (*(s32 *)((char *)getRegisteredObject(r29) + 0x1F0) == 0x50) {
