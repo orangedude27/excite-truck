@@ -296,7 +296,7 @@ extern void fn_802E58B8(int);
 extern int strcmp(const char *, const char *);
 #pragma push
 #pragma cplusplus on
-/* Load the value file, copy each "samples" entry's "name" and "volume" into consecutive 0x24-byte records, release the table, then queue the given resource directory. */ extern "C" void voiceSndLoadSamples(int unused, int directory) {
+/* Loads the 'samples' entries of sounds.val into the voice entry table (name + volume), then queues the sample resource directory. */ /* Load the value file, copy each "samples" entry's "name" and "volume" into consecutive 0x24-byte records, release the table, then queue the given resource directory. */ extern "C" void voiceSndLoadSamples(int reserved, int directory) {
     struct List {
         virtual void dummy0();
         virtual void *getAt(int);
@@ -312,18 +312,18 @@ extern int strcmp(const char *, const char *);
         virtual void dummy7();
         virtual float getValue(const char *, float);
     };
-    char *records;
+    char *entryTable;
     List *list = (List *)getValueFile(strSoundsVal);
     if (list != 0) {
-        records = voiceEntryTable;
+        entryTable = voiceEntryTable;
         Entry *entry;
         int entryIndex = 0;
         /* Scans list entries named strSamples, copies their string/value into records, then finalizes. */
         while ((entry = (Entry *)list->getAt(entryIndex)) != 0) {
-            const char *entryName = entry->getName();
-            if (strcmp(entryName, strSamples) == 0) {
+            const char *name = entry->getName();
+            if (strcmp(name, strSamples) == 0) {
                 int recordIndex = (int)sVoiceEntryCount;
-                char *record = records + recordIndex * 0x24;
+                char *record = entryTable + recordIndex * 0x24;
                 const char *source;
                 sVoiceEntryCount = (void *)(recordIndex + 1);
                 source = entry->getString(strName, recordIndex);
