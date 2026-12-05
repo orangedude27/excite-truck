@@ -107,7 +107,7 @@ void port_set_defaults(tPORT *p_port)
 	memset(&p_port->tx, 0, sizeof p_port->tx);
 }
 
-void port_select_mtu(tPORT *p_port)
+/* Choose the RFCOMM port's MTU (application value, link packet size, or L2CAP PDU limit) and derive the receive credit watermarks from it. */ void port_select_mtu(tPORT *p_port)
 {
 	UINT16 packet_size;
 
