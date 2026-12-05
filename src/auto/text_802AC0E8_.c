@@ -3,7 +3,7 @@
 
 extern void *sAnimViewerCount;
 extern int sAnimViewerIndex;
-extern int lbl_8055F944;
+extern int sAnimViewerTimerStart;
 extern int lbl_8055F948;
 extern signed char lbl_8055F94C;
 extern const char lbl_8055CC88;
@@ -163,7 +163,7 @@ float fn_802AC454(void *segment, void *root, float *baseTime) {
 /* Initialize the animation state globals (count/index/timestamps and playback flag). */
 void fn_802AC458(void) {
     sAnimViewerCount = 0;
-    lbl_8055F944 = KERNEL_GetTimeMs();
+    sAnimViewerTimerStart = KERNEL_GetTimeMs();
     lbl_8055F948 = 0;
     sAnimViewerIndex = 0;
     lbl_8055F94C = 1;
@@ -925,9 +925,9 @@ void fn_802ADBB4(void) {
     int isValidIndex;
 
     if ((unsigned char)lbl_8055F94C != 0) {
-        lbl_8055F944 = currentTime - lbl_8055F948;
+        sAnimViewerTimerStart = currentTime - lbl_8055F948;
     }
-    elapsedSeconds = (float)(currentTime - lbl_8055F944) * 0.001f;
+    elapsedSeconds = (float)(currentTime - sAnimViewerTimerStart) * 0.001f;
     fn_8023895C();
     fn_80238B44(0, 0, 0x12C, 0x32, 0xC0000000);
     isValidIndex = (sAnimViewerIndex >= 0 && sAnimViewerIndex < (int)sAnimViewerCount);
@@ -962,14 +962,14 @@ int fn_802ADCF8(int key) {
         sAnimViewerIndex = newIndex;
         return 1;
     case 0x22: /* reset timer */
-        lbl_8055F944 = KERNEL_GetTimeMs();
+        sAnimViewerTimerStart = KERNEL_GetTimeMs();
         lbl_8055F948 = 0;
         return 1;
     case 0x27: /* toggle timer */
         toggle = ((unsigned char)lbl_8055F94C == 0);
         lbl_8055F94C = toggle;
         if (toggle) {
-            lbl_8055F948 = KERNEL_GetTimeMs() - lbl_8055F944;
+            lbl_8055F948 = KERNEL_GetTimeMs() - sAnimViewerTimerStart;
         }
         return 1;
     default:
