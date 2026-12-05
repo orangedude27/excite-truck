@@ -319,7 +319,7 @@ unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32 sel) {
 #pragma push
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void *destroySelectableList(void *self, s32 shouldDelete) {
+extern "C" void *destroySelectableList(void *list, s32 deleteFlag) {
     extern unsigned char lbl_80344410[];
     extern unsigned char lbl_8034453C[];
     extern s32 fn_80128670(s32);
@@ -327,26 +327,26 @@ extern "C" void *destroySelectableList(void *self, s32 shouldDelete) {
     extern s32 fn_802CAC54(s32);
     extern s32 fn_80128668(void *);
     class V { public: virtual void f2(int); };
-    V *ownedObject;
+    V *entryList;
     /* Destroy this object: tear down owned subobjects/resources across its base vtables, release shared state when refcount hits zero, and optionally free it. */
-    if (self != 0) {
-        ownedObject = *(V **)((u8 *)self + 0xD4);
-        *(void **)self = lbl_80344410;
-        if (ownedObject != 0) ownedObject->f2(1);
-        if (self != 0) {
-            *(void **)self = lbl_803444D8;
-            fn_80128670(*(s32 *)((u8 *)self + 0xCC));
+    if (list != 0) {
+        entryList = *(V **)((u8 *)list + 0xD4);
+        *(void **)list = lbl_80344410;
+        if (entryList != 0) entryList->f2(1);
+        if (list != 0) {
+            *(void **)list = lbl_803444D8;
+            fn_80128670(*(s32 *)((u8 *)list + 0xCC));
             if (--lbl_8055F2E8 == 0) { CleanupEntries(lbl_8055F2E4); lbl_8055F2E4 = 0; }
-            if (self != 0) {
-                *(void **)self = lbl_8034453C;
-                fn_80128670(*(s32 *)((u8 *)self + 0x18));
-                fn_80235380(*(s32 *)((u8 *)self + 0x24));
-                fn_802CAC54(*(s32 *)((u8 *)self + 0x20));
+            if (list != 0) {
+                *(void **)list = lbl_8034453C;
+                fn_80128670(*(s32 *)((u8 *)list + 0x18));
+                fn_80235380(*(s32 *)((u8 *)list + 0x24));
+                fn_802CAC54(*(s32 *)((u8 *)list + 0x20));
             }
         }
-        if (shouldDelete > 0) fn_80128668(self);
+        if (deleteFlag > 0) fn_80128668(list);
     }
-    return self;
+    return list;
 }
 #pragma scheduling on
 #pragma pop
