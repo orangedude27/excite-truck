@@ -1032,7 +1032,7 @@ extern int boundedSprintf(void *, int, void *, int);
 extern int getLocalizedText(void *);
 extern int drawTextLine(int, int, int, float, float, float, float, float);
 extern int gStatTierThresholds[3];
-extern char lbl_80342898[];
+extern char msgKeyCarStatText[];
 extern float lbl_8056375C, lbl_80563760, lbl_80563764;
 #pragma processor 750
 /* Draw an MRoll car-stat label: derive a 0..3 tier from the stat value at
@@ -1067,7 +1067,7 @@ void MRoll_drawCarStatLabel(void *statLabel) {
         statValue = *valuePtr;
         if (statValue != 0 && statValue >= tierThresholds[2])
             tier = 3;
-        ((int (*)(void *, int, void *, ...))boundedSprintf)(msgKey, 0x1E, lbl_80342898, *(int *)((char *)statLabel + 0x1C), tier);
+        ((int (*)(void *, int, void *, ...))boundedSprintf)(msgKey, 0x1E, msgKeyCarStatText, *(int *)((char *)statLabel + 0x1C), tier);
         textScale = lbl_8056375C;
         style = 0xA;
         if (*(unsigned char *)*(void **)((char *)statLabel + MROLL_STAT_FLAG_OFFSET)) {
