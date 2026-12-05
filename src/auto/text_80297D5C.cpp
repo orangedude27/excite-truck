@@ -99,7 +99,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern "C" void fn_802CAC54(int);
   extern "C" void fn_8029BDC4(void*);
   extern "C" void fn_80299544(void* = 0);
-    extern "C" void fn_802982C0(void *);
+    extern "C" void tickEmitterSlotPool(void *);
     extern "C" void fn_8029998C(void*);
     extern "C" void fn_80299FE0(void *, void *, float);
     extern "C" void fn_80299A88(void *, void *, unsigned int, float);
@@ -328,7 +328,7 @@ extern "C" void fn_80298160(void) {
         fn_80298B48(lbl_8055F7C8);
         fn_8029BDC4(lbl_8055F7DC);
         if (lbl_8055F7C4 != 0) fn_80299544(lbl_8055F7C4);
-        if (lbl_8055F7C0 != 0) fn_802982C0(lbl_8055F7C0);
+        if (lbl_8055F7C0 != 0) tickEmitterSlotPool(lbl_8055F7C0);
         if (lbl_8055F7CC != 0) fn_8029998C(lbl_8055F7CC);
         if (lbl_8055F7D0 != 0) fn_8029A17C(lbl_8055F7D0);
     }
@@ -382,7 +382,7 @@ extern "C" void fn_802982A8(void *texPattern) {
     extern "C" void fn_80299628(void*);
 extern void* lbl_8055F7D8;
 extern "C" void updateEmitterSlot(void*, void*, float);
-extern "C" void fn_802982C0(void *slotPool) {
+extern "C" void tickEmitterSlotPool(void *slotPool) {
     /* Updates each active (+0x28 != 0) 0x2C-byte slot in the 4-slot pool for the current frame delta time. */
     float deltaTime = fn_801E7E24();
     void *slot = slotPool;
@@ -499,7 +499,7 @@ extern "C" int fn_802984D0(void* unused, void* arg1, void* arg2, void* arg3, voi
 #pragma push
 #pragma processor 750
 /* Per-frame update of one active 0x2C-byte slot in the four-slot pool managed
- * by fn_802982C0: retire the slot once its remaining lifetime is shorter than
+ * by tickEmitterSlotPool: retire the slot once its remaining lifetime is shorter than
  * deltaTime, otherwise age it and emit a particle at a position scattered
  * randomly inside the disc spanned by the slot's two direction vectors. */
 extern "C" void updateEmitterSlot(void *slotPool, void *slot, float deltaTime) {
