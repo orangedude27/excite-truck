@@ -27,16 +27,13 @@ extern int fn_80128658(int);
 static inline void copyName(char *dst, const char *src) {
     char *d = dst;
     int n = 0x12;
-    char c;
     goto copy;
 check:
     if (--n > 0) goto copy;
     d[-1] = 0;
     return;
 copy:
-    c = *src++;
-    *d++ = c;
-    if (c != 0) goto check;
+    if ((*d++ = *src++) != 0) goto check;
 }
 
 void fn_8000D884(int arg0, int arg1, int arg2, int arg3, int arg4) {
