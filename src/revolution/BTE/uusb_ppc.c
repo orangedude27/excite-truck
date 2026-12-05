@@ -486,12 +486,14 @@ static void uusb_WriteBulkDataCB(long result, void* p_data)
         GKI_enable();
     }
 
+    // Stop feeding while the queue is deep or drained.
     if (usb.bulk_write_count >= 5)
         return;
 
     if (usb.bulk_buffer_q.count == 0)
         return;
 
+    // Refill the bulk pipe: dequeue the next packet and write it asynchronously.
     p_buf = GKI_dequeue(&usb.bulk_buffer_q);
 
     p_buffer = (UINT8*)(p_buf + 1) + p_buf->offset;
