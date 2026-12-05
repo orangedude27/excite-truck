@@ -470,7 +470,7 @@ static void gap_config_cfm(UINT16 l2cap_cid, tL2CAP_CFG_INFO *p_cfg)
 	}
 }
 
-static void gap_disconnect_ind(UINT16 l2cap_cid, BOOLEAN ack_needed)
+/* GAP event handler for an L2CAP disconnect indication: ack if needed, fire the CCB's connection-closed callback, release the CCB. */ static void gap_disconnect_ind(UINT16 l2cap_cid, BOOLEAN ack_needed)
 {
 	tGAP_CCB *p_ccb;
 
