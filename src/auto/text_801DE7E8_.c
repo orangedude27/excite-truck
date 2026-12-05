@@ -555,13 +555,29 @@ int handlePopupEvent(int eventId) {
     extern int gPopupSounds[];
     extern int gPopupSoundIndex;
     extern float gDefaultEffectsVolume;
-    /* Handles popup/input events 0x0D and 0x58 while the UI is active: advances or resets
-       popup state, samples a value into the current queued object (or advances the queue on
-       failure), marks it updated, and rotates the active object index. Returns 1 if active,
-       0 otherwise. */
-    float value;
-    register float sampled;
-    int *object;
+    /* The fields of a popup sound (a Sound3D, see text_802062E8.cpp) that this
+       handler touches. */
+    struct PopupSound {
+        char pad00[8];
+        float volume;                 /* 0x08 */
+        char pad0C[0x19 - 0x0C];
+        unsigned char playing;        /* 0x19 */
+        char pad1A[0x49 - 0x1A];
+        unsigned char playPending;    /* 0x49: start it on the next update */
+        unsigned char releasePending; /* 0x4A: give its voices back on the next update */
+        unsigned char loop;           /* 0x4B: 1 loops, 0 plays once */
+        unsigned char pad4C;
+        unsigned char volumeDirty;    /* 0x4D: hand `volume` to the sound */
+    };
+    /* Popup screen input: event 0x0D (confirm) or 0x58 (level-up notification) retires
+       the popup on screen - the queued popup replays itself while its run-time queue
+       still has entries, every other popup is dismissed - then gives the effects_volume
+       option to the next of the four popup sounds, starts it once without looping, and
+       rotates the sound index.  Returns 1 whenever a popup is up, so the caller swallows
+       the event, and 0 when none is. */
+    float volume;
+    register float newVolume;
+    struct PopupSound *sound;
     if (gPopupId != 0) {
         if (isPhysicsReady() != 0) {
             if (eventId == 0x58) {
@@ -577,24 +593,24 @@ int handlePopupEvent(int eventId) {
                 goto event_done;
             }
 handle:
-            if (gPopupId == 8 && gPopupQueueIndex < *(int *)((char *)&gPopupQueue + 4))
-                showPopup(8, 0);
+            if (gPopupId == 8 && gPopupQueueIndex < ((struct PopupQueue *)gPopupQueue)->count)
+                fn_801DE9F0(8, 0);
             else
                 fn_801DEB10();
-            object = (int *)gPopupSounds[gPopupSoundIndex];
-            if (object != 0 && *(unsigned char *)((char *)object + 0x19) == 0) {
-                value = gDefaultEffectsVolume;
-                LoadFloatOption(4, (int *)sEffectsVolumeKey, &value);
-                sampled = value;
-                object = (int *)gPopupSounds[gPopupSoundIndex];
-                if (sampled != *(float *)((char *)object + 8)) {
-                    *((unsigned char *)object + 0x4D) = 1;
-                    *(float *)((char *)object + 8) = sampled;
+            sound = (struct PopupSound *)gPopupSounds[gPopupSoundIndex];
+            if (sound != 0 && sound->playing == 0) {
+                volume = gDefaultEffectsVolume;
+                LoadFloatOption(4, (int *)sEffectsVolumeKey, &volume);
+                newVolume = volume;
+                sound = (struct PopupSound *)gPopupSounds[gPopupSoundIndex];
+                if (newVolume != sound->volume) {
+                    sound->volumeDirty = 1;
+                    sound->volume = newVolume;
                 }
-                object = (int *)gPopupSounds[gPopupSoundIndex];
-                *((unsigned char *)object + 0x49) = 1;
-                *((unsigned char *)object + 0x4B) = 0;
-                *((unsigned char *)object + 0x4A) = 0;
+                sound = (struct PopupSound *)gPopupSounds[gPopupSoundIndex];
+                sound->playPending = 1;
+                sound->loop = 0;
+                sound->releasePending = 0;
             } else {
                 fn_800121A4();
             }
