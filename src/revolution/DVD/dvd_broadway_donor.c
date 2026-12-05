@@ -447,7 +447,7 @@ BOOL DVDLowWaitForCoverClose(DVDLowCallback callback) {
     return true;
 }
 
-BOOL DVDLowInquiry(DVDDriveInfo* info, DVDLowCallback callback) {
+/* Asynchronously queries the drive info via a 0x12 DI ioctl, filling the caller's DVDDriveInfo through the completion callback. */ BOOL DVDLowInquiry(DVDDriveInfo* info, DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     s32 rv;
 
