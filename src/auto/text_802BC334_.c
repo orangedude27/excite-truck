@@ -1,7 +1,7 @@
 void fn_802BD814(void);
 #include "revolution/MTX/mtxtypes.h"
 extern int lbl_8034AC48, lbl_8055FAA8, lbl_8055FAAC;
-extern void fn_802C126C(void);
+extern void initTreeHit(void);
 extern void fn_802B8AE0(void *, void *);
 extern int fn_802B05E4(void);
 extern int fn_802BD210();
@@ -354,52 +354,62 @@ extern void *fn_801FA8E0(void *, void *, int);
 extern int lbl_8055FAB0;
 extern float lbl_80564D14, lbl_80564D24, lbl_80564D28;
 #pragma opt_common_subs off
-void fn_802BCA8C(void *arg0, void *arg1, struct Arg2 *arg2) {
-    struct CurveData curveData;
-    char sp28[0x38];
-    int value;
-    void *result;
-    float scale;
-    int flag;
-    fn_802BC588((char *)arg0 + 0xC, sp28, arg0, arg1, arg2);
-    value = fn_802C1500((char *)arg0 + 0xC, arg2->val28);
-    if (*(unsigned char *)&lbl_8055FAB0 != 0) {
-        scale = *(volatile float *)((char *)arg1 + 0x10);
-        result = fn_801FA8E0(fn_802BC9B0(&arg2->curve, arg2->type2c, scale), sp28, value);
-        *(void **)((char *)arg0 + 0x3C) = result;
-        flag = *(volatile unsigned char *)&arg2->flag30;
-        *(float *)((char *)arg0 + 0x40) = *(float *)((char *)arg0 + 0x34) - *(float *)((char *)result + 0x28);
-        if (flag != 0 && arg2->type2c != 0x74) {
-            float f3 = arg2->curve.f6;
-            float f2 = arg2->curve.f7;
-            float f0;
-            int w4, w3, w2, w1, w0, w5;
-            curveData.f6 = f3;
-            f0 = f3 + lbl_80564D28;
-            f2 += lbl_80564D24;
-            w4 = arg2->curve.w4;
-            w3 = arg2->curve.w3;
-            w2 = arg2->curve.w2;
-            w1 = arg2->curve.w1;
-            w0 = arg2->curve.w0;
-            w5 = arg2->curve.w5;
-            curveData.w0 = w0;
-            scale = *(volatile float *)((char *)arg1 + 0x10);
-            curveData.w1 = w1;
-            curveData.w2 = w2;
-            curveData.w3 = w3;
-            curveData.w4 = w4;
-            curveData.w5 = w5;
-            curveData.f7 = f2;
-            curveData.f6 = f0;
-            fn_801FA8E0(fn_802BC9B0(&curveData, 0x3EB, scale), sp28, value);
-        }
-    } else {
-        float neg = lbl_80564D14;
-        *(void **)((char *)arg0 + 0x3C) = 0;
-        *(float *)((char *)arg0 + 0x40) = neg;
+void fn_802BCA8C(void *arg0, void *arg1, struct Arg2 *arg2)
+{
+  struct CurveData curveData;
+  char sp28[0x38];
+  int value;
+  void *result;
+  float scale;
+  int flag;
+  fn_802BC588(((char *) arg0) + 0xC, sp28, arg0, arg1, arg2);
+  value = fn_802C1500(((char *) arg0) + 0xC, arg2->val28);
+  if ((*((unsigned char *) (&lbl_8055FAB0))) != 0)
+  {
+    scale = *((volatile float *) (((char *) arg1) + 0x10));
+    result = fn_801FA8E0(fn_802BC9B0(&arg2->curve, arg2->type2c, scale), sp28, value);
+    *((void **) (((char *) arg0) + 0x3C)) = result;
+    flag = *((volatile unsigned char *) (&arg2->flag30));
+    *((float *) (((char *) arg0) + 0x40)) = (*((float *) (((char *) arg0) + 0x34))) - (*((float *) (((char *) result) + 0x28)));
+    if ((flag != 0) && (arg2->type2c != 0x74))
+    {
+      float f3 = arg2->curve.f6;
+      float f2 = arg2->curve.f7;
+      float f0;
+      int w4;
+      int w3;
+      int w2;
+      int w1;
+      int w0;
+      int w5;
+      curveData.f6 = f3;
+      f2 = f2 + lbl_80564D24;
+      w4 = arg2->curve.w4;
+      w1 = arg2->curve.w1;
+      w2 = arg2->curve.w2;
+      w3 = arg2->curve.w3;
+      w0 = arg2->curve.w0;
+      scale = *((volatile float *) (((char *) arg1) + 0x10));
+      w5 = arg2->curve.w5;
+      curveData.w0 = w0;
+      curveData.w1 = w1;
+      curveData.w2 = w2;
+      curveData.w3 = w3;
+      curveData.w4 = w4;
+      curveData.w5 = w5;
+      curveData.f7 = f2;
+      f0 = f3 + lbl_80564D28;
+      curveData.f6 = f0;
+      fn_801FA8E0(fn_802BC9B0(&curveData, 0x3EB, scale), sp28, value);
     }
-    *(int *)((char *)arg0 + 4) = 0;
+  }
+  else
+  {
+    float neg = lbl_80564D14;
+    *((void **) (((char *) arg0) + 0x3C)) = 0;
+    *((float *) (((char *) arg0) + 0x40)) = neg;
+  }
+  *((int *) (((char *) arg0) + 4)) = 0;
 }
 #pragma opt_common_subs reset
 extern void fn_80131810(void);
@@ -638,16 +648,16 @@ void *fn_802BD194(void *treeList, const char *name) {
 #pragma processor 750
 int fn_802BD210(void *arg0) {
     #pragma unused(arg0)
-    extern void *getResourceData(void *, unsigned int, unsigned int *, int, int, unsigned char *);
-    extern void *operatorNew(int, int);
+    extern void *fn_8012C370(void *, unsigned int, unsigned int *, int, int, unsigned char *);
+    extern void *fn_801284F8(int, int);
     extern void fn_802BD414(int, volatile int *);
     extern void fn_802BD478(int, volatile int *);
     extern void fn_802BD4DC(void *, int);
-    extern void PumpSystemTasks(void);
+    extern void fn_80127464(void);
     register char *strings = (char *)&lbl_8034AB38;
     unsigned int spC = 0;
     unsigned char sp8;
-    void *object = getResourceData(strings + 0x8C, 0x544C5354, &spC, 0, 0, &sp8);
+    void *object = fn_8012C370(strings + 0x8C, 0x544C5354, &spC, 0, 0, &sp8);
     lbl_8055FAB8 = (int)object;
     if (object != 0) {
         if (spC == 2) {
@@ -663,7 +673,7 @@ int fn_802BD210(void *arg0) {
                     const char *name = *(const char **)entry;
                     void *descriptor = fn_802BD194((void *)lbl_8055FAB8, name);
                     if (descriptor != 0) {
-                        void *wrapper = operatorNew(0xC, (int)(strings + 0x9C));
+                        void *wrapper = fn_801284F8(0xC, (int)(strings + 0x9C));
                         if (wrapper != 0) {
                             *(void **)wrapper = ((void *(*)(int, volatile int *))fn_802BD414)((int)(strings + 0xA8), (volatile int *)((char *)descriptor + 0x20));
                             *(void **)((char *)wrapper + 4) = ((void *(*)(int, volatile int *))fn_802BD478)((int)(strings + 0xB8), (volatile int *)((char *)descriptor + 0x28));
@@ -695,7 +705,7 @@ int fn_802BD210(void *arg0) {
                                     sp[3] = zValue * scale;
                                     fn_802BCA8C(*(char **)*(void **)wrapper + pointOffset, (void *)sp, (struct Arg2 *)entry);
                                     if ((pointIndex & 0x3F) == 0)
-                                        PumpSystemTasks();
+                                        fn_80127464();
                                     pointOffset += 0x44;
                                     pointIndex += 1;
                                 }
@@ -938,7 +948,7 @@ void fn_802BDBA8(void) {
 #define noMapFlag       lbl_8055FAB0
 #define systemObject    lbl_8055FABC
 #define objectVtable    lbl_8034AC48
-#define InitTreeHit     fn_802C126C
+#define InitTreeHit     initTreeHit
 #define InitTreeDesc    fn_802BCBDC
 #define RegisterCounter fn_802B8AE0
 #define HasMapTexture   fn_802B05E4
@@ -1127,7 +1137,7 @@ void fn_802C28C0(void);
 void fn_802C8BD0(void);
 void fn_802DC71C(int, int);
 void fn_801F1C24(float *);
-char *fn_801E8718(int);
+char *GetRacerEntry(int);
 float PSVECSquareDistance(void *, void *);
 void fn_802DCAE4(int, float *, float);
 void fn_802DC8B4(void);
@@ -1212,7 +1222,7 @@ struct TreeGroup {
 #define FlushLightBatch    fn_802DC8B4
 #define QueueLightSprite   fn_802DCAE4
 #define BuildCameraBasis   fn_801F1C24
-#define GetPlayerEntry     fn_801E8718
+#define GetPlayerEntry     GetRacerEntry
 #define kZero              lbl_80564D14 /* 0.0f */
 #define kOne               lbl_80564D18 /* 1.0f */
 #define kFadeRange         lbl_80564D4C /* 50.0f */

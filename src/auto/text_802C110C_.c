@@ -122,7 +122,7 @@ void *fn_802C120C(void) {
     fn_802C1180(record);
     return record;
 }
-void fn_802C126C(void) {
+void initTreeHit(void) {
     /* RealName: none yet; what it does is InitTreeHit().  Start the treehit
      * subsystem for a new level: take the tree-handle block off the scratch
      * arena, allocate the "treehittree" tree list, put this subsystem's dispatch
@@ -221,7 +221,7 @@ name_copied:
 }
 #pragma scheduling invalid_target
 void fn_802C13A4(void) {
-    /* Shut down the treehit subsystem (counterpart to fn_802C126C): unregister
+    /* Shut down the treehit subsystem (counterpart to initTreeHit): unregister
      * the listener object lbl_8055FB40 (and its second base subobject at +4)
      * from both dispatch lists, free each TreeClass's drop-model array (+0x34)
      * across lbl_804C0810, free the tree list lbl_8055FB30, and clear the counts. */
@@ -552,7 +552,7 @@ void fn_802C1928(void) {
     }
 }
 #pragma pop
-/* Empty no-op reset hook: invoked by tree-hit init (fn_802C126C) and by the
+/* Empty no-op reset hook: invoked by tree-hit init (initTreeHit) and by the
  * per-frame shutdown pass (fn_801E8CE4), but currently has no behaviour. */
 void fn_802C1A08(void) {}
 
