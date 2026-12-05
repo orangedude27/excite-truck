@@ -268,6 +268,20 @@ cflags_rvl = [
 
 
 
+# Isolated RVL_SDK donor headers (Mario Strikers Charged / 2006-2007 RVL_SDK)
+cflags_rvl_donor = [
+    *[f for f in cflags_rvl if not f.startswith("-i ") and not f.startswith("-ir ")],
+    "-i include/rvl_sdk/common",
+    "-i include/rvl_sdk/RVL_SDK",
+    "-i include/rvl_sdk/MSL_C",
+    "-i include/rvl_sdk/Runtime",
+]
+
+cflags_rvl_bte_donor = [
+    *cflags_rvl_donor,
+    "-i include/rvl_sdk/RVL_SDK/private/bte",
+]
+
 config.linker_version = "GC/3.0a5.2"  # Wii-era linker, matches .ctors$10/.dtors$15 renames
 
 Matching = True                 # Compiled .o is byte-identical, use it in link
@@ -1086,9 +1100,9 @@ config.libs = [
             Object(NonMatching, "auto/text_80033538.c"),
             Object(NonMatching, "auto/text_80034194.c"),
             Object(NonMatching, "auto/text_80039F3C.c"),
-            Object(NonMatching, "auto/text_8003DB9C.c"),
             Object(NonMatching, "auto/text_80040734.c"),
-            Object(NonMatching, "auto/text_80043920.c"),
+            Object(NonMatching, "auto/text_800421B0.c"),
+            Object(NonMatching, "auto/text_80043FA0.c"),
             Object(NonMatching, "auto/text_80044C30.c"),
             Object(Matching, "auto/text_80045848.c"),
             Object(NonMatching, "auto/text_800466B4.c"),
@@ -1236,16 +1250,16 @@ config.libs = [
             Object(Matching, "revolution/EXI/EXIUart.c"),
             Object(Matching, "revolution/EXI/EXICommon.c"),
             Object(Matching, "revolution/FS/fs.c"),
-            Object(NonMatching, "revolution/GX/GXInit.c"),
-            Object(NonMatching, "revolution/GX/GXFifo.c"),
+            Object(NonMatching, "revolution/GX/GXInit.c", cflags=cflags_rvl_donor),
+            Object(NonMatching, "revolution/GX/GXFifo.c", cflags=cflags_rvl_donor),
             Object(NonMatching, "revolution/GX/GXAttr.c"),
             Object(NonMatching, "revolution/GX/GXMisc.c"),
             Object(Matching, "revolution/GX/GXGeometry.c"),
-            Object(NonMatching, "revolution/GX/GXFrameBuf.c"),
+            Object(NonMatching, "revolution/GX/GXFrameBuf.c", cflags=cflags_rvl_donor),
             Object(NonMatching, "revolution/GX/GXLight.c"),
             Object(NonMatching, "revolution/GX/GXTexture.c"),
             Object(NonMatching, "revolution/GX/GXBump.c"),
-            Object(NonMatching, "revolution/GX/GXTev.c"),
+            Object(NonMatching, "revolution/GX/GXTev.c", cflags=cflags_rvl_donor),
             Object(Matching, "revolution/GX/GXPixel.c"),
             Object(Matching, "revolution/GX/GXDraw.c"),
             Object(NonMatching, "revolution/GX/GXDisplayList.c"),

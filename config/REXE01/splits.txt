@@ -627,20 +627,32 @@ revolution/EXI/EXIUart.c:
 revolution/EXI/EXICommon.c:
 	.text       start:0x8003DA10 end:0x8003DB9C
 
-auto/text_8003DB9C.c:
-	.text       start:0x8003DB9C end:0x8003FA34
+revolution/GX/GXInit.c:
+	.text       start:0x8003DB9C end:0x8003ED64
+
+revolution/GX/GXFifo.c:
+	.text       start:0x8003ED64 end:0x8003FA34
 
 revolution/GX/GXAttr.c:
 	.text       start:0x8003FA34 end:0x80040734
 
 auto/text_80040734.c:
-	.text       start:0x80040734 end:0x800434D4
+	.text       start:0x80040734 end:0x80041770
+
+revolution/GX/GXFrameBuf.c:
+	.text       start:0x80041770 end:0x800421B0
+
+auto/text_800421B0.c:
+	.text       start:0x800421B0 end:0x800434D4
 
 revolution/GX/GXBump.c:
 	.text       start:0x800434D4 end:0x80043920
 
-auto/text_80043920.c:
-	.text       start:0x80043920 end:0x800445A4
+revolution/GX/GXTev.c:
+	.text       start:0x80043920 end:0x80043FA0
+
+auto/text_80043FA0.c:
+	.text       start:0x80043FA0 end:0x800445A4
 
 revolution/GX/GXDisplayList.c:
 	.text       start:0x800445A4 end:0x80044774
