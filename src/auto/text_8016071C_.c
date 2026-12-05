@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *lbl_8055E2BC;
+extern void *activeGradeHandler;
 extern int lbl_8042FD60[5];
 extern int fn_8027DED0(void);
 extern int fn_8001D9B4(int *, int);
@@ -37,7 +37,7 @@ extern "C" void buildGradeHandler(void *sourceObj) {
     if (mem != 0) {
         gradeHandler = (void *)((int (*)(void *, void *))fn_8001D884)(mem, sourceObj);
     }
-    lbl_8055E2BC = gradeHandler;
+    activeGradeHandler = gradeHandler;
     ObjV *obj = (ObjV *)sourceObj;
     for (i = 0; i < 5; i++) {
         head = __AXGetStackHead(i);
@@ -62,13 +62,13 @@ void resetGradeDefaults(void) {
 
 #pragma dont_inline on
 void releaseGradeHandler(void) {
-    /* Frees the audio instance at lbl_8055E2BC if set, then resets the five bound slots to -1. */
-    void *instance = lbl_8055E2BC;
+    /* Frees the audio instance at activeGradeHandler if set, then resets the five bound slots to -1. */
+    void *instance = activeGradeHandler;
     if (instance != 0) {
         if (instance != 0) {
             ((int (*)(void *))fn_80128668)(instance);
         }
-        lbl_8055E2BC = 0;
+        activeGradeHandler = 0;
     }
     lbl_8042FD60[0] = -1;
     lbl_8042FD60[1] = -1;
@@ -168,8 +168,8 @@ extern "C" void initGradeSchedule(void) {
 #pragma dont_inline on
 /* Return the value at `index` in the active handler's 5-entry table, or in the static fallback table when no handler is bound. */
 int fn_80160998(int index) {
-    if (lbl_8055E2BC != 0)
-        return fn_8001DA48(lbl_8055E2BC, index);
+    if (activeGradeHandler != 0)
+        return fn_8001DA48(activeGradeHandler, index);
     return lbl_8042FD60[index];
 }
 #pragma dont_inline off
@@ -178,8 +178,8 @@ int fn_80160998(int index) {
 int fn_801609C4(int value) {
     int index;
     int *boundPtr;
-    if (lbl_8055E2BC != 0)
-        return fn_8001D9B4((int *)lbl_8055E2BC, value);
+    if (activeGradeHandler != 0)
+        return fn_8001D9B4((int *)activeGradeHandler, value);
     boundPtr = lbl_8042FD60;
     for (index = 0; index < 5; index++) {
         int bound = *boundPtr++;
@@ -191,8 +191,8 @@ int fn_801609C4(int value) {
 
 /* Return the rank held by the active stat handler (offset 0x14), or 2 when none is bound. */
 int fn_80160A74(void) {
-    if (lbl_8055E2BC != 0) {
-        return *(int *)((char *)lbl_8055E2BC + 0x14);
+    if (activeGradeHandler != 0) {
+        return *(int *)((char *)activeGradeHandler + 0x14);
     }
     return 2;
 }
