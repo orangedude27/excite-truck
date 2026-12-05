@@ -189,7 +189,7 @@ void OSShutdownSystem(void) {
 }
 
 extern u8 OSGetAppType(void);
-extern void fn_8004E3F0(void); /* relaunch the current title through ES */
+extern void __ESRelaunchTitle(void); /* relaunch the current title through ES */
 extern void fn_80052390(u32, u32); /* boot a DOL image: (dolOffset, restartCode) */
 extern u32 lbl_8055DA78[2]; /* restart code for fn_80052390 (zero in this build) */
 
@@ -206,7 +206,7 @@ void fn_800527CC(u32 dolOffset) {
         OSDisableScheduler();
         __OSShutdownDevices(4);
         OSEnableScheduler();
-        fn_8004E3F0();
+        __ESRelaunchTitle();
     } else if (flag == 0x80) {
         OSDisableScheduler();
         __OSShutdownDevices(4);
