@@ -1596,7 +1596,7 @@ typedef struct Bink {
     /* +0x384 */ void *textureLayout;
 } Bink;
 
-extern s32 fn_80118F78(void*, s32);
+extern s32 binkChangePause(void*, s32);
 extern s32 fn_8011BFFC(s32, s32, s32, s32, s32);
 extern void fn_8011BC48();
 void fn_80118DC0(Bink *bink) {
@@ -1609,7 +1609,7 @@ void fn_80118DC0(Bink *bink) {
 
     /* BinkClose: shut a movie down. */
     if (bink == 0) return;
-    fn_80118F78(bink, 1); /* BinkChangePause(bink, TRUE) */
+    binkChangePause(bink, 1); /* BinkChangePause(bink, TRUE) */
     localNode = (s32)&bink->localNode;
     if (bink->frameCount != zero)
         tick = *(s32*)&lbl_8055DED4; /* the shared Bink tick object */
@@ -1684,7 +1684,7 @@ void fn_80118F1C(void *object, s32 endTick) {
     }
 }
 
-s32 fn_80118F78(void *bink, s32 paused) {
+s32 binkChangePause(void *bink, s32 paused) {
     /* BinkChangePause: set a movie's paused state, recording elapsed play time
        on pause/resume and forwarding the flag to every frame's SetPaused. */
     struct S {
