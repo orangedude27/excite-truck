@@ -2561,42 +2561,41 @@ extern "C" void fn_8019EECC(void* source, Vec* vec) {
     vec->z += *(f32*)((u8*)source + 0x38);
 }
 
-/* Transform the object's input Vec (+0x28) by its orientation matrix and translation
- * (the float matrix at +0xC: m[0..8] are the 3x3 axes, m[9..11] the translation),
- * writing the result to the output Vec (+0x34).  The two branches compute the same
- * transform with different load/multiply scheduling for the in-place case. */
-extern "C" void transformInputToWorld(void* object) {
-    struct Object {
+/* Rotate the object's local input point (+0x28) by the world 3x3 matrix at +0xC and add that matrix's
+ * translation (m[9..11]), leaving the world-space result in the object's output point (+0x34).
+ * The first branch is the in-place case: the point is read into temporaries before being overwritten. */
+extern "C" void transformInputToWorld(void* effect) {
+    struct EffectPoint {
         char pad0[0xC];
         f32* matrix;
         char pad10[0x18];
         Vec input;
         volatile Vec output;
     };
-    Object* self = (Object*)object;
-    f32* m = self->matrix;
+    EffectPoint* self = (EffectPoint*)effect;
+    f32* mtx = self->matrix;
     if (&self->output == (volatile Vec*)&self->input) {
-        float x, y, z;
+        float px, py, pz;
         float m00, m10, m20, m01, m11, m21, m02, m12, m22;
-        m10 = m[3]; m11 = m[4]; m12 = m[5]; m00 = m[0]; m01 = m[1]; m02 = m[2]; m20 = m[6]; m21 = m[7]; m22 = m[8];
-        x = self->input.x; y = self->input.y; z = self->input.z;
-        self->output.x = z * m20 + (x * m00 + y * m10);
-        self->output.y = z * m21 + (x * m01 + y * m11);
-        self->output.z = z * m22 + (x * m02 + y * m12);
+        m10 = mtx[3]; m11 = mtx[4]; m12 = mtx[5]; m00 = mtx[0]; m01 = mtx[1]; m02 = mtx[2]; m20 = mtx[6]; m21 = mtx[7]; m22 = mtx[8];
+        px = self->input.x; py = self->input.y; pz = self->input.z;
+        self->output.x = pz * m20 + (px * m00 + py * m10);
+        self->output.y = pz * m21 + (px * m01 + py * m11);
+        self->output.z = pz * m22 + (px * m02 + py * m12);
     } else {
-        float x, y, z;
+        float px, py, pz;
         float m00, m10, m20, m01, m11, m21, m02, m12, m22;
-        m10 = m[3]; m00 = m[0]; m20 = m[6];
-        x = self->input.x; y = self->input.y; z = self->input.z;
-        self->output.x = z * m20 + (x * m00 + y * m10);
-        m11 = m[4]; m01 = m[1]; m21 = m[7];
-        self->output.y = z * m21 + (x * m01 + y * m11);
-        m12 = m[5]; m02 = m[2]; m22 = m[8];
-        self->output.z = z * m22 + (x * m02 + y * m12);
+        m10 = mtx[3]; m00 = mtx[0]; m20 = mtx[6];
+        px = self->input.x; py = self->input.y; pz = self->input.z;
+        self->output.x = pz * m20 + (px * m00 + py * m10);
+        m11 = mtx[4]; m01 = mtx[1]; m21 = mtx[7];
+        self->output.y = pz * m21 + (px * m01 + py * m11);
+        m12 = mtx[5]; m02 = mtx[2]; m22 = mtx[8];
+        self->output.z = pz * m22 + (px * m02 + py * m12);
     }
-    self->output.x += m[9];
-    self->output.y += m[10];
-    self->output.z += m[11];
+    self->output.x += mtx[9];
+    self->output.y += mtx[10];
+    self->output.z += mtx[11];
 }
 
 #define gZeroFloat lbl_805622D0 /* 0.0f, shared constant in .sdata2 */
