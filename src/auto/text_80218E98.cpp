@@ -8849,7 +8849,7 @@ extern "C" void fn_802285B8(void *arg0) {
 
 #pragma push
 #pragma fp_contract on
-extern "C" void *initSpinningModelWidget(void *widget, void *config, s32 field244) {
+/* Initialize a widget that displays a spinning 3D model: build its base, install the widget vtable, then allocate an owned ModelView subobject with an identity transform, an mrModel handle from config when present, and a spin speed of 2*pi / item count. */ extern "C" void *initSpinningModelWidget(void *widget, void *config, s32 field244) {
     void *modelView;
     u32 itemCount;
 
