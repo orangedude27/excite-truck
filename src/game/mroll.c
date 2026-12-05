@@ -672,14 +672,14 @@ void MRollMenuItem_addEntry(void *menu, s32 entryId) {
 #undef gMRollMenuItemVtable
 }
 #pragma cplusplus on
-struct Pair8_80240BA4 {
+struct MRollInfoPair {
     s32 a, b;
 };
-struct Info2C_80240BA4 {
+struct MRollInfoHeader {
     s32 header;
-    Pair8_80240BA4 pairs[5];
+    MRollInfoPair pairs[5];
 };
-struct Collection_80240BA4 {
+struct MRollRecordCollection {
     virtual s32 f0() = 0;
     virtual s32 f1() = 0;
     virtual s32 f2() = 0;
@@ -704,7 +704,10 @@ struct Collection_80240BA4 {
     virtual void f23() = 0;
     virtual void draw(s32, void *, void *) = 0;
 };
-struct CtxObj_80240BA4 {
+/* View of a player's MRollCarIcon as used by MRollRecordOption_constructor:
+   the selected record, its index, the value pointer/id/instance fields and
+   the icon's 0x40-byte name live at +0x28..+0x9B. */
+struct MRollCarIconCtx {
     u8 pad00[0x28];
     void *record;
     s32 idx;
@@ -719,13 +722,18 @@ struct CtxObj_80240BA4 {
     u8 pad54[8];
     char name5C[0x40];
 };
-struct InfoDstObj_80240BA4 {
-    Info2C_80240BA4 info;
+/* View of a player's MRollContainer (player-info panel): 0x2C-byte header of
+   five 8-byte pairs, five 0x28-byte stat widgets, five 0x64-byte texts. */
+struct MRollInfoPanel {
+    MRollInfoHeader info;
     u8 widgets[5][0x28];
     char texts[5][0x64];
     u8 tail2E8[4];
 };
-static inline void updateCtx_80240BA4(CtxObj_80240BA4 *ctx, void *record) {
+/* Store the selected record in the car-icon context, clamp its index to the
+   record's entry count, and rebuild the icon's name from the record's entry
+   list; publishes the index through field30 and seeds the icon's anim fields. */
+static inline void MRollCarIcon_applyRecord(MRollCarIconCtx *ctx, void *record) {
     if (ctx->record != 0) {
         s32 savedIdx = ctx->idx;
         void *sub = fn_80016BC8(ctx->record, ctx->field3C);
@@ -766,10 +774,13 @@ static inline void updateCtx_80240BA4(CtxObj_80240BA4 *ctx, void *record) {
     ctx->field4C = (float)ctx->idx;
     ctx->field50 = (float)ctx->idx;
 }
-static inline void updateInfoDst_80240BA4(InfoDstObj_80240BA4 *infoDst, char *name2C) {
-    void *info = ((void *(*)(void *))fn_80018A8C)(name2C);
+/* Copy the info named itemName into the player-info panel: the 0x2C-byte
+   header of five pairs, each pair's text into its 0x64-byte slot, and a draw
+   of every stat widget; clears the panel when the item is unknown. */
+static inline void MRollContainer_showInfo(MRollInfoPanel *infoDst, char *itemName) {
+    void *info = ((void *(*)(void *))fn_80018A8C)(itemName);
     if (info != 0) {
-        infoDst->info = *(Info2C_80240BA4 *)info;
+        infoDst->info = *(MRollInfoHeader *)info;
 
         for (s32 i = 0; i < 5; i++) {
             char *src = (char *)infoDst->info.pairs[i].a;
@@ -785,7 +796,7 @@ static inline void updateInfoDst_80240BA4(InfoDstObj_80240BA4 *infoDst, char *na
             } else {
                 infoDst->texts[i][0] = 0;
             }
-            ((Collection_80240BA4 *)infoDst->widgets[i])->draw(i, &infoDst->info.pairs[i].b, infoDst->tail2E8);
+            ((MRollRecordCollection *)infoDst->widgets[i])->draw(i, &infoDst->info.pairs[i].b, infoDst->tail2E8);
         }
     } else {
         memset(infoDst, 0, 0x2C);
@@ -796,66 +807,73 @@ static inline void updateInfoDst_80240BA4(InfoDstObj_80240BA4 *infoDst, char *na
         infoDst->texts[4][0] = 0;
     }
 }
-extern "C" void *MRollRecordOption_constructor(void *arg0, s32 arg1, void *arg2, void *arg3, void *arg4, void *arg5) {
+/* Builds a player's record (truck) choice option: installs the class vtable,
+   builds the record collection (fn_8027DB40(6)), selects the entry whose record
+   id matches *desiredId, copies the item name and the record's own name into
+   name/recordName, stores the collection result (setting playerData+0xDD when
+   it is 0) and refreshes the car-icon context and the player-info panel.
+   Returns the option object. */
+extern "C" void *MRollRecordOption_constructor(void *selfObj, s32 valueSinkPtr, void *desiredIdObj, void *ctxObj, void *infoDstObj, void *playerDataObj) {
     struct SelfObj {
-        u8 field00;
-        s32 field04;
-        u8 field08;
-        void *vtable;
-        s32 *field10;
-        s32 *field14;
-        CtxObj_80240BA4 *ctx;
-        InfoDstObj_80240BA4 *infoDst;
-        u8 *field20;
-        Collection_80240BA4 *col;
-        s32 index;
-        char name2C[0x20];
-        char name4C[0x20];
-        s32 result;
+        u8 flag;                  /* +0x00 */
+        s32 id;                   /* +0x04: -1 until a record is selected */
+        u8 active;                /* +0x08: 1 once the collection exists */
+        void *vtable;             /* +0x0C: sMRollRecordOptionVtable */
+        s32 *valueSink;           /* +0x10: written with the record's +0x9C field */
+        s32 *desiredId;           /* +0x14: id to select, matched against record+0x4 */
+        MRollCarIconCtx *ctx;     /* +0x18: car-icon selection context */
+        MRollInfoPanel *infoDst;  /* +0x1C: player-info panel filled from the record */
+        u8 *playerData;           /* +0x20: +0xDD set when the result is 0 */
+        MRollRecordCollection *col; /* +0x24: record collection from fn_8027DB40(6) */
+        s32 index;                /* +0x28: index of the selected record */
+        char name[0x20];          /* +0x2C: item name */
+        char recordName[0x20];    /* +0x4C: record's own name (record+0xC) */
+        s32 result;               /* +0x6C: collection getResult(index) */
     };
 
-    s32 count, j, index;
-    s32 *desired;
+    s32 count, entryIndex, selectedIndex;
+    s32 *desiredId;
     SelfObj *self;
 
-    self = (SelfObj *)arg0;
-    desired = (s32 *)arg2;
-    self->field10 = (s32 *)arg1;
-    self->field04 = -1;
-    self->field00 = 0;
-    self->field08 = 0;
+    self = (SelfObj *)selfObj;
+    desiredId = (s32 *)desiredIdObj;
+    self->valueSink = (s32 *)valueSinkPtr;
+    self->id = -1;
+    self->flag = 0;
+    self->active = 0;
     self->vtable = sMRollRecordOptionVtable;
-    self->field14 = desired;
-    self->ctx = (CtxObj_80240BA4 *)arg3;
-    self->infoDst = (InfoDstObj_80240BA4 *)arg4;
-    self->field20 = (u8 *)arg5;
-    self->col = (Collection_80240BA4 *)fn_8027DB40(6);
-    self->field08 = 1;
+    self->desiredId = desiredId;
+    self->ctx = (MRollCarIconCtx *)ctxObj;
+    self->infoDst = (MRollInfoPanel *)infoDstObj;
+    self->playerData = (u8 *)playerDataObj;
+    self->col = (MRollRecordCollection *)fn_8027DB40(6);
+    self->active = 1;
     self->index = 0;
 
+    /* Find the entry whose record id equals the desired id. */
     count = self->col->getCount();
-    j = 0;
-    while (j < count) {
-        void *item = self->col->getItem(j);
+    entryIndex = 0;
+    while (entryIndex < count) {
+        void *item = self->col->getItem(entryIndex);
         void *record = fn_8001668C(item, 0);
-        if (*(s32 *)((u8 *)record + 4) == *desired) {
-            self->index = j;
+        if (*(s32 *)((u8 *)record + 4) == *desiredId) {
+            self->index = entryIndex;
             break;
         }
-        j++;
+        entryIndex++;
     }
 
-    index = self->index;
-    if (index >= 0 && index < self->col->getCount()) {
-        void *item = self->col->getItem(index);
+    selectedIndex = self->index;
+    if (selectedIndex >= 0 && selectedIndex < self->col->getCount()) {
+        void *item = self->col->getItem(selectedIndex);
         void *record = fn_8001668C(item, 0);
         u8 *recordBytes = (u8 *)record;
-        *self->field14 = *(s32 *)(recordBytes + 4);
-        *self->field10 = *(s32 *)(recordBytes + 0x9C);
+        *self->desiredId = *(s32 *)(recordBytes + 4);
+        *self->valueSink = *(s32 *)(recordBytes + 0x9C);
 
         {
             s32 n = 0x20;
-            char *dst = self->name2C;
+            char *dst = self->name;
             char *src = (char *)item;
             while ((*dst++ = *src++) != 0) {
                 if (--n <= 0) {
@@ -868,7 +886,7 @@ extern "C" void *MRollRecordOption_constructor(void *arg0, s32 arg1, void *arg2,
         {
             char *src = (char *)record + 0xC;
             s32 n = 0x20;
-            char *dst = self->name4C;
+            char *dst = self->recordName;
             while ((*dst++ = *src++) != 0) {
                 if (--n <= 0) {
                     dst[-1] = 0;
@@ -878,10 +896,10 @@ extern "C" void *MRollRecordOption_constructor(void *arg0, s32 arg1, void *arg2,
         }
 
         self->result = self->col->getResult(self->index);
-        *(bool *)(self->field20 + 0xDD) = (self->result == 0);
+        *(bool *)(self->playerData + 0xDD) = (self->result == 0);
 
-        updateCtx_80240BA4(self->ctx, record);
-        updateInfoDst_80240BA4(self->infoDst, self->name2C);
+        MRollCarIcon_applyRecord(self->ctx, record);
+        MRollContainer_showInfo(self->infoDst, self->name);
     }
 
     return self;
