@@ -911,7 +911,7 @@ void fn_802AD4C4(void *arg0, int arg1, float t)
 #pragma processor 750
 extern void beginOverlayTextPass(void);
 extern void drawScreenRect(int, int, int, int, int);
-extern void fn_80238A80(int, int, int, const char *, ...);
+extern void drawOverlayText(int, int, int, const char *, ...);
 extern void endOverlayTextPass(void);
 extern char sAnimViewerIndexFmt[];
 extern char sAnimViewerTimeFmt[];
@@ -931,8 +931,8 @@ void drawAnimViewerOverlay(void) {
     beginOverlayTextPass();
     drawScreenRect(0, 0, 0x12C, 0x32, 0xC0000000);
     isValidIndex = (sAnimViewerIndex >= 0 && sAnimViewerIndex < (int)sAnimViewerCount);
-    fn_80238A80(10, 10, 0xC0FFFFFF, sAnimViewerIndexFmt, sAnimViewerIndex, isValidIndex ? sAnimViewerAnims[sAnimViewerIndex] : &sEmptyName);
-    fn_80238A80(10, 30, 0xC0FFFFFF, sAnimViewerTimeFmt, elapsedSeconds);
+    drawOverlayText(10, 10, 0xC0FFFFFF, sAnimViewerIndexFmt, sAnimViewerIndex, isValidIndex ? sAnimViewerAnims[sAnimViewerIndex] : &sEmptyName);
+    drawOverlayText(10, 30, 0xC0FFFFFF, sAnimViewerTimeFmt, elapsedSeconds);
     endOverlayTextPass();
     if (sAnimViewerIndex >= 0 && sAnimViewerIndex < (int)sAnimViewerCount) {
         fn_802AD4C4(sAnimViewerAnims[sAnimViewerIndex], 0, elapsedSeconds);

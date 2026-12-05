@@ -154,7 +154,7 @@ void fn_80238A74(int x, int y, int text, int color) {
     ((DrawCenteredTextFn)drawTextCentered)(x, y - 3, text, color, 9);
 }
 
-void fn_80238A80(int arg0, int arg1, int arg2, const char *fmt, ...) {
+void drawOverlayText(int arg0, int arg1, int arg2, const char *fmt, ...) {
     /* Format a printf-style string into a local buffer and pass it to fn_80238A74. */
     char buffer[256];
     va_list args;
