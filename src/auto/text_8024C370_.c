@@ -728,6 +728,25 @@ void drawMessageWidget(struct MessageWidget *widget) {
 extern float lbl_80563948, lbl_80563944, fTextPad;
 extern char strBackspace;
 extern char msgKeyShiftLower[], msgKeyShiftUpper[];
+/* On-screen keyboard widget: the shift flag and the 10-byte key label live at
+ * +0x6C, the font handle at +0x78, the text scale and its extra spacing at
+ * +0x84/+0x88; keyboardRefreshText recomputes the scale from the measured
+ * width of "BS" and the font's glyph height. */
+struct KeyboardWidget {
+    int pad0;
+    int pad4;
+    int pad8;
+    int countWidth;          /* +0xC: measured width, divided by 10 */
+    int height;              /* +0x10: box height */
+    char pad14[0x6C - 0x14];
+    char shiftUpper;         /* +0x6C: set to 1 when refreshing */
+    char keyText[10];        /* +0x6D: localized key label, NUL-terminated */
+    char pad77;              /* +0x77 */
+    int font;                /* +0x78: font handle, see getTextWidth */
+    char pad7C[8];           /* +0x7C */
+    float scale;             /* +0x84: text scale, min of the two measures */
+    float extra;             /* +0x88: extra spacing for the width measure */
+};
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
