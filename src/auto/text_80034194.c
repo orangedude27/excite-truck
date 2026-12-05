@@ -3385,12 +3385,12 @@ void fn_80039838(void) {
     OSWakeupThread(__DVDThreadQueue);
 }
 
+/* DVDCancelAll (RVL SDK source/os/dvd/dvdcancel.c): pause the drive, cancel
+ * every command still on the waiting queue and the one the drive is running,
+ * then sleep on the DVD thread queue until cbForCancel reports the cancel done.
+ * Returns 0 once everything is cancelled, -1 when the executing command refused
+ * to be cancelled. */
 s32 dvdCancelAll(void) {
-    /* RealName: DVDCancelAll (RVL SDK DVD.cpp, source/os/dvd/dvdcancel.c).
-     * Pause the drive, cancel every command still on the waiting queue and the
-     * one the drive is running, then sleep on the DVD thread queue until
-     * cbForCancel reports the cancel done.  Returns 0 once everything is
-     * cancelled, -1 when the executing command refused to be cancelled. */
     BOOL success;             // DVDCancelAsync's answer for the executing block
     s32 intStatus;            // interrupts kept off for the whole cancel
     s32 enabled;              // interrupts as this function found them
