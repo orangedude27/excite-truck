@@ -1087,7 +1087,7 @@ extern f64 lbl_80560390;
 }
 extern s32 fn_801EA994(void);
 extern s32 fn_801EA9B0(s32);
-extern void fn_8000FF88(s32, s32, void *, s32, s32, f32, f32, f32, ...);
+extern void drawScaledText(s32, s32, void *, s32, s32, f32, f32, f32, ...);
 extern f32 lbl_80560368, lbl_80560384, lbl_805603CC, lbl_805603D0;
 extern char lbl_80558BC4;
 #pragma dont_inline on
@@ -1133,16 +1133,16 @@ extern char lbl_80558BC4;
   rowStep = lbl_80560384;
   for (; place < (splitPlace = *((s32 *) ((*((u8 **) (((u8 *) lbl_8055D350) + 0x30))) + 4))); ++place)
   {
-    fn_8000FF88(-1, 9, &lbl_80558BC4, place, fn_801EA9B0(place - 1) + 0x48, lbl_80560368, lbl_805603D0, screenY);
+    drawScaledText(-1, 9, &lbl_80558BC4, place, fn_801EA9B0(place - 1) + 0x48, lbl_80560368, lbl_805603D0, screenY);
     screenY -= rowStep;
   }
 
-  fn_8000FF88(-0x100, 9, &lbl_80558BC4, splitPlace, (*((s32 *) (((u8 *) lbl_8055D350) + 0x28))) + 0x48, lbl_80560368, lbl_805603D0, screenY);
+  drawScaledText(-0x100, 9, &lbl_80558BC4, splitPlace, (*((s32 *) (((u8 *) lbl_8055D350) + 0x28))) + 0x48, lbl_80560368, lbl_805603D0, screenY);
   rowStep = lbl_80560384;
   screenY -= rowStep;
   for (place = (*((s32 *) ((*((u8 **) (((u8 *) lbl_8055D350) + 0x30))) + 4))) + 1; (place <= ((*((s32 *) ((*((u8 **) (((u8 *) lbl_8055D350) + 0x30))) + 4))) + rowsAfter)) && (place <= fn_801EA994()); ++place)
   {
-    fn_8000FF88(-1, 9, &lbl_80558BC4, place, fn_801EA9B0(place - 1) + 0x48, lbl_80560368, lbl_805603D0, screenY);
+    drawScaledText(-1, 9, &lbl_80558BC4, place, fn_801EA9B0(place - 1) + 0x48, lbl_80560368, lbl_805603D0, screenY);
     screenY -= rowStep;
   }
 
@@ -1176,8 +1176,8 @@ void fn_80015658(void *arg0) {
     x = fn_80011DEC(*(void **)((u8 *)lbl_8055D350 + 0x1C)) - lbl_805603D4;
     y = fn_80011DC0(*(void **)((u8 *)lbl_8055D350 + 0x1C)) - lbl_805603D8;
     drawPictureScaled(*(void **)((u8 *)arg0 + 0x3C), 3, -1, x, y, lbl_80560360, lbl_805603D4, lbl_805603DC);
-    ((void (*)(s32, s32, void *, s32, ...))fn_8000FF88)(-0x100, 0xA, &lbl_80558BA4, count0, lbl_805603E0, x - lbl_805603A0, y);
-    ((void (*)(s32, s32, void *, s32, ...))fn_8000FF88)(-0x100, 0xA, &lbl_80558BA4, count1, lbl_805603E0, x - lbl_805603A0, y - lbl_805603E4);
+    ((void (*)(s32, s32, void *, s32, ...))drawScaledText)(-0x100, 0xA, &lbl_80558BA4, count0, lbl_805603E0, x - lbl_805603A0, y);
+    ((void (*)(s32, s32, void *, s32, ...))drawScaledText)(-0x100, 0xA, &lbl_80558BA4, count1, lbl_805603E0, x - lbl_805603A0, y - lbl_805603E4);
 }
 #pragma pop
 void fn_80015A20();

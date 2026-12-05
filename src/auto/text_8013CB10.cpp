@@ -2015,7 +2015,7 @@ extern "C" void fn_8013F580(void *arg0, void *arg1, void *arg2) {
 extern "C" s32 fn_8013F438(f32);
 extern "C" void fn_8013F498(void *, void *, f32);
 extern "C" f32 fn_8013EFBC(f32);
-extern "C" void fn_8000FF88(s32, s32, void *, f32, f32, f32);
+extern "C" void drawScaledText(s32, s32, void *, f32, f32, f32);
 #pragma dont_inline fn_8013F438
 extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
 {
@@ -2040,7 +2040,7 @@ extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
     f = (f < t) ? (f) : (t);
     f = (f > lbl_805614A4) ? (f) : (lbl_805614A4);
     f32 res = lbl_80561558 + (f * lbl_8056155C);
-    ((void (*)(s32, s32, void *, f32, f32, f32, ...)) fn_8000FF88)(col, 0xC, &lbl_8032C96C, res, lbl_805614A4, fn_8013EFBC(outA[1]));
+    ((void (*)(s32, s32, void *, f32, f32, f32, ...)) drawScaledText)(col, 0xC, &lbl_8032C96C, res, lbl_805614A4, fn_8013EFBC(outA[1]));
   }
   f32 x = *((f32 *) (b + 0x94));
   if (x < (*((f32 *) (lbl_8042FB3C + 8))))

@@ -1,5 +1,5 @@
 #include <types.h>
-extern void fn_8000FF88(s32, s32, void *, f32, f32, f32, ...);
+extern void drawScaledText(s32, s32, void *, f32, f32, f32, ...);
 extern void *getSceneState(void);
 extern s32 fn_801B87A0(s32, s32);
 extern s32 fn_801769A8(void);
@@ -1132,7 +1132,7 @@ void drawAwardsList(void *screen) {
         flags = awardCar->displayFlags;
         textX = rowX + rowStep;
         if (flags & 1) {
-            fn_8000FF88(-0x100, 0x41, (void *)lbl_80558930,
+            drawScaledText(-0x100, 0x41, (void *)lbl_80558930,
                         lbl_80560180, textX, (rowY - rowGap) - textLift,
                         (void *)awardCar->displayValue);
             textX += nameAdvance;
@@ -1145,16 +1145,16 @@ void drawAwardsList(void *screen) {
                 centis = (s32)(hundred * bestTime) - seconds * 100;
                 boundedSprintf(timeText, 8, lbl_80558940, seconds, centis);
             }
-            fn_8000FF88(-0x100, 0x41, (void *)&lbl_80558948,
+            drawScaledText(-0x100, 0x41, (void *)&lbl_80558948,
                         lbl_80560180, textX, (rowY - rowGap) - textLift, timeText);
             textX += timeAdvance;
         } else {
-            fn_8000FF88(-0x100, 0x41, (void *)&lbl_80558948,
+            drawScaledText(-0x100, 0x41, (void *)&lbl_80558948,
                         lbl_80560180, textX, (rowY - rowGap) - textLift,
                         fn_800122B4(carSlot + 1, rankText));
             textX += nameAdvance;
         }
-        fn_8000FF88(-0x100, 0x21, (void *)&lbl_80558948,
+        drawScaledText(-0x100, 0x21, (void *)&lbl_80558948,
                     lbl_80560130, textX, (rowY - rowGap) - textLift,
                     awardCar->name);
     }
@@ -1871,7 +1871,7 @@ extern "C" void fn_80007898(void *object) {
     xPos = fn_80011E44() - lbl_805601A0;
     yPos = lbl_805601A4 + fn_80011E60();
     fn_8000FBE8(xPos - lbl_805601A8, yPos, lbl_80560130);
-    fn_8000FF88(-1, 0x11, lbl_802FB6B4, lbl_805601AC, xPos, yPos);
+    drawScaledText(-1, 0x11, lbl_802FB6B4, lbl_805601AC, xPos, yPos);
 }
 #pragma cplusplus reset
 /* Virtual method of the ClosureOverlay UI class (alongside fn_8000797C/fn_80007984/fn_80007990): reports a constant enabled value (1). */

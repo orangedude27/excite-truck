@@ -92,7 +92,7 @@ extern char lbl_8032CEC8[];
 __declspec(section ".sdata") extern char lbl_80559E14[6];
 void Abend_Log(const char *);
 extern char lbl_8032D0D0[];
-void fn_8000FF88(s32, s32, s32, f32, f32, f32);
+void drawScaledText(s32, s32, s32, f32, f32, f32);
 extern char lbl_8032CF48[];
 extern __declspec(section ".sdata") char lbl_80559DD0[];
 extern __declspec(section ".sdata") char lbl_80559DD8[];
@@ -668,7 +668,7 @@ extern "C" void fn_80145B50(void *arg0, s32 arg1)
 /* Renders formatted text for a UI/text entry: computes screen-space Y via
  * fn_801452B4 and screen-space X via fn_801451DC from the entry fields, then
  * passes stored color, font, format arg, alpha, screen X, and screen Y to
- * fn_8000FF88 to format and draw the text. */
+ * drawScaledText to format and draw the text. */
 extern "C" void fn_80145B94(void * __restrict arg0, u32 arg1) {
     f32 screenY = fn_801452B4(*(f32 *)((u8 *)arg0 + 8));
     f32 logicalX = *(f32 *)((u8 *)arg0 + 4);
@@ -677,7 +677,7 @@ extern "C" void fn_80145B94(void * __restrict arg0, u32 arg1) {
     f32 alpha = *(f32 *)((u8 *)arg0 + 0x10);
     s32 fontId = *(s32 *)((u8 *)arg0 + 0x14);
     s32 color = *(s32 *)((u8 *)arg0 + 0x18);
-    ((void (*)(s32, s32, s32, ...))fn_8000FF88)(color, fontId, (s32)arg1, alpha, screenX, screenY);
+    ((void (*)(s32, s32, s32, ...))drawScaledText)(color, fontId, (s32)arg1, alpha, screenX, screenY);
 }
 #pragma dont_inline on
 #pragma push
@@ -2701,7 +2701,7 @@ extern "C" void fn_8014862C(void *arg0)
       {
         f32 y2 = fn_801452B4((*((f32 *) (e + 8))) - z);
         f32 x2 = fn_801451DC(4, *((f32 *) (e + 4)));
-        ((void (*)(s32, s32, s32, ...)) fn_8000FF88)(-1, 9, (s32) (&lbl_8032D2B0), lbl_80561614, y2, x2, *((f32 *) (e + 4)), *((f32 *) (e + 8)), *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
+        ((void (*)(s32, s32, s32, ...)) drawScaledText)(-1, 9, (s32) (&lbl_8032D2B0), lbl_80561614, y2, x2, *((f32 *) (e + 4)), *((f32 *) (e + 8)), *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
       }
     }
 
@@ -2729,7 +2729,7 @@ extern "C" void fn_8014862C(void *arg0)
       {
         f32 y2 = fn_801452B4((*((f32 *) (e + 8))) - z);
         f32 x2 = fn_801451DC(4, *((f32 *) (e + 4)));
-        ((void (*)(s32, s32, s32, ...)) fn_8000FF88)(-1, 9, (s32) (&lbl_8032D2B0), lbl_80561614, y2, x2, *((f32 *) (e + 4)), *((f32 *) (e + 8)), *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
+        ((void (*)(s32, s32, s32, ...)) drawScaledText)(-1, 9, (s32) (&lbl_8032D2B0), lbl_80561614, y2, x2, *((f32 *) (e + 4)), *((f32 *) (e + 8)), *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
       }
     }
 

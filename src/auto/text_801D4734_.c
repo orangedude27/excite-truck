@@ -276,7 +276,7 @@ void fn_801D4908(void) {
     fn_801D5A2C();
 }
 
-extern void fn_8000FF88(int, int, const char *, float, float, float, ...);
+extern void drawScaledText(int, int, const char *, float, float, float, ...);
 extern char lbl_80442310[];
 extern char lbl_8055AD58[3], lbl_8055AD5C[3];
 extern float sCurrentGameTime, lbl_80562AD8, lbl_80562ADC, lbl_80562AE0, lbl_80562AE4, lbl_80562AE8, lbl_80562AEC, lbl_80562AF0, lbl_80562AF4, lbl_80562AF8, lbl_80562AFC;
@@ -316,7 +316,7 @@ void fn_801D490C(void) {
             }
         }
         color = (((unsigned int)(int)(lbl_80562AF0 * alpha) << 24) | 0x00ffffff) & 0xffffff00;
-        fn_8000FF88(color, 0xC, lbl_8055AD5C, lbl_80562AF4, lbl_80562ADC, lbl_80562AF8, lbl_80442310 + 0x48);
+        drawScaledText(color, 0xC, lbl_8055AD5C, lbl_80562AF4, lbl_80562ADC, lbl_80562AF8, lbl_80442310 + 0x48);
         src = lbl_80442310 + 8; dst = text; n = 0x40;
         goto copy;
     limit_lbl:
@@ -332,7 +332,7 @@ void fn_801D490C(void) {
         while (part && (signed char)*part) {
             caret = strchr(part, 0x5e);
             if (caret) *caret = 0;
-            fn_8000FF88(color, 0xC, lbl_8055AD58, lbl_80562AE0, lbl_80562ADC, y, part);
+            drawScaledText(color, 0xC, lbl_8055AD58, lbl_80562AE0, lbl_80562ADC, y, part);
             if (caret) part = caret + 1; else part = 0;
             y -= dy;
         }

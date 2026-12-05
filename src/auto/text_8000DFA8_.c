@@ -781,7 +781,7 @@ extern f32 lbl_805602B0, lbl_805602E8;
 
 #pragma push
 #pragma processor 750
-void fn_8000FF88(s32 arg0, s32 arg1, const char *fmt, f32 farg0, f32 farg1, f32 farg2, ...) {
+void drawScaledText(s32 arg0, s32 arg1, const char *fmt, f32 farg0, f32 farg1, f32 farg2, ...) {
     #pragma scheduling invalid_target
     char buffer[0x200];
     va_list args;
@@ -908,7 +908,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
     extern void fn_80010B80(s32, f32, f32, f32, f32);
     extern void fn_80010C74(f32, f32, f32);
     extern void fn_80010D88(f64, f64, f64);
-    extern void fn_8000FF88(s32, s32, const char *, f32, f32, f32, ...);
+    extern void drawScaledText(s32, s32, const char *, f32, f32, f32, ...);
     extern f32 lbl_8056025C;
     extern f32 lbl_80560264;
     extern f32 lbl_805602EC;
@@ -951,7 +951,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
     fn_80010D88(boxX + boxWidth, textY, boxHeight);
     fn_80010C74(boxX, textY - boxHeight, lbl_80560264 + boxWidth);
     fn_80010D88(boxX, textY, boxHeight);
-    fn_8000FF88(-1, 0xC, (const char *)message, textScale, baseX, textY);
+    drawScaledText(-1, 0xC, (const char *)message, textScale, baseX, textY);
 }
 #pragma scheduling on
 #pragma use_lmw_stmw reset
@@ -1008,7 +1008,7 @@ void drawEventMessage(s32 x, s32 y, s32 arg2) {
     temp_f31_2 = (lbl_805602F4 - (f32)y) + (temp_f4 * lbl_8056025C);
     ((void (*)(s32, f32, f32, f32, f32, f32, f32))fn_80010B80)(0x80000000, temp_f30, temp_f31_2, temp_f31, temp_f4, temp_f5, temp_f6);
     result = fn_800109A0(lbl_80558A90);
-    ((void (*)(s32, s32, const char *, f32, ...))fn_8000FF88)(-1, 0x14, (const char *)&lbl_80558AA4, result, arg2, temp_f30, temp_f31_2);
+    ((void (*)(s32, s32, const char *, f32, ...))drawScaledText)(-1, 0x14, (const char *)&lbl_80558AA4, result, arg2, temp_f30, temp_f31_2);
 }
 #pragma push
 #pragma processor 750
@@ -2600,10 +2600,10 @@ void fn_8000E874(s32 arg0) {
         y1 = 1.0f + (y - h * half);
         switch (*(s32 *)(entry + 0x38)) {
         case 1:
-            fn_8000FF88(fn_8000E2D8(*(s32 *)(entry+0x2c)), 0x12, (const char *)&lbl_80558AA4, 1.1f, x1, y1, entry);
+            drawScaledText(fn_8000E2D8(*(s32 *)(entry+0x2c)), 0x12, (const char *)&lbl_80558AA4, 1.1f, x1, y1, entry);
             break;
         case 2:
-            fn_8000FF88(-1, 0x12, (const char *)&lbl_80558AC4, 1.4f, x1, y1, *(s32 *)(entry+0x2c), entry);
+            drawScaledText(-1, 0x12, (const char *)&lbl_80558AC4, 1.4f, x1, y1, *(s32 *)(entry+0x2c), entry);
             break;
         case 3:
             sprintf(buf, (const char *)&lbl_80558AAC, *(s32 *)(entry+0x2c));
@@ -2611,17 +2611,17 @@ void fn_8000E874(s32 arg0) {
             case 5: fn_800122B4(*(s32 *)(entry+0x2c), (s32)buf); break;
             case 6: sprintf(buf, (const char *)&lbl_80558AB8, *(s32 *)(entry+0x2c)); break;
             }
-            fn_8000FF88(fn_8000E2D8(*(s32 *)(entry+0x30)), 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
-            fn_8000FF88(fn_8000E2D8(*(s32 *)(entry+0x30)), 0x12, (const char *)&lbl_80558AA4, 1.0f, x-4.0f, y1, buf);
+            drawScaledText(fn_8000E2D8(*(s32 *)(entry+0x30)), 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
+            drawScaledText(fn_8000E2D8(*(s32 *)(entry+0x30)), 0x12, (const char *)&lbl_80558AA4, 1.0f, x-4.0f, y1, buf);
             break;
         case 4:
-            fn_8000FF88(-1, 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
-            fn_8000FF88(-1, 0x12, (const char *)&lbl_80558ABC, 1.0f, x-4.0f, y1, *(s32 *)(entry+0x2c), *(s32 *)(entry+0x30));
+            drawScaledText(-1, 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
+            drawScaledText(-1, 0x12, (const char *)&lbl_80558ABC, 1.0f, x-4.0f, y1, *(s32 *)(entry+0x2c), *(s32 *)(entry+0x30));
             break;
         case 5:
-            fn_8000FF88(-0x2fc1, 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
+            drawScaledText(-0x2fc1, 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
             if ((f32)((f64 (*)(f32, f64))fn_8002EFB4)(((f32 (*)(void))fn_801E7E18)(), lbl_80560298) > 0.1f)
-                fn_8000FF88(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, 1.0f, x-4.0f, y1, *(s32 *)(entry+0x2c), *(s32 *)(entry+0x30));
+                drawScaledText(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, 1.0f, x-4.0f, y1, *(s32 *)(entry+0x2c), *(s32 *)(entry+0x30));
             break;
         case 6:
             a = fn_8000E338(*(s32 *)(entry+0x2c));
@@ -2641,7 +2641,7 @@ void fn_8000E874(s32 arg0) {
             break;
         case 10:
             aWidth = y1 + half * twenty;
-            fn_8000FF88(fn_8000E2D8(*(s32 *)(entry+0x2c)), 0x12, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
+            drawScaledText(fn_8000E2D8(*(s32 *)(entry+0x2c)), 0x12, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
             if (*(s32 *)(entry+0x30) >= 0) ((void (*)(s32,s32,f32,f32,f32,f32))fn_80010E94)(lbl_8055D4CC, *(s32 *)(entry+0x30), x1, aWidth, twenty, twenty);
             break;
         }
