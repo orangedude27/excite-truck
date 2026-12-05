@@ -141,7 +141,7 @@ void fn_801EA404(s32 arg0, s32 arg1) {
     fn_801FC908(arg1);
 }
 
-char fn_801EA470(void) {
+char isFixedViewMode(void) {
     /* Returns the camera/scene mode flag byte lbl_8055EB58. When set, callers
      * pick the fixed projection constants and scene context [2] instead of the
      * player-driven FOV and scene context [1]; cleared by fn_801EA31C when the

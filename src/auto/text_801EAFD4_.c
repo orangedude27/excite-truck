@@ -748,7 +748,7 @@ void fn_801EBD70(void) {
     }
 }
 
-extern s32 fn_801EA470(void);
+extern s32 isFixedViewMode(void);
 extern void buildCameraBasis(void *);
 extern void fn_801F4DCC(void);
 extern void fn_801FA6B8(void);
@@ -779,7 +779,7 @@ void stepEBScene(void) {
         fn_80202718();
         buildCameraBasis(&stack[0]);
         fn_802C7730(&stack[0]);
-        temp_r3 = fn_801EA470();
+        temp_r3 = isFixedViewMode();
         if (temp_r3) {
             var_r3 = gEBSceneContext[2];
         } else {
