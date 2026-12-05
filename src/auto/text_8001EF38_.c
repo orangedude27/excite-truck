@@ -504,7 +504,6 @@ void fn_8001F780(void) {
 }
 
 void fn_8001F7E4(s32 counterId, s32 amount) {
-#define CanRecordAchievements     canRecordAchievements
 #define sCapExcitePoints          lbl_8055D614
 #define sMaxExcitePoints          lbl_8055D618
 #define GetAchCounterValue        fn_8001F89C
