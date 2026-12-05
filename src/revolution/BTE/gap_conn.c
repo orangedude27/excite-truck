@@ -394,7 +394,7 @@ static void gap_connect_ind(BD_ADDR bd_addr, UINT16 l2cap_cid, UINT16 psm,
 	L2CA_ConfigReq(l2cap_cid, &p_ccb->cfg);
 }
 
-static void gap_connect_cfm(UINT16 l2cap_cid, UINT16 result)
+/* L2CAP connect confirm for a GAP connection: on success move the CCB to config setup and send the config request, otherwise close it (report GAP_EVT_CONN_CLOSED) and free the CCB. */ static void gap_connect_cfm(UINT16 l2cap_cid, UINT16 result)
 {
 	tGAP_CCB *p_ccb = gap_find_ccb_by_cid(l2cap_cid);
 
