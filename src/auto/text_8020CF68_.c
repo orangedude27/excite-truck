@@ -63,7 +63,7 @@ extern char lbl_8033C6B0[], lbl_8033C6BC[];
 extern float lbl_80563318;
 extern void fn_8020C908(float);
 extern void fn_8000C6E4(void);
-extern void fn_80209190(int, float);
+extern void setSoundGroupVolume(int, float);
 extern void fn_80206454(void);
 extern void Sound_start(void);
 extern void fn_80206444(void);
@@ -216,7 +216,7 @@ void fn_8020D178(void) {
     #define VOLUME_FULL lbl_8056331C
 
     s_volMenuHandle = (int)fn_802090D4(lbl_8033C6B0);
-    fn_80209190(s_volMenuHandle, VOLUME_FULL);
+    setSoundGroupVolume(s_volMenuHandle, VOLUME_FULL);
     s_volMenuCallback = 0;
     s_volMenuDrawCallback = 0;
     s_volMenuLayout = (int)createSaveObject(lbl_8033C6BC);
@@ -281,7 +281,7 @@ void fn_8020D224(void) {
     if (fn_80265D64() == 0)
         __AXDSPInitCallback_801769E0(); /* ask the sound system to rebuild */
     fn_80206444();                      /* sound manager: pause */
-    fn_80209190(volMenuHandle, VOLUME_MIN); /* mute through "volume-dash" */
+    setSoundGroupVolume(volMenuHandle, VOLUME_MIN); /* mute through "volume-dash" */
     volMenuSelection = 0;
     volTimeVolumeUp = VOLUME_MIN;
     volTimeVolumeDn = VOLUME_MIN;
@@ -301,7 +301,7 @@ void fn_8020D29C(void) {
     float volume = 1.0f;
     int id = lbl_8055EE74;
     lbl_8055EE94 = 0;
-    fn_80209190(id, volume);
+    setSoundGroupVolume(id, volume);
     fn_80206454();
     Sound_start();
 }

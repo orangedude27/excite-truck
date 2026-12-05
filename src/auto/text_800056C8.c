@@ -1457,7 +1457,7 @@ void fn_800070D8(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80209190(s32, f32);
+extern "C" void setSoundGroupVolume(s32, f32);
 extern "C" void fn_8001DEA8(void);
 extern "C" void fn_80011A50(void);
 extern "C" void resetSessionModeFlags(void);
@@ -1490,7 +1490,7 @@ extern "C" void resetHudOverlays(void) {
     u8 *entryCursor;   /* walks the manager's OverlayEntry slots, 0x10 bytes each */
     s32 playerIndex;
     s32 noActiveOverlay;
-    fn_80209190(lbl_8055D354, 1.0f); /* the "dashboard" sound group back to full volume */
+    setSoundGroupVolume(lbl_8055D354, 1.0f); /* the "dashboard" sound group back to full volume */
     overlayMgr = OVERLAY_MGR;
     ((Overlay *)overlayMgr->intro)->init();
     ((Overlay *)overlayMgr->results)->init();

@@ -449,16 +449,16 @@ void fn_801DEFE0(void) {
     extern float gDefaultEffectsVolume;
     extern void __AXDSPInitCallback_801769E0(void);
     extern void Sound_start(void);
-    extern int fn_80209190(int, float);
+    extern int setSoundGroupVolume(int, float);
 
     if (gPopupId != 0) {
         __AXDSPInitCallback_801769E0();
-        fn_80209190(lbl_8055E9EC, lbl_80562BE8);
+        setSoundGroupVolume(lbl_8055E9EC, lbl_80562BE8);
         return;
     }
     if (*(long long *)&lbl_8055ADF0 >= 0) {
         Sound_start();
-        fn_80209190(lbl_8055E9EC, gDefaultEffectsVolume);
+        setSoundGroupVolume(lbl_8055E9EC, gDefaultEffectsVolume);
         lbl_8055ADF4 = -1;
         lbl_8055ADF0 = -1;
     }
@@ -475,7 +475,7 @@ extern float gDefaultEffectsVolume;
 extern char gPopupTable[];
 extern char gPopupQueue[];
 extern int GetRacerCount(void);
-extern int fn_80209190(int, float);
+extern int setSoundGroupVolume(int, float);
 extern void __AXDSPInitCallback_801769E0(void);
 extern void Sound_start(void);
 extern int fn_8000DA10(void);

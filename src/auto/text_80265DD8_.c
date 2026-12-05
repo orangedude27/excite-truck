@@ -123,7 +123,7 @@ typedef struct Camera {
 #define sCrashVolume      lbl_8055F494 /* volume slot of STR_CRASH_VOL */
 #define sCheerSound       lbl_8055F490 /* sound object of STR_CHEER3_SFX */
 #define sound_volume_open fn_802090D4  /* name -> {float volume; int name} slot */
-#define sound_volume_set  fn_80209190  /* slot, level (clamped to 0..1) */
+#define sound_volume_set  setSoundGroupVolume  /* slot, level (clamped to 0..1) */
 #define sound_object_create fn_80207848 /* name, arg -> 0x70-byte sound object */
 #define callback_install  Event_RegisterHandler  /* fn, category -> first free of 4 slots */
 
@@ -155,7 +155,7 @@ typedef struct SoundObj {
 extern float lbl_80563C80, lbl_80563C84, lbl_80563C88, lbl_80563C64;
 extern float lbl_8055F48C;
 extern int KERNEL_GetTimeMs(void);
-extern void fn_80209190(int, float);
+extern void setSoundGroupVolume(int, float);
 extern int Sound_isActive(void);
 extern void Sound_start(void);
 extern void fn_8022FF10(void *, void *);
@@ -977,7 +977,7 @@ void fn_80267680(void) {
     extern void fn_802733C8(void);
     extern int fn_80276BE4(int, int);
     extern void fn_801E9DC4(int *);
-    extern void fn_80209190(int, float);
+    extern void setSoundGroupVolume(int, float);
     extern void fn_80268B94(int);
     extern void fn_80270484(void);
     char *p;
@@ -1053,7 +1053,7 @@ void fn_80267680(void) {
     }
     lbl_8055F488 = 0;
     lbl_8055F48C = lbl_80563C64;
-    fn_80209190(lbl_8055F494, lbl_80563C2C);
+    setSoundGroupVolume(lbl_8055F494, lbl_80563C2C);
     fn_80265E2C();
     fn_80268B94(0);
     fn_80270484();
@@ -1538,7 +1538,7 @@ void fn_80268358(void *arg0) {
             frame.v60[0] = entryPtr[0];
             frame.v60[1] = entryPtr[1];
             frame.v60[2] = entryPtr[2];
-            VECMAT_80268358(frame.v54, frame.v60, matPtr);
+            fn_80268358_vecmat(frame.v54, frame.v60, matPtr);
             frame.v54[0] += matPtr[9];
             frame.v54[1] += matPtr[10];
             frame.v54[2] += matPtr[11];
@@ -1552,7 +1552,7 @@ void fn_80268358(void *arg0) {
             frame.v48[0] = entryPtr[3];
             frame.v48[1] = entryPtr[4];
             frame.v48[2] = entryPtr[5];
-            VECMAT_80268358(frame.v3C, frame.v48, matPtr);
+            fn_80268358_vecmat(frame.v3C, frame.v48, matPtr);
             frame.v3C[0] += matPtr[9];
             frame.v3C[1] += matPtr[10];
             frame.v3C[2] += matPtr[11];
@@ -1604,8 +1604,8 @@ void fn_80268358(void *arg0) {
     frame.v24[1] = frame.acc[1] + w2 * (frame.acc[10] - frame.acc[1]);
     frame.v24[0] = frame.acc[0] + w2 * (frame.acc[9] - frame.acc[0]);
     frame.v24[2] = frame.acc[2] + w2 * (frame.acc[11] - frame.acc[2]);
-    frame.v30[1] = frame.acc[4] + w * (frame.acc[13] - frame.acc[4]);
     frame.v30[0] = frame.acc[3] + w * (frame.acc[12] - frame.acc[3]);
+    frame.v30[1] = frame.acc[4] + w * (frame.acc[13] - frame.acc[4]);
     frame.v30[2] = frame.acc[5] + w * (frame.acc[14] - frame.acc[5]);
     frame.v18[0] = frame.acc[6] + w * (frame.acc[15] - frame.acc[6]);
     frame.v18[1] = frame.acc[7] + w * (frame.acc[16] - frame.acc[7]);
@@ -1671,55 +1671,41 @@ void fn_80268BD4(void *out, int arg1, float t, float angle)
   float *b = *((float **) (((char *) inp) + 0x14));
   float vec[4];
   float rot[2];
-  float x;
-  float y;
-  float z;
-  float w;
-  float sumSq;
   float scale;
   float xScaled;
   float yScaled;
   float rotation;
+  float vx;
   float cosine;
   float sine;
-  float d2;
-  float d3;
-  float d0;
-  float d1;
-  d2 = b[2] - inp[2];
-  d3 = b[3] - inp[3];
-  d0 = b[0] - inp[0];
-  d1 = b[1] - inp[1];
-  x = inp[2] + (t * d2);
-  y = inp[3] + (t * d3);
-  z = inp[0] + (t * d0);
-  w = inp[1] + (t * d1);
-  sumSq = (x * x) + (y * y);
-  vec[0] = x;
-  vec[1] = y;
-  vec[2] = z;
-  vec[3] = w;
-  scale = lbl_80563C2C / ((float) ((double (*)(void *, float, float, float, float, float, float, float, float)) fn_8002F234)(out, sumSq, x * x, t * d1, z, inp[0], inp[1], y, x));
+  vec[0] = inp[2] + (t * (b[2] - inp[2]));
+  vec[1] = inp[3] + (t * (b[3] - inp[3]));
+  vec[2] = inp[0] + (t * (b[0] - inp[0]));
+  vec[3] = inp[1] + (t * (b[1] - inp[1]));
+  scale = 1.0f / (float) ((double (*)(double)) fn_8002F234)((vec[0] * vec[0]) + (vec[1] * vec[1]));
   xScaled = vec[0] * scale;
   yScaled = vec[1] * scale;
   vec[0] = yScaled;
   vec[1] = -xScaled;
   rotation = (lbl_80563C8C * inp[10]) - lbl_80563C90;
-  *((float *) (((char *) out) + 0x28)) = lbl_80563C20;
-  rot[0] = vec[2] + (yScaled * rotation);
+  *((float *) (((char *) out) + 0x28)) = 0.0f;
+  rot[0] = vec[2] + (vec[0] * rotation);
   rot[1] = vec[3] + (vec[1] * rotation);
   *((float *) (((char *) out) + 0x24)) = rot[0];
   *((float *) (((char *) out) + 0x2C)) = rot[1];
-  fn_801EA140(((char *) out) + (0x24 & 0xFFFFFFFFu), vec[3], vec[2] + (yScaled * rotation), yScaled * rotation, rotation, vec[1], yScaled, xScaled);
+  ((void (*)(void *)) fn_801EA140)(((char *) out) + 0x24);
   *((float *) (((char *) out) + 0x28)) += lbl_80563C94;
+  vx = vec[0];
   cosine = (float) cos(angle);
   sine = (float) sin(angle);
-  *((float *) (((char *) out) + 0xC)) = lbl_80563C20;
-  *((float *) (((char *) out) + 0x10)) = lbl_80563C2C;
-  *((float *) (((char *) out) + 0x14)) = lbl_80563C20;
-  *((float *) (((char *) out) + 0x18)) = (yScaled * cosine) - (vec[1] * sine);
-  *((float *) (((char *) out) + 0x1C)) = lbl_80563C20;
-  *((float *) (((char *) out) + 0x20)) = (yScaled * sine) + (vec[1] * cosine);
+  *((float *) (((char *) out) + 0xC)) = 0.0f;
+  *((float *) (((char *) out) + 0x10)) = 1.0f;
+  *((float *) (((char *) out) + 0x14)) = 0.0f;
+  vec[0] = (vx * cosine) - (vec[1] * sine);
+  *((float *) (((char *) out) + 0x18)) = vec[0];
+  vec[1] = (vx * sine) + (vec[1] * cosine);
+  *((float *) (((char *) out) + 0x1C)) = 0.0f;
+  *((float *) (((char *) out) + 0x20)) = vec[1];
   PSVECCrossProduct(((char *) out) + 0xC, ((char *) out) + 0x18, out);
 }
 #pragma pop
@@ -1914,155 +1900,326 @@ extern void Abend_Panic(char *, ...);
 extern int fn_80268BA4(int);
 extern float lbl_80563CBC, lbl_80563CA0, lbl_80563CC0, lbl_80563CC4, lbl_80563CC8, lbl_80563CCC, lbl_80563CD0, lbl_80563CD4, lbl_80563CD8, lbl_80563CDC, lbl_80563CE0, lbl_80563CE4, lbl_80563CE8, lbl_80563CEC, lbl_80563CF0, lbl_8055C4B0, lbl_80563CA4;
 #pragma scheduling invalid_target
-void fn_802693F4(char *p, unsigned char *flag, int arg) {
-    char *ent = *(char **)(p + 0x140);
-    float v[3];
-    float *d = (float *)(ent + 0x30);
-    float t, f2, f3, f4, f30, f31, f29, m;
-    float gz, gy, gx;
-    *(R9_80267EF8 *)(p + 0xc0) = *(R9_80267EF8 *)(ent + 0x3c);
-    *(V3_80267EF8 *)(p + 0xe4) = *(V3_80267EF8 *)(ent + 0x60);
-    gx = *(float *)(ent + 0x118);
-    *(float *)(p + 0x12c) = gx;
-    gy = *(float *)(ent + 0x11c);
-    *(float *)(p + 0x130) = gy;
-    gz = *(float *)(ent + 0x120);
-    *(float *)(p + 0x134) = gz;
-    *(float *)(p + 0x120) = gx;
-    *(float *)(p + 0x124) = gy;
-    *(float *)(p + 0x128) = gz;
+void fn_802693F4(char *p, unsigned char *flag, int arg)
+{
+  char *ent = *((char **) (p + 0x140));
+  float v[3];
+  float *d = (float *) (ent + 0x30);
+  float t;
+  float f3;
+  float f4;
+  float f30;
+  float f31;
+  float f29;
+  float m;
+  float gz;
+  float gy;
+  float gx;
+  float temp;
+  *((R9_80267EF8 *) (p + 0xc0)) = *((R9_80267EF8 *) (ent + 0x3c));
+  *((V3_80267EF8 *) (p + 0xe4)) = *((V3_80267EF8 *) (ent + 0x60));
+  gx = *((float *) (ent + 0x118));
+  *((float *) (p + 0x12c)) = gx;
+  gy = *((float *) (ent + 0x11c));
+  *((float *) (p + 0x130)) = gy;
+  gz = *((float *) (ent + 0x120));
+  *((float *) (p + 0x134)) = gz;
+  *((float *) (p + 0x120)) = gx;
+  *((float *) (p + 0x124)) = gy;
+  *((float *) (p + 0x128)) = gz;
+  {
+    float *mm = (float *) (p + 0xc0);
+    if (v == d)
     {
-        float *mm = (float *)(p + 0xc0);
-        if (v == d) {
-            float t0 = mm[3] * d[1] + mm[0] * d[0] + mm[6] * d[2];
-            float t1 = mm[4] * d[1] + mm[1] * d[0] + mm[7] * d[2];
-            float t2 = mm[5] * d[1] + mm[2] * d[0] + mm[8] * d[2];
-            v[0] = t0;
-            v[1] = t1;
-            v[2] = t2;
-        } else {
-            v[0] = mm[3] * d[1] + mm[0] * d[0] + mm[6] * d[2];
-            v[1] = mm[4] * d[1] + mm[1] * d[0] + mm[7] * d[2];
-            v[2] = mm[5] * d[1] + mm[2] * d[0] + mm[8] * d[2];
-        }
+      float t0 = ((d[0] * mm[0]) + (mm[6] * d[2])) + (mm[3] * d[1]);
+      float t1 = ((mm[4] * d[1]) + (mm[1] * d[0])) + (mm[7] * d[2]);
+      float t2 = ((mm[5] * d[1]) + (mm[2] * d[0])) + (d[2] * mm[8]);
+      v[0] = t0;
+      v[1] = t1;
+      v[2] = t2;
     }
-    *(float *)(p + 0xe4) = *(float *)(p + 0xe4) + v[0];
-    *(float *)(p + 0xe8) = *(float *)(p + 0xe8) + v[1];
-    *(float *)(p + 0xec) = *(float *)(p + 0xec) + v[2];
-    if (*(int *)(p + 0x10) != *(int *)(p + 4) && (*(int *)(p + 0x10) != 4 || *(int *)(p + 4) != 0x19) && (*(int *)(p + 4) != 4 || *(int *)(p + 0x10) != 0x19))
-        *(unsigned char *)(p + 0x138) = 1;
-    fn_802733F4(p);
-    if (*(unsigned int *)(p + 0x144) != *(unsigned int *)(p + 0x140)) {
-        *(int *)(p + 0x144) = *(int *)(p + 0x140);
-        *(unsigned char *)(p + 0x139) = 1;
-        *(unsigned char *)(p + 0x138) = 1;
+    else
+    {
+      temp = mm[0];
+      v[0] = ((mm[3] * d[1]) + (temp * d[0])) + (mm[6] * d[2]);
+      v[1] = ((mm[4] * d[1]) + (mm[1] * d[0])) + (mm[7] * d[2]);
+      v[2] = ((mm[5] * d[1]) + (mm[2] * d[0])) + (mm[8] * d[2]);
     }
-    if (*(unsigned char *)(p + 0x138) != 0)
-        fn_801E9DC4((int *)(p + 0x1ec));
-    *(float *)(p + 0x40) = *(float *)(p + 0xe4);
-    *(float *)(p + 0x44) = *(float *)(p + 0xe8);
-    *(float *)(p + 0x48) = *(float *)(p + 0xec);
-    if (isPhysicsReady() == 0) {
-        t = lbl_80563CBC * *(float *)(*(char **)(p + 0x140) + 0x25d4);
-        f3 = lbl_80563C2C;
-        f3 = (f3 < t) ? f3 : t;
-        if (*(unsigned char *)(p + 0x138) == 0 && *(unsigned char *)(p + 0x139) == 0)
-            *(float *)(p + 0x13c) = *(float *)(p + 0x13c) + lbl_80563CA0 * (f3 - *(float *)(p + 0x13c));
-        else
-            *(float *)(p + 0x13c) = f3;
+  }
+  *((float *) (p + 0xe4)) = (*((float *) (p + 0xe4))) + v[0];
+  *((float *) (p + 0xe8)) = (*((float *) (p + 0xe8))) + v[1];
+  *((float *) (p + 0xec)) = (*((float *) (p + 0xec))) + v[2];
+  if ((((*((int *) (p + 0x10))) != (*((int *) (p + 4)))) && (((*((int *) (p + 0x10))) != 4) || ((*((int *) (p + 4))) != 0x19))) && (((*((int *) (p + 4))) != 4) || ((*((int *) (p + 0x10))) != 0x19)))
+  {
+    *((unsigned char *) (p + 0x138)) = 1;
+  }
+  fn_802733F4(p);
+  if ((*((unsigned int *) (p + 0x144))) != (*((unsigned int *) (p + 0x140))))
+  {
+    *((int *) (p + 0x144)) = *((int *) (p + 0x140));
+    *((unsigned char *) (p + 0x139)) = 1;
+    *((unsigned char *) (p + 0x138)) = 1;
+  }
+  if ((*((unsigned char *) (p + 0x138))) != 0)
+  {
+    fn_801E9DC4((int *) (p + 0x1ec));
+  }
+  *((float *) (p + 0x40)) = *((float *) (p + 0xe4));
+  *((float *) (p + 0x44)) = *((float *) (p + 0xe8));
+  *((float *) (p + 0x48)) = *((float *) (p + 0xec));
+  if (isPhysicsReady() == 0)
+  {
+    t = (*((float *) ((*((char **) (p + 0x140))) + 0x25d4))) * lbl_80563CBC;
+    f3 = lbl_80563C2C;
+    f3 = (f3 < t) ? (f3) : (t);
+    if (((*((unsigned char *) (p + 0x138))) == 0) && ((*((unsigned char *) (p + 0x139))) == 0))
+    {
+      *((float *) (p + 0x13c)) = (*((float *) (p + 0x13c))) + (lbl_80563CA0 * (f3 - (*((float *) (p + 0x13c)))));
     }
-    if (fn_8026A698(p, arg) == 0) {
-        int mode = *(int *)(p + 0x10);
-        switch (mode) {
-        case 0: fn_80273BD0(p); break;
-        case 1: fn_8027445C(p); break;
-        case 2: placeCameraMode2(p); break;
-        case 3: applyFlippedTransform(p); break;
-        case 24: fn_8027847C(p); break;
-        case 4: case 5: case 6: case 7: case 8: case 23:
-            fn_802704D4(mode, p);
-            if (*(unsigned char *)&lbl_8055F488 != 0) Camera_updateReplaySpin(p);
-            break;
-        case 9: fn_802704E4(p); break;
-        case 10: case 16: fn_80274660(mode, p); break;
-        case 17: fn_8026DAA8(p); *flag = 1; break;
-        case 18: fn_802682B0(p); *flag = 1; break;
-        case 21:
-            fn_80275FC0(p);
-            m = lbl_80563C20;
-            *(float *)(p + 0x120) = m;
-            *(float *)(p + 0x124) = m;
-            *(float *)(p + 0x128) = m;
-            *flag = 1;
-            break;
-        case 25: fn_80276044(p); *flag = 1; break;
-        case 22: fn_80276054(p); break;
-        case 26:
-            if ((fn_801769A8() >> 8) & 1) fn_80268358(p);
-            else fn_8027445C(p);
-            break;
-        case 11: fn_80273490(mode, p); *flag = 1; break;
-        case 12: fn_80273604(p, 1); break;
-        case 13: fn_80273604(p, 2); break;
-        case 14: fn_80273604(p, 3); break;
-        case 15: fn_80273604(p, 4); break;
-        case 19: { int *s = (int *)lbl_80499920; int *q = (int *)(p + 0x58); int a, b;
-            a=s[0]; b=s[1]; q[0]=a; q[1]=b;
-            a=s[2]; b=s[3]; q[2]=a; q[3]=b;
-            a=s[4]; b=s[5]; q[4]=a; q[5]=b;
-            a=s[6]; b=s[7]; q[6]=a; q[7]=b;
-            a=s[8]; q[8]=a;
-            a=s[9]; b=s[10]; q[9]=a; q[10]=b;
-            a=s[11]; q[11]=a; } break;
-        case 20: { int *s = (int *)lbl_80499950; int *q = (int *)(p + 0x58); int a, b;
-            a=s[0]; b=s[1]; q[0]=a; q[1]=b;
-            a=s[2]; b=s[3]; q[2]=a; q[3]=b;
-            a=s[4]; b=s[5]; q[4]=a; q[5]=b;
-            a=s[6]; b=s[7]; q[6]=a; q[7]=b;
-            a=s[8]; q[8]=a;
-            a=s[9]; b=s[10]; q[9]=a; q[10]=b;
-            a=s[11]; q[11]=a; } break;
-        case 27: fn_80275B9C(p, lbl_80563CC0, lbl_80563CC4, lbl_80563CC8); break;
-        case 28:
-            m = lbl_80563C20;
-            fn_80275B9C(p, lbl_80563CDC + m * lbl_80563CE0, lbl_80563CD4 + m * lbl_80563CD8, lbl_80563CCC + m * lbl_80563CD0);
-            break;
-        case 29: fn_802704D4(7, p); break;
-        case 30: fn_80275B9C(p, lbl_80563CA4, lbl_80563CE4, lbl_80563CC8); break;
-        case 31: fn_802704D4(7, p); break;
-        case 32: fn_80277A14(p, arg); break;
-        case 33:
-        default: Abend_Panic(lbl_80346848, mode, arg); break;
-        }
+    else
+    {
+      *((float *) (p + 0x13c)) = f3;
     }
-    fn_80278360(p);
-    *(int *)(p + 4) = *(int *)(p + 0x10);
-    *(float *)(p + 0x194) = *(float *)(p + 0xbc);
-    if (fn_80268BA4(*(int *)(p + 0x10)) != 0 && *(unsigned char *)(p + 0x138) == 0 && *(unsigned char *)(p + 0x139) == 0) {
-        f31 = sCurrentGameTime;
-        f2 = (*(float *)(p + 0x1f0) - f31) / ((f31 - lbl_80563CEC) - f31);
-        f29 = lbl_80563CE8 * lbl_8055C4B0;
-        f4 = lbl_80563C2C;
-        f4 = (f4 < f2) ? f4 : f2;
-        f4 = (f4 > lbl_80563C20) ? f4 : lbl_80563C20;
-        f30 = lbl_80563C20 + f4 * lbl_80563C2C;
-        t = f29 * PSVECMag(*(char **)(p + 0x140) + 0x26b4);
-        f4 = lbl_80563CEC;
-        f4 = (f4 < t) ? f4 : t;
-        f4 = f30 * f4;
-        f2 = (lbl_80563C6C - (f31 - *(float *)(p + 0x158))) / lbl_80563C6C;
-        f3 = (f2 < lbl_80563C28) ? lbl_80563C28
-           : (f2 > lbl_80563C2C) ? lbl_80563C2C
-           : (f2 > lbl_80563C20) ? f2 * (lbl_80563C30 * f2 * f2) + lbl_80563C34 * f2 * f2
-           : f2 * (lbl_80563C30 * f2 * f2) - lbl_80563C34 * f2 * f2;
-        if (f4 > lbl_80563CF0 && f4 > *(float *)(p + 0x154) * f3) {
-            *(float *)(p + 0x158) = f31;
-            *(float *)(p + 0x154) = f4;
-        }
-    } else {
-        *(float *)(p + 0x158) = lbl_80563C20;
-        *(float *)(p + 0x154) = lbl_80563C20;
+  }
+  if (fn_8026A698(p, arg) == 0)
+  {
+    int mode = *((int *) (p + 0x10));
+    switch (mode)
+    {
+      case 0:
+        fn_80273BD0(p);
+        break;
+
+      case 1:
+        fn_8027445C(p);
+        break;
+
+      case 2:
+        placeCameraMode2(p);
+        break;
+
+      case 3:
+        applyFlippedTransform(p);
+        break;
+
+      case 24:
+        fn_8027847C(p);
+        break;
+
+      case 4:
+
+      case 5:
+
+      case 6:
+
+      case 7:
+
+      case 8:
+
+      case 23:
+        fn_802704D4(mode, p);
+        if ((*((unsigned char *) (&lbl_8055F488))) != 0)
+      {
+        Camera_updateReplaySpin(p);
+      }
+        break;
+
+      case 9:
+        fn_802704E4(p);
+        break;
+
+      case 10:
+
+      case 16:
+        fn_80274660(mode, p);
+        break;
+
+      case 17:
+        fn_8026DAA8(p);
+        *flag = 1;
+        break;
+
+      case 18:
+        fn_802682B0(p);
+        *flag = 1;
+        break;
+
+      case 21:
+        fn_80275FC0(p);
+        m = lbl_80563C20;
+        *((float *) (p + 0x120)) = m;
+        *((float *) (p + 0x124)) = m;
+        *((float *) (p + 0x128)) = m;
+        *flag = 1;
+        break;
+
+      case 25:
+        fn_80276044(p);
+        *flag = 1;
+        break;
+
+      case 22:
+        fn_80276054(p);
+        break;
+
+      case 26:
+        if ((fn_801769A8() >> 8) & 1)
+      {
+        fn_80268358(p);
+      }
+      else
+      {
+        fn_8027445C(p);
+      }
+        break;
+
+      case 11:
+        fn_80273490(mode, p);
+        *flag = 1;
+        break;
+
+      case 12:
+        fn_80273604(p, 1);
+        break;
+
+      case 13:
+        fn_80273604(p, 2);
+        break;
+
+      case 14:
+        fn_80273604(p, 3);
+        break;
+
+      case 15:
+        fn_80273604(p, 4);
+        break;
+
+      case 19:
+      {
+        int *s = (int *) lbl_80499920;
+        int *q = (int *) (p + 0x58);
+        int b;
+        int a;
+        a = s[0];
+        b = s[1];
+        q[0] = a;
+        q[1] = b;
+        b = s[3];
+        a = s[2];
+        q[2] = a;
+        q[3] = b;
+        a = s[4];
+        b = s[5];
+        q[4] = a;
+        q[5] = b;
+        a = (0, s[6]);
+        b = s[7];
+        q[6] = a;
+        q[7] = b;
+        a = s[8];
+        q[8] = a;
+        a = s[9];
+        b = s[10];
+        q[9] = a;
+        q[10] = b;
+        a = s[11];
+        q[11] = a;
+      }
+        break;
+
+      case 20:
+      {
+        int *s = (int *) lbl_80499950;
+        int *q = (int *) (p + 0x58);
+        int a;
+        int b;
+        a = s[0];
+        b = s[1];
+        q[0] = a;
+        q[1] = b;
+        a = s[2];
+        b = s[3];
+        q[2] = a;
+        q[3] = b;
+        a = s[4];
+        b = s[5];
+        q[4] = a;
+        q[5] = b;
+        a = s[6];
+        b = s[7];
+        q[6] = a;
+        q[7] = b;
+        a = s[8];
+        q[8] = a;
+        a = s[9];
+        b = s[10];
+        q[9] = a;
+        q[10] = b;
+        a = s[11];
+        q[11] = a;
+      }
+        break;
+
+      case 27:
+        fn_80275B9C(p, lbl_80563CC0, lbl_80563CC4, lbl_80563CC8);
+        break;
+
+      case 28:
+        m = lbl_80563C20;
+        fn_80275B9C(p, lbl_80563CDC + (m * lbl_80563CE0), lbl_80563CD4 + (m * lbl_80563CD8), lbl_80563CCC + (m * lbl_80563CD0));
+        break;
+
+      case 29:
+        fn_802704D4(7, p);
+        break;
+
+      case 30:
+        fn_80275B9C(p, lbl_80563CA4, lbl_80563CE4, lbl_80563CC8);
+        break;
+
+      case 31:
+        fn_802704D4(7, p);
+        break;
+
+      case 32:
+        fn_80277A14(p, arg);
+        break;
+
+      case 33:
+
+      default:
+        Abend_Panic(lbl_80346848, mode, arg);
+        break;
+
     }
+
+  }
+  fn_80278360(p);
+  *((int *) (p + 4)) = *((int *) (p + 0x10));
+  *((float *) (p + 0x194)) = *((float *) (p + 0xbc));
+  if (((fn_80268BA4(*((int *) (p + 0x10))) != 0) && ((*((unsigned char *) (p + 0x138))) == 0)) && ((*((unsigned char *) (p + 0x139))) == 0))
+  {
+    f31 = sCurrentGameTime;
+    f29 = lbl_80563CE8 * lbl_8055C4B0;
+    f4 = lbl_80563C2C;
+    f4 = (f4 < (((*((float *) (p + 0x1f0))) - f31) / ((f31 - lbl_80563CEC) - f31))) ? (f4) : ((((*((float *) (p + 0x1f0))) - f31) / ((f31 - lbl_80563CEC) - f31)));
+    f4 = (f4 > lbl_80563C20) ? (f4) : (lbl_80563C20);
+    f30 = lbl_80563C20 + (f4 * lbl_80563C2C);
+    t = f29 * PSVECMag((*((char **) (p + 0x140))) + 0x26b4);
+    f4 = lbl_80563CEC;
+    f4 = (f4 < t) ? (f4) : (t);
+    f4 = f30 * f4;
+    f3 = (lbl_80563C28 > ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C)) ? (lbl_80563C28) : ((((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C) > lbl_80563C2C) ? (lbl_80563C2C) : ((((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C) > lbl_80563C20) ? ((((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C) * ((lbl_80563C30 * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C)) * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C))) + ((lbl_80563C34 * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C)) * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C))) : ((((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C) * ((lbl_80563C30 * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C)) * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C))) - ((lbl_80563C34 * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C)) * ((lbl_80563C6C - (f31 - (*((float *) (p + 0x158))))) / lbl_80563C6C)))));
+    if ((f4 > lbl_80563CF0) && (f4 > ((*((float *) (p + 0x154))) * f3)))
+    {
+      *((float *) (p + 0x158)) = f31;
+      *((float *) (p + 0x154)) = f4;
+    }
+  }
+  else
+  {
+    *((float *) (p + 0x154)) = *((float *) (p + 0x158)) = lbl_80563C20;
+  }
 }
 void fn_80269BB0(int idx, unsigned int sel, int *out, float *outf) {
 #pragma use_lmw_stmw off

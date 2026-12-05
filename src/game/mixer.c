@@ -23,7 +23,7 @@ extern char lbl_80489258[];
 
 /* Mixer volume-handle table (bss lbl_80489258): up to 8 named volume handles.
  * A sound subsystem opens one with fn_802090D4(name) to scale the master
- * volume, sets its value with fn_80209190 and gives it back with
+ * volume, sets its value with setSoundGroupVolume and gives it back with
  * fn_80209110; fn_80208A18 multiplies the handles that have a name (an empty
  * name means the slot is free) and fn_80208D80 dumps the ones still held at
  * shutdown ("mixer: "%s" never destroyed their volume handle").
@@ -444,7 +444,7 @@ void *fn_802090D4(int name) {
 
 #pragma push
 #pragma inline_depth(0)
-void fn_80209190(float *handleVolume, float volume) {
+void setSoundGroupVolume(float *handleVolume, float volume) {
 #define MAX_VOLUME lbl_80563230  /* 1.0f */
 #define MIN_VOLUME lbl_80563234  /* 0.0f */
     /* Clamp a mixer volume handle's level to [0,1], store it, and recompute

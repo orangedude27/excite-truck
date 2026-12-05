@@ -1163,7 +1163,7 @@ void fn_802112AC(void) {
 extern long fn_80265D64(void);
 extern void __AXDSPInitCallback_801769E0(void);
 extern void fn_80206444(void);
-extern void fn_80209190(long, float);
+extern void setSoundGroupVolume(long, float);
 extern long __AXFXGetLfoSinTable_801769CC(void);
 extern void *getContestSlotEntry(long);
 extern void *findTrackMusicEntry();
@@ -1201,7 +1201,7 @@ void fn_802113D8(void) {
         __AXDSPInitCallback_801769E0();
     }
     fn_80206444();
-    fn_80209190(sTrackMusicHandle, defaultVolume);
+    setSoundGroupVolume(sTrackMusicHandle, defaultVolume);
     trackMusicSelection = minusTwo;
     trackMusicPage = zero;
     trackMusicPrevSong = trackMusicCurrentSong;
@@ -1244,7 +1244,7 @@ extern void Sound_start(void);
 /* Restore track-music volume to full, resume sound, and run the DSP init hook. */
 /* Restore track-music volume to full, resume sound, then run the DSP init hook. */ void fn_802114C4(void) {
     float fullVolume = 1.0f;
-    fn_80209190(lbl_8055EEF0, fullVolume);
+    setSoundGroupVolume(lbl_8055EEF0, fullVolume);
     fn_80206454();
     Sound_start();
 }

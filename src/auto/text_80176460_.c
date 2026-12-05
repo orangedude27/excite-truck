@@ -143,11 +143,11 @@ typedef struct FadeState {
 #define SMOOTH_KEEP     lbl_80561B34 /* 0.95f: EMA retention factor of sSmoothedInitMs */
 #define RAMP_PER_FRAME  lbl_80561B40 /* 45.0f: ramp units a frame adds at time scale 1 */
 #define FADE_TO_VOLUME  lbl_80561B44 /* 255.0f: divides a fade level into a mixer volume */
-#define sFaderVolume    lbl_8055E3F0 /* mixer volume handle the fader drives (fn_802090D4/fn_80209190) */
+#define sFaderVolume    lbl_8055E3F0 /* mixer volume handle the fader drives (fn_802090D4/setSoundGroupVolume) */
 extern void *getGameFlowState(void);
 extern f32 fn_80176A2C(void);
 extern f32 lbl_80561B44;
-extern void fn_80209190(s32, f32);
+extern void setSoundGroupVolume(s32, f32);
 extern s32 fn_802ECC10(void);
 
 /* Physics module command: lbl_804303D4 is the request fn_80176780 files,
@@ -669,7 +669,7 @@ s32 stepFaderAndApplyVolume(void) {
     } else {
         fade = fader.alpha;
     }
-    fn_80209190(sFaderVolume, (f32)(FADE_FULL - fade) / FADE_TO_VOLUME);
+    setSoundGroupVolume(sFaderVolume, (f32)(FADE_FULL - fade) / FADE_TO_VOLUME);
     return fade;
 }
 #pragma pop
