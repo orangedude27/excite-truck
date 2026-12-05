@@ -279,7 +279,7 @@ typedef struct {
     char str2[32];
     s32 unk54[5];
 } Struct804BFF80;
-extern s32 lbl_804BFF80[26];
+extern s32 gDebugInputState[26];
 extern void fn_802B83CC(void);
 extern s32 fn_802B8510(s32);
 extern s32 PumpAndPopPointerEvent(void *);
@@ -631,10 +631,10 @@ extern float lbl_80564C78;        /* 0.5f: half-width factor for centered text *
 #pragma processor 750
 #pragma scheduling invalid_target
 /* Hit test for a debug-menu text entry: returns 1 when the cursor held in the input
- * state (integer x/y at lbl_804BFF80+4/+8) lies inside the entry's text box. The text
+ * state (integer x/y at gDebugInputState+4/+8) lies inside the entry's text box. The text
  * width/height come from the UI font metrics; the entry's alignment flags shift the
  * box horizontally (left, right or centered). */
-/* Hit test: 1 when the debug-menu cursor (lbl_804BFF80+4/+8) is inside the text entry's alignment-shifted box. */ s32 hitTestDebugTextEntry(const void *entryObj, s32 text) {
+/* Hit test: 1 when the debug-menu cursor (gDebugInputState+4/+8) is inside the text entry's alignment-shifted box. */ s32 hitTestDebugTextEntry(const void *entryObj, s32 text) {
     const struct Entry {
         f32 unk0;
         f32 x;
@@ -645,8 +645,8 @@ extern float lbl_80564C78;        /* 0.5f: half-width factor for centered text *
     } *e = (const struct Entry *)entryObj;
     f32 textHeight, textWidth, alignOffset, entryX, rightEdge;
     s32 alignFlags, inside, withinX, withinY;
-#define cursorX *(s32 *)((u8 *)&lbl_804BFF80 + 4)
-#define cursorY *(s32 *)((u8 *)&lbl_804BFF80 + 8)
+#define cursorX *(s32 *)((u8 *)&gDebugInputState + 4)
+#define cursorY *(s32 *)((u8 *)&gDebugInputState + 8)
 #define LEFT_ALIGN_OFFSET lbl_80564C74
 #define CENTER_ALIGN_FACTOR lbl_80564C78
 
@@ -684,7 +684,7 @@ extern int stricmp(const char *, const char *);
 extern void fn_80147230(void *, const char *, ...);
 #pragma scheduling invalid_target
 // Formats a UI/debug text entry, updates its highlight/state color and selection fields in
-// the shared UI state (lbl_804BFF80) based on the formatted text/name, then forwards the
+// the shared UI state (gDebugInputState) based on the formatted text/name, then forwards the
 // formatted string for rendering.
 /* Format a debug-menu text line, color it by the shared selection state, run the matched control's action, and forward the text for rendering. */ void formatDebugTextEntry(void *arg0, const char *fmt, ...) {
     char formattedText[256];
@@ -694,7 +694,7 @@ extern void fn_80147230(void *, const char *, ...);
     va_start(args, fmt);
     vsprintf(formattedText, fmt, args);
 
-    uiState = (Struct804BFF80 *)&lbl_804BFF80;
+    uiState = (Struct804BFF80 *)&gDebugInputState;
     *(s32 *)((char *)arg0 + 0x18) = 0xFFD8D8D8;
 
     if (uiState->str1[0] != 0) {
@@ -719,12 +719,12 @@ extern void fn_80147230(void *, const char *, ...);
         }
         *(s32 *)((char *)arg0 + 0x18) = -1;
         fn_802B62A4(arg0);
-        if (*(s32 *)&lbl_804BFF80 == 0) {
+        if (*(s32 *)&gDebugInputState == 0) {
             fn_802B6358(arg0);
             {
                 char *src = *(char **)arg0;
                 s32 n = 32;
-                char *dst = (char *)&lbl_804BFF80 + 0x14;
+                char *dst = (char *)&gDebugInputState + 0x14;
                 while ((*dst++ = *src++) != 0) {
                     if (--n <= 0) {
                         dst[-1] = 0;
@@ -732,11 +732,11 @@ extern void fn_80147230(void *, const char *, ...);
                     }
                 }
             }
-            *(s32 *)((char *)&lbl_804BFF80 + 0x54) = *(s32 *)&lbl_804BFF80;
-            *(s32 *)((char *)&lbl_804BFF80 + 0x58) = *(s32 *)((char *)&lbl_804BFF80 + 4);
-            *(s32 *)((char *)&lbl_804BFF80 + 0x5C) = *(s32 *)((char *)&lbl_804BFF80 + 8);
-            *(s32 *)((char *)&lbl_804BFF80 + 0x60) = *(s32 *)((char *)&lbl_804BFF80 + 0xC);
-            *(s32 *)((char *)&lbl_804BFF80 + 0x64) = *(s32 *)((char *)&lbl_804BFF80 + 0x10);
+            *(s32 *)((char *)&gDebugInputState + 0x54) = *(s32 *)&gDebugInputState;
+            *(s32 *)((char *)&gDebugInputState + 0x58) = *(s32 *)((char *)&gDebugInputState + 4);
+            *(s32 *)((char *)&gDebugInputState + 0x5C) = *(s32 *)((char *)&gDebugInputState + 8);
+            *(s32 *)((char *)&gDebugInputState + 0x60) = *(s32 *)((char *)&gDebugInputState + 0xC);
+            *(s32 *)((char *)&gDebugInputState + 0x64) = *(s32 *)((char *)&gDebugInputState + 0x10);
         }
     }
     fn_80147230(arg0, lbl_8055CE70, formattedText);
@@ -1414,7 +1414,7 @@ void fn_802B773C(void) {
         s32 count;
     };
     f32 sp8[3];
-    struct StateBuf *state = (struct StateBuf *)lbl_804BFF80;
+    struct StateBuf *state = (struct StateBuf *)gDebugInputState;
     u8 previous = lbl_8055FA58;
 
     lbl_8055FA58 = 0;
@@ -1970,7 +1970,7 @@ s32 fn_802B8310(s32 deltaIndex) {
 #pragma processor 750
 #pragma scheduling reset
 void fn_802B83CC(void) {
-    Struct804BFF80 *state = (Struct804BFF80 *)&lbl_804BFF80;
+    Struct804BFF80 *state = (Struct804BFF80 *)&gDebugInputState;
     Struct804BFF80 *callbackState = state;
     Fn802B83CCEntry *entry;
     Fn802B83CCEntry *actionEntry;
@@ -1991,7 +1991,7 @@ void fn_802B83CC(void) {
         }
 
         actionEntry = (Fn802B83CCEntry *)(volatile void *)&lbl_8034A95C[i];
-        callbackState = (Struct804BFF80 *)&lbl_804BFF80;
+        callbackState = (Struct804BFF80 *)&gDebugInputState;
         if (actionEntry->action(difference, callbackState->str1) != 0) {
             *(Struct804BFF80_Entry *)&callbackState->unk54 = *(Struct804BFF80_Entry *)&callbackState->unk0;
         }
@@ -2070,16 +2070,16 @@ s32 fn_802B8510(s32 arg0)
 /* Apply a 5-word UI configuration to the global UI state, recompute layout, apply changes, and refresh. */ 
 void fn_802B8624(void *config) {
     #pragma small_data off
-    lbl_804BFF80[0] = 8;
+    gDebugInputState[0] = 8;
     if (config != 0) {
-        lbl_804BFF80[0] = *(s32 *)config;
-        lbl_804BFF80[1] = ((s32 *)config)[1];
-        lbl_804BFF80[2] = ((s32 *)config)[2];
-        lbl_804BFF80[3] = ((s32 *)config)[3];
-        lbl_804BFF80[4] = ((s32 *)config)[4];
-        fn_802B84E4(lbl_804BFF80);
+        gDebugInputState[0] = *(s32 *)config;
+        gDebugInputState[1] = ((s32 *)config)[1];
+        gDebugInputState[2] = ((s32 *)config)[2];
+        gDebugInputState[3] = ((s32 *)config)[3];
+        gDebugInputState[4] = ((s32 *)config)[4];
+        fn_802B84E4(gDebugInputState);
         fn_802B83CC();
-        fn_802B8510(lbl_804BFF80[0]);
+        fn_802B8510(gDebugInputState[0]);
     }
 }
 #pragma pop
@@ -2119,17 +2119,17 @@ void fn_802B86F8(void) {
     /* Clear the shared UI state's secondary name filter (str2); clear its
      * primary filter (str1) too unless the flag bit at +0xC is set. */
     s8 zero = 0;
-    s8 value = (s8)((Struct804BFF80 *)&lbl_804BFF80)->str1[0];
-    ((Struct804BFF80 *)&lbl_804BFF80)->str2[0] = zero;
+    s8 value = (s8)((Struct804BFF80 *)&gDebugInputState)->str1[0];
+    ((Struct804BFF80 *)&gDebugInputState)->str2[0] = zero;
     if (value == 0)
         return;
-    if (((Struct804BFF80 *)&lbl_804BFF80)->unk0[3] & 1)
+    if (((Struct804BFF80 *)&gDebugInputState)->unk0[3] & 1)
         return;
-    ((Struct804BFF80 *)&lbl_804BFF80)->str1[0] = zero;
+    ((Struct804BFF80 *)&gDebugInputState)->str1[0] = zero;
 }
 s32 fn_802B8728(void) {
-    /* Registered update-check callback: true while the state byte at lbl_804BFF80+0x34 is zero. */
-    return (s8)*((u8 *)&lbl_804BFF80 + 0x34) == 0;
+    /* Registered update-check callback: true while the state byte at gDebugInputState+0x34 is zero. */
+    return (s8)*((u8 *)&gDebugInputState + 0x34) == 0;
 }
 
 #pragma push
@@ -2257,10 +2257,10 @@ extern "C" s32 handleDebugViewerInput(s32 inputId) {
         case 0x127:
             if (gDebugViewMode == 0)
                 fn_802B5C24(inputId == 0x125U ? -1 : 1);
-            *(s32 *)&lbl_804BFF80 = 8;
-            *(u8 *)((u8 *)&lbl_804BFF80 + 0x34) = 0;
+            *(s32 *)&gDebugInputState = 8;
+            *(u8 *)((u8 *)&gDebugInputState + 0x34) = 0;
             *(s32 *)&gDebugEntryIndex = -1;
-            *(u8 *)((u8 *)&lbl_804BFF80 + 0x14) = 0;
+            *(u8 *)((u8 *)&gDebugInputState + 0x14) = 0;
             break;
         case 0x5:
             ((Handler *)(void *)gDebugHandler)->method6();
