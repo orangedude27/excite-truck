@@ -286,16 +286,6 @@ void fn_802C57B0(void) { }
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma dont_inline fn_802C53C4
-/* Submits one model instance for drawing.  For every group of the instance
- * whose bit is set in the group mask lbl_8055D008 -- and, when the instance has
- * per-group positions, whose position fn_802C9638 still finds inside the view
- * volume (which may replace the status byte the caller measured) -- this links
- * a display entry for each element the model draws here into that element's
- * display node for this instance, and hands the node's id to fn_802CC550 with
- * the caller's distance.  Unless the caller is batching submits
- * (gModelBatchActive), the entry list is emptied first and sorted and submitted
- * afterwards.  Elements of type 4, 6, 9 and 11, and every type from 13 up, are
- * left to the other passes (MRModel_SubmitType2Groups and fn_802C74D8 pick those up). */
 /* Submit one model instance: link a display entry for every visible group element, then sort and submit unless batching. */ void MRModel_SubmitInstance(int instanceId, int transformId, int entryId, unsigned char status, float distance) {
     extern int lbl_8055D008;
     extern s8 gModelBatchActive;
@@ -355,7 +345,7 @@ void fn_802C57B0(void) { }
                     if (draw) {
                         void *displayNode = *(void **)(nodeSlotOffset + (int)modelElem + 0x14);
                         void *lookupData;
-                        fn_802C53C4(entry, displayNode, transformId, entryId, entryStatus);
+                        ((void (*)(void *, void *, int, int, int))fn_802C53C4)(entry, displayNode, transformId, entryId, entryStatus);
                         lookupData = ((void *(*)(void *))fn_802C57B0)((void *)entry->id);
                         fn_802CC550(*(int *)displayNode, lookupData, distance, *(float *)((char *)lookupData + 0x18));
                     }
