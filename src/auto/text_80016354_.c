@@ -555,56 +555,64 @@ extern char sDriverNumberKey, sDriverNameKey, sDriverRankKey;
 extern char sDefaultDriverNameFmt[];
 extern void boundedSprintf(char *, int, const char *, ...);
 #pragma cplusplus on
-/* Registers a car definition from an interface object into the car definition table (lbl_8055D540) at the current count (lbl_8055D54C). */
-extern "C" void registerDriverFromNode(void *carDefObj) {
-    struct CarDefInterface {
+/* Register one driver from a "driver" node of the DAV tree (dispatched by the
+   node walker): append a DriverInfo to the dynamic driver list at its current
+   count, then give it its number, its name ("defname-<index>" when the node
+   carries none) and its rank, leaving the vehicle index and colour at their
+   defaults. */
+extern "C" void registerDriverFromNode(void *configNode) {
+    /* The config node interface; only the two virtual getters are used here. */
+    struct ConfigNode {
         virtual void m0();
         virtual void m1();
         virtual void m2();
         virtual void m3();
-        virtual char *GetString(const char *key, int defaultValue);
+        virtual char *getString(const char *key, int defaultValue);
         virtual void m5();
-        virtual int GetInt(const char *key, int defaultValue);
+        virtual int getInt(const char *key, int defaultValue);
     };
-    struct CarDefEntry {
-        int id;
-        int value;
-        char name[0x40];
-        int rank;
-        int unk4C;
-        int unk50;
-        int unk54;
-        void *obj;
+    /* One driver as the driver lists keep it. */
+    struct DriverInfo {
+        int index;        /* +0x00 its place in the driver list */
+        int number;       /* +0x04 number the game hands out, must be unique */
+        char name[0x40];  /* +0x08 */
+        int rank;         /* +0x48 */
+        int vehicleIndex; /* +0x4C index into the vehicle list, -1 = unset */
+        int color;        /* +0x50 RGBA colour, default 0xFF008040 */
+        int unk54;        /* +0x54 */
+        void *configNode; /* +0x58 node this driver was read from */
     };
-    CarDefEntry *entry;
-    int value;
+    #define sDriverList  lbl_8055D540 /* DriverInfo[50] */
+    #define sDriverCount lbl_8055D54C /* entries in sDriverList */
+    DriverInfo *driver;
+    int number;
     char *name;
-    int n;
-    char *dst;
+    int remaining;
+    char *dest;
 
-    entry = (CarDefEntry *)(lbl_8055D540 + (int)lbl_8055D54C * 0x5C);
-    entry->obj = carDefObj;
-    entry->id = (int)lbl_8055D54C;
-    value = ((CarDefInterface *)carDefObj)->GetInt(&sDriverNumberKey, (int)lbl_8055D54C);
-    name = ((CarDefInterface *)carDefObj)->GetString(&sDriverNameKey, 0);
+    driver = (DriverInfo *)(sDriverList + (int)sDriverCount * 0x5C);
+    driver->configNode = configNode;
+    driver->index = (int)sDriverCount;
+    number = ((ConfigNode *)configNode)->getInt(&sDriverNumberKey, (int)sDriverCount);
+    name = ((ConfigNode *)configNode)->getString(&sDriverNameKey, 0);
     if (name != 0) {
-        n = 0x40;
-        dst = entry->name;
-        while (*dst++ = *name++) {
-            if (--n <= 0) {
-                dst[-1] = 0;
+        remaining = 0x40;
+        dest = driver->name;
+        while (*dest++ = *name++) {
+            if (--remaining <= 0) {
+                dest[-1] = 0;
                 break;
             }
         }
     } else {
-        ((void (*)(char *, int, const char *, ...))boundedSprintf)(entry->name, 0x40, sDefaultDriverNameFmt, entry->id);
+        ((void (*)(char *, int, const char *, ...))boundedSprintf)(driver->name, 0x40, sDefaultDriverNameFmt, driver->index);
     }
-    entry->value = value;
-    entry->unk54 = -1;
-    entry->rank = ((CarDefInterface *)carDefObj)->GetInt(&sDriverRankKey, value);
-    entry->unk4C = -1;
-    entry->unk50 = 0xFF008040;
-    lbl_8055D54C = (void *)((int)lbl_8055D54C + 1);
+    driver->number = number;
+    driver->unk54 = -1;
+    driver->rank = ((ConfigNode *)configNode)->getInt(&sDriverRankKey, number);
+    driver->vehicleIndex = -1;
+    driver->color = 0xFF008040;
+    sDriverCount = (void *)((int)sDriverCount + 1);
 }
 
 #pragma push
