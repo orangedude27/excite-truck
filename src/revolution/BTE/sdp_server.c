@@ -250,6 +250,10 @@ static void process_service_search(tCONN_CB *p_ccb, UINT16 trans_num,
 	L2CA_DataWrite(p_ccb->connection_id, p_buf);
 }
 
+/* Handle a ServiceAttributeRequest: collect the requested attribute ranges
+ * from the given service record into the scratch list, wrap them in a
+ * ServiceAttribute response and send it back (with a continuation parameter
+ * if the list had to be truncated). */
 static void process_service_attr_req(tCONN_CB *p_ccb, UINT16 trans_num,
                                      UINT16 param_len, UINT8 *p_req,
                                      UINT8 *p_req_end)
@@ -334,7 +338,8 @@ static void process_service_attr_req(tCONN_CB *p_ccb, UINT16 trans_num,
 			if (!p_attr)
 				continue;
 
-			rem_len = 1000 - (UINT16)(p_rsp - p_ccb->rsp_list);
+			rem_len = SDP_BUILD_MAX_LIST_BYTE_COUNT
+			          - (UINT16)(p_rsp - p_ccb->rsp_list);
 
 			if (p_attr->len > rem_len - 6)
 				break;
