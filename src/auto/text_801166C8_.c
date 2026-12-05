@@ -48,7 +48,7 @@ typedef struct {
 #include "revolution/OS/OSCache.h"
 void fn_8011C120();
 extern s32 clearVoicePcmRange(void *, s32, s32);
-void fn_8011C274(s32, void *);
+void binkTickLock(s32, void *);
 void fn_8011C2EC(s32, void *);
 void feedStreamVoices();
 #define M2C_FIELD(base, type, offset) (*(type)((u8 *)(base) + (offset)))
@@ -1279,7 +1279,7 @@ extern unsigned long fn_80116BD4(signed long, signed long, signed long);
 extern void fn_80117330(void*);
 extern void fn_8011B94C(void*, signed long*, signed long*, signed long, signed long*, signed long, unsigned long*, unsigned long, float, signed long);
 extern unsigned long decodeCompressedFrameBands(void*, signed long, signed long, signed long*, signed long, signed long, signed long, signed long);
-extern void fn_8011C274(signed long, void*);
+extern void binkTickLock(signed long, void*);
 extern void fn_8011C2EC(signed long, void*);
 extern signed long OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(signed long);
@@ -1363,7 +1363,7 @@ signed long fn_801186B8(void* arg0) {
                 if (found != -1 && first != 0) {
                     void* dst = p + 4;
                     
-                    if (needClose == 0) { needClose = 1; fn_8011C274(lbl_8055DED4, m + 0x340); }
+                    if (needClose == 0) { needClose = 1; binkTickLock(lbl_8055DED4, m + 0x340); }
                     amount = *(signed long*)p;
                     while (amount != 0) {
                         signed long spC;
@@ -1512,7 +1512,7 @@ extern s32 BinkMgr_SetStreamsPlaying(void*, s32);
         if (needsResync != 0) {
             value = *(s32*)((u8*)bink + 0x2EC);
             *(s32*)((u8*)bink + 0x2EC) = value + 1;    /* resyncs done so far */
-            fn_8011C274(lbl_8055DED4, (u8*)bink + 0x340);   /* lock the Bink tick */
+            binkTickLock(lbl_8055DED4, (u8*)bink + 0x340);   /* lock the Bink tick */
             BinkMgr_SetStreamsPlaying(bink, 0);                          /* pause its streams */
             for (;;) {
                 frameOrTarget = *(u32*)((u8*)bink + 0x138);
@@ -1730,7 +1730,7 @@ s32 binkChangePause(void *bink, s32 paused) {
     }
 
     s->paused = paused;
-    fn_8011C274(lbl_8055DED4, s->tickNode);
+    binkTickLock(lbl_8055DED4, s->tickNode);
 
     frameIndex = 0;
     frameOff = 0;
@@ -1802,7 +1802,7 @@ s32 BinkMgr_SetStreamsPlaying(void *mgr, s32 start) {
         if (PLAYER_SETPLAY(playerOffset) != 0) {
             if (lockHeld == 0) {
                 lockHeld = 1;
-                fn_8011C274(lbl_8055DED4,
+                binkTickLock(lbl_8055DED4,
                     (void *)((s32)mgr + 0x340));
             }
             playing = (*(s32 (**)(void *, s32))(
@@ -3898,7 +3898,7 @@ void fn_8011C120(void *alarm) {
 
 /* Spins until the lock at lockObj (+0xC state, +0x10 count, +0x14/+0x18 guards)
    can be acquired via fn_8011C1E0, yielding the thread between attempts. */
-void fn_8011C274(s32 lockTick, void *lockObj) {
+void binkTickLock(s32 lockTick, void *lockObj) {
     if (lockTick != 0 && lockObj != 0 &&
         *(s32 *)((u8 *)lockObj + 0x18) != 0 &&
         *(s32 *)((u8 *)lockObj + 0x14) != 0) {
