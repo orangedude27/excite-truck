@@ -2,7 +2,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_8023875C(int, int, const char *, int, int);
+extern void drawTextCentered(int, int, const char *, int, int);
 extern int fontGlyphHeight(int); /* fontHeight: a font's height byte (u8 at font+4) */
 extern int fn_802344B0(void);
 extern int fn_802346C8(void);
@@ -35,7 +35,7 @@ extern int queueTextDraw(int, int, int, int, float, float, float);
 #pragma scheduling invalid_target
 /* Draw text centered at (x, y): queue via queueTextDraw for short strings when
    the text queue is ready, otherwise draw directly via drawTextLine. */
-void fn_8023875C(int x, int y, const char *text, int arg3, int arg4)
+void drawTextCentered(int x, int y, const char *text, int arg3, int arg4)
 {
   int halfWidth;
   int halfHeight;
@@ -149,8 +149,8 @@ int fn_80238A20(void) {
 
 typedef int (*DrawCenteredTextFn)(int, int, int, int, int);
 void fn_80238A74(int x, int y, int text, int color) {
-    /* Draw text centered at (x, y) shifted up 3 pixels; fn_8023875C does the rendering. */
-    ((DrawCenteredTextFn)fn_8023875C)(x, y - 3, text, color, 9);
+    /* Draw text centered at (x, y) shifted up 3 pixels; drawTextCentered does the rendering. */
+    ((DrawCenteredTextFn)drawTextCentered)(x, y - 3, text, color, 9);
 }
 
 void fn_80238A80(int arg0, int arg1, int arg2, const char *fmt, ...) {
