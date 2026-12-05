@@ -51,7 +51,7 @@ extern void fn_8023E0DC(void *, int, int);
 extern void *lbl_8055F19C;
 extern void *lbl_8055F190;
 extern void applyControlDefaults(void *, int, int);
-extern void fn_8023E1FC(void *);
+extern void refreshControlBindings(void *);
   extern void *lbl_8055F18C;
   extern s32 fn_8023DD4C(void);
   extern char lbl_802FA190[];
@@ -444,7 +444,7 @@ loop_1:
    context (lbl_8055F190). */
 int fn_8023DD4C() {
     applyControlDefaults(lbl_8055F19C, 1, 1);
-    fn_8023E1FC(lbl_8055F190);
+    refreshControlBindings(lbl_8055F190);
 }
 
 extern void *lbl_8055F198;
@@ -473,24 +473,24 @@ extern "C" int fn_8023DD80(void) {
         virtual void slot24(); virtual void slot25(); virtual void *query();
     };
     volatile int local[0x33];
-    register char *config;
     register char **table;
-    register int zero;
+    unsigned zero;
+    register char *config;
     register int value2, value1, value0;
     register int c_d, c_m2, c_1b, c_m1, c_B860, c_6, c_BC90;
-    int state;
+    register int state;
     int query;
-    int index;
-    int arg0;
-    int arg2;
+    s32 index;
+    register int arg0;
+    register int arg2;
     int arg3;
-    int option4;
-    int value3;
-    int value4;
-    int result;
+    register int option4;
+    
+    register unsigned long value4;
+    s32 result;
     volatile int *options;
     volatile int *defaults;
-    Interface *object;
+    register Interface *object;
 
     if (lbl_8055F194 >= 0x11) {
         fn_8023DD4C();
@@ -505,30 +505,30 @@ extern "C" int fn_8023DD80(void) {
     query = (int)object->query();
     index = lbl_8055F194;
     table = (char **)lbl_802FA190;
-    fn_801A7974((char *)local + 0x10, (int)table[index * 2], query);
-    fn_8023E440((char *)local + 0x38, (char *)local + 0x10);
+    fn_801A7974((char *)local + 0x10, (int)((char **)lbl_802FA190)[index * 2], query);
     config = (char *)local + 0x38;
+    fn_8023E440((char *)local + 0x38, (char *)local + 0x10);
 
     *(volatile int *)((char *)local + 0x68) =
         (int)UITable_ReadCellText(lbl_8055F190, lbl_8055F194, 0, 0);
 
     options = (volatile int *)lbl_802FA26C;
-    arg0 = *options++;
+    arg0 = *options += 1;
     defaults = (volatile int *)lbl_804987B8;
     value0 = defaults[0];
-    value1 = defaults[1];
+    query = defaults[3];
     value2 = defaults[2];
-    value3 = defaults[3];
-    value4 = defaults[4];
-    arg2 = options[1];
     arg3 = options[2];
     option4 = options[3];
+    value4 = defaults[4];
+    arg2 = options[1];
+    value1 = defaults[1];
 
     c_BC90 = (int)&lbl_8055BC90;
     c_6 = 6;
     c_B860 = (int)&lbl_8055B860;
-    c_m1 = -1;
     c_1b = 0x1B;
+    c_m1 = -1;
     c_m2 = -2;
     c_d = 0xD;
 
@@ -538,41 +538,41 @@ extern "C" int fn_8023DD80(void) {
     *(volatile int *)((char *)local + 0x70) = zero;
     *(volatile int *)((char *)local + 0x74) = c_BC90;
     *(volatile int *)((char *)local + 0x78) = c_6;
+    *(volatile int *)((char *)local + 0x84) = zero;
     *(volatile int *)((char *)local + 0x7C) = zero;
     *(volatile int *)((char *)local + 0x80) = (int)config;
-    *(volatile int *)((char *)local + 0x84) = zero;
-    *(volatile int *)((char *)local + 0x88) = c_B860;
     *(volatile int *)((char *)local + 0x8C) = c_6;
+    *(volatile int *)((char *)local + 0x88) = (unsigned)c_B860;
     *(volatile int *)((char *)local + 0x90) = zero;
     *(volatile int *)((char *)local + 0x94) = c_m1;
+    *(volatile int *)((char *)local + 0xA0) = c_6;
     *(volatile int *)((char *)local + 0x98) = c_1b;
     *(volatile int *)((char *)local + 0x9C) = c_B860;
-    *(volatile int *)((char *)local + 0xA0) = c_6;
-    *(volatile int *)((char *)local + 0xA4) = zero;
     *(volatile int *)((char *)local + 0xA8) = c_m2;
+    *(volatile int *)((char *)local + 0xA4) = zero;
+    *(volatile int *)((char *)local + 0xB4) = value1;
     *(volatile int *)((char *)local + 0xAC) = c_d;
     *(volatile int *)((char *)local + 0xB0) = value0;
-    *(volatile int *)((char *)local + 0xB4) = value1;
-    *(volatile int *)((char *)local + 0xB8) = value2;
-    *(volatile int *)((char *)local + 0xBC) = value3;
     *(volatile int *)((char *)local + 0xC0) = value4;
+    *(volatile int *)((char *)local + 0xB8) = value2;
+    *(volatile int *)((char *)local + 0xBC) = query;
 
-    *(volatile int *)((char *)local + 0x20) = arg0;
     *(volatile int *)((char *)local + 0x24) = (int)((char *)local + 0x60);
-    *(volatile int *)((char *)local + 0x28) = arg2;
-    *(volatile int *)((char *)local + 0x2C) = arg3;
+    *(volatile int *)((char *)local + 0x20) = arg0;
     *(volatile int *)((char *)local + 0x30) = option4;
+    *(volatile int *)((char *)local + 0x2C) = arg3;
+    *(volatile int *)((char *)local + 0x28) = (options[1]);
 
     result = runDescriptorUiFlow((int *)((char *)local + 0x20), -0x3E7, -0x3E7, 1,
         option4, arg3, arg2, arg0);
     if (result != -1) {
-        *(volatile char *)((char *)local + 0x0C) = zero;
+        *(volatile char *)((char *)local + 0x0C) = (unsigned)zero;
         *(volatile int *)((char *)local + 0x04) = (int)lbl_8055F19C;
-        fn_8023E504(config, (int *)local);
+        fn_8023E504(((char *)local + 0x38), (int *)local);
         object = (Interface *)lbl_8055F198;
-        fn_801A7A08((char *)local, (int)table[lbl_8055F194 * 2],
+        fn_801A7A08((char *)local, (int)((char **)lbl_802FA190)[lbl_8055F194 * 2],
             (int)object->query());
-        fn_8023E1FC(lbl_8055F190);
+        refreshControlBindings(lbl_8055F190);
         fn_801808DC();
     }
     return 0;
@@ -601,7 +601,7 @@ s32 fn_8023DFB0(void) {
    the first row back to the last one) and highlight that row. */
 int fn_8023DFD4(void) {
     /* The control list (a UITable, one row per configurable control) and the row the
-       cursor is on; fn_8023D4B8 builds both, fn_8023E1FC fills the rows. */
+       cursor is on; fn_8023D4B8 builds both, refreshControlBindings fills the rows. */
 #define gControlTable lbl_8055F190
 #define gCursorRow lbl_8055F194
 #define UITable_ClearRow fn_8023E16C  /* writes tag 0 into every cell of a row */
@@ -662,14 +662,14 @@ extern int lbl_80563748;
 extern void *uiCreateTable(void *, int, int, int *);
 extern int fn_80137C98(int);
 extern int getOrCreateDriverInterface(void);
-extern void fn_8023E1FC(void *);
+extern void refreshControlBindings(void *);
 /* Initialize a request/context object: run the base initializer, store the parameter, cache the related object, and finish setup. */
 void *fn_8023E078(void *object, int param) {
     uiCreateTable(object, 0x12, 2, &lbl_80563748);
     *(int *)((char *)object + 0x30) = param;
     fn_80137C98(param);
     *(int *)((char *)object + 0x34) = getOrCreateDriverInterface();
-    fn_8023E1FC(object);
+    refreshControlBindings(object);
     return object;
 }
 
@@ -706,7 +706,7 @@ extern char lbl_80341BE0[];
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_8023E1FC(void *table) {
+extern "C" void refreshControlBindings(void *table) {
     /* Rebuild the control-bindings list (17 controls + "Restore Defaults"): for
        each row set column 0 to the control's display name and column 1 to its
        current binding string (or the default/empty string when unbound). */
