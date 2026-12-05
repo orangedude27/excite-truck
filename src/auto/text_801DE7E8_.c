@@ -170,7 +170,7 @@ extern "C" void fn_801DE890(int arg0) {
    the time it was raised are kept for fn_801DEFE0/handlePopupEvent, and - when playSound
    is set - the level-up sound is given the effects_volume setting and started once
    without looping. */
-void fn_801DE9F0(int popupId, int playSound) {
+void showPopup(int popupId, int playSound) {
     float volume;
     register float newVolume;
     register struct SoundObject *sound;
@@ -488,9 +488,9 @@ int fn_801DF060(void) {
 }
 
 int fn_801DF074(int popupId, int arg1) {
-    /* Attempts to show popup 7 or 8 when allowed; delegates to fn_801DE9F0 and returns 1 on success. */
+    /* Attempts to show popup 7 or 8 when allowed; delegates to showPopup and returns 1 on success. */
     if ((unsigned int)(popupId - 7) <= 1U && GetRacerCount() == 1 && gPopupId == 0 && (((unsigned char *)gPopupTable)[popupId * 0x1C] != 0 || !(gPopupsSeen & (1 << popupId)))) {
-        fn_801DE9F0(popupId, arg1);
+        showPopup(popupId, arg1);
         return 1;
     }
     return 0;
@@ -578,7 +578,7 @@ int handlePopupEvent(int eventId) {
             }
 handle:
             if (gPopupId == 8 && gPopupQueueIndex < *(int *)((char *)&gPopupQueue + 4))
-                fn_801DE9F0(8, 0);
+                showPopup(8, 0);
             else
                 fn_801DEB10();
             object = (int *)gPopupSounds[gPopupSoundIndex];
