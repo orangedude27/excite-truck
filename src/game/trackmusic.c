@@ -585,7 +585,7 @@ void fn_8020FFE4(long delta) {
 
 extern long lbl_8055B67C;
 extern signed char lbl_8055EEEC, lbl_8055EEED;
-/* Apply the pending track-music request: clear it, set up the requested song slot (-2/-1 are special IDs, otherwise index the song-path list), optionally reset the context's music buffer, and record the chosen song index. */ long fn_802100AC(void) {
+/* Apply the pending track-music request: clear it, set up the requested song slot (-2/-1 are special IDs, otherwise index the song-path list), optionally reset the context's music buffer, and record the chosen song index. */ long applyTrackMusicRequest(void) {
     long request;
     long songIndex;
     void *audioContainer;
@@ -1048,11 +1048,11 @@ extern "C" void fn_8021095C(void) {
 }
 #pragma cplusplus reset
 
-extern long fn_802100AC(void);
+extern long applyTrackMusicRequest(void);
 extern long fn_80012158(void);
 #pragma scheduling invalid_target
 long fn_802111E4(long keyCode) {
-    /* Handle one track-music dash command: 0x126/0x128 move the song selection up/down a row (fn_8020FFE4), 0x125/0x127 step the page or toggle OFF/RANDOM (fn_8020FEF0), 0x53 confirm/apply (call the hook at lbl_8055EED8 then fn_802100AC); 0x113/0x1B are ignored. Handled keys refresh the active entry (fn_80012158) and return 1; all others return 0. */
+    /* Handle one track-music dash command: 0x126/0x128 move the song selection up/down a row (fn_8020FFE4), 0x125/0x127 step the page or toggle OFF/RANDOM (fn_8020FEF0), 0x53 confirm/apply (call the hook at lbl_8055EED8 then applyTrackMusicRequest); 0x113/0x1B are ignored. Handled keys refresh the active entry (fn_80012158) and return 1; all others return 0. */
     switch (keyCode) {
     case 0x126:
         fn_8020FFE4(-1);
@@ -1068,7 +1068,7 @@ long fn_802111E4(long keyCode) {
         break;
     case 0x53:
         ((long (* volatile)(long))lbl_8055EED8)((keyCode - 0x58) == 0);
-        fn_802100AC();
+        applyTrackMusicRequest();
         break;
     case 0x113:
     case 0x1B:
