@@ -608,6 +608,9 @@ void Material::SetTextureNum(u8 num) {
     }
 }
 
+/* Set how many texture coordinate generators this material uses, default
+   initialising the ones that are added after the current count.  num == 0 is
+   ignored (the generators are only ever appended). */
 void Material::SetTexCoordGenNum(u8 num) {
     NW4HBMAssert_Line(num <= mGXMemCap.texCoordGen, 924);
 
