@@ -20,7 +20,7 @@ extern int gPopupsSeen;
 extern int gPopupQueueIndex;
 extern int lbl_8055E9EC;
 extern int lbl_8055E9E4;
-extern int lbl_804874A8[];
+extern int gPopupSounds[];
 extern char gPopupQueue[];
 extern char lbl_803394FC[];
 extern void *lbl_8055E9F0;
@@ -318,7 +318,7 @@ extern "C" void fn_801DEC18(void) {
             *(float *)((char *)obj + 8) = v;
         }
     }
-    name = (char *)lbl_804874A8;
+    name = (char *)gPopupSounds;
     for (j = 0; j < 4; j++) {
         obj = fn_80207848(base + 0x104, 0);
         *(void **)name = obj;
@@ -392,7 +392,7 @@ extern "C" void shutdownPopups(void) {
 
     {
         register unsigned int objIndex = 0;
-        zeroValue = (int)lbl_804874A8;
+        zeroValue = (int)gPopupSounds;
         clearValue = 0;
         do {
             popupObject = *(PopupObject **)zeroValue;
@@ -552,7 +552,7 @@ int fn_801DF238(int eventId) {
     extern int isPhysicsReady(void);
     extern void fn_800121A4(void);
     extern void LoadFloatOption(int, int *, float *);
-    extern int lbl_804874A8[];
+    extern int gPopupSounds[];
     extern int lbl_8055E9F4;
     extern float lbl_80562BF4;
     /* Handles popup/input events 0x0D and 0x58 while the UI is active: advances or resets
@@ -581,17 +581,17 @@ handle:
                 fn_801DE9F0(8, 0);
             else
                 fn_801DEB10();
-            object = (int *)lbl_804874A8[lbl_8055E9F4];
+            object = (int *)gPopupSounds[lbl_8055E9F4];
             if (object != 0 && *(unsigned char *)((char *)object + 0x19) == 0) {
                 value = lbl_80562BF4;
                 LoadFloatOption(4, (int *)lbl_803394FC, &value);
                 sampled = value;
-                object = (int *)lbl_804874A8[lbl_8055E9F4];
+                object = (int *)gPopupSounds[lbl_8055E9F4];
                 if (sampled != *(float *)((char *)object + 8)) {
                     *((unsigned char *)object + 0x4D) = 1;
                     *(float *)((char *)object + 8) = sampled;
                 }
-                object = (int *)lbl_804874A8[lbl_8055E9F4];
+                object = (int *)gPopupSounds[lbl_8055E9F4];
                 *((unsigned char *)object + 0x49) = 1;
                 *((unsigned char *)object + 0x4B) = 0;
                 *((unsigned char *)object + 0x4A) = 0;
