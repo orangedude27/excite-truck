@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #define M2F(e, t, o) (*(t)((char *)(e) + (o)))
-extern char lbl_8033BBD8[];
+extern char sDifficultyAllocTag[];
 extern void *fn_801E87A8(void);
 extern void *operatorNew(int, void *);
 extern const char lbl_8033BBE4[];
@@ -81,7 +81,7 @@ extern "C" void buildDifficultyInfo(void)
 {
     #define DIFFICULTY_READY  sDifficultyReady   /* info block is valid */
     #define DIFFICULTY_INFO   sDifficultyInfo   /* published info block */
-    #define DIFFICULTY_TAG    lbl_8033BBD8   /* "difficulty" allocation tag */
+    #define DIFFICULTY_TAG    sDifficultyAllocTag   /* "difficulty" allocation tag */
     #define DIFFICULTY_VAL    lbl_8033BBE4   /* "difficulty.val" property group */
     #define INFO_SIZE         0x14
 
