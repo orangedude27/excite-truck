@@ -119,7 +119,7 @@ int solveMotionCrossingTime(MotionPair *motion, float *out_time, float *out_dist
 }
 #pragma push
 #pragma scheduling on
-float fn_80138DF4(const void *arg0) {
+float classifyMotionCrossing(const void *arg0) {
     const MotionPair *m = (const MotionPair *)arg0;
     float spC;
     float sp8;
@@ -222,14 +222,14 @@ void fn_80138F38(const void *arg0)
           sp10.s.d = value;
           sp10.s.f = 0.0f;
           sp10.s.e = 0.0f;
-          fn_80138DF4(&sp10);
+          classifyMotionCrossing(&sp10);
           lbl_8055E100 += 6;
           return;
         }
       }
     }
   }
-  fn_80138DF4((void *) arg0);
+  classifyMotionCrossing((void *) arg0);
 }
 void fn_80139030(MotionPair *motion) {
     /* Seeds the motion status code to -6 so fn_80138F38's success path (+6) yields 0; failures set a negative code. */
