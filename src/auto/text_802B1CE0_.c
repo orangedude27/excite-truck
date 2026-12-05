@@ -230,6 +230,10 @@ void fn_802B1FC0(void *node) {
  * the parent's array/count/capacity fields, then empties the registry count. */
 void destroyMaterialRegistry(void) {
     #pragma scheduling invalid_target
+    /* Tears down the global material registry lbl_804BE1FC: destroys the material
+       pool, then for every material set, every material in it and every item the
+       material owns, releases the item's resource and frees the objects, clears
+       each parent's array/count/capacity fields, and finally empties the registry. */
     void *materialSet;
     int matIndex;
     void *material;
@@ -239,13 +243,13 @@ void destroyMaterialRegistry(void) {
     int matOffset;
     int itemOffset;
     int setIndex;
-    void *materialSets;
+    void *registry;
 
     destroyMaterialPool(&lbl_8055F9BC);
-    materialSets = &lbl_804BE1FC;
+    registry = &lbl_804BE1FC;
     setIndex = 0;
     setOffset = 0;
-    for (; setIndex < *(int *)((char *)materialSets + 4); setOffset += 4, setIndex++) {
+    for (; setIndex < *(int *)((char *)registry + 4); setOffset += 4, setIndex++) {
         materialSet = *(void **)(*(char **)&lbl_804BE1FC + setOffset);
         if (materialSet != 0) {
             for (matIndex = 0, matOffset = 0; matIndex < *(int *)((char *)materialSet + 4); matOffset += 4, matIndex++) {
@@ -280,7 +284,7 @@ void destroyMaterialRegistry(void) {
             fn_80128668(materialSet);
         }
     }
-    *(int *)((char *)materialSets + 4) = 0;
+    *(int *)((char *)registry + 4) = 0;
 }
 #pragma pop
 
