@@ -29,6 +29,9 @@ template <typename T> Operation TagProcessorBase<T>::Process(u16 code, PrintCont
 }
 
 template <typename T> Operation TagProcessorBase<T>::CalcRect(Rect* pRect, u16 code, PrintContext<T>* context) {
+    /* Measure the bounding rect of a '\n' (previous line) or '\t' (tab width)
+       tag and return the operation the caller should perform; other codes get
+       OPERATION_DEFAULT. */
     NW4HBMAssertPointerValid_Line(pRect, 132);
     NW4HBMAssert_Line(code < ' ', 133);
     NW4HBMAssertPointerValid_Line(context, 134);
