@@ -162,6 +162,7 @@ void CharWriter::SetFontSize(f32 width, f32 height) {
 f32 CharWriter::GetFontWidth() const {
     NW4HBMAssertPointerValid_Line(this, 601);
     NW4HBMAssertPointerValid_Line(mFont, 602);
+    // Width of the current font glyph, scaled by the writer's horizontal scale.
     return mFont->GetWidth() * mScale.x;
 }
 
