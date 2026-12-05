@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 // Options files: readOptionsFile parses a text file ("default.opt", written back
-// out as "options.dat") into the table lbl_8055E07C, which fn_80133024
+// out as "options.dat") into the table optionsTable, which fn_80133024
 // allocates here.  findOrAddOption looks an option up by section + key and adds it
 // when it is missing; LoadIntOptionValue/fn_80133348/fn_8013323C/fn_80133460/
 // setStringOption read and write the typed values it keeps.
@@ -73,7 +73,7 @@ typedef struct OptionEntry {
     /* 0x24 */ char name[0x14];         // key, as written
 } OptionEntry;                          // 0x38 bytes
 
-// The block lbl_8055E07C points at: a count and then the options themselves.
+// The block optionsTable points at: a count and then the options themselves.
 typedef struct OptionTable {
     /* 0x00 */ int unused_00; // nothing here reads it
     /* 0x04 */ int count;     // options in use
@@ -104,7 +104,7 @@ extern unsigned long strlen(const char *);
 extern const char lbl_8032B8F8[];
 extern const char lbl_8032BA90[];
 
-extern int lbl_8055E07C;
+extern int optionsTable;
 extern int lbl_80559B58;
 extern int readOptionsFile(int, int, int);
 extern int optionSectionName(int);
@@ -117,8 +117,8 @@ extern int findOrAddOption(void **, int, int);
 extern int fn_8013323C(int, int, float);
 extern const char lbl_8032B920[];
 int fn_80133010(void) {
-    /* Return nonzero once the options table (lbl_8055E07C) has been allocated. */
-    int tablePtr = lbl_8055E07C;
+    /* Return nonzero once the options table (optionsTable) has been allocated. */
+    int tablePtr = optionsTable;
     unsigned int nonzeroBits = (unsigned int)(-tablePtr) | (unsigned int)tablePtr;
     return nonzeroBits >> 31;
 }
@@ -138,7 +138,7 @@ void fn_80133024(void) {
     void *newTable;
     lbl_8055E078 = 1;
     newTable = operatorNew(0x6D68, lbl_8032B880);
-    lbl_8055E07C = (int)newTable;
+    optionsTable = (int)newTable;
     *(int *)((char *)newTable + 4) = 0;
     lbl_8055E080 = 0;
     lbl_8042F718[1] = 0;
@@ -151,7 +151,7 @@ void fn_80133024(void) {
     lbl_8042F718[15] = 0;
     if (readOptionsFile(lbl_80559B58, 0, 0x12) == 0)
         Abend_Panic(lbl_8032B88C, lbl_80559B58);
-    fn_802E6BD8(0x4F505473, 6, lbl_8055E07C, 0x6D68, (void (*)(void))optionsRecordCallback);
+    fn_802E6BD8(0x4F505473, 6, optionsTable, 0x6D68, (void (*)(void))optionsRecordCallback);
     fn_8000DBC8(fn_801341B4);
 }
 #pragma scheduling on
@@ -168,7 +168,7 @@ void fn_80133144(void) {
     /* Shut down the options table: warn about any of the 8 reload-callback
      * slots in lbl_8042F718 ({name, callback}) that were never removed
      * ("opt: callback %s (%x) was never removed", lbl_8032B8D0), then free and
-     * clear the OptionTable at lbl_8055E07C. */
+     * clear the OptionTable at optionsTable. */
     int *callbackSlot = &lbl_8042F718[0];
     int slotIndex;
     for (slotIndex = 0; slotIndex < 8; slotIndex++) {
@@ -176,8 +176,8 @@ void fn_80133144(void) {
             Abend_Panic(lbl_8032B8D0, callbackSlot[0], callbackSlot[1]);
         callbackSlot += 2;
     }
-    fn_80128668(lbl_8055E07C);
-    lbl_8055E07C = 0;
+    fn_80128668(optionsTable);
+    optionsTable = 0;
 }
 
 /* Get a float option value by section/key; on miss, write the provided default via fn_8013323C. */
@@ -371,7 +371,7 @@ int fn_80133780(void *, void *);
 #pragma scheduling invalid_target
 void fn_801337C8(void) {
     /* Sort the options table's entries in place by section, then by key. */
-    OptionTable *table = (OptionTable *)lbl_8055E07C;
+    OptionTable *table = (OptionTable *)optionsTable;
     qsort(table->entries, table->count, sizeof(OptionEntry), fn_80133780);
 }
 #pragma scheduling on
@@ -613,7 +613,7 @@ int readOptionsFile(int path, int ignoreVersion, int wantSection) {
             } else if (c == ';' || c == 0 || c == '#') {  // comment or blank
             } else {
                 if (inSection != 0) {
-                    if (((OptionTable *)lbl_8055E07C)->count <
+                    if (((OptionTable *)optionsTable)->count <
                         OPTIONS_MAX_ENTRIES) {
                         sep = strchr(buf, ' ');
                         if (sep != 0 && (signed char)*sep != 0) {
@@ -659,7 +659,7 @@ int readOptionsFile(int path, int ignoreVersion, int wantSection) {
 #pragma scheduling invalid_target
 int findOrAddOption(void **outEntry, int section, int key) {
     /* Options_FindOrAdd: find the option with this section and key in the options
-     * table (lbl_8055E07C). Returns 1 with its OptionEntry in *outEntry, or appends
+     * table (optionsTable). Returns 1 with its OptionEntry in *outEntry, or appends
      * a new zero-initialized entry and returns 0 when it is missing. */
     register int entryOffset;
     register int entryIndex;
@@ -676,14 +676,14 @@ loop:
     candidate = (char *)options + entryOffset;
     if (section == *(int *)(candidate + 0xC) &&
         fn_8002B1D8((void *)key, candidate + 0x2C, 0x13) == 0) {
-        *outEntry = (void *)((char *)lbl_8055E07C + entryIndex * 0x38 + 8);
+        *outEntry = (void *)((char *)optionsTable + entryIndex * 0x38 + 8);
         return 1;
     }
     entryOffset += 0x38;
     entryIndex++;
 
 check:
-    options = (int *)lbl_8055E07C;
+    options = (int *)optionsTable;
     if (entryIndex < options[1])
         goto loop;
 
@@ -721,7 +721,7 @@ loop:
     offset = i * 0x38;
     if (arg0 == *(int *)((char *)p + offset + 0xC)) {
         p[1] = p[1] - 1;
-        p = (int *)lbl_8055E07C;
+        p = (int *)optionsTable;
         memmove((char *)p + offset + 8,
                 (char *)p + offset + 0x40,
                 (unsigned int)((p[1] - i) * 0x38));
@@ -729,7 +729,7 @@ loop:
     }
     i++;
 check:
-    p = (int *)lbl_8055E07C;
+    p = (int *)optionsTable;
     if (i < p[1]) goto loop;
 }
 extern char lbl_8042F558[], lbl_8032BAC8[];
@@ -757,9 +757,9 @@ void optionsRecordCallback(long stage, long unused) {
     if (stage == SAVE_RECORD_AFTER_LOAD) {
         staged = lbl_8042F558;
         for (i = 0; i < lbl_8055E080; staged += sizeof(OptionEntry), i++) {
-            for (j = 0, slotOffset = 0; j < *(long *)((char *)lbl_8055E07C + 4); /* the table's entry count */
+            for (j = 0, slotOffset = 0; j < *(long *)((char *)optionsTable + 4); /* the table's entry count */
                  slotOffset += sizeof(OptionEntry), j++) {
-                slot = (char *)lbl_8055E07C + slotOffset;
+                slot = (char *)optionsTable + slotOffset;
                 if (*(long *)(staged + 4) == *(long *)(slot + 0xC) && /* section */
                     stricmp(staged + 0x24, slot + 0x2C) == 0) {       /* key */
                     /* the staged entry over the slot's whole entry: its value
@@ -823,7 +823,7 @@ void fn_801341B4(int optionValue, int event) {
     }
 }
 
-extern int lbl_8055E07C;
+extern int optionsTable;
 extern int lbl_80559B58;
 extern int readOptionsFile(int, int, int);
 extern int optionSectionName(int);
