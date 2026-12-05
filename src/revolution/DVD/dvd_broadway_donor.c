@@ -376,7 +376,7 @@ s32 doPrepareCoverRegisterCallback(s32 ret, void* context) {
     return true;
 }
 
-BOOL DVDLowUnencryptedRead(void* destAddr, u32 length, u32 wordOffset, DVDLowCallback callback) {
+/* Queue an asynchronous DVD unencrypted-read (DI ioctl 0x8D) of `length` bytes from disc word offset `wordOffset` into `destAddr`; the completion callback runs via doTransactionCallback. */ BOOL DVDLowUnencryptedRead(void* destAddr, u32 length, u32 wordOffset, DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     s32 rv;
 
