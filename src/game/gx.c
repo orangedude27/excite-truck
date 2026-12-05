@@ -757,7 +757,7 @@ extern void fn_802D92B8(void);
 extern unsigned int sScreenWidth;
 extern unsigned int sScreenHeight;
 extern unsigned short lbl_8055FD0A;
-extern char lbl_8055FD25;
+extern char gLightingEnabled;
 extern unsigned char lbl_8055FD85;
 extern char sSkipRenderStateSync;
 extern int lbl_8055FE20;
@@ -831,7 +831,7 @@ void fn_802CF850(void) {
     extern unsigned int sScreenWidth;
     extern unsigned int sScreenHeight;
     extern unsigned short lbl_8055FD0A;
-    extern char lbl_8055FD25;
+    extern char gLightingEnabled;
     extern char lbl_8055FD70;
     extern unsigned char lbl_8055FD84;
     extern unsigned char lbl_8055FD85;
@@ -911,7 +911,7 @@ void fn_802CF850(void) {
     fn_802D03F4(sp18, lbl_80564F8C);
     fn_802D0610(0);
     lbl_8055FD85 = 1;
-    lbl_8055FD25 = 0;
+    gLightingEnabled = 0;
     lbl_8055FD84 = 1;
     fn_802CFF5C((void *)0x17);
     fn_802CFF50();
@@ -2058,15 +2058,15 @@ void fn_802D0EEC(void) {
         GXSetChanAmbColor_Internal(2, &ambient2Color);
     }
 
-    if ((unsigned int)(unsigned char)lbl_8055FD25 != (unsigned int)lbl_8055FD85 ||
+    if ((unsigned int)(unsigned char)gLightingEnabled != (unsigned int)lbl_8055FD85 ||
         lbl_8055FD84 != 0) {
         pB0 = s->raw + 0xB0;
-        lbl_8055FD85 = lbl_8055FD25;
+        lbl_8055FD85 = gLightingEnabled;
         lbl_8055FD84 = 0;
         if (*(int *)(pB0 + 4) == 0)
             *pB0 = 1;
         GXSetNumChans(1);
-        if ((unsigned char)lbl_8055FD25 != 0) {
+        if ((unsigned char)gLightingEnabled != 0) {
             GXSetChanCtrl(0, 1, 0, 0, 1, 2, 2);
             GXSetChanCtrl(2, 0, 0, 0, 0, 0, 2);
         } else {
@@ -2753,7 +2753,7 @@ extern void (*lbl_8055FD80)(void);
             alphaSrc[alphaCount] = GX_CA_A0;
             alphaCount++;
         }
-        if (((unsigned char *)&lbl_8055FD25)[0] == 0 && alphaCount < 2) {
+        if (((unsigned char *)&gLightingEnabled)[0] == 0 && alphaCount < 2) {
             alphaSrc[alphaCount] = GX_CA_RASA;
             alphaCount++;
         }
