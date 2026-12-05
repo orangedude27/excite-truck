@@ -637,7 +637,7 @@ extern "C" void fn_800B7E18(u32);
   extern "C" s32 fn_800BA3F4(Unk800B7E18Callback, Unk800B7E18Callback);
 extern "C" s32 fn_800BBB58(s32, void**);
 extern "C" s32 readSdCardStatus(void*, u32*);
-extern "C" s32 fn_800BB2C4(void*);
+extern "C" s32 setupSdCard(void*);
 extern "C" s32 IOS_Close(s32);
 extern "C" u8 fn_800BA974(s32,u8*,s32);
 extern "C" void fn_800A68DC(s32);
@@ -14031,7 +14031,7 @@ extern "C" s32 initSdCardDevice(s32 doInit) {
     }
     retryCount = 0;
     do {
-        ioctlResult = fn_800BB2C4(*(void **)(VFiPFSD_state + 8));
+        ioctlResult = setupSdCard(*(void **)(VFiPFSD_state + 8));
         if (ioctlResult == 0)
             break;
         OSReport(logBase + 0x1A4, ioctlResult);
@@ -14617,7 +14617,7 @@ extern "C" s32 fn_800BB3F4(s32 arg0) {
         if (readSdCardStatus(context, &flags) == 0) {
             if (flags & 0x10000) result = 0;
             else {
-                result = fn_800BB2C4(context);
+                result = setupSdCard(context);
                 if (lbl_8055DD68 == 0x10000) result = 0;
             }
         }
@@ -14632,7 +14632,7 @@ extern "C" s32 fn_800BB3F4(s32 arg0) {
 extern "C" s32 readSdCardBlocks(s32,s32,s32,s32,s32,s32);
 extern "C" s32 fn_800BBB58(s32, void**);
 extern "C" s32 readSdCardStatus(void*, u32*);
-extern "C" s32 fn_800BB2C4(void*);
+extern "C" s32 setupSdCard(void*);
 extern "C" s32 IOS_Close(s32);
 extern "C" u8 fn_800BA974(s32,u8*,s32);
 extern "C" void fn_800A68DC(s32);
@@ -28011,7 +28011,7 @@ done:
 }
 #pragma pop
 
-extern "C" s32 fn_800BB2C4(void *arg0) {
+extern "C" s32 setupSdCard(void *arg0) {
     /* Reads 4 bytes from IOS device ioctl 4 into the shared buffer and stores the value/status on arg0 while serializing access with the mutex/busy flag. */
     /* Fix note: preserve the device-read result while clearing the shared busy flag on every completed ioctl. */
     const char *logStrings = lbl_8031B838;
