@@ -659,11 +659,11 @@ int readOptionsFile(int path, int ignoreVersion, int wantSection) {
 #pragma scheduling invalid_target
 int findOrAddOption(void **outEntry, int section, int key) {
     /* Options_FindOrAdd: find the option with this section and key in the options
-     * table (optionsTable). Returns 1 with its OptionEntry in *outEntry, or appends
-     * a new zero-initialized entry and returns 0 when it is missing. */
+     * table. Returns 1 with its OptionEntry in *outEntry, or appends a new
+     * zero-initialized entry and returns 0 when it is missing. */
     register int entryOffset;
     register int entryIndex;
-    register int *options;
+    register OptionTable *options;
     register char *candidate;
     register char *newEntry;
     register int usedCount;
@@ -683,14 +683,14 @@ loop:
     entryIndex++;
 
 check:
-    options = (int *)optionsTable;
-    if (entryIndex < options[1])
+    options = (OptionTable *)optionsTable;
+    if (entryIndex < options->count)
         goto loop;
 
-    usedCount = options[1];
-    if (usedCount < 0x1F4) {
+    usedCount = options->count;
+    if (usedCount < OPTIONS_MAX_ENTRIES) {
         candidate = (char *)options + usedCount * 0x38;
-        options[1] = usedCount + 1;
+        options->count = usedCount + 1;
         newEntry = candidate + 8;
         *(int *)(candidate + 0xC) = section;
         strncpy(newEntry + 0x24, (char *)key, 0x14);
