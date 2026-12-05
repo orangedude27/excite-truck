@@ -516,7 +516,7 @@ void fn_8001F7E4(s32 counterId, s32 amount) {
     s32 limit;
     s32 clampedAmount;
 
-    if (CanRecordAchievements()) {
+    if (canRecordAchievements()) {
         if (counterId == 0 && *(u8 *)&sCapExcitePoints != 0) {
             limit = sMaxExcitePoints - GetAchCounterValue(counterId, CurrentPlayer());
             clampedAmount = amount;
