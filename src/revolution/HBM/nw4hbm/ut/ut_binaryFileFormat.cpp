@@ -7,6 +7,8 @@ namespace nw4hbm {
 namespace ut {
 
 bool IsValidBinaryFile(const BinaryFileHeader* header, byte4_t signature, u16 version, u16 minBlocks) {
+    // Validate a binary-file header against the expected signature, byte order
+    // mark, version and minimum size, warning on the first mismatch.
     NW4HBMAssertPointerValid_Line(header, 48);
 
     if (header->signature != signature) {
