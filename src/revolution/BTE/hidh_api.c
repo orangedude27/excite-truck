@@ -351,7 +351,7 @@ tHID_STATUS HID_HostOpenDev(UINT8 dev_handle)
 	return hidh_conn_initiate(dev_handle);
 }
 
-tHID_STATUS HID_HostWriteDev(UINT8 dev_handle, UINT8 t_type, UINT8 param,
+/* Send one HID transaction to a connected host device: validate registration, device handle and connection, free the caller's buffer on any error, otherwise hand the transaction to hidh_conn_snd_data. */ tHID_STATUS HID_HostWriteDev(UINT8 dev_handle, UINT8 t_type, UINT8 param,
                              UINT16 data, UINT8 report_id, BT_HDR *pbuf)
 {
 	tHID_STATUS status = HID_SUCCESS;
