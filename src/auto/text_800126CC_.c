@@ -46,7 +46,7 @@ typedef struct Obj_8001335C { VT_8001335C *vt; } Obj_8001335C;
 #define VCALL_8001335C(o, slot) ((Vfn_8001335C)((*(void ***)(o))[slot]))
 #pragma scheduling invalid_target
 /* Look up mode info entry by id in lbl_802FC638 (5 entries * 0x14); abort if not found. */
-void *fn_800126CC(int modeId) DECOMP_DONT_INLINE {
+void *getModeInfo(int modeId) DECOMP_DONT_INLINE {
     volatile int *table = (volatile int *)lbl_802FC638;
     int index = 0;
     if (modeId != table[0]) {
@@ -85,7 +85,7 @@ void fn_80012790(int modeId) {
 extern int lbl_80558AD8;
 void* fn_80012810(void) {
     /* Return the current game mode id held in lbl_80558AD8 (used by callers as
-     * prev/current mode and passed to fn_800126CC to look up mode info). */
+     * prev/current mode and passed to getModeInfo to look up mode info). */
     return (void*)lbl_80558AD8;
 }
 
@@ -205,7 +205,7 @@ void loadModeResources(int arg0) {
     int extraPath;
 
     fn_8013C804();
-    resourceInfo = fn_800126CC(arg0);
+    resourceInfo = getModeInfo(arg0);
     lbl_8055D514 = 0;
     lbl_80558AD8 = *(int *)resourceInfo;
     lbl_8055D508 = 0;
@@ -261,7 +261,7 @@ extern "C" int fn_80012AB4(void *object) {
     const char *valueStr;
     if (fn_80019B3C() != 0)
         return 1;
-    modeEntry = fn_800126CC(lbl_80558AD8);
+    modeEntry = getModeInfo(lbl_80558AD8);
     modeName = *(char **)((char *)modeEntry + 4);
     isEnabled = *(unsigned char *)((char *)modeEntry + 0x10);
     valueStr = ((Dummy *)object)->f4((const char *)&lbl_80558AFC, 0);

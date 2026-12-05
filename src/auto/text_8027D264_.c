@@ -40,7 +40,7 @@ extern unsigned char lbl_8055F66C;
 extern void fn_8027B834(void);
 
 /* Game modes: ids of the entries in the mode-info table at lbl_802FC638
- * (looked up by fn_800126CC; loaded by fn_80012790, unloaded by fn_80012794). */
+ * (looked up by getModeInfo; loaded by fn_80012790, unloaded by fn_80012794). */
 #define MODE_ARCADE    0x12F
 #define MODE_CAREER    0x130
 #define MODE_MULTI     0x131
