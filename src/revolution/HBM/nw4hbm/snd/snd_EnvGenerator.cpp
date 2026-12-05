@@ -141,6 +141,10 @@ void EnvGenerator::SetAttack(int attack) {
     mAttack = attackTable[attack];
 }
 
+/* EnvGenerator::SetDecay: store the per-step volume decay factor for the envelope's
+ * decay stage.  The decay index (0-127) is mapped through CalcRelease, the same
+ * 1/x-style curve used for releases; an out-of-range index panics at line 261
+ * before anything is stored.  CalcRelease is inlined into this function. */
 void EnvGenerator::SetDecay(int decay) {
     // specifically not the source variant
     NW4HBMAssertHeaderClampedLRValue_Line(decay, 0, 127, 261);
