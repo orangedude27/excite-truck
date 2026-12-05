@@ -2207,48 +2207,53 @@ extern "C" void *fn_8021B9AC(void *self, void *desc, s32 arg2, s32 arg3) {
 
 extern "C" char SAMPLE_TEXT_FOO;
 extern "C" void fn_8022D924(void *, s32);
-/* Initializes a render/texture setup record (arg0) with stride/sizing derived from format flags and calls setup helpers. */
-extern "C" void initColumnWidget(void *setup, s32 width, s32 arg2, s32 buffer, s32 arg4, void *data,
-                              s32 formatFlags, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 height, s32 arg12) {
-    s32 halfWidth = 0;
-    s32 halfHeight = 0;
-    s32 stride;
+/* Initialize a column widget: keep its table and line height/placement, build the
+ * text style from the layout descriptor's style fields (UIStyle_allocate hands back a
+ * free slot of the 0x100 UI text styles), and re-lay the table out for
+ * areaHeight / lineHeight rows.  The format bits pick the text's alignment
+ * offsets: half the box width when centered, the full width when right aligned;
+ * likewise the line height for the vertical ones. */
+extern "C" void initColumnWidget(void *column, s32 width, s32 areaHeight, s32 table, s32 field25C, void *styleData,
+                                 s32 format, s32 field90, s32 unused, s32 field94, s32 field98, s32 lineHeight, s32 field84) {
+    s32 offsetX = 0;
+    s32 offsetY = 0;
+    s32 style;
 
-    *(s32 *)((u8 *)setup + 0x25C) = arg4;
-    *(s32 *)((u8 *)setup + 0x254) = buffer;
-    *(s32 *)((u8 *)setup + 0x250) = height;
-    *(s32 *)((u8 *)setup + 0x258) = 0;
+    *(s32 *)((u8 *)column + 0x25C) = field25C;
+    *(s32 *)((u8 *)column + 0x254) = table;
+    *(s32 *)((u8 *)column + 0x250) = lineHeight;
+    *(s32 *)((u8 *)column + 0x258) = 0;
 
-    if (formatFlags & 4)
-        halfWidth = width / 2;
-    else if (formatFlags & 2)
-        halfWidth = width;
+    if (format & 4)
+        offsetX = width / 2;
+    else if (format & 2)
+        offsetX = width;
 
-    if (formatFlags & 0x60)
-        halfHeight = height;
-    else if (formatFlags & 0x10)
-        halfHeight = height / 2;
+    if (format & 0x60)
+        offsetY = lineHeight;
+    else if (format & 0x10)
+        offsetY = lineHeight / 2;
 
-    s32 params[22] = {0};
-    params[0] = (s32)data;
-    params[2] = formatFlags;
-    params[3] = arg7;
-    params[4] = arg10;
-    params[5] = arg12;
-    params[6] = halfWidth;
-    params[7] = halfHeight;
-    params[10] = arg9;
-    params[11] = arg10;
-    params[12] = arg12;
-    params[13] = halfWidth;
-    params[14] = halfHeight;
+    s32 styleDesc[22] = {0};
+    styleDesc[0] = (s32)styleData;
+    styleDesc[2] = format;
+    styleDesc[3] = field90;
+    styleDesc[4] = field98;
+    styleDesc[5] = field84;
+    styleDesc[6] = offsetX;
+    styleDesc[7] = offsetY;
+    styleDesc[10] = field94;
+    styleDesc[11] = field98;
+    styleDesc[12] = field84;
+    styleDesc[13] = offsetX;
+    styleDesc[14] = offsetY;
 
-    stride = UIStyle_allocate(params);
-    *(s32 *)((u8 *)setup + 0x244) = stride;
-    stride = UIStyle_getTextHeight(stride, &SAMPLE_TEXT_FOO) - 0x17;
-    *(s32 *)((u8 *)setup + 0x260) = stride / 2;
-    fn_80219440(setup, 0, (u8 *)buffer + 0x24, 4);
-    fn_8022D924((void *)buffer, arg2 / height);
+    style = UIStyle_allocate(styleDesc);
+    *(s32 *)((u8 *)column + 0x244) = style;
+    style = UIStyle_getTextHeight(style, &SAMPLE_TEXT_FOO) - 0x17;
+    *(s32 *)((u8 *)column + 0x260) = style / 2;
+    fn_80219440(column, 0, (u8 *)table + 0x24, 4);
+    fn_8022D924((void *)table, areaHeight / lineHeight);
 }
 
 #pragma pop
