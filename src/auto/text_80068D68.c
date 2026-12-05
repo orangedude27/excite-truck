@@ -1910,6 +1910,14 @@ s32 WUDiDeleteDevice(void)
     return WUD_STATE_DELETE_CLEANUP_SETTING;
 }
 
+/* Fiber entry for WUD's "delete all devices" operation: the periodic alarm handler
+   (fn_80069EB4) switches to this fiber, and each visit runs one step of the delete
+   state machine in wudCB at +0xD.  The busy flag (+0xC) is cleared first; the states
+   then walk visibility off (1), ACL-link termination (2), device-record removal (3),
+   the SC BT device-info flush (5), and finally (8) restore the saved visibility,
+   cancel the leftover alarm and invoke the completion callback stored at wudCB +8.
+   Name kept generated: this auto unit exists as many near-identical copies and
+   rename_symbol on it rewrites every copy and fails the build. */
 void fn_80069D80(void) {
     /* Advances the WUD device-delete state machine (wudCB control block, state at +0xD): clears busy flag (+0xC), steps through visibility off, terminate/delete, SC BT device-info flush, then restores visibility and invokes the completion callback (+8). */
     extern s32 WUDiDeleteDevice(void);
