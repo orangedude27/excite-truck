@@ -89,6 +89,9 @@ void WsdTrack::PauseAllChannel(bool flag) {
     }
 }
 
+// Recomputes the track's volume, pitch, pan and send parameters from its player
+// and wave-sound info, then pushes them to every channel in the track's channel
+// list with interrupts locked.
 void WsdTrack::UpdateChannel() {
     f32 volume = 1.0f;
     volume *= mWsdPlayer->GetVolume();
