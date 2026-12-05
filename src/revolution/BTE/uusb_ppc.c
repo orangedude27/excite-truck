@@ -476,7 +476,7 @@ static void uusb_WriteBulkDataCB(long result, void* p_data)
 
         GKI_disable();
 
-        --usb.at_0x38;
+        --usb.bulk_write_count;
 
         GKI_enable();
     }
