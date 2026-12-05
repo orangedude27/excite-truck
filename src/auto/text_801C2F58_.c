@@ -3245,7 +3245,7 @@ void menuActivate(f32 arg0) {
 }
 
 /* Moves the current menu item selection by delta, wrapping within the active menu's item count. */
-void fn_801C968C(s32 delta) {
+void menuMove(s32 delta) {
     s32 newSelection = lbl_8055E820 + delta;
     lbl_8055E820 = newSelection;
     if (newSelection < 0) {
@@ -3269,10 +3269,10 @@ s32 consoleTextKey(s32 arg0) {
         ((void (*)(void))menuActivate)();
         break;
     case 0x126:
-        fn_801C968C(-1);
+        menuMove(-1);
         break;
     case 0x128:
-        fn_801C968C(1);
+        menuMove(1);
         break;
     case 0x8:
     case 0x12E:
@@ -3756,7 +3756,7 @@ void fn_801C9514(void);
 #define physics_switch    fn_80176780  /* new mode + PHYS_FLAG_* bits, extra byte */
 #define save_interlude    saveInterludeTableFile  /* writes the timeline table to a file */
 #define fast_forward_time fn_801C9514  /* ticks the game on by 0.1 s */
-#define menu_move         fn_801C968C  /* steps the menu item selection, wrapping */
+#define menu_move         menuMove  /* steps the menu item selection, wrapping */
 #define timeline_page     fn_801C96E4  /* entry list page = selection / 10 */
 #define menu_activate     menuActivate  /* runs the selected menu entry */
 /* Key handler of the debug interlude overlay.  `key` is a debug keyboard code: a
