@@ -54,6 +54,9 @@ static void btm_initiate_inquiry(tBTM_INQUIRY_VAR_ST *p_inq);
 static LAP const general_inq_lap = {0x9e, 0x8b, 0x33};
 static LAP const limited_inq_lap = {0x9e, 0x8b, 0x00};
 
+// Sets the local device's discoverability: programs the inquiry-scan window/interval
+// and IAC (limited discoverability uses two IACs), enables the scan mode, and keeps the
+// Class of Device's limited-discoverable service bit in sync with the requested mode.
 tBTM_STATUS BTM_SetDiscoverability(tBTM_DISC_MODE inq_mode, UINT16 window,
                                    UINT16 interval)
 {
