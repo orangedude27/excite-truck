@@ -381,7 +381,7 @@ void GXSetDispCopyGamma(GXGamma gamma)
     SET_REG_FIELD(__GXData->cpDisp, 2, 7, gamma);
 }
 
-void GXCopyDisp(void* dest, GXBool clear)
+/* Copy the EFB to the given external framebuffer (dest is masked to a physical address; clear sets the EFB to black afterwards), emitting the display-copy raster registers in one batch. */ void GXCopyDisp(void* dest, GXBool clear)
 {
     u32 reg;
     u32 tempPeCtrl;
