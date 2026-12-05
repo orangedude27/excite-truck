@@ -31,7 +31,7 @@ typedef struct DefaultControl {
 #define NUM_DEFAULT_CONTROLS 0x11
 
 /* One row of the control list at gControlInfoTable (0x1D rows), which get_control_info
-   (fn_8023DC38) searches by name; see the "get_control_info: %s was not found in
+   (getControlInfo) searches by name; see the "get_control_info: %s was not found in
    all_controls." check there. */
 typedef struct ControlInfo {
     int unk0;
@@ -399,7 +399,7 @@ check:
 #undef RestoreHead
 }
 #pragma scheduling on
-char *fn_8023DC38(char *controlName) {
+char *getControlInfo(char *controlName) {
     /* Look up a control-info entry by name and return a pointer to it, or panic if not found. */
     char **entry;
     s32 index;
@@ -737,7 +737,7 @@ extern "C" void refreshControlBindings(void *table) {
     controlEntry = &gDefaultControls[zero];
     frame.terminator = zero;
     for (row = 0; row < 0x11; row++, controlEntry += 8) {
-        UITable_WriteCell(table, row, 0, (long)*(char **)fn_8023DC38(*(char **)controlEntry), 0);
+        UITable_WriteCell(table, row, 0, (long)*(char **)getControlInfo(*(char **)controlEntry), 0);
         bindingSource = *(Interface **)((char *)table + 0x34);
         fn_801A7974((const char *)&frame.lookupResult, (int)*(char **)controlEntry, (int)bindingSource->query());
         if (frame.lookupResult == 0) {
