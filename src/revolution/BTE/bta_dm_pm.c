@@ -192,7 +192,7 @@ static void bta_dm_pm_cback(tBTA_SYS_CONN_STATUS status, UINT8 id, UINT8 app_id,
 	bta_dm_pm_set_mode(peer_addr, FALSE);
 }
 
-static void bta_dm_pm_set_mode(BD_ADDR peer_addr, BOOLEAN timed_out)
+/* Picks the power mode (active/sniff/park) for peer_addr from the BTA DM power-mode configuration tables, weighted by the modes that already failed, and either arms a PM timer for the timeout or applies the mode through the park/sniff/active helpers. */ static void bta_dm_pm_set_mode(BD_ADDR peer_addr, BOOLEAN timed_out)
 {
 	tBTA_DM_PM_ACTION pm_action = BTA_DM_PM_NO_ACTION;
 	UINT16 timeout = 0;
