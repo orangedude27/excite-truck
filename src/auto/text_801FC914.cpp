@@ -88,6 +88,11 @@ struct DronePoolTable {
 #define DMGR_POOL_TABLE_COUNT(o) (*(int *)((char *)(o) + 0x4C0)) /* DronePoolTable::poolCount */
 #define DMGR_POOL_MAX            8                               /* pools per table */
 #define DMGR_POOL_OBJECT_MAX     0x10                            /* objects per pool */
+#define DMGR_POOL_SIZE           0x98                            /* bytes per named pool (DronePool) */
+#define DMGR_POOL_UNUSED         0x10                            /* DronePool::unused[] */
+#define DMGR_POOL_INUSE          0x50                            /* DronePool::inUse[] */
+#define DMGR_POOL_UNUSED_COUNT   0x90                            /* DronePool::unusedCount */
+#define DMGR_POOL_INUSE_COUNT    0x94                            /* DronePool::inUseCount */
 #define STR_PATH_POOL_LIMIT lbl_8033B8EC          /* "path: exceeded pool limit (%d)" */
 #define STR_PATH_POOL_OBJECT_LIMIT lbl_8033B90C   /* "path: exceeded pool_object limit of %d" */
 #define DMGR_PATH_COUNT(m) (*(int *)((char *)(m) + 0x1004)) /* DroneManager::pathCount */
