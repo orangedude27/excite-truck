@@ -1701,7 +1701,7 @@ void fn_80069408(void) {
     }
     case 0x15: {
         WUDiMoveBottomSmpDevInfoPtr_8006B98C(base + 0xC68);
-        fn_8006B598(*(u8 **)(state->b + 0x18) + 0x40);
+        orphanRemoveDev(*(u8 **)(state->b + 0x18) + 0x40);
         {
             BOOL interrupts;
             u8 v;
