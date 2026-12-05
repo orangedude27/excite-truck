@@ -873,44 +873,47 @@ check:
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma scheduling on
-/* Initializes the statistics memory-card save system: allocates the stats buffer, sets up per-slot descriptors and the archive descriptor, registers them for async load/save, and marks the system active. */
+/* Set up the "Stat" memory-card section: allocate and clear the statistics
+ * buffer, give each of its four slots and the trailing string archive a
+ * descriptor, register the section and its callback with the memory-card code,
+ * open the stats value file and mark the first load as pending. */
 void initStatSaveSystem(void) {
-    char *base = sRealStatInvalidCompareFmt;
+    char *strings = sRealStatInvalidCompareFmt;
     s32 slotOffset;
-    void **slotDescPtr;
+    void **slotPtr;
     s32 slotIndex;
-    s32 slotUnk8 = 0x280;
-    s32 slotUnk4 = 0;
+    s32 maxRecords = 0x280;
+    s32 recordCount = 0;
     void *descriptor;
 
-    Abend_Log(base + 0x344, 0x3E7D0);
-    lbl_8055D5CC = operatorNew(0x3E7D0, (const char *)&lbl_80558CD0);
-    memset(lbl_8055D5CC, 0, 0x3E7D0);
-    slotDescPtr = lbl_80358658;
+    Abend_Log(strings + 0x344, STAT_BUFFER_SIZE);
+    STAT_BUFFER = operatorNew(STAT_BUFFER_SIZE, (const char *)&lbl_80558CD0);
+    memset(STAT_BUFFER, 0, STAT_BUFFER_SIZE);
+    slotPtr = lbl_80358658;
     slotIndex = 0;
     slotOffset = 0;
     do {
-        descriptor = operatorNew(0xC, base + 0x374);
+        descriptor = operatorNew(0xC, strings + 0x374);
         if (descriptor != 0) {
-            *(u8 **)descriptor = lbl_8055D5CC + slotOffset;
-            *(s32 *)((u8 *)descriptor + 8) = slotUnk8;
-            *(s32 *)((u8 *)descriptor + 4) = slotUnk4;
+            *(u8 **)descriptor = STAT_BUFFER + slotOffset;
+            *(s32 *)((u8 *)descriptor + 8) = maxRecords;
+            *(s32 *)((u8 *)descriptor + 4) = recordCount;
         }
         slotIndex++;
-        *slotDescPtr = descriptor;
-        slotOffset += 0xDAC4;
-        slotDescPtr++;
+        *slotPtr = descriptor;
+        slotOffset += STAT_SLOT_SIZE;
+        slotPtr++;
     } while (slotIndex < 4);
-    descriptor = operatorNew(0x14, base + 0x380);
+    descriptor = operatorNew(0x14, strings + 0x380);
     if (descriptor != 0) {
-        *(u8 **)descriptor = lbl_8055D5CC + 0x3D7D0;
+        *(u8 **)descriptor = STAT_BUFFER + 0x3D7D0;
         *(s32 *)((u8 *)descriptor + 4) = 0x1000;
     }
     lbl_8055D5D0 = descriptor;
-    fn_802E6BD8(0x53746174, 7, lbl_8055D5CC, 0x3E7D0, statSectionCallback);
+    fn_802E6BD8(0x53746174, 7, STAT_BUFFER, STAT_BUFFER_SIZE, statSectionCallback);
     fn_8000DBC8(fn_8001D728);
-    lbl_8055D5D4 = (void *)getValueFile(base + 0x390);
-    lbl_8055D5D8 = 1;
+    lbl_8055D5D4 = (void *)getValueFile(strings + 0x390);
+    STAT_FIRST_LOAD = 1;
 }
 #pragma pop
 
