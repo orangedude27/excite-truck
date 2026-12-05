@@ -859,13 +859,43 @@ revolution/WPAD/WPAD.c:
 	.text       start:0x8005D0DC end:0x80068D68
 
 auto/text_80068D68.c:
-	.text       start:0x80068D68 end:0x800740BC
+	.text       start:0x80068D68 end:0x8006EC48
+
+revolution/BTE/hcisu_h2.c:
+	.text       start:0x8006EC48 end:0x8006F18C
+
+auto/text_8006F18C.c:
+	.text       start:0x8006F18C end:0x8006F2C0
+
+revolution/BTE/uusb_ppc.c:
+	.text       start:0x8006F2C0 end:0x8007011C
+
+auto/text_8007011C.c:
+	.text       start:0x8007011C end:0x80070124
+
+revolution/BTE/uusb_ppc_2.c:
+	.text       start:0x80070124 end:0x80070758
+
+auto/text_80070758.c:
+	.text       start:0x80070758 end:0x80073480
+
+revolution/BTE/bta_dm_act.c:
+	.text       start:0x80073480 end:0x80073A00
+
+auto/text_80073A00.c:
+	.text       start:0x80073A00 end:0x800740BC
 
 revolution/BTE/bta_dm_pm.c:
 	.text       start:0x800740BC end:0x80074A4C
 
 auto/text_80074A4C.c:
-	.text       start:0x80074A4C end:0x80076570
+	.text       start:0x80074A4C end:0x80074A58
+
+revolution/BTE/bta_hh_act.c:
+	.text       start:0x80074A58 end:0x80075AA4
+
+auto/text_80075AA4.c:
+	.text       start:0x80075AA4 end:0x80076570
 
 revolution/BTE/bta_hh_main.c:
 	.text       start:0x80076570 end:0x80076AC4
@@ -874,13 +904,49 @@ revolution/BTE/bta_hh_utils.c:
 	.text       start:0x80076AC4 end:0x80076E70
 
 auto/text_80076E70.c:
-	.text       start:0x80076E70 end:0x8007C830
+	.text       start:0x80076E70 end:0x80077DE8
+
+revolution/BTE/btm_acl.c:
+	.text       start:0x80077DE8 end:0x80078310
+
+auto/text_80078310.c:
+	.text       start:0x80078310 end:0x80079530
+
+revolution/BTE/btm_devctl.c:
+	.text       start:0x80079530 end:0x8007A240
+
+auto/text_8007A240.c:
+	.text       start:0x8007A240 end:0x8007AD3C
+
+revolution/BTE/btm_inq.c:
+	.text       start:0x8007AD3C end:0x8007B340
+
+auto/text_8007B340.c:
+	.text       start:0x8007B340 end:0x8007B350
+
+revolution/BTE/btm_inq_2.c:
+	.text       start:0x8007B350 end:0x8007BC88
+
+auto/text_8007BC88.c:
+	.text       start:0x8007BC88 end:0x8007BC8C
+
+revolution/BTE/btm_inq_3.c:
+	.text       start:0x8007BC8C end:0x8007C794
+
+auto/text_8007C794.c:
+	.text       start:0x8007C794 end:0x8007C830
 
 revolution/BTE/btm_pm.c:
 	.text       start:0x8007C830 end:0x8007D4C4
 
 auto/text_8007D4C4.c:
-	.text       start:0x8007D4C4 end:0x800812C0
+	.text       start:0x8007D4C4 end:0x8007E2FC
+
+revolution/BTE/btm_sec.c:
+	.text       start:0x8007E2FC end:0x8007F588
+
+auto/text_8007F588.c:
+	.text       start:0x8007F588 end:0x800812C0
 
 revolution/BTE/btu_hcif.c:
 	.text       start:0x800812C0 end:0x8008251C
@@ -898,7 +964,10 @@ revolution/BTE/hidd_pm.c:
 	.text       start:0x80086138 end:0x80086468
 
 auto/text_80086468.c:
-	.text       start:0x80086468 end:0x80087234
+	.text       start:0x80086468 end:0x80086A10
+
+revolution/BTE/hidh_api.c:
+	.text       start:0x80086A10 end:0x80087234
 
 revolution/BTE/hidh_conn.c:
 	.text       start:0x80087234 end:0x80089248
@@ -915,8 +984,11 @@ auto/text_80089E20.c:
 revolution/BTE/l2c_csm.c:
 	.text       start:0x80089E8C end:0x8008B31C
 
-auto/text_8008B31C.c:
-	.text       start:0x8008B31C end:0x8008C4A8
+revolution/BTE/l2c_link.c:
+	.text       start:0x8008B31C end:0x8008C04C
+
+auto/text_8008C04C.c:
+	.text       start:0x8008C04C end:0x8008C4A8
 
 revolution/BTE/l2c_main.c:
 	.text       start:0x8008C4A8 end:0x8008D4D8
@@ -930,8 +1002,23 @@ revolution/BTE/port_rfc.c:
 revolution/BTE/port_utils.c:
 	.text       start:0x800907E8 end:0x80090DC0
 
-auto/text_80090DC0.c:
-	.text       start:0x80090DC0 end:0x800985D8
+revolution/BTE/rfc_l2cap_if.c:
+	.text       start:0x80090DC0 end:0x800910D4
+
+auto/text_800910D4.c:
+	.text       start:0x800910D4 end:0x800911E0
+
+revolution/BTE/rfc_l2cap_if_2.c:
+	.text       start:0x800911E0 end:0x800916D8
+
+auto/text_800916D8.c:
+	.text       start:0x800916D8 end:0x80094060
+
+revolution/BTE/rfc_ts_frames.c:
+	.text       start:0x80094060 end:0x8009504C
+
+auto/text_8009504C.c:
+	.text       start:0x8009504C end:0x800985D8
 
 revolution/BTE/sdp_main.c:
 	.text       start:0x800985D8 end:0x80099144
@@ -940,7 +1027,13 @@ revolution/BTE/sdp_server.c:
 	.text       start:0x80099144 end:0x80099E54
 
 auto/text_80099E54.c:
-	.text       start:0x80099E54 end:0x8009D274
+	.text       start:0x80099E54 end:0x8009B0E8
+
+revolution/USB/usb_donor.c:
+	.text       start:0x8009B0E8 end:0x8009BF34
+
+auto/text_8009BF34.c:
+	.text       start:0x8009BF34 end:0x8009D274
 
 revolution/IPC/ipcMain.c:
 	.text       start:0x8009D274 end:0x8009D2F8
@@ -1011,7 +1104,37 @@ auto/text_800D58B8_.c:
 	.ctors      start:0x802ED0D4 end:0x802ED0D8
 
 auto/text_800D58C4.cpp:
-	.text       start:0x800D58C4 end:0x800DC6E4
+	.text       start:0x800D58C4 end:0x800D6F30
+
+revolution/HBM/nw4hbm/lyt/lyt_layout.cpp:
+	.text       start:0x800D6F30 end:0x800D7698
+
+auto/text_800D7698.cpp:
+	.text       start:0x800D7698 end:0x800D7A2C
+
+revolution/HBM/nw4hbm/lyt/lyt_layout_2.cpp:
+	.text       start:0x800D7A2C end:0x800D7C54
+
+auto/text_800D7C54.cpp:
+	.text       start:0x800D7C54 end:0x800D7F98
+
+revolution/HBM/nw4hbm/lyt/lyt_material.cpp:
+	.text       start:0x800D7F98 end:0x800D86F0
+
+auto/text_800D86F0.cpp:
+	.text       start:0x800D86F0 end:0x800D9590
+
+revolution/HBM/nw4hbm/lyt/lyt_material_2.cpp:
+	.text       start:0x800D9590 end:0x800D9844
+
+auto/text_800D9844.cpp:
+	.text       start:0x800D9844 end:0x800DB964
+
+revolution/HBM/nw4hbm/lyt/lyt_pane.cpp:
+	.text       start:0x800DB964 end:0x800DC204
+
+auto/text_800DC204.cpp:
+	.text       start:0x800DC204 end:0x800DC6E4
 
 auto/text_800DC6E4_.c:
 	.text       start:0x800DC6E4 end:0x800DC6F0
@@ -1025,34 +1148,76 @@ auto/text_800DCE04_.c:
 	.ctors      start:0x802ED0DC end:0x802ED0E0
 
 auto/text_800DCE10.cpp:
-	.text       start:0x800DCE10 end:0x800DFC5C
+	.text       start:0x800DCE10 end:0x800DCF1C
+
+revolution/HBM/nw4hbm/lyt/lyt_textBox.cpp:
+	.text       start:0x800DCF1C end:0x800DEFD8
+
+auto/text_800DEFD8.cpp:
+	.text       start:0x800DEFD8 end:0x800DFC5C
 
 auto/text_800DFC5C_.c:
 	.text       start:0x800DFC5C end:0x800DFC68
 	.ctors      start:0x802ED0E0 end:0x802ED0E4
 
-auto/text_800DFC68.cpp:
-	.text       start:0x800DFC68 end:0x800E2520
+revolution/HBM/nw4hbm/lyt/lyt_window.cpp:
+	.text       start:0x800DFC68 end:0x800E0238
+
+auto/text_800E0238.cpp:
+	.text       start:0x800E0238 end:0x800E0564
+
+revolution/HBM/nw4hbm/lyt/lyt_window_2.cpp:
+	.text       start:0x800E0564 end:0x800E2508
+
+auto/text_800E2508.cpp:
+	.text       start:0x800E2508 end:0x800E2520
 
 auto/text_800E2520_.c:
 	.text       start:0x800E2520 end:0x800E252C
 	.ctors      start:0x802ED0E4 end:0x802ED0E8
 
 auto/text_800E252C.cpp:
-	.text       start:0x800E252C end:0x800E82E0
+	.text       start:0x800E252C end:0x800E4A20
+
+revolution/HBM/nw4hbm/snd/snd_AxVoice.cpp:
+	.text       start:0x800E4A20 end:0x800E519C
+
+auto/text_800E519C.cpp:
+	.text       start:0x800E519C end:0x800E7438
+
+revolution/HBM/nw4hbm/snd/snd_AxVoice_2.cpp:
+	.text       start:0x800E7438 end:0x800E7F40
+
+auto/text_800E7F40.cpp:
+	.text       start:0x800E7F40 end:0x800E82E0
 
 revolution/HBM/nw4hbm/snd/snd_BankFile.cpp:
 	.text       start:0x800E82E0 end:0x800E8930
 
 auto/text_800E8930.cpp:
-	.text       start:0x800E8930 end:0x800E9C2C
+	.text       start:0x800E8930 end:0x800E90C0
+
+revolution/HBM/nw4hbm/snd/snd_BasicSound.cpp:
+	.text       start:0x800E90C0 end:0x800E9AAC
+
+auto/text_800E9AAC.cpp:
+	.text       start:0x800E9AAC end:0x800E9C2C
 
 auto/text_800E9C2C_.c:
 	.text       start:0x800E9C2C end:0x800E9C38
 	.ctors      start:0x802ED0E8 end:0x802ED0EC
 
-auto/text_800E9C38.cpp:
-	.text       start:0x800E9C38 end:0x800EAE58
+revolution/HBM/nw4hbm/snd/snd_Channel.cpp:
+	.text       start:0x800E9C38 end:0x800EA880
+
+auto/text_800EA880.cpp:
+	.text       start:0x800EA880 end:0x800EA8B8
+
+revolution/HBM/nw4hbm/snd/snd_Channel_2.cpp:
+	.text       start:0x800EA8B8 end:0x800EAD00
+
+auto/text_800EAD00.cpp:
+	.text       start:0x800EAD00 end:0x800EAE58
 
 auto/text_800EAE58_.c:
 	.text       start:0x800EAE58 end:0x800EAEB0
@@ -1080,7 +1245,13 @@ revolution/HBM/nw4hbm/snd/snd_InstancePool.cpp:
 	.text       start:0x800EC5E0 end:0x800EC7EC
 
 auto/text_800EC7EC.cpp:
-	.text       start:0x800EC7EC end:0x800EEA00
+	.text       start:0x800EC7EC end:0x800ED134
+
+revolution/HBM/nw4hbm/snd/snd_MmlParser.cpp:
+	.text       start:0x800ED134 end:0x800EE060
+
+auto/text_800EE060.cpp:
+	.text       start:0x800EE060 end:0x800EEA00
 
 revolution/HBM/nw4hbm/snd/snd_RemoteSpeakerManager.cpp:
 	.text       start:0x800EEA00 end:0x800EEB64
@@ -1092,14 +1263,26 @@ revolution/HBM/nw4hbm/snd/snd_SeqFile.cpp:
 	.text       start:0x800EECD8 end:0x800EEE8C
 
 auto/text_800EEE8C.cpp:
-	.text       start:0x800EEE8C end:0x800F0754
+	.text       start:0x800EEE8C end:0x800EEF04
+
+revolution/HBM/nw4hbm/snd/snd_SeqPlayer.cpp:
+	.text       start:0x800EEF04 end:0x800EF500
+
+auto/text_800EF500.cpp:
+	.text       start:0x800EF500 end:0x800F0754
 
 auto/text_800F0754_.c:
 	.text       start:0x800F0754 end:0x800F078C
 	.ctors      start:0x802ED0F0 end:0x802ED0F4
 
 auto/text_800F078C.cpp:
-	.text       start:0x800F078C end:0x800F0E58
+	.text       start:0x800F078C end:0x800F0888
+
+revolution/HBM/nw4hbm/snd/snd_SeqSound.cpp:
+	.text       start:0x800F0888 end:0x800F0C10
+
+auto/text_800F0C10.cpp:
+	.text       start:0x800F0C10 end:0x800F0E58
 
 auto/text_800F0E58_.c:
 	.text       start:0x800F0E58 end:0x800F0E64
@@ -1112,13 +1295,49 @@ revolution/HBM/nw4hbm/snd/snd_SoundArchiveFile.cpp:
 	.text       start:0x800F2D4C end:0x800F41D0
 
 auto/text_800F41D0.cpp:
-	.text       start:0x800F41D0 end:0x800FA204
+	.text       start:0x800F41D0 end:0x800F506C
+
+revolution/HBM/nw4hbm/snd/snd_SoundArchivePlayer.cpp:
+	.text       start:0x800F506C end:0x800F6490
+
+auto/text_800F6490.cpp:
+	.text       start:0x800F6490 end:0x800F7700
+
+revolution/HBM/nw4hbm/snd/snd_SoundArchivePlayer_2.cpp:
+	.text       start:0x800F7700 end:0x800F7FEC
+
+auto/text_800F7FEC.cpp:
+	.text       start:0x800F7FEC end:0x800F88EC
+
+revolution/HBM/nw4hbm/snd/snd_SoundPlayer.cpp:
+	.text       start:0x800F88EC end:0x800F8CA4
+
+auto/text_800F8CA4.cpp:
+	.text       start:0x800F8CA4 end:0x800F9CB8
+
+revolution/HBM/nw4hbm/snd/snd_SoundPlayer_2.cpp:
+	.text       start:0x800F9CB8 end:0x800FA198
+
+auto/text_800FA198.cpp:
+	.text       start:0x800FA198 end:0x800FA204
 
 revolution/HBM/nw4hbm/snd/snd_SoundSystem.cpp:
 	.text       start:0x800FA204 end:0x800FA350
 
 auto/text_800FA350.cpp:
-	.text       start:0x800FA350 end:0x800FD990
+	.text       start:0x800FA350 end:0x800FB634
+
+revolution/HBM/nw4hbm/snd/snd_StrmPlayer.cpp:
+	.text       start:0x800FB634 end:0x800FC490
+
+auto/text_800FC490.cpp:
+	.text       start:0x800FC490 end:0x800FCB20
+
+revolution/HBM/nw4hbm/snd/snd_StrmPlayer_2.cpp:
+	.text       start:0x800FCB20 end:0x800FD810
+
+auto/text_800FD810.cpp:
+	.text       start:0x800FD810 end:0x800FD990
 
 auto/text_800FD990_.c:
 	.text       start:0x800FD990 end:0x800FD9C8
@@ -1143,8 +1362,11 @@ auto/text_800FDE28.cpp:
 revolution/HBM/nw4hbm/snd/snd_WaveFile.cpp:
 	.text       start:0x800FEC24 end:0x800FEE4C
 
-auto/text_800FEE4C.cpp:
-	.text       start:0x800FEE4C end:0x800FF980
+revolution/HBM/nw4hbm/snd/snd_WavePlayer.cpp:
+	.text       start:0x800FEE4C end:0x800FF708
+
+auto/text_800FF708.cpp:
+	.text       start:0x800FF708 end:0x800FF980
 
 auto/text_800FF980_.c:
 	.text       start:0x800FF980 end:0x800FF9B8
@@ -1171,7 +1393,10 @@ auto/text_8010143C_.c:
 	.ctors      start:0x802ED108 end:0x802ED10C
 
 auto/text_80101474.cpp:
-	.text       start:0x80101474 end:0x8010206C
+	.text       start:0x80101474 end:0x80101798
+
+revolution/HBM/nw4hbm/snd/snd_WsdTrack.cpp:
+	.text       start:0x80101798 end:0x8010206C
 
 revolution/HBM/nw4hbm/ut/ut_binaryFileFormat.cpp:
 	.text       start:0x8010206C end:0x801022C4
@@ -1180,7 +1405,28 @@ revolution/HBM/nw4hbm/ut/ut_CharStrmReader.cpp:
 	.text       start:0x801022C4 end:0x80102C24
 
 auto/text_80102C24.cpp:
-	.text       start:0x80102C24 end:0x80107180
+	.text       start:0x80102C24 end:0x80103430
+
+revolution/HBM/nw4hbm/ut/ut_CharWriter.cpp:
+	.text       start:0x80103430 end:0x80104F90
+
+auto/text_80104F90.cpp:
+	.text       start:0x80104F90 end:0x801050A8
+
+revolution/HBM/nw4hbm/ut/ut_CharWriter_2.cpp:
+	.text       start:0x801050A8 end:0x80105C2C
+
+auto/text_80105C2C.cpp:
+	.text       start:0x80105C2C end:0x80105D44
+
+revolution/HBM/nw4hbm/ut/ut_CharWriter_3.cpp:
+	.text       start:0x80105D44 end:0x801062CC
+
+auto/text_801062CC.cpp:
+	.text       start:0x801062CC end:0x80106888
+
+revolution/HBM/nw4hbm/ut/ut_CharWriter_4.cpp:
+	.text       start:0x80106888 end:0x80107180
 
 auto/text_80107180_.c:
 	.text       start:0x80107180 end:0x8010718C
@@ -1216,7 +1462,13 @@ revolution/HBM/nw4hbm/ut/ut_ResFont.cpp:
 	.text       start:0x80108020 end:0x80108FFC
 
 auto/text_80108FFC.cpp:
-	.text       start:0x80108FFC end:0x80116644
+	.text       start:0x80108FFC end:0x8010A344
+
+revolution/HBM/nw4hbm/ut/ut_ResFontBase.cpp:
+	.text       start:0x8010A344 end:0x8010BD8C
+
+auto/text_8010BD8C.cpp:
+	.text       start:0x8010BD8C end:0x80116644
 
 auto/text_80116644_.c:
 	.text       start:0x80116644 end:0x801166C8
