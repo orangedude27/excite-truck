@@ -1532,13 +1532,13 @@ void fn_80233EBC(void) {
 }
 
 typedef struct IndexList_80233EC0 { u16 idx[6]; } IndexList_80233EC0;
-extern IndexList_80233EC0 lbl_802F9FFC;
+extern IndexList_80233EC0 quadIndices;
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
 /* Draw one glyph quad for a non-space character: build four vertices from the glyph's
  * UV bounds in the font's 0x1C-byte glyph record (color from CurrentDrawColor/lbl_8055F050),
- * placed at the rectangle (x0,y0,z0)-(x1,y1,z1), and submit them with index list lbl_802F9FFC. */
+ * placed at the rectangle (x0,y0,z0)-(x1,y1,z1), and submit them with index list quadIndices. */
 void drawGlyphQuad(void *arg0, s32 glyphIndex, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1)
 {
   register void *font = arg0;
@@ -1562,7 +1562,7 @@ void drawGlyphQuad(void *arg0, s32 glyphIndex, f32 x0, f32 y0, f32 z0, f32 x1, f
     fn_80231380(out2, glyphInfo[1], x0, y1, z1, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x18)));
     glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
     fn_80231380(out3, glyphInfo[1], x1, y1, z1, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x10)));
-    indices = lbl_802F9FFC;
+    indices = quadIndices;
     ((void (*)(void *, s32, u16 *, s32)) DrawList_SubmitTriangles)(out0, 4, indices.idx, 6);
   }
 }
