@@ -4,7 +4,7 @@ extern void *fn_8001285C();
 extern s32 lbl_80558CDC;
 extern s32 fn_8001D020(s32, s32, s32, const char *, s32, s32, f32);
 
-extern char lbl_802FD6D8[];
+extern char sRealStatInvalidCompareFmt[];
 extern const char lbl_80558CD0;
 extern u8 lbl_8055D5D8;
 extern void Abend_Log(const char *, ...);
@@ -463,7 +463,7 @@ s32 evaluateFloatStat(s32 arg0, f32 threshold) {
     {
         s32 logBits = getStatTypeWord((void *)arg0) & 0x60000;
         s32 logValue = getStatTypeWord((void *)arg0);
-        ((void (*)(const char *, ...))Abend_Panic)(lbl_802FD6D8, logValue, logBits);
+        ((void (*)(const char *, ...))Abend_Panic)(sRealStatInvalidCompareFmt, logValue, logBits);
     }
 compare_greater:
     return threshold > limit;
@@ -770,7 +770,7 @@ void fn_8001C714(void) {
 #pragma processor 750
 #pragma scheduling invalid_target
 s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    extern char lbl_802FD6D8[];
+    extern char sRealStatInvalidCompareFmt[];
     extern char lbl_80558CA4;
     extern char lbl_80558CAC;
     extern char lbl_80558CB4;
@@ -783,7 +783,7 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern int boundedSprintf();
     extern int fn_800122B4();
     extern s32 fn_802E317C(const char *);
-    char *base = lbl_802FD6D8;
+    char *base = sRealStatInvalidCompareFmt;
     s32 a3 = arg3;
     s32 a2 = arg2;
     s32 a1 = arg1;
@@ -869,7 +869,7 @@ check:
 #pragma scheduling on
 /* Initializes the statistics memory-card save system: allocates the stats buffer, sets up per-slot descriptors and the archive descriptor, registers them for async load/save, and marks the system active. */
 void fn_8001C9C4(void) {
-    char *base = lbl_802FD6D8;
+    char *base = sRealStatInvalidCompareFmt;
     s32 slotOffset;
     void **slotDescPtr;
     s32 slotIndex;
@@ -940,7 +940,7 @@ void fn_8001CAF8(void) {
 
 extern s32 *fn_8001C4E0(s32);
 extern int stricmp(const char *, const char *);
-extern char lbl_802FD6D8[];
+extern char sRealStatInvalidCompareFmt[];
 extern char lbl_80558CD8;
 extern void *lbl_8055D5D4;
 extern void *lbl_8055E050;
@@ -969,7 +969,7 @@ extern void *lbl_8055E050;
     f32 floatValue;
 
     /* Look up a named config node and read its int/float value for the archive context. */
-    stringBase = lbl_802FD6D8;
+    stringBase = sRealStatInvalidCompareFmt;
     if (name == 0) {
         return 0;
     }
