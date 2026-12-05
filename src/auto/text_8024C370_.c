@@ -386,7 +386,7 @@ unsigned int fn_8024C768(void)
 
   return ((unsigned int) (((-1) - (var_r16 & 0xFFFF)) | (var_r16 + 1))) >> 0x1FU;
 }
-void initPlayerSlotNames(int arg0) {
+/* Initialize the 4 player/slot display entries: for each slot copy a localized resource name (max 0x12 bytes) and either clear its data or format a score string, setting the per-slot flag. */ void initPlayerSlotNames(int arg0) {
     /* Initialize 4 player/slot entries: copy a resource name (0x12 bytes) into lbl_80498A58, fill/clear per-slot data in lbl_80498AA0, and set the per-slot flag in lbl_8055F2D0. */
     extern char lbl_80498A58[];
     extern char lbl_80498AA0[];
