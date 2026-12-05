@@ -31,7 +31,7 @@ public:
 extern s32 lbl_8055E3C4;
 extern "C" void** betaresLayout;
 extern "C" void** betares2Layout;
-extern "C" void** lbl_8055D604;
+extern "C" void** laptitleLayout;
 extern "C" void** betalytLayout;
 extern "C" void** betalyt2Layout;
 
@@ -153,7 +153,7 @@ extern "C" void fn_8001DB54(void) {
     betalyt2Layout = (void**)fn_80145E70((void*)(base + 0xC));
     betaresLayout = (void**)fn_80145E70((void*)(base + 0x1C));
     betares2Layout = (void**)fn_80145E70((void*)(base + 0x28));
-    lbl_8055D604 = (void**)fn_80145E70((void*)(base + 0x38));
+    laptitleLayout = (void**)fn_80145E70((void*)(base + 0x38));
 
     object = operatorNew(0xC, (void*)(base + 0x48));
     if (object != 0) {
@@ -213,7 +213,7 @@ extern "C" s32 fn_8001DD2C(s32 object, s32 deleteFlag) {
 #define sBetalyt2Layout    betalyt2Layout
 #define sBetaresLayout     betaresLayout
 #define sBetares2Layout    betares2Layout
-#define sLaptitleLayout    lbl_8055D604
+#define sLaptitleLayout    laptitleLayout
 #define sHudOverlays       lbl_80358680
 
 /* HUD/race-overlay teardown: destroy every layout pane container and HUD
@@ -742,7 +742,7 @@ extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
     work.thresholds[1] = *src++;
     work.thresholds[2] = *src++;
     work.thresholds[3] = *src++;
-    widget = *((void* volatile*)&lbl_8055D604);
+    widget = *((void* volatile*)&laptitleLayout);
     if (widget != 0 && delta < *(f32*)&work.thresholds[3]) {
         s32 row = 0;
         do {
