@@ -1264,7 +1264,7 @@ extern void gxDrawPictureAt(void *,int,float,float,float);
 extern void setSavedFadeColor(unsigned int);
 extern void HomeMenu_applySavedFade(int);
 extern void fn_8022EDB8(void);
-extern void fn_8022ED00(void *);
+extern void pushUIContext(void *);
 extern void *getCurrentUIContext(void);
 #pragma push
 #pragma processor 750
@@ -1306,7 +1306,7 @@ extern void *getCurrentUIContext(void);
             if(index!=current) {
                 if(current!=-1) fn_8022EDB8();
                 current=index;
-                fn_8022ED00((char*)base+index*0x3c+0x6a0);
+                pushUIContext((char*)base+index*0x3c+0x6a0);
             }
             if (*(float *)((char*)obj+0x20)>=zero) alpha=one-*(float *)((char*)obj+0x20);
             else if (*(float *)((char*)obj+0x1c)>=zero) alpha=*(float *)((char*)obj+0x1c);
@@ -1327,7 +1327,7 @@ extern void *getCurrentUIContext(void);
                 c=*(int *)((char*)obj+8); b=*(int *)((char*)obj+4); a=*(int *)((char*)obj+0x238);
                 result=((struct VObj2 *)obj)->f78();
                 (*(void (**)(void *,int,int,int,int,int,int,float))((char*)base+0x444))(&state,a,b,c,result,*(int *)((char*)obj+0x10)-c,0,innerAlpha);
-                fn_8022ED00(&state);
+                pushUIContext(&state);
             }
             ((struct VObj2 *)obj)->f28();
             if(pushed) fn_8022EDB8();

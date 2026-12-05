@@ -28,7 +28,7 @@ extern void fn_80128668(void *);  /* free */
 extern void *fn_8022EC7C(void);
 extern void *fn_8022ECC0(s32);
 
-/* One entry of the UI draw-context stack (pushed by fn_8022ED00, popped by
+/* One entry of the UI draw-context stack (pushed by pushUIContext, popped by
  * fn_8022EDB8, current one from getCurrentUIContext); the game names the 0x3c-byte
  * object "UIContext" (lbl_80340344) and allocates it from "UIContext::pool".
  * The matrix is 3x3 row-major; composing two contexts (UIContext_combine) multiplies
@@ -182,7 +182,7 @@ void *fn_8022ECC0(s32 value) {
 }
 
 /* Append a newly allocated UI context node to the global UI context list. */
-void fn_8022ED00(void) {
+void pushUIContext(void) {
     s32 *node = (s32 *)((void *(*)(void))fn_8022ECC0)();
     if (((s32 *)lbl_8055F004)[1] == 0) {
         ((s32 *)lbl_8055F004)[0] = (s32)node;
@@ -231,7 +231,7 @@ void *fn_8022EDE4(f32 *proto, f32 brightness) {
      * of the draw transform `proto` -- its 3x3 matrix and the three offsets, the
      * first 0x30 bytes of a UIContext, word by word through two temporaries --
      * with the given brightness and scale and rate both 1.0.  Callers push the
-     * result (fn_8022ED00) to draw a widget in this new context. */
+     * result (pushUIContext) to draw a widget in this new context. */
     s32 t0 = 0;
     s32 *dst = (s32 *)UIContext_New();
     s32 *src = (s32 *)proto;
@@ -298,7 +298,7 @@ void fn_8022EE9C(void) {
  * (dst->mtx = left->mtx * right->mtx), the draw offsets add and the three
  * factors (brightness, scale, rate) multiply.  Callers build a widget's own
  * context, combine it with the current one (getCurrentUIContext) and push the result
- * (fn_8022ED00) for the widget to draw in.  When `dst` is one of the inputs
+ * (pushUIContext) for the widget to draw in.  When `dst` is one of the inputs
  * every product goes through a temporary first, so nothing is overwritten
  * before the last row that reads it. */
 /* Combine two UI draw-contexts into dst: multiply the 3x3 matrices (dst = left * right), add the position offsets and multiply the brightness/scale/rate factors. Aliasing dst with an input is handled by staging every matrix product in a temporary before storing. */ void UIContext_combine(UIContext *dst, const UIContext *left, const UIContext *right) {

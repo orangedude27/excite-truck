@@ -399,7 +399,7 @@ extern "C" s32 fn_80217C4C(s32);
 extern "C" s32 selectPreviousMenuEntry(s32);
 extern "C" s32 getCurrentUIContext(void);
 extern "C" void UIContext_combine(void *, s32, s32);
-extern "C" void fn_8022ED00(void *);
+extern "C" void pushUIContext(void *);
 extern "C" void fn_8022EDB8(void);
 extern "C" void drawTexturedQuad(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 
@@ -1681,7 +1681,7 @@ extern "C" s32 fn_8021A9A4(void *arg0) {
     s32 *cursor = *(s32 **)(p + 0x254);
     if (cursor && *cursor == *(s32 *)(p + 0x258)) selected = 1;
     if (((u8 *)fn_80216708())[0] == 0 && selected == 0) transform.x *= lbl_805634E8;
-    fn_8022ED00((s32 *)&transform);
+    pushUIContext((s32 *)&transform);
     s32 height;
     s32 boxSpan;
     s32 width;
@@ -2173,7 +2173,7 @@ extern "C" void fn_8021B944(void *arg0) {
     u8 localContext[0x40];
     if (*(void **)((u8 *)arg0 + 0x370) != 0) {
         UIContext_combine(localContext, (s32)*(void **)((u8 *)arg0 + 0x370), getCurrentUIContext());
-        fn_8022ED00(localContext);
+        pushUIContext(localContext);
     }
     drawWidgetText(arg0);
     if (*(void **)((u8 *)arg0 + 0x370) != 0) {
@@ -2256,7 +2256,7 @@ extern "C" void fn_8022A8E4(s32);
 extern "C" void initColumnWidget(void *, s32, s32, s32, s32, void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 getCurrentUIContext(void);
 extern "C" void UIContext_combine(void *, s32, s32);
-extern "C" void fn_8022ED00(void *);
+extern "C" void pushUIContext(void *);
 extern "C" void fn_8022EDB8(void);
 #pragma push
 #pragma small_data off
@@ -6303,7 +6303,7 @@ inner_body:
     ((void (*)(void *, void *, f32, f32))fn_80015A20)(
         &sp38, &stack.sp20, temp_f1_2, temp_f2);
     fn_80015B20(temp_r28, &sp38, temp_r28);
-    fn_8022ED00(temp_r28);
+    pushUIContext(temp_r28);
 
     callWidth = *(s32 *)((u8 *)temp_r25 + 0x248);
     callScale = *(f32 *)((u8 *)temp_r25 + 0x250);
@@ -6823,7 +6823,7 @@ extern "C" void fn_80223C20(void *widget) {
     *(f32 *)((u8 *)*(void **)((u8 *)widget + 0x260) + 0x30) = 1.0f - *(f32 *)((u8 *)widget + 0x25C);
     if (*(f32 *)((u8 *)*(void **)((u8 *)widget + 0x260) + 0x30) > zero && *(s32 *)((u8 *)widget + 0x250) != 0) {
         UIContext_combine(localContext, (s32)*(void **)((u8 *)widget + 0x260), getCurrentUIContext());
-        fn_8022ED00(localContext);
+        pushUIContext(localContext);
         gxDrawPicture(*(s32 *)((u8 *)widget + 0x250), 0,
             *(f32 *)((u8 *)widget + 0x244), *(f32 *)((u8 *)widget + 0x248), zero,
             *(f32 *)((u8 *)widget + 0x254), *(f32 *)((u8 *)widget + 0x258));
@@ -7278,7 +7278,7 @@ extern "C" void renderIntensityFade(void *arg0) {
     else
         *(f32 *)(*(u8 **)(self + 0x284) + 0x30) = (*(s32 *)(self + 0x248) == 1) ? lbl_805634A4 : lbl_805634A8;
     UIContext_combine(*(void **)(self + 0x288), getCurrentUIContext(), (s32)*(u32 *)(self + 0x284));
-    fn_8022ED00(*(void **)(self + 0x288));
+    pushUIContext(*(void **)(self + 0x288));
     s32 delta;
     s32 rem;
     rem = *(s32 *)(self + 0x10) - *(s32 *)(self + 8);
@@ -7465,7 +7465,7 @@ extern "C" void fn_80224E74(void *this_) {
     f32 half = lbl_805634C4;
     if (TB(0x299, u8) != 0) {
         UIContext_combine(tmp, TB(0x29C, s32), getCurrentUIContext());
-        fn_8022ED00(tmp);
+        pushUIContext(tmp);
     }
     s32 h = ((DummyTextBoxV *)this_)->g28();
     s32 x0 = TB(8, s32);
@@ -8184,7 +8184,7 @@ extern "C" void fn_80226B6C(void *arg0) {
         s32 value = getCurrentUIContext();
         UIContext_combine(scratch + 0x30,
                     (s32)*(void **)(p + 0x248), value);
-        fn_8022ED00(scratch + 0x30);
+        pushUIContext(scratch + 0x30);
         f32 a = *(f32 *)(p + 0x258);
         f32 b = *(f32 *)(p + 0x254);
         gxDrawPicture(*(s32 *)(p + 0x244), 0, -a * lbl_805634C4,
@@ -8278,7 +8278,7 @@ extern "C" void fn_80226F94(void *arg0) {
 
     if (widget->useMatrix != 0) {
         UIContext_combine(matrixScratch, widget->matrixValue, getCurrentUIContext());
-        fn_8022ED00(matrixScratch);
+        pushUIContext(matrixScratch);
     }
     screenToCentered(&widget->x, &widget->y, widget->width, widget->height);
     if (widget->drawable != 0 && widget->index >= 0 && widget->index < 0xF) {
@@ -8461,7 +8461,7 @@ extern "C" void fn_802272D4(void *arg0) {
         Rot3Vec(m, (RotV3 *)(u32)&v, (RotV3 *)(u32)&t);
         m[9] += t.x; m[10] += t.y; m[11] += t.z;
         *(f32 *)(*(u8 **)(p + 0x260) + 0x30) = lbl_805634E8 + lbl_80563560 * *(f32 *)(p + 0x268);
-        fn_8022ED00(*(void **)(p + 0x260));
+        pushUIContext(*(void **)(p + 0x260));
         drawTexturedQuad(*(s32 *)(p + 0x254), -1, *(f32 *)(p + 0x244), *(f32 *)(p + 0x248), *(f32 *)(p + 0x24C), *(f32 *)(p + 0x250), 0.0f, 0.0f, 1.0f, 1.0f);
         drawTexturedQuad(*(s32 *)(p + 0x254), -1, *(f32 *)(p + 0x244) - (f32)screenWidthPx, *(f32 *)(p + 0x248), *(f32 *)(p + 0x24C), *(f32 *)(p + 0x250), 0.0f, 0.0f, 1.0f, 1.0f);
         drawTexturedQuad(*(s32 *)(p + 0x254), -1, *(f32 *)(p + 0x244), *(f32 *)(p + 0x248) - (lbl_805634E4 + (f32)screenHeightPx), *(f32 *)(p + 0x24C), *(f32 *)(p + 0x250), 0.0f, 0.0f, 1.0f, 1.0f);
