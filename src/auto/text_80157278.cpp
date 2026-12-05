@@ -2309,43 +2309,46 @@ extern "C" s32 fn_8015A404(void *car) {
 }
 
 #pragma scheduling invalid_target
-extern "C" void resetBonusTrackerState(void *player) {
-    // Reset a frame-driven player: clear each 0x38-byte record, run the v31 reset hook, then restore the ramp/tail defaults.
+extern "C" void resetBonusTrackerState(void *arg0) {
+    /* Resets a bonus tracker: clears every 0x38-byte pending record in the
+       tracker's record table, restores the 0/1 accumulator fields, runs the
+       subclass reset hook (v31), then re-arms the eight score-slots at +0x26C
+       (score 0, target -1000.0f, active) and the -100.0f tail value. */
     extern f32 lbl_80561750, lbl_80561754, lbl_805617AC, lbl_805617B0;
-    struct PlayerIf { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual f32 v18(s32); virtual f32 v19(s32); virtual void v20(); virtual s32 v21(); virtual void v22(); virtual s32 v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual s32 v29(); virtual void v30(); virtual s32 v31(); };
-    f32 zeroValue;
-    int entryIndex=0, entryOffset=0;
+    struct TrackerIf { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual f32 v18(s32); virtual f32 v19(s32); virtual void v20(); virtual s32 v21(); virtual void v22(); virtual s32 v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual s32 v29(); virtual void v30(); virtual s32 v31(); };
+    f32 zeroFloat;
+    int recordIndex=0, recordOffset=0;
     int zeroWord=0;
-    zeroValue=0.0f;
+    zeroFloat=0.0f;
     goto check;
 loop:
-    entryIndex++;
-    *(int *)(*(volatile char **)((char *)player+8)+entryOffset)=zeroWord;
-    *(int *)(*(volatile char **)((char *)player+8)+entryOffset+4)=zeroWord;
-    *(int *)(*(volatile char **)((char *)player+8)+entryOffset+8)=zeroWord;
-    *(f32 *)(*(volatile char **)((char *)player+8)+entryOffset+0xc)=zeroValue;
-    entryOffset+=0x38;
+    recordIndex++;
+    *(int *)(*(volatile char **)((char *)arg0+8)+recordOffset)=zeroWord;
+    *(int *)(*(volatile char **)((char *)arg0+8)+recordOffset+4)=zeroWord;
+    *(int *)(*(volatile char **)((char *)arg0+8)+recordOffset+8)=zeroWord;
+    *(f32 *)(*(volatile char **)((char *)arg0+8)+recordOffset+0xc)=zeroFloat;
+    recordOffset+=0x38;
 check:
-    if(entryIndex<*(int *)((char *)player+0xc)) goto loop;
-    f32 fullValue, resetValue;
-    resetValue=lbl_80561754;
-    fullValue=lbl_80561750;
-    *(int *)((char *)player+0x264)=zeroWord; *(int *)((char *)player+0x260)=zeroWord;
-    *(f32 *)((char *)player+0x254)=resetValue; *(f32 *)((char *)player+0x25c)=fullValue;
-    ((PlayerIf *)player)->v31();
+    if(recordIndex<*(int *)((char *)arg0+0xc)) goto loop;
+    f32 oneValue, zeroValue;
+    zeroValue=lbl_80561754;
+    oneValue=lbl_80561750;
+    *(int *)((char *)arg0+0x264)=zeroWord; *(int *)((char *)arg0+0x260)=zeroWord;
+    *(f32 *)((char *)arg0+0x254)=zeroValue; *(f32 *)((char *)arg0+0x25c)=oneValue;
+    ((TrackerIf *)arg0)->v31();
     f32 tailValue, rampValue;
     rampValue=lbl_805617AC;
     tailValue=lbl_805617B0;
-    *(int *)((char *)player+0x26c)=zeroWord;
-    *(f32 *)((char *)player+0x270)=rampValue; *(char *)((char *)player+0x274)=1;
-    *(int *)((char *)player+0x278)=zeroWord; *(f32 *)((char *)player+0x27c)=rampValue; *(char *)((char *)player+0x280)=1;
-    *(int *)((char *)player+0x284)=zeroWord; *(f32 *)((char *)player+0x288)=rampValue; *(char *)((char *)player+0x28c)=1;
-    *(int *)((char *)player+0x290)=zeroWord; *(f32 *)((char *)player+0x294)=rampValue; *(char *)((char *)player+0x298)=1;
-    *(int *)((char *)player+0x29c)=zeroWord; *(f32 *)((char *)player+0x2a0)=rampValue; *(char *)((char *)player+0x2a4)=1;
-    *(int *)((char *)player+0x2a8)=zeroWord; *(f32 *)((char *)player+0x2ac)=rampValue; *(char *)((char *)player+0x2b0)=1;
-    *(int *)((char *)player+0x2b4)=zeroWord; *(f32 *)((char *)player+0x2b8)=rampValue; *(char *)((char *)player+0x2bc)=1;
-    *(int *)((char *)player+0x2c0)=zeroWord; *(f32 *)((char *)player+0x2c4)=rampValue; *(char *)((char *)player+0x2c8)=1;
-    *(int *)((char *)player+0x2cc)=zeroWord; *(char *)((char *)player+0x2d1)=0; *(f32 *)((char *)player+0x2d4)=tailValue;
+    *(int *)((char *)arg0+0x26c)=zeroWord;
+    *(f32 *)((char *)arg0+0x270)=rampValue; *(char *)((char *)arg0+0x274)=1;
+    *(int *)((char *)arg0+0x278)=zeroWord; *(f32 *)((char *)arg0+0x27c)=rampValue; *(char *)((char *)arg0+0x280)=1;
+    *(int *)((char *)arg0+0x284)=zeroWord; *(f32 *)((char *)arg0+0x288)=rampValue; *(char *)((char *)arg0+0x28c)=1;
+    *(int *)((char *)arg0+0x290)=zeroWord; *(f32 *)((char *)arg0+0x294)=rampValue; *(char *)((char *)arg0+0x298)=1;
+    *(int *)((char *)arg0+0x29c)=zeroWord; *(f32 *)((char *)arg0+0x2a0)=rampValue; *(char *)((char *)arg0+0x2a4)=1;
+    *(int *)((char *)arg0+0x2a8)=zeroWord; *(f32 *)((char *)arg0+0x2ac)=rampValue; *(char *)((char *)arg0+0x2b0)=1;
+    *(int *)((char *)arg0+0x2b4)=zeroWord; *(f32 *)((char *)arg0+0x2b8)=rampValue; *(char *)((char *)arg0+0x2bc)=1;
+    *(int *)((char *)arg0+0x2c0)=zeroWord; *(f32 *)((char *)arg0+0x2c4)=rampValue; *(char *)((char *)arg0+0x2c8)=1;
+    *(int *)((char *)arg0+0x2cc)=zeroWord; *(char *)((char *)arg0+0x2d1)=0; *(f32 *)((char *)arg0+0x2d4)=tailValue;
 }
 #pragma scheduling on
 // End of this tree-run bonus tracker, called with the tracker and the player
