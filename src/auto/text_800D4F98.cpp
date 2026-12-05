@@ -9147,7 +9147,7 @@ queued_write:
     return (void *)result;
 }
 
-extern "C" s32 fn_800B1EB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
+extern "C" s32 vfReadFile(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     /* Read data from an open file handle under volume lock, storing bytes read in *arg4 and propagating errors. */
     u32 bytesRead;
     s32 result;
@@ -12330,12 +12330,12 @@ extern "C" s32 VFipf2_fopen(s32 path, s32 modeStr) {
     return ((s32 (*)(s32, s32))fn_800B73CC)(result, handle);
 }
 
-extern "C" s32 fn_800B1EB8(s32, s32, s32, s32, s32 *);
+extern "C" s32 vfReadFile(s32, s32, s32, s32, s32 *);
 extern "C" s32 fn_800B75C4(s32 buffer, s32 size, s32 count, s32 file) {
     /* fread-style convenience wrapper: forwards to the locked file-read helper
        and returns the number of bytes actually read (its error code is ignored). */
     s32 bytesRead;
-    fn_800B1EB8(buffer, size, count, file, &bytesRead);
+    vfReadFile(buffer, size, count, file, &bytesRead);
     return bytesRead;
 }
 

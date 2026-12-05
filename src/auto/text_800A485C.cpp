@@ -2214,25 +2214,26 @@ extern "C" s32 fn_800A7774(void *a, void *out, void *base, void *data, u16 count
     u32 n = (u32)count / step;
     if (n == 0) return 0x1e;
     if (n == 1) {
-        flags = *(u16 *)b & 0xfffc;
         *(void **)(b + 0x24) = b; *(void **)(b + 0x20) = b;
         *(u32 *)(b + 4) = (u32)data; *(u32 *)(b + 8) = (u32)data;
         *(u32 *)(b + 12) = 0; *(u32 *)(b + 16) = 0; *(u32 *)(b + 20) = (u32)sizearg;
         *(s32 *)(b + 24) = -1; *(u16 *)(b + 2) = 0; *(u32 *)(b + 28) = 0;
+        flags = *(u16 *)b & 0xfffc;
         *(u16 *)b = flags;
         if (flag) *(u16 *)b = flags | 4; else *(u16 *)b = flags & ~4;
         return 0;
     }
     rem = (u32)count % step;
     last = ((u32)count - rem) - step;
-    flags = *(u16 *)b & 0xfffc;
     end = b + last * 40;
     advance = step * 40;
     p = b + advance;
     *(u32 *)(b + 4) = (u32)data; *(u32 *)(b + 8) = (u32)data;
     *(u32 *)(b + 12) = 0; *(u32 *)(b + 16) = 0; *(u32 *)(b + 20) = (u32)sizearg;
     *(void **)(b + 0x24) = end; *(void **)(b + 0x20) = p;
-    *(s32 *)(b + 24) = -1; *(u16 *)(b + 2) = 0; *(u32 *)(b + 28) = 0; *(u16 *)b = flags;
+    *(s32 *)(b + 24) = -1; *(u16 *)(b + 2) = 0; *(u32 *)(b + 28) = 0;
+    flags = *(u16 *)b & 0xfffc;
+    *(u16 *)b = flags;
     if (flag) *(u16 *)b = flags | 4; else *(u16 *)b = flags & ~4;
     stride = step << 9;
     i = step;
@@ -2248,8 +2249,8 @@ extern "C" s32 fn_800A7774(void *a, void *out, void *base, void *data, u16 count
         p += advance; d += stride; i += step;
     }
     {
-        u32 prevOff = (-(s32)(step * 2) - (s32)rem) + (s32)count;
-        u32 last2 = ((u32)count - rem) - step;
+        u32 prevOff = ((u32)count - rem - step) - step;
+        s32 last2 = ((s32)count - (s32)rem) - (s32)step;
         u8 *q = b + last2 * 40;
         *(void **)(q + 0x24) = (void *)(b + prevOff * 40);
         *(void **)(q + 0x20) = b;
@@ -2259,7 +2260,7 @@ extern "C" s32 fn_800A7774(void *a, void *out, void *base, void *data, u16 count
         *(u16 *)end &= 0xfffc;
         if (flag) *(u16 *)end |= 4; else *(u16 *)end &= ~4;
     }
-    return 0;
+return 0;
 }
 
 extern "C" s32 VFiPFCACHE_SearchForPage(s32 arg0, s32 arg1, s32 arg2) {
@@ -9148,7 +9149,7 @@ queued_write:
     return (void *)result;
 }
 
-extern "C" s32 fn_800B1EB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
+extern "C" s32 vfReadFile(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     /* Read data from an open file handle under volume lock, storing bytes read in *arg4 and propagating errors. */
     u32 bytesRead;
     s32 result;
@@ -12331,12 +12332,12 @@ extern "C" s32 VFipf2_fopen(s32 path, s32 modeStr) {
     return ((s32 (*)(s32, s32))fn_800B73CC)(result, handle);
 }
 
-extern "C" s32 fn_800B1EB8(s32, s32, s32, s32, s32 *);
+extern "C" s32 vfReadFile(s32, s32, s32, s32, s32 *);
 extern "C" s32 fn_800B75C4(s32 buffer, s32 size, s32 count, s32 file) {
     /* fread-style convenience wrapper: forwards to the locked file-read helper
        and returns the number of bytes actually read (its error code is ignored). */
     s32 bytesRead;
-    fn_800B1EB8(buffer, size, count, file, &bytesRead);
+    vfReadFile(buffer, size, count, file, &bytesRead);
     return bytesRead;
 }
 
