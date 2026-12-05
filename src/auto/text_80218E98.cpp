@@ -2974,23 +2974,27 @@ extern "C" void fn_8021CB4C(void *arg0, s32 arg1) {
  * and draw it there.  The integer scratch registers hold the centred screen
  * position first, then the tab's screen position. */
 extern "C" void drawSlider(void *widget) {
-    register s32 screenX;
-    register s32 screenY;
+    /* Draw a slider: its track picture centred at the widget's box (raised by the
+     * track art's 8-pixel offset), then its tab picture moved along the track by
+     * value * (track width - tab width).  The integer scratch registers hold the
+     * centred screen position first, then the tab's screen position. */
+    register s32 centeredX;
+    register s32 centeredY;
     f32 drawX;
     f32 drawY;
-    register f32 scrollRate;
-    screenX = *(s32 *)((u8 *)widget + 4) - screenWidthPx / 2;
-    drawX = (f32)screenX;
-    screenY = screenHeightPx / 2 - *(s32 *)((u8 *)widget + 8);
-    drawY = (f32)screenY;
+    register f32 value;
+    centeredX = *(s32 *)((u8 *)widget + 4) - screenWidthPx / 2;
+    drawX = (f32)centeredX;
+    centeredY = screenHeightPx / 2 - *(s32 *)((u8 *)widget + 8);
+    drawY = (f32)centeredY;
     gxDrawPictureAt(*(s32 *)((u8 *)widget + 0x24C), 0,
                 drawX, drawY - 8.0f, 0.0f);
-    scrollRate = (*(V24x **)((u8 *)widget + 0x248))->get();
-    screenX = ((VfObj *)widget)->vf28();
-    screenY = *(s32 *)((u8 *)widget + 0x254);
-    screenX = (s32)(scrollRate * (f32)(screenX - screenY));
+    value = (*(V24x **)((u8 *)widget + 0x248))->get();
+    centeredX = ((VfObj *)widget)->vf28();
+    centeredY = *(s32 *)((u8 *)widget + 0x254);
+    centeredX = (s32)(value * (f32)(centeredX - centeredY));
     screenToCentered(&drawX, &drawY,
-                screenX + *(s32 *)((u8 *)widget + 4),
+                centeredX + *(s32 *)((u8 *)widget + 4),
                 3 + *(s32 *)((u8 *)widget + 8));
     gxDrawPictureAt(*(s32 *)((u8 *)widget + 0x250), 0, drawX, drawY, 0.0f);
 }
