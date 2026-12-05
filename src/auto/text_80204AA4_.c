@@ -14,7 +14,7 @@ extern char lbl_802F9D68[];
 extern char lbl_8033BBA0[];
 extern int *sDifficultyInfo;
 extern int sContestNameExcite;
-extern int lbl_8055B470;
+extern int sContestNameZone;
 extern int lbl_8055B478;
 extern signed char sDifficultyReady;
 extern int stricmp(const char *, const char *);
@@ -29,7 +29,7 @@ int *getSceneContestName(void) {
     int value = *(int *)((char *)getContestSlotEntry() + 8);
     switch (value) {
     case 0x180302: return &sContestNameExcite; /* "excite" */
-    case 0x180201: return &lbl_8055B470; /* "zone" */
+    case 0x180201: return &sContestNameZone; /* "zone" */
     case 0x180303: return &lbl_8055B478; /* "fs" */
     default: return 0;
     }
