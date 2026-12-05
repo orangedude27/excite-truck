@@ -122,7 +122,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern "C" void fn_80298BBC(void*);
   extern "C" void fn_8029BA8C(void*);
       extern "C" void fn_80299628(void*);
-  extern "C" void fn_8029871C(void*, void*, float);
+  extern "C" void updateEmitterSlot(void*, void*, float);
     extern "C" void fn_8029840C(void*, int);
     extern "C" double fn_8002F234(float);
   extern "C" float randFloatInRange(int, float, float);
@@ -381,7 +381,7 @@ extern "C" void fn_802982A8(void *texPattern) {
   extern "C" void fn_8029BA8C(void*);
     extern "C" void fn_80299628(void*);
 extern void* lbl_8055F7D8;
-extern "C" void fn_8029871C(void*, void*, float);
+extern "C" void updateEmitterSlot(void*, void*, float);
 extern "C" void fn_802982C0(void *slotPool) {
     /* Updates each active (+0x28 != 0) 0x2C-byte slot in the 4-slot pool for the current frame delta time. */
     float deltaTime = fn_801E7E24();
@@ -389,7 +389,7 @@ extern "C" void fn_802982C0(void *slotPool) {
     int i = 0;
     do {
         if (*(unsigned char *)((char *)slot + 0x28) != 0) {
-            fn_8029871C(slotPool, slot, deltaTime);
+            updateEmitterSlot(slotPool, slot, deltaTime);
         }
         i += 1;
         slot = (char *)slot + 0x2c;
@@ -502,7 +502,7 @@ extern "C" int fn_802984D0(void* unused, void* arg1, void* arg2, void* arg3, voi
  * by fn_802982C0: retire the slot once its remaining lifetime is shorter than
  * deltaTime, otherwise age it and emit a particle at a position scattered
  * randomly inside the disc spanned by the slot's two direction vectors. */
-extern "C" void fn_8029871C(void *slotPool, void *slot, float deltaTime) {
+extern "C" void updateEmitterSlot(void *slotPool, void *slot, float deltaTime) {
     char *entry = (char *)slot;
     float timeLeft = *(float *)(entry + 0x24);
     if (deltaTime > timeLeft) {
@@ -2809,7 +2809,7 @@ extern "C" void* fn_802988A4(void* arg0) {
     int i;
     float f31v;
     float f30v;
-    register void* tmp;
+    void* tmp;
     void* info;
     count = fn_80287B14();
     tmp = operatorNewArray((count << 5) + 0x10, &lbl_803494A4);
