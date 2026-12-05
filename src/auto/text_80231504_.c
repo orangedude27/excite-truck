@@ -1430,9 +1430,9 @@ extern IndexList_802F9FF0 gQuadIndexList; /* shared quad index list for glyph bi
 /* Build and submit a textured quad for one font glyph (spaces draw nothing): four
  * Pack6 vertices are filled from the corner positions (x0,y0)-(x1,y1), a common depth
  * and the glyph's UV rectangle, then drawn with the shared quad index list. */
-void renderGlyphQuad(void *fontArg, s32 glyphIndex, f32 x0, f32 y0, f32 x1, f32 y1, f32 z) {
-    register void *font = fontArg;
-    s32 glyphInfo[2];
+/* Build and submit a textured quad for one font glyph (spaces draw nothing): four Pack6 vertices from the corner positions, common depth and the glyph's UV rectangle, drawn with the shared quad index list. */ void renderGlyphQuad(void *fontObject, s32 glyphIndex, f32 x0, f32 y0, f32 x1, f32 y1, f32 z) {
+    register void *font = fontObject;
+    s32 glyphData[2];
     u8 vertex11[0x18];
     u8 vertex01[0x18];
     u8 vertex10[0x18];
@@ -1440,16 +1440,16 @@ void renderGlyphQuad(void *fontArg, s32 glyphIndex, f32 x0, f32 y0, f32 x1, f32 
     IndexList_802F9FF0 indices;
     u8 *glyph;
     if (glyphIndex != 0x20) {
-        glyphInfo[0] = glyphIndex * 0x1C;
-        glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
-        glyphInfo[1] = gCurrentDrawColor;
-        fillVertex(vertex00, glyphInfo[1], x0, y0, z, *((f32 *) (glyph + 0xC)), *((f32 *) (glyph + 0x10)));
-        glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
-        fillVertex(vertex10, glyphInfo[1], x1, y0, z, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x10)));
-        glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
-        fillVertex(vertex01, glyphInfo[1], x0, y1, z, *((f32 *) (glyph + 0xC)), *((f32 *) (glyph + 0x18)));
-        glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
-        fillVertex(vertex11, glyphInfo[1], x1, y1, z, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x18)));
+        glyphData[0] = glyphIndex * 0x1C;
+        glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphData[0];
+        glyphData[1] = gCurrentDrawColor;
+        fillVertex(vertex00, glyphData[1], x0, y0, z, *((f32 *) (glyph + 0xC)), *((f32 *) (glyph + 0x10)));
+        glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphData[0];
+        fillVertex(vertex10, glyphData[1], x1, y0, z, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x10)));
+        glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphData[0];
+        fillVertex(vertex01, glyphData[1], x0, y1, z, *((f32 *) (glyph + 0xC)), *((f32 *) (glyph + 0x18)));
+        glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphData[0];
+        fillVertex(vertex11, glyphData[1], x1, y1, z, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x18)));
         indices = gQuadIndexList;
         ((void (*)(void *, s32, u16 *, s32))DrawList_SubmitTriangles)(vertex00, 4, indices.idx, 6);
     }
