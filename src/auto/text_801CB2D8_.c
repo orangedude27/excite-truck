@@ -388,7 +388,7 @@ int fn_801CB900(int *statSlot, int statType) {
 extern char lbl_80337AC8[];
 extern char lbl_80338010[];
 extern void *operatorNew(s32, void *);
-extern s32 fn_80012854(void);
+extern s32 getContestSlotCount(void);
 extern void *fn_8001C070(void *, s32, s32, s32, s32);
 extern void *fn_8001BE94(void *, s32, s32, s32, s32);
 extern void fn_8001BC38(void *, s32, s32, s32, s32);
@@ -435,7 +435,7 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
             c.best2 = -1;
             c.best = -1;
             for (c.j = 0; c.j < 3; c.j++) {
-                for (c.i = 0; c.i < fn_80012854(); c.i++) {
+                for (c.i = 0; c.i < getContestSlotCount(); c.i++) {
                     if (c.i == *(s32 *)c.arg1 && c.j == *(s32 *)((char *)c.arg1 + 4)) {
                         continue;
                     }
@@ -481,7 +481,7 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
             c.best2 = -1;
             c.best = -1;
             for (c.j = 0; c.j < 3; c.j++) {
-                for (c.i = 0; c.i < fn_80012854(); c.i++) {
+                for (c.i = 0; c.i < getContestSlotCount(); c.i++) {
                     if (c.i == *(s32 *)c.arg1 && c.j == *(s32 *)((char *)c.arg1 + 4)) {
                         continue;
                     }

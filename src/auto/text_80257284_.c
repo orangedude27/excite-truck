@@ -29,7 +29,7 @@ char *getEventEnvironName(void *);
 char *getEventDisplayName(void *);
 extern int stricmp(const char *, const char *);
 extern char gNameKey[4];
-int fn_80012854(void);
+int getContestSlotCount(void);
 void *fn_8001285C(int);
 void *fn_80007FF0(void *);
 void *getEventNameById(void *);
@@ -308,7 +308,7 @@ extern "C" void fn_802576EC(void *arg0) {
         key = (char *)UITable_ReadCellText(self + 0x1C, *(int *)(self + 0x4C), 1, 0);
         ((void (*)(void *))fn_8022D76C)(self + 0x54);
         i = 0;
-        while (i < fn_80012854()) {
+        while (i < getContestSlotCount()) {
             entry = (char *)fn_8001285C(i);
             obj = *(MatchDispatch **)(entry + 0x20);
             if (obj->matches(gNameKey) != 0) {

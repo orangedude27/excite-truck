@@ -7,7 +7,7 @@ extern void *fn_801E87A8(void);
 extern void *operatorNew(int, void *);
 extern const char lbl_8033BBE4[];
 extern void *getValueFile(const char *);
-extern int fn_80012854(void);
+extern int getContestSlotCount(void);
 extern char lbl_802F9D68[];
 #define sTypeEntries   lbl_802F9D68 /* 0xC-byte descriptors: {name, display name, property key} */
 #define TYPE_ENTRY_SIZE 0xC
@@ -137,7 +137,7 @@ extern "C" void buildDifficultyInfo(void)
     typeEntry = getSceneTypeEntry(sceneType);
     groupValue = ((PropertyGroup *)*groupSlot)->get(*(int *)((char *)typeEntry + 8));
     *(void **)((char *)info + 8) = groupValue;
-    if (stageIndex >= 0 && stageIndex < fn_80012854()) {
+    if (stageIndex >= 0 && stageIndex < getContestSlotCount()) {
         stageProps = *(Stage **)((char *)((void *(*)(int))fn_8001285C)(stageIndex) + 0x20);
         stageValue = stageProps->get(*(int *)((char *)typeEntry + 8));
         if (((unsigned int)(-stageValue | stageValue) >> 31) != 0)
@@ -384,7 +384,7 @@ void fn_80205208(void) {
 
 extern const char lbl_8033BBE4[];
 extern void *getValueFile(const char *);
-extern int fn_80012854(void);
+extern int getContestSlotCount(void);
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
@@ -448,7 +448,7 @@ extern "C" int getDifficultyProperty(const char *propName, int typeIndex, int st
     lookup.group = getValueFile(DIFFICULTY_VAL);
     typeEntry = (char *)getSceneTypeEntry(typeIndex);
     lookup.current = ((ValueGroup *)lookup.group)->get(*(int *)(typeEntry + 8));
-    if (stageIndex >= 0 && stageIndex < fn_80012854()) {
+    if (stageIndex >= 0 && stageIndex < getContestSlotCount()) {
         void *stageProps = *(void **)((char *)((StageEntryOf)fn_8001285C)(stageIndex) + 0x20);
         int stageHasValue = ((StageProps *)stageProps)->get(*(int *)(typeEntry + 8)) != 0;
         if (stageHasValue) {
@@ -564,7 +564,7 @@ inline DiffLookup802054EC::DiffLookup802054EC(int type, int stageIndex) {
     group = getValueFile(lbl_8033BBE4);
     entry = (char *)((void *(*)(int))getSceneTypeEntry)(type);
     current = ((ValueGroup *)group)->get(*(int *)(entry + 8));
-    if (stageIndex >= 0 && stageIndex < fn_80012854()) {
+    if (stageIndex >= 0 && stageIndex < getContestSlotCount()) {
         void *props = *(void **)((char *)((void *(*)(int))fn_8001285C)(stageIndex) + 0x20);
         int ok = ((StageProps *)props)->get(*(int *)(entry + 8)) != 0;
         if (ok) {

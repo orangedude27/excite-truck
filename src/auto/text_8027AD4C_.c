@@ -64,7 +64,7 @@ long fn_80019B3C(void);
 extern char lbl_80347A5C[];
 extern char lbl_8055C758;
 extern char lbl_8055C770;
-long fn_80012854(void);
+long getContestSlotCount(void);
 void *fn_8001285C(long);
 int stricmp(const char *, const char *);
 extern void Abend_Log(const char *, ...);
@@ -124,7 +124,7 @@ extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
         name = ((First *)arg1)->m3(base + 0xC);
         *(long *)(a0 + 0x30) = fn_8027D1F4();
         found = 0;
-        for (i = 0; i < fn_80012854(); i++) {
+        for (i = 0; i < getContestSlotCount(); i++) {
             char *p = (char *)fn_8001285C(i);
             if ((*(Second **)(p + 0x20))->m1(&lbl_8055C758) != 0) {
                 if (stricmp((*(Second **)(p + 0x20))->m3(&lbl_8055C758), name) == 0) {
@@ -910,7 +910,7 @@ extern long fn_80012810(void);
 extern long fn_8001683C(long, long);
 extern long fn_80016A44(long);
 extern long fn_8001BBB4(long, long, void *, long, long, float);
-extern long fn_80012854(void);
+extern long getContestSlotCount(void);
 extern float lbl_805641F0;
 extern char lbl_8055C768;
 #pragma scheduling invalid_target
@@ -926,7 +926,7 @@ void fn_8027BF38(void) {
     row = 0;
     while (row < 3) {
         col = 0;
-        while (col < fn_80012854()) {
+        while (col < getContestSlotCount()) {
             ((long (*)(float, long, long, long, long, long, long))fn_8001BBB4)(
                 lbl_805641F0, fn_8000DA10(), col, row, (long)&lbl_8055C768, 0x1F4, 0);
             col++;
@@ -964,7 +964,7 @@ struct ContestEvent {
 };
 
 /* One entry of the global contest table (lbl_80352AD0, count lbl_8055D508,
- * indexed by fn_8001285C / counted by fn_80012854; stride 0x28). */
+ * indexed by fn_8001285C / counted by getContestSlotCount; stride 0x28). */
 struct ContestEntry {
     /* 0x00 */ long id;
     char pad04[0x1C];
@@ -1020,7 +1020,7 @@ loop:
         event->contestId = entry->id;
     index++;
 check:
-    if (index < fn_80012854())
+    if (index < getContestSlotCount())
         goto loop;
 }
 #pragma cplusplus reset

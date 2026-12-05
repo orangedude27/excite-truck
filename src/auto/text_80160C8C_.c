@@ -1268,7 +1268,7 @@ test_loop:
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-extern s32 fn_80012854();
+extern s32 getContestSlotCount();
 extern const char lbl_8032F738[];
 
 #pragma dont_inline on
@@ -1286,7 +1286,7 @@ s32 fn_80161E40(s32 targetValue) {
      * "tutorial" element (default -999) as targetValue, or -1. */
     s32 index;
     struct ContestEntry *item;
-    for (index = 0; index < fn_80012854(); index++) {
+    for (index = 0; index < getContestSlotCount(); index++) {
         item = (struct ContestEntry *)fn_8001285C(index);
 #pragma cplusplus on
         if (((struct ContestParamTable *)item->table)->getInt(lbl_8032F738, -999) == targetValue) {
@@ -1298,7 +1298,7 @@ s32 fn_80161E40(s32 targetValue) {
 }
 
 #pragma dont_inline off
-extern s32 fn_80012854();
+extern s32 getContestSlotCount();
 extern const char lbl_8032F738[];
 
 int fn_80161ECC(void) {
