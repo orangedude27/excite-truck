@@ -1818,7 +1818,7 @@ u8 fn_8016E320(void *object) {
 extern "C" float lbl_80561988, lbl_805619A8, lbl_805619AC, lbl_805619B0, lbl_805619B4, lbl_805619B8, lbl_805619BC;
 extern "C" void *getGameStateSub(void);
 extern "C" int GetPlayerCarIndex(int);
-extern "C" int fn_80160998(void);
+extern "C" int getStatTableValue(void);
 extern "C" void drawCountdownTimer(void), getStatHandlerRank(void);
 extern "C" void notifyScoreOverlayUpdate(int,int);
 extern "C" unsigned char *getLocalizedText(const char *);
@@ -1849,7 +1849,7 @@ extern "C" int drawCrushHudInfoPanels(void *master, int playerIndex) {
 #define setupUiElement hudDrawWidgetPair
 #define drawPanelText hudPrintFormatted
 #define getPlayerNumber GetPlayerCarIndex
-#define getScore fn_80160998
+#define getScore getStatTableValue
 #define resultsLabels lbl_803306D0
 #define fadeMax lbl_80561984
 #define fadeMin lbl_80561980

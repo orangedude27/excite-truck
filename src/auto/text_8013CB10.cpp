@@ -345,7 +345,7 @@ extern "C" void *getGameStateSub(void);
 extern "C" void drawCountdownTimer(void);
 extern "C" s32 isChallengeTaskActive(void);
 extern "C" void getStatHandlerRank(void);
-extern "C" s32 fn_80160998(void);
+extern "C" s32 getStatTableValue(void);
 extern "C" void fn_80130978(void *, s32, f32);
 extern "C" f32 parseScaledTextNumber(void *, const char *);
 extern "C" void hudDrawWidgetPair(void *, const char *, const char *, s32);
@@ -4224,7 +4224,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
                 hudPrintFormatted(bgHandle,fgHandle,(const char *)getLocalizedText(base+0x7e0),HudEase(fade));
                 getStatHandlerRank();
                 char text[0x14];
-                fn_801308F4(text,0x14,fn_80160998());
+                fn_801308F4(text,0x14,getStatTableValue());
                 HudTextStyle local;
                 HudTextStyle *src=(HudTextStyle *)style;
                 local.a=src->a;
@@ -5076,7 +5076,7 @@ extern "C" s32 drawScoreHudInfoPanels(void *hudObj, s32 playerIndex) {
                 hudPrintFormatted(bgHandle,fgHandle,(const char *)getLocalizedText(base+0x7e0),HudEase(fade));
                 getStatHandlerRank();
                 char text[0x14];
-                fn_801308F4(text,0x14,fn_80160998());
+                fn_801308F4(text,0x14,getStatTableValue());
                 HudTextStyle local;
                 HudTextStyle *src=(HudTextStyle *)style;
                 local.a=src->a;

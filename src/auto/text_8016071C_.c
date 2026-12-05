@@ -175,7 +175,7 @@ extern "C" void initGradeSchedule(void) {
 
 #pragma dont_inline on
 /* Return the value at `index` in the active handler's 5-entry table, or in the static fallback table when no handler is bound. */
-int fn_80160998(int index) {
+int getStatTableValue(int index) {
     if (activeGradeHandler != 0)
         return fn_8001DA48(activeGradeHandler, index);
     return gradeBounds[index];
@@ -207,10 +207,10 @@ int getStatHandlerRank(void) {
 
 /* OS alarm callback: refresh the audio setting for the current rank. It
    resolves the active rank (an override from fn_8027DED0, else the default
-   rank) and passes it to the rank-value lookup fn_80160998. The alarm itself
+   rank) and passes it to the rank-value lookup getStatTableValue. The alarm itself
    is unused. */
 void fn_80160A90(void *alarm) {
-    fn_80160998(fn_80160AB4(alarm));
+    getStatTableValue(fn_80160AB4(alarm));
 }
 
 #pragma dont_inline on
