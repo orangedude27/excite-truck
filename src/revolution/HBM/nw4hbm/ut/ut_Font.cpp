@@ -7,6 +7,8 @@ namespace nw4hbm {
 namespace ut {
 
 void Font::InitReaderFunc(FontEncoding encoding) {
+    // Select the character-stream reader function for the font's encoding
+    // (UTF-8, UTF-16, Shift-JIS; CP-1252 is the default).
     NW4HBMAssertPointerValid_Line(this, 43);
 
     switch (encoding) {
