@@ -600,6 +600,12 @@ extern int lbl_8055A098, lbl_8055E29C;
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma cplusplus on
+/* buildObstacleParamRegistry: load the "aiobst.val" resource and build the global
+ * parameter registry (lbl_8055E29C, gParamRegistry).  Counts the valid tube/track
+ * entries in the given collision-group list plus the "circle" children of the
+ * file's "objects" collection; when any are found, allocates the 0x10-byte entry
+ * record and array, then collects the tube entries and registers the collection
+ * items as parameter entries before closing the value file. */
 extern "C" void buildObstacleParamRegistry(void **arg0, s32 arg1) {
     struct Resource {
         virtual void **get(const char *);
