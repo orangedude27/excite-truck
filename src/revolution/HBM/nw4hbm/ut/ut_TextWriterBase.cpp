@@ -254,6 +254,9 @@ template <typename charT> f32 TextWriterBase<charT>::PrintImpl(const charT* str,
     return textWidth;
 }
 
+/* Bounding box of a whole (multi-line) string: starting from the origin, walk
+ * the text line by line with CalcLineRectImpl and accumulate the union of every
+ * line rectangle into pRect. */
 template <typename charT> void TextWriterBase<charT>::CalcStringRectImpl(Rect* pRect, const charT* str, int length) {
     NW4HBMAssertPointerValid_Line(this, 1010);
     NW4HBMAssertPointerValid_Line(pRect, 1011);
