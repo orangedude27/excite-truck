@@ -6,7 +6,7 @@
 #include <types.h>
 #include <stdarg.h>
 
-__declspec(section ".data") extern s32 lbl_803414C0;
+__declspec(section ".data") extern s32 gStringMultiAllocTag;
 
 typedef signed long s32;
 
@@ -321,7 +321,7 @@ void *constructStringMultiSequence(register void *obj, register s32 value, regis
     (*(s32 *)((char *)obj + 0x14))++;
   } while (va_arg(ap, s32) != 0);
   va_end(ap);
-  *(s32 **)((char *)obj + 0x10) = operatorNewArray(*(s32 *)((char *)obj + 0x14) * 4, &lbl_803414C0);
+  *(s32 **)((char *)obj + 0x10) = operatorNewArray(*(s32 *)((char *)obj + 0x14) * 4, &gStringMultiAllocTag);
   va_start(ap, firstItem);
   offset = 0;
   do {
