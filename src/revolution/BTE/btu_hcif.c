@@ -111,6 +111,12 @@ static void btu_hcif_store_cmd(BT_HDR *p_buf)
 	                BTU_CMD_CMPL_TIMEOUT);
 }
 
+/* Dispatch one HCI event received from the controller: read the event code and
+ * parameter length from the message, and while the controller is still waiting
+ * for its reset-complete event (devcb.state == BTM_DEV_STATE_WAIT_RESET_CMPLT)
+ * drop everything except command-complete/command-status events. Otherwise pass
+ * the parameters to the btu_hcif_* handler for the event code; event 0xEF has no
+ * named code and is handled as a vendor-specific event. */
 void btu_hcif_process_event(BT_HDR *p_msg)
 {
 	UINT8 *p = (UINT8 *)(p_msg + 1) + p_msg->offset;
