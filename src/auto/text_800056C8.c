@@ -1474,7 +1474,7 @@ extern "C" void resetSessionModeFlags(void);
  * flags.  Called once startup finishes (fn_80006D9C), on a mode change (fn_8000AEC4) and
  * from fn_80007210.
  */
-/* Re-inits every HUD overlay the session built and clears each player's active overlay so a fresh one is chosen next frame. */ extern "C" void resetHudOverlays(void) {
+extern "C" void resetHudOverlays(void) {
     class Overlay {
     public:
         virtual void v0();
