@@ -51,7 +51,7 @@ void fn_80294970(void)
   extern float lbl_80564524;
   extern float lbl_80564528;
   extern int getTrackCount();
-  extern int fn_80288208(int);
+  extern int getNoteTrack(int);
   extern int fn_802CAC28(void *, int);
   extern void *fn_801E1F44();
   extern void fn_801345D8(char *, int, const char *, int);
@@ -103,7 +103,7 @@ void fn_80294970(void)
       p_acc.x = f0_val;
       p_acc.y = f0_val;
       p_acc.z = f1_val;
-      truck_id = fn_80288208(i);
+      truck_id = getNoteTrack(i);
       fn_80295CC4(truck, truck_id, (int) (base + 0x18), &c_head, 0, (float *) (&p_head), lbl_80564524);
       fn_80295CC4(truck, truck_id, (int) (base + 0x28), &c_head, 0, (float *) (&p_head), lbl_80564524);
       fn_80295CC4(truck, truck_id, (int) (base + 0x38), &c_tail, 0, (float *) (&p_tail), lbl_80564528);

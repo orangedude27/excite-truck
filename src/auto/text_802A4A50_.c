@@ -461,7 +461,7 @@ extern unsigned char lbl_80349BF0[];
 extern unsigned char lbl_804BCFB8[];
 extern s32 lbl_8055CBE8;
 s32 getTrackCount(void);
-void *fn_80288208(s32);
+void *getNoteTrack(s32);
 s32 fn_80287E20(void *, s32);
 void *fn_80287E80(void *, s32);
 void fn_8028E61C(void *);
@@ -514,7 +514,7 @@ extern "C" void fn_802A50F8(void) {
     lbl_8055F894 = fn_8028E2F8(initPtr, base + 0x80, base + 0x1c, lbl_80564870, lbl_8056486C, lbl_8056485C, lbl_80564868);
     entry = lbl_804BCFB8;
     for (i = 0; i < getTrackCount(); entry += 0xC4, ++i) {
-        track = fn_80288208(i);
+        track = getNoteTrack(i);
         *(s32 *)(entry + 0xC0) = 0;
         if (((s32 (*)(void *, s32))fn_80287E20)(track, (s32)&lbl_8055CBE8)) {
             section = fn_80287E80(track, (s32)&lbl_8055CBE8);

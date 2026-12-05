@@ -3,7 +3,7 @@ extern "C" int operatorNew(int, const char*);
 #include <math.h>
     /* forward declarations for functions used by fn_802988A4 */
     extern "C" void fn_80298A48(void);
-    extern "C" void* fn_80288208(int);
+    extern "C" void* getNoteTrack(int);
     extern "C" void* fn_802988A4(void*);
     extern "C" void* fn_8029B938(void*);
 extern "C" int fn_8029BD14(int);
@@ -71,7 +71,7 @@ extern "C" int fn_8029C190(void*);
       extern "C" void* fn_80299FA8(void*, void*);
     extern "C" unsigned int fn_80299A04(void*, unsigned int, float);
           extern "C" void fn_8028E584(void*, void*, float*, float);
-      extern "C" void* fn_80288208(int);
+      extern "C" void* getNoteTrack(int);
 extern "C" void transformTwoPoints(int, int, void*);
   extern "C" void fn_80288A40(void*, float*);
       extern "C" void fn_8028E398(void*);
@@ -1762,7 +1762,7 @@ extern "C" void transformTwoPoints(int outBase, int slotIndex, void *xform)
   float new_var;
   float nv6, nv8, nw6, nw8;
   XformData *d = (XformData *) xform;
-  fn_80288208(slotIndex);
+  getNoteTrack(slotIndex);
   if (out == d->v0)
   {
     float m3 = d->m[3];
@@ -1898,7 +1898,7 @@ extern "C" void transformTwoPoints(int outBase, int slotIndex, void *xform)
 }
 extern "C" int fn_8029ADCC(void *arg0);
 extern "C" void fn_8029B1B8(void *);
-extern "C" void *fn_80288208(int);
+extern "C" void *getNoteTrack(int);
 extern "C" int fn_80287E20(void *, const char *);
 extern "C" void *fn_80287E80(void *, const char *);
 extern "C" char lbl_80349508[];
@@ -1930,7 +1930,7 @@ extern "C" int fn_8029ADCC(void *arg0) {
     cursor = arg0;
     i = 0;
     while (i < count) {
-        obj = fn_80288208(i);
+        obj = getNoteTrack(i);
         *(float *)((char *)cursor + 0x1C0) = defaultSize;
         if (fn_80287E20(obj, (const char *)&lbl_8055CA90) != 0) {
             obj = fn_80287E80(obj, (const char *)&lbl_8055CA90);
@@ -1966,7 +1966,7 @@ extern "C" int fn_8029AEE8(void *torches) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 extern "C" int fn_8029AF24(int managerPtr) {
-    /* For a manager with at least one entry, sum the per-entry counts (from fn_80288208) of
+    /* For a manager with at least one entry, sum the per-entry counts (from getNoteTrack) of
        entries flagged at +0x35, convert its +0x1EC value through fn_802C9A4C, then reserve and
        build the two count-sized structures held at +0x1E8 and +0x1E4. */
     if (*(int *)((char *)managerPtr + 0x1E0) >= 1) {
@@ -1976,7 +1976,7 @@ extern "C" int fn_8029AF24(int managerPtr) {
         register int entryIndex = 0;
         while (entryIndex < getTrackCount()) {
             if (*(unsigned char *)((char *)entry + 0x35) != 0) {
-                void *info = fn_80288208(entryIndex);
+                void *info = getNoteTrack(entryIndex);
                 totalCount += *(int *)((char *)info + 0x24);
             }
             entry = (char *)entry + 0x38;
@@ -2054,7 +2054,7 @@ extern "C" int Abend_Panic(const char*, ...);
 extern "C" int operatorNew(int, const char*);
 extern "C" int fn_8029ADCC(void*);
 extern "C" int fn_8029BA0C(void*);
-extern "C" void* fn_80288208(int);
+extern "C" void* getNoteTrack(int);
 extern "C" void* fn_80288060(void*, int);
 extern "C" int fn_801EF024(void*);
 extern "C" int fn_8029C190(void*);
@@ -2216,7 +2216,7 @@ struct NoteSlot {
     unsigned char pad_36[2];
 };
 
-/* fn_80288208's track record; only the number of notes it holds is read here. */
+/* getNoteTrack's track record; only the number of notes it holds is read here. */
 struct Track {
     unsigned char pad_0[0x24];
     int noteCount; /* 0x24 */
@@ -2283,7 +2283,7 @@ extern "C" void fn_8029B6E4(void *arg0) {
     trackIndex = 0;
     while (trackIndex < getTrackCount()) {
         if (entry->inUse != 0) {
-            track = (struct Track *)fn_80288208(trackIndex);
+            track = (struct Track *)getNoteTrack(trackIndex);
             noteCount = track->noteCount;
             noteIndex = 0;
             while (noteIndex < noteCount) {
@@ -2335,7 +2335,7 @@ extern "C" void fn_8029B824(void *arg0)
   {
     if ((*((unsigned char *) (entry + 0x35))) != 0)
     {
-      info = fn_80288208(i);
+      info = getNoteTrack(i);
       count = *((int *) (((char *) info) + 0x24));
       j = 0;
       while (j < count)
@@ -2403,11 +2403,11 @@ extern "C" int fn_8029BA0C(void *arg0) {
     int off = 0;
     int waiting = 1;
     /* Start the BackfireMan over for a new race: a track only waits for a
-     * backfire while it has notes to light one on (fn_80288208's note count at
+     * backfire while it has notes to light one on (getNoteTrack's note count at
      * +0x24), the note each slot was holding is dropped, and the ExhaustTorchMan
      * the BackfireMan drives is wiped clean. */
     while (trackIndex < getTrackCount()) {
-        struct Track *track = (struct Track *)fn_80288208(trackIndex);
+        struct Track *track = (struct Track *)getNoteTrack(trackIndex);
         if (track->noteCount > 0) {
             ((struct BackfireSlot *)(entry + 4))->state = waiting;
         } else {
@@ -2455,7 +2455,7 @@ extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
     flag = *(int *)(record + 4) & 0xF;
     switch (flag) {
     case 1:
-        info = fn_80288208(index);
+        info = getNoteTrack(index);
         index = ((const Args *)arg1)->index;
         value = ((const Args *)arg1)->value;
         size = *(int *)((char *)info + 0x24);
@@ -2515,7 +2515,7 @@ extern "C" void fn_8029BBD4(void *__restrict mgr, void *__restrict recordIndex, 
     }
     if ((*(unsigned int *)(record + 4) & 0x10) != 0) goto done;
     if (fn_80287B5C(0x28) != 0) goto done;
-    void *info = fn_80288208(idx);
+    void *info = getNoteTrack(idx);
     int size = *(int *)((char *)info + 0x24);
     int sequence = *(int *)(record + 0x10) + 1;
     sequence %= 8;
@@ -2552,7 +2552,7 @@ extern "C" void* fn_8029BD54(void* object, int deletingFlag) {
 extern "C" void fn_8029BEF8(void *);
 extern "C" int Event_RegisterHandler(void*, int);
 extern "C" int fn_8029C190(void*);
-extern "C" void* fn_80288208(int);
+extern "C" void* getNoteTrack(int);
 extern "C" int getTrackCount(void);
 extern "C" int fn_8029AEE8(void*);
 extern "C" int fn_8029AF24(int);
@@ -2565,7 +2565,7 @@ extern "C" void fn_80288A58(void*, float*);
 extern "C" void fn_8029BEF8(void *);
 extern "C" int Event_RegisterHandler(void*, int);
 extern "C" int fn_8029C190(void*);
-extern "C" void* fn_80288208(int);
+extern "C" void* getNoteTrack(int);
 extern "C" int getTrackCount(void);
 extern "C" int fn_8029AEE8(void*);
 #pragma scheduling invalid_target
@@ -2821,7 +2821,7 @@ extern "C" void* fn_802988A4(void* arg0) {
         int tSp10;
         int tSpC;
         int tSp8;
-        info = fn_80288208(i);
+        info = getNoteTrack(i);
         if (fn_80287E20(info, (const char*)&lbl_8055CA90) != 0) {
             float t2C;
             float t30;

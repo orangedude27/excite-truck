@@ -425,7 +425,7 @@ void fn_80289084(void *arg0) {
     float *dst = (float *)arg0;
     int i = 0;
     while (i < getTrackCount()) {
-        void *obj = (void *)fn_80288208(i);
+        void *obj = (void *)getNoteTrack(i);
         if (fn_80287E20(obj, &lbl_8055C884)) {
             fn_80287ED0(result, obj, (int)&lbl_8055C884, (int)&lbl_8055C88C);
             dst[0] = result[0];
@@ -765,13 +765,13 @@ int fn_80289558(int arg0, int arg1)
   }
 }
 
-/* Initialize an 0xA0-byte table of 0x14-byte entries by clearing it and copying field 0x24 from each item returned by fn_80288208() for getTrackCount() items. */
+/* Initialize an 0xA0-byte table of 0x14-byte entries by clearing it and copying field 0x24 from each item returned by getNoteTrack() for getTrackCount() items. */
 int fn_8028967C(int arg0) {
     int index;
     int *entry = (int *)arg0;
     memset(entry, 0, 0xA0);
     for (index = 0; index < getTrackCount(); index++) {
-        entry[2] = *(int *)((char *)fn_80288208(index) + 0x24);
+        entry[2] = *(int *)((char *)getNoteTrack(index) + 0x24);
         entry += 5;
     }
 }
@@ -868,7 +868,7 @@ int fn_802897E0(int arg0) {
 #pragma scheduling reset
 void fn_802898CC(void *self, int arg0, int arg1, int arg2) {
     extern void *GetCarSnapshot(int);
-    extern int fn_80288208(int);
+    extern int getNoteTrack(int);
     extern int fn_80288060(int, int);
     extern float lbl_805642FC;
     struct F { float v; };
@@ -879,7 +879,7 @@ void fn_802898CC(void *self, int arg0, int arg1, int arg2) {
     struct F nv6, nv7, nv8, nw6, nw7, nw8;
 
     vec = (float *)GetCarSnapshot(arg1);
-    mat = (float *)fn_80288060(fn_80288208(arg1), arg2);
+    mat = (float *)fn_80288060(getNoteTrack(arg1), arg2);
     if (sp14 == (float *)((char *)mat + 0x24)) {
         float m3 = vec[3];
         float x = mat[9];
@@ -1308,7 +1308,7 @@ int fn_8028A084(int slot) {
 
 #pragma scheduling on
 #pragma pop
-extern int fn_80288208(int);
+extern int getNoteTrack(int);
 extern int fn_80287E20(void *slot, const char *name);
 extern void *fn_80287E80(int slot, const char *name);
 extern void *operatorNewArray(int, void *, int);
@@ -1393,7 +1393,7 @@ int buildRadiatorSmokeTracks(int smokeMan) {
 
     *(void **)smokeMan = fn_8028A1A4_newArray(getTrackCount());
     for (i = 0; i < getTrackCount(); i++) {
-        cursor = (RadiatorArm *)fn_80288208(i); /* the i-th car-effect slot */
+        cursor = (RadiatorArm *)getNoteTrack(i); /* the i-th car-effect slot */
         track = (RadiatorSmokeTrack *)((char *)*(void **)smokeMan + i * 0x68);
         if (fn_80287E20(cursor, kNameRadiator)) {
             radiator = (SceneObject *)fn_80287E80((int)cursor, kNameRadiator);
