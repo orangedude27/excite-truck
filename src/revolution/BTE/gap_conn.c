@@ -417,7 +417,7 @@ static void gap_connect_ind(BD_ADDR bd_addr, UINT16 l2cap_cid, UINT16 psm,
 	}
 }
 
-static void gap_config_ind(UINT16 l2cap_cid, tL2CAP_CFG_INFO *p_cfg)
+/* Handle an L2CAP config indication on a GAP connection: remember the peer's MTU, accept the config (clearing the MTU and flush-timeout options), and once the peer's configuration completes open the connection and report GAP_EVT_CONN_OPENED if our side has already finished negotiating. */ static void gap_config_ind(UINT16 l2cap_cid, tL2CAP_CFG_INFO *p_cfg)
 {
 	tGAP_CCB *p_ccb = gap_find_ccb_by_cid(l2cap_cid);
 
