@@ -67,7 +67,7 @@ extern void setSoundGroupVolume(int, float);
 extern void fn_80206454(void);
 extern void Sound_start(void);
 extern void fn_80206444(void);
-extern float fn_80209028(void);
+extern float getEffectiveMasterVolume(void);
 extern float fn_8020A5F0(void);
 extern int fn_80265D64(void);
 extern void __AXDSPInitCallback_801769E0(void);
@@ -272,7 +272,7 @@ void fn_8020D224(void) {
     float value;
 
     volMenuActive = 1;
-    value = fn_80209028(); /* mixer: the volume the effects play at */
+    value = getEffectiveMasterVolume(); /* mixer: the volume the effects play at */
     volEffects = value;
     volEffectsSaved = value;
     value = fn_8020A5F0(); /* music: the volume the music plays at */

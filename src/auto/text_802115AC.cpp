@@ -236,7 +236,7 @@ extern "C" s32 fn_80206430(void);
 extern "C" s32 drawTextIntArgs(s32, s32, s32, s32, s32, s32, s32, s32, s32, float);
 extern "C" s32 screenToViewportRect(s32, s32, s32, s32, s32, s32, s32, s32);
 extern float lbl_80563450;
-extern "C" float fn_80209028(void);
+extern "C" float getEffectiveMasterVolume(void);
 extern "C" int lbl_8055EF5C;
 extern "C" unsigned char lbl_80490558[];
 extern "C" char *lbl_8055B6B0;
@@ -2064,7 +2064,7 @@ extern "C" void fn_80214D50(s32 groupIndex) {
     object = table[groupIndex].objects[slotIndex];
     if (object == 0)
         return;
-    targetScale = *(f32 *)((u8 *)table + entryOffset + 4) * fn_80209028();
+    targetScale = *(f32 *)((u8 *)table + entryOffset + 4) * getEffectiveMasterVolume();
     if (targetScale != *(f32 *)((char *)object + 8)) {
         *((u8 *)object + 0x4D) = 1;
         *(f32 *)((char *)object + 8) = targetScale;

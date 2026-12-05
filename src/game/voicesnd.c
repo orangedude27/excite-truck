@@ -18,7 +18,7 @@ extern char *strchr(const char *, int);
 extern void Abend_Panic(const char *, ...);
 extern const char lbl_8033C510[];
 extern void spuSetVoiceVolume(float);
-extern float fn_80209028(void), fn_802091CC(void);
+extern float getEffectiveMasterVolume(void), fn_802091CC(void);
 extern int fn_802090CC(void), KERNEL_GetTimeMs(void);
 extern void fn_802E625C(int);
 extern void spuSetVoicePan(void *, float), spuSetVoiceSurroundPan(void *, float), fn_802E6234(void *, float), fn_802E6238(void *, float), fn_802E623C(void *, float), spuSetVoiceRate(void *, float), spuSetVoiceAuxFlags(void *, int);
@@ -388,7 +388,7 @@ extern "C" void fn_8020AC2C(void *arg0) {
     int i, j, mode, now;
     void *handle;
     int *slot = (int *)((char *)arg0 + 8);
-    lbl_8055B590 = fn_80209028();
+    lbl_8055B590 = getEffectiveMasterVolume();
     lbl_8055B594 = fn_802091CC();
     lbl_8055EDF8++;
     now = KERNEL_GetTimeMs();

@@ -59,7 +59,7 @@ extern s32 fn_80207848(void*, s32);
 extern f32 lbl_80560218;
 
 // Externs for fn_8000D070, fn_8000D100
-extern f32 fn_80209028(void);
+extern f32 getEffectiveMasterVolume(void);
 extern s32 fn_80265D64(void);
 extern void __AXDSPInitCallback_801769E0(void);
 extern void fn_80206444(void);
@@ -184,7 +184,7 @@ void fn_8000D070(void) {
     u8 *state;
 
     if (lbl_8055D418 != NULL) {
-        f32 value = fn_80209028();
+        f32 value = getEffectiveMasterVolume();
         f32 *valuePtr = (f32 *)((u8 *)lbl_8055D418 + 8);
         if (value != *valuePtr) {
             *(u8 *)((u8 *)lbl_8055D418 + 0x4D) = 1;
@@ -211,7 +211,7 @@ void fn_8000D100(void) {
     /* Update the active UI/audio object, refresh mixer volume, then handle leave/escape flow. */
     u8 *obj;
     if (lbl_8055D41C != NULL) {
-        f32 volume = fn_80209028();
+        f32 volume = getEffectiveMasterVolume();
         f32 *volumePtr = (f32*)((u8*)lbl_8055D41C + 8);
         if (volume != *volumePtr) {
             *(u8*)((u8*)lbl_8055D41C + 0x4D) = 1;

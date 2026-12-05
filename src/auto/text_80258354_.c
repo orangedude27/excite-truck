@@ -625,7 +625,7 @@ found:
     return 0;
 }
 
-extern float fn_80209028(void);
+extern float getEffectiveMasterVolume(void);
 /* Find a named sub-object entry on this object, apply its timed value, and update
  * playback/control flags based on whether the entry requests a restart. */
 /* Find the named entry in root's table at +0xD9C (count +0xDA0, stride 0x2C); apply its timed value to the referenced object and set its playback/control flags, requesting a restart when the entry's flag at +0x24 is set. */ void fn_80258E64(void *root, const char *name) {
@@ -654,7 +654,7 @@ found:
     index = (int)(*(unsigned int *)((char *)root + 0xD9C) + index * 0x2C);
     if (*(void **)(index + 0x20) == 0)
         return;
-    value = *(float *)(index + 0x28) * fn_80209028();
+    value = *(float *)(index + 0x28) * getEffectiveMasterVolume();
     obj = *(void **)(index + 0x20);
     if (value != *(float *)((char *)obj + 8)) {
         *(unsigned char *)((char *)obj + 0x4D) = 1;
