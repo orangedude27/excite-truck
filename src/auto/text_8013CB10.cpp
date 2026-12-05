@@ -5046,7 +5046,7 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" s32 drawScoreHudInfoPanels(void *hudObj, s32 playerIndex) {
+/* Draws the two timed zone-HUD info panels (score and player data) as they fade on a fixed countdown timeline taken from the round clock: the score panel while elapsed < tTotal, then the player-data panel while elapsed < tFadeOut2, each eased in over its fade window; skipped while a challenge sub-task is active. */ extern "C" s32 drawScoreHudInfoPanels(void *hudObj, s32 playerIndex) {
     void *style;
     u8 *hud=(u8 *)hudObj;
     /* zoneHudLayout is the zone HUD layout table: its slots at +0x470..+0x808 hold
