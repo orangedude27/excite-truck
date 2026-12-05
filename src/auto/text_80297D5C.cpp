@@ -7,7 +7,7 @@ extern "C" int operatorNew(int, const char*);
     extern "C" void* fn_802988A4(void*);
     extern "C" void* fn_8029B938(void*);
 extern "C" int fn_8029BD14(int);
-extern "C" void* fn_8029A6F4(void*);
+extern "C" void* setupBoostFireEffects(void*);
 extern "C" void* getSceneState(void);
 extern "C" void fn_80287B38(void*);
 extern "C" char lbl_80349408[];
@@ -259,7 +259,7 @@ extern "C" void fn_80297ED8(void) {
 
     allocatedObject = operatorNew(0x164, resourceNames + 0x80);
     if (allocatedObject != 0) {
-        allocatedObject = (int)fn_8029A6F4((void *)allocatedObject);
+        allocatedObject = (int)setupBoostFireEffects((void *)allocatedObject);
     }
     lbl_8055F7D4 = (void *)allocatedObject;
 
@@ -1613,7 +1613,7 @@ extern float lbl_8056460C; /* 2.0f */
 /* Set up a player's boost-fire effect: initialize its seven state slots, fill a
  * 0x8C-byte "boost fire" creation descriptor (with a 24-byte scratch prefix),
  * store the created effect at +0x160 and register its two event handlers. */
-extern "C" void *fn_8029A6F4(void *owner) {
+extern "C" void *setupBoostFireEffects(void *owner) {
     struct EffectArgs {
         float scratch[6];
         unsigned char desc[0x8C];
@@ -2789,7 +2789,7 @@ int fn_8029C190(void* entry) {
 extern "C" float lbl_80564598;
 extern "C" float lbl_805645C8;
 extern "C" float lbl_805645E8;
-extern "C" void* fn_8029A6F4(void*);
+extern "C" void* setupBoostFireEffects(void*);
 extern "C" void* getSceneState(void);
 
 #pragma push
