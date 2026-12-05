@@ -135,7 +135,7 @@ extern "C" void cutTreeOnHit(void**, s32);
 
 extern "C" void fn_8019CE4C(void*, void*);
 extern "C" void fn_8019BD54(void*, void*, s32, s32);
-extern "C" void fn_8019D06C(void*, void*, s32, s32);
+extern "C" void applyBoxInfluence(void*, void*, s32, s32);
 extern "C" void fn_8019B068(void*, void*, s32, s32);
 extern "C" void fn_8019CE3C(void*, s32);
 extern "C" void Abend_Panic(const char*, ...);
@@ -1617,7 +1617,7 @@ extern "C" void fn_8019CF60(void *arg0, void *arg1) {
     fn_8019CE3C(arg1, (s32)arg0);
 }
 
-extern "C" void fn_8019D06C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+extern "C" void applyBoxInfluence(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     struct Target { u8 pad[0x34]; Vec point; };
     Target *target = (Target *)arg0;
     Vec position;
@@ -2739,7 +2739,7 @@ extern "C" void dispatchShapeInfluence(s32 context, void *shape) {
         fn_8019CF60(shape, (void *)context);
         return;
     case 'BOX ':
-        fn_8019D06C((void *)context, shape, 0, 0);
+        applyBoxInfluence((void *)context, shape, 0, 0);
         return;
     case 'GRUP':
     case 'POLY':
@@ -3523,7 +3523,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
         if (*(u32 *)(other + 0x18) == 0x53504852) {
             fn_8019BD54(other, *(void **)(self + 0x17C), (s32)&center, 0);
         } else {
-            fn_8019D06C(other, *(void **)(self + 0x17C), (s32)&center, 0);
+            applyBoxInfluence(other, *(void **)(self + 0x17C), (s32)&center, 0);
         }
     } else if (tag == 0x54554245) {
         fn_8019EA7C(other, *(void **)(self + 0x17C));
@@ -4254,7 +4254,7 @@ extern "C" void* fn_801A1CE4(void *shape, s32 owner, s32 swap) {
 extern "C" void fn_801A1DD4(void* context, void* shape) {
     switch (*(s32*)((u8*)shape + 0x18)) {
     case 'FLSR':
-        fn_8019D06C(shape, context, 0, 0);
+        applyBoxInfluence(shape, context, 0, 0);
         break;
     case 'SPHR':
         fn_8019BD54(shape, context, 0, 0);
@@ -4268,7 +4268,7 @@ extern "C" void fn_801A1DD4(void* context, void* shape) {
     }
 }
 
-extern "C" void fn_8019D06C(void*, void*, s32, s32);
+extern "C" void applyBoxInfluence(void*, void*, s32, s32);
 extern "C" s32 fn_8019E2D0(s32, s32, s32, void*, f32, f32, f32);
 #pragma paired off
 #pragma paired_single off
@@ -5929,7 +5929,7 @@ void fn_801A49E8(void* solid) {
 
 extern "C" void fn_801D06C4(void);
 extern "C" void fn_8019BD54(void*, void*, s32, s32);
-extern "C" void fn_8019D06C(void*, void*, s32, s32);
+extern "C" void applyBoxInfluence(void*, void*, s32, s32);
 extern "C" s32 fn_8019EA7C(void*, void*);
 extern f32 lbl_8056237C;
 extern f32 lbl_80562300;
