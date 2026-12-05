@@ -395,8 +395,8 @@ template <typename charT> charT* TextWriterBase<charT>::SetBuffer(charT* buffer,
     return oldBuffer;
 }
 
-/* NUL-terminated-string overload: measures the string with StrLen and forwards
- * to Print(str, length), returning the number of characters printed. */
+/* NUL-terminated overload: measure the string with StrLen and forward to
+ * Print(str, length); returns the width of the characters printed. */
 template <typename charT> f32 TextWriterBase<charT>::Print(const charT* str) {
     NW4HBMAssertPointerValid_Line(this, 733);
     NW4HBMAssertPointerValid_Line(str, 734);
