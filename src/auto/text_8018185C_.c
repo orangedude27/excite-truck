@@ -67,7 +67,7 @@ extern int isDifficultySettingOn(void *);
 extern char lbl_80434990[];
 extern float lbl_80561CDC;
 extern float lbl_80561DE0;
-extern float lbl_80561F28;
+extern float sWaveAmplitudeZ;
 __declspec(section ".data") extern float lbl_80558DC4;
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern int fn_8017D2C8();
@@ -2884,7 +2884,7 @@ void applyWaveAnimationOffsets(void *object) {
         time = sCurrentGameTime;
         phase = (float)fn_8002EFB4(time, sWavePeriodZ);
         centered = phase - lbl_80561D00;
-        zWave = lbl_80561F28 * centered;
+        zWave = sWaveAmplitudeZ * centered;
         phase = (float)fn_8002EFB4(time, lbl_80561F30);
         centered = phase - lbl_80561F3C;
         yWave = lbl_80561F38 * centered;
@@ -3184,7 +3184,7 @@ float fn_8018AE7C(void *object) {
     if (cond) {
         return lbl_80561DE0;
     }
-    if (*(float *)((u8 *)object + 0xd4) > lbl_80561F28) {
+    if (*(float *)((u8 *)object + 0xd4) > sWaveAmplitudeZ) {
         return lbl_80561DE0;
     }
     return lbl_80561CDC;
