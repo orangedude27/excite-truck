@@ -19773,6 +19773,12 @@ extern "C" f32 lbl_80560DC4;
 extern "C" void setupUntexturedGxState(void);
 extern "C" void GXSetTevColor(u32, void *);
 extern "C" void GXBegin(u8, u8, u16);
+/* drawHomeButtonOverlay: draw the home-button UI quad for the Home menu's 2D
+ * overlay (called from HomeMenu_setupGXForOverlay while the menu is active).
+ * Dispatches the control block's (lbl_8055DD98) draw callbacks at +0x1E0/+0x1E4
+ * with the block's +0x200 buffer, then draws a fullscreen GX quad tinted with
+ * the block's RGB (+0x408..+0x40A) and an alpha of value*255/divisor
+ * (+0x3FC / +0x400, clamped to a byte). */
 extern "C" void drawHomeButtonOverlay(void) {
     s32 i;
     u8 *entry;
@@ -19783,7 +19789,6 @@ extern "C" void drawHomeButtonOverlay(void) {
         virtual void d8(void *);
     };
 
-    /* Draw a fullscreen quad tinted by computed alpha: dispatch draw callbacks, set TEV color alpha, emit GX quads. */
     ((Dispatch **)(base + 0x1E0))[0]->d8(base + 0x200);
     if (*(s32 *)(*(u8 **)(base + 4) + 0x20) == 0) {
         entry = base + 0xC;
