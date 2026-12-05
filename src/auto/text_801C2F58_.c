@@ -625,7 +625,7 @@ void fn_801C4B74(void) {
 /* Initialize the debug overlay: reset its flags, time base and timeline cursor,
    fill the built-in parameter tables, then enable debug mode when bit 14 of the
    active physics command's flags is set. */
-void fn_801C4BAC(void) {
+void initDebugActionTimeline(void) {
 #define sPauseCountdown lbl_8055E800
 #define sPauseFlag      lbl_8055E7FC
 #define sAutoPlay       lbl_8055E7E8
@@ -1211,7 +1211,7 @@ void fn_801C56AC(void) {
 }
 #pragma pop
 /* Returns the debug-mode-enabled flag stored in lbl_8055E7E2: nonzero while the
- * debug overlay/input mode (toggled via fn_801C4BAC) is active. */
+ * debug overlay/input mode (toggled via initDebugActionTimeline) is active. */
 s32 fn_801C5B60(void) {
     return (u8)lbl_8055E7E2;
 }
@@ -2174,19 +2174,17 @@ void fn_801C7BA0(void) {
     set_text_entry(0);
 }
 
-#pragma push
-#pragma scheduling on
+#pragma opt_propagation off
 void fn_801C7C04(void) {
     extern f32 lbl_805629D4, lbl_8055E84C;
     extern char lbl_80336F4C[], lbl_80336F88[];
     extern double fn_8002EFB0(f32, f32);
     char *base = (char *)&lbl_80437D88;
     char *obj;
-    Vec *sv = (Vec *)(base + 0x6F8), *mv = (Vec *)(base + 0x704), *ev = (Vec *)(base + 0x710);
+    f32 *sp = (f32 *)(base + 0x6F8), *mp = (f32 *)(base + 0x704), *ep = (f32 *)(base + 0x710);
     f32 a[2], b[2], c[2], d[2], e[2], f[2], g[2], h[2], i[2];
     f32 *q, *p;
     f32 len, scale;
-    s32 mode;
     lbl_8055E84C = lbl_805629D4 * (f32)atof(base + 0x368);
     fn_801C957C(0);
     obj = fn_801C3C80();
@@ -2197,21 +2195,20 @@ void fn_801C7C04(void) {
     *(s32 *)(obj + 0xC) = fn_801C3954((s32)obj + 0x10);
     *(s32 *)(obj + 0xC) &= ~fn_801C3954((s32)obj + 0x110);
     *(f32 *)(obj + 0x214) = lbl_8055E84C;
-    mode = *(s32 *)(obj + 0x210);
-    switch (mode) {
+    switch (*(s32 *)(obj + 0x210)) {
     case 2:
         *(f32 *)(obj + 0x220) = lbl_80562970;
-        b[1] = ev->z; b[0] = *(f32 *)(base + 0x710);
+        b[1] = ep[2]; b[0] = *(f32 *)(base + 0x710);
         *(f32 *)(obj + 0x218) = b[0]; *(f32 *)(obj + 0x21C) = b[1];
         break;
     case 0:
-        c[0] = *(f32 *)(base + 0x6F8); c[1] = sv->z;
+        c[0] = *(f32 *)(base + 0x6F8); c[1] = sp[2];
         *(f32 *)(obj + 0x218) = c[0]; *(f32 *)(obj + 0x21C) = c[1];
         g[0] = lbl_80562970; g[1] = lbl_8056296C;
-        d[0] = *(f32 *)(base + 0x710); d[1] = ev->z;
+        d[0] = *(f32 *)(base + 0x710); d[1] = ep[2];
         *(f32 *)(obj + 0x224) = d[0] - (f32)(f64)*(f32 *)(base + 0x6F8);
         *(f32 *)(obj + 0x228) = d[1] - *(f32 *)(obj + 0x21C);
-        f[1] = sv->z; e[1] = mv->z;
+        f[1] = sp[2]; e[1] = mp[2];
         f[0] = *(f32 *)(base + 0x6F8); e[0] = *(f32 *)(base + 0x704);
         a[0] = e[0] - f[0]; a[1] = e[1] - f[1];
         q = g; p = a;
@@ -2233,11 +2230,10 @@ void fn_801C7C04(void) {
         Abend_Panic(lbl_80336F4C);
         break;
     }
-    sprintf(base + 0x238, lbl_80336F88, *(f32 *)(base+0x6F8), sv->z, *(f32 *)obj);
+    sprintf(base + 0x238, lbl_80336F88, *(f32 *)(base+0x6F8), sp[2], *(f32 *)obj);
     fn_801C7BA0();
     qsort((void *)lbl_8055E7F8, lbl_8055E7F0, 0x30C, (int (*)(const void *, const void *))fn_801C3B7C);
 }
-#pragma pop
 extern s32 lbl_8055E850;
 extern void fn_801C78D8(void);
 /* Menu action: clear the selected name-list index, then reinitialize the

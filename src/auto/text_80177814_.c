@@ -1445,7 +1445,7 @@ void fn_80179320(void) {
     fn_801349C4(old);
     fn_801CB320();
     fn_801D481C();
-    fn_801C4BAC();
+    initDebugActionTimeline();
     musicPreRaceInit();
     fn_801E1E30();
     fn_801D0ED4();
@@ -1740,57 +1740,97 @@ extern float lbl_80561B6C;
 extern float lbl_8055E460;
 extern char lbl_80558DC4[];
 #pragma push
-#pragma opt_common_subs off
-void fn_80179AF4(void *arg0, int arg1) {
-int __repair_constant = 6;
-
-    struct WordPair { unsigned int a, b; };
-    extern char lbl_80558DC4[];
-    extern float lbl_8055E460;
-    extern float lbl_80561B6C;
-    unsigned char *src = (unsigned char *)arg0;
-    unsigned char *dst = (unsigned char *)arg1 + *(unsigned int *)(src + 8);
-    float base = lbl_80561B6C;
-    float top = lbl_8055E460;
-    float delta = top - base;
-    if ((float)__fabs((double)delta) <= *(float *)lbl_80558DC4) {
-        struct WordPair *s = (struct WordPair *)(src + 0x70);
-        struct WordPair *d = (struct WordPair *)dst;
-        d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; d[3] = s[3];
-        ((unsigned int *)dst)[8] = ((unsigned int *)(src + 0x70))[8];
-        ((struct WordPair *)(dst + 0x24))[0] = ((struct WordPair *)(src + 0x94))[0];
-        ((unsigned int *)dst)[11] = ((unsigned int *)(src + 0x70))[11];
-    } else {
-        float temp[12];
-        float *a, *b, *out;
-        int i;
-        out = temp;
-        b = (float *)(src + 0xA0);
-        a = (float *)(src + 0x70);
-        for (i = 0; i < 2; i++) {
-            float a0 = a[0], b0 = b[0];
-            float a1 = a[1], b1 = b[1];
-            float a2 = a[2], b2 = b[2];
-            float a3 = a[3], b3 = b[3];
-            float a4 = a[4], b4 = b[4];
-            float a5 = a[5], b5 = b[5];
-            out[0] = b0 + top * (a0 - b0);
-            out[1] = b1 + top * (a1 - b1);
-            out[2] = b2 + top * (a2 - b2);
-            out[3] = b3 + top * (a3 - b3);
-            out[4] = b4 + top * (a4 - b4);
-            out[5] = b5 + top * (a5 - b5);
-            a += __repair_constant; b += __repair_constant; out += __repair_constant;
-        }
-        {
-            unsigned int *s = (unsigned int *)temp;
-            unsigned int *d = (unsigned int *)dst;
-            d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; d[3] = s[3];
-            d[4] = s[4]; d[5] = s[5]; d[6] = s[6]; d[7] = s[7];
-            d[8] = s[8]; d[9] = s[9]; d[10] = s[10]; d[11] = s[11];
-        }
+#pragma opt_common_subs on
+void fn_80179AF4(void *arg0, int arg1)
+{
+  struct WordPair
+  {
+    unsigned int a;
+    unsigned int b;
+  };
+  struct Block48
+  {
+    float v[12];
+  };
+  extern char lbl_80558DC4[];
+  extern float lbl_8055E460;
+  extern float lbl_80561B6C;
+  unsigned char *src = (unsigned char *) arg0;
+  unsigned char *dst = ((unsigned char *) arg1) + (*((unsigned int *) (src + 8)));
+  float base = lbl_80561B6C;
+  float top = lbl_8055E460;
+  float delta = top - base;
+  float temp2;
+  if (((float) __fabs((double) delta)) <= (*((float *) lbl_80558DC4)))
+  {
+    do
+    {
+      struct WordPair *s = (struct WordPair *) (src + 0x70);
+      struct WordPair *d = (struct WordPair *) dst;
+      d[0] = s[0];
+      d[1] = s[1];
+      d[2] = s[2];
+      d[3] = s[3];
+      ((unsigned int *) dst)[8] = ((unsigned int *) (src + 0x70))[8];
+      ((struct WordPair *) (dst + 0x24))[0] = ((struct WordPair *) (src + 0x94))[0];
+      ((unsigned int *) dst)[11] = ((unsigned int *) (src + 0x70))[11];
     }
-    *(short *)(dst + 0x30) = *(short *)(src + 0x6C);
+    while (0);
+  }
+  else
+  {
+    struct Block48 temp;
+    float *a;
+    float *b;
+    float *out;
+    int i;
+    out = temp.v;
+    b = (float *) (src + 0xA0);
+    a = (float *) (src + 0x70);
+    for (i = 0; i < 2; i++)
+    {
+      float a0 = a[0];
+      float b0 = b[0];
+      float a1 = a[1];
+      float b1 = b[1];
+      float a4 = a[4];
+      float b4 = b[4];
+      float a3 = a[3];
+      float b3 = b[3];
+      float b2 = b[2];
+      float a2 = a[2];
+      float a5 = a[5];
+      float b5 = b[5];
+      float temp3;
+      temp3 = b1 + (top * (a1 - b1));
+      temp2 = b0 + (top * (a0 - b0));
+      out[0] = temp2;
+      out[1] = temp3;
+      out[2] = b2 + (top * (a2 - b2));
+      out[3] = b3 + (top * (a3 - b3));
+      out[4] = b4 + (top * (a4 - b4));
+      out[5] = b5 + (top * (a5 - b5));
+      a += 6; b += 6; out += 6;
+    }
+
+    {
+      unsigned int *s = (unsigned int *) temp.v;
+      unsigned int *d = (unsigned int *) dst;
+      d[0] = s[0];
+      d[1] = s[1];
+      d[2] = s[2];
+      d[3] = s[3];
+      d[4] = s[4];
+      d[5] = s[5];
+      d[6] = s[6];
+      d[7] = s[7];
+      d[8] = s[8];
+      d[9] = s[9];
+      d[10] = s[10];
+      d[11] = s[11];
+    }
+  }
+  *((short *) (dst + 0x30)) = *((short *) (src + 0x6C));
 }
 #pragma pop
 /* Return a pointer to the per-racer state block at offset 0x2EE8 of the global race-state buffer
