@@ -709,42 +709,42 @@ extern char gRestoreDefaultsLabel[];
 extern "C" void refreshControlBindings(void *controlTable) {
     /* Rebuild the control-bindings list (17 controls + "Restore Defaults"): for
        each row set column 0 to the control's display name and column 1 to its
-       current binding string (or the default/empty string when unbound). */
-    struct Interface {
+       current binding string (or the "(nothing)" string when unbound). */
+    struct DriverInterface {
         virtual void slot00(); virtual void slot01(); virtual void slot02(); virtual void slot03();
         virtual void slot04(); virtual void slot05(); virtual void slot06(); virtual void slot07();
         virtual void slot08(); virtual void slot09(); virtual void slot10(); virtual void slot11();
         virtual void slot12(); virtual void slot13(); virtual void slot14(); virtual void slot15();
         virtual void slot16(); virtual void slot17(); virtual void slot18(); virtual void slot19();
         virtual void slot20(); virtual void slot21(); virtual void slot22(); virtual void slot23();
-        virtual void slot24(); virtual void slot25(); virtual void *query();
+        virtual void slot24(); virtual void slot25(); virtual void *getControlConfig();
     };
-    struct Frame {
+    struct BindingState {
         int lookupResult;
         int contextId;
         char pad0[4];
         char terminator;
         char pad1[3];
         char bindingText[0x14];
-    } frame;
+    } bindingState;
     register int zero = 0;
     register char *controlRow;
     int row;
-    Interface *bindingSource;
+    DriverInterface *driverInterface;
 
     fn_8022D76C();
-    frame.contextId = *(int *)((char *)controlTable + 0x30);
+    bindingState.contextId = *(int *)((char *)controlTable + 0x30);
     controlRow = &gDefaultControls[zero];
-    frame.terminator = zero;
+    bindingState.terminator = zero;
     for (row = 0; row < 0x11; row++, controlRow += 8) {
         UITable_WriteCell(controlTable, row, 0, (long)*(char **)getControlInfo(*(char **)controlRow), 0);
-        bindingSource = *(Interface **)((char *)controlTable + 0x34);
-        fn_801A7974((const char *)&frame.lookupResult, (int)*(char **)controlRow, (int)bindingSource->query());
-        if (frame.lookupResult == 0) {
+        driverInterface = *(DriverInterface **)((char *)controlTable + 0x34);
+        fn_801A7974((const char *)&bindingState.lookupResult, (int)*(char **)controlRow, (int)driverInterface->getControlConfig());
+        if (bindingState.lookupResult == 0) {
             char c;
             char *fallbackText = gNothingLabel;
             int count = 0x14;
-            char *outText = frame.bindingText;
+            char *outText = bindingState.bindingText;
             goto read;
             do {
                 count--;
@@ -757,9 +757,9 @@ extern "C" void refreshControlBindings(void *controlTable) {
                 *outText++ = c;
             } while ((signed char)c != 0);
         } else {
-            fn_801A7E54(frame.bindingText, 0x14, &frame.lookupResult);
+            fn_801A7E54(bindingState.bindingText, 0x14, &bindingState.lookupResult);
         }
-        UITable_WriteCell(controlTable, row, 1, (long)frame.bindingText, 0);
+        UITable_WriteCell(controlTable, row, 1, (long)bindingState.bindingText, 0);
     }
     UITable_WriteCell(controlTable, 0x11, 0, (long)gRestoreDefaultsLabel, 0);
 }
