@@ -59,7 +59,7 @@ extern void refreshControlBindings(void *);
   extern char gControlInfoTable[];
   extern char lbl_80341B9C[];
   extern s32 Abend_Panic(const char *, ...);
-  extern char *lbl_8055BBA0;
+  extern char *gNothingLabel;
   extern void fn_801A7E54(void *, s32, void *);
 extern void fn_8022D76C();
 extern void fn_8017EBE0(void);
@@ -742,7 +742,7 @@ extern "C" void refreshControlBindings(void *table) {
         fn_801A7974((const char *)&frame.lookupResult, (int)*(char **)controlEntry, (int)bindingSource->query());
         if (frame.lookupResult == 0) {
             char c;
-            char *src = lbl_8055BBA0;
+            char *src = gNothingLabel;
             int count = 0x14;
             char *dst = frame.bindingText;
             goto read;
@@ -780,7 +780,7 @@ void fn_8023E33C(void *arg0) {
     unsigned char *dst;
 
     if (*(int *)((char *)arg0 + 0x10) == -1) {
-        src = (unsigned char *)lbl_8055BBA0;
+        src = (unsigned char *)gNothingLabel;
         remaining = 0x14;
         dst = (unsigned char *)arg0 + 0x14;
         goto copy;
