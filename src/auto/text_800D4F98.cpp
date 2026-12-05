@@ -3720,7 +3720,7 @@ process:
 
 extern "C" void fn_800B36CC(s32, s32, s32, s32);
 extern "C" void fn_800ACA50(s32, s32, s32, s32);
-extern "C" void fn_800B4BD8(char *, u16 *, void *);
+extern "C" void getNamesFromPathToken(char *, u16 *, void *);
 extern "C" s32 fn_800A98B8(void *volumeContext, s32 pathId, s32 outputIndexByte, void *outputInfo) {
     /* Initializes and populates a file/info record from volume/path data, returning a status code. */
     u32 scratch[0xB4];
@@ -3747,11 +3747,11 @@ extern "C" s32 fn_800A98B8(void *volumeContext, s32 pathId, s32 outputIndexByte,
     *(s32 *)((u8 *)outputInfo + 0x14) = zero;
 
     if ((u32)fn_800A4D44(scratch) == 1U) {
-        ((void (*)(void *, void *, void *))fn_800B4BD8)(
+        ((void (*)(void *, void *, void *))getNamesFromPathToken)(
             (u8 *)outputInfo + 0x1C, (void *)zero, scratch);
         *(s32 *)((u8 *)outputInfo + 0x14) |= 1;
     } else {
-        ((void (*)(void *, void *, void *))fn_800B4BD8)(
+        ((void (*)(void *, void *, void *))getNamesFromPathToken)(
             (u8 *)outputInfo + 0x1C, (u16 *)((u8 *)outputInfo + 0x444), scratch);
         *(s32 *)((u8 *)outputInfo + 0x14) |= 2;
     }
@@ -10635,7 +10635,7 @@ extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055922C[]; }
  * Unicode form is copied into `arg1` ("*.*" becomes "*") and transformed to
  * normal form, with the global context at vfManagerBlock (+0x60 flags, +0x64 lock)
  * held across the transform when bit 1 is set. */
-extern "C" void fn_800B4BD8(char *arg0, u16 *arg1, void *arg2) {
+extern "C" void getNamesFromPathToken(char *arg0, u16 *arg1, void *arg2) {
     struct Ctrl { u8 pad[0x60]; u32 flags; u8 data[4]; };
     u16 wildcard[2];
     if (fn_800A4D44((u16 **)arg2) == 1U) {
