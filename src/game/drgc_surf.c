@@ -167,50 +167,43 @@ void drDrawSurfLayout12(struct SurfDraw *surface) {
     GXCallDisplayList(surface->displayList, surface->listSize);
 }
 #pragma scheduling invalid_target
-void fn_802D4060(void *arg0) {
-    extern s32 gxAllocDisplayListBuffer(s32);
-    extern f32 lbl_804DB068[];
-    extern f32 lbl_80564FF0;
-    register void *object = arg0;
-    register volatile u8 *src = *(u8 **)((u8 *)object + 0x20);
-    register s32 count = *(s32 *)((u8 *)object + 0x1C);
-    f32 *base = (f32 *)(u32)gxAllocDisplayListBuffer(count * 12);
+void fn_802D4060(struct SurfDraw *surface) {
+    register void *object = surface;
+    register u8 *src = (u8 *)surface->positions;
+    register s32 count = surface->vertexCount;
+    f32 *base = (f32 *)gxAllocDisplayListBuffer(count * 12);
     s32 i;
-    if (base == 0) return;
+    if (base == 0) {
+        return;
+    }
     {
-        f32 (*directions)[3] = (f32 (*)[3])lbl_804DB068;
-        f32 factor = lbl_80564FF0;
-        register volatile f32 *out = base;
+        register f32 *out = base;
         for (i = 0; i < count; i++) {
-            u8 a, b, c, d;
-            f32 weight1, weight2;
-            f32 *direction, *direction2;
-            f32 x, y, z;
-            a = src[0xE];
-            b = src[0xC];
-            direction = (f32 *)((u8 *)directions + b * 12);
-            weight1 = factor * (f32)a;
-            c = src[0xD];
-            d = src[0xF];
-            weight2 = factor * (f32)d;
-            x = *(f32 *)((u8 *)src + 0x0) + direction[0] * weight1;
-            out[0] = x;
-            y = *(f32 *)((u8 *)src + 0x4) + direction[1] * weight1;
-            out[1] = y;
-            z = *(f32 *)((u8 *)src + 0x8) + direction[2] * weight1;
-            out[2] = z;
-            direction = (f32 *)((u8 *)directions + c * 12);
+            u8 weightA, dirAIndex, dirBIndex, weightB;
+            f32 weight2, weight1;
+            f32 *dirA, *dirB;
+            weightA = src[0xE];
+            dirAIndex = src[0xC];
+            dirA = (f32 *)((u8 *)lbl_804DB068 + dirAIndex * 12);
+            dirBIndex = src[0xD];
+            weightB = src[0xF];
+            dirB = (f32 *)((u8 *)lbl_804DB068 + dirBIndex * 12);
+            weight1 = (1.0f / 255.0f) * (f32)weightA;
+            weight2 = (1.0f / 255.0f) * (f32)weightB;
+            out[0] = *(f32 *)((u8 *)src + 0x0) + dirA[0] * weight1;
+            out[1] = *(f32 *)((u8 *)src + 0x4) + dirA[1] * weight1;
+            out[2] = *(f32 *)((u8 *)src + 0x8) + dirA[2] * weight1;
             src += 0x10;
-            out[0] = x + direction[0] * weight2;
-            out[1] = y + direction[1] * weight2;
-            out[2] = z + direction[2] * weight2;
+            out[0] += dirB[0] * weight2;
+            out[1] += dirB[1] * weight2;
+            out[2] += dirB[2] * weight2;
             out += 3;
         }
     }
-    GXSetArray(9, base, 12);
-    GXSetArray(13, *(void **)((u8 *)object + 0x28), 4);
-    GXSetArray(14, *(void **)((u8 *)object + 0x24), 4);
-    GXCallDisplayList(*(void **)((u8 *)object + 0x30), *(u32 *)((u8 *)object + 0x2C));
+    GXSetArray(GX_VA_POS, base, 12);
+    GXSetArray(GX_VA_TEX0, surface->colors, 4);
+    GXSetArray(GX_VA_TEX1, surface->normals, 4);
+    GXCallDisplayList(surface->displayList, surface->listSize);
 }
 /* Draw a layout-10 surface: bind 12-byte position, 3-byte normal and 4-byte color arrays, then submit its display list. */
 void drDrawSurfLayout10(void *surface) {
