@@ -316,38 +316,50 @@ void *fn_801B5984(void *node) {
     return node;
 }
 
-void serializeQuadSquares(void *arg0, s32 arg1, s32 arg2) {
+/* Records one square of the BPX quad tree into the build workspace
+   (gBpxBuildWorkspace): a 4-u16 record {object-index range start, end, child
+   record slot or 0, 0} at `recordIndex`, the square's object indices appended
+   to the workspace's u16 index array, and the running object total advanced by
+   the square's count; then recurses into the square's four children. */
+void serializeQuadSquares(void *squarePtr, s32 depth, s32 recordIndex) {
     extern u8 gBpxBuildWorkspace[];
-    struct Entry { struct Entry *nodes; s32 count; struct Entry *children; } *entry = (struct Entry *)arg0;
-    struct Holder { s32 p; } idxHolder;
-    s32 *idx = &idxHolder.p;
-    u16 *records; u16 *record; struct Entry *node; u16 value;
-    s32 offset; s32 childStart; s32 w;
-    s32 max = *(s32 *)(gBpxBuildWorkspace + 4);
-    if (arg2 >= max) { *(s32 *)(gBpxBuildWorkspace + 4) = arg2 + 1; }
-    records = *(u16 **)(gBpxBuildWorkspace + 0xC);
-    records[arg2 * 4] = *(s32 *)gBpxBuildWorkspace;
-    record = records + arg2 * 4;
-    record[1] = *(s32 *)gBpxBuildWorkspace + (u16)entry->count;
-    record[3] = 0;
-    if (entry->children != NULL) { record[2] = *(s32 *)(gBpxBuildWorkspace + 4); } else { record[2] = 0; }
-    node = entry->nodes;
-    while (node != NULL) {
-        value = (u16)node->count;
-        *idx = *(s32 *)(gBpxBuildWorkspace + 0x10);
-        (*(u16 **)(gBpxBuildWorkspace + 0x18))[(*idx)++] = value;
-        *(s32 *)(gBpxBuildWorkspace + 0x10) = *idx;
-        node = *(struct Entry **)((u8 *)node + 8);
+    /* One square of the tree: the objects hung on it, how many there are, and
+       its four children once it has been cut. */
+    struct QuadSquare { struct QuadObject *objects; s32 count; struct QuadSquare *children; };
+    /* One object hung on a square: the object, its index, and the next one. */
+    struct QuadObject { void *object; s32 index; struct QuadObject *next; };
+    struct SlotHolder { s32 slot; };
+    struct QuadSquare *square = (struct QuadSquare *)squarePtr;
+    struct SlotHolder slotHolder;
+    s32 *slot = &slotHolder.slot;
+    struct QuadObject *leaf;
+    u16 *recordArray; u16 *rec; u16 index;
+    s32 childOffset; s32 childRecord; s32 childCount;
+    s32 topIndex = *(s32 *)(gBpxBuildWorkspace + 4);
+    if (recordIndex >= topIndex) { *(s32 *)(gBpxBuildWorkspace + 4) = recordIndex + 1; }
+    recordArray = *(u16 **)(gBpxBuildWorkspace + 0xC);
+    recordArray[recordIndex * 4] = *(s32 *)gBpxBuildWorkspace;
+    rec = recordArray + recordIndex * 4;
+    rec[1] = *(s32 *)gBpxBuildWorkspace + (u16)square->count;
+    rec[3] = 0;
+    if (square->children != NULL) { rec[2] = *(s32 *)(gBpxBuildWorkspace + 4); } else { rec[2] = 0; }
+    leaf = square->objects;
+    while (leaf != NULL) {
+        index = (u16)leaf->index;
+        *slot = *(s32 *)(gBpxBuildWorkspace + 0x10);
+        (*(u16 **)(gBpxBuildWorkspace + 0x18))[(*slot)++] = index;
+        *(s32 *)(gBpxBuildWorkspace + 0x10) = *slot;
+        leaf = leaf->next;
     }
-    *(s32 *)gBpxBuildWorkspace = *(s32 *)gBpxBuildWorkspace + entry->count;
-    if (entry->children != NULL) {
-        childStart = record[2];
+    *(s32 *)gBpxBuildWorkspace = *(s32 *)gBpxBuildWorkspace + square->count;
+    if (square->children != NULL) {
+        childRecord = rec[2];
         *(s32 *)(gBpxBuildWorkspace + 4) += 4;
-        w = 0; offset = 0;
+        childCount = 0; childOffset = 0;
         do {
-            serializeQuadSquares((u8 *)entry->children + offset, arg1 + 1, childStart++);
-            w++; offset += 0xC;
-        } while (w < 4);
+            serializeQuadSquares((u8 *)square->children + childOffset, depth + 1, childRecord++);
+            childCount++; childOffset += 0xC;
+        } while (childCount < 4);
     }
 }
 #pragma dont_inline on
