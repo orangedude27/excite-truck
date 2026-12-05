@@ -601,14 +601,20 @@ revolution/DSP/dsp.c:
 	.text       start:0x8003414C end:0x80034194
 
 auto/text_80034194.c:
-	.text       start:0x80034194 end:0x80039CE4
+	.text       start:0x80034194 end:0x8003998C
+
+revolution/DVD/dvd_donor.c:
+	.text       start:0x8003998C end:0x80039CE4
 
 revolution/DVD/dvdqueue.c:
 	.text       start:0x80039CE4 end:0x80039F3C
 	.bss        start:0x8037B610 end:0x8037B630
 
 auto/text_80039F3C.c:
-	.text       start:0x80039F3C end:0x8003BE48
+	.text       start:0x80039F3C end:0x8003A45C
+
+revolution/DVD/dvd_broadway_donor.c:
+	.text       start:0x8003A45C end:0x8003BE48
 
 revolution/EXI/EXIBios.c:
 	.text       start:0x8003BE48 end:0x8003D6DC
@@ -849,11 +855,14 @@ revolution/SI/SISamplingRate.c:
 	.sbss       start:0x8055DB30 end:0x8055DB38
 
 revolution/VI/vi.c:
-	.text       start:0x80058A00 end:0x8005D0DC
+	.text       start:0x80058A00 end:0x8005BA48
 	.data       start:0x803116F0 end:0x803120E0
 	.bss        start:0x8038F320 end:0x8038F4C0
 	.sdata      start:0x80558F98 end:0x80558FD8
 	.sbss       start:0x8055DB38 end:0x8055DBF8
+
+revolution/VI/vi3in1.c:
+	.text       start:0x8005BA48 end:0x8005D0DC
 
 revolution/WPAD/WPAD.c:
 	.text       start:0x8005D0DC end:0x80068D68
@@ -1085,7 +1094,13 @@ revolution/SC/scapi_prdinfo.c:
 	.sdata      start:0x805591E8 end:0x805591F0
 
 auto/text_800A485C.cpp:
-	.text       start:0x800A485C end:0x800D2210
+	.text       start:0x800A485C end:0x800AC2A8
+
+revolution/VF/pf_entry_iterator.c:
+	.text       start:0x800AC2A8 end:0x800AC4AC
+
+auto/text_800AC4AC.cpp:
+	.text       start:0x800AC4AC end:0x800D2210
 
 revolution/HBM/nw4hbm/db/db_assert.cpp:
 	.text       start:0x800D2210 end:0x800D2480
@@ -1468,7 +1483,13 @@ revolution/HBM/nw4hbm/ut/ut_ResFontBase.cpp:
 	.text       start:0x8010A344 end:0x8010BD8C
 
 auto/text_8010BD8C.cpp:
-	.text       start:0x8010BD8C end:0x80116644
+	.text       start:0x8010BD8C end:0x8010C7DC
+
+revolution/HBM/nw4hbm/ut/ut_TagProcessorBase.cpp:
+	.text       start:0x8010C7DC end:0x8010D9E4
+
+revolution/HBM/nw4hbm/ut/ut_TextWriterBase.cpp:
+	.text       start:0x8010D9E4 end:0x80116644
 
 auto/text_80116644_.c:
 	.text       start:0x80116644 end:0x801166C8
