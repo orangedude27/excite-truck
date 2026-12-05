@@ -104,7 +104,7 @@ extern f32 fn_8017970C(void);
 extern f32 int64ToFloat(u32, u32);
 extern void *fn_80179824(void);
 extern s32 stepFaderAndApplyVolume(void);
-extern void fn_801C6AD0(s32 *);
+extern void fadeValueTowardMax(s32 *);
 extern f32 lbl_8055E3D0;
 extern f32 lbl_80561B30;
 extern f32 lbl_80561B34;
@@ -743,7 +743,7 @@ void *waitForPhysicsInit(void) {
        runs stepPhysicsState until state==2/cancelled/generation changed/isTileCaptureActive!=0.
        After >10000ms logs progress via base+0x190/0x1C8; on 16-bit wrap via +0x204.
        Updates smoothed elapsed in lbl_8055E3D0, stores stepFaderAndApplyVolume() at +0xDB0 of
-       fn_80179824()'s result, notifies fn_801C6AD0, and returns it. */
+       fn_80179824()'s result, notifies fadeValueTowardMax, and returns it. */
     char *base;
     s32 generationSnap;
     s32 startTimeMs;
@@ -785,7 +785,7 @@ done:
     lbl_8055E3D0 = elapsedScaled + lbl_80561B34 * (lbl_8055E3D0 - elapsedScaled);
     physicsObj = fn_80179824();
     ((s32 *)physicsObj)[0x36C] = stepFaderAndApplyVolume();
-    fn_801C6AD0(&((s32 *)physicsObj)[0x36C]);
+    fadeValueTowardMax(&((s32 *)physicsObj)[0x36C]);
     return physicsObj;
 }
 

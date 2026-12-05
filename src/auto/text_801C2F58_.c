@@ -3825,7 +3825,7 @@ void fn_801C6B70(void) {
 }
 #pragma pop
 /* When the debug overlay is active, clamps/raises the value toward 255 based on remaining time from fn_801C3B6C(). */
-void fn_801C6AD0(s32 *value) {
+void fadeValueTowardMax(s32 *value) {
     f32 currentTime;
     f32 scaledTime;
     f32 roundedValue;
