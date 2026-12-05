@@ -29377,7 +29377,7 @@ void fn_8006CAA8(u32 event, u8 *data) {
             DBPrintf_8006CFA8((char *)strings + 0x70, data[6]);
             if (memcmp(data, lbl_803935C8 + 0x40, 6) == 0 && base[0xC] != 0 && lbl_803935C8[0x59] == 2) {
                 if (WUDiGetDevInfo(data) != 0 && data[6] == 12) {
-                    fn_8006B598(data);
+                    orphanRemoveDev(data);
                     base[0x665]--;
                     base[0xC] = 0xFF;
                 }
