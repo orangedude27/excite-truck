@@ -2481,7 +2481,7 @@ extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
    resets the record's state and clears its item pointer; otherwise a state-3 record becomes 1
    and a state-2 record waits out its cooldown before picking a pseudo-random item from the
    table for this index. Always notifies the owner through fn_8029B044 with the record's item. */
-extern "C" void fn_8029BBD4(void *__restrict mgr, void *__restrict recordIndex, int update) {
+extern "C" void updateRaceEffectRecord(void *__restrict mgr, void *__restrict recordIndex, int update) {
     void *base = mgr;
     char *record = (char *)base + (int)recordIndex * 0x14;
     int idx = (int)recordIndex;
@@ -2733,7 +2733,7 @@ extern "C" int fn_8029C054(int *__restrict arg0) {
 }
 
   extern "C" void setRaceEffectEntryEnabled(void*, void*, int);
-    extern "C" void fn_8029BBD4(void*, void*, int);
+    extern "C" void updateRaceEffectRecord(void*, void*, int);
   extern "C" void fn_8029A208(void*, int, int);
 extern "C" void fn_8029A904(void* arg0, int arg1, void* arg2, float farg0, float farg1);
 #pragma push
@@ -2754,7 +2754,7 @@ extern "C" void fn_8029C084(void *arg0, int arg1) {
         void *ctx = lbl_8055F7C8;
         int enabled = (flag != 0 && *(int *)((char *)data + 0x5C) == 0xB) ? 1 : 0;
         setRaceEffectEntryEnabled(ctx, obj, enabled);
-        fn_8029BBD4(lbl_8055F7D8, obj, flag);
+        updateRaceEffectRecord(lbl_8055F7D8, obj, flag);
         if (lbl_8055F7D0 != 0) {
             int enabled2 = (flag != 0 && *(int *)((char *)data + 0x5C) == 0xC) ? 1 : 0;
             ((void (*)(void *, void *, int))fn_8029A208)(lbl_8055F7D0, obj, enabled2);
