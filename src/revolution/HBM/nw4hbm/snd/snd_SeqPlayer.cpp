@@ -68,6 +68,11 @@ void SeqPlayer::InitParam(int voices, NoteOnCallback* callback) {
     }
 }
 
+/* Set up the sequence player: finish any previous setup, initialize parameters,
+ * then allocate one SeqTrack per bit set in allocTrackFlags from the given
+ * allocator. If allocation runs out, all tracks taken so far are freed again
+ * and SETUP_ERR_CANNOT_ALLOCATE_TRACK is returned; on success the player is
+ * registered with the dispose-callback manager and marked active. */
 SeqPlayer::SetupResult SeqPlayer::Setup(SeqTrackAllocator* allocator, u32 allocTrackFlags, int voices,
                                         NoteOnCallback* callback) {
     ut::AutoInterruptLock lock;
