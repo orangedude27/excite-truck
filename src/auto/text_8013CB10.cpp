@@ -5046,7 +5046,7 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" s32 fn_801436E0(void *hudObj, s32 playerIndex) {
+extern "C" s32 drawScoreHudInfoPanels(void *hudObj, s32 playerIndex) {
     void *style;
     u8 *hud=(u8 *)hudObj;
     /* lbl_8032C530 is the zone HUD layout table: its slots at +0x470..+0x808 hold
