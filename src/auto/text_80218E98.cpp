@@ -5215,7 +5215,7 @@ extern "C" void fn_80220E08(void *widget, s32 canvasState) {
 }
 
 /* Initializes a UI panel with textures based on mode. */
-extern "C" void *initPanelWidget(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+/* Initialize a UI panel widget: construct its base, install the panel vtable, load two textures by mode, position/size it via the virtual set and edge helpers, then store the value and mode fields. */ extern "C" void *initPanelWidget(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     struct Dispatch {
         virtual void method0();
         virtual void method1();
