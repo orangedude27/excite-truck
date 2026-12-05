@@ -2470,44 +2470,48 @@ extern "C" s32 fn_8021165C(s32, s32);
 extern "C" s32 gxDrawPictureAt(s32, s32, f32, f32, f32);
 #pragma push
 #pragma processor 750
-/* Updates this widget and draws its two value indicators when their bounds differ (checks virtual slots 6/5 on the widget at +0x2A4). */
-extern "C" void updateSelectorWidget(void *arg0) {
-    struct Vf {
-        virtual void m0();
-        virtual void m1();
-        virtual void m2();
-        virtual void m3();
-        virtual void m4();
-        virtual s32 second();
-        virtual s32 first();
+/* Widget update for a two-mark selector: refresh the base widget's text, and when the
+ * selector's two bounds (+0x2B0 and +0x2B4) differ, draw each value mark as a picture at
+ * that bound's screen-centred position (+0x2B8 is the shared vertical), dimmed unless the
+ * cached selection (+0x2A8, whose id must still match +0x2AC) is current, and only when
+ * the selector object (+0x2A4) reports that mark visible. */
+extern "C" void updateSelectorWidget(void *widget) {
+    struct Selector {
+        virtual void slot08();
+        virtual void slot0C();
+        virtual void slot10();
+        virtual void slot14();
+        virtual void slot18();
+        virtual s32 showMark1(); /* vtable +0x1C */
+        virtual s32 showMark0(); /* vtable +0x20 */
     };
-    f32 posX;
-    f32 posY;
-    s32 isActive;
-    s32 *statePtr;
-    s32 handleA;
-    s32 handleB;
+    f32 markX;
+    f32 markY;
+    s32 isSelected;
+    s32 *selection;
+    s32 picture0;
+    s32 picture1;
     f32 scale;
 
-    drawWidgetText(arg0);
-    if (*(s32 *)((u8 *)arg0 + 0x2B0) != *(s32 *)((u8 *)arg0 + 0x2B4)) {
-        statePtr = *(s32 **)((u8 *)arg0 + 0x2A8);
-        isActive = 0;
-        if ((statePtr != 0) && (*(s32 *)((u8 *)arg0 + 0x2AC) == *statePtr)) {
-            isActive = 1;
+    drawWidgetText(widget);
+    if (*(s32 *)((u8 *)widget + 0x2B0) != *(s32 *)((u8 *)widget + 0x2B4)) {
+        selection = *(s32 **)((u8 *)widget + 0x2A8);
+        isSelected = 0;
+        if ((selection != 0) && (*(s32 *)((u8 *)widget + 0x2AC) == *selection)) {
+            isSelected = 1;
         }
-        handleA = fn_8021165C(0, 2);
-        handleB = fn_8021165C(1, 2);
+        picture0 = fn_8021165C(0, 2);
+        picture1 = fn_8021165C(1, 2);
         scale = lbl_805634A8;
-        posX = scale;
-        posY = scale;
-        screenToCentered(&posX, &posY, *(s32 *)((u8 *)arg0 + 0x2B0), *(s32 *)((u8 *)arg0 + 0x2B8));
-        if (((Vf *)*(void **)((u8 *)arg0 + 0x2A4))->first() != 0) {
-            gxDrawPictureAt(handleA, isActive, posX, posY, scale);
+        markX = scale;
+        markY = scale;
+        screenToCentered(&markX, &markY, *(s32 *)((u8 *)widget + 0x2B0), *(s32 *)((u8 *)widget + 0x2B8));
+        if (((Selector *)*(void **)((u8 *)widget + 0x2A4))->showMark0() != 0) {
+            gxDrawPictureAt(picture0, isSelected, markX, markY, scale);
         }
-        screenToCentered(&posX, &posY, *(s32 *)((u8 *)arg0 + 0x2B4), *(s32 *)((u8 *)arg0 + 0x2B8));
-        if (((Vf *)*(void **)((u8 *)arg0 + 0x2A4))->second() != 0) {
-            gxDrawPictureAt(handleB, isActive, posX, posY, scale);
+        screenToCentered(&markX, &markY, *(s32 *)((u8 *)widget + 0x2B4), *(s32 *)((u8 *)widget + 0x2B8));
+        if (((Selector *)*(void **)((u8 *)widget + 0x2A4))->showMark1() != 0) {
+            gxDrawPictureAt(picture1, isSelected, markX, markY, scale);
         }
     }
 }
