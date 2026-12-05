@@ -1098,7 +1098,7 @@ void updateSkyPlaneMask(struct Sky *sky) {
      * the sky model together with the mask of the planes that counted. */
     float baseAngle, dot;
     struct SkyPlane *plane;
-    struct SkyPlane *walk;
+    struct SkyPlane *anglePlane;
     struct Camera *camera;
     int mask;
     unsigned int i;
@@ -1106,24 +1106,24 @@ void updateSkyPlaneMask(struct Sky *sky) {
     if (sky->resource != 0 && sky->mode != 0) {
         camera = (struct Camera *)DrawList_getCurrentMatrix();
         sky->matrix[9] = camera->position[0];
-        walk = (struct SkyPlane *)sky->resource;   /* the resource; its planes start at +0x2C */
+        anglePlane = (struct SkyPlane *)sky->resource;   /* the resource; its planes start at +0x2C */
         sky->matrix[10] = camera->position[1];
-        plane = (struct SkyPlane *)((char *)walk + 0x2C);
+        plane = (struct SkyPlane *)((char *)anglePlane + 0x2C);
         sky->matrix[11] = camera->position[2];
         if (sky->mode == 1) {
             mask = 1;
             baseAngle = lbl_80562F64 * (lbl_80562F70 * fn_801E8738(-1));
             i = 0;
-            walk = plane;
+            anglePlane = plane;
             do {
                 dot = PSVECDotProduct(camera->viewAxis, plane->normal);
-                if (dot > (float)cos(baseAngle + walk->angle)) {
+                if (dot > (float)cos(baseAngle + anglePlane->angle)) {
                     mask |= 1 << i;
                     sky->planeCount = sky->planeCount + 1;
                 }
                 i++;
                 plane = plane + 1;
-                walk = walk + 1;
+                anglePlane = anglePlane + 1;
             } while (i < 0x20);
         } else {
             sky->planeCount = 0x20;
