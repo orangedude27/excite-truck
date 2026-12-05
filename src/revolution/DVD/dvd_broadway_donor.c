@@ -929,7 +929,7 @@ BOOL DVDLowRequestRetryNumber(DVDLowCallback callback) {
     return true;
 }
 
-BOOL DVDLowSeek(u32 wordOffset, DVDLowCallback callback) {
+/* Queue an asynchronous DVD seek command (0xAB) to the drive at the given word offset, invoking callback when the transaction completes. */ BOOL DVDLowSeek(u32 wordOffset, DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     s32 rv;
 
