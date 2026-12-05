@@ -22,7 +22,7 @@ extern int lbl_8055E9EC;
 extern int lbl_8055E9E4;
 extern int gPopupSounds[];
 extern char gPopupQueue[];
-extern char lbl_803394FC[];
+extern char sEffectsVolumeKey[];
 extern void *gPopupSound;
 extern char gPopupTable[];
 extern void fn_802CAC54(void);
@@ -195,7 +195,7 @@ void fn_801DE9F0(int popupId, int playSound) {
         lbl_8055ADF0 = (int)(start >> 32);
         if (gPopupSound != 0 && playSound != 0) {
             volume = gDefaultEffectsVolume;
-            LoadFloatOption(4, (int *)lbl_803394FC, &volume); /* "effects_volume" */
+            LoadFloatOption(4, (int *)sEffectsVolumeKey, &volume); /* "effects_volume" */
             newVolume = volume;
             sound = (struct SoundObject *)gPopupSound;
             if (newVolume != sound->volume) {
@@ -584,7 +584,7 @@ handle:
             object = (int *)gPopupSounds[gPopupSoundIndex];
             if (object != 0 && *(unsigned char *)((char *)object + 0x19) == 0) {
                 value = gDefaultEffectsVolume;
-                LoadFloatOption(4, (int *)lbl_803394FC, &value);
+                LoadFloatOption(4, (int *)sEffectsVolumeKey, &value);
                 sampled = value;
                 object = (int *)gPopupSounds[gPopupSoundIndex];
                 if (sampled != *(float *)((char *)object + 8)) {
