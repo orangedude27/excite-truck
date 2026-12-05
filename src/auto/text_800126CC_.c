@@ -14,7 +14,7 @@ extern int lbl_8055D51C;
 extern int lbl_8055D50C;
 extern int lbl_8055D510;
 extern int lbl_8055D514;
-extern int lbl_80558AD8;
+extern int currentGameMode;
 extern int lbl_8055D508;
 extern void *lbl_8055D504;
 extern char lbl_80351828[];
@@ -82,11 +82,11 @@ void fn_80012790(int modeId) {
     loadModeResources(modeId);
 }
 
-extern int lbl_80558AD8;
+extern int currentGameMode;
 void* fn_80012810(void) {
-    /* Return the current game mode id held in lbl_80558AD8 (used by callers as
+    /* Return the current game mode id held in currentGameMode (used by callers as
      * prev/current mode and passed to getModeInfo to look up mode info). */
-    return (void*)lbl_80558AD8;
+    return (void*)currentGameMode;
 }
 
 extern void *lbl_8055D504;
@@ -123,7 +123,7 @@ void fn_80012794(void) {
     HandleTable *slot = (HandleTable *)&lbl_8035183C;
     int index = 0;
     table = slot;
-    lbl_80558AD8 = 0x134;
+    currentGameMode = 0x134;
     while (index < table->count) {
         releaseValueFile((void *)slot->handles[0]);
         slot = (HandleTable *)((char *)slot + 4);
@@ -207,7 +207,7 @@ void loadModeResources(int arg0) {
     fn_8013C804();
     resourceInfo = getModeInfo(arg0);
     lbl_8055D514 = 0;
-    lbl_80558AD8 = *(int *)resourceInfo;
+    currentGameMode = *(int *)resourceInfo;
     lbl_8055D508 = 0;
     lbl_8055D51C = 0;
     lbl_8055D504 = 0;
@@ -261,7 +261,7 @@ extern "C" int fn_80012AB4(void *object) {
     const char *valueStr;
     if (fn_80019B3C() != 0)
         return 1;
-    modeEntry = getModeInfo(lbl_80558AD8);
+    modeEntry = getModeInfo(currentGameMode);
     modeName = *(char **)((char *)modeEntry + 4);
     isEnabled = *(unsigned char *)((char *)modeEntry + 0x10);
     valueStr = ((Dummy *)object)->f4((const char *)&lbl_80558AFC, 0);
@@ -655,13 +655,13 @@ int fn_800136FC(void *lhs, void *rhs) {
 void fn_80013724(void)
 {
   char *base = lbl_80351828;
-  if (lbl_80558AD8 == 0x133)
+  if (currentGameMode == 0x133)
   {
     qsort(base + 0x98, (int) lbl_8055D504, 0x84, (void *) fn_80013680);
     qsort(base + 0x39B8, lbl_8055D518, 0x88, (void *) fn_80013680);
   }
   else
-    if (lbl_80558AD8 == 0x130)
+    if (currentGameMode == 0x130)
   {
     qsort(base + 0x98, (int) lbl_8055D504, 0x84, (void *) fn_800136FC);
     qsort(base + 0x39B8, lbl_8055D518, 0x88, (void *) fn_800136FC);
