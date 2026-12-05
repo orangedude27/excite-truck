@@ -287,7 +287,7 @@ extern "C" void fn_8012A67C(void) {
 
 #pragma push
 #pragma scheduling invalid_target
-extern "C" s32 fn_8012A6C8(s32 arg0, s32 arg1, s32 arg2) {
+extern "C" s32 validateRst0Header(s32 arg0, s32 arg1, s32 arg2) {
     /* Validates an RSTM/"RST0" header (magic, header size, version, and optional expected field) after running its 0x30-byte checksum/init; logs a mismatch and returns 0 on failure, 1 on success. */
     const char *messages = lbl_8032A630;
     u32 *header = (u32 *)arg0;
@@ -339,7 +339,7 @@ failed:
 extern "C" s32 KERNEL_WaitMilliseconds(s32);
 extern "C" s32 fn_802E39D0(s32, s32);
 extern "C" void fn_8012A80C(s32);
-extern "C" s32 fn_8012A6C8(s32, s32, s32);
+extern "C" s32 validateRst0Header(s32, s32, s32);
 extern "C" s32 fn_8012AB34(s32, s32, s32, s32);
 extern "C" s32 FileLookup(void);
 extern "C" s32 fn_802E37C4(void);
@@ -522,7 +522,7 @@ extern "C" void fn_8012A80C(s32 arg0)
 enum { RST0_HEADER_SIZE = 0x34 };
 #define File_readExact      fn_802E39D0
 #define Rst0Header_byteSwap fn_8012A80C
-#define Rst0Header_validate fn_8012A6C8
+#define Rst0Header_validate validateRst0Header
 extern "C" s32 fn_8012A388(void *);
 extern "C" s32 fn_802E7544(s32);
 extern "C" void closeStreamHandle(s32);
