@@ -272,7 +272,7 @@ void GXSetGPFifo(GXFifoObjIn* fifo)
 {
     const __GXFifoObj* realFifo = (const __GXFifoObj*)fifo;
     BOOL enabled = OSDisableInterrupts();
-    u32 stbtmp;
+    u32 cpEnable;
 
     __GXFifoReadDisable();
     __GXWriteFifoIntEnable(0, 0);
@@ -323,10 +323,10 @@ void GXSetGPFifo(GXFifoObjIn* fifo)
         __GXFifoLink(0);
     }
 
-    stbtmp = __GXData->cpEnable;
-    SET_REG_FIELD(stbtmp, 1, 1, 0);
-    SET_REG_FIELD(stbtmp, 1, 5, 0);
-    GX_SET_CP_REG(1, stbtmp);
+    cpEnable = __GXData->cpEnable;
+    SET_REG_FIELD(cpEnable, 1, 1, 0);
+    SET_REG_FIELD(cpEnable, 1, 5, 0);
+    GX_SET_CP_REG(1, cpEnable);
     GX_SET_CP_REG(1, __GXData->cpEnable);
 
     __GXWriteFifoIntReset(1, 1);
