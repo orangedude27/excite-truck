@@ -628,54 +628,54 @@ found:
 extern float getEffectiveMasterVolume(void);
 /* Find a named sub-object entry on this object, apply its timed value, and update
  * playback/control flags based on whether the entry requests a restart. */
-/* Find the named entry in root's table at +0xD9C (count +0xDA0, stride 0x2C); apply its timed value to the referenced object and set its playback/control flags, requesting a restart when the entry's flag at +0x24 is set. */ void playNamedSound(void *root, const char *name) {
-    int index = 0;
-    int offset = 0;
-    void *obj;
-    float value;
+/* UIObjects: start the sound named name -- set its volume to the sound entry's scale times the effective master volume, then queue it to play on the next Sound3D update (looping when the entry's flag at +0x24 asks, otherwise giving the running voices back once first). */ /* Find the named entry in root's table at +0xD9C (count +0xDA0, stride 0x2C); apply its timed value to the referenced object and set its playback/control flags, requesting a restart when the entry's flag at +0x24 is set. */ void playNamedSound(void *mgr, const char *name) {
+    int entryIndex = 0;
+    int entryOffset = 0;
+    void *sound;
+    float volume;
 
     goto check;
 loop:
-    switch ((unsigned int)__cntlzw(stricmp((const char *)(*(unsigned int *)((char *)root + 0xD9C) + offset), name)) >> 5) {
+    switch ((unsigned int)__cntlzw(stricmp((const char *)(*(unsigned int *)((char *)mgr + 0xD9C) + entryOffset), name)) >> 5) {
     case 0:
-        offset += 0x2C;
-        index++;
+        entryOffset += 0x2C;
+        entryIndex++;
         goto check;
     default:
         goto found;
     }
 check:
-    if (index < *(int *)((char *)root + 0xDA0))
+    if (entryIndex < *(int *)((char *)mgr + 0xDA0))
         goto loop;
-    index = -1;
+    entryIndex = -1;
 found:
-    if (index < 0)
+    if (entryIndex < 0)
         return;
-    index = (int)(*(unsigned int *)((char *)root + 0xD9C) + index * 0x2C);
-    if (*(void **)(index + 0x20) == 0)
+    entryIndex = (int)(*(unsigned int *)((char *)mgr + 0xD9C) + entryIndex * 0x2C);
+    if (*(void **)(entryIndex + 0x20) == 0)
         return;
-    value = *(float *)(index + 0x28) * getEffectiveMasterVolume();
-    obj = *(void **)(index + 0x20);
-    if (value != *(float *)((char *)obj + 8)) {
-        *(unsigned char *)((char *)obj + 0x4D) = 1;
-        *(float *)((char *)obj + 8) = value;
+    volume = *(float *)(entryIndex + 0x28) * getEffectiveMasterVolume();
+    sound = *(void **)(entryIndex + 0x20);
+    if (volume != *(float *)((char *)sound + 8)) {
+        *(unsigned char *)((char *)sound + 0x4D) = 1;
+        *(float *)((char *)sound + 8) = volume;
     }
-    if (*(unsigned char *)(index + 0x24)) {
-        obj = *(void **)(index + 0x20);
-        *(unsigned char *)((char *)obj + 0x4A) = 0;
-        *(unsigned char *)((char *)obj + 0x4B) = 1;
-        *(unsigned char *)((char *)obj + 0x49) = 1;
+    if (*(unsigned char *)(entryIndex + 0x24)) {
+        sound = *(void **)(entryIndex + 0x20);
+        *(unsigned char *)((char *)sound + 0x4A) = 0;
+        *(unsigned char *)((char *)sound + 0x4B) = 1;
+        *(unsigned char *)((char *)sound + 0x49) = 1;
         return;
     }
-    obj = *(void **)(index + 0x20);
-    if (*(unsigned char *)((char *)obj + 0x19)) {
-        *(unsigned char *)((char *)obj + 0x4C) = 1;
-        *(unsigned char *)((char *)obj + 0x4A) = 0;
+    sound = *(void **)(entryIndex + 0x20);
+    if (*(unsigned char *)((char *)sound + 0x19)) {
+        *(unsigned char *)((char *)sound + 0x4C) = 1;
+        *(unsigned char *)((char *)sound + 0x4A) = 0;
     }
-    obj = *(void **)(index + 0x20);
-    *(unsigned char *)((char *)obj + 0x49) = 1;
-    *(unsigned char *)((char *)obj + 0x4B) = 0;
-    *(unsigned char *)((char *)obj + 0x4A) = 0;
+    sound = *(void **)(entryIndex + 0x20);
+    *(unsigned char *)((char *)sound + 0x49) = 1;
+    *(unsigned char *)((char *)sound + 0x4B) = 0;
+    *(unsigned char *)((char *)sound + 0x4A) = 0;
 }
 
 /* Find the named entry (table at +0xD9C, count at +0xDA0, stride 0x2C) and mark its object active (+0x4A=1, +0x4C=0). */
