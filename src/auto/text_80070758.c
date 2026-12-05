@@ -1818,7 +1818,7 @@ void fn_80069408(void) {
 
 extern u8 lbl_80393680[];
 extern void fn_80069408(void);
-extern void fn_80069D80(void);
+extern void deleteAllDevicesFiber(void);
 /* Periodic-alarm handler: switch to the WUD sync-device fiber (fn_80069408)
  * on the shared WUD alarm stack. */
 void fn_80069C14(u32 pAlarm, u32 pContext) {
@@ -1911,7 +1911,7 @@ s32 WUDiDeleteDevice(void)
     return WUD_STATE_DELETE_CLEANUP_SETTING;
 }
 
-void fn_80069D80(void) {
+void deleteAllDevicesFiber(void) {
     /* Advances the WUD device-delete state machine (wudCB control block, state at +0xD): clears busy flag (+0xC), steps through visibility off, terminate/delete, SC BT device-info flush, then restores visibility and invokes the completion callback (+8). */
     extern s32 WUDiDeleteDevice(void);
     extern s32 SCCheckStatus(void);
@@ -1964,10 +1964,10 @@ void fn_80069D80(void) {
     }
 }
 
-/* Periodic-alarm handler: switch to the WUD device-delete fiber (fn_80069D80)
+/* Periodic-alarm handler: switch to the WUD device-delete fiber (deleteAllDevicesFiber)
  * on the shared WUD alarm stack, passing through the alarm and context args. */
 void fn_80069EB4(u32 pAlarm, u32 pContext) {
-    OSSwitchFiberEx(pAlarm, pContext, 0, 0, fn_80069D80, (u8*)&lbl_80393680 + 0x1000);
+    OSSwitchFiberEx(pAlarm, pContext, 0, 0, deleteAllDevicesFiber, (u8*)&lbl_80393680 + 0x1000);
 }
 
 extern void WUDStoredLinkKeyCallback(void *);
