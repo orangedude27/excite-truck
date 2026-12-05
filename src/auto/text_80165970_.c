@@ -101,7 +101,7 @@ extern unsigned char lbl_8055E32B;
 #pragma push
 #pragma small_data off
 __declspec(section ".data") extern unsigned char lbl_8042FE38;
-extern unsigned char lbl_8042FEB0;
+extern unsigned char roleEntryTable;
 #pragma pop
 extern float lbl_8056189C;
 extern double lbl_80561890;
@@ -115,7 +115,7 @@ extern float fn_8013672C(int);
 extern float lbl_8056189C;
 extern double lbl_80561890;
 extern unsigned char lbl_8042FE38;
-__declspec(section ".data") extern unsigned char lbl_8042FEB0;
+__declspec(section ".data") extern unsigned char roleEntryTable;
 extern float lbl_8055E320;
 #pragma push
 #pragma small_data off
@@ -185,15 +185,15 @@ extern "C" void fn_80165A30(void *arg0, int arg1) {
     Entry *item = 0;
     int j, count, minusOne;
     List *list;
-    *(int *)((char *)&lbl_8042FEB0 + 4) = 0;
+    *(int *)((char *)&roleEntryTable + 4) = 0;
     list = (List *)arg0;
     j = 0;
     minusOne = -1;
     while ((item = (Entry *)list->getAt(j)) != 0) {
         if (strcmp(item->getName(), strRoleKey) == 0) {
-            count = *(int *)((char *)&lbl_8042FEB0 + 4);
-            void *b = *(void **)&lbl_8042FEB0;
-            *(int *)((char *)&lbl_8042FEB0 + 4) = count + 1;
+            count = *(int *)((char *)&roleEntryTable + 4);
+            void *b = *(void **)&roleEntryTable;
+            *(int *)((char *)&roleEntryTable + 4) = count + 1;
             entry = (char *)b + count * 0x14;
             x = item->getValue(strCycleTKey);
             y = item->getValue(strMaxLonKey);
@@ -329,7 +329,7 @@ extern "C" void fn_80165FAC(void) {
 #pragma pop
 #pragma dont_inline on
 #pragma scheduling invalid_target
-/* Finds the first free slot (0x14-byte entries at lbl_8042FEB0, field +0x10 == -1),
+/* Finds the first free slot (0x14-byte entries at roleEntryTable, field +0x10 == -1),
  * marks it with the given id, and returns a pointer to that slot, or NULL if none. */
 void *fn_80166040(int id) {
     void *base;
@@ -337,8 +337,8 @@ void *fn_80166040(int id) {
     void *found;
     int count;
     int i;
-    base = *(void **)&lbl_8042FEB0;
-    count = *(int *)((char *)&lbl_8042FEB0 + 4);
+    base = *(void **)&roleEntryTable;
+    count = *(int *)((char *)&roleEntryTable + 4);
     cur = base;
     found = 0;
     i = 0;
@@ -704,13 +704,13 @@ void fn_80166898(void) {
         i += 1;
     }
     scale = lbl_805618A0;
-    countPtr = (char *)&lbl_8042FEB0 + 4;
+    countPtr = (char *)&roleEntryTable + 4;
     offset = zeroInt;
     j = (short)zeroInt;
     minusOne = -1;
     while (j < *(int *)countPtr) {
         callArg = lbl_8056189C;
-        p2 = *(unsigned char **)&lbl_8042FEB0 + offset;
+        p2 = *(unsigned char **)&roleEntryTable + offset;
         *(int *)(p2 + 0x10) = minusOne;
         *(float *)(p2 + 0xC) = gameClock - ((float (*)(int, float, float))randFloatInRange)(3, callArg, scale * *(float *)(p2 + 8));
         j++;
