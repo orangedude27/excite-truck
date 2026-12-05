@@ -586,38 +586,53 @@ void fn_8020FFE4(long delta) {
 extern long lbl_8055B67C;
 extern signed char lbl_8055EEEC, lbl_8055EEED;
 /* Apply the pending track-music request: clear it, set up the requested song slot (-2/-1 are special IDs, otherwise index the song-path list), optionally reset the context's music buffer, and record the chosen song index. */ long applyTrackMusicRequest(void) {
+    #define SELECTION       lbl_8055EEE0  /* -2 = OFF, -1 = RANDOM, >= 0 = row on the page */
+    #define PAGE            lbl_8055EEE4  /* song-list page the menu is on */
+    #define RESET_ON_OFF    lbl_8055EEEC  /* reset the context music buffer when stopped */
+    #define RESET_ON_RANDOM lbl_8055EEED  /* reset the context music buffer when randomized */
+    #define EVENT_NAME_OUT  lbl_8055B674  /* scene/event name output buffer */
+    #define NO_EVENT        lbl_8033C970  /* "invalid_contest" */
+    #define BLANK_NAME      lbl_8055B67C  /* empty display name for the OFF/RANDOM slots */
+    #define SONGS_PER_PAGE  10
     long request;
     long songIndex;
     void *audioContainer;
     struct Dummy_802113D8 *resourceObj;
 
-    /* Selects/prepares track music entry based on lbl_8055EEE0 state and updates related globals. */
     fn_802EC12C();
-    request = lbl_8055EEE0;
+    request = SELECTION;
     if (request == -2) {
         audioContainer = fn_8001285C(*(long *)__AXFXGetLfoSinTable_801769CC());
         resourceObj = *(struct Dummy_802113D8 **)((char *)audioContainer + 0x20);
-        fn_8020FDE4(0, (const char *)&lbl_8055B67C,
-                    (char *)resourceObj->f6(&lbl_8055B674, lbl_8033C970));
-        if ((unsigned char)lbl_8055EEEC != 0) {
+        fn_8020FDE4(0, (const char *)&BLANK_NAME,
+                    (char *)resourceObj->f6(&EVENT_NAME_OUT, NO_EVENT));
+        if ((unsigned char)RESET_ON_OFF != 0) {
             TrackMusic_clearContext(0, fn_8000DA10());
         }
     } else if (request == -1) {
         audioContainer = fn_8001285C(*(long *)__AXFXGetLfoSinTable_801769CC());
         resourceObj = *(struct Dummy_802113D8 **)((char *)audioContainer + 0x20);
-        fn_8020FDE4(1, (const char *)&lbl_8055B67C,
-                    (char *)resourceObj->f6(&lbl_8055B674, lbl_8033C970));
-        if ((unsigned char)lbl_8055EEED != 0) {
+        fn_8020FDE4(1, (const char *)&BLANK_NAME,
+                    (char *)resourceObj->f6(&EVENT_NAME_OUT, NO_EVENT));
+        if ((unsigned char)RESET_ON_RANDOM != 0) {
             TrackMusic_clearContext(1, fn_8000DA10());
         }
     } else {
-        songIndex = request + lbl_8055EEE4 * 10;
+        songIndex = request + PAGE * SONGS_PER_PAGE;
         audioContainer = fn_8001285C(*(long *)__AXFXGetLfoSinTable_801769CC());
         resourceObj = *(struct Dummy_802113D8 **)((char *)audioContainer + 0x20);
         fn_8020FDE4(2, (const char *)gTrackMusicPathList.m_entries[songIndex],
-                    (char *)resourceObj->f6(&lbl_8055B674, lbl_8033C970));
+                    (char *)resourceObj->f6(&EVENT_NAME_OUT, NO_EVENT));
         gTrackMusicCurrentSong = songIndex;
     }
+    #undef SELECTION
+    #undef PAGE
+    #undef RESET_ON_OFF
+    #undef RESET_ON_RANDOM
+    #undef EVENT_NAME_OUT
+    #undef NO_EVENT
+    #undef BLANK_NAME
+    #undef SONGS_PER_PAGE
 }
 
 extern float getPictureWidth(long, long);
