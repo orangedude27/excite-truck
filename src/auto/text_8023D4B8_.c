@@ -701,7 +701,7 @@ void fn_8023E16C(void *arg0, int arg1) {
     }
 }
 
-extern char lbl_80341BE0[];
+extern char gRestoreDefaultsLabel[];
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -761,7 +761,7 @@ extern "C" void refreshControlBindings(void *table) {
         }
         UITable_WriteCell(table, row, 1, (long)frame.bindingText, 0);
     }
-    UITable_WriteCell(table, 0x11, 0, (long)lbl_80341BE0, 0);
+    UITable_WriteCell(table, 0x11, 0, (long)gRestoreDefaultsLabel, 0);
 }
 #pragma cplusplus reset
 #pragma pop
