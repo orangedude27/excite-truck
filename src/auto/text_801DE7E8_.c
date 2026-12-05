@@ -45,7 +45,7 @@ struct PopupEntry {
     char *message;               /* 0x04: text drawn when there is no callback */
     int arg;                     /* 0x08: value handed to the callback */
     void *text;                  /* 0x0C: message object (fn_801DE890, shutdownPopups) */
-    void *object;                /* 0x10: object fn_801DF110 draws with the popup */
+    void *object;                /* 0x10: object drawPopup draws with the popup */
     int state;                   /* 0x14: sound state, -1 once stopped */
     int (*callback)(int, int);   /* 0x18: replaces the default message */
 };
@@ -506,7 +506,7 @@ extern void fn_8000FF88(int, int, const char *, float, float, float, ...);
 extern void fn_801DE890(int);
 extern void fn_80011A2C(void);
 #pragma cplusplus on
-extern "C" int fn_801DF110(void) {
+extern "C" int drawPopup(void) {
     /* Draw the popup the game is showing (gPopupId, its row in the popup
        table gPopupTable) and return 1, so the caller skips the rest of the
        frame's UI: the row's own callback when it has one, otherwise its message
