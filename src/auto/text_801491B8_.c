@@ -159,7 +159,7 @@ extern f32 lbl_805616CC;
 extern s32 lbl_8055E244;
 extern s32 lbl_8055E248;
 extern s32 lbl_8055E250;
-extern void *lbl_8055E268;
+extern void *betamasterInstance;
 extern u8 lbl_8032D970[];
 typedef struct { void *pad[2]; void (*destroy)(void *, int); } VTable8014E9C4;
 typedef struct { VTable8014E9C4 *vtable; } Object8014E9C4;
@@ -2046,7 +2046,7 @@ extern "C" void *fn_8014DE50(void) {
             obj[0x8F4] = 1;
         }
         ((void (*)(void *, void *, void *, s32, s32))fn_8002F53C)(obj + 0x9E4, initPlaceBonusEntry, fn_8014E154, 0xC0, 8);
-        lbl_8055E268 = obj;
+        betamasterInstance = obj;
         lbl_8055E238 = fn_80145E70(strings + 0x424);
         lbl_8055E23C = fn_80145E70(strings + 0x430);
         lbl_8055E240 = fn_80145E70(fn_802C9A58() == 0 ? strings + 0x458 : strings + 0x440);
@@ -2257,7 +2257,7 @@ extern s32 fn_801DF074(s32, s32);
 #pragma cplusplus on
 #pragma processor 750
 extern "C" void fn_8014E61C(s32 playerIndex, s32 eventType, f32 eventValue) {
-    extern void *lbl_8055E268;
+    extern void *betamasterInstance;
     extern s32 fn_801DF074(s32, s32);
     struct RaceEntry {
         u8 pad[0xC0];
@@ -2280,8 +2280,8 @@ extern "C" void fn_8014E61C(s32 playerIndex, s32 eventType, f32 eventValue) {
     /* Dispatch a per-player race event to the matching betarace entry: for
      * events 1/6/8 stamp a 1.5s timer field, show popup 1 when event 1 fires
      * for a player in state 0x50, then forward the event to the entry's handler. */
-    if (lbl_8055E268 != 0) {
-        entry = (u8 *)&((BetaraceManager *)lbl_8055E268)->entries[playerIndex];
+    if (betamasterInstance != 0) {
+        entry = (u8 *)&((BetaraceManager *)betamasterInstance)->entries[playerIndex];
         if (entry != 0) {
             savedValue = eventValue;
             switch (eventType) {
@@ -2313,7 +2313,7 @@ void fn_8014E704(void) {
 }
 
 extern void fn_80128670(s32);
-extern void *lbl_8055E268;
+extern void *betamasterInstance;
 extern s32 lbl_80559F40;
 #pragma cplusplus on
 extern "C" s32 fn_8014E708(s32 index) {
@@ -2323,7 +2323,7 @@ extern "C" s32 fn_8014E708(s32 index) {
         virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
         virtual s32 v12();
     };
-    u8 *manager = (u8 *)lbl_8055E268;
+    u8 *manager = (u8 *)betamasterInstance;
     /* Query the v12() value of the bonus-entry object for this index (0 if no table). */
     if (manager != 0) {
         BonusEntryObj *entryObj = *(BonusEntryObj **)(manager + index * 0xC0 + 0x9F4);
@@ -2346,7 +2346,7 @@ void fn_8014E740(void *arg0, f32 arg1) {
     f32 posY;
     f32 posZ;
     u32 zero;
-    manager = lbl_8055E268;
+    manager = betamasterInstance;
     if (manager != 0) {
         puddleEntry = (void *)operatorNew(0x14, &lbl_80559F40);
         if (puddleEntry != 0) {
@@ -2492,7 +2492,7 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
        tables, releases the five save objects and the coin file, the per-car race
        entries at +0x9E4 and the growcoin arrays at +0x454, the four pointer arrays
        at +0x14, +0x220, +0x32C and +0x3B8 and the sounds at +0x444..+0x44C and
-       +0x8E8/+0x8EC, clears the singleton pointer lbl_8055E268 and finally frees
+       +0x8E8/+0x8EC, clears the singleton pointer betamasterInstance and finally frees
        the object itself when shouldFree is positive. */
     char *entry;          /* walks the object; the entry fields are absolute offsets */
     int entryIndex;
@@ -2598,7 +2598,7 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
         subObject = master; if (master) subObject = master+8; fn_801D05B4(subObject);
         subObject = master; if (master) subObject = master+4; fn_801777D0(subObject);
         /* no manager any more, and the systems fn_80167834 / fn_8016A0B0 started */
-        lbl_8055E268 = 0;
+        betamasterInstance = 0;
         fn_80167838();
         fn_8016A68C();
         /* the 8 race entries themselves, through their cleanup fn_8014E154 */
@@ -2686,7 +2686,7 @@ extern "C" void *deleteBetaMaster(char *master, s32 shouldFree) {
        tables, releases the five save objects and the coin file, the per-car race
        entries at +0x9E4 and the growcoin arrays at +0x454, the four pointer arrays
        at +0x14, +0x220, +0x32C and +0x3B8 and the sounds at +0x444..+0x44C and
-       +0x8E8/+0x8EC, clears the singleton pointer lbl_8055E268 and finally frees
+       +0x8E8/+0x8EC, clears the singleton pointer betamasterInstance and finally frees
        the object itself when shouldFree is positive. */
     char *entry;          /* walks the object; the entry fields are absolute offsets */
     int entryIndex;
@@ -2769,7 +2769,7 @@ extern "C" void *deleteBetaMaster(char *master, s32 shouldFree) {
         subObject = master; if (master) subObject = master+8; fn_801D05B4(subObject);
         subObject = master; if (master) subObject = master+4; fn_801777D0(subObject);
         /* no manager any more, and the systems fn_80167834 / fn_8016A0B0 started */
-        lbl_8055E268 = 0;
+        betamasterInstance = 0;
         fn_80167838();
         fn_8016A68C();
         /* the 8 race entries themselves, through their cleanup fn_8014E154 */
