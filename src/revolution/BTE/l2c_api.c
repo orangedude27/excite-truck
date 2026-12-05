@@ -42,7 +42,7 @@
 #include "l2cdefs.h"
 #include "l2c_int.h"
 
-BOOLEAN L2CA_Register(UINT16 psm, tL2CAP_APPL_INFO *p_cb_info)
+/* Register an application on a PSM: validate that it supplies the config/data/disconnect callbacks and a legal PSM, then attach its callbacks to that PSM's registration block (allocating one if this is the first registration). */ BOOLEAN L2CA_Register(UINT16 psm, tL2CAP_APPL_INFO *p_cb_info)
 {
 	tL2C_RCB *p_rcb;
 
