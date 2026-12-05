@@ -7271,10 +7271,10 @@ after_state_update:
 #pragma push
 #pragma ppc_psq_save off
 #pragma scheduling invalid_target
-extern "C" void renderIntensityFade(void *arg0) {
+/* Render the intensity-fade effect: pick its intensity scale from the widget state, combine it with the current UI draw context, and draw the current animation frame at the effect's position/size. */ extern "C" void renderIntensityFade(void *effect) {
     /* Render the intensity-fade effect: set the effect slot's scale, combine it
      * with the current draw context, and submit the image for this frame. */
-    u8 *self = (u8 *)arg0;
+    u8 *self = (u8 *)effect;
     if (*(s32 *)(self + 0x280) == 0) return;
     if (self[0x1B] == 0)
         *(f32 *)(*(u8 **)(self + 0x284) + 0x30) = floatHalf;
@@ -7284,17 +7284,17 @@ extern "C" void renderIntensityFade(void *arg0) {
         *(f32 *)(*(u8 **)(self + 0x284) + 0x30) = (*(s32 *)(self + 0x248) == 1) ? oneScalar : zeroScalar;
     UIContext_combine(*(void **)(self + 0x288), getCurrentUIContext(), (s32)*(u32 *)(self + 0x284));
     pushUIContext(*(void **)(self + 0x288));
-    s32 delta;
-    s32 rem;
-    rem = *(s32 *)(self + 0x10) - *(s32 *)(self + 8);
-    s32 divisor = gxGetImageFrameCount(*(s32 *)(self + 0x280));
-    s32 value = *(s32 *)(self + 0x244);
-    delta = value % divisor;
-    s32 got = ((Vf78x *)arg0)->get();
-    f32 gotFloat = (f32)got;
-    f32 remFloat = (f32)rem;
-    gxDrawPicture(*(s32 *)(self + 0x280), delta, *(f32 *)(self + 0x270),
-        *(f32 *)(self + 0x274), zeroScalar, gotFloat, remFloat);
+    s32 frame;
+    s32 frameRemainder;
+    frameRemainder = *(s32 *)(self + 0x10) - *(s32 *)(self + 8);
+    s32 frameCount = gxGetImageFrameCount(*(s32 *)(self + 0x280));
+    s32 frameIndex = *(s32 *)(self + 0x244);
+    frame = frameIndex % frameCount;
+    s32 gotFrames = ((Vf78x *)effect)->get();
+    f32 gotFramesFloat = (f32)gotFrames;
+    f32 frameRemainderFloat = (f32)frameRemainder;
+    gxDrawPicture(*(s32 *)(self + 0x280), frame, *(f32 *)(self + 0x270),
+        *(f32 *)(self + 0x274), zeroScalar, gotFramesFloat, frameRemainderFloat);
     popUIContext();
 }
 #pragma scheduling on
