@@ -40,7 +40,7 @@ struct F801B49D4 {
     virtual void f0() = 0;      /* 0x8 */
     virtual int f1(int, int) = 0; /* 0xC: data offset -> pointer in the buffer */
 };
-/* One of the sound objects of the global registered-object list (lbl_8055E434,
+/* One of the sound objects of the global registered-object list (registeredElements,
  * count lbl_8055E438; fn_801785A4 appends to it).  While a replay is playing,
  * updateReplayAudio drives every entry through its last two slots each frame: 0x40,
  * the isValid() that fn_801785A4 calls too, says whether the object has

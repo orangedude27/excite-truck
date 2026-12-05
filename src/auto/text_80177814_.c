@@ -36,7 +36,7 @@ extern unsigned char lbl_8055E3BD;
 int fn_801CF064(void);
 int fn_8018FD38(void);
 extern void *lbl_804340C0[];
-extern void **lbl_8055E434;
+extern void **registeredElements;
 extern int lbl_8055E438;
 extern int lbl_8055E468;
 extern int lbl_8055E448;
@@ -89,7 +89,7 @@ extern "C" void fn_801778C0(void) {
     int listIndex = 0;
     Obj *obj;
     for (; listIndex < lbl_8055E438; slotOffset += 4, listIndex++) {
-        obj = (Obj *)*(void **)((char *)lbl_8055E434 + slotOffset);
+        obj = (Obj *)*(void **)((char *)registeredElements + slotOffset);
         if (obj->v15() != 0 && obj->v14() != 0) {
             activeList[lbl_8055E468++] = (void *)obj;
         }
@@ -219,7 +219,7 @@ extern "C" void fn_80177CEC(void) {
     Vec forward;
     float a, b, c, d, e, f;
     if (index >= lbl_8055E438) { index = 0; lbl_8055E43C = 0; }
-    object = (RotationObject *)lbl_8055E434[index];
+    object = (RotationObject *)registeredElements[index];
     if (object != 0 && object->isValid() != 0) {
         c = *(float *)((char *)object + 0x44);
         b = *(float *)((char *)object + 0x40);
@@ -272,9 +272,9 @@ extern "C" void fn_80177E14(void) {
         for (elementIndex = 0; elementIndex < lbl_8055E468; element++, elementIndex++) {
             (*element)->preAudio();
         }
-        fn_801B535C(lbl_8055E434, lbl_8055E438);
+        fn_801B535C(registeredElements, lbl_8055E438);
     } else {
-        updateReplayAudio(lbl_8055E434, lbl_8055E438);
+        updateReplayAudio(registeredElements, lbl_8055E438);
     }
     element = (SoundElement **)lbl_804340C0;
     for (elementIndex = 0; elementIndex < lbl_8055E468; element++, elementIndex++) {
@@ -440,7 +440,7 @@ void fn_80177F40(void)
     zero = 0;
     while (lbl_8055E438 > __repair_phase_i)
     {
-      void **obj = *((void ***) (((char *) lbl_8055E434) + off));
+      void **obj = *((void ***) (((char *) registeredElements) + off));
       char *r = ((char *(*)(void **)) (*((char ***) obj))[0x3C / 4])(obj);
       if (r != 0)
       {
@@ -678,7 +678,7 @@ s32 fn_801784DC(const Vec *position, f32 *outHeight, Vec *outNormal, s32 *outVal
 #pragma cplusplus on
 extern "C" void fn_801B5318(void *);
 extern "C" void fn_801785A4(void *object) {
-    /* Append the object to the global registered-object list (lbl_8055E434 / lbl_8055E438),
+    /* Append the object to the global registered-object list (registeredElements / lbl_8055E438),
      * then, if its slot-0x40 isValid() virtual reports true, run its post-register hook. */
     struct RegisteredObject {
         virtual void f0();
@@ -697,7 +697,7 @@ extern "C" void fn_801785A4(void *object) {
         virtual void f13();
         virtual int isValid();
     };
-    lbl_8055E434[lbl_8055E438++] = object;
+    registeredElements[lbl_8055E438++] = object;
     if (((RegisteredObject *)object)->isValid() != 0) {
         fn_801B5318(object);
     }
@@ -1142,7 +1142,7 @@ int __repair_result_value;
     fn_801D4734(); fn_801CB2D8(); fn_801DEC18(); PumpSystemTasks();
     fn_801E0710(); fn_801B8318(); fn_801FA978();
 
-    lbl_8055E434 = (void **)operatorNewArray(0x800, table + 0x230);
+    registeredElements = (void **)operatorNewArray(0x800, table + 0x230);
     fn_801E2188();
     field = (int *)(base + 0x2A0);
     *field = var_r31;
@@ -1218,7 +1218,7 @@ extern "C" void fn_80179140(void) {
     s32 objectIndex = 0;
     Element *object;
     while (objectIndex < lbl_8055E438) {
-        object = (Element *)*(void **)((char *)lbl_8055E434 + byteOffset);
+        object = (Element *)*(void **)((char *)registeredElements + byteOffset);
         object->f3();
         byteOffset += 4;
         objectIndex += 1;
@@ -1291,13 +1291,13 @@ extern "C" void globalShutdown(void) {
     index = 0;
     elementOffset = 0;
     while (index < lbl_8055E438) {
-        element = (Element *)*(void **)((char *)lbl_8055E434 + elementOffset);
+        element = (Element *)*(void **)((char *)registeredElements + elementOffset);
         if (element != 0) element->disable(1);
         elementOffset += 4;
         index++;
     }
-    fn_80128670(lbl_8055E434);
-    lbl_8055E434 = 0;
+    fn_80128670(registeredElements);
+    registeredElements = 0;
     fn_801AE50C(); fn_801E222C(); fn_801E1520(); shutdownPopups(); fn_801CB518();
     fn_801D483C(); fn_801D9828(); fn_801D32DC(); fn_801D2210(); fn_801C1BA0();
     fn_8026B69C(); fn_801B228C(); fn_801AFBE8(); fn_801B06CC(); fn_801C4B74();
@@ -1394,7 +1394,7 @@ void fn_80179320(void) {
     i = 0;
     offset = 0;
     while (offset < lbl_8055E438) {
-        object = *(void **)((char *)lbl_8055E434 + i);
+        object = *(void **)((char *)registeredElements + i);
         ((void (*)(void *))(*(void ***)object)[4])(object);
         i += 4;
         offset += 1;
@@ -1672,7 +1672,7 @@ void *fn_80179824(void) {
         *(float *)p = center + scale * diff;
     }
     for (k = 0; k < lbl_8055E438; k++) {
-        void **o = ((void ***)lbl_8055E434)[k];
+        void **o = ((void ***)registeredElements)[k];
         ((void (*)(void *, void *))(((void **)*o)[10]))(o, arg);
     }
     fn_801B2D28(p);
