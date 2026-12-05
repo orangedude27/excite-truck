@@ -3502,7 +3502,7 @@ extern "C" void *fn_8012C58C(void *arg0) {
 }
 
 extern "C" const char STR_ASYNC_RESOURCE_POOL[];
-extern "C" const char lbl_8032AC08[];
+extern "C" const char STR_RESOURCE_TYPE_MISMATCH[];
 #pragma scheduling reset
 /* Open an async resource stream: find path's entry with the requested type tag,
  * write its id to *outId and return an "AsyncResource" request holding the entry
@@ -3552,7 +3552,7 @@ extern "C" s32 openResourceStream(s32 path, s32 typeTag, s32 outId) {
             entryTagText[1] = entryTagText[2];
             entryTagText[2] = swap1;
             entryTagText[4] = 0;
-            Abend_Log(lbl_8032AC08, wantedTagText, entryTagText);
+            Abend_Log(STR_RESOURCE_TYPE_MISMATCH, wantedTagText, entryTagText);
         }
     }
     return result;
