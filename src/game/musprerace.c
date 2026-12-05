@@ -87,22 +87,24 @@ void fn_8020C140(void) {
             v31 *= (f32)(0xFF - fn_801E8838()) / lbl_805632E0;
         fn_80210510(lbl_805632DC);
         factor = lbl_805632D8;
-        ctr = 3;
-        base = &sPreRaceTrackTable;
-        do {
-            void * __restrict o = *(void **)((char *)base + 0x20);
-            if (o != 0) {
-                if ((u8)lbl_8055EE40 != 0)
-                    v2 = factor * v31;
-                else
-                    v2 = v31;
-                if (v2 != *(f32 *)((char *)o + 8)) {
-                    *(char *)((char *)o + 0x4D) = 1;
-                    *(f32 *)((char *)o + 8) = v2;
+        {
+            u32 uctr = 3;
+            base = &sPreRaceTrackTable;
+            do {
+                void * __restrict o = *(void **)((char *)base + 0x20);
+                if (o != 0) {
+                    if ((u8)lbl_8055EE40 != 0)
+                        v2 = factor * v31;
+                    else
+                        v2 = v31;
+                    if (v2 != *(f32 *)((char *)o + 8)) {
+                        *(char *)((char *)o + 0x4D) = 1;
+                        *(f32 *)((char *)o + 8) = v2;
+                    }
                 }
-            }
-            base += 9;
-        } while (--ctr != 0);
+                base += 9;
+            } while (--uctr != 0);
+        }
     }
 }
 #pragma pop
@@ -199,7 +201,7 @@ void fn_8020C2AC(void) {
 #undef InitTrackMusic
 }
 #pragma scheduling on
-extern s32 fn_8012E498(s32 *);
+extern s32 releaseResourceSet(s32 *);
 extern s32 fn_802103BC(void);
 __declspec(section ".data") extern s32 sPreRaceTrackTable;
 __declspec(section ".data") extern s32 sPreRaceSongName;
@@ -255,9 +257,9 @@ extern s8 lbl_8055EE43;
             track += 9;
         } while (trackIndex < 3);
     }
-    fn_8012E498(&sPreRaceSongName);
-    fn_8012E498(lbl_8055B5D4);
-    fn_8012E498(lbl_8055B5D0);
+    releaseResourceSet(&sPreRaceSongName);
+    releaseResourceSet(lbl_8055B5D4);
+    releaseResourceSet(lbl_8055B5D0);
     lbl_8055EE43 = 0;
     lbl_8055EE42 = 0;
     lbl_8055EE41 = 0;

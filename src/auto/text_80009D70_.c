@@ -52,7 +52,7 @@ body:
 extern void fn_801345D8(void*, s32, void*, s32);
 extern u8 lbl_80558A14;
 extern void fn_8012DDA8(void*);
-extern void fn_8012E498(void*);
+extern void releaseResourceSet(void*);
 extern void fn_801DCDA0(void);
 extern void fn_801DCDA4(void);
 extern u8 lbl_8055D3B4;
@@ -359,7 +359,7 @@ void fn_8000ABE0(void *object) {
     /* Unload the overlays resource and tear down the object's state. */
 #define sOverlaysResource lbl_802FBC7C
 
-    fn_8012E498(&sOverlaysResource);
+    releaseResourceSet(&sOverlaysResource);
     fn_8000AAE4(object);
     fn_8000AAE0(object);
     fn_8000AA38(object);
@@ -402,7 +402,7 @@ void fn_8000A7A8(void) {
 // sets whose names loadTrackResources built in the block at lbl_8034F4C8.
 void fn_8000A808(void) {
     /* fn_801DCDA4 frees the ground heightmap block lbl_80446F08 and clears the
-     * ground update callback; fn_8012E498 releases one effect set by name and
+     * ground update callback; releaseResourceSet releases one effect set by name and
      * frees its resource once nothing uses it any more. */
     typedef struct TrackEffectNames {
         char unused_00[0x18];
@@ -413,12 +413,12 @@ void fn_8000A808(void) {
     TrackEffectNames* names = (TrackEffectNames*)&lbl_8034F4C8;
 
     fn_801DCDA4();
-    fn_8012E498(names->trackName);
+    releaseResourceSet(names->trackName);
     if (lbl_8055D3B4 != 0) {
-        fn_8012E498(names->resourceName);
+        releaseResourceSet(names->resourceName);
     }
     if (lbl_8055D3B5 != 0) {
-        fn_8012E498(names->weatherName);
+        releaseResourceSet(names->weatherName);
     }
 }
 
@@ -545,6 +545,6 @@ void fn_8000AABC(void* carName) {
     if (firstChar == 0) {
         return;
     }
-    fn_8000A688((void (*)(void*))fn_8012E498, (s32)carName);
+    fn_8000A688((void (*)(void*))releaseResourceSet, (s32)carName);
 }
 

@@ -143,7 +143,7 @@ extern "C" u8 lbl_805599C8;
 extern "C" u8 lbl_805599D0;
 extern "C" u8 lbl_805599E0;
 
-extern "C" void fn_8012E498(void *);
+extern "C" void releaseResourceSet(void *);
 extern void fn_8012CC24(void);
 extern "C" u32 fn_8012D3D0(void);
 /* fn_8012CC24: two args (object*, char* path list), returns s32. */
@@ -1423,11 +1423,11 @@ extern "C" void fn_8012BEF0(s32 resName) {
     WaitForNamedResource(resName);
 }
 
-extern "C" void fn_8012E498(void *);
-/* Thunk: forwards a resource name to fn_8012E498, which releases the named
+extern "C" void releaseResourceSet(void *);
+/* Thunk: forwards a resource name to releaseResourceSet, which releases the named
  * resource (decrementing its refcount and unlinking it from the effect lists). */
 extern "C" void fn_8012BF24(void *resName) {
-    fn_8012E498(resName);
+    releaseResourceSet(resName);
 }
 
 extern "C" s32 FileFindFirst(s32, char *, s32);
@@ -2896,7 +2896,7 @@ extern "C" const char lbl_8032ACF4[];
 #pragma scheduling invalid_target
 /* Releases a named resource: decrements its refcount, and when it reaches zero
  * finalizes pending/active effect entries for that name or removes the resource. */
-extern "C" void fn_8012E498(void *name) {
+extern "C" void releaseResourceSet(void *name) {
     s32 removed;
     s32 entry;
     s32 effect;

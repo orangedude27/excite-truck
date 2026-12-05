@@ -60,7 +60,7 @@ extern s32 gSongChangeTimeMs;          /* ms stamp of that request; fn_8020A100 
 }
 #pragma scheduling on
 s32 fn_80127D58(void*);
-s32 fn_8012E498(void*);
+s32 releaseResourceSet(void*);
 void fn_80207924();
 int sprintf(char*, const char*, ...);
 void fn_8020A100(void);
@@ -104,7 +104,7 @@ extern char lbl_8055B568;
             *slot = zero;
         }
         sprintf(pathBuffer, (char *)&lbl_8055B568, *name);
-        fn_8012E498(pathBuffer);
+        releaseResourceSet(pathBuffer);
         i += 1;
         *flag = zero;
         slot = (s32 *)((s32)slot + 8);

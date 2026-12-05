@@ -26,7 +26,7 @@ extern int  fn_80129D18(int, int);
 extern int  fn_80278A1C(const char* fmt);
 extern void fn_80130390(void);
 extern void fn_8012DDA8(void);
-extern void fn_8012E498(void);
+extern void releaseResourceSet(void);
 extern int  ResolveMenuSelectionByName(const char*);
 extern int  sprintf(char*, const char*, ...);
 extern void fn_800199B8(void);
@@ -239,7 +239,7 @@ void ReleaseInitTableResources(void) DECOMP_DONT_INLINE {
     /* During bootstrap teardown, walk the null-terminated init table, handling each entry and releasing its resource. */
 #define sInitTable lbl_802FAFA0
 #define HandleEntry fn_80004AB8
-#define ReleaseResource fn_8012E498
+#define ReleaseResource releaseResourceSet
     u32 *entry;
     for (entry = sInitTable; *entry != 0; entry++) {
         HandleEntry(*entry);
