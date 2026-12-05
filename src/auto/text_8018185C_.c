@@ -2893,13 +2893,13 @@ void applyWaveAnimationOffsets(void *object) {
         centered = phase - sWaveCenterX;
         waveOffset[2] = zWave;
         waveOffset[0] = sWaveAmplitudeX * centered;
-        fn_801C27D8(*(void **)((char *)object + 0x26C4), fallVector, upVector, waveOffset, zeroVector);
+        offsetResourceVertices(*(void **)((char *)object + 0x26C4), fallVector, upVector, waveOffset, zeroVector);
     }
     if (*(int *)((char *)object + 0x26C8) != 0) {
         positionOffset[0] = *(float *)((char *)object + 0x118) * sPositionWaveScale;
         positionOffset[1] = *(float *)((char *)object + 0x11C) * sPositionWaveScale;
         positionOffset[2] = *(float *)((char *)object + 0x120) * sPositionWaveScale;
-        fn_801C27D8(*(void **)((char *)object + 0x26C8), fallVector, upVector, positionOffset, zeroVector);
+        offsetResourceVertices(*(void **)((char *)object + 0x26C8), fallVector, upVector, positionOffset, zeroVector);
     }
 }
 #pragma pop

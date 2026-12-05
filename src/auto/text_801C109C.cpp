@@ -896,7 +896,7 @@ extern "C" unsigned int fn_801C2694(const void *arg0, float *arg1, int *arg2, co
 extern float lbl_80562930;
 extern float lbl_80562928;
 extern "C" float PSQUATMultiply(void *, void *, void *);
-extern "C" void fn_801C27D8(void *arg0, float *arg1, float *arg2, float *arg3) {
+extern "C" void offsetResourceVertices(void *arg0, float *arg1, float *arg2, float *arg3) {
 #pragma scheduling invalid_target
     float f5 = arg3[0] * lbl_80562930;
     float f0 = arg3[2] * lbl_80562930;
