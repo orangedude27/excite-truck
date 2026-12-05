@@ -1084,7 +1084,7 @@ extern char sSimpleHeapName[];
 extern char lbl_8034BB5C[];
 extern char lbl_8034BB68[];
 extern char lbl_8034BB7C[];
-extern char lbl_8034BB88[];
+extern char sAllocBlockEntryFmt[];
 extern char sAllocatedListHeader[];
 extern char sSimpleHeapDumpFmt[];
 extern char lbl_8055D098;
@@ -1114,7 +1114,7 @@ void fn_802CB6B4(void)
           record = *((void **) (((char *) manager) + ((0, 0xC))));
           while (record != 0)
           {
-            Abend_Log(lbl_8034BB88, ((char *) record) + 0x10, *((int *) (((char *) record) + 4)));
+            Abend_Log(sAllocBlockEntryFmt, ((char *) record) + 0x10, *((int *) (((char *) record) + 4)));
             total += *((unsigned int *) (((char *) record) + 4));
             record = *((void **) (((char *) record) + 8));
           }
