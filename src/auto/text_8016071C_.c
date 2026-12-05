@@ -11,7 +11,7 @@ extern const char lbl_8032F4C8[];
 extern int operatorNew(int, const char *);
 extern int fn_8001D884(void *);
 extern int fn_80128668(void);
-extern void fn_801607F8(void);
+extern void releaseGradeHandler(void);
 extern int __AXGetStackHead(int);
 typedef struct Obj { void **vtable; } Obj;
 #pragma cplusplus on
@@ -61,7 +61,7 @@ void fn_801607BC(void) {
 }
 
 #pragma dont_inline on
-void fn_801607F8(void) {
+void releaseGradeHandler(void) {
     /* Frees the audio instance at lbl_8055E2BC if set, then resets the five bound slots to -1. */
     void *instance = lbl_8055E2BC;
     if (instance != 0) {
@@ -130,7 +130,7 @@ extern "C" void initGradeSchedule(void) {
     int result;
 
     base = lbl_8032F4C8;
-    fn_801607F8();
+    releaseGradeHandler();
     name = base + 0x10;
     succeeded = 0;
     key = (const char *)&lbl_8055A0A8;
@@ -215,7 +215,7 @@ int fn_80160AB4(void *alarm) {
     return fn_80160A74();
 }
 #pragma dont_inline reset
-/* Tail-call wrapper that forwards to fn_801607F8. */
+/* Tail-call wrapper that forwards to releaseGradeHandler. */
 void fn_80160AE4(void) {
-    fn_801607F8();
+    releaseGradeHandler();
 }
