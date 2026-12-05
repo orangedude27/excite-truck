@@ -2471,7 +2471,7 @@ extern "C" s32 gxDrawPictureAt(s32, s32, f32, f32, f32);
 #pragma push
 #pragma processor 750
 /* Updates this widget and draws its two value indicators when their bounds differ (checks virtual slots 6/5 on the widget at +0x2A4). */
-extern "C" void fn_8021BFEC(void *arg0) {
+extern "C" void updateSelectorWidget(void *arg0) {
     struct Vf {
         virtual void m0();
         virtual void m1();
