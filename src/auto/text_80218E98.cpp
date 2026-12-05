@@ -2610,8 +2610,8 @@ extern "C" s32 fn_8021C318(void *widget) {
     return *statusPtr == *(s32 *)((u8 *)widget + 0x2AC);
 }
 
-extern "C" void *initScrollListWidget(void *self, s32 x, s32 y, void *callbackObj, s32 param4, s32 lineHeight, s32 textY, s32 flags, s32 textId, s32 mode) {
-    struct Callback {
+extern "C" void *initScrollListWidget(void *self, s32 x, s32 y, void *selectorObj, s32 param4, s32 lineHeight, s32 textY, s32 flags, s32 textId, s32 mode) {
+    struct SelectorCallback {
         virtual void v0();
         virtual void Call(s32 *, s32 *);
     };
@@ -2619,9 +2619,13 @@ extern "C" void *initScrollListWidget(void *self, s32 x, s32 y, void *callbackOb
     s32 textLen;
     s32 lineBottom;
 
-    /* Initialize a scrollable text/list widget: configure layout and callback, fetch initial text via callback, and cache its placement. */
+    /* Constructor of a scrollable list/selector widget: builds the base menu-text
+     * widget, installs the selector callback and vtable, caches the layout fields
+     * (line height, text Y, flags, text id, mode) and the text column offset,
+     * pulls the initial text through the callback, refreshes the bounds and
+     * caches the widget's grid cell (x + y*1000) at +0x2AC. */
     fn_80219568(self, x, y, 0, param4, 0, 0, flags);
-    *(void **)((u8 *)self + 0x2A4) = callbackObj;
+    *(void **)((u8 *)self + 0x2A4) = selectorObj;
     *(void **)self = lbl_8033EE50;
     *(s32 *)((u8 *)self + 0x2B0) = lineHeight;
     *(s32 *)((u8 *)self + 0x2B4) = textY;
@@ -2638,7 +2642,7 @@ extern "C" void *initScrollListWidget(void *self, s32 x, s32 y, void *callbackOb
     *(s32 *)((u8 *)self + 0x2C0) =
         lineBottom - UIStyle_getTextOffsetX(*(s32 *)((u8 *)self + 0x2C4), textId);
     *(u8 *)((u8 *)self + 0x2D0) = 0;
-    ((Callback *)callbackObj)->Call(&textPtr, &textLen);
+    ((SelectorCallback *)selectorObj)->Call(&textPtr, &textLen);
     if (textLen > 0) {
         fn_80219440(self, 0, (void *)textPtr, textLen);
     }
