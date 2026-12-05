@@ -981,7 +981,7 @@ void registerImpairedText(s32 name) {
 #pragma processor 750
 #pragma paired_single off
 void drawEventMessage(s32 x, s32 y, s32 arg2) {
-    extern s32 fn_8001084C();
+    extern s32 scaledTextWidthFixed();
     extern s32 fn_80010964(s32);
     extern f32 fn_800109A0(s32);
     extern void fn_80010B80(s32, f32, f32, f32, f32);
@@ -999,7 +999,7 @@ void drawEventMessage(s32 x, s32 y, s32 arg2) {
     f32 result;
 
     /* Computes layout coordinates from scaled metrics and draws/formats a UI element. */
-    temp_f1 = (f32)((s32 (*)(s32, s32))fn_8001084C)(0x10, arg2);
+    temp_f1 = (f32)((s32 (*)(s32, s32))scaledTextWidthFixed)(0x10, arg2);
     temp_f31 = lbl_80560310 + temp_f1;
     temp_f4 = lbl_8056031C + (f32)fn_80010964(0x10);
     temp_f6 = (f32)x;
@@ -1013,7 +1013,7 @@ void drawEventMessage(s32 x, s32 y, s32 arg2) {
 #pragma push
 #pragma processor 750
 #pragma paired_single off
-s32 fn_8001084C(s32 scaleValue, s32 text) {
+s32 scaledTextWidthFixed(s32 scaleValue, s32 text) {
     /* Return a scaled text width in fixed units: measure text with the default UI font and scale factor 1.0, multiply by scaleValue, and divide by lbl_80558A90. */
     f32 defaultScale = 1.0f;
     return (s32)(((f32)scaleValue * ((f32 (*)(s32, s32, f32))getTextWidth)(lbl_8055D490, text, defaultScale)) / (f32)lbl_80558A90);
@@ -1038,7 +1038,7 @@ f32 scaledTextHeight(f32 value) {
 }
 #pragma pop
 /* Scale an integer value by the default UI font's metric using fixed point:
- * (value * fontMetric) / scaleDivisor. Integer counterpart of fn_8001084C. */
+ * (value * fontMetric) / scaleDivisor. Integer counterpart of scaledTextWidthFixed. */
 s32 fn_80010964(s32 value) {
 #define gDefaultFont lbl_8055D490
 #define gScaleDivisor lbl_80558A90
