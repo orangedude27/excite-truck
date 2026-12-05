@@ -1858,7 +1858,7 @@ typedef struct {
    unit does not include the WUD headers. */
 #define WUD_STATE_DELETE_CLEANUP_DATABASE 3
 #define WUD_STATE_DELETE_CLEANUP_SETTING 5
-#define WUDiRemoveDevice fn_8006B598 /* drops a paired device given its BD_ADDR */
+#define WUDiRemoveDevice orphanRemoveDev /* drops a paired device given its BD_ADDR */
 
 #pragma push
 #pragma dont_inline on
