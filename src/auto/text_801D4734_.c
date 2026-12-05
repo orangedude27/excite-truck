@@ -157,7 +157,7 @@ extern "C" void fn_801D4734(void) {
     extern signed char lbl_8055E954;
     extern float lbl_80562AD8;
     extern void *fn_802077A4(void *, int, void *, void *);
-    extern void fn_801D5520(char *);
+    extern void loadActionSequences(char *);
     extern void *fn_8001285C(void *);
     extern void **__AXFXGetLfoSinTable_801769CC(void);
     char *base = &lbl_80338460;
@@ -170,12 +170,12 @@ extern "C" void fn_801D4734(void) {
     if (obj != 0) {
         *(float *)((char *)obj + 0x6C) = lbl_80562AD8;
     }
-    fn_801D5520(base + 0xC);
+    loadActionSequences(base + 0xC);
     manager = fn_8001285C(*__AXFXGetLfoSinTable_801769CC());
     m = *(Mgr **)((char *)manager + 0x20);
     if (m->v1(base + 0x18) != 0) {
         char *r = m->v3(base + 0x18);
-        fn_801D5520(r);
+        loadActionSequences(r);
     }
 }
 #pragma pop
@@ -909,7 +909,7 @@ void fn_801D5488(void) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_801D5520(char *arg0) {
+extern "C" void loadActionSequences(char *arg0) {
     /* Look up a node named "..." (base+0x150) under the given manager, build
      * a wrapper object for it, and append it to the global list on success. */
     struct Manager { virtual void v0(); virtual void *get(int); };
