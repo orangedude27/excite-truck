@@ -58,7 +58,7 @@ void fn_80230114(void) {
     /* Shut down the rendering/UI subsystem built by fn_80230090: drop the
        current UI node, return the UIContext to its pool, clear the uiAnime
        started flag, then flush the art, background-quad and font caches. */
-#define FreeCurrentUINode   fn_8022EDB8
+#define FreeCurrentUINode   popUIContext
 #define ReleaseUIContext    fn_8022EB30
 #define gUIContext          lbl_8055F028
 #define ClearUiAnimeStarted fn_80236774

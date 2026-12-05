@@ -29,7 +29,7 @@ extern void *fn_8022EC7C(void);
 extern void *fn_8022ECC0(s32);
 
 /* One entry of the UI draw-context stack (pushed by pushUIContext, popped by
- * fn_8022EDB8, current one from getCurrentUIContext); the game names the 0x3c-byte
+ * popUIContext, current one from getCurrentUIContext); the game names the 0x3c-byte
  * object "UIContext" (lbl_80340344) and allocates it from "UIContext::pool".
  * The matrix is 3x3 row-major; composing two contexts (UIContext_combine) multiplies
  * them (left * right), adds the offsets and multiplies the three factors. */
@@ -212,7 +212,7 @@ void fn_8022ED50(s32 arg0) {
 
 /* Pop the top UI context off the stack: release the tail node of the
    global UI-context list. */
-void fn_8022EDB8(void) {
+void popUIContext(void) {
     fn_8022ED50(((s32 *)sUIContextList)[1]);
 }
 

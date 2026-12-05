@@ -400,7 +400,7 @@ extern "C" s32 selectPreviousMenuEntry(s32);
 extern "C" s32 getCurrentUIContext(void);
 extern "C" void UIContext_combine(void *, s32, s32);
 extern "C" void pushUIContext(void *);
-extern "C" void fn_8022EDB8(void);
+extern "C" void popUIContext(void);
 extern "C" void drawTexturedQuad(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 
 #pragma always_inline on
@@ -1690,7 +1690,7 @@ extern "C" s32 fn_8021A9A4(void *arg0) {
     width = ((VfObj *)widget)->vf28();
     ((Callback *)*(void **)(p + 0x244))->call(
         *(s32 *)(p + 0x248), *(s32 *)(p + 0x24C), *(s32 *)(p + 0x250), width, boxSpan, height);
-    fn_8022EDB8();
+    popUIContext();
 }
 #pragma dont_inline reset
 /* Reports a default value of 0 for the cursor-icon widget code: takes no
@@ -2177,7 +2177,7 @@ extern "C" void fn_8021B944(void *arg0) {
     }
     drawWidgetText(arg0);
     if (*(void **)((u8 *)arg0 + 0x370) != 0) {
-        fn_8022EDB8();
+        popUIContext();
     }
 }
 extern "C" void initColumnWidget(void *, s32, s32, s32, s32, void *, s32, s32, s32, s32, s32, s32, s32);
@@ -2257,7 +2257,7 @@ extern "C" void initColumnWidget(void *, s32, s32, s32, s32, void *, s32, s32, s
 extern "C" s32 getCurrentUIContext(void);
 extern "C" void UIContext_combine(void *, s32, s32);
 extern "C" void pushUIContext(void *);
-extern "C" void fn_8022EDB8(void);
+extern "C" void popUIContext(void);
 #pragma push
 #pragma small_data off
 /* Destructor for a UI/object type: install its vtable, release owned resources, run base teardown, and optionally free the object. */
@@ -6310,7 +6310,7 @@ inner_body:
     callHeight = *(s32 *)((u8 *)temp_r25 + 0x24C);
     drawTextLine(stack.sp8, callWidth, callHeight, 9,
         lbl_805634A8, callScale, lbl_805634A4, lbl_805634A8, lbl_805634A4);
-    fn_8022EDB8();
+    popUIContext();
     var_f28_2 += getTextWidth(*(s32 *)((u8 *)temp_r25 + 0x248),
         (s32)stack.sp8, lbl_805634A4);
     var_r26++;
@@ -6827,7 +6827,7 @@ extern "C" void fn_80223C20(void *widget) {
         gxDrawPicture(*(s32 *)((u8 *)widget + 0x250), 0,
             *(f32 *)((u8 *)widget + 0x244), *(f32 *)((u8 *)widget + 0x248), zero,
             *(f32 *)((u8 *)widget + 0x254), *(f32 *)((u8 *)widget + 0x258));
-        fn_8022EDB8();
+        popUIContext();
     }
 }
 #pragma processor pop
@@ -7290,7 +7290,7 @@ extern "C" void renderIntensityFade(void *arg0) {
     f32 remFloat = (f32)rem;
     gxDrawPicture(*(s32 *)(self + 0x280), delta, *(f32 *)(self + 0x270),
         *(f32 *)(self + 0x274), lbl_805634A8, gotFloat, remFloat);
-    fn_8022EDB8();
+    popUIContext();
 }
 #pragma scheduling on
 #pragma pop
@@ -7551,7 +7551,7 @@ extern "C" void fn_80224E74(void *this_) {
             drawTextLine(buf2, TB(0x248, s32), TB(0x24C, s32), 0, x, y, TB(0x254, f32), lbl_805634A8, lbl_805634A4);
         }
     }
-    if (TB(0x299, u8) != 0) fn_8022EDB8();
+    if (TB(0x299, u8) != 0) popUIContext();
 }
 #pragma pop
 extern "C" u8 lbl_8033DA84[];
@@ -8189,7 +8189,7 @@ extern "C" void fn_80226B6C(void *arg0) {
         f32 b = *(f32 *)(p + 0x254);
         gxDrawPicture(*(s32 *)(p + 0x244), 0, -a * lbl_805634C4,
                     b * lbl_805634C4, lbl_805634A8, a, b);
-        fn_8022EDB8();
+        popUIContext();
     }
 }
 
@@ -8286,7 +8286,7 @@ extern "C" void fn_80226F94(void *arg0) {
                     widget->x, widget->y, lbl_805634A8, widget->scaleW, widget->scaleZ);
     }
     if (widget->useMatrix != 0) {
-        fn_8022EDB8();
+        popUIContext();
     }
 }
 
@@ -8466,7 +8466,7 @@ extern "C" void fn_802272D4(void *arg0) {
         drawTexturedQuad(*(s32 *)(p + 0x254), -1, *(f32 *)(p + 0x244) - (f32)screenWidthPx, *(f32 *)(p + 0x248), *(f32 *)(p + 0x24C), *(f32 *)(p + 0x250), 0.0f, 0.0f, 1.0f, 1.0f);
         drawTexturedQuad(*(s32 *)(p + 0x254), -1, *(f32 *)(p + 0x244), *(f32 *)(p + 0x248) - (lbl_805634E4 + (f32)screenHeightPx), *(f32 *)(p + 0x24C), *(f32 *)(p + 0x250), 0.0f, 0.0f, 1.0f, 1.0f);
         drawTexturedQuad(*(s32 *)(p + 0x254), -1, *(f32 *)(p + 0x244) - (f32)screenWidthPx, *(f32 *)(p + 0x248) - (lbl_805634E4 + (f32)screenHeightPx), *(f32 *)(p + 0x24C), *(f32 *)(p + 0x250), 0.0f, 0.0f, 1.0f, 1.0f);
-        fn_8022EDB8();
+        popUIContext();
     }
     *(f32 *)(p + 0x25C) = now;
 }

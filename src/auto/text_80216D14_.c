@@ -1263,7 +1263,7 @@ extern void screenToCentered(float *,float *,int,int);
 extern void gxDrawPictureAt(void *,int,float,float,float);
 extern void setSavedFadeColor(unsigned int);
 extern void HomeMenu_applySavedFade(int);
-extern void fn_8022EDB8(void);
+extern void popUIContext(void);
 extern void pushUIContext(void *);
 extern void *getCurrentUIContext(void);
 #pragma push
@@ -1304,7 +1304,7 @@ extern void *getCurrentUIContext(void);
             int *p=*(int **)((char*)obj+0x240);
             if(p) index=*p; else index=*(int *)((char*)obj+0x23c);
             if(index!=current) {
-                if(current!=-1) fn_8022EDB8();
+                if(current!=-1) popUIContext();
                 current=index;
                 pushUIContext((char*)base+index*0x3c+0x6a0);
             }
@@ -1330,10 +1330,10 @@ extern void *getCurrentUIContext(void);
                 pushUIContext(&state);
             }
             ((struct VObj2 *)obj)->f28();
-            if(pushed) fn_8022EDB8();
+            if(pushed) popUIContext();
         }
     }
-    if(current!=-1) fn_8022EDB8();
+    if(current!=-1) popUIContext();
 }
 #pragma cplusplus off
 #pragma pop
