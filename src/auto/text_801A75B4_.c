@@ -574,52 +574,54 @@ void fn_801A7DFC(int valueId, const char *bindingName, int groupId) {
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void writeControlBindingText(char *dst, int len, const char *name) {
-    /* Resolve an input/action key name to its display string into dst (always null-terminated). */
-    void *found = findInputBinding(name);
+extern "C" void writeControlBindingText(char *dst, int len, const char *keySpec) {
+    /* Copy a control's display text into dst (truncated to len-1, always NUL-terminated):
+       the mapping-table text for its binding name, else the binding's id string,
+       else "Unknown" when the key is not bound. */
+    void *binding = findInputBinding(keySpec);
 
-    if (found != 0) {
-        const char **entry = fn_801A75B4(*(const char **)found);
-        if (entry != 0) {
-            const char *source = entry[1];
-            int count;
-            char *dest;
-            dest = dst;
-            count = len;
-            while ((signed char)(*dest++ = *source++) != 0) {
-                if (--count <= 0) {
-                    dest[-1] = 0;
+    if (binding != 0) {
+        const char **mapping = fn_801A75B4(*(const char **)binding);
+        if (mapping != 0) {
+            const char *str = mapping[1];
+            int remaining;
+            char *out;
+            out = dst;
+            remaining = len;
+            while ((signed char)(*out++ = *str++) != 0) {
+                if (--remaining <= 0) {
+                    out[-1] = 0;
                     break;
                 }
             }
         } else {
-            int count;
-            char *dest;
-            const char *source;
-            source = *(const char **)((char *)found + 4);
-            switch ((int)source) {
+            int remaining;
+            char *out;
+            const char *str;
+            str = *(const char **)((char *)binding + 4);
+            switch ((int)str) {
             case 0:
-                source = (const char *)found + 0x10;
+                str = (const char *)binding + 0x10;
                 break;
             }
-            dest = dst;
-            count = len;
-            while ((signed char)(*dest++ = *source++) != 0) {
-                if (--count <= 0) {
-                    dest[-1] = 0;
+            out = dst;
+            remaining = len;
+            while ((signed char)(*out++ = *str++) != 0) {
+                if (--remaining <= 0) {
+                    out[-1] = 0;
                     break;
                 }
             }
         }
     } else {
-        const char *source = &lbl_8055A850;
-        int count;
-        char *dest;
-        dest = dst;
-        count = len;
-        while ((signed char)(*dest++ = *source++) != 0) {
-            if (--count <= 0) {
-                dest[-1] = 0;
+        const char *str = &lbl_8055A850;
+        int remaining;
+        char *out;
+        out = dst;
+        remaining = len;
+        while ((signed char)(*out++ = *str++) != 0) {
+            if (--remaining <= 0) {
+                out[-1] = 0;
                 break;
             }
         }
