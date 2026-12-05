@@ -354,6 +354,9 @@ void AnimTransformBasic::Bind(Material* pMaterial) {
 }
 
 void AnimTransformBasic::Animate(u32 idx, Pane* pPane) {
+    /* Apply frame-animation channel `idx` of the block resource to pPane:
+       walk the target list of that channel and run the matching animator
+       (SRT, visibility or vertex colour) for each entry. */
     u32 animContOffsets = detail::ConvertOffsToPtr<u32>(mpRes, mpRes->animContOffsetsOffset)[idx];
 
     const res::AnimationContent* pAnimCont = detail::ConvertOffsToPtr<res::AnimationContent>(mpRes, animContOffsets);
