@@ -9865,6 +9865,7 @@ struct VFiPFStrPos {
 #define PF_ALT_SEP          lbl_80559220  /* "/"  the same separator */
 #define PF_WILDCARD_ANY     lbl_80559224  /* "*"  stands for any name */
 #define PF_WILDCARD_ONE     lbl_80559228  /* "?"  stands for any character */
+#define PF_WILDCARD_ALL     lbl_8055922C  /* "*.*"  stands for any name and any extension */
 
 /*
  * The VFiPF file system manager at vfManagerBlock.
@@ -14866,7 +14867,7 @@ extern "C" s32 fn_800BBB58(s32 arg0, void **arg1) {
             return -4;
         }
 
-        if (*arg1 == 0) {
+        if ((u32)*arg1 == 0) {
             OSReport(messages + 0x4BC);
             return -4;
         }
