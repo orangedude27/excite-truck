@@ -249,10 +249,10 @@ void fn_802CEAC4(void) {
     extern int VIGetTvFormat(void), ConfigGetProgressiveMode(void), getComponentCableStatus(void);
     extern void Abend_Log(const char *, ...);
     extern void GXDrawCylinder(void *, void *, int, int);
-    extern char lbl_8034BD18[], lbl_803038D8[], lbl_80303914[], lbl_80303950[], lbl_8030398C[], lbl_803039C8[];
+    extern char gxMessageStrings[], lbl_803038D8[], lbl_80303914[], lbl_80303950[], lbl_8030398C[], lbl_803039C8[];
     extern void *gCurrentRenderMode;
     extern unsigned char lbl_804C9724[];
-    char *strBase = lbl_8034BD18;
+    char *strBase = gxMessageStrings;
     int tvFormat = VIGetTvFormat();
     switch (tvFormat) {
     case 0:
@@ -385,11 +385,11 @@ extern void KPADSetBtnRepeat(int *, int *, int *, int *);
  * counters moved; invoked before a GX-hang panic. KPADSetBtnRepeat here is
  * the misnamed four-counter CP read. */
 void gxReportGPStatus(void) {
-    extern char lbl_8034BD18[];
+    extern char gxMessageStrings[];
     extern void GXGetGPStatus(char *, char *, char *, char *, char *);
     int metric1a, metric0a, metric3a, metric2a, metric1b, metric0b, metric3b, metric2b;
     unsigned char readIdle, cmdIdle, overrunHi, underrunLo, brkpt;
-    char *msgTable = lbl_8034BD18;
+    char *msgTable = gxMessageStrings;
     int metric2Moved, metric3Moved, metric1Held, metric0Held;
     int overrunFlag, underrunFlag, readFlag, cmdFlag, brkptFlag;
     KPADSetBtnRepeat(&metric0a, &metric1a, &metric2a, &metric3a);
@@ -624,7 +624,7 @@ void fn_802CF5FC(void) {
 #pragma opt_lifetimes on
 #pragma dont_inline reset
 void fn_802CF600(void) {
-    extern char lbl_8034BD18[], lbl_8055D104;
+    extern char gxMessageStrings[], lbl_8055D104;
     extern int lbl_8055FD7C, lbl_8055FD48, lbl_8055FD4C, lbl_8055FD2C, gGxInitResult, lbl_8055FD40;
     extern unsigned char lbl_8055FD50;
     extern unsigned short lbl_8055FD0A;
@@ -642,7 +642,7 @@ void fn_802CF600(void) {
     extern void GXGetLightDir(void (*)(unsigned int)), GXLoadLightObjIndx(void (*)(void));
     extern int VIConfigure(void *), VISetBlack(int), VIFlush(void);
     extern void Abend_Log(const char *, ...);
-    char *base = lbl_8034BD18;
+    char *base = gxMessageStrings;
     int zero = 0;
     int negative;
     void *buffer;
@@ -1560,7 +1560,7 @@ extern int lbl_8055D10C;
 extern int lbl_8055FDC0;
 extern int lbl_8055FDC4;
 extern float lbl_80564F80;
-extern char lbl_8034BD18[];
+extern char gxMessageStrings[];
 extern int gXfbBlock[];
 extern unsigned char lbl_804C9830[];
 void fn_802D0914(int, short, short);
@@ -1642,7 +1642,7 @@ void fn_802D09E4(void) {
 
 void fn_802D09E8(void)
 {
-  char *base = lbl_8034BD18;
+  char *base = gxMessageStrings;
   int temp_r0;
   unsigned int div;
   int rem;
