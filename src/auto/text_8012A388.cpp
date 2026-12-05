@@ -26,7 +26,7 @@ struct ResEntry {
     /* 0x40 */ void *object; /* the allocation fn_80128660 frees */
 };
 
-/* One resource manager ("resource set") in the global list lbl_8055E000: the
+/* One resource manager ("resource set") in the global list gResourceSetList: the
  * 0xB0-byte node loadResourceNode builds from one resource file. Its directory name
  * is the string at +0x00 (findResourceEntry matches a path's directory against it)
  * and the list link is +0xA8. */
@@ -119,7 +119,7 @@ extern "C" void Abend_Log(const char *, ...);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" const char lbl_8032AB78[];
 extern "C" u8 lbl_8055DFF9;
-extern "C" void *lbl_8055E000;
+extern "C" void *gResourceSetList;
 extern "C" s32 fn_8012BC50(void *, void *, s32);
 extern "C" s32 findResourceOwningMount(s32, s32);
 extern "C" const char lbl_8032AD88[];
@@ -1020,7 +1020,7 @@ extern "C" void *findResourceEntry(char *path, s32 *entryIndexOut, u32 flags) {
     }
     *entryIndexOut = -1;
     foundManager = 0;
-    for (manager = (u8 *)lbl_8055E000; manager != 0; manager = *(u8 **)(manager + 0xA8)) {
+    for (manager = (u8 *)gResourceSetList; manager != 0; manager = *(u8 **)(manager + 0xA8)) {
         if ((s8)dir[0] == 0 || stricmp((char *)manager, dir) == 0) {
             for (index = 0, entryOffset = 0; index < *(s32 *)(manager + 0x88); entryOffset += 0x44, index++) {
                 if (stricmp((char *)(*(u8 **)(manager + 0x60) + entryOffset), name) == 0) {
@@ -1587,7 +1587,7 @@ extern "C" s32 getResourceData(s32 path, s32 dataTag, s32 outId, s32 outSize, s3
 }
 #pragma push
 #pragma use_lmw_stmw off
-/* Walks the global resource-manager list (lbl_8055E000) and calls
+/* Walks the global resource-manager list (gResourceSetList) and calls
  * callback(entry, entry->data, manager, userData) for every loaded entry
  * (RES_ENTRY_LOADED) of every manager whose directory matches dirName --
  * every manager when dirName is NULL. Stops at the first callback returning 0. */
@@ -1595,7 +1595,7 @@ extern "C" void fn_8012C41C(s32 (*callback)(void *, void *, void *, s32), s32 us
     s32 off;
     struct ResManager *manager;
     s32 i;
-    for (manager = (struct ResManager *)lbl_8055E000; manager != NULL; manager = manager->next) {
+    for (manager = (struct ResManager *)gResourceSetList; manager != NULL; manager = manager->next) {
         if (dirName == 0 || stricmp((const char *)manager, dirName) == 0) {
             i = 0;
             off = 0;
@@ -1654,8 +1654,8 @@ extern "C" s32 fn_8012CC24(void *arg0, void *arg1) {
         }
         if (result != 0) {
             ((void (*)(void *))fn_8012B328)(self + 4);
-            *(s32 *)(self + 0xAC) = (s32)lbl_8055E000;
-            lbl_8055E000 = self + 4;
+            *(s32 *)(self + 0xAC) = (s32)gResourceSetList;
+            gResourceSetList = self + 4;
             *(s32 *)(self + 0xB8) = 3;
         } else {
             fn_8012D1A8((s32)arg0);
@@ -1700,7 +1700,7 @@ extern "C" s32 fn_8012CC24(void *arg0, void *arg1) {
         s32 index;
 
         fn_8012BA1C(self + 4);
-        fn_8012BC24((void **)&lbl_8055E000, self + 4);
+        fn_8012BC24((void **)&gResourceSetList, self + 4);
         count = 0;
         index = 0;
         goto record_check_three;
@@ -2026,7 +2026,7 @@ extern "C" void fn_8012D1A8(s32 arg0) {
         break;
     case 3:
         fn_8012BA1C(self + 4);
-        fn_8012BC24((void **)&lbl_8055E000, self + 4);
+        fn_8012BC24((void **)&gResourceSetList, self + 4);
         for (i = 0, off = 0; i < *(s32 *)(self + 0x8C); i++, off += 0x44) {
             u32 *r = (u32 *)(*(s32 *)(self + 0x64) + off);
             if (r[0x34 / 4] & 4) {
@@ -2141,8 +2141,8 @@ extern "C" void fn_8012D40C(s32 arg0) {
         }
         if (result != 0) {
             ((void (*)(void *))fn_8012B328)(self + 4);
-            object[0xAC / 4] = (s32)lbl_8055E000;
-            lbl_8055E000 = self + 4;
+            object[0xAC / 4] = (s32)gResourceSetList;
+            gResourceSetList = self + 4;
             object[0xB8 / 4] = 3;
             return;
         }
@@ -2177,7 +2177,7 @@ extern "C" void fn_8012D40C(s32 arg0) {
         break;
     case 3:
         fn_8012BA1C(self + 4);
-        fn_8012BC24((void **)&lbl_8055E000, self + 4);
+        fn_8012BC24((void **)&gResourceSetList, self + 4);
         count = 0;
         index = 0;
         goto record_check_three;
@@ -2577,7 +2577,7 @@ extern "C" void fn_8012DDA8(s32 resName) {
     s32 found;
     ResTocManager *manager;
     ResTocMount *mount;
-    if (findResourceSetByName(lbl_8055E000, (const char *)resName) != 0) goto not_found;
+    if (findResourceSetByName(gResourceSetList, (const char *)resName) != 0) goto not_found;
     manager = (ResTocManager *)lbl_8055E014;
     if (manager == 0) goto not_found;
     found = 0;
@@ -2605,7 +2605,7 @@ extern "C" void fn_8012DDA8(s32 resName) {
 check:
     if (found == 0) {
 not_found:
-        ((void *(*)(const char *, void **))fn_8012BD98)((const char *)resName, &lbl_8055E000);
+        ((void *(*)(const char *, void **))fn_8012BD98)((const char *)resName, &gResourceSetList);
     }
 }
 
@@ -2639,7 +2639,7 @@ extern "C" void fn_8012DEE4(void *arg0) {
                 fn_8012CC24(entry->request, entry->name);
                 break;
             case 2: {  // the set is in memory: hand it the queue's use count
-                void *node = findResourceSetByName(lbl_8055E000, entry->name);
+                void *node = findResourceSetByName(gResourceSetList, entry->name);
                 *(s32 *)((u8 *)node + 0x9C) = entry->uses;  // resource use count
                 *(u8 *)((u8 *)node + 0xAD) = (u8)one;       // resource is ready
                 entry = manager->mounts.head;
@@ -2782,7 +2782,7 @@ entries_test:
 extern "C" void fn_8012E2CC(void *arg0) {
     /* Process pending resource-load requests queued at +0xA18: wait until the current
      * request's handle is ready, then for each queued entry start loads (status 0),
-     * attach completed resources (status 2) into lbl_8055E000 by name, or ignore others,
+     * attach completed resources (status 2) into gResourceSetList by name, or ignore others,
      * guarding re-entry with the busy flag at +0xA20. */
     u8 *obj = (u8 *)arg0;
     void *currentRequest;
@@ -2810,7 +2810,7 @@ check_status:
                 fn_8012E40C((void *)*(s32 *)((u8 *)entry + 0x4C), (s32)((u8 *)entry + 0xC));
                 break;
             case 2:
-                resource = findResourceSetByName(lbl_8055E000, (const char *)((u8 *)entry + 0xC));
+                resource = findResourceSetByName(gResourceSetList, (const char *)((u8 *)entry + 0xC));
                 *(s32 *)((u8 *)resource + 0x9C) = *(s32 *)((u8 *)entry + 8);
                 *(u8 *)((u8 *)resource + 0xAD) = 1;
                 fn_8012E3D4(obj + 0xA18);
@@ -2902,7 +2902,7 @@ extern "C" void releaseResourceSet(void *name) {
     s32 effect;
     s32 resource;
     WaitForNamedResource((s32)name);
-    resource = (s32)findResourceSetByName(lbl_8055E000, (const char *)name);
+    resource = (s32)findResourceSetByName(gResourceSetList, (const char *)name);
     if (resource != 0 && --*(s32 *)(resource + 0x9C) == 0) {
         effect = (s32)lbl_8055E014;
         if (effect != 0) {
@@ -2934,7 +2934,7 @@ extern "C" void releaseResourceSet(void *name) {
             }
             if (removed != 0) return;
         }
-        freeResourceSetNode((s32)&lbl_8055E000, (void *)resource);
+        freeResourceSetNode((s32)&gResourceSetList, (void *)resource);
     }
 }
 #pragma pop
@@ -3008,7 +3008,7 @@ extern "C" s32 fn_8012E674(void *list) {
                             fn_8012E40C((void *)*(s32 *)((u8 *)entry + 0x4C), (s32)((u8 *)entry + 0xC));
                             break;
                         case 2:
-                            resEntry = findResourceSetByName(lbl_8055E000, (const char *)((u8 *)entry + 0xC));
+                            resEntry = findResourceSetByName(gResourceSetList, (const char *)((u8 *)entry + 0xC));
                             *(s32 *)((u8 *)resEntry + 0x9C) = *(s32 *)((u8 *)entry + 8);
                             *(u8 *)((u8 *)resEntry + 0xAD) = 1;
                             fn_8012E3D4(self + 0xA18);
@@ -3023,7 +3023,7 @@ extern "C" s32 fn_8012E674(void *list) {
             break;
         }
     }
-    resEntry = findResourceSetByName(lbl_8055E000, (const char *)name);
+    resEntry = findResourceSetByName(gResourceSetList, (const char *)name);
     if (resEntry != 0) {
         *(u8 *)((u8 *)resEntry + 0xAD) = 0;
     } else {
@@ -3073,7 +3073,7 @@ extern "C" void WaitForNamedResource(s32 arg0) {
         entry = *(void **)((u8 *)entry + 4);
     }
     {
-        void *found = findResourceSetByName(lbl_8055E000, (const char *)arg0);
+        void *found = findResourceSetByName(gResourceSetList, (const char *)arg0);
         if (found != 0) {
             *(u8 *)((u8 *)found + 0xAD) = 0;
             return;
@@ -3085,8 +3085,8 @@ extern "C" void WaitForNamedResource(s32 arg0) {
 
 extern "C" s32 fn_8012E938(s32 name) {
     /* Return nonzero if a resource set with this directory name is already
-       registered in the global resource-manager list (lbl_8055E000). */
-    return findResourceSetByName(lbl_8055E000, (const char *)name) != 0;
+       registered in the global resource-manager list (gResourceSetList). */
+    return findResourceSetByName(gResourceSetList, (const char *)name) != 0;
 }
 
 /* Ensures the resource named by arg0 is loaded via the external-TOC manager: locates its owning set/mount, then waits for that resource to become ready. */
@@ -3428,7 +3428,7 @@ extern "C" void fn_8012F06C(void *arg0) {
                     fn_8012E40C((void *)*(s32 *)((u8 *)entry + 0x4C), (s32)((u8 *)entry + 0xC));
                     break;
                 case 2: {
-                    void *resource = findResourceSetByName(lbl_8055E000, (const char *)((u8 *)entry + 0xC));
+                    void *resource = findResourceSetByName(gResourceSetList, (const char *)((u8 *)entry + 0xC));
                     *(s32 *)((u8 *)resource + 0x9C) = *(s32 *)((u8 *)entry + 8);
                     *(u8 *)((u8 *)resource + 0xAD) = (u8)one;
                     fn_8012E3D4(loader + 0xA18);
@@ -3455,7 +3455,7 @@ extern "C" const char lbl_8032ABC8[];
 extern "C" const char lbl_8032ABEC[];
 extern "C" s32 lbl_8055DFFC;
 extern "C" s8 lbl_8055DFF8;
-extern "C" void *lbl_8055E000;
+extern "C" void *gResourceSetList;
 
 extern "C" s32 fn_8012BC50(void *arg0, void *arg1, s32 arg2);
 
@@ -3478,7 +3478,7 @@ extern "C" void fn_8012C4E8(void) {
         fn_8012BF24((void *)lbl_8032AEA8);
         fn_80128668((void *)tocObject);
     }
-    set = (ResManager *)lbl_8055E000;
+    set = (ResManager *)gResourceSetList;
     lbl_8055DFFC = 0;
     lbl_8055DFF8 = 0;
     if (set != NULL) {
