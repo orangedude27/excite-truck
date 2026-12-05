@@ -65,7 +65,7 @@ public:
 extern "C" int lbl_8055CBB0;
 extern "C" void fn_802A3500(void*, s32);
 extern "C" void fn_802A30BC(void*, s32);
-extern "C" void fn_802A31DC(void*, s32);
+extern "C" void createLargeTrailSmokeEffect(void*, s32);
 extern "C" s32 drawParticleSystem(void*);
 extern "C" void fn_802A2AE8(void*, s32);
 extern "C" void fn_802A2BF4(void*, s32);
@@ -1016,7 +1016,7 @@ extern "C" void *fn_802A2EEC(void *effectGroup, DummyReceiver_802A3314 *receiver
     *(void **)effectGroup = lbl_80349B50;
     s32 effectRes = receiver->v3(&lbl_8055CBB0);
     fn_802A30BC(effectGroup, effectRes);
-    fn_802A31DC(effectGroup, effectRes);
+    createLargeTrailSmokeEffect(effectGroup, effectRes);
     return effectGroup;
 }
 #pragma pop
@@ -1137,7 +1137,7 @@ extern "C" void fn_802A30BC(void *effectGroup, s32 effectRes) {
 #pragma scheduling invalid_target
 
 /* Initializes a "large trail smoke" particle emitter config and stores the created emitter handle at offset 8 of the owner. */
-extern "C" void fn_802A31DC(void *effectGroup, s32 texturePath) {
+extern "C" void createLargeTrailSmokeEffect(void *effectGroup, s32 texturePath) {
     // "large trail smoke": fill this effect's creation descriptor, hand it to
     // the effect builder (which allocates the effect, copies the descriptor in,
     // resolves texturePath in the texture table and registers the effect) and
@@ -1452,7 +1452,7 @@ extern "C" int lbl_80349B50[];
 extern "C" int lbl_80349AD8[];
 extern "C" void fn_802A3500(void*, s32);
 extern "C" void fn_802A30BC(void*, s32);
-extern "C" void fn_802A31DC(void*, s32);
+extern "C" void createLargeTrailSmokeEffect(void*, s32);
 extern "C" void* __dt__14CollisionSpaceFv_802A392C(void* object, s32 shouldDelete) {
     /* Destructor: restore vtable, release owned resource at +4, and optionally delete. */
     if (object != 0) {
@@ -1772,7 +1772,9 @@ extern "C" void *fn_802A42C8(void *arg0, void *arg1, s32 arg2)
   f32 clampLower = *((f32 *) (object + 0x4c));
   if (clampLower < lbl_80564734)
   {
-    clampLower = *((f32 *) (object + 0x4c));
+    f32 temp;
+    temp = *((f32 *) (object + 0x4c));
+    clampLower = temp;
   }
   else
   {
