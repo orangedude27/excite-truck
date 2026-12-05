@@ -385,6 +385,8 @@ void Window::DrawContent(const math::VEC2& basePt, const WindowFrameSize& frameS
     // clang-format on
 }
 
+// Draws a single-frame window border as four textured quads (LT/RT/RB/LB), each with its own
+// texture flip; the LT corner's tex coords come from the flip table, the rest are derived per corner.
 void Window::DrawFrame(const math::VEC2& basePt, const Frame& frame, const WindowFrameSize& frameSize, u8 alpha) {
     bool bUseVtxCol = frame.pMaterial->SetupGX(detail::IsModulateVertexColor(NULL, alpha), alpha);
     detail::SetVertexFormat(bUseVtxCol, GX_TEXMAP1);
@@ -392,29 +394,29 @@ void Window::DrawFrame(const math::VEC2& basePt, const Frame& frame, const Windo
     const Size texSize = detail::GetTextureSize(frame.pMaterial, GX_TEXMAP0);
     const ut::Color vtxColors[VERTEXCOLOR_MAX];
 
-    detail::TexCoords texCds[1];
+    detail::TexCoords texCoords[1];
 
-    math::VEC2 polPt;
-    Size polSize;
+    math::VEC2 polyPt;
+    Size polySize;
 
-#define DRAW_QUAD_FOR_FRAME_1(corner_, frameIdx_)                                                      \
-    {                                                                                                  \
-        Get##corner_##FrameSize(&polPt, &polSize, basePt, mSize, frameSize);                           \
-        Get##corner_##TexCoord(*texCds, polSize, texSize, frameIdx_);                                  \
-        detail::DrawQuad(polPt, polSize, GX_TEXMAP1, texCds, bUseVtxCol ? vtxColors : NULL, alpha); \
+#define DRAW_QUAD_FOR_FRAME_1(corner_, frameIdx_)                                                        \
+    {                                                                                                    \
+        Get##corner_##FrameSize(&polyPt, &polySize, basePt, mSize, frameSize);                           \
+        Get##corner_##TexCoord(*texCoords, polySize, texSize, frameIdx_);                                \
+        detail::DrawQuad(polyPt, polySize, GX_TEXMAP1, texCoords, bUseVtxCol ? vtxColors : NULL, alpha); \
     }
 
-    GetLTFrameSize(&polPt, &polSize, basePt, mSize, frameSize);
+    GetLTFrameSize(&polyPt, &polySize, basePt, mSize, frameSize);
     {
         TextureFlipInfo& flipInfo = GetTexutreFlipInfo(TEXTUREFLIP_NONE);
         int iy = flipInfo.idx[FLIPINDEX_Y];
         int ix = flipInfo.idx[FLIPINDEX_X];
         const u8 originX = flipInfo.coords[VERTEXCOLOR_LT][ix];
         const u8 originY = flipInfo.coords[VERTEXCOLOR_LT][iy];
-        SetFrameTexOrigin(*texCds, VERTEXCOLOR_LT, ix, iy, originX, originY);
-        SetFrameTexExtent(*texCds, polSize, texSize, flipInfo, VERTEXCOLOR_LT, ix, iy, originX, originY);
+        SetFrameTexOrigin(*texCoords, VERTEXCOLOR_LT, ix, iy, originX, originY);
+        SetFrameTexExtent(*texCoords, polySize, texSize, flipInfo, VERTEXCOLOR_LT, ix, iy, originX, originY);
     }
-    detail::DrawQuad(polPt, polSize, GX_TEXMAP1, texCds, bUseVtxCol ? vtxColors : NULL, alpha);
+    detail::DrawQuad(polyPt, polySize, GX_TEXMAP1, texCoords, bUseVtxCol ? vtxColors : NULL, alpha);
     DRAW_QUAD_FOR_FRAME_1(RT, TEXTUREFLIP_H);
     DRAW_QUAD_FOR_FRAME_1(RB, TEXTUREFLIP_180);
     DRAW_QUAD_FOR_FRAME_1(LB, TEXTUREFLIP_V);
