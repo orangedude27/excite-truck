@@ -297,7 +297,7 @@ extern "C" void fn_801D9284(void) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void buildMorphGroupList(void **head, DtbManager801D9394 *table, const char *name, int regionTable) {
+/* Build the morph group linked list: allocate a MorphGroup for every DTB item of type `name`, copy its name in, attach its morph_region list, and push it onto *head. */ extern "C" void buildMorphGroupList(void **head, DtbManager801D9394 *table, const char *name, int regionTable) {
     // Build the morph group list: for every item of the DTB `table` whose type is
     // `name` ("morph_group" of mmorph.val), allocate a MorphGroup, copy the item's
     // own "name" into it, hang its "morph_region" sub-list off it and push it on
