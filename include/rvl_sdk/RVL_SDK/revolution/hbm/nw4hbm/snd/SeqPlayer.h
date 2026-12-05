@@ -169,6 +169,8 @@ public:
     ParserPlayerParam& GetParserPlayerParam() { return mParserParam; }
 
 private:
+    friend void SeqPlayer_InitParam(SeqPlayer* self, int voices, NoteOnCallback* callback);
+
     static const int DEFAULT_TEMPO = 120;
     static const int DEFAULT_PRIORITY = 64;
     static const int DEFAULT_VARIABLE_VALUE = -1;
