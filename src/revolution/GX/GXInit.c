@@ -264,7 +264,7 @@ void __GXInitRevisionBits(void)
     }
 }
 
-GXFifoObj* GXInit(void* base, u32 size)
+/* Initialize the GX library: register version/shutdown, set up the CPU/GP FIFOs, reset TEV/SU/PE/CMP registers, init texture and TLUT cache regions, and load the default CP/BP/XP state. */ GXFifoObj* GXInit(void* base, u32 size)
 {
     static u32 shutdownFuncRegistered = 0;
     u32 i;
