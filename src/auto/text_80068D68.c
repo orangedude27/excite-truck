@@ -1858,7 +1858,6 @@ typedef struct {
    unit does not include the WUD headers. */
 #define WUD_STATE_DELETE_CLEANUP_DATABASE 3
 #define WUD_STATE_DELETE_CLEANUP_SETTING 5
-#define WUDiRemoveDevice fn_8006B598 /* drops a paired device given its BD_ADDR */
 
 #pragma push
 #pragma dont_inline on
@@ -2215,13 +2214,15 @@ typedef struct {
     u16 shorts2[16];
 } WUDInitClearView;
 
+#pragma push
+#pragma opt_common_subexpr off
 s32 fn_8006A460(s32 arg0) {
     register u8 *var_r6;
     u32 temp_r10;
     s32 temp_r26;
     s32 temp_r3;
     s32 var_ctr;
-    register u32 var_r10;
+    register s32 var_r10;
     u64 temp_ret;
     void *temp_r7;
     void *temp_r8;
@@ -2346,7 +2347,6 @@ s32 fn_8006A460(s32 arg0) {
     lbl_8055DC30 = 1;
     return 1;
 }
-
 void fn_8006A7D0(s32 arg0, s32 arg1) {
     /* Set two s32 fields at +0x674/+0x678 of the global block wudCB
        with interrupts disabled. */
@@ -4255,28 +4255,30 @@ __declspec(section ".sdata") extern u8 lbl_80560D00[];
 s32 hcisu_h2_receive_msg(u16 arg0, u8 *arg1) {
     extern s32 fn_8007011C(void);
     extern void fn_8007093C(u32, void *);
-    extern u16 GetGkiBufferSize(u32);
+    extern u16 fn_8006D8D0(u32);
     extern BT_HDR *l2cap_link_chk_pkt_start(BT_HDR *);
     extern BOOL l2cap_link_chk_pkt_end(void);
     extern char lbl_80314258[];
     extern char lbl_80314294[];
     u8 sp8;
     register u8 *var_r15 = arg1;
-    register u16 *var_r21;
-    register u16 var_r16;
-    register s32 var_r19 = 0;
-    register u32 var_r23;
     register u8 *var_r22;
-    register u8 var_r17;
+    register u16 *var_r21;
+    register u32 temp;
+    register s32 var_r19 = 0;
     register u16 var_r18;
-    register u8 *buf;
+    register u8 var_r17;
+    register u16 var_r16;
+    register u32 var_r23;
     register u16 offset;
+    register u8 *buf;
     register u16 remaining;
-    register u16 len;
-    register u16 got;
+    register u8 len2;
+    register s32 got;
 
     if (var_r15[0x1E] != 2) return 0;
-    var_r16 = (u16)(arg0 + 1);
+    temp = arg0 + 1;
+    var_r16 = temp;
     var_r22 = arg1 + arg0;
     var_r23 = ((u32)arg0 << 2) & 0x3FFFC;
     var_r21 = (u16 *)(arg1 + (((u32)arg0 << 1) & 0x1FFFE));
@@ -4297,11 +4299,11 @@ for (;;) {
             *(void **)(var_r15 + var_r23) = GKI_getpoolbuf(1);
             var_r22[0x14] = 3;
         }
-        buf = *(u8 **)(var_r15 + var_r23);
-        if (buf != 0) {
-            *(u16 *)(buf + 2) = 0;
-            *(u16 *)buf = *(u16 *)(lbl_80560D00 + (var_r22[0x14] * 2) - 2);
-            *(u16 *)(buf + 4) = 0;
+        if (*(void **)(var_r15 + var_r23) != 0) {
+            *(u16 *)(*(u8 **)(var_r15 + var_r23) + 2) = 0;
+            *(u16 *)*(u8 **)(var_r15 + var_r23) =
+                *(u16 *)(lbl_80560D00 + (var_r22[0x14] * 2) - 2);
+            *(u16 *)(*(u8 **)(var_r15 + var_r23) + 4) = 0;
             var_r22[0x1A] = 1;
         } else {
             fn_8007093C(0x70000, lbl_80314258);
@@ -4312,15 +4314,15 @@ for (;;) {
     case 1:
         buf = *(u8 **)(var_r15 + var_r23);
         offset = *(u16 *)(buf + 2);
-        buf[offset + 8] = sp8;
+        buf[offset + 8] = (u8)sp8;
         *(u16 *)(buf + 2) = offset + 1;
         if ((*(u16 *)(var_r21 + 6) -= 1) == 0) {
             var_r18 = sp8;
             if (var_r22[0x14] == 2) {
-                var_r18 = (u8)(((u16)sp8 << 8) + var_r22[0x17]);
-                buf = (u8 *)l2cap_link_chk_pkt_start((BT_HDR *)buf);
-                *(u8 **)(var_r15 + var_r23) = buf;
-                if (buf == 0) {
+                var_r18 = (var_r18 << 8) + var_r22[0x17];
+                *(u8 **)(var_r15 + var_r23) =
+                    (u8 *)l2cap_link_chk_pkt_start((BT_HDR *)*(void **)(var_r15 + var_r23));
+                if (*(void **)(var_r15 + var_r23) == 0) {
                     *(u16 *)(var_r21 + 6) = var_r18;
                     if (var_r18 == 0) var_r22[0x1A] = 0;
                     else var_r22[0x1A] = 4;
@@ -4329,9 +4331,9 @@ for (;;) {
             }
             *(u16 *)(var_r21 + 6) = var_r18;
             if ((u32)var_r18 + lbl_80560CF8[var_r22[0x14] - 1] + 8 >
-                GetGkiBufferSize((u32)buf)) {
-                GKI_freebuf(buf);
-                *(u8 **)(var_r15 + var_r23) = 0;
+                fn_8006D8D0((u32)*(void **)(var_r15 + var_r23))) {
+                GKI_freebuf(*(void **)(var_r15 + var_r23));
+                *(void **)(var_r15 + var_r23) = 0;
                 var_r22[0x1A] = 4;
                 fn_8007093C(0x70000, lbl_80314294);
             } else if (var_r18 != 0) {
@@ -4348,7 +4350,7 @@ for (;;) {
         if ((*(u16 *)(var_r21 + 6) -= 1) == 0) {
             var_r18 = sp8;
             if (var_r22[0x14] == 2)
-                var_r18 = (u8)(((u16)sp8 << 8) + var_r22[0x17]);
+                var_r18 = (var_r18 << 8) + var_r22[0x17];
             *(u16 *)(var_r21 + 6) = var_r18;
             var_r22[0x1A] = 4;
         } else {
@@ -4358,18 +4360,21 @@ for (;;) {
     case 3:
         buf = *(u8 **)(var_r15 + var_r23);
         offset = *(u16 *)(buf + 2);
-        buf[offset + 8] = sp8;
+        len2 = sp8;
+        buf[offset + 8] = len2;
         *(u16 *)(buf + 2) = offset + 1;
         remaining = *(u16 *)(var_r21 + 6) - 1;
         *(u16 *)(var_r21 + 6) = remaining;
-        got = ((u16 (*)(u8, u8 *, u16, u8, BT_HDR *))fn_8007011C)(
-            (u8)var_r16, buf + *(u16 *)(buf + 2) + 8, remaining, sp8, (BT_HDR *)buf);
+        got = ((s32 (*)(u8, u8 *, u16, u8, BT_HDR *))fn_8007011C)(
+            (u8)temp,
+            *(u8 **)(var_r15 + var_r23) + *(u16 *)(*(u8 **)(var_r15 + var_r23) + 2) + 8,
+            remaining, len2, (BT_HDR *)buf);
         var_r19 += got;
-        buf = *(u8 **)(var_r15 + var_r23);
-        *(u16 *)(buf + 2) = *(u16 *)(buf + 2) + got;
+        *(u16 *)(*(u8 **)(var_r15 + var_r23) + 2) =
+            *(u16 *)(*(u8 **)(var_r15 + var_r23) + 2) + got;
         remaining = *(u16 *)(var_r21 + 6) - got;
         *(u16 *)(var_r21 + 6) = remaining;
-        if (remaining == 0) {
+        if ((*(u16 *)(var_r21 + 6)) == 0) {
             if (var_r22[0x14] == 2 && (u8)l2cap_link_chk_pkt_end() == 0) {
                 var_r22[0x1A] = 0;
             } else {
@@ -4381,12 +4386,9 @@ for (;;) {
     case 4:
         if ((*(u16 *)(var_r21 + 6) -= 1) == 0) var_r22[0x1A] = 0;
         break;
-    default:
-        var_r22[0x1A] = 0;
-        break;
     }
     if (var_r17 != 0) {
-        GKI_send_msg(((u8 *)&lbl_803BD1A0)[0x1F], 0, *(void **)(var_r15 + var_r23));
+        GKI_send_msg(hcisu_h2_cb.at_0x1F, 0, *(void **)(var_r15 + var_r23));
         *(void **)(var_r15 + var_r23) = 0;
     }
     }
