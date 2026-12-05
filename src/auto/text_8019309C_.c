@@ -125,7 +125,7 @@ extern float lbl_8055A488, lbl_8055A48C;
 extern unsigned char lbl_8055E580;
 extern unsigned int lbl_8055E540;
 extern float lbl_8055E554, lbl_8055E56C, lbl_8055E568, lbl_8055E564;
-extern float lbl_8055E544, sShakeOffsetMin, lbl_8055E54C, lbl_8055E55C;
+extern float lbl_8055E544, sShakeOffsetMin, sShakeOffsetMax, lbl_8055E55C;
 extern float lbl_8055E560, lbl_8055E570;
 extern int lbl_8055E578;
 extern float lbl_80562184, lbl_80562188, lbl_8056218C, lbl_80562190;
@@ -573,7 +573,7 @@ public:
         fn_80134B58(table + 0xB4, lbl_80562140);
         lbl_8055E544 = lbl_80562140;
         sShakeOffsetMin = fn_80134B58(table + 0xC4, lbl_80562184);
-        lbl_8055E54C = fn_80134B58(table + 0xD4, lbl_80562188);
+        sShakeOffsetMax = fn_80134B58(table + 0xD4, lbl_80562188);
         lbl_8055E55C = fn_80134B58(table + 0xE4, lbl_8056218C);
         lbl_8055E560 = fn_80134B58(table + 0xF0, lbl_80562190);
         lbl_8055E570 = fn_80134B58(table + 0xFC, lbl_80562194);
@@ -2508,7 +2508,7 @@ static inline int tickDriverShake_signbit(float x) { /* MSL float.h __signbitf()
      - when the value has lost magnitude since last frame (+0x148 holds it) and
        the time the next random shake is due at +0x150 is not a usable number
        (NaN or infinite - fn_801981A0 parks -1.0f there and fires on it), re-arm
-       it to now (+0x26C) plus a random offset in [sShakeOffsetMin, lbl_8055E54C);
+       it to now (+0x26C) plus a random offset in [sShakeOffsetMin, sShakeOffsetMax);
      - keep the value at +0x148 for next frame's comparison. */
 void tickDriverShake(void *arg0) {
     extern float sRecordDampFactor; /* 0.81f */
@@ -2542,7 +2542,7 @@ void tickDriverShake(void *arg0) {
             }
         }
         if (timeIsUsable == 0) {
-            *(float *)(obj + 0x150) = *(float *)(obj + 0x26C) + randFloatInRange(3, sShakeOffsetMin, lbl_8055E54C);
+            *(float *)(obj + 0x150) = *(float *)(obj + 0x26C) + randFloatInRange(3, sShakeOffsetMin, sShakeOffsetMax);
         }
     }
     *(float *)(obj + 0x148) = *(float *)(obj + 0x144);
