@@ -559,19 +559,21 @@ void fn_802DC134(void) {
     CpuLight_InvalidatePositionArray();
 }
 
-/* Submit indexed GX triangle-fan primitives (mode 0): apply the mode 0 CPU-light
-   state and position array, then for each run in the index list read its length,
-   begin a fan of that many indices, and stream the indices to the GP FIFO. */
+/* Submit indexed GX triangle-fan primitives in CPU-light draw mode 0: apply the
+   mode's GX pipeline and position array, then for each run in the index list read
+   its fan length, begin a fan of that many indices and stream the indices to the
+   GP FIFO. */
 void drawCpuLightIndexedMode0(int positionArray, int vertexCount, unsigned short *__restrict indexList, int indexListSize) {
     int runLength;
     int idx;
     volatile unsigned short *fifo = (volatile unsigned short *)0xCC008000;
+
     cpulightSetupGxForMode(0);
     setupCpuLightPositionsMode0(positionArray, vertexCount);
     while (indexListSize > 0) {
         runLength = *indexList;
         indexList++;
-        GXBegin(0xA0, 0, runLength);
+        GXBegin(GX_TRIANGLEFAN, GX_VTXFMT0, runLength);
         indexListSize -= runLength + 1;
         #pragma unroll 8
         for (idx = 0; idx < runLength; idx++, indexList++) {
