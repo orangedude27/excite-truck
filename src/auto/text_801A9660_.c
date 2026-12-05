@@ -1653,90 +1653,90 @@ extern float lbl_8056247C, lbl_805624AC, lbl_80562510;
 extern void fn_801C2694(void *, int *, float *, float *, float *, float *, float *, float, float);
 extern void fn_801796CC(int, void *, int);
 #pragma scheduling invalid_target
-void emitFenceRopeMeshEvents(void)
+/* Each frame: transform the shared fence rope's point cloud, then emit every post's slice of it (prevPost->pointIndex..pointIndex) as EFX event type 6. */ void emitFenceRopeMeshEvents(void)
 {
-  char sp8[0x34];
-  char sp3c[0x54];
+  char paramTemplate[0x34];
+  char event[0x54];
   float *src;
-  char sp90[0xED0];
-  void **obj;
-  int i;
-  int j;
+  char points[0xED0];
+  void **postPtr;
+  int n;
+  int postIndex;
   int zero;
-  int last;
-  int count;
-  int off;
-  void *root;
-  void *a;
-  void *o;
-  float *base;
-  float *dst;
-  float fill;
-  float special;
-  float tail;
-  float x;
-  float y;
-  float z;
-  root = (void *) lbl_8055E5F0;
-  if (root != 0)
+  int lastPoint;
+  int pointCount;
+  int byteOffset;
+  void *rope;
+  void *prevPost;
+  void *post;
+  float *srcBase;
+  float *eventFloats;
+  float fillValue;
+  float markerValue;
+  float tailValue;
+  float px;
+  float py;
+  float pz;
+  rope = (void *) lbl_8055E5F0;
+  if (rope != 0)
   {
-    fill = lbl_8056247C;
-    special = lbl_805624AC;
-    tail = lbl_80562510;
-    *((int *) sp8) = 0x13C;
-    ((float *) sp8)[1] = fill;
-    ((float *) sp8)[2] = fill;
-    ((float *) sp8)[3] = fill;
-    ((float *) sp8)[4] = fill;
-    ((float *) sp8)[5] = fill;
-    ((float *) sp8)[6] = fill;
-    ((float *) sp8)[7] = fill;
-    ((float *) sp8)[8] = special;
-    ((float *) sp8)[9] = fill;
-    ((float *) sp8)[10] = fill;
-    ((float *) sp8)[11] = tail;
-    ((float *) sp8)[12] = fill;
-    fn_801C2694(root, (int *) sp90, (float *) sp8, (float *) (sp8 + 0x28), (float *) (sp8 - (-0x1C)), (float *) (sp8 + 0x10), (float *) (sp8 + 4), special, fill);
-    obj = (void **) lbl_80435628;
-    j = 0;
+    fillValue = lbl_8056247C;
+    markerValue = lbl_805624AC;
+    tailValue = lbl_80562510;
+    *((int *) paramTemplate) = 0x13C;
+    ((float *) paramTemplate)[1] = fillValue;
+    ((float *) paramTemplate)[2] = fillValue;
+    ((float *) paramTemplate)[3] = fillValue;
+    ((float *) paramTemplate)[4] = fillValue;
+    ((float *) paramTemplate)[5] = fillValue;
+    ((float *) paramTemplate)[6] = fillValue;
+    ((float *) paramTemplate)[7] = fillValue;
+    ((float *) paramTemplate)[8] = markerValue;
+    ((float *) paramTemplate)[9] = fillValue;
+    ((float *) paramTemplate)[10] = fillValue;
+    ((float *) paramTemplate)[11] = tailValue;
+    ((float *) paramTemplate)[12] = fillValue;
+    fn_801C2694(rope, (int *) points, (float *) paramTemplate, (float *) (paramTemplate + 0x28), (float *) (paramTemplate - (-0x1C)), (float *) (paramTemplate + 0x10), (float *) (paramTemplate + 4), markerValue, fillValue);
+    postPtr = (void **) lbl_80435628;
+    postIndex = 0;
     zero = 0;
-    while (j < lbl_8055E5EC)
+    while (postIndex < lbl_8055E5EC)
     {
-      o = *obj;
-      a = *((void **) (((char *) o) + 0x23C));
-      if (a != 0)
+      post = *postPtr;
+      prevPost = *((void **) (((char *) post) + 0x23C));
+      if (prevPost != 0)
       {
     int first;
-    int temp;
-        temp = *((int *) (((char *) o) + 0x254));
-        first = *((int *) (((char *) a) + 0x254));
-        base = (float *) sp90;
-        last = temp;
-        dst = (float *) sp3c;
-        off = first * 12;
-        *((int *) dst) = zero;
-        count = (last - first) + 1;
-        *((int *) (((char *) ((float *) sp3c)) + 4)) = j;
-        *((int *) (sp3c + 8)) = count;
-        src = (float *) (((char *) base) + off);
-        i = 0;
-        while (i < (*((int *) (sp3c + 8))))
+    int endPoint;
+        endPoint = *((int *) (((char *) post) + 0x254));
+        first = *((int *) (((char *) prevPost) + 0x254));
+        srcBase = (float *) points;
+        lastPoint = endPoint;
+        eventFloats = (float *) event;
+        byteOffset = first * 12;
+        *((int *) eventFloats) = zero;
+        pointCount = (lastPoint - first) + 1;
+        *((int *) (((char *) ((float *) event)) + 4)) = postIndex;
+        *((int *) (event + 8)) = pointCount;
+        src = (float *) (((char *) srcBase) + byteOffset);
+        n = 0;
+        while (n < (*((int *) (event + 8))))
         {
-          x = src[0];
-          i++;
-          y = src[1];
-          dst[3] = x;
-          z = src[2];
+          px = src[0];
+          n++;
+          py = src[1];
+          eventFloats[3] = px;
+          pz = src[2];
           src += 3;
-          dst[4] = y;
-          dst[5] = z;
-          dst += 3;
+          eventFloats[4] = py;
+          eventFloats[5] = pz;
+          eventFloats += 3;
         }
 
-        fn_801796CC(6, sp3c, 0x54);
+        fn_801796CC(6, event, 0x54);
       }
-      obj++;
-      j++;
+      postPtr++;
+      postIndex++;
     }
 
   }
