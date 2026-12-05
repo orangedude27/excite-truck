@@ -2290,7 +2290,7 @@ extern f32 lbl_805634FC; /* 25.0f, icon width/height */
  #pragma scheduling invalid_target
 /* Draw one row of a character grid: for each cell read its glyph and tag, draw
  * an icon for tags above 2, then draw the glyph at the running x position. */
-extern "C" void drawGridRow(void *widget, void *unused) {
+/* Draw one row of a character grid widget: per cell, read glyph+tag, draw an icon for tags above 2, then the glyph at the running x position. */ extern "C" void drawGridRow(void *widget, void *unused) {
     s32 tag;
     f32 iconX;
     f32 iconY;
