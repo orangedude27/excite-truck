@@ -1539,14 +1539,14 @@ extern IndexList_80233EC0 quadIndices;
 /* Draw one glyph quad for a non-space character: build four vertices from the glyph's
  * UV bounds in the font's 0x1C-byte glyph record (color from CurrentDrawColor/gCurrentDrawColor),
  * placed at the rectangle (x0,y0,z0)-(x1,y1,z1), and submit them with index list quadIndices. */
-void drawGlyphQuad(void *arg0, s32 glyphIndex, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1)
+/* Draw one non-space glyph as a textured quad from the font glyph's UV bounds at (x0,y0,z0)-(x1,y1,z1). */ void drawGlyphQuad(void *arg0, s32 glyphIndex, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1)
 {
   register void *font = arg0;
   s32 glyphInfo[2];
-  u8 out3[0x18];
-  u8 out2[0x18];
-  u8 out1[0x18];
-  u8 out0[0x18];
+  u8 vertex11[0x18];
+  u8 vertex01[0x18];
+  u8 vertex10[0x18];
+  u8 vertex00[0x18];
   IndexList_80233EC0 indices;
   u8 *glyph;
   if (glyphIndex != 0x20)
@@ -1554,16 +1554,16 @@ void drawGlyphQuad(void *arg0, s32 glyphIndex, f32 x0, f32 y0, f32 z0, f32 x1, f
     glyphInfo[0] = glyphIndex * 0x1C;
     glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
     glyphInfo[1] = gCurrentDrawColor;
-    fillVertex(out0, glyphInfo[1], x0, y0, z0, *((f32 *) (glyph + 0xC)), *((f32 *) (glyph + 0x18)));
+    fillVertex(vertex00, glyphInfo[1], x0, y0, z0, *((f32 *) (glyph + 0xC)), *((f32 *) (glyph + 0x18)));
     glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
-    fillVertex(out1, glyphInfo[1], x1, y0, z0, *((f32 *) (glyph + 0xC)), *((f32 *) (glyph + 0x10)));
+    fillVertex(vertex10, glyphInfo[1], x1, y0, z0, *((f32 *) (glyph + 0xC)), *((f32 *) (glyph + 0x10)));
     glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
  dummy_label_265160: ;
-    fillVertex(out2, glyphInfo[1], x0, y1, z1, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x18)));
+    fillVertex(vertex01, glyphInfo[1], x0, y1, z1, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x18)));
     glyph = (*((u8 **) (((u8 *) font) + 0x10))) + glyphInfo[0];
-    fillVertex(out3, glyphInfo[1], x1, y1, z1, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x10)));
+    fillVertex(vertex11, glyphInfo[1], x1, y1, z1, *((f32 *) (glyph + 0x14)), *((f32 *) (glyph + 0x10)));
     indices = quadIndices;
-    ((void (*)(void *, s32, u16 *, s32)) DrawList_SubmitTriangles)(out0, 4, indices.idx, 6);
+    ((void (*)(void *, s32, u16 *, s32)) DrawList_SubmitTriangles)(vertex00, 4, indices.idx, 6);
   }
 }
 
