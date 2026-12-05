@@ -1098,7 +1098,7 @@ long fn_802111E4(long keyCode) {
 /* After the dash's song list changed, re-sync the track-music menu selection
  * (OFF / RANDOM / song row + page) to the song in use, then rebuild the page
  * count (10 songs per page, always at least one) and reset an out-of-range page. */
-void fn_802112AC(void) {
+void resyncTrackMusicMenuSelection(void) {
 #define trackMusicSongListChanged gTrackMusicListChanged /* the song list was just rebuilt */
 #define trackMusicSelection       lbl_8055EEE0 /* -2 = OFF, -1 = RANDOM, >= 0 = row on the page */
 #define trackMusicPage            lbl_8055EEE4 /* song-list page the menu is on */
