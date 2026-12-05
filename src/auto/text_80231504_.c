@@ -632,7 +632,7 @@ extern void applyTextAlignmentOffset(u8 *, u8 *, f32 *, f32 *, s32, f32, f32);
 extern void fn_80233DD8(s32 *, s32);
 extern void fn_80233E34(s32 *, s32, s32);
 extern void fn_80233EBC(void);
-extern void fn_80233EC0(void *, s32, f32, f32, f32, f32, f32, f32);
+extern void drawGlyphQuad(void *, s32, f32, f32, f32, f32, f32, f32);
 #pragma opt_peephole off
 void fn_80232040(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5)
 {
@@ -1242,74 +1242,105 @@ void Text_drawWordWrapped(char *string, s32 font, s32 color, s32 flags, s32 mode
         }
     }
 }
-void fn_80233354(u8 *text, u8 *ctx, s32 arg2, s32 flags, f32 x, f32 y, f32 sx, f32 z) {
-    s32 sp8;
-    f32 y0;
-    f32 charW;
-    s32 pass;
-    s32 pos;
-    u8 *base;
-
-    sp8 = arg2;
-    fn_80231714(&sp8);
-    y0 = y;
-    strlen((char *)text);
-    if ((s8)*text != 0) {
-        charW = (f32)ctx[4] * sx;
-        if (flags & 1) {
-        } else if (flags & 2) {
-            getTextWidth((s32)ctx, (char *)text, lbl_80563684);
-        } else if (flags & 4) {
-            getTextWidth((s32)ctx, (char *)text, lbl_80563684);
-        }
-        if (flags & 8) {
-            x += (f32)ctx[4] * sx;
-        } else if (flags & 0x20) {
-            x += (f32)ctx[6] * sx;
-        } else if (flags & 0x10) {
-            x += (f32)ctx[4] * sx * lbl_80563688;
-        }
-        pass = (*(u32 *)(ctx + 8) != 0) + 1;
-        while (pass > 0) {
-            s32 arg;
-            y = y0;
-            arg = sp8;
-            base = ctx;
-            pos = 0;
-            if (pass == 2) {
-                base = *(u8 **)(ctx + 8);
-                arg = fn_80231718(arg);
-            }
-            fn_80233DD8((s32 *)base, arg);
-            while ((s8)text[pos] != 0) {
-                u8 *p = text + pos;
-                u8 ch = text[pos];
-                u8 *next;
-                u16 code;
-                s32 off;
-                u8 *g;
-                if ((ch & 0xF0) == 0xE0) {
-                    next = p + 3;
-                    code = ((ch & 0xF) << 12) | ((p[1] & 0x3F) << 6) | (p[2] & 0x3F);
-                } else if ((ch & 0xE0) == 0xC0) {
-                    next = p + 2;
-                    code = ((ch & 0x1F) << 6) | (p[1] & 0x3F);
-                } else {
-                    code = ch & 0x7F;
-                    next = p + 1;
-                }
-                g = *(u8 **)(base + 0x10);
-                off = code * 0x1C;
-                y = y - sx * *(f32 *)(g + off);
-                fn_80233EC0(base, code, x, y, z, x + charW, y - sx * *(f32 *)(g + off + 4), z);
-                pos += next - p;
-                g = *(u8 **)(base + 0x10) + off;
-                y -= sx * (*(f32 *)(g + 4) + *(f32 *)(g + 8));
-            }
-            fn_80233EBC();
-            pass--;
-        }
+void fn_80233354(u8 *text, u8 *ctx, s32 arg2, s32 flags, f32 x, f32 y, f32 sx, f32 z)
+{
+  s32 sp8;
+  f32 y0;
+  f32 charW;
+  s32 pos;
+  s32 pass;
+  u8 *base;
+  f32 temp;
+  sp8 = arg2;
+  fn_80231714(&sp8);
+  y0 = y;
+  strlen((char *) text);
+  if (((s8) (*text)) != 0)
+  {
+    u8 first = *text;
+    charW = ((f32) ctx[4]) * sx;
+    if ((first & 0xF0) == 0xE0)
+    {
+      y += 0;
     }
+    else if ((first & 0xE0) == 0xC0)
+    {
+      y += 0;
+    }
+    if (flags & 1)
+    {
+      y += 0;
+    }
+    else if (flags & 2)
+    {
+      getTextWidth((s32) ctx, (char *) text, 1.0f);
+    }
+    else if (flags & 4)
+    {
+      getTextWidth((s32) ctx, (char *) text, 1.0f);
+    }
+    if (flags & 8)
+    {
+      x += ((f32) ctx[4]) * sx;
+    }
+    else if (flags & 0x20)
+    {
+      x += ((f32) ctx[6]) * sx;
+    }
+    else if (flags & 0x10)
+    {
+      x += (((f32) ctx[4]) * sx) / 2.0f;
+    }
+    pass = ((*((u32 *) (ctx + 8))) != 0) + 1;
+    while (pass > 0)
+    {
+      s32 arg;
+      y = y0;
+      arg = sp8;
+      base = ctx;
+      pos = 0;
+      if (pass == 2)
+      {
+        base = *((u8 **) (ctx + 8));
+        arg = fn_80231718(arg);
+      }
+      fn_80233DD8((s32 *) base, arg);
+      while (((s8) text[pos]) != 0)
+      {
+        u8 *g;
+        u16 code;
+        s32 off;
+        u8 *next;
+        u8 *p = &((u8 *)text)[pos];
+        u8 ch = ((u8 *)text)[pos];
+        if ((ch & 0xF0) == 0xE0)
+        {
+          next = p + 3;
+          code = (((ch & 0xF) << 12) | ((p[1] & 0x3F) << 6)) | (p[2] & 0x3F);
+        }
+        else if ((ch & 0xE0) == 0xC0)
+        {
+          next = p + 2;
+          code = ((ch & 0x1F) << 6) | __rlwinm(p[1], 0, 26, 23);
+        }
+        else
+        {
+          code = ch & 0x7F;
+          next = p + 1;
+        }
+        g = *((u8 **) (base + 0x10));
+        off = code * 0x1C;
+        y = y - (sx * (*((f32 *) (g + (code * 0x1C)))));
+        drawGlyphQuad(base, code, x, y, z, x + charW, y - (sx * (*((f32 *) ((g + (code * 0x1C)) + 4)))), z);
+        g = (*((u8 **) (base + 0x10))) + off;
+        y -= sx * ((*((f32 *) (g + 4))) + (*((f32 *) (g + 8))));
+        pos += next - p;
+      }
+
+      fn_80233EBC();
+      pass--;
+    }
+  }
 }
 
 #pragma pop
@@ -1508,7 +1539,7 @@ extern IndexList_80233EC0 lbl_802F9FFC;
 /* Draw one glyph quad for a non-space character: build four vertices from the glyph's
  * UV bounds in the font's 0x1C-byte glyph record (color from CurrentDrawColor/lbl_8055F050),
  * placed at the rectangle (x0,y0,z0)-(x1,y1,z1), and submit them with index list lbl_802F9FFC. */
-void fn_80233EC0(void *arg0, s32 glyphIndex, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1)
+void drawGlyphQuad(void *arg0, s32 glyphIndex, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1)
 {
   register void *font = arg0;
   s32 glyphInfo[2];
