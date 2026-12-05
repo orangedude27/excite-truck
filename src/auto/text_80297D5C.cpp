@@ -101,7 +101,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern "C" void fn_80299544(void* = 0);
     extern "C" void tickEmitterSlotPool(void *);
     extern "C" void fn_8029998C(void*);
-    extern "C" void fn_80299FE0(void *, void *, float);
+    extern "C" void animateRingFire(void *, void *, float);
     extern "C" void fn_80299A88(void *, void *, unsigned int, float);
     extern "C" char lbl_803494D0[];
     extern "C" void fn_8029998C(void*);
@@ -1174,7 +1174,7 @@ extern "C" void fn_80299988(void) {
 }
 
 /* UpdateRingFires: advance every ring fire of a set (the one at lbl_8055F7CC,
-   built by fn_80299A04) with the current global time; fn_80299FE0 animates one
+   built by fn_80299A04) with the current global time; animateRingFire animates one
    ring, growing its vertex ring until it times out. */
 extern "C" void fn_8029998C(void *ringFireSet) {
     /* A ring-fire set: up to 2 rings of 0x9C bytes each, with the number in use
@@ -1188,7 +1188,7 @@ extern "C" void fn_8029998C(void *ringFireSet) {
     int i = 0;
     RingFireSet *set = (RingFireSet *)ringFireSet;
     while (i < set->count) {
-        fn_80299FE0(ringFireSet, entry, time);
+        animateRingFire(ringFireSet, entry, time);
         entry = (char *)entry + 0x9C;
         i++;
     }
@@ -1316,7 +1316,7 @@ extern "C" float randFloatInRange(int, float, float);
 extern "C" void fn_80288A58(void *, float *);
 extern float lbl_80564600;
 #pragma scheduling on
-extern "C" void fn_80299FE0(void *unused, void *strip, float unusedTime) {
+extern "C" void animateRingFire(void *unused, void *strip, float unusedTime) {
     /* Updates a point strip over time: once its timer is near 1.0, interpolate
        between consecutive points (wrapping around) and emit segments via
        fn_8028E584/fn_80288A58, then advance the cycle timer; otherwise step the timer. */
