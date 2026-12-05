@@ -151,6 +151,7 @@ f32 CharWriter::GetScaleV() const {
 }
 
 void CharWriter::SetFontSize(f32 width, f32 height) {
+    // Scale text so glyphs render at the requested pixel width and height.
     NW4HBMAssertPointerValid_Line(this, 559);
     NW4HBMAssertPointerValid_Line(mFont, 560);
     NW4HBMAssertHeaderMinimumValue_Line(mFont->GetWidth(), 1, 561);
