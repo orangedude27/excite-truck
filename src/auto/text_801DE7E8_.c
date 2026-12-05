@@ -44,7 +44,7 @@ struct PopupEntry {
     unsigned char always;        /* 0x00: show again even when already seen */
     char *message;               /* 0x04: text drawn when there is no callback */
     int arg;                     /* 0x08: value handed to the callback */
-    void *text;                  /* 0x0C: message object (fn_801DE890, shutdownPopups) */
+    void *text;                  /* 0x0C: message object (drawPopupExtras, shutdownPopups) */
     void *object;                /* 0x10: object drawPopup draws with the popup */
     int state;                   /* 0x14: sound state, -1 once stopped */
     int (*callback)(int, int);   /* 0x18: replaces the default message */
@@ -114,7 +114,7 @@ extern int sScreenWidth;
 extern float lbl_80562BE0, lbl_80562BE4, lbl_80562BE8, lbl_80562BEC, lbl_80562BF0, gDefaultEffectsVolume;
 extern char lbl_803394B0[], gPopupTable[];
 #pragma cplusplus on
-extern "C" void fn_801DE890(int arg0) {
+extern "C" void drawPopupExtras(int arg0) {
     struct Dummy {
         virtual void v0();
         virtual void v1();
@@ -503,14 +503,14 @@ extern int isPhysicsReady(void);
 extern void drawUiFrameAlt(int, float, float, float, float);
 extern void drawWordWrappedText(int, int, float, float, float, float, const char *, ...);
 extern void drawScaledText(int, int, const char *, float, float, float, ...);
-extern void fn_801DE890(int);
+extern void drawPopupExtras(int);
 extern void flushQueuedDrawing(void);
 #pragma cplusplus on
 extern "C" int drawPopup(void) {
     /* Draw the popup the game is showing (gPopupId, its row in the popup
        table gPopupTable) and return 1, so the caller skips the rest of the
        frame's UI: the row's own callback when it has one, otherwise its message
-       text, the "Press A to continue" prompt and whatever extra fn_801DE890
+       text, the "Press A to continue" prompt and whatever extra drawPopupExtras
        draws for that popup; the row's object, if any, is drawn along with it.
        Nothing is drawn while the message system (isPhysicsReady) is off, though the
        frame is still taken.  Returns 0 when no popup is up. */
@@ -534,7 +534,7 @@ extern "C" int drawPopup(void) {
             entry = (struct PopupEntry *)(base + gPopupId * 0x1C);
             drawWordWrappedText(-1, 0xC, gDefaultEffectsVolume, lbl_80562BE8, lbl_80562C08, lbl_80562C0C, (const char *)&lbl_8055AE28, entry->message);
             drawScaledText(-1, 0xC, (const char *)lbl_803395C4, gDefaultEffectsVolume, lbl_80562BE8, lbl_80562C10);
-            fn_801DE890(gPopupId);
+            drawPopupExtras(gPopupId);
         }
 
         entry = (struct PopupEntry *)(gPopupTable + gPopupId * 0x1C);
