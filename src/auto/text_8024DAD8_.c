@@ -2425,7 +2425,7 @@ static inline void boundedStrCopy(char *src, s32 count, char *dst) {
  * name[0x20], store `arg2`/`arg3` flags, set name2 from `arg1`'s path component
  * (or empty when `arg3` is 0), bump the table's generation at +0x14 if stale,
  * and record the current value (+0x18) at +0x44. */
-void addChassisRecord(void *arg0, u8 *arg1, signed char arg2, int arg3) {
+void addChassisRecord(void *list, u8 *nameStr, signed char flagByte, int useNameLookup) {
     struct Entry {
         char name[0x20];
         signed char flag20;
@@ -2439,8 +2439,8 @@ void addChassisRecord(void *arg0, u8 *arg1, signed char arg2, int arg3) {
     s32 count;
     char *dst;
 
-    record = &((struct Entry *)*(unsigned int *)((char *)arg0 + 4))[(*(s32 *)((char *)arg0 + 8))++];
-    src = (char *)arg1;
+    record = &((struct Entry *)*(unsigned int *)((char *)list + 4))[(*(s32 *)((char *)list + 8))++];
+    src = (char *)nameStr;
     dst = record->name;
     count = 0x20;
     goto copy1;
@@ -2451,10 +2451,10 @@ check1:
 copy1:
     if ((*dst++ = *src++) != 0) goto check1;
 copied1:
-    record->flag20 = arg2;
-    record->flag41 = arg3;
-    if (arg3 != 0) {
-        src = (char *)fn_80019098(arg1);
+    record->flag20 = flagByte;
+    record->flag41 = useNameLookup;
+    if (useNameLookup != 0) {
+        src = (char *)fn_80019098(nameStr);
         boundedStrCopy(src, 0x20, record->name2);
     } else {
         char *d;
@@ -2471,9 +2471,9 @@ copied1:
     copied3:
         ;
     }
-    if (*(u32 *)((char *)arg0 + 0x1C) != cacheGeneration)
-        fn_80131318((char *)arg0 + 0x14);
-    record->value = *(s32 *)((char *)arg0 + 0x18);
+    if (*(u32 *)((char *)list + 0x1C) != cacheGeneration)
+        fn_80131318((char *)list + 0x14);
+    record->value = *(s32 *)((char *)list + 0x18);
 }
 
 #pragma pop
