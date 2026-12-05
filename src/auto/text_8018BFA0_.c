@@ -314,16 +314,16 @@ extern char lbl_80332758[];
      static inline void matVecAliasV_8018(Vec_8018 *dest, const void *mp, Vec_8018 *src) {
     const Matrix8018 *m = mp;
     if (dest == src) {
-        float tx = m->m[0] * src->x + m->m[3] * src->y + m->m[6] * src->z;
-        float ty = m->m[1] * src->x + m->m[4] * src->y + m->m[7] * src->z;
-        float tz = m->m[2] * src->x + m->m[5] * src->y + m->m[8] * src->z;
+        float tx = src->y * m->m[3] + src->x * m->m[0] + src->z * m->m[6];
+        float ty = src->y * m->m[4] + src->x * m->m[1] + src->z * m->m[7];
+        float tz = src->y * m->m[5] + src->x * m->m[2] + src->z * m->m[8];
         dest->x = tx;
         dest->y = ty;
         dest->z = tz;
     } else {
-        dest->x = m->m[0] * src->x + m->m[3] * src->y + m->m[6] * src->z;
-        dest->y = m->m[1] * src->x + m->m[4] * src->y + m->m[7] * src->z;
-        dest->z = m->m[2] * src->x + m->m[5] * src->y + m->m[8] * src->z;
+        dest->x = src->y * m->m[3] + src->x * m->m[0] + src->z * m->m[6];
+        dest->y = src->y * m->m[4] + src->x * m->m[1] + src->z * m->m[7];
+        dest->z = src->y * m->m[5] + src->x * m->m[2] + src->z * m->m[8];
     }
 }
 typedef struct { char b[0x290]; } Blob290_8018;
