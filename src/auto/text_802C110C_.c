@@ -123,7 +123,7 @@ void *fn_802C120C(void) {
     return record;
 }
 void initTreeHit(void) {
-    /* RealName: none yet; what it does is InitTreeHit().  Start the treehit
+    /* Start the treehit
      * subsystem for a new level: take the tree-handle block off the scratch
      * arena, allocate the "treehittree" tree list, put this subsystem's dispatch
      * object (and its second base subobject) on both dispatch lists, clear the
