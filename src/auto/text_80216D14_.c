@@ -103,7 +103,7 @@ struct VObj2 {
 
 /* UI key-sound suppression.  UiGroup_ProcessKey clears it at the head of every key and
    the game's screens set it when they take the key themselves; while it is set
-   fn_80218E08 plays no UI key sound. */
+   playUiKeySound plays no UI key sound. */
 extern char lbl_8055EFAC;
 /* Convert a sound-group id (bit index) into a single-bit mask: 1 << soundId,
  * or 0 for a negative id. Used as SoundIdToMask by the sound-manager helpers. */
@@ -113,7 +113,7 @@ int fn_80216D14(int soundId) {
 
 #pragma dont_inline suppressUiKeySound
 void suppressUiKeySound(void) {
-    /* Suppress UI key sounds while a screen handles the key itself (see fn_80218E08). */
+    /* Suppress UI key sounds while a screen handles the key itself (see playUiKeySound). */
     lbl_8055EFAC = 1;
 }
 
@@ -589,7 +589,7 @@ extern "C" void UiGroup_NotifyHoveredAlt(void *menuGroup) {
     if (hoveredWidget != 0) hoveredWidget->call();
 }
 #pragma cplusplus off
-void fn_80218E08(void *arg0, int arg1);
+void playUiKeySound(void *arg0, int arg1);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -600,7 +600,7 @@ void fn_80218E08(void *arg0, int arg1);
    not held down on a widget asks the widget the menu is on - then every other
    widget that is shown (or whose off timer has run down) and enabled - whether it
    takes this key (UiWidget::TakesKey).  The first widget that does gets the UI
-   key sound for that key (fn_80218E08), and no other is asked. */
+   key sound for that key (playUiKeySound), and no other is asked. */
 extern "C" void UiGroup_ProcessKey(void *menuGroup, int key) {
     UiMenuGroup *group = (UiMenuGroup *)menuGroup;
     char *cursor;
@@ -613,7 +613,7 @@ extern "C" void UiGroup_ProcessKey(void *menuGroup, int key) {
     if (group->pressed == 0) {
         widget = (UiWidget *)group->current;
         if (widget != 0 && widget->TakesKey(key)) {
-            fn_80218E08(menuGroup, key);
+            playUiKeySound(menuGroup, key);
             return;
         }
         timerLimit = uiMenuZero; /* 0.0f */
@@ -624,7 +624,7 @@ extern "C" void UiGroup_ProcessKey(void *menuGroup, int key) {
             if (widget != (UiWidget *)group->current) {
                 eligible = (widget->shown != 0) || (widget->offTimer >= timerLimit);
                 if (eligible && widget->enabled != 0 && widget->TakesKey(key)) {
-                    fn_80218E08(menuGroup, key);
+                    playUiKeySound(menuGroup, key);
                     return;
                 }
             }
@@ -1620,7 +1620,7 @@ extern "C" void fn_80218D54(void *menu, int widgetId) {
 }
 #pragma cplusplus off
 extern void fn_80214D50(int);
-void fn_80218E08(void *menuGroup, int key) {
+void playUiKeySound(void *menuGroup, int key) {
     /* Play the UI key sound for `key` unless the suppression flag is set: keys 0xD/0x113 use sound 2, 0x1B uses sound 3, the rest sound 0. */
     if ((unsigned char)lbl_8055EFAC != 0) return;
     if (key == 0xD || (unsigned int)key == 0x113) fn_80214D50(2);
