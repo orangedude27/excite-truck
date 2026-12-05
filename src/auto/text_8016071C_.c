@@ -87,9 +87,12 @@ extern char gradesKey;
 #pragma cplusplus on
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-/* Initialize audio/effect data: try obtaining it via the audio interface, fall back to loading the named resource by key, and log/reset on failure. */
+/* Initialize the grade schedule: release the previous handler, then try the schedule named by
+ * the "grade_table" difficulty setting in the current contest's parameter table, falling back to
+ * the "grades" entry of grades.val; on failure log it and reset the default grade bounds. */
 extern "C" void initGradeSchedule(void) {
-    class Audio {
+    /* The current contest's parameter table (ContestEntry+0x20): looks named elements up by name. */
+    class ContestParams {
     public:
         virtual void a0();
         virtual void a1();
@@ -112,52 +115,57 @@ extern "C" void initGradeSchedule(void) {
         virtual void a18();
         virtual void a19();
         virtual void a20();
-        virtual int apply(void *);
+        virtual int findElement(void *);
     };
-    class Resource {
+    /* A parsed value-file table ("*.val"): tests for and fetches entries by key. */
+    class ValueFile {
     public:
         virtual int get(const char *);
         virtual void r1();
         virtual int validate(const char *);
     };
-    const char *base;
+    const char *strings;
     int succeeded;
-    const char *name;
+    const char *valueFileName;
     const char *key;
-    Audio *audio;
-    void *parameter;
-    Resource *resource;
-    int result;
+    ContestParams *paramTable;
+    void *scheduleName;
+    ValueFile *valueFile;
+    int schedule;
 
-    base = gradeScheduleStrings;
+    strings = gradeScheduleStrings;
     releaseGradeHandler();
-    name = base + 0x10;
+    valueFileName = strings + 0x10;   /* "grades.val" */
     succeeded = 0;
-    key = (const char *)&gradesKey;
-    audio = (Audio *)*((void **)((char *)fn_8001285C(*__AXFXGetLfoSinTable_801769CC()) + 0x20));
-    parameter = getDifficultySettingString(base + 0x1C);
-    result = audio->apply(parameter);
-    if (((unsigned int)(-result | result) >> 31) != 0) {
-        result = audio->apply(parameter);
-        buildGradeHandler((Obj *)result);
+    key = (const char *)&gradesKey;   /* "grades" */
+    paramTable = (ContestParams *)*((void **)((char *)fn_8001285C(*__AXFXGetLfoSinTable_801769CC()) + 0x20));
+    scheduleName = getDifficultySettingString(strings + 0x1C);   /* the "grade_table" setting's value */
+    schedule = paramTable->findElement(scheduleName);
+    if (((unsigned int)(-schedule | schedule) >> 31) != 0) {
+        /* The first lookup only picks the path; the second returns the schedule object. */
+        schedule = paramTable->findElement(scheduleName);
+        buildGradeHandler((Obj *)schedule);
         succeeded = 1;
     } else {
-        resource = (Resource *)getValueFile(name);
-        if (resource != 0) {
-            if (resource->validate(key) != 0) {
-                result = resource->get(key);
-                buildGradeHandler((Obj *)result);
+        valueFile = (ValueFile *)getValueFile(valueFileName);
+        if (valueFile != 0) {
+            if (valueFile->validate(key) != 0) {
+                schedule = valueFile->get(key);
+                buildGradeHandler((Obj *)schedule);
                 succeeded = 1;
             } else {
-                Abend_Log(base + 0x28, key, name);
+                /* "GradeSchedule: couldn't find the grade table ("%s") in %s" */
+                Abend_Log(strings + 0x28, key, valueFileName);
             }
-            releaseValueFile(resource);
+            releaseValueFile(valueFile);
         } else {
-            Abend_Log(base + 0x68, name);
+            /* "GradeSchedule: couldn't load %s" */
+            Abend_Log(strings + 0x68, valueFileName);
         }
     }
     if (succeeded == 0) {
-        Abend_Log(base + 0x88);
+        /* "GradeSchedule: initializing with default schedule" */
+        Abend_Log(strings + 0x88);
         resetGradeDefaults();
     }
 }
