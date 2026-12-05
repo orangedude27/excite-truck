@@ -395,7 +395,7 @@ int fn_8000DA10(void);
 int fn_8001BA74(int);
 void *fn_8001BA6C(void);
 void fn_8001BC38(void *, int, int, int, int);
-int fn_8001BCF0(void *);
+int statValueIsSet(void *);
 void *fn_8001BD38(void *, void *, int);
 void fn_8022D76C(void);
 extern char lbl_80344CE4[];
@@ -449,7 +449,7 @@ void fn_80257A8C(struct UITable *table) {
         record = fn_8001BA74(row + 1);
         UITable_WriteCell(table, row, 0, fn_8001BA6C(), 0);
         fn_8001BC38(&recordValue, fn_8000DA10(), record, table->recordSet, 0);
-        if (fn_8001BCF0(&recordValue) != 0) {
+        if (statValueIsSet(&recordValue) != 0) {
             UITable_WriteCell(table, row, 1, fn_8001BD38(&recordValue, text, 0x14), 0);
         } else {
             UITable_WriteCell(table, row, 1, &lbl_80344CE4, 0);

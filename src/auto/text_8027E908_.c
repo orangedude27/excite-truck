@@ -2598,7 +2598,7 @@ increment:
 #pragma scheduling reset
 #pragma cplusplus on
 extern "C" int fn_8000DA10(void);
-extern "C" int fn_8001BCF0(void *);
+extern "C" int statValueIsSet(void *);
 extern "C" int fn_8001BE94(void *, int, int, int, int);
 extern "C" int fn_8001BEE8(void *);
 extern "C" int fn_80130980(void *, int, int);
@@ -2644,7 +2644,7 @@ int fn_80283B58(void) {
                 a = obj->sub->vt->v9(obj->sub);
                 b = obj->sub->vt->v8(obj->sub);
                 fn_8001BE94(tmp, fn_8000DA10(), 0x20507, b, a);
-                if (fn_8001BCF0(tmp) != 0) {
+                if (statValueIsSet(tmp) != 0) {
                     fn_8001BEE8(tmp);
                     fn_80130980(base + 0x140, 0x14, 3);
                 } else {
@@ -2739,7 +2739,7 @@ extern "C" int fn_80283E28(void) {
                 a = obj->sub->f9();
                 b = obj->sub->f8();
                 fn_8001BE94(tmp, fn_8000DA10(), 0x20507, b, a);
-                if (fn_8001BCF0(tmp) != 0) {
+                if (statValueIsSet(tmp) != 0) {
                     fn_8001BEE8(tmp);
                     fn_80130980(base + 0x140, 0x14, 3);
                 } else {
@@ -4128,7 +4128,7 @@ static inline void fn_80286A34_select(int idx) {
             a = obj->sub->vt->v9(obj->sub);
             b = obj->sub->vt->v8(obj->sub);
             fn_8001BE94(tmp, fn_8000DA10(), 0x20507, b, a);
-            if (fn_8001BCF0(tmp) != 0) {
+            if (statValueIsSet(tmp) != 0) {
                 fn_8001BEE8(tmp);
                 fn_80130980(base + 0x140, 0x14, 3);
             } else {

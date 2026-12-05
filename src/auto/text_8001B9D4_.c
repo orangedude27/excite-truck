@@ -305,7 +305,7 @@ void *fn_8001BC38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return arg0;
 }
 #pragma pop
-s32 fn_8001BCF0(void *arg0) {
+s32 statValueIsSet(void *arg0) {
     /* Return 1 if the record's backing-data entry has its flag byte (+0x10)
      * set, or the record carries an explicit override (+0x20); else 0. */
     s32 flagged = 0;
@@ -434,11 +434,11 @@ s32 evaluateFloatStat(s32 arg0, f32 threshold) {
     s32 temp_r3;
     s32 mode;
 
-    if (fn_8001BCF0((void *)arg0) == 0 &&
+    if (statValueIsSet((void *)arg0) == 0 &&
         ((s32 (*)(void *))fn_8001BD30)((void *)arg0) == 0) {
         goto return_one;
     }
-    if (fn_8001BCF0((void *)arg0) != 0) {
+    if (statValueIsSet((void *)arg0) != 0) {
         limit = fn_8001BEE8(arg0);
     } else {
         limit = fn_8001BEC4(arg0);
@@ -516,11 +516,11 @@ s32 fn_8001C0EC(void *stat, s32 threshold) {
      * less-than; an unconfigured stat simply returns 1. */
     s32 limit;
     s32 compareType;
-    if (fn_8001BCF0(stat) == 0) {
+    if (statValueIsSet(stat) == 0) {
         if (((s32 (*)(void *))fn_8001BD30)(stat) == 0)
             goto return_true;
     }
-    if (fn_8001BCF0(stat) != 0) {
+    if (statValueIsSet(stat) != 0) {
         limit = ((s32 (*)(void *))fn_8001C0C4)(stat);
     } else {
         limit = ((s32 (*)(void *))fn_8001C0A0)(stat);

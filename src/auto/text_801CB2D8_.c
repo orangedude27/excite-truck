@@ -392,7 +392,7 @@ extern s32 fn_80012854(void);
 extern void *fn_8001C070(void *, s32, s32, s32, s32);
 extern void *fn_8001BE94(void *, s32, s32, s32, s32);
 extern void fn_8001BC38(void *, s32, s32, s32, s32);
-extern s32 fn_8001BCF0(void *);
+extern s32 statValueIsSet(void *);
 extern s32 fn_8001BD6C(void *, void *);
 extern void Abend_Panic(char *, s32);
 #pragma opt_propagation off
@@ -440,7 +440,7 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
                         continue;
                     }
                     fn_8001BC38(sp, fn_8000DA10(), c.arg0, c.i, c.j);
-                    if (fn_8001BCF0(sp)) {
+                    if (statValueIsSet(sp)) {
                         if (c.best < 0) {
                             c.best = c.i;
                             c.best2 = c.j;
@@ -486,7 +486,7 @@ void *fn_801CB954(s32 arg0, void *arg1, s32 arg2) {
                         continue;
                     }
                     fn_8001BC38(sp, fn_8000DA10(), c.arg0, c.i, c.j);
-                    if (fn_8001BCF0(sp)) {
+                    if (statValueIsSet(sp)) {
                         if (c.best < 0) {
                             c.best = c.i;
                             c.best2 = c.j;
@@ -604,7 +604,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
     } else {
         STRNCPY_801CBD48(obj + 0x200, lbl_8055AB30, 100);
         STRNCPY_801CBD48(obj + 0x19C, s2, 100);
-        if (fn_8001BCF0(sp8)) {
+        if (statValueIsSet(sp8)) {
             fn_80130978(obj + 0x188, 0x14, fn_8001BEE8(sp8));
         } else {
             fn_80130978(obj + 0x188, 0x14, -lbl_80558DC0[0]);
