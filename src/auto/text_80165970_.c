@@ -156,7 +156,7 @@ __declspec(section ".sdata") extern char strRoleKey[];
 __declspec(section ".sdata") extern char strCycleTKey[];
 #pragma push
 #pragma small_data on
-__declspec(section ".sdata") extern char lbl_8055A160[];
+__declspec(section ".sdata") extern char strMaxLonKey[];
 __declspec(section ".sdata") extern char lbl_8055A168[];
 #pragma pop
 #pragma push
@@ -196,7 +196,7 @@ extern "C" void fn_80165A30(void *arg0, int arg1) {
             *(int *)((char *)&lbl_8042FEB0 + 4) = count + 1;
             entry = (char *)b + count * 0x14;
             x = item->getValue(strCycleTKey);
-            y = item->getValue(lbl_8055A160);
+            y = item->getValue(strMaxLonKey);
             *(float *)entry = item->getValue(lbl_8055A168);
             z = x / 2.0f;
             *(float *)((char *)entry + 4) = y;
@@ -285,7 +285,7 @@ extern "C" void fn_80165B78(void **arg0)
   obj2 = obj->getObject(strings + 0x100);
   *((float *) (((char *) (&lbl_8042FE38)) + 0x0)) = obj2->getFloat(lbl_8055A168);
   *((float *) (((char *) (&lbl_8042FE38)) + 0x8)) = obj2->getFloat(&lbl_8055A180);
-  *((float *) (((char *) (&lbl_8042FE38)) + 0x4)) = obj2->getFloat(lbl_8055A160);
+  *((float *) (((char *) (&lbl_8042FE38)) + 0x4)) = obj2->getFloat(strMaxLonKey);
   *((float *) (((char *) (&lbl_8042FE38)) + 0xc)) = obj2->getFloat(&lbl_8055A188);
   *((float *) (((char *) (&lbl_8042FE38)) + 0x10)) = obj2->getFloat(strings + 0x10C);
   *((float *) (((char *) (&lbl_8042FE38)) + 0x14)) = obj2->getFloat(strings + 0x118);
