@@ -1606,7 +1606,7 @@ void fn_80069408(void) {
         switch (v) {
         case 0: case 2: case 4: case 5:
             if (state->b[0x669] == 0) {
-                fn_8006B598(info + 0x40);
+                orphanRemoveDev(info + 0x40);
                 state->b[0xC] = 0x11;
             } else {
                 info[0x5B] = 4;
