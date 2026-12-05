@@ -74,7 +74,7 @@ s32 compareUnlockableEntries(void *arg0, void *arg1) {
 #pragma scheduling invalid_target
 #pragma cplusplus on
 /* Collect entries for manager items whose name matches the target and sort them. */
-extern "C" void collectScheduleUnlockables(void) {
+/* Build the schedule screen's unlockable list: walk the unlock Manager's items, and for each one named "schedule" append an UnlockableEntry (category from "type", name from "name", points from "points", flag cleared, collection index) to the shared table, then sort the table by value. */ extern "C" void collectScheduleUnlockables(void) {
     struct Manager { virtual void unused(); virtual void *get(int); };
     struct Item {
         virtual const char *name();
@@ -92,10 +92,10 @@ extern "C" void collectScheduleUnlockables(void) {
     extern const char sUnlockableKeyType[] __attribute__((section(".sdata")));
     extern const char sUnlockableKeyName[] __attribute__((section(".sdata")));
     extern const char sUnlockableKeyPoints[] __attribute__((section(".sdata")));
-    int *record;
-    register int matchCount = 0;
+    int *entry;
+    register int sortIndex = 0;
     register int itemIndex = 0;
-    register int zeroValue = 0;
+    register int flagValue = 0;
     Item *item;
 
     for (;;) {
@@ -103,14 +103,14 @@ extern "C" void collectScheduleUnlockables(void) {
         if (item == 0)
             break;
         if (strcmp(item->name(), (const char *)&sUnlockableItemNames) == 0) {
-            record = (int *)((char *)*(void **)lbl_80357E0C +
+            entry = (int *)((char *)*(void **)lbl_80357E0C +
                             *(int *)(lbl_80357E0C + 4) * 0x14);
             *(int *)(lbl_80357E0C + 4) = *(int *)(lbl_80357E0C + 4) + 1;
-            record[0] = (int)item->value(sUnlockableKeyType);
-            record[1] = (int)item->value(sUnlockableKeyName);
-            record[2] = (int)item->other(sUnlockableKeyPoints);
-            *((char *)record + 0xC) = (char)zeroValue;
-            record[4] = matchCount++;
+            entry[0] = (int)item->value(sUnlockableKeyType);
+            entry[1] = (int)item->value(sUnlockableKeyName);
+            entry[2] = (int)item->other(sUnlockableKeyPoints);
+            *((char *)entry + 0xC) = (char)flagValue;
+            entry[4] = sortIndex++;
         }
         ++itemIndex;
     }
