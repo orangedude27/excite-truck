@@ -382,6 +382,8 @@ void AnimTransformBasic::Animate(u32 idx, Pane* pPane) {
     }
 }
 
+// Applies content block idx of the animation resource to pMaterial: each AnimationInfo
+// dispatches to the material color, texture SRT, texture pattern or indirect-texture animator.
 void AnimTransformBasic::Animate(u32 idx, Material* pMaterial) {
     u32 animContOffsets = detail::ConvertOffsToPtr<u32>(mpRes, mpRes->animContOffsetsOffset)[idx];
 
