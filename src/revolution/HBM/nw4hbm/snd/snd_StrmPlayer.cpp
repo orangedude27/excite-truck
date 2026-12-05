@@ -232,6 +232,10 @@ void StrmPlayer::UpdateLoopAddress(u32 startSample, u32 endSample) {
 }
 
 void StrmPlayer::UpdatePlayingBlockIndex() {
+    /* Advance the playing data and buffer block indices: wrap the stream at the
+       loop start (or panic when not looping), re-arm the ADPCM loop state on the
+       penultimate buffer block, and set the loop-end address for the last data
+       block. */
     mPlayingDataBlockIndex++;
 
     if (mPlayingDataBlockIndex > mLastBlockIndex) {
