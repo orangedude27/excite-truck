@@ -488,9 +488,7 @@ void fn_8001F724(void) {
 #pragma scheduling invalid_target
 void fn_8001F76C(void) {
     /* Clear this session's pending achievements/statistics block. */
-#define sPendingAchievementsBlock lbl_8035AF38
-    memset(sPendingAchievementsBlock, 0, ACH_BLOCK_SIZE);
-#undef sPendingAchievementsBlock
+    memset(lbl_8035AF38, 0, ACH_BLOCK_SIZE);
 }
 
 extern void fn_8000DB18(void);
