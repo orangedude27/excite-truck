@@ -285,7 +285,7 @@ static void btu_hcif_store_cmd(BT_HDR *p_buf)
 	}
 }
 
-void btu_hcif_send_cmd(BT_HDR *p_buf)
+/* Send an HCI command to the controller: queue it if the command window is closed, else store and send while the window allows. */ void btu_hcif_send_cmd(BT_HDR *p_buf)
 {
 	if (p_buf && btu_cb.cmd_xmit_q.count)
 	{
