@@ -96,8 +96,8 @@ struct ModelElement {
 
 #pragma push
 #pragma scheduling off
-/* Return the 0x10-byte ModelInstance record with the given id from the model manager's instance table. */ void *MRModel_GetInstance(int instanceId) {
-    /* Return the 0x10-byte ModelInstance record at instanceId. */
+/* Return the 0x10-byte ModelInstance record with the given id from the model manager's instance table. */
+void *MRModel_GetInstance(int instanceId) {
     u32 instances = *(u32 *)((char *)gModelInstances + 8);
     return (void *)(instances + (instanceId << 4));
 }
@@ -110,17 +110,15 @@ int instanceId;
     return *(int *)((char *)instances + (instanceId << 4) + 4);
 }
 #pragma scheduling invalid_target
-void fn_802C53C4(void *a, void *b, int x, int y, unsigned char z) {
+void fn_802C53C4(void *a, void *b, int x, int y, signed char z) {
     register int count = gDisplayEntryPool[0];
     register int limit = gDisplayEntryPool[1];
-    register int base;
-    register int offset;
-    register unsigned char *entry;
+    unsigned char *entry;
     if (count < limit) {
-        base = gDisplayEntryPool[2];
-        offset = count * 0x14;
+        register int offset = count * 0x14;
+        unsigned char *base = (unsigned char *)(unsigned long)gDisplayEntryPool[2];
         gDisplayEntryPool[0] = count + 1;
-        entry = (unsigned char *)(base + offset);
+        entry = base + offset;
     } else {
         entry = 0;
     }
