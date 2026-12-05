@@ -982,7 +982,7 @@ void registerImpairedText(s32 name) {
 #pragma paired_single off
 void drawEventMessage(s32 x, s32 y, s32 arg2) {
     extern s32 scaledTextWidthFixed();
-    extern s32 fn_80010964(s32);
+    extern s32 scaleByFontMetric(s32);
     extern f32 fn_800109A0(s32);
     extern void fn_80010B80(s32, f32, f32, f32, f32);
     extern f32 lbl_80560310;
@@ -1001,7 +1001,7 @@ void drawEventMessage(s32 x, s32 y, s32 arg2) {
     /* Computes layout coordinates from scaled metrics and draws/formats a UI element. */
     temp_f1 = (f32)((s32 (*)(s32, s32))scaledTextWidthFixed)(0x10, arg2);
     temp_f31 = lbl_80560310 + temp_f1;
-    temp_f4 = lbl_8056031C + (f32)fn_80010964(0x10);
+    temp_f4 = lbl_8056031C + (f32)scaleByFontMetric(0x10);
     temp_f6 = (f32)x;
     temp_f5 = temp_f6 - lbl_80560320;
     temp_f30 = temp_f5 - (temp_f31 * lbl_8056025C);
@@ -1039,7 +1039,7 @@ f32 scaledTextHeight(f32 value) {
 #pragma pop
 /* Scale an integer value by the default UI font's metric using fixed point:
  * (value * fontMetric) / scaleDivisor. Integer counterpart of scaledTextWidthFixed. */
-s32 fn_80010964(s32 value) {
+s32 scaleByFontMetric(s32 value) {
 #define gDefaultFont lbl_8055D490
 #define gScaleDivisor lbl_80558A90
 #define getFontMetric fontGlyphHeight
