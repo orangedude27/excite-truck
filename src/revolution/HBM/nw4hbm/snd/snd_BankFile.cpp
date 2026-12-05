@@ -54,6 +54,9 @@ BankFileReader::BankFileReader(const void* bankData) :
     NW4HBMAssert_Line(mWaveBlock->blockHeader.kind == BankFile::SIGNATURE_WAVE_BLOCK, 101);
 }
 
+// Look up the instrument parameter set for `prgNo`/`key`/`velocity` in the bank
+// file (descending the key/velocity sub-region tables) and copy its ADSR, pan
+// and wave fields into `instInfo`.
 bool BankFileReader::ReadInstInfo(InstInfo* instInfo, int prgNo, int key, int velocity) const {
     NW4HBMAssertPointerNonnull_Line(instInfo, 123);
     NW4HBMAssertPointerNonnull_Line(mHeader, 124);
