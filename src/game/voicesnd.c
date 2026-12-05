@@ -283,7 +283,7 @@ int VoiceSnd_getState(void *snd) {
     return *state;
 }
 
-extern const char lbl_8033C3B4[];
+extern const char strSoundsVal[];
 extern const char lbl_8033C3C0[];
 #include <macros.h>
 DECL_SECTION(".sdata") extern const char strSamples[];
@@ -313,7 +313,7 @@ extern int strcmp(const char *, const char *);
         virtual float getValue(const char *, float);
     };
     char *records;
-    List *list = (List *)getValueFile(lbl_8033C3B4);
+    List *list = (List *)getValueFile(strSoundsVal);
     if (list != 0) {
         records = voiceEntryTable;
         Entry *entry;
