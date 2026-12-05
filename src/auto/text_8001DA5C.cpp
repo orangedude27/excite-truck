@@ -32,7 +32,7 @@ extern s32 lbl_8055E3C4;
 extern "C" void** lbl_8055D5FC;
 extern "C" void** lbl_8055D600;
 extern "C" void** lbl_8055D604;
-extern "C" void** lbl_8055D5F4;
+extern "C" void** betalytLayout;
 extern "C" void** lbl_8055D5F8;
 
 class CleanupEntry {
@@ -149,7 +149,7 @@ extern "C" void fn_8001DB54(void) {
     register void* object;
     const char* base = lbl_802FDB68;
 
-    lbl_8055D5F4 = (void**)fn_80145E70((void*)(base + 0));
+    betalytLayout = (void**)fn_80145E70((void*)(base + 0));
     lbl_8055D5F8 = (void**)fn_80145E70((void*)(base + 0xC));
     lbl_8055D5FC = (void**)fn_80145E70((void*)(base + 0x1C));
     lbl_8055D600 = (void**)fn_80145E70((void*)(base + 0x28));
@@ -209,7 +209,7 @@ extern "C" s32 fn_8001DD2C(s32 object, s32 deleteFlag) {
 #pragma scheduling on
 /* Global layout pane containers built by fn_8001DB54, named after the
  * layout resources they hold ("betalyt.val", "betares.val", etc.). */
-#define sBetalytLayout     lbl_8055D5F4
+#define sBetalytLayout     betalytLayout
 #define sBetalyt2Layout    lbl_8055D5F8
 #define sBetaresLayout     lbl_8055D5FC
 #define sBetares2Layout    lbl_8055D600
@@ -347,7 +347,7 @@ extern "C" u32 lbl_80558D00;
     if (GetRacerCount() == 2)
         layout = (PaneContainer*)lbl_8055D5F8;   // "betalyt_2.val"
     else
-        layout = (PaneContainer*)lbl_8055D5F4;   // "betalyt.val"
+        layout = (PaneContainer*)betalytLayout;   // "betalyt.val"
 
     if (layout != 0) {
         difficulty = fn_80204CF0();
@@ -456,7 +456,7 @@ extern "C" s32 fn_8001E26C(s32 object, s32 deleteFlag) {
     if (GetRacerCount() == 2) {
         layout = (PaneContainer*)lbl_8055D5F8;   /* "betalyt_2.val" */
     } else {
-        layout = (PaneContainer*)lbl_8055D5F4;   /* "betalyt.val" */
+        layout = (PaneContainer*)betalytLayout;   /* "betalyt.val" */
     }
     if (layout == NULL) {
         return;
@@ -603,7 +603,7 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
     if (GetRacerCount() == 2) {
         layout = (PaneContainer *)lbl_8055D5F8;
     } else {
-        layout = (PaneContainer *)lbl_8055D5F4;
+        layout = (PaneContainer *)betalytLayout;
     }
     if (layout != 0) {
         fn_8014784C(layout, stringTable + 0x248, stringTable + 0x258, 0);
