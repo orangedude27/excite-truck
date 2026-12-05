@@ -3413,6 +3413,16 @@ extern "C" void fn_802854E0(void *arg0) {
 #pragma cplusplus reset
 #pragma pop
 
+#pragma cplusplus off
+extern char lbl_8055C86C;
+static inline void fn_802857A8_post(void *entry, const char *name) {
+    char text[0x64];
+    boundedSprintf(text, 0x64, &lbl_8055C86C, name,
+                fn_80283814_find((void **)lbl_804B30D8[0], entry, lbl_804B30D8[1]) + 1);
+    fn_80236954(text);
+    fn_8027F204(text);
+}
+
 #pragma push
 #pragma cplusplus off
 #pragma dont_inline fn_8027ED70
@@ -3422,27 +3432,28 @@ void fn_802857A8(void *arg0) {
     extern char lbl_80347E50[];
     char *base = lbl_80347E50;
     unsigned char *p = (unsigned char *)arg0;
-    void *obj;
+    void **vt;
+    register void *obj;
     int a, b;
     int mode, i, count;
     float alpha;
     char *d;
     const char *s;
-    int n;
+    long n;
     char ch;
     char tmp0[0x64], tmp1[0x64], tmp2[0x64], tmp3[0x64], other[0x14], *stack;
     p[0x18] = 1;
     *(int *)(p + 0x1c) = fn_80221EA8();
     obj = *(void **)(p + 0x60);
-    if (obj != 0) {
-        a = *(int *)(p + 4);
+    if (obj) {
         b = *(int *)(p + 8);
+        a = *(int *)(p + 4);
         *(int *)(p + 0x20) = 0;
         p[0x50] = 1;
         *(int *)(p + 0x48) = a;
         *(int *)(p + 0x4c) = b;
-        *(int *)(p + 0x68) = a;
         alpha = lbl_80564200;
+        *(int *)(p + 0x68) = a;
         *(float *)(p + 0x64) = alpha;
 #pragma cplusplus on
         {
@@ -3467,41 +3478,27 @@ void fn_802857A8(void *arg0) {
             c = (Child *)*(void **)(p + 0x60);
             p[0x99] = (unsigned char)c->v16();
             c = (Child *)*(void **)(p + 0x60);
-            if (c != 0) {
+            if (c) {
                 fn_801308F4((char *)(p + 0x6c), 0x1e, (const char *)c->v8());
-                d = (char *)(p + 0x6c);
                 n = 0x1e;
                 s = lbl_8055C818;
+                d = (char *)(p + 0x6c);
                 while (*d != 0) { --n; ++d; }
                 if (n > 0) {
-                    goto copy1;
-                dec1:
-                    --n;
-                    if (n <= 0) { d[-1] = 0; goto done1; }
-                    goto copy1;
-                copy1:
-                    ch = *s++;
-                    *d++ = ch;
-                    if (ch != 0) goto dec1;
-                done1:;
+                    while ((*d++ = *s++) != 0) {
+                        if (--n <= 0) { d[-1] = 0; break; }
+                    }
                 }
                 c = (Child *)*(void **)(p + 0x60);
                 fn_801308F4(other, 0x14, (const char *)c->v13());
                 d = (char *)(p + 0x6c);
                 n = 0x1e;
-                s = other + 1;
                 while (*d != 0) { --n; ++d; }
-                if (n > 0) {
-                    goto copy2;
-                dec2:
-                    --n;
-                    if (n <= 0) { d[-1] = 0; goto done2; }
-                    goto copy2;
-                copy2:
-                    ch = *s++;
-                    *d++ = ch;
-                    if (ch != 0) goto dec2;
-                done2:;
+                if (0 < n) {
+                    s = other + 1;
+                    while ((*d++ = *s++) != 0) {
+                        if (--n <= 0) { d[-1] = 0; break; }
+                    }
                 }
                 if (p[0x98] == 0) {
                     c = (Child *)*(void **)(p + 0x60);
@@ -3515,7 +3512,7 @@ void fn_802857A8(void *arg0) {
                                 if (*items != arg0) goto inc_0;
                                 goto found_0;
                             inc_0:;
-                                ++items;
+                                items += 1;
                             }
                             i = -1;
                         found_0:;
@@ -3537,7 +3534,7 @@ void fn_802857A8(void *arg0) {
                                 if (*items != arg0) goto inc_1;
                                 goto found_1;
                             inc_1:;
-                                ++items;
+                                items++;
                             }
                             i = -1;
                         found_1:;
@@ -3554,11 +3551,11 @@ void fn_802857A8(void *arg0) {
                 mode = c->v9();
                 if (mode >= 0 && mode < 5) {
                     stack = (char *)__AXGetStackHead();
-                    if (stricmp(stack, (char *)(p + 0x8a)) != 0) {
-                        if (mode == 0) {
+                    if (((int (*)(const char *, const char *))stricmp)(stack, (char *)(p + 0x8a)) != 0) {
+                        if (!mode) {
                             ((Drawer *)fn_8027ED70())->v12(base + 0x1a0);
                             {
-                                void **items = (void **)lbl_804B30D8[0];
+                                register void **items = (void **)lbl_804B30D8[0];
                                 count = lbl_804B30D8[1];
                                 i = 0;
                                 for (; i < count; ++i) {
@@ -3576,7 +3573,7 @@ void fn_802857A8(void *arg0) {
                         } else {
                             ((Drawer *)fn_8027ED70())->v12(base + 0x180);
                             {
-                                void **items = (void **)lbl_804B30D8[0];
+                                register void **items = (void **)lbl_804B30D8[0];
                                 count = lbl_804B30D8[1];
                                 i = 0;
                                 for (; i < count; ++i) {
@@ -3594,17 +3591,17 @@ void fn_802857A8(void *arg0) {
                         }
                     }
                     {
-                        char *dst = (char *)(p + 0x8a);
+                        register char *dst = (char *)(p + 0x8a);
                         n = 10;
                         goto copy3;
                     dec3:
                         --n;
-                        if (n <= 0) { dst[-1] = 0; goto done3; }
+                        if ((int)n <= 0) { dst[-1] = 0; goto done3; }
                         goto copy3;
                     copy3:
                         ch = *stack++;
                         *dst++ = ch;
-                        if (ch != 0) goto dec3;
+                        if (ch) goto dec3;
                     done3:;
                     }
                 }
