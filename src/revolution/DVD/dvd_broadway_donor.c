@@ -878,7 +878,7 @@ BOOL DVDLowRequestRetryNumber(DVDLowCallback callback) {
     return true;
 }
 
-BOOL DVDLowSetMaximumRotation(u32 subcmd, DVDLowCallback callback) {
+/* Asynchronously sets the drive's maximum disc rotation speed via a 0xDD DI ioctl, passing the sub-command's mode bits. */ BOOL DVDLowSetMaximumRotation(u32 maxRotationMode, DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     s32 rv;
 
@@ -887,7 +887,7 @@ BOOL DVDLowSetMaximumRotation(u32 subcmd, DVDLowCallback callback) {
 
     nextCommandBuf(&freeCommandBuf);
     diCommand[freeCommandBuf].theCommand = 0xDD;
-    diCommand[freeCommandBuf].arg[0] = (subcmd >> 16) & 3;
+    diCommand[freeCommandBuf].arg[0] = (maxRotationMode >> 16) & 3;
 
     rv = IOS_IoctlAsync(DiFD, 0xDD, &diCommand[freeCommandBuf], sizeof(diCommand_t), 0, 0, doTransactionCallback, dvdContext);
 
