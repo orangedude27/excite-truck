@@ -279,7 +279,7 @@ tHID_STATUS HID_HostDeregister(void)
 	return HID_SUCCESS;
 }
 
-tHID_STATUS HID_HostAddDev(BD_ADDR addr, UINT16 attr_mask, UINT8 *handle)
+/* Register a Bluetooth device slot: reuse the slot matching addr, else take a free one, and set its attr_mask. */ tHID_STATUS HID_HostAddDev(BD_ADDR addr, UINT16 attr_mask, UINT8 *handle)
 {
 	int i;
 
