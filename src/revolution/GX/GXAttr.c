@@ -159,6 +159,13 @@ void __GXSetVCD(void) {
     __GXXfVtxSpecs();
 }
 
+/* __GXCalculateVLim: recompute gxdt->vlim, the per-vertex size GXGeometry uses
+ * (times gxdt->numChans), from the current vertex descriptor registers: the nine
+ * matrix-index fields are summed in, and each attribute's descriptor field picks
+ * its size from tbl1/tbl2/tbl3 - position and normal from tbl3 (the normal counts
+ * three words when it is compressed as NBT, per the GXCompCnt bit of the vatA[0]
+ * format), diffuse/specular colour from tbl1 and the eight texture-coordinate
+ * sets from tbl2.  Does nothing while no colour channels are enabled. */
 void __GXCalculateVLim(void) {
     static u8 tbl1[] = {0, 4, 1, 2};
     static u8 tbl2[] = {0, 8, 1, 2};
