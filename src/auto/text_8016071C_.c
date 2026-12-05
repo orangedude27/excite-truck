@@ -6,7 +6,7 @@ extern int gradeBounds[5];
 extern int fn_8027DED0(void);
 extern int fn_8001D9B4(int *, int);
 extern int fn_8001DA48(void *, int);
-extern int lbl_802F9490[5];
+extern int defaultGradeBounds[5];
 extern const char lbl_8032F4C8[];
 extern int operatorNew(int, const char *);
 extern int fn_8001D884(void *);
@@ -46,13 +46,13 @@ extern "C" void buildGradeHandler(void *sourceObj) {
 }
 #pragma cplusplus off
 /* Restore the fallback five-entry rank-bound table gradeBounds to its default
- * thresholds from the constant table lbl_802F9490 (used when no handler is bound). */
+ * thresholds from the constant table defaultGradeBounds (used when no handler is bound). */
 void resetGradeDefaults(void) {
-    int default0 = lbl_802F9490[0];
-    int default1 = lbl_802F9490[1];
-    int default2 = lbl_802F9490[2];
-    int default3 = lbl_802F9490[3];
-    int default4 = lbl_802F9490[4];
+    int default0 = defaultGradeBounds[0];
+    int default1 = defaultGradeBounds[1];
+    int default2 = defaultGradeBounds[2];
+    int default3 = defaultGradeBounds[3];
+    int default4 = defaultGradeBounds[4];
     gradeBounds[0] = default0;
     gradeBounds[1] = default1;
     gradeBounds[2] = default2;
