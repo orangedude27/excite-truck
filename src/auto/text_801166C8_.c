@@ -1448,7 +1448,7 @@ signed long fn_801186B8(void* arg0) {
 
 /* Accumulate an elapsed-time interval for an object: when a start tick at +0x264
  * is set, add (endTick - startTick) to the running total at +0x29c and clear the start. */
-void fn_80118C1C(void *object, s32 endTick) {
+void binkAddPlayTime(void *object, s32 endTick) {
     s32 startTick = *(s32 *)((u8 *)object + 0x264);
     if (startTick != 0) {
         s32 accumulated = *(s32 *)((u8 *)object + 0x29c);
@@ -1534,7 +1534,7 @@ extern s32 BinkMgr_SetStreamsPlaying(void*, s32);
         *inCallback = 1;
         if (*(s32*)((u8*)bink + 0x2E8) != 0)
             BinkMgr_RefillStreams(bink);              /* refill every stream's output buffer */
-        fn_80118C1C(bink, fn_80116D30());   /* fold this frame's time into the total */
+        binkAddPlayTime(bink, fn_80116D30());   /* fold this frame's time into the total */
         bufferedFrames = *(u32*)((u8*)bink + 0x0C);
         fn_80117380(bink, (bufferedFrames < *(u32*)((u8*)bink + 0x08)) ? (s32)(bufferedFrames + 1) : 1);
         *inCallback = 0;
@@ -1713,7 +1713,7 @@ s32 binkChangePause(void *bink, s32 paused) {
     }
 
     now = fn_80116D30();
-    fn_80118C1C(bink, now);
+    binkAddPlayTime(bink, now);
     fn_80118F1C(bink, now);
 
     if (paused == 0) {
