@@ -314,53 +314,43 @@ void fn_801355C0(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
     float epsilon;
     float one;
     State *st = (State *)arg3;
-    void *tmpNode;
-    float tmpFrac;
+    int i;
     st->unk8 = *(s32 *)((char *)arg0 + 0xC);
     if (((s32 (*)(void *, void *, void *, void *))fn_801355B8)(arg0, (void *)arg1, arg3, &st->frac) != 0) return;
     if (st->node == 0) {
-        tmpNode = findPathStretch((float *)arg1, (void *)arg2, *(void **)((char *)arg0 + 0x2C));
-        tmpFrac = lbl_80561320;
-        st->node = tmpNode;
-        st->frac = tmpFrac;
+        st->node = findPathStretch((float *)arg1, (void *)arg2, *(void **)((char *)arg0 + 0x2C));
+        st->frac = lbl_80561320;
     }
     if (st->node == 0) return;
     one = lbl_80561324;
-    arg2 = 0;
     epsilon = lbl_80561330;
     zero = lbl_80561320;
-loop_start:
-    node = st->node;
-    fraction = st->frac;
-    next = *(void **)((char *)node + 0x14);
-    scratch[2] = *(float *)((char *)node + 8) + fraction * (*(float *)((char *)next + 8) - *(float *)((char *)node + 8));
-    scratch[3] = *(float *)((char *)node + 0xC) + fraction * (*(float *)((char *)next + 0xC) - *(float *)((char *)node + 0xC));
-    scratch[4] = *(float *)node + fraction * (*(float *)next - *(float *)node);
-    scratch[5] = *(float *)((char *)node + 4) + fraction * (*(float *)((char *)next + 4) - *(float *)((char *)node + 4));
-    length = (float)fn_8002F234(scratch[2] * scratch[2] + scratch[3] * scratch[3]);
-    length = one / length;
-    scratch[0] = ((float *)arg1)[0] - scratch[4];
-    scratch[1] = ((float *)arg1)[1] - scratch[5];
-    scratch[2] *= length;
-    scratch[3] *= length;
-    dot = scratch[2] * scratch[0] + scratch[3] * scratch[1];
-    if ((float)__fabs((double)dot) < epsilon) goto done;
-    if (dot < zero) {
-        st->frac = zero;
-        goto done;
+    for (i = 0; i < 10; i++) {
+        node = st->node;
+        fraction = st->frac;
+        next = *(void **)((char *)node + 0x14);
+        scratch[2] = *(float *)((char *)node + 8) + fraction * (*(float *)((char *)next + 8) - *(float *)((char *)node + 8));
+        scratch[3] = *(float *)((char *)node + 0xC) + fraction * (*(float *)((char *)next + 0xC) - *(float *)((char *)node + 0xC));
+        scratch[4] = *(float *)node + fraction * (*(float *)next - *(float *)node);
+        scratch[5] = *(float *)((char *)node + 4) + fraction * (*(float *)((char *)next + 4) - *(float *)((char *)node + 4));
+        length = (float)fn_8002F234(scratch[2] * scratch[2] + scratch[3] * scratch[3]);
+        length = one / length;
+        scratch[2] *= length;
+        scratch[3] *= length;
+        scratch[0] = ((float *)arg1)[0] - scratch[4];
+        scratch[1] = ((float *)arg1)[1] - scratch[5];
+        dot = scratch[2] * scratch[0] + scratch[3] * scratch[1];
+        if ((float)__fabs((double)dot) < epsilon) break;
+        if (dot < zero) {
+            st->frac = zero;
+            break;
+        }
+        while (dot > *(float *)((char *)st->node + 0x18)) {
+            dot -= *(float *)((char *)st->node + 0x18);
+            st->node = *(void **)((char *)st->node + 0x14);
+        }
+        st->frac = dot / *(float *)((char *)st->node + 0x18);
     }
-    length = *(float *)((char *)node + 0x18);
-    while (dot > length) {
-        dot -= length;
-        node = *(void **)((char *)node + 0x14);
-        st->node = node;
-        length = *(float *)((char *)node + 0x18);
-    }
-    st->frac = dot / length;
-    ++arg2;
-    if (arg2 < 10) goto loop_start;
-done:
-    return;
 }
 
 #pragma ctrloop on
@@ -693,34 +683,56 @@ void fn_80135F4C(void *follower) {
 }
 
 #pragma scheduling on
-void fn_80135F64(int arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
- s32 offset, i;
- fn_801353C8((void *)arg0,arg1,arg2,arg4);
- fn_80136714((void *)arg0);
- if(arg3 != 0 && *(s32 *)((char *)arg0+0x50)!=0) {
-  float a=sCurrentGameTime;
-  float f=lbl_8056133C+a;
-  for(i=0,offset=0;i<*(s32 *)((char *)arg0+0x54);i++,offset+=4)
-   *(float *)(*(char **)((char *)arg0+0x50)+offset)=f;
-  fn_8013605C((void *)arg0);
- } else fn_8013605C((void *)arg0);
- {
-  Unk_80135278 *obj=(Unk_80135278 *)arg0;
-  volatile float *v=(volatile float *)obj;
-  Unk_80135278 *p=(Unk_80135278 *)obj->unk_4;
-  float a,z,c,e,d,f,g,h,b;
-  a=-v[4]; z=lbl_80561320;
-  obj->unk_44=z;
-  b=v[6];
-  obj->unk_4c=z;
-  c=v[7]; d=*(volatile float *)((char *)p+0x18); e=*(volatile float *)((char *)p+0x1c);
-  a*=c;
-  f=v[2]; g=v[5];
-  d*=f;
-  obj->unk_5c = 0, h = g*b, obj->unk_60 = 0, e += d, a = h+a;
-  obj->unk_48=e;
-  obj->unk_40=a;
- }
+void fn_80135F64(int arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+  s32 offset;
+  s32 i;
+  fn_801353C8((void *) arg0, arg1, arg2, arg4);
+  fn_80136714((void *) arg0);
+  if ((arg3 != 0) && ((*((s32 *) (((char *) arg0) + 0x50))) != 0))
+  {
+    float a = sCurrentGameTime;
+    float f = lbl_8056133C + a;
+    for (i = 0, offset = 0; i < (*((s32 *) (((char *) arg0) + 0x54))); i++, offset += 4)
+    {
+      *((float *) ((*((char **) (((char *) arg0) + 0x50))) + offset)) = f;
+    }
+
+    fn_8013605C((void *) arg0);
+  }
+  else
+  {
+    fn_8013605C((void *) arg0);
+  }
+  {
+    Unk_80135278 *obj = (Unk_80135278 *) arg0;
+    volatile float *v = (volatile float *) obj;
+    Unk_80135278 *p = (Unk_80135278 *) obj->unk_4;
+    float a;
+    float z;
+    float c;
+    float e;
+    float d;
+    float f;
+    float g;
+    float h;
+    float b;
+    a = -v[4]; z = lbl_80561320;
+    obj->unk_44 = z;
+    b = v[6];
+    obj->unk_4c = z;
+    c = v[7]; d = *((volatile float *) (((char *) p) + 0x18)); e = *((volatile float *) (((char *) p) + 0x1c));
+    a *= c;
+    f = v[2]; g = v[5];
+    d *= (double) f;
+    obj->unk_5c = 0;
+    h = g * b;
+    obj->unk_60 = 0;
+    e += d;
+    a = h + a;
+    obj->unk_48 = e;
+    obj->unk_40 = a;
+  }
 }
 void fn_8013605C(void *follower) {
     /* Clear the path-update flag byte at +0x64 of a path follower (Unk_80135278). */
@@ -921,7 +933,7 @@ extern const char lbl_8032BE30[];
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void fn_80136468(PathSample *out, Unk_80135278 *self, float distance) {
+extern "C" void samplePathAtDistance(PathSample *out, Unk_80135278 *self, float distance) {
     /* Sample a path at a (possibly negative) distance: wrap it into one path
      * period, walk the node list to find the stretch that contains it, and output
      * that node, the 0..1 fraction along it and the follower's tag. */

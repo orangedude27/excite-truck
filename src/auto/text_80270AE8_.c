@@ -87,7 +87,7 @@ extern float lbl_80563F48;
 extern float lbl_80563F88;
 extern void *memset(void *, int, unsigned int);
 void *getSceneState(void);
-extern void fn_80136468(void **, void *, float);
+extern void samplePathAtDistance(void **, void *, float);
 void fn_8027156C();
 #pragma push
 #pragma small_data off
@@ -1106,13 +1106,13 @@ void fn_80272354(void *obj) {
 }
 
 #pragma processor 750
-/* Sample a 2D path position: fn_80136468 locates the path node and 0..1 fraction at the follower's distance, then lerp the node's (x,y) toward the next node's by that fraction into outPos. */ /* Sample a 2D path position: fn_80136468 finds the path node and 0..1 fraction at the follower's distance, then lerp the node's (x,y) toward the next node's by that fraction into outPos. */ /* Sample a 2D path position: fn_80136468 finds the path node and 0..1 fraction at the follower's distance, then lerp the node's (x,y) toward the next node's by that fraction into outPos. */ void samplePathPosition(void *follower, void *outPos) {
+/* Sample a 2D path position: samplePathAtDistance locates the path node and 0..1 fraction at the follower's distance, then lerp the node's (x,y) toward the next node's by that fraction into outPos. */ /* Sample a 2D path position: samplePathAtDistance finds the path node and 0..1 fraction at the follower's distance, then lerp the node's (x,y) toward the next node's by that fraction into outPos. */ /* Sample a 2D path position: samplePathAtDistance finds the path node and 0..1 fraction at the follower's distance, then lerp the node's (x,y) toward the next node's by that fraction into outPos. */ void samplePathPosition(void *follower, void *outPos) {
     void *sample;
     void *node;
     float fraction;
     float startX;
     float startY;
-    ((void (*)(void **, void *))fn_80136468)(&sample, follower);
+    ((void (*)(void **, void *))samplePathAtDistance)(&sample, follower);
     node = sample;
     fraction = *(float *)((char *)&sample + 4);
     startX = *(float *)node;
@@ -1121,7 +1121,7 @@ void fn_80272354(void *obj) {
     *(float *)((char *)outPos + 4) = startY + (*(float *)((char *)*(void **)((char *)node + 0x14) + 4) - startY) * fraction;
 }
 extern float lbl_8055F560, lbl_80563F40, lbl_80563F48;
-extern void fn_80136468(void **, void *, float);
+extern void samplePathAtDistance(void **, void *, float);
 #pragma ppc_psq_save off
 #pragma ppc_psq_save off
 float fn_80272428(void *arg0, void *arg1, float a, float b, float radius)
@@ -1183,7 +1183,7 @@ float fn_80272428(void *arg0, void *arg1, float a, float b, float radius)
       return argA;
     }
   }
-  fn_80136468((void **) (&resultA), arg0, argA);
+  samplePathAtDistance((void **) (&resultA), arg0, argA);
   new_var[1] = resultA.node;
   fraction = resultA.fraction;
   new_var[0] = (0, *((void **) (((u8 *) new_var[1]) + 0x14)));
@@ -1208,7 +1208,7 @@ float fn_80272428(void *arg0, void *arg1, float a, float b, float radius)
   {
     return argA;
   }
-  fn_80136468((void **) (&resultB), arg0, argB);
+  samplePathAtDistance((void **) (&resultB), arg0, argB);
   new_var[1] = resultB.node;
   fraction = resultB.fraction;
   new_var[0] = *((void **) (((u8 *) new_var[1]) + 0x14));

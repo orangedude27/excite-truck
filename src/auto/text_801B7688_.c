@@ -55,63 +55,66 @@ double sin(double);
  #pragma scheduling invalid_target
  #pragma push
   #pragma processor 750
-void fn_801B7760(int arg0, int arg1, float farg0, float farg1) {
-    struct Vector {
-        float x, y, z, w;
-        int pad;
-        struct Vector * volatile next;
-    };
-    struct Args {
-        struct Vector *value;
-        float t;
-    };
-    const struct Args *a = (const struct Args *)arg1;
-    struct Vector *p = a->value;
-    float t = a->t;
-    float angle = farg1;
-    float offset = farg0;
-    volatile double temp;
-    float value[4];
-
-    value[2] = p->x + t * (p->next->x - p->x);
-    value[3] = p->y + t * (p->next->y - p->y);
-    value[0] = p->z + t * (p->next->z - p->z);
-    value[1] = p->w + t * (p->next->w - p->w);
+void fn_801B7760(int arg0, int arg1, float farg0, float farg1)
+{
+  struct Vector
+  {
+    float x;
+    float y;
+    float z;
+    float w;
+    int pad;
+    struct Vector * volatile next;
+  };
+  struct Args
+  {
+    struct Vector *value;
+    float t;
+  };
+  struct Vector *p = ((struct Args *) arg1)->value;
+  float t = ((struct Args *) arg1)->t;
+  float angle = farg1;
+  float offset = farg0;
+  volatile double temp;
+  float value[4];
+  value[2] = p->x + (t * (p->next->x - p->x));
+  value[3] = p->y + (t * (p->next->y - p->y));
+  value[0] = p->z + (t * (p->next->z - p->z));
+  value[1] = p->w + (t * (p->next->w - p->w));
+  {
+    float length = fn_8002F234((value[0] * value[0]) + (value[1] * value[1]));
+    float scale = lbl_80562704 / length;
+    float z;
+    value[0] *= scale;
+    value[1] *= scale;
+    temp = *((double *) (&value[0]));
+    z = value[0];
     {
-        float length = fn_8002F234(value[0] * value[0] + value[1] * value[1]);
-        float scale = lbl_80562704 / length;
-        float z;
-
-        value[0] *= scale;
-        value[1] *= scale;
-        temp = *(double *)&value[0];
-        z = value[0];
-        {
-            float normW = ((float *)&temp)[1];
-            float normZ = ((float *)&temp)[0];
-            float negZ = (float)-((double)normZ);
-
-            value[2] += normW * offset;
-            value[3] += negZ * offset;
-            ((float *)&temp)[0] = normW;
-            ((float *)&temp)[1] = negZ;
-        }
-        offset = (float)cos(angle);
-        {
-            float sine = (float)sin(angle);
-            float w = value[1];
-            float zz = value[0];
-            value[1] = z * sine + w * offset;
-            value[0] = zz * offset - w * sine;
-        }
+      float normZ = ((float *) (&temp))[0];
+      float normW = ((float *) (&temp))[1];
+      value[2] += normW * offset;
+      value[3] += ((float) (-((double) normZ))) * offset;
+      ((float *) (&temp))[0] = normW;
+      ((float *) (&temp))[1] = -((double) normZ);
     }
-    fn_801B7C8C(arg0, &value[2], value);
-    *(int *)((char *)arg0 + 0x3C) = 0;
+    offset = (float) cos(angle);
+    {
+      float w;
+      float zz;
+      float sine = (float) sin(angle);
+      w = value[1];
+      zz = value[0];
+      value[0] = (zz * offset) - (w * sine);
+      value[1] = (z * sine) + (w * offset);
+    }
+  }
+  fn_801B7C8C(arg0, &value[2], value);
+  *((int *) (((char *) arg0) + 0x3C)) = 0;
 }
 #pragma pop
 #pragma scheduling on
 extern void fn_80135B24(void *, float);
-extern void fn_80136468(void *, float);
+extern void samplePathAtDistance(void *, float);
 #pragma push
 #pragma processor 750
 void fn_801B78EC(int arg0, int arg1, int arg2, float farg0, float farg1, float farg2) {
@@ -132,7 +135,7 @@ void fn_801B78EC(int arg0, int arg1, int arg2, float farg0, float farg1, float f
         slots[2].second = slots[1].second;
         slots[2].third = slots[1].third;
     } else {
-        ((void (*)(void *, void *, float))fn_80136468)(&slots[0], (void *)arg1, farg1);
+        ((void (*)(void *, void *, float))samplePathAtDistance)(&slots[0], (void *)arg1, farg1);
         slots[2].first = slots[0].first;
         slots[2].second = slots[0].second;
         slots[2].third = slots[0].third;
@@ -230,33 +233,32 @@ extern "C" void *__AXFXGetLfoSinTable_801769CC(void);
 
 void PSVECCrossProduct(float *, float *, float *);
 void PSVECNormalize(float *, float *);
-#pragma processor gekko
+#pragma push
+#pragma scheduling 603
 void fn_801B7BA8(float *arg0, float *arg1, float *arg2) {
-    float a[3];
-    float b[3];
-    float c[3];
+    struct { float x, y, z; } a, b, c;
     float v, w, u, z, y, x;
 
-    x = arg1[0];
     y = arg1[1];
-    z = arg1[2];
     u = arg2[0];
-    v = arg2[1];
     w = lbl_80562708;
-    a[0] = x;
-    a[1] = y;
-    a[2] = z;
-    b[0] = u;
-    b[1] = w;
-    b[2] = v;
-    do { PSVECCrossProduct(a, b, c); } while (0);
-    PSVECCrossProduct(c, a, b);
-    PSVECNormalize(c, c);
-    PSVECNormalize(a, a);
-    PSVECNormalize(b, b);
-    arg0[0] = c[0]; arg0[1] = c[1]; arg0[2] = c[2];
-    arg0[3] = a[0]; arg0[4] = a[1]; arg0[5] = a[2];
-    arg0[6] = b[0]; arg0[7] = b[1]; arg0[8] = b[2];
+    x = arg1[0];
+    z = arg1[2];
+    v = arg2[1];
+    a.x = x;
+    a.y = y;
+    a.z = z;
+    b.x = u;
+    b.y = w;
+    b.z = v;
+    PSVECCrossProduct(&a.x, &b.x, &c.x);
+    PSVECCrossProduct(&c.x, &a.x, &b.x);
+    PSVECNormalize(&c.x, &c.x);
+    PSVECNormalize(&a.x, &a.x);
+    PSVECNormalize(&b.x, &b.x);
+    arg0[0] = c.x; arg0[1] = c.y; arg0[2] = c.z;
+    arg0[3] = a.x; arg0[4] = a.y; arg0[5] = a.z;
+    arg0[6] = b.x; arg0[7] = b.y; arg0[8] = b.z;
 }
 void fn_801E9DC4(void *, float *, float *);
 int fn_801E9E30(void *, float *);
