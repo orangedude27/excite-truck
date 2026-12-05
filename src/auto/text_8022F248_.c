@@ -289,17 +289,17 @@ void fn_8022FF90(void *);
  * name, then either fill in a fresh 720x480 quad with the default layout or copy the
  * shared default record when the name matches it; finally register it in the gBack
  * tracker list. */
-void *createOverlayQuad(char *textureName, unsigned char paramA, unsigned char paramB, int intParam, float floatParam) {
+void *createOverlayQuad(char *textureName, unsigned char scrollOn, unsigned char driftOn, int texScale, float z) {
     void *quad;
     int width, height;
-    float fineScale, tinyScale, largeScale, mediumScale, margin;
+    float scrollLimit, scrollStep, driftLimit, driftStep, driftRange;
 
     if (textureName == 0) return 0;
     ((void *(*)(void))fn_8022F2FC)();
     quad = operatorNew(0xb4, &lbl_8055B98C);
     if (fn_8012C33C(textureName) != 0) {
         *(int *)((char *)quad + 0x30) = RegisterTextureByName(textureName, 0);
-        *(int *)((char *)quad + 0x80) = intParam;
+        *(int *)((char *)quad + 0x80) = texScale;
     } else {
         *(int *)((char *)quad + 0x30) = -1;
         ((void (*)(const char *, ...))Abend_Log)(lbl_803403DC, textureName);
@@ -308,21 +308,21 @@ void *createOverlayQuad(char *textureName, unsigned char paramA, unsigned char p
     strcpy((char *)quad + 0x3c, textureName);
     if (strcmp(textureName, lbl_80497E3C + 0x3c) != 0) {
         fn_8022FF90(quad);
-        *((unsigned char *)quad + 0x9d) = paramB;
+        *((unsigned char *)quad + 0x9d) = driftOn;
         width = 0x2d0;
-        margin = 30.0f;
+        driftRange = 30.0f;
         height = 0x1e0;
-        *((unsigned char *)quad + 0x9c) = paramA;
-        mediumScale = lbl_805635EC;
-        *(float *)((char *)quad + 0xa0) = margin;
-        largeScale = lbl_805635F0;
-        *(float *)((char *)quad + 0x7c) = floatParam;
-        tinyScale = lbl_805635F4;
-        *(float *)((char *)quad + 0xac) = mediumScale;
-        fineScale = lbl_805635F8;
-        *(float *)((char *)quad + 0xb0) = largeScale;
-        *(float *)((char *)quad + 0xa4) = tinyScale;
-        *(float *)((char *)quad + 0xa8) = fineScale;
+        *((unsigned char *)quad + 0x9c) = scrollOn;
+        driftStep = lbl_805635EC;
+        *(float *)((char *)quad + 0xa0) = driftRange;
+        driftLimit = lbl_805635F0;
+        *(float *)((char *)quad + 0x7c) = z;
+        scrollStep = lbl_805635F4;
+        *(float *)((char *)quad + 0xac) = driftStep;
+        scrollLimit = lbl_805635F8;
+        *(float *)((char *)quad + 0xb0) = driftLimit;
+        *(float *)((char *)quad + 0xa4) = scrollStep;
+        *(float *)((char *)quad + 0xa8) = scrollLimit;
         *(int *)((char *)quad + 0x84) = width;
         *(int *)((char *)quad + 0x88) = height;
     } else {
