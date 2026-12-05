@@ -287,6 +287,8 @@ void WavePlayer::Pause(bool flag) {
     mVoice->Pause(mPauseFlag);
 }
 
+/* Starts playback: builds a WaveData from the front wave packet (sample format,
+   channel data addresses, sample rate, loop end in samples) and starts/pauses the voice. */
 void WavePlayer::StartVoice() {
     // clang-format off
     NW4HBMAssert_Line(! mWavePacketList.IsEmpty(), 503);
