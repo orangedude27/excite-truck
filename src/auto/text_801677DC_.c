@@ -23,7 +23,7 @@ void fn_80167834(void) {}
 
 /* No-op teardown hook of the betarace manager.  destroyBetaMaster calls it, together
  * with fn_8016A68C, once the manager object is released; its counterpart on the
- * create side is fn_80167834 (called by fn_8014DE50).  This build has nothing
+ * create side is fn_80167834 (called by createBetamaster).  This build has nothing
  * to undo here. */
 void fn_80167838(void) {}
 

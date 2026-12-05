@@ -1950,7 +1950,7 @@ extern int fn_801CB648();
 #pragma cplusplus reset
 
 /* Empty: the do-nothing destructor that CodeWarrior emits just ahead of
- * fn_8014DE50, the constructor that installs this file's interface table
+ * createBetamaster, the constructor that installs this file's interface table
  * lbl_8032D970 (and its three sub-tables at +0x100, +0x11C and +0x130) into a
  * new object. Nothing calls it by name; it runs only as the destroy entry of a
  * table, and freeing the object needs no work of its own. */
@@ -1981,7 +1981,7 @@ extern s32 fn_802C9A58(void);
 extern s32 loadFontTexture(void *);
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void *fn_8014DE50(void) {
+extern "C" void *createBetamaster(void) {
     class LfoObj {
     public:
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
@@ -2074,7 +2074,7 @@ extern "C" void fn_80128670(s32);
 extern "C" void fn_80128668(void *);
 extern "C" void *fn_8014E154(void *object, s32 shouldFree) {
     /* One of the 8 per-car race entries the betarace manager builds at
-     * +0x9E4 (fn_8014DE50).  initPlaceBonusEntry loads its place-bonus item list
+     * +0x9E4 (createBetamaster).  initPlaceBonusEntry loads its place-bonus item list
      * (place_bonus.val) into items/itemCount with operatorNewArray. */
     struct RaceEntry {
         char pad[0x6C];
@@ -2487,7 +2487,7 @@ extern "C" s32 lbl_80559ECC;
 extern "C" s32 lbl_8055E254;
 extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
     /* CodeWarrior's deleting destructor of the "betamaster" object: the 0xFE8-byte
-       manager fn_8014DE50 allocates, whose vtable lbl_8032D970 holds this function
+       manager createBetamaster allocates, whose vtable lbl_8032D970 holds this function
        in slot +8.  It points the object and its three sub-objects back at their
        tables, releases the five save objects and the coin file, the per-car race
        entries at +0x9E4 and the growcoin arrays at +0x454, the four pointer arrays
@@ -2681,7 +2681,7 @@ static inline void DeleteAll8014E9C4(PtrArray8014E9C4 *a) {
 #pragma use_lmw_stmw off
 extern "C" void *deleteBetaMaster(char *master, s32 shouldFree) {
     /* CodeWarrior's deleting destructor of the "betamaster" object: the 0xFE8-byte
-       manager fn_8014DE50 allocates, whose vtable lbl_8032D970 holds this function
+       manager createBetamaster allocates, whose vtable lbl_8032D970 holds this function
        in slot +8.  It points the object and its three sub-objects back at their
        tables, releases the five save objects and the coin file, the per-car race
        entries at +0x9E4 and the growcoin arrays at +0x454, the four pointer arrays
@@ -2969,7 +2969,7 @@ s32 fn_8014F088(s32, s32);
 #pragma scheduling off
 #pragma peephole off
 /* Betamaster reset (vtable slot +0x10 of the "betamaster" object whose
- * vtable is lbl_8032D970, built by fn_8014DE50): clears the per-car coin
+ * vtable is lbl_8032D970, built by createBetamaster): clears the per-car coin
  * records when the coin_file feature is present, resets the growcoin /
  * MechaSimpleArray tables, stops the "prerace.sfx" sound and clears the
  * flag saying that sound has been started. */

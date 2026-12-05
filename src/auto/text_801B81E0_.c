@@ -166,7 +166,7 @@ struct ArenaMaster {
 #pragma dont_inline fn_801B81E0
 int fn_801B81E0(void *__restrict arg0) {
     extern int fn_8014145C(void);
-    extern int fn_8014DE50(void);
+    extern int createBetamaster(void);
     extern int fn_8016BE60(void);
     extern int createCrushMaster(void);
     extern void Abend_Panic(const char *, ...);
@@ -178,7 +178,7 @@ int fn_801B81E0(void *__restrict arg0) {
     case 0x180303:
         return fn_8016BE60();
     case 0x180302:
-        return fn_8014DE50();
+        return createBetamaster();
     case 0x180304:
         return createCrushMaster();
     default:
