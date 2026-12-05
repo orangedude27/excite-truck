@@ -263,6 +263,9 @@ f32 CharWriter::GetCursorY() const {
     return mCursorPos.y;
 }
 
+/* Draws one glyph as a textured quad at (x, y, z): the glyph cell is scaled by
+ * mScale into the quad corners, the cell rectangle is converted to 16-bit
+ * texture coordinates, and the four vertices take the current mVertexColor. */
 void CharWriter::PrintGlyph(f32 x, f32 y, f32 z, const Glyph& glyph) {
     // clang-format off
     NW4HBMAssertPointerValid_Line(this, 1127);
