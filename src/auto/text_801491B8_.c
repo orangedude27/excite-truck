@@ -2485,7 +2485,7 @@ extern "C" s32 lbl_80559ED8;
 extern "C" s32 lbl_80559EDC;
 extern "C" s32 lbl_80559ECC;
 extern "C" s32 lbl_8055E254;
-extern "C" void *fn_8014E9C4(char *master, s32 shouldFree) {
+extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
     /* CodeWarrior's deleting destructor of the "betamaster" object: the 0xFE8-byte
        manager fn_8014DE50 allocates, whose vtable lbl_8032D970 holds this function
        in slot +8.  It points the object and its three sub-objects back at their
