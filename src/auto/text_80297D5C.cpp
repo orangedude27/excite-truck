@@ -62,7 +62,7 @@ extern "C" float lbl_805645E8;
 // split_file divides it into the game's real files (file_status shows its range).
 extern "C" int fn_8029C190(void*);
 
-  extern "C" int fn_80287B14(void);
+  extern "C" int getTrackCount(void);
   extern "C" void fn_80299830(void*, int);
   extern "C" void fn_802C8BD0(int);
   extern "C" int beginDrawListPass(int);
@@ -587,7 +587,7 @@ extern "C" void fn_80298AD8(void* arg0) {
     /* Clear byte 0x19 in each 0x20-byte entry of the table pointed to by *arg0. */
     int offset = 0;
     int i = 0;
-    while (i < fn_80287B14()) {
+    while (i < getTrackCount()) {
         i++;
         {
             char* base = (char*)*(void**)arg0;
@@ -603,7 +603,7 @@ extern "C" void fn_80298AD8(void* arg0) {
 extern "C" void fn_80298B48(void* container) {
     int byteOffset = 0;
     int entryIndex = 0;
-    while (entryIndex < fn_80287B14()) {
+    while (entryIndex < getTrackCount()) {
         char* entry = (char*)*(void**)container + byteOffset;
         if ((unsigned char)entry[0x19] != 0) {
             transformEffectEntryPosition(container, entry);
@@ -687,7 +687,7 @@ extern "C" void fn_80298BBC(void *arg0) {
         offset += 0x20;
         i++;
 test:;
-    } while (i < fn_80287B14());
+    } while (i < getTrackCount());
 }
 #pragma pop
 /* Switch one entry of the race effect container on or off.  entryIndex picks the
@@ -1925,7 +1925,7 @@ extern "C" int fn_8029ADCC(void *arg0) {
     register float defaultSize;
     /* Initializes exhaust/torch sizes per engine: sets each slot's value (at +0x1C0, stride 4) to 1.0, overriding with "exhaust_torch_size" from the "engine" property when present. */
     fn_8029B1B8(arg0);
-    count = fn_80287B14();
+    count = getTrackCount();
     defaultSize = lbl_80564590;
     cursor = arg0;
     i = 0;
@@ -1974,7 +1974,7 @@ extern "C" int fn_8029AF24(int managerPtr) {
         register void *entry = manager;
         register int totalCount = 0;
         register int entryIndex = 0;
-        while (entryIndex < fn_80287B14()) {
+        while (entryIndex < getTrackCount()) {
             if (*(unsigned char *)((char *)entry + 0x35) != 0) {
                 void *info = fn_80288208(entryIndex);
                 totalCount += *(int *)((char *)info + 0x24);
@@ -2204,7 +2204,7 @@ extern "C" void fn_8029B43C(void *arg0, void *entry, unsigned char arg2, float f
 #pragma pop
 /* One 0x38-byte drawing slot per track of the note renderer: the object the
  * fn_8029B6E4 / fn_8029B824 / fn_8029BA0C family walks starts with an array
- * of these, fn_80287B14() of them, one per track. */
+ * of these, getTrackCount() of them, one per track. */
 struct NoteSlot {
     Vec3f xAxis;          /* 0x00 transform, the note's with the track's applied */
     Vec3f yAxis;          /* 0x0C */
@@ -2242,7 +2242,7 @@ struct BackfireSlot {
 };
 
 /* The "BackfireMan" object (lbl_8055F7D8, 0xA4 bytes, built by fn_8029B938): the
- * "ExhaustTorchMan" it drives is at +0 and fn_80287B14() backfire slots follow
+ * "ExhaustTorchMan" it drives is at +0 and getTrackCount() backfire slots follow
  * from +4. */
 struct BackfireMan {
     void *torches;              /* +0x00: the ExhaustTorchMan object */
@@ -2281,7 +2281,7 @@ extern "C" void fn_8029B6E4(void *arg0) {
     entry = (struct NoteSlot *)arg0;
     slot = (struct NoteSlot *)arg0;
     trackIndex = 0;
-    while (trackIndex < fn_80287B14()) {
+    while (trackIndex < getTrackCount()) {
         if (entry->inUse != 0) {
             track = (struct Track *)fn_80288208(trackIndex);
             noteCount = track->noteCount;
@@ -2331,7 +2331,7 @@ extern "C" void fn_8029B824(void *arg0)
   entry = (char *) arg0;
   item = (char *) arg0;
   i = 0;
-  while (i < fn_80287B14())
+  while (i < getTrackCount())
   {
     if ((*((unsigned char *) (entry + 0x35))) != 0)
     {
@@ -2406,7 +2406,7 @@ extern "C" int fn_8029BA0C(void *arg0) {
      * backfire while it has notes to light one on (fn_80288208's note count at
      * +0x24), the note each slot was holding is dropped, and the ExhaustTorchMan
      * the BackfireMan drives is wiped clean. */
-    while (trackIndex < fn_80287B14()) {
+    while (trackIndex < getTrackCount()) {
         struct Track *track = (struct Track *)fn_80288208(trackIndex);
         if (track->noteCount > 0) {
             ((struct BackfireSlot *)(entry + 4))->state = waiting;
@@ -2447,7 +2447,7 @@ extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
 
     if (((const Args *)arg1)->index < 0)
         return;
-    count = fn_80287B14();
+    count = getTrackCount();
     index = ((const Args *)arg1)->index;
     if (index >= count)
         return;
@@ -2553,7 +2553,7 @@ extern "C" void fn_8029BEF8(void *);
 extern "C" int Event_RegisterHandler(void*, int);
 extern "C" int fn_8029C190(void*);
 extern "C" void* fn_80288208(int);
-extern "C" int fn_80287B14(void);
+extern "C" int getTrackCount(void);
 extern "C" int fn_8029AEE8(void*);
 extern "C" int fn_8029AF24(int);
 extern "C" void fn_8029BDB8(void *torchFireMan) {
@@ -2566,7 +2566,7 @@ extern "C" void fn_8029BEF8(void *);
 extern "C" int Event_RegisterHandler(void*, int);
 extern "C" int fn_8029C190(void*);
 extern "C" void* fn_80288208(int);
-extern "C" int fn_80287B14(void);
+extern "C" int getTrackCount(void);
 extern "C" int fn_8029AEE8(void*);
 #pragma scheduling invalid_target
 /* Spawn fire effects for every active record in the TorchFireMan's fire list. */
@@ -2811,7 +2811,7 @@ extern "C" void* fn_802988A4(void* arg0) {
     float f30v;
     void* tmp;
     void* info;
-    count = fn_80287B14();
+    count = getTrackCount();
     tmp = operatorNewArray((count << 5) + 0x10, &lbl_803494A4);
     *(void**)arg0 = fn_8002F37C(tmp, (void(*)())&fn_80298A48, 0, 0x20, count);
     f30v = lbl_8056459C;

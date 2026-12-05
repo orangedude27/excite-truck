@@ -77,7 +77,7 @@ extern "C" int lbl_8055F870;
 extern "C" float lbl_80564734;
 extern "C" float lbl_80564744;
 extern "C" void fn_802A4524(void*);
-extern "C" s32 fn_80287B14(void*);
+extern "C" s32 getTrackCount(void*);
 
 namespace ebi {
 namespace title {
@@ -597,7 +597,7 @@ extern "C" void fn_802A1F00(void *arg0) {
     register float f30 = 0.0f;
     register void *entry = arg0;
     register int index = 0;
-    while (index < ((int (*)(void))fn_80287B14)()) {
+    while (index < ((int (*)(void))getTrackCount)()) {
         *(float *)((char *)entry + 0x14) = f30;
         index++;
         *(float *)((char *)entry + 0x18) = f31;
@@ -678,7 +678,7 @@ skip:
         p = (char *)p + 0x10;
         i++;
 loop_test:
-        if (i < ((s32 (*)(void))fn_80287B14)()) goto loop_body;
+        if (i < ((s32 (*)(void))getTrackCount)()) goto loop_body;
     }
 
     {
@@ -789,7 +789,7 @@ extern "C" f32 lbl_80564750;
 extern "C" f32 lbl_80564744;
 extern "C" int lbl_80349AB0[];
 extern "C" void fn_8028E584(void*, void*);
-extern "C" s32 fn_80287B14(void*);
+extern "C" s32 getTrackCount(void*);
 #pragma scheduling invalid_target
 extern "C" void fn_802A2A38(void* particleSystem, const void* emitter) {
     /* Advance an emitter's looping 0..1 phase, firing the emission callback and
@@ -1568,7 +1568,7 @@ extern "C" void fn_802A3DFC(void *entries) {
     register f32 zero = 0.0f;
     u8 *cursor = (u8 *)entries;
     s32 index = 0;
-    while (index < ((s32 (*)(void))fn_80287B14)()) {
+    while (index < ((s32 (*)(void))getTrackCount)()) {
         *(f32 *)(cursor + 8) = zero;
         cursor += 4;
         ++index;

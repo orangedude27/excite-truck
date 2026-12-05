@@ -625,12 +625,12 @@ void fn_802AAC80(void *arg0, void *arg1, float farg0) {
 #pragma push
 #pragma fp_relaxed on
 void fn_802AAD5C(int arg0, int arg1, int arg2) {
+    extern void fn_801E866C(int);
     extern void fn_802C8BD0(int);
-    extern void GetPlayerCarIndex(int);
-    extern void beginDrawListPass(int);
+    extern void fn_802C8DBC(int);
     extern void fn_802C8E00(unsigned int, int, float, float, float, float, float);
-    extern void DrawList_endMeshPass(void);
-    extern void DrawList_RestoreNormalMode(void);
+    extern void fn_802C8E48(void);
+    extern void fn_802C8D74(void);
     extern int lbl_8055CC60, lbl_8055CC70, lbl_8055CC74, lbl_8055CC78;
     extern const double lbl_80564A40;
     extern float lbl_8055CC6C, lbl_805649F0, lbl_805649F4, lbl_805649FC, lbl_80564A24, lbl_80564A30, lbl_80564A54;
@@ -639,12 +639,12 @@ void fn_802AAD5C(int arg0, int arg1, int arg2) {
     volatile float sp10, spC, sp8;
     float temp_f2, temp_f0, temp_f4;
     float temp_f31, temp_f30, temp_f29, temp_f28, temp_f27;
-    double temp_f26;
+    register double temp_f26;
     int i, n, alpha, color;
     fn_802C8BD0(lbl_8055CC60);
-    GetPlayerCarIndex(-1);
+    fn_801E866C(-1);
     if (*(float *)((char *)arg1 + 0xCC) > lbl_80564A24) {
-        beginDrawListPass(0x10);
+        fn_802C8DBC(0x10);
         temp_f31 = *(float *)((char *)arg1 + 0xC0);
         temp_f26 = lbl_80564A40;
         temp_f27 = lbl_80564A30;
@@ -653,29 +653,25 @@ void fn_802AAD5C(int arg0, int arg1, int arg2) {
         temp_f30 = lbl_805649F4;
         arg = (float *)arg1;
         for (i = 0; i < 0x10; i++, arg += 3) {
-            const float *position = arg;
-            float x = position[0];
-            float y = position[1];
-            float z = position[2];
+            sp8 = arg[0];
+            spC = arg[1];
             n = 0;
-            sp8 = x;
-            spC = y;
-            sp10 = z;
             if (i > 1) n = (0x10 - (i + 1)) / 2;
-            conv.words[0] = 0x43300000;
+            sp10 = arg[2];
             conv.words[1] = (unsigned int)n ^ 0x80000000;
+            conv.words[0] = 0x43300000;
             temp_f2 = (float)(conv.value - temp_f26) * temp_f27;
             temp_f0 = lbl_8055CC6C * (temp_f2 * (temp_f28 * (*(float *)((char *)arg1 + 0xCC) * *(float *)((char *)arg1 + 0xD0))));
             if (temp_f0 < temp_f29) temp_f0 -= temp_f30;
             else temp_f0 = temp_f30 + temp_f0;
-            alpha = (int)temp_f0;
+            alpha = temp_f0;
             color = ((unsigned char)lbl_8055CC74 << 24) | ((unsigned char)lbl_8055CC70 << 16) | ((unsigned char)lbl_8055CC78 << 8) | ((unsigned char)alpha);
             temp_f4 = (i % 2) ? lbl_805649F0 : lbl_805649FC;
             fn_802C8E00(color, 1, sp8, spC, sp10, temp_f4, temp_f31 - temp_f2);
         }
-        DrawList_endMeshPass();
+        fn_802C8E48();
     }
-    DrawList_RestoreNormalMode();
+    fn_802C8D74();
 }
 #pragma pop
 /* Reserved draw step in the stunt-car effect pass: receives the draw list, a
@@ -1066,14 +1062,14 @@ void fn_802AB628(float deltaTime) {
     /* Per-frame update for each active object: for each index, run AA1D0 setup
        (index), then update entry at lbl_8055F928 + i*0x108 via AA25C/AA9D4/AAC80
        with the object returned by GetCarSnapshot(i). */
-    extern int fn_80287B14(void);              /* object count */
+    extern int getTrackCount(void);              /* object count */
     extern int GetCarSnapshot(int);               /* object pointer/data by index */
     extern void fn_802AA1D0(unsigned int);     /* per-index setup using lbl_80488648 */
     extern void fn_802AA25C(void *, void *, float);
     extern void updateStunSparkEmitter(UnkAA9D4 *, void *, float);
     extern void fn_802AAC80(void *, void *, float);
     extern int lbl_8055F928;                   /* base of per-object state entries (stride 0x108) */
-    int count = fn_80287B14();
+    int count = getTrackCount();
     int entryOffset;
     int index;
     int object;
@@ -1106,14 +1102,14 @@ void fn_802AB6D4(void) {
     /* Draw pass for the stunt-car effect system: for each active object, render its
        air-stream trail and entry-puff quads into the current draw list. Each object's
        per-frame effect state lives in the entry at lbl_8055F928 + i*0x108. */
-    extern int fn_80287B14(void);              /* number of active objects */
+    extern int getTrackCount(void);              /* number of active objects */
     extern int GetCarSnapshot(int);               /* object pointer by index (stride 0x160) */
     extern int DrawList_getCurrentMatrix(void);              /* current draw list */
     extern void fn_802AAD5C(int, int, int);    /* draw the air-stream trail (airstrm.tex) */
     extern void fn_802AAF00(int, int, int);    /* reserved draw step (empty) */
     extern void fn_802AAF04(int, int, int);    /* draw the entry-puff quads (entrypuff.tex) */
     extern int lbl_8055F928;                   /* base of per-object effect entries (stride 0x108) */
-    int count = fn_80287B14();
+    int count = getTrackCount();
     int drawList = DrawList_getCurrentMatrix();
     int i;
     for (i = 0; i < count; i++) {

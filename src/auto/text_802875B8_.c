@@ -425,7 +425,7 @@ void fn_80287AF0(void* unused) {
     fn_8028A9F4(fn_80292864(unused));
 }
 
-s32 fn_80287B14(void) {
+s32 getTrackCount(void) {
     /* Return the active object count from the global object-pool descriptor (the word at +0x04). */
     #define sObjectPool sCarSnapshotPool
     return ((s32 *)sObjectPool)[1];

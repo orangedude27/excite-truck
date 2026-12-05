@@ -460,7 +460,7 @@ extern s32 lbl_8055F894;
 extern unsigned char lbl_80349BF0[];
 extern unsigned char lbl_804BCFB8[];
 extern s32 lbl_8055CBE8;
-s32 fn_80287B14(void);
+s32 getTrackCount(void);
 void *fn_80288208(s32);
 s32 fn_80287E20(void *, s32);
 void *fn_80287E80(void *, s32);
@@ -513,7 +513,7 @@ extern "C" void fn_802A50F8(void) {
     initPtr = &frame.init;
     lbl_8055F894 = fn_8028E2F8(initPtr, base + 0x80, base + 0x1c, lbl_80564870, lbl_8056486C, lbl_8056485C, lbl_80564868);
     entry = lbl_804BCFB8;
-    for (i = 0; i < fn_80287B14(); entry += 0xC4, ++i) {
+    for (i = 0; i < getTrackCount(); entry += 0xC4, ++i) {
         track = fn_80288208(i);
         *(s32 *)(entry + 0xC0) = 0;
         if (((s32 (*)(void *, s32))fn_80287E20)(track, (s32)&lbl_8055CBE8)) {
@@ -824,20 +824,28 @@ extern s32 lbl_804BCFA8[];
 extern s32 lbl_8055F890;
 s32 fn_802A7680(s32);
 #pragma scheduling 603
-s32 fn_802A5B8C(s32 arg0, s32 arg1) {
-    s32 *p = (s32 *)arg0;
-    s32 temp;
-    if (arg0 != 0) {
-        fn_802CAC54(*(s32 *)((u8 *)arg0 + 0x10));
-        *(s32 *)((u8 *)arg0 + 0x10) = -1;
-        fn_802CAC54(*(s32 *)((u8 *)arg0 + 0xc));
-        temp = p[0];
-        *(s32 *)((u8 *)arg0 + 0xc) = -1;
-        if (temp != 0) fn_80128670(temp - 0x10);
-        p[0] = 0;
-        if (arg1 > 0) fn_80128668((void *)arg0);
+s32 fn_802A5B8C(s32 arg0, s32 arg1)
+{
+  s32 temp;
+  s32 *p = (s32 *) arg0;
+  if (arg0 != 0)
+  {
+    fn_802CAC54(p[4]);
+    p[4] = -1;
+    fn_802CAC54((0, p[3] & 0xFFFF));
+    temp = p[0];
+    p[3] = -1;
+    if (temp != (0 & 0xFFFFFFFFFFFFFFFFu))
+    {
+      fn_80128670(temp - 0x10);
     }
-    return arg0;
+    p[0] = 0;
+    if (arg1 > 0)
+    {
+      fn_80128668((void *) arg0);
+    }
+  }
+  return arg0;
 }
 /* Initialize a snow/weather particle emitter: default depth range (0.5..5.0), spread and offsets, then seed noise triplets and generate particle points. */
 void fn_802A5C1C(void *emitter) {

@@ -68,7 +68,7 @@ extern int lbl_8055F6E4;
 extern int fn_80289554(int);
 extern int fn_80289F54(int);
 extern int fn_80287B5C(void);
-extern int fn_80287B14(void);
+extern int getTrackCount(void);
 extern int fn_8028A330(int *, int);
 extern int fn_8028E398(int);
 extern int fn_80128668(void *);
@@ -206,7 +206,7 @@ int fn_80288B40(int obj) {
 
 int fn_80287B5C(void);
 int fn_8028A330(int *, int);
-int fn_80287B14(void);
+int getTrackCount(void);
 int fn_8028E398(int);
 int fn_80128668(void *);
 /* Releases the three owned objects at +0x60/+0x64/+0x68 and optionally frees this object (arg1 > 0). */
@@ -424,7 +424,7 @@ void fn_80289084(void *arg0) {
     float f30 = 0.0f;
     float *dst = (float *)arg0;
     int i = 0;
-    while (i < fn_80287B14()) {
+    while (i < getTrackCount()) {
         void *obj = (void *)fn_80288208(i);
         if (fn_80287E20(obj, &lbl_8055C884)) {
             fn_80287ED0(result, obj, (int)&lbl_8055C884, (int)&lbl_8055C88C);
@@ -765,12 +765,12 @@ int fn_80289558(int arg0, int arg1)
   }
 }
 
-/* Initialize an 0xA0-byte table of 0x14-byte entries by clearing it and copying field 0x24 from each item returned by fn_80288208() for fn_80287B14() items. */
+/* Initialize an 0xA0-byte table of 0x14-byte entries by clearing it and copying field 0x24 from each item returned by fn_80288208() for getTrackCount() items. */
 int fn_8028967C(int arg0) {
     int index;
     int *entry = (int *)arg0;
     memset(entry, 0, 0xA0);
-    for (index = 0; index < fn_80287B14(); index++) {
+    for (index = 0; index < getTrackCount(); index++) {
         entry[2] = *(int *)((char *)fn_80288208(index) + 0x24);
         entry += 5;
     }
@@ -1198,10 +1198,10 @@ void *fn_80289EE0(void *arg0, int arg1) {
 #pragma scheduling invalid_target
 int fn_80289F54(int arg0) {
     /* Clears field 0x64 in each 0x68-byte entry of the table pointed to by
-     * arg0, for the number of entries returned by fn_80287B14(). */
+     * arg0, for the number of entries returned by getTrackCount(). */
     int offset = 0;
     int i = 0;
-    while (i < fn_80287B14()) {
+    while (i < getTrackCount()) {
         i++;
         *(int *)((char *)*(int *)arg0 + offset + 0x64) = 0;
         offset += 0x68;
@@ -1391,8 +1391,8 @@ int buildRadiatorSmokeTracks(int smokeMan) {
     int j;
     SceneItem *nozzle;
 
-    *(void **)smokeMan = fn_8028A1A4_newArray(fn_80287B14());
-    for (i = 0; i < fn_80287B14(); i++) {
+    *(void **)smokeMan = fn_8028A1A4_newArray(getTrackCount());
+    for (i = 0; i < getTrackCount(); i++) {
         cursor = (RadiatorArm *)fn_80288208(i); /* the i-th car-effect slot */
         track = (RadiatorSmokeTrack *)((char *)*(void **)smokeMan + i * 0x68);
         if (fn_80287E20(cursor, kNameRadiator)) {

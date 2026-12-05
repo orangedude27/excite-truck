@@ -212,7 +212,7 @@ void fn_8028D25C(void) {
 }
 
 extern void *operatorNewArray(int, void *);
-extern int fn_80287B14(void);
+extern int getTrackCount(void);
 extern void *fn_8002F37C(void *, void (*)(void), int, int, int);
 extern void fn_8028D49C(void);
 #pragma push
@@ -243,7 +243,7 @@ extern void fn_8028D49C(void);
     for (; i < lbl_8055F728; i++)
         totalElements += ((SkidDef *)&lbl_804B3400)[i].elemCount;
 
-    slotCount = fn_80287B14() * 4;
+    slotCount = getTrackCount() * 4;
     totalElements *= slotCount;
     lbl_8055F724 = slotCount;
     recordCount = lbl_8055F728 * slotCount;

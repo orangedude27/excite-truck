@@ -25,7 +25,7 @@ extern float lbl_8056451C, lbl_80564520, lbl_80564544;
 extern int fn_80288070(int, int, int *);
 extern int fn_80287E20(int, int);
 extern void *fn_80287E80(int, int);
-int fn_80287B14(void);
+int getTrackCount(void);
 int fn_802CAC54(int);
 extern int lbl_8055C990;
 extern int lbl_8055C994;
@@ -50,7 +50,7 @@ void fn_80294970(void)
   extern float lbl_80564520;
   extern float lbl_80564524;
   extern float lbl_80564528;
-  extern int fn_80287B14();
+  extern int getTrackCount();
   extern int fn_80288208(int);
   extern int fn_802CAC28(void *, int);
   extern void *fn_801E1F44();
@@ -61,7 +61,7 @@ void fn_80294970(void)
   char *obj;
   char *base = lbl_803492D0;
   obj = lbl_804B42F0;
-  for (i = 0; i < fn_80287B14(); i++)
+  for (i = 0; i < getTrackCount(); i++)
   {
     *((int *) (obj + 0x180)) = 0;
     obj += 0x184;
@@ -75,7 +75,7 @@ void fn_80294970(void)
     float f0_val = lbl_8056451C;
     float f2_val = lbl_80564520;
     char *truck = lbl_804B42F0;
-    for (i = 0; i < fn_80287B14(); i++)
+    for (i = 0; i < getTrackCount(); i++)
     {
       Vec80295 c_head;
       Vec80295 p_head;
@@ -129,7 +129,7 @@ void fn_80294C68(void) {
     lbl_8055C990 = -1;
     truckIndex = 0;
     lbl_8055C994 = -1;
-    while (truckIndex < fn_80287B14()) {
+    while (truckIndex < getTrackCount()) {
         truckIndex++;
     }
 }
@@ -561,7 +561,7 @@ void fn_80294ED4(void)
     var_r18 += 0x184;
     spF0 += 1;
   }
-  while (spF0 < fn_80287B14());
+  while (spF0 < getTrackCount());
   DrawList_RestoreNormalMode();
   fn_802C8BD0(lbl_8055C994);
   temp_f29_2 = lbl_80564518;
@@ -655,7 +655,7 @@ void fn_80294ED4(void)
     var_r14 += 0x184;
     var_r15_2 += 1;
   }
-  while (var_r15_2 < fn_80287B14());
+  while (var_r15_2 < getTrackCount());
   DrawList_RestoreNormalMode();
 }
 #pragma push
