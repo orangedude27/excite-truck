@@ -167,29 +167,29 @@ extern char lbl_8055E5D4;
 #pragma dont_inline on
 /* Refresh the pointer state: optionally reload all four controller configs, then
  * read the pointer and store its x/y as screen-normalized floats plus its 3 button bits. */
-void updatePointerState(int resetControllers) {
-    char *config;
-    int controllerIndex;
-    int pointerX;
-    int pointerY;
-    unsigned int buttons;
+/* Refreshes the pointer state: optionally reloads the four controller configs, then reads the pointer and stores its x/y as screen-normalized floats plus its three button bits. */ void updatePointerState(int reloadControllers) {
+    char *controllerConfig;
+    int controller;
+    int screenX;
+    int screenY;
+    unsigned int buttonMask;
 
-    if (resetControllers != 0) {
-        config = (char *)lbl_80435050;
-        controllerIndex = 0;
+    if (reloadControllers != 0) {
+        controllerConfig = (char *)lbl_80435050;
+        controller = 0;
         do {
-            memset(config, 0, 0x64);
-            fn_80129AE8(config, controllerIndex);
-            controllerIndex++;
-            config += 0x64;
-        } while (controllerIndex < 4);
+            memset(controllerConfig, 0, 0x64);
+            fn_80129AE8(controllerConfig, controller);
+            controller++;
+            controllerConfig += 0x64;
+        } while (controller < 4);
     }
-    fn_80127A84(&pointerX, &pointerY, &buttons);
-    *(float *)&lbl_80435370[0] = (float)(pointerX - (int)sScreenWidth / 2) / (float)((int)sScreenWidth / 2);
-    *(float *)&lbl_80435370[4] = (float)(pointerY - (int)sScreenHeight / 2) / (float)((int)sScreenHeight / 2);
-    lbl_80435370[8] = buttons & 1;
-    lbl_80435370[9] = (buttons >> 1) & 1;
-    lbl_80435370[10] = (buttons >> 2) & 1;
+    fn_80127A84(&screenX, &screenY, &buttonMask);
+    *(float *)&lbl_80435370[0] = (float)(screenX - (int)sScreenWidth / 2) / (float)((int)sScreenWidth / 2);
+    *(float *)&lbl_80435370[4] = (float)(screenY - (int)sScreenHeight / 2) / (float)((int)sScreenHeight / 2);
+    lbl_80435370[8] = buttonMask & 1;
+    lbl_80435370[9] = (buttonMask >> 1) & 1;
+    lbl_80435370[10] = (buttonMask >> 2) & 1;
 }
 #pragma pop
 extern void fn_801334F4(int, int, int *, int);
