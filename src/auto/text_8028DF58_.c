@@ -86,7 +86,7 @@ typedef struct EfEmitter {
 
 /* Cache of loaded effect tables: up to 40 0x18-byte entries keyed by resource
  * name, with the number of live entries held at +0x600.  findCacheEntryByName looks an
- * entry up, fn_8028EEB4 adds one and fn_8028EF44 releases one; fn_8028EE1C and
+ * entry up, addCacheEntry adds one and fn_8028EF44 releases one; fn_8028EE1C and
  * fn_8028EE28 reset the count to empty the whole cache. */
 typedef struct EfTableCache {
     char entries[0x600];
@@ -388,7 +388,7 @@ extern "C" void fn_8028E654(void *, void *);
 extern "C" int Abend_Panic(const char *, ...);
 extern "C" int operatorNew(int, void *);
 extern "C" int fn_8028F7AC(void *, void *, int);
-extern "C" void fn_8028EEB4(void *, int, const char *);
+extern "C" void addCacheEntry(void *, int, const char *);
 extern "C" void fn_8028ED8C(void *, int);
 extern "C" void fn_8028F5A0(int, int);
 extern "C" int loadParticleEmitter(const char *tableName) {
@@ -420,7 +420,7 @@ extern "C" int loadParticleEmitter(const char *tableName) {
         int resourceId = tableObject->GetResourceId((const char *)&lbl_8055C8E8);
         instance = fn_8028F7AC((void *)instance, loadState, resourceId);
     }
-    fn_8028EEB4(lbl_804B36B8, instance, tableName);
+    addCacheEntry(lbl_804B36B8, instance, tableName);
     fn_8028ED8C(&lbl_804B34B0, instance);
     fn_8028F5A0((int)tableName, instance);
     return instance;
@@ -674,7 +674,7 @@ extern int fn_8002B1D8(int, void *, int);
 extern char *strncpy(char *, const char *, unsigned int);
 #pragma scheduling invalid_target
 /* Append a 0x18-byte cache entry to the table: name (16 bytes), instance value at +0x10, refcount 1 at +0x14, then advance the entry count at +0x600. */
-void fn_8028EEB4(void *table, int instance, const char *name) {
+void addCacheEntry(void *table, int instance, const char *name) {
     strncpy((char *)table + *(int *)((char *)table + 0x600) * 0x18, name, 0x10);
     *(char *)((char *)table + *(int *)((char *)table + 0x600) * 0x18 + 0xF) = 0;
     *(int *)((char *)table + *(int *)((char *)table + 0x600) * 0x18 + 0x10) = instance;
