@@ -720,31 +720,31 @@ extern void *operatorNewArray(s32, s32 *);
 #pragma small_data off
 #pragma push
 #pragma scheduling invalid_target
-void *constructStringMultiCustomSequence(register void *obj, register s32 value, register s32 firstItem, ...) {
+/* Constructs a StringMultiCustom option sequence: installs the SeqHeap-variant vtable lbl_803410D8, counts and copies the 0-terminated variadic entry ids into a tagged allocation, and stores the cursor-variable pointer at +0x18. */ void *constructStringMultiCustomSequence(register void *sequence, register s32 cursorVar, register s32 firstItem, ...) {
   va_list ap;
-  s32 offset;
+  s32 byteOffset;
   /* Initialize a variadic item-list object: set vtable, count items until 0 sentinel, allocate and copy them, and store value. */
-  *(unsigned char *)obj = 0;
-  *(s32 *)((char *)obj + 4) = -1;
-  *(unsigned char *)((char *)obj + 8) = 0;
-  *(s32 **)((char *)obj + 0xC) = &lbl_803410D8;
+  *(unsigned char *)sequence = 0;
+  *(s32 *)((char *)sequence + 4) = -1;
+  *(unsigned char *)((char *)sequence + 8) = 0;
+  *(s32 **)((char *)sequence + 0xC) = &lbl_803410D8;
   va_start(ap, firstItem);
-  *(s32 *)((char *)obj + 0x14) = 0;
+  *(s32 *)((char *)sequence + 0x14) = 0;
   do {
-    (*(s32 *)((char *)obj + 0x14))++;
+    (*(s32 *)((char *)sequence + 0x14))++;
   } while (va_arg(ap, s32) != 0);
   va_end(ap);
-  *(s32 **)((char *)obj + 0x10) = operatorNewArray(*(s32 *)((char *)obj + 0x14) * 4, &sStringMultiCustomAllocTag);
+  *(s32 **)((char *)sequence + 0x10) = operatorNewArray(*(s32 *)((char *)sequence + 0x14) * 4, &sStringMultiCustomAllocTag);
   va_start(ap, firstItem);
-  offset = 0;
+  byteOffset = 0;
   do {
-    *(s32 *)((char *)*(s32 **)((char *)obj + 0x10) + offset) = firstItem;
-    offset += 4;
+    *(s32 *)((char *)*(s32 **)((char *)sequence + 0x10) + byteOffset) = firstItem;
+    byteOffset += 4;
     firstItem = va_arg(ap, s32);
   } while (firstItem != 0);
   va_end(ap);
-  *(s32 *)((char *)obj + 0x18) = value;
-  return obj;
+  *(s32 *)((char *)sequence + 0x18) = cursorVar;
+  return sequence;
 }
 #pragma pop
 __declspec(section ".data") extern s32 sVideoListCustomAllocTag;
