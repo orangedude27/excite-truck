@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *sAnimViewerCount;
-extern int lbl_8055F940;
+extern int sAnimViewerIndex;
 extern int lbl_8055F944;
 extern int lbl_8055F948;
 extern signed char lbl_8055F94C;
@@ -165,7 +165,7 @@ void fn_802AC458(void) {
     sAnimViewerCount = 0;
     lbl_8055F944 = KERNEL_GetTimeMs();
     lbl_8055F948 = 0;
-    lbl_8055F940 = 0;
+    sAnimViewerIndex = 0;
     lbl_8055F94C = 1;
 }
 
@@ -930,12 +930,12 @@ void fn_802ADBB4(void) {
     elapsedSeconds = (float)(currentTime - lbl_8055F944) * 0.001f;
     fn_8023895C();
     fn_80238B44(0, 0, 0x12C, 0x32, 0xC0000000);
-    isValidIndex = (lbl_8055F940 >= 0 && lbl_8055F940 < (int)sAnimViewerCount);
-    fn_80238A80(10, 10, 0xC0FFFFFF, lbl_80349F84, lbl_8055F940, isValidIndex ? lbl_804BD7C0[lbl_8055F940] : &lbl_8055CD1C);
+    isValidIndex = (sAnimViewerIndex >= 0 && sAnimViewerIndex < (int)sAnimViewerCount);
+    fn_80238A80(10, 10, 0xC0FFFFFF, lbl_80349F84, sAnimViewerIndex, isValidIndex ? lbl_804BD7C0[sAnimViewerIndex] : &lbl_8055CD1C);
     fn_80238A80(10, 30, 0xC0FFFFFF, lbl_80349F98, elapsedSeconds);
     fn_802389E4();
-    if (lbl_8055F940 >= 0 && lbl_8055F940 < (int)sAnimViewerCount) {
-        fn_802AD4C4(lbl_804BD7C0[lbl_8055F940], 0, elapsedSeconds);
+    if (sAnimViewerIndex >= 0 && sAnimViewerIndex < (int)sAnimViewerCount) {
+        fn_802AD4C4(lbl_804BD7C0[sAnimViewerIndex], 0, elapsedSeconds);
     }
 }
 #pragma pop
@@ -950,16 +950,16 @@ int fn_802ADCF8(int key) {
 
     switch (key) {
     case 0x5B: /* move up */
-        nextIndex = lbl_8055F940 - 1;
-        lbl_8055F940 = nextIndex < -1 ? -1 : nextIndex;
+        nextIndex = sAnimViewerIndex - 1;
+        sAnimViewerIndex = nextIndex < -1 ? -1 : nextIndex;
         return 1;
     case 0x5D: /* move down */
         maxIndexMinus1 = (int)sAnimViewerCount - 1;
-        newIndex = lbl_8055F940 + 1;
+        newIndex = sAnimViewerIndex + 1;
         if (maxIndexMinus1 < newIndex) {
             newIndex = maxIndexMinus1;
         }
-        lbl_8055F940 = newIndex;
+        sAnimViewerIndex = newIndex;
         return 1;
     case 0x22: /* reset timer */
         lbl_8055F944 = KERNEL_GetTimeMs();
