@@ -726,7 +726,7 @@ void fn_802CB3F8(void) {
      * via casts); it intentionally does nothing. */
 }
 
-DECL_SECTION(".sdata") extern char lbl_8055FCBC[];
+DECL_SECTION(".sdata") extern char gTextureManager[];
 #pragma push
 #pragma small_data on
 DECL_SECTION(".sdata") extern int gTextureSlotTable;
@@ -1077,7 +1077,7 @@ void fn_802CB424(void)
     while ((--count) != 0);
     m->f2848 = 0;
   }
-  *((void **) lbl_8055FCBC) = m;
+  *((void **) gTextureManager) = m;
 }
 extern char sSimpleHeapDestroyedMsg[];
 extern char sSimpleHeapName[];
@@ -1094,7 +1094,7 @@ void destroyTextureManager(void) {
     register unsigned int total;
     register void *record_2;
     register void *record_1;
-    register void *root = *(void **)lbl_8055FCBC;
+    register void *root = *(void **)gTextureManager;
     register unsigned int secondTotal;
 
     if (root != 0) {
@@ -1135,7 +1135,7 @@ void destroyTextureManager(void) {
         }
         fn_80128668(root);
     }
-    *(void **)lbl_8055FCBC = 0;
+    *(void **)gTextureManager = 0;
 }
 #pragma opt_propagation reset
 
@@ -1145,7 +1145,7 @@ extern void TexRequestMoveToFront(int **, int, int *);
 extern char lbl_8034B9F4;
 #pragma push
 #pragma small_data on
-DECL_SECTION(".sdata") extern char lbl_8055FCBC[];
+DECL_SECTION(".sdata") extern char gTextureManager[];
 #pragma push
 #pragma scheduling invalid_target
 DECL_SECTION(".data") extern char lbl_8034B9F4;
@@ -1158,7 +1158,7 @@ void fn_802CB82C(int arg0) {
     char **link, **mergeLink, **scanLink;
     int pageSize, merged, mergeCandidate;
 
-    temp_r29 = *(char **)lbl_8055FCBC;
+    temp_r29 = *(char **)gTextureManager;
     temp_r31 = temp_r29 + arg0 * 0x14;
     temp_r0 = *(int *)(temp_r31 + 0x40);
 
@@ -1820,7 +1820,7 @@ void fn_802CC60C(void) {
     }
 
 #pragma scheduling off
-    root = *(void **)lbl_8055FCBC;
+    root = *(void **)gTextureManager;
     *(int *)((char *)root + 0x2844) = 0;
     counter = lbl_8055FCC0;
     *(int *)((char *)root + 0x283C) = 0;
@@ -1846,7 +1846,7 @@ char fn_802CC744(void) {
 
 #pragma push
 #pragma cplusplus on
-int fn_802CC74C(void) { int result = 0; char *p = *(char **)lbl_8055FCBC; if (p != 0) { if (*(int *)(p + 4) != 0) result = 1; } return result; }
+int fn_802CC74C(void) { int result = 0; char *p = *(char **)gTextureManager; if (p != 0) { if (*(int *)(p + 4) != 0) result = 1; } return result; }
 #pragma cplusplus reset
 #pragma pop
 extern float lbl_80564F4C;
@@ -1888,7 +1888,7 @@ convertedFloat = (float)number - magic;
 value = convertedFloat * *(float *)(entry + 0x38);
 value = value - f40;
 {
-char *root = *(char **)lbl_8055FCBC;
+char *root = *(char **)gTextureManager;
 char *node = root + slotOffset + 0x3C;
 *(float *)(node + 8) = value;
 if (*(int *)(node + 4) == 2)
@@ -1911,7 +1911,7 @@ scan = *link;
 }
 }
 } else {
-char *root = *(char **)lbl_8055FCBC;
+char *root = *(char **)gTextureManager;
 char *node = root + slotOffset + 0x3C;
 *(float *)(node + 8) = f50;
 if (*(int *)(node + 4) == 0 && f50 < f4C && (*(char **)(root + 0x2844) == 0 || f50 < *(float *)(*(char **)(root + 0x2844) + 8)))
@@ -1937,7 +1937,7 @@ offset += 0x4C;
 slotOffset += 0x14;
 } while (i < 0x200);
 if (lbl_8055D07D == 0) {
-char *root = *(char **)lbl_8055FCBC;
+char *root = *(char **)gTextureManager;
 char *node = *(char **)(root + 0x283C);
 while (node != 0) {
 if (*(int *)(node + 4) == 2) {
@@ -2022,7 +2022,7 @@ node = *(char **)(node + 0x10);
 }
 }
 {
-char *root = *(char **)lbl_8055FCBC;
+char *root = *(char **)gTextureManager;
 fn_802CC410(root);
 texAllocPending(root);
 fn_802CBC3C(root, *(int *)(root + 0x2848));
