@@ -61,51 +61,51 @@ void fn_8017B164(void *object) {
  * scratch block, restore the default nine-word transform block from +0xF4 to +0x148,
  * unlink the object from its old list (+0x184) and zero the vector of every node in
  * the linked list headed at +0xD0. */
-void resetPhobState(void *object) {
+/* Reset a MutablePhob's simulation state: clear its motion/force floats and 0x40-byte scratch block, restore the default nine-word transform from +0xF4, unlink it from its old phoblist (+0x184), and zero the acceleration of every node in the +0xD0 list. */ void resetPhobState(void *phob) {
     struct Block { unsigned int value[9]; };
     float zero;
-    int oldList;
+    int oldPhobList;
     void *node;
 
     zero = 0.0f;
-    *(int *)((char *)object + 0x1E4) = 0;
-    *(float *)((char *)object + 0x118) = zero;
-    *(float *)((char *)object + 0x11C) = zero;
-    *(float *)((char *)object + 0x120) = zero;
-    *(float *)((char *)object + 0x124) = zero;
-    *(float *)((char *)object + 0x128) = zero;
-    *(float *)((char *)object + 0x12C) = zero;
-    *(float *)((char *)object + 0x130) = zero;
-    *(float *)((char *)object + 0x134) = zero;
-    *(float *)((char *)object + 0x138) = zero;
-    *(float *)((char *)object + 0x13C) = zero;
-    *(float *)((char *)object + 0x140) = zero;
-    *(float *)((char *)object + 0x144) = zero;
-    *(float *)((char *)object + 0x16C) = zero;
-    *(float *)((char *)object + 0x170) = zero;
-    *(float *)((char *)object + 0x174) = zero;
-    *(float *)((char *)object + 0x178) = zero;
-    *(float *)((char *)object + 0x17C) = zero;
-    *(float *)((char *)object + 0x180) = zero;
-    *(float *)((char *)object + 0x188) = zero;
-    *(float *)((char *)object + 0x18C) = zero;
-    *(float *)((char *)object + 0x190) = zero;
-    *(float *)((char *)object + 0x194) = zero;
-    *(float *)((char *)object + 0x198) = zero;
-    *(float *)((char *)object + 0x19C) = zero;
-    *(float *)((char *)object + 0x1A0) = zero;
-    *((unsigned char *)object + 0x1E9) = 1;
-    memset((char *)object + 0x1A4, 0, 0x40);
+    *(int *)((char *)phob + 0x1E4) = 0;
+    *(float *)((char *)phob + 0x118) = zero;
+    *(float *)((char *)phob + 0x11C) = zero;
+    *(float *)((char *)phob + 0x120) = zero;
+    *(float *)((char *)phob + 0x124) = zero;
+    *(float *)((char *)phob + 0x128) = zero;
+    *(float *)((char *)phob + 0x12C) = zero;
+    *(float *)((char *)phob + 0x130) = zero;
+    *(float *)((char *)phob + 0x134) = zero;
+    *(float *)((char *)phob + 0x138) = zero;
+    *(float *)((char *)phob + 0x13C) = zero;
+    *(float *)((char *)phob + 0x140) = zero;
+    *(float *)((char *)phob + 0x144) = zero;
+    *(float *)((char *)phob + 0x16C) = zero;
+    *(float *)((char *)phob + 0x170) = zero;
+    *(float *)((char *)phob + 0x174) = zero;
+    *(float *)((char *)phob + 0x178) = zero;
+    *(float *)((char *)phob + 0x17C) = zero;
+    *(float *)((char *)phob + 0x180) = zero;
+    *(float *)((char *)phob + 0x188) = zero;
+    *(float *)((char *)phob + 0x18C) = zero;
+    *(float *)((char *)phob + 0x190) = zero;
+    *(float *)((char *)phob + 0x194) = zero;
+    *(float *)((char *)phob + 0x198) = zero;
+    *(float *)((char *)phob + 0x19C) = zero;
+    *(float *)((char *)phob + 0x1A0) = zero;
+    *((unsigned char *)phob + 0x1E9) = 1;
+    memset((char *)phob + 0x1A4, 0, 0x40);
 
-    oldList = *(int *)((char *)object + 0x184);
-    *(struct Block *)((char *)object + 0x148) =
-        *(struct Block *)((char *)object + 0xF4);
+    oldPhobList = *(int *)((char *)phob + 0x184);
+    *(struct Block *)((char *)phob + 0x148) =
+        *(struct Block *)((char *)phob + 0xF4);
 
-    if (oldList != 0)
-        fn_801B6428((unsigned int)oldList, object);
+    if (oldPhobList != 0)
+        fn_801B6428((unsigned int)oldPhobList, phob);
 
-    node = *(void **)((char *)object + 0xD0);
-    *(int *)((char *)object + 0x184) = 0;
+    node = *(void **)((char *)phob + 0xD0);
+    *(int *)((char *)phob + 0x184) = 0;
     while (node != 0) {
         fn_801AE158(node);
         node = *(void **)node;
