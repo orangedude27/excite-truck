@@ -3696,7 +3696,11 @@ extern char sGxResetCallbackName;
    the dirty flag): clear it, set the GX viewport (jittered by field when field
    rendering is enabled), set the matching scissor box, then invalidate the
    cached vertex format. */
-/* Applies the pending viewport change held in the sViewport settings block (+1 is the dirty flag): clear it, set the GX viewport (jittered by field when field rendering is enabled), set the matching scissor box, then invalidate the cached vertex format. */ void gxApplyPendingViewport() {
+void gxApplyPendingViewport() {
+    /* If a viewport change is pending in the sViewport settings block, apply it to
+     * the GX viewport (jittered by field when field rendering is enabled) and its
+     * scissor box, then invalidate the cached vertex format so the next draw
+     * reconfigures it. */
 #define sViewport           lbl_804C9778
 #define gRenderMode         gCurrentRenderMode
 #define gNearPlane          lbl_80564F88
@@ -3705,6 +3709,7 @@ extern char sGxResetCallbackName;
     if (sViewport[1] != 0) {
         sViewport[1] = 0;
         if (*(unsigned char *)((unsigned char *)gRenderMode + 0x18) != 0) {
+            /* Field rendering: jitter the viewport's vertical position by field. */
             ((void (*)(unsigned int, float, float, float, float, float, float))GXSetViewportJitter)(
                 VIGetNextField(),
                 (float)*(int *)(sViewport + 0x1C),
@@ -3720,6 +3725,7 @@ extern char sGxResetCallbackName;
                 (float)*(int *)(sViewport + 0x28),
                 gNearPlane, gFarPlane);
         }
+        /* The scissor box matches the viewport rectangle. */
         GXSetScissor(*(unsigned int *)(sViewport + 0x1C),
                      *(unsigned int *)(sViewport + 0x20),
                      *(unsigned int *)(sViewport + 0x24),
