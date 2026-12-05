@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-extern void fn_80012158(void);
+extern void activateDashSoundSlot(void);
 extern s32 isChallengeTaskActive(void);
 extern s32 fn_8000C848(s32);
 
@@ -393,7 +393,7 @@ done:
     default:
         return 0;
     }
-    fn_80012158();
+    activateDashSoundSlot();
     return 1;
 }
 
@@ -473,7 +473,7 @@ s32 fn_8000C848(s32 messageId) {
         return 0;
     }
 done:
-    fn_80012158();
+    activateDashSoundSlot();
     return 1;
 }
 

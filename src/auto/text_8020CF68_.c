@@ -56,7 +56,7 @@ extern float lbl_8056332C;
 __declspec(section ".data") extern float lbl_80558DC4;
 __declspec(section ".sdata") extern double lbl_80563360;
 extern int KERNEL_GetTimeMs(void);
-extern void fn_80012158(void);
+extern void activateDashSoundSlot(void);
 extern void fn_8020CF6C(int);
 extern double fabs(double);
 extern char lbl_8033C6B0[], lbl_8033C6BC[];
@@ -711,7 +711,7 @@ int volumeMenuHandleMessage(int msg) {
         return 0;
     }
     if (consumed != 0) {
-        fn_80012158();
+        activateDashSoundSlot();
     }
     return 1;
 #undef menuSelection

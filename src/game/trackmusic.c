@@ -1064,10 +1064,10 @@ extern "C" void fn_8021095C(void) {
 #pragma cplusplus reset
 
 extern long applyTrackMusicRequest(void);
-extern long fn_80012158(void);
+extern long activateDashSoundSlot(void);
 #pragma scheduling invalid_target
 long fn_802111E4(long keyCode) {
-    /* Handle one track-music dash command: 0x126/0x128 move the song selection up/down a row (fn_8020FFE4), 0x125/0x127 step the page or toggle OFF/RANDOM (fn_8020FEF0), 0x53 confirm/apply (call the hook at lbl_8055EED8 then applyTrackMusicRequest); 0x113/0x1B are ignored. Handled keys refresh the active entry (fn_80012158) and return 1; all others return 0. */
+    /* Handle one track-music dash command: 0x126/0x128 move the song selection up/down a row (fn_8020FFE4), 0x125/0x127 step the page or toggle OFF/RANDOM (fn_8020FEF0), 0x53 confirm/apply (call the hook at lbl_8055EED8 then applyTrackMusicRequest); 0x113/0x1B are ignored. Handled keys refresh the active entry (activateDashSoundSlot) and return 1; all others return 0. */
     switch (keyCode) {
     case 0x126:
         fn_8020FFE4(-1);
@@ -1091,7 +1091,7 @@ long fn_802111E4(long keyCode) {
     default:
         return 0;
     }
-    fn_80012158();
+    activateDashSoundSlot();
     return 1;
 }
 

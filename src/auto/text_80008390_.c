@@ -89,7 +89,7 @@ extern void fn_8026DDD8(s32);
 extern void fn_801E85DC(s32);
 extern void fn_801E882C(void);
 extern s32 Abend_Panic(void *, s32, ...);
-extern void fn_80012158(void);
+extern void activateDashSoundSlot(void);
 extern void DrawList_beginFrame(void);
 extern void DrawList_setViewport(s32, s32, s32, s32);
 extern void fn_801E7E48(void);
@@ -1007,7 +1007,7 @@ skip16:
                     break;
             }
             if (flag31 != 0)
-                fn_80012158();
+                activateDashSoundSlot();
         }
     after_first:
         var15 = updateUiModeFromPad();

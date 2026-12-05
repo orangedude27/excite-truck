@@ -2087,7 +2087,7 @@ f32 fn_80011EDC(void) {
  * 0x1C-byte block, kept in gDashSoundPlayer, holding the round-robin slot the
  * dashboard sounds play from (+0x00) and two groups of three sounds -- the
  * "rd_press.sfx" button sounds at +0x04..+0x0C and the "rd_accept.sfx" ones at
- * +0x10..+0x18, each loaded by fn_80207848 (0 when it will not load).  fn_80012158
+ * +0x10..+0x18, each loaded by fn_80207848 (0 when it will not load).  activateDashSoundSlot
  * and playNextDashSound play the next slot of either group and wrap the index at
  * three.  The block is allocated under the "DashSoundPlayer" pool tag, then the
  * saved "effects_volume" option (defaulting to, and being written back as, full
@@ -2215,7 +2215,7 @@ extern "C" void fn_800120BC(void) {
 }
 #pragma cplusplus reset
 /* Activates the current entry in gDashSoundPlayerBlock's primary slot table, sets its active/state flags, and advances/wraps the table index. */
-void fn_80012158(void) {
+void activateDashSoundSlot(void) {
     u8 *object;
     s32 *state;
     state = (s32 *)gDashSoundPlayerBlock;
