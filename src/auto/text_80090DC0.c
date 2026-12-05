@@ -1615,7 +1615,7 @@ void fn_80069408(void) {
             break;
         case 1: case 3:
             WUDiMoveBottomSmpDevInfoPtr_8006B98C(info);
-            fn_8006B598(*(u8 **)(state->b + 0x18) + 0x40);
+            orphanRemoveDev(*(u8 **)(state->b + 0x18) + 0x40);
             state->b[0xC] = 0x11;
             break;
         default:
