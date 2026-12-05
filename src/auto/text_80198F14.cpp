@@ -1618,18 +1618,21 @@ extern "C" void fn_8019CF60(void *arg0, void *arg1) {
 }
 
 extern "C" void applyBoxInfluence(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-    struct Target { u8 pad[0x34]; Vec point; };
-    Target *target = (Target *)arg0;
+    /* 'BOX ' influence pass: aim this box node's collision radius (written to +0x24) at an
+       object.  The vector from the box's position to the object's is normalised (1/distance)
+       and projected on the box's influence axis; |dot| (0..1) picks a radius between the box's
+       min (+0x54) and max (+0x58) radius.  Bodies closer than 0.1 (squared) simply get the
+       larger of the two.  fn_8019BD54 then resolves the box/body contact with that radius. */
+    CollisionObject *box = (CollisionObject *)arg0;
     Vec position;
     Vec delta;
 
-    /* Compute influence from arg1's position toward this object's point, store result at +0x24, then chain to fn_8019BD54. */
     getObjectWorldPosition(&position, arg1);
-    delta.x = position.x - target->point.x;
-    delta.y = position.y - target->point.y;
-    delta.z = position.z - target->point.z;
+    delta.x = position.x - box->position.x;
+    delta.y = position.y - box->position.y;
+    delta.z = position.z - box->position.z;
 
-    f32 distance = PSVECSquareDistance(&position, &target->point);
+    f32 distance = PSVECSquareDistance(&position, &box->position);
     f32 result;
     if (distance > lbl_8056232C) {
         f32 root = (f32)fn_8002F234(distance);
@@ -1638,24 +1641,24 @@ extern "C" void applyBoxInfluence(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         delta.y *= scale;
         delta.z *= scale;
 
-        Vec *axis = (Vec *)((u8 *)*(void **)((u8 *)arg0 + 0xC) + 0xC);
+        Vec *axis = (Vec *)((u8 *)box->axisSource + 0xC);
         f32 dot = PSVECDotProduct(&delta, axis);
         register f32 high;
         register f32 low;
         register f32 magnitude;
-        high = *(f32 *)((u8 *)arg0 + 0x58);
-        low = *(f32 *)((u8 *)arg0 + 0x54);
+        high = box->maxRadius;
+        low = box->minRadius;
         magnitude = (f32)__fabs((f64)dot);
         f32 difference = high - low;
         result = low + magnitude * difference;
     } else {
-        f32 high = *(f32 *)((u8 *)arg0 + 0x58);
-        f32 low = *(f32 *)((u8 *)arg0 + 0x54);
+        f32 high = box->maxRadius;
+        f32 low = box->minRadius;
         if (low > high) result = low;
         else result = high;
     }
 
-    *(f32 *)((u8 *)arg0 + 0x24) = result;
+    box->radius = result;
     fn_8019BD54(arg0, arg1, arg2, arg3);
 }
 
