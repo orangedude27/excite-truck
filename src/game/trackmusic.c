@@ -211,25 +211,32 @@ long fn_8020F6F8(void) {
 
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void fn_8020F730(void) {
-    long count = gTrackMusicPathList.m_count;
-    long i;
-    lbl_804902C4.m_count = 0;
-    if (count != 0) {
-        for (i = 0; i < count; i++) {
-            long index = lbl_804902C4.m_count;
-            lbl_804902C4.m_count = index + 1;
-            lbl_804902C4.m_entries[index] = i;
-        }
-        for (i = 0; i < lbl_804902C4.m_count; i++) {
-            long index = fn_80129D18(6);
-            long *e = lbl_804902C4.m_entries;
-            long temp = e[i];
-            e[i] = e[index];
-            e[index] = temp;
-        }
+void fn_8020F730(void)
+{
+  long count = gTrackMusicPathList.m_count;
+  long i;
+  long index;
+  lbl_804902C4.m_count = 0;
+  if (count != 0)
+  {
+    for (i = 0; i < count; i++)
+    {
+      long index = lbl_804902C4.m_count;
+      lbl_804902C4.m_count = index + 1;
+      lbl_804902C4.m_entries[index] = i;
     }
-    lbl_8055EEC4 = 0;
+
+    for (i = 0; i < lbl_804902C4.m_count; i++)
+    {
+      long index = fn_80129D18(6);
+      long *e = lbl_804902C4.m_entries;
+      long temp = (0, e[i]);
+      e[i] = e[(long long) index];
+      e[index] = temp;
+    }
+
+  }
+  lbl_8055EEC4 = 0;
 }
 #pragma scheduling on
 #pragma use_lmw_stmw on
@@ -1041,11 +1048,11 @@ extern "C" void fn_8021095C(void) {
 }
 #pragma cplusplus reset
 
-extern long fn_802100AC(void);
+extern long applyTrackMusicRequest(void);
 extern long fn_80012158(void);
 #pragma scheduling invalid_target
 long fn_802111E4(long keyCode) {
-    /* Handle one track-music dash command: 0x126/0x128 move the song selection up/down a row (fn_8020FFE4), 0x125/0x127 step the page or toggle OFF/RANDOM (fn_8020FEF0), 0x53 confirm/apply (call the hook at lbl_8055EED8 then fn_802100AC); 0x113/0x1B are ignored. Handled keys refresh the active entry (fn_80012158) and return 1; all others return 0. */
+    /* Handle one track-music dash command: 0x126/0x128 move the song selection up/down a row (fn_8020FFE4), 0x125/0x127 step the page or toggle OFF/RANDOM (fn_8020FEF0), 0x53 confirm/apply (call the hook at lbl_8055EED8 then applyTrackMusicRequest); 0x113/0x1B are ignored. Handled keys refresh the active entry (fn_80012158) and return 1; all others return 0. */
     switch (keyCode) {
     case 0x126:
         fn_8020FFE4(-1);
@@ -1061,7 +1068,7 @@ long fn_802111E4(long keyCode) {
         break;
     case 0x53:
         ((long (* volatile)(long))lbl_8055EED8)((keyCode - 0x58) == 0);
-        fn_802100AC();
+        applyTrackMusicRequest();
         break;
     case 0x113:
     case 0x1B:
