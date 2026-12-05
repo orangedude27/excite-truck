@@ -148,7 +148,7 @@ tBTA_HH_STATE_TABLE const * const bta_hh_st_tbl[] =
 
 tBTA_HH_CB bta_hh_cb;
 
-void bta_hh_sm_execute(tBTA_HH_DEV_CB *p_cb, UINT16 event, tBTA_HH_DATA *p_data)
+/* HID Host state machine executor: without a device callback report API-level errors to the app, otherwise look up the event in the state table, run the action, and trace state changes. */ void bta_hh_sm_execute(tBTA_HH_DEV_CB *p_cb, UINT16 event, tBTA_HH_DATA *p_data)
 {
 	tBTA_HH_STATE_TABLE const *state_table;
 	UINT8 action;
