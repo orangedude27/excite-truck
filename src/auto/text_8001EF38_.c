@@ -527,7 +527,6 @@ void fn_8001F7E4(s32 counterId, s32 amount) {
         }
         *(s32 *)(sPendingAchievementsBlock + counterId * 4) += amount;
     }
-#undef CanRecordAchievements
 #undef sCapExcitePoints
 #undef sMaxExcitePoints
 #undef GetAchCounterValue
