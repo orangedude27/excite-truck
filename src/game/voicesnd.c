@@ -296,7 +296,7 @@ extern void fn_802E58B8(int);
 extern int strcmp(const char *, const char *);
 #pragma push
 #pragma cplusplus on
-/* Load the value file, copy each "samples" entry's "name" and "volume" into consecutive 0x24-byte records, release the table, then queue the given resource directory. */ extern "C" void fn_8020AAC0(int unused, int directory) {
+/* Load the value file, copy each "samples" entry's "name" and "volume" into consecutive 0x24-byte records, release the table, then queue the given resource directory. */ extern "C" void voiceSndLoadSamples(int unused, int directory) {
     struct List {
         virtual void dummy0();
         virtual void *getAt(int);
