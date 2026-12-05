@@ -316,7 +316,7 @@ void *fn_801B5984(void *node) {
     return node;
 }
 
-void fn_801B59A4(void *arg0, s32 arg1, s32 arg2) {
+void serializeQuadSquares(void *arg0, s32 arg1, s32 arg2) {
     extern u8 gBpxBuildWorkspace[];
     struct Entry { struct Entry *nodes; s32 count; struct Entry *children; } *entry = (struct Entry *)arg0;
     struct Holder { s32 p; } idxHolder;
@@ -345,7 +345,7 @@ void fn_801B59A4(void *arg0, s32 arg1, s32 arg2) {
         *(s32 *)(gBpxBuildWorkspace + 4) += 4;
         w = 0; offset = 0;
         do {
-            fn_801B59A4((u8 *)entry->children + offset, arg1 + 1, childStart++);
+            serializeQuadSquares((u8 *)entry->children + offset, arg1 + 1, childStart++);
             w++; offset += 0xC;
         } while (w < 4);
     }
@@ -523,7 +523,7 @@ void *fn_801B5D30(s32 *arg0)
   *((s32 *) (gBpxBuildWorkspace + 0xC)) = obj->tail;
   *((s32 *) (gBpxBuildWorkspace + 0x14)) = obj->e6ec;
   *((s32 *) (gBpxBuildWorkspace + 0x18)) = obj->q;
-  fn_801B59A4(tmp2, 0, 0);
+  serializeQuadSquares(tmp2, 0, 0);
   fn_80128670(lbl_8055E6F4);
   lbl_8055E6F4 = NULL;
   *arg0 = 0;
