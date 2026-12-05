@@ -10,7 +10,7 @@ extern int fn_801E41E0(void *, int, float);
 extern int fn_801E43BC(void *, float, float);
 extern void fn_802C8E70(void *, float *);
 extern int fn_802C8FF4(float *, float);
-extern void fn_80010724(int, int, void *);
+extern void drawEventMessage(int, int, void *);
 extern void Abend_Panic(char *, ...);
 extern float lbl_805626C0;
 extern float lbl_805626C4;
@@ -39,7 +39,7 @@ int fn_801B64B4(const void *p) {
     case 3:
         fn_802C8E70((void *)((const unsigned char *)p + 4), converted);
         if (fn_802C8FF4(converted, lbl_805626C0) != 0) {
-            fn_80010724((int)converted[0], (int)converted[1], (void *)((const unsigned char *)p + 0x10));
+            drawEventMessage((int)converted[0], (int)converted[1], (void *)((const unsigned char *)p + 0x10));
         }
         return strlen((const char *)((const unsigned char *)p + 0x10)) + 0x11;
     case 4: {

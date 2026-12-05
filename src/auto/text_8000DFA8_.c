@@ -980,7 +980,7 @@ void registerImpairedText(s32 name) {
 #pragma push
 #pragma processor 750
 #pragma paired_single off
-void fn_80010724(s32 x, s32 y, s32 arg2) {
+void drawEventMessage(s32 x, s32 y, s32 arg2) {
     extern s32 fn_8001084C();
     extern s32 fn_80010964(s32);
     extern f32 fn_800109A0(s32);
