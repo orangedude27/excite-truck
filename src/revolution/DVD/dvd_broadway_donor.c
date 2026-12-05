@@ -976,7 +976,7 @@ u32 DVDLowGetCoverRegister(void) {
     return diRegValCache.CoverRegVal;
 }
 
-BOOL DVDLowPrepareCoverRegister(DVDLowCallback callback) {
+/* Asynchronously reads the drive's cover register via a 0x7A DI ioctl into registerBuf for doPrepareCoverRegisterCallback. */ BOOL DVDLowPrepareCoverRegister(DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     s32 rv;
 
