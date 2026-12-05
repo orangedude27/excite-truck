@@ -21,7 +21,7 @@ extern void fn_802E8664(int);
 extern void initControlSlotMap(void);
 #pragma dont_inline getControlScheme
 
-/* One row of the configurable-control table at lbl_802FA190 (17 rows): the name of a
+/* One row of the configurable-control table at gDefaultControls (17 rows): the name of a
    control action ("steer_left", "throttle", "e_brake", ...) and the input binding it
    gets back when the control defaults are restored ("Joy Left", "Button 1", "" = none). */
 typedef struct DefaultControl {
@@ -54,7 +54,7 @@ extern void applyControlDefaults(void *, int, int);
 extern void refreshControlBindings(void *);
   extern void *lbl_8055F18C;
   extern s32 fn_8023DD4C(void);
-  extern char lbl_802FA190[];
+  extern char gDefaultControls[];
   extern s32 stricmp(const char *, const char *);
   extern char lbl_802FA0A8[];
   extern char lbl_80341B9C[];
@@ -418,18 +418,18 @@ char *fn_8023DC38(char *controlName) {
 }
 
 #pragma scheduling invalid_target
-/* Look up a control action by name in the configurable-control table at lbl_802FA190
+/* Look up a control action by name in the configurable-control table at gDefaultControls
    (17 rows of name + default binding) and return a pointer to its row, or 0 when the
    control is not one the player can bind. */
 char *fn_8023DCCC(char *controlName) {
     DefaultControl *entry;
     s32 index;
     s32 moreEntries;
-    entry = (DefaultControl *)&lbl_802FA190;
+    entry = (DefaultControl *)&gDefaultControls;
     index = 0;
 loop_1:
     if (stricmp(entry->name, controlName) == 0) {
-        return (char *)&lbl_802FA190 + (index * sizeof(DefaultControl));
+        return (char *)&gDefaultControls + (index * sizeof(DefaultControl));
     }
     index += 1;
     moreEntries = index < NUM_DEFAULT_CONTROLS;
@@ -504,8 +504,8 @@ extern "C" int fn_8023DD80(void) {
     object = (Interface *)lbl_8055F198;
     query = (int)object->query();
     index = lbl_8055F194;
-    table = (char **)lbl_802FA190;
-    fn_801A7974((char *)local + 0x10, (int)((char **)lbl_802FA190)[index * 2], query);
+    table = (char **)gDefaultControls;
+    fn_801A7974((char *)local + 0x10, (int)((char **)gDefaultControls)[index * 2], query);
     config = (char *)local + 0x38;
     fn_8023E440((char *)local + 0x38, (char *)local + 0x10);
 
@@ -570,7 +570,7 @@ extern "C" int fn_8023DD80(void) {
         *(volatile int *)((char *)local + 0x04) = (int)lbl_8055F19C;
         fn_8023E504(((char *)local + 0x38), (int *)local);
         object = (Interface *)lbl_8055F198;
-        fn_801A7A08((char *)local, (int)((char **)lbl_802FA190)[lbl_8055F194 * 2],
+        fn_801A7A08((char *)local, (int)((char **)gDefaultControls)[lbl_8055F194 * 2],
             (int)object->query());
         refreshControlBindings(lbl_8055F190);
         fn_801808DC();
@@ -734,7 +734,7 @@ extern "C" void refreshControlBindings(void *table) {
 
     fn_8022D76C();
     frame.contextId = *(int *)((char *)table + 0x30);
-    controlEntry = &lbl_802FA190[zero];
+    controlEntry = &gDefaultControls[zero];
     frame.terminator = zero;
     for (row = 0; row < 0x11; row++, controlEntry += 8) {
         UITable_WriteCell(table, row, 0, (long)*(char **)fn_8023DC38(*(char **)controlEntry), 0);
@@ -884,7 +884,7 @@ void fn_8023E550(int record) {
 }
 
   extern s32 fn_8023DD4C(void);
-  extern char lbl_802FA190[];
+  extern char gDefaultControls[];
   extern s32 stricmp(const char *, const char *);
   extern char lbl_802FA0A8[];
   extern char lbl_80341B9C[];
