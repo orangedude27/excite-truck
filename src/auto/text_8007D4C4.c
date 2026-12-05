@@ -1858,7 +1858,7 @@ typedef struct {
    unit does not include the WUD headers. */
 #define WUD_STATE_DELETE_CLEANUP_DATABASE 3
 #define WUD_STATE_DELETE_CLEANUP_SETTING 5
-#define WUDiRemoveDevice fn_8006B598 /* drops a paired device given its BD_ADDR */
+extern int WUDiRemoveDevice(void *bdAddr); /* drops a paired device given its BD_ADDR (SDK name) */
 
 #pragma push
 #pragma dont_inline on
@@ -12748,21 +12748,26 @@ void bta_sys_disable(void) {
     }
 }
 
+#pragma push
+#pragma optimize_for_size on
+#pragma opt_common_subexpr_elimination off
+#pragma opt_strength_reduction off
 tBTM_STATUS BTM_ChangeEScoLinkParms(u16 sco_inx, tBTM_CHG_ESCO_PARAMS *p_parms) {
-    u8 *strBase = lbl_80316570;
-    u8 *pp = (u8 *)p_parms;
     u8 *p_sco;
-    u8 *p_setup;
+    u8 *strBase = lbl_80316570;
+    register u8 *p_setup;
+    u8 *pp = (u8 *)p_parms;
     u16 temp_pkt;
     u16 req;
     if (sco_inx >= 3) {
-        return BTM_WRONG_MODE;
+        goto wrong_mode;
     }
     p_sco = lbl_803C0F78 + sco_inx * 0x34;
     if (*(u16 *)(p_sco + 0x185C) != 4) {
+    wrong_mode:
         return BTM_WRONG_MODE;
     }
-    p_setup = lbl_803C0F78 + 0x1868 + sco_inx * 0x34;
+    p_setup = p_sco + 0x1868;
     if (*(u8 *)(p_sco + 0x1882) == 0 || lbl_803C0F78[0x1908] == 0) {
         *(u16 *)(p_setup + 0xC) = (*(u16 *)(pp + 2) & (*(u16 *)(lbl_803C0F78 + 0x656) & 7));
         if (lbl_803C0F78[0x27C0] >= 3) {
@@ -12771,25 +12776,25 @@ tBTM_STATUS BTM_ChangeEScoLinkParms(u16 sco_inx, tBTM_CHG_ESCO_PARAMS *p_parms) 
         if (btsnd_hcic_change_conn_type(*(u16 *)(p_sco + 0x185E), (*(u16 *)(p_setup + 0xC) << 5) & 0xE0) == 0) {
             return BTM_NO_RESOURCES;
         }
-        return BTM_CMD_STARTED;
+    } else {
+        temp_pkt = (*(u16 *)(lbl_803C0F78 + 0x656) & (req = *(u16 *)(pp + 2))) & 0x3F;
+        if (lbl_803C0F78[0x636] >= 3) {
+            temp_pkt |= ((req | *(u16 *)(lbl_803C0F78 + 0x656)) & 0x3C0);
+        }
+        if (lbl_803C0F78[0x27C0] >= 3) {
+            fn_80070954(0xD0002, strBase + 0x28C, *(u16 *)(p_sco + 0x185E));
+        }
+        if (lbl_803C0F78[0x27C0] >= 3) {
+            fn_800709CC(0xD0002, strBase + 0x8C, *(u32 *)(p_setup + 0), *(u32 *)(p_setup + 4), *(u16 *)(pp + 0), *(u16 *)(p_setup + 0xA), *(pp + 4), temp_pkt);
+        }
+        if (btsnd_hcic_setup_esco_conn(*(u16 *)(p_sco + 0x185E), *(u32 *)(p_setup + 0), *(u32 *)(p_setup + 4), *(u16 *)(pp + 0), *(u16 *)(p_setup + 0xA), *(pp + 4), temp_pkt) == 0) {
+            return BTM_NO_RESOURCES;
+        }
+        *(u16 *)(pp + 2) = temp_pkt;
     }
-    temp_pkt = (((req = *(u16 *)(pp + 2)) & *(u16 *)(lbl_803C0F78 + 0x656)) & 0x3F);
-    if (lbl_803C0F78[0x636] >= 3) {
-        temp_pkt |= ((req | *(u16 *)(lbl_803C0F78 + 0x656)) & 0x3C0);
-    }
-    if (lbl_803C0F78[0x27C0] >= 3) {
-        fn_80070954(0xD0002, strBase + 0x28C, *(u16 *)(p_sco + 0x185E));
-    }
-    if (lbl_803C0F78[0x27C0] >= 3) {
-        fn_800709CC(0xD0002, lbl_80316570 + 0x8C, *(u32 *)(p_sco + 0x1868), *(u32 *)(p_setup + 4), *(u16 *)(pp + 0), *(u16 *)(p_setup + 0xA), *(pp + 4), temp_pkt);
-    }
-    if (btsnd_hcic_setup_esco_conn(*(u16 *)(p_sco + 0x185E), *(u32 *)(p_sco + 0x1868), *(u32 *)(p_setup + 4), *(u16 *)(pp + 0), *(u16 *)(p_setup + 0xA), *(pp + 4), temp_pkt) == 0) {
-        return BTM_NO_RESOURCES;
-    }
-    *(u16 *)(pp + 2) = temp_pkt;
     return BTM_CMD_STARTED;
 }
-
+#pragma pop
 extern u8 lbl_80316834[];
 // Handle eSCO connection change for the matching SCO/eSCO link entry.
 void btm_esco_proc_conn_chg(UINT8 status, UINT16 handle, UINT8 tx_interval, UINT8 retrans_window, UINT16 rx_pkt_len, UINT16 tx_pkt_len) {
