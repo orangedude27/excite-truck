@@ -26212,46 +26212,41 @@ BOOLEAN SDP_DeleteAttribute(UINT32 handle, UINT16 attr_id) {
     return FALSE;
 }
 
-#pragma opt_propagation off
-u8 *sdpu_build_uuid_seq(u8 *out, u32 count, u8 *uuid) {
-    u8 c1C = 0x1C;
-    u8 c1A = 0x1A;
-    u8 c19 = 0x19;
-    u32 i = 0;
-    s32 j;
-    u16 len;
+u8 *sdpu_build_uuid_seq(u8 *out, u16 count, u8 *uuid) {
     u8 *p;
-    u8 *start;
+    u16 xx;
+    u8 *p_len;
 
-    p = out + 1;
-    start = p;
-    *out = 0x35;
-    p++;
-    for (; i < count; i++) {
-        len = *(u16 *)uuid;
-        if (len == 2) {
-            *p++ = c19;
-            *p++ = (u8)(*(u16 *)(uuid + 4) >> 8);
-            *p++ = (u8)*(u16 *)(uuid + 4);
-        } else if (len == 4) {
-            *p++ = c1A;
-            *p++ = (u8)(*(u32 *)(uuid + 4) >> 24);
-            *p++ = (u8)(*(u32 *)(uuid + 4) >> 16);
-            *p++ = (u8)(*(u32 *)(uuid + 4) >> 8);
-            *p++ = (u8)*(u32 *)(uuid + 4);
+    p = out;
+    p_len = ++out;
+    *p = 0x35;
+    out += 1;
+
+    for (xx = 0; xx < count; xx++, uuid += 0x14) {
+        if (*(u16 *)uuid == 2) {
+            *out++ = 0x19;
+            *out++ = (u8)(*(u16 *)(uuid + 4) >> 8);
+            *out++ = (u8)*(u16 *)(uuid + 4);
+        } else if (*(u16 *)uuid == 4) {
+            *out++ = 0x1A;
+            *out++ = (u8)(*(u32 *)(uuid + 4) >> 24);
+            *out++ = (u8)(*(u32 *)(uuid + 4) >> 16);
+            *out++ = (u8)(*(u32 *)(uuid + 4) >> 8);
+            *out++ = (u8)*(u32 *)(uuid + 4);
         } else {
-            *p++ = c1C;
-            j = 0;
-            while (j < (s32)len) {
-                *p++ = uuid[j + 4];
-                j++;
-                len = *(u16 *)uuid;
+            *out++ = 0x1C;
+            {
+                int ijk;
+                for (ijk = 0; ijk < *(u16 *)uuid; ijk++) {
+                    *out++ = uuid[4 + ijk];
+                }
             }
         }
-        uuid += 0x14;
     }
-    *start = (u8)(p - start - 1);
-    return p;
+
+    xx = (u16)(out - p_len - 1);
+    *p_len = (u8)xx;
+    return out;
 }
 #pragma opt_propagation reset
 void sdp_snd_service_search_req(tCONN_CB *p_ccb, u8 num_uuid, u8 *p_uuid_list) {
