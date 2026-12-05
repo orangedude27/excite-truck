@@ -386,7 +386,7 @@ unsigned int fn_8024C768(void)
 
   return ((unsigned int) (((-1) - (var_r16 & 0xFFFF)) | (var_r16 + 1))) >> 0x1FU;
 }
-void fn_8024CAAC(int arg0) {
+void initPlayerSlotNames(int arg0) {
     /* Initialize 4 player/slot entries: copy a resource name (0x12 bytes) into lbl_80498A58, fill/clear per-slot data in lbl_80498AA0, and set the per-slot flag in lbl_8055F2D0. */
     extern char lbl_80498A58[];
     extern char lbl_80498AA0[];
@@ -576,7 +576,7 @@ int fn_8024CC54(void *out, void *arg1, int arg2) {
     args[4] = *(int *)((char *)lbl_802FA54C + 0x10);
     args[1] = (int)(&args[5]);
 
-    fn_8024CAAC(arg2);
+    initPlayerSlotNames(arg2);
     temp_r3 = runDescriptorUiFlow(&args[0], -0x3E7, -0x3E7, 1);
     if (temp_r3 == -1) {
         return 0;
