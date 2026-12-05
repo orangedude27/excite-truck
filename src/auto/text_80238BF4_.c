@@ -13,7 +13,7 @@ extern void fn_8023905C();
 extern s32 fn_80128668(void);
 extern s32 KERNEL_GetTimeMs(void);
 extern void fn_80238FCC(u32, u32);
-extern void *fn_8022EDC4(void);
+extern void *getCurrentUIContext(void);
 extern void fillVertex(void *, s32, f32, f32, f32, f32, f32);
 extern void fn_802C8B98(s32, s32, u16, u16, u16, u16, u16, u16);
 extern void DrawList_SubmitTriangles(void *, s32, u16 *, s32);
@@ -145,7 +145,7 @@ void fn_80238BF4(void *arg0, u8 *arg1) {
     if (c3 > 0) ; else c3 = 0;
     if (c3 < 0xFF) ; else c3 = 0xFF;
     packed = ((u32)c0 << 24) | ((u32)(u8)c1 << 16) | ((u32)(u8)c2 << 8) | (u32)(u8)c3;
-    state = (s32)fn_8022EDC4();
+    state = (s32)getCurrentUIContext();
     fillVertex(&frame.outputs[0], (s32)packed, frame.points[0], frame.points[1], lbl_80563720, lbl_80563720, lbl_80563720);
     fillVertex(&frame.outputs[6], (s32)packed, frame.points[3], frame.points[4], lbl_80563720, lbl_8056372C, lbl_80563720);
     fillVertex(&frame.outputs[12], (s32)packed, frame.points[6], frame.points[7], lbl_80563720, lbl_80563720, lbl_8056372C);

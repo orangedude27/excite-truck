@@ -20,7 +20,7 @@ extern f32 lbl_80563660;
 f64 fn_8002EFB4();
 extern f32 getActiveTimeSeconds();
 extern void fn_80230AB8(u32, u8 *, u8 *, u8 *, u8 *);
-extern void *fn_8022EDC4(void);
+extern void *getCurrentUIContext(void);
 extern f64 lbl_80563650;
 extern s32 sScreenWidth, sScreenHeight;
 extern f32 lbl_80563640, lbl_80563644;
@@ -148,7 +148,7 @@ struct Quad {
     if (flags & 2) { quad.left=x+time*speed; quad.right=quad.left+w; }        // scroll right
     if (flags & 4) z=z+time*speed;                                            // sink away from the screen
     screenLeft=QUAD_SCREEN_L; screenRight=QUAD_SCREEN_R; screenTop=QUAD_SCREEN_T; screenBottom=QUAD_SCREEN_B;
-    fn_802C8B98(-1,(s32)fn_8022EDC4());
+    fn_802C8B98(-1,(s32)getCurrentUIContext());
     colorId=fn_80230B9C(colorId);
     if (flags & 8) { screenLeft-=margin; screenRight+=margin; screenTop-=margin; screenBottom+=margin; }
     if ((flags & 8) || (flags & 0x10)) {
@@ -354,7 +354,7 @@ void drawSolidRect(u32 color, f32 left, f32 top, f32 right, f32 bottom, f32 dept
         u8 pad[4];
         f32 vertex[4][6]; // x, y, z, packed colour, s, t
     } __attribute__((aligned(16))) quad;
-    fn_802C8B98(-1, (s32)fn_8022EDC4());
+    fn_802C8B98(-1, (s32)getCurrentUIContext());
     packedColor = fn_80230B9C(color);
     fillVertex(quad.vertex[0], packedColor, left, top, depth, QUAD_TEX_EMPTY, QUAD_TEX_EMPTY);
     fillVertex(quad.vertex[1], packedColor, right, top, depth, QUAD_TEX_EMPTY, QUAD_TEX_EMPTY);
@@ -435,7 +435,7 @@ void fn_80230B5C(void *out) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 s32 fn_80230B9C(u32 arg0) {
-    /* Unpack a 32-bit RGBA color, scale the top byte by the global brightness at fn_8022EDC4()->+0x30, and repack as RGBA. */
+    /* Unpack a 32-bit RGBA color, scale the top byte by the global brightness at getCurrentUIContext()->+0x30, and repack as RGBA. */
     u8 spB, spA, sp9, sp8;
     void *object;
     f32 scale;
@@ -445,7 +445,7 @@ s32 fn_80230B9C(u32 arg0) {
     sp9 = 0;
     sp8 = 0;
     fn_80230AB8(arg0, &spB, &spA, &sp9, &sp8);
-    object = fn_8022EDC4();
+    object = getCurrentUIContext();
     scale = *(f32 *)((u8 *)object + 0x30);
     encoded = (s32)((f32)spB * scale);
     return (s32)(((u32)encoded << 24) | ((u32)spA << 16) | ((u32)sp9 << 8) | sp8);
@@ -698,7 +698,7 @@ void drawTexturedQuad(void *drawList, s32 packedColor, f32 x, f32 y, f32 w, f32 
     s32 vertexColor;
     f32 z;
 
-    fn_802C8B98((s32)drawList, (s32)fn_8022EDC4());
+    fn_802C8B98((s32)drawList, (s32)getCurrentUIContext());
     vertexColor = fn_80230B9C((u32)packedColor);
     z = lbl_80563614;
     fillVertex(frame.sp20, vertexColor, x, y, z, u0, v0);

@@ -1265,7 +1265,7 @@ extern void setSavedFadeColor(unsigned int);
 extern void HomeMenu_applySavedFade(int);
 extern void fn_8022EDB8(void);
 extern void fn_8022ED00(void *);
-extern void *fn_8022EDC4(void);
+extern void *getCurrentUIContext(void);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -1317,7 +1317,7 @@ extern void *fn_8022EDC4(void);
                 int b,a,c,result;
                 float innerAlpha;
                 pushed=1;
-                src=(struct State *)fn_8022EDC4();
+                src=(struct State *)getCurrentUIContext();
                 state.m = src->m;
                 state.a=src->a; state.b=src->b; state.c=src->c;
                 if (*(float *)((char*)obj+0x20)>=zero) innerAlpha=one-*(float *)((char*)obj+0x20);

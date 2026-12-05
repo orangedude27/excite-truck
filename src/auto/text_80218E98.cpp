@@ -397,7 +397,7 @@ extern "C" s32 fn_80228F40(s32, s32);
 extern "C" s32 fn_80216D28();
 extern "C" s32 fn_80217C4C(s32);
 extern "C" s32 fn_80217D84(s32);
-extern "C" s32 fn_8022EDC4(void);
+extern "C" s32 getCurrentUIContext(void);
 extern "C" void UIContext_combine(void *, s32, s32);
 extern "C" void fn_8022ED00(void *);
 extern "C" void fn_8022EDB8(void);
@@ -1669,7 +1669,7 @@ extern "C" s32 fn_8021A9A4(void *arg0) {
      * translation when the entry is not selected, apply it, then hand the
      * graphic and its box to the drawer callback. */
     struct State { u32 a[12]; f32 x, y, z; } transform;
-    u32 *src = (u32 *)fn_8022EDC4();
+    u32 *src = (u32 *)getCurrentUIContext();
     s32 selected = 0;
     CopyMatrix_8021AA18(transform.a, src);
     CopyVector_8021AA18(transform.a + 9, src + 9);
@@ -2172,7 +2172,7 @@ extern "C" void fn_8021B944(void *arg0) {
     /* If this object has a local UI transform, push it onto the draw-context stack, draw, then restore. */
     u8 localContext[0x40];
     if (*(void **)((u8 *)arg0 + 0x370) != 0) {
-        UIContext_combine(localContext, (s32)*(void **)((u8 *)arg0 + 0x370), fn_8022EDC4());
+        UIContext_combine(localContext, (s32)*(void **)((u8 *)arg0 + 0x370), getCurrentUIContext());
         fn_8022ED00(localContext);
     }
     fn_80219660(arg0);
@@ -2254,7 +2254,7 @@ extern "C" void fn_8021BA64(void *setup, s32 width, s32 arg2, s32 buffer, s32 ar
 #pragma pop
 extern "C" void fn_8022A8E4(s32);
 extern "C" void fn_8021BA64(void *, s32, s32, s32, s32, void *, s32, s32, s32, s32, s32, s32, s32);
-extern "C" s32 fn_8022EDC4(void);
+extern "C" s32 getCurrentUIContext(void);
 extern "C" void UIContext_combine(void *, s32, s32);
 extern "C" void fn_8022ED00(void *);
 extern "C" void fn_8022EDB8(void);
@@ -3249,7 +3249,7 @@ enum IndicatorSide { INDICATOR_LEFT = 0, INDICATOR_RIGHT = 1, INDICATOR_UP = 2, 
  * the left one at leftX and the right one at rightX, both at arrowY, and
  * nothing at all while the widget has no room for them (both x equal).  Each
  * arrow is the blinker art (fn_8021165C) drawn at its natural width and
- * stretched to the current UI scale (the +0x34 of fn_8022EDC4()'s screen) from
+ * stretched to the current UI scale (the +0x34 of getCurrentUIContext()'s screen) from
  * its bottom edge, and is taken from the art's second frame - the lit one -
  * while this widget is the option the screen currently selects.
  *
@@ -3277,7 +3277,7 @@ enum IndicatorSide { INDICATOR_LEFT = 0, INDICATOR_RIGHT = 1, INDICATOR_UP = 2, 
 checked:
     leftArt = fn_8021165C(INDICATOR_LEFT, INDICATOR_SET_BLINKER);
     rightArt = fn_8021165C(INDICATOR_RIGHT, INDICATOR_SET_BLINKER);
-    scale = *(f32 *)((u8 *)fn_8022EDC4() + 0x34);
+    scale = *(f32 *)((u8 *)getCurrentUIContext() + 0x34);
     zero = lbl_805634A8;
     x = zero;
     y = zero;
@@ -6221,7 +6221,7 @@ loop3_test:
     ((void (*)(f32 *, f32 *, s32, s32, f32, f32))screenToCentered)(
         &stack.sp10, &stack.spC, *(s32 *)((u8 *)temp_r25 + 4),
         *(s32 *)((u8 *)temp_r25 + 8), temp_f1, temp_f3);
-    temp_r29 = (void *)fn_8022EDC4();
+    temp_r29 = (void *)getCurrentUIContext();
     temp_r28 = fn_8022EDE4(*(f32 *)((u8 *)temp_r29 + 0x30));
     var_r22 = &stack.sp14;
     var_r23 = &stack.sp2C;
@@ -6818,7 +6818,7 @@ extern "C" void fn_80223C20(void *widget) {
     u8 localContext[0x40];
     *(f32 *)((u8 *)*(void **)((u8 *)widget + 0x260) + 0x30) = 1.0f - *(f32 *)((u8 *)widget + 0x25C);
     if (*(f32 *)((u8 *)*(void **)((u8 *)widget + 0x260) + 0x30) > zero && *(s32 *)((u8 *)widget + 0x250) != 0) {
-        UIContext_combine(localContext, (s32)*(void **)((u8 *)widget + 0x260), fn_8022EDC4());
+        UIContext_combine(localContext, (s32)*(void **)((u8 *)widget + 0x260), getCurrentUIContext());
         fn_8022ED00(localContext);
         gxDrawPicture(*(s32 *)((u8 *)widget + 0x250), 0,
             *(f32 *)((u8 *)widget + 0x244), *(f32 *)((u8 *)widget + 0x248), zero,
@@ -7273,7 +7273,7 @@ extern "C" void fn_802248FC(void *arg0) {
         *(f32 *)(*(u8 **)(self + 0x284) + 0x30) = *(f32 *)(self + 0x268);
     else
         *(f32 *)(*(u8 **)(self + 0x284) + 0x30) = (*(s32 *)(self + 0x248) == 1) ? lbl_805634A4 : lbl_805634A8;
-    UIContext_combine(*(void **)(self + 0x288), fn_8022EDC4(), (s32)*(u32 *)(self + 0x284));
+    UIContext_combine(*(void **)(self + 0x288), getCurrentUIContext(), (s32)*(u32 *)(self + 0x284));
     fn_8022ED00(*(void **)(self + 0x288));
     s32 delta;
     s32 rem;
@@ -7460,7 +7460,7 @@ extern "C" void fn_80224E74(void *this_) {
     f32 yy;
     f32 half = lbl_805634C4;
     if (TB(0x299, u8) != 0) {
-        UIContext_combine(tmp, TB(0x29C, s32), fn_8022EDC4());
+        UIContext_combine(tmp, TB(0x29C, s32), getCurrentUIContext());
         fn_8022ED00(tmp);
     }
     s32 h = ((DummyTextBoxV *)this_)->g28();
@@ -8177,7 +8177,7 @@ extern "C" void fn_80226B6C(void *arg0) {
     *(f32 *)((u8 *)*(void **)(p + 0x248) + 0x28) = y;
 
     if (*(s32 *)(p + 0x244) != 0) {
-        s32 value = fn_8022EDC4();
+        s32 value = getCurrentUIContext();
         UIContext_combine(scratch + 0x30,
                     (s32)*(void **)(p + 0x248), value);
         fn_8022ED00(scratch + 0x30);
@@ -8273,7 +8273,7 @@ extern "C" void fn_80226F94(void *arg0) {
     Widget *widget = (Widget *)arg0;
 
     if (widget->useMatrix != 0) {
-        UIContext_combine(matrixScratch, widget->matrixValue, fn_8022EDC4());
+        UIContext_combine(matrixScratch, widget->matrixValue, getCurrentUIContext());
         fn_8022ED00(matrixScratch);
     }
     screenToCentered(&widget->x, &widget->y, widget->width, widget->height);

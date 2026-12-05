@@ -354,7 +354,7 @@ extern Idx_80235CBC lbl_802FA020;
 __declspec(section ".data") extern float lbl_80558DC4;
 extern float lbl_805636B0;
 extern float lbl_805636B4;
-extern void *fn_8022EDC4(void);
+extern void *getCurrentUIContext(void);
 static inline int is_close(float a, float b) {
     if ((float)__fabs(a - b) <= lbl_80558DC4)
         return 1;
@@ -421,7 +421,7 @@ void drawPicture(int artSet, int pictureIndex, float x, float y, float z) {
   t0 = *(((float *) picture) + 1);
   s0 = *((float *) picture);
   drawHandle = *((int *) (((char *) artSet) + 0x84));
-  drawObj = fn_8022EDC4();
+  drawObj = getCurrentUIContext();
   fn_802C8B98(drawHandle, (int) drawObj);
   color = fn_80230B9C(colorIndex);
   objScale = *((float *) (((char *) drawObj) + 0x38));
@@ -508,7 +508,7 @@ void fn_80235758(int arg0, int arg1, int arg2, float x, float y, float dx, float
     sy = dy; sx = dx;
 
     handle = *(int *)((char *)arg0 + 0x84);
-    obj = fn_8022EDC4();
+    obj = getCurrentUIContext();
     fn_802C8B98(handle, (int)obj);
     index = fn_80230B9C(arg2);
 
@@ -824,7 +824,7 @@ void fn_802361E8(void *obj, int key, int a, int b, int c, int d) {
     dx = (float)c;
     sy = (float)b;
     sx = (float)a;
-    transform = fn_8022EDC4();
+    transform = getCurrentUIContext();
     fn_802C8B98(handle, (int)transform);
     renderIdx = fn_80230B9C(-1);
     is_close = 0;

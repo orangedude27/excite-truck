@@ -48,7 +48,7 @@ extern void fn_80231D84(char *, void *, f32, f32, f32, f32, f32, f32, f32);
 extern u8 lbl_8055F064;
 extern u8 *lbl_8055F068;
 extern s32 lbl_8049846C[];
-extern s32 fn_8022EDC4(void);
+extern s32 getCurrentUIContext(void);
 extern s32 fn_80230B9C(s32);
 extern void fn_802C8B98(s32, s32);
 extern u8 lbl_80497F14[];
@@ -448,7 +448,7 @@ loop_body:
             transform_vec_values((f32 *)arg0, (const f32 *)&sp8, (f32 *)&sp8, x, y, z);
         }
         {
-            f32 rate = *(f32 *)((u8 *)fn_8022EDC4() + 0x38);
+            f32 rate = *(f32 *)((u8 *)getCurrentUIContext() + 0x38);
             f32 ratio;
             rate = (rate > f31) ? rate : f31;
             ratio = f30 / rate;
@@ -461,7 +461,7 @@ loop_body:
         if (arg0 != 0)
             fn_802C8B98(*(s32 *)(*(u8 **)lbl_80497F14 + *(s32 *)record * 0x1C + 8), (s32)arg0);
         else
-            fn_802C8B98(*(s32 *)(*(u8 **)lbl_80497F14 + *(s32 *)record * 0x1C + 8), fn_8022EDC4());
+            fn_802C8B98(*(s32 *)(*(u8 **)lbl_80497F14 + *(s32 *)record * 0x1C + 8), getCurrentUIContext());
         beginDrawListPass(4);
         f25 = *(f32 *)(record + 4);
         f26 = *(f32 *)(record + 8);
@@ -658,7 +658,7 @@ void fn_80232040(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f3
   {
     var_r31 = 2;
   }
-  rate = *((f32 *) (((u8 *) fn_8022EDC4()) + 0x38));
+  rate = *((f32 *) (((u8 *) getCurrentUIContext()) + 0x38));
   tmpRate = ((f32) ((u8 *) arg1)[4]) * farg2;
   temp_f31 = tmpRate * rate;
   fn_80233BF0((u8 *) sp8, (u8 *) arg1, &spC, &sp10, arg3, farg2, farg4);
@@ -680,7 +680,7 @@ void fn_80232040(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f3
     {
       fn_80233DD8((s32 *) var_r29, var_r5 & 0xFFFF);
     }
-    rate = *((f32 *) (((u8 *) fn_8022EDC4()) + 0x38));
+    rate = *((f32 *) (((u8 *) getCurrentUIContext()) + 0x38));
     {
       f32 rateProduct = farg2 * rate;
       ((void (*)(u8 *, u8 *, f32, f32, f32, f32, f32, f32, f32)) lbl_8055B9A8)((u8 *) sp8, var_r29, spC, sp10, farg3, temp_f31, rateProduct, farg4, farg5);
@@ -1029,7 +1029,7 @@ char_test:
     if ((s8)*(volatile u8 *)(text + index) != 0) goto char_body;
 
     height *= extra;
-    return (width + height) * *(f32 *)((u8 *)fn_8022EDC4() + 0x38);
+    return (width + height) * *(f32 *)((u8 *)getCurrentUIContext() + 0x38);
 }
 /* Return a font's height byte (stored at offset 4), used as the glyph size for text layout and scaling. */
 u8 fontGlyphHeight(void *font) {
@@ -1130,7 +1130,7 @@ void fn_80232D3C(u8 *text, s32 font, s32 color, s32 x, s32 flags, f32 y, f32 sca
     sp10 = color;
     fn_80231714(&sp10);
     if ((s8)*pText != 0) {
-        f32 rate = *(f32 *)((u8 *)fn_8022EDC4() + 0x34);
+        f32 rate = *(f32 *)((u8 *)getCurrentUIContext() + 0x34);
         f32 f0 = (f32)*(u8 *)(nFont + 4) * scale;
         f32 fontHeight = f0 * rate;
         applyTextAlignmentOffset(pText, (u8 *)nFont, &sp8, &spC, flags, scale, extra);
@@ -1473,7 +1473,7 @@ extern f32 lbl_80563688;
    string measured by getTextWidth (0x2) or half of that (0x4), and the height
    from the font's own height byte font[4] (0x8), half of it (0x10) or the
    second height byte font[6] (0x20), all scaled by the font scale and the
-   renderer's rate (fn_8022EDC4()'s field 0x38). */
+   renderer's rate (getCurrentUIContext()'s field 0x38). */
 void applyTextAlignmentOffset(u8 *text, u8 *font, f32 *x, f32 *y, s32 flags, f32 scale, f32 extra) {
     u32 codepoint;
     f32 renderRate;
@@ -1493,7 +1493,7 @@ void applyTextAlignmentOffset(u8 *text, u8 *font, f32 *x, f32 *y, s32 flags, f32
         f32 scaledWidth = scale * getTextWidth((s32)font, (char *)text, extra);
         *x -= scaledWidth * lbl_80563688;
     }
-    renderRate = *(f32 *)((u8 *)fn_8022EDC4() + 0x38);
+    renderRate = *(f32 *)((u8 *)getCurrentUIContext() + 0x38);
     if (flags & TEXT_ALIGN_TOP) {
         *y -= renderRate * ((f32)font[4] * scale);
     } else if (flags & TEXT_ALIGN_ASCENT) {
@@ -1505,7 +1505,7 @@ void applyTextAlignmentOffset(u8 *text, u8 *font, f32 *x, f32 *y, s32 flags, f32
 }
 /* Set the current draw color and submit the object to the draw list. */
 void fn_80233DD8(s32 *object, s32 color) {
-    s32 drawContext = fn_8022EDC4();
+    s32 drawContext = getCurrentUIContext();
     gCurrentDrawColor = fn_80230B9C(color);
     fn_802C8B98(*object, (s32)drawContext);
 }

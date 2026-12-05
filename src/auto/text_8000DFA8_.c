@@ -1632,7 +1632,7 @@ void fn_80011280(s32 arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
 #pragma scheduling on
 extern f64 sin(f32);
 extern f64 cos(f32);
-extern s32 fn_8022EDC4(void);
+extern s32 getCurrentUIContext(void);
 extern void fn_802C8B98(s32, s32);
 extern s32 beginMeshPass(s32);
 extern s32 addMeshVertex(s32, s32, f32, f32, f32, f32, f32);
@@ -1684,7 +1684,7 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
   s32 var_r31;
   if (arg1 > 0)
   {
-    fn_802C8B98(arg2, fn_8022EDC4());
+    fn_802C8B98(arg2, getCurrentUIContext());
     fn_801E4F20(arg1 * 4);
     w = farg4;
     temp_f25 = (f32) sin(w);

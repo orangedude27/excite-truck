@@ -29,7 +29,7 @@ extern void *fn_8022EC7C(void);
 extern void *fn_8022ECC0(s32);
 
 /* One entry of the UI draw-context stack (pushed by fn_8022ED00, popped by
- * fn_8022EDB8, current one from fn_8022EDC4); the game names the 0x3c-byte
+ * fn_8022EDB8, current one from getCurrentUIContext); the game names the 0x3c-byte
  * object "UIContext" (lbl_80340344) and allocates it from "UIContext::pool".
  * The matrix is 3x3 row-major; composing two contexts (UIContext_combine) multiplies
  * them (left * right), adds the offsets and multiplies the three factors. */
@@ -216,7 +216,7 @@ void fn_8022EDB8(void) {
     fn_8022ED50(((s32 *)sUIContextList)[1]);
 }
 
-s32 fn_8022EDC4(void) {
+s32 getCurrentUIContext(void) {
     /* Return the value held by the tail node of the UI-context stack (the current UIContext), or 0 when the stack is empty. */
     s32 *tailNode = (s32 *)((s32 *)sUIContextList)[1];
     if (tailNode) return *tailNode;
@@ -297,7 +297,7 @@ void fn_8022EE9C(void) {
 /* Combines two UI draw-contexts into `dst`: the 3x3 matrices multiply
  * (dst->mtx = left->mtx * right->mtx), the draw offsets add and the three
  * factors (brightness, scale, rate) multiply.  Callers build a widget's own
- * context, combine it with the current one (fn_8022EDC4) and push the result
+ * context, combine it with the current one (getCurrentUIContext) and push the result
  * (fn_8022ED00) for the widget to draw in.  When `dst` is one of the inputs
  * every product goes through a temporary first, so nothing is overwritten
  * before the last row that reads it. */

@@ -149,7 +149,7 @@ void Abend_Log(void *);
 
 void *operatorNew(int, const char *);
 void fn_80128668(void *);
-int fn_8022EDC4(void);
+int getCurrentUIContext(void);
 void transformPoint(void *, void *, int);
 /* Add an overlay quad to the global list (lbl_8055F014). Each 0xC-byte
  * "gBack tracker" node (lbl_803403CC) holds {payload, refCount, next}. */
@@ -365,9 +365,9 @@ void fn_8022F824(void *quad) {
 }
 
 /* Copy/configure the transform/related block at +0x24 from src to dst using the
- * current context from fn_8022EDC4, then run the follow-up step fn_80015B20. */
+ * current context from getCurrentUIContext, then run the follow-up step fn_80015B20. */
 void fn_8022F868(void *dst, void *src) {
-    int context = fn_8022EDC4();
+    int context = getCurrentUIContext();
     transformPoint((char *)dst + 0x24, (char *)src + 0x24, context);
     fn_80015B20(dst, src, (void *)context);
 }

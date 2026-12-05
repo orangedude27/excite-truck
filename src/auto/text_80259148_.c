@@ -1300,17 +1300,35 @@ void fn_8025AD3C(float *out, float *a, float *b, float t) {
 void fn_8025AD88(void) { PSVECDotProduct(); }
 
 #pragma scheduling invalid_target
-void fn_8025AD8C(void *unused, float *out, float *a, float *b, float t) {
-    float bx, by, ax, dx, ay, bz, dy, az, dz;
-    float px, py, pz, rx, ry, rz;
-    float max, scale;
-    scale = lbl_80563B14 * t;
-    max = lbl_80563AE0;
-    max = (max < scale) ? max : scale;
-    bx = b[0]; ax = a[0]; by = b[1]; dx = bx - ax;
-    ay = a[1]; bz = b[2]; dy = by - ay; az = a[2]; dz = bz - az;
-    px = max * dx; py = max * dy; rx = ax + px; pz = max * dz;
-    ry = ay + py; out[0] = rx; rz = az + pz; out[1] = ry; out[2] = rz;
+void fn_8025AD8C(void *unused, float *out, float *a, float *b, float t)
+{
+  float bx;
+  float by;
+  float dx;
+  float bz;
+  float ax;
+  float dy;
+  float ay;
+  float az;
+  float dz;
+  float px;
+  float py;
+  float rx;
+  float pz;
+  float ry;
+  float rz;
+  float max;
+  float scale;
+  scale = lbl_80563B14 * t;
+  max = lbl_80563AE0;
+  max = (max < scale) ? (max) : (scale);
+  bx = b[0]; ax = a[0]; by = b[1];
+  dx = ((float) bx) - ax;
+  ay = a[1]; bz = b[2]; dy = by - ay; az = a[2]; dz = bz - az;
+  px = max * dx; py = max * dy; rx = (ax) + (px); pz = max * dz;
+  ry = ay + py; out[0] = rx;
+  ;
+  out[1] = ry; out[2] = az + pz;
 }
 #pragma scheduling on
 float fn_8025ADF4(float value) {
@@ -1321,7 +1339,7 @@ float fn_8025ADF4(float value) {
 extern float lbl_802FA628[5];
 extern char lbl_80345218[];
 extern float lbl_80563B18, lbl_80563B1C, lbl_80563B20, lbl_80563B24, lbl_80563B28, lbl_80563B2C, lbl_80563B30, lbl_8055F39C;
-extern void *fn_8022EDC4(void);
+extern void *getCurrentUIContext(void);
 extern void fn_8025B134(void);
 extern void copyNineWords(void *, const void *);
 extern float fn_8025B0A8(void *);
@@ -1360,7 +1378,7 @@ void fn_8025AE18(void *arg0) {
     float ratio, size, x, z, y, old, t;
     if (*(int *)(obj + 0x50) == -1 || *(unsigned char *)(obj + 0x4A) == 0) return;
     fn_8025B0E8(obj + 0x54, ((void *(*)(void *))fn_8025B134)(obj + 0x84));
-    other = (char *)fn_8022EDC4();
+    other = (char *)getCurrentUIContext();
     x = *(float *)(other + 0x38);
     fn_80144D80(matrix, x, x, x);
     fn_80015B20(obj + 0x54, obj + 0x54, matrix);
