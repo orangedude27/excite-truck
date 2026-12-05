@@ -3335,7 +3335,7 @@ void GXSetCoPlanar(s32 enable) {
  * the same record) and re-fits its screen rectangle for a border of insetX
  * pixels and insetY lines left around the picture.  This is the record the
  * game keeps in gCurrentRenderMode - the five modes at lbl_803038D8..lbl_803039C8
- * and the working copy lbl_804C9724 that fn_802CEAC4 builds - and the fields
+ * and the working copy lbl_804C9724 that gxSelectRenderMode builds - and the fields
  * are the ones the GX setup calls read: +0x04/+0x06/+0x08 are the frame-buffer
  * width, efb height and xfb height GXSetScissor, GXSetDispCopySrc and
  * GXGetYScaleFactor take, and +0x0A/+0x0C is a rectangle origin with its size
