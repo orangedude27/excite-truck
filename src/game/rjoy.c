@@ -110,7 +110,7 @@ int fn_802E77B8(void) { return 0; }
 #undef RJOY_CURVE_AMOUNT
 }
 #pragma scheduling invalid_target
-void fn_802E7920(int arg0) {
+void RjoyUpdateRumble(int arg0) {
     extern int WPADControlMotor(int, int);
     extern int fn_802D9BF0(void);
     extern int KERNEL_GetTimeMs(void);
@@ -525,7 +525,7 @@ void rjoyPollControllers(void) {
                 }
                 record[0x630] = WPADGetDeviceHandle(channel);
                 if (HomeMenu_isActive() == 0)
-                    ((void (*)(int, int))fn_802E7920)(channel, 0x3091);
+                    ((void (*)(int, int))RjoyUpdateRumble)(channel, 0x3091);
                 fn_802E7DDC(record, record + 0xC8);
             }
         } else if (record[0xC4] == 0 && record[0] != 0) {
