@@ -1068,7 +1068,7 @@ long fn_802111E4(long keyCode) {
         break;
     case 0x53:
         ((long (* volatile)(long))lbl_8055EED8)((keyCode - 0x58) == 0);
-        applyTrackMusicRequest();
+        fn_802100AC();
         break;
     case 0x113:
     case 0x1B:
