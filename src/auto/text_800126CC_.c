@@ -20,7 +20,7 @@ extern void *eveCount;
 extern char lbl_80351828[];
 extern void qsort(void *, int, int, void *);
 extern int myoEveCount;
-extern char lbl_8055D500;
+extern char resourcesReady;
 extern char lbl_803518C0[];
 extern void fn_80013A34(void);
 extern void fn_80013618(int);
@@ -112,7 +112,7 @@ extern char lbl_80352AD0[];
 extern char lbl_802FC700[];
 extern void releaseValueFile(void *);
 extern char lbl_8035183C[];
-extern char lbl_8055D500;
+extern char resourcesReady;
 extern int lbl_8055D514;
 #pragma scheduling invalid_target
 void fn_80012794(void) {
@@ -130,7 +130,7 @@ void fn_80012794(void) {
         index++;
     }
     table->count = 0;
-    lbl_8055D500 = 0;
+    resourcesReady = 0;
     lbl_8055D514 = 0;
 }
 #pragma scheduling on
@@ -238,7 +238,7 @@ void loadModeResources(int arg0) {
     }
     fn_80013A34();
     fn_8013C8B8();
-    lbl_8055D500 = 1;
+    resourcesReady = 1;
 }
 
 #pragma cplusplus on
