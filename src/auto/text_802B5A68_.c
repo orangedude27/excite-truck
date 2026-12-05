@@ -177,7 +177,7 @@ s32 fn_802B5B74(void *arg0) {
 /* Advance the debug viewer's selected-object index (lbl_8055FA40) by `delta` modulo 7,
  * skipping indices past the current material set's object count until it is valid
  * or reaches the index-6 sentinel. */
-void fn_802B5C24(s32 delta) {
+void selectNextDebugObject(s32 delta) {
     s32 newIndex;
     s32 sum;
     s32 wrapped;
@@ -195,7 +195,7 @@ void fn_802B5C24(s32 delta) {
 
 /* Advance the debug viewer's selected-object index to the next object (delta +1). */
 void fn_802B5CAC(void) {
-    fn_802B5C24(1);
+    selectNextDebugObject(1);
 }
 
 #pragma push
@@ -2256,7 +2256,7 @@ extern "C" s32 handleDebugViewerInput(s32 inputId) {
         case 0x125:
         case 0x127:
             if (gDebugViewMode == 0)
-                fn_802B5C24(inputId == 0x125U ? -1 : 1);
+                selectNextDebugObject(inputId == 0x125U ? -1 : 1);
             *(s32 *)&gDebugInputState = 8;
             *(u8 *)((u8 *)&gDebugInputState + 0x34) = 0;
             *(s32 *)&gDebugEntryIndex = -1;
