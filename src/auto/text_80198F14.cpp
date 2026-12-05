@@ -1533,7 +1533,7 @@ void fn_8019CE3C(void *shapeNode, s32 object) {
 }
 
 /* Collision objects the influence/collision handlers in this file work on.
-   fn_8019F064 and dispatchShapeInfluence choose a handler from the four-character shape tag
+   dispatchShapeCollision and dispatchShapeInfluence choose a handler from the four-character shape tag
    at +0x18 ('SPHR' sphere, 'TUBE', 'BOX ', 'FLSR' floor, 'RING', 'POLY', 'GRUP'). */
 struct CollisionObject {
     u32 flags;             /* 0x00: which side fn_8019AA34 reports the hit against */
@@ -2614,7 +2614,7 @@ extern "C" void fn_8019F03C(void* sphereShape) {
 }
 #undef gZeroFloat
 
-extern "C" void fn_8019F064(void *arg0, void *arg1) {
+extern "C" void dispatchShapeCollision(void *arg0, void *arg1) {
     /* Dispatch a collision/shape query by the 4-character type tag stored at arg1+0x18. */
     struct DispatchA { virtual void v0(); virtual void v1(); virtual void Call(void *); };
     struct DispatchB { virtual void u0(); virtual void u1(); virtual void Call(void *); };
@@ -2828,29 +2828,81 @@ extern "C" void fn_8019F560(void) {
     fn_8019F1A4();
 }
 
-#pragma scheduling invalid_target
-extern "C" void *fn_8019F564(void *arg0,s32 arg1,const void *arg2,s32 arg3,f32 a,f32 b,f32 c,f32 d,f32 e,f32 f) {
- extern char lbl_80333A58[];
- f32 z, z2, e8; f32 m = (e>f) ? e : f; if(d>m)m=d;
- z=0.0f;
- *(s32*)((u8*)arg0+0xC)=arg1;*(s32*)((u8*)arg0+4)=arg3;*(s32*)((u8*)arg0+8)=0;
- *(s32*)((u8*)arg0+0x18)=0x53504852;*(f32*)((u8*)arg0+0x10)=a;*(f32*)((u8*)arg0+0x14)=b;
- *(s32*)((u8*)arg0+0x20)=100;*(s32*)((u8*)arg0+0x1C)=0;*(void**)arg0=&lbl_80333B48;
- *(f32*)((u8*)arg0+0x24)=0.5f*m;
- *(f32*)((u8*)arg0+0x34)=z;*(f32*)((u8*)arg0+0x38)=z;*(f32*)((u8*)arg0+0x3C)=z;*(f32*)((u8*)arg0+0x40)=z;
- *(f32*)((u8*)arg0+0x44)=z;*(f32*)((u8*)arg0+0x48)=z;*(u8*)((u8*)arg0+0x4C)=0;*(f32*)((u8*)arg0+0x50)=z;
- *(f32*)((u8*)arg0+0x28)=*(f32*)arg2;*(f32*)((u8*)arg0+0x2C)=*(f32*)((u8*)arg2+4);*(f32*)((u8*)arg0+0x30)=*(f32*)((u8*)arg2+8);
- if(arg3)fn_8019EECC((void*)arg3,(Vec*)((u8*)arg0+0x28));
- e8=0.5f;
- z2=0.0f;
- *(void**)arg0=&lbl_80333A58;*(f32*)((u8*)arg0+0x54)=c;
- *(f32*)((u8*)arg0+0x58)=e8*d;*(f32*)((u8*)arg0+0x5C)=e8*e;*(f32*)((u8*)arg0+0x60)=e8*f;
- *(f32*)((u8*)arg0+0x64)=z2;*(f32*)((u8*)arg0+0x68)=z2;*(f32*)((u8*)arg0+0x6C)=z2;*(f32*)((u8*)arg0+0x70)=z2;
- *(f32*)((u8*)arg0+0x74)=z2;*(f32*)((u8*)arg0+0x78)=z2;*(f32*)((u8*)arg0+0x7C)=z2;*(f32*)((u8*)arg0+0x80)=z2;
- *(f32*)((u8*)arg0+0x84)=z2;*(f32*)((u8*)arg0+0x88)=z2;*(f32*)((u8*)arg0+0x8C)=z2;*(f32*)((u8*)arg0+0x90)=z2;
- *(f32*)((u8*)arg0+0x94)=z2;*(f32*)((u8*)arg0+0x98)=z2;*(f32*)((u8*)arg0+0x9C)=z2;*(f32*)((u8*)arg0+0xA0)=z2;
- *(f32*)((u8*)arg0+0xA4)=z2;*(f32*)((u8*)arg0+0xA8)=z2;*(f32*)((u8*)arg0+0xAC)=z2;*(f32*)((u8*)arg0+0xB0)=z2;
- *(f32*)((u8*)arg0+0xB4)=z2;*(f32*)((u8*)arg0+0xB8)=z2;*(f32*)((u8*)arg0+0xBC)=z2;*(f32*)((u8*)arg0+0xC0)=z2;return arg0;
+#pragma processor 750
+#pragma scheduling on
+extern "C" void *fn_8019F564(void *arg0, s32 arg1, const void *arg2, s32 arg3, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f)
+{
+  extern char lbl_80333A58[];
+  f32 m = (e > f) ? e : f;
+  if (d > m)
+  {
+    m = d;
+  }
+  *((s32 *) (((u8 *) arg0) + 0xC)) = arg1;
+  *((s32 *) (((u8 *) arg0) + 4)) = arg3;
+  *((s32 *) (((u8 *) arg0) + 8)) = 0;
+  *((s32 *) (((u8 *) arg0) + 0x18)) = 0x53504852;
+  *((f32 *) (((u8 *) arg0) + 0x10)) = a;
+  *((f32 *) (((u8 *) arg0) + 0x14)) = b;
+  *((s32 *) (((u8 *) arg0) + 0x20)) = 100;
+  *((s32 *) (((u8 *) arg0) + 0x1C)) = 0;
+  {
+    f32 pz;
+    f32 py;
+    f32 px;
+    f32 rad;
+    px = *((f32 *) arg2);
+    py = *((f32 *) (((u8 *) arg2) + 4));
+    pz = *((f32 *) (((u8 *) arg2) + 8));
+    rad = 0.5f * m;
+    *((void **) arg0) = lbl_80333B48;
+    *((f32 *) (((u8 *) arg0) + 0x24)) = rad;
+    *((f32 *) (((u8 *) arg0) + 0x34)) = 0.0f;
+    *((f32 *) (((u8 *) arg0) + 0x38)) = 0.0f;
+    *((f32 *) (((u8 *) arg0) + 0x3C)) = 0.0f;
+    *((f32 *) (((u8 *) arg0) + 0x40)) = 0.0f;
+    *((f32 *) (((u8 *) arg0) + 0x44)) = 0.0f;
+    *((f32 *) (((u8 *) arg0) + 0x48)) = 0.0f;
+    *((u8 *) (((u8 *) arg0) + 0x4C)) = 0;
+    *((f32 *) (((u8 *) arg0) + 0x50)) = 0.0f;
+    *((f32 *) (((u8 *) arg0) + 0x28)) = px;
+    *((f32 *) (((u8 *) arg0) + 0x2C)) = py;
+    *((f32 *) (((u8 *) arg0) + 0x30)) = pz;
+  }
+  if (arg3)
+  {
+    fn_8019EECC((void *) arg3, (Vec *) (((u8 *) arg0) + 0x28));
+  }
+  *((void **) arg0) = &lbl_80333A58;
+  *((f32 *) (((u8 *) arg0) + 0x54)) = c;
+  *((f32 *) (((u8 *) arg0) + 0x58)) = 0.5f * d;
+  *((f32 *) (((u8 *) arg0) + 0x5C)) = 0.5f * e;
+  *((f32 *) (((u8 *) arg0) + 0x60)) = 0.5f * f;
+  *((f32 *) (((u8 *) arg0) + 0x64)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0x68)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0x6C)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0x70)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0x74)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0x78)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0x7C)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0x80)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0x84)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0x88)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0x8C)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0x90)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0x94)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0x98)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0x9C)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0xA0)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0xA4)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0xA8)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0xAC)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0xB0)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0xB4)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0xB8)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0xBC)) = 0.0f;
+  *((f32 *) (((u8 *) arg0) + 0xC0)) = 0.0f;
+  return arg0;
 }
 extern "C" void fn_8019F6F0(void *arg0) {
     /* Reset object fields by reinitializing its base state and zeroing the float block at +0x64..+0xC0. */
