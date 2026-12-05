@@ -75,6 +75,8 @@ void Channel::InitParam(ChannelCallback callback, u32 callbackArg) {
 }
 
 void Channel::Update(bool periodic) {
+    // Update the channel's voice: combines envelope, LFO, sweep and user
+    // settings into volume/pitch/pan/send parameters and pushes them to it.
     if (!mActiveFlag) {
         return;
     }
