@@ -726,6 +726,7 @@ void StrmPlayer::FreeChannels() {
 }
 
 void StrmPlayer::ForceStop() {
+    /* Stop the voice and leave the started list... */
     {
         ut::AutoInterruptLock lock;
         if (mVoice != NULL) {
@@ -738,18 +739,20 @@ void StrmPlayer::ForceStop() {
         }
     }
 
+    /* ...cancel the pending load, and give the queued load commands back. */
     mCallback->CancelLoading(reinterpret_cast<u32>(this), mCallbackData);
 
     {
         ut::AutoInterruptLock lock;
 
         while (!mFillBufferCommandList.IsEmpty()) {
-            LoadCommand& param = mFillBufferCommandList.GetFront();
+            LoadCommand& cmd = mFillBufferCommandList.GetFront();
             mFillBufferCommandList.PopFront();
-            mFreeLoadCommandList.PushBack(&param);
+            mFreeLoadCommandList.PushBack(&cmd);
         }
     }
 
+    /* Release the DSP channels and mark the player inactive. */
     FreeChannels();
     mActiveFlag = false;
 }
