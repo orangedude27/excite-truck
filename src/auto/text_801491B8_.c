@@ -1964,7 +1964,7 @@ extern s32 fn_80145E70(void *);
 extern void *initPlaceBonusEntry(void *, s32);
 extern void *fn_8014E3CC(void *, s32);
 extern void *fn_8014E4BC(void *);
-extern void *fn_8014E154(void *, s32);
+extern void *destroyRaceEntry(void *, s32);
 extern void **__AXFXGetLfoSinTable_801769CC(void);
 extern void *fn_8001285C(void *);
 extern void fn_8002F53C(void *, ...);
@@ -2045,7 +2045,7 @@ extern "C" void *createBetamaster(void) {
             *(s32 *)(obj + 0x9DC) = manager->get((char *)strings + 0x418, 3);
             obj[0x8F4] = 1;
         }
-        ((void (*)(void *, void *, void *, s32, s32))fn_8002F53C)(obj + 0x9E4, initPlaceBonusEntry, fn_8014E154, 0xC0, 8);
+        ((void (*)(void *, void *, void *, s32, s32))fn_8002F53C)(obj + 0x9E4, initPlaceBonusEntry, destroyRaceEntry, 0xC0, 8);
         betamasterInstance = obj;
         lbl_8055E238 = fn_80145E70(strings + 0x424);
         lbl_8055E23C = fn_80145E70(strings + 0x430);
@@ -2072,7 +2072,7 @@ extern void fn_80128670(long);
 #pragma cplusplus on
 extern "C" void fn_80128670(s32);
 extern "C" void fn_80128668(void *);
-extern "C" void *fn_8014E154(void *object, s32 shouldFree) {
+extern "C" void *destroyRaceEntry(void *object, s32 shouldFree) {
     /* One of the 8 per-car race entries the betarace manager builds at
      * +0x9E4 (createBetamaster).  initPlaceBonusEntry loads its place-bonus item list
      * (place_bonus.val) into items/itemCount with operatorNewArray. */
@@ -2601,8 +2601,8 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
         betamasterInstance = 0;
         fn_80167838();
         fn_8016A68C();
-        /* the 8 race entries themselves, through their cleanup fn_8014E154 */
-        __array_delete(master+0x9e4,(void *)fn_8014E154,0xc0,8);
+        /* the 8 race entries themselves, through their cleanup destroyRaceEntry */
+        __array_delete(master+0x9e4,(void *)destroyRaceEntry,0xc0,8);
         /* the coin file was there: release its object and stop the coin system */
         if (master+0x8f4 && *(u8 *)(master+0x8f4)) {
             object = *(Cleanup8014E9C4 **)(master+0x9d8);
@@ -2772,8 +2772,8 @@ extern "C" void *deleteBetaMaster(char *master, s32 shouldFree) {
         betamasterInstance = 0;
         fn_80167838();
         fn_8016A68C();
-        /* the 8 race entries themselves, through their cleanup fn_8014E154 */
-        __array_delete(master+0x9e4,(void *)fn_8014E154,0xc0,8);
+        /* the 8 race entries themselves, through their cleanup destroyRaceEntry */
+        __array_delete(master+0x9e4,(void *)destroyRaceEntry,0xc0,8);
         /* the coin file was there: release its object and stop the coin system */
         if (master+0x8f4 && *(u8 *)(master+0x8f4)) {
             object = *(Cleanup8014E9C4 **)(master+0x9d8);
