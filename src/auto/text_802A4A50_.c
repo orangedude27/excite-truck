@@ -823,9 +823,8 @@ void *fn_802A5AE8(void *arg0, s32 arg1, s32 arg2) {
 extern s32 lbl_804BCFA8[];
 extern s32 lbl_8055F890;
 s32 fn_802A7680(s32);
-#pragma scheduling invalid_target
+#pragma scheduling 603
 s32 fn_802A5B8C(s32 arg0, s32 arg1) {
-#pragma scheduling invalid_target
     s32 *p = (s32 *)arg0;
     s32 temp;
     if (arg0 != 0) {
