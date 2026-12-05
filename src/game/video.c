@@ -44,7 +44,7 @@ extern char lbl_8034CB68[];
 #include <revolution/GX/GXTev.h>
 #include <revolution/GX/GXAttr.h>
 #include <revolution/GX/GXPixel.h>
-extern void *lbl_8055FEE8;
+extern void *gSimpleHeap;
 extern void fn_802D3144(void);
 extern void GXSetNumIndStages(u8);
 extern void GXSetTevDirect(GXTevStageID);
@@ -800,7 +800,7 @@ void *fn_802E0C04(u32 size) {
     best = 0x7FFFFFFF;
     bestLink = 0;
     result = 0;
-    head = (int *)lbl_8055FEE8;
+    head = (int *)gSimpleHeap;
     needed = *(volatile int *)((char *)head + 4);
     link = (char *)head + 8;
     {
@@ -859,7 +859,7 @@ void fn_802E0D44(u32 size)
   u8 **anchor;
   u8 **scan;
   u32 align;
-  head = (u8 *) lbl_8055FEE8;
+  head = (u8 *) gSimpleHeap;
   align = *((u32 *) (head + 4));
   new_var = 4;
   link = (u8 **) (head + 12);
@@ -990,10 +990,10 @@ extern void fn_801176FC(s32, void *);
         *(void **)((char *)heapHead + 8) = freeBlock;
         *(u8 *)heapHead = 1;
     }
-    lbl_8055FEE8 = heapHead;
+    gSimpleHeap = heapHead;
 }
 
-/* Destroys the SimpleHeap (lbl_8055FEE8): if any block is still handed out it
+/* Destroys the SimpleHeap (gSimpleHeap): if any block is still handed out it
  * first dumps the heap -- "SimpleHeap dump: ~SimpleHeap", then every allocated
  * and every free block with its user pointer and size and the two totals in K
  * -- and panics with "SimpleHeap Destroyed with pending allocations". Either
@@ -1004,7 +1004,7 @@ extern void fn_801176FC(s32, void *);
     register SimpleHeapBlock *block;
     register SimpleHeap *heap;
     register unsigned int freeBytes;
-    heap = (SimpleHeap *)lbl_8055FEE8;
+    heap = (SimpleHeap *)gSimpleHeap;
     if (heap != 0) {
         if (heap->allocList != 0) {
             Abend_Log(lbl_8034BBA8, lbl_8034BB1C); /* "SimpleHeap dump: %s", "~SimpleHeap" */
@@ -1030,7 +1030,7 @@ extern void fn_801176FC(s32, void *);
         }
         fn_80128668((void *)heap);
     }
-    lbl_8055FEE8 = 0;
+    gSimpleHeap = 0;
     fn_80128670(lbl_8055FEEC);
     lbl_8055FEEC = 0;
 }
@@ -1330,7 +1330,7 @@ extern void *fn_802E0C04(u32);
 extern void fn_802E0D44(u32);
 extern char lbl_8034CBD0[];
 extern u8 lbl_8055D150, lbl_8055D158, lbl_8055D160;
-extern void *lbl_8055FEE8, *lbl_8055FEEC;
+extern void *gSimpleHeap, *lbl_8055FEEC;
 /* Movie-layer query stub: always answers 0.  The movie player's wrapper
  * fn_802ED040 hands it the handle stored in its MoviePlayInfo record (the one
  * fn_802E11A4 opened) and drops the answer, so whatever movie state this would
