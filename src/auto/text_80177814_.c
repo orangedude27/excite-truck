@@ -4,7 +4,7 @@
 extern void *lbl_8055E430;
 extern char lbl_8055E45D;
 extern char lbl_8055E45F;
-extern int lbl_8055E450;
+extern int gameStateBlock;
 extern int lbl_8055E8F8;
 #include <revolution/MTX/vec.h>
 extern int lbl_8055E43C;
@@ -1173,7 +1173,7 @@ int __repair_result_value;
     if (version > 1) value = version;
     lbl_8055E440 = value; lbl_8055E444 = (void *)value;
     fn_80267420();
-    lbl_8055E450 = fn_801284E8(table + 0x23C, lbl_8055E3CC + 0x2EE8);
+    gameStateBlock = fn_801284E8(table + 0x23C, lbl_8055E3CC + 0x2EE8);
     fn_801AD5EC(); PumpSystemTasks(); fn_801B2320(); fn_801C4B10();
     field = (int *)(base + 0x2C0);
     *((unsigned char *)field + 0x14) = 1;
@@ -1286,8 +1286,8 @@ extern "C" void globalShutdown(void) {
     fn_80177A18();
     fn_801B537C(fn_80178C4C);
     fn_801E1D9C(); fn_8026785C(); fn_8017D334();
-    fn_80128658(lbl_8055E450);
-    lbl_8055E450 = 0;
+    fn_80128658(gameStateBlock);
+    gameStateBlock = 0;
     index = 0;
     elementOffset = 0;
     while (index < registeredElementCount) {
@@ -1609,7 +1609,7 @@ void DBPrintf_801797A8(const char *format, ...) {
 }
 
 extern int lbl_804305A0[];
-extern int lbl_8055E450;
+extern int gameStateBlock;
 /* Record an event for a slot id: store the packed (event type << 16 | parameter) word, then return and bump that slot's queued-event count. */
 int fn_801797F8(int slotId, int eventType, int param) {
     int (*table)[2];
@@ -1633,7 +1633,7 @@ void *fn_80179824(void) {
     extern float lbl_80561B6C;
     extern float sCurrentGameTime;
     register int *tbl = lbl_80430590;
-    register char *p = (char *)lbl_8055E450;
+    register char *p = (char *)gameStateBlock;
     char *arg;
     char *q;
     int *e;
@@ -1796,7 +1796,7 @@ int __repair_constant = 6;
 /* Return a pointer to the per-racer state block at offset 0x2EE8 of the global race-state buffer
    (the same sub-block fn_80179824 passes to each racer's virtual method). */
 int fn_80179CB0(void) {
-#define gRaceBuffer lbl_8055E450
+#define gRaceBuffer gameStateBlock
     return gRaceBuffer + 0x2EE8;
 #undef gRaceBuffer
 }

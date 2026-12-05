@@ -1004,18 +1004,18 @@ extern "C" void fn_801B196C(s32 arg0, s32 arg1) {
         virtual void d2(void *, f32 *, s32);
     };
     void *self = (void *)arg0;
-    void *entity = *(void **)((u8 *)self + 0x5C);
-    Manager *manager;
-    Object *object;
+    register void *entity = *(void **)((u8 *)self + 0x5C);
+    register Manager *manager;
+    register f32 scale;
     f32 *data;
-    f32 scale;
-    f32 bx54;
-    f32 bx58;
-    f32 bx5c;
+    Object *object;
     f32 dx;
+    f32 bx58;
+    f32 bx98;
+    register f32 bx54;
     f32 dy;
     f32 bx94;
-    f32 bx98;
+    register f32 bx5c;
     f32 x;
     f32 bx9c;
     f32 dz;
@@ -1031,18 +1031,18 @@ extern "C" void fn_801B196C(s32 arg0, s32 arg1) {
     bx58 = *(f32 *)((u8 *)data + 0x58);
     bx5c = *(f32 *)((u8 *)data + 0x5C);
     dx = bx54 * scale;
-    dy = bx58 * scale;
     bx94 = *(f32 *)((u8 *)data + 0x94);
+    dy = scale * bx58;
     bx98 = *(f32 *)((u8 *)data + 0x98);
     x = bx94 + dx;
-    bx9c = *(f32 *)((u8 *)data + 0x9C);
     dz = bx5c * scale;
-    y = bx98 + dy;
+    y = ((bx98)) + ((dy));
+    bx9c = *(f32 *)((u8 *)data + 0x9C);
     z = bx9c + dz;
     points[2] = x;
-    points[0] = x;
-    points[3] = y;
     points[4] = z;
+    points[3] = y;
+    points[0] = x;
     points[1] = z;
     manager = (Manager *)fn_80156A40();
     result = manager->d3(*(s32 *)((u8 *)self + 0x60));
@@ -1190,23 +1190,22 @@ extern "C" void fn_801B1B30(void *arg0) {
     s32 temp_r3_4;
     s32 temp_r3_7;
     s32 temp_r3_8;
-    s32 var_r27;
     s32 var_r29;
-    s32 var_r29_2;
-    s32 var_r31;
+    long var_r31;
     s32 var_r3;
     s32 var_r4;
     u32 var_ctr;
-    void **temp_r28;
-    void **temp_r3;
     u8 *temp_r27;
+    void **temp_r3;
     void *temp_r3_2;
     void *temp_r3_5;
     void *temp_r3_6;
     void *temp_r3_9;
     void *temp_r4;
     void *temp_r4_2;
+    s32 var_r27;
     void *object;
+    s32 var_r29_2;
     temp_f31 = sCurrentGameTime;
     temp_r4 = M2C_FIELD(arg0, void **, 0x5C);
     M2C_FIELD(arg0, f32 *, 0x18) = (f32) (temp_f31 - M2C_FIELD(arg0, f32 *, 0x70));
@@ -1260,12 +1259,12 @@ extern "C" void fn_801B1B30(void *arg0) {
     fn_801353C4(M2C_FIELD(arg0, void **, 0x3C), stack.points);
     temp_r3_6 = M2C_FIELD(arg0, void **, 0x58);
     if ((s32) M2C_FIELD(temp_r3_6, u8 *, 0x64) != 0) {
-        if ((s32) M2C_FIELD(arg0, volatile u8 *, 0x78) == 0) {
+        if ((s32) M2C_FIELD(arg0, u8 *, 0x78) == 0) {
             M2C_FIELD(arg0, s32 *, 0x74) = (s32) M2C_FIELD(arg0, s32 *, 0x60);
         }
     } else {
         temp_r3_7 = ((s32 (*)(void *, void *))fn_801363A0)(temp_r3_6, (u8 *)temp_r3_6 + 4);
-        if ((s32) M2C_FIELD(arg0, volatile u8 *, 0x78) == 0) {
+        if ((s32) M2C_FIELD(arg0, u8 *, 0x78) == 0) {
             M2C_FIELD(arg0, s32 *, 0x74) = temp_r3_7;
         }
     }
@@ -1276,29 +1275,24 @@ extern "C" void fn_801B1B30(void *arg0) {
     if (var_r4 != 0) {
         var_r4_2 = (u8 *)lbl_80435BE8;
         temp_f1_2 = temp_f31 - stack.sp8;
-        if ((u32) M2C_FIELD(&lbl_80435BE8, u32 *, 0x40) < 8U) {
+        if ((u32) lbl_80435BE8[16] < 8U) {
             stack.sp10 = M2C_FIELD(arg0, s32 *, 0x60);
-            var_ctr = M2C_FIELD(&lbl_80435BE8, u32 *, 0x40);
+            var_ctr = lbl_80435BE8[16];
             var_r3 = 0;
             stack.sp14 = temp_f1_2;
-            if ((s32) M2C_FIELD(&lbl_80435BE8, u32 *, 0x40) > 0) {
-loop_25:
-                if (!(M2C_FIELD(var_r4_2, f32 *, 4) > temp_f1_2)) {
-                    var_r4_2 += 8;
-                    var_r3 += 1;
-                    var_ctr -= 1;
-                    if (var_ctr != 0U) {
-                        goto loop_25;
-                    }
+            for (; var_r3 < (s32) var_ctr; var_r3++) {
+                if (M2C_FIELD(var_r4_2, f32 *, 4) > temp_f1_2) {
+                    break;
                 }
+                var_r4_2 += 8;
             }
             temp_r27 = (u8 *)lbl_80435BE8 + (var_r3 * 8);
-            memmove(temp_r27 + 8, temp_r27, (M2C_FIELD(&lbl_80435BE8, u32 *, 0x40) - var_r3) * 8);
+            memmove(temp_r27 + 8, temp_r27, (var_ctr - var_r3) * 8);
             M2C_FIELD(temp_r27, s32 *, 0) = stack.sp10;
             M2C_FIELD(temp_r27, f32 *, 4) = stack.sp14;
-            M2C_FIELD(&lbl_80435BE8, u32 *, 0x40) = (u32) (M2C_FIELD(&lbl_80435BE8, u32 *, 0x40) + 1);
+            lbl_80435BE8[16] = lbl_80435BE8[16] + 1;
         }
-        if ((s32) M2C_FIELD(arg0, volatile u8 *, 0x78) == 0) {
+        if ((s32) M2C_FIELD(arg0, u8 *, 0x78) == 0) {
             M2C_FIELD(arg0, s32 *, 0x74) = (s32) lbl_8055E688;
         }
     }
@@ -1915,7 +1909,7 @@ typedef struct { u32 a, b; } WordPair_801B2D28;
 extern "C" s32 fn_801B2F40(s32);
 extern "C" f32 fn_801B306C(void);
 extern "C" void *fn_801B307C(void);
-/* Fill the global race-state buffer (lbl_8055E450) with a snapshot of the race:
+/* Fill the global race-state buffer (gameStateBlock) with a snapshot of the race:
  * clear the 0x1C-byte info block at +0x560 and store the progress snapshot,
  * lead deity slot, contest lap count, scheduled deadline and finishing flags;
  * copy one 0x38-byte per-racer record from each deity's state block into the
