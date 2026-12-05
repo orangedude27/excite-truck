@@ -514,7 +514,7 @@ extern "C" s32 IOS_Ioctlv(s32, s32, s32, s32, void *);
 extern "C" s32 IOS_IoctlvAsync(s32, s32, s32, s32, void *, void *, void *);
 extern "C" void *lbl_8055DD74;
 extern "C" void *lbl_8055DD80;
-extern "C" s32 fn_800BAA8C(s32, void *);
+extern "C" s32 sdCommandAsyncComplete(s32, void *);
 
   namespace homebutton {
   namespace gui {
@@ -14206,7 +14206,7 @@ extern "C" u8 fn_800BA974(s32 arg0, u8 *arg1, s32 arg2) {
 /* Completion callback for an asynchronous SD-card IOS ioctl: report/complete
  * the command's result, clear the one-request busy flag, call the user callback
  * and free the request block. */
-extern "C" s32 fn_800BAA8C(s32 result, void *request) {
+extern "C" s32 sdCommandAsyncComplete(s32 result, void *request) {
     #define SDCB_HEAP       lbl_80559248    /* SD library heap */
     #define SDCB_BUSY       lbl_8055DD6C    /* "one request at a time" flag */
     #define SDCB_STATUS     lbl_8055DD68    /* status word: 0x10000 once the card was set up */
@@ -14668,7 +14668,7 @@ struct SDCmdBlock {
     s32 field20;     /* 0x20 */
 };
 
-/* The 0x1c byte block fn_800BAA8C is called back with when a request was left
+/* The 0x1c byte block sdCommandAsyncComplete is called back with when a request was left
    running: what to report, what to copy out and what to free. */
 struct SDCmdRequest {
     s32 callback;    /* 0x00 called with (result, callbackArg) */
@@ -27798,11 +27798,11 @@ extern "C" const char sConsoleSourceFile[];
 extern "C" const char lbl_8031EA90[];
 extern "C" void fn_800A71D0(void *, s32);
 
-/* Sends an SD command via IOS ioctlv 7 (sync or async): builds a 0x40-byte command block plus a 6-entry ioctlv vector in the shared buffer, and when callback is set allocates an async request for fn_800BAA8C and leaves it running; otherwise issues a synchronous ioctlv, copies the first response word to responseOut if provided, and frees the command block on the sync/error path. */ extern "C" s32 sdCommandIoctlv(s32 fd, s32 command, s32 type, s32 responseKind, s32 argument, s32 dataBuffer, s32 count, s32 blockSize, s32 writeFlag, s32 responseOut, s32 callback, s32 callbackArg) {
+/* Sends an SD command via IOS ioctlv 7 (sync or async): builds a 0x40-byte command block plus a 6-entry ioctlv vector in the shared buffer, and when callback is set allocates an async request for sdCommandAsyncComplete and leaves it running; otherwise issues a synchronous ioctlv, copies the first response word to responseOut if provided, and frees the command block on the sync/error path. */ extern "C" s32 sdCommandIoctlv(s32 fd, s32 command, s32 type, s32 responseKind, s32 argument, s32 dataBuffer, s32 count, s32 blockSize, s32 writeFlag, s32 responseOut, s32 callback, s32 callbackArg) {
     /* RealName: SD_CommandIoctlv (sends an SD command via IOS ioctlv 7, sync or async)
      * Builds a 0x40-byte command block and a 6-entry ioctlv vector in the shared
      * lbl_8055DD80 buffer (request block + response buffer lbl_8055DD74). When callback
-     * is non-zero, allocates a 0x1c-byte async request for fn_800BAA8C and leaves it
+     * is non-zero, allocates a 0x1c-byte async request for sdCommandAsyncComplete and leaves it
      * running; otherwise issues a synchronous ioctlv and copies the first response word
      * to responseOut if provided. Frees the command block on the synchronous/error path. */
     const char *messages = lbl_8031B838;
@@ -27858,7 +27858,7 @@ extern "C" void fn_800A71D0(void *, s32);
         asyncReq[5] = responseOut;
         asyncReq[3] = command;
         asyncReq[6] = (s32)cmdBuf;
-        result = IOS_IoctlvAsync(fd, 7, inCount, outCount, lbl_8055DD80, (void *)fn_800BAA8C, asyncReq);
+        result = IOS_IoctlvAsync(fd, 7, inCount, outCount, lbl_8055DD80, (void *)sdCommandAsyncComplete, asyncReq);
         if (result != 0) {
             OSReport(messages + 0x19c, result);
         }
@@ -27889,7 +27889,7 @@ extern "C" s32 IOS_IoctlAsync(s32, s32, void *, s32, void *, s32, void *, void *
  * 0x10-byte response comes back in the library's shared buffer lbl_8055DD74,
  * from where it is copied to the caller's "response" (four words).
  * Without "callback" this waits for IOS to finish the request; with one the
- * request is left running and fn_800BAA8C copies the response out, calls
+ * request is left running and sdCommandAsyncComplete copies the response out, calls
  * callback(callbackArg) and frees both blocks - so this frees the request
  * block itself only when the request never got going (no response, no
  * callback, or IOS refused it).  A command that moves data (the 0x19 write of
@@ -27934,7 +27934,7 @@ extern "C" s32 runSdCardCommand(s32 fd, s32 command, s32 type, s32 responseKind,
             cb->command = command;
             cb->flag10 = 1;
             cb->cmd = cmd;
-            res = IOS_IoctlAsync(fd, 7, cmd, 0x24, lbl_8055DD74, 0x10, (void *)fn_800BAA8C, cb);
+            res = IOS_IoctlAsync(fd, 7, cmd, 0x24, lbl_8055DD74, 0x10, (void *)sdCommandAsyncComplete, cb);
             if (res) {
                 OSReport(messages + 0x1c4, res);
                 res = (s32)0xc1000000;
