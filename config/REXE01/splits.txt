@@ -859,7 +859,88 @@ revolution/WPAD/WPAD.c:
 	.text       start:0x8005D0DC end:0x80068D68
 
 auto/text_80068D68.c:
-	.text       start:0x80068D68 end:0x8009D274
+	.text       start:0x80068D68 end:0x800740BC
+
+revolution/BTE/bta_dm_pm.c:
+	.text       start:0x800740BC end:0x80074A4C
+
+auto/text_80074A4C.c:
+	.text       start:0x80074A4C end:0x80076570
+
+revolution/BTE/bta_hh_main.c:
+	.text       start:0x80076570 end:0x80076AC4
+
+revolution/BTE/bta_hh_utils.c:
+	.text       start:0x80076AC4 end:0x80076E70
+
+auto/text_80076E70.c:
+	.text       start:0x80076E70 end:0x8007C830
+
+revolution/BTE/btm_pm.c:
+	.text       start:0x8007C830 end:0x8007D4C4
+
+auto/text_8007D4C4.c:
+	.text       start:0x8007D4C4 end:0x800812C0
+
+revolution/BTE/btu_hcif.c:
+	.text       start:0x800812C0 end:0x8008251C
+
+auto/text_8008251C.c:
+	.text       start:0x8008251C end:0x80082744
+
+revolution/BTE/gap_conn.c:
+	.text       start:0x80082744 end:0x80083210
+
+auto/text_80083210.c:
+	.text       start:0x80083210 end:0x80086138
+
+revolution/BTE/hidd_pm.c:
+	.text       start:0x80086138 end:0x80086468
+
+auto/text_80086468.c:
+	.text       start:0x80086468 end:0x80087234
+
+revolution/BTE/hidh_conn.c:
+	.text       start:0x80087234 end:0x80089248
+
+auto/text_80089248.c:
+	.text       start:0x80089248 end:0x80089274
+
+revolution/BTE/l2c_api.c:
+	.text       start:0x80089274 end:0x80089E20
+
+auto/text_80089E20.c:
+	.text       start:0x80089E20 end:0x80089E8C
+
+revolution/BTE/l2c_csm.c:
+	.text       start:0x80089E8C end:0x8008B31C
+
+auto/text_8008B31C.c:
+	.text       start:0x8008B31C end:0x8008C4A8
+
+revolution/BTE/l2c_main.c:
+	.text       start:0x8008C4A8 end:0x8008D4D8
+
+auto/text_8008D4D8.c:
+	.text       start:0x8008D4D8 end:0x8008F3EC
+
+revolution/BTE/port_rfc.c:
+	.text       start:0x8008F3EC end:0x800907E8
+
+revolution/BTE/port_utils.c:
+	.text       start:0x800907E8 end:0x80090DC0
+
+auto/text_80090DC0.c:
+	.text       start:0x80090DC0 end:0x800985D8
+
+revolution/BTE/sdp_main.c:
+	.text       start:0x800985D8 end:0x80099144
+
+revolution/BTE/sdp_server.c:
+	.text       start:0x80099144 end:0x80099E54
+
+auto/text_80099E54.c:
+	.text       start:0x80099E54 end:0x8009D274
 
 revolution/IPC/ipcMain.c:
 	.text       start:0x8009D274 end:0x8009D2F8
