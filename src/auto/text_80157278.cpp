@@ -1235,7 +1235,7 @@ extern "C" f32 lbl_8056176C;
 extern "C" void* fn_8015812C(void* arg0, s32 arg1, s32 arg2, void* arg3) {
     struct Tail {
         u8 pad244[0x244];
-        u32 field244;
+        s32 field244;
         s32 field248;
         f32 field24C;
         f32 field250;
@@ -1262,10 +1262,10 @@ extern "C" void* fn_8015812C(void* arg0, s32 arg1, s32 arg2, void* arg3) {
     } while (ptr < end);
     ((Tail *)arg0)->field248 = zero;
     *(s32 *)((u8 *)arg0 + 0x0C) = zero;
-    *(s32 *)((u8 *)arg0 + 4) = arg2;
     ((Tail *)arg0)->field244 = arg1;
-    ((Tail *)arg0)->field268 = 0x40902;
+    *(s32 *)((u8 *)arg0 + 4) = arg2;
     ((Tail *)arg0)->field24C = 15.0f;
+    ((Tail *)arg0)->field268 = 0x40902;
     ((Tail *)arg0)->field250 = 1.0f;
     ((Tail *)arg0)->field254 = 305.0f;
     ((Tail *)arg0)->field248 = zero;
@@ -3036,7 +3036,7 @@ extern "C" void fn_8015B788(void* arg0, s32 arg1, f32 farg0) {
     *(f32*)(p + 0x24C) = lbl_805617C0;
 }
 #pragma pop
-extern "C" void fn_8015B864(void *arg0) {
+extern "C" void updateBonusTrackerPopup(void *arg0) {
     struct Obj {
         virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4();
         virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9();
