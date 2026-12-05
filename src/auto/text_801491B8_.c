@@ -1962,7 +1962,7 @@ void fn_8014DE4C(void) {
 extern s32 operatorNew(s32, void *);
 extern s32 fn_80145E70(void *);
 extern void *initPlaceBonusEntry(void *, s32);
-extern void *fn_8014E3CC(void *, s32);
+extern void *destroyGrowcoinArray(void *, s32);
 extern void *fn_8014E4BC(void *);
 extern void *destroyRaceEntry(void *, s32);
 extern void **__AXFXGetLfoSinTable_801769CC(void);
@@ -2005,7 +2005,7 @@ extern "C" void *createBetamaster(void) {
         void *initFn = fn_8014E4BC;
         *(u32 **)(obj + 0x4) = table1;
         u32 *table2 = vtables + 0x47;
-        void *cleanupFn = fn_8014E3CC;
+        void *cleanupFn = destroyGrowcoinArray;
         *(u32 **)(obj + 0x8) = table2;
         *(u32 **)(obj + 0xC) = vtables + 0x4C;
         *(u8 * *)(obj + 0x14) = obj + 0x20;
@@ -2168,7 +2168,7 @@ extern "C" void *destroyRaceEntry(void *object, s32 shouldFree) {
 #pragma cplusplus off
 
 #pragma cplusplus on
-extern "C" void *fn_8014E3CC(void *object, s32 shouldFree) {
+extern "C" void *destroyGrowcoinArray(void *object, s32 shouldFree) {
     class VObj {
     public:
         virtual void d0(s32);
@@ -2617,8 +2617,8 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
             object = *(Cleanup8014E9C4 **)(master+0x8ec);
             if (object) { if (object) object->destroy(1); }
         }
-        /* the two growcoin arrays, through their cleanup fn_8014E3CC */
-        __array_delete(master+0x454,(void *)fn_8014E3CC,0x240,2);
+        /* the two growcoin arrays, through their cleanup destroyGrowcoinArray */
+        __array_delete(master+0x454,(void *)destroyGrowcoinArray,0x240,2);
         /* the arrays live inside the object, so only their headers are reset */
         if (master+0x3b8) if (master+0x3b8) { *(s32 *)(master+0x3b8)=0; *(s32 *)(master+0x3bc)=0; *(s32 *)(master+0x3c0)=0; }
         if (master+0x32c) if (master+0x32c) { *(s32 *)(master+0x32c)=0; *(s32 *)(master+0x330)=0; *(s32 *)(master+0x334)=0; }
@@ -2788,8 +2788,8 @@ extern "C" void *deleteBetaMaster(char *master, s32 shouldFree) {
             object = *(Cleanup8014E9C4 **)(master+0x8ec);
             if (object) { if (object) object->destroy(1); }
         }
-        /* the two growcoin arrays, through their cleanup fn_8014E3CC */
-        __array_delete(master+0x454,(void *)fn_8014E3CC,0x240,2);
+        /* the two growcoin arrays, through their cleanup destroyGrowcoinArray */
+        __array_delete(master+0x454,(void *)destroyGrowcoinArray,0x240,2);
         /* the arrays live inside the object, so only their headers are reset */
         if (master+0x3b8) if (master+0x3b8) { *(s32 *)(master+0x3b8)=0; *(s32 *)(master+0x3bc)=0; *(s32 *)(master+0x3c0)=0; }
         if (master+0x32c) if (master+0x32c) { *(s32 *)(master+0x32c)=0; *(s32 *)(master+0x330)=0; *(s32 *)(master+0x334)=0; }
