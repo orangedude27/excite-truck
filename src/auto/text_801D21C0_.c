@@ -506,35 +506,35 @@ typedef struct SoeventClass {
  * speed passes a group's threshold, take a free spawn slot for it (fn_801D2C70)
  * or run the class' particle emitters around the vehicle and switch the instance
  * off (fn_801A4868). A class id with no record is fatal. */
-void runVehicleSoeventInstance(SoeventInstance *instance, Vec *position, VehicleObject *object) {
+/* Run one vehicle's soevent instance against its class record: once the truck's speed passes a group's threshold, take a free spawn slot for it (fn_801D2C70) or run the class' particle emitters around the vehicle and switch the instance off (fn_801A4868). A class id with no record is fatal. */ void runVehicleSoeventInstance(SoeventInstance *instance, Vec *position, VehicleObject *object) {
     u32 fourcc = object->fourcc;
-    s32 isCar = 0; /* reused below as the class id of the error message */
-    SoeventClass *entry;
+    s32 isVehicle = 0; /* reused below as the class id of the error message */
+    SoeventClass *classEntry;
 
     if (fourcc == FOURCC_CAR || fourcc == FOURCC_PCAR ||
         fourcc == FOURCC_ACAR || fourcc == FOURCC_NCAR) {
-        isCar = 1;
+        isVehicle = 1;
     }
-    if (isCar != 0) {
-        entry = (SoeventClass *)fn_801D2C20(instance->classId);
-        if (entry != 0) {
+    if (isVehicle != 0) {
+        classEntry = (SoeventClass *)fn_801D2C20(instance->classId);
+        if (classEntry != 0) {
             register f32 speed = PSVECMag(&object->velocity);
-            if (entry->spawnActive != 0 &&
-                speed > entry->spawnMinSpeed) {
-                fn_801D2C70(&entry->spawnActive, (s32)position, object,
+            if (classEntry->spawnActive != 0 &&
+                speed > classEntry->spawnMinSpeed) {
+                fn_801D2C70(&classEntry->spawnActive, (s32)position, object,
                             instance->classId);
             }
-            if (entry->emitActive != 0) {
-                if (speed > entry->emitMinSpeed) {
-                    fn_801D2E38(&entry->emitActive, instance, (s32)position,
+            if (classEntry->emitActive != 0) {
+                if (speed > classEntry->emitMinSpeed) {
+                    fn_801D2E38(&classEntry->emitActive, instance, (s32)position,
                                 &object->velocity, object->scale);
                     fn_801A4868(instance, 0);
                 }
             }
         } else {
-            isCar = instance->classId;
-            if (isCar > 0) {
-                Abend_Panic(lbl_803382DC, isCar); /* soevent: no such event class */
+            isVehicle = instance->classId;
+            if (isVehicle > 0) {
+                Abend_Panic(lbl_803382DC, isVehicle); /* soevent: no such event class */
             }
         }
     }
