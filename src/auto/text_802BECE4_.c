@@ -151,12 +151,12 @@ float fn_802BEFB4(void) {
 }
 #pragma dont_inline reset
 
-extern u32 lbl_802FABA0[];
+extern u32 waveAlphaCurve[];
 float sampleAlphaCurve(float x, int unused) {
-    /* Sample the fixed 7-point (x,y) curve from lbl_802FABA0 at x: find the first segment whose
+    /* Sample the fixed 7-point (x,y) curve from waveAlphaCurve at x: find the first segment whose
        upper x exceeds x, clamp the segment fraction to [0,1], and linearly interpolate y. */
     struct Pair { float x, y; } points[7];
-    register u32 *src = lbl_802FABA0;
+    register u32 *src = waveAlphaCurve;
     register u32 *dst = (u32 *)points;
     register struct Pair *p;
     register int i;
