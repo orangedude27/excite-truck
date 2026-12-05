@@ -270,7 +270,7 @@ s32 doPrepareCoverRegisterCallback(s32 ret, void* context) {
     }
 }
 
-BOOL DVDLowReadDiskID(DVDDiskID* diskID, DVDLowCallback callback) {
+/* Asynchronously request the DVD drive's disk ID via a 0x70 DI ioctl, queueing a command buffer and a DVD context for the completion callback. */ BOOL DVDLowReadDiskID(DVDDiskID* diskID, DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     s32 rv;
 
