@@ -218,7 +218,7 @@ extern "C" s32 fn_8001DD2C(s32 object, s32 deleteFlag) {
 
 /* HUD/race-overlay teardown: destroy every layout pane container and HUD
  * overlay widget created by fn_8001DB54, then clear all their global slots. */
-extern "C" void fn_8001DD6C(void) {
+extern "C" void cleanupRaceOverlays(void) {
     if (sLaptitleLayout != 0) ((CleanupEntry*)sLaptitleLayout)->cleanup(1);
     sLaptitleLayout = 0;
     if (sBetaresLayout != 0) ((CleanupEntry*)sBetaresLayout)->cleanup(1);

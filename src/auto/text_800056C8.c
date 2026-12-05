@@ -1255,7 +1255,7 @@ void fn_80006E50(void) {
      * (shutdownGameManagers); a reserved slot with no work to do in this build. */
 }
 
-extern void fn_8001DD6C(void);
+extern void cleanupRaceOverlays(void);
 extern void fn_8000FB44(void);
 extern void fn_800120BC(void);
 extern void fn_8000F158(void);
@@ -1359,7 +1359,7 @@ extern void *memset(void *, int, unsigned int);
     void *manager;
 
     ((ModeMaster *)fn_801B83A0())->hook();
-    fn_8001DD6C();
+    cleanupRaceOverlays();
 
     {
         u8 *entry = (u8 *)lbl_8034EEB8;   /* the per-entry objects, +0x18 apart */
