@@ -21,7 +21,7 @@ extern int gPopupQueueIndex;
 extern int lbl_8055E9EC;
 extern int lbl_8055E9E4;
 extern int lbl_804874A8[];
-extern char lbl_804873B8[];
+extern char gPopupQueue[];
 extern char lbl_803394FC[];
 extern void *lbl_8055E9F0;
 extern char lbl_804872B0[];
@@ -50,7 +50,7 @@ struct PopupEntry {
     int (*callback)(int, int);   /* 0x18: replaces the default message */
 };
 
-/* Header of the run-time popup queue at lbl_804873B8, filled by fn_801DF380. */
+/* Header of the run-time popup queue at gPopupQueue, filled by fn_801DF380. */
 struct PopupQueue {
     struct PopupEntry *entries;
     int count;
@@ -178,10 +178,10 @@ void fn_801DE9F0(int popupId, int playSound) {
     unsigned long long start;
 
     if (popupId != POPUP_QUEUED ||
-        gPopupQueueIndex < ((struct PopupQueue *)lbl_804873B8)->count) {
+        gPopupQueueIndex < ((struct PopupQueue *)gPopupQueue)->count) {
         if (popupId == POPUP_QUEUED) {
             int next = gPopupQueueIndex;
-            struct PopupEntry *entries = ((struct PopupQueue *)lbl_804873B8)->entries;
+            struct PopupEntry *entries = ((struct PopupQueue *)gPopupQueue)->entries;
             memcpy(lbl_804872B0 + POPUP_QUEUED * sizeof(struct PopupEntry),
                    (char *)entries + next * sizeof(struct PopupEntry),
                    sizeof(struct PopupEntry));
@@ -216,7 +216,7 @@ void fn_801DEB10(void) {
     unsigned long long result;
     if (gPopupId == 8) {
         gPopupQueueIndex = 0;
-        *(int *)(lbl_804873B8 + 4) = 0;
+        *(int *)(gPopupQueue + 4) = 0;
     }
     gPopupId = 0;
     gPopupsSeen |= 1;
@@ -422,7 +422,7 @@ void fn_801DEF98(void) {
     /* Load saved "popups_seen" flags, reset popup cursor and clear queued popup count. */
 #define sPopupsSeenFlags gPopupsSeen
 #define sPopupQueueIndex gPopupQueueIndex
-#define sPopupQueue      lbl_804873B8
+#define sPopupQueue      gPopupQueue
 #define GetSaveDataBase  fn_8000DA10
 #define LoadIntOption    LoadIntOptionValue
     extern char lbl_80339570_arr[];
@@ -473,7 +473,7 @@ extern int gPopupQueueIndex;
 extern float lbl_80562BE8;
 extern float lbl_80562BF4;
 extern char lbl_804872B0[];
-extern char lbl_804873B8[];
+extern char gPopupQueue[];
 extern int GetRacerCount(void);
 extern int fn_80209190(int, float);
 extern void __AXDSPInitCallback_801769E0(void);
@@ -577,7 +577,7 @@ int fn_801DF238(int eventId) {
                 goto event_done;
             }
 handle:
-            if (gPopupId == 8 && gPopupQueueIndex < *(int *)((char *)&lbl_804873B8 + 4))
+            if (gPopupId == 8 && gPopupQueueIndex < *(int *)((char *)&gPopupQueue + 4))
                 fn_801DE9F0(8, 0);
             else
                 fn_801DEB10();
@@ -609,7 +609,7 @@ event_done:
 
 #pragma small_data off
 void fn_801DF380(int argValue, int message, int callback, int object) {
-#define sPopupQueue lbl_804873B8
+#define sPopupQueue gPopupQueue
     char *queueEntries;
     int index;
     char *entry;
@@ -635,4 +635,4 @@ extern int fn_8000DA10(void);
 extern void LoadIntOptionValue(int, int*, int*);
 extern int gPopupsSeen;
 extern int gPopupQueueIndex;
-extern char lbl_804873B8[];
+extern char gPopupQueue[];
