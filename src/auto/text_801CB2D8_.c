@@ -549,7 +549,7 @@ void fn_801CBD04(void *arg0) {
 extern void *fn_8001285C(s32);
 extern char *getLocalizedText(char *);
 extern void fn_80130978(void *, s32, f32);
-extern void fn_801308F4(void *, s32, s32);
+extern void formatGroupedInt(void *, s32, s32);
 extern char *__AXGetStackHead(s32);
 extern f32 getStatCurrentValue(void *);
 extern void fn_8001BB0C(int, s32, s32);
@@ -610,7 +610,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
             fn_80130978(obj + 0x188, 0x14, -lbl_80558DC0[0]);
         }
     }
-    fn_801308F4(obj + 0x14C, 0x14, *(s32 *)((u8 *)lbl_8055E884 + 0x2AC));
+    formatGroupedInt(obj + 0x14C, 0x14, *(s32 *)((u8 *)lbl_8055E884 + 0x2AC));
     {
         s32 v = *(s32 *)((u8 *)lbl_8055E884 + 0x2B0);
         STRNCPY_801CBD48(obj + 0x160, v != -1 ? __AXGetStackHead(v) : lbl_8055AB30, 0x14);
@@ -625,7 +625,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
     for (i = 0; i < 5; i++, slot += 0x3C) {
         s32 *e = (s32 *)((void *(*)(int, s32, s32, s32))fn_8001BB58)(fn_8000DA10(), key[0], key[1], i);
         if (e != 0) {
-            fn_801308F4(slot, 0x14, e[1]);
+            formatGroupedInt(slot, 0x14, e[1]);
             STRNCPY_801CBD48(slot + 0x14, e[2] != -1 ? __AXGetStackHead(e[2]) : lbl_8055AB30, 0x14);
             fn_80130978(slot + 0x28, 0x14, *(f32 *)&e[3]);
         } else {

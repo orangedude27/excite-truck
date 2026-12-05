@@ -1873,7 +1873,7 @@ extern "C" float lbl_80564204, lbl_805641FC, lbl_80564200, lbl_80564208;
 extern "C" unsigned char lbl_80348738[];
 extern "C" char lbl_8055C818[8];
 extern "C" void *lbl_8055F698;
-extern "C" void fn_801308F4(char *, int, const char *);
+extern "C" void formatGroupedInt(char *, int, const char *);
 extern "C" void *__AXGetStackHead(void);
 extern "C" void *operatorNew(int, const char *);
 extern "C" char lbl_8055C818[8], lbl_8055C820[];
@@ -1989,7 +1989,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         if (child != 0) {
             void **vt = *(void ***)child;
             const char *src = ((const char *(*)(void *))vt[10])(child);
-            fn_801308F4((char *)o + 0x6C, 0x1E, src);
+            formatGroupedInt((char *)o + 0x6C, 0x1E, src);
             {
                 char *d = (char *)o + 0x6C; const char *s = lbl_8055C818; int n = 0x1E;
                 while (*d != 0) { n--; d++; }
@@ -1998,7 +1998,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
             child = (void *)rec->child;
             vt = *(void ***)child;
             src = ((const char *(*)(void *))vt[15])(child);
-            fn_801308F4((char *)(sp + 0xB0), 0x14, src);
+            formatGroupedInt((char *)(sp + 0xB0), 0x14, src);
             {
                 char *d = (char *)o + 0x6C; const char *s = (const char *)(sp + 0xB0); int n = 0x1E;
                 while (*d != 0) { n--; d++; }
@@ -2048,7 +2048,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         if (child != 0) {
             void **vt = *(void ***)child;
             const char *src = ((const char *(*)(void *))vt[10])(child);
-            fn_801308F4((char *)o + 0x6C, 0x1E, src);
+            formatGroupedInt((char *)o + 0x6C, 0x1E, src);
             {
                 char *d = (char *)o + 0x6C; const char *s = lbl_8055C818; int n = 0x1E;
                 while (*d != 0) { n--; d++; }
@@ -2057,7 +2057,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
             child = (void *)rec->child;
             vt = *(void ***)child;
             src = ((const char *(*)(void *))vt[15])(child);
-            fn_801308F4((char *)(sp + 0x9C), 0x14, src);
+            formatGroupedInt((char *)(sp + 0x9C), 0x14, src);
             {
                 char *d = (char *)o + 0x6C; const char *s = (const char *)(sp + 0x9C); int n = 0x1E;
                 while (*d != 0) { n--; d++; }
@@ -2107,7 +2107,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         if (child != 0) {
             void **vt = *(void ***)child;
             const char *src = ((const char *(*)(void *))vt[10])(child);
-            fn_801308F4((char *)o + 0x6C, 0x1E, src);
+            formatGroupedInt((char *)o + 0x6C, 0x1E, src);
             {
                 char *d = (char *)o + 0x6C; const char *s = lbl_8055C818; int n = 0x1E;
                 while (*d != 0) { n--; d++; }
@@ -2116,7 +2116,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
             child = (void *)rec->child;
             vt = *(void ***)child;
             src = ((const char *(*)(void *))vt[15])(child);
-            fn_801308F4((char *)(sp + 0x88), 0x14, src);
+            formatGroupedInt((char *)(sp + 0x88), 0x14, src);
             {
                 char *d = (char *)o + 0x6C; const char *s = (const char *)(sp + 0x88); int n = 0x1E;
                 while (*d != 0) { n--; d++; }
@@ -2166,7 +2166,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         if (child != 0) {
             void **vt = *(void ***)child;
             const char *src = ((const char *(*)(void *))vt[10])(child);
-            fn_801308F4((char *)o + 0x6C, 0x1E, src);
+            formatGroupedInt((char *)o + 0x6C, 0x1E, src);
             {
                 char *d = (char *)o + 0x6C; const char *s = lbl_8055C818; int n = 0x1E;
                 while (*d != 0) { n--; d++; }
@@ -2175,7 +2175,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
             child = (void *)rec->child;
             vt = *(void ***)child;
             src = ((const char *(*)(void *))vt[15])(child);
-            fn_801308F4((char *)(sp + 0x88), 0x14, src);
+            formatGroupedInt((char *)(sp + 0x88), 0x14, src);
             {
                 char *d = (char *)o + 0x6C; const char *s = (const char *)(sp + 0x88); int n = 0x1E;
                 while (*d != 0) { n--; d++; }
@@ -2225,7 +2225,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         if (child != 0) {
             void **vt = *(void ***)child;
             const char *src = ((const char *(*)(void *))vt[10])(child);
-            fn_801308F4((char *)o + 0x6C, 0x1E, src);
+            formatGroupedInt((char *)o + 0x6C, 0x1E, src);
             {
                 char *d = (char *)o + 0x6C; const char *s = lbl_8055C818; int n = 0x1E;
                 while (*d != 0) { n--; d++; }
@@ -2234,7 +2234,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
             child = (void *)rec->child;
             vt = *(void ***)child;
             src = ((const char *(*)(void *))vt[15])(child);
-            fn_801308F4((char *)(sp + 0x88), 0x14, src);
+            formatGroupedInt((char *)(sp + 0x88), 0x14, src);
             {
                 char *d = (char *)o + 0x6C; const char *s = (const char *)(sp + 0x88); int n = 0x1E;
                 while (*d != 0) { n--; d++; }
@@ -2308,7 +2308,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
             if (object != 0) {
                 void **vt = *(void ***)object;
                 const char *src = ((const char *(*)(void *))vt[10])(object);
-                fn_801308F4((char *)rec + 0x6C, 0x1E, src);
+                formatGroupedInt((char *)rec + 0x6C, 0x1E, src);
                 {
                     char *d = (char *)rec + 0x6C;
                     const char *s = lbl_8055C818;
@@ -2319,7 +2319,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
                 object = (void *)rec->child;
                 vt = *(void ***)object;
                 src = ((const char *(*)(void *))vt[15])(object);
-                fn_801308F4((char *)(sp + 0x4C), 0x14, src);
+                formatGroupedInt((char *)(sp + 0x4C), 0x14, src);
                 {
                     char *d = (char *)rec + 0x6C;
                     const char *s = (const char *)(sp + 0x4C);
@@ -3479,7 +3479,7 @@ void fn_802857A8(void *arg0) {
             p[0x99] = (unsigned char)c->v16();
             c = (Child *)*(void **)(p + 0x60);
             if (c) {
-                fn_801308F4((char *)(p + 0x6c), 0x1e, (const char *)c->v8());
+                formatGroupedInt((char *)(p + 0x6c), 0x1e, (const char *)c->v8());
                 n = 0x1e;
                 s = lbl_8055C818;
                 d = (char *)(p + 0x6c);
@@ -3490,7 +3490,7 @@ void fn_802857A8(void *arg0) {
                     }
                 }
                 c = (Child *)*(void **)(p + 0x60);
-                fn_801308F4(other, 0x14, (const char *)c->v13());
+                formatGroupedInt(other, 0x14, (const char *)c->v13());
                 d = (char *)(p + 0x6c);
                 n = 0x1e;
                 while (*d != 0) { --n; ++d; }
@@ -3504,20 +3504,9 @@ void fn_802857A8(void *arg0) {
                     c = (Child *)*(void **)(p + 0x60);
                     if (c->v14() != 0) {
                         ((Drawer *)fn_8027ED70())->v12(base + 0x1bc);
-                        {
-                            void **items = (void **)lbl_804B30D8[0];
-                            count = lbl_804B30D8[1];
-                            i = 0;
-                            for (; i < count; ++i) {
-                                if (*items != arg0) goto inc_0;
-                                goto found_0;
-                            inc_0:;
-                                items += 1;
-                            }
-                            i = -1;
-                        found_0:;
-                        }
-                        boundedSprintf(tmp0, 0x64, &lbl_8055C86C, base + 0xb00, i + 1);
+                        s = base + 0xb00;
+                        boundedSprintf(tmp0, 0x64, &lbl_8055C86C, s,
+                            fn_80283814_find((void **)lbl_804B30D8[0], p, lbl_804B30D8[1]) + 1);
                         fn_80236954(tmp0);
                         fn_8027F204(tmp0);
                     }
@@ -3526,20 +3515,9 @@ void fn_802857A8(void *arg0) {
                     c = (Child *)*(void **)(p + 0x60);
                     if (c->v16() != 0) {
                         ((Drawer *)fn_8027ED70())->v12(base + 0x1e0);
-                        {
-                            void **items = (void **)lbl_804B30D8[0];
-                            count = lbl_804B30D8[1];
-                            i = 0;
-                            for (; i < count; ++i) {
-                                if (*items != arg0) goto inc_1;
-                                goto found_1;
-                            inc_1:;
-                                items++;
-                            }
-                            i = -1;
-                        found_1:;
-                        }
-                        boundedSprintf(tmp1, 0x64, &lbl_8055C86C, base + 0xb10, i + 1);
+                        s = base + 0xb10;
+                        boundedSprintf(tmp1, 0x64, &lbl_8055C86C, s,
+                            fn_80283814_find((void **)lbl_804B30D8[0], p, lbl_804B30D8[1]) + 1);
                         fn_80236954(tmp1);
                         fn_8027F204(tmp1);
                     }
@@ -3554,38 +3532,16 @@ void fn_802857A8(void *arg0) {
                     if (((int (*)(const char *, const char *))stricmp)(stack, (char *)(p + 0x8a)) != 0) {
                         if (!mode) {
                             ((Drawer *)fn_8027ED70())->v12(base + 0x1a0);
-                            {
-                                register void **items = (void **)lbl_804B30D8[0];
-                                count = lbl_804B30D8[1];
-                                i = 0;
-                                for (; i < count; ++i) {
-                                    if (*items != arg0) goto inc_2;
-                                    goto found_2;
-                                inc_2:;
-                                    ++items;
-                                }
-                                i = -1;
-                            found_2:;
-                            }
-                            boundedSprintf(tmp2, 0x64, &lbl_8055C86C, base + 0xb24, i + 1);
+                            s = base + 0xb24;
+                            boundedSprintf(tmp2, 0x64, &lbl_8055C86C, s,
+                                fn_80283814_find((void **)lbl_804B30D8[0], p, lbl_804B30D8[1]) + 1);
                             fn_80236954(tmp2);
                             fn_8027F204(tmp2);
                         } else {
                             ((Drawer *)fn_8027ED70())->v12(base + 0x180);
-                            {
-                                register void **items = (void **)lbl_804B30D8[0];
-                                count = lbl_804B30D8[1];
-                                i = 0;
-                                for (; i < count; ++i) {
-                                    if (*items != arg0) goto inc_3;
-                                    goto found_3;
-                                inc_3:;
-                                    ++items;
-                                }
-                                i = -1;
-                            found_3:;
-                            }
-                            boundedSprintf(tmp3, 0x64, &lbl_8055C86C, base + 0xb30, i + 1);
+                            s = base + 0xb30;
+                            boundedSprintf(tmp3, 0x64, &lbl_8055C86C, s,
+                                fn_80283814_find((void **)lbl_804B30D8[0], p, lbl_804B30D8[1]) + 1);
                             fn_80236954(tmp3);
                             fn_8027F204(tmp3);
                         }
@@ -3593,19 +3549,12 @@ void fn_802857A8(void *arg0) {
                     {
                         register char *dst = (char *)(p + 0x8a);
                         n = 10;
-                        goto copy3;
-                    dec3:
-                        --n;
-                        if ((int)n <= 0) { dst[-1] = 0; goto done3; }
-                        goto copy3;
-                    copy3:
-                        ch = *stack++;
-                        *dst++ = ch;
-                        if (ch) goto dec3;
-                    done3:;
+                        while ((*dst++ = *stack++) != 0) {
+                            if ((int)--n <= 0) { dst[-1] = 0; break; }
+                        }
                     }
                 }
-                *(int *)(p + 0x94) = (arg0 == lbl_8055F698);
+                *(int *)(p + 0x94) = ((void *)p == lbl_8055F698);
             } else {
                 p[0x6c] = 0;
                 p[0x8a] = 0;
@@ -3641,7 +3590,7 @@ void fn_80285CB8(void *arg0) {
     extern int fn_80214A9C(int);
     extern float fn_80214D48(void);
     extern void fn_80214BE4(int, int, int);
-    extern void fn_801308F4(char *, int, const char *);
+    extern void formatGroupedInt(char *, int, const char *);
     extern void *fn_8027ED70(void);
     extern void *__AXGetStackHead(void);
     extern int stricmp(const char *, ...);
@@ -3743,7 +3692,7 @@ void fn_80285CB8(void *arg0) {
         char *stack;
         int v28;
         if (*(void **)(b + 0x60) != 0) {
-            fn_801308F4((char *)(b + 0x6C), 0x1E, (*(Child **)(b + 0x60))->text());
+            formatGroupedInt((char *)(b + 0x6C), 0x1E, (*(Child **)(b + 0x60))->text());
             d = (char *)(b + 0x6C);
             count = 0x1E;
             s = lbl_8055C818;
@@ -3753,7 +3702,7 @@ void fn_80285CB8(void *arg0) {
                     if (--count <= 0) { d[-1] = 0; break; }
                 }
             }
-            fn_801308F4(other, 0x14, (*(Child **)(b + 0x60))->suffix());
+            formatGroupedInt(other, 0x14, (*(Child **)(b + 0x60))->suffix());
             d = (char *)(b + 0x6C);
             count = 0x1E;
             while (*d != 0) { count--; d++; }

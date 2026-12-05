@@ -235,7 +235,7 @@ extern void *fn_8001BE94(void *, int, int, int, int);
 extern float getStatCurrentValue(void *);
 extern void *operatorNewArray(int, void *);
 extern void fn_80128670(void *);
-extern void fn_801308F4(char *, int, int);
+extern void formatGroupedInt(char *, int, int);
 extern void fn_80130980(char *, int, int, float);
 extern char *getLocalizedText(void *);
 extern void **getValueFile(void *);
@@ -399,7 +399,7 @@ void fn_8025C204(int arg0, int arg1) {
         bestTime = -lbl_80558DC0;
         recEntry = fn_8001BB58(fn_8000DA10(), arg0, arg1, i);
         if (recEntry != 0) {
-            fn_801308F4(recs[i].name, 0x14, *(int *)((char *)recEntry + 4));
+            formatGroupedInt(recs[i].name, 0x14, *(int *)((char *)recEntry + 4));
             if (*(int *)((char *)recEntry + 8) != -1) {
                 recs[i].icon = (void *)__AXGetStackHead(*(int *)((char *)recEntry + 8));
             }

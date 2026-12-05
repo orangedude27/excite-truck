@@ -503,7 +503,7 @@ extern "C" f32 lbl_805614F8;
 extern "C" f64 lbl_805614D8;
 extern "C" f32 getDifficultySettingFloat(const char *);
 extern "C" void boundedSprintf(void *, s32, const char *, ...);
-extern "C" void fn_801308F4(void *, s32, s32);
+extern "C" void formatGroupedInt(void *, s32, s32);
 extern "C" void fn_80130980(void *, s32, s32, f32);
 extern "C" void fn_801312EC(void *, void *);
 extern "C" void fn_80131318(void *);
@@ -2605,7 +2605,7 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
  * row reports whether it is still running. */
 /* Update one row of the results overlay panel: refresh its text fields (bonus parts, time bonus, mode, total/base score, rank name) and advance its stage/animation. */ extern "C" u32 updateResultsOverlayRow(void *panel, void *item) {
 #define formatInt boundedSprintf
-#define formatScore fn_801308F4
+#define formatScore formatGroupedInt
 #define formatTimeMMSS fn_80130980
 #define loadMessage fn_801312EC
 #define refreshMessage fn_80131318
@@ -4224,7 +4224,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
                 hudPrintFormatted(bgHandle,fgHandle,(const char *)getLocalizedText(base+0x7e0),HudEase(fade));
                 getStatHandlerRank();
                 char text[0x14];
-                fn_801308F4(text,0x14,getStatTableValue());
+                formatGroupedInt(text,0x14,getStatTableValue());
                 HudTextStyle local;
                 HudTextStyle *src=(HudTextStyle *)style;
                 local.a=src->a;
@@ -5076,7 +5076,7 @@ extern "C" s32 drawScoreHudInfoPanels(void *hudObj, s32 playerIndex) {
                 hudPrintFormatted(bgHandle,fgHandle,(const char *)getLocalizedText(base+0x7e0),HudEase(fade));
                 getStatHandlerRank();
                 char text[0x14];
-                fn_801308F4(text,0x14,getStatTableValue());
+                formatGroupedInt(text,0x14,getStatTableValue());
                 HudTextStyle local;
                 HudTextStyle *src=(HudTextStyle *)style;
                 local.a=src->a;

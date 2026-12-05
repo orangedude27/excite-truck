@@ -394,7 +394,7 @@ unsigned int fn_8024C768(void)
     extern const char lbl_80343FB4[];
     extern unsigned char lbl_8055F2D0;
     extern int fn_8001EF98(int, int);
-    extern void fn_801308F4(void *, int, int);
+    extern void formatGroupedInt(void *, int, int);
     extern void *memset(void *, int, unsigned int);
 
     char nameFormatBuf[0x64];
@@ -443,7 +443,7 @@ unsigned int fn_8024C768(void)
             if ((signed char)(*dst++ = *src++) != 0)
                 goto count_more2;
         copy_done2:
-            fn_801308F4(dataDest, 0x64, ((int (*)(int, int))fn_8001EF98)(0, slotIndex));
+            formatGroupedInt(dataDest, 0x64, ((int (*)(int, int))fn_8001EF98)(0, slotIndex));
             *flagDest = 1;
         }
         slotIndex++;

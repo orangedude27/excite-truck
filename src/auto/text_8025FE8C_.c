@@ -1640,7 +1640,7 @@ extern void screenToCentered(float *, float *, s32, s32);
 extern void fn_80230F78(u8 *, float *, u32 *, s32);
 extern void drawPictureScaled(void *, s32, s32, float, float, float, float, float);
 extern void drawTextLine(char *, s32, s32, s32, float, float, float, float, float);
-extern void fn_801308F4(char *, s32, s32);
+extern void formatGroupedInt(char *, s32, s32);
 extern void boundedSprintf(char *, s32, const char *, ...);
 extern void *__AXGetStackHead(void);
 extern u8 lbl_8055F3F4;
@@ -1749,14 +1749,14 @@ extern "C" void fn_802621F0(void *arg0) {
     drawTextLine(name, *(s32 *)((u8 *)arg0 + 0x24), marker, 0x14, lbl_80563B9C + width, height + lbl_8055F3F0, lbl_80563B98, lbl_80563B90, lbl_80563B88);
 
     obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18);
-    fn_801308F4(text1, 0x1E, obj->m13());
+    formatGroupedInt(text1, 0x1E, obj->m13());
 
     obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18);
     if (obj->m8() <= 0) {
         boundedSprintf(text2, 0x1E, &lbl_8055C42C, &text1[1]);
     } else {
         obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18);
-        fn_801308F4(text2, 0x1E, obj->m8());
+        formatGroupedInt(text2, 0x1E, obj->m8());
         boundedSprintf(text2, 0x1E, &lbl_8055C434, text2, &text1[1]);
     }
 

@@ -530,7 +530,7 @@ void *fn_801726C4(void *owner) {
 }
 
 unsigned char *__AXGetStackHead();                             /* extern */
-void fn_801308F4(void *, int, int);          /* extern */
+void formatGroupedInt(void *, int, int);          /* extern */
 void fn_80130980(void *, int, int, float); /* extern */
 void fn_801312EC(void *, void *);      /* extern */
 int fn_80131318();                              /* extern */
@@ -616,7 +616,7 @@ extern void fn_801CB648(int, int, float);
     unsigned int stamp;
 
     if (round->animPlayer != 0) {
-        fn_801308F4(round->bonusText, 0x14, bonusScore);
+        formatGroupedInt(round->bonusText, 0x14, bonusScore);
         /* Count the time bonus up from zero over the second after the round
            began; what is still to be added shows as a clock beside it. */
         left = timeBonus;
@@ -690,8 +690,8 @@ extern void fn_801CB648(int, int, float);
                 if ((signed char) byte == 0) break;
             }
         }
-        fn_801308F4(round->totalText, 0x14, totalScore);
-        fn_801308F4(round->scoreText, 0x14, totalScore - timeBonus);
+        formatGroupedInt(round->totalText, 0x14, totalScore);
+        formatGroupedInt(round->scoreText, 0x14, totalScore - timeBonus);
         if (fn_801609C4(totalScore) != -1) {
             rankText = __AXGetStackHead();
             rankDst = (unsigned char *) round->rankText;
@@ -2230,7 +2230,7 @@ extern "C" int updateCrushResultsHud(void *overlay, int player) {
      notifyScoreOverlayUpdate(GetPlayerCarIndex(player),0);
      if (line1 && line2 && panel && detail) {
        hudPrintFormatted(line1,line2,getLocalizedText(labels+0x610),HudEase(ease));
-       getStatHandlerRank(); ((void (*)(void *,int,int))fn_801308F4)(frame.text1,0x14,getStatTableValue());
+       getStatHandlerRank(); ((void (*)(void *,int,int))formatGroupedInt)(frame.text1,0x14,getStatTableValue());
        frame.rect1.a=*(int *)panel;
        { int cword; int bword; bword=*(volatile int *)((char *)panel+4); cword=*(volatile int *)((char *)panel+8); *(int *)&frame.rect1.b=bword; frame.rect1.c=cword; } frame.rect1.d=*(int *)((char *)panel+12); frame.rect1.e=*(float *)((char *)panel+16); frame.rect1.f=*(int *)((char *)panel+20); frame.rect1.g=*(int *)((char *)panel+24); frame.rect1.h=*(int *)((char *)panel+28);
        frame.rect1.b-=lbl_80561A54*parseScaledTextNumber(&frame.rect1,frame.text1);
