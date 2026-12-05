@@ -39,7 +39,7 @@ s32 fn_801A4E88(void *, f32 *, f32 *, s32, s32 *);
 void Abend_Log(const char *, ...);
 void fn_801A47C8(void);
 void fn_801A47FC(int);
-void fn_8015F670(int *, int);
+void buildObstacleParamRegistry(int *, int);
 #pragma use_lmw_stmw off
 #pragma push
 #pragma cplusplus on
@@ -160,7 +160,7 @@ void fn_801E21BC(void) {
 #define gPrimaryCollisionGroup lbl_8055EA3C
 #define gSecondaryCollisionGroup lbl_8055EA40
 #define CollisionGroup_prepare fn_801A47FC
-#define CollisionSystem_commit fn_8015F670
+#define CollisionSystem_commit buildObstacleParamRegistry
     int resourceHandles[2];
     int *resourceCursor;
     u32 index;

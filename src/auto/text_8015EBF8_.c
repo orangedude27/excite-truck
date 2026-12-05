@@ -548,7 +548,7 @@ void fn_8015F584(int *slot) {
 }
 
 /* Frees the entry record `slot` points at - the module's global one,
-   lbl_8055E29C, that fn_8015F670 builds: first the entry array the record owns
+   lbl_8055E29C, that buildObstacleParamRegistry builds: first the entry array the record owns
    (whose block starts 0x10 before the pointer kept at +0x0C), then the record
    itself, and clears the slot. */
 void fn_8015F5F4(int *slot) {
@@ -600,7 +600,7 @@ extern int lbl_8055A098, lbl_8055E29C;
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_8015F670(void **arg0, s32 arg1) {
+extern "C" void buildObstacleParamRegistry(void **arg0, s32 arg1) {
     struct Resource {
         virtual void **get(const char *);
     };
