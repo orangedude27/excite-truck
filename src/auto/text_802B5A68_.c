@@ -2235,7 +2235,7 @@ extern char lbl_8055FA59;
 #pragma small_data off
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" s32 fn_802B8998(s32 inputId) {
+extern "C" s32 handleDebugViewerInput(s32 inputId) {
     struct Handler {
         virtual void method0();
         virtual void method2();
