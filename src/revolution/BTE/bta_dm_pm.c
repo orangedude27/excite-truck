@@ -68,7 +68,7 @@ void bta_dm_disable_pm(void)
 	BTM_PmRegister(BTM_PM_DEREG, &bta_dm_cb.pm_id, NULL);
 }
 
-static void bta_dm_pm_cback(tBTA_SYS_CONN_STATUS status, UINT8 id, UINT8 app_id,
+/* BTA power-management callback: adjust the link policy for Broadcom pre-2.0 SCO open/close, cancel any pending PM timer for the peer, then add/remove the connection from the connected-services table and re-evaluate its power mode. */ static void bta_dm_pm_cback(tBTA_SYS_CONN_STATUS status, UINT8 id, UINT8 app_id,
                             BD_ADDR peer_addr)
 {
 	UINT8 i;
