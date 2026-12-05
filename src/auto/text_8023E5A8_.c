@@ -293,25 +293,23 @@ s32 fn_8023ECF8(void) {
 extern unsigned char lbl_8055B860;
 extern int lbl_802FA2A8[5];
 #pragma use_lmw_stmw off
+#pragma dont_inline on
 void fn_8023ED30(void)
 {
+#pragma opt_propagation off
   int c0 = lbl_804987E0[0];
   int c1 = lbl_804987E0[1];
   int c2 = lbl_804987E0[2];
   int c3 = lbl_804987E0[3];
   int c4 = lbl_804987E0[4];
   int *source = (int *) lbl_802FA2A8;
-  int a0 = *(source++);
-  int a1 = *(source++);
-  int a4 = *source;
-  int zero = 0;
+  int a0 = *source;
   int three = 3;
   int four = 4;
-  int a2 = *(source++);
   int six = 6;
   int thirteen = 13;
-  int a3 = *(source++);
   int minus2 = -2;
+  int zero = 0;
   int pB860 = (int) (&lbl_8055B860);
   int pBCA0 = (int) (&lbl_8055BCA0);
   int pBCD8 = (int) (&lbl_8055BCD8);
@@ -321,24 +319,28 @@ void fn_8023ED30(void)
   int pBCF8 = (int) (&lbl_8055BCF8);
   int pBD00 = (int) (&lbl_8055BD00);
   int pBD08 = (int) (&lbl_8055BD08);
-  int pBCB8 = (int) (&lbl_8055BCB8);
-  int base = (int) lbl_80341CC8;
+  int a1 = source[1];
+  int a2 = source[2];
+  int a3 = source[3];
+  int a4 = source[4];
   int values[50];
   int args[5];
+  {
+  int base = (int) lbl_80341CC8;
   values[1] = six;
   values[7] = base + 0x2A8;
-  values[0] = pB860;
   values[3] = minus2;
-  values[4] = thirteen;
+  values[0] = pB860;
   values[5] = pBCA0;
   values[2] = zero;
   values[6] = three;
-  values[8] = four;
   values[9] = zero;
+  values[8] = four;
+  values[4] = thirteen;
   values[11] = three;
   values[10] = pBCD8;
-  values[12] = base + 0x2C0;
   values[13] = four;
+  values[12] = base + 0x2C0;
   values[14] = zero;
   values[16] = three;
   values[15] = pBCE0;
@@ -347,27 +349,28 @@ void fn_8023ED30(void)
   values[19] = zero;
   values[21] = three;
   values[20] = pBCE8;
-  values[22] = pBCB8;
+  values[22] = (int) (&lbl_8055BCB8);
   values[23] = four;
-  values[24] = zero;
-  values[26] = three;
   values[25] = pBCF0;
-  values[27] = pBCB8;
+  values[26] = three;
+  values[24] = zero;
+  values[27] = (int) (&lbl_8055BCB8);
   values[28] = four;
   values[29] = zero;
   values[31] = three;
   values[30] = pBCF8;
-  values[32] = pBCB8;
+  values[32] = (int) (&lbl_8055BCB8);
   values[33] = four;
   values[34] = zero;
-  values[36] = three;
-  values[35] = pBD08;
   values[37] = base + 0x2F4;
+  }
+  values[35] = pBD08;
+  values[36] = three;
   values[38] = four;
   values[39] = zero;
-  values[41] = three;
   values[40] = pBD00;
-  values[42] = pBCB8;
+  values[41] = three;
+  values[42] = (int) (&lbl_8055BCB8);
   values[43] = four;
   values[44] = zero;
   values[45] = c0;
@@ -383,9 +386,10 @@ void fn_8023ED30(void)
   args[4] = a4;
   args[0] = (int) fn_8023E5A8();
   args[1] = (int) values;
-  runDescriptorUiFlow(args, -999, -999, 1);
+  fn_802146BC(args, -999, -999, 1);
 }
-
+#pragma dont_inline off
+#pragma opt_propagation on
 extern int lbl_802FA2BC[5];
 #pragma cplusplus on
 extern "C" int fn_8023EEF8(void)
