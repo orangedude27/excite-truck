@@ -980,35 +980,51 @@ void registerImpairedText(s32 name) {
 #pragma push
 #pragma processor 750
 #pragma paired_single off
-void drawEventMessage(s32 x, s32 y, s32 arg2) {
+void drawEventMessage(s32 x, s32 y, s32 textId) {
+#define msgBoxPadX        lbl_80560310  /* 14.0f: extra width added around the text */
+#define msgBoxPadY        lbl_8056031C  /* 6.0f: extra height added around the text */
+#define screenRightEdge   lbl_80560320  /* 320.0f */
+#define screenBottomEdge  lbl_805602F4  /* 240.0f */
+#define centerScale       lbl_8056025C  /* 0.5f */
+#define uiTextScaleMetric lbl_80558A90
+#define percentSFormat    lbl_80558AA4  /* "%s" */
     extern s32 scaledTextWidthFixed();
     extern s32 scaleByFontMetric(s32);
     extern f32 metricToScale(s32);
     extern void queueColoredQuad(s32, f32, f32, f32, f32);
-    extern f32 lbl_80560310;
-    extern f32 lbl_8056031C;
-    extern f32 lbl_80560320;
-    extern f32 lbl_805602F4;
-    f32 temp_f1;
-    f32 temp_f31;
-    f32 temp_f30;
-    f32 temp_f31_2;
-    f32 temp_f4;
-    f32 temp_f5;
-    f32 temp_f6;
-    f32 result;
+    extern f32 msgBoxPadX;
+    extern f32 msgBoxPadY;
+    extern f32 screenRightEdge;
+    extern f32 screenBottomEdge;
+    f32 textWidth;
+    f32 boxWidth;
+    f32 boxLeft;
+    f32 boxTop;
+    f32 boxHeight;
+    f32 anchorX;
+    f32 xFloat;
+    f32 textScale;
 
-    /* Computes layout coordinates from scaled metrics and draws/formats a UI element. */
-    temp_f1 = (f32)((s32 (*)(s32, s32))scaledTextWidthFixed)(0x10, arg2);
-    temp_f31 = lbl_80560310 + temp_f1;
-    temp_f4 = lbl_8056031C + (f32)scaleByFontMetric(0x10);
-    temp_f6 = (f32)x;
-    temp_f5 = temp_f6 - lbl_80560320;
-    temp_f30 = temp_f5 - (temp_f31 * lbl_8056025C);
-    temp_f31_2 = (lbl_805602F4 - (f32)y) + (temp_f4 * lbl_8056025C);
-    ((void (*)(s32, f32, f32, f32, f32, f32, f32))queueColoredQuad)(0x80000000, temp_f30, temp_f31_2, temp_f31, temp_f4, temp_f5, temp_f6);
-    result = metricToScale(lbl_80558A90);
-    ((void (*)(s32, s32, const char *, f32, ...))drawScaledText)(-1, 0x14, (const char *)&lbl_80558AA4, result, arg2, temp_f30, temp_f31_2);
+    /* Draw an event message: queue a translucent background quad (color 0x80000000) sized to
+       the message text (textId) plus fixed padding, anchored at (x - 320, 240 - y), then draw
+       the text itself with drawScaledText at full UI scale. */
+    textWidth = (f32)((s32 (*)(s32, s32))scaledTextWidthFixed)(0x10, textId);
+    boxWidth = msgBoxPadX + textWidth;
+    boxHeight = msgBoxPadY + (f32)scaleByFontMetric(0x10);
+    xFloat = (f32)x;
+    anchorX = xFloat - screenRightEdge;
+    boxLeft = anchorX - (boxWidth * centerScale);
+    boxTop = (screenBottomEdge - (f32)y) + (boxHeight * centerScale);
+    ((void (*)(s32, f32, f32, f32, f32, f32, f32))queueColoredQuad)(0x80000000, boxLeft, boxTop, boxWidth, boxHeight, anchorX, xFloat);
+    textScale = metricToScale(uiTextScaleMetric);
+    ((void (*)(s32, s32, const char *, f32, ...))drawScaledText)(-1, 0x14, (const char *)&percentSFormat, textScale, textId, boxLeft, boxTop);
+#undef percentSFormat
+#undef uiTextScaleMetric
+#undef centerScale
+#undef screenBottomEdge
+#undef screenRightEdge
+#undef msgBoxPadY
+#undef msgBoxPadX
 }
 #pragma push
 #pragma processor 750
