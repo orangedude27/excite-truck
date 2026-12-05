@@ -30,7 +30,7 @@ public:
 };
 extern s32 lbl_8055E3C4;
 extern "C" void** betaresLayout;
-extern "C" void** lbl_8055D600;
+extern "C" void** betares2Layout;
 extern "C" void** lbl_8055D604;
 extern "C" void** betalytLayout;
 extern "C" void** betalyt2Layout;
@@ -152,7 +152,7 @@ extern "C" void fn_8001DB54(void) {
     betalytLayout = (void**)fn_80145E70((void*)(base + 0));
     betalyt2Layout = (void**)fn_80145E70((void*)(base + 0xC));
     betaresLayout = (void**)fn_80145E70((void*)(base + 0x1C));
-    lbl_8055D600 = (void**)fn_80145E70((void*)(base + 0x28));
+    betares2Layout = (void**)fn_80145E70((void*)(base + 0x28));
     lbl_8055D604 = (void**)fn_80145E70((void*)(base + 0x38));
 
     object = operatorNew(0xC, (void*)(base + 0x48));
@@ -212,7 +212,7 @@ extern "C" s32 fn_8001DD2C(s32 object, s32 deleteFlag) {
 #define sBetalytLayout     betalytLayout
 #define sBetalyt2Layout    betalyt2Layout
 #define sBetaresLayout     betaresLayout
-#define sBetares2Layout    lbl_8055D600
+#define sBetares2Layout    betares2Layout
 #define sLaptitleLayout    lbl_8055D604
 #define sHudOverlays       lbl_80358680
 
@@ -886,7 +886,7 @@ extern "C" char lbl_802FDE38[];
 extern "C" char lbl_802FDE48[];
 extern "C" char lbl_802FDE54[];
 extern "C" void** betaresLayout;
-extern "C" void** lbl_8055D600;
+extern "C" void** betares2Layout;
 // The array label, typed virtual call, and fixed-arity cleanup call preserve the target instructions.
 extern "C" void fn_8001EDB8(void) {
     /* Notify the active continue-prompt UI object with the "continue_prompt" data. */
@@ -894,7 +894,7 @@ extern "C" void fn_8001EDB8(void) {
     void *data = lbl_802FDE38;
     void *target;
     if (GetRacerCount() == 2) {
-        target = lbl_8055D600;
+        target = betares2Layout;
     } else {
         target = betaresLayout;
     }
@@ -921,7 +921,7 @@ extern "C" void fn_8001EE54(void) {
     void* targetPane;
 
     if (GetRacerCount() == 2)
-        targetPane = lbl_8055D600;
+        targetPane = betares2Layout;
     else
         targetPane = betaresLayout;
     ((Pane*)targetPane)->set(paneText);
@@ -929,7 +929,7 @@ extern "C" void fn_8001EE54(void) {
 
     paneText = lbl_802FDE54;
     if (GetRacerCount() == 2)
-        targetPane = lbl_8055D600;
+        targetPane = betares2Layout;
     else
         targetPane = betaresLayout;
     ((Pane*)targetPane)->set(paneText);
