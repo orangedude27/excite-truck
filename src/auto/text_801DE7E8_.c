@@ -16,7 +16,7 @@ __declspec(section ".sdata") extern char lbl_8055AE10[];
 __declspec(section ".sdata") extern char lbl_8055AE18[];
 __declspec(section ".sdata") extern char lbl_8055AE20[];
 extern int fn_80133348(int, int, int);
-extern int lbl_8055E9DC;
+extern int gPopupsSeen;
 extern int gPopupQueueIndex;
 extern int lbl_8055E9EC;
 extern int lbl_8055E9E4;
@@ -187,9 +187,9 @@ void fn_801DE9F0(int popupId, int playSound) {
                    sizeof(struct PopupEntry));
             gPopupQueueIndex = gPopupQueueIndex + 1;
         }
-        seenBits = lbl_8055E9DC;
+        seenBits = gPopupsSeen;
         gPopupId = popupId;
-        lbl_8055E9DC = seenBits | (1 << popupId);
+        gPopupsSeen = seenBits | (1 << popupId);
         start = KERNEL_GetTimeUs(seenBits); /* time in us; the argument is left over */
         lbl_8055ADF4 = (int)start;
         lbl_8055ADF0 = (int)(start >> 32);
@@ -219,7 +219,7 @@ void fn_801DEB10(void) {
         *(int *)(lbl_804873B8 + 4) = 0;
     }
     gPopupId = 0;
-    lbl_8055E9DC |= 1;
+    gPopupsSeen |= 1;
     result = ((unsigned long long (*)(void))KERNEL_GetTimeUs)();
     lbl_8055ADF4 = (unsigned int)result;
     lbl_8055ADF0 = result >> 32;
@@ -287,7 +287,7 @@ extern "C" void fn_801DEC18(void) {
     int *temp;
 
     temp = (int *)(base + 0xC0);
-    LoadIntOptionValue(fn_8000DA10() + 0xC, temp, &lbl_8055E9DC);
+    LoadIntOptionValue(fn_8000DA10() + 0xC, temp, &gPopupsSeen);
     name = base + 0xCC;
     h = (Handle *)fn_80131810(name);
     lbl_8055E9E4 = (int)h;
@@ -412,15 +412,15 @@ extern "C" void shutdownPopups(void) {
     }
     clearValue = 0;
     gPopupId = clearValue;
-    fn_80133348(fn_8000DA10() + 0xC, (int)&lbl_80339570, lbl_8055E9DC);
-    lbl_8055E9DC = clearValue;
+    fn_80133348(fn_8000DA10() + 0xC, (int)&lbl_80339570, gPopupsSeen);
+    gPopupsSeen = clearValue;
 }
 #pragma cplusplus reset
 
 #pragma scheduling invalid_target
 void fn_801DEF98(void) {
     /* Load saved "popups_seen" flags, reset popup cursor and clear queued popup count. */
-#define sPopupsSeenFlags lbl_8055E9DC
+#define sPopupsSeenFlags gPopupsSeen
 #define sPopupQueueIndex gPopupQueueIndex
 #define sPopupQueue      lbl_804873B8
 #define GetSaveDataBase  fn_8000DA10
@@ -465,7 +465,7 @@ void fn_801DEFE0(void) {
 }
 
 extern int gPopupId;
-extern int lbl_8055E9DC;
+extern int gPopupsSeen;
 extern int lbl_8055E9EC;
 extern int lbl_8055ADF0;
 extern int lbl_8055ADF4;
@@ -489,7 +489,7 @@ int fn_801DF060(void) {
 
 int fn_801DF074(int popupId, int arg1) {
     /* Attempts to show popup 7 or 8 when allowed; delegates to fn_801DE9F0 and returns 1 on success. */
-    if ((unsigned int)(popupId - 7) <= 1U && GetRacerCount() == 1 && gPopupId == 0 && (((unsigned char *)lbl_804872B0)[popupId * 0x1C] != 0 || !(lbl_8055E9DC & (1 << popupId)))) {
+    if ((unsigned int)(popupId - 7) <= 1U && GetRacerCount() == 1 && gPopupId == 0 && (((unsigned char *)lbl_804872B0)[popupId * 0x1C] != 0 || !(gPopupsSeen & (1 << popupId)))) {
         fn_801DE9F0(popupId, arg1);
         return 1;
     }
@@ -633,6 +633,6 @@ extern void LoadFloatOption(int, int *, float *);
 extern int lbl_80339570;
 extern int fn_8000DA10(void);
 extern void LoadIntOptionValue(int, int*, int*);
-extern int lbl_8055E9DC;
+extern int gPopupsSeen;
 extern int gPopupQueueIndex;
 extern char lbl_804873B8[];
