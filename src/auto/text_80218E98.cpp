@@ -2973,7 +2973,7 @@ extern "C" void fn_8021CB4C(void *arg0, s32 arg1) {
  * position, then offset the tab by scrollRate * (current value - base value)
  * and draw it there.  The integer scratch registers hold the centred screen
  * position first, then the tab's screen position. */
-extern "C" void fn_8021CBBC(void *widget) {
+extern "C" void drawSlider(void *widget) {
     register s32 screenX;
     register s32 screenY;
     f32 drawX;
