@@ -9,6 +9,7 @@ namespace detail {
 LinkListImpl::~LinkListImpl() { Clear(); }
 
 LinkListImpl::Iterator LinkListImpl::Erase(Iterator it) {
+    // SDK LinkListImpl::Erase(Iterator): removes the node linked at `it` and returns an iterator to the following node.
     // clang-format off
     NW4HBMAssert_Line(it.mPointer!=&mNode, 31);
     // clang-format on
