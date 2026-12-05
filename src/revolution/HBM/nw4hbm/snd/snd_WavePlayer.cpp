@@ -153,6 +153,9 @@ void WavePlayer::Start() {
 }
 
 void WavePlayer::Stop() {
+    // Stop the player: remove it from the playing list, stop its voice, and cancel
+    // every pending wave packet (notifying the callback with CANCEL for each),
+    // then clear the pause flag.
     ut::AutoInterruptLock lock;
 
     if (mStartFlag) {
