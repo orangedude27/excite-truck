@@ -164,7 +164,7 @@ void fn_80238A80(int arg0, int arg1, int arg2, const char *fmt, ...) {
 }
 
 #pragma use_lmw_stmw off
-void fn_80238B44(int x0, int y0, int x1, int y1, int screen) {
+void drawScreenRect(int x0, int y0, int x1, int y1, int screen) {
     /* Draw a filled screen-space rectangle between (x0,y0) and (x1,y1): convert
      * top-left screen coordinates to the centered coordinates the quad drawer
      * expects, then flush the draw list. */

@@ -15,7 +15,7 @@ extern char lbl_8033C5CC[];
 extern void beginOverlayTextPass(void);
 extern void endOverlayTextPass(void);
 extern void fn_80238A74(int, int, const char *, int);
-extern void fn_80238B44(int, int, int, int, int);
+extern void drawScreenRect(int, int, int, int, int);
 extern void fn_802E6B38(int, char *);
 /* "%1.2f" format string. */
 extern char lbl_8055B5C8;
@@ -135,7 +135,7 @@ void drawSoundDash(void) {
     fn_80238A74(0xC, 0xC, lbl_8033C5CC, 0xFF2D2DC8);
 
     if (soundDashMode == 1) {
-        fn_80238B44(7, 7, 0x15E, 0x1C0, 0x8C000000);
+        drawScreenRect(7, 7, 0x15E, 0x1C0, 0x8C000000);
         soundIdx = 0;
         do {
             fn_802E6B38(soundIdx, scratch.sp48);
@@ -151,7 +151,7 @@ void drawSoundDash(void) {
             soundIdx += 1;
         } while (soundIdx < 0x20);
     } else if (soundDashMode == 0) {
-        fn_80238B44(7, 7, 0x12C, 0x1C0, 0x8C000000);
+        drawScreenRect(7, 7, 0x12C, 0x1C0, 0x8C000000);
         soundIdx = fn_8020A76C() * 2;
         for (slotIndex = 0; slotIndex < soundIdx; slotIndex++) {
             srcText = voiceSndGetEntry(slotIndex / 2);

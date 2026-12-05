@@ -3153,9 +3153,9 @@ void fn_801C94B8(void) {
     fn_80238A74();
 }
 
-/* Tail-call thunk that forwards to fn_80238B44. */
+/* Tail-call thunk that forwards to drawScreenRect. */
 void fn_801C94BC(void) {
-    fn_80238B44();
+    drawScreenRect();
 }
 
 void fn_801C94C0(s32 x, s32 y) {
