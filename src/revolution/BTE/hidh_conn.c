@@ -623,8 +623,13 @@ static void hidh_l2cif_data_ind(UINT16 l2cap_cid, BT_HDR *p_msg)
 	}
 }
 
+/* Send one HID transaction (trans_type/param/data) to the device behind
+ * dhandle.  The transaction goes out on the control channel for the control
+ * transactions and on the interrupt channel for HID_TRANS_DATA.  Long
+ * payloads are split into chunks of rem_mtu_size and continued with
+ * HID_TRANS_DATAC, reusing the caller's buffer while it lasts. */
 tHID_STATUS hidh_conn_snd_data(UINT8 dhandle, UINT8 trans_type, UINT8 param,
-                               UINT16 data, UINT8 report_id, BT_HDR *buf)
+                                UINT16 data, UINT8 report_id, BT_HDR *buf)
 {
 	tHID_CONN *p_hcon = &hh_cb.devices[dhandle].conn;
 	BT_HDR *p_buf;
@@ -667,6 +672,8 @@ tHID_STATUS hidh_conn_snd_data(UINT8 dhandle, UINT8 trans_type, UINT8 param,
 		return HID_ERR_INVALID_PARAM;
 	}
 
+	/* SET_IDLE carries its own data byte, GET_REPORT with the output flag
+	 * carries a 2-byte value. */
 	if (trans_type == HID_TRANS_SET_IDLE)
 		use_data = 1;
 	else if (trans_type == HID_TRANS_GET_REPORT && (param & 0x08) != 0)
@@ -687,6 +694,8 @@ tHID_STATUS hidh_conn_snd_data(UINT8 dhandle, UINT8 trans_type, UINT8 param,
 		}
 		else if (buf->len > p_hcon->rem_mtu_size - 1)
 		{
+			/* More data than fits in one packet: copy a chunk out and keep
+			 * the rest of the caller's buffer for the continuation. */
 			if ((p_buf = GKI_getpoolbuf(pool_id)) == NULL)
 				return HID_ERR_NO_RESOURCES;
 
@@ -738,6 +747,8 @@ tHID_STATUS hidh_conn_snd_data(UINT8 dhandle, UINT8 trans_type, UINT8 param,
 			return HID_ERR_CONGESTED;
 		}
 
+		/* Everything still queued goes out as continuation data; a full
+		 * packet is followed by an empty continuation. */
 		if (data_size)
 		{
 			trans_type = HID_TRANS_DATAC;
