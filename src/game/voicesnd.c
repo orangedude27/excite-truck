@@ -284,7 +284,7 @@ int VoiceSnd_getState(void *snd) {
 }
 
 extern const char strSoundsVal[];
-extern const char lbl_8033C3C0[];
+extern const char strCantGetSoundsVal[];
 #include <macros.h>
 DECL_SECTION(".sdata") extern const char strSamples[];
 DECL_SECTION(".sdata") extern const char strName[];
@@ -352,7 +352,7 @@ copy_done:
         }
         releaseValueFile(list);
     } else {
-        Abend_Panic(lbl_8033C3C0);
+        Abend_Panic(strCantGetSoundsVal);
     }
     fn_802E58B8(directory);
 }
