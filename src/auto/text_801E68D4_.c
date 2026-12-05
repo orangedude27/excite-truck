@@ -289,7 +289,7 @@ extern float lbl_80562D90;
 extern float lbl_80562D94;
 extern s32 lbl_8055EAD0;
 extern char lbl_80339B48[];
-extern void fn_8012EE80(s32);
+extern void runResourceStreamPrefetch(s32);
 extern s32 fn_8012EE78(s32);
 extern s32 fn_8012EFB0(s32, void *, s32);
 extern void Abend_Log(const char *, ...);
@@ -401,7 +401,7 @@ void fn_801E6E9C(AnimPlayer *obj, float dt) {
 
     if (data != 0) {
         if (obj->stream != 0) {
-            fn_8012EE80(obj->stream);
+            runResourceStreamPrefetch(obj->stream);
         }
         cOne = lbl_80562D7C;
         cZero = lbl_80562D78;

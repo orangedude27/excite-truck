@@ -3236,7 +3236,7 @@ enum StreamSlotState {
 
 // Double-buffered streaming reader over a resource file ("ResourceStream"), 0x2C
 // bytes. The slots read the file ahead in chunks of `size` bytes into the buffer
-// of 2 * size bytes made by fn_8012EC90; fn_8012EE80 runs the machine each frame
+// of 2 * size bytes made by fn_8012EC90; runResourceStreamPrefetch runs the machine each frame
 // and fn_8012EFB0 takes bytes out of a ready chunk at `boundary`.
 struct ResourceStream {
     s32 size;                                  // +0x00 bytes of the file one slot holds
@@ -3291,7 +3291,7 @@ extern "C" void fn_8012ED20(void *object) {
 
 extern "C" s32 openResourceStream(s32, s32, s32);
 extern "C" s32 getResourceSizeAligned(void *);
-extern "C" void fn_8012EE80(void *);
+extern "C" void runResourceStreamPrefetch(void *);
 extern "C" s32 fn_8012EDA8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 *slot;
     s32 *slots = (s32 *)((char *)arg0 + 4);
@@ -3316,7 +3316,7 @@ extern "C" s32 fn_8012EDA8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (!handle) return 0;
         *(s32 *)((char *)arg0 + 0x24) = getResourceSizeAligned((void *)handle);
     }
-    fn_8012EE80(arg0);
+    runResourceStreamPrefetch(arg0);
     return 1;
 }
 
@@ -3329,7 +3329,7 @@ extern "C" s32 fn_8012C7FC(void *, s32 *);
 extern "C" void startStreamTransfer(void *, s32, s32, s32);
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void fn_8012EE80(void *arg0) {
+extern "C" void runResourceStreamPrefetch(void *arg0) {
     // Run the ResourceStream prefetch machine once: retire the reads that have
     // finished, then give every free or already-read-past slot the next chunk of
     // the file, reading it into that slot's half of the stream buffer.
