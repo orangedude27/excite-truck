@@ -1450,7 +1450,7 @@ extern void fn_80147230(void *, void *, ...);
 extern void fn_80232928(s32);
 extern void fn_80232930(void);
 extern void fn_801460F4(void *);
-extern void fn_8001DF08(s32 p1, s32 p2);
+extern void notifyScoreOverlayUpdate(s32 p1, s32 p2);
 extern void fn_8014784C(s32 p1, void *p2, void *p3, s32 p4);
 extern void hudPrintFormatted(void *p1, s32 p2, void *p3, ...);
 extern int sprintf(void *p1, void *p2, s32 p3);
@@ -1673,9 +1673,9 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
 
     fn_8014784C((s32)mgr, strings + 0x21c, strings + 0x228, 6);
     if (((TObj80154618 *)*(void **)(o + 0x68))->f6(*(s32 *)((u8 *)a0)) != 0)
-        fn_8001DF08(*(s32 *)o, frameInt);
+        notifyScoreOverlayUpdate(*(s32 *)o, frameInt);
     else
-        fn_8001DF08(*(s32 *)o, *(s32 *)(o + 0x90));
+        notifyScoreOverlayUpdate(*(s32 *)o, *(s32 *)(o + 0x90));
 }
 #pragma cplusplus reset
 #pragma pop
@@ -4251,7 +4251,7 @@ u32 fn_80153CF8(void) {
 
 extern void *fn_801E7E3C(void);
 extern void fn_8000FBE4(void);
-extern void fn_8001DF08(s32, s32);
+extern void notifyScoreOverlayUpdate(s32, s32);
 extern s32 fn_80160A90(void);
 extern f32 fn_80147204(void *, void *);
 extern void hudPrintFormatted(void *, s32, void *, ...);
@@ -4319,7 +4319,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
         v1 = lbl_80561648 + fv;
         { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r30 = ((Dummy *)obj)->method(strings + 0xC54); }
         { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r26 = ((Dummy *)obj)->method(strings + 0xC60); }
-        fn_8001DF08(GetPlayerCarIndex(arg1), 0);
+        notifyScoreOverlayUpdate(GetPlayerCarIndex(arg1), 0);
         if (r28 != 0 && r27 != 0 && r30 != 0 && r26 != 0) {
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();

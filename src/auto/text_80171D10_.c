@@ -1902,7 +1902,7 @@ void fn_80174918(void *arg0, int arg1) {
     extern void fn_80147230(void *, const char *, ...);
     extern float fn_8001DAE8(void *);
     extern float fn_8001DAF0(void *);
-    extern void fn_8001DF08(int, int);
+    extern void notifyScoreOverlayUpdate(int, int);
     extern float fn_801E7E18(void);
     extern char lbl_80330F48[];
     extern float lbl_8043038C[];
@@ -2103,7 +2103,7 @@ void fn_80174918(void *arg0, int arg1) {
         }
     }
     GetPlayerCarIndex(arg1);
-    fn_8001DF08(idx, *(int *)((unsigned char *)lbl_8043038C + 0x14) * (*(int *)((unsigned char *)arg0 + idx * 0x1C + 0x9C) + *(int *)((unsigned char *)arg0 + idx * 0x1C + 0x98)));
+    notifyScoreOverlayUpdate(idx, *(int *)((unsigned char *)lbl_8043038C + 0x14) * (*(int *)((unsigned char *)arg0 + idx * 0x1C + 0x9C) + *(int *)((unsigned char *)arg0 + idx * 0x1C + 0x98)));
 }
 #pragma pop
 
@@ -2179,7 +2179,7 @@ __declspec(section ".sdata") extern char lbl_8055A2E4[];
 extern void *fn_801E7E3C(void);
 extern int fn_80161C38(void), fn_80160998(void), GetPlayerCarIndex(int);
 extern float fn_801E7E18(void);
-extern void fn_8000FBE4(void), fn_80160A74(void), fn_8001DF08(int, int);
+extern void fn_8000FBE4(void), fn_80160A74(void), notifyScoreOverlayUpdate(int, int);
 extern void *getLocalizedText(const char *);
 extern void fn_80130978(void *, int, float);
 extern float fn_80147204(void *, void *);
@@ -2227,7 +2227,7 @@ extern "C" int updateCrushResultsHud(void *overlay, int player) {
      panel=manager->get(labels+0x5f8);
      manager=*(struct SceneManager **)((char *)overlay+0x1a8);
      detail=manager->get(labels+0x604);
-     fn_8001DF08(GetPlayerCarIndex(player),0);
+     notifyScoreOverlayUpdate(GetPlayerCarIndex(player),0);
      if (line1 && line2 && panel && detail) {
        hudPrintFormatted(line1,line2,getLocalizedText(labels+0x610),HudEase(ease));
        fn_80160A74(); ((void (*)(void *,int,int))fn_801308F4)(frame.text1,0x14,fn_80160998());

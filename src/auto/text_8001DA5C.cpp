@@ -252,12 +252,12 @@ extern "C" void fn_8001DEA8(void) {
 #pragma scheduling on
 extern "C" void fn_8001DF04(void) {
     /* Empty hook in the HUD-overlay code (just before the score/star update
-       notifier fn_8001DF08); no callers in this build, so it does nothing. */
+       notifier notifyScoreOverlayUpdate); no callers in this build, so it does nothing. */
 }
 
 /* Notifies the ScoreOverlay and GradeOverlay HUD widgets of a score/star update
    for the given player. */
-extern "C" void fn_8001DF08(s32 playerIndex, s32 stars) {
+extern "C" void notifyScoreOverlayUpdate(s32 playerIndex, s32 stars) {
     ((CollisionEntry*)hudOverlays[OVERLAY_SCORE])->apply(playerIndex, stars);
     ((CollisionEntry*)hudOverlays[OVERLAY_GRADE])->apply(playerIndex, stars);
 }
@@ -727,7 +727,7 @@ static inline f32 maxFloat(f32 a, f32 b) { return a > b ? a : b; }
 #pragma pop
 #pragma scheduling on
 extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
-    register char* base = lbl_802FDB68;
+    char* base = lbl_802FDB68;
     register s32* record;
     register void* object = fn_801EA9A0(arg1);
     f32 now = fn_801E7E18();
@@ -750,22 +750,22 @@ extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
         *(f32*)((u8*)record + 8) = now;
         record[1] = *(s32*)((u8*)object + 0x1C);
     }
-    delta = now - *(volatile f32*)((u8*)arg0 + offset + 8);
     work.thresholds[0] = *src++;
+    delta = now - *(volatile f32*)((u8*)arg0 + offset + 8);
     work.thresholds[1] = *src++;
     work.thresholds[2] = *src++;
     work.thresholds[3] = *src++;
     widget = *((void* volatile*)&laptitleLayout);
     if (widget != 0 && delta < *(f32*)&work.thresholds[3]) {
-        s32 row = 0;
+        register s32 row = 0;
         do {
             s32* out = work.idsA;
-            if (row == 0) out = work.idsB;
+            if ((u32)row == 0) out = work.idsB;
             s32 col = 0;
             do {
                 const char* suffix = lbl_80558D24;
-                if (row == 0) suffix = lbl_80558D1C;
                 boundedSprintf(work.text, 0x20, lbl_80558D14, suffix, col);
+                if (row == 0) suffix = lbl_80558D1C;
                 *out = ((s32 (**)(void*, char*))(*(void***)widget))[3](widget, work.text);
                 col++;
                 out++;
@@ -773,12 +773,12 @@ extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
             row++;
         } while (row < 2);
         void* menu = fn_801E7E3C();
-        s32 current = record[1];
+        register s32 current = record[1];
         if (current != 1 && current <= 3) {
             s32 count = *(s32*)((u8*)menu + 8);
-            if (current < count) {
+            if (count > current) {
                 const char* text = getLocalizedText(base + 0x278);
-                char* dst = work.nameA;
+                register char* dst = work.nameA;
                 s32 left = 0x20;
                 goto copy_a;
             count_a:
@@ -846,8 +846,8 @@ extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
             }
             s32 nextIndex = index + 1;
             f32 low = *(f32*)&work.thresholds[index];
-            f32 high = *(f32*)&work.thresholds[nextIndex];
             f32 numerator = delta - low;
+            f32 high = *(f32*)&work.thresholds[nextIndex];
             f32 denominator = high - low;
             f32 lower = lbl_80560470;
             f32 t = numerator / denominator;

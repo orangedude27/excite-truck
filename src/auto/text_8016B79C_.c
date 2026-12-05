@@ -1820,7 +1820,7 @@ extern "C" void *fn_801E7E3C(void);
 extern "C" int GetPlayerCarIndex(int);
 extern "C" int fn_80160998(void);
 extern "C" void fn_8000FBE4(void), fn_80160A74(void);
-extern "C" void fn_8001DF08(int,int);
+extern "C" void notifyScoreOverlayUpdate(int,int);
 extern "C" unsigned char *getLocalizedText(const char *);
 extern "C" float fn_80147204(void *, void *);
 extern "C" void hudPrintFormatted(void *, void *, void *, ...);
@@ -1841,7 +1841,7 @@ extern "C" int drawCrushHudInfoPanels(void *master, int playerIndex) {
 #define getRoundClock fn_801E7E3C
 #define showCountdown fn_8000FBE4
 #define challengeSubtaskActive fn_80161C38
-#define notifyScoreGrade fn_8001DF08
+#define notifyScoreGrade notifyScoreOverlayUpdate
 #define formatScore fn_801308F4
 #define formatSeconds fn_80130978
 #define lookupMessage getLocalizedText
@@ -2304,7 +2304,7 @@ extern "C" void fn_8016EFA4(void *arg0, s32 arg1) {
 
     temp_r4 = M2C_FIELD(arg0, void ***, 4)[GetPlayerCarIndex(arg1)];
     if (temp_r4 != NULL) {
-        fn_8001DF08(M2C_FIELD(temp_r4, s32 *, 4), M2C_FIELD(temp_r4, s32 *, 0));
+        notifyScoreOverlayUpdate(M2C_FIELD(temp_r4, s32 *, 4), M2C_FIELD(temp_r4, s32 *, 0));
     }
     temp_r28 = M2C_FIELD(arg0, void ***, 0x98);
     fn_8016FD9C((f32 *)((u8 *)arg0 + 0x38), temp_r28);

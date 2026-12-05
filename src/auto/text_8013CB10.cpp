@@ -2277,9 +2277,9 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
 
 extern "C" f32 fn_8001DAF0(f32 *);
 extern "C" s32 GetPlayerCarIndex(s32);
-extern "C" void fn_8001DF08(s32, s32);
+extern "C" void notifyScoreOverlayUpdate(s32, s32);
 extern "C" f64 lbl_805614D8;
-/* Compute a clamped/adjusted value and forward it to fn_8001DF08 for the given handle/state. */
+/* Compute a clamped/adjusted value and forward it to notifyScoreOverlayUpdate for the given handle/state. */
 extern "C" void fn_8014052C(void *unused, s32 arg0, u8 *arg1) {
     s32 v = *(s32 *)(arg1 + 0x10C) - *(s32 *)(arg1 + 0x114);
     f32 f = fn_8001DAE8((void *)(arg1 + 0x98)) - *(f32 *)(arg1 + 0x9C);
@@ -2291,7 +2291,7 @@ extern "C" void fn_8014052C(void *unused, s32 arg0, u8 *arg1) {
         f32 count = (f32)*(s32 *)(arg1 + 0x80);
         v = *(s32 *)(arg1 + 0x10C) - (s32)(count * delta);
     }
-    fn_8001DF08(GetPlayerCarIndex(arg0), v);
+    notifyScoreOverlayUpdate(GetPlayerCarIndex(arg0), v);
 }
 
 extern "C" s32 fn_80147ABC(void *, void *, const char *, f64, ...);
@@ -4219,7 +4219,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
             fade=lbl_805614A4+fade*lbl_805614AC;
             style=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7c8));
             void *detailHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7d4));
-            fn_8001DF08(GetPlayerCarIndex(playerIndex),0);
+            notifyScoreOverlayUpdate(GetPlayerCarIndex(playerIndex),0);
             if(bgHandle && fgHandle && style && detailHandle) {
                 hudPrintFormatted(bgHandle,fgHandle,(const char *)getLocalizedText(base+0x7e0),HudEase(fade));
                 fn_80160A74();
@@ -5071,7 +5071,7 @@ extern "C" s32 drawScoreHudInfoPanels(void *hudObj, s32 playerIndex) {
             fade=lbl_805614A4+fade*lbl_805614AC;
             style=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7c8));
             void *detailHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7d4));
-            fn_8001DF08(GetPlayerCarIndex(playerIndex),0);
+            notifyScoreOverlayUpdate(GetPlayerCarIndex(playerIndex),0);
             if(bgHandle && fgHandle && style && detailHandle) {
                 hudPrintFormatted(bgHandle,fgHandle,(const char *)getLocalizedText(base+0x7e0),HudEase(fade));
                 fn_80160A74();
