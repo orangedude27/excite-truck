@@ -43,7 +43,7 @@ extern u8 lbl_8034EE84[0x100];
 extern u8 lbl_8055F024;
 
 extern s32 lbl_8034EEB8[0x100];
-extern void fn_800070DC(void);
+extern void resetHudOverlays(void);
 extern s32 KERNEL_GetTimeMs(void);
 extern s32 lbl_8055D348;
 extern f32 lbl_8055D34C;
@@ -85,7 +85,7 @@ extern s32 fn_80007554(s32, s32, s32);
  * lbl_8055D350 points at the per-session state block at lbl_8034EE84.
  * The overlays' own vtables (lbl_802FB2DC .. lbl_802FB520, one per class) answer
  * slot 0x14 with "take the screen", 0x18 with "give it back", 0x1C with the init
- * fn_80005C88 runs right after storing the vtable (and fn_800070DC runs again to
+ * fn_80005C88 runs right after storing the vtable (and resetHudOverlays runs again to
  * reset them), 0x20/0x24/0x2C with their per-frame update calls (0x2C also gets
  * the player index), 0x28 with a state byte and 0x38 with a "finished" byte. */
 typedef struct OverlayEntry { /* manager + 0x10, one per player */
@@ -1192,10 +1192,10 @@ extern f32 lbl_8055892C; /* the "effects_volume" setting; startup reads it with 
  * fn_8000F158), fn_8000F884 (fn_8000FB44) and InitDashSoundPlayer (fn_800120BC) -
  * fills the session's state block with the object fn_801E87A8 hands out and the
  * number of players this session has, registers the "dashboard" sound group by
- * name (its handle is lbl_8055D354, which fn_800070DC brings back to full
+ * name (its handle is lbl_8055D354, which resetHudOverlays brings back to full
  * volume), reads the saved "effects_volume" with 1.0 as its default, clears the
  * mode flags (resetSessionModeFlags) and builds the HUD overlay managers (fn_80005C88)
- * that fn_800070DC then resets to their starting state.  The current mode's
+ * that resetHudOverlays then resets to their starting state.  The current mode's
  * master object gets its slot-0xF8 hook, the same one shutdownGameManagers calls on the
  * way out.
  */
@@ -1245,7 +1245,7 @@ extern "C" void fn_80006D9C(void) {
     fn_80011A5C(SESSION->playerCount);    /* the count shutdownGameManagers walks later */
     fn_8001DB54();
     ((ModeMaster *)fn_801B83A0())->hook();
-    fn_800070DC();                        /* the overlays to their starting state */
+    resetHudOverlays();                        /* the overlays to their starting state */
 }
 #pragma pop
 
@@ -1265,7 +1265,7 @@ extern void *memset(void *, int, unsigned int);
 /* shutdownGameManagers - tear the game's managers down (the reverse of fn_80006D9C).
  *
  * The managers sit in the table at lbl_8034EEB8 that fn_80005C88 builds and
- * fn_800070DC walks every frame: one object per entry at +0x18, +0x28 ...
+ * resetHudOverlays walks every frame: one object per entry at +0x18, +0x28 ...
  * (((s32 *)lbl_8055D350)[5] of them - the count fn_80011A5C was handed at
  * startup) plus the singletons at +0x0, +0x4, +0x8, +0xC and +0x50 .. +0x60.
  * Each is dropped through the shared base class's release(1), and the table is
@@ -1445,12 +1445,12 @@ loop_test:
 #pragma cplusplus off
 
 void fn_800070D4(void) {
-    /* No-op stub beside the HUD-overlay teardown/rebuild code (fn_800070DC);
+    /* No-op stub beside the HUD-overlay teardown/rebuild code (resetHudOverlays);
      * a reserved callback slot with no work to do in this build. */
     return;
 }
 
-/* No-op stub beside the HUD-overlay rebuild code (fn_800070DC), immediately
+/* No-op stub beside the HUD-overlay rebuild code (resetHudOverlays), immediately
  * after the companion stub fn_800070D4; a reserved callback slot with no work
  * to do in this build. */
 void fn_800070D8(void) {
@@ -1474,7 +1474,7 @@ extern "C" void resetSessionModeFlags(void);
  * flags.  Called once startup finishes (fn_80006D9C), on a mode change (fn_8000AEC4) and
  * from fn_80007210.
  */
-extern "C" void fn_800070DC(void) {
+extern "C" void resetHudOverlays(void) {
     class Overlay {
     public:
         virtual void v0();
@@ -1523,7 +1523,7 @@ extern "C" void fn_800070DC(void) {
 /* Reset the HUD: rebuild every overlay's initial state, then rebase the HUD
  * frame timer to the current millisecond tick so the next frame delta is small. */
 void fn_80007210(void) {
-#define ResetOverlays fn_800070DC
+#define ResetOverlays resetHudOverlays
 #define GetCurrentTimeMs KERNEL_GetTimeMs
 #define hudFrameTimerBase lbl_8055D348
     ResetOverlays();

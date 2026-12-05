@@ -166,11 +166,11 @@ void fn_8000AE78(int arg0) {
     } while (i < 2);
 }
 
-int fn_800070DC(void);
+int resetHudOverlays(void);
 /* Tail-call thunk registered as the startup/mode-change callback: forwards to
- * fn_800070DC, which resets every HUD overlay to its initial state. */
+ * resetHudOverlays, which resets every HUD overlay to its initial state. */
 void fn_8000AEC4(void) {
-    fn_800070DC();
+    resetHudOverlays();
 }
 
 #pragma push
