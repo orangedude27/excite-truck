@@ -551,7 +551,7 @@ done:
     return result;
 }
 
-extern char sDriverNumberKey, sDriverNameKey, lbl_80558BFC;
+extern char sDriverNumberKey, sDriverNameKey, sDriverRankKey;
 extern char lbl_802FCF10[];
 extern void fn_801345D8(char *, int, const char *, ...);
 #pragma cplusplus on
@@ -601,7 +601,7 @@ extern "C" void registerDriverFromNode(void *carDefObj) {
     }
     entry->value = value;
     entry->unk54 = -1;
-    entry->rank = ((CarDefInterface *)carDefObj)->GetInt(&lbl_80558BFC, value);
+    entry->rank = ((CarDefInterface *)carDefObj)->GetInt(&sDriverRankKey, value);
     entry->unk4C = -1;
     entry->unk50 = 0xFF008040;
     lbl_8055D54C = (void *)((int)lbl_8055D54C + 1);
