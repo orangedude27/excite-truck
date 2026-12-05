@@ -231,7 +231,7 @@ extern s32 fn_80179300(void);
 extern void fn_8017F628(void *);
 float fn_8017F70C(float);
 extern void fn_8017F718(void *);
-extern void fn_801A7844(s32);
+extern void updatePointerState(s32);
 extern f32 fn_801A7F98(void *);
 extern int fn_801A8E38(void *);
 extern int fn_801A8E68(void *);
@@ -405,7 +405,7 @@ void fn_8017ED00(f32 dt) {
 #define ClampTo           fn_8014C8F8   /* value, low, high */
 #define LogPrint          Abend_Log
 #define PanicPrint        Abend_Panic
-#define PollInput         fn_801A7844
+#define PollInput         updatePointerState
 #define ControllerType    fn_802E85B0   /* rjoy stub: always reports 3 */
 #define ReadController    copyPadStateRecord   /* snapshot of one controller's status */
 #define SceneFrames       fn_80179300
@@ -1064,7 +1064,7 @@ void fn_8017FF4C(f32 dt) {
         f32 zero;
         f32 k50;
         f32 k54;
-        fn_801A7844(1);
+        updatePointerState(1);
         zero = lbl_80561C4C;
         k70 = lbl_80561C70;
         k6C = lbl_80561C6C;

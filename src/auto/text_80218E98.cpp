@@ -4354,7 +4354,7 @@ handled:
 extern "C" void *lbl_8033E8FC[];
 #pragma pop
 extern "C" char lbl_80490934[];
-extern "C" void fn_801A7844(s32);
+extern "C" void updatePointerState(s32);
 extern "C" s32 getNextTriggeredInput(s32);
 extern "C" void writeControlBindingText(void *, s32, s32);
 extern "C" void ClearKeyHistory(void);
@@ -4378,7 +4378,7 @@ typedef struct KeyPrompt {
     KeyBinding *binding; /* 0x18 the control that name names */
 } KeyPrompt;
 #define gKeyPrompt       lbl_80490934 /* the KeyPrompt record above */
-#define Input_Update     fn_801A7844  /* re-read the devices (1: reset them) and the pointer */
+#define Input_Update     updatePointerState  /* re-read the devices (1: reset them) and the pointer */
 #define Input_NextKey    getNextTriggeredInput  /* next triggered control -> its descriptor */
 #define Input_KeyName    writeControlBindingText  /* descriptor -> display name */
 #define KeyHistory_Clear ClearKeyHistory  /* drop the typed-key history */

@@ -167,7 +167,7 @@ extern char lbl_8055E5D4;
 #pragma dont_inline on
 /* Refresh the pointer state: optionally reload all four controller configs, then
  * read the pointer and store its x/y as screen-normalized floats plus its 3 button bits. */
-void fn_801A7844(int resetControllers) {
+void updatePointerState(int resetControllers) {
     char *config;
     int controllerIndex;
     int pointerX;
@@ -364,8 +364,8 @@ void fn_801A7A5C(void)
   tail->c = 0;
   tail->b = 0;
   tail->a = 0;
-  fn_801A7844(1);
-  fn_801A7844(1);
+  updatePointerState(1);
+  updatePointerState(1);
   src = (Rec_801A7A5C *) base;
   dst = src + 4;
   for (i = 0; i < 4; i++)
