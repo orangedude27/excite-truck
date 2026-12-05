@@ -249,23 +249,26 @@ void SoundPlayer::detail_SetPlayableSoundLimit(int limit) {
     mPlayableLimit = limit;
 }
 
+// Check whether one more sound at startPriority may be started: silence the
+// lowest-priority playing sounds of this player (and of extPlayer, if given)
+// until both have room, or refuse when they are already at that priority.
 bool SoundPlayer::CheckPlayableSoundCount(int startPriority, detail::ExternalSoundPlayer* extPlayer) {
     if (GetPlayableSoundCount() == 0) {
         return false;
     }
 
     while (GetPlayingSoundCount() >= GetPlayableSoundCount()) {
-        detail::BasicSound* pDrosound = detail_GetLowestPrioritySound();
+        detail::BasicSound* pSound = detail_GetLowestPrioritySound();
 
-        if (pDrosound == NULL) {
+        if (pSound == NULL) {
             return false;
         }
 
-        if (startPriority < pDrosound->CalcCurrentPlayerPriority()) {
+        if (startPriority < pSound->CalcCurrentPlayerPriority()) {
             return false;
         }
 
-        pDrosound->Shutdown();
+        pSound->Shutdown();
     }
 
     if (extPlayer != NULL) {
@@ -274,17 +277,17 @@ bool SoundPlayer::CheckPlayableSoundCount(int startPriority, detail::ExternalSou
         }
 
         while (extPlayer->GetPlayingSoundCount() >= extPlayer->GetPlayableSoundCount()) {
-            detail::BasicSound* pDrosound = extPlayer->GetLowestPrioritySound();
+            detail::BasicSound* pSound = extPlayer->GetLowestPrioritySound();
 
-            if (pDrosound == NULL) {
+            if (pSound == NULL) {
                 return false;
             }
 
-            if (startPriority < pDrosound->CalcCurrentPlayerPriority()) {
+            if (startPriority < pSound->CalcCurrentPlayerPriority()) {
                 return false;
             }
 
-            pDrosound->Shutdown();
+            pSound->Shutdown();
         }
     }
 
