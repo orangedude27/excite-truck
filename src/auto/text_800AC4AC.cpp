@@ -13057,24 +13057,28 @@ done:
     return fatType;
 }
 
-extern "C" s32 writeFSInfoSector(u8 *buffer) {
-    /* Zero a 0x200-byte buffer, then stamp alignment-aware signature words at the header and trailer. */
-    vfMemset((const char *)buffer, 0, 0x200);
-    if ((u32)buffer & 3) {
-        buffer[0] = 0x52; buffer[1] = 0x52; buffer[2] = 0x61; buffer[3] = 0x41;
-    } else *(u32 *)buffer = 0x52526141;
-    if (((u32)buffer + 0x1E4) & 3) {
-        buffer[0x1E4] = 0x72; buffer[0x1E5] = 0x72; buffer[0x1E6] = 0x41; buffer[0x1E7] = 0x61;
-    } else *(u32 *)(buffer + 0x1E4) = 0x72724161;
-    if (((u32)buffer + 0x1E8) & 3) {
-        buffer[0x1E8] = 0xFF; buffer[0x1E9] = 0xFF; buffer[0x1EA] = 0xFF; buffer[0x1EB] = 0xFF;
-    } else *(u32 *)(buffer + 0x1E8) = 0xFFFFFFFF;
-    if (((u32)buffer + 0x1EC) & 3) {
-        buffer[0x1EC] = 0xFF; buffer[0x1ED] = 0xFF; buffer[0x1EE] = 0xFF; buffer[0x1EF] = 0xFF;
-    } else *(u32 *)(buffer + 0x1EC) = 0xFFFFFFFF;
-    if (((u32)buffer + 0x1FC) & 3) {
-        buffer[0x1FC] = 0; buffer[0x1FD] = 0; buffer[0x1FE] = 0x55; buffer[0x1FF] = 0xAA;
-    } else *(u32 *)(buffer + 0x1FC) = 0x55AA;
+extern "C" s32 writeFSInfoSector(u8 *fsInfo) {
+    /* Lay out a fresh FAT32 FSInfo sector: zero the whole 0x200 bytes, then stamp
+     * the "RRaA" lead signature at 0x000, the "rrAa" structure signature at 0x1E4,
+     * the unknown (-1) free-cluster and next-free-cluster counts at 0x1E8/0x1EC and
+     * the 0x55AA trailer at 0x1FE.  Each stamp falls back to byte stores when the
+     * sector is not 4-byte aligned.  Always answers 0. */
+    vfMemset((const char *)fsInfo, 0, 0x200);
+    if ((u32)fsInfo & 3) {
+        fsInfo[0] = 0x52; fsInfo[1] = 0x52; fsInfo[2] = 0x61; fsInfo[3] = 0x41;
+    } else *(u32 *)fsInfo = 0x52526141;
+    if (((u32)fsInfo + 0x1E4) & 3) {
+        fsInfo[0x1E4] = 0x72; fsInfo[0x1E5] = 0x72; fsInfo[0x1E6] = 0x41; fsInfo[0x1E7] = 0x61;
+    } else *(u32 *)(fsInfo + 0x1E4) = 0x72724161;
+    if (((u32)fsInfo + 0x1E8) & 3) {
+        fsInfo[0x1E8] = 0xFF; fsInfo[0x1E9] = 0xFF; fsInfo[0x1EA] = 0xFF; fsInfo[0x1EB] = 0xFF;
+    } else *(u32 *)(fsInfo + 0x1E8) = 0xFFFFFFFF;
+    if (((u32)fsInfo + 0x1EC) & 3) {
+        fsInfo[0x1EC] = 0xFF; fsInfo[0x1ED] = 0xFF; fsInfo[0x1EE] = 0xFF; fsInfo[0x1EF] = 0xFF;
+    } else *(u32 *)(fsInfo + 0x1EC) = 0xFFFFFFFF;
+    if (((u32)fsInfo + 0x1FC) & 3) {
+        fsInfo[0x1FC] = 0; fsInfo[0x1FD] = 0; fsInfo[0x1FE] = 0x55; fsInfo[0x1FF] = 0xAA;
+    } else *(u32 *)(fsInfo + 0x1FC) = 0x55AA;
     return 0;
 }
 
