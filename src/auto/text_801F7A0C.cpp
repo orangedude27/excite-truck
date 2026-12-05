@@ -490,8 +490,8 @@ extern u8 lbl_8033AFE8[];
 extern s32 lbl_8055B2A0;
 extern f32 lbl_80562FFC;
 s32 fn_801F7B10(void *, void *, s32);
-s32 fn_801BFD34(void *, void *, s32);
-extern "C" void fn_801BFD34(void *, void *, void *);
+s32 transformPoint(void *, void *, s32);
+extern "C" void transformPoint(void *, void *, void *);
 s32 fn_80015B20(void *, void *, s32);
 extern "C" void fn_80015B20(void *, void *, void *);
 #pragma scheduling invalid_target
@@ -542,7 +542,7 @@ extern "C" s32 fn_801F7EB0(void *out, void *self, s32 arg) {
         dst[11] = value0;
     }
     if (arg != 0) {
-        fn_801BFD34((u8 *)out + 0x24, (u8 *)out + 0x24, (void *)arg);
+        transformPoint((u8 *)out + 0x24, (u8 *)out + 0x24, (void *)arg);
         fn_80015B20(out, out, (void *)arg);
     }
     s32 ret = 0;
@@ -1505,7 +1505,7 @@ extern "C" void *fn_801F96C8(void *name) {
 #undef namedListHead
 }
 #pragma dont_inline reset
-extern "C" void fn_801BFD34(void *, void *, void *);
+extern "C" void transformPoint(void *, void *, void *);
 extern "C" void fn_80015B20(void *, void *, void *);
 extern "C" void fn_80204018(void *, void *);
 extern "C" u8 lbl_8055EC7C;
@@ -1541,7 +1541,7 @@ extern "C" void fn_801F973C(void *arg0, void *arg1, u32 arg2)
     {
       *((s32 *) (scratch + 0x34)) = zero;
       *((s32 *) (scratch + 0x30)) = zero;
-      fn_801BFD34(scratch + 0x24, ((u8 *) node) + 0x54, arg1);
+      transformPoint(scratch + 0x24, ((u8 *) node) + 0x54, arg1);
       fn_80015B20(scratch, ((u8 *) node) + 0x30, arg1);
       s32 value = *((s32 *) (((u8 *) arg1) + 0x34));
       *((s32 *) (scratch + 0x30)) = flags;

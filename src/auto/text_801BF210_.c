@@ -77,7 +77,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern void GXInitLightAttnA_801BFEBC(void *, float, float, float);
   extern long fn_801BFEB4(long);
   extern void fn_801BFEB0(void);
-  extern void fn_801BFD34(float *, float *, const float *);
+  extern void transformPoint(float *, float *, const float *);
   extern void fn_801BFE7C(float *, float *, float *);
   extern void fn_801BFB2C(char *, float *, FV3 *);
   extern void fn_801BF75C(float *, const float *, const float *, int);
@@ -260,7 +260,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
             var_f1 = frame.sp20[0];
           }
           GXInitLightAttnA_80144B44(frame.sp2C, var_f1, var_f2, var_f3);
-          fn_801BFD34(p, frame.sp2C, frame.sp50);
+          transformPoint(p, frame.sp2C, frame.sp50);
           p[3] = f30v;
           idx++;
           p[4] = f31v;
@@ -399,8 +399,8 @@ extern float dotProduct3(float, float, float, float, float, float);
     out[9] = az; out[10] = bz; out[11] = cz;
 }
 #pragma pop
-void fn_801BFD34(float *, float *, const float *);
-/* Build a 3x4 basis matrix from four indexed points in `points` (indices held in `base` at 0x21C/0x220/0x224/0x228): orthonormalize the two edge vectors when their cross product is non-degenerate, else use identity axes, then store the translation and rotation through fn_801BFD34/fn_80015B20. */
+void transformPoint(float *, float *, const float *);
+/* Build a 3x4 basis matrix from four indexed points in `points` (indices held in `base` at 0x21C/0x220/0x224/0x228): orthonormalize the two edge vectors when their cross product is non-degenerate, else use identity axes, then store the translation and rotation through transformPoint/fn_80015B20. */
 void buildOrthonormalBasis(char *base, float *out, FV3 *points) {
     float normal[3], axis1[3], axis0[3];
     float basis[12];
@@ -443,7 +443,7 @@ void buildOrthonormalBasis(char *base, float *out, FV3 *points) {
         basis[7] = zero;
         basis[8] = one;
     }
-    fn_801BFD34(out + 9, (float *)(base + 0x254), basis);
+    transformPoint(out + 9, (float *)(base + 0x254), basis);
     fn_80015B20(out, base + 0x230, basis);
 }
 
@@ -452,7 +452,7 @@ void buildOrthonormalBasis(char *base, float *out, FV3 *points) {
 
 #pragma scheduling invalid_target
 /* Transform a 3D point by a 3x4 matrix (3x3 rotation/scale in elements 0-8, translation in 9-11) into out; handles out == in. */
-void fn_801BFD34(float *out, float *in, const float *mtx) {
+void transformPoint(float *out, float *in, const float *mtx) {
     if (out == in) {
         float x, y, z;
         float m0, m3, m6, m1, m4, m7, m2, m5, m8;

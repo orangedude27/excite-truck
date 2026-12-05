@@ -14,7 +14,7 @@ void fn_80144CD0(float *, float *, int);
 void fn_80144D64(int *, int *);
 void fn_80144DAC(void *, float *);
 float fn_8017F70C(float);
-void fn_801BFD34(int *, float *, int);
+void transformPoint(int *, float *, int);
 void fn_801C0124(int, float *, float);
 float fn_801C0E44(float *);
 void fn_801C0E60(float *, float *, int *);
@@ -1002,7 +1002,7 @@ extern "C" void ImpactEffect_calcHitAndNormal(void *effect, int mtx, float *orig
                 else
                     viewPos[2] = -f24;
             }
-            fn_801BFD34((int *)(*(int *)((char *)effect + 0x24) + vecOff), viewPos, mtx);
+            transformPoint((int *)(*(int *)((char *)effect + 0x24) + vecOff), viewPos, mtx);
             fn_8001BA68(dirVec);
             fn_801C0E60(dirVec, localPos, (int *)(*(int *)((char *)effect + 0x24) + vecOff));
             f24 = fn_801429D0(fn_801C0E44(dirVec), lbl_8056293C);

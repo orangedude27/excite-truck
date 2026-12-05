@@ -1032,21 +1032,21 @@ void fn_801C56AC(void) {
     float cAC;
     float cB4;
     float c70;
-    float var_f23;
     float c78;
+    float var_f23;
     float cBC;
     if ((u8)lbl_8055E7E2 == 0) return;
     cfg = lbl_80437E30;
-    c74 = lbl_80562974;
-    c90 = lbl_80562990;
     c6C = lbl_8056296C;
-    cB8 = lbl_805629B8;
-    cAC = lbl_805629AC;
-    cB4 = lbl_805629B4;
     c70 = lbl_80562970;
-    var_f23 = 0;
+    c90 = lbl_80562990;
+    cB4 = lbl_805629B4;
+    cAC = lbl_805629AC;
+    cB8 = lbl_805629B8;
+    c74 = lbl_80562974;
     c78 = lbl_80562978;
     cBC = lbl_805629BC;
+    var_f23 = 0;
     i = 0;
     for (;;) {
         obj = getRegisteredObject(i);
@@ -1086,22 +1086,17 @@ void fn_801C56AC(void) {
                 buf[4] = buf[4] + buf[2] * k;
                 buf[5] = buf[5] + buf[3] * k;
             } else {
-                float o60;
-                float o68;
+                float k = *(float *)(cfg + 0xC);
                 float o44;
                 float o3c;
-                float k;
-                o60 = *(float *)((u8 *)obj2 + 0x60);
-                o68 = *(float *)((u8 *)obj2 + 0x68);
+                buf[4] = *(float *)((u8 *)obj2 + 0x60);
+                buf[5] = *(float *)((u8 *)obj2 + 0x68);
                 o44 = *(float *)((u8 *)obj + 0x44);
                 o3c = *(float *)((u8 *)obj + 0x3C);
-                k = *(float *)(cfg + 0xC);
-                buf[4] = o60;
-                buf[5] = o68;
                 buf[1] = o44;
                 buf[0] = o3c;
-                buf[4] = buf[4] + o3c * k;
                 buf[5] = buf[5] + o44 * k;
+                buf[4] = buf[4] + o3c * k;
             }
             {
                 float vx;
@@ -1124,23 +1119,27 @@ void fn_801C56AC(void) {
                 }
             }
             if ((u32)(*(s32 *)(cfg + 0) - 3) <= 1U) {
+                float tmp16;
+                float o2_25d4;
                 buf[8] = *(float *)((u8 *)obj2 + 0x60) - *(float *)((u8 *)obj + 0x60);
                 buf[9] = *(float *)((u8 *)obj2 + 0x64) - *(float *)((u8 *)obj + 0x64);
                 buf[10] = *(float *)((u8 *)obj2 + 0x68) - *(float *)((u8 *)obj + 0x68);
                 var_f23 = PSVECDotProduct((Vec *)&buf[8], (Vec *)((u8 *)obj + 0x54)) - *(float *)(cfg + 0x10);
+                tmp16 = c74 + (*(float *)(cfg + 8) - *(float *)((u8 *)obj + 0x25D4));
                 buf[17] = c70;
-                buf[18] = *(float *)((u8 *)obj2 + 0x25D4);
+                o2_25d4 = *(float *)((u8 *)obj2 + 0x25D4);
+                buf[18] = o2_25d4;
                 buf[19] = c70;
                 buf[14] = -var_f23;
                 buf[15] = *(float *)((u8 *)obj + 0x25D4);
-                buf[16] = c74 + (*(float *)(cfg + 8) - *(float *)((u8 *)obj + 0x25D4));
+                buf[16] = tmp16;
                 {
                     float t;
                     float f21;
                     float v0;
                     float v1;
                     float base;
-                    t = fn_80139030(&buf[14], buf[16], *(float *)((u8 *)obj2 + 0x25D4));
+                    t = fn_80139030(&buf[14], buf[16], o2_25d4);
                     f21 = t;
                     v0 = c78 * t;
                     v0 = c6C < v0 ? c6C : v0;
@@ -1223,7 +1222,7 @@ extern f32 lbl_805629A0, lbl_805629AC, lbl_805629C0, lbl_805629C4;
 extern char lbl_80336E88[];
 extern s32 fn_80179630(s32);
 extern f32 dotProduct3(f32, f32, f32, f32, f32, f32);
-extern void fn_801BFD34(void *, void *, void *);
+extern void transformPoint(void *, void *, void *);
 extern void fn_8020655C(void *, s32);
 extern void Abend_Panic(void *, ...);
 extern struct Unk_80437D88 lbl_80437D88;
@@ -1547,7 +1546,7 @@ s32 fn_801C5B68(char *arg0, s32 arg1) {
             break;
         }
         if ((s32) (*(s32 *)((char *)(state) + 0x5C)) != 1) {
-            fn_801BFD34(arg0 + 0x24, &saved[9], &matrixTemp.basis[0]);
+            transformPoint(arg0 + 0x24, &saved[9], &matrixTemp.basis[0]);
             fn_80015B20((s32)arg0, &saved[0], (s32)&matrixTemp.basis[0]);
         } else {
             (*(f32 *)((char *)(arg0) + 0x24)) = matrixTemp.basis[9];

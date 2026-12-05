@@ -5,7 +5,7 @@ typedef struct { float x, y, z; } Vec;
 extern void fn_80272354(void);
 extern void __array_delete(void *, void *, int, int);
 extern void fn_80015B20(void *, void *, void *);
-extern void fn_801BFD34(void *, void *, void *);
+extern void transformPoint(void *, void *, void *);
 extern float PSVECMag(float *);
 extern double sin(double);
 extern double cos(double);
@@ -860,7 +860,7 @@ void fn_802751AC(void *arg0)
     matrix[3] = lbl_80563FB0; matrix[4] = lbl_80563FAC; matrix[5] = lbl_80563FB0;
     matrix[6] = lbl_80563FB0; matrix[7] = lbl_80563FB0; matrix[8] = lbl_80563FAC;
   }
-  fn_801BFD34(self + 0x7C, axis, self + 0xC0);
+  transformPoint(self + 0x7C, axis, self + 0xC0);
   fn_80015B20(self + 0x58, matrix, self + 0xC0);
   *((float *) (self + 0xBC)) = (*((float *) (&params[6]))) * lbl_80564024;
 }
@@ -936,7 +936,7 @@ void fn_80275410(const void *arg0)
     w.matrix[3] = lbl_80563FB0; w.matrix[4] = lbl_80563FAC; w.matrix[5] = lbl_80563FB0;
     w.matrix[6] = lbl_80563FB0; w.matrix[7] = lbl_80563FB0; w.matrix[8] = lbl_80563FAC;
   }
-  fn_801BFD34(self + 0x7C, w.axis, self + 0xC0);
+  transformPoint(self + 0x7C, w.axis, self + 0xC0);
   fn_80015B20(self + 0x58, w.matrix, self + 0xC0);
   *((float *) (self + 0xBC)) = w.params.a[6] * lbl_80564024;
 }
@@ -1009,7 +1009,7 @@ void fn_802756A4(void *arg0)
     matrix[3] = lbl_80563FB0; matrix[4] = lbl_80563FAC; matrix[5] = lbl_80563FB0;
     matrix[6] = lbl_80563FB0; matrix[7] = lbl_80563FB0; matrix[8] = lbl_80563FAC;
   }
-  fn_801BFD34(((char *) arg0) + 0x7C, axis, ((char *) arg0) + 0xC0);
+  transformPoint(((char *) arg0) + 0x7C, axis, ((char *) arg0) + 0xC0);
   fn_80015B20(self + 0x58, matrix, self + 0xC0);
   *((float *) (((char *) arg0) + 0xBC)) = params.a[6] * lbl_80564024;
 }
@@ -1080,7 +1080,7 @@ void fn_80275938(void *arg0)
     matrix[5] = lbl_80563FB0;
     matrix[6] = lbl_80563FB0; matrix[7] = lbl_80563FB0; matrix[8] = lbl_80563FAC;
   }
-  fn_801BFD34(self + 0x7C, axis, self + 0xC0);
+  transformPoint(self + 0x7C, axis, self + 0xC0);
   fn_80015B20(((char *) arg0) + 0x58, matrix, ((char *) arg0) + 0xC0);
   *((float *) (((char *) arg0) + 0xBC)) = (*((float *) (&params[6]))) * lbl_80564024;
 }
@@ -1238,7 +1238,7 @@ void fn_80275D0C(void *arg0, void *arg1)
     work.matrix[7] = zero;
     work.matrix[8] = one;
   }
-  fn_801BFD34(((char *) arg0) + 0x7C, work.sp84, work.sp30);
+  transformPoint(((char *) arg0) + 0x7C, work.sp84, work.sp30);
   fn_80015B20(((char *) arg0) + 0x58, work.matrix, work.sp30);
   *((float *) (((char *) arg0) + 0xBC)) = ((float *) (&work.local_14))[6] * lbl_80564024;
 }

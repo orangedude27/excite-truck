@@ -13,7 +13,7 @@
 
 /* Affine transform in the row-vector convention: three basis rows followed by
  * a translation row, so a point moves as out = in * basis + translation.
- * fn_80015B20 multiplies two basis parts and fn_801BFD34 transforms a
+ * fn_80015B20 multiplies two basis parts and transformPoint transforms a
  * translation row by a whole transform. */
 typedef struct QuadMtx {
     f32 m[4][3];
@@ -150,7 +150,7 @@ void Abend_Log(void *);
 void *operatorNew(int, const char *);
 void fn_80128668(void *);
 int fn_8022EDC4(void);
-void fn_801BFD34(void *, void *, int);
+void transformPoint(void *, void *, int);
 /* Add an overlay quad to the global list (lbl_8055F014). Each 0xC-byte
  * "gBack tracker" node (lbl_803403CC) holds {payload, refCount, next}. */
 void fn_8022F364(void *quad) {
@@ -368,7 +368,7 @@ void fn_8022F824(void *quad) {
  * current context from fn_8022EDC4, then run the follow-up step fn_80015B20. */
 void fn_8022F868(void *dst, void *src) {
     int context = fn_8022EDC4();
-    fn_801BFD34((char *)dst + 0x24, (char *)src + 0x24, context);
+    transformPoint((char *)dst + 0x24, (char *)src + 0x24, context);
     fn_80015B20(dst, src, (void *)context);
 }
 

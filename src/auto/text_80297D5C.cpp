@@ -2002,7 +2002,7 @@ extern "C" int fn_8029AF24(int managerPtr) {
 }
 #pragma pop
 extern "C" int GetCarSnapshot(int);
-extern "C" void fn_801BFD34(void*, void*, int);
+extern "C" void transformPoint(void*, void*, int);
 extern "C" void fn_80015B20(void*, void*, int);
 extern "C" float fn_80287BC8(float, float);
 extern "C" int fn_80287B5C(int);
@@ -2019,7 +2019,7 @@ extern "C" void fn_8029B044(void* arg0, int arg1, void* arg2) {
     item = (char*)arg0 + arg1 * 0x38;
     if (arg2 != 0) {
         value = GetCarSnapshot(arg1);
-        fn_801BFD34(item + 0x24, (char*)arg2 + 0x24, value);
+        transformPoint(item + 0x24, (char*)arg2 + 0x24, value);
         fn_80015B20(item, arg2, value);
         float f = lbl_80564590 + fn_80287BC8(lbl_80564620, lbl_805645EC);
         float scaled = lbl_8056461C * *(float*)((char*)arg0 + arg1 * 4 + 0x1C0);
@@ -2289,7 +2289,7 @@ extern "C" void fn_8029B6E4(void *arg0) {
             while (noteIndex < noteCount) {
                 note = (struct Note *)fn_80288060(track, noteIndex);
                 trackMatrix = GetCarSnapshot(trackIndex);
-                fn_801BFD34(&slot->position, &note->position, trackMatrix);
+                transformPoint(&slot->position, &note->position, trackMatrix);
                 fn_80015B20(slot, note, trackMatrix);
                 scale = entry->scale;
                 center[0] = slot->position.x + slot->yAxis.x * scale;
@@ -2342,7 +2342,7 @@ extern "C" void fn_8029B824(void *arg0)
       {
         object = fn_80288060(info, j);
         value = GetCarSnapshot(i);
-        fn_801BFD34(item + 0x24, ((char *) object) + 0x24, value);
+        transformPoint(item + 0x24, ((char *) object) + 0x24, value);
         fn_80015B20(item, object, value);
         scale = *((float *) (entry + 0x30));
         az = (*((float *) (item + 0x14))) * scale;

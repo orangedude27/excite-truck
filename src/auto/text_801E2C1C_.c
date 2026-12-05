@@ -344,9 +344,9 @@ void fn_801E3284(void *out, void *in, s32 arg2) {
         ((s32 *)&local.parent)[4]=a4; ((s32 *)&local.parent)[5]=a5; ((s32 *)&local.parent)[6]=a6; ((s32 *)&local.parent)[7]=a7;
         ((s32 *)&local.parent)[8]=a8; ((s32 *)&local.parent)[9]=a9; ((s32 *)&local.parent)[10]=a10; ((s32 *)&local.parent)[11]=a11;
     }
-    fn_801BFD34(&local.vec1, (u8 *)in + 0x5C, &local.parent);
+    transformPoint(&local.vec1, (u8 *)in + 0x5C, &local.parent);
     fn_80015B20(&local.mat1, (u8 *)in + 0x38, &local.parent);
-    fn_801BFD34(&local.result.v, (u8 *)in + 0x2C, &local.mat1);
+    transformPoint(&local.result.v, (u8 *)in + 0x2C, &local.mat1);
     fn_80015B20(&local.result.m, (u8 *)in + 8, &local.mat1);
     ((struct Transform *)out)->m = local.result.m;
     ((struct Transform *)out)->v = local.result.v;

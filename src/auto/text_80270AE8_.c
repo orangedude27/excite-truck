@@ -695,7 +695,7 @@ extern "C" void fn_80275938(void *);
 extern "C" void fn_80275B9C(void *, float, float, float);
 extern "C" void fn_80275D0C(void *);
 extern "C" void Abend_Panic(const char *, ...);
-extern "C" void fn_801BFD34(void *, float *, void *);
+extern "C" void transformPoint(void *, float *, void *);
 extern "C" void fn_80015B20(void *, float *, void *);
 extern "C" float PSVECDotProduct(const float *, const float *);
 struct W12 { int w[12]; };
@@ -956,7 +956,7 @@ extern "C" void fn_80271624(int mode, void *arg1)
             m[6] = lbl_80563F48;
             m[7] = lbl_80563F44;
             m[8] = lbl_80563F48;
-            fn_801BFD34(o + 0x7C, a, o + 0xC0);
+            transformPoint(o + 0x7C, a, o + 0xC0);
             fn_80015B20(o + 0x58, m, o + 0xC0);
             for (w = 0; w < 12; w++)
                 ((int *)lbl_80499050)[w] = ((int *)(o + 0x58))[w];
@@ -1829,7 +1829,7 @@ void fn_80273604(void *arg0, s32 arg1)
   extern double sin(float);
   extern double cos(float);
   extern void fn_80015B20(void *, float *, void *);
-  extern void fn_801BFD34(void *, float *, void *);
+  extern void transformPoint(void *, float *, void *);
   extern void fn_802704D0();
   extern void fn_802704D4(s32, void *);
   extern s32 fn_80273494(s32);
@@ -1931,7 +1931,7 @@ void fn_80273604(void *arg0, s32 arg1)
         scratch.matrix[7] = lbl_80563F48;
         scratch.matrix[8] = lbl_80563F50;
       }
-      fn_801BFD34(((u8 *) arg0) + 0x7C, scratch.pos, ((u8 *) arg0) + 0xC0);
+      transformPoint(((u8 *) arg0) + 0x7C, scratch.pos, ((u8 *) arg0) + 0xC0);
       fn_80015B20(((u8 *) arg0) + 0x58, scratch.matrix, ((u8 *) arg0) + 0xC0);
       *((float *) (((u8 *) arg0) + 0xBC)) = (*((float *) (state + 0x20))) * lbl_80563F4C;
       return;

@@ -37,7 +37,7 @@ extern void *operatorNewArray(void *, void *);
 extern void *memset(void *, int, unsigned long);
 extern int lbl_804C5650[];
 extern int lbl_804CA2D8[];
-extern int fn_801BFD34(void *, void *, void *);
+extern int transformPoint(void *, void *, void *);
 extern int fn_80015B20(void *, void *, void *);
 extern int transformToGXPosMtx(void *, void *);
   extern char lbl_8055FD70;
@@ -2135,8 +2135,8 @@ extern double lbl_80564FA0;
 void gxInitPointLight(void *light, float *a, float *b, unsigned char *color, float scale) {
     unsigned char rgba[4];
     float vec[3];
-    float bx, by, bz, x, y, z, mag, k, nz;
-    float vz, vx, vy;
+    float bx, by, bz, x, y, z, mag, nz;
+    float vz, vx, vy, k;
     rgba[1]=color[1]; rgba[0]=color[0]; rgba[2]=color[2]; rgba[3]=color[3];
     GXInitLightColor(light, rgba);
     x=a[0]+b[0];
@@ -2394,7 +2394,7 @@ void fn_802D1C04(void)
     inv.t.y *= lbl_80564F90;
     inv.t.z *= lbl_80564F90;
     b = (Xform_802D1C04 *) (base + 0x40);
-    fn_801BFD34(&comb.t, &b->t, &inv);
+    transformPoint(&comb.t, &b->t, &inv);
     fn_80015B20(&comb, b, &inv);
     fn_802D0DD4((unsigned char *) lbl_804C5650, &comb);
     GXLoadPosMtxImm((unsigned char *) lbl_804C5650, 0);
@@ -2442,7 +2442,7 @@ void fn_802D1C04(void)
         do
       {
         relInv.t.z *= lbl_80564F90; b = (Xform_802D1C04 *) (base + 0x40);
-        fn_801BFD34(&view.t, &b->t, &relInv);
+        transformPoint(&view.t, &b->t, &relInv);
         fn_80015B20(&view, b, &relInv);
         fn_802D0DD4(viewMtx, &view);
         PSMTXTranspose(viewMtx, texMtx);
@@ -2961,7 +2961,7 @@ void fn_802D2ED8(int light, int index) {
         GX_XF_INDEX = -1;
     }
     viewMtx = GX_LIGHT_XF_MTX;
-    fn_801BFD34((unsigned char *)lightMtx + 0x24, (unsigned char *)light + 0x24, viewMtx);
+    transformPoint((unsigned char *)lightMtx + 0x24, (unsigned char *)light + 0x24, viewMtx);
     fn_80015B20(lightMtx, (void *)light, viewMtx);
     transformToGXPosMtx(GX_POSMTX_SCRATCH, lightMtx);
     GXLoadPosMtxImm(GX_POSMTX_SCRATCH, (index * 4) - index);
@@ -3630,7 +3630,7 @@ extern char lbl_8055FD70;
 extern int lbl_8055FD8C;
 extern int lbl_804CA2D8[];
 extern int lbl_804C5650[];
-extern int fn_801BFD34(void *, void *, void *);
+extern int transformPoint(void *, void *, void *);
 extern int fn_80015B20(void *, void *, void *);
 extern int transformToGXPosMtx(void *, void *);
 extern int GXLoadPosMtxImm(void *, int);

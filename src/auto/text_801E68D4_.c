@@ -23,7 +23,7 @@ extern s8 lbl_8055EAC8[8];
 extern s32 lbl_80487CC0[8];
 
 extern s32 fn_801E5E24(s32, void*, s32, void*);
-extern void fn_801BFD34(void*, void*, s32);
+extern void transformPoint(void*, void*, s32);
 extern void fn_80015B20(void*, void*, s32);
 extern void fn_802C70AC(s32, void*, s32, s32);
 extern void Abend_Panic(const char*, ...);
@@ -308,60 +308,79 @@ extern double fn_8002F234(double);
 #pragma dont_inline on
 #pragma push
 #pragma processor 750
-void fn_801E6CD0(void *arg0, void *arg1, float farg0) {
-    float *dst;
-    float *src;
-    s32 i;
-    double a, b, c, d;
-    u32 sp8;
-    const char *messages = lbl_80339A20;
+void fn_801E6CD0(void *arg0, void *arg1, float farg0)
+{
+  float *dst;
+  float *src;
+  s32 i;
+  double b;
+  double c;
+  double d;
+  u32 sp8;
+  double a;
+  const char *messages = lbl_80339A20;
+  *((void **) (((u8 *) arg0) + 0x10)) = arg1;
+  *((s32 *) (((u8 *) arg0) + 0x18)) = 0;
+  *((s32 *) (((u8 *) arg0) + 0x1C)) = -1;
+  *((float *) (((u8 *) arg0) + 0x38)) = -farg0;
+  if ((arg1 != 0) && ((*((s32 *) (((u8 *) arg1) + 8))) > (*((s32 *) (((u8 *) arg0) + 8)))))
+  {
+    Abend_Panic(messages + 0x80);
+  }
+  dst = (float *) (((u8 *) arg0) + 0x3C);
+  src = (float *) arg0;
+  i = 0;
+  while (i < ((*((s32 *) (((u8 *) arg0) + 8))) + 1))
+  {
+    a = src[0x53C / 4];
+    i++;
+    dst[4] = a;
+    b = src[0x540 / 4];
+    dst[5] = b;
+    c = src[0x544 / 4];
+    dst[6] = c;
+    d = src[0x548 / 4];
+    src += 4;
+    dst[7] = d;
+    dst[0] = (float) a;
+    dst[1] = (float) b;
+    dst[2] = (float) c;
+    dst[3] = (float) d;
+    dst[9] = -farg0;
+    dst[8] = -farg0;
+    dst += 10;
+  }
 
-    *(void **)((u8 *)arg0 + 0x10) = arg1;
-    *(s32 *)((u8 *)arg0 + 0x18) = 0;
-    *(s32 *)((u8 *)arg0 + 0x1C) = -1;
-    *(float *)((u8 *)arg0 + 0x38) = -farg0;
-    if (arg1 != 0 && *(s32 *)((u8 *)arg1 + 8) > *(s32 *)((u8 *)arg0 + 8))
-        Abend_Panic(messages + 0x80);
-
-    dst = (float *)((u8 *)arg0 + 0x3C);
-    src = (float *)arg0;
-    i = 0;
-    while (i < *(s32 *)((u8 *)arg0 + 8) + 1) {
-        a = src[0x53C / 4];
-        i++;
-        dst[4] = a;
-        b = src[0x540 / 4];
-        dst[5] = b;
-        c = src[0x544 / 4];
-        dst[6] = c;
-        d = src[0x548 / 4];
-        src += 4;
-        dst[7] = d;
-        dst[0] = (float)a;
-        dst[1] = (float)b;
-        dst[2] = (float)c;
-        dst[3] = (float)d;
-        dst[9] = -farg0;
-        dst[8] = -farg0;
-        dst += 10;
+  if ((arg1 != 0) && ((*((s32 *) arg1)) > (*((s32 *) (((u8 *) arg1) + 4)))))
+  {
+    if ((*(((u8 *) arg0) + 0xD)) == 0)
+    {
+      Abend_Panic(messages + ((unsigned int) 0xB8));
     }
-
-    if (arg1 != 0 && *(s32 *)arg1 > *(s32 *)((u8 *)arg1 + 4)) {
-        if (*((u8 *)arg0 + 0xD) == 0)
-            Abend_Panic(messages + 0xB8);
-        if (*(s32 *)((u8 *)arg0 + 0x14) == 0)
-            *(s32 *)((u8 *)arg0 + 0x14) = fn_801E68D4();
-        if (*(s32 *)((u8 *)arg0 + 0x14) == 0) {
-            *(void **)((u8 *)arg0 + 0x10) = 0;
-            return;
-        }
-        if (fn_8012EDA8((u8 *)arg1 + 0x10, 0x416E6D30, &sp8) == 0)
-            Abend_Panic(messages + 0x100, (u8 *)arg1 + 0x10);
-        if (sp8 != 2) Abend_Panic(messages + 0x58, (u8 *)arg1 + 0x10, 2);
-    } else if (*(s32 *)((u8 *)arg0 + 0x14) != 0) {
-        fn_801E6924(*(s32 *)((u8 *)arg0 + 0x14));
-        *(s32 *)((u8 *)arg0 + 0x14) = 0;
+    if ((*((s32 *) (((u8 *) arg0) + 0x14))) == 0)
+    {
+      *((s32 *) (((u8 *) arg0) + 0x14)) = fn_801E68D4();
     }
+    if ((*((s32 *) (((u8 *) arg0) + 0x14))) == 0)
+    {
+      *((void **) (((u8 *) arg0) + 0x10)) = 0;
+      return;
+    }
+    if (fn_8012EDA8(((u8 *) arg1) + 0x10, 0x416E6D30, &sp8) == 0)
+    {
+      Abend_Panic(messages + 0x100, ((u8 *) arg1) + ((0x10 & 0xFFFFu) & 0xFFFFu));
+    }
+    if (sp8 != 2)
+    {
+      Abend_Panic(messages + 0x58, ((u8 *) arg1) + (0x10 & 0xFFFFFFFF), 2);
+    }
+  }
+  else
+    if ((*((s32 *) (((u8 *) arg0) + 0x14))) != 0)
+  {
+    fn_801E6924(*((s32 *) (((u8 *) arg0) + 0x14)));
+    *((s32 *) (((u8 *) arg0) + 0x14)) = 0;
+  }
 }
 #pragma pop
 
@@ -498,7 +517,7 @@ void fn_801E75C8(void* node, s32 param) {
 
     temp_r31 = fn_801E5E24(*(s32*)((u8*)node + 4), (u8*)node + 0x53c,
                              *(s32*)((u8*)node + 8), sp + 0x30);
-    fn_801BFD34(sp + 0x24, sp + 0x54, param);
+    transformPoint(sp + 0x24, sp + 0x54, param);
     fn_80015B20(sp, sp + 0x30, param);
     fn_802C70AC(*(s32*)node, sp, temp_r31, -1);
 }

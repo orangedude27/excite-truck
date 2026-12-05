@@ -2,7 +2,7 @@
 
 extern s32 fn_8026A344(s32);
 extern void *getRegisteredObject(s32);
-extern void fn_801BFD34(void *, void *, void *);
+extern void transformPoint(void *, void *, void *);
 extern void fn_8012F57C(f32 *, f32 *, f32 *, f32);
 extern f32 fn_801E9DDC(f32 *, f32, f32);
 extern f64 fn_8002F234(f64);
@@ -1228,7 +1228,7 @@ void fn_8026C014(s32 arg0, void *arg1) {
                             (*(f32 *)((u8 *)(globalBase) + (0x44))) = (f32) lbl_80563D78;
                             (*(f32 *)((u8 *)(globalBase) + (0x48))) = (f32) lbl_80563D78;
                         }
-                        fn_801BFD34((f32 *)((u8 *)lbl_80499050 + 0x24), (f32 *)(globalBase + 0x24), &(*(f32 *)(localFrame + (0x210 - 0x10))));
+                        transformPoint((f32 *)((u8 *)lbl_80499050 + 0x24), (f32 *)(globalBase + 0x24), &(*(f32 *)(localFrame + (0x210 - 0x10))));
                         fn_80015B20(lbl_80499050, globalBase, &(*(f32 *)(localFrame + (0x210 - 0x10))));
                         if ((s32)lbl_8055F4E4 & 1) {
                             var_f2_2 = (*(f32 *)((u8 *)(lbl_80499050) + (0x28)));
@@ -1262,7 +1262,7 @@ extern f32 lbl_80563D94;
 extern BOOL fn_8026BFF0(s32);
 extern s32 fn_8026A344(s32);
 extern void *getRegisteredObject(s32);
-extern void fn_801BFD34(void *, void *, void *);
+extern void transformPoint(void *, void *, void *);
 extern void fn_80015B20(void *, void *, void *);
 extern void fn_8026E688(f32 *, f32 *, f32 *, f32 *);
 #pragma opt_common_subs off
@@ -1287,8 +1287,7 @@ void fn_8026DAA8(void *arg0) {
             f32 up[3];
             s32 id = fn_8026A344(0);
             u32 *source = (u32 *)((u8 *)getRegisteredObject(lbl_8055F4F0) + 0x3C);
-            u8 *otherRaw = (u8 *)getRegisteredObject(id);
-            f32 *target = (f32 *)&local[9];
+            u8 *other = (u8 *)getRegisteredObject(id);
 
             *(Block2 *)&local[0] = *(Block2 *)&source[0];
             *(Block2 *)&local[2] = *(Block2 *)&source[2];
@@ -1298,14 +1297,14 @@ void fn_8026DAA8(void *arg0) {
             *(Block2 *)&local[9] = *(Block2 *)&source[9];
             local[11] = source[11];
 
-            target[0] += ((f32 *)lbl_80499050)[9];
-            target[1] += ((f32 *)lbl_80499050)[10];
-            target[2] += ((f32 *)lbl_80499050)[11];
+            ((f32 *)local)[9] += ((f32 *)lbl_80499050)[9];
+            ((f32 *)local)[10] += ((f32 *)lbl_80499050)[10];
+            ((f32 *)local)[11] += ((f32 *)lbl_80499050)[11];
 
             up[0] = lbl_80563D78;
             up[1] = lbl_80563D94;
             up[2] = lbl_80563D78;
-            fn_8026E688((f32 *)((u8 *)self + 0x58), target, (f32 *)(otherRaw + 0x60), up);
+            fn_8026E688((f32 *)((u8 *)self + 0x58), (f32 *)&local[9], (f32 *)(other + 0x60), up);
         } else {
             f32 *matrix = (f32 *)((u8 *)self + 0x58);
             f32 a = lbl_80563D78;
@@ -1326,8 +1325,8 @@ void fn_8026DAA8(void *arg0) {
         break;
     case 4: {
         s32 id = fn_8026A344(0);
-        u8 *base = (u8 *)getRegisteredObject(id) + 0x3C;
-        fn_801BFD34((u8 *)self + 0x7C, (u8 *)lbl_80499050 + 0x24, base);
+        u8 *base = (u8 *)fn_8017960C(id) + 0x3C;
+        transformPoint((u8 *)self + 0x7C, (u8 *)lbl_80499050 + 0x24, base);
         fn_80015B20((u8 *)self + 0x58, lbl_80499050, base);
         break;
     }

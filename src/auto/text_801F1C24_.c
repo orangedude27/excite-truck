@@ -915,7 +915,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
     extern void fn_801C0E60(void *,void *,void *);
     extern void fn_80144B54(void *,void *);
     extern int fn_80144DAC();
-    extern void fn_801BFD34(void *,void *,void *);
+    extern void transformPoint(void *,void *,void *);
     extern void fn_802C8BD0(int);
     extern void DrawList_SubmitTriangles(void *,int,void *,int);
     extern void DrawList_RestoreNormalMode(void);
@@ -959,10 +959,10 @@ void fn_801F2E88(void *arg0, void *arg1) {
         ((float *)vertices[2])[5]=v1;
         fn_80144B54(matrix,camera);
         fn_80144DAC(matrix+9,pos);
-        fn_801BFD34(vertices[0],GXInitLightAttnA_80144B44(t1,lbl_80562F60,lbl_80562F44,lbl_80562F40),matrix);
-        fn_801BFD34(vertices[1],GXInitLightAttnA_80144B44(t2,lbl_80562F64,lbl_80562F44,lbl_80562F40),matrix);
-        fn_801BFD34(vertices[2],GXInitLightAttnA_80144B44(t3,lbl_80562F60,lbl_80562F48,lbl_80562F40),matrix);
-        fn_801BFD34(vertices[3],GXInitLightAttnA_80144B44(t4,lbl_80562F64,lbl_80562F48,lbl_80562F40),matrix);
+        transformPoint(vertices[0],GXInitLightAttnA_80144B44(t1,lbl_80562F60,lbl_80562F44,lbl_80562F40),matrix);
+        transformPoint(vertices[1],GXInitLightAttnA_80144B44(t2,lbl_80562F64,lbl_80562F44,lbl_80562F40),matrix);
+        transformPoint(vertices[2],GXInitLightAttnA_80144B44(t3,lbl_80562F60,lbl_80562F48,lbl_80562F40),matrix);
+        transformPoint(vertices[3],GXInitLightAttnA_80144B44(t4,lbl_80562F64,lbl_80562F48,lbl_80562F40),matrix);
         fn_802C8BD0(*(int *)((char *)arg0+4));
         DrawList_SubmitTriangles(vertices,4,indices,6);
         DrawList_RestoreNormalMode();
@@ -1174,56 +1174,67 @@ void fn_801F34C4(void *dest, int sourceIndex) {
 #pragma push
 #pragma processor 750
 void fn_801F3514(void *arg0) {
-    extern float lbl_80562F74, lbl_80562F78, lbl_80562F7C, lbl_80562F80, lbl_80562F84, lbl_80562F88, lbl_80562F8C, lbl_80562F64, lbl_8055EC04, lbl_80562F48;
-    extern char lbl_8033ABC4[], lbl_8033ABF0[], lbl_8033AC18[];
-    extern int *fn_801E1F44(void);
-    extern int setLightAmbientColor();
-    extern int fn_802923C4();
-    extern int DrawList_setGlobalDirection();
-    extern void Abend_Log(const char *, ...);
-    extern double fn_8002F234(float);
-    extern double atan(double);
-    extern double sin(double);
-    extern double cos(double);
-    float v[3];
-    float f31, f30, t, sq;
-    char *p = (char *)arg0;
-
-    if (*(int *)(p + 0x10) == 0) {
-        float c, b, a;
-        a = lbl_80562F40; b = lbl_80562F74; c = lbl_80562F78;
-        *(int *)(p + 0x10) = 0xFDFEE7;
-        *(float *)(p + 4) = a;
-        *(float *)(p + 8) = b;
-        *(float *)(p + 0xC) = c;
-        Abend_Log(lbl_8033ABC4);
-    }
-    if (*fn_801E1F44() == 1) {
-        float c, b, a;
-        a = lbl_80562F40; b = lbl_80562F7C; c = lbl_80562F80;
-        *(int *)(p + 0x10) = 0x75889B;
-        *(float *)(p + 4) = a;
-        *(float *)(p + 8) = b;
-        *(float *)(p + 0xC) = c;
-    }
-    setLightAmbientColor(*(int *)(p + 0x10));
-    fn_802923C4(*(int *)(p + 0x10));
-    v[0] = *(float *)(p + 4) * lbl_80562F48;
-    v[1] = *(float *)(p + 8) * lbl_80562F48;
-    v[2] = *(float *)(p + 0xC) * lbl_80562F48;
-    PSVECNormalize(v, v);
-    sq = v[2] * v[2];
-    f30 = (float)fn_8002F234(v[0] * v[0] + sq);
-    f31 = -v[1];
-    if ((float)atan(f31 / f30) < lbl_8055EC04) {
-        Abend_Log(lbl_8033AC18, (lbl_80562F84 * (float)atan(f31 / f30)) / lbl_80562F88, (lbl_80562F84 * lbl_8055EC04) / lbl_80562F88);
-        v[0] = v[0] * ((float)cos(lbl_8055EC04) / f30);
-        v[1] = -(float)sin(lbl_8055EC04);
-        v[2] = v[2] * ((float)cos(lbl_8055EC04) / f30);
-    }
-    t = lbl_80562F44 + -v[1];
-    Abend_Log(lbl_8033ABF0, lbl_80562F64 + (lbl_80562F8C * -v[0]) / t, lbl_80562F64 + (lbl_80562F8C * -v[2]) / t);
-    DrawList_setGlobalDirection(v);
+  extern float lbl_80562F74, lbl_80562F78, lbl_80562F7C, lbl_80562F80, lbl_80562F84, lbl_80562F88, lbl_80562F8C, lbl_80562F64, lbl_8055EC04, lbl_80562F48;
+  extern char lbl_8033ABC4[], lbl_8033ABF0[], lbl_8033AC18[];
+  extern int *fn_801E1F44();
+  extern int fn_802C9994();
+  extern int fn_802923C4();
+  extern int fn_802C9A1C();
+  extern void fn_802E30C8(const char *, ...);
+  extern double fn_8002F234(float);
+  extern double atan(double);
+  extern double sin(double);
+  extern double cos(double);
+  float v[3];
+  float f30, f31, sq;
+  struct {
+    int unk0;
+    float x;
+    float y;
+    float z;
+    int color;
+  } *s = arg0;
+  if (s->color == 0)
+  {
+    float c, b, a;
+    a = lbl_80562F40;
+    b = lbl_80562F74;
+    c = lbl_80562F78;
+    s->color = 0xFDFEE7;
+    s->x = a;
+    s->y = b;
+    s->z = c;
+    fn_802E30C8(lbl_8033ABC4);
+  }
+  if (*fn_801E1F44() == 1)
+  {
+    float c, b, a;
+    b = lbl_80562F7C;
+    a = lbl_80562F40;
+    c = lbl_80562F80;
+    s->color = 0x75889B;
+    s->x = a;
+    s->y = b;
+    s->z = c;
+  }
+  fn_802C9994(s->color);
+  fn_802923C4(s->color);
+  v[0] = s->x * lbl_80562F48;
+  v[1] = s->y * lbl_80562F48;
+  v[2] = s->z * lbl_80562F48;
+  PSVECNormalize(v, v);
+  sq = v[2] * v[2];
+  f30 = (float)fn_8002F234(v[0] * v[0] + sq);
+  f31 = -v[1];
+  if ((float)atan(f31 / f30) < lbl_8055EC04)
+  {
+    fn_802E30C8(lbl_8033AC18, (lbl_80562F84 * (float)atan(f31 / f30)) / lbl_80562F88, (lbl_80562F84 * lbl_8055EC04) / lbl_80562F88);
+    v[0] = v[0] * ((float)cos(lbl_8055EC04) / f30);
+    v[1] = -(float)sin(lbl_8055EC04);
+    v[2] = v[2] * ((float)cos(lbl_8055EC04) / f30);
+  }
+  fn_802E30C8(lbl_8033ABF0, lbl_80562F64 + (lbl_80562F8C * -v[0]) / (lbl_80562F44 + -v[1]), lbl_80562F64 + (lbl_80562F8C * -v[2]) / (lbl_80562F44 + -v[1]));
+  fn_802C9A1C(v);
 }
 #pragma pop
 /* Advance the sun/flare position by the velocity vector stored at +4 of the object (tail-call into fn_8029231C). */

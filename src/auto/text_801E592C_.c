@@ -3,7 +3,7 @@
 
 extern void *fn_802C6C34(void);
 extern float dotProduct3(float, float, float, float, float, float);
-extern void fn_801BFD34(void *, void *, void *);
+extern void transformPoint(void *, void *, void *);
 extern void fn_80015B20(void *, void *, void *);
 extern void fn_802C7A38(s32, void *, s32);
 struct Rec14 { s32 v[14]; };
@@ -137,9 +137,9 @@ s32 fn_801E5E24(s32 arg0, void *arg1, s32 arg2, void *arg3) {
         tmpV[1] = (b02 * s2) + ((b00 * t1) + (b01 * s1));
         tmpV[2] = (b02 * v2) + ((b00 * v0) + (b01 * v1));
         tmpV[0] *= NEG; tmpV[1] *= NEG; tmpV[2] *= NEG;
-        fn_801BFD34(tmpM, tmpV, tmpR);
+        transformPoint(tmpM, tmpV, tmpR);
         fn_80015B20(tmpV, tmpR, tmpR);
-        fn_801BFD34((void *)((u8 *)curDst + 0x24), tmpM, tmpR);
+        transformPoint((void *)((u8 *)curDst + 0x24), tmpM, tmpR);
         fn_80015B20(curDst, tmpV, tmpR);
         curRec += 14;
         curQ += 4;
@@ -180,73 +180,143 @@ extern void fn_801E67B4(void *, void *, void *);
 extern void fn_802C7A38(s32, void *, s32);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void fn_801E65BC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
-    s32 sp68[0x180];
-    s32 sp38[12];
-    struct Sp14 { s32 pad; s32 v[9]; } sp14box;
-    s32 sp8[2];
-    register s32 *b;
-    register s32 *a;
-    register s32 temp;
-    register s32 i;
-    register s32 idx;
-    register s32 count;
-    register s32 *base;
-    register s32 *dst;
-    register s32 *tail;
-    s32 a10, a9, a8, a7, a6, a5, a4, a1, a0, a2, a3, a11;
-    s32 b8, b7, b6, b5, b4, b3, b2, b1, b0;
+void fn_801E65BC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4)
+{
+  s32 sp68[0x180];
+  s32 sp38[12];
+  struct Sp14
+  {
+    s32 pad;
+    s32 v[9];
+  } sp14box;
+  s32 sp8[2];
+  register s32 *b;
+  register s32 *a;
+  register s32 temp;
+  register s32 i;
+  register s32 idx;
+  register s32 count;
+  register s32 *base;
+  register s32 *dst;
+  register s32 *tail;
+  s32 a10;
+  s32 a9;
+  s32 a8;
+  s32 a7;
+  s32 a6;
+  s32 a5;
+  s32 a4;
+  s32 a1;
+  s32 b8;
+  s32 a0;
+  s32 a2;
+  s32 a3;
+  s32 a11;
+  s32 b7;
+  s32 b6;
+  s32 b5;
+  s32 b4;
+  s32 b3;
+  s32 b2;
+  s32 b1;
+  s32 b0;
+  count = arg2;
+  if (arg3 != 0)
+  {
+    a0 = ((s32 *) arg1)[0];
+    a2 = ((s32 *) arg1)[2];
+    a1 = ((s32 *) arg1)[1];
+    a5 = ((s32 *) arg1)[5];
+    a3 = ((s32 *) arg1)[3];
+    a4 = ((s32 *) arg1)[4];
+    a8 = ((s32 *) arg1)[8];
+    a6 = ((s32 *) arg1)[6];
+    a7 = ((s32 *) arg1)[7];
+    a9 = ((s32 *) arg1)[9];
+    a11 = ((s32 *) arg1)[11];
+    a10 = ((s32 *) arg1)[10];
+    ((s32 *) arg3)[0] = a0;
+    ((s32 *) arg3)[1] = a1;
+    ((s32 *) arg3)[2] = a2;
+    ((s32 *) arg3)[3] = a3;
+    ((s32 *) arg3)[4] = a4;
+    ((s32 *) arg3)[5] = a5;
+    ((s32 *) arg3)[6] = a6;
+    ((s32 *) arg3)[7] = a7;
+    ((s32 *) arg3)[8] = a8;
+    ((s32 *) arg3)[9] = a9;
+    ((s32 *) arg3)[10] = a10;
+    ((s32 *) arg3)[11] = a11;
+  }
+  temp = ((s32 *) arg0)[3];
+  a = (s32 *) arg1;
+  b = (s32 *) (((u8 *) arg0) + 0x10);
+  i = 0;
+  while (i < count)
+  {
+    idx = b[13];
+    if (idx >= 0)
+    {
+      a0 = a[0];
+      a1 = a[1];
+      a2 = a[2];
+      a3 = a[3];
+      a5 = a[5];
+      a4 = a[4];
+      a8 = a[8];
+      a6 = a[6];
+      a7 = a[7];
+      a9 = a[9];
+      a11 = a[11];
+      a10 = a[10];
+      b0 = b[0];
+      b2 = b[2];
+      b1 = b[1];
+      b4 = b[4];
+      b3 = b[3];
+      b5 = b[5];
+      b6 = b[6];
+      b7 = b[7];
+      b8 = b[8];
+      sp38[0] = a0;
+      sp38[1] = a1;
+      sp38[2] = a2;
+      sp38[3] = a3;
+      sp38[4] = a4;
+      sp38[5] = a5;
+      sp38[6] = a6;
+      sp38[7] = a7;
+      sp38[8] = a8;
+      sp38[9] = a9;
+      sp38[10] = a10;
+      sp38[11] = a11;
+      sp14box.v[0] = b0;
+      sp14box.v[1] = b1;
+      sp14box.v[2] = b2;
+      sp14box.v[3] = b3;
+      sp14box.v[4] = b4;
+      sp14box.v[5] = b5;
+      sp14box.v[6] = b6;
+      sp14box.v[7] = b7;
+      sp14box.v[8] = b8;
+      fn_801C7254(sp14box.v, b7, b6, b5, b4, b3, b2, b1);
+      base = &sp68[idx * 12];
+      dst = base;
+      fn_80015B20(dst, sp38, sp14box.v);
+      fn_8001BA68(sp8);
+      fn_801E67B4(sp8, b + 9, dst);
+      tail = base + 9;
+      fn_801C0E60(tail, b + 9, sp8);
+      dst = base + 9;
+      fn_801BFE7C(tail, dst, &sp38[9]);
+      fn_801C0E60(tail, dst, b + 9);
+    }
+    b += 14;
+    a += 12;
+    i++;
+  }
 
-    count = arg2;
-    if (arg3 != 0) {
-        a0=((s32 *)arg1)[0]; a1=((s32 *)arg1)[1];
-        a2=((s32 *)arg1)[2]; a3=((s32 *)arg1)[3];
-        a4=((s32 *)arg1)[4]; a5=((s32 *)arg1)[5];
-        a6=((s32 *)arg1)[6]; a7=((s32 *)arg1)[7];
-        a8=((s32 *)arg1)[8]; a9=((s32 *)arg1)[9];
-        a10=((s32 *)arg1)[10]; a11=((s32 *)arg1)[11];
-        ((s32 *)arg3)[0]=a0; ((s32 *)arg3)[1]=a1;
-        ((s32 *)arg3)[2]=a2; ((s32 *)arg3)[3]=a3;
-        ((s32 *)arg3)[4]=a4; ((s32 *)arg3)[5]=a5;
-        ((s32 *)arg3)[6]=a6; ((s32 *)arg3)[7]=a7;
-        ((s32 *)arg3)[8]=a8; ((s32 *)arg3)[9]=a9;
-        ((s32 *)arg3)[10]=a10; ((s32 *)arg3)[11]=a11;
-    }
-    temp = ((s32 *)arg0)[3];
-    a = (s32 *)arg1;
-    b = (s32 *)((u8 *)arg0 + 0x10);
-    i = 0;
-    while (i < count) {
-        idx = b[13];
-        if (idx >= 0) {
-            a0=a[0]; a1=a[1]; a2=a[2]; a3=a[3];
-            a4=a[4]; a5=a[5]; a6=a[6]; a7=a[7];
-            a8=a[8]; a9=a[9]; a10=a[10]; a11=a[11];
-            b0=b[0]; b1=b[1]; b2=b[2]; b3=b[3];
-            b4=b[4]; b5=b[5]; b6=b[6]; b7=b[7]; b8=b[8];
-            sp38[0]=a0; sp38[1]=a1; sp38[2]=a2; sp38[3]=a3;
-            sp38[4]=a4; sp38[5]=a5; sp38[6]=a6; sp38[7]=a7;
-            sp38[8]=a8; sp38[9]=a9; sp38[10]=a10; sp38[11]=a11;
-            sp14box.v[0]=b0; sp14box.v[1]=b1; sp14box.v[2]=b2;
-            sp14box.v[3]=b3; sp14box.v[4]=b4; sp14box.v[5]=b5;
-            sp14box.v[6]=b6; sp14box.v[7]=b7; sp14box.v[8]=b8;
-            fn_801C7254(sp14box.v, b7, b6, b5, b4, b3, b2, b1);
-            base = &sp68[idx * 12];
-            dst = base;
-            fn_80015B20(dst, sp38, sp14box.v);
-            fn_8001BA68(sp8);
-            fn_801E67B4(sp8, b + 9, dst);
-            tail = base + 9;
-            fn_801C0E60(tail, b + 9, sp8);
-            dst = base + 9;
-            fn_801BFE7C(tail, dst, &sp38[9]);
-            fn_801C0E60(tail, dst, b + 9);
-        }
-        b += 14;
-        a += 12;
-        i++;
-    }
-    fn_802C7A38(0, sp68, temp);
+  fn_802C7A38(0, sp68, temp);
 }
 #pragma scheduling on
 /* Mtx3MultVec: transform the vector in by the 3x3 matrix m (three rows of three

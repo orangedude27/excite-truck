@@ -365,7 +365,7 @@ weight_done:
     path->x = current->x + (float)(double)weight * (next->x - current->x);
     path->y = current->y + (float)(double)weight * (next->y - current->y);
 }
-#pragma scheduling invalid_target
+#pragma scheduling on
 void fn_80266070(void *arg0, void *arg1, void *arg2, void *arg3) {
     volatile float scaled[3];
     float mag;
@@ -383,7 +383,7 @@ void fn_80266070(void *arg0, void *arg1, void *arg2, void *arg3) {
     mag = PSVECMag(arg3);
     f = *(float *)((char *)arg0 + 0x14) * mag;
     y = scaled[1] + f;
-    xOut = base[0] + scaled[0];
+    xOut = scaled[0] + base[0];
     yOut = base[1] + y;
     zOut = base[2] + scaled[2];
     out[0] = xOut;
@@ -1253,7 +1253,7 @@ extern void fn_802734F0(void);
 extern char lbl_80499080[];
 extern float lbl_80499050[];
 extern float lbl_8055F47C;
-extern void fn_801BFD34(void *, void *, void *);
+extern void transformPoint(void *, void *, void *);
 extern void fn_80015B20(void *, void *, void *);
 extern int lbl_8055F4A0;
 extern int lbl_8055F4A4;
@@ -1390,7 +1390,7 @@ extern void PSVECCrossProduct(void *, void *, void *);
 void fn_802682B0(void *object) {
     /* Update object transforms/output: if flag at +0x138 is set, fill the 3x4
        float matrix at lbl_80499050 as identity rows {1,0,0,0} repeated; then
-       compute fn_801BFD34(object+0x7C, lbl_80499050+9, object+0xC0), copy via
+       compute transformPoint(object+0x7C, lbl_80499050+9, object+0xC0), copy via
        fn_80015B20(object+0x58, lbl_80499050, object+0xC0), and store
        lbl_8055F47C into object+0xBC. */
     char *p = (char *)object;
@@ -1410,7 +1410,7 @@ void fn_802682B0(void *object) {
         matrixCursor[9] = zeroVal; matrixCursor[10] = zeroVal; matrixCursor[11] = zeroVal;
     }
     base = lbl_80499050;
-    fn_801BFD34(p + 0x7c, base + 9, p + 0xc0);
+    transformPoint(p + 0x7c, base + 9, p + 0xc0);
     fn_80015B20(p + 0x58, base, p + 0xc0);
     *(float *)(p + 0xbc) = lbl_8055F47C;
 }
