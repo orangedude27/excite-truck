@@ -132,7 +132,7 @@ extern "C" void *fn_8012CB44(void *, s32);
 extern "C" void fn_8012CA40(void *);
 extern "C" void waitForResourceLoad(s32, s32);
 extern "C" void fn_8012E5E4(void *, void *);
-extern "C" void fn_8012E630(void *);
+extern "C" void destroyMountRequest(void *);
 extern "C" s32 inUseListHead(void *);
 extern "C" void releaseStreamObject(s32);
 extern "C" void fn_8012D8A8(s32);
@@ -2925,7 +2925,7 @@ extern "C" void releaseResourceSet(void *name) {
             entry = inUseListHead((void *)(effect + 8));
             while (entry != 0) {
                 if (stricmp((const char *)(entry + 0xC), (const char *)name) == 0) {
-                    fn_8012E630((void *)entry);
+                    destroyMountRequest((void *)entry);
                     fn_8012E5E4((void *)(effect + 8), (void *)entry);
                     removed = 1;
                     break;
@@ -2961,7 +2961,7 @@ extern "C" void fn_8012E5E4(void *list, void *targetNode) {
 }
 
 /* Tear down the resource handle at +0x4C and clear the node's handle/state fields. */
-extern "C" void fn_8012E630(void *node) {
+extern "C" void destroyMountRequest(void *node) {
     releaseStreamObject(*(s32 *)((u8 *)node + 0x4C));
     fn_8012D8A8(*(s32 *)((u8 *)node + 0x4C));
     *(s32 *)((u8 *)node + 0x4C) = 0;
