@@ -15,7 +15,7 @@ extern char lbl_8033BBA0[];
 extern int *sDifficultyInfo;
 extern int sContestNameExcite;
 extern int sContestNameZone;
-extern int lbl_8055B478;
+extern int sContestNameFs;
 extern signed char sDifficultyReady;
 extern int stricmp(const char *, const char *);
 extern void Abend_Panic(const char *, ...);
@@ -30,7 +30,7 @@ int *getSceneContestName(void) {
     switch (value) {
     case 0x180302: return &sContestNameExcite; /* "excite" */
     case 0x180201: return &sContestNameZone; /* "zone" */
-    case 0x180303: return &lbl_8055B478; /* "fs" */
+    case 0x180303: return &sContestNameFs; /* "fs" */
     default: return 0;
     }
 }
