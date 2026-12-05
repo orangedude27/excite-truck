@@ -511,7 +511,7 @@ static void gap_data_ind(UINT16 l2cap_cid, BT_HDR *p_msg)
 	}
 }
 
-static void gap_congestion_ind(UINT16 lcid, BOOLEAN is_congested)
+/* L2CAP congestion indication for a CID: forwards GAP_EVT_CONN_CONGESTED/UNCONGESTED to the connection's callback. */ static void gap_congestion_ind(UINT16 lcid, BOOLEAN is_congested)
 {
 	tGAP_CCB *p_ccb;
 	UINT16 event;
