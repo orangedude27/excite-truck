@@ -905,45 +905,45 @@ void **fn_801CC784(void *vec) {
 }
 
 extern void *memset(void *, int, unsigned long);
-/* Initialize a sound-name sub-block: clear the four leading int fields, then fill every fixed-size name slot with the placeholder string "zzz". */ void *initSoundNameBlock(void *block) {
-    unsigned char *endPtr;
-    unsigned char *slot;
+/* Initialize a sound-name sub-block: clear the four leading int fields, then fill every fixed-size name slot with the placeholder string "zzz". */ /* Initialize a sound-name sub-block: clear the four leading int fields, then fill every fixed-size name slot with the placeholder string "zzz". */ void *initSoundNameBlock(void *names) {
+    unsigned char *loopEnd;
+    unsigned char *nameSlot;
     long zero;
-    unsigned char *base;
+    unsigned char *namesBase;
     zero = 0;
-    base = (unsigned char *)block;
-    endPtr = base + 0x14C;
-    slot = base + 0x20;
-    *(long *)(base + 8) = zero;
-    *(long *)(base + 0xC) = zero;
-    *(long *)(base + 0x10) = zero;
-    *(long *)(base + 0x14) = zero;
+    namesBase = (unsigned char *)names;
+    loopEnd = namesBase + 0x14C;
+    nameSlot = namesBase + 0x20;
+    *(long *)(namesBase + 8) = zero;
+    *(long *)(namesBase + 0xC) = zero;
+    *(long *)(namesBase + 0x10) = zero;
+    *(long *)(namesBase + 0x14) = zero;
     do {
-        memset(slot, 0x7A, 3);
-        slot[3] = zero;
-        memset(slot + 0x14, 0x7A, 3);
-        slot[0x17] = zero;
-        memset(slot + 0x28, 0x7A, 3);
-        slot[0x2B] = zero;
-        slot += 0x3C;
-    } while (slot < (base + 0x14C));
-    memset((base + 0x14C), 0x7A, 3);
-    base[0x14F] = 0;
-    memset(base + 0x160, 0x7A, 3);
-    base[0x163] = 0;
-    memset(base + 0x174, 0x7A, 3);
-    base[0x177] = 0;
-    memset(base + 0x188, 0x7A, 3);
-    base[0x18B] = 0;
-    memset(base + 0x19C, 0x7A, 3);
-    base[0x19F] = 0;
-    memset(base + 0x200, 0x7A, 3);
-    base[0x203] = 0;
-    memset(base + 0x264, 0x7A, 3);
-    base[0x267] = 0;
-    memset(base + 0x276, 0x7A, 3);
-    base[0x279] = 0;
-    return block;
+        memset(nameSlot, 0x7A, 3);
+        nameSlot[3] = zero;
+        memset(nameSlot + 0x14, 0x7A, 3);
+        nameSlot[0x17] = zero;
+        memset(nameSlot + 0x28, 0x7A, 3);
+        nameSlot[0x2B] = zero;
+        nameSlot += 0x3C;
+    } while (nameSlot < (namesBase + 0x14C));
+    memset((namesBase + 0x14C), 0x7A, 3);
+    namesBase[0x14F] = 0;
+    memset(namesBase + 0x160, 0x7A, 3);
+    namesBase[0x163] = 0;
+    memset(namesBase + 0x174, 0x7A, 3);
+    namesBase[0x177] = 0;
+    memset(namesBase + 0x188, 0x7A, 3);
+    namesBase[0x18B] = 0;
+    memset(namesBase + 0x19C, 0x7A, 3);
+    namesBase[0x19F] = 0;
+    memset(namesBase + 0x200, 0x7A, 3);
+    namesBase[0x203] = 0;
+    memset(namesBase + 0x264, 0x7A, 3);
+    namesBase[0x267] = 0;
+    memset(namesBase + 0x276, 0x7A, 3);
+    namesBase[0x279] = 0;
+    return names;
 }
 
 void fn_801CC8EC(void *arg0) {
