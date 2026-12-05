@@ -242,9 +242,11 @@ void fn_802CEA34(void) {
 
 #pragma dont_inline reset
 
-/* Select a render-mode preset for the current TV format and component-cable
- * status, log the choice, copy it into the working record with a 16-line border
- * inset, then scroll the picture by nudging two screen-rectangle offsets. */
+/* Select the render-mode preset for the current TV format (NTSC additionally
+ * picks the progressive mode when it is enabled and a component cable is
+ * attached), log the choice, then copy it into the working mode record with a
+ * 16-line border inset and scroll the picture by nudging two of its
+ * screen-rectangle offsets. */
 void gxInitRenderMode(void) {
     extern int VIGetTvFormat(void), ConfigGetProgressiveMode(void), getComponentCableStatus(void);
     extern void Abend_Log(const char *, ...);
@@ -252,38 +254,50 @@ void gxInitRenderMode(void) {
     extern char gxMessageStrings[], lbl_803038D8[], gxRenderModeNtsc480Prog[], lbl_80303950[], lbl_8030398C[], lbl_803039C8[];
     extern void *gCurrentRenderMode;
     extern unsigned char lbl_804C9724[];
-    char *strBase = gxMessageStrings;
+    /* The remaining presets still carry generated names because dead duplicate
+       units reference them; these aliases name them for the reader. */
+#define kRenderModeNtsc480Int   lbl_803038D8
+#define kRenderModeMpal480Int   lbl_80303950
+#define kRenderModePal528Int    lbl_8030398C
+#define kRenderModeEurgb60Int   lbl_803039C8
+#define sWorkingRenderMode      lbl_804C9724
+    char *messages = gxMessageStrings;
     int tvFormat = VIGetTvFormat();
     switch (tvFormat) {
     case 0:
         if (ConfigGetProgressiveMode() == 0 || getComponentCableStatus() == 0) {
-            Abend_Log(strBase + 0xA0);
-            gCurrentRenderMode = lbl_803038D8;
+            Abend_Log(messages + 0xA0);
+            gCurrentRenderMode = kRenderModeNtsc480Int;
         } else {
-            Abend_Log(strBase + 0xB0);
+            Abend_Log(messages + 0xB0);
             gCurrentRenderMode = gxRenderModeNtsc480Prog;
         }
         break;
     case 1:
-        Abend_Log(strBase + 0xC0);
-        gCurrentRenderMode = lbl_8030398C;
+        Abend_Log(messages + 0xC0);
+        gCurrentRenderMode = kRenderModePal528Int;
         break;
     case 5:
-        Abend_Log(strBase + 0xCC);
-        gCurrentRenderMode = lbl_803039C8;
+        Abend_Log(messages + 0xCC);
+        gCurrentRenderMode = kRenderModeEurgb60Int;
         break;
     case 2:
-        Abend_Log(strBase + 0xE0);
-        gCurrentRenderMode = lbl_80303950;
+        Abend_Log(messages + 0xE0);
+        gCurrentRenderMode = kRenderModeMpal480Int;
         break;
     default:
-        Abend_Panic(strBase + 0xF0);
+        Abend_Panic(messages + 0xF0);
         break;
     }
-    GXDrawCylinder(gCurrentRenderMode, lbl_804C9724, 0, 0x10);
-    gCurrentRenderMode = lbl_804C9724;
-    *(unsigned short *)(lbl_804C9724 + 0xE) += 0xA;
-    *(unsigned short *)(lbl_804C9724 + 0xA) -= 5;
+    GXDrawCylinder(gCurrentRenderMode, sWorkingRenderMode, 0, 0x10);
+    gCurrentRenderMode = sWorkingRenderMode;
+    *(unsigned short *)(sWorkingRenderMode + 0xE) += 0xA;
+    *(unsigned short *)(sWorkingRenderMode + 0xA) -= 5;
+#undef kRenderModeNtsc480Int
+#undef kRenderModeMpal480Int
+#undef kRenderModePal528Int
+#undef kRenderModeEurgb60Int
+#undef sWorkingRenderMode
 }
 
 extern void fn_802D9C4C(void);
