@@ -1,13 +1,13 @@
 #pragma push
 #pragma cplusplus on
 struct Entry8016707C {
-    int unk0;
-    unsigned char unk4;
+    int unk0;                /* +0x00: racer/role id, marked into the claimed role entry */
+    unsigned char unk4;      /* +0x04: skip-update flag */
     char pad5[0x17];
-    float unk1C;
-    float unk20;
+    float unk1C;             /* +0x1C: random event timer, rescheduled by the caller */
+    float unk20;             /* +0x20: second random timer, rescheduled by the caller */
     char pad24[0x34];
-    void *unk58;
+    void *unk58;             /* +0x58: claimed role entry (see initRoleEntries), or 0 */
 };
 
 struct DummySub8016707C {
