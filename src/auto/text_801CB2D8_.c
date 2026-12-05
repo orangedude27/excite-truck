@@ -373,7 +373,7 @@ void fn_801CB8FC(void) {
    (lbl_8055E884 + 0x18, count at +0x1C) with this and reports
    "Awards: can't find stat info for type %d!" when no slot matches. */
 int fn_801CB900(int *statSlot, int statType) {
-#define Award_statGetType fn_8001BD28
+#define Award_statGetType getStatTypeWord
     int result = 0;
     if (statSlot != 0 && statType == Award_statGetType(*statSlot)) {
         result = 1;
@@ -1905,7 +1905,7 @@ render_item:
                 local1.field10 = recordA->field10; *(s32 *)((char *)&local1 + 0x14) = *(s32 *)((char *)recordA + 0x14); local1.field18 = recordA->field18; local1.field1C = recordA->field1C;
                 local1.field4 += blend;
                 fn_8001BD38(*(s32 *)((char *)item->data), vec, 0x14, recordA->field10);
-                fn_8001BD28(*(s32 *)((char *)item->data));
+                getStatTypeWord(*(s32 *)((char *)item->data));
                 boundedSprintf(out1, 0x40, lbl_8055AB38, fn_8001BA6C());
                 boundedSprintf(out2, 0x10, lbl_8055AB38, vec);
                 fn_80147230(&local1, lbl_8055AB38, out1);

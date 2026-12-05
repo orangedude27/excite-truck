@@ -321,7 +321,7 @@ done:
 }
 
 /* Return a stat object's type word at +0x04 (e.g. 0x22205 or 0x20507); bits 0x60000 of it select the comparison mode. */
-s32 fn_8001BD28(void *stat) {
+s32 getStatTypeWord(void *stat) {
     return ((s32 *)stat)[1];
 }
 
@@ -443,7 +443,7 @@ s32 evaluateFloatStat(s32 arg0, f32 threshold) {
     } else {
         limit = fn_8001BEC4(arg0);
     }
-    temp_r3 = fn_8001BD28((void *)arg0);
+    temp_r3 = getStatTypeWord((void *)arg0);
     mode = temp_r3 & 0x60000;
     if ((u32)(temp_r3 - 0x20000) == 0x507 && ARCGetStartOffset((void *)arg0) >= 0) {
         if (*(u32 *)((u8 *)fn_8001285C() + 8) == 0x180302) {
@@ -461,8 +461,8 @@ s32 evaluateFloatStat(s32 arg0, f32 threshold) {
         break;
     }
     {
-        s32 logBits = fn_8001BD28((void *)arg0) & 0x60000;
-        s32 logValue = fn_8001BD28((void *)arg0);
+        s32 logBits = getStatTypeWord((void *)arg0) & 0x60000;
+        s32 logValue = getStatTypeWord((void *)arg0);
         ((void (*)(const char *, ...))Abend_Panic)(lbl_802FD6D8, logValue, logBits);
     }
 compare_greater:
@@ -525,13 +525,13 @@ s32 fn_8001C0EC(void *stat, s32 threshold) {
     } else {
         limit = ((s32 (*)(void *))fn_8001C0A0)(stat);
     }
-    compareType = fn_8001BD28(stat) & 0x60000;
+    compareType = getStatTypeWord(stat) & 0x60000;
     switch (compareType) {
     case 0x40000: goto compare_greater;
     case 0x20000: goto compare_less;
     default: break;
     }
-    ((s32 (*)(const char *, ...))Abend_Panic)(lbl_802FD718, fn_8001BD28(stat), fn_8001BD28(stat) & 0x60000);
+    ((s32 (*)(const char *, ...))Abend_Panic)(lbl_802FD718, getStatTypeWord(stat), getStatTypeWord(stat) & 0x60000);
 compare_greater:
     return limit < threshold;
 compare_less:
