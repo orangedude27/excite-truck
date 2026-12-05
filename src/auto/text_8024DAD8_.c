@@ -319,7 +319,7 @@ unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32 sel) {
 #pragma push
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void *fn_8024E6E4(void *self, s32 shouldDelete) {
+extern "C" void *destroySelectableList(void *self, s32 shouldDelete) {
     extern unsigned char lbl_80344410[];
     extern unsigned char lbl_8034453C[];
     extern s32 fn_80128670(s32);
