@@ -391,7 +391,7 @@ extern "C" u64 GetVtxPos__Q34nw4r3lyt4PaneCFv(void* self);
 /* nw4hbm::lyt::Window::DrawSelf(const DrawInfo&): load the pane's matrix and
  * draw the window's background quad plus its frame border at the pane's corner,
  * picking the border routine that fits the number of frame materials (1, 4, 8). */
-extern "C" void fn_800E0434(nw4hbm::lyt::Window* window) {
+extern "C" void DrawSelf__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm3lyt8DrawInfo(nw4hbm::lyt::Window* window) {
     struct WindowV {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
