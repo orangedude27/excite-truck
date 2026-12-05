@@ -78,7 +78,7 @@ extern void *__dt__12PhysicsWorldFv_80289C20(void *, int);
 extern void *__dt__Q210JASDrumSet5TPercFv_802894F4(void *, int);
 extern void fn_80289084();
 extern int fn_80289154(int);
-extern int fn_80289268(int);
+extern int createHeavyEngineSmoke(int);
 extern int fn_80289394(int);
 extern void *operatorNew(int, void *);
 extern int fn_80287B38(void *);
@@ -199,7 +199,7 @@ void fn_80288A74(void **entries, int count) {
 int fn_80288B40(int obj) {
     fn_80289084();
     fn_80289154(obj);
-    fn_80289268(obj);
+    createHeavyEngineSmoke(obj);
     fn_80289394(obj);
     return obj;
 }
@@ -527,7 +527,7 @@ int fn_80289154(int smokeSlots) {
 
 /* Initialize a parameter frame from global constants and create/store a sub-object
  * handle for arg0 at offset 0x64 via fn_8028E2F8. */
-int fn_80289268(int arg0) {
+int createHeavyEngineSmoke(int arg0) {
     fn_802897E0Frame frame;
     register float f0;
     register float f1;
