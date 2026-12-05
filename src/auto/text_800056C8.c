@@ -889,28 +889,28 @@ void stepMenuSelection(void *menu, s32 delta) {
 
 #pragma push
 #pragma dont_inline on
-s32 handleAwardsScreenMessage(void *obj, u32 unused, u32 msg, u32 param) {
-    s32 state;
-    s32 event;
-    s32 result = 0;
-    s32 direction;
+/* Awards/results screen message handler (message 0x3E8): the step at +4 goes 1 (drawing the awards list) -> 2 (waiting for the stat manager, gated by areAwardStatsReady) -> 3 (interactive), where the confirm key 0x58 applies the highlighted row (+0x10) and the dash keys 0x126/0x128 step it. */ s32 handleAwardsScreenMessage(void *screen, u32 unused, u32 message, u32 payload) {
+    s32 step;
+    s32 key;
+    s32 handled = 0;
+    s32 delta;
     s32 i;
 
-    if (msg == 0x3E8) {
-        state = *(s32 *)((u8 *)obj + 4);
-        event = (u32)param & 0xFFFF;
-        switch (state) {
+    if (message == 0x3E8) {
+        step = *(s32 *)((u8 *)screen + 4);
+        key = (u32)payload & 0xFFFF;
+        switch (step) {
         case 3:
-            if (event == 0x58) {
-                s32 selection = *(s32 *)((u8 *)obj + 0x10);
+            if (key == 0x58) {
+                s32 selection = *(s32 *)((u8 *)screen + 0x10);
                 ((void (*)(s32, s32))fn_800060E0)((selection - 2) == 0, (selection - 1) == 0);
                 playNextDashSound();
-                result = 1;
-            } else if ((u32)event == 0x126 || (u32)event == 0x128) {
-                direction = (u32)event == 0x126 ? -1 : 1;
-                stepMenuSelection(obj, direction);
+                handled = 1;
+            } else if ((u32)key == 0x126 || (u32)key == 0x128) {
+                delta = (u32)key == 0x126 ? -1 : 1;
+                stepMenuSelection(screen, delta);
                 for (i = 0; i < 3; i++) {
-                    if (*(s32 *)((u8 *)obj + 0x10) == 2)
+                    if (*(s32 *)((u8 *)screen + 0x10) == 2)
                         fn_8027AA48();
                 }
                 updateUiAnimationClock(1);
@@ -918,20 +918,20 @@ s32 handleAwardsScreenMessage(void *obj, u32 unused, u32 msg, u32 param) {
             }
             break;
         case 2:
-            if (event == 0x58 && areAwardStatsReady() != 0) {
-                *(s32 *)((u8 *)obj + 4) = 3;
-                result = 1;
+            if (key == 0x58 && areAwardStatsReady() != 0) {
+                *(s32 *)((u8 *)screen + 4) = 3;
+                handled = 1;
             }
             break;
         case 1:
-            if (event == 0x58) {
-                *(s32 *)((u8 *)obj + 4) = 2;
-                result = 1;
+            if (key == 0x58) {
+                *(s32 *)((u8 *)screen + 4) = 2;
+                handled = 1;
             }
             break;
         }
     }
-    return result;
+    return handled;
 }
 #pragma pop
 
