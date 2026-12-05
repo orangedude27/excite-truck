@@ -334,6 +334,7 @@ void StrmPlayer::SetLoopEndToZeroBuffer(int endBlock) {
     mPlayFinishFlag = true;
 }
 
+// Starts an async stream load for the next data block into the next free buffer block.
 void StrmPlayer::UpdateLoadingBlockIndex(LoadCommand::Status status) {
     if (mLoadFinishFlag) {
         return;
