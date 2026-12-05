@@ -6,7 +6,7 @@ extern "C" s32 fn_8019D618(void*, void*, s32, void*);
 extern "C" char lbl_80333640[];
 extern "C" void* operatorNew(s32, const char*);
 extern "C" void fn_801A0378(void*, void*);
-extern "C" void fn_801A1F44(void*, void*);
+extern "C" void getObjectWorldPosition(void*, void*);
 extern "C" s32 fn_8019C854(void*, void*);
 #include <revolution/MTX/vec.h>
 struct CornerV3 {
@@ -1624,7 +1624,7 @@ extern "C" void applyBoxInfluence(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     Vec delta;
 
     /* Compute influence from arg1's position toward this object's point, store result at +0x24, then chain to fn_8019BD54. */
-    fn_801A1F44(&position, arg1);
+    getObjectWorldPosition(&position, arg1);
     delta.x = position.x - target->point.x;
     delta.y = position.y - target->point.y;
     delta.z = position.z - target->point.z;
@@ -3391,7 +3391,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
             }
         }
     } else if (tag == 0x424F5820) {
-        fn_801A1F44(&boxCenter, other);
+        getObjectWorldPosition(&boxCenter, other);
         f32 *a = *(f32 **)(self + 0xC);
         boxDelta.x = a[9] - boxCenter.x;
         boxDelta.y = a[10] - boxCenter.y;
@@ -4292,7 +4292,7 @@ extern "C" s32 fn_801A1E7C(void *object, s32 rayOrigin, s32 rayDirection, s32 hi
 }
 #pragma paired_single reset
 #pragma paired reset
-extern "C" void fn_801A1F44(void* arg0, void* arg1) {
+extern "C" void getObjectWorldPosition(void* arg0, void* arg1) {
     struct V {
         virtual void* a0() = 0; virtual void* a1() = 0; virtual void* a2() = 0; virtual void* a3() = 0;
         virtual void* a4() = 0; virtual void* a5() = 0; virtual void* a6() = 0; virtual void* a7() = 0;
