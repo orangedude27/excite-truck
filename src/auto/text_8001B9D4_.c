@@ -428,31 +428,37 @@ void fn_8001BF0C(s32 record, f32 value) {
 #pragma dont_inline on
 #pragma paired off
 #pragma paired_single off
-/* Compares a threshold against a value derived from ARC data. */
-s32 evaluateFloatStat(s32 arg0, f32 threshold) {
+/* Float counterpart of the integer statistic check (fn_8001C0EC): say whether
+   `threshold` compares true against a statistic's float value -- greater-than or
+   less-than as the stat record's compare-type bits (0x40000 / 0x20000) select,
+   with the current value at +0x1C when the statistic has one and the configured
+   base value at +0x14 otherwise. A statistic that is not set up at all simply
+   passes, and an unknown compare type is reported as fatal. Statistic type
+   0x20507 with ARC data present takes its direction from event id 0x180302. */
+s32 evaluateFloatStat(s32 stat, f32 threshold) {
     f32 limit;
-    s32 temp_r3;
-    s32 mode;
+    s32 typeWord;
+    s32 compareType;
 
-    if (statValueIsSet((void *)arg0) == 0 &&
-        ((s32 (*)(void *))getStatSetupFlag)((void *)arg0) == 0) {
+    if (statValueIsSet((void *)stat) == 0 &&
+        ((s32 (*)(void *))getStatSetupFlag)((void *)stat) == 0) {
         goto return_one;
     }
-    if (statValueIsSet((void *)arg0) != 0) {
-        limit = getStatCurrentValue(arg0);
+    if (statValueIsSet((void *)stat) != 0) {
+        limit = getStatCurrentValue(stat);
     } else {
-        limit = getStatBaseValue(arg0);
+        limit = getStatBaseValue(stat);
     }
-    temp_r3 = getStatTypeWord((void *)arg0);
-    mode = temp_r3 & 0x60000;
-    if ((u32)(temp_r3 - 0x20000) == 0x507 && ARCGetStartOffset((void *)arg0) >= 0) {
+    typeWord = getStatTypeWord((void *)stat);
+    compareType = typeWord & 0x60000;
+    if ((u32)(typeWord - 0x20000) == 0x507 && ARCGetStartOffset((void *)stat) >= 0) {
         if (*(u32 *)((u8 *)fn_8001285C() + 8) == 0x180302) {
-            mode = 0x20000;
+            compareType = 0x20000;
         } else {
-            mode = 0x40000;
+            compareType = 0x40000;
         }
     }
-    switch (mode) {
+    switch (compareType) {
     case 0x40000:
         goto compare_greater;
     case 0x20000:
@@ -461,9 +467,9 @@ s32 evaluateFloatStat(s32 arg0, f32 threshold) {
         break;
     }
     {
-        s32 logBits = getStatTypeWord((void *)arg0) & 0x60000;
-        s32 logValue = getStatTypeWord((void *)arg0);
-        ((void (*)(const char *, ...))Abend_Panic)(sRealStatInvalidCompareFmt, logValue, logBits);
+        s32 logBits = getStatTypeWord((void *)stat) & 0x60000;
+        s32 logType = getStatTypeWord((void *)stat);
+        ((void (*)(const char *, ...))Abend_Panic)(sRealStatInvalidCompareFmt, logType, logBits);
     }
 compare_greater:
     return threshold > limit;
