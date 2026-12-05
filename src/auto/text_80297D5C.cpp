@@ -1613,13 +1613,13 @@ extern float lbl_8056460C; /* 2.0f */
 /* Set up a player's boost-fire effect: initialize its seven state slots, fill a
  * 0x8C-byte "boost fire" creation descriptor (with a 24-byte scratch prefix),
  * store the created effect at +0x160 and register its two event handlers. */
-extern "C" void *setupBoostFireEffects(void *owner) {
+/* Set up the boost-fire effect manager: reset its slots, create the "boost fire" effect and register its event handlers. */ extern "C" void *setupBoostFireEffects(void *manager) {
     struct EffectArgs {
         float scratch[6];
         unsigned char desc[0x8C];
     } args;
 
-    fn_8029A8B8(owner);
+    fn_8029A8B8(manager);
     clearEffectArgs(args.desc);
     memset(args.desc, 0, 0x8C);
 
@@ -1657,12 +1657,12 @@ extern "C" void *setupBoostFireEffects(void *owner) {
     args.desc[0x88] = 1;
     args.desc[0x89] = 1;
 
-    *(void **)((char *)owner + 0x160) =
+    *(void **)((char *)manager + 0x160) =
         ((void *(*)(void *, const char *, int))fn_8028E2F8)(
             args.desc, lbl_803494FC, lbl_8055CA8C);
     Event_RegisterHandler((void *)fn_8029C054, 0xE);
     Event_RegisterHandler((void *)fn_8029C024, 0xD);
-    return owner;
+    return manager;
 }
 #pragma scheduling on
 /* Destructor-like cleanup: unregisters handlers, releases owned subobject, and optionally frees the object. */
