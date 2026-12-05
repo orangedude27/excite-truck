@@ -330,7 +330,7 @@ void fn_801CB844(void) {
 extern int fn_801CE75C(void);
 s32 fn_801CB880(void) {
     /* Gate the awards screen asks before letting the confirm button (event 0x58)
-     * move it out of its waiting step (fn_80006580, state 1 -> 2 -> 3): 1 when
+     * move it out of its waiting step (handleAwardsScreenMessage, state 1 -> 2 -> 3): 1 when
      * there is nothing left to wait for.  The award stat manager is not running
      * at all while the boot option bit 0x400 is set or the challenge sub-task
      * manager has a sub-task up, and otherwise the wait is over once the stat
