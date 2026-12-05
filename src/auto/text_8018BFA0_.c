@@ -314,16 +314,16 @@ extern char lbl_80332758[];
      static inline void matVecAliasV_8018(Vec_8018 *dest, const void *mp, Vec_8018 *src) {
     const Matrix8018 *m = mp;
     if (dest == src) {
-        float tx = src->y * m->m[3] + src->x * m->m[0] + src->z * m->m[6];
-        float ty = src->y * m->m[4] + src->x * m->m[1] + src->z * m->m[7];
-        float tz = src->y * m->m[5] + src->x * m->m[2] + src->z * m->m[8];
+        float tx = m->m[0] * src->x + m->m[3] * src->y + m->m[6] * src->z;
+        float ty = m->m[1] * src->x + m->m[4] * src->y + m->m[7] * src->z;
+        float tz = m->m[2] * src->x + m->m[5] * src->y + m->m[8] * src->z;
         dest->x = tx;
         dest->y = ty;
         dest->z = tz;
     } else {
-        dest->x = src->y * m->m[3] + src->x * m->m[0] + src->z * m->m[6];
-        dest->y = src->y * m->m[4] + src->x * m->m[1] + src->z * m->m[7];
-        dest->z = src->y * m->m[5] + src->x * m->m[2] + src->z * m->m[8];
+        dest->x = m->m[0] * src->x + m->m[3] * src->y + m->m[6] * src->z;
+        dest->y = m->m[1] * src->x + m->m[4] * src->y + m->m[7] * src->z;
+        dest->z = m->m[2] * src->x + m->m[5] * src->y + m->m[8] * src->z;
     }
 }
 typedef struct { char b[0x290]; } Blob290_8018;
@@ -375,114 +375,132 @@ extern void *fn_8001285C(int);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_8018C5A0(char *arg0, char *arg1) {
-    char *base = lbl_80332758;
-    char *p19;
-    char *p20;
-    int i;
-    char *p30;
-    int j;
-    Vec_8018 v;
-    Vec_8018 zero;
-    void *sp8;
-    float f31, f30;
+void fn_8018C5A0(char *arg0, char *arg1)
+{
+  char *base = lbl_80332758;
+  char *p19;
+  char *p20;
+  int i;
+  char *p30;
+  int j;
+  Vec_8018 v;
+  Vec_8018 zero;
+  void *sp8;
+  float f31;
+  float f30;
+  memset(arg0 + 0x152C, 0, 0x900);
+  f31 = lbl_80561F74;
+  p19 = base + 0xE8;
+  f30 = lbl_80561F78;
+  p20 = arg0 + 0x152C;
+  for (i = 0; i < 0x11; i++, p19 += 0x40, p20 += 0x80)
+  {
+    if (fn_801E2CCC(*((int *) (((char *) arg0) + 0x59C)), *((void **) (((char *) p19) + 4)), p20) != 0)
+    {
+      float *m = *((float **) (((char *) p20) + 0));
+      matVecAliasV_8018(&v, m, (Vec_8018 *) (p19 + 0x24));
+      v.x += m[9];
+      v.y += m[10];
+      v.z += m[11];
+      *((int *) (((char *) p20) + 4)) = fn_8018C514(arg0, &v);
+      zero.x = f31;
+      zero.y = f31;
+      zero.z = f31;
+      m = *((float **) (((char *) p20) + 0));
+      matVecAliasV_8018(&v, m, &zero);
+      v.x += m[9];
+      v.y += m[10];
+      v.z += m[11];
+      *((int *) (((char *) p20) + 8)) = fn_8018C514(arg0, &v);
+      *((float *) (((char *) p20) + 0x14)) = f30;
+    }
+  }
 
-    memset(arg0 + 0x152C, 0, 0x900);
-    f31 = lbl_80561F74;
-    p19 = base + 0xE8;
-    f30 = lbl_80561F78;
-    p20 = arg0 + 0x152C;
-    for (i = 0; i < 0x11; i++, p19 += 0x40, p20 += 0x80) {
-        if (fn_801E2CCC(M2C_FIELD(arg0, int *, 0x59C), M2C_FIELD(p19, void **, 4), p20) != 0) {
-            float *m = M2C_FIELD(p20, float **, 0);
-            matVecAliasV_8018(&v, m, (Vec_8018 *)(p19 + 0x24));
-            v.x += m[9];
-            v.y += m[10];
-            v.z += m[11];
-            M2C_FIELD(p20, int *, 4) = fn_8018C514(arg0, &v);
-            zero.x = f31;
-            zero.y = f31;
-            zero.z = f31;
-            m = M2C_FIELD(p20, float **, 0);
-            matVecAliasV_8018(&v, m, &zero);
-            v.x += m[9];
-            v.y += m[10];
-            v.z += m[11];
-            M2C_FIELD(p20, int *, 8) = fn_8018C514(arg0, &v);
-            M2C_FIELD(p20, float *, 0x14) = f30;
-        }
-    }
-    M2C_FIELD(arg0, int *, 0x5F8) = *M2C_FIELD(arg0, int **, 0x26C);
+  *((int *) (((char *) arg0) + 0x5F8)) = *(*((int **) (((char *) arg0) + 0x26C)));
+  {
+    float a = *((float *) (((char *) arg0) + 0x314));
+    float r = lbl_80561F7C / (lbl_80561F80 * (*((float *) (((char *) arg1) + 8))));
+    *((float *) (((char *) arg0) + 0x5F4)) = r;
+    if (a >= lbl_80561F84)
     {
-        float a = M2C_FIELD(arg0, float *, 0x314);
-        float r = lbl_80561F7C / (lbl_80561F80 * M2C_FIELD(arg1, float *, 8));
-        M2C_FIELD(arg0, float *, 0x5F4) = r;
-        if (a >= lbl_80561F84) {
-            M2C_FIELD(arg0, float *, 0x5F4) = r * a;
-        } else {
-            M2C_FIELD(arg0, float *, 0x5F4) = fabs(a);
-        }
+      *((float *) (((char *) arg0) + 0x5F4)) = r * a;
     }
-    if (M2C_FIELD(arg0, int *, 0x1F0) == 0x50) {
-        void *o = M2C_FIELD(fn_8001285C(*(int *)__AXFXGetLfoSinTable_801769CC()), void **, 0x20);
-        float (*fp)(void *, void *, float) = *(float (**)(void *, void *, float))(*(char **)o + 0x28);
-        float t = fp(o, base + 0x680, lbl_80561F88);
-        M2C_FIELD(arg0, float *, 0x5F4) = M2C_FIELD(arg0, float *, 0x5F4) * t;
-    }
-    M2C_FIELD(arg0, float *, 0x5F4) = M2C_FIELD(arg0, float *, 0x5F4) * lbl_80561F8C;
-    if (M2C_FIELD(arg0, int *, 0x328) != 0) {
-        fn_80279B28(M2C_FIELD(arg0, int *, 0x328), arg0 + 0x1E44);
-    } else {
-        fn_80279CD8(arg0 + 0x1E44);
-    }
-    *(Blob290_8018 *)(arg0 + 0x20F8) = *(Blob290_8018 *)(arg0 + 0x1E44);
+    else
     {
-        Blob22_8018 *d = (Blob22_8018 *)(arg0 + 0x2388);
-        Blob22_8018 *s = (Blob22_8018 *)(arg0 + 0x20D4);
-        d->a = s->a;
-        d->b = s->b;
-        d->c = s->c;
-        d->d = s->d;
-        d->e0 = s->e0; d->e1 = s->e1; d->e2 = s->e2; d->e3 = s->e3;
-        d->e4 = s->e4; d->e5 = s->e5; d->e6 = s->e6; d->e7 = s->e7;
-        d->e8 = s->e8; d->e9 = s->e9; d->e10 = s->e10; d->e11 = s->e11;
-        d->e12 = s->e12; d->e13 = s->e13; d->e14 = s->e14; d->e15 = s->e15;
-        d->e16 = s->e16; d->e17 = s->e17;
+      *((float *) (((char *) arg0) + 0x5F4)) = fabs(a);
     }
-    M2C_FIELD(arg0, unsigned char *, 0x1E2C) = 0xFF;
-    M2C_FIELD(arg0, unsigned char *, 0x1E2D) = 0xFF;
-    M2C_FIELD(arg0, unsigned char *, 0x1E2E) = 0xFF;
-    M2C_FIELD(arg0, unsigned char *, 0x1E2F) = 0xFF;
-    M2C_FIELD(arg0, unsigned char *, 0x1E30) = 0xFF;
-    M2C_FIELD(arg0, unsigned char *, 0x1E31) = 0xFF;
-    M2C_FIELD(arg0, unsigned char *, 0x1E32) = 0xFF;
-    M2C_FIELD(arg0, unsigned char *, 0x1E33) = 0xFF;
-    M2C_FIELD(arg0, unsigned char *, 0x1E34) = 0xFF;
-    M2C_FIELD(arg0, unsigned char *, 0x1E35) = 0xFF;
-    M2C_FIELD(arg0, unsigned char *, 0x1E36) = 0xFF;
-    M2C_FIELD(arg0, unsigned char *, 0x1E37) = 0xFF;
-    M2C_FIELD(arg0, unsigned char *, 0x1E38) = 0xFF;
-    M2C_FIELD(arg0, unsigned char *, 0x1E39) = 0xFF;
-    M2C_FIELD(arg0, unsigned char *, 0x1E3A) = 0xFF;
-    M2C_FIELD(arg0, unsigned char *, 0x1E3B) = 0xFF;
-    p30 = base + 0x5B0;
-    for (j = 0; j < 0xD; j++, p30 += 0x10) {
-        char *s4;
-        char *t26;
-        sp8 = 0;
-        s4 = M2C_FIELD(p30, char **, 0);
-        t26 = arg0 + M2C_FIELD(p30, int *, 4);
-        if (s4[0] == 0x24) {
-            if (s4[1] == 0x57) {
-                M2C_FIELD(t26, char *, 0x1E2C) = fn_8018C514(arg0, arg0 + (s4[2] - 0x30) * 0x74 + 0x23DC);
-            } else {
-                Abend_Panic(base + 0x694);
-            }
-        }
-        if (fn_801E2CCC(M2C_FIELD(arg0, int *, 0x59C), M2C_FIELD(p30, void **, 0), &sp8) != 0) {
-            M2C_FIELD(t26, char *, 0x1E2C) = fn_8018C514(arg0, (char *)sp8 + 0x24);
-        }
+  }
+  if ((*((int *) (((char *) arg0) + 0x1F0))) == 0x50)
+  {
+    void *o = *((void **) (((char *) fn_8001285C(*((int *) __AXFXGetLfoSinTable_801769CC()))) + 0x20));
+    float (*fp)(void *, void *, float) = *((float (**)(void *, void *, float)) ((*((char **) o)) + 0x28));
+    float t = fp(o, base + 0x680, lbl_80561F88);
+    *((float *) (((char *) arg0) + 0x5F4)) = (*((float *) (((char *) arg0) + 0x5F4))) * t;
+  }
+  *((float *) (((char *) arg0) + 0x5F4)) = (*((float *) (((char *) arg0) + 0x5F4))) * lbl_80561F8C;
+  if ((*((int *) (((char *) arg0) + 0x328))) != 0)
+  {
+    fn_80279B28(*((int *) (((char *) arg0) + 0x328)), arg0 + 0x1E44);
+  }
+  else
+  {
+    fn_80279CD8(arg0 + 0x1E44);
+  }
+  *((Blob290_8018 *) (arg0 + 0x20F8)) = *((Blob290_8018 *) (arg0 + 0x1E44));
+  {
+    Blob22_8018 *d = (Blob22_8018 *) (arg0 + 0x2388);
+    Blob22_8018 *s = (Blob22_8018 *) (arg0 + 0x20D4);
+    d->a = s->a;
+    d->b = s->b;
+    d->c = s->c;
+    d->d = s->d;
+    d->e0 = s->e0; d->e1 = s->e1; d->e2 = s->e2; d->e3 = s->e3;
+    d->e4 = s->e4; d->e5 = s->e5; d->e6 = s->e6; d->e7 = s->e7;
+    d->e8 = s->e8; d->e9 = s->e9; d->e10 = s->e10; d->e11 = s->e11;
+    d->e12 = s->e12; d->e13 = s->e13; d->e14 = s->e14; d->e15 = s->e15;
+    d->e16 = s->e16; d->e17 = s->e17;
+  }
+  *((unsigned char *) (((char *) arg0) + 0x1E2C)) = 0xFF;
+  *((unsigned char *) (((char *) arg0) + 0x1E2D)) = 0xFF;
+  *((unsigned char *) (((char *) arg0) + 0x1E2E)) = 0xFF;
+  *((unsigned char *) (((char *) arg0) + 0x1E2F)) = 0xFF;
+  *((unsigned char *) (((char *) arg0) + 0x1E30)) = 0xFF;
+  *((unsigned char *) (((char *) arg0) + 0x1E31)) = 0xFF;
+  *((unsigned char *) (((char *) arg0) + 0x1E32)) = 0xFF;
+  *((unsigned char *) (((char *) arg0) + 0x1E33)) = 0xFF;
+  *((unsigned char *) (((char *) arg0) + 0x1E34)) = 0xFF;
+  *((unsigned char *) (((char *) arg0) + 0x1E35)) = 0xFF;
+  *((unsigned char *) (((char *) arg0) + 0x1E36)) = 0xFF;
+  *((unsigned char *) (((char *) arg0) + 0x1E37)) = 0xFF;
+  *((unsigned char *) (((char *) arg0) + 0x1E38)) = 0xFF;
+  *((unsigned char *) (((char *) arg0) + 0x1E39)) = 0xFF;
+  *((unsigned char *) (((char *) arg0) + 0x1E3A)) = 0xFF;
+  *((unsigned char *) (((char *) arg0) + 0x1E3B)) = 0xFF;
+  p30 = base + 0x5B0;
+  for (j = 0; j < 0xD; j++, p30 += 0x10)
+  {
+    char *s4;
+    char *t26;
+    sp8 = 0;
+    s4 = *((char **) (((char *) p30) + 0));
+    t26 = arg0 + (*((int *) (((char *) p30) + 4)));
+    if (s4[0] == 0x24)
+    {
+      if (s4[1] == 0x57)
+      {
+        *((char *) (((char *) t26) + 0x1E2C)) = fn_8018C514(arg0, (arg0 + ((s4[2] - 0x30) * 0x74)) + 0x23DC);
+      }
+      else
+      {
+        fn_802E317C(base + 0x694);
+      }
     }
+    if (fn_801E2CCC(*((int *) (((char *) arg0) + 0x59C)), *((void **) (((char *) p30) + 0)), &sp8) != 0)
+    {
+      *((char *) (((char *) t26) + 0x1E2C)) = fn_8018C514(arg0, ((char *) sp8) + 0x24);
+    }
+  }
+
 }
 #pragma pop
 #pragma use_lmw_stmw off
