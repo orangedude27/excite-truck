@@ -3,30 +3,30 @@
 
 extern unsigned int gCRC32Table[];
 #pragma scheduling invalid_target
-int computeCRC32(unsigned char *arg0, int arg1)
+/* Table-driven CRC-32 (poly 0x04C11DB7, MSB-first) over length bytes of data; short buffers seed from table entry 0x80. */ int computeCRC32(unsigned char *data, int length)
 {
   unsigned int crc;
-  unsigned char *p = arg0;
-  int len = arg1;
+  unsigned char *ptr = data;
+  int remaining = length;
   int i;
 
-  if (len >= 4)
+  if (remaining >= 4)
   {
-    crc = (p[0] << 24) | (p[1] << 16);
-    crc |= (p[2] << 8);
-    crc |= p[3];
+    crc = (ptr[0] << 24) | (ptr[1] << 16);
+    crc |= (ptr[2] << 8);
+    crc |= ptr[3];
     crc = ~crc;
-    p += 4;
-    len -= 4;
+    ptr += 4;
+    remaining -= 4;
   }
   else
   {
     crc = gCRC32Table[0x80];
   }
 
-  for (i = 0; i < len; i++)
+  for (i = 0; i < remaining; i++)
   {
-    crc = ((crc << 8) | *p++) ^ gCRC32Table[(crc >> 24) & 0xff];
+    crc = ((crc << 8) | *ptr++) ^ gCRC32Table[(crc >> 24) & 0xff];
   }
 
   return ~crc;
