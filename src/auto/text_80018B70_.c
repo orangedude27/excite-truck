@@ -11,7 +11,7 @@ void getLocalizedText(void *);
 void releaseValueFile(s32);
 s32 fn_80018E44(const char *, s32);
 s32 Abend_Panic(void *, void *);
-void fn_80018BA4(void);
+void collectScheduleUnlockables(void);
 void fn_80018CCC(void);
 void *getValueFile(void *);
 extern const char lbl_80558C50[] __attribute__((section(".sdata2")));
@@ -74,7 +74,7 @@ s32 fn_80018B7C(void *arg0, void *arg1) {
 #pragma scheduling invalid_target
 #pragma cplusplus on
 /* Collect entries for manager items whose name matches the target and sort them. */
-extern "C" void fn_80018BA4(void) {
+extern "C" void collectScheduleUnlockables(void) {
     struct Manager { virtual void unused(); virtual void *get(int); };
     struct Item {
         virtual const char *name();
@@ -601,7 +601,7 @@ __declspec(section ".data") extern void *lbl_802FD2DC;
 /* RealName: InitUnlocks. Load the unlock/properties manager from common.res/unlock.val, build its item tables, and clear the reset-requested flag. */
 void fn_80018F40(void) {
     sUnlockManager = getValueFile(&sUnlockValPath);
-    fn_80018BA4();
+    collectScheduleUnlockables();
     fn_80018CCC();
     sResetRequested = 0;
 }
