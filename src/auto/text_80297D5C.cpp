@@ -2481,7 +2481,7 @@ extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
    resets the record's state and clears its item pointer; otherwise a state-3 record becomes 1
    and a state-2 record waits out its cooldown before picking a pseudo-random item from the
    table for this index. Always notifies the owner through updateRaceEffectSlot with the record's item. */
-extern "C" void updateRaceEffectRecord(void *__restrict mgr, void *__restrict recordIndex, int update) {
+/* Advance one 0x14-byte race-effect record: update==0 resets its state and clears its item; otherwise state 3 becomes 1, and a state-2 record waits out its cooldown before picking a pseudo-random note item from the track's note table. Always reports the record's item to the owner via updateRaceEffectSlot. */ extern "C" void updateRaceEffectRecord(void *__restrict mgr, void *__restrict recordIndex, int update) {
     void *base = mgr;
     char *record = (char *)base + (int)recordIndex * 0x14;
     int idx = (int)recordIndex;
