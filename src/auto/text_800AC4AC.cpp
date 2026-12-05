@@ -3720,7 +3720,7 @@ process:
 
 extern "C" void fn_800B36CC(s32, s32, s32, s32);
 extern "C" void fn_800ACA50(s32, s32, s32, s32);
-extern "C" void getNamesFromPathToken(char *, u16 *, void *);
+extern "C" void fn_800B4BD8(char *, u16 *, void *);
 extern "C" s32 fn_800A98B8(void *volumeContext, s32 pathId, s32 outputIndexByte, void *outputInfo) {
     /* Initializes and populates a file/info record from volume/path data, returning a status code. */
     u32 scratch[0xB4];
@@ -3747,11 +3747,11 @@ extern "C" s32 fn_800A98B8(void *volumeContext, s32 pathId, s32 outputIndexByte,
     *(s32 *)((u8 *)outputInfo + 0x14) = zero;
 
     if ((u32)fn_800A4D44(scratch) == 1U) {
-        ((void (*)(void *, void *, void *))getNamesFromPathToken)(
+        ((void (*)(void *, void *, void *))fn_800B4BD8)(
             (u8 *)outputInfo + 0x1C, (void *)zero, scratch);
         *(s32 *)((u8 *)outputInfo + 0x14) |= 1;
     } else {
-        ((void (*)(void *, void *, void *))getNamesFromPathToken)(
+        ((void (*)(void *, void *, void *))fn_800B4BD8)(
             (u8 *)outputInfo + 0x1C, (u16 *)((u8 *)outputInfo + 0x444), scratch);
         *(s32 *)((u8 *)outputInfo + 0x14) |= 2;
     }
@@ -3992,7 +3992,7 @@ extern "C" void VFiPFENT_loadEntryNumericFieldsFromBuf(u8 *p_ent, u8 *p_buf) {
 }
 #pragma pop
 extern "C" s32 VFiPFENT_LoadLFNEntryFieldsFromBuf(void *arg0, void *arg1) {
-    extern s32 fn_800A4C14(u16 *, s32);
+    extern s32 byteSwapPairs(u16 *, s32);
     u8 *dst = (u8 *)arg0;
     const u8 *src = (const u8 *)arg1;
     u32 raw = src[0];
@@ -4028,9 +4028,9 @@ extern "C" s32 VFiPFENT_LoadLFNEntryFieldsFromBuf(void *arg0, void *arg1) {
     VFipf_memcpy(entry, (void *)(src + 1), 0xA);
     VFipf_memcpy(entry + 0xA, (void *)(src + 0xE), 0xC);
     VFipf_memcpy(entry + 0x16, (void *)(src + 0x1C), 4);
-    fn_800A4C14((u16 *)entry, 0xA);
-    fn_800A4C14((u16 *)(entry + 0xA), 0xC);
-    fn_800A4C14((u16 *)(entry + 0x16), 4);
+    byteSwapPairs((u16 *)entry, 0xA);
+    byteSwapPairs((u16 *)(entry + 0xA), 0xC);
+    byteSwapPairs((u16 *)(entry + 0x16), 4);
     if (first) {
         u16 *end = (u16 *)(entry + 0x1A);
         u16 *p;
@@ -4054,7 +4054,7 @@ extern "C" s32 VFiPFENT_LoadLFNEntryFieldsFromBuf(void *arg0, void *arg1) {
     return 0;
 }
 #pragma pop
-extern "C" void fn_800A4C14(void *, s32);
+extern "C" void byteSwapPairs(void *, s32);
 extern "C" void VFiPFENT_storeLFNEntryFieldsToBuf(void *dirEntry, u8 *nameChunks, s32 ordinal, s32 checksum, s32 isLast) {
     // Build a 32-byte FAT long-directory entry from one 26-byte compact UTF-16 name chunk: set the
     // ordinal (with the last-entry bit) and attribute/checksum fields, pad the name with 0xFFFF on
@@ -4083,9 +4083,9 @@ extern "C" void VFiPFENT_storeLFNEntryFieldsToBuf(void *dirEntry, u8 *nameChunks
     VFipf_memcpy(dst + 1, chunk, 0xA);
     VFipf_memcpy(dst + 0xE, chunk + 0xA, 0xC);
     VFipf_memcpy(dst + 0x1C, chunk + 0x16, 4);
-    fn_800A4C14(dst + 1, 0xA);
-    fn_800A4C14(dst + 0xE, 0xC);
-    fn_800A4C14(dst + 0x1C, 4);
+    byteSwapPairs(dst + 1, 0xA);
+    byteSwapPairs(dst + 0xE, 0xC);
+    byteSwapPairs(dst + 0x1C, 4);
 }
 
 extern "C" s32 fn_800AC1B4(void *, s32);
@@ -10684,7 +10684,7 @@ extern "C" { DECL_SECTION(".sdata") extern const u8 lbl_8055922C[]; }
  * Unicode form is copied into `arg1` ("*.*" becomes "*") and transformed to
  * normal form, with the global context at vfManagerBlock (+0x60 flags, +0x64 lock)
  * held across the transform when bit 1 is set. */
-extern "C" void getNamesFromPathToken(char *arg0, u16 *arg1, void *arg2) {
+extern "C" void fn_800B4BD8(char *arg0, u16 *arg1, void *arg2) {
     struct Ctrl { u8 pad[0x60]; u32 flags; u8 data[4]; };
     u16 wildcard[2];
     if (fn_800A4D44((u16 **)arg2) == 1U) {
@@ -26907,7 +26907,7 @@ extern "C" s32 fn_800A4BF4(s32 packed, u16 *outLength, s16 *inLength) {
  * the VFiPFPATH name matcher) stored in the two bytes at `bytes`. */
 extern "C" u32 fn_800A4C04(u8 *bytes) { return (bytes[1] << 8) | bytes[0]; }
 
-extern "C" void fn_800A4C14(void *arg0, s32 arg1) {
+extern "C" void byteSwapPairs(void *arg0, s32 arg1) {
     u8 *b = (u8 *)arg0;
     u32 n = (u32)arg1;
     u32 i;

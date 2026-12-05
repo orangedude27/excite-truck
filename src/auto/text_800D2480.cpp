@@ -3992,7 +3992,7 @@ extern "C" void VFiPFENT_loadEntryNumericFieldsFromBuf(u8 *p_ent, u8 *p_buf) {
 }
 #pragma pop
 extern "C" s32 VFiPFENT_LoadLFNEntryFieldsFromBuf(void *arg0, void *arg1) {
-    extern s32 fn_800A4C14(u16 *, s32);
+    extern s32 byteSwapPairs(u16 *, s32);
     u8 *dst = (u8 *)arg0;
     const u8 *src = (const u8 *)arg1;
     u32 raw = src[0];
@@ -4028,9 +4028,9 @@ extern "C" s32 VFiPFENT_LoadLFNEntryFieldsFromBuf(void *arg0, void *arg1) {
     VFipf_memcpy(entry, (void *)(src + 1), 0xA);
     VFipf_memcpy(entry + 0xA, (void *)(src + 0xE), 0xC);
     VFipf_memcpy(entry + 0x16, (void *)(src + 0x1C), 4);
-    fn_800A4C14((u16 *)entry, 0xA);
-    fn_800A4C14((u16 *)(entry + 0xA), 0xC);
-    fn_800A4C14((u16 *)(entry + 0x16), 4);
+    byteSwapPairs((u16 *)entry, 0xA);
+    byteSwapPairs((u16 *)(entry + 0xA), 0xC);
+    byteSwapPairs((u16 *)(entry + 0x16), 4);
     if (first) {
         u16 *end = (u16 *)(entry + 0x1A);
         u16 *p;
@@ -4054,7 +4054,7 @@ extern "C" s32 VFiPFENT_LoadLFNEntryFieldsFromBuf(void *arg0, void *arg1) {
     return 0;
 }
 #pragma pop
-extern "C" void fn_800A4C14(void *, s32);
+extern "C" void byteSwapPairs(void *, s32);
 extern "C" void VFiPFENT_storeLFNEntryFieldsToBuf(void *dirEntry, u8 *nameChunks, s32 ordinal, s32 checksum, s32 isLast) {
     // Build a 32-byte FAT long-directory entry from one 26-byte compact UTF-16 name chunk: set the
     // ordinal (with the last-entry bit) and attribute/checksum fields, pad the name with 0xFFFF on
@@ -4083,9 +4083,9 @@ extern "C" void VFiPFENT_storeLFNEntryFieldsToBuf(void *dirEntry, u8 *nameChunks
     VFipf_memcpy(dst + 1, chunk, 0xA);
     VFipf_memcpy(dst + 0xE, chunk + 0xA, 0xC);
     VFipf_memcpy(dst + 0x1C, chunk + 0x16, 4);
-    fn_800A4C14(dst + 1, 0xA);
-    fn_800A4C14(dst + 0xE, 0xC);
-    fn_800A4C14(dst + 0x1C, 4);
+    byteSwapPairs(dst + 1, 0xA);
+    byteSwapPairs(dst + 0xE, 0xC);
+    byteSwapPairs(dst + 0x1C, 4);
 }
 
 extern "C" s32 fn_800AC1B4(void *, s32);
@@ -26851,7 +26851,7 @@ extern "C" s32 fn_800A4BF4(s32 packed, u16 *outLength, s16 *inLength) {
  * the VFiPFPATH name matcher) stored in the two bytes at `bytes`. */
 extern "C" u32 fn_800A4C04(u8 *bytes) { return (bytes[1] << 8) | bytes[0]; }
 
-extern "C" void fn_800A4C14(void *arg0, s32 arg1) {
+extern "C" void byteSwapPairs(void *arg0, s32 arg1) {
     u8 *b = (u8 *)arg0;
     u32 n = (u32)arg1;
     u32 i;
