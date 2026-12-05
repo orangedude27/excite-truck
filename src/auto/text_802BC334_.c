@@ -1136,7 +1136,7 @@ int fn_8020403C(void);
 void fn_802C28C0(void);
 void fn_802C8BD0(void);
 void fn_802DC71C(int, int);
-void fn_801F1C24(float *);
+void buildCameraBasis(float *);
 char *GetRacerEntry(int);
 float PSVECSquareDistance(void *, void *);
 void fn_802DCAE4(int, float *, float);
@@ -1221,7 +1221,7 @@ struct TreeGroup {
 #define BeginLightBatch    fn_802DC71C
 #define FlushLightBatch    fn_802DC8B4
 #define QueueLightSprite   fn_802DCAE4
-#define BuildCameraBasis   fn_801F1C24
+#define BuildCameraBasis   buildCameraBasis
 #define GetPlayerEntry     GetRacerEntry
 #define kZero              lbl_80564D14 /* 0.0f */
 #define kOne               lbl_80564D18 /* 1.0f */
@@ -1624,7 +1624,7 @@ extern "C" void fn_802BD814(void)
       fn_802C28C0();
       fn_802C8BD0();
       fn_802DC71C(entry->secondHandle, entry->secondState);
-      fn_801F1C24(matrix);
+      buildCameraBasis(matrix);
       for (groupIndex = 0; groupIndex < groups->count; ++groupIndex)
       {
         DrawGroupBD814 *group = &groups->data[groupIndex];

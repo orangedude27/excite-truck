@@ -47,7 +47,7 @@ extern int lbl_8055B138;
 #pragma scheduling invalid_target
 #pragma dont_inline on
 extern void PSVECCrossProduct(float *, float *, float *);
-int fn_801F1C24(void *arg0) {
+int buildCameraBasis(void *arg0) {
     /* Build a camera-facing orthonormal basis (right, up, forward) from the camera direction. */
     extern float lbl_80562F48;
     extern float lbl_80562F4C;
@@ -451,7 +451,7 @@ void fn_801F24D4(void *unused, void *head) {
 /* Tear down a tree node: release its left/right subtrees and the node's own model. */
 void fn_801F2514(void *arg0, void *arg1) {
     int stack[12];
-    fn_801F1C24(&stack[0]);
+    buildCameraBasis(&stack[0]);
     fn_802C7730(&stack[0]);
     if (arg1 != 0) {
         fn_801F2570(*(int *)((char *)arg1 + 4));
@@ -851,12 +851,12 @@ void fn_801F2570(int node) {
 
 void fn_801F2D84(void *unused, void *node) {
     /* Builds camera basis, updates render state, then applies DrawModelInstance to each node in a linked list. */
-    extern int fn_801F1C24(void *);
+    extern int buildCameraBasis(void *);
     extern int fn_802C7730(void *);
     int stack[12];
     void *p = node;
 
-    fn_801F1C24(&stack[0]);
+    buildCameraBasis(&stack[0]);
     fn_802C7730(&stack[0]);
     goto check;
 
@@ -872,11 +872,11 @@ check:
 
 void fn_801F2DD4(void *unused, void *node) {
     /* Builds camera basis, updates render state, then applies DrawModelInstance to each node in a linked list. */
-    extern int fn_801F1C24(void *);
+    extern int buildCameraBasis(void *);
     extern int fn_802C7730(void *);
     int stack[12];
     void *p = node;
-    fn_801F1C24(&stack[0]);
+    buildCameraBasis(&stack[0]);
     fn_802C7730(&stack[0]);
     goto check;
 body:
