@@ -152,48 +152,49 @@ float fn_802BEFB4(void) {
 #pragma dont_inline reset
 
 extern u32 waveAlphaCurve[];
-float sampleAlphaCurve(float x, int unused) {
-    /* Sample the fixed 7-point (x,y) curve from waveAlphaCurve at x: find the first segment whose
-       upper x exceeds x, clamp the segment fraction to [0,1], and linearly interpolate y. */
-    struct Pair { float x, y; } points[7];
-    register u32 *src = waveAlphaCurve;
-    register u32 *dst = (u32 *)points;
-    register struct Pair *p;
-    register int i;
-    float lowX, highX, numerator, lowY, highY, denominator;
-    register float min, t;
-    *dst++ = *src++;
-    *dst++ = *src++;
-    *dst++ = *src++;
-    *dst++ = *src++;
-    *dst++ = *src++;
-    *dst++ = *src++;
-    *dst++ = *src++;
-    *dst++ = *src++;
-    *dst++ = *src++;
-    *dst++ = *src++;
-    *dst++ = *src++;
-    *dst++ = *src++;
-    *dst++ = *src++;
-    *dst = *src;
-    p = points + 1;
-    i = 1;
-    for (; i <= 6; ++p, ++i) {
-        if (p->x > x) {
-            min = lbl_80564D80;
-            highX = points[i].x;
-            lowX = points[i - 1].x;
-            highY = points[i].y;
-            numerator = x - lowX;
-            lowY = points[i - 1].y;
-            denominator = highX - lowX;
-            t = numerator / denominator;
-            min = (min < t) ? min : t;
-            min = (min > lbl_80564D90) ? min : lbl_80564D90;
-            return lowY + min * (highY - lowY);
+float sampleAlphaCurve(float x, int reserved) {
+    /* Samples the 7-point (angle, alpha) table waveAlphaCurve at x: takes the first segment whose
+       upper x exceeds x, clamps its fraction to [0,1] and linearly interpolates alpha; past the
+       last point the last point's alpha is returned. */
+    struct CurvePoint { float x, y; } curve[7];
+    register u32 *tableSrc = waveAlphaCurve;
+    register u32 *curveDst = (u32 *)curve;
+    register struct CurvePoint *upper;
+    register int index;
+    float prevX, nextX, dx, prevY, nextY, span;
+    register float fraction, rawFraction;
+    *curveDst++ = *tableSrc++;
+    *curveDst++ = *tableSrc++;
+    *curveDst++ = *tableSrc++;
+    *curveDst++ = *tableSrc++;
+    *curveDst++ = *tableSrc++;
+    *curveDst++ = *tableSrc++;
+    *curveDst++ = *tableSrc++;
+    *curveDst++ = *tableSrc++;
+    *curveDst++ = *tableSrc++;
+    *curveDst++ = *tableSrc++;
+    *curveDst++ = *tableSrc++;
+    *curveDst++ = *tableSrc++;
+    *curveDst++ = *tableSrc++;
+    *curveDst = *tableSrc;
+    upper = curve + 1;
+    index = 1;
+    for (; index <= 6; ++upper, ++index) {
+        if (upper->x > x) {
+            fraction = lbl_80564D80;
+            nextX = curve[index].x;
+            prevX = curve[index - 1].x;
+            nextY = curve[index].y;
+            dx = x - prevX;
+            prevY = curve[index - 1].y;
+            span = nextX - prevX;
+            rawFraction = dx / span;
+            fraction = (fraction < rawFraction) ? fraction : rawFraction;
+            fraction = (fraction > lbl_80564D90) ? fraction : lbl_80564D90;
+            return prevY + fraction * (nextY - prevY);
         }
     }
-    return points[6].y;
+    return curve[6].y;
 }
 
 extern unsigned int lbl_802FABD8[], lbl_802FAC00[];
