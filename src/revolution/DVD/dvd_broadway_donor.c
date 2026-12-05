@@ -468,7 +468,7 @@ BOOL DVDLowWaitForCoverClose(DVDLowCallback callback) {
     return true;
 }
 
-BOOL DVDLowRequestError(DVDLowCallback callback) {
+/* Queue an asynchronous DVD request-error command (0xE0) to the drive, reading the register values into diRegValCache and invoking callback when it completes. */ BOOL DVDLowRequestError(DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     s32 rv;
 
