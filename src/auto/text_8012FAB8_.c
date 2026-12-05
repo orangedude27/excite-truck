@@ -29,7 +29,7 @@ __declspec(section ".sdata") extern char lbl_80559A7C[];
 __declspec(section ".sdata") extern char lbl_80559A84[];
 __declspec(section ".sdata") extern char lbl_80559A8C[];
 __declspec(section ".sdata") extern char lbl_80559A94[];
-extern int lbl_8055E044;
+extern int cacheGeneration;
 typedef struct {
     char *key;
     char *value;
@@ -101,7 +101,7 @@ void fn_8012FAB8(void *arg0)
   dstBase = lbl_8032B028;
   {
     int *e = (int *) ((lbl_80423040 + 0x10000) - 0x3C18);
-    if (((unsigned int) e[2]) != ((unsigned int) lbl_8055E044))
+    if (((unsigned int) e[2]) != ((unsigned int) cacheGeneration))
     {
       fn_80131318(e);
     }
@@ -109,7 +109,7 @@ void fn_8012FAB8(void *arg0)
   }
   {
     int *e = (int *) (srcBase - 0x3C0C);
-    if (((unsigned int) lbl_8055E044) != ((unsigned int) e[2]))
+    if (((unsigned int) cacheGeneration) != ((unsigned int) e[2]))
     {
       fn_80131318(e);
     }
@@ -117,7 +117,7 @@ void fn_8012FAB8(void *arg0)
   }
   {
     int *e = (int *) (srcBase - 0x3C00);
-    if (((unsigned int) lbl_8055E044) != ((unsigned int) e[2]))
+    if (((unsigned int) cacheGeneration) != ((unsigned int) e[2]))
     {
       fn_80131318(e);
     }
@@ -125,7 +125,7 @@ void fn_8012FAB8(void *arg0)
   }
   {
     int *e = (int *) (srcBase - 0x3BF4);
-    if (((unsigned int) e[2]) != ((unsigned int) lbl_8055E044))
+    if (((unsigned int) e[2]) != ((unsigned int) cacheGeneration))
     {
       fn_80131318(e);
     }
@@ -133,7 +133,7 @@ void fn_8012FAB8(void *arg0)
   }
   {
     int *e = (int *) (srcBase - 0x3BE8);
-    if (((unsigned int) lbl_8055E044) != ((unsigned int) e[2]))
+    if (((unsigned int) cacheGeneration) != ((unsigned int) e[2]))
     {
       fn_80131318(e);
     }
@@ -141,7 +141,7 @@ void fn_8012FAB8(void *arg0)
   }
   {
     int *e = (int *) (srcBase - 0x3BDC);
-    if (((unsigned int) e[2]) != ((unsigned int) lbl_8055E044))
+    if (((unsigned int) e[2]) != ((unsigned int) cacheGeneration))
     {
       fn_80131318(e);
     }
@@ -149,7 +149,7 @@ void fn_8012FAB8(void *arg0)
   }
   {
     int *e = (int *) (srcBase - 0x3BD0);
-    if (((unsigned int) lbl_8055E044) != ((unsigned int) e[2]))
+    if (((unsigned int) cacheGeneration) != ((unsigned int) e[2]))
     {
       fn_80131318(e);
     }
@@ -157,7 +157,7 @@ void fn_8012FAB8(void *arg0)
   }
   {
     int *e = (int *) (srcBase - 0x3BC4);
-    if (((unsigned int) lbl_8055E044) != ((unsigned int) e[2]))
+    if (((unsigned int) cacheGeneration) != ((unsigned int) e[2]))
     {
       fn_80131318(e);
     }
@@ -165,7 +165,7 @@ void fn_8012FAB8(void *arg0)
   }
   {
     int *e = (int *) (srcBase - 0x3BB8);
-    if (((unsigned int) lbl_8055E044) != ((unsigned int) e[2]))
+    if (((unsigned int) cacheGeneration) != ((unsigned int) e[2]))
     {
       fn_80131318(e);
     }
@@ -173,7 +173,7 @@ void fn_8012FAB8(void *arg0)
   }
   {
     int *e = (int *) (srcBase - 0x3BAC);
-    if (((unsigned int) lbl_8055E044) != ((unsigned int) e[2]))
+    if (((unsigned int) cacheGeneration) != ((unsigned int) e[2]))
     {
       fn_80131318(e);
     }
@@ -181,7 +181,7 @@ void fn_8012FAB8(void *arg0)
   }
   {
     int *e = (int *) (srcBase - 0x3BA0);
-    if (((unsigned int) e[2]) != ((unsigned int) lbl_8055E044))
+    if (((unsigned int) e[2]) != ((unsigned int) cacheGeneration))
     {
       fn_80131318(e);
     }
@@ -189,7 +189,7 @@ void fn_8012FAB8(void *arg0)
   }
   {
     int *e = (int *) (srcBase - 0x3B94);
-    if (((unsigned int) lbl_8055E044) != ((unsigned int) e[2]))
+    if (((unsigned int) cacheGeneration) != ((unsigned int) e[2]))
     {
       fn_80131318(e);
     }
@@ -895,10 +895,10 @@ void fn_80131268(void *key) {
     getLocalizedText(key);
 }
 
-extern int lbl_8055E044;
+extern int cacheGeneration;
 void fn_80131308(void) {
     /* Advance the message-table generation stamp used to invalidate lazy cache entries. */
-    #define s_msgTableStamp lbl_8055E044
+    #define s_msgTableStamp cacheGeneration
     s_msgTableStamp += 1;
     #undef s_msgTableStamp
 }
@@ -906,10 +906,10 @@ void fn_80131308(void) {
 void fn_801312EC(int *msg, int key) {
     /* Start a lazy message-cache entry: remember the table key, clear the
      * resolved text, and mark it unresolved with ~the message-table stamp
-     * (lbl_8055E044); fn_80131318 fills in the text and stamp on resolution. */
+     * (cacheGeneration); fn_80131318 fills in the text and stamp on resolution. */
     msg[0] = key;
     msg[1] = 0;
-    msg[2] = ~lbl_8055E044;
+    msg[2] = ~cacheGeneration;
 }
 
 // Resolves a handle to its object; stores the resolved value and, on success, records the associated state.
@@ -921,7 +921,7 @@ void fn_80131318(int *arg0) {
         arg0[1] = arg0[0];
         return;
     }
-    arg0[2] = lbl_8055E044;
+    arg0[2] = cacheGeneration;
 }
 
 __declspec(section ".data") extern int lbl_802FE850;
@@ -968,7 +968,7 @@ void fn_80131368(char *arg0)
   }
   while (i < 2);
 }
-extern int lbl_8055E044;
+extern int cacheGeneration;
 /* "LocaleUnXlator - really shouldn't use this in non-DEBUG mode" */
 extern char lbl_8032B328[];
 /* panic(): prints "PANIC: " + fmt (fn_802E3028), reports "PANIC" and exit(-1);

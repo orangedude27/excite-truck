@@ -52,7 +52,7 @@ typedef struct Sound {
 } Sound;
 
 /* A message key with the text it resolved to, cached until the message table
-   changes (lbl_8055E044): fn_801312EC stores the key, fn_80131318 resolves it
+   changes (cacheGeneration): fn_801312EC stores the key, fn_80131318 resolves it
    and stamps the current table, getLocalizedText looks a key up. */
 typedef struct CachedMessage {
     const char *key;            /* +0x00 */
@@ -580,7 +580,7 @@ extern void fn_801CB648(int, int, float);
     extern int lbl_8055A2A0;               /* "%d" */
     extern unsigned char lbl_8055A2A4;     /* "" */
     extern unsigned char lbl_8055A2A8;     /* "-" */
-    extern unsigned int lbl_8055E044;      /* message table stamp */
+    extern unsigned int cacheGeneration;      /* message table stamp */
     extern unsigned char lbl_8055E3AC;     /* the time-bonus caption has been cached */
     extern float sCurrentGameTime;             /* current game time */
     extern float lbl_80561A40;             /* 1.0f: how long the count-up takes */
@@ -672,7 +672,7 @@ extern void fn_801CB648(int, int, float);
             }
             fn_80130980(round->timeText, 0x14, 2, (float) left);
             stamp = ((CachedMessage *) &lbl_804303B8)->tag;
-            if (stamp != lbl_8055E044) {
+            if (stamp != cacheGeneration) {
                 fn_80131318((CachedMessage *) &lbl_804303B8);
             }
             captionMsg = (unsigned char *) ((CachedMessage *) &lbl_804303B8)->text;

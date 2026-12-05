@@ -317,7 +317,7 @@ extern char lbl_804891DC[];
 extern char lbl_8033BC18[];
 extern char lbl_8033BC2C[];
 extern int sScreenWidth, sScreenHeight;
-extern unsigned int lbl_8055E044;
+extern unsigned int cacheGeneration;
 extern unsigned char lbl_8055ED70, lbl_8055ED71;
 extern void *DrawList_getCurrentMatrix(void);
 extern void fn_802C88FC();
@@ -356,10 +356,10 @@ void fn_80205FCC(void) {
         fn_801312EC(lbl_804891DC, lbl_8033BC2C);
         lbl_8055ED71 = 1;
     }
-    if (*(unsigned int *)(lbl_804891DC + 8) != lbl_8055E044) ((void (*)(void *))fn_80131318)(lbl_804891DC);
+    if (*(unsigned int *)(lbl_804891DC + 8) != cacheGeneration) ((void (*)(void *))fn_80131318)(lbl_804891DC);
     fn_80010188(-1, 0xC, *(int *)(lbl_804891DC + 4), lbl_805631F0, lbl_80563198 * (float)sScreenWidth, lbl_805631CC + lbl_805631E4 * (float)sScreenHeight);
     f31 = lbl_805631A0 * (float)sScreenHeight + lbl_805631F4;
-    if (*(unsigned int *)(lbl_804891D0 + 8) != lbl_8055E044) ((void (*)(void *))fn_80131318)(lbl_804891D0);
+    if (*(unsigned int *)(lbl_804891D0 + 8) != cacheGeneration) ((void (*)(void *))fn_80131318)(lbl_804891D0);
     fn_80010188(-1, 0x24, *(int *)(lbl_804891D0 + 4), lbl_805631F0, lbl_80563198 * (float)sScreenWidth, f31);
     DrawList_loadMatrix(&cam);
 }

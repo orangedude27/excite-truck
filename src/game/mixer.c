@@ -495,10 +495,10 @@ extern void LoadIntOptionValue(int, void *, void *);
 int fn_8020921C(void) {
     struct Config { int pad; int value; volatile unsigned int version; };
     extern struct Config lbl_8048929C;
-    extern unsigned int lbl_8055E044;
+    extern unsigned int cacheGeneration;
     extern void fn_80131318(void);
     struct Config *c = &lbl_8048929C;
-    if (c->version != lbl_8055E044)
+    if (c->version != cacheGeneration)
         fn_80131318();
     return lbl_8048929C.value;
 }

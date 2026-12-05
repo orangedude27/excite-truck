@@ -11,7 +11,7 @@ extern void fn_801312EC(void *, void *);
 __declspec(section ".sdata") extern char lbl_8055C0E0[];
 extern char lbl_80344378[], lbl_80344384[], lbl_80344690[];
 extern unsigned char emptyString;
-extern unsigned int lbl_8055E044;
+extern unsigned int cacheGeneration;
 extern unsigned char *fn_80019098(unsigned char *);
 extern int fn_80131318(void *);
 extern u8 *getLocalizedText(void *);
@@ -2471,7 +2471,7 @@ copied1:
     copied3:
         ;
     }
-    if (*(u32 *)((char *)arg0 + 0x1C) != lbl_8055E044)
+    if (*(u32 *)((char *)arg0 + 0x1C) != cacheGeneration)
         fn_80131318((char *)arg0 + 0x14);
     record->value = *(s32 *)((char *)arg0 + 0x18);
 }

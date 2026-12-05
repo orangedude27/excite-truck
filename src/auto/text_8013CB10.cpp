@@ -517,7 +517,7 @@ extern "C" unsigned int strlen(const char *);
 extern "C" char lbl_80559D6C, lbl_80559D84;
 extern "C" char lbl_80559D80[1];
 extern "C" s8 lbl_8055E1C8;
-extern "C" u32 lbl_8055E044;
+extern "C" u32 cacheGeneration;
 extern "C" u8 lbl_8042FB78[], lbl_8032CA74[];
 extern "C" f32 sCurrentGameTime;
 extern "C" void *fn_8013E33C(void *, s32);
@@ -2624,7 +2624,7 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
 #define msgLoadedFlag lbl_8055E1C8
 #define messageMgr lbl_8042FB78
 #define timeBonusMsgId lbl_8032CA74
-#define messageTypeTag lbl_8055E044
+#define messageTypeTag cacheGeneration
     u8 *row = (u8 *)panel, *record = (u8 *)item;
     f32 startTime, gameTime, sinceStart, elapsed, progress;
     if (*(s32 *)(row+0xc)==0) return 0; /* no animation manager: no row */

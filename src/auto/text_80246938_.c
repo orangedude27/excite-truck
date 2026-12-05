@@ -551,7 +551,7 @@ s32 fn_8024739C(void) {
 #pragma pop
 
 extern char lbl_8055F260, lbl_8055F269, lbl_8055F26A;
-extern unsigned int lbl_8055D430, lbl_8055E044;
+extern unsigned int lbl_8055D430, cacheGeneration;
 extern char lbl_80343270[], lbl_80498980[], lbl_8049898C[];
 extern void fn_8020A600(void), fn_802ECEC4(void), fn_80019708(void);
 extern void fn_80129AEC(int), fn_8024CF60(void), fn_8024CFB4(void);
@@ -642,7 +642,7 @@ s32 fn_80246AE8(void) {
 #define gWarnLine2      lbl_8049898C
 #define gWarnLine1Shown lbl_8055F269 /* their text has been asked for once */
 #define gWarnLine2Shown lbl_8055F26A
-#define gMessageStamp   lbl_8055E044 /* message-table generation stamp */
+#define gMessageStamp   cacheGeneration /* message-table generation stamp */
     char *messages = gMessages;
     int again;
     int priorSlot;

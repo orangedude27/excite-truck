@@ -12,7 +12,7 @@ void fn_80209410(void) {
      * fn_8000D838 (tag 0x31, head at lbl_8055D450), then bring up the
      * "Sound:NoSound" lazy-lookup handle record at lbl_8048929C: key = the name
      * string lbl_8033C1B0, cached handle = none,
-     * token = ~current generation counter (lbl_8055E044). */
+     * token = ~current generation counter (cacheGeneration). */
     fn_8000D838(&lbl_8055EDA0);
     fn_801312EC(lbl_8048929C, lbl_8033C1B0);
 }

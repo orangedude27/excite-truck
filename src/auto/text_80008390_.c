@@ -27,7 +27,7 @@ extern u8 lbl_8055D38E;
 extern u8 lbl_8055D38F;
 extern u8 lbl_8055D390;
 extern u8 lbl_8055D391;
-extern u32 lbl_8055E044;
+extern u32 cacheGeneration;
 extern s32 lbl_805589D8;
 extern s32 lbl_805589E0;
 extern s32 lbl_805589E4;
@@ -44,7 +44,7 @@ extern void fn_8014819C(void *, f32, f32);
 extern void fn_801481C8(void *, s32);
 extern s32 isPhysicsReady(void);
 static inline void check_entry(void *ptr) {
-    if (*(u32 *)((char *)ptr + 8) != lbl_8055E044) {
+    if (*(u32 *)((char *)ptr + 8) != cacheGeneration) {
         fn_80131318(ptr);
     }
 }

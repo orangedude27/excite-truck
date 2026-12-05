@@ -59,7 +59,7 @@ extern int lbl_8055D640;
 #define RestartPhysics fn_80176734 /* reset the physics fader / pending command to restart the race */
 extern unsigned char lbl_8055D670;
 extern int lbl_8055D64C;
-extern unsigned int lbl_8055E044;
+extern unsigned int cacheGeneration;
 extern float lbl_805604A8;
 extern float lbl_805604AC;
 extern float lbl_805604B0;
@@ -755,7 +755,7 @@ void fn_800209A0(int arg0, float arg1)
       fn_801312EC(&lbl_8035BAF0, &base[0x1a8]);
       lbl_8055D671 = 1;
     }
-    if (lbl_8035BAF0.f8 != lbl_8055E044)
+    if (lbl_8035BAF0.f8 != cacheGeneration)
     {
       fn_80131318();
     }
@@ -967,7 +967,7 @@ extern int fn_801E8838(void);
 extern int fn_8020DE1C(void);
 /* One of the module's lazily-created UI text objects.  fn_801312EC starts one
    from a "Page:Element" path, fn_80131318 resolves that path against the font
-   set currently loaded (lbl_8055E044) and records its id, so the object is
+   set currently loaded (cacheGeneration) and records its id, so the object is
    resolved again whenever the game switches font.  lbl_8035BAE4, the
    "Tips:LOADING" text drawn by fn_8001FF34, has the same layout. */
 struct TipsTextObj {
@@ -994,7 +994,7 @@ extern char lbl_802FE374[], lbl_802FE398[]; /* those two prompts' "Page:Element"
 #define CONTINUE_MADE   lbl_8055D672 /* the "PRESS_TO_CONTINUE" text was built */
 #define OPTIONS_MADE    lbl_8055D673 /* the "PRESS_FOR_OPTIONS" text was built */
 #define UI_FONT         lbl_8055D64C /* the "uifnt_o.gtx" font fn_8001FD7C opened */
-#define FONT_SET        lbl_8055E044 /* id of the font set loaded right now */
+#define FONT_SET        cacheGeneration /* id of the font set loaded right now */
 extern unsigned char lbl_8055D672, lbl_8055D673;
 extern float lbl_80560554, lbl_80560500, lbl_80560558, lbl_8056055C;
 #pragma dont_inline on
@@ -1281,7 +1281,7 @@ void fn_8001FF34(int arg0) {
         fn_801312EC(&lbl_8035BAE4, &lbl_802FE1C0);
         lbl_8055D670 = 1;
     }
-    if (lbl_8035BAE4.unk_8 != lbl_8055E044) {
+    if (lbl_8035BAE4.unk_8 != cacheGeneration) {
         fn_80131318(&lbl_8035BAE4);
     }
     drawTextLine(lbl_8035BAE4.unk_4, lbl_8055D64C, arg0, 0x12, lbl_805604A8, lbl_805604AC, lbl_805604B0, lbl_805604B4, lbl_805604B8);

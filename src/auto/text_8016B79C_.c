@@ -245,7 +245,7 @@ extern "C" void fn_802AE168(s32);
 extern "C" u8 *__AXGetStackHead(void);
 extern "C" u8 lbl_8055A208;               /* "%d" */
 extern "C" u8 lbl_8055A20C, lbl_8055A210; /* "" and "-" */
-extern "C" u32 lbl_8055E044;              /* message table stamp */
+extern "C" u32 cacheGeneration;              /* message table stamp */
 extern "C" u8 lbl_8055E374;               /* the time-bonus caption key has been cached */
 extern "C" f32 sCurrentGameTime, lbl_80561984, lbl_80561988; /* game time, 1.0f (count-up length), 0.5f */
 extern "C" f64 lbl_80561990;              /* 4503599627370496.0: float->int conversion bias */
@@ -265,7 +265,7 @@ typedef struct Sound8016B964 {
 } Sound8016B964;
 
 /* A message key with the text it resolved to, cached until the message table
-   changes (lbl_8055E044): fn_801312EC stores the key, fn_80131318 resolves it
+   changes (cacheGeneration): fn_801312EC stores the key, fn_80131318 resolves it
    and stamps the current table, getLocalizedText looks a key up. */
 typedef struct CachedMessage8016B964 {
     const char *key;          /* +0x00 */
@@ -378,7 +378,7 @@ typedef struct CrushRoundState8016B964 {
         fn_80130980(round->timeText, 0x14, 2, (f32)left);
         /* the caption is the text a message key resolved to, re-resolved when the
            message table changed under the cache */
-        if (((CachedMessage8016B964 *)lbl_8043036C)->tag != lbl_8055E044) ((void (*)(void *))fn_80131318)(lbl_8043036C);
+        if (((CachedMessage8016B964 *)lbl_8043036C)->tag != cacheGeneration) ((void (*)(void *))fn_80131318)(lbl_8043036C);
         captionMsg = (u8 *)((CachedMessage8016B964 *)lbl_8043036C)->text;
         captionDst2 = (u8 *)round->captionText; captionRoom2 = 0x14;
         goto copyCaption;
