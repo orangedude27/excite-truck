@@ -1490,38 +1490,38 @@ extern "C" s32 fn_800A62A8(void *operation) {
 }
 #pragma dont_inline reset
 
-extern "C" s32 advanceDeviceOperation(void *arg0) {
+/* Advance step 0 of this async device operation: take its semaphore, run the target device's operation slots +0x08 and +0x1C, store any error in the bound request (0x15) or fail with 0x14 when the semaphore is bad, refresh the busy flag from +0x24 bit 0, then advance the step. */ extern "C" s32 advanceDeviceOperation(void *operation) {
     /* Advance async operation in state 0: run callbacks, handle errors, update flags/state. */
-    s16 state = *(s16 *)((u8 *)arg0 + 0xE);
+    s16 step = *(s16 *)((u8 *)operation + 0xE);
     s32 result;
 
-    if (state == 0) {
-        if (fn_800B8004(*(s32 *)((u8 *)arg0 + 0x14)) != 0)
+    if (step == 0) {
+        if (fn_800B8004(*(s32 *)((u8 *)operation + 0x14)) != 0)
             return 0x14;
 
-        result = ((s32 (*)(void *, void *))(*(u32 **)((u8 *)*(void **)((u8 *)arg0 + 4) + 8)))(arg0, *(void **)((u8 *)arg0 + 4));
+        result = ((s32 (*)(void *, void *))(*(u32 **)((u8 *)*(void **)((u8 *)operation + 4) + 8)))(operation, *(void **)((u8 *)operation + 4));
         if (result != 0) {
-            if (fn_800B8048(*(s32 *)((u8 *)arg0 + 0x14)) != 0)
+            if (fn_800B8048(*(s32 *)((u8 *)operation + 0x14)) != 0)
                 return 0x14;
-            fn_800A71D0(*(void **)((u8 *)arg0 + 0x2C), result);
+            fn_800A71D0(*(void **)((u8 *)operation + 0x2C), result);
             return 0x15;
         }
 
-        result = ((s32 (*)(void *, void *))(*(u32 **)((u8 *)*(void **)((u8 *)arg0 + 4) + 0x1C)))(arg0, (u8 *)arg0 + 0x18);
-        if (fn_800B8048(*(s32 *)((u8 *)arg0 + 0x14)) != 0)
+        result = ((s32 (*)(void *, void *))(*(u32 **)((u8 *)*(void **)((u8 *)operation + 4) + 0x1C)))(operation, (u8 *)operation + 0x18);
+        if (fn_800B8048(*(s32 *)((u8 *)operation + 0x14)) != 0)
             return 0x14;
         if (result != 0) {
-            fn_800A71D0(*(void **)((u8 *)arg0 + 0x2C), result);
+            fn_800A71D0(*(void **)((u8 *)operation + 0x2C), result);
             return 0x15;
         }
 
-        if (*(u32 *)((u8 *)arg0 + 0x24) & 1)
-            *(u32 *)arg0 |= 2;
+        if (*(u32 *)((u8 *)operation + 0x24) & 1)
+            *(u32 *)operation |= 2;
         else
-            *(u32 *)arg0 &= 0xFFFFFFFD;
+            *(u32 *)operation &= 0xFFFFFFFD;
     }
 
-    *(s16 *)((u8 *)arg0 + 0xE) += 1;
+    *(s16 *)((u8 *)operation + 0xE) += 1;
     return 0;
 }
 
