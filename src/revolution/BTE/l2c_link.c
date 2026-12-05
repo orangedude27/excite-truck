@@ -385,6 +385,9 @@ BOOLEAN l2c_link_send_to_lower(tL2C_LCB *p_lcb, BT_HDR *p_buf)
 	return TRUE;
 }
 
+// Enqueues a buffer for transmission on the link (signalling congestion if needed),
+// then tries to send queued segments while windows allow, restarting the flow-control
+// timer or clearing the congestion state as appropriate.
 void l2c_link_check_send_pkts(tL2C_LCB *p_lcb,
                               tL2C_CCB *p_ccb,
                               BT_HDR *p_buf)
