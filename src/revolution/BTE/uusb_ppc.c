@@ -189,6 +189,9 @@ static void uusb_CloseDeviceCB(long result, void* p_data)
         (*usb.cback)(4, result);
 }
 
+// Completion callback for the asynchronous interrupt-endpoint read: copy the
+// received interrupt message into a pool buffer and hand it to the Bluetooth
+// command handler fiber, then queue the next interrupt read.
 static void uusb_ReadIntrDataCB(long ret, void* p_args)
 {
     HC_BT_HDR* p_buf = NULL;
