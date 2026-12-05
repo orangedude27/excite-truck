@@ -697,7 +697,7 @@ extern "C" s32 fn_8001E974(s32 object, s32 deleteFlag) {
 
 extern "C" void* fn_801EA9A0(s32);
 extern "C" f32 fn_801E7E18(void);
-extern "C" void* fn_801E7E3C(void);
+extern "C" void* getGameStateSub(void);
 extern "C" void boundedSprintf(char*, s32, const char*, ...);
 extern "C" s32 fn_80147ABC(s32, s32, const char*, f64, ...);
 extern "C" u32 lbl_802ED840[];
@@ -772,7 +772,7 @@ extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
             } while (col < 4);
             row++;
         } while (row < 2);
-        void* menu = fn_801E7E3C();
+        void* menu = getGameStateSub();
         register s32 current = record[1];
         if (current != 1 && current <= 3) {
             s32 count = *(s32*)((u8*)menu + 8);

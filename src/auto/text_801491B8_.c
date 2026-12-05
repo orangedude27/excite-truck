@@ -4249,7 +4249,7 @@ u32 fn_80153CF8(void) {
     return 1;
 }
 
-extern void *fn_801E7E3C(void);
+extern void *getGameStateSub(void);
 extern void fn_8000FBE4(void);
 extern void notifyScoreOverlayUpdate(s32, s32);
 extern s32 fn_80160A90(void);
@@ -4295,7 +4295,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
     s32 r30;
     s32 r26;
     s32 v344;
-    void *p = fn_801E7E3C();
+    void *p = getGameStateSub();
     smooth = lbl_805616E4;
     v1 = smooth - lbl_80561694;
     v2 = v1 - lbl_8056168C;
@@ -4383,7 +4383,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
             hudPrintFormatted((void *)r28, r27, getLocalizedText(strings + 0xCB8), smooth);
-            r27 = *(s32 *)((u8 *)fn_801E7E3C() + 8);
+            r27 = *(s32 *)((u8 *)getGameStateSub() + 8);
             fn_80130FCC(buf28, 0x14, r27);
             *(s32 *)(buf8 + 0) = *(s32 *)r30;
             *(s32 *)(buf8 + 4) = *(s32 *)(r30 + 4);

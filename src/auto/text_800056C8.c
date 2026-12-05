@@ -1534,7 +1534,7 @@ void fn_80007210(void) {
 #undef hudFrameTimerBase
 }
 
-extern s32 fn_801E7E3C(void);
+extern s32 getGameStateSub(void);
 extern s32 GetRacerCount(void);
 extern f32 lbl_80560194;
 extern f32 lbl_80560198;
@@ -1556,7 +1556,7 @@ void fn_80007238(void) {
     f32 f0;
     s32 mode;
 
-    ((s32 *)lbl_8034EE84)[3] = ((s32 (*)(void))fn_801E7E3C)();
+    ((s32 *)lbl_8034EE84)[3] = ((s32 (*)(void))getGameStateSub)();
     ((f32 *)lbl_8034EE84)[4] = ((f32 (*)(void))fn_801E7E18)();
     ((s32 *)lbl_8034EE84)[6] = ((s32 (*)(void))GetRacerCount)();
 

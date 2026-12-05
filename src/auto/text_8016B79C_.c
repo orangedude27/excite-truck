@@ -1816,7 +1816,7 @@ u8 fn_8016E320(void *object) {
 
 #pragma cplusplus on
 extern "C" float lbl_80561988, lbl_805619A8, lbl_805619AC, lbl_805619B0, lbl_805619B4, lbl_805619B8, lbl_805619BC;
-extern "C" void *fn_801E7E3C(void);
+extern "C" void *getGameStateSub(void);
 extern "C" int GetPlayerCarIndex(int);
 extern "C" int fn_80160998(void);
 extern "C" void fn_8000FBE4(void), fn_80160A74(void);
@@ -1838,7 +1838,7 @@ static inline float HudEase(float t) {
    fixed timeline relative to the round's start.  Skipped entirely while a
    challenge sub-task is still active. */
 extern "C" int drawCrushHudInfoPanels(void *master, int playerIndex) {
-#define getRoundClock fn_801E7E3C
+#define getRoundClock getGameStateSub
 #define showCountdown fn_8000FBE4
 #define challengeSubtaskActive fn_80161C38
 #define notifyScoreGrade notifyScoreOverlayUpdate

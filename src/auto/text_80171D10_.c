@@ -2176,7 +2176,7 @@ extern "C" void fn_80175228(void *obj) {
 extern float lbl_80561A44, lbl_80561A50, lbl_80561A54, lbl_80561AB8, lbl_80561ADC, lbl_80561AE0, lbl_80561AE4, lbl_80561AE8;
 extern char lbl_80330F48[];
 __declspec(section ".sdata") extern char lbl_8055A2E4[];
-extern void *fn_801E7E3C(void);
+extern void *getGameStateSub(void);
 extern int fn_80161C38(void), fn_80160998(void), GetPlayerCarIndex(int);
 extern float fn_801E7E18(void);
 extern void fn_8000FBE4(void), fn_80160A74(void), notifyScoreOverlayUpdate(int, int);
@@ -2208,7 +2208,7 @@ extern "C" int updateCrushResultsHud(void *overlay, int player) {
  const char *labels = lbl_80330F48;
  struct SceneManager *manager; void *line1, *line2;
  float window1, startFade1, time, endFade1, window2, startFade2, endFade2, fade, ease, seconds;
- time = *(float *)((char *)fn_801E7E3C()+0x10);
+ time = *(float *)((char *)getGameStateSub()+0x10);
  window1=lbl_80561AB8; startFade1=window1-lbl_80561AE0; endFade1=startFade1-lbl_80561AE4;
  window2=endFade1-lbl_80561AE8; startFade2=window2-lbl_80561AE0; endFade2=startFade2-lbl_80561AE4;
  manager=*(struct SceneManager **)((char *)overlay+0x1a8);

@@ -341,7 +341,7 @@ typedef struct ZoneState28 S28_80142118;
 
 struct TVec2 { f32 x; f32 y; };
 struct HudTextStyle { u32 a, b, c, d; f32 size; u32 f, g, h; };
-extern "C" void *fn_801E7E3C(void);
+extern "C" void *getGameStateSub(void);
 extern "C" void fn_8000FBE4(void);
 extern "C" s32 fn_80161C38(void);
 extern "C" void fn_80160A74(void);
@@ -4201,7 +4201,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
      * localized string ids, text-style handles and the sliding-panel text offsets. */
     char *base=(char *)lbl_8032C530;
     f32 tTotal,tFadeOut1,elapsed,tFadeIn1,tFadeOut2,tFadeIn2,tFadeStart;
-    elapsed=*(f32 *)((u8 *)fn_801E7E3C()+0x10);
+    elapsed=*(f32 *)((u8 *)getGameStateSub()+0x10);
     tTotal=lbl_80561588;
     tFadeOut1=tTotal-lbl_805614C0;
     tFadeIn1=tFadeOut1-lbl_80561550;
@@ -5053,7 +5053,7 @@ extern "C" s32 drawScoreHudInfoPanels(void *hudObj, s32 playerIndex) {
      * localized string ids, text-style handles and the sliding-panel text offsets. */
     char *base=(char *)lbl_8032C530;
     f32 tTotal,tFadeOut1,elapsed,tFadeIn1,tFadeOut2,tFadeIn2,tFadeStart;
-    elapsed=*(f32 *)((u8 *)fn_801E7E3C()+0x10);
+    elapsed=*(f32 *)((u8 *)getGameStateSub()+0x10);
     tTotal=lbl_80561588;
     tFadeOut1=tTotal-lbl_805614C0;
     tFadeIn1=tFadeOut1-lbl_80561550;

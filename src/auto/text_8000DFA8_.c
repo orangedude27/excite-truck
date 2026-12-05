@@ -340,7 +340,7 @@ extern f64 ceil(f64);
 extern char *fn_80131268(const char *);
 extern void boundedSprintf(char *, s32, const char *, ...);
 extern void fn_80147ABC(void *, void *, const char *, ...);
-extern void *fn_801E7E3C(void);
+extern void *getGameStateSub(void);
 extern void fn_80232928(s32);
 extern void fn_80232930(void);
 extern void DrawList_saveViewport(void *, s32, s32, s32, s32);
@@ -375,7 +375,7 @@ extern "C" void fn_8000F4F0(void)
   s32 b8;
   strBase = (char *) lbl_802FC2A8;
   DrawList_saveViewport(scope, 0, 0, sScreenWidth, sScreenHeight);
-  time = *((f32 *) (((u8 *) fn_801E7E3C()) + 0x10));
+  time = *((f32 *) (((u8 *) getGameStateSub()) + 0x10));
   number = -1;
   *((s32 *) (text + 0)) = 0;
   *((s32 *) (text + 4)) = 0;

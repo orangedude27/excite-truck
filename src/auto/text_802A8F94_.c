@@ -252,12 +252,18 @@ extern s32 fn_801E85B4(void);
 extern s32 GetPlayerCarIndex(s32);
 extern void *fn_801EA9A0(void);
 extern f32 fn_801E7E24(void);
-extern void *fn_801E7E3C(void *);
+extern void *getGameStateSub(void *);
 extern void MRModel_SetInstanceTransform(s32, void *);
 #pragma push
 #pragma use_lmw_stmw off
 void fn_802A9428(void) {
-    char *base = lbl_804BD6F8;
+    typedef struct {
+        u8 unk00[0x48];
+        s32 unk48[4][2];
+        u8 unk68[0x30];
+        Unk804BD790 unk98[2];
+    } Unk804BD6F8;
+    Unk804BD6F8 *base = (Unk804BD6F8 *)lbl_804BD6F8;
     s32 index, kind, value, selected;
     s32 *current;
     f32 elapsed;
@@ -267,32 +273,35 @@ void fn_802A9428(void) {
     index = fn_801E85B4();
     kind = GetPlayerCarIndex(-1);
     value = *(s32 *)((u8 *)fn_801EA9A0() + 0x1C);
-    if (kind != ((Unk804BD790 *)(base + 0x98))[index].a ||
-        value < ((Unk804BD790 *)(base + 0x98))[index].c) {
-        ((Unk804BD790 *)(base + 0x98))[index].d = lbl_80564978;
-        ((Unk804BD790 *)(base + 0x98))[index].a = kind;
-        ((Unk804BD790 *)(base + 0x98))[index].b = value;
-        ((Unk804BD790 *)(base + 0x98))[index].c = value;
-    } else if (value != ((Unk804BD790 *)(base + 0x98))[index].c) {
-        ((Unk804BD790 *)(base + 0x98))[index].b = ((Unk804BD790 *)(base + 0x98))[index].c;
-        ((Unk804BD790 *)(base + 0x98))[index].c = value;
-        ((Unk804BD790 *)(base + 0x98))[index].d = lbl_80564984;
-    } else if (((Unk804BD790 *)(base + 0x98))[index].d < lbl_80564988) {
-        ((Unk804BD790 *)(base + 0x98))[index].b = ((Unk804BD790 *)(base + 0x98))[index].c;
+    if (kind != ((Unk804BD790 *)((u32)base + 0x98))[index].a ||
+        value < base->unk98[index].c) {
+        base->unk98[index].d = lbl_80564978;
+        base->unk98[index].a = kind;
+        base->unk98[index].b = value;
+        base->unk98[index].c = value;
+    } else if (value != base->unk98[index].c) {
+        base->unk98[index].b = base->unk98[index].c;
+        base->unk98[index].c = value;
+        base->unk98[index].d = lbl_80564984;
+    } else if (base->unk98[index].d < lbl_80564988) {
+        base->unk98[index].b = base->unk98[index].c;
     } else {
         elapsed = fn_801E7E24();
-        ((Unk804BD790 *)(base + 0x98))[index].d -= elapsed;
+        base->unk98[index].d -= elapsed;
     }
-    kind = ((Unk804BD790 *)(base + 0x98))[index].b;
-    current = (s32 *)fn_801E7E3C(&((Unk804BD790 *)(base + 0x98))[index].a);
-    if (lbl_8055F8F1 != 0 || kind >= current[2])
-        selected = 3;
-    else if ((u32)(kind + 1) < 4U)
-        selected = kind;
+    kind = base->unk98[index].b;
+    current = (s32 *)getGameStateSub(&base->unk98[index].a);
+    {
+        s32 limit = current[2];
+        if (lbl_8055F8F1 != 0 || kind >= limit)
+            selected = 3;
+        else if ((u32)(kind + 1) < 4U)
+            selected = kind;
+    }
     if (selected >= 0) {
-        s32 *slot = (s32 *)(base + 0x48) + selected * 2;
+        s32 *slot = base->unk48[selected];
         if (slot[1] != -1)
-            MRModel_SetInstanceTransform(slot[1], base + 0x68);
+            MRModel_SetInstanceTransform(slot[1], base->unk68);
     }
 }
 #pragma pop
