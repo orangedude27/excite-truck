@@ -1089,60 +1089,53 @@ extern char sAllocatedListHeader[];
 extern char sSimpleHeapDumpFmt[];
 extern char sFreeListHeader;
 #pragma opt_propagation off
-void fn_802CB6B4(void)
-{
-  register void *manager;
-  register unsigned int total;
-  register void *record;
-  register void *root = *((void **) lbl_8055FCBC);
-  register unsigned int secondTotal;
-  if (root != 0)
-  {
-    if (root != 0)
-    {
-      fn_80128670(*((int *) (((char *) root) + 8)));
-      fn_80128670(*((int *) (((char *) root) + 0x14)));
-      *((int *) (((char *) root) + 0x38)) = 0;
-      manager = *((void **) (((char *) root) + 0x24));
-      if (manager != 0)
-      {
-        if ((*((int *) (((char *) manager) + 0xC))) != 0)
-        {
-          Abend_Log(sSimpleHeapDumpFmt, sSimpleHeapName);
-          Abend_Log(sAllocatedListHeader);
-          total = 0;
-          record = *((void **) (((char *) manager) + ((0, 0xC))));
-          while (record != 0)
-          {
-            Abend_Log(sAllocBlockEntryFmt, ((char *) record) + 0x10, *((int *) (((char *) record) + 4)));
-            total += *((unsigned int *) (((char *) record) + 4));
-            record = *((void **) (((char *) record) + 8));
-          }
+void fn_802CB6B4(void) {
+    register void *manager;
+    register unsigned int total;
+    register void *record_2;
+    register void *record_1;
+    register void *root = *(void **)lbl_8055FCBC;
+    register unsigned int secondTotal;
 
-          Abend_Log(sAllocTotalKFmt, total >> 10);
-          secondTotal = 0;
-          Abend_Log(&sFreeListHeader);
-          record = *((void **) (((char *) manager) + 8));
-          while (record != 0)
-          {
-            Abend_Log(sFreeBlockEntryFmt, ((char *) record) + 0x10, *((int *) (((char *) record) + 4)));
-            secondTotal += *((unsigned int *) (((char *) record) + 4));
-            record = *((void **) (((char *) record) + 8));
-          }
-
-          Abend_Log(sFreeTotalKFmt, secondTotal >> 10);
-          Abend_Panic(sSimpleHeapDestroyedMsg);
+    if (root != 0) {
+        if (root != 0) {
+            fn_80128670(*(int *)((char *)root + 8));
+            fn_80128670(*(int *)((char *)root + 0x14));
+            *(int *)((char *)root + 0x38) = 0;
+            manager = *(void **)((char *)root + 0x24);
+            if (manager != 0) {
+                if (*(int *)((char *)manager + 0xC) != 0) {
+                    Abend_Log(sSimpleHeapDumpFmt, sSimpleHeapName);
+                    Abend_Log(sAllocatedListHeader);
+                    total = 0;
+                    record_1 = *(void **)((char *)manager + 0xC);
+                    while (record_1 != 0) {
+                        Abend_Log(sAllocBlockEntryFmt, (char *)record_1 + 0x10, *(int *)((char *)record_1 + 4));
+                        total += *(unsigned int *)((char *)record_1 + 4);
+                        record_1 = *(void **)((char *)record_1 + 8);
+                    }
+                    Abend_Log(sAllocTotalKFmt, total >> 10);
+                    secondTotal = 0;
+                    Abend_Log(&sFreeListHeader);
+                    record_2 = *(void **)((char *)manager + 8);
+                    while (record_2 != 0) {
+                        Abend_Log(sFreeBlockEntryFmt, (char *)record_2 + 0x10, *(int *)((char *)record_2 + 4));
+                        secondTotal += *(unsigned int *)((char *)record_2 + 4);
+                        record_2 = *(void **)((char *)record_2 + 8);
+                    }
+                    Abend_Log(sFreeTotalKFmt, secondTotal >> 10);
+                    Abend_Panic(sSimpleHeapDestroyedMsg);
+                }
+                fn_80128668(manager);
+            }
+            fn_80128670(*(int *)((char *)root + 0x20));
+            *(int *)((char *)root + 0x20) = 0;
+            *(void **)((char *)root + 0x24) = 0;
+            *(int *)((char *)root + 0x28) = 0;
         }
-        fn_80128668(manager);
-      }
-      fn_80128670(*((int *) (((char *) root) + 0x20)));
-      *((int *) (((char *) root) + 0x20)) = 0;
-      *((void **) (((char *) root) + 0x24)) = 0;
-      *((int *) (((char *) root) + 0x28)) = 0;
+        fn_80128668(root);
     }
-    fn_80128668(root);
-  }
-  *((void **) lbl_8055FCBC) = 0;
+    *(void **)lbl_8055FCBC = 0;
 }
 #pragma opt_propagation reset
 
