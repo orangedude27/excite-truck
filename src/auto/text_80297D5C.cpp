@@ -502,15 +502,15 @@ extern "C" int fn_802984D0(void* unused, void* arg1, void* arg2, void* arg3, voi
  * by tickEmitterSlotPool: retire the slot once its remaining lifetime is shorter than
  * deltaTime, otherwise age it and emit a particle at a position scattered
  * randomly inside the disc spanned by the slot's two direction vectors. */
-extern "C" void updateEmitterSlot(void *slotPool, void *slot, float deltaTime) {
-    char *entry = (char *)slot;
-    float timeLeft = *(float *)(entry + 0x24);
+/* Advance one timed emitter slot: retire it when its remaining lifetime is under deltaTime, else age it and spawn a particle scattered inside the disc spanned by its two direction vectors. */ extern "C" void updateEmitterSlot(void *slotPool, void *slot, float deltaTime) {
+    char *slotRec = (char *)slot;
+    float timeLeft = *(float *)(slotRec + 0x24);
     if (deltaTime > timeLeft) {
         int slotIndex = ((int)slot - (int)slotPool) / 0x2C;
         ((void (*)(void *, int))fn_8029840C)(slotPool, slotIndex);
         return;
     }
-    *(float *)(entry + 0x24) = timeLeft - deltaTime;
+    *(float *)(slotRec + 0x24) = timeLeft - deltaTime;
     float dirA = randFloatInRange(0, -1.0f, 1.0f);
     float dirASq = dirA * dirA;
     float discRadius = (float)fn_8002F234(1.0f - dirASq);
@@ -521,17 +521,17 @@ extern "C" void updateEmitterSlot(void *slotPool, void *slot, float deltaTime) {
     zeroVec[0] = zero;
     zeroVec[1] = zero;
     zeroVec[2] = zero;
-    float baseX = *(float *)(entry + 0x00) + *(float *)(entry + 0x0C) * dirA;
+    float baseX = *(float *)(slotRec + 0x00) + *(float *)(slotRec + 0x0C) * dirA;
     spawnPos[0] = baseX;
-    float baseY = *(float *)(entry + 0x04) + *(float *)(entry + 0x10) * dirA;
+    float baseY = *(float *)(slotRec + 0x04) + *(float *)(slotRec + 0x10) * dirA;
     spawnPos[1] = baseY;
-    float baseZ = *(float *)(entry + 0x08) + *(float *)(entry + 0x14) * dirA;
+    float baseZ = *(float *)(slotRec + 0x08) + *(float *)(slotRec + 0x14) * dirA;
     spawnPos[2] = baseZ;
-    float finalX = baseX + *(float *)(entry + 0x18) * dirB;
+    float finalX = baseX + *(float *)(slotRec + 0x18) * dirB;
     spawnPos[0] = finalX;
-    float finalY = baseY + *(float *)(entry + 0x1C) * dirB;
+    float finalY = baseY + *(float *)(slotRec + 0x1C) * dirB;
     spawnPos[1] = finalY;
-    float velBZ = *(float *)(entry + 0x20);
+    float velBZ = *(float *)(slotRec + 0x20);
     float velBZScaled = velBZ * dirB;
     spawnPos[1] = finalY + lbl_805645BC;
     float finalZ = baseZ + velBZScaled;
