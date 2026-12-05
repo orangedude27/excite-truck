@@ -115,7 +115,7 @@ int fn_802B1DA0(void *model) {
 extern void *lbl_8055F9BC;
 extern struct Unk802B2C98 lbl_804BE1FC;
 void fn_802B21D4(void **);
-void fn_802B2104(void **);
+void destroyMaterialPool(void **);
 void fn_80128668(void *);
 extern int lbl_8055CDB8;
 #define kObjectName lbl_8055CDB8 /* .sdata: "object", the material-item name tested below */
@@ -241,7 +241,7 @@ void destroyMaterialRegistry(void) {
     int setIndex;
     void *materialSets;
 
-    fn_802B2104(&lbl_8055F9BC);
+    destroyMaterialPool(&lbl_8055F9BC);
     materialSets = &lbl_804BE1FC;
     setIndex = 0;
     setOffset = 0;
@@ -289,14 +289,14 @@ void fn_802B218C(void *);
 void fn_8002F6AC(int, void (*)(void));
 void *fn_802B1F68(void *, int);
 void fn_80128668(void *);
-void fn_802B2104(void **arg0);
+void destroyMaterialPool(void **arg0);
 void fn_802CAC54(int);
 void MRModel_ReleaseResource(void *);
 int fn_80129D90(int, int, int);
 
 #pragma push
 #pragma opt_common_subs off
-void fn_802B2104(void **objectSlot) {
+void destroyMaterialPool(void **objectSlot) {
     /* Destroy the object stored in *objectSlot and clear the slot. Frees the
      * object's owned buffer, runs the element destructor over its pool, clears
      * the object's bookkeeping fields, then deletes the object. */
