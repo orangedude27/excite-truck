@@ -358,7 +358,7 @@ extern "C" s32 fn_8022D3F8(s32, s32, s32 *, s32, s32);
 extern "C" void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
 extern "C" s32 movieOpen(s32, s32);
 extern "C" s32 fn_802ED040(void);
-extern "C" s32 fn_802ECF90(s32);
+extern "C" s32 movieMatchesName(s32);
 extern f64 lbl_805634B8;
 extern s32 sScreenWidth;
 extern s32 sScreenHeight;
@@ -6995,7 +6995,7 @@ active:
         }
     }
     if (*(s32 *)((u8 *)widget + 0x258) != 0 &&
-        ((s32 (*)(s32, s32))fn_802ECF90)(*(s32 *)((u8 *)widget + 0x254), *(s32 *)((u8 *)widget + 0x258)) == 0) {
+        ((s32 (*)(s32, s32))movieMatchesName)(*(s32 *)((u8 *)widget + 0x254), *(s32 *)((u8 *)widget + 0x258)) == 0) {
         fn_802ECFF4(*(s32 *)((u8 *)widget + 0x254));
         Abend_Log(lbl_8033DA90, *(s32 *)((u8 *)widget + 0x258));
         *(s32 *)((u8 *)widget + 0x254) = movieOpen(
