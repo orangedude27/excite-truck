@@ -5632,7 +5632,7 @@ extern f64 sin(f64);
 extern f32 lbl_80561210;
 extern f32 lbl_80561214;
 extern f64 lbl_80561228;
-void buildFFTTrigTable(s32 arg0, s32 *arg1, f32 *arg2) {
+/* Builds the FFT's sine/cosine lookup table for n samples: header[1]=n, table[0]=cos(pi/4), table[half]=0.5*cos(pi/4), and for 1<=i<half stores 0.5*cos(angle*i) in table[i] and 0.5*sin(angle*i) in table[n-i], where angle=(pi/4)/half. */ void buildFFTTrigTable(s32 n, s32 *header, f32 *table) {
     /* Builds a trig lookup table for length arg0: stores cos(π/2*i/half)*0.5
        in arg2[i] and sin(π/2*i/half)*0.5 in arg2[arg0-i] for i in [1,half). */
     s32 i;
@@ -5641,17 +5641,17 @@ void buildFFTTrigTable(s32 arg0, s32 *arg1, f32 *arg2) {
     f32 angleStep;
     f32 cosHalf;
 
-    arg1[1] = arg0;
-    if (arg0 <= 1) return;
-    half = arg0 >> 1;
+    header[1] = n;
+    if (n <= 1) return;
+    half = n >> 1;
     angleStep = lbl_80561214 / (f32)half;
     cosHalf = (f32)cos((f64)(angleStep * (f32)half));
     scale = lbl_80561210;
-    arg2[0] = cosHalf;
-    arg2[half] = scale * cosHalf;
+    table[0] = cosHalf;
+    table[half] = scale * cosHalf;
     for (i = 1; i < half; i++) {
-        arg2[i] = scale * (f32)cos((f64)(angleStep * (f32)i));
-        arg2[arg0 - i] = scale * (f32)sin((f64)(angleStep * (f32)i));
+        table[i] = scale * (f32)cos((f64)(angleStep * (f32)i));
+        table[n - i] = scale * (f32)sin((f64)(angleStep * (f32)i));
     }
 }
 
