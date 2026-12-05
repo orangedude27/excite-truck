@@ -1080,7 +1080,7 @@ void fn_802CB424(void)
   *((void **) lbl_8055FCBC) = m;
 }
 extern char sSimpleHeapDestroyedMsg[];
-extern char lbl_8034BB1C[];
+extern char sSimpleHeapName[];
 extern char lbl_8034BB5C[];
 extern char lbl_8034BB68[];
 extern char lbl_8034BB7C[];
@@ -1108,7 +1108,7 @@ void fn_802CB6B4(void)
       {
         if ((*((int *) (((char *) manager) + 0xC))) != 0)
         {
-          Abend_Log(sSimpleHeapDumpFmt, lbl_8034BB1C);
+          Abend_Log(sSimpleHeapDumpFmt, sSimpleHeapName);
           Abend_Log(lbl_8034BB9C);
           total = 0;
           record = *((void **) (((char *) manager) + ((0, 0xC))));
