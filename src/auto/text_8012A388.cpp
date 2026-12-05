@@ -1376,7 +1376,7 @@ extern "C" const char lbl_8032AB58[];
 extern "C" void *fn_8012BD98(const char *arg0, void **arg1, s32 arg2) {
     void *p;
     s32 tries;
-    p = fn_8012BD3C(*arg1, arg0);
+    p = findResourceSetByName(*arg1, arg0);
     if (p == 0) {
         tries = 0;
         do {
@@ -1386,14 +1386,14 @@ extern "C" void *fn_8012BD98(const char *arg0, void **arg1, s32 arg2) {
                 *(void **)((char *)p + 0xA8) = *arg1;
                 *arg1 = p;
             } else if (lbl_8055DFF9 != 0) {
-                fn_802E30C8(lbl_8032AB2C, arg0);
-                fn_80127464();
+                Abend_Log(lbl_8032AB2C, arg0);
+                PumpSystemTasks();
             }
             if (lbl_8055DFF9 != 0 && p == 0) ++tries;
             else break;
         } while (tries < 10);
         if (p == 0) {
-            fn_802E30C8(lbl_8032AB58, arg0);
+            Abend_Log(lbl_8032AB58, arg0);
             fn_8012748C(2);
         }
     } else ++*(s32 *)((char *)p + 0x9C);
@@ -2891,7 +2891,7 @@ extern "C" s32 readListSlot(s32 *slot) {
     return *slot;
 }
 
-extern "C" const char lbl_8032ACF4[];
+extern "C" const char sResNodeStillInFifoMsg[];
 #pragma push
 #pragma scheduling invalid_target
 /* Releases a named resource: decrements its refcount, and when it reaches zero
@@ -2918,7 +2918,7 @@ extern "C" void releaseResourceSet(void *name) {
             entry = readListSlot((s32 *)(effect + 0xA18));
             while (entry != 0) {
                 if (stricmp((const char *)(entry + 0xC), (const char *)name) == 0) {
-                    Abend_Panic(lbl_8032ACF4);
+                    Abend_Panic(sResNodeStillInFifoMsg);
                 }
                 entry = *(s32 *)(entry + 4);
             }
