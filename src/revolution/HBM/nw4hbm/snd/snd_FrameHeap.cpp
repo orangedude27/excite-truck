@@ -60,6 +60,7 @@ bool FrameHeap::Create(void* startAddress, u32 size)
 
 void FrameHeap::Destroy()
 {
+    // Free everything allocated from the frame heap and destroy it, clearing the handle.
     if (!IsValid())
     {
         return;
