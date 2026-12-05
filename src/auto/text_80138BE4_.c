@@ -29,7 +29,7 @@ typedef struct MotionPair {
 #define TWO         lbl_805613C8 /* 2.0f */
 #define NO_CROSSING lbl_805613CC /* -1.0f: no crossing time ahead */
 
-extern int lbl_8055E100;
+extern int motionStateCode;
 extern float lbl_80558DC4[];
 extern float lbl_805613BC;
 extern const float lbl_805613B8;
@@ -141,10 +141,10 @@ float classifyMotionCrossing(const void *arg0) {
                 temp_f1 = (m->target.velocity + (var_f4 * pos14)) - m->self.velocity;
                 var_f4 = (var_f4 > lbl_805613D0) ? var_f4 : lbl_805613D0;
                 var_f31 = temp_f1 / var_f4;
-                lbl_8055E100 = -5;
+                motionStateCode = -5;
             } else {
                 var_f31 = sp8;
-                lbl_8055E100 = -4;
+                motionStateCode = -4;
             }
         } else {
             temp_f2 = m->target.position - m->self.position;
@@ -163,18 +163,18 @@ float classifyMotionCrossing(const void *arg0) {
                 if (result != 0)
                     state = -3;
             }
-            lbl_8055E100 = state;
+            motionStateCode = state;
         }
     } else {
         var_f31 = lbl_805613B8;
-        lbl_8055E100 = -1;
+        motionStateCode = -1;
     }
     return var_f31;
 }
 #pragma pop
 void fn_80138F38(const void *arg0)
 {
-  extern int lbl_8055E100;
+  extern int motionStateCode;
   float sp8;
   union U
   {
@@ -223,7 +223,7 @@ void fn_80138F38(const void *arg0)
           sp10.s.f = 0.0f;
           sp10.s.e = 0.0f;
           classifyMotionCrossing(&sp10);
-          lbl_8055E100 += 6;
+          motionStateCode += 6;
           return;
         }
       }
@@ -233,7 +233,7 @@ void fn_80138F38(const void *arg0)
 }
 void fn_80139030(MotionPair *motion) {
     /* Seeds the motion status code to -6 so fn_80138F38's success path (+6) yields 0; failures set a negative code. */
-#define s_motionState lbl_8055E100
+#define s_motionState motionStateCode
     s_motionState = -6;
 #undef s_motionState
     fn_80138F38(motion);
