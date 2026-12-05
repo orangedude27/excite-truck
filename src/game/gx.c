@@ -245,7 +245,7 @@ void fn_802CEA34(void) {
 /* Select a render-mode preset for the current TV format and component-cable
  * status, log the choice, copy it into the working record with a 16-line border
  * inset, then scroll the picture by nudging two screen-rectangle offsets. */
-void fn_802CEAC4(void) {
+void gxInitRenderMode(void) {
     extern int VIGetTvFormat(void), ConfigGetProgressiveMode(void), getComponentCableStatus(void);
     extern void Abend_Log(const char *, ...);
     extern void GXDrawCylinder(void *, void *, int, int);
@@ -657,7 +657,7 @@ void fn_802CF600(void) {
     lbl_8055FE24 = 0;
     fn_80127468();
     fn_8005954C();
-    fn_802CEAC4();
+    gxInitRenderMode();
     fn_80127468();
     VIConfigure(gCurrentRenderMode);
     fn_802CEA34();
