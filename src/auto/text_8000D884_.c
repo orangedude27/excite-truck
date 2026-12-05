@@ -284,7 +284,7 @@ void fn_8000DC84(int event) {
     }
 }
 #pragma pop
-extern char lbl_80558A8C;
+extern char emptyName;
 extern char strPlayerNameKey[];
 extern void fn_801345D8(char *, int, const char *, ...);
 #pragma ctrloop on
@@ -309,7 +309,7 @@ void resetIdentInfoTable(void)
     table->activeSlot = 0;
     for (i = 0; i < 4; i++) {
         ((IdentTable *)identSlots)->slots[i].state = 0;
-        copyName(((IdentTable *)identSlots)->slots[i].name, (char *)&lbl_80558A8C);
+        copyName(((IdentTable *)identSlots)->slots[i].name, (char *)&emptyName);
     }
     for (index = 0; index < 4; index++) {
         fn_801345D8(((IdentTable *)identSlots)->names[index], 0x12, strPlayerNameKey, index + 1);
