@@ -9148,7 +9148,49 @@ queued_write:
     return (void *)result;
 }
 
-extern "C" s32 vfReadFile(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
+extern "C" s32 vfReadFile(s32 buffer, s32 size, s32 count, s32 handle, s32 *itemsRead) {
+    u32 bytesRead;
+    s32 result;
+    s32 status;
+    void *volume;
+    void *stream;
+    s32 flags;
+
+    *itemsRead = 0;
+    volume = handle == 0 ? 0 : *(void **)((u8 *)*(void **)((u8 *)handle + 8) + 0x268);
+    vfLockAcquire((u8 *)volume + 0x1F90);
+    result = VFiPFVOL_UpdateMountState(volume);
+    if (result != 0) {
+        vfLockRelease((void *)((volatile u8 *)volume + 0x1F90));
+        vfManagerBlock[16] = result;
+        *(s32 *)((u8 *)volume + 0x1F80) = result;
+        return result;
+    }
+    stream = *(void **)((u8 *)handle + 8);
+    flags = *(s32 *)stream;
+    if ((flags & 1) == 0 || (flags & 2) == 0) {
+        vfLockRelease((void *)((volatile u8 *)volume + 0x1F90));
+        vfManagerBlock[16] = 0x26;
+        *(s32 *)((u8 *)volume + 0x1F80) = 0x26;
+        return 0x26;
+    }
+    *(void **)((u8 *)volume + 0x1644) = (void *)handle;
+    result = VFiPFFILE_p_fread(volume, (void *)buffer, (u32)size, (u32)count, (void *)handle, &bytesRead);
+    status = result;
+    *itemsRead = bytesRead;
+    *(s32 *)((u8 *)volume + 0x1644) = 0;
+    if (result != 0) {
+        vfManagerBlock[16] = result;
+        stream = *(void **)((u8 *)handle + 8);
+        stream = *(void **)((u8 *)stream + 0x38);
+        *(s32 *)((u8 *)stream + 0x1F80) = result;
+        *(s32 *)((u8 *)handle + 0x18) = result;
+    }
+    vfLockRelease((void *)((volatile u8 *)volume + 0x1F90));
+    return status;
+}
+
+extern "C" s32 fn_800B1EB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     /* Read data from an open file handle under volume lock, storing bytes read in *arg4 and propagating errors. */
     u32 bytesRead;
     s32 result;
@@ -12331,12 +12373,12 @@ extern "C" s32 VFipf2_fopen(s32 path, s32 modeStr) {
     return ((s32 (*)(s32, s32))fn_800B73CC)(result, handle);
 }
 
-extern "C" s32 vfReadFile(s32, s32, s32, s32, s32 *);
+extern "C" s32 fn_800B1EB8(s32, s32, s32, s32, s32 *);
 extern "C" s32 fn_800B75C4(s32 buffer, s32 size, s32 count, s32 file) {
     /* fread-style convenience wrapper: forwards to the locked file-read helper
        and returns the number of bytes actually read (its error code is ignored). */
     s32 bytesRead;
-    vfReadFile(buffer, size, count, file, &bytesRead);
+    fn_800B1EB8(buffer, size, count, file, &bytesRead);
     return bytesRead;
 }
 
@@ -15136,249 +15178,158 @@ static inline void fn_800BC538_setShortT(Fn800BC538Obj *obj, Fn800BC538Tbl *t) {
 }
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s16 *arg5, s16 *arg6, u8 *arg7, s16 arg_sp8)
-{
-  Fn800BC538Obj *obj = (Fn800BC538Obj *) arg0;
-  s32 sel;
-  s32 lim;
-  s32 i;
-  s32 j;
-  
-  u8 *b;
-  u8 *p;
-  u8 *a;
-  if (arg3 & 7)
-  {
-    if (obj->longInit == 0)
-    {
-      s32 j_a1;
-      obj->longInit = 1;
-      for (j_a1 = 0; j_a1 < 21; j_a1++)
-      {
-        obj->longThr[j_a1 + 1] = ((s16 *) arg2)[j_a1];
-      }
+extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s16 *arg5, s16 *arg6, u8 *arg7, s16 arg_sp8) {
+    register Fn800BC538Obj *obj = (Fn800BC538Obj *)arg0;
+    register s32 sel;
+    register s32 lim;
+    register s32 i, j, k;
+    register u8 *p;
+    register u8 *a;
+    register u8 *b;
 
-      obj->longThr[0] = 0;
-    }
-    p = arg1;
-    a = arg4 + 0x1B00;
-    b = arg4 + 0x3F00;
-    for (i = 0; i < obj->longCount; i++)
-    {
-      if ((*((s32 *) (arg4 + 0x1B00))) != 0)
-      {
-        for (j = 20; j >= 0; j--)
-        {
-          if (arg_sp8 > obj->longThr[j])
-          {
-            lim = obj->longThr[j + 1];
-            break;
-          }
+    if (arg3 & 7) {
+        if (obj->longInit == 0) {
+            obj->longInit = 1;
+            for (k = 0; k < 21; k++)
+                obj->longThr[k + 1] = ((s16 *)arg2)[k];
+            obj->longThr[0] = 0;
         }
-
-        if (i >= lim)
-        {
-          fn_800BD710(arg0, *((s16 *) (arg7 + 2)), arg5[(*p) + 21], a, b);
-        }
-      }
-      else
-      {
-        *((s32 *) (arg4 + 0x3F00)) = 0;
-      }
-      arg4 += 4;
-      a += 4;
-      b += 4;
-      p++;
-    }
-
-    return;
-  }
-  if (arg3 & 0x10)
-  {
-    if (obj->shortInit == 0)
-    {
-      s32 mode = obj->mode;
-      obj->shortInit = 1;
-      if ((mode == 0) && (obj->sub == 0))
-      {
-        fn_800BC538_setShort(obj, lbl_8031BFA8[0].thr, lbl_8031BFA8[0].val);
-      }
-      else
-        if ((mode == 0) && (obj->sub == 1))
-      {
-        fn_800BC538_setShort(obj, lbl_8031BFA8[1].thr, lbl_8031BFA8[1].val);
-      }
-      else
-        if ((mode == 0) && (obj->sub == 2))
-      {
-        fn_800BC538_setShort(obj, lbl_8031BFA8[2].thr, lbl_8031BFA8[2].val);
-      }
-      else
-        if ((mode == 1) && (obj->sub == 0))
-      {
-        fn_800BC538_setShort(obj, lbl_8031BFA8[3].thr, lbl_8031BFA8[3].val);
-      }
-      else
-        if ((mode == 1) && (obj->sub == 1))
-      {
-        fn_800BC538_setShort(obj, lbl_8031BFA8[4].thr, lbl_8031BFA8[4].val);
-      }
-      else
-      {
-        fn_800BC538_setShort(obj, lbl_8031BFA8[5].thr, lbl_8031BFA8[5].val);
-      }
-    }
-    p = arg4;
-    for (i = 0; i < obj->shortCount; i++)
-    {
-      if ((((((((((((*((s32 *) (p + 0x1B00))) == 0) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF)
-      {
-        *((s32 *) (p + 0x3F00)) = 0;
-      }
-      else
-      {
-        for (j = 0; j < 12; j++)
-        {
-          if (arg_sp8 > obj->shortThr[j])
-          {
-            lim = obj->shortVal[j];
-            break;
-          }
-        }
-
-        if (i >= lim)
-        {
-          for (j = 11; j >= 0; j--)
-          {
-            if (i < obj->shortVal[j])
-            {
-              sel = 11 - j;
-              break;
+        p = arg1;
+        b = arg4 + 0x3F00;
+        a = arg4 + 0x1B00;
+        for (i = 0; i < obj->longCount; i++) {
+            if (*(s32 *)(arg4 + 0x1B00) == 0) {
+                *(s32 *)(arg4 + 0x3F00) = 0;
+            } else {
+                for (k = 20; k >= 0; k--) {
+                    if (arg_sp8 > obj->longThr[k]) {
+                        lim = obj->longThr[k + 1];
+                        break;
+                    }
+                }
+                if (i >= lim)
+                    fn_800BD710(arg0, *(s16 *)(arg7 + 2), arg5[*p + 21], a, b);
             }
-          }
-
-          for (j = 0; j < 3; j++)
-          {
-            fn_800BD710(arg0, *((s16 *) (arg7 + 2)), (arg6 + (sel * 3))[0x24 + j], (arg4 + (j * 0x900)) + (i * 4), ((arg4 + 0x2400) + (j * 0x900)) + (i * 4));
-          }
-
+            arg4 += 4;
+            b += 4;
+            a += 4;
+            p++;
         }
-      }
-      p += 4;
+        return;
     }
-
-    return;
-  }
-  if (obj->mixedInit == 0)
-  {
-    obj->mixedInit = 1;
-    if (obj->mode == 0)
-    {
-      s16 sub = obj->sub;
-      for (j = 0; j < 8; j++)
-      {
-        obj->mixThr[j] = (&lbl_80559250)[j];
-        obj->mixVal[j] = (&lbl_80559258)[j];
-      }
-
-      if (sub == 0)
-      {
-        fn_800BC538_setShort(obj, lbl_8031BFA8[0].thr, lbl_8031BFA8[0].val);
-      }
-      else
-        if (sub == 1)
-      {
-        fn_800BC538_setShort(obj, lbl_8031BFA8[1].thr, lbl_8031BFA8[1].val);
-      }
-      else
-      {
-        fn_800BC538_setShort(obj, lbl_8031BFA8[2].thr, lbl_8031BFA8[2].val);
-      }
-    }
-    else
-    {
-      s16 sub = obj->sub;
-      for (j = 0; j < 6; j++)
-      {
-        obj->mixThr[j] = (&lbl_80559260)[j];
-        obj->mixVal[j] = (&lbl_80559268)[j];
-      }
-
-      if (sub == 0)
-      {
-        fn_800BC538_setShort(obj, lbl_8031BFA8[3].thr, lbl_8031BFA8[3].val);
-      }
-      else
-        if (sub == 1)
-      {
-        fn_800BC538_setShort(obj, lbl_8031BFA8[4].thr, lbl_8031BFA8[4].val);
-      }
-      else
-      {
-        fn_800BC538_setShort(obj, lbl_8031BFA8[5].thr, lbl_8031BFA8[5].val);
-      }
-    }
-  }
-  b = arg4 + 0x3F00;
-  a = arg4 + 0x1B00;
-  for (i = 0; i < 36; i++)
-  {
-    for (j = 0; j < 8; j++)
-    {
-      if (arg_sp8 > obj->mixThr[j])
-      {
-        lim = obj->mixVal[j];
-        break;
-      }
-    }
-
-    if (i >= lim)
-    {
-      for (j = 0; j < 8; j++)
-      {
-        if (i < obj->mixVal[7 - j])
-        {
-          sel = j;
-          break;
+    if (arg3 & 0x10) {
+        if (obj->shortInit == 0) {
+            s32 mode = obj->mode;
+            obj->shortInit = 1;
+            if (mode == 0 && obj->sub == 0) {
+                fn_800BC538_setShort(obj, lbl_8031BFA8[0].thr, lbl_8031BFA8[0].val);
+            } else if (mode == 0 && obj->sub == 1) {
+                fn_800BC538_setShort(obj, lbl_8031BFA8[1].thr, lbl_8031BFA8[1].val);
+            } else if (mode == 0 && obj->sub == 2) {
+                fn_800BC538_setShort(obj, lbl_8031BFA8[2].thr, lbl_8031BFA8[2].val);
+            } else if (mode == 1 && obj->sub == 0) {
+                fn_800BC538_setShort(obj, lbl_8031BFA8[3].thr, lbl_8031BFA8[3].val);
+            } else if (mode == 1 && obj->sub == 1) {
+                fn_800BC538_setShort(obj, lbl_8031BFA8[4].thr, lbl_8031BFA8[4].val);
+            } else {
+                fn_800BC538_setShort(obj, lbl_8031BFA8[5].thr, lbl_8031BFA8[5].val);
+            }
         }
-      }
-
-      fn_800BD710(arg0, *((s16 *) (arg7 + 2)), arg5[sel + 21], a, b);
-    }
-    a += 4;
-    b += 4;
-  }
-
-  for (i = 12; i < obj->shortCount; i++)
-  {
-    for (j = 0; j < 10; j++)
-    {
-      if (arg_sp8 > obj->shortThr[j])
-      {
-        lim = obj->shortVal[j];
-        break;
-      }
-    }
-
-    if (i >= lim)
-    {
-      for (j = 8; j >= 0; j--)
-      {
-        if (i < obj->shortVal[j])
-        {
-          sel = 11 - j;
-          break;
+        p = arg4;
+        for (i = 0; i < obj->shortCount; i++) {
+            if (*(s32 *)(p + 0x1B00) == 0) {
+                *(s32 *)(p + 0x3F00) = 0;
+            } else {
+                for (k = 0; k < 12; k++) {
+                    if (arg_sp8 > obj->shortThr[k]) {
+                        lim = obj->shortVal[k];
+                        break;
+                    }
+                }
+                if (i >= lim) {
+                    for (k = 11; k >= 0; k--) {
+                        if (i < obj->shortVal[k]) {
+                            sel = 11 - k;
+                            break;
+                        }
+                    }
+                    for (j = 0; j < 3; j++)
+                        fn_800BD710(arg0, *(s16 *)(arg7 + 2), (arg6 + sel * 3)[0x24 + j], arg4 + j * 0x900 + i * 4, arg4 + 0x2400 + j * 0x900 + i * 4);
+                }
+            }
+            p += 4;
         }
-      }
-
-      for (j = 0; j < 3; j++)
-      {
-        fn_800BD710(arg0, *((s16 *) (arg7 + 2)), (arg6 + (sel * 3))[0x24 + j], (arg4 + (j * 0x900)) + (i * 4), ((arg4 + 0x2400) + (j * 0x900)) + (i * 4));
-      }
-
+        return;
     }
-  }
-
+    if (obj->mixedInit == 0) {
+        obj->mixedInit = 1;
+        if (obj->mode == 0) {
+            s16 sub = obj->sub;
+            for (k = 0; k < 8; k++) {
+                obj->mixThr[k] = (&lbl_80559250)[k];
+                obj->mixVal[k] = (&lbl_80559258)[k];
+            }
+            if (sub == 0) {
+                fn_800BC538_setShort(obj, lbl_8031BFA8[0].thr, lbl_8031BFA8[0].val);
+            } else if (sub == 1) {
+                fn_800BC538_setShort(obj, lbl_8031BFA8[1].thr, lbl_8031BFA8[1].val);
+            } else {
+                fn_800BC538_setShort(obj, lbl_8031BFA8[2].thr, lbl_8031BFA8[2].val);
+            }
+        } else {
+            s16 sub = obj->sub;
+            for (k = 0; k < 6; k++) {
+                obj->mixThr[k] = (&lbl_80559260)[k];
+                obj->mixVal[k] = (&lbl_80559268)[k];
+            }
+            if (sub == 0) {
+                fn_800BC538_setShort(obj, lbl_8031BFA8[3].thr, lbl_8031BFA8[3].val);
+            } else if (sub == 1) {
+                fn_800BC538_setShort(obj, lbl_8031BFA8[4].thr, lbl_8031BFA8[4].val);
+            } else {
+                fn_800BC538_setShort(obj, lbl_8031BFA8[5].thr, lbl_8031BFA8[5].val);
+            }
+        }
+    }
+    b = arg4 + 0x3F00;
+    a = arg4 + 0x1B00;
+    for (i = 0; i < 36; i++) {
+        for (k = 0; k < 8; k++) {
+            if (arg_sp8 > obj->mixThr[k]) {
+                lim = obj->mixVal[k];
+                break;
+            }
+        }
+        if (i >= lim) {
+            for (k = 0; k < 8; k++) {
+                if (i < obj->mixVal[7 - k]) {
+                    sel = k;
+                    break;
+                }
+            }
+            fn_800BD710(arg0, *(s16 *)(arg7 + 2), arg5[sel + 21], a, b);
+        }
+        a += 4;
+        b += 4;
+    }
+    for (i = 12; i < obj->shortCount; i++) {
+        for (k = 0; k < 10; k++) {
+            if (arg_sp8 > obj->shortThr[k]) {
+                lim = obj->shortVal[k];
+                break;
+            }
+        }
+        if (i >= lim) {
+            for (k = 8; k >= 0; k--) {
+                if (i < obj->shortVal[k]) {
+                    sel = 11 - k;
+                    break;
+                }
+            }
+            for (j = 0; j < 3; j++)
+                fn_800BD710(arg0, *(s16 *)(arg7 + 2), (arg6 + sel * 3)[0x24 + j], arg4 + j * 0x900 + i * 4, arg4 + 0x2400 + j * 0x900 + i * 4);
+        }
+    }
 }
 #pragma pop
 
