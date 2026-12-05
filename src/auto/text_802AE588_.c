@@ -152,7 +152,7 @@ extern void fn_802B9D08(void);
 extern void fn_802C2A34(void);
 extern void fn_802B5808(void);
 extern void fn_802C217C(void);
-extern void fn_802B1FD4(void);
+extern void destroyMaterialRegistry(void);
 extern void fn_802C2874(void);
 extern void clearEntryList(void);
 extern void fn_802B4BDC(void);
@@ -350,7 +350,7 @@ void fn_802AE9D0(void) {
     fn_802C2A34();
     fn_802B5808();
     fn_802C217C();
-    fn_802B1FD4();
+    destroyMaterialRegistry();
     fn_802C2874();
     clearEntryList();
     fn_802B4BDC();

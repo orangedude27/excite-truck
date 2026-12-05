@@ -228,7 +228,7 @@ void fn_802B1FC0(void *node) {
 /* Tears down the global material registry lbl_804BE1FC: for each material set,
  * material and owned item it releases the resource and frees the object, clears
  * the parent's array/count/capacity fields, then empties the registry count. */
-void fn_802B1FD4(void) {
+void destroyMaterialRegistry(void) {
     #pragma scheduling invalid_target
     void *materialSet;
     int matIndex;
