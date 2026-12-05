@@ -69,7 +69,7 @@ extern char lbl_80358698[0x2080];
 extern char lbl_8035AF38[0x820];
 
 void fn_8001F578();
-void fn_8001FBE4();
+void addPendingNamedValue();
 void fn_8001F724();
 void fn_8001F780();
 s32 fn_8001F9A4();
@@ -217,7 +217,7 @@ int fn_8001EFC0(s32 counter, const char *name) {
  * Thunk for gameplay code: add `amount` to lifetime statistic `stat` of the
  * object `objectName` in this session's pending achievements block. */
 void fn_8001EFC4(s32 stat, const char *objectName, s32 amount) {
-#define AchAddNamedValue fn_8001FBE4
+#define AchAddNamedValue addPendingNamedValue
     /* Achievement thunk: forward to AchAddNamedValue, which adds `amount` to
        lifetime counter `stat` for the named object in the pending block. */
     AchAddNamedValue(stat, objectName, amount);
@@ -707,7 +707,7 @@ int __repair_phase_arg0;
 /* Adds amount to statistic `stat` of the object named `objectName` in this
  * session's pending achievements block, giving the object an entry of its own
  * (its canonical name copied in) the first time it is scored. */
-void fn_8001FBE4(s32 stat, const char *objectName, s32 amount) {
+void addPendingNamedValue(s32 stat, const char *objectName, s32 amount) {
     char *row;
     AchEntry *entry;
     char *name;
