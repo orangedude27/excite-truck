@@ -983,7 +983,7 @@ void registerImpairedText(s32 name) {
 void drawEventMessage(s32 x, s32 y, s32 arg2) {
     extern s32 scaledTextWidthFixed();
     extern s32 scaleByFontMetric(s32);
-    extern f32 fn_800109A0(s32);
+    extern f32 metricToScale(s32);
     extern void fn_80010B80(s32, f32, f32, f32, f32);
     extern f32 lbl_80560310;
     extern f32 lbl_8056031C;
@@ -1007,7 +1007,7 @@ void drawEventMessage(s32 x, s32 y, s32 arg2) {
     temp_f30 = temp_f5 - (temp_f31 * lbl_8056025C);
     temp_f31_2 = (lbl_805602F4 - (f32)y) + (temp_f4 * lbl_8056025C);
     ((void (*)(s32, f32, f32, f32, f32, f32, f32))fn_80010B80)(0x80000000, temp_f30, temp_f31_2, temp_f31, temp_f4, temp_f5, temp_f6);
-    result = fn_800109A0(lbl_80558A90);
+    result = metricToScale(lbl_80558A90);
     ((void (*)(s32, s32, const char *, f32, ...))drawScaledText)(-1, 0x14, (const char *)&lbl_80558AA4, result, arg2, temp_f30, temp_f31_2);
 }
 #pragma push
@@ -1055,7 +1055,7 @@ extern s32 lbl_80558A90;
 extern f32 lbl_805602C8;
 extern f64 lbl_80560268;
 /* Convert a signed integer to float divided by a fixed-point scale constant. */
-f32 fn_800109A0(s32 value)
+f32 metricToScale(s32 value)
 {
     return (f32)value / (f32)lbl_80558A90;
 }
