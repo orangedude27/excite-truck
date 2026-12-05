@@ -447,6 +447,9 @@ static void gap_config_ind(UINT16 l2cap_cid, tL2CAP_CFG_INFO *p_cfg)
 
 static void gap_config_cfm(UINT16 l2cap_cid, tL2CAP_CFG_INFO *p_cfg)
 {
+	// Handle the L2CAP configuration confirmation for an ACL connection: on success
+	// mark our side configured and, if their side is done too, report the connection
+	// open; on failure report it closed and release the CCB.
 	tGAP_CCB *p_ccb = gap_find_ccb_by_cid(l2cap_cid);
 
 	if (!p_ccb)
