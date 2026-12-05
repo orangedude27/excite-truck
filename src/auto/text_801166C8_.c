@@ -49,7 +49,7 @@ typedef struct {
 void fn_8011C120();
 extern s32 clearVoicePcmRange(void *, s32, s32);
 void binkTickLock(s32, void *);
-void fn_8011C2EC(s32, void *);
+void binkTickUnlock(s32, void *);
 void feedStreamVoices();
 #define M2C_FIELD(base, type, offset) (*(type)((u8 *)(base) + (offset)))
 
@@ -603,7 +603,7 @@ u32 fn_80116F8C(void *arg0)
                 ((void (*)(void *, u32))*(u32 *)(STREAM_AT(base, entryOff) + 8))(*(u8 **)(base + 0x2F0) + entryOff, size);
             }
         }
-        fn_8011C2EC(lbl_8055DED4, base + 0x340);
+        binkTickUnlock(lbl_8055DED4, base + 0x340);
     }
 }
 
@@ -1280,7 +1280,7 @@ extern void fn_80117330(void*);
 extern void fn_8011B94C(void*, signed long*, signed long*, signed long, signed long*, signed long, unsigned long*, unsigned long, float, signed long);
 extern unsigned long decodeCompressedFrameBands(void*, signed long, signed long, signed long*, signed long, signed long, signed long, signed long);
 extern void binkTickLock(signed long, void*);
-extern void fn_8011C2EC(signed long, void*);
+extern void binkTickUnlock(signed long, void*);
 extern signed long OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(signed long);
 extern void* memcpy(void*, const void*, unsigned long);
@@ -1406,7 +1406,7 @@ signed long fn_801186B8(void* arg0) {
                 }
                 list = list + 4 + first;
             }
-            if (needClose != 0) fn_8011C2EC(lbl_8055DED4, m + 0x340);
+            if (needClose != 0) binkTickUnlock(lbl_8055DED4, m + 0x340);
         }
         {
             signed long t;
@@ -1527,7 +1527,7 @@ extern s32 BinkMgr_SetStreamsPlaying(void*, s32);
                 *(s32*)((u8*)bink + 0x328) = 0;
                 *(s32*)((u8*)bink + 0x330) = 0;
                 BinkMgr_SetStreamsPlaying(bink, 1);                      /* streams running again */
-                fn_8011C2EC(lbl_8055DED4, (u8*)bink + 0x340);
+                binkTickUnlock(lbl_8055DED4, (u8*)bink + 0x340);
                 break;
             }
         }
@@ -1741,7 +1741,7 @@ s32 binkChangePause(void *bink, s32 paused) {
         frameIndex++;
     }
 
-    fn_8011C2EC(lbl_8055DED4, s->tickNode);
+    binkTickUnlock(lbl_8055DED4, s->tickNode);
     if (*(s32 *)((u8 *)bink + 0x258) != 0 &&
         s->frameCount != 0) {
         BinkMgr_RefillStreams(bink);
@@ -1844,7 +1844,7 @@ s32 BinkMgr_SetStreamsPlaying(void *mgr, s32 start) {
             goto loop_body;
         }
         if (lockHeld != 0) {
-            fn_8011C2EC(lbl_8055DED4, (u8 *)mgr + 0x340);
+            binkTickUnlock(lbl_8055DED4, (u8 *)mgr + 0x340);
         }
     }
     return anyPlaying;
@@ -3908,7 +3908,7 @@ void binkTickLock(s32 lockTick, void *lockObj) {
     }
 }
 
-void fn_8011C2EC(s32 lockTick, void *lockObj) {
+void binkTickUnlock(s32 lockTick, void *lockObj) {
     /* Release the manager lock at lockObj: decrement its ref count (+0x10) and
        clear the busy state (+0x0C -> 1/unlocked) when the count reaches zero. */
     if (lockTick != 0 && lockObj != 0 &&
