@@ -2230,7 +2230,7 @@ extern "C" void updateDebugViewer(void) {
 #undef modelHandle
 }
 #pragma cplusplus reset
-extern char lbl_8055FA59;
+extern char gDebugAltDrawPath;
 #pragma push
 #pragma small_data off
 #pragma scheduling invalid_target
@@ -2274,7 +2274,7 @@ extern "C" s32 handleDebugViewerInput(s32 inputId) {
             ((Handler *)(void *)gDebugHandler)->method8();
             break;
         case 0x6e:
-            lbl_8055FA59 = ((u8)lbl_8055FA59 == 0);
+            gDebugAltDrawPath = ((u8)gDebugAltDrawPath == 0);
             break;
         case 0x77:
             gDrawModelFlag = ((u8)gDrawModelFlag == 0);

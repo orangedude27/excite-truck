@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 extern void fn_802DAA18(void);
-extern unsigned char lbl_8055FA59;
+extern unsigned char gDebugAltDrawPath;
 extern int fn_802B1AF0(void *);
 extern int fn_802B1AF8(int *, int);
 extern int fn_802B1B08(void *);
@@ -107,16 +107,15 @@ extern char lbl_8034A0A8[];
 extern char lbl_8034A27C[];
 extern int lbl_8055CD88;
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 603
 void fn_802B0710(void) {
-int __repair_literal;
-
     void *obj;
     int *fields;
     int n = 0x54;
-    register int i;
-    register int offset;
+    int i;
+    int offset;
     int *entry;
+
     obj = operatorNew(0x14, lbl_8034A0A8);
     if (obj != 0) {
         fields = (int *)fn_8002F37C(operatorNewArray(0x550, &lbl_8055CD88),
@@ -126,27 +125,22 @@ int __repair_literal;
         ((int *)obj)[2] = 0;
         ((int **)obj)[4] = fields;
         ((void **)obj)[0] = operatorNewArray(((int *)obj)[3] << 10, lbl_8034A27C);
-        i = 0;
         offset = 0;
-        while (i < ((int *)obj)[3]) {
+        for (i = 0; i < ((int *)obj)[3]; i++) {
             int idx = ((int *)obj)[2];
             char *base = (char *)((void **)obj)[0];
             int *flds = (int *)((void **)obj)[1];
-__repair_literal = 4;
-
-            entry = flds + idx * __repair_literal;
+            entry = flds + idx * 4;
             ((int *)obj)[2] = idx + 1;
             flds[idx * 4] = (int)(base + offset);
             offset += 0x400;
             entry[2] = 0x200;
             entry[1] = 0;
-            i++;
         }
         ((int *)obj)[2] = 0;
     }
     lbl_8055F9A0 = obj;
 }
-#pragma pop
 /* Reset the object's three 32-bit fields to 0, then free it when
  * shouldDelete > 0 (deleting-destructor style helper). */
 void *fn_802B0808(void *object, int shouldDelete) {
@@ -656,7 +650,7 @@ void fn_802B13F8(void *arg0, int arg1, void *arg2, int arg3, float farg0) {
 #pragma use_lmw_stmw off
 #pragma opt_lifetimes off
 /* Render/dispatch pass for this manager's cached entries: set up the active
- * path (single or alternate based on lbl_8055FA59), walk each slot group and
+ * path (single or alternate based on gDebugAltDrawPath), walk each slot group and
  * submit non-empty node records to fn_802DC078, then tear down and run the
  * post-pass callbacks. */
 /* Draw all CPU-lit billboard batches for a material set: set up lighting and texture state, walk each slot group's node lists and submit non-empty records to the batch drawer, then restore state and run the post-pass callbacks. */ void drawLitBillboardPass(void *materialSet) {
@@ -677,7 +671,7 @@ void fn_802B13F8(void *arg0, int arg1, void *arg2, int arg3, float farg0) {
     if (fn_802B1BE4((char *)materialSet + 0x318) > 0) {
         fn_802B1B60(materialSet);
         savedState = fn_802C2C00(0);
-        if (lbl_8055FA59 != 0) {
+        if (gDebugAltDrawPath != 0) {
             fn_802C8BD0(*(int *)((char *)materialSet + 4));
         } else {
             fn_802C8BD0();
@@ -687,7 +681,7 @@ void fn_802B13F8(void *arg0, int arg1, void *arg2, int arg3, float farg0) {
         fn_802DBF00();
         for (slotGroupIndex = 0; slotGroupIndex < fn_802B1AF0((char *)materialSet + 0xC); slotGroupIndex++) {
             objEntry = fn_802B1B50((int *)((char *)materialSet + 0xC), slotGroupIndex) + 4;
-            if (lbl_8055FA59 != 0) {
+            if (gDebugAltDrawPath != 0) {
                 fn_802CADD0(*(int *)(fn_802B1B50((int *)((char *)materialSet + 0xC), slotGroupIndex) + 0x7C), 1);
                 fn_802CADD0(__AXGetStackHead_802BC30C(slotGroupIndex), 2);
             } else {
@@ -712,7 +706,7 @@ void fn_802B13F8(void *arg0, int arg1, void *arg2, int arg3, float farg0) {
                     }
                 }
             }
-            if (lbl_8055FA59 != 0) {
+            if (gDebugAltDrawPath != 0) {
                 fn_802CADD0(-1, 1);
                 fn_802CADD0(-1, 2);
             } else {
