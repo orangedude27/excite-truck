@@ -905,7 +905,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
     extern f32 scaledTextWidth(f32, s32);
     extern f32 fn_80011E04(s32);
     extern f32 fn_80011E1C(s32);
-    extern void fn_80010B80(s32, f32, f32, f32, f32);
+    extern void queueColoredQuad(s32, f32, f32, f32, f32);
     extern void fn_80010C74(f32, f32, f32);
     extern void fn_80010D88(f64, f64, f64);
     extern void drawScaledText(s32, s32, const char *, f32, f32, f32, ...);
@@ -946,7 +946,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
     baseX = fn_80011E04(regionId);
     textOffset = (isHighlighted != 0) ? 0 : -0x28;
     textY = (f32)textOffset + fn_80011E1C(regionId);
-    fn_80010B80(0x90000000, boxX, textY, boxWidth, boxHeight);
+    queueColoredQuad(0x90000000, boxX, textY, boxWidth, boxHeight);
     fn_80010C74(boxX, lbl_80560264 + textY, lbl_80560264 + boxWidth);
     fn_80010D88(boxX + boxWidth, textY, boxHeight);
     fn_80010C74(boxX, textY - boxHeight, lbl_80560264 + boxWidth);
@@ -984,7 +984,7 @@ void drawEventMessage(s32 x, s32 y, s32 arg2) {
     extern s32 scaledTextWidthFixed();
     extern s32 scaleByFontMetric(s32);
     extern f32 metricToScale(s32);
-    extern void fn_80010B80(s32, f32, f32, f32, f32);
+    extern void queueColoredQuad(s32, f32, f32, f32, f32);
     extern f32 lbl_80560310;
     extern f32 lbl_8056031C;
     extern f32 lbl_80560320;
@@ -1006,7 +1006,7 @@ void drawEventMessage(s32 x, s32 y, s32 arg2) {
     temp_f5 = temp_f6 - lbl_80560320;
     temp_f30 = temp_f5 - (temp_f31 * lbl_8056025C);
     temp_f31_2 = (lbl_805602F4 - (f32)y) + (temp_f4 * lbl_8056025C);
-    ((void (*)(s32, f32, f32, f32, f32, f32, f32))fn_80010B80)(0x80000000, temp_f30, temp_f31_2, temp_f31, temp_f4, temp_f5, temp_f6);
+    ((void (*)(s32, f32, f32, f32, f32, f32, f32))queueColoredQuad)(0x80000000, temp_f30, temp_f31_2, temp_f31, temp_f4, temp_f5, temp_f6);
     result = metricToScale(lbl_80558A90);
     ((void (*)(s32, s32, const char *, f32, ...))drawScaledText)(-1, 0x14, (const char *)&lbl_80558AA4, result, arg2, temp_f30, temp_f31_2);
 }
@@ -1123,7 +1123,7 @@ void fn_80010B7C(void) {
 }
 
 /* Buffer a colored quad entry (left, top, width, height, color) if the queue has space. */
-void fn_80010B80(s32 color, float left, float top, float width, float height) {
+void queueColoredQuad(s32 color, float left, float top, float width, float height) {
     volatile s32 spill_color_a;
     volatile s32 spill_color_b;
     volatile float spill_height;

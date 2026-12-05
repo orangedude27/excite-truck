@@ -2505,7 +2505,7 @@ extern "C" void fn_80148610(void *obj) {
 extern "C" u8 fn_80148624(void *obj) { return ((u8 *)obj)[4]; }
 
 extern "C" s32 PumpAndPopPointerEvent(void *);
-extern "C" void fn_80010B80(s32, f32, f32, f32, f32);
+extern "C" void queueColoredQuad(s32, f32, f32, f32, f32);
 extern "C" f32 lbl_80558DC4;
 extern "C" f32 __fabsf(f32);
 extern "C" f32 lbl_80561614;
@@ -2667,13 +2667,13 @@ extern "C" void fn_8014862C(void *arg0)
         f32 y = fn_801452B4((*((f32 *) (((u8 *) o10) + 8))) + (*((f32 *) (e + 4))));
         u8 *o10b = *((u8 **) (e + 0x10));
         f32 x = fn_801451DC(4, (*((f32 *) (o10b + 4))) + (*((f32 *) (e + 0))));
-        fn_80010B80(1, y, x, *((f32 *) (e + 8)), *((f32 *) (e + 0xC)));
+        queueColoredQuad(1, y, x, *((f32 *) (e + 8)), *((f32 *) (e + 0xC)));
       }
       else
       {
         f32 y2 = fn_801452B4(*((f32 *) (e + 4)));
         volatile unsigned short x2 = fn_801451DC(4, *((f32 *) (e + 0)));
-        fn_80010B80(1, y2, x2, *((f32 *) (e + 8)), *((f32 *) (e + 0xC)));
+        queueColoredQuad(1, y2, x2, *((f32 *) (e + 8)), *((f32 *) (e + 0xC)));
       }
     }
 
@@ -2695,7 +2695,7 @@ extern "C" void fn_8014862C(void *arg0)
       s32 color = (flag) ? (0x70ffffff) : (0xc0ffffff);
       f32 y = fn_801452B4(*((f32 *) (e + 8)));
       f32 x = fn_801451DC(4, *((f32 *) (e + 4)));
-      fn_80010B80(color, y, x, *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
+      queueColoredQuad(color, y, x, *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
       void *cc = cur->cur;
       if ((cc != 0) && ((*((void **) (((u8 *) cc) + 0x10))) == e))
       {
@@ -2723,7 +2723,7 @@ extern "C" void fn_8014862C(void *arg0)
       s32 color = (flag) ? (((*((u32 *) (e + 0x18))) & 0x00FFFFFF) | 0x70000000) : (0xc0ffffff);
       f32 y = fn_801452B4(*((f32 *) (e + 8)));
       f32 x = fn_801451DC(4, *((f32 *) (e + 4)));
-      fn_80010B80(color, y, x, *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
+      queueColoredQuad(color, y, x, *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
       void *cc = cur->cur;
       if (((cc != 0) && (e == (*((void **) (((u8 *) cc) + 0x10))))) != 0)
       {

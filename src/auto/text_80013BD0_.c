@@ -1029,7 +1029,7 @@ void fn_8001529C(void *arg0, u32 arg1, f32 a, f32 b, f32 c, f32 d, f32 e) {
 
 #pragma dont_inline on
 #pragma use_lmw_stmw off
-extern void fn_80010B80(s32, f32, f32, f32, f32);
+extern void queueColoredQuad(s32, f32, f32, f32, f32);
 extern f32 fn_80011E60(void);
 extern f32 fn_8013672C(void);
 extern void *getGameStateSub(void);
@@ -1058,7 +1058,7 @@ extern f64 lbl_80560390;
         selected = fn_80011E60();
     }
     activeCount = 0;
-    fn_80010B80(0xC80000C8, lbl_805603C4, selected, lbl_805603C8, lbl_805603B4);
+    queueColoredQuad(0xC80000C8, lbl_805603C4, selected, lbl_805603C8, lbl_805603B4);
     delta = fn_8013672C();
     frameCount = *(s32 *)((u8 *)getGameStateSub() + 8);
     index = 0;
