@@ -249,7 +249,7 @@ void gxInitRenderMode(void) {
     extern int VIGetTvFormat(void), ConfigGetProgressiveMode(void), getComponentCableStatus(void);
     extern void Abend_Log(const char *, ...);
     extern void GXDrawCylinder(void *, void *, int, int);
-    extern char gxMessageStrings[], lbl_803038D8[], lbl_80303914[], lbl_80303950[], lbl_8030398C[], lbl_803039C8[];
+    extern char gxMessageStrings[], lbl_803038D8[], gxRenderModeNtsc480Prog[], lbl_80303950[], lbl_8030398C[], lbl_803039C8[];
     extern void *gCurrentRenderMode;
     extern unsigned char lbl_804C9724[];
     char *strBase = gxMessageStrings;
@@ -261,7 +261,7 @@ void gxInitRenderMode(void) {
             gCurrentRenderMode = lbl_803038D8;
         } else {
             Abend_Log(strBase + 0xB0);
-            gCurrentRenderMode = lbl_80303914;
+            gCurrentRenderMode = gxRenderModeNtsc480Prog;
         }
         break;
     case 1:
@@ -624,16 +624,16 @@ void fn_802CF5FC(void) {
 #pragma opt_lifetimes on
 #pragma dont_inline reset
 void fn_802CF600(void) {
-    extern char gxMessageStrings[], lbl_8055D104;
-    extern int lbl_8055FD7C, lbl_8055FD48, lbl_8055FD4C, lbl_8055FD2C, gGxInitResult, lbl_8055FD40;
+    extern char lbl_8034BD18[], lbl_8055D104;
+    extern int lbl_8055FD7C, lbl_8055FD48, lbl_8055FD4C, lbl_8055FD2C, lbl_8055FD6C, lbl_8055FD40;
     extern unsigned char lbl_8055FD50;
     extern unsigned short lbl_8055FD0A;
-    extern void *lbl_8055FD68, *gGxDirtyStateMask;
+    extern void *lbl_8055FD68, *lbl_8055FD20;
     extern unsigned long lbl_8055FDAC;
-    extern void fn_802CF830(void), fn_802CF10C(void), monitorDvdDriveAndPower(void), gxDrawDoneCallback(void);
+    extern void fn_802CF830(void), fn_802CF10C(void), fn_802D9A50(void), fn_802CEC44(void);
     extern void fn_80127468(void), fn_8005954C(void), fn_801282EC(int), fn_801282F4(void);
-    extern void fn_802D8D1C(void), drVertexFormatCacheInit(void), fn_802CF850(void), fn_802D0BD8(void);
-    extern void HomeMenu_endFrame(void), fn_802DACD4(void), fn_802D9C18(void), BoneHandleAlloc_init(void);
+    extern void fn_802D8D1C(void), fn_802D6810(void), fn_802CF850(void), fn_802D0BD8(void);
+    extern void fn_802CFF10(void), fn_802DACD4(void), fn_802D9C18(void), fn_802DA2F4(void);
     extern void fn_802CFF5C(void *), fn_802CFFA4(unsigned short), fn_802D37E4(void), fn_802DD4FC(void), fn_802DB168(void);
     extern void *fn_8002F37C(void *, void (*)(void), void *, int, int);
     extern int GXInit(int, int), GXGetTexBufferSize(int, int, int, int, int);
@@ -641,10 +641,10 @@ void fn_802CF600(void) {
     extern void fn_800591AC(int), fn_80127C90(void (*)(void), void *);
     extern void GXGetLightDir(void (*)(unsigned int)), GXLoadLightObjIndx(void (*)(void));
     extern int VIConfigure(void *), VISetBlack(int), VIFlush(void);
-    extern void Abend_Log(const char *, ...);
-    char *base = gxMessageStrings;
+    extern void fn_802E30C8(const char *, ...);
     int zero = 0;
     int negative;
+    char *base = lbl_8034BD18;
     void *buffer;
     int size;
     lbl_8055FD7C = 0;
@@ -657,7 +657,7 @@ void fn_802CF600(void) {
     lbl_8055FE24 = 0;
     fn_80127468();
     fn_8005954C();
-    gxInitRenderMode();
+    fn_802CEAC4();
     fn_80127468();
     VIConfigure(gCurrentRenderMode);
     fn_802CEA34();
@@ -672,27 +672,27 @@ void fn_802CF600(void) {
     fn_802D8D1C();
     fn_80127468();
     lbl_8055FD68 = operatorNewArray((void *)0x300000, base + 0x2BC);
-    gGxInitResult = GXInit((int)lbl_8055FD68, 0x300000);
-    drVertexFormatCacheInit();
+    lbl_8055FD6C = GXInit((int)lbl_8055FD68, 0x300000);
+    fn_802D6810();
     fn_802CF850();
     fn_80127468();
-    Abend_Log(base + 0x2C8);
+    fn_802E30C8(base + 0x2C8);
     fn_802D0BD8();
-    Abend_Log(base + 0x2E0);
+    fn_802E30C8(base + 0x2E0);
     fn_80127468();
-    HomeMenu_endFrame();
-    Abend_Log(base + 0x2FC);
+    fn_802CFF10();
+    fn_802E30C8(base + 0x2FC);
     fn_80127468();
-    gxRegisterResetCallback();
+    fn_802CF5A8();
     fn_802DACD4();
     fn_802D9C18();
     fn_800591AC((int)fn_802CF10C);
     fn_80127468();
-    BoneHandleAlloc_init();
+    fn_802DA2F4();
     fn_802CFF5C((void *)0x17);
     fn_802CFFA4(lbl_8055FD0A);
     negative = -1;
-    gGxDirtyStateMask = (void *)negative;
+    lbl_8055FD20 = (void *)negative;
     size = GXGetTexBufferSize(0x280, 0x1C0, 1, 0, 0);
     fn_801282EC(0x20);
     buffer = operatorNewArray((void *)size, base + 0x30C);
@@ -701,12 +701,12 @@ void fn_802CF600(void) {
     GXInitTexObj(&lbl_804C9940 + 1, buffer, 0x280, 0x1C0, 1, 0, 0, 0);
 #pragma small_data on
     GXGetLightDir(gxAdvanceDrawSyncToken);
-    GXLoadLightObjIndx(gxDrawDoneCallback);
+    GXLoadLightObjIndx(fn_802CEC44);
     fn_802D37E4();
     fn_802DD4FC();
     lbl_8055FD40 = negative;
     fn_80127468();
-    fn_80127C90(monitorDvdDriveAndPower, &lbl_8055D104);
+    fn_80127C90(fn_802D9A50, &lbl_8055D104);
     fn_802DB168();
     lbl_8055FD48 = zero;
     VISetBlack(zero);
@@ -782,7 +782,7 @@ static void BssOrder_802CF850(void) {
 
 void fn_802CF850(void) {
     extern int lbl_804C5650[];
-    extern void *lbl_8055FD64;
+    extern void *gCurrentRenderMode;
     extern void GXSetViewport(unsigned short, float, float, float, float, float, float);
     extern void GXSetScissor(unsigned int, unsigned int, unsigned int, unsigned int);
     extern void GXSetPixelFmt(int, int);
@@ -836,11 +836,11 @@ void fn_802CF850(void) {
     register volatile float *m70, *m40, *mA0;
 
     fn_802CF104();
-    width = *(unsigned short *)((unsigned char *)lbl_8055FD64 + 4);
-    height = *(unsigned short *)((unsigned char *)lbl_8055FD64 + 6);
+    width = *(unsigned short *)((unsigned char *)gCurrentRenderMode + 4);
+    height = *(unsigned short *)((unsigned char *)gCurrentRenderMode + 6);
     ((void (*)(float, float, float, float, float, float))GXSetViewport)(
         0.0f, 0.0f, (float)width, (float)height, 0.0f, 1.0f);
-    GXSetScissor(0, 0, *(unsigned short *)((unsigned char *)lbl_8055FD64 + 4), *(unsigned short *)((unsigned char *)lbl_8055FD64 + 6));
+    GXSetScissor(0, 0, *(unsigned short *)((unsigned char *)gCurrentRenderMode + 4), *(unsigned short *)((unsigned char *)gCurrentRenderMode + 6));
     GXSetPixelFmt(1, 0);
     GXSetDispCopyGamma(0);
     clearWord = ((unsigned int (*)(unsigned int, unsigned int, unsigned int, unsigned int))fn_802CE9FC)(0, 0, 0, 0);
@@ -855,7 +855,7 @@ void fn_802CF850(void) {
     sXfbBlock_802CF850[1] = sXfbBlock_802CF850[0];
     VIFlush();
 
-    if ((*(unsigned int *)lbl_8055FD64 & 1) != 0) {
+    if ((*(unsigned int *)gCurrentRenderMode & 1) != 0) {
         VIWaitForRetrace();
     }
     GXSetNumChans(1);
