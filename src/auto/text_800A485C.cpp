@@ -1027,7 +1027,7 @@ extern "C" s32 fn_800A59FC(void *arg0) {
 }
 #pragma opt_common_subs reset
 extern "C" s32 fn_800A59FC(void *);
-extern "C" s32 fn_800A6A40(void *);
+extern "C" s32 isValidBootSector(void *);
 #pragma use_lmw_stmw off
 extern "C" s32 fn_800A5AE4(register void *arg0, void *arg1)
 {
@@ -1052,7 +1052,7 @@ extern "C" s32 fn_800A5AE4(register void *arg0, void *arg1)
   u32 temp_r4_3;
   s32 temp_r0_6;
   new_var = &arg1;
-  if (fn_800A6A40(*new_var) == 0)
+  if (isValidBootSector(*new_var) == 0)
   {
     var_r30 = 3;
   }
@@ -1718,7 +1718,7 @@ extern "C" s32 fn_800A68F0(void *arg0, u32 arg1, s32 *arg2) {
     return 0;
 }
 
-extern "C" s32 fn_800A6A40(void *arg0) {
+extern "C" s32 isValidBootSector(void *arg0) {
     /* Returns nonzero if the sector is a valid FAT boot sector/PBR (jump opcode, 0x55AA signature, BPB geometry, and media descriptor). */
     /* Fix note: put the high-byte term first so the compiler builds the low-byte shift as the merge base. */
     u8 *sector = (u8 *)arg0;
