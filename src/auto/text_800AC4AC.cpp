@@ -28011,9 +28011,16 @@ done:
 }
 #pragma pop
 
-extern "C" s32 setupSdCard(void *arg0) {
-    /* Reads 4 bytes from IOS device ioctl 4 into the shared buffer and stores the value/status on arg0 while serializing access with the mutex/busy flag. */
-    /* Fix note: preserve the device-read result while clearing the shared busy flag on every completed ioctl. */
+/* setupSdCard - synchronous twin of sdCommandAsyncComplete case 4 ("card status /
+ * insertion check"): issues IOS SD ioctl 4 on "device" (whose IOS handle is at
+ * +0x00), serialized with sdCardMutex and the sdCardBusy one-request flag. On
+ * success stores the 4-byte card status word at device+0x10, sets sdCardStatus
+ * to 0x10000 (card set up) and the device state at +0x24 to 2. On failure it
+ * clears device+0x10 and reports either the SDHC-specific message or a generic
+ * one carrying the result (0xC1000020 = SDHC card inserted but not supported).
+ * Returns the ioctl status, or 0xC1000000 (IPC_E_FAIL) when the SD library was
+ * never initialised or another request is already on the card. */
+extern "C" s32 setupSdCard(void *device) {
     const char *logStrings = sdCardMessages;
     s32 ioctlStatus;
 
@@ -28027,18 +28034,18 @@ extern "C" s32 setupSdCard(void *arg0) {
         } else {
             sdCardBusy = 1;
             OSUnlockMutex(sdCardMutex);
-            ioctlStatus = IOS_Ioctl(*(s32 *)arg0, 4, 0, 0, sdIoctlBuffer, 4);
+            ioctlStatus = IOS_Ioctl(*(s32 *)device, 4, 0, 0, sdIoctlBuffer, 4);
             if (ioctlStatus != 0) {
                 if ((u32)(ioctlStatus + 0x3F000000) == 0x20)
                     OSReport(logStrings + 0x240);
                 else
                     OSReport(logStrings + 0x26C, ioctlStatus);
-                *(u32 *)((u8 *)arg0 + 0x10) = 0;
+                *(u32 *)((u8 *)device + 0x10) = 0;
                 sdCardBusy = 0;
             } else {
-                *(u32 *)((u8 *)arg0 + 0x10) = *sdIoctlBuffer;
+                *(u32 *)((u8 *)device + 0x10) = *sdIoctlBuffer;
                 sdCardStatus = 0x10000;
-                *(u32 *)((u8 *)arg0 + 0x24) = 2;
+                *(u32 *)((u8 *)device + 0x24) = 2;
                 sdCardBusy = 0;
             }
         }
