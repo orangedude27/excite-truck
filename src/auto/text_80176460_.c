@@ -95,7 +95,7 @@ extern s32 fn_802090D4(s32);
 extern s32 lbl_8055E3DC;
 extern s32 lbl_8055E3F0;
 extern s32 lbl_8055A2F8;
-extern char lbl_803315A0[];
+extern char sPhysicsDebugStrings[];
 extern char lbl_803315C8[];
 extern u8 lbl_8055E3BC;
 extern u64 KERNEL_GetTimeUs(void);
@@ -265,7 +265,7 @@ void stepPhysicsState(void) {
     s32 ticks;
     lbl_8055E3F4 = 1;
     fn_8012F458(lbl_8055E3E0, -1);
-    Abend_Log(lbl_803315A0, fn_8012F450(lbl_8055E3E0), 0x10000);
+    Abend_Log(sPhysicsDebugStrings, fn_8012F450(lbl_8055E3E0), 0x10000);
     ticks = 0;
     goto loop_test;
 loop_body:
@@ -754,7 +754,7 @@ void *waitForPhysicsInit(void) {
     f32 elapsedScaled;
     void *physicsObj;
 
-    base = lbl_803315A0;
+    base = sPhysicsDebugStrings;
     generationSnap = lbl_8055E3C4;
     startTimeMs = KERNEL_GetTimeMs();
     loopCount = 0;
