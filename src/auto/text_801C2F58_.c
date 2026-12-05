@@ -1872,46 +1872,51 @@ void fn_801C7524(void) {
 #pragma paired reset
 #pragma paired_single reset
 #pragma scheduling reset
+/* confirmTimelineTimeEdit: finish editing the selected timeline entry's time.
+ * Parses sInputLine as the new time, finds the highest rank among the entries
+ * that share it (fn_801C34CC compares times approximately), writes the truncated
+ * time (fn_801C3450) and highestRank + 1 into the selected entry, shifts that
+ * entry's +0x58 field by the same delta when its +0x8 flag is 1, re-sorts
+ * sTimelineEntries, and closes the text input. */
 void confirmTimelineTimeEdit(void) {
-    /* Parse the input string into a time, update the selected entry's score/rank, sort entries, then refresh display. */
     register f64 parsedValue;
     register u32 entryOffset;
     register s32 highestRank;
     register s32 i;
-    if (lbl_8055E7F0 <= 0)
+    if (sTimelineCount <= 0)
         goto done;
-    parsedValue = (f64)(f32)atof(lbl_804380F0);
+    parsedValue = (f64)(f32)atof(sInputLine);
     highestRank = 0;
     i = 0;
     entryOffset = 0;
     goto check;
 loop:
-    if (fn_801C34CC(*(f32*)((u8*)lbl_8055E7F8 + entryOffset), (f32)parsedValue)) {
-        s32 rank = *(s32*)((u8*)lbl_8055E7F8 + entryOffset + 4);
+    if (fn_801C34CC(*(f32*)((u8*)sTimelineEntries + entryOffset), (f32)parsedValue)) {
+        s32 rank = *(s32*)((u8*)sTimelineEntries + entryOffset + 4);
         if (rank > highestRank)
             highestRank = rank;
     }
     entryOffset += 0x30C;
     i++;
 check:
-    if (i < lbl_8055E7F0)
+    if (i < sTimelineCount)
         goto loop;
     {
-        register s32 selectedIndex = lbl_8055E828;
-        register u8 *entryBase = (u8*)lbl_8055E7F8;
+        register s32 selectedIndex = sTimelineSelection;
+        register u8 *entryBase = (u8*)sTimelineEntries;
         if (*(s32*)(entryBase + selectedIndex * 0x30C + 8) == 1) {
             *(f32*)(entryBase + selectedIndex * 0x30C + 0x58) =
                 (f32)parsedValue + (*(f32*)(entryBase + selectedIndex * 0x30C + 0x58) -
                                     ((f32*)entryBase)[selectedIndex * 195]);
         }
     }
-    *(f32*)((u8*)lbl_8055E7F8 + lbl_8055E828 * 0x30C) =
+    *(f32*)((u8*)sTimelineEntries + sTimelineSelection * 0x30C) =
         fn_801C3450((f32)parsedValue);
-    *(s32*)((u8*)lbl_8055E7F8 + lbl_8055E828 * 0x30C + 4) = highestRank + 1;
-    qsort((void*)lbl_8055E7F8, lbl_8055E7F0, 0x30C,
+    *(s32*)((u8*)sTimelineEntries + sTimelineSelection * 0x30C + 4) = highestRank + 1;
+    qsort((void*)sTimelineEntries, sTimelineCount, 0x30C,
           (int (*)(const void*, const void*))fn_801C3B7C);
 done:
-    fn_801C957C(0);
+    set_text_entry(0);
 }
 #pragma pop
 void fn_801C7698(void) {
