@@ -31,7 +31,7 @@ extern int fn_8019B54(void);
 extern void fn_80013724(void);
 extern int getEventNameById(int);
 extern int boundedSprintf(void *, int, const char *, ...);
-void fn_80012984();
+void loadModeResources();
 typedef void *(*Vfn_8001335C)();
 struct Obj_8001335C;
 typedef struct VT_8001335C {
@@ -68,18 +68,18 @@ void *fn_800126CC(int modeId) DECOMP_DONT_INLINE {
     return lbl_802FC638 + index * 0x14;
 }
 #pragma scheduling on
-/* Initialize/load the resource set for game mode id 0x12F (a thin wrapper over fn_80012984). */
-void fn_80012778(void) { fn_80012984(0x12F); }
+/* Initialize/load the resource set for game mode id 0x12F (a thin wrapper over loadModeResources). */
+void fn_80012778(void) { loadModeResources(0x12F); }
 
-/* Initialize/load the resource set for game mode id 0x130 (a thin wrapper over fn_80012984). */
-void fn_80012780(void) { fn_80012984(0x130); }
+/* Initialize/load the resource set for game mode id 0x130 (a thin wrapper over loadModeResources). */
+void fn_80012780(void) { loadModeResources(0x130); }
 
-/* Initialize/load the resource set for game mode id 0x132 (a thin wrapper over fn_80012984). */
-void fn_80012788(void) { fn_80012984(0x132); }
+/* Initialize/load the resource set for game mode id 0x132 (a thin wrapper over loadModeResources). */
+void fn_80012788(void) { loadModeResources(0x132); }
 
-/* Initialize/load the resource set for the given game mode id (tail-call to fn_80012984). */
+/* Initialize/load the resource set for the given game mode id (tail-call to loadModeResources). */
 void fn_80012790(int modeId) {
-    fn_80012984(modeId);
+    loadModeResources(modeId);
 }
 
 extern int lbl_80558AD8;
@@ -196,7 +196,7 @@ void fn_80012954(void) {
 #pragma use_lmw_stmw off
 /* Initialize/load resource data for the given id, append optional extra paths,
  * snapshot counts, format per-entry strings when requested, and finalize setup. */
-void fn_80012984(int arg0) {
+void loadModeResources(int arg0) {
     char pathBuf[0x80];
     register char *strBase = lbl_802FC610;
     register char *entry;
