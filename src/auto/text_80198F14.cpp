@@ -1490,33 +1490,36 @@ extern "C" s32 fn_8019C854(void* arg0, void* arg1) {
     return 1;
 }
 extern "C" s32 fn_8019CCCC(void* arg0, Vec* arg1, void* arg2, f32 farg0) {
+  f32 temp;
     if (fn_8019B08C(arg0, arg1, arg2, farg0) != 0) {
         return 1;
     }
     CornerV3 pos, neg;
     u32 axisBits[3];
     u32 transBits[3];
-    f32 radius = *(f32*)((u8*)arg2 + 0x24);
     u32* m = *(u32**)((u8*)arg2 + 0xC);
     f32 dim = *(f32*)((u8*)arg2 + 0x28);
     f32 negDim = -dim;
+    axisBits[2] = m[8];
     axisBits[0] = m[6];
     axisBits[1] = m[7];
-    axisBits[2] = m[8];
-    transBits[0] = m[9];
     transBits[1] = m[10];
+    transBits[0] = m[9];
     transBits[2] = m[11];
+    f32 radius = *(f32*)((u8*)arg2 + 0x24);
     f32* axis = (f32*)axisBits;
     f32* trans = (f32*)transBits;
-    pos.x = trans[0] + axis[0] * dim;
+    temp = trans[0];
+    pos.x = temp + axis[0] * dim;
     neg.x = trans[0] + axis[0] * negDim;
     pos.y = trans[1] + axis[1] * dim;
-    pos.z = trans[2] + axis[2] * dim;
     neg.y = trans[1] + axis[1] * negDim;
+    pos.z = trans[2] + axis[2] * dim;
     neg.z = trans[2] + axis[2] * negDim;
-    s32 a = fn_8019AA34(arg0, arg1, arg2, &pos, 0, 0, farg0, radius) != 0;
-    s32 b = fn_8019AA34(arg0, arg1, arg2, &neg, 0, 0, farg0, radius);
-    return (a | b) != 0;
+    u32 result = 0;
+    result = (result | fn_8019AA34(arg0, arg1, arg2, &pos, 0, 0, farg0, radius)) != 0;
+    result = (result | fn_8019AA34(arg0, arg1, arg2, &neg, 0, 0, farg0, radius)) != 0;
+    return result;
 }
 #pragma pop
 
@@ -1908,40 +1911,37 @@ s32 fn_8019D618(void* arg0, void* arg1, s32 clamp, void* arg3) {
 }
 
 #pragma processor 750
-extern "C" s32 fn_8019DAB0(void *arg0, void *arg1) {
-    struct Scratch {
-        u32 center[3];
-        u32 axis[3];
-        Vec minus;
-        Vec plus;
-    };
-    s32 check = (u16)fn_8019D618(arg0, arg1, 0, 0);
-    u32 checkFlag = ((u32)-check | (u32)check) >> 31;
-    if (checkFlag) return 1;
-    void *shape = *(void **)((u8 *)arg0 + 0xC);
-    f32 radius = *(f32 *)((u8 *)arg0 + 0x28);
-    Scratch scratch;
-    u32 *words = (u32 *)shape;
-    scratch.axis[0] = words[6];
-    scratch.axis[1] = words[7];
-    scratch.axis[2] = words[8];
-    scratch.center[0] = words[9];
-    scratch.center[1] = words[10];
-    scratch.center[2] = words[11];
-    f32 width = *(f32 *)((u8 *)arg0 + 0x24);
-    f32 *axis = (f32 *)scratch.axis;
-    f32 *center = (f32 *)scratch.center;
-    f32 negativeRadius = -radius;
-    scratch.plus.x = center[0] + axis[0] * radius;
-    scratch.plus.y = center[1] + axis[1] * radius;
-    scratch.plus.z = center[2] + axis[2] * radius;
-    scratch.minus.x = center[0] + axis[0] * negativeRadius;
-    scratch.minus.y = center[1] + axis[1] * negativeRadius;
-    scratch.minus.z = center[2] + axis[2] * negativeRadius;
-    s32 result = fn_8019B08C(arg0, &scratch.plus, arg1, width) | checkFlag;
-    result = (result | -result) >> 31;
-    result |= fn_8019B08C(arg0, &scratch.minus, arg1, width);
-    return (result | -result) >> 31;
+extern "C" s32 fn_8019DAB0(void *arg0, void *arg1)
+{
+  s32 result = 0;
+  result = (result | fn_8019D618(arg0, arg1, 0, 0)) != 0;
+  if (result)
+  {
+    return 1;
+  }
+  {
+    void *shape = *((void **)(((u8 *)arg0) + 0xC));
+    f32 radius = *((f32 *)(((u8 *)arg0) + 0x28));
+    f32 width = *((f32 *)(((u8 *)arg0) + 0x24));
+    Vec plus;
+    Vec minus;
+    Vec axis = *((Vec *)(((u8 *)shape) + 0x18));
+    Vec center = *((Vec *)(((u8 *)shape) + 0x24));
+    f32 negRadius = -radius;
+    f32 temp;
+
+    temp = center.x + (axis.x * radius);
+    plus.x = temp;
+    plus.y = center.y + (axis.y * radius);
+    plus.z = center.z + (axis.z * radius);
+    minus.x = center.x + (axis.x * negRadius);
+    minus.y = center.y + (axis.y * negRadius);
+    minus.z = center.z + (axis.z * negRadius);
+
+    result = (result | fn_8019B08C(arg0, &plus, arg1, width)) != 0;
+    result = (result | fn_8019B08C(arg0, &minus, arg1, width)) != 0;
+    return result;
+  }
 }
 
 extern "C" s32 fn_8019DC04(void *arg0, void *arg1) {
@@ -2503,7 +2503,7 @@ extern "C" void* fn_8019EDB8(void* arg0, void* arg1, s32 arg2) {
     s32 copyFlag = arg2;
     void *self = arg0;
     u8 second, first, opposite, other;
-    fn_8019ECC4(self, (s32)arg1, arg2);
+    ((void(*)(void*,s32,s32))fn_8019ECC4)(self, (s32)arg1, copyFlag);
     *(void **)self = &lbl_80333B48;
     if (copyFlag != 0) {
         first = *(volatile u8 *)((u8 *)self + 0x24);
@@ -2542,8 +2542,8 @@ extern "C" void* fn_8019EDB8(void* arg0, void* arg1, s32 arg2) {
             *(f32 *)((u8 *)self + 0x24) += lbl_80562370;
     }
     f32 zero = lbl_805622D0;
-    *(volatile u8 *)((u8 *)self + 0x4c) = 0;
     *(f32 *)((u8 *)self + 0x34) = zero;
+    *(volatile u8 *)((u8 *)self + 0x4c) = 0;
     *(f32 *)((u8 *)self + 0x38) = zero;
     *(f32 *)((u8 *)self + 0x3c) = zero;
     *(f32 *)((u8 *)self + 0x40) = zero;
@@ -3345,10 +3345,8 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
         boxDelta.x = a[9] - boxCenter.x;
         boxDelta.y = a[10] - boxCenter.y;
         boxDelta.z = a[11] - boxCenter.z;
-        f32 dist = (f32)__fabs((f64)PSVECDotProduct(&boxDelta, *(Vec **)(other + 0xC)));
-        if (dist < *(f32 *)(other + 0x24) + *(f32 *)(self + 0x178)) {
-            dist = (f32)__fabs((f64)PSVECDotProduct(&boxDelta, (Vec *)(*(u8 **)(other + 0xC) + 0x18)));
-            if (dist < *(f32 *)(other + 0x2C) + *(f32 *)(self + 0x178)) {
+        if ((f32)__fabs((f64)PSVECDotProduct(&boxDelta, *(Vec **)(other + 0xC))) < *(f32 *)(other + 0x24) + *(f32 *)(self + 0x178)) {
+            if ((f32)__fabs((f64)PSVECDotProduct(&boxDelta, (Vec *)(*(u8 **)(other + 0xC) + 0x18))) < *(f32 *)(other + 0x2C) + *(f32 *)(self + 0x178)) {
             u8 *owner = *(u8 **)(self + 4);
             f32 *m = *(f32 **)(other + 0xC);
             f32 x, y, z, nx, ny, nz;
@@ -3358,9 +3356,9 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
             x = local.x;
             y = local.y;
             z = local.z;
-            nx = (y * m[1] + x * m[0]) + z * m[2];
-            ny = (y * m[4] + x * m[3]) + z * m[5];
-            nz = (y * m[7] + x * m[6]) + z * m[8];
+            nx = z * m[2] + (y * m[1] + x * m[0]);
+            ny = z * m[5] + (y * m[4] + x * m[3]);
+            nz = z * m[8] + (y * m[7] + x * m[6]);
             local.x = nx;
             local.y = ny;
             local.z = nz;
@@ -3389,10 +3387,9 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
             box_done:
                 if (ok != 0) {
                     s32 e = *(s32 *)(obj + 0x1EC);
-                    f32 eps;
-                    f32 one = lbl_805622E0;
-                    eps = lbl_805622D8;
                     s32 k = 0;
+                    f32 one = lbl_805622E0;
+                    f32 eps = lbl_805622D8;
                     do {
                         f32 *bm;
                         fn_801BEAEC(e, k, &corner);
@@ -3403,9 +3400,9 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
                         x = q.x;
                         y = q.y;
                         z = q.z;
-                        nx = (y * bm[1] + x * bm[0]) + z * bm[2];
-                        ny = (y * bm[4] + x * bm[3]) + z * bm[5];
-                        nz = (y * bm[7] + x * bm[6]) + z * bm[8];
+                        nx = z * bm[2] + (y * bm[1] + x * bm[0]);
+                        ny = z * bm[5] + (y * bm[4] + x * bm[3]);
+                        nz = z * bm[8] + (y * bm[7] + x * bm[6]);
                         q.x = nx;
                         q.y = ny;
                         q.z = nz;
@@ -3422,7 +3419,25 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
                         if (sz < c) c = sz;
                         q.z = (c > -sz) ? c : -sz;
                         bm = *(f32 **)(other + 0xC);
-                        fn801A0464RotateVec(&out, q, bm);
+                        {
+                            Vec *src = &q;
+                            Vec *dst = &out;
+                            if (dst == src) {
+                                f32 rx = src->x;
+                                f32 ry = src->y;
+                                f32 rz = src->z;
+                                f32 tx = bm[6] * rz + (bm[0] * rx + bm[3] * ry);
+                                f32 ty = bm[7] * rz + (bm[1] * rx + bm[4] * ry);
+                                f32 tz = bm[8] * rz + (bm[2] * rx + bm[5] * ry);
+                                dst->x = tx;
+                                dst->y = ty;
+                                dst->z = tz;
+                            } else {
+                                dst->x = (src->x * bm[0] + src->y * bm[3]) + src->z * bm[6];
+                                dst->y = (src->x * bm[1] + src->y * bm[4]) + src->z * bm[7];
+                                dst->z = (src->x * bm[2] + src->y * bm[5]) + src->z * bm[8];
+                            }
+                        }
                         out.x += bm[9];
                         out.y += bm[10];
                         out.z += bm[11];
@@ -3444,7 +3459,10 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
             }
         }
     } else if (tag == 0x53504852 || tag == 0x464C5352) {
-        CornerV3Copy((CornerV3 *)&center, (CornerV3 *)(*(u8 **)(self + 0x17C) + 0x38));
+        u8 *col = *(u8 **)(self + 0x17C);
+        ((u32 *)&center)[0] = *(u32 *)(col + 0x38);
+        ((u32 *)&center)[1] = *(u32 *)(col + 0x3C);
+        ((u32 *)&center)[2] = *(u32 *)(col + 0x40);
         u8 *owner = *(u8 **)(self + 4);
         if (owner != 0) {
             center.x += *(f32 *)(owner + 0x30);
@@ -3541,7 +3559,9 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
             do {
                 s32 j;
                 fn_801BEAEC(e, k, &tmp);
-                CornerV3Copy((CornerV3 *)&v, (CornerV3 *)&tmp);
+                ((u32 *)&v)[0] = ((u32 *)&tmp)[0];
+                ((u32 *)&v)[1] = ((u32 *)&tmp)[1];
+                ((u32 *)&v)[2] = ((u32 *)&tmp)[2];
                 v.x += *(f32 *)(obj + 0x48) * push;
                 v.y += *(f32 *)(obj + 0x4C) * push;
                 v.z += *(f32 *)(obj + 0x50) * push;
@@ -5225,29 +5245,48 @@ extern "C" void fn_801A38E4(int arg0, void *arg1) {
         hi = *(f32 *)(base + 0x58);
         cur = *(f32 *)(base + 0x54);
         *(f32 *)(base + 0x24) = cur + a * (hi - cur);
-    }
-    default:
         break;
-    case 0x53504852: {
+    }
+    case 0x53504852:
+        break;
+    default:
+        return;
+    }
+    {
         u8 *owner = *(u8 **)(base + 4);
         if (owner != 0) {
             u8 *node = *(u8 **)(owner + 0xd0);
             if (node != 0) {
-                f32 z = lbl_805622D0;
+                f32 z;
                 f32 c = lbl_805623C0;
                 f32 *m = (f32 *)(owner + 0x3c);
+                z = lbl_805622D0;
                 while (node != 0) {
                     f32 *v = (f32 *)(node + 4);
                     if (q == v) {
-                        f32 y = v[1], x = v[0], zz = v[2];
-                        f32 rx = y * m[3] + (x * m[0] + zz * m[6]);
-                        f32 ry = y * m[4] + (x * m[1] + zz * m[7]);
-                        f32 rz = y * m[5] + (x * m[2] + zz * m[8]);
-                        q[0] = rx; q[1] = ry; q[2] = rz;
+                        f32 x, y, zz;
+                        f32 m00, m10, m20, m01, m11, m21, m02, m12, m22;
+                        m10 = m[3]; m11 = m[4]; m12 = m[5];
+                        m00 = m[0]; m01 = m[1]; m02 = m[2];
+                        m20 = m[6]; m21 = m[7]; m22 = m[8];
+                        x = v[0]; y = v[1]; zz = v[2];
+                        q[0] = zz * m20 + (x * m00 + y * m10);
+                        q[1] = zz * m21 + (x * m01 + y * m11);
+                        q[2] = zz * m22 + (x * m02 + y * m12);
                     } else {
-                        q[0] = (m[3] * v[1] + m[0] * v[0]) + m[6] * v[2];
-                        q[1] = (m[4] * v[1] + m[1] * v[0]) + m[7] * v[2];
-                        q[2] = (m[5] * v[1] + m[2] * v[0]) + m[8] * v[2];
+                        f32 y0, x0, m00, m10, m20, z0;
+                        m10 = m[3]; y0 = v[1]; m00 = m[0]; x0 = v[0]; m20 = m[6]; z0 = v[2];
+                        q[0] = z0 * m20 + (x0 * m00 + y0 * m10);
+                        {
+                            f32 y1, x1, m01, m11, m21, z1;
+                            m11 = m[4]; y1 = v[1]; m01 = m[1]; x1 = v[0]; m21 = m[7]; z1 = v[2];
+                            q[1] = z1 * m21 + (x1 * m01 + y1 * m11);
+                        }
+                        {
+                            f32 y2, x2, m02, m12, m22, z2;
+                            m12 = m[5]; y2 = v[1]; m02 = m[2]; x2 = v[0]; m22 = m[8]; z2 = v[2];
+                            q[2] = z2 * m22 + (x2 * m02 + y2 * m12);
+                        }
                     }
                     q[0] = q[0] + *(f32 *)(owner + 0x60);
                     q[1] = q[1] + *(f32 *)(owner + 0x64);
@@ -5265,10 +5304,8 @@ extern "C" void fn_801A38E4(int arg0, void *arg1) {
         if (fn_80198F64(base + 0x34, arg0, n2, &depth1, n3, zero1, *(f32 *)(base + 0x24))) {
             fn_8019A788(arg1, (void *)arg0, n2, (Vec *)n3, 0, 0, depth1, lbl_805622D0, lbl_805622D0);
         }
-        break;
     }
     }
-}
 extern f32 lbl_80562314;
 extern "C" void fn_801E41D8(void*, void*, s32, f32);
 extern "C" void fn_801A3BE0(void *arg0, void *arg1)
