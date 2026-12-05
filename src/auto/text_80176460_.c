@@ -148,7 +148,7 @@ extern void *getGameFlowState(void);
 extern f32 fn_80176A2C(void);
 extern f32 lbl_80561B44;
 extern void setSoundGroupVolume(s32, f32);
-extern s32 fn_802ECC10(void);
+extern s32 HomeMenu_isActive(void);
 
 /* Physics module command: lbl_804303D4 is the request fn_80176780 files,
  * lbl_804303C8 the one in effect that fn_80176C4C copies it over on the next
@@ -534,7 +534,7 @@ void fn_80177138(void) {
     f32 speed;
     s32 elapsed, ramp, value;
     if ((u32)fader.mode - 1 <= 1U) {
-        if (fn_802ECC10() != 0) {
+        if (HomeMenu_isActive() != 0) {
             if (fader.mode == FADE_MODE_OUT) {
                 s32 alpha = fader.alpha;
                 fader.hold = 7;
@@ -613,7 +613,7 @@ s32 stepFaderAndApplyVolume(void) {
     s32 elapsed, ramp, value;
     u8 fade;
     if ((u32)fader.mode - 1 <= 1U) {
-        if (fn_802ECC10() != 0) {
+        if (HomeMenu_isActive() != 0) {
             /* Wii Home menu open: hold an outgoing fade just short of its end. */
             if (fader.mode == FADE_MODE_OUT) {
                 s32 alpha = fader.alpha;

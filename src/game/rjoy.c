@@ -413,7 +413,7 @@ extern void WPADiClearQueue(int);
 extern void WPADiDisableRecalibration(int);
 extern unsigned char fn_8005EE80(int);
 extern int WPADiRequestStatusAsync(int, int, void *);
-extern int fn_802ECC10(void);
+extern int HomeMenu_isActive(void);
 extern void HomeMenu_processRequest(void);
 extern void HomeMenu_request(void);
 extern void KERNEL_Reset(int);
@@ -463,7 +463,7 @@ void rjoyPollControllers(void) {
     count = lbl_80560014;
     lbl_80560010 = now;
     lbl_80560014 = count + 1;
-    changed = fn_802ECC10();
+    changed = HomeMenu_isActive();
     if ((unsigned int)changed != (unsigned int)lbl_80560009) {
         lbl_80560009 = changed;
         queueIndex = 0;
@@ -524,7 +524,7 @@ void rjoyPollControllers(void) {
                         formatBase + 0xA8, channel);
                 }
                 record[0x630] = fn_8005EE80(channel);
-                if (fn_802ECC10() == 0)
+                if (HomeMenu_isActive() == 0)
                     ((void (*)(int, int))fn_802E7920)(channel, 0x3091);
                 fn_802E7DDC(record, record + 0xC8);
             }

@@ -1072,8 +1072,6 @@ void fn_802E6264(void) {
     extern int lbl_8055FFAC;
     extern char lbl_8034D210[];
     extern int lbl_804FC658[];
-    extern double lbl_80565140;
-    extern float lbl_80565138, lbl_8056514C, lbl_80565150, lbl_80565154, lbl_80565158;
     extern void AXSetVoiceState(int, int);
     extern int OSRestoreInterrupts(int);
     extern void fn_80031C6C(int);
@@ -1088,7 +1086,7 @@ void fn_802E6264(void) {
     extern void fn_80033C8C(void *, int);
     extern void fn_80033CD8(void *, void *);
     extern int fn_802D9BF0(void);
-    extern int fn_802ECC10(void);
+    extern int HomeMenu_isActive(void);
     int off;
     int flags;
     int irq;
@@ -1097,7 +1095,6 @@ void fn_802E6264(void) {
     int wasPlaying;
     unsigned char *s;
     unsigned int r16;
-    union { struct { unsigned int hi, lo; } word; double value; } conv;
     unsigned int sp100[24];
     unsigned short spD8[20];
     unsigned short spB0[20];
@@ -1111,9 +1108,6 @@ void fn_802E6264(void) {
     unsigned short spC[2];
     unsigned short sp8[2];
     float f0, f1, f2, f4;
-    float k54, k58, one, k50, inv;
-    double magic;
-    float k4C;
     char *msg = lbl_8034D210;
     int mixed;
     if ((unsigned char)lbl_8055FFA4 != 0) {
@@ -1136,18 +1130,10 @@ void fn_802E6264(void) {
                 break;
             }
         }
-        mixed = 1;
-        if (fn_802ECC10() == 0 && fn_802D9BF0() == 0) mixed = 0;
+        mixed = (HomeMenu_isActive() != 0 || fn_802D9BF0() != 0);
         irq = OSDisableInterrupts();
-        one = lbl_80565128;
-        magic = lbl_80565140;
-        inv = lbl_80565138;
-        k4C = lbl_8056514C;
-        k50 = lbl_80565150;
         i = 0;
-        k58 = lbl_80565158;
         off = 0;
-        k54 = lbl_80565154;
         do {
             v = lbl_8055FF94 + off;
             wasPlaying = VU8(0x24);
@@ -1181,11 +1167,11 @@ void fn_802E6264(void) {
                                 sp50[2] = (unsigned int)h >> 16;
                                 sp50[3] = h;
                             }
+                            u = r16 + (int)SU(0xA0) / 2 - 1;
                             sp50[6] = r16 >> 16;
                             sp50[7] = r16;
-                            u = r16 + (int)SU(0xA0) / 2 - 1;
-                            sp50[5] = u;
                             sp50[4] = u >> 16;
+                            sp50[5] = u;
                             fn_8003381C(*(void **)(v + 4), &sp50[0]);
                         } else if (SI(0x20) == 0 && s[0x24] != 0) {
                             unsigned int u;
@@ -1203,10 +1189,10 @@ void fn_802E6264(void) {
                                 sp40[2] = u >> 16;
                                 sp40[3] = u;
                             }
-                            sp40[6] = r16 >> 16;
                             u = r16 + SU(0x3C) - 2;
-                            sp40[5] = u;
+                            sp40[6] = r16 >> 16;
                             sp40[4] = u >> 16;
+                            sp40[5] = u;
                             sp40[7] = r16;
                             memset(&spD8[0], 0, 0x28);
                             memcpy(&spD8[0], s + 0x44, 0x20);
@@ -1231,7 +1217,7 @@ void fn_802E6264(void) {
                             sp30[6] = r16 >> 16;
                             sp30[7] = r16;
                             fn_8003381C(*(void **)(v + 4), &sp30[0]);
-                            *(float *)(s + 0xA8) = k4C;
+                            *(float *)(s + 0xA8) = 2.0f;
                         } else if (SI(0x20) == 1) {
                             unsigned int u;
                             fn_80033538(VI(4), 1);
@@ -1248,7 +1234,7 @@ void fn_802E6264(void) {
                             sp20[5] = u;
                             memset(&sp100[0], 0, 0x60);
                             (*(void (**)(void *, unsigned int, int))(s + 0x88))(&sp100[0], 0x60, SI(0x8C));
-                            *(float *)(s + 0xA8) = (float)sp100[2] / inv;
+                            *(float *)(s + 0xA8) = (float)sp100[2] / 22050.0f;
                             (*(void (**)(void *, unsigned int, int))(s + 0x88))(*(void **)(s + 0x90), SU(0xA0), SI(0x8C));
                             DCFlushRange(*(void **)(s + 0x90), SU(0xA0));
                             fn_8003381C(*(void **)(v + 4), &sp20[0]);
@@ -1270,29 +1256,29 @@ void fn_802E6264(void) {
                         fn_800339B0(*(void **)(v + 4), &sp10[0]);
                     }
                     if (VU8(0x23) != 0) {
-                        if (mixed != 0) f1 = lbl_8056512C;
-                        else f1 = *(float *)(*(unsigned char **)(v + 0x1C) + 0xA8) * (k50 * VF(0x10));
+                        if (mixed != 0) f1 = 0.0f;
+                        else f1 = *(float *)(*(unsigned char **)(v + 0x1C) + 0xA8) * (0.6890625f * VF(0x10));
                         fn_80033A34(*(void **)(v + 4), f1);
                         memset(&sp8[0], 0, 4);
                         f0 = VF(8);
-                        if (one < f0) f0 = one;
+                        if (1.0f < f0) f0 = 1.0f;
                         sp8[1] = 0;
-                        sp8[0] = k54 * (k58 * f0);
+                        sp8[0] = 0.75f * (32767.0f * f0);
                         if (mixed != 0) sp8[0] = 0;
                         fn_800337C4(*(void **)(v + 4), &sp8[0]);
                         memset(&sp80[0], 0, 0x30);
-                        f1 = one - VF(0xC);
-                        f1 = f1 < one ? f1 : one;
-                        f4 = one + VF(0xC);
-                        f4 = f4 < one ? f4 : one;
-                        f2 = one + VF(0x14);
-                        f2 = f2 < one ? f2 : one;
-                        f0 = one - VF(0x14);
-                        f0 = f0 < one ? f0 : one;
-                        sp80[0] = k58 * (f1 * f2);
-                        sp80[2] = k58 * (f4 * f2);
-                        sp80[16] = k58 * (f1 * f0);
-                        sp80[12] = k58 * (f4 * f0);
+                        f1 = 1.0f - VF(0xC);
+                        f1 = f1 < 1.0f ? f1 : 1.0f;
+                        f4 = 1.0f + VF(0xC);
+                        f4 = f4 < 1.0f ? f4 : 1.0f;
+                        f2 = 1.0f + VF(0x14);
+                        f2 = f2 < 1.0f ? f2 : 1.0f;
+                        f0 = 1.0f - VF(0x14);
+                        f0 = f0 < 1.0f ? f0 : 1.0f;
+                        sp80[0] = 32767.0f * (f1 * f2);
+                        sp80[2] = 32767.0f * (f4 * f2);
+                        sp80[16] = 32767.0f * (f1 * f0);
+                        sp80[12] = 32767.0f * (f4 * f0);
                         fn_80033584(*(void **)(v + 4), &sp80[0]);
                         r16 = VI(0x18);
                         flags |= r16;
@@ -1322,16 +1308,9 @@ void fn_802E6264(void) {
         lbl_8055FFAC = r16 + 1;
         lbl_804FC658[r16] = flags;
         if ((int)(r16 + 1) >= 10) lbl_8055FFAC = 0;
-        flags |= lbl_804FC658[0];
-        flags |= lbl_804FC658[1];
-        flags |= lbl_804FC658[2];
-        flags |= lbl_804FC658[3];
-        flags |= lbl_804FC658[4];
-        flags |= lbl_804FC658[5];
-        flags |= lbl_804FC658[6];
-        flags |= lbl_804FC658[7];
-        flags |= lbl_804FC658[8];
-        flags |= lbl_804FC658[9];
+        for (i = 0; i < 10; i++) {
+            flags |= lbl_804FC658[i];
+        }
         lbl_8055FFA8 = flags;
         lbl_8055FFA6 = 0;
     }

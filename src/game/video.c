@@ -21,7 +21,7 @@ extern int fn_801186B8(void *);
 extern void BinkMgr_AdvanceFrame(void *);
 extern void videoRingFlushSlot(void *);
 extern void fn_802E27B8(void *);
-extern u8 fn_802ECC10(void);
+extern u8 HomeMenu_isActive(void);
 extern char lbl_8034CBE0[], lbl_8034CBF8[];
 extern void Abend_Log(const char *, ...);
 extern void KERNEL_GetTimeMs(void);
@@ -1128,7 +1128,7 @@ void fn_802E12DC(void) {
             movie->frameTimerMs = nowMs - 0x20;
         }
         if (nowMs - movie->frameTimerMs > 0x1E) {
-            if (((s32 (*)(void))fn_802ECC10)() == 0)
+            if (((s32 (*)(void))HomeMenu_isActive)() == 0)
                 BinkMgr_AdvanceFrame((void *)movie->binkHandle);
             movie->frameTimerMs += 0x20;
         }

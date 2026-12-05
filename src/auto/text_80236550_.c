@@ -82,7 +82,7 @@ void fn_8023660C(void) {
 #undef UpdateTimerState
 }
 
-int fn_802ECC10(void);
+int HomeMenu_isActive(void);
 void CheckGTimeFloatPrecision(void);
 extern int lbl_8055F094, lbl_8055F098, lbl_8055F09C;
 /* Updates timer state while unpaused: clamps overflow, samples current time,
@@ -93,7 +93,7 @@ void fn_80236674(void) {
     if (lbl_8055F0A0 == 0) {
         CheckGTimeFloatPrecision();
         currentTime = KERNEL_GetTimeMs();
-        if (fn_802ECC10() != 0) {
+        if (HomeMenu_isActive() != 0) {
             lbl_8055F094 += currentTime - lbl_8055F09C;
         }
         lbl_8055F098 = currentTime;

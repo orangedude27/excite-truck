@@ -48,14 +48,14 @@ s32 fn_802EC4E8(s32 arg0) {
     s32 temp_r30;
     s32 temp_r31;
     ((void (*)(void *, s32, void *, ...))boundedSprintf)(sp10, 0x40, base, arg0);
-    sp8 = FileLookup(sp10);
+    sp8 = fn_802E36D8(sp10);
     if (sp8 == -1)
         ((void (*)(void *, ...))Abend_Panic)(base + 0x10, sp10);
     temp_r30 = fn_802E37C4(sp8);
     fn_801282EC(0x20);
-    temp_r31 = operatorNewArray(temp_r30, base + 0x28);
+    temp_r31 = fn_8012850C(temp_r30, base + 0x28);
     fn_802E3804(sp8, temp_r31, temp_r30);
-    closeFileHandle(&sp8);
+    fn_802E3734(&sp8);
     return temp_r31;
 }
 #pragma dont_inline reset
@@ -446,7 +446,7 @@ void HomeMenu_request(void) {
     }
 }
 
-char fn_802ECC10(void) {
+char HomeMenu_isActive(void) {
     /* Returns HomeMenu_active (gHomeMenuActive), the flag raised by HomeMenu_processRequest
      * while the Wii Home menu is open; callers use it to suppress gameplay and
      * input handling. */

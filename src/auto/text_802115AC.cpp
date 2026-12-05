@@ -516,7 +516,7 @@ extern "C" void shutdownUISubsystem(int mode) {
 extern "C" void fn_80211690(s32);
 extern "C" void shutdownUISubsystem(int);
 extern "C" int KERNEL_GetTimeMs(void);
-extern "C" int fn_802ECC10(void);
+extern "C" int HomeMenu_isActive(void);
 extern "C" int lbl_8055EF14;
 extern "C" float lbl_8055EF10;
 extern "C" int lbl_8055EF40;
@@ -546,7 +546,7 @@ extern "C" void fn_80211F64(void) {
     float clampedDelta;
     int currentTick;
     currentTick = KERNEL_GetTimeMs();
-    if (fn_802ECC10() == 0) {
+    if (HomeMenu_isActive() == 0) {
         clampedDelta = lbl_80563444;
         scaledDelta = lbl_80563440 * (float)(currentTick - lbl_8055EF14);
         if (clampedDelta < scaledDelta) {

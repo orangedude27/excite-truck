@@ -717,7 +717,7 @@ check:
         goto loop;
 }
 
-extern int fn_802ECC10(void);
+extern int HomeMenu_isActive(void);
 extern int Sound_isActive(void);
 extern int fn_8000D764(void);
 extern int isTipsOverlayShown(void);
@@ -747,7 +747,7 @@ void GameLoop_handleHomeAndKeys(void) {
     int key;
     int keyCode;
 
-    homeState = fn_802ECC10();
+    homeState = HomeMenu_isActive();
     if ((unsigned int)homeState != (unsigned int)gLastHomeState) {
         gLastHomeState = homeState;
         if (Sound_isActive() == 0 &&
@@ -763,7 +763,7 @@ void GameLoop_handleHomeAndKeys(void) {
         }
     }
 
-    if (fn_802ECC10() == 0 &&
+    if (HomeMenu_isActive() == 0 &&
         fn_801DF060() == 0 &&
         isTipsOverlayShown() == 0 &&
         fn_80161C70() != 0 &&
@@ -786,7 +786,7 @@ void GameLoop_handleHomeAndKeys(void) {
     if (isInputPending() == 0)
         return;
     key = readLatestKey();
-    value = fn_802ECC10();
+    value = HomeMenu_isActive();
     key &= ~((-value | value) >> 31);
     if ((unsigned short)key == 0)
         return;

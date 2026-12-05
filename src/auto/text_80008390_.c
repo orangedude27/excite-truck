@@ -211,7 +211,7 @@ void fn_80008618(s32 mask) {
 
 extern s32 fn_8000865C(void);
 extern s32 copyPadStateRecord(void *, s32);
-extern s32 fn_802ECC10(void);
+extern s32 HomeMenu_isActive(void);
 extern s32 lbl_805589EC;
 extern u8 lbl_8055D37A;
 extern f32 lbl_8055D394;
@@ -234,7 +234,7 @@ s32 updateUiModeFromPad(void) {
      * threshold, fall back to mode 4 (attract). A mode change resets the timer
      * to lbl_805601BC unless it reverts from 4; otherwise the old mode is kept.
      * The timer always advances by lbl_805601D0. Returns the current mode. */
-    if (*(volatile u8 *)&lbl_8055D37A == 0 && fn_802ECC10() == 0 && copyPadStateRecord(sp, 0) != 0) {
+    if (*(volatile u8 *)&lbl_8055D37A == 0 && HomeMenu_isActive() == 0 && copyPadStateRecord(sp, 0) != 0) {
         input = *(u32 *)(sp + 0x40);
         if (input == 8) {
             s32 flag = fn_8000865C();
@@ -829,7 +829,7 @@ skip16:
             else
                 fn_80206444();
         }
-        vv = fn_802ECC10();
+        vv = HomeMenu_isActive();
         if (vv != lbl_8055D39C) {
             lbl_8055D39C = vv;
             if (vv != 0) {
@@ -845,7 +845,7 @@ skip16:
         }
         if (isInputPending() != 0) {
             var15 = readLatestKey();
-            if (fn_802ECC10() != 0)
+            if (HomeMenu_isActive() != 0)
                 goto do_print;
             fn_802E4A10();
             if (fn_80137C98() >= 0)
@@ -1028,7 +1028,7 @@ skip16:
         }
         DrawList_drawLetterboxBars(0);
         flag31 = KERNEL_GetTimeMs();
-        if (fn_802ECC10() == 0) {
+        if (HomeMenu_isActive() == 0) {
             p27[1] += flag31 - lbl_8055D380[0];
         }
         {

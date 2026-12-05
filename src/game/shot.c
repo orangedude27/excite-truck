@@ -19,7 +19,7 @@ void fn_802E4A2C(void);
 extern s32 lbl_8055FF5C;
 extern u16 lbl_8055FF5A;
 extern u16 lbl_804FC418[];
-extern s32 fn_802ECC10(void);
+extern s32 HomeMenu_isActive(void);
 extern s32 KERNEL_GetTimeMs(void);
 extern void ClearKeyHistory(void);
 #pragma dont_inline on
@@ -137,7 +137,7 @@ s32 fn_802E47F8(void) {
     u32 idx;
     u16 slot1, slot2, slot3;
 
-    if (fn_802ECC10() != 0) {
+    if (HomeMenu_isActive() != 0) {
         return;
     }
     lastInputTime = KERNEL_GetTimeMs();

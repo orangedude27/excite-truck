@@ -408,7 +408,7 @@ extern char lbl_8034E024[];
 __declspec(section ".data") extern int lbl_80507288;
 extern unsigned char lbl_80560035;
 extern char lbl_8034E0BC[];
-extern int fn_802ECC10(void);
+extern int HomeMenu_isActive(void);
 extern char lbl_8034E130[];
 extern void Abend_Panic(const char *, ...);
 extern void MemCardShutdown(void);
@@ -672,7 +672,7 @@ extern char lbl_8034E024[];
 extern int lbl_80507288;
 extern unsigned char lbl_80560035;
 extern char lbl_8034E0BC[];
-extern int fn_802ECC10(void);
+extern int HomeMenu_isActive(void);
 extern int fn_802E888C(int);
 extern char lbl_8034E130[];
 extern char lbl_8034E108[];
@@ -978,7 +978,7 @@ struct NandSaveState {
 void fn_802E97B4(void) {
     struct SaveState { int status; char reserved[0x258]; int result; };
     if (lbl_80560035 == 0) {
-        switch (fn_802ECC10()) {
+        switch (HomeMenu_isActive()) {
         case 0: break;
         default: return;
         }

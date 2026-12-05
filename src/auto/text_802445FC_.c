@@ -134,7 +134,7 @@ void fn_802447FC(void *fadeState) {
     factor = lbl_805637F0 - ((float)elapsedMs / (float)*(int *)((char *)fadeState + 0x24));
     blend = blend > factor ? blend : factor;
     fn_8020A5F8(*(float *)((char *)fadeState + 0x28) * blend);
-    if (elapsedMs > *(int *)((char *)fadeState + 0x24) && fn_802ECC10() == 0) {
+    if (elapsedMs > *(int *)((char *)fadeState + 0x24) && HomeMenu_isActive() == 0) {
         fn_80221F94(fadeState, 0);
     }
 }
