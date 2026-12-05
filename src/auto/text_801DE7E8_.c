@@ -212,7 +212,7 @@ void showPopup(int popupId, int playSound) {
 
 #pragma dont_inline on
 /* Finalizes popup state 8: clears queued popup state, resets current popup to 0, sets seen-flag bit 0, and records the current time. */
-void fn_801DEB10(void) {
+void closePopup(void) {
     unsigned long long result;
     if (gPopupId == 8) {
         gPopupQueueIndex = 0;
@@ -596,7 +596,7 @@ handle:
             if (gPopupId == 8 && gPopupQueueIndex < ((struct PopupQueue *)gPopupQueue)->count)
                 fn_801DE9F0(8, 0);
             else
-                fn_801DEB10();
+                closePopup();
             sound = (struct PopupSound *)gPopupSounds[gPopupSoundIndex];
             if (sound != 0 && sound->playing == 0) {
                 volume = gDefaultEffectsVolume;
