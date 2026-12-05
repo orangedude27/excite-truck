@@ -201,6 +201,8 @@ void Pane::CalculateMtx(const DrawInfo& drawInfo) {
     // this doesnt even get referenced, an entirely new constant is generated lol
     const f32 invAlpha = 1.0f / 255.0f;
 
+    // Panes that are hidden, and that the caller does not want calculated
+    // anyway, keep their previous matrices.
     if (!detail::TestBit(mFlag, 0) && !drawInfo.IsInvisiblePaneCalculateMtx()) {
         return;
     }
@@ -221,6 +223,7 @@ void Pane::CalculateMtx(const DrawInfo& drawInfo) {
             PSMTXScale(mtx2, scale.x, scale.y, 1.0f);
         }
 
+        // X * Y * Z rotation, then place the pane by its translation.
         PSMTXRotRad(rotateMtx, 'x', DEG_TO_RAD(mRotate.x));
         PSMTXConcat(rotateMtx, mtx2, mtx1);
 
@@ -233,6 +236,8 @@ void Pane::CalculateMtx(const DrawInfo& drawInfo) {
         PSMTXTransApply(mtx1, mMtx, mTranslate.x, mTranslate.y, mTranslate.z);
     }
 
+    // World matrix: relative to the parent pane when there is one, otherwise
+    // relative to the view matrix.
     if (mpParent) {
         math::MTX34Mult(&mGlbMtx, &mpParent->mGlbMtx, &mMtx);
     } else if (drawInfo.IsMultipleViewMtxOnDraw()) {
@@ -247,28 +252,29 @@ void Pane::CalculateMtx(const DrawInfo& drawInfo) {
         mGlbAlpha = mAlpha;
     }
 
-    // cr = const ref?
-    f32 crGlobalAlpha = drawInfo.GetGlobalAlpha();
-    bool bCrInfluenced = drawInfo.IsInfluencedAlpha();
+    // Terms used to temporarily modulate the draw info for this pane's
+    // children, which are restored afterwards.
+    f32 savedGlobalAlpha = drawInfo.GetGlobalAlpha();
+    bool savedInfluencedAlpha = drawInfo.IsInfluencedAlpha();
 
-    bool bModDrawInfo = detail::TestBit(mFlag, 1) && mAlpha != 0xff;
+    bool modulateChildren = detail::TestBit(mFlag, 1) && mAlpha != 0xff;
 
-    if (bModDrawInfo) {
+    if (modulateChildren) {
         // mt = mutable, probably
         DrawInfo& mtDrawInfo = const_cast<DrawInfo&>(drawInfo);
 
-        mtDrawInfo.SetGlobalAlpha(crGlobalAlpha * mAlpha * invAlpha);
+        mtDrawInfo.SetGlobalAlpha(savedGlobalAlpha * mAlpha * invAlpha);
         mtDrawInfo.SetInfluencedAlpha(true);
     }
 
     CalculateMtxChild(drawInfo);
 
     // restore changed values if applicable
-    if (bModDrawInfo) {
+    if (modulateChildren) {
         DrawInfo& mtDrawInfo = const_cast<DrawInfo&>(drawInfo);
 
-        mtDrawInfo.SetGlobalAlpha(crGlobalAlpha);
-        mtDrawInfo.SetInfluencedAlpha(bCrInfluenced);
+        mtDrawInfo.SetGlobalAlpha(savedGlobalAlpha);
+        mtDrawInfo.SetInfluencedAlpha(savedInfluencedAlpha);
     }
 }
 
