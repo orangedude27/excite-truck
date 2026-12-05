@@ -904,13 +904,18 @@ extern char lbl_8033BEB0[];
  * and the class is not positional. */
 extern "C" void SoundMgr_playSound(void *soundMgr, signed long soundName, signed long sndClass) {
     struct SoundDevice {
-        virtual void slot8();
-        virtual void slotC();
+        virtual void destroy();
+        virtual void getName();
         virtual struct SoundDevState *resetState();
         virtual void slot14();
-        virtual void slot18();
+        virtual void isEnabled();
         virtual signed long createSound(signed long, signed long, signed long);
     };
+    /* Ask the device that resetState() returns how the new sound may be voiced:
+       a positional class gets a 3D voice where the device allows it, else a 2D
+       voice where supported, else the plain voice; a device that already holds a
+       sound only takes a non-positional one, on the plain voice.  A failed 3D
+       create is logged and retried as 2D. */
     signed long positional = SoundMgr_isPositionalClass(soundMgr, sndClass);
     signed long uiFlag = SoundMgr_isUiClass(sndClass);
     struct SoundDevState *state = (*(struct SoundDevice **)((char *)soundMgr + 0x90))->resetState();
