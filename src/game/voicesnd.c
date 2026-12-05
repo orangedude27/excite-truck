@@ -286,7 +286,7 @@ int VoiceSnd_getState(void *snd) {
 extern const char lbl_8033C3B4[];
 extern const char lbl_8033C3C0[];
 #include <macros.h>
-DECL_SECTION(".sdata") extern const char lbl_8055B5A0[];
+DECL_SECTION(".sdata") extern const char strSamples[];
 DECL_SECTION(".sdata") extern const char lbl_8055B5A8[];
 DECL_SECTION(".sdata") extern const char lbl_8055B5B0[];
 extern float lbl_805632B4;
@@ -318,10 +318,10 @@ extern int strcmp(const char *, const char *);
         records = voiceEntryTable;
         Entry *entry;
         int entryIndex = 0;
-        /* Scans list entries named lbl_8055B5A0, copies their string/value into records, then finalizes. */
+        /* Scans list entries named strSamples, copies their string/value into records, then finalizes. */
         while ((entry = (Entry *)list->getAt(entryIndex)) != 0) {
             const char *entryName = entry->getName();
-            if (strcmp(entryName, lbl_8055B5A0) == 0) {
+            if (strcmp(entryName, strSamples) == 0) {
                 int recordIndex = (int)sVoiceEntryCount;
                 char *record = records + recordIndex * 0x24;
                 const char *source;
