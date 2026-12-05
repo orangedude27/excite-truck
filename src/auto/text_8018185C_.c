@@ -2861,6 +2861,13 @@ void fn_8018A750(void *arg0, int arg_sp0)
  * +0x26C4/+0x26C8): the first gets a sawtooth wave derived from three fmod phases of
  * the frame time, the second gets the object's position scaled by a fixed constant. */
 void applyWaveAnimationOffsets(void *object) {
+    /* Offset the vertices of an object's two animation resources (handles at
+     * +0x26C4/+0x26C8), every frame.  The first one rides a sawtooth wave: three
+     * fmod phases of the frame time (z, y, x) are centred and scaled into a vertex
+     * offset, so the resource keeps its shape but drifts up and down and back and
+     * forth.  The second one is simply shifted along the object's own position
+     * vector scaled by a fixed factor. */
+#define WAVE_CENTER_Z lbl_80561D00 /* 0.1f: the z wave's centre phase */
     float fallVector[3];
     float upVector[3];
     float zeroVector[3];
@@ -2882,13 +2889,13 @@ void applyWaveAnimationOffsets(void *object) {
     zeroVector[2] = 0.0f;
     if (*(int *)((char *)object + 0x26C4) != 0) {
         time = sCurrentGameTime;
-        phase = (float)fn_8002EFB4(time, sWavePeriodZ);
-        centered = phase - lbl_80561D00;
+        phase = (float)fn_8002EFB4(time, sWavePeriodZ); /* fmod: one z-wave cycle */
+        centered = phase - WAVE_CENTER_Z;
         zWave = sWaveAmplitudeZ * centered;
-        phase = (float)fn_8002EFB4(time, sWavePeriodY);
+        phase = (float)fn_8002EFB4(time, sWavePeriodY); /* one y-wave cycle */
         centered = phase - sWaveCenterY;
         yWave = sWaveAmplitudeY * centered;
-        phase = (float)fn_8002EFB4(time, sWavePeriodX);
+        phase = (float)fn_8002EFB4(time, sWavePeriodX); /* one x-wave cycle */
         waveOffset[1] = yWave;
         centered = phase - sWaveCenterX;
         waveOffset[2] = zWave;
@@ -2901,6 +2908,7 @@ void applyWaveAnimationOffsets(void *object) {
         positionOffset[2] = *(float *)((char *)object + 0x120) * sPositionWaveScale;
         offsetResourceVertices(*(void **)((char *)object + 0x26C8), fallVector, upVector, positionOffset, zeroVector);
     }
+#undef WAVE_CENTER_Z
 }
 #pragma pop
 extern void fn_801C2BDC(void *, unsigned int *, unsigned int *, unsigned int *);
