@@ -121,7 +121,7 @@ void fn_801F4DC4(void) {
 }
 
 /* Draw every 0x48-byte ClothEntry in the global cloth group (fn_801F7220 calls fn_801F6880 on each). */
-void fn_801F4DCC(void) {
+void drawClothEntries(void) {
     fn_801F7220(lbl_8055EC18);
 }
 
@@ -862,72 +862,24 @@ void fn_801F63F0(void *arg0, float *arg1, float arg2)
   int r4;
   void *p;
   void *q;
-  if (c)
-  {
-    if (arg0)
-    {
-      i = 0;
-      off = 0;
-      x = lbl_80562FB0 - arg2;
-      a = arg1[0];
-      t = lbl_80562FD8;
-      b = arg1[1];
-      c = (float) (((double) a) * ((double) t));
-      z = arg1[2];
-      b = (float) (((double) b) * ((double) t));
-      z = (float) (((double) z) * ((double) t));
-      t = lbl_80562FD4;
-      y = -x;
-      v = c;
-      u = b;
-      x = t - arg2;
-      a = b;
-      b = z;
-      goto check;
-    }
-    else
-    {
-      i = 0;
-      off = 0;
-      x = lbl_80562FB0 - arg2;
-      a = arg1[0];
-      t = lbl_80562FD8;
-      b = arg1[1];
-      c = (float) (((double) a) * ((double) t));
-      z = arg1[2];
-      b = (float) (((double) b) * ((double) t));
-      z = (float) (((double) z) * ((double) t));
-      t = lbl_80562FD4;
-      y = -x;
-      v = c;
-      u = b;
-      x = t - arg2;
-      a = b;
-      b = z;
-      goto check;
-    }
-  }
-  else
-  {
-    i = 0;
-    off = 0;
-    x = lbl_80562FB0 - arg2;
-    a = arg1[0];
-    t = lbl_80562FD8;
-    b = arg1[1];
-    c = (float) (((double) a) * ((double) t));
-    z = arg1[2];
-    b = (float) (((double) b) * ((double) t));
-    z = (float) (((double) z) * ((double) t));
-    t = lbl_80562FD4;
-    y = -x;
-    v = c;
-    u = b;
-    x = t - arg2;
-    a = b;
-    b = z;
-    goto check;
-  }
+  i = 0;
+  off = arg2 * 0;
+  x = lbl_80562FB0 - arg2;
+  t = lbl_80562FD8;
+  a = arg1[0];
+  b = arg1[1];
+  c = (float) ((0, ((double) a) * ((double) t)));
+  z = arg1[2];
+  b = (float) (((double) b) * ((double) t));
+  z = (float) (((double) z) * ((double) t));
+  t = lbl_80562FD4;
+  y = -x;
+  v = c;
+  u = b;
+  x = t - arg2;
+  a = b;
+  b = z;
+  goto check;
   loop:
   r4 = *((int *) (((char *) arg0) + 4));
 
@@ -938,7 +890,7 @@ void fn_801F63F0(void *arg0, float *arg1, float arg2)
   t = *((float *) q); t = t * y;
   a = v + c; b = *((float *) (((char *) p) + 4)); b = b * x;
   z = *((float *) (((char *) p) + 8)); z = z * x;
-  t = t + a;
+  t = a + t;
   *((float *) q) = t; c = *((float *) (((char *) q) + 4));
   c = c * y; b = u + b; z = v + z;
   *((float *) (((char *) (((char *) r0) + off)) + 4)) = b + c;
@@ -962,8 +914,8 @@ extern float lbl_80562FD8;
 #pragma scheduling invalid_target
 void fn_801F64E4(void *arg0, float *arg1, float arg2)
 {
-  float sp10;
   float spC;
+  float sp10;
   float f10;
   float sp8;
   float f0;
@@ -984,6 +936,7 @@ void fn_801F64E4(void *arg0, float *arg1, float arg2)
   void *r5;
   void *r8;
   float *p4;
+  float temp;
   r7 = 0;
   r6 = 0;
   f9 = lbl_80562FD4 - arg2;
@@ -997,29 +950,23 @@ void fn_801F64E4(void *arg0, float *arg1, float arg2)
     r8 = ((char *) r5) + r6;
     r5 = ((char *) r0) + r6;
     f3 = *((float *) r8);
-    f1 = *((float *) (((char *) r0) + r6));
     f0 = *p4;
-    f2 = f0 * lbl_80562FD8;
     f8 = f3 * f9;
-    f3 = *((float *) (((char *) r8) + 4));
-    f1 = f1 * f10;
+    temp = *((float *) (((char *) r8) + 4));
+    f3 = temp;
+    f1 = (*((float *) (((char *) r0) + r6))) * f10;
     f0 = *((float *) (((char *) r5) + 4));
     f7 = f3 * f9;
-    f4 = f0 * f10;
-    f6 = *((float *) (((char *) r8) + 8));
     f5 = f8 + f1;
-    f3 = *((float *) (((char *) r5) + 8));
-    f1 = p4[1];
-    __repair_f0_2 = p4[2];
-    f6 = f6 * f9;
-    f3 = f3 * f10;
+    f6 = (*((float *) (((char *) r8) + 8))) * f9;
+    f3 = (*((float *) (((char *) r5) + 8))) * f10;
     sp8 = f8;
-    f2 = f5 + f2;
-    f4 = f4 + f7;
-    f1 = f1 * lbl_80562FD8;
+    f2 = f5 + (f0 * lbl_80562FD8);
+    f4 = (f0 * f10) + f7;
+    f1 = (p4[1]) * lbl_80562FD8;
     *((float *) (((char *) r0) + r6)) = f2;
-    f3 = f6 + f3;
-    __repair_f0_2 = __repair_f0_2 * lbl_80562FD8;
+    f3 = f3 + f6;
+    __repair_f0_2 = (p4[2]) * lbl_80562FD8;
     f1 = f4 + f1;
     spC = f7;
     __repair_f0_2 = f3 + __repair_f0_2;
@@ -1726,11 +1673,11 @@ void fn_801F7400(void *out, void *base, void *obj)
   t6 = dstF[14];
   dstI[1] = c14;
   t5 = t6 + dstF[8];
+  sum1 = t7 - dstF[1];
   t8 = dstF[6] + dstF[12];
+  sum2 = t5 - dstF[2];
   sum0 = t8 - dstF[0];
   dstI[2] = c18;
-  sum1 = t7 - dstF[1];
-  sum2 = t5 - dstF[2];
   dstI[3] = c1C;
   dstI[9] = b1C;
   dstI[15] = a1C;
