@@ -211,7 +211,7 @@ extern float lbl_80564100, lbl_80564104;
  * the 0xA4-entry table at +4 is interpolated toward 0x80/0x80/0x80/0 by the
  * resulting factor and the updated level is written to +0x294, with +0x298 and
  * the trailing bytes at +0x2A0 cleared. */
-void fn_802799EC(void *arg0, float amount) {
+void carStateFadeColors(void *arg0, float amount) {
     unsigned char *p;
     unsigned char *base;
     float current;

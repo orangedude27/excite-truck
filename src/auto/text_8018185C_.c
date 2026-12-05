@@ -453,7 +453,7 @@ extern float lbl_80561D0C;
 extern float lbl_80561CFC;
 extern float randFloatInRange(int, float, float);
 extern float fn_802798E8(int);
-extern void fn_802799EC(int, float);
+extern void carStateFadeColors(int, float);
 #pragma push
 #pragma processor 750
 #pragma dont_inline on
@@ -468,7 +468,7 @@ void fn_80181EAC(int object) {
     randomLower = randFloatInRange(4, lbl_80561D0C, lbl_80561CFC);
     currentValue = fn_802798E8(object);
     if ((currentValue > randomUpper) && (currentValue > randomLower))
-        fn_802799EC(object, currentValue - randomLower);
+        carStateFadeColors(object, currentValue - randomLower);
 }
 void fn_80181F30(void) {
     /* Reset vehicle/audio state, read AXFX LFO config mode, and initialize related subsystems. */
