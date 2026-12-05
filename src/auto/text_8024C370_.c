@@ -725,7 +725,7 @@ void drawMessageWidget(struct MessageWidget *widget) {
     drawSolidRect((void *)-0x2FC1, cursorX - lbl_80563930, y, lbl_80563930 + cursorX, y - (float)widget->height, lbl_80563940);
 }
 #pragma scheduling on
-extern float lbl_80563948, lbl_80563944, lbl_8056394C;
+extern float lbl_80563948, lbl_80563944, fTextPad;
 extern char strBackspace;
 extern char msgKeyShiftLower[], msgKeyShiftUpper[];
 #pragma push
@@ -735,7 +735,7 @@ void keyboardRefreshText(void *keyboard) {
     /* On-screen keyboard: recompute the text scale at +0x84 from the measured
        width of "BS" and the font's glyph height, then reset SHIFT to uppercase
        and copy its localized label into the 10-byte buffer at +0x6D. */
-    extern float lbl_8056394C;
+    extern float fTextPad;
     extern char strBackspace;
     extern char msgKeyShiftLower[], msgKeyShiftUpper[];
     extern int fn_80232B70(int);
@@ -756,14 +756,14 @@ void keyboardRefreshText(void *keyboard) {
     countScale = (float)*(int *)((char *)keyboard + 0xC) / 10.0f;
     heightTerm = (float)*(int *)((char *)keyboard + 0x10) * quarter;
 
-    countScale = (countScale - lbl_8056394C) /
+    countScale = (countScale - fTextPad) /
           (*(float *)((char *)keyboard + 0x84) *
            ((float (*)(int, const char *, float, float))getTextWidth)(
                *(int *)((char *)keyboard + 0x78), &strBackspace,
                *(float *)((char *)keyboard + 0x88), quarter));
 
     fontHeight = fn_80232B70(*(int *)((char *)keyboard + 0x78));
-    heightScaled = heightTerm - lbl_8056394C;
+    heightScaled = heightTerm - fTextPad;
     fontHeightF = (float)fontHeight;
     scale = heightScaled / fontHeightF;
 
