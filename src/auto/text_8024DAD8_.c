@@ -2412,7 +2412,7 @@ void *fn_802522A8(void *arg0, s32 deleteFlags) {
     }
     return arg0;
 }
-static inline void fn_80252320_copy(char *src, s32 count, char *dst) {
+static inline void boundedStrCopy(char *src, s32 count, char *dst) {
     while ((signed char)(*dst++ = *src++) != 0) {
         if (--count <= 0) {
             dst[-1] = 0;
@@ -2455,7 +2455,7 @@ copied1:
     record->flag41 = arg3;
     if (arg3 != 0) {
         src = (char *)fn_80019098(arg1);
-        fn_80252320_copy(src, 0x20, record->name2);
+        boundedStrCopy(src, 0x20, record->name2);
     } else {
         char *d;
         d = record->name2;
