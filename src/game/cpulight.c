@@ -372,10 +372,10 @@ extern void setupCpuLightPositionsMode1(int,int);
     }
 }
 
-extern void cpulightBindPositionArray(int,int);
+extern void setupCpuLightPositionsMode0(int,int);
 /* Sets up the GX position vertex array (GX_VA_POS, XYZ floats, GX_INDEX16) when the
  * cached buffer changes, then flushes the new buffer from the data cache. */
-void cpulightBindPositionArray(int positionArray, int vertexCount) {
+void setupCpuLightPositionsMode0(int positionArray, int vertexCount) {
     if ((void *)gCpuLightCachedPositionArray != (void *)positionArray) {
         gCpuLightCachedPositionArray = (void *)positionArray;
         gCpuLightCachedVertexCount = (void *)vertexCount;
@@ -567,7 +567,7 @@ void drawCpuLightIndexedMode0(int positionArray, int vertexCount, unsigned short
     int idx;
     volatile unsigned short *fifo = (volatile unsigned short *)0xCC008000;
     cpulightSetupGxForMode(0);
-    cpulightBindPositionArray(positionArray, vertexCount);
+    setupCpuLightPositionsMode0(positionArray, vertexCount);
     while (indexListSize > 0) {
         runLength = *indexList;
         indexList++;
