@@ -460,6 +460,7 @@ void WavePlayer::UpdateWavePacket() {
     mLoopSetFlag = false;
 }
 
+// Update the audio buffer for every WavePlayer in the global player list.
 void WavePlayer::detail_UpdateBufferAllPlayers() {
     for (WavePlayerList::Iterator it = sPlayerList.GetBeginIter(); it != sPlayerList.GetEndIter();) {
         WavePlayerList::Iterator currIt = it++;
