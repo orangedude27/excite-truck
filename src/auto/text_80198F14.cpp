@@ -2614,41 +2614,41 @@ extern "C" void fn_8019F03C(void* sphereShape) {
 }
 #undef gZeroFloat
 
-extern "C" void dispatchShapeCollision(void *arg0, void *arg1) {
+/* Run the collision handler for a shape, chosen by its 4-char type tag at +0x18; RAGD is ignored and an unknown tag panics. */ extern "C" void dispatchShapeCollision(void *object, void *shape) {
     /* Dispatch a collision/shape query by the 4-character type tag stored at arg1+0x18. */
     struct DispatchA { virtual void v0(); virtual void v1(); virtual void Call(void *); };
     struct DispatchB { virtual void u0(); virtual void u1(); virtual void Call(void *); };
     struct DispatchC { virtual void w0(); virtual void w1(); virtual void Call(void *); };
-    s32 type = *(s32 *)((u8 *)arg1 + 0x18);
-    switch (type) {
+    s32 shapeType = *(s32 *)((u8 *)shape + 0x18);
+    switch (shapeType) {
     case 'FLSR':
-        fn_8019CE4C(arg0, arg1);
+        fn_8019CE4C(object, shape);
         return;
     case 'SPHR':
-        fn_8019B068(arg0, arg1, 0, 0);
+        fn_8019B068(object, shape, 0, 0);
         return;
     case 'TUBE':
-        fn_8019CE3C(arg0, (s32)arg1);
+        fn_8019CE3C(object, (s32)shape);
         return;
     case 'BOX ':
-        fn_8019BD54(arg0, arg1, 0, 0);
+        fn_8019BD54(object, shape, 0, 0);
         return;
     case 'GRUP':
-        ((DispatchB *)arg1)->Call(arg0);
+        ((DispatchB *)shape)->Call(object);
         return;
     case 'RING':
-        fn_8019C854(arg0, arg1);
+        fn_8019C854(object, shape);
         return;
     case 'POLY':
-        ((DispatchA *)arg1)->Call(arg0);
+        ((DispatchA *)shape)->Call(object);
         return;
     case 'PMSH':
-        ((DispatchC *)arg1)->Call(arg0);
+        ((DispatchC *)shape)->Call(object);
         return;
     case 'RAGD':
         break;
     default:
-        Abend_Panic(lbl_803335EC, type);
+        Abend_Panic(lbl_803335EC, shapeType);
         break;
     }
 }
