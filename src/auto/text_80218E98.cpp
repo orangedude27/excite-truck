@@ -4085,7 +4085,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8021E884(void *this_,
 }
 
 #pragma scheduling invalid_target
-extern "C" void *fn_8021EA64(void *self, s32 x, s32 y, s32 width, s32 height, char *textBuffer, s32 columns, s32 rows, s32 unkA8, u8 clearText) {
+extern "C" void *initTextEditWidget(void *self, s32 x, s32 y, s32 width, s32 height, char *textBuffer, s32 columns, s32 rows, s32 unkA8, u8 clearText) {
     extern char lbl_8033E988[];
     extern char lbl_8033D96C[];
     extern char lbl_8033D978[];

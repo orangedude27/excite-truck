@@ -770,7 +770,7 @@ extern "C" s32 fn_8021BEC0(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 fn_8021CA0C(void *, s32, s32, s32, s32, s32);
 extern "C" s32 fn_8021C97C(void *, s32, s32, s32, s32, s32);
 extern "C" char lbl_8055B7B0[];
-extern "C" s32 fn_8021EA64(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern "C" s32 initTextEditWidget(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 fn_80218F34(void *, s32, s32, s32, s32, s32);
 extern "C" s32 fn_80222BDC(void *, void *, s32);
 extern "C" s32 fn_8021E0C0(void *, s32, s32, s32, s32, s32, s32, s32);
@@ -1242,7 +1242,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             (s32)((char *)data + 0x1A0);
         s32 color = child != 0 ? *(s32 *)((char *)child + 0xC) : 0x40;
         void *node = operatorNew(0xA64, lbl_8055B7C0);
-        if (node != 0) node = (void *)fn_8021EA64(node,
+        if (node != 0) node = (void *)initTextEditWidget(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
             *(s32 *)((char *)arg1 + 0x14), 0xA, text, color, 1,
             *(s32 *)((char *)arg1 + 4), 0);
