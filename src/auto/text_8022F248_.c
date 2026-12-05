@@ -173,55 +173,55 @@ void fn_8022F364(void *quad) {
     }
 }
 
-void setCurrentOverlayQuad(arg0)
-void *arg0;
+/* Copies an overlay quad into the current-quad buffer (gCurrentQuad) that createOverlayQuad clones and getCurrentOverlayQuad reads back; the texture index is reset to -1 because the caller is releasing the quad. */ void setCurrentOverlayQuad(quad)
+void *quad;
 {
     /* Copies a 0xB4-byte configuration/state record from arg0 into the global buffer at gCurrentQuad, including fixed fields, a string at +0x3C, and trailing float/byte values. */
     struct Pair { unsigned int a; unsigned int b; };
-    struct Pair *sourcePairs = (struct Pair *)arg0;
-    struct Pair *destPairs = (struct Pair *)gCurrentQuad;
-    unsigned int *sourceWords = (unsigned int *)arg0;
-    float value;
-    unsigned char byteValue;
+    struct Pair *srcPairs = (struct Pair *)quad;
+    struct Pair *dstPairs = (struct Pair *)gCurrentQuad;
+    unsigned int *srcWords = (unsigned int *)quad;
+    float field;
+    unsigned char flagByte;
 
-    destPairs[0] = sourcePairs[0];
-    destPairs[1] = sourcePairs[1];
-    destPairs[2] = sourcePairs[2];
-    destPairs[3] = sourcePairs[3];
-    destPairs[4].a = sourceWords[8];
-    *(struct Pair *)((char *)destPairs + 0x24) = *(struct Pair *)((char *)sourcePairs + 0x24);
-    destPairs[5].b = sourceWords[11];
-    destPairs[6].a = (unsigned int)-1;
-    destPairs[6].b = sourceWords[13];
-    destPairs[7].a = sourceWords[14];
-    strcpy((char *)gCurrentQuad + 0x3c, (char *)arg0 + 0x3c);
-    value = *(float *)((char *)arg0 + 0x7c);
-    *(float *)((char *)gCurrentQuad + 0x7c) = value;
-    *(unsigned int *)((char *)gCurrentQuad + 0x80) = *(unsigned int *)((char *)arg0 + 0x80);
-    *(unsigned int *)((char *)gCurrentQuad + 0x84) = *(unsigned int *)((char *)arg0 + 0x84);
-    *(unsigned int *)((char *)gCurrentQuad + 0x88) = *(unsigned int *)((char *)arg0 + 0x88);
-    value = *(float *)((char *)arg0 + 0x8c);
-    *(float *)((char *)gCurrentQuad + 0x8c) = value;
-    value = *(float *)((char *)arg0 + 0x90);
-    *(float *)((char *)gCurrentQuad + 0x90) = value;
-    value = *(float *)((char *)arg0 + 0x94);
-    *(float *)((char *)gCurrentQuad + 0x94) = value;
-    value = *(float *)((char *)arg0 + 0x98);
-    *(float *)((char *)gCurrentQuad + 0x98) = value;
-    byteValue = *((unsigned char *)arg0 + 0x9c);
-    *((unsigned char *)gCurrentQuad + 0x9c) = byteValue;
-    byteValue = *((unsigned char *)arg0 + 0x9d);
-    *((unsigned char *)gCurrentQuad + 0x9d) = byteValue;
-    value = *(float *)((char *)arg0 + 0xa0);
-    *(float *)((char *)gCurrentQuad + 0xa0) = value;
-    value = *(float *)((char *)arg0 + 0xa4);
-    *(float *)((char *)gCurrentQuad + 0xa4) = value;
-    value = *(float *)((char *)arg0 + 0xa8);
-    *(float *)((char *)gCurrentQuad + 0xa8) = value;
-    value = *(float *)((char *)arg0 + 0xac);
-    *(float *)((char *)gCurrentQuad + 0xac) = value;
-    value = *(float *)((char *)arg0 + 0xb0);
-    *(float *)((char *)gCurrentQuad + 0xb0) = value;
+    dstPairs[0] = srcPairs[0];
+    dstPairs[1] = srcPairs[1];
+    dstPairs[2] = srcPairs[2];
+    dstPairs[3] = srcPairs[3];
+    dstPairs[4].a = srcWords[8];
+    *(struct Pair *)((char *)dstPairs + 0x24) = *(struct Pair *)((char *)srcPairs + 0x24);
+    dstPairs[5].b = srcWords[11];
+    dstPairs[6].a = (unsigned int)-1;
+    dstPairs[6].b = srcWords[13];
+    dstPairs[7].a = srcWords[14];
+    strcpy((char *)gCurrentQuad + 0x3c, (char *)quad + 0x3c);
+    field = *(float *)((char *)quad + 0x7c);
+    *(float *)((char *)gCurrentQuad + 0x7c) = field;
+    *(unsigned int *)((char *)gCurrentQuad + 0x80) = *(unsigned int *)((char *)quad + 0x80);
+    *(unsigned int *)((char *)gCurrentQuad + 0x84) = *(unsigned int *)((char *)quad + 0x84);
+    *(unsigned int *)((char *)gCurrentQuad + 0x88) = *(unsigned int *)((char *)quad + 0x88);
+    field = *(float *)((char *)quad + 0x8c);
+    *(float *)((char *)gCurrentQuad + 0x8c) = field;
+    field = *(float *)((char *)quad + 0x90);
+    *(float *)((char *)gCurrentQuad + 0x90) = field;
+    field = *(float *)((char *)quad + 0x94);
+    *(float *)((char *)gCurrentQuad + 0x94) = field;
+    field = *(float *)((char *)quad + 0x98);
+    *(float *)((char *)gCurrentQuad + 0x98) = field;
+    flagByte = *((unsigned char *)quad + 0x9c);
+    *((unsigned char *)gCurrentQuad + 0x9c) = flagByte;
+    flagByte = *((unsigned char *)quad + 0x9d);
+    *((unsigned char *)gCurrentQuad + 0x9d) = flagByte;
+    field = *(float *)((char *)quad + 0xa0);
+    *(float *)((char *)gCurrentQuad + 0xa0) = field;
+    field = *(float *)((char *)quad + 0xa4);
+    *(float *)((char *)gCurrentQuad + 0xa4) = field;
+    field = *(float *)((char *)quad + 0xa8);
+    *(float *)((char *)gCurrentQuad + 0xa8) = field;
+    field = *(float *)((char *)quad + 0xac);
+    *(float *)((char *)gCurrentQuad + 0xac) = field;
+    field = *(float *)((char *)quad + 0xb0);
+    *(float *)((char *)gCurrentQuad + 0xb0) = field;
 }
 
 /*
