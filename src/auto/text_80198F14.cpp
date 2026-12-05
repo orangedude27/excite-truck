@@ -5219,7 +5219,7 @@ extern int fn_8019A788(void *, int, void *, void *, int, int, float, float, floa
 #pragma fp_contract off
 #pragma scheduling on
 #pragma use_lmw_stmw off
-extern "C" void fn_801A38E4(int arg0, void *arg1) {
+extern "C" void resolveObstacleShapeContacts(int arg0, void *arg1) {
     u8 *base = (u8 *)arg1;
     f32 q[3];
     f32 n1[3];
