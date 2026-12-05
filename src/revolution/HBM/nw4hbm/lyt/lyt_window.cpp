@@ -189,6 +189,8 @@ inline void SetFrameTexExtent(math::VEC2* texCds, const Size& polSize, const Siz
 namespace nw4hbm {
 namespace lyt {
 
+// Construct a Window from a serialized res::Window resource block, inflating its
+// content and material and duplicating its animation frames.
 Window::Window(const res::Window* pBlock, const ResBlockSet& resBlockSet) :
     Pane(pBlock) {
     mContentInflation = pBlock->inflation;
