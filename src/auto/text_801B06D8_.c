@@ -627,29 +627,29 @@ extern "C" s32 compareDeitySlotRank(const void *aSlotIndex, const void *bSlotInd
         virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
         virtual void d12(); virtual void d13(); virtual void *getRankData();
     };
-    u32 idxA = *(const u32 *)aSlotIndex;
+    u32 slotIndexA = *(const u32 *)aSlotIndex;
     u32 cutoff = *(u32 *)&sDeitySlotCutoff;
-    u32 offA = idxA << 7;
+    u32 slotOffsetA = slotIndexA << 7;
     void *base = *(void **)&sDeitySlotTable;
-    u32 idxB = *(const u32 *)bSlotIndex;
-    u32 offB = idxB << 7;
-    DeitySlot *slotA = (DeitySlot *)((u8 *)base + offA);
-    DeitySlot *slotB = (DeitySlot *)((u8 *)base + offB);
-    u32 flaggedA;
-    u32 flaggedB;
-    s32 scheduledA;
-    s32 scheduledB;
-    s32 keyA;
-    s32 keyB;
+    u32 slotIndexB = *(const u32 *)bSlotIndex;
+    u32 slotOffsetB = slotIndexB << 7;
+    DeitySlot *slotA = (DeitySlot *)((u8 *)base + slotOffsetA);
+    DeitySlot *slotB = (DeitySlot *)((u8 *)base + slotOffsetB);
+    u32 pastCutoffA;
+    u32 pastCutoffB;
+    s32 scheduledTimeA;
+    s32 scheduledTimeB;
+    s32 sortKeyA;
+    s32 sortKeyB;
     cutoff += 1;
-    flaggedA = (u32)__cntlzw(*(u32 *)((u8 *)slotA + 0x68) - cutoff) >> 5;
-    flaggedB = (u32)__cntlzw(*(u32 *)((u8 *)slotB + 0x68) - cutoff) >> 5;
-    keyA = *(s32 *)((u8 *)slotA->getRankData() + 0x10);
-    keyB = *(s32 *)((u8 *)slotB->getRankData() + 0x10);
-    scheduledA = *(s32 *)((u8 *)slotA + 0x74);
-    scheduledB = *(s32 *)((u8 *)slotB + 0x74);
-    if (flaggedA == 0) goto fallback;
-    if (flaggedB == 0) goto fallback;
+    pastCutoffA = (u32)__cntlzw(*(u32 *)((u8 *)slotA + 0x68) - cutoff) >> 5;
+    pastCutoffB = (u32)__cntlzw(*(u32 *)((u8 *)slotB + 0x68) - cutoff) >> 5;
+    sortKeyA = *(s32 *)((u8 *)slotA->getRankData() + 0x10);
+    sortKeyB = *(s32 *)((u8 *)slotB->getRankData() + 0x10);
+    scheduledTimeA = *(s32 *)((u8 *)slotA + 0x74);
+    scheduledTimeB = *(s32 *)((u8 *)slotB + 0x74);
+    if (pastCutoffA == 0) goto fallback;
+    if (pastCutoffB == 0) goto fallback;
     {
         f32 scoreA = *(f32 *)((u8 *)slotA + 0x70);
         f32 scoreB = *(f32 *)((u8 *)slotB + 0x70);
@@ -659,10 +659,10 @@ extern "C" s32 compareDeitySlotRank(const void *aSlotIndex, const void *bSlotInd
         return -1;
     }
 fallback:
-    if (flaggedA == 0 && flaggedB == 0) goto compare_keys;
-    return flaggedA ? -1 : 1;
+    if (pastCutoffA == 0 && pastCutoffB == 0) goto compare_keys;
+    return pastCutoffA ? -1 : 1;
 compare_keys:
-    return keyA == keyB ? scheduledB - scheduledA : keyB - keyA;
+    return sortKeyA == sortKeyB ? scheduledTimeB - scheduledTimeA : sortKeyB - sortKeyA;
 }
 #pragma pop
 #pragma scheduling on
