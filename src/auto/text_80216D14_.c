@@ -1,6 +1,6 @@
 #include "include/MSL/stddef.h"
 // Code of main that had no source file yet: decomp.wtf gave it this one.
-extern float lbl_80563490;
+extern float uiMenuZero;
 extern void Abend_Log(const char *, ...);
 struct Rec80216 { int w[12]; float f[3]; };
 struct Pair80216 { unsigned int a, b; };
@@ -616,7 +616,7 @@ extern "C" void UiGroup_ProcessKey(void *menuGroup, int key) {
             fn_80218E08(menuGroup, key);
             return;
         }
-        timerLimit = lbl_80563490; /* 0.0f */
+        timerLimit = uiMenuZero; /* 0.0f */
         cursor = (char *)group;
         i = 0;
         while (i < group->widgetCount) {
@@ -655,7 +655,7 @@ extern "C" void fn_802179A0(void *menuGroup) {
     if (group->current != 0) index = fn_802182F0(menuGroup, group->current);
     else index = 0;
     if (index < 0) goto error;
-    timerLimit = lbl_80563490; /* 0.0f */
+    timerLimit = uiMenuZero; /* 0.0f */
     step = 0;
     goto check;
 loop:
@@ -717,7 +717,7 @@ extern "C" void fn_80217AC0(void *menuGroup) {
     currentWidget = *(int *)(base + 0x450);
     if (currentWidget != 0) scan = fn_802182F0(menuGroup, (void *)currentWidget);
     else scan = 0;
-    threshold = lbl_80563490;
+    threshold = uiMenuZero;
     for (i = 0; i < *(int *)(base + 0x430) - 1; i++) {
         char *entry;
         void *widget;
@@ -794,7 +794,7 @@ void fn_80217C4C(void *arg0) {
     int i;
     count = *(int *)(base + 0x494);
     if (1 > count) return;
-    threshold = lbl_80563490;
+    threshold = uiMenuZero;
     cursor = base;
     selectedIndex = -1;
     selectableCount = 0;
@@ -816,7 +816,7 @@ void fn_80217C4C(void *arg0) {
     {
         int nextIndex = -1;
         int step;
-        threshold = lbl_80563490;
+        threshold = uiMenuZero;
         for (step = 1; step < count; step++) {
             int scanIndex = (selectedIndex + step) % count;
             char *scan = base + scanIndex * 8;
@@ -872,7 +872,7 @@ void selectPreviousMenuEntry(void *arg0) {
     int i;
     float entryTimer;
     if (1 > count) return;
-    threshold = lbl_80563490; /* 0.0f */
+    threshold = uiMenuZero; /* 0.0f */
     cursor = base + count * 8;
     selectedIndex = -1;
     selectableCount = 0;
@@ -896,7 +896,7 @@ first_test:
     {
         int prevIndex = -1;
         int step;
-        threshold = lbl_80563490; /* 0.0f */
+        threshold = uiMenuZero; /* 0.0f */
         for (step = 1; step < count; step++) {
             int scanIndex = (selectedIndex + count - step) % count;
             char *scan = base + scanIndex * 8;
@@ -954,7 +954,7 @@ int fn_80217EC0(void *arg0, int arg1, int arg2) {
         if (*(int *)((char *)arg0 + 0x498) == *(int *)(scan + 0x4A0))
             last = keyIndex;
     }
-    threshold = lbl_80563490;
+    threshold = uiMenuZero;
     item = *(char **)((char *)arg0 + last * 8 + 0x4A4);
     best = 100000;
     bestIndex = last;
@@ -1185,7 +1185,7 @@ checkFirst:
             entryObject = *(void **)(entryScan + 0x4A4);
             if (*(unsigned char *)((char *)entryObject + 0x1B) != 0) {
                 int matched = (*(unsigned char *)((char *)entryObject + 0x1A) != 0) ||
-                              (*(float *)((char *)entryObject + 0x20) >= lbl_80563490);
+                              (*(float *)((char *)entryObject + 0x20) >= uiMenuZero);
                 if (matched) {
                     foundActiveEntry = 1;
                     break;
@@ -1227,7 +1227,7 @@ extern "C" void fn_80218464(void *group) {
     }
 }
 #pragma cplusplus off
-extern float lbl_80563490;
+extern float uiMenuZero;
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
@@ -1288,11 +1288,11 @@ extern void *getCurrentUIContext(void);
     base=arg0;
     if (*(void **)((char*)base+8)) {
         screenToCentered(&x,&y,0,0);
-        gxDrawPictureAt(*(void **)((char*)base+8),0,x,y,lbl_80563490);
+        gxDrawPictureAt(*(void **)((char*)base+8),0,x,y,uiMenuZero);
     } else if(fn_80215228() && !*(unsigned char *)((char*)base+0xde4)) {
         setSavedFadeColor(0xff000000); HomeMenu_applySavedFade(3);
     }
-    zero=lbl_80563490; one=lbl_80563494; limit=lbl_80563498;
+    zero=uiMenuZero; one=lbl_80563494; limit=lbl_80563498;
     entry=base; current=-1;
     for(i=0;i<*(int *)((char*)base+0x430);entry=(void*)((char*)entry+4),i++) {
         int active=0;
