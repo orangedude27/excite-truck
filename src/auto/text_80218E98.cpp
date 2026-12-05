@@ -2205,7 +2205,7 @@ extern "C" void *fn_8021B9AC(void *self, void *desc, s32 arg2, s32 arg3) {
     return self;
 }
 
-extern "C" char lbl_8055B878;
+extern "C" char SAMPLE_TEXT_FOO;
 extern "C" void fn_8022D924(void *, s32);
 /* Initializes a render/texture setup record (arg0) with stride/sizing derived from format flags and calls setup helpers. */
 extern "C" void initColumnWidget(void *setup, s32 width, s32 arg2, s32 buffer, s32 arg4, void *data,
@@ -2245,7 +2245,7 @@ extern "C" void initColumnWidget(void *setup, s32 width, s32 arg2, s32 buffer, s
 
     stride = fn_8022A86C(params);
     *(s32 *)((u8 *)setup + 0x244) = stride;
-    stride = UIStyle_getTextHeight(stride, &lbl_8055B878) - 0x17;
+    stride = UIStyle_getTextHeight(stride, &SAMPLE_TEXT_FOO) - 0x17;
     *(s32 *)((u8 *)setup + 0x260) = stride / 2;
     fn_80219440(setup, 0, (u8 *)buffer + 0x24, 4);
     fn_8022D924((void *)buffer, arg2 / height);
