@@ -271,7 +271,7 @@ extern "C" void fn_8001DF08(s32 playerIndex, s32 stars) {
 #pragma scheduling invalid_target
 /* Refresh the overheat HUD overlay for the given racer (its virtual apply method). */
 extern "C" void fn_8001DF84(s32 playerIndex) {
-    void *overlay = sHudOverlays[OVERLAY_OVERHEAT];
+    void *overlay = hudOverlays[OVERLAY_OVERHEAT];
     ((CollisionEntry *)overlay)->apply(playerIndex, 0);
 }
 #pragma scheduling invalid_target
