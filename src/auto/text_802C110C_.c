@@ -122,7 +122,7 @@ void *fn_802C120C(void) {
     fn_802C1180(record);
     return record;
 }
-void initTreeHit(void) {
+/* Start the tree-hit subsystem for a new level: arena handle block, treehittree list, dispatch registration, 16 class slots and 8 hit records cleared. */ void initTreeHit(void) {
     /* Start the treehit
      * subsystem for a new level: take the tree-handle block off the scratch
      * arena, allocate the "treehittree" tree list, put this subsystem's dispatch
