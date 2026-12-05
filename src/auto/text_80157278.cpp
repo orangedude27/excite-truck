@@ -4291,48 +4291,51 @@ extern "C" s32 fn_8015E108(void) {
     return 0;
 }
 
-extern "C" void *destroyArrayTracker(void *arg0, s32 arg1) {
-    /* Destructor: destroy items in the owned list, destroy/free subobject at +0x50, clear fields, optionally free self. */
+extern "C" void *destroyArrayTracker(void *groupRef, s32 freeSelf) {
+    /* ArrayTracker destructor: install the class vtable, destroy every owned bonus
+       tracker, destroy and free the counter-sound holder at +0x50 (its two sounds
+       at +0 and +4), clear the tracker array/count/capacity, and free the group
+       itself when freeSelf > 0. */
     struct Item { virtual void destroy(s32); };
     extern char sArrayTrackerVTable[];
-    void *obj = arg0;
-    Item *offset;
-    s32 count;
-    if (obj != 0) {
-        *(void **)obj = sArrayTrackerVTable;
-        count = 0;
-        offset = (Item *)0;
+    void *group = groupRef;
+    Item *slot;
+    s32 index;
+    if (group != 0) {
+        *(void **)group = sArrayTrackerVTable;
+        index = 0;
+        slot = (Item *)0;
         goto loop_test;
 loop_body:
         {
-            Item **list = *(Item ***)((char *)obj + 4);
-            Item *item = *(Item **)((char *)list + (u32)offset);
-            if (item != 0) item->destroy(1);
+            Item **trackers = *(Item ***)((char *)group + 4);
+            Item *tracker = *(Item **)((char *)trackers + (u32)slot);
+            if (tracker != 0) tracker->destroy(1);
         }
-        offset = (Item *)((u8 *)offset + 4);
-        count += 1;
+        slot = (Item *)((u8 *)slot + 4);
+        index += 1;
 loop_test:
-        if (count < *(s32 *)((char *)obj + 8)) goto loop_body;
-        offset = *(Item **)((char *)obj + 0x50);
-        if (offset != 0) {
-            Item *second = *(Item **)((char *)offset + 4);
-            if (second != 0) { if (second != 0) second->destroy(1); }
+        if (index < *(s32 *)((char *)group + 8)) goto loop_body;
+        slot = *(Item **)((char *)group + 0x50);
+        if (slot != 0) {
+            Item *secondChild = *(Item **)((char *)slot + 4);
+            if (secondChild != 0) { if (secondChild != 0) secondChild->destroy(1); }
             {
-                Item *first = *(Item **)offset;
-                if (first != 0) { if (first != 0) first->destroy(1); }
+                Item *firstChild = *(Item **)slot;
+                if (firstChild != 0) { if (firstChild != 0) firstChild->destroy(1); }
             }
-            fn_80128668(offset);
+            fn_80128668(slot);
         }
-        if ((u32)obj + 4 != 0) {
-            if ((u32)obj + 4 != 0) {
-                *(u32 *)((char *)obj + 4) = 0;
-                *(u32 *)((char *)obj + 8) = 0;
-                *(u32 *)((char *)obj + 0xC) = 0;
+        if ((u32)group + 4 != 0) {
+            if ((u32)group + 4 != 0) {
+                *(u32 *)((char *)group + 4) = 0;
+                *(u32 *)((char *)group + 8) = 0;
+                *(u32 *)((char *)group + 0xC) = 0;
             }
         }
-        if (arg1 > 0) fn_80128668(obj);
+        if (freeSelf > 0) fn_80128668(group);
     }
-    return obj;
+    return group;
 }
 
 #pragma use_lmw_stmw off
