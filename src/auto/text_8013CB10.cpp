@@ -3290,47 +3290,47 @@ extern "C" f32 fn_8001DAE8(void *);
 extern "C" f32 fn_8013CB3C(void);
 extern "C" void fn_8001DAE8_2(void *, f32);
 #pragma scheduling on
-extern "C" s32 suddenDeathAdjustLevel(void *entity, f32 delta) {
-    /* SuddenDeath_AdjustLevel: while sudden-death mode is active, nudge the
-     * entity's 0..1 level (+0x94) by delta/5. An increase is recorded at +0xEC;
-     * when the level decays back to zero from a nonzero value, flush the pending
-     * event counters and return 0. */
-    s32 result = 1;
+extern "C" s32 suddenDeathAdjustLevel(void *zone, f32 delta) {
+    /* SuddenDeath_AdjustLevel: while sudden-death mode is on, move the zone's 0..1
+     * progress level (+0x94) by delta/5 and record an increase at +0xEC. When the
+     * level decays back to zero from a nonzero value, flush the zone's pending
+     * event counters and return 0; otherwise return 1. */
+    s32 stillActive = 1;
     if (lbl_8055E1BC != 0) {
-        u8 *data = (u8 *)entity;
-        f32 oldValue = *(f32 *)(data + 0x94);
-        f32 newValue = lbl_805614AC;
-        newValue = (newValue < (oldValue + delta / lbl_8056149C)) ? newValue : (oldValue + delta / lbl_8056149C);
-        newValue = (newValue > lbl_805614A4) ? newValue : lbl_805614A4;
-        *(f32 *)(data + 0x94) = newValue;
-        if (oldValue < (f32)(f64)newValue) {
-            *(f32 *)(data + 0xEC) = (f32)(f64)newValue - oldValue;
+        u8 *base = (u8 *)zone;
+        f32 oldLevel = *(f32 *)(base + 0x94);
+        f32 newLevel = lbl_805614AC;
+        newLevel = (newLevel < (oldLevel + delta / lbl_8056149C)) ? newLevel : (oldLevel + delta / lbl_8056149C);
+        newLevel = (newLevel > lbl_805614A4) ? newLevel : lbl_805614A4;
+        *(f32 *)(base + 0x94) = newLevel;
+        if (oldLevel < (f32)(f64)newLevel) {
+            *(f32 *)(base + 0xEC) = (f32)(f64)newLevel - oldLevel;
             goto done;
         }
-        newValue = (f32)__fabs((f64)(f32)(f64)newValue);
+        newLevel = (f32)__fabs((f64)(f32)(f64)newLevel);
         {
-            s32 nearZero = newValue <= *(f32 *)&lbl_80558DC4;
-            if (nearZero == 0) goto done;
+            s32 decayedToZero = newLevel <= *(f32 *)&lbl_80558DC4;
+            if (decayedToZero == 0) goto done;
         }
-        oldValue = (f32)__fabs((f64)oldValue);
-        if (oldValue <= *(f32 *)&lbl_80558DC4) goto done;
+        oldLevel = (f32)__fabs((f64)oldLevel);
+        if (oldLevel <= *(f32 *)&lbl_80558DC4) goto done;
         {
-            s32 count = *(volatile s32 *)(data + 0xE4);
-            if (count > 0) {
-                *(s32 *)(data + 0xF4) = count;
-                *(f32 *)(data + 0xF0) = fn_8013CB3C();
-                *(volatile s32 *)(data + 0xE4) = 0;
+            s32 pendingCount = *(volatile s32 *)(base + 0xE4);
+            if (pendingCount > 0) {
+                *(s32 *)(base + 0xF4) = pendingCount;
+                *(f32 *)(base + 0xF0) = fn_8013CB3C();
+                *(volatile s32 *)(base + 0xE4) = 0;
             }
-            count = *(volatile s32 *)(data + 0x100);
-            if (count > 0) *(f32 *)(data + 0xD4) = fn_8001DAE8(data + 0xD0);
-            *(volatile s32 *)(data + 0x100) = 0;
-            *(f32 *)(data + 0xAC) = fn_8001DAE8(data + 0xA8);
-            if (lbl_8055E1BC == 0) *(u8 *)(data + 0xF8) = 1;
-            result = 0;
+            pendingCount = *(volatile s32 *)(base + 0x100);
+            if (pendingCount > 0) *(f32 *)(base + 0xD4) = fn_8001DAE8(base + 0xD0);
+            *(volatile s32 *)(base + 0x100) = 0;
+            *(f32 *)(base + 0xAC) = fn_8001DAE8(base + 0xA8);
+            if (lbl_8055E1BC == 0) *(u8 *)(base + 0xF8) = 1;
+            stillActive = 0;
         }
     }
 done:
-    return result;
+    return stillActive;
 }
 extern "C" s32 fn_801420D4(void *entity) {
     /* Nonzero when the entity's float field at 0x2690 is meaningfully nonzero,
