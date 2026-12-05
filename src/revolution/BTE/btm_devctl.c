@@ -423,7 +423,7 @@ void btm_read_local_version_complete(UINT8 *p, UINT16 evt_len)
 	btm_get_local_features();
 }
 
-void btm_read_local_features_complete(UINT8 *p, UINT16 evt_len)
+/* HCI "Read Local Supported Features" completion: stores the feature bytes, derives the supported ACL/SCO packet types and default link policy from them, resets security and reports the device up before calling the reset-complete callback. */ void btm_read_local_features_complete(UINT8 *p, UINT16 evt_len)
 {
 	tBTM_DEVCB *p_devcb = &btm_cb.devcb;
 	tBTM_CMPL_CB *p_cb = p_devcb->p_reset_cmpl_cb;
