@@ -29,6 +29,10 @@ ResFont::ResFont() {}
 
 ResFont::~ResFont() {}
 
+// Attach a Revolution Font (RFNT) resource to this ResFont: locate its FINF
+// font-information block (by scanning an already unpacked RFNU file, or by
+// rebuilding a packed RFNT file), make it the resource buffer and set up the
+// reader function for the font's encoding.
 bool ResFont::SetResource(void* brfnt) {
     NW4HBMAssertPointerValid_Line(this, 97);
     NW4HBMAssertPointerValid_Line(brfnt, 98);
