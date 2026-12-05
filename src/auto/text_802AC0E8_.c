@@ -913,7 +913,7 @@ extern void fn_8023895C(void);
 extern void fn_80238B44(int, int, int, int, int);
 extern void fn_80238A80(int, int, int, const char *, ...);
 extern void fn_802389E4(void);
-extern char lbl_80349F84[];
+extern char sAnimViewerIndexFmt[];
 extern char lbl_80349F98[];
 extern int sEmptyName;
 extern void *sAnimViewerAnims[];
@@ -931,7 +931,7 @@ void drawAnimViewerOverlay(void) {
     fn_8023895C();
     fn_80238B44(0, 0, 0x12C, 0x32, 0xC0000000);
     isValidIndex = (sAnimViewerIndex >= 0 && sAnimViewerIndex < (int)sAnimViewerCount);
-    fn_80238A80(10, 10, 0xC0FFFFFF, lbl_80349F84, sAnimViewerIndex, isValidIndex ? sAnimViewerAnims[sAnimViewerIndex] : &sEmptyName);
+    fn_80238A80(10, 10, 0xC0FFFFFF, sAnimViewerIndexFmt, sAnimViewerIndex, isValidIndex ? sAnimViewerAnims[sAnimViewerIndex] : &sEmptyName);
     fn_80238A80(10, 30, 0xC0FFFFFF, lbl_80349F98, elapsedSeconds);
     fn_802389E4();
     if (sAnimViewerIndex >= 0 && sAnimViewerIndex < (int)sAnimViewerCount) {
