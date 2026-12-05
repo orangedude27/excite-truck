@@ -1694,15 +1694,15 @@ extern "C" s32 fn_800A68F0(void *arg0, u32 arg1, s32 *arg2) {
     b = sp8;
     for (i = 0; i < 4; i++) {
         *a = 0;
-        *a = (p[0x1C8] << 16) + p[0x1C6] + ((p[0x1C9] << 24) + (p[0x1C7] << 8));
-        *b = (p[0x1CC] << 16) + p[0x1CA] + ((p[0x1CD] << 24) + (p[0x1CB] << 8));
+        *a = (p[0x1C7] << 8) + p[0x1C6] + (p[0x1C8] << 16) + (p[0x1C9] << 24);
+        *b = (p[0x1CB] << 8) + p[0x1CA] + (p[0x1CC] << 16) + (p[0x1CD] << 24);
         if (*a != 0 && *b != 0) {
             if (i == 0) *arg2 = 1;
         } else if (i == 0) {
             return 2;
         }
-        b++;
         a++;
+        b++;
         p += 0x10;
     }
     a = sp8;
@@ -17465,7 +17465,7 @@ extern "C" void fn_800C2F98(s32 *, s32 *, s32 *);
 extern "C" void fn_800C21D8(s32 *, s32 *);
 extern "C" void fn_800C1E88(const s32 *, const s32 *, s32 *);
 extern "C" void fn_800C1F6C(volatile u32 *, const volatile u32 *, const volatile u32 *);
-extern "C" void fn_800C2090(volatile s32 *, const volatile s32 *, const volatile s32 *);
+extern "C" void combinePairsNegOdd(volatile s32 *, const volatile s32 *, const volatile s32 *);
 extern "C" void fn_800C3088(volatile s32 *, const volatile s32 *, const volatile s32 *, const volatile s32 *);
 extern "C" const s32 lbl_802F3FB8[];
 extern "C" s32 lbl_8031D5C8[];
@@ -17548,7 +17548,7 @@ extern "C" u32 fn_800C0E7C(TransformState800C *self, s32 (*a90)[36], s32 (*a48)[
                 if (!(i & 1))
                     fn_800C1F6C((u32 *)p4, (u32 *)*p90, (u32 *)*p48);
                 else
-                    fn_800C2090(p4, *p90, *p48);
+                    combinePairsNegOdd(p4, *p90, *p48);
                 for (j = 0; j < 18; j++)
                     (*p48)[j] = (*p90)[18 + j];
             }
@@ -17570,7 +17570,7 @@ extern "C" u32 fn_800C0E7C(TransformState800C *self, s32 (*a90)[36], s32 (*a48)[
                 if (!(i & 1))
                     fn_800C1F6C((u32 *)p4, (u32 *)*p90, (u32 *)*p48);
                 else
-                    fn_800C2090(p4, *p90, *p48);
+                    combinePairsNegOdd(p4, *p90, *p48);
                 for (j = 0; j < 18; j++)
                     (*p48)[j] = (*p90)[18 + j];
             }
@@ -17793,7 +17793,7 @@ extern "C" void fn_800C1F6C(volatile u32 *dst, const volatile u32 *a, const vola
     dst[0x440] = a[17] + b[17];
 }
 
-extern "C" void fn_800C2090(volatile s32 *output, const volatile s32 *left, const volatile s32 *right) {
+extern "C" void combinePairsNegOdd(volatile s32 *output, const volatile s32 *left, const volatile s32 *right) {
     /* Add 18 input pairs and store results at 0x40-s32 strides, negating every odd-indexed sum. */
     output[0x000] = left[0] + right[0];
     output[0x040] = -(left[1] + right[1]);
