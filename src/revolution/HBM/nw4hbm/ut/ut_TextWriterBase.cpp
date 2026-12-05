@@ -35,9 +35,10 @@ template <typename charT> void TextWriterBase<charT>::SetLineHeight(f32 lineHeig
 template <typename charT> f32 TextWriterBase<charT>::GetLineHeight() const {
     NW4HBMAssertPointerValid_Line(this, 241);
     const Font* font = GetFont();
-    int linefeed = font ? font->GetLineFeed() : 0;
+    int lineFeed = font ? font->GetLineFeed() : 0;
 
-    return mLineSpace + linefeed * GetScaleV();
+    // Line height = font line feed scaled vertically, plus the extra line space.
+    return mLineSpace + lineFeed * GetScaleV();
 }
 
 template <typename charT> void TextWriterBase<charT>::SetLineSpace(f32 lineSpace) {
