@@ -12973,7 +12973,7 @@ done:
     return result;
 }
 #pragma pop
-s32 getFATTypeFromBootSector(void *bootSector, u32 *clusterCountOut) {
+/* Parse a FAT boot sector (BPB): report the data-cluster count and return the FAT type (0 = FAT12, 1 = FAT16, 2 = FAT32). */ s32 getFATTypeFromBootSector(void *bootSector, u32 *clusterCountOut) {
     /* VFiPFAT_GetTypeFromBootSector: parse a FAT BPB, output its data-cluster count and
      * return the FAT type (0 = FAT12, 1 = FAT16, 2 = FAT32). */
     u8 *bpb = (u8 *)bootSector;
