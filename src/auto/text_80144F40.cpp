@@ -604,9 +604,10 @@ extern "C" f64 lbl_80561600; /* int-to-float conversion bias */
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma dont_inline on
-/* Compute a screen-space coordinate pair from two raw sample fields: interpolate
- * the x field to the screen width and the y field (offset by a time-based range)
- * to the screen height. */
+/* pointerSampleToScreen: map a raw pointer-event sample (x at +4, y at +8) to
+ * 640x480 screen coordinates.  x is interpolated over [0, viewport width] onto
+ * [0, 640]; y is interpolated over a window of 0.75 * viewport width that starts
+ * at half the viewport height minus 0.5 of that window, onto [0, 480]. */
 extern "C" FloatPair80145A24 pointerSampleToScreen(void *sample) {
     struct FWrap { f32 v; } correction;
     f32 screenX = fn_80145A08(lbl_805615D4, (f32)(s32)fn_802C9C48(),
