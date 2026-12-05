@@ -275,7 +275,7 @@ extern "C" u8 lbl_80407580[];
 extern "C" const char lbl_8031E9A0[];
 extern "C" s32 sdCardBusy;
 extern "C" s32 sdLibHeap;
-extern "C" s32 *lbl_8055DD70;
+extern "C" s32 *sdIoctlBuffer;
 extern "C" void *lbl_8055DD7C;
 extern "C" const char lbl_8031B838[];
 extern "C" const char lbl_8031B878[];
@@ -14500,7 +14500,7 @@ extern "C" s32 getSdCardCapacity(u32 *outSize, u16 *outBlockSize) {
 #pragma scheduling reset
 /* The IOS SD module's host-controller register ioctls: ioctl 1 writes a register
    and ioctl 2 reads one (the answer lands in the library's scratch buffer
-   lbl_8055DD70).  Both take the 0x18 byte block the library allocated at
+   sdIoctlBuffer).  Both take the 0x18 byte block the library allocated at
    lbl_8055DD7C.  The game's own report strings name the two helpers
    ISD_SetHCRegister and ISD_GetHCRegister (lbl_8031B838 +0xC4 and +0x60). */
 #define SD_IOCTL_SET_HC_REG 1
@@ -14510,7 +14510,7 @@ struct SDHostRegIoctl {
     s32 reg;         /* 0x00 the host-controller register to touch, e.g. 0x28 */
     u8  pad04[8];
     s32 field0C;     /* 0x0C what the access is; the only caller passes 1 */
-    s32 value;       /* 0x10 value to write (a read returns it in lbl_8055DD70) */
+    s32 value;       /* 0x10 value to write (a read returns it in sdIoctlBuffer) */
     s32 pad14;
 };
 
@@ -14526,12 +14526,12 @@ extern "C" s32 fn_800BABD0(void *arg0, s32 arg1, s32 *arg2, s32 arg3) {
         *(s32 *)((u8 *)lbl_8055DD7C + 0xC) = arg3;
         *(s32 *)((u8 *)lbl_8055DD7C + 0x10) = 0;
         if (arg2 != 0) {
-            result = IOS_Ioctl(*(s32 *)arg0, 2, lbl_8055DD7C, 0x18, lbl_8055DD70, 4);
+            result = IOS_Ioctl(*(s32 *)arg0, 2, lbl_8055DD7C, 0x18, sdIoctlBuffer, 4);
             if (result != 0) {
                 OSReport(logStrings + 0x74);
                 result = (s32)0xC1000000;
             } else {
-                *arg2 = *lbl_8055DD70;
+                *arg2 = *sdIoctlBuffer;
             }
         } else {
             OSReport(logStrings + 0x90);
@@ -14590,12 +14590,12 @@ extern "C" s32 readSdCardStatus(void *device, u32 *outValue) {
         } else {
             sdCardBusy = 1;
             OSUnlockMutex(sdCardMutex);
-            result = IOS_Ioctl(*(s32 *)device, 0xB, 0, 0, lbl_8055DD70, 4);
+            result = IOS_Ioctl(*(s32 *)device, 0xB, 0, 0, sdIoctlBuffer, 4);
             if (result != 0) {
                 OSReport(logStrings + 0x124);
                 sdCardBusy = 0;
             } else {
-                *outValue = *lbl_8055DD70;
+                *outValue = *sdIoctlBuffer;
                 sdCardBusy = 0;
             }
         }
@@ -14646,7 +14646,7 @@ extern "C" s32 fn_800BB4B0(s32 device, s32 offset, s32 buffer, s32 length) {
 }
 
 extern "C" s32 sdCardBusy;
-extern "C" s32 *lbl_8055DD70;
+extern "C" s32 *sdIoctlBuffer;
 extern "C" s32 lbl_8055DD78;
 extern "C" void *lbl_8055DD7C;
 extern "C" u8 sdCardMutex[0x18];
@@ -14746,7 +14746,7 @@ struct SDCmdRequest {
  * sdLibHeap is the SD library's heap (>= 0 once it was initialised),
  * sdCardMutex its mutex and sdCardBusy the "one request at a time" flag -
  * cleared when the request ends, which for a callback request is when the
- * callback runs.  lbl_8055DD70 and lbl_8055DD78 are its ioctl scratch buffers.
+ * callback runs.  sdIoctlBuffer and lbl_8055DD78 are its ioctl scratch buffers.
  * lbl_8031B838 is the base of the library's message strings; the second
  * argument of the "%s: ..." reports is the reporting function's name, here at
  * +0x398 (its write twin fn_800BB81C uses the one at +0x438).
@@ -14778,7 +14778,7 @@ else {
 result=((s32(*)(void*,s32))SDCard_SetBusWidth)(dev,4); /* 4 bit bus */
 if(result!=0) OSReport(messages+0x358,messages+0x234,result);
 else {
- s32 fd=*(volatile s32*)dev; *lbl_8055DD70=1; s32 ioctlRes=IOS_Ioctl(fd,6,lbl_8055DD70,4,0,0); if(ioctlRes!=0){OSReport(messages+0x148);ioctlRes=(s32)0xC1000000;} result=ioctlRes; if(ioctlRes!=0){OSReport(messages+0x358,messages+0x234,ioctlRes);} /* tell the SD module (ioctl 6) the card setup changed */
+ s32 fd=*(volatile s32*)dev; *sdIoctlBuffer=1; s32 ioctlRes=IOS_Ioctl(fd,6,sdIoctlBuffer,4,0,0); if(ioctlRes!=0){OSReport(messages+0x148);ioctlRes=(s32)0xC1000000;} result=ioctlRes; if(ioctlRes!=0){OSReport(messages+0x358,messages+0x234,ioctlRes);} /* tell the SD module (ioctl 6) the card setup changed */
 }
 }
 }
@@ -14836,7 +14836,7 @@ else {
 result=((s32(*)(void*,s32))SDCard_SetBusWidth)(dev,4); /* 4 bit bus */
 if(result!=0) OSReport(messages+0x358,messages+0x234,result);
 else {
- s32 fd=*(volatile s32*)dev; *lbl_8055DD70=1; s32 ioctlRes=IOS_Ioctl(fd,6,lbl_8055DD70,4,0,0); if(ioctlRes!=0){OSReport(messages+0x148);ioctlRes=(s32)0xC1000000;} result=ioctlRes; if(ioctlRes!=0){OSReport(messages+0x358,messages+0x234,ioctlRes);} /* tell the SD module (ioctl 6) the card setup changed */
+ s32 fd=*(volatile s32*)dev; *sdIoctlBuffer=1; s32 ioctlRes=IOS_Ioctl(fd,6,sdIoctlBuffer,4,0,0); if(ioctlRes!=0){OSReport(messages+0x148);ioctlRes=(s32)0xC1000000;} result=ioctlRes; if(ioctlRes!=0){OSReport(messages+0x358,messages+0x234,ioctlRes);} /* tell the SD module (ioctl 6) the card setup changed */
 }
 }
 }
@@ -14901,7 +14901,7 @@ extern "C" s32 fn_800BBB58(s32 arg0, void **arg1) {
 
 extern "C" s32 runSdCardCommand(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 sdCardBusy;
-extern "C" s32 *lbl_8055DD70;
+extern "C" s32 *sdIoctlBuffer;
 extern "C" u8 sdCardMutex[0x18];
 extern "C" const char lbl_8031B838[];
 extern "C" s32 readSdCardScr(void *, s32 *);
@@ -14944,8 +14944,8 @@ extern "C" s32 IPC_initHeap(void) {
         if (gIpcHeap < 0) {
             result = -22;
         } else {
-            lbl_8055DD70 = (s32 *)iosAlloc(gIpcHeap, 0x20);
-            if (lbl_8055DD70 == 0) {
+            sdIoctlBuffer = (s32 *)iosAlloc(gIpcHeap, 0x20);
+            if (sdIoctlBuffer == 0) {
                 OSReport(messages + 0x4F8);
                 result = -22;
             } else {
@@ -15041,11 +15041,11 @@ extern "C" s32 fn_800BBEA4(IosDevice *dev, s32 arg1, s32 *arg2, s32 arg3) {
                 case 0x29:
                     res = 0;
                     if (out != 0) {
-                        res = IOS_Ioctl(dev->fd, 0xC, 0, 0, (void *)lbl_8055DD70, 4);
+                        res = IOS_Ioctl(dev->fd, 0xC, 0, 0, (void *)sdIoctlBuffer, 4);
                         if (res != 0) {
                             OSReport(str + 0x5E8, res);
                         } else {
-                            *out = *lbl_8055DD70;
+                            *out = *sdIoctlBuffer;
                         }
                     }
                     sdCardBusy = 0;
@@ -28027,7 +28027,7 @@ extern "C" s32 setupSdCard(void *arg0) {
         } else {
             sdCardBusy = 1;
             OSUnlockMutex(sdCardMutex);
-            ioctlStatus = IOS_Ioctl(*(s32 *)arg0, 4, 0, 0, lbl_8055DD70, 4);
+            ioctlStatus = IOS_Ioctl(*(s32 *)arg0, 4, 0, 0, sdIoctlBuffer, 4);
             if (ioctlStatus != 0) {
                 if ((u32)(ioctlStatus + 0x3F000000) == 0x20)
                     OSReport(logStrings + 0x240);
@@ -28036,7 +28036,7 @@ extern "C" s32 setupSdCard(void *arg0) {
                 *(u32 *)((u8 *)arg0 + 0x10) = 0;
                 sdCardBusy = 0;
             } else {
-                *(u32 *)((u8 *)arg0 + 0x10) = *lbl_8055DD70;
+                *(u32 *)((u8 *)arg0 + 0x10) = *sdIoctlBuffer;
                 sdCardStatus = 0x10000;
                 *(u32 *)((u8 *)arg0 + 0x24) = 2;
                 sdCardBusy = 0;
