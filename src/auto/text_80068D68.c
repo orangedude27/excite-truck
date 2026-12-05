@@ -2832,8 +2832,8 @@ void wudRegisterDevice(void) {
 extern void BTA_HhRemoveDev(u8);
 extern u8 fn_80073E5C(u8 *);  /* critical-section wrapper around BTM_SecDeleteDevice */
 int wudRemoveDevice(void *addr) {
-    register u8 *strings = lbl_803130C8;
-    register u8 *state = wudCB;
+    register u8 *sdkStrings = lbl_803130C8;
+    register u8 *controlBlock = wudCB;
     u8 *deviceInfo;
     u32 interrupts;
     u8 status;
@@ -2842,24 +2842,24 @@ int wudRemoveDevice(void *addr) {
        accessory, deletes the Bluetooth security record, decrements the standard or
        simple-pairing device count, and wipes the record. */
     interrupts = OSDisableInterrupts();
-    DBPrintf_8006CFA8((const char *)(strings + 0x600));
+    DBPrintf_8006CFA8((const char *)(sdkStrings + 0x600));
     deviceInfo = WUDiGetDevInfo((u8 *)addr);
     if (deviceInfo != 0) {
-        DBPrintf_8006CFA8((const char *)(strings + 0x618),
+        DBPrintf_8006CFA8((const char *)(sdkStrings + 0x618),
                           deviceInfo[0x56], deviceInfo[0x40], deviceInfo[0x41], deviceInfo[0x42],
                           deviceInfo[0x43], deviceInfo[0x44], deviceInfo[0x45]);
-        DBPrintf_8006CFA8((const char *)(strings + 0x650));
-        if (memcmp(deviceInfo, strings + 0x1A0, 0x10) == 0) {
-            DBPrintf_8006CFA8((const char *)(strings + 0x674));
-            DBPrintf_8006CFA8((const char *)(strings + 0x688), deviceInfo[0x56]);
+        DBPrintf_8006CFA8((const char *)(sdkStrings + 0x650));
+        if (memcmp(deviceInfo, sdkStrings + 0x1A0, 0x10) == 0) {
+            DBPrintf_8006CFA8((const char *)(sdkStrings + 0x674));
+            DBPrintf_8006CFA8((const char *)(sdkStrings + 0x688), deviceInfo[0x56]);
             BTA_HhRemoveDev(deviceInfo[0x56]);
         }
         status = fn_80073E5C(deviceInfo + 0x40);
-        DBPrintf_8006CFA8((const char *)(strings + 0x698), status);
+        DBPrintf_8006CFA8((const char *)(sdkStrings + 0x698), status);
         if (deviceInfo[0x5B] == 0)
-            state[0x12]--;
+            controlBlock[0x12]--;
         else
-            state[0x13]--;
+            controlBlock[0x13]--;
         memset(deviceInfo, 0, 0x60);
     }
     OSRestoreInterrupts(interrupts);
