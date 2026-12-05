@@ -1718,10 +1718,10 @@ extern "C" s32 fn_800A68F0(void *arg0, u32 arg1, s32 *arg2) {
     return 0;
 }
 
-extern "C" s32 isValidBootSector(void *arg0) {
+/* Return nonzero if the 512-byte sector buffer is a valid FAT boot sector/PBR (jump opcode, 0x55AA signature, BPB geometry, media descriptor). */ extern "C" s32 isValidBootSector(void *sectorBuf) {
     /* Returns nonzero if the sector is a valid FAT boot sector/PBR (jump opcode, 0x55AA signature, BPB geometry, and media descriptor). */
     /* Fix note: put the high-byte term first so the compiler builds the low-byte shift as the merge base. */
-    u8 *sector = (u8 *)arg0;
+    u8 *sector = (u8 *)sectorBuf;
     u8 jumpOpcode;
     s32 isValid;
     u16 bytesPerSectorWord;
@@ -1736,7 +1736,7 @@ extern "C" s32 isValidBootSector(void *arg0) {
     if (sector[0x1FE] != 0x55 || sector[0x1FF] != 0xAA)
         isValid = 0;
 
-    if ((((u32)arg0 + 0xB) & 1) != 0) {
+    if ((((u32)sectorBuf + 0xB) & 1) != 0) {
         bytesPerSector = (sector[0xB] & ~0xFF00) |
                          ((sector[0xC] << 8) & 0xFF00);
     } else {
