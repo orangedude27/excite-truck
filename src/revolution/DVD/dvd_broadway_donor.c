@@ -221,7 +221,7 @@ s32 doPrepareCoverRegisterCallback(s32 ret, void* context) {
     return 0;
 }
 
-BOOL DVDLowInit(void) {
+/* Initializes the DVD Low layer once: inits the IPC client, allocates the di command/path buffers and the DVD contexts, then opens /dev/di and reports IOS_Open failures. */ BOOL DVDLowInit(void) {
     s32 retVal;
 
     if (DVDLowInitCalled == false) {
