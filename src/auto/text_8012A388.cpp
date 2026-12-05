@@ -133,7 +133,7 @@ extern "C" void fn_8012CA40(void *);
 extern "C" void waitForResourceLoad(s32, s32);
 extern "C" void fn_8012E5E4(void *, void *);
 extern "C" void fn_8012E630(void *);
-extern "C" s32 fn_8012E674(void *);
+extern "C" s32 inUseListHead(void *);
 extern "C" void releaseStreamObject(s32);
 extern "C" void fn_8012D8A8(s32);
 extern "C" void *fn_801282EC(u32);
@@ -2922,7 +2922,7 @@ extern "C" void releaseResourceSet(void *name) {
                 }
                 entry = *(s32 *)(entry + 4);
             }
-            entry = fn_8012E674((void *)(effect + 8));
+            entry = inUseListHead((void *)(effect + 8));
             while (entry != 0) {
                 if (stricmp((const char *)(entry + 0xC), (const char *)name) == 0) {
                     fn_8012E630((void *)entry);
@@ -2968,7 +2968,7 @@ extern "C" void fn_8012E630(void *node) {
     *((u8 *)node + 0xC) = 0;
 }
 
-extern "C" s32 fn_8012E674(void *list) {
+extern "C" s32 inUseListHead(void *list) {
     /* Return the head of the singly-linked list whose head pointer lives at list+0x8. */
     return *(s32*)((u8*)list + 8);
 }
