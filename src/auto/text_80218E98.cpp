@@ -6955,25 +6955,25 @@ extern "C" void* fn_80223FAC(void* self, s32 deletingFlag) {
 }
 
 extern "C" const char STR_MOVIE_LOAD_FAILED[];
-extern "C" void updateMovieWidget(void *widget) {
-    s32 movie;
+/* Per-frame MovieWidget update: opens/reopens the requested movie, fires the end callback when playback finishes or a load fails, and plays the active movie. */ extern "C" void updateMovieWidget(void *widget) {
+    s32 handle;
     s32 (*onMovieEnd)(void *);
 
     /* Per-frame MovieWidget update: keep the requested movie loaded (reload it
        when the name changes), fire the completion callback when playback ends
        or a load fails, and advance the active movie at the end. */
     updateWidgetBindings(widget);
-    movie = *(s32 *)((u8 *)widget + 0x254);
-    if (movie != 0) {
+    handle = *(s32 *)((u8 *)widget + 0x254);
+    if (handle != 0) {
         goto active;
     }
     if (*(s32 *)((u8 *)widget + 0x258) == 0) {
         goto done;
     }
-    movie = movieOpen(*(s32 *)((u8 *)widget + 0x258),
+    handle = movieOpen(*(s32 *)((u8 *)widget + 0x258),
         *(u8 *)((u8 *)widget + 0x25C) == 0);
-    *(s32 *)((u8 *)widget + 0x254) = movie;
-    if (movie != 0) {
+    *(s32 *)((u8 *)widget + 0x254) = handle;
+    if (handle != 0) {
         goto done;
     }
     if (*(u8 *)((u8 *)widget + 0x25C) == 0) {
@@ -6987,7 +6987,7 @@ extern "C" void updateMovieWidget(void *widget) {
 
 active:
     if (*(u8 *)((u8 *)widget + 0x25C) != 0) {
-        if (((s32 (*)(s32))movieHasFinished)(movie) != 0) {
+        if (((s32 (*)(s32))movieHasFinished)(handle) != 0) {
             onMovieEnd = *(s32 (**)(void *))((u8 *)widget + 0x260);
             if ((onMovieEnd == 0) || (onMovieEnd(*(void **)((u8 *)widget + 0x264)) != 0)) {
                 requestFade(*(void **)((u8 *)widget + 0x264));
