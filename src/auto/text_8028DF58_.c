@@ -1163,28 +1163,34 @@ void fn_8028F8C4(int playbackState) {
 
 extern float lbl_80558DC4;
 __declspec(section ".data") extern float lbl_80558DC4;
-/* Advances a timed playback cursor (arg0+0x90/0x94/0x98, entries at arg0+0x8C stride 0x28) over entries whose time (entry+0x18) is below (timeNow - startOffset at arg0+8), wrapping/accumulating the phase at arg0+0x9C. */
+/* Advance one emitter's timed playback cursor by the frame time: wrap the 0..1 phase at
+ * +0x9C (with lbl_80558DC4 as the wrap tolerance) and add its per-frame step (+0xC), then
+ * move the cursor (+0x90) to the first path entry whose time (entry+0x18, stride 0x28 from
+ * the array at +0x8C) has been reached, i.e. is not below (timeNow - start time at +8).
+ * Entries [0, +0x94) emit this frame, [+0x94, +0x98) are path-only samples, so running past
+ * +0x94 wraps the search back to the head, and an exhausted path deactivates the effect
+ * (cursor -1, emission count 0). */
 void advanceEmitterPlayback(int playbackState, float timeNow) {
     char *p = (char *)playbackState;
     float *phase = (float *)(p + 0x9C);
     float threshold;
-    int index, count, count2, i, j;
+    int cursor, activeCount, totalCount, i, j;
 
     if (*phase >= lbl_80564424 - lbl_80558DC4) {
         *phase = *phase - lbl_80564424;
     }
-    index = *(int *)(p + 0x90);
+    cursor = *(int *)(p + 0x90);
     *phase = *phase + *(float *)(p + 0xC);
-    if (index < 0) return;
+    if (cursor < 0) return;
 
     threshold = timeNow - *(float *)(p + 8);
-    count = *(int *)(p + 0x94);
-    i = index;
-    if (i < count) {
-        while (i < count && *(float *)(*(char **)(p + 0x8C) + i * 0x28 + 0x18) < threshold) {
+    activeCount = *(int *)(p + 0x94);
+    i = cursor;
+    if (i < activeCount) {
+        while (i < activeCount && *(float *)(*(char **)(p + 0x8C) + i * 0x28 + 0x18) < threshold) {
             i++;
         }
-        if (i != count) {
+        if (i != activeCount) {
             *(int *)(p + 0x90) = i;
             return;
         }
@@ -1193,16 +1199,16 @@ void advanceEmitterPlayback(int playbackState, float timeNow) {
         return;
     }
 
-    count2 = *(int *)(p + 0x98);
-    while (i < count2 && *(float *)(*(char **)(p + 0x8C) + i * 0x28 + 0x18) < threshold) {
+    totalCount = *(int *)(p + 0x98);
+    while (i < totalCount && *(float *)(*(char **)(p + 0x8C) + i * 0x28 + 0x18) < threshold) {
         i++;
     }
-    if (i == count2) {
+    if (i == totalCount) {
         j = 0;
-        while (j < count && *(float *)(*(char **)(p + 0x8C) + j * 0x28 + 0x18) < threshold) {
+        while (j < activeCount && *(float *)(*(char **)(p + 0x8C) + j * 0x28 + 0x18) < threshold) {
             j++;
         }
-        if (j != count) {
+        if (j != activeCount) {
             *(int *)(p + 0x90) = j;
             return;
         }
