@@ -99,7 +99,7 @@ typedef struct EfTableCache {
 
 extern char lbl_803490D4[];
 extern int fn_80128668(void *);
-extern int lbl_8055C8E0;
+extern int partmanAllocTag;
 extern int lbl_804B35B4[];
 extern int operatorNew(int, void *);
 extern int fn_8028F7AC(void *, void *, int);
@@ -334,7 +334,7 @@ int fn_8028E2F8(int initData, int postArg, int resourceId) {
     /* Allocate a 0xB0-byte "partman" object, initialize it, register it in both lists, then run the post hook. */
     int object;
 
-    object = operatorNew(0xB0, &lbl_8055C8E0);
+    object = operatorNew(0xB0, &partmanAllocTag);
     if (object != 0) {
         object = ((int (*)(int, int, int))fn_8028F7AC)(object, initData, resourceId);
     }
@@ -358,7 +358,7 @@ extern void fn_8028F854(void);
 extern char lbl_80348FC4[];
 extern void appendToList(void *, int);
 extern void noopPostCreateHook(int, int);
-extern int lbl_8055C8E0;
+extern int partmanAllocTag;
 extern int lbl_804B35B4[];
 extern int fn_8028F858(int, int);
 #pragma push
@@ -379,7 +379,7 @@ void fn_8028E398(int arg0) {
 extern "C" int emitterCache[];
 extern "C" int lbl_804B34B0;
 extern "C" char particleTableNotFound[];
-extern "C" int lbl_8055C8E0;
+extern "C" int partmanAllocTag;
 extern "C" int lbl_8055C8E8;
 extern "C" int findCacheEntryByName(void *, int, int *);
 extern "C" int clearEffectArgs(void *);
@@ -415,7 +415,7 @@ extern "C" int loadParticleEmitter(const char *tableName) {
         Abend_Panic(particleTableNotFound, tableName);
     }
     fn_8028E654(loadState, tableObject);
-    instance = operatorNew(0xB0, &lbl_8055C8E0);
+    instance = operatorNew(0xB0, &partmanAllocTag);
     if (instance != 0) {
         int resourceId = tableObject->GetResourceId((const char *)&lbl_8055C8E8);
         instance = fn_8028F7AC((void *)instance, loadState, resourceId);
