@@ -697,10 +697,7 @@ extern void btaDmSearchCallback(s32, void *);
 extern s32 fn_80069178(void);
 extern s32 fn_800692D0(void);
 extern void wudRegisterDevice(void);
-extern int fn_8006B598(void *);
-/* fn_8006B598 is the WUD SDK's WUDiRemoveDevice() (declared in include/revolution/WUD/WUD.h);
-   this alias lets the call sites use the SDK name. */
-#define WUDiRemoveDevice fn_8006B598
+extern int WUDiRemoveDevice(void *bdAddr);
 extern void *WUDiGetDevInfo(u8 *);
 extern void *WUDiGetNewDevInfo(void);
 extern void WUDiMoveTopSmpDevInfoPtr(u8 *, void *);
