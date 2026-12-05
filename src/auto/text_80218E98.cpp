@@ -395,7 +395,7 @@ extern "C" void *lbl_8033EC2C[];
 extern "C" f32 getActiveTimeSeconds(void);
 extern "C" s32 fn_80228F40(s32, s32);
 extern "C" s32 fn_80216D28();
-extern "C" s32 fn_80217C4C(s32);
+extern "C" s32 selectNextMenuEntry(s32);
 extern "C" s32 selectPreviousMenuEntry(s32);
 extern "C" s32 getCurrentUIContext(void);
 extern "C" void UIContext_combine(void *, s32, s32);
@@ -2595,7 +2595,7 @@ extern "C" char lbl_80558DC4[];
         goto done;
     case 0x128:
         if (*(s32 *)((u8 *)*(void **)((u8 *)widget + 0x2C) + 0x494) > 1) {
-            fn_80217C4C(*(s32 *)((u8 *)widget + 0x2C)); /* and its next page */
+            selectNextMenuEntry(*(s32 *)((u8 *)widget + 0x2C)); /* and its next page */
             return 1;
         }
     }
@@ -3197,7 +3197,7 @@ extern "C" s32 fn_8021D1F0(void *arg0, s32 arg1) {
         goto done;
     case 0x128:
         if (*(s32 *)((u8 *)*(void **)((u8 *)arg0 + 0x2C) + 0x494) > 1) {
-            fn_80217C4C(*(s32 *)((u8 *)arg0 + 0x2C));
+            selectNextMenuEntry(*(s32 *)((u8 *)arg0 + 0x2C));
             return 1;
         }
     done:
@@ -3517,7 +3517,7 @@ extern "C" f32 getActiveTimeSeconds();
 
     case 0x128:
         if ((*(ClassB **)((u8 *)widget + 0x254))->v0() == 0 && *(s32 *)((u8 *)*(void **)((u8 *)widget + 0x2C) + 0x494) > 1) {
-            fn_80217C4C(*(s32 *)((u8 *)widget + 0x2C));
+            selectNextMenuEntry(*(s32 *)((u8 *)widget + 0x2C));
             fn_80230E90(0);
             return 1;
         }
@@ -4608,7 +4608,7 @@ extern "C" s32 fn_8021F848(void *arg0, s32 arg1) {
     }
     case 0x128: {
         void *obj = *(void **)((u8 *)arg0 + 0x2C);
-        if (*(s32 *)((u8 *)obj + 0x494) > 1) { fn_80217C4C((s32)obj); return 1; }
+        if (*(s32 *)((u8 *)obj + 0x494) > 1) { selectNextMenuEntry((s32)obj); return 1; }
         break;
     }
     }
@@ -4965,7 +4965,7 @@ extern "C" s32 handleValueSliderKey(void *slider, s32 key) {
         break;
     case MENU_KEY_DOWN:
         if (*(s32 *)((u8 *)*(s32 **)((u8 *)slider + 0x2C) + 0x494) > 1) {
-            fn_80217C4C(*(s32 *)((u8 *)slider + 0x2C)); /* next entry */
+            selectNextMenuEntry(*(s32 *)((u8 *)slider + 0x2C)); /* next entry */
             fn_80230E90(0);
         } else {
             return 0;
@@ -5087,7 +5087,7 @@ extern "C" s32 fn_80220948(void *menu, s32 msg) {
         goto done;
     case 0x128:
         if (*(s32 *)((u8 *)*(void **)((u8 *)menu + 0x2C) + 0x494) > 1) {
-            fn_80217C4C(*(s32 *)((u8 *)menu + 0x2C));
+            selectNextMenuEntry(*(s32 *)((u8 *)menu + 0x2C));
             return 1;
         }
     done:
@@ -7314,7 +7314,7 @@ after_state_update:
 //                       swallows the confirm
 //
 // fn_802168BC hands the value to the dialog loop waiting in fn_802168F0, and
-// selectPreviousMenuEntry / fn_80217C4C step the list at +0x2C back / forward one entry.
+// selectPreviousMenuEntry / selectNextMenuEntry step the list at +0x2C back / forward one entry.
 // The same three actions, on another widget, are fn_802267C4.
 #define ACTION_CONFIRM 0xD    // the confirm action
 #define ACTION_PREV    0x126  // step to the previous entry of the list
@@ -7345,7 +7345,7 @@ extern "C" s32 fn_80224A38(void *widget, s32 action) {
         selectPreviousMenuEntry(*(s32 *)((u8 *)widget + 0x2C));
         return 1;
     case ACTION_NEXT:
-        fn_80217C4C(*(s32 *)((u8 *)widget + 0x2C));
+        selectNextMenuEntry(*(s32 *)((u8 *)widget + 0x2C));
         return 1;
     default:
         return 0;
@@ -7864,7 +7864,7 @@ extern "C" void updateScrollListTween(void *);
 extern "C" void fn_80225B6C(void *arg0){u8*o=(u8*)arg0;f32 sp68[9];f32 sp44v,sp48v,sp4Cv,sp50v;s32 sp54v;f32 sp58v,sp5Cv,sp60v,sp64v;u8 sp14v[9],sp8v[9];f32 sp20v;s32 sp24v,sp28v,sp2Cv,sp30v,sp34v,sp38v,sp3Cv,sp40v;f32*tab=(f32*)&lbl_802F9EE0;updateScrollListTween(arg0);if(*(u8*)(o+0x1B)==0){
   f32 *temp;temp = (f32*)(o+0x26C); if((f32)FN8021C18C_ABS((double)*temp)<=*(f32*)&lbl_80558DC4||getActiveTimeSeconds()<*(f32*)(o+0x270))*(f32*)(o+0x270)=getActiveTimeSeconds();f32 v=oneScalar;f32 t=*(f32*)(o+0x26C)+lbl_80563534*(getActiveTimeSeconds()-*(f32*)(o+0x270));v=(v<t)?v:t;v=(v>lbl_8056354C)?v:lbl_8056354C;*(f32*)(o+0x26C)=v;*(f32*)(o+0x270)=getActiveTimeSeconds();}else{if((f32)FN8021C18C_ABS((double)(*(f32*)(o+0x26C)-oneScalar))<=*(f32*)&lbl_80558DC4||getActiveTimeSeconds()<*(f32*)(o+0x270))*(f32*)(o+0x270)=getActiveTimeSeconds();f32 v=lbl_80563550;f32 t=*(f32*)(o+0x26C)-lbl_80563534*(getActiveTimeSeconds()-*(f32*)(o+0x270));v=(v<t)?v:t;v=(v>zeroScalar)?v:zeroScalar;*(f32*)(o+0x26C)=v;*(f32*)(o+0x270)=getActiveTimeSeconds();}f32 f11=*(f32*)(o+0x258);f32 f3=*(f32*)(o+0x25C);f32 f4=lbl_80563534*f3;f32 f2=lbl_80563514*f3;f32 f03=lbl_805634EC*f3;sp44v=tab[5];sp48v=tab[6];sp4Cv=tab[7];sp50v=tab[8];sp54v=*(s32*)&tab[9];sp58v=tab[10];sp5Cv=tab[11];sp60v=tab[12];sp64v=tab[13];sp68[0]=f11+f4;sp68[1]=f11+f2;sp68[2]=f11+f03;sp68[3]=f11+f3;sp68[4]=f11;sp68[5]=f11-f3;sp68[6]=f11-f03;sp68[7]=f11-f2;sp68[8]=f11-f4;{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_80563514)/v;v=(v<t)?v:t;v=(v>zeroScalar)?v:zeroScalar;sp44v=zeroScalar+v*lbl_80563504;}{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_805634EC)/v;v=(v<t)?v:t;v=(v>zeroScalar)?v:zeroScalar;sp48v=zeroScalar+v*lbl_80563504;}{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-v)*floatHalf;v=(v<t)?v:t;v=(v>zeroScalar)?v:zeroScalar;sp4Cv=zeroScalar+v*lbl_80563554;}{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-zeroScalar)/lbl_80563514;v=(v<t)?v:t;v=(v>zeroScalar)?v:zeroScalar;sp50v=zeroScalar+v*lbl_80563558;}sp54v=*(s32*)&tab[9];{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-zeroScalar)/lbl_80563514;v=(v<t)?v:t;v=(v>zeroScalar)?v:zeroScalar;sp58v=zeroScalar+v*lbl_80563558;}{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-v)*floatHalf;v=(v<t)?v:t;v=(v>zeroScalar)?v:zeroScalar;sp5Cv=zeroScalar+v*lbl_80563554;}{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_805634EC)/v;v=(v<t)?v:t;v=(v>zeroScalar)?v:zeroScalar;sp60v=zeroScalar+v*lbl_80563504;}{f32 v=oneScalar;f32 t=((f32)*(volatile s32*)(o+0x24C)-lbl_80563514)/v;v=(v<t)?v:t;v=(v>zeroScalar)?v:zeroScalar;sp64v=zeroScalar+v*lbl_80563504;}u8*srcTable=(u8*)&lbl_802F9EE0+0x38;u8*srcTable2=(u8*)&lbl_802F9EE0+0x44;for(s32 i=0;i<9;i++){sp14v[i]=srcTable[i];sp8v[i]=srcTable2[i];}sp20v=*(f32*)((u8*)&lbl_802F9EE0+0x50);sp24v=*(s32*)((u8*)&lbl_802F9EE0+0x54);sp28v=*(s32*)((u8*)&lbl_802F9EE0+0x58);sp2Cv=*(s32*)((u8*)&lbl_802F9EE0+0x5C);sp30v=*(s32*)((u8*)&lbl_802F9EE0+0x60);sp34v=*(s32*)((u8*)&lbl_802F9EE0+0x64);sp38v=*(s32*)((u8*)&lbl_802F9EE0+0x68);sp3Cv=*(s32*)((u8*)&lbl_802F9EE0+0x6C);sp40v=*(s32*)((u8*)&lbl_802F9EE0+0x70);s32 swapped=0;if(*(s32**)(o+0x27C)!=0&&*(s32*)(o+0x280)!=**(s32**)(o+0x27C))swapped=1;u8*useC=swapped?sp8v:sp14v;f32*useB=swapped?&sp20v:&sp44v;s32 r14=0,r20=0;for(;r14<*(s32*)((u8*)*(void**)(o+0x244)+8);r14++,r20+=0xC){f32 v=*(f32*)((u8*)*(void**)(o+0x278)+r20);if((f32)FN8021C18C_ABS((double)(v-*(f32*)(o+0x258)))<=floatHalf+lbl_80563514* *(f32*)(o+0x25C)){s32 i=0,r6=0,r5=0;f32 f2=zeroScalar,f4=zeroScalar;for(;i<9;i++){if(v<=sp68[i]&&v>sp68[i+1]){r6=useC[i];f4=useB[i];f2=useB[i+1];r5=useC[i+1];break;}}f32 ratio=(f32)FN8021C18C_ABS((double)(v-sp68[i]))/(f32)FN8021C18C_ABS((double)(sp68[i+1]-sp68[i]));f32 f26=f4+ratio*(f2-f4);ratio=(ratio<oneScalar)?oneScalar:ratio;ratio=(ratio>zeroScalar)?ratio:zeroScalar;s32 t21=(s32)((f32)r6+ratio*((f32)r5-(f32)r6));s32 t5=0xFF-(u8)t21;s32 packed=((t5<<8)&0xFF00)|((t5<<16)&0xFF0000)|(t5&0xFF)|(((s32)(lbl_80563508*f26))<<24);fn_8022DC68((void*)r14,t5);fn_80233600((u8*)*(void**)(o+0x248),0,packed,0xC,lbl_80563508+*(f32*)(o+0x254),v-lbl_80563508,zeroScalar);fn_8022DC68(*(void**)(o+0x244),r14);s32 packed2=((t21<<8)&0xFF00)|((t21<<16)&0xFF0000)|(t21&0xFF)|(((s32)(lbl_80563508*f26))<<24);fn_80233600((u8*)*(void**)(o+0x248),0,packed2,0xC,*(f32*)(o+0x254),v,zeroScalar);}}}
 #pragma pop
-extern "C" s32 fn_80217C4C(s32);
+extern "C" s32 selectNextMenuEntry(s32);
 extern "C" s32 selectPreviousMenuEntry(s32);
 extern "C" void fn_80226570(void *, s32);
 extern "C" s32 fn_8022DBE8(void *);
@@ -7888,7 +7888,7 @@ extern "C" s32 handleScrollListMessage(void *self, s32 message) {
     case MENU_KEY_RIGHT:
         if (list->rowTable->enabled == 0)
             goto default_case;
-        fn_80217C4C(*(s32 *)((u8 *)self + 0x2C));
+        selectNextMenuEntry(*(s32 *)((u8 *)self + 0x2C));
         return 1;
     case MENU_KEY_LEFT:
         if (list->rowTable->enabled == 0)
@@ -8017,7 +8017,7 @@ extern "C" s32 fn_802267C4(void *arg0, s32 arg1) {
             fn_802168BC((void *)*(s32 *)((u8 *)arg0 + 0x25C));
         return 1;
     case 0x126: selectPreviousMenuEntry(*(s32 *)((u8 *)arg0 + 0x2C)); fn_80230E90(0); return 1;
-    case 0x128: fn_80217C4C(*(s32 *)((u8 *)arg0 + 0x2C)); fn_80230E90(0); return 1;
+    case 0x128: selectNextMenuEntry(*(s32 *)((u8 *)arg0 + 0x2C)); fn_80230E90(0); return 1;
     default: return 0;
     }
 }

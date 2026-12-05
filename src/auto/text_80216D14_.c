@@ -782,7 +782,7 @@ void *fn_80217BD8(void *arg0, int key, int value) {
    the second walks forward from it, wrapping round, to the next offered entry. That entry
    becomes the selection only when it really lies after the old one, or when more than three
    entries are offered (so a nearly-empty list keeps its selection across a wrap). */
-void fn_80217C4C(void *arg0) {
+void selectNextMenuEntry(void *arg0) {
     char *base = (char *)arg0;
     char *cursor;
     int count;
