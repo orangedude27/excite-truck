@@ -1342,9 +1342,9 @@ extern "C" void fn_802BA848(f32 *out, const f32 *a, const f32 *b, const f32 *c)
   f32 x1 = b[1];
   f32 z0 = c[0];
   f32 d = (y0 * x1) - (x0 * y1);
-  f32 hi = x0 + (z0 + y0);
   f32 z1 = c[1];
   f32 lo = x0 + z0;
+  f32 hi = x0 + (z0 + y0);
   f32 u;
   f32 v;
   f32 w;
@@ -1357,15 +1357,15 @@ extern "C" void fn_802BA848(f32 *out, const f32 *a, const f32 *b, const f32 *c)
   f32 temp;
   out[10] = one;
   u = y0 / d;
+  ;
   t = k1 * one;
   f32 cc = lbl_80564CCC;
   out[11] = (-x0) / d;
-  w = (-y1) / d;
   out[14] = t;
   temp = x1 / d;
   q = temp;
   out[9] = q;
-  out[13] = w * k1;
+  out[13] = (w = (-y1) / d) * k1;
   out[15] = k1 * u;
   out[12] = -((z0 * q) + (z1 * ((-x0) / d)));
   out[16] = (((f32) (-((double) ((z1 * u) + (z0 * w))))) * k1) + cc;
@@ -1581,7 +1581,7 @@ extern void fn_802B9108(short);
 extern void fn_801286A0(void *, int);
 extern void qsortWrapper(void *, void *, int, int (**)(int **, int **));
 extern void Abend_Log(void *, ...);
-void fn_802BAE50(void) {
+void initObjectGridPool(void) {
     #pragma scheduling invalid_target
     /* Build the global object-grid pool (lbl_8055FA80, "gpobject"): size it for
        4..64 cell grids over 1024 units, allocate the slot buffer, run fn_802B9108
