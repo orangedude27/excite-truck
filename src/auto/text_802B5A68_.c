@@ -135,7 +135,7 @@ void fn_802B5B6C(void) {
 #undef matSetIndex
 }
 
-extern void *lbl_8055FA44;
+extern void *gDebugEntryIndex;
 s32 fn_802B5B74(void *arg0) {
 #pragma push
 #pragma opt_propagation on
@@ -152,7 +152,7 @@ s32 fn_802B5B74(void *arg0) {
         workspace, 0, *(s32 *)((u8 *)object + 8), lbl_8055FA40);
 
     result = 0;
-    index = (s32)lbl_8055FA44;
+    index = (s32)gDebugEntryIndex;
     if (index >= 0 && index < workspace[1]) {
         result = 1;
     }
@@ -353,14 +353,14 @@ u32 fn_802B5E8C(s32 text) {
     return (u32)((-1 - parsedValue) | (parsedValue + 1)) >> 31;
 }
 #pragma pop
-extern void* lbl_8055FA44;
+extern void* gDebugEntryIndex;
 extern s32 fn_802B5D94();
 
 /* Store the index parsed from the "object" property (fn_802B5D94) into the
-   current object index lbl_8055FA44, later used to pick an entry from the
+   current object index gDebugEntryIndex, later used to pick an entry from the
    parsed object list. */
 void fn_802B5EC4(void) {
-    lbl_8055FA44 = (void*)fn_802B5D94();
+    gDebugEntryIndex = (void*)fn_802B5D94();
 }
 
 #pragma scheduling on
@@ -2259,7 +2259,7 @@ extern "C" s32 handleDebugViewerInput(s32 inputId) {
                 fn_802B5C24(inputId == 0x125U ? -1 : 1);
             *(s32 *)&lbl_804BFF80 = 8;
             *(u8 *)((u8 *)&lbl_804BFF80 + 0x34) = 0;
-            *(s32 *)&lbl_8055FA44 = -1;
+            *(s32 *)&gDebugEntryIndex = -1;
             *(u8 *)((u8 *)&lbl_804BFF80 + 0x14) = 0;
             break;
         case 0x5:
