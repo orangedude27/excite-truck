@@ -763,7 +763,7 @@ typedef struct RaceOverlay {
 #define MSG_KILLED        (&lbl_80558BB4)  /* "KILLED": likewise, for a wrecked racer */
 
 extern s32 Sound_isActive(void);
-extern void fn_8000FBE4(void);
+extern void drawCountdownTimer(void);
 extern void fn_80010F38(void *, s32, s32, s32, f32);
 extern void fn_800111A4(void *, s32, s32, s32, s32, f32);
 extern void fn_80014820(void *);
@@ -845,7 +845,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
             s32 posY, posZ;
             /* The start countdown is drawn once per frame, on the first screen. */
             if (gSession->playerIndex == 0) {
-                fn_8000FBE4();
+                drawCountdownTimer();
             }
             session = (RaceSession *)lbl_8055D350;
             /* A player whose frame entry says he is out of the running keeps the

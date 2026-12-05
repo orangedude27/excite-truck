@@ -342,7 +342,7 @@ typedef struct ZoneState28 S28_80142118;
 struct TVec2 { f32 x; f32 y; };
 struct HudTextStyle { u32 a, b, c, d; f32 size; u32 f, g, h; };
 extern "C" void *getGameStateSub(void);
-extern "C" void fn_8000FBE4(void);
+extern "C" void drawCountdownTimer(void);
 extern "C" s32 fn_80161C38(void);
 extern "C" void fn_80160A74(void);
 extern "C" s32 fn_80160998(void);
@@ -4210,7 +4210,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
     tFadeStart=tFadeIn2-lbl_80561550;
     void *bgHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7a8));
     void *fgHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7b8));
-    if(elapsed<tFadeStart)fn_8000FBE4();
+    if(elapsed<tFadeStart)drawCountdownTimer();
     if(fn_80161C38()==0) {
         if(elapsed<tTotal) {
             f32 fade=(elapsed-tFadeOut1)/(tFadeIn1-tFadeOut1);
@@ -5062,7 +5062,7 @@ extern "C" s32 drawScoreHudInfoPanels(void *hudObj, s32 playerIndex) {
     tFadeStart=tFadeIn2-lbl_80561550;
     void *bgHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7a8));
     void *fgHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7b8));
-    if(elapsed<tFadeStart)fn_8000FBE4();
+    if(elapsed<tFadeStart)drawCountdownTimer();
     if(fn_80161C38()==0) {
         if(elapsed<tTotal) {
             f32 fade=(elapsed-tFadeOut1)/(tFadeIn1-tFadeOut1);

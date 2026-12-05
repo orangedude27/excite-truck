@@ -2179,7 +2179,7 @@ __declspec(section ".sdata") extern char lbl_8055A2E4[];
 extern void *getGameStateSub(void);
 extern int fn_80161C38(void), fn_80160998(void), GetPlayerCarIndex(int);
 extern float fn_801E7E18(void);
-extern void fn_8000FBE4(void), fn_80160A74(void), notifyScoreOverlayUpdate(int, int);
+extern void drawCountdownTimer(void), fn_80160A74(void), notifyScoreOverlayUpdate(int, int);
 extern void *getLocalizedText(const char *);
 extern void fn_80130978(void *, int, float);
 extern float parseScaledTextNumber(void *, void *);
@@ -2215,7 +2215,7 @@ extern "C" int updateCrushResultsHud(void *overlay, int player) {
  line1=manager->get(labels+0x5d8);
  manager=*(struct SceneManager **)((char *)overlay+0x1a8);
  line2=manager->get(labels+0x5e8);
- if (time < endFade2) fn_8000FBE4();
+ if (time < endFade2) drawCountdownTimer();
  if (!fn_80161C38()) {
    if (time < window1) {
      void *panel, *detail;

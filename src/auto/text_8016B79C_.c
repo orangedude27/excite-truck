@@ -1819,7 +1819,7 @@ extern "C" float lbl_80561988, lbl_805619A8, lbl_805619AC, lbl_805619B0, lbl_805
 extern "C" void *getGameStateSub(void);
 extern "C" int GetPlayerCarIndex(int);
 extern "C" int fn_80160998(void);
-extern "C" void fn_8000FBE4(void), fn_80160A74(void);
+extern "C" void drawCountdownTimer(void), fn_80160A74(void);
 extern "C" void notifyScoreOverlayUpdate(int,int);
 extern "C" unsigned char *getLocalizedText(const char *);
 extern "C" float parseScaledTextNumber(void *, void *);
@@ -1839,7 +1839,7 @@ static inline float HudEase(float t) {
    challenge sub-task is still active. */
 extern "C" int drawCrushHudInfoPanels(void *master, int playerIndex) {
 #define getRoundClock getGameStateSub
-#define showCountdown fn_8000FBE4
+#define showCountdown drawCountdownTimer
 #define challengeSubtaskActive fn_80161C38
 #define notifyScoreGrade notifyScoreOverlayUpdate
 #define formatScore fn_801308F4

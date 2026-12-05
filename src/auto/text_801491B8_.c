@@ -4250,7 +4250,7 @@ u32 fn_80153CF8(void) {
 }
 
 extern void *getGameStateSub(void);
-extern void fn_8000FBE4(void);
+extern void drawCountdownTimer(void);
 extern void notifyScoreOverlayUpdate(s32, s32);
 extern s32 fn_80160A90(void);
 extern f32 parseScaledTextNumber(void *, void *);
@@ -4308,7 +4308,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
     x = *(f32 *)((u8 *)p + 0x10);
     { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r28 = ((Dummy *)obj)->method(strings + 0xC34); }
     { s32 obj; switch (GetRacerCount()) { default: obj = lbl_8055E238; break; case 2: obj = lbl_8055E23C; break; } r27 = ((Dummy *)obj)->method(strings + 0xC44); }
-    if (x < v9) fn_8000FBE4();
+    if (x < v9) drawCountdownTimer();
     if (fn_80161C38() == 0) {
     if (x < smooth) {
         clamped = lbl_8056164C;

@@ -620,7 +620,7 @@ extern "C" void fn_8000FB44(void) {
 #pragma cplusplus reset
 #pragma scheduling on
 extern void fn_8000F4F0(void);
-void fn_8000FBE4(void) {
+void drawCountdownTimer(void) {
     /* Tail-call thunk forwarding to the countdown/start-timer renderer
      * (fn_8000F4F0), invoked by race setup once the remaining time drops
      * below its display threshold. */
