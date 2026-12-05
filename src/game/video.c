@@ -38,7 +38,7 @@ extern char lbl_8034CB68[];
  extern char sSimpleHeapDestroyedMsg[], sSimpleHeapName[], sFreeTotalKFmt[], sFreeBlockEntryFmt[];
  extern char sAllocTotalKFmt[], sAllocBlockEntryFmt[], sAllocatedListHeader[], sSimpleHeapDumpFmt[];
  extern char lbl_8034CB68[];
- extern char lbl_8055D098; /* "Free:" */
+ extern char sFreeListHeader; /* "Free:" */
 
 #include <revolution/GX/GXTypes.h>
 #include <revolution/GX/GXTev.h>
@@ -1018,7 +1018,7 @@ extern void fn_801176FC(s32, void *);
             }
             Abend_Log(sAllocTotalKFmt, allocatedTotal >> 10);  /* "\t%dK total" */
             freeBytes = 0;
-            Abend_Log((const char *)&lbl_8055D098); /* "Free:" */
+            Abend_Log((const char *)&sFreeListHeader); /* "Free:" */
             block = heap->freeList;
             while (block != 0) {
                 Abend_Log(sFreeBlockEntryFmt, (void *)(block + 1), block->size); /* "\tuser ptr %8.8p: %d" */

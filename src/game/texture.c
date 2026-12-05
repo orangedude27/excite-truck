@@ -1087,7 +1087,7 @@ extern char sAllocTotalKFmt[];
 extern char sAllocBlockEntryFmt[];
 extern char sAllocatedListHeader[];
 extern char sSimpleHeapDumpFmt[];
-extern char lbl_8055D098;
+extern char sFreeListHeader;
 #pragma opt_propagation off
 void fn_802CB6B4(void)
 {
@@ -1121,7 +1121,7 @@ void fn_802CB6B4(void)
 
           Abend_Log(sAllocTotalKFmt, total >> 10);
           secondTotal = 0;
-          Abend_Log(&lbl_8055D098);
+          Abend_Log(&sFreeListHeader);
           record = *((void **) (((char *) manager) + 8));
           while (record != 0)
           {
