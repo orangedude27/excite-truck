@@ -727,7 +727,7 @@ extern char lbl_80347E40[];
 #pragma cplusplus on
 /* Look up the "vehicle_map"/"default_vehicle" entry for the given record and pass it to fn_8024DAE0:
  * if present wrap the found vehicle id in a handle (fn_8025007C), otherwise build a default list (createRecordCollection). */
-extern "C" int fn_8027DEDC(int arg0, int arg1, int arg2, int arg3, int arg4) {
+extern "C" int resolveDefaultVehicle(int arg0, int arg1, int arg2, int arg3, int arg4) {
     extern void fn_800167FC(int);
     extern int fn_80012820(int);
 
@@ -916,7 +916,7 @@ int __repair_phase_bab1;
   while (fn_802840FC(&key, list, frame) != 0)
   {
     memset(frame, 0, 0x14);
-    if (((int (*)(int *, int *, int, int)) fn_8027DEDC)(&sp10, &spC, *((int *) (((char *) fn_8001285C(key)) + 4)), arg1) != 0)
+    if (((int (*)(int *, int *, int, int)) resolveDefaultVehicle)(&sp10, &spC, *((int *) (((char *) fn_8001285C(key)) + 4)), arg1) != 0)
     {
     int idx16;
       idx14 = -1;
