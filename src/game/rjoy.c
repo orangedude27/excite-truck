@@ -543,11 +543,9 @@ void fn_802E7FD0(void) {
             record[0xC5] = 0;
         }
 
-        filtered = 0;
-        if (((int (*)(int))fn_802E77B8)(channel) != 0 &&
+        filtered = (((int (*)(int))fn_802E77B8)(channel) != 0 &&
             record[0x2B] != 0 && record[0x29] != 0 &&
-            record[0x27] != 0)
-            filtered = 1;
+            record[0x27] != 0) ? 1 : 0;
         timeNow = KERNEL_GetTimeMs();
         if (filtered == 0)
             *(int *)(record + 0xC0) = timeNow;
