@@ -8,7 +8,7 @@ typedef int M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((char *)(expr) + (offset)))
 extern void GXLoadTexObj(void *, int);
 
-#pragma dont_inline fn_802D1678
+#pragma dont_inline gxApplyPendingViewport
 #pragma dont_inline gxMarkAllStateDirty
 #pragma dont_inline fn_802CF104
 #pragma dont_inline gxResetAlphaCompare
@@ -67,7 +67,7 @@ extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(int, int);
 extern void GXSetVtxAttrFmt(int, int, int, int, int);
 extern void GXBegin(int, int, int);
-extern void fn_802D1678();
+extern void gxApplyPendingViewport();
 extern unsigned long VIGetNextField(void);
 extern void GXSetViewportJitter(unsigned short, float, float, float, float, float, float);
 extern void GXSetViewport(unsigned short, float, float, float, float, float, float);
@@ -2561,7 +2561,7 @@ void fn_802D2218(void)
   int var_r4;
   if ((sClearState_802D2218.clearColor != 0) || (sClearState_802D2218.clearZ != 0))
   {
-    fn_802D1678();
+    gxApplyPendingViewport();
     sp90[0] = lbl_80564F8C;
     sp90[1] = lbl_80564F88;
     sp90[2] = lbl_80564F88;
@@ -2670,7 +2670,7 @@ void fn_802D2218(void)
  * render-state changes (blend mode, fog, lights, TEV colors). */
 /* Prepares the GX pipeline for a frame: rebuild projection, apply viewport, set up the 2D overlay, and flush pending render-state changes. */ void gxPrepareFrame(void) {
     gxRebuildProjection();
-    fn_802D1678();
+    gxApplyPendingViewport();
     fn_802D2218();
     fn_802D0EEC();
 }
@@ -3696,7 +3696,7 @@ extern char sGxResetCallbackName;
    the dirty flag): clear it, set the GX viewport (jittered by field when field
    rendering is enabled), set the matching scissor box, then invalidate the
    cached vertex format. */
-/* Applies the pending viewport change held in the sViewport settings block (+1 is the dirty flag): clear it, set the GX viewport (jittered by field when field rendering is enabled), set the matching scissor box, then invalidate the cached vertex format. */ void fn_802D1678() {
+/* Applies the pending viewport change held in the sViewport settings block (+1 is the dirty flag): clear it, set the GX viewport (jittered by field when field rendering is enabled), set the matching scissor box, then invalidate the cached vertex format. */ void gxApplyPendingViewport() {
 #define sViewport           lbl_804C9778
 #define gRenderMode         gCurrentRenderMode
 #define gNearPlane          lbl_80564F88
