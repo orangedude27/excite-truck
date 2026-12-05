@@ -750,7 +750,7 @@ struct KeyboardWidget {
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void keyboardRefreshText(void *keyboard) {
+void keyboardRefreshText(struct KeyboardWidget *kb) {
     /* On-screen keyboard: recompute the text scale at +0x84 from the measured
        width of "BS" and the font's glyph height, then reset SHIFT to uppercase
        and copy its localized label into the 10-byte buffer at +0x6D. */
@@ -772,33 +772,32 @@ void keyboardRefreshText(void *keyboard) {
     char *dst;
     const char *src;
 
-    countScale = (float)*(int *)((char *)keyboard + 0xC) / 10.0f;
-    heightTerm = (float)*(int *)((char *)keyboard + 0x10) * quarter;
+    countScale = (float)kb->countWidth / 10.0f;
+    heightTerm = (float)kb->height * quarter;
 
     countScale = (countScale - fTextPad) /
-          (*(float *)((char *)keyboard + 0x84) *
+          (kb->scale *
            ((float (*)(int, const char *, float, float))getTextWidth)(
-               *(int *)((char *)keyboard + 0x78), &strBackspace,
-               *(float *)((char *)keyboard + 0x88), quarter));
+               kb->font, &strBackspace, kb->extra, quarter));
 
-    fontHeight = fontGlyphHeight(*(int *)((char *)keyboard + 0x78));
+    fontHeight = fontGlyphHeight(kb->font);
     heightScaled = heightTerm - fTextPad;
     fontHeightF = (float)fontHeight;
     scale = heightScaled / fontHeightF;
 
     scale = (scale < countScale) ? scale : countScale;
 
-    *(float *)((char *)keyboard + 0x84) = scale;
+    kb->scale = scale;
     src = msgKeyShiftLower;
-    shiftUpper = (unsigned int)__cntlzw(0) >> 5;
-    *(char *)((char *)keyboard + 0x6C) = shiftUpper;
+    shiftUpper = (unsigned int)__cntlzw(0) >> 5; /* the constant 1, as matched */
+    kb->shiftUpper = shiftUpper;
     if (shiftUpper) {
         src = msgKeyShiftUpper;
     }
     src = (const char *)getLocalizedText(src);
 
     count = 10;
-    dst = (char *)keyboard + 0x6D;
+    dst = kb->keyText;
     goto copy_char;
 count_more:
     count--;
