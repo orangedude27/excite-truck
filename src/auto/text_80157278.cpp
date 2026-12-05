@@ -521,7 +521,7 @@ extern "C" s32 lbl_8032E540[];
 // BonusTracker::GetType(); fn_80158618 looks names up in it.
 #define gBonusCategoryNames lbl_8032E540
 #pragma scheduling invalid_target
-extern "C" s32 fn_80157278(s32 carIndex) {
+extern "C" s32 hasAcarTag(s32 carIndex) {
     /* Return nonzero if the car entry at carIndex in lbl_804348E8 has the 'ACAR' tag at offset 0x10. */
     s32 *carEntry = (s32 *)lbl_804348E8[carIndex];
     s32 tag = carEntry[4];
@@ -788,7 +788,7 @@ extern "C" s32 fn_8015782C(s32* arrayBase, s32 index) {
 extern "C" char lbl_8032EB58[];
 extern "C" char lbl_8032EAF0[];
 extern "C" void* fn_802076A0(void*, s32, s32, s32);
-extern "C" s32 fn_80157278(s32);
+extern "C" s32 hasAcarTag(s32);
 #pragma auto_inline off
 #pragma dont_inline on
 #pragma small_data off
@@ -838,7 +838,7 @@ extern "C" void* fn_8015783C(void* self, s32 config, s32 courseIndex) {
     *(void**)self = &lbl_8032EB58;
     ((Tail*)self)->field274 = courseIndex;
 
-    bool createSound = !fn_80157278(courseIndex);
+    bool createSound = !hasAcarTag(courseIndex);
     if (createSound) {
         ((Tail*)self)->field278 = fn_802076A0(lbl_8032EAF0, 1, courseIndex, 2);
     } else {
@@ -1350,7 +1350,7 @@ extern "C" void *fn_802076A0(void *, s32, s32, s32);
 extern "C" f32 lbl_80561778;
 extern "C" void *createCounterSoundHolder(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     /* Initializes a two-slot object holder at arg0: if the slot type (arg3) is not the special "ACAR" case, allocates two objects and sets their default scale/speed fields (1.2f at +4, 1.0f at +8) with dirty flags (+0x4E/+0x4D) when changed; then marks the holder active (+8 = 1). */
-    s32 should_allocate = (fn_80157278(arg3) == 0);
+    s32 should_allocate = (hasAcarTag(arg3) == 0);
     void *firstObj;
     void *secondObj;
 
