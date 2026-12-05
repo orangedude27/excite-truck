@@ -27,7 +27,7 @@ extern int fn_802B2C44(void *);
 extern char lbl_8034A2C4[];
 extern char lbl_8034A2D8[];
 extern char matNameFmtStr;
-extern char lbl_8055CDD0;
+extern char nameKeyStr;
 
 #pragma dont_inline on
 int fn_802B2E00(void *);
@@ -416,7 +416,7 @@ extern "C" void buildMatListFromModel(void *model) {
             fn_802B2384(materials, &materialSlot);
             matIndex++;
         } while (1);
-        *(void **)((char *)materials + 0x24) = modelObj->getName((const char *)&lbl_8055CDD0);
+        *(void **)((char *)materials + 0x24) = modelObj->getName((const char *)&nameKeyStr);
     }
 
     void **listTable = *(void ***)&lbl_804BE1FC;
