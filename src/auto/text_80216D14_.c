@@ -601,13 +601,13 @@ void playUiKeySound(void *arg0, int arg1);
    widget that is shown (or whose off timer has run down) and enabled - whether it
    takes this key (UiWidget::TakesKey).  The first widget that does gets the UI
    key sound for that key (playUiKeySound), and no other is asked. */
-extern "C" void UiGroup_ProcessKey(void *menuGroup, int key) {
+/* Key input for a UI menu group: clear the UI key-sound suppression flag, then -- while the pointer is not held down on a widget -- ask the current widget, then every other visible (or off-timer expired) and enabled widget whether it takes this key; the first one that does gets the UI key sound and no other is asked. */ extern "C" void UiGroup_ProcessKey(void *menuGroup, int key) {
     UiMenuGroup *group = (UiMenuGroup *)menuGroup;
-    char *cursor;
-    int i;
+    char *widgetSlot;
+    int widgetIndex;
     UiWidget *widget;
-    int eligible;
-    float timerLimit;
+    int visible;
+    float zeroTime;
     void (*clearKeySoundFlag)(void) = clearUiKeySoundSuppression;
     clearKeySoundFlag();
     if (group->pressed == 0) {
@@ -616,20 +616,20 @@ extern "C" void UiGroup_ProcessKey(void *menuGroup, int key) {
             playUiKeySound(menuGroup, key);
             return;
         }
-        timerLimit = uiMenuZero; /* 0.0f */
-        cursor = (char *)group;
-        i = 0;
-        while (i < group->widgetCount) {
-            widget = *(UiWidget **)(cursor + 0x30);
+        zeroTime = uiMenuZero; /* 0.0f */
+        widgetSlot = (char *)group;
+        widgetIndex = 0;
+        while (widgetIndex < group->widgetCount) {
+            widget = *(UiWidget **)(widgetSlot + 0x30);
             if (widget != (UiWidget *)group->current) {
-                eligible = (widget->shown != 0) || (widget->offTimer >= timerLimit);
-                if (eligible && widget->enabled != 0 && widget->TakesKey(key)) {
+                visible = (widget->shown != 0) || (widget->offTimer >= zeroTime);
+                if (visible && widget->enabled != 0 && widget->TakesKey(key)) {
                     playUiKeySound(menuGroup, key);
                     return;
                 }
             }
-            cursor += 4;
-            i++;
+            widgetSlot += 4;
+            widgetIndex++;
         }
     }
 }
