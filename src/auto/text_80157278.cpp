@@ -2309,7 +2309,7 @@ extern "C" s32 fn_8015A404(void *car) {
 }
 
 #pragma scheduling invalid_target
-extern "C" void fn_8015A40C(void *player) {
+extern "C" void resetBonusTrackerState(void *player) {
     // Reset a frame-driven player: clear each 0x38-byte record, run the v31 reset hook, then restore the ramp/tail defaults.
     extern f32 lbl_80561750, lbl_80561754, lbl_805617AC, lbl_805617B0;
     struct PlayerIf { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual f32 v18(s32); virtual f32 v19(s32); virtual void v20(); virtual s32 v21(); virtual void v22(); virtual s32 v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual s32 v29(); virtual void v30(); virtual s32 v31(); };
