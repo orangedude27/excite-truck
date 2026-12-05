@@ -704,9 +704,6 @@ int __repair_phase_arg0;
     return total;
 }
 
-/* Adds amount to statistic `stat` of the object named `objectName` in this
- * session's pending achievements block, giving the object an entry of its own
- * (its canonical name copied in) the first time it is scored. */
 /* Adds `amount` to lifetime statistic `statId` of the object whose canonical name `objectName` resolves to, in the pending achievements block: the object gets the first free entry (name copied in) the first time it is scored, otherwise its existing value is incremented. Does nothing unless scoring is currently allowed. */ void addPendingNamedValue(s32 statId, const char *objectName, s32 amount) {
     char *rowPtr;
     AchEntry *curEntry;
