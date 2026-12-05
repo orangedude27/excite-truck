@@ -2193,7 +2193,7 @@ extern char strModeButton[];
 extern void fn_802B773C(void), DrawModelInstance(s32), fn_80230B5C(void *), DrawList_loadMatrix(void *);
 extern void setCameraProjection(float,float,float), fn_802B86F8(void), fn_802B676C(void), fn_802B6804(void);
 extern void fn_802B7D4C(void), fn_802B69FC(void), fn_802B7D1C(void), fn_802B7CF0(void);
-extern void fn_8001123C(s32), fn_80011A2C(void);
+extern void fn_8001123C(s32), flushQueuedDrawing(void);
 #pragma cplusplus on
 extern "C" void updateDebugViewer(void) {
     // One per-frame update of the "tedash.val" debug viewer: mode input, panel refresh and the mode label.
@@ -2222,7 +2222,7 @@ extern "C" void updateDebugViewer(void) {
         modeName = fn_802B5B18(viewMode % 4);
         formatDebugTextEntry(((UiFrame *)uiFrame)->getControl(strModeButton), (const char *)modeName);
         ((UiFrame *)uiFrame)->finishFrame();
-        fn_8001123C(0); fn_80011A2C();
+        fn_8001123C(0); flushQueuedDrawing();
     }
 #undef uiFrame
 #undef viewMode

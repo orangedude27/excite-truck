@@ -30,7 +30,7 @@ extern f32 lbl_8056022C, lbl_80560230, lbl_80560234, lbl_80560238;
 extern const char lbl_80558A70[];
 extern s32 getLocalizedText(s32);
 extern void fn_801476C4(void);
-extern void fn_80011A2C(void);
+extern void flushQueuedDrawing(void);
 
 extern s32 lbl_8055D400;
 extern u8 lbl_8055D404;
@@ -342,7 +342,7 @@ extern "C" void fn_8000D1DC(void) {
         fn_801476C4();
     }
 done:
-    fn_80011A2C();
+    flushQueuedDrawing();
     fn_802C9904();
 }
 #pragma pop
@@ -574,7 +574,7 @@ fn_801476C4();
 ((Dummy *)lbl_8055D414)->get3((const char *)base + 0xC0);
 fn_801476C4();
 }
-fn_80011A2C();
+flushQueuedDrawing();
 fn_802C9904();
 }
 #pragma cplusplus reset
@@ -602,7 +602,7 @@ extern void fn_80148134(f32 *, f32 *, s32, f32, f32);
 extern s32 getLocalizedText(s32);
 extern void fn_801476C4(void);
 extern void drawWordWrappedText(s32, s32, f32, f32, f32, f32, const char *, ...);
-extern void fn_80011A2C(void);
+extern void flushQueuedDrawing(void);
 extern f32 lbl_80560248;
 extern s32 lbl_80560240;
 extern s32 lbl_80560244;
@@ -659,5 +659,5 @@ extern "C" void fn_8000CD24(void) {
         *(f32 *)((u8 *)object + 0x10) - lbl_80560248,
         lbl_80558A70,
         name);
-    fn_80011A2C();
+    flushQueuedDrawing();
 }

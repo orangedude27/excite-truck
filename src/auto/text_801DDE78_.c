@@ -230,7 +230,7 @@ extern void fn_80230B5C(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(f32, f32, f32);
 extern void fn_80147230(void *, const char *, ...);
-extern void fn_80011A2C(void);
+extern void flushQueuedDrawing(void);
 extern f32 lbl_80562BD0;
 extern f32 lbl_80562BD4;
 extern f32 lbl_80562BD8;
@@ -357,7 +357,7 @@ extern "C" void fn_801DE154(void) {
         }
         e += 0x1C;
     }
-    fn_80011A2C();
+    flushQueuedDrawing();
 }
 #pragma cplusplus reset
 #pragma pop

@@ -45,7 +45,7 @@ extern void fn_80230F78(unsigned char *, float *, unsigned int *, int);
 extern void fn_80147940(int, Item8020D2D4 *, const char *, int, ...);
 extern void fn_80147230(Item8020D2D4 *, const char *, const char *);
 extern void fn_801476C4(void);
-extern void fn_80011A2C(void);
+extern void flushQueuedDrawing(void);
 extern void fn_802C9904(void);
 extern int lbl_8055EE74, lbl_8055EE78, lbl_8055EEA0;
 extern void *lbl_8055EE7C, *lbl_8055EE80;
@@ -592,7 +592,7 @@ extern "C" void fn_8020D2D4(void)
       fn_801476C4();
     }
   }
-  fn_80011A2C();
+  flushQueuedDrawing();
   fn_802C9904();
 }
 #pragma cplusplus off

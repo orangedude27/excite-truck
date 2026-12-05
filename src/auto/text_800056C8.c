@@ -55,7 +55,7 @@ extern f32 lbl_80560130;
 extern f32 lbl_80560124;
 extern f32 lbl_8056019C;
 extern void fn_801E7E18(void *, void *);
-extern void fn_80011A2C(void);
+extern void flushQueuedDrawing(void);
 extern void fn_802C9904(void);
 extern void fn_800066B4(void *);
 extern s32 fn_80009C84(void);
@@ -327,7 +327,7 @@ extern "C" s32 drawAllPlayerHuds(void) {
                 overlay->updateOnce();
         }
         fn_8001123C(SESSION->currentPlayer);
-        fn_80011A2C();
+        flushQueuedDrawing();
         DrawList_restoreViewport(savedViewportRect, -1);
     }
     overlayEntry = lbl_8034EEB8;
@@ -344,7 +344,7 @@ extern "C" s32 drawAllPlayerHuds(void) {
             overlay->updateForPlayer(playerIndex);
         }
         fn_8001123C(SESSION->currentPlayer);
-        fn_80011A2C();
+        flushQueuedDrawing();
         DrawList_restoreViewport(savedFullScreenRect, -1);
     }
 }
@@ -873,7 +873,7 @@ void fn_800064A8(void *arg0) {
         p[1] = p[2];
         p[3] = fn_80009C84() != 0 ? lbl_8055D348 : KERNEL_GetTimeMs();
     }
-    fn_80011A2C();
+    flushQueuedDrawing();
     switch (p[1]) {
     case 3: fn_800066B4(arg0); return;
     case 2: fn_801CB844(); return;
@@ -1586,7 +1586,7 @@ done:
         fn_800053CC();
     }
     fn_80005B74();
-    fn_80011A2C();
+    flushQueuedDrawing();
     fn_800057BC();
     fn_800217E4();
 }
@@ -1621,7 +1621,7 @@ extern "C" void fn_80007318(void) {
     *(f32 *)&state[0x10 / 4] = ((f32 (*)(void))fn_801E7E18)();
     ((Dummy *)*(void **)((u8 *)lbl_8034EEB8 + 0x54))->v7();
     fn_800057BC();
-    fn_80011A2C();
+    flushQueuedDrawing();
     fn_802C9904();
 }
 #pragma cplusplus reset
@@ -1646,7 +1646,7 @@ void fn_800073D8(s32 mode) {
     case 2: obj[4] = 2; break;
     }
     fn_800066B4(obj);
-    fn_80011A2C();
+    flushQueuedDrawing();
 }
 
 void fn_80007498(void) {

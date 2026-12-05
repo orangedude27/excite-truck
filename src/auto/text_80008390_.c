@@ -34,7 +34,7 @@ extern s32 lbl_805589E4;
 extern f32 lbl_805601B4;
 extern f32 lbl_805601C0;
 extern double lbl_805601C8;
-extern void fn_80011A2C(void);
+extern void flushQueuedDrawing(void);
 extern s32 getLocalizedText(void *);
 extern void fn_801312EC(void *, void *);
 extern void fn_80131318(void *);
@@ -441,7 +441,7 @@ void fn_80008684(s32 arg0) {
                 break;
             }
         }
-        fn_80011A2C();
+        flushQueuedDrawing();
     }
 }
 #pragma pop

@@ -1005,7 +1005,7 @@ extern void fn_80230B5C(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(float, float, float);
 extern void fn_800109E4(unsigned int, float, float, float, float);
-extern void fn_80011A2C(void);
+extern void flushQueuedDrawing(void);
 extern float fn_80230EF4(long);
 extern float scaledTextWidth(char *, float);
 extern void fn_80147230(void *, void *, void *);
@@ -1041,8 +1041,8 @@ extern "C" void fn_8021095C(void) {
     DrawList_loadMatrix(sp100);
     setCameraProjection(lbl_80563404, lbl_80563408, lbl_8056340C);
     fn_800109E4(0x7F000000, lbl_80563410, lbl_80563414, lbl_80563418, lbl_8056341C);
-    fn_80011A2C();
-    if (lbl_8055EED4 == 0) { fn_80011A2C(); fn_802C9904(); return; }
+    flushQueuedDrawing();
+    if (lbl_8055EED4 == 0) { flushQueuedDrawing(); fn_802C9904(); return; }
     root = (VObj *)lbl_8055EED4;
     fn_802101F8((Dummy_802101F8 *)root, (long)(lbl_8033C940 + 0x94), 0,
         (struct Record_802101F8 *)root->get14(lbl_8033C940 + 0xA0));
@@ -1058,7 +1058,7 @@ extern "C" void fn_8021095C(void) {
     }
     d = root->get14(lbl_8033C940 + 0xAC);
     if (d != 0 && a != 0) { sp8 = d->f4 - a->f4; spC = d->f8 - a->f8; }
-    fn_80011A2C();
+    flushQueuedDrawing();
     fn_802C9904();
 }
 #pragma cplusplus reset

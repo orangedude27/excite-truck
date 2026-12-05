@@ -504,7 +504,7 @@ extern void drawUiFrameAlt(int, float, float, float, float);
 extern void drawWordWrappedText(int, int, float, float, float, float, const char *, ...);
 extern void drawScaledText(int, int, const char *, float, float, float, ...);
 extern void fn_801DE890(int);
-extern void fn_80011A2C(void);
+extern void flushQueuedDrawing(void);
 #pragma cplusplus on
 extern "C" int drawPopup(void) {
     /* Draw the popup the game is showing (gPopupId, its row in the popup
@@ -540,7 +540,7 @@ extern "C" int drawPopup(void) {
         entry = (struct PopupEntry *)(gPopupTable + gPopupId * 0x1C);
         if (entry->object != 0)
             ((PopupObject *)entry->object)->draw();
-        fn_80011A2C();
+        flushQueuedDrawing();
 return_one:
         return 1;
     }
