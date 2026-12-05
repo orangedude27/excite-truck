@@ -19,6 +19,7 @@ extern int fn_802EBD40(void);
 extern long lbl_80507600[];
 extern char lbl_8034E9C8[];
 __declspec(section ".rodata") extern long lbl_8034E9B0;
+__declspec(section ".data") extern char lbl_805584A0;
 extern long fn_800B7BDC(long);
 /* The game's MP3 stream source, the one object at lbl_80507600.  It plays
  * either from a VF file (fn_802E9A6C installs vtable lbl_8034E9B0) or from a
