@@ -1316,14 +1316,14 @@ extern "C" float randFloatInRange(int, float, float);
 extern "C" void fn_80288A58(void *, float *);
 extern float lbl_80564600;
 #pragma scheduling on
-extern "C" void animateRingFire(void *unused, void *strip, float unusedTime) {
+extern "C" void animateRingFire(void *ringFireSet, void *ring, float unusedTime) {
     /* Updates a point strip over time: once its timer is near 1.0, interpolate
        between consecutive points (wrapping around) and emit segments via
        fn_8028E584/fn_80288A58, then advance the cycle timer; otherwise step the timer. */
     float upper = 1.0f;
-    float time = *(float *)((char *)strip + 0x98);
+    float time = *(float *)((char *)ring + 0x98);
     if (time > upper - lbl_80558DC4) {
-        register void *obj = strip;
+        register void *obj = ring;
         register char *entry = (char *)obj;
         register int i = 0;
         float previous[3];
@@ -1359,7 +1359,7 @@ extern "C" void animateRingFire(void *unused, void *strip, float unusedTime) {
         }
         *(float *)((char *)obj + 0x98) += lbl_80564600;
     } else {
-        *(float *)((char *)strip + 0x98) = time + lbl_80564594;
+        *(float *)((char *)ring + 0x98) = time + lbl_80564594;
     }
 }
 /* The 0x44-byte shadow record shared by the functions below (fn_8029A114,
