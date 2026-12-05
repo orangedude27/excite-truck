@@ -1081,7 +1081,7 @@ void fn_802CB424(void)
 }
 extern char sSimpleHeapDestroyedMsg[];
 extern char sSimpleHeapName[];
-extern char lbl_8034BB5C[];
+extern char sFreeTotalKFmt[];
 extern char sFreeBlockEntryFmt[];
 extern char sAllocTotalKFmt[];
 extern char sAllocBlockEntryFmt[];
@@ -1130,7 +1130,7 @@ void fn_802CB6B4(void)
             record = *((void **) (((char *) record) + 8));
           }
 
-          Abend_Log(lbl_8034BB5C, secondTotal >> 10);
+          Abend_Log(sFreeTotalKFmt, secondTotal >> 10);
           Abend_Panic(sSimpleHeapDestroyedMsg);
         }
         fn_80128668(manager);

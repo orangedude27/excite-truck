@@ -35,7 +35,7 @@ extern char lbl_8034CB68[];
     sSimpleHeapName "~SimpleHeap"          sAllocatedListHeader "Allocated:"
     sSimpleHeapDumpFmt "SimpleHeap dump: %s"  sAllocBlockEntryFmt "\tuser ptr %8.8p: %d"
     sAllocTotalKFmt "\t%dK total"          (sFreeBlockEntryFmt/BB5C reuse those two) */
- extern char sSimpleHeapDestroyedMsg[], sSimpleHeapName[], lbl_8034BB5C[], sFreeBlockEntryFmt[];
+ extern char sSimpleHeapDestroyedMsg[], sSimpleHeapName[], sFreeTotalKFmt[], sFreeBlockEntryFmt[];
  extern char sAllocTotalKFmt[], sAllocBlockEntryFmt[], sAllocatedListHeader[], sSimpleHeapDumpFmt[];
  extern char lbl_8034CB68[];
  extern char lbl_8055D098; /* "Free:" */
@@ -1025,7 +1025,7 @@ extern void fn_801176FC(s32, void *);
                 freeBytes += block->size;
                 block = block->next;
             }
-            Abend_Log(lbl_8034BB5C, freeBytes >> 10); /* "\t%dK total" */
+            Abend_Log(sFreeTotalKFmt, freeBytes >> 10); /* "\t%dK total" */
             Abend_Panic(sSimpleHeapDestroyedMsg); /* panic: "SimpleHeap Destroyed with pending allocations" */
         }
         fn_80128668((void *)heap);
