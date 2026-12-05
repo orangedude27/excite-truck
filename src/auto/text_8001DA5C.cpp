@@ -209,8 +209,8 @@ extern "C" s32 fn_8001DD2C(s32 object, s32 deleteFlag) {
 #pragma scheduling on
 /* Global layout pane containers built by fn_8001DB54, named after the
  * layout resources they hold ("betalyt.val", "betares.val", etc.). */
-#define sBetalyLayout      lbl_8055D5F4
-#define sBetaly2Layout     lbl_8055D5F8
+#define sBetalytLayout     lbl_8055D5F4
+#define sBetalyt2Layout    lbl_8055D5F8
 #define sBetaresLayout     lbl_8055D5FC
 #define sBetares2Layout    lbl_8055D600
 #define sLaptitleLayout    lbl_8055D604
@@ -225,10 +225,10 @@ extern "C" void cleanupRaceOverlays(void) {
     sBetaresLayout = 0;
     if (sBetares2Layout != 0) ((CleanupEntry*)sBetares2Layout)->cleanup(1);
     sBetares2Layout = 0;
-    if (sBetalyLayout != 0) ((CleanupEntry*)sBetalyLayout)->cleanup(1);
-    sBetalyLayout = 0;
-    if (sBetaly2Layout != 0) ((CleanupEntry*)sBetaly2Layout)->cleanup(1);
-    sBetaly2Layout = 0;
+    if (sBetalytLayout != 0) ((CleanupEntry*)sBetalytLayout)->cleanup(1);
+    sBetalytLayout = 0;
+    if (sBetalyt2Layout != 0) ((CleanupEntry*)sBetalyt2Layout)->cleanup(1);
+    sBetalyt2Layout = 0;
     for (s32 i = 0; i < OVERLAY_COUNT; i++) {
         if (sHudOverlays[i] != 0) ((CleanupEntry*)sHudOverlays[i])->cleanup(1);
         sHudOverlays[i] = 0;
