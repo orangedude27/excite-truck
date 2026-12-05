@@ -165,7 +165,7 @@ int fn_801DF93C(int arg0)
   extern float fn_801DFE94();
   extern long long fn_8014C770(const float *, const float *, float);
   extern void fn_8014C75C(float *, const float *);
-  extern void fn_801479A8(void *, void *, void *, float, ...);
+  extern void hudPrintFormatted(void *, void *, void *, float, ...);
   extern void *getLocalizedText(void *);
   extern void *__AXFXGetLfoSinTable_801769CC(void);
   struct DrawMat
@@ -324,7 +324,7 @@ int fn_801DF93C(int arg0)
     }
     if ((obj5 != 0) && (obj6 != 0))
     {
-      fn_801479A8(obj5, obj6, getLocalizedText(base + 0x154), ease);
+      hudPrintFormatted(obj5, obj6, getLocalizedText(base + 0x154), ease);
     }
   }
   __AXFXGetLfoSinTable_801769CC();

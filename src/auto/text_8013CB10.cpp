@@ -188,16 +188,16 @@ struct ZoneMaster {
     inline ZoneMaster() : vt(lbl_8032CAF0), sa(), t6C(lbl_805614C0), t74(lbl_805614C0), t7C(lbl_805614AC), t84(lbl_805614AC), t8C(lbl_805614C4), rb(), sub(), zoneTex() {}
     inline void initWidgets(const char *base);
 };
-extern "C" void *createSaveObject(const char *);
+extern "C" void *fn_80145E70(const char *);
 extern "C" void *RegisterTextureByName(const char *, s32);
 inline void ZoneMaster::initWidgets(const char *base) {
-    void *w0 = createSaveObject(base + 0x0);
+    void *w0 = fn_80145E70(base + 0x0);
     w54 = w0;
     sa.push(w0);
-    void *w1 = createSaveObject(base + 0xC);
+    void *w1 = fn_80145E70(base + 0xC);
     w58 = w1;
     sa.push(w1);
-    void *w2 = createSaveObject(base + 0x1C);
+    void *w2 = fn_80145E70(base + 0x1C);
     w5C = w2;
     sa.push(w2);
     a0 = RegisterTextureByName(base + 0x2C, 0);
@@ -215,7 +215,7 @@ static inline void LoadWidget8013D2C4(s32 *dst, const char *base, s32 off) {
     }
 }
 extern "C" s32 lbl_8055E1C0;
-extern "C" void *createSaveObject(const char *);
+extern "C" void *fn_80145E70(const char *);
 extern "C" void **__AXFXGetLfoSinTable_801769CC(void);
 extern "C" u8 *fn_8001285C(void *);
 extern "C" s32 fn_80171698(void);
@@ -849,13 +849,13 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
     obj->rb.init();
     obj->sub.init();
     obj->zoneTex.init();
-    void *w0 = createSaveObject(base + 0x0);
+    void *w0 = fn_80145E70(base + 0x0);
     obj->w54 = w0;
     obj->sa.push(w0);
-    void *w1 = createSaveObject(base + 0xC);
+    void *w1 = fn_80145E70(base + 0xC);
     obj->w58 = w1;
     obj->sa.push(w1);
-    void *w2 = createSaveObject(base + 0x1C);
+    void *w2 = fn_80145E70(base + 0x1C);
     obj->w5C = w2;
     obj->sa.push(w2);
     obj->a0 = RegisterTextureByName(base + 0x2C, 0);
@@ -1808,7 +1808,7 @@ extern "C" void *fn_80147C50(u32, s32, f32);
 extern "C" void fn_801476D8(void *, void *, s32);
 extern "C" void fn_80147EE0(void *, f32);
 extern "C" void fn_80147BD0(s32, s32, s32, s32, s32, f32);
-extern "C" void fn_801479A8(void *, void *, const char *, f64, ...);
+extern "C" void hudPrintFormatted(void *, void *, const char *, f64, ...);
 extern "C" f32 lbl_8056154C;
 extern "C" void fn_801476C4(void *arg0);
 extern "C" void fn_8013CB90(void *arg0);
@@ -1977,7 +1977,7 @@ extern "C" void fn_8013F580(void *arg0, void *arg1, void *arg2) {
                 text = *(TextStyle *)item;
                 text.size *= lbl_80561550;
                 text.color = 0xFFFFFF;
-                fn_801479A8(item, &text, labels + 0x40C, opacity);
+                hudPrintFormatted(item, &text, labels + 0x40C, opacity);
             }
             item = (*(Lookup **)(self + 0x54))->get(labels + 0x41C);
             icon = (*(Lookup **)(self + 0x54))->get(labels + 0x3A0);
@@ -2006,7 +2006,7 @@ extern "C" void fn_8013F580(void *arg0, void *arg1, void *arg2) {
                     text2 = *(TextStyle *)item;
                     text2.size *= lbl_80561550;
                     text2.color = 0xFFFFFF;
-                    fn_801479A8(item, &text2, labels + 0x430, opacity, nextIndex);
+                    hudPrintFormatted(item, &text2, labels + 0x430, opacity, nextIndex);
                 }
             }
         }
@@ -4221,7 +4221,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
             void *detailHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7d4));
             fn_8001DF08(GetPlayerCarIndex(playerIndex),0);
             if(bgHandle && fgHandle && style && detailHandle) {
-                fn_801479A8(bgHandle,fgHandle,(const char *)getLocalizedText(base+0x7e0),HudEase(fade));
+                hudPrintFormatted(bgHandle,fgHandle,(const char *)getLocalizedText(base+0x7e0),HudEase(fade));
                 fn_80160A74();
                 char text[0x14];
                 fn_801308F4(text,0x14,fn_80160998());
@@ -4232,7 +4232,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
                 local.d=src->d;local.size=src->size;
                 local.f=src->f;local.g=src->g;local.h=src->h;
                 *(f32 *)&local.b-=lbl_80561498*fn_80147204(&local,text);
-                fn_801479A8(&local,detailHandle,text,HudEase(fade));
+                hudPrintFormatted(&local,detailHandle,text,HudEase(fade));
             }
         }
         if(elapsed<tFadeOut2) {
@@ -4244,7 +4244,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
             style=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7fc));
             void *detailHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x470));
             if(bgHandle && fgHandle && style && detailHandle) {
-                fn_801479A8(bgHandle,fgHandle,(const char *)getLocalizedText(base+0x808),HudEase(fade));
+                hudPrintFormatted(bgHandle,fgHandle,(const char *)getLocalizedText(base+0x808),HudEase(fade));
                 int player=GetPlayerCarIndex(0);
                 f32 number=*(f32 *)(*(u8 **)(hud+0xb8)+player*0x12c+0x108);
                 char text[0x14];
@@ -4256,7 +4256,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
                 local.d=src->d;local.size=src->size;
                 local.f=src->f;local.g=src->g;local.h=src->h;
                 *(f32 *)&local.b+=lbl_80561498*fn_80147204(&local,text);
-                fn_801479A8(&local,detailHandle,text,HudEase(fade));
+                hudPrintFormatted(&local,detailHandle,text,HudEase(fade));
             }
         }
     }
@@ -5073,7 +5073,7 @@ extern "C" s32 drawScoreHudInfoPanels(void *hudObj, s32 playerIndex) {
             void *detailHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7d4));
             fn_8001DF08(GetPlayerCarIndex(playerIndex),0);
             if(bgHandle && fgHandle && style && detailHandle) {
-                fn_801479A8(bgHandle,fgHandle,(const char *)getLocalizedText(base+0x7e0),HudEase(fade));
+                hudPrintFormatted(bgHandle,fgHandle,(const char *)getLocalizedText(base+0x7e0),HudEase(fade));
                 fn_80160A74();
                 char text[0x14];
                 fn_801308F4(text,0x14,fn_80160998());
@@ -5084,7 +5084,7 @@ extern "C" s32 drawScoreHudInfoPanels(void *hudObj, s32 playerIndex) {
                 local.d=src->d;local.size=src->size;
                 local.f=src->f;local.g=src->g;local.h=src->h;
                 *(f32 *)&local.b-=lbl_80561498*fn_80147204(&local,text);
-                fn_801479A8(&local,detailHandle,text,HudEase(fade));
+                hudPrintFormatted(&local,detailHandle,text,HudEase(fade));
             }
         }
         if(elapsed<tFadeOut2) {
@@ -5096,7 +5096,7 @@ extern "C" s32 drawScoreHudInfoPanels(void *hudObj, s32 playerIndex) {
             style=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7fc));
             void *detailHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x470));
             if(bgHandle && fgHandle && style && detailHandle) {
-                fn_801479A8(bgHandle,fgHandle,(const char *)getLocalizedText(base+0x808),HudEase(fade));
+                hudPrintFormatted(bgHandle,fgHandle,(const char *)getLocalizedText(base+0x808),HudEase(fade));
                 int player=GetPlayerCarIndex(0);
                 f32 number=*(f32 *)(*(u8 **)(hud+0xb8)+player*0x12c+0x108);
                 char text[0x14];
@@ -5108,7 +5108,7 @@ extern "C" s32 drawScoreHudInfoPanels(void *hudObj, s32 playerIndex) {
                 local.d=src->d;local.size=src->size;
                 local.f=src->f;local.g=src->g;local.h=src->h;
                 *(f32 *)&local.b+=lbl_80561498*fn_80147204(&local,text);
-                fn_801479A8(&local,detailHandle,text,HudEase(fade));
+                hudPrintFormatted(&local,detailHandle,text,HudEase(fade));
             }
         }
     }

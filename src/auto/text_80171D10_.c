@@ -2184,7 +2184,7 @@ extern void *getLocalizedText(const char *);
 extern void fn_80130978(void *, int, float);
 extern float fn_80147204(void *, void *);
 extern void fn_8014784C(void *, const char *, const char *, int);
-extern void fn_801479A8(void *, void *, void *, ...);
+extern void hudPrintFormatted(void *, void *, void *, ...);
 extern float lbl_80561A40;
 static inline float HudEase(float t) {
     if (t < lbl_80561A50) return lbl_80561A50;
@@ -2229,12 +2229,12 @@ extern "C" int updateCrushResultsHud(void *overlay, int player) {
      detail=manager->get(labels+0x604);
      fn_8001DF08(GetPlayerCarIndex(player),0);
      if (line1 && line2 && panel && detail) {
-       fn_801479A8(line1,line2,getLocalizedText(labels+0x610),HudEase(ease));
+       hudPrintFormatted(line1,line2,getLocalizedText(labels+0x610),HudEase(ease));
        fn_80160A74(); ((void (*)(void *,int,int))fn_801308F4)(frame.text1,0x14,fn_80160998());
        frame.rect1.a=*(int *)panel;
        { int cword; int bword; bword=*(volatile int *)((char *)panel+4); cword=*(volatile int *)((char *)panel+8); *(int *)&frame.rect1.b=bword; frame.rect1.c=cword; } frame.rect1.d=*(int *)((char *)panel+12); frame.rect1.e=*(float *)((char *)panel+16); frame.rect1.f=*(int *)((char *)panel+20); frame.rect1.g=*(int *)((char *)panel+24); frame.rect1.h=*(int *)((char *)panel+28);
        frame.rect1.b-=lbl_80561A54*fn_80147204(&frame.rect1,frame.text1);
-       fn_801479A8(&frame.rect1,detail,frame.text1,HudEase(ease));
+       hudPrintFormatted(&frame.rect1,detail,frame.text1,HudEase(ease));
      }
    }
    if (time < window2) {
@@ -2249,14 +2249,14 @@ extern "C" int updateCrushResultsHud(void *overlay, int player) {
      manager=*(struct SceneManager **)((char *)overlay+0x1a8);
      detail=manager->get(lbl_8055A2E4);
      if (line1 && line2 && panel && detail) {
-       fn_801479A8(line1,line2,getLocalizedText(labels+0x638),HudEase(ease));
+       hudPrintFormatted(line1,line2,getLocalizedText(labels+0x638),HudEase(ease));
        fade=*(float *)((char *)overlay+0x19c)-fn_801E7E18();
        seconds=lbl_80561A44; seconds = seconds > fade ? seconds : fade;
        fn_80130978(frame.text2,0x14,seconds);
        frame.rect2.a=*(int *)panel;
        { int cword; int bword; bword=*(volatile int *)((char *)panel+4); cword=*(volatile int *)((char *)panel+8); *(int *)&frame.rect2.b=bword; frame.rect2.c=cword; } frame.rect2.d=*(int *)((char *)panel+12); frame.rect2.e=*(float *)((char *)panel+16); frame.rect2.f=*(int *)((char *)panel+20); frame.rect2.g=*(int *)((char *)panel+24); frame.rect2.h=*(int *)((char *)panel+28);
        frame.rect2.b+=lbl_80561A54*fn_80147204(&frame.rect2,frame.text2);
-       fn_801479A8(&frame.rect2,detail,frame.text2,HudEase(ease));
+       hudPrintFormatted(&frame.rect2,detail,frame.text2,HudEase(ease));
      }
    }
  }

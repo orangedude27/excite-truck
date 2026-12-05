@@ -1452,7 +1452,7 @@ extern void fn_80232930(void);
 extern void fn_801460F4(void *);
 extern void fn_8001DF08(s32 p1, s32 p2);
 extern void fn_8014784C(s32 p1, void *p2, void *p3, s32 p4);
-extern void fn_801479A8(void *p1, s32 p2, void *p3, ...);
+extern void hudPrintFormatted(void *p1, s32 p2, void *p3, ...);
 extern int sprintf(void *p1, void *p2, s32 p3);
 #pragma push
 #pragma dont_inline on
@@ -1564,7 +1564,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                 ta = (Text *)mgr->text((void *)names.a);
                 tb = (Text *)mgr->text((void *)names.b);
                 if (ta != 0 && tb != 0)
-                    fn_801479A8(ta, (s32)tb, &lbl_80559EC4, names.c, f24);
+                    hudPrintFormatted(ta, (s32)tb, &lbl_80559EC4, names.c, f24);
             } else {
                 s32 col;
                 f24 = fn_8014C8B4(lbl_80561648, lbl_80561684, lbl_80561648, lbl_8056164C, f25);
@@ -1594,7 +1594,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                             ((u8 (*)(s32))fn_8014C820)(col), ((u8 (*)(s32))fn_8014C818)(col), ((u8 (*)(s32))fn_8014C810)(col));
                         tE0.color = fn_80144C68(fn_8014C808(tE0.color),
                             ((u8 (*)(s32))fn_8014C820)(col), ((u8 (*)(s32))fn_8014C818)(col), ((u8 (*)(s32))fn_8014C810)(col));
-                        fn_801479A8(&tC0, (s32)&tE0, &lbl_80559EC4, names.c, f24);
+                        hudPrintFormatted(&tC0, (s32)&tE0, &lbl_80559EC4, names.c, f24);
                     }
                 }
                 fn_80232930();
@@ -4254,7 +4254,7 @@ extern void fn_8000FBE4(void);
 extern void fn_8001DF08(s32, s32);
 extern s32 fn_80160A90(void);
 extern f32 fn_80147204(void *, void *);
-extern void fn_801479A8(void *, s32, void *, ...);
+extern void hudPrintFormatted(void *, s32, void *, ...);
 extern void fn_80147CEC(void *, s32, s32, f32);
 extern void *fn_80013DF0(s32, f32);
 extern s32 fn_80013E1C(s32);
@@ -4323,7 +4323,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
         if (r28 != 0 && r27 != 0 && r30 != 0 && r26 != 0) {
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
-            fn_801479A8((void *)r28, r27, getLocalizedText(strings + 0xC74), smooth);
+            hudPrintFormatted((void *)r28, r27, getLocalizedText(strings + 0xC74), smooth);
             fn_801308F4(buf80, 0x14, fn_80160A90());
             *(s32 *)(buf60 + 0) = *(s32 *)r30;
             *(s32 *)(buf60 + 4) = *(s32 *)(r30 + 4);
@@ -4337,7 +4337,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
             *(f32 *)(buf60 + 4) -= lbl_8056163C * fn_80147204(buf60, buf80);
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
-            fn_801479A8(buf60, r26, buf80, smooth);
+            hudPrintFormatted(buf60, r26, buf80, smooth);
         }
     }
     if (x < v3) {
@@ -4366,7 +4366,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
             fn_80147CEC(buf40, r26, v344, smooth);
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
-            fn_801479A8((void *)r28, r27, getLocalizedText(strings + 0xC9C), smooth);
+            hudPrintFormatted((void *)r28, r27, getLocalizedText(strings + 0xC9C), smooth);
             ((void (*)(void *, f32))fn_80149588)(buf40, maxv);
         }
     }
@@ -4382,7 +4382,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
         if (r28 != 0 && r27 != 0 && r30 != 0 && r26 != 0) {
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
-            fn_801479A8((void *)r28, r27, getLocalizedText(strings + 0xCB8), smooth);
+            hudPrintFormatted((void *)r28, r27, getLocalizedText(strings + 0xCB8), smooth);
             r27 = *(s32 *)((u8 *)fn_801E7E3C() + 8);
             fn_80130FCC(buf28, 0x14, r27);
             *(s32 *)(buf8 + 0) = *(s32 *)r30;
@@ -4397,7 +4397,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
             *(f32 *)(buf8 + 4) -= lbl_8056163C * fn_80147204(buf8, buf28);
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
-            fn_801479A8(buf8, r26, buf28, smooth);
+            hudPrintFormatted(buf8, r26, buf28, smooth);
             fn_80013EAC(arg1, 0, r27);
         }
     }

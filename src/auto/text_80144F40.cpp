@@ -1895,7 +1895,7 @@ extern "C" void fn_80147940(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma pop
   extern "C" void fn_80147CEC(void *, s32, s32, f32);
 /* Formats a message with vsprintf, checks for overflow, builds a prefix via fn_80147CEC, then forwards it for output. */
-extern "C" void fn_801479A8(void *param0, void *param1, const char *format, f64 value, ...) {
+extern "C" void hudPrintFormatted(void *param0, void *param1, const char *format, f64 value, ...) {
     char formattedText[0x200];
     char prefix[0x20];
     va_list args;
