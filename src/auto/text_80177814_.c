@@ -770,7 +770,7 @@ int fn_801787B4(void *arg0)
     extern int fn_80019B78(void);
     extern int fn_80278820(void);
     extern int fn_802787FC(void);
-    extern int fn_80176A1C(void);
+    extern int getGameFlowState(void);
     extern float fn_80176A2C(void);
     extern void KERNEL_WaitMilliseconds(int);
     extern void Abend_Log(const char *, ...);
@@ -810,7 +810,7 @@ int fn_801787B4(void *arg0)
     if (fn_802787FC() != 0) {
         return 1;
     }
-    if (fn_80176A1C() == 2) {
+    if (getGameFlowState() == 2) {
         float limit;
         f31 = fn_80176A2C();
         now = KERNEL_GetTimeUs();
@@ -843,7 +843,7 @@ int fn_801787B4(void *arg0)
         return 3;
     }
     result = 1;
-    state = fn_80176A1C();
+    state = getGameFlowState();
     r28 = 1;
     if (lbl_8055E3BD == 0 && state == 1) {
         r28 = 0;

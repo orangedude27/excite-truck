@@ -322,7 +322,7 @@ extern "C" u8 lbl_8055E1BC; /* sudden-death mode is active */
 extern "C" char lbl_8032CA64[]; /* "sudden_death" object name */
 extern "C" f32 fn_8001DAE8(void *);
 extern "C" f32 fn_8013CB3C(void);
-extern "C" s32 fn_80176A1C(void);
+extern "C" s32 getGameFlowState(void);
 extern "C" int strcmp(const char *, const char *);
 
 extern "C" f32 lbl_80561584;
@@ -526,8 +526,8 @@ extern "C" void fn_8013E338(void);
 extern "C" s32 fn_8013D1F0(s32);
 
 extern "C" s32 fn_8013CB10(void) {
-    /* 1 while the game-flow state reported by fn_80176A1C is 2 (active gameplay). */
-    return fn_80176A1C() == 2;
+    /* 1 while the game-flow state reported by getGameFlowState is 2 (active gameplay). */
+    return getGameFlowState() == 2;
 }
 
 #define GAME_TIME sCurrentGameTime  /* .sbss: current game time in seconds, advanced every frame */

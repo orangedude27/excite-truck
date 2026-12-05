@@ -964,7 +964,7 @@ f32 fn_8014AD6C(void *object) {
     return *(f32 *)((u8 *)object + 8);
 }
 
-extern s32 fn_80176A1C(void);
+extern s32 getGameFlowState(void);
 extern f32 fn_80176A2C(void);
 extern f32 lbl_8056164C;
 extern f32 lbl_80561650;
@@ -973,9 +973,9 @@ extern u32 fn_80149658(s32, void *, void *, s32);
 extern unsigned long lbl_80559E94;
 void fn_8014AD74(void *obj) {
     /* Advance the float timer at +0x8 by a fixed rate, scaled by the frame step
-     * when fn_80176A1C() reports state 2. */
+     * when getGameFlowState() reports state 2. */
     f32 step;
-    s32 state = fn_80176A1C() - 2;
+    s32 state = getGameFlowState() - 2;
     if (((u32)__cntlzw((u32)state) >> 5) != 0) {
         step = fn_80176A2C();
     } else {
@@ -1085,11 +1085,11 @@ u8 fn_8014AEE8(void *object) {
     return ((u8 *)object)[4];
 }
 
-/* If active, advance the timer at offset 0xC by lbl_80561650 scaled by fn_80176A2C() when fn_80176A1C() == 2, otherwise by lbl_8056164C. */
+/* If active, advance the timer at offset 0xC by lbl_80561650 scaled by fn_80176A2C() when getGameFlowState() == 2, otherwise by lbl_8056164C. */
 void fn_8014AEF0(void *object) {
     f32 deltaScale;
     if (*((u8 *)object + 4) != 0) {
-        s32 state = fn_80176A1C() - 2;
+        s32 state = getGameFlowState() - 2;
         if (((u32)__cntlzw((u32)state) >> 5) != 0) {
             deltaScale = fn_80176A2C();
         } else {
@@ -1548,7 +1548,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
     p8 = *(u8 **)(p8 + 0x1254);
     if (p8 != 0) {
         f25 = fn_801E7E18();
-        f24 = (fn_80176A1C() == 2) ? fn_80176A2C() : lbl_8056164C;
+        f24 = (getGameFlowState() == 2) ? fn_80176A2C() : lbl_8056164C;
         f25 = (f25 - fn_8014C838(p8)) * f24;
         f27 = fn_8014C8B4(lbl_8056163C, lbl_80561684, lbl_80561648, lbl_8056164C, f25);
         f30 = fn_8014C8B4(lbl_80561684, lbl_8056165C, lbl_80561648, lbl_8056164C, f25);
@@ -5743,7 +5743,7 @@ extern "C" void fn_8014FC8C(s32 arg0) {
 
 extern unsigned long lbl_80559E94;
 extern unsigned long lbl_80559E9C;
-extern s32 fn_80176A1C(void);
+extern s32 getGameFlowState(void);
 extern f32 fn_80176A2C(void);
 extern f32 lbl_8056164C;
 extern f32 lbl_80561650;

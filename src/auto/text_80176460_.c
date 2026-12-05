@@ -142,7 +142,7 @@ typedef struct FadeState {
 #define RAMP_PER_FRAME  lbl_80561B40 /* 45.0f: ramp units a frame adds at time scale 1 */
 #define FADE_TO_VOLUME  lbl_80561B44 /* 255.0f: divides a fade level into a mixer volume */
 #define sFaderVolume    lbl_8055E3F0 /* mixer volume handle the fader drives (fn_802090D4/fn_80209190) */
-extern void *fn_80176A1C(void);
+extern void *getGameFlowState(void);
 extern f32 fn_80176A2C(void);
 extern f32 lbl_80561B44;
 extern void fn_80209190(s32, f32);
@@ -541,7 +541,7 @@ void fn_80177138(void) {
             }
         } else if ((u8)sPhysicsFlag == 0) {
             s32 n, cur, step, frame, last;
-            if ((s32)fn_80176A1C() == 2) {
+            if ((s32)getGameFlowState() == 2) {
                 speed = fn_80176A2C();
             } else {
                 speed = lbl_80561B1C; /* 1.0: no time scaling outside gameplay */
@@ -622,7 +622,7 @@ s32 stepFaderAndApplyVolume(void) {
         } else if ((u8)sPhysicsFlag == 0) {
             /* Physics not up yet: ramp by frames, scaled by the game's time scale. */
             s32 n, cur, step, frame, last;
-            if ((s32)fn_80176A1C() == 2) {
+            if ((s32)getGameFlowState() == 2) {
                 speed = fn_80176A2C();
             } else {
                 speed = TIME_SCALE_NONE;
@@ -704,7 +704,7 @@ void fn_80176A00(s32 mode) {
 
 extern void *lbl_8055A2F0;
 #pragma dont_inline on
-void* fn_80176A1C(void) {
+void* getGameFlowState(void) {
     /* lbl_8055A2F0 is the global game-flow state (1 while setting up, 2 during
      * active gameplay); callers compare the returned value against 2. */
     #define sGameFlowState lbl_8055A2F0
@@ -763,7 +763,7 @@ void *waitForPhysicsInit(void) {
 
 loop:
     stepPhysicsState();
-    if ((s32)fn_80176A1C() == 2 || (u8)lbl_8055E3BD != 0 ||
+    if ((s32)getGameFlowState() == 2 || (u8)lbl_8055E3BD != 0 ||
         generationSnap != lbl_8055E3C4 || isTileCaptureActive() != 0) {
         goto done;
     }
