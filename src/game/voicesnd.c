@@ -288,7 +288,7 @@ extern const char strCantGetSoundsVal[];
 #include <macros.h>
 DECL_SECTION(".sdata") extern const char strSamples[];
 DECL_SECTION(".sdata") extern const char strName[];
-DECL_SECTION(".sdata") extern const char lbl_8055B5B0[];
+DECL_SECTION(".sdata") extern const char strVolume[];
 extern float fVolumeDefault;
 extern void *getValueFile(const char *);
 extern void releaseValueFile(void *);
@@ -346,7 +346,7 @@ copy_check:
 copy_done:
                     ;
                 }
-                *((float *)(record + 0x20)) = entry->getValue(lbl_8055B5B0, fVolumeDefault);
+                *((float *)(record + 0x20)) = entry->getValue(strVolume, fVolumeDefault);
             }
             ++entryIndex;
         }
