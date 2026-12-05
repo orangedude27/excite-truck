@@ -193,6 +193,8 @@ f32 CharWriter::GetFixedWidth() const {
 }
 
 f32 CharWriter::Print(u16 code) {
+    // Draw one character at the cursor and advance the cursor by the glyph
+    // width (centred in the fixed cell width when fixed-width).
     NW4HBMAssertPointerValid_Line(this, 808);
     NW4HBMAssertPointerValid_Line(mFont, 809);
     NW4HBMAssert_Line(code != Font::INVALID_CHARACTER_CODE, 810);
