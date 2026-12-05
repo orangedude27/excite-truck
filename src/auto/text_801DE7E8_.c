@@ -594,7 +594,7 @@ int handlePopupEvent(int eventId) {
             }
 handle:
             if (gPopupId == 8 && gPopupQueueIndex < ((struct PopupQueue *)gPopupQueue)->count)
-                fn_801DE9F0(8, 0);
+                showPopup(8, 0);
             else
                 closePopup();
             sound = (struct PopupSound *)gPopupSounds[gPopupSoundIndex];
