@@ -103,7 +103,7 @@ extern UnkF22C *lbl_8055D4B8; /* Sound for "321high.sfx" ("GO!") */
   extern char lbl_802FC414[];
 extern s32 loadFontTexture(s32);
 extern s32 lbl_80351738[0x54];
-extern s32 lbl_8055D494;
+extern s32 dashFont;
 extern char lbl_802FC518[];
 extern s32 lbl_80558AA4;
 extern f32 lbl_80560280;
@@ -516,7 +516,7 @@ void fn_8000F884(void) {
     ((void (*)(s32))fn_8000F440)((s32)(base + 0x228));
     ((void (*)(s32))fn_8000F3E8)((s32)(base + 0x238));
     ((void (*)(s32))fn_8000F498)((s32)(base + 0x244));
-    lbl_8055D494 = loadFontTexture((s32)(base + 0x250));
+    dashFont = loadFontTexture((s32)(base + 0x250));
     lbl_8055D4B0 = (UnkF22C *)fn_80145E70((s32)(base + 0x260));
     count = fn_800167F4();
     if (count > 1) {
@@ -601,8 +601,8 @@ extern "C" void fn_8000FB44(void) {
         ((void (*)(s32))fn_80235380)(handle);
     }
     lbl_80351738[0x14] = 0;
-    fn_802328D4(lbl_8055D494, lbl_80351738);
-    lbl_8055D494 = 0;
+    fn_802328D4(dashFont, lbl_80351738);
+    dashFont = 0;
     if (lbl_8055D4B0 != 0) {
         if (lbl_8055D4B0 != 0) {
             ((Obj *)lbl_8055D4B0)->v0(1);
@@ -831,17 +831,17 @@ void fn_80010188(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-/* Formats text with vsprintf and, if the dash text font/context is set (lbl_8055D494), draws it via fn_802337A0 at (value, scale/last) with the given color/fontId; warns on oversized buffer. */
+/* Formats text with vsprintf and, if the dash text font/context is set (dashFont), draws it via fn_802337A0 at (value, scale/last) with the given color/fontId; warns on oversized buffer. */
 void drawDashHelperText(s32 color, s32 fontId, const char *fmt, f32 y, f32 x, f32 scale, ...) {
     char buffer[0x200];
     va_list args;
 
-    if (lbl_8055D494 != 0) {
+    if (dashFont != 0) {
         va_start(args, scale);
         vsprintf(buffer, fmt, args);
         if (strlen(buffer) >= 0x200)
             Abend_Panic((void *)lbl_802FC518, strlen(buffer), fmt);
-        fn_802337A0(x, lbl_8055D494, scale, color,
+        fn_802337A0(x, dashFont, scale, color,
                     lbl_80560280, y, fontId, lbl_80560264,
                     (const char *)&lbl_80558AA4, buffer);
     }
@@ -963,7 +963,7 @@ extern f32 lbl_80560290;
 extern f32 lbl_805602F8;
 extern f32 lbl_805602FC;
 extern s32 lbl_80558A90;
-extern s32 lbl_8055D494;
+extern s32 dashFont;
   extern UnkF22C *lbl_8055D4B0;
   extern char lbl_802FC518[];
   extern s32 lbl_80558AA4;
