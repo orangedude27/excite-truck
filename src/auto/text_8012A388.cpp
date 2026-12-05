@@ -2896,45 +2896,45 @@ extern "C" const char sResNodeStillInFifoMsg[];
 #pragma scheduling invalid_target
 /* Releases a named resource: decrements its refcount, and when it reaches zero
  * finalizes pending/active effect entries for that name or removes the resource. */
-extern "C" void releaseResourceSet(void *name) {
+/* Releases a named resource set: waits for it, drops its refcount, and at zero finalizes/removes its mount in the resource-TOC manager before freeing the set node. */ extern "C" void releaseResourceSet(void *resourceName) {
     s32 removed;
-    s32 entry;
-    s32 effect;
-    s32 resource;
-    WaitForNamedResource((s32)name);
-    resource = (s32)findResourceSetByName(gResourceSetList, (const char *)name);
-    if (resource != 0 && --*(s32 *)(resource + 0x9C) == 0) {
-        effect = (s32)gResTocManager;
-        if (effect != 0) {
+    s32 mount;
+    s32 manager;
+    s32 resourceSet;
+    WaitForNamedResource((s32)resourceName);
+    resourceSet = (s32)findResourceSetByName(gResourceSetList, (const char *)resourceName);
+    if (resourceSet != 0 && --*(s32 *)(resourceSet + 0x9C) == 0) {
+        manager = (s32)gResTocManager;
+        if (manager != 0) {
             removed = 0;
-            entry = readListSlot((s32 *)(effect + 0xA18));
-            while (entry != 0) {
-                if (stricmp((const char *)(entry + 0xC), (const char *)name) == 0) {
-                    waitForResourceLoad(effect, (s32)name);
+            mount = readListSlot((s32 *)(manager + 0xA18));
+            while (mount != 0) {
+                if (stricmp((const char *)(mount + 0xC), (const char *)resourceName) == 0) {
+                    waitForResourceLoad(manager, (s32)resourceName);
                     break;
                 }
-                entry = *(s32 *)(entry + 4);
+                mount = *(s32 *)(mount + 4);
             }
-            entry = readListSlot((s32 *)(effect + 0xA18));
-            while (entry != 0) {
-                if (stricmp((const char *)(entry + 0xC), (const char *)name) == 0) {
+            mount = readListSlot((s32 *)(manager + 0xA18));
+            while (mount != 0) {
+                if (stricmp((const char *)(mount + 0xC), (const char *)resourceName) == 0) {
                     Abend_Panic(sResNodeStillInFifoMsg);
                 }
-                entry = *(s32 *)(entry + 4);
+                mount = *(s32 *)(mount + 4);
             }
-            entry = inUseListHead((void *)(effect + 8));
-            while (entry != 0) {
-                if (stricmp((const char *)(entry + 0xC), (const char *)name) == 0) {
-                    destroyMountRequest((void *)entry);
-                    removeNodeToFreeList((void *)(effect + 8), (void *)entry);
+            mount = inUseListHead((void *)(manager + 8));
+            while (mount != 0) {
+                if (stricmp((const char *)(mount + 0xC), (const char *)resourceName) == 0) {
+                    destroyMountRequest((void *)mount);
+                    removeNodeToFreeList((void *)(manager + 8), (void *)mount);
                     removed = 1;
                     break;
                 }
-                entry = *(s32 *)entry;
+                mount = *(s32 *)mount;
             }
             if (removed != 0) return;
         }
-        freeResourceSetNode((s32)&gResourceSetList, (void *)resource);
+        freeResourceSetNode((s32)&gResourceSetList, (void *)resourceSet);
     }
 }
 #pragma pop
