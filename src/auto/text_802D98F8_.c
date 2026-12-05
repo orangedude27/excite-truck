@@ -93,7 +93,7 @@ extern int OSEnableInterrupts(void);
 extern int GX_IsXFBSet(void);
 extern void InitMenuVideoMode(int);
 extern void gxResetFrameCopyState(int);
-extern void fn_802DB03C(void *);
+extern void showDriveStatusMessage(void *);
 extern void fn_802C2B18(void);
 #pragma opt_propagation off
 /* Monitors DVD drive and power-button state: handles reset requests, shows drive warnings, tears down graphics on framebuffer loss, and performs final cleanup once the drive is idle. */ void monitorDvdDriveAndPower(void) {
@@ -160,7 +160,7 @@ extern void fn_802C2B18(void);
             InitMenuVideoMode(2);
         }
         gxResetFrameCopyState(0);
-        fn_802DB03C(stateMessages[driveState]);
+        showDriveStatusMessage(stateMessages[driveState]);
         OSEnableInterrupts();
     }
 

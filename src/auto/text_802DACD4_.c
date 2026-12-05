@@ -208,7 +208,7 @@ extern void *GX_GetXFB(int *, int *);
 extern void gxCanvasSwitch(void *, int, int, int);
 extern void GX_ShowXFB(void);
 extern char *strcpy(char *, const char *);
-void fn_802DB03C(char *arg0) {
+void showDriveStatusMessage(char *arg0) {
     #pragma scheduling invalid_target
     char text[0x400];
     struct {
