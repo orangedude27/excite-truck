@@ -129,7 +129,7 @@ extern void fn_8026A394(void *, int, int);
 extern void applyWaveAnimationOffsets();
 extern double fn_8002EFB4(float, double); /* fmod: frame-time phase wrapped by a wave period */
 extern double sWavePeriodZ, sWavePeriodY, lbl_80561F40; /* wave periods 1.575, 1.515, 1.535 */
-extern float sWaveAmplitudeY, lbl_80561F3C, lbl_80561F48, lbl_80561F4C, lbl_80561F50; /* wave scales/centres (z,y,x) and position scale -227.25 */
+extern float sWaveAmplitudeY, sWaveCenterY, lbl_80561F48, lbl_80561F4C, lbl_80561F50; /* wave scales/centres (z,y,x) and position scale -227.25 */
 typedef struct Mtx3x4Words { int value[12]; } Mtx3x4Words;
 typedef struct PhysParamB {
     int w0, w1, w2, w3, w4, w5, w6, w7;
@@ -2886,7 +2886,7 @@ void applyWaveAnimationOffsets(void *object) {
         centered = phase - lbl_80561D00;
         zWave = sWaveAmplitudeZ * centered;
         phase = (float)fn_8002EFB4(time, sWavePeriodY);
-        centered = phase - lbl_80561F3C;
+        centered = phase - sWaveCenterY;
         yWave = sWaveAmplitudeY * centered;
         phase = (float)fn_8002EFB4(time, lbl_80561F40);
         waveOffset[1] = yWave;
