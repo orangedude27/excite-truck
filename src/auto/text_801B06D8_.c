@@ -35,7 +35,7 @@ extern f32 sDeadline;
 extern s32 lbl_8055E688;
 extern s32 lbl_8055E66C;
 extern s32 lbl_8055E670;
-extern void *lbl_8055E680;
+extern void *sDeitySlotCutoff;
 extern void *sDeitySlotTable; /* base of the deity (AI truck) slot table; one 0x80-byte slot per index */
 extern f32 sCurrentGameTime;
 extern f32 sGreenFlagDeadline;
@@ -628,7 +628,7 @@ extern "C" s32 compareDeitySlotRank(const void *aSlotIndex, const void *bSlotInd
         virtual void d12(); virtual void d13(); virtual void *getRankData();
     };
     u32 idxA = *(const u32 *)aSlotIndex;
-    u32 cutoff = *(u32 *)&lbl_8055E680;
+    u32 cutoff = *(u32 *)&sDeitySlotCutoff;
     u32 offA = idxA << 7;
     void *base = *(void **)&sDeitySlotTable;
     u32 idxB = *(const u32 *)bSlotIndex;
@@ -856,13 +856,13 @@ extern "C" void fn_801B15A8(s32 arg0, f32 farg0) {
                 *(s32 *)(state + 0x14) = count;
                 if (count > *(s32 *)&lbl_8055E694) {
                     *(s32 *)&lbl_8055E694 = count;
-                    if (count == (s32)lbl_8055E680 + 1)
+                    if (count == (s32)sDeitySlotCutoff + 1)
                         lbl_8055E698 = 1;
                 }
                 {
                     copied = *(volatile s32 *)(state + 0x14);
                     *(s32 *)(state + 0x68) = copied;
-                    if (copied == (s32)lbl_8055E680 + 1) {
+                    if (copied == (s32)sDeitySlotCutoff + 1) {
 
                         Abend_Log(lbl_80335AD8, *(s32 *)(state + 0x60), farg0);
                         one = 1;
@@ -1405,7 +1405,7 @@ extern "C" void fn_801B2024(void *arg0) {
         ((void *(*)(s32, void *(*)(void *), void (*)(void), s32, s32))fn_8002F37C)(
             poolMemory, fn_801B21B8, (void (*)(void))fn_801B2118, 0x80, itemCount);
     __AXFXGetLfoSinTable_801769CC();
-    lbl_8055E680 = fn_800081F0();
+    sDeitySlotCutoff = fn_800081F0();
     primaryObject = ((InitObject *)fn_801B83A0())->initialize();
     lbl_8055E68C = primaryObject;
     if (primaryObject == 0) {
@@ -1943,7 +1943,7 @@ extern "C" void fillRaceStateSnapshot(void *raceState) {
 
     standingsRecord = (u8 *)raceState;
     deityIndex = 0;
-    *(void **)((u8 *)raceState + 0x568) = lbl_8055E680;
+    *(void **)((u8 *)raceState + 0x568) = sDeitySlotCutoff;
     deitySlotOffset = 0;
     while (deityIndex < (s32)sDeitySlotCount) {
         Item *deity = (Item *)((u8 *)sDeitySlotTable + deitySlotOffset);
@@ -1999,9 +1999,9 @@ void *fn_801B2ED0(s32 slotIndex) {
 }
 #pragma dont_inline reset
 
-/* Return the cached contest lap-count target in lbl_8055E680, used as the completion cutoff for deity (AI truck) slots. */
+/* Return the cached contest lap-count target in sDeitySlotCutoff, used as the completion cutoff for deity (AI truck) slots. */
 void* fn_801B2ED4(void) {
-    return lbl_8055E680;
+    return sDeitySlotCutoff;
 }
 
 s32 fn_801B2EDC(s32 arg0, s32 arg1) {
