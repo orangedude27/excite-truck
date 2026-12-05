@@ -3,7 +3,7 @@
 
 extern void fn_801EBBB4(void);
 extern void fn_801EBD70(void);
-extern void fn_801EBDCC(void);
+extern void stepEBScene(void);
 extern void fn_801EBEF4(float);
 extern void loadEBResource(void *);
 extern const float lbl_80563028;
@@ -57,7 +57,7 @@ void fn_801FC904(void) {
 #undef StepEBWithoutScene
 }
 
-/* Per-frame scene step for the loaded-context case: tail-call fn_801EBDCC,
+/* Per-frame scene step for the loaded-context case: tail-call stepEBScene,
  * which runs the engine update sequence while the EB scene context
  * (gEBContext, lbl_8055EBA0) exists -- subsystem refresh, the projection
  * setup picked by the camera-mode flag (fn_801EA470) and the scene object
@@ -65,7 +65,7 @@ void fn_801FC904(void) {
  * fn_801EA404 calls it after its sibling step for the empty case,
  * fn_801FC904. */
 void fn_801FC908(void) {
-#define StepEBScene fn_801EBDCC
+#define StepEBScene stepEBScene
     StepEBScene();
 #undef StepEBScene
 }

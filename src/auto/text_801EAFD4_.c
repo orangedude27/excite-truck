@@ -768,7 +768,7 @@ extern void fn_802CD37C(s32, s32, s32, s32, f32, f32);
 extern void MlistClearCurrentContext(void);
 extern void fn_802CDB5C(s32);
 extern f32 lbl_80562E70;
-void fn_801EBDCC(void) {
+void stepEBScene(void) {
     /* Run the render/scene update sequence when a scene context exists; fallback otherwise. */
     s32 stack[10];
     s32 temp_r3;
