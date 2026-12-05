@@ -767,7 +767,7 @@ extern void DrawList_reapplyProjection(void);
 extern void fn_802CD37C(s32, s32, s32, s32, f32, f32);
 extern void MlistClearCurrentContext(void);
 extern void fn_802CDB5C(s32);
-extern f32 lbl_80562E70;
+extern f32 gClipPlaneScale;
 void stepEBScene(void) {
     /* Run the render/scene update sequence when a scene context exists; fallback otherwise. */
     s32 stack[10];
@@ -789,7 +789,7 @@ void stepEBScene(void) {
         fn_802CDB5C(0);
         fn_802C7A94(1);
         if (!temp_r3) {
-            fn_802C9648(lbl_80562E70);
+            fn_802C9648(gClipPlaneScale);
             fn_802CDB5C(1);
             fn_802C7A94(2);
             fn_802C7A94(3);
