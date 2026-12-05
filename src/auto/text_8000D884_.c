@@ -285,7 +285,7 @@ void fn_8000DC84(int event) {
 }
 #pragma pop
 extern char lbl_80558A8C;
-extern char lbl_802FC298[];
+extern char strPlayerNameKey[];
 extern void fn_801345D8(char *, int, const char *, ...);
 #pragma ctrloop on
 #pragma use_lmw_stmw off
@@ -312,7 +312,7 @@ void resetIdentInfoTable(void)
         copyName(((IdentTable *)identSlots)->slots[i].name, (char *)&lbl_80558A8C);
     }
     for (index = 0; index < 4; index++) {
-        fn_801345D8(((IdentTable *)identSlots)->names[index], 0x12, lbl_802FC298, index + 1);
+        fn_801345D8(((IdentTable *)identSlots)->names[index], 0x12, strPlayerNameKey, index + 1);
         copyName(((IdentTable *)identSlots)->names[index],
             getLocalizedText(((IdentTable *)identSlots)->names[index]));
         ((IdentTable *)identSlots)->ids[index] = -1;
