@@ -264,7 +264,7 @@ void relocateCarMesh(void *arg0, long arg1)
 }
 void *getResourceData(unsigned int, int *, int, int, unsigned char *);
 void Abend_Panic(const char *, ...);
-extern char lbl_80338268[];
+extern char STR_CAR_MESH_LOAD_FAILED[];
 extern char lbl_80338284[];
 #pragma scheduling invalid_target
 void *loadCarMesh(void *arg0) {
@@ -279,7 +279,7 @@ void *loadCarMesh(void *arg0) {
 
     result = (unsigned char *)((void *(*)(void *, unsigned int, int *, int, int, unsigned char *))getResourceData)(arg0, 0x434D7368, &error, 0, 0, &swap);
     if (result == 0) {
-        Abend_Panic(lbl_80338268, arg0);
+        Abend_Panic(STR_CAR_MESH_LOAD_FAILED, arg0);
     }
     if (error != 0) {
         Abend_Panic(lbl_80338284, error, 0);
