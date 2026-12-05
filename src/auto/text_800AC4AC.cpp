@@ -14206,7 +14206,7 @@ extern "C" u8 fn_800BA974(s32 arg0, u8 *arg1, s32 arg2) {
 /* Completion callback for an asynchronous SD-card IOS ioctl: report/complete
  * the command's result, clear the one-request busy flag, call the user callback
  * and free the request block. */
-extern "C" s32 sdCommandAsyncComplete(s32 result, void *request) {
+/* IOS_IoctlAsync completion callback for SD ioctl 7: report the result (card status on success), clear the one-request busy flag, call the user callback and free the request blocks. */ extern "C" s32 sdCommandAsyncComplete(s32 result, void *request) {
     #define SDCB_HEAP       lbl_80559248    /* SD library heap */
     #define SDCB_BUSY       lbl_8055DD6C    /* "one request at a time" flag */
     #define SDCB_STATUS     lbl_8055DD68    /* status word: 0x10000 once the card was set up */
