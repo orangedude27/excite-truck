@@ -6,6 +6,8 @@ namespace snd {
 namespace detail {
 
 u32 PoolImpl::CreateImpl(void* buffer, u32 size, u32 stride) {
+    // Initialize a memory pool by chaining every stride-aligned element in the
+    // buffer into the free list; returns the element count.
     NW4HBMAssertPointerNonnull_Line(buffer, 38);
     ut::AutoInterruptLock lock;
 
