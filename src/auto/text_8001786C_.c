@@ -409,7 +409,7 @@ s32 fn_80017F6C(s32 arg0) {
 }
 #pragma dont_inline off
 #pragma scheduling on
-extern void* fn_8001668C(void*, s32);
+extern void* findRecordByName(void*, s32);
 extern const char lbl_802FD0C8[];
 extern const char lbl_802FD0D8[];
 extern const char lbl_80357DC0[];
@@ -435,7 +435,7 @@ extern "C" void fn_80018030(void *arg0, s32 arg1) {
     if (str != 0 && (signed char)*str != 0) {
         Abend_Log(lbl_802FD0D8, str);
         for (i = 0; i < *(s32 *)((char *)arg0 + 0x24); i++) {
-            *(s32 *)((char *)arg0 + i * 4 + 0x28) = *(s32 *)((char *)fn_8001668C(str, 0) + 4);
+            *(s32 *)((char *)arg0 + i * 4 + 0x28) = *(s32 *)((char *)findRecordByName(str, 0) + 4);
         }
     }
 }
@@ -487,7 +487,7 @@ extern "C" void fn_80018030(void *arg0, s32 arg1) {
         }
         if (mappedName != 0 && found != 0) {
             if (stricmp(mappedName, &lbl_80558C18) != 0) {
-                entry[10] = *(s32 *)((char *)fn_8001668C(mappedName, 0) + 4);
+                entry[10] = *(s32 *)((char *)findRecordByName(mappedName, 0) + 4);
             }
         } else {
             char carKey[0x20];
@@ -495,7 +495,7 @@ extern "C" void fn_80018030(void *arg0, s32 arg1) {
             fn_801345D8(carKey, 0x20, &lbl_80558C1C, i + 1);
             resultName = nameIface->get(carKey, carTypeName);
             if (stricmp(resultName, &lbl_80558C18) != 0) {
-                entry[10] = *(s32 *)((char *)fn_8001668C(resultName, 0) + 4);
+                entry[10] = *(s32 *)((char *)findRecordByName(resultName, 0) + 4);
             }
         }
     }

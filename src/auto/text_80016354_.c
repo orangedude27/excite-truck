@@ -174,7 +174,7 @@ int fn_80016604(const char *name) {
 
 #pragma push
 #pragma use_lmw_stmw off
-void *fn_8001668C(const char *name, int matchIndex) {
+void *findRecordByName(const char *name, int matchIndex) {
     /* Find the Nth 0xA8-byte entry whose name at +0x2C matches (case-insensitive); returns base on miss. */
     int offset;
     int matchCount;
@@ -198,7 +198,7 @@ void *fn_8001668C(const char *name, int matchIndex) {
  * +0xA0 mark it as an alias (bit 1), follow the target id at +0x8 to the real
  * entry. Return the resolved entry's name field (+0x2C). */
 void *fn_80016720(const char *name) {
-    void *entry = fn_8001668C(name, 0);
+    void *entry = findRecordByName(name, 0);
     if (*(int *)((char *)entry + 0xA0) & 2) {
         entry = (void *)fn_80016544(*(int *)((char *)entry + 8));
     }
@@ -847,24 +847,23 @@ void fn_80017558(void) {
 extern unsigned char lbl_802FD07C[];
 extern void *memset(void *, int, unsigned int);
 #pragma processor 750
-void fn_8001766C(int arg0) {
-    unsigned char *base = lbl_803577F0;
-    int offset = arg0 * 0x5C;
-    unsigned char *entryBase = base;
-    unsigned char *entry = entryBase + offset;
-    int index = arg0;
-    int offset68;
-    int offset8;
-
-    memset(entry, 0, 0x5C);
-    *(int *)(entry + 4) = -1000;
-    ((void (*)(char *, int, const char *, ...))fn_801345D8)(
-        (char *)(entry + 8), 0x40, (const char *)lbl_802FD07C, index + 1);
-    offset68 = index * 0x68;
-    *(int *)(entry + 0x48) = 1000;
-    offset8 = index * 8;
-    *(unsigned char *)(offset8 + (unsigned int)(base + 0x410)) = 0;
-    *(unsigned char *)(offset68 + (unsigned int)(base + 0x430)) = 0;
+void fn_8001766C(int arg0)
+{
+  unsigned char *base = lbl_803577F0;
+  int offset = arg0 * 0x5C;
+  unsigned char *entryBase = base;
+  unsigned char *entry = entryBase + offset;
+  int index = arg0;
+  s32 offset68;
+  int offset8;
+  memset(entry, 0, 0x5C);
+  *((int *) (entry + 4)) = -1000;
+  ((void (*)(char *, int, const char *, ...)) fn_801345D8)((char *) (entry + 8), 0x40, (const char *) lbl_802FD07C, index + 1);
+  offset68 = index * 0x68;
+  *((int *) (entry + 0x48)) = 1000;
+  offset8 = index * 8;
+  base[0x430 + offset68] = 0;
+  base[0x410 + offset8] = 0;
 }
 #pragma processor reset
 void fn_80017708(const void *arg0, int slotIndex, void *arg2) {

@@ -56,7 +56,7 @@ extern int fn_80018FB4(void);
 extern Ent_8027DB40 *fn_80019054(int);
 extern int fn_80019088(void);
 extern int fn_80016604(int);
-extern int *fn_8001668C(int, int);
+extern int *findRecordByName(int, int);
 extern int fn_80018FA8(int);
 extern int fn_80019144(int);
 extern int fn_800194CC(void);
@@ -620,7 +620,7 @@ void *fn_8027DB40(int arg0)
     e = fn_80019054(i);
     if (((((filtered == 0) || (e->val <= limit)) && (e != 0)) && (stricmp(e->name, lbl_8055C794) == 0)) && (fn_80016604(e->id) > 0))
     {
-      info = fn_8001668C(e->id, 0);
+      info = findRecordByName(e->id, 0);
       bit1 = 1;
       if ((flagA == 0) && (fn_80018FA8(e->id) == 0))
       {

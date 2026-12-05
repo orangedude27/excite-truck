@@ -12,7 +12,7 @@ extern int fn_80131234(void *);
 extern void *fn_8027DB40(s32);
 extern void *memset(void *, int, unsigned int);
 extern int fn_801345D8(void *, int, void *, int);
-extern void *fn_8001668C(void *, s32);
+extern void *findRecordByName(void *, s32);
 extern void *fn_80016BC8(void *, s32);
 extern void *fn_80018A8C(void *, s32, s32 *, s32);
 extern s32 fn_80255918(void *, void *);
@@ -855,7 +855,7 @@ extern "C" void *MRollRecordOption_constructor(void *selfObj, s32 valueSinkPtr, 
     entryIndex = 0;
     while (entryIndex < count) {
         void *item = self->col->getItem(entryIndex);
-        void *record = fn_8001668C(item, 0);
+        void *record = findRecordByName(item, 0);
         if (*(s32 *)((u8 *)record + 4) == *desiredId) {
             self->index = entryIndex;
             break;
@@ -866,7 +866,7 @@ extern "C" void *MRollRecordOption_constructor(void *selfObj, s32 valueSinkPtr, 
     selectedIndex = self->index;
     if (selectedIndex >= 0 && selectedIndex < self->col->getCount()) {
         void *item = self->col->getItem(selectedIndex);
-        void *record = fn_8001668C(item, 0);
+        void *record = findRecordByName(item, 0);
         u8 *recordBytes = (u8 *)record;
         *self->desiredId = *(s32 *)(recordBytes + 4);
         *self->valueSink = *(s32 *)(recordBytes + 0x9C);
@@ -1479,7 +1479,7 @@ struct InfoDstObj_80241EF0 {
     char texts[5][0x64];
     u8 tail2E8[4];
 };
-extern "C" void *fn_8001668C(void *, s32);
+extern "C" void *findRecordByName(void *, s32);
 extern "C" void *fn_80016BC8(void *, s32);
 extern "C" void *fn_80018A8C(void *, s32, s32 *, s32);
 extern "C" s32 fn_80255918(void *, void *);
@@ -1582,7 +1582,7 @@ extern "C" void advanceMRollCollection(void *selfObj, s32 unusedArg1) {
     if (index < 0) return;
     if (self->index >= self->col->getCount()) return;
     void *item = self->col->getItem(self->index);
-    void *record = fn_8001668C(item, 0);
+    void *record = findRecordByName(item, 0);
     recordBytes = (u8 *)record;
     *self->field14 = *(s32 *)(recordBytes + 4);
     *self->field10 = *(s32 *)(recordBytes + 0x9C);
@@ -1621,7 +1621,7 @@ extern "C" void advanceMRollCollection(void *selfObj, s32 unusedArg1) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *fn_8001668C(void *, s32);
+extern void *findRecordByName(void *, s32);
 extern void *fn_80016BC8(void *, s32);
 extern void *fn_80018A8C(void *, s32, s32 *, s32);
 extern s32 fn_80255918(void *, void *);
@@ -1671,7 +1671,7 @@ extern "C" void fn_802422DC(void *arg0, s32 arg1) {
     if (index < 0) return;
     if (index >= ((Collection *)*(void **)((u8 *)arg0 + 0x24))->getCount()) return;
     item = ((Collection *)*(void **)((u8 *)arg0 + 0x24))->getItem(index);
-    record = fn_8001668C(item, 0);
+    record = findRecordByName(item, 0);
     *(s32 *)(*(void **)((u8 *)arg0 + 0x14)) = *(s32 *)((u8 *)record + 4);
     *(s32 *)(*(void **)((u8 *)arg0 + 0x10)) = *(s32 *)((u8 *)record + 0x9C);
 

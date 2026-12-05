@@ -1313,7 +1313,7 @@ extern s32 fn_8000DB34(void);
 extern void *fn_8001285C(void);
 extern void *fn_80016464(s32);
 extern void *fn_800165DC(s32);
-extern void *fn_8001668C(s32);
+extern void *findRecordByName(s32);
 extern s32 fn_80016544(s32);
 extern s32 fn_800169F8(s32);
 extern s32 fn_80016970(s32, s32, s32, s32);
@@ -1368,7 +1368,7 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
     manager = *(s32 **)((char *)fn_80016464(0) + 4);
     item = *(s32 **)((char *)fn_800165DC((s32)manager) + 4);
     if (((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->has(label1)) {
-        item = *(s32 **)((char *)((void *(*)(void *, s32))fn_8001668C)(
+        item = *(s32 **)((char *)((void *(*)(void *, s32))findRecordByName)(
             ((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->set(label1), 0) + 4);
     }
     selection = *(s32 *)((char *)fn_80016464((s32)manager) + 0x50);

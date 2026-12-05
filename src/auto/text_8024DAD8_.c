@@ -40,7 +40,7 @@ static inline void CleanupEntries(void *table) {
 }
 extern double lbl_80563958;
 extern unsigned char lbl_80498C48[];
-s32 fn_8001668C(s32, s32);
+s32 findRecordByName(s32, s32);
 s32 *fn_80016BC8(s32);
 extern unsigned char lbl_803444D8[];
 extern unsigned char lbl_8055C0C0;
@@ -221,7 +221,7 @@ unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32 sel) {
             m.info2[1] = fn_80128314(0);
             m.info2[2] = fn_80128314(1);
             m.info2[3] = fn_80265D58();
-            rec = (u8 *)fn_8001668C((s32)(m.screen + 0x60), 0);
+            rec = (u8 *)findRecordByName((s32)(m.screen + 0x60), 0);
             list = (void **)fn_8025007C(*(s32 *)(rec + 0x98));
             for (i = 0; i < *(s32 *)(rec + 0x98); i++) {
                 ((void (*)(void *, void *, s32, s32))(*(void ***)list)[3])(list, m.screen + 0x60, 1, 0);
@@ -413,7 +413,7 @@ void *fn_8024E920(void *self, s32 shouldDelete) {
 #pragma scheduling invalid_target
 /* Update selection-dependent value and label text for a UI/menu entry. */
 /* Update a menu entry's selection value and format its localized label text from the current choice. */ void updateMenuEntrySelection(s32 arg0) {
-    s32 vehicleRecord = fn_8001668C(arg0 + 0x60, 0);
+    s32 vehicleRecord = findRecordByName(arg0 + 0x60, 0);
     s32 *secondaryRecord;
     s32 choiceRecord;
     s32 selectedIndex;
@@ -434,8 +434,8 @@ void *fn_8024E920(void *self, s32 shouldDelete) {
         *(s32 *)((u8 *)vehicleRecord +
                  *(s32 *)((u8 *)arg0 + 0x2C) * 4 + 0x64);
 
-    secondaryRecord = (s32 *)fn_8001668C(arg0 + 0x60, 0);
-    choiceRecord = fn_8001668C(arg0 + 0x60, 0);
+    secondaryRecord = (s32 *)findRecordByName(arg0 + 0x60, 0);
+    choiceRecord = findRecordByName(arg0 + 0x60, 0);
     if (lbl_80498C48[4] != 0) {
         selectedIndex = ((s32 *(*)(s32, s32))fn_80016BC8)(choiceRecord, 0)[0];
     } else {
@@ -494,7 +494,7 @@ void fn_8024EBAC(void *arg0, s32 arg1, s32 arg2) {
 #pragma scheduling invalid_target
 s32 fn_8024EBE4(s32 self) {
     /* Look up a paired entry for this object and return one of its two values based on a global mode flag. */
-    s32 value = fn_8001668C(self + 0x60, 0);
+    s32 value = findRecordByName(self + 0x60, 0);
     if (lbl_80498C48[4] != 0) {
         return ((s32 *(*)(s32, s32))fn_80016BC8)(value, 0)[0];
     }
@@ -616,7 +616,7 @@ extern "C" s32 fn_80129D18(s32, s32);
     base = (u8 *)lbl_8055F2EC;
     M2C_FIELD(base, s32, 0x2C) = index;
     name = (*(EntryList **)(base + 0xD0))->getName(index);
-    prevRecord = fn_8001668C((s32)name, 0);
+    prevRecord = findRecordByName((s32)name, 0);
     origName = name;
     // an extreme version of the entry exists and the list wants it: show that one
     if ((s32) M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)(prevRecord, 0), u8, 8) != 0) {
@@ -624,7 +624,7 @@ extern "C" s32 fn_80129D18(s32, s32);
             name = (*(EntryList **)(base + 0xD0))->getExtremeName(index);
         }
     }
-    record = (u8 *)fn_8001668C((s32)name, 0);
+    record = (u8 *)findRecordByName((s32)name, 0);
     // strncpy(base + 0x60, record + 0x2C, 0x20): the entry's name
     src = record + 0x2C;
     dst = base + 0x60;
@@ -747,8 +747,8 @@ copy_loop_c_end: ;
         fn_80130FCC(base + 0x3C, 0x10, fn_8001EFC0(0, base + 0x60));
         fn_80130FCC(base + 0x50, 0x10, fn_8001EFC0(1, base + 0x60));
     }
-    secondary = (u8 *)fn_8001668C((s32)(base + 0x60), 0);
-    lookup = fn_8001668C((s32)(base + 0x60), 0);
+    secondary = (u8 *)findRecordByName((s32)(base + 0x60), 0);
+    lookup = findRecordByName((s32)(base + 0x60), 0);
     if ((s32) M2C_FIELD(&lbl_80498C48, u8, 4) != 0) {
         selected = *((s32 *(*)(s32, s32))fn_80016BC8)(lookup, 0);
     } else {
@@ -927,7 +927,7 @@ loop_54:
         temp_r3_7 = M2C_FIELD(this_obj, void **, 0xD0);
         temp_r21 = (u8 *)M2C_FIELD(this_obj, void *, 0xCC) + var_r14;
         t7 = ((void *(*)(void *, s32))temp_r3_7[6])(temp_r3_7, var_r19);
-        temp_r3_8 = (void *)fn_8001668C((s32)t7, 0);
+        temp_r3_8 = (void *)findRecordByName((s32)t7, 0);
         M2C_FIELD(temp_r21, void *, 8) = temp_r3_8;
         if (M2C_FIELD(temp_r3_8, s32, 4) == *M2C_FIELD(this_obj, s32 *, 0x34)) { var_r23_2 = var_r19; }
         temp_r3_9 = M2C_FIELD(this_obj, void **, 0xD0);
@@ -969,7 +969,7 @@ loop_43:
     M2C_FIELD(this_obj, s32, 0x2C) = var_r23_2;
     M2C_FIELD(this_obj, f32, 0x28) = (f32) var_r23_2;
     var_r16_2 = ((void *(*)(void *, s32))temp_r3_13[6])(temp_r3_13, var_r23_2);
-    fn_8001668C((s32)var_r16_2, 0);
+    findRecordByName((s32)var_r16_2, 0);
     temp_r14 = var_r16_2;
     if (*(u8 *)((u8 *)((s32 *(*)(s32, s32))fn_80016BC8)((s32)var_r16_2, 0) + 8) != 0) {
         temp_r3_14 = M2C_FIELD(this_obj, void **, 0xD0);
@@ -978,7 +978,7 @@ loop_43:
             var_r16_2 = ((void *(*)(void *, s32))temp_r3_15[8])(temp_r3_15, var_r23_2);
         }
     }
-    temp_r3_16 = (void *)fn_8001668C((s32)var_r16_2, 0);
+    temp_r3_16 = (void *)findRecordByName((s32)var_r16_2, 0);
     var_r4_3 = (u8 *)temp_r3_16 + 0x2C;
     var_r6_3 = (u8 *)this_obj + 0x60;
     var_r5_4 = 0x20;
@@ -1052,8 +1052,8 @@ loop_76:
         fn_80130FCC((u8 *)this_obj + 0x3C, 0x10, fn_8001EFC0(0, (u8 *)this_obj + 0x60));
         fn_80130FCC((u8 *)this_obj + 0x50, 0x10, fn_8001EFC0(1, (u8 *)this_obj + 0x60));
     }
-    temp_r14_2 = (void *)fn_8001668C((s32)((u8 *)this_obj + 0x60), 0);
-    fn_8001668C((s32)((u8 *)this_obj + 0x60), 0);
+    temp_r14_2 = (void *)findRecordByName((s32)((u8 *)this_obj + 0x60), 0);
+    findRecordByName((s32)((u8 *)this_obj + 0x60), 0);
     if (lbl_80498C48[4] != 0) { var_r5_7 = *(s32 *)((s32 *(*)(s32, s32))fn_80016BC8)(0, 0); }
     else { var_r5_7 = ((s32 *)((s32 *(*)(s32, s32))fn_80016BC8)(0, 0))[1]; }
     var_r4_6 = *(s32 *)((u8 *)M2C_FIELD(this_obj, void *, 0xCC) + (M2C_FIELD(this_obj, s32, 0x2C) * 0x14) + 0x10);
@@ -1377,13 +1377,13 @@ extern "C" s32 fn_80250204(void *arg0, s32 arg1, M2C_UNK arg_sp0) {
             temp_r3 = M2C_FIELD(arg0, void **, 0xD0);
             M2C_FIELD(arg0, s32, 0x2C) = temp_r27;
             var_r21 = (u8*)((Selector*)temp_r3)->get0(temp_r27);
-            temp_r3_4 = (u8 *)fn_8001668C((s32)var_r21, 0);
+            temp_r3_4 = (u8 *)findRecordByName((s32)var_r21, 0);
             temp_r30 = var_r21;
             if ((s32) M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)((s32)temp_r3_4, 0), u8, 8) != 0) {
                 temp_r3_2 = M2C_FIELD(arg0, void **, 0xD0);
                 if (((Selector*)temp_r3_2)->get3(temp_r27) != 0) { temp_r3_3 = M2C_FIELD(arg0, void **, 0xD0); var_r21 = (u8*)((Selector*)temp_r3_3)->get2(temp_r27); }
             }
-            temp_r3_4 = (u8*)fn_8001668C((s32)var_r21, 0);
+            temp_r3_4 = (u8*)findRecordByName((s32)var_r21, 0);
             var_r4 = temp_r3_4 + 0x2C; var_r6 = ((u8*)arg0 + 0x60); var_r5 = 0x20;
             goto copy_125_a_body;
 copy_125_a_count: var_r5 -= 1; if (var_r5 > 0) goto copy_125_a_body; M2C_FIELD(var_r6, s8, -1) = 0; goto copy_125_a_end;
@@ -1436,7 +1436,7 @@ copy_c125_continue: ; } while (1);
                 fn_80130FCC(((u8*)arg0 + 0x3C), 0x10, fn_8001EFC0(0, ((u8*)arg0 + 0x60)));
                 fn_80130FCC(((u8*)arg0 + 0x50), 0x10, fn_8001EFC0(1, ((u8*)arg0 + 0x60)));
             }
-            temp_r21_2 = (u8*)fn_8001668C((s32)(((u8*)arg0 + 0x60)), 0); temp_r3_end = fn_8001668C((s32)(((u8*)arg0 + 0x60)), 0);
+            temp_r21_2 = (u8*)findRecordByName((s32)(((u8*)arg0 + 0x60)), 0); temp_r3_end = findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
             if ((s32) M2C_FIELD(&lbl_80498C48, u8, 4) != 0) var_r5_4 = M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)(temp_r3_end, 0), s32, 0);
             else var_r5_4 = M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)(temp_r3_end, 0), s32, 4);
             var_r4_4 = M2C_FIELD(((u8 *)M2C_FIELD(arg0, s32 *, 0xCC) + (M2C_FIELD(arg0, s32, 0x2C) * 0x14)), s32, 0x10);
@@ -1450,12 +1450,12 @@ copy_c125_continue: ; } while (1);
             M2C_FIELD(arg0, s32, 0x2C) = temp_r27_2;
             temp_r3_13 = M2C_FIELD(arg0, void **, 0xD0);
             var_r21_2 = (u8*)((Selector*)temp_r3_13)->get0(temp_r27_2);
-            temp_r3_16 = (u8 *)fn_8001668C((s32)var_r21_2, 0); temp_r30_2 = var_r21_2;
+            temp_r3_16 = (u8 *)findRecordByName((s32)var_r21_2, 0); temp_r30_2 = var_r21_2;
             if ((s32) M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)((s32)temp_r3_16, 0), u8, 8) != 0) {
                 temp_r3_14 = M2C_FIELD(arg0, void **, 0xD0);
                 if (((Selector*)temp_r3_14)->get3(temp_r27_2) != 0) { temp_r3_15 = M2C_FIELD(arg0, void **, 0xD0); var_r21_2 = (u8*)((Selector*)temp_r3_15)->get2(temp_r27_2); }
             }
-            temp_r3_16 = (u8*)fn_8001668C((s32)var_r21_2, 0);
+            temp_r3_16 = (u8*)findRecordByName((s32)var_r21_2, 0);
             var_r4_5 = temp_r3_16 + 0x2C; var_r6_4 = ((u8*)arg0 + 0x60); var_r5_5 = 0x20;
             goto copy_127_a_body;
 copy_127_a_count: var_r5_5 -= 1; if (var_r5_5 > 0) goto copy_127_a_body; M2C_FIELD(var_r6_4, s8, -1) = 0; goto copy_127_a_end;
@@ -1508,7 +1508,7 @@ copy_c127_continue: ; } while (1);
                 fn_80130FCC(((u8*)arg0 + 0x3C), 0x10, fn_8001EFC0(0, ((u8*)arg0 + 0x60)));
                 fn_80130FCC(((u8*)arg0 + 0x50), 0x10, fn_8001EFC0(1, ((u8*)arg0 + 0x60)));
             }
-            temp_r21_3 = (u8*)fn_8001668C((s32)(((u8*)arg0 + 0x60)), 0); temp_r3_end = fn_8001668C((s32)(((u8*)arg0 + 0x60)), 0);
+            temp_r21_3 = (u8*)findRecordByName((s32)(((u8*)arg0 + 0x60)), 0); temp_r3_end = findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
             if ((s32) M2C_FIELD(&lbl_80498C48, u8, 4) != 0) var_r5_8 = M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)(temp_r3_end, 0), s32, 0);
             else var_r5_8 = M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)(temp_r3_end, 0), s32, 4);
             var_r4_8 = M2C_FIELD(((u8 *)M2C_FIELD(arg0, s32 *, 0xCC) + (M2C_FIELD(arg0, s32, 0x2C) * 0x14)), s32, 0x10);
@@ -1530,12 +1530,12 @@ copy_c127_continue: ; } while (1);
                 M2C_FIELD(temp_r21, u8, 8) = var_r3;
                 temp_r3_26 = M2C_FIELD(arg0, void **, 0xD0); temp_r27_3 = M2C_FIELD(arg0, s32, 0x2C);
                 var_r21_3 = (u8*)((Selector*)temp_r3_26)->get0(temp_r27_3);
-                temp_r3_29 = (u8 *)fn_8001668C((s32)var_r21_3, 0); temp_r30_3 = var_r21_3;
+                temp_r3_29 = (u8 *)findRecordByName((s32)var_r21_3, 0); temp_r30_3 = var_r21_3;
                 if ((s32) M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)((s32)temp_r3_29, 0), u8, 8) != 0) {
                     temp_r3_27 = M2C_FIELD(arg0, void **, 0xD0);
                     if (((Selector*)temp_r3_27)->get3(temp_r27_3) != 0) { temp_r3_28 = M2C_FIELD(arg0, void **, 0xD0); var_r21_3 = (u8*)((Selector*)temp_r3_28)->get2(temp_r27_3); }
                 }
-                temp_r3_29 = (u8*)fn_8001668C((s32)var_r21_3, 0);
+                temp_r3_29 = (u8*)findRecordByName((s32)var_r21_3, 0);
                 var_r4_9 = temp_r3_29 + 0x2C; var_r6_7 = ((u8*)arg0 + 0x60); var_r5_9 = 0x20;
                 goto copy_128_a_body;
 copy_128_a_count: var_r5_9 -= 1; if (var_r5_9 > 0) goto copy_128_a_body; M2C_FIELD(var_r6_7, s8, -1) = 0; goto copy_128_a_end;
@@ -1589,8 +1589,8 @@ copy_c128_continue: ; } while (1);
                     fn_80130FCC(((u8*)arg0 + 0x3C), 0x10, fn_8001EFC0(0, ((u8*)arg0 + 0x60)));
                     fn_80130FCC(((u8*)arg0 + 0x50), 0x10, fn_8001EFC0(1, ((u8*)arg0 + 0x60)));
                 }
-                temp_r22_2 = (u8*)fn_8001668C((s32)(((u8*)arg0 + 0x60)), 0);
-                fn_8001668C((s32)(((u8*)arg0 + 0x60)), 0);
+                temp_r22_2 = (u8*)findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
+                findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
                 if ((s32) M2C_FIELD(&lbl_80498C48, u8, 4) != 0) var_r5_12 = M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)(temp_r3_end, 0), s32, 0);
                 else var_r5_12 = M2C_FIELD(((s32 *(*)(s32, s32))fn_80016BC8)(temp_r3_end, 0), s32, 4);
                 var_r4_12 = M2C_FIELD(((u8 *)M2C_FIELD(arg0, s32 *, 0xCC) + (M2C_FIELD(arg0, s32, 0x2C) * 0x14)), s32, 0x10);
@@ -1751,13 +1751,13 @@ extern "C" void fn_801345D8(void *, s32, void *, ...);
         if (*(s32 *)(arg0 + 0x2C) > 0) {
             newIndex = --*(s32 *)(arg0 + 0x2C);
 
-            context = fn_8001668C((s32)(arg0 + 0x60), 0);
+            context = findRecordByName((s32)(arg0 + 0x60), 0);
             if (lbl_80498C48[4] != 0)
                 ((s32 *(*)(s32, s32))fn_80016BC8)(context, 0)[0] = newIndex;
             else
                 ((s32 *(*)(s32, s32))fn_80016BC8)(context, 0)[1] = newIndex;
 
-            newIndex = fn_8001668C((s32)(arg0 + 0x60), 0);
+            newIndex = findRecordByName((s32)(arg0 + 0x60), 0);
             if (lbl_80498C48[4] != 0) {
                 value = *(s32 *)(arg0 + 0x2C);
                 ((s32 *(*)(s32, s32))fn_80016BC8)(newIndex, 0)[0] = value;
@@ -1770,8 +1770,8 @@ extern "C" void fn_801345D8(void *, s32, void *, ...);
             *(*(s32 **)(arg0 + 0xDC)) =
                 *(s32 *)((u8 *)newIndex + index * 4 + 0x64);
 
-            newIndex = fn_8001668C((s32)(arg0 + 0x60), 0);
-            context = fn_8001668C((s32)(arg0 + 0x60), 0);
+            newIndex = findRecordByName((s32)(arg0 + 0x60), 0);
+            context = findRecordByName((s32)(arg0 + 0x60), 0);
             if (lbl_80498C48[4] != 0)
                 context = ((s32 *(*)(s32, s32))fn_80016BC8)(context, 0)[0];
             else
@@ -1823,13 +1823,13 @@ extern "C" void fn_801345D8(void *, s32, void *, ...);
             newIndex = *(s32 *)(arg0 + 0x2C) + 1;
             *(s32 *)(arg0 + 0x2C) = newIndex;
 
-            context = fn_8001668C((s32)(arg0 + 0x60), 0);
+            context = findRecordByName((s32)(arg0 + 0x60), 0);
             if (lbl_80498C48[4] != 0)
                 ((s32 *(*)(s32, s32))fn_80016BC8)(context, 0)[0] = newIndex;
             else
                 ((s32 *(*)(s32, s32))fn_80016BC8)(context, 0)[1] = newIndex;
 
-            newIndex = fn_8001668C((s32)(arg0 + 0x60), 0);
+            newIndex = findRecordByName((s32)(arg0 + 0x60), 0);
             if (lbl_80498C48[4] != 0) {
                 value = *(s32 *)(arg0 + 0x2C);
                 ((s32 *(*)(s32, s32))fn_80016BC8)(newIndex, 0)[0] = value;
@@ -1842,8 +1842,8 @@ extern "C" void fn_801345D8(void *, s32, void *, ...);
             *(*(s32 **)(arg0 + 0xDC)) =
                 *(s32 *)((u8 *)newIndex + index * 4 + 0x64);
 
-            newIndex = fn_8001668C((s32)(arg0 + 0x60), 0);
-            context = fn_8001668C((s32)(arg0 + 0x60), 0);
+            newIndex = findRecordByName((s32)(arg0 + 0x60), 0);
+            context = findRecordByName((s32)(arg0 + 0x60), 0);
             if (lbl_80498C48[4] != 0)
                 context = ((s32 *(*)(s32, s32))fn_80016BC8)(context, 0)[0];
             else
@@ -2173,7 +2173,7 @@ copy1_body:
                 *dstA++ = tempA;
                 if ((s8)tempA != 0) goto copy1_cnt;
 copy1_end: ;
-                save31 = (void *)fn_8001668C((s32)arg0 + 0x28, 0);
+                save31 = (void *)findRecordByName((s32)arg0 + 0x28, 0);
                 srcB = (u8*)save31 + 0xC;
                 dstB = (u8*)arg0 + 0x48;
                 n = 0x40;
