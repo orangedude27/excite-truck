@@ -607,7 +607,7 @@ extern "C" f64 lbl_80561600; /* int-to-float conversion bias */
 /* Compute a screen-space coordinate pair from two raw sample fields: interpolate
  * the x field to the screen width and the y field (offset by a time-based range)
  * to the screen height. */
-extern "C" FloatPair80145A24 fn_80145A24(void *sample) {
+extern "C" FloatPair80145A24 pointerSampleToScreen(void *sample) {
     struct FWrap { f32 v; } correction;
     f32 screenX = fn_80145A08(lbl_805615D4, (f32)(s32)fn_802C9C48(),
                               lbl_805615D4, lbl_805615F4,
@@ -2555,7 +2555,7 @@ extern "C" void fn_8014862C(void *arg0)
   {
     struct Cur *cur = obj->cur;
     u8 sbuf[0x40];
-    FloatPair80145A24 pp = fn_80145A24((void *) sbuf);
+    FloatPair80145A24 pp = pointerSampleToScreen((void *) sbuf);
     f64 pair = *((f64 *) (&pp));
     f32 px = ((f32 *) (&pair))[0];
     f32 py = ((f32 *) (&pair))[1];
