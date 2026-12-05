@@ -8,6 +8,7 @@ namespace ut {
 inline bool IsSJISLeadByte(char_t c) { return (0x81 <= c && c < 0xA0) || 0xE0 <= c; }
 
 u16 CharStrmReader::ReadNextCharUTF8() {
+    // Decode the next character from the stream as a UTF-8 sequence (1-, 2- or 3-byte).
     NW4HBMAssertPointerValid_Line(this, 76);
     NW4HBMAssertPointerValid_Line(mCharStrm, 77);
     NW4HBMAssert_Line((GetChar<u8>() & 0xC0) != 0x80, 79);
