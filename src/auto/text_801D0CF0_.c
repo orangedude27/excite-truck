@@ -24,7 +24,7 @@ void __AXDSPInitCallback_801D0CF0(void) {
 /* Free every manager registered in the boot manager list (fn_801D0DDC appends,
  * up to 16 fit in lbl_80438818): walk the list back to front and delete each
  * object through its virtual destructor, then reset the count.  Run at the end
- * of the game's global shutdown (fn_801791A8). */
+ * of the game's global shutdown (globalShutdown). */
 extern "C" void fn_801D0CFC(void) {
     class Manager {
     public:

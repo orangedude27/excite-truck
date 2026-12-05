@@ -50,9 +50,9 @@ int KERNEL_GetTimeMs(void);
 extern int lbl_8055E464;
 void fn_80177814(int *arg0)
 {
-  *arg0 = (KERNEL_GetTimeMs() + (lbl_8055E464 & 0xFFFF)) % 30000;
+  *arg0 = (fn_802E2C20() + (lbl_8055E464 & 0xFFFF)) % 30000;
   lbl_8055E464 = (unsigned short) ((*arg0) + (0x9947 & 0xFF));
-  arg0[1] = (KERNEL_GetTimeMs() + (lbl_8055E464 & 0xFFFF)) % 30000;
+  arg0[1] = (fn_802E2C20() + (lbl_8055E464 & 0xFFFF)) % 30000;
   lbl_8055E464 = (unsigned short) (arg0[1] + 0x2F1CD);
 }
 
@@ -1227,7 +1227,7 @@ extern "C" void fn_80179140(void) {
 #pragma cplusplus off
 
 /* No-op hook of the scene/system manager, placed between the object-table
- * update fn_80179140 and the global shutdown fn_801791A8.  It compiles to a
+ * update fn_80179140 and the global shutdown globalShutdown.  It compiles to a
  * bare blr and no caller has shown up in the decompiled code yet. */
 void fn_801791A4(void) {
 
@@ -1269,7 +1269,7 @@ extern "C" void fn_80206550(int);
 extern "C" void fn_801D0E70(void);
 extern "C" void fn_801D0CFC(void);
 #pragma cplusplus on
-extern "C" void fn_801791A8(void) {
+extern "C" void globalShutdown(void) {
     class Element {
     public:
         virtual void f0();

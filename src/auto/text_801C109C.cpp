@@ -203,205 +203,267 @@ extern "C" float lbl_80562904, lbl_8056290C, lbl_80562918, lbl_8056291C, lbl_805
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void fn_801C1364(int arg0) {
-    char *base = (char *)arg0;
-    register float c90C;
-    register float c924;
-    register float c920;
-    register float c904;
-    register float c91C;
-    c91C = lbl_8056291C;
-    c924 = lbl_80562924;
-    c90C = lbl_8056290C;
-    c920 = lbl_80562920;
-    c904 = lbl_80562904;
-    float frame[3];
-    float diffA[3];
-    float scaled[3];
-    float diffB[3];
-    float d1[3];
-    float d2[3];
-    float *out;
-    float *m;
-    int offset;
-    int i;
-    char *e;
-    float x, y, z, x0, x1, x2, y0, y1, y2, z0, z1, z2;
-    int iter;
-    for (iter = 0; iter < 2; iter++) {
-        for (i = 0, offset = 0; i < *(int *)(base + 0x1C); offset += 0x18, i++) {
-            e = *(char **)(base + 0x4C) + offset;
-            if (*(unsigned char *)(e + 0x14) != 0) {
-                m = *(float **)(e + 4);
-                out = (float *)((char *)*(float **)(base + 0x24) + *(int *)e * 12);
-                if ((char *)out == e + 8) {
-                    y = *(float *)(e + 0xC); x = *(float *)(e + 8);
-                    y0 = m[3] * y;
-                    x0 = m[0] * x;
-                    y1 = m[4] * y;
-                    x1 = m[1] * x;
-                    z = *(float *)(e + 0x10);
-                    z0 = m[6] * z;
-                    x2 = m[2] * x;
-                    y2 = m[5] * y;
-                    z1 = m[7] * z;
-                    z2 = m[8] * z;
-                    out[0] = z0 + (x0 + y0);
-                    out[1] = z1 + (x1 + y1);
-                    out[2] = z2 + (x2 + y2);
-                } else {
-                    out[0] = m[6] * *(float *)(e + 0x10) + (m[0] * *(float *)(e + 8) + m[3] * *(float *)(e + 0xC));
-                    out[1] = m[7] * *(float *)(e + 0x10) + (m[1] * *(float *)(e + 8) + m[4] * *(float *)(e + 0xC));
-                    out[2] = m[8] * *(float *)(e + 0x10) + (m[2] * *(float *)(e + 8) + m[5] * *(float *)(e + 0xC));
-                }
-                out[0] += m[9];
-                out[1] += m[10];
-                out[2] += m[11];
-            }
-        }
+void fn_801C1364(int arg0)
+{
+  char *base = (char *) arg0;
+  int iter;
+  register float c90C;
+  register float c924;
+  register float c920;
+  register float c904;
+  register float c91C;
+  c91C = lbl_8056291C;
+  c924 = lbl_80562924;
+  c90C = lbl_8056290C;
+  c920 = lbl_80562920;
+  c904 = lbl_80562904;
+  float frame[3];
+  float diffA[3];
+  float scaled[3];
+  float diffB[3];
+  float d1[3];
+  float d2[3];
+  float *out;
+  float *m;
+  int offset;
+  int i;
+  char *e;
+  float y;
+  float x0;
+  float z;
+  float x1;
+  float x2_1;
+  float x2_2;
+  float x;
+  float y0;
+  float y1;
+  float y2;
+  float z0;
+  float z1;
+  float z2;
+  for (iter = 0; iter < 2; iter++)
+  {
+    for (i = 0, offset = 0; i < (*((int *) (base + 0x1C))); offset += 0x18, i++)
+    {
+      e = (*((char **) (base + 0x4C))) + offset;
+      if ((*((unsigned char *) (e + 0x14))) != 0)
+      {
+        m = *((float **) (e + 4));
+        out = (float *) (((char *) (*((float **) (base + 0x24)))) + ((*((int *) e)) * 12));
+        if (((char *) out) == (e + 8))
         {
-            int stride;
-            int count;
-            int i1, i2;
-            char *en;
-            float w2, w1;
-            float *p1, *p2;
-            float *mat;
-            float dot, mag, scale, ratio, fa, fb;
-            for (count = 0, stride = 0; count < *(int *)(base + 0x20); stride += 0x1C, count++) {
-                en = (char *)*(int **)(base + 0x50) + stride;
-                i1 = *(int *)en;
-                i2 = *(int *)(en + 4);
-                w1 = ((float *)*(char **)(base + 0x34))[i1];
-                w2 = ((float *)*(char **)(base + 0x34))[i2];
-                p1 = (float *)((char *)*(float **)(base + 0x24) + i1 * 12);
-                p2 = (float *)((char *)*(float **)(base + 0x24) + i2 * 12);
-                if (((int *)*(char **)(base + 0x38))[i1] == 0) {
-                    w2 = lbl_80562918;
-                }
-                if (((int *)*(char **)(base + 0x38))[i2] == 0) {
-                    w1 = lbl_80562918;
-                }
-                mat = *(float **)(en + 0x18);
-                if ((char *)frame == en + 0xC) {
-                    y = *(float *)(en + 0x10); x = *(float *)(en + 0xC); z = *(float *)(en + 0x14);
-                    y0 = y * mat[3]; y1 = y * mat[4];
-                    x0 = x * mat[0]; x1 = x * mat[1]; x2 = x * mat[2]; y2 = y * mat[5];
-                    z0 = z * mat[6]; z1 = z * mat[7]; z2 = z * mat[8];
-                    frame[0] = z0 + (x0 + y0);
-                    frame[1] = z1 + (x1 + y1);
-                    frame[2] = z2 + (x2 + y2);
-                } else {
-                    frame[0] = *(float *)(en + 0x14) * mat[6] + (*(float *)(en + 0xC) * mat[0] + *(float *)(en + 0x10) * mat[3]);
-                    frame[1] = *(float *)(en + 0x14) * mat[7] + (*(float *)(en + 0xC) * mat[1] + *(float *)(en + 0x10) * mat[4]);
-                    frame[2] = *(float *)(en + 0x14) * mat[8] + (*(float *)(en + 0xC) * mat[2] + *(float *)(en + 0x10) * mat[5]);
-                }
-                diffA[0] = p2[0] - p1[0];
-                diffA[1] = p2[1] - p1[1];
-                diffA[2] = p2[2] - p1[2];
-                dot = PSVECDotProduct(frame, diffA);
-                scaled[0] = frame[0] * dot;
-                scaled[1] = frame[1] * dot;
-                scaled[2] = frame[2] * dot;
-                mag = PSVECMag(scaled);
-                scale = mag * (w2 + w1);
-                scale = (scale > c91C) ? scale : c91C;
-                ratio = *(float *)(en + 8) * mag / scale;
-                fa = w2 * ratio;
-                fb = -w1 * ratio;
-                p1[0] += scaled[0] * fa;
-                p1[1] += scaled[1] * fa;
-                p1[2] += scaled[2] * fa;
-                p2[0] += scaled[0] * fb;
-                p2[1] += scaled[1] * fb;
-                p2[2] += scaled[2] * fb;
-            }
+          x = *((float *) (e + 8));
+          y = *((float *) (e + 0xC));
+          z = *((float *) (e + 0x10));
+          x0 = m[0] * x;
+          y1 = m[4] * y;
+          x1 = x * m[1];
+          z0 = m[6] * z;
+          x2_1 = m[2] * x;
+          y2 = m[5] * y;
+          z1 = z * m[7];
+          z2 = m[8] * z;
+          y0 = y * m[3];
+          out[0] = z0 + (x0 + y0);
+          out[1] = z1 + (x1 + y1);
+          out[2] = z2 + (x2_1 + y2);
         }
+        else
         {
-            int stride;
-            int count;
-            int i1, i2;
-            char *en;
-            float w2, w1;
-            float *p1, *p2;
-            float mag, scale, ratio, fa, fb;
-            for (count = 0, stride = 0; count < *(int *)(base + 0x18); stride += 0x14, count++) {
-                en = (char *)*(int **)(base + 0x48) + stride;
-                i1 = *(int *)en;
-                i2 = *(int *)(en + 4);
-                w1 = ((float *)*(char **)(base + 0x34))[i1];
-                w2 = ((float *)*(char **)(base + 0x34))[i2];
-                p1 = (float *)((char *)*(float **)(base + 0x24) + i1 * 12);
-                p2 = (float *)((char *)*(float **)(base + 0x24) + i2 * 12);
-                if (((int *)*(char **)(base + 0x38))[i1] == 0) {
-                    w2 = lbl_80562918;
-                }
-                if (((int *)*(char **)(base + 0x38))[i2] == 0) {
-                    w1 = lbl_80562918;
-                }
-                diffB[0] = p2[0] - p1[0];
-                diffB[1] = p2[1] - p1[1];
-                diffB[2] = p2[2] - p1[2];
-                mag = PSVECMag(diffB);
-                scale = mag * (w2 + w1);
-                scale = (scale > c91C) ? scale : c91C;
-                ratio = *(float *)(en + 0x10) * (mag - *(float *)(en + 8)) / scale;
-                if (*(unsigned char *)(en + 0xC) == 0 || ratio > c904) {
-                    fa = w1 * ratio;
-                    fb = -w2 * ratio;
-                    p1[0] += diffB[0] * fa;
-                    p1[1] += diffB[1] * fa;
-                    p1[2] += diffB[2] * fa;
-                    p2[0] += diffB[0] * fb;
-                    p2[1] += diffB[1] * fb;
-                    p2[2] += diffB[2] * fb;
-                }
-            }
+          out[0] = (m[6] * (*((float *) (e + 0x10)))) + ((m[3] * (*((float *) (e + 0xC)))) + (m[0] * (*((float *) (e + 8)))));
+          out[1] = (m[7] * (*((float *) (e + 0x10)))) + ((m[4] * (*((float *) (e + 0xC)))) + (m[1] * (*((float *) (e + 8)))));
+          out[2] = (m[8] * (*((float *) (e + 0x10)))) + ((m[2] * (*((float *) (e + 8)))) + (m[5] * (*((float *) (e + 0xC)))));
         }
-        {
-            int stride;
-            int count;
-            int foff;
-            float *p;
-            float *q;
-            float dot, dm;
-            for (count = 0, stride = 0, foff = 0; count < *(int *)(base + 0x14); stride += 0xC, foff += 4, count++) {
-                p = (float *)((char *)*(float **)(base + 0x24) + stride);
-                q = (float *)((char *)*(float **)(base + 0x28) + stride);
-                d1[0] = p[0] - q[0];
-                d1[1] = p[1] - q[1];
-                d1[2] = p[2] - q[2];
-                d2[0] = p[0] - *(float *)(base + 0x58);
-                d2[1] = p[1] - *(float *)(base + 0x5C);
-                d2[2] = p[2] - *(float *)(base + 0x60);
-                dot = PSVECDotProduct(d2, (float *)(base + 0x64)) - *(float *)((char *)*(char **)(base + 0x30) + foff);
-                if (dot < c904) {
-                    dot = -dot;
-                    p[0] += *(float *)(base + 0x64) * dot;
-                    p[1] += *(float *)(base + 0x68) * dot;
-                    p[2] += *(float *)(base + 0x6C) * dot;
-                    dm = -PSVECDotProduct((float *)(base + 0x64), d1);
-                    d1[0] += *(float *)(base + 0x64) * dm;
-                    d1[1] += *(float *)(base + 0x68) * dm;
-                    d1[2] += *(float *)(base + 0x6C) * dm;
-                    if (PSVECDotProduct(d1, d1) > c920) {
-                        float denom = (float)fn_8002F234();
-                        float r = c924 / denom;
-                        if (c90C < r) {
-                            r = c90C;
-                        }
-                        p[0] += d1[0] * -r;
-                        p[1] += d1[1] * -r;
-                        p[2] += d1[2] * -r;
-                    } else {
-                        p[0] -= d1[0];
-                        p[1] -= d1[1];
-                        p[2] -= d1[2];
-                    }
-                }
-            }
-        }
+        out[0] += m[9];
+        out[1] += m[10];
+        out[2] += m[11];
+      }
     }
+
+    {
+      int stride;
+      int count;
+      int i1;
+      int i2;
+      char *en;
+      float w2;
+      float w1;
+      float *p1;
+      float *p2;
+      float *mat;
+      float dot;
+      float mag;
+      float scale;
+      float ratio;
+      float fa;
+      float fb;
+      for (count = 0, stride = 0; count < (*((int *) (base + 0x20))); stride += 0x1C, count++)
+      {
+        en = ((char *) (*((int **) (base + 0x50)))) + stride;
+        i1 = *((int *) en);
+        i2 = *((int *) (en + 4));
+        w1 = ((float *) (*((char **) (base + 0x34))))[i1];
+        w2 = ((float *) (*((char **) (base + 0x34))))[i2];
+        p1 = (float *) (((char *) (*((float **) base))) + ((i1 + 0x24) * 12));
+        p2 = (float *) (((char *) (*((float **) (base + 0x24)))) + (i2 * 12));
+        if (((int *) (*((char **) (base + 0x38))))[i1] == 0)
+        {
+          w2 = lbl_80562918;
+        }
+        if (((int *) (*((char **) (base + 0x38))))[i2] == 0)
+        {
+          w1 = lbl_80562918;
+        }
+        mat = *((float **) (en + 0x18));
+        if (((char *) frame) == (en + 0xC))
+        {
+          y = *((float *) (en + 0x10));
+          x = *((float *) (en + 0xC));
+          z = *((float *) (en + 0x14));
+          y1 = y * mat[4];
+          y0 = y * mat[3];
+          x0 = x * mat[0];
+          z1 = z * mat[7];
+          x1 = x * mat[1];
+          x2_2 = x * mat[2];
+          y2 = y * mat[5];
+          z0 = z * mat[6];
+          z2 = z * mat[8];
+          frame[0] = z0 + (x0 + y0);
+          frame[1] = z1 + (x1 + y1);
+          frame[2] = z2 + (x2_2 + y2);
+        }
+        else
+        {
+          frame[0] = ((*((float *) (en + 0x14))) * mat[6]) + (((*((float *) (en + 0xC))) * mat[0]) + ((*((float *) (en + 0x10))) * mat[3]));
+          frame[1] = ((*((float *) (en + 0x14))) * mat[7]) + (((*((float *) (en + 0xC))) * mat[1]) + ((*((float *) (en + 0x10))) * mat[4]));
+          frame[2] = ((*((float *) (en + 0x14))) * mat[8]) + (((*((float *) (en + 0xC))) * mat[2]) + ((*((float *) (en + ((0, 0x10))))) * mat[5]));
+        }
+        diffA[0] = p2[0] - p1[0];
+        diffA[1] = p2[1] - p1[1];
+        diffA[2] = p2[2] - p1[2];
+        dot = PSVECDotProduct(frame, diffA);
+        scaled[0] = frame[0] * dot;
+        scaled[1] = frame[1] * dot;
+        scaled[2] = frame[2] * dot;
+        mag = PSVECMag(scaled);
+        scale = mag * (w2 + w1);
+        scale = (scale > c91C) ? (scale) : (c91C);
+        ratio = ((*((float *) (en + 8))) * mag) / scale;
+        fa = w2 * ratio;
+        p1[0] += scaled[0] * fa;
+        p1[1] += scaled[1] * fa;
+        fb = (-w1) * ratio;
+        p1[2] += scaled[2] * fa;
+        p2[0] += scaled[0] * fb;
+        p2[1] += scaled[1] * fb;
+        p2[2] += scaled[2] * fb;
+      }
+
+    }
+    {
+      int stride;
+      int count;
+      int i1;
+      int i2;
+      char *en;
+      float w2;
+      float w1;
+      float *p1;
+      float *p2;
+      float mag;
+      float scale;
+      float ratio;
+      float fa;
+      float fb;
+      for (count = 0, stride = 0; count < (*((int *) (base + 0x18))); stride += 0x14, count++)
+      {
+        en = ((char *) (*((int **) (base + 0x48)))) + stride;
+        i1 = *((int *) en);
+        i2 = *((int *) (en + 4));
+        w1 = ((float *) (*((char **) (base + 0x34))))[i1];
+        w2 = ((float *) (*((char **) (base + 0x34))))[i2];
+        p1 = (float *) (((char *) (*((float **) base))) + ((i1 + 0x24) * 12));
+        p2 = (float *) (((char *) (*((float **) (base + 0x24)))) + (i2 * 12));
+        if (((int *) (*((char **) (base + 0x38))))[i1] == 0)
+        {
+          w2 = lbl_80562918;
+        }
+        if (((int *) (*((char **) (base + 0x38))))[i2] == 0)
+        {
+          w1 = lbl_80562918;
+        }
+        diffB[0] = p2[0] - p1[0];
+        diffB[1] = p2[1] - p1[1];
+        diffB[2] = p2[2] - p1[2];
+        mag = PSVECMag(diffB);
+        scale = mag * (w2 + w1);
+        scale = (scale > c91C) ? (scale) : (c91C);
+        ratio = ((*((float *) (en + 0x10))) * (mag - (*((float *) (en + 8))))) / scale;
+        if (((*((unsigned char *) (en + 0xC))) == 0) || (ratio > c904))
+        {
+ do { fa = w1 * ratio; p1[0] += diffB[0] * fa; p1[1] += diffB[1] * fa; } while (0);
+          fb = (-w2) * ratio;
+          p1[2] += diffB[2] * fa;
+          p2[0] += diffB[0] * fb;
+          p2[1] += diffB[1] * fb;
+          p2[2] += diffB[2] * fb;
+        }
+      }
+
+    }
+    {
+      int stride;
+      int count;
+      float *p;
+      float *q;
+      float dot;
+      float dm;
+      for (count = 0, stride = 0, arg0 = 0; count < (*((int *) (base + 0x14))); stride += 0xC, arg0 += 4, count++)
+      {
+        p = (float *) (((char *) (*((float **) (base + 0x24)))) + stride);
+        q = (float *) (((char *) (*((float **) (base + 0x28)))) + stride);
+        d1[0] = p[0] - q[0];
+        d1[1] = p[1] - q[1];
+        d1[2] = p[2] - q[2];
+        d2[0] = p[0] - (*((float *) (base + 0x58)));
+        d2[1] = p[1] - (*((float *) (base + 0x5C)));
+        d2[2] = p[2] - (*((float *) (base + 0x60)));
+        dot = PSVECDotProduct(d2, (float *) (base + 0x64)) - (*((float *) (((char *) (*((char **) (base + 0x30)))) + arg0)));
+        if (dot < c904)
+        {
+          dot = -dot;
+          p[0] += (*((float *) (base + 0x64))) * dot;
+          p[1] += (*((float *) (base + 0x68))) * dot;
+          p[2] += (*((float *) (base + 0x6C))) * dot;
+          dm = -PSVECDotProduct((float *) (base + 0x64), d1);
+          d1[0] += (*((float *) (base + 0x64))) * dm;
+          d1[1] += (*((float *) (base + 0x68))) * dm;
+          d1[2] += (*((float *) (base + 0x6C))) * dm;
+          if (PSVECDotProduct(d1, d1) > c920)
+          {
+            float denom = (float) fn_8002F234();
+            float r = c924 / denom;
+            if (c90C < r)
+            {
+              r = c90C;
+            }
+            p[0] += d1[0] * (-r);
+            p[1] += d1[1] * (-r);
+            p[2] += d1[2] * (-r);
+          }
+          else
+          {
+            p[0] -= d1[0];
+            p[1] -= d1[1];
+            p[2] -= d1[2];
+          }
+        }
+      }
+
+    }
+  }
+
 }
 #pragma pop
 extern void fn_801C1B60(int);
@@ -433,7 +495,7 @@ extern "C" void fn_801C1B60(int state) {
 extern "C" void fn_801C1B9C(void) {
 }
 
-/* No-op teardown hook: called by the global shutdown sequence (fn_801791A8)
+/* No-op teardown hook: called by the global shutdown sequence (globalShutdown)
  * among the subsystem shutdown routines, but its body is empty. */
 extern "C" void fn_801C1BA0(void) {
 }
@@ -781,12 +843,14 @@ extern "C" unsigned int fn_801C2694(const void *arg0, float *arg1, int *arg2, co
   int off = 0;
   int i2;
   int off2;
-  scaled[0] = arg5[0] * lbl_80562930;
+  float temp;
+  temp = arg5[0] * lbl_80562930;
+  scaled[0] = temp;
   scaled[1] = arg5[1] * lbl_80562930;
   scaled[2] = arg5[2] * lbl_80562930;
-  *((float *) (((char *) arg0) + 0x58)) = arg3[0];
   *((float *) (((char *) arg0) + 0x5C)) = arg3[1];
   *((float *) (((char *) arg0) + 0x60)) = arg3[2];
+  *((float *) (((char *) arg0) + 0x58)) = arg3[0];
   *((float *) (((char *) arg0) + 0x64)) = arg4[0];
   *((float *) (((char *) arg0) + 0x68)) = arg4[1];
   *((float *) (((char *) arg0) + 0x6C)) = arg4[2];

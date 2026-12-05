@@ -72,7 +72,7 @@ extern void fn_80178CAC(u32, u32);
 extern void fn_80178DD4(void);
 extern void fn_8017952C(void);
 extern void fn_80179110(void);
-extern void fn_801791A8(void);
+extern void globalShutdown(void);
 extern void fn_80179140(void);
 extern void fn_801B235C(void);
 void fn_80176CC8(void);
@@ -210,9 +210,9 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   memset(base + 8, zero, (float) 1);
   part = (u32 *) (base + 0xC);
   part[0] = 4;
-  ((u32 *) (base + 0xC))[1] = zero;
-  memset(((u8 *) ((u32 *) (base + 0xC))) + 8, zero, 1);
-  blk[0] = zero;
+  ((u32 *) (base + 0xC))[1] = 0;
+  memset(((u8 *) ((u32 *) (base + 0xC))) + 8, 0, 1);
+  blk[0] = 0;
   blk[1] = 0x2800;
   if ((p4 & 1) == 0)
   {
@@ -859,7 +859,7 @@ void fn_80176CC8(void) {
             fn_8017952C();
             break;
         case 5:
-            fn_801791A8();
+            globalShutdown();
             lbl_8055E3F4 = 8;
             break;
         case 6:
