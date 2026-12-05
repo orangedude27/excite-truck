@@ -357,7 +357,7 @@ extern "C" void fn_80015B20(void *, void *, void *);
 extern "C" s32 fn_8022D3F8(s32, s32, s32 *, s32, s32);
 extern "C" void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
 extern "C" s32 movieOpen(s32, s32);
-extern "C" s32 fn_802ED040(void);
+extern "C" s32 movieHasFinished(void);
 extern "C" s32 movieMatchesName(s32);
 extern f64 lbl_805634B8;
 extern s32 sScreenWidth;
@@ -6987,7 +6987,7 @@ extern "C" void updateMovieWidget(void *widget) {
 
 active:
     if (*(u8 *)((u8 *)widget + 0x25C) != 0) {
-        if (((s32 (*)(s32))fn_802ED040)(movie) != 0) {
+        if (((s32 (*)(s32))movieHasFinished)(movie) != 0) {
             onMovieEnd = *(s32 (**)(void *))((u8 *)widget + 0x260);
             if ((onMovieEnd == 0) || (onMovieEnd(*(void **)((u8 *)widget + 0x264)) != 0)) {
                 fn_802168BC(*(void **)((u8 *)widget + 0x264));

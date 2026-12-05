@@ -4,7 +4,7 @@
 // playSingleMovie (fn_802ECE48), retireSingleMovie (fn_802ECEC0), playUISingle
 // (fn_802ECEC4), hasSingleMovie (fn_802ECEEC), openMovieRecord (movieOpen),
 // movieNameMatches (movieMatchesName), playMovie (fn_802ECFEC), destroyMovie
-// (movieDestroy), setupMovieDraw (fn_802ED038), movieFinished (fn_802ED040).
+// (movieDestroy), setupMovieDraw (fn_802ED038), movieFinished (movieHasFinished).
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -214,7 +214,7 @@ void fn_802ED038(MoviePlayInfo *record) {
 
 extern void fn_802E1718(void *);
 /* Report whether the movie held by the MoviePlayInfo record has finished (video.c helper; currently always 0). */
-void fn_802ED040(MoviePlayInfo *record) {
+void movieHasFinished(MoviePlayInfo *record) {
     fn_802E1718(record->handle);
 }
 

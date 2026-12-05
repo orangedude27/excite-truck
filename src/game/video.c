@@ -1332,7 +1332,7 @@ extern char lbl_8034CBD0[];
 extern u8 lbl_8055D150, lbl_8055D158, lbl_8055D160;
 extern void *gSimpleHeap, *gSimpleHeapMem;
 /* Movie-layer query stub: always answers 0.  The movie player's wrapper
- * fn_802ED040 hands it the handle stored in its MoviePlayInfo record (the one
+ * movieHasFinished hands it the handle stored in its MoviePlayInfo record (the one
  * fn_802E11A4 opened) and drops the answer, so whatever movie state this would
  * report never reads as set in this build. */
 s32 fn_802E1718(void) { return 0; }
