@@ -1269,7 +1269,7 @@ extern "C" void fn_80206550(int);
 extern "C" void fn_801D0E70(void);
 extern "C" void fn_801D0CFC(void);
 #pragma cplusplus on
-extern "C" void globalShutdown(void) {
+/* Global teardown: shuts down all subsystems, disables registered elements, frees the game state block and clears globals. */ extern "C" void globalShutdown(void) {
     class Element {
     public:
         virtual void f0();
@@ -1279,8 +1279,8 @@ extern "C" void globalShutdown(void) {
     public:
         virtual void destroy(int);
     };
-    int elementOffset;
-    int index;
+    int byteOffset;
+    int elementIndex;
     Element *element;
     /* Global shutdown/teardown: stops subsystems, frees arrays/objects, and clears related globals. */
     fn_80177A18();
@@ -1288,13 +1288,13 @@ extern "C" void globalShutdown(void) {
     fn_801E1D9C(); fn_8026785C(); fn_8017D334();
     fn_80128658(gameStateBlock);
     gameStateBlock = 0;
-    index = 0;
-    elementOffset = 0;
-    while (index < registeredElementCount) {
-        element = (Element *)*(void **)((char *)registeredElements + elementOffset);
+    elementIndex = 0;
+    byteOffset = 0;
+    while (elementIndex < registeredElementCount) {
+        element = (Element *)*(void **)((char *)registeredElements + byteOffset);
         if (element != 0) element->disable(1);
-        elementOffset += 4;
-        index++;
+        byteOffset += 4;
+        elementIndex++;
     }
     fn_80128670(registeredElements);
     registeredElements = 0;
