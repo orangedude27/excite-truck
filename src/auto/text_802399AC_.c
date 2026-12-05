@@ -265,13 +265,13 @@ extern s32 fn_802090CC(void);
 extern s32 fn_80210570(void);
 extern s32 runDescriptorUiFlow(void *, s32, s32, s32);
 extern void *constructVideoListCustom(register void *arg0, register s32 arg1, register s32 arg2, ...);
-extern void *fn_8023AA2C(register void *arg0, register s32 arg1, register s32 arg2, ...);
+extern void *constructStringMultiCustomSequence(register void *arg0, register s32 arg1, register s32 arg2, ...);
 extern void *constructStringMultiCustom(register void *arg0, register s32 arg1, register s32 arg2, ...);
 extern s32 lbl_804986F8[];
 extern void LoadFloatOption(s32, void *, void *);
 extern void LoadIntOptionValue(s32, void *, void *);
 extern void *constructVideoListCustom(register void *, register s32, register s32, ...);
-extern void *fn_8023AA2C(register void *, register s32, register s32, ...);
+extern void *constructStringMultiCustomSequence(register void *, register s32, register s32, ...);
 extern void *constructStringMultiCustom(register void *, register s32, register s32, ...);
 extern char lbl_80341038[];
 #pragma opt_propagation off
@@ -320,7 +320,7 @@ void fn_80239F74(void) {
     extern s32 fn_802C83C4(void), fn_802090CC(void), fn_80210570(void);
     extern s32 getLocalizedText(void *);
     extern void *constructVideoListCustom(register void *, register s32, register s32, ...);
-    extern void *fn_8023AA2C(register void *, register s32, register s32, ...);
+    extern void *constructStringMultiCustomSequence(register void *, register s32, register s32, ...);
     extern void *constructStringMultiCustom(register void *, register s32, register s32, ...);
     extern s32 lbl_8055BB08, lbl_8055BB10, lbl_8055BB18, lbl_8055BB20, lbl_8055BB28;
     extern s32 fn_8023A8B0(void);
@@ -356,7 +356,7 @@ void fn_80239F74(void) {
         d = getLocalizedText(base + 0x164);
         e = getLocalizedText(base + 0x154);
         f = getLocalizedText(base + 0x148);
-        fn_8023AA2C((void *)s.sE0, (s32)(p + 2), f, e, d, 0);
+        constructStringMultiCustomSequence((void *)s.sE0, (s32)(p + 2), f, e, d, 0);
     }
     t = fn_80210570();
     p[6] = t;
@@ -382,7 +382,7 @@ void fn_80239F74(void) {
     LoadIntOptionValue(t + 0xc, base + 0x1E8, p + 8);
     a = getLocalizedText(base + 0x204);
     b = getLocalizedText(base + 0x1F4);
-    fn_8023AA2C((void *)s.sA0, (s32)(p + 8), b, a, 0);
+    constructStringMultiCustomSequence((void *)s.sA0, (s32)(p + 8), b, a, 0);
 
     s.s98 = 0;
     s.s9C = 0;
@@ -720,7 +720,7 @@ extern void *operatorNewArray(s32, s32 *);
 #pragma small_data off
 #pragma push
 #pragma scheduling invalid_target
-void *fn_8023AA2C(register void *obj, register s32 value, register s32 firstItem, ...) {
+void *constructStringMultiCustomSequence(register void *obj, register s32 value, register s32 firstItem, ...) {
   va_list ap;
   s32 offset;
   /* Initialize a variadic item-list object: set vtable, count items until 0 sentinel, allocate and copy them, and store value. */
