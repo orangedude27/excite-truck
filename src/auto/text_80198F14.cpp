@@ -136,7 +136,7 @@ extern "C" void cutTreeOnHit(void**, s32);
 extern "C" void applySphereInfluence(void*, void*);
 extern "C" void fn_8019BD54(void*, void*, s32, s32);
 extern "C" void applyBoxInfluence(void*, void*, s32, s32);
-extern "C" void fn_8019B068(void*, void*, s32, s32);
+extern "C" void resolveSphereContact(void*, void*, s32, s32);
 extern "C" void fn_8019CE3C(void*, s32);
 extern "C" void Abend_Panic(const char*, ...);
 __declspec(section ".sdata") extern char lbl_8055A4C4[];
@@ -1168,7 +1168,7 @@ extern "C" void fn_8019AC44(void* arg0, void* arg1, void* arg2, f32 farg0) {
 #pragma pop
 
 extern "C" s32 fn_8019AA34(void*, void*, void*, void*, s32, s32, f32, f32);
-void fn_8019B068(void* objA, void* objB, s32 param0, s32 param1) {
+void resolveSphereContact(void* objA, void* objB, s32 param0, s32 param1) {
     /* Sphere/sphere collision wrapper: run fn_8019AA34 on the two collision objects'
        world positions (+0x34) and collision radii (+0x24). */
     f32 radiusB = *(f32*)((u8*)objB + 0x24);
@@ -1554,7 +1554,7 @@ extern "C" void applySphereInfluence(void *object, void *shape) {
        projected on the sphere's influence axis; how well the two line up (|dot|, 0..1)
        picks a radius between the sphere's min (+0x54) and max (+0x58).  Objects closer
        than 0.1 (squared) simply get the larger of the two.  The radius is stored at
-       +0x24, which the sphere/sphere collision fn_8019B068 then runs with. */
+       +0x24, which the sphere/sphere collision resolveSphereContact then runs with. */
     CollisionObject *sphere = (CollisionObject *)shape;
     Vec *objectPos = (Vec *)((u8 *)object + 0x34);
     f32 push[3];
@@ -1582,7 +1582,7 @@ extern "C" void applySphereInfluence(void *object, void *shape) {
         radius = (minRadius > maxRadius) ? minRadius : maxRadius;
     }
     sphere->radius = radius;
-    fn_8019B068(object, shape, 0, 0);
+    resolveSphereContact(object, shape, 0, 0);
 }
 
 extern "C" void fn_8019CF60(void *arg0, void *arg1) {
@@ -1670,7 +1670,7 @@ extern f32 lbl_8056232C;
    and projected on that side's influence axis; how well the two line up
    (|dot|, 0..1) picks a radius between that side's min (+0x54) and max
    (+0x58).  Sides closer than 0.1 (squared) simply get the larger of the two.
-   Both radii are stored at +0x24, which fn_8019B068 then runs the collision
+   Both radii are stored at +0x24, which resolveSphereContact then runs the collision
    between the two positions with. */
 /* Floor (FLSR) influence pass: for each of the two colliding shapes, pick a collision radius by projecting the normalized vector toward the other shape onto that shape's influence axis and lerping between its min/max radius (or taking the max when very close); store both radii at +0x24, then run the sphere/sphere collision. */ extern "C" void applyFloorInfluence(void *object, void *shape) {
     CollisionObject *obj = (CollisionObject *)object;
@@ -1738,7 +1738,7 @@ extern f32 lbl_8056232C;
     }
     floorShape->radius = radius;
     }
-    fn_8019B068(object, shape, 0, 0);
+    resolveSphereContact(object, shape, 0, 0);
 }
 
 extern "C" void fn_8019D378(void *self, void *context) {
@@ -2634,7 +2634,7 @@ extern "C" void fn_8019F03C(void* sphereShape) {
         applySphereInfluence(object, shape);
         return;
     case 'SPHR':
-        fn_8019B068(object, shape, 0, 0);
+        resolveSphereContact(object, shape, 0, 0);
         return;
     case 'TUBE':
         fn_8019CE3C(object, (s32)shape);
