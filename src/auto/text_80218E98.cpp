@@ -8713,7 +8713,7 @@ extern f32 lbl_80563578;
 #pragma push
 #pragma ppc_psq_save off
 #pragma scheduling invalid_target
-extern "C" void fn_80228010(void *arg0)
+extern "C" void drawTabItemSlider(void *arg0)
 {
   if ((((*((s32 *) (((u8 *) arg0) + 0x250))) == 0) || ((*((s32 *) (((u8 *) arg0) + 0x254))) == 0)) || ((*((s32 *) (((u8 *) arg0) + 0x258))) == 0)) return;
   {
