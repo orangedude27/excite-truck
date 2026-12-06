@@ -5977,7 +5977,7 @@ extern "C" s32 VFiPFFAT_ReadClusterNoPage(void *file, s32 cluster, s32 chainPos,
             result = fn_800AFE14(*(void **)(fileBytes + 0x34), cluster, outCluster);
             break;
         case VF_FAT_TYPE_32:
-            result = fn_800B0258(*(void **)(fileBytes + 0x34), cluster, outCluster);
+            result = readFat32ClusterEntry(*(void **)(fileBytes + 0x34), cluster, outCluster);
             break;
         default:
             result = 0xF;
