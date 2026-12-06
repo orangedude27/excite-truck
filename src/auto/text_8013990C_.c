@@ -326,7 +326,7 @@ extern __declspec(section ".sdata") const char lbl_80559C58[];
    with the ".val" extension is opened instead, without the leading '*'.  The
         table goes to gResourceTable, the text of the path to gResourcePath and the
      source to gResourceSource (fn_8013A0B0's fallback); fn_8013A074 closes them. */
-extern "C" void openZoneResourceTable(void *loader) {
+/* Opens the current zone's resource table ("c_<zone>" via the loader's source) into gResourceTable, falling back to the .val archive; records the path and source for fn_8013A0B0. */ extern "C" void openZoneResourceTable(void *loader) {
     /* The archive source the loader opens through (+0x20).  Two destructor slots
        precede the declared methods, so getPath sits at vtable + 0x18. */
     class Source {
