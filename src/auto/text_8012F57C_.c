@@ -15,10 +15,6 @@ extern float lbl_805612C0;
 extern float lbl_80558DC4[];
 #define lbl_80558DC4 lbl_80558DC4[0]
 
-typedef struct {
-  float x, y, z, w;
-} Quat;
-
 #pragma push
 #pragma processor 750
 void fn_8012F57C(float *out, float *a, const float *b, float t)
