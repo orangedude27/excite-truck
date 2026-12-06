@@ -3754,7 +3754,7 @@ extern "C" void fn_8021E1C8(void *arg0, s32 arg1, s32 arg2)
 /* Update a timed scroll/step state: accumulates delta into a timer, and when it
    leaves [0, 0.15) advances a bounded counter by a signed step and writes the
    resulting index (or end index for positive step) through an output pointer. */
-extern "C" void fn_8021E2A0(void *self) {
+extern "C" void updateTimedScrollStep(void *self) {
     f32 zero, previousTime, delta, time, upperBound, currentTime, clampedTime, overflow;
     updateWidgetBindings(self);
     if (*(void **)((u8 *)self + 0x248) == 0) goto reset;
@@ -8465,35 +8465,51 @@ extern "C" void fn_802272D4(void *arg0) {
                 *(u8 *)(p + 0x264) = 1;
             }
         }
+        RotV3 v;
+        RotV3 r;
+        RotV3 t;
         f32 *m = *(f32 **)(p + 0x260);
         m[0] = 1.0f; m[1] = 0.0f; m[2] = 0.0f; m[3] = 0.0f; m[4] = 1.0f; m[5] = 0.0f; m[6] = 0.0f; m[7] = 0.0f; m[8] = 1.0f; m[9] = 0.0f; m[10] = 0.0f; m[11] = 0.0f;
         v.z = 0.0f;
-        v.x = (f32)-screenWidthPx * floatHalf;
-        v.y = (f32)-screenHeightPx * floatHalf;
+        v.x = (f32)-screenWidthPx * 0.5f;
+        v.y = (f32)-screenHeightPx * 0.5f;
         m = *(f32 **)(p + 0x260);
-        Rot3Vec(m, (RotV3 *)(u32)&v, (RotV3 *)(u32)&r);
+        {
+            RotV3 *src = (RotV3 *)(u32)&v;
+            RotV3 *dst = (RotV3 *)(u32)&r;
+            if (dst == src) {
+                f32 x = src->y * m[3] + src->x * m[0] + src->z * m[6];
+                f32 y = src->y * m[4] + src->x * m[1] + src->z * m[7];
+                f32 z = src->y * m[5] + src->x * m[2] + src->z * m[8];
+                dst->x = x; dst->y = y; dst->z = z;
+            } else {
+                dst->x = src->y * m[3] + src->x * m[0] + src->z * m[6];
+                dst->y = src->y * m[4] + src->x * m[1] + src->z * m[7];
+                dst->z = src->y * m[5] + src->x * m[2] + src->z * m[8];
+            }
+        }
         m[9] += r.x; m[10] += r.y; m[11] += r.z;
         if (*(u8 *)(p + 0x270) != 0) {
-            *(f32 *)(p + 0x26C) = *(f32 *)(p + 0x26C) - (now - *(f32 *)(p + 0x25C)) / lbl_805634E4;
+            *(f32 *)(p + 0x26C) = *(f32 *)(p + 0x26C) - (now - *(f32 *)(p + 0x25C)) / 30.0f;
         } else {
-            *(f32 *)(p + 0x26C) = *(f32 *)(p + 0x26C) + (now - *(f32 *)(p + 0x25C)) / lbl_805634FC;
+            *(f32 *)(p + 0x26C) = *(f32 *)(p + 0x26C) + (now - *(f32 *)(p + 0x25C)) / 25.0f;
         }
         v.x = 0.0f; v.y = 0.0f; v.z = *(f32 *)(p + 0x26C);
         void *h = *(void **)(p + 0x260);
         ((void (*)(void *, f32 *))fn_80015A20)(sp2C, &v.x);
         fn_80015B20(h, sp2C, h);
         v.z = 0.0f;
-        v.x = (f32)screenWidthPx * floatHalf;
-        v.y = (f32)screenHeightPx * floatHalf;
+        v.x = (f32)screenWidthPx * 0.5f;
+        v.y = (f32)screenHeightPx * 0.5f;
         m = *(f32 **)(p + 0x260);
         Rot3Vec(m, (RotV3 *)(u32)&v, (RotV3 *)(u32)&t);
         m[9] += t.x; m[10] += t.y; m[11] += t.z;
-        *(f32 *)(*(u8 **)(p + 0x260) + 0x30) = lbl_805634E8 + lbl_80563560 * *(f32 *)(p + 0x268);
+        *(f32 *)(*(u8 **)(p + 0x260) + 0x30) = 0.3f + 0.7f * *(f32 *)(p + 0x268);
         pushUIContext(*(void **)(p + 0x260));
         drawTexturedQuad(*(s32 *)(p + 0x254), -1, *(f32 *)(p + 0x244), *(f32 *)(p + 0x248), *(f32 *)(p + 0x24C), *(f32 *)(p + 0x250), 0.0f, 0.0f, 1.0f, 1.0f);
         drawTexturedQuad(*(s32 *)(p + 0x254), -1, *(f32 *)(p + 0x244) - (f32)screenWidthPx, *(f32 *)(p + 0x248), *(f32 *)(p + 0x24C), *(f32 *)(p + 0x250), 0.0f, 0.0f, 1.0f, 1.0f);
-        drawTexturedQuad(*(s32 *)(p + 0x254), -1, *(f32 *)(p + 0x244), *(f32 *)(p + 0x248) - (lbl_805634E4 + (f32)screenHeightPx), *(f32 *)(p + 0x24C), *(f32 *)(p + 0x250), 0.0f, 0.0f, 1.0f, 1.0f);
-        drawTexturedQuad(*(s32 *)(p + 0x254), -1, *(f32 *)(p + 0x244) - (f32)screenWidthPx, *(f32 *)(p + 0x248) - (lbl_805634E4 + (f32)screenHeightPx), *(f32 *)(p + 0x24C), *(f32 *)(p + 0x250), 0.0f, 0.0f, 1.0f, 1.0f);
+        drawTexturedQuad(*(s32 *)(p + 0x254), -1, *(f32 *)(p + 0x244), *(f32 *)(p + 0x248) - (30.0f + (f32)screenHeightPx), *(f32 *)(p + 0x24C), *(f32 *)(p + 0x250), 0.0f, 0.0f, 1.0f, 1.0f);
+        drawTexturedQuad(*(s32 *)(p + 0x254), -1, *(f32 *)(p + 0x244) - (f32)screenWidthPx, *(f32 *)(p + 0x248) - (30.0f + (f32)screenHeightPx), *(f32 *)(p + 0x24C), *(f32 *)(p + 0x250), 0.0f, 0.0f, 1.0f, 1.0f);
         popUIContext();
     }
     *(f32 *)(p + 0x25C) = now;
