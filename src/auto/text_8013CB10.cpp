@@ -49,6 +49,17 @@ struct RingBuf8013D2C4 {
         ptr = storage;
         tail = 0;
     }
+    inline s32 peek(s32 n) {
+        s32 t = tail;
+        s32 c = cap;
+        s32 count = c + (head - t);
+        if (n >= count % c)
+            return 0;
+        char *tmp = (char *)c + t;
+        s32 *base = (s32 *)ptr;
+        s32 index = (s32)(tmp + n) % c;
+        return (s32)base + index * 12;
+    }
 };
 extern "C" s32 fn_80207848(void *, s32);
 extern "C" void Abend_Panic(const char *, ...);
@@ -2475,44 +2486,50 @@ extern "C" void drawZoneHudPlayer(void *hud, int playerIndex) {
         }
     }
 }
-extern "C" void fn_80140B98(void *arg0, void *arg1, s32 arg2)
-{
-  f32 temp_f0 = ((f32 *) arg1)[5];
-  f32 temp_f8 = ((f32 *) arg1)[2];
-  f32 temp_f5 = ((f32 *) arg1)[4];
-  f32 temp_f4 = lbl_80561498;
-  f32 temp_f7 = ((f32 *) arg1)[1];
-  f32 temp_f6 = ((f32 *) arg1)[3];
-  f32 temp_f5_2 = ((f32 *) arg1)[0];
-  f32 temp_f1 = temp_f0 - temp_f8;
-  f32 temp_f2 = temp_f8 - temp_f0;
-  f32 temp_f3 = temp_f5 - temp_f7;
-  f32 temp_f5_3;
-  f32 temp_f1_2;
-  f32 temp_f2_2 = temp_f6 - temp_f5_2;
-  f32 temp_f8_2 = temp_f8 + (temp_f4 * temp_f1);
-  f32 temp_f3_2 = temp_f7 + (temp_f4 * temp_f3);
-  f32 temp_f2_3 = (temp_f4 * (temp_f5_2 - temp_f6)) + temp_f5_2;
-  f32 temp_f3_3;
-  f32 temp_f5_4 = temp_f7 + (temp_f4 * (temp_f7 - temp_f5));
-  f32 temp_f2_4 = temp_f5_2 + (temp_f4 * temp_f2_2);
-  f32 sp18[3] = {temp_f8_2, temp_f3_2, temp_f2_3};
-  f32 sp30[3] = {temp_f1_2, temp_f3, temp_f1};
-  f32 sp24[3] = {temp_f3_3, temp_f5_4, temp_f2_4};
-  PSVECNormalize((Vec *) sp30, (0, (Vec *) sp30));
-  sp24[0] = lbl_805614A4;
-  sp24[1] = lbl_805614AC;
-  sp24[2] = lbl_805614A4;
-  f32 sp34[3];
-  PSVECCrossProduct((Vec *) sp30, (Vec *) sp24, (Vec *) sp34);
-  f32 temp_f31 = lbl_80561584;
-  f32 temp_f10 = PSQUATMultiply_f32(arg1, ((char *) arg1) + 0xC) / temp_f31;
-  f32 sp24_mul[3] = {sp18[0] * temp_f10, sp18[1] * temp_f10, temp_f10 * sp18[2]};
-  f32 sp30_2[3] = {sp24_mul[0], sp24_mul[1], sp24_mul[2]};
-  f32 sp34_2[3] = {sp24_mul[0], sp24_mul[1], sp24_mul[2]};
-  s32 temp_r3 = ((s32 *) arg0)[0xB4 / 4] & 0xFFFFu;
-  f32 sp38[3] = {sp30_2[0], sp30_2[1], sp30_2[2]};
-  fn_802C70AC(temp_r3, sp24_mul, -1, arg2);
+extern "C" void fn_80140B98(void *arg0, void *arg1, s32 arg2) {
+    f32* p = (f32*)arg1;
+    Vec m[4];
+    Vec mid;
+    f32 z1 = p[5], z0 = p[2];
+    f32 k = lbl_80561498;
+    f32 y1 = p[4], y0 = p[1];
+    f32 x1 = p[3], x0 = p[0];
+    mid.z = z0 + k * (z1 - z0);
+    mid.y = y0 + k * (y1 - y0);
+    mid.x = x0 + k * (x1 - x0);
+    m[3].x = mid.x;
+    m[3].y = mid.y;
+    m[3].z = mid.z;
+    m[0].x = x0 - x1;
+    m[0].y = y0 - y1;
+    m[0].z = z0 - z1;
+    PSVECNormalize(&m[0], &m[0]);
+    m[1].x = lbl_805614A4;
+    m[1].y = lbl_805614AC;
+    m[1].z = lbl_805614A4;
+    PSVECCrossProduct(&m[0], &m[1], &m[2]);
+    f32 denom = lbl_80561584;
+    f32 scale = PSQUATMultiply(arg1, (u8*)arg1 + 0xC) / denom;
+    f32 s0 = m[0].x * scale;
+    f32 s1 = m[0].y * scale;
+    f32 s2 = m[0].z * scale;
+    f32 s3 = m[1].x * scale;
+    f32 s4 = m[1].y * scale;
+    f32 s5 = m[1].z * scale;
+    f32 s6 = m[2].x * scale;
+    f32 s7 = m[2].y * scale;
+    f32 s8 = m[2].z * scale;
+    m[0].x = s0;
+    m[0].y = s1;
+    m[0].z = s2;
+    m[1].x = s3;
+    m[1].y = s4;
+    m[1].z = s5;
+    m[2].x = s6;
+    m[2].y = s7;
+    m[2].z = s8;
+    m[3].y = p[8];
+    fn_802C70AC(*(u32*)((u8*)arg0 + 0xB4), m, -1, arg2);
 }
 
 #pragma scheduling reset
