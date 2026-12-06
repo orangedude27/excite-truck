@@ -6786,7 +6786,7 @@ static inline s32 findFileClusterAtIndex(void *fileInfo, s32 startCluster, s32 c
 }
 /* Resolve a cluster in a FAT chain for the given index and update the file's
  * cluster cache; on an invalid mode-1 chain, reports no cluster. */
-extern "C" s32 VFiPFFAT_GetClusterSpecifiedMode2(void *fileInfo, s32 startCluster, s32 clusterIndex, u32 *outCluster) {
+/* Resolves a cluster in a FAT chain for the given index, updates the file's cluster cache, and reports no cluster for an invalid mode-1 chain. */ extern "C" s32 VFiPFFAT_GetClusterSpecifiedMode2(void *fileInfo, s32 startCluster, s32 clusterIndex, u32 *outCluster) {
     u32 *state = *(u32 **)((u8 *)fileInfo + 8);
     u8 *fatInfo = *(u8 **)((u8 *)fileInfo + 0x34);
     u32 mode = *state;
