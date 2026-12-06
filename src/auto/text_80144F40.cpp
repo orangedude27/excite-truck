@@ -1909,16 +1909,16 @@ extern "C" void fn_80147940(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 /* Formats a message with vsprintf, checks for buffer overflow, builds a prefix, and emits the final log line. */
-extern "C" void hudDrawFormatted(void *arg0, void *arg1, const char *format, f64 value, ...) {
+/* Draw a formatted HUD line between two entry states: format the message and interpolation weight into text, build the entry interpolated from fromEntry/toEntry by value, and draw that entry with the formatted string. */ extern "C" void hudDrawFormatted(void *fromEntry, void *toEntry, const char *format, f64 value, ...) {
     char text[0x200];
-    char prefixBuffer[0x20];
+    char entry[0x20];
     va_list args;
     va_start(args, value);
     vsprintf(text, format, args);
     if (strlen(text) >= 0x200)
         Abend_Panic(lbl_8032D1A4, strlen(text), format);
-    ((void (*)(void *, s32, s32, f64))interpolateHudEntry)(prefixBuffer, (s32)arg0, (s32)arg1, value);
-    hudDrawEntryText(prefixBuffer, (const char *)&lbl_80559E1C, text);
+    ((void (*)(void *, s32, s32, f64))interpolateHudEntry)(entry, (s32)fromEntry, (s32)toEntry, value);
+    hudDrawEntryText(entry, (const char *)&lbl_80559E1C, text);
 }
 
 /* --- a 2D icon style of the on-screen drawing code ------------------------ */
