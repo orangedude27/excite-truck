@@ -23,7 +23,7 @@ typedef struct {
       char tail[0x18];
 } fn_802897E0Frame;
 
-/* Stack block the smoke-effect creators (fn_80289154 .. fn_8028A084) fill in.
+/* Stack block the smoke-effect creators (createLightEngineSmoke .. fn_8028A084) fill in.
  * The nw4r::ef create-args start at sp20: clearEffectArgs clears the 0x8C bytes
  * there and fn_8028E2F8 hands them to the new effect, which copies them field
  * by field into itself in initEffectFromArgs.  Offsets into that block:
@@ -77,7 +77,7 @@ extern void *fn_80289EE0(void *, int);
 extern void *__dt__12PhysicsWorldFv_80289C20(void *, int);
 extern void *__dt__Q210JASDrumSet5TPercFv_802894F4(void *, int);
 extern void fn_80289084();
-extern int fn_80289154(int);
+extern int createLightEngineSmoke(int);
 extern int createHeavyEngineSmoke(int);
 extern int createEngineFireSmoke(int);
 extern void *operatorNew(int, void *);
@@ -198,7 +198,7 @@ void fn_80288A74(void **entries, int count) {
  * setup routines in order, then returns the object pointer. */
 int fn_80288B40(int obj) {
     fn_80289084();
-    fn_80289154(obj);
+    createLightEngineSmoke(obj);
     createHeavyEngineSmoke(obj);
     createEngineFireSmoke(obj);
     return obj;
@@ -448,7 +448,7 @@ extern float lbl_80564274, lbl_8056427C, lbl_80564280, lbl_80564284, lbl_8056428
 extern float lbl_8056428C, lbl_80564290, lbl_80564294, lbl_80564298, lbl_8056429C;
 extern float lbl_805642A0, lbl_805642A4, lbl_805642A8, lbl_805642AC;
 /* Create the "light engine smoke" effect and store its handle at offset 0x60 of the smoke-effect slot object. */
-int fn_80289154(int smokeSlots) {
+int createLightEngineSmoke(int smokeSlots) {
     fn_802897E0Frame frame;
     register float negHalf;
     register float onePointNine;
