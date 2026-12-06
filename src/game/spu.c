@@ -298,7 +298,7 @@ extern int AXRmtGetSamples(int, short *, int);
 extern void WENCGetEncodeData(void *, int, short *, int, void *);
 extern void WPADiSendSpeakerStreamData(int, void *, int); /* WPADSendStreamData(chan, data, len) */
 extern void AXRmtAdvancePtr(int);
-extern unsigned char lbl_804FC6C0[]; /* the AX remote-speaker mix, 0x28 samples per channel */
+extern unsigned char gRmtSpeakerMix[]; /* the AX remote-speaker mix, 0x28 samples per channel */
 extern int lbl_8055FFA8;             /* channels whose voices used a speaker lately */
 #pragma push
 #pragma use_lmw_stmw off
@@ -311,7 +311,7 @@ extern int lbl_8055FFA8;             /* channels whose voices used a speaker lat
  * the mix pointer is advanced once, after all channels, if any of them read. */
 /* Remote-speaker pump: ADPCM-encode and send a 0x28-sample frame to each eligible Wii remote speaker stream, marking skipped streams to restart. */ void SpuSpeakerPumpCallback(void) {
     struct SpkStream *stream = (struct SpkStream *)lbl_804FC800;
-    short *samples = (short *)lbl_804FC6C0;
+    short *samples = (short *)gRmtSpeakerMix;
     int chan;
     int sent;
     int zero = 0;
