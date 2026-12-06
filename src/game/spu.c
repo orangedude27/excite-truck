@@ -309,8 +309,8 @@ extern int gSpeakerActiveMask;             /* channels whose voices used a speak
  * state and queues them to the remote as stream data.  A channel whose stream
  * is open but that was skipped marks its encoder to restart on the next frame;
  * the mix pointer is advanced once, after all channels, if any of them read. */
-/* Remote-speaker pump: ADPCM-encode and send a 0x28-sample frame to each eligible Wii remote speaker stream, marking skipped streams to restart. */ void SpuSpeakerPumpCallback(void) {
-    struct SpkStream *stream = (struct SpkStream *)lbl_804FC800;
+void SpuSpeakerPumpCallback(void) {
+    struct SpkStream *stream = spuStreams;
     short *samples = (short *)gRmtSpeakerMix;
     int chan;
     int sent;
