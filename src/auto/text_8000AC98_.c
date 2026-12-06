@@ -863,7 +863,7 @@ exit:
  * race is over, when it has been finished off or when the player has been idle
  * for a minute. */
 void runGameLoopPass(void) {
-    extern char lbl_802FBFDC[], lbl_802FBFF8[];
+    extern char sRaceOverMsg[], lbl_802FBFF8[];
     struct PlayerRecord *record = (struct PlayerRecord *)&lbl_8034F5B8;
     int player = 0;
 
@@ -890,7 +890,7 @@ check:
         (*(void (**)(void))((char *)lbl_8055D3D0 + 8))();
     GameLoop_handleHomeAndKeys();
     if (getRacePhase() == 3) {
-        ((void (*)(char *, ...))Abend_Log)(lbl_802FBFDC);
+        ((void (*)(char *, ...))Abend_Log)(sRaceOverMsg);
         lbl_8055D3D4 = 0;
     } else if (fn_8012742C() != 0) {
         lbl_8055D3D4 = 0;
