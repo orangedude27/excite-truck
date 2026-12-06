@@ -24839,10 +24839,7 @@ extern "C" void fn_800CAB04(void *arg0, s32 arg1) {
         void *f254[4];
         u8 pad264[0x34];
         void *f298[74];
-        void *f3c0[2];
-        void *f3c8;
-        void *f3cc;
-        void *f3d0;
+        void *f3c0[5];
         u8 pad3d4[0x18];
         void *f3ec;
         void *f3f0;
@@ -24850,20 +24847,13 @@ extern "C" void fn_800CAB04(void *arg0, s32 arg1) {
         void *f5c0;
         u8 pad5c4[0x10];
         void *f5d4;
+        void setVolume() {
+            for (s32 i = 0; i < 4; i++) {
+                ((void (*)(void *, f32))fn_800D1204)(f254[i], (f32)f80 / 10.0f);
+                ((void (*)(void *, void *, s32))fn_800D120C)(f254[i], f5c0, 1);
+            }
+        }
     };
-
-#define FIND_GROUP(res, pane_val, anm_val, lbl) \
-    do { \
-        s32 _pane = (pane_val); \
-        s32 *_p = lbl_802F4588; \
-        for ((res) = 0; (res) < 74; (res)++, _p += 2) { \
-            if (_pane == _p[0] && _p[1] == (anm_val)) { \
-                goto lbl; \
-            } \
-        } \
-        (res) = -1; \
-    } while (0); \
-    lbl:
 
 #define PLAY_SOUND(id) \
     do { \
@@ -24904,18 +24894,18 @@ extern "C" void fn_800CAB04(void *arg0, s32 arg1) {
             if (self->f0 == 1) {
                 self->f1f8->vf9(arg1, 0, 0, 0, 0, 0.0f, -180.0f);
                 self->f14 = 2;
-                void *c3c8 = self->f3c8;
-                fn_800CF3EC(c3c8);
+                void *c3c8 = self->f3c0[self->f14];
+                ((void (*)(void *))fn_800CF3EC)(c3c8);
                 *(s32 *)((u8 *)c3c8 + 0x14) = 1;
                 void *c3ec = self->f3ec;
-                fn_800CF3EC(c3ec);
+                ((void (*)(void *))fn_800CF3EC)(c3ec);
                 *(s32 *)((u8 *)c3ec + 0x14) = 1;
                 self->f10 = 0xa;
                 self->f0 = 0;
                 PLAY_SOUND(8);
                 return;
             } else if (self->f0 == 0) {
-                void *c3cc = self->f3cc;
+                void *c3cc = self->f3c0[3];
                 if (*(s32 *)((u8 *)c3cc + 0x14) == 1) {
                     *(s32 *)((u8 *)c3cc + 0x14) = 0;
                 }
@@ -24925,8 +24915,8 @@ extern "C" void fn_800CAB04(void *arg0, s32 arg1) {
                 }
                 self->fac = 0;
                 self->f14 = 4;
-                void *c3d0 = self->f3d0;
-                fn_800CF3EC(c3d0);
+                void *c3d0 = self->f3c0[self->f14];
+                ((void (*)(void *))fn_800CF3EC)(c3d0);
                 *(s32 *)((u8 *)c3d0 + 0x14) = 1;
                 self->f10 = 0xe;
                 PLAY_SOUND(1);
@@ -24936,71 +24926,53 @@ extern "C" void fn_800CAB04(void *arg0, s32 arg1) {
             if ((mask & 0x1000) != 0 || (mask & 0x10000) != 0) {
                 if (self->f80 > 0) {
                     self->f80--;
-                    s32 idx1;
-                    FIND_GROUP(idx1, self->f80 + 0x15, 0xa, found1);
+                    s32 idx1 = findEventSlot(self->f80 + 0x15, 0xa);
                     *(s32 *)((u8 *)self->f298[idx1] + 0x14) = 0;
 
-                    s32 idx2;
-                    FIND_GROUP(idx2, self->f80 + 0x15, 9, found2);
+                    s32 idx2 = findEventSlot(self->f80 + 0x15, 9);
                     void *p2 = self->f298[idx2];
-                    fn_800CF3EC(p2);
+                    ((void (*)(void *))fn_800CF3EC)(p2);
                     *(s32 *)((u8 *)p2 + 0x14) = 1;
 
-                    s32 idx3;
-                    FIND_GROUP(idx3, 0xb, 5, found3);
+                    s32 idx3 = findEventSlot(0xb, 5);
                     void *p3 = self->f298[idx3];
-                    fn_800CF3EC(p3);
+                    ((void (*)(void *))fn_800CF3EC)(p3);
                     *(s32 *)((u8 *)p3 + 0x14) = 1;
 
                     if (self->f80 == 0) {
                         PLAY_SOUND(0xc);
-                        for (s32 i = 0; i < 4; i++) {
-                            fn_800D1204(self->f254[i], (f32)self->f80 / 10.0f);
-                            fn_800D120C(self->f254[i], self->f5c0, 1);
-                        }
+                        self->setVolume();
                         return;
                     }
                     PLAY_SOUND(0xa);
-                    for (s32 i = 0; i < 4; i++) {
-                        fn_800D1204(self->f254[i], (f32)self->f80 / 10.0f);
-                        fn_800D120C(self->f254[i], self->f5c0, 1);
-                    }
+                    self->setVolume();
                     return;
                 }
                 PLAY_SOUND(0xd);
             } else if ((mask & 0x10) != 0 || (mask & 0x20000) != 0) {
                 if (self->f80 < 10) {
-                    s32 idx1;
-                    FIND_GROUP(idx1, self->f80 + 0x15, 9, found4);
+                    s32 idx1 = findEventSlot(self->f80 + 0x15, 9);
                     *(s32 *)((u8 *)self->f298[idx1] + 0x14) = 0;
 
-                    s32 idx2;
-                    FIND_GROUP(idx2, self->f80 + 0x15, 0xa, found5);
+                    s32 idx2 = findEventSlot(self->f80 + 0x15, 0xa);
                     void *p2 = self->f298[idx2];
-                    fn_800CF3EC(p2);
+                    ((void (*)(void *))fn_800CF3EC)(p2);
                     *(s32 *)((u8 *)p2 + 0x14) = 1;
 
                     self->f80++;
 
-                    s32 idx3;
-                    FIND_GROUP(idx3, 0xc, 5, found6);
+                    s32 idx3 = findEventSlot(0xc, 5);
                     void *p3 = self->f298[idx3];
-                    fn_800CF3EC(p3);
+                    ((void (*)(void *))fn_800CF3EC)(p3);
                     *(s32 *)((u8 *)p3 + 0x14) = 1;
 
                     if (self->f80 == 10) {
                         PLAY_SOUND(0xb);
-                        for (s32 i = 0; i < 4; i++) {
-                            fn_800D1204(self->f254[i], (f32)self->f80 / 10.0f);
-                            fn_800D120C(self->f254[i], self->f5c0, 1);
-                        }
+                        self->setVolume();
                         return;
                     }
                     PLAY_SOUND(9);
-                    for (s32 i = 0; i < 4; i++) {
-                        fn_800D1204(self->f254[i], (f32)self->f80 / 10.0f);
-                        fn_800D120C(self->f254[i], self->f5c0, 1);
-                    }
+                    self->setVolume();
                     return;
                 }
                 PLAY_SOUND(0xd);
@@ -25016,7 +24988,6 @@ extern "C" void fn_800CAB04(void *arg0, s32 arg1) {
         }
     }
 #undef PLAY_SOUND
-#undef FIND_GROUP
 }
 #pragma pop
 /* Switch the home button overlay's trigger panes to the view its state asks
