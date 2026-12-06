@@ -1007,6 +1007,8 @@ void AxVoice::SetAxSrcType(SrcType type) {
     SetAxParam(AXSetVoiceSrcType, static_cast<u32>(type));
 }
 
+// Converts a Dolby Pro Logic II pan / surround-pan pair into the pan values written back to the
+// caller, widening the front pan and re-centering the surround pan around its 1.0 base.
 void AxVoice::TransformDpl2Pan(f32* pPan, f32* pSurroundPan, f32 pan, f32 surroundPan) {
     surroundPan -= 1.0f;
 
