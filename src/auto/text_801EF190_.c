@@ -62,7 +62,7 @@ void **fn_801EF1F0(void **arg0, void *arg1) {
     return arg0;
 }
 /* Releases the owned objects referenced by *objectPtr in the original order, clears the handle, and optionally frees the handle itself. */
-int *fn_801EF428(int *objectPtr, int freeHandle) {
+int *destroyXrayContext(int *objectPtr, int freeHandle) {
     if (objectPtr != 0) {
         fn_801E323C((void *)((int *)(*(volatile int *)objectPtr))[2]);
         fn_801E323C((void *)((int *)(*(volatile int *)objectPtr))[3]);
@@ -193,39 +193,37 @@ extern void fn_802C70AC(void *, Matrix801EF *, int, int);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_801EFC90(void **arg0, void *arg1, void **arg2) {
-    Matrix801EF base = *(Matrix801EF *)arg1;
-    volatile Matrix801EF left, right;
-    volatile Vec801EF offsets[2];
-    float z = *(float *)((char *)arg1 + 0xf0) - 1.397f;
-    float y = fn_801F159C((void **)arg2[1]) - 0.3556f;
-    float x = *(float *)((char *)arg1 + 0xe8) - 0.76835f;
-    int n;
-    float temp;
-    float temp2;
-    base.pos.x = base.pos.x + base.z.x * z + base.y.x * y;
-    base.pos.y = base.pos.y + base.z.y * z + base.y.y * y;
-    base.pos.z = base.pos.z + base.z.z * z + base.y.z * y;
-    left = base;
-    right = base;
-    left.pos.x = base.pos.x + base.x.x * -x;
-    temp = -x;
-    temp2 = 0.0f;
-    left.pos.z = base.pos.z + base.x.z * -x;
-    left.pos.y = base.pos.y + base.x.y * temp;
-    right.pos.x = base.pos.x + base.x.x * x;
-    right.pos.y = base.pos.y + base.x.y * x;
-    right.pos.z = base.pos.z + base.x.z * x;
-    offsets[0].x = x;
-    offsets[0].y = temp2;
-    offsets[0].z = temp2;
-    offsets[1].x = -x;
-    offsets[1].y = temp2;
-    offsets[1].z = temp2;
-    n = fn_802C7A34(1, (Vec801EF *)offsets, 2);
-    fn_802C70AC(*(void **)*arg0, &base, n, -1);
-    fn_801EF53C((char *)*arg0 + 4, (Matrix801EF *)&left, (char *)arg2[0] + 0x18);
-    fn_801EF53C((char *)*arg0 + 0x28, (Matrix801EF *)&right, (char *)arg2[1] + 0x18);
+void fn_801EFC90(void **arg0, const void *arg1, void **arg2)
+{
+  float z = (*((float *) (((char *) arg1) + 0xf0))) - 1.397f;
+  Matrix801EF base = *((Matrix801EF *) arg1);
+  float y = fn_801F159C((void **) arg2[1]) - 0.3556f;
+  float x = (*((float *) (((char *) arg1) + 0xe8))) - 0.76835f;
+  Matrix801EF left;
+  Matrix801EF right;
+  Vec801EF offsets[2];
+  int n;
+  base.pos.x = (base.pos.x + (base.z.x * z)) + (base.y.x * y);
+  base.pos.y = (base.pos.y + (base.z.y * z)) + (base.y.y * y);
+  base.pos.z = (base.pos.z + (base.z.z * z)) + (base.y.z * y);
+  left = base;
+  left.pos.x = base.pos.x + (base.x.x * (-x));
+  left.pos.y = base.pos.y + (base.x.y * (-x));
+  left.pos.z = base.pos.z + (base.x.z * (-x));
+  right = base;
+  right.pos.x = base.pos.x + (base.x.x * x);
+  right.pos.y = base.pos.y + (base.x.y * x);
+  right.pos.z = base.pos.z + (base.x.z * x);
+  offsets[0].x = x;
+  offsets[0].y = lbl_80562EE4;
+  offsets[0].z = lbl_80562EE4;
+  offsets[1].x = -x;
+  offsets[1].y = lbl_80562EE4;
+  offsets[1].z = lbl_80562EE4;
+  n = fn_802C7A34(1, offsets, 2);
+  fn_802C70AC(*((void **) (*arg0)), &base, n, -1);
+  fn_801EF53C(((char *) (*arg0)) + 4, &left, ((char *) arg2[0]) + 0x18);
+  fn_801EF53C(((char *) (*arg0)) + 0x28, &right, ((char *) arg2[1]) + 0x18);
 }
 #pragma pop
 

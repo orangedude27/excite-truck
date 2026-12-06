@@ -437,7 +437,7 @@ void *fn_801EC750(char *a0, char *a1, char *a2)
 extern char lbl_8033A300[];
 extern void fn_801EEC68(void *);
 extern void fn_801EFFF8(long);
-extern void fn_801EF428(long, long);
+extern void destroyXrayContext(long, long);
 extern void fn_8020095C(long);
 extern void fn_802792EC(long);
 extern long __dt__24J3DUMtxAnmCacheTableBaseFv_801EC448(long, long);
@@ -479,7 +479,7 @@ void *destroyVehicleRenderObject(void *renderObject, int shouldDelete) {
         }
 
         lbl_80488648[*(long *)((char *)renderObject + 0x40)] = 0;
-        fn_801EF428(*(long *)((char *)renderObject + 0x3F0), 1);
+        destroyXrayContext(*(long *)((char *)renderObject + 0x3F0), 1);
         fn_802792EC(*(long *)((char *)renderObject + 0x188));
         *(long *)((char *)renderObject + 0x188) = 0;
         if (lbl_8055EBC8 == (unsigned int)renderObject) lbl_8055EBC8 = 0;
