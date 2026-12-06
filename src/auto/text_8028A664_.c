@@ -103,7 +103,7 @@ struct SparkSystem {
    clears the first 0x8C bytes and initEffectFromArgs copies them into the new
    emitter, which keeps them at the same offsets.  fn_8028E654 reads the same
    fields from an emitter's parameter file (the key names are quoted below);
-   fn_8028B3CC fills them by hand for the built-in paint splats. */
+   createPaintSplatEffect fills them by hand for the built-in paint splats. */
 struct EfSettings {
     s32 type;             /* +0x00  "Type": 0 simple, 1 animated, 2 rotating */
     s32 maxEntries;       /* +0x04  splats held at once, 0x28 bytes each */
@@ -198,7 +198,7 @@ void initEffectResources(void) {
     extern void *createChunk(s32, void *, s32, s32);
     extern void *createFXSequence(void *);
     extern void initTerrainChunks(void *);
-    extern void fn_8028B3CC(void);
+    extern void createPaintSplatEffect(void);
     extern void Event_RegisterHandler(s32, s32);
     extern s32 fn_8028B93C(const f32 *);
     extern s32 fn_8028B500(void *);
@@ -220,7 +220,7 @@ void initEffectResources(void) {
     *(volatile s32 *)&explosionSequence = (s32)handle;
     *(volatile s32 *)&lbl_804B32B8[0x50] = 0;
     initTerrainChunks(handle);
-    fn_8028B3CC();
+    createPaintSplatEffect();
     Event_RegisterHandler((s32)fn_8028B93C, 0);
     Event_RegisterHandler((s32)fn_8028B500, 1);
     Event_RegisterHandler((s32)fn_8028BA44, 2);
@@ -654,7 +654,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
  * parameter file (fn_8028E654), the splats get fixed defaults written here:
  * 128 splats of 0.5 s, spawning in a 5.0 box and fading out from an opaque
  * cyan. */
-void fn_8028B3CC(void) {
+void createPaintSplatEffect(void) {
     extern s32 lbl_8055D430, lbl_8055F704;
     extern char lbl_80348C10[], lbl_80348C1C[];
     extern f32 lbl_8056432C, lbl_80564328, lbl_80564330, lbl_80564364, lbl_80564368, lbl_8056436C, lbl_80564370, lbl_8056434C;
@@ -899,7 +899,7 @@ s32 fn_8028BB14(s32 payload) {
      * event-script dispatcher in world/event.c).  Its 0x18-byte payload holds
      * the world position a splat lands at and the direction it is thrown in;
      * 20 paint splats are dropped into the built-in splat emitter
-     * lbl_8055F704 (created by fn_8028B3CC) at that spot, each one getting its
+     * lbl_8055F704 (created by createPaintSplatEffect) at that spot, each one getting its
      * own random jitter from the emitter's spawn box.  Returns the number of
      * payload bytes the dispatcher steps over.  Proposed name: EvtHdlSplat. */
     struct SplatEvent {
