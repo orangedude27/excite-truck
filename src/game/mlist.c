@@ -532,9 +532,9 @@ extern int fn_802D0514(int);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-/* Clear this object's per-object flag byte in the shared draw context (the same byte fn_802CDB20 tests): drawContext's +0x10/+0x18 fields are bases into gDrawContext's flag array. */ void MlistClearObjectFlag(void *drawContext, int objectIndex) {
+/* Clear this object's per-object flag byte in the shared draw context (the same byte MlistIsObjectFlagged tests): drawContext's +0x10/+0x18 fields are bases into gDrawContext's flag array. */ void MlistClearObjectFlag(void *drawContext, int objectIndex) {
     /* Clear this object's per-object flag byte in the shared draw context, the
-     * same byte fn_802CDB20 tests. */
+     * same byte MlistIsObjectFlagged tests. */
     int flagBase18 = *(int *)((char *)drawContext + 0x18);
     unsigned flagBase10 = *(int *)((char *)drawContext + 0x10);
     gDrawContext[objectIndex + flagBase18 + flagBase10 + 1] = 0;
@@ -547,7 +547,7 @@ extern int fn_802D0514(int);
 /* Test whether the per-object flag byte for
  * `objectIndex` in the shared draw context is set (MlistClearObjectFlag clears that same
  * byte); object fields +0x10 and +0x18 are bases into the flag array. */
-int fn_802CDB20(void *object, int objectIndex) {
+int MlistIsObjectFlagged(void *object, int objectIndex) {
     int offset18;
     int offset10;
     int flagIndex;

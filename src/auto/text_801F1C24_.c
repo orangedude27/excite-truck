@@ -2069,7 +2069,7 @@ void fn_801F49F8(void *table, int drawContext) {
     selectedCount = 0;
     recordIndex = 0;
     while (recordIndex < *(int *)((char *)table + 0x544)) {
-        if (fn_802CDB20(drawContext, *(int *)((char *)record + 0x1C)) != 0) {
+        if (MlistIsObjectFlagged(drawContext, *(int *)((char *)record + 0x1C)) != 0) {
             selectedItems[selectedCount++] = itemData;
         }
         record += 0x1C;
@@ -2153,7 +2153,7 @@ void drawFlaggedWaveModels(void *collection, int drawContext) {
     entry = (int *)collection;
     index = 0;
     while (index < *(int *)((char *)collection + 0x104)) {
-        if (fn_802CDB20(drawContext, entry[2]) != 0) {
+        if (MlistIsObjectFlagged(drawContext, entry[2]) != 0) {
             highValue = ((float *)entry)[4];
             lowValue = ((float *)entry)[3];
             local.scaledHigh = highValue * timeScale;
@@ -2171,11 +2171,11 @@ void drawFlaggedWaveModels(void *collection, int drawContext) {
 
 extern int fn_801F1CF0(int);
 extern int MlistClearObjectFlag(int, int);
-extern int fn_802CDB20(int, int);
+extern int MlistIsObjectFlagged(int, int);
 void fn_801F4C34(void *entryPtr, int drawContext) {
     /* Clear an object's per-object draw flag when it is no longer facing the camera. */
     int *entry = (int *)entryPtr;
-    if (fn_802CDB20(drawContext, entry[2]) != 0 && fn_801F1CF0(entry[1]) == 0) {
+    if (MlistIsObjectFlagged(drawContext, entry[2]) != 0 && fn_801F1CF0(entry[1]) == 0) {
         MlistClearObjectFlag(drawContext, entry[2]);
     }
 }

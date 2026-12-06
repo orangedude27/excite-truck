@@ -31,7 +31,7 @@ typedef struct ClothEntry {
     float scale;          // 0x28 log10 of the grid's world size
     int columns;          // 0x2C grid width in vertices
     int rows;             // 0x30 grid height in vertices
-    int id;               // 0x34 id the visibility test fn_802CDB20 is given
+    int id;               // 0x34 id the visibility test MlistIsObjectFlagged is given
     unsigned char active; // 0x38 simulated and drawn while non-zero
     float windOffset;     // 0x3C subtracted from the wind's vertical part
     float windScale;      // 0x40 scales the wind vector
@@ -1189,7 +1189,7 @@ FN_801F6A08_RETURN fn_801F6A08(void *object, int shouldFree) {
 }
 
 extern float fn_801E7E24(void);
-extern unsigned char fn_802CDB20(int, int);
+extern unsigned char MlistIsObjectFlagged(int, int);
 #pragma push
 #pragma processor 750
 void fn_801F6A98(void *group, int visibilityArg) {
@@ -1223,7 +1223,7 @@ loop:
         relaxClothConstraints(cloth);
         fn_801F6728(cloth);
     }
-    *(unsigned char *)((char *)cloth + 0x38) = fn_802CDB20(visibilityArg, *(int *)((char *)cloth + 0x34));
+    *(unsigned char *)((char *)cloth + 0x38) = MlistIsObjectFlagged(visibilityArg, *(int *)((char *)cloth + 0x34));
     cloth = (char *)cloth + 0x48;
     index++;
 check:
@@ -1312,7 +1312,7 @@ void *fn_801F6D60(void *object, int shouldFree) {
 // fn_801F6DF0: 0x2A0-count/0x54-stride variant of fn_801F6A98 (0x900/0x48).
 // Global enable = !(fabs(fn_801E7E24()) <= lbl_80558DC4); when enabled,
 // build angles via fn_801F6778 (5 args, NOT 6 - fixed prototype) + fn_801F64E4,
-// always relaxClothConstraints/fn_801F6728 + fn_802CDB20. sp[96] gives 0x1a0 frame.
+// always relaxClothConstraints/fn_801F6728 + MlistIsObjectFlagged. sp[96] gives 0x1a0 frame.
 // Thunk fn_801F73F0 needs empty extern () to keep tail-call match.
 void fn_801F6DF0(void *group, int visibilityArg) {
     /* One simulation pass over the manual cloth group (count at +0x2A0, stride
@@ -1335,7 +1335,7 @@ loop:
         relaxClothConstraints(cloth);
         fn_801F6728(cloth);
     }
-    *(unsigned char *)((char *)cloth + 0x38) = fn_802CDB20(visibilityArg, *(int *)((char *)cloth + 0x34));
+    *(unsigned char *)((char *)cloth + 0x38) = MlistIsObjectFlagged(visibilityArg, *(int *)((char *)cloth + 0x34));
     cloth = (char *)cloth + 0x54;
     index++;
 check:
