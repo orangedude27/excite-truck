@@ -573,14 +573,14 @@ extern f32 lbl_80563610, lbl_80563640, lbl_80563648;
 extern u32 screenWidthPx, screenHeightPx;
 float fn_80230E54(float, float);
 /* Reset a selected-item color field to the default highlight color 0xFFFFCA44
-   (called by fn_80230F78). */
+   (called by computeHighlightPulse). */
 void fn_80230F6C(s32 *color) { *color = -0x35BC; }
 
 extern float fn_80230EF4(long);
 extern float lbl_80563610, lbl_80563614, lbl_80563658, lbl_80563664, lbl_80563668, lbl_8056366C;
 #pragma dont_inline on
 /* Computes a clamped/scaled byte value and a clamped float output from fn_80230EF4(arg3) using constant factors, stores the byte in *outByte and the float in *outFloat, then calls fn_80230F6C(arg2). */
-void fn_80230F78(signed char *outByte, float *outFloat, long arg2, long arg3) {
+void computeHighlightPulse(signed char *outByte, float *outFloat, long arg2, long arg3) {
     float inputValue;
     float clamped;
     float normalized;

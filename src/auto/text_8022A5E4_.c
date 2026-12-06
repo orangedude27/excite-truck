@@ -911,7 +911,7 @@ extern void fn_80232928();
 extern void fn_80232930();
 extern void drawTextLine();
 extern void drawSolidRect();
-extern void fn_80230F78();
+extern void computeHighlightPulse();
 extern double sin();
 extern void *lbl_8055E050;
 extern float lbl_805635A8;
@@ -983,7 +983,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
         first = *(int *)((char *)base + 0x3C);
     }
     if (first == 1) {
-        fn_80230F78(&sp8, &sp30, &sp2C, 0);
+        computeHighlightPulse(&sp8, &sp30, &sp2C, 0);
     }
     if (i26 != 0) {
         i28 = *(int *)((char *)base + 0x40);

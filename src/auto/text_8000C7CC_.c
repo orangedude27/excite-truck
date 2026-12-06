@@ -20,7 +20,7 @@ extern void boundedSprintf(void *, s32, const char *, ...);
 extern void hudSetEntryText(void *, const char *, ...);
 extern void setUiText(void *, const char *, ...);
 extern void fn_80147940(void *, void *, const char *, s32, ...);
-extern void fn_80230F78(u8 *, f32 *, u32 *, s32);
+extern void computeHighlightPulse(u8 *, f32 *, u32 *, s32);
 extern void fn_802C9904(void);
 extern const char lbl_80558A74[];
 extern s32 lbl_80560210, lbl_80560214;
@@ -305,7 +305,7 @@ extern "C" void fn_8000D1DC(void) {
                 item.f = obj[5]; item.g = obj[6]; item.h = obj[7];
                 alpha = 0xFF;
                 selectedVal = factor;
-                if (selected != 0) fn_80230F78(&alpha, &selectedVal, &item.g, 1);
+                if (selected != 0) computeHighlightPulse(&alpha, &selectedVal, &item.g, 1);
                 if (((s32 (*)(s32))fn_8000C840)(i) == 0) item.g = (item.g & 0xFFFFFF) | 0x80000000;
                 obj = ((Dummy *)lbl_8055D414)->get5(name0);
                 if (obj != 0) {
@@ -503,7 +503,7 @@ extern void boundedSprintf(void *, s32, const char *, ...);
 extern void hudSetEntryText(void *, const char *, ...);
 extern void setUiText(void *, const char *, ...);
 extern void fn_80147940(void *, void *, const char *, s32, ...);
-extern void fn_80230F78(u8 *, f32 *, u32 *, s32);
+extern void computeHighlightPulse(u8 *, f32 *, u32 *, s32);
 extern void fn_802C9904(void);
 extern const char lbl_80558A74[];
 extern s32 lbl_80560210, lbl_80560214;
@@ -557,7 +557,7 @@ item.f = obj[5]; item.g = obj[6]; item.h = obj[7];
 alpha = 0xFF;
 selectedVal = factor;
 if ((i == 0 && lbl_8055D406 != 0) || (i == 1 && lbl_8055D406 == 0)) selected = 1;
-if (selected != 0) fn_80230F78(&alpha, &selectedVal, &item.g, 1);
+if (selected != 0) computeHighlightPulse(&alpha, &selectedVal, &item.g, 1);
 obj = ((Dummy *)lbl_8055D414)->get5(name0);
 if (obj != 0) {
 if (((s32 (*)(s32))fn_8000C840)(i) == 0) obj[6] = (obj[6] & 0xFFFFFF) | 0x80000000;

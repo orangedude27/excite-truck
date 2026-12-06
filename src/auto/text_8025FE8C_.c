@@ -1637,7 +1637,7 @@ void fn_80262168(void *obj) {
 }
 
 extern void screenToCentered(float *, float *, s32, s32);
-extern void fn_80230F78(u8 *, float *, u32 *, s32);
+extern void computeHighlightPulse(u8 *, float *, u32 *, s32);
 extern void drawPictureScaled(void *, s32, s32, float, float, float, float, float);
 extern void drawTextLine(char *, s32, s32, s32, float, float, float, float, float);
 extern void formatGroupedInt(char *, s32, s32);
@@ -1716,7 +1716,7 @@ extern "C" void fn_802621F0(void *arg0) {
     drawPictureScaled(*(void **)((u8 *)arg0 + 0x20), mode, color2, width, height, lbl_80563B90, (float)*(s32 *)((u8 *)arg0 + 0xC), (float)*(s32 *)((u8 *)arg0 + 0x10));
 
     if (*(u8 *)((u8 *)arg0 + 0x1C) != 0 && lbl_8055F3EA == 0) {
-        fn_80230F78(&alpha, &scale, (u32 *)&output, 0);
+        computeHighlightPulse(&alpha, &scale, (u32 *)&output, 0);
         {
             s32 xValue = *(s32 *)((u8 *)arg0 + 0xC);
             s32 yValue = *(s32 *)((u8 *)arg0 + 0x10);

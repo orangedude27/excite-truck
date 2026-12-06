@@ -3452,7 +3452,7 @@ void fn_80165248(void) {
 }
 
 extern void fn_80147940(void *, void *, const char *, s32);
-extern void fn_80230F78(void *, void *, void *, s32);
+extern void computeHighlightPulse(void *, void *, void *, s32);
 extern void hudSetEntryText(void *, const char *, s32);
 extern int fn_801E8838(void);
 extern s32 fn_80012910(s32);
@@ -3499,7 +3499,7 @@ extern "C" s32 fn_8016524C(void *a){
      if(i>fn_80160CE4()&&i<*(s32*)(lbl_8042FDEC+4))c0.c=((R*)r25)->c; else c0.c=((R*)r24)->c;
      al=0xFF; amt=f29;
      if(i==*(s32*)((u8*)a+8)){
-      fn_80230F78(&al,&amt,&c0.c,1);
+      computeHighlightPulse(&al,&amt,&c0.c,1);
       FX(c1)-=f30*c1.e*amt; FY(c1)-=f30*c1.f*amt;
       c1.e=c1.e*(f31+amt); c1.f=c1.f*(f31+amt);
       c1.c=(c1.c&0x00FF0000)|((u32)al<<24)|(c1.c&0xFFFF);

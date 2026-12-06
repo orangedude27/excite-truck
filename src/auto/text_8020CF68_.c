@@ -41,7 +41,7 @@ extern char *getLocalizedText(const char *);
 extern void setUiText(int, const char *, const char *, const char *, ...);
 extern void boundedSprintf(char *, int, const char *, ...);
 extern char *fn_8000C69C(void);
-extern void fn_80230F78(unsigned char *, float *, unsigned int *, int);
+extern void computeHighlightPulse(unsigned char *, float *, unsigned int *, int);
 extern void fn_80147940(int, Item8020D2D4 *, const char *, int, ...);
 extern void hudSetEntryText(Item8020D2D4 *, const char *, const char *);
 extern void fn_801476C4(void);
@@ -434,7 +434,7 @@ extern "C" void fn_8020D2D4(void)
       spC = f24;
       if (isSel)
       {
-        fn_80230F78(&sp8, &spC, &spB0.color, 1);
+        computeHighlightPulse(&sp8, &spC, &spB0.color, 1);
       }
       {
         Item8020D2D4 *it = ((Dummy_8020D2D4 *) (lbl_8055EEA0 & 0xFF))->m3(bufF0);

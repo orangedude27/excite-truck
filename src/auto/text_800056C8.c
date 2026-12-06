@@ -950,7 +950,7 @@ extern f32 lbl_80560150, lbl_80560154, lbl_80560158, lbl_8056015C;
 extern f32 lbl_80560160, lbl_80560164, lbl_80560168, lbl_8056016C;
 extern u32 lbl_802ED6A8[];
 extern void updateUiAnimationClock(s32);
-extern void fn_80230F78(u8 *, f32 *, u32 *, s32);
+extern void computeHighlightPulse(u8 *, f32 *, u32 *, s32);
 extern void fn_80147940(void *, void *, void *, s32, ...);
 extern void fn_801476C4(void *);
 extern void fn_8001DFCC(void);
@@ -1020,7 +1020,7 @@ extern "C" void fn_800066B4(void *arg0) {
             unsigned int selected = *(s32 *)((u8 *)arg0 + 0x10) == entry[0];
             f32 val = zero;
             alpha = 0xFF;
-            if (selected) fn_80230F78(&alpha, &val, &item[6], 1);
+            if (selected) computeHighlightPulse(&alpha, &val, &item[6], 1);
             obj = *(void **)((u8 *)arg0 + 0x1C);
             unsigned int mode = selected ? 1 : 2;
             obj = ((Menu *)obj)->get2(entry[3], mode);

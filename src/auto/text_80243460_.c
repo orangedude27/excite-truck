@@ -36,7 +36,7 @@ extern char lbl_80342CEC[];
 s32 getMenuTableEntryCount(s32);
 extern s32 MenuList_GetTextLength(void *);
 extern void screenToCentered(float *, float *, int, int);
-extern void fn_80230F78(signed char *, float *, long, long);
+extern void computeHighlightPulse(signed char *, float *, long, long);
 extern void drawSolidRect(void *, float, float, float, float, float);
 extern void drawTextLine(char *, s32, s32, s32, float, float, float, float, float);
 extern double getActiveTimeSeconds(void);
@@ -468,7 +468,7 @@ void fn_80243C1C(void *arg0)
           if (var_r25 != 0)
           {
             sp10 = 0;
-            fn_80230F78((signed char *) (&sp8), &sp14, (long) (&sp10), 0);
+            computeHighlightPulse((signed char *) (&sp8), &sp14, (long) (&sp10), 0);
             var_r18 = sp10;
           }
           if ((var_r21 == 0) || ((var_r25 != 0) && (sp8 != 0)))
