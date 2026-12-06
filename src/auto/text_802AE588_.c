@@ -1497,7 +1497,7 @@ s32 fn_802B02C8(void *position) {
 }
 #pragma scheduling on
 extern s32 fn_802B1C50(s32, s32, s32);
-s32 fn_802B03C0(void *position) {
+s32 getSurfaceMaterialAtPosition(void *position) {
     /* Look up the surface/material id at a world position: require the field to be
      * ready and the x/z coords inside the 1024-unit play area, snap them to the
      * 8-cell grid, then read the map tile flags and use them to index the active
