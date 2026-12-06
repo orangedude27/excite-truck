@@ -1289,23 +1289,6 @@ void *fn_801D5AF0(void *arg0, int arg1) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-struct Vec3_801D5BBC {
-    float x;
-    float y;
-    float z;
-};
-static inline Vec3_801D5BBC makeVec3_801D5BBC(float x, float y, float z) {
-    Vec3_801D5BBC v;
-    v.x = x;
-    v.y = y;
-    v.z = z;
-    return v;
-}
-static inline void copyVec3_801D5BBC(float *dst, const Vec3_801D5BBC &src) {
-    dst[0] = src.x;
-    dst[1] = src.y;
-    dst[2] = src.z;
-}
 extern "C" int fn_801D5BBC(void *out, void *object) {
     extern char lbl_80338460;
     extern char lbl_8055AC90;
