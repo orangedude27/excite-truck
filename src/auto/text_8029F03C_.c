@@ -75,7 +75,7 @@ extern int GetRacerCount(void);
 extern void fn_8029FEF8(void);
 extern void fn_8029FE00(void);
 extern void fn_8029FD04(void);
-extern int fn_801E85AC(void);
+extern int getSceneEntryCount(void);
 extern int operatorNewArray(int, void *);
 extern int Event_RegisterHandler(void *, int);
 extern char lbl_80349810[];
@@ -110,7 +110,7 @@ void fn_8029F03C(void) {
 #define emitEffectBurst fn_802A0620
 #define triggerEmitters fn_802A0720
 #define screenRectTab lbl_8055F820
-#define getViewCount fn_801E85AC
+#define getViewCount getSceneEntryCount
 #define allocHeapBlock operatorNewArray
 #define fsRectTabName lbl_80349810
 

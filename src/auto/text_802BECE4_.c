@@ -21,7 +21,7 @@ extern int RegisterTextureByName(void *, int);
 extern char lbl_8034AE08[];
 extern float lbl_8055FB04, lbl_80564DF0;
 extern void fn_802BEDFC(void);
-extern int fn_801E85AC(void);
+extern int getSceneEntryCount(void);
 extern int fn_802C00A4(void);
 extern int fn_8012C33C();
 extern int fn_802C6FC0(int, int, int);
@@ -323,7 +323,7 @@ void fn_802BF350(void) {
     // Initializes the water system: resets state, populates per-instance handles, logs activation, and caches an asset handle.
     int i;
     fn_802BEDFC();
-    lbl_8055FADC = fn_801E85AC();
+    lbl_8055FADC = getSceneEntryCount();
     for (i = 0; i < lbl_8055FADC; i++) {
         lbl_804C07F0[i] = (void *)fn_802C00A4();
         if (i == 0 && lbl_804C07F0[i] != 0) {
@@ -1447,7 +1447,7 @@ unsigned char fn_802C0D3C(void *object) {
     return *((unsigned char *)object + 0x2C5C);
 }
 
-extern int fn_801E85AC(void);
+extern int getSceneEntryCount(void);
 extern int fn_802C00A4(void);
 extern int fn_8012C33C();
 extern int fn_802C6FC0(int, int, int);

@@ -878,7 +878,7 @@ loop:
     record++;
     player++;
 check:
-    if (player < fn_801E85AC())
+    if (player < getSceneEntryCount())
         goto loop;
 
     fn_800207B0();
