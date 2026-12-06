@@ -233,7 +233,7 @@ run_event:
     MRoll_Reset();
     if (MRoll_SelectTrucks(1) != 1) {
         MSingle_RefreshDriverSlots();
-        MSingle_DoEvent(cupIndex, eventIndex, 0, mirrorMode, 0);
+        fn_8023B9EC(cupIndex, eventIndex, 0, mirrorMode, 0);
         MSingle_PostEvent();
     }
 select_event:
