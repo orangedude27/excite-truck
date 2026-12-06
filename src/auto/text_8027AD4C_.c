@@ -364,6 +364,7 @@ extern long fn_8027AFA0(void *, void *, void *);
 extern int strcmp(const char *, const char *);
 extern int lbl_8055C760;
 #pragma cplusplus on
+#pragma scheduling off
 extern "C" void fn_8027B2F8(long arg0, long *arg1, signed char arg2)
 {
   class Item {
