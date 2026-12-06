@@ -288,166 +288,185 @@ s32 fn_8000865C(void) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void updateReplayOverlay(s32 arg0) {
-    /* Replay HUD overlay update */
+void updateReplayOverlay(s32 inputAction) {
+    /* A localized label cached from the message table: key, resolved text, and the
+       message-table generation it was resolved against. */
     typedef struct { const char *key; const char *text; u32 gen; } Msg;
-    typedef struct { s32 pad; s32 t1; s32 t2; } Timer;
+    /* Overlay fade timing in replay milliseconds. */
+    typedef struct { s32 pad; s32 fadeInStartMs; s32 fadeOutStartMs; } Timer;
+    /* One replay action the HUD can show: its id plus the keys of its button
+       prompt and of its label. */
     typedef struct { s32 id; const char *btn; const char *lbl; } Entry;
+    /* Ids of the replay actions that are currently available (filled elsewhere). */
     typedef struct { s32 *data; s32 count; char pad[0x74]; } ReplayIdList;
     static char s_bssPad[0x20];
-    static ReplayIdList s_idList;
-    static Timer s_timer;
-    static Msg s_m0, s_m1, s_m2, s_m3, s_m4, s_m5, s_m6, s_m7, s_m8;
-    static Entry s_table[7] = { { 1, 0, 0 } };
-    static char s_str0[] = "Replay:CAMERAS";
-    static char s_str1[] = "Replay:CHANGE_CAR";
-    static char s_str2[] = "Replay:PAUSE";
-    static char s_str3[] = "Replay:RESTART";
-    static char s_str4[] = "Replay:EXIT";
-    static char s_str5[] = "Replay:BASIC_OVERLAY";
-    static char s_str6[] = "Replay:ADVANCED_OVERLAY";
-    static char s_str7[] = "Replay:PAUSE_TITLE";
-    static char s_str8[] = "Replay:PLAY_TITLE";
-    static char s_str9[] = "prompt%d";
-    static char s_str10[] = "camera_type";
-    static char s_str11[] = "Replay:CAMERA_RIGHT";
-    static char s_str12[] = "Replay:CAMERA_LEFT";
-    static char s_str13[] = "Replay:CAMERA_UP";
-    static char s_str14[] = "Replay:CAMERA_DOWN";
-    static char s_str15[] = "Replay:CAMERA_DEFAULT";
-    char sp50[0x40];
-    char sp10[0x40];
-    char sp8[8];
-    s32 temp_r27;
-    Entry *var_r26;
-    s32 var_r25;
-    s32 var_r24;
-    u32 var_r23;
-    s32 var_r22;
-    s32 var_r29;
-    s32 temp_r0;
-    f32 temp_f0;
-    f32 temp_f31;
-    f32 temp_f30;
-    f32 var_f3;
+    static ReplayIdList s_availableActionIds;
+    static Timer s_fadeTimer;
+    static Msg s_camerasMsg, s_changeCarMsg, s_pauseMsg, s_restartMsg, s_exitMsg;
+    static Msg s_basicOverlayMsg, s_advancedOverlayMsg, s_pauseTitleMsg, s_playTitleMsg;
+    static Entry s_promptTable[7] = { { 1, 0, 0 } };
+    static char s_camerasKey[] = "Replay:CAMERAS";
+    static char s_changeCarKey[] = "Replay:CHANGE_CAR";
+    static char s_pauseKey[] = "Replay:PAUSE";
+    static char s_restartKey[] = "Replay:RESTART";
+    static char s_exitKey[] = "Replay:EXIT";
+    static char s_basicOverlayKey[] = "Replay:BASIC_OVERLAY";
+    static char s_advancedOverlayKey[] = "Replay:ADVANCED_OVERLAY";
+    static char s_pauseTitleKey[] = "Replay:PAUSE_TITLE";
+    static char s_playTitleKey[] = "Replay:PLAY_TITLE";
+    static char s_promptFormat[] = "prompt%d";
+    static char s_cameraTypeKey[] = "camera_type";
+    static char s_cameraRightKey[] = "Replay:CAMERA_RIGHT";
+    static char s_cameraLeftKey[] = "Replay:CAMERA_LEFT";
+    static char s_cameraUpKey[] = "Replay:CAMERA_UP";
+    static char s_cameraDownKey[] = "Replay:CAMERA_DOWN";
+    static char s_cameraDefaultKey[] = "Replay:CAMERA_DEFAULT";
+    char promptKey[0x40];
+    char labelKey[0x40];
+    char savedOrigin[8];
+    s32 entryId;
+    Entry *entry;
+    s32 idOffset;
+    s32 promptIndex;
+    u32 tableIndex;
+    s32 idIndex;
+    s32 action;
+    s32 fadeElapsedMs;
+    f32 fadeRatio;
+    f32 slideX;
+    f32 slideY;
+    f32 fade;
 
-    var_r29 = arg0;
+    action = inputAction;
     if (gReplayOverlay != 0) {
         (void)s_bssPad;
-        temp_r0 = gReplayClock[1] - s_timer.t1;
-        if (temp_r0 < 0x258) {
-            var_f3 = lbl_805601B8;
-            temp_f0 = (f32)temp_r0 / lbl_805601B4;
-            var_f3 = (var_f3 < temp_f0) ? var_f3 : temp_f0;
-            var_f3 = (var_f3 > lbl_805601BC) ? var_f3 : lbl_805601BC;
+
+        /* Fade in over the first 600 ms, then fade back out during the last 3 s. */
+        fadeElapsedMs = gReplayClock[1] - s_fadeTimer.fadeInStartMs;
+        if (fadeElapsedMs < 0x258) {
+            fade = lbl_805601B8;
+            fadeRatio = (f32)fadeElapsedMs / lbl_805601B4;
+            fade = (fade < fadeRatio) ? fade : fadeRatio;
+            fade = (fade > lbl_805601BC) ? fade : lbl_805601BC;
         } else {
-            var_f3 = lbl_805601B8;
+            fade = lbl_805601B8;
         }
-        if (gReplayClock[1] - s_timer.t2 < 0xBB8) {
-            var_f3 = lbl_805601B8 - var_f3;
+        if (gReplayClock[1] - s_fadeTimer.fadeOutStartMs < 0xBB8) {
+            fade = lbl_805601B8 - fade;
         }
-        temp_f30 = lbl_805601BC;
-        temp_f31 = lbl_805601C0 * var_f3;
+        slideY = lbl_805601BC;
+        slideX = lbl_805601C0 * fade;
+
+        /* Lazily register the localized Replay:* labels; one flag byte each. */
         if ((s8)lbl_8055D388 == 0) {
-            initLocalizedMessage(&s_m0, s_str0);
+            initLocalizedMessage(&s_camerasMsg, s_camerasKey);
             lbl_8055D388 = 1;
         }
         if ((s8)lbl_8055D389 == 0) {
-            initLocalizedMessage(&s_m1, s_str1);
+            initLocalizedMessage(&s_changeCarMsg, s_changeCarKey);
             lbl_8055D389 = 1;
         }
         if ((s8)lbl_8055D38A == 0) {
-            initLocalizedMessage(&s_m2, s_str2);
+            initLocalizedMessage(&s_pauseMsg, s_pauseKey);
             lbl_8055D38A = 1;
         }
         if ((s8)lbl_8055D38B == 0) {
-            initLocalizedMessage(&s_m3, s_str3);
+            initLocalizedMessage(&s_restartMsg, s_restartKey);
             lbl_8055D38B = 1;
         }
         if ((s8)lbl_8055D38C == 0) {
-            initLocalizedMessage(&s_m4, s_str4);
+            initLocalizedMessage(&s_exitMsg, s_exitKey);
             lbl_8055D38C = 1;
         }
         if ((s8)lbl_8055D38D == 0) {
-            initLocalizedMessage(&s_m5, s_str5);
+            initLocalizedMessage(&s_basicOverlayMsg, s_basicOverlayKey);
             lbl_8055D38D = 1;
         }
         if ((s8)lbl_8055D38E == 0) {
-            initLocalizedMessage(&s_m6, s_str6);
+            initLocalizedMessage(&s_advancedOverlayMsg, s_advancedOverlayKey);
             lbl_8055D38E = 1;
         }
         if ((s8)lbl_8055D38F == 0) {
-            initLocalizedMessage(&s_m7, s_str7);
+            initLocalizedMessage(&s_pauseTitleMsg, s_pauseTitleKey);
             lbl_8055D38F = 1;
         }
         if ((s8)lbl_8055D390 == 0) {
-            initLocalizedMessage(&s_m8, s_str8);
+            initLocalizedMessage(&s_playTitleMsg, s_playTitleKey);
             lbl_8055D390 = 1;
         }
+        /* The prompt table's labels are the resolved texts; refresh them whenever the
+           message table has been reloaded. */
         if ((s8)lbl_8055D391 == 0) {
-            check_entry(&s_m0);
-            s_table[0].lbl = s_m0.text;
-            check_entry(&s_m1);
-            s_table[1].lbl = s_m1.text;
-            check_entry(&s_m2);
-            s_table[2].lbl = s_m2.text;
-            check_entry(&s_m3);
-            s_table[3].lbl = s_m3.text;
-            check_entry(&s_m4);
-            s_table[4].lbl = s_m4.text;
-            check_entry(&s_m5);
-            s_table[5].lbl = s_m5.text;
-            check_entry(&s_m6);
-            s_table[6].lbl = s_m6.text;
+            check_entry(&s_camerasMsg);
+            s_promptTable[0].lbl = s_camerasMsg.text;
+            check_entry(&s_changeCarMsg);
+            s_promptTable[1].lbl = s_changeCarMsg.text;
+            check_entry(&s_pauseMsg);
+            s_promptTable[2].lbl = s_pauseMsg.text;
+            check_entry(&s_restartMsg);
+            s_promptTable[3].lbl = s_restartMsg.text;
+            check_entry(&s_exitMsg);
+            s_promptTable[4].lbl = s_exitMsg.text;
+            check_entry(&s_basicOverlayMsg);
+            s_promptTable[5].lbl = s_basicOverlayMsg.text;
+            check_entry(&s_advancedOverlayMsg);
+            s_promptTable[6].lbl = s_advancedOverlayMsg.text;
             lbl_8055D391 = 1;
         }
-        pushScreenOffset(sp8, temp_f31, temp_f30);
-        var_r24 = 0;
-        for (var_r23 = 0, var_r26 = s_table; var_r23 < 7; var_r23++, var_r26++) {
-            temp_r27 = var_r26->id;
-            for (var_r22 = 0, var_r25 = 0; var_r22 < s_idList.count; var_r25 += 4, var_r22++) {
-                if (temp_r27 == *(s32 *)((char *)s_idList.data + var_r25)) {
-                    boundedSprintf(sp50, 0x40, s_str9, var_r24);
-                    boundedSprintf(sp10, 0x40, &lbl_805589D8, var_r24);
+
+        /* Slide the whole HUD by (slideX, slideY) while it is drawing. */
+        pushScreenOffset(savedOrigin, slideX, slideY);
+        promptIndex = 0;
+        for (tableIndex = 0, entry = s_promptTable; tableIndex < 7; tableIndex++, entry++) {
+            entryId = entry->id;
+            for (idIndex = 0, idOffset = 0; idIndex < s_availableActionIds.count; idOffset += 4, idIndex++) {
+                if (entryId == *(s32 *)((char *)s_availableActionIds.data + idOffset)) {
+                    boundedSprintf(promptKey, 0x40, s_promptFormat, promptIndex);
+                    boundedSprintf(labelKey, 0x40, &lbl_805589D8, promptIndex);
                     if (gReplayOverlay != 0) {
-                        setUiText(gReplayOverlay, sp50, &lbl_805589E0, var_r26->btn);
-                        setUiText(gReplayOverlay, sp10, &lbl_805589E0, var_r26->lbl);
+                        setUiText(gReplayOverlay, promptKey, &lbl_805589E0, entry->btn);
+                        setUiText(gReplayOverlay, labelKey, &lbl_805589E0, entry->lbl);
                     }
-                    var_r24++;
+                    promptIndex++;
                 }
             }
         }
-        popScreenOffset(sp8, -1);
+        popScreenOffset(savedOrigin, -1);
+
+        /* Pause title blinks while the game is paused, play title while it runs. */
         if (isPhysicsReady() != 0) {
             if (gReplayClock[1] % 1000 < 500) {
-                check_entry(&s_m7);
-                setUiText(gReplayOverlay, &lbl_805589E4, &lbl_805589E0, s_m7.text);
+                check_entry(&s_pauseTitleMsg);
+                setUiText(gReplayOverlay, &lbl_805589E4, &lbl_805589E0, s_pauseTitleMsg.text);
             }
         } else {
-            check_entry(&s_m8);
-            setUiText(gReplayOverlay, &lbl_805589E4, &lbl_805589E0, s_m8.text);
+            check_entry(&s_playTitleMsg);
+            setUiText(gReplayOverlay, &lbl_805589E4, &lbl_805589E0, s_playTitleMsg.text);
         }
-        if (var_r29 != 4) {
-            if (var_r29 == 13 && fn_8000865C() != 0) {
-                var_r29 = 12;
-            } else if (var_r29 == 12 && fn_8000865C() != 0) {
-                var_r29 = 13;
+
+        /* Show the camera action the pad is currently mapped to (left/right swap in a
+           mirrored scene). */
+        if (action != 4) {
+            if (action == 13 && fn_8000865C() != 0) {
+                action = 12;
+            } else if (action == 12 && fn_8000865C() != 0) {
+                action = 13;
             }
-            switch (var_r29) {
+            switch (action) {
             case 13:
-                setUiText(gReplayOverlay, s_str10, &lbl_805589E0, getLocalizedText(s_str11));
+                setUiText(gReplayOverlay, s_cameraTypeKey, &lbl_805589E0, getLocalizedText(s_cameraRightKey));
                 break;
             case 12:
-                setUiText(gReplayOverlay, s_str10, &lbl_805589E0, getLocalizedText(s_str12));
+                setUiText(gReplayOverlay, s_cameraTypeKey, &lbl_805589E0, getLocalizedText(s_cameraLeftKey));
                 break;
             case 14:
-                setUiText(gReplayOverlay, s_str10, &lbl_805589E0, getLocalizedText(s_str13));
+                setUiText(gReplayOverlay, s_cameraTypeKey, &lbl_805589E0, getLocalizedText(s_cameraUpKey));
                 break;
             case 7:
-                setUiText(gReplayOverlay, s_str10, &lbl_805589E0, getLocalizedText(s_str14));
+                setUiText(gReplayOverlay, s_cameraTypeKey, &lbl_805589E0, getLocalizedText(s_cameraDownKey));
                 break;
             default:
-                setUiText(gReplayOverlay, s_str10, &lbl_805589E0, getLocalizedText(s_str15));
+                setUiText(gReplayOverlay, s_cameraTypeKey, &lbl_805589E0, getLocalizedText(s_cameraDefaultKey));
                 break;
             }
         }
