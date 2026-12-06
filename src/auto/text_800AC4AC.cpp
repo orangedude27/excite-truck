@@ -3720,6 +3720,7 @@ process:
 
 extern "C" void fn_800B36CC(s32, s32, s32, s32);
 extern "C" void fn_800ACA50(s32, s32, s32, s32);
+extern "C" void getNamesFromPathToken(char *, u16 *, void *);
 extern "C" void fn_800B4BD8(char *, u16 *, void *);
 extern "C" s32 fn_800A98B8(void *volumeContext, s32 pathId, s32 outputIndexByte, void *outputInfo) {
     /* Initializes and populates a file/info record from volume/path data, returning a status code. */
@@ -15906,9 +15907,9 @@ block61:
                 fn_800BD970(*(s32 *)((u8 *)arg0 + 0x9C8),
                             *(s32 *)((u8 *)arg0 + 0x9BC),
                             (s8)*(u8 *)arg0, *p90, (s32 *)((u8 *)arg0 + 0xAB0));
-            fn_800C0E7C(arg0, (u8 *)arg0 + 0x72B0,
-                        (u8 *)arg0 + 0x96B0, (u8 *)arg0 + 0xA8B0,
-                        p90, (u8 *)arg0 + 0xAB0);
+                         ((u32 (*)(void *, void *, void *, void *, void *, void *))fn_800C0E7C)(arg0, (u8 *)arg0 + 0x72B0,
+                         (u8 *)arg0 + 0x96B0, (u8 *)arg0 + 0xA8B0,
+                         p90, (u8 *)arg0 + 0xAB0);
             if (arg6 == 0) {
                 fn_800C4CF4(arg0, (s32)((u8 *)arg0 + 0x52B0),
                             (s32)((u8 *)arg0 + 0xA8B0),
