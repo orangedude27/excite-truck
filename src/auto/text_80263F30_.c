@@ -463,28 +463,6 @@ void fn_80264618(void *obj) {
 }
 
 #pragma push
-#pragma cplusplus on
-struct Desc802646D0 {
-    int a[15];
-};
-struct SparkArray802646D0 {
-    void *items;
-    int count;
-    int capacity;
-    void *items2;
-    inline void init(int n) {
-        extern char lbl_8055C490[4];
-        extern void *operatorNewArray(int, void *);
-        void *mem = operatorNewArray(n * 32, lbl_8055C490);
-        items = mem;
-        capacity = n;
-        count = 0;
-        items2 = mem;
-    }
-};
-#pragma pop
-
-#pragma push
 #pragma use_lmw_stmw off
 void *fn_802646D0(void *arg0)
 {
