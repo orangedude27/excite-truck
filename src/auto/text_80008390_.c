@@ -41,7 +41,7 @@ extern void fn_80131318(void *);
 extern void boundedSprintf(void *, s32, void *, ...);
 extern void setUiText(void *, void *, void *, ...);
 extern void pushScreenOffset(void *, f32, f32);
-extern void fn_801481C8(void *, s32);
+extern void popScreenOffset(void *, s32);
 extern s32 isPhysicsReady(void);
 static inline void check_entry(void *ptr) {
     if (*(u32 *)((char *)ptr + 8) != cacheGeneration) {
@@ -417,7 +417,7 @@ void updateReplayOverlay(s32 arg0) {
                 }
             }
         }
-        fn_801481C8(sp8, -1);
+        popScreenOffset(sp8, -1);
         if (isPhysicsReady() != 0) {
             if (gReplayClock[1] % 1000 < 500) {
                 check_entry(&s_m7);
