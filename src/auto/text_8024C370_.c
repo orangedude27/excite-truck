@@ -238,7 +238,6 @@ __declspec(section ".sdata") extern char lbl_8055BAC0[], lbl_8055C01C[], lbl_805
 __declspec(section ".sdata") extern char lbl_8055C034[], lbl_8055C03C[], lbl_8055C044[], lbl_8055C04C[];
 __declspec(section ".sdata") extern char lbl_8055C054[], lbl_8055C05C[], lbl_8055C064[];
 __declspec(section ".sdata") extern char lbl_8055C06C[], lbl_8055C074[], lbl_8055C07C[], lbl_8055C084[];
-#pragma scheduling invalid_target
 unsigned int fn_8024C768(void)
 {
   int args[90];
@@ -475,116 +474,138 @@ void fn_8024CBF4(void) {
 
 #pragma scheduling invalid_target
 #pragma dont_inline on
-int fn_8024CC54(void *out, void *arg1, int arg2) {
-    typedef struct { int v[5]; } Hdr;
-    typedef struct { int l, t, v, f, i; } Ent;
-    typedef struct { Hdr h; Ent e[17]; } Frame;
-    Frame fr;
-    char *temp_r11 = lbl_804989E8 + 0x70;
-    char *temp_r10 = lbl_804989E8 + 0xB8;
-    int temp_r3;
-    int *args = (int *)&fr;
-
-    args[22] = (int)arg1;
-    args[37] = (int)arg1;
-    args[8] = 0;
-    args[9] = 0;
-    args[7] = (int)((char *)&fn_8024CBF4);
-    args[6] = 8;
-    args[5] = (int)lbl_8055BAC0;
-    args[10] = (int)lbl_8055C01C;
-    args[11] = 3;
-    args[12] = (int)temp_r11;
-    args[13] = 0;
-    args[14] = 0;
-    args[16] = 3;
-    args[15] = (int)lbl_8055C06C;
-    args[17] = (int)temp_r10;
-    args[18] = 0;
-    args[19] = 0;
-    args[21] = 0;
-    args[20] = (int)lbl_8055C01C;
-    args[23] = 0;
-    args[24] = 0;
-    args[26] = 3;
-    args[25] = (int)lbl_8055C02C;
-    args[27] = (int)(temp_r11 + 0x12);
-    args[28] = 0;
-    args[29] = 0;
-    args[31] = 3;
-    args[30] = (int)lbl_8055C074;
-    args[32] = (int)(temp_r10 + 0x64);
-    args[33] = 0;
-    args[34] = 0;
-    args[36] = 0;
-    args[35] = (int)lbl_8055C02C;
-    args[38] = 1;
-    args[39] = 0;
-    args[41] = 3;
-    args[40] = (int)lbl_8055C03C;
-    args[42] = (int)(temp_r11 + 0x24);
-    args[43] = 0;
-    args[44] = 0;
-    args[45] = (int)lbl_8055C07C;
-    args[47] = (int)(temp_r10 + 0xC8);
-    args[55] = (int)lbl_8055C04C;
-    args[50] = (int)lbl_8055C03C;
-    args[46] = 3;
-    args[48] = 0;
-    args[49] = 0;
-    args[51] = 0;
-    args[52] = (int)arg1;
-    args[53] = 2;
-    args[54] = 0;
-    args[56] = 3;
-    args[57] = (int)(temp_r11 + 0x36);
-    args[58] = 0;
-    args[59] = 0;
-    args[61] = 3;
-    args[60] = (int)lbl_8055C084;
-    args[62] = (int)(temp_r10 + 0x12C);
-    args[63] = 0;
-    args[64] = 0;
-    args[66] = 0;
-    args[65] = (int)lbl_8055C04C;
-    args[67] = (int)arg1;
-    args[68] = 3;
-    args[69] = 0;
-    args[71] = 0;
-    args[70] = (int)lbl_8055C05C;
-    args[72] = 0;
-    args[73] = 4;
-    args[74] = 0;
-    args[76] = 0;
-    args[75] = (int)lbl_8055C064;
-    args[77] = 0;
-    args[78] = 5;
-    args[79] = 0;
-    args[81] = 6;
-    args[80] = (int)lbl_8055B860;
-    args[82] = 0;
-    args[83] = -1;
-    args[84] = 0x1B;
-    args[85] = *(int *)(lbl_804989E8 + 0);
-    args[86] = *(int *)(lbl_804989E8 + 4);
-    args[87] = *(int *)(lbl_804989E8 + 8);
-    args[88] = *(int *)(lbl_804989E8 + 0xC);
-    args[89] = *(int *)(lbl_804989E8 + 0x10);
-    args[0] = *(int *)((char *)lbl_802FA54C + 0);
-    args[2] = *(int *)((char *)lbl_802FA54C + 8);
-    args[3] = *(int *)((char *)lbl_802FA54C + 0xC);
-    args[4] = *(int *)((char *)lbl_802FA54C + 0x10);
-    args[1] = (int)(&args[5]);
-
-    initPlayerSlotNames(arg2);
-    temp_r3 = runDescriptorUiFlow(&args[0], -0x3E7, -0x3E7, 1);
-    if (temp_r3 == -1) {
-        return 0;
+int fn_8024CC54(void *out, void *arg1, int arg2)
+{
+    int ret;
+  typedef struct 
+  {
+    int v[5];
+  } Hdr;
+  typedef struct 
+  {
+    int l;
+    int t;
+    int v;
+    int f;
+    int i;
+  } Ent;
+  typedef struct 
+  {
+    Hdr h;
+    Ent e[17];
+  } Frame;
+  Frame fr;
+  char *base = lbl_804989E8;
+  char *temp_r11;
+  char *temp_r10 = base - (-0xB8);
+  int temp_r3;
+  int *args = (int *) (&fr);
+  args[22] = (int) arg1;
+  args[37] = (int) arg1;
+  args[8] = 0;
+  args[9] = 0;
+  args[7] = (int) ((char *) (&fn_8024CBF4));
+  args[5] = (int) lbl_8055BAC0;
+  args[6] = 8;
+  args[10] = (int) lbl_8055C01C;
+  args[13] = 0;
+  args[11] = 3;
+  args[14] = 0;
+  args[12] = (int) (base + 0x70);
+  args[16] = 3;
+  args[15] = (int) lbl_8055C06C;
+  args[17] = (int) (base - (-0xB8));
+  args[18] = 0;
+  args[19] = 0;
+  args[21] = 0;
+  args[20] = (int) lbl_8055C01C;
+  args[23] = 0;
+  args[24] = 0;
+  args[26] = 3;
+  args[25] = (int) lbl_8055C02C;
+  args[27] = (int) ((base + 0x70) + 0x12);
+  args[28] = 0;
+  args[29] = 0;
+  args[32] = (int) ((base - (-0xB8)) + 0x64);
+  args[30] = (int) lbl_8055C074;
+  args[31] = 3;
+  args[33] = 0;
+  args[34] = 0;
+  args[36] = 0;
+  args[35] = (int) lbl_8055C02C;
+  args[38] = 1;
+  args[39] = 0;
+  args[41] = 3;
+  args[40] = (int) lbl_8055C03C;
+  args[42] = (int) ((base + 0x70) + 0x24);
+  args[43] = 0;
+  args[44] = 0;
+  args[45] = (int) lbl_8055C07C;
+  args[47] = (int) ((base - (-0xB8)) + 0xC8);
+  args[55] = (int) lbl_8055C04C;
+  args[50] = (int) lbl_8055C03C;
+  args[46] = 3;
+  args[48] = 0;
+  args[51] = 0;
+  args[49] = 0;
+  args[52] = (int) arg1;
+  args[53] = 2;
+  args[54] = 0;
+  args[56] = 3;
+  args[57] = (int) ((base + 0x70) + 0x36);
+  args[58] = 0;
+  args[59] = 0;
+  args[61] = 3;
+  args[63] = 0;
+  args[62] = (int) (temp_r10 + 0x12C);
+  args[60] = (int) lbl_8055C084;
+  args[64] = 0;
+  args[66] = 0;
+  args[65] = (int) lbl_8055C04C;
+  args[67] = (int) arg1;
+  args[69] = 0;
+  args[71] = 0;
+  args[68] = 3;
+  args[70] = (int) lbl_8055C05C;
+  args[72] = 0;
+  args[73] = 4;
+  args[74] = 0;
+  args[75] = (int) lbl_8055C064;
+  args[77] = 0;
+  args[76] = 0;
+  args[78] = 5;
+  args[79] = 0;
+  args[80] = (int) lbl_8055B860;
+  args[82] = 0;
+  args[81] = 6;
+  args[83] = -1;
+  args[84] = 0x1B;
+  args[85] = *((int *) (base + 0));
+  args[86] = *((int *) (base + 4));
+  args[87] = *((int *) (base + 8));
+  args[88] = *((int *) (base + 0xC));
+  args[89] = *((int *) (base + 0x10));
+  args[0] = *((int *) (((char *) lbl_802FA54C) + 0));
+  args[2] = *((int *) (((char *) lbl_802FA54C) + 8));
+  args[3] = *((int *) (((char *) lbl_802FA54C) + 0xC));
+  args[4] = *((int *) (((char *) lbl_802FA54C) + 0x10));
+  args[1] = (int) (&args[5]);
+  initPlayerSlotNames(arg2);
+  temp_r3 = runDescriptorUiFlow(&args[0], -0x3E7, -0x3E7, 1);
+  if (temp_r3 == (-1))
+  {
+    return 0;
+  }
+  if (out != 0) {
+        if (1)
+        {
+        }
+        *((int *) out) = temp_r3;
+        ret = 1;
+    } else {
+        ret = 1;
     }
-    if (out != 0) {
-        *(int *)out = temp_r3;
-    }
-    return 1;
+    return ret;
 }
 extern char lbl_80343FC4[];
 extern char lbl_80343FF0[];
@@ -954,8 +975,8 @@ void fn_8024D810(void *arg0)
   drawSolidRect((void *) 0xFFAF7F00, cx, cy, cx + dx, e + (cy - dy), lbl_80563940);
   drawSolidRect((void *) 0xFFAF7F00, cx, cy, cx + e, cy - dy, lbl_80563940);
   drawSolidRect((void *) 0xFFAF7F00, cx + dx, cy, (cx + dx) - e, cy - dy, lbl_80563940);
-  x += dx * lbl_80563954;
   y -= dy * lbl_80563954;
+  x += dx * lbl_80563954;
   for (row = 0, base = 0; row < 4; row++, base += 10, y -= dy)
   {
     for (col = 0; col < 10; col++, x += dx)
