@@ -54,7 +54,7 @@ extern int lbl_8055D640;
 #define TIPS_WAIT_MS   lbl_8055D640 /* last tick while the overlay is paused */
 #define OVERLAY_ON     lbl_8055D644 /* the overlay is being shown */
 #define OVERLAY_PAUSED lbl_8055D645 /* overlay waits for a pause/jump condition to clear */
-#define TIPS_ZOOM_ACTIVE lbl_8055D648 /* timed tips camera zoom is in progress */
+#define TIPS_ZOOM_ACTIVE gTipsZoomActive /* timed tips camera zoom is in progress */
 #define GetTimeMs      KERNEL_GetTimeMs
 #define RestartPhysics fn_80176734 /* reset the physics fader / pending command to restart the race */
 extern unsigned char lbl_8055D670;
@@ -83,7 +83,7 @@ extern void fn_802328D4(int);
 extern void fn_80235380(int);
 extern void boundedSprintf(void*, ...);
   extern void fn_8000B3DC(s32);
-  extern unsigned char lbl_8055D648;
+  extern unsigned char gTipsZoomActive;
   extern void fn_80230AD8(void*);
   extern void fn_80230B38(void*);
   extern void fn_80230B5C(void*);
@@ -426,7 +426,7 @@ struct TipsCamera_8035B758 {
         releaseValueFile(valFile);
     }
     tipsEnabled = 0;
-    lbl_8055D648 = 0;
+    gTipsZoomActive = 0;
     if (fn_80019B84() != 0 || fn_80019B90() != 0 || fn_80019B3C() != 0) {
         tipsEnabled = 1;
     }
@@ -434,7 +434,7 @@ struct TipsCamera_8035B758 {
     *(signed char *)&lbl_8055D644 = (unsigned int)__cntlzw(tipsEnabled) >> 5;
     if (lbl_8055D646 != 0) {
         lbl_8055D644 = 0;
-        lbl_8055D648 = 1;
+        gTipsZoomActive = 1;
     }
 }
 #pragma cplusplus reset
@@ -1237,7 +1237,7 @@ void fn_800217E4(void) {
     int elapsed;
     int amount;
 
-    if (lbl_8055D648 != 0) {
+    if (gTipsZoomActive != 0) {
         elapsed = KERNEL_GetTimeMs() - lbl_8055D63C;
         if (elapsed < 0x5DC) {
             progress = lbl_805604B8;
@@ -1257,7 +1257,7 @@ void fn_800217E4(void) {
                 fn_800209A0(amount, lbl_805604B4);
             }
         } else {
-            lbl_8055D648 = 0;
+            gTipsZoomActive = 0;
         }
     }
 }
