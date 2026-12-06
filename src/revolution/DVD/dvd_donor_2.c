@@ -797,7 +797,7 @@ static void stateReadingPartitionInfo(DVDCommandBlock* block) {
                           cbForStateReadingPartitionInfo);
 }
 
-static void cbForStateOpenPartition(u32 intType) {
+/* Callback for the open-partition command: on completion the drive moves on to re-check the disk ID. */ static void cbForStateOpenPartition(u32 intType) {
     StampIntType(intType);
 
     if (intType == DVD_INTTYPE_TIME) {
