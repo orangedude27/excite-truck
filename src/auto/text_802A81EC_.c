@@ -408,6 +408,7 @@ void fn_802A8A4C(s32 arg0, s32 arg1)
   a[1] += y * lbl_8055F8D4;
   a[2] += lbl_8055F8D4 * z;
 }
+#pragma pop
 extern f32 PSVECDotProduct(const void *, const void *);
 extern void PSVECNormalize(const void *, void *);
 extern void PSVECCrossProduct(const void *, const void *, void *);
