@@ -41,7 +41,7 @@ struct UiWidget {
     virtual void v25();
     virtual int HitTest(int, int); /* 0x70: is this group-local (x, y) on the widget */
     unsigned char gap0[0x16];
-    unsigned char shown;   /* 0x1A: on state; fn_80219044 flips it as the timers run out */
+    unsigned char shown;   /* 0x1A: on state; updateWidgetFadeTimers flips it as the timers run out */
     unsigned char enabled; /* 0x1B: cleared while the group holds this widget's mask bit */
     unsigned char gap1[4];
     float offTimer;        /* 0x20: runs down while `shown` is clear */
@@ -642,7 +642,7 @@ void playUiKeySound(void *arg0, int arg1);
 #pragma cplusplus on
 /* Move the menu onto the next selectable widget after the current one, wrapping round
    the group's widget array.  A widget is passed over unless it is showing (its `shown`
-   flag set, or its off-timer not run down yet -- see fn_80219044), answers yes to
+   flag set, or its off-timer not run down yet -- see updateWidgetFadeTimers), answers yes to
    IsSelectable() and is enabled. */
 extern "C" void focusNextSelectableWidget(void *menuGroup) {
     UiMenuGroup *group = (UiMenuGroup *)menuGroup;

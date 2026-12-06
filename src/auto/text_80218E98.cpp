@@ -595,7 +595,7 @@ extern "C" char lbl_8033EBA0[];
 extern "C" char lbl_8033F658[];
 extern "C" s32 lbl_8055FBC0;
 
-extern "C" void fn_80219044(void *);
+extern "C" void updateWidgetFadeTimers(void *);
 #pragma push
 #pragma small_data off
 extern "C" char lbl_8033F548[];
@@ -741,7 +741,7 @@ extern "C" void fn_80218FEC(void *obj, s32 left, s32 top, s32 right, s32 bottom,
 }
 
 /* Updates fade timers at +0x1C/+0x20 based on state flag +0x1A, decaying by dt * rate until threshold and setting dirty flag +0x234 on transitions. */
-extern "C" void fn_80219044(void *obj) {
+extern "C" void updateWidgetFadeTimers(void *obj) {
     u8 *p = (u8 *)obj;
     u8 state;
     f32 expireThreshold;
@@ -896,15 +896,15 @@ extern "C" void updateWidgetBindings(void *arg0) {
             ((Fn80229900VTable *)arg0)->Call(*(s32 *)(slot + 0x34), *(s32 *)(slot + 0x30));
         }
     }
-    ((void (*)(void *))fn_80219044)(arg0);
+    ((void (*)(void *))updateWidgetFadeTimers)(arg0);
 }
 #pragma use_lmw_stmw reset
 extern "C" void fn_8021889C(s32, s32, f32);
 extern "C" void fn_80218968(s32, s32, f32);
 
-/* Tail-call thunk: tick the global timers by jumping to fn_80219044, the
+/* Tail-call thunk: tick the global timers by jumping to updateWidgetFadeTimers, the
  * two-timer decay routine, with no explicit argument. */
-extern "C" void fn_80219354(void) { ((void (*)(void))fn_80219044)(); }
+extern "C" void fn_80219354(void) { ((void (*)(void))updateWidgetFadeTimers)(); }
 
 extern f32 minusOneScalar;
 extern f32 oneScalar;
