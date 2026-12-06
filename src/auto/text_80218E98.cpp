@@ -15,12 +15,6 @@ static inline void CopyMatrix_8021AA18(void *dst, const void *src) {
 static inline void CopyVector_8021AA18(void *dst, const void *src) {
     *(VectorCopy_8021AA18 *)dst = *(const VectorCopy_8021AA18 *)src;
 }
-static inline void CopyMatrix_80222CFC(void *dst, const void *src) {
-    *(MatrixCopy_8021AA18 *)dst = *(const MatrixCopy_8021AA18 *)src;
-}
-static inline void CopyVector_80222CFC(void *dst, const void *src) {
-    *(VectorCopy_8021AA18 *)dst = *(const VectorCopy_8021AA18 *)src;
-}
 #pragma pop
 
 /* Keys a menu item's handler sees.  The arrows are the Windows virtual-key
