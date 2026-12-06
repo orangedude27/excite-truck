@@ -28,6 +28,9 @@ static void SetFirstObject(List* list, void* object) {
     list->numObjects++;
 }
 
+/* nw4hbm List_Append: append `object` after the current tail of `list`
+ * (or make it the first object of an empty list), wiring the intrusive
+ * Link node stored at object + list->offset. */
 void List_Append(List* list, void* object) {
     NW4HBMAssertPointerNonnull_Line(list, 89);
     NW4HBMAssertPointerNonnull_Line(object, 90);
