@@ -1108,8 +1108,10 @@ extern struct QuadIndexList quadIndexList;
 #pragma use_lmw_stmw off
 #pragma scheduling on
 void drawGradientQuad(f32 left, f32 top, f32 width, f32 height, s32 colorTop, s32 colorBottom) {
-    /* Build four colored/textured vertices for an axis-aligned quad and submit
-     * them as two triangles using the shared index list. */
+    /* Draw an axis-aligned two-colour quad: four untextured vertices (z = 1, s = t = 0)
+     * with colorTop on the (left, top) and (left, top - height) corners and
+     * colorBottom on the two right-hand corners, submitted as two triangles with the
+     * shared quad index list. */
     struct Frame {
         struct QuadIndexList indices;
         u8 pad[4];
@@ -1119,10 +1121,10 @@ void drawGradientQuad(f32 left, f32 top, f32 width, f32 height, s32 colorTop, s3
         f32 bottomRight[6];
     } __attribute__((aligned(16))) frame;
 
-    fillVertex(frame.topLeft, colorTop, left, top, lbl_80560264, lbl_80560280, lbl_80560280);
-    fillVertex(frame.topRight, colorBottom, left + width, top, lbl_80560264, lbl_80560280, lbl_80560280);
-    fillVertex(frame.bottomLeft, colorTop, left, top - height, lbl_80560264, lbl_80560280, lbl_80560280);
-    fillVertex(frame.bottomRight, colorBottom, left + width, top - height, lbl_80560264, lbl_80560280, lbl_80560280);
+    fillVertex(frame.topLeft, colorTop, left, top, 1.0f, 0.0f, 0.0f);
+    fillVertex(frame.topRight, colorBottom, left + width, top, 1.0f, 0.0f, 0.0f);
+    fillVertex(frame.bottomLeft, colorTop, left, top - height, 1.0f, 0.0f, 0.0f);
+    fillVertex(frame.bottomRight, colorBottom, left + width, top - height, 1.0f, 0.0f, 0.0f);
     frame.indices = quadIndexList;
     DrawList_SubmitTriangles(frame.topLeft, 4, frame.indices.idx, 6);
 }
