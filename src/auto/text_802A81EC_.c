@@ -346,6 +346,8 @@ s32 fn_802A8A3C(s32 *basePtr, s32 index) {
 extern f64 fn_8002F234(f32), cos(f64), sin(f64);
 extern f32 lbl_80564958, lbl_80564968, lbl_8056496C;
 extern f64 lbl_80564960;
+#pragma push
+#pragma processor 750
 void fn_802A8A4C(s32 arg0, s32 arg1)
 {
   f32 m[9];
