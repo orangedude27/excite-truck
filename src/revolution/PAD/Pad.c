@@ -21,7 +21,7 @@
 /* Forward declarations */
 void UpdateOrigin(s32 chan);
 void padProbeCallback(s32 chan, u32 status);
-void fn_800563C8(s32 chan, u32 status);
+void padDeviceProbeCallback(s32 chan, u32 status);
 void padTypeCallback(s32 chan, u32 type);
 BOOL fn_800567BC(u32 mask);
 BOOL fn_800568C4(u32 chanMask);
@@ -159,7 +159,7 @@ void padProbeCallback(s32 chan, u32 status) {
     }
 }
 
-void fn_800563C8(s32 chan, u32 status) {
+void padDeviceProbeCallback(s32 chan, u32 status) {
     u32 data[2];
     s32 runningChan;
 
@@ -235,7 +235,7 @@ void padTypeCallback(s32 chan, u32 type) {
         if (type & 0x40000000) {
             rc = SITransfer(resetChan, &sProbeCmdA, 1, &Origin[resetChan], 10, padProbeCallback, 0);
         } else {
-            rc = SITransfer(resetChan, &CmdProbeDevice[resetChan], 3, &Origin[resetChan], 8, fn_800563C8, 0);
+            rc = SITransfer(resetChan, &CmdProbeDevice[resetChan], 3, &Origin[resetChan], 8, padDeviceProbeCallback, 0);
         }
     }
     if (!rc) {
