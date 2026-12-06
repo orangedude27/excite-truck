@@ -21,8 +21,7 @@ typedef struct {
           float sp70, sp74, sp78, sp7C, sp80, sp84, sp88, sp8C, sp90, sp94;
       float sp98, sp9C;
       char tail[0x18];
-} fn_802897E0Frame;
-typedef fn_802897E0Frame SmokeEffectArgs;
+} SmokeEffectArgs;
 
 /* Stack block the smoke-effect creators (createLightEngineSmoke .. createRadiatorSmoke) fill in.
  * The nw4r::ef create-args start at sp20: clearEffectArgs clears the 0x8C bytes
