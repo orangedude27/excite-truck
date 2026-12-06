@@ -554,7 +554,7 @@ extern int fn_80020434(void*, float*);
 extern int Camera_SetViewMatrix(void*, int, float);
 extern int fn_8000C630(int, int);
 /* Update timed overlay state and, while active, draw it and trigger sound 0x15. */
-void fn_800207B0(void) {
+void updateTimedOverlayState(void) {
     char overlayData[0x30];
     float overlayScale;
 
