@@ -1629,7 +1629,7 @@ extern char lbl_8034287C[];
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-extern "C" void fn_802422DC(void *arg0, s32 arg1) {
+extern "C" void retreatMRollCollection(void *arg0, s32 arg1) {
     struct SelfObj {
         u8 flag;                  /* +0x00 */
         s32 id;                   /* +0x04 */
