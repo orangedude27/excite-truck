@@ -202,16 +202,16 @@ void fn_8029C450(void *arg0, int arg1) {
     extern int fn_802BF4F0(void);
     extern int numWaterPools, numShallowWaterAreas;
     extern int waterPools[], shallowWaterAreas[];
-    extern float lbl_80558DC4, lbl_80564638, lbl_8056463C;
+    extern float lbl_80558DC4, maxSplashDistance, lbl_8056463C;
     float minSpeed;    /* lbl_8056463C = 2.5 */
     float frameTime;
-    float maxDistance; /* lbl_80564638 = 2500.0 */
+    float maxDistance; /* maxSplashDistance = 2500.0 */
     NearObject *record;
     int numObjects;
     int pool;
     int shallow;
 
-    maxDistance = lbl_80564638;
+    maxDistance = maxSplashDistance;
     frameTime = fn_801E7E24();
     if (!((float)__fabs((double)frameTime) <= lbl_80558DC4)) {  /* 1.19e-7 */
         minSpeed = lbl_8056463C;
