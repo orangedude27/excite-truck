@@ -49,7 +49,7 @@ extern char lbl_80330A90[];
 extern void fn_80144504(void **);
 extern void *fn_8016CEC0(void *, s32);
 extern void fn_8016CEFC(void *);
-extern void *fn_8016CF08(void *);
+extern void *initRingChallengeRoundState(void *);
 extern void *constructRingSetController(void *);
 extern void fn_8016D278(void *);
 extern void **fn_8016CE9C(void *, void **);
@@ -488,7 +488,7 @@ extern "C" void *fn_8016BE60(void *setup) {
         *(void **)master = lbl_80330990;
         fn_8016D278(master + 4);
         constructRingSetController(master + 0x30);
-        fn_8016CF08(master + 0xAC);
+        initRingChallengeRoundState(master + 0xAC);
         lbl_8055E378 = (s32)master;
         fn_8016CEFC(master + 4);
         for (s32 entryIndex = 0; entryIndex < *(s32 *)((u8 *)setup + 0x3E0); entryIndex++) {
@@ -1073,7 +1073,7 @@ void fn_8016CEFC(void *vec) {
     ((PtrVec *)vec)->count = 0;
 }
 
-void *fn_8016CF08(void *obj) {
+void *initRingChallengeRoundState(void *obj) {
     // Initialize/clear fields and several fixed-size byte regions of this object.
     register s32 size = 0x30;
     register s32 count = 3;
