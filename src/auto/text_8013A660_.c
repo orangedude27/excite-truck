@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_8055E160;
-extern int lbl_802F9350[3];
+extern int difficultyPrefixes[3];
 extern char lbl_8042F858[];
 extern int lbl_802F9360[];
 extern char lbl_8032C374[];
@@ -61,7 +61,7 @@ int fn_8013A6C4(void *entryA, void *entryB) {
 }
 
 int fn_8013A6D4(int difficultyIndex) {
-#define gDifficultyPrefixes lbl_802F9350
+#define gDifficultyPrefixes difficultyPrefixes
     int prefixes[3];
     int *cursor = gDifficultyPrefixes;
     /* Returns the difficulty prefix string ("easy_", "medium_" or "hard_") for the given index. */
@@ -181,7 +181,7 @@ extern "C" float getInterpolatedElement(void *arg0, int arg1, int arg2, float ar
 #define AI_STR_EVE_TABLE 0x88     /* "Eve Table" */
 #define AI_STR_NO_SKILL 0x94 /* "skill: !! !! no skill for this contest !! !!" */
 /* The three difficulty prefixes fn_8013A708 puts in front of an element name:
-   lbl_802F9350 = {"easy_", "medium_", "hard_"}. */
+   difficultyPrefixes = {"easy_", "medium_", "hard_"}. */
 #pragma push
 #pragma scheduling invalid_target
 extern "C" void getContestSkillSpeed(float *skill_speed, int *entry) {
