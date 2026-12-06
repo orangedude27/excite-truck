@@ -15,6 +15,12 @@ static inline void CopyMatrix_8021AA18(void *dst, const void *src) {
 static inline void CopyVector_8021AA18(void *dst, const void *src) {
     *(VectorCopy_8021AA18 *)dst = *(const VectorCopy_8021AA18 *)src;
 }
+static inline void CopyMatrix_80222CFC(void *dst, const void *src) {
+    *(MatrixCopy_8021AA18 *)dst = *(const MatrixCopy_8021AA18 *)src;
+}
+static inline void CopyVector_80222CFC(void *dst, const void *src) {
+    *(VectorCopy_8021AA18 *)dst = *(const VectorCopy_8021AA18 *)src;
+}
 #pragma pop
 
 /* Keys a menu item's handler sees.  The arrows are the Windows virtual-key
@@ -6186,171 +6192,157 @@ extern "C" void * __dt__Q34Game10MemoryCard8ResourceFv_80222C8C(void *arg0, s32 
 #pragma processor 750
 extern "C" char lbl_8055B8A8[4];
 extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
-    struct TransformArgs { s32 x, y; f32 z; };
-    f32 sp38[10];
-    struct Scratch {
-        char sp8[4];
-        f32 spC, sp10, sp14, sp18, sp1C;
-        TransformArgs sp20;
-        f32 sp2C, sp30, sp34;
-    } stack;
-    register f32 temp_f31;
-    register f32 temp_f30;
-    register f32 temp_f29;
-    register f32 temp_f28;
-    register f32 var_f28_2;
-    register f32 temp_f1;
-    register f32 temp_f0;
-    register f32 temp_f1_2;
-    register f32 temp_f2;
-    register f32 temp_f3;
-    register s32 temp_r31;
-    register s32 var_r30;
-    register void *temp_r29;
-    register void *temp_r28;
-    register void *temp_r27;
-    register s32 var_r26;
-    register void *temp_r25;
-    register char *temp_r24;
-    register f32 *var_r23;
-    register f32 *var_r22;
-    register s32 var_r21;
-    void *temp_r3;
-    u32 *copyDst;
-    u32 *copySrc;
-    s32 callWidth;
-    s32 callHeight;
-    f32 callScale;
-
-    (void)arg1;
-    temp_r25 = arg0;
-    temp_r3 = *(void **)((u8 *)arg0 + 0x244);
-    temp_r31 = *(s32 *)((u8 *)temp_r3 + 8);
-    temp_f1 = ((f32 (*)(void *))getActiveTimeSeconds)(arg0);
-    temp_f0 = *(f32 *)((u8 *)arg0 + 0x254);
-    temp_f0 = -temp_f0;
-    temp_f31 = temp_f0 * temp_f1;
-    if (temp_r31 <= 0) return;
-
-    temp_f28 = zeroScalar;
-    var_r21 = 0;
-    goto loop3_test;
-loop3_body:
-    temp_r3 = ((char *(*)(s32, s32, s32))fn_8022D3F8)(
-        *(s32 *)((u8 *)temp_r25 + 0x244), var_r21, 0);
-    temp_f28 += getTextWidth(*(s32 *)((u8 *)temp_r25 + 0x248),
-        (s32)temp_r3, oneScalar);
-    var_r21++;
-loop3_test:
-    if (var_r21 < temp_r31) goto loop3_body;
-
-    temp_f3 = lbl_805634D8 * *(f32 *)((u8 *)temp_r25 + 0x250);
-    temp_f3 -= temp_f28;
-    temp_f30 = temp_f3 / (f32)temp_r31;
-    temp_f1 = temp_f30 * (f32)temp_r31;
-    temp_f1 = temp_f28 + temp_f1;
-    temp_f29 = lbl_80563528 / temp_f1;
-    ((void (*)(f32 *, f32 *, s32, s32, f32, f32))screenToCentered)(
-        &stack.sp10, &stack.spC, *(s32 *)((u8 *)temp_r25 + 4),
-        *(s32 *)((u8 *)temp_r25 + 8), temp_f1, temp_f3);
-    temp_r29 = (void *)getCurrentUIContext();
-    temp_r28 = fn_8022EDE4(*(f32 *)((u8 *)temp_r29 + 0x30));
-    var_r22 = &stack.sp14;
-    var_r23 = &stack.sp2C;
-
-    var_f28_2 = zeroScalar;
-    var_r30 = 0;
-    var_r21 = 0;
-    goto outer_test;
-outer_body:
-    temp_r3 = ((char *(*)(s32, s32, s32))fn_8022D3F8)(
-        *(s32 *)((u8 *)temp_r25 + 0x244), var_r30, 0);
-    temp_r27 = temp_r3;
-    temp_r24 = (char *)temp_r3;
-    var_r26 = 0;
-    goto inner_test;
-inner_body:
-    sprintf(stack.sp8, lbl_8055B8A8, (s32)(s8)*temp_r24);
-    copyDst = (u32 *)temp_r28;
-    copySrc = (u32 *)temp_r29;
-    {
-        u32 a = copySrc[0], b = copySrc[1];
-        copyDst[0] = a; copyDst[1] = b;
-        a = copySrc[2]; b = copySrc[3];
-        copyDst[2] = a; copyDst[3] = b;
-        a = copySrc[4]; b = copySrc[5];
-        copyDst[4] = a; copyDst[5] = b;
-        a = copySrc[6]; b = copySrc[7];
-        copyDst[6] = a; copyDst[7] = b;
-        a = copySrc[8]; b = copySrc[9];
-        copyDst[8] = a; copyDst[9] = b;
-        a = copySrc[10]; b = copySrc[11];
-        copyDst[10] = a; copyDst[11] = b;
-    }
-    *(volatile u32 *)&stack.sp2C = var_r21;
-    *(volatile u32 *)&stack.sp30 = var_r21;
-    *(volatile u32 *)&stack.sp34 = var_r21;
-    *(volatile f32 *)&stack.sp2C = stack.sp10;
-    *(volatile f32 *)&stack.sp30 = stack.spC;
-
-    if (var_r23 == var_r22) {
-        stack.sp14 = (stack.sp10 * ((f32 *)temp_r28)[0] +
-            stack.spC * ((f32 *)temp_r28)[3]) +
-            stack.sp34 * ((f32 *)temp_r28)[6];
-        stack.sp18 = (stack.sp10 * ((f32 *)temp_r28)[1] +
-            stack.spC * ((f32 *)temp_r28)[4]) +
-            stack.sp34 * ((f32 *)temp_r28)[7];
-        stack.sp1C = (stack.sp10 * ((f32 *)temp_r28)[2] +
-            stack.spC * ((f32 *)temp_r28)[5]) +
-            stack.sp34 * ((f32 *)temp_r28)[8];
-    } else {
-        stack.sp14 = (stack.sp10 * ((f32 *)temp_r28)[0] +
-            stack.spC * ((f32 *)temp_r28)[3]) +
-            stack.sp34 * ((f32 *)temp_r28)[6] +
-            ((f32 *)temp_r28)[9];
-        stack.sp18 = (stack.sp10 * ((f32 *)temp_r28)[1] +
-            stack.spC * ((f32 *)temp_r28)[4]) +
-            stack.sp34 * ((f32 *)temp_r28)[7] +
-            ((f32 *)temp_r28)[10];
-        stack.sp1C = (stack.sp10 * ((f32 *)temp_r28)[2] +
-            stack.spC * ((f32 *)temp_r28)[5]) +
-            stack.sp34 * ((f32 *)temp_r28)[8] +
-            ((f32 *)temp_r28)[11];
-    }
-
-    ((f32 *)temp_r28)[9] += stack.sp14;
-    ((f32 *)temp_r28)[10] += stack.sp18;
-    temp_f2 = ((f32 *)temp_r28)[11];
-    temp_f1_2 = temp_f2 + stack.sp1C;
-    ((f32 *)temp_r28)[11] = temp_f1_2;
-
-    *(volatile u32 *)&stack.sp20.z = var_r21;
-    stack.sp20.x = var_r21;
-    stack.sp20.y = var_r21;
-    stack.sp20.z = temp_f29 * var_f28_2 + temp_f31;
-    ((void (*)(void *, void *, f32, f32))fn_80015A20)(
-        &sp38, &stack.sp20, temp_f1_2, temp_f2);
-    fn_80015B20(temp_r28, &sp38, temp_r28);
-    pushUIContext(temp_r28);
-
-    callWidth = *(s32 *)((u8 *)temp_r25 + 0x248);
-    callScale = *(f32 *)((u8 *)temp_r25 + 0x250);
-    callHeight = *(s32 *)((u8 *)temp_r25 + 0x24C);
-    drawTextLine(stack.sp8, callWidth, callHeight, 9,
-        zeroScalar, callScale, oneScalar, zeroScalar, oneScalar);
-    popUIContext();
-    var_f28_2 += getTextWidth(*(s32 *)((u8 *)temp_r25 + 0x248),
-        (s32)stack.sp8, oneScalar);
-    var_r26++;
-    temp_r24++;
-inner_test:
-    if (var_r26 < strlen((char *)temp_r27)) goto inner_body;
-
-    var_f28_2 += temp_f30;
-    var_r30++;
-outer_test:
-    if (var_r30 < temp_r31) goto outer_body;
-    fn_8022EE98(temp_r28);
+  struct TransformArgs
+  {
+    s32 x, y;
+    f32 z;
+  }
+  ;
+  f32 sp38[10];
+  struct Scratch
+  {
+    char sp8[4];
+    f32 spC, sp10, sp14, sp18, sp1C;
+    TransformArgs sp20;
+    f32 sp2C, sp30, sp34;
+  }
+  stack;
+  register f32 temp_f31;
+  register f32 temp_f30;
+  register f32 temp_f29;
+  register f32 temp_f28;
+  register f32 var_f28_2;
+  register f32 temp_f1;
+  register f32 temp_f0;
+  register f32 temp_f1_2;
+  register f32 temp_f2;
+  register f32 temp_f3;
+  register s32 temp_r31;
+  register s32 var_r30;
+  register void *temp_r29;
+  register void *temp_r28;
+  register void *temp_r27;
+  register long var_r26;
+  register void *temp_r25;
+  register char *temp_r24;
+  register f32 *var_r23;
+  register f32 *var_r22;
+  register s32 var_r21;
+  void *temp_r3;
+  u32 *copyDst;
+  u32 *copySrc;
+  s32 callWidth;
+  (void)arg1;
+  temp_r25 = arg0;
+  temp_r3 = *(void **)((u8 *)arg0 + 0x244);
+  temp_r31 = *(s32 *)((u8 *)temp_r3 + 8);
+  temp_f1 = ((f32 (*)(void *))getActiveTimeSeconds)(arg0);
+  temp_f0 = *(f32 *)((u8 *)arg0 + 0x254);
+  temp_f0 = -temp_f0;
+  temp_f31 = temp_f0 * temp_f1;
+  if (temp_r31 <= 0) return;
+  temp_f28 = zeroScalar;
+  var_r21 = 0;
+  goto loop3_test;
+  loop3_body:
+  temp_r3 = ((char *(*)(s32, s32, s32))fn_8022D3F8)( *(s32 *)((u8 *)temp_r25 + 0x244), var_r21, 0);
+  temp_f28 += getTextWidth(*(s32 *)((u8 *)temp_r25 + 0x248), (s32)temp_r3, oneScalar);
+  var_r21++;
+  loop3_test:
+  if (var_r21 < temp_r31) goto loop3_body;
+  temp_f3 = lbl_805634D8 * *(f32 *)((u8 *)temp_r25 + 0x250);
+  temp_f3 -= temp_f28;
+  temp_f30 = temp_f3 / (f32)temp_r31;
+  temp_f1 = temp_f30 * (f32)temp_r31;
+  temp_f1 = temp_f28 + temp_f1;
+  temp_f29 = lbl_80563528 / temp_f1;
+  ((void (*)(f32 *, f32 *, s32, s32, f32, f32))screenToCentered)( &stack.sp10, &stack.spC, *(s32 *)((u8 *)temp_r25 + 4), *(s32 *)((u8 *)temp_r25 + 8), temp_f1, temp_f3);
+  temp_r29 = (void *)getCurrentUIContext();
+  temp_r28 = fn_8022EDE4(*(f32 *)((u8 *)temp_r29 + 0x30));
+  var_r22 = &stack.sp14;
+  var_r23 = &stack.sp2C;
+  var_f28_2 = zeroScalar;
+  var_r30 = 0;
+  var_r21 = 0;
+  goto outer_test;
+  outer_body:
+  temp_r3 = ((char *(*)(s32, s32, s32))fn_8022D3F8)( *(s32 *)((u8 *)temp_r25 + 0x244), var_r30, 0);
+  temp_r27 = temp_r3;
+  temp_r24 = (char *)temp_r3;
+  var_r26 = 0;
+  goto inner_test;
+  inner_body:
+  sprintf(stack.sp8, lbl_8055B8A8, (s32)(s8)*temp_r24);
+  copyDst = (u32 *)temp_r28;
+  copySrc = (u32 *)temp_r29;
+  {
+    u32 a = copySrc[0], b = copySrc[1];
+    copyDst[0] = a;
+    copyDst[1] = b;
+    b = copySrc[3];
+    a = copySrc[2];
+    copyDst[2] = a;
+    copyDst[3] = b;
+    b = copySrc[5];
+    a = copySrc[4];
+    copyDst[4] = a;
+    copyDst[5] = b;
+    b = copySrc[7];
+    a = copySrc[6];
+    copyDst[6] = a;
+    copyDst[7] = b;
+    copyDst[8] = copySrc[8];
+    b = copySrc[10];
+    a = copySrc[9];
+    copyDst[9] = a;
+    copyDst[10] = b;
+    copyDst[11] = copySrc[11];
+  }
+  *(volatile u32 *)&stack.sp2C = var_r21;
+  *(volatile u32 *)&stack.sp30 = var_r21;
+  *(volatile u32 *)&stack.sp34 = var_r21;
+  *(volatile f32 *)&stack.sp2C = stack.sp10;
+  *(volatile f32 *)&stack.sp30 = stack.spC;
+  if (var_r22 == var_r23)
+  {
+    f32 x = stack.sp34 * ((f32 *)temp_r28)[6] + (stack.sp10 * ((f32 *)temp_r28)[0] + stack.spC * ((f32 *)temp_r28)[3]);
+    f32 y = stack.sp34 * ((f32 *)temp_r28)[7] + (stack.sp10 * ((f32 *)temp_r28)[1] + stack.spC * ((f32 *)temp_r28)[4]);
+    f32 z = stack.sp34 * ((f32 *)temp_r28)[8] + (stack.sp10 * ((f32 *)temp_r28)[2] + stack.spC * ((f32 *)temp_r28)[5]);
+    stack.sp14 = x;
+    stack.sp18 = y;
+    stack.sp1C = z;
+  }
+  else
+  {
+    stack.sp14 = stack.sp34 * ((f32 *)temp_r28)[6] + (stack.sp10 * ((f32 *)temp_r28)[0] + stack.spC * ((f32 *)temp_r28)[3]);
+    stack.sp18 = stack.sp34 * ((f32 *)temp_r28)[7] + (stack.sp10 * ((f32 *)temp_r28)[1] + stack.spC * ((f32 *)temp_r28)[4]);
+    stack.sp1C = stack.sp34 * ((f32 *)temp_r28)[8] + (stack.sp10 * ((f32 *)temp_r28)[2] + stack.spC * ((f32 *)temp_r28)[5]);
+  }
+  ((f32 *)temp_r28)[9] += stack.sp14;
+  ((f32 *)temp_r28)[10] += stack.sp18;
+  temp_f2 = ((f32 *)temp_r28)[11];
+  temp_f1_2 = temp_f2 + stack.sp1C;
+  ((f32 *)temp_r28)[11] = temp_f1_2;
+  *(volatile u32 *)&stack.sp20.z = var_r21;
+  stack.sp20.x = var_r21;
+  stack.sp20.y = var_r21;
+  stack.sp20.z = temp_f29 * var_f28_2 + temp_f31;
+  ((void (*)(void *, void *, f32, f32))fn_80015A20)( &sp38, &stack.sp20, temp_f1_2, temp_f2);
+  fn_80015B20(temp_r28, &sp38, temp_r28);
+  pushUIContext(temp_r28);
+  callWidth = *(s32 *)((u8 *)temp_r25 + 0x248);
+  drawTextLine(stack.sp8, callWidth, *(s32 *)((u8 *)temp_r25 + 0x24C), 9, zeroScalar, (*(f32 *)((u8 *)temp_r25 + 0x250)), oneScalar, zeroScalar, oneScalar);
+  popUIContext();
+  var_f28_2 += getTextWidth(*(s32 *)((u8 *)temp_r25 + 0x248), (s32)stack.sp8, oneScalar);
+  temp_r24++;
+  var_r26++;
+  inner_test:
+  if (var_r26 < strlen((char *)temp_r27)) goto inner_body;
+  var_f28_2 += temp_f30;
+  var_r30++;
+  outer_test:
+  if (var_r30 < temp_r31) goto outer_body;
+  fn_8022EE98(temp_r28);
 }
 
 #pragma push
