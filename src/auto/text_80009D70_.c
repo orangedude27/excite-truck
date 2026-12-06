@@ -5,7 +5,7 @@ extern void fn_8000A7A8(void);
 extern void fn_8000A6D8(void) DECOMP_DONT_INLINE;
 extern void fn_8000A808(void);
 extern void fn_80128668(void*);
-extern void fn_80009DC8();
+extern void fn_80009DC8(void*);
 extern char *fn_80016474(s32);
 extern char *fn_80016544(s32);
 extern s32 *fn_8001675C(s32, s32);
