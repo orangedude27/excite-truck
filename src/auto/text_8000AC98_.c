@@ -669,7 +669,7 @@ done:
 extern int fn_80007554(int, int);
 extern int handleSettingCommand(int, int, int);
 extern int getPlayerSlotState(int);
-extern int fn_801E7E04(int, int);
+extern int setPlayerSlotState(int, int);
 extern int GetRacerCount(void);
 extern int pollSlotConfigChange(int, int *, int *);
 extern int getPlayerConfigLong(int);
@@ -695,9 +695,9 @@ loop:
             getPlayerConfigLong(slot);
             if (*(int *)((char *)fn_801EA9A0() + 0x30) != 3) {
                 if (getPlayerSlotState(slot) != 0)
-                    fn_801E7E04(slot, 0);
+                    setPlayerSlotState(slot, 0);
                 else
-                    fn_801E7E04(slot, 3);
+                    setPlayerSlotState(slot, 3);
             }
             break;
         case 0:

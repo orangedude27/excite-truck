@@ -366,7 +366,7 @@ long getPlayerSlotState(long slot) {
 }
 
 /* Set the per-player-slot state at lbl_80487CF0[slot] (e.g. 0 or 3). */
-void fn_801E7E04(long slot, long value) {
+void setPlayerSlotState(long slot, long value) {
     lbl_80487CF0[slot] = value;
 }
 

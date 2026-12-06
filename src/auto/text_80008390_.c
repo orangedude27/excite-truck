@@ -68,7 +68,7 @@ extern void fn_80176734(void);
 extern s32 fn_8026DDD0(void);
 extern s32 fn_801CB8FC(void);
 extern void fn_80007210(void);
-extern void fn_801E7E04(s32, s32);
+extern void setPlayerSlotState(s32, s32);
 extern s32 fn_8018FD38(void);
 extern void __AXDSPInitCallback_801769E0(void);
 extern void fn_80206454(void);
@@ -803,7 +803,7 @@ void fn_80009534(void) {
     var16 = 1;
 skip16:
     fn_80007210();
-    fn_801E7E04(0, 0);
+    setPlayerSlotState(0, 0);
     KERNEL_GetTimeMs();
     p28 = lbl_8034F44C;
     var25 = 1;
