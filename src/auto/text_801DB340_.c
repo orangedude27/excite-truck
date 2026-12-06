@@ -235,15 +235,13 @@ static inline float eval_spline(const float *p, int stride, float t, float *out_
     float sum = half20 + half31;
     float coeff3 = c3_term - twice20;
     float coeff2 = sum - twice21;
+    float t2 = t * t;
+    float t3 = t2 * t;
     coeff3 = coeff3 - half31;
-    {
-        float t2 = t * t;
-        float t3 = t2 * t;
-        if (out_deriv != 0) {
-            *out_deriv = (lbl_80562B6C * coeff2 * t2 + lbl_80562B68 * coeff3 * t) + half20;
-        }
-        return (coeff2 * t3 + coeff3 * t2) + half20 * t + p1;
+    if (out_deriv != 0) {
+        *out_deriv = (lbl_80562B6C * coeff2 * t2 + lbl_80562B68 * coeff3 * t) + half20;
     }
+    return (coeff2 * t3 + coeff3 * t2) + half20 * t + p1;
 }
 
 #pragma push
