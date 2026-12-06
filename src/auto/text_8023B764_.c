@@ -102,7 +102,7 @@ void MSingle_EndEventFrame(s32 context) {
 /* Run one game-loop frame with a result callback and copy the submitted race
  * results into `result`; when `reset` is nonzero, restart the frame context
  * through restartGameFromContext instead. */
-void fn_8023B904(void *context, void *result, s32 reset) {
+void MSingle_RunEventFrame(void *context, void *result, s32 reset) {
     struct Local8023B904 {
         u8 *data;                    /* callback vtable (lbl_803413A8) */
         s32 a, b, c;                 /* result fields filled by submit() */
@@ -189,7 +189,7 @@ void MSingle_DoEvent(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             Abend_Log(lbl_80341328);
             frame.context.flags |= 2;
         }
-        fn_8023B904(&frame.context, (void *)arg2, arg4);
+        MSingle_RunEventFrame(&frame.context, (void *)arg2, arg4);
         MSingle_EndEventFrame((s32)&frame.context);
     } while (fn_80204024() != 0);
     fn_80129AEC(0);
@@ -475,7 +475,7 @@ void fn_8023C0EC(void *setup, s32 eventId, s32 contestIdx) {
 #pragma cplusplus reset
 
 /* No-op virtual slot +0x8 of the race-result callback vtable lbl_803413A8
- * (installed by fn_8023B904): this callback does nothing. */
+ * (installed by MSingle_RunEventFrame): this callback does nothing. */
 void fn_8023C20C(void) {}
 
 /* Copies a source record (three s32 header fields, three bytes, and a 0xA0-byte tail)
