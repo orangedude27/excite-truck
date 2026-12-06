@@ -507,7 +507,7 @@ extern float f_zero;
 extern float timeEpsilon;
 extern float __fabsf(float);
 extern double __fabs(double);
-int compareProxPair(void *context, void *left, void *right) {
+/* Sort comparator for ProxPair records: pairs whose car (context+4) is about to be hit come first, then the near flag, then time-to-collision (equal within timeEpsilon=0.01). */ int compareProxPair(void *context, void *left, void *right) {
     unsigned char leftState;
     unsigned char rightState;
     int contextId;
