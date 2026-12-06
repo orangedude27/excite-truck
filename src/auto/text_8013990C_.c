@@ -324,8 +324,8 @@ extern __declspec(section ".sdata") const char lbl_80559C58[];
    as it is; otherwise it is put on the default device as "<device>/c_<zone>.va0".
    fn_80131810 opens that; when it fails for a device-built path, the same name
    with the ".val" extension is opened instead, without the leading '*'.  The
-   table goes to lbl_8055E138, the text of the path to lbl_8042F7C0 and the
-   source to lbl_8055E13C (fn_8013A0B0's fallback); fn_8013A074 closes them. */
+        table goes to gResourceTable, the text of the path to gResourcePath and the
+     source to gResourceSource (fn_8013A0B0's fallback); fn_8013A074 closes them. */
 extern "C" void openZoneResourceTable(void *loader) {
     /* The archive source the loader opens through (+0x20).  Two destructor slots
        precede the declared methods, so getPath sits at vtable + 0x18. */
