@@ -139,7 +139,7 @@ int fn_80270B50(void) {
 
 #pragma push
 #pragma small_data off
-void fn_80270B74(void) {
+void clearCameraSlotTable(void) {
     /* Clear all 32 slot pointers in the global table (stride 0x1C) and reset its entry count. */
     volatile int *table = (volatile int *)lbl_8049F9D8;
 
@@ -198,7 +198,7 @@ void buildCameraSlotTable(void *context, int options) {
     register unsigned char printDetails;
     int recordCount;
 
-    fn_80270B74();
+    clearCameraSlotTable();
     recordCount = lbl_8055F550;
     if (recordCount == 0)
         return;
