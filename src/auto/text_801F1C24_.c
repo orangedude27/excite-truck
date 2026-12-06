@@ -2114,52 +2114,54 @@ extern double fn_8002EFB4(float, double);
 extern int fn_802C7A3C(float, float, float);
 extern double lbl_80562FA0;
 extern float lbl_80562FA8;
-void drawFlaggedWaveModels(void *collection, int arg1) {
-    // For each active entry in the collection, convert its pair of scaled values
-    // into an index/result and apply a 3x4 value matrix via fn_802C70AC.
+/* For every entry whose object flag is set in drawContext, draw its model
+ * instance (entry[1]) with an identity 3x4 matrix; the entry's two floats are
+ * scaled by the game time, wrapped to their fractions (fmod 1.0) and queued as
+ * wave parameters through fn_802C7A3C, which becomes the instance's entry id. */
+void drawFlaggedWaveModels(void *collection, int drawContext) {
     struct LocalValues {
         float scaledLow;
         float scaledHigh;
         float values[12];
     } local;
-    float scale;
-    float low;
-    float high;
-    float first;
-    float value10;
-    float value0C;
-    int result;
+    float timeScale;
+    float zeroVal;
+    float oneVal;
+    float highPhase;
+    float highValue;
+    float lowValue;
+    int waveHandle;
     int *entry;
     int index;
 
-    scale = fn_801E7E18();
-    low = lbl_80562F40;
-    high = lbl_80562F44;
-    local.values[1] = low;
-    local.values[0] = high;
-    local.values[2] = low;
-    local.values[3] = low;
-    local.values[4] = high;
-    local.values[5] = low;
-    local.values[6] = low;
-    local.values[7] = low;
-    local.values[8] = high;
-    local.values[9] = low;
-    local.values[10] = low;
-    local.values[11] = low;
+    timeScale = fn_801E7E18();
+    zeroVal = lbl_80562F40;
+    oneVal = lbl_80562F44;
+    local.values[1] = zeroVal;
+    local.values[0] = oneVal;
+    local.values[2] = zeroVal;
+    local.values[3] = zeroVal;
+    local.values[4] = oneVal;
+    local.values[5] = zeroVal;
+    local.values[6] = zeroVal;
+    local.values[7] = zeroVal;
+    local.values[8] = oneVal;
+    local.values[9] = zeroVal;
+    local.values[10] = zeroVal;
+    local.values[11] = zeroVal;
 
     entry = (int *)collection;
     index = 0;
     while (index < *(int *)((char *)collection + 0x104)) {
-        if (fn_802CDB20(arg1, entry[2]) != 0) {
-            value10 = ((float *)entry)[4];
-            value0C = ((float *)entry)[3];
-            local.scaledHigh = value10 * scale;
-            local.scaledLow = value0C * scale;
-            first = (float)fn_8002EFB4(local.scaledHigh, lbl_80562FA0);
-            result = fn_802C7A3C((float)fn_8002EFB4(local.scaledLow, lbl_80562FA0),
-                                 first, lbl_80562FA8);
-            fn_802C70AC(entry[1], local.values, result, -1);
+        if (fn_802CDB20(drawContext, entry[2]) != 0) {
+            highValue = ((float *)entry)[4];
+            lowValue = ((float *)entry)[3];
+            local.scaledHigh = highValue * timeScale;
+            local.scaledLow = lowValue * timeScale;
+            highPhase = (float)fn_8002EFB4(local.scaledHigh, lbl_80562FA0);
+            waveHandle = fn_802C7A3C((float)fn_8002EFB4(local.scaledLow, lbl_80562FA0),
+                                     highPhase, lbl_80562FA8);
+            fn_802C70AC(entry[1], local.values, waveHandle, -1);
         }
         entry += 4;
         index++;
