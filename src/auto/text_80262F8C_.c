@@ -399,7 +399,7 @@ extern "C" void *fn_80263698(void *obj, s32 shouldDelete) {
 #pragma scheduling on
 #pragma cplusplus off
 extern const u8 lbl_80346048[];
-extern f32 lbl_80563BD8;
+extern f32 millisecondsPerSecond;
 extern f32 lbl_80563BE8;
 extern f32 lbl_80563BEC;
 extern s32 KERNEL_GetTimeMs(void);
@@ -542,7 +542,7 @@ s32 handleToggleSwitchInput(void *obj, s32 event) {
         case 0x125:
             if (objBytes[0x28] == 0) {
                 objBytes[0x28] = 1;
-                *(f32 *)(objBytes + 0x2C) = (f32)KERNEL_GetTimeMs() / lbl_80563BD8;
+                *(f32 *)(objBytes + 0x2C) = (f32)KERNEL_GetTimeMs() / millisecondsPerSecond;
             }
             break;
         case 0x126:
@@ -584,7 +584,7 @@ void fn_80263AB4(void *self) {
     f32 fadeB;
     s32 handle;
 
-    if (nowMs / lbl_80563BD8 - *(f32 *)((u8 *)self + 0x2C) < lbl_80563BE8) {
+    if (nowMs / millisecondsPerSecond - *(f32 *)((u8 *)self + 0x2C) < lbl_80563BE8) {
         fadeA = lbl_80563BD4;
         fadeB = lbl_80563BEC;
         handle = *(s32 *)((u8 *)self + 0x24);
