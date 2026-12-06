@@ -11,7 +11,7 @@ typedef struct {
     /* 0x08 */ char *flagArt;     /* flag icon art */
 } LocaleLanguage;
 
-/* The Locale module's data block (lbl_804230D0): which language's resource is
+/* The Locale module's data block (sLocaleDataBlock): which language's resource is
  * loaded and the message table copied out of it. */
 typedef struct {
     /* 0x00 */ s32 language;     /* loaded language index, -1 = none loaded */
@@ -76,7 +76,7 @@ __declspec(section ".sdata") extern char lbl_80559AF8;
 extern char lbl_8032B224[];
 __declspec(section ".sdata") extern char lbl_80559B00[];
 
-extern int lbl_804230D0;
+extern int sLocaleDataBlock;
 extern char lbl_80423054[];
 extern char lbl_8042F4B8[];
 extern char lbl_8055E048;
@@ -304,14 +304,14 @@ void byteSwapMessageTable(unsigned char *table) {
     }
 }
 
-__declspec(section ".data") extern int lbl_804230D0;
+__declspec(section ".data") extern int sLocaleDataBlock;
 #pragma dont_inline on
 /* Release the language resource archive the Locale module has loaded, if any,
  * and mark that no language is loaded any more.  fn_8012BF24 releases a
  * resource by name; the archive of language n is named by entry n of the
  * Locale language table (lbl_802F8E60). */
 void releaseCurrentLocale(void) {
-#define sLocaleData (*(LocaleData *)&lbl_804230D0)
+#define sLocaleData (*(LocaleData *)&sLocaleDataBlock)
 #define sLocaleLanguages ((LocaleLanguage *)lbl_802F8E60)
     int index = sLocaleData.language;
     if (index >= 0 && (unsigned int)index < 2) {
@@ -323,14 +323,14 @@ void releaseCurrentLocale(void) {
 }
 
 int fn_801302E0(void *arg0) {
-    char *base = (char *)&lbl_804230D0;
+    char *base = (char *)&sLocaleDataBlock;
     int offset, index;
     if (*(void **)(base + 4) != 0) {
         index = 0;
         offset = 0;
         while (index < *(int *)(*(char **)(base + 4) + 0x40)) {
             if (stricmp((const char *)arg0, *(const char **)(*(char **)(base + 4) + offset + 0x44)) == 0)
-                return *(int *)(*(char **)((char *)&lbl_804230D0 + 4) + index * 8 + 0x48);
+                return *(int *)(*(char **)((char *)&sLocaleDataBlock + 4) + index * 8 + 0x48);
             offset += 8;
             index++;
         }
@@ -361,7 +361,7 @@ void fn_801303A8(void) {
     register int *d;
 
     lbl_8055E048 = 1;
-    lbl_804230D0 = -1;
+    sLocaleDataBlock = -1;
     loadLanguageResource(lbl_8055E04C);
     s = (int *)lbl_8042F4B8;
     d = (int *)lbl_80423054;
@@ -394,8 +394,8 @@ void fn_801303A8(void) {
 void fn_80130518(void) {
     /* Reset locale/resource state and clear the locale data buffer. */
     releaseCurrentLocale();
-    *(int *)((char *)&lbl_804230D0 + 4) = 0;
-    memset((char *)&lbl_804230D0 + 8, 0, 0xC350);
+    *(int *)((char *)&sLocaleDataBlock + 4) = 0;
+    memset((char *)&sLocaleDataBlock + 8, 0, 0xC350);
     lbl_8055E048 = 0;
 }
 
@@ -855,7 +855,7 @@ void loadLanguageResource(int langIndex) {
     size = 0;
     buffer = getResourceData(path, 0x4C414E47, &status, &size, 0, &out);
     if (buffer != 0) {
-        data = (char *)&lbl_804230D0;
+        data = (char *)&sLocaleDataBlock;
         memcpy(data + 8, buffer, size);
         releaseResource(buffer);
         if (status == 1) {
@@ -863,12 +863,12 @@ void loadLanguageResource(int langIndex) {
         } else {
             Abend_Log(strings + 0x1C0, path);
         }
-        *(char **)((char *)&lbl_804230D0 + 4) = (char *)&lbl_804230D0 + 8;
+        *(char **)((char *)&sLocaleDataBlock + 4) = (char *)&sLocaleDataBlock + 8;
     } else {
         Abend_Log(strings + 0x1D4, path);
     }
     refreshMessageCache(strings + 0x2F4);
-    lbl_804230D0 = langIndex;
+    sLocaleDataBlock = langIndex;
 }
 #pragma scheduling on
 #pragma use_lmw_stmw on
