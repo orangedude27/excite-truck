@@ -1221,10 +1221,11 @@ int controlExists(int *__restrict control) {
     extern char sUnhandledAxisMsg[];
     extern void Panic(const char *, ...);
 
+    /* control[0]: binding type, control[1]: controller index, control[2]: axis/button code. */
     int inputType = control[0];
     int deviceIndex = control[1];
-    struct ControlState *entry = &((struct ControlState *)gControllerConfig)[deviceIndex];
-    struct ControlFlags flags = entry->flags;
+    struct ControlState *deviceEntry = &((struct ControlState *)gControllerConfig)[deviceIndex];
+    struct ControlFlags flags = deviceEntry->flags;
 
     if (inputType == 4) {
         return (flags.axisMask >> 15) & 1;
