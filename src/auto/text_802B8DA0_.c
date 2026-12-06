@@ -244,7 +244,7 @@ extern char lbl_8034A990[];
  */
 extern "C" void *acquireRoadRecord(int road) {
     struct RoadRecord {
-        float value;    /* set to lbl_80564CC4 here, overwritten by the caller */
+        float value;    /* set to lbl_80564CC4 (0.5f) here, overwritten by the caller */
         float texScaleV;
         int prio;
     };
