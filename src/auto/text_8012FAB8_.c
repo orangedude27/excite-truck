@@ -93,7 +93,7 @@ extern int lbl_8055E04C;
 extern char *lbl_8055E050;
 extern int fn_8012BF24(void *);
 extern int stricmp(const char *, const char *);
-void fn_8012FAB8(void *arg0)
+void refreshMessageCache(void *arg0)
 {
   char *srcBase;
   char *dstBase;
@@ -829,7 +829,7 @@ extern void *getResourceData(const char *, unsigned int, unsigned int *, int *, 
 extern void releaseResource(void *);
 extern void queueAndWaitForResourceSet(void *);
 extern void Abend_Log(const char *, ...);
-extern void fn_8012FAB8(void *);
+extern void refreshMessageCache(void *);
 extern void bumpCacheGeneration(void);
 extern void *memcpy(void *, const void *, unsigned int);
 extern char lbl_8032B028[];
@@ -867,7 +867,7 @@ void loadLanguageResource(int langIndex) {
     } else {
         Abend_Log(strings + 0x1D4, path);
     }
-    fn_8012FAB8(strings + 0x2F4);
+    refreshMessageCache(strings + 0x2F4);
     lbl_804230D0 = langIndex;
 }
 #pragma scheduling on
