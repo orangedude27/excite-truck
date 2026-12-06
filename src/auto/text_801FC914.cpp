@@ -3,7 +3,7 @@
 #include <types.h>
 
 // A named pool of "path" objects (props spawned along a track). The manager keeps
-// up to 8 pools in a table at lbl_8055EC98 (pool count at +0x2C0). Each pool hands
+// up to 8 pools in a table at gPathPoolTable (pool count at +0x2C0). Each pool hands
 // objects out from its unused[] list and tracks handed-out ones in inUse[].
 struct PathPool {
     char name[0x10];  // +0x00: pool name, matched with stricmp
@@ -104,7 +104,7 @@ struct DronePoolTable {
 extern "C" void releaseDroneToPool(void*);
 class SHMainMenu { public: ~SHMainMenu(); };
 extern "C" {
-extern void* lbl_8055EC98;
+extern void* gPathPoolTable;
 extern void* s_dronePoolTable;
 extern const char sLinearPathTMHName[];
 extern const char lbl_8033B638[];
@@ -1523,7 +1523,7 @@ extern "C" void restockPathObject(void *object) {
     // Return a path object to the pool named by its first field: find that pool,
     // remove the object from the pool's in-use list, and push it back onto the
     // unused list. Logs (and carries on) if the pool or the in-use slot is missing.
-    PathPool *pool = (PathPool *)lbl_8055EC98;
+    PathPool *pool = (PathPool *)gPathPoolTable;
     char *name = *(char **)object;
     int i = 0;
     PathPool *scan = pool;
@@ -1570,7 +1570,7 @@ void spawnPathProp(void *arg0) {
     // global pool table, take a random object off that pool's unused list, initialize
     // it from the entry's source object and add it to the pool's in-use list.
     PathSpawnEntry *entry = (PathSpawnEntry *)arg0;
-    PathPool *pool = (PathPool *)lbl_8055EC98;
+    PathPool *pool = (PathPool *)gPathPoolTable;
     int i = 0;
     PathPool *scan = pool;
     while (i < ((PathPoolTable *)pool)->poolCount) {
@@ -1746,7 +1746,7 @@ extern "C" void fn_801FF2B8(void* manager, int record, int name) {
 
 /* Install a path-pool table as the global one and reset its pool count to zero. */
 extern "C" void fn_801FF354(void *poolTable) {
-#define s_pathPoolTable lbl_8055EC98
+#define s_pathPoolTable gPathPoolTable
     s_pathPoolTable = poolTable;
     *(int *)((char *)poolTable + 0x2C0) = 0;
 #undef s_pathPoolTable
@@ -1755,7 +1755,7 @@ extern "C" void fn_801FF354(void *poolTable) {
 extern "C" void* fn_801FF364(void* pool, int shouldFree) {
     /* Clear the global path-pool pointer; optionally free the pool object. */
     if (pool != 0) {
-        lbl_8055EC98 = 0;
+        gPathPoolTable = 0;
         if (shouldFree > 0) {
             fn_80128668(pool);
         }
