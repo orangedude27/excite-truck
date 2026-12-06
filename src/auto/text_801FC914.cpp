@@ -1481,40 +1481,41 @@ extern "C" int stricmp(const char*, const char*);
 extern "C" int fn_80129D18(int, int = 0);
 void initSpawnedDrone(void*, void*);
 void fn_801FD024(void*, void*);
+/* Take one object out of the named drone pool in the global pool table: pick a
+   random unused entry, move it onto the pool's in-use list, and initialize it.
+   Panics if no pool has that name. Counterpart of releaseDroneToPool. */
 extern "C" void spawnDroneFromPool(void *poolName) {
-    // Find the named pool entry in the global pool table (s_dronePoolTable), pick a
-    // random free object from it, move that object to the used list, and initialize it.
-    char *base = (char *)s_dronePoolTable;
+    char *table = (char *)s_dronePoolTable;
     int i = 0;
-    char *item = base;
+    char *entry = table;
     char *name = (char *)poolName;
-    while (i < *(int *)(base + 0x4C0)) {
-        if (stricmp(name, item) == 0) {
-            base += i * 0x98;
+    while (i < DMGR_POOL_TABLE_COUNT(table)) {
+        if (stricmp(name, entry) == 0) {
+            table += i * DMGR_POOL_SIZE;
             goto found;
         }
-        item += 0x98;
+        entry += DMGR_POOL_SIZE;
         i++;
     }
-    base = 0;
+    table = 0;
 found:
-    if (base == 0) {
-        Abend_Panic(lbl_8033B84C, name);
+    if (table == 0) {
+        Abend_Panic(lbl_8033B84C /* "path: could not find pool %s" */, name);
     }
-    int count = *(int *)(base + 0x90);
+    int count = *(int *)(table + DMGR_POOL_UNUSED_COUNT);
     if (count > 0) {
         int index = fn_80129D18(0, count);
-        int selected = *(int *)(base + 0x10 + index * 4);
+        int selected = *(int *)(table + DMGR_POOL_UNUSED + index * 4);
         int j = index + 1;
-        int *p = (int *)(base + j * 4);
-        for (; j < *(int *)(base + 0x90); j++, p++) {
+        int *p = (int *)(table + j * 4);
+        for (; j < *(int *)(table + DMGR_POOL_UNUSED_COUNT); j++, p++) {
             p[3] = p[4];
         }
-        *(int *)(base + 0x90) -= 1;
+        *(int *)(table + DMGR_POOL_UNUSED_COUNT) -= 1;
         initSpawnedDrone((void *)selected, name);
-        int c2 = *(int *)(base + 0x94);
-        *(int *)(base + 0x50 + c2 * 4) = selected;
-        *(int *)(base + 0x94) = c2 + 1;
+        int inUseCount = *(int *)(table + DMGR_POOL_INUSE_COUNT);
+        *(int *)(table + DMGR_POOL_INUSE + inUseCount * 4) = selected;
+        *(int *)(table + DMGR_POOL_INUSE_COUNT) = inUseCount + 1;
     }
 }
 
