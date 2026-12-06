@@ -51,7 +51,7 @@ extern void *fn_8016CEC0(void *, s32);
 extern void fn_8016CEFC(void *);
 extern void *initRingChallengeRoundState(void *);
 extern void *constructRingSetController(void *);
-extern void fn_8016D278(void *);
+extern void initInlineItemList(void *);
 extern void **fn_8016CE9C(void *, void **);
 extern void fn_8016A0B0(void);
 extern void fn_8016C328(void *);
@@ -486,7 +486,7 @@ extern "C" void *createRingChallengeMaster(void *setup) {
     if (master != 0) {
         installBaseVtable((void **)master);
         *(void **)master = lbl_80330990;
-        fn_8016D278(master + 4);
+        initInlineItemList(master + 4);
         constructRingSetController(master + 0x30);
         initRingChallengeRoundState(master + 0xAC);
         gRingChallengeMaster = (s32)master;
@@ -1159,7 +1159,7 @@ extern s32 fn_80204CF0(void);
     return controller;
 }
 #pragma pop
-void fn_8016D278(void *list) {
+void initInlineItemList(void *list) {
     /* Initialize a collection: point its items at the inline storage at +0xC,
      * set the element count (+0x4) to 0 and its capacity (+0x8) to 8. */
     *(u32 *)list = (u32)list + 0xC;
