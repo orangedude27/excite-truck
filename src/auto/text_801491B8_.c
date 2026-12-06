@@ -2471,7 +2471,7 @@ extern "C" void fn_802C6CF8(s32 handle);
 extern "C" void fn_80167838(void);
 extern "C" void shutdownModelSubsystem(void);
 extern "C" void teardownPickupManager(void);
-extern "C" void fn_801777D0(void *obj);
+extern "C" void unregisterPhysicsListener(void *obj);
 extern "C" void fn_801D05B4(void *obj);
 extern "C" void fn_801D0824(void *obj);
 extern "C" s32 lbl_8055E258;
@@ -2592,7 +2592,7 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
         /* the three sub-objects fn_801777CC / fn_801D0590 / fn_801D0800 built */
         subObject = master; if (master) subObject = master+12; fn_801D0824(subObject);
         subObject = master; if (master) subObject = master+8; fn_801D05B4(subObject);
-        subObject = master; if (master) subObject = master+4; fn_801777D0(subObject);
+        subObject = master; if (master) subObject = master+4; unregisterPhysicsListener(subObject);
         /* no manager any more, and the systems fn_80167834 / fn_8016A0B0 started */
         betamasterInstance = 0;
         fn_80167838();
@@ -2659,7 +2659,7 @@ static inline void DeleteItem8014E9C4(char *item) {
 extern "C" void fn_802CAC54(s32);
 extern "C" void fn_802C6CF8(s32);
 extern "C" void fn_80167838(void), shutdownModelSubsystem(void), teardownPickupManager(void);
-extern "C" void fn_801777D0(void *), fn_801D05B4(void *), fn_801D0824(void *);
+extern "C" void unregisterPhysicsListener(void *), fn_801D05B4(void *), fn_801D0824(void *);
 /* pointer array member (data, count, capacity) */
 struct PtrArray8014E9C4 { void **data; s32 count; s32 capacity; };
 static inline void FreeAll8014E9C4(PtrArray8014E9C4 *a) {
@@ -2763,7 +2763,7 @@ extern "C" void *deleteBetaMaster(char *master, s32 shouldFree) {
         /* the three sub-objects fn_801777CC / fn_801D0590 / fn_801D0800 built */
         subObject = master; if (master) subObject = master+12; fn_801D0824(subObject);
         subObject = master; if (master) subObject = master+8; fn_801D05B4(subObject);
-        subObject = master; if (master) subObject = master+4; fn_801777D0(subObject);
+        subObject = master; if (master) subObject = master+4; unregisterPhysicsListener(subObject);
         /* no manager any more, and the systems fn_80167834 / fn_8016A0B0 started */
         betamasterInstance = 0;
         fn_80167838();

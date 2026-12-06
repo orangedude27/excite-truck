@@ -755,7 +755,7 @@ void *destroyBoostMan(BoostMan_801E0710 *self, int shouldDelete) {
         int lineSlot;
         int arrowSlot;
         *(void **)self = &lbl_80339818;
-        fn_801777D0(self);
+        unregisterPhysicsListener(self);
         i = 0;
         offset = 0;
         zero = 0;

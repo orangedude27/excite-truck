@@ -6,7 +6,7 @@ extern void fn_80141558(void *, int, const char *);
 extern char drawInterludeBanner[];
 extern void fn_80128658(void *);
 extern void fn_80128668(void *);
-extern void fn_801777D0(void *);
+extern void unregisterPhysicsListener(void *);
 extern void __dt__Q210JASDrumSet5TPercFv(void *, int);
 extern char lbl_80330ED8[];
 void *fn_80171698(void) {
@@ -104,7 +104,7 @@ void *fn_801717B4(void *self, int shouldDelete) {
         p = self;
         if (self != 0)
             p = &obj->listener;
-        fn_801777D0(p);
+        unregisterPhysicsListener(p);
         i = 0;
         offset = 0;
         zero = 0;
