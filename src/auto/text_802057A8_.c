@@ -10,7 +10,7 @@ extern int GetRacerCount(void);
 extern unsigned char fn_802C2C00(unsigned char);
 extern void fn_80205D5C(void);
 extern int fn_80205964(void);
-extern void fn_80205850(void);
+extern void drawSplitScreenDivider(void);
 extern void fn_80205FCC(void);
 extern void fn_802059C0(void);
 extern int fn_801B8570(void);
@@ -48,7 +48,7 @@ void fn_802057A8(int arg0, int arg1, float arg2, float arg3, float arg4, float a
         arg0, arg1, coords[0], coords[1], coords[2], arg4, arg5);
 }
 /* Initializes/configures a set of 8 parameter entries via fn_802057A8 using constant float globals (-1, 0, 1, 0.005, 0.995), bracketed by setup/teardown calls to fn_802C8CBC/DBC/E48/D74. */
-void fn_80205850(void) {
+void drawSplitScreenDivider(void) {
     fn_802C8CBC(-1);
     beginDrawListPass(0x20);
     fn_802057A8(-1, 0, lbl_80563194, lbl_805631A8, lbl_805631A8, lbl_805631A8);
@@ -390,7 +390,7 @@ void fn_8020625C(void) {
         previousState = fn_802C2C00(0);
         fn_80205D5C();
         if (fn_80205964() != 0) {
-            fn_80205850();
+            drawSplitScreenDivider();
             fn_80205FCC();
         }
         fn_802059C0();
@@ -406,7 +406,7 @@ extern int GetRacerCount(void);
 extern unsigned char fn_802C2C00(unsigned char);
 extern void fn_80205D5C(void);
 extern int fn_80205964(void);
-extern void fn_80205850(void);
+extern void drawSplitScreenDivider(void);
 extern void fn_80205FCC(void);
 extern void fn_802059C0(void);
 extern int fn_801B8570(void);
