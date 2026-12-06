@@ -421,9 +421,9 @@ static void bta_dm_pm_timer_cback(void *p_tle)
 }
 
 /* BTM power-mode status callback: cancel any pending PM timer armed for this
- * peer, and on a successful (hci_status == 0) transition to ACTIVE drop the
- * peer back to active mode; on a failed ACTIVE attempt, record the failed
- * park/sniff modes and retry bta_dm_pm_set_mode so it picks a different mode. */
+ * peer; on a successful (hci_status == 0) ACTIVE result re-run the mode
+ * selection, and on a failed ACTIVE attempt record the failed park/sniff
+ * modes in the device list and retry bta_dm_pm_set_mode so it picks another. */
 void bta_dm_pm_btm_status(tBTA_DM_MSG *p_data)
 {
 	UINT8 i;
