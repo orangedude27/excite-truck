@@ -75,7 +75,7 @@ extern "C" void* __ct__Q36nw4hbm3lyt7PictureFPCQ46nw4hbm3lyt3res7PictureRCQ36nw4
     extern void Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(void*, const void*, u8);
     extern void* MEMAllocFromAllocator(void*, u32);
     extern void* __ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet(void*, const void*, const void*);
-    extern u8 fn_800D7F6C[];
+    extern u8 __ct__Q36nw4hbm2ut5ColorFv[];
     extern u8 fn_800D2DD4[];
     extern u8 lbl_80320408[];
     extern u8 lbl_80320320[];
@@ -91,7 +91,7 @@ extern "C" void* __ct__Q36nw4hbm3lyt7PictureFPCQ46nw4hbm3lyt3res7PictureRCQ36nw4
 
     __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(this_, res);
     *(void**)self = sPictureVTable;
-    fn_8002F53C(self + 0xD4, fn_800D7F6C, sTexCoordDtor, 4, 4);
+    fn_8002F53C(self + 0xD4, __ct__Q36nw4hbm2ut5ColorFv, sTexCoordDtor, 4, 4);
     fn_800D5978(self + 0xE4);
     count = 8;
     if (picture[0x5E] <= 8) count = picture[0x5E];
@@ -158,7 +158,7 @@ extern "C" void fn_800DC918(void *picture, void *tplPalette) {
 extern "C" void SetTextureNum__Q36nw4hbm3lyt8MaterialFUc(void*, u8);
 extern "C" void SetTexture__Q36nw4hbm3lyt8MaterialFUcRC9_GXTexObj(void*, u8, const void*);
 extern "C" void SetTexCoordGenNum__Q36nw4hbm3lyt8MaterialFUc(void*, u8);
-extern "C" void* fn_800D9344(void*);
+extern "C" void* GetTexCoordGenAry__Q36nw4hbm3lyt8MaterialFv(void*);
 extern "C" void SetSize__Q46nw4hbm3lyt6detail11TexCoordAryFUc(void*, u8);
 extern "C" void GetTextureSize__Q36nw4hbm3lyt6detailFPQ36nw4hbm3lyt8MaterialUc(f32*, void*, u8);
 extern "C" u8 lbl_8032036C[], lbl_80320504[], lbl_80320538[];
@@ -200,7 +200,7 @@ extern "C" void Append__Q36nw4hbm3lyt7PictureFRC9_GXTexObj(void *picture, const 
             (const char *)sAssertFile_material, 0xB4, (const char *)sAssertTexCoordGen);
     }
     {
-        u8 *tc = (u8 *)fn_800D9344(material) + (u8)texIndex * 4;
+        u8 *tc = (u8 *)GetTexCoordGenAry__Q36nw4hbm3lyt8MaterialFv(material) + (u8)texIndex * 4;
         tc[0] = ((u8 *)&packed)[0];
         tc[1] = ((u8 *)&packed)[1];
         tc[2] = ((u8 *)&packed)[2];

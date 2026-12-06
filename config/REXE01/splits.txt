@@ -1122,28 +1122,13 @@ auto/text_800D58C4.cpp:
 	.text       start:0x800D58C4 end:0x800D6F30
 
 revolution/HBM/nw4hbm/lyt/lyt_layout.cpp:
-	.text       start:0x800D6F30 end:0x800D7698
-
-auto/text_800D7698.cpp:
-	.text       start:0x800D7698 end:0x800D7A2C
-
-revolution/HBM/nw4hbm/lyt/lyt_layout_2.cpp:
-	.text       start:0x800D7A2C end:0x800D7C54
-
-auto/text_800D7C54.cpp:
-	.text       start:0x800D7C54 end:0x800D7F98
+	.text       start:0x800D6F30 end:0x800D7C54
 
 revolution/HBM/nw4hbm/lyt/lyt_material.cpp:
-	.text       start:0x800D7F98 end:0x800D86F0
+	.text       start:0x800D7C54 end:0x800DB3D8
 
-auto/text_800D86F0.cpp:
-	.text       start:0x800D86F0 end:0x800D9590
-
-revolution/HBM/nw4hbm/lyt/lyt_material_2.cpp:
-	.text       start:0x800D9590 end:0x800D9844
-
-auto/text_800D9844.cpp:
-	.text       start:0x800D9844 end:0x800DB964
+auto/text_800DB3D8.cpp:
+	.text       start:0x800DB3D8 end:0x800DB964
 
 revolution/HBM/nw4hbm/lyt/lyt_pane.cpp:
 	.text       start:0x800DB964 end:0x800DC204
@@ -1198,10 +1183,10 @@ revolution/HBM/nw4hbm/snd/snd_AxVoice.cpp:
 	.text       start:0x800E4A20 end:0x800E519C
 
 auto/text_800E519C.cpp:
-	.text       start:0x800E519C end:0x800E7438
+	.text       start:0x800E519C end:0x800E7088
 
 revolution/HBM/nw4hbm/snd/snd_AxVoice_2.cpp:
-	.text       start:0x800E7438 end:0x800E7F40
+	.text       start:0x800E7088 end:0x800E7F40
 
 auto/text_800E7F40.cpp:
 	.text       start:0x800E7F40 end:0x800E82E0
@@ -1313,13 +1298,7 @@ auto/text_800F41D0.cpp:
 	.text       start:0x800F41D0 end:0x800F506C
 
 revolution/HBM/nw4hbm/snd/snd_SoundArchivePlayer.cpp:
-	.text       start:0x800F506C end:0x800F6490
-
-auto/text_800F6490.cpp:
-	.text       start:0x800F6490 end:0x800F7700
-
-revolution/HBM/nw4hbm/snd/snd_SoundArchivePlayer_2.cpp:
-	.text       start:0x800F7700 end:0x800F7FEC
+	.text       start:0x800F506C end:0x800F7FEC
 
 auto/text_800F7FEC.cpp:
 	.text       start:0x800F7FEC end:0x800F88EC
