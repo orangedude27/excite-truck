@@ -279,7 +279,7 @@ __declspec(section ".sdata") extern char gPropColor[];
  __declspec(section ".sdata") extern char gPropUl[];
  __declspec(section ".sdata") extern char gPropUr[];
  __declspec(section ".sdata") extern char gPropLl[];
- __declspec(section ".sdata") extern char lbl_8055B198[];
+ __declspec(section ".sdata") extern char gPropLr[];
  extern float lbl_80562FB0;
  extern float lbl_80562FB8;
  extern void buildClothCornerVertex(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *);
@@ -451,14 +451,14 @@ extern "C" int fn_801F52BC(void *self, int sourceId, int outBuf, int outMax) {
     if (object->get(gPropUl) == 0 ||
         object->get(gPropUr) == 0 ||
         object->get(gPropLl) == 0 ||
-        object->get(lbl_8055B198) == 0) {
+        object->get(gPropLr) == 0) {
         Abend_Panic(base + 0xE8);
     }
 
     ((void (*)(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *))buildClothCornerVertex)((Vertex_801F4F9C *)setupOut, (DummyObj_801F4F9C *)object->get(gPropUl), (const float *)context);
     ((void (*)(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *))buildClothCornerVertex)((Vertex_801F4F9C *)((char *)setupOut + 0x18), (DummyObj_801F4F9C *)object->get(gPropUr), (const float *)context);
     ((void (*)(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *))buildClothCornerVertex)((Vertex_801F4F9C *)((char *)setupOut + 0x30), (DummyObj_801F4F9C *)object->get(gPropLl), (const float *)context);
-    ((void (*)(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *))buildClothCornerVertex)((Vertex_801F4F9C *)((char *)setupOut + 0x48), (DummyObj_801F4F9C *)object->get(lbl_8055B198), (const float *)context);
+    ((void (*)(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *))buildClothCornerVertex)((Vertex_801F4F9C *)((char *)setupOut + 0x48), (DummyObj_801F4F9C *)object->get(gPropLr), (const float *)context);
 
     if (((int (*)(void *, int, void *, int))fn_801F52BC)(
             getterObject, (int)(base + 0x114), (char *)setupOut + 0x60, 4) == 0) {
