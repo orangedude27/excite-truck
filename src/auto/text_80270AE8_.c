@@ -109,7 +109,7 @@ extern unsigned char lbl_8055F55A;
 extern const char lbl_8055C59C[4];
 extern const char lbl_80346D90[];
 extern const char lbl_80346DC8[];
-extern char lbl_8049EDC8[];
+extern char cameraRegionDefs[];
 extern int fn_801B526C(void);
 extern void fn_80136414(void *, void *, int);
 extern int fn_801363A0(void *, void *);
@@ -184,10 +184,10 @@ void clearCameraSlotTable(void) {
 #pragma scheduling invalid_target
 void buildCameraSlotTable(void *context, int options) {
     /* Dump the debug record list: print a header, then for each of lbl_8055F550 0x60-byte records
-       at lbl_8049EDC8 store its pointer into a 0x1C-byte slot of the table at lbl_8049F9D8,
+       at cameraRegionDefs store its pointer into a 0x1C-byte slot of the table at lbl_8049F9D8,
        optionally printing each record's detail via computeCameraSlotAim when bit 8 of options is set. */
     extern char lbl_80346B00[];
-    extern char lbl_8049EDC8[];
+    extern char cameraRegionDefs[];
     extern char lbl_8049F9D8[];
     extern int lbl_8055F550;
     extern unsigned char cameraDebugFlag;
@@ -205,7 +205,7 @@ void buildCameraSlotTable(void *context, int options) {
     printDetails = (options >> 8) & 1;
     cameraDebugFlag = printDetails;
     DBPrintf_80270B00(strings + 0x1E0, recordCount);
-    record = lbl_8049EDC8;
+    record = cameraRegionDefs;
     table = lbl_8049F9D8;
     options = 0;
     while (options < lbl_8055F550) {
@@ -222,7 +222,7 @@ void buildCameraSlotTable(void *context, int options) {
     }
     if (lbl_8055F554 == 0) {
         DBPrintf_80270B00(strings + 0x224);
-        *(int *)lbl_8049F9D8 = (int)lbl_8049EDC8;
+        *(int *)lbl_8049F9D8 = (int)cameraRegionDefs;
         if (printDetails != 0)
             computeCameraSlotAim(lbl_8049F9D8, context);
         lbl_8055F554 = 1;
@@ -415,7 +415,7 @@ int fn_80270EC4(void *arg0, int arg1) {
 /*
  * find_best_region() of the "TV Set 1" camera module: pick the region the
  * subject should be judged by and return its index in the region array
- * lbl_8049EDC8 (stride 0x60), or -1 when there is no region at all.
+ * cameraRegionDefs (stride 0x60), or -1 when there is no region at all.
  *
  * When the table was built with a camera (cameraDebugFlag), the point the camera
  * ray hits is worked out first and left in cameraPeriod, which is what
@@ -499,7 +499,7 @@ int fn_80270EC4(void *arg0, int arg1) {
         }
         return -1;
     }
-    return ((unsigned int)*(char **)((char *)lbl_8049F9D8 + bestIndex * 0x1C) - (unsigned int)lbl_8049EDC8) / 96U;
+    return ((unsigned int)*(char **)((char *)lbl_8049F9D8 + bestIndex * 0x1C) - (unsigned int)cameraRegionDefs) / 96U;
 }
 #pragma cplusplus reset
 #pragma push
@@ -517,7 +517,7 @@ extern const char lbl_8055C5A0[];
     class Iterator { public: virtual void unused(); virtual Item *next(int); };
     extern char lbl_80346B00[];
     extern char lbl_8049A2C8[];
-    extern char lbl_8049EDC8[];
+    extern char cameraRegionDefs[];
     extern const char lbl_8055C59C[4];
     extern const char lbl_8055C5A0[1];
     extern int lbl_8055F548;
@@ -545,7 +545,7 @@ extern const char lbl_8055C5A0[];
     if (fn_8012C33C(rootNode) != 0) {
         iterator = (Iterator *)getValueFile(rootNode);
         cameraTable = lbl_8049A2C8;
-        regionTable = lbl_8049EDC8;
+        regionTable = cameraRegionDefs;
         index = 0;
         while ((node = iterator->next(index)) != 0) {
             if (stricmp(node->getName(), lbl_8055C5A0) == 0) {
