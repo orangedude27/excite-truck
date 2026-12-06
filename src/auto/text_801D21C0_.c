@@ -618,22 +618,38 @@ void fn_801D25BC(void *arg0, void *arg1) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling on
-extern "C" void readSpawnObject(void *arg0, void *arg1) {
-    class Scn {
+/* Fill in the spawn configuration of one event entry (fn_801D2A24 passes the entry's
+ * "spawn" sub-object) from the scene object that carries it: the entry's physics block,
+ * effect id and model handle, then up to 12 "chunkN" child nodes, each with its
+ * offset/throw vectors, spawn mask, optional per-chunk physics block and scale factors. */
+extern "C" void readSpawnObject(void *spawnCfgArg, void *sceneObjArg) {
+#define sChunkCount 0x490 /* entry: number of chunks configured */
+#define sEffectId 0x2C /* entry: "effect_id" of the scene object */
+#define sEffectHandle 0x3C /* entry: loaded effect resource */
+#define sChunkStride 0x5C /* entry: bytes per configured chunk */
+#define sHasPhob 0x40 /* chunk: 1 when it owns a physics block */
+#define sPhobConfig 0x44 /* chunk: its physics block, as readPhobConfig fills it */
+#define sOffsetVec 0x78 /* chunk: "offset" vector */
+#define sThrowVec 0x84 /* chunk: "throw" velocity vector */
+#define sFScale 0x90 /* chunk: "f_scale" */
+#define sRandFScale 0x94 /* chunk: "rand_f_scale" */
+#define sMask 0x98 /* chunk: "mask", a hex string */
+    /* The config-node API of a scene object, by vtable slot. */
+    class SceneObject {
     public:
         virtual void v0();
-        virtual s32 v1(const char *);
+        virtual s32 hasConfig(const char *);
         virtual void v2();
-        virtual void *v3(const char *);
+        virtual void *getConfig(const char *);
         virtual void v4();
         virtual void v5();
-        virtual s32 v6(const char *, s32);
+        virtual s32 getConfigInt(const char *, s32);
         virtual void v7();
-        virtual f32 v8(const char *, f32);
+        virtual f32 getConfigFloat(const char *, f32);
         virtual void v9();
         virtual void v10();
         virtual void v11();
-        virtual Vec v12(const char *, const Vec &);
+        virtual Vec getConfigVec(const char *, const Vec &);
         virtual void v13();
         virtual void v14();
         virtual void v15();
@@ -642,81 +658,83 @@ extern "C" void readSpawnObject(void *arg0, void *arg1) {
         virtual void v18();
         virtual void v19();
         virtual void v20();
-        virtual void *v21(const char *);
+        virtual void *findChild(const char *);
     };
-    char name[32];
-    Vec ret1;
-    Vec def1;
-    Vec init1;
-    Vec ret2;
-    Vec def2;
-    Vec init2;
-    unsigned char *base = lbl_803382A8;
-    Vec *pDef1;
-    Vec *pDef2;
+    char chunkName[32];
+    Vec offsetValue;
+    Vec offsetDefault;
+    Vec offsetInit;
+    Vec throwValue;
+    Vec throwDefault;
+    Vec throwInit;
+    unsigned char *nameBase = lbl_803382A8; /* "phob_config", "effect_id", "rand_f_scale" live here */
+    Vec *offsetDefaultPtr;
+    Vec *throwDefaultPtr;
     float zero;
-    unsigned char *self = (unsigned char *)arg0;
-    Scn *child;
-    unsigned char *entry;
-    if (((s32 (*)(void *, void *))readSpawnMinSpeed)(arg0, arg1)) {
-        Scn *obj = (Scn *)arg1;
-        if (obj->v1((const char *)(base + 0x70)))
-            loadPhobConfigByName(self + 8, obj->v3((const char *)(base + 0x70)));
+    unsigned char *self = (unsigned char *)spawnCfgArg;
+    SceneObject *child;
+    unsigned char *chunk;
+    if (((s32 (*)(void *, void *))readSpawnMinSpeed)(spawnCfgArg, sceneObjArg)) {
+        SceneObject *obj = (SceneObject *)sceneObjArg;
+        /* The entry takes the scene's physics block, or a copy of the whole scene config. */
+        if (obj->hasConfig((const char *)(nameBase + 0x70)))
+            loadPhobConfigByName(self + 8, obj->getConfig((const char *)(nameBase + 0x70)));
         else
-            readPhobConfig(self + 8, arg1);
-        *(int *)(self + 0x2C) = obj->v6((const char *)(base + 0x7C), -1);
-        *(int *)(self + 0x3C) = fn_802C6FC0(obj->v3((const char *)lbl_8055ABE8), 0, 0);
-        *(int *)(self + 0x490) = 0;
+            readPhobConfig(self + 8, sceneObjArg);
+        *(int *)(self + sEffectId) = obj->getConfigInt((const char *)(nameBase + 0x7C), -1);
+        *(int *)(self + sEffectHandle) = fn_802C6FC0(obj->getConfig((const char *)lbl_8055ABE8) /* "model" */, 0, 0);
+        *(int *)(self + sChunkCount) = 0;
         zero = 0.0f;
-        pDef1 = &def1;
-        pDef2 = &def2;
-        while (*(int *)(self + 0x490) < 12) {
-            boundedSprintf(name, 32, (const char *)lbl_8055ABF0, *(int *)(self + 0x490) + 1);
-            if (!obj->v21(name))
+        offsetDefaultPtr = &offsetDefault;
+        throwDefaultPtr = &throwDefault;
+        while (*(int *)(self + sChunkCount) < 12) {
+            boundedSprintf(chunkName, 32, (const char *)lbl_8055ABF0 /* "chunk%d" */, *(int *)(self + sChunkCount) + 1);
+            if (!obj->findChild(chunkName))
                 break;
-            child = (Scn *)obj->v21(name);
-            entry = self + *(int *)(self + 0x490) * 0x5C;
-            init1.x = zero;
-            init1.y = zero;
-            init1.z = zero;
-            def1 = init1;
-            ret1 = child->v12((const char *)lbl_8055ABF8, *pDef1);
-            *(float *)(entry + 0x78) = ret1.x;
-            *(float *)(entry + 0x7C) = ret1.y;
-            *(float *)(entry + 0x80) = ret1.z;
-            init2.x = zero;
-            init2.y = zero;
-            init2.z = zero;
-            def2 = init2;
-            ret2 = child->v12((const char *)lbl_8055AC00, *pDef2);
-            *(float *)(entry + 0x84) = ret2.x;
-            *(float *)(entry + 0x88) = ret2.y;
-            *(float *)(entry + 0x8C) = ret2.z;
-            if (child->v1((const char *)lbl_8055AC08))
-                *(int *)(entry + 0x98) = parseHexString(child->v3((const char *)lbl_8055AC08));
+            child = (SceneObject *)obj->findChild(chunkName);
+            chunk = self + *(int *)(self + sChunkCount) * sChunkStride;
+            offsetInit.x = zero;
+            offsetInit.y = zero;
+            offsetInit.z = zero;
+            offsetDefault = offsetInit;
+            offsetValue = child->getConfigVec((const char *)lbl_8055ABF8 /* "offset" */, *offsetDefaultPtr);
+            *(float *)(chunk + sOffsetVec) = offsetValue.x;
+            *(float *)(chunk + sOffsetVec + 4) = offsetValue.y;
+            *(float *)(chunk + sOffsetVec + 8) = offsetValue.z;
+            throwInit.x = zero;
+            throwInit.y = zero;
+            throwInit.z = zero;
+            throwDefault = throwInit;
+            throwValue = child->getConfigVec((const char *)lbl_8055AC00 /* "throw" */, *throwDefaultPtr);
+            *(float *)(chunk + sThrowVec) = throwValue.x;
+            *(float *)(chunk + sThrowVec + 4) = throwValue.y;
+            *(float *)(chunk + sThrowVec + 8) = throwValue.z;
+            if (child->hasConfig((const char *)lbl_8055AC08 /* "mask" */))
+                *(int *)(chunk + sMask) = parseHexString(child->getConfig((const char *)lbl_8055AC08));
             else
-                *(int *)(entry + 0x98) = -1;
-            bool hasPhob = child->v21((const char *)(base + 0x70)) != 0;
-            if (hasPhob) {
-                readPhobConfig(entry + 0x44, child->v21((const char *)(base + 0x70)));
-                entry[0x40] = 1;
+                *(int *)(chunk + sMask) = -1;
+            bool hasPhobConfig = child->findChild((const char *)(nameBase + 0x70)) != 0;
+            if (hasPhobConfig) {
+                readPhobConfig(chunk + sPhobConfig, child->findChild((const char *)(nameBase + 0x70)));
+                chunk[sHasPhob] = 1;
             } else
-                entry[0x40] = 0;
-            *(float *)(entry + 0x90) = child->v8((const char *)lbl_8055AC10, 1.0f);
-            *(float *)(entry + 0x94) = child->v8((const char *)(base + 0x88), 0.0f);
-            ++*(int *)(self + 0x490);
+                chunk[sHasPhob] = 0;
+            *(float *)(chunk + sFScale) = child->getConfigFloat((const char *)lbl_8055AC10 /* "f_scale" */, 1.0f);
+            *(float *)(chunk + sRandFScale) = child->getConfigFloat((const char *)(nameBase + 0x88), 0.0f);
+            ++*(int *)(self + sChunkCount);
         }
-        if (*(int *)(self + 0x490) < 1) {
+        /* A scene object without chunk children still gets one default chunk. */
+        if (*(int *)(self + sChunkCount) < 1) {
             float z = lbl_80562A90;
-            *(int *)(self + 0x98) = -1;
-            *(float *)(self + 0x78) = z;
-            *(float *)(self + 0x7C) = z;
-            *(float *)(self + 0x80) = z;
-            *(int *)(self + 0x490) = 1;
+            *(int *)(self + sMask) = -1;
+            *(float *)(self + sOffsetVec) = z;
+            *(float *)(self + sOffsetVec + 4) = z;
+            *(float *)(self + sOffsetVec + 8) = z;
+            *(int *)(self + sChunkCount) = 1;
         }
     } else {
-        *(int *)(self + 0x3C) = -1;
-        *(int *)(self + 0x490) = 0;
+        *(int *)(self + sEffectHandle) = -1;
+        *(int *)(self + sChunkCount) = 0;
     }
 }
 #pragma scheduling on
