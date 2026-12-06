@@ -101,7 +101,7 @@ void *fn_802D7600(void *requesterName) {
 #pragma pop
 
 /* drgc texture format ids: the word at +0x00 of the source texture record that
- * DRTEXPLACEHOLDER (fn_802D8E9C) switches on to pick a creator.  The 0x40.. run
+ * DRTEXPLACEHOLDER (drCreateTexture) switches on to pick a creator.  The 0x40.. run
  * is the set the game ships content in; the small ids are the older spelling of
  * the same formats that switch still accepts (0 C4, 1 C8, 2 RGB565, 3 RGBA8,
  * 0x10/0x11 CMPR+I4, 0x17 CMPR).  The GX format each one is built in is noted. */
@@ -134,7 +134,7 @@ typedef struct DrTlutObj {
 
 /* One slot of the drgc texture table (sDrTexRecordPool, 0xF4 bytes per slot;
  * fn_802D7600 hands out a free one and drTexRecordFree frees it): the runtime
- * texture record the DRTEXPLACEHOLDER (fn_802D8E9C) format creators build.
+ * texture record the DRTEXPLACEHOLDER (drCreateTexture) format creators build.
  * Only the fields this TU touches are named; the two GX object pairs are 0x40
  * and 0xC bytes apart, matching GXInitTexObj()/GXInitTlutObj(). */
 #define DRTEX_SLOT_COUNT 0x1C2 /* number of DrTexRecord slots in sDrTexRecordPool */
@@ -881,7 +881,7 @@ extern void *fn_802D7D98(void *, void *);
 /* Create a texture for the named source record: dispatch on its drgc format id
    (enum DrTexFormat) to the matching creator, log an error for an unknown id,
    then flush the finished texture and return it. */
-/* Create a drgc texture for the named source record by dispatching on its format id to the matching creator, logging unknown formats, then flush and return the texture. */ void *fn_802D8E9C(const void *source, void *nameArg) {
+/* Create a drgc texture for the named source record by dispatching on its format id to the matching creator, logging unknown formats, then flush and return the texture. */ void *drCreateTexture(const void *source, void *nameArg) {
     void *texture = 0;
     int format = *(const int *)source;
     void *name = nameArg;
@@ -1062,7 +1062,7 @@ void fn_802D92B8(void *lightmap) {
  * texel image, re-split the source RGBA8888 palette into the record's RGB565
  * and alpha CLUTs when it has one (fn_802D78D4, entry count from the primary
  * tlut object) and flush both palettes, then invalidate GX's whole texture
- * cache.  DRTEXPLACEHOLDER (fn_802D8E9C) calls it on whatever its format
+ * cache.  DRTEXPLACEHOLDER (drCreateTexture) calls it on whatever its format
  * creator returned, including the 0 it returns on an unknown format. */
 void fn_802D9340(void *record) {
     DrTexRecord *tex = (DrTexRecord *)record;

@@ -9,7 +9,7 @@ unsigned short OSGetFontEncode(void);
 int OSInitFont(void);
 int fn_801282EC(int);
 int fn_801284E8(const void *, int);
-int fn_802D8E9C(void *, void *);
+int drCreateTexture(void *, void *);
 void *OSGetFontTexture(void *, int *, int *, int *, int *);
 int Abend_Log(const char *, ...);
 void *memset(void *, int, unsigned int);
@@ -63,7 +63,7 @@ void fn_802DACD4(void) {
   *(int *)cfg2=0;
   *(int *)(cfg2+4)=lbl_8055FE7C;
   *(void **)(config+0x2c)=cfg2;
-  lbl_8055FE80=fn_802D8E9C(config,lbl_8055D138);
+  lbl_8055FE80=drCreateTexture(config,lbl_8055D138);
  }
 }
 #pragma pop

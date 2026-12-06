@@ -11,7 +11,7 @@ extern void *jumptable_8034B794[];
 extern char lbl_8034B618[];
 extern int defaultTextureName;
 extern int DrawList_isOutsideScene(void);
-extern int fn_802D8E9C(void *, unsigned int);
+extern int drCreateTexture(void *, unsigned int);
 extern int lbl_8055D038;
 extern int lbl_8055D040;
 extern int operatorNewArray(int, int *);
@@ -247,7 +247,7 @@ int fn_802CA3F4(void *arg0, int arg1, int arg2, int arg3, int arg4) {
     if (DrawList_isOutsideScene() == 0 && (unsigned int)textureName != (unsigned int)defaultTextureName)
         Abend_Log(lbl_8034B618, textureName);
     fn_802CA3F4(request, textureDesc, isRenderTarget == 1 ? 3 : 1, createParam, param4);
-    return fn_802D8E9C(request, textureName);
+    return drCreateTexture(request, textureName);
 }
 #pragma dont_inline reset
 #pragma use_lmw_stmw on
@@ -638,7 +638,7 @@ void texSelectSlot(register int slotIndex) {
 extern int DrawList_isOutsideScene(void);
 extern void Abend_Log(const char *, ...);
 extern int fn_802CA3F4(void *, int, int, int, int);
-extern int fn_802D8E9C(void *, unsigned int);
+extern int drCreateTexture(void *, unsigned int);
 extern char lbl_8034B618[];
 extern char lbl_8034B538[];
 extern void *jumptable_8034B794[];
