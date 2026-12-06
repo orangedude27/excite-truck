@@ -155,7 +155,7 @@ extern f32 lbl_80561A30;
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
-void firePendingTriggers(void *triggerMaster) {
+/* For every deity slot, fires each pending trigger whose threshold that deity clears and whose area contains it: spawns the effect at the trigger's scaled position and marks it fired. */ void firePendingTriggers(void *triggerMaster) {
     /* For every deity slot, fire each pending trigger whose threshold that deity clears: spawn its effect at the trigger's scaled position and mark it fired. */
     s32 deityCount;
     u8 *trigger;
