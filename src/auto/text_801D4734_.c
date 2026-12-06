@@ -2983,7 +2983,7 @@ void *fn_801D7C6C(void) {
 }
 
 /* A WorldMorph_ASE action-sequence element.  fn_801D7C80 starts the blend by
- * stamping startTime and copying fromValue/toValue; fn_801D7D20 steps it;
+ * stamping startTime and copying fromValue/toValue; stepWorldMorphAse steps it;
  * fn_801D7E54 restores it.  Values blend from fromValue to toValue over
  * duration ticks after a delay, and go to a terrain morph group or an
  * indexed audio parameter. */
@@ -3002,7 +3002,7 @@ struct WorldMorphAse {
 };
 
 /* Return the current state of a WorldMorph_ASE action-sequence element (the
- * state() slot at vtable+0x18); fn_801D7C80 starts it and fn_801D7D20 steps it. */
+ * state() slot at vtable+0x18); fn_801D7C80 starts it and stepWorldMorphAse steps it. */
 int fn_801D7C78(struct WorldMorphAse *element) {
     return element->state;
 }
@@ -3037,7 +3037,7 @@ int fn_801D7C80(void *object, int direction) {
     return 0;
 }
 
-void fn_801D7D20(void *arg0) {
+void stepWorldMorphAse(void *arg0) {
     /* Advance a running WorldMorph_ASE element: blend its saved start value
      * toward its end value over the element's duration, apply the result to
      * the chosen morph group or audio parameter, then mark it finished. */
