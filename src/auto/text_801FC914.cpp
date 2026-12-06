@@ -23,7 +23,7 @@ struct PathPoolTable {
 #define PATH_POOL_OBJECT_MAX     8  /* objects per pool */
 
 // One entry of a path spawner's list (the spawner object keeps 4 of them at +4,
-// count at +0x94; fn_801FE88C fills one from the archive). fn_801FEDA4 spawns a
+// count at +0x94; fillPathSpawnEntry fills one from the archive). fn_801FEDA4 spawns a
 // prop from the pool named here, restockPathObject hands it back.
 struct PathSpawnEntry {
     void *source;          // +0x00: object to place the prop at (position +0x10, quaternion +0x1C)
@@ -1226,7 +1226,7 @@ extern "C" void fn_801FE448(void *spawners) {
 #pragma pop
 extern "C" void DrawModelInstance(int);
 float randFloatInRange(int, void *, float, float);
-extern "C" int fn_801FE88C(void *, void *);
+extern "C" int fillPathSpawnEntry(void *, void *);
 extern const char lbl_8033B638[];
 extern const char lbl_8033B654[];
 extern char lbl_8033B760[];
@@ -1318,7 +1318,7 @@ extern "C" void fn_801FE708(void *container, void *entry) {
     count = *(int *)((char *)container + 0x94);
     char *slot = (char *)container + count * 0x24;
     *(char **)(slot + 4) = pathData;
-    fn_801FE88C(container, slot + 4);
+    fillPathSpawnEntry(container, slot + 4);
     ++*(int *)((char *)container + 0x94);
 #undef hermitePathLimitMsg
 }
@@ -1362,7 +1362,7 @@ extern const char lbl_8055B3D8[7];
 extern "C" void* fn_802AE414(int);
 extern "C" char* strncpy(char*, const char*, unsigned long);
 #pragma use_lmw_stmw off
-extern "C" int fn_801FE88C(void *unused, void *outRec) {
+extern "C" int fillPathSpawnEntry(void *unused, void *outRec) {
     // Look up an object by ID from outRec, read its name and configuration fields
     // (including optional float parameters when type == 1), and write them into outRec.
     struct Obj {
