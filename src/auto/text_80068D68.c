@@ -2363,8 +2363,6 @@ void fn_8006A7D0(s32 arg0, s32 arg1) {
 
 void wudShutdown(void) {
     extern char wudShutdownLogMsg[];
-    /* wudCB fields used here: 0xC..0x10 discovery state, 0x11 shutdown substate,
-       0x66A connectable, 0x66B discoverable, 0x688 AFH disable channel, 0x690 shutdown alarm. */
     u8 *wudControl = wudCB;
     BOOL interrupts;
     BOOL savedInterrupts;
@@ -2375,7 +2373,6 @@ void wudShutdown(void) {
     /* Shut down WUD: log, clear visibility flags, stop discovery, and schedule the shutdown alarm. */
     DBPrintf_8006CFA8(wudShutdownLogMsg);
 
-    /* Hide the console from discovery (connectable/discoverable flags). */
     interrupts = OSDisableInterrupts();
     wudControl[0x66B] = 0;
     wudControl[0x66A] = 0;
@@ -2383,8 +2380,6 @@ void wudShutdown(void) {
 
     BTA_DmSetVisibility(0, 0);
 
-    /* Cancel a pending shutdown alarm unless discovery is already idle
-       (state bytes 0xC/0xD == 0 and 0xF/0x10 == 4). */
     savedInterrupts = OSDisableInterrupts();
     interrupts = OSDisableInterrupts();
     if (wudControl[0xC] == 0 && wudControl[0xD] == 0 &&
@@ -2398,8 +2393,6 @@ void wudShutdown(void) {
     if (shouldCancel != 0)
         OSCancelAlarm((OSAlarm *)(wudControl + 0x690));
 
-    /* Arm the periodic shutdown alarm: substate 1, first fire ~10 ms out,
-       repeating every periodTicks; the handler runs wudSaveBtInfo in a fiber. */
     wudControl[0x11] = 1;
     OSCreateAlarm((OSAlarm *)(wudControl + 0x690));
     currentTime = __OSGetSystemTime();
