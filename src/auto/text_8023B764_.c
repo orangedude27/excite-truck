@@ -151,15 +151,18 @@ extern char lbl_80341328[];
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-void MSingle_DoEvent(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    /* Run the single-player event loop ("msingle:do_event()"): initialize a frame context each iteration, enable mirror mode when requested, process/update it, and repeat while active. */
+void MSingle_DoEvent(s32 cupIndex, s32 eventIndex, s32 resultBuffer, s32 mirrorMode, s32 resetFlag) {
+    /* Single-player event loop ("msingle:do_event()"): every iteration fills in a
+       frame record, resets the frame context, sets up and plays the event (querying
+       the mirror-mode option), submits the result and closes the frame, until the
+       loop reports itself inactive. */
     struct Context {
         u8 pad[0x3E4];
-        s32 value;
-        s32 unk;
-        s32 arg3;
-        s32 zero;
-        s32 flags;
+        s32 value;      /* +0x3E4: event state word read by the mirror-mode query */
+        s32 unk_3E8;
+        s32 mirrorMode; /* +0x3EC: the caller's mirror-mode flag */
+        s32 zero;       /* +0x3F0 */
+        s32 flags;      /* +0x3F4: bit 1 set when the mirror-mode query fails */
         u8 trailing[0x40];
     };
     struct Frame {
@@ -170,8 +173,8 @@ void MSingle_DoEvent(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         struct Context context;
     } frame;
     const char *eventResource;
-    s32 wasActive = fn_802ECEEC();
-    if (wasActive != 0)
+    s32 wasEventActive = fn_802ECEEC();
+    if (wasEventActive != 0)
         fn_802ECEC0();
     eventResource = lbl_80341314;
     do {
@@ -182,18 +185,18 @@ void MSingle_DoEvent(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (fn_80204024() != 0)
             fn_8012BF28();
         fn_801E952C(&frame.context);
-        MSingle_BeginEventFrame(&frame.context, arg0, arg1, arg3);
+        MSingle_BeginEventFrame(&frame.context, cupIndex, eventIndex, mirrorMode);
         frame.context.zero = 0;
-        frame.context.arg3 = arg3;
-        if (isMirrorModeEnabled(arg3, frame.context.value) != 0) {
+        frame.context.mirrorMode = mirrorMode;
+        if (isMirrorModeEnabled(mirrorMode, frame.context.value) != 0) {
             Abend_Log(lbl_80341328);
             frame.context.flags |= 2;
         }
-        MSingle_RunEventFrame(&frame.context, (void *)arg2, arg4);
+        MSingle_RunEventFrame(&frame.context, (void *)resultBuffer, resetFlag);
         MSingle_EndEventFrame((s32)&frame.context);
     } while (fn_80204024() != 0);
     fn_80129AEC(0);
-    if (wasActive != 0)
+    if (wasEventActive != 0)
         fn_802ECEC4();
 }
 void fn_8023BB0C(void) {
