@@ -859,7 +859,7 @@ extern "C" f32 fn_800E310C(const void *emitter) {
 
 extern "C" int DVDGetDriveStatus(void);
 extern "C" void fn_80031C8C(unsigned short);
-extern "C" void fn_80031C94(unsigned short);
+extern "C" void TRKSetCCMask2(unsigned short);
 extern "C" void fn_80031C9C(unsigned short);
 extern "C" void fn_800E3228(void *arg0)
 {
@@ -1034,7 +1034,7 @@ extern "C" void fn_800E3228(void *arg0)
             break;
 
           case 1:
-            fn_80031C94((unsigned short) value);
+            TRKSetCCMask2((unsigned short) value);
             break;
 
           case 2:

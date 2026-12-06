@@ -859,7 +859,7 @@ extern "C" f32 fn_800E310C(const void *emitter) {
 
 extern "C" int DVDGetDriveStatus(void);
 extern "C" void fn_80031C8C(unsigned short);
-extern "C" void fn_80031C94(unsigned short);
+extern "C" void TRKSetCCMask2(unsigned short);
 extern "C" void fn_80031C9C(unsigned short);
 extern "C" void fn_800E3228(void *arg0)
 {
@@ -1034,7 +1034,7 @@ extern "C" void fn_800E3228(void *arg0)
             break;
 
           case 1:
-            fn_80031C94((unsigned short) value);
+            TRKSetCCMask2((unsigned short) value);
             break;
 
           case 2:
@@ -1208,8 +1208,7 @@ extern "C" void *fn_800E3954(char *self, int count, int columns, int priority, v
     void *node;
     void *voice;
     void *oldVoice;
-    unsigned int interruptState;
-    interruptState = OSDisableInterrupts();
+    unsigned int interruptState = OSDisableInterrupts();
 
     if (*(int *)((char *)self + 0x20) != 0) goto acquire_setup;
     stolen = 0;
@@ -1231,7 +1230,7 @@ steal_voice:
         if (done != 0) done(oldVoice, 2, *(void **)((char *)oldVoice + 0x110));
     }
 stolen_result:
-    if (stolen == 0) {
+    if (!stolen) {
         OSRestoreInterrupts(interruptState);
         return 0;
     }
@@ -1280,8 +1279,8 @@ acquire_setup:
                         column += 1;
                         buffer += 4;
                     }
-                    rowData += 0x10;
                     row++;
+                    rowData += 0x10;
                 }
             }
             node = *(void **)node;
@@ -1316,59 +1315,104 @@ extern "C" void FreeVoice__Q46nw4hbm3snd6detail9AxManagerFPQ46nw4hbm3snd6detail7
 }
 
 #pragma opt_common_subs off
-extern "C" void fn_800E3DDC(void *arg0, void *arg1) {
-    struct Mgr { char pad0[0x14]; char activeList[0xC]; char freeList[0x4]; char pad1[8]; void *head; char pad2[0x6c31 - 0x1c]; unsigned char flag; };
-    register unsigned int outerLevel;
-    register unsigned int level;
-    register void *it1;
-    register void *it2;
-    Mgr *m = (Mgr *)arg0;
-    outerLevel = OSDisableInterrupts();
-    level = OSDisableInterrupts();
-    if (arg1 == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
-    void *link = (char *)arg1 + 0x1A8;
-    Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(m->activeList, link);
-    it1 = (char *)arg0 + 0x24;
-    if (arg1 == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
-    Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode((char *)arg0 + 0x20, &it1, link);
-    OSRestoreInterrupts(level);
-    level = OSDisableInterrupts();
-    if (arg1 == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
-    Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode((char *)arg0 + 0x20, link);
-    void *node = *(void **)((char *)arg0 + 0x18);
-    while (node != (char *)arg0 + 0x18) {
-        if (node == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
-        if (*(int *)((char *)node - 0x84) > *(int *)((char *)arg1 + 0x124)) break;
-        node = *(void **)node;
+extern "C" void fn_800E3DDC(void *arg0, void *arg1)
+{
+  struct Mgr
+  {
+    char pad0[0x14];
+    char activeList[0xC];
+    char freeList[0x4];
+    char pad1[8];
+    void *head;
+    char pad2[0x6c31 - 0x1c];
+    unsigned char flag;
+  };
+  Mgr *m = (Mgr *) arg0;
+  register void *it1;
+  register void *it2;
+  unsigned int outerLevel = OSDisableInterrupts();
+  unsigned int level = (0, OSDisableInterrupts());
+  if (arg1 == 0)
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
+  }
+  void *link = ((char *) arg1) + 0x1A8;
+  Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(m->activeList, link);
+  it1 = ((char *) arg0) + 0x24;
+  if (arg1 == 0)
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, (short) 0x233, lbl_80322130);
+  }
+  Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(((char *) arg0) + 0x20, &it1, link);
+  OSRestoreInterrupts(level);
+  level = OSDisableInterrupts();
+  if (arg1 == 0)
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
+  }
+  Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(((char *) arg0) + 0x20, link);
+  void *node = *((void **) (((char *) arg0) + 0x18));
+  while ((((char *) arg0) + 0x18) != node)
+  {
+    if (node == 0)
+    {
+      Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
     }
-    if (arg1 == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
-    it2 = node;
-    Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode((char *)arg0 + 0x14, &it2, link);
-    OSRestoreInterrupts(level);
-    if (*(unsigned char *)((char *)arg0 + 0x6C31) != 0) {
-        void *n = *(void **)((char *)arg0 + 0x18);
-        while (n != (char *)arg0 + 0x18) {
-            if (n == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
-            if (*(int *)((char *)n - 0x84) != 0xFF) {
-                if (n == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
-                char *base = (char *)n - 0x1A8;
-                char *row = base;
-                int a;
-                int b;
-                for (a = 0; a < *(int *)(base + 0x104); a++) {
-                    char *entry = row;
-                    for (b = 0; b < *(int *)(base + 0x108); b++) {
-                        void *input = *(void **)(entry + 0xC);
-                        if (input != 0) TRKProcessInput(input, 0x10);
-                        entry += 4;
-                    }
-                    row += 0x10;
-                }
-            }
-            n = *(void **)n;
+    if ((*((int *) (((char *) node) - 0x84))) > (*((int *) (((char *) arg1) + 0x124))))
+    {
+      break;
+    }
+    node = *((void **) node);
+  }
+
+  if (arg1 == 0)
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
+  }
+  it2 = node;
+  Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(((char *) arg0) + 0x14, &it2, link);
+  OSRestoreInterrupts(level);
+  if ((*((unsigned char *) (((char *) arg0) + 0x6C31))) != 0)
+  {
+    
+    void *n = *((void **) (((char *) arg0) + 0x18));
+    while (n != (((char *) arg0) + 0x18))
+    {
+      if (n == 0)
+      {
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
+      }
+      if ((*((int *) (((char *) n) - 0x84))) != 0xFF)
+      {
+        int a;
+        if (n == 0)
+        {
+          Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
         }
+        char *base = ((char *) n) - 0x1A8;
+        char *row = base;
+        for (a = 0; a < (*((int *) (base + 0x104))); a++)
+        {
+          char *entry = row;
+          for (a = 0; a < (*((int *) (base + 0x108))); a++)
+          {
+            void *input = *((void **) (entry + 0xC));
+            if (input != 0)
+            {
+              TRKProcessInput(input, 0x10);
+            }
+            entry += 4;
+          }
+
+          row += 0x10;
+        }
+
+      }
+      n = *((void **) n);
     }
-    OSRestoreInterrupts(outerLevel);
+
+  }
+  OSRestoreInterrupts(outerLevel);
 }
 extern "C" void fn_800E402C(void *manager) {
     /* Stop the sound emission manager: clear its active flag inside a critical
@@ -1459,40 +1503,52 @@ extern "C" void UpdateAllVoices__Q46nw4hbm3snd6detail9AxManagerFv(void *manager)
     OSRestoreInterrupts(level);
 }
 #pragma use_lmw_stmw reset
-extern "C" void fn_800E41EC(void) {
-    if ((signed char)lbl_8055DE18 == 0) {
-        fn_800E279C(&lbl_80407F6C);
-        __register_global_object(&lbl_80407F6C, (void *)fn_800E2D74, &lbl_80407F60);
-        lbl_8055DE18 = 1;
+extern "C" void fn_800E41EC(void)
+{
+  { s32 one = 1;
+  if (((signed char) lbl_8055DE18) == 0)
+  {
+    fn_800E279C(&lbl_80407F6C);
+    __register_global_object(&lbl_80407F6C, (void *) fn_800E2D74, &lbl_80407F60);
+    lbl_8055DE18 = one;
+  }
+  void *node = *((void **) (lbl_80407F6C + 0xC));
+  char *base = lbl_80407F6C;
+  do
+  {
+    void *current = node;
+    node = *((void **) current);
+    if (current == 0)
+    {
+      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322034, 0x23D, lbl_80322010);
     }
-    void *node = *(void **)(lbl_80407F6C + 0xC);
-    char *base = lbl_80407F6C;
-    do {
-        void *current = node;
-        node = *(void **)current;
-        if (current == 0)
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322034, 0x23D, lbl_80322010);
-        (*(void (**)())((char *)current + 8))();
-        if ((signed char)lbl_8055DE18 == 0) {
-            fn_800E279C(&lbl_80407F6C);
-            __register_global_object(&lbl_80407F6C, (void *)fn_800E2D74, &lbl_80407F60);
-            lbl_8055DE18 = 1;
-        }
-    } while (node != (void *)(base + 0xC));
-    if ((signed char)lbl_8055DE18 == 0) {
-        fn_800E279C(base);
-        __register_global_object(base, (void *)fn_800E2D74, &lbl_80407F60);
-        lbl_8055DE18 = 1;
+    (*((void (**)()) (((char *) current) + 8)))();
+    if (((signed char) lbl_8055DE18) == 0)
+    {
+      fn_800E279C(&lbl_80407F6C);
+      __register_global_object(&lbl_80407F6C, (void *) fn_800E2D74, &lbl_80407F60);
+      lbl_8055DE18 = one;
     }
-    if (*(void **)((char *)&lbl_80407F6C + 0x6C2C) != 0) {
-        if ((signed char)lbl_8055DE18 == 0) {
-            fn_800E279C(&lbl_80407F6C);
-            __register_global_object(&lbl_80407F6C, (void *)fn_800E2D74, &lbl_80407F60);
-            lbl_8055DE18 = 1;
-        }
-        void (*cb)(void *) = (void (*)(void *))*(void **)((char *)&lbl_80407F6C + 0x6C2C);
-        cb(&lbl_80407F6C);
+  }
+  while (((void *) (base + 0xC)) != node);
+  if (((signed char) lbl_8055DE18) == 0)
+  {
+    fn_800E279C(base);
+    __register_global_object(base, (void *) fn_800E2D74, &lbl_80407F60);
+    lbl_8055DE18 = one;
+  }
+  if ((*((void **) (((char *) (&lbl_80407F6C)) + 0x6C2C))) != 0)
+  {
+    if (((signed char) lbl_8055DE18) == 0)
+    {
+      fn_800E279C(&lbl_80407F6C);
+      __register_global_object(&lbl_80407F6C, (void *) fn_800E2D74, &lbl_80407F60);
+      lbl_8055DE18 = one;
     }
+    void (*cb)(void *) = (void (*)(void *)) (*((void **) (((char *) (&lbl_80407F6C)) + 0x6C2C)));
+    cb(&lbl_80407F6C);
+  }
+  }
 }
 #pragma pop
 
@@ -1792,94 +1848,191 @@ extern "C" void InitParam__Q46nw4hbm3snd6detail7AxVoiceFiiPFPQ46nw4hbm3snd6detai
 extern const char lbl_803224E4[];
 extern const char lbl_803224C0[];
 #pragma use_lmw_stmw off
-extern "C" int Acquire__Q46nw4hbm3snd6detail7AxVoiceFiiiPFPQ46nw4hbm3snd6detail7AxVoiceQ56nw4hbm3snd6detail7AxVoice14CallbackStatusPv_vPv(void *self, int count, int columns, int priority, void (*callback)(void *, int, void *), void *callbackArg) {
-    unsigned int interruptState;
-    int total;
-    const char *fileName = lbl_803221A8;
-    int buffers[8];
-    int rows, ncols, made, result, remaining, i, j;
-    unsigned int bufferSize, nextSize;
-    int *bufferOut, *bufferIn;
-    char *voice, *row, *manager, *node, *sentinel;
-    int valid1, valid2;
-    valid1 = 0;
-    if (count >= 1) {
-        if (count <= 2) valid1 = 1;
+extern "C" int Acquire__Q46nw4hbm3snd6detail7AxVoiceFiiiPFPQ46nw4hbm3snd6detail7AxVoiceQ56nw4hbm3snd6detail7AxVoice14CallbackStatusPv_vPv(void *self, int count, int columns, int priority, void (*callback)(void *, int, void *), void *callbackArg)
+{
+  unsigned int interruptState;
+  int total;
+  const char *fileName = lbl_803221A8;
+  int buffers[8];
+  int valid;
+  int rows;
+  char *row;
+  int ncols;
+  int made;
+  int result;
+  int remaining;
+  int j;
+  unsigned int bufferSize;
+  unsigned int nextSize;
+  int *bufferOut;
+  int *bufferIn;
+  char *voice;
+  int i;
+  char *manager;
+  char *node;
+  char *sentinel;
+  valid = 0;
+  if (count >= 1)
+  {
+    if (count <= 2)
+    {
+      valid = 1;
     }
-    if (valid1 == 0) Panic__Q26nw4hbm2dbFPCciPCce(fileName + 0, 0x124, fileName + 0x10, count, 1, 2);
-    if (count > 2) rows = 2;
-    else {
-        rows = 1;
-        if (count >= 1) rows = count;
+  }
+  if (valid == 0)
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce(fileName + 0, 0x124, fileName + 0x10, count, 1, 2);
+  }
+  if (count > 2)
+  {
+    rows = 2;
+  }
+  else
+  {
+    rows = 1;
+    if (count >= 1)
+    {
+      rows = count;
     }
-    valid2 = 0;
-    if (columns >= 1) {
-        if (columns <= 4) valid2 = 1;
+  }
+  valid = 0;
+  if (columns >= 1)
+  {
+    if (columns <= 4)
+    {
+      valid = 1;
     }
-    if (valid2 == 0) Panic__Q26nw4hbm2dbFPCciPCce(fileName + 0, 0x127, fileName + 0x5C, columns, 1, 4);
-    if (columns > 4) ncols = 4;
-    else {
-        ncols = 1;
-        if (columns >= 1) ncols = columns;
+  }
+  if (valid == 0)
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce(fileName + 0, 0x127, fileName + 0x5C, columns, 1, 4);
+  }
+  if (columns > 4)
+  {
+    ncols = 4;
+  }
+  else
+  {
+    ncols = 1;
+    if (columns >= 1)
+    {
+      ncols = columns;
     }
-    interruptState = OSDisableInterrupts();
-    bufferSize = 0x10;
-    if (priority == 0xFF) bufferSize = 0x1F;
-    if (*((unsigned char *)self + 0x11C) != 0) Panic__Q26nw4hbm2dbFPCciPCce(fileName + 0, 0x12E, fileName + 0xA8);
-    total = rows * ncols;
-    bufferOut = buffers;
-    made = 0;
-    while (made < total) {
-        result = TRKInitializeMessageBuffers(bufferSize, VoiceCallback__Q46nw4hbm3snd6detail7AxVoiceFPv, self);
-        if (result == 0) {
-            remaining = total - made;
-            manager = (char *)Instance__15EmissionManagerFv();
-            node = *(char **)(manager + 0x18);
-            sentinel = manager + 0x18;
-            while (node != sentinel) {
-                if (node == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803224E4, 0x242, lbl_803224C0);
-                if (priority >= *(int *)(node - 0x84)) {
-                    if (node == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803224E4, 0x242, lbl_803224C0);
-                    remaining -= *(int *)(node - 0xA4) * *(int *)(node - 0xA0);
-                    if (remaining > 0) { node = *(char **)node; continue; }
-                }
-                break;
-            }
-            if (remaining > 0) {
-                bufferIn = buffers; i = 0;
-                while (i < made) { TRKGetFreeBuffer((void *)(unsigned int)*bufferIn); bufferIn++; i++; }
-                OSRestoreInterrupts(interruptState);
-                return 0;
-            }
-            nextSize = bufferSize;
-            if (bufferSize < 0x1F) nextSize = bufferSize + 1;
-            result = TRKInitializeMessageBuffers(nextSize, VoiceCallback__Q46nw4hbm3snd6detail7AxVoiceFPv, self);
+  }
+  interruptState = OSDisableInterrupts();
+  bufferSize = 0x10;
+  if (priority == 0xFF)
+  {
+    bufferSize = 0x1F;
+  }
+  if ((*(((unsigned char *) self) + 0x11C)) != 0)
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce(fileName + 0, 0x12E, fileName + 0xA8);
+  }
+  total = rows * ncols;
+  bufferOut = buffers;
+  made = 0;
+  while (made < total)
+  {
+    result = TRKInitializeMessageBuffers(bufferSize, VoiceCallback__Q46nw4hbm3snd6detail7AxVoiceFPv, self);
+    if (result == 0)
+    {
+      remaining = total - made;
+      manager = (char *) Instance__15EmissionManagerFv();
+      node = *((char **) (manager + 0x18));
+      sentinel = manager + 0x18;
+      while (node != sentinel)
+      {
+        if (node == 0)
+        {
+          Panic__Q26nw4hbm2dbFPCciPCce(lbl_803224E4, 0x242, lbl_803224C0);
         }
-        if (result == 0) Panic__Q26nw4hbm2dbFPCciPCce(fileName + 0, 0x167, fileName + 0xD0);
-        if (result == 0) {
-            bufferIn = buffers; i = 0;
-            while (i < made) { TRKGetFreeBuffer((void *)(unsigned int)*bufferIn); bufferIn++; i++; }
-            OSRestoreInterrupts(interruptState);
-            return 0;
+        if (priority >= (*((int *) (node - 0x84))))
+        {
+          if (node == 0)
+          {
+            Panic__Q26nw4hbm2dbFPCciPCce(lbl_803224E4, 0x242, lbl_803224C0);
+          }
+          remaining -= (*((int *) (node - 0xA4))) * (*((int *) (node - 0xA0)));
+          if (remaining > 0)
+          {
+            node = *((char **) node);
+            continue;
+          }
         }
-        *bufferOut = result; bufferOut++; made++;
-    }
-    voice = (char *)self; bufferIn = buffers; i = 0;
-    while (i < rows) {
-        row = voice; j = 0;
-        while (j < ncols) {
-            TRKProcessInput((void *)(unsigned int)*bufferIn, bufferSize);
-            *(int *)(row + 0xC) = *bufferIn;
-            bufferIn++; j++; row += 4;
+        break;
+      }
+
+      if (remaining > 0)
+      {
+        bufferIn = buffers;
+        i = 0;
+        while (i < made)
+        {
+          TRKGetFreeBuffer((void *) ((unsigned int) (*bufferIn)));
+          bufferIn++;
+          i++;
         }
-        voice += 0x10; i++;
+
+        OSRestoreInterrupts(interruptState);
+        return 0;
+      }
+      nextSize = bufferSize;
+      if (bufferSize < 0x1F)
+      {
+        nextSize = bufferSize + 1;
+      }
+      result = TRKInitializeMessageBuffers(nextSize, VoiceCallback__Q46nw4hbm3snd6detail7AxVoiceFPv, self);
     }
-    InitParam__Q46nw4hbm3snd6detail7AxVoiceFiiPFPQ46nw4hbm3snd6detail7AxVoiceQ56nw4hbm3snd6detail7AxVoice14CallbackStatusPv_vPv(self, rows, ncols, callback, callbackArg);
-    void *disposeManager = GetInstance__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv();
-    RegisterDisposeCallback__Q46nw4hbm3snd6detail22DisposeCallbackManagerFPQ46nw4hbm3snd6detail19DisposeCallbackBase(disposeManager, self);
-    *((unsigned char *)self + 0x11C) = 1;
-    OSRestoreInterrupts(interruptState);
-    return 1;
+    if (result == 0)
+    {
+      Panic__Q26nw4hbm2dbFPCciPCce(fileName + 0, 0x167, fileName + 0xD0);
+    }
+    if (result == 0)
+    {
+      bufferIn = buffers;
+      i = 0;
+      while (i < made)
+      {
+        TRKGetFreeBuffer((void *) ((unsigned int) (*bufferIn)));
+        bufferIn++;
+        i++;
+      }
+
+      OSRestoreInterrupts(interruptState);
+      return 0;
+    }
+    *bufferOut = result;
+    made++;
+    bufferOut++;
+  }
+
+  voice = (char *) self;
+  bufferIn = buffers;
+  i = 0;
+  while (i < rows)
+  {
+    row = voice;
+    j = 0;
+    while (j < ncols)
+    {
+      TRKProcessInput((void *) ((unsigned int) (*bufferIn)), bufferSize);
+      *((int *) (row + 0xC)) = *bufferIn;
+      bufferIn++;
+      j++;
+      row += 4;
+    }
+
+    i++;
+    voice += 0x10;
+  }
+
+  InitParam__Q46nw4hbm3snd6detail7AxVoiceFiiPFPQ46nw4hbm3snd6detail7AxVoiceQ56nw4hbm3snd6detail7AxVoice14CallbackStatusPv_vPv(self, rows, ncols, callback, callbackArg);
+  void *disposeManager = GetInstance__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv();
+  RegisterDisposeCallback__Q46nw4hbm3snd6detail22DisposeCallbackManagerFPQ46nw4hbm3snd6detail19DisposeCallbackBase(disposeManager, self);
+  *(((unsigned char *) self) + 0x11C) = 1;
+  OSRestoreInterrupts(interruptState);
+  return 1;
 }
 #pragma use_lmw_stmw reset
 extern "C" void *GetInstance__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv(void);
@@ -3491,190 +3644,379 @@ void nw4r::snd::detail::Voice::TransformDpl2Pan(float *outPan, float *outSurroun
     }
     *outSurround += lbl_80560F38;
 }
-extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg0, int arg1, int arg2, void *arg3) {
-    double f27, f28, f29, f30, f31, f23;
-    float f22;
-    float f21, f20, f19, f18, f17;
-    float spC, sp8;
-    char *self = (char *)arg0;
-    unsigned short *out = (unsigned short *)arg3;
-    f22 = 1.0f;
-    f21 = f22; f23 = f22; f20 = f22; f19 = f22; f31 = f22;
-    f18 = f22; f17 = f22; f30 = f22; f29 = f22; f28 = f22; f27 = f22;
-    int mode = fn_800E394C((int *)Instance__15EmissionManagerFv());
-    switch (mode) {
+extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg0, int arg1, int arg2, void *arg3)
+{
+  double f28;
+  double f27;
+  double f29;
+  double f30;
+  double f31;
+  double f23;
+  float f22;
+  float f21;
+  float f20;
+  float f19;
+  float f18;
+  float f17;
+  float spC;
+  float sp8;
+  char *self = (char *) arg0;
+  unsigned short *out = (unsigned short *) arg3;
+  f22 = 1.0f;
+  f21 = f22;
+  f23 = f22;
+  f20 = f22;
+  f19 = f22;
+  f31 = f22;
+  f18 = f22;
+  f17 = f22;
+  f30 = f22;
+  f29 = f22;
+  f28 = f22;
+  f27 = f22;
+  int mode = fn_800E394C((int *) Instance__15EmissionManagerFv());
+  switch (mode)
+  {
     case 3:
+
     case 0:
-        f23 = lbl_80560F3C; f31 = lbl_80560F3C; f30 = lbl_80560F3C; f27 = lbl_80560F3C;
-        break;
-    default: break;
-    }
-    float f24 = lbl_80560F38;
-    if (*(int *)(self + 0x13c) & 1) f24 *= *(float *)(self + 0x140);
-    else f24 = lbl_80560F3C;
-    mode = fn_800E394C((int *)Instance__15EmissionManagerFv());
-    switch (mode) {
+      f23 = lbl_80560F3C;
+      f31 = lbl_80560F3C;
+      f30 = lbl_80560F3C;
+      f27 = lbl_80560F3C;
+      break;
+
+    default:
+      break;
+
+  }
+
+  float f24 = lbl_80560F38;
+  if ((*((int *) (self + 0x13c))) & 1)
+  {
+    f24 *= *((float *) (self + 0x140));
+  }
+  else
+  {
+    f24 = lbl_80560F3C;
+  }
+  mode = fn_800E394C((int *) Instance__15EmissionManagerFv());
+  switch (mode)
+  {
     case 3:
+
     case 0:
-        f22 *= f24; f21 *= f24; f20 *= f24; f19 *= f24; f18 *= f24; f17 *= f24;
-        f29 = (float)f29 * f24; f28 = (float)f28 * f24;
-        break;
+      f22 *= f24;
+      f21 *= f24;
+      f20 *= f24;
+      f19 *= f24;
+      f18 *= f24;
+      f17 *= f24;
+      f29 = ((float) f29) * f24;
+      f28 = ((float) f28) * f24;
+      break;
+
     case 1:
-        f22 *= f24; f21 *= f24; f23 = (float)f23 * f24; f20 *= f24; f19 *= f24;
-        f31 = (float)f31 * f24; f18 *= f24; f17 *= f24; f30 = (float)f30 * f24;
-        f29 = (float)f29 * f24; f28 = (float)f28 * f24; f27 = (float)f27 * f24;
-        break;
+      f22 *= f24;
+      f21 *= f24;
+      f23 = ((float) f23) * f24;
+      f20 *= f24;
+      f19 *= f24;
+      f31 = ((float) f31) * f24;
+      f18 *= f24;
+      f17 *= f24;
+      f30 = ((float) f30) * f24;
+      f29 = ((float) f29) * f24;
+      f28 = ((float) f28) * f24;
+      f27 = ((float) f27) * f24;
+      break;
+
     case 2:
-        f22 *= f24; f21 *= f24; f23 = (float)f23 * f24; f29 = (float)f29 * f24;
-        f20 *= f24; f19 *= f24; f31 = (float)f31 * f24; f28 = (float)f28 * f24;
-        f18 *= f24; f17 *= f24; f30 = (float)f30 * f24; f27 = (float)f27 * f24;
-        break;
-    default: break;
+      f22 *= f24;
+      f21 *= f24;
+      f23 = ((float) f23) * f24;
+      f29 = ((float) f29) * f24;
+      f20 *= f24;
+      f19 *= f24;
+      f31 = ((float) f31) * f24;
+      f28 = ((float) f28) * f24;
+      f18 *= f24;
+      f17 *= f24;
+      f30 = ((float) f30) * f24;
+      f27 = ((float) f27) * f24;
+      break;
+
+    default:
+      break;
+
+  }
+
+  float f24b = lbl_80560F3C;
+  if ((*((int *) (self + 0x104))) == 2)
+  {
+    if (arg1 == 0)
+    {
+      f24b = lbl_80560F50;
     }
-    float f24b = lbl_80560F3C;
-    if (*(int *)(self + 0x104) == 2) {
-        if (arg1 == 0) f24b = lbl_80560F50;
-        if (arg1 == 1) f24b = lbl_80560F38;
+    if (arg1 == 1)
+    {
+      f24b = lbl_80560F38;
     }
-    mode = fn_800E394C((int *)Instance__15EmissionManagerFv());
-    switch (mode) {
-    case 2: {
-        char *r6 = self + arg2 * 0x1c;
-        float a = *(float *)(r6 + 0x9c) + (f24b + (*(float *)(self + 0x128) + *(float *)(self + 0x130)));
-        float b = *(float *)(r6 + 0xa0) + (*(float *)(self + 0x12c) + *(float *)(self + 0x134));
-        ((nw4r::snd::detail::Voice *)self)->TransformDpl2Pan(&spC, &sp8, a, b);
-        break;
+  }
+  mode = fn_800E394C((int *) Instance__15EmissionManagerFv());
+  switch (mode)
+  {
+    case 2:
+    {
+      char *r6 = self + (arg2 * 0x1c);
+      float a = (*((float *) (r6 + 0x9c))) + (f24b + ((*((float *) (self + 0x128))) + (*((float *) (self + 0x130)))));
+      float b = (*((float *) (r6 + 0xa0))) + ((*((float *) (self + 0x12c))) + (*((float *) (self + 0x134))));
+      ((nw4r::snd::detail::Voice *) self)->TransformDpl2Pan(&spC, &sp8, a, b);
+      break;
     }
-    case 3: {
-        float pan = lbl_80560F3C;
-        spC = pan;
-        sp8 = pan;
-        break;
-    }
-    case 0:
-    case 1:
-    default: {
-        char *r6 = self + arg2 * 0x1c;
-        spC = *(float *)(r6 + 0x9c) + (f24b + (*(float *)(self + 0x128) + *(float *)(self + 0x130)));
-        sp8 = *(float *)(r6 + 0xa0) + (*(float *)(self + 0x12c) + *(float *)(self + 0x134));
-        break;
-    }
-    }
-    float t24 = CalcPanRatio__Q46nw4hbm3snd6detail4UtilFf(spC);
-    float t26 = CalcPanRatio__Q46nw4hbm3snd6detail4UtilFf(-spC);
-    float t25 = CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(lbl_80560F7C);
-    mode = fn_800E394C((int *)Instance__15EmissionManagerFv());
-    switch (mode) {
+
     case 3:
+    {
+      float pan = lbl_80560F3C;
+      spC = pan;
+      sp8 = pan;
+      break;
+    }
+
     case 0:
-        f22 *= t24; f21 *= t26; f20 *= t24; f19 *= t26; f18 *= t24; f17 *= t26;
-        f29 = (float)f29 * t24; f28 = (float)f28 * t26;
-        break;
+
     case 1:
-        f22 *= t24; f21 *= t26; f23 = (float)f23 * t25; f20 *= t24; f19 *= t26;
-        f31 = (float)f31 * t25; f18 *= t24; f17 *= t26; f30 = (float)f30 * t25;
-        f29 = (float)f29 * t24; f28 = (float)f28 * t26; f27 = (float)f27 * t25;
-        break;
-    case 2:
-        f22 *= t24; f21 *= t26; f23 = (float)f23 * t24; f29 = (float)f29 * t26;
-        f20 *= t24; f19 *= t26; f31 = (float)f31 * t24; f28 = (float)f28 * t26;
-        f18 *= t24; f17 *= t26; f30 = (float)f30 * t24; f27 = (float)f27 * t26;
-        break;
-    default: break;
+
+    default:
+    {
+      char *r6 = self + (arg2 * 0x1c);
+      spC = (*((float *) (r6 + 0x9c))) + (f24b + ((*((float *) (self + 0x128))) + (*((float *) (self + 0x130)))));
+      sp8 = (*((float *) (r6 + 0xa0))) + ((*((float *) (self + 0x12c))) + (*((float *) (self + 0x134))));
+      break;
     }
-    float s25 = CalcSurroundPanRatio__Q46nw4hbm3snd6detail4UtilFf(sp8);
-    float s26 = CalcSurroundPanRatio__Q46nw4hbm3snd6detail4UtilFf(lbl_80560F54 - sp8);
-    mode = fn_800E394C((int *)Instance__15EmissionManagerFv());
-    switch (mode) {
-    case 0: break;
-    case 1:
-        f22 *= s25; f21 *= s25; f23 = (float)f23 * s26; f20 *= s25; f19 *= s25;
-        f31 = (float)f31 * s26; f18 *= s25; f17 *= s25; f30 = (float)f30 * s26;
-        f29 = (float)f29 * s25; f28 = (float)f28 * s25; f27 = (float)f27 * s26;
-        break;
-    case 2:
-        f22 *= s25; f21 *= s25; f23 = (float)f23 * s26; f29 = (float)f29 * s26;
-        f20 *= s25; f19 *= s25; f31 = (float)f31 * s26; f28 = (float)f28 * s26;
-        f18 *= s25; f17 *= s25; f30 = (float)f30 * s26; f27 = (float)f27 * s26;
-        break;
-    default: break;
-    }
-    float v24 = lbl_80560F38;
-    float v25 = *(float *)(self + 0x144);
-    float tmp = *(float *)(self + 0x148) + *(float *)(self + arg2 * 0x1c + 0xa4);
-    if (tmp > v24) {
-        // Keep the maximum.
-    } else {
-        v24 = lbl_80560F3C;
-        if (!(tmp < v24)) v24 = tmp;
-    }
-    float v26 = *(float *)(self + 0x14c);
-    float v16 = *(float *)(self + 0x150);
-    mode = fn_800E394C((int *)Instance__15EmissionManagerFv());
-    switch (mode) {
+
+  }
+
+  float t24 = CalcPanRatio__Q46nw4hbm3snd6detail4UtilFf(spC);
+  float t26 = CalcPanRatio__Q46nw4hbm3snd6detail4UtilFf(-spC);
+  float t25 = CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(lbl_80560F7C);
+  mode = fn_800E394C((int *) Instance__15EmissionManagerFv());
+  switch (mode)
+  {
     case 3:
+
     case 0:
-        f22 *= v25; f21 *= v25; f20 *= v24; f19 *= v24; f18 *= v26; f17 *= v26;
-        f29 = (float)f29 * v16; f28 = (float)f28 * v16;
-        break;
+      f22 *= t24;
+      f21 *= t26;
+      f20 *= t24;
+      f19 *= t26;
+      f18 *= t24;
+      f17 *= t26;
+      f29 = ((float) f29) * t24;
+      f28 = ((float) f28) * t26;
+      break;
+
     case 1:
-        f22 *= v25; f21 *= v25; f23 = (float)f23 * v25; f20 *= v24; f19 *= v24;
-        f31 = (float)f31 * v24; f18 *= v26; f17 *= v26; f30 = (float)f30 * v26;
-        f29 = (float)f29 * v16; f28 = (float)f28 * v16; f27 = (float)f27 * v16;
-        break;
+      f22 *= t24;
+      f21 *= t26;
+      f23 = ((float) f23) * t25;
+      f20 *= t24;
+      f19 *= t26;
+      f31 = ((float) f31) * t25;
+      f18 *= t24;
+      f17 *= t26;
+      f30 = ((float) f30) * t25;
+      f29 = ((float) f29) * t24;
+      f28 = ((float) f28) * t26;
+      f27 = ((float) f27) * t25;
+      break;
+
     case 2:
-        f22 *= v25; f21 *= v25; f23 = (float)f23 * v25; f29 = (float)f29 * v25;
-        f20 *= v24; f19 *= v24; f31 = (float)f31 * v24; f28 = (float)f28 * v24;
-        f18 *= v26; f17 *= v26; f30 = (float)f30 * v26; f27 = (float)f27 * v26;
-        break;
-    default: break;
+      f22 *= t24;
+      f21 *= t26;
+      f23 = ((float) f23) * t24;
+      f29 = ((float) f29) * t26;
+      f20 *= t24;
+      f19 *= t26;
+      f31 = ((float) f31) * t24;
+      f28 = ((float) f28) * t26;
+      f18 *= t24;
+      f17 *= t26;
+      f30 = ((float) f30) * t24;
+      f27 = ((float) f27) * t26;
+      break;
+
+    default:
+      break;
+
+  }
+
+  float s25 = CalcSurroundPanRatio__Q46nw4hbm3snd6detail4UtilFf(sp8);
+  float s26 = CalcSurroundPanRatio__Q46nw4hbm3snd6detail4UtilFf(lbl_80560F54 - sp8);
+  mode = fn_800E394C((int *) Instance__15EmissionManagerFv());
+  switch (mode)
+  {
+    case 0:
+      break;
+
+    case 1:
+      f22 *= s25;
+      f21 *= s25;
+      f23 = ((float) f23) * s26;
+      f20 *= s25;
+      f19 *= s25;
+      f31 = ((float) f31) * s26;
+      f18 *= s25;
+      f17 *= s25;
+      f30 = ((float) f30) * s26;
+      f29 = ((float) f29) * s25;
+      f28 = ((float) f28) * s25;
+      f27 = ((float) f27) * s26;
+      break;
+
+    case 2:
+      f22 *= s25;
+      f21 *= s25;
+      f23 = ((float) f23) * s26;
+      f29 = ((float) f29) * s26;
+      f20 *= s25;
+      f19 *= s25;
+      f31 = ((float) f31) * s26;
+      f28 = ((float) f28) * s26;
+      f18 *= s25;
+      f17 *= s25;
+      f30 = ((float) f30) * s26;
+      f27 = ((float) f27) * s26;
+      break;
+
+    default:
+      break;
+
+  }
+
+  float v24 = lbl_80560F38;
+  float v25 = *((float *) (((char *) arg0) + 0x144));
+  float tmp = (*((float *) (((char *) arg0) + 0x148))) + (*((float *) ((((char *) arg0) + (arg2 * 0x1c)) + 0xa4)));
+  if (tmp > v24)
+  {
+  }
+  else
+  {
+    v24 = lbl_80560F3C;
+    if (!(tmp < v24))
+    {
+      v24 = tmp;
     }
-    float scale = lbl_80560F80;
-    unsigned int saturated;
-    unsigned int value;
-    saturated = (unsigned int)(scale * f22) < 0xffffU ? (unsigned int)(lbl_80560F80 * f22) : 0xffffU;
-    scale = lbl_80560F80;
-    out[0] = saturated;
-    saturated = (unsigned int)(scale * f21) < 0xffffU ? (unsigned int)(lbl_80560F80 * f21) : 0xffffU;
-    scale = lbl_80560F80;
-    out[2] = saturated;
-    value = (unsigned int)(scale * (float)f23);
-    saturated = value < 0xffffU ? value : 0xffffU;
-    scale = lbl_80560F80;
-    out[16] = saturated;
-    saturated = (unsigned int)(scale * f20) < 0xffffU ? (unsigned int)(lbl_80560F80 * f20) : 0xffffU;
-    scale = lbl_80560F80;
-    out[4] = saturated;
-    saturated = (unsigned int)(scale * f19) < 0xffffU ? (unsigned int)(lbl_80560F80 * f19) : 0xffffU;
-    scale = lbl_80560F80;
-    out[6] = saturated;
-    value = (unsigned int)(scale * (float)f31);
-    saturated = value < 0xffffU ? value : 0xffffU;
-    scale = lbl_80560F80;
-    out[18] = saturated;
-    saturated = (unsigned int)(scale * f18) < 0xffffU ? (unsigned int)(lbl_80560F80 * f18) : 0xffffU;
-    scale = lbl_80560F80;
-    out[8] = saturated;
-    saturated = (unsigned int)(scale * f17) < 0xffffU ? (unsigned int)(lbl_80560F80 * f17) : 0xffffU;
-    scale = lbl_80560F80;
-    out[10] = saturated;
-    value = (unsigned int)(scale * (float)f30);
-    saturated = value < 0xffffU ? value : 0xffffU;
-    scale = lbl_80560F80;
-    out[20] = saturated;
-    value = (unsigned int)(scale * (float)f29);
-    saturated = value < 0xffffU ? value : 0xffffU;
-    scale = lbl_80560F80;
-    out[12] = saturated;
-    value = (unsigned int)(scale * (float)f28);
-    saturated = value < 0xffffU ? value : 0xffffU;
-    scale = lbl_80560F80;
-    out[14] = saturated;
-    value = (unsigned int)(scale * (float)f27);
-    saturated = value < 0xffffU ? value : 0xffffU;
-    out[22] = saturated;
-    out[1] = 0; out[3] = 0; out[0x11] = 0; out[5] = 0; out[7] = 0; out[0x13] = 0;
-    out[9] = 0; out[0x0b] = 0; out[0x15] = 0; out[0x0d] = 0; out[0x0f] = 0; out[0x17] = 0;
+  }
+  float v26 = *((float *) (self + 0x14c));
+  float v16 = *((float *) (((char *) arg0) + 0x150));
+  mode = fn_800E394C((int *) Instance__15EmissionManagerFv());
+  switch (mode)
+  {
+    case 3:
+
+    case 0:
+      f22 *= v25;
+      f21 *= v25;
+      f20 *= v24;
+      f19 *= v24;
+      f18 *= v26;
+      f17 *= v26;
+      f29 = ((float) f29) * v16;
+      f28 = ((float) f28) * v16;
+      break;
+
+    case 1:
+      f22 *= v25;
+      f21 *= v25;
+      f23 = ((float) f23) * v25;
+      f20 *= v24;
+      f19 *= v24;
+      f31 = ((float) f31) * v24;
+      f18 *= v26;
+      f17 *= v26;
+      f30 = ((float) f30) * v26;
+      f29 = ((float) f29) * v16;
+      f28 = ((float) f28) * v16;
+      f27 = ((float) f27) * v16;
+      break;
+
+    case 2:
+      f22 *= v25;
+      f21 *= v25;
+      f23 = ((float) f23) * v25;
+      f29 = ((float) f29) * v25;
+      f20 *= v24;
+      f19 *= v24;
+      f31 = ((float) f31) * v24;
+      f28 = ((float) f28) * v24;
+      f18 *= v26;
+      f17 *= v26;
+      f30 = ((float) f30) * v26;
+      f27 = ((float) f27) * v26;
+      break;
+
+    default:
+      break;
+
+  }
+
+  float scale = lbl_80560F80;
+  unsigned int value;
+  unsigned int saturated;
+  saturated = (((unsigned int) (scale * f22)) < 0xffffU) ? ((unsigned int) (lbl_80560F80 * f22)) : (0xffffU);
+  scale = (0, lbl_80560F80);
+  out[0] = saturated;
+  saturated = (((unsigned int) (scale * f21)) < 0xffffU) ? ((unsigned int) (lbl_80560F80 * f21)) : (0xffffU);
+  scale = lbl_80560F80;
+  out[2] = saturated;
+  value = (unsigned int) (scale * ((float) f23));
+  saturated = (value < 0xffffU) ? (value) : (0xffffU);
+  scale = lbl_80560F80;
+  out[16] = saturated;
+  saturated = (((unsigned int) (scale * f20)) < 0xffffU) ? ((unsigned int) (lbl_80560F80 * f20)) : (0xffffU);
+  scale = lbl_80560F80;
+  out[4] = saturated;
+  saturated = (((unsigned int) (scale * f19)) < 0xffffU) ? ((unsigned int) (lbl_80560F80 * f19)) : (0xffffU);
+  scale = lbl_80560F80;
+  out[6] = saturated;
+  value = (unsigned int) (scale * ((float) f31));
+  saturated = (value < 0xffffU) ? (value) : (0xffffU);
+  scale = lbl_80560F80;
+  out[18] = saturated;
+  saturated = (((unsigned int) (scale * f18)) < 0xffffU) ? ((unsigned int) (lbl_80560F80 * f18)) : (0xffffU);
+  scale = lbl_80560F80;
+  out[8] = saturated;
+  saturated = (((unsigned int) (scale * f17)) < 0xffffU) ? ((unsigned int) (lbl_80560F80 * f17)) : (0xffffU);
+  scale = lbl_80560F80;
+  out[10] = saturated;
+  value = (unsigned int) (scale * ((float) f30));
+  saturated = (value < 0xffffU) ? (value) : (0xffffU);
+  scale = lbl_80560F80;
+  out[20] = saturated;
+  value = (unsigned int) (scale * ((float) f29));
+  saturated = (value < 0xffffU) ? (value) : (0xffffU);
+  scale = lbl_80560F80;
+  out[12] = saturated;
+  value = (unsigned int) (scale * ((float) f28));
+  saturated = (value < 0xffffU) ? (value) : (0xffffU);
+  scale = lbl_80560F80;
+  out[14] = saturated;
+  value = (unsigned int) (scale * ((float) f27));
+  saturated = (value < 0xffffU) ? (value) : (0xffffU);
+  out[22] = saturated;
+  out[1] = 0;
+  out[3] = 0;
+  out[0x11] = 0;
+  out[5] = 0;
+  out[7] = 0;
+  out[0x13] = 0;
+  out[9] = 0;
+  out[0x0b] = 0;
+  out[0x15] = 0;
+  out[0x0d] = 0;
+  out[0x0f] = 0;
+  out[0x17] = 0;
 }
 
 extern float lbl_80560F3C, lbl_80560F80;

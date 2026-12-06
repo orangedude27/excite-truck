@@ -858,8 +858,8 @@ extern "C" f32 fn_800E310C(const void *emitter) {
 #pragma scheduling reset
 
 extern "C" int DVDGetDriveStatus(void);
-extern "C" void fn_80031C8C(unsigned short);
-extern "C" void fn_80031C94(unsigned short);
+extern "C" void TRKSetCCMask1(unsigned short);
+extern "C" void TRKSetCCMask2(unsigned short);
 extern "C" void fn_80031C9C(unsigned short);
 extern "C" void fn_800E3228(void *arg0)
 {
@@ -1030,11 +1030,11 @@ extern "C" void fn_800E3228(void *arg0)
         switch (i)
         {
           case 0:
-            fn_80031C8C((unsigned short) value);
+            TRKSetCCMask1((unsigned short) value);
             break;
 
           case 1:
-            fn_80031C94((unsigned short) value);
+            TRKSetCCMask2((unsigned short) value);
             break;
 
           case 2:
@@ -3269,55 +3269,43 @@ extern "C" void UpdateAxSrc__Q46nw4hbm3snd6detail7AxVoiceFb(void *arg0, int arg1
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" void *memset(void *, int, unsigned int);
 extern "C" void fn_80033918(void *, void *);
-extern "C" void fn_800E68EC(void *arg0, int arg1, volatile unsigned char arg2, void *arg3, int arg4)
-{
-  const char *message = lbl_803221A8;
-  void **entry;
-  unsigned char sp8[0x28];
-  int i;
-  if (arg1 >= 2)
-  {
-    Panic__Q26nw4hbm2dbFPCciPCce(message, 0x434, message + 0x258);
-  }
-  switch (arg2)
-  {
+extern "C" void fn_800E68EC(void *arg0, int arg1, int arg2, void *arg3, int arg4) {
+    unsigned char sp8[0x28];
+    const char *message = lbl_803221A8;
+    void **entry;
+    int i;
+    if (arg1 >= 2)
+        Panic__Q26nw4hbm2dbFPCciPCce(message, 0x434, message + 0x258);
+    switch (arg2) {
     case 0:
-      if (arg3 == 0)
-    {
-      Panic__Q26nw4hbm2dbFPCciPCce(message, 0x439, message + 0x2A0);
-    }
-      memcpy(sp8, arg3, 0x20);
-      *((u16 *) (sp8 + 0x20)) = *((u16 *) (((char *) arg3) + 0x20));
-      *((u16 *) (sp8 + 0x22)) = *((u16 *) (((char *) arg3) + 0x22));
-      *((u16 *) (sp8 + 0x24)) = *((u16 *) (((char *) arg3) + 0x24));
-      *((u16 *) (sp8 + 0x26)) = *((u16 *) (((char *) arg3) + 0x26));
-      break;
-
+        if (arg3 == 0)
+            Panic__Q26nw4hbm2dbFPCciPCce(message, 0x439, message + 0x2A0);
+        memcpy(sp8, arg3, 0x20);
+        *(u16 *)(sp8 + 0x20) = *(u16 *)((char *)arg3 + 0x20);
+        *(u16 *)(sp8 + 0x22) = *(u16 *)((char *)arg3 + 0x22);
+        *(u16 *)(sp8 + 0x24) = *(u16 *)((char *)arg3 + 0x24);
+        *(u16 *)(sp8 + 0x26) = *(u16 *)((char *)arg3 + 0x26);
+        break;
     case 10:
-      memset(sp8, 0, 0x20);
-      *((u16 *) (sp8 + 0x20)) = 0x800;
-      *((u16 *) (sp8 + 0x22)) = 0;
-      *((u16 *) (sp8 + 0x24)) = 0;
-      *((u16 *) (sp8 + 0x26)) = 0;
-      break;
-
+        memset(sp8, 0, 0x20);
+        *(u16 *)(sp8 + 0x20) = 0x800;
+        *(u16 *)(sp8 + 0x22) = 0;
+        *(u16 *)(sp8 + 0x24) = 0;
+        *(u16 *)(sp8 + 0x26) = 0;
+        break;
     case 25:
-      memset(sp8, 0, 0x20);
-      *((u16 *) (sp8 + 0x20)) = 0x100;
-      *((u16 *) (sp8 + 0x22)) = 0;
-      *((u16 *) (sp8 + 0x24)) = 0;
-      *((u16 *) (sp8 + 0x26)) = 0;
-      break;
-
-  }
-
-  entry = (void **) (((char *) arg0) + (arg1 << 4));
-  for (i = 0; 0 <= ((*((int *) (((char *) arg0) + 0x108))) - 1); i++)
-  {
-    fn_80033918(entry[3], sp8);
-    entry = (void **) (((char *) entry) + 4);
-  }
-
+        memset(sp8, 0, 0x20);
+        *(u16 *)(sp8 + 0x20) = 0x100;
+        *(u16 *)(sp8 + 0x22) = 0;
+        *(u16 *)(sp8 + 0x24) = 0;
+        *(u16 *)(sp8 + 0x26) = 0;
+        break;
+    }
+    entry = (void **)((char *)arg0 + (arg1 << 4));
+    for (i = 0; i < *(int *)((char *)arg0 + 0x108); i++) {
+        fn_80033918(entry[3], sp8);
+        entry = (void **)((char *)entry + 4);
+    }
 }
 
 #pragma opt_lifetimes off

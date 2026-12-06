@@ -23510,10 +23510,10 @@ extern "C" s32 setupHomeButtonSpeakerSlots(void *home) {
 }
 #pragma dont_inline on
 extern "C" s16 TRKGetCCMask1(void);
-extern "C" s16 TRKGetCCMask2(void);
+extern "C" s16 fn_80031C7C(void);
 extern "C" s16 fn_80031C84(void);
 extern "C" void fn_80031C8C(u16);
-extern "C" void fn_80031C94(u32);
+extern "C" void TRKSetCCMask2(u32);
 extern "C" void fn_80031C9C(u32);
 extern "C" void AXGetAuxACallback_8009CDBC(void *, void *);
 extern "C" void AXGetAuxACallback(void *, void *);
@@ -23567,7 +23567,7 @@ extern "C" void setupAuxAReverb(void *arg0) {
     notify = *(void (**)(s32, s32))((u8 *)system + 0x14);
     if (notify != 0) notify(0, 0);
     *(s16 *)(self + 0x5D8) = TRKGetCCMask1();
-    *(s16 *)(self + 0x5DA) = TRKGetCCMask2();
+    *(s16 *)(self + 0x5DA) = fn_80031C7C();
     *(s16 *)(self + 0x5DC) = fn_80031C84();
     AXFXGetHooks((void *)(self + 0x5E0), (void *)(self + 0x5E4));
     AXGetAuxACallback(self + 0x748, self + 0x74C);
@@ -23588,7 +23588,7 @@ extern "C" void setupAuxAReverb(void *arg0) {
      * AXFXReverbHiExpCallback() with this reverb as its context */
     AXRegisterAuxACallback((void *)fn_8009BFBC, (AXFX_REVERBHI *)(self + 0x5E8));
     fn_80031C8C(0x8000);
-    fn_80031C94(0);
+    TRKSetCCMask2(0);
     fn_80031C9C(0);
     system = *(void **)(self + 4);
     notify = *(void (**)(s32, s32))((u8 *)system + 0x14);

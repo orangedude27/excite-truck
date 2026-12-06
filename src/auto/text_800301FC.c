@@ -1260,7 +1260,7 @@ void fn_80031C8C(unsigned short mask) {
     lbl_8055D734 = mask;
 }
 
-void fn_80031C94(unsigned short mask) {
+void TRKSetCCMask2(unsigned short mask) {
     /* Set ccMask2 (lbl_8055D732), the second MetroTRK debug CC channel mask. */
     #define ccMask2 lbl_8055D732
     ccMask2 = mask;
