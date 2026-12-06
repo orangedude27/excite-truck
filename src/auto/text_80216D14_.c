@@ -15,7 +15,7 @@ struct Pair80216 { unsigned int a, b; };
     ((float *)(DD))[13] = (SF)[13]; \
     ((float *)(DD))[14] = (SF)[14];
 struct UiRenderMatrix { int w[12]; };
-extern int fn_802182F0(void *, void *);
+extern int findWidgetIndex(void *, void *);
 extern int fn_802368B4(int);
 #pragma cplusplus on
 struct Fn8021734CEntry {
@@ -651,7 +651,7 @@ extern "C" void focusNextSelectableWidget(void *menuGroup) {
     float timerLimit;
     char *slot;
     UiWidget *widget;
-    if (group->current != 0) index = fn_802182F0(menuGroup, group->current);
+    if (group->current != 0) index = findWidgetIndex(menuGroup, group->current);
     else index = 0;
     if (index < 0) goto error;
     timerLimit = uiMenuZero; /* 0.0f */
@@ -714,7 +714,7 @@ extern "C" void fn_80217AC0(void *menuGroup) {
     int currentWidget;
     int i;
     currentWidget = *(int *)(base + 0x450);
-    if (currentWidget != 0) scan = fn_802182F0(menuGroup, (void *)currentWidget);
+    if (currentWidget != 0) scan = findWidgetIndex(menuGroup, (void *)currentWidget);
     else scan = 0;
     threshold = uiMenuZero;
     for (i = 0; i < *(int *)(base + 0x430) - 1; i++) {
@@ -1119,7 +1119,7 @@ extern "C" int fn_80218214(void *menuGroup, int x, int y) {
 #pragma dont_inline reset
 #pragma pop
 /* Find the index of a widget in a UiMenuGroup's widget array, or -1 if absent. */
-int fn_802182F0(void *group, void *widget) {
+int findWidgetIndex(void *group, void *widget) {
     int i;
     int count = *(int *)((char *)group + 0x430);
     for (i = 0; i < count; i++) {
