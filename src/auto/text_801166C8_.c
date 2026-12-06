@@ -1292,7 +1292,7 @@ err_free_alloc:
                         }
                         texture = fn_8011B584((u16)lastFlag,
                                               ((lastFlag >> 29) & 1) + 1,
-                                              textureMode, 0);
+                                              textureMode);
                         *(void **)((allocated->field_2F0 + dstOffset) + 0x3C) = texture;
                         if (*(u32 *)((allocated->field_2F0 + dstOffset) + 0x3C) == 0) {
                             ((void (*)(void *))*(void **)((allocated->field_2F0 + dstOffset) + 0x1C))((allocated->field_2F0 + dstOffset));
@@ -3546,7 +3546,7 @@ extern f64 lbl_805611E8;
 extern f64 lbl_805611F0;
 extern f32 lbl_805611F8;
 extern f64 lbl_80561200;
-void *fn_8011B584(u32 arg0, s32 arg1, s32 arg2, s32 arg_sp0) {
+void *fn_8011B584(u32 arg0, s32 arg1, s32 arg2) {
     u32 *sp18;
     u32 *sp14;
     u32 *sp10;
