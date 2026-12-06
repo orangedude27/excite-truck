@@ -27,10 +27,7 @@ __declspec(section ".sdata") extern char lbl_8055C218[];
 __declspec(section ".sdata") extern char lbl_8055C220[];
 __declspec(section ".sdata") extern char lbl_8055C228[];
 __declspec(section ".sdata") extern char lbl_8055C230[];
-#pragma scheduling invalid_target
-#pragma optimization_level 3
 void fn_80257C10(int arg0) {
-    #pragma scheduling on
     int work[0x85];
     int base = fn_8027A798();
     register int lC210a = (int)&lbl_8055C210;
