@@ -1307,20 +1307,20 @@ extern void InitMetroTRKCommTable(void);
 extern s32 AXGetNumVoices(void);
 extern void CircleBufferReadBytes(u32, u32, void *);
 extern void *__AXGetCurrentProfile(void);
-void AXOutNewFrame(u32 arg0) {
-    AXPROFILE_80031C *current;
-    void *list;
-    void *rmt[4];
-    s32 ptr;
+/* Run one audio frame of the debug (MetroTRK) AX output path: stamp the frame profile, sync the DSP voice parameter blocks, send the DSP command list and the MetroTRK CC list, drain the TRK buffers, call the registered frame callback, publish the next 0x12-sample slice of each RMT buffer, restart AI DMA in 2-slot mode and copy the timings into the current profile. */ void AXOutNewFrame(u32 baseCycles) {
+    AXPROFILE_80031C *currentProfile;
+    void *commandList;
+    void *rmtBuffers[4];
+    s32 nextRmtDspPtr;
 
     AXLocalProfile[0] = OSGetTime();
-    __AXSyncPBs_80032EAC(arg0);
+    __AXSyncPBs_80032EAC(baseCycles);
     __AXPrintStudio();
 
-    list = gdev_cc_initialize();
+    commandList = gdev_cc_initialize();
     DSPSendMailToDSP(0xBABE0080);
     while (DSPCheckMailToDSP() != 0) {}
-    DSPSendMailToDSP((u32)list);
+    DSPSendMailToDSP((u32)commandList);
     while (DSPCheckMailToDSP() != 0) {}
 
     TRKReadBuffer1_ui64();
@@ -1335,22 +1335,22 @@ void AXOutNewFrame(u32 arg0) {
     }
     AXLocalProfile[4] = OSGetTime();
 
-    rmt[0] = &__AXRmtOutBuffer[0][AXRmtDspPtr];
-    rmt[1] = &__AXRmtOutBuffer[1][AXRmtDspPtr];
-    rmt[2] = &__AXRmtOutBuffer[2][AXRmtDspPtr];
-    rmt[3] = &__AXRmtOutBuffer[3][AXRmtDspPtr];
+    rmtBuffers[0] = &__AXRmtOutBuffer[0][AXRmtDspPtr];
+    rmtBuffers[1] = &__AXRmtOutBuffer[1][AXRmtDspPtr];
+    rmtBuffers[2] = &__AXRmtOutBuffer[2][AXRmtDspPtr];
+    rmtBuffers[3] = &__AXRmtOutBuffer[3][AXRmtDspPtr];
 
-    ptr = AXRmtDspPtr + 0x12;
-    if (ptr >= AXRmtBuffLen) {
-        ptr = 0;
+    nextRmtDspPtr = AXRmtDspPtr + 0x12;
+    if (nextRmtDspPtr >= AXRmtBuffLen) {
+        nextRmtDspPtr = 0;
     }
 
     if (AXRmtCpuPtr >= AXRmtDspPtr && AXRmtCpuPtr < AXRmtDspPtr + 0x12) {
-        AXRmtCpuPtr = ptr;
+        AXRmtCpuPtr = nextRmtDspPtr;
     }
 
-    AXRmtDspPtr = ptr;
-    CircleBufferReadBytes((u32)__AXOutSBuffer, (u32)__AXOutBuffer[AXOutFrame], rmt);
+    AXRmtDspPtr = nextRmtDspPtr;
+    CircleBufferReadBytes((u32)__AXOutSBuffer, (u32)__AXOutBuffer[AXOutFrame], rmtBuffers);
     AXOutFrame++;
 
     if (AXOutputRingMode == 1) {
@@ -1363,9 +1363,9 @@ void AXOutNewFrame(u32 arg0) {
     AXLocalProfile[5] = OSGetTime();
     ((AXPROFILE_80031C *)AXLocalProfile)->numVoices = AXGetNumVoices();
 
-    current = (AXPROFILE_80031C *)__AXGetCurrentProfile();
-    if (current != 0) {
-        u8 *__dst = (u8 *)current;
+    currentProfile = (AXPROFILE_80031C *)__AXGetCurrentProfile();
+    if (currentProfile != 0) {
+        u8 *__dst = (u8 *)currentProfile;
         u8 *__src = (u8 *)AXLocalProfile;
         int i;
         for (i = 0; i < (int)sizeof(AXPROFILE_80031C); i++) {
