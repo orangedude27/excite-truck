@@ -1954,7 +1954,7 @@ extern void *createSaveObject(const char *);
 extern s32 operatorNew(s32, const char *);
 extern void *fn_802ADDD8(s32);
 extern void fn_8016EA9C(void *);
-extern void fn_8016E984(void *);
+extern void resetRingChallengeRound(void *);
 extern s32 fn_80179650(void);
 #pragma scheduling invalid_target
 void fn_8016E880(void *arg0, void *arg1) {
@@ -2002,7 +2002,7 @@ void fn_8016E918(void *owner) {
     {
         volatile u8 *p = (volatile u8 *)owner;
         fn_8016EA9C((void *)(p + 0xAC));
-        fn_8016E984((void *)(p + 0xAC));
+        resetRingChallengeRound((void *)(p + 0xAC));
     }
 
 #undef freestyleConfig
@@ -2011,7 +2011,7 @@ void fn_8016E918(void *owner) {
 
 extern f32 lbl_805619A4;
 #pragma scheduling on
-void fn_8016E984(void *roundState) {
+void resetRingChallengeRound(void *roundState) {
     /* Reset a ring-challenge round to idle: clear its state/timer/counters,
        deactivate the animation cues, and stop all six of its sounds. */
     CrushRoundState8016B964 *round = (CrushRoundState8016B964 *)roundState;
@@ -3729,7 +3729,7 @@ extern void *createSaveObject(const char *);
 extern s32 operatorNew(s32, const char *);
 extern void *fn_802ADDD8(s32);
 extern void fn_8016EA9C(void *);
-extern void fn_8016E984(void *);
+extern void resetRingChallengeRound(void *);
 extern s32 fn_80179650(void);
 
 /* Append one pointer, returning the slot that received it. */
