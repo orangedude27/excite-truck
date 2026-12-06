@@ -87,6 +87,7 @@ template <typename charT> void TextWriterBase<charT>::ResetTagProcessor() { mTag
 
 template <typename charT> TagProcessorBase<charT>& TextWriterBase<charT>::GetTagProcessor() const {
     NW4HBMAssertPointerValid_Line(this, 151);
+    // Return the tag processor that interprets control tags in printed text.
     return *mTagProcessor;
 }
 
