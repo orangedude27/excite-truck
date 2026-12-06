@@ -646,50 +646,56 @@ struct Dummy_802101F8 {
     virtual long v4();
 };
 #pragma cplusplus reset
+/* One picture laid into a row: id at +0, left edge at +4, top edge at +8,
+   justification at +0xC, width/scale at +0x10, plus a field at +0x14 and the tint
+   colour at +0x18 that the picture drawer picks up.  The x edge is stored as a long
+   but advanced as a float while the row is laid out. */
 struct Record_802101F8 {
-    long f0;
-    long f4;
-    long f8;
-    long fC;
-    float f10;
-    float f14;
-    long f18;
+    long id;
+    long x;
+    long y;
+    long justification;
+    float scale;
+    float unk14;
+    long color;
 };
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-/* Lay out the three dash step markers, spacing UI entries along the record's x position using float widths read from the widget's resource set. */ extern "C" void layoutThreePictureRow(Dummy_802101F8 *widget, long resource, long baseStep, struct Record_802101F8 *record) {
-    /* Lay out three stepped track-music UI entries, fetching each step's float value from the widget's resource set and advancing the record's float position. */
-    long widgetResourceSet;
-    struct Record_802101F8 rec;
+/* Lay three pictures out side by side along the row's x position and draw them: each
+   takes its natural width from the widget's resource set, except that the middle one
+   is stretched to fill the parent width left over by the first and third. */
+extern "C" void layoutThreePictureRow(Dummy_802101F8 *widget, long resource, long firstPicture, struct Record_802101F8 *row) {
+    long resourceSet;
+    struct Record_802101F8 entry;
     long step;
-    long posY;
-    long posX;
+    long y;
+    long x;
 
-    if (widget == 0 || record == 0) return;
-    widgetResourceSet = widget->v4();
+    if (widget == 0 || row == 0) return;
+    resourceSet = widget->v4();
     step = 0;
-    rec.f0 = record->f0;
-    posX = ((volatile struct Record_802101F8 *)record)->f4;
-    posY = ((volatile struct Record_802101F8 *)record)->f8;
-    rec.f4 = posX;
-    rec.f8 = posY;
-    rec.fC = record->fC;
-    rec.f10 = record->f10;
-    rec.f14 = record->f14;
-    rec.f18 = record->f18;
+    entry.id = row->id;
+    x = ((volatile struct Record_802101F8 *)row)->x;
+    y = ((volatile struct Record_802101F8 *)row)->y;
+    entry.x = x;
+    entry.y = y;
+    entry.justification = row->justification;
+    entry.scale = row->scale;
+    entry.unk14 = row->unk14;
+    entry.color = row->color;
     do {
-        long entryIndex = baseStep + step;
+        long pictureIndex = firstPicture + step;
         if (step == 1) {
-            float lastStepValue = getPictureWidth(widgetResourceSet, baseStep + 2);
-            rec.f10 = (record->f10 - getPictureWidth(widgetResourceSet, baseStep)) - lastStepValue;
+            float lastWidth = getPictureWidth(resourceSet, firstPicture + 2);
+            entry.scale = (row->scale - getPictureWidth(resourceSet, firstPicture)) - lastWidth;
         } else {
-            rec.f10 = getPictureWidth(widgetResourceSet, entryIndex);
+            entry.scale = getPictureWidth(resourceSet, pictureIndex);
         }
-        fn_80147940(widget, &rec, resource, entryIndex);
+        fn_80147940(widget, &entry, resource, pictureIndex);
         step++;
-        *(float *)&rec.f4 += rec.f10;
+        *(float *)&entry.x += entry.scale;
     } while (step < 3);
 }
 #pragma cplusplus reset
