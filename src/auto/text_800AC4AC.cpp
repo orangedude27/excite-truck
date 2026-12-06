@@ -5291,7 +5291,7 @@ extern "C" s32 fn_800AC4AC(void *arg0, s32 arg1) {
         goto zero;
     *(s32 *)self = prev;
     rv = ((s32 (*)(void *, s32))VFiPFENT_ITER_seek)(arg0, arg1);
-    if (rv != 0) {
+    if (rv) {
         *(s32 *)self = cnt;
         ((s32 (*)(void *, s32))VFiPFENT_ITER_seek)(arg0, 0);
         goto done;
@@ -11933,7 +11933,7 @@ clear_flags:
 
 
 
-extern "C" s32 unmountVolume(void *, s32);
+extern "C" s32 fn_800B5B94(void *, s32);
 /* Unmount the drive whose letter is arg0 ('A'..'Z').
  *
  * The volume is the 0x1FC8-byte slot of the VF instance (vfManagerBlock) that
@@ -11942,7 +11942,7 @@ extern "C" s32 unmountVolume(void *, s32);
  * every file and directory and the device itself, and a pending mount
  * (VF_VOL_MOUNT_PENDING) is then either done (fn_800B5988) or, with no media
  * in the drive, dropped.  A mounted file system is finally closed by
- * unmountVolume, which open files or directories hold off unless arg1 bit 0
+ * fn_800B5B94, which open files or directories hold off unless arg1 bit 0
  * forces them away.  Returns 0, the error, or 1 when an error happened while
  * forcing; the instance and the volume both keep the last error.
  */
@@ -12052,7 +12052,7 @@ done:
             return VF_ERR_IN_USE;
         }
     }
-    unmount_result = unmountVolume(vol, force);
+    unmount_result = fn_800B5B94(vol, force);
     if ((unmount_result != 0) && (result == 0)) {
         result = 1;
         VF_LAST_ERROR = unmount_result;
