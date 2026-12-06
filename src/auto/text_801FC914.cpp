@@ -264,7 +264,7 @@ extern "C" void fn_801FCAC0(void* object) {
     }
 }
 
-extern "C" void fn_801FCAE0(void* arg0, void* arg1) {
+extern "C" void initSpawnedDrone(void* arg0, void* arg1) {
     /* Initialize a path/transform slot: bind it to source, reset index, set identity matrix, and copy source position. */
     float zero = lbl_80563034;
     float one = lbl_80563030;
@@ -1479,7 +1479,7 @@ foundPool:
 extern const char lbl_8033B84C[];
 extern "C" int stricmp(const char*, const char*);
 extern "C" int fn_80129D18(int, int = 0);
-void fn_801FCAE0(void*, void*);
+void initSpawnedDrone(void*, void*);
 void fn_801FD024(void*, void*);
 extern "C" void fn_801FEB58(void *poolName) {
     // Find the named pool entry in the global pool table (s_dronePoolTable), pick a
@@ -1511,7 +1511,7 @@ found:
             p[3] = p[4];
         }
         *(int *)(base + 0x90) -= 1;
-        fn_801FCAE0((void *)selected, name);
+        initSpawnedDrone((void *)selected, name);
         int c2 = *(int *)(base + 0x94);
         *(int *)(base + 0x50 + c2 * 4) = selected;
         *(int *)(base + 0x94) = c2 + 1;
