@@ -1839,11 +1839,14 @@ struct RenderData {
     /* 0x20 */ f32 p20;
     /* 0x24 */ f32 p24;
 };
-#pragma scheduling invalid_target
+#pragma scheduling 603
 extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
+int __repair_literal;
+
+    struct VString { virtual void d0(); virtual void d1(); virtual u8 *v10(const char *); };
     struct VStringFloat { virtual void d0(); virtual void d1(); virtual u8 *v10(const char *, f32); };
     struct RenderData { u32 f0; u32 f4; u32 f8; u32 fC; f32 f10; f32 f14; f32 f18; f32 f1C; f32 f20; f32 f24; };
-    f32 delta, normalized, progress, scale, factor, f28, f27, f29;
+    f32 delta, progress, normalized, scale, factor, f28, f27, f29;
     register u8 *dataObj;
     register char *labels;
     s32 drawCount, active = 0;
@@ -1851,6 +1854,7 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
     void *result;
     void *firstResult;
     RenderData data;
+    f32 temp;
     enabled = *(s32 *)((u8 *)arg2 + 0x104);
     dataObj = (u8 *)arg2;
     labels = (char *)zoneHudLayout;
@@ -1864,12 +1868,13 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
         if (active != 0) {
             delta = (fn_8001DAF0((f32 *)(dataObj + 0xC8)) - lbl_80561498) / lbl_80561498;
             factor = lbl_805614AC;
-            factor = factor > delta ? factor : delta;
+            factor = factor < delta ? factor : delta;
             factor = factor > lbl_805614A4 ? lbl_805614A4 : factor;
             scale = lbl_805614A4 + factor * lbl_805614AC;
         } else scale = lbl_805614AC;
         delta = fn_8013CB3C() - *(f32 *)(dataObj + 0x84);
-        delta = (delta - *(f32 *)(lbl_8042FB3C + 0x24) - lbl_805614A4) / (*(f32 *)(lbl_8042FB3C + 0x20) - lbl_805614A4);
+        temp = *(f32 *)(lbl_8042FB3C + 0x24);
+        delta = (delta - temp - lbl_805614A4) / (*(f32 *)(lbl_8042FB3C + 0x20) - lbl_805614A4);
         normalized = lbl_805614AC;
         normalized = normalized < delta ? delta : normalized;
         normalized = normalized > lbl_805614A4 ? lbl_805614A4 : normalized;
@@ -1880,13 +1885,15 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
         f27 = *(f32 *)((u8 *)firstResult + 4);
         f29 = *(f32 *)((u8 *)firstResult + 8);
         drawCount = (s32)(lbl_80561520 * progress);
-        if (drawCount > 0) {
+__repair_literal = 0;
+
+        if (drawCount > __repair_literal) {
             ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_80147F30)((unsigned long)0xFF00FF00, drawCount, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, lbl_805614A4, lbl_80561524, lbl_80561528, lbl_805614A4, lbl_805614A4, lbl_805614AC, lbl_805614AC);
             ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_80147F30)((unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, lbl_805614A4, lbl_80561524, lbl_8056152C, lbl_805614A4, lbl_805614A4, lbl_805614AC, lbl_805614AC);
             ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_80147F30)((unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, lbl_805614A4, lbl_80561524 + lbl_80561528 * (f32)drawCount, lbl_8056152C, lbl_805614A4, lbl_805614A4, lbl_805614AC, lbl_805614AC);
         }
-        ((VStringFloat *)*(void **)((u8 *)arg0 + 0x54))->v10(labels + 0x3A0, 0.0f);
-        result = ((VStringFloat *)*(void **)((u8 *)arg0 + 0x54))->v10(labels + 0x3B0, 0.0f);
+        ((VString *)*(void **)((u8 *)arg0 + 0x54))->v10(labels + 0x3A0);
+        result = ((VString *)*(void **)((u8 *)arg0 + 0x54))->v10(labels + 0x3B0);
         data = *(RenderData *)result;
         *(f32 *)&data.f4 = *(f32 *)((u8 *)firstResult + 4);
         *(f32 *)&data.f8 = *(f32 *)((u8 *)firstResult + 8);
@@ -4389,263 +4396,124 @@ extern "C" s32 lbl_802FAA40[3];
 extern "C" u8 lbl_80559D8C, lbl_80559D94, lbl_80559D98, lbl_80559D9C;
 extern "C" f32 lbl_805615B4;
 #pragma push
-#pragma scheduling on
-#pragma optimize_for_size off
-extern "C" void fn_80143DC8(void *arg0) {
-    union Word { s32 i; void *p; } stack[95];
-    register u8 *obj;
-    register char *base;
-    volatile s32 *var_r4;
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r10;
-    s32 temp_r10_2;
-    s32 temp_r11;
-    s32 temp_r11_2;
-    s32 temp_r12_2;
-    s32 temp_r4;
-    s32 temp_r5;
-    s32 temp_r6;
-    s32 temp_r7;
-    s32 temp_r7_2;
-    s32 temp_r8;
-    s32 temp_r9;
-    register u32 var_ctr;
-    s32 var_r20;
-    s32 var_r6;
-    s32 var_r6_2;
-    u8 *var_r24;
-    u8 *var_r4_2;
-    u8 *var_r5;
-    u8 *var_r5_2;
-    u8 *var_r7;
-    u8 *var_r7_2;
-    u8 temp_r4_2;
-    u8 temp_r4_3;
-    u8 temp_r5_2;
-    s32 one;
-    s32 three;
-    s32 sp188;
-    s32 sp18c;
-    s32 sp190;
-    void *temp_r12;
-    void *temp_r21;
-    void *temp_r22;
-    void *temp_r23;
-    void *temp_r24;
-    void *temp_r25;
-    void *temp_r25_2;
-    void *temp_r26;
-    void *temp_r26_2;
-    void *temp_r27;
-    void *temp_r29;
+#pragma cplusplus off
+void fn_80143DC8(void *arg0) {
+    struct Obj {
+        u8 pad0[0xC];
+        void *f0C;
+        u8 pad10[4];
+        s32 f14;
+        s32 f18;
+        s32 f1C;
+        u8 pad20[4];
+        s32 f24;
+        s32 f28;
+        s32 f2C;
+        char f30[0x14];
+        char f44[0x14];
+        char f58[0x14];
+        char f6C[0x14];
+        char f80[0x14];
+        char f94[0xA];
+        char f9E[0x14];
+        char fB2[0x14];
+        char fC6[0x14];
+        char fDA[0x14];
+        char fEE[0x16];
+        s32 f104;
+        s32 f108;
+        s32 f10C;
+        s32 f110;
+        s32 f114;
+        s32 f118;
+    };
+    struct ParamEntry {
+        s32 kind;
+        const char *name;
+        void *ptr;
+    };
+    struct Obj *obj = (struct Obj *)arg0;
+    char *const base = (char *)zoneHudLayout;
+    struct ParamEntry table[17] = { 0 };
+    struct ParamEntry e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15;
+    char *dst;
+    const char *src;
+    s32 n;
 
-    obj = (u8 *)arg0;
-    base = (char *)zoneHudLayout;
-    var_r4 = (volatile s32 *)&stack[47].i;
-    for (var_ctr = 0; var_ctr < 0x19; var_ctr++) {
-        var_r4[1] = 0;
-        var_r4 += 2;
-        var_r4[0] = 0;
+    e0.kind = 3; e0.name = base + 0x834; e0.ptr = &obj->f10C;
+    table[0] = e0;
+    e1.kind = 3; e1.name = base + 0x290; e1.ptr = &obj->f110;
+    table[1] = e1;
+    e2.kind = 3; e2.name = (const char *)&lbl_80559D8C; e2.ptr = &obj->f114;
+    table[2] = e2;
+    e3.kind = 3; e3.name = base + 0x840; e3.ptr = &obj->f118;
+    table[3] = e3;
+    e4.kind = 1; e4.name = base + 0x84C; e4.ptr = obj->f30;
+    table[4] = e4;
+    e5.kind = 1; e5.name = base + 0x290; e5.ptr = obj->f44;
+    table[5] = e5;
+    e6.kind = 1; e6.name = base + 0x858; e6.ptr = obj->f58;
+    table[6] = e6;
+    e7.kind = 1; e7.name = base + 0x870; e7.ptr = obj->f6C;
+    table[7] = e7;
+    e8.kind = 1; e8.name = base + 0x840; e8.ptr = obj->f80;
+    table[8] = e8;
+    e9.kind = 1; e9.name = (const char *)&lbl_80559D8C; e9.ptr = obj->f94;
+    table[9] = e9;
+    e10.kind = 1; e10.name = base + 0x87C; e10.ptr = obj->f9E;
+    table[10] = e10;
+    e11.kind = 1; e11.name = base + 0x834; e11.ptr = obj->fB2;
+    table[11] = e11;
+    e12.kind = 1; e12.name = base + 0x898; e12.ptr = obj->fC6;
+    table[12] = e12;
+    e13.kind = 1; e13.name = base + 0x8B0; e13.ptr = obj->fDA;
+    table[13] = e13;
+    e14.kind = 1; e14.name = base + 0x8C8; e14.ptr = obj->fEE;
+    table[14] = e14;
+    e15.kind = 2; e15.name = base + 0x8DC; e15.ptr = &obj->f104;
+    table[15] = e15;
+    table[16] = *(const struct ParamEntry *)lbl_802FAA40;
+
+    dst = obj->f9E;
+    src = (const char *)&lbl_80559D94;
+    n = 0x14;
+    while ((*dst++ = *src++) != 0) {
+        if (--n <= 0) {
+            dst[-1] = 0;
+            break;
+        }
     }
-    var_r4[1] = 0;
 
-    one = 1;
-    temp_r0 = (s32)(obj + 0x10C);
-    stack[47].i = temp_r0;
-    temp_r12 = base + 0x290;
-    temp_r26 = base + 0x840;
-    stack[50].i = temp_r0;
-    temp_r27 = base + 0x834;
-    temp_r10 = (s32)(obj + 0x110);
-    three = 3;
-    stack[45].i = three;
-    temp_r9 = (s32)(obj + 0x114);
-    temp_r7 = (s32)(obj + 0x118);
-    stack[48].i = three;
-    temp_r29 = base + 0x84C;
-    temp_r6 = (s32)(obj + 0x30);
-    stack[46].p = temp_r27;
-    temp_r5 = (s32)(obj + 0x44);
-    temp_r25 = base + 0x858;
-    stack[49].p = temp_r27;
-    temp_r4 = (s32)(obj + 0x58);
-    temp_r24 = base + 0x870;
-    stack[42].i = three;
-    temp_r0_2 = (s32)(obj + 0x6C);
-    stack[43].p = temp_r12;
-    stack[44].i = temp_r10;
-    stack[51].i = three;
-    stack[52].p = temp_r12;
-    stack[53].i = temp_r10;
-    stack[39].i = three;
-    stack[40].p = &lbl_80559D8C;
-    stack[41].i = temp_r9;
-    stack[54].i = three;
-    stack[55].p = &lbl_80559D8C;
-    stack[56].i = temp_r9;
-    stack[36].i = three;
-    stack[37].p = temp_r26;
-    stack[38].i = temp_r7;
-    stack[57].i = three;
-    stack[58].p = temp_r26;
-    stack[59].i = temp_r7;
-    stack[33].i = one;
-    stack[34].p = temp_r29;
-    stack[35].i = temp_r6;
-    stack[60].i = one;
-    stack[61].p = temp_r29;
-    stack[62].i = temp_r6;
-    stack[30].i = one;
-    stack[31].p = temp_r12;
-    stack[32].i = temp_r5;
-    stack[63].i = one;
-    stack[64].p = temp_r12;
-    stack[65].i = temp_r5;
-    stack[27].i = one;
-    stack[28].p = temp_r25;
-    stack[29].i = temp_r4;
-    stack[66].i = one;
-    stack[67].p = temp_r25;
-    stack[68].i = temp_r4;
-    stack[24].i = one;
-    stack[25].p = temp_r24;
-    stack[26].i = temp_r0_2;
-    stack[69].i = one;
-    stack[70].p = temp_r24;
-    stack[71].i = temp_r0_2;
-    stack[21].i = one;
+    dst = obj->f44;
+    src = (const char *)&lbl_80559D98;
+    n = 0x14;
+    while ((*dst++ = *src++) != 0) {
+        if (--n <= 0) {
+            dst[-1] = 0;
+            break;
+        }
+    }
 
-    sp188 = lbl_802FAA40[0];
-    temp_r8 = (s32)(obj + 0x80);
-    sp18c = lbl_802FAA40[1];
-    temp_r4 = (s32)(obj + 0x9E);
-    sp190 = lbl_802FAA40[2];
-    temp_r29 = obj + 0x94;
-    stack[72].i = one;
-    temp_r26_2 = base + 0x840;
-    temp_r12_2 = (s32)(obj + 0xB2);
-    stack[23].i = temp_r8;
-    temp_r25_2 = base + 0x87C;
-    temp_r11_2 = (s32)(obj + 0xC6);
-    stack[73].p = temp_r26_2;
-    temp_r23 = base + 0x898;
-    temp_r10_2 = (s32)(obj + 0xDA);
-    stack[74].i = temp_r8;
-    temp_r22 = base + 0x8B0;
-    stack[18].i = one;
-    temp_r9 = (s32)(obj + 0xEE);
-    temp_r21 = base + 0x8DC;
-    stack[20].i = (s32)temp_r29;
-    temp_r7_2 = (s32)(obj + 0x104);
-    stack[75].i = one;
-    var_r24 = &lbl_80559D8C;
-    temp_r8 = 2;
-    stack[19].p = var_r24;
-    var_r20 = 0x14;
-    stack[76].p = var_r24;
-    var_r24 = &lbl_80559D94;
-    stack[77].i = (s32)temp_r29;
-    stack[15].i = one;
-    stack[16].p = temp_r25_2;
-    stack[17].i = temp_r4;
-    stack[78].i = one;
-    stack[79].p = temp_r25_2;
-    stack[80].i = temp_r4;
-    stack[12].i = one;
-    stack[13].p = temp_r27;
-    stack[14].i = temp_r12_2;
-    stack[81].i = one;
-    stack[82].p = temp_r27;
-    stack[83].i = temp_r12_2;
-    stack[9].i = one;
-    stack[10].p = temp_r23;
-    stack[11].i = temp_r11_2;
-    stack[84].i = one;
-    stack[85].p = temp_r23;
-    stack[86].i = temp_r11_2;
-    stack[6].i = one;
-    stack[7].p = temp_r22;
-    stack[8].i = temp_r10_2;
-    stack[87].i = one;
-    stack[88].p = temp_r22;
-    stack[89].i = temp_r10_2;
-    stack[3].i = one;
-    stack[4].p = temp_r21;
-    stack[5].i = temp_r9;
-    stack[90].i = one;
-    stack[91].p = temp_r21;
-    stack[92].i = temp_r9;
-    stack[0].i = 2;
-    stack[1].p = temp_r21;
-    stack[2].i = temp_r7_2;
-    stack[93].i = 2;
-    stack[94].p = temp_r21;
-    stack[95].i = temp_r7_2;
-    stack[96].i = sp188;
-    stack[97].i = sp18c;
-    stack[98].i = sp190;
+    dst = obj->f80;
+    src = (const char *)&lbl_80559D9C;
+    n = 0x14;
+    while ((*dst++ = *src++) != 0) {
+        if (--n <= 0) {
+            dst[-1] = 0;
+            break;
+        }
+    }
 
-    var_r4_2 = obj + 0x9E;
-    var_r24 = &lbl_80559D94;
-    var_r20 = 0x14;
-    goto loop_5_copy;
-loop_5_count:
-    var_r20 -= 1;
-    if (var_r20 > 0) goto loop_5_copy;
-    *(signed char *)(var_r4_2 - 1) = 0;
-    goto loop_5_done;
-loop_5_copy:
-    temp_r5_2 = *var_r24;
-    var_r24 += 1;
-    *var_r4_2 = temp_r5_2;
-    var_r4_2 += 1;
-    if ((signed char)temp_r5_2 != 0) goto loop_5_count;
-loop_5_done:
-    var_r7 = obj + 0x44;
-    var_r5 = &lbl_80559D98;
-    var_r6 = 0x14;
-    goto loop_9_copy;
-loop_9_count:
-    var_r6 -= 1;
-    if (var_r6 > 0) goto loop_9_copy;
-    *(signed char *)(var_r7 - 1) = 0;
-    goto loop_9_done;
-loop_9_copy:
-    temp_r4_2 = *var_r5;
-    var_r5 += 1;
-    *var_r7 = temp_r4_2;
-    var_r7 += 1;
-    if ((signed char)temp_r4_2 != 0) goto loop_9_count;
-loop_9_done:
-    var_r7_2 = obj + 0x80;
-    var_r5_2 = &lbl_80559D9C;
-    var_r6_2 = 0x14;
-    goto loop_13_copy;
-loop_13_count:
-    var_r6_2 -= 1;
-    if (var_r6_2 > 0) goto loop_13_copy;
-    *(signed char *)(var_r7_2 - 1) = 0;
-    goto loop_13_done;
-loop_13_copy:
-    temp_r4_3 = *var_r5_2;
-    var_r5_2 += 1;
-    *var_r7_2 = temp_r4_3;
-    var_r7_2 += 1;
-    if ((signed char)temp_r4_3 != 0) goto loop_13_count;
-loop_13_done:
-    fn_80130980(obj + 0xB2, 0x14, 2, lbl_805615B4);
-    *(s32 *)(obj + 0x104) = fn_80204CF0() + 1;
-    *(s32 *)(obj + 0x108) = fn_802ADF34(*(void **)(obj + 0xC), base + 0x8F0, &stack[48].i);
-    *(s32 *)(obj + 0x14) = fn_80207848(base + 0x904, 1);
-    *(s32 *)(obj + 0x18) = fn_80207848(base + 0x918, 1);
-    *(s32 *)(obj + 0x1C) = fn_80207848(base + 0x934, 1);
-    *(s32 *)(obj + 0x24) = fn_80207848(base + 0x948, 1);
-    *(s32 *)(obj + 0x28) = fn_80207848(base + 0x15C, 1);
-    *(s32 *)(obj + 0x2C) = fn_80207848(base + 0x95C, 1);
+    fn_80130980(obj->fB2, 0x14, 2, lbl_805615B4);
+    obj->f104 = fn_80204CF0() + 1;
+    obj->f108 = fn_802ADF34(obj->f0C, base + 0x8F0, (s32 *)table);
+    obj->f14 = fn_80207848(base + 0x904, 1);
+    obj->f18 = fn_80207848(base + 0x918, 1);
+    obj->f1C = fn_80207848(base + 0x934, 1);
+    obj->f24 = fn_80207848(base + 0x948, 1);
+    obj->f28 = fn_80207848(base + 0x15C, 1);
+    obj->f2C = fn_80207848(base + 0x95C, 1);
 }
-#pragma scheduling on
-#pragma optimize_for_size reset
 #pragma pop
 
 extern "C" void destroyEntrySetHolder(int, int);
