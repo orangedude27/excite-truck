@@ -632,7 +632,7 @@ extern "C" s32 fn_800A5990(s32);
 extern "C" s32 fn_800A59CC(s32);
 extern "C" s32 fn_800A71A0(s32 *);
 extern "C" void fn_800B7E18(u32);
-  extern "C" Unk800B7E18Callback lbl_8055DD40;
+  extern "C" Unk800B7E18Callback sdCardStatusCallback1;
   extern "C" Unk800B7E18Callback lbl_8055DD44;
   extern "C" s32 fn_800BA3F4(Unk800B7E18Callback, Unk800B7E18Callback);
 extern "C" s32 fn_800BBB58(s32, void**);
@@ -13857,8 +13857,8 @@ extern "C" s32 sdIntrEvent1Callback(s32 status) {
         {
             u8 *state = VFiPFSD_state;
             fn_800A68DC(*(volatile s32 *)(state + 0xC));
-            if (*(volatile s8 *)(state + 0x14) != 0 && lbl_8055DD40 != 0)
-                ((void (*)(s8))lbl_8055DD40)(*(volatile s8 *)(state + 0x14));
+            if (*(volatile s8 *)(state + 0x14) != 0 && sdCardStatusCallback1 != 0)
+                ((void (*)(s8))sdCardStatusCallback1)(*(volatile s8 *)(state + 0x14));
         }
     }
 
@@ -14128,7 +14128,7 @@ extern "C" s32 fn_800BA3DC(void *obj, s32 param) {
 }
 
 extern "C" s32 fn_800BA3F4(Unk800B7E18Callback callback0, Unk800B7E18Callback callback1) {
-    #define sStatusCallback0 lbl_8055DD40
+    #define sStatusCallback0 sdCardStatusCallback1
     #define sStatusCallback1 lbl_8055DD44
     /* Install the two subsystem status callbacks and report success. */
     sStatusCallback0 = callback0;
