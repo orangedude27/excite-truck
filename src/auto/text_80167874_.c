@@ -50,11 +50,10 @@ extern "C" double fn_8002F234(f32);
 struct PickupVec2 {
     f32 x;
     f32 y;
+    PickupVec2() {}
+    PickupVec2(f32 x_, f32 y_) : x(x_), y(y_) {}
     PickupVec2 operator-(const PickupVec2 &o) const {
-        PickupVec2 r;
-        r.y = y - o.y;
-        r.x = x - o.x;
-        return r;
+        return PickupVec2(x - o.x, y - o.y);
     }
     f32 LengthSq() const {
         return x * x + y * y;
@@ -63,11 +62,14 @@ struct PickupVec2 {
         return (f32)fn_8002F234(LengthSq());
     }
     static PickupVec2 Lerp(const PickupVec2 &a, const PickupVec2 &b, f32 t) {
-        PickupVec2 r;
-        r.x = a.x + t * (b.x - a.x);
-        r.y = a.y + t * (b.y - a.y);
-        return r;
+        return PickupVec2(a.x + t * (b.x - a.x), a.y + t * (b.y - a.y));
     }
+};
+
+struct PickupPoly2D {
+    s32 count;
+    s32 pad4;
+    PickupVec2 pts[1];
 };
 
 class DummyItem {
