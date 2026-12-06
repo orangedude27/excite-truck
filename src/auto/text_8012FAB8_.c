@@ -836,14 +836,14 @@ extern char messageStrings[];
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 /* Load language resource for the specified language index (0 or 1). */
-void loadLanguageResource(int langIndex) {
+/* Load the LANG resource table for `langIndex` (0=English, 1=Japanese) into the locale data block, byte-swapping it if it arrived big-endian. */ void loadLanguageResource(int langIndex) {
     int size;
     unsigned int status;
-    void *out;
-    char *data;
-    char *strings = messageStrings;
+    void *extraOut;
+    char *localeBlock;
+    char *stringPool = messageStrings;
     char *path;
-    void *buffer;
+    void *langBuffer;
     if (langIndex < 0)
         return;
     if ((unsigned int)langIndex >= 2)
@@ -851,23 +851,23 @@ void loadLanguageResource(int langIndex) {
     releaseCurrentLocale();
     bumpCacheGeneration();
     queueAndWaitForResourceSet(*(void **)((char *)localeLanguages + langIndex * 0xC));
-    path = strings + 0x2E8;
+    path = stringPool + 0x2E8;
     size = 0;
-    buffer = getResourceData(path, 0x4C414E47, &status, &size, 0, &out);
-    if (buffer != 0) {
-        data = (char *)&sLocaleDataBlock;
-        memcpy(data + 8, buffer, size);
-        releaseResource(buffer);
+    langBuffer = getResourceData(path, 0x4C414E47, &status, &size, 0, &extraOut);
+    if (langBuffer != 0) {
+        localeBlock = (char *)&sLocaleDataBlock;
+        memcpy(localeBlock + 8, langBuffer, size);
+        releaseResource(langBuffer);
         if (status == 1) {
-            byteSwapMessageTable((unsigned char *)(data + 8));
+            byteSwapMessageTable((unsigned char *)(localeBlock + 8));
         } else {
-            Abend_Log(strings + 0x1C0, path);
+            Abend_Log(stringPool + 0x1C0, path);
         }
         *(char **)((char *)&sLocaleDataBlock + 4) = (char *)&sLocaleDataBlock + 8;
     } else {
-        Abend_Log(strings + 0x1D4, path);
+        Abend_Log(stringPool + 0x1D4, path);
     }
-    refreshMessageCache(strings + 0x2F4);
+    refreshMessageCache(stringPool + 0x2F4);
     sLocaleDataBlock = langIndex;
 }
 #pragma scheduling on
