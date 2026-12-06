@@ -476,7 +476,7 @@ typedef struct CrushRoundState8016B964 {
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-extern "C" void *fn_8016BE60(void *setup) {
+extern "C" void *createRingChallengeMaster(void *setup) {
     /* Build the 0x1B4-byte RingChallengeMaster singleton (lbl_8055E378): allocate
      * it, install its vtable and sub-objects, add one "playerdata" entry per slot
      * in setup's count, then initialize the region/difficulty fields and the
@@ -1168,7 +1168,7 @@ void fn_8016D278(void *list) {
 }
 
 /* --- RingChallengeMaster (lbl_8055E378) -------------------------------------
- * 0x1B4-byte singleton built by fn_8016BE60 under the heap name "ringchalmaster"
+ * 0x1B4-byte singleton built by createRingChallengeMaster under the heap name "ringchalmaster"
  * (lbl_803306D0 + 0x20).  Its ring-set controller sub-object starts at +0x30
  * (constructed by constructRingSetController), so the fields below are that sub-object's
  * +0x18 .. +0x44; the same sub-object is what refreshRingSetMapMarker / fn_8016DFB8 /

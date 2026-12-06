@@ -167,7 +167,7 @@ struct ArenaMaster {
 int fn_801B81E0(void *__restrict arg0) {
     extern int fn_8014145C(void);
     extern int createBetamaster(void);
-    extern int fn_8016BE60(void);
+    extern int createRingChallengeMaster(void);
     extern int createCrushMaster(void);
     extern void Abend_Panic(const char *, ...);
     extern char lbl_80336740[];
@@ -176,7 +176,7 @@ int fn_801B81E0(void *__restrict arg0) {
     case 0x180201:
         return fn_8014145C();
     case 0x180303:
-        return fn_8016BE60();
+        return createRingChallengeMaster();
     case 0x180302:
         return createBetamaster();
     case 0x180304:
