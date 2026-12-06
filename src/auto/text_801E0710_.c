@@ -740,17 +740,20 @@ void fn_801E1520(void) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
-void *destroyBoostMan(void *self, int shouldDelete) {
-    // Destructor/teardown: set vtable (lbl_80339818), release owned items and
-    // resources/IDs, reset internal arrays/state, and optionally free the object.
+/* BoostMan's virtual destructor (fn_801E1520 calls it with deleteFlag=1):
+ * resets the vtable, unregisters the physics listener, frees every boost-area
+ * record's outline quad and cells, releases the two draw-list texture slots
+ * (+0x04/+0x08; -2 = invalid), deletes the boost-area store at +0x7C, and
+ * frees the object itself when shouldDelete > 0. */
+void *destroyBoostMan(BoostMan_801E0710 *self, int shouldDelete) {
     int i;
     void **item;
     int offset;
     int zero;
 
     if (self != 0) {
-        int val1;
-        int val2;
+        int lineSlot;
+        int arrowSlot;
         *(void **)self = &lbl_80339818;
         fn_801777D0(self);
         i = 0;
@@ -765,15 +768,15 @@ void *destroyBoostMan(void *self, int shouldDelete) {
                 item[1] = (void *)zero;
             }
         }
-        val1 = *(int *)((char *)self + 4);
+        lineSlot = *(int *)((char *)self + 4);
         *(int *)((char *)self + 0x80) = 0;
-        if (val1 != -2) {
-            fn_802CAC54(val1);
+        if (lineSlot != -2) {
+            fn_802CAC54(lineSlot);
             *(int *)((char *)self + 4) = -2;
         }
-        val2 = *(int *)((char *)self + 8);
-        if (val2 != -2) {
-            fn_802CAC54(val2);
+        arrowSlot = *(int *)((char *)self + 8);
+        if (arrowSlot != -2) {
+            fn_802CAC54(arrowSlot);
             *(int *)((char *)self + 8) = -2;
         }
         if ((char *)self + 0x7c != 0) {
