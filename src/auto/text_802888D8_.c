@@ -1,4 +1,4 @@
-__declspec(section ".data") extern int lbl_80348AE8;
+__declspec(section ".data") extern int sLightEngineSmokeName;
 extern int clearEffectArgs(int *);
 extern int createParticleEffect(int *, int *, int, int, float, float, float, float, float, float, float);
 extern float fn_801E7E24(void);
@@ -522,7 +522,7 @@ int createLightEngineSmoke(int smokeSlots) {
 
     return *(int *)((char *)smokeSlots + 0x60) =
         ((int (*)(int *, const char *, int))createParticleEffect)(
-            (int *)&frame.sp20, (const char *)&lbl_80348AE8, lbl_8055C880);
+            (int *)&frame.sp20, (const char *)&sLightEngineSmokeName, lbl_8055C880);
 }
 
 /* Initialize a parameter frame from global constants and create/store a sub-object
@@ -825,7 +825,7 @@ __declspec(section ".data") extern int lbl_80348B34;
 extern int lbl_8055C880;
 extern float lbl_8056427C, lbl_80564284, lbl_8056428C, lbl_8056429C;
 extern float lbl_80564274, lbl_80564280, lbl_80564288, lbl_80564290, lbl_80564294, lbl_80564298, lbl_805642A0, lbl_805642A4, lbl_805642A8, lbl_805642AC;
-extern int lbl_80348AE8;
+extern int sLightEngineSmokeName;
 extern float lbl_805642B0, lbl_805642F8, lbl_805642FC, lbl_80564300;
 #pragma scheduling invalid_target
 int fn_802897E0(int arg0) {
