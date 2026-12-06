@@ -6770,15 +6770,17 @@ extern "C" s32 VFiPFFAT_GetClusterSpecified(void *fileInfo, u32 startCluster, u3
 }
 
 extern "C" s32 followFileClusterChain(void *, s32, s32, s32, u32 *, s32 *);
-static inline s32 fn_800AE3A8FindCluster(void *arg0, s32 arg1, s32 arg2, u32 *arg3) {
-    u32 sp8;
-    s32 spC;
-    s32 res;
-    *arg3 = (u32)-1;
-    res = followFileClusterChain(arg0, arg1, 2, arg2, &sp8, &spC);
-    if (res != 0) return res;
-    if (sp8 >= 2 && sp8 < *(u32 *)(*(u8 **)((u8 *)arg0 + 0x34) + 0x34) + 2)
-        *arg3 = sp8;
+/* Looks up the file's cluster at a chain index via followFileClusterChain and
+ * range-checks it; out-of-range results report no cluster (-1). */
+static inline s32 findFileClusterAtIndex(void *fileInfo, s32 startCluster, s32 clusterIndex, u32 *outCluster) {
+    u32 foundCluster;
+    s32 foundCount;
+    s32 result;
+    *outCluster = (u32)-1;
+    result = followFileClusterChain(fileInfo, startCluster, VF_FAT_FIRST_CLUSTER, clusterIndex, &foundCluster, &foundCount);
+    if (result != 0) return result;
+    if (foundCluster >= VF_FAT_FIRST_CLUSTER && foundCluster < VF_VOL_CLUSTER_COUNT(*(u8 **)((u8 *)fileInfo + 0x34)) + VF_FAT_FIRST_CLUSTER)
+        *outCluster = foundCluster;
     return 0;
 }
 /* Resolve a cluster in a FAT chain for the given index and update the file's
@@ -6798,7 +6800,7 @@ extern "C" s32 VFiPFFAT_GetClusterSpecifiedMode2(void *fileInfo, s32 startCluste
         }
         *state = *(u32 *)(fatInfo + 0x10);
     }
-    result = fn_800AE3A8FindCluster(fileInfo, startCluster, clusterIndex, outCluster);
+    result = findFileClusterAtIndex(fileInfo, startCluster, clusterIndex, outCluster);
     if (result != 0) return result;
     if (*outCluster == (u32)-1) return 0;
     cache[2] = *(u32 *)fileInfo;
