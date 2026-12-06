@@ -5836,7 +5836,7 @@ loop_body:
         result = fn_800AFE14(volume, cluster, (s32 *)&nextCluster);
         break;
     case 2:
-        result = fn_800B0258(volume, cluster, (s32 *)&nextCluster);
+        result = readFat32ClusterEntry(volume, cluster, (s32 *)&nextCluster);
         break;
     default:
         nextCluster = -1;
