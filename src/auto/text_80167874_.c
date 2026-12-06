@@ -1184,7 +1184,6 @@ s32 fn_80169108(s32 unused, s32 name) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 *arg3) {
     class DummyCheck {
@@ -1220,10 +1219,10 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
         fn_80128658((s32 *)values);
         return 0;
     }
-    dist[0] = PickupVec2::Dist(values->pts[0], values->pts[1]);
-    dist[1] = PickupVec2::Dist(values->pts[2], values->pts[1]);
-    dist[2] = PickupVec2::Dist(values->pts[2], values->pts[3]);
-    dist[3] = PickupVec2::Dist(values->pts[0], values->pts[3]);
+    dist[0] = PickupVec2(values->pts[0].x - values->pts[1].x, values->pts[0].y - values->pts[1].y).Length();
+    dist[1] = PickupVec2(values->pts[2].x - values->pts[1].x, values->pts[2].y - values->pts[1].y).Length();
+    dist[2] = PickupVec2(values->pts[2].x - values->pts[3].x, values->pts[2].y - values->pts[3].y).Length();
+    dist[3] = PickupVec2(values->pts[0].x - values->pts[3].x, values->pts[0].y - values->pts[3].y).Length();
 
     off = !(dist[0] + dist[2] > dist[1] + dist[3]);
     idx2 = (off + 2) % 4;
@@ -1243,10 +1242,7 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
     entry = &arg2->entries[arg2->entryCount++];
     if (values) {
         entry->byte1C = 1;
-        union { unsigned long long u; f32 f[2]; } center;
-        center.u = fn_80139C5C((s32 *)values);
-        entry->f8 = center.f[0];
-        entry->fC = center.f[1];
+        *(DummyVec2 *)&entry->f8 = ((DummyVec2 (*)(s32 *))fn_80139C5C)((s32 *)values);
         entry->f10 = 0.0f;
         for (s32 k = 0; k < values->count; k++) {
             f32 d2 = PickupVec2::DistSq(*(PickupVec2 *)&entry->f8, values->pts[k]);
@@ -1271,9 +1267,13 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
         s32 idx3 = (off + 3) % 4;
         for (i = 0; i <= outerCount; i++) {
             f32 u = (outerRem + (f32)i * *arg3) / total;
-            a = PickupVec2::Lerp(values->pts[idx0], values->pts[idx1], u);
-            b = PickupVec2::Lerp(values->pts[idx3], values->pts[idx2], u);
-            f32 segLen = PickupVec2::Dist(a, b);
+            a = PickupVec2(
+                values->pts[idx0].x + u * (values->pts[idx1].x - values->pts[idx0].x),
+                values->pts[idx0].y + u * (values->pts[idx1].y - values->pts[idx0].y));
+            b = PickupVec2(
+                values->pts[idx3].x + u * (values->pts[idx2].x - values->pts[idx3].x),
+                values->pts[idx3].y + u * (values->pts[idx2].y - values->pts[idx3].y));
+            f32 segLen = PickupVec2(a.x - b.x, a.y - b.y).Length();
             s32 innerCount = 1;
             {
                 s32 tmp = (s32)(segLen / *arg3);
@@ -1283,7 +1283,7 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
             f32 innerStart = 0.5f * (segLen - (f32)innerCount * *arg3);
             for (j = 0; j <= innerCount; j++) {
                 f32 v = (innerStart + (f32)j * *arg3) / segLen;
-                p = PickupVec2::Lerp(a, b, v);
+                p = PickupVec2(a.x + v * (b.x - a.x), a.y + v * (b.y - a.y));
                 s32 selVal = selector(j, i, innerCount, outerCount);
                 DummyRecord *rec = &arg2->records[arg2->recordCount++];
                 rec->obj = 0;
@@ -1305,13 +1305,24 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
                     (*(s32 *)((u8 *)arg2->entries + lastIdx * 0x20 + 0x18))++;
                 } else {
                     s32 count = arg2->entryCount;
-                    if (count == 0 || ((u8 *)arg2->entries + (count - 1) * 0x20)[0x1C] != 0) {
+                    if (count == 0) {
+                        goto mkEntry;
+                    } else {
+                        s32 lastIndex = count - 1;
+                        volatile u8 *lastFlag = (u8 *)arg2->entries + lastIndex * 0x20 + 0x1C;
+                        if (*lastFlag == 0) {
+                            goto incEntry;
+                        }
+                    }
+mkEntry:;
+                    {
                         DummyEntry *newEntry = &arg2->entries[arg2->entryCount++];
                         newEntry->byte1C = 0;
                         newEntry->recordStart = arg2->recordCount - 1;
                         newEntry->recordCount = 0;
                         newEntry->byte1D = 0;
                     }
+incEntry:;
                     {
                         s32 lastIdx = arg2->entryCount - 1;
                         (*(s32 *)((u8 *)arg2->entries + lastIdx * 0x20 + 0x18))++;
