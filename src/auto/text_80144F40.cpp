@@ -1909,7 +1909,7 @@ extern "C" void fn_80147940(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 /* Formats a message with vsprintf, checks for buffer overflow, builds a prefix, and emits the final log line. */
-extern "C" void fn_80147ABC(void *arg0, void *arg1, const char *format, f64 value, ...) {
+extern "C" void hudDrawFormatted(void *arg0, void *arg1, const char *format, f64 value, ...) {
     char text[0x200];
     char prefixBuffer[0x20];
     va_list args;

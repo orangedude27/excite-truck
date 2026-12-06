@@ -2308,7 +2308,7 @@ extern "C" void fn_8014052C(void *unused, s32 arg0, u8 *arg1) {
     notifyScoreOverlayUpdate(GetPlayerCarIndex(arg0), v);
 }
 
-extern "C" s32 fn_80147ABC(void *, void *, const char *, f64, ...);
+extern "C" s32 hudDrawFormatted(void *, void *, const char *, f64, ...);
 extern "C" char lbl_8032CA48[];
 extern "C" char lbl_8032CA58[];
 #pragma push
@@ -2345,7 +2345,7 @@ extern "C" void fn_80140614(void *obj, void *unused, void *boundsPtr) {
             void *r1 = ((Item *)*(void **)((char *)obj + 0x54))->lookup(lbl_8032CA48);
             void *r2 = ((Item *)*(void **)((char *)obj + 0x54))->lookup(lbl_8032CA58);
             f32 d = fn_8001DAF0((f32 *)&bounds->low0);
-            fn_80147ABC(r1, r2, (const char *)*(s32 *)((char *)r1 + 0x1C), (f64)(d * d));
+            hudDrawFormatted(r1, r2, (const char *)*(s32 *)((char *)r1 + 0x1C), (f64)(d * d));
         }
     }
 }

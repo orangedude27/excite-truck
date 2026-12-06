@@ -339,7 +339,7 @@ void fn_8000F4BC(void) {
 extern f64 ceil(f64);
 extern char *fn_80131268(const char *);
 extern void boundedSprintf(char *, s32, const char *, ...);
-extern void fn_80147ABC(void *, void *, const char *, ...);
+extern void hudDrawFormatted(void *, void *, const char *, ...);
 extern void *getGameStateSub(void);
 extern void fn_80232928(s32);
 extern void fn_80232930(void);
@@ -479,7 +479,7 @@ extern "C" void fn_8000F4F0(void)
       (&a)->unk_0x18 = (alpha << 24) | (a.unk_0x18 & 0xFFFFFF);
       b.unk_0x18 = a.unk_0x18;
       fn_80232928(-1);
-      fn_80147ABC(&a, &b, (const char *) (&lbl_80558AA4), text, scale);
+      hudDrawFormatted(&a, &b, (const char *) (&lbl_80558AA4), text, scale);
       fn_80232930();
     }
   }

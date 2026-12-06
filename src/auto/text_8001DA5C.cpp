@@ -694,7 +694,7 @@ extern "C" void* fn_801EA9A0(s32);
 extern "C" f32 getGameTimeSeconds(void);
 extern "C" void* getGameStateSub(void);
 extern "C" void boundedSprintf(char*, s32, const char*, ...);
-extern "C" s32 fn_80147ABC(s32, s32, const char*, f64, ...);
+extern "C" s32 hudDrawFormatted(s32, s32, const char*, f64, ...);
 extern "C" u32 lbl_802ED840[];
 extern "C" char lbl_80558D14[];
 extern "C" char lbl_80558D1C[];
@@ -850,8 +850,8 @@ extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
             if (lower > lbl_80560474) lower = lbl_80560474;
             f32 value = lbl_80560474 + lower * lbl_80560470;
             fn_80232928(-1);
-            fn_80147ABC(work.idsB[index], work.idsB[nextIndex], lbl_80558D08, value, work.nameA);
-            fn_80147ABC(work.idsA[index], work.idsA[nextIndex], lbl_80558D08, value, work.nameB);
+            hudDrawFormatted(work.idsB[index], work.idsB[nextIndex], lbl_80558D08, value, work.nameA);
+            hudDrawFormatted(work.idsA[index], work.idsA[nextIndex], lbl_80558D08, value, work.nameB);
             fn_80232930();
         }
     }
