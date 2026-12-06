@@ -45,7 +45,7 @@ extern void fn_802CED50(s32, s32, s32, s32);
 extern const char lbl_80341308[];
 /* Queries the "mirror_mode" setting for the given key/index through the
  * resource lookup in Difficulty_ReadBool; returns nonzero when it is enabled. */
-s32 fn_8023B764(s32 key, s32 index) {
+s32 isMirrorModeEnabled(s32 key, s32 index) {
     return Difficulty_ReadBool((s32)&lbl_80341308, key, index);
 }
 
@@ -185,7 +185,7 @@ void MSingle_DoEvent(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         MSingle_BeginEventFrame(&frame.context, arg0, arg1, arg3);
         frame.context.zero = 0;
         frame.context.arg3 = arg3;
-        if (fn_8023B764(arg3, frame.context.value) != 0) {
+        if (isMirrorModeEnabled(arg3, frame.context.value) != 0) {
             Abend_Log(lbl_80341328);
             frame.context.flags |= 2;
         }
