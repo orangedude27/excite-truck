@@ -63,7 +63,7 @@ static PADStatus Prev[PAD_MAX_CONTROLLER];
 const char* lbl_80558F70 = lbl_80311590;
 s32 sProbeChan = 32;
 u32 lbl_80558F78 = PAD_CHAN0_BIT | PAD_CHAN1_BIT | PAD_CHAN2_BIT | PAD_CHAN3_BIT;
-static u32 lbl_80558F7C = 0x00000300;
+static u32 sPadConfig = 0x00000300;
 u32 lbl_80558F80 = 5;
 void (*lbl_80558F84)(s32 chan, PADStatus* status, u32 data[2]) = fn_80056D5C;
 char lbl_80558F88[4] = "A";
@@ -99,7 +99,7 @@ void UpdateOrigin(s32 chan) {
     u32 mask = PAD_CHAN0_BIT >> chan;
     PADStatus* origin = PAD_ORIGIN(chan);
 
-    switch (lbl_80558F7C & 0x00000700u) {
+    switch (sPadConfig & 0x00000700u) {
     case 0x00000000u:
     case 0x00000500u:
     case 0x00000600u:
@@ -148,7 +148,7 @@ void fn_80056308(s32 chan, u32 status) {
         enabledChan = sProbeChan;
         lbl_8055DB14 |= PAD_CHAN0_BIT >> enabledChan;
         SIGetResponse(enabledChan, response);
-        fn_80057F2C(enabledChan, lbl_80558F7C | 0x00400000);
+        fn_80057F2C(enabledChan, sPadConfig | 0x00400000);
         SIEnablePolling(lbl_8055DB14);
     }
     sProbeChan = __cntlzw(lbl_8055DB10);
@@ -167,7 +167,7 @@ void fn_800563C8(s32 chan, u32 status) {
         runningChan = sProbeChan;
         lbl_8055DB14 |= PAD_CHAN0_BIT >> runningChan;
         SIGetResponse(runningChan, data);
-        fn_80057F2C(runningChan, lbl_80558F7C | 0x00400000);
+        fn_80057F2C(runningChan, sPadConfig | 0x00400000);
         SIEnablePolling(lbl_8055DB14);
         lbl_8055DB08 |= PAD_CHAN0_BIT >> sProbeChan;
     }
@@ -215,7 +215,7 @@ void padTypeCallback(s32 chan, u32 type) {
     if (lbl_80558F80 < 2) {
         lbl_8055DB14 |= chanBit;
         SIGetResponse(resetChan, response);
-        fn_80057F2C(resetChan, lbl_80558F7C | 0x00400000);
+        fn_80057F2C(resetChan, sPadConfig | 0x00400000);
         SIEnablePolling(lbl_8055DB14);
         sProbeChan = __cntlzw(lbl_8055DB10);
         if (sProbeChan != 32) {
@@ -448,7 +448,7 @@ void fn_80056D5C(s32 chan, PADStatus* status, u32 data[2]) {
     status->stickX = data[0] >> 8;
     status->stickY = data[0];
 
-    switch (lbl_80558F7C & 0x700) {
+    switch (sPadConfig & 0x700) {
     case 0x000:
     case 0x500:
     case 0x600:
