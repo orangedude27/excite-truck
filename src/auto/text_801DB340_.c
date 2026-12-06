@@ -116,9 +116,9 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     if (next >= 0) {
         layer = *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810;
         while (layer != 0) {
-            float weight = terrainWeights[*(int *)(layer + 0x808)];
+            int idx = *(int *)(layer + 0x808);
             next = *(int *)(layer + 0x80C);
-            h += weight * (*(float *)(layer + 0) + *(float *)(layer + 4) * (float)((unsigned short (*)[32])(layer + 8))[remX][remZ]);
+            h += terrainWeights[idx] * (*(float *)(layer + 0) + *(float *)(layer + 4) * (float)((unsigned short (*)[32])(layer + 8))[remX][remZ]);
             layer = next >= 0 ? *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810 : 0;
         }
     }
