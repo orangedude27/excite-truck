@@ -1668,7 +1668,7 @@ extern "C" s32 fn_800A6808(void *arg0) {
 
 extern "C" void fn_800A76B4(void *, s32);
 /* Clear flag bit 2 on object and notify its registered listeners (fn_800A76B4, callback 0). */
-extern "C" void fn_800A68C8(void *object) {
+extern "C" void clearEntryBusyAndNotify(void *object) {
     *(u32 *)object &= 0xFFFFFFFB;
     fn_800A76B4(object, 0);
 }
@@ -13950,7 +13950,7 @@ extern "C" s32 sdIntrEvent2Callback(s32 arg0) {
         if (*(volatile s8 *)(VFiPFSD_state + 0x14) == 0 &&
             (*querySdStatusByte)(*(volatile s32 *)(VFiPFSD_state + 0xC), &rxByte, 1) == 1)
             *(volatile u8 *)(VFiPFSD_state + 0x14) = rxByte;
-        fn_800A68C8((void *)*(volatile s32 *)(VFiPFSD_state + 0xC));
+        clearEntryBusyAndNotify((void *)*(volatile s32 *)(VFiPFSD_state + 0xC));
         if (*(volatile s8 *)(VFiPFSD_state + 0x14) != 0 && sdCardStatusCallback2 != 0)
             ((void (*)(s8))sdCardStatusCallback2)(*(volatile s8 *)(VFiPFSD_state + 0x14));
     }
