@@ -12,7 +12,7 @@ extern float lbl_80561478, lbl_8056147C;
 extern float lbl_8042F8B8[];
 extern int getSceneState(void);
 extern void readCatchupParams(float*, int);
-extern void fn_8013B6C0(int*, float*, int);
+extern void getStageTableRow(int*, float*, int);
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern void Abend_Panic(const char *);
@@ -165,7 +165,7 @@ void fn_8013BAE4(int arg0) {
     *((unsigned char*)lbl_8042F8A8 + 4) = 0;
     fn_8013B7B4(sp10, arg0);
     index = *(int*)((char*)getSceneState() + 0xC);
-    fn_8013B6C0(&spC, &sp8, index);
+    getStageTableRow(&spC, &sp8, index);
     p = (volatile float *)(sp10 + spC * 4);
     t0 = p[0];
     *(volatile float*)&lbl_8042F8B8[0] = t0 + sp8 * (p[4] - t0);

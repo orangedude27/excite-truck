@@ -194,7 +194,7 @@ extern "C" void getContestSkillSpeed(float *skill_speed, int *entry) {
      * table the event record's +0x80.  Each can supply the pair two ways:
      * readPlainSkillSpeed reads the plain "speed_factor"/"skill_range" elements, and
      * readInterpolatedSkillSpeed interpolates them when the table has "easy_skill_range"
-     * (fn_8013B6C0 turns entry[3], the race stage, into the row/fraction pair
+     * (getStageTableRow turns entry[3], the race stage, into the row/fraction pair
      * that lerps between the "easy_"/"medium_"/"hard_" elements - getInterpolatedElement).
      * If none of the four lookups finds anything, fall back to the defaults
      * (skill_range 0.05, speed_factor 1.5) and print the "no skill for this
@@ -224,7 +224,7 @@ extern "C" void getContestSkillSpeed(float *skill_speed, int *entry) {
 #pragma pop
 
 #pragma cplusplus off
-void fn_8013B6C0(int *, float *, int);
+void getStageTableRow(int *, float *, int);
 float getInterpolatedElement(void *, int, int, float);
 #pragma cplusplus on
 extern "C" int readInterpolatedSkillSpeed(void *arg0, void *arg1, void *arg2, void *arg3) {
@@ -238,7 +238,7 @@ extern "C" int readInterpolatedSkillSpeed(void *arg0, void *arg1, void *arg2, vo
     float sp8;
     result = ((LocalVtable *)arg1)->check(strings + 0x64);
     if (result != 0) {
-        fn_8013B6C0(&spC, &sp8, *(int *)((char *)arg2 + 0xC));
+        getStageTableRow(&spC, &sp8, *(int *)((char *)arg2 + 0xC));
         *(float *)arg0 = ((float (*)(void *, int, int, float))getInterpolatedElement)(arg1, (int)(strings + 0x58), spC, sp8);
         *(float *)((char *)arg0 + 4) = ((float (*)(void *, int, int, float))getInterpolatedElement)(arg1, (int)(strings + 0x48), spC, sp8);
     }
@@ -250,7 +250,7 @@ extern void *getEveRecord(int);
 extern int fn_8013A760(unkVtable **, int);
 extern void fn_8013A7E8(unkVtable **, char *, char *);
 extern float getInterpolatedElement(void *, int, int, float);
-extern void fn_8013B6C0(int *, float *, int);
+extern void getStageTableRow(int *, float *, int);
 extern char lbl_8032C264[];
 float getStageElementDelta(void *, void *, void *, void *);
 #pragma scheduling invalid_target
@@ -519,7 +519,7 @@ extern char lbl_8055E161;
 extern float fn_80134B58(float *, float);
 extern float fn_8013B5DC(int, int);
 extern void *fn_8013B578(int);
-void fn_8013B6C0(int *arg0, float *arg1, int arg2) {
+void getStageTableRow(int *arg0, float *arg1, int arg2) {
     if (arg2 <= 4) {
         *arg0 = lbl_802F9360[arg2 * 2];
         *arg1 = *(float *)((char *)lbl_802F9360 + arg2 * 8 + 4);
@@ -553,7 +553,7 @@ float getStageElementDelta(void *table, void *elementSuffix, void *ownerName, vo
     float fraction;
     float value = lbl_80561434;
     if (((int (*)(unkVtable **, int))fn_8013A760)((unkVtable **)table, (int)elementSuffix) != 0) {
-        ((void (*)(int *, float *, int))fn_8013B6C0)(&rowIndex, &fraction, *(int *)((char *)raceEntry + 0xC));
+        ((void (*)(int *, float *, int))getStageTableRow)(&rowIndex, &fraction, *(int *)((char *)raceEntry + 0xC));
         ((void (*)(unkVtable **, char *, char *))fn_8013A7E8)((unkVtable **)table, (char *)elementSuffix, (char *)ownerName);
         value = ((float (*)(void *, int, int, float))getInterpolatedElement)(table, (int)elementSuffix, rowIndex, fraction);
     }
