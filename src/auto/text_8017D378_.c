@@ -729,6 +729,21 @@ void fn_8017E388(void *out) {
     m[8] = one; m[9] = zero; m[10] = zero; m[11] = zero;
 }
 
+typedef struct KeyCtx_8017E3C4 {
+    float *q;
+    float t;
+    int unk;
+} KeyCtx_8017E3C4;
+
+static inline void advanceKeyCtx_8017E3C4(KeyCtx_8017E3C4 *kc, float t)
+{
+    while (t > kc->q[6])
+    {
+        t -= kc->q[6];
+        kc->q = *((float **) (((char *) kc->q) + 0x14));
+    }
+}
+
 #pragma processor 750
 #pragma paired_single off
 void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
@@ -750,13 +765,13 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
     float t;
     int unk;
   } kc;
-  struct KeyCtx *pkc = &kc;
   float query[3];
   float jr[3];
   float bd[2];
   float bd2[2];
   float a;
   float e;
+float __repair_e_1;
   float jitter;
   float amp10;
   double r1;
@@ -824,11 +839,11 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
     out[1] = kc.q[1] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[1] - kc.q[1]));
     bd2[0] = kc.q[2] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[2] - kc.q[2]));
     bd2[1] = kc.q[3] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[3] - kc.q[3]));
-    e = lbl_80561BF4 / (float) fn_8002F234((bd2[0] * bd2[0]) + (bd2[1] * bd2[1]));
+    __repair_e_1 = lbl_80561BF4 / (float) fn_8002F234((bd2[0] * bd2[0]) + (bd2[1] * bd2[1]));
     {
       float z2 = bd2[0];
-      bd2[0] = bd2[1] * e;
-      bd2[1] = -(z2 * e);
+      bd2[0] = bd2[1] * __repair_e_1;
+      bd2[1] = -(z2 * __repair_e_1);
     }
     out[0] += bd2[0] * z0;
     out[1] += bd2[1] * z0;
