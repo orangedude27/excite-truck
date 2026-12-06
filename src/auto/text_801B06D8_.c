@@ -944,7 +944,7 @@ extern "C" void fn_801B179C(void *self, s32 index, s32 data) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 extern void fn_80135F64(s32, f32 *, f32 *, s32, s32, void *, f32, f32, f32, f32, f32);
-extern void fn_801353C8(s32, f32 *, f32 *, s32);
+extern void initPathFollower(s32, f32 *, f32 *, s32);
 /* Build position/offset parameter arrays from a deity slot's source transform
  * (slot+0x5C, scaled local offsets plus base position) and forward them to the
  * slot's attached handlers at +0x58 and +0x3C. */
@@ -986,7 +986,7 @@ void fn_801B18B8(void *slot, s32 arg1, s32 arg2) {
     positionData[4] = worldY;
     offsetData[1] = localY;
     fn_80135F64(*(s32 *)((u8 *)slot + 0x58), positionData, offsetData, arg1, arg2, source, worldY, worldZ, localZ, worldX, scale);
-    fn_801353C8(*(s32 *)((u8 *)slot + 0x3C), positionData, offsetData, 0);
+    initPathFollower(*(s32 *)((u8 *)slot + 0x3C), positionData, offsetData, 0);
 }
 
 #pragma cplusplus on
@@ -2141,7 +2141,7 @@ void fn_801B30D0(s32 slotIndex) {
 extern "C" void Deity_startPathFollow(s32 recordIndex) {
     /* For the record at recordIndex, find the node in its parent's circular list whose value at
        +0x10 is closest to the reference node's value, then pass the scaled position data to
-       fn_801353C8 along with that closest node. */
+       initPathFollower along with that closest node. */
     void *record = (u8 *)sDeitySlotTable + (recordIndex << 7);
     void *header = ((Dummy_801B30E0 *)record)->d5();
     void *referenceNode = *(void **)((u8 *)record + 0x40);
@@ -2181,7 +2181,7 @@ extern "C" void Deity_startPathFollow(s32 recordIndex) {
         slots[4] = z;
         slots[0] = x;
         slots[1] = z;
-        ((void (*)(void *, f32 *, s32, void *, f32, f32, f32, f32, f32, f32))fn_801353C8)(
+        ((void (*)(void *, f32 *, s32, void *, f32, f32, f32, f32, f32, f32))initPathFollower)(
             header, slots, 0, closestNode, scaleZ, y, scaleY, x, scaleX, scale);
     }
 }

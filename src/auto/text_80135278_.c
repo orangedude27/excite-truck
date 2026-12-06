@@ -175,7 +175,7 @@ void fn_80135390(Unk_80135278 *follower) {
 #pragma scheduling invalid_target
 /* InitPathFollower: start the follower at startNode with fraction 0, resolve the
  * initial sample through the point/hint, then sample the follower once. */
-void fn_801353C8(Unk_80135278 *follower, s32 point, s32 hint, s32 startNode) {
+void initPathFollower(Unk_80135278 *follower, s32 point, s32 hint, s32 startNode) {
     float fraction = 0.0f;
     follower->unk_4 = startNode;
     follower->unk_8 = fraction;
@@ -687,7 +687,7 @@ void fn_80135F64(int arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
   s32 offset;
   s32 i;
-  fn_801353C8((void *) arg0, arg1, arg2, arg4);
+  initPathFollower((void *) arg0, arg1, arg2, arg4);
   fn_80136714((void *) arg0);
   if ((arg3 != 0) && ((*((s32 *) (((char *) arg0) + 0x50))) != 0))
   {
@@ -1136,7 +1136,7 @@ extern "C" void fn_801367E8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
         virtual s32 f1();
     };
 #define GetObjectType f1
-#define InitPathFollower fn_801353C8
+#define InitPathFollower initPathFollower
     /* Calls a virtual type/getter on arg0; if it reports type 1, initializes the path follower state. */
     s32 objectType = ((Dummy *)arg0)->GetObjectType();
     if (objectType == 1) {
