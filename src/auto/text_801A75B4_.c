@@ -1282,8 +1282,6 @@ int controlExists(int *__restrict control) {
         }
     }
     return (unsigned int)(-inputType | inputType) >> 31;
-#undef gControlState
-#undef sUnhandledAxisMsg
 #undef Panic
 }
 extern void initInputBindings(void);
