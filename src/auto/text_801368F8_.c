@@ -59,7 +59,7 @@ extern void fn_80136AA8(void*);
 extern s32 fn_80136A18(s32, s32);
 extern s32 operatorNew(s32, s32*);
 /* fn_801368F8 (the proxer constructor) is defined below with its real types. */
-extern f32 lbl_80561368;
+extern f32 f_zero;
 extern f32 lbl_8056136C;
 extern f32 lbl_80561370;
 extern f32 lbl_80561374;
@@ -116,7 +116,7 @@ Proxer *fn_801368F8(Proxer *proxer, s32 carCount) {
 void fn_801369EC(void *arg0) {
     /* Element constructor for the ProxPair pool: clear the two car indices, the
      * displacement/speed/velocity fields and the near flag of a fresh record. */
-    f32 value = lbl_80561368;
+    f32 value = f_zero;
     ((ProxPair *)arg0)->indexB = -1;
     ((ProxPair *)arg0)->dVelocity = value;
     ((ProxPair *)arg0)->dSpeed = value;
@@ -192,7 +192,7 @@ void fn_80136CB8(void *table, s32 index) {
     s32 entryBase;
     f32 zeroValue;
     fn_80136D20(table, index);
-    zeroValue = lbl_80561368;
+    zeroValue = f_zero;
     entryBase = *(s32 *)((char *)table + 0x10) + index * *(s32 *)((char *)table + 0xC);
     *(f32 *)((char *)entryBase + 8) = zeroValue;
     *(f32 *)((char *)entryBase + 0xC) = zeroValue;
@@ -255,7 +255,7 @@ extern "C" void fn_80136D20(void *arg0, s32 arg1) {
             }
         }
     } else {
-        float zero2 = lbl_80561368;
+        float zero2 = f_zero;
         *(float*)((char*)entry + 4) = zero2;
         *(float*)((char*)entry + 0) = zero2;
         *(float*)((char*)entry + 0xC) = zero2;
@@ -365,7 +365,7 @@ extern "C" void refreshProxerTable(Proxer *proxer) {
 #pragma pop
 /* Returns whether valueA and valueB share a sign (their product is non-negative). */
 s32 fn_8013705C(f32 valueA, f32 valueB) {
-    return valueA * valueB >= lbl_80561368;
+    return valueA * valueB >= f_zero;
 }
 
 extern float PSVECDotProduct(const void *, const void *);
@@ -383,7 +383,7 @@ s32 fn_80137078(const void *arg0, const void *arg1, f32 farg0, f32 farg1)
   c.x = a.x - b.x;
   c.y = a.y - b.y;
   c.z = a.z - b.z;
-  return PSVECDotProduct((const void *) &c, (const void *) (((const char *) arg1) + 0x18)) > lbl_80561368;
+  return PSVECDotProduct((const void *) &c, (const void *) (((const char *) arg1) + 0x18)) > f_zero;
 }
 #pragma pop
 s32 fn_80137140(s32 indexA, s32 indexB) {
@@ -418,7 +418,7 @@ void fn_801371E0(void *arg0) {
     fn_80137C54(-1);
     count = I(arg0, 0) * (I(arg0, 0) - 1) / 2;
     threshold = radius * lbl_80561380;
-    c90 = lbl_80561390; c8c = lbl_8056138C; c68 = lbl_80561368;
+    c90 = lbl_80561390; c8c = lbl_8056138C; c68 = f_zero;
     c88 = lbl_80561388; c78 = lbl_80561378; c84 = lbl_80561384;
     i = 0;
     offset = 0;
@@ -503,7 +503,7 @@ void fn_801371E0(void *arg0) {
     }
 }
 #pragma pop
-extern float lbl_80561368;
+extern float f_zero;
 extern float timeEpsilon;
 extern float __fabsf(float);
 extern double __fabs(double);
@@ -547,7 +547,7 @@ int compareProxPair(void *context, void *left, void *right) {
         diff = *(float*)((char*)left + 4) - *(float*)((char*)right + 4);
         if ((float)__fabs(diff) < timeEpsilon)
             return 0;
-        if (diff > lbl_80561368)
+        if (diff > f_zero)
             return 1;
         return -1;
     }
