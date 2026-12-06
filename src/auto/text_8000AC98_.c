@@ -854,15 +854,14 @@ exit:
     return 0;
 }
 
-/* One pass of the game loop (fn_8000C000 calls it while the running flag
- * sGameLoopRunning stays set): gives every player the game value in its record --
- * the one-shot override queued by fn_8000C630 when there is one, otherwise the
- * record's own value, which the override is then cleared back to -- runs the
- * per-frame subsystems, the current game mode's frame callback and the
- * menu/pause and key handling, and finally clears the running flag when the
- * race is over, when it has been finished off or when the player has been idle
- * for a minute. */
-/* One frame of the main game loop: push each player's queued game value to its object, tick the subsystems and the current game mode, handle menu/keys, and stop the loop on race end, on quit or after a minute of idling. */ void runGameLoopPass(void) {
+/* One pass of the game loop (fn_8000C000 calls it while sGameLoopRunning stays
+ * set): gives every player the game value in its record -- the one-shot override
+ * queued by fn_8000C630 when there is one, otherwise the record's own value,
+ * which the override is then cleared back to -- runs the per-frame subsystems,
+ * the current game mode's frame callback and the menu/pause and key handling,
+ * and finally clears the running flag when the race is over, when it has been
+ * finished off or when the player has been idle for a minute. */
+void runGameLoopPass(void) {
     extern char sRaceOverMsg[], sSnoozeMsg[];
     struct PlayerRecord *playerRecord = (struct PlayerRecord *)&sPlayerRecords;
     int playerIndex = 0;
