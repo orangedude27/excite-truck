@@ -259,7 +259,7 @@ int fn_80270D4C(void *leftEntry, const void *rightEntry) {
 }
 extern float lbl_80563F40;
 #pragma scheduling invalid_target
-void fn_80270DB0(void *arg0, void *arg1, float delta) {
+void smoothAdjacentCameraSlots(void *arg0, void *arg1, float delta) {
     /* Update a shared clamped value for two nodes, using alternating record offsets selected by each node's flag. */
     unsigned char flag = *(unsigned char *)((char *)arg0 + 4);
     char *record;
@@ -388,9 +388,9 @@ int fn_80270EC4(void *arg0, int arg1) {
                 {
                     float threshold = *(float *)((char *)*(void **)((char *)arg0 + 0x2C) + groupOffset + 8);
                     for (j = 0; j < last; j++) {
-                        fn_80270DB0(&entries[j], &entries[j + 1], threshold);
+                        smoothAdjacentCameraSlots(&entries[j], &entries[j + 1], threshold);
                     }
-                    fn_80270DB0(&entries[last], &entries[0], threshold);
+                    smoothAdjacentCameraSlots(&entries[last], &entries[0], threshold);
                 }
             }
             category++;
@@ -1288,179 +1288,201 @@ extern double fabs(double);
 extern double fn_8002F234(void);
 extern void fn_801355C0(void *, void *, int, void **, int);
 extern void *memmove(void *, void *, int);
-void computeCameraSlotAim(void *arg0, void *arg1) {
-#pragma opt_common_subs off
-    struct S {
-        float sp8, spC, sp10, sp14;
-        float sp18[2];
-        float sp20, sp24, sp28, sp2C, sp30, sp34, sp38, sp3C, sp40, sp44, sp48, sp4C;
-        void *sp50;
-        float sp54;
-        int sp58;
-    } s;
-    float *var_r25;
-    void *var_r24;
-    void *var_r23;
-    void *var_r22;
-    int var_r21;
-    int var_r20;
-    int var_r19;
-    int var_r18;
-    int var_r29;
-    void *r26;
-    char *base;
-    float f31, f30, f29, f28, f27, f26, f25, f24, f23;
-    void *r5_2;
-    float t1;
-    void *r5;
-    base = lbl_80346B00;
-    r5 = *(void **)arg0;
-    t1 = *(float *)((char *)r5 + 8);
-    s.sp48 = *(float *)r5;
-    s.sp4C = t1;
-    r5_2 = *(void **)arg0;
-    f27 = *(float *)((char *)r5_2 + 0xC);
-    f28 = *(float *)((char *)*(void **)((char *)arg1 + 0x2C) + 8);
-    f26 = f27 * f27;
-    *(int *)((char *)arg1 + 0xC) = fn_80270D1C(*(int *)((char *)r5_2 + 0x5C));
-    var_r23 = arg0;
-    var_r21 = 0;
-    f23 = lbl_80563F8C;
-    r26 = *(void **)((char *)*(void **)((char *)arg1 + 0x2C) + 0x1C);
-    var_r20 = 0;
-    f29 = lbl_80563F48;
-    f30 = lbl_80563F50;
-    f31 = lbl_80563F90;
-    var_r22 = r26;
-    do {
-        void *r3;
-        float f7, f3, f8, f5, f6, f7_2, f9, f4, f6_2, f8_2, f3_2, f5_2, fabs25, sqrtResult;
-        r3 = *(void **)((char *)var_r22 + 0x14);
-        var_r19 = 0;
-        f7 = *(float *)var_r22;
-        f3 = *(float *)r3 - f7;
-        f8 = *(float *)((char *)var_r22 + 4);
-        f5 = *(float *)((char *)r3 + 4) - f8;
-        f6 = f7 + f29 * f3;
-        f7_2 = f7 + f30 * f3;
-        f9 = f8 + f29 * f5;
-        s.sp40 = f6;
-        f4 = f6 - s.sp48;
-        f6_2 = f7_2 - f6;
-        f8_2 = f8 + f30 * f5;
-        f3_2 = f9 - s.sp4C;
-        s.sp38 = f7_2;
-        f5_2 = f8_2 - f9;
-        s.sp44 = f9;
-        s.sp3C = f8_2;
-        f25 = f6_2 * f6_2 + f5_2 * f5_2;
-        s.sp30 = f6_2;
-        fabs25 = (float)__fabs((double)f25);
-        f24 = f23 * (f4 * f6_2 + f3_2 * f5_2);
-        s.sp34 = f5_2;
-        s.sp28 = f4;
-        s.sp2C = f3_2;
-        if (fabs25 != lbl_80558DC4[0] && f24 * f24 - f31 * f25 * (f4 * f4 + f3_2 * f3_2 - f26) > f29) {
-            sqrtResult = (float)fn_8002F234();
-            var_r19 = 2;
-            s.sp20 = (-f24 - sqrtResult) / (f23 * f25);
-            s.sp24 = (-f24 + sqrtResult) / (f23 * f25);
-        }
-        var_r24 = var_r23;
-        var_r25 = &s.sp20;
-        var_r29 = var_r21 * 4;
-        var_r18 = 0;
-        while (var_r18 < var_r19) {
-            if (fn_802726EC(*var_r25, lbl_80563F48, lbl_80563F50) != 0) {
-                if (var_r21 < 4) {
-                    *(float *)((char *)arg0 + var_r29 + 4) = *(float *)((char *)var_r22 + 0x1C) + *(float *)((char *)var_r22 + 0x18) * *var_r25;
-                    var_r21 += 1;
-                    DBPrintf_80270B00(base + 0x578, *(float *)((char *)var_r24 + 4));
-                    var_r24 = (char *)var_r24 + 4;
-                    var_r29 += 4;
-                    var_r23 = (char *)var_r23 + 4;
-                } else {
-                    DBPrintf_80270B00(base + 0x590);
-                }
-            }
-            var_r25 += 1;
-            var_r18 += 1;
-        }
-        {
-            void *next = *(void **)((char *)var_r22 + 0x14);
-            int prev10 = *(int *)((char *)var_r22 + 0x10);
-            var_r22 = next;
-            if (next == r26 || var_r21 >= 4 || *(int *)((char *)next + 0x10) == 0) {
-                var_r20 = 1;
-            } else if (*(int *)((char *)next + 0x10) < prev10) {
-                DBPrintf_80270B00(base + 0x5B8);
-                var_r20 = 1;
-            }
-        }
-    } while (var_r20 == 0);
-    if (var_r21 == 0) {
-        float temp, f1, f24b;
-        DBPrintf_80270B00(base + 0x5EC);
-        s.sp50 = 0;
-        s.sp58 = 0x2710;
-        s.sp54 = lbl_80563F48;
-        fn_801355C0(arg1, &s.sp48, 0, &s.sp50, 0);
-        temp = *(float *)((char *)s.sp50 + 0x1C) + *(float *)((char *)s.sp50 + 0x18) * s.sp54;
-        f23 = temp;
-        f1 = temp - f27;
-        if (f27 > temp) f1 += f28;
-        f24b = temp + f27;
-        if (f27 > f28 - temp) f24b -= f28;
-        *(float *)((char *)arg0 + 4) = fn_80272428(arg1, &s.sp48, f1, temp, f26);
-        *(float *)((char *)arg0 + 8) = fn_80272428(arg1, &s.sp48, temp, f24b, f26);
-        var_r21 = 2;
-    } else if (var_r21 == 1) {
-        var_r21 += 1;
-        *(float *)((char *)arg0 + 8) = *(float *)((char *)arg0 + 4);
-    } else if (var_r21 == 3) {
-        var_r21 += 1;
-        *(float *)((char *)arg0 + 0x10) = *(float *)((char *)arg0 + 0xC);
-    }
-    if (var_r21 > 2) {
-        DBPrintf_80270B00(base + 0x61C);
-        *(unsigned char *)((char *)arg0 + 0x14) = 1;
-    } else {
-        *(unsigned char *)((char *)arg0 + 0x14) = 0;
-    }
+void computeCameraSlotAim(void *arg0, register void *arg1) {
+    typedef struct {
+        float x;
+        float y;
+    } Vec2;
+    typedef struct {
+        void *seg;
+        float t;
+        int flag;
+    } PathQuery;
+    typedef struct Seg {
+        float x;
+        float y;
+        float unk8;
+        float unkC;
+        unsigned int index;
+        struct Seg *next;
+        float segLen;
+        float segOffset;
+    } Seg;
+    typedef struct {
+        void *def;
+        float vals[4];
+        unsigned char hasFour;
+    } CamSlot;
+
+    PathQuery query;
+    Vec2 center;
+    float four;
+    float one;
+    float zero;
+    float totalLen;
+    float radius;
+    float radiusSq;
+    register Seg *head;
+    Seg *cur;
+    int count;
+    int done;
+    char *base = lbl_80346B00;
+    CamSlot *slot = (CamSlot *)arg0;
+    float two;
+
     {
-        float a = *(float *)((char *)arg0 + 4);
-        float d = *(float *)((char *)arg0 + 8);
-        ((void (*)(void *, void *, float))samplePathPosition)(arg1, s.sp18, lbl_80563F40 * (a + d));
-        s.sp14 = s.sp18[1] - s.sp4C;
-        s.sp10 = s.sp18[0] - s.sp48;
-        if (s.sp10 * s.sp10 + s.sp14 * s.sp14 > f26) {
-            if (*(unsigned char *)((char *)arg0 + 0x14) != 0) {
-                float b = *(float *)((char *)arg0 + 8);
-                float c = *(float *)((char *)arg0 + 0xC);
-                ((void (*)(void *, void *, float))samplePathPosition)(arg1, s.sp18, lbl_80563F40 * (b + c));
-                s.spC = s.sp18[1] - s.sp4C;
-                s.sp8 = s.sp18[0] - s.sp48;
-                if (s.sp8 * s.sp8 + s.spC * s.spC > f26) {
-                    *(unsigned char *)((char *)arg0 + 0x14) = 0;
+        void *def = slot->def;
+        float cx = *(float *)def;
+        float cy = *(float *)((char *)def + 8);
+        center.x = cx;
+        center.y = cy;
+    }
+    radius = *(float *)((char *)slot->def + 0xC);
+    totalLen = *(float *)((char *)*(void **)((char *)arg1 + 0x2C) + 8);
+    radiusSq = radius * radius;
+    *(int *)((char *)arg1 + 0xC) = fn_80270D1C(*(int *)((char *)slot->def + 0x5C));
+
+    count = 0;
+    two = lbl_80563F8C;
+    head = *(Seg **)((char *)*(void **)((char *)arg1 + 0x2C) + 0x1C);
+    done = 0;
+    zero = lbl_80563F48;
+    one = lbl_80563F50;
+    four = lbl_80563F90;
+    cur = head;
+
+    do {
+        Seg *next = cur->next;
+        int numRoots = 0;
+        Vec2 pA;
+        Vec2 pB;
+        Vec2 ab;
+        Vec2 ca;
+        float roots[2];
+        float dx = next->x - cur->x;
+        float dy = next->y - cur->y;
+        float a;
+        float b;
+        float c;
+        float disc;
+        int i;
+
+        pA.x = cur->x + zero * dx;
+        pA.y = cur->y + zero * dy;
+        pB.x = cur->x + one * dx;
+        pB.y = cur->y + one * dy;
+
+        ab.x = pB.x - pA.x;
+        ab.y = pB.y - pA.y;
+        ca.x = pA.x - center.x;
+        ca.y = pA.y - center.y;
+
+        a = ab.x * ab.x + ab.y * ab.y;
+        b = 2.0f * (ca.x * ab.x + ca.y * ab.y);
+        disc = b * b - (4.0f * a) * (ca.x * ca.x + ca.y * ca.y - radiusSq);
+
+        if (!((float)__fabs((double)a) <= lbl_80558DC4[0]) && disc > zero) {
+            float sqrtDisc = (float)((double (*)(double))fn_8002F234)(disc);
+            numRoots = 2;
+            roots[0] = (-b - sqrtDisc) / (2.0f * a);
+            roots[1] = (-b + sqrtDisc) / (2.0f * a);
+        }
+
+        for (i = 0; i < numRoots; i++) {
+            if (fn_802726EC(roots[i], lbl_80563F48, lbl_80563F50) != 0) {
+                float dist = cur->segOffset + cur->segLen * roots[i];
+                if (count < 4) {
+                    slot->vals[count++] = dist;
+                    DBPrintf_80270B00(base + 0x578, slot->vals[count - 1]);
                 } else {
-                    float old = *(float *)((char *)arg0 + 4);
-                    memmove((char *)arg0 + 4, (char *)arg0 + 8, 0xC);
-                    *(float *)((char *)arg0 + 0x10) = old;
+                    DBPrintf_80270B00(base + 0x590, dist);
                 }
             }
-            if (*(unsigned char *)((char *)arg0 + 0x14) == 0) {
-                float old = *(float *)((char *)arg0 + 4);
-                *(float *)((char *)arg0 + 4) = *(float *)((char *)arg0 + 8);
-                *(float *)((char *)arg0 + 8) = old;
+        }
+
+        {
+            Seg *nextSeg = cur->next;
+            unsigned int prevIdx = cur->index;
+            cur = nextSeg;
+            if (nextSeg == head || count >= 4 || nextSeg->index == 0) {
+                done = 1;
+            } else if (nextSeg->index < prevIdx) {
+                DBPrintf_80270B00(base + 0x5B8);
+                done = 1;
+            }
+        }
+    } while (!done);
+
+    if (count == 0) {
+        float temp;
+        float lo;
+        float hi;
+        DBPrintf_80270B00(base + 0x5EC);
+        query.seg = 0;
+        query.flag = 0x2710;
+        query.t = lbl_80563F48;
+        fn_801355C0(arg1, &center, 0, &query.seg, 0);
+        temp = ((Seg *)query.seg)->segOffset + ((Seg *)query.seg)->segLen * query.t;
+        lo = temp - radius;
+        if (radius > temp) {
+            lo += totalLen;
+        }
+        hi = temp + radius;
+        if (radius > totalLen - temp) {
+            hi -= totalLen;
+        }
+        slot->vals[0] = fn_80272428(arg1, &center, lo, temp, radiusSq);
+        slot->vals[1] = fn_80272428(arg1, &center, temp, hi, radiusSq);
+        count = 2;
+    } else if (count == 1) {
+        slot->vals[1] = slot->vals[0];
+        count++;
+    } else if (count == 3) {
+        slot->vals[3] = slot->vals[2];
+        count++;
+    }
+
+    if (count > 2) {
+        DBPrintf_80270B00(base + 0x61C);
+        slot->hasFour = 1;
+    } else {
+        slot->hasFour = 0;
+    }
+
+    {
+        Vec2 pt;
+        Vec2 diff1;
+        ((void (*)(void *, void *, float))samplePathPosition)(arg1, &pt, lbl_80563F40 * (slot->vals[0] + slot->vals[1]));
+        diff1.y = pt.y - center.y;
+        diff1.x = pt.x - center.x;
+        if (diff1.x * diff1.x + diff1.y * diff1.y > radiusSq) {
+            if (slot->hasFour != 0) {
+                Vec2 diff2;
+                ((void (*)(void *, void *, float))samplePathPosition)(arg1, &pt, lbl_80563F40 * (slot->vals[1] + slot->vals[2]));
+                diff2.y = pt.y - center.y;
+                diff2.x = pt.x - center.x;
+                if (diff2.x * diff2.x + diff2.y * diff2.y > radiusSq) {
+                    slot->hasFour = 0;
+                } else {
+                    float old = slot->vals[0];
+                    memmove(&slot->vals[0], &slot->vals[1], 0xC);
+                    slot->vals[3] = old;
+                }
+            }
+            if (slot->hasFour == 0) {
+                float old = slot->vals[0];
+                slot->vals[0] = slot->vals[1];
+                slot->vals[1] = old;
             }
         }
     }
-    DBPrintf_80270B00(base + 0x634, s.sp48, s.sp4C);
-    fn_8027264C((int)(base + 0x65C), arg1, *(float *)((char *)arg0 + 4));
-    fn_8027264C((int)(base + 0x668), arg1, *(float *)((char *)arg0 + 8));
-    if (*(unsigned char *)((char *)arg0 + 0x14) != 0) {
-        fn_8027264C((int)(base + 0x674), arg1, *(float *)((char *)arg0 + 0xC));
-        fn_8027264C((int)(base + 0x684), arg1, *(float *)((char *)arg0 + 0x10));
+
+    DBPrintf_80270B00(base + 0x634, center.x, center.y);
+    fn_8027264C((int)(base + 0x65C), arg1, slot->vals[0]);
+    fn_8027264C((int)(base + 0x668), arg1, slot->vals[1]);
+    if (slot->hasFour != 0) {
+        fn_8027264C((int)(base + 0x674), arg1, slot->vals[2]);
+        fn_8027264C((int)(base + 0x684), arg1, slot->vals[3]);
     }
 }
 
