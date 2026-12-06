@@ -678,7 +678,7 @@ extern void *fn_801EA9A0(void);
  * changes (updating slot state or cycling a config entry in sPlayerRecords when the
  * global at fn_801EA9A0()+0x30 is not 3), and forwards other event types to
  * fn_80007554. */
-void fn_8000B838(void) {
+void pollPlayerInputEvents(void) {
     int eventType;
     int eventParam;
     char *slotData = (char *)&sPlayerRecords;
@@ -780,7 +780,7 @@ void GameLoop_handleHomeAndKeys(void) {
     fn_80129AEC(-1);
     fn_80129B60();
     if ((fn_801769A8() & 0x4000) == 0) {
-        fn_8000B838();
+        pollPlayerInputEvents();
     }
 
     if (isInputPending() == 0)
