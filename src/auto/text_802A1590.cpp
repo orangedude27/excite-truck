@@ -1085,46 +1085,48 @@ struct EffectDesc {
 };
 
 extern "C" void createSmallTrailSmokeEffect(void *effectGroup, s32 effectRes) {
-    // "small trail smoke": fill this effect's creation descriptor, hand it to
-    // the effect builder (which allocates the effect, copies the descriptor in,
-    // resolves effectRes and registers the effect under this name) and keep the
-    // new effect handle in the group object at +4.
+    // "small trail smoke" (lbl_80349A40): fill this effect's creation descriptor,
+    // hand it to the effect builder createParticleEffect (which allocates the
+    // effect, copies the descriptor in, resolves effectRes and registers the
+    // effect under this name) and keep the new effect handle in the group
+    // object at +4.  Float literals are the same .sdata2 pool constants the
+    // lbl_805647xx symbols name.
     EffectDesc desc;
     clearEffectArgs(&desc.mode);
     desc.emitterCount = 0x80;
-    desc.emitRate = lbl_80564730;
-    desc.phaseStep = lbl_80564734;
+    desc.emitRate = 1.0f;
+    desc.phaseStep = 0.5f;
     desc.mode = 2;
-    desc.f60 = lbl_80564734;
+    desc.f60 = 0.5f;
     desc.f5c = 4;
-    desc.f0c = lbl_80564798;
-    desc.f10 = lbl_80564760;
-    desc.f14 = lbl_80564798;
-    desc.f28 = lbl_80564798;
-    desc.f2c = lbl_80564760;
-    desc.f30 = lbl_80564798;
-    desc.f00 = lbl_8056479C;
-    desc.f04 = lbl_8056479C;
-    desc.f08 = lbl_8056479C;
-    desc.f34 = lbl_8056479C;
-    desc.f38 = lbl_8056479C;
-    desc.f3c = lbl_8056479C;
-    desc.f40 = lbl_8056472C;
-    desc.f44 = lbl_805647E8;
-    desc.f48 = lbl_805647EC;
-    desc.f4c = lbl_805647AC;
-    desc.f88 = lbl_80564750;
-    desc.f80 = lbl_80564750;
-    desc.f78 = lbl_80564750;
-    desc.f8c = lbl_80564798;
-    desc.f84 = lbl_80564798;
-    desc.f7c = lbl_80564798;
-    desc.f70 = lbl_805647F0;
-    desc.f74 = lbl_805647C4;
-    desc.f68 = lbl_805647A4;
-    desc.f6c = lbl_80564734;
-    desc.f90 = lbl_80564788;
-    desc.f94 = lbl_80564730;
+    desc.f0c = 0.9f;
+    desc.f10 = 0.4f;
+    desc.f14 = 0.9f;
+    desc.f28 = 0.9f;
+    desc.f2c = 0.4f;
+    desc.f30 = 0.9f;
+    desc.f00 = 0.6f;
+    desc.f04 = 0.6f;
+    desc.f08 = 0.6f;
+    desc.f34 = 0.6f;
+    desc.f38 = 0.6f;
+    desc.f3c = 0.6f;
+    desc.f40 = 0.35f;
+    desc.f44 = 4.5f;
+    desc.f48 = -0.05f;
+    desc.f4c = 2.0f;
+    desc.f88 = 0.1f;
+    desc.f80 = 0.1f;
+    desc.f78 = 0.1f;
+    desc.f8c = 0.9f;
+    desc.f84 = 0.9f;
+    desc.f7c = 0.9f;
+    desc.f70 = -0.8f;
+    desc.f74 = 0.8f;
+    desc.f68 = 2.5f;
+    desc.f6c = 0.5f;
+    desc.f90 = -0.5f;
+    desc.f94 = 1.0f;
     *(s32 *)((char *)effectGroup + 4) =
         ((s32 (*)(void *, void *, s32))createParticleEffect)(
             &desc.mode, lbl_80349A40, effectRes);
