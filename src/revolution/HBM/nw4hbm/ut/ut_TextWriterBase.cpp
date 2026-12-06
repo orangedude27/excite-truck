@@ -65,6 +65,8 @@ template <typename charT> void TextWriterBase<charT>::SetTabWidth(int tabWidth) 
 
 template <typename charT> int TextWriterBase<charT>::GetTabWidth() const {
     NW4HBMAssertPointerValid_Line(this, 346);
+
+    // Width of one tab stop, in characters.
     return mTabWidth;
 }
 
