@@ -2542,7 +2542,11 @@ struct StageVec {
     s32 idx;
     s32 cap;
     f32 storage[96];
-    inline StageVec() : buf(storage), idx(0), cap(32) {}
+    inline StageVec() {
+        buf = storage;
+        cap = 32;
+        idx = 0;
+    }
     inline ~StageVec() {
         buf = 0;
         idx = 0;
@@ -2595,9 +2599,10 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
     fn_80141558(((u8 *) arg0) + 0x280, (s32) st.buf, st.idx, *((s32 *) (((u8 *) arg0) + 0x288)));
     st.idx = 0;
   }
-  for (i = 0; ((RingBuf8013D2C4 *)(((u8 *)arg0) + 0xC0))->peek(i) != 0; i++)
+  RingBuf8013D2C4 *rb = (RingBuf8013D2C4 *)(((u8 *)arg0) + 0xC0);
+  for (i = 0; rb->peek(i) != 0; i++)
   {
-    fn_80140B98(arg0, *(void **)(((RingBuf8013D2C4 *)(((u8 *)arg0) + 0xC0))->peek(i) + 8), 4);
+    fn_80140B98(arg0, *(void **)(rb->peek(i) + 8), 4);
   }
 }
 #pragma pop
