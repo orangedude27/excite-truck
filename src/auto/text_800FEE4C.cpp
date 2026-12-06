@@ -1159,7 +1159,7 @@ extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif(s32, s32, f3
 extern "C" void SetRemoteSend__Q46nw4hbm3snd6detail7AxVoiceFif(s32, s32, f32);
 extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif_800E58CC(s32, s32, f32);
 extern f32 lbl_80561110;
-extern "C" void fn_800FF708(void *voiceParams) {
+extern "C" void fn_800FF708Copy(void *voiceParams) {  /* throwaway: orphan bucket copy, renamed so the real units can take the new name */
     // Apply cached voice parameters to the active AxVoice handle (at +0x18):
     // core params, then remote out volumes (3 buses) and remote/send volumes (4).
     s32 i;
