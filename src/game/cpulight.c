@@ -439,12 +439,15 @@ void fn_802DBDE8(int arg0, void *arg1) {
 
 #pragma scheduling invalid_target
 void fn_802DBE4C(void) {
+    int i;
     fn_802D0610(0);
     drawFifoTriangles(0, 0, 0, 0);
-    GXSetZMode(1, 3, 1);
-    GXSetNumChans(1);
-    GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
-    lbl_8055FEB8 = 1;
+    for (i = 0; i < 1; i++) {
+        GXSetZMode(1, 3, 1);
+        GXSetNumChans(1);
+        GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
+    }
+    lbl_8055FEB8 = i;
 }
 #pragma scheduling on
 
@@ -503,7 +506,7 @@ extern unsigned char lbl_8055FEBA;
 extern void GXBegin(int, int, unsigned short);
 #pragma processor 750
 #pragma use_lmw_stmw off
-/* Replay a packed triangle-fan index list into the GX FIFO, one packet of an index count followed by that many u16 vertex indices at a time. */ void replayTriangleFanList(unsigned short *__restrict list, int entryCount) {
+/* Replay a packed triangle-fan index list into the GX FIFO: each packet starts with its index count, followed by that many u16 vertex indices. */ /* Replay a packed triangle-fan index list into the GX FIFO, one packet of an index count followed by that many u16 vertex indices at a time. */ void replayTriangleFanList(unsigned short *__restrict list, int entryCount) {
     /* Replay a packed triangle-fan index list into the GX FIFO: each packet
        starts with its index count, followed by that many u16 vertex indices. */
     int packetSize;
