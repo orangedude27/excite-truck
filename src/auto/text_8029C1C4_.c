@@ -192,13 +192,13 @@ typedef struct NearObject {
    and still flagged is reported to each 3D water pool (waterPools,
    numWaterPools of them) and to each shallow water area (shallowWaterAreas,
    numShallowWaterAreas of them); when the splash effect system is up (fn_802BF4F0)
-   splash particles are also emitted from the object (fn_8029CD48).
+   splash particles are also emitted from the object (emitWaterSplashes).
    Nothing happens while the frame time is zero (game standing still). */
-void waterSplashCallback(void *arg0, int arg1) {
+void waterSplashCallback(void *records, int recordCount) {
     extern float fn_801E7E24(void);
     extern void WaterPool_VehicleSplash(int, void **);
     extern void fn_8029EA34(void *, void **);
-    extern void fn_8029CD48(void *);
+    extern void emitWaterSplashes(void *);
     extern int fn_802BF4F0(void);
     extern int numWaterPools, numShallowWaterAreas;
     extern int waterPools[], shallowWaterAreas[];
@@ -216,8 +216,8 @@ void waterSplashCallback(void *arg0, int arg1) {
     if (!((float)__fabs((double)frameTime) <= lbl_80558DC4)) {  /* 1.19e-7 */
         minSpeed = minSplashSpeed;
         numObjects = 0;
-        record = (NearObject *)arg0;
-        while (numObjects < arg1) {
+        record = (NearObject *)records;
+        while (numObjects < recordCount) {
             if (record->distance < maxDistance &&
                 *(float *)((char *)record->object + 0x50) > minSpeed &&
                 record->flag != 0) {
@@ -232,7 +232,7 @@ void waterSplashCallback(void *arg0, int arg1) {
                     shallow++;
                 }
                 if (fn_802BF4F0() != 0) {
-                    fn_8029CD48(record->object);
+                    emitWaterSplashes(record->object);
                 }
             }
             record++;
