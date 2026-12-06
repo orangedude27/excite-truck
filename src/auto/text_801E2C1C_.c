@@ -17,7 +17,7 @@ extern int sscanf(const char *, const char *, ...);
 extern int stricmp(const char *, const char *);
 extern char *strcpy(char *, const char *);
 extern char lbl_8055AEB4;
-extern const char lbl_8055AEB0[];
+extern const char sItemNameFormat[];
 
 void fn_8012A260(void*, unsigned int);
 void fn_80128668(void*);
@@ -53,7 +53,7 @@ int fn_801E2C1C(void *archiveCtx, int index, void **outName, void **outValue) {
 
 #pragma push
 #pragma small_data on
-extern const char lbl_8055AEB0[3];
+extern const char sItemNameFormat[3];
 #pragma push
 #pragma small_data on
 #pragma scheduling invalid_target
@@ -89,7 +89,7 @@ int findMRJTItemValue(void *archiveCtx, const char *requestedName, void **outVal
         nameBuf[14] = zero;
         nameBuf[15] = zero;
         if (!hasSpace)
-            sscanf((const char *)itemName, lbl_8055AEB0, (char *)nameBuf);
+            sscanf((const char *)itemName, sItemNameFormat, (char *)nameBuf);
         else
             strcpy((char *)nameBuf, (const char *)itemName);
         if (stricmp((char *)nameBuf, requestedName) == 0) {
