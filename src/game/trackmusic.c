@@ -74,7 +74,7 @@ extern void fn_802EC1E4();
 extern long fn_802EC12C();
 extern long getTrackMusicSongCount(void);
 // Returns the "no song" sentinel (-1). Callers sometimes pass a mode argument (0/1/2), but this stub ignores it and always reports no song.
-long fn_8020F3B4(void) { return -1; }
+long trackMusicNoneSong(void) { return -1; }
  
 #pragma scheduling invalid_target
 int formatMp3Path(int songName, int buffer, int bufferSize) {
@@ -349,8 +349,8 @@ char *key;
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 /* Return the index of the track-music path matching `name` (compared up to 63
- * bytes by fn_8002B1D8), or the -1 no-song sentinel (fn_8020F3B4) when absent. */
-/* Return the index of the track-music path matching `name` (compared up to 63 bytes by fn_8002B1D8), or the -1 no-song sentinel (fn_8020F3B4) when absent. */ int fn_8020FB80(void *name) {
+ * bytes by fn_8002B1D8), or the -1 no-song sentinel (trackMusicNoneSong) when absent. */
+/* Return the index of the track-music path matching `name` (compared up to 63 bytes by fn_8002B1D8), or the -1 no-song sentinel (trackMusicNoneSong) when absent. */ int fn_8020FB80(void *name) {
     int entryOffset;
     int index;
     index = 0;
@@ -362,7 +362,7 @@ char *key;
         entryOffset += 4;
         index++;
     }
-    return ((int (*)(int))fn_8020F3B4)(0);
+    return ((int (*)(int))trackMusicNoneSong)(0);
 }
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
@@ -392,11 +392,11 @@ extern int fn_8020FB80(void *);
 int fn_8020FC6C(void) {
     void *p;
     if (gTrackMusicPathList.m_count == 0) {
-        return ((int (*)(int))fn_8020F3B4)(0);
+        return ((int (*)(int))trackMusicNoneSong)(0);
     } else if ((p = getCurrentTrackMusicPath()) != 0) {
         return fn_8020FB80(p);
     } else {
-        return ((int (*)(int))fn_8020F3B4)(0);
+        return ((int (*)(int))trackMusicNoneSong)(0);
     }
 }
 
@@ -429,14 +429,14 @@ int fn_8020FC6C(void) {
     if (songIndex >= 0 && songIndex < TRACK_SONGS.m_count) {
         Abend_Log(FOUND_MSG, songIndex, TRACK_SONGS.m_entries[songIndex], eventName);
     }
-    if (songIndex == ((int (*)(int))fn_8020F3B4)(0)) {
-        if (CURRENT_SONG == ((int (*)(int))fn_8020F3B4)(1)) {
-            songIndex = ((int (*)(int))fn_8020F3B4)(1);
+    if (songIndex == ((int (*)(int))trackMusicNoneSong)(0)) {
+        if (CURRENT_SONG == ((int (*)(int))trackMusicNoneSong)(1)) {
+            songIndex = ((int (*)(int))trackMusicNoneSong)(1);
         }
     }
-    if (songIndex == ((int (*)(int))fn_8020F3B4)(0)) {
-        if (CURRENT_SONG == ((int (*)(int))fn_8020F3B4)(2)) {
-            songIndex = ((int (*)(int))fn_8020F3B4)(2);
+    if (songIndex == ((int (*)(int))trackMusicNoneSong)(0)) {
+        if (CURRENT_SONG == ((int (*)(int))trackMusicNoneSong)(2)) {
+            songIndex = ((int (*)(int))trackMusicNoneSong)(2);
         }
     }
     currentSong = CURRENT_SONG;
@@ -498,7 +498,7 @@ void fn_8020FE90(void) {
     fn_802EC12C();
     fn_802EC1D8();
     if (SELECTION == OFF) {
-        SONG = ((long (*)(long))fn_8020F3B4)(0);
+        SONG = ((long (*)(long))trackMusicNoneSong)(0);
         return;
     }
     if (SELECTION == RANDOM) {
@@ -782,8 +782,8 @@ void stopTrackMusic(void) {
     gTrackMusicHoldSongChange = 0;
     gTrackMusicHoldUntil = 0;
     if (fn_80009C84() == 0 && fn_801B85CC() == 0 &&
-        gTrackMusicCurrentSong == ((long (*)(long))fn_8020F3B4)(1)) {
-        gTrackMusicCurrentSong = ((long (*)(long))fn_8020F3B4)(0);
+        gTrackMusicCurrentSong == ((long (*)(long))trackMusicNoneSong)(1)) {
+        gTrackMusicCurrentSong = ((long (*)(long))trackMusicNoneSong)(0);
         fn_802EC12C();
         fn_802EC1D8();
     }
@@ -907,16 +907,16 @@ void trackMusicUpdate(unsigned char mute) {
         sceneActive = 0;
     }
     if (gTrackMusicCurrentSong != -1) {
-        if (gTrackMusicCurrentSong == ((long (*)(long))fn_8020F3B4)(0) && overlayUp != 0) {
-            gTrackMusicCurrentSong = ((long (*)(long))fn_8020F3B4)(2);
+        if (gTrackMusicCurrentSong == ((long (*)(long))trackMusicNoneSong)(0) && overlayUp != 0) {
+            gTrackMusicCurrentSong = ((long (*)(long))trackMusicNoneSong)(2);
             fn_802EC12C();
             fn_802EC1D8();
-        } else if (gTrackMusicCurrentSong == ((long (*)(long))fn_8020F3B4)(2) && overlayUp == 0) {
-            gTrackMusicCurrentSong = ((long (*)(long))fn_8020F3B4)(0);
+        } else if (gTrackMusicCurrentSong == ((long (*)(long))trackMusicNoneSong)(2) && overlayUp == 0) {
+            gTrackMusicCurrentSong = ((long (*)(long))trackMusicNoneSong)(0);
             fn_802EC12C();
             fn_802EC1D8();
-        } else if (gTrackMusicCurrentSong == ((long (*)(long))fn_8020F3B4)(0) && sceneActive != 0) {
-            gTrackMusicCurrentSong = ((long (*)(long))fn_8020F3B4)(1);
+        } else if (gTrackMusicCurrentSong == ((long (*)(long))trackMusicNoneSong)(0) && sceneActive != 0) {
+            gTrackMusicCurrentSong = ((long (*)(long))trackMusicNoneSong)(1);
             fn_802EC12C();
             fn_802EC1D8();
         }
