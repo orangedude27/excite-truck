@@ -25,7 +25,7 @@ extern int buildMorphRegions(void *, void *, const char *, int);
 #define morphGroupList lbl_8055E96C    /* MorphGroup * list, one node per "morph_group" item */
 #define omlList lbl_8055E964           /* fn_801D9654's list of "oml" model sets */
 #define wlMapModel lbl_8055E960        /* model handle of "wlmap.mod" (mrmodel) */
-#define morphUpdateFrozen lbl_8055E968 /* non-zero: fn_801D9AB8 skips weight changes */
+#define morphUpdateFrozen lbl_8055E968 /* non-zero: applyMorphGroupWeight skips weight changes */
 
 // The DTB/model names fn_801D9284 reads are one run of strings in .data
 // (lbl_80339108, whose first bytes are the "mgroups are ..." debug strings);
@@ -44,7 +44,7 @@ extern int buildMorphRegions(void *, void *, const char *, int);
 // into the list at lbl_8055E96C; drawMorphMapScene walks the same nodes.
 struct MorphGroup {
     char name[0x20];         // 0x00 the item's "name", copied in when the node is built
-    float weight;            // 0x20 blend weight; fn_801D9AB8 applies it to the morph regions
+    float weight;            // 0x20 blend weight; applyMorphGroupWeight applies it to the morph regions
     void *morphRegions;      // 0x24 head of the "morph_region" list buildMorphRegions builds
     void **children;         // 0x28 the oml_list nodes using this group; points at childrenInline
     int childCount;          // 0x2C
@@ -94,7 +94,7 @@ extern unsigned char lbl_8055E968;
 extern void *lbl_8055E96C;
 extern float lbl_80562B2C;
 extern void fn_80178DBC(int, float);
-extern void fn_801D9AB8(void *, float);
+extern void applyMorphGroupWeight(void *, float);
 extern void fireActionSequenceGroup(s32);
 extern void fn_801D77E8(s32);
 extern void fn_801D77EC(s32);
@@ -593,7 +593,7 @@ int fn_801D9948(int *listHead) {
 void fn_801D9A08(void) {
     void *node = morphGroupList;
     while (node != 0) {
-        fn_801D9AB8(node, dtbZeroWeight);
+        applyMorphGroupWeight(node, dtbZeroWeight);
         node = *(void **)((char *)node + 0x54);
     }
     morphUpdateFrozen = 0;
@@ -613,7 +613,7 @@ void *fn_801D9A54(const char *arg0) {
 #pragma push
 #pragma processor 750
 /* Applies the given blend weight to each morph region in the group, unless morph updates are frozen. */
-void fn_801D9AB8(void *arg0, float weight) {
+void applyMorphGroupWeight(void *arg0, float weight) {
     void *node;
     float start;
     float end;
@@ -633,7 +633,7 @@ extern unsigned char lbl_8055E968;
 extern float lbl_80562B2C;
 extern int strcmp(const char *, const char *);
 extern void fn_80178DBC(int, float);
-extern void fn_801D9AB8(void *, float);
+extern void applyMorphGroupWeight(void *, float);
 /* Returns 1 if the morph group's morph-region list contains a node whose region id matches `regionId`. */
 int fn_801D9B28(void *group, int regionId) {
     void *node = *(void **)((char *)group + 0x24);

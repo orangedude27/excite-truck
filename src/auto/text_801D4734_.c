@@ -128,7 +128,7 @@ extern void fn_8016A240(const char *arg0);
 extern int lbl_8055E3C4;
 extern double lbl_80562B18;
 extern float lbl_80562AE0;
-extern void fn_801D9AB8(void *, float);
+extern void applyMorphGroupWeight(void *, float);
 extern void fn_80178DBC(int, float);
 extern char lbl_804422F0[];
   extern float lbl_80562ADC;
@@ -282,8 +282,7 @@ extern char lbl_8055AD58[3], lbl_8055AD5C[3];
 extern float sCurrentGameTime, lbl_80562AD8, lbl_80562ADC, lbl_80562AE0, lbl_80562AE4, lbl_80562AE8, lbl_80562AEC, lbl_80562AF0, lbl_80562AF4, lbl_80562AF8, lbl_80562AFC;
 extern char *strchr(char *, int);
 #pragma push
-#pragma processor 604
-#pragma ppc_psq_save off
+#pragma scheduling 603
 void fn_801D490C(void) {
     float width, right, x, t, edge, dy, y;
     float limit = sCurrentGameTime;
@@ -3045,7 +3044,7 @@ void fn_801D7D20(void *arg0) {
     #define gFrameTick lbl_8055E3C4       /* global frame-tick counter */
     #define kBlendMax lbl_80562AE0         /* 1.0f: upper bound on the blend */
     #define kBlendMin lbl_80562ADC         /* 0.0f: lower bound / int->float bias */
-    #define ApplyGroupWeight fn_801D9AB8
+    #define ApplyGroupWeight applyMorphGroupWeight
     #define SetAudioParam fn_80178DBC
     struct WorldMorphAse *binding = (struct WorldMorphAse *)arg0;
     int elapsed;
@@ -3095,12 +3094,12 @@ void fn_801D7E3C(int binding) {
     }
 }
 
-extern void fn_801D9AB8(void *, float);
+extern void applyMorphGroupWeight(void *, float);
 extern void fn_80178DBC(int, float);
 /* Restores an audio/parameter binding to its saved base value if the slot is active,
  * not already applied, and has a value to restore. */
 void fn_801D7E54(void *arg0) {
-#define ApplyGroupWeight fn_801D9AB8
+#define ApplyGroupWeight applyMorphGroupWeight
 #define SetAudioParam fn_80178DBC
     void *targetGroup;
     float baseValue;
