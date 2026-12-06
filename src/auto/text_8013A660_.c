@@ -24,7 +24,7 @@ extern char lbl_8032C1F8[];
 extern void *getContestSlotEntry(int);
 extern void *fn_80012820(int);
 extern float defaultSkillRange;
-extern float lbl_8056143C;
+extern float defaultSpeedFactor;
 extern char lbl_80559CB8;
 extern char lbl_80559CBC;
 extern int fn_8013A9C0(void *, void *, void *, void *);
@@ -210,7 +210,7 @@ extern "C" void getContestSkillSpeed(float *skill_speed, int *entry) {
         float factor;
         float range;
         range = defaultSkillRange;
-        factor = lbl_8056143C;
+        factor = defaultSpeedFactor;
         skill_speed[0] = range;
         skill_speed[1] = factor;
         Abend_Log(strings + AI_STR_NO_SKILL);
