@@ -52,8 +52,12 @@ OSShutdownFunctionInfo lbl_803115D8 = {
 };
 
 /* .bss */
-u8 lbl_8038F080[64];
-u32 lbl_8038F0C0[16];
+static PADStatus Origin[PAD_MAX_CONTROLLER];
+static u32 Type[PAD_MAX_CONTROLLER];
+static u32 CmdProbeDevice[PAD_MAX_CONTROLLER];
+static PADStatus Prev[PAD_MAX_CONTROLLER];
+#define lbl_8038F080 ((u8*)Origin)
+#define lbl_8038F0C0 CmdProbeDevice
 
 /* .sdata */
 const char* lbl_80558F70 = lbl_80311590;
@@ -177,7 +181,6 @@ void fn_800563C8(s32 chan, u32 status) {
 
 #pragma optimization_level 3
 void fn_8005649C(s32 chan, u32 type) {
-    u32 chan0Bit = PAD_CHAN0_BIT;
     u8* origin = lbl_8038F080;
     u32 chanBit;
     u32 resetChan;
@@ -186,14 +189,14 @@ void fn_8005649C(s32 chan, u32 type) {
     u32 response[2];
     (void)chan;
     resetChan = lbl_80558F74;
-    chanBit = chan0Bit >> resetChan;
+    chanBit = PAD_CHAN0_BIT >> resetChan;
     recalibrate = lbl_8055DB0C & chanBit;
     lbl_8055DB0C &= ~chanBit;
     rc = TRUE;
     if (type & 0x0F) {
         lbl_80558F74 = __cntlzw(lbl_8055DB10);
         if (lbl_80558F74 != 32) {
-            lbl_8055DB10 &= ~(chan0Bit >> lbl_80558F74);
+            lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> lbl_80558F74);
             memset(origin + lbl_80558F74 * 12, 0, 12);
             SIGetTypeAsync(lbl_80558F74, fn_8005649C);
         }
@@ -204,7 +207,7 @@ void fn_8005649C(s32 chan, u32 type) {
     if (((type & 0x18000000) != 0x08000000) || !(type & 0x01000000)) {
         lbl_80558F74 = __cntlzw(lbl_8055DB10);
         if (lbl_80558F74 != 32) {
-            lbl_8055DB10 &= ~(chan0Bit >> lbl_80558F74);
+            lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> lbl_80558F74);
             memset(origin + lbl_80558F74 * 12, 0, 12);
             SIGetTypeAsync(lbl_80558F74, fn_8005649C);
         }
@@ -217,7 +220,7 @@ void fn_8005649C(s32 chan, u32 type) {
         SIEnablePolling(lbl_8055DB14);
         lbl_80558F74 = __cntlzw(lbl_8055DB10);
         if (lbl_80558F74 != 32) {
-            lbl_8055DB10 &= ~(chan0Bit >> lbl_80558F74);
+            lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> lbl_80558F74);
             memset(origin + lbl_80558F74 * 12, 0, 12);
             SIGetTypeAsync(lbl_80558F74, fn_8005649C);
         }
@@ -240,7 +243,7 @@ void fn_8005649C(s32 chan, u32 type) {
         lbl_8055DB00 |= chanBit;
         lbl_80558F74 = __cntlzw(lbl_8055DB10);
         if (lbl_80558F74 != 32) {
-            lbl_8055DB10 &= ~(chan0Bit >> lbl_80558F74);
+            lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> lbl_80558F74);
             memset(origin + lbl_80558F74 * 12, 0, 12);
             SIGetTypeAsync(lbl_80558F74, fn_8005649C);
         }
@@ -438,6 +441,8 @@ static inline s32 sqabs(s32 d) {
     return (sign ^ d) - sign;
 }
 
+#pragma optimization_level 4
+#pragma opt_propagation on
 void fn_80056D5C(s32 chan, PADStatus* status, u32 data[2]) {
     status->button = (data[0] >> 16) & 0x3fff;
     status->stickX = data[0] >> 8;
@@ -509,8 +514,7 @@ void fn_80056D5C(s32 chan, PADStatus* status, u32 data[2]) {
     {
         s32 off = chan * 12;
         u8* base = lbl_8038F080 + off;
-        u8* prev = lbl_8038F080 + 0x50;
-        PADStatus* old = (PADStatus*)(prev + off);
+        PADStatus* prev = (PADStatus*)(lbl_8038F080 + 0x50);
         u8 org;
         u8 v;
 
@@ -529,19 +533,20 @@ void fn_80056D5C(s32 chan, PADStatus* status, u32 data[2]) {
         if (v < org) v = org;
         status->triggerRight = v - org;
 
-        if (sqabs((s32)status->stickX * status->stickX - (s32)old->stickX * old->stickX) >= 9 ||
-            sqabs((s32)status->stickY * status->stickY - (s32)old->stickY * old->stickY) >= 9 ||
-            sqabs((s32)status->substickX * status->substickX - (s32)old->substickX * old->substickX) >= 9 ||
-            sqabs((s32)status->substickY * status->substickY - (s32)old->substickY * old->substickY) >= 9 ||
-            sqabs(status->triggerLeft * status->triggerLeft - old->triggerLeft * old->triggerLeft) >= 9 ||
-            sqabs(status->triggerRight * status->triggerRight - old->triggerRight * old->triggerRight) >= 9 ||
-            status->button != old->button) {
+        if (sqabs((s32)status->stickX * status->stickX - (s32)prev[chan].stickX * prev[chan].stickX) >= 9 ||
+            sqabs((s32)status->stickY * status->stickY - (s32)prev[chan].stickY * prev[chan].stickY) >= 9 ||
+            sqabs((s32)status->substickX * status->substickX - (s32)prev[chan].substickX * prev[chan].substickX) >= 9 ||
+            sqabs((s32)status->substickY * status->substickY - (s32)prev[chan].substickY * prev[chan].substickY) >= 9 ||
+            sqabs(status->triggerLeft * status->triggerLeft - prev[chan].triggerLeft * prev[chan].triggerLeft) >= 9 ||
+            sqabs(status->triggerRight * status->triggerRight - prev[chan].triggerRight * prev[chan].triggerRight) >= 9 ||
+            status->button != prev[chan].button) {
             fn_8005B01C();
         }
-        memcpy(prev + off, status, 0xc);
+        memcpy(&prev[chan], status, 0xc);
     }
 }
-
+#pragma optimization_level 3
+#pragma opt_propagation off
 static BOOL PADSync(void) {
     return lbl_8055DB10 == 0 && lbl_80558F74 == 32;
 }
