@@ -285,9 +285,7 @@ s32 fn_8000865C(void) {
 }
 #pragma dont_inline reset
 
-#pragma force_active on
-static char s_replayBssPad[0x20];
-#pragma force_active reset
+char s_replayBssPad[0x20];
 
 #pragma push
 #pragma processor 750
