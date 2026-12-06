@@ -639,7 +639,7 @@ extern "C" s32 fn_800BBB58(s32, void**);
 extern "C" s32 readSdCardStatus(void*, u32*);
 extern "C" s32 setupSdCard(void*);
 extern "C" s32 IOS_Close(s32);
-extern "C" u8 fn_800BA974(s32,u8*,s32);
+extern "C" u8 querySdStatusByte(s32,u8*,s32);
 extern "C" void fn_800A68DC(s32);
 extern "C" s32 sdLibHeap;
 extern "C" u32 sdCardStatus;
@@ -13892,7 +13892,7 @@ fail:
 }
 
 extern "C" s32 sdRegisterIntrCallback(s32 *, s32, s32 *);
-extern "C" u8 fn_800BA974(s32, u8 *, s32);
+extern "C" u8 querySdStatusByte(s32, u8 *, s32);
 extern "C" s32 sdIntrEvent2Callback(s32);
 extern "C" s32 sdIntrEventId;
 extern "C" const char lbl_8031B2B0[];
@@ -13913,7 +13913,7 @@ extern "C" s32 sdIntrEvent1Callback(s32 status) {
 
     if (*(volatile s32 *)((u8 *)VFiPFSD_state + 0xC) != 0) {
         if (*(volatile s8 *)((u8 *)VFiPFSD_state + 0x14) == 0 &&
-            (*fn_800BA974)(*(volatile s32 *)((u8 *)VFiPFSD_state + 0xC), &stateByte, 1) == 1)
+            (*querySdStatusByte)(*(volatile s32 *)((u8 *)VFiPFSD_state + 0xC), &stateByte, 1) == 1)
             *(volatile u8 *)((u8 *)VFiPFSD_state + 0x14) = stateByte;
 
         {
@@ -13948,7 +13948,7 @@ extern "C" s32 sdIntrEvent2Callback(s32 arg0) {
 
     if (*(volatile s32 *)(VFiPFSD_state + 0xC) != 0) {
         if (*(volatile s8 *)(VFiPFSD_state + 0x14) == 0 &&
-            (*fn_800BA974)(*(volatile s32 *)(VFiPFSD_state + 0xC), &rxByte, 1) == 1)
+            (*querySdStatusByte)(*(volatile s32 *)(VFiPFSD_state + 0xC), &rxByte, 1) == 1)
             *(volatile u8 *)(VFiPFSD_state + 0x14) = rxByte;
         fn_800A68C8((void *)*(volatile s32 *)(VFiPFSD_state + 0xC));
         if (*(volatile s8 *)(VFiPFSD_state + 0x14) != 0 && sdCardStatusCallback2 != 0)
@@ -14205,7 +14205,7 @@ extern "C" s32 fn_800BA404(void) {
     u8 statusByte;
     if (*(u32*)VFiPFSD_state & 1) {
         if (*(s8*)(VFiPFSD_state + 0x14) == 0 &&
-            (*fn_800BA974)(*(s32*)(VFiPFSD_state + 0xC), &statusByte, 1) == 1) {
+            (*querySdStatusByte)(*(s32*)(VFiPFSD_state + 0xC), &statusByte, 1) == 1) {
             VFiPFSD_state[0x14] = statusByte;
         }
         if (*(s32*)(VFiPFSD_state + 0x10) != 0) {
@@ -14218,7 +14218,7 @@ extern "C" s32 fn_800BA404(void) {
 }
 
 #pragma dont_inline on
-extern "C" u8 fn_800BA974(s32 arg0, u8 *arg1, s32 arg2) {
+extern "C" u8 querySdStatusByte(s32 arg0, u8 *arg1, s32 arg2) {
     u8 count;
     u8 *out;
     u8 *record;
@@ -14646,7 +14646,7 @@ extern "C" s32 fn_800BBB58(s32, void**);
 extern "C" s32 readSdCardStatus(void*, u32*);
 extern "C" s32 setupSdCard(void*);
 extern "C" s32 IOS_Close(s32);
-extern "C" u8 fn_800BA974(s32,u8*,s32);
+extern "C" u8 querySdStatusByte(s32,u8*,s32);
 extern "C" void fn_800A68DC(s32);
 extern "C" s32 sdLibHeap;
 extern "C" u32 sdCardStatus;
