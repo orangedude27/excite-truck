@@ -9,7 +9,7 @@ extern void fn_8027CCB4(long, long, long, long);
 extern void fn_8027CD80(long, long, long, long);
 __declspec(section ".rodata") extern long lbl_80347B4C;
 __declspec(section ".rodata") extern long lbl_80347B5C;
-long fn_8000D984(long);
+long selectIdentSlot(long);
 /* 8-byte member pair copied as a unit in fn_8027AFA0's entry assignment. */
 typedef struct EntryWordPair {
     long a;
@@ -658,7 +658,7 @@ void fn_8027B8C0(void* groupIndex) {
  * runs the check, and then restores the previously current player. */
 long fn_8027B8E4(void *groupIndex, long player) {
 #define CurrentPlayer fn_8000DA10
-#define SetCurrentPlayer fn_8000D984
+#define SetCurrentPlayer selectIdentSlot
 #define CurrentPlayerGroupList fn_8027B834
 #define AreAllEntriesValid fn_8027BAB8
     long savedPlayer;
@@ -693,9 +693,9 @@ long fn_8027B984(void *listIndex, long player) {
     long savedPlayer;
     long allValid;
     savedPlayer = fn_8000DA10();
-    fn_8000D984(player);
+    selectIdentSlot(player);
     allValid = fn_8027BAB8(fn_8027B878((long)listIndex));
-    fn_8000D984(savedPlayer);
+    selectIdentSlot(savedPlayer);
     return allValid;
 }
 #pragma dont_inline reset
@@ -1682,10 +1682,10 @@ void fn_8027CCB4(long arg0, long arg1, long arg2, long arg3) {
         fn_80012790(0x130);
     }
     savedContext = fn_8000DA10();
-    if (savedContext != arg1) fn_8000D984(arg1);
+    if (savedContext != arg1) selectIdentSlot(arg1);
     fn_8027C59C(arg2);
     fn_8027B2F8(arg0, &lbl_80347B4C, 1);
-    if (savedContext != arg1) fn_8000D984(savedContext);
+    if (savedContext != arg1) selectIdentSlot(savedContext);
     fn_8027C610();
     currentMode = fn_80012810();
     if (savedMode != currentMode) {
@@ -1709,10 +1709,10 @@ void fn_8027CD80(long arg0, long arg1, long arg2, long arg3) {
         fn_80012790(0x130);
     }
     temp_r3_2 = fn_8000DA10();
-    if (temp_r3_2 != arg1) fn_8000D984(arg1);
+    if (temp_r3_2 != arg1) selectIdentSlot(arg1);
     fn_8027C59C(arg2);
     fn_8027B2F8(arg0, &lbl_80347B5C, 1);
-    if (temp_r3_2 != arg1) fn_8000D984(temp_r3_2);
+    if (temp_r3_2 != arg1) selectIdentSlot(temp_r3_2);
     fn_8027C610();
     temp_r3_3 = fn_80012810();
     if (temp_r3 != temp_r3_3) {

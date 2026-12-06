@@ -9,7 +9,7 @@ extern char lbl_802FC240[];
 extern int fn_801284E8(const char *, int);
 extern void fn_802E6BD8(int, int, int, int, void *);
 extern void resetIdentInfoTable(void);
-extern void fn_8000D984(int);
+extern void selectIdentSlot(int);
 extern void fn_8000DA80(void);
 extern void handleIdentInfoEvent(int);
 extern int lbl_8055D468;  /* IdentInfo: the allocated block the slot table lives in */
@@ -71,7 +71,7 @@ void fn_8000D8C8(void) {
     identSlots = (int *)lbl_8055D468;
     resetIdentInfoTable();
     for (id = 3; id >= 0; id--) {
-        fn_8000D984(id);
+        selectIdentSlot(id);
         fn_8000DA80();
     }
 }
@@ -95,7 +95,7 @@ void fn_8000D94C(void) {
 #pragma push
 #pragma optimization_level 2
 #pragma scheduling invalid_target
-void fn_8000D984(int selectedIndex) {
+void selectIdentSlot(int selectedIndex) {
     int *record;
     int *currentSlotPtr;
     int i;
@@ -260,7 +260,7 @@ void handleIdentInfoEvent(int event) {
      * update the state of each occupied slot. */
     switch (event) {
     case 1:
-        fn_8000D984(*identSlots);
+        selectIdentSlot(*identSlots);
         break;
     case 2:
         resetIdentInfoTable();

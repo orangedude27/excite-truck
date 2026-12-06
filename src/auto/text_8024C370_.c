@@ -5,7 +5,7 @@ extern int fn_8024CC54(void *, void *, int);
 extern unsigned int fn_8024C768(void);
 extern signed char lbl_8055F2C8;
 int fn_8024CEF0(void);
-extern int fn_8000D984(int);
+extern int selectIdentSlot(int);
 extern void fn_8000DA80(void);
 extern char *fn_8000DC70(int); /* per-slot display name, 0x12 bytes */
 extern void fn_8000DA1C(void *);
@@ -144,7 +144,7 @@ int fn_8024C578(int slot) {
         s.w[3] = 0;
         s.h = 0;
         if (fn_8023FAD4(&s, 0x12) != 0) {
-            fn_8000D984(slot);
+            selectIdentSlot(slot);
             fn_8000DA80();
             fn_8000DA1C(&s);
             writeMemCardSaveImage();
@@ -156,7 +156,7 @@ int fn_8024C578(int slot) {
     } else {
         /* lbl_8055F2C4: pointer to the selected slot's name within lbl_80498A00 (0x12 bytes per slot). */
         lbl_8055F2C4 = (int)(lbl_80498A00 + slot * 0x12);
-        fn_8000D984(slot);
+        selectIdentSlot(slot);
         fn_8024C464();
         result = 1;
     }
@@ -242,6 +242,7 @@ unsigned int fn_8024C768(void)
 {
   int args[90];
   int var_r16;
+  int var_r16_entry;
   int var_r15;
   register char *base;
   base = lbl_804989E8;
@@ -255,8 +256,8 @@ unsigned int fn_8024C768(void)
   args[10] = (int) lbl_8055C01C;
   args[13] = 0;
   args[14] = 0;
-  args[16] = 0;
   args[15] = (int) lbl_8055C01C;
+  args[16] = 0;
   args[17] = (int) ((char *) (&fn_8024C6F4));
   args[18] = 0;
   args[19] = 0;
@@ -265,8 +266,8 @@ unsigned int fn_8024C768(void)
   args[22] = (int) (base + 0x60);
   args[23] = 0;
   args[24] = 0;
-  args[26] = 3;
   args[25] = (int) lbl_8055C02C;
+  args[26] = 3;
   args[27] = (int) ((base + 0x18) + 0x12);
   args[28] = 0;
   args[29] = 0;
@@ -291,9 +292,9 @@ unsigned int fn_8024C768(void)
   args[50] = (int) lbl_8055C044;
   args[52] = (int) ((base + 0x60) + 8);
   args[(unsigned short) 48] = 2;
-  args[49] = 0;
   args[51] = 2;
   args[53] = 0;
+  args[49] = 0;
   args[54] = 0;
   args[56] = 3;
   args[55] = (int) lbl_8055C04C;
@@ -332,8 +333,8 @@ unsigned int fn_8024C768(void)
   args[89] = *((int *) (base + 0x10));
   args[0] = *((int *) (((char *) lbl_802FA538) + 0));
   args[2] = *((int *) (((char *) lbl_802FA538) + 8));
-  args[3] = *((int *) (((char *) lbl_802FA538) + 0xC));
-  args[4] = *((int *) (((char *) lbl_802FA538) + 0x10));
+  args[3] = *((volatile int *) (((char *) lbl_802FA538) + 0xC));
+  args[4] = *((volatile int *) (((char *) lbl_802FA538) + 0x10));
   args[1] = (int) (&args[5]);
   ((void (*)(char *, int, int, int, char *, char *, int, int)) fn_8024C464)(lbl_8055B860, 6, 5, 4, (base + 0x60) + 0xC, (base + 0x18) + 0x36, 0x1B, 2);
   if (((signed char) lbl_8055F2CA) == 0)
@@ -342,13 +343,12 @@ unsigned int fn_8024C768(void)
     lbl_8055F2CA = 1;
   }
   var_r15 = 0;
-  var_r16 = -1;
   loop_19:
   if (var_r15 == 0)
   {
     if ((((int) lbl_8055F2CC) != 0) && (((int) lbl_8055F2C9) != 0))
     {
-      fn_802149C4(args[0]);
+      do { fn_802149C4(args[0]); } while (0);
     }
     var_r16 = runDescriptorUiFlow(&args[0], -0x3E7, -0x3E7, 1);
     if (var_r16 == (-1))
@@ -644,7 +644,7 @@ void fn_8024CF60(void) {
      * write the memory-card save back. */
     int slot;
     if (fn_8024CF38(&slot) != 0) {
-        fn_8000D984(slot);              /* make this identity the current one */
+        selectIdentSlot(slot);              /* make this identity the current one */
         fn_8000DA80();                  /* clear its registered save blocks */
         fn_8000DA1C(fn_8000DC70(slot)); /* mark it in use, named after the slot */
         if (fn_802E8D84() != 0)
@@ -655,7 +655,7 @@ void fn_8024CF60(void) {
 void fn_8024CFB4(void) {
     /* "Use existing profile": ask which slot to use, then make that slot the current identity. */
     int slot;
-    if (((int (*)(int *))fn_8024CF48)(&slot) != 0) fn_8000D984(slot);
+    if (((int (*)(int *))fn_8024CF48)(&slot) != 0) selectIdentSlot(slot);
 }
 
 extern double lbl_80563938;

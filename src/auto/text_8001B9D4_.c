@@ -1271,9 +1271,9 @@ void fn_8001D298(s32 contextIndex) {
        then restore the previous context. */
     s32 savedContextIndex;
     savedContextIndex = fn_8000DA10();
-    fn_8000D984(contextIndex);
+    selectIdentSlot(contextIndex);
     fn_8000DB18();
-    fn_8000D984(savedContextIndex);
+    selectIdentSlot(savedContextIndex);
 }
 
 extern const char lbl_802FDAAC[];
