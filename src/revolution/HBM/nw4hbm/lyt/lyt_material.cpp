@@ -104,6 +104,10 @@ void SetColorComponentValue(ut::Color* pCol, u32 compIdx, s16 value) {
     }
 }
 
+/* Normalizes an indirect-texture matrix into the GX fixed-point range and loads it into the
+   hardware: entries are halved (exponent up, max 46) while any |entry| >= 1.0, or doubled
+   (exponent down, min -17) while every |entry| < 0.5, and the scaled matrix is passed to
+   GXSetIndTexMtx with that exponent. */
 void SetIndTexMtx(GXIndTexMtxID id, const Mtx23 mtx) {
     f32 m00, m01, m02;
     f32 m10, m11, m12;
