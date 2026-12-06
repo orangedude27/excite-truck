@@ -874,7 +874,7 @@ extern void *drCreateLinearTexture(void *, void *);
 extern void *drCreateCmprTexture(void *, void *);
 extern void *drCreateCmprI4Texture(void *, void *);
 extern void drFlushTexture(void *);
-extern char lbl_8034C5C8[];
+extern char sDrTexUnknownTypeFmt[];
 extern void *drCreateColorTexture(void *, void *);
 #pragma push
 #pragma scheduling on
@@ -924,7 +924,7 @@ build_rgba:
     texture = drCreateColorTexture((void *)source, name);
     goto done;
 unknown_format:
-    Abend_Panic(lbl_8034C5C8, format, name);
+    Abend_Panic(sDrTexUnknownTypeFmt, format, name);
 done:
     drFlushTexture(texture);
     return texture;
