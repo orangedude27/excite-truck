@@ -1497,15 +1497,15 @@ s32 fn_802B02C8(void *position) {
 }
 #pragma scheduling on
 extern s32 fn_802B1C50(s32, s32, s32);
-s32 getSurfaceMaterialAtPosition(void *position) {
+/* Return the surface material id for a world position: bounds-check x/z against the 1024-unit play area, snap them to the 8-cell map block, then index the active material set's surface-row table with the block's tile flags. */ s32 getSurfaceMaterialAtPosition(void *position) {
     /* Look up the surface/material id at a world position: require the field to be
      * ready and the x/z coords inside the 1024-unit play area, snap them to the
      * 8-cell grid, then read the map tile flags and use them to index the active
      * material set's (gActiveMaterialSet) surface-row table. */
-    f32 scratch;
+    f32 coord;
     f32 z;
-    f32 negBound;
-    f32 bound;
+    f32 negPlayAreaBound;
+    f32 playAreaBound;
     s32 inRange;
     f32 x;
     f32 zCoord;
@@ -1519,16 +1519,16 @@ s32 getSurfaceMaterialAtPosition(void *position) {
     result = 0;
     if ((fn_802AE7AC() != 0) && (gActiveMaterialSet != 0)) {
         inRange = 0;
-        bound = lbl_80564B84;
-        scratch = lbl_80564AF0;
-        bound *= scratch;
-        negBound = lbl_80564B6C;
-        bound *= negBound;
-        negBound = -bound;
-        scratch = *(f32 *)position;
-        if ((scratch > negBound) && (scratch < bound)) {
+        playAreaBound = lbl_80564B84;
+        coord = lbl_80564AF0;
+        playAreaBound *= coord;
+        negPlayAreaBound = lbl_80564B6C;
+        playAreaBound *= negPlayAreaBound;
+        negPlayAreaBound = -playAreaBound;
+        coord = *(f32 *)position;
+        if ((coord > negPlayAreaBound) && (coord < playAreaBound)) {
             z = *(f32 *)((u8 *)position + 8);
-            if ((z > negBound) && (z < bound))
+            if ((z > negPlayAreaBound) && (z < playAreaBound))
                 inRange = 1;
         }
         if (inRange != 0) {
