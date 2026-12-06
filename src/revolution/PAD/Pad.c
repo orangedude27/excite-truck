@@ -76,7 +76,7 @@ u32 __PADSpec;
 u32 sStickZeroedMask;
 u32 sProbeFailMask;
 u32 lbl_8055DB04;
-u32 lbl_8055DB08;
+u32 sProbeDoneMask;
 u32 lbl_8055DB0C;
 u32 lbl_8055DB10;
 u32 lbl_8055DB14;
@@ -169,7 +169,7 @@ void fn_800563C8(s32 chan, u32 status) {
         SIGetResponse(runningChan, data);
         fn_80057F2C(runningChan, sPadConfig | 0x00400000);
         SIEnablePolling(lbl_8055DB14);
-        lbl_8055DB08 |= PAD_CHAN0_BIT >> sProbeChan;
+        sProbeDoneMask |= PAD_CHAN0_BIT >> sProbeChan;
     }
     sProbeChan = __cntlzw(lbl_8055DB10);
     if (sProbeChan != 32) {
@@ -252,7 +252,7 @@ BOOL fn_800567BC(u32 mask) {
     u32 disable;
     BOOL enabled = OSDisableInterrupts();
     mask |= sProbeFailMask;
-    mask &= ~(lbl_8055DB08 | lbl_8055DB04);
+    mask &= ~(sProbeDoneMask | lbl_8055DB04);
     sProbeFailMask = 0;
     lbl_8055DB10 |= mask;
     disable = lbl_8055DB10 & lbl_8055DB14;
@@ -280,7 +280,7 @@ BOOL fn_800568C4(u32 chanMask) {
 
     chanMask |= sProbeFailMask;
     sProbeFailMask = 0;
-    chanMask &= ~(lbl_8055DB08 | lbl_8055DB04);
+    chanMask &= ~(sProbeDoneMask | lbl_8055DB04);
     lbl_8055DB10 |= chanMask;
     pollingMask = lbl_8055DB10 & lbl_8055DB14;
     lbl_8055DB14 &= ~chanMask;
