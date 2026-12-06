@@ -659,7 +659,7 @@ struct Record_802101F8 {
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-/* Lay out the three dash step markers, spacing UI entries along the record's x position using float widths read from the widget's resource set. */ extern "C" void fn_802101F8(Dummy_802101F8 *widget, long resource, long baseStep, struct Record_802101F8 *record) {
+/* Lay out the three dash step markers, spacing UI entries along the record's x position using float widths read from the widget's resource set. */ extern "C" void layoutThreePictureRow(Dummy_802101F8 *widget, long resource, long baseStep, struct Record_802101F8 *record) {
     /* Lay out three stepped track-music UI entries, fetching each step's float value from the widget's resource set and advancing the record's float position. */
     long widgetResourceSet;
     struct Record_802101F8 rec;
@@ -1044,7 +1044,7 @@ extern "C" void fn_8021095C(void) {
     flushQueuedDrawing();
     if (lbl_8055EED4 == 0) { flushQueuedDrawing(); fn_802C9904(); return; }
     root = (VObj *)lbl_8055EED4;
-    fn_802101F8((Dummy_802101F8 *)root, (long)(lbl_8033C940 + 0x94), 0,
+    layoutThreePictureRow((Dummy_802101F8 *)root, (long)(lbl_8033C940 + 0x94), 0,
         (struct Record_802101F8 *)root->get14(lbl_8033C940 + 0xA0));
     color = ((unsigned int)(long)(lbl_80563420 * fn_80230EF4(1)) << 24) | 0x00FF0000 | 0x0000FF00;
     sp18 = lbl_80563400; sp1C = lbl_80563400; sp10 = lbl_80563400; sp14 = lbl_80563400;
