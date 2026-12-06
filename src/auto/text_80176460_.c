@@ -41,7 +41,7 @@ extern s32 KERNEL_GetTimeMs();
 extern void fn_80176F28(void);
 extern void fn_80176DD4(void);
 extern f32 lbl_8055A2F4;
-extern s32 lbl_8055E3C4;
+extern s32 gFrameCount;
 extern f32 sCurrentGameTime;
 extern f32 lbl_80561B20;
 extern f32 lbl_8055E460;
@@ -115,7 +115,7 @@ extern f32 lbl_80561B40;
  * ticks the mode goes to FADE_MODE_DONE (or FADE_MODE_IDLE when fading back
  * in) and `onDone` runs -- that is where the pending command is applied. */
 typedef struct FadeState {
-    s32 lastTime;         /* 0x00: lbl_8055E3C4 of the last step of the ramp */
+    s32 lastTime;         /* 0x00: gFrameCount of the last step of the ramp */
     s32 lastTick;         /* 0x04: KERNEL_GetTimeMs() the ramp last moved on */
     s32 hold;             /* 0x08: ticks to sit at the end of the ramp */
     s32 mode;             /* 0x0C: FADE_MODE_* state of the ramp */
@@ -130,7 +130,7 @@ typedef struct FadeState {
 #define sFadeState      lbl_80430558 /* the module's one FadeState */
 #define fader           (*(FadeState *)sFadeState) /* ... reached by field name */
 #define sPhysicsFlag    lbl_8055E3BD /* physics module is up (isPhysicsReady); picks the fader's time base */
-#define sFrameCount     lbl_8055E3C4 /* global frame/tick counter */
+#define sFrameCount     gFrameCount /* global frame/tick counter */
 #define FADE_FULL       0xFF         /* alpha at the end of the ramp == fully faded */
 #define FADE_FROZEN     0xFA         /* alpha an outgoing fade is held at while the Home menu is open */
 #define HOME_MENU_HOLD  7            /* steps to sit at the end of the ramp before its callback may fire */
@@ -464,7 +464,7 @@ void fn_80176FC4(void) {
         *(volatile void **)(lbl_80430558 + 0x10) = (void *)fn_80176F28;
         *(volatile s32 *)(lbl_80430558 + 0xC) = 2;
         *(s32 *)(lbl_80430558 + 4) = KERNEL_GetTimeMs((void *)fn_80176F28);
-        *(s32 *)lbl_80430558 = lbl_8055E3C4;
+        *(s32 *)lbl_80430558 = gFrameCount;
         *(s32 *)(lbl_80430558 + 8) = 7;
         *(u8 *)(lbl_80430558 + 0x14) = 0;
         __AXDSPInitCallback_801769E0();
@@ -487,7 +487,7 @@ void fn_80177048(void) {
     *(void **)(sFadeState + 0x10) = (void *)fn_80176F28;
     *(s32 *)(sFadeState + 0xC) = FADE_MODE_OUT;
     *(s32 *)(sFadeState + 4) = KERNEL_GetTimeMs();
-    *(s32 *)sFadeState = lbl_8055E3C4;
+    *(s32 *)sFadeState = gFrameCount;
     *(s32 *)(sFadeState + 8) = 7;
     *(u8 *)(sFadeState + 0x14) = 0;
     __AXDSPInitCallback_801769E0();
@@ -500,7 +500,7 @@ void fn_801770C8(void) {
     *(void **)(lbl_80430558 + 0x10) = fn_80176DD4;
     *(s32 *)(lbl_80430558 + 0xC) = 2;
     *(s32 *)(lbl_80430558 + 4) = KERNEL_GetTimeMs((void *)fn_80176DD4);
-    *(s32 *)lbl_80430558 = lbl_8055E3C4;
+    *(s32 *)lbl_80430558 = gFrameCount;
     *(s32 *)(lbl_80430558 + 8) = 7;
     *(u8 *)(lbl_80430558 + 0x14) = 0;
     __AXDSPInitCallback_801769E0();
@@ -508,11 +508,11 @@ void fn_801770C8(void) {
 }
 
 void fn_80177138(void) {
-    /* Configure fade state for callback fn_80176E4C (mode 2, type 7, timing from lbl_8055E3C4). */
+    /* Configure fade state for callback fn_80176E4C (mode 2, type 7, timing from gFrameCount). */
     *(void **)(lbl_80430558 + 0x10) = fn_80176E4C;
     *(s32 *)(lbl_80430558 + 0xC) = 2;
     *(s32 *)(lbl_80430558 + 4) = KERNEL_GetTimeMs((void *)fn_80176E4C);
-    *(s32 *)lbl_80430558 = lbl_8055E3C4;
+    *(s32 *)lbl_80430558 = gFrameCount;
     *(s32 *)(lbl_80430558 + 8) = 7;
     *(u8 *)(lbl_80430558 + 0x14) = 0;
     __AXDSPInitCallback_801769E0();
@@ -896,7 +896,7 @@ void fn_80176DE0(void) {
     *(s32 *)(sFadeState + 0xC) = FADE_MODE_IN;
     *(s32 *)(sFadeState + 0x10) = 0;
     *(s32 *)(sFadeState + 4) = ((s32 (*)(void))KERNEL_GetTimeMs)() + 0x32;
-    *(s32 *)sFadeState = lbl_8055E3C4 + 3;
+    *(s32 *)sFadeState = gFrameCount + 3;
     *(s32 *)(sFadeState + 8) = 0;
     *(u8 *)(sFadeState + 0x14) = 0;
 }
@@ -913,7 +913,7 @@ void fn_80176E4C(void) {
     *(s32 *)(sFadeState + 0xC) = FADE_MODE_IN;
     *(s32 *)(sFadeState + 0x10) = 0;
     *(s32 *)(sFadeState + 4) = ((s32 (*)(void))KERNEL_GetTimeMs)() + 0x32;
-    *(s32 *)sFadeState = lbl_8055E3C4 + 3;
+    *(s32 *)sFadeState = gFrameCount + 3;
     *(s32 *)(sFadeState + 8) = 0;
     *(u8 *)(sFadeState + 0x14) = 0;
 }
@@ -952,7 +952,7 @@ void fn_80176F28(void) {
     *(s32 *)(sFadeState + 0xC) = FADE_MODE_IN;
     *(s32 *)(sFadeState + 0x10) = 0;
     *(s32 *)(sFadeState + 4) = ((s32 (*)(void))KERNEL_GetTimeMs)() + 0x32;
-    *(s32 *)sFadeState = lbl_8055E3C4 + 3;
+    *(s32 *)sFadeState = gFrameCount + 3;
     *(s32 *)(sFadeState + 8) = 0;
     *(u8 *)(sFadeState + 0x14) = 0;
 }

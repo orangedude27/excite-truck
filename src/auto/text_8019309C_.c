@@ -637,7 +637,7 @@ extern void Deity_startPathFollow(int);
 extern void fn_80195D80(void *, float);
 extern float sCurrentGameTime, lbl_80562140, lbl_80562144, lbl_8056215C, lbl_80562160, lbl_80562180;
 extern float lbl_805621A0, lbl_805621A4, lbl_805621A8, lbl_805621AC;
-extern int lbl_8055E3C4;
+extern int gFrameCount;
 extern unsigned char lbl_8055E574;
 extern float lbl_8055E57C;
 extern char lbl_80333284[], lbl_80333294[];
@@ -647,7 +647,195 @@ extern char lbl_80333284[], lbl_80333294[];
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" int fn_801769A8(void);
-extern "C" void fn_80193D30(void *arg0){char*p=(char*)arg0;int temp2;int flag=0;int temp;float limit;lbl_8055E57C=lbl_80562144;limit=sCurrentGameTime;lbl_8055E574=fn_801769B8()==2;memset(p+8,0,0x10);memset(p+0x20,0,0x54);memset(p+0x74,0,0x78);memset(p+0xEC,0,0x30);memset(p+0x11C,0,0x48);memset(p+0x1D4,0,0x34);memset(p+0x21C,0,4);memset(p+0x220,0,0x1C);memset(p+0x23C,0,0xC);memset(p+0x2D4,0,0x28);{float z=lbl_80562144;*(int*)(p+0x260)=0;*(int*)(p+0x2C4)=-1;*(float*)(p+0x2B8)=z;*(float*)(p+0x2C0)=z;*(float*)(p+0x264)=z;*(int*)(p+0x2D0)=0;*(u8*)(p+0x2A7)=0;memset(p+0x218,0,4);*(int*)(p+0x210)=0;}{float u=lbl_805621A0;int id=lbl_8055E3C4;float f=lbl_805621A4;*(int*)(p+0x2B4)=id;*(float*)(p+0x1D4)=u;*(float*)(p+0x1F0)=u;*(float*)(p+0x1E8)=u;*(float*)(p+0x1E0)=u;*(float*)(p+0x1E4)=u;*(float*)(p+0x1EC)=f;*(float*)(p+0x1F4)=u;*(float*)(p+0x1F8)=u;*(float*)(p+0x1FC)=u;*(float*)(p+0x204)=u;{float v=((float(*)(float))fn_80193D20)(u);float z=lbl_80562144;*(float*)(p+0x200)=v;*(float*)(p+0x20C)=z;}}if(fn_801769A8()&0x800){void*veh=*(void**)(p+0x294);if(*(int*)((char*)veh+0x1F0)!=0x50){flag=1;temp2=0;*(u8*)(p+0x2A5)=flag;*(u8*)(p+0x208)=temp2;memset(p+0x26C,0,0x20);}}{void*s=*(void**)(p+0x28C);*(int*)(p+0x288)=((int(**)(void*))*(void**)s)[4](s);}{float z=lbl_80562144;float mn=lbl_80562140;float sp=lbl_80562160;float sc=lbl_805621A8;*(float*)(p+0x25C)=z;*(float*)(p+0x144)=z;*(float*)(p+0x148)=z;*(float*)(p+0x14C)=mn;*(float*)(p+0x150)=z;*(int*)(p+0x140)=temp2;*(float*)(p+0x1C)=sp;*(float*)(p+0x2BC)=sc;}{void*veh=*(void**)(p+0x294);void*cb=*(void**)((char*)veh+0x2C0);if(cb!=0){((void(**)(void*,const char*))*(void**)cb)[10](cb,lbl_80333284);((void(*)(int))fn_8013B6A4)(*(int*)(p+0x290));}}*(int*)(p+0x29C)=fn_8013B578(*(int*)(p+0x290));if(fn_801667F0()!=0)((void(*)(int,float))fn_8013B6A4)(*(int*)(p+0x290),lbl_80562140);{float z=lbl_80562144;float mx=lbl_8056215C;*(float*)(p+0x254)=z;*(float*)(p+0x258)=mx;*(float*)(p+0x2A8)=z;*(float*)(p+0x2A0)=z;}memset(p+0x2FC,0,0xC);*(u8*)(p+0x74)=0;*(u8*)(p+0x250)=0;{float z=lbl_80562144;float u=lbl_805621A0;float e=lbl_805621AC;*(float*)(p+0xE8)=z;*(float*)(p+0xE0)=z;*(float*)(p+0xF0)=z;*(float*)(p+0xF4)=z;*(int*)(p+0x118)=-1;*(int*)(p+0x114)=-1;*(float*)(p+0x248)=z;*(float*)(p+0x234)=u;*(float*)(p+0x22C)=u;*(float*)(p+0x224)=z;*(float*)(p+0x228)=z;*(float*)(p+0x220)=z;*(float*)(p+0x244)=z;*(float*)(p+0x240)=z;*(float*)(p+0x23C)=z;*(int*)(p+0x13C)=-1;*(u8*)(p+0x11C)=0;*(float*)(p+0x120)=z;*(int*)(p+0x98)=0;*(float*)(p+0x94)=u;*(int*)(p+0xC0)=0;*(float*)(p+0xBC)=e;*(u8*)(p+0x9C)=0;*(u8*)(p+0x74)=0;*(float*)(p+0xC4)=z;*(float*)(p+0xD0)=z;*(float*)(p+0xC8)=z;*(float*)(p+0xD4)=z;*(u8*)(p+0xFC)=0;*(int*)(p+0x100)=0;*(int*)((char*)*(void**)(p+0x164)+0xC)=0;}if(*(int*)((char*)*(void**)(p+0x294)+0x1F0)==0x50){int idx=*(int*)(p+0x290);fn_801B30D0(idx);temp=0;if(fn_801B8570(idx)==0){float th=sCurrentGameTime;if(fn_801B306C()<th)temp=1;}if(temp!=0){Abend_Log(lbl_80333294);Deity_startPathFollow(idx);}}*(float*)(p+0x1D0)=lbl_80562180;{void*s=p+0x19C;((void(**)(void*,int))*(void**)s)[3](s,0);}{void*s=p+0x168;((void(**)(void*,int))*(void**)s)[3](s,0);}fn_80195D80(arg0,limit);*(int*)(p+0x268)=6;*(u8*)(p+0x2A6)=0;*(float*)(p+0x21C)=lbl_80562140;{float*s=(float*)*(void**)(p+0x2C8);*(float*)(p+0x2E0)=s[0x44/4];*(float*)(p+0x2E4)=s[0x48/4];*(float*)(p+0x2E8)=s[0x4C/4];*(float*)(p+0x2EC)=s[0x50/4];*(float*)(p+0x2F0)=s[0x54/4];*(float*)(p+0x2F4)=s[0x58/4];*(float*)(p+0x2F8)=s[0x5C/4];}*(void**)(p+0x2D4)=p+0x2E0;*(void**)(p+0x2D8)=p+0x2E0;*(float*)(p+0x2DC)=limit;*(int*)(p+4)=*(int*)(p+0x290)*4;}
+extern "C" void fn_80193D30(void *arg0)
+{
+  char *p = (char *) arg0;
+  int temp2;
+  int flag = 0;
+  int temp;
+  float limit;
+  lbl_8055E57C = lbl_80562144;
+  limit = sCurrentGameTime;
+  {
+    int eq = (fn_801769B8() == 2);
+    lbl_8055E574 = eq;
+  }
+  memset(p + 8, 0, 0x10);
+  memset(p + 0x20, 0, 0x54);
+  memset(p + 0x74, 0, 0x78);
+  memset(p + 0xEC, 0, 0x30);
+  memset(p + 0x11C, 0, 0x48);
+  memset(p + 0x1D4, 0, 0x34);
+  memset(p + 0x21C, 0, 4);
+  memset(p + 0x220, 0, 0x1C);
+  memset(p + 0x23C, 0, 0xC);
+  memset(p + 0x2D4, 0, 0x28);
+  {
+    float zero = lbl_80562144;
+    *((int *) (p + 0x260)) = 0;
+    *((int *) (p + 0x2C4)) = -1;
+    *((float *) (p + 0x2B8)) = zero;
+    *((float *) (p + 0x2C0)) = zero;
+    *((float *) (p + 0x264)) = zero;
+    *((int *) (p + 0x2D0)) = 0;
+    *((unsigned char *) (p + 0x2A7)) = 0;
+    memset(p + 0x218, 0, 4);
+    *((int *) (p + 0x210)) = 0;
+  }
+  {
+    int ident = gFrameCount;
+    float factor = lbl_805621A4;
+    float unit = lbl_805621A0;
+    *((int *) (p + 0x2B4)) = ident;
+    *((float *) (p + 0x1D4)) = unit;
+    *((float *) (p + 0x1F0)) = unit;
+    *((float *) (p + 0x1E8)) = unit;
+    *((float *) (p + 0x1E0)) = unit;
+    *((float *) (p + 0x1E4)) = unit;
+    *((float *) (p + 0x1EC)) = factor;
+    *((float *) (p + 0x1F4)) = unit;
+    *((float *) (p + 0x1F8)) = unit;
+    *((float *) (p + 0x1FC)) = unit;
+    *((float *) (p + 0x204)) = unit;
+    {
+      float value = fn_80193D20();
+      float zero = lbl_80562144;
+      *((float *) (p + 0x200)) = value;
+      *((float *) (p + 0x20C)) = zero;
+    }
+  }
+  if (fn_801769A8() & 0x800)
+  {
+    void *vehicle = *((void **) (p + 0x294));
+    if ((*((int *) (((char *) vehicle) + 0x1F0))) != 0x50)
+    {
+      flag = 1;
+      *((unsigned char *) (p + 0x2A5)) = flag;
+      temp2 = 0;
+      *((unsigned char *) (p + 0x208)) = temp2;
+      memset(p + 0x26C, 0, 0x20);
+    }
+  }
+  {
+    void *sub = *((void **) (p + 0x28C));
+    *((int *) (p + 0x288)) = ((DummyVt_80193D30_A *) sub)->d2();
+  }
+  {
+    float speed = lbl_80562160;
+    float minimum = lbl_80562140;
+    float scale = lbl_805621A8;
+    float zero = lbl_80562144;
+    *((float *) (p + 0x25C)) = zero;
+    *((float *) (p + 0x144)) = zero;
+    *((float *) (p + 0x148)) = zero;
+    *((float *) (p + 0x14C)) = minimum;
+    *((float *) (p + 0x150)) = zero;
+    *((int *) (p + 0x140)) = temp2;
+    *((float *) (p + 0x1C)) = speed;
+    *((float *) (p + 0x2BC)) = scale;
+  }
+  {
+    void *vehicle = *((void **) (p + 0x294));
+    void *callback = *((void **) (((char *) vehicle) + 0x2C0));
+    if (callback != 0)
+    {
+      ((DummyVt_80193D30_B *) callback)->d8(lbl_80333284);
+      ((void (*)(int)) fn_8013B6A4)(*((int *) (p + 0x290)));
+    }
+  }
+  *((int *) (p + 0x29C)) = fn_8013B578(*((int *) (p + 0x290)));
+  if (fn_801667F0() != 0)
+  {
+    ((void (*)(int, float)) fn_8013B6A4)(*((int *) (p + 0x290)), lbl_80562140);
+  }
+  {
+    float zero = lbl_80562144;
+    float maximum = lbl_8056215C;
+    *((float *) (p + 0x254)) = zero;
+    *((float *) (p + 0x258)) = maximum;
+    *((float *) (p + 0x2A8)) = zero;
+    *((float *) (p + 0x2A0)) = zero;
+  }
+  memset(p + 0x2FC, 0, 0xC);
+  *((unsigned char *) (p + 0x74)) = 0;
+  *((unsigned char *) (p + 0x250)) = 0;
+  {
+    float extra = lbl_805621AC;
+    float unit = lbl_805621A0;
+    float zero = lbl_80562144;
+    *((float *) (p + 0xE8)) = zero;
+    *((float *) (p + 0xE0)) = zero;
+    *((float *) (p + 0xF0)) = zero;
+    *((float *) (p + 0xF4)) = zero;
+    *((int *) (p + 0x118)) = -1;
+    *((int *) (p + 0x114)) = -1;
+    *((float *) (p + 0x248)) = zero;
+    *((float *) (p + 0x234)) = unit;
+    *((float *) (p + 0x22C)) = unit;
+    *((float *) (p + 0x224)) = zero;
+    *((float *) (p + 0x228)) = zero;
+    *((float *) (p + 0x220)) = zero;
+    *((float *) (p + 0x244)) = zero;
+    *((float *) (p + 0x240)) = zero;
+    *((float *) (p + 0x23C)) = zero;
+    *((int *) (p + 0x13C)) = -1;
+    *((unsigned char *) (p + 0x11C)) = 0;
+    *((float *) (p + 0x120)) = zero;
+    *((int *) (p + 0x98)) = 0;
+    *((float *) (p + 0x94)) = unit;
+    *((int *) (p + 0xC0)) = 0;
+    *((float *) (p + 0xBC)) = extra;
+    *((unsigned char *) (p + 0x9C)) = 0;
+    *((unsigned char *) (p + 0x74)) = 0;
+    *((float *) (p + 0xC4)) = zero;
+    *((float *) (p + 0xD0)) = zero;
+    *((float *) (p + 0xC8)) = zero;
+    *((float *) (p + 0xD4)) = zero;
+    *((unsigned char *) (p + 0xFC)) = 0;
+    *((int *) (p + 0x100)) = 0;
+    *((int *) (((char *) (*((void **) (p + 0x164)))) + 0xC)) = 0;
+  }
+  if ((*((int *) (((char *) (*((void **) (p + 0x294)))) + 0x1F0))) == 0x50)
+  {
+    fn_801B30D0(*((int *) (p + 0x290)));
+    temp = 0;
+    if (fn_801B8570(*((int *) (p + 0x290))) == 0)
+    {
+      float threshold = sCurrentGameTime;
+      if (fn_801B306C() < threshold)
+      {
+        temp = 1;
+      }
+    }
+    if (temp != 0)
+    {
+      Abend_Log(lbl_80333294);
+      Deity_startPathFollow(*((int *) (p + 0x290)));
+    }
+  }
+  *((float *) (p + 0x1D0)) = lbl_80562180;
+  ((DummyVt_80193D30_C *) (p + 0x19C))->d1(0);
+  ((DummyVt_80193D30_C *) (p + 0x168))->d1(0);
+  fn_80195D80(arg0, limit);
+  *((int *) (p + 0x268)) = 6;
+  *((unsigned char *) (p + 0x2A6)) = 0;
+  *((float *) (p + 0x21C)) = lbl_80562140;
+  {
+    int slot = (*((int *) (p + 0x290))) * 4;
+    float *src = (float *) (*((void **) (p + 0x2C8)));
+    *((float *) (p + 0x2E0)) = src[0x44 / 4];
+    *((float *) (p + 0x2E4)) = src[0x48 / 4];
+    *((float *) (p + 0x2E8)) = src[0x4C / 4];
+    *((float *) (p + 0x2EC)) = src[0x50 / 4];
+    *((float *) (p + 0x2F0)) = src[0x54 / 4];
+    *((float *) (p + 0x2F4)) = src[0x58 / 4];
+    *((float *) (p + 0x2F8)) = src[0x5C / 4];
+    *((void **) (p + 0x2D4)) = p + 0x2E0;
+    *((void **) (p + 0x2D8)) = p + 0x2E0;
+    *((float *) (p + 0x2DC)) = limit;
+    *((int *) (p + 4)) = slot;
+  }
+}
 #pragma pop
 /* Empty stub (no operation). */
 void fn_8019416C(void) {
@@ -1864,87 +2052,93 @@ extern "C" void fn_80195D80(void *arg0, float arg1) {
 #pragma opt_lifetimes reset
 extern "C" void advancePathFollower(void *, void *, void *, void *, void *, float);
 extern "C" int Abend_Log(const char *, ...);
-void fn_80195F6C(void *arg0, void *arg1) {
-    extern float lbl_8055A488, lbl_8055A48C, lbl_8056215C, lbl_805621DC, lbl_80562210, lbl_8056221C;
-    extern double lbl_80562220;
-    extern float lbl_80562228, lbl_8056222C;
-    extern char lbl_8033332C[];
-    struct Trio { void *p; float f; int i; };
-    char *self = (char *)arg0;
-    Trio sp24;
-    Trio sp18;
-    double u1, u2;
-    float f2;
-    float scale;
-    float keep;
-    float m, t;
-    char *obj;
-    int flag;
-
-    if (*(unsigned char *)(self + 0x2A5) == 0) {
-        obj = *(char **)(self + 0x164);
-        sp24.p = *(void **)(obj + 4);
-        sp24.f = *(float *)(obj + 8);
-        sp24.i = *(int *)(obj + 0xC);
-        fn_80195D80(arg0, *(float *)(self + 0x26C));
-        *(int *)(*(char **)(self + 0x164) + 0xC) = 0;
-        f2 = *(float *)(*(char **)(*(char **)(self + 0x164) + 4) + 0x28);
-        if (!(*((unsigned char *)sp24.p + 0x35) & 1)) {
-            f2 = f2 * lbl_80562210;
-        }
-        scale = lbl_8056215C;
-        flag = 1;
-        *(float *)(self + 0x284) = scale * f2;
-        *(float *)(self + 0x274) = scale * (f2 - lbl_8055A488) - lbl_8056221C;
-        if (*(int *)(self + 0x268) != 0 && *(int *)(self + 0x268) != 3) {
-            flag = 0;
-        }
-        if (flag == 0) {
-            *(float *)(self + 0x274) = *(float *)(self + 0x274) - lbl_805621DC;
-        }
-        if (*(float *)(self + 0x274) <= lbl_80562144) {
-            Abend_Log(lbl_8033332C, u1, u2, (double)lbl_8055A488, lbl_80562220);
-        }
-        obj = *(char **)(self + 0x164);
-        *(float *)(self + 0x278) = *(float *)(obj + 0x40);
-        t = lbl_80562228 * *(float *)(self + 0x270);
-        keep = lbl_8056215C;
-        *(float *)(self + 0x280) = *(float *)(obj + 0x48);
-        *(float *)(self + 0x27C) = *(float *)(obj + 0x44);
-        *(unsigned char *)(self + 0x2FE) = 0;
-        m = lbl_8055A48C;
-        m = (m > t) ? m : t;
-        sp18.p = 0;
-        sp18.i = 0x2710;
-        sp18.f = lbl_80562144;
-        advancePathFollower(*(void **)(self + 0x164), 0, 0, self + 0x50, &sp18, m);
-        *(float *)(self + 0x54) = keep;
-        *(void **)(self + 0x68) = sp18.p;
-        *(float *)(self + 0x6C) = sp18.f;
-        *(int *)(self + 0x70) = sp18.i;
-        if (*((unsigned char *)sp18.p + 0x34) == 3) {
-            *(float *)(self + 0x50) = lbl_8056222C;
-        }
-        if (sp18.p != 0) {
-            char *a = (char *)sp18.p;
-            char *b = *(char **)(a + 0x14);
-            float v[4];
-            float inv;
-            v[0] = *(float *)(a + 8) + sp18.f * (*(float *)(b + 8) - *(float *)(a + 8));
-            v[1] = *(float *)(a + 0xC) + sp18.f * (*(float *)(b + 0xC) - *(float *)(a + 0xC));
-            v[2] = *(float *)(a + 0) + sp18.f * (*(float *)(b + 0) - *(float *)(a + 0));
-            v[3] = *(float *)(a + 4) + sp18.f * (*(float *)(b + 4) - *(float *)(a + 4));
-            inv = lbl_80562140 / (float)fn_8002F234(v[0] * v[0] + v[1] * v[1]);
-            *(float *)(self + 0x48) = v[2];
-            *(float *)(self + 0x4C) = v[3];
-            v[0] = v[0] * inv;
-            v[1] = v[1] * inv;
-            *(float *)(self + 0x58) = v[1];
-            *(float *)(self + 0x5C) = -v[0];
-            *(float *)(self + 0x60) = v[0];
-            *(float *)(self + 0x64) = v[1];
-        }
+void fn_80195F6C(void *arg0, void *arg1)
+{
+  extern float lbl_8055A488;
+  extern float lbl_8055A48C;
+  extern float lbl_80562210;
+  extern char lbl_8033332C[];
+  struct Trio
+  {
+    void *p;
+    float f;
+    int i;
+  };
+  char *self = (char *) arg0;
+  Trio sp24;
+  Trio sp18;
+  float f2;
+  float keep;
+  float m;
+  float t;
+  int flag;
+  char *obj;
+  if ((*((unsigned char *) (self + 0x2A5))) == 0)
+  {
+    void *temp;
+    obj = *((char **) (self + 0x164));
+    temp = *((void **) (obj + 4));
+    sp24.p = temp;
+    sp24.f = *((float *) (obj + 8));
+    sp24.i = *((int *) (obj + 0xC));
+    fn_80195D80(arg0, *((float *) (self + 0x26C)));
+    *((int *) ((*((char **) (self + 0x164))) + 0xC)) = 0;
+    f2 = *((float *) ((*((char **) ((*((char **) (self + 0x164))) + 4))) + 0x28));
+    if (!((*(((unsigned char *) sp24.p) + 0x35)) & 1))
+    {
+      f2 = f2 * lbl_80562210;
     }
+    *((float *) (self + 0x284)) = 0.5f * f2;
+    *((float *) (self + 0x274)) = (0.5f * (f2 - lbl_8055A488)) - 0.305f;
+    flag = ((*((int *) (self + 0x268))) == 0) || ((*((int *) (self + 0x268))) == 3);
+    if (!flag)
+    {
+      *((float *) (self + 0x274)) = (*((float *) (self + 0x274))) - 0.61f;
+    }
+    if ((*((float *) (self + 0x274))) <= 0.0f)
+    {
+      Abend_Log(lbl_8033332C, (double) (*((float *) (self + 0x274))), (double) f2, (double) lbl_8055A488, (double) 0.305f);
+    }
+    obj = *((char **) (self + 0x164));
+    keep = 0.5f;
+    *((float *) (self + 0x278)) = *((float *) (obj + 0x40));
+    *((float *) (self + 0x280)) = *((float *) (obj + 0x48));
+    *((float *) (self + 0x27C)) = *((float *) (obj + 0x44));
+    *((unsigned char *) (self + 0x2FE)) = 0;
+    m = (lbl_8055A48C > (0.3f * (*((float *) (self + 0x270))))) ? lbl_8055A48C : (0.3f * (*((float *) (self + 0x270))));
+    sp18.p = 0;
+    sp18.i = 0x2710;
+    sp18.f = 0.0f;
+    advancePathFollower(*((void **) (self + 0x164)), 0, 0, self + 0x50, &sp18, m);
+    *((float *) (self + 0x54)) = keep;
+    *((void **) (self + 0x68)) = sp18.p;
+    *((float *) (self + 0x6C)) = sp18.f;
+    *((int *) (self + 0x70)) = sp18.i;
+    if ((*(((unsigned char *) (*((void **) (self + 0x68)))) + 0x34)) == 3)
+    {
+      *((float *) (self + 0x50)) = 40.0f;
+    }
+    if (sp18.p != 0)
+    {
+      char *a = (char *) sp18.p;
+      char *b = *((char **) (a + 0x14));
+      float v[4];
+      float inv;
+      v[0] = (*((float *) (a + 8))) + (sp18.f * ((*((float *) (b + 8))) - (*((float *) (a + 8)))));
+      v[1] = (*((float *) (a + 0xC))) + (sp18.f * ((*((float *) (b + 0xC))) - (*((float *) (a + 0xC)))));
+      v[2] = (*((float *) (a + 0))) + (sp18.f * ((*((float *) (b + 0))) - (*((float *) (a + 0)))));
+      v[3] = (*((float *) (a + 4))) + (sp18.f * ((*((float *) (b + 4))) - (*((float *) (a + 4)))));
+      inv = 1.0f / ((float) fn_8002F234((v[0] * v[0]) + (v[1] * v[1])));
+      v[0] = v[0] * inv;
+      v[1] = v[1] * inv;
+      *((float *) (self + 0x48)) = v[2];
+      *((float *) (self + 0x4C)) = v[3];
+      *((float *) (self + 0x58)) = v[1];
+      *((float *) (self + 0x5C)) = -v[0];
+      *((float *) (self + 0x60)) = v[0];
+      *((float *) (self + 0x64)) = v[1];
+    }
+  }
 }
 
 #pragma cplusplus reset

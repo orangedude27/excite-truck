@@ -28,7 +28,7 @@ public:
     virtual void unk0();
     virtual void apply(s32, s32);
 };
-extern s32 lbl_8055E3C4;
+extern s32 gFrameCount;
 extern "C" void** betaresLayout;
 extern "C" void** betares2Layout;
 extern "C" void** laptitleLayout;
@@ -107,7 +107,7 @@ extern f64 lbl_80560468;
 #pragma scheduling invalid_target
 extern "C" f32 fn_8001DA5C(s32 arg0)
 {
-  return lbl_80560464 + (lbl_80560464 * ((f32) sin((f64) ((6.2831855f * ((f32) (lbl_8055E3C4 % arg0))) / ((f32) arg0)))));
+  return lbl_80560464 + (lbl_80560464 * ((f32) sin((f64) ((6.2831855f * ((f32) (gFrameCount % arg0))) / ((f32) arg0)))));
 }
 #pragma pop
 extern "C" void fn_8001DAD8(void) {

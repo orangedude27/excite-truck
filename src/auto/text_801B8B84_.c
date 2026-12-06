@@ -6,11 +6,11 @@
 extern void *lbl_8055E760; /* alarm-event queue allocation */
 extern void *lbl_8055E764; /* number of pending events */
 extern int lbl_80336990[]; /* "alarm_event" allocation tag */
-extern int lbl_8055E3C4; /* current DSP frame count */
+extern int gFrameCount; /* current DSP frame count */
 #define s_alarmEventTag lbl_80336990
 #define s_alarmEventQueue lbl_8055E760
 #define s_alarmEventCount lbl_8055E764
-#define s_frameCount lbl_8055E3C4
+#define s_frameCount gFrameCount
 
 void fn_80128670(int);
 int operatorNewArray(int, int *);

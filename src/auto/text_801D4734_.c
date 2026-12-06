@@ -125,7 +125,7 @@ extern char lbl_803388F0[];
 extern char lbl_803389B8[];
 extern char lbl_8033890C[];
 extern void fn_8016A240(const char *arg0);
-extern int lbl_8055E3C4;
+extern int gFrameCount;
 extern double lbl_80562B18;
 extern float lbl_80562AE0;
 extern void applyMorphGroupWeight(void *, float);
@@ -1425,7 +1425,7 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
 #define kNearZero       lbl_80558DC4 /* 2.35e-38: bound under which it is zero */
 #define kBlendMin       lbl_80562ADC /* 0.0f */
 #define kBlendMax       lbl_80562AE0 /* 1.0f */
-#define gFrameTick      lbl_8055E3C4 /* global frame-tick counter */
+#define gFrameTick      gFrameCount /* global frame-tick counter */
 
     char *self = (char *)event;
     Vec dir, velocity;
@@ -1524,10 +1524,10 @@ extern "C" void fn_801D6080(void *event) {
     };
     /* ObstacleActionSequenceEvent's reset step: fields[2] is the state (2 = waiting
      * for the reset); fields[0x1B] is the tick the wait began and fields[0x1A] the
-     * timeout in frames (lbl_8055E3C4 is the global frame tick). Once the timeout
+     * timeout in frames (gFrameCount is the global frame tick). Once the timeout
      * has elapsed, call release() (vtable +0x24) on every obstacle in the group's
      * list at fields[0x1C] (count at fields[0x1D]), then mark the event done (3). */
-    if (fields[2] == 2 && lbl_8055E3C4 - fields[0x1B] >= fields[0x1A]) {
+    if (fields[2] == 2 && gFrameCount - fields[0x1B] >= fields[0x1A]) {
         obstacleIndex = 0;
         offset = 0;
         while (obstacleIndex < fields[0x1D]) {
@@ -1740,7 +1740,7 @@ int fn_801D6500(int effect) {
 /* Start a ready timed effect: when its state is READY (1), record the current frame tick as its start tick (+0x1C), move it to RUNNING (2) and report success (1). An effect that is not ready is left alone and reports failure (0). */
 int fn_801D6508(int effect) {
     if (((int *)effect)[1] == TIMED_EFFECT_READY) {
-        ((int *)effect)[7] = lbl_8055E3C4;
+        ((int *)effect)[7] = gFrameCount;
         ((int *)effect)[1] = TIMED_EFFECT_RUNNING;
         return 1;
     }
@@ -1760,7 +1760,7 @@ void fn_801D6534(void *self) {
     int index;
     int filter;
     if (*(int *)((char *)self + 4) != 2) return;
-    if (lbl_8055E3C4 - *(int *)((char *)self + 0x1C) < *(int *)((char *)self + 8))
+    if (gFrameCount - *(int *)((char *)self + 0x1C) < *(int *)((char *)self + 8))
         goto finish;
     index = 0;
     goto fetch;
@@ -1773,7 +1773,7 @@ fetch:
     object = getRegisteredObject(index);
     if (object != 0) goto process;
 finish:
-    if (lbl_8055E3C4 - *(int *)((char *)self + 0x1C) >= *(int *)((char *)self + 8) + *(int *)((char *)self + 0xC))
+    if (gFrameCount - *(int *)((char *)self + 0x1C) >= *(int *)((char *)self + 8) + *(int *)((char *)self + 0xC))
         *(int *)((char *)self + 4) = 3;
 }
 #pragma scheduling reset
@@ -1879,7 +1879,7 @@ int fn_801D67E0(int object) {
 int fn_801D67E8(int effect) {
     /* If a timed effect is ready, record the current global tick as its start and mark it running. */
     if (((int *)effect)[1] == TIMED_EFFECT_READY) {
-        ((int *)effect)[4] = lbl_8055E3C4;
+        ((int *)effect)[4] = gFrameCount;
         ((int *)effect)[1] = TIMED_EFFECT_RUNNING;
         return 1;
     }
@@ -1889,7 +1889,7 @@ int fn_801D67E8(int effect) {
 #pragma push
 #pragma scheduling invalid_target
 void fn_801D6814(void *arg0) {
-    extern int lbl_8055E3C4;
+    extern int gFrameCount;
     extern void fn_801E9DC4(void *);
     extern void fn_801796CC(int, void *, int);
     struct MessageData {
@@ -1901,7 +1901,7 @@ void fn_801D6814(void *arg0) {
     int state = *(int *)((char *)arg0 + 4);
     int startTick = *(int *)((char *)arg0 + 0x10);
     int delayTicks = *(int *)((char *)arg0 + 0x0C);
-    int elapsedTicks = lbl_8055E3C4 - (startTick + delayTicks);
+    int elapsedTicks = gFrameCount - (startTick + delayTicks);
 
     /* If active (state 2) and delay elapsed, send a 0x20-byte message from arg0 fields and advance to state 3 when duration expires. */
     if (state == 2 && elapsedTicks > 0) {
@@ -2067,10 +2067,10 @@ int fn_801D6C34(int element) {
     return ((AseElementHeader *)element)->state;
 }
 
-/* If the timer object is idle (state 1), stamp its start field with the current global tick (lbl_8055E3C4), switch it to the active state (2) and report success. */
+/* If the timer object is idle (state 1), stamp its start field with the current global tick (gFrameCount), switch it to the active state (2) and report success. */
 int fn_801D6C3C(int self) {
     if (((int *)self)[1] == 1) {
-        ((int *)self)[4] = lbl_8055E3C4;
+        ((int *)self)[4] = gFrameCount;
         ((int *)self)[1] = 2;
         return 1;
     }
@@ -2082,7 +2082,7 @@ void fn_801D6C68(void *arg0)
   s32 remaining;
   void *obj;
   f32 value;
-  remaining = lbl_8055E3C4 - ((*((s32 *) (((u8 *) arg0) + 0x10))) + (*((s32 *) (((u8 *) arg0) + 0xC))));
+  remaining = gFrameCount - ((*((s32 *) (((u8 *) arg0) + 0x10))) + (*((s32 *) (((u8 *) arg0) + 0xC))));
   if ((*((s32 *) (((u8 *) arg0) + 4))) != 2)
   {
     return;
@@ -3017,7 +3017,7 @@ int fn_801D7C80(void *object, int direction) {
 
     /* If the action-sequence event is in state 1, initialize its direction values and advance to state 2. */
     if (wordFields[0xA] == 1) {
-        wordFields[7] = lbl_8055E3C4;
+        wordFields[7] = gFrameCount;
         switch (direction) {
         case 0:
             floatFields[8] = floatFields[5];
@@ -3041,7 +3041,7 @@ void fn_801D7D20(void *arg0) {
     /* Advance a running WorldMorph_ASE element: blend its saved start value
      * toward its end value over the element's duration, apply the result to
      * the chosen morph group or audio parameter, then mark it finished. */
-    #define gFrameTick lbl_8055E3C4       /* global frame-tick counter */
+    #define gFrameTick gFrameCount       /* global frame-tick counter */
     #define kBlendMax lbl_80562AE0         /* 1.0f: upper bound on the blend */
     #define kBlendMin lbl_80562ADC         /* 0.0f: lower bound / int->float bias */
     #define ApplyGroupWeight applyMorphGroupWeight
@@ -3288,7 +3288,7 @@ extern "C" int fn_801D815C(PhysPathAse *cue, int direction) {
     /* Start the "PhysPath_ASE" cue: stamp the tick and direction, switch to
      * running, then for each racer inside the kill-bound polygon fire the
      * arena-event callback and log whether the car was inside or outside. */
-    #define gFrameTick lbl_8055E3C4
+    #define gFrameTick gFrameCount
     #define MSG_CAR_KILL_BOUND lbl_80339018
     #define STR_INSIDE &lbl_8055AD34
     #define STR_OUTSIDE &lbl_8055AD40
@@ -3404,14 +3404,14 @@ extern "C" void fn_801D82A0(void *arg0) {
         virtual void v2();
         virtual void v3(float);
     };
-    extern int lbl_8055E3C4;
+    extern int gFrameCount;
     extern float lbl_80562AE0;
     extern float lbl_80562AEC;
     register void *self = arg0;
     int state = *(int *)((char *)self + 0x40);
     int baseTime = *(int *)((char *)self + 0x34);
     int delay = *(int *)((char *)self + 0x30);
-    int timeRemaining = lbl_8055E3C4 - (baseTime + delay);
+    int timeRemaining = gFrameCount - (baseTime + delay);
     Dummy *target;
     float value;
     if (state == 2 && timeRemaining >= 0) {
@@ -3606,7 +3606,7 @@ int fn_801D8510(void *element) {
 int fn_801D8518(int effect) {
     /* If a timed effect is ready, record the current global tick as its start and mark it running. */
     if (((int *)effect)[1] == TIMED_EFFECT_READY) {
-        ((int *)effect)[4] = lbl_8055E3C4;
+        ((int *)effect)[4] = gFrameCount;
         ((int *)effect)[1] = TIMED_EFFECT_RUNNING;
         return 1;
     }
@@ -3622,7 +3622,7 @@ extern "C" void fn_801D8544(void *stream) {
     int data;
     int remaining;
 
-    remaining = lbl_8055E3C4 - (*(int *)((char *)stream + 0x10) + *(int *)((char *)stream + 0xC));
+    remaining = gFrameCount - (*(int *)((char *)stream + 0x10) + *(int *)((char *)stream + 0xC));
     if (*(int *)((char *)stream + 4) == 2 && remaining > 0) {
         data = *(int *)((char *)stream + 0x14);
         fn_801796CC(0xB, &data, 4);

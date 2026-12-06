@@ -343,7 +343,7 @@ void fn_80177F40(void)
   extern void *lbl_8055E458;
   extern unsigned char lbl_8055E45C;
   extern int lbl_8055A300;
-  extern long lbl_8055E3C4;
+  extern long gFrameCount;
   extern float sCurrentGameTime;
   extern int lbl_8055E488;
   extern float lbl_80561B50;
@@ -464,7 +464,7 @@ void fn_80177F40(void)
   if (flag == 0)
   {
     fn_801777B4();
-    fn_80176A34(lbl_8055E3C4 + 1);
+    fn_80176A34(gFrameCount + 1);
   }
   fn_801279D0();
   if (active != 0)
@@ -779,7 +779,7 @@ int fn_801787B4(void *arg0)
     extern int fn_80265D64(void);
     extern u64 KERNEL_GetTimeUs(void);
     extern s64 fn_80178BBC(s32 *);
-    extern s32 lbl_8055E3C4;
+    extern s32 gFrameCount;
     extern s32 lbl_8055D430;
     extern float lbl_80561B48;
     extern float lbl_80561B5C;
@@ -852,13 +852,13 @@ int fn_801787B4(void *arg0)
     }
     if (state == 0) {
         result = 10;
-        if ((u8)lbl_8055E3C4 < 0x80 && (u8)(lbl_8055E3C4 - 10) > 0x80) {
+        if ((u8)gFrameCount < 0x80 && (u8)(gFrameCount - 10) > 0x80) {
             KERNEL_WaitMilliseconds(0x14);
         }
     }
     if (r28 == 0) {
         if (*((u8 *)p + 0x14) != 0) {
-            p[0] = lbl_8055E3C4;
+            p[0] = gFrameCount;
             t = KERNEL_GetTimeUs();
             *((u8 *)p + 0x14) = 0;
             *(s64 *)(p + 2) = (t + 0x2000) & ~(s64)0x3FFF;
@@ -887,7 +887,7 @@ int fn_801787B4(void *arg0)
                         Abend_Log(tbl + 0x14C, result);
                         t2 = fn_80178BBC(p);
                         Abend_Log(tbl + 0x178, (s32)t2, (s32)(t2 >> 32), (s32)t2);
-                        diff = lbl_8055E3C4 - p[0];
+                        diff = gFrameCount - p[0];
                         sum = (s64)(s32)diff * 0x412B + *(s64 *)(p + 2);
                         Abend_Log(tbl + 0x19C, (s32)diff * 0x412B, (s32)(sum >> 32), (s32)sum);
                         t3 = KERNEL_GetTimeUs();
@@ -905,14 +905,14 @@ int fn_801787B4(void *arg0)
     return result;
 }
 extern void DBPrintf_80179758(const char *fmt, ...);
-extern s32 lbl_8055E3C4;
+extern s32 gFrameCount;
 extern u64 KERNEL_GetTimeUs(void);
 extern s64 __div2i(s64, s64);
 extern u8 lbl_804305C0[];
 #pragma dont_inline on
 /* Compute remaining time (ticks/units) from an entry's base time and offset against the current timer. */
 s64 fn_80178BBC(s32 *entry) {
-    s32 delta = lbl_8055E3C4 - entry[0];
+    s32 delta = gFrameCount - entry[0];
     s64 scaled = *(s64 *)&entry[2] + (s64)delta * 0x412b;
     return KERNEL_GetTimeUs() - scaled;
 }

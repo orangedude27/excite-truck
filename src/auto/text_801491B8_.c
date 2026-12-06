@@ -52,7 +52,7 @@ extern u8 lbl_8032E1E4[];
 extern u8 lbl_8032E1D8[];
 extern u8 lbl_8032E1CC[];
 extern u8 lbl_80559FB8[];
-extern s32 lbl_8055E3C4;
+extern s32 gFrameCount;
 extern f32 sCurrentGameTime, lbl_8056163C, lbl_8056164C;
 extern u8 lbl_80559F04;
 extern u8 lbl_80559F08;
@@ -458,7 +458,7 @@ void fn_80149588(s32 textObj) {
     ((void (*)(s32, s32 *, void *, ...))fn_801474EC)(textObj, &lbl_80559EC4, timeStr);
 }
 #pragma pop
-extern s32 lbl_8055E3C4;
+extern s32 gFrameCount;
 extern f32 lbl_80561638, lbl_8056163C;
 extern f64 lbl_80561640;
 extern f64 sin(f64);
@@ -466,7 +466,7 @@ extern f64 sin(f64);
 #pragma dont_inline on
 f32 fn_801495D4(s32 arg0)
 {
-  return lbl_8056163C + (lbl_8056163C * ((f32) sin((f64) ((6.2831855f * ((f32) (lbl_8055E3C4 % arg0))) / ((f32) arg0)))));
+  return lbl_8056163C + (lbl_8056163C * ((f32) sin((f64) ((6.2831855f * ((f32) (gFrameCount % arg0))) / ((f32) arg0)))));
 }
 #pragma dont_inline off
 #pragma scheduling on
@@ -569,7 +569,7 @@ u32 fn_80149658(s32 selfAddr, void *aArg, void *listArg, s32 unused) {
     fn_802AE168(*(s32 *)(self + 8));
     switch (*(s32 *)self) {
     case 0:
-        Abend_Log(msgTable + 0x70, msgTable + 0xA0, lbl_8055E3C4, *(s32 *)(self + 0x20), *(s32 *)(self + 0x24), *(s32 *)(self + 0x28));
+        Abend_Log(msgTable + 0x70, msgTable + 0xA0, gFrameCount, *(s32 *)(self + 0x20), *(s32 *)(self + 0x24), *(s32 *)(self + 0x28));
         fn_802ADFF4(*(s32 *)(self + 8), *(s32 *)(self + 0x1C));
         if (startValue > 0) {
             p = *(u8 **)(self + 0x10);
@@ -582,18 +582,18 @@ u32 fn_80149658(s32 selfAddr, void *aArg, void *listArg, s32 unused) {
         break;
     case 1:
         if (*(s32 *)(self + 0x20) != 0 && *(f32 *)(self + 4) < lbl_80561648) {
-            Abend_Log(msgTable + 0x70, msgTable + 0xC4, lbl_8055E3C4, *(s32 *)(self + 0x20), *(s32 *)(self + 0x24), *(s32 *)(self + 0x28));
+            Abend_Log(msgTable + 0x70, msgTable + 0xC4, gFrameCount, *(s32 *)(self + 0x20), *(s32 *)(self + 0x24), *(s32 *)(self + 0x28));
             *(f32 *)(self + 4) = sCurrentGameTime;
         }
         if (*(s32 *)(self + 0x24) != 0) {
-            Abend_Log(msgTable + 0x70, msgTable + 0xE8, lbl_8055E3C4, *(s32 *)(self + 0x20), *(s32 *)(self + 0x24), *(s32 *)(self + 0x28));
+            Abend_Log(msgTable + 0x70, msgTable + 0xE8, gFrameCount, *(s32 *)(self + 0x20), *(s32 *)(self + 0x24), *(s32 *)(self + 0x28));
             fn_802AE02C(*(s32 *)(self + 8), *(s32 *)(self + 0x1C));
             *(s32 *)self = 2;
         }
         break;
     case 2:
         if (self[0xC] != 0) {
-            Abend_Log(msgTable + 0x70, msgTable + 0x10C, lbl_8055E3C4, *(s32 *)(self + 0x20), *(s32 *)(self + 0x24), *(s32 *)(self + 0x28));
+            Abend_Log(msgTable + 0x70, msgTable + 0x10C, gFrameCount, *(s32 *)(self + 0x20), *(s32 *)(self + 0x24), *(s32 *)(self + 0x28));
             fn_802AE0B8(*(s32 *)(self + 8), *(s32 *)(self + 0x1C));
             p = *(u8 **)(self + 0x18);
             if (p != 0) { p[0x49] = 1; p[0x4B] = 0; p[0x4A] = 0; }
@@ -602,7 +602,7 @@ u32 fn_80149658(s32 selfAddr, void *aArg, void *listArg, s32 unused) {
         break;
     case 3:
         if (*(s32 *)(self + 0x28) != 0) {
-            Abend_Log(msgTable + 0x70, msgTable + 0x130, lbl_8055E3C4, *(s32 *)(self + 0x20), *(s32 *)(self + 0x24), *(s32 *)(self + 0x28));
+            Abend_Log(msgTable + 0x70, msgTable + 0x130, gFrameCount, *(s32 *)(self + 0x20), *(s32 *)(self + 0x24), *(s32 *)(self + 0x28));
             fn_802AE0E0((void *)*(s32 *)(self + 8));
             *(s32 *)self = 4;
         }

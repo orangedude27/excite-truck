@@ -203,7 +203,7 @@ s32 *fn_80167874(s32 type) {
 #pragma dont_inline reset
 extern double cos(float);
 extern double sin(float);
-extern int lbl_8055E3C4;
+extern int gFrameCount;
 extern float lbl_8055E460;
 extern float lbl_80561918, lbl_8056191C, lbl_80561920, lbl_80561924, lbl_80561928;
 extern double lbl_80561930;
@@ -213,7 +213,7 @@ extern double lbl_80561930;
 #pragma optimize_for_size off
 /* Rebuilds the 16-entry spin-matrix table at lbl_8042FF60. Entry i holds a
    Y-axis rotation by 2*pi*(phase + i/16) -- 22.5 degrees apart -- where phase
-   advances with the frame timer (lbl_8055E3C4 + lbl_8055E460). The trailing
+   advances with the frame timer (gFrameCount + lbl_8055E460). The trailing
    translate[] of each entry is left for fn_80168020 to fill per object. */
 void fn_801678D8(void) {
     extern unsigned char lbl_8042FF60[];
@@ -231,7 +231,7 @@ void fn_801678D8(void) {
     mtx = (struct SpinMatrix *)lbl_8042FF60;
     i = 0;
     frac = lbl_8055E460;
-    whole = (float)lbl_8055E3C4;
+    whole = (float)gFrameCount;
     step = lbl_80561920;
     twoPi = lbl_8056191C;
     zero = lbl_80561924;
@@ -752,7 +752,7 @@ void fn_801683F4(void *arg0, s32 arg1) {
     memset(counts, 0, 0x18);
     object = fn_8017960C(arg1);
     tableIndex = arg1 * 4;
-    if (lbl_80430260[tableIndex] == (u32)lbl_8055E3C4 - 1) {
+    if (lbl_80430260[tableIndex] == (u32)gFrameCount - 1) {
         x = *(f32 *)((u8 *)object + 0x60);
         num = 0;
         z = *(f32 *)((u8 *)object + 0x68);
@@ -838,7 +838,7 @@ void fn_801683F4(void *arg0, s32 arg1) {
     *(f32 *)((u8 *)lbl_80430260 + tableIndex * 4 + 4) = *(f32 *)((u8 *)object + 0x60);
     *(f32 *)((u8 *)lbl_80430260 + tableIndex * 4 + 8) = *(f32 *)((u8 *)object + 0x64);
     *(f32 *)((u8 *)lbl_80430260 + tableIndex * 4 + 0xC) = *(f32 *)((u8 *)object + 0x68);
-    lbl_80430260[tableIndex] = lbl_8055E3C4;
+    lbl_80430260[tableIndex] = gFrameCount;
     ((s32 *)arg0)[1] = counts[1];
     ((s32 *)arg0)[0] = counts[0];
     ((s32 *)arg0)[3] = counts[3];

@@ -34,7 +34,7 @@ float fn_8026A63C(const float *point, const float *origin, const float *directio
 }
 
 extern float lbl_80558DC4;
-extern int lbl_8055E3C4;
+extern int gFrameCount;
 extern float lbl_80563D18;
 extern float lbl_80563D10;
 extern float lbl_80563D14;
@@ -207,13 +207,13 @@ int fn_8026A698(void *arg0, int arg1) {
     *(float *)(e + 0x54) = lbl_80563D18;
     *(float *)(e + 0x58) = lbl_80563D18;
     *(float *)(e + 0x5C) = lbl_80563D18;
-    *(int *)(e + 0x68) = lbl_8055E3C4;
+    *(int *)(e + 0x68) = gFrameCount;
     {
-        int diff = lbl_8055E3C4 - *(int *)(e + 0x68);
+        int diff = gFrameCount - *(int *)(e + 0x68);
         double dd = (double)(unsigned)diff;
         *(float *)(e + 0x60) = *(float *)(e + 0x60) + lbl_80563D38 * (float)(dd - 4503599627370496.0);
     }
-    if (lbl_8055E3C4 != *(int *)(e + 0x68)) {
+    if (gFrameCount != *(int *)(e + 0x68)) {
         sp78_ = *(float *)(o + 0xE4);
         sp7C_ = *(float *)(o + 0xE8);
         sp80_ = *(float *)(o + 0xEC);
@@ -276,7 +276,7 @@ int fn_8026A698(void *arg0, int arg1) {
     fn_8026E22C((float *)p + 0x58/4, (float *)(e + 4), mtx138, f29);
     *(int *)(p + 0x10) = 5;
     *(float *)(p + 0xBC) = *(float *)(e + 0x34) + f29 * (lbl_80563D5C - *(float *)(e + 0x34));
-    *(int *)(e + 0x68) = lbl_8055E3C4;
+    *(int *)(e + 0x68) = gFrameCount;
 common:
     return 1;
 }

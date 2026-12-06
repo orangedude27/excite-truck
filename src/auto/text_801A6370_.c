@@ -8,7 +8,7 @@ extern void *fn_8002F37C(void *, int, int, int);
 extern void fn_801A6520(void);
 extern char lbl_80333CA8[];
 extern char lbl_80333CB8[];
-extern int lbl_8055E3C4;
+extern int gFrameCount;
 extern float lbl_80562434;
 extern int getRacePhase(void);
 
@@ -251,7 +251,7 @@ char *__repair_addr;
     int flag = *(int *)((char *)arg0 + 0x2704);
     int ret;
     if (flag > 0) {
-        float v = fn_801A6390(lbl_8055E3C4, *(int *)(*(char **)((char *)arg0 + 0x2700) + 4));
+        float v = fn_801A6390(gFrameCount, *(int *)(*(char **)((char *)arg0 + 0x2700) + 4));
         ret = (v > lbl_80562434);
     } else {
         ret = 0;
@@ -367,7 +367,7 @@ extern int defaultProxer;
     *(int *)(camera + 0x2778) = gameState;
 }
 #pragma cplusplus reset
-extern int lbl_8055E3C4;
+extern int gFrameCount;
 extern double lbl_80562440;
 #pragma push
 #pragma processor 750
@@ -377,7 +377,7 @@ extern "C" void updateNodeTransform(void *);
 extern "C" void fn_801A69F4(void *arg0, float *arg1)
 {
   char *p = (0, (char *) arg0);
-  int k = lbl_8055E3C4;
+  int k = gFrameCount;
   float t[3];
   float out0[3];
   float outA[3];
@@ -751,7 +751,7 @@ float fn_801A70EC(int outQuat, const void *fromKey, void *toKey, int nowTick) {
 extern double fn_8002F234(double);
 #pragma scheduling invalid_target
 void fn_801A7178(void *arg0, float *arg1) {
-    int time = lbl_8055E3C4;
+    int time = gFrameCount;
     float a[4], b[4], q[4], rot[4];
     float *rotp;
     float (*m)[3];

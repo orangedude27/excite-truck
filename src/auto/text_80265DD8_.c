@@ -759,8 +759,8 @@ void fn_802671CC(void *arg0, int arg1)
     float output[3];
     float input[3];
   } scratch;
-  float *in = scratch.input;
-  float *out = scratch.output;
+  float *in;
+  float *out;
   float widthValue;
   float *matrix;
   float z;
@@ -776,6 +776,8 @@ void fn_802671CC(void *arg0, int arg1)
   xstep = delta / lbl_8055D020;
   widthValue = (float) (*((int *) (((char *) arg0) + 0x44)));
   ystep = (widthValue * delta) / (heightValue = (float) (*((int *) (((char *) arg0) + 0x40))));
+  out = scratch.output;
+  in = scratch.input;
   best = lbl_80563C20;
   i = 0;
   for (; i < 4; i++)
@@ -804,24 +806,50 @@ void fn_802671CC(void *arg0, int arg1)
     in[2] = z;
     if (out == in)
     {
-      out[0] = ((x * matrix[0]) + (y * matrix[3])) + (z * matrix[6]);
-      out[1] = ((y * matrix[4]) + (matrix[7] * z)) + (x * matrix[1]);
-      out[2] = ((x * matrix[2]) + (y * matrix[5])) + (z * matrix[8]);
+      float tx = in[0];
+      float ty = in[1];
+      float tz = in[2];
+      float m00, m01, m02, m10, m20, m11, m21, m12, m22;
+      float o0, o1, o2;
+      m10 = matrix[3];
+      m00 = matrix[0];
+      m11 = matrix[4];
+      m01 = matrix[1];
+      m12 = matrix[5];
+      m02 = matrix[2];
+      m20 = matrix[6];
+      m21 = matrix[7];
+      m22 = matrix[8];
+      o0 = (tz * m20) + ((ty * m10) + (tx * m00));
+      o1 = (tz * m21) + ((tx * m01) + (ty * m11));
+      o2 = (tz * m22) + ((tx * m02) + (ty * m12));
+      out[0] = o0;
+      out[1] = o1;
+      out[2] = o2;
     }
     else
     {
-      out[0] = ((in[0] * matrix[0]) + (in[1] * matrix[3])) + (in[2] * matrix[6]);
-      out[1] = ((in[0] * matrix[1]) + (in[1] * matrix[4])) + (in[2] * matrix[7]);
-      out[2] = ((in[0] * matrix[2]) + (in[1] * matrix[5])) + (in[2] * matrix[8]);
+      float tx = in[0];
+      float ty = in[1];
+      float m10, m00, m11, m01, m12, m02, m20, m21, m22;
+      m10 = matrix[3];
+      m00 = matrix[0];
+      m20 = matrix[6];
+      out[0] = (in[2] * m20) + ((tx * m00) + (ty * m10));
+      m11 = matrix[4];
+      m01 = matrix[1];
+      m21 = matrix[7];
+      out[1] = (in[2] * m21) + ((tx * m01) + (ty * m11));
+      m12 = matrix[5];
+      m02 = matrix[2];
+      m22 = matrix[8];
+      out[2] = (in[2] * m22) + ((tx * m02) + (ty * m12));
     }
     out[0] += matrix[9];
     out[1] += matrix[10];
     out[2] += matrix[11];
     heightDiff = fn_801EA0E8(out[0], out[2]) - out[1];
-    if (best > heightDiff)
-    {
-      best = heightDiff;
-    }
+    best = (best > heightDiff) ? best : heightDiff;
   }
 
   if (((*((int *) (((char *) arg0) + 0x58))) != 0x11) && ((*((int *) (((char *) arg0) + 0x58))) != 0x15))
@@ -1126,7 +1154,7 @@ extern void *getRegisteredObject(int);
 extern int isPhysicsReady(void), fn_8026B734(int, float *);
 extern float fn_801B8950(int), PSVECDotProduct(void *, void *);
 extern double fn_8002EF30(float), fabs(double);
-extern int lbl_8055E3C4;
+extern int gFrameCount;
 extern char lbl_8055F480;
 extern float lbl_8055E460, lbl_80563C68, lbl_80563C70, lbl_80563C74, lbl_80563C78, lbl_80563C7C;
  #pragma push
@@ -1142,10 +1170,10 @@ void fn_802678E8(void *arg0, int arg1) {
  p = fn_80267EE4(arg1);
  *(float *)(p+0x1a0) = -1.0f;
  fn_8026B768(*(int *)(p+0x20), arg1);
- if (lbl_8055E3C4 != *(int *)(p+0xb8)) {
+ if (gFrameCount != *(int *)(p+0xb8)) {
    *(R9_80267EF8 *)(p+0x88) = *(R9_80267EF8 *)(p+0x58);
    *(V3_80267EF8 *)(p+0xac) = *(V3_80267EF8 *)(p+0x7c);
-   *(int *)(p+0xb8) = lbl_8055E3C4;
+   *(int *)(p+0xb8) = gFrameCount;
  }
  if (*(int *)(p+0x14) < 0 || *(int *)(p+0x14) >= 0x22) *(int *)(p+0x14) = 4;
  *(int *)((char *)arg0+0x5c) = *(int *)(p+0x1c);

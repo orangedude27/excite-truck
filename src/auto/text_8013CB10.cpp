@@ -2563,8 +2563,8 @@ struct StageVec {
 #pragma scheduling on
 extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
 {
-  s32 count;
   s32 i;
+  s32 count;
   u8 *item;
   f32 *dst;
 
@@ -4944,7 +4944,7 @@ struct EventReceiver433A8 { virtual void unused0(); virtual void unused1(); virt
 extern "C" void Abend_Log(const char *, ...);
 extern "C" void fn_802AE118(int);
 extern "C" unsigned char *fn_8017960C(int);
-extern "C" int lbl_8055E3C4;
+extern "C" int gFrameCount;
 extern "C" __declspec(section ".sdata") char lbl_80559D88[];
 #pragma push
 #pragma use_lmw_stmw off
@@ -4989,7 +4989,7 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
   if (event == 0x72)
   {
     unsigned char *object = fn_8017960C(0);
-    Abend_Log(labels + 0x750, lbl_8055E3C4);
+    Abend_Log(labels + 0x750, gFrameCount);
     Abend_Log(labels + 0x764);
     Abend_Log(labels + 0x770, *((float *) (object + 0x64)));
     Abend_Log(labels + 0x780, *((float *) (object + 0x60)), *((float *) (object + 0x68)));

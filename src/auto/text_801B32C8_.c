@@ -53,7 +53,7 @@ typedef struct Ev20_801B34DC { V3_801B34DC p; V3_801B34DC q; s16 s; s32 id; } Ev
 typedef struct Ev30_801B34DC { V3_801B34DC p; V3_801B34DC q; V3_801B34DC r; f32 dot; s32 id; s32 kind; } Ev30_801B34DC;
 extern f32 PSVECDotProduct(void *, void *);
 extern f32 PSVECMag(void *);
-extern s32 lbl_8055E3C4;
+extern s32 gFrameCount;
 extern void fn_8017B6D4(void *, void *, void *);
 extern void fn_801796CC(s32, void *, s32);
 extern void fn_801B5360(s32, void *, s32);
@@ -433,7 +433,7 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
     e20.id = (r31 != 0) ? (*((s32 *) (((u8 *) r31) + 0x1EC))) : (-1);
     fn_801796CC(0, &e20, 0x20);
   }
-  if (((r31 != 0) && (arg5 < 8)) && (((s32 *) lbl_80435C50)[*((s32 *) (((u8 *) r31) + 0x1EC))] < lbl_8055E3C4))
+  if (((r31 != 0) && (arg5 < 8)) && (((s32 *) lbl_80435C50)[*((s32 *) (((u8 *) r31) + 0x1EC))] < gFrameCount))
   {
     f32 bz;
     f32 by;
@@ -466,7 +466,7 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
     e30.id = *((s32 *) (((u8 *) r31) + 0x1EC));
     e30.kind = arg5;
     fn_801796CC(5, &e30, 0x30);
-    ((s32 *) lbl_80435C50)[*((s32 *) (((u8 *) r31) + 0x1EC))] = lbl_8055E3C4;
+    ((s32 *) lbl_80435C50)[*((s32 *) (((u8 *) r31) + 0x1EC))] = gFrameCount;
   }
   if ((r31 != (s->w4 * 0)) && (arg5 == 0x6D))
   {

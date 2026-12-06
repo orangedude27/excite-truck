@@ -21,7 +21,7 @@ extern f32 fn_8019DF88(void *, f32 *, void *, f32 *, f32 *, f32, f32);
 extern void fn_8017B5D4(void *, s32, s32, f32 *, f32 *, s32, s32, s32, f32);
 extern void Abend_Log(void *, s32, ...);
 extern char lbl_80335950[];
-extern s32 lbl_8055E3C4;
+extern s32 gFrameCount;
 extern const f32 lbl_80558DC4[];
 extern const f32 lbl_80562524, lbl_80562528, lbl_8056252C, lbl_80562530, lbl_80562534, lbl_80562538, lbl_8056253C, lbl_80562540, lbl_80562544, lbl_80562548;
 #define F(p, o) (*(f32 *)((u8 *)(p) + (o)))
@@ -130,7 +130,7 @@ void fn_801ADB3C(void *subObject) {
 void fn_801ADB44(Ent801ADB44 *a, Obj801ADB44 *b) {
     struct { s32 flag; f32 r[3], e[3], v[3], w[3], t[3], d[3], pos[3], n[3], hit[3]; } s;
     s32 found;
-    f32 dist, dot, k, m, lim, q;
+    f32 dist, dot, m, k, lim, q;
     f32 *av = a->v;
     if (av[1] * F(b, 0x4C) + av[0] * F(b, 0x40) + av[2] * F(b, 0x58) > lbl_80562520) {
         return;
@@ -223,7 +223,7 @@ void fn_801ADB44(Ent801ADB44 *a, Obj801ADB44 *b) {
             k = lbl_80562548 > dist ? lbl_80562548 : dist;
             fn_8017B5D4(b, found, 0, s.r, s.pos, s.flag, 0, 0, k);
             if (b->id == 0x50434152) {
-                Abend_Log(lbl_80335950, lbl_8055E3C4, s.pos[0], s.pos[1], s.pos[2]);
+                Abend_Log(lbl_80335950, gFrameCount, s.pos[0], s.pos[1], s.pos[2]);
             }
         }
     } else {

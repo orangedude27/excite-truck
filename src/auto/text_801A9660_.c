@@ -41,7 +41,7 @@ extern char lbl_80335808[];
 extern void *lbl_80435628[];
 extern void Abend_Panic(const char *, ...);
 extern void **fn_801A9700(void **);
-extern int lbl_8055E3C4;
+extern int gFrameCount;
 extern int lbl_8055A858;
 extern int jumptable_80335578[];
 extern void *fn_801AC330(void *);
@@ -976,7 +976,7 @@ extern "C" void fn_801ABC28(void *arg0) {
             fn_801AC240(arg0);
     }
     if (*(unsigned char *)(p + 0x220) != 0) {
-        if (lbl_8055E3C4 == 1 ||
+        if (gFrameCount == 1 ||
             sCurrentGameTime > lbl_805624AC + *(float *)(p + 0x21c)) {
             fn_801AC254(arg0);
             scale = lbl_8056247C;
@@ -1131,7 +1131,7 @@ void fn_801ABFF8(void *self, int **event) {
     peer = *(void **)((char *)self + 0x224);
     if (peer != 0 &&
         *(unsigned char *)((char *)self + 0x223) != 0 &&
-        lbl_8055E3C4 > 1) {
+        gFrameCount > 1) {
         while (peer != self) {
             *(unsigned char *)((char *)peer + 0x223) = 0;
             ((struct Dummy_801ABFF8 *)event)->f0(peer);

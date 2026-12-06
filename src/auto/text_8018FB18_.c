@@ -40,7 +40,7 @@ extern float lbl_8056208C;
 extern float lbl_80562090;
 extern float lbl_805620AC;
 extern float lbl_80562080;
-extern int lbl_8055E3C4;
+extern int gFrameCount;
 extern int lbl_8055E524;
 extern f32 sCurrentGameTime;
 extern f32 lbl_80562084;
@@ -233,7 +233,7 @@ void fn_8018FCC4(void) {
 int fn_8018FD38(void) {
     /* Return 1 if the next frame/index would reach/exceed the limit, or if fn_801B89E0 is true. */
     int result = 0;
-    if (lbl_8055E3C4 + 1 >= lbl_8055E524 || fn_801B89E0() != 0) result = 1;
+    if (gFrameCount + 1 >= lbl_8055E524 || fn_801B89E0() != 0) result = 1;
     return result;
 }
 
@@ -759,7 +759,7 @@ extern "C" void fn_80190388(void *arg0)
     limit = sCurrentGameTime;
     driver = *(Driver **)(self + 4);
     f30 = getFramePlayerSpeed(*(void **)(self + 0x20));
-    idx = lbl_8055E3C4;
+    idx = gFrameCount;
     lim = driver->entryLimit;
     if (idx >= lim) {
         idx = lim - 1;
@@ -807,7 +807,7 @@ extern "C" void fn_80190388(void *arg0)
     }
     if (fn_801CF064() != 0 && idx >= driver->count - 1) {
         __AXDSPInitCallback_801769E0();
-        fn_80176A34(lbl_8055E3C4);
+        fn_80176A34(gFrameCount);
     }
     (*(Driver **)(self + 4))->d74();
     if (*(int *)((char *)*(void **)(self + 0x20) + 0x2620) != 0) {
@@ -2231,7 +2231,7 @@ void fn_80191AB4(void *arg0) {
     } else {
         var_f28 = lbl_80562080;
     }
-    if ((s32) (lbl_8055E3C4 - M2C_FIELD(arg0, s32 *, 0xC)) > 0xA) {
+    if ((s32) (gFrameCount - M2C_FIELD(arg0, s32 *, 0xC)) > 0xA) {
         temp_r4_4 = M2C_FIELD(arg0, void **, 0x34);
         if ((M2C_FIELD(temp_r4_4, f32 *, 0x25F4) > lbl_805620D4) && (temp_f31 < lbl_805620D8) && ((s32) M2C_FIELD(temp_r4_4, s32 *, 0x2620) >= 3) && ((s32) lbl_8055E52A == 0)) {
             var_f0 = lbl_80562090;
@@ -2424,8 +2424,8 @@ void fn_80191AB4(void *arg0) {
     } else {
         var_f2 = lbl_80562090;
     }
-    temp_r3_30 = (u32) lbl_8055E3C4 >> 0x1FU;
-    temp_r0 = (lbl_8055E3C4 << 0x1E) - temp_r3_30;
+    temp_r3_30 = (u32) gFrameCount >> 0x1FU;
+    temp_r0 = (gFrameCount << 0x1E) - temp_r3_30;
     M2C_FIELD(((u8 *)arg0 + ((((temp_r0 << 2) | (temp_r0 >> 0x1EU)) + temp_r3_30) * 4)), f32 *, 0x20) = (f32) (lbl_805620C0 * (temp_f24_2 + (var_f2 * (lbl_80562098 * temp_f1_9))));
     temp_f5_3 = M2C_FIELD(arg0, f32 *, 0x20);
     temp_f5_4 = M2C_FIELD(arg0, f32 *, 0x24);
@@ -2454,7 +2454,7 @@ void fn_80191AB4(void *arg0) {
     temp_f1_12 = lbl_80562118 * var_f3;
     temp_f26 = M2C_FIELD(arg0, f32 *, 0x40) + temp_f1_12;
     fn_8018AE54(M2C_FIELD(arg0, void **, 0x34), temp_f1_12);
-    temp_r29 = ((u32) lbl_8055E3C4 >> 1U) & 1;
+    temp_r29 = ((u32) gFrameCount >> 1U) & 1;
     if ((fn_801796B4() == 0) && (fn_801CF050() != 0) && (fn_801796C4() == 0) && (temp_r30_3 = M2C_FIELD(arg0, void **, 0x34), __fabsf(M2C_FIELD(temp_r30_3, f32 *, 0x2690)) <= lbl_80558DC4)) {
         fn_8002EFB4(sCurrentGameTime, lbl_80562120);
         if (temp_r29 != 0) {
@@ -2861,7 +2861,7 @@ unsigned char fn_80192F6C(void *object) {
 
 void fn_80192F74(void *object) {
     /* Stamp the current frame counter into the object's timestamp field at +0xC. */
-    #define sFrameCount lbl_8055E3C4
+    #define sFrameCount gFrameCount
     *(int *)((char *)object + 0xC) = sFrameCount;
     #undef sFrameCount
 }

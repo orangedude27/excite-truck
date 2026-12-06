@@ -15,7 +15,7 @@ extern char lbl_8055F5BA;
 extern char lbl_8055F5BB;
 extern char lbl_8055F5B9;
 extern char lbl_8055F5C8;
-extern int lbl_8055E3C4;
+extern int gFrameCount;
 extern int lbl_8055F5B4;
 extern int lbl_8055F5BC;
 extern int lbl_8055F5C0;
@@ -105,7 +105,7 @@ void fn_802782C4(void) {
 #define sPlayingBack     lbl_8055F5BA /* 1 while the captured movie plays */
 #define sPlayEndTick     lbl_8055F5BC /* playback range end, -1 = unset */
 #define sPlayStartTick   lbl_8055F5C0 /* playback range start, -1 = unset */
-#define sCurrentTick     lbl_8055E3C4 /* global tick/frame counter */
+#define sCurrentTick     gFrameCount /* global tick/frame counter */
 #define sMsgBeginRecord  lbl_80347590 /* "script: begin recording on tick %d" */
 
     sRecording = 1;
@@ -132,7 +132,7 @@ void fn_80278318(void) {
 #define sRecording       lbl_8055F5B8 /* 1 while keyframes are being captured */
 #define sPlayPending     lbl_8055F5B9 /* a movie is queued to play back */
 #define sPlayingBack     lbl_8055F5BA /* 1 while the captured movie plays */
-#define sCurrentTick     lbl_8055E3C4 /* global tick/frame counter */
+#define sCurrentTick     gFrameCount /* global tick/frame counter */
 #define sMsgEndRecord    lbl_803475B4 /* "script: end recording on tick %d" */
 
     /* End the script movie recording: log the final tick and clear the record/playback flags. */
@@ -188,7 +188,7 @@ void fn_80278360(const void *arg0)
   {
     goto record;
   }
-  now = *((volatile int *) (&lbl_8055E3C4));
+  now = *((volatile int *) (&gFrameCount));
   if (now > 10)
   {
     return;
@@ -208,7 +208,7 @@ void fn_80278360(const void *arg0)
   }
   base = (int *) lbl_8055F5B0;
   old = *((int *) ((((char *) base) + ((count - 1) * 0x38)) + 0x34));
-  age = lbl_8055E3C4 - old;
+  age = gFrameCount - old;
   if (age < 2)
   {
     return;
@@ -219,7 +219,7 @@ void fn_80278360(const void *arg0)
   count = *((volatile int *) (&lbl_8055F5B4));
   base = (int *) (*((volatile int *) (&lbl_8055F5B0)));
   offset = count * (0x38 & 0xFFFFFFFFFFFFFFFFu);
-  now = *((volatile int *) (&lbl_8055E3C4));
+  now = *((volatile int *) (&gFrameCount));
   second = src[0x17];
   first_1 = src[0x16];
   *((volatile int *) (&lbl_8055F5B4)) = count + 1;
@@ -268,7 +268,7 @@ void fn_8027847C(void *arg0) {
     register char *obj = (char *)arg0;
     register struct Key *first, *next;
     struct Key *p=(struct Key *)lbl_8055F5B0;
-    int now=lbl_8055E3C4;
+    int now=gFrameCount;
     int count=lbl_8055F5B4;
     int i=0;
     float fraction, denominator, v, nextvalue;
@@ -293,16 +293,16 @@ void fn_8027847C(void *arg0) {
         nextvalue=next->value;
         v=first->value;
         *(float *)(obj+0xbc)=v+fraction*(nextvalue-v);
-        if (*(unsigned char *)&lbl_8055F5B9 && !*(unsigned char *)&lbl_8055F5BA && lbl_8055E3C4>=lbl_8055F5C0 && lbl_8055E3C4<lbl_8055F5C0+10) {
+        if (*(unsigned char *)&lbl_8055F5B9 && !*(unsigned char *)&lbl_8055F5BA && gFrameCount>=lbl_8055F5C0 && gFrameCount<lbl_8055F5C0+10) {
             lbl_8055F5B9=0; lbl_8055F5BA=1; lbl_8055F5C4=-1;
             Abend_Log(base+0x70,lbl_8055F5C0,lbl_8055F5BC);
-        } else if (*(unsigned char *)&lbl_8055F5BA && lbl_8055E3C4>((struct Key *)lbl_8055F5B0)[lbl_8055F5B4-1].frame) {
+        } else if (*(unsigned char *)&lbl_8055F5BA && gFrameCount>((struct Key *)lbl_8055F5B0)[lbl_8055F5B4-1].frame) {
             lbl_8055F5BA=0;
             Abend_Log(base+0x90);
         }
-        if (*(unsigned char *)&lbl_8055F5BA && lbl_8055E3C4!=lbl_8055F5C4) {
-            lbl_8055F5C4=lbl_8055E3C4;
-            frame=lbl_8055E3C4-lbl_8055F5C0;
+        if (*(unsigned char *)&lbl_8055F5BA && gFrameCount!=lbl_8055F5C4) {
+            lbl_8055F5C4=gFrameCount;
+            frame=gFrameCount-lbl_8055F5C0;
             if (frame>=0 && frame<=lbl_8055F5BC-lbl_8055F5C0 && lbl_8055F5C0<=lbl_8055F5BC && frame%2==0) {
                 Abend_Log(base+0xa8,frame);
                 boundedSprintf(buffer,256,base+0xd0,lbl_804A15D0,frame/2);
@@ -371,9 +371,9 @@ int fn_802787FC(void) {
 
 int fn_80278820(void) {
     /* If the current scene/object from fn_802678E4(0) is type 0x19, flag lbl_8055F5B9
-       is set, and lbl_8055E3C4 < lbl_8055F5C0, return 1. Otherwise return 0 when
+       is set, and gFrameCount < lbl_8055F5C0, return 1. Otherwise return 0 when
        lbl_8055F5BA is set, else return flag lbl_8055F5C8. */
-    if (((int *)fn_802678E4(0))[4] == 0x19 && (unsigned char)lbl_8055F5B9 != 0 && lbl_8055E3C4 < lbl_8055F5C0) {
+    if (((int *)fn_802678E4(0))[4] == 0x19 && (unsigned char)lbl_8055F5B9 != 0 && gFrameCount < lbl_8055F5C0) {
         return 1;
     }
     return (unsigned char)lbl_8055F5BA != 0 ? 0 : (unsigned char)lbl_8055F5C8;
@@ -382,10 +382,10 @@ int fn_80278820(void) {
 extern char lbl_8055F5BB;
 extern char lbl_8055F5B9;
 extern char lbl_8055F5C8;
-extern int lbl_8055E3C4;
+extern int gFrameCount;
 extern char lbl_8055F5C8;
 extern int lbl_8055F5C0;
-extern int lbl_8055E3C4;
+extern int gFrameCount;
 extern float lbl_805640A8;
 extern float lbl_805640B8;
 extern float lbl_805640BC;

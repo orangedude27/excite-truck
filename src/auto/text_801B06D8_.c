@@ -1,7 +1,7 @@
 #include <types.h>
 extern void fn_8018AF04(void *);
 extern char lbl_80335A94[];
-extern s32 lbl_8055E3C4;
+extern s32 gFrameCount;
 typedef s32 M2C_UNK;
 extern void *fn_801B83A0(void);
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
@@ -560,7 +560,7 @@ u32 fn_801B0F48(u32 a, u32 b) {
             }
             state.head = node;
             if (found != 0) {
-                Abend_Log(lbl_80335A94, itemIndex, lbl_8055E3C4);
+                Abend_Log(lbl_80335A94, itemIndex, gFrameCount);
                 failed = 1;
             }
         } else {
@@ -1127,7 +1127,7 @@ s32 fn_801363A0(void *);                            /* extern */
 s32 fn_801B1130(s32);                               /* extern */
 f32 fn_801B2F90(s32, s32);                          /* extern */
 M2C_UNK memmove(void *, void *, s32);               /* extern */
-extern s32 lbl_8055E3C4;
+extern s32 gFrameCount;
 extern f32 lbl_80562608;
 extern f32 lbl_8056260C;
 #pragma push
@@ -1269,7 +1269,7 @@ extern "C" void fn_801B1B30(void *arg0) {
         }
     }
     var_r4 = var_r31 == 0;
-    if (((s32) lbl_8055E674 != 0) && ((u32) (M2C_FIELD(M2C_FIELD(arg0, void **, 0x5C), s32 *, 0x10) + 0xAFBD0000) == 0x4152U) && ((s32) sRaceActiveFlag == 0) && !(lbl_8055E3C4 & 0x3F)) {
+    if (((s32) lbl_8055E674 != 0) && ((u32) (M2C_FIELD(M2C_FIELD(arg0, void **, 0x5C), s32 *, 0x10) + 0xAFBD0000) == 0x4152U) && ((s32) sRaceActiveFlag == 0) && !(gFrameCount & 0x3F)) {
         var_r4 = 1;
     }
     if (var_r4 != 0) {

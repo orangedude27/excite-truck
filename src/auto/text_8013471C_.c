@@ -265,7 +265,7 @@ void fn_801349C4(void) {
     } while (i < 8);
 }
 
-extern s32 lbl_8055E3C4;
+extern s32 gFrameCount;
 #pragma dont_inline on
 s32 fn_80134A44(s32 arg0) {
     if (arg0 == -1) goto tail;
@@ -273,12 +273,12 @@ s32 fn_80134A44(s32 arg0) {
     case 0:
     case 1:
     case 2:
-        return (arg0 + lbl_8055E3C4) & 1;
+        return (arg0 + gFrameCount) & 1;
     default:
         return arg0;
     }
 tail:
-    return lbl_8055E3C4 & 1;
+    return gFrameCount & 1;
 }
 #pragma dont_inline reset
 

@@ -71,7 +71,7 @@ struct ReplaySoundObject {
 extern char lbl_80435C70[];
 #pragma pop
 extern char lbl_80335E48[];
-extern int lbl_8055E3C4;
+extern int gFrameCount;
 extern char *lbl_8055E6DC;
 /* Replay playback, the globals the per-frame driver updateReplayAudio works on: the
  * packet queue being played (created by fn_801B52CC, dropped by fn_801B5274),
@@ -81,7 +81,7 @@ extern char *lbl_8055E6DC;
 #define gReplayPacketQueue lbl_8055E6D8
 #define gReplayRate        lbl_8055E6D4
 #define gReplayParsedData  lbl_8055E6DC
-#define gCurrentTick       lbl_8055E3C4
+#define gCurrentTick       gFrameCount
 /* The replay command block at lbl_80435C70: two header words at +0x200/+0x204
  * and, from +0x208, the 16 command handlers indexed by the opcode byte. */
 #define REPLAY_CMD_HANDLERS 0x208
@@ -468,9 +468,9 @@ int fn_801B4D80(void *arg0, int p1, int p2, float arg3)
   t = lbl_8056267C + (d * lbl_80562680);
   x = *((unsigned short *) (((char *) arg1) + 8));
   e = (lbl_80562668 < ((((float) x) - lbl_80562674) / lbl_80562678)) ? (lbl_80562668) : ((((float) x) - lbl_80562674) / lbl_80562678);
+  x = *((unsigned short *) (((char *) arg2) + 10));
   e = (e > lbl_80562674) ? (e) : (lbl_80562674);
   c = lbl_8056267C + (e * lbl_80562680);
-  x = *((unsigned short *) (((char *) arg2) + 10));
   *((float *) (((char *) arg0) + 12)) = c + (arg3 * (t - c));
   d = ((lbl_80562668 < ((((float) x) - lbl_80562674) / lbl_80562678)) & 0xFFu) ? (lbl_80562668) : ((((float) x) - lbl_80562674) / lbl_80562678);
   d = (d > ((float) lbl_80562674)) ? (d) : (lbl_80562674);

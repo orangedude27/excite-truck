@@ -16,7 +16,7 @@ void fn_8018AF00(void);
 void fn_80183DF8(void);
 void fn_8018381C(void);
 extern float lbl_805623C8, lbl_805623EC, lbl_805623F4, lbl_805623F8, lbl_805623FC, lbl_80562400;
-extern int lbl_8055E3C4;
+extern int gFrameCount;
 extern char lbl_80333C20[];
 extern int gControllerConfig[];
 extern void claimWallContact(void *, unsigned int, void *, void *);
@@ -233,7 +233,7 @@ extern "C" void fn_801A5434(void *arg0) {
     void *obj;
     count = *(int *)((char *)arg0 + 0x2700);
     if (count == 0 &&
-        ((lbl_8055E3C4 + *(int *)((char *)arg0 + 0x1EC)) & 0x1F) != 0)
+        ((gFrameCount + *(int *)((char *)arg0 + 0x1EC)) & 0x1F) != 0)
         return;
     first = *(int *)((char *)arg0 + 0x60);
     second = *(int *)((char *)arg0 + 0x64);
@@ -626,7 +626,7 @@ extern "C" void fn_801A5C4C(void *arg0, unsigned int key) {
     if (candidate != 0) {
         claimWallContact(candidate, key, arg0, other);
     } else {
-        Abend_Log(lbl_80333C20, lbl_8055E3C4);
+        Abend_Log(lbl_80333C20, gFrameCount);
     }
 
     values[0] = lbl_805623C8;

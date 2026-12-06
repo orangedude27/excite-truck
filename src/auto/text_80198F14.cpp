@@ -1804,7 +1804,6 @@ extern "C" s32 fn_8019D484(const Vec *p0, const Vec *v0, const Vec *p1, const Ve
   f32 v1y;
   f32 v1z;
   f32 v0x;
-  f32 v0y;
   f32 v0z;
   s.delta.x = p1->x - p0->x;
   s.delta.y = p1->y - p0->y;
@@ -1836,8 +1835,8 @@ extern "C" s32 fn_8019D484(const Vec *p0, const Vec *v0, const Vec *p1, const Ve
     s.h[8] = nz;
     {
       f32 q0 = dy * dz;
-      f32 q3 = v1y * nz;
       f32 q1 = (dy * dz) * v1z;
+      f32 q3 = v1y * nz;
       f32 q2 = ny;
       f32 q4 = v1z;
       f32 q5 = (v1y * ny) * nz;
@@ -1847,12 +1846,12 @@ extern "C" s32 fn_8019D484(const Vec *p0, const Vec *v0, const Vec *p1, const Ve
     }
     *out0 = ((nx * i1) + ((dx * i2) + (v1x * cx))) / den;
     v0x = v0->x;
-    v0y = v0->y;
+    v1x = v0->y;
     v0z = v0->z;
     s.h[3] = v0x;
-    s.h[6] = v0y;
+    s.h[6] = v1x;
     s.h[7] = v0z;
-    *out1 = ((nx * ((dy * v0z) - (v0y * dz))) + ((dx * ((v0y * nz) - (ny * v0z))) + (v0x * cx))) / den;
+    *out1 = ((nx * ((dy * v0z) - (v1x * dz))) + ((0, (dx * ((v1x * nz) - (ny * v0z))) + (v0x * cx)))) / den;
     return 1;
   }
   return 0;
@@ -1948,7 +1947,6 @@ extern "C" s32 fn_8019DAB0(void *arg0, void *arg1)
 }
 
 extern "C" s32 fn_8019DC04(void *arg0, void *arg1) {
-#pragma scheduling invalid_target
     struct Interface {
         virtual ~Interface() {}
         virtual void m0() = 0;
@@ -1965,56 +1963,42 @@ extern "C" s32 fn_8019DC04(void *arg0, void *arg1) {
         virtual void m11() = 0;
         virtual f32 getRadius() = 0;
     };
-    struct Scratch {
-        u32 center[3];
-        u32 axis[3];
-        Vec minus;
-        Vec plus;
-        Vec delta;
-    };
-    register void *object0 = arg0;
-    register void *object1 = arg1;
-    Scratch scratch;
-    void *shape1 = *(void **)((u8 *)object1 + 0xC);
-    void *shape0 = *(void **)((u8 *)object0 + 0xC);
-    scratch.delta.x = *(f32 *)((u8 *)shape0 + 0x24) - *(f32 *)((u8 *)shape1 + 0x24);
-    scratch.delta.y = *(f32 *)((u8 *)shape0 + 0x28) - *(f32 *)((u8 *)shape1 + 0x28);
-    scratch.delta.z = *(f32 *)((u8 *)shape0 + 0x2C) - *(f32 *)((u8 *)shape1 + 0x2C);
-    f32 radius1 = ((Interface *)object1)->getRadius();
-    f32 radius0 = ((Interface *)object0)->getRadius();
+    Vec delta;
+    void *shape1 = *(void **)((u8 *)arg1 + 0xC);
+    void *shape0 = *(void **)((u8 *)arg0 + 0xC);
+    delta.x = *(f32 *)((u8 *)shape0 + 0x24) - *(f32 *)((u8 *)shape1 + 0x24);
+    delta.y = *(f32 *)((u8 *)shape0 + 0x28) - *(f32 *)((u8 *)shape1 + 0x28);
+    delta.z = *(f32 *)((u8 *)shape0 + 0x2C) - *(f32 *)((u8 *)shape1 + 0x2C);
+    f32 radius1 = ((Interface *)arg1)->getRadius();
+    f32 radius0 = ((Interface *)arg0)->getRadius();
     f32 radius = radius0 + radius1;
     f32 radiusSquared = radius * radius;
-    if (PSVECDotProduct(&scratch.delta, &scratch.delta) < radiusSquared) {
-        u32 found = 0;
-        u32 raw = (u8)(u32)fn_8019DAB0(object0, object1);
-        found = ((u32)(-raw) | raw) >> 31;
-        if (found != 0) return 1;
-        void *shape = *(void **)((u8 *)object0 + 0xC);
-        f32 radius2 = *(f32 *)((u8 *)object0 + 0x28);
-        f32 width = *(f32 *)((u8 *)object0 + 0x24);
-        u32 *words = (u32 *)shape;
-        scratch.axis[0] = words[6];
-        scratch.axis[1] = words[7];
-        scratch.axis[2] = words[8];
-        scratch.center[0] = words[9];
-        scratch.center[1] = words[10];
-        scratch.center[2] = words[11];
-        f32 *axis = (f32 *)scratch.axis;
-        f32 *center = (f32 *)scratch.center;
+    if (PSVECDotProduct(&delta, &delta) < radiusSquared) {
+        s32 found = 0;
+        found = (found | fn_8019DAB0(arg0, arg1)) != 0;
+        if (found) {
+            return 1;
+        }
+        void *shape = *(void **)((u8 *)arg0 + 0xC);
+        f32 radius2 = *(f32 *)((u8 *)arg0 + 0x28);
+        f32 width = *(f32 *)((u8 *)arg0 + 0x24);
+        Vec plus;
+        Vec minus;
+        Vec axis = *((Vec *)(((u8 *)shape) + 0x18));
+        Vec center = *((Vec *)(((u8 *)shape) + 0x24));
         f32 negRadius = -radius2;
-        scratch.plus.x = center[0] + axis[0] * radius2;
-        scratch.plus.y = center[1] + axis[1] * radius2;
-        scratch.plus.z = center[2] + axis[2] * radius2;
-        scratch.minus.x = center[0] + axis[0] * negRadius;
-        scratch.minus.y = center[1] + axis[1] * negRadius;
-        scratch.minus.z = center[2] + axis[2] * negRadius;
-        s32 first = fn_8019CCCC(object0, &scratch.plus, object1, width);
-        s32 c2 = (s32)found | first;
-        found = ((u32)(-c2) | (u32)c2) >> 31;
-        if (found != 0) return 1;
-        s32 second = fn_8019CCCC(object0, &scratch.minus, object1, width);
-        s32 c3 = (s32)found | second;
-        return ((u32)(-c3) | (u32)c3) >> 31;
+        minus.x = center.x + (axis.x * negRadius);
+        minus.y = center.y + (axis.y * negRadius);
+        minus.z = center.z + (axis.z * negRadius);
+        plus.x = center.x + (axis.x * radius2);
+        plus.y = center.y + (axis.y * radius2);
+        plus.z = center.z + (axis.z * radius2);
+        found = (found | fn_8019CCCC(arg0, &plus, arg1, width)) != 0;
+        if (found) {
+            return 1;
+        }
+        found = (found | fn_8019CCCC(arg0, &minus, arg1, width)) != 0;
+        return found;
     }
     return 0;
 }
@@ -2039,11 +2023,11 @@ extern "C" s32 fn_8019DDFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void * __rest
     f32 * __restrict vec2 = (f32 *)arg4;
     register f32 x = vec0[0];
     register f32 y = vec2[0];
-    register f32 dx = x - y;
     register f32 a = vec0[1];
+    register f32 c = vec0[2];
     register f32 b = vec2[1];
     register f32 dy = a - b;
-    register f32 c = vec0[2];
+    register f32 dx = x - y;
     register f32 d = vec2[2];
     register f32 dz = c - d;
     f32 delta[3];
@@ -2055,9 +2039,9 @@ extern "C" s32 fn_8019DDFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void * __rest
     register f32 mag;
     register f32 scale;
     register f32 norm;
+    delta[2] = dz;
     delta[0] = dx;
     delta[1] = dy;
-    delta[2] = dz;
     val = lbl_8056234C * PSVECDotProduct((const Vec *)delta, (const Vec *)arg1);
     dot2 = PSVECDotProduct((const Vec *)delta, (const Vec *)delta);
     radiusSq = farg0 * farg0;
@@ -2079,9 +2063,9 @@ extern "C" s32 fn_8019DDFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void * __rest
             register f32 o2 = ((f32 *)arg3)[2];
             o0 *= norm;
             o1 *= norm;
-            o2 *= norm;
-            ((f32 *)arg3)[0] = o0;
+            o2 = (norm) * o2;
             ((f32 *)arg3)[1] = o1;
+            ((f32 *)arg3)[0] = o0;
             ((f32 *)arg3)[2] = o2;
             return 1;
         }
@@ -2093,35 +2077,55 @@ extern "C" s32 fn_8019DDFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void * __rest
 #pragma processor 750
 #pragma dont_inline off
 #pragma scheduling invalid_target
-extern "C" f32 fn_8019DF88(void *arg0, f32 *arg1, void *arg2, f32 *arg3, f32 *arg4, f32 farg0, f32 farg1) {
-    Vec velocity, delta, normalCopy, normal, cross, rotated, result;
-    f32 *m = (f32 *)arg2;
-    f32 *p = (f32 *)arg0;
-    u32 ny = ((u32 *)arg4)[1];
-    f32 dx = arg3[0] - p[0];
-    f32 dy = arg3[1] - p[1];
-    f32 dz = arg3[2] - p[2];
-    f32 vz = arg1[2], vy = arg1[1], vx = arg1[0];
-    u32 nz = ((u32 *)arg4)[2], nx = ((u32 *)arg4)[0];
-    velocity.x = vx; velocity.y = vy; velocity.z = vz;
-    delta.x = dx; delta.y = dy; delta.z = dz;
-    ((u32 *)&normalCopy)[0] = nx; ((u32 *)&normalCopy)[1] = ny; ((u32 *)&normalCopy)[2] = nz;
-    if (PSVECDotProduct(&velocity, (Vec *)arg4) < lbl_805622D0) {
-        ((u32 *)&normal)[0] = ((u32 *)&normalCopy)[0];
-        ((u32 *)&normal)[1] = ((u32 *)&normalCopy)[1];
-        ((u32 *)&normal)[2] = ((u32 *)&normalCopy)[2];
-        PSVECNormalize(&normal, &normal);
-        PSVECCrossProduct(&delta, &normal, &cross);
-        Fn8019DF88MultVec(m, (f32 *)&cross, (f32 *)&rotated);
-        PSVECCrossProduct(&rotated, &delta, &result);
-        f32 denominator = lbl_805622E0 / farg0 + PSVECDotProduct(&normal, &result);
-        if ((f32)__fabs((f64)denominator) > lbl_8056235C) {
-            f32 impulse = (-(lbl_805622E0 + farg1) * PSVECDotProduct(&velocity, &normal)) / denominator;
-            f32 ret = lbl_80562360 < impulse ? lbl_80562360 : impulse;
-            return ret;
-        }
+extern "C" f32 fn_8019DF88(void *arg0, f32 *arg1, void *arg2, f32 *arg3, f32 *arg4, f32 farg0, f32 farg1)
+{
+  Vec velocity;
+  Vec delta;
+  Vec normalCopy;
+  Vec normal;
+  Vec cross;
+  Vec rotated;
+  Vec result;
+  f32 *m = (f32 *) arg2;
+  u32 nz = ((u32 *) arg4)[2];
+  f32 *p = (f32 *) arg0;
+  u32 ny = ((u32 *) arg4)[1];
+  f32 dx = arg3[0] - p[0];
+  f32 dy = arg3[1] - p[1];
+  f32 dz = arg3[2] - p[2];
+  f32 vz = arg1[2];
+  f32 vy = arg1[1];
+  f32 vx = arg1[0];
+  u32 nx = ((u32 *) arg4)[0];
+  velocity.x = vx;
+  velocity.y = vy;
+  velocity.z = vz;
+  delta.x = dx;
+  delta.y = dy;
+  delta.z = dz;
+  ((u32 *) (&normalCopy))[0] = nx;
+  ((u32 *) (&normalCopy))[1] = ny;
+  ((u32 *) (&normalCopy))[2] = nz;
+  if (PSVECDotProduct(&velocity, (Vec *) arg4) < lbl_805622D0)
+  {
+    ((u32 *) (&normal))[0] = ((u32 *) (&normalCopy))[0];
+    ((u32 *) (&normal))[1] = ((u32 *) (&normalCopy))[1];
+    ((u32 *) (&normal))[2] = ((u32 *) (&normalCopy))[2];
+    f64 temp;
+    PSVECNormalize(&normal, &normal);
+    PSVECCrossProduct(&delta, &normal, &cross);
+    Fn8019DF88MultVec(m, (f32 *) (&cross), (f32 *) (&rotated));
+    PSVECCrossProduct(&rotated, &delta, &result);
+    f32 denominator = (lbl_805622E0 / farg0) + PSVECDotProduct(&normal, &result);
+    temp = (f64) denominator;
+    if (((f32) __fabs(temp)) > lbl_8056235C)
+    {
+      f32 impulse = ((-(lbl_805622E0 + farg1)) * PSVECDotProduct(&velocity, &normal)) / denominator;
+      f32 ret = (lbl_80562360 < impulse) ? (lbl_80562360) : (impulse);
+      return ret;
     }
-    return lbl_805622D0;
+  }
+  return lbl_805622D0;
 }
 #pragma pop
 
@@ -3174,13 +3178,13 @@ extern "C" void fn_801A014C(void* parent) {
     child->Call();
 }
 
-extern s32 lbl_8055E3C4;  // current frame counter; fn_80176A34 sets it (and its seconds form sCurrentGameTime) once per frame
+extern s32 gFrameCount;  // current frame counter; fn_80176A34 sets it (and its seconds form sCurrentGameTime) once per frame
 extern "C" void fn_801A0160(void* group) {
     /* Tick the group's children once per frame.  The group keeps at +0x180 the
-     * frame counter (lbl_8055E3C4) it last ran on; on a new frame it stores the
+     * frame counter (gFrameCount) it last ran on; on a new frame it stores the
      * counter and calls the children's per-frame virtual (vtable slot 0xC) for
      * every child pointer at +0x24 (count at +0x174). */
-    s32 frame = lbl_8055E3C4;
+    s32 frame = gFrameCount;
     if (frame != *(s32*)((u8*)group + 0x180)) {
         *(s32*)((u8*)group + 0x180) = frame;
         class Child {
@@ -4042,79 +4046,56 @@ extern "C" void** fn_801A1898(void** object) {
 #undef DerivedVtable
 }
 
-#pragma processor 750
+#pragma scheduling on
 extern "C" void fn_801A18D4(void* arg0, f32* arg1, f32* arg2) {
-    volatile u32 local[30];
-    f32 x = *(f32*)((u8*)arg0+0x24);
-    void* m = *(void**)((u8*)arg0+0xC);
-    u32 v0 = *(u32*)((u8*)m+0x20);
-    u32 v1 = *(u32*)((u8*)m+0x2c);
-    f32 nx = -x;
-    f32 temp;
-    f32 temp2;
-    local[26] = v0;
-    u32 v2 = *(u32*)((u8*)m+0x18);
-    local[29] = v1;
-    f32 a = *(volatile f32*)&local[26];
-    local[24] = v2;
-    f32 ax = a*x;
-    f32 b = *(volatile f32*)&local[29];
-    u32 v3 = *(u32*)((u8*)m+0x1c);
-    f32 anx = a*nx;
-    u32 v4 = *(u32*)((u8*)m+0x24);
-    f32 g = b + ax;
-    f32 c = *(volatile f32*)&local[24];
-    local[25] = v3;
-    f32 h = b + anx;
-    u32 v5 = *(u32*)((u8*)m+0x28);
-    local[27] = v4;
-    f32 cx = c*x;
-    f32 lo0 = g - x;
-    f32 d = *(volatile f32*)&local[25];
-    f32 lo1 = h - x;
-    f32 e = *(volatile f32*)&local[27];
-    local[28] = v5;
-    f32 i = e + cx;
-    f32 cnx = c*nx;
-    *(volatile f32*)&local[23] = g;
-    f32 dx = d*x;
-    f32 f = *(volatile f32*)&local[28];
-    f32 j = e + cnx;
-    f32 dnx = d*nx;
-    *(volatile f32*)&local[20] = h;
-    f32 k = f + dx;
-    f32 lo3 = j - x;
-    f32 l = f + dnx;
-    f32 lo4 = k - x;
-    *(volatile f32*)&local[18] = j;
-    f32 lo5 = l - x;
-    *(volatile f32*)&local[19] = l;
-    f32 lo2 = i - x;
-    *(volatile f32*)&local[21] = i;
-    *(volatile f32*)&local[22] = k;
-    *(volatile f32*)&local[9] = lo3;
-    *(volatile f32*)&local[10] = lo5;
-    *(volatile f32*)&local[11] = lo1;
-    *(volatile f32*)&local[12] = lo2;
-    *(volatile f32*)&local[13] = lo4;
-    *(volatile f32*)&local[14] = lo0;
-    f64 m0 = lo0, m1 = lo1, m2 = lo2, m3 = lo3, m4 = lo4, m5 = lo5;
-    m0 = (m0 < m1) ? m0 : m1;
-    m4 = (m4 < *(volatile f32*)&local[10]) ? m4 : *(volatile f32*)&local[10];
-    m2 = (m2 < *(volatile f32*)&local[9]) ? m2 : *(volatile f32*)&local[9];
-    temp = (f32)m2;
-    arg1[0] = temp; arg1[1] = (f32)m4; arg1[2] = (f32)m0;
-    f64 M0 = *(volatile f32*)&local[23] + x;
-    f64 M1 = *(volatile f32*)&local[20] + x;
-    f64 M2 = *(volatile f32*)&local[19] + x;
-    f64 M3 = *(volatile f32*)&local[18] + x;
-    f64 M4 = *(volatile f32*)&local[22] + x;
-    f64 M5 = *(volatile f32*)&local[21] + x;
-    M0 = (M0 > M3) ? M0 : M3;
-    temp2 = (f32)M0;
-    M1 = (M1 > M4) ? M1 : M4;
-    M2 = (M2 > M5) ? M2 : M5;
-    arg2[0] = (f32)M2; arg2[1] = (f32)M1; arg2[2] = temp2;
+    void* m = *(void**)((u8*)arg0 + 0xC);
+    f32 r = *(f32*)((u8*)arg0 + 0x24);
+    Vec b = *(Vec*)((u8*)m + 0x24);
+    Vec a = *(Vec*)((u8*)m + 0x18);
+    Vec p2;
+    p2.z = b.z + a.z * r;
+    Vec p1;
+    p1.z = b.z + a.z * (-r);
+    p2.x = b.x + a.x * r;
+    p1.x = b.x + a.x * (-r);
+    p2.y = b.y + a.y * r;
+    p1.y = b.y + a.y * (-r);
+    Vec minV;
+    Vec lo2;
+    lo2.z = p2.z - r;
+    Vec lo1;
+    lo1.z = p1.z - r;
+    lo1.x = p1.x - r;
+    lo1.y = p1.y - r;
+    lo2.x = p2.x - r;
+    lo2.y = p2.y - r;
+    register f64 mz = (lo2.z < lo1.z) ? lo2.z : lo1.z;
+    register f64 my = (lo2.y < lo1.y) ? lo2.y : lo1.y;
+    register f64 mx = (lo2.x < lo1.x) ? lo2.x : lo1.x;
+    minV.x = mx;
+    minV.y = my;
+    minV.z = mz;
+    arg1[0] = (f32)mx;
+    arg1[1] = (f32)my;
+    arg1[2] = (f32)mz;
+    Vec maxV;
+    Vec hi2;
+    Vec hi1;
+    hi1.x = p1.x + r;
+    hi1.y = p1.y + r;
+    hi1.z = p1.z + r;
+    hi2.x = p2.x + r;
+    hi2.y = p2.y + r;
+    hi2.z = p2.z + r;
+    register f64 Mz = (hi2.z > hi1.z) ? hi2.z : hi1.z;
+    register f64 My = (hi2.y > hi1.y) ? hi2.y : hi1.y;
+    register f64 Mx = (hi2.x > hi1.x) ? hi2.x : hi1.x;
+    maxV.x = Mx;
+    maxV.y = My;
+    maxV.z = Mz;
+    arg2[0] = (f32)Mx;
+    arg2[1] = (f32)My;
+    arg2[2] = (f32)Mz;
 }
 extern "C" void fn_8019CF60(void*, void*);
 extern "C" s32 fn_8019DC04(void*, void*);
@@ -4644,6 +4625,8 @@ extern f32 lbl_805623C0;
 extern "C" int fn_80198F64(void *, int, void *, float *, void *, float *, float);
 extern "C" void ImpactEffect_calcHitAndNormal(void*, void*, void*, void*, void*, s32, s32, void* = 0, void* = 0);
 extern "C" void fn_801C2BDC(void*, s32*, f32**, s32*);
+#pragma push
+#pragma processor 750
 extern "C" void fn_801A26FC(void* arg0, void* arg1) {
     Fn801A26FCMtx mtx;
     Vec pos;
@@ -4679,9 +4662,13 @@ extern "C" void fn_801A26FC(void* arg0, void* arg1) {
         if (d < radius * radius) {
             Fn801A26FCObj* obj = *(Fn801A26FCObj**)((u8*)arg1 + 0x17C);
             u8* owner;
-            ((u32*)&pos)[0] = ((u32*)((u8*)obj + 0x38))[0];
-            ((u32*)&pos)[1] = ((u32*)((u8*)obj + 0x38))[1];
-            ((u32*)&pos)[2] = ((u32*)((u8*)obj + 0x38))[2];
+            {
+                u32 px = ((u32*)((u8*)obj + 0x38))[0];
+                u32 py = ((u32*)((u8*)obj + 0x38))[1];
+                ((u32*)&pos)[1] = py;
+                ((u32*)&pos)[0] = px;
+                ((u32*)&pos)[2] = ((u32*)((u8*)obj + 0x38))[2];
+            }
             vecA[0] = lbl_805622D0; vecA[1] = lbl_805622D0; vecA[2] = lbl_805622D0;
             vecB[0] = lbl_805622D0; vecB[1] = lbl_805622D0; vecB[2] = lbl_805622D0;
             owner = *(u8**)((u8*)arg1 + 4);
@@ -4697,13 +4684,32 @@ extern "C" void fn_801A26FC(void* arg0, void* arg1) {
                 pos.z = pos.z + *(f32*)(owner + 0x38);
             }
             mtx = *obj->getMtx();
-            MtxMulVecPosInl(mtx.m, (f32*)&pos, tmp);
+            if (tmp == (f32*)&pos) {
+                f32 m3 = mtx.m[3], y = pos.y, m4 = mtx.m[4];
+                f32 x = pos.x, m0 = mtx.m[0], m1 = mtx.m[1];
+                f32 z = pos.z, m6 = mtx.m[6], m7 = mtx.m[7], m2 = mtx.m[2], m5 = mtx.m[5], m8 = mtx.m[8];
+                tmp[0] = z * m6 + (x * m0 + y * m3);
+                tmp[1] = z * m7 + (x * m1 + y * m4);
+                tmp[2] = z * m8 + (x * m2 + y * m5);
+            } else {
+                f32 m3 = mtx.m[3], y = pos.y, m4 = mtx.m[4];
+                f32 x = pos.x, m0 = mtx.m[0], m1 = mtx.m[1];
+                f32 z = pos.z, m6 = mtx.m[6], m7 = mtx.m[7], m2 = mtx.m[2], m5 = mtx.m[5], m8 = mtx.m[8];
+                tmp[0] = z * m6 + (x * m0 + y * m3);
+                tmp[1] = z * m7 + (x * m1 + y * m4);
+                tmp[2] = z * m8 + (x * m2 + y * m5);
+            }
             mtx.t.x = mtx.t.x + tmp[0];
             mtx.t.y = mtx.t.y + tmp[1];
             mtx.t.z = mtx.t.z + tmp[2];
-            pos68[0] = *(f32*)((u8*)obj + 0x24);
-            pos68[1] = *(f32*)((u8*)obj + 0x28);
-            pos68[2] = *(f32*)((u8*)obj + 0x2C);
+            {
+                f32 pz = *(f32*)((u8*)obj + 0x2C);
+                f32 py = *(f32*)((u8*)obj + 0x28);
+                f32 px = *(f32*)((u8*)obj + 0x24);
+                pos68[0] = px;
+                pos68[1] = py;
+                pos68[2] = pz;
+            }
             ImpactEffect_calcHitAndNormal(*(void**)((u8*)arg0 + 0x30), &mtx, pos68, vecA, vecB,
                         *(s32*)((u8*)arg0 + 0x28), *(s32*)((u8*)arg0 + 0x2C), outHit, outN);
             if (PSVECDotProduct((Vec*)outN, (Vec*)outN) > lbl_805623AC) {
@@ -4718,7 +4724,7 @@ extern "C" void fn_801A26FC(void* arg0, void* arg1) {
         delta2.y = p[10] - o[10];
         delta2.z = p[11] - o[11];
         f32 dd = PSVECDotProduct(&delta2, &delta2);
-        f32 r = *(f32*)((u8*)arg0 + 0x24) + *(f32*)((u8*)arg1 + 0x30);
+        f32 r = *(f32*)((u8*)arg1 + 0x30) + *(f32*)((u8*)arg0 + 0x24);
         if (dd < r * r) {
             u8* owner;
             vecA2[0] = lbl_805622D0; vecA2[1] = lbl_805622D0; vecA2[2] = lbl_805622D0;
@@ -4732,32 +4738,36 @@ extern "C" void fn_801A26FC(void* arg0, void* arg1) {
                 vecB2[1] = *(f32*)(owner + 0x128);
                 vecB2[2] = *(f32*)(owner + 0x12C);
             }
-            pos50[0] = *(f32*)((u8*)arg1 + 0x24);
-            pos50[1] = *(f32*)((u8*)arg1 + 0x28);
-            pos50[2] = *(f32*)((u8*)arg1 + 0x2C);
+            {
+                f32 pz = *(f32*)((u8*)arg1 + 0x2C);
+                f32 py = *(f32*)((u8*)arg1 + 0x28);
+                f32 px = *(f32*)((u8*)arg1 + 0x24);
+                pos50[0] = px;
+                pos50[1] = py;
+                pos50[2] = pz;
+            }
             void* r4 = other->getPos();
             ImpactEffect_calcHitAndNormal(*(void**)((u8*)arg0 + 0x30), r4, pos50, vecA2, vecB2, 0, -1, 0, 0);
         }
     } else if (type == 0x504F4C59U) {
-        s32 off;
         s32 i;
         f32 z;
         count = 0;
         fn_801C2BDC(*(void**)((u8*)arg0 + 0x30), &count, &list, &pad);
         z = lbl_805622D0;
-        off = 0;
-        for (i = 0; i < count; i++, off += 0xC) {
+        for (i = 0; i < count; i++) {
+          s32 off = i * 0xC;
             zero[0] = z; zero[1] = z; zero[2] = z;
             if (fn_80198F64((u8*)list + off, (int)arg1, n, &depth, q, zero, lbl_805623C0)) {
+                f32 d = depth;
                 f32* e = (f32*)((u8*)list + off);
-                e[0] = e[0] + q[0] * depth;
-                e[1] = e[1] + q[1] * depth;
-                e[2] = e[2] + q[2] * depth;
+                e[0] = e[0] + q[0] * d;
+                e[1] = e[1] + q[1] * d;
+                e[2] = e[2] + q[2] * d;
             }
         }
     }
 }
-
 extern "C" void* fn_801A2C9C(void* node) {
     /* Return a pointer to the embedded field at offset 0x44 of a collision/shape node. */
     return (u8*)node + 0x44;
