@@ -601,7 +601,19 @@ revolution/DSP/dsp.c:
 	.text       start:0x8003414C end:0x80034194
 
 auto/text_80034194.c:
-	.text       start:0x80034194 end:0x8003998C
+	.text       start:0x80034194 end:0x80035C64
+
+revolution/DVD/dvd_donor_2.c:
+	.text       start:0x80035C64 end:0x800375A8
+
+auto/text_800375A8.c:
+	.text       start:0x800375A8 end:0x8003773C
+
+revolution/DVD/dvd_donor_3.c:
+	.text       start:0x8003773C end:0x80039424
+
+auto/text_80039424.c:
+	.text       start:0x80039424 end:0x8003998C
 
 revolution/DVD/dvd_donor.c:
 	.text       start:0x8003998C end:0x80039CE4
@@ -1106,7 +1118,22 @@ revolution/HBM/nw4hbm/db/db_assert.cpp:
 	.text       start:0x800D2210 end:0x800D2480
 
 auto/text_800D2480.cpp:
-	.text       start:0x800D2480 end:0x800D445C
+	.text       start:0x800D2480 end:0x800D24D4
+
+revolution/HBM/nw4hbm/db/db_console.cpp:
+	.text       start:0x800D24D4 end:0x800D2DD4
+
+auto/text_800D2DD4.cpp:
+	.text       start:0x800D2DD4 end:0x800D2E14
+
+revolution/HBM/nw4hbm/db/db_directPrint.cpp:
+	.text       start:0x800D2E14 end:0x800D3824
+
+revolution/HBM/nw4hbm/db/db_mapFile.cpp:
+	.text       start:0x800D3824 end:0x800D4138
+
+auto/text_800D4138.cpp:
+	.text       start:0x800D4138 end:0x800D445C
 
 revolution/HBM/nw4hbm/lyt/lyt_animation.cpp:
 	.text       start:0x800D445C end:0x800D4F98
@@ -1289,7 +1316,13 @@ auto/text_800F0E58_.c:
 	.ctors      start:0x802ED0F4 end:0x802ED0F8
 
 auto/text_800F0E64.cpp:
-	.text       start:0x800F0E64 end:0x800F2D4C
+	.text       start:0x800F0E64 end:0x800F0E9C
+
+revolution/HBM/nw4hbm/snd/snd_SeqTrack.cpp:
+	.text       start:0x800F0E9C end:0x800F26D8
+
+auto/text_800F26D8.cpp:
+	.text       start:0x800F26D8 end:0x800F2D4C
 
 revolution/HBM/nw4hbm/snd/snd_SoundArchiveFile.cpp:
 	.text       start:0x800F2D4C end:0x800F41D0
@@ -1319,7 +1352,13 @@ revolution/HBM/nw4hbm/snd/snd_SoundSystem.cpp:
 	.text       start:0x800FA204 end:0x800FA350
 
 auto/text_800FA350.cpp:
-	.text       start:0x800FA350 end:0x800FB634
+	.text       start:0x800FA350 end:0x800FAB88
+
+revolution/HBM/nw4hbm/snd/snd_StrmFile.cpp:
+	.text       start:0x800FAB88 end:0x800FB250
+
+auto/text_800FB250.cpp:
+	.text       start:0x800FB250 end:0x800FB634
 
 revolution/HBM/nw4hbm/snd/snd_StrmPlayer.cpp:
 	.text       start:0x800FB634 end:0x800FC490
