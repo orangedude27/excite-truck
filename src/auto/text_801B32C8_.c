@@ -19,7 +19,7 @@ extern "C" static inline void callPrevDtorCpp_801B3BD4(void *p) {
 extern f32 sCurrentGameTime;
 extern f32 lbl_80562630;
 extern f32 lbl_80562650;
-extern const s32 lbl_802F9630[39];
+extern const s32 sSoundTable[39];
 extern void fn_80128670(s32);
 extern void fn_80128668(void*);
 extern void __array_delete(void*, void*, s32, s32);
@@ -718,7 +718,7 @@ void buildSoundPools(void *arg0) {
         f32 c;
     };
     Out801B3FD8 *out = (Out801B3FD8 *)arg0;
-    const Ent801B3FD8 *tbl = (const Ent801B3FD8 *)lbl_802F9630;
+    const Ent801B3FD8 *tbl = (const Ent801B3FD8 *)sSoundTable;
     s32 g = 0;
     u32 pos = 0;
     s32 start;
@@ -738,8 +738,8 @@ void buildSoundPools(void *arg0) {
         out->z = 0;
         for (i = 0; i < n; i++) {
             struct OutRec *d = &((struct OutRec *)out->p)[i];
-            d->a = ((const Ent801B3FD8 *)lbl_802F9630)[start + i].a;
-            d->c = ((const Ent801B3FD8 *)lbl_802F9630)[start + i].c;
+            d->a = ((const Ent801B3FD8 *)sSoundTable)[start + i].a;
+            d->c = ((const Ent801B3FD8 *)sSoundTable)[start + i].c;
         }
     }
 }
@@ -790,7 +790,7 @@ void fn_801B4204(void *arg0) {
 /* Initialize 16 sound/slot entries at +0x2FC and clear the count at +0x5BC. */
 void fn_801B42D0(void *owner) {
     u8 *entry = (u8 *)owner + 0x2FC;
-    void *context = *(void **)lbl_802F9630;
+    void *context = *(void **)sSoundTable;
     f64 initialValue = lbl_80562650;
     s32 i;
     s32 zero = 0;
