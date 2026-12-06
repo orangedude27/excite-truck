@@ -56,7 +56,7 @@ struct UiMenuEntry {
 };
 
 /* The UI menu group most of this file's functions take as their first argument
-   (built by fn_80216D40).  Widgets are added to the array at +0x30. */
+   (built by UiGroup_Init).  Widgets are added to the array at +0x30. */
 struct UiMenuGroup {
     unsigned char gap0[0x30];
     void *widgets[1];  /* 0x30: widgetCount widget pointers */
@@ -137,7 +137,7 @@ __declspec(section ".sdata") extern char lbl_8055B868[];
 __declspec(section ".sdata") extern char lbl_8055B870[];
 #pragma push
 #pragma cplusplus on
-extern "C" void *fn_80216D40(void *arg0, char *arg1, int arg2, int arg3, int arg4, int arg5, int arg6) {
+extern "C" void *UiGroup_Init(void *arg0, char *arg1, int arg2, int arg3, int arg4, int arg5, int arg6) {
     struct State { struct UiRenderMatrix m; float a, b, c; };
 #pragma scheduling 603
     struct MenuLayout {
