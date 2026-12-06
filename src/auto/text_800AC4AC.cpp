@@ -13898,7 +13898,7 @@ extern "C" s32 lbl_8055DD60;
 extern "C" const char lbl_8031B2B0[];
 /* Callback invoked for status bit 1: (re)registers the interrupt handler if needed,
  * lazily reads and stores a state byte, performs cleanup and user notification, then marks ready. */
-extern "C" s32 fn_800B9BB4(s32 status) {
+extern "C" s32 sdIntrEvent1Callback(s32 status) {
     u8 stateByte;
 
     if ((status & 1) != 1)
@@ -13942,7 +13942,7 @@ extern "C" s32 fn_800B9CC4(s32 arg0) {
 
     if (*(volatile s32 *)(VFiPFSD_state + 8) != 0) {
         lbl_8055DD60 = 1;
-        if (fn_800BC474((s32 *)*(volatile s32 *)(VFiPFSD_state + 8), (s32)fn_800B9BB4, &lbl_8055DD60) != 0)
+        if (fn_800BC474((s32 *)*(volatile s32 *)(VFiPFSD_state + 8), (s32)sdIntrEvent1Callback, &lbl_8055DD60) != 0)
             OSReport(lbl_8031B2EC);
     }
 
@@ -14006,7 +14006,7 @@ extern "C" s32 fn_800BB3F4(s32);
                 }
             } else {
                 lbl_8055DD60 = 1;
-                status = fn_800BC474((s32 *)device, (s32)fn_800B9BB4, &lbl_8055DD60);
+                status = fn_800BC474((s32 *)device, (s32)sdIntrEvent1Callback, &lbl_8055DD60);
                 if (status != 0) {
                     OSReport(errorMessages + 0x130, status);
                     fn_800BBCB4(device);
