@@ -858,6 +858,7 @@ extern "C" f32 fn_800E310C(const void *emitter) {
 #pragma scheduling reset
 
 extern "C" int DVDGetDriveStatus(void);
+extern "C" void TmpSetCCMask1(unsigned short);
 extern "C" void TRKSetCCMask1(unsigned short);
 extern "C" void TRKSetCCMask2(unsigned short);
 extern "C" void fn_80031C9C(unsigned short);
