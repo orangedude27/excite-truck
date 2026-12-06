@@ -23573,7 +23573,7 @@ extern "C" s32 setupHomeButtonSpeakerSlots(void *home) {
     }
 }
 #pragma dont_inline on
-extern "C" s16 fn_80031C74(void);
+extern "C" s16 TRKGetCCMask1(void);
 extern "C" s16 fn_80031C7C(void);
 extern "C" s16 fn_80031C84(void);
 extern "C" void fn_80031C8C(u16);
@@ -23616,7 +23616,7 @@ extern "C" u8 lbl_8031D840[];
  *   +0x004 sound system; its +0x14 is a callback run with (0, 0) before and
  *          (1, 0) after the reverb is rebuilt
  *   +0x0AC sound mode; 3 = no reverb here, leave AX as it is
- *   +0x5D8 the three audio level limits, saved here (fn_80031C74..fn_80031C9C)
+ *   +0x5D8 the three audio level limits, saved here (TRKGetCCMask1..fn_80031C9C)
  *   +0x5E0 the AXFX alloc/free hooks, saved here
  *   +0x5E8 the AXFX reverb this object runs (0x160 bytes, see below)
  *   +0x748 the Aux A callback and its context, saved here
@@ -23630,7 +23630,7 @@ extern "C" void initAuxAReverb(void *arg0) {
     system = *(void **)(self + 4);
     notify = *(void (**)(s32, s32))((u8 *)system + 0x14);
     if (notify != 0) notify(0, 0);
-    *(s16 *)(self + 0x5D8) = fn_80031C74();
+    *(s16 *)(self + 0x5D8) = TRKGetCCMask1();
     *(s16 *)(self + 0x5DA) = fn_80031C7C();
     *(s16 *)(self + 0x5DC) = fn_80031C84();
     AXFXGetHooks((void *)(self + 0x5E0), (void *)(self + 0x5E4));

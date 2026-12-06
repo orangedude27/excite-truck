@@ -569,17 +569,17 @@ void TRKGetInput(void) {
 
     lbl_8055D728 = 0;
     first = (u32 *)lbl_8035BFA0;
-    second = (u32 *)(lbl_8035BFA0 + 0xD80);
     third = (u32 *)(lbl_8035BFA0 + 0x1B00);
     lbl_8055D724 = 0;
+    second = (u32 *)(lbl_8035BFA0 + 0xD80);
     lbl_8055D720 = 0;
     lbl_8055D71C = 0;
     lbl_8055D718 = 0;
     lbl_8055D714 = 0;
-    lbl_8055D6F8 = 0;
-    lbl_8055D6F4 = 1;
     lbl_8055D6F0 = 2;
+    lbl_8055D6F4 = 1;
     i = 0x20;
+    lbl_8055D6F8 = 0;
     do {
         first[0] = 0;
         second[0] = 0;
@@ -742,102 +742,110 @@ void __AXGetAuxCOutput(void **out) {
 }
 
 #pragma opt_common_subs off
-void InitMetroTRKCommTable(void) {
-    void *a[4];
-    void *c[3];
-    void *b[4];
-    void *d[3];
-    void *e[3];
-    struct TRKBases { u8 *b0; u8 *b1; u8 *b2; };
-    struct TRKBases bs;
-    u8 *base = lbl_8035BFA0;
-    s32 i8 = lbl_8055D6F8 * 0x480;
-    s32 i4 = lbl_8055D6F4 * 0x480;
-    u8 *s0;
-    u8 *s1;
-    u8 *s2;
-    u8 *s3;
-    u8 *s4;
-    u8 *s5;
-    bs.b0 = lbl_8035BFA0;
-    bs.b1 = bs.b0 + 0xD80;
-    bs.b2 = bs.b0 + 0x1B00;
-    s0 = bs.b0 + i8;
-    s1 = bs.b0 + i4;
-    s2 = bs.b1 + i8;
-    s3 = bs.b1 + i4;
-    s4 = bs.b2 + i8;
-    s5 = bs.b2 + i4;
-    lbl_8055D710 = s0;
-    lbl_8055D70C = s1;
-    lbl_8055D708 = s2;
-    lbl_8055D704 = s3;
-    lbl_8055D700 = s4;
-    lbl_8055D6FC = s5;
-    if (lbl_8055D728 != 0) {
-        u8 *b2 = base + 0x1B00;
-        if ((u32)lbl_8055D740 == 2) {
-            s32 o = lbl_8055D6F0 * 0x480;
-            u8 *p = base + o;
-            u8 *q = b2 + o;
-            a[0] = p;
-            a[1] = p + 0x180;
-            a[2] = p + 0x300;
-            a[3] = q + 0x180;
-            DCInvalidateRange(a[0], 0x480);
-            DCInvalidateRange(a[3], 0x180);
-            ((TRKCommFn)lbl_8055D728)(a, lbl_8055D71C);
-            DCFlushRangeNoSync(a[0], 0x480);
-            DCFlushRangeNoSync(a[3], 0x180);
-        } else {
-            u8 *p = base + lbl_8055D6F0 * 0x480;
-            c[0] = p;
-            c[1] = p + 0x180;
-            c[2] = p + 0x300;
-            DCInvalidateRange(c[0], 0x480);
-            ((TRKCommFn)lbl_8055D728)(c, lbl_8055D71C);
-            DCFlushRangeNoSync(c[0], 0x480);
-        }
+void InitMetroTRKCommTable(void)
+{
+  void *a[4];
+  void *c[3];
+  void *b[4];
+  void *d[3];
+  void *e[3];
+  struct TRKBases
+  {
+    u8 *b0;
+    u8 *b1;
+    u8 *b2;
+  };
+  struct TRKBases bs;
+  u8 *base = lbl_8035BFA0;
+  s32 i8 = lbl_8055D6F8 * 0x480;
+  s32 i4 = lbl_8055D6F4 * 0x480;
+  bs.b0 = lbl_8035BFA0;
+  bs.b1 = bs.b0 + 0xD80;
+  bs.b2 = bs.b0 + 0x1B00;
+  lbl_8055D700 = bs.b2 + i8;
+  lbl_8055D708 = bs.b1 + i8;
+  lbl_8055D710 = bs.b0 + i8;
+  lbl_8055D70C = bs.b0 + i4;
+  lbl_8055D6FC = bs.b2 + i4;
+  lbl_8055D704 = bs.b1 + i4;
+  if (lbl_8055D728 != 0)
+  {
+    if (((u32) lbl_8055D740) == 2)
+    {
+      s32 o = lbl_8055D6F0 * 0x480;
+      u8 *p = bs.b0 + o;
+      u8 *q = bs.b2 + o;
+      a[0] = p;
+      a[1] = p + 0x180;
+      a[2] = p + 0x300;
+      a[3] = q + 0x180;
+      DCInvalidateRange(a[0], 0x480);
+      DCInvalidateRange(a[3], 0x180);
+      ((TRKCommFn) lbl_8055D728)(a, lbl_8055D71C);
+      DCFlushRangeNoSync(a[0], 0x480);
+      DCFlushRangeNoSync(a[3], 0x180);
     }
-    if (lbl_8055D724 != 0) {
-        u8 *b2 = base + 0x1B00;
-        u8 *b1 = base + 0xD80;
-        if ((u32)lbl_8055D740 == 2) {
-            s32 o = lbl_8055D6F0 * 0x480;
-            u8 *p = b1 + o;
-            u8 *q = b2 + o;
-            b[0] = p;
-            b[1] = p + 0x180;
-            b[2] = p + 0x300;
-            b[3] = q + 0x300;
-            DCInvalidateRange(b[0], 0x480);
-            DCInvalidateRange(b[3], 0x180);
-            ((TRKCommFn)lbl_8055D724)(b, lbl_8055D718);
-            DCFlushRangeNoSync(b[0], 0x480);
-            DCFlushRangeNoSync(b[3], 0x180);
-        } else {
-            u8 *p = b1 + lbl_8055D6F0 * 0x480;
-            d[0] = p;
-            d[1] = p + 0x180;
-            d[2] = p + 0x300;
-            DCInvalidateRange(d[0], 0x480);
-            ((TRKCommFn)lbl_8055D724)(d, lbl_8055D718);
-            DCFlushRangeNoSync(d[0], 0x480);
-        }
+    else
+    {
+      u8 *p = bs.b0 + (lbl_8055D6F0 * 0x480);
+      c[0] = p;
+      c[1] = p + 0x180;
+      c[2] = p + 0x300;
+      DCInvalidateRange(c[0], 0x480);
+      ((TRKCommFn) lbl_8055D728)(c, lbl_8055D71C);
+      DCFlushRangeNoSync(c[0], 0x480);
     }
-    if (lbl_8055D720 != 0 && (u32)lbl_8055D740 != 2) {
-        u8 *b2 = base + 0x1B00;
-        u8 *p = b2 + lbl_8055D6F0 * 0x480;
-        e[0] = p;
-        e[1] = p + 0x180;
-        e[2] = p + 0x300;
-        DCInvalidateRange(e[0], 0x480);
-        ((TRKCommFn)lbl_8055D720)(e, lbl_8055D714);
-        DCFlushRangeNoSync(e[0], 0x480);
+  }
+  if (lbl_8055D724 != 0)
+  {
+    u8 *b2 = base + 0x1B00;
+    u8 *b1 = base + 0xD80;
+    if (((u32) lbl_8055D740) == 2)
+    {
+      s32 o = lbl_8055D6F0 * 0x480;
+      u8 *p = b1 + o;
+      u8 *q = b2 + o;
+      b[0] = p;
+      b[1] = p + 0x180;
+      b[2] = p + 0x300;
+      b[3] = q + 0x300;
+      DCInvalidateRange(b[0], 0x480);
+      DCInvalidateRange(b[3], 0x180);
+      ((TRKCommFn) lbl_8055D724)(b, lbl_8055D718);
+      DCFlushRangeNoSync(b[0], 0x480);
+      DCFlushRangeNoSync(b[3], 0x180);
     }
-    lbl_8055D6F8 = ((u32)lbl_8055D6F8 + 1) % 3;
-    lbl_8055D6F4 = ((u32)lbl_8055D6F4 + 1) % 3;
-    lbl_8055D6F0 = ((u32)lbl_8055D6F0 + 1) % 3;
+    else
+    {
+      u8 *p = b1 + (lbl_8055D6F0 * 0x480);
+      d[0] = p;
+      d[1] = p + 0x180;
+      d[2] = p + 0x300;
+      DCInvalidateRange(d[0], 0x480);
+      if (1)
+      {
+        ((TRKCommFn) lbl_8055D724)(d, lbl_8055D718);
+        DCFlushRangeNoSync(d[0], (long long) 0x480);
+      }
+    }
+  }
+  if (lbl_8055D720 != 0)
+  {
+    if (((u32) lbl_8055D740) != 2)
+    {
+      u8 *b2 = lbl_8035BFA0 + 0x1B00;
+      u8 *p = b2 + (lbl_8055D6F0 * 0x480);
+      e[0] = p;
+      e[1] = p + 0x180;
+      e[2] = p + 0x300;
+      DCInvalidateRange(e[0], 0x480);
+      ((TRKCommFn) lbl_8055D720)(e, lbl_8055D714);
+      DCFlushRangeNoSync(e[0], 0x480);
+    }
+  }
+  lbl_8055D6F8 = (((u32) lbl_8055D6F8) + 1) % 3;
+  lbl_8055D6F4 = (((u32) lbl_8055D6F4) + 1) % 3;
+  lbl_8055D6F0 = (((u32) lbl_8055D6F0) + 1) % 3;
 }
 #pragma opt_common_subs reset
 void AXRegisterAuxACallback(void *callback, void *context) {
@@ -884,12 +892,13 @@ void* fn_80031248(void) {
 }
 
 #pragma dont_inline on
-void *gdev_cc_initialize(void) {
-    s32 old = lbl_8055D748;
-    s32 next = (old + 1) & 1;
-    *(volatile s32 *)&lbl_8055D748 = next;
-    *(volatile void **)&lbl_8055D744 = (u8 *)&lbl_8035E820 + next * 0x300;
-    return (u8 *)&lbl_8035E820 + old * 0x300;
+void *gdev_cc_initialize(void)
+{
+  s32 old = lbl_8055D748;
+  s32 next = (old + 1) & 1;
+  lbl_8055D748 = next;
+  lbl_8055D744 = ((u8 *) (&lbl_8035E820)) + (next * 0x300);
+  return ((u8 *) (&lbl_8035E820)) + ((old * 0x300) & 0xFF);
 }
 
 extern void DCFlushRange(void *, u32);
@@ -1231,7 +1240,7 @@ void fn_80031C6C(void* mode) {
     lbl_8055D740 = mode;
 }
 
-u16 fn_80031C74(void) {
+u16 TRKGetCCMask1(void) {
     /* Return ccMask1 (lbl_8055D734), the first MetroTRK CC AUX channel mask (0x8000 by default). */
     return lbl_8055D734;
 }
@@ -1500,12 +1509,19 @@ void fn_800320E8(s32 arg0) {
     lbl_8055D75C = arg0;
     lbl_8055D768 = 0;
 
-    base = (u8 *)lbl_8035EE20;
+    base = lbl_8035EE20;
     p = (s32 *)(base + 0x8E0);
     i = 0x20;
     do {
-        p[0] = 0; p[1] = 0; p[2] = 0; p[3] = 0; p[4] = 0;
-        p[5] = 0; p[6] = 0; p[7] = 0; p[8] = 0;
+        p[0] = 0;
+        p[1] = 0;
+        p[2] = 0;
+        p[3] = 0;
+        p[4] = 0;
+        p[5] = 0;
+        p[6] = 0;
+        p[7] = 0;
+        p[8] = 0;
         p += 9;
     } while (--i != 0);
     DCFlushRange(base + 0x8E0, 0x480);
@@ -1513,8 +1529,14 @@ void fn_800320E8(s32 arg0) {
     p = (s32 *)(base + 0x5E0);
     i = 0x18;
     do {
-        p[0] = 0; p[1] = 0; p[2] = 0; p[3] = 0;
-        p[4] = 0; p[5] = 0; p[6] = 0; p[7] = 0;
+        p[0] = 0;
+        p[1] = 0;
+        p[2] = 0;
+        p[3] = 0;
+        p[4] = 0;
+        p[5] = 0;
+        p[6] = 0;
+        p[7] = 0;
         p += 8;
     } while (--i != 0);
     DCFlushRange(base + 0x5E0, 0x300);
@@ -1522,8 +1544,16 @@ void fn_800320E8(s32 arg0) {
     p = (s32 *)(base + 0x40);
     i = 0x24;
     do {
-        p[0] = 0; p[1] = 0; p[2] = 0; p[3] = 0; p[4] = 0;
-        p[5] = 0; p[6] = 0; p[7] = 0; p[8] = 0; p[9] = 0;
+        p[0] = 0;
+        p[1] = 0;
+        p[2] = 0;
+        p[3] = 0;
+        p[4] = 0;
+        p[5] = 0;
+        p[6] = 0;
+        p[7] = 0;
+        p[8] = 0;
+        p[9] = 0;
         p += 10;
     } while (--i != 0);
     DCFlushRange(base + 0x40, 0x5A0);
@@ -1540,7 +1570,6 @@ void fn_800320E8(s32 arg0) {
     lbl_8055D754 = 0x12;
     lbl_8055D758 = 0xB4;
 
-#pragma opt_common_subs off
     if (lbl_8055D75C == 1) {
         dma = base + 0x8E0;
         CircleBufferReadBytes((u32)(base + 0x5E0), (u32)(dma + 0x300), buffers);
@@ -1561,7 +1590,6 @@ void fn_800320E8(s32 arg0) {
         AIInitDMA(dma + lbl_8055D788 * 0x180, 0x180);
     }
     AIStartDMA();
-#pragma opt_common_subs reset
 }
 
 #pragma scheduling reset
@@ -1620,9 +1648,7 @@ s32 AXRmtGetSamples(s32 arg0, s16 *arg1, s32 arg2) {
     if (count < 0) count += lbl_8055D758;
     count = count - lbl_8055D750;
     if (count < 0) count += lbl_8055D758;
-    if (arg2 > count) {
-        count = arg2;
-    }
+    count = (arg2 > count) ? arg2 : count;
     index = *(volatile s32 *)&lbl_8055D750;
     for (i = count; i > 0; i--) {
         *arg1++ = *(s16 *)(lbl_8035EE60 + arg0 * 0x168 + index * 2);

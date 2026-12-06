@@ -11235,7 +11235,7 @@ done:
     if (r != 0) *(u16 *)((u8 *)arg0 + 0x1F8C) &= ~8;
     return r;
 }
-extern "C" s32 fn_800B5B94(void *volume, s32 force) {
+extern "C" s32 unmountVfiPFVolume(void *volume, s32 force) {
     /* Unmount a mounted VFiPF volume: finalize files/dirs, flush and free the caches, unmount it, then drop the device hooks and the mount count. Returns 0 on success, otherwise an error. */
     s32 error = 0;
     s32 flushResult;
@@ -11881,7 +11881,7 @@ clear_flags:
 
 
 
-extern "C" s32 fn_800B5B94(void *, s32);
+extern "C" s32 unmountVfiPFVolume(void *, s32);
 /* Unmount the drive whose letter is arg0 ('A'..'Z').
  *
  * The volume is the 0x1FC8-byte slot of the VF instance (vfManagerBlock) that
@@ -11890,7 +11890,7 @@ extern "C" s32 fn_800B5B94(void *, s32);
  * every file and directory and the device itself, and a pending mount
  * (VF_VOL_MOUNT_PENDING) is then either done (fn_800B5988) or, with no media
  * in the drive, dropped.  A mounted file system is finally closed by
- * fn_800B5B94, which open files or directories hold off unless arg1 bit 0
+ * unmountVfiPFVolume, which open files or directories hold off unless arg1 bit 0
  * forces them away.  Returns 0, the error, or 1 when an error happened while
  * forcing; the instance and the volume both keep the last error.
  */
@@ -12000,7 +12000,7 @@ done:
             return VF_ERR_IN_USE;
         }
     }
-    unmount_result = fn_800B5B94(vol, force);
+    unmount_result = unmountVfiPFVolume(vol, force);
     if ((unmount_result != 0) && (result == 0)) {
         result = 1;
         VF_LAST_ERROR = unmount_result;
@@ -23511,7 +23511,7 @@ extern "C" s32 setupHomeButtonSpeakerSlots(void *home) {
     }
 }
 #pragma dont_inline on
-extern "C" s16 fn_80031C74(void);
+extern "C" s16 TRKGetCCMask1(void);
 extern "C" s16 fn_80031C7C(void);
 extern "C" s16 fn_80031C84(void);
 extern "C" void fn_80031C8C(u16);
@@ -23554,12 +23554,12 @@ extern "C" u8 lbl_8031D840[];
  *   +0x004 sound system; its +0x14 is a callback run with (0, 0) before and
  *          (1, 0) after the reverb is rebuilt
  *   +0x0AC sound mode; 3 = no reverb here, leave AX as it is
- *   +0x5D8 the three audio level limits, saved here (fn_80031C74..fn_80031C9C)
+ *   +0x5D8 the three audio level limits, saved here (TRKGetCCMask1..fn_80031C9C)
  *   +0x5E0 the AXFX alloc/free hooks, saved here
  *   +0x5E8 the AXFX reverb this object runs (0x160 bytes, see below)
  *   +0x748 the Aux A callback and its context, saved here
  * The saved values are what a later shutdown puts back. */
-extern "C" void fn_800C7E6C(void *arg0) {
+extern "C" void setupAuxAReverb(void *arg0) {
     u8 *self = (u8 *)arg0;
     void *system;
     void (*notify)(s32, s32);
@@ -23568,7 +23568,7 @@ extern "C" void fn_800C7E6C(void *arg0) {
     system = *(void **)(self + 4);
     notify = *(void (**)(s32, s32))((u8 *)system + 0x14);
     if (notify != 0) notify(0, 0);
-    *(s16 *)(self + 0x5D8) = fn_80031C74();
+    *(s16 *)(self + 0x5D8) = TRKGetCCMask1();
     *(s16 *)(self + 0x5DA) = fn_80031C7C();
     *(s16 *)(self + 0x5DC) = fn_80031C84();
     AXFXGetHooks((void *)(self + 0x5E0), (void *)(self + 0x5E4));
