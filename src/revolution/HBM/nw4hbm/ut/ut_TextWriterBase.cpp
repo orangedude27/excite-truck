@@ -48,6 +48,7 @@ template <typename charT> void TextWriterBase<charT>::SetLineSpace(f32 lineSpace
     mLineSpace = lineSpace;
 }
 
+// Sets the extra character spacing added between glyphs when laying out lines.
 template <typename charT> void TextWriterBase<charT>::SetCharSpace(f32 charSpace) {
     NW4HBMAssertPointerValid_Line(this, 278);
     mCharSpace = charSpace;
