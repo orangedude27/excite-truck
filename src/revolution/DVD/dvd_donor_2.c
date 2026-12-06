@@ -180,17 +180,15 @@ static DVDOptionalCommandChecker checkOptionalCommand =
     defaultOptionalCommandChecker;
 
 static DVDBB2 BB2 ALIGN(32);
-static DVDDiskID CurrDiskID ALIGN(32);
-
-static OSAlarm FatalAlarm;
+static DVDCommandBlock DummyCommandBlock;
 static OSAlarm CoverAlarm;
-static OSAlarm ResetAlarm;
+static DVDDiskID CurrDiskID ALIGN(32);
 
 static u8 GameTocBuffer[DISK_TOC_SIZE] ALIGN(32);
 static u8 PartInfoBuffer[DISK_PART_SIZE] ALIGN(32);
 static u8 TmdBuffer[ROUND_UP(sizeof(ESPTmd), 32)] ALIGN(64);
-
-static DVDCommandBlock DummyCommandBlock;
+static OSAlarm FatalAlarm;
+static OSAlarm ResetAlarm;
 DVDCommandBlock __DVDStopMotorCommandBlock;
 DVDCommandBlock __DVDRestartMotorCommandBlock;
 
