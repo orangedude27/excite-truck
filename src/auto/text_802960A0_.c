@@ -25,31 +25,32 @@ extern "C" void DrawList_SubmitTriangles(void *, int, void *, int);
 #pragma use_lmw_stmw off
 extern "C" void fn_802960A0(float *pos, unsigned int color, int tex, float s, double u0, double u1, double v0, double v1) {
     float *m = (float *)DrawList_getCurrentMatrix();
-    float v[3];
-    float uv[8];
-    float vtx[4][6];
+    struct { float x, y, z; unsigned int color; float u, v; } vtx[4];
+    struct { float u, v; } uv[4];
+    struct { float x, y, z; } v;
     unsigned short idx[6];
     float ns = -s;
     float t9 = m[0] * ns, t12 = m[1] * ns, t25 = m[2] * ns;
     float f5, f4, f6, px, py, pz, k, f13, f12, f11;
-    v[0] = t9; v[1] = t12; v[2] = t25;
+    v.x = t9; v.y = t12; v.z = t25;
     f5 = t12 + m[4] * s;
     f4 = t25 + m[5] * s;
     f6 = t9 + m[3] * s;
     px = pos[0]; py = pos[1]; pz = pos[2];
-    vtx[0][0] = (f6) + (px); vtx[0][1] = py + f5; vtx[0][2] = pz + f4;
+    vtx[0].x = (f6) + (px); vtx[0].y = py + f5; vtx[0].z = pz + f4;
     k = lbl_8056454C * s;
-    vtx[2][0] = px + f6 * lbl_80564548; vtx[2][1] = py + f5 * lbl_80564548; vtx[2][2] = pz + f4 * lbl_80564548;
-    uv[0] = u0; uv[1] = v0; uv[2] = u1; uv[3] = v0; uv[4] = u1; uv[5] = v1; uv[6] = u0; uv[7] = v1;
+    vtx[2].x = px + f6 * lbl_80564548; vtx[2].y = py + f5 * lbl_80564548; vtx[2].z = pz + f4 * lbl_80564548;
+    uv[0].u = u0; uv[0].v = v0; uv[1].u = u1; uv[1].v = v0;
+    uv[2].u = u1; uv[2].v = v1; uv[3].u = u0; uv[3].v = v1;
     f13 = f6 + m[0] * k; f12 = f5 + m[1] * k; f11 = f4 + m[2] * k;
-    vtx[1][0] = px + f13; vtx[1][1] = py + f12; vtx[1][2] = pz + f11;
-    vtx[3][0] = px + f13 * lbl_80564548; vtx[3][1] = py + f12 * lbl_80564548; vtx[3][2] = pz + f11 * lbl_80564548;
-    v[0] = f13; v[1] = f12; v[2] = f11;
-    vtx[0][4] = u0; vtx[0][5] = v0;
-    vtx[1][4] = u1; vtx[1][5] = v0;
-    vtx[2][4] = u1; vtx[2][5] = v1;
-    vtx[3][4] = u0; vtx[3][5] = v1;
-    ((int *)vtx[0])[3] = color; ((int *)vtx[1])[3] = color; ((int *)vtx[2])[3] = color; ((int *)vtx[3])[3] = color;
+    vtx[1].x = px + f13; vtx[1].y = py + f12; vtx[1].z = pz + f11;
+    vtx[3].x = px + f13 * lbl_80564548; vtx[3].y = py + f12 * lbl_80564548; vtx[3].z = pz + f11 * lbl_80564548;
+    v.x = f13; v.y = f12; v.z = f11;
+    vtx[0].u = u0; vtx[0].v = v0;
+    vtx[1].u = u1; vtx[1].v = v0;
+    vtx[2].u = u1; vtx[2].v = v1;
+    vtx[3].u = u0; vtx[3].v = v1;
+    vtx[0].color = color; vtx[1].color = color; vtx[2].color = color; vtx[3].color = color;
     fn_802C8BD0(tex);
     idx[0] = lbl_802FA9C0[0]; idx[1] = lbl_802FA9C0[1]; idx[2] = lbl_802FA9C0[2];
     idx[3] = lbl_802FA9C0[3]; idx[4] = lbl_802FA9C0[4]; idx[5] = lbl_802FA9C0[5];
@@ -516,34 +517,38 @@ extern float lbl_80564548, lbl_80564560, lbl_8056456C, lbl_80564570, lbl_8056457
 struct KF { float dur; float a[4]; unsigned int col; int p18; float h; float v[3]; int flags; };
 #pragma push
 #pragma dont_inline on
-#pragma scheduling invalid_target
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
 int fn_80296D2C(const void *arg0, const float *arg1, float farg0) {
+    struct KFVec3 { float x, y, z; };
     struct KF *kf[2];
     struct KF **kp = kf;
     struct KF *base;
     float dur, total, t, ease, x, y, z, w, h;
     register unsigned long packed;
     int count, i, flags, off;
+    struct KFVec3 v;
     float sp[3];
-    float vec[3];
+    struct KFVec3 vec;
+    const struct KFVec3 *vp;
+    struct KF *temp;
     kp[0] = 0; kp[1] = 0;
-    base = *(struct KF **)((char *)arg0 + 0x24);
+    temp = *(struct KF **)((char *)arg0 + 0x24);
+    base = temp;
     count = *(int *)((char *)arg0 + 0x2C);
     total = lbl_8056456C;
     off = 0;
     for (i = 0; i < count; i++) {
         struct KF *b = *(struct KF **)((char *)arg0 + 0x24);
-        dur = *(float *)((char *)b + (unsigned)off);
-        if (farg0 < total + dur) { kp[0] = (struct KF *)((char *)b + off); break; }
+        struct KF *k = (struct KF *)((char *)b + (unsigned)off);
+        dur = k->dur;
+        if (farg0 < total + dur) { kp[0] = k; break; }
         total += dur;
         off += 0x30;
     }
     if (kp[0] == 0) goto ret0;
-    if (kp[0] == *(struct KF **)((char *)arg0 + 0x24) + *(int *)((char *)arg0 + 0x2C) - 1) kp[1] = kp[0];
-    else kp[1] = kp[0] + 1;
+    kp[1] = (kp[0] == *(struct KF **)((char *)arg0 + 0x24) + *(int *)((char *)arg0 + 0x2C) - 1) ? kp[0] : kp[0] + 1;
     t = (total - farg0) / kp[0]->dur;
     flags = kp[1]->flags;
     if (t < lbl_80564548) ease = lbl_80564548;
@@ -557,15 +562,20 @@ int fn_80296D2C(const void *arg0, const float *arg1, float farg0) {
     if (flags & 2) packed = fn_80296A10(kp[0]->col, kp[1]->col, ease); else packed = kp[0]->col;
     if (flags & 8) h = kp[0]->h + ease * (kp[1]->h - kp[0]->h); else h = kp[0]->h;
     if (flags & 8) {
-        vec[0] = kp[0]->v[0] + ease * (kp[1]->v[0] - kp[0]->v[0]);
-        vec[1] = kp[0]->v[1] + ease * (kp[1]->v[1] - kp[0]->v[1]);
-        vec[2] = kp[0]->v[2] + ease * (kp[1]->v[2] - kp[0]->v[2]);
+        float vz = kp[0]->v[2] + ease * (kp[1]->v[2] - kp[0]->v[2]);
+        float vy = kp[0]->v[1] + ease * (kp[1]->v[1] - kp[0]->v[1]);
+        float vx = kp[0]->v[0] + ease * (kp[1]->v[0] - kp[0]->v[0]);
+        vec.z = vz;
+        vec.y = vy;
+        vec.x = vx;
+        vp = &vec;
     } else {
-        vec[0] = kp[0]->v[0]; vec[1] = kp[0]->v[1]; vec[2] = kp[0]->v[2];
+        vp = (const struct KFVec3 *)kp[0]->v;
     }
-    sp[1] = vec[1] + arg1[1];
-    sp[2] = vec[2] + arg1[2];
-    sp[0] = vec[0] + arg1[0];
+    v = *vp;
+    sp[0] = v.x + arg1[0];
+    sp[1] = v.y + arg1[1];
+    sp[2] = v.z + arg1[2];
     if (flags & 4) {
         int a = packed >> 24;
         long a2 = fn_802969B4(a, 0, ease) & 0xFF;
