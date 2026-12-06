@@ -2559,6 +2559,7 @@ struct StageVec {
 #pragma inline_depth(8)
 #pragma opt_propagation on
 #pragma opt_common_subs on
+#pragma scheduling invalid_target
 extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
 {
   s32 i;
@@ -2570,7 +2571,8 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
   StageVec st;
   for (count = (*((s32 *) (((u8 *) arg1) + 4))) - 1; count >= 0; count--)
   {
-    item = *((u8 **) (((u8 *) (*((void **) arg1))) + (count * 8)));
+    u8 *arr = (u8 *)(*((void **) arg1));
+    item = *((u8 **) (arr + (count * 8)));
     if (item[0x1E])
     {
       if (st.idx > 0)
@@ -2578,7 +2580,7 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
         fn_80141558(((u8 *) arg0) + 0x280, (s32) st.buf, st.idx, *((s32 *) (((u8 *) arg0) + 0x288)));
         st.idx = 0;
       }
-      fn_80140B98(arg0, *((u8 **) (((u8 *) (*((void **) arg1))) + (count * 8))), 2);
+      fn_80140B98(arg0, *((u8 **) (arr + (count * 8))), 2);
     }
     else
     {
@@ -2586,7 +2588,7 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
       dst[0] = *((f32 *) item);
       dst[1] = *((f32 *) (item + 4));
       dst[2] = *((f32 *) (item + 8));
-      item = *((u8 **) (((u8 *) (*((void **) arg1))) + (count * 8)));
+      item = *((u8 **) (arr + (count * 8)));
       dst = &st.buf[st.idx++ * 3];
       dst[0] = *((f32 *) (item + 0xC));
       dst[1] = *((f32 *) (item + 0x10));
