@@ -110,8 +110,8 @@ enum DrTexFormat {
     DRTEX_OLD_RGBA8 = 3,    /* GX_TF_RGBA8,  drCreateColorTexture */
     DRTEX_C4 = 0x40,        /* GX_TF_C4,   drCreatePaletteTexture (palette + 4bpp tiles) */
     DRTEX_C8 = 0x41,        /* GX_TF_C8,   drCreatePaletteTexture */
-    DRTEX_CMPR = 0x42,      /* GX_TF_CMPR, fn_802D8A84, no alpha */
-    DRTEX_CMPR_A = 0x43,    /* GX_TF_CMPR, fn_802D8A84, alpha block */
+    DRTEX_CMPR = 0x42,      /* GX_TF_CMPR, drCreateCmprTexture, no alpha */
+    DRTEX_CMPR_A = 0x43,    /* GX_TF_CMPR, drCreateCmprTexture, alpha block */
     DRTEX_CMPR_I4 = 0x44,   /* fn_802D8C00: CMPR + a second I4 texture */
     DRTEX_RGB565 = 0x45,    /* GX_TF_RGB565, drCreateLinearTexture/drCreateColorTexture */
     DRTEX_RGB5A3 = 0x46,    /* GX_TF_RGB5A3, drCreateLinearTexture */
@@ -781,7 +781,7 @@ extern char lbl_8034C5AC[];
 }
 
 #pragma processor reset
-void *fn_802D8A84(void *arg0, void *arg1) {
+void *drCreateCmprTexture(void *arg0, void *arg1) {
     struct TexHeader { char pad[0x24]; char obj[32]; };
     void *texture;
     void *obj = arg0;
@@ -871,7 +871,7 @@ else if (kind == 0x41 || kind == 1) fn_802D86BC(arg0,arg1);
 }
 extern void *drCreatePaletteTexture(void *, void *);
 extern void *drCreateLinearTexture(void *, void *);
-extern void *fn_802D8A84(void *, void *);
+extern void *drCreateCmprTexture(void *, void *);
 extern void *fn_802D8C00(void *, void *);
 extern void fn_802D9340(void *);
 extern char lbl_8034C5C8[];
@@ -915,7 +915,7 @@ build_palette:
     texture = drCreatePaletteTexture((void *)source, name);
     goto done;
 build_cmpr:
-    texture = fn_802D8A84((void *)source, name);
+    texture = drCreateCmprTexture((void *)source, name);
     goto done;
 build_cmpr_i4:
     texture = fn_802D8C00((void *)source, name);
@@ -1280,7 +1280,7 @@ void *fn_802D8C00(void *arg0, void *arg1)
   int w;
   short h;
   unsigned char *p;
-  obj = fn_802D8A84(arg0, arg1);
+  obj = drCreateCmprTexture(arg0, arg1);
   w = *((int *) (((char *) arg0) + 0x24));
   h = *((int *) (((char *) arg0) + 0x28));
   *((volatile unsigned char *) (((char *) obj) + 0xCC)) = 1;
