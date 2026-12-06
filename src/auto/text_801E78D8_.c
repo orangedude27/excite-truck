@@ -360,7 +360,7 @@ void fn_801E7DEC(void *sceneData) {
     endWorldCommon(sceneData);
 }
 
-long fn_801E7DF0(long slot) {
+long getPlayerSlotState(long slot) {
     /* Return the per-player-slot state stored at lbl_80487CF0[slot]. */
     return lbl_80487CF0[slot];
 }

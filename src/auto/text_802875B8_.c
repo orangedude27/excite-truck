@@ -80,7 +80,7 @@ struct Vec3i_80287F90 {
     Vec3i_80287F90() {}
 };
 #pragma cplusplus reset
-extern s32 fn_801E7DF0(s32);
+extern s32 getPlayerSlotState(s32);
 extern void fn_8028777C(void);
 extern void fn_80288218(s32);
 extern void fn_802880F4(void);
@@ -247,7 +247,7 @@ void fn_80287800(s32 initOptions) {
     fn_8029F03C();
     fn_802AB21C();
     fn_8028DFB0();
-    slotState = fn_801E7DF0(0);
+    slotState = getPlayerSlotState(0);
     gMultiplayerMode = (slotState > 1);
     fn_80288868(0);
 #undef gMultiplayerMode
@@ -299,7 +299,7 @@ void fn_80287914(void) {
     fn_80288868(0);
 }
 
-extern s32 fn_801E7DF0(s32);
+extern s32 getPlayerSlotState(s32);
 extern void fn_8028777C(void);
 extern void fn_80288218(s32);
 extern void fn_802880F4(void);

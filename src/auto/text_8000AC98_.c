@@ -668,7 +668,7 @@ done:
 #pragma scheduling on
 extern int fn_80007554(int, int);
 extern int handleSettingCommand(int, int, int);
-extern int fn_801E7DF0(int);
+extern int getPlayerSlotState(int);
 extern int fn_801E7E04(int, int);
 extern int GetRacerCount(void);
 extern int pollSlotConfigChange(int, int *, int *);
@@ -694,7 +694,7 @@ loop:
         case 3:
             getPlayerConfigLong(slot);
             if (*(int *)((char *)fn_801EA9A0() + 0x30) != 3) {
-                if (fn_801E7DF0(slot) != 0)
+                if (getPlayerSlotState(slot) != 0)
                     fn_801E7E04(slot, 0);
                 else
                     fn_801E7E04(slot, 3);
