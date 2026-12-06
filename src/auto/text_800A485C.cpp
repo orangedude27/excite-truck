@@ -23514,7 +23514,7 @@ extern "C" s32 setupHomeButtonSpeakerSlots(void *home) {
 extern "C" s16 TRKGetCCMask1(void);
 extern "C" s16 fn_80031C7C(void);
 extern "C" s16 TRKGetCCMask3(void);
-extern "C" void fn_80031C8C(u16);
+extern "C" void TRKSetCCMask1(u16);
 extern "C" void TRKSetCCMask2(u32);
 extern "C" void TRKSetCCMask3(u32);
 extern "C" void AXGetAuxACallback_8009CDBC(void *, void *);
@@ -23589,7 +23589,7 @@ extern "C" void setupAuxAReverb(void *arg0) {
     /* fn_8009BFBC is the AXFXReverbHiCallback() stub: it tail-calls
      * AXFXReverbHiExpCallback() with this reverb as its context */
     AXRegisterAuxACallback((void *)fn_8009BFBC, (AXFX_REVERBHI *)(self + 0x5E8));
-    fn_80031C8C(0x8000);
+    TRKSetCCMask1(0x8000);
     TRKSetCCMask2(0);
     TRKSetCCMask3(0);
     system = *(void **)(self + 4);
