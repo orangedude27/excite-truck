@@ -228,7 +228,7 @@ void fn_8020F730(void)
 
     for (i = 0; i < lbl_804902C4.m_count; i++)
     {
-      long index = fn_80129D18(6);
+      long index = randomInt(6);
       long *e = lbl_804902C4.m_entries;
       long temp = (0, e[i]);
       e[i] = e[(long long) index];

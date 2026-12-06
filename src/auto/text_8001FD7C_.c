@@ -35,7 +35,7 @@ extern void fn_8001D884(void *, int);
 extern int fn_8027DED0(void);
 extern int fn_8001DA48(void *, int);
 extern float getDifficultyValue(int, int);
-extern int fn_80129D18(int, int);
+extern int randomInt(int, int);
 extern char *lbl_80558D8C;
 extern int fn_8000DA10(void);
 extern int fn_8001BA90(int, int, int, int, int);
@@ -1114,7 +1114,7 @@ void fn_80021464(KArg *a, int arg1) {
     int n = vhh;
     rk = 0;
     do {
-        vhh = fn_80129D18(1, n);
+        vhh = randomInt(1, n);
         if (vhh != lbl_80558DA4) break;
         rk++;
     } while (rk < 10);

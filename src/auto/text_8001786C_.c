@@ -191,7 +191,7 @@ void fn_80017A2C(void *outList, s32 excludedDrivers) {
 // Shuffles an int list (items pointer at +0, count at +4): walk each position
 // and swap its value with one chosen at random in [0, count) from RNG slot 1.
 void fn_80017AC8(void* list) {
-    extern s32 fn_80129D18(s32);
+    extern s32 randomInt(s32);
     register s32* header = (s32*)list;
     register s32 byteOffset = 0;
     register s32 shuffled = 0;
@@ -200,7 +200,7 @@ void fn_80017AC8(void* list) {
     goto check;
 loop:
     {
-        s32 swapIndex = ((s32 (*)(s32, s32))fn_80129D18)(1, header[1]);
+        s32 swapIndex = ((s32 (*)(s32, s32))randomInt)(1, header[1]);
         values = (s32*)header[0];
         temp = *(s32*)((char*)values + byteOffset);
         shuffled++;
@@ -642,7 +642,7 @@ void fn_800187F8(void) {
 #pragma dont_inline on
 #pragma scheduling invalid_target
 void fn_80017D5C(void* list) {
-    extern s32 fn_80129D18(s32);
+    extern s32 randomInt(s32);
     register s32* fields = (s32*)list;
     register s32 byteOffset = 0;
     register s32 i = 0;
@@ -652,7 +652,7 @@ void fn_80017D5C(void* list) {
     goto check;
 loop:
     {
-        s32 randIndex = ((s32 (*)(s32, s32))fn_80129D18)(1, fields[1]);
+        s32 randIndex = ((s32 (*)(s32, s32))randomInt)(1, fields[1]);
         items = (s32*)fields[0];
         scratch = *(s32*)((char*)items + byteOffset);
         i++;

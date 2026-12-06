@@ -76,7 +76,7 @@ void fn_80129C80(int slotIndex, int seedA, int seedB) {
 
 /* Draw a random integer in [0, range) from RNG slot `slot`: scale that slot's
    next [0,1) float by `range`, clamped so rounding can never reach `range`. */
-int fn_80129D18(int slot, int range) {
+int randomInt(int slot, int range) {
     RngState *state = (RngState *)(gRngStateBuffer + slot * RNG_STATE_SIZE);
     int value = (int)((float)range * Rng_NextFloat(state));
     if (value < range - 1)
@@ -87,17 +87,17 @@ int fn_80129D18(int slot, int range) {
 #pragma dont_inline on
 int fn_80129D90(int slot, int min, int max) {
     /* Draw a random integer in [min, max) from RNG slot `slot`. */
-    return min + fn_80129D18(slot, max - min);
+    return min + randomInt(slot, max - min);
 }
 #pragma dont_inline off
-int fn_80129D18(int, int);
+int randomInt(int, int);
 extern float lbl_80561258;
 #pragma push
 #pragma processor 750
 #pragma dont_inline on
 float randFloatInRange(int rngSlot, float minValue, float maxValue) {
     /* Returns a random float in [minValue, maxValue) using the given RNG slot. */
-    float f = fn_80129D18(rngSlot, 100000);
+    float f = randomInt(rngSlot, 100000);
     float diff = maxValue - minValue;
     return minValue + diff * (f / lbl_80561258);
 }

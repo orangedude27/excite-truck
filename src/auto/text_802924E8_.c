@@ -28,7 +28,7 @@ extern int fn_80292FB4(unsigned char *, void *);
 extern unsigned char lbl_804B4030[];
 extern float lbl_805644D8;
 extern int fn_80287B5C(int, void *, float, float, float);
-extern int fn_80129D18(int, int);
+extern int randomInt(int, int);
 extern unsigned int lbl_80488648[];
 extern float lbl_805644EC;
 extern double lbl_805644F0;
@@ -300,7 +300,7 @@ int buildChunkSys(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
         }
         break;
     default:
-        Abend_Panic(str + 0x30);
+        fn_802E317C(str + 0x30);
         return 0;
     }
     return (int)ptr;
@@ -714,7 +714,7 @@ void fn_80293230(void *arg0, float *arg1, float *arg2, short arg3, signed char a
     count = *(s32 *)(object + 0x2FAC);
     if (count >= 0xA0 || *(s32 *)(object + 0x28) == 0) return;
     record = object + count * 0x4C;
-    index = fn_80129D18(0, 6);
+    index = randomInt(0, 6);
     offset = index * 0x34;
     x = arg1[0];
     y = arg1[1];
@@ -1170,7 +1170,7 @@ void fn_80293BB4(void *effect, const float *position, const float *velocity, sho
     chunkCount = *(s32 *)(effectBytes + 0x4C2C);
     if (chunkCount >= 0x100) return;
     chunk = effectBytes + chunkCount * 0x4C;
-    templateIndex = fn_80129D18(0, 6);
+    templateIndex = randomInt(0, 6);
     templateOffset = templateIndex * 0x34;
     px = position[0];
     py = position[1];
@@ -1199,7 +1199,7 @@ void fn_80293BB4(void *effect, const float *position, const float *velocity, sho
     *(float *)(chunk + 0x68) = 0.0f;
     *(short *)(chunk + 0x6C) = entry;
     *(unsigned int *)(chunk + 0x70) = initialMode;
-    *(u8 *)(chunk + 0x74) = fn_80129D18(rngSlot, *(s32 *)(effectBytes + 0x28));
+    *(u8 *)(chunk + 0x74) = randomInt(rngSlot, *(s32 *)(effectBytes + 0x28));
     *(u8 *)(chunk + 0x75) = (u8)position;
     chunkCount = *(s32 *)(effectBytes + 0x4C2C);
     *(s32 *)(effectBytes + 0x4C2C) = chunkCount + 1;
@@ -1550,7 +1550,7 @@ void fn_80294408(void *arg0, const float *arg1, const float *arg2)
   {
     float y;
     record = object + (count * 0x44);
-    index = fn_80129D18(0, 6);
+    index = randomInt(0, 6);
     offset = index * 0x34;
     x = first[0];
     y = first[1];

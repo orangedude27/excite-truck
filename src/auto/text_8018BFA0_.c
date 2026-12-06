@@ -8,7 +8,7 @@ extern float PSVECDotProduct(int *, float *);
 extern void *__AXFXGetLfoSinTable_801769CC();
 extern void fn_80015A20(void *, void *);
 extern void fn_80015B20(float *, int *, float *);
-extern int fn_80129D18(int, int);
+extern int randomInt(int, int);
 extern void fn_8014452C(int *, float, float, float);
 extern void fn_8017B6D4(void *, float *, float *, float, float);
 extern void fn_8017B778(void *, float *, float *);
@@ -642,7 +642,7 @@ void fn_8018CB3C(char *arg0) {
             delta[0] = world[0] - origin[0];
             delta[1] = world[1] - origin[1];
             delta[2] = world[2] - origin[2];
-            if (fn_80129D18(4, 4) < 3) {
+            if (randomInt(4, 4) < 3) {
                 force[0] += velocity[0] * 0.3f;
                 force[1] += velocity[1] * 0.3f;
                 force[2] += velocity[2] * 0.3f;
@@ -670,7 +670,7 @@ void fn_8018CB3C(char *arg0) {
                 var_f0_2 = (var_f0_2 < 0.0f) ? var_f0_2 : 0.0f;
                 M2C_FIELD(var_r20, float *, 0x10) = var_f0_2;
             } else if (temp_f0 < 0.045f) {
-                if ((M2C_FIELD(((void *(*)(void))__AXFXGetLfoSinTable_801769CC)(), int *, 4) & 0x4000) && (M2C_FIELD(var_r20, float *, 0x10) < 0.0f) && (fn_80129D18(4, 0xA) < 1)) {
+                if ((M2C_FIELD(((void *(*)(void))__AXFXGetLfoSinTable_801769CC)(), int *, 4) & 0x4000) && (M2C_FIELD(var_r20, float *, 0x10) < 0.0f) && (randomInt(4, 0xA) < 1)) {
                     M2C_FIELD(var_r20, float *, 0xC) = 0.0f;
                     M2C_FIELD(var_r20, float *, 0x10) = 0.0f;
                     M2C_FIELD(var_r20, int *, 0x7C) = 0;
@@ -1540,7 +1540,7 @@ loop_80:
                                             M2C_FIELD(var_r22, signed char *, 0x78) = 0;
                                         }
                                     } else {
-                                        temp_r3_5 = fn_80129D18(4, 0xA);
+                                        temp_r3_5 = randomInt(4, 0xA);
                                         if ((int) M2C_FIELD(var_r22, int *, 0x7C) == 2) {
                                             if (temp_r3_5 < 2) {
                                                 M2C_FIELD(var_r22, int *, 0x7C) = 3;
@@ -1640,11 +1640,11 @@ loop_80:
                                     spEC = M2C_FIELD(arg0, short *, 0x6C);
                                     fn_801796CC(7, &spD4, 0x1C);
                                 }
-                                if ((temp_r21 >= 8) && (temp_r21 <= 0xB) && (fn_80129D18(4, 0xA) < 5)) {
+                                if ((temp_r21 >= 8) && (temp_r21 <= 0xB) && (randomInt(4, 0xA) < 5)) {
                                     fn_8018F76C(arg0, temp_r21 - 8);
                                 }
                                 if (temp_r21 == 0xC) {
-                                    if (fn_80129D18(4, 0xA) < 5) {
+                                    if (randomInt(4, 0xA) < 5) {
                                         M2C_FIELD(arg0, int *, 0x268C) = 6;
                                     } else {
                                         M2C_FIELD(arg0, int *, 0x268C) = 3;
@@ -1688,12 +1688,12 @@ loop_80:
                             temp_f1_12 = M2C_FIELD(arg0, float *, 0x2690) + var_f2_3;
                             M2C_FIELD(arg0, float *, 0x2690) = temp_f1_12;
                             if ((temp_f1_12 > lbl_8056202C) || ((temp_f1_12 > lbl_80561F8C) && (var_f2_3 > lbl_80562030))) {
-                                if (fn_80129D18(4, 2) != 0) {
+                                if (randomInt(4, 2) != 0) {
                                       M2C_FIELD(arg0, int *, 0x268C) = 2;
                                   } else {
                                       M2C_FIELD(arg0, int *, 0x268C) = 3;
                                   }
-                                if (((int) M2C_FIELD(arg0, int *, 0x26B0) < 0) && (fn_80129D18(4, 6) == 0)) {
+                                if (((int) M2C_FIELD(arg0, int *, 0x26B0) < 0) && (randomInt(4, 6) == 0)) {
                                     var_r0 = 2;
                                       if ((spC4 > lbl_80561F74) && (spBC < lbl_80561F74)) {
                                           var_r0 = 3;
@@ -1727,7 +1727,7 @@ loop_80:
                             }
                             if (M2C_FIELD(arg0, float *, 0x2690) > lbl_80561F88) {
                                 M2C_FIELD(arg0, float *, 0x2690) = (float) lbl_80561F88;
-                                temp_r3_9 = fn_80129D18(4, 3);
+                                temp_r3_9 = randomInt(4, 3);
                                 switch (temp_r3_9) { /* irregular */
                                 case 0:
                                     M2C_FIELD(arg0, int *, 0x268C) = 0xA;
@@ -1739,7 +1739,7 @@ loop_80:
                                     M2C_FIELD(arg0, int *, 0x268C) = 0xC;
                                     break;
                                 }
-                                if (fn_80129D18(4, 4) == 0) {
+                                if (randomInt(4, 4) == 0) {
                                     if (spC4 > lbl_80561F74) {
                                           var_r4_2 = (spBC >= lbl_80561F74) ? 1 : 0;
                                       } else {

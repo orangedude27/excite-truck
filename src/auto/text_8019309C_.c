@@ -2332,7 +2332,7 @@ int fn_80196468(int startIndex) {
       return 0;
   }
 
-extern int fn_80129D18(int, int);
+extern int randomInt(int, int);
 extern void fn_8018A174(void *);
 extern void fn_8017B4AC(void *, float *, float, float);
 extern float lbl_80562240;
@@ -2349,9 +2349,9 @@ extern "C" void fn_801964D0(void *arg0) {
     controller = (Vt_80194C4C *)*(void **)((char *)arg0 + 0x28C);
     if (fn_80196468(*(int *)((char *)controller->v2() + 4)) != 0) {
         *((unsigned char *)arg0 + 0x2A7) = 1;
-        if (fn_80129D18(3, 10) < 5) {
+        if (randomInt(3, 10) < 5) {
             fn_8018A174(*(void **)((char *)arg0 + 0x294));
-            if (fn_80129D18(3, 2) != 0)
+            if (randomInt(3, 2) != 0)
                 var_f3 = lbl_805621A4;
             else
                 var_f3 = lbl_80562140;

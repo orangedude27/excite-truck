@@ -536,7 +536,7 @@ do_fallback:
 extern "C" void *memset(void *, int, unsigned int);
 
 extern unsigned char lbl_803442E4[];
-extern "C" s32 fn_80129D18(s32, s32);
+extern "C" s32 randomInt(s32, s32);
 #pragma push
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
@@ -612,7 +612,7 @@ extern "C" s32 fn_80129D18(s32, s32);
     u8 *base;           // the screen object, lbl_8055F2EC
 
     // where the cursor has animated to, kept inside the list
-    index = fn_80129D18(1, M2C_FIELD(lbl_8055F2EC, s32, 0x1C) - 1);
+    index = randomInt(1, M2C_FIELD(lbl_8055F2EC, s32, 0x1C) - 1);
     base = (u8 *)lbl_8055F2EC;
     M2C_FIELD(base, s32, 0x2C) = index;
     name = (*(EntryList **)(base + 0xD0))->getName(index);
@@ -1101,13 +1101,13 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
     extern void __array_delete(void *, void *, s32, s32);
     extern void fn_80018B24(void);
     extern void fn_8013C8B8(void);
-    extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32);
     extern void fn_80255758(void *, s32);
+    extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32);
     extern void *fn_80258354(void);
     extern unsigned char lbl_80344170[];
     extern char lbl_803443B0[];
-    extern unsigned char lbl_803446AC[];
     extern unsigned char lbl_803446B8[];
+    extern unsigned char lbl_803446AC[];
     extern unsigned char lbl_803446C8[];
     extern unsigned char lbl_80498C30[];
     extern unsigned char lbl_802FA594[];
@@ -1120,8 +1120,8 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
     u8 *base = lbl_80344170;
     s32 i, count;
     void *object;
-    fn_8013C804();
     fn_8001880C();
+    fn_8013C804();
     fn_802556BC(stack+0x320, 1);
     *(s32 *)(stack+0x3f8) = fn_802E4A10();
     fn_8002F53C(stack+0x470, MRollStatLabel_init, MRollStatLabel_deletingDestructor, 0x28, 5);
@@ -1137,14 +1137,14 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
     *(void **)(stack+0x1a0) = stack+0x320;
     *(void **)(stack+0x1a4) = stack+0x444;
     *(s32 *)(stack+0x19c) = 0;
-    if (arg1 != 0) *(s32 *)(stack+0x19c) = arg1;
+    if (arg1) *(s32 *)(stack+0x19c) = (u32)arg1;
     *(volatile u8 *)(stack+0x1a8) = 0;
     *(volatile u8 *)(stack+0x1c8) = 0;
     *(volatile u8 *)(stack+0x208) = 0;
     *(volatile u8 *)(stack+0x288) = 0;
     *(void **)(stack+0x308) = fn_80258354();
     object = *(void **)(stack+0x308);
-    if (object != 0) {
+    if (object) {
         ((Obj *)object)->count(lbl_803446C8, lbl_803446B8, 0);
         object = *(void **)(stack+0x308);
         ((Obj *)object)->configure(lbl_803446AC, lbl_80563964);
@@ -1160,13 +1160,12 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
 *(s32 *)(stack+0x3c)=0;
 *(void * *)(stack+0x2c)=&lbl_8055C0D8;
 *(s32 *)(stack+0x44)=0x13;
-    void *descriptor = base + 0x40;
-    *(void **)(stack+0x40) = descriptor;
+*(void * *)(stack+0x40)=base+0x40;
 *(void * *)(stack+0x48)=stack+0x320;
 *(s32 *)(stack+0x4c)=0;
 *(s32 *)(stack+0x50)=0;
 *(s32 *)(stack+0x58)=3;
-    *(void **)(stack+0x54) = descriptor;
+*(void * *)(stack+0x54)=base+0x40;
 *(void * *)(stack+0x5c)=stack+0x1a8;
 *(s32 *)(stack+0x60)=0;
 *(s32 *)(stack+0x64)=0;
@@ -1235,28 +1234,28 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
 *(s32 *)(stack+0x15c)=2;
 *(void * *)(stack+0x158)=base+0xec;
 *(void * *)(stack+0x160)=stack+0x46c;
-    *(s32 *)(stack+0x16c) = *(s32 *)lbl_80498C30;
     *(s32 *)(stack+0x170) = *(s32 *)(lbl_80498C30+4);
+    *(s32 *)(stack+0x16c) = *(s32 *)lbl_80498C30;
     *(s32 *)(stack+0x174) = *(s32 *)(lbl_80498C30+8);
-    *(s32 *)(stack+0x178) = *(s32 *)(lbl_80498C30+0xc);
     *(s32 *)(stack+0x17c) = *(s32 *)(lbl_80498C30+0x10);
     *(s32 *)(stack+0x0) = *(s32 *)lbl_802FA594;
+    *(s32 *)(stack+0x178) = *(s32 *)(lbl_80498C30+0xc);
     *(s32 *)(stack+0x8) = *(s32 *)(lbl_802FA594+8);
-    *(s32 *)(stack+0xc) = *(s32 *)(lbl_802FA594+0xc);
     *(s32 *)(stack+0x10) = *(s32 *)(lbl_802FA594+0x10);
+    *(s32 *)(stack+0xc) = *(s32 *)(lbl_802FA594+0xc);
     *(void **)(stack+0x4) = stack+0x18;
     i=0;
     while (i < ((Counter *)arg0)->count()) {
         *(s32 *)(stack+0x30c)=i;
         runDescriptorUiFlow((s32 *)stack, -0x3e7, -0x3e7, 1);
-        ++i;
+        i++;
     }
-    fn_80018B24();
     fn_8013C8B8();
+    fn_80018B24();
     *(void **)(stack+0x180)=lbl_803443B0;
     object = *(void **)(stack+0x308);
-    if (object != 0) {
-        if (object != 0)
+    if (object) {
+        if (object)
             ((Obj *)object)->destroy(1);
     }
     __array_delete(stack+0x470, MRollStatLabel_deletingDestructor, 0x28, 5);
@@ -1633,6 +1632,7 @@ extern "C" void fn_80251078(void *arg0, s32 index, s32 selected, f32 x, f32 y, f
     s32 disabled, active;
     s32 flag;
     f32 time;
+    s32 temp;
     if (choice >= 0 && choice < *(s32 *)(*(char **)(entry + 8) + 0x98)) valid = 1;
     if (valid) color = *(s32 *)(*(char **)(entry + 8) + 0x64 + choice * 4);
     else color = -1;
@@ -1646,10 +1646,7 @@ extern "C" void fn_80251078(void *arg0, s32 index, s32 selected, f32 x, f32 y, f
     }
     flag = -1;
     if (disabled) flag = 0xFF808080;
-    {
-        f32 drawX = x, drawY = y, drawZ = lbl_80563960, drawW = w, drawH = h;
-        drawPictureScaled(*(s32 *)(self + 0x24), selected && active, flag, drawX, drawY, drawZ, drawW, drawH);
-    }
+    ((void (*)(s32, f32, f32, f32, f32, f32, s32, s32))drawPictureScaled)(*(s32 *)(self + 0x24), x, y, lbl_80563960, w, h, selected && active, flag);
     time = fn_80216CB4();
     if (active) {
         f32 zero = lbl_80563960, half = lbl_80563980, one = lbl_80563964;
@@ -1671,11 +1668,12 @@ extern "C" void fn_80251078(void *arg0, s32 index, s32 selected, f32 x, f32 y, f
             sh = half + limit * half;
             { f32 glyph = getPictureHeight(*(s32 *)(self + 0x24), (unsigned)id); sh = glyph * sh; }
             rounded = alpha < zero ? alpha - half : half + alpha;
-            if (a > 0x13F) a = 0x13F;
-            a = rounded;
-            py = i ? y - h : y + sh;
+            a = (s32)rounded;
+            a = 0x13F < a ? 0x13F : a;
+            temp = (a << 24) | 0xFFFFFF;
+            py = (i == 0) ? (y + sh) : (y - h);
             offset = center - half * sw;
-            drawPictureScaled(*(s32 *)(self + 0x24), id, (a << 24) | 0xFFFFFF, offset, py, zero, sw, sh);
+            drawPictureScaled(*(s32 *)(self + 0x24), id, temp, offset, py, lbl_80563960, sw, sh);
         }
     }
     {
@@ -1683,17 +1681,15 @@ extern "C" void fn_80251078(void *arg0, s32 index, s32 selected, f32 x, f32 y, f
         s32 which = 1;
         char *item;
         f32 v1, u1, v0, u0;
-        register long mask;
-        volatile u32 mixed;
+        u32 mixed;
         s32 red, green, blue, ma, mr, mg, mb;
         which = positive < 1 ? positive : 1;
         item = *(char **)(*(char **)(self + 0xC8)) + *(s32 *)(entry + which * 4) * 0x38;
-        u1 = *(f32 *)(item + 0x30);
         u0 = *(f32 *)(item + 0x28);
         v0 = *(f32 *)(item + 0x2C);
+        u1 = *(f32 *)(item + 0x30);
         v1 = *(f32 *)(item + 0x34);
-        mask = disabled ? 0xFF000000 : 0xFFFFFFFF;
-        ma = 255;
+        ma = ((disabled ? 0xFF000000U : 0xFFFFFFFFU) >> 24) & 0xff;
         mr = ((disabled ? 0xFF000000U : 0xFFFFFFFFU) >> 16) & 0xff;
         mg = ((disabled ? 0xFF000000U : 0xFFFFFFFFU) >> 8) & 0xff;
         mb = (disabled ? 0xFF000000U : 0xFFFFFFFFU) & 0xff;
@@ -1701,8 +1697,14 @@ extern "C" void fn_80251078(void *arg0, s32 index, s32 selected, f32 x, f32 y, f
         green = (mg * mg * (s32)((color >> 8) & 0xff)) / 256 / 256;
         red = (ma * mr * (s32)((color >> 16) & 0xff)) / 256 / 256;
         mixed = 0xFF000000 | ((red & 0xff) << 16) | ((green & 0xff) << 8) | (blue & 0xff);
+        {
+            f32 qw = lbl_80563988 * w;
+            f32 qh = lbl_80563988 * h;
+            f32 qx = x + lbl_80563980 * (w - qw);
+            f32 qy = y - lbl_80563980 * (h - qh);
+            ((void (*)(s32, f32, f32, f32, f32, f32, f32, f32, f32, s32))drawTexturedQuad)(*(s32 *)(item + 0x20), qx, qy, qw, qh, u0, v0, u1, v1, disabled ? 0xFF000000 : 0xFFFFFFFF);
+        }
         ((void (*)(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32))drawTexturedQuad)(*(s32 *)(item + 0x24), mixed, x + lbl_80563980 * (w - lbl_80563988 * w), y - lbl_80563980 * (h - lbl_80563988 * h), lbl_80563988 * w, lbl_80563988 * h, u0, v0, u1, v1);
-        ((void (*)(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32))drawTexturedQuad)(*(s32 *)(item + 0x20), mask, x + lbl_80563980 * (w - lbl_80563988 * w), y - lbl_80563980 * (h - lbl_80563988 * h), lbl_80563988 * w, lbl_80563988 * h, u0, v0, u1, v1);
     }
 }
 #pragma pop
@@ -1989,47 +1991,51 @@ extern "C" double __fabs(double);
 extern "C" void fn_80251B04(void *arg0) {
     extern s32 sScreenWidth;
     extern u32 sScreenHeight;
-    extern f32 lbl_80563960;
     extern const f32 lbl_80563964, lbl_80563980, lbl_8056398C, lbl_80563990, lbl_80563994, lbl_80563998, lbl_8056399C, lbl_805639A0, lbl_805639A4, lbl_805639A8, lbl_805639AC, lbl_805639B0, lbl_805639B4, lbl_805639B8, lbl_805639BC;
     extern double __fabs(double);
     extern f32 fn_80216CB4(void);
     extern void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
     f32 temp_f3, temp_f10, f27, f26, f23;
     s32 off, i;
+    f32 temp;
+    f32 temp2;
 
     temp_f10 = (f32)((s32)sScreenHeight / 2);
     temp_f3 = (lbl_80563990 * (f32)sScreenWidth) / lbl_80563994;
     f27 = temp_f10 - lbl_8056398C;
     drawTexturedQuad(*(s32 *)((char *)arg0 + 0x20), -1, sScreenHeight,
                 lbl_80563998 * temp_f3, lbl_8056399C, temp_f3, lbl_805639A0,
-                lbl_80563960, lbl_80563960, lbl_805639A4, lbl_80563964);
+                0.0f, 0.0f, lbl_805639A4, lbl_80563964);
     f26 = fn_80216CB4();
     i = 0;
     off = 0;
-    for (; i < *(s32 *)((char *)arg0 + 0x1C); i++, off += 0xC) {
+    for (; i < *(s32 *)((char *)arg0 + 0x1C); off += 0xC, i++) {
         char *p = *(char **)((char *)arg0 + 0x18) + off;
-        f32 a, b, c, s, y, arg3, arg4, arg6, arg7;
+        f32 a, b, s, y, arg3, arg4, arg6, arg7;
+        f32 *temp3;
 
-        a = lbl_80563964 - (f32)__fabs(*(f32 *)(p + 8));
+        temp3 = (f32 *)(p + 8);
+        a = lbl_80563964 - (f32)__fabs(*temp3);
         a = a < f26 ? a : f26;
-        s = lbl_805639A8 * a;
-        c = *(f32 *)((char *)arg0 + 0x28);
-        arg3 = lbl_805639AC * ((f32)i - c) - lbl_805639B0;
-        y = f27 - lbl_80563980 * (lbl_805639A8 * (lbl_80563964 - a));
-        b = (f32)__fabs(c - (f32)i);
+        temp2 = f27 - lbl_80563980 * (lbl_805639A8 * (lbl_80563964 - a));
+        temp = lbl_805639A8 * a;
+        s = temp;
+        arg3 = lbl_805639AC * ((f32)i - (*(f32 *)((char *)arg0 + 0x28))) - lbl_805639B0;
+        y = temp2;
+        b = (f32)__fabs((*(f32 *)((char *)arg0 + 0x28)) - (f32)i);
         if (lbl_80563964 < b) {
             b = lbl_80563964;
         }
-        f32 z0 = lbl_80563960;
-        b = b > z0 ? b : z0;
+        f23 = 0.0f;
+        b = b > f23 ? b : f23;
+        arg6 = s + lbl_805639A4 * a;
         arg7 = lbl_80563964 - b;
         arg4 = y + lbl_805639B4 * a;
-        arg6 = s + lbl_805639A4 * a;
         (*(void (**)(void *, s32, s32, f32, f32, f32, f32, f32))(*(char **)arg0 + 0x60))(
             arg0, i, *(s32 *)p, arg3, arg4, lbl_805639AC, arg6, arg7);
     }
     drawPictureScaled(*(s32 *)((char *)arg0 + 0x24), 2, -1,
-                      lbl_805639B8, lbl_805639B4 + f27, lbl_80563960,
+                      lbl_805639B8, lbl_805639B4 + f27, 0.0f,
                       lbl_805639AC, lbl_805639BC);
 }
 

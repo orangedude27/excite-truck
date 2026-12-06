@@ -3,7 +3,7 @@ extern char lbl_8055EA21;
 extern float sCurrentGameTime;
 __declspec(section ".data") extern float lbl_80558DC4;
 extern float lbl_80562CB0, lbl_80562CB4, lbl_80562CB8, lbl_80562CBC, lbl_80562CC0, lbl_80562CC4;
-extern int fn_80129D18(int, int);
+extern int randomInt(int, int);
 extern float randFloatInRange(int, float, float);
 static inline float WeatherAbs(float x) { return (float)__fabs(x); }
 // split_file divides it into the game's real files (file_status shows its range).
@@ -178,9 +178,9 @@ extern double __fabs(double);
     char *sound = gWeatherSound;
     int zero = 0;
 
-    if (fn_80129D18(4, 0x12C) == 0 || (unsigned char)gForceWeather != 0) {
+    if (randomInt(4, 0x12C) == 0 || (unsigned char)gForceWeather != 0) {
         if (*(int *)sound == 1 || (unsigned char)gForceWeather != 0) {
-            if (fn_80129D18(4, 0xA) < 6 || (unsigned char)gForceWeather != 0) {
+            if (randomInt(4, 0xA) < 6 || (unsigned char)gForceWeather != 0) {
                 *(int *)sound = 2;
                 *(float *)(sound + 0x10) = randFloatInRange(4, lbl_80562CAC, lbl_80562CB0);
             } else {
@@ -351,7 +351,7 @@ extern char lbl_8055EA21;
 extern float sCurrentGameTime;
 extern float lbl_80558DC4;
 extern float lbl_80562CB0, lbl_80562CB4, lbl_80562CB8, lbl_80562CBC, lbl_80562CC0, lbl_80562CC4;
-extern int fn_80129D18(int, int);
+extern int randomInt(int, int);
 extern float randFloatInRange(int, float, float);
 /* Request an immediate weather change: stepWeatherSounds clears this flag on its next
  * update and picks a new weather mode without waiting for the usual conditions. */

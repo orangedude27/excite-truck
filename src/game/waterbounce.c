@@ -306,7 +306,7 @@ extern float lbl_805633E4;
 extern float lbl_805633E8;
 extern float lbl_805633EC;
 extern float lbl_805633F0;
-extern int fn_80129D18(int);
+extern int randomInt(int);
 extern float QueryGroundHeightAtXZ(void *, float, float);
 extern int fn_80178CA4(void);
 extern int fn_801796C4(void);
@@ -357,7 +357,7 @@ extern "C" float lbl_805633E4;
 extern "C" float lbl_805633E8;
 extern "C" float lbl_805633EC;
 extern "C" float lbl_805633F0;
-extern "C" int fn_80129D18(int);
+extern "C" int randomInt(int);
 extern "C" float QueryGroundHeightAtXZ(void *, float, float);
 extern "C" int fn_80178CA4(void);
 extern "C" int fn_801796C4(void);
@@ -481,7 +481,7 @@ __repair_addr = (char *)((char *)truck + 0x25A0);
                     *(unsigned char *)((char *)tt + 0x4A) = 1;
                     *(unsigned char *)((char *)tt + 0x4C) = 0;
                 }
-                *(void **)((char *)arg0 + 0x0C) = *(void **)((char *)arg0 + (fn_80129D18(6) * 4) + 0x10);
+                *(void **)((char *)arg0 + 0x0C) = *(void **)((char *)arg0 + (randomInt(6) * 4) + 0x10);
             }
             s0c = *(void **)((char *)arg0 + 0x0C);
             t = *(float *)((char *)arg0 + 0x64);

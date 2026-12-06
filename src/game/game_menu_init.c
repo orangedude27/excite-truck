@@ -22,7 +22,7 @@
 
 extern void KERNEL_ReadStartupCalendar(void* out);
 extern void fn_80129C80(int, u32, u32);
-extern int  fn_80129D18(int, int);
+extern int  randomInt(int, int);
 extern int  fn_80278A1C(const char* fmt);
 extern void fn_80130390(void);
 extern void queueResourceSetTocLoad(void);
@@ -208,7 +208,7 @@ void fn_800049C0(void) DECOMP_DONT_INLINE {
         (b << 8) & (d ^ (c * 3600)),
         (d << 8) & ((b * 60) ^ (a * 43200)));
 
-    lang_result = fn_80129D18(6, 10);
+    lang_result = randomInt(6, 10);
     if (fn_80278A1C(lbl_802FAF24) != 0) {
         fn_80278A1C(local.table.names[lang_result]);
     }

@@ -1478,7 +1478,7 @@ foundPool:
 
 extern const char lbl_8033B84C[];
 extern "C" int stricmp(const char*, const char*);
-extern "C" int fn_80129D18(int, int = 0);
+extern "C" int randomInt(int, int = 0);
 void initSpawnedDrone(void*, void*);
 void initPathProp(void*, void*);
 /* Take one object out of the named drone pool in the global pool table: pick a
@@ -1504,7 +1504,7 @@ found:
     }
     int count = *(int *)(table + DMGR_POOL_UNUSED_COUNT);
     if (count > 0) {
-        int index = fn_80129D18(0, count);
+        int index = randomInt(0, count);
         int selected = *(int *)(table + DMGR_POOL_UNUSED + index * 4);
         int j = index + 1;
         int *p = (int *)(table + j * 4);
@@ -1588,7 +1588,7 @@ found:
     }
     int count = pool->unusedCount;
     if (count > 0) {
-        int index = fn_80129D18(0, count);
+        int index = randomInt(0, count);
         void *selected = pool->unused[index];
         int j = index + 1;
         void **p = (void **)((char *)pool + j * 4);

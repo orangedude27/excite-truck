@@ -1386,7 +1386,7 @@ extern void fn_8017B4AC(void *, void *);
 extern float lbl_80561DA0, lbl_80561CDC, lbl_80561CD8;
 extern float lbl_80561DA4, lbl_80561DA8, lbl_80561CE4, lbl_80561D98, lbl_80561DAC;
 extern void fn_801796CC(int, void *, int);
-extern int fn_80129D18(int, int);
+extern int randomInt(int, int);
 extern float lbl_80561CCC, lbl_80561D40, lbl_80561DB0;
 extern float lbl_80561D00, lbl_80561CF0, lbl_80561CF4, lbl_80561CF8;
 extern float lbl_80561D44, lbl_80561DB4, lbl_80561D50, lbl_80561DB8;
@@ -1474,7 +1474,7 @@ void fn_80183E7C(void *arg0) {
         fn_801796CC(4, args, 0x10);
         if (*(float *)(self + 0x2608) - *(float *)(self + 0x25e0) > lbl_80561D40) {
             *(float *)(self + 0x2608) = lbl_80561CAC;
-            if (fn_80129D18(4, 0xa) < 3) {
+            if (randomInt(4, 0xa) < 3) {
                 vtable = *(int **)*(void **)(self + 0x2584);
                 ((void (*)(void *))vtable[7])(*(void **)(self + 0x2584));
             }
