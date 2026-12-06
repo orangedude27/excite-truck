@@ -2447,12 +2447,18 @@ int fn_802837D4(int object, int deleteFlag) {
     return object;
 }
 
+/* Destructor (vtable slot 0) of an ebi record-list entry: install the destructor's vtable,
+   drop the entry from the live-entry list (the last entry moves into its slot) and from the
+   current selection, clear the flags the list walks, mark it destroyed (state24 = 1) and,
+   when shouldFree is above 0, hand the entry's memory back to the allocator. */
 void *destroyEbiRecordItem(struct EbiListItem *entry, int shouldFree) {
+#define sDestructorVtable lbl_80348738 /* destructor vtable of a record-list entry */
+#define sSelectedEntry lbl_8055F698 /* the entry the list currently shows as selected */
     int index;
     int count;
     if (entry != 0) {
-        *(void **)entry = lbl_80348738;
-        if (lbl_8055F698 == entry) lbl_8055F698 = 0;
+        *(void **)entry = sDestructorVtable;
+        if (sSelectedEntry == entry) sSelectedEntry = 0;
         index = fn_8027F834_find(EBI_ITEMS, entry, (int)EBI_ITEM_COUNT);
         if (index != -1 && index >= 0 && index < (count = *(volatile int *)&EBI_ITEM_COUNT)) {
             if (index != count - 1)
