@@ -40,6 +40,7 @@ void fn_8029496C(void) {
 #pragma push
 #pragma processor 750
 #pragma scheduling on
+#pragma use_lmw_stmw off
 void fn_80294970(void)
 {
   extern char lbl_804B42F0[];
@@ -75,6 +76,7 @@ void fn_80294970(void)
     float f0_val = lbl_8056451C;
     float f2_val = lbl_80564520;
     char *truck = lbl_804B42F0;
+    char *accFmt = base + 0x58;
     int i_a1;
     for (i_a1 = 0; i_a1 < getTrackCount(); i_a1++)
     {
@@ -114,7 +116,7 @@ void fn_80294970(void)
       fn_80295CC4(truck, truck_id, base + 0x48, c_tail, 0, p_tail, lbl_80564528);
       for (j = 0; j < 8; j++)
       {
-        boundedSprintf(name, 0x40, base + 0x58, j + 1);
+        boundedSprintf(name, 0x40, accFmt, j + 1);
         fn_80295CC4(truck, truck_id, name, c_acc, 0, p_acc, lbl_80564528);
       }
 
