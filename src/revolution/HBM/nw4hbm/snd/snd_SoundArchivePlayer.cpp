@@ -531,6 +531,9 @@ void SoundArchivePlayer::SetGroupWaveDataAddress(u32 groupId, const void* pAddr)
     mGroupTable->items[groupId].waveDataAddress = pAddr;
 }
 
+// SoundStartable entry point: reads the sound's info, allocates the matching SEQ/STRM/WAVE
+// sound on its player (probing that a stream's file can be opened first), prepares it for
+// playback, and attaches it to the handle.
 SoundStartable::StartResult SoundArchivePlayer::detail_SetupSound(SoundHandle* handle, u32 soundId,
                                                                   detail::BasicSound::AmbientArgInfo* ambientArgInfo,
                                                                   detail::ExternalSoundPlayer* extPlayer, bool holdFlag,
