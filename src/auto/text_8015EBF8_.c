@@ -738,13 +738,13 @@ s32 fn_8015F848(f32 *arg0, f32 farg0)
 
 extern long lbl_8055E2A8;
 extern float lbl_8056180C;
+/* Finds the smallest magnitude across the interleaved spectrum of 64 {x,y} bins
+ * (seeded by limit), then pushes every bin away from that minimum by the 1.5x
+ * factor lbl_8056180C, exaggerating the peaks of the spectrum. */
 void expandSpectrumAroundMin(float *spectrum, float limit)
 {
   #pragma scheduling off
   #pragma opt_propagation off
-  /* Expand an interleaved spectrum of 64 {x,y} bins: first find the smallest
-   * magnitude (seeded by limit) across both halves of the table, then push every
-   * bin away from that minimum by the 1.5x factor lbl_8056180C. */
   s32 size;
   s32 i;
   s32 binCount;
