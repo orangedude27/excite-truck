@@ -4,7 +4,7 @@
 extern char lbl_8055E160;
 extern int difficultyPrefixes[3];
 extern char lbl_8042F858[];
-extern int lbl_802F9360[];
+extern int stageRowFractions[];
 extern char lbl_8032C374[];
 extern char lbl_8032C364[];
 extern const float lbl_80561434;
@@ -509,7 +509,7 @@ void fn_8013B6A4(int index, float value) {
     *(float *)(entry + 8) = value;
 }
 
-extern int lbl_802F9360[];
+extern int stageRowFractions[];
 extern char lbl_8032C374[];
 extern char lbl_8032C364[];
 extern float lbl_80561440;
@@ -521,8 +521,8 @@ extern float fn_8013B5DC(int, int);
 extern void *fn_8013B578(int);
 void getStageTableRow(int *arg0, float *arg1, int arg2) {
     if (arg2 <= 4) {
-        *arg0 = lbl_802F9360[arg2 * 2];
-        *arg1 = *(float *)((char *)lbl_802F9360 + arg2 * 8 + 4);
+        *arg0 = stageRowFractions[arg2 * 2];
+        *arg1 = *(float *)((char *)stageRowFractions + arg2 * 8 + 4);
     } else {
         Abend_Panic(lbl_8032C374, arg2);
         {
