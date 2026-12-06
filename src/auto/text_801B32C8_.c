@@ -712,26 +712,34 @@ extern char lbl_80335D50[];
 extern u8 lbl_80335D74[];
 extern void Abend_Panic(const char*, ...);
 extern void* operatorNewArray(s32, void*);
-void fn_801B3FD8(void* arg0) {
-    struct OutRec { s32 a; f32 c; };
-    Out801B3FD8* out = (Out801B3FD8*)arg0;
-    Ent801B3FD8* tbl = (Ent801B3FD8*)lbl_802F9630;
-    s32 g;
+void fn_801B3FD8(void *arg0) {
+    struct OutRec {
+        u32 a;
+        f32 c;
+    };
+    Out801B3FD8 *out = (Out801B3FD8 *)arg0;
+    const Ent801B3FD8 *tbl = (const Ent801B3FD8 *)lbl_802F9630;
+    s32 g = 0;
     u32 pos = 0;
     s32 start;
-    for (g = 0; g < 6; g++, out++) {
-        s32 n, i;
+    for (; g < 6; g++, out++) {
+        s32 n;
+        s32 i;
         start = pos;
-        while (pos < 13 && tbl[pos].group == g) pos++;
+        while (pos < 13 && tbl[pos].group == g) {
+            pos++;
+        }
         n = pos - start;
-        if (n < 1) Abend_Panic(lbl_80335D50);
-        out->p = (Ent801B3FD8*)operatorNewArray(n * 8, lbl_80335D74);
+        if (n < 1) {
+            Abend_Panic(lbl_80335D50, g);
+        }
+        out->p = (Ent801B3FD8 *)operatorNewArray(n * 8, lbl_80335D74);
         out->n = n;
         out->z = 0;
         for (i = 0; i < n; i++) {
-            struct OutRec* d = &((struct OutRec*)out->p)[i];
-            d->a = ((Ent801B3FD8*)lbl_802F9630)[start + i].a;
-            d->c = ((Ent801B3FD8*)lbl_802F9630)[start + i].c;
+            struct OutRec *d = &((struct OutRec *)out->p)[i];
+            d->a = ((const Ent801B3FD8 *)lbl_802F9630)[start + i].a;
+            d->c = ((const Ent801B3FD8 *)lbl_802F9630)[start + i].c;
         }
     }
 }
