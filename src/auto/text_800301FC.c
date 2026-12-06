@@ -1393,7 +1393,7 @@ void fn_80031ED4(void) {
         lbl_8055D780 = 2;
         DSPAssertTask(lbl_8035FB80);
     }
-    if (lbl_8055D75C == 1U) {
+    if (AXOutputRingMode == 1U) {
         AIInitDMA(lbl_8035F700 + lbl_8055D784 * 0x180, 0x180);
         lbl_8055D784 += 1;
         lbl_8055D784 %= 3;
