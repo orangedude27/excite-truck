@@ -23590,7 +23590,7 @@ extern "C" void setupAuxAReverb(void *arg0) {
     AXRegisterAuxACallback((void *)fn_8009BFBC, (AXFX_REVERBHI *)(self + 0x5E8));
     TRKSetCCMask1(0x8000);
     TRKSetCCMask2(0);
-    TmpSetCCMask3(0);
+    TRKSetCCMask3(0);
     system = *(void **)(self + 4);
     notify = *(void (**)(s32, s32))((u8 *)system + 0x14);
     if (notify != 0) notify(1, 0);
