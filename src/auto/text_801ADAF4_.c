@@ -51,16 +51,16 @@ typedef struct Obj801ADB44 {
 static inline void xf(f32 *out, f32 *in, u8 *m) {
     if (out == in) {
         f32 y = in[1], x = in[0], z = in[2];
-        f32 o0 = z * F(m, 0x54) + (y * F(m, 0x48) + x * F(m, 0x3C));
-        f32 o1 = z * F(m, 0x58) + (y * F(m, 0x4C) + x * F(m, 0x40));
-        f32 o2 = z * F(m, 0x5C) + (y * F(m, 0x50) + x * F(m, 0x44));
+        f32 o0 = F(m, 0x54) * z + (F(m, 0x48) * y + F(m, 0x3C) * x);
+        f32 o1 = F(m, 0x58) * z + (F(m, 0x4C) * y + F(m, 0x40) * x);
+        f32 o2 = F(m, 0x5C) * z + (F(m, 0x50) * y + F(m, 0x44) * x);
         out[0] = o0;
         out[1] = o1;
         out[2] = o2;
     } else {
-        out[0] = in[2] * F(m, 0x54) + (in[1] * F(m, 0x48) + in[0] * F(m, 0x3C));
-        out[1] = in[2] * F(m, 0x58) + (in[1] * F(m, 0x4C) + in[0] * F(m, 0x40));
-        out[2] = in[2] * F(m, 0x5C) + (in[1] * F(m, 0x50) + in[0] * F(m, 0x44));
+        out[0] = F(m, 0x54) * in[2] + (F(m, 0x48) * in[1] + F(m, 0x3C) * in[0]);
+        out[1] = F(m, 0x58) * in[2] + (F(m, 0x4C) * in[1] + F(m, 0x40) * in[0]);
+        out[2] = F(m, 0x5C) * in[2] + (F(m, 0x50) * in[1] + F(m, 0x44) * in[0]);
     }
 }
 
