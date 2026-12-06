@@ -122,6 +122,21 @@ extern "C" void fn_80009DC8(void *arg0) {
             if ((s8)c != 0) goto decr;
         }
     };
+#define COPY_STR(dst_expr, src_expr, len_expr) \
+    do { \
+        const char *_s; \
+        s32 _n; \
+        char *_d; \
+        _s = (src_expr); \
+        _d = (dst_expr); \
+        _n = (len_expr); \
+        while ((*_d++ = *_s++) != 0) { \
+            if (--_n <= 0) { \
+                _d[-1] = 0; \
+                break; \
+            } \
+        } \
+    } while (0)
     struct ListEntry_Cpp {
         s32 kind;
         char name[0x40];
@@ -134,6 +149,18 @@ extern "C" void fn_80009DC8(void *arg0) {
         s32 key2;
         Bits bits;
         s32 f74;
+        void setLabel(const char *src) {
+            char *_d;
+            s32 _n;
+            _d = label;
+            _n = 0x20;
+            while ((*_d++ = *src++) != 0) {
+                if (--_n <= 0) {
+                    _d[-1] = 0;
+                    break;
+                }
+            }
+        }
     };
     struct ListContainer_Cpp {
         ListEntry_Cpp items[8];
@@ -152,7 +179,7 @@ extern "C" void fn_80009DC8(void *arg0) {
         p->bits.raw = 0;
         p->f74 = *(s32 *)(b + 0xA4);
         p->f64.f = zero;
-        StrHelper::copy(b + 0x2C, 0x20, p->label);
+        p->setLabel(b + 0x2C);
         p->kind = 0x51;
         for (n = 0; n < fn_80137C74(); n++) {
             if (fn_80016804(p->key, n) != 0) {
@@ -160,7 +187,7 @@ extern "C" void fn_80009DC8(void *arg0) {
                 p->bits.raw = (p->bits.raw & 0xFC) | (n & 3);
             }
         }
-        StrHelper::copy(a + 8, 0x40, p->name);
+        COPY_STR(p->name, a + 8, 0x40);
     }
 
     if ((*(u32 *)((u8 *)arg0 + 0x3E8)) & 0x1000) {
@@ -173,8 +200,8 @@ extern "C" void fn_80009DC8(void *arg0) {
         ListEntry_Cpp tmp;
         s32 j;
         tmp.kind = 0x54;
-        StrHelper::copy(lbl_80558A08, 0x40, tmp.name);
-        StrHelper::copy(lbl_80558A10, 0x20, tmp.label);
+        COPY_STR(tmp.name, lbl_80558A08, 0x40);
+        COPY_STR(tmp.label, lbl_80558A10, 0x20);
         tmp.key = -0x1F;
         tmp.key2 = -0x1F;
         tmp.bits.raw = 0;
@@ -185,9 +212,10 @@ extern "C" void fn_80009DC8(void *arg0) {
             *e = tmp;
             e->key2 = r;
             char *b2 = fn_80016544(r);
-            StrHelper::copy(b2 + 0x2C, 0x20, e->label);
+            COPY_STR(e->label, b2 + 0x2C, 0x20);
         }
     }
+#undef COPY_STR
 }
 #pragma pop
 
