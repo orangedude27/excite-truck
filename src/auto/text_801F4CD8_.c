@@ -280,7 +280,7 @@ __declspec(section ".sdata") extern char gPropColor[];
  __declspec(section ".sdata") extern char gPropUr[];
  __declspec(section ".sdata") extern char gPropLl[];
  __declspec(section ".sdata") extern char gPropLr[];
- extern float lbl_80562FB0;
+ extern float constOne;
  extern float lbl_80562FB8;
  extern void buildClothCornerVertex(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *);
 extern float lbl_80562FB4;
@@ -325,7 +325,7 @@ extern "C" void buildClothCornerVertex(Vertex_801F4F9C *vertex, DummyObj_801F4F9
   Vec2_801F4F9C uv;
   Vec2_801F4F9C cornerUV = corner->d13(gPropUv);
   *(double *)&uv = *(double *)&cornerUV;
-  Vec3_801F4F9C color = corner->d12(gPropColor, make_vec3_801F4F9C(lbl_80562FB0, lbl_80562FB0, lbl_80562FB0));
+  Vec3_801F4F9C color = corner->d12(gPropColor, make_vec3_801F4F9C(constOne, constOne, constOne));
   unsigned char blue;
   unsigned char green;
   int red;
@@ -866,7 +866,7 @@ void fn_801F639C(void *arg0) {
 #pragma scheduling invalid_target
 void fn_801F63F0(void *arg0, float *arg1, float arg2)
 {
-  extern float lbl_80562FB0;
+  extern float constOne;
   extern float lbl_80562FD4;
   extern float lbl_80562FD8;
   float a;
@@ -886,7 +886,7 @@ void fn_801F63F0(void *arg0, float *arg1, float arg2)
   void *q;
   i = 0;
   off = arg2 * 0;
-  x = lbl_80562FB0 - arg2;
+  x = constOne - arg2;
   t = lbl_80562FD8;
   a = arg1[0];
   b = arg1[1];
@@ -930,7 +930,7 @@ void fn_801F63F0(void *arg0, float *arg1, float arg2)
   *((int *) (((char *) arg0) + 8)) = r4;
 }
 #pragma scheduling on
-extern float lbl_80562FB0;
+extern float constOne;
 extern float lbl_80562FD4;
 extern float lbl_80562FD8;
 #pragma scheduling invalid_target
@@ -962,7 +962,7 @@ void fn_801F64E4(void *arg0, float *arg1, float arg2)
   r7 = 0;
   r6 = 0;
   f9 = lbl_80562FD4 - arg2;
-  f10 = -(lbl_80562FB0 - arg2);
+  f10 = -(constOne - arg2);
   p4 = arg1;
   while (r7 < (*((int *) (((char *) arg0) + 0x10))))
   {
@@ -1970,6 +1970,6 @@ int fn_801F79F8(void) { return 3; }
 void fn_801F7A00(void) {
 
 }
-extern float lbl_80562FB0;
+extern float constOne;
 extern float lbl_80562FD4;
 extern float lbl_80562FD8;
