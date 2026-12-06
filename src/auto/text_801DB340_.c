@@ -111,24 +111,26 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     if (node == 0) {
         return 0;
     }
-    h = *(float *)(node + 0) + *(float *)(node + 4) * (float)*(unsigned short *)(((node + remX * 64) + remZ * 2) + 8);
+    h = *(float *)(node + 0) + *(float *)(node + 4) * (float)((unsigned short (*)[32])(node + 8))[remX][remZ];
     next = *(int *)(node + 0x890);
     if (next >= 0) {
         layer = *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810;
         while (layer != 0) {
+            float weight = terrainWeights[*(int *)(layer + 0x808)];
             next = *(int *)(layer + 0x80C);
-            h += (*(float *)(layer + 0) + *(float *)(layer + 4) * (float)*(unsigned short *)(((remX * 64 + remZ * 2) + layer) + 8)) * terrainWeights[*(int *)(layer + 0x808)];
+            h += weight * (*(float *)(layer + 0) + *(float *)(layer + 4) * (float)((unsigned short (*)[32])(layer + 8))[remX][remZ]);
             layer = next >= 0 ? *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810 : 0;
         }
     }
     sum = 0;
     type_p = *(unsigned char **)((char *)lbl_8055E990 + 0x30) + *(int *)(node + 0x810 + remZ * 4);
     for (;;) {
-        if (sum + type_p[1] > remX) {
+        int len = type_p[1];
+        if (sum + len > remX) {
             next = type_p[0];
             break;
         }
-        sum += type_p[1];
+        sum += len;
         type_p += 2;
     }
     if (next != 0xFF) {
@@ -287,7 +289,7 @@ extern int fn_801DB348(int, int, float *, int *, void *);
 int fn_801DB74C(int arg0, int arg1, float *arg2, int *arg3, void *arg4, void *arg5, float farg0, float farg1) {
     float grid[4][4];
     float sp8;
-    int i, j;
+    int j, i;
 
     if (!sample_tile(arg0, arg1, &sp8, arg3, arg4) &&
         !sample_tile(arg0 + 1, arg1, &sp8, arg3, arg4) &&
