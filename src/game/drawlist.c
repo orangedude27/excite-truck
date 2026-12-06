@@ -80,7 +80,7 @@ extern void *fn_8012A2D8(void *);
 extern int sScreenHeight;
 extern float lbl_80564F18;
 extern double lbl_80564F10;
-extern void fn_802D01E0(int, int, int);
+extern void gxSetViewportRect(int, int, int);
 extern float lbl_8055FC4C;
 extern float lbl_8055FC40;
 extern float lbl_8055D020;
@@ -413,7 +413,7 @@ void DrawList_setViewport(int x, int y, int width, int height) {
     gViewportY = (void *)y;
     gViewportHeight = (void *)height;
     gAspect = (float)width / (float)height;
-    fn_802D01E0(x, y, width);
+    gxSetViewportRect(x, y, width);
     fn_802CC518(width, gRightSlope);
 }
 #pragma pop

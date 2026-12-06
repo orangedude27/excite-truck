@@ -749,7 +749,7 @@ extern void GXSetBlendMode(int, int, int, int);
 extern void GXSetTevColorIn(int, int, int, int, int);
 extern void GXSetTevColorOp(int, int, int, int, int, int);
 extern void GXSetZCompLoc(int);
-extern void fn_802D01E0(int, int, int, int);
+extern void gxSetViewportRect(int, int, int, int);
 extern void fn_802D03F4(float *, float);
 extern void fn_802D0610(int);
 extern void fn_802D9230(void);
@@ -816,7 +816,7 @@ void fn_802CF850(void) {
     extern void fn_802D0160(unsigned char, unsigned char, unsigned char);
     extern void fn_802D007C(float);
     extern void fn_802D01B0(float *, float);
-    extern void fn_802D01E0(int, int, int, int);
+    extern void gxSetViewportRect(int, int, int, int);
     extern void fn_802D0368(float, float, float, float);
     extern void fn_802D03F4(float *, float);
     extern void fn_802D0610(int);
@@ -902,7 +902,7 @@ void fn_802CF850(void) {
     spC[1] = lbl_80564F90;
     spC[2] = lbl_80564F88;
     fn_802D01B0(spC, lbl_80564F8C);
-    fn_802D01E0(0, 0, sScreenWidth, sScreenHeight);
+    gxSetViewportRect(0, 0, sScreenWidth, sScreenHeight);
     fn_802D0368(lbl_80564F94, lbl_80564F98, lbl_80564F9C, lbl_80564F8C);
 
     sp18[0] = lbl_80564F8C; sp18[1] = lbl_80564F88; sp18[2] = lbl_80564F88; sp18[3] = lbl_80564F88;
@@ -1315,7 +1315,7 @@ void fn_802D2218(void);
 #pragma paired_single off
 #pragma scheduling invalid_target
 /* Sets the GX viewport/scissor rectangle (x, y, width, height), adjusting vertical position and height for the non-widescreen aspect when the widescreen flag is clear. */
-/* Set the GX viewport/scissor rectangle, adjusting vertical position and height for the non-widescreen aspect when the widescreen flag is clear. */ void fn_802D01E0(int viewportX, int viewportY, int viewportWidth, int viewportHeight) {
+/* Set the GX viewport/scissor rectangle, adjusting vertical position and height for the non-widescreen aspect when the widescreen flag is clear. */ void gxSetViewportRect(int viewportX, int viewportY, int viewportWidth, int viewportHeight) {
     if (gBoundTexObj == 0) {
         viewportY = (int)(lbl_80564F94 + ((lbl_80564FB8 * (float)viewportY) / lbl_80564FBC));
         viewportHeight = (int)(lbl_80564F94 + ((lbl_80564FB8 * (float)viewportHeight) / lbl_80564FBC));
@@ -2120,7 +2120,7 @@ extern double atan(double);
 #pragma processor 750
 /* Rebuild and upload the GX perspective projection from the camera settings in
  * the graphics parameter block gGxParams (+0x00 is the one-shot "the
- * projection needs updating" flag that fn_802D0368 and fn_802D01E0 set).  The
+ * projection needs updating" flag that fn_802D0368 and gxSetViewportRect set).  The
  * vertical FOV in radians at +0x0C is halved, taken through tan, divided by the
  * aspect (pixel aspect * the viewport aspect at +0x18 / the caller's aspect
  * width at +0x14) and brought back to full degrees for C_MTXPerspective with
