@@ -105,41 +105,42 @@ extern void fn_8023CBA4(void);
 struct A48Obj { s32 a48[5]; s32 a5c; s32 pad[4]; s32 a70[10]; s32 a98[64]; };
 struct Frame8023 { f32 fl[10]; s32 result; s32 argStruct[5]; struct A48Obj obj; s32 big[90]; };
 extern s32 lbl_8055B860;
-extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
+extern s32 runDescriptorUiFlow();
 #pragma push
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
-void fn_8023CBA4(void) {
-    s32 data[20];
-    s32 c6 = 6;
-    s32 csda = (s32)&lbl_8055B860;
-    s32 c0 = 0;
-    s32 cm1 = -1;
-    s32 c1b = 0x1B;
-    s32 cm2 = -2;
-    s32 cd = 0xD;
-    s32 *v = lbl_802FA090;
-    data[6] = c6;
-    data[5] = csda;
-    data[7] = c0;
-    data[8] = cm1;
-    data[9] = c1b;
-    data[11] = c6;
-    data[10] = csda;
-    data[12] = c0;
-    data[13] = cm2;
-    data[14] = cd;
-    data[15] = lbl_804987A0[0];
-    data[16] = lbl_804987A0[1];
-    data[17] = lbl_804987A0[2];
-    data[18] = lbl_804987A0[3];
-    data[19] = lbl_804987A0[4];
-    data[0] = v[0];
-    data[2] = v[2];
-    data[3] = v[3];
-    data[4] = v[4];
-    data[1] = (s32)&data[5];
-    runDescriptorUiFlow(data, -999, -999, 1, v[4], v[3], v[2], v[0]);
+void fn_8023CBA4(void)
+{
+  s32 data[20];
+  s32 c6 = 6;
+  s32 csda = (s32) (&lbl_8055B860);
+  s32 c0 = 0;
+  s32 cm1 = -1;
+  s32 c1b = 0x1B;
+  s32 cm2 = -2;
+  s32 cd = 0xD;
+  s32 *v = lbl_802FA090;
+  s32 temp;
+  data[5] = csda;
+  data[6] = c6;
+  data[7] = c0;
+  data[8] = cm1;
+  data[9] = c1b;
+  data[11] = c6;
+  data[12] = c0;
+  data[10] = csda;
+  data[13] = cm2;
+  data[14] = cd;
+  data[15] = lbl_804987A0[0];
+  data[16] = lbl_804987A0[1];
+  data[17] = lbl_804987A0[2];
+  data[18] = lbl_804987A0[3];
+  data[19] = lbl_804987A0[4];
+  data[0] = v[0];
+  data[2] = v[2];
+  data[3] = v[3];
+  data[4] = v[4];
+  data[1] = (s32) (&data[5]);
+  fn_802146BC(data, -999, -999, 1);
 }
 #pragma pop
 void fn_8023CC84(char *arg0) {
