@@ -715,7 +715,7 @@ static void stateCheckID(void) {
     }
 }
 
-static void cbForStateReadingTOC(u32 intType) {
+/* DVD interrupt callback after the game TOC has been read: on transfer complete it publishes the TOC buffer and continues with the partition info, otherwise dispatches the timeout/security/error states. */ static void cbForStateReadingTOC(u32 intType) {
     StampIntType(intType);
 
     if (intType == DVD_INTTYPE_TIME) {
