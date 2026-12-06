@@ -2162,61 +2162,79 @@ extern "C" void fn_8029B274(void *arg0, float *c, unsigned char arg2, void *arg3
 }
 #pragma pop
 
-#pragma push
-#pragma processor 750
-extern "C" void fn_8029B43C(void *arg0, void *entry, unsigned char arg2, float f, float, float, float, float) {
-    float *p = (float *)entry;
-    float v[12];
-    float sp14, sp10, spC, sp8;
-    float neg, h, a, b, c;
-    float neg2, h2, a2, b2, c2;
-
-    fn_8029B138(arg0, arg2, &sp14, &sp10, &spC, &sp8);
-    neg = -f;
-    a = p[6];
-    b = p[7];
-    c = p[8];
-    h = lbl_8056460C * f;
-    v[0] = p[9] + a * neg;
-    v[1] = p[10] + b * neg;
-    v[2] = p[11] + c * neg;
-    v[3] = v[0] + p[3] * h;
-    v[4] = v[1] + p[4] * h;
-    v[5] = v[2] + p[5] * h;
-    v[6] = v[0] + a * h;
-    v[7] = v[1] + b * h;
-    v[8] = v[2] + c * h;
-    v[9] = v[3] + a * h;
-    v[10] = v[4] + b * h;
-    v[11] = v[5] + c * h;
-    fn_802C8E00(0xC0FFFFFF, 0, v[0], v[1], v[2], sp14, spC);
-    fn_802C8E00(0xC0FFFFFF, 0, v[3], v[4], v[5], sp10, spC);
-    fn_802C8E00(0xC0FFFFFF, 1, v[6], v[7], v[8], sp14, sp8);
-    fn_802C8E00(0xC0FFFFFF, 1, v[9], v[10], v[11], sp10, sp8);
-
-    neg2 = -f;
-    a2 = p[0];
-    b2 = p[1];
-    c2 = p[2];
-    h2 = lbl_8056460C * f;
-    v[0] = p[9] + a2 * neg2;
-    v[1] = p[10] + b2 * neg2;
-    v[2] = p[11] + c2 * neg2;
-    v[3] = v[0] + p[3] * h2;
-    v[4] = v[1] + p[4] * h2;
-    v[5] = v[2] + p[5] * h2;
-    v[6] = v[0] + a2 * h2;
-    v[7] = v[1] + b2 * h2;
-    v[8] = v[2] + c2 * h2;
-    v[9] = v[3] + a2 * h2;
-    v[10] = v[4] + b2 * h2;
-    v[11] = v[5] + c2 * h2;
-    fn_802C8E00(0xC0FFFFFF, 0, v[0], v[1], v[2], sp14, spC);
-    fn_802C8E00(0xC0FFFFFF, 0, v[3], v[4], v[5], sp10, spC);
-    fn_802C8E00(0xC0FFFFFF, 1, v[6], v[7], v[8], sp14, sp8);
-    fn_802C8E00(0xC0FFFFFF, 1, v[9], v[10], v[11], sp10, sp8);
+static inline void drawPt_8029B43C(int color, int flag, const float *pos, float u, float v)
+{
+  fn_802C8E00(color, flag, pos[0], pos[1], pos[2], u, v);
 }
-#pragma pop
+
+#pragma push
+#pragma processor 603
+extern "C" void fn_8029B43C(void *arg0, void *entry, unsigned char arg2, float f, float, float, float, float)
+{
+  float b;
+  float h;
+  float *p = (float *) entry;
+  float v[12];
+  float sp14;
+  float sp10;
+  float spC;
+  float sp8;
+  float neg;
+  float a;
+  float b2;
+  float c;
+  float neg2;
+  float h2;
+  float a2;
+  float c2;
+  float temp;
+  float temp2;
+  fn_8029B138(arg0, arg2, &sp14, &sp10, &spC, &sp8);
+  temp = -f;
+  neg = temp;
+  a = p[6];
+  temp2 = p[9] + (a * neg);
+  b = p[7];
+  c = p[8];
+  v[1] = p[10] + (b * neg);
+  h = lbl_8056460C * f;
+  v[0] = temp2;
+  v[2] = p[11] + (c * neg);
+  v[3] = v[0] + (p[3] * h);
+  v[4] = v[1] + (((0, p[4])) * h);
+  v[5] = v[2] + (p[5] * h);
+  v[6] = v[0] + (a * h);
+  v[7] = v[1] + (b * h);
+  v[8] = v[2] + (c * h);
+  v[9] = v[3] + (a * h);
+  v[10] = v[4] + (b * h);
+  v[11] = v[5] + (c * h);
+  fn_802C8E00(0xC0FFFFFF, 0, v[0], v[1], v[2], sp14, spC);
+  fn_802C8E00(0xC0FFFFFF, 0, v[3], v[4], v[5], sp10, spC);
+  fn_802C8E00(0xC0FFFFFF, 1, v[6], v[7], v[8], sp14, sp8);
+  fn_802C8E00(0xC0FFFFFF, 1, v[9], v[10], v[11], sp10, (0, sp8));
+  neg2 = -f;
+  a2 = p[0];
+  b2 = p[1];
+  c2 = p[2];
+  v[0] = p[9] + (a2 * neg2);
+  h2 = lbl_8056460C * f;
+  v[1] = p[10] + (b2 * neg2);
+  v[2] = p[11] + (c2 * neg2);
+  v[3] = v[0] + (p[3] * h2);
+  v[4] = v[1] + (p[4] * h2);
+  v[5] = v[2] + (p[5] * h2);
+  v[6] = v[0] + (a2 * h2);
+  v[7] = v[1] + (b2 * h2);
+  v[8] = v[2] + (c2 * h2);
+  v[9] = v[3] + (a2 * h2);
+  v[10] = v[4] + (b2 * h2);
+  v[11] = v[5] + (c2 * h2);
+  fn_802C8E00(0xC0FFFFFF, 0, v[0], v[1], v[2], sp14, spC);
+  fn_802C8E00(0xC0FFFFFF, 0, v[3], v[4], v[5], sp10, spC);
+  fn_802C8E00(0xC0FFFFFF, 1, v[6], v[7], v[8], sp14, sp8);
+  fn_802C8E00(0xC0FFFFFF, 1, v[9], v[10], v[11], sp10, sp8);
+}
 /* One 0x38-byte drawing slot per track of the note renderer: the object the
  * drawNoteSprites / fn_8029B824 / fn_8029BA0C family walks starts with an array
  * of these, getTrackCount() of them, one per track. */
