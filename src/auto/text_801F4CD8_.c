@@ -204,7 +204,9 @@ extern char lbl_8033ADD4[];
 extern char lbl_8033ADE8[];
 
 #pragma cplusplus on
-class DummyObj_801F4F9C {
+/* Property object for one cloth corner marker ("ul"/"ur"/"ll"/"lr"):
+   vector-property getters used by buildClothCornerVertex. */
+class ClothCornerObj {
 public:
     virtual void d0();
     virtual void d1();
@@ -221,6 +223,7 @@ public:
     virtual Vec3_801F4F9C d12(const char *, Vec3_801F4F9C);
     virtual Vec2_801F4F9C d13(const char *);
 };
+typedef ClothCornerObj DummyObj_801F4F9C;
 class DummyObj_801F7280 {
 public:
   virtual void d0();
