@@ -1265,184 +1265,188 @@ void fn_80293EB0(void* arg0) {
     }
 }
 
-void updateTerrainChunks(void *arg0)
+/* Advances every chunk record of the "ter" chunk system one frame (called by
+ * fn_80293AF4, the "ter" effect's calc virtual): drag scales velocities by
+ * 1 - 0.2*dt and the effect's grav_f (+0x04) pulls vy down.  Chunks aged in
+ * [0,5) are integrated and compacted to the front of the record list; the new
+ * count lands at +0x4C2C.  Mode-2 chunks fly and probe the ground
+ * (fn_801E9E78), get pushed back by the hit plane (fn_80292BA8), pick a new
+ * template at random, and land (mode 1, age reset) when barely moving; mode-3
+ * chunks fly straight; anything else (landed) sinks slowly for two seconds and
+ * then expires. */
+void updateTerrainChunks(void *effect)
 {
-  struct Vec3
-  {
-    float x;
-    float y;
-    float z;
-  };
-  struct Tpl
-  {
-    struct Vec3 a;
-    struct Vec3 b;
-    struct Vec3 c;
-  };
-  struct Rec
-  {
-    struct Tpl tpl;
-    struct Vec3 pos;
-    struct Vec3 vel;
-    float age;
-    short idx;
-    unsigned char pad0[2];
-    int mode;
-    unsigned char b48;
-    unsigned char type;
-    unsigned char b4a;
-    unsigned char pad1;
-  };
-  extern void fn_801E9DD4(void *, void *, float, float);
-  extern void fn_801E9DD8(void);
-  extern int fn_80292BA8(float *, float *, float *, float *);
-  extern float lbl_805644D4;
-  extern float lbl_805644D8;
-  extern float lbl_805644F8;
-  extern float lbl_805644FC;
-  extern float lbl_80564500;
-  extern float lbl_80564504;
-  extern float lbl_80564508;
-  extern void *lbl_8055C958;
-  extern void *lbl_8055C964;
-  extern unsigned char lbl_804B4030[];
-
-  float dt;
-  float scale;
-  float ageDt;
-  float scale2;
-  struct Rec *cur;
-  struct Rec *out;
-  int kept;
-  int iter;
-
-  dt = fn_801E7E24(arg0);
-  scale2 = 0.2f * dt;
-  scale = 1.0f - scale2;
-  fn_801E9DD4(lbl_8055C958, lbl_8055C964, scale2, 0.2f);
-  cur = (struct Rec *) (((unsigned char *) arg0) + 0x2C);
-  kept = 0;
-  iter = 0;
-  out = cur;
-  for (; iter < *((int *) (((unsigned char *) arg0) + 0x4C2C)); iter++, cur++)
-  {
-    float age = cur->age;
-    unsigned char type;
-    int mode;
-    float gravTerm;
-    struct Vec3 vel;
-    struct Vec3 pos;
-    struct Vec3 nextPos;
-    float par[3];
-    int zeroI;
-    short entry;
-    int r0;
-    struct Tpl *src;
-
-    if (age < 0.0f || age >= 5.0f)
+    struct Vec3
     {
-      continue;
-    }
-
-    ageDt = age + dt;
-    mode = cur->mode;
-    type = cur->type;
-    vel.x = cur->vel.x * scale;
-    vel.y = cur->vel.y * scale;
-    vel.z = cur->vel.z * scale;
-    vel.y -= (9.81f * dt) * (*((float *) (((unsigned char *) arg0) + 4)));
-    pos = cur->pos;
-    entry = cur->idx;
-
-    if (mode == 2)
+        float x;
+        float y;
+        float z;
+    };
+    /* A chunk's 3x3 rotation matrix, stored as three row vectors. */
+    struct RotMat
     {
-      pos.x += vel.x * dt;
-      pos.y += vel.y * dt;
-      pos.z += vel.z * dt;
-      nextPos = pos;
-      par[0] = 0.0f;
-      par[1] = 1.0f;
-      par[2] = 0.0f;
-      zeroI = 0;
-      if (fn_801E9E78(&entry, &nextPos, par, &zeroI) != 0)
-      {
-        if (fn_80292BA8((float *) &pos, (float *) &vel, (float *) &nextPos, par) != 0)
+        struct Vec3 a;
+        struct Vec3 b;
+        struct Vec3 c;
+    };
+    /* One terrain-debris chunk: records start at effect+0x2C, stride 0x4C,
+     * live count is the s32 at effect+0x4C2C. */
+    struct Chunk
+    {
+        struct RotMat rot;         /* +0x00 rotation matrix */
+        struct Vec3 pos;           /* +0x24 position */
+        struct Vec3 vel;           /* +0x30 velocity */
+        float age;                 /* +0x3C seconds alive */
+        short idx;                 /* +0x40 entry passed through the collision query */
+        unsigned char pad0[2];
+        int mode;                  /* +0x44 1=landed, 2=flying with collision, 3=flying straight */
+        unsigned char modelSlot;   /* +0x48 which of the effect's chunk models to draw */
+        unsigned char type;        /* +0x49 template index into lbl_804B4030 */
+        unsigned char b4a;
+        unsigned char pad1;
+    };
+    extern void fn_801E9DD4(void *, void *, float, float); /* empty stub in the ROM */
+    extern void fn_801E9DD8(void);                         /* empty stub in the ROM */
+    extern int fn_80292BA8(float *, float *, float *, float *); /* pushes pos/vel off the plane (arg2 point, arg3 normal) */
+    extern void *lbl_8055C958;
+    extern void *lbl_8055C964;
+    extern unsigned char lbl_804B4030[]; /* template table: 6 entries, stride 0x34, rotation matrix at +0x10 */
+
+    float dt;
+    float scale;
+    float ageDt;
+    float scale2;
+    struct Chunk *cur;
+    struct Chunk *out;
+    int kept;
+    int iter;
+
+    dt = fn_801E7E24(effect);
+    scale2 = 0.2f * dt;
+    scale = 1.0f - scale2;
+    fn_801E9DD4(lbl_8055C958, lbl_8055C964, scale2, 0.2f);
+    cur = (struct Chunk *) (((unsigned char *) effect) + 0x2C);
+    kept = 0;
+    iter = 0;
+    out = cur;
+    for (; iter < *((int *) (((unsigned char *) effect) + 0x4C2C)); iter++, cur++)
+    {
+        float age = cur->age;
+        unsigned char type;
+        int mode;
+        struct Vec3 vel;
+        struct Vec3 pos;
+        struct Vec3 nextPos;
+        float par[3];
+        int zeroI;
+        short entry;
+        int r0;
+        struct RotMat *src;
+
+        if (age < 0.0f || age >= 5.0f)
         {
-          type = (unsigned char) ((int (*)(int)) fn_80287B5C)(6);
-          if (vel.y < 0.2f)
-          {
-            ageDt = 0.0f;
-            mode = 1;
-          }
+            continue;   /* never spawned or fully expired */
         }
-      }
-      else
-      {
-        mode = 3;
-      }
-    }
-    else if (mode == 3)
-    {
-      pos.x += vel.x * dt;
-      pos.y += vel.y * dt;
-      pos.z += vel.z * dt;
-    }
-    else
-    {
-      if (ageDt < 2.0f)
-      {
-        if (ageDt > 0.0f)
+
+        ageDt = age + dt;
+        mode = cur->mode;
+        type = cur->type;
+        vel.x = cur->vel.x * scale;
+        vel.y = cur->vel.y * scale;
+        vel.z = cur->vel.z * scale;
+        vel.y -= (9.81f * dt) * (*((float *) (((unsigned char *) effect) + 4)));
+        pos = cur->pos;
+        entry = cur->idx;
+
+        if (mode == 2)
         {
-          pos.y -= dt * 0.0762f;
+            pos.x += vel.x * dt;
+            pos.y += vel.y * dt;
+            pos.z += vel.z * dt;
+            nextPos = pos;
+            par[0] = 0.0f;
+            par[1] = 1.0f;
+            par[2] = 0.0f;
+            zeroI = 0;
+            if (fn_801E9E78(&entry, &nextPos, par, &zeroI) != 0)
+            {
+                if (fn_80292BA8((float *) &pos, (float *) &vel, (float *) &nextPos, par) != 0)
+                {
+                    type = (unsigned char) ((int (*)(int)) fn_80287B5C)(6); /* new template, drawn at random */
+                    if (vel.y < 0.2f)
+                    {
+                        ageDt = 0.0f;
+                        mode = 1;   /* settled on the ground */
+                    }
+                }
+            }
+            else
+            {
+                mode = 3;   /* left the ground: fly straight, no more collision probes */
+            }
         }
-        vel.x = 0.0f;
-        vel.y = 0.0f;
-        vel.z = 0.0f;
-      }
-      else
-      {
-        continue;
-      }
+        else if (mode == 3)
+        {
+            pos.x += vel.x * dt;
+            pos.y += vel.y * dt;
+            pos.z += vel.z * dt;
+        }
+        else
+        {
+            if (ageDt < 2.0f)
+            {
+                if (ageDt > 0.0f)
+                {
+                    pos.y -= dt * 0.0762f;   /* a landed chunk sinks slowly */
+                }
+                vel.x = 0.0f;
+                vel.y = 0.0f;
+                vel.z = 0.0f;
+            }
+            else
+            {
+                continue;   /* two seconds after landing: remove */
+            }
+        }
+
+        out->pos.x = pos.x;
+        out->pos.y = pos.y;
+        out->pos.z = pos.z;
+        r0 = 0;
+        if (mode == 2)
+        {
+            goto set_r0;
+        }
+        if (mode == 3)
+        {
+            set_r0:
+            r0 = 1;
+        }
+        if (r0)
+        {
+            src = (struct RotMat *) ((((unsigned char *) lbl_804B4030) + (type * 0x34)) + 0x10);
+        }
+        else
+        {
+            src = &cur->rot;
+        }
+        kept++;
+        out->rot.a = src->a;
+        out->rot.b = src->b;
+        out->rot.c = src->c;
+        out->vel.x = vel.x;
+        out->vel.y = vel.y;
+        out->vel.z = vel.z;
+        out->age = ageDt;
+        out->idx = entry;
+        out->mode = mode;
+        out->modelSlot = cur->modelSlot;
+        out->type = type;
+        out++;
     }
 
-    out->pos.x = pos.x;
-    out->pos.y = pos.y;
-    out->pos.z = pos.z;
-    r0 = 0;
-    if (mode == 2)
-    {
-      goto set_r0;
-    }
-    if (mode == 3)
-    {
-      set_r0:
-      r0 = 1;
-    }
-    if (r0)
-    {
-      src = (struct Tpl *) ((((unsigned char *) lbl_804B4030) + (type * 0x34)) + 0x10);
-    }
-    else
-    {
-      src = &cur->tpl;
-    }
-    kept++;
-    out->tpl.a = src->a;
-    out->tpl.b = src->b;
-    out->tpl.c = src->c;
-    out->vel.x = vel.x;
-    out->vel.y = vel.y;
-    out->vel.z = vel.z;
-    out->age = ageDt;
-    out->idx = entry;
-    out->mode = mode;
-    out->b48 = cur->b48;
-    out->type = type;
-    out++;
-  }
-
-  *((int *) (((unsigned char *) arg0) + 0x4C2C)) = kept;
-  fn_801E9DD8();
+    *((int *) (((unsigned char *) effect) + 0x4C2C)) = kept;
+    fn_801E9DD8();
 }
 
 #pragma cplusplus on
