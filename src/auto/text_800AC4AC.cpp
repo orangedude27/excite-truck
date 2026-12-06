@@ -578,7 +578,6 @@ extern "C" void *fn_800C4B8C(s32);
 extern "C" u32 lbl_802EEF40[];
 extern "C" s32 readFat12ClusterEntry(void *, s32, s32 *);
 extern "C" s32 fn_800AFE14(void *, s32, s32 *);
-extern "C" s32 fn_800B0258(void *, s32, s32 *);
 extern "C" s32 readFat32ClusterEntry(void *, s32, s32 *);
 extern "C" s32 parseAudioStreamHeader(void *, s32, s32);
 extern "C" void fn_800C3960(s32 *, s32 *, u32, s16 *, u32, s32);
