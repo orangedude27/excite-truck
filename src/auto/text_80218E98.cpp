@@ -8715,78 +8715,89 @@ extern f32 lbl_80563578;
 #pragma scheduling invalid_target
 extern "C" void drawTabItemSlider(void *arg0)
 {
+  /* Draws this tab-item slider widget: first the entry dots (art picture 0 before
+   * each dot, picture 1 stretched to the entry's text width and picture 2 after it)
+   * starting at the widget's screen position, then the filled track (picture 5)
+   * between its two end arrows (pictures 3 and 4) with the current entry's label
+   * centred on it, and the border art set around the whole thing.
+   *   +0x244 u8   nonzero: the position is already centred, skip screenToCentered
+   *   +0x248      string table holding the entries (count and last index)
+   *   +0x24C      label override for the track; 0 = use the last entry's glyph
+   *   +0x250      font the entries are measured and drawn with
+   *   +0x254      art set of the dots, arrows and track
+   *   +0x258      art set of the border */
   if ((((*((s32 *) (((u8 *) arg0) + 0x250))) == 0) || ((*((s32 *) (((u8 *) arg0) + 0x254))) == 0)) || ((*((s32 *) (((u8 *) arg0) + 0x258))) == 0)) return;
   {
-    f32 duration = getPictureWidth(*((s32 *) (((u8 *) arg0) + 0x254)), 0);
-    f32 initial = getPictureWidth(*((s32 *) (((u8 *) arg0) + 0x254)), 2);
-    f32 radius = getPictureHeight(*((s32 *) (((u8 *) arg0) + 0x254)), 1);
-    s32 lastIndex = fn_8022DD88(*((s32 *) (((u8 *) arg0) + 0x248)));
-    f32 negRadius = -radius;
-    f32 spC = -259.0f;
-    f32 sp8 = 207.0f;
+    f32 dotWidth = getPictureWidth(*((s32 *) (((u8 *) arg0) + 0x254)), 0);
+    f32 gapWidth = getPictureWidth(*((s32 *) (((u8 *) arg0) + 0x254)), 2);
+    f32 dotHeight = getPictureHeight(*((s32 *) (((u8 *) arg0) + 0x254)), 1);
+    s32 lastEntry = fn_8022DD88(*((s32 *) (((u8 *) arg0) + 0x248)));
+    f32 negDotHeight = -dotHeight;
+    f32 rowX = -259.0f;
+    f32 rowY = 207.0f;
     if ((*((u8 *) (((u8 *) arg0) + 0x244))) == 0)
     {
-      screenToCentered(&spC, &sp8, *((s32 *) (((u8 *) arg0) + 4)), *((s32 *) (((u8 *) arg0) + 8)));
-      spC -= -32.0f;
-      sp8 -= negRadius;
+      screenToCentered(&rowX, &rowY, *((s32 *) (((u8 *) arg0) + 4)), *((s32 *) (((u8 *) arg0) + 8)));
+      rowX -= -32.0f;
+      rowY -= negDotHeight;
     }
-    s32 count = fn_8022DD80(*((s32 *) (((u8 *) arg0) + 0x248)));
-    bool flag = (count > 1);
-    f32 progress = 2.0f + spC;
-    if (flag)
+    s32 entryCount = fn_8022DD80(*((s32 *) (((u8 *) arg0) + 0x248)));
+    bool multiEntry = (entryCount > 1);
+    f32 dotX = 2.0f + rowX;
+    if (multiEntry)
     {
-      for (s32 index = 0; index < count; index++)
+      for (s32 index = 0; index < entryCount; index++)
       {
-        bool isLast = (index == lastIndex);
+        bool isLastEntry = (index == lastEntry);
         s32 glyph = fn_8022DD90(*((s32 *) (((u8 *) arg0) + 0x248)), index);
-        f32 width = getTextWidth(*((s32 *) (((u8 *) arg0) + 0x250)), glyph, 1.0f);
-        f32 charWidth = (0.0f > width) ? 0.0f : width;
-        f32 y = sp8;
-        drawPicture(*((s32 *) (((u8 *) arg0) + 0x254)), 0, progress, y, 0.0f);
-        progress += duration;
-        drawPictureScaled(*((s32 *) (((u8 *) arg0) + 0x254)), 1, -1, progress, y, 0.0f, charWidth, radius);
-        f32 textX = progress + (charWidth / 2.0f);
-        f32 textY = y - (radius / 2.0f);
-        drawTextLine((char *) glyph, *((s32 *) (((u8 *) arg0) + 0x250)), (isLast) ? (-1) : (0xFF707070), 0x14, textX, textY, 1.0f, 0.0f, 1.0f);
-        progress += charWidth;
-        drawPicture(*((s32 *) (((u8 *) arg0) + 0x254)), 2, progress, y, 0.0f);
-        progress += 9.0f + initial;
+        f32 glyphWidth = getTextWidth(*((s32 *) (((u8 *) arg0) + 0x250)), glyph, 1.0f);
+        f32 entryWidth = (0.0f > glyphWidth) ? 0.0f : glyphWidth;
+        f32 y = rowY;
+        drawPicture(*((s32 *) (((u8 *) arg0) + 0x254)), 0, dotX, y, 0.0f);
+        dotX += dotWidth;
+        drawPictureScaled(*((s32 *) (((u8 *) arg0) + 0x254)), 1, -1, dotX, y, 0.0f, entryWidth, dotHeight);
+        f32 textX = dotX + (entryWidth / 2.0f);
+        f32 textY = y - (dotHeight / 2.0f);
+        drawTextLine((char *) glyph, *((s32 *) (((u8 *) arg0) + 0x250)), (isLastEntry) ? (-1) : (0xFF707070), 0x14, textX, textY, 1.0f, 0.0f, 1.0f);
+        dotX += entryWidth;
+        drawPicture(*((s32 *) (((u8 *) arg0) + 0x254)), 2, dotX, y, 0.0f);
+        dotX += 9.0f + gapWidth;
       }
     }
-    f32 endPos = -32.0f + spC;
-    f32 negTop = sp8 + negRadius;
-    f32 virtualPos;
-    f32 remaining;
-    f32 phase3Pos;
-    f32 width5;
-    f32 finalX;
-    f32 offset3;
-    f32 topAdjusted;
-    virtualPos = (f32) ((VfObj *) arg0)->vf28();
-    topAdjusted = (sp8 - radius) - 7.0f;
-    offset3 = getPictureWidth(*((s32 *) (((u8 *) arg0) + 0x254)), 3);
-    f32 offset4 = getPictureWidth(*((s32 *) (((u8 *) arg0) + 0x254)), 4);
-    f32 padding = (flag) ? (offset3 + offset4) : 0.0f;
-    remaining = virtualPos - padding;
-    width5 = getPictureHeight(*((s32 *) (((u8 *) arg0) + 0x254)), 5);
-    ((void (*)(f32, f32, f32, f32)) fn_80227880)(endPos, sp8 - radius, virtualPos, (f32) ((*((s32 *) (((u8 *) arg0) + 0x10))) - (*((s32 *) (((u8 *) arg0) + 8)))));
-    phase3Pos = endPos;
-    if (flag)
+    f32 trackX = -32.0f + rowX;
+    f32 trackBottom = rowY + negDotHeight;
+    f32 fillWidth;
+    f32 trackWidth;
+    f32 penX;
+    f32 trackHeight;
+    f32 labelX;
+    f32 leftArrowWidth;
+    f32 trackY;
+    fillWidth = (f32) ((VfObj *) arg0)->vf28();
+    trackY = (rowY - dotHeight) - 7.0f;
+    leftArrowWidth = getPictureWidth(*((s32 *) (((u8 *) arg0) + 0x254)), 3);
+    f32 rightArrowWidth = getPictureWidth(*((s32 *) (((u8 *) arg0) + 0x254)), 4);
+    f32 arrowsWidth = (multiEntry) ? (leftArrowWidth + rightArrowWidth) : 0.0f;
+    trackWidth = fillWidth - arrowsWidth;
+    trackHeight = getPictureHeight(*((s32 *) (((u8 *) arg0) + 0x254)), 5);
+    ((void (*)(f32, f32, f32, f32)) fn_80227880)(trackX, rowY - dotHeight, fillWidth, (f32) ((*((s32 *) (((u8 *) arg0) + 0x10))) - (*((s32 *) (((u8 *) arg0) + 8)))));
+    penX = trackX;
+    if (multiEntry)
     {
-      drawPicture(*((s32 *) (((u8 *) arg0) + 0x254)), 3, endPos, topAdjusted, 0.0f);
-      phase3Pos = endPos + offset3;
+      drawPicture(*((s32 *) (((u8 *) arg0) + 0x254)), 3, trackX, trackY, 0.0f);
+      penX = trackX + leftArrowWidth;
     }
-    drawPictureScaled(*((s32 *) (((u8 *) arg0) + 0x254)), 5, -1, phase3Pos, topAdjusted, 0.0f, remaining, width5);
-    finalX = phase3Pos + (0.5f * remaining);
-    s32 text = *((s32 *) (((u8 *) arg0) + 0x24C));
-    text = (text != 0) ? text : fn_8022DD90(*((s32 *) (((u8 *) arg0) + 0x248)), lastIndex);
-    drawTextLine((char *) text, *((s32 *) (((u8 *) arg0) + 0x250)), -1, 0x14, finalX, (5.0f + topAdjusted) - (0.5f * width5), 1.2f, 0.0f, 1.0f);
-    if (flag)
+    drawPictureScaled(*((s32 *) (((u8 *) arg0) + 0x254)), 5, -1, penX, trackY, 0.0f, trackWidth, trackHeight);
+    labelX = penX + (0.5f * trackWidth);
+    s32 label = *((s32 *) (((u8 *) arg0) + 0x24C));
+    label = (label != 0) ? label : fn_8022DD90(*((s32 *) (((u8 *) arg0) + 0x248)), lastEntry);
+    drawTextLine((char *) label, *((s32 *) (((u8 *) arg0) + 0x250)), -1, 0x14, labelX, (5.0f + trackY) - (0.5f * trackHeight), 1.2f, 0.0f, 1.0f);
+    if (multiEntry)
     {
-      phase3Pos += remaining;
-      drawPicture(*((s32 *) (((u8 *) arg0) + 0x254)), 4, phase3Pos, topAdjusted, 0.0f);
+      penX += trackWidth;
+      drawPicture(*((s32 *) (((u8 *) arg0) + 0x254)), 4, penX, trackY, 0.0f);
     }
-    drawBoxBorder(*((s32 *) (((u8 *) arg0) + 0x258)), endPos, negTop, virtualPos, (f32) ((*((s32 *) (((u8 *) arg0) + 0x10))) - (*((s32 *) (((u8 *) arg0) + 8)))));
+    drawBoxBorder(*((s32 *) (((u8 *) arg0) + 0x258)), trackX, trackBottom, fillWidth, (f32) ((*((s32 *) (((u8 *) arg0) + 0x10))) - (*((s32 *) (((u8 *) arg0) + 8)))));
   }
 }
 #pragma pop
