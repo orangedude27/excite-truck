@@ -283,6 +283,10 @@ ConsoleHandle Console_Create(void* buffer, u16 width, u16 height, u16 viewHeight
     return console;
 }
 
+// Writes str into the console's text buffer: '\n' starts a new line, '\t' is expanded
+// by PutTab_, everything else goes through PutChar_ (which reports the bytes it took).
+// Wraps when printXPos reaches the width, truncates the rest of the line when
+// attr bit 0 (word wrap off) is set, and stops once the screen is full (attr bit 1).
 static void PrintToBuffer_(ConsoleHandle console, u8 const* str) {
     u8* storePtr;
 
