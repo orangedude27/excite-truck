@@ -44,7 +44,7 @@ extern int transformToGXPosMtx(void *, void *);
   extern float lbl_80564F8C, lbl_80564F94, lbl_80564FCC, lbl_80564FDC;
   extern void *lbl_8055FDB0;
 extern int lbl_8055FE24;
-extern unsigned char lbl_804C9778[];
+extern unsigned char gGxParams[];
 extern double lbl_80564FB0;
 extern double fn_8002EF30(double);
 extern unsigned long tileCaptureIndex;
@@ -1321,13 +1321,13 @@ void fn_802D2218(void);
         viewportHeight = (int)(lbl_80564F94 + ((lbl_80564FB8 * (float)viewportHeight) / lbl_80564FBC));
     }
     fn_802D2218();
-    *(int *)(lbl_804C9778 + 0x1C) = viewportX;
-    *(int *)(lbl_804C9778 + 0x20) = viewportY;
-    *(int *)(lbl_804C9778 + 0x24) = viewportWidth;
-    *(int *)(lbl_804C9778 + 0x28) = viewportHeight;
-    lbl_804C9778[1] = 1;
-    lbl_804C9778[0] = 1;
-    *(float *)(lbl_804C9778 + 0x18) = (float)viewportWidth / (float)viewportHeight;
+    *(int *)(gGxParams + 0x1C) = viewportX;
+    *(int *)(gGxParams + 0x20) = viewportY;
+    *(int *)(gGxParams + 0x24) = viewportWidth;
+    *(int *)(gGxParams + 0x28) = viewportHeight;
+    gGxParams[1] = 1;
+    gGxParams[0] = 1;
+    *(float *)(gGxParams + 0x18) = (float)viewportWidth / (float)viewportHeight;
 }
 #pragma scheduling on
 #pragma paired_single reset
@@ -1337,15 +1337,15 @@ void fn_802D2218(void);
 #pragma scheduling on
 void HomeMenu_setFade(int arg0, signed char arg1) {
     typedef struct { unsigned char r, g, b, a; } Color4;
-    extern unsigned char lbl_804C9778[];
+    extern unsigned char gGxParams[];
     Color4 c;
-    lbl_804C9778[0x2d] = arg1;
-    lbl_804C9778[0x2c] = 1;
+    gGxParams[0x2d] = arg1;
+    gGxParams[0x2c] = 1;
     c = ((Color4 (*)(unsigned int))gxArgbToRgba)((unsigned int)arg0);
-    lbl_804C9778[0x31] = c.a;
-    lbl_804C9778[0x2e] = c.r;
-    lbl_804C9778[0x2f] = c.g;
-    lbl_804C9778[0x30] = c.b;
+    gGxParams[0x31] = c.a;
+    gGxParams[0x2e] = c.r;
+    gGxParams[0x2f] = c.g;
+    gGxParams[0x30] = c.b;
 }
 
 #pragma push
@@ -1355,11 +1355,11 @@ void HomeMenu_setFade(int arg0, signed char arg1) {
  * parameter block; cache tan(fovY/2) and mirror near/far into the depth record. */
 void fn_802D0368(float nearZ, float farZ, float fovY, float aspectWidth)
 {
-  register unsigned char *gfxParams = lbl_804C9778;
+  register unsigned char *gfxParams = gGxParams;
   register int flagValue = 1;
   float tanHalfFov;
   float halfFovScale = 0.5f;
-  lbl_804C9778[0] = flagValue;
+  gGxParams[0] = flagValue;
   *((float *) (gfxParams + 8)) = farZ;
   *((float *) (gfxParams + 0xc)) = fovY;
   *((float *) (gfxParams + 0x14)) = aspectWidth;
@@ -1475,50 +1475,83 @@ int fn_802D0514(void *source) {
     return next;
 }
 #pragma pop
-void fn_802D0610(int arg0) {
-    register int *rec32;
-    register unsigned char *rec8;
-    float tmp[12];
-
-    if ((unsigned)arg0 == (unsigned)lbl_8055FD8C) {
-        return;
+void fn_802D0610(int arg0)
+{
+  unsigned char *a;
+  int *rec32;
+  unsigned char *rec8;
+  float tmp[12];
+  if (((unsigned) arg0) == ((unsigned) lbl_8055FD8C))
+  {
+    return;
+  }
+  if (arg0 != 0)
+  {
+    int *d;
+    rec8 = ((unsigned char *) lbl_8055FDB0) + ((arg0 - 1) * 0x4C);
+    rec32 = (int *) rec8;
+    d = (int *) lbl_804C5690;
+    {
+      int t1, t0;
+      *(d++) = rec32[0];
+      *(d++) = rec32[1];
+      t0 = rec32[2]; t1 = rec32[3];
+      *(d++) = t0; *(d++) = t1;
+      t1 = rec32[4]; t0 = rec32[5];
+      *(d++) = t1; *(d++) = t0;
+      t0 = rec32[6]; t1 = rec32[7];
+      *(d++) = t0; *(d++) = t1;
+      *(d++) = rec32[8];
+      t0 = rec32[9]; t1 = rec32[10];
+      *(d++) = t0; *(d++) = t1;
+      *d = rec32[11];
     }
-    if (arg0 != 0) {
-        int *d;
-        unsigned char *a;
-        rec32 = (int *)((char *)lbl_8055FDB0 + (arg0 - 1) * 0x4C);
-        rec8 = (unsigned char *)rec32;
-        d = (int *)lbl_804C5690;
-        *d++ = rec32[0]; *d++ = rec32[1]; *d++ = rec32[2];
-        *d++ = rec32[3]; *d++ = rec32[4]; *d++ = rec32[5];
-        *d++ = rec32[6]; *d++ = rec32[7]; *d++ = rec32[8];
-        *d++ = rec32[9]; *d++ = rec32[10]; *d = rec32[11];
-        lbl_8055FD70 = 1;
-        a = (unsigned char *)&lbl_804C97D0;
-        *a++ = rec8[0x30]; *a++ = rec8[0x31]; *a++ = rec8[0x32];
-        *a++ = rec8[0x33]; *a++ = rec8[0x34]; *a++ = rec8[0x35];
-        *a++ = rec8[0x36]; *a++ = rec8[0x37]; *a = rec8[0x38];
-        *(int *)(a + 0x4) = *(int *)(rec8 + 0x3c);
-        *(int *)(a + 0x8) = *(int *)(rec8 + 0x40);
-        *(int *)(a + 0xc) = *(int *)(rec8 + 0x44);
-        *(float *)(a + 0x10) = *(float *)(rec8 + 0x48);
-        a[0x54] = 1;
-    } else {
-        float *t = tmp;
-        int *d = (int *)lbl_804C5690;
-        tmp[0] = lbl_80564F8C; tmp[1] = lbl_80564F88;
-        tmp[2] = lbl_80564F88; tmp[3] = lbl_80564F88;
-        tmp[4] = lbl_80564F8C; tmp[5] = lbl_80564F88;
-        tmp[6] = lbl_80564F88; tmp[7] = lbl_80564F88;
-        tmp[8] = lbl_80564F8C; tmp[9] = lbl_80564F88;
-        tmp[10] = lbl_80564F88; tmp[11] = lbl_80564F88;
-        *d++ = ((int *)t)[0]; *d++ = ((int *)t)[1]; *d++ = ((int *)t)[2];
-        *d++ = ((int *)t)[3]; *d++ = ((int *)t)[4]; *d++ = ((int *)t)[5];
-        *d++ = ((int *)t)[6]; *d++ = ((int *)t)[7]; *d++ = ((int *)t)[8];
-        *d++ = ((int *)t)[9]; *d++ = ((int *)t)[10]; *d = ((int *)t)[11];
-        lbl_8055FD70 = 1;
+    lbl_8055FD70 = 1;
+    a = (unsigned char *) (&lbl_804C97D0);
+    *(a++) = rec8[0x30];
+    *(a++) = rec8[0x31];
+    *(a++) = rec8[0x32];
+    *(a++) = rec8[0x33];
+    *(a++) = rec8[0x34];
+    *(a++) = rec8[0x35];
+    *(a++) = rec8[0x36];
+    *(a++) = rec8[0x37];
+    *a = rec8[0x38];
+    {
+      int t0 = *((int *) (rec8 + 0x3c));
+      int t1 = *((int *) (rec8 + 0x40));
+      *((int *) (a + 0x4)) = t0;
+      *((int *) (a + 0x8)) = t1;
     }
-    lbl_8055FD8C = arg0;
+    *((int *) (a + 0xc)) = *((int *) (rec8 + 0x44));
+    *((float *) (a + 0x10)) = *((float *) (rec8 + 0x48));
+    a[0x54] = 1;
+  }
+  else
+  {
+    float *t = tmp;
+    int *d = (int *) lbl_804C5690;
+    tmp[0] = lbl_80564F8C; tmp[1] = lbl_80564F88;
+    tmp[2] = lbl_80564F88; tmp[3] = lbl_80564F88;
+    tmp[4] = lbl_80564F8C; tmp[5] = lbl_80564F88;
+    tmp[6] = lbl_80564F88; tmp[7] = lbl_80564F88;
+    tmp[8] = lbl_80564F8C; tmp[9] = lbl_80564F88;
+    tmp[10] = lbl_80564F88; tmp[11] = lbl_80564F88;
+    *(d++) = ((int *) t)[0];
+    *(d++) = ((int *) t)[1];
+    *(d++) = ((int *) t)[2];
+    *(d++) = ((int *) t)[3];
+    *(d++) = ((int *) t)[4];
+    *(d++) = ((int *) t)[5];
+    *(d++) = ((int *) t)[6];
+    *(d++) = ((int *) t)[7];
+    *(d++) = ((int *) t)[8];
+    *(d++) = ((int *) t)[9];
+    *(d++) = ((int *) t)[10];
+    *d = ((int *) t)[11];
+    lbl_8055FD70 = 1;
+  }
+  lbl_8055FD8C = arg0;
 }
 void fn_802D07E4(char* arg0, int arg1) {
     extern unsigned long lbl_8055D0B8;
@@ -2086,7 +2119,7 @@ extern double atan(double);
 #pragma push
 #pragma processor 750
 /* Rebuild and upload the GX perspective projection from the camera settings in
- * the graphics parameter block lbl_804C9778 (+0x00 is the one-shot "the
+ * the graphics parameter block gGxParams (+0x00 is the one-shot "the
  * projection needs updating" flag that fn_802D0368 and fn_802D01E0 set).  The
  * vertical FOV in radians at +0x0C is halved, taken through tan, divided by the
  * aspect (pixel aspect * the viewport aspect at +0x18 / the caller's aspect
@@ -2106,16 +2139,16 @@ void gxRebuildProjection(void) {
     float fovDegrees;
     float aspectArg;
 
-    if (lbl_804C9778[0] == 0) {
+    if (gGxParams[0] == 0) {
         return;
     }
-    lbl_804C9778[0] = 0;
+    gGxParams[0] = 0;
     if (lbl_8055FE24 != 0) {
         pixelAspect = lbl_80564F8C; /* 1.0f: square pixels when a texture object is current */
     } else {
         pixelAspect = lbl_80564FC8; /* 0.933333f: the framebuffer's pixel aspect */
     }
-    params = lbl_804C9778;
+    params = gGxParams;
     aspect = pixelAspect / *(float *)(params + 0x14);
     aspect = *(float *)(params + 0x18) * aspect;
     halfAngle = lbl_80564F94 * *(float *)(params + 0x0C); /* half the vertical FOV, in radians */
@@ -2204,7 +2237,7 @@ static unsigned char sBssGap_AC_802CF850[4];     /* 0xAC..0xB0 */
 static unsigned char sBssGap_B0_802CF850[0x4110 - 0xB0]; /* 0xB0..0x4110 */
 static void *sXfbBlock_802CF850[5];              /* 0x4110..0x4124: gXfbBlock */
 static unsigned char sBssGap_4124_802CF850[4];   /* 0x4124..0x4128 */
-/* Full-screen clear state (lbl_804C9778). */
+/* Full-screen clear state (gGxParams). */
 typedef struct ClearState_802D2218 {
     /* 0x00 */ unsigned char dirty;
     /* 0x01 */ unsigned char pad01[0x23];
@@ -2215,7 +2248,7 @@ typedef struct ClearState_802D2218 {
     /* 0x2E */ unsigned char color[4];
     /* 0x32 */ unsigned char pad32[6];
 } ClearState_802D2218;
-static ClearState_802D2218 sClearState_802D2218;  /* lbl_804C9778 */
+static ClearState_802D2218 sClearState_802D2218;  /* gGxParams */
 static unsigned char sFogState_802D2218[0x20];    /* gGxFogState */
 static DefaultLight_802D18E8 sDefaultLight_802D18E8; /* lbl_804C97D0 */
 static unsigned char sBssGap_802D18E8[0x4A38 - 0x4180 - sizeof(DefaultLight_802D18E8)];
@@ -3261,15 +3294,15 @@ void fn_802D3420(void) {
     GXSetVtxDesc(13, 1);
     GXSetVtxAttrFmt(0, 9, 1, 4, 0);
     GXSetVtxAttrFmt(0, 13, 1, 4, 0);
-    width = (float)*(int *)(lbl_804C9778 + 0x24) / lbl_80564FE0;
-    height = width * (float)*(int *)(lbl_804C9778 + 0x28) / lbl_80564FB8;
+    width = (float)*(int *)(gGxParams + 0x24) / lbl_80564FE0;
+    height = width * (float)*(int *)(gGxParams + 0x28) / lbl_80564FB8;
     GXBegin(0x80, 0, 4);
     *fifo = lbl_80564F88; *fifo = lbl_80564F88; *fifo = lbl_80564FE4; *fifo = lbl_80564F88; *fifo = lbl_80564F88;
     *fifo = lbl_80564FE0; *fifo = lbl_80564F88; *fifo = lbl_80564FE4; *fifo = width; *fifo = lbl_80564F88;
     *fifo = lbl_80564FE0; *fifo = lbl_80564FBC; *fifo = lbl_80564FE4; *fifo = width; *fifo = height;
     *fifo = lbl_80564F88; *fifo = lbl_80564FBC; *fifo = lbl_80564FE4; *fifo = lbl_80564F88; *fifo = height;
     drInvalidateVertexFormatCache();
-    lbl_804C9778[0] = 1;
+    gGxParams[0] = 1;
     lbl_8055FD70 = 1;
 }
 #pragma scheduling invalid_target
@@ -3278,8 +3311,8 @@ void fn_802D362C(s32 arg0) {
     unsigned int packed;
     void *colorPtr;
 
-    GXSetTexCopySrc((u16)*(int *)(lbl_804C9778 + 0x1C), (u16)*(int *)(lbl_804C9778 + 0x20), (u16)*(int *)(lbl_804C9778 + 0x24), (u16)*(int *)(lbl_804C9778 + 0x28));
-    GXSetTexCopyDst((u16)*(int *)(lbl_804C9778 + 0x24), (u16)*(int *)(lbl_804C9778 + 0x28), 0x27, 0);
+    GXSetTexCopySrc((u16)*(int *)(gGxParams + 0x1C), (u16)*(int *)(gGxParams + 0x20), (u16)*(int *)(gGxParams + 0x24), (u16)*(int *)(gGxParams + 0x28));
+    GXSetTexCopyDst((u16)*(int *)(gGxParams + 0x24), (u16)*(int *)(gGxParams + 0x28), 0x27, 0);
     GXCopyTex((void *)lbl_804C9940, 0);
     __GXSetGenMode();
     GXSetColorUpdate(1);
@@ -3409,7 +3442,7 @@ extern float lbl_80564F88, lbl_80564F8C, lbl_80564FE8, lbl_80564FEC;
 #pragma processor 750
 int fn_802D3A5C(void *arg0, const float *arg1)
 {
-  extern unsigned char lbl_804C9778[];
+  extern unsigned char gGxParams[];
   float xValue = arg1[0];
   float scaledY = 448.0f * arg1[1];
   int x = (int) xValue;
@@ -3434,8 +3467,8 @@ int fn_802D3A5C(void *arg0, const float *arg1)
     *((int *) arg0) = x;
     z = -arg1[2];
     *(((int *) arg0) + 1) = y;
-    farZ = *((float *) (lbl_804C9778 + 8));
-    nearZ = *((float *) (lbl_804C9778 + 4));
+    farZ = *((float *) (gGxParams + 8));
+    nearZ = *((float *) (gGxParams + 4));
     delta = farZ - nearZ;
     a = (-nearZ) / delta;
     b = (farZ * nearZ) / delta;
@@ -3715,7 +3748,7 @@ void gxApplyPendingViewport() {
      * the GX viewport (jittered by field when field rendering is enabled) and its
      * scissor box, then invalidate the cached vertex format so the next draw
      * reconfigures it. */
-#define sViewport           lbl_804C9778
+#define sViewport           gGxParams
 #define gRenderMode         gCurrentRenderMode
 #define gNearPlane          lbl_80564F88
 #define gFarPlane           lbl_80564F8C
