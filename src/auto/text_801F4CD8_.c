@@ -1258,7 +1258,7 @@ typedef float (*Getter)(void *, const char *);
 typedef void (*Setter)(void *, const char *);
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void fn_801F6C04(void *self, int argA, int argB, void *sourceObj, int flags, int extra) {
+extern "C" void addUniformFabric(void *self, int argA, int argB, void *sourceObj, int flags, int extra) {
     int slotCount, valueFlags;
     unsigned char *slotBase;
     int anchorId;
@@ -1725,7 +1725,7 @@ void fn_801F75A4(void *arg0, void *arg1, void *arg2, int arg3) {
     fn_801F7400(sp8, arg1, temp_r30);
 
     if ((getPropertyFlags(temp_r30) & 1) == 0) {
-        ((void (*)(void *, void *, void *, void *, int))fn_801F6C04)(
+        ((void (*)(void *, void *, void *, void *, int))addUniformFabric)(
             lbl_8055EC10, sp8, temp_r29, temp_r30, arg3);
         if (arg2 != 0 && lbl_8055EC1C == 0) {
             allocated = (void **)operatorNew(4, data + 0x240);
