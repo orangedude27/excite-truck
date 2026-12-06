@@ -166,6 +166,7 @@ f32 CharWriter::GetFontWidth() const {
     return mFont->GetWidth() * mScale.x;
 }
 
+// Returns the line height of the current font in screen units, i.e. the font height scaled by mScale.y.
 f32 CharWriter::GetFontHeight() const {
     NW4HBMAssertPointerValid_Line(this, 618);
     NW4HBMAssertPointerValid_Line(mFont, 619);
