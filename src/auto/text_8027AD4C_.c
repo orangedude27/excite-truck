@@ -501,7 +501,7 @@ extern "C" void fn_8027B2F8(long arg0, long *arg1, signed char arg2)
   releaseValueFile(*((long *) (self + 4)));
   *((void **) (self + 4)) = 0;
 }
-#pragma scheduling on
+#pragma processor gekko
 #pragma cplusplus reset
 
 #pragma push
