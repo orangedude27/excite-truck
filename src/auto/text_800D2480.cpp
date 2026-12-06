@@ -13829,7 +13829,7 @@ fail:
     return nandResult;
 }
 
-extern "C" s32 fn_800BC474(s32 *, s32, s32 *);
+extern "C" s32 sdRegisterIntrCallback(s32 *, s32, s32 *);
 extern "C" u8 fn_800BA974(s32, u8 *, s32);
 extern "C" s32 fn_800B9CC4(s32);
 extern "C" s32 lbl_8055DD60;
@@ -13844,7 +13844,7 @@ extern "C" s32 sdIntrEvent1Callback(s32 status) {
 
     if (*(volatile s32 *)((u8 *)VFiPFSD_state + 8) != 0) {
         lbl_8055DD60 = 2;
-        if (fn_800BC474((s32 *)*(volatile s32 *)((u8 *)VFiPFSD_state + 8),
+        if (sdRegisterIntrCallback((s32 *)*(volatile s32 *)((u8 *)VFiPFSD_state + 8),
                         (s32)fn_800B9CC4, &lbl_8055DD60) != 0)
             OSReport(lbl_8031B2B0);
     }
@@ -13880,7 +13880,7 @@ extern "C" s32 fn_800B9CC4(s32 arg0) {
 
     if (*(volatile s32 *)(VFiPFSD_state + 8) != 0) {
         lbl_8055DD60 = 1;
-        if (fn_800BC474((s32 *)*(volatile s32 *)(VFiPFSD_state + 8), (s32)sdIntrEvent1Callback, &lbl_8055DD60) != 0)
+        if (sdRegisterIntrCallback((s32 *)*(volatile s32 *)(VFiPFSD_state + 8), (s32)sdIntrEvent1Callback, &lbl_8055DD60) != 0)
             OSReport(lbl_8031B2EC);
     }
 
@@ -13936,7 +13936,7 @@ extern "C" s32 fn_800BB3F4(s32);
             }
             if (*(s32 *)(VFiPFSD_state + 0x10) != 0) {
                 lbl_8055DD60 = 2;
-                status = fn_800BC474((s32 *)device, (s32)fn_800B9CC4, &lbl_8055DD60);
+                status = sdRegisterIntrCallback((s32 *)device, (s32)fn_800B9CC4, &lbl_8055DD60);
                 if (status != 0) {
                     OSReport(errorMessages + 0x130, status);
                     fn_800BBCB4(device);
@@ -13944,7 +13944,7 @@ extern "C" s32 fn_800BB3F4(s32);
                 }
             } else {
                 lbl_8055DD60 = 1;
-                status = fn_800BC474((s32 *)device, (s32)sdIntrEvent1Callback, &lbl_8055DD60);
+                status = sdRegisterIntrCallback((s32 *)device, (s32)sdIntrEvent1Callback, &lbl_8055DD60);
                 if (status != 0) {
                     OSReport(errorMessages + 0x130, status);
                     fn_800BBCB4(device);
@@ -15089,7 +15089,7 @@ extern "C" const char lbl_8031BF54[];
 extern "C" const char lbl_8031BF74[];
 /* Issues SD command 0x40 via runSdCardCommand with the given callback/argument, validating
  * the SD heap, inputs, and argument pointer, and reports non-zero results. */
-extern "C" s32 fn_800BC474(s32 *arg0, s32 arg1, s32 *arg2) {
+extern "C" s32 sdRegisterIntrCallback(s32 *arg0, s32 arg1, s32 *arg2) {
     s32 result;
     s32 argValue;
     if (sdLibHeap < 0) {
