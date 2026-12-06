@@ -350,13 +350,13 @@ extern "C" void openZoneResourceTable(void *loader) {
     } else {
         sprintf(path, lbl_8032C0E4, __AXGetStudio_8000AC2C(), entryPath); /* "*%s/%s.va0" */
     }
-    lbl_8055E138 = ((int (*)(char *))fn_80131810)(path);
-    if (lbl_8055E138 == 0 && !hasSlash) {
+    gResourceTable = ((int (*)(char *))fn_80131810)(path);
+    if (gResourceTable == 0 && !hasSlash) {
         strcpy(fn_80029004(path, '.'), lbl_80559C58); /* ".val" over the old extension */
-        lbl_8055E138 = ((int (*)(char *))fn_80131810)(path + 1);
+        gResourceTable = ((int (*)(char *))fn_80131810)(path + 1);
     }
-    strcpy((char *)&lbl_8042F7C0, path);
-    lbl_8055E13C = (int)*(void **)((char *)loader + 0x20);
+    strcpy((char *)&gResourcePath, path);
+    gResourceSource = (int)*(void **)((char *)loader + 0x20);
 }
 #pragma cplusplus reset
 extern __declspec(section ".data") unsigned char lbl_8042F7C0;
