@@ -1309,7 +1309,7 @@ void gxSetDefaultLightDirection(float *p, float v) {
     *((unsigned char *)&lbl_804C97D0 + 0x5C) = 1;
 }
 #pragma pop
-void fn_802D2218(void);
+void gxApplyPendingClear(void);
 #pragma push
 #pragma paired off
 #pragma paired_single off
@@ -1320,7 +1320,7 @@ void fn_802D2218(void);
         viewportY = (int)(lbl_80564F94 + ((lbl_80564FB8 * (float)viewportY) / lbl_80564FBC));
         viewportHeight = (int)(lbl_80564F94 + ((lbl_80564FB8 * (float)viewportHeight) / lbl_80564FBC));
     }
-    fn_802D2218();
+    gxApplyPendingClear();
     *(int *)(gGxParams + 0x1C) = viewportX;
     *(int *)(gGxParams + 0x20) = viewportY;
     *(int *)(gGxParams + 0x24) = viewportWidth;
@@ -2576,7 +2576,7 @@ extern float lbl_80564FDC;
 #pragma push
 #pragma processor 750
 #pragma opt_propagation off
-void fn_802D2218(void)
+void gxApplyPendingClear(void)
 {
   volatile unsigned short new_var;
   typedef struct 
@@ -2718,7 +2718,7 @@ void fn_802D2218(void)
 /* Prepares the GX pipeline for a frame: rebuild projection, apply viewport, set up the 2D overlay, and flush pending render-state changes. */ void gxPrepareFrame(void) {
     gxRebuildProjection();
     gxApplyPendingViewport();
-    fn_802D2218();
+    gxApplyPendingClear();
     fn_802D0EEC();
 }
 
