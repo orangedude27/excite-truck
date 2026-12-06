@@ -128,16 +128,18 @@ bool BankFileReader::ReadInstInfo(InstInfo* instInfo, int prgNo, int key, int ve
     return true;
 }
 
+// Resolves a bank data region (range table or index table) to the sub-region
+// that contains the given key or velocity; NULL when there is no such region.
 const BankFile::DataRegion* BankFileReader::GetReferenceToSubRegion(const BankFile::DataRegion* ref,
                                                                     int splitKey) const {
-    const BankFile::DataRegion* pSub = NULL;
+    const BankFile::DataRegion* pSubRegion = NULL;
 
     switch (ref->dataType) {
         case DATATYPE_NONE: {
             break;
         }
         case DATATYPE_INSTPARAM: {
-            pSub = ref;
+            pSubRegion = ref;
             break;
         }
         case DATATYPE_RANGETABLE: {
@@ -147,18 +149,18 @@ const BankFile::DataRegion* BankFileReader::GetReferenceToSubRegion(const BankFi
                 return NULL;
             }
 
-            int i = 0;
-            while (splitKey > ReadByte(pRangeTable->key + i)) {
-                if (++i >= pRangeTable->tableSize) {
+            int keyIndex = 0;
+            while (splitKey > ReadByte(pRangeTable->key + keyIndex)) {
+                if (++keyIndex >= pRangeTable->tableSize) {
                     return NULL;
                 }
             }
 
             const u8* base = reinterpret_cast<const u8*>(pRangeTable);
-            u32 refOffset = i * sizeof(BankFile::DataRegion);
+            u32 refOffset = keyIndex * sizeof(BankFile::DataRegion);
             u32 refStart = ut::RoundUp<u32>(pRangeTable->tableSize + 1, 4);
 
-            pSub = reinterpret_cast<const BankFile::DataRegion*>(base + refOffset + refStart);
+            pSubRegion = reinterpret_cast<const BankFile::DataRegion*>(base + refOffset + refStart);
             break;
         }
         case DATATYPE_INDEXTABLE: {
@@ -172,12 +174,12 @@ const BankFile::DataRegion* BankFileReader::GetReferenceToSubRegion(const BankFi
                 return NULL;
             }
 
-            pSub = reinterpret_cast<const BankFile::DataRegion*>(pIndexTable->ref + (splitKey - pIndexTable->min));
+            pSubRegion = reinterpret_cast<const BankFile::DataRegion*>(pIndexTable->ref + (splitKey - pIndexTable->min));
             break;
         }
     }
 
-    return pSub;
+    return pSubRegion;
 }
 
 bool BankFileReader::ReadWaveParam(WaveData* waveParam, int waveIndex, const void* waveAddr) const {
