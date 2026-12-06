@@ -674,16 +674,19 @@ SoundStartable::StartResult SoundArchivePlayer::detail_SetupSound(SoundHandle* h
     return SoundStartable::START_SUCCESS;
 }
 
-SoundStartable::StartResult SoundArchivePlayer::PrepareSeqImpl(detail::SeqSound* sound,
-                                                               const SoundArchive::SoundInfo* soundInfo,
-                                                               const SoundArchive::SeqSoundInfo* info, int voices) {
+// Validates the sequence data / player heap space, sets up the SeqPlayer tracks, applies volume and
+// channel priority, then starts the sequence either from archive data or through the stream loader.
+// NOTE: "info" must keep its name -- NW4HBMAssertPointerNonnull stringifies it into the assert message.
+SoundStartable::StartResult SoundArchivePlayer::PrepareSeqImpl(detail::SeqSound* seqSound,
+                                                              const SoundArchive::SoundInfo* soundInfo,
+                                                              const SoundArchive::SeqSoundInfo* info, int voices) {
     NW4HBMAssertPointerNonnull_Line(info, 1129);
     u8 streamBuffer[STREAM_BUFFER_SIZE];
 
     const void* seqData = detail_GetFileAddress(soundInfo->fileId);
 
     if (seqData == NULL) {
-        detail::PlayerHeap* pHeap = sound->GetPlayerHeap();
+        detail::PlayerHeap* pHeap = seqSound->GetPlayerHeap();
         if (pHeap == NULL) {
             return SoundStartable::START_ERR_NOT_DATA_LOADED;
         }
@@ -696,7 +699,8 @@ SoundStartable::StartResult SoundArchivePlayer::PrepareSeqImpl(detail::SeqSound*
         }
     }
 
-    detail::SeqPlayer::SetupResult result = sound->Setup(mSeqTrackAllocator, info->allocTrack, voices, &mSeqCallback);
+    detail::SeqPlayer::SetupResult result =
+        seqSound->Setup(mSeqTrackAllocator, info->allocTrack, voices, &mSeqCallback);
 
     if (result != detail::SeqPlayer::SETUP_SUCCESS) {
         if (result == detail::SeqPlayer::SETUP_ERR_CANNOT_ALLOCATE_TRACK) {
@@ -706,14 +710,14 @@ SoundStartable::StartResult SoundArchivePlayer::PrepareSeqImpl(detail::SeqSound*
         }
     }
 
-    sound->SetInitialVolume(soundInfo->volume / 127.0f);
-    sound->SetChannelPriority(info->channelPriority);
+    seqSound->SetInitialVolume(soundInfo->volume / 127.0f);
+    seqSound->SetChannelPriority(info->channelPriority);
 
     if (seqData != NULL) {
         detail::SeqFileReader reader(seqData);
-        sound->Prepare(reader.GetBaseAddress(), info->dataOffset);
+        seqSound->Prepare(reader.GetBaseAddress(), info->dataOffset);
     } else {
-        sound->Prepare(&mSeqLoadCallback, reinterpret_cast<u32>(sound));
+        seqSound->Prepare(&mSeqLoadCallback, reinterpret_cast<u32>(seqSound));
     }
 
     return SoundStartable::START_SUCCESS;
