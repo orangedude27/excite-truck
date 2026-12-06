@@ -446,7 +446,7 @@ void fn_80289084(void *arg0) {
 
 extern float f_0_0, f_1_5, f_0_2, f_0_5, f_0_9;
 extern float f_1_0, f_3_0, f_neg_0_15, f_0_8, f_neg_0_1;
-extern float f_neg_0_4, f_0_4, lbl_805642A8, lbl_805642AC;
+extern float f_neg_0_4, f_0_4, f_1_9, lbl_805642AC;
 /* Create the "light engine smoke" effect and store its handle at offset 0x60 of the smoke-effect slot object. */
 int createLightEngineSmoke(int smokeSlots) {
     fn_802897E0Frame frame;
@@ -482,7 +482,7 @@ int createLightEngineSmoke(int smokeSlots) {
     negPoint15 = *(volatile float *)&f_neg_0_15;
     negPointFour = *(volatile float *)&f_neg_0_4;
     pointFour = *(volatile float *)&f_0_4;
-    onePointNine = *(volatile float *)&lbl_805642A8;
+    onePointNine = *(volatile float *)&f_1_9;
     negHalf = *(volatile float *)&lbl_805642AC;
 
     frame.sp24 = emitterCount;
@@ -824,7 +824,7 @@ extern int createParticleEffect(int *, int *, int, int, float, float, float, flo
 __declspec(section ".data") extern int lbl_80348B34;
 extern int smokeTexName;
 extern float f_1_5, f_0_5, f_1_0, f_neg_0_1;
-extern float f_0_0, f_0_2, f_0_9, f_3_0, f_neg_0_15, f_0_8, f_neg_0_4, f_0_4, lbl_805642A8, lbl_805642AC;
+extern float f_0_0, f_0_2, f_0_9, f_3_0, f_neg_0_15, f_0_8, f_neg_0_4, f_0_4, f_1_9, lbl_805642AC;
 extern int sLightEngineSmokeName;
 extern float lbl_805642B0, lbl_805642F8, lbl_805642FC, lbl_80564300;
 #pragma scheduling invalid_target
