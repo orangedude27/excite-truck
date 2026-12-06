@@ -182,5 +182,3 @@ void fn_80257C10(int arg0) {
     runDescriptorUiFlow(&work[19], -0x3E7, -0x3E7, 1, lbl_802FA5F8[4], 0,
         lbl_802FA5F8[3], lbl_802FA5F8[2], lbl_80563AC4);
 }
-#pragma optimization_level reset
-#pragma scheduling on
