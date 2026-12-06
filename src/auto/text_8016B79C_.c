@@ -1073,39 +1073,39 @@ void fn_8016CEFC(void *vec) {
     ((PtrVec *)vec)->count = 0;
 }
 
-void *initRingChallengeRoundState(void *obj) {
+/* Init the ring-challenge round results state: clear the anim/sound pointers and preset the ten overlay text cells to "000". */ void *initRingChallengeRoundState(void *round) {
     // Initialize/clear fields and several fixed-size byte regions of this object.
-    register s32 size = 0x30;
-    register s32 count = 3;
+    register s32 fillChar = 0x30;
+    register s32 charCount = 3;
     s32 zero = 0;
-    *(s32 *)((u8 *)obj + 0xC) = zero;
-    *(s32 *)((u8 *)obj + 0x14) = zero;
-    *(s32 *)((u8 *)obj + 0x18) = zero;
-    *(s32 *)((u8 *)obj + 0x1C) = zero;
-    *(s32 *)((u8 *)obj + 0x24) = zero;
-    *(s32 *)((u8 *)obj + 0x28) = zero;
-    *(s32 *)((u8 *)obj + 0x2C) = zero;
-    memset((u8 *)obj + 0x30, size, count);
-    *((u8 *)obj + 0x33) = 0;
-    memset((u8 *)obj + 0x44, size, count);
-    *((u8 *)obj + 0x47) = 0;
-    memset((u8 *)obj + 0x58, size, count);
-    *((u8 *)obj + 0x5B) = 0;
-    memset((u8 *)obj + 0x6C, size, count);
-    *((u8 *)obj + 0x6F) = 0;
-    memset((u8 *)obj + 0x80, size, count);
-    *((u8 *)obj + 0x83) = 0;
-    memset((u8 *)obj + 0x8A, size, count);
-    *((u8 *)obj + 0x8D) = 0;
-    memset((u8 *)obj + 0x9E, size, count);
-    *((u8 *)obj + 0xA1) = 0;
-    memset((u8 *)obj + 0xB2, size, count);
-    *((u8 *)obj + 0xB5) = 0;
-    memset((u8 *)obj + 0xC6, size, count);
-    *((u8 *)obj + 0xC9) = 0;
-    memset((u8 *)obj + 0xDA, size, count);
-    *((u8 *)obj + 0xDD) = 0;
-    return obj;
+    *(s32 *)((u8 *)round + 0xC) = zero;
+    *(s32 *)((u8 *)round + 0x14) = zero;
+    *(s32 *)((u8 *)round + 0x18) = zero;
+    *(s32 *)((u8 *)round + 0x1C) = zero;
+    *(s32 *)((u8 *)round + 0x24) = zero;
+    *(s32 *)((u8 *)round + 0x28) = zero;
+    *(s32 *)((u8 *)round + 0x2C) = zero;
+    memset((u8 *)round + 0x30, fillChar, charCount);
+    *((u8 *)round + 0x33) = 0;
+    memset((u8 *)round + 0x44, fillChar, charCount);
+    *((u8 *)round + 0x47) = 0;
+    memset((u8 *)round + 0x58, fillChar, charCount);
+    *((u8 *)round + 0x5B) = 0;
+    memset((u8 *)round + 0x6C, fillChar, charCount);
+    *((u8 *)round + 0x6F) = 0;
+    memset((u8 *)round + 0x80, fillChar, charCount);
+    *((u8 *)round + 0x83) = 0;
+    memset((u8 *)round + 0x8A, fillChar, charCount);
+    *((u8 *)round + 0x8D) = 0;
+    memset((u8 *)round + 0x9E, fillChar, charCount);
+    *((u8 *)round + 0xA1) = 0;
+    memset((u8 *)round + 0xB2, fillChar, charCount);
+    *((u8 *)round + 0xB5) = 0;
+    memset((u8 *)round + 0xC6, fillChar, charCount);
+    *((u8 *)round + 0xC9) = 0;
+    memset((u8 *)round + 0xDA, fillChar, charCount);
+    *((u8 *)round + 0xDD) = 0;
+    return round;
 }
 
 extern char lbl_80330A90[];
