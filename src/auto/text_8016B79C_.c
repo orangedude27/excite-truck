@@ -57,7 +57,7 @@ extern void fn_8016A0B0(void);
 extern void fn_8016C328(void *);
 extern s32 fn_80207848(void *, s32);
 extern char lbl_80330990[];
-extern s32 lbl_8055E378;
+extern s32 gRingChallengeMaster;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((u8 *)(expr) + (offset)))
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -477,7 +477,7 @@ typedef struct CrushRoundState8016B964 {
 #pragma processor 750
 #pragma scheduling invalid_target
 extern "C" void *createRingChallengeMaster(void *setup) {
-    /* Build the 0x1B4-byte RingChallengeMaster singleton (lbl_8055E378): allocate
+    /* Build the 0x1B4-byte RingChallengeMaster singleton (gRingChallengeMaster): allocate
      * it, install its vtable and sub-objects, add one "playerdata" entry per slot
      * in setup's count, then initialize the region/difficulty fields and the
      * "chal_prerace.sfx" sound. */
@@ -489,7 +489,7 @@ extern "C" void *createRingChallengeMaster(void *setup) {
         fn_8016D278(master + 4);
         constructRingSetController(master + 0x30);
         initRingChallengeRoundState(master + 0xAC);
-        lbl_8055E378 = (s32)master;
+        gRingChallengeMaster = (s32)master;
         fn_8016CEFC(master + 4);
         for (s32 entryIndex = 0; entryIndex < *(s32 *)((u8 *)setup + 0x3E0); entryIndex++) {
             void *newEntry = (void *)operatorNew(0x10, strings + 0x30);
@@ -517,7 +517,7 @@ extern "C" void *createRingChallengeMaster(void *setup) {
      * their vtable's first slot (+8), frees the sound when flag > 0. */
     class Sound { public: virtual void destroy(int); };
     /* The ring-challenge controller constructRingSetController builds at +0x30 of the
-     * RingChallengeMaster (lbl_8055E378); only the fields used here. */
+     * RingChallengeMaster (gRingChallengeMaster); only the fields used here. */
     struct Controller {
         /* 0x00 */ void *unk_00;
         /* 0x04 */ void *vtable;         /* lbl_80330A90 */
@@ -1118,7 +1118,7 @@ extern s32 fn_80204CF0(void);
 #pragma push
 #pragma optimization_level 4
 /* Construct the ring-set controller: install its vtable, load the obstacle table, gem art and challenge sounds, and initialise its ring/marker/difficulty state. */ void *constructRingSetController(void *controller) {
-    /* Construct the ring-set controller the RingChallengeMaster (lbl_8055E378)
+    /* Construct the ring-set controller the RingChallengeMaster (gRingChallengeMaster)
        carries at +0x30: link it as the current object of its kind, install its
        vtable, load the obstacle table, the gem art set and the seven sound
        effects the challenge plays, and start it with no ring sets, no pending
@@ -1167,7 +1167,7 @@ void fn_8016D278(void *list) {
     *(u32 *)((u8 *)list + 4) = 0;
 }
 
-/* --- RingChallengeMaster (lbl_8055E378) -------------------------------------
+/* --- RingChallengeMaster (gRingChallengeMaster) -------------------------------------
  * 0x1B4-byte singleton built by createRingChallengeMaster under the heap name "ringchalmaster"
  * (lbl_803306D0 + 0x20).  Its ring-set controller sub-object starts at +0x30
  * (constructed by constructRingSetController), so the fields below are that sub-object's
@@ -1211,7 +1211,7 @@ void fn_8016D278(void *list) {
 #define GEM_TRANSFORM(g) ((u8 *)(g) + 0x14)
 
 /*
- * Select ring set `setIndex` for the Ring Challenge master (lbl_8055E378).
+ * Select ring set `setIndex` for the Ring Challenge master (gRingChallengeMaster).
  * Marks the set active, zeroes its timer and releases every gem object it still
  * holds, resets the gems of its "set_<index>_<5|10|15>" set (fn_8016A15C), then
  * drops the pending map marker and queues a new one for the set: fn_8001B308
@@ -1222,7 +1222,7 @@ void fn_8016D278(void *list) {
 /* Select a ring set for the Ring Challenge master: mark it active, clear its timer and gems, reset its configured gem set, then release the old map marker and queue a new one. Only kind 0 is handled. */ void RingChallengeMaster_SelectSet(s32 unused, s32 kind, s32 setIndex) {
     char setName[0x20];   /* "set_%i_5" &c., for the gem-set reset */
     char markerName[0x20]; /* the same name, for the marker position lookup */
-    register u8 *master = (u8 *)lbl_8055E378;
+    register u8 *master = (u8 *)gRingChallengeMaster;
     register char *strings = lbl_803306D0;
     FloatPair8016A6B0 pos15, pos10, pos5;
     s32 difficulty;
@@ -1400,7 +1400,7 @@ int fn_8000DA10();
 #pragma cplusplus on
 extern "C" char lbl_80330990[];
 extern "C" char lbl_80330A90[];
-extern "C" s32 lbl_8055E378;
+extern "C" s32 gRingChallengeMaster;
 extern "C" void shutdownModelSubsystem(void);
 extern "C" void fn_80128670(s32);
 extern "C" void releaseValueFile(s32);
@@ -1424,7 +1424,7 @@ extern "C" void *fn_8016D658(void *arg0, s32 arg1) {
    if (p != 0) { fn_8000DA10(); fn_80128668(p); }
    offset += 4; i += 1;
   }
-  lbl_8055E378 = 0; shutdownModelSubsystem();
+  gRingChallengeMaster = 0; shutdownModelSubsystem();
   if ((u8 *)arg0 + 0xAC != 0) {
    s32 value = *(s32 *)((u8 *)arg0 + 0xB8);
    if (value != 0) { destroyEntrySetHolder(value, 1); *(s32 *)((u8 *)arg0 + 0xB8) = 0; }
