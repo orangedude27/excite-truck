@@ -1861,7 +1861,8 @@ struct UiViewSetup {
 #pragma push
 #pragma processor 750
 #pragma cplusplus off
-void fn_802566A4(void *arg0) {
+void fn_802566A4(void *arg0)
+{
     extern void *DrawList_getCurrentMatrix(void);
     extern void PSVECCrossProduct(float *, float *, float *);
     extern void PSVECNormalize(float *, float *);
@@ -1869,113 +1870,110 @@ void fn_802566A4(void *arg0) {
     extern int fn_802C9C8C(int);
     extern void fn_802C9CE0(void);
     extern unsigned int lbl_802FA5B8[9];
-    struct Vec3 { float v[3]; };
-    struct Frame {
-        float u[3];
-        float v[3];
-        float w[3];
-        float fallback[3];
-        float output[3];
-        unsigned int pad;
-        union {
-            unsigned int word[12];
-            float value[12];
-        } basis;
-        unsigned int config[9];
-    } frame;
-    float zero = 0.0f;
-    float one = 1.0f;
+
+    struct Vec3 {
+        float x, y, z;
+    };
+    struct Mtx43 {
+        float value[12];
+    };
+    struct Config {
+        unsigned int w[9];
+    };
+
+    struct Config config;
+    struct Mtx43 basis;
+    struct Vec3 output;
+    struct Vec3 fallback;
+    struct Vec3 w;
+    struct Vec3 v;
+    struct Vec3 u;
     int i;
-    void *ctx = arg0;
-    float *out = frame.output;
-    unsigned int *config = lbl_802FA5B8;
-    frame.config[0] = *config++; frame.config[1] = *config++;
-    frame.config[2] = *config++; frame.config[3] = *config++;
-    frame.config[4] = *config++; frame.config[5] = *config++;
-    frame.config[6] = *config++; frame.config[7] = *config++;
-    frame.config[8] = *config++;
-    do {
-        unsigned int *matrix = (unsigned int *)DrawList_getCurrentMatrix();
-        unsigned int m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11;
-        m2 = matrix[2]; m0 = matrix[0]; frame.basis.word[0] = m0;
-        m6 = matrix[6]; frame.basis.word[2] = m2; m8 = matrix[8];
-        frame.basis.word[6] = m6; m1 = matrix[1]; frame.basis.word[8] = m8;
-        m4 = matrix[4]; frame.basis.word[1] = m1; m7 = matrix[7];
-        frame.basis.word[4] = m4; m3 = matrix[3]; frame.basis.word[7] = m7;
-        m5 = matrix[5]; frame.basis.word[3] = m3; m9 = matrix[9];
-        m10 = matrix[10]; m11 = matrix[11]; frame.basis.word[5] = m5;
-        frame.basis.word[9] = m9; frame.basis.word[10] = m10;
-        frame.basis.word[11] = m11;
-        frame.basis.value[4] = one;
-        frame.basis.value[1] = zero;
-        frame.basis.value[7] = zero;
-        frame.u[0] = frame.basis.value[0];
-        frame.u[1] = zero;
-        frame.u[2] = frame.basis.value[2];
-        frame.w[0] = frame.basis.value[6];
-        frame.w[1] = zero;
-        frame.w[2] = frame.basis.value[8];
-        PSVECCrossProduct(frame.w, frame.u, frame.v);
-        PSVECNormalize(frame.u, frame.u);
-        PSVECNormalize(frame.v, frame.v);
-        PSVECCrossProduct(frame.u, frame.v, frame.w);
-        frame.basis.value[0] = frame.u[0];
-        frame.basis.value[1] = frame.u[1];
-        frame.basis.value[2] = frame.u[2];
-        frame.basis.value[3] = frame.v[0];
-        frame.basis.value[4] = frame.v[1];
-        frame.basis.value[5] = frame.v[2];
-        frame.basis.value[6] = frame.w[0];
-        frame.basis.value[7] = frame.w[1];
-        frame.basis.value[8] = frame.w[2];
+    float *input;
+
+    config = *(struct Config *)lbl_802FA5B8;
+
+    for (i = 0; i < 4U; i++) {
+        basis = *(struct Mtx43 *)DrawList_getCurrentMatrix();
+        basis.value[4] = 1.0f;
+        basis.value[1] = 0.0f;
+        basis.value[7] = 0.0f;
+
         {
-            float *input;
-            if (i > 0) {
-                input = ((struct Vec3 *)frame.config)[i - 1].v;
-            } else {
-                frame.fallback[0] = zero;
-                frame.fallback[1] = one;
-                frame.fallback[2] = zero;
-                input = frame.fallback;
-            }
-            if (out == input) {
-                float x = input[0];
+            float ux, uz, wx, wz;
+            uz = basis.value[2];
+            ux = basis.value[0];
+            wz = basis.value[8];
+            wx = basis.value[6];
+            u.x = ux;
+            u.y = 0.0f;
+            u.z = uz;
+            w.x = wx;
+            w.y = 0.0f;
+            w.z = wz;
+        }
+
+        PSVECCrossProduct(&w.x, &u.x, &v.x);
+        PSVECNormalize(&u.x, &u.x);
+        PSVECNormalize(&v.x, &v.x);
+        PSVECCrossProduct(&u.x, &v.x, &w.x);
+
+        basis.value[0] = u.x;
+        basis.value[1] = u.y;
+        basis.value[2] = u.z;
+        basis.value[3] = v.x;
+        basis.value[4] = v.y;
+        basis.value[5] = v.z;
+        basis.value[6] = w.x;
+        basis.value[7] = w.y;
+        basis.value[8] = w.z;
+
+        if (i > 0) {
+            input = &((struct Vec3 *)&config)[i - 1].x;
+        } else {
+            fallback.x = 0.0f;
+            fallback.y = 1.0f;
+            fallback.z = 0.0f;
+            input = &fallback.x;
+        }
+
+        if (&output.x == input) {
+            float x, y, z;
+            float m00, m10, m20, m01, m11, m21, m02, m12, m22;
+            m10 = basis.value[3]; m11 = basis.value[4]; m12 = basis.value[5];
+            m00 = basis.value[0]; m01 = basis.value[1]; m02 = basis.value[2];
+            m20 = basis.value[6]; m21 = basis.value[7]; m22 = basis.value[8];
+            x = input[0]; y = input[1]; z = input[2];
+            output.x = z * m20 + (x * m00 + y * m10);
+            output.y = z * m21 + (x * m01 + y * m11);
+            output.z = z * m22 + (x * m02 + y * m12);
+        } else {
+            float m00, m10, m20, m01, m11, m21, m02, m12, m22;
+            m10 = basis.value[3]; m00 = basis.value[0]; m20 = basis.value[6];
+            output.x = input[2] * m20 + (input[0] * m00 + input[1] * m10);
+            m11 = basis.value[4]; m01 = basis.value[1]; m21 = basis.value[7];
+            {
                 float y = input[1];
-                float z = input[2];
-                float a0 = frame.basis.value[0];
-                float a3 = frame.basis.value[3];
-                float a6 = frame.basis.value[6];
-                float a1 = frame.basis.value[1];
-                float a4 = frame.basis.value[4];
-                float a7 = frame.basis.value[7];
-                float a2 = frame.basis.value[2];
-                float a5 = frame.basis.value[5];
-                float a8 = frame.basis.value[8];
-                out[0] = (x * a0 + y * a3) + z * a6;
-                out[1] = (x * a1 + y * a4) + z * a7;
-                out[2] = (x * a2 + y * a5) + z * a8;
-            } else {
-                out[0] = (input[0] * frame.basis.value[0] +
-                          input[1] * frame.basis.value[3]) +
-                          input[2] * frame.basis.value[6];
-                out[1] = (input[0] * frame.basis.value[1] +
-                          input[1] * frame.basis.value[4]) +
-                          input[2] * frame.basis.value[7];
-                out[2] = (input[0] * frame.basis.value[2] +
-                          input[1] * frame.basis.value[5]) +
-                          input[2] * frame.basis.value[8];
+                float x = input[0];
+                output.y = input[2] * m21 + (x * m01 + y * m11);
+            }
+            m12 = basis.value[5]; m02 = basis.value[2]; m22 = basis.value[8];
+            {
+                float y = input[1];
+                float x = input[0];
+                output.z = input[2] * m22 + (x * m02 + y * m12);
             }
         }
-        DrawList_setGlobalDirection(out);
+
+        DrawList_setGlobalDirection(&output.x);
         if (fn_802C9C8C(0x14000000) != 0) {
-            unsigned char *flag = *(unsigned char **)((char *)ctx + 8);
+            unsigned char *flag = *(unsigned char **)((char *)arg0 + 8);
             if (*flag != 0) {
                 fn_80254354(flag);
             }
             fn_802C9CE0();
         }
-        i++;
-    } while (i < 4U);
+    }
 }
 
 #pragma push
