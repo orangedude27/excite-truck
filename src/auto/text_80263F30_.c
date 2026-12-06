@@ -1280,31 +1280,48 @@ extern void fn_802658FC(void);
 extern void fn_80265904(void);
 #pragma push
 #pragma use_lmw_stmw off
-void fn_80265940(void) {
-    int data[20];
-    int *v = lbl_802FA73C;
-    int eight = 8;
-    data[7] = (int)fn_802658FC;
-    data[5] = (int)lbl_8055BAC0;
-    data[6] = eight;
-    data[8] = 0;
-    data[9] = 0;
-    data[11] = eight;
-    data[10] = (int)lbl_8055BAB8;
-    data[12] = (int)fn_80265904;
-    data[13] = 2;
-    data[14] = 0;
-    data[15] = lbl_80498F58[0];
-    data[16] = lbl_80498F58[1];
-    data[17] = lbl_80498F58[2];
-    data[18] = lbl_80498F58[3];
-    data[19] = lbl_80498F58[4];
-    data[0] = v[0];
-    data[2] = v[2];
-    data[3] = v[3];
-    data[4] = v[4];
-    data[1] = (int)&data[5];
-    runDescriptorUiFlow(data, -999, -999, 1, v[4], v[3], v[2], v[0]);
+void fn_80265940(void)
+{
+  struct Header
+  {
+    int v[5];
+  };
+  struct MenuEntry
+  {
+    void *label;
+    int type;
+    void *value;
+    int flags;
+    int id;
+  };
+  struct Menu
+  {
+    struct MenuEntry entries[2];
+    struct Header footer;
+  };
+  struct Menu menu;
+  struct Header header;
+
+  menu.entries[0].label = (void *)lbl_8055BAC0;
+  menu.entries[0].type = 8;
+  menu.entries[0].value = (void *)fn_802658FC;
+  menu.entries[0].flags = 0;
+  menu.entries[0].id = 0;
+
+  menu.entries[1].type = 8;
+  menu.entries[1].label = (void *)lbl_8055BAB8;
+  menu.entries[1].value = (void *)fn_80265904;
+  menu.entries[1].flags = 2;
+  menu.entries[1].id = 0;
+
+  menu.footer.v[0] = lbl_80498F58[0];
+  menu.footer.v[1] = lbl_80498F58[1];
+  menu.footer.v[2] = lbl_80498F58[2];
+  menu.footer.v[3] = lbl_80498F58[3];
+  menu.footer.v[4] = lbl_80498F58[4];
+  header = *(struct Header *)lbl_802FA73C;
+  header.v[1] = (int)&menu;
+  runDescriptorUiFlow(header.v, -999, -999, 1);
 }
 #pragma pop
 extern void fn_80236954(void *);
