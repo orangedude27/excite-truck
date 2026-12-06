@@ -14,7 +14,7 @@ extern unsigned char lbl_804422D8[];
 extern int lbl_8055E948;
 extern int lbl_8055E950;
 extern float lbl_80562B24;
-extern float lbl_80562ADC;
+extern float f32Zero;
 void fn_801D8FF8(void)
 {
   unsigned int *const base = (unsigned int *)lbl_804422D8;
@@ -30,7 +30,7 @@ void fn_801D8FF8(void)
   base[4] = 0;
   lbl_8055E950 = 0x7F000000;
   values[0] = lbl_80562B24;
-  values[1] = lbl_80562ADC;
+  values[1] = f32Zero;
   obj->link = (unsigned char *)obj + 0x0C;
   obj->unk_08 = 0x40;
   obj->unk_04 = 0;

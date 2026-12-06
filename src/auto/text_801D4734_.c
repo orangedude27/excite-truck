@@ -131,7 +131,7 @@ extern float lbl_80562AE0;
 extern void applyMorphGroupWeight(void *, float);
 extern void setMorphAudioWeight(int, float);
 extern char lbl_804422F0[];
-  extern float lbl_80562ADC;
+  extern float f32Zero;
   __declspec(section ".rodata") extern float lbl_80558DC4;
 extern int fn_801D56C0(void*);
     extern float PSVECDotProduct(void *, void *);
@@ -197,7 +197,7 @@ void fn_801D47F8(void *alarm) {
  * then flush every entry in the global action list via fn_801D56C0. */
 int fn_801D481C(void) {
     char* mgr = lbl_804422F0;
-    float zero = lbl_80562ADC;
+    float zero = f32Zero;
     *(float*)(mgr + 0x14) = zero;
     *(float*)(mgr + 0x18) = zero;
     *(float*)(mgr + 0x1C) = zero;
@@ -279,7 +279,7 @@ void fn_801D4908(void) {
 extern void drawScaledText(int, int, const char *, float, float, float, ...);
 extern char lbl_80442310[];
 extern char lbl_8055AD58[3], lbl_8055AD5C[3];
-extern float sCurrentGameTime, lbl_80562AD8, lbl_80562ADC, lbl_80562AE0, lbl_80562AE4, lbl_80562AE8, lbl_80562AEC, lbl_80562AF0, lbl_80562AF4, lbl_80562AF8, lbl_80562AFC;
+extern float sCurrentGameTime, lbl_80562AD8, f32Zero, lbl_80562AE0, lbl_80562AE4, lbl_80562AE8, lbl_80562AEC, lbl_80562AF0, lbl_80562AF4, lbl_80562AF8, lbl_80562AFC;
 extern char *strchr(char *, int);
 #pragma push
 #pragma scheduling 603
@@ -302,20 +302,20 @@ void fn_801D490C(void) {
             if (t < lbl_80562AE8) {
                 t = t / ((lbl_80562AE8 + x) - x);
                 t = alpha < t ? alpha : t;
-                t = t > lbl_80562ADC ? t : lbl_80562ADC;
-                alpha = lbl_80562ADC + t * lbl_80562AE0;
+                t = t > f32Zero ? t : f32Zero;
+                alpha = f32Zero + t * lbl_80562AE0;
             } else {
                 edge = right - lbl_80562AE8;
                 if (limit > edge) {
                     t = (limit - edge) / (right - edge);
                     t = alpha < t ? alpha : t;
-                    t = t > lbl_80562ADC ? t : lbl_80562ADC;
+                    t = t > f32Zero ? t : f32Zero;
                     alpha = lbl_80562AE0 + t * lbl_80562AEC;
                 }
             }
         }
         color = (((unsigned int)(int)(lbl_80562AF0 * alpha) << 24) | 0x00ffffff) & 0xffffff00;
-        drawScaledText(color, 0xC, lbl_8055AD5C, lbl_80562AF4, lbl_80562ADC, lbl_80562AF8, lbl_80442310 + 0x48);
+        drawScaledText(color, 0xC, lbl_8055AD5C, lbl_80562AF4, f32Zero, lbl_80562AF8, lbl_80442310 + 0x48);
         src = lbl_80442310 + 8; dst = text; n = 0x40;
         goto copy;
     limit_lbl:
@@ -331,7 +331,7 @@ void fn_801D490C(void) {
         while (part && (signed char)*part) {
             caret = strchr(part, 0x5e);
             if (caret) *caret = 0;
-            drawScaledText(color, 0xC, lbl_8055AD58, lbl_80562AE0, lbl_80562ADC, y, part);
+            drawScaledText(color, 0xC, lbl_8055AD58, lbl_80562AE0, f32Zero, y, part);
             if (caret) part = caret + 1; else part = 0;
             y -= dy;
         }
@@ -883,14 +883,14 @@ extern float lbl_80562B08;
 void fn_801D5488(void) {
     /* Ticks down the global effect timer at lbl_804422F0+4; while positive, clamps/updates the active value and state flags, otherwise marks inactive. */
     extern char lbl_804422F0[];
-    extern float lbl_80562ADC;
+    extern float f32Zero;
     extern float lbl_80562AE0;
     extern float lbl_80562B08;
     char *base;
     char *obj = *(char **)lbl_804422F0;
     if (obj == 0) return;
     base = lbl_804422F0;
-    if (*(float *)(base + 4) > lbl_80562ADC) {
+    if (*(float *)(base + 4) > f32Zero) {
         float f2 = lbl_80562AE0;
         float f0 = *(float *)(base + 4) - lbl_80562B08;
         *(float *)(base + 4) = f0;
@@ -1338,20 +1338,20 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
                 entry = (int *)(*(int *)((char *)out + 0x10) + n * 8);
                 entry[0] = ((Dummy *)object)->get(name);
                 boundedSprintf(name, 0x14, base + 0x190, i);
-                f = ((Dummy *)object)->value(name, lbl_80562ADC);
+                f = ((Dummy *)object)->value(name, f32Zero);
                 ((float *)entry)[1] = f * f;
             }
         }
         {
-            double f = ((Dummy *)object)->value(&lbl_8055AC90, lbl_80562ADC);
+            double f = ((Dummy *)object)->value(&lbl_8055AC90, f32Zero);
             *(float *)((char *)out + 0x60) = f;
             *(float *)((char *)out + 0x64) = ((Dummy *)object)->value(&lbl_8055AC98, f);
         }
         {
             Vec3 v;
-            v.x = lbl_80562ADC;
-            v.y = lbl_80562ADC;
-            v.z = lbl_80562ADC;
+            v.x = f32Zero;
+            v.y = f32Zero;
+            v.z = f32Zero;
             const Vec3 &r = ((Dummy *)object)->vector2(&lbl_8055ACA0, v);
             *(float *)((char *)out + 0x3C) = r.x;
             *(float *)((char *)out + 0x40) = r.y;
@@ -1365,9 +1365,9 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
         }
         {
             Vec3 v;
-            v.x = lbl_80562ADC;
-            v.y = lbl_80562ADC;
-            v.z = lbl_80562ADC;
+            v.x = f32Zero;
+            v.y = f32Zero;
+            v.z = f32Zero;
             const Vec3 &r = ((Dummy *)object)->vector2(base + 0x1A0, v);
             *(float *)((char *)out + 0x54) = r.x;
             *(float *)((char *)out + 0x58) = r.y;
@@ -1423,7 +1423,7 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
 #define kObstacleCount  0x74
 #define kRandomSlot     4     /* the RNG slot randFloatInRange() draws from */
 #define kNearZero       lbl_80558DC4 /* 2.35e-38: bound under which it is zero */
-#define kBlendMin       lbl_80562ADC /* 0.0f */
+#define kBlendMin       f32Zero /* 0.0f */
 #define kBlendMax       lbl_80562AE0 /* 1.0f */
 #define gFrameTick      gFrameCount /* global frame-tick counter */
 
@@ -1698,7 +1698,7 @@ struct Dummy6320 {
 extern "C" int fn_801D6320(void *out, void *object) {
     extern char lbl_80338460;
     extern char lbl_8055ACB0, lbl_8055ACB8, lbl_8055ACC0, lbl_8055ACC8;
-    extern float lbl_80562ADC, lbl_80562AE4, lbl_80562B0C;
+    extern float f32Zero, lbl_80562AE4, lbl_80562B0C;
     extern int fn_801399FC(void);
     extern void fn_802E30C8(const char *, const char *);
     char *messages = &lbl_80338460;
@@ -1708,16 +1708,16 @@ extern "C" int fn_801D6320(void *out, void *object) {
     #define LOG ((void (*)(const char *, ...))fn_802E30C8)
     if (o->getBool(&lbl_8055ACB0) == 0) { LOG(messages + 0x210); return 0; }
     a = o->getFloat(&lbl_8055ACB0);
-    if (a < lbl_80562ADC) { LOG(messages + 0x254, a); return 0; }
+    if (a < f32Zero) { LOG(messages + 0x254, a); return 0; }
     {
-        float threshold = lbl_80562ADC;
+        float threshold = f32Zero;
         *(int *)((char *)out + 0xC) = (int)(lbl_80562B0C * a);
         *(int *)((char *)out + 8) = (int)(lbl_80562B0C * o->getFloatArg(&lbl_8055ACB8, threshold));
     }
     if (o->getBool(&lbl_8055ACC0) == 0) { LOG(messages + 0x2A4); return 0; }
     b = o->getFloatArg(&lbl_8055ACC0, lbl_80562AE4);
     *(float *)((char *)out + 0x10) = b;
-    if (b < (double)lbl_80562ADC) { LOG(messages + 0x2E8, (float)b); return 0; }
+    if (b < (double)f32Zero) { LOG(messages + 0x2E8, (float)b); return 0; }
     *(int *)((char *)out + 0x14) = 0;
     if (o->getBool2(&lbl_8055ACC8)) *(int *)((char *)out + 0x14) = fn_801399FC();
     *(signed char *)((char *)out + 0x18) = o->getS8(messages + 0x338, 0);
@@ -1991,8 +1991,8 @@ extern "C" int fn_801D6948(void *out, void *object) {
     float second;
     float scale;
 
-    first = obj->value(&lbl_8055ACB0, lbl_80562ADC);
-    second = obj->value(&lbl_8055ACB8, lbl_80562ADC);
+    first = obj->value(&lbl_8055ACB0, f32Zero);
+    second = obj->value(&lbl_8055ACB8, f32Zero);
     scale = lbl_80562B0C;
     *(int *)((char *)out + 8) = (int)(scale * first);
     *(int *)((char *)out + 0xC) = (int)(scale * second);
@@ -2011,7 +2011,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
         return 0;
     }
     {
-        const Vec3 &v = obj->vector2(&lbl_8055ACD4, Vec3(lbl_80562ADC, lbl_80562ADC, lbl_80562ADC));
+        const Vec3 &v = obj->vector2(&lbl_8055ACD4, Vec3(f32Zero, f32Zero, f32Zero));
         ((float *)out)[9] = v.x;
         ((float *)out)[10] = v.y;
         ((float *)out)[11] = v.z;
@@ -2355,7 +2355,7 @@ extern "C" int fn_801D707C(void *arg0, void *arg1) {
     extern char lbl_8055AC80;
     extern char lbl_8055ACB0;
     extern char lbl_8055ACB8;
-    extern float lbl_80562ADC;
+    extern float f32Zero;
     extern float lbl_80562AEC;
     extern int fn_80207848(char *, int);
     extern void fn_802E30C8(char *);
@@ -2448,7 +2448,7 @@ int fn_801D7214(int self) {
 #pragma dont_inline on
 /* Advances this action-sequence element from running (state 2): finishes when its remaining time reaches zero or the accumulated time reaches the limit, or triggers the end action when the running time is below the limit. */
 void fn_801D7240(void *arg0) {
-    extern float lbl_80562ADC;
+    extern float f32Zero;
     extern float sCurrentGameTime;
     float runningTime;
     float remainingTime;
@@ -2456,7 +2456,7 @@ void fn_801D7240(void *arg0) {
 
     if (*(int *)((char *)arg0 + 4) == 2) {
         remainingTime = *(float *)((char *)arg0 + 0x30);
-        if (remainingTime < lbl_80562ADC) {
+        if (remainingTime < f32Zero) {
             fn_801D6FB8((int)arg0);
             *(int *)((char *)arg0 + 4) = 3;
         } else {
@@ -3043,7 +3043,7 @@ void fn_801D7D20(void *arg0) {
      * the chosen morph group or audio parameter, then mark it finished. */
     #define gFrameTick gFrameCount       /* global frame-tick counter */
     #define kBlendMax lbl_80562AE0         /* 1.0f: upper bound on the blend */
-    #define kBlendMin lbl_80562ADC         /* 0.0f: lower bound / int->float bias */
+    #define kBlendMin f32Zero         /* 0.0f: lower bound / int->float bias */
     #define ApplyGroupWeight applyMorphGroupWeight
     #define SetAudioParam setMorphAudioWeight
     struct WorldMorphAse *binding = (struct WorldMorphAse *)arg0;
@@ -4001,9 +4001,9 @@ extern "C" void fn_801D89C0(void *arg0, void *arg1) {
 #pragma pop
 int fn_801D8AA4(void *ringMaster) {
     /* Return 1 if this RingMaster_ASE's "length" field (+0x30) is negative;
-       lbl_80562ADC is the shared 0.0f constant. */
-    extern float lbl_80562ADC;
-    return *(float *)((char *)ringMaster + 0x30) < lbl_80562ADC;
+       f32Zero is the shared 0.0f constant. */
+    extern float f32Zero;
+    return *(float *)((char *)ringMaster + 0x30) < f32Zero;
 }
 
 #pragma cplusplus on
@@ -4262,7 +4262,7 @@ extern "C" int fn_801D8E10(void *arg0, void *arg1) {
     extern char lbl_8055ACF0;
     extern char lbl_8055AD50;
     extern char lbl_8055ACB8;
-    extern float lbl_80562ADC;
+    extern float f32Zero;
     extern char lbl_8033908C[];
     extern void Abend_Log();
     struct Lookup {
@@ -4317,8 +4317,8 @@ copied:
         ((void (*)(const char *, ...))Abend_Log)(lbl_8033908C);
         return 0;
     }
-    float val = ((Measure *)arg1)->get(&lbl_8055ACB8, lbl_80562ADC);
-    float def = lbl_80562ADC;
+    float val = ((Measure *)arg1)->get(&lbl_8055ACB8, f32Zero);
+    float def = f32Zero;
     *(float *)((char *)arg0 + 0x1C) = val;
     *(float *)((char *)arg0 + 0x20) = def;
     *(int *)((char *)arg0 + 4) = 1;
@@ -4362,9 +4362,9 @@ void fn_801D8F30(void *event) {
         if (sequence == 0) {
             ((void (*)(const char *, ...))Abend_Log)(lbl_803390C0, &((struct Obj *)event)->name);
         } else {
-            position[0] = lbl_80562ADC;
-            position[1] = lbl_80562ADC;
-            position[2] = lbl_80562ADC;
+            position[0] = f32Zero;
+            position[1] = f32Zero;
+            position[2] = f32Zero;
             ((void (*)(int, int, int, float *))fn_801D488C)(sequence, 1, 0, position);
         }
         *(int *)((char *)event + 4) = 3;
