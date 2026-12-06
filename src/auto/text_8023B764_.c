@@ -408,7 +408,7 @@ void fn_8023BF68(const char *countText) {
 }
 
 extern void fn_8000824C(void *, s32);
-extern u32 lbl_8055BB3C; /* the string "track": the table element a contest's track is read from */
+extern u32 sTrackElementName; /* the string "track": the table element a contest's track is read from */
 
 /* One event (a cup) of the event table at eveRecordTable, 0x84 bytes each;
  * fn_80012B50 fills a record from the event's parameter table object.  Only
@@ -451,8 +451,8 @@ void setupContestTrack(void *setup, s32 eventId, s32 contestIdx) {
 
     /* The contest's own "track" element when its table has one, otherwise the
      * track its event was defined with. */
-    if (((struct TableObject *)contest->table)->hasElement((const char *)&lbl_8055BB3C) != 0) {
-        source = ((struct TableObject *)contest->table)->getString((const char *)&lbl_8055BB3C);
+    if (((struct TableObject *)contest->table)->hasElement((const char *)&sTrackElementName) != 0) {
+        source = ((struct TableObject *)contest->table)->getString((const char *)&sTrackElementName);
         count = 0x20;
         dest = (char *)setup;
         while ((s8)(*dest++ = *source++) != 0) {
