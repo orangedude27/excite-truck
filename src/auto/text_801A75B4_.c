@@ -1220,7 +1220,7 @@ int controlExists(int *__restrict control) {
         struct ControlFlags flags;
         unsigned char pad2[0x64 - 0x54];
     };
-    extern char sUnhandledAxisMsg[];
+    extern char lbl_80334EE0[];
     extern void Panic(const char *, ...);
 
     int inputType = control[0];
