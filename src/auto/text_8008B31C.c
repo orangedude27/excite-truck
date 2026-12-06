@@ -2366,7 +2366,7 @@ void wudShutdown(void) {
     u32 periodTicks;
 
     /* Shut down WUD: log, clear visibility flags, stop discovery, and schedule the shutdown alarm. */
-    DBPrintf_8006CFA8(lbl_80313490);
+    DBPrintf_8006CFA8(lbl_80313490Copy);
 
     interrupts = OSDisableInterrupts();
     wudControl[0x66B] = 0;
