@@ -1229,7 +1229,7 @@ int fn_800217AC(void) {
 extern float lbl_80560560, lbl_80560564, lbl_805604B8, lbl_805604B4, lbl_80560568, lbl_80560554, lbl_805604FC;
 extern int KERNEL_GetTimeMs(void);
 extern void drawLoadbackPicture(int);
-void fn_800217E4(void) {
+void updateTipsOverlayFade(void) {
     /* While active, updates a time-based value from elapsed ticks and applies it for up to 1500 ticks. */
     float computedValue;
     float convertedValue;

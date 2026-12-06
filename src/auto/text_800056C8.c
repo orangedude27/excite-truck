@@ -1548,7 +1548,7 @@ extern s32 reservedNoOp0(void);
 extern s32 reservedNoOp1(void);
 extern s32 getControlScheme(void);
 extern s32 fn_800053CC(void);
-extern s32 fn_800217E4(void);
+extern s32 updateTipsOverlayFade(void);
 #pragma dont_inline fn_800057BC
 /* Updates per-frame game state values and runs the main scene update/dispatch sequence. */
 void fn_80007238(void) {
@@ -1588,7 +1588,7 @@ done:
     fn_80005B74();
     flushQueuedDrawing();
     fn_800057BC();
-    fn_800217E4();
+    updateTipsOverlayFade();
 }
 #pragma cplusplus on
 /* Initializes game state/frame context and related managers (sets up state in lbl_8034EE84 from manager lbl_8055D350, triggers v7 on object at lbl_8034EEB8+0x54, and runs init/update routines). */
