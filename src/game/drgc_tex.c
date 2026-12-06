@@ -135,8 +135,8 @@ typedef struct DrTlutObj {
 } DrTlutObj;
 
 /* One slot of the drgc texture table (sDrTexRecordPool, 0xF4 bytes per slot;
- * fn_802D7600 hands out a free one and drTexRecordFree frees it): the runtime
- * texture record the DRTEXPLACEHOLDER (drCreateTexture) format creators build.
+ * drAllocTextureSlot hands out a free one and drTexRecordFree frees it): the runtime
+ * texture record the format creators drCreateTexture dispatches to build.
  * Only the fields this TU touches are named; the two GX object pairs are 0x40
  * and 0xC bytes apart, matching GXInitTexObj()/GXInitTlutObj(). */
 #define DRTEX_SLOT_COUNT 0x1C2 /* number of DrTexRecord slots in sDrTexRecordPool */
