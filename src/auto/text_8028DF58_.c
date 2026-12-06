@@ -25,7 +25,7 @@ typedef struct { int mode; char pad4[0x34]; unsigned char en38; char pad39[0x4B]
 typedef struct { EfPair p; float v6; unsigned char c0, c1, c2; float f0; float f1; } EfEntry2;
 
 /* One effect object, seen as the 0x8C-byte create-args block the effect
- * creators (fn_80289C80, fn_80289D94, ... in text_802888D8) fill in on the
+ * creators (createSmallFireSmoke, fn_80289D94, ... in text_802888D8) fill in on the
  * stack: clearEffectArgs clears it, createParticleEffect/fn_8028F7AC build the effect from
  * it and initEffectFromArgs copies it field by field into the new object and fills in
  * the derived fields at +0xA0, +0xA8 and +0xAC.  The game's own names for the

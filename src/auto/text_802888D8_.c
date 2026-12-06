@@ -977,12 +977,12 @@ void fn_802898CC(void *self, int arg0, int arg1, int arg2) {
     fn_8028E584(arg0, (int)sp14, (int)sp8);
 }
 #pragma pop
-void fn_80289C80(int *);
+void createSmallFireSmoke(int *);
 /* Constructs the "misc smoke man" object: creates its two smoke effects —
- * "small fire smoke" in the first slot (fn_80289C80) and "large fire smoke" in
+ * "small fire smoke" in the first slot (createSmallFireSmoke) and "large fire smoke" in
  * the second (fn_80289D94) — then returns the object. */
 int fn_80289BE8(int object) {
-    fn_80289C80((int *)object);
+    createSmallFireSmoke((int *)object);
     fn_80289D94(object);
     return object;
 }
@@ -1007,7 +1007,7 @@ extern float lbl_805642B8;
 extern float lbl_80564300;
 extern float lbl_80564304;
 extern float lbl_80564308;
-void fn_80289C80(int *arg0) {
+void createSmallFireSmoke(int *arg0) {
     /* Create the "small fire smoke" effect and store its handle at *arg0.
      * The 0x8C-byte create-args block at frame.sp20 is cleared by clearEffectArgs
      * and filled here from fixed sdata2 constants (read through volatile so the
@@ -1096,7 +1096,7 @@ int fn_80289D94(void *effectSlots) {
      * nw4r::ef create-args block at frame.sp20 is cleared by clearEffectArgs, then filled here
      * from fixed sdata2 constants (read through volatile to keep the lfs order); createParticleEffect
      * builds the effect from it using the "smoke.tex" texture named by lbl_8055C880.
-     * The sibling fn_80289C80 fills the first slot with the small fire smoke effect. */
+     * The sibling createSmallFireSmoke fills the first slot with the small fire smoke effect. */
     fn_802897E0Frame frame;
     register float negPoint75;
     register float four;
