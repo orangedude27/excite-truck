@@ -399,6 +399,15 @@ void fn_8017A57C(void) {
 }
 
 #pragma cplusplus on
+/* Recomputes this scene node's world transform and then updates every child node.
+ * Node layout used here:
+ *   +0x14   child node pointers, +0x28 how many there are
+ *   +0x30   local position
+ *   +0x3C   12-float local matrix: rotation in [0..8], translation in [9..11]
+ *   +0x70   world matrix (the local rotation), +0x94 world position
+ *   +0xA0   the world matrix and position saved from the previous update
+ * The world position is the local position transformed by the local matrix plus that
+ * matrix's translation; the two vtable queries at +0x40/+0x44 gate the child walk. */
 extern "C" void updateNodeTransform(void *arg0) {
     struct B12 { s32 w[12]; };
     struct B9 { s32 w[9]; };
@@ -413,46 +422,48 @@ extern "C" void updateNodeTransform(void *arg0) {
     struct Child {
         virtual void m0() = 0; virtual void m1() = 0;
     };
-    u8 *p = (u8 *)arg0;
-    f32 *m = (f32 *)(p + 0x3C);
-    f32 *dstp = (f32 *)(p + 0x94);
-    const f32 *srcp = (const f32 *)(p + 0x30);
-    void *childIter;
-    s32 i;
+    u8 *self = (u8 *)arg0;
+    f32 *matrix = (f32 *)(self + 0x3C);
+    f32 *worldPos = (f32 *)(self + 0x94);
+    const f32 *localPos = (const f32 *)(self + 0x30);
+    void *childSlot;
+    s32 childIndex;
 
-    *(struct B12 *)(p + 0xA0) = *(struct B12 *)(p + 0x70);
-    if ((const f32 *)dstp == srcp) {
+    /* keep the world transform of the previous update at +0xA0 */
+    *(struct B12 *)(self + 0xA0) = *(struct B12 *)(self + 0x70);
+    if ((const f32 *)worldPos == localPos) {
         f32 x, y, z;
         f32 m00, m10, m20, m01, m11, m21, m02, m12, m22;
-        m10 = m[3]; m11 = m[4]; m12 = m[5]; m00 = m[0]; m01 = m[1]; m02 = m[2]; m20 = m[6]; m21 = m[7]; m22 = m[8];
-        x = *(f32 *)(p + 0x30); y = *(f32 *)(p + 0x34); z = *(f32 *)(p + 0x38);
-        *(f32 *)(p + 0x94) = z * m20 + (x * m00 + y * m10);
-        *(f32 *)(p + 0x98) = z * m21 + (x * m01 + y * m11);
-        *(f32 *)(p + 0x9C) = z * m22 + (x * m02 + y * m12);
+        m10 = matrix[3]; m11 = matrix[4]; m12 = matrix[5]; m00 = matrix[0]; m01 = matrix[1]; m02 = matrix[2]; m20 = matrix[6]; m21 = matrix[7]; m22 = matrix[8];
+        x = *(f32 *)(self + 0x30); y = *(f32 *)(self + 0x34); z = *(f32 *)(self + 0x38);
+        *(f32 *)(self + 0x94) = z * m20 + (x * m00 + y * m10);
+        *(f32 *)(self + 0x98) = z * m21 + (x * m01 + y * m11);
+        *(f32 *)(self + 0x9C) = z * m22 + (x * m02 + y * m12);
     } else {
         f32 x, y, z;
         f32 m00, m10, m20, m01, m11, m21, m02, m12, m22;
-        m10 = m[3]; m11 = m[4]; m12 = m[5]; m00 = m[0]; m01 = m[1]; m02 = m[2]; m20 = m[6]; m21 = m[7]; m22 = m[8];
-        x = *(f32 *)(p + 0x30); y = *(f32 *)(p + 0x34); z = *(f32 *)(p + 0x38);
-        *(f32 *)(p + 0x94) = z * m20 + (x * m00 + y * m10);
-        *(f32 *)(p + 0x98) = z * m21 + (x * m01 + y * m11);
-        *(f32 *)(p + 0x9C) = z * m22 + (x * m02 + y * m12);
+        m10 = matrix[3]; m11 = matrix[4]; m12 = matrix[5]; m00 = matrix[0]; m01 = matrix[1]; m02 = matrix[2]; m20 = matrix[6]; m21 = matrix[7]; m22 = matrix[8];
+        x = *(f32 *)(self + 0x30); y = *(f32 *)(self + 0x34); z = *(f32 *)(self + 0x38);
+        *(f32 *)(self + 0x94) = z * m20 + (x * m00 + y * m10);
+        *(f32 *)(self + 0x98) = z * m21 + (x * m01 + y * m11);
+        *(f32 *)(self + 0x9C) = z * m22 + (x * m02 + y * m12);
     }
-    *(f32 *)(p + 0x94) += m[9];
-    *(f32 *)(p + 0x98) += m[10];
-    *(f32 *)(p + 0x9C) += m[11];
-    *(struct B9 *)(p + 0x70) = *(struct B9 *)(p + 0x3C);
+    /* add the matrix's translation, then publish the rotation as the world matrix */
+    *(f32 *)(self + 0x94) += matrix[9];
+    *(f32 *)(self + 0x98) += matrix[10];
+    *(f32 *)(self + 0x9C) += matrix[11];
+    *(struct B9 *)(self + 0x70) = *(struct B9 *)(self + 0x3C);
 
     if (((struct Dummy *)arg0)->m15() && ((struct Dummy *)arg0)->m14()) {
-        i = 0;
-        childIter = p;
+        childIndex = 0;
+        childSlot = self;
         goto check;
     loop:
-        ((struct Child *)*(void **)((u8 *)childIter + 0x14))->m1();
-        childIter = (u8 *)childIter + 4;
-        i++;
+        ((struct Child *)*(void **)((u8 *)childSlot + 0x14))->m1();
+        childSlot = (u8 *)childSlot + 4;
+        childIndex++;
     check:
-        if (i < *(s32 *)(p + 0x28)) goto loop;
+        if (childIndex < *(s32 *)(self + 0x28)) goto loop;
     }
 }
 #pragma cplusplus reset
