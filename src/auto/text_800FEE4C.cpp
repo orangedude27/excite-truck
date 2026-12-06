@@ -1216,7 +1216,7 @@ extern "C" void UpdateAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FF824(void
             Panic__Q26nw4hbm2dbFPCciPCce((const char *)linkListH, 0x23D,
                                          (const char *)nullPointerMsg);
         }
-        fn_800FF708(&((u8 *)node)[-0x94]);
+        fn_800FF708Copy(&((u8 *)node)[-0x94]);
     }
 #undef seqPlayerList
 #undef linkListH
