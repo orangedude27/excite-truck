@@ -507,7 +507,7 @@ extern float lbl_80561368;
 extern float lbl_80561394;
 extern float __fabsf(float);
 extern double __fabs(double);
-int fn_80137598(void *context, void *left, void *right) {
+int compareProxPair(void *context, void *left, void *right) {
     unsigned char leftState;
     unsigned char rightState;
     int contextId;
