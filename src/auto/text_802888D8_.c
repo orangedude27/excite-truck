@@ -456,7 +456,7 @@ int createLightEngineSmoke(int smokeSlots) {
     register float negPointFour;
     register float negPointOne;
     register float pointEight;
-    register float negPoint15;
+    register float negPointFifteen;
     register float three;
     register float zero;
     register float one;
@@ -464,12 +464,12 @@ int createLightEngineSmoke(int smokeSlots) {
     register float half;
     register float pointTwo;
     register float onePointFive;
-    register int emitterCount;
+    register int argsSize;
     register int effectType;
 
     clearEffectArgs((int *)&frame.sp20);
     one = *(volatile float *)&f_1_0;
-    emitterCount = 0x60;
+    argsSize = 0x60;
     pointNine = *(volatile float *)&f_0_9;
     effectType = 2;
     pointEight = *(volatile float *)&f_0_8;
@@ -479,13 +479,13 @@ int createLightEngineSmoke(int smokeSlots) {
     half = *(volatile float *)&f_0_5;
     zero = *(volatile float *)&f_0_0;
     three = *(volatile float *)&f_3_0;
-    negPoint15 = *(volatile float *)&f_neg_0_15;
+    negPointFifteen = *(volatile float *)&f_neg_0_15;
     negPointFour = *(volatile float *)&f_neg_0_4;
     pointFour = *(volatile float *)&f_0_4;
     onePointNine = *(volatile float *)&f_1_9;
     negHalf = *(volatile float *)&f_neg_0_5;
 
-    frame.sp24 = emitterCount;
+    frame.sp24 = argsSize;
     frame.sp28 = onePointFive;
     frame.sp2C = pointTwo;
     frame.sp20 = effectType;
@@ -505,7 +505,7 @@ int createLightEngineSmoke(int smokeSlots) {
     frame.sp44 = one;
     frame.sp48 = zero;
     frame.sp4C = three;
-    frame.sp50 = negPoint15;
+    frame.sp50 = negPointFifteen;
     frame.sp54 = one;
     frame.sp90 = pointEight;
     frame.sp88 = pointEight;
