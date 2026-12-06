@@ -5,12 +5,15 @@
 #pragma small_data off
 extern char lbl_804A433C[];
 #pragma pop
+/* Global registry list of (key, value) entries, searched by key; its entries are
+ * the TeamEntry records described in text_802A7BE8_.c. */
+#define gTeamRegistry lbl_804A433C
 extern void *fn_8027ACBC(void *, void *);
 #pragma push
 #pragma small_data off
 /* Look up item in the global registry table via fn_8027ACBC. */
 void fn_8027ABF8(void *item) {
-    fn_8027ACBC(lbl_804A433C, item);
+    fn_8027ACBC(gTeamRegistry, item);
 }
 #pragma scheduling invalid_target
 /* Look an id up in the table of (id, value) pairs a global-registry entry (the
@@ -41,11 +44,14 @@ int fn_8027AC64(void *team) {
 }
 
 #pragma push
+#pragma scheduling on
 #pragma small_data off
-int fn_8027AC80(void *arg0) {
-    return fn_8027ACBC((void *)&lbl_804A433C, *(void **)((char *)arg0 + 0xE8)) != 0;
+int fn_8027AC80(const void *team) {
+    /* Nonzero when this team entry's linked team id (TeamEntry +0xE8) is itself
+       present as a key in the global registry list that fn_8027ABF8 searches. */
+    return fn_8027ACBC((void *)gTeamRegistry, *(void **)((const char *)team + 0xE8)) != 0;
 }
-
+#pragma pop
 void *fn_8027ACBC(void *table, void *key) {
     /* Search the global registry table (count at +0x30) for the entry whose first
        int field equals key; return that entry pointer, or NULL if not found. */
