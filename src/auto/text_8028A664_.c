@@ -86,7 +86,7 @@ struct Spark {
 };
 
 /* Front of a spark emitter object ("short sparks" / "long sparks", both made
-   by initEffectResources through fn_8028BB68; 0xDC bytes in all).  What follows these
+   by initEffectResources through createSparkSystem; 0xDC bytes in all).  What follows these
    fields is the per-viewpoint transform snapshot fn_8028BC88 clears and
    refreshSplatEmitterTransform refreshes every frame. */
 struct SparkSystem {
@@ -193,7 +193,7 @@ void initEffectResources(void) {
     extern s32 lbl_8055F6F0, lbl_8055F6F4, lbl_8055F6F8, lbl_8055F700;
     extern f32 lbl_80564328, lbl_8056432C;
     extern void *operatorNew(s32, void *);
-    extern void *fn_8028BB68(void *, s32, f32);
+    extern void *createSparkSystem(void *, s32, f32);
     extern void *fn_8028C824(void *, s32);
     extern void *createChunk(s32, void *, s32, s32);
     extern void *createFXSequence(void *);
@@ -207,10 +207,10 @@ void initEffectResources(void) {
     extern s32 fn_8028BB14(s32);
     void *handle;
     handle = operatorNew(0xDC, "short sparks\0\0\0");
-    if (handle != 0) handle = fn_8028BB68(handle, 0x80, lbl_80564328);
+    if (handle != 0) handle = createSparkSystem(handle, 0x80, lbl_80564328);
     lbl_8055F6F0 = (s32)handle;
     handle = operatorNew(0xDC, "long sparks");
-    if (handle != 0) handle = fn_8028BB68(handle, 0x60, lbl_8056432C);
+    if (handle != 0) handle = createSparkSystem(handle, 0x60, lbl_8056432C);
     lbl_8055F6F4 = (s32)handle;
     handle = operatorNew(0x14, "glass shards\0\0\0");
     if (handle != 0) handle = fn_8028C824(handle, 0x60);
@@ -925,7 +925,7 @@ extern "C" void fn_8028BC18(void);
  * over it, and fill in the emitter's header -- pool pointer, empty spawn
  * count, pool size, spark lifetime and its reciprocal, the texture handle
  * for "spark.tex" and a fixed log2 scale.  Returns the emitter. */
-void *fn_8028BB68(void *emitter, s32 count, f32 life) {
+void *createSparkSystem(void *emitter, s32 count, f32 life) {
     extern char lbl_80348C28[]; /* "spark.tex" */
     extern f64 lbl_805643B0;    /* 40/3 */
     #define sparkPoolTag    lbl_8055C8BC /* "sparks", the heap tag of the pool */
@@ -956,7 +956,7 @@ void *fn_8028BB68(void *emitter, s32 count, f32 life) {
 }
 #pragma cplusplus off
 void fn_8028BC18(void) {
-    /* Per-element constructor used by fn_8028BB68 when it builds a spark pool;
+    /* Per-element constructor used by createSparkSystem when it builds a spark pool;
      * sparks need no per-object construction, so this does nothing. */
 }
 
