@@ -27,7 +27,7 @@ extern void fn_802DC078(int, int, int, int, int, int);
 extern void fn_802BB0FC(int, int);
 extern void fn_802BB3B8(int, int);
 
-extern void *lbl_8055F9A0;
+extern void *gBlockPoolManager;
 void fn_802B087C(void **arg0);
 void fn_802AE64C(void *);
 void fn_8002F6AC(int, void (*)(void));
@@ -139,7 +139,7 @@ void fn_802B0710(void) {
         }
         ((int *)obj)[2] = 0;
     }
-    lbl_8055F9A0 = obj;
+    gBlockPoolManager = obj;
 }
 /* Reset the object's three 32-bit fields to 0, then free it when
  * shouldDelete > 0 (deleting-destructor style helper). */
@@ -165,13 +165,13 @@ void fn_802B0860(void *record) {
 
 /* Destroy the global block-pool manager singleton, freeing all of its storage. */
 void fn_802B0874(void) {
-    fn_802B087C(&lbl_8055F9A0);
+    fn_802B087C(&gBlockPoolManager);
 }
 
 #pragma push
 #pragma opt_common_subs off
 void fn_802B087C(void **objectPtr) {
-    /* Destructor for the pool-manager singleton (lbl_8055F9A0): free its data buffer
+    /* Destructor for the pool-manager singleton (gBlockPoolManager): free its data buffer
      * (field[0], via fn_802AE64C), run __vec_delete over the entry array (field[4])
      * using element destructor fn_802B0808, clear the bookkeeping fields [1..3],
      * delete the object itself (__delete), and null the caller's pointer. */
@@ -201,7 +201,7 @@ void fn_802B0904(void) {
         volatile int usedCount;
         int capacity;
     } BlockPool;
-    ((BlockPool *)lbl_8055F9A0)->usedCount = 0;
+    ((BlockPool *)gBlockPoolManager)->usedCount = 0;
 }
 
 #pragma scheduling invalid_target
@@ -518,7 +518,7 @@ int fn_802B127C(const void *arg0, const Vec3_802B *src) {
     return (unsigned short)(self[0x31C / 4] - 1);
 }
 
-/* Allocates/reserves 0x18 bytes from a per-index chain of pool nodes (selected from arg0's 0x934 table by arg2[2]&0x3F, or index 0 for the special case), creating a new pool entry from lbl_8055F9A0 when the current node is missing or full; stores the resulting buffer and size 0x18 into *outDesc, records the chain slot at arg0+0xA38 on success, and returns 1 on success, 0 on failure. */
+/* Allocates/reserves 0x18 bytes from a per-index chain of pool nodes (selected from arg0's 0x934 table by arg2[2]&0x3F, or index 0 for the special case), creating a new pool entry from gBlockPoolManager when the current node is missing or full; stores the resulting buffer and size 0x18 into *outDesc, records the chain slot at arg0+0xA38 on success, and returns 1 on success, 0 on failure. */
 int fn_802B12E0(void *owner, void *outDesc, void *selector, int mode) {
     typedef struct BlockNode {
         void *data;
@@ -550,7 +550,7 @@ int fn_802B12E0(void *owner, void *outDesc, void *selector, int mode) {
         chainIndex = 0;
     }
 
-    pool = (BlockPool *)lbl_8055F9A0;
+    pool = (BlockPool *)gBlockPoolManager;
     selector = (char *)owner + chainIndex * 4;
     node = *(BlockNode **)(selector = (char *)selector + 0x934);
     allocResult = 0;
