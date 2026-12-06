@@ -20,8 +20,8 @@ extern void fn_802C8CBC(int);
 extern void beginDrawListPass(int);
 extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
-extern void fn_802057A8(int, int, float, float, float, float);
-#pragma dont_inline fn_802057A8
+extern void drawSplitScreenVertex(int, int, float, float, float, float);
+#pragma dont_inline drawSplitScreenVertex
 extern float lbl_80563194, lbl_805631A8, lbl_805631B8, lbl_805631BC, lbl_805631C0;
 #pragma dont_inline on
 extern void fn_802C8E00(float, float, float, float, float, float, float);
@@ -30,7 +30,7 @@ extern int sScreenHeight;
 extern float lbl_80563190, lbl_80563194, lbl_80563198, lbl_8056319C;
 extern float lbl_805631A0, lbl_805631A4, lbl_805631A8;
 #pragma scheduling invalid_target
-void fn_802057A8(int arg0, int arg1, float arg2, float arg3, float arg4, float arg5) {
+void drawSplitScreenVertex(int arg0, int arg1, float arg2, float arg3, float arg4, float arg5) {
     float coords[3];
     float fx;
     float fy;
@@ -47,18 +47,18 @@ void fn_802057A8(int arg0, int arg1, float arg2, float arg3, float arg4, float a
     ((void (*)(int, int, float, float, float, float, float))fn_802C8E00)(
         arg0, arg1, coords[0], coords[1], coords[2], arg4, arg5);
 }
-/* Initializes/configures a set of 8 parameter entries via fn_802057A8 using constant float globals (-1, 0, 1, 0.005, 0.995), bracketed by setup/teardown calls to fn_802C8CBC/DBC/E48/D74. */
+/* Initializes/configures a set of 8 parameter entries via drawSplitScreenVertex using constant float globals (-1, 0, 1, 0.005, 0.995), bracketed by setup/teardown calls to fn_802C8CBC/DBC/E48/D74. */
 void drawSplitScreenDivider(void) {
     fn_802C8CBC(-1);
     beginDrawListPass(0x20);
-    fn_802057A8(-1, 0, lbl_80563194, lbl_805631A8, lbl_805631A8, lbl_805631A8);
-    fn_802057A8(-1, 0, lbl_805631B8, lbl_805631A8, lbl_805631A8, lbl_805631A8);
-    fn_802057A8(-1, 1, lbl_80563194, lbl_805631BC, lbl_805631A8, lbl_805631A8);
-    fn_802057A8(-1, 1, lbl_805631B8, lbl_805631BC, lbl_805631A8, lbl_805631A8);
-    fn_802057A8(-1, 0, lbl_80563194, lbl_805631C0, lbl_805631A8, lbl_805631A8);
-    fn_802057A8(-1, 0, lbl_805631B8, lbl_805631C0, lbl_805631A8, lbl_805631A8);
-    fn_802057A8(-1, 1, lbl_80563194, lbl_805631B8, lbl_805631A8, lbl_805631A8);
-    fn_802057A8(-1, 1, lbl_805631B8, lbl_805631B8, lbl_805631A8, lbl_805631A8);
+    drawSplitScreenVertex(-1, 0, lbl_80563194, lbl_805631A8, lbl_805631A8, lbl_805631A8);
+    drawSplitScreenVertex(-1, 0, lbl_805631B8, lbl_805631A8, lbl_805631A8, lbl_805631A8);
+    drawSplitScreenVertex(-1, 1, lbl_80563194, lbl_805631BC, lbl_805631A8, lbl_805631A8);
+    drawSplitScreenVertex(-1, 1, lbl_805631B8, lbl_805631BC, lbl_805631A8, lbl_805631A8);
+    drawSplitScreenVertex(-1, 0, lbl_80563194, lbl_805631C0, lbl_805631A8, lbl_805631A8);
+    drawSplitScreenVertex(-1, 0, lbl_805631B8, lbl_805631C0, lbl_805631A8, lbl_805631A8);
+    drawSplitScreenVertex(-1, 1, lbl_80563194, lbl_805631B8, lbl_805631A8, lbl_805631A8);
+    drawSplitScreenVertex(-1, 1, lbl_805631B8, lbl_805631B8, lbl_805631A8, lbl_805631A8);
     DrawList_endMeshPass();
     DrawList_RestoreNormalMode();
 }
@@ -192,15 +192,15 @@ void fn_802059C0(void)
       fn_802C8CBC(-1);
       beginDrawListPass(6);
       col = c24 & 0xFFFFFF; col2 = c23 & 0xFFFFFF;
-      fn_802057A8(col, 0, f18, temp_f14, lbl_805631A8, lbl_805631A8);
-      fn_802057A8(col2, 0, lbl_805631A8, temp_f14, lbl_805631A8, lbl_805631A8);
+      drawSplitScreenVertex(col, 0, f18, temp_f14, lbl_805631A8, lbl_805631A8);
+      drawSplitScreenVertex(col2, 0, lbl_805631A8, temp_f14, lbl_805631A8, lbl_805631A8);
       f20 = temp_f14 - kD8;
       if (k0 > f20)
       {
         f20 = k0;
       }
-      fn_802057A8(c24, 1, f18, f20, lbl_805631A8, lbl_805631A8);
-      fn_802057A8(c23, 1, lbl_805631A8, f20, lbl_805631A8, lbl_805631A8);
+      drawSplitScreenVertex(c24, 1, f18, f20, lbl_805631A8, lbl_805631A8);
+      drawSplitScreenVertex(c23, 1, lbl_805631A8, f20, lbl_805631A8, lbl_805631A8);
       f1 = (f20 - kDC) / kE0;
       if (k1 < f1)
       {
@@ -215,8 +215,8 @@ void fn_802059C0(void)
       {
         f20 = k0;
       }
-      fn_802057A8(col, 1, f18, f20, lbl_805631A8, lbl_805631A8);
-      fn_802057A8(col2, 1, lbl_805631A8, f20, lbl_805631A8, lbl_805631A8);
+      drawSplitScreenVertex(col, 1, f18, f20, lbl_805631A8, lbl_805631A8);
+      drawSplitScreenVertex(col2, 1, lbl_805631A8, f20, lbl_805631A8, lbl_805631A8);
       DrawList_endMeshPass();
       DrawList_RestoreNormalMode();
     }
@@ -224,11 +224,11 @@ void fn_802059C0(void)
     {
       ((void (*)(int)) fn_802C8CBC)(0);
       beginDrawListPass(4);
-      fn_802057A8(-1, 0, temp_f16, temp_f14, lbl_805631B8, lbl_805631A8);
-      fn_802057A8(-1, 0, lbl_805631A8, temp_f14, lbl_805631B8, lbl_805631B8);
+      drawSplitScreenVertex(-1, 0, temp_f16, temp_f14, lbl_805631B8, lbl_805631A8);
+      drawSplitScreenVertex(-1, 0, lbl_805631A8, temp_f14, lbl_805631B8, lbl_805631B8);
       temp_f14 = temp_f14 - temp_f15;
-      fn_802057A8(-1, 1, temp_f16, temp_f14, lbl_805631A8, lbl_805631A8);
-      fn_802057A8(-1, 1, lbl_805631A8, temp_f14, lbl_805631A8, lbl_805631B8);
+      drawSplitScreenVertex(-1, 1, temp_f16, temp_f14, lbl_805631A8, lbl_805631A8);
+      drawSplitScreenVertex(-1, 1, lbl_805631A8, temp_f14, lbl_805631A8, lbl_805631B8);
       DrawList_endMeshPass();
       DrawList_RestoreNormalMode();
     }
