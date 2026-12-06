@@ -7863,7 +7863,7 @@ read_value:
 }
 #pragma pop
 
-extern "C" s32 fn_800B0258(void *context, s32 clusterIndex, s32 *outEntry) {
+extern "C" s32 readFat32ClusterEntry(void *context, s32 clusterIndex, s32 *outEntry) {
     /* Read the 32-bit FAT entry for clusterIndex from context, byte-swap it from
      * on-disk order, and return the 28-bit cluster value; retries through the
      * context's read-retry callback on transient sector read failures. */
