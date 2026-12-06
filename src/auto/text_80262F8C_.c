@@ -532,12 +532,12 @@ void fn_80263980(void *setting) {
 }
 
 extern double lbl_80563BE0;
-/* D-pad input for an options-menu toggle item: up latches the on-state at +0x28 and stamps the on-time in seconds at +0x2C, down clears it, left is ignored; only when the enabled flag at +0x29 is set. */ s32 handleToggleSwitchInput(void *item, s32 inputCode) {
-    /* D-pad input for an options-menu toggle item (enabled flag at +0x29):
-     * up (0x125) latches the on-state at +0x28 and stamps the switch-on time
-     * in seconds at +0x2C (ms / 1000); down (0x127) clears it; left (0x126)
-     * does nothing. The dispatch runs twice, the second pass latching without
-     * re-stamping the time. */
+/* D-pad input for an options-menu toggle item (enabled flag at +0x29):
+ * up (0x125) latches the on-state at +0x28 and stamps the switch-on time
+ * in seconds at +0x2C (ms / 1000); down (0x127) clears it; left (0x126)
+ * does nothing. The dispatch runs twice, the second pass latching without
+ * re-stamping the time. */
+s32 handleToggleSwitchInput(void *item, s32 inputCode) {
     u8 *itemBytes = (u8 *)item;
 
     if (itemBytes[0x29] != 0) {
