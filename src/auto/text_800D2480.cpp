@@ -2793,7 +2793,7 @@ next:
 
 #pragma pop
 extern "C" s32 fn_800A7B34(void *, void *);
-extern "C" s32 fn_800A8504(void *manager, void *listHeadPtr, s32 nodePtr, s32 setTimestamp) {
+extern "C" s32 touchCachePage(void *manager, void *listHeadPtr, s32 nodePtr, s32 setTimestamp) {
     /* Move node to the front of the cache-block list, mark it dirty, update its
      * tracked range/timestamp, and flush it through fn_800A7B34 when required. */
     s32 scratch0;
@@ -3285,11 +3285,11 @@ extern "C" s32 VFiPFCACHE_WriteDataNumSectorAndFreeIfNeeded(void *cache, void *b
     return result & ((-result | result) >> 31);
 }
 
-extern "C" s32 fn_800A8504(void *, void *, s32, s32);
+extern "C" s32 touchCachePage(void *, void *, s32, s32);
 extern "C" s32 fn_800A8FD0(void *volume, s32 page) {
     /* Touch a FAT-list cache page (list at volume+0x1630) without a timestamp
        through the core page routine; 0 on success. */
-#define Cache_TouchPage fn_800A8504
+#define Cache_TouchPage touchCachePage
     s32 result = Cache_TouchPage(volume, (u8 *)volume + 0x1630, page, 0);
     return result & ((s32)(-result | result) >> 31);
 #undef Cache_TouchPage
@@ -3297,7 +3297,7 @@ extern "C" s32 fn_800A8FD0(void *volume, s32 page) {
 
 extern "C" s32 fn_800A900C(void *volume, s32 page, s32 setTimestamp) {
 #define dataPageList ((u8 *)volume + 0x1634)
-#define VFiPFCACHE_TouchPage fn_800A8504
+#define VFiPFCACHE_TouchPage touchCachePage
     /* Mark a data-cache page dirty after a write and flush it when required;
        return the status clamped to <= 0 (0 on success). */
     s32 result = VFiPFCACHE_TouchPage(volume, dataPageList, page, setTimestamp);
@@ -22143,104 +22143,95 @@ extern "C" u8  lbl_802F4958[];
 #pragma scheduling reset
 extern "C" void fn_800D337C(s32 arg0, s32 arg1, s32 arg2)
 {
-  u16 *dest;
-  u32 *pal;
-  s32 scaleX;
   s32 scaleY;
+  s32 n;
+  u32 pat;
+  s32 off;
+  u32 *pal;
+  u16 *dest;
+  s32 i;
+  s32 scaleX;
   u16 width;
   u16 height;
   s32 idx;
-  s32 rem;
-  s32 off;
-  s32 i;
-  s32 n;
   s32 v;
   v = arg2;
   if (arg2 >= 100)
   {
     v -= 100;
   }
-  idx = v / 5;
-  rem = v - (idx * 5);
-  off = rem * 6;
-  pal = (u32 *) (lbl_802F4958 + (((idx << 3) - idx) << 2));
+  off = (v % 5) * 6;
+  idx = (v / 5) * 7;
+  pal = (u32 *) lbl_802F4958 + idx;
   if (arg2 < 100)
   {
-    pal = (u32 *) (lbl_802F4858 + (((idx << 3) - idx) << 2));
+    pal = (u32 *) lbl_802F4858 + idx;
   }
   width = *((u16 *) (((u8 *) lbl_80407BD8) + 8));
   height = *((u16 *) (((u8 *) lbl_80407BD8) + 0xA));
+  u16 stride = *((u16 *) (((u8 *) lbl_80407BD8) + 0xC));
   scaleX = (width < 400) ? (1) : (2);
   scaleY = (height < 300) ? (1) : (2);
-  dest = (u16 *) ((lbl_80407BD8[0] + (((scaleY * arg1) * ((u16) (*((u16 *) (((u8 *) lbl_80407BD8) + 0xC))))) * 2)) + ((arg0 * scaleX) * 2));
-  if (arg1 >= 0)
+  dest = (u16 *) lbl_80407BD8[0] + (scaleY * arg1) * stride;
+  dest += arg0 * scaleX;
+  if (arg1 < 0 || arg0 < 0)
   {
-    if (arg0 < 0)
+    return;
+  }
+  if (((s32) width) <= (scaleX * (arg0 + 6)) || ((s32) height) <= (scaleY * (arg1 + 7)))
+  {
+    return;
+  }
+  {
     {
-      return;
-    }
-    if (((s32) width) > (scaleX * (arg0 + 6)))
-    {
-      if (((s32) height) <= (scaleY * (arg1 + 7)))
-      {
-        return;
-      }
       n = scaleX * 6;
       for (i = 0; i < 7; i++)
       {
-        u32 pat = (*(pal++)) << off;
+        u32 raw = (*(pal++)) << off;
         s32 j;
         if (scaleX == 1)
         {
-          pat = (pat >> 1) & 0x7E000000;
+          pat = (raw >> 1) & 0x7E000000;
         }
         else
         {
-          s32 cnt;
-          pat = (((lbl_8031EC40[(pat >> 26) & 0xC] << 4) | lbl_8031EC40[(pat >> 24) & 0xC]) | (lbl_8031EC40[(pat >> 28) & 0xC] << 8)) << 19;
+          pat = ((lbl_8031EC40[(raw >> 26) & 3] | (lbl_8031EC40[(raw >> 28) & 3] << 4)) | (lbl_8031EC40[(raw >> 30) & 3] << 8)) << 19;
         }
-                  if (n > 0)
+        for (j = 0; j < n; j += 2)
+        {
+          u16 p0;
+          u16 p1;
+          s32 a;
+          s32 b;
+          s32 c;
+          s32 d;
+          u32 m27 = pat & 0x40000000;
+          a = (m27) ? (((u16 *) lbl_80407BE8)[4]) : (0x40);
+          b = (pat & 0x80000000) ? (((u16 *) lbl_80407BE8)[5]) : (0x20);
+          u32 m26 = pat & 0x20000000;
+          c = (m26) ? (((u16 *) lbl_80407BE8)[5]) : (0x20);
+          d = (m27) ? (((u16 *) lbl_80407BE8)[2]) : (0);
+          p0 = (u16) (d | (a + (c + b)));
+          dest[0] = p0;
+          if (scaleY > 1)
           {
-            s32 cnt;
-            cnt = (s32) (((u32) (n + 1)) >> 1);
-          for (j = 0; j < cnt; j++)
-          {
-            u32 m27 = pat & 0x40000000;
-            u16 p0;
-            u16 p1;
-            u16 a;
-            u16 b;
-            u16 c;
-            u16 d;
-            a = (m27) ? (((u16 *) lbl_80407BE8)[4]) : (0x40);
-            b = (pat & 0x80000000) ? (((u16 *) lbl_80407BE8)[5]) : (0x20);
-            u32 m26 = pat & 0x20000000;
-            c = (m26) ? (((u16 *) lbl_80407BE8)[5]) : (0x20);
-            d = (m27) ? (((u16 *) lbl_80407BE8)[2]) : (0);
-            p0 = (u16) (d | (a + (c + b)));
-            dest[0] = p0;
-            if (scaleY > 1)
-            {
-              dest[*((u16 *) (((u8 *) lbl_80407BD8) + 0xC))] = p0;
-            }
-            a = (m26) ? (((u16 *) lbl_80407BE8)[7]) : (0x40);
-            b = (m27) ? (((u16 *) lbl_80407BE8)[8]) : (0x20);
-            c = (pat & 0x10000000) ? (((u16 *) lbl_80407BE8)[8]) : (0x20);
-            d = (m26) ? (((u16 *) lbl_80407BE8)[2]) : (0);
-            p1 = (u16) (d | (a + (c + b)));
-            dest[1] = p1;
-            if (scaleY > 1)
-            {
-              dest[(*((u16 *) (((u8 *) lbl_80407BD8) + 0xC))) + 1] = p1;
-            }
-            pat <<= 2;
-            dest += 2;
+            dest[*((u16 *) (((u8 *) lbl_80407BD8) + 0xC))] = p0;
           }
-
+          a = (m26) ? (((u16 *) lbl_80407BE8)[7]) : (0x40);
+          b = (m27) ? (((u16 *) lbl_80407BE8)[8]) : (0x20);
+          c = (pat & 0x10000000) ? (((u16 *) lbl_80407BE8)[8]) : (0x20);
+          d = (m26) ? (((u16 *) lbl_80407BE8)[2]) : (0);
+          p1 = (u16) (d | (a + (c + b)));
+          dest[1] = p1;
+          if (scaleY > 1)
+          {
+            dest[(*((u16 *) (((u8 *) lbl_80407BD8) + 0xC))) + 1] = p1;
+          }
+          pat <<= 2;
+          dest += 2;
         }
         dest += ((*((u16 *) (((u8 *) lbl_80407BD8) + 0xC))) * scaleY) - n;
       }
-
     }
   }
 }

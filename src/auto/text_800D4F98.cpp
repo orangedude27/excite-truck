@@ -2793,7 +2793,7 @@ next:
 
 #pragma pop
 extern "C" s32 fn_800A7B34(void *, void *);
-extern "C" s32 fn_800A8504(void *manager, void *listHeadPtr, s32 nodePtr, s32 setTimestamp) {
+extern "C" s32 touchCachePage(void *manager, void *listHeadPtr, s32 nodePtr, s32 setTimestamp) {
     /* Move node to the front of the cache-block list, mark it dirty, update its
      * tracked range/timestamp, and flush it through fn_800A7B34 when required. */
     s32 scratch0;
@@ -3285,11 +3285,11 @@ extern "C" s32 VFiPFCACHE_WriteDataNumSectorAndFreeIfNeeded(void *cache, void *b
     return result & ((-result | result) >> 31);
 }
 
-extern "C" s32 fn_800A8504(void *, void *, s32, s32);
+extern "C" s32 touchCachePage(void *, void *, s32, s32);
 extern "C" s32 fn_800A8FD0(void *volume, s32 page) {
     /* Touch a FAT-list cache page (list at volume+0x1630) without a timestamp
        through the core page routine; 0 on success. */
-#define Cache_TouchPage fn_800A8504
+#define Cache_TouchPage touchCachePage
     s32 result = Cache_TouchPage(volume, (u8 *)volume + 0x1630, page, 0);
     return result & ((s32)(-result | result) >> 31);
 #undef Cache_TouchPage
@@ -3297,7 +3297,7 @@ extern "C" s32 fn_800A8FD0(void *volume, s32 page) {
 
 extern "C" s32 fn_800A900C(void *volume, s32 page, s32 setTimestamp) {
 #define dataPageList ((u8 *)volume + 0x1634)
-#define VFiPFCACHE_TouchPage fn_800A8504
+#define VFiPFCACHE_TouchPage touchCachePage
     /* Mark a data-cache page dirty after a write and flush it when required;
        return the status clamped to <= 0 (0 on success). */
     s32 result = VFiPFCACHE_TouchPage(volume, dataPageList, page, setTimestamp);

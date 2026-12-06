@@ -2793,7 +2793,7 @@ next:
 
 #pragma pop
 extern "C" s32 fn_800A7B34(void *, void *);
-extern "C" s32 fn_800A8504(void *manager, void *listHeadPtr, s32 nodePtr, s32 setTimestamp) {
+extern "C" s32 touchCachePage(void *manager, void *listHeadPtr, s32 nodePtr, s32 setTimestamp) {
     /* Move node to the front of the cache-block list, mark it dirty, update its
      * tracked range/timestamp, and flush it through fn_800A7B34 when required. */
     s32 scratch0;
@@ -3285,11 +3285,11 @@ extern "C" s32 VFiPFCACHE_WriteDataNumSectorAndFreeIfNeeded(void *cache, void *b
     return result & ((-result | result) >> 31);
 }
 
-extern "C" s32 fn_800A8504(void *, void *, s32, s32);
+extern "C" s32 touchCachePage(void *, void *, s32, s32);
 extern "C" s32 fn_800A8FD0(void *volume, s32 page) {
     /* Touch a FAT-list cache page (list at volume+0x1630) without a timestamp
        through the core page routine; 0 on success. */
-#define Cache_TouchPage fn_800A8504
+#define Cache_TouchPage touchCachePage
     s32 result = Cache_TouchPage(volume, (u8 *)volume + 0x1630, page, 0);
     return result & ((s32)(-result | result) >> 31);
 #undef Cache_TouchPage
@@ -3297,7 +3297,7 @@ extern "C" s32 fn_800A8FD0(void *volume, s32 page) {
 
 extern "C" s32 fn_800A900C(void *volume, s32 page, s32 setTimestamp) {
 #define dataPageList ((u8 *)volume + 0x1634)
-#define VFiPFCACHE_TouchPage fn_800A8504
+#define VFiPFCACHE_TouchPage touchCachePage
     /* Mark a data-cache page dirty after a write and flush it when required;
        return the status clamped to <= 0 (0 on success). */
     s32 result = VFiPFCACHE_TouchPage(volume, dataPageList, page, setTimestamp);
@@ -17793,7 +17793,7 @@ extern "C" void fn_800C1C1C(void *arg0, s32 *out) {
     s32 t4 = in[4];
     s32 s17 = t1 + t7;
     s32 d80 = t8 - t0;
-    s32 sum = s35 + (s62 + s80);
+    s32 sum = s35 + (s80 + s62);
     s32 d35 = t3 - t5;
     s32 f1 = d62 + d80;
     s32 s4 = t4 + s17;
@@ -18053,53 +18053,72 @@ extern "C" void fn_800C2590(s32 *a0, s32 *a1, s32 *o2, s32 *o3) {
 }
 #pragma pop
 extern u32 lbl_8031D6B8[];
-extern "C" void fn_800C280C(s32 *a0, s32 *a1, s32 *o2, s32 *o3) {
-    s32 *t = (s32 *)lbl_8031D6B8;
-    s32 x0 = a0[0]; s32 c0 = *t++; s32 c1 = *t++;
-    s32 p0 = (s32)(((s64)x0 * c0) >> 20);
-    o2[0] = p0 + a1[0];
-    s32 q0 = (s32)(((s64)x0 * c1) >> 20);
-    o3[0] = q0 - a1[17];
-    s32 x1 = a0[1]; s32 d0 = *t++; s32 d1 = *t++;
-    s32 p1 = (s32)(((s64)x1 * d0) >> 20);
-    o2[64] = p1 - a1[1];
-    s32 q1 = (s32)(((s64)x1 * d1) >> 20);
-    o3[-64] = q1 + a1[16];
-    s32 x2 = a0[2]; s32 e0 = *t++; s32 e1 = *t++;
-    s32 p2 = (s32)(((s64)x2 * e0) >> 20);
-    o2[128] = p2 + a1[2];
-    s32 q2 = (s32)(((s64)x2 * e1) >> 20);
-    o3[-128] = q2 - a1[15];
-    s32 x3 = a0[3]; s32 f0 = *t++; s32 f1 = *t++;
-    s32 p3 = (s32)(((s64)x3 * f0) >> 20);
-    o2[192] = p3 - a1[3];
-    s32 q3 = (s32)(((s64)x3 * f1) >> 20);
-    o3[-192] = q3 + a1[14];
-    s32 x4 = a0[4]; s32 g0 = *t++; s32 g1 = *t++;
-    s32 p4 = (s32)(((s64)x4 * g0) >> 20);
-    o2[256] = p4 + a1[4];
-    s32 q4 = (s32)(((s64)x4 * g1) >> 20);
-    o3[-256] = q4 - a1[13];
-    s32 x5 = a0[5]; s32 h0 = *t++; s32 h1 = *t++;
-    s32 p5 = (s32)(((s64)x5 * h0) >> 20);
-    o2[320] = p5 - a1[5];
-    s32 q5 = (s32)(((s64)x5 * h1) >> 20);
-    o3[-320] = q5 + a1[12];
-    s32 x6 = a0[6]; s32 i0 = *t++; s32 i1 = *t++;
-    s32 p6 = (s32)(((s64)x6 * i0) >> 20);
-    o2[384] = p6 + a1[6];
-    s32 q6 = (s32)(((s64)x6 * i1) >> 20);
-    o3[-384] = q6 - a1[11];
-    s32 x7 = a0[7]; s32 j0 = *t++; s32 j1 = *t++;
-    s32 p7 = (s32)(((s64)x7 * j0) >> 20);
-    o2[448] = p7 - a1[7];
-    s32 q7 = (s32)(((s64)x7 * j1) >> 20);
-    o3[-448] = q7 + a1[10];
-    s32 x8 = a0[8]; s32 k0 = *t++; s32 k1 = *t++;
-    s32 p8 = (s32)(((s64)x8 * k0) >> 20);
-    o2[512] = p8 + a1[8];
-    s32 q8 = (s32)(((s64)x8 * k1) >> 20);
-    o3[-512] = q8 - a1[9];
+extern "C" void fn_800C280C(s32 *a0, s32 *a1, s32 *o2, s32 *o3)
+{
+  s32 *t = (s32 *) lbl_8031D6B8;
+  s32 x0 = a0[0];
+  s32 c0 = *(t++);
+  s32 c1 = *(t++);
+  s32 p0 = (s32) ((((s64) x0) * c0) >> 20);
+  o2[0] = a1[0] + p0;
+  s32 q0 = (s32) ((((s64) a0[0]) * c1) >> 20);
+  s32 x1 = a0[1];
+  o3[0] = q0 - a1[17];
+  s32 d0 = *(t++);
+  s32 d1 = *(t++);
+  s32 p1 = (s32) ((((s64) x1) * d0) >> 20);
+  o2[64] = p1 - a1[1];
+  s32 q1 = (s32) ((((s64) a0[1]) * d1) >> 20);
+  o3[-64] = q1 + a1[16];
+  s32 x2 = a0[2];
+  s32 e0 = *(t++);
+  s32 e1 = *(t++);
+  s32 p2 = (s32) ((((s64) x2) * e0) >> 20);
+  o2[128] = a1[2] + p2;
+  s32 q2 = (s32) ((((s64) a0[2]) * e1) >> 20);
+  s32 x3 = a0[3];
+  o3[-128] = q2 - a1[15];
+  s32 f0 = *(t++);
+  s32 f1 = *(t++);
+  s32 p3 = (s32) ((((s64) x3) * f0) >> 20);
+  o2[192] = p3 - a1[3];
+  s32 q3 = (s32) ((((s64) a0[3]) * f1) >> 20);
+  o3[-192] = q3 + a1[14];
+  s32 x4 = a0[4];
+  s32 g0 = *(t++);
+  s32 g1 = *(t++);
+  s32 p4 = (s32) ((((s64) x4) * g0) >> 20);
+  o2[256] = a1[4] + p4;
+  s32 q4 = (s32) ((((s64) x4) * g1) >> 20);
+  o3[-256] = q4 - a1[13];
+  s32 x5 = a0[5];
+  s32 h0 = *(t++);
+  s32 h1 = *(t++);
+  s32 p5 = (s32) ((((s64) x5) * h0) >> 20);
+  o2[320] = p5 - a1[5];
+  s32 q5 = (s32) ((((s64) x5) * h1) >> 20);
+  o3[-320] = q5 + a1[12];
+  s32 x6 = a0[6];
+  s32 i0 = *(t++);
+  s32 i1 = *(t++);
+  s32 p6 = (s32) ((((s64) x6) * i0) >> 20);
+  o2[384] = p6 + a1[6];
+  s32 q6 = (s32) ((((s64) x6) * i1) >> 20);
+  o3[-384] = q6 - a1[11];
+  s32 x7 = a0[7];
+  s32 j0 = *(t++);
+  s32 j1 = *(t++);
+  s32 p7 = (s32) ((((s64) x7) * j0) >> 20);
+  o2[448] = p7 - a1[7];
+  s32 q7 = (s32) ((((s64) x7) * j1) >> 20);
+  o3[-448] = q7 + a1[10];
+  s32 x8 = a0[8];
+  s32 k0 = *(t++);
+  s32 k1 = *(t++);
+  s32 p8 = (s32) ((((s64) x8) * k0) >> 20);
+  volatile unsigned short q8 = (s32) ((((s64) x8) * k1) >> 20);
+  o2[512] = p8 + a1[8];
+  o3[-512] = q8 - a1[9];
 }
 
 extern "C" void fn_800C2A88(volatile s32 *a, volatile s32 *b, volatile s32 *c, volatile s32 *d)
