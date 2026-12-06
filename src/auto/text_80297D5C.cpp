@@ -1998,7 +1998,7 @@ extern "C" int drawExhaustTorchMan(int managerPtr) {
             entryIndex += 1;
         }
         int rawValue = *(int *)((char *)manager + 0x1EC);
-        float ratio = (float)(-rawValue) / lbl_80564618; /* 0.325f */
+        float ratio = (float)(-rawValue) / lbl_80564618;
         float converted = ((float (*)(float))fn_802C9A4C)(ratio);
         fn_802C8BD0(*(int *)((char *)manager + 0x1E8));
         if (beginDrawListPass(totalCount * 4)) {
