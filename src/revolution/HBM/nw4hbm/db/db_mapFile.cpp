@@ -36,8 +36,7 @@ static u32 sFileLength;
 static MapFile* sMapFileList;
 static GetCharFunc* GetCharPtr_;
 } // namespace db
-}
- // namespace nw4hbm
+} // namespace nw4hbm
 
 namespace nw4hbm {
 namespace db {
