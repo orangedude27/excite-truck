@@ -40,7 +40,7 @@ extern volatile u32 lbl_8055D778;
 extern volatile u32 lbl_8055D77C;
 extern volatile u32 lbl_8055D784;
 extern u32 lbl_8055D780;
-extern u32 AXOutputBufferMode;
+extern u32 lbl_8055D75C;
 extern u8 lbl_8035F700[];
 extern u8 lbl_8035FB80[];
 extern u64 OSGetTime(void);
@@ -1291,7 +1291,7 @@ typedef struct _AXOutBss {
     u32 outBuffer[3][96];
 } AXOutBss;
 
-u64 lbl_8035EE20[7] __attribute__((aligned(32)));
+u64 AXLocalProfile[7] __attribute__((aligned(32)));
 static s16 __AXRmtOutBuffer[4][180] __attribute__((aligned(32)));
 static u8 __AXOutSBuffer[768] __attribute__((aligned(32)));
 static u32 __AXOutBuffer[3][96] __attribute__((aligned(32)));
@@ -1313,7 +1313,7 @@ void CircleBufferInitialize(u32 arg0) {
     void *rmt[4];
     s32 ptr;
 
-    lbl_8035EE20[0] = OSGetTime();
+    AXLocalProfile[0] = OSGetTime();
     __AXSyncPBs_80032EAC(arg0);
     __AXPrintStudio();
 
@@ -1325,15 +1325,15 @@ void CircleBufferInitialize(u32 arg0) {
 
     TRKReadBuffer1_ui64();
 
-    lbl_8035EE20[1] = OSGetTime();
+    AXLocalProfile[1] = OSGetTime();
     InitMetroTRKCommTable();
-    lbl_8035EE20[2] = OSGetTime();
+    AXLocalProfile[2] = OSGetTime();
 
-    lbl_8035EE20[3] = OSGetTime();
+    AXLocalProfile[3] = OSGetTime();
     if (lbl_8055D774 != 0) {
         ((void (*)(void))lbl_8055D774)();
     }
-    lbl_8035EE20[4] = OSGetTime();
+    AXLocalProfile[4] = OSGetTime();
 
     rmt[0] = &__AXRmtOutBuffer[0][AXRmtDspPtr];
     rmt[1] = &__AXRmtOutBuffer[1][AXRmtDspPtr];
@@ -1353,20 +1353,20 @@ void CircleBufferInitialize(u32 arg0) {
     CircleBufferReadBytes((u32)__AXOutSBuffer, (u32)__AXOutBuffer[AXOutFrame], rmt);
     AXOutFrame++;
 
-    if (AXOutputBufferMode == 1) {
+    if (lbl_8055D75C == 1) {
         AXOutFrame %= 3;
     } else {
         AXOutFrame &= 1;
         AIInitDMA(__AXOutBuffer[AXOutFrame], 0x180);
     }
 
-    lbl_8035EE20[5] = OSGetTime();
-    ((AXPROFILE_80031C *)lbl_8035EE20)->numVoices = fn_800328E8();
+    AXLocalProfile[5] = OSGetTime();
+    ((AXPROFILE_80031C *)AXLocalProfile)->numVoices = fn_800328E8();
 
     current = (AXPROFILE_80031C *)__AXGetCurrentProfile();
     if (current != 0) {
         u8 *__dst = (u8 *)current;
-        u8 *__src = (u8 *)lbl_8035EE20;
+        u8 *__src = (u8 *)AXLocalProfile;
         int i;
         for (i = 0; i < (int)sizeof(AXPROFILE_80031C); i++) {
             *__dst = *__src;
@@ -1392,7 +1392,7 @@ void fn_80031ED4(void) {
         lbl_8055D780 = 2;
         DSPAssertTask(lbl_8035FB80);
     }
-    if (AXOutputBufferMode == 1U) {
+    if (lbl_8055D75C == 1U) {
         AIInitDMA(lbl_8035F700 + lbl_8055D784 * 0x180, 0x180);
         lbl_8055D784 += 1;
         lbl_8055D784 %= 3;
@@ -1406,7 +1406,7 @@ extern volatile u32 lbl_8055D778;
 extern volatile u32 lbl_8055D77C;
 extern volatile u32 lbl_8055D784;
 extern u32 lbl_8055D780;
-extern u32 AXOutputBufferMode;
+extern u32 lbl_8055D75C;
 extern u8 lbl_8035F700[];
 extern u8 lbl_8035FB80[];
 extern u64 OSGetTime(void);
@@ -1535,10 +1535,10 @@ void fn_800320E8(s32 arg0) {
 
     AXOutFrame = 0;
     lbl_8055D784 = 0;
-    AXOutputBufferMode = arg0;
+    lbl_8055D75C = arg0;
     lbl_8055D768 = 0;
 
-    base = (u8 *)lbl_8035EE20;
+    base = (u8 *)AXLocalProfile;
     p = (s32 *)(base + 0x8E0);
     i = 0x20;
     do {
@@ -1599,7 +1599,7 @@ void fn_800320E8(s32 arg0) {
     AXRmtDspPtr = 0x12;
     AXRmtBuffLen = 0xB4;
 
-    if (AXOutputBufferMode == 1) {
+    if (lbl_8055D75C == 1) {
         dma = base + 0x8E0;
         CircleBufferReadBytes((u32)(base + 0x5E0), (u32)(dma + 0x300), buffers);
     } else {
@@ -1609,7 +1609,7 @@ void fn_800320E8(s32 arg0) {
 
     lbl_8055D780 = 1;
     lbl_8055D774 = 0;
-    if (AXOutputBufferMode == 1) {
+    if (lbl_8055D75C == 1) {
         dma = base + 0x8E0;
         AIInitDMA(dma + lbl_8055D784 * 0x180, 0x180);
         lbl_8055D784++;
