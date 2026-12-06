@@ -892,7 +892,7 @@ check:
     if (getRacePhase() == 3) {
         ((void (*)(char *, ...))Abend_Log)(sRaceOverMsg);
         sGameLoopRunning = 0;
-    } else if (fn_8012742C() != 0) {
+    } else if (getGamePadState() != 0) {
         sGameLoopRunning = 0;
     }
     if (checkPlayerSnooze() != 0) {

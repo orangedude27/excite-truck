@@ -36,7 +36,7 @@ extern void fn_80129AEC(int);
 extern void ClearKeyHistory(void);
 extern void fn_80127A24(void);
 extern void fn_8027B690(void);
-extern int fn_8012742C(void);
+extern int getGamePadState(void);
 extern void fn_80127434(void);
 extern int isBootOption400Set(void);
 extern void fn_8027B77C(void);
@@ -74,7 +74,7 @@ void fn_8023B6B0(void) {
     fn_80127A24();
     fn_8023B618();
     fn_8027B690();
-    if (fn_8012742C() != 0) {
+    if (getGamePadState() != 0) {
         fn_80127434();
     }
     if (isBootOption400Set() != 0) {

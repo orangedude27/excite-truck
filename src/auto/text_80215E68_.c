@@ -517,7 +517,7 @@ void fn_802168EC(void *parent, void *child, int id) {
     #undef UIWindow_AddChild
 }
 
-extern s32 fn_8012742C(void);
+extern s32 getGamePadState(void);
 extern void fn_80214D50(s32);
 extern void fn_8023660C(void);
 extern void gxResetFrameCopyState(s32);
@@ -551,7 +551,7 @@ s32 fn_802168F0(void *arg0) {
     s32 gt;
     s32 old = lbl_8055EF78;
     lbl_8055EF78 = old + 1;
-    if (fn_8012742C() != 0) return -1;
+    if (getGamePadState() != 0) return -1;
     if (*(u8 *)((u8 *)arg0 + 0xDE4) != 0) fn_80214D50(5);
     else fn_8023660C();
     fn_802D3E9C(0);
@@ -599,12 +599,12 @@ s32 fn_802168F0(void *arg0) {
         fn_8021662C();
         f28 += f29 * fn_80214D48();
         lbl_8055EF94 = f28 < f30 ? f28 : f30;
-        if (fn_8012742C() != 0) {
+        if (getGamePadState() != 0) {
             lbl_8055EF74 = -1;
             break;
         }
     }
-    fn_8012742C();
+    getGamePadState();
     if (lbl_8055EF74 == -1) fn_80236900();
     else fn_802368D0();
     fn_8021747C(arg0, 0, sp, lbl_80563458);
@@ -620,7 +620,7 @@ s32 fn_802168F0(void *arg0) {
         gt = f28 > f30;
         f30 = gt ? f28 : f30;
         lbl_8055EF94 = f30;
-        if (fn_8012742C() != 0) {
+        if (getGamePadState() != 0) {
             lbl_8055EF74 = -1;
             break;
         }
