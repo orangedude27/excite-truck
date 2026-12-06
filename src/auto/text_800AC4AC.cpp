@@ -6687,32 +6687,32 @@ extern "C" s32 VFiPFFreeClusters(void *, s32, s32, s32);
 }
 
 extern "C" s32 VFiPFFAT_ReadClusterNoPage(void *, s32, s32, s32 *, s32 *);
-extern "C" s32 extendFileClusterChain(void *file, s32 cluster, s32 pageIndex, u32 limit, s32 *outBytes, s32 unused) {
-    void *context = *(void **)((u8 *)file + 0x34);
-    s32 endCluster = -1;
+/* Grow a FAT file's cluster chain from (cluster, pageIndex): read each cluster page, append the next cluster to the file's cluster list while the chain stays contiguous, and stop once the accumulated size reaches `limit` or the chain ends (caching the last position in the file object). */ extern "C" s32 extendFileClusterChain(void *file, s32 cluster, s32 pageIndex, u32 limit, s32 *byteCount, s32 unused) {
+    void *volume = *(void **)((u8 *)file + 0x34);
+    s32 nextCluster = -1;
     s32 one = 1;
-    void *fileObj = file;
-    s32 currentCluster = cluster;
+    void *fileHandle = file;
+    s32 clusterPos = cluster;
 
     /* Walk cluster pages, reading each page and accumulating size until limit/end-of-chain is reached. */
-    while (endCluster != 0) {
-        s32 result = VFiPFFAT_ReadClusterNoPage(fileObj, currentCluster, pageIndex, &endCluster, &one);
+    while (nextCluster != 0) {
+        s32 result = VFiPFFAT_ReadClusterNoPage(fileHandle, clusterPos, pageIndex, &nextCluster, &one);
         if (result != 0) return result;
-        if ((u32)(currentCluster + 1) != (u32)endCluster) {
-            u32 index = *(u32 *)((u8 *)context + 0x1C);
+        if ((u32)(clusterPos + 1) != (u32)nextCluster) {
+            u32 index = *(u32 *)((u8 *)volume + 0x1C);
             u32 expected = *(u32 *)((u8 *)lbl_802EEF40 + index * 0x14 + 8);
-            if ((u32)endCluster == expected) {
-                *(s32 *)((u8 *)fileObj + 0xC) = currentCluster;
-                *(s32 *)((u8 *)fileObj + 0x10) = pageIndex - 1;
+            if ((u32)nextCluster == expected) {
+                *(s32 *)((u8 *)fileHandle + 0xC) = clusterPos;
+                *(s32 *)((u8 *)fileHandle + 0x10) = pageIndex - 1;
             }
             break;
         }
-        ++*(s32 *)*(void **)((u8 *)fileObj + 0x30);
-        *(s32 *)((u8 *)*(void **)((u8 *)fileObj + 0x30) + 4) = endCluster;
-        *outBytes += *(u8 *)((u8 *)context + 6);
-        if (((u32)*outBytes << *(u8 *)((u8 *)context + 0x20)) >= limit)
+        ++*(s32 *)*(void **)((u8 *)fileHandle + 0x30);
+        *(s32 *)((u8 *)*(void **)((u8 *)fileHandle + 0x30) + 4) = nextCluster;
+        *byteCount += *(u8 *)((u8 *)volume + 6);
+        if (((u32)*byteCount << *(u8 *)((u8 *)volume + 0x20)) >= limit)
             break;
-        currentCluster = endCluster;
+        clusterPos = nextCluster;
         ++pageIndex;
     }
     return 0;
