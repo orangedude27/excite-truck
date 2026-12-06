@@ -1098,7 +1098,7 @@ int fn_80289D94(void *effectSlots) {
      * from fixed sdata2 constants (read through volatile to keep the lfs order); createParticleEffect
      * builds the effect from it using the "smoke.tex" texture named by smokeTexName.
      * The sibling createSmallFireSmoke fills the first slot with the small fire smoke effect. */
-    fn_802897E0Frame frame;
+    SmokeEffectArgs frame;
     register float negPoint75;
     register float four;
     register float point65;
