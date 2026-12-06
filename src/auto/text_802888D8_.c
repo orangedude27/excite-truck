@@ -61,7 +61,7 @@ extern float lbl_80564280, lbl_8056428C, lbl_8056429C, lbl_805642A4, lbl_805642B
 extern char sEngineFireSmokeName[];
 extern char sRadiatorSmokeName[];
 extern char sHeavyEngineSmokeName[];
-extern float lbl_8056427C, lbl_80564294, lbl_805642B4, lbl_805642B8, lbl_805642CC, lbl_805642D0;
+extern float f_1_5, lbl_80564294, lbl_805642B4, lbl_805642B8, lbl_805642CC, lbl_805642D0;
 extern float lbl_80564298, lbl_80564284, lbl_805642AC, lbl_805642B0, lbl_80564300, lbl_80564314, lbl_80564318, lbl_8056431C, lbl_80564320, lbl_80564324;
 extern void *lbl_8055F6E0;
 extern int lbl_8055F6E4;
@@ -444,7 +444,7 @@ void fn_80289084(void *arg0) {
     }
 }
 
-extern float f_0_0, lbl_8056427C, lbl_80564280, lbl_80564284, lbl_80564288;
+extern float f_0_0, f_1_5, lbl_80564280, lbl_80564284, lbl_80564288;
 extern float lbl_8056428C, lbl_80564290, lbl_80564294, lbl_80564298, lbl_8056429C;
 extern float lbl_805642A0, lbl_805642A4, lbl_805642A8, lbl_805642AC;
 /* Create the "light engine smoke" effect and store its handle at offset 0x60 of the smoke-effect slot object. */
@@ -474,7 +474,7 @@ int createLightEngineSmoke(int smokeSlots) {
     effectType = 2;
     pointEight = *(volatile float *)&lbl_80564298;
     negPointOne = *(volatile float *)&lbl_8056429C;
-    onePointFive = *(volatile float *)&lbl_8056427C;
+    onePointFive = *(volatile float *)&f_1_5;
     pointTwo = *(volatile float *)&lbl_80564280;
     half = *(volatile float *)&lbl_80564284;
     zero = *(volatile float *)&f_0_0;
@@ -555,7 +555,7 @@ int createLightEngineSmoke(int smokeSlots) {
     f7 = *(volatile float *)&lbl_805642C8;
     f6 = *(volatile float *)&lbl_80564280;
     five = 5;
-    f31 = *(volatile float *)&lbl_8056427C;
+    f31 = *(volatile float *)&f_1_5;
     f30 = *(volatile float *)&lbl_805642B0;
     f13 = *(volatile float *)&lbl_805642B4;
     f10 = *(volatile float *)&lbl_805642C0;
@@ -823,7 +823,7 @@ extern int clearEffectArgs(int *);
 extern int createParticleEffect(int *, int *, int, int, float, float, float, float, float, float, float);
 __declspec(section ".data") extern int lbl_80348B34;
 extern int smokeTexName;
-extern float lbl_8056427C, lbl_80564284, lbl_8056428C, lbl_8056429C;
+extern float f_1_5, lbl_80564284, lbl_8056428C, lbl_8056429C;
 extern float f_0_0, lbl_80564280, lbl_80564288, lbl_80564290, lbl_80564294, lbl_80564298, lbl_805642A0, lbl_805642A4, lbl_805642A8, lbl_805642AC;
 extern int sLightEngineSmokeName;
 extern float lbl_805642B0, lbl_805642F8, lbl_805642FC, lbl_80564300;
@@ -851,7 +851,7 @@ int fn_802897E0(int arg0) {
     *(float *)(stack+0x38)=lbl_8056428C;
     *(float *)(stack+0x3c)=lbl_8056428C;
     *(float *)(stack+0x48)=lbl_8056429C;
-    *(float *)(stack+0x4c)=lbl_8056427C;
+    *(float *)(stack+0x4c)=f_1_5;
     *(float *)(stack+0x84)=lbl_80564300;
     *(float *)(stack+0x8c)=lbl_80564300;
     *(float *)(stack+0x7c)=lbl_80564300;
@@ -860,7 +860,7 @@ int fn_802897E0(int arg0) {
     *(float *)(stack+0x78)=lbl_80564300;
     *(float *)(stack+0x70)=lbl_805642F8;
     *(float *)(stack+0x74)=lbl_805642B0;
-    *(float *)(stack+0x68)=lbl_8056427C;
+    *(float *)(stack+0x68)=f_1_5;
     *(float *)(stack+0x6c)=lbl_80564300;
     return *(int *)((char *)arg0+0xa4)=((int (*)(void *, void *, int))createParticleEffect)(&stack[0x18],(void *)&lbl_80348B34,smokeTexName);
 }
@@ -1000,7 +1000,7 @@ void *__dt__12PhysicsWorldFv_80289C20(void *object, int shouldDelete) {
 }
 
 extern char lbl_80348B44[];
-extern float lbl_8056427C;
+extern float f_1_5;
 extern float lbl_80564290;
 extern float lbl_80564294;
 extern float lbl_805642B8;
@@ -1040,7 +1040,7 @@ extern float lbl_80564308;
     zero = *(volatile float *)&f_0_0;        /* 0.0f */
     point1 = *(volatile float *)&lbl_805642C8;      /* 0.1f */
     half = *(volatile float *)&lbl_80564284;        /* 0.5f */
-    onePoint5 = *(volatile float *)&lbl_8056427C;   /* 1.5f */
+    onePoint5 = *(volatile float *)&f_1_5;   /* 1.5f */
     point15 = *(volatile float *)&lbl_80564300;     /* 0.15f */
     three = *(volatile float *)&lbl_80564290;       /* 3.0f */
     negPoint15 = *(volatile float *)&lbl_80564294;  /* -0.15f */
