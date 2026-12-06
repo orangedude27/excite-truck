@@ -1230,31 +1230,33 @@ extern float lbl_80560560, lbl_80560564, lbl_805604B8, lbl_805604B4, lbl_8056056
 extern int KERNEL_GetTimeMs(void);
 extern void drawLoadbackPicture(int);
 void updateTipsOverlayFade(void) {
-    /* While active, updates a time-based value from elapsed ticks and applies it for up to 1500 ticks. */
-    float computedValue;
-    float convertedValue;
+    /* Fade the tips/results overlay out: for 500 ms after it appeared nothing happens,
+       then over the next second the backdrop picture and the overlay text are redrawn
+       with an alpha falling from 255 to 0; 1500 ms in, the overlay stops drawing. */
+    float alphaValue;
+    float roundedAlpha;
     float progress;
     int elapsed;
-    int amount;
+    int alpha;
 
     if (gTipsZoomActive != 0) {
         elapsed = KERNEL_GetTimeMs() - gTipsOverlayStartTimeMs;
         if (elapsed < 0x5DC) {
-            progress = lbl_805604B8;
+            progress = lbl_805604B8;            /* 1.0f */
             progress = progress < ((float)elapsed - lbl_80560560) / lbl_80560564
                 ? progress
-                : ((float)elapsed - lbl_80560560) / lbl_80560564;
-            progress = progress > lbl_805604B4 ? progress : lbl_805604B4;
-            computedValue = lbl_80560554 + (progress * lbl_80560568);
-            if (computedValue < lbl_805604B4) {
-                convertedValue = computedValue - lbl_805604FC;
+                : ((float)elapsed - lbl_80560560) / lbl_80560564;  /* (elapsed - 500) / 1000 */
+            progress = progress > lbl_805604B4 ? progress : lbl_805604B4;  /* clamp to 0..1 */
+            alphaValue = lbl_80560554 + (progress * lbl_80560568);        /* 255 + progress * -255 */
+            if (alphaValue < lbl_805604B4) {
+                roundedAlpha = alphaValue - lbl_805604FC;    /* round to nearest: 0.5f */
             } else {
-                convertedValue = lbl_805604FC + computedValue;
+                roundedAlpha = lbl_805604FC + alphaValue;
             }
-            amount = (int)convertedValue;
-            if (amount > 0) {
-                drawLoadbackPicture(amount);
-                fn_800209A0(amount, lbl_805604B4);
+            alpha = (int)roundedAlpha;
+            if (alpha > 0) {
+                drawLoadbackPicture(alpha);
+                fn_800209A0(alpha, lbl_805604B4);
             }
         } else {
             gTipsZoomActive = 0;
