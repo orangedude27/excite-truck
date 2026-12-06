@@ -60,7 +60,7 @@ extern int lbl_8055C880;
 extern float lbl_80564280, lbl_8056428C, lbl_8056429C, lbl_805642A4, lbl_805642BC, lbl_805642C0, lbl_805642C4, lbl_805642C8, lbl_805642D4, lbl_805642D8, lbl_805642DC, lbl_805642E0, lbl_805642E4, lbl_805642E8, lbl_805642EC;
 extern char sEngineFireSmokeName[];
 extern char lbl_80348B6C[];
-extern char lbl_80348AFC[];
+extern char sHeavyEngineSmokeName[];
 extern float lbl_8056427C, lbl_80564294, lbl_805642B4, lbl_805642B8, lbl_805642CC, lbl_805642D0;
 extern float lbl_80564298, lbl_80564284, lbl_805642AC, lbl_805642B0, lbl_80564300, lbl_80564314, lbl_80564318, lbl_8056431C, lbl_80564320, lbl_80564324;
 extern void *lbl_8055F6E0;
@@ -527,7 +527,7 @@ int createLightEngineSmoke(int smokeSlots) {
 
 /* Initialize a parameter frame from global constants and create/store a sub-object
  * handle for arg0 at offset 0x64 via createParticleEffect. */
-/* Fill nw4r::ef smoke-effect creation args (stack frame from sp20) with fixed sdata2 constants, create the 'heavy engine smoke' effect via createParticleEffect (template lbl_80348AFC, smoke.tex lbl_8055C880) and store the handle at effectOwner+0x64. */ int createHeavyEngineSmoke(int effectOwner) {
+/* Fill nw4r::ef smoke-effect creation args (stack frame from sp20) with fixed sdata2 constants, create the 'heavy engine smoke' effect via createParticleEffect (template sHeavyEngineSmokeName, smoke.tex lbl_8055C880) and store the handle at effectOwner+0x64. */ int createHeavyEngineSmoke(int effectOwner) {
     fn_802897E0Frame frame;
     register float f0;
     register float f1;
@@ -603,7 +603,7 @@ int createLightEngineSmoke(int smokeSlots) {
     frame.sp9C = f0;
     *(int *)((char *)effectOwner + 0x64) =
         ((int (*)(int *, int *, int, float, float, float, float, float, float, float))createParticleEffect)(
-            (int *)&frame.sp20, (int *)(void *)lbl_80348AFC, lbl_8055C880,
+            (int *)&frame.sp20, (int *)(void *)sHeavyEngineSmokeName, lbl_8055C880,
             f1, f2, f3, f4, f5, f6, f7);
 }
 
