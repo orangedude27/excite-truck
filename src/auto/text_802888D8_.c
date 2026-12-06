@@ -58,7 +58,7 @@ typedef struct {
 extern int lbl_8055F6DC;
 extern int lbl_8055C880;
 extern float lbl_80564280, lbl_8056428C, lbl_8056429C, lbl_805642A4, lbl_805642BC, lbl_805642C0, lbl_805642C4, lbl_805642C8, lbl_805642D4, lbl_805642D8, lbl_805642DC, lbl_805642E0, lbl_805642E4, lbl_805642E8, lbl_805642EC;
-extern char lbl_80348B10[];
+extern char sEngineFireSmokeName[];
 extern char lbl_80348B6C[];
 extern char lbl_80348AFC[];
 extern float lbl_8056427C, lbl_80564294, lbl_805642B4, lbl_805642B8, lbl_805642CC, lbl_805642D0;
@@ -612,7 +612,7 @@ int createLightEngineSmoke(int smokeSlots) {
 int createEngineFireSmoke(int effectOwner) {
     /* Initialize nw4r::ef smoke-effect creation args in a stack frame (starting at
      * sp20), fill this effect's parameters from fixed sdata2 constants, then create
-     * the effect via createParticleEffect (smoke.tex/lbl_8055C880, template lbl_80348B10)
+     * the effect via createParticleEffect (smoke.tex/lbl_8055C880, template sEngineFireSmokeName)
      * and store the returned handle at effectOwner+0x68. */
     fn_80289394Frame frame;
     register float f1;
@@ -685,7 +685,7 @@ int createEngineFireSmoke(int effectOwner) {
     frame.sp9C = *(volatile float *)&lbl_8056428C;
     *(int *)((char *)effectOwner + 0x68) =
         ((int (*)(int *, int *, int, float, float, float, float, float, float, float))createParticleEffect)(
-            (int *)&frame.sp20, (int *)(void *)&lbl_80348B10, lbl_8055C880,
+            (int *)&frame.sp20, (int *)(void *)&sEngineFireSmokeName, lbl_8055C880,
             f1, f2, f3, f4, f5, f6, f7);
 }
 #pragma pop
