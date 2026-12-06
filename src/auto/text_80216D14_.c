@@ -646,39 +646,39 @@ void playUiKeySound(void *arg0, int arg1);
    IsSelectable() and is enabled. */
 extern "C" void focusNextSelectableWidget(void *menuGroup) {
     UiMenuGroup *group = (UiMenuGroup *)menuGroup;
-    int index;
-    int step;
-    float timerLimit;
-    char *slot;
+    int widgetIndex;
+    int stepsTried;
+    float zeroTime;
+    char *widgetSlot;
     UiWidget *widget;
-    if (group->current != 0) index = findWidgetIndex(menuGroup, group->current);
-    else index = 0;
-    if (index < 0) goto error;
-    timerLimit = uiMenuZero; /* 0.0f */
-    step = 0;
+    if (group->current != 0) widgetIndex = findWidgetIndex(menuGroup, group->current);
+    else widgetIndex = 0;
+    if (widgetIndex < 0) goto error;
+    zeroTime = uiMenuZero; /* 0.0f */
+    stepsTried = 0;
     goto check;
 loop:
-    index++;
-    slot = (char *)group + (index % group->widgetCount) * 4;
-    widget = (UiWidget *)*(void **)(slot + 0x30); /* group->widgets[] */
+    widgetIndex++;
+    widgetSlot = (char *)group + (widgetIndex % group->widgetCount) * 4;
+    widget = (UiWidget *)*(void **)(widgetSlot + 0x30); /* group->widgets[] */
     {
-        int eligible = 0;
+        int visible = 0;
         if (widget->shown != 0) goto eligible_yes;
-        if (widget->offTimer >= timerLimit) goto eligible_yes;
+        if (widget->offTimer >= zeroTime) goto eligible_yes;
         goto eligible_check;
     eligible_yes:
-        eligible = 1;
+        visible = 1;
     eligible_check:
-        if (eligible != 0 &&
+        if (visible != 0 &&
             widget->IsSelectable() != 0 &&
             widget->enabled != 0) {
             UiGroup_SetCurrentWidget(menuGroup, (void **)widget);
             return;
         }
     }
-    step++;
+    stepsTried++;
 check:
-    if (step < group->widgetCount - 1) goto loop;
+    if (stepsTried < group->widgetCount - 1) goto loop;
     return;
 error:
     {
