@@ -1338,52 +1338,48 @@ extern void fn_80265A28(void);
 extern void fn_80265A34(void);
 #pragma push
 #pragma use_lmw_stmw off
-void fn_80265A74(void) {
-    int data[20];
-    int *v;
-    int *w;
-    int t0, t1, t2, t3, t4;
-    int v0, v2, v3, v4;
-    int f1, f2;
-    int c8 = 8;
-    int c0 = 0;
-    int c2 = 2;
-    int b8;
-    w = lbl_80498F58;
-    t0 = w[0];
-    v = lbl_802FA750;
-    v0 = *v++;
-    t1 = w[1];
-    t2 = w[2];
-    f1 = (int)fn_80265A28;
-    t3 = w[3];
-    t4 = w[4];
-    f2 = (int)fn_80265A34;
-    v2 = v[1];
-    v3 = v[2];
-    v4 = v[3];
-    b8 = (int)lbl_8055BAB8;
-    data[7] = f1;
-    data[5] = (int)lbl_8055BAC0;
-    data[6] = c8;
-    data[8] = c0;
-    data[9] = c0;
-    data[11] = c8;
-    data[10] = b8;
-    data[12] = f2;
-    data[13] = c2;
-    data[14] = c0;
-    data[15] = t0;
-    data[16] = t1;
-    data[17] = t2;
-    data[18] = t3;
-    data[19] = t4;
-    data[0] = v0;
-    data[2] = v2;
-    data[3] = v3;
-    data[4] = v4;
-    data[1] = (int)&data[5];
-    runDescriptorUiFlow(data, -999, -999, 1, v4, v3, v2, v0);
+void fn_80265A74(void)
+{
+  struct Header
+  {
+    int v[5];
+  };
+  struct MenuEntry
+  {
+    void *label;
+    int type;
+    void *value;
+    int flags;
+    int id;
+  };
+  struct Menu
+  {
+    struct MenuEntry entries[2];
+    struct Header footer;
+  };
+  struct Menu menu;
+  struct Header header;
+
+  menu.entries[0].label = (void *)lbl_8055BAC0;
+  menu.entries[0].type = 8;
+  menu.entries[0].value = (void *)fn_80265A28;
+  menu.entries[0].flags = 0;
+  menu.entries[0].id = 0;
+
+  menu.entries[1].type = 8;
+  menu.entries[1].label = (void *)lbl_8055BAB8;
+  menu.entries[1].value = (void *)fn_80265A34;
+  menu.entries[1].flags = 2;
+  menu.entries[1].id = 0;
+
+  menu.footer.v[0] = lbl_80498F58[0];
+  menu.footer.v[1] = lbl_80498F58[1];
+  menu.footer.v[2] = lbl_80498F58[2];
+  menu.footer.v[3] = lbl_80498F58[3];
+  menu.footer.v[4] = lbl_80498F58[4];
+  header = *(struct Header *)lbl_802FA750;
+  header.v[1] = (int)&menu;
+  runDescriptorUiFlow(header.v, -999, -999, 1);
 }
 #pragma pop
 
