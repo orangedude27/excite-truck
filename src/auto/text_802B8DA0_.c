@@ -67,7 +67,7 @@ typedef struct RoadObject {
     f32 pos[2];                     /* 0x1C: point interpolated along the racing line */
     f32 scale[2];                   /* 0x24: scaled by the texture tiling factor */
     f32 angle;                      /* 0x2C */
-    void *roadRecord;               /* 0x30: this road's record from fn_802B8FE0 */
+    void *roadRecord;               /* 0x30: this road's record from acquireRoadRecord */
     f32 transform[8];               /* 0x34: basis vectors fn_802BA010 builds */
 } RoadObject;
 #define Mem_freeObject      fn_80128668
@@ -242,7 +242,7 @@ extern char lbl_8034A990[];
  * lbl_80564CC0) and draw priority ("prio", default 0).  The record's first
  * word is a placeholder the caller replaces.
  */
-extern "C" void *fn_802B8FE0(int road) {
+extern "C" void *acquireRoadRecord(int road) {
     struct RoadRecord {
         float value;    /* set to lbl_80564CC4 here, overwritten by the caller */
         float texScaleV;
@@ -1025,7 +1025,7 @@ extern "C" int KERNEL_GetTimeMs(void *);
 extern "C" void fn_801352B8(void *);
 extern "C" void fn_80135D60(void *, void *);
 extern "C" void *fn_80156A40(void);
-extern "C" void *fn_802B8FE0(int);
+extern "C" void *acquireRoadRecord(int);
 extern "C" void *fn_80138B4C(void *, void *);
 extern "C" void *fn_802B8EF0(int, void *);
 extern "C" void fn_80136414(void *, void *, int);
@@ -1042,7 +1042,7 @@ extern "C" float lbl_80564CCC, lbl_80564CC4, lbl_80564CD8;
 extern void fn_801352B8(void *);
 extern void fn_80135D60(void *, void *);
 extern void *fn_80156A40(void);
-extern void *fn_802B8FE0(int);
+extern void *acquireRoadRecord(int);
 extern void *fn_80138B4C(void *, void *);
 extern void *fn_802B8EF0(int, void *);
 extern void fn_80136414(void *, void *, int);
@@ -1081,7 +1081,7 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
     if (object == 0) object = ((Dummy *)fn_80156A40())->v1(0);
     fn_801352B8(sp + 0x24);
     fn_80135D60(sp + 0x24, object);
-    buffer = fn_802B8FE0(arg1);
+    buffer = acquireRoadRecord(arg1);
     current = fn_80138B4C(object, 0);
     if (current != 0) {
         f0 = *(float *)((char *)current + 0x10);
@@ -1509,16 +1509,17 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     name = ((Object *)arg0)->name(&lbl_8055CEF8);
     extra = ((Object *)arg0)->v6(&lbl_8055CEE4, 0x378);
     struct VolatileRenderList { RenderEntry **items; volatile int count; };
-    for (index = 0; index < ((VolatileRenderList *)&lbl_804BFFF4)->count; index++) {
-        cand = (int *)((VolatileRenderList *)&lbl_804BFFF4)->items[index];
+    VolatileRenderList *list = (VolatileRenderList *)&lbl_804BFFF4;
+    for (index = 0; index < list->count; index++) {
+        cand = (int *)list->items[index];
         if (stricmp((char *)cand[0], name) == 0) {
             entry = cand;
             goto found;
         }
     }
     {
-        int byteOff = ((VolatileRenderList *)&lbl_804BFFF4)->count++ << 2;
-        char *items = (char *)((VolatileRenderList *)&lbl_804BFFF4)->items;
+        int byteOff = list->count++ << 2;
+        char *items = (char *)list->items;
         entry = (int *)operatorNew(0x10, &lbl_8055CECC);
         if (entry) {
             entry[0] = (int)name;
