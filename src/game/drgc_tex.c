@@ -1,4 +1,4 @@
-// drgc_tex — GC texture creation ("drgc/tex:", drCreateTexture).
+// drgc_tex — GC texture creation ("drgc/tex:", DRTEXPLACEHOLDER).
 // Recovered TU window 0x802D7564..0x802D98BC+thunk (see docs/attribution_analysis.md).
 // Static-init thunk fn_802D98BC (+ .ctors slot 0x802ED5C8) remains in
 // auto/text_802D98BC_.c pending a promotion pass.
