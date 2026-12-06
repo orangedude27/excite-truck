@@ -130,7 +130,7 @@ struct PlayerRecord {
 extern int sPlayerRecords[];
 extern int lbl_8034F5D8[];
 extern int gLastInputTick, lbl_8055D3DC, lbl_8055D3E8;
-extern unsigned char lbl_8055D3D4, lbl_8055D3D5;
+extern unsigned char sGameLoopRunning, lbl_8055D3D5;
 extern int lbl_8055D3E0;
 #define ALLOWED_VALUES lbl_8034F5D8 /* ring buffer of legal values for this setting */
 #define ALLOWED_COUNT  lbl_8055D3E0 /* number of legal values in the ring */
@@ -280,7 +280,7 @@ startupMessage = 0;
   }
   while (i < 4);
   lbl_8055D3D5 = 0;
-  lbl_8055D3D4 = 1;
+  sGameLoopRunning = 1;
   sActiveGameState = 0;
   if (active != 0)
   {
@@ -474,7 +474,7 @@ extern int fn_80265D54(int), fn_80176734(void), fn_801CB3F8(void), fn_8001EFB8(v
 extern int Abend_Log(void *);
 extern void fn_8000B3DC(unsigned char);
 extern void fn_8000ADE0(int);
-extern unsigned char lbl_8055D3D4, lbl_8055D3D5;
+extern unsigned char sGameLoopRunning, lbl_8055D3D5;
 extern char lbl_802FBF80[];
 #pragma push
 #pragma dont_inline on
@@ -497,7 +497,7 @@ int fn_8000B42C(int entry) {
 #define MpClientWantsRestart fn_80265D64 /* stub: always 0 */
 #define MpClientIsRunning    fn_80265D6C /* stub: always 0 */
 #define kIgnoreRestartMsg lbl_802FBF80    /* "gameloop: ignoring mp client 'restart' request" */
-#define sLoopRunning  lbl_8055D3D4        /* game loop keeps polling while set */
+#define sLoopRunning  sGameLoopRunning        /* game loop keeps polling while set */
 #define sNoRestart    lbl_8055D3D5        /* frame result: this was the last run */
 #define sCurrentState lbl_8055D3DC        /* game-loop state table index */
 
@@ -855,7 +855,7 @@ exit:
 }
 
 /* One pass of the game loop (fn_8000C000 calls it while the running flag
- * lbl_8055D3D4 stays set): gives every player the game value in its record --
+ * sGameLoopRunning stays set): gives every player the game value in its record --
  * the one-shot override queued by fn_8000C630 when there is one, otherwise the
  * record's own value, which the override is then cleared back to -- runs the
  * per-frame subsystems, the current game mode's frame callback and the
@@ -891,9 +891,9 @@ check:
     GameLoop_handleHomeAndKeys();
     if (getRacePhase() == 3) {
         ((void (*)(char *, ...))Abend_Log)(sRaceOverMsg);
-        lbl_8055D3D4 = 0;
+        sGameLoopRunning = 0;
     } else if (fn_8012742C() != 0) {
-        lbl_8055D3D4 = 0;
+        sGameLoopRunning = 0;
     }
     if (checkPlayerSnooze() != 0) {
         ((void (*)(char *, ...))Abend_Log)(sSnoozeMsg);
@@ -996,7 +996,7 @@ extern "C" void runGameLoop(void *arg0, int arg1) {
 
 restart:
     fn_80206454();
-    lbl_8055D3D4 = 1;
+    sGameLoopRunning = 1;
     if (isActive == 0) {
         fn_80019B3C();
     }
@@ -1010,16 +1010,16 @@ restart:
 
 poll:
     runGameLoopPass();
-    if (*(volatile unsigned char *)&lbl_8055D3D4 != 0) {
+    if (*(volatile unsigned char *)&sGameLoopRunning != 0) {
         fn_8000B2AC();
     }
     frameCount++;
     if (frameLimit == 0 || frameCount < frameLimit) {
         goto state_check;
     }
-    *(volatile unsigned char *)&lbl_8055D3D4 = 0;
+    *(volatile unsigned char *)&sGameLoopRunning = 0;
 state_check:
-    if (*(volatile unsigned char *)&lbl_8055D3D4 != 0) {
+    if (*(volatile unsigned char *)&sGameLoopRunning != 0) {
         goto poll;
     }
 
