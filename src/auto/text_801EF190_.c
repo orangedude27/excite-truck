@@ -37,7 +37,7 @@ float fn_801EF190(int boundsId) {
     return out4 - out3;
 }
 #pragma scheduling on
-void **fn_801EF1F0(void **arg0, void *arg1) {
+void **createXrayContext(void **arg0, void *arg1) {
     Lbl801EF *L = (Lbl801EF *)lbl_8033A380;
     *arg0 = operatorNew(0x4C, (const char *)&lbl_8033A380);
     *(void **)*arg0 = fn_802C6FC0(arg1, 0, 0);

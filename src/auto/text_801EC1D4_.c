@@ -1204,7 +1204,7 @@ extern int fn_801E320C(int, int);
 extern void *fn_802C6C34(int);
 extern void fn_80297988(void *);
 extern int fn_802002D4(int, int, int);
-extern int fn_801EF1F0(int);
+extern int createXrayContext(int);
 extern float PSVECMag(void *);
 extern char *strchr(const char *, int);
 extern int fn_802C6FC0(void *, int, int);
@@ -1352,7 +1352,7 @@ loop16:
     *(int *)((char *)arg0 + 0x184) = fn_802002D4((int)arg1, h, idx);
     node = p29->m18(base + 0x100, base + 0x10C);
     h = operatorNew(4, base + 0x100);
-    if (h) h = ((int (*)(int, int))fn_801EF1F0)(h, (int)node);
+    if (h) h = ((int (*)(int, int))createXrayContext)(h, (int)node);
     *(int *)((char *)arg0 + 0x3F0) = h;
     boundedSprintf(big2A0, 0x100, base + 0x118, arg1);
     if (fn_8012C33C(big2A0) == 0) boundedSprintf(big2A0, 0x100, base + 0x128, arg1);
