@@ -61,29 +61,31 @@ void **createXrayContext(void **arg0, void *arg1) {
     *((float *)*arg0 + 17) = fn_801EF190(fn_801E3534(*((void **)*arg0 + 13)));
     return arg0;
 }
-/* Releases the owned objects referenced by *objectPtr in the original order, clears the handle, and optionally frees the handle itself. */
-int *destroyXrayContext(int *objectPtr, int freeHandle) {
-    if (objectPtr != 0) {
-        fn_801E323C((void *)((int *)(*(volatile int *)objectPtr))[2]);
-        fn_801E323C((void *)((int *)(*(volatile int *)objectPtr))[3]);
-        fn_801E323C((void *)((int *)(*(volatile int *)objectPtr))[6]);
-        fn_801E323C((void *)((int *)(*(volatile int *)objectPtr))[4]);
-        fn_801E323C((void *)((int *)(*(volatile int *)objectPtr))[5]);
-        fn_801E323C((void *)((int *)(*(volatile int *)objectPtr))[7]);
-        fn_802C6CF8((void *)((int *)(*(volatile int *)objectPtr))[1]);
-        fn_801E323C((void *)((int *)(*(volatile int *)objectPtr))[11]);
-        fn_801E323C((void *)((int *)(*(volatile int *)objectPtr))[12]);
-        fn_801E323C((void *)((int *)(*(volatile int *)objectPtr))[15]);
-        fn_801E323C((void *)((int *)(*(volatile int *)objectPtr))[13]);
-        fn_801E323C((void *)((int *)(*(volatile int *)objectPtr))[14]);
-        fn_801E323C((void *)((int *)(*(volatile int *)objectPtr))[16]);
-        fn_802C6CF8((void *)((int *)(*(volatile int *)objectPtr))[10]);
-        fn_802C6CF8((void *)((int *)(*(volatile int *)objectPtr))[0]);
-        fn_80128668((void *)*(volatile int *)objectPtr);
-        *objectPtr = 0;
-        if (freeHandle > 0) fn_80128668(objectPtr);
+/* Destroy the xray_context object referenced by *contextPtr: release all of its
+   model handles (spin/mount/shock parts) in the original order, free the context,
+   clear the handle pointer, and optionally free the pointer itself. */
+int *destroyXrayContext(int *contextPtr, int freeContext) {
+    if (contextPtr != 0) {
+        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[2]);
+        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[3]);
+        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[6]);
+        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[4]);
+        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[5]);
+        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[7]);
+        fn_802C6CF8((void *)((int *)(*(volatile int *)contextPtr))[1]);
+        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[11]);
+        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[12]);
+        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[15]);
+        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[13]);
+        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[14]);
+        fn_801E323C((void *)((int *)(*(volatile int *)contextPtr))[16]);
+        fn_802C6CF8((void *)((int *)(*(volatile int *)contextPtr))[10]);
+        fn_802C6CF8((void *)((int *)(*(volatile int *)contextPtr))[0]);
+        fn_80128668((void *)*(volatile int *)contextPtr);
+        *contextPtr = 0;
+        if (freeContext > 0) fn_80128668(contextPtr);
     }
-    return objectPtr;
+    return contextPtr;
 }
 
 extern float lbl_80562EE4;
