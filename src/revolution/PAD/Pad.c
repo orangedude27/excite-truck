@@ -74,7 +74,7 @@ BOOL sReprobeStarted;
 BOOL sPadCallback;
 u32 __PADSpec;
 u32 sStickZeroedMask;
-u32 lbl_8055DB00;
+u32 sProbeFailMask;
 u32 lbl_8055DB04;
 u32 lbl_8055DB08;
 u32 lbl_8055DB0C;
@@ -239,7 +239,7 @@ void padTypeCallback(s32 chan, u32 type) {
         }
     }
     if (!rc) {
-        lbl_8055DB00 |= chanBit;
+        sProbeFailMask |= chanBit;
         sProbeChan = __cntlzw(lbl_8055DB10);
         if (sProbeChan != 32) {
             lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> sProbeChan);
@@ -251,9 +251,9 @@ void padTypeCallback(s32 chan, u32 type) {
 BOOL fn_800567BC(u32 mask) {
     u32 disable;
     BOOL enabled = OSDisableInterrupts();
-    mask |= lbl_8055DB00;
+    mask |= sProbeFailMask;
     mask &= ~(lbl_8055DB08 | lbl_8055DB04);
-    lbl_8055DB00 = 0;
+    sProbeFailMask = 0;
     lbl_8055DB10 |= mask;
     disable = lbl_8055DB10 & lbl_8055DB14;
     lbl_8055DB14 &= ~mask;
@@ -278,8 +278,8 @@ BOOL fn_800568C4(u32 chanMask) {
     BOOL enabled = OSDisableInterrupts();
     u32 pollingMask;
 
-    chanMask |= lbl_8055DB00;
-    lbl_8055DB00 = 0;
+    chanMask |= sProbeFailMask;
+    sProbeFailMask = 0;
     chanMask &= ~(lbl_8055DB08 | lbl_8055DB04);
     lbl_8055DB10 |= chanMask;
     pollingMask = lbl_8055DB10 & lbl_8055DB14;
