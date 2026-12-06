@@ -1218,7 +1218,7 @@ int controlExists(int *__restrict control) {
         struct ControlFlags flags;
         unsigned char pad2[0x64 - 0x54];
     };
-    extern char lbl_80334EE0[];
+    extern char sUnhandledAxisMsg[];
     extern void Panic(const char *, ...);
 
     int inputType = control[0];
@@ -1277,7 +1277,7 @@ int controlExists(int *__restrict control) {
         case 31:
             return (flags.axisMask >> 7) & 1;
         default:
-            Panic(lbl_80334EE0, control[2]);
+            Panic(sUnhandledAxisMsg, control[2]);
             return 0;
         }
     }
