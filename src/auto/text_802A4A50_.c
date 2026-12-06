@@ -139,13 +139,20 @@ static inline void Mtx33MultVec_802A6470(const f32 *m, const f32 *src, f32 *dst)
 }
 static inline void VecMtxMult_802A53B0(const f32 *m, const f32 *src, f32 *dst) {
     if (dst == src) {
-        f32 x, y, z;
-        f32 m10, m11, m12, m00, m01, m02, m20, m21, m22;
-        m10 = m[3]; m11 = m[4]; m12 = m[5]; m00 = m[0]; m01 = m[1]; m02 = m[2]; m20 = m[6]; m21 = m[7]; m22 = m[8];
-        x = src[0]; y = src[1]; z = src[2];
-        dst[0] = z * m20 + (x * m00 + y * m10);
-        dst[1] = z * m21 + (x * m01 + y * m11);
-        dst[2] = z * m22 + (x * m02 + y * m12);
+        f32 x = src[0], y = src[1], z = src[2];
+        f32 t0 = y * m[3];
+        f32 s0 = x * m[0];
+        f32 t1 = y * m[4];
+        f32 s1 = x * m[1];
+        f32 s2 = x * m[2];
+        f32 t2 = y * m[5];
+        f32 z0 = z * m[6];
+        f32 z1 = z * m[7];
+        f32 z2 = z * m[8];
+        f32 o0 = z0 + (s0 + t0);
+        f32 o1 = z1 + (s1 + t1);
+        f32 o2 = z2 + (s2 + t2);
+        dst[0] = o0; dst[1] = o1; dst[2] = o2;
     } else {
         f32 m10, m00, m20, m01, m11, m21, m02, m12, m22;
         m10 = m[3]; m00 = m[0]; m20 = m[6];
@@ -605,12 +612,12 @@ void fn_802A53B0(void *arg0, s32 arg1) {
     u8 *p;
     u8 *item;
     register f32 dot;
-    f32 f27;
     s32 i;
     u8 *base;
     f32 f30;
     f32 f29;
     f32 f28;
+    f32 f27;
     f32 f1;
     u8 *entry;
     f32 mag;
@@ -644,7 +651,7 @@ void fn_802A53B0(void *arg0, s32 arg1) {
         j = 0;
         if (*(s32 *)(entry + 0xC0) > 0) {
             p = entry;
-            for (; j < *(s32 *)(entry + 0xC0); j++, p += 0x30) {
+            for (; j < *(s32 *)(entry + 0xC0); p += 0x30, j++) {
                 s32 n;
                 f32 tmp;
                 VecMtxMult_802A53B0(mat, (f32 *)p, sp2C);
@@ -661,11 +668,10 @@ void fn_802A53B0(void *arg0, s32 arg1) {
                     f32 a0 = sp38[0] + sp2C[0] * t;
                     f32 a1 = sp38[1] + sp2C[1] * t;
                     f32 a2 = sp38[2] + sp2C[2] * t;
-                    f32 *mp;
+                    f32 *mp = *(f32 **)item;
                     sp20[0] = a0;
                     sp20[1] = a1;
                     sp20[2] = a2;
-                    mp = *(f32 **)item;
                     sp20[0] = mp[13] + a0 * f30;
                     sp20[1] = mp[14] + a1 * f30;
                     sp20[2] = mp[15] + a2 * f30;
@@ -675,12 +681,12 @@ void fn_802A53B0(void *arg0, s32 arg1) {
                     f32 r = fn_80287BC8(lbl_80564858, lbl_8056485C);
                     f32 r2 = fn_80287BC8(lbl_80564858, lbl_8056485C);
                     f32 *pf = (f32 *)p;
-                    f32 x = pf[3] + pf[6] * r;
-                    f32 y = pf[4] + pf[7] * r;
-                    f32 z = pf[5] + pf[8] * r;
-                    sp8[0] = x + pf[9] * r2;
-                    sp8[1] = y + pf[10] * r2;
-                    sp8[2] = z + pf[11] * r2;
+                    sp8[0] = pf[3] + pf[6] * r;
+                    sp8[1] = pf[4] + pf[7] * r;
+                    sp8[2] = pf[5] + pf[8] * r;
+                    sp8[0] += pf[9] * r2;
+                    sp8[1] += pf[10] * r2;
+                    sp8[2] += pf[11] * r2;
                     VecMtxMult_802A53B0(mat, sp8, sp8);
                     sp8[0] += mat[9];
                     sp8[1] += mat[10];
