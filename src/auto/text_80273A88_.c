@@ -26,7 +26,7 @@ extern float lbl_802FA788[];
 /* Callback table for the 32-record pool: fn_80273978 (delete), scoreCameraRegion, computeCameraSlotAim. */
 extern char lbl_80347364[];
 extern char lbl_8049A2C8[];
-extern char lbl_8049F9D8[];
+extern char cameraSlotTable[];
 extern int fn_80273B08(int, int);
 extern void fn_80273978(void);
 
@@ -57,8 +57,8 @@ typedef struct {
 
 #pragma scheduling invalid_target
 void fn_80273A88(void) {
-    /* Tear down the array at lbl_8049F9D8: 32 records of 0x1C bytes each, run through the per-element deleting destructor fn_80273978 (MSL runtime array_delete). */
-    __array_delete(lbl_8049F9D8, fn_80273978, 0x1C, 0x20);
+    /* Tear down the array at cameraSlotTable: 32 records of 0x1C bytes each, run through the per-element deleting destructor fn_80273978 (MSL runtime array_delete). */
+    __array_delete(cameraSlotTable, fn_80273978, 0x1C, 0x20);
 }
 #pragma scheduling on
 void fn_80273AA4(PoolRecord *record) {

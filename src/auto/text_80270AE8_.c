@@ -95,7 +95,7 @@ extern unsigned char lbl_8049A258[];
 #pragma pop
 #pragma push
 #pragma small_data off
-extern char lbl_8049F9D8[];
+extern char cameraSlotTable[];
 #pragma pop
 extern int lbl_8055F554;
 extern int lbl_8055F54C;
@@ -141,7 +141,7 @@ int fn_80270B50(void) {
 #pragma small_data off
 void clearCameraSlotTable(void) {
     /* Clear all 32 slot pointers in the global table (stride 0x1C) and reset its entry count. */
-    volatile int *table = (volatile int *)lbl_8049F9D8;
+    volatile int *table = (volatile int *)cameraSlotTable;
 
     *table = 0;
     *(volatile int *)((char *)table + 0x1C) = 0;
@@ -184,11 +184,11 @@ void clearCameraSlotTable(void) {
 #pragma scheduling invalid_target
 void buildCameraSlotTable(void *context, int options) {
     /* Dump the debug record list: print a header, then for each of cameraRegionCount 0x60-byte records
-       at cameraRegionDefs store its pointer into a 0x1C-byte slot of the table at lbl_8049F9D8,
+       at cameraRegionDefs store its pointer into a 0x1C-byte slot of the table at cameraSlotTable,
        optionally printing each record's detail via computeCameraSlotAim when bit 8 of options is set. */
     extern char lbl_80346B00[];
     extern char cameraRegionDefs[];
-    extern char lbl_8049F9D8[];
+    extern char cameraSlotTable[];
     extern int cameraRegionCount;
     extern unsigned char cameraDebugFlag;
     extern void computeCameraSlotAim(void *, void *);
@@ -206,7 +206,7 @@ void buildCameraSlotTable(void *context, int options) {
     cameraDebugFlag = printDetails;
     DBPrintf_80270B00(strings + 0x1E0, recordCount);
     record = cameraRegionDefs;
-    table = lbl_8049F9D8;
+    table = cameraSlotTable;
     options = 0;
     while (options < cameraRegionCount) {
         char *slot;
@@ -222,9 +222,9 @@ void buildCameraSlotTable(void *context, int options) {
     }
     if (lbl_8055F554 == 0) {
         DBPrintf_80270B00(strings + 0x224);
-        *(int *)lbl_8049F9D8 = (int)cameraRegionDefs;
+        *(int *)cameraSlotTable = (int)cameraRegionDefs;
         if (printDetails != 0)
-            computeCameraSlotAim(lbl_8049F9D8, context);
+            computeCameraSlotAim(cameraSlotTable, context);
         lbl_8055F554 = 1;
     }
 }
@@ -342,7 +342,7 @@ int fn_80270EC4(void *arg0, int arg1) {
         unsigned char pad[3];
     };
     extern char lbl_80346B00[];
-    extern char lbl_8049F9D8[];
+    extern char cameraSlotTable[];
     extern int lbl_8055F554;
     extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
     struct SortEntry entries[64];
@@ -357,7 +357,7 @@ int fn_80270EC4(void *arg0, int arg1) {
         one = 1;
         zero = 0;
         do {
-            char *record = lbl_8049F9D8;
+            char *record = cameraSlotTable;
             count = 0;
             byteOffset = 0;
             i = 0;
@@ -398,7 +398,7 @@ int fn_80270EC4(void *arg0, int arg1) {
         DBPrintf_80270B00(name + 0x250, lbl_8055F554);
         {
             int j;
-            char *record = lbl_8049F9D8;
+            char *record = cameraSlotTable;
             for (j = 0; j < *(volatile int *)&lbl_8055F554; record += 0x1C, j++) {
                 DBPrintf_80270B00(name + 0x268, j,
                                   *(float *)(record + 4), *(float *)(record + 8));
@@ -420,7 +420,7 @@ int fn_80270EC4(void *arg0, int arg1) {
  * When the table was built with a camera (cameraDebugFlag), the point the camera
  * ray hits is worked out first and left in cameraPeriod, which is what
  * scoreCameraRegion scores the regions against.  Every slot of the live table
- * lbl_8049F9D8 (stride 0x1C, lbl_8055F554 of them) is then scored once:
+ * cameraSlotTable (stride 0x1C, lbl_8055F554 of them) is then scored once:
  *   - the highest-scoring region scoreCameraRegion accepts wins outright
  *     (bestScore / bestIndex);
  *   - otherwise the highest-scoring region that is switched on (its +0x58) is
@@ -462,7 +462,7 @@ int fn_80270EC4(void *arg0, int arg1) {
         }
     }
     scoreWhenUnscored = lbl_80563F48;
-    p = lbl_8049F9D8;
+    p = cameraSlotTable;
     for (i = 0; i < lbl_8055F554; p = (char *)p + 0x1C, i++) {
         score = scoreWhenUnscored;
         if (scoreCameraRegion(p, subject, &score, group) != 0) {
@@ -499,7 +499,7 @@ int fn_80270EC4(void *arg0, int arg1) {
         }
         return -1;
     }
-    return ((unsigned int)*(char **)((char *)lbl_8049F9D8 + bestIndex * 0x1C) - (unsigned int)cameraRegionDefs) / 96U;
+    return ((unsigned int)*(char **)((char *)cameraSlotTable + bestIndex * 0x1C) - (unsigned int)cameraRegionDefs) / 96U;
 }
 #pragma cplusplus reset
 #pragma push
@@ -1989,7 +1989,7 @@ int fn_80273978(int object, int deleteFlag) {
 
 #pragma push
 #pragma small_data off
-extern char lbl_8049F9D8[];
+extern char cameraSlotTable[];
 #pragma pop
 #pragma push
 #pragma small_data off
