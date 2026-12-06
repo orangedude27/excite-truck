@@ -64,7 +64,7 @@ public:
 };
 extern "C" int lbl_8055CBB0;
 extern "C" void fn_802A3500(void*, s32);
-extern "C" void fn_802A30BC(void*, s32);
+extern "C" void createSmallTrailSmokeEffect(void*, s32);
 extern "C" void createLargeTrailSmokeEffect(void*, s32);
 extern "C" s32 drawParticleSystem(void*);
 extern "C" void fn_802A2AE8(void*, s32);
@@ -1015,7 +1015,7 @@ extern "C" void *fn_802A2EEC(void *effectGroup, DummyReceiver_802A3314 *receiver
     /* Initialize effect group vtable then create small/large trail smoke effects using receiver-provided resource. */
     *(void **)effectGroup = lbl_80349B50;
     s32 effectRes = receiver->v3(&lbl_8055CBB0);
-    fn_802A30BC(effectGroup, effectRes);
+    createSmallTrailSmokeEffect(effectGroup, effectRes);
     createLargeTrailSmokeEffect(effectGroup, effectRes);
     return effectGroup;
 }
@@ -1084,7 +1084,7 @@ struct EffectDesc {
     /* 0x80 */ f32 f80, f84, f88, f8c, f90, f94, f98, f9c, fa0, fa4;
 };
 
-extern "C" void fn_802A30BC(void *effectGroup, s32 effectRes) {
+extern "C" void createSmallTrailSmokeEffect(void *effectGroup, s32 effectRes) {
     // "small trail smoke": fill this effect's creation descriptor, hand it to
     // the effect builder (which allocates the effect, copies the descriptor in,
     // resolves effectRes and registers the effect under this name) and keep the
@@ -1450,7 +1450,7 @@ extern "C" void* fn_802A38D0(void* self, DummyReceiver_802A3314* receiver) {
 extern "C" int lbl_80349B50[];
 extern "C" int lbl_80349AD8[];
 extern "C" void fn_802A3500(void*, s32);
-extern "C" void fn_802A30BC(void*, s32);
+extern "C" void createSmallTrailSmokeEffect(void*, s32);
 extern "C" void createLargeTrailSmokeEffect(void*, s32);
 extern "C" void* __dt__14CollisionSpaceFv_802A392C(void* object, s32 shouldDelete) {
     /* Destructor: restore vtable, release owned resource at +4, and optionally delete. */
@@ -1468,67 +1468,36 @@ extern "C" float fn_80287BC8(float, float);
 extern "C" void fn_8028E590(int, float *, float *, float);
 extern "C" float lbl_80564730, lbl_80564740, lbl_80564744, lbl_80564758, lbl_8056475C, lbl_80564760, lbl_80564764, lbl_8056476C, lbl_8056477C, lbl_805647A4, lbl_8056481C, lbl_8056482C;
 #pragma scheduling invalid_target
-extern "C" unsigned char fn_802A3990(const void *arg0, const void *arg1, int arg2)
-{
-  f32 v[3];
-  f32 w[3];
-  f32 s;
-  f32 t;
-  f32 k;
-  unsigned char *obj = *((unsigned char **) arg1);
-  unsigned char *p = obj + (arg2 * 0x3C);
-  if ((*((f32 *) (((char *) arg1) + 8))) > lbl_8056476C)
-  {
-    return;
-  }
-  if (((*((f32 *) (p + 0x94))) * (*((f32 *) (p + 0x94)))) < lbl_80564758)
-  {
-    return;
-  }
-  {
-    f32 sx;
-    f32 sz;
-    f32 temp;
-    if ((*((f32 *) (p + 0x70))) > lbl_80564744)
+extern "C" void fn_802A3990(void *arg0, void *arg1, int arg2) {
+    f32 v[3], w[3];
+    f32 s, t, k;
+    unsigned char *obj = *(unsigned char **)arg1;
+    unsigned char *p = obj + arg2 * 0x3C;
+    if (*(f32 *)((char *)arg1 + 8) > lbl_8056476C) return;
+    if (*(f32 *)(p + 0x94) * *(f32 *)(p + 0x94) < lbl_80564758) return;
     {
-      sx = lbl_80564730;
+        f32 sx, sz;
+        if (*(f32 *)(p + 0x70) > lbl_80564744) sx = lbl_80564730; else sx = lbl_8056475C;
+        if (*(f32 *)(p + 0x94) > lbl_80564744) sz = lbl_80564730; else sz = lbl_8056475C;
+        f32 z = *(f32 *)(p + 0x78) - lbl_80564760 * sz;
+        f32 y = lbl_80564740 + *(f32 *)(p + 0x74);
+        f32 x = *(f32 *)(p + 0x70);
+        v[0] = x; v[1] = y; v[2] = z;
+        MtxMultVecLocal(*(unsigned char **)arg1, v, v);
+        obj = *(unsigned char **)arg1;
+        v[0] += *(f32 *)(obj + 0x24); v[1] += *(f32 *)(obj + 0x28); v[2] += *(f32 *)(obj + 0x2C);
+        k = lbl_805647A4;
+        s = lbl_80564764 + lbl_8056481C * (sx * *(f32 *)(obj + 0x50));
+        w[0] = *(f32 *)(obj + 0x34) + *(f32 *)obj * s;
+        w[1] = *(f32 *)(obj + 0x38) + *(f32 *)(obj + 4) * s;
+        w[2] = *(f32 *)(obj + 0x3C) + *(f32 *)(obj + 8) * s;
+        t = lbl_80564764 + lbl_8056482C * *(f32 *)(obj + 0x50);
+        k = k < t ? k : t;
+        w[0] += *(f32 *)(obj + 0xC) * k;
+        w[1] += *(f32 *)(obj + 0x10) * k;
+        w[2] += *(f32 *)(obj + 0x14) * k;
+        fn_8028E590(*(int *)((char *)arg0 + 4), v, w, -sx * fn_80287BC8(lbl_80564744, lbl_8056477C));
     }
-    else
-    {
-      sx = lbl_8056475C;
-    }
-    if ((*((f32 *) (p + 0x94))) > lbl_80564744)
-    {
-      sz = lbl_80564730;
-    }
-    else
-    {
-      sz = lbl_8056475C;
-    }
-    f32 z = (*((f32 *) (p + 0x78))) - (lbl_80564760 * sz);
-    f32 y = lbl_80564740 + (*((f32 *) (p + 0x74)));
-    f32 x = *((f32 *) (p + 0x70));
-    v[0] = x;
-    v[1] = y;
-    v[2] = z;
-    MtxMultVecLocal(*((unsigned char **) arg1), v, v);
-    obj = *((unsigned char **) arg1);
-    v[0] += *((f32 *) (obj + 0x24));
-    temp = *((f32 *) (obj + 0x28));
-    v[1] += temp;
-    v[2] += *((f32 *) (obj + 0x2C));
-    k = lbl_805647A4;
-    s = lbl_80564764 + (lbl_8056481C * (sx * (*((f32 *) (obj + 0x50)))));
-    w[0] = (*((f32 *) (obj + 0x34))) + ((*((f32 *) obj)) * s);
-    w[1] = (*((f32 *) (obj + 0x38))) + ((*((f32 *) (obj + 4))) * s);
-    w[2] = (*((f32 *) (obj + 0x3C))) + ((*((f32 *) (obj + 8))) * s);
-    t = lbl_80564764 + (lbl_8056482C * (*((f32 *) (obj + 0x50))));
-    k = (k < t) ? (k) : (t);
-    w[0] += (*((f32 *) (obj + 0xC))) * k;
-    w[1] += (*((f32 *) (obj + 0x10))) * k;
-    w[2] += (*((f32 *) (obj + 0x14))) * k;
-    fn_8028E590(*((int *) (((char *) arg0) + 4)), v, w, (-sx) * fn_80287BC8(lbl_80564744, lbl_8056477C));
-  }
 }
 extern "C" s32 createParticleEffect(void*, void*, s32, s32);
 extern "C" void clearEffectArgs(void*);
