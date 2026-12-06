@@ -23568,7 +23568,7 @@ extern "C" void setupAuxAReverb(void *arg0) {
     notify = *(void (**)(s32, s32))((u8 *)system + 0x14);
     if (notify != 0) notify(0, 0);
     *(s16 *)(self + 0x5D8) = TRKGetCCMask1();
-    *(s16 *)(self + 0x5DA) = fn_80031C7C();
+    *(s16 *)(self + 0x5DA) = TRKGetCCMask2();
     *(s16 *)(self + 0x5DC) = TRKGetCCMask3();
     AXFXGetHooks((void *)(self + 0x5E0), (void *)(self + 0x5E4));
     AXGetAuxACallback(self + 0x748, self + 0x74C);
