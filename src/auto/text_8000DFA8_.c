@@ -800,7 +800,7 @@ extern void queueTextDraw(char *, s32, s32, s32, f32, f32, f32);
 #pragma processor 750
 #pragma scheduling invalid_target
 /* Formats text and draws it twice: once offset/dimmed as a shadow pass, then at the given position. */
-void fn_80010074(s32 arg0, s32 arg1, const char *fmt, f32 farg0, f32 farg1, f32 farg2, ...) {
+void drawShadowedText(s32 arg0, s32 arg1, const char *fmt, f32 farg0, f32 farg1, f32 farg2, ...) {
     char textBuffer[0x200];
     va_list args;
     va_start(args, farg2);
@@ -1840,8 +1840,6 @@ void fn_80011A5C(s32 arg0)
   f32 *var_r5;
   f32 temp_f0;
   f32 temp_f11;
-  f32 temp_f1;
-  f32 c40;
   f32 temp_f1_2;
   f32 temp_f2;
   f32 temp_f2_2;
@@ -1857,23 +1855,17 @@ void fn_80011A5C(s32 arg0)
   f32 temp_f7_2;
   f32 temp_f8;
   f32 temp_f8_2;
-  f32 c3C;
   f32 c44;
   f32 cFC;
-  f32 c5C;
-  f64 c268;
-  s32 temp_r0;
   s32 temp_r0_2;
   s32 temp_r3_4;
-  s32 temp_r7;
   s32 var_ctr;
   u8 *base;
   u8 *temp_r3;
   u8 *temp_r3_2;
   u8 *temp_r3_3;
   u8 *var_r4;
-  u8 *var_r6;
-  f32 sums[2];
+
   base = (u8 *) lbl_8034F6B0;
   lbl_8055D4A0 = arg0;
   fn_80231094(&spC, &sp8, &sp14, &sp10);
@@ -1889,8 +1881,7 @@ void fn_80011A5C(s32 arg0)
     sp[2] = temp_f6;
     sp[4] = lbl_80560320;
   }
-  else
-    if (arg0 == 2)
+  else if (arg0 == 2)
   {
     sp[0] = temp_f7;
     sp[3] = lbl_80560280;
@@ -1921,22 +1912,21 @@ void fn_80011A5C(s32 arg0)
     sp[18] = temp_f8;
     sp[16] = lbl_80560290;
     sp[17] = temp_f6;
-    temp_f1 = (lbl_80560290 - temp_f5) * lbl_8056025C;
-    sp[4] = temp_f1;
-    temp_f0 = (temp_f6 - lbl_80560290) * lbl_8056025C;
+    sp[4] = (lbl_80560290 - temp_f5) / 2.0f;
+    temp_f0 = (temp_f6 - lbl_80560290) / 2.0f;
     sp[9] = temp_f0;
-    sp[14] = temp_f1;
+    sp[14] = (lbl_80560290 - temp_f5) / 2.0f;
     sp[19] = temp_f0;
   }
   temp_r3 = base + 0x1814;
-  temp_f4 = lbl_805602F4 - temp_f7;
   temp_f3 = lbl_80560324 + temp_f8;
-  temp_f2 = lbl_80560328 + temp_f5;
+  temp_f4 = lbl_805602F4 - temp_f7;
   temp_f1_2 = lbl_80560320 - temp_f6;
+  temp_f2 = lbl_80560328 + temp_f5;
   *((f32 *) (base + 0x1814)) = temp_f4;
   *((f32 *) (temp_r3 + 0xC)) = temp_f3;
   *((f32 *) (temp_r3 + 4)) = temp_f2;
-  *((f32 *) (temp_r3 + 8)) = temp_f1_2;
+  *((f32 *) (temp_r3 + 8)) = (lbl_80560320 - temp_f6);
   if (arg0 < 3)
   {
     temp_r3_2 = base + 0x1800;
@@ -1949,29 +1939,27 @@ void fn_80011A5C(s32 arg0)
   else
   {
     temp_r3_3 = base + 0x1800;
-    *((f32 *) (base + 0x1800)) = lbl_8056032C - temp_f7;
     *((f32 *) (temp_r3_3 + 0xC)) = lbl_80560330 + temp_f8;
+    *((f32 *) (base + 0x1800)) = lbl_8056032C - temp_f7;
     *((f32 *) (temp_r3_3 + 4)) = lbl_80560334 + temp_f5;
     *((f32 *) (temp_r3_3 + 8)) = lbl_80560338 - temp_f6;
   }
-  c3C = lbl_8056033C;
-  c40 = lbl_80560340;
+  temp_f5 = 480.0f;
   c44 = lbl_80560344;
-  cFC = lbl_805602FC;
-  c5C = lbl_8056025C;
-  c268 = lbl_80560268;
+  temp_f6 = -480.0f;
+  cFC = 640.0f;
   var_r5 = sp;
-  var_r6 = base + 0x1878;
+  temp_r3 = base + 0x1878;
   temp_r3_4 = lbl_8055D4A0 ^ 1;
-  temp_r0 = lbl_8055D4A0 ^ 2;
-  temp_r7 = ((((u32) ((temp_r3_4 >> 1) - (temp_r3_4 & lbl_8055D4A0))) >> 0x1FU) + 1) * 2;
-  temp_r0_2 = ((((u32) ((temp_r0 >> 1) - (temp_r0 & lbl_8055D4A0))) >> 0x1FU) + 1) * 2;
+  temp_r0_2 = lbl_8055D4A0 ^ 2;
+  temp_r3_4 = ((((u32) ((temp_r3_4 >> 1) - (temp_r3_4 & lbl_8055D4A0))) >> 0x1FU) + 1) * 2;
+  temp_r0_2 = ((((u32) ((temp_r0_2 >> 1) - (temp_r0_2 & lbl_8055D4A0))) >> 0x1FU) + 1) * 2;
   var_r4 = base + 0x1828;
   for (var_ctr = lbl_8055D4A0; var_ctr > 0; var_ctr--)
   {
     *((f32 *) (var_r4 + 0)) = *((f32 *) (((u8 *) var_r5) + 0));
     *((f32 *) (var_r4 + 4)) = *((f32 *) (((u8 *) var_r5) + 4));
-    temp_f30 = c3C / ((f32) temp_r7);
+    temp_f30 = temp_f5 / ((f32) temp_r3_4);
     temp_f31 = temp_f30 - (*((f32 *) (((u8 *) var_r5) + 0)));
     *((f32 *) (var_r4 + 8)) = *((f32 *) (((u8 *) var_r5) + 8));
     temp_f11 = *((f32 *) (((u8 *) var_r5) + 0xC));
@@ -1981,18 +1969,16 @@ void fn_80011A5C(s32 arg0)
     *((f32 *) (var_r4 + 0x10)) = *((f32 *) (((u8 *) var_r5) + 0x10));
     var_r5 += 5;
     var_r4 += 0x14;
-    *((f32 *) (var_r6 + 0)) = temp_f31;
-    temp_f7_2 = (c40 / ((f32) temp_r7)) + temp_f11;
+    *((f32 *) (temp_r3 + 0)) = temp_f31;
+    temp_f7_2 = (temp_f6 / ((f32) temp_r3_4)) + temp_f11;
     temp_f2_2 = (c44 / ((f32) temp_r0_2)) + temp_f8_2;
     temp_f3_2 = (cFC / ((f32) temp_r0_2)) - temp_f5_2;
-    *((f32 *) (var_r6 + 0xC)) = temp_f7_2;
-    *((f32 *) (var_r6 + 4)) = temp_f2_2;
-    *((f32 *) (var_r6 + 8)) = temp_f3_2;
-    sums[0] = ((c44 / ((f32) temp_r0_2)) + temp_f8_2) + temp_f3_2;
-    sums[1] = temp_f31 + temp_f7_2;
-    *((f32 *) (var_r6 + 0x10)) = sums[0] * c5C;
-    *((f32 *) (var_r6 + 0x14)) = sums[1] * c5C;
-    var_r6 += 0x18;
+    *((f32 *) (temp_r3 + 4)) = temp_f2_2;
+    *((f32 *) (temp_r3 + 0xC)) = temp_f7_2;
+    *((f32 *) (temp_r3 + 8)) = temp_f3_2;
+    *((f32 *) (temp_r3 + 0x10)) = (*((f32 *) (temp_r3 + 4)) + *((f32 *) (temp_r3 + 8))) / 2.0f;
+    *((f32 *) (temp_r3 + 0x14)) = (*((f32 *) (temp_r3 + 0)) + *((f32 *) (temp_r3 + 0xC))) / 2.0f;
+    temp_r3 += 0x18;
   }
 
   lbl_8055D4A4 = 1;
@@ -2384,7 +2370,7 @@ void fn_8000DFD8(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
         (u32)arg1, arg2, arg3 + lbl_80560254 * lbl_8056025C,
         ((f32)*(s32 *)((char *)arg0 + 0x2C) * lbl_80560250) / lbl_80560260,
         lbl_80560254);
-    ((void (*)(s32, s32, const char *, void *, f32, ...))fn_80010074)(
+    ((void (*)(s32, s32, const char *, void *, f32, ...))drawShadowedText)(
         -1, 0x14, (const char *)&lbl_80558AA4, arg0,
         lbl_80560264, arg2 + lbl_80560250 * lbl_8056025C, arg3);
 }
@@ -2410,7 +2396,7 @@ void fn_8000E15C(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
         (u32)arg1, arg2, arg3 + lbl_80560254 * lbl_8056025C,
         ((f32)*(s32 *)((char *)arg0 + 0x2C) * lbl_80560250) / lbl_80560260,
         lbl_80560254);
-    ((void (*)(s32, s32, const char *, void *, f32, ...))fn_80010074)(
+    ((void (*)(s32, s32, const char *, void *, f32, ...))drawShadowedText)(
         -1, 0x11, (const char *)&lbl_80558AA4, arg0,
         lbl_80560264, lbl_80560270 + arg2, arg3);
 }
@@ -2480,7 +2466,7 @@ int __repair_literal;
     extern s32 fn_8000E2D8(s32);
     extern s32 fn_8000E338(s32);
     extern void fn_8000DFD8(void *, s32, f32, f32);
-    extern void fn_80010074(s32, s32, const char *, f32, f32, f32, ...);
+    extern void drawShadowedText(s32, s32, const char *, f32, f32, f32, ...);
     extern s32 fn_800122B4(s32, s32);
     extern void fn_800109E4(s32, f32, f32, f32, f32);
     extern int sprintf(char *, const char *, ...);
@@ -2519,12 +2505,12 @@ __repair_literal = 1;
         x1 = lbl_80560290 + x0;
         switch (*(s32 *)(entry + 0x38)) {
         case 1:
-            fn_80010074(fn_8000E2D8(*(s32 *)(entry + 0x2c)), 0x11, (const char *)&lbl_80558AA4, lbl_80560264, x1, y1, entry);
+            drawShadowedText(fn_8000E2D8(*(s32 *)(entry + 0x2c)), 0x11, (const char *)&lbl_80558AA4, lbl_80560264, x1, y1, entry);
             break;
         case 2:
-            fn_80010074(-1, 0x12, (const char *)&lbl_80558AAC, lbl_80560264,
+            drawShadowedText(-1, 0x12, (const char *)&lbl_80558AAC, lbl_80560264,
                         ((f32 (*)(const char *, f32))scaledTextWidth)(&lbl_80558AA8, lbl_80560264) + x1, y1, *(s32 *)(entry + 0x2c));
-            fn_80010074(-1, 0x11, (const char *)&lbl_80558AA4, lbl_80560264,
+            drawShadowedText(-1, 0x11, (const char *)&lbl_80558AA4, lbl_80560264,
                         ((f32 (*)(const char *, f32))scaledTextWidth)(&lbl_80558AB0, lbl_80560264) + x1, y1, entry);
             break;
         case 3:
@@ -2533,17 +2519,17 @@ __repair_literal = 1;
             case 5: fn_800122B4(*(s32 *)(entry + 0x2c), (s32)buf); break;
             case 6: sprintf(buf, (const char *)&lbl_80558AB8, *(s32 *)(entry + 0x2c)); break;
             }
-            fn_80010074(fn_8000E2D8(*(s32 *)(entry + 0x30)), 0x11, (const char *)&lbl_80558AA4, lbl_80560264, x1, y1, entry);
-            fn_80010074(fn_8000E2D8(*(s32 *)(entry + 0x30)), 0x12, (const char *)&lbl_80558AA4, lbl_80560264, x2 - lbl_80560270, y1, buf);
+            drawShadowedText(fn_8000E2D8(*(s32 *)(entry + 0x30)), 0x11, (const char *)&lbl_80558AA4, lbl_80560264, x1, y1, entry);
+            drawShadowedText(fn_8000E2D8(*(s32 *)(entry + 0x30)), 0x12, (const char *)&lbl_80558AA4, lbl_80560264, x2 - lbl_80560270, y1, buf);
             break;
         case 4:
-            fn_80010074(-1, 0x11, (const char *)&lbl_80558AA4, lbl_80560264, x1, y1, entry);
-            fn_80010074(-1, 0x12, (const char *)&lbl_80558ABC, lbl_80560264, x2 - lbl_80560270, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
+            drawShadowedText(-1, 0x11, (const char *)&lbl_80558AA4, lbl_80560264, x1, y1, entry);
+            drawShadowedText(-1, 0x12, (const char *)&lbl_80558ABC, lbl_80560264, x2 - lbl_80560270, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
             break;
         case 5:
-            fn_80010074(-0x2fc1, 0x11, (const char *)&lbl_80558AA4, lbl_80560264, x1, y1, entry);
+            drawShadowedText(-0x2fc1, 0x11, (const char *)&lbl_80558AA4, lbl_80560264, x1, y1, entry);
             if ((f32)((f64 (*)(f32, f64))fn_8002EFB4)(((f32 (*)(void))getGameTimeSeconds)(), lbl_80560298) > lbl_805602A0)
-                fn_80010074(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, lbl_80560264, x2 - lbl_80560270, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
+                drawShadowedText(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, lbl_80560264, x2 - lbl_80560270, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
             break;
         case 6:
             a = fn_8000E338(*(s32 *)(entry + 0x2c));
@@ -2753,7 +2739,7 @@ void fn_8000EF74(s32 arg0) {
     extern f32 fn_8000EDC0(s32);
     extern s32 fn_8000EE54(s32);
     extern f32 fn_8000EEC8(s32, f32);
-    extern void fn_80010074(s32, s32, const char *, f32, f32, f32, ...);
+    extern void drawShadowedText(s32, s32, const char *, f32, f32, f32, ...);
     extern f32 fn_80011E70(void);
     u8 *root;
     u8 *entry1;
@@ -2788,7 +2774,7 @@ void fn_8000EF74(s32 arg0) {
             temp_f27 = fn_8000EDC0(*(s32 *)(entry2 + 0x38));
             temp_f26 = temp_f27 * (f32)lbl_80558A90;
             temp_f25 = temp_f28 - temp_f31 * temp_f26;
-            fn_80010074(fn_8000EE54(*(s32 *)(entry2 + 0x38)), 0x14,
+            drawShadowedText(fn_8000EE54(*(s32 *)(entry2 + 0x38)), 0x14,
                         (const char *)entry2, temp_f27, temp_f29, temp_f25);
             temp_f28 -= temp_f26;
             entry2 += 0x40;
