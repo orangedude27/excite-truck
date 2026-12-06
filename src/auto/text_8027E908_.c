@@ -881,7 +881,7 @@ static inline int fn_8027F834_find(void **p, void *value, int count) {
    restore the plain widget vtable, drop the widget from the live-widget list, clear
    the selection when it was the selected widget, mark it destroyed (state24 = 1)
    and, when the flag is above 0, hand its memory back to the allocator. */
-void *fn_8027F834(struct EbiListItem *widget, int freeMemory) {
+void *destroyEbiListItem(struct EbiListItem *widget, int freeMemory) {
     int index, count;
     if (widget != 0) {
         widget->vtable = WIDGET_VTABLE;
