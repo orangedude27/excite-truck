@@ -1307,16 +1307,25 @@ extern void InitMetroTRKCommTable(void);
 extern s32 AXGetNumVoices(void);
 extern void CircleBufferReadBytes(u32, u32, void *);
 extern void *__AXGetCurrentProfile(void);
-/* Run one audio frame of the debug (MetroTRK) AX output path: stamp the frame profile, sync the DSP voice parameter blocks, send the DSP command list and the MetroTRK CC list, drain the TRK buffers, call the registered frame callback, publish the next 0x12-sample slice of each RMT buffer, restart AI DMA in 2-slot mode and copy the timings into the current profile. */ void AXOutNewFrame(u32 baseCycles) {
+/* One frame of the debug (MetroTRK) AX output path: stamp the frame profile,
+ * sync the DSP voice parameter blocks, hand the DSP the command list and the
+ * MetroTRK CC list, drain the TRK buffers, call the registered frame callback,
+ * publish the next 0x12-sample slice of each RMT ring buffer, restart AI DMA in
+ * 2-slot mode and copy the frame timings into the host's profile slot.
+ * `baseCycles` is the DSP startup time passed to __AXSyncPBs. */
+void AXOutNewFrame(u32 baseCycles) {
     AXPROFILE_80031C *currentProfile;
     void *commandList;
     void *rmtBuffers[4];
     s32 nextRmtDspPtr;
 
-    AXLocalProfile[0] = OSGetTime();
+#define profile ((AXPROFILE_80031C *)AXLocalProfile)
+
+    profile->timeBegin = OSGetTime();
     __AXSyncPBs_80032EAC(baseCycles);
     __AXPrintStudio();
 
+    /* 0xBABE0080 is the DSP mail header announcing "command list address follows". */
     commandList = gdev_cc_initialize();
     DSPSendMailToDSP(0xBABE0080);
     while (DSPCheckMailToDSP() != 0) {}
@@ -1325,16 +1334,18 @@ extern void *__AXGetCurrentProfile(void);
 
     TRKReadBuffer1_ui64();
 
-    AXLocalProfile[1] = OSGetTime();
+    profile->timeProcessAuxBegin = OSGetTime();
     InitMetroTRKCommTable();
-    AXLocalProfile[2] = OSGetTime();
+    profile->timeProcessAuxEnd = OSGetTime();
 
-    AXLocalProfile[3] = OSGetTime();
+    profile->timeUserFrameBegin = OSGetTime();
     if (lbl_8055D774 != 0) {
         ((void (*)(void))lbl_8055D774)();
     }
-    AXLocalProfile[4] = OSGetTime();
+    profile->timeUserFrameEnd = OSGetTime();
 
+    /* Publish the 0x12-sample slice each RMT ring buffer has just received, then
+       advance the DSP read pointer (wrapping at the buffer end). */
     rmtBuffers[0] = &__AXRmtOutBuffer[0][AXRmtDspPtr];
     rmtBuffers[1] = &__AXRmtOutBuffer[1][AXRmtDspPtr];
     rmtBuffers[2] = &__AXRmtOutBuffer[2][AXRmtDspPtr];
@@ -1353,6 +1364,7 @@ extern void *__AXGetCurrentProfile(void);
     CircleBufferReadBytes((u32)__AXOutSBuffer, (u32)__AXOutBuffer[AXOutFrame], rmtBuffers);
     AXOutFrame++;
 
+    /* 3-slot ring mode just wraps; 2-slot AI DMA mode must re-arm the next block. */
     if (AXOutputRingMode == 1) {
         AXOutFrame %= 3;
     } else {
@@ -1360,8 +1372,8 @@ extern void *__AXGetCurrentProfile(void);
         AIInitDMA(__AXOutBuffer[AXOutFrame], 0x180);
     }
 
-    AXLocalProfile[5] = OSGetTime();
-    ((AXPROFILE_80031C *)AXLocalProfile)->numVoices = AXGetNumVoices();
+    profile->timeEnd = OSGetTime();
+    profile->numVoices = AXGetNumVoices();
 
     currentProfile = (AXPROFILE_80031C *)__AXGetCurrentProfile();
     if (currentProfile != 0) {
@@ -1374,6 +1386,8 @@ extern void *__AXGetCurrentProfile(void);
             __src++;
         }
     }
+
+#undef profile
 }
 /* Initialize/tick the audio/DSP path: capture start time on first entry,
  * transition state (reset + AXOutNewFrame or assert DSP task), and
