@@ -282,7 +282,7 @@ __declspec(section ".sdata") extern char lbl_8055B184[];
  __declspec(section ".sdata") extern char lbl_8055B198[];
  extern float lbl_80562FB0;
  extern float lbl_80562FB8;
- extern void fn_801F4F9C(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *);
+ extern void buildClothCornerVertex(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *);
 extern float lbl_80562FB4;
 }
 #pragma cplusplus off
@@ -315,7 +315,7 @@ static inline Vec3_801F4F9C make_vec3_801F4F9C(float x, float y, float z) {
     v.z = z;
     return v;
 }
-extern "C" void fn_801F4F9C(Vertex_801F4F9C *out, DummyObj_801F4F9C *obj, const float *mtx)
+extern "C" void buildClothCornerVertex(Vertex_801F4F9C *out, DummyObj_801F4F9C *obj, const float *mtx)
 {
   Vec3_801F4F9C offset = obj->d11(lbl_8055B178);
   Vec2_801F4F9C uv;
@@ -451,10 +451,10 @@ extern "C" int fn_801F52BC(void *self, int sourceId, int outBuf, int outMax) {
         Abend_Panic(base + 0xE8);
     }
 
-    ((void (*)(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *))fn_801F4F9C)((Vertex_801F4F9C *)setupOut, (DummyObj_801F4F9C *)object->get(lbl_8055B18C), (const float *)context);
-    ((void (*)(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *))fn_801F4F9C)((Vertex_801F4F9C *)((char *)setupOut + 0x18), (DummyObj_801F4F9C *)object->get(lbl_8055B190), (const float *)context);
-    ((void (*)(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *))fn_801F4F9C)((Vertex_801F4F9C *)((char *)setupOut + 0x30), (DummyObj_801F4F9C *)object->get(lbl_8055B194), (const float *)context);
-    ((void (*)(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *))fn_801F4F9C)((Vertex_801F4F9C *)((char *)setupOut + 0x48), (DummyObj_801F4F9C *)object->get(lbl_8055B198), (const float *)context);
+    ((void (*)(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *))buildClothCornerVertex)((Vertex_801F4F9C *)setupOut, (DummyObj_801F4F9C *)object->get(lbl_8055B18C), (const float *)context);
+    ((void (*)(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *))buildClothCornerVertex)((Vertex_801F4F9C *)((char *)setupOut + 0x18), (DummyObj_801F4F9C *)object->get(lbl_8055B190), (const float *)context);
+    ((void (*)(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *))buildClothCornerVertex)((Vertex_801F4F9C *)((char *)setupOut + 0x30), (DummyObj_801F4F9C *)object->get(lbl_8055B194), (const float *)context);
+    ((void (*)(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *))buildClothCornerVertex)((Vertex_801F4F9C *)((char *)setupOut + 0x48), (DummyObj_801F4F9C *)object->get(lbl_8055B198), (const float *)context);
 
     if (((int (*)(void *, int, void *, int))fn_801F52BC)(
             getterObject, (int)(base + 0x114), (char *)setupOut + 0x60, 4) == 0) {
