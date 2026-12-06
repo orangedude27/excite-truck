@@ -30,7 +30,7 @@ void *createModelHandle();
 #pragma push
 #pragma small_data off
 #pragma pop
-int fn_801E2C1C(void *archiveCtx, int index, void **outName, void **outValue) {
+int getMRJTItemByIndex(void *archiveCtx, int index, void **outName, void **outValue) {
 #pragma scheduling invalid_target
     /* Get the name and value pointers of the MRJT item at index in the sound
      * archive; returns 1 on success, 0 if no matching group or item exists. */
@@ -71,7 +71,7 @@ int findMRJTItemValue(void *archiveCtx, const char *requestedName, void **outVal
     itemValue = (void *)zero;
     itemName = (void *)zero;
     hasSpace = strchr(requestedName, ' ') != 0;
-    for (index = 0; fn_801E2C1C(archiveCtx, index, &itemName, &itemValue) != 0; index++) {
+    for (index = 0; getMRJTItemByIndex(archiveCtx, index, &itemName, &itemValue) != 0; index++) {
         nameBuf[0] = zero;
         nameBuf[1] = zero;
         nameBuf[2] = zero;
