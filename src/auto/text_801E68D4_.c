@@ -385,128 +385,160 @@ void fn_801E6CD0(void *arg0, void *arg1, float farg0)
 #pragma pop
 
 #pragma push
-#pragma processor 750
-void fn_801E6E9C(AnimPlayer *obj, float dt) {
-    AnimData *data = obj->data;
-    float cScale, cBase, cMul, cDiv, cTScale, cZero, cOne;
-    float time = obj->time;
-    float t;
-    AnimKey key;
-    struct {
-        u32 hi;
-        u32 lo;
-    } raw;
-    AnimTrack *e;
-    s32 i;
-
-    if (data != 0) {
-        if (obj->stream != 0) {
-            runResourceStreamPrefetch(obj->stream);
-        }
-        cOne = lbl_80562D7C;
-        cZero = lbl_80562D78;
-        cTScale = lbl_80562D84;
-        cDiv = lbl_80562D80;
-        cMul = lbl_80562D90;
-        cBase = lbl_80562D88;
-        cScale = lbl_80562D8C;
-        while (obj->frame < data->count) {
-            if (obj->cached != obj->frame) {
-                if (obj->frame < data->inlineCount) {
-                    u32 *src = (u32 *)&data->keys[obj->frame];
-                    raw.lo = src[1];
-                    raw.hi = src[0];
-                } else if (fn_8012EFB0(obj->stream, &raw, 8) == 0) {
-                    if (lbl_8055EAD0 == 0) {
-                        Abend_Log(lbl_80339B48, obj->frame, fn_8012EE78(obj->stream));
-                    }
-                    lbl_8055EAD0 = lbl_8055EAD0 + 1;
-                    if (lbl_8055EAD0 > 200) {
-                        lbl_8055EAD0 = 0;
-                    }
-                    break;
-                }
-                key.n = (s32)(raw.lo & 0x3f) - 1;
-                CLAMPC((((raw.lo >> 6) | (raw.hi << 26)) & 0x3ff) << 6);
-                key.t = cZero + t * cTScale;
-                if ((raw.lo & 0x3f) != 0) {
-                    CLAMPC((((raw.lo >> 16) | (raw.hi << 16)) & 0xfff) << 4);
-                    key.v[0] = cBase + t * cScale;
-                    CLAMPC((((raw.lo >> 28) | (raw.hi << 4)) & 0xfff) << 4);
-                    key.v[1] = cBase + t * cScale;
-                    CLAMPC(((raw.hi >> 8) & 0xfff) << 4);
-                    key.v[2] = cBase + t * cScale;
-                    CLAMPC(((raw.hi >> 20) & 0xfff) << 4);
-                    key.v[3] = cBase + t * cScale;
-                } else {
-                    CLAMPC(((raw.lo >> 16) | (raw.hi << 16)) & 0xffff);
-                    key.v[0] = cMul * (cBase + t * cScale);
-                    CLAMPC(raw.hi & 0xffff);
-                    key.v[1] = cMul * (cBase + t * cScale);
-                    CLAMPC(raw.hi >> 16);
-                    key.v[2] = cMul * (cBase + t * cScale);
-                }
-                obj->cache = key;
-                obj->cached = obj->frame;
-            } else {
-                key = obj->cache;
-            }
-            e = &obj->tr[key.n + 1];
-            if (!(time >= e->t1)) {
-                break;
-            }
-            e->a[0] = e->b[0];
-            e->a[1] = e->b[1];
-            e->a[2] = e->b[2];
-            e->a[3] = e->b[3];
-            e->b[0] = key.v[0];
-            e->b[1] = key.v[1];
-            e->b[2] = key.v[2];
-            e->b[3] = key.v[3];
-            e->t0 = e->t1;
-            e->t1 = key.t + ((e->t1 > cZero) ? e->t1 : cZero);
-            obj->frame++;
-        }
-        time = time + dt;
-        obj->time = time;
-        if (obj->flagC != 0 && obj->frame >= data->count && time >= data->endTime) {
-            fn_801E6CD0(obj, data, lbl_80562D78);
-        }
-    }
+/* #pragma processor 750 */
+void fn_801E6E9C(AnimPlayer *obj, float dt)
+{
+  AnimData *data = obj->data;
+  float cZero;
+  float cOne;
+  float time = obj->time;
+  float t;
+  AnimKey key;
+  u64 raw;
+  AnimTrack *e;
+  s32 i;
+#define NORMF(v) (((float)(u32)(v) - cZero) / 65535.0f)
+#define CLAMPF(v) \
+    t = (cOne < NORMF(v)) ? cOne : NORMF(v); \
+    t = (t > cZero) ? t : cZero;
+  if (data != 0)
+  {
+    if (obj->stream != 0)
     {
-        float zero = lbl_80562D7C;
-        float lo = lbl_80562D94;
-        float zz = lbl_80562D78;
-        for (i = 0; i < obj->trackCount + 1; i++) {
-            AnimTrack *k = &obj->tr[i];
-            float t0 = k->t0;
-            float lim = k->t1 - lo;
-            float s, r;
-            t0 = (t0 < lim) ? t0 : lim;
-            s = (time - t0) / (k->t1 - t0);
-            if (zero < s) s = zero;
-            if (!(s > zz)) s = zz;
-            r = zero - s;
-            if (i > 0) {
-                float len;
-                obj->out[i][0] = k->a[0] * r + k->b[0] * s;
-                obj->out[i][1] = k->a[1] * r + k->b[1] * s;
-                obj->out[i][2] = k->a[2] * r + k->b[2] * s;
-                obj->out[i][3] = k->a[3] * r + k->b[3] * s;
-                len = (float)fn_8002F234(obj->out[i][0] * obj->out[i][0] + (obj->out[i][1] * obj->out[i][1] + (obj->out[i][3] * obj->out[i][3] + obj->out[i][2] * obj->out[i][2])));
-                len = zero / len;
-                obj->out[i][0] *= len;
-                obj->out[i][1] *= len;
-                obj->out[i][2] *= len;
-                obj->out[i][3] *= len;
-            } else {
-                obj->out[i][0] = k->a[0] * r + k->b[0] * s;
-                obj->out[i][1] = k->a[1] * r + k->b[1] * s;
-                obj->out[i][2] = k->a[2] * r + k->b[2] * s;
-                obj->out[i][3] = zz;
-            }
-        }
+      runResourceStreamPrefetch(obj->stream);
     }
+    cZero = lbl_80562D78;
+    cOne = lbl_80562D7C;
+    while (obj->frame < data->count)
+    {
+      if (obj->cached != obj->frame)
+      {
+        u32 tag;
+        u32 at;
+        if (obj->frame < data->inlineCount)
+        {
+          raw = data->keys[obj->frame];
+        }
+        else if (fn_8012EFB0(obj->stream, &raw, 8) == 0)
+        {
+          if (lbl_8055EAD0 == 0)
+          {
+            Abend_Log(lbl_80339B48, obj->frame, fn_8012EE78(obj->stream));
+          }
+          lbl_8055EAD0 = lbl_8055EAD0 + 1;
+          if (lbl_8055EAD0 > 200)
+          {
+            lbl_8055EAD0 = 0;
+          }
+          break;
+        }
+        at = (((u32)(raw >> 6)) & 0x3ff) << 6;
+        tag = (u32)raw & 0x3f;
+        key.n = tag - 1;
+        CLAMPF(at);
+        key.t = cZero + (t * 17.05f);
+        if (tag != 0)
+        {
+          u32 a0 = (((u32)(raw >> 16)) & 0xfff) << 4;
+          u32 a1 = (((u32)(raw >> 28)) & 0xfff) << 4;
+          u32 a2 = (((u32)(raw >> 40)) & 0xfff) << 4;
+          u32 a3 = (((u32)(raw >> 52)) & 0xfff) << 4;
+          CLAMPF(a0);
+          key.v[0] = -1.0f + (t * 2.0f);
+          CLAMPF(a1);
+          key.v[1] = -1.0f + (t * 2.0f);
+          CLAMPF(a2);
+          key.v[2] = -1.0f + (t * 2.0f);
+          CLAMPF(a3);
+          key.v[3] = -1.0f + (t * 2.0f);
+        }
+        else
+        {
+          u32 a0 = ((u32)(raw >> 16)) & 0xffff;
+          u32 a1 = ((u32)(raw >> 32)) & 0xffff;
+          u32 a2 = (u32)(raw >> 48);
+          CLAMPF(a0);
+          key.v[0] = 20.0f * (-1.0f + (t * 2.0f));
+          CLAMPF(a1);
+          key.v[1] = 20.0f * (-1.0f + (t * 2.0f));
+          CLAMPF(a2);
+          key.v[2] = 20.0f * (-1.0f + (t * 2.0f));
+        }
+        obj->cache = key;
+        obj->cached = obj->frame;
+      }
+      else
+      {
+        key = obj->cache;
+      }
+      e = &obj->tr[key.n + 1];
+      if (!(time >= e->t1))
+      {
+        break;
+      }
+      e->a[0] = e->b[0];
+      e->a[1] = e->b[1];
+      e->a[2] = e->b[2];
+      e->a[3] = e->b[3];
+      e->b[0] = key.v[0];
+      e->b[1] = key.v[1];
+      e->b[2] = key.v[2];
+      e->b[3] = key.v[3];
+      {
+        float t1 = e->t1;
+        e->t0 = t1;
+        e->t1 = key.t + ((t1 > cZero) ? t1 : cZero);
+      }
+      obj->frame++;
+    }
+
+    {
+      float newTime = time + dt;
+      obj->time = newTime;
+      if (((obj->flagC != 0) && (obj->frame >= data->count)) && (newTime >= data->endTime))
+      {
+        fn_801E6CD0(obj, data, lbl_80562D78);
+      }
+    }
+  }
+  for (i = 0; i < (obj->trackCount + 1); i++)
+  {
+    AnimTrack *k = &obj->tr[i];
+    float t0 = k->t0;
+    float t1 = k->t1;
+    float lim = t1 - 0.001f;
+    float s;
+    t0 = (lim < t0) ? lim : t0;
+    s = (time - t0) / (t1 - t0);
+    if (1.0f < s)
+    {
+      s = 1.0f;
+    }
+    s = (s > 0.0f) ? s : 0.0f;
+    if (i > 0)
+    {
+      float r = 1.0f - s;
+      float len;
+      obj->out[i][0] = (k->a[0] * r) + (k->b[0] * s);
+      obj->out[i][1] = (k->a[1] * r) + (k->b[1] * s);
+      obj->out[i][2] = (k->a[2] * r) + (k->b[2] * s);
+      obj->out[i][3] = (k->a[3] * r) + (k->b[3] * s);
+      len = (float) fn_8002F234((obj->out[i][0] * obj->out[i][0]) + ((obj->out[i][1] * obj->out[i][1]) + ((obj->out[i][3] * obj->out[i][3]) + (obj->out[i][2] * obj->out[i][2]))));
+      len = 1.0f / len;
+      obj->out[i][0] *= len;
+      obj->out[i][1] *= len;
+      obj->out[i][2] *= len;
+      obj->out[i][3] *= len;
+    }
+    else
+    {
+      float r = 1.0f - s;
+      obj->out[i][0] = (k->a[0] * r) + (k->b[0] * s);
+      obj->out[i][1] = (k->a[1] * r) + (k->b[1] * s);
+      obj->out[i][2] = (k->a[2] * r) + (k->b[2] * s);
+      obj->out[i][3] = 0.0f;
+    }
+  }
 }
 #pragma pop
 
