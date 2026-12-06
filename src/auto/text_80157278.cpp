@@ -1819,7 +1819,7 @@ extern "C" s32 fn_80158F60(Unk8015A368C* bonus) {
 }
 
 #pragma scheduling on
-extern "C" s32 fn_80158F98(const void *obj, f32 *out) {
+extern "C" s32 getNormalizedTrackerGain(const void *obj, f32 *out) {
     struct Dummy {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
