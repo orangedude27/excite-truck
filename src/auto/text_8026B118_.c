@@ -2,7 +2,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *fn_80207848(int, int);
+extern void *createSoundObject(int, int);
 extern float lbl_8055C4F8;
 extern void fn_8026B260(void);
 extern void LoadFloatOption(int, void *, float *);
@@ -30,10 +30,10 @@ void fn_8026B118(void) {}
 
 extern int lbl_8055F4D0, lbl_8055F4CC;
 #pragma dont_inline on
-/* Get a sound object by id (via fn_80207848) into *outObj and, if found, set
+/* Get a sound object by id (via createSoundObject) into *outObj and, if found, set
  * its float at +0x8 to lbl_8055C4F8 (marking +0x4D when it changes). */
 void fn_8026B11C(void **outObj, void *soundId) {
-    void *obj = fn_80207848((int)soundId, 0);
+    void *obj = createSoundObject((int)soundId, 0);
     float value;
     *outObj = obj;
     if (obj != 0) {

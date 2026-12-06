@@ -75,7 +75,7 @@ extern "C" int lbl_802FDC98[];
 extern "C" void* createSaveObject(void*);
 extern "C" void* operatorNew(u32, void*);
 extern "C" void* RegisterTextureByName(void*, s32);
-extern "C" void* fn_80207848(void*, s32);
+extern "C" void* createSoundObject(void*, s32);
 extern char lbl_80558D08[4];
 __declspec(section ".data") extern f32 lbl_80558DC4;
 extern f32 lbl_8056047C;
@@ -167,7 +167,7 @@ extern "C" void fn_8001DB54(void) {
         *(void**)object = lbl_802FDC70;
         fn_8001DAE0((f32*)((u8*)object + 0x28), initial_value);
         fn_8001DAE0((f32*)((u8*)object + 0x30), lbl_80560464);
-        *(void**)((u8*)object + 0x24) = fn_80207848((void*)(base + 0x88), 1);
+        *(void**)((u8*)object + 0x24) = createSoundObject((void*)(base + 0x88), 1);
         *(s32*)((u8*)object + 4) = -1;
         *(s32*)((u8*)object + 8) = -1;
         *(s32*)((u8*)object + 0xC) = -1;

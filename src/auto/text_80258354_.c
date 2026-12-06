@@ -251,7 +251,7 @@ copied:
     *(void **)(entry + 0x20) = text;
 }
 #pragma scheduling on
-extern void *fn_80207848(int, int);
+extern void *createSoundObject(int, int);
 extern float lbl_80563AC8;
 #pragma scheduling invalid_target
 /* Add a named sound to a container's list: copy the name (up to 32 chars), allocate the sound object for resourceId, then store it with flags and a default float value. */ void fn_802586F0(void *container, void *name, int resourceId, int flags) {
@@ -274,7 +274,7 @@ copy:
         goto check;
     }
 done:
-    *(void **)(entry + 0x20) = fn_80207848(resourceId, 0);
+    *(void **)(entry + 0x20) = createSoundObject(resourceId, 0);
     *(float *)(entry + 0x28) = lbl_80563AC8;
     *(char *)(entry + 0x24) = (char)flags;
 }

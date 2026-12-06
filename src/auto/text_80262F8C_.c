@@ -133,7 +133,7 @@ void fn_8026311C(void) {
 #pragma scheduling invalid_target
     extern s32 fn_80129890(void);
     extern s32 fn_80133460(s32, const u8 *, u8, s32);
-    extern void *fn_80207848(void *, s32);
+    extern void *createSoundObject(void *, s32);
     extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
     extern void *loadFontTexture(void *);
     extern s32 Abend_Panic(void *, ...);
@@ -186,7 +186,7 @@ void fn_8026311C(void) {
     s.sp38 = (s32 *)lbl_80346048;
     s.sp62 = 0;
     s.sp64 = 0;
-    p = fn_80207848((void *)lbl_80346270, 0);
+    p = createSoundObject((void *)lbl_80346270, 0);
     s.sp68 = (s32 *)p;
     if (p != 0) {
         f32 vf = lbl_80563BD4;
@@ -207,7 +207,7 @@ void fn_8026311C(void) {
     s.sp6C = (s32 *)lbl_80346048;
     s.sp96 = 0;
     s.sp98 = 0;
-    p = fn_80207848((void *)lbl_80346270, 0);
+    p = createSoundObject((void *)lbl_80346270, 0);
     s.sp9C = (s32 *)p;
     if (p != 0) {
         f32 vf = lbl_80563BD4;

@@ -25,7 +25,7 @@ extern void *getValueFile(void);
 extern void releaseValueFile(void *);
 extern s32 fn_80137C74(void);
 extern void *fn_802077A4(void *, s32, void *, void *);
-extern void *fn_80207848(void *, s32);
+extern void *createSoundObject(void *, s32);
 extern void Abend_Log(const char *, ...);
 extern void fn_80209904(void);
 extern u8 lbl_8033C1E0[], lbl_8033C1F0[], lbl_8033C1FC[], lbl_8033C208[];
@@ -45,7 +45,7 @@ extern f32 lbl_80563248, lbl_8056324C, lbl_80563250, lbl_80563254;
 #pragma scheduling invalid_target
 extern "C" void *fn_80209448(void *arg0) {
 extern void *fn_802077A4(void *, s32, void *, void *);
-extern void *fn_80207848(void *, s32);
+extern void *createSoundObject(void *, s32);
 struct Block { void *entry; f32 f04,f08,f0c,f10,f14,f18,f1c,f20,f24,f28,f2c,f30; };
 struct MyClass { void *vtable; Block blocks[6]; s32 count; void *arg0; f32 f144,f148,f14c,f150,f154; };
 struct M2CKeyObject { virtual void *f2(const char *); virtual void *f3(); virtual void *f4(); virtual void *f5(); virtual void *f6(const char *, s32); };
@@ -84,7 +84,7 @@ text = ((M2CItem *)item)->f5((const char *)&lbl_8055B52C);
 void *entry; void *obj = result->arg0;
 if (M2C_FIELD(obj, s32 *, 0x1F0) != 0x50) { entry = fn_802077A4(text, 3, (u8 *)obj + 0x118, (u8 *)arg0 + 0x60); ((Block *)block)->entry = entry; }
 else {
-entry = fn_80207848(text, 2);
+entry = createSoundObject(text, 2);
 if (entry != 0) {
 if (fn_80137C74() == 2) {
 if ((M2C_FIELD(result->arg0, u8 *, 0x260) & 3) == 0) {
@@ -229,7 +229,7 @@ extern "C" void fn_80209A64(void *obj, s32 muted) {
     entry = (u8 *)obj + 4;
     {
     f32 one = lbl_8056323C, two = lbl_80563264, smooth = lbl_80563260, hi = lbl_80563268, lo = lbl_8056326C, gain = lbl_80563270;
-    for (i = 0; i < M2C_FIELD(obj, s32 *, 0x13c); i++, entry += 0x34) {
+    for (s32 j = 0; j < M2C_FIELD(obj, s32 *, 0x13c); entry += 0x34, j++) {
         f32 a = lbl_8056323C, temp, x, out;
         void *sound;
         if (speed < M2C_FIELD(entry, f32 *, 8)) {
@@ -253,16 +253,18 @@ extern "C" void fn_80209A64(void *obj, s32 muted) {
             b = one - b;
         }
         weight = (smooth - two * b) * (b * b) * M2C_FIELD(entry, f32 *, 0x2c);
+        f32 targetVol = lbl_8055EDB8 * x * weight;
         sound = M2C_FIELD(entry, void **, 0);
         M2C_FIELD(sound, u8 *, 0x4a) = 0;
         M2C_FIELD(sound, u8 *, 0x4b) = 1;
         M2C_FIELD(sound, u8 *, 0x49) = 1;
         value = speed * M2C_FIELD(entry, f32 *, 4);
+        sound = M2C_FIELD(entry, void **, 0);
         if (value != M2C_FIELD(sound, f32 *, 4)) {
             M2C_FIELD(sound, u8 *, 0x4e) = 1;
             M2C_FIELD(sound, f32 *, 4) = value;
         }
-        temp = lbl_8055EDB8 * x * weight - M2C_FIELD(entry, f32 *, 0x30);
+        temp = targetVol - M2C_FIELD(entry, f32 *, 0x30);
         if (hi < temp) temp = hi;
         temp = temp > lo ? temp : lo;
         out = M2C_FIELD(entry, f32 *, 0x30) + temp;

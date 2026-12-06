@@ -665,49 +665,60 @@ extern float lbl_805631F8, lbl_805631FC, lbl_80563208;
 #pragma dont_inline on
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void fn_80206D3C(void *self, void *list, int count) {
-    register unsigned char *p = (unsigned char *)self;
-    float vec[3];
-    register int i;
-    register unsigned char *it;
+extern "C" void fn_80206D3C(void *self, void *list, int count)
+{
+  register unsigned char *p = (unsigned char *) self;
+  float vec[3];
+  register int i;
+  register unsigned char *it;
+  ((unsigned char *) self)[0x64] = 0;
+  *((float *) (((unsigned char *) self) + 0x68)) = 0.0f;
+  if (p[0x18] != 0)
+  {
+    register float threshold = 1.0f;
+    register float margin = 200.0f;
+    it = (unsigned char *) list;
+    for (i = 0; i < count; ++i, it += 0xC)
+    {
+      register float *pos = *((float **) (p + 0x74));
+      register unsigned char *item = *((unsigned char **) (it + 4));
+      float dx = pos[0] - (*((float *) (item + 0x24)));
+      vec[0] = dx;
+      float dy = pos[1] - (*((float *) (item + 0x28)));
+      vec[1] = dy;
+      float dz = pos[2] - (*((float *) (item + 0x2C)));
+      vec[2] = dz;
+      float outX = ((*((float *) (item + 8))) * dz) + ((dy * (*((float *) (item + 4)))) + ((0, dx * (*((float *) item)))));
+      float outY = (dz * (*((float *) (item + 0x14)))) + ((0, (dx * (*((float *) (item + 0xC)))) + ((0, dy * (*((float *) (item + ((unsigned long long) 0x10))))))));
+      float outZ = (dz * (*((float *) (item + 0x20)))) + ((dy * (*((float *) (item + 0x1C)))) + (dx * (*((float *) (item + 0x18)))));
+      vec[0] = outX;
+      vec[1] = outY;
+      vec[2] = outZ;
+      float dot = PSVECDotProduct(vec, vec);
+      float radius = margin + (*((float *) (p + 0x6C)));
+      dummy_label_833452:
+      ;
 
-    p[0x64] = 0;
-    *(float *)(p + 0x68) = 0.0f;
-    if (p[0x18]) {
-        register float threshold = 1.0f;
-        register float margin = 200.0f;
-        it = (unsigned char *)list;
-        for (i = 0; i < count; ++i, it += 0xC) {
-            register float *pos = *(float **)(p + 0x74);
-            register unsigned char *item = *(unsigned char **)(it + 4);
-            float dx = pos[0] - *(float *)(item + 0x24);
-            vec[0] = dx;
-            float dy = pos[1] - *(float *)(item + 0x28);
-            vec[1] = dy;
-            float dz = pos[2] - *(float *)(item + 0x2C);
-            vec[2] = dz;
-            float outX = dz * *(float *)(item + 8) +
-                         (dx * *(float *)item + dy * *(float *)(item + 4));
-            float outY = dz * *(float *)(item + 0x14) +
-                         (dx * *(float *)(item + 0xC) + dy * *(float *)(item + 0x10));
-            float outZ = dz * *(float *)(item + 0x20) +
-                         (dx * *(float *)(item + 0x18) + dy * *(float *)(item + 0x1C));
-            vec[0] = outX;
-            vec[1] = outY;
-            vec[2] = outZ;
-            float dot = PSVECDotProduct(vec, vec);
-            float radius = margin + *(float *)(p + 0x6C);
-            if (dot < radius * radius) {
-                float value = *(float *)(p + 8);
-                p[0x64] = 1;
-                value = (value < threshold) ? value : threshold;
-                float p6c = *(float *)(p + 0x6C);
-                float scaled = value * fn_80206CD0(vec, p6c);
-                *(float *)(p + 0x68) = (*(float *)(p + 0x68) > scaled) ? *(float *)(p + 0x68) : scaled;
-            }
-        }
-        if (!p[0x64]) p[0x18] = 0;
+      ;
+      ;
+      ;
+      ;
+      ;
+      if (dot < (radius * radius))
+      {
+        float value = *((float *) (p + 8));
+        p[0x64] = 1;
+        value = (value < threshold) ? (value) : (threshold);
+        float scaled = (0, value * fn_80206CD0(vec, *((float *) (p + 0x6C))));
+        *((float *) (p + 0x68)) = ((*((float *) (p + 0x68))) > scaled) ? (*((float *) (p + 0x68))) : (scaled);
+      }
     }
+
+    if (!p[0x64])
+    {
+      p[0x18] = 0;
+    }
+  }
 }
 
 extern "C" void fn_80206EE4(void *arg0, void *arg1, int arg2) {
@@ -1001,7 +1012,7 @@ extern "C" void *fn_802077A4(int arg0, int arg1, int arg2, int arg3) {
 }
 
 /* Allocate and initialize a sound object; delete and return NULL if initialization produced no handle. */
-extern "C" void *fn_80207848(int soundId, int flags) {
+extern "C" void *createSoundObject(int soundId, int flags) {
     struct Callback { virtual ~Callback(); };
     void *obj = (void *)operatorNew(0x70, lbl_8055B4C8);
     if (obj != 0)

@@ -60,7 +60,7 @@ extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern int createSaveObject(void *);
 extern void fn_801D0DDC(void *);
-extern int fn_80207848(void *, int);
+extern int createSoundObject(void *, int);
 extern int RegisterTextureByName(void *, int);
 extern int stricmp(const char *, const char *);
 extern char lbl_803381C0[], lbl_803395D8[], lbl_80339744[];
@@ -94,12 +94,12 @@ void fn_801DF6FC(void) {
         *(int *)((char *)obj + 0xE8) = RegisterTextureByName(base + 0x28, 0);
         *(int *)((char *)obj + 0xEC) = RegisterTextureByName(base + 0x34, 0);
         *(int *)((char *)obj + 0xF4) = RegisterTextureByName(base + 0x40, 0);
-        *(int *)((char *)obj + 0xF8) = fn_80207848(base + 0x50, 1);
+        *(int *)((char *)obj + 0xF8) = createSoundObject(base + 0x50, 1);
         for (i = 0; i < 3; i++) {
-            *(int *)((char *)obj + i * 4 + 0xFC) = fn_80207848(base + 0x60, 1);
+            *(int *)((char *)obj + i * 4 + 0xFC) = createSoundObject(base + 0x60, 1);
         }
         *(int *)((char *)obj + 0x108) = zero;
-        *(int *)((char *)obj + 0x10C) = fn_80207848(base + 0x70, 1);
+        *(int *)((char *)obj + 0x10C) = createSoundObject(base + 0x70, 1);
         *(int *)((char *)obj + 0x1B0) = zero;
         iter = getValueFile(base + 0x80);
         if (iter) {

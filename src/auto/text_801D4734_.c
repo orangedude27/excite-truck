@@ -87,7 +87,7 @@ struct TimedEffect {
  * name), +0x18 fn_801D720C, +0x1C fn_801D8AA4.  What is known of its fields:
  * +0x04 state (1 once read), +0x08 the "name" string (0x1E bytes), +0x28
  * "delay", +0x2C a float kept at 0, +0x30 "length", +0x34 a flag byte and
- * +0x38 the "ringon.sfx" Sound fn_80207848 made. */
+ * +0x38 the "ringon.sfx" Sound createSoundObject made. */
 
   extern void updateActionSequence(int);
 
@@ -1960,7 +1960,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
     extern float lbl_80562B0C;
     extern float lbl_80562B10;
     extern void *fn_802077A4(int, int, void *, void *);
-    extern int fn_80207848(char *, int);
+    extern int createSoundObject(char *, int);
     extern void Abend_Log(char *);
     struct Vec3 {
         float x;
@@ -2023,7 +2023,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
             *(float *)((char *)p + 0x6C) = obj->value(base + 0x3C8, lbl_80562B10);
         }
     } else {
-        ((volatile int *)out)[12] = fn_80207848((char *)id, 1);
+        ((volatile int *)out)[12] = createSoundObject((char *)id, 1);
     }
     if (((volatile int *)out)[12] == 0) {
         ((void (*)(const char *, ...))Abend_Log)(base + 0x3D8, id);
@@ -2357,7 +2357,7 @@ extern "C" int fn_801D707C(void *arg0, void *arg1) {
     extern char lbl_8055ACB8;
     extern float f32Zero;
     extern float lbl_80562AEC;
-    extern int fn_80207848(char *, int);
+    extern int createSoundObject(char *, int);
     extern void fn_802E30C8(char *);
     Dummy *obj;
     char *src;
@@ -2391,7 +2391,7 @@ copy_done:
         char *sfx = lbl_803388C8;
         *(int *)((char *)arg0 + 4) = 1;
         *((char *)arg0 + 0x34) = 0;
-        *(int *)((char *)arg0 + 0x38) = fn_80207848(sfx, 1);
+        *(int *)((char *)arg0 + 0x38) = createSoundObject(sfx, 1);
     }
     return 1;
 }
@@ -2400,9 +2400,9 @@ copy_done:
 #pragma scheduling invalid_target
 #pragma cplusplus on
 /* RingMaster_ASE (vtable lbl_80338B08, class name returned by fn_801D7200):
- * frees the "ringon.sfx" Sound that fn_801D707C created with fn_80207848 and
+ * frees the "ringon.sfx" Sound that fn_801D707C created with createSoundObject and
  * kept at +0x38, then clears the field.  destroy(1) is the deleting destructor
- * call -- vtable +0x8 with the delete flag, as in fn_80207848's cleanup.
+ * call -- vtable +0x8 with the delete flag, as in createSoundObject's cleanup.
  * The original tests the pointer twice (both branches are in the code), so the
  * null check is written twice. */
 extern "C" void fn_801D71A8(void *self) {

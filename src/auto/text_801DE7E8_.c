@@ -8,7 +8,7 @@ extern int gPopupSoundIndex;
 extern void *getQuietValueFile(void *);
 extern void Abend_Log(const char *, ...);
 extern int fn_802090D4(void *);
-extern void *fn_80207848(void *, int);
+extern void *createSoundObject(void *, int);
 extern int stricmp(const char *, const char *);
 __declspec(section ".sdata") extern char lbl_8055AE00[];
 __declspec(section ".sdata") extern char lbl_8055AE08[];
@@ -56,7 +56,7 @@ struct PopupQueue {
     int count;
 };
 
-/* The sound object fn_80207848 builds (0x70 bytes, see src/auto/text_802062E8.cpp).
+/* The sound object createSoundObject builds (0x70 bytes, see src/auto/text_802062E8.cpp).
    Each flag below queues the matching call on the sound at +0xC when it is next
    updated; Sound3D_update is what starts, loops and stops it. */
 struct SoundObject {
@@ -307,7 +307,7 @@ extern "C" void fn_801DEC18(void) {
         Abend_Log(base + 0xD8, name);
     }
     lbl_8055E9EC = fn_802090D4(lbl_8055AE20);
-    gPopupSound = fn_80207848(base + 0xF8, 0);
+    gPopupSound = createSoundObject(base + 0xF8, 0);
     sp8 = gDefaultEffectsVolume;
     LoadFloatOption(4, (int *)(base + 0x4C), &sp8);
     obj = gPopupSound;
@@ -320,7 +320,7 @@ extern "C" void fn_801DEC18(void) {
     }
     name = (char *)gPopupSounds;
     for (j = 0; j < 4; j++) {
-        obj = fn_80207848(base + 0x104, 0);
+        obj = createSoundObject(base + 0x104, 0);
         *(void **)name = obj;
         if (obj != 0) {
             float v = sp8;

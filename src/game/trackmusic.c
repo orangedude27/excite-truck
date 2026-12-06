@@ -726,7 +726,7 @@ void fn_8021031C(void) {
 #undef TMUS_TAG
 }
  
-extern long fn_80207848(void *, long);
+extern long createSoundObject(void *, long);
 extern long fn_802EC12C(void);
 extern void trackMusicSelectSongForEvent(void);
 extern char lbl_8033C9AC[];
@@ -737,7 +737,7 @@ extern long lbl_8055EED0;
 void fn_8021037C(void) {
 #define GOALLINE_SFX_NAME lbl_8033C9AC
 #define sGoallineSfx lbl_8055EED0
-    sGoallineSfx = fn_80207848(GOALLINE_SFX_NAME, 1);
+    sGoallineSfx = createSoundObject(GOALLINE_SFX_NAME, 1);
     requestMp3Abort();
     fn_802EC12C();
     trackMusicSelectSongForEvent();

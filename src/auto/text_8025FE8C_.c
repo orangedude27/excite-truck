@@ -158,7 +158,7 @@ extern "C" void *fn_8027B878(s32);
 extern "C" void *operatorNew(s32, void *);
 extern "C" void *ArtSetGet(void *);
 extern "C" void *loadFontTexture(void *);
-extern "C" void *fn_80207848(void *, s32);
+extern "C" void *createSoundObject(void *, s32);
 extern "C" s32 fn_802E8D84(void);
 extern "C" void fn_802E7128(void);
 extern void *memset(void *, int, unsigned int);
@@ -329,7 +329,7 @@ outerCheck:
     if (count < 3) max = count;
     if (groupIndex < max) goto outerBody;
 
-    value = fn_80207848(strBase + 0x178, 0);
+    value = createSoundObject(strBase + 0x178, 0);
     *(void **)(sel + 0x14) = value;
     if (value) {
         float targetValue = lbl_80563B88;
@@ -764,7 +764,7 @@ typedef struct {
     s32 item_count;             /* 0x08 widgets in the item array */
     s32 group_count;            /* 0x0C widgets in the group array */
     u8  pad_0x10[4];
-    void *value_widget;         /* 0x14 the value display, looked up by fn_80207848 */
+    void *value_widget;         /* 0x14 the value display, looked up by createSoundObject */
     u8 *item_widgets;           /* 0x18 SelectorWidget *[item_count] */
     s32 item_widget_count;      /* 0x1C items pushed on the item array so far */
     u8  pad_0x20[0x1C];
@@ -913,7 +913,7 @@ typedef struct {
     s32 item_count;             /* 0x08 widgets in the item array */
     s32 group_count;            /* 0x0C widgets in the group array */
     u8  pad_0x10[4];
-    void *value_widget;         /* 0x14 the value display, looked up by fn_80207848 */
+    void *value_widget;         /* 0x14 the value display, looked up by createSoundObject */
     u8 *item_widgets;           /* 0x18 SelectorWidget *[item_count] */
     s32 item_widget_count;      /* 0x1C items pushed on the item array so far */
     u8  pad_0x20[0x1C];
@@ -1383,7 +1383,7 @@ void fn_80261AF0(s32 *arg0, s32 arg1)
 
 #pragma cplusplus on
 extern "C" void *operatorNew(s32, void *);
-extern "C" void *fn_80207848(void *, s32);
+extern "C" void *createSoundObject(void *, s32);
 extern "C" void *ArtSetGet(void *);
 extern "C" void *loadFontTexture(void *);
 extern "C" void *memset(void *, int, unsigned int);
@@ -1525,7 +1525,7 @@ outerCheck:
     if (entryCount < 3) limit = entryCount;
     if (groupIndex < limit) goto outerBody;
 
-    object = fn_80207848(stringBase + 0x178, 0);
+    object = createSoundObject(stringBase + 0x178, 0);
     ((SelectorView *)view)->value_widget = object;
     if (object != 0) {
         targetValue = lbl_80563B88;

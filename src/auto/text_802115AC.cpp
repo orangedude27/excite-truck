@@ -20,7 +20,7 @@ extern "C" void *uiCreateTable(void *, s32, s32, s32 *);
 extern "C" void UITable_WriteCell(s32, s32, s32, const char *, s32);
 extern "C" void *fn_8022DB50(void *, const char *, const char *, s32, s32);
 extern "C" void *fn_8022DCC4(void *, s32 *, s32, s32);
-extern "C" s32 fn_80207848(const char *, s32);
+extern "C" s32 createSoundObject(const char *, s32);
 extern u8 lbl_8033CAE8[];
 extern "C" unsigned char lbl_80490558[];
 extern "C" int sprintf(char *, const char *, ...);
@@ -417,7 +417,7 @@ extern "C" void fn_80211690(s32 arg0) {
         for (i = 0; i < 8; i++, e++) {
             if (e->name != 0) {
                 for (j = 0; j < 4; j++)
-                    e->v[j] = fn_80207848(e->name, 0);
+                    e->v[j] = createSoundObject(e->name, 0);
             }
         }
     }

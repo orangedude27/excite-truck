@@ -51,7 +51,7 @@ extern void fn_80210510(f32);
 extern s32 fn_801E8838(void);
 
 extern void fn_8021037C(void);
-extern s32 fn_80207848(const char *, s32);
+extern s32 createSoundObject(const char *, s32);
 extern const char lbl_8033C5FC[];
 extern s32 lbl_8055EE38;
 #pragma scheduling invalid_target
@@ -156,7 +156,7 @@ void fn_8020C2AC(void) {
             }
             fn_802064D0((s32 *)&sPreRaceSongName);
             if (*(s8 *)base != 0) {
-                *(void **)((char *)base + 0x20) = (void *)fn_80207848((const char *)base, 0);
+                *(void **)((char *)base + 0x20) = (void *)createSoundObject((const char *)base, 0);
             }
             o1 = *(void **)((char *)base + 0x20);
             if (o1 != 0) {
@@ -183,7 +183,7 @@ void fn_8020C2AC(void) {
 #pragma pop
 /* Pre-race music setup: initialize the track music, create the goalline SFX, and reset track-selection state. */ void fn_8020C41C(void) {
 #define InitTrackMusic fn_8021037C
-#define CreateSound fn_80207848
+#define CreateSound createSoundObject
 #define kGoallineSfx lbl_8033C5FC
 #define gGoallineSound lbl_8055EE38
 #define gTrackSelection lbl_8055EE45

@@ -38,7 +38,7 @@ extern float PSQUATMultiply(void *, void *);
 extern void *getRegisteredObject();
 extern void resetAnimPlayer();
 extern float lbl_80561A50;
-/* A Sound object (created by fn_80207848). Its update (Sound3D_update) acts on
+/* A Sound object (created by createSoundObject). Its update (Sound3D_update) acts on
    the request flags below and keeps +0x19 set while the sound is running, so
    callers ask for a sound by testing +0x19 and then setting +0x49. */
 typedef struct Sound {
@@ -813,7 +813,7 @@ void *createCrushMaster(void) {
     extern void *operatorNew(unsigned int, void *);
     extern void fn_8001DAE0(void *, float);
     extern int fn_80139D4C(void *);
-    extern int fn_80207848(void *, int);
+    extern int createSoundObject(void *, int);
     extern int RegisterTextureByName(void *, int);
     extern void Abend_Log(void *, ...);
     extern void *memset(void *, int, unsigned long);
@@ -871,7 +871,7 @@ void *createCrushMaster(void) {
             *(int *)(bytes + 0x198) = RegisterTextureByName(strings + 0x58, 0);
             if (lbl_8055E3A4 != 0)
                 Abend_Log(strings + 0x64, zoneSetName);
-            *(int *)(bytes + 0x2B4) = fn_80207848(strings + 0x8C, 1);
+            *(int *)(bytes + 0x2B4) = createSoundObject(strings + 0x8C, 1);
             bytes[0x2B8] = (unsigned char)zero;
         }
     }
@@ -1003,7 +1003,7 @@ extern "C" void *destroyCrushMaster(CrushMaster *self, int deleteFlag) {
 
 extern void fn_80130980(void *, int, int, float);    /* extern */
 extern int fn_80204CF0(void);                                  /* extern */
-extern int fn_80207848(void *, int);                   /* extern */
+extern int createSoundObject(void *, int);                   /* extern */
 extern int fn_802ADF34(void *, char *, int *);                /* extern */
 extern int lbl_802FAA40[3];
 extern int lbl_8055A2C8;
@@ -1136,12 +1136,12 @@ __repair_literal = 0;
   fn_80130980(obj->f9E, 0x14, 2, lbl_80561AB4);
   obj->fF0 = fn_80204CF0() + 1;
   obj->fF4 = fn_802ADF34(obj->f0C, base + 0x3DC, (int *)u.table);
-  obj->f14 = fn_80207848(base + 0x3F0, 1);
-  obj->f18 = fn_80207848(base + 0x404, 1);
-  obj->f1C = fn_80207848(base + 0x420, 1);
-  obj->f24 = fn_80207848(base + 0x434, 1);
-  obj->f28 = fn_80207848(base + 0x448, 1);
-  obj->f2C = fn_80207848(base + 0x454, 1);
+  obj->f14 = createSoundObject(base + 0x3F0, 1);
+  obj->f18 = createSoundObject(base + 0x404, 1);
+  obj->f1C = createSoundObject(base + 0x420, 1);
+  obj->f24 = createSoundObject(base + 0x434, 1);
+  obj->f28 = createSoundObject(base + 0x448, 1);
+  obj->f2C = createSoundObject(base + 0x454, 1);
 }
 
 extern void destroyEntrySetHolder(int, int);

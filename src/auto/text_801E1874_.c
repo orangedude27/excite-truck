@@ -22,7 +22,7 @@ void stepWeatherSounds(void);
 extern const char lbl_80339878[];
 extern const char lbl_80339884[];
 int *fn_801E1F44(void);
-void *fn_80207848(const char *, int);
+void *createSoundObject(const char *, int);
 #pragma scheduling invalid_target
 void fn_801E1874(void) {
     /* Clear the level's weather state and lightning flag: no precipitation,
@@ -77,7 +77,7 @@ typedef struct WeatherState {
 #define gForceWeather  lbl_8055EA21 /* set to force an immediate weather change */
 
 /* A sound the game plays through the sound manager: the "Sound" pool class of
- * text_802062E8.cpp, which fn_80207848 makes.  The flags at +0x48 are requests
+ * text_802062E8.cpp, which createSoundObject makes.  The flags at +0x48 are requests
  * the manager carries out on the sound it holds on the next pass -- the same
  * ones the Sound3D class beside it has. */
 typedef struct Sound {
@@ -242,8 +242,8 @@ void fn_801E1D38(void) {
     /* If the weather parameters (fn_801E1F44) indicate precip type 1 (rain),
        load rain and thunder sound effects into lbl_804874B8 slots at +0x14/+0x18. */
     if (*fn_801E1F44() == 1) {
-        *(void **)(lbl_804874B8 + 0x14) = fn_80207848(lbl_80339878, 2);
-        *(void **)(lbl_804874B8 + 0x18) = fn_80207848(lbl_80339884, 2);
+        *(void **)(lbl_804874B8 + 0x14) = createSoundObject(lbl_80339878, 2);
+        *(void **)(lbl_804874B8 + 0x18) = createSoundObject(lbl_80339884, 2);
     }
 }
 

@@ -55,7 +55,7 @@ extern void initInlineItemList(void *);
 extern void **appendToPtrVec(void *, void **);
 extern void registerSceneObjects(void);
 extern void loadRingSetConfig(void *);
-extern s32 fn_80207848(void *, s32);
+extern s32 createSoundObject(void *, s32);
 extern char lbl_80330990[];
 extern s32 gRingChallengeMaster;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((u8 *)(expr) + (offset)))
@@ -251,7 +251,7 @@ extern "C" f32 sCurrentGameTime, lbl_80561984, lbl_80561988; /* game time, 1.0f 
 extern "C" f64 lbl_80561990;              /* 4503599627370496.0: float->int conversion bias */
 extern "C" u8 lbl_8043036C[];             /* the CachedMessage8016B964 holding the caption */
 
-/* A Sound object (created by fn_80207848). Its update (Sound3D_update) acts on the
+/* A Sound object (created by createSoundObject). Its update (Sound3D_update) acts on the
    request flags below and keeps +0x19 set while the sound is running, so callers
    ask for a sound by testing +0x19 and then setting +0x49. */
 typedef struct Sound8016B964 {
@@ -502,7 +502,7 @@ extern "C" void *createRingChallengeMaster(void *setup) {
         *(s32 *)(master + 0x98) = 0;
         *(u8 *)(master + 0x9C) = 1;
         *(f32 *)(master + 0xA0) = -100.0f;
-        *(s32 *)(master + 0xA4) = fn_80207848(strings + 0x3C, 1);
+        *(s32 *)(master + 0xA4) = createSoundObject(strings + 0x3C, 1);
         *(u8 *)(master + 0xA8) = 0;
     }
     return master;
@@ -2044,7 +2044,7 @@ extern f32 lbl_805619A4;
 }
 #pragma scheduling off
 extern void fn_80130980(void *, s32, s32, f32);
-extern s32 fn_80207848(void *, s32);
+extern s32 createSoundObject(void *, s32);
 extern s32 fn_802ADF34(void *, char *, s32 *);
 extern s32 lbl_802FAA40[3];
 extern u8 lbl_8055A250;
@@ -2174,12 +2174,12 @@ void fn_8016EA9C(void *arg0)
   fn_80130980(obj->f9E, 0x14, 2, lbl_805619C4);
   obj->fF0 = fn_80204CF0() + 1;
   obj->fF4 = fn_802ADF34(obj->f0C, base + 0x5D4, (s32 *)u.table);
-  obj->f14 = fn_80207848(base + 0x5E8, 1);
-  obj->f18 = fn_80207848(base + 0x5FC, 1);
-  obj->f1C = fn_80207848(base + 0x618, 1);
-  obj->f24 = fn_80207848(base + 0x62C, 1);
-  obj->f28 = fn_80207848(base + 0x24C, 1);
-  obj->f2C = fn_80207848(base + 0x640, 1);
+  obj->f14 = createSoundObject(base + 0x5E8, 1);
+  obj->f18 = createSoundObject(base + 0x5FC, 1);
+  obj->f1C = createSoundObject(base + 0x618, 1);
+  obj->f24 = createSoundObject(base + 0x62C, 1);
+  obj->f28 = createSoundObject(base + 0x24C, 1);
+  obj->f2C = createSoundObject(base + 0x640, 1);
 }
 extern void destroyEntrySetHolder(s32, s32);
 #pragma cplusplus on

@@ -739,7 +739,7 @@ extern void **fn_801CC784(void *);
 extern void *fn_801CB954();
 extern void fn_801CC768(void *, float);
 extern void resetStatHandler(void *);
-extern void *fn_80207848(void *, int);
+extern void *createSoundObject(void *, int);
 extern void *ArtSetGet(void *);
 extern float lbl_80562A04;
 #pragma push
@@ -777,7 +777,7 @@ void fn_801CC470(void) {
             i++;
             *slot = item;
         } while (i <= 7);
-        field = fn_80207848(lbl_80337AC8 + 0x1BC, 1);
+        field = createSoundObject(lbl_80337AC8 + 0x1BC, 1);
         *(void **)((char *)object + 8) = field;
         if (field != 0)
             fn_801CC768(field, lbl_80562A04);
@@ -1817,9 +1817,9 @@ void fn_801CD970(int arg0) {
     typedef struct { s32 field0; f32 field4; s32 field8; s32 fieldC; f32 field10; f32 field14; s32 field18; } DataA;
     typedef struct { s32 field0; f32 field4; s32 field8; s32 fieldC; f32 field10; f32 field14; s32 field18; s32 field1C; } DataB;
     typedef struct { u8 field0; u8 active; u8 pad2[2]; f32 timer; void *data; u32 padC; void *next; } Item;
+    typedef struct { s32 v[3]; } Choices;
     void *manager; Item *item;
-    register f32 delta, threshold;
-    f32 temp, ratio, value, blend, clamp;
+    f32 threshold, delta, temp, ratio, value, blend, clamp;
     char *strings;
     DataA *record0; DataB *recordA, *recordB, *recordC;
     DataB local1; DataA local0;
@@ -1841,11 +1841,12 @@ process_item:
                     Item *next = *(Item **)((char *)head + 0x10);
                     *(Item **)((char *)manager + 0x29C) = next;
                     if (next == 0) *(void **)((char *)manager + 0x2A0) = (char *)manager + 0x29C;
-                    *(void **)((char *)head + 0x10) = (void *)zero;
+                    *(void **)((char *)head + 0x10) = (void *)0;
                 }
                 *(f32 *)((char *)item + 4) = lbl_80562A10;
-                *(u8 *)item = (u8)zero;
-                goto check_head;
+                *(u8 *)item = (u8)0;
+                item = 0;
+                goto render_item;
             }
             *(f32 *)((char *)item + 4) = lbl_80562A14;
         }
@@ -1876,47 +1877,50 @@ render_item:
         record0 = ((DataA *(*)(void *, char *))(*(void ***)*(void ****)((char *)manager + 0x40))[5])(*(void **)((char *)manager + 0x40), strings + 0x310);
         if (record0 != 0) {
             value = *(f32 *)((char *)item + 4);
-            if (value >= lbl_80562A0C) value = lbl_805629F0 - value;
+            value = (value < lbl_80562A0C) ? value : (lbl_805629F0 - value);
             temp = record0->field10;
-            ratio = (value - lbl_805629FC) / lbl_80562A0C;
             blend = temp + (lbl_80562A18 - (record0->field4 + temp));
+            ratio = (value - lbl_805629FC) / lbl_80562A0C;
             clamp = lbl_805629E4;
-            if (clamp >= ratio) clamp = ratio;
+            clamp = (clamp < ratio) ? clamp : ratio;
             if (clamp > lbl_805629FC) clamp = lbl_805629FC;
             blend = blend + (clamp * (lbl_805629FC - blend));
             if (record0 != 0) {
+                typedef struct { s32 a; s32 b; } Pair8;
                 local0.field0 = record0->field0;
-                *(s32 *)((char *)&local0 + 4) = *(s32 *)((char *)record0 + 4);
-                local0.field8 = record0->field8;
+                *(Pair8 *)((char *)&local0 + 4) = *(Pair8 *)((char *)record0 + 4);
                 local0.fieldC = record0->fieldC;
                 local0.field10 = record0->field10;
-                *(s32 *)((char *)&local0 + 0x14) = *(s32 *)((char *)record0 + 0x14);
+                local0.field14 = record0->field14;
                 local0.field18 = record0->field18;
                 local0.field4 += blend;
-                fn_80148070(&local0, -1, *(s32 *)((char *)manager + 0xC), *(f32 *)((char *)record0 + 0x14));
+                fn_80148070(&local0, -1, *(s32 *)((char *)manager + 0xC));
             }
             recordA = ((DataB *(*)(void *, char *))(*(void ***)*(void ****)((char *)manager + 0x40))[3])(*(void **)((char *)manager + 0x40), strings + 0x320);
-            choices[0] = lbl_802F9930[0]; choices[1] = lbl_802F9930[1]; choices[2] = lbl_802F9930[2];
-            index = fn_80204CF0(lbl_802F9930[1], lbl_802F9930[0], lbl_802F9930);
+            *(Choices *)choices = *(Choices *)lbl_802F9930;
+            index = fn_80204CF0(choices[1], choices[0], lbl_802F9930);
             recordB = ((DataB *(*)(void *, s32))(*(void ***)*(void ****)((char *)manager + 0x40))[3])(*(void **)((char *)manager + 0x40), choices[index]);
             recordC = ((DataB *(*)(void *, char *))(*(void ***)*(void ****)((char *)manager + 0x40))[3])(*(void **)((char *)manager + 0x40), strings + 0x334);
             if (recordA != 0 && recordB != 0 && recordC != 0) {
-                local1.field0 = recordA->field0; *(s32 *)((char *)&local1 + 4) = *(s32 *)((char *)recordA + 4); local1.field8 = recordA->field8; local1.fieldC = recordA->fieldC;
+                typedef struct { s32 a; s32 b; } Pair8;
+                s32 *data;
+                local1.field0 = recordA->field0; *(Pair8 *)((char *)&local1 + 4) = *(Pair8 *)((char *)recordA + 4); local1.fieldC = recordA->fieldC;
                 local1.field10 = recordA->field10; *(s32 *)((char *)&local1 + 0x14) = *(s32 *)((char *)recordA + 0x14); local1.field18 = recordA->field18; local1.field1C = recordA->field1C;
                 local1.field4 += blend;
-                fn_8001BD38(*(s32 *)((char *)item->data), vec, 0x14, recordA->field10);
-                getStatTypeWord(*(s32 *)((char *)item->data));
+                data = (s32 *)item->data;
+                fn_8001BD38(*data, vec, 0x14);
+                getStatTypeWord(*data);
                 boundedSprintf(out1, 0x40, lbl_8055AB38, fn_8001BA6C());
                 boundedSprintf(out2, 0x10, lbl_8055AB38, vec);
                 hudSetEntryText(&local1, lbl_8055AB38, out1);
-                local1.field0 = recordB->field0; *(s32 *)((char *)&local1 + 4) = *(s32 *)((char *)recordB + 4); local1.field8 = recordB->field8; local1.fieldC = recordB->fieldC;
+                local1.field0 = recordB->field0; *(Pair8 *)((char *)&local1 + 4) = *(Pair8 *)((char *)recordB + 4); local1.fieldC = recordB->fieldC;
                 local1.field10 = recordB->field10; *(s32 *)((char *)&local1 + 0x14) = *(s32 *)((char *)recordB + 0x14); local1.field18 = recordB->field18; local1.field1C = recordB->field1C;
                 local1.field4 += blend;
-                hudSetEntryText(&local1, lbl_8055AB38, out2, recordB->field4, recordB->field10);
-                local1.field0 = recordC->field0; *(s32 *)((char *)&local1 + 4) = *(s32 *)((char *)recordC + 4); local1.field8 = recordC->field8; local1.fieldC = recordC->fieldC;
+                hudSetEntryText(&local1, lbl_8055AB38, out2);
+                local1.field0 = recordC->field0; *(Pair8 *)((char *)&local1 + 4) = *(Pair8 *)((char *)recordC + 4); local1.fieldC = recordC->fieldC;
                 local1.field10 = recordC->field10; *(s32 *)((char *)&local1 + 0x14) = *(s32 *)((char *)recordC + 0x14); local1.field18 = recordC->field18; local1.field1C = recordC->field1C;
                 local1.field4 += blend;
-                fn_801476C4(&local1, recordC->field4, recordC->field10);
+                fn_801476C4(&local1);
             }
         }
     }
@@ -2029,9 +2033,9 @@ void fn_801CDE00(s32 arg0) {
     dest[102] = t5.field0; dest[103] = t5.field4; dest[104] = t5.field8;
     dest[105] = lbl_802FAA40[0]; dest[106] = lbl_802FAA40[1]; dest[107] = lbl_802FAA40[2];
     *(s32 *)((char *)arg0 + 0x1c) = fn_802ADF34(*(void **)((char *)arg0 + 8), base + 0x504, dest);
-    *(void **)((char *)arg0 + 0xc) = fn_80207848((void *)(base + 0x514), 1);
-    *(void **)((char *)arg0 + 0x10) = fn_80207848((void *)(base + 0x528), 1);
-    *(void **)((char *)arg0 + 0x14) = fn_80207848((void *)(base + 0x53c), 1);
+    *(void **)((char *)arg0 + 0xc) = createSoundObject((void *)(base + 0x514), 1);
+    *(void **)((char *)arg0 + 0x10) = createSoundObject((void *)(base + 0x528), 1);
+    *(void **)((char *)arg0 + 0x14) = createSoundObject((void *)(base + 0x53c), 1);
     zero = lbl_805629FC;
     one = lbl_805629E4;
     *(s32 *)arg0 = 0;

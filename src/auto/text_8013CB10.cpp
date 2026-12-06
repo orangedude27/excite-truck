@@ -61,7 +61,7 @@ struct RingBuf8013D2C4 {
         return (s32)base + index * 12;
     }
 };
-extern "C" s32 fn_80207848(void *, s32);
+extern "C" s32 createSoundObject(void *, s32);
 extern "C" void Abend_Panic(const char *, ...);
 struct Sub134_8013D2C4 {
     u8 pad0[0x8];
@@ -219,7 +219,7 @@ inline void ZoneMaster::initWidgets(const char *base) {
 }
 static inline void LoadWidget8013D2C4(s32 *dst, const char *base, s32 off) {
     const char *s = base + off;
-    s32 r = fn_80207848((void *)s, 1);
+    s32 r = createSoundObject((void *)s, 1);
     *dst = r;
     if (r == 0) {
         Abend_Panic(base + 0x148, s);
@@ -261,7 +261,7 @@ extern "C" f32 lbl_805614D0;
 extern "C" f32 lbl_805614D4;
 extern "C" void *fn_8007DF60(void *);
 extern "C" void fn_8001DA84(void *);
-extern "C" s32 fn_80207848(void *, s32);
+extern "C" s32 createSoundObject(void *, s32);
 extern "C" void *fn_801414A4(void *);
 extern "C" void fn_80141748(void *);
 extern "C" void fn_80141890(void *, void *, const char *, const char *, const char *, s32);
@@ -923,25 +923,25 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
     *(f32 *)(self + 0x268) = lbl_805614AC;
     ((void (*)(s32, const char *, void *))LoadFloatOption)(4, base + 0x12C, self + 0x268);
     const char *s1 = base + 0x13C;
-    s32 r1 = fn_80207848((void *)s1, 1);
+    s32 r1 = createSoundObject((void *)s1, 1);
     *(s32 *)(self + 0x270) = r1;
     if (r1 == 0) {
         Abend_Panic(base + 0x148, s1);
     }
     const char *s2 = base + 0x15C;
-    s32 r2 = fn_80207848((void *)s2, 1);
+    s32 r2 = createSoundObject((void *)s2, 1);
     *(s32 *)(self + 0x278) = r2;
     if (r2 == 0) {
         Abend_Panic(base + 0x148, s2);
     }
     const char *s3 = base + 0x168;
-    s32 r3 = fn_80207848((void *)s3, 1);
+    s32 r3 = createSoundObject((void *)s3, 1);
     *(s32 *)(self + 0x27C) = r3;
     if (r3 == 0) {
         Abend_Panic(base + 0x148, s3);
     }
     const char *s4 = base + 0x178;
-    s32 r4 = fn_80207848((void *)s4, 1);
+    s32 r4 = createSoundObject((void *)s4, 1);
     *(s32 *)(self + 0x274) = r4;
     if (r4 == 0) {
         Abend_Panic(base + 0x148, s4);
@@ -949,7 +949,7 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
     *(s32 *)(self + 0x288) = -1;
     self[0x26C] = 0;
     *(void **)(self + 0xB4) = fn_802C6FC0(base + 0x184, 0, 0);
-    *(s32 *)(self + 0x254) = fn_80207848((void *)(base + 0x194), 1);
+    *(s32 *)(self + 0x254) = createSoundObject((void *)(base + 0x194), 1);
     self[0x258] = 0;
     return self;
 }
@@ -966,7 +966,7 @@ extern "C" f32 lbl_805614D0;
 extern "C" f32 lbl_805614D4;
 extern "C" void *fn_8007DF60(void *);
 extern "C" void fn_8001DA84(void *);
-extern "C" s32 fn_80207848(void *, s32);
+extern "C" s32 createSoundObject(void *, s32);
 extern "C" void *fn_801414A4(void *);
 extern "C" void fn_80141748(void *);
 extern "C" void fn_80141890(void *, void *, const char *, const char *, const char *, s32);
@@ -4386,7 +4386,7 @@ extern "C" void resetAnimPlayer(int);
 #pragma pop
 extern "C" void fn_80130980(void *, s32, s32, f32);
 extern "C" s32 fn_80204CF0(void);
-extern "C" s32 fn_80207848(void *, s32);
+extern "C" s32 createSoundObject(void *, s32);
 extern "C" s32 fn_802ADF34(void *, char *, s32 *);
 extern "C" s32 lbl_802FAA40[3];
 extern "C" u8 lbl_80559D8C, lbl_80559D94, lbl_80559D98, lbl_80559D9C;
@@ -4503,12 +4503,12 @@ void fn_80143DC8(void *arg0) {
     fn_80130980(obj->fB2, 0x14, 2, lbl_805615B4);
     obj->f104 = fn_80204CF0() + 1;
     obj->f108 = fn_802ADF34(obj->f0C, base + 0x8F0, (s32 *)table);
-    obj->f14 = fn_80207848(base + 0x904, 1);
-    obj->f18 = fn_80207848(base + 0x918, 1);
-    obj->f1C = fn_80207848(base + 0x934, 1);
-    obj->f24 = fn_80207848(base + 0x948, 1);
-    obj->f28 = fn_80207848(base + 0x15C, 1);
-    obj->f2C = fn_80207848(base + 0x95C, 1);
+    obj->f14 = createSoundObject(base + 0x904, 1);
+    obj->f18 = createSoundObject(base + 0x918, 1);
+    obj->f1C = createSoundObject(base + 0x934, 1);
+    obj->f24 = createSoundObject(base + 0x948, 1);
+    obj->f28 = createSoundObject(base + 0x15C, 1);
+    obj->f2C = createSoundObject(base + 0x95C, 1);
 }
 #pragma pop
 

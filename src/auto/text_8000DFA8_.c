@@ -130,7 +130,7 @@ extern s32 fn_802C6FC0(s32, s32, s32);
   extern f32 lbl_80560260;
   extern f32 lbl_805602C4;
   extern f32 lbl_805602C0;
-extern s32 fn_80207848(void *, s32);
+extern s32 createSoundObject(void *, s32);
 extern void fn_801310B4(void *, s32, s32);
 extern s32 fn_80130FE0(s32);
 extern char *strcpy(char *, const char *);
@@ -172,8 +172,8 @@ void fn_8000F1E0(void) {
     s32 createFlag;
     createFlag = 1;
     lbl_8055D4BC = ArtSetGet();
-    lbl_8055D4B4 = (UnkF22C *)fn_80207848(lbl_802FC420, createFlag);
-    lbl_8055D4B8 = (UnkF22C *)fn_80207848(lbl_802FC42C, createFlag);
+    lbl_8055D4B4 = (UnkF22C *)createSoundObject(lbl_802FC420, createFlag);
+    lbl_8055D4B8 = (UnkF22C *)createSoundObject(lbl_802FC42C, createFlag);
 }
 
 #pragma push
@@ -2094,7 +2094,7 @@ f32 fn_80011EDC(void) {
  * 0x1C-byte block, kept in gDashSoundPlayer, holding the round-robin slot the
  * dashboard sounds play from (+0x00) and two groups of three sounds -- the
  * "rd_press.sfx" button sounds at +0x04..+0x0C and the "rd_accept.sfx" ones at
- * +0x10..+0x18, each loaded by fn_80207848 (0 when it will not load).  activateDashSoundSlot
+ * +0x10..+0x18, each loaded by createSoundObject (0 when it will not load).  activateDashSoundSlot
  * and playNextDashSound play the next slot of either group and wrap the index at
  * three.  The block is allocated under the "DashSoundPlayer" pool tag, then the
  * saved "effects_volume" option (defaulting to, and being written back as, full
@@ -2103,7 +2103,7 @@ f32 fn_80011EDC(void) {
  * its voice. */
 /* Allocate the dashboard sound player block, load the three press and three accept sounds, then apply the saved effects_volume option to every loaded sound. */ void InitDashSoundPlayer(void) {
     extern s32 *operatorNew(s32, const char *);
-    extern s32 fn_80207848(void *, s32);
+    extern s32 createSoundObject(void *, s32);
     extern void LoadFloatOption(s32, void *, f32 *);
     extern char lbl_802FC550[];
     extern char lbl_802FC560[];
@@ -2136,7 +2136,7 @@ f32 fn_80011EDC(void) {
         slot = block;
         i = 0;
         do { /* three button-press sounds at +0x04, +0x08, +0x0C */
-            sound = (void *)fn_80207848(STR_SFX_PRESS, 0);
+            sound = (void *)createSoundObject(STR_SFX_PRESS, 0);
             i++;
             slot[1] = (s32)sound;
             slot++;
@@ -2144,7 +2144,7 @@ f32 fn_80011EDC(void) {
         acceptSlot = block;
         n = 0;
         do { /* three accept sounds at +0x10, +0x14, +0x18 */
-            sound = (void *)fn_80207848(STR_SFX_ACCEPT, 0);
+            sound = (void *)createSoundObject(STR_SFX_ACCEPT, 0);
             n++;
             acceptSlot[4] = (s32)sound;
             acceptSlot++;

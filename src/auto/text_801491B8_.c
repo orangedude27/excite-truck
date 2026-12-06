@@ -1965,7 +1965,7 @@ extern void **__AXFXGetLfoSinTable_801769CC(void);
 extern void *getContestSlotEntry(void *);
 extern void fn_8002F53C(void *, ...);
 extern f32 getDifficultySettingFloat(void *);
-extern void *fn_80207848(void *, s32);
+extern void *createSoundObject(void *, s32);
 extern void *fn_8000AC38(void);
 extern void fn_801679F0(void);
 extern void fn_801777CC(void *);
@@ -2023,8 +2023,8 @@ extern "C" void *createBetamaster(void) {
         *(f32 *)(obj + 0x8DC) = value;
         *(f32 *)(obj + 0x8E0) = (f32)value;
         *(f32 *)(obj + 0x8D8) = getDifficultySettingFloat(strings + 0x3E0);
-        *(void * *)(obj + 0x8E8) = fn_80207848(strings + 0x3F0, 1);
-        *(void * *)(obj + 0x8EC) = fn_80207848(strings + 0x400, 1);
+        *(void * *)(obj + 0x8E8) = createSoundObject(strings + 0x3F0, 1);
+        *(void * *)(obj + 0x8EC) = createSoundObject(strings + 0x400, 1);
         *(f32 *)(obj + 0x8D4) = lbl_80561648;
         obj[0x8E4] = 0;
         u8 *res = *(u8 * *)(obj + 0x8E8);
@@ -2053,9 +2053,9 @@ extern "C" void *createBetamaster(void) {
         if (obj != 0) fn_801777CC(obj + 4);
         if (obj != 0) fn_801D0590(obj + 8);
         if (obj != 0) fn_801D0800(obj + 0xC);
-        *(void * *)(obj + 0x444) = fn_80207848(strings + 0x488, 1);
-        *(void * *)(obj + 0x448) = fn_80207848(strings + 0x498, 1);
-        *(void * *)(obj + 0x44C) = fn_80207848(strings + 0x4A8, 1);
+        *(void * *)(obj + 0x444) = createSoundObject(strings + 0x488, 1);
+        *(void * *)(obj + 0x448) = createSoundObject(strings + 0x498, 1);
+        *(void * *)(obj + 0x44C) = createSoundObject(strings + 0x4A8, 1);
         obj[0x450] = 0;
         betamasterFontTexture = loadFontTexture(strings + 0x4B4);
         fn_80167834();
@@ -2582,7 +2582,7 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
             for (k=0; k<*(s32 *)(master+0x3bc); k++)
                 fn_80128668((*(void ***)(master+0x3b8))[k]);
         }
-        /* the three sounds fn_80207848 loaded for the manager */
+        /* the three sounds createSoundObject loaded for the manager */
         object = *(Cleanup8014E9C4 **)(master+0x44c);
         if (object) { if (object) object->destroy(1); }
         object = *(Cleanup8014E9C4 **)(master+0x444);
@@ -2753,7 +2753,7 @@ extern "C" void *deleteBetaMaster(char *master, s32 shouldFree) {
             for (k=0; k<*(s32 *)(master+0x3bc); k++)
                 fn_80128668((*(void ***)(master+0x3b8))[k]);
         }
-        /* the three sounds fn_80207848 loaded for the manager */
+        /* the three sounds createSoundObject loaded for the manager */
         object = *(Cleanup8014E9C4 **)(master+0x44c);
         if (object) { if (object) object->destroy(1); }
         object = *(Cleanup8014E9C4 **)(master+0x444);
@@ -2970,7 +2970,7 @@ s32 fn_8014F088(s32, s32);
  * MechaSimpleArray tables, stops the "prerace.sfx" sound and clears the
  * flag saying that sound has been started. */
 void fn_80150B60(void *object) {
-    /* One of the game's Sound objects (created by fn_80207848, pool tag
+    /* One of the game's Sound objects (created by createSoundObject, pool tag
      * "Sound"); its update Sound3D_update stops the sound when +0x4A is set. */
     struct Sound {
         char pad_0[0x4A];

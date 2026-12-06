@@ -2603,7 +2603,7 @@ unsigned char fn_80163F74(void *hud) {
 
 extern void Abend_Log(const char *, const char *);
 extern void MRModel_GetBoundingBoxArray(s32, f32 *);
-extern s32 fn_80207848(void *, s32);
+extern s32 createSoundObject(void *, s32);
 extern void *readNumberedIntPairs(void);
 extern void PSVECNormalize(f32 *, f32 *);
 extern void PSVECCrossProduct(f32 *, f32 *, f32 *);
@@ -2645,7 +2645,7 @@ extern "C" void fn_80163F7C(void *arg0) {
         *(f32 *)(self + 0xCC) = first * 0.5f;
     }
     *(void **)(self + 0xD0) = RegisterTextureByName(base + 0x5C0, 0);
-    *(s32 *)(self + 0xDC) = fn_80207848(base + 0x5D0, 1);
+    *(s32 *)(self + 0xDC) = createSoundObject(base + 0x5D0, 1);
     obj = *(u8 **)(self + 4);
     *(u8 *)(self + 0xD8) = (u8)((Dummy_80163F7C_VT1 *)obj)->f10((const char *)(base + 0x5DC), 0);
     obj = *(u8 **)(self + 4);
