@@ -68,8 +68,10 @@ extern s32 fn_801B32C8(void*, s32);
 extern s32 fn_801B3DC0(void*, u32, u32);
 extern void fn_801B3E24(void *, void *, void *, s32, s32, f32);
 
-typedef struct Ent801B3FD8 { s32 a; s32 group; f32 c; } Ent801B3FD8;
-typedef struct Out801B3FD8 { Ent801B3FD8* p; s32 n; s32 z; } Out801B3FD8;
+typedef struct SoundPoolEntry { s32 a; s32 group; f32 c; } SoundPoolEntry;
+typedef struct SoundPoolGroup { SoundPoolEntry* p; s32 n; s32 z; } SoundPoolGroup;
+typedef SoundPoolEntry Ent801B3FD8;
+typedef SoundPoolGroup Out801B3FD8;
 
 /* One of the 16 sound slots the manager at lbl_8055E6C0 keeps at +0x2FC (its ring
    index is at +0x5BC).  fn_801B42D0 builds the slot's Sound3D on the two vectors
