@@ -807,7 +807,7 @@ extern unsigned char lbl_8055EBC4;
  * vehicle's parts, or dropping them and rebuilding the four wheel instances.
  * In both cases the wheels are pinned to a fixed level of detail here rather
  * than having theirs chosen by distance. */
-void drawPlayerVehicle(void *vehicleRender) {
+/* Draws the vehicle of the picked player: submits its parts, or rebuilds the four detached wheel instances, pinning the wheels to the nearest level of detail. */ void drawPlayerVehicle(void *vehicleRender) {
     if (GetPlayerEntryFlag(-1) != 0) {
         /* The player's vehicle: hand its parts in, then submit them. */
         fn_801ECF58(vehicleRender);
