@@ -2449,8 +2449,7 @@ int fn_802837D4(int object, int deleteFlag) {
 }
 
 /* Linear search of the EBI record-entry list (the list at lbl_804B30D8: entry
- * pointers at +0x00, count at +0x04): returns the index of value, or -1.
- * Named after the fn_80283814 (destroyEbiRecordListItem) unit that first used it. */
+ * pointers at +0x00, count at +0x04): returns the index of value, or -1. */
 static inline int fn_80283814_find(void **p, void *value, int count) {
     int i = 0;
     for (; i < count; ++i) {
@@ -2466,7 +2465,7 @@ increment:
  * selection if it pointed here, takes the entry out of the live-entry list (the last entry
  * moves into its slot), resets the entry's flags and, when shouldFree is positive, frees
  * the entry itself. */
-void *fn_80283814(struct EbiListItem *entry, int shouldFree) {
+void *destroyEbiRecordEntry(struct EbiListItem *entry, int shouldFree) {
     int index;
     int count;
     if (entry != 0) {
