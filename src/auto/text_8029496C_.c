@@ -39,6 +39,7 @@ void fn_8029496C(void) {
 
 #pragma push
 #pragma processor 750
+#pragma scheduling on
 void fn_80294970(void)
 {
   extern char lbl_804B42F0[];
@@ -50,75 +51,77 @@ void fn_80294970(void)
   extern float lbl_80564520;
   extern float lbl_80564524;
   extern float lbl_80564528;
-  extern int getTrackCount();
+  extern int getTrackCount(void);
   extern int getNoteTrack(int);
-  extern int fn_802CAC28(void *, int);
-  extern void *fn_801E1F44();
-  extern void boundedSprintf(char *, int, const char *, int);
-  extern void fn_80295CC4(void *self, int a, int b, Vec80295 *input, int unused, float *pos, float size);
-  int i;
-  int j;
-  char *obj;
+  extern int RegisterTextureByName(void *, int);
+  extern void *fn_801E1F44(void);
+  extern void boundedSprintf(char *, int, const char *, ...);
+  extern void fn_80295CC4(void *self, int a, const char *b, Vec80295 input, int unused, Vec80295 pos, float size);
   char *base = lbl_803492D0;
-  obj = lbl_804B42F0;
+  char *obj = lbl_804B42F0;
+  int i;
+
   for (i = 0; i < getTrackCount(); i++)
   {
-    *((int *) (obj + 0x180)) = 0;
+    *((int *)(obj + 0x180)) = 0;
     obj += 0x184;
   }
 
-  lbl_8055C990 = fn_802CAC28(base, 0);
-  lbl_8055C994 = fn_802CAC28(base + 0xC, 0);
-  if (((*((char *) (((char *) fn_801E1F44()) + 4))) != 0) || ((*((int *) fn_801E1F44())) == 1))
+  lbl_8055C990 = RegisterTextureByName(base, 0);
+  lbl_8055C994 = RegisterTextureByName(base + 0xC, 0);
+  if ((*((unsigned char *)fn_801E1F44() + 4) != 0) || (*((int *)fn_801E1F44()) == 1))
   {
     float f1_val = lbl_80564518;
     float f0_val = lbl_8056451C;
     float f2_val = lbl_80564520;
     char *truck = lbl_804B42F0;
-    for (i = 0; i < getTrackCount(); i++)
+    int i_a1;
+    for (i_a1 = 0; i_a1 < getTrackCount(); i_a1++)
     {
-      Vec80295 c_head;
-      Vec80295 p_head;
-      Vec80295 c_tail;
-      Vec80295 p_tail;
-      Vec80295 c_acc;
-      Vec80295 p_acc;
-      long truck_id;
       char name[64];
+      Vec80295 c_head;
+      Vec80295 c_tail;
+      Vec80295 c_acc;
+      Vec80295 p_head;
+      Vec80295 p_tail;
+      Vec80295 p_acc;
+      int truck_id;
+      int j;
+
       c_head.x = f1_val;
       c_head.y = f1_val;
       c_head.z = f1_val;
-      p_head.x = f0_val;
-      p_head.y = f0_val;
-      p_head.z = f1_val;
       c_tail.x = f1_val;
       c_tail.y = f0_val;
       c_tail.z = f0_val;
-      p_tail.x = f0_val;
-      p_tail.y = f0_val;
-      p_tail.z = f2_val;
       c_acc.x = f1_val;
       c_acc.y = f1_val;
       c_acc.z = f1_val;
+      p_head.x = f0_val;
+      p_head.y = f0_val;
+      p_head.z = f1_val;
+      p_tail.x = f0_val;
+      p_tail.y = f0_val;
+      p_tail.z = f2_val;
       p_acc.x = f0_val;
       p_acc.y = f0_val;
       p_acc.z = f1_val;
-      truck_id = getNoteTrack(i);
-      fn_80295CC4(truck, truck_id, (int) (base + 0x18), &c_head, 0, (float *) (&p_head), lbl_80564524);
-      fn_80295CC4(truck, truck_id, (int) (base + 0x28), &c_head, 0, (float *) (&p_head), lbl_80564524);
-      fn_80295CC4(truck, truck_id, (int) (base + 0x38), &c_tail, 0, (float *) (&p_tail), lbl_80564528);
-      fn_80295CC4(truck, truck_id, (int) (base + 0x48), &c_tail, 0, (float *) (&p_tail), lbl_80564528);
-      for (j = 0; (j + 1) < (8 + 1); j++)
+
+      truck_id = getNoteTrack(i_a1);
+      fn_80295CC4(truck, truck_id, base + 0x18, c_head, 0, p_head, lbl_80564524);
+      fn_80295CC4(truck, truck_id, base + 0x28, c_head, 0, p_head, lbl_80564524);
+      fn_80295CC4(truck, truck_id, base + 0x38, c_tail, 0, p_tail, lbl_80564528);
+      fn_80295CC4(truck, truck_id, base + 0x48, c_tail, 0, p_tail, lbl_80564528);
+      for (j = 0; j < 8; j++)
       {
-        fn_80295CC4(truck, truck_id, (int) name, &c_acc, 0, (float *) (&p_acc), lbl_80564528);
         boundedSprintf(name, 0x40, base + 0x58, j + 1);
+        fn_80295CC4(truck, truck_id, name, c_acc, 0, p_acc, lbl_80564528);
       }
 
       truck += 0x184;
     }
   }
 }
-#pragma pop
 
 #pragma scheduling invalid_target
 /* Releases the two cached truck effect handles and resets them; iterates truck slots. */
@@ -177,7 +180,6 @@ void fn_80294CCC(const Vec80295 *arg0, const Vec80295 *arg1, const Vec80295 *arg
   float t7_2;
   float s31;
   float t5_2;
-  float t0_2;
   float t8;
   float u0;
   float t9;
@@ -201,24 +203,57 @@ void fn_80294CCC(const Vec80295 *arg0, const Vec80295 *arg1, const Vec80295 *arg
   t4 = arg1->x;
   if (1)
   {
-    t3 = arg1->y; t11 = arg1->z;
-    t10 = (*arg0).x; t9 = arg0->y; t4_2 = arg0->z;
-    t27 = t10 + (t4 * t30); t28 = t9 + (t3 * t30); t3_2 = t4_2 + (t11 * t30);
-    t7 = arg2->x; t5 = arg2->y; t6 = arg2->z;
-    t13 = t10 + (t4 * farg0); t12 = t9 + (t3 * farg0); t11_2 = t4_2 + (t11 * farg0);
+    t3 = arg1->y;
+    t11 = arg1->z;
+    t10 = (*arg0).x;
+    t9 = arg0->y;
+    t4_2 = arg0->z;
+    t27 = t10 + (t4 * t30);
+    t28 = t9 + (t3 * t30);
+    t13 = t10 + (t4 * farg0);
+    t3_2 = t4_2 + (t11 * t30);
+    t7 = arg2->x;
+    t5 = arg2->y;
+    t6 = arg2->z;
+    t12 = t9 + (t3 * farg0);
+    t11_2 = t4_2 + (t11 * farg0);
   }
-  t29 = t7 * farg1; f0 = -farg1; t8 = t5 * farg1; t2 = t6 * farg1;
-  t7_2 = t7 * f0; t5_2 = t5 * f0; t0_2 = t6 * f0;
-  s00 = t27 + t29; s01 = t8 + t28; s02 = t2 + t3_2;
-  s10 = t13 + t29; s11 = t12 + t8; s12 = t11_2 + t2;
-  s20 = t27 + t7_2; s21 = t5_2 + t28; s22 = t3_2 + t0_2;
-  s30 = t13 + t7_2; s31 = t12 + t5_2; s32 = t0_2 + t11_2;
-  sp8[0] = lbl_802FA9B0[0]; sp8[1] = lbl_802FA9B0[1]; sp8[2] = lbl_802FA9B0[2];
-  sp8[3] = lbl_802FA9B0[3]; sp8[4] = lbl_802FA9B0[4]; sp8[5] = lbl_802FA9B0[5];
-  sp18[0][0] = s00; sp18[0][1] = s01; sp18[0][2] = s02;
-  sp18[1][0] = s10; sp18[1][1] = s11; sp18[1][2] = s12;
-  sp18[2][0] = s20; sp18[2][1] = s21; sp18[2][2] = s22;
-  sp18[3][0] = s30; sp18[3][1] = s31; sp18[3][2] = s32;
+  t29 = t7 * farg1;
+  f0 = -farg1;
+  t8 = t5 * farg1;
+  t2 = t6 * farg1;
+  t7_2 = t7 * f0;
+  t5_2 = t5 * f0;
+  s00 = t27 + t29;
+  s01 = t8 + t28;
+  s02 = t2 + t3_2;
+  s10 = t13 + t29;
+  s11 = t12 + t8;
+  s12 = t11_2 + t2;
+  s20 = t27 + t7_2;
+  s21 = t5_2 + t28;
+  s30 = t13 + t7_2;
+  s31 = t12 + t5_2;
+  s32 = (t6 * f0) + t11_2;
+  s22 = t3_2 + (t6 * f0);
+  sp8[1] = lbl_802FA9B0[1];
+  sp8[0] = lbl_802FA9B0[0];
+  sp8[2] = lbl_802FA9B0[2];
+  sp8[3] = lbl_802FA9B0[3];
+  sp8[4] = lbl_802FA9B0[4];
+  sp8[5] = lbl_802FA9B0[5];
+  sp18[0][0] = s00;
+  sp18[0][1] = s01;
+  sp18[0][2] = s02;
+  sp18[1][0] = s10;
+  sp18[1][1] = s11;
+  sp18[1][2] = s12;
+  sp18[2][0] = s20;
+  sp18[2][1] = s21;
+  sp18[2][2] = s22;
+  sp18[3][0] = s30;
+  sp18[3][1] = s31;
+  sp18[3][2] = s32;
   *((unsigned int *) (&sp18[3][3])) = arg3;
   *((unsigned int *) (&sp18[2][3])) = arg3;
   *((unsigned int *) (&sp18[1][3])) = arg3 & 0xFFFF;
@@ -240,7 +275,10 @@ void fn_80294CCC(const Vec80295 *arg0, const Vec80295 *arg1, const Vec80295 *arg
   }
   else
   {
-    __repair_u0_1 = lbl_8056451C; u1 = lbl_80564518; v0 = lbl_8056451C; v1 = lbl_80564518;
+    __repair_u0_1 = lbl_8056451C;
+    u1 = lbl_80564518;
+    v0 = lbl_8056451C;
+    v1 = lbl_80564518;
     sp18[2][4] = __repair_u0_1;
     sp18[0][4] = __repair_u0_1;
     sp18[3][4] = u1;
