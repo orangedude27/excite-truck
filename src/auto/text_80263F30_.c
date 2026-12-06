@@ -463,6 +463,55 @@ void fn_80264618(void *obj) {
 }
 
 #pragma push
+#pragma cplusplus on
+struct Desc802646D0 {
+    int a[15];
+};
+struct SparkArray802646D0 {
+    void *items;
+    int count;
+    int capacity;
+    void *items2;
+    inline void init(int n) {
+        extern char lbl_8055C490[4];
+        extern void *operatorNewArray(int, void *);
+        void *mem = operatorNewArray(n * 32, lbl_8055C490);
+        items = mem;
+        capacity = n;
+        count = 0;
+        items2 = mem;
+    }
+};
+struct Emitter802646D0 {
+    Desc802646D0 desc;
+    void *art;
+    SparkArray802646D0 arr;
+    float inv0;
+    float inv1;
+    float inv2;
+    float timer;
+    static inline float maxf(float a, float b) {
+        return (a > b) ? a : b;
+    }
+    inline void init(const Desc802646D0 &d) {
+        extern float lbl_80563BFC;
+        extern float lbl_80563C00;
+        extern float lbl_80563C04;
+        extern float lbl_80563BF0;
+        extern void *ArtSetGet(const char *);
+        desc = d;
+        art = ArtSetGet((const char *)d.a[0]);
+        arr.init(d.a[9]);
+        inv0 = lbl_80563C00 / maxf(lbl_80563BFC, *(float *)&desc.a[11]);
+        inv1 = lbl_80563C04 / maxf(lbl_80563BFC, *(float *)&desc.a[11]);
+        inv2 = lbl_80563C00 / maxf(lbl_80563BFC, *(float *)&desc.a[12]);
+        arr.count = 0;
+        timer = lbl_80563BF0;
+    }
+};
+#pragma pop
+
+#pragma push
 #pragma use_lmw_stmw off
 void *fn_802646D0(void *arg0)
 {
@@ -471,19 +520,27 @@ void *fn_802646D0(void *arg0)
   extern int lbl_80346678[];
   extern char lbl_8055C490[4];
   extern float lbl_80563BFC;
+  extern float lbl_80563C00;
   extern float lbl_80563C04;
-  extern void *fn_8023512C(const char *);
+  extern float lbl_80563BF0;
+  extern void *ArtSetGet(const char *);
   extern void *operatorNewArray(int, void *);
   struct Desc
   {
     int a[15];
   };
+  struct SparkArray
+  {
+    void *items;
+    int count;
+    int capacity;
+    void *items2;
+  };
   const struct Desc *src = (const struct Desc *) lbl_802FA700;
   char *p = (char *) arg0;
   int n_1;
   int n_2;
-  void *data_1;
-  void *data_2;
+  float min_val;
   float f_2;
   float f_3;
   float f_4;
@@ -522,8 +579,8 @@ void *fn_802646D0(void *arg0)
   *((int *) (p + 0x24)) = d3;
   *((int *) (p + 0x28)) = d4;
   *((int *) (p + 0x2c)) = d5;
-  *((int *) (p + 0x30)) = d6;
   *((int *) (p + 0x34)) = d7;
+  *((int *) (p + 0x30)) = d6;
   *((int *) (p + 0x38)) = d8;
   *((int *) (p + 0x3c)) = d9;
   *((int *) (p + 0x40)) = d10;
@@ -531,52 +588,52 @@ void *fn_802646D0(void *arg0)
   *((int *) (p + 0x4c)) = d13;
   *((int *) (p + 0x48)) = d12;
   *((int *) (p + 0x50)) = d14;
-  *((void **) (p + 0x54)) = fn_8023512C((const char *) d0);
+  *((void **) (p + 0x54)) = ArtSetGet((const char *) d0);
   n_1 = src->a[9];
-  data_1 = operatorNewArray(n_1 * 32, lbl_8055C490);
-  *((void **) (p + 0x58)) = data_1;
-  *((int *) (p + 0x60)) = n_1;
-  *((int *) (0x5c + p)) = 0;
-  *((void **) (p + 0x64)) = data_1;
-  f_2 = ((((float)(*((float *) (p + 0x44)))) + 1) <= lbl_80563BFC) ? (lbl_80563BFC) : (((float)(*((float *) (p + 0x44)))));
+  {
+    struct SparkArray *arr = (struct SparkArray *) (p + 0x58);
+    void *mem = operatorNewArray(n_1 * 32, lbl_8055C490);
+    arr->items = mem;
+    arr->capacity = n_1;
+    arr->count = 0;
+    arr->items2 = mem;
+  }
+  f_2 = *((float *) (p + 0x44));
+  min_val = lbl_80563BFC;
+  f_2 = (min_val > f_2) ? min_val : f_2;
   *((float *) (p + 0x68)) = lbl_80563C00 / f_2;
   f_3 = *((float *) (p + 0x44));
-  f_4 = (f_3 < lbl_80563BFC) ? (lbl_80563BFC) : (f_3);
+  min_val = lbl_80563BFC;
+  f_4 = (min_val > f_3) ? min_val : f_3;
   *((float *) (p + 0x6c)) = lbl_80563C04 / f_4;
   f_5 = *((float *) (p + 0x48));
-  f_6 = (f_5 < lbl_80563BFC) ? (lbl_80563BFC) : (f_5);
+  min_val = lbl_80563BFC;
+  f_6 = (min_val > f_5) ? min_val : f_5;
   *((int *) (p + 0x5c)) = 0;
   *((float *) (p + 0x74)) = lbl_80563BF0;
   *((float *) (p + 0x70)) = lbl_80563C00 / f_6;
-  *((int *) (p + 0x78)) = lbl_80346364[0];
-  *((int *) (p + 0x7c)) = lbl_80346364[1];
-  *((int *) (p + 0x80)) = lbl_80346364[2];
-  *((int *) (p + 0x84)) = lbl_80346364[3];
-  *((int *) (p + 0x88)) = lbl_80346364[4];
-  *((int *) (p + 0x8c)) = lbl_80346364[5];
-  *((int *) (p + 0x90)) = lbl_80346364[6];
-  *((int *) (p + 0x94)) = lbl_80346364[7];
-  *((int *) (p + 0x98)) = lbl_80346364[8];
-  *((int *) (p + 0x9c)) = lbl_80346364[9];
-  *((int *) (p + 0xa0)) = lbl_80346364[10];
-  *((int *) (p + 0xa4)) = lbl_80346364[11];
-  *((int *) (p + 0xa8)) = lbl_80346364[12];
-  *((int *) (p + 0xac)) = lbl_80346364[13];
-  *((int *) (p + 0xb0)) = lbl_80346364[14];
-  *((void **) (p + 0xb4)) = fn_8023512C((const char *) lbl_80346364[0]);
+  *((struct Desc *) (p + 0x78)) = *((const struct Desc *) lbl_80346364);
+  *((void **) (p + 0xb4)) = ArtSetGet((const char *) lbl_80346364[0]);
   n_2 = lbl_80346364[9];
-  data_2 = operatorNewArray(n_2 * 32, lbl_8055C490);
-  *((void **) (p + 0xb8)) = data_2;
-  *((int *) (p + 0xc0)) = n_2;
-  *((void **) (p + 0xc4)) = data_2;
-  *((int *) (p + 0xbc)) = 0;
-  f_8 = ((((float)(*((float *) (p + 0xa4)))) + 1) <= lbl_80563BFC) ? (lbl_80563BFC) : (((float)(*((float *) (p + 0xa4)))));
+  {
+    struct SparkArray *arr = (struct SparkArray *) (p + 0xb8);
+    void *mem = operatorNewArray(n_2 * 32, lbl_8055C490);
+    arr->items = mem;
+    arr->capacity = n_2;
+    arr->count = 0;
+    arr->items2 = mem;
+  }
+  f_8 = *((float *) (p + 0xa4));
+  min_val = lbl_80563BFC;
+  f_8 = (min_val > f_8) ? min_val : f_8;
   *((float *) (p + 0xc8)) = lbl_80563C00 / f_8;
   f_9 = *((float *) (p + 0xa4));
-  f_10 = (f_9 >= lbl_80563BFC) ? f_9 : lbl_80563BFC;
+  min_val = lbl_80563BFC;
+  f_10 = (min_val > f_9) ? min_val : f_9;
   *((float *) (p + 0xcc)) = lbl_80563C04 / f_10;
   f_11 = *((float *) (p + 0xa8));
-  f_12 = (f_11 < lbl_80563BFC) ? (lbl_80563BFC) : (f_11);
+  min_val = lbl_80563BFC;
+  f_12 = (min_val > f_11) ? min_val : f_11;
   *((float *) (p + 0xd4)) = lbl_80563BF0;
   *((int *) (p + 0xbc)) = 0;
   *((float *) (p + 0xd0)) = lbl_80563C00 / f_12;
@@ -749,84 +806,102 @@ void fn_80264A5C(float farg0, float farg1) {
     }
 }
 #pragma pop
-void fn_80264D5C(void *arg0) {
-    SparkList *l;
-    SparkParticle *p, *last;
-    float dt;
-    int i, off;
+void fn_80264D5C(void *arg0)
+{
+  SparkList *l;
+  SparkParticle *p;
+  double nvx;
+  SparkParticle *last;
+  float dt;
+  int i;
+int __repair_phase_i;
+  int off;
+  int __repair_phase_off;
+  l = (SparkList *) arg0;
+  dt = fn_80214D48();
+  i = 0;
+  off = 0;
+  while (i < l->count)
+  {
+    p = (SparkParticle *) (((char *) l->items) + off);
+    p->life -= dt;
+    if (p->life < lbl_80558DC4[0])
+    {
+      if ((i >= 0) && (i < l->count))
+      {
+        if (i != (l->count - 1))
+        {
+          last = &l->items[l->count - 1];
+          *((int *) (((char *) l->items) + off)) = *((int *) (((char *) l->items) + ((l->count - 1) * 0x20)));
+          *((int *) (&p->y)) = *((int *) (&last->y));
+          *((int *) (&p->vx)) = *((int *) (&last->vx));
+          *((int *) (&p->vy)) = (((((*((int *) (&last->vy))) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF;
+          p->a10 = last->a10;
+          p->a14 = last->a14;
+          p->life = last->life;
+          p->id = last->id;
+        }
+        l->count = l->count - 1;
+      }
+    }
+    else
+    {
+      double nvx;
+      double nvy;
+      nvx = p->vx + (l->gx * dt);
+      p->vx = (float) nvx;
+      nvy = p->vy + (l->gy * dt);
+      p->vy = (float) nvy;
+      p->x += (float) (nvx * dt);
+      p->y += (float) (nvy * dt);
+      p->a10 += p->a14 * dt;
+      off += 0x20;
+      i++;
+    }
+  }
 
-    l = (SparkList *)arg0;
-    dt = fn_80214D48();
-    i = 0;
-    off = 0;
-    while (i < l->count) {
-        p = (SparkParticle *)((char *)l->items + off);
-        p->life -= dt;
-        if (p->life < lbl_80558DC4[0]) {
-            if (i >= 0) {
-                if (i < l->count) {
-                    if (i != l->count - 1) {
-                        last = &l->items[l->count - 1];
-                        *(int *)((char *)l->items + off) = *(int *)((char *)l->items + (l->count - 1) * 0x20);
-                        *(int *)&p->y = *(int *)&last->y;
-                        *(int *)&p->vx = *(int *)&last->vx;
-                        *(int *)&p->vy = *(int *)&last->vy;
-                        p->a10 = last->a10;
-                        p->a14 = last->a14;
-                        p->life = last->life;
-                        p->id = last->id;
-                    }
-                    l->count = l->count - 1;
-                }
-            }
-        } else {
-            double nvx, nvy;
-            nvx = p->vx + l->gx * dt;
-            p->vx = (float)nvx;
-            nvy = p->vy + l->gy * dt;
-            p->vy = (float)nvy;
-            p->x += (float)(nvx * dt);
-            p->y += (float)(nvy * dt);
-            p->a10 += p->a14 * dt;
-            off += 0x20;
-            i++;
+  l = (SparkList *) (((char *) arg0) + 0x60);
+  dt = fn_80214D48();
+  __repair_phase_i = 0;
+  __repair_phase_off = 0;
+  while (__repair_phase_i < l->count)
+  {
+    p = (SparkParticle *) (((char *) l->items) + __repair_phase_off);
+    p->life -= dt;
+    if (p->life < lbl_80558DC4[0])
+    {
+      if ((__repair_phase_i >= 0) && (__repair_phase_i < l->count))
+      {
+        if (__repair_phase_i != (l->count - 1))
+        {
+          last = &l->items[l->count - 1];
+          *((int *) (((char *) l->items) + __repair_phase_off)) = *((int *) (((char *) l->items) + ((int) ((l->count - 1) * 0x20))));
+          *((int *) (&p->y)) = *((int *) (&last->y));
+          *((int *) (&p->vx)) = *((int *) (&last->vx));
+          *((int *) (&p->vy)) = *((int *) (&last->vy));
+          p->a10 = last->a10;
+          p->a14 = last->a14;
+          p->life = last->life;
+          p->id = last->id;
         }
+        l->count = l->count - 1;
+      }
     }
-    l = (SparkList *)((char *)arg0 + 0x60);
-    dt = fn_80214D48();
-    i = 0;
-    off = 0;
-    while (i < l->count) {
-        p = (SparkParticle *)((char *)l->items + off);
-        p->life -= dt;
-        if (p->life < lbl_80558DC4[0]) {
-            if (i >= 0 && i < l->count) {
-                if (i != l->count - 1) {
-                    last = &l->items[l->count - 1];
-                    *(int *)((char *)l->items + off) = *(int *)((char *)l->items + (l->count - 1) * 0x20);
-                    *(int *)&p->y = *(int *)&last->y;
-                    *(int *)&p->vx = *(int *)&last->vx;
-                    *(int *)&p->vy = *(int *)&last->vy;
-                    p->a10 = last->a10;
-                    p->a14 = last->a14;
-                    p->life = last->life;
-                    p->id = last->id;
-                }
-                l->count = l->count - 1;
-            }
-        } else {
-            double nvx, nvy;
-            nvx = p->vx + l->gx * dt;
-            p->vx = (float)nvx;
-            nvy = p->vy + l->gy * dt;
-            p->vy = (float)nvy;
-            p->x += (float)(nvx * dt);
-            p->y += (float)(nvy * dt);
-            p->a10 += p->a14 * dt;
-            off += 0x20;
-            i++;
-        }
+    else
+    {
+      double nvy;
+      nvx = p->vx + (l->gx * dt);
+      p->vx = (float) nvx;
+      nvy = p->vy + (l->gy * dt);
+      p->vy = (float) nvy;
+      p->x += (float) (nvx * dt);
+      p->y += (float) (nvy * dt);
+      p->a10 += p->a14 * dt;
+      __repair_phase_off += 0x20;
+      __repair_phase_i++;
     }
+  }
+
 }
 
 #pragma cplusplus on
