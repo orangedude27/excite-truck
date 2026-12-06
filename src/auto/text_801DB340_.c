@@ -220,23 +220,24 @@ float fn_801DB398(float grid[4][4], float t, float u) {
 #pragma pop
 
 static inline float eval_spline(const float *p, int stride, float t, float *out_deriv) {
-    float p2 = p[stride * 2];
-    float p0 = p[0];
-    float p1 = p[stride];
-    float dp20 = p2 - p0;
-    float p3 = p[stride * 3];
-    float dp21 = p2 - p1;
-    float dp31 = p3 - p1;
-    float half20 = lbl_80562B64 * dp20;
-    float twice20 = lbl_80562B68 * half20;
-    float c3_term = lbl_80562B6C * dp21;
-    float half31 = lbl_80562B64 * dp31;
-    float twice21 = lbl_80562B68 * dp21;
-    float sum = half20 + half31;
-    float coeff3 = c3_term - twice20;
-    float coeff2 = sum - twice21;
-    float t2 = t * t;
-    float t3 = t2 * t;
+    float c3_term, p0, p1, dp20, sum, dp31, half20, twice20, half31, twice21, p2, p3, dp21, coeff3, coeff2, t3, t2;
+    p2 = p[stride * 2];
+    p0 = p[0];
+    p1 = p[stride];
+    dp20 = p2 - p0;
+    p3 = p[stride * 3];
+    dp21 = p2 - p1;
+    dp31 = p3 - p1;
+    half20 = lbl_80562B64 * dp20;
+    twice20 = lbl_80562B68 * half20;
+    c3_term = lbl_80562B6C * dp21;
+    half31 = lbl_80562B64 * dp31;
+    twice21 = lbl_80562B68 * dp21;
+    sum = half20 + half31;
+    coeff3 = c3_term - twice20;
+    coeff2 = sum - twice21;
+    t2 = t * t;
+    t3 = t2 * t;
     coeff3 = coeff3 - half31;
     if (out_deriv != 0) {
         *out_deriv = (lbl_80562B6C * coeff2 * t2 + lbl_80562B68 * coeff3 * t) + half20;
@@ -248,28 +249,34 @@ static inline float eval_spline(const float *p, int stride, float t, float *out_
 #pragma processor 750
 #pragma opt_common_subs off
 #pragma scheduling invalid_target
-float fn_801DB514(float grid[4][4], void *out, float t, float u) {
-    float b[4];
-    float a[4];
-    float normal[3];
-    float deriv_u;
-    float *pa = a;
-    float *pb = b;
-    int i;
-    float height;
-    for (i = 0; i < 4; i++) {
-        *pb++ = eval_spline(&grid[0][i], 4, t, pa);
-        pa++;
-    }
-    height = eval_spline(b, 1, u, &deriv_u);
-    normal[1] = lbl_80562B70 / *(float *)((char *)lbl_8055E990 + 8);
-    normal[2] = -deriv_u;
-    normal[0] = -eval_spline(a, 1, u, 0);
-    PSVECNormalize(normal, normal);
-    ((float *)out)[0] = normal[0];
-    ((float *)out)[1] = normal[1];
-    ((float *)out)[2] = normal[2];
-    return height;
+float fn_801DB514(float grid[4][4], void *out, float t, float u)
+{
+  float b[4];
+  float a[4];
+  float normal[3];
+  float deriv_u;
+  float *pa = a;
+  float *pb = b;
+  int i;
+  float height;
+  float temp;
+  float temp2;
+  for (i = 0; i < 4; i++)
+  {
+    b[i] = eval_spline(&grid[0][i], 4, t, &a[i]);
+  }
+
+  height = eval_spline(b, 1, u, &deriv_u);
+  temp2 = lbl_80562B70 / (*((float *) (((char *) lbl_8055E990) + 8)));
+  temp = temp2;
+  normal[1] = temp;
+  normal[2] = (0, -deriv_u);
+  normal[0] = -eval_spline(a, 1, u, 0);
+  PSVECNormalize(normal, normal);
+  ((float *) out)[0] = normal[0];
+  ((float *) out)[1] = normal[1];
+  ((float *) out)[2] = normal[2];
+  return height;
 }
 extern int fn_801DB348(int, int, float *, int *, void *);
 #pragma opt_common_subs on
