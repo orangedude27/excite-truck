@@ -4301,7 +4301,7 @@ extern "C" u32 fn_80143C4C(void) { return 1; }
 
 extern "C" s32 fn_802ADDD8(s32);
 extern "C" void fn_80143DC8(void *);
-extern "C" void fn_80143CB0(void *);
+extern "C" void resetArtAnimState(void *);
 extern "C" char lbl_8032CD54[];
 extern "C" void fn_80143C54(void *arg0) {
     /* Initialize the ArtAnim manager: allocate an 8-byte handle tagged "ArtAnimManager",
@@ -4315,14 +4315,14 @@ extern "C" void fn_80143C54(void *arg0) {
 
     volatile u8 *p = (volatile u8 *)arg0;
     fn_80143DC8((void *)(p + 0x134));
-    fn_80143CB0((void *)(p + 0x134));
+    resetArtAnimState((void *)(p + 0x134));
 }
 
 extern "C" void fn_802AE0E0(int);
 #pragma push
 #pragma scheduling invalid_target
 /* Reset the ArtAnim sub-state at +0x134 of an ArtAnim manager: idle state/timer, cleared counters, stop every cue in its DSA animation player and reactivate its six tracked items. */
-extern "C" void fn_80143CB0(void *artAnim) {
+extern "C" void resetArtAnimState(void *artAnim) {
     struct AnimItem {
         u8 pad0[0x4A];
         u8 active;
