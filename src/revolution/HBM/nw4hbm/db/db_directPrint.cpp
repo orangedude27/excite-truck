@@ -301,6 +301,12 @@ static char const* DrawStringLineToXfb_(int posh, int posv, char const* str, int
     return str;
 }
 
+// Blits one 5x7 glyph of the built-in debug font into the XFB at character cell
+// (posv, posh). code < 100 indexes the 8-bit font (sFontData) and >= 100 the
+// double-width font (sFontData2). The 4-bit pixel pairs are expanded through
+// twiceBit, and each 2x1 pixel run is encoded straight to YUV using the DirectPrint
+// colours; wV > 1 repeats every row (double height). Off-screen or clipped cells are
+// dropped.
 static void DrawCharToXfb_(int posh, int posv, int code) {
     static u32 twiceBit[4] = {0, 3, 12, 15};
 
