@@ -507,13 +507,14 @@ extern void drawPopupExtras(int);
 extern void flushQueuedDrawing(void);
 #pragma cplusplus on
 extern "C" int drawPopup(void) {
-    /* Draw the popup the game is showing (gPopupId, its row in the popup
-       table gPopupTable) and return 1, so the caller skips the rest of the
-       frame's UI: the row's own callback when it has one, otherwise its message
-       text, the "Press A to continue" prompt and whatever extra drawPopupExtras
-       draws for that popup; the row's object, if any, is drawn along with it.
-       Nothing is drawn while the message system (isPhysicsReady) is off, though the
-       frame is still taken.  Returns 0 when no popup is up. */
+    /* Draw the popup currently up (gPopupId, its row in the popup table gPopupTable)
+       and return 1 so the caller skips the rest of the frame's UI.  A row with a
+       callback runs it; otherwise the row's message is drawn word-wrapped in the
+       left-hand text column, followed by the "Press A to continue" prompt, and
+       drawPopupExtras adds whatever that popup needs.  The row's object, if any, is
+       drawn too, and the queued drawing is flushed.  Nothing is drawn while the
+       message system (isPhysicsReady) is off, though the frame is still taken.
+       Returns 0 when no popup is up. */
     struct PopupObject {
         virtual void unused();  /* vtable +0x8 */
         virtual void draw();    /* vtable +0xC */
@@ -532,8 +533,8 @@ extern "C" int drawPopup(void) {
         } else {
             drawUiFrameAlt(-1, popupFrameX, popupFrameY, popupFrameWidth, popupFrameHeight);
             entry = (struct PopupEntry *)(base + gPopupId * 0x1C);
-            drawWordWrappedText(-1, 0xC, gDefaultEffectsVolume, lbl_80562BE8, popupTextY, popupTextWidth, (const char *)&sPopupMessageFormat, entry->message);
-            drawScaledText(-1, 0xC, (const char *)pressAToContinue, gDefaultEffectsVolume, lbl_80562BE8, promptTextY);
+            drawWordWrappedText(-1, 0xC, gDefaultEffectsVolume, 0.0f, popupTextY, popupTextWidth, (const char *)&sPopupMessageFormat, entry->message);
+            drawScaledText(-1, 0xC, (const char *)pressAToContinue, gDefaultEffectsVolume, 0.0f, promptTextY);
             drawPopupExtras(gPopupId);
         }
 
