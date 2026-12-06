@@ -821,7 +821,7 @@ extern s32 lbl_8055993C;
 extern s32 lbl_80559940;
 extern u32 lbl_8055DEDC;
 extern s32 lbl_8055DED4;
-extern void *fn_8011B584();
+extern void *fn_8011B584(u32, s32, s32);
 extern void *fn_8011BE48(s32);
 extern void fn_8011BEC8(void *, void *, s32, s32);
 s32 *fn_8011770C(void *arg0, s32 arg1) {
