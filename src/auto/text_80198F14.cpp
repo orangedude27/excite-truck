@@ -2241,18 +2241,20 @@ public:
     virtual Fn8019E874Xf* GetXf();
 };
 #pragma push
-#pragma scheduling invalid_target
+#pragma scheduling 603
 extern "C" s32 fn_8019E500(void* arg0, void* arg1) {
     u32 copied[12];
-    f32 rows[3][4];
-    f32 output[12];
     f32* matrix = (f32*)((VTab1A1E7C*)arg1)->Call();
-    copied[0]=((u32*)matrix)[0]; copied[1]=((u32*)matrix)[1];
+    u32 temp;
+    temp = ((u32*)matrix)[0];
+    copied[0]=temp; copied[1]=((u32*)matrix)[1];
     copied[2]=((u32*)matrix)[2]; copied[3]=((u32*)matrix)[3];
     copied[4]=((u32*)matrix)[4]; copied[5]=((u32*)matrix)[5];
     copied[6]=((u32*)matrix)[6]; copied[7]=((u32*)matrix)[7];
     copied[8]=((u32*)matrix)[8]; copied[9]=((u32*)matrix)[9];
     copied[10]=((u32*)matrix)[10]; copied[11]=((u32*)matrix)[11];
+    f32 rows[3][4] = {};
+    f32 output[12];
     *(f64*)&rows[0][0]=*(f64*)&copied[0];
     *(u32*)&rows[0][2]=copied[2];
     rows[0][3]=*(f32*)((u8*)arg1+0x24);
@@ -2265,45 +2267,47 @@ extern "C" s32 fn_8019E500(void* arg0, void* arg1) {
     s32 result=0;
     for (s32 row=0; row<3; row++) {
         if (row!=1) {
+            f32 px=*(f32*)&copied[9];
+            f32 py=*(f32*)&copied[10];
+            f32 pz=*(f32*)&copied[11];
             s32 next=(row+1)%3, prev=(row+2)%3;
-            f32* current=rows[row];
+            f32 c0=rows[row][0], c1=rows[row][1], c2=rows[row][2];
             f32* arow=rows[next];
-            f32* brow=rows[prev];
             f32 a0=arow[0], a1=arow[1], a2=arow[2];
+            f32 d0=arow[3]-0.75f;
+            f32* brow=rows[prev];
             f32 b0=brow[0], b1=brow[1], b2=brow[2];
+            f32 d1=brow[3]-0.75f;
+            output[6]=c0; output[7]=c1; output[8]=c2;
             output[0]=a0; output[1]=a1; output[2]=a2;
             output[3]=b0; output[4]=b1; output[5]=b2;
-            output[6]=current[0]; output[7]=current[1]; output[8]=current[2];
-            output[9]=*(f32*)&copied[9];
-            output[10]=*(f32*)&copied[10];
-            output[11]=*(f32*)&copied[11];
-            f32 d0=arow[3]-lbl_8056236C;
-            f32 d1=brow[3]-lbl_8056236C;
+            output[9]=px; output[10]=py; output[11]=pz;
             for (s32 i=0;i<4;i++) {
-                f32 a=(i&1) ? lbl_805622DC : lbl_805622E0;
+                f32 a=(i&1) ? -1.0f : 1.0f;
                 f32 s0=d0*a;
                 output[9]+=a0*s0;
                 output[10]+=a1*s0;
                 output[11]+=a2*s0;
-                f32 b=(i&2) ? lbl_805622DC : lbl_805622E0;
+                f32 b=(i&2) ? -1.0f : 1.0f;
                 f32 s1=d1*b;
                 output[9]+=b0*s1;
                 output[10]+=b1*s1;
                 output[11]+=b2*s1;
-                if (lbl_80435020 != 0) {
-                    *(void**)(lbl_80435020+0xc)=output;
-                    *(void**)(lbl_80435020+0x4)=*(void**)((u8*)arg1+4);
-                    *(s32*)(lbl_80435020+0x8)=0;
-                    *(u32*)(lbl_80435020+0x18)=0x54554245;
-                    *(f32*)(lbl_80435020+0x10)=*(f32*)((u8*)arg1+0x10);
-                    *(f32*)(lbl_80435020+0x14)=*(f32*)((u8*)arg1+0x14);
-                    *(s32*)(lbl_80435020+0x20)=0x64;
-                    *(s32*)(lbl_80435020+0x1c)=0;
-                    *(f32*)(lbl_80435020+0x24)=lbl_8056236C;
-                    *(f32*)(lbl_80435020+0x28)=current[3];
-                    *(void**)(lbl_80435020+0x0)=lbl_80333918;
+                u8* dbg = lbl_80435020;
+                if (dbg != 0) {
+                    *(void**)(dbg+0xc)=output;
+                    *(void**)(dbg+0x4)=*(void**)((u8*)arg1+4);
+                    *(s32*)(dbg+0x8)=0;
+                    *(u32*)(dbg+0x18)=0x54554245;
+                    *(f32*)(dbg+0x10)=*(f32*)((u8*)arg1+0x10);
+                    *(f32*)(dbg+0x14)=*(f32*)((u8*)arg1+0x14);
+                    *(s32*)(dbg+0x20)=0x64;
+                    *(s32*)(dbg+0x1c)=0;
+                    *(f32*)(dbg+0x28)=rows[row][3];
+                    *(f32*)(dbg+0x24)=0.75f;
+                    *(void**)(dbg+0x0)=lbl_80333918;
                 }
-                result=(result | fn_8019D618(lbl_80435020,arg0,1,arg1)) != 0;
+                result=(result | fn_8019D618(dbg,arg0,1,arg1)) != 0;
             }
         }
     }
