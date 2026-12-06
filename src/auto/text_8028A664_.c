@@ -154,7 +154,7 @@ extern s32 fn_8028CD80(s32, s32, void *, f32 *, f32);
 extern s32 shortSparkSystem;
 extern s32 longSparkSystem;
 extern s32 glassShardSystem;
-extern void *lbl_8055F6FC;
+extern void *effectEmitter;
 extern struct Obj8028 { void **vtable; } *terrainChunkTable[];
 extern void refreshSplatEmitterTransform(s32);
 extern void fn_8028CA70(s32);
@@ -215,7 +215,7 @@ void initEffectResources(void) {
     handle = operatorNew(0x14, "glass shards\0\0\0");
     if (handle != 0) handle = createShardSystem(handle, 0x60);
     glassShardSystem = (s32)handle;
-    lbl_8055F6FC = createChunk(1, &lbl_8055C8A0, 0, 0);
+    effectEmitter = createChunk(1, &lbl_8055C8A0, 0, 0);
     handle = createFXSequence("expseq.val");
     *(volatile s32 *)&lbl_8055F700 = (s32)handle;
     *(volatile s32 *)&lbl_804B32B8[0x50] = 0;
@@ -257,9 +257,9 @@ extern "C" void fn_8028A784(void) {
     fn_8028AD78();
     if (lbl_8055F700) fn_802976DC(lbl_8055F700);
     lbl_8055F700 = 0;
-    object = lbl_8055F6FC;
+    object = effectEmitter;
     if (object) ((Obj *)object)->v0(1);
-    lbl_8055F6FC = 0;
+    effectEmitter = 0;
     fn_8028C8C0((void *)glassShardSystem, 1);
     glassShardSystem = 0;
     fn_8028BC1C(shortSparkSystem, 1);
@@ -285,7 +285,7 @@ extern "C" void fn_8028A89C(void) {
     fn_8028BC88(shortSparkSystem);
     fn_8028BC88(longSparkSystem);
     fn_8028C92C((void *)glassShardSystem);
-    ((Dummy *)lbl_8055F6FC)->v1();
+    ((Dummy *)effectEmitter)->v1();
     void **slot = (void **)terrainChunkTable;
     s32 i = 0;
     do {
@@ -304,7 +304,7 @@ extern "C" void fn_8028A92C(void) {
     fn_8028BD5C(shortSparkSystem);
     fn_8028BD5C(longSparkSystem);
     fn_8028C938(glassShardSystem);
-    ((Dummy *)lbl_8055F6FC)->v2();
+    ((Dummy *)effectEmitter)->v2();
     void **slot = (void **)terrainChunkTable;
     s32 i = 0;
     do {
@@ -337,7 +337,7 @@ extern "C" void fn_8028A9F4(void) {
         virtual void v3();
     };
 
-    ((Dummy *)lbl_8055F6FC)->v3();
+    ((Dummy *)effectEmitter)->v3();
 
     void **slot = (void **)terrainChunkTable;
     s32 slotIndex = 0;
@@ -710,7 +710,7 @@ void fn_8028B4CC(void) {
 #pragma cplusplus on
 extern "C" f32 lbl_8056432C, lbl_80564330, lbl_80564348, lbl_8056434C, lbl_80564364, lbl_8056436C, lbl_80564370, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
 extern "C" s32 shortSparkSystem, longSparkSystem;
-extern "C" void *lbl_8055F6FC;
+extern "C" void *effectEmitter;
 extern "C" f32 PSVECMag(f32 *);
 extern "C" f32 PSVECDotProduct(f32 *, f32 *);
 extern "C" void *GetCarSnapshot(s32);
@@ -771,7 +771,7 @@ extern "C" s32 fn_8028B500(void *arg0) {
             p = a[9] * factor; x = v[0]; q = a[10] * factor; r = a[11] * factor; y = v[1]; z = v[2];
             x += p; y += q; z += r;
             v[0] = x; v[1] = y; v[2] = z;
-            ((Emitter *)lbl_8055F6FC)->emit(a + 3, v, param, *(s32 *)((u8 *)arg0 + 0x30));
+            ((Emitter *)effectEmitter)->emit(a + 3, v, param, *(s32 *)((u8 *)arg0 + 0x30));
         }
         n = (s32)(lbl_80564370 * (f32)count);
         amount = amount < lbl_8056438C ? amount : lbl_8056438C;
