@@ -47,7 +47,7 @@ extern "C" f32 lbl_8056179C;
 extern "C" f32 lbl_805617C4;
 extern "C" f32 fn_801E7E24(void);
 extern "C" f32 getDifficultySettingFloat(const char*);
-extern "C" void* fn_8023139C(void*,s32,u32);
+extern "C" void* formatScoreWithCommas(void*,s32,u32);
 extern "C" void* getRegisteredObject(s32);
 struct Item38 { u8 pad[0x14]; s32 val; u8 pad2[0x20]; };
 struct Word4 { s32 v; };
@@ -3133,10 +3133,10 @@ struct ArrayTracker {
     *arg1 *= scale;
     *arg1 *= BONUS_TYPE_SCALE[arg0->m4];
     if (*(BonusDisplay**)((u8*)arg0+0x248) && !((f32)__fabs(*arg1)<=BONUS_EPSILON[0])) {
-        // the popup shows "<score>" (fn_8023139C writes the digits with thousands
+        // the popup shows "<score>" (formatScoreWithCommas writes the digits with thousands
         // separators), the category as a progress bar, the raw score, the count
         // and the extra value, all through the "%s" format.
-        (*(BonusDisplay**)((u8*)arg0+0x248))->printScore((s32)BONUS_TEXT_FMT, fn_8023139C(text,16,(u32)*arg1));
+        (*(BonusDisplay**)((u8*)arg0+0x248))->printScore((s32)BONUS_TEXT_FMT, formatScoreWithCommas(text,16,(u32)*arg1));
         (*(BonusDisplay**)((u8*)arg0+0x248))->setProgress(tracker->GetType());
         (*(BonusDisplay**)((u8*)arg0+0x248))->setScore((s32)*arg1);
         (*(BonusDisplay**)((u8*)arg0+0x248))->printCount((s32)BONUS_TEXT_FMT,tracker->getCount());
@@ -3184,10 +3184,10 @@ extern "C" s32 lbl_8055A05C[1];
     *arg1 *= scale;
     *arg1 *= BONUS_TYPE_SCALE[arg0->m4];
     if (*(BonusDisplay**)((u8*)arg0+0x248) && !((f32)__fabs(*arg1)<=BONUS_EPSILON[0])) {
-        // the popup shows "<score>" (fn_8023139C writes the digits with thousands
+        // the popup shows "<score>" (formatScoreWithCommas writes the digits with thousands
         // separators), the category as a progress bar, the raw score, the count
         // and the extra value, all through the "%s" format.
-        (*(BonusDisplay**)((u8*)arg0+0x248))->printScore((s32)BONUS_TEXT_FMT, fn_8023139C(text,16,(u32)*arg1));
+        (*(BonusDisplay**)((u8*)arg0+0x248))->printScore((s32)BONUS_TEXT_FMT, formatScoreWithCommas(text,16,(u32)*arg1));
         (*(BonusDisplay**)((u8*)arg0+0x248))->setProgress(tracker->GetType());
         (*(BonusDisplay**)((u8*)arg0+0x248))->setScore((s32)*arg1);
         (*(BonusDisplay**)((u8*)arg0+0x248))->printCount((s32)BONUS_TEXT_FMT,tracker->getCount());
@@ -3508,7 +3508,7 @@ extern "C" void scoreBonusValue(Unk801577F0* arg0, f32* scoreVal) {
     *scoreVal *= scale;
     *scoreVal *= BONUS_TYPE_SCALE[arg0->m4];
     if (*(BonusDisplay**)((u8*)arg0+0x248) && !((f32)__fabs(*scoreVal)<=BONUS_EPSILON[0])) {
-        (*(BonusDisplay**)((u8*)arg0+0x248))->printScore((s32)BONUS_TEXT_FMT, fn_8023139C(text,16,(u32)*scoreVal));
+        (*(BonusDisplay**)((u8*)arg0+0x248))->printScore((s32)BONUS_TEXT_FMT, formatScoreWithCommas(text,16,(u32)*scoreVal));
         (*(BonusDisplay**)((u8*)arg0+0x248))->setProgress(tracker->GetType());
         (*(BonusDisplay**)((u8*)arg0+0x248))->setScore((s32)*scoreVal);
         (*(BonusDisplay**)((u8*)arg0+0x248))->printCount((s32)BONUS_TEXT_FMT,tracker->getCount());
@@ -4068,7 +4068,7 @@ extern "C" void fn_8015D8B0(void *arg0) {
 }
 
 extern "C" f32 getDifficultySettingFloat(const char*);
-extern "C" void* fn_8023139C(void*,s32,u32);
+extern "C" void* formatScoreWithCommas(void*,s32,u32);
 extern "C" char lbl_8032F39C[];
 extern "C" f32 lbl_8042FD08[];
 #pragma push
@@ -4085,10 +4085,10 @@ extern "C" void scoreBonusValueBase(Unk801577F0* trackerObj, f32* scoreVal) {
     *scoreVal *= scale;
     *scoreVal *= BONUS_TYPE_SCALE[trackerObj->m4];
     if (*(BonusDisplay**)((u8*)trackerObj+0x248) && !((f32)__fabs(*scoreVal)<=BONUS_EPSILON[0])) {
-        // the popup shows "<score>" (fn_8023139C writes the digits with thousands
+        // the popup shows "<score>" (formatScoreWithCommas writes the digits with thousands
         // separators), the category as a progress bar, the raw score, the count
         // and the extra value, all through the "%s" format.
-        (*(BonusDisplay**)((u8*)trackerObj+0x248))->printScore((s32)BONUS_TEXT_FMT, fn_8023139C(text,16,(u32)*scoreVal));
+        (*(BonusDisplay**)((u8*)trackerObj+0x248))->printScore((s32)BONUS_TEXT_FMT, formatScoreWithCommas(text,16,(u32)*scoreVal));
         (*(BonusDisplay**)((u8*)trackerObj+0x248))->setProgress(tracker->GetType());
         (*(BonusDisplay**)((u8*)trackerObj+0x248))->setScore((s32)*scoreVal);
         (*(BonusDisplay**)((u8*)trackerObj+0x248))->printCount((s32)BONUS_TEXT_FMT,tracker->getCount());
@@ -4181,7 +4181,7 @@ extern "C" void fn_8015DD9C(Unk801577F0* arg0, void* arg1) {
  a->v6(obj->v29());
  s32 value=(s32)fn8015DD9CSumFloat(arg0);
  char buf[16];
- a->v3((s32)lbl_8055A058,fn_8023139C(buf,16,value));
+ a->v3((s32)lbl_8055A058,formatScoreWithCommas(buf,16,value));
  a->v5(value);
  obj->v22();
  a->v4();

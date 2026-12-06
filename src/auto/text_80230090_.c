@@ -722,7 +722,7 @@ void fillVertex(void *arg0, s32 color, f32 x, f32 y, f32 z, f32 s, f32 t) {
 
 #pragma push
 #pragma ctrloop on
-void *fn_8023139C(void *buf, int len, u32 val)
+void *formatScoreWithCommas(void *buf, int len, u32 val)
 {
   int temp = len - 1;
   int n = temp - ((temp - 1) / 3);
