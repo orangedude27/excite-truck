@@ -1354,7 +1354,7 @@ void AXOutNewFrame(u32 arg0) {
     CircleBufferReadBytes((u32)__AXOutSBuffer, (u32)__AXOutBuffer[AXOutFrame], rmt);
     AXOutFrame++;
 
-    if (lbl_8055D75C == 1) {
+    if (AXOutputRingMode == 1) {
         AXOutFrame %= 3;
     } else {
         AXOutFrame &= 1;
