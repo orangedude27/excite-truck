@@ -5,7 +5,7 @@ extern void fn_80128668(void *);
 extern s32 fn_8012C33C(void *);
 extern s32 RegisterTextureByName(void *, s32);
 extern s32 fn_802CB128(s32, s32, s32, s32);
-extern void fn_802CB228();
+extern void freeTextureSlot();
 extern void fn_802CAC54();
 extern char lbl_8034AFF8[16];
 extern s32 lbl_8055FB6C;
@@ -17,7 +17,7 @@ extern s32 lbl_8055FB70;
 #define ResFindFile fn_8012C33C        /* is this resource name in the archive? */
 #define TextureLoad RegisterTextureByName        /* load a .tex file into a slot; the slot number */
 #define RenderTargetCreate fn_802CB128 /* make a "rtarg" render-target slot, width, height */
-#define RenderTargetFree fn_802CB228   /* free a render-target slot */
+#define RenderTargetFree freeTextureSlot   /* free a render-target slot */
 #define TextureFree fn_802CAC54        /* release a loaded texture slot */
 #define NO_TEXTURE_SLOT (-2)           /* the "no slot" value of the two globals below */
 #define sSwlMapName lbl_8034AFF8       /* "swlmap.tex" */

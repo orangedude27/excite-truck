@@ -700,7 +700,7 @@ void *initWaterEnvMap(void *self) {
 }
 #pragma pop
 
-extern void fn_802CB228(void *);
+extern void freeTextureSlot(void *);
 extern int lbl_8055FAFC;
 extern void *lbl_8055FB00;
 extern char lbl_8034AE40[];
@@ -714,7 +714,7 @@ extern "C" void *WaterEnvMap_Destroy(void *object, int shouldDelete) {
             void **cur = items;
             int i = 0;
             do {
-                fn_802CB228(*cur);
+                freeTextureSlot(*cur);
                 cur++;
                 i++;
             } while (i < 6);
@@ -731,7 +731,7 @@ extern "C" void *WaterEnvMap_Destroy(void *object, int shouldDelete) {
         id = *(int *)((char *)object + 8);
         *(char **)object = lbl_8034AE40;
         if (id != -2) {
-            fn_802CB228((void *)id);
+            freeTextureSlot((void *)id);
             *(int *)((char *)object + 8) = -2;
         }
         handle = *(int *)((char *)object + 0xC);

@@ -776,7 +776,7 @@ void fn_8023243C(void) {
 
 
 extern char lbl_803404FC[];
-extern void fn_802CB228(s32 resourceIndex);
+extern void freeTextureSlot(s32 resourceIndex);
 extern void fn_80128668();
 void fn_802324D8(void) {
     s32 offset = 0;
@@ -788,7 +788,7 @@ void fn_802324D8(void) {
     while (i < ((GTexCache *)gTexBlockTable)->count) {
         u8 *entry = gTexBlockTable + offset;
         ((void (*)(const char *, ...))Abend_Log)(gTexMsgFontGone, ((GTexCacheEntry *)entry)->name);
-        fn_802CB228(((GTexCacheEntry *)entry)->block->resourceIndex);
+        freeTextureSlot(((GTexCacheEntry *)entry)->block->resourceIndex);
         releaseResource(((GTexCacheEntry *)entry)->block);
         fn_80128670(((GTexCacheEntry *)entry)->name);
         offset += 0xC;

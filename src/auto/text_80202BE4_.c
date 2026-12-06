@@ -18,7 +18,7 @@ void fn_80203DC8(void);
 void setupCarPreviewScreen(void);
 void fn_80203EC4(void);
 extern void fn_802CAC54(s32);
-extern void fn_802CB228(void);
+extern void freeTextureSlot(void);
 extern void Texture_BindShadowMap(s32);
 extern void getTextureSlotTexObj(s32);
 extern void fn_802D050C(s32);
@@ -165,20 +165,18 @@ void drawShadowMapPasses(s32 shadowMapTexSlot) {
 void fn_80202D50(f32 *arg0) {
     f32 y, mag, inv, ny, lo, t, th;
     s32 i, n, r;
-    lbl_8048897C_entry *e;
+    register lbl_8048897C_entry *e;
     lbl_8048897C_entry *a;
     lbl_8048897C_entry *b;
     s32 ha, hb;
-    union { f64 d; u32 w[2]; } cvt1, cvt2;
-    cvt1.w[0] = 0x43300000;
-    cvt2.w[0] = 0x43300000;
+
     mag = PSVECMag(arg0);
     mag = (mag > lbl_805630D8) ? mag : lbl_805630D8;
     inv = lbl_805630D4 / mag;
     lo = lbl_805630CC;
     y = arg0[1] * inv;
-    arg0[0] = arg0[0] * inv;
     ny = -y;
+    arg0[0] = arg0[0] * inv;
     arg0[1] = y;
     arg0[2] = arg0[2] * inv;
     ny = (lo > ny) ? lo : ny;
@@ -186,33 +184,29 @@ void fn_80202D50(f32 *arg0) {
     e = lbl_8048897C.ptr + 1;
     n = lbl_8048897C.count;
     r = 0;
-    {
-        f64 bias = lbl_805630E8;
-        for (i = 1; i < n; i++, e++) {
-            cvt1.w[1] = (u32)e->w1 ^ 0x80000000U;
-            if ((f32)(cvt1.d - bias) > th) {
-                f32 u = lbl_805630D4;
-                a = lbl_8048897C.ptr + i;
-                b = lbl_8048897C.ptr + (i - 1);
-                cvt1.w[0] = 0x43300000;
-                cvt1.w[1] = (u32)a->w1 ^ 0x80000000U;
-                cvt2.w[0] = 0x43300000;
-                cvt2.w[1] = (u32)b->w1 ^ 0x80000000U;
-                t = ((th - (f32)(cvt2.d - bias)) / ((f32)(cvt1.d - bias) - (f32)(cvt2.d - bias)));
-                u = (u < t) ? u : t;
-                u = (u > lbl_805630CC) ? u : lbl_805630CC;
-                t = lbl_805630CC + u * lbl_805630D4;
-                ha = ((s32 (*)(s32))getTextureSlotTexObj)(a->w0);
-                hb = ((s32 (*)(s32))getTextureSlotTexObj)(b->w0);
-                getTextureSlotTexObj(lbl_8055ED0C);
-                fn_802D94E4(t, hb, ha);
-                r = ((s32 (*)(s32))getTextureSlotTexObj)(lbl_8055ED0C);
-                break;
-            }
+    for (i = 1; i < n; i++, e++) {
+        if ((f32)e->w1 > th) {
+            register f32 u = lbl_805630D4;
+            f32 fa, fb;
+            a = lbl_8048897C.ptr + i;
+            b = lbl_8048897C.ptr + (i - 1);
+            fa = (f32)a->w1;
+            fb = (f32)b->w1;
+            t = (th - fb) / (fa - fb);
+            u = (u < t) ? u : t;
+            u = (u > lbl_805630CC) ? u : lbl_805630CC;
+            t = lbl_805630CC + u * lbl_805630D4;
+            ha = ((s32 (*)(s32))getTextureSlotTexObj)(a->w0);
+            hb = ((s32 (*)(s32))getTextureSlotTexObj)(b->w0);
+            ((void (*)(s32, s32, s32, f32))fn_802D94E4)(
+                ((s32 (*)(s32))getTextureSlotTexObj)(lbl_8055ED0C), hb, ha, t);
+            r = ((s32 (*)(s32))getTextureSlotTexObj)(lbl_8055ED0C);
+            break;
         }
     }
     if (r == 0) {
-        r = ((s32 (*)(s32))getTextureSlotTexObj)(lbl_8048897C.ptr[lbl_8048897C.count - 1].w0);
+        s32 idx = lbl_8048897C.count - 1;
+        r = ((s32 (*)(s32))getTextureSlotTexObj)(lbl_8048897C.ptr[idx].w0);
     }
     fn_802D30DC(r);
 }
@@ -396,12 +390,10 @@ void fn_80203380(void *argp) {
         volatile f32 z;
         f32 pad;
         u32 heights[4];
-        u32 cvt[2];
     } work;
     u32 *data;
     f32 *height;
     f32 secondY, colorScale, one, minMag, radius, angleDivisor, angleScale;
-    double bias;
     s32 angle;
     u32 row;
     s32 count;
@@ -417,124 +409,108 @@ void fn_80203380(void *argp) {
     work.heights[1] = second;
     work.heights[2] = third;
     work.heights[3] = fourth;
-    fn_802C8DBC(0xA0, third, second, first);
+    ((s32 (*)(s32, u32, u32, u32))beginDrawListPass)(0xA0, third, second, first);
 
-    minMag = lbl_805630F8;
     height = (f32 *)work.heights;
-    bias = lbl_805630E8;
-    angleScale = lbl_805630E0;
-    angleDivisor = lbl_80563120;
     radius = lbl_805630CC;
-    one = lbl_805630D4;
-    colorScale = lbl_80563124;
-    secondY = lbl_80563128;
 
     for (row = 0; row < 4; row++, height++) {
         f32 h = *height;
         for (count = 0, angle = 0; count < 0x14; count++, angle += 2) {
-            union { f64 d; u32 w[2]; } *cvt = (void *)work.cvt;
-            f32 c, theta, s, x, z, y, q0, q1, q2, q3, baseX, baseZ, dx, dy, dz, mag, scale, denom, t0, t1, t2, t3, t4, t5;
+            f32 c, theta, s, x, z, y, q0, q1, q2, q3, baseX, baseZ, mag, scale, denom, t0, t1, t2, r0, r1, r2;
 
             work.radius = radius;
             work.height = h;
-            cvt->w[0] = 0x43300000;
-            cvt->w[1] = ((u32)angle) ^ 0x80000000U;
-            theta = angleScale * (f32)(cvt->d - bias) / angleDivisor;
+            theta = 3.1415927f * (f32)angle / 20.0f;
             c = (f32)cos((double)theta);
             s = (f32)sin((double)theta);
             baseX = arg0[9];
             q0 = h * c;
-            q1 = radius * s;
+            q1 = s * radius;
             q2 = radius * c;
             baseZ = arg0[11];
             q3 = h * s;
-            z = (q1 + q0) + baseZ;
             x = (q2 - q3) + baseX;
-            work.height = z;
+            work.height = (z = (q1 + q0) + baseZ);
             work.radius = x;
             y = (f32)fn_801DCF48(0, x, z);
-            work.y = y;
-            work.x = work.radius;
-            work.z = z;
-
-            dx = work.radius - arg0[9];
-            dy = work.y - arg0[10];
-            dz = z - arg0[11];
-            t0 = dy * arg0[1];
-            t1 = dx * arg0[0];
-            t2 = dx * arg0[3];
-            t3 = dy * arg0[4];
-            t4 = dx * arg0[6];
-            t5 = dy * arg0[7];
-            t1 = t1 + t0;
-            t2 = t2 + t3;
-            t4 = t4 + t5;
-            t0 = dz * arg0[2];
-            t3 = dz * arg0[5];
-            t5 = dz * arg0[8];
-            work.vec1[0] = t0 + t1;
-            work.vec1[1] = t3 + t2;
-            work.vec1[2] = t5 + t4;
+            {
+                f32 rx = work.radius;
+                work.x = rx;
+                work.y = y;
+                work.z = z;
+                work.vec1[0] = rx - arg0[9];
+            }
+            work.vec1[1] = y - arg0[10];
+            work.vec1[2] = z - arg0[11];
+            t0 = (work.vec1[1] * arg0[1]) + (work.vec1[0] * arg0[0]);
+            t1 = (work.vec1[0] * arg0[3]) + (work.vec1[1] * arg0[4]);
+            t2 = (work.vec1[0] * arg0[6]) + (work.vec1[1] * arg0[7]);
+            r0 = (work.vec1[2] * arg0[2]) + t0;
+            r1 = (work.vec1[2] * arg0[5]) + t1;
+            r2 = (work.vec1[2] * arg0[8]) + t2;
+            work.vec1[0] = r0;
+            work.vec1[1] = r1;
+            work.vec1[2] = r2;
             mag = PSVECMag((const void *)work.vec1);
-            if (minMag > mag) {
-                mag = minMag;
-                scale = one / mag;
+            if (0.01f > mag) {
+                f32 u, v;
+                mag = 0.01f;
+                scale = 1.0f / mag;
                 work.vec1[0] *= scale;
                 work.vec1[1] *= scale;
                 work.vec1[2] *= scale;
-                denom = one + work.vec1[1];
+                u = 73.98844f * work.vec1[0];
+                denom = 1.0f + work.vec1[1];
+                v = 73.98844f * work.vec1[2];
                 fn_802C8E00((s32)0xFF000000, 1,
-                    (colorScale * work.vec1[0]) / denom, lbl_805630CC,
-                    (colorScale * work.vec1[2]) / denom, lbl_805630CC, lbl_805630CC);
+                    u / denom, lbl_805630CC,
+                    v / denom, lbl_805630CC, lbl_805630CC);
             }
 
-            dx = work.x - arg0[9];
-            dy = secondY - arg0[10];
-            dz = z - arg0[11];
-            t0 = dy * arg0[1];
-            t1 = dx * arg0[0];
-            t2 = dx * arg0[3];
-            t3 = dy * arg0[4];
-            t4 = dx * arg0[6];
-            t5 = dy * arg0[7];
-            t1 = t1 + t0;
-            t2 = t2 + t3;
-            t4 = t4 + t5;
-            t0 = dz * arg0[2];
-            t3 = dz * arg0[5];
-            t5 = dz * arg0[8];
-            work.vec2[0] = t0 + t1;
-            work.vec2[1] = t3 + t2;
-            work.vec2[2] = t5 + t4;
+            work.vec2[0] = work.x - arg0[9];
+            work.y = -200.0f;
+            work.vec2[1] = -200.0f - arg0[10];
+            work.vec2[2] = work.z - arg0[11];
+            t0 = (work.vec2[0] * arg0[0]) + (work.vec2[1] * arg0[1]);
+            t1 = (work.vec2[0] * arg0[3]) + (work.vec2[1] * arg0[4]);
+            t2 = (work.vec2[0] * arg0[6]) + (work.vec2[1] * arg0[7]);
+            r0 = (work.vec2[2] * arg0[2]) + t0;
+            r1 = (work.vec2[2] * arg0[5]) + t1;
+            r2 = (work.vec2[2] * arg0[8]) + t2;
+            work.vec2[0] = r0;
+            work.vec2[1] = r1;
+            work.vec2[2] = r2;
             mag = PSVECMag((const void *)work.vec2);
-            if (minMag > mag) {
-                mag = minMag;
-                scale = one / mag;
+            if (0.01f > mag) {
+                f32 u, v;
+                mag = 0.01f;
+                scale = 1.0f / mag;
                 work.vec2[0] *= scale;
                 work.vec2[1] *= scale;
                 work.vec2[2] *= scale;
-                denom = one + work.vec2[1];
+                u = 73.98844f * work.vec2[0];
+                denom = 1.0f + work.vec2[1];
+                v = 73.98844f * work.vec2[2];
                 fn_802C8E00((s32)0xFF000000, 1,
-                    (colorScale * work.vec2[0]) / denom, lbl_805630CC,
-                    (colorScale * work.vec2[2]) / denom, lbl_805630CC, lbl_805630CC);
+                    u / denom, lbl_805630CC,
+                    v / denom, lbl_805630CC, lbl_805630CC);
             }
         }
     }
-    fn_802C8E48();
-    fn_802C8D74();
+    DrawList_endMeshPass();
+    DrawList_RestoreNormalMode();
 }
 
 #pragma processor 750
 #pragma opt_strength_reduction off
 void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
     struct { f32 n[2]; f32 d[3]; f32 v[3]; f32 p[3]; } s;
-    register f32 f31;
     f32* g;
     s32 j;
     s32 bit1, bit0;
     s32 i;
-    u8* e;
-    register f32 f28, f27, f26;
+    register u8* e;
     f32 mag;
     f32 dx, dy, dz;
     f32 inv;
@@ -548,24 +524,26 @@ void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
         fn_802D3ECC(lbl_8055ECF0);
     }
     if (((s32 (*)(s32))beginDrawListPass)(arg3 * 8) != 0) {
-        g = (f32*)&lbl_80488B88;
-        f26 = lbl_805630F8;
-        f27 = lbl_805630D4;
-        f28 = lbl_80563124;
-        f31 = lbl_8056312C;
+        f32 *temp;
+        temp = (f32*)&lbl_80488B88;
+        g = temp;
         for (i = 0; i < arg3; i++) {
+            f32 temp2;
+            f32 temp3;
             e = arg1 + i * arg2;
-            dx = *(f32*)e - g[9];
+            temp3 = ((f32*)e)[1];
+            temp2 = *(f32*)e - g[9];
+            dx = temp2;
             dz = ((f32*)e)[2] - g[11];
-            dy = ((f32*)e)[1] - g[10];
+            dy = temp3 - g[10];
             s.v[0] = dx;
-            s.v[1] = dy;
             s.v[2] = dz;
-            s.n[0] = dz;
+            s.v[1] = dy;
             s.n[1] = -dx;
+            s.n[0] = dz;
             mag = (f32)((double (*)(f32))fn_8002F234)(dz * dz + s.n[1] * s.n[1]);
-            if (mag > f31) {
-                inv = f27 / mag;
+            if (mag > 0.1f) {
+                inv = 1.0f / mag;
                 s.n[0] *= inv;
                 s.n[1] *= inv;
                 for (j = 0; j < 4; j++) {
@@ -578,7 +556,7 @@ void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
                         s.p[2] = p2;
                     }
                     bit0 = j & 1;
-                    if (bit0 != 0) {
+                    if (bit0) {
                         s.p[0] = s.p[0] + s.n[0] * farg0;
                         s.p[2] = s.p[2] + s.n[1] * farg0;
                     } else {
@@ -586,26 +564,34 @@ void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
                         s.p[2] = s.p[2] - s.n[1] * farg0;
                     }
                     bit1 = j & 2;
-                    if (bit1 != 0) {
+                    if (bit1) {
                         s.p[1] += farg1;
                     }
                     a = s.p[0] - g[9];
                     b = s.p[1] - g[10];
-                    c = s.p[2] - g[11];
-                    s.d[0] = a * g[0] + b * g[1] + c * g[2];
-                    s.d[1] = a * g[3] + b * g[4] + c * g[5];
-                    s.d[2] = a * g[6] + b * g[7] + c * g[8];
+                    s.d[0] = a * g[0] + b * g[1] + (s.p[2] - g[11]) * g[2];
+                    s.d[1] = a * g[3] + b * g[4] + (s.p[2] - g[11]) * g[5];
+                    s.d[2] = a * g[6] + b * g[7] + (s.p[2] - g[11]) * g[8];
                     mag = PSVECMag(s.d);
-                    if (f26 > mag) {
-                        mag = f26;
+                    if (0.01f > mag) {
+                        mag = 0.01f;
                     }
-                    inv = f27 / mag;
-                    s.d[0] = s.d[0] * inv;
-                    s.d[1] = s.d[1] * inv;
-                    s.d[2] = s.d[2] * inv;
-                    den = f27 + s.d[1];
-                    fn_802C8E00((s32)0xFF404040, j >= 2, (f28 * s.d[0]) / den, lbl_805630CC, (f28 * s.d[2]) / den,
-                                bit1 != 0 ? f27 : lbl_805630CC, bit0 != 0 ? lbl_805630D4 : lbl_805630CC);
+                    inv = 1.0f / mag;
+                    {
+                        f32 d0 = s.d[0] * inv;
+                        f32 d1 = s.d[1] * inv;
+                        f32 d2 = s.d[2] * inv;
+                        f32 u0, u2, v4;
+                        s.d[0] = d0;
+                        den = 1.0f + d1;
+                        s.d[2] = d2;
+                        u0 = (73.98844f * d0) / den;
+                        s.d[1] = d1;
+                        u2 = (73.98844f * d2) / den;
+                        v4 = (s32)bit1 != 0 ? 1.0f : 0.0f;
+                        fn_802C8E00(0xFF404040, j >= 2, u0, 0.0f, u2,
+                                    v4, bit0 != 0 ? 1.0f : 0.0f);
+                    }
                 }
             }
         }
@@ -792,7 +778,7 @@ void fn_80203DC8(void) {
     savedResource = lbl_8055ECFC;
     *(volatile u8 *)&lbl_8055ED18 = 0;
     if (savedResource != -2) {
-        fn_802CB228();
+        freeTextureSlot();
         lbl_8055ECFC = -2;
     }
     fn_80203D84(&lbl_8055ED00);

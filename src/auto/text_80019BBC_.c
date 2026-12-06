@@ -9,7 +9,7 @@ extern void *lbl_8055D5B4;
 extern void fn_80235380(int);
 extern void fn_80128668(void *);
 extern void fn_802CAC54(int);
-extern void fn_802CB228(int);
+extern void freeTextureSlot(int);
 extern void fn_802C8BD0(int);
 extern void DrawList_SubmitTriangles(void *, int, unsigned short *, int);
 extern void DrawList_RestoreNormalMode(void);
@@ -203,7 +203,7 @@ extern "C" void TruckDraw_destroyRecord(int *record) {
 #define gTrackMarkerRefs  lbl_8055D5B8 /* how many records are alive and using it */
 #define gMapMarkerRecords lbl_803583C8 /* the 16 ring-challenge map markers, 0x14 bytes each */
 #define releaseTexture    fn_802CAC54  /* drop one reference to a texture-table entry */
-#define releaseTarget     fn_802CB228  /* free a render-target texture slot */
+#define releaseTarget     freeTextureSlot  /* free a render-target texture slot */
 #define kNoTexture        -2           /* an id field of a record that holds no texture */
     char *field;
     char *marker;
