@@ -182,26 +182,26 @@ extern "C" void createLocalPlayerCar(void) {
         virtual int getDriver();
     };
     /* Session settings record: [0] = manager id, [1] = game mode id/flags.
-     * ptr is reused for the PlayerDriver once the record has been read. */
-    void *ptr = __AXFXGetLfoSinTable_801769CC();
+     * session is reused for the PlayerDriver once the record has been read. */
+    void *session = __AXFXGetLfoSinTable_801769CC();
     void *hybrid;
     void *driver;
     driver = (void *)((ModeMaster *)fn_801B83A0())->getDriver();
-    lbl_8055E522 = (unsigned char)((((unsigned int *)ptr)[1] >> 8) & 1);
-    if (((unsigned int *)ptr)[1] == 0x180304) lbl_8055E522 = 0;
+    lbl_8055E522 = (unsigned char)((((unsigned int *)session)[1] >> 8) & 1);
+    if (((unsigned int *)session)[1] == 0x180304) lbl_8055E522 = 0;
     if (driver == 0) {
-        unsigned int mode = ((unsigned int *)ptr)[1];
+        unsigned int mode = ((unsigned int *)session)[1];
         if ((mode & 0x100) != 0) driver = fn_80134E90();
         else if (mode == 0x180201) driver = fn_80134EC8(mode);
         else driver = fn_80135078();
     }
-    ptr = operatorNew(0x44, lbl_80332E70);
-    if (ptr != 0) ptr = ((void *(*)(void *))fn_801912B4)(ptr);
+    session = operatorNew(0x44, lbl_80332E70);
+    if (session != 0) session = ((void *(*)(void *))fn_801912B4)(session);
     hybrid = operatorNew(0x3C, lbl_8055A470);
-    if (hybrid != 0) hybrid = fn_8018FD88(hybrid, (s32)driver, (s32)ptr);
+    if (hybrid != 0) hybrid = fn_8018FD88(hybrid, (s32)driver, (s32)session);
     {
-        void *localCar = operatorNew(0x2844, lbl_80332E80);
-        if (localCar != 0) fn_801A520C(localCar, hybrid);
+        void *car = operatorNew(0x2844, lbl_80332E80);
+        if (car != 0) fn_801A520C(car, hybrid);
     }
 }
 #pragma cplusplus reset
