@@ -804,44 +804,51 @@ void startActionSequence(int sequence, int startFlag) {
     /* Start/stop this action sequence's elements when it is ready (state 1):
        store startFlag, try applying mode (1 when startFlag is 0, else 0) to
        idle elements, and if any changed apply to the rest, then set state to 2. */
-    struct Dummy { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual int state(); virtual void v6(); virtual int apply(int); };
+    struct AseElement {
+        virtual void v0(); virtual void v1(); virtual void v2();
+        virtual void v3(); virtual void v4();
+        virtual int state();
+        virtual void v6();
+        virtual int apply(int);
+    };
+    struct ActionSequence *seq = (struct ActionSequence *)sequence;
     int offset;
     int mode;
     int changed;
     int i;
-    if(*(int *)(sequence+4)!=1) return;
-    *(unsigned char *)(sequence+0x2c)=startFlag;
-    mode=((unsigned char)startFlag==0);
-    changed=0;
-    i=0;
-    offset=0;
+    if (seq->state != ACTION_SEQ_READY) return;
+    seq->startFlag = startFlag;
+    mode = ((unsigned char)startFlag == 0);
+    changed = 0;
+    i = 0;
+    offset = 0;
     goto test1;
 loop1:
     {
-        Dummy *element=*(Dummy **)(*(int *)(sequence+0x30)+offset);
-        if(element->state()==0 && element->apply(mode)!=0) changed=1;
+        AseElement *element = *(AseElement **)((int)seq->elements + offset);
+        if (element->state() == 0 && element->apply(mode) != 0) changed = 1;
     }
-    offset+=4;
+    offset += 4;
     i++;
 test1:
-    if(i<*(int *)(sequence+0x34)) goto loop1;
-    if(changed==0) goto done;
+    if (i < seq->elementCount) goto loop1;
+    if (changed == 0) goto done;
     {
-        int j=0;
-        offset=0;
+        int j = 0;
+        offset = 0;
         goto test2;
 loop2:
         {
-            Dummy *element=*(Dummy **)(*(int *)(sequence+0x30)+offset);
-            if(element->state()!=0) element->apply(mode);
+            AseElement *element = *(AseElement **)((int)seq->elements + offset);
+            if (element->state() != 0) element->apply(mode);
         }
-        offset+=4;
+        offset += 4;
         j++;
 test2:
-        if(j<*(int *)(sequence+0x34)) goto loop2;
+        if (j < seq->elementCount) goto loop2;
     }
 done:
-    *(int *)(sequence+4)=2;
+    seq->state = ACTION_SEQ_PLAYING;
 }
 #pragma cplusplus reset
 #pragma pop
