@@ -17,9 +17,9 @@ __declspec(section ".sdata") extern char lbl_8055C9C0[];
 extern float lbl_80564548, lbl_8056454C;
 extern unsigned short lbl_802FA9C0[6];
 extern "C" void *DrawList_getCurrentMatrix(void);
-extern "C" void fn_802C8BD0(int, float, float, float, float, float, float, float, float, float, float, float, float, float);
+extern "C" void fn_802C8BD0(int);
 extern "C" void DrawList_RestoreNormalMode(void);
-extern "C" void DrawList_SubmitTriangles(void *, int, void *, int, unsigned short, unsigned short, unsigned short, unsigned short);
+extern "C" void DrawList_SubmitTriangles(void *, int, void *, int);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -50,10 +50,10 @@ extern "C" void fn_802960A0(float *pos, unsigned int color, int tex, float s, do
     vtx[2][4] = u1; vtx[2][5] = v1;
     vtx[3][4] = u0; vtx[3][5] = v1;
     ((int *)vtx[0])[3] = color; ((int *)vtx[1])[3] = color; ((int *)vtx[2])[3] = color; ((int *)vtx[3])[3] = color;
-    fn_802C8BD0(tex, pz, py + f12 * lbl_80564548, px + f13 * lbl_80564548, f12 * lbl_80564548, f13 * lbl_80564548, pz + f11 * lbl_80564548, u1, v1, py + f12, px + f13, f11, f12, f13);
+    fn_802C8BD0(tex);
     idx[0] = lbl_802FA9C0[0]; idx[1] = lbl_802FA9C0[1]; idx[2] = lbl_802FA9C0[2];
     idx[3] = lbl_802FA9C0[3]; idx[4] = lbl_802FA9C0[4]; idx[5] = lbl_802FA9C0[5];
-    DrawList_SubmitTriangles(vtx, 4, idx, 6, lbl_802FA9C0[4], lbl_802FA9C0[3], lbl_802FA9C0[2], lbl_802FA9C0[1]);
+    DrawList_SubmitTriangles(vtx, 4, idx, 6);
     DrawList_RestoreNormalMode();
 }
 #pragma pop
