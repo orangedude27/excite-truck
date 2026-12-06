@@ -925,7 +925,7 @@ extern "C" void *fn_8012B32C(const char *arg0) {
 extern "C" char *gameStrrchr(char *, int);
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void splitResourcePath(char *arg0, int arg1, char *arg2, int arg3, char *arg4) {
+/* Copies path into dirOut (up to dirSize), then splits at the last '/': the directory part stays in dirOut and the filename is copied to nameOut (up to nameSize); no slash means dirOut empty and nameOut the whole path. */ extern "C" void splitResourcePath(char *dirOut, int dirSize, char *nameOut, int nameSize, char *path) {
     /* Splits path in arg4 at the last '/': copies directory part to arg0 (arg1 bytes max)
        and filename part to arg2 (arg3 bytes max). If no '/', arg0 becomes empty and arg2 gets the whole path. */
     char *src;
@@ -933,9 +933,9 @@ extern "C" void splitResourcePath(char *arg0, int arg1, char *arg2, int arg3, ch
     char *slash;
     int count;
 
-    src = arg4;
-    dst = arg0;
-    count = arg1;
+    src = path;
+    dst = dirOut;
+    count = dirSize;
     while ((signed char)(*dst++ = *src++) != 0) {
         if (--count <= 0) {
             dst[-1] = 0;
@@ -943,12 +943,12 @@ extern "C" void splitResourcePath(char *arg0, int arg1, char *arg2, int arg3, ch
         }
     }
 
-    slash = gameStrrchr(arg0, 0x2F);
+    slash = gameStrrchr(dirOut, 0x2F);
     if (slash != 0) {
         *slash = 0;
         src = slash + 1;
-        dst = arg2;
-        count = arg3;
+        dst = nameOut;
+        count = nameSize;
         while ((signed char)(*dst++ = *src++) != 0) {
             if (--count <= 0) {
                 dst[-1] = 0;
@@ -956,10 +956,10 @@ extern "C" void splitResourcePath(char *arg0, int arg1, char *arg2, int arg3, ch
             }
         }
     } else {
-        *arg0 = 0;
-        src = arg4;
-        dst = arg2;
-        count = arg3;
+        *dirOut = 0;
+        src = path;
+        dst = nameOut;
+        count = nameSize;
         while ((signed char)(*dst++ = *src++) != 0) {
             if (--count <= 0) {
                 dst[-1] = 0;
