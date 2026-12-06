@@ -2337,42 +2337,51 @@ extern f32 lbl_8055A02C;
 extern f32 lbl_80561788;
 extern f32 lbl_805617B4;
 #pragma scheduling invalid_target
-extern "C" void recordTreeRunBonusEvent(void *arg0, void *arg1, s32 arg2, u32 arg3) {
-    if (!(*(f32*)((u8*)arg1 + 0x25d4) > (lbl_805617B4 * lbl_8055A02C))) {
+/* Records an incoming bonus event of the tree-run tracker in its 8-slot recent-event
+   table (tracker + 0x26C: id, time, armed flag): ignore the event while the tracker has
+   not started or the player is below 4/9 of full speed, ignore it when the same event id
+   was already recorded in the last 5 s, otherwise overwrite the oldest slot with the id,
+   the current game time and whether another slot already carries this frame's time. */
+extern "C" void recordTreeRunBonusEvent(void *tracker, void *player, s32 eventType, u32 eventId) {
+#define sFullSpeed lbl_8055A02C /* .sdata: 100 */
+#define sMinSpeedFraction lbl_805617B4 /* .sdata2: 4/9 of full speed */
+#define sRepeatWindow lbl_80561788 /* .sdata2: 5 s, how long a repeat id is ignored */
+#define sSameFrameEps lbl_80558DC4 /* .sdata2: 2^-23, "same frame" tolerance */
+    if (!(*(f32*)((u8*)player + 0x25d4) > (sMinSpeedFraction * sFullSpeed))) {
         return;
     }
-    if (arg2 != 0x3eb) {
+    if (eventType != 0x3eb) {
         return;
     }
-    if (*((u8*)arg0 + 0x2d1)) {
+    if (*((u8*)tracker + 0x2d1)) {
         return;
     }
     f32 now = sCurrentGameTime;
     struct Slot {
-        u32 id;
-        f32 time;
-        u8 flag;
+        u32 id;    /* bonus event id recorded here */
+        f32 time;  /* game time it was recorded at */
+        u8 flag;   /* 0: just recorded, 1: already re-armed for scoring */
     };
-    Slot* slots = (Slot*)((u8*)arg0 + 0x26c);
-    s32 found = 0;
+    Slot* slots = (Slot*)((u8*)tracker + 0x26c);
+    s32 recordedThisFrame = 0;
     for (s32 i = 0; i < 8; i++) {
-        if ((f32)__fabs(slots[i].time - now) <= lbl_80558DC4[0]) {
-            found = 1;
+        if ((f32)__fabs(slots[i].time - now) <= sSameFrameEps[0]) {
+            recordedThisFrame = 1;
         }
         u32 id = slots[i].id;
-        if (id == arg3 && (now - slots[i].time) < lbl_80561788) {
+        if (id == eventId && (now - slots[i].time) < sRepeatWindow) {
             return;
         }
     }
-    Slot* best = 0;
+    Slot* oldest = 0;
     for (s32 i = 0; i < 8; i++) {
-        if (best == 0 || slots[i].time < best->time) {
-            best = &slots[i];
+        if (oldest == 0 || slots[i].time < oldest->time) {
+            oldest = &slots[i];
         }
     }
-    best->time = now;
-    best->flag = found;
-    best->id = arg3;
+    oldest->time = now;
+    oldest->flag = recordedThisFrame;
+    oldest->id = eventId;
 }
 // lbl_80558DC4 is the "has this float moved at all" tolerance; sCurrentGameTime is
 // the running game clock, saved here as the tracker's start time.
