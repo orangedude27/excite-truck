@@ -4389,8 +4389,8 @@ extern "C" s32 lbl_802FAA40[3];
 extern "C" u8 lbl_80559D8C, lbl_80559D94, lbl_80559D98, lbl_80559D9C;
 extern "C" f32 lbl_805615B4;
 #pragma push
-#pragma optimize_for_size on
-#pragma scheduling invalid_target
+#pragma scheduling on
+#pragma optimize_for_size off
 extern "C" void fn_80143DC8(void *arg0) {
     union Word { s32 i; void *p; } stack[95];
     register u8 *obj;
