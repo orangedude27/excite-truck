@@ -7690,7 +7690,7 @@ retry:
     return 0;
 }
 #pragma pop
-extern "C" s32 readFat16ClusterEntry(void *stream, s32 sampleIndex, s32 *outSample) {
+/* Read the 16-bit FAT cluster entry at `sampleIndex` from the volume's FAT stream, byte-swapped to host order, retrying through the feed callback when the reader needs more data. */ extern "C" s32 readFat16ClusterEntry(void *stream, s32 sampleIndex, s32 *outSample) {
     u16 sampleValue;
     u32 blockIndex;
     u16 blockOffset;
