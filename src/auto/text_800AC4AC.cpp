@@ -12052,7 +12052,7 @@ done:
             return VF_ERR_IN_USE;
         }
     }
-    unmount_result = fn_800B5B94(vol, force);
+    unmount_result = unmountVolume(vol, force);
     if ((unmount_result != 0) && (result == 0)) {
         result = 1;
         VF_LAST_ERROR = unmount_result;
