@@ -11,8 +11,8 @@ extern char *fn_80016544(s32);
 extern s32 *fn_8001675C(s32, s32);
 extern s32 fn_80016804(s32, s32);
 extern s32 fn_80137C74(void);
-extern char lbl_80558A08[];
-extern char lbl_80558A10[];
+extern char lbl_80558A08[8];
+extern char lbl_80558A10[1];
 extern f32 lbl_805601F0;
 
 typedef struct ListEntry_80009DC8 {
