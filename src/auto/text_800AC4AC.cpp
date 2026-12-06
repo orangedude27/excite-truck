@@ -6784,7 +6784,7 @@ static inline s32 fn_800AE3A8FindCluster(void *arg0, s32 arg1, s32 arg2, u32 *ar
 }
 /* Resolve a cluster in a FAT chain for the given index and update the file's
  * cluster cache; on an invalid mode-1 chain, reports no cluster. */
-extern "C" s32 fn_800AE3A8(void *fileInfo, s32 startCluster, s32 clusterIndex, u32 *outCluster) {
+extern "C" s32 VFiPFFAT_GetClusterSpecifiedMode2(void *fileInfo, s32 startCluster, s32 clusterIndex, u32 *outCluster) {
     u32 *state = *(u32 **)((u8 *)fileInfo + 8);
     u8 *fatInfo = *(u8 **)((u8 *)fileInfo + 0x34);
     u32 mode = *state;
@@ -6845,7 +6845,7 @@ extern "C" s32 VFiPFFAT_GetClusterSpecified(void *, u32, u32, u32 *);
         u32 clustersNeeded = roundedUnits / unitCount;
         s32 remB = roundedUnits - clustersNeeded * unitCount;
         u32 sectorCount = clustersNeeded + (remB != 0);
-        status = fn_800AE3A8(fileInfo, (s32)shiftedOffset, (s32)sectorCount, (u32 *)&resolvedCluster);
+        status = VFiPFFAT_GetClusterSpecifiedMode2(fileInfo, (s32)shiftedOffset, (s32)sectorCount, (u32 *)&resolvedCluster);
         if (status == 0)
             goto cluster_result;
         return status;
