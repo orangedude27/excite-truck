@@ -1099,10 +1099,10 @@ void fn_800109E4(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
 
 extern void fillVertex(void *, s32, f32, f32, f32, f32, f32);
 extern void DrawList_SubmitTriangles(void *, s32, u16 *, s32);
-struct IndexList802ED748 {
+struct QuadIndexList {
     u16 idx[6];
 };
-extern struct IndexList802ED748 quadIndexList;
+extern struct QuadIndexList quadIndexList;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -1111,7 +1111,7 @@ void drawGradientQuad(f32 left, f32 top, f32 width, f32 height, s32 colorTop, s3
     /* Build four colored/textured vertices for an axis-aligned quad and submit
      * them as two triangles using the shared index list. */
     struct Frame {
-        struct IndexList802ED748 indices;
+        struct QuadIndexList indices;
         u8 pad[4];
         f32 topLeft[6];
         f32 topRight[6];
