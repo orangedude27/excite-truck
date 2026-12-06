@@ -2559,10 +2559,11 @@ struct StageVec {
 #pragma inline_depth(8)
 #pragma opt_propagation on
 #pragma opt_common_subs on
+#pragma optimize_for_size on
 extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
 {
-  s32 count;
   s32 i;
+  s32 count;
   u8 *item;
   f32 *dst;
 
