@@ -77,7 +77,7 @@ u32 sStickZeroedMask;
 u32 sProbeFailMask;
 u32 lbl_8055DB04;
 u32 sProbeDoneMask;
-u32 lbl_8055DB0C;
+u32 sRecalibrateMask;
 u32 lbl_8055DB10;
 u32 lbl_8055DB14;
 u32 lbl_8055DB18[2];
@@ -189,8 +189,8 @@ void padTypeCallback(s32 chan, u32 type) {
     (void)chan;
     resetChan = sProbeChan;
     chanBit = PAD_CHAN0_BIT >> resetChan;
-    recalibrate = lbl_8055DB0C & chanBit;
-    lbl_8055DB0C &= ~chanBit;
+    recalibrate = sRecalibrateMask & chanBit;
+    sRecalibrateMask &= ~chanBit;
     rc = TRUE;
     if (type & 0x0F) {
         sProbeChan = __cntlzw(lbl_8055DB10);
@@ -259,7 +259,7 @@ BOOL fn_800567BC(u32 mask) {
     lbl_8055DB14 &= ~mask;
     sStickZeroedMask &= ~mask;
     if (sPadSpec == 4) {
-        lbl_8055DB0C |= mask;
+        sRecalibrateMask |= mask;
     }
     SIDisablePolling(disable);
     if (sProbeChan == 32) {
@@ -286,7 +286,7 @@ BOOL fn_800568C4(u32 chanMask) {
     lbl_8055DB14 &= ~chanMask;
     sStickZeroedMask &= ~chanMask;
     if (((*(volatile u8*)0x800030E3) & 0x40) == 0) {
-        lbl_8055DB0C |= chanMask;
+        sRecalibrateMask |= chanMask;
     }
     SIDisablePolling(pollingMask);
     if (sProbeChan == 32) {
@@ -333,7 +333,7 @@ BOOL fn_800569D0(void) {
     if (lbl_8055DB2C) {
         time = OSGetTime();
         *(u16*)0x800030E0 = ((time & 0xFFFFLL) + ((time >> 16) & 0xFFFFLL) + ((time >> 32) & 0xFFFFLL) + ((time >> 48) & 0xFFFFLL)) & 0x3FFF;
-        lbl_8055DB0C = 0xF0000000;
+        sRecalibrateMask = 0xF0000000;
     }
     id = (*(u16*)0x800030E0 & 0x3FFF) << 8;
     lbl_8038F0C0[0] = id | 0x4D000000;
