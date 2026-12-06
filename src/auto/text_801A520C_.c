@@ -18,7 +18,7 @@ void fn_8018381C(void);
 extern float lbl_805623C8, lbl_805623EC, lbl_805623F4, lbl_805623F8, lbl_805623FC, lbl_80562400;
 extern int lbl_8055E3C4;
 extern char lbl_80333C20[];
-extern int lbl_80435050[];
+extern int gControllerConfig[];
 extern void claimWallContact(void *, unsigned int, void *, void *);
 extern void Abend_Log(const char *, ...);
 int fn_801E9E30(void *, int *, int *);

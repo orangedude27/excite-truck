@@ -15,7 +15,7 @@ extern int isKeyPressed(unsigned char);
 extern float lbl_80562470;
 extern char lbl_8055A850;
 extern void *findInputBinding(const char *);
-extern int lbl_80435050[]; /* 4 controller configs of 0x64 bytes, reset by the caller's flag */
+extern int gControllerConfig[]; /* 4 controller configs of 0x64 bytes, reset by the caller's flag */
 typedef struct Rec_801A7A5C { float f[8]; unsigned char b[0x20]; int w[8]; unsigned char c; } Rec_801A7A5C;
 #define CB4_801A7A5C(n) dst->b[n] = src->b[n]; dst->b[n+1] = src->b[n+1]; dst->b[n+2] = src->b[n+2]; dst->b[n+3] = src->b[n+3];
 typedef struct Rec2_801A7A5C {
@@ -175,7 +175,7 @@ extern char lbl_8055E5D4;
     unsigned int buttonMask;
 
     if (reloadControllers != 0) {
-        controllerConfig = (char *)lbl_80435050;
+        controllerConfig = (char *)gControllerConfig;
         controller = 0;
         do {
             memset(controllerConfig, 0, 0x64);
@@ -347,7 +347,7 @@ static inline void copy_recs_801A7A5C(Rec_801A7A5C *src, Rec_801A7A5C *dst, char
 }
 void fn_801A7A5C(void)
 {
-  char *base = (char *) lbl_80435050;
+  char *base = (char *) gControllerConfig;
   register Tail_801A7A5C *tail = (Tail_801A7A5C *) (base + 0x320);
   float zero = 0.0f;
   Rec_801A7A5C *src;
@@ -646,7 +646,7 @@ float fn_801A7F98(input)
 int *input;
 {
     /* Return the normalized (0..1) value of an input binding. input[0] is the
-     * binding type, input[1] selects a 0x64-byte control record in lbl_80435050
+     * binding type, input[1] selects a 0x64-byte control record in gControllerConfig
      * and input[2] is the axis/key/bit within it. Analog types read the record's
      * eight floats (clamped to zero or remapped as 0.5*(1 +/- value)); digital
      * types return the 1.0/0.0 constants lbl_8056246C / lbl_80562458. */
@@ -655,7 +655,7 @@ int *input;
     float value;
     if (controlExists(input) == 0)
         return lbl_80562458;
-    entry = (unsigned char *)lbl_80435050 + input[1] * 0x64;
+    entry = (unsigned char *)gControllerConfig + input[1] * 0x64;
     axes = (float *)entry;
     switch (input[0]) {
     case 2: /* analog axis: the record's eight floats, selected by input[2] */
@@ -769,14 +769,14 @@ float fn_801A85E8(void *arg0) {
     unsigned char copyB0, copyB1;
     unsigned int copyW0, copyW1;
 
-    base = (char *)lbl_80435050;
+    base = (char *)gControllerConfig;
     if (*(int *)arg0 == 1)
         return lbl_80562458;
 
     index = *(int *)((char *)arg0 + 4);
     row = (struct Row *)(base + index * 0x64);
     snapshot = *row;
-    output = (struct Row *)((char *)lbl_80435050 + index * 0x64);
+    output = (struct Row *)((char *)gControllerConfig + index * 0x64);
     sourceBase = (volatile char *)base + 0x190;
     source = (struct Row *)(sourceBase + index * 0x64);
     row->floats[0] = *(volatile float *)(sourceBase + index * 0x64);
@@ -1024,12 +1024,12 @@ int result;
 if (*(const int *)arg0 == 1)
 return 0;
 
-base = (volatile char *)lbl_80435050;
+base = (volatile char *)gControllerConfig;
 index = *(const int *)((const char *)arg0 + 4);
 row = (struct Row *)(base + index * 0x64);
 snapshot = *row;
 output = (struct Row *)(base + index * 0x64);
-sourceBase = (volatile char *)lbl_80435050 + 0x190;
+sourceBase = (volatile char *)gControllerConfig + 0x190;
 source = (struct Row *)(sourceBase + index * 0x64);
 row->floats[0] = *(volatile float *)(sourceBase + index * 0x64);
 output->floats[1] = source->floats[1];
@@ -1206,7 +1206,7 @@ done:
  * device index, axis/button code) exists on that device, using the per-device
  * axis and button presence masks held in the control-state table. */
 int controlExists(int *__restrict control) {
-#define gControlState lbl_80435050
+#define gControlState gControllerConfig
 #define sUnhandledAxisMsg lbl_80334EE0
 #define Panic Abend_Panic
     struct ControlFlags {
