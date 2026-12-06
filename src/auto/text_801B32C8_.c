@@ -19,7 +19,7 @@ extern "C" static inline void callPrevDtorCpp_801B3BD4(void *p) {
 extern f32 sCurrentGameTime;
 extern f32 lbl_80562630;
 extern f32 lbl_80562650;
-extern s32 lbl_802F9630[39];
+extern const s32 lbl_802F9630[39];
 extern void fn_80128670(s32);
 extern void fn_80128668(void*);
 extern void __array_delete(void*, void*, s32, s32);
@@ -647,8 +647,8 @@ extern "C" void fn_801B3E24(void *arg0, void *arg1, void *arg2, s32 arg3, s32 ar
     f32 y;
     f32 x;
     f32 zero;
-    f32 maximum;
     f32 product;
+    f32 maximum;
     s32 index;
     volatile f32 unused[3];
 
