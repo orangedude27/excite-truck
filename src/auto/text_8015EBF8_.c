@@ -738,7 +738,7 @@ s32 fn_8015F848(f32 *arg0, f32 farg0)
 
 extern long lbl_8055E2A8;
 extern float lbl_8056180C;
-void fn_8015F92C(float *spectrum, float limit)
+void expandSpectrumAroundMin(float *spectrum, float limit)
 {
   #pragma scheduling off
   #pragma opt_propagation off
@@ -988,7 +988,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
             fn_801602D4(table, (int *)&sp30, sp50, sp8, lim);
         }
         t26 = fn_8015F848((f32 *)table, lim);
-        f1 = ((f32 (*)(f32 *, f32))fn_8015F92C)((f32 *)table, lim);
+        f1 = ((f32 (*)(f32 *, f32))expandSpectrumAroundMin)((f32 *)table, lim);
         if (t26 != 0) {
             if (arg3 != 0) {
                 hp = table;
