@@ -7881,7 +7881,7 @@ extern "C" s32 readFat32ClusterEntry(void *context, s32 clusterIndex, s32 *outEn
     if (flags & 0x80)
         retryCount = flags & 7;
 loop:
-    readResult = fn_800B5260(fatContext, &entryValue, sector, byteOffset, 4);
+    readResult = VFiPFCACHE_ReadPage(fatContext, &entryValue, sector, byteOffset, 4);
     if (readResult == 0x1000) {
         s32 (*retryCallback)(void *) =
             *(s32 (**)(void *))((u8 *)fatContext + 0x1FC0);
