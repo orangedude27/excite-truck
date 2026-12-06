@@ -479,7 +479,7 @@ extern char lbl_802FBF80[];
 #pragma push
 #pragma dont_inline on
 /* Confirm callback of the four-entry game-loop menu (registered with the menu by
- * fn_8000D000(fn_8000B42C, fn_8000B3B4, entry); handleMenuInput/handleMenuInputAlternate call it
+ * fn_8000D000(handleGameLoopMenuConfirm, fn_8000B3B4, entry); handleMenuInput/handleMenuInputAlternate call it
  * with the highlighted entry, or with 0 when the menu is cancelled).
  *
  * Entry 1 restarts the run -- physics first, then the participant flags and the
@@ -489,7 +489,7 @@ extern char lbl_802FBF80[];
  * are stubs that answer 0, so the restart path always takes its first branch and
  * the "ignoring mp client 'restart' request" log is dead code.
  * Always answers 1, which keeps the menu's "still selecting" flag cleared. */
-int fn_8000B42C(int entry) {
+int handleGameLoopMenuConfirm(int entry) {
 #define MENU_NONE        0
 #define MENU_RESTART     1
 #define MENU_AUDIO_HOOKS 2
@@ -552,7 +552,7 @@ int fn_8000B53C(int arg0) {
 int fn_8000B5A8(int event, int param) {
     /* Handle a UI/menu event: for event 2 with param 0x58 or 0x0D, switch to
      * state 0x18 and install AXFX hook fn_8000B53C, returning 1; otherwise
-     * apply state 1 with callbacks fn_8000B42C/fn_8000B3B4 when lbl_8055D3EC
+     * apply state 1 with callbacks handleGameLoopMenuConfirm/fn_8000B3B4 when lbl_8055D3EC
      * is set, or restore lbl_8055D3DC, and return whether event is 5. */
     if (event == 2 && (param == 0x58 || param == 0xd)) {
         ((void (*)(int))fn_8000ADE0)(0x18);
@@ -561,7 +561,7 @@ int fn_8000B5A8(int event, int param) {
     }
     if (lbl_8055D3EC != 0) {
         ((void (*)(int))fn_8000ADE0)(1);
-        fn_8000D000((void *)fn_8000B42C, (void *)fn_8000B3B4, 2);
+        fn_8000D000((void *)handleGameLoopMenuConfirm, (void *)fn_8000B3B4, 2);
     } else {
         ((void (*)(int))fn_8000ADE0)(lbl_8055D3DC);
     }
@@ -626,7 +626,7 @@ event_1b:
     if (Sound_isActive() == 0 &&
         fn_801E8838() == 0 &&
         fn_800075A0(playerIndex) != 0) {
-        fn_8000D000((void *)fn_8000B42C, (void *)fn_8000B3B4, 0);
+        fn_8000D000((void *)handleGameLoopMenuConfirm, (void *)fn_8000B3B4, 0);
         fn_8000ADE0(1);
     }
     goto done;
@@ -771,7 +771,7 @@ void GameLoop_handleHomeAndKeys(void) {
         gCurrentState == (void *)gGameStateTable) {
         value = fn_8000D764();
         if (value != -1) {
-            fn_8000D048((void *)fn_8000B42C, (void *)fn_8000B3B4, 0);
+            fn_8000D048((void *)handleGameLoopMenuConfirm, (void *)fn_8000B3B4, 0);
             fn_8000ADE0(1);
             gLastStateTick = value;
         }

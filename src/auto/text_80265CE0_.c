@@ -43,12 +43,12 @@ void fn_80265D48(void) {}
  * start of each main-loop iteration (fn_80004E20); this build leaves it empty. */
 void fn_80265D4C(void) {}
 
-/* No-op MP-client stub: called from the restart menu's "stop" path (fn_8000B42C)
+/* No-op MP-client stub: called from the restart menu's "stop" path (handleGameLoopMenuConfirm)
    when the client wants a restart but is not running; this build has no MP client. */
 void fn_80265D50(void) {}
 
 /* No-op MP-client stub taking a mode/flags argument (called with 2 from the
-   game-loop restart menu in fn_8000B42C); this build has no MP client. */
+   game-loop restart menu in handleGameLoopMenuConfirm); this build has no MP client. */
 void fn_80265D54(int mode) {
 }
 
