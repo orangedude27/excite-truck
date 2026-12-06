@@ -3748,11 +3748,11 @@ extern "C" s32 fn_800A98B8(void *volumeContext, s32 pathId, s32 outputIndexByte,
     *(s32 *)((u8 *)outputInfo + 0x14) = zero;
 
     if ((u32)getStrPosCode(scratch) == 1U) {
-        ((void (*)(void *, void *, void *))fn_800B4BD8)(
+        ((void (*)(void *, void *, void *))getNamesFromPathToken)(
             (u8 *)outputInfo + 0x1C, (void *)zero, scratch);
         *(s32 *)((u8 *)outputInfo + 0x14) |= 1;
     } else {
-        ((void (*)(void *, void *, void *))fn_800B4BD8)(
+        ((void (*)(void *, void *, void *))getNamesFromPathToken)(
             (u8 *)outputInfo + 0x1C, (u16 *)((u8 *)outputInfo + 0x444), scratch);
         *(s32 *)((u8 *)outputInfo + 0x14) |= 2;
     }
