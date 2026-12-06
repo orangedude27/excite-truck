@@ -192,7 +192,7 @@ extern unsigned int lookupTextureWidth(unsigned int);
 #pragma optimization_level 2
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-/* Compute 128-byte-aligned width, height and byte-span layout values for a texture/image descriptor, returning them through the output pointers. */ void calcImageBankSlotLayout(void *desc, int *outCombinedWidth, int *outCombinedPlusHeight, int *outAlignedWidthA, int *outCombinedPlusDoubleHeight, int *outTotalAlignedBytes, int *outWidthFactorMask, int *outHeightFactor, int unused) {
+/* Compute 128-byte-aligned width/height/byte-span layout values for one image bank slot, returned through the output pointers. */ /* Compute 128-byte-aligned width, height and byte-span layout values for a texture/image descriptor, returning them through the output pointers. */ void calcImageBankSlotLayout(void *desc, int *outCombinedWidth, int *outCombinedPlusHeight, int *outAlignedWidthA, int *outCombinedPlusDoubleHeight, int *outTotalAlignedBytes, int *outWidthFactorMask, int *outHeightFactor, int unused) {
     int alignedWidthA, alignedWidthB, alignedHeight, alignedDimC;
     int baseWidth, baseHeight;
     int widthFactorA, widthFactorB, heightFactor;
