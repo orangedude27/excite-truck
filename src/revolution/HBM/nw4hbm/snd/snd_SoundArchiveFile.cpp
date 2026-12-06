@@ -56,6 +56,8 @@ bool SoundArchiveFileReader::IsValidFileHeader(const void* soundArchiveData) {
     return true;
 }
 
+/* Points the reader's string table and the sound/player/group/bank name trees at the
+   given symbol block's string chunk. */
 void SoundArchiveFileReader::SetStringChunk(const void* stringChunk, u32 size) {
     NW4HBMAssertPointerNonnull_Line(stringChunk, 96);
     const SoundArchiveFile::SymbolBlock* symbolBlock = static_cast<const SoundArchiveFile::SymbolBlock*>(stringChunk);
