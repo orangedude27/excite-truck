@@ -59,7 +59,7 @@ extern int lbl_8055F6DC;
 extern int lbl_8055C880;
 extern float lbl_80564280, lbl_8056428C, lbl_8056429C, lbl_805642A4, lbl_805642BC, lbl_805642C0, lbl_805642C4, lbl_805642C8, lbl_805642D4, lbl_805642D8, lbl_805642DC, lbl_805642E0, lbl_805642E4, lbl_805642E8, lbl_805642EC;
 extern char sEngineFireSmokeName[];
-extern char lbl_80348B6C[];
+extern char sRadiatorSmokeName[];
 extern char sHeavyEngineSmokeName[];
 extern float lbl_8056427C, lbl_80564294, lbl_805642B4, lbl_805642B8, lbl_805642CC, lbl_805642D0;
 extern float lbl_80564298, lbl_80564284, lbl_805642AC, lbl_805642B0, lbl_80564300, lbl_80564314, lbl_80564318, lbl_8056431C, lbl_80564320, lbl_80564324;
@@ -1303,7 +1303,7 @@ int createRadiatorSmoke(int slot) {
     frame.sp9C = one;
     *(int *)((char *)slot + 4) =
         ((int (*)(int *, const char *, int))createParticleEffect)(
-            (int *)&frame.sp20, lbl_80348B6C, lbl_8055C880);
+            (int *)&frame.sp20, sRadiatorSmokeName, lbl_8055C880);
 }
 
 #pragma scheduling on
