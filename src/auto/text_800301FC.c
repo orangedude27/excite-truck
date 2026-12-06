@@ -41,7 +41,6 @@ extern volatile u32 lbl_8055D77C;
 extern volatile u32 lbl_8055D784;
 extern u32 lbl_8055D780;
 extern u32 AXOutputRingMode;
-extern u32 lbl_8055D75C;
 extern u8 lbl_8035F700[];
 extern u8 lbl_8035FB80[];
 extern u64 OSGetTime(void);
