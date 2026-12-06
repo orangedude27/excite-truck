@@ -69,7 +69,7 @@ struct UiMenuGroup {
     unsigned char gap3[4];
     void *hovered;     /* 0x448: widget the pointer is over (UiGroup_PointerMove) */
     void *pressed;     /* 0x44C: widget the pointer went down on (UiGroup_PointerDown) */
-    void *current;     /* 0x450: the widget the menu is on (fn_80218198) */
+    void *current;     /* 0x450: the widget the menu is on (UiGroup_SetCurrentWidget) */
     int originX;       /* 0x454: where the group is drawn; pointer coords are relative to it */
     int originY;       /* 0x458 */
     unsigned char gap4[0x38];
@@ -309,7 +309,7 @@ void fn_8021747C(void *menuGroup, void *callbackArg0, void *callbackArg1) {
     }
 }
 
-extern void fn_80218198(void *, void **);
+extern void UiGroup_SetCurrentWidget(void *, void **);
 extern int fn_80218214(void *, int, int);
 #pragma cplusplus on
 extern "C" void UiGroup_PointerDown(void *menuGroup, int screenX, int screenY) {
@@ -357,9 +357,9 @@ extern "C" void UiGroup_PointerDown(void *menuGroup, int screenX, int screenY) {
         *(void **)(groupBase + 0x44C) = widget;
         if (widget != 0 && widget->v24() != 0) {
             if (*(void **)(groupBase + 0x450) != widget)
-                fn_80218198(menuGroup, (void **)widget);
+                UiGroup_SetCurrentWidget(menuGroup, (void **)widget);
         } else {
-            fn_80218198(menuGroup, 0);
+            UiGroup_SetCurrentWidget(menuGroup, 0);
         }
         if (widget != 0) widget->v13(localX, localY);
     }
@@ -397,7 +397,7 @@ extern "C" void UiGroup_PointerUp(void *menuGroup, int screenX, int screenY) {
     *(void **)(groupBase + 0x44C) = 0;
 }
 #pragma cplusplus off
-void fn_80218198(void *, void **);
+void UiGroup_SetCurrentWidget(void *, void **);
 int fn_80218214(void *, int, int);
 #pragma scheduling invalid_target
 #pragma cplusplus on
@@ -420,7 +420,7 @@ extern "C" void UiGroup_PointerPress(void *menuGroup, int screenX, int screenY) 
         *(void **)(base + 0x44C) = widget;
         if (widget != 0 && *(void **)(base + 0x450) != widget) {
             if (widget->IsSelectable() != 0) {
-                fn_80218198(menuGroup, (void **)widget);
+                UiGroup_SetCurrentWidget(menuGroup, (void **)widget);
             }
         }
         if (widget != 0) {
@@ -672,7 +672,7 @@ loop:
         if (eligible != 0 &&
             widget->IsSelectable() != 0 &&
             widget->enabled != 0) {
-            fn_80218198(menuGroup, (void **)widget);
+            UiGroup_SetCurrentWidget(menuGroup, (void **)widget);
             return;
         }
     }
@@ -735,7 +735,7 @@ extern "C" void fn_80217AC0(void *menuGroup) {
         if (eligible != 0) {
             if (((Dummy *)widget)->f24() != 0 &&
                 *(unsigned char *)((char *)widget + 0x1B) != 0) {
-                fn_80218198(menuGroup, (void **)widget);
+                UiGroup_SetCurrentWidget(menuGroup, (void **)widget);
                 return;
             }
         }
@@ -1065,7 +1065,7 @@ void fn_8021818C(void *group) {
 
 #pragma cplusplus on
 /* UiMenuGroup_setCurrentWidget: change the menu group's currently selected widget (+0x450), notifying the previous widget via OnDeselected (+0x38) and the new widget via OnSelected (+0x34). */
-extern "C" void fn_80218198(void *menuGroup, void **widget) {
+extern "C" void UiGroup_SetCurrentWidget(void *menuGroup, void **widget) {
     void *prevWidget = ((struct UiMenuGroup *)menuGroup)->current;
     if (widget != prevWidget) {
         if (prevWidget != 0) {
@@ -1566,7 +1566,7 @@ extern "C" void fn_80218C98(void *parent, void **child, int arg2) {
     if (obj->v24() != 0 &&
         *(int *)(base + 0x450) == 0 &&
         *(unsigned char *)(base + 0xDE4) != 0) {
-        fn_80218198(parent, child);
+        UiGroup_SetCurrentWidget(parent, child);
     }
     *(int *)((char *)obj + 0x238) = fn_80216D14(arg2);
     *(void **)((char *)obj + 0x2C) = parent;
@@ -1610,7 +1610,7 @@ extern "C" void fn_80218D54(void *menu, int widgetId) {
         Obj *child = *(Obj **)(cursor + 0x30);
         if (child->v24() != 0 &&
             (*(Obj **)(cursor + 0x30))->v4() == widgetId) {
-            fn_80218198(menu, *(void ***)(base + i * 4 + 0x30));
+            UiGroup_SetCurrentWidget(menu, *(void ***)(base + i * 4 + 0x30));
             return;
         }
         cursor += 4;

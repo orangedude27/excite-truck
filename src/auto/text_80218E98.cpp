@@ -971,7 +971,7 @@ extern "C" void fn_80219440(void *self, s32 tag, void *data, s32 size) {
 #pragma dont_inline reset
 
 extern "C" void focusNextSelectableWidget(s32);
-extern void fn_80218198(s32, s32);
+extern void UiGroup_SetCurrentWidget(s32, s32);
 #pragma dont_inline on
 // Tab handler: advance the focus of the menu group this widget belongs to
 // (its pointer is held at +0x2C) to the next selectable widget.
@@ -982,7 +982,7 @@ extern "C" void focusNextWidget(void* widget) {
 
 // Clear the current selection on the menu screen (held at +0x2C) of this widget.
 extern "C" void fn_802194FC(void* widget) {
-    fn_80218198(*(s32*)((u8*)widget + 0x2C), 0);
+    UiGroup_SetCurrentWidget(*(s32*)((u8*)widget + 0x2C), 0);
 }
 
 extern "C" void fn_80217AC0(s32);
@@ -1612,7 +1612,7 @@ extern "C" void *fn_8021A808(void *object, s32 x, s32 y, s32 cursorId, s32 *curs
 extern "C" void *fn_8021D044(void *, s32, s32, s32, const char *, s32, s32, s32, s32);
 extern "C" s32 UIStyle_allocate(void *);
 extern "C" void fn_8021818C(s32);
-extern "C" void fn_80218198(s32, void *);
+extern "C" void UiGroup_SetCurrentWidget(s32, void *);
 /* Notify this widget of a state change, clear its bound value, and if its cursor still selects it, mark this widget as the current selection. */
 extern "C" void fn_8021A8A8(void *widget) {
     struct Dispatch {
@@ -1628,7 +1628,7 @@ extern "C" void fn_8021A8A8(void *widget) {
     ((Dispatch *)widget)->call(2, 0);
     fn_8021818C(*(s32 *)((u8 *)widget + 0x2C));
     if (*(s32 *)*(s32 **)((u8 *)widget + 0x254) == *(s32 *)((u8 *)widget + 0x258))
-        fn_80218198(*(s32 *)((u8 *)widget + 0x2C), widget);
+        UiGroup_SetCurrentWidget(*(s32 *)((u8 *)widget + 0x2C), widget);
 }
 
 extern "C" void fn_8021A910(void *arg0, s32 arg1) {
