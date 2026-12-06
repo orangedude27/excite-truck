@@ -73,7 +73,7 @@ char sProbeCmdB[4] = "B";
 BOOL sReprobeStarted;
 BOOL sPadCallback;
 u32 __PADSpec;
-u32 lbl_8055DAFC;
+u32 sStickZeroedMask;
 u32 lbl_8055DB00;
 u32 lbl_8055DB04;
 u32 lbl_8055DB08;
@@ -257,7 +257,7 @@ BOOL fn_800567BC(u32 mask) {
     lbl_8055DB10 |= mask;
     disable = lbl_8055DB10 & lbl_8055DB14;
     lbl_8055DB14 &= ~mask;
-    lbl_8055DAFC &= ~mask;
+    sStickZeroedMask &= ~mask;
     if (sPadSpec == 4) {
         lbl_8055DB0C |= mask;
     }
@@ -284,7 +284,7 @@ BOOL fn_800568C4(u32 chanMask) {
     lbl_8055DB10 |= chanMask;
     pollingMask = lbl_8055DB10 & lbl_8055DB14;
     lbl_8055DB14 &= ~chanMask;
-    lbl_8055DAFC &= ~chanMask;
+    sStickZeroedMask &= ~chanMask;
     if (((*(volatile u8*)0x800030E3) & 0x40) == 0) {
         lbl_8055DB0C |= chanMask;
     }
@@ -501,7 +501,7 @@ void fn_80056D5C(s32 chan, PADStatus* status, u32 data[2]) {
 
     if (((u32)(((u32*)(lbl_8038F080 + 0x30))[chan] & 0xffff0000)) == 0x09000000u &&
         ((status->button & 0x80) ^ 0x80) != 0) {
-        lbl_8055DAFC |= 0x80000000 >> chan;
+        sStickZeroedMask |= 0x80000000 >> chan;
         status->stickX = 0;
         status->stickY = 0;
         status->substickX = 0;
@@ -509,7 +509,7 @@ void fn_80056D5C(s32 chan, PADStatus* status, u32 data[2]) {
         return;
     }
 
-    lbl_8055DAFC &= ~(0x80000000 >> chan);
+    sStickZeroedMask &= ~(0x80000000 >> chan);
 
     {
         s32 off = chan * 12;
