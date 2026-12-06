@@ -1152,7 +1152,7 @@ check:
 typedef struct { unsigned int first, second; } Pair_80293BB4;
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
-void fn_80293BB4(void *effect, const float *position, const float *velocity, short entry) {
+void spawnTerrainChunk(void *effect, const float *position, const float *velocity, short entry) {
     /* Spawn a terrain-debris chunk in the "ter" ChunkSys effect: pick a random
      * velocity/state template from lbl_804B4030, copy it into the next free record
      * (stride 0x4C), then fill in the position, initial velocity, age, mode and
