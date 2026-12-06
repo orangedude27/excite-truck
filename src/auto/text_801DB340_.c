@@ -76,7 +76,7 @@ static inline void swap16idx(unsigned char *r, int c) {
 extern float fn_801DB514(float grid[4][4], void *, float, float);
 
 static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *arg4) {
-    int divX, divY, tileX, tileZ, remX, remZ;
+    int tileX, tileZ, remX, remZ;
     char *node;
     char *layer;
     unsigned char *type_p;
@@ -90,12 +90,10 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     if (*(int *)((char *)lbl_8055E990 + 0x10) == 0) {
         return fn_801DB348(x, y, out_h, out_type, arg4);
     }
-    divX = x / 32;
-    divY = y / 32;
-    tileX = divX - lbl_8055E99C;
-    remX = x - divX * 32;
-    remZ = y - divY * 32;
-    tileZ = divY - lbl_8055E9A0;
+    tileX = (x / 32) - lbl_8055E99C;
+    remX = x - (x / 32) * 32;
+    remZ = y - (y / 32) * 32;
+    tileZ = (y / 32) - lbl_8055E9A0;
     if (tileX < 0 || tileZ < 0) {
         node = 0;
     } else if (tileX >= 0x60 || tileZ >= 0x60) {
@@ -111,18 +109,18 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     if (node == 0) {
         return 0;
     }
-    h = *(float *)(node + 0) + *(float *)(node + 4) * (float)*(unsigned short *)((node + remZ * 2 + remX * 64) + 8);
+    h = *(float *)(node + 0) + *(float *)(node + 4) * (float)*(unsigned short *)(((node + remX * 64) + remZ * 2) + 8);
     next = *(int *)(node + 0x890);
     if (next >= 0) {
         layer = *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810;
         while (layer != 0) {
             next = *(int *)(layer + 0x80C);
-            h += terrainWeights[*(int *)(layer + 0x808)] * (*(float *)(layer + 0) + *(float *)(layer + 4) * (float)*(unsigned short *)(((remX * 64 + remZ * 2) + layer) + 8));
+            h += (*(float *)(layer + 0) + *(float *)(layer + 4) * (float)*(unsigned short *)(((remX * 64 + remZ * 2) + layer) + 8)) * terrainWeights[*(int *)(layer + 0x808)];
             layer = next >= 0 ? *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810 : 0;
         }
     }
-    type_p = *(unsigned char **)((char *)lbl_8055E990 + 0x30) + *(int *)(node + 0x810 + remZ * 4);
     sum = 0;
+    type_p = *(unsigned char **)((char *)lbl_8055E990 + 0x30) + *(int *)(node + 0x810 + remZ * 4);
     for (;;) {
         if (sum + type_p[1] > remX) {
             next = type_p[0];
