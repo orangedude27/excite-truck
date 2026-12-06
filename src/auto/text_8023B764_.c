@@ -434,6 +434,7 @@ struct ContestEntry {
 };
 
 #pragma cplusplus on
+/* Copy this contest's (or its event's) track name into the setup buffer and record which contest it is. */
 void setupContestTrack(void *setup, s32 eventId, s32 contestIdx) {
     /* A contest's parameter table object (ContestEntry+0x20): slot 0xC asks
      * whether the table holds an element, slot 0x14 reads one as a string. */
@@ -445,27 +446,27 @@ void setupContestTrack(void *setup, s32 eventId, s32 contestIdx) {
     };
     struct EventRecord *event = (struct EventRecord *)getEveRecord(eventId);
     struct ContestEntry *contest = (struct ContestEntry *)fn_80012870(eventId, contestIdx);
-    const char *source;
+    const char *trackName;
     s32 count;
     char *dest;
 
     /* The contest's own "track" element when its table has one, otherwise the
      * track its event was defined with. */
     if (((struct TableObject *)contest->table)->hasElement((const char *)&sTrackElementName) != 0) {
-        source = ((struct TableObject *)contest->table)->getString((const char *)&sTrackElementName);
+        trackName = ((struct TableObject *)contest->table)->getString((const char *)&sTrackElementName);
         count = 0x20;
         dest = (char *)setup;
-        while ((s8)(*dest++ = *source++) != 0) {
+        while ((s8)(*dest++ = *trackName++) != 0) {
             if (--count <= 0) {
                 dest[-1] = 0;
                 break;
             }
         }
     } else {
-        source = event->track;
+        trackName = event->track;
         count = 0x20;
         dest = (char *)setup;
-        while ((s8)(*dest++ = *source++) != 0) {
+        while ((s8)(*dest++ = *trackName++) != 0) {
             if (--count <= 0) {
                 dest[-1] = 0;
                 break;
