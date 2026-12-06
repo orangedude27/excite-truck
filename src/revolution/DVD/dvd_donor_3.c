@@ -935,6 +935,8 @@ static void stateCoverClosed(void) {
     }
 }
 
+// OS alarm handler fired after a drive reset: spins the disc down on legacy drives, otherwise
+// invalidates the cached disc ID and re-runs the cover-closed command for the executing block.
 static void ResetAlarmHandler(OSAlarm* alarm, OSContext* ctx) {
 #pragma unused(alarm)
 #pragma unused(ctx)
