@@ -215,7 +215,7 @@ extern double lbl_80561930;
    Y-axis rotation by 2*pi*(phase + i/16) -- 22.5 degrees apart -- where phase
    advances with the frame timer (gFrameCount + lbl_8055E460). The trailing
    translate[] of each entry is left for fn_80168020 to fill per object. */
-void rebuildSpinMatrixTable(void) {
+/* Rebuilds the 16-entry Y-axis spin-matrix table at gSpinMatrixTable, one 22.5-degree step apart, with the phase advancing with the frame timer. */ void rebuildSpinMatrixTable(void) {
     extern unsigned char gSpinMatrixTable[];
     struct SpinMatrix *mtx;
     float s;
