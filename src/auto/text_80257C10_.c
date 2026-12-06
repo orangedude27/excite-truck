@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void runDescriptorUiFlow(int *, int, int, int, int, int, int, int, float);
+extern void runDescriptorUiFlow();
 extern int fn_8027A798(void);
 extern int lbl_802FA5F8[5];
 extern int lbl_80498E50[5];
