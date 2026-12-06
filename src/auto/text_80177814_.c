@@ -333,7 +333,7 @@ void fn_80177E14(void);
 void fn_801E1E64(void);
 void fn_801B24B8(void);
 void fn_801279D0(void);
-void fn_80178DBC(int, float);
+void setMorphAudioWeight(int, float);
 double sin(double);
 #pragma push
 #pragma processor 750
@@ -406,7 +406,7 @@ void fn_80177F40(void)
     if ((cur >= 0) && (cur < 0x4B))
     {
       float s = (float) sin(lbl_80561B54 * (lbl_80561B58 * sCurrentGameTime));
-      fn_80178DBC(cur, lbl_80561B5C + (lbl_80561B5C * s));
+      setMorphAudioWeight(cur, lbl_80561B5C + (lbl_80561B5C * s));
     }
     fn_801B8BF4();
     if (fn_801C5B60() == 0)
@@ -1014,7 +1014,7 @@ void fn_80178CAC(void *carA, void *carB)
 }
 /* Stores weight at index in both parallel tables: lbl_804305D4 here and
    terrainWeights through fn_801DCEC8. */
-void fn_80178DBC(int index, float weight) {
+void setMorphAudioWeight(int index, float weight) {
     lbl_804305D4[index] = weight;
     fn_801DCEC8(index, weight);
 }

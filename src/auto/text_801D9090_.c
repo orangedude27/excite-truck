@@ -93,7 +93,7 @@ struct DtbTable {
 extern unsigned char lbl_8055E968;
 extern void *lbl_8055E96C;
 extern float lbl_80562B2C;
-extern void fn_80178DBC(int, float);
+extern void setMorphAudioWeight(int, float);
 extern void applyMorphGroupWeight(void *, float);
 extern void fireActionSequenceGroup(s32);
 extern void fn_801D77E8(s32);
@@ -624,7 +624,7 @@ void applyMorphGroupWeight(void *arg0, float weight) {
     while (node != 0) {
         end = *(float *)((char *)node + 4);
         start = *(float *)node;
-        fn_80178DBC(*(int *)((char *)node + 8), start + weight * (end - start));
+        setMorphAudioWeight(*(int *)((char *)node + 8), start + weight * (end - start));
         node = *(void **)((char *)node + 0xC);
     }
 }
@@ -632,7 +632,7 @@ void applyMorphGroupWeight(void *arg0, float weight) {
 extern unsigned char lbl_8055E968;
 extern float lbl_80562B2C;
 extern int strcmp(const char *, const char *);
-extern void fn_80178DBC(int, float);
+extern void setMorphAudioWeight(int, float);
 extern void applyMorphGroupWeight(void *, float);
 /* Returns 1 if the morph group's morph-region list contains a node whose region id matches `regionId`. */
 int fn_801D9B28(void *group, int regionId) {

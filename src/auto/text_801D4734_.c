@@ -129,7 +129,7 @@ extern int lbl_8055E3C4;
 extern double lbl_80562B18;
 extern float lbl_80562AE0;
 extern void applyMorphGroupWeight(void *, float);
-extern void fn_80178DBC(int, float);
+extern void setMorphAudioWeight(int, float);
 extern char lbl_804422F0[];
   extern float lbl_80562ADC;
   __declspec(section ".rodata") extern float lbl_80558DC4;
@@ -3045,7 +3045,7 @@ void fn_801D7D20(void *arg0) {
     #define kBlendMax lbl_80562AE0         /* 1.0f: upper bound on the blend */
     #define kBlendMin lbl_80562ADC         /* 0.0f: lower bound / int->float bias */
     #define ApplyGroupWeight applyMorphGroupWeight
-    #define SetAudioParam fn_80178DBC
+    #define SetAudioParam setMorphAudioWeight
     struct WorldMorphAse *binding = (struct WorldMorphAse *)arg0;
     int elapsed;
     void *group;
@@ -3095,12 +3095,12 @@ void fn_801D7E3C(int binding) {
 }
 
 extern void applyMorphGroupWeight(void *, float);
-extern void fn_80178DBC(int, float);
+extern void setMorphAudioWeight(int, float);
 /* Restores an audio/parameter binding to its saved base value if the slot is active,
  * not already applied, and has a value to restore. */
 void fn_801D7E54(void *arg0) {
 #define ApplyGroupWeight applyMorphGroupWeight
-#define SetAudioParam fn_80178DBC
+#define SetAudioParam setMorphAudioWeight
     void *targetGroup;
     float baseValue;
     if (*(int *)((char *)arg0 + 0x28) != 0) {
