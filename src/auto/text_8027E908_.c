@@ -882,14 +882,18 @@ static inline int fn_8027F834_find(void **p, void *value, int count) {
    the selection when it was the selected widget, mark it destroyed (state24 = 1)
    and, when the flag is above 0, hand its memory back to the allocator. */
 void *destroyEbiListItem(struct EbiListItem *widget, int freeMemory) {
-    int index, count;
+    /* Destructor (vtable slot 0) of an ebi record-list item: give the widget back its
+       plain vtable, drop it from the live-widget list (swap-with-last, then shrink) and
+       from the current-selection slot, clear the flags the list walks, mark it
+       destroyed (state 1) and, when asked to, hand its memory back to the allocator. */
+    int slot, count;
     if (widget != 0) {
         widget->vtable = WIDGET_VTABLE;
         if (SELECTED_WIDGET == (unsigned int)widget) SELECTED_WIDGET = 0;
-        index = fn_8027F834_find(WIDGET_LIST.items, widget, WIDGET_LIST.count);
-        if (index != -1 && index >= 0 && index < (count = *(volatile int *)&WIDGET_LIST.count)) {
-            if (index != count - 1)
-                WIDGET_LIST.items[index] = WIDGET_LIST.items[count - 1];
+        slot = fn_8027F834_find(WIDGET_LIST.items, widget, WIDGET_LIST.count);
+        if (slot != -1 && slot >= 0 && slot < (count = *(volatile int *)&WIDGET_LIST.count)) {
+            if (slot != count - 1)
+                WIDGET_LIST.items[slot] = WIDGET_LIST.items[count - 1];
             *(volatile int *)&WIDGET_LIST.count = *(volatile int *)&WIDGET_LIST.count - 1;
         }
         if (widget != 0) {
