@@ -59,41 +59,41 @@ extern const char sItemNameFormat[3];
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 /* Look up an MRJT item's value by name in the sound archive (uses first token unless the requested name contains a space). */
-int findMRJTItemValue(void *archiveCtx, const char *requestedName, void **outValue) {
-    void *itemValue;
-    void *itemName;
-    int nameBuf[16];
+/* Find the MRJT sound-archive item whose name matches requestedName (case-insensitively, compared on the first whitespace-delimited token unless requestedName itself contains a space) and store its value pointer in outValue; returns 1 on success, 0 when there is no such item. */ int findMRJTItemValue(void *archiveCtx, const char *requestedName, void **outValue) {
+    void *itemValuePtr;
+    void *itemNamePtr;
+    int nameBuffer[16];
     BOOL hasSpace;
-    int index;
+    int itemIndex;
     register int zero;
 
     zero = 0;
-    itemValue = (void *)zero;
-    itemName = (void *)zero;
+    itemValuePtr = (void *)zero;
+    itemNamePtr = (void *)zero;
     hasSpace = strchr(requestedName, ' ') != 0;
-    for (index = 0; getMRJTItemByIndex(archiveCtx, index, &itemName, &itemValue) != 0; index++) {
-        nameBuf[0] = zero;
-        nameBuf[1] = zero;
-        nameBuf[2] = zero;
-        nameBuf[3] = zero;
-        nameBuf[4] = zero;
-        nameBuf[5] = zero;
-        nameBuf[6] = zero;
-        nameBuf[7] = zero;
-        nameBuf[8] = zero;
-        nameBuf[9] = zero;
-        nameBuf[10] = zero;
-        nameBuf[11] = zero;
-        nameBuf[12] = zero;
-        nameBuf[13] = zero;
-        nameBuf[14] = zero;
-        nameBuf[15] = zero;
+    for (itemIndex = 0; getMRJTItemByIndex(archiveCtx, itemIndex, &itemNamePtr, &itemValuePtr) != 0; itemIndex++) {
+        nameBuffer[0] = zero;
+        nameBuffer[1] = zero;
+        nameBuffer[2] = zero;
+        nameBuffer[3] = zero;
+        nameBuffer[4] = zero;
+        nameBuffer[5] = zero;
+        nameBuffer[6] = zero;
+        nameBuffer[7] = zero;
+        nameBuffer[8] = zero;
+        nameBuffer[9] = zero;
+        nameBuffer[10] = zero;
+        nameBuffer[11] = zero;
+        nameBuffer[12] = zero;
+        nameBuffer[13] = zero;
+        nameBuffer[14] = zero;
+        nameBuffer[15] = zero;
         if (!hasSpace)
-            sscanf((const char *)itemName, sItemNameFormat, (char *)nameBuf);
+            sscanf((const char *)itemNamePtr, sItemNameFormat, (char *)nameBuffer);
         else
-            strcpy((char *)nameBuf, (const char *)itemName);
-        if (stricmp((char *)nameBuf, requestedName) == 0) {
-            *outValue = itemValue;
+            strcpy((char *)nameBuffer, (const char *)itemNamePtr);
+        if (stricmp((char *)nameBuffer, requestedName) == 0) {
+            *outValue = itemValuePtr;
             return 1;
         }
     }
