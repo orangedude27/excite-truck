@@ -348,7 +348,7 @@ extern f32 lbl_80564958, lbl_80564968, lbl_8056496C;
 extern f64 lbl_80564960;
 #pragma push
 #pragma processor 750
-#pragma scheduling 603
+#pragma scheduling 750
 #pragma opt_common_subs off
 void fn_802A8A4C(s32 arg0, s32 arg1)
 {
@@ -371,6 +371,7 @@ void fn_802A8A4C(s32 arg0, s32 arg1)
   f32 z;
   f32 dt;
   f32 px, py, pz;
+  f32 r2;
   v[0] = a[3]; v[1] = a[5];
   scale = lbl_8056494C / ((f32) fn_8002F234((v[0] * v[0]) + (v[1] * v[1])));
   v[0] *= scale; v[1] *= scale;
@@ -383,16 +384,17 @@ void fn_802A8A4C(s32 arg0, s32 arg1)
     scale = lbl_8056494C / ((f32) fn_8002F234(length));
     d[0] *= scale; d[1] *= scale;
   }
-  dot = (v[0] * d[0]) + (v[1] * d[1]);
+  dot = (v[1] * d[1]) + (v[0] * d[0]);
   angle = fn_80287BC8(lbl_80564928, lbl_8056494C);
   t = a[6] * lbl_80564958;
   if ((length > (t * t)) && (dot > ((f32) cos(lbl_80564960))))
   {
     angle = lbl_80564928;
   }
+  r2 = a[6] * a[6];
   t = a[6] / lbl_80564968;
   t = t * t;
-  scale = (length - t) / ((a[6] * a[6]) - t);
+  scale = (length - t) / (r2 - t);
   scale = (lbl_8056494C < scale) ? (lbl_8056494C) : (scale);
   scale = (scale > lbl_80564928) ? (scale) : (lbl_80564928);
   angle = lbl_8055F8D4 * ((lbl_80564928 + (scale * (angle - lbl_80564928))) * (lbl_8056496C * a[7]));
@@ -402,10 +404,14 @@ void fn_802A8A4C(s32 arg0, s32 arg1)
   m[6] = s; m[7] = lbl_80564928; m[8] = c;
   transform_802A8A4C(m, (f32 *) (((u8 *) a) + 0xC), a + 3);
   PSVECNormalize(a + 3, a + 3);
-  scale = (length - lbl_80564928) / ((a[6] * a[6]) - lbl_80564928);
-  scale = (lbl_8056494C < scale) ? (lbl_8056494C) : (scale);
-  scale = (scale > lbl_80564928) ? (scale) : (lbl_80564928);
-  t = a[8] + (scale * (a[9] - a[8]));
+  {
+    f32 maxSpd = a[9];
+    f32 minSpd = a[8];
+    scale = (length - lbl_80564928) / ((a[6] * a[6]) - lbl_80564928);
+    scale = (lbl_8056494C < scale) ? (lbl_8056494C) : (scale);
+    scale = (scale > lbl_80564928) ? (scale) : (lbl_80564928);
+    t = minSpd + (scale * (maxSpd - minSpd));
+  }
   x = a[3] * t; y = a[4] * t; z = a[5] * t;
   px = a[0]; py = a[1]; pz = a[2];
   a[3] = x;
