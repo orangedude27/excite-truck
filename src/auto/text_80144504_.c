@@ -48,7 +48,7 @@ static inline void M33Cat(f32 *a, f32 *b, f32 *ab) {
 }
 
 extern void lbl_80336890(void);
-void fn_80144504(void **object) {
+void installBaseVtable(void **object) {
     /* Install the base-class vtable at the head of an object during construction. */
     #define sBaseVtable lbl_80336890
     *object = (void *)&sBaseVtable;
@@ -71,6 +71,7 @@ void fn_8014452C(f32 *m, f32 ax, f32 ay, f32 az)
   f32 c;
   int new_var2;
   f32 s;
+  f32 temp;
   c = cos(ax);
   s = sin(ax);
   {
@@ -80,9 +81,10 @@ void fn_8014452C(f32 *m, f32 ax, f32 ay, f32 az)
     m[1] = z;
     new_var2 = 3;
     m[new_var2] = z;
-    m[2] = -s;
-    m[4] = o;
+    temp = -s;
+    m[2] = temp;
     m[5] = (m[7] = z);
+    m[4] = o;
     m[6] = s;
     m[8] = c;
   }
@@ -254,7 +256,7 @@ void fn_80144CD0(float *out, float *vec, float (*m)[4])
   float a1 = ((0, m[0][3])) * x;
   float b1 = y * m[1][0];
   float b2 = y * m[1][3];
-  float o1 = a1 + b1;
+  float o1 = (0, a1 + b1);
   float z = vec[2] - m[2][3];
   float m5v = m[1][1];
   float c1 = z * m5v;
@@ -262,9 +264,9 @@ void fn_80144CD0(float *out, float *vec, float (*m)[4])
   float o0 = ((double) a0) + b0;
   float c0 = z * m[0][2];
   float c2 = z * m[2][0];
+  o2 += c2;
   o1 += c1;
   o0 = o0 + c0;
-  o2 += c2;
   out[1] = o1;
   out[0] = o0;
   out[2] = o2;
@@ -315,7 +317,7 @@ s32 fn_80144DCC(void) {
 }
 
 /* Default implementation of a virtual method of the class whose vtable is
- * lbl_80336890 -- the base-class vtable fn_80144504() stores at the head of an
+ * lbl_80336890 -- the base-class vtable installBaseVtable() stores at the head of an
  * object under construction.  This method sits at vtable offset 0x50 (the 19th
  * declared virtual); like most entries of that table it is an empty stub, so
  * derived objects that need behaviour here simply override it. */

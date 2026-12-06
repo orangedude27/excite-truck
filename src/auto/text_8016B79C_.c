@@ -46,7 +46,7 @@ extern "C" f32 lbl_8056199C;
 typedef struct PtrVec { void **data; s32 count; } PtrVec;
 extern s32 operatorNew(s32, const char *);
 extern char lbl_80330A90[];
-extern void fn_80144504(void **);
+extern void installBaseVtable(void **);
 extern void *fn_8016CEC0(void *, s32);
 extern void fn_8016CEFC(void *);
 extern void *initRingChallengeRoundState(void *);
@@ -484,7 +484,7 @@ extern "C" void *createRingChallengeMaster(void *setup) {
     u8 *master = (u8 *)operatorNew(0x1B4, lbl_803306D0 + 0x20);
     char *strings = lbl_803306D0;
     if (master != 0) {
-        fn_80144504((void **)master);
+        installBaseVtable((void **)master);
         *(void **)master = lbl_80330990;
         fn_8016D278(master + 4);
         constructRingSetController(master + 0x30);
