@@ -285,18 +285,42 @@ s32 fn_8000865C(void) {
 }
 #pragma dont_inline reset
 
+#pragma force_active on
+static char s_replayBssPad[0x20];
+#pragma force_active reset
+
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
 void fn_80008684(s32 arg0) {
+    typedef struct { const char *key; const char *text; u32 gen; } Msg;
+    typedef struct { s32 pad; s32 t1; s32 t2; } Timer;
+    typedef struct { s32 id; const char *btn; const char *lbl; } Entry;
+    typedef struct { s32 *data; s32 count; char pad[0x74]; } ReplayIdList;
+    static ReplayIdList s_idList;
+    static Timer s_timer;
+    static Msg s_m0, s_m1, s_m2, s_m3, s_m4, s_m5, s_m6, s_m7, s_m8;
+    static Entry s_table[7] = { { 1, 0, 0 } };
+    static char s_str0[] = "Replay:CAMERAS";
+    static char s_str1[] = "Replay:CHANGE_CAR";
+    static char s_str2[] = "Replay:PAUSE";
+    static char s_str3[] = "Replay:RESTART";
+    static char s_str4[] = "Replay:EXIT";
+    static char s_str5[] = "Replay:BASIC_OVERLAY";
+    static char s_str6[] = "Replay:ADVANCED_OVERLAY";
+    static char s_str7[] = "Replay:PAUSE_TITLE";
+    static char s_str8[] = "Replay:PLAY_TITLE";
+    static char s_str9[] = "prompt%d";
+    static char s_str10[] = "camera_type";
+    static char s_str11[] = "Replay:CAMERA_RIGHT";
+    static char s_str12[] = "Replay:CAMERA_LEFT";
+    static char s_str13[] = "Replay:CAMERA_UP";
+    static char s_str14[] = "Replay:CAMERA_DOWN";
+    static char s_str15[] = "Replay:CAMERA_DEFAULT";
     char sp50[0x40];
     char sp10[0x40];
     char sp8[8];
-    char *p31 = lbl_8034F3B0;
-    char *p30 = lbl_802FB8F0;
-    char *p28;
-    char *var_r26;
-    s32 *p9c;
+    Entry *var_r26;
     s32 temp_r0;
     f32 temp_f0;
     f32 temp_f31;
@@ -311,90 +335,84 @@ void fn_80008684(s32 arg0) {
 
     var_r29 = arg0;
     if (lbl_8055D374 != 0) {
-        p9c = (s32 *)(p31 + 0x9C);
-        temp_r0 = lbl_8055D380[1] - p9c[1];
+        temp_r0 = lbl_8055D380[1] - s_timer.t1;
         if (temp_r0 < 0x258) {
             var_f3 = lbl_805601B8;
             temp_f0 = (f32)temp_r0 / lbl_805601B4;
-            if (var_f3 >= temp_f0) {
-                var_f3 = temp_f0;
-            }
-            if (var_f3 <= lbl_805601BC) {
-                var_f3 = lbl_805601BC;
-            }
+            var_f3 = (var_f3 < temp_f0) ? var_f3 : temp_f0;
+            var_f3 = (var_f3 > lbl_805601BC) ? var_f3 : lbl_805601BC;
         } else {
             var_f3 = lbl_805601B8;
         }
-        if (lbl_8055D380[1] - p9c[2] < 0xBB8) {
+        if (lbl_8055D380[1] - s_timer.t2 < 0xBB8) {
             var_f3 = lbl_805601B8 - var_f3;
         }
         temp_f30 = lbl_805601BC;
         temp_f31 = lbl_805601C0 * var_f3;
         if ((s8)lbl_8055D388 == 0) {
-            fn_801312EC(p31 + 0xA8, p30 + 0x54);
+            fn_801312EC(&s_m0, s_str0);
             lbl_8055D388 = 1;
         }
         if ((s8)lbl_8055D389 == 0) {
-            fn_801312EC(p31 + 0xB4, p30 + 0x64);
+            fn_801312EC(&s_m1, s_str1);
             lbl_8055D389 = 1;
         }
         if ((s8)lbl_8055D38A == 0) {
-            fn_801312EC(p31 + 0xC0, p30 + 0x78);
+            fn_801312EC(&s_m2, s_str2);
             lbl_8055D38A = 1;
         }
         if ((s8)lbl_8055D38B == 0) {
-            fn_801312EC(p31 + 0xCC, p30 + 0x88);
+            fn_801312EC(&s_m3, s_str3);
             lbl_8055D38B = 1;
         }
         if ((s8)lbl_8055D38C == 0) {
-            fn_801312EC(p31 + 0xD8, p30 + 0x98);
+            fn_801312EC(&s_m4, s_str4);
             lbl_8055D38C = 1;
         }
         if ((s8)lbl_8055D38D == 0) {
-            fn_801312EC(p31 + 0xE4, p30 + 0xA4);
+            fn_801312EC(&s_m5, s_str5);
             lbl_8055D38D = 1;
         }
         if ((s8)lbl_8055D38E == 0) {
-            fn_801312EC(p31 + 0xF0, p30 + 0xC0);
+            fn_801312EC(&s_m6, s_str6);
             lbl_8055D38E = 1;
         }
         if ((s8)lbl_8055D38F == 0) {
-            fn_801312EC(p31 + 0xFC, p30 + 0xD8);
+            fn_801312EC(&s_m7, s_str7);
             lbl_8055D38F = 1;
         }
         if ((s8)lbl_8055D390 == 0) {
-            fn_801312EC(p31 + 0x108, p30 + 0xEC);
+            fn_801312EC(&s_m8, s_str8);
             lbl_8055D390 = 1;
         }
         if ((s8)lbl_8055D391 == 0) {
-            check_entry(p31 + 0xA8);
-            *(s32 *)(p30 + 8) = *(s32 *)(p31 + 0xA8 + 4);
-            check_entry(p31 + 0xB4);
-            *(s32 *)(p30 + 0x14) = *(s32 *)(p31 + 0xB4 + 4);
-            check_entry(p31 + 0xC0);
-            *(s32 *)(p30 + 0x20) = *(s32 *)(p31 + 0xC0 + 4);
-            check_entry(p31 + 0xCC);
-            *(s32 *)(p30 + 0x2C) = *(s32 *)(p31 + 0xCC + 4);
-            check_entry(p31 + 0xD8);
-            *(s32 *)(p30 + 0x38) = *(s32 *)(p31 + 0xD8 + 4);
-            check_entry(p31 + 0xE4);
-            *(s32 *)(p30 + 0x44) = *(s32 *)(p31 + 0xE4 + 4);
-            check_entry(p31 + 0xF0);
-            *(s32 *)(p30 + 0x50) = *(s32 *)(p31 + 0xF0 + 4);
+            check_entry(&s_m0);
+            s_table[0].lbl = s_m0.text;
+            check_entry(&s_m1);
+            s_table[1].lbl = s_m1.text;
+            check_entry(&s_m2);
+            s_table[2].lbl = s_m2.text;
+            check_entry(&s_m3);
+            s_table[3].lbl = s_m3.text;
+            check_entry(&s_m4);
+            s_table[4].lbl = s_m4.text;
+            check_entry(&s_m5);
+            s_table[5].lbl = s_m5.text;
+            check_entry(&s_m6);
+            s_table[6].lbl = s_m6.text;
             lbl_8055D391 = 1;
         }
         fn_8014819C(sp8, temp_f31, temp_f30);
-        p28 = p31 + 0x20;
         var_r24 = 0;
-        for (var_r23 = 0, var_r26 = p30; var_r23 < 7; var_r23++, var_r26 += 0xC) {
-            temp_r27 = *(s32 *)var_r26;
-            for (var_r22 = 0, var_r25 = 0; var_r22 < *(s32 *)(p28 + 4); var_r22++, var_r25 += 4) {
-                if (temp_r27 == *(s32 *)(*(char **)p28 + var_r25)) {
-                    boundedSprintf(sp50, 0x40, p30 + 0x100, var_r24);
+        for (var_r23 = 0, var_r26 = s_table; var_r23 < 7; var_r23++, var_r26++) {
+            temp_r27 = var_r26->id;
+            for (var_r22 = 0, var_r25 = 0; var_r22 < s_idList.count; var_r25 += 4, var_r22++) {
+                if (temp_r27 == *(s32 *)((char *)s_idList.data + var_r25)) {
+                    boundedSprintf(sp50, 0x40, s_str9, var_r24);
                     boundedSprintf(sp10, 0x40, &lbl_805589D8, var_r24);
                     if (lbl_8055D374 != 0) {
-                        fn_801473F8(lbl_8055D374, sp50, &lbl_805589E0, *(void **)(var_r26 + 4));
-                        fn_801473F8(lbl_8055D374, sp10, &lbl_805589E0, *(s32 *)(var_r26 + 8));
+                        fn_801473F8(lbl_8055D374, sp50, &lbl_805589E0, var_r26->btn);
+                        fn_801473F8(lbl_8055D374, sp10, &lbl_805589E0, var_r26->lbl);
                     }
                     var_r24++;
                 }
@@ -403,38 +421,34 @@ void fn_80008684(s32 arg0) {
         fn_801481C8(sp8, -1);
         if (isPhysicsReady() != 0) {
             if (lbl_8055D380[1] % 1000 < 500) {
-                check_entry(p31 + 0xFC);
-                fn_801473F8(lbl_8055D374, &lbl_805589E4, &lbl_805589E0, *(s32 *)(p31 + 0xFC + 4));
+                check_entry(&s_m7);
+                fn_801473F8(lbl_8055D374, &lbl_805589E4, &lbl_805589E0, s_m7.text);
             }
         } else {
-            check_entry(p31 + 0x108);
-            fn_801473F8(lbl_8055D374, &lbl_805589E4, &lbl_805589E0, *(s32 *)(p31 + 0x108 + 4));
+            check_entry(&s_m8);
+            fn_801473F8(lbl_8055D374, &lbl_805589E4, &lbl_805589E0, s_m8.text);
         }
         if (var_r29 != 4) {
-            if (var_r29 == 13) {
-                if (fn_8000865C() != 0) {
-                    var_r29 = 12;
-                }
-            } else if (var_r29 == 12) {
-                if (fn_8000865C() != 0) {
-                    var_r29 = 13;
-                }
+            if (var_r29 == 13 && fn_8000865C() != 0) {
+                var_r29 = 12;
+            } else if (var_r29 == 12 && fn_8000865C() != 0) {
+                var_r29 = 13;
             }
             switch (var_r29) {
             case 13:
-                fn_801473F8(lbl_8055D374, p30 + 0x10C, &lbl_805589E0, getLocalizedText(p30 + 0x118));
+                fn_801473F8(lbl_8055D374, s_str10, &lbl_805589E0, getLocalizedText(s_str11));
                 break;
             case 12:
-                fn_801473F8(lbl_8055D374, p30 + 0x10C, &lbl_805589E0, getLocalizedText(p30 + 0x12C));
+                fn_801473F8(lbl_8055D374, s_str10, &lbl_805589E0, getLocalizedText(s_str12));
                 break;
             case 14:
-                fn_801473F8(lbl_8055D374, p30 + 0x10C, &lbl_805589E0, getLocalizedText(p30 + 0x140));
+                fn_801473F8(lbl_8055D374, s_str10, &lbl_805589E0, getLocalizedText(s_str13));
                 break;
             case 7:
-                fn_801473F8(lbl_8055D374, p30 + 0x10C, &lbl_805589E0, getLocalizedText(p30 + 0x154));
+                fn_801473F8(lbl_8055D374, s_str10, &lbl_805589E0, getLocalizedText(s_str14));
                 break;
             default:
-                fn_801473F8(lbl_8055D374, p30 + 0x10C, &lbl_805589E0, getLocalizedText(p30 + 0x168));
+                fn_801473F8(lbl_8055D374, s_str10, &lbl_805589E0, getLocalizedText(s_str15));
                 break;
             }
         }
