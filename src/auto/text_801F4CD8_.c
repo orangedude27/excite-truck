@@ -64,7 +64,7 @@ extern void *fn_802AE414(void);
 extern void Abend_Panic(const char *, ...);
 extern void addManualFabric(void *, void *, void *);
 extern char lbl_8033AE54[], lbl_8033AE78[];
-extern char lbl_8055B1C0[];
+extern char gPropTexture[];
 typedef int (*GetterI)(void *, const char *);
 typedef void (*SetterV)(void *, const char *);
 extern void snapshotClothSetup(void *, void *, void *);
@@ -1480,7 +1480,7 @@ __declspec(section ".sdata") extern char gPropAnchor[];
 __declspec(section ".sdata") extern char gPropGravity[];
 __declspec(section ".sdata") extern char gPropWind[];
 __declspec(section ".sdata") extern char gPropDrag[];
-__declspec(section ".sdata") extern char lbl_8055B1C0[];
+__declspec(section ".sdata") extern char gPropTexture[];
 #pragma cplusplus on
 // Add a manual (non-uniform) mesh/fabric entry into this table: validate slot capacity and
 // mesh type, snapshot the cloth setup, fill the slot's id/gravity/wind/drag params from the
@@ -1502,7 +1502,7 @@ extern "C" void addManualFabric(void *table, void *obj, void *context) {
     }
     entry = (char *)table + *(int *)((char *)table + 0x120) * 0x48;
     fabric = (DummyObj_801F7280 *)obj;
-    textureValue = (int)fabric->d5(lbl_8055B1C0);
+    textureValue = (int)fabric->d5(gPropTexture);
     anchorStyle = getAnchorStyleIndex(fabric->d5(gPropAnchor));
     snapshotClothSetup(setup, obj, context);
     fn_801F602C(entry, (int)setup, textureValue, anchorStyle, flags);
