@@ -119,7 +119,7 @@ int fn_8000AD84(void) {
 
 /* lbl_8034F5B8: one record per player (4).  fn_8000AF1C fills `value` from the
  * race config and sets `override` to NO_OVERRIDE; fn_8000C630 queues a one-shot
- * `override` for a player (-1 = all of them) and fn_8000BC44 hands the record's
+ * `override` for a player (-1 = all of them) and runGameLoopPass hands the record's
  * value to that player's object (fn_8026A1F0) every frame. */
 struct PlayerRecord {
     int value;    /* 0x00 current game value */
@@ -862,7 +862,7 @@ exit:
  * menu/pause and key handling, and finally clears the running flag when the
  * race is over, when it has been finished off or when the player has been idle
  * for a minute. */
-void fn_8000BC44(void) {
+void runGameLoopPass(void) {
     extern char lbl_802FBFDC[], lbl_802FBFF8[];
     struct PlayerRecord *record = (struct PlayerRecord *)&lbl_8034F5B8;
     int player = 0;
@@ -1009,7 +1009,7 @@ restart:
     goto state_check;
 
 poll:
-    fn_8000BC44();
+    runGameLoopPass();
     if (*(volatile unsigned char *)&lbl_8055D3D4 != 0) {
         fn_8000B2AC();
     }
