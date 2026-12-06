@@ -2560,16 +2560,18 @@ struct StageVec {
 #pragma opt_propagation on
 #pragma opt_common_subs on
 #pragma optimize_for_size on
+#pragma scheduling on
 extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
 {
-  s32 i;
   s32 count;
+  s32 i;
   u8 *item;
   f32 *dst;
 
   fn_8013EB30(arg0);
+  count = (*((s32 *) (((u8 *) arg1) + 4))) - 1;
   StageVec st;
-  for (count = (*((s32 *) (((u8 *) arg1) + 4))) - 1; count >= 0; count--)
+  for (; count >= 0; count--)
   {
     u8 *arr = (u8 *)(*((void **) arg1));
     item = *((u8 **) (arr + (count * 8)));
@@ -2601,10 +2603,11 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
     fn_80141558(((u8 *) arg0) + 0x280, (s32) st.buf, st.idx, *((s32 *) (((u8 *) arg0) + 0x288)));
     st.idx = 0;
   }
+  s32 j = 0;
   RingBuf8013D2C4 *rb = (RingBuf8013D2C4 *)(((u8 *)arg0) + 0xC0);
-  for (i = 0; rb->peek(i) != 0; i++)
+  for (; rb->peek(j) != 0; j++)
   {
-    fn_80140B98(arg0, *(void **)(rb->peek(i) + 8), 4);
+    fn_80140B98(arg0, *(void **)(rb->peek(j) + 8), 4);
   }
 }
 #pragma pop
