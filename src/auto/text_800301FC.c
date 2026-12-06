@@ -1291,7 +1291,10 @@ typedef struct _AXOutBss {
     u32 outBuffer[3][96];
 } AXOutBss;
 
-extern u64 lbl_8035EE20[];
+u64 lbl_8035EE20[7] __attribute__((aligned(32)));
+static s16 __AXRmtOutBuffer[4][180] __attribute__((aligned(32)));
+static u8 __AXOutSBuffer[768] __attribute__((aligned(32)));
+static u32 __AXOutBuffer[3][96] __attribute__((aligned(32)));
 extern volatile u32 lbl_8055D788;
 extern s32 lbl_8055D754, lbl_8055D758, lbl_8055D750;
 extern void __AXSyncPBs_80032EAC(u32);
