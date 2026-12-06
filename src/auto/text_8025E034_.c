@@ -85,7 +85,6 @@ extern int lbl_80498EE8[5];
 __declspec(section ".sdata") extern char lbl_8055BAC0[];
 __declspec(section ".sdata") extern char lbl_8055B860[];
 #pragma push
-#pragma processor 750
 #pragma use_lmw_stmw off
 void fn_8025E034(void)
 {
