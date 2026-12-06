@@ -86,7 +86,7 @@ struct Spark {
 };
 
 /* Front of a spark emitter object ("short sparks" / "long sparks", both made
-   by fn_8028A664 through fn_8028BB68; 0xDC bytes in all).  What follows these
+   by initEffectResources through fn_8028BB68; 0xDC bytes in all).  What follows these
    fields is the per-viewpoint transform snapshot fn_8028BC88 clears and
    refreshSplatEmitterTransform refreshes every frame. */
 struct SparkSystem {
@@ -160,7 +160,7 @@ extern void refreshSplatEmitterTransform(s32);
 extern void fn_8028CA70(s32);
 extern void fn_8028AB14(void);
 
-/* Effect-subsystem draw objects created in fn_8028A664: f6f0/f6f4 are the two
+/* Effect-subsystem draw objects created in initEffectResources: f6f0/f6f4 are the two
    paint-splat emitters, f6f8 is the rotating 3-D trail emitter. The three draw
    passes below advance them and retire finished explosion spawns. */
 #define gPaintEmitterA   lbl_8055F6F0
@@ -185,7 +185,7 @@ extern s32 fn_80128668(void);
 #pragma pool_strings off
 #pragma optimize_for_size on
 #pragma scheduling invalid_target
-void fn_8028A664(void) {
+void initEffectResources(void) {
     /* Initialize effect pools/resources (short sparks, long sparks, glass shards, debris,
        explosion sequence) and register effect callbacks. */
     extern char lbl_8055C8A0;
@@ -895,7 +895,7 @@ s32 fn_8028BA9C(void *arg0) {
     return 0x1C;
 }
 s32 fn_8028BB14(s32 payload) {
-    /* Event-handler for event type 8 (registered by fn_8028A664, run by the
+    /* Event-handler for event type 8 (registered by initEffectResources, run by the
      * event-script dispatcher in world/event.c).  Its 0x18-byte payload holds
      * the world position a splat lands at and the direction it is thrown in;
      * 20 paint splats are dropped into the built-in splat emitter
@@ -919,7 +919,7 @@ s32 fn_8028BB14(s32 payload) {
 __declspec(section ".sdata") extern char lbl_8055C8BC[];
 #pragma cplusplus on
 extern "C" void fn_8028BC18(void);
-/* Build one of the two spark emitters fn_8028A664 creates: take the
+/* Build one of the two spark emitters initEffectResources creates: take the
  * 0xDC-byte emitter object the caller allocated, carve a pool of `count`
  * sparks from the heap under the "sparks" tag, run the element constructor
  * over it, and fill in the emitter's header -- pool pointer, empty spawn
