@@ -1193,7 +1193,7 @@ extern u8 lbl_80327040[];
 extern u8 lbl_80327304[];
 extern u8 lbl_8041D4AC[];
 #pragma pop
-extern "C" void fn_800FF708(void *);
+extern "C" void fn_800FF708Copy(void *);
 #pragma push
 #pragma small_data off
 #pragma pop
