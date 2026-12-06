@@ -509,11 +509,14 @@ static void cbForStoreErrorCode3(s32 result, s32 arg1) {
     stateGoToRetry();
 }
 
+// Callback for stateGettingError: classifies the DI status word the drive reported
+// after a failed command, picks the resume point, and either retries, records the
+// error code, or fails over to the cover/motor/no-disk state it implies.
 static void cbForStateGettingError(u32 intType) {
-    u32 diimmval;
-    u32 state;
-    u32 resume;
-    u32 category;
+    u32 status;
+    u32 statusState;
+    u32 resumePoint;
+    u32 errorClass;
 
     StampIntType(intType);
 
@@ -532,44 +535,44 @@ static void cbForStateGettingError(u32 intType) {
         return;
     }
 
-    diimmval = DVDLowGetImmBufferReg();
-    state = diimmval & 0xFF000000;
-    category = CategorizeError(diimmval);
+    status = DVDLowGetImmBufferReg();
+    statusState = status & 0xFF000000;
+    errorClass = CategorizeError(status);
 
-    if (category == ERROR_TYPE_ERROR) {
-        stateError(diimmval);
+    if (errorClass == ERROR_TYPE_ERROR) {
+        stateError(status);
         return;
     }
 
-    if (category == ERROR_TYPE_FATAL || category == ERROR_TYPE_UNKNOWN) {
-        resume = RESUME_POINT_NONE;
-    } else if (state == REQUEST_STATE_COVER_OPENED) {
-        resume = RESUME_POINT_COVER_OPENED;
-    } else if (state == REQUEST_STATE_DISK_CHANGED) {
-        resume = RESUME_POINT_DISK_CHANGED;
-    } else if (state == REQUEST_STATE_NO_DISK) {
-        resume = RESUME_POINT_NO_DISK;
-    } else if (state == REQUEST_STATE_OK) {
-        if (diimmval == REQUEST_ERROR_053000h) {
-            resume = RESUME_POINT_WRONG_DISK_ID;
+    if (errorClass == ERROR_TYPE_FATAL || errorClass == ERROR_TYPE_UNKNOWN) {
+        resumePoint = RESUME_POINT_NONE;
+    } else if (statusState == REQUEST_STATE_COVER_OPENED) {
+        resumePoint = RESUME_POINT_COVER_OPENED;
+    } else if (statusState == REQUEST_STATE_DISK_CHANGED) {
+        resumePoint = RESUME_POINT_DISK_CHANGED;
+    } else if (statusState == REQUEST_STATE_NO_DISK) {
+        resumePoint = RESUME_POINT_NO_DISK;
+    } else if (statusState == REQUEST_STATE_OK) {
+        if (status == REQUEST_ERROR_053000h) {
+            resumePoint = RESUME_POINT_WRONG_DISK_ID;
         } else {
-            resume = RESUME_POINT_OK;
+            resumePoint = RESUME_POINT_OK;
         }
     } else {
-        resume = RESUME_POINT_OK;
+        resumePoint = RESUME_POINT_OK;
     }
 
-    if (CheckCancel(resume)) {
+    if (CheckCancel(resumePoint)) {
         return;
     }
 
-    if (category == ERROR_TYPE_FATAL) {
-        __DVDStoreErrorCode(diimmval, cbForStoreErrorCode3);
+    if (errorClass == ERROR_TYPE_FATAL) {
+        __DVDStoreErrorCode(status, cbForStoreErrorCode3);
         return;
     }
 
-    if (category == ERROR_TYPE_UNKNOWN) {
-        if ((diimmval & ~0xFF000000) == REQUEST_ERROR_READ_FAIL) {
+    if (errorClass == ERROR_TYPE_UNKNOWN) {
+        if ((status & ~0xFF000000) == REQUEST_ERROR_READ_FAIL) {
             StampCommand(COMMAND_SEEK, executing->offset, 0);
             DVDLowSeek(executing->offset, cbForUnrecoveredError);
         } else {
@@ -579,26 +582,26 @@ static void cbForStateGettingError(u32 intType) {
         return;
     }
 
-    if (state == REQUEST_STATE_COVER_OPENED) {
+    if (statusState == REQUEST_STATE_COVER_OPENED) {
         executing->state = DVD_STATE_COVER_OPENED;
         stateMotorStopped(executing);
         return;
     }
 
-    if (state == REQUEST_STATE_DISK_CHANGED) {
+    if (statusState == REQUEST_STATE_DISK_CHANGED) {
         executing->state = DVD_STATE_COVER_CLOSED;
         stateCoverClosed();
         return;
     }
 
-    if (state == REQUEST_STATE_NO_DISK) {
+    if (statusState == REQUEST_STATE_NO_DISK) {
         executing->state = DVD_STATE_NO_DISK;
         stateMotorStopped(executing);
         return;
     }
 
-    if (state == REQUEST_STATE_OK) {
-        if (diimmval == REQUEST_ERROR_053000h) {
+    if (statusState == REQUEST_STATE_OK) {
+        if (status == REQUEST_ERROR_053000h) {
             StampCommand(COMMAND_STOP_MOTOR, 0, 0);
             DVDLowStopMotor(FALSE, FALSE, cbForStateCheckID1);
         } else {
