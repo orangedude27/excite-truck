@@ -962,6 +962,8 @@ SoundArchivePlayer::StrmCallback::StrmCallback(const SoundArchivePlayer& player)
     OSInitMutex(&mMutex);
 }
 
+/* Queues an asynchronous stream header load: allocates a task buffer, constructs a
+   StrmHeaderLoadTask in it and appends it to the middle-priority task queue. */
 detail::StrmPlayer::StrmCallback::Result
 SoundArchivePlayer::StrmCallback::LoadHeader(detail::StrmPlayer::NotifyLoadHeaderAsyncEndCallback callback,
                                              void* callbackData, u32 userId, u32 userData) const {
@@ -972,12 +974,13 @@ SoundArchivePlayer::StrmCallback::LoadHeader(detail::StrmPlayer::NotifyLoadHeade
     void* addr = detail::TaskManager::GetInstance().Alloc();
     NW4HBMAssertPointerNonnull_Line(addr, 1612);
 
-    const SoundArchive& sndArc = mSoundArchivePlayer.GetSoundArchive();
+    const SoundArchive& soundArchive = mSoundArchivePlayer.GetSoundArchive();
 
     NW4HBMAssert_Line(detail::TaskManager::GetInstance().GetTaskBufferSize() >= sizeof(StrmHeaderLoadTask), 1616);
-    StrmHeaderLoadTask* task = new (addr) StrmHeaderLoadTask(callback, callbackData, sndArc, userData, userId, mMutex);
+    StrmHeaderLoadTask* headerTask =
+        new (addr) StrmHeaderLoadTask(callback, callbackData, soundArchive, userData, userId, mMutex);
 
-    detail::TaskManager::GetInstance().AppendTask(task, detail::TaskManager::PRIORITY_MIDDLE);
+    detail::TaskManager::GetInstance().AppendTask(headerTask, detail::TaskManager::PRIORITY_MIDDLE);
     detail::TaskThread::GetInstance().SendWakeupMessage();
 
     return RESULT_ASYNC;
