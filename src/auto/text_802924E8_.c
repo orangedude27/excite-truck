@@ -1150,7 +1150,6 @@ check:
 }
 
 typedef struct { unsigned int first, second; } WordPair;
-typedef WordPair Pair_80293BB4;
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 /* Spawn a terrain-debris chunk in the "ter" ChunkSys effect: pick one of the six
