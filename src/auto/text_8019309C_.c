@@ -25,7 +25,7 @@ typedef struct { void *a; float b; int c; } Samp80194FD0;
 extern void *getRegisteredObject();
 extern int fn_80137788(void *, int, float *);
 extern float lbl_805621C0, lbl_805621F0, lbl_805621F4, lbl_805621F8, lbl_805621FC, lbl_80562200, lbl_80562160, lbl_8056216C;
-extern float carBoostMinDistSq, carBoostBase, lbl_80562154, lbl_80562158;
+extern float carBoostMinDistSq, carBoostBase, carBoostScale, lbl_80562158;
 extern unsigned int lbl_8055D430;
 extern int defaultProxer;
 typedef float (*Fn931AC)(void *, void *, void *, float, float, float, float);
@@ -4070,8 +4070,8 @@ void applyCarBoostWhenFar(void *arg0, void *arg1, float *arg2, int arg3, void *a
                 temp = *(int *)((char *)arg4 + 0x1EC);
                 if (*(int *)((char *)arg0 + 0x2C4) == temp) {
                     ret = getRegisteredObject(*(int *)((char *)arg0 + 0x2C4));
-                    val = carBoostBase + dot / lbl_80562154;
-                    val = (val > lbl_80562154) ? val : lbl_80562154;
+                    val = carBoostBase + dot / carBoostScale;
+                    val = (val > carBoostScale) ? val : carBoostScale;
                     vec[1] = val;
                     vec[0] = lbl_80562158;
                     vec[2] = lbl_80562158;
