@@ -811,6 +811,7 @@ extern "C" char lbl_8033837C[];
 extern "C" int lbl_80333918[];
 #pragma push
 #pragma processor 750
+#pragma scheduling 603
 extern "C" void fn_801D4294(void *arg0, void *arg1) {
     unsigned char *self = (unsigned char *)arg0;
     const unsigned char *src = (const unsigned char *)arg1;
@@ -835,20 +836,20 @@ extern "C" void fn_801D4294(void *arg0, void *arg1) {
         register unsigned z = 0;
         *(unsigned int *)(self + 0x23C) = 0x53504852;
         *(float *)(self + 0x240) = size;
-        vtable = *(void **)(self + 0x244); resource=(void *)vtable;
+        resource = *(void **)(self + 0x244);
         if (!resource) break;
         p = (unsigned char *)resource;
         *(void **)(p + 0x0C) = self + 0x3C;
         posx = *(float *)(src + 0x14);
-        *(unsigned int *)(p + 0x08) = z;
-        *(void **)p = (void *)&lbl_80333B48;
-        posy = *(float *)(src + 0x18);
         *(void **)(p + 0x04) = self;
+        *(unsigned int *)(p + 0x08) = z;
+        posy = *(float *)(src + 0x18);
+        *(unsigned int *)(p + 0x18) = 0x53504852;
+        *(float *)(p + 0x10) = posx;
+        *(float *)(p + 0x14) = posy;
         *(unsigned int *)(p + 0x20) = 0x64;
         *(unsigned int *)(p + 0x1C) = z;
-        *(unsigned int *)(p + 0x18) = 0x53504852;
-        *(float *)(p + 0x14) = posy;
-        *(float *)(p + 0x10) = posx;
+        *(void **)p = (void *)&lbl_80333B48;
         *(volatile float *)(p + 0x28) = sp8;
         *(volatile float *)(p + 0x2C) = spc;
         *(volatile float *)(p + 0x30) = sp10;
@@ -906,7 +907,7 @@ extern "C" void fn_801D4294(void *arg0, void *arg1) {
         *(unsigned int *)(self + 0x23C) = 0x54554245;
         *(float *)(self + 0x240) = (float)fn_8002F234(yy + xx);
         resource = *(void **)(self + 0x244);
-        if (resource != 0) {
+        if (resource) {
             register unsigned char *p = (unsigned char *)resource;
             unsigned char *subObj;
             float posx, posy, h, f;
