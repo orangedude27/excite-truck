@@ -22,6 +22,7 @@ static u32 XStrToU32_(u8 const* str);
 static u32 CopySymbol_(u8 const* buf, u8* str, u32 strLenMax, u8 splitter);
 
 static bool QuerySymbolToMapFile_(u8* buf, OSModuleInfo const* moduleInfo, u32 address, u8* strBuf, u32 strBufSize);
+/* Looks an address up in one map file: in-memory buffer when the map is loaded, else opens the map file from DVD. */
 static bool QuerySymbolToSingleMapFile_(MapFile* pMapFile, u32 address, u8* strBuf, u32 strBufSize) NO_INLINE;
 } // namespace db
 } // namespace nw4hbm
@@ -35,7 +36,8 @@ static u32 sFileLength;
 static MapFile* sMapFileList;
 static GetCharFunc* GetCharPtr_;
 } // namespace db
-} // namespace nw4hbm
+}
+ // namespace nw4hbm
 
 namespace nw4hbm {
 namespace db {
