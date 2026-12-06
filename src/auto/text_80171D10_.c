@@ -2593,7 +2593,7 @@ void fn_80176040(char *self, int a, int b) {
     extern float fn_8001DAE8();
     extern void *fn_801B2EC0();
     extern void fn_8017B3A8(void *, float *, float *);
-    extern void fn_8018F9B4(void *);
+    extern void buildSceneLights(void *);
     extern float PSVECMag(float *);
     extern float lbl_80561AC0, lbl_80561A44, lbl_80561A54, lbl_80561AF0, lbl_80561AD0, lbl_80561A40, lbl_80561B10;
     Fn8017431CV3 sp20;
@@ -2679,7 +2679,7 @@ void fn_80176040(char *self, int a, int b) {
                 sp20 = *(Fn8017431CV3 *)(q + 0x60);
                 sp20.a[1] = sp20.a[1] + lbl_80561A54;
                 fn_8017B3A8(q, sp14, sp20.a);
-                fn_8018F9B4(q);
+                buildSceneLights(q);
             }
         } else {
             f = fn_8001DAE8(o + 0x184) - *(float *)(o + 0x188);

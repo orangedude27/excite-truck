@@ -1973,7 +1973,7 @@ extern float lbl_80561FE4;
  * 2), build a light from the matching 0x40-byte definition in lbl_80332840:
  * the scaled midpoint of its two position vectors, plus the attached data and
  * pool index, is handed to fn_801BF2A4, then the slot is marked done. */
-void fn_8018F9B4(void *sceneState) {
+void buildSceneLights(void *sceneState) {
     unsigned char *base = (unsigned char *)sceneState;
     char *lightSlot = (char *)sceneState + 0x152C;
     char *lightDef = (char *)&lbl_80332840;
