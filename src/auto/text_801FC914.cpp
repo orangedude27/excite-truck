@@ -106,7 +106,7 @@ class SHMainMenu { public: ~SHMainMenu(); };
 extern "C" {
 extern void* lbl_8055EC98;
 extern void* s_dronePoolTable;
-extern const char lbl_8033B5D8[];
+extern const char sLinearPathTMHName[];
 extern const char lbl_8033B638[];
 extern const char lbl_8033B8C8[];
 extern const char lbl_8033B8EC[];
@@ -183,7 +183,7 @@ extern "C" void fn_801FC9CC(void) {
 extern "C" void* fn_801FE188(void*);
 extern "C" void fn_801FC914(void) {
     /* Allocate a 0x38-byte LinearPathTMH object and install its vtable through fn_801FE188. */
-    void *path = operatorNew(0x38, lbl_8033B5D8);
+    void *path = operatorNew(0x38, sLinearPathTMHName);
     if (path != 0) {
         fn_801FE188(path);
     }
@@ -1387,7 +1387,7 @@ extern "C" int fillPathSpawnEntry(void *unused, void *outRec) {
         virtual void v18();
         virtual unsigned short getUshort(const char *, const char *);
     };
-    const char *base = lbl_8033B5D8;
+    const char *base = sLinearPathTMHName;
     const char *strA = base + 0xA0;
     const char *strB = base + 0xB0;
     Obj *obj = (Obj *)fn_802AE414(*(int *)outRec);
