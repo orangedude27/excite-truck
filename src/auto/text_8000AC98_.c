@@ -20,7 +20,7 @@ extern float lbl_805601F8, lbl_80560200, lbl_80560208, lbl_8056020C;
 extern char lbl_8034F5F8[], lbl_8034F604[];
 #pragma pop
 extern char lbl_802FBC90[];
-extern void *lbl_8055D3D0;
+extern void *sActiveGameState;
 extern int lbl_80558A50, lbl_80558A58, lbl_80558A60, lbl_80558A68;
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -93,7 +93,7 @@ int fn_8000AD24(void) { return 0; }
 /* Returns 0 for game modes that should not save/restore state on dispatch
  * (entries 0, 1, and 0x12 in the 0x14-byte mode table at lbl_802FBC90), 1 otherwise. */
 int fn_8000AD2C(void) {
-    int index = ((char *)lbl_8055D3D0 - lbl_802FBC90) / 0x14;
+    int index = ((char *)sActiveGameState - lbl_802FBC90) / 0x14;
     switch (index) {
     case 0:
     case 1:
@@ -106,7 +106,7 @@ int fn_8000AD2C(void) {
 
 /* Returns true when the current state-table entry is one of the special states (indices 1, 0x12, or 0x18). */
 int fn_8000AD84(void) {
- int stateIndex = ((char *)lbl_8055D3D0 - lbl_802FBC90) / 0x14;
+ int stateIndex = ((char *)sActiveGameState - lbl_802FBC90) / 0x14;
  switch (stateIndex) {
  case 0x12:
  case 1:
@@ -135,7 +135,7 @@ extern int lbl_8055D3E0;
 #define ALLOWED_VALUES lbl_8034F5D8 /* ring buffer of legal values for this setting */
 #define ALLOWED_COUNT  lbl_8055D3E0 /* number of legal values in the ring */
 extern int fn_802E4A10(void);
-extern void *lbl_8055D3D0;
+extern void *sActiveGameState;
 extern int lbl_8055D3DC;
 extern int lbl_8055D3E4;
 extern char lbl_802FBC90[];
@@ -144,13 +144,13 @@ void fn_8000ADE0(int arg0) {
     void (*callback)(void);
     if (arg0 != 1 && arg0 != 0x12 && arg0 != 0x18)
         lbl_8055D3DC = arg0;
-    if (lbl_8055D3D0 != 0) {
-        callback = *(void (**)(void))((char *)lbl_8055D3D0 + 0x10);
+    if (sActiveGameState != 0) {
+        callback = *(void (**)(void))((char *)sActiveGameState + 0x10);
         if (callback != 0) callback();
     }
-    lbl_8055D3D0 = lbl_802FBC90 + arg0 * 0x14;
-    if (lbl_8055D3D0 != 0) {
-        callback = *(void (**)(void))((char *)lbl_8055D3D0 + 0xC);
+    sActiveGameState = lbl_802FBC90 + arg0 * 0x14;
+    if (sActiveGameState != 0) {
+        callback = *(void (**)(void))((char *)sActiveGameState + 0xC);
         if (callback != 0) callback();
     }
     lbl_8055D3E4 = fn_802E4A10();
@@ -281,7 +281,7 @@ startupMessage = 0;
   while (i < 4);
   lbl_8055D3D5 = 0;
   lbl_8055D3D4 = 1;
-  lbl_8055D3D0 = 0;
+  sActiveGameState = 0;
   if (active != 0)
   {
     fn_8000ADE0(0xD);
@@ -374,18 +374,18 @@ void fn_8000B150(void *arg0) {
         entry += 0x14;
     }
 }
-/* Call the current handler at lbl_8055D3D0, saving and restoring state via fn_80231504 when fn_8000AD2C indicates it is needed. */
+/* Call the current handler at sActiveGameState, saving and restoring state via fn_80231504 when fn_8000AD2C indicates it is needed. */
 int fn_8000B210(void *unused) {
     extern int fn_80231504(int);
-    if (*(void **)lbl_8055D3D0 != 0) {
+    if (*(void **)sActiveGameState != 0) {
         if (((int (*)(void))fn_8000AD2C)() != 0) {
             int savedState = fn_80231504(0);
-            ((int (*)())*(void **)lbl_8055D3D0)(savedState, lbl_8055D3D0);
+            ((int (*)())*(void **)sActiveGameState)(savedState, sActiveGameState);
             return fn_80231504(savedState);
         }
-        return ((int (*)())*(void **)lbl_8055D3D0)(lbl_8055D3D0);
+        return ((int (*)())*(void **)sActiveGameState)(sActiveGameState);
     }
-    return (int)lbl_8055D3D0;
+    return (int)sActiveGameState;
 }
 
 extern int fn_8000B210(void *);
@@ -593,7 +593,7 @@ void dispatchGameLoopKey(int key, int inputNibble) {
     if (handlePopupEvent(key) != 0) goto done;
     if (fn_8000AD84() != 0 && inputNibble != lbl_8055D3E4) goto done;
 
-    eventFilter = *(int (**)(int))((char *)lbl_8055D3D0 + 4);
+    eventFilter = *(int (**)(int))((char *)sActiveGameState + 4);
     if (eventFilter != 0 && eventFilter(key) != 0) goto done;
     if (key == 0x60) goto done;
 
@@ -740,7 +740,7 @@ extern unsigned char lbl_8055D3ED;
 void GameLoop_handleHomeAndKeys(void) {
 #define gLastHomeState  lbl_8055D3ED
 #define gGameStateTable lbl_802FBC90
-#define gCurrentState   lbl_8055D3D0
+#define gCurrentState   sActiveGameState
 #define gLastStateTick  lbl_8055D3E4
     int homeState;
     int value;
@@ -885,9 +885,9 @@ check:
     fn_801E7E48();
     updatePhysDriver();
     ((void (*)(int))fn_8000AE78)(Sound_isActive() == 0);
-    /* the current game mode's (lbl_8055D3D0) per-frame callback */
-    if (*(void (**)(void))((char *)lbl_8055D3D0 + 8))
-        (*(void (**)(void))((char *)lbl_8055D3D0 + 8))();
+    /* the current game mode's (sActiveGameState) per-frame callback */
+    if (*(void (**)(void))((char *)sActiveGameState + 8))
+        (*(void (**)(void))((char *)sActiveGameState + 8))();
     GameLoop_handleHomeAndKeys();
     if (getRacePhase() == 3) {
         ((void (*)(char *, ...))Abend_Log)(sRaceOverMsg);
