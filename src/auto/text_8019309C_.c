@@ -132,7 +132,7 @@ public:
   extern char lbl_8055A4B8[8]; /* "console" */
 extern float lbl_80562178, lbl_8056217C, lbl_8055E558;
 extern float lbl_80562264, lbl_8056224C;
-extern void fn_8017B4E0(void *, float *, float *, float);
+extern void applyPhysicsImpulse(void *, float *, float *, float);
 extern void fn_80193D30(void *);
 extern int Abend_Log(const char *, ...);
 extern char lbl_80333198[];
@@ -446,7 +446,7 @@ void fn_80193878(void *driver) {
     targetPos[0] = *(float *)((unsigned char *)vehicle + 0x94) + offset[0];
     targetPos[1] = *(float *)((unsigned char *)vehicle + 0x98) + offset[1];
     targetPos[2] = *(float *)((unsigned char *)vehicle + 0x9C) + offset[1];
-    fn_8017B4E0(*(void **)((unsigned char *)driver + 0x294), accel, targetPos, 1.0f);
+    applyPhysicsImpulse(*(void **)((unsigned char *)driver + 0x294), accel, targetPos, 1.0f);
 }
 
 #pragma cplusplus on
@@ -493,7 +493,7 @@ extern "C" void *fn_801938F4(void *driver) {
 #pragma cplusplus reset
 extern void fn_801945F8(void *);
 extern float lbl_80562140, lbl_80562144, lbl_80562178, lbl_8056217C;
-extern void fn_8017B4E0(void *, float *, float *, float);
+extern void applyPhysicsImpulse(void *, float *, float *, float);
 extern void fn_80193D30(void *);
 extern void fn_801942F0(void *, int);
 extern int Abend_Log(const char *, ...);
@@ -4075,7 +4075,7 @@ void applyCarBoostWhenFar(void *arg0, void *arg1, float *arg2, int arg3, void *a
                     vec[1] = val;
                     vec[0] = carBoostSide;
                     vec[2] = carBoostSide;
-                    fn_8017B4E0(ret, vec, arg2, lbl_80562140);
+                    applyPhysicsImpulse(ret, vec, arg2, lbl_80562140);
                     *(int *)((char *)arg0 + 0x2C4) = -1;
                 } else {
                     *(int *)((char *)arg0 + 0x2C4) = temp;

@@ -220,7 +220,7 @@ void fn_8017B4AC(float * __restrict state, float * __restrict delta) {
 
 #pragma push
 #pragma processor 750
-void fn_8017B4E0(void *arg0, float *arg1, float *arg2, float arg3) {
+void applyPhysicsImpulse(void *arg0, float *arg1, float *arg2, float arg3) {
 #pragma scheduling 750
     float *state = (float *)arg0;
     float delta[3];
@@ -254,7 +254,7 @@ void fn_8017B4E0(void *arg0, float *arg1, float *arg2, float arg3) {
     state[0x19C / 4] += output[2] * arg3;
 }
 #pragma pop
-extern void fn_8017B4E0(void *, float *, float *, float);
+extern void applyPhysicsImpulse(void *, float *, float *, float);
 #pragma scheduling on
 void fn_8017B5D4(void *arg0, int arg1, int arg2, const Vec *arg3, const Vec *arg4, int arg5, const Vec *arg6, int arg7, float arg8) {
     int count;
@@ -294,7 +294,7 @@ void fn_8017B5D4(void *arg0, int arg1, int arg2, const Vec *arg3, const Vec *arg
             *(int *)((char *)arg0 + 0x1E4) = count + 1;
         }
     }
-    fn_8017B4E0(arg0, (float *)arg3, (float *)arg4, arg8);
+    applyPhysicsImpulse(arg0, (float *)arg3, (float *)arg4, arg8);
 }
 extern float lbl_80561BA8;
 #pragma scheduling off
