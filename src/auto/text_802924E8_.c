@@ -1263,183 +1263,184 @@ void fn_80293EB0(void* arg0) {
     }
 }
 
-void fn_80293F20(void *arg0) {
-    struct Rec {
-        unsigned int copy[9];
-        float x, y, z;
-        float vx, vy, vz;
-        float age;
-        short idx;
-        unsigned char pad0[2];
-        int mode;
-        unsigned char b48;
-        unsigned char type;
-        unsigned char b4a;
-        unsigned char pad1;
-    };
-    struct Tpl { unsigned int copy[9]; };
-    extern void fn_801E9DD4(void *, void *, float, float);
-    extern void fn_801E9DD8(void);
-    extern int fn_80292BA8(float *, float *, float *, float *);
-    extern float lbl_805644D4;
-    extern float lbl_805644D8;
-    extern float lbl_805644F8;
-    extern float lbl_805644FC;
-    extern float lbl_80564500;
-    extern float lbl_80564504;
-    extern float lbl_80564508;
-    extern void *lbl_8055C958;
-    extern void *lbl_8055C964;
-    extern unsigned char lbl_804B4030[];
-    float smallF;
-    float two;
-    float dt2;
-    float oneF;
-    float gravF;
-    register float outer;
-    float dt;
-    float scale2;
-    float ageDt;
-    float zeroF;
-    float scale;
-    float gravTerm;
-    struct Rec *cur;
-    struct Rec *out;
-    struct Tpl *src;
-    register int iter;
-    register int kept;
-    long mode;
+void fn_80293F20(void *arg0)
+{
+  struct Vec3
+  {
+    float x;
+    float y;
+    float z;
+  };
+  struct Tpl
+  {
+    struct Vec3 a;
+    struct Vec3 b;
+    struct Vec3 c;
+  };
+  struct Rec
+  {
+    struct Tpl tpl;
+    struct Vec3 pos;
+    struct Vec3 vel;
+    float age;
+    short idx;
+    unsigned char pad0[2];
+    int mode;
+    unsigned char b48;
     unsigned char type;
+    unsigned char b4a;
+    unsigned char pad1;
+  };
+  extern void fn_801E9DD4(void *, void *, float, float);
+  extern void fn_801E9DD8(void);
+  extern int fn_80292BA8(float *, float *, float *, float *);
+  extern float lbl_805644D4;
+  extern float lbl_805644D8;
+  extern float lbl_805644F8;
+  extern float lbl_805644FC;
+  extern float lbl_80564500;
+  extern float lbl_80564504;
+  extern float lbl_80564508;
+  extern void *lbl_8055C958;
+  extern void *lbl_8055C964;
+  extern unsigned char lbl_804B4030[];
+
+  float dt;
+  float scale;
+  float ageDt;
+  float scale2;
+  struct Rec *cur;
+  struct Rec *out;
+  int kept;
+  int iter;
+
+  dt = fn_801E7E24(arg0);
+  scale2 = 0.2f * dt;
+  scale = 1.0f - scale2;
+  fn_801E9DD4(lbl_8055C958, lbl_8055C964, scale2, 0.2f);
+  cur = (struct Rec *) (((unsigned char *) arg0) + 0x2C);
+  kept = 0;
+  iter = 0;
+  out = cur;
+  for (; iter < *((int *) (((unsigned char *) arg0) + 0x4C2C)); iter++, cur++)
+  {
+    float age = cur->age;
+    unsigned char type;
+    int mode;
+    float gravTerm;
+    struct Vec3 vel;
+    struct Vec3 pos;
+    struct Vec3 nextPos;
     float par[3];
-    float tmp[13];
-    short entry;
     int zeroI;
-    long r0;
-    dt = fn_801E7E24(arg0);
-    scale = lbl_805644F8 * dt;
-    scale2 = lbl_805644D4 - scale;
-    fn_801E9DD4(lbl_8055C958, lbl_8055C964, scale, lbl_805644F8);
-    scale = scale2;
-    zeroF = lbl_805644D8;
-    oneF = lbl_805644D4;
-    gravF = lbl_80564500;
-    smallF = lbl_80564508;
-    dt2 = lbl_805644F8;
-    two = lbl_80564504;
-    outer = lbl_805644FC;
-    cur = (struct Rec *)((unsigned char *)arg0 + 0x2C);
-    out = cur;
-    iter = 0;
-    kept = 0;
-    goto check_loop;
-body:
+    short entry;
+    int r0;
+    struct Tpl *src;
+
+    if (age < 0.0f || age >= 5.0f)
     {
-        float age;
-        age = cur->age;
-        if (age < zeroF) goto next;
-        if (age >= outer) goto next;
-do_work:
-        ageDt = age + dt;
-        mode = cur->mode;
-        type = cur->type;
-        gravTerm = (gravF * dt) * *(float *)((unsigned char *)arg0 + 4);
-        entry = cur->idx;
-        tmp[0] = cur->vx * scale;
-        tmp[2] = cur->vz * scale;
-        tmp[1] = cur->vy * scale;
-        tmp[1] = tmp[1] - gravTerm;
-        tmp[6] = tmp[0];
-        tmp[7] = tmp[1];
-        tmp[8] = tmp[2];
-        ((unsigned int *)tmp)[3] = ((unsigned int *)cur)[9];
-        ((unsigned int *)tmp)[4] = ((unsigned int *)cur)[10];
-        par[0] = zeroF;
-        ((unsigned int *)tmp)[5] = ((unsigned int *)cur)[11];
-        par[1] = oneF;
-        par[2] = zeroF;
-        if (mode == 2) {
-            tmp[9] = tmp[0] * dt;
-            tmp[10] = tmp[6] * dt;
-            tmp[3] = tmp[3] + tmp[9];
-            tmp[11] = tmp[8] * dt;
-            tmp[4] = tmp[4] + tmp[10];
-            tmp[5] = tmp[5] + tmp[11];
-            zeroI = 0;
-            if (fn_801E9E78(&entry, tmp + 3, par, &zeroI, gravF * dt) != 0) {
-                if (fn_80292BA8(tmp + 3, tmp + 6, (float *)((unsigned int *)cur), par) != 0) {
-                    type = (unsigned char)((int (*)(int))fn_80287B5C)(6);
-                    if (tmp[7] < dt2) {
-                        ageDt = zeroF;
-                        mode = 1;
-                    }
-                }
-            } else {
-                mode = 3;
-            }
-            goto write_out;
-        }
-        if (mode == 3) {
-            tmp[3] = tmp[3] + tmp[0] * dt;
-            tmp[4] = tmp[4] + tmp[6] * dt;
-            tmp[5] = tmp[5] + tmp[8] * dt;
-            goto write_out;
-        }
-        if (ageDt < two) {
-            if (ageDt > zeroF) tmp[4] = tmp[4] - smallF * dt;
-            tmp[6] = zeroF;
-            tmp[7] = zeroF;
-            tmp[8] = zeroF;
-        }
-write_out:
-        out->x = tmp[3];
-        out->y = tmp[4];
-        out->z = tmp[5];
-        r0 = 0;
-        if (mode == 2) r0 = 1;
-        if (mode == 3) r0 = 1;
-        if (r0)
-            src = (struct Tpl *)((unsigned char *)lbl_804B4030 + type * 0x34 + 0x10);
-        else
-            src = (struct Tpl *)cur;
-        kept++;
-        {
-            unsigned int a, b;
-            a = src->copy[0];
-            b = src->copy[1];
-            out->copy[1] = b;
-            out->copy[0] = a;
-            a = src->copy[2];
-            out->copy[2] = (unsigned)a;
-            b = src->copy[4];
-            a = src->copy[3];
-            out->copy[4] = b;
-            out->copy[3] = a;
-            a = src->copy[5];
-            out->copy[5] = a;
-            a = src->copy[6];
-            b = src->copy[7];
-            out->copy[6] = a;
-            out->copy[7] = b;
-            a = src->copy[8];
-            out->copy[8] = a;
-        }
-        out->vx = tmp[6];
-        out->vy = tmp[7];
-        out->vz = tmp[8];
-        out->age = ageDt;
-        out->idx = entry;
-        out->mode = mode;
-        out->b48 = cur->b48;
-        out->type = type;
-        ++out;
+      continue;
     }
-next:
-    ++cur;
-    iter++;
-check_loop:
-    if (iter < *(int *)((unsigned char *)arg0 + 0x4C2C)) goto body;
-    *(int *)((unsigned char *)arg0 + 0x4C2C) = kept;
-    fn_801E9DD8();
+
+    ageDt = age + dt;
+    mode = cur->mode;
+    type = cur->type;
+    vel.x = cur->vel.x * scale;
+    vel.y = cur->vel.y * scale;
+    vel.z = cur->vel.z * scale;
+    vel.y -= (9.81f * dt) * (*((float *) (((unsigned char *) arg0) + 4)));
+    pos = cur->pos;
+    entry = cur->idx;
+
+    if (mode == 2)
+    {
+      pos.x += vel.x * dt;
+      pos.y += vel.y * dt;
+      pos.z += vel.z * dt;
+      nextPos = pos;
+      par[0] = 0.0f;
+      par[1] = 1.0f;
+      par[2] = 0.0f;
+      zeroI = 0;
+      if (fn_801E9E78(&entry, &nextPos, par, &zeroI) != 0)
+      {
+        if (fn_80292BA8((float *) &pos, (float *) &vel, (float *) &nextPos, par) != 0)
+        {
+          type = (unsigned char) ((int (*)(int)) fn_80287B5C)(6);
+          if (vel.y < 0.2f)
+          {
+            ageDt = 0.0f;
+            mode = 1;
+          }
+        }
+      }
+      else
+      {
+        mode = 3;
+      }
+    }
+    else if (mode == 3)
+    {
+      pos.x += vel.x * dt;
+      pos.y += vel.y * dt;
+      pos.z += vel.z * dt;
+    }
+    else
+    {
+      if (ageDt < 2.0f)
+      {
+        if (ageDt > 0.0f)
+        {
+          pos.y -= dt * 0.0762f;
+        }
+        vel.x = 0.0f;
+        vel.y = 0.0f;
+        vel.z = 0.0f;
+      }
+      else
+      {
+        continue;
+      }
+    }
+
+    out->pos.x = pos.x;
+    out->pos.y = pos.y;
+    out->pos.z = pos.z;
+    r0 = 0;
+    if (mode == 2)
+    {
+      goto set_r0;
+    }
+    if (mode == 3)
+    {
+      set_r0:
+      r0 = 1;
+    }
+    if (r0)
+    {
+      src = (struct Tpl *) ((((unsigned char *) lbl_804B4030) + (type * 0x34)) + 0x10);
+    }
+    else
+    {
+      src = &cur->tpl;
+    }
+    kept++;
+    out->tpl.a = src->a;
+    out->tpl.b = src->b;
+    out->tpl.c = src->c;
+    out->vel.x = vel.x;
+    out->vel.y = vel.y;
+    out->vel.z = vel.z;
+    out->age = ageDt;
+    out->idx = entry;
+    out->mode = mode;
+    out->b48 = cur->b48;
+    out->type = type;
+    out++;
+  }
+
+  *((int *) (((unsigned char *) arg0) + 0x4C2C)) = kept;
+  fn_801E9DD8();
 }
 
 #pragma cplusplus on
