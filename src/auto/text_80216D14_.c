@@ -137,58 +137,69 @@ __declspec(section ".sdata") extern char lbl_8055B868[];
 __declspec(section ".sdata") extern char lbl_8055B870[];
 #pragma push
 #pragma cplusplus on
-extern "C" void *UiGroup_Init(void *arg0, char *arg1, int arg2, int arg3, int arg4, int arg5, int arg6) {
+/* Constructs a UI menu group: stores its draw origin and the caller's options, makes a
+ * default 4x4 canvas at +0xC, loads the background art named by backgroundPath (an
+ * ".img" path, or "none" to mark the group as having no background) into +0x8, clears
+ * the 32 sound-group bits at +0x46D and the selection list, then copies the identity UI
+ * render matrix (from the shared UI context pushed here and released at the end) into
+ * all 31 widget states at +0x6A0.
+ *   +0x430 widget count        +0x454/+0x458 origin x/y
+ *   +0x45C arg4, +0x460 arg5, +0x490 arg6 keep the caller's values
+ *   +0x438/+0x43C/+0x440 after-update, before-widgets and notify callbacks
+ *   +0x448/+0x44C/+0x450 hovered, pressed and current widget
+ *   +0x464/+0x468 sound-group masks, +0x46C their dirty flag */
+extern "C" void *UiGroup_Init(void *arg0, char *backgroundPath, int originX, int originY, int arg4, int arg5, int arg6) {
     struct State { struct UiRenderMatrix m; float a, b, c; };
 #pragma scheduling 603
     struct MenuLayout {
         unsigned char pad[0x6A0];
         struct State states[31];
     };
-    char *obj = (char *)arg0;
-    struct MenuLayout *menu = (struct MenuLayout *)arg0;
-    int i;
-    struct State *src;
-    *(int *)(obj + 0x454) = arg2;
-    *(int *)(obj + 0x490) = arg6;
-    *(int *)(obj + 0x458) = arg3;
-    *(int *)(obj + 0x45C) = arg4;
-    *(int *)(obj + 0x460) = arg5;
-    *(char *)(obj + 0x46C) = 1;
-    *(int *)(obj + 0x430) = 0;
-    *(int *)(obj + 0x434) = 0;
-    *(int *)(obj + 0x438) = 0;
-    *(int *)(obj + 0x43C) = 0;
-    *(int *)(obj + 0x440) = 0;
-    *(int *)(obj + 0x444) = 0;
-    *(int *)(obj + 0x448) = 0;
-    *(int *)(obj + 0x44C) = 0;
-    *(int *)(obj + 0x450) = 0;
-    *(int *)(obj + 0x468) = 0;
-    *(int *)(obj + 0x464) = 0;
-    gxCanvasCreateDefault(obj + 0xC, 4, 4);
-    *(char *)(obj + 0xDE4) = 0;
-    *(int *)(obj + 0) = 0;
-    *(int *)(obj + 4) = 0;
-    *(int *)(obj + 8) = 0;
-    if (arg1 != (char *)0 && (signed char)*arg1 != 0) {
-        if (strstr(arg1, lbl_8055B868) != (char *)0) {
-            if (fn_8012C33C(arg1) != 0) {
-                *(int *)(obj + 8) = gxGetImageArt(arg1);
+    char *group = (char *)arg0;
+    struct MenuLayout *layout = (struct MenuLayout *)arg0;
+    int index;
+    struct State *identityMatrix;
+    *(int *)(group + 0x454) = originX;
+    *(int *)(group + 0x490) = arg6;
+    *(int *)(group + 0x458) = originY;
+    *(int *)(group + 0x45C) = arg4;
+    *(int *)(group + 0x460) = arg5;
+    *(char *)(group + 0x46C) = 1;
+    *(int *)(group + 0x430) = 0;
+    *(int *)(group + 0x434) = 0;
+    *(int *)(group + 0x438) = 0;
+    *(int *)(group + 0x43C) = 0;
+    *(int *)(group + 0x440) = 0;
+    *(int *)(group + 0x444) = 0;
+    *(int *)(group + 0x448) = 0;
+    *(int *)(group + 0x44C) = 0;
+    *(int *)(group + 0x450) = 0;
+    *(int *)(group + 0x468) = 0;
+    *(int *)(group + 0x464) = 0;
+    gxCanvasCreateDefault(group + 0xC, 4, 4);
+    *(char *)(group + 0xDE4) = 0;
+    *(int *)(group + 0) = 0;
+    *(int *)(group + 4) = 0;
+    *(int *)(group + 8) = 0;
+    if (backgroundPath != (char *)0 && (signed char)*backgroundPath != 0) {
+        if (strstr(backgroundPath, lbl_8055B868 /* ".img" */) != (char *)0) {
+            if (fn_8012C33C(backgroundPath) != 0) {
+                *(int *)(group + 8) = gxGetImageArt(backgroundPath);
             } else {
-                Abend_Log(lbl_8033D808, arg1);
+                Abend_Log(lbl_8033D808 /* "UI: missing background %s" */, backgroundPath);
             }
-        } else if (stricmp(arg1, lbl_8055B870) == 0) {
-            *(char *)(obj + 0xDE4) = 1;
+        } else if (stricmp(backgroundPath, lbl_8055B870 /* "none" */) == 0) {
+            *(char *)(group + 0xDE4) = 1;
         }
     }
-    for (i = 0; i < 32; i++) {
-        obj[0x46D + i] = 0;
+    for (index = 0; index < 32; index++) {
+        group[0x46D + index] = 0;
     }
-    *(int *)(obj + 0x494) = 0;
-    *(int *)(obj + 0x498) = -1;
-    src = (struct State *)pushIdentityUIContext();
-    for (i = 0; i < 31; i++) {
-        menu->states[i] = *src;
+    *(int *)(group + 0x494) = 0;
+    *(int *)(group + 0x498) = -1;
+    identityMatrix = (struct State *)pushIdentityUIContext();
+    for (index = 0; index < 31; index++) {
+        layout->states[index] = *identityMatrix;
     }
     fn_8022EE98();
     return arg0;
