@@ -532,42 +532,42 @@ void fn_80263980(void *setting) {
 }
 
 extern double lbl_80563BE0;
-s32 handleToggleSwitchInput(void *obj, s32 event) {
+/* D-pad input for an options-menu toggle item: up latches the on-state at +0x28 and stamps the on-time in seconds at +0x2C, down clears it, left is ignored; only when the enabled flag at +0x29 is set. */ s32 handleToggleSwitchInput(void *item, s32 inputCode) {
     /* D-pad input for an options-menu toggle item (enabled flag at +0x29):
      * up (0x125) latches the on-state at +0x28 and stamps the switch-on time
      * in seconds at +0x2C (ms / 1000); down (0x127) clears it; left (0x126)
      * does nothing. The dispatch runs twice, the second pass latching without
      * re-stamping the time. */
-    u8 *objBytes = (u8 *)obj;
+    u8 *itemBytes = (u8 *)item;
 
-    if (objBytes[0x29] != 0) {
-        switch (event) {
+    if (itemBytes[0x29] != 0) {
+        switch (inputCode) {
         case 0x125:
-            if (objBytes[0x28] == 0) {
-                objBytes[0x28] = 1;
-                *(f32 *)(objBytes + 0x2C) = (f32)KERNEL_GetTimeMs() / millisecondsPerSecond;
+            if (itemBytes[0x28] == 0) {
+                itemBytes[0x28] = 1;
+                *(f32 *)(itemBytes + 0x2C) = (f32)KERNEL_GetTimeMs() / millisecondsPerSecond;
             }
             break;
         case 0x126:
             break;
         case 0x127:
-            if (objBytes[0x28] != 0)
-                objBytes[0x28] = 0;
+            if (itemBytes[0x28] != 0)
+                itemBytes[0x28] = 0;
             break;
         }
     }
 
-    if (objBytes[0x29] != 0) {
-        switch (event) {
+    if (itemBytes[0x29] != 0) {
+        switch (inputCode) {
         case 0x125:
-            if (objBytes[0x28] == 0)
-                objBytes[0x28] = 1;
+            if (itemBytes[0x28] == 0)
+                itemBytes[0x28] = 1;
             break;
         case 0x126:
             break;
         case 0x127:
-            if (objBytes[0x28] != 0)
-                objBytes[0x28] = 0;
+            if (itemBytes[0x28] != 0)
+                itemBytes[0x28] = 0;
             break;
         }
     }
