@@ -1052,9 +1052,12 @@ static inline void Mtx43MultVec(const float *m, const Vec3f *src, Vec3f *dst) {
         float z = src->z;
         float m7 = m[7];
         float m8 = m[8];
-        dst->x = (z * m6) + ((x * m0) + (y * m3));
-        dst->y = (z * m7) + ((x * m1) + (y * m4));
-        dst->z = (z * m8) + ((x * m2) + (y * m5));
+        float rx = (z * m6) + ((x * m0) + (y * m3));
+        float ry = (z * m7) + ((x * m1) + (y * m4));
+        float rz = (z * m8) + ((x * m2) + (y * m5));
+        dst->x = rx;
+        dst->y = ry;
+        dst->z = rz;
     } else {
         float m3 = m[3];
         float y = src->y;
@@ -1068,9 +1071,12 @@ static inline void Mtx43MultVec(const float *m, const Vec3f *src, Vec3f *dst) {
         float z = src->z;
         float m7 = m[7];
         float m8 = m[8];
-        dst->x = (z * m6) + ((x * m0) + (y * m3));
-        dst->y = (z * m7) + ((x * m1) + (y * m4));
-        dst->z = (z * m8) + ((x * m2) + (y * m5));
+        float rx = (z * m6) + ((x * m0) + (y * m3));
+        float ry = (z * m7) + ((x * m1) + (y * m4));
+        float rz = (z * m8) + ((x * m2) + (y * m5));
+        dst->x = rx;
+        dst->y = ry;
+        dst->z = rz;
     }
     {
         float x = dst->x + m[9];
@@ -1082,8 +1088,8 @@ static inline void Mtx43MultVec(const float *m, const Vec3f *src, Vec3f *dst) {
     }
 }
 #pragma push
-#pragma dont_inline off
-extern "C" void fn_801C2BF8(void *arg0, float *arg1) {
+#pragma processor 750
+extern "C" void fn_801C2BF8(void *arg0, const float *arg1) {
     int color;
     int count = *(int *)((char *)arg0 + 0x18);
     int i = 0;
@@ -1103,4 +1109,3 @@ extern "C" void fn_801C2BF8(void *arg0, float *arg1) {
         }
     }
 }
-#pragma pop
