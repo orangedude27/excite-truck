@@ -1314,8 +1314,14 @@ void gxApplyPendingClear(void);
 #pragma paired off
 #pragma paired_single off
 #pragma scheduling invalid_target
-/* Sets the GX viewport/scissor rectangle (x, y, width, height), adjusting vertical position and height for the non-widescreen aspect when the widescreen flag is clear. */
-/* Set the GX viewport/scissor rectangle, adjusting vertical position and height for the non-widescreen aspect when the widescreen flag is clear. */ void gxSetViewportRect(int viewportX, int viewportY, int viewportWidth, int viewportHeight) {
+/* Set the GX viewport rectangle (x, y, width, height) in the gGxParams block
+ * (+0x1C..0x28).  When no texture-copy object is bound (gBoundTexObj == 0) the
+ * vertical position and height are rescaled from the 480-line EFB into the
+ * 448-line area (0.5 + 448*v/480; lbl_80564F94 = 0.5f, lbl_80564FB8 = 448.0f,
+ * lbl_80564FBC = 480.0f).  Any pending full-screen clear is flushed first, then
+ * the rectangle, the projection-update flag (+0x00), the pending-viewport flag
+ * (+0x01) and the viewport aspect (width/height at +0x18) are stored. */
+void gxSetViewportRect(int viewportX, int viewportY, int viewportWidth, int viewportHeight) {
     if (gBoundTexObj == 0) {
         viewportY = (int)(lbl_80564F94 + ((lbl_80564FB8 * (float)viewportY) / lbl_80564FBC));
         viewportHeight = (int)(lbl_80564F94 + ((lbl_80564FB8 * (float)viewportHeight) / lbl_80564FBC));
@@ -1325,8 +1331,8 @@ void gxApplyPendingClear(void);
     *(int *)(gGxParams + 0x20) = viewportY;
     *(int *)(gGxParams + 0x24) = viewportWidth;
     *(int *)(gGxParams + 0x28) = viewportHeight;
-    gGxParams[1] = 1;
-    gGxParams[0] = 1;
+    gGxParams[1] = 1;  /* pending-viewport flag, applied by gxApplyPendingViewport */
+    gGxParams[0] = 1;  /* projection-needs-update flag, consumed by gxRebuildProjection */
     *(float *)(gGxParams + 0x18) = (float)viewportWidth / (float)viewportHeight;
 }
 #pragma scheduling on
