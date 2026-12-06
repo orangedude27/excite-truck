@@ -113,13 +113,13 @@ enum DrTexFormat {
     DRTEX_CMPR = 0x42,      /* GX_TF_CMPR, fn_802D8A84, no alpha */
     DRTEX_CMPR_A = 0x43,    /* GX_TF_CMPR, fn_802D8A84, alpha block */
     DRTEX_CMPR_I4 = 0x44,   /* fn_802D8C00: CMPR + a second I4 texture */
-    DRTEX_RGB565 = 0x45,    /* GX_TF_RGB565, fn_802D7FA0/drCreateColorTexture */
-    DRTEX_RGB5A3 = 0x46,    /* GX_TF_RGB5A3, fn_802D7FA0 */
+    DRTEX_RGB565 = 0x45,    /* GX_TF_RGB565, drCreateLinearTexture/drCreateColorTexture */
+    DRTEX_RGB5A3 = 0x46,    /* GX_TF_RGB5A3, drCreateLinearTexture */
     DRTEX_RGBA8 = 0x47,     /* GX_TF_RGBA8,  drCreateColorTexture */
-    DRTEX_I4 = 0x48,        /* GX_TF_I4,  fn_802D7FA0 */
-    DRTEX_I8 = 0x49,        /* GX_TF_I8,  fn_802D7FA0 */
-    DRTEX_IA4 = 0x4A,       /* GX_TF_IA4, fn_802D7FA0 */
-    DRTEX_IA8 = 0x4B,       /* GX_TF_IA8, fn_802D7FA0 */
+    DRTEX_I4 = 0x48,        /* GX_TF_I4,  drCreateLinearTexture */
+    DRTEX_I8 = 0x49,        /* GX_TF_I8,  drCreateLinearTexture */
+    DRTEX_IA4 = 0x4A,       /* GX_TF_IA4, drCreateLinearTexture */
+    DRTEX_IA8 = 0x4B,       /* GX_TF_IA8, drCreateLinearTexture */
     DRTEX_FMT_4C = 0x4C     /* opaque; DRTEXPLACEHOLDER rejects it */
 };
 
@@ -557,7 +557,7 @@ extern int stricmp(const char *, const char *);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void *fn_802D7FA0(void *arg0, void *arg1)
+void *drCreateLinearTexture(void *arg0, void *arg1)
 {
   char *texture;
   int format = -1;
@@ -870,7 +870,7 @@ if (kind == 0x40 || kind == 0) fn_802D81C4(arg0,arg1);
 else if (kind == 0x41 || kind == 1) fn_802D86BC(arg0,arg1);
 }
 extern void *drCreatePaletteTexture(void *, void *);
-extern void *fn_802D7FA0(void *, void *);
+extern void *drCreateLinearTexture(void *, void *);
 extern void *fn_802D8A84(void *, void *);
 extern void *fn_802D8C00(void *, void *);
 extern void fn_802D9340(void *);
@@ -909,7 +909,7 @@ check_modern_tail:
     if (format < 0x47) goto build_linear;
     if (format >= 0x4C) goto unknown_format;
 build_linear:
-    texture = fn_802D7FA0((void *)source, name);
+    texture = drCreateLinearTexture((void *)source, name);
     goto done;
 build_palette:
     texture = drCreatePaletteTexture((void *)source, name);
