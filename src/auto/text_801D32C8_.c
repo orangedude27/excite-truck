@@ -809,7 +809,8 @@ extern "C" void Abend_Panic(const char *, ...);
 extern "C" float lbl_80562AAC, lbl_80562AB8, lbl_80562AC4;
 extern "C" char lbl_8033837C[];
 extern "C" int lbl_80333918[];
-#pragma processor 7400
+#pragma push
+#pragma processor 750
 extern "C" void fn_801D4294(void *arg0, void *arg1) {
     unsigned char *self = (unsigned char *)arg0;
     const unsigned char *src = (const unsigned char *)arg1;
@@ -820,6 +821,8 @@ extern "C" void fn_801D4294(void *arg0, void *arg1) {
     volatile float spc;
     volatile float sp8;
     void *resource;
+    register float posy;
+    void *vtable;
 
     sp8 = zero;
     spc = zero;
@@ -829,11 +832,10 @@ extern "C" void fn_801D4294(void *arg0, void *arg1) {
         size = *(float *)(src + 0x2C);
         unsigned char *p;
         register float posx;
-        register float posy;
         register unsigned z = 0;
         *(unsigned int *)(self + 0x23C) = 0x53504852;
         *(float *)(self + 0x240) = size;
-        resource = *(void **)(self + 0x244);
+        vtable = *(void **)(self + 0x244); resource=(void *)vtable;
         if (!resource) break;
         p = (unsigned char *)resource;
         *(void **)(p + 0x0C) = self + 0x3C;
@@ -899,17 +901,17 @@ extern "C" void fn_801D4294(void *arg0, void *arg1) {
     case 2: {
         float x = *(float *)(src + 0x30);
         register float y = *(float *)(src + 0x2C);
-        register float xx = x * x;
         float yy = y * y;
+        register float xx = x * x;
         *(unsigned int *)(self + 0x23C) = 0x54554245;
         *(float *)(self + 0x240) = (float)fn_8002F234(yy + xx);
         resource = *(void **)(self + 0x244);
         if (resource != 0) {
             register unsigned char *p = (unsigned char *)resource;
             unsigned char *subObj;
-            void *vtable;
             float posx, posy, h, f;
-            *(void **)(p + 0x0C) = (self + 0x3C);
+            subObj = self + 0x3C;
+            *(void **)(p + 0x0C) = subObj;
             vtable = lbl_80333918;
             posx = *(float *)(src + 0x14);
             *(unsigned int *)(p + 0x08) = 0;
