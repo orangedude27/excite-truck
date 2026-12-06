@@ -263,36 +263,42 @@ static void DrawStringToXfb_(int posh, int posv, char const* str, bool turnOver,
     }
 }
 
+// Draws one screen line of text into the XFB at (posh, posv), one six-pixel
+// character cell per glyph, expanding tab characters (sAsciiTable entry 0xfd)
+// to the next multiple of four columns and skipping 0xff (no glyph). Stops
+// once `width` columns are filled or the string ends, returning the position
+// in `str` where drawing stopped (a following newline is consumed).
 static char const* DrawStringLineToXfb_(int posh, int posv, char const* str, int width) {
-    char c;
-    int code;
-    int cnt = 0;
+    char ch;
+    int glyph;
+    int columns = 0;
 
     NW4HBMAssertPointerNonnull_Line(str, 745);
     NW4HBMAssert_Line(width > 0, 746);
 
-    for (; (c = *str) != '\0'; str++) {
-        if (c == '\n' || c == '\0') {
+    for (; (ch = *str) != '\0'; str++) {
+        if (ch == '\n' || ch == '\0') {
             return str;
         }
 
-        code = sAsciiTable[c % sizeof(sAsciiTable)];
+        glyph = sAsciiTable[ch % sizeof(sAsciiTable)];
 
-        if (code == 0xfd) {
-            int tab_size = 4 - (cnt & 3);
+        if (glyph == 0xfd) {
+            /* Tab: advance to the next multiple of four columns. */
+            int tabColumns = 4 - (columns & 3);
 
-            posh += tab_size * 6;
-            cnt += tab_size;
+            posh += tabColumns * 6;
+            columns += tabColumns;
         } else {
-            if (code != 0xff) {
-                DrawCharToXfb_(posh, posv, code);
+            if (glyph != 0xff) {
+                DrawCharToXfb_(posh, posv, glyph);
             }
 
             posh += 6;
-            cnt++;
+            columns++;
         }
 
-        if (cnt >= width) {
+        if (columns >= width) {
             if (str[1] == '\n') {
                 str++;
             }
