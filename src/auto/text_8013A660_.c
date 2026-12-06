@@ -143,7 +143,7 @@ extern "C" int readPlainSkillSpeed(float *outValues, void *reader) {
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
-extern "C" float fn_8013A90C(void *arg0, int arg1, int arg2, float arg3) {
+extern "C" float getInterpolatedElement(void *arg0, int arg1, int arg2, float arg3) {
     /* Interpolate a table float between row arg2 and arg2+1 for column arg1.
      * Builds the element name for each row via fn_8013A708 and reads it through
      * vtable slot 0x24 (get float by name), then lerps: value2 + arg3*(value1-value2). */
@@ -195,7 +195,7 @@ extern "C" void getContestSkillSpeed(float *skill_speed, int *entry) {
      * readPlainSkillSpeed reads the plain "speed_factor"/"skill_range" elements, and
      * readInterpolatedSkillSpeed interpolates them when the table has "easy_skill_range"
      * (fn_8013B6C0 turns entry[3], the race stage, into the row/fraction pair
-     * that lerps between the "easy_"/"medium_"/"hard_" elements - fn_8013A90C).
+     * that lerps between the "easy_"/"medium_"/"hard_" elements - getInterpolatedElement).
      * If none of the four lookups finds anything, fall back to the defaults
      * (skill_range 0.05, speed_factor 1.5) and print the "no skill for this
      * contest" warning.  Then, unless the fn_8027AA48 mode flag is set, the
@@ -225,7 +225,7 @@ extern "C" void getContestSkillSpeed(float *skill_speed, int *entry) {
 
 #pragma cplusplus off
 void fn_8013B6C0(int *, float *, int);
-float fn_8013A90C(void *, int, int, float);
+float getInterpolatedElement(void *, int, int, float);
 #pragma cplusplus on
 extern "C" int readInterpolatedSkillSpeed(void *arg0, void *arg1, void *arg2, void *arg3) {
     struct LocalVtable {
@@ -239,8 +239,8 @@ extern "C" int readInterpolatedSkillSpeed(void *arg0, void *arg1, void *arg2, vo
     result = ((LocalVtable *)arg1)->check(strings + 0x64);
     if (result != 0) {
         fn_8013B6C0(&spC, &sp8, *(int *)((char *)arg2 + 0xC));
-        *(float *)arg0 = ((float (*)(void *, int, int, float))fn_8013A90C)(arg1, (int)(strings + 0x58), spC, sp8);
-        *(float *)((char *)arg0 + 4) = ((float (*)(void *, int, int, float))fn_8013A90C)(arg1, (int)(strings + 0x48), spC, sp8);
+        *(float *)arg0 = ((float (*)(void *, int, int, float))getInterpolatedElement)(arg1, (int)(strings + 0x58), spC, sp8);
+        *(float *)((char *)arg0 + 4) = ((float (*)(void *, int, int, float))getInterpolatedElement)(arg1, (int)(strings + 0x48), spC, sp8);
     }
     return result;
 }
@@ -249,7 +249,7 @@ extern void *getContestSlotEntry(int);
 extern void *getEveRecord(int);
 extern int fn_8013A760(unkVtable **, int);
 extern void fn_8013A7E8(unkVtable **, char *, char *);
-extern float fn_8013A90C(void *, int, int, float);
+extern float getInterpolatedElement(void *, int, int, float);
 extern void fn_8013B6C0(int *, float *, int);
 extern char lbl_8032C264[];
 float getStageElementDelta(void *, void *, void *, void *);
@@ -555,7 +555,7 @@ float getStageElementDelta(void *table, void *elementSuffix, void *ownerName, vo
     if (((int (*)(unkVtable **, int))fn_8013A760)((unkVtable **)table, (int)elementSuffix) != 0) {
         ((void (*)(int *, float *, int))fn_8013B6C0)(&rowIndex, &fraction, *(int *)((char *)raceEntry + 0xC));
         ((void (*)(unkVtable **, char *, char *))fn_8013A7E8)((unkVtable **)table, (char *)elementSuffix, (char *)ownerName);
-        value = ((float (*)(void *, int, int, float))fn_8013A90C)(table, (int)elementSuffix, rowIndex, fraction);
+        value = ((float (*)(void *, int, int, float))getInterpolatedElement)(table, (int)elementSuffix, rowIndex, fraction);
     }
     return value;
 }
