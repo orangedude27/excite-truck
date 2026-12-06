@@ -949,7 +949,7 @@ extern "C" void *destroyCrushMaster(CrushMaster *self, int deleteFlag) {
     return self;
 }
 
-extern "C" void resetCrushRound(CrushRoundState *round) {
+/* Puts the crush-mode round state back to idle: clears state, timer and counters, deactivates the round's animation cues, and stops all six of its sounds. */ extern "C" void resetCrushRound(CrushRoundState *round) {
     /* Put the crush-mode round state (CrushMaster + 0x1AC) back to its idle
        values: state 0, timer -1.0, counters cleared, every animation cue of the
        round's DSA player deactivated and all six of its sounds stopped. */
