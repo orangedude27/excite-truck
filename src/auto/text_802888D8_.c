@@ -1229,8 +1229,8 @@ void fn_80289FC4(int **smokeMan, int trackIndex, int state) {
  * effect) with this effect's parameters and lets createParticleEffect allocate the
  * effect from smoke.tex (lbl_8055C880) and link it; the handle goes in slot+4.
  */
-int createRadiatorSmoke(int slot) {
-    fn_80289394Frame frame;
+int createRadiatorSmoke(int smokeSlot) {
+    fn_80289394Frame args;
     register float point25;
     register float twoPoint5;
     register float negHalf;
@@ -1246,16 +1246,16 @@ int createRadiatorSmoke(int slot) {
     register float half;
     register float point4;
     register float onePoint7;
-    register int emitterNum;
-    register int param44;
+    register int emitterCount;
+    register int variantId;
 
-    clearEffectArgs((int *)&frame.sp20);
+    clearEffectArgs((int *)&args.sp20);
     one = *(volatile float *)&lbl_8056428C;
-    emitterNum = 0x80;
+    emitterCount = 0x80;
     point8 = *(volatile float *)&lbl_80564298;
     point15 = *(volatile float *)&lbl_80564300;
     point85 = *(volatile float *)&lbl_80564324;
-    param44 = 6;
+    variantId = 6;
     half = *(volatile float *)&lbl_80564284;
     point6 = *(volatile float *)&lbl_80564314;
     negHalf = *(volatile float *)&lbl_805642AC;
@@ -1267,43 +1267,43 @@ int createRadiatorSmoke(int slot) {
     onePoint05 = *(volatile float *)&lbl_80564320;
     twoPoint5 = *(volatile float *)&lbl_805642C4;
     point25 = *(volatile float *)&lbl_805642B0;
-    frame.sp24 = emitterNum;
-    frame.sp28 = onePoint7;
-    frame.sp2C = point4;
-    frame.sp20 = 2;
-    frame.sp68 = half;
-    frame.sp64 = param44;
-    frame.sp14 = point8;
-    frame.sp18 = point6;
-    frame.sp1C = point8;
-    frame.sp30 = point8;
-    frame.sp34 = point6;
-    frame.sp38 = point8;
-    frame.sp8 = one;
-    frame.spC = one;
-    frame.sp10 = one;
-    frame.sp3C = one;
-    frame.sp40 = one;
-    frame.sp44 = one;
-    frame.sp48 = zero;
-    frame.sp4C = five;
-    frame.sp50 = negPoint05;
-    frame.sp54 = onePoint05;
-    frame.sp90 = point15;
-    frame.sp88 = point15;
-    frame.sp80 = point15;
-    frame.sp94 = point85;
-    frame.sp8C = point85;
-    frame.sp84 = point85;
-    frame.sp78 = negHalf;
-    frame.sp7C = half;
-    frame.sp70 = twoPoint5;
-    frame.sp74 = point25;
-    frame.sp98 = negHalf;
-    frame.sp9C = one;
-    *(int *)((char *)slot + 4) =
+    args.sp24 = emitterCount;
+    args.sp28 = onePoint7;
+    args.sp2C = point4;
+    args.sp20 = 2;
+    args.sp68 = half;
+    args.sp64 = variantId;
+    args.sp14 = point8;
+    args.sp18 = point6;
+    args.sp1C = point8;
+    args.sp30 = point8;
+    args.sp34 = point6;
+    args.sp38 = point8;
+    args.sp8 = one;
+    args.spC = one;
+    args.sp10 = one;
+    args.sp3C = one;
+    args.sp40 = one;
+    args.sp44 = one;
+    args.sp48 = zero;
+    args.sp4C = five;
+    args.sp50 = negPoint05;
+    args.sp54 = onePoint05;
+    args.sp90 = point15;
+    args.sp88 = point15;
+    args.sp80 = point15;
+    args.sp94 = point85;
+    args.sp8C = point85;
+    args.sp84 = point85;
+    args.sp78 = negHalf;
+    args.sp7C = half;
+    args.sp70 = twoPoint5;
+    args.sp74 = point25;
+    args.sp98 = negHalf;
+    args.sp9C = one;
+    *(int *)((char *)smokeSlot + 4) =
         ((int (*)(int *, const char *, int))createParticleEffect)(
-            (int *)&frame.sp20, sRadiatorSmokeName, lbl_8055C880);
+            (int *)&args.sp20, sRadiatorSmokeName, lbl_8055C880);
 }
 
 #pragma scheduling on
