@@ -1018,6 +1018,8 @@ static void cbForStateCoverClosed(u32 intType) {
     }
 }
 
+// Callback once the drive has re-prepared its cover register: notices a cover
+// open/close and, if a cover event completed, restarts the motor-stopped state.
 static void cbForPrepareCoverRegister(u32 intType) {
 #pragma unused(intType)
 
