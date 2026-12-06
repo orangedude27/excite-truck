@@ -1153,11 +1153,12 @@ typedef struct { unsigned int first, second; } WordPair;
 typedef WordPair Pair_80293BB4;
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
+/* Spawn a terrain-debris chunk in the "ter" ChunkSys effect: pick one of the six
+ * rotation-axis rows at lbl_804B4030 at random, copy its 3x3 rotation matrix into
+ * the next free chunk record (stride 0x4C), then fill in the position, velocity,
+ * age, mode and metadata from the arguments and advance the record count at
+ * +0x4C2C.  Returns without spawning when all 0x100 records are in use. */
 void spawnTerrainChunk(void *effect, const float *position, const float *velocity, short entry) {
-    /* Spawn a terrain-debris chunk in the "ter" ChunkSys effect: pick a random
-     * velocity/state template from lbl_804B4030, copy it into the next free record
-     * (stride 0x4C), then fill in the position, initial velocity, age, mode and
-     * metadata from the arguments and advance the record count at +0x4C2C. */
     int chunkCount;
     int templateIndex;
     int templateOffset;
@@ -1183,16 +1184,17 @@ void spawnTerrainChunk(void *effect, const float *position, const float *velocit
     vy = velocity[1];
     vx = velocity[0];
     *(float *)(chunk + 0x58) = pz;
-    position = (const float *)templateIndex;
+    position = (const float *)templateIndex; /* the parameter slot carries the template index on */
     firstWord = *(unsigned int *)(tpl + 0x10);
     initialMode = 2;
     secondWord = *(unsigned int *)(tpl + 0x14);
     rngSlot = 0;
-    *(Pair_80293BB4 *)(chunk + 0x2C) = *(Pair_80293BB4 *)(tpl + 0x10);
+    /* the template's 3x3 rotation matrix (RotationAxis +0x10) into chunk +0x2C */
+    *(WordPair *)(chunk + 0x2C) = *(WordPair *)(tpl + 0x10);
     *(unsigned int *)(chunk + 0x34) = *(unsigned int *)(tpl + 0x18);
-    *(Pair_80293BB4 *)(chunk + 0x38) = *(Pair_80293BB4 *)(tpl + 0x1C);
+    *(WordPair *)(chunk + 0x38) = *(WordPair *)(tpl + 0x1C);
     *(unsigned int *)(chunk + 0x40) = *(unsigned int *)(tpl + 0x24);
-    *(Pair_80293BB4 *)(chunk + 0x44) = *(Pair_80293BB4 *)(tpl + 0x28);
+    *(WordPair *)(chunk + 0x44) = *(WordPair *)(tpl + 0x28);
     *(unsigned int *)(chunk + 0x4C) = *(unsigned int *)(tpl + 0x30);
     *(float *)(chunk + 0x5C) = vx;
     *(float *)(chunk + 0x60) = vy;
@@ -1200,8 +1202,8 @@ void spawnTerrainChunk(void *effect, const float *position, const float *velocit
     *(float *)(chunk + 0x68) = 0.0f;
     *(short *)(chunk + 0x6C) = entry;
     *(unsigned int *)(chunk + 0x70) = initialMode;
-    *(u8 *)(chunk + 0x74) = randomInt(rngSlot, *(s32 *)(effectBytes + 0x28));
-    *(u8 *)(chunk + 0x75) = (u8)position;
+    *(u8 *)(chunk + 0x74) = randomInt(rngSlot, *(s32 *)(effectBytes + 0x28)); /* random model slot; +0x28 is modelCount */
+    *(u8 *)(chunk + 0x75) = (u8)position; /* the template index */
     chunkCount = *(s32 *)(effectBytes + 0x4C2C);
     *(s32 *)(effectBytes + 0x4C2C) = chunkCount + 1;
 }
