@@ -714,34 +714,35 @@ extern char sSoundPoolEmptyMsg[];
 extern u8 sSoundPoolTag[];
 extern void Abend_Panic(const char*, ...);
 extern void* operatorNewArray(s32, void*);
-void buildSoundPools(void *arg0) {
-    struct OutRec {
+/* Group the 13-entry sound table into six contiguous sound pools; panics if a pool is empty. */
+void buildSoundPools(void *owner) {
+    struct SoundRecord {
         u32 a;
         f32 c;
     };
-    Out801B3FD8 *out = (Out801B3FD8 *)arg0;
-    const Ent801B3FD8 *tbl = (const Ent801B3FD8 *)sSoundTable;
-    s32 g = 0;
+    SoundPoolGroup *pool = (SoundPoolGroup *)owner;
+    const SoundPoolEntry *table = (const SoundPoolEntry *)sSoundTable;
+    s32 group = 0;
     u32 pos = 0;
     s32 start;
-    for (; g < 6; g++, out++) {
-        s32 n;
+    for (; group < 6; group++, pool++) {
+        s32 count;
         s32 i;
         start = pos;
-        while (pos < 13 && tbl[pos].group == g) {
+        while (pos < 13 && table[pos].group == group) {
             pos++;
         }
-        n = pos - start;
-        if (n < 1) {
-            Abend_Panic(sSoundPoolEmptyMsg, g);
+        count = pos - start;
+        if (count < 1) {
+            Abend_Panic(sSoundPoolEmptyMsg, group);
         }
-        out->p = (Ent801B3FD8 *)operatorNewArray(n * 8, sSoundPoolTag);
-        out->n = n;
-        out->z = 0;
-        for (i = 0; i < n; i++) {
-            struct OutRec *d = &((struct OutRec *)out->p)[i];
-            d->a = ((const Ent801B3FD8 *)sSoundTable)[start + i].a;
-            d->c = ((const Ent801B3FD8 *)sSoundTable)[start + i].c;
+        pool->p = (SoundPoolEntry *)operatorNewArray(count * 8, sSoundPoolTag);
+        pool->n = count;
+        pool->z = 0;
+        for (i = 0; i < count; i++) {
+            struct SoundRecord *rec = &((struct SoundRecord *)pool->p)[i];
+            rec->a = ((const SoundPoolEntry *)sSoundTable)[start + i].a;
+            rec->c = ((const SoundPoolEntry *)sSoundTable)[start + i].c;
         }
     }
 }
