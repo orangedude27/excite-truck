@@ -854,7 +854,7 @@ block_22:
                     }
                 }
                 if (var_r0_2 != 0) {
-                    if (fn_802B12E0(lbl_8055F974, &sp20, sp140, fn_802B0130(temp_r26)) != 0) {
+                    if (reservePoolRecord(lbl_8055F974, &sp20, sp140, fn_802B0130(temp_r26)) != 0) {
                         sp28 = lbl_80564AF8;
                         sp2A = lbl_80564AFA;
                         sp2C = lbl_80564AFC;
