@@ -3721,7 +3721,6 @@ process:
 extern "C" void fn_800B36CC(s32, s32, s32, s32);
 extern "C" void fn_800ACA50(s32, s32, s32, s32);
 extern "C" void getNamesFromPathToken(char *, u16 *, void *);
-extern "C" void fn_800B4BD8(char *, u16 *, void *);
 extern "C" s32 fn_800A98B8(void *volumeContext, s32 pathId, s32 outputIndexByte, void *outputInfo) {
     /* Initializes and populates a file/info record from volume/path data, returning a status code. */
     u32 scratch[0xB4];
