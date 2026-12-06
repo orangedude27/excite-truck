@@ -23553,7 +23553,7 @@ extern "C" u8 lbl_8031D840[];
  *   +0x004 sound system; its +0x14 is a callback run with (0, 0) before and
  *          (1, 0) after the reverb is rebuilt
  *   +0x0AC sound mode; 3 = no reverb here, leave AX as it is
- *   +0x5D8 the three audio level limits, saved here (TRKGetCCMask1..TRKSetCCMask3)
+ *   +0x5D8 the three audio level limits, saved here (TRKGetCCMask1..TmpSetCCMask3)
  *   +0x5E0 the AXFX alloc/free hooks, saved here
  *   +0x5E8 the AXFX reverb this object runs (0x160 bytes, see below)
  *   +0x748 the Aux A callback and its context, saved here
