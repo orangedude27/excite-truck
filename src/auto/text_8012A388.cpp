@@ -2267,7 +2267,7 @@ extern "C" void fn_8012D40C(s32 arg0) {
         object[0xBC / 4]++;
     } while (!done);
 }
-extern "C" s32 fn_8012D838(s32 obj) {
+extern "C" s32 getLoadState(s32 obj) {
     /* Refresh state if needed, then map the object's state (+0xB8) to a simple status code. */
     s32 state;
     fn_8012D40C(obj);
@@ -2561,7 +2561,7 @@ extern "C" void fn_8012DFE8(void *, const char *, s32);
 extern "C" void fn_8012DEE4(void *);
 extern "C" void fn_8012DFCC(Unk8012DFCCList *, Unk8012DFCCNode *);
 extern "C" void *loadTocFile(void *, const char *);
-extern "C" s32 fn_8012D838(s32);
+extern "C" s32 getLoadState(s32);
 extern "C" void *fn_8012E3D4(void *);
 extern "C" void fn_8012E40C(void *, s32);
 extern "C" void fn_8012E2CC(void *);
@@ -2633,7 +2633,7 @@ extern "C" void fn_8012DEE4(void *arg0) {
         progress = 0;
         entry = manager->mounts.head;
         if (entry != 0) {
-            state = fn_8012D838((s32)entry->request);
+            state = getLoadState((s32)entry->request);
             switch (state) {
             case 0:  // idle: have the request read on with this set's path list
                 fn_8012CC24(entry->request, entry->name);
@@ -2797,14 +2797,14 @@ retry_status:
     PumpSystemTasks();
     KERNEL_WaitMilliseconds(0xA);
 check_status:
-    if (fn_8012D838(*(s32 *)((u8 *)currentRequest + 0x4C)) != 2) goto retry_status;
+    if (getLoadState(*(s32 *)((u8 *)currentRequest + 0x4C)) != 2) goto retry_status;
     if (obj[0xA20] != 0) return;
     obj[0xA20] = 1;
     do {
         currentRequest = 0;
         entry = (void *)readListSlot((s32 *)(obj + 0xA18));
         if (entry != 0) {
-            status = fn_8012D838(*(s32 *)((u8 *)entry + 0x4C));
+            status = getLoadState(*(s32 *)((u8 *)entry + 0x4C));
             switch (status) {
             case 0:
                 fn_8012E40C((void *)*(s32 *)((u8 *)entry + 0x4C), (s32)((u8 *)entry + 0xC));
@@ -2855,7 +2855,7 @@ extern "C" void *fn_8012E3D4(void *queue) {
  * whatever it holds right now (fn_8012D1A8), rewinds its cursor into the
  * candidate-name list (+0xBC) and starts loading from nameList again
  * (loadResourceFromNameList), which opens the first candidate that resolves.  The loader
- * calls this for a request whose status (fn_8012D838) is 0, i.e. one that never
+ * calls this for a request whose status (getLoadState) is 0, i.e. one that never
  * got going. */
 extern "C" void fn_8012E40C(void *request, s32 nameList) {
 #define REQ_NAME_INDEX 0xBC /* which candidate of the name list the request is on */
@@ -2988,7 +2988,7 @@ extern "C" s32 inUseListHead(void *list) {
         if (stricmp((const char *)name, (const char *)(req + 0xC)) == 0) {
             start = KERNEL_GetTimeMs();
             deadline = start + 0x7D0;
-            while (fn_8012D838(*(s32 *)(req + 0x4C)) != 2) {
+            while (getLoadState(*(s32 *)(req + 0x4C)) != 2) {
                 PumpSystemTasks();
                 KERNEL_WaitMilliseconds(0xA);
                 now = KERNEL_GetTimeMs();
@@ -3003,7 +3003,7 @@ extern "C" s32 inUseListHead(void *list) {
                     done = 0;
                     entry = (void *)readListSlot((s32 *)(self + 0xA18));
                     if (entry != 0) {
-                        switch (fn_8012D838(*(s32 *)((u8 *)entry + 0x4C))) {
+                        switch (getLoadState(*(s32 *)((u8 *)entry + 0x4C))) {
                         case 0:
                             fn_8012E40C((void *)*(s32 *)((u8 *)entry + 0x4C), (s32)((u8 *)entry + 0xC));
                             break;
@@ -3057,7 +3057,7 @@ extern "C" void WaitForNamedResource(s32 resName) {
                     (const char *)((u8 *)node + 0xC)) == 0) {
             startMs = KERNEL_GetTimeMs();
             deadline = startMs + 0x7D0;
-            while (fn_8012D838(*(s32 *)((u8 *)node + 0x4C)) != 2) {
+            while (getLoadState(*(s32 *)((u8 *)node + 0x4C)) != 2) {
                 PumpSystemTasks();
                 KERNEL_WaitMilliseconds(0xA);
                 nowMs = KERNEL_GetTimeMs();
@@ -3411,7 +3411,7 @@ extern "C" s32 fn_8012EFB0(void *stream, void *dst, s32 length) {
     return 0;
 }
 
-extern "C" s32 fn_8012D838(s32);
+extern "C" s32 getLoadState(s32);
 #pragma scheduling invalid_target
 /* Pumps queued resource requests on this loader: starts idle requests, attaches completed resources into the global list, and pops them, guarded by the busy flag at +0xA20. */
 extern "C" void fn_8012F06C(void *arg0) {
@@ -3424,7 +3424,7 @@ extern "C" void fn_8012F06C(void *arg0) {
             done = 0;
             void *entry = (void *)readListSlot((s32 *)(loader + 0xA18));
             if (entry != 0) {
-                s32 state = fn_8012D838(*(s32 *)((u8 *)entry + 0x4C));
+                s32 state = getLoadState(*(s32 *)((u8 *)entry + 0x4C));
                 switch (state) {
                 case 0:
                     fn_8012E40C((void *)*(s32 *)((u8 *)entry + 0x4C), (s32)((u8 *)entry + 0xC));
