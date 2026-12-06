@@ -101,7 +101,7 @@ void *fn_802D7600(void *requesterName) {
 #pragma pop
 
 /* drgc texture format ids: the word at +0x00 of the source texture record that
- * drCreateTexture (fn_802D8E9C) switches on to pick a creator.  The 0x40.. run
+ * DRTEXPLACEHOLDER (fn_802D8E9C) switches on to pick a creator.  The 0x40.. run
  * is the set the game ships content in; the small ids are the older spelling of
  * the same formats that switch still accepts (0 C4, 1 C8, 2 RGB565, 3 RGBA8,
  * 0x10/0x11 CMPR+I4, 0x17 CMPR).  The GX format each one is built in is noted. */
