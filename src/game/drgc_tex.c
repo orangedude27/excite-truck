@@ -108,8 +108,8 @@ void *fn_802D7600(void *requesterName) {
 enum DrTexFormat {
     DRTEX_OLD_RGB565 = 2,   /* GX_TF_RGB565, fn_802D7D98 */
     DRTEX_OLD_RGBA8 = 3,    /* GX_TF_RGBA8,  fn_802D7D98 */
-    DRTEX_C4 = 0x40,        /* GX_TF_C4,   fn_802D7B5C (palette + 4bpp tiles) */
-    DRTEX_C8 = 0x41,        /* GX_TF_C8,   fn_802D7B5C */
+    DRTEX_C4 = 0x40,        /* GX_TF_C4,   drCreatePaletteTexture (palette + 4bpp tiles) */
+    DRTEX_C8 = 0x41,        /* GX_TF_C8,   drCreatePaletteTexture */
     DRTEX_CMPR = 0x42,      /* GX_TF_CMPR, fn_802D8A84, no alpha */
     DRTEX_CMPR_A = 0x43,    /* GX_TF_CMPR, fn_802D8A84, alpha block */
     DRTEX_CMPR_I4 = 0x44,   /* fn_802D8C00: CMPR + a second I4 texture */
@@ -320,7 +320,7 @@ void fn_802D78D4(void *arg0, void *arg1, unsigned int arg2, unsigned int arg3)
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void *fn_802D7B5C(void *arg0, void *arg1)
+void *drCreatePaletteTexture(void *arg0, void *arg1)
 {
   int palBytes;
   void *obj = arg0;
@@ -869,7 +869,7 @@ kind=*(unsigned int *)arg0;
 if (kind == 0x40 || kind == 0) fn_802D81C4(arg0,arg1);
 else if (kind == 0x41 || kind == 1) fn_802D86BC(arg0,arg1);
 }
-extern void *fn_802D7B5C(void *, void *);
+extern void *drCreatePaletteTexture(void *, void *);
 extern void *fn_802D7FA0(void *, void *);
 extern void *fn_802D8A84(void *, void *);
 extern void *fn_802D8C00(void *, void *);
@@ -912,7 +912,7 @@ build_linear:
     texture = fn_802D7FA0((void *)source, name);
     goto done;
 build_palette:
-    texture = fn_802D7B5C((void *)source, name);
+    texture = drCreatePaletteTexture((void *)source, name);
     goto done;
 build_cmpr:
     texture = fn_802D8A84((void *)source, name);
