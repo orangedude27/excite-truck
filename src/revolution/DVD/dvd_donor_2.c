@@ -614,7 +614,7 @@ static void cbForStateGettingError(u32 intType) {
     stateError(NAND_ERROR_GENERIC);
 }
 
-static void cbForUnrecoveredError(u32 intType) {
+/* Low-level callback for an uncovered error interrupt during an unrecovered state: dispatch timeout/security-error/retry handling, or request the drive error code to retry. */ static void cbForUnrecoveredError(u32 intType) {
     StampIntType(intType);
 
     if (intType == DVD_INTTYPE_TIME) {
