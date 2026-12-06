@@ -504,7 +504,7 @@ void fn_801371E0(void *arg0) {
 }
 #pragma pop
 extern float lbl_80561368;
-extern float lbl_80561394;
+extern float timeEpsilon;
 extern float __fabsf(float);
 extern double __fabs(double);
 int compareProxPair(void *context, void *left, void *right) {
@@ -545,7 +545,7 @@ int compareProxPair(void *context, void *left, void *right) {
         }
 
         diff = *(float*)((char*)left + 4) - *(float*)((char*)right + 4);
-        if ((float)__fabs(diff) < lbl_80561394)
+        if ((float)__fabs(diff) < timeEpsilon)
             return 0;
         if (diff > lbl_80561368)
             return 1;
