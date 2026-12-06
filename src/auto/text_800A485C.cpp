@@ -640,7 +640,7 @@ extern "C" s32 readSdCardStatus(void*, u32*);
 extern "C" s32 setupSdCard(void*);
 extern "C" s32 IOS_Close(s32);
 extern "C" u8 querySdStatusByte(s32,u8*,s32);
-extern "C" void fn_800A68DC(s32);
+extern "C" void markEntryBusyAndNotify(s32);
 extern "C" s32 sdLibHeap;
 extern "C" u32 sdCardStatus;
 extern "C" u8 VFiPFSD_state[];
@@ -1674,7 +1674,7 @@ extern "C" void fn_800A68C8(void *object) {
 }
 
 #pragma dont_inline on
-extern "C" void fn_800A68DC(s32 object) {
+extern "C" void markEntryBusyAndNotify(s32 object) {
     /* Set flag bit 2 on object and notify its registered listeners (fn_800A76B4, callback 1). */
     *(u32 *)object |= 4;
     fn_800A76B4((void *)object, 1);
@@ -13192,7 +13192,7 @@ extern "C" s32 fn_800B8BE8(s32 context) {
         if (NANDGetCurrentDir((char *)&lbl_80405D18)) return -0x15;
         ++lbl_8055DD2C;
     }
-    fn_800A68DC(context);
+    markEntryBusyAndNotify(context);
     return 0;
 }
 
@@ -13858,7 +13858,7 @@ extern "C" s32 sdIntrEvent1Callback(s32 status) {
 
         {
             u8 *state = VFiPFSD_state;
-            fn_800A68DC(*(volatile s32 *)(state + 0xC));
+            markEntryBusyAndNotify(*(volatile s32 *)(state + 0xC));
             if (*(volatile s8 *)(state + 0x14) != 0 && sdCardStatusCallback1 != 0)
                 ((void (*)(s8))sdCardStatusCallback1)(*(volatile s8 *)(state + 0x14));
         }
@@ -14149,7 +14149,7 @@ extern "C" s32 fn_800BA404(void) {
             VFiPFSD_state[0x14] = statusByte;
         }
         if (*(s32*)(VFiPFSD_state + 0x10) != 0) {
-            fn_800A68DC(*(s32*)(VFiPFSD_state + 0xC));
+            markEntryBusyAndNotify(*(s32*)(VFiPFSD_state + 0xC));
             return 1;
         }
         return 0;
@@ -14587,7 +14587,7 @@ extern "C" s32 readSdCardStatus(void*, u32*);
 extern "C" s32 setupSdCard(void*);
 extern "C" s32 IOS_Close(s32);
 extern "C" u8 querySdStatusByte(s32,u8*,s32);
-extern "C" void fn_800A68DC(s32);
+extern "C" void markEntryBusyAndNotify(s32);
 extern "C" s32 sdLibHeap;
 extern "C" u32 sdCardStatus;
 extern "C" u8 VFiPFSD_state[];
