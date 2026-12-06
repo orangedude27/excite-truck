@@ -2314,7 +2314,7 @@ extern "C" char lbl_8032CA58[];
 #pragma push
 #pragma scheduling invalid_target
 /* When one axis delta is in range and the other is out of range, looks up "missed_start"/"missed_end" items and reports squared magnitude. */
-extern "C" void checkMissedZoneWindow(void *obj, void *unused, void *boundsPtr) {
+/* Zone-HUD stage: if a zone window's axis delta is out of range, look up the "missed_start"/"missed_end" items and report the window ratio squared. */ extern "C" void checkMissedZoneWindow(void *obj, void *unused, void *boundsPtr) {
     class Item {
     public:
         virtual void d0();
@@ -2328,24 +2328,24 @@ extern "C" void checkMissedZoneWindow(void *obj, void *unused, void *boundsPtr) 
         volatile f32 high1;
     };
     Bounds *bounds = (Bounds *)boundsPtr;
-    f32 d1 = fn_8001DAE8((void *)&bounds->low1) - bounds->high1;
-    s32 flag = 0;
-    if (d1 >= lbl_805614A4) {
-        if (d1 < bounds->low1)
-            flag = 1;
+    f32 axis1Delta = fn_8001DAE8((void *)&bounds->low1) - bounds->high1;
+    s32 missed = 0;
+    if (axis1Delta >= lbl_805614A4) {
+        if (axis1Delta < bounds->low1)
+            missed = 1;
     }
-    if (flag == 0) {
-        f32 d2 = fn_8001DAE8((void *)&bounds->low0) - bounds->high0;
-        flag = 0;
-        if (d2 >= lbl_805614A4) {
-            if (d2 < bounds->low0)
-                flag = 1;
+    if (missed == 0) {
+        f32 axis0Delta = fn_8001DAE8((void *)&bounds->low0) - bounds->high0;
+        missed = 0;
+        if (axis0Delta >= lbl_805614A4) {
+            if (axis0Delta < bounds->low0)
+                missed = 1;
         }
-        if (flag != 0) {
-            void *r1 = ((Item *)*(void **)((char *)obj + 0x54))->lookup(lbl_8032CA48);
-            void *r2 = ((Item *)*(void **)((char *)obj + 0x54))->lookup(lbl_8032CA58);
-            f32 d = fn_8001DAF0((f32 *)&bounds->low0);
-            hudDrawFormatted(r1, r2, (const char *)*(s32 *)((char *)r1 + 0x1C), (f64)(d * d));
+        if (missed != 0) {
+            void *missedStartItem = ((Item *)*(void **)((char *)obj + 0x54))->lookup(lbl_8032CA48);
+            void *missedEndItem = ((Item *)*(void **)((char *)obj + 0x54))->lookup(lbl_8032CA58);
+            f32 windowRatio = fn_8001DAF0((f32 *)&bounds->low0);
+            hudDrawFormatted(missedStartItem, missedEndItem, (const char *)*(s32 *)((char *)missedStartItem + 0x1C), (f64)(windowRatio * windowRatio));
         }
     }
 }
