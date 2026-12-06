@@ -45,6 +45,31 @@ struct DummyVec2 {
     f32 y;
 };
 
+extern "C" double fn_8002F234(f32);
+
+struct PickupVec2 {
+    f32 x;
+    f32 y;
+    PickupVec2 operator-(const PickupVec2 &o) const {
+        PickupVec2 r;
+        r.y = y - o.y;
+        r.x = x - o.x;
+        return r;
+    }
+    f32 LengthSq() const {
+        return x * x + y * y;
+    }
+    f32 Length() const {
+        return (f32)fn_8002F234(LengthSq());
+    }
+    static PickupVec2 Lerp(const PickupVec2 &a, const PickupVec2 &b, f32 t) {
+        PickupVec2 r;
+        r.x = a.x + t * (b.x - a.x);
+        r.y = a.y + t * (b.y - a.y);
+        return r;
+    }
+};
+
 class DummyItem {
 public:
     virtual void v0();
