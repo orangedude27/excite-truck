@@ -71,7 +71,7 @@ extern int runDescriptorUiFlow(void *, int, int, int);
 extern void fn_802CAC54(int);
 extern void fn_80128670(void *);
 extern void *fn_8025FA18(void);
-extern void fn_8025F46C(void *);
+extern void populateTimesScreen(void *);
 extern void *fn_8025F9C0(void *);
 extern void fn_8025F9B8(void *, int);
 extern int fn_8025E678(void);
@@ -130,7 +130,7 @@ void fn_8025E034(void)
     }
     ctx.cur = 0;
     ctx.list = ctx.seq[2];
-    fn_8025F46C(&ctx);
+    populateTimesScreen(&ctx);
 
     DbgMenuItemSet(&items[0], lbl_8055BAC0, 8, (void *)refreshTimesScreenPanes, 0, 0);
     DbgMenuItemSet(&items[1], lbl_80345828 + 0x18, 3, ctx.rows[0].name, 0, 0);
@@ -809,7 +809,7 @@ extern void formatTenthsTime(void *, int, float);
 extern void fn_8001BD54(void *, void *);
 extern void *fn_80016510(int);
 extern int stricmp(const char *, const char *);
-extern "C" void fn_8025F46C(void *arg0)
+extern "C" void populateTimesScreen(void *arg0)
 {
     typedef SeqObj Obj;
     struct SeqObjPlain {
