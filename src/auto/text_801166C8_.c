@@ -821,10 +821,80 @@ extern s32 lbl_8055993C;
 extern s32 lbl_80559940;
 extern u32 lbl_8055DEDC;
 extern s32 lbl_8055DED4;
-extern void *fn_8011B584(u32, s32, s32, s32);
+extern void *fn_8011B584();
 extern void *fn_8011BE48(s32);
 extern void fn_8011BEC8(void *, void *, s32, s32);
 s32 *fn_8011770C(void *arg0, s32 arg1) {
+    struct BinkObj {
+        u8 pad00[0x8];
+        s32 field_08;
+        s32 field_0C;
+        u8 pad10[0x4];
+        s32 field_14;
+        s32 field_18;
+        u8 pad1C[0x4];
+        u32 flags;
+        u8 pad24[0x4];
+        u32 field_28;
+        u8 pad2C[0x8C];
+        void *field_B8;
+        u32 *field_BC;
+        u8 padC0[0x4];
+        u32 field_C4;
+        u32 field_C8;
+        u32 field_CC;
+        u32 field_D0;
+        u32 field_D4;
+        s32 field_D8;
+        u8 padDC[0x8];
+        u32 *field_E4;
+        void *field_E8;
+        u32 *field_EC;
+        void *file0;
+        void *file1;
+        void *file2;
+        void *file3;
+        void *file4;
+        void *file5;
+        void *file6;
+        void *field_10C;
+        s32 field_110;
+        u8 pad114[0x10];
+        u32 field_124;
+        u8 pad128[0x10C];
+        void *field_234;
+        u32 field_238;
+        u8 pad23C[0x8];
+        u32 *field_244;
+        u32 *field_248;
+        u32 *field_24C;
+        s32 *field_250;
+        u8 pad254[0x1C];
+        s32 field_270;
+        u8 pad274[0x14];
+        s32 field_288;
+        s32 field_28C;
+        u8 pad290[0x10];
+        s32 field_2A0;
+        s32 field_2A4;
+        s32 field_2A8;
+        s32 field_2AC;
+        u8 pad2B0[0x8];
+        u32 *field_2B8;
+        u32 *field_2BC;
+        u32 *field_2C0;
+        u32 *field_2C4;
+        u32 *field_2C8;
+        u32 *field_2CC;
+        u8 pad2D0[0x18];
+        u32 field_2E8;
+        u8 pad2EC[0x4];
+        u8 *field_2F0;
+        u8 pad2F4[0x4C];
+        u8 field_340[0x40];
+        s32 field_380;
+        void *field_384;
+    };
     struct {
         u8 header[0x2C];
         u8 headPad[4];
@@ -838,7 +908,7 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
     u32 roundedHeight_1;
     u32 roundedHeight_2;
     u32 blockBytes;
-    register void *allocated;
+    struct BinkObj *allocated;
     u32 activeFlags;
     s32 *result;
     register s32 (*openStream)(void *, void *, s32) = fn_8011ACC4;
@@ -891,10 +961,10 @@ err_close:
         *(u32 *)(local.state + 0x20) &= ~0x100000;
     height = arg1 & 0x70000000;
     if (height != 0x70000000) {
-        if (height == 0)
-            *(u32 *)(local.state + 0x20) |= __repair_phase_magic & 0x70000000;
-        else
+        if (height != 0)
             *(u32 *)(local.state + 0x20) |= height;
+        else
+            *(u32 *)(local.state + 0x20) |= __repair_phase_magic & 0x70000000;
     }
     switch (*(u32 *)(local.state + 0x20) & 0x70000000) {
     case 0x20000000:
@@ -927,13 +997,12 @@ err_close:
     __repair_phase_magic = (*(u32 *)(local.header + 0x1C) +
               (*(u32 *)(local.header + 0x20) >> 1)) /
              *(u32 *)(local.header + 0x20);
-    roundedHeight_1 = (*(u32 *)(local.state + 4) + 15) >> 4;
-    width = *(u32 *)(local.state + 0xC0); roundedHeight_2 = width * roundedHeight_1;
     *(u32 *)(local.state + 0x2A4) = *(u32 *)(local.header + 0x1C);
     *(u32 *)(local.state + 0x2A8) = *(u32 *)(local.header + 0x20);
     *(u32 *)(local.state + 0x28) = *(u32 *)(local.header + 4);
     *(u32 *)(local.state + 0xD0) = *(u32 *)(local.header + 0x28);
     *(u32 *)(local.state + 0xC8) = *(u32 *)(local.header + 0xC);
+    roundedHeight_2 = *(u32 *)(local.state + 0xC0) * ((*(u32 *)(local.state + 4) + 15) >> 4);
     *(u32 *)(local.state + 0xC4) = roundedHeight_2;
     *(u32 *)(local.state + 0x2E4) = roundedHeight_2 >> 2;
     *(u32 *)(local.state + 0x2AC) = __repair_phase_magic;
@@ -965,108 +1034,108 @@ err_close:
         fn_8011FE20((u32 **)(local.state + 0x250), *(u32 *)(local.state + 0xD0) * 4);
     }
     {
-        allocated = ((void *(*)(void *, s32))fn_80116DDC)(local.state, 0x388);
+        allocated = ((struct BinkObj *(*)(void *, s32))fn_80116DDC)(local.state, 0x388);
         if (allocated == 0) {
 err_oom:
             fn_80116E2C((const u8 *)(lbl_802F6528 + 0x59));
             goto err_close;
         }
         memcpy(allocated, local.state, 0x388);
-        *(void **)((u8 *)allocated + 0x10C) = allocated;
-        **(u32 **)((u8 *)allocated + 0x2B8) = 0;
-        **(u32 **)((u8 *)allocated + 0x2BC) = 0;
-        **(u32 **)((u8 *)allocated + 0x2C0) = 0;
-        **(u32 **)((u8 *)allocated + 0x2C4) = 0;
-        **(u32 **)((u8 *)allocated + 0x2C8) = 0;
-        **(u32 **)((u8 *)allocated + 0x2CC) = 0;
+        allocated->field_10C = allocated;
+        *allocated->field_2B8 = 0;
+        *allocated->field_2BC = 0;
+        *allocated->field_2C0 = 0;
+        *allocated->field_2C4 = 0;
+        *allocated->field_2C8 = 0;
+        *allocated->field_2CC = 0;
         if (arg1 & 0x04000000) {
-            *(u32 **)((u8 *)allocated + 0x248) = (u32 *)((u8 *)arg0 + 0x2C);
-            *(u32 **)((u8 *)allocated + 0x24C) = (u32 *)((u8 *)arg0 + ((*(u32 *)((u8 *)allocated + 0xD0)) << 2) + 0x2C);
-            *(u32 **)((u8 *)allocated + 0x250) = (u32 *)((u8 *)arg0 + ((*(u32 *)((u8 *)allocated + 0xD0)) << 3) + 0x2C);
-            *(u32 **)((u8 *)allocated + 0xEC) = (u32 *)((u8 *)arg0 + ((*(u32 *)((u8 *)allocated + 0xD0)) * 12) + 0x2C);
+            allocated->field_248 = (u32 *)((u8 *)arg0 + 0x2C);
+            allocated->field_24C = (u32 *)((u8 *)arg0 + (allocated->field_D0 << 2) + 0x2C);
+            allocated->field_250 = (s32 *)((u8 *)arg0 + (allocated->field_D0 << 3) + 0x2C);
+            allocated->field_EC = (u32 *)((u8 *)arg0 + (allocated->field_D0 * 12) + 0x2C);
         } else {
-            ((void (*)(void *, s32, void *, s32))*(void **)((u8 *)allocated + 0xF0))(
-                (u8 *)allocated + 0xF0, -1,
-                *(void **)((u8 *)allocated + 0x248), (*(u32 *)((u8 *)allocated + 0xD0)) << 2);
-            ((void (*)(void *, s32, void *, s32))*(void **)((u8 *)allocated + 0xF0))(
-                (u8 *)allocated + 0xF0, -1,
-                *(void **)((u8 *)allocated + 0x24C), (*(u32 *)((u8 *)allocated + 0xD0)) << 2);
-            ((void (*)(void *, s32, void *, s32))*(void **)((u8 *)allocated + 0xF0))(
-                (u8 *)allocated + 0xF0, -1,
-                *(void **)((u8 *)allocated + 0x250), (*(u32 *)((u8 *)allocated + 0xD0)) << 2);
-            ((void (*)(void *, s32, void *, s32))*(void **)((u8 *)allocated + 0xF0))(
-                (u8 *)allocated + 0xF0, -1,
-                *(void **)((u8 *)allocated + 0xEC),
-                (*(u32 *)((u8 *)allocated + 0xCC) + 1) << 2);
-            if (*(s32 *)((u8 *)allocated + 0x110) != 0) {
+            ((void (*)(void *, s32, void *, s32))allocated->file0)(
+                &allocated->file0, -1,
+                allocated->field_248, allocated->field_D0 << 2);
+            ((void (*)(void *, s32, void *, s32))allocated->file0)(
+                &allocated->file0, -1,
+                allocated->field_24C, allocated->field_D0 << 2);
+            ((void (*)(void *, s32, void *, s32))allocated->file0)(
+                &allocated->file0, -1,
+                allocated->field_250, allocated->field_D0 << 2);
+            ((void (*)(void *, s32, void *, s32))allocated->file0)(
+                &allocated->file0, -1,
+                allocated->field_EC,
+                (allocated->field_CC + 1) << 2);
+            if (allocated->field_110 != 0) {
                 fn_80116E2C((const u8 *)(lbl_802F6528 + 0x68));
                 goto err_close;
             }
         }
-        *(u32 *)((u8 *)allocated + 0xD4) = fn_801174B0(
-            *(s32 *)((u8 *)allocated + 8),
-            *(u32 **)((u8 *)allocated + 0xEC),
-            *(s32 *)((u8 *)allocated + 0x2AC),
-            (s32 *)((u8 *)allocated + 0xD8),
-            (s32 *)((u8 *)allocated + 0x380));
+        allocated->field_D4 = fn_801174B0(
+            allocated->field_08,
+            allocated->field_EC,
+            allocated->field_2AC,
+            &allocated->field_D8,
+            &allocated->field_380);
         if ((arg1 & 0x400) == 0) {
-            u8 *record, *records, *outA, *outB, *outC, *outD;
+            u8 *record, *outA, *outB, *outC, *outD;
             void *copiedMetadata;
             s32 metadataIndex;
             u32 alignedRows;
             s32 needsCopy;
             fn_80117618(allocated, local.metadata);
-            records = local.metadata;
+            record = local.metadata;
             outA = local.metadata + 0x1C;
             outB = local.metadata + 0x28;
             outC = local.metadata + 0x34;
             outD = local.metadata + 0x40;
             needsCopy = 0;
             for (metadataIndex = 0; metadataIndex < *(s32 *)local.metadata; metadataIndex++) {
-                alignedRows = (*(u32 *)(local.metadata + 0x44) + 15) & ~15;
-                record = records + metadataIndex * 0x30;
+                alignedRows = (*(u32 *)(local.metadata + 0x0C) + 15) & ~15;
                 if (*(u32 *)(record + 0x18) != 0) {
-                    fn_8011FE20((u32 **)outA, *(u32 *)(local.metadata + 0x3C) *
-                                                *(u32 *)(local.metadata + 0x40));
-                    *(u32 *)(record + 0x20) = *(u32 *)(local.metadata + 0x3C);
+                    fn_8011FE20((u32 **)outA, *(u32 *)(local.metadata + 0x04) *
+                                                *(u32 *)(local.metadata + 0x08));
+                    *(u32 *)(record + 0x20) = *(u32 *)(local.metadata + 0x04);
                     needsCopy = 1;
                 }
                 if (*(u32 *)(record + 0x24) != 0) {
-                    fn_8011FE20((u32 **)outB, alignedRows * *(u32 *)(local.metadata + 0x48));
+                    fn_8011FE20((u32 **)outB, alignedRows * *(u32 *)(local.metadata + 0x10));
                     *(u32 *)(record + 0x2C) = alignedRows;
                     needsCopy = 1;
                 }
                 if (*(u32 *)(record + 0x30) != 0) {
-                    fn_8011FE20((u32 **)outC, alignedRows * *(u32 *)(local.metadata + 0x48));
+                    fn_8011FE20((u32 **)outC, alignedRows * *(u32 *)(local.metadata + 0x10));
                     *(u32 *)(record + 0x38) = alignedRows;
                     needsCopy = 1;
                 }
                 if (*(u32 *)(record + 0x3C) != 0) {
-                    fn_8011FE20((u32 **)outD, *(u32 *)(local.metadata + 0x3C) *
-                                                *(u32 *)(local.metadata + 0x40));
-                    *(u32 *)(record + 0x44) = *(u32 *)(local.metadata + 0x3C);
+                    fn_8011FE20((u32 **)outD, *(u32 *)(local.metadata + 0x04) *
+                                                *(u32 *)(local.metadata + 0x08));
+                    *(u32 *)(record + 0x44) = *(u32 *)(local.metadata + 0x04);
                     needsCopy = 1;
                 }
                 outA += 0x30;
                 outB += 0x30;
                 outC += 0x30;
                 outD += 0x30;
+                record += 0x30;
             }
             for (; metadataIndex < 2; metadataIndex++) {
-                record = records + metadataIndex * 0x30;
+                record = local.metadata + metadataIndex * 0x30;
                 *(u32 *)(record + 0x28) = 0;
                 *(u32 *)(record + 0x34) = 0;
                 *(u32 *)(record + 0x1C) = 0;
             }
             if (needsCopy) {
                 copiedMetadata = ((void *(*)(void *, s32))fn_80116DDC)(allocated, 0x78);
-                *(void **)((u8 *)allocated + 0x384) = copiedMetadata;
+                allocated->field_384 = copiedMetadata;
                 if (copiedMetadata == 0) {
 err_free_alloc:
                     ((void (*)(void *))fn_80120084)(allocated);
                     goto err_oom;
                 }
-                *(void **)((u8 *)allocated + 0xB8) = copiedMetadata;
+                allocated->field_B8 = copiedMetadata;
                 memcpy(copiedMetadata, local.metadata, 0x78);
             }
         }
@@ -1076,7 +1145,7 @@ err_free_alloc:
             u32 filePosition, begin, i, kept, dstOffset, tableOffset;
             s32 j;
             u32 scanIndex, listCount, entryIndex, flags2, size, inputFlags, n;
-            u32 *input, *inputA, *indices;
+            u32 *inputA, *indices;
             s32 *table;
             u32 id;
             s32 room, textureMode;
@@ -1084,10 +1153,10 @@ err_free_alloc:
             u32 stride;
             s32 (*getPosition)(void *, s32);
         if ((arg1 & 0x01000000) && (s32)lbl_8055993C != -1) {
-            *(u32 *)((u8 *)allocated + 0x238) = lbl_8055993C;
+            allocated->field_238 = lbl_8055993C;
             lbl_8055993C = -1;
         } else {
-            *(u32 *)((u8 *)allocated + 0x238) = *(u32 *)((u8 *)allocated + 0xD4);
+            allocated->field_238 = allocated->field_D4;
         }
         if ((arg1 & 0x00400000) && (s32)lbl_80559940 != -1) {
             activeFlags = lbl_80559940;
@@ -1096,70 +1165,69 @@ err_free_alloc:
             activeFlags = 0;
         }
         if (arg1 & 0x04000000) {
-            *(u32 **)((u8 *)allocated + 0xE8) =
-                (u32 *)((u8 *)arg0 + (*(u32 *)(*(u32 **)((u8 *)allocated + 0xEC)) & ~1));
+            allocated->field_E8 =
+                (u8 *)arg0 + (allocated->field_EC[0] & ~1);
         } else {
-            getPosition = *(s32 (**)(void *, s32))((u8 *)allocated + 0xF8);
-            filePosition = (u32)getPosition((u8 *)allocated + 0xF0,
-                                             *(s32 *)((u8 *)allocated + 0x238));
-            *(u32 *)((u8 *)allocated + 0x238) = filePosition;
-            if (filePosition >= ((*(u32 *)((u8 *)allocated + 0x28) * 9) / 10)) {
+            getPosition = (s32 (*)(void *, s32))allocated->file2;
+            filePosition = (u32)getPosition(&allocated->file0,
+                                             allocated->field_238);
+            allocated->field_238 = filePosition;
+            if (filePosition >= ((allocated->field_28 * 9) / 10)) {
                 arg1 |= 0x2000;
-                *(u32 *)((u8 *)allocated + 0x20) |= 0x2000;
+                allocated->flags |= 0x2000;
             }
             if (arg1 & 0x2000) {
-                input = *(u32 **)((u8 *)allocated + 0xEC);
-                begin = (*(u32 *)((u8 *)allocated + 0x28) + 8) - (input[0] & ~1);
+                begin = (allocated->field_28 + 8) - (allocated->field_EC[0] & ~1);
                 buffer = ((void *(*)(void *, s32))fn_80116DDC)(allocated, begin);
-                *(void **)((u8 *)allocated + 0xE8) = buffer;
+                allocated->field_E8 = buffer;
                 if (buffer == 0) {
-                    oldBuffer = *(void **)((u8 *)allocated + 0xB8);
+                    oldBuffer = allocated->field_B8;
                     if (oldBuffer != 0)
                         ((void (*)(void *))fn_80120084)(oldBuffer);
                     goto err_free_alloc;
                 }
-                ((void (*)(void *, void *, s32, s32, s32))*(void **)((u8 *)allocated + 0xFC))(
-                    (u8 *)allocated + 0xF0, 0, 0,
-                    *(s32 *)((u8 *)allocated + 0x28) + 8, activeFlags);
-                ((void (*)(void *, s32, u32, void *, s32))*(void **)((u8 *)allocated + 0xF4))(
-                    (u8 *)allocated + 0xF0, 0, input[0] & ~1, buffer, begin);
-                ((void (*)(void *))*(void **)((u8 *)allocated + 0x104))((u8 *)allocated + 0xF0);
-                *(u32 *)((u8 *)allocated + 0x124) = 0;
+                ((void (*)(void *, void *, s32, s32, s32))allocated->file3)(
+                    &allocated->file0, 0, 0,
+                    allocated->field_28 + 8, activeFlags);
+                ((void (*)(void *, s32, u32, void *, s32))allocated->file1)(
+                    &allocated->file0, 0, allocated->field_EC[0] & ~1, allocated->field_E8, begin);
+                ((void (*)(void *))allocated->file5)(&allocated->file0);
+                allocated->field_124 = 0;
             } else {
-                fn_8011FE20((u32 **)((u8 *)allocated + 0xE4),
-                            *(u32 *)((u8 *)allocated + 0xC8));
+                fn_8011FE20(&allocated->field_E4,
+                            allocated->field_C8);
                 buffer = ((void *(*)(void *, s32))fn_80116DDC)(
-                    allocated, *(s32 *)((u8 *)allocated + 0x238));
-                *(void **)((u8 *)allocated + 0x234) = buffer;
+                    allocated, allocated->field_238);
+                allocated->field_234 = buffer;
                 if (buffer == 0)
-                    *(u32 *)((u8 *)allocated + 0x238) = 0;
-                ((void (*)(void *, void *, s32, s32, s32))*(void **)((u8 *)allocated + 0xFC))(
-                    (u8 *)allocated + 0xF0, buffer,
-                    *(s32 *)((u8 *)allocated + 0x238),
-                    *(s32 *)((u8 *)allocated + 0x28) + 8, activeFlags);
+                    allocated->field_238 = 0;
+                ((void (*)(void *, void *, s32, s32, s32))allocated->file3)(
+                    &allocated->file0, allocated->field_234,
+                    allocated->field_238,
+                    allocated->field_28 + 8, activeFlags);
             }
         }
-        ((u8 *)*(u32 **)((u8 *)allocated + 0xBC))[*(u32 *)((u8 *)allocated + 0xC4)] = 0;
-        *(s32 *)((u8 *)allocated + 0x0C) = -1;
-        if (*(s32 *)((u8 *)allocated + 0x14) != 0) {
-            *(s32 *)((u8 *)allocated + 0x270) =
-                fn_80116BD4(0x7D0, *(s32 *)((u8 *)allocated + 0x18), *(s32 *)((u8 *)allocated + 0x14));
+        ((u8 *)allocated->field_BC)[allocated->field_C4] = 0;
+        allocated->field_0C = -1;
+        if (allocated->field_14 != 0) {
+            allocated->field_270 =
+                fn_80116BD4(0x7D0, allocated->field_18, allocated->field_14);
         } else {
-            *(s32 *)((u8 *)allocated + 0x270) = 0x7D0;
+            allocated->field_270 = 0x7D0;
         }
-        *(s32 *)((u8 *)allocated + 0x28C) = 1;
+        allocated->field_28C = 1;
         BinkMgr_SeekToFrame(allocated, 1);
-        *(s32 *)((u8 *)allocated + 0x2A0) =
-            binkGetTimeMs() - *(s32 *)((u8 *)allocated + 0x2A0);
-        *(u32 *)(*(u32 **)((u8 *)allocated + 0x2F0) + 0x6C / 4) = 0x10000;
-        *(u32 *)((u8 *)allocated + 0x2E8) = 0;
-        if (*(s32 *)((u8 *)allocated + 0xD0) != 0 && lbl_80559944 != 0) {
+        allocated->field_2A0 =
+            binkGetTimeMs() - allocated->field_2A0;
+        *(u32 *)((u32 *)allocated->field_2F0 + 0x6C / 4) = 0x10000;
+        allocated->field_2E8 = 0;
+        if (allocated->field_D0 != 0 && lbl_80559944 != 0) {
             for (i = 0; i < lbl_80559944; i++) {
-                for (j = 0; j < *(s32 *)((u8 *)allocated + 0xD0); j++) {
-                    if ((*(s32 **)((u8 *)allocated + 0x250))[j] == ((s32 *)&lbl_8041D608)[i]) {
-                        n = *(u32 *)((u8 *)allocated + 0x2E8);
-                        ((u32 *)*(u32 **)((u8 *)allocated + 0x244))[n] = j;
-                        *(u32 *)((u8 *)allocated + 0x2E8) = n + 1;
+                for (j = 0; j < (s32)allocated->field_D0; j++) {
+                    if (allocated->field_250[j] == ((s32 *)&lbl_8041D608)[i]) {
+                        n = allocated->field_2E8;
+                        allocated->field_244[n] = j;
+                        allocated->field_2E8 = n + 1;
                         break;
                     }
                 }
@@ -1171,80 +1239,80 @@ err_free_alloc:
         tableOffset = 0;
         scanIndex = 0;
         kept = 0;
-        while (scanIndex < *(u32 *)((u8 *)allocated + 0x2E8)) {
-            *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x2C) = 0;
-            entryIndex = *(u32 *)((u8 *)*(u32 **)((u8 *)allocated + 0x244) + tableOffset);
-            flags2 = ((u32 *)*(u32 **)((u8 *)allocated + 0x24C))[entryIndex];
+        while (scanIndex < allocated->field_2E8) {
+            *(u32 *)((allocated->field_2F0 + dstOffset) + 0x2C) = 0;
+            entryIndex = *(u32 *)((u8 *)allocated->field_244 + tableOffset);
+            flags2 = allocated->field_24C[entryIndex];
             if (((flags2 >> 31) || ((flags2 >> 28) & 1)) && lbl_8055DECC != 0) {
                 id = flags2 & 0xFFFF;
                 if (*(s32 *)(local.state + 0x14) != 0 &&
                     *(s32 *)(local.state + 0x18) != 0) {
-                    id = (u16)((f64)*(s32 *)(local.state + 0x2A8) *
+                    id = (s32)((f64)*(s32 *)(local.state + 0x2A8) *
                         ((f64)(s32)id * (f64)*(s32 *)(local.state + 0x14)) /
                         ((f64)*(s32 *)(local.state + 0x18) *
                          (f64)*(s32 *)(local.state + 0x2A4)));
                 }
                 if (((s32 (*)(void *, s32, s32, s32, s32, void *))lbl_8055DECC)(
-                    (*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset), id, ((flags2 >> 27) & 8) + 8,
+                    (allocated->field_2F0 + dstOffset), id, ((flags2 >> 27) & 8) + 8,
                     ((flags2 >> 29) & 1) + 1,
-                    *(s32 *)((u8 *)allocated + 0x20), allocated) != 0) {
-                    if (*(s32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x58) == 0)
-                        *(s32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x58) = -1;
-                    inputA = *(u32 **)((u8 *)allocated + 0x248);
-                    size = (*(u32 **)((u8 *)allocated + 0x248))[
-                        *(u32 *)((u8 *)*(u32 **)((u8 *)allocated + 0x244) + tableOffset)];
-                    *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x28) = (size + 0xFF) & ~0xFF;
-                    *(void **)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x2C) =
+                    allocated->flags, allocated) != 0) {
+                    if (*(s32 *)((allocated->field_2F0 + dstOffset) + 0x58) == 0)
+                        *(s32 *)((allocated->field_2F0 + dstOffset) + 0x58) = -1;
+                    inputA = allocated->field_248;
+                    size = allocated->field_248[
+                        *(u32 *)((u8 *)allocated->field_244 + tableOffset)];
+                    *(u32 *)((allocated->field_2F0 + dstOffset) + 0x28) = (size + 0xFF) & ~0xFF;
+                    *(void **)((allocated->field_2F0 + dstOffset) + 0x2C) =
                         ((void *(*)(void *, s32))fn_80116DDC)(
-                            allocated, *(s32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x28));
-                    if (*(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x2C) == 0) {
-                        ((void (*)(void *))*(void **)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x1C))((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset));
+                            allocated, *(s32 *)((allocated->field_2F0 + dstOffset) + 0x28));
+                    if (*(u32 *)((allocated->field_2F0 + dstOffset) + 0x2C) == 0) {
+                        ((void (*)(void *))*(void **)((allocated->field_2F0 + dstOffset) + 0x1C))((allocated->field_2F0 + dstOffset));
                     } else {
-                        room = 0x2EE - *(s32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x68);
+                        room = 0x2EE - *(s32 *)((allocated->field_2F0 + dstOffset) + 0x68);
                         if (room < 0) room = 0;
-                        inputFlags = (*(u32 **)((u8 *)allocated + 0x24C))[
-                            *(u32 *)((u8 *)*(u32 **)((u8 *)allocated + 0x244) + tableOffset)];
-                        *(s32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x44) = ((u32)__cntlzw((inputFlags >> 27) & 8) >> 5);
-                        *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x30) =
-                            *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x2C) + *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x28);
-                        *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x34) = *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x2C);
-                        *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x38) = *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x2C);
-                        inputFlags = (*(u32 **)((u8 *)allocated + 0x24C))[
-                            *(u32 *)((u8 *)*(u32 **)((u8 *)allocated + 0x244) + tableOffset)];
-                        *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x4C) =
+                        inputFlags = allocated->field_24C[
+                            *(u32 *)((u8 *)allocated->field_244 + tableOffset)];
+                        *(s32 *)((allocated->field_2F0 + dstOffset) + 0x44) = ((u32)__cntlzw((inputFlags >> 27) & 8) >> 5);
+                        *(u32 *)((allocated->field_2F0 + dstOffset) + 0x30) =
+                            *(u32 *)((allocated->field_2F0 + dstOffset) + 0x2C) + *(u32 *)((allocated->field_2F0 + dstOffset) + 0x28);
+                        *(u32 *)((allocated->field_2F0 + dstOffset) + 0x34) = *(u32 *)((allocated->field_2F0 + dstOffset) + 0x2C);
+                        *(u32 *)((allocated->field_2F0 + dstOffset) + 0x38) = *(u32 *)((allocated->field_2F0 + dstOffset) + 0x2C);
+                        inputFlags = allocated->field_24C[
+                            *(u32 *)((u8 *)allocated->field_244 + tableOffset)];
+                        *(u32 *)((allocated->field_2F0 + dstOffset) + 0x4C) =
                             fn_80116BD4((id * (((inputFlags >> 29) & 1) + 1)) * 2,
                                         room, 0x3E8) & ~3;
-                        if (*(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x4C) > *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x28))
-                            *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x4C) = *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x28);
-                        lastFlag = (*(u32 **)((u8 *)allocated + 0x24C))[
-                            *(u32 *)((u8 *)*(u32 **)((u8 *)allocated + 0x244) + tableOffset)];
-                        texture = 0;
-                        if ((lastFlag >> 31) || ((lastFlag >> 28) & 1)) {
-                            textureMode = (lastFlag >> 31) ? 0 : 1;
-                            texture = fn_8011B584((u16)lastFlag,
-                                                  ((lastFlag >> 29) & 1) + 1,
-                                                  textureMode, 0);
+                        if (*(u32 *)((allocated->field_2F0 + dstOffset) + 0x4C) > *(u32 *)((allocated->field_2F0 + dstOffset) + 0x28))
+                            *(u32 *)((allocated->field_2F0 + dstOffset) + 0x4C) = *(u32 *)((allocated->field_2F0 + dstOffset) + 0x28);
+                        lastFlag = allocated->field_24C[
+                            *(u32 *)((u8 *)allocated->field_244 + tableOffset)];
+                        textureMode = 0;
+                        if (!(lastFlag >> 31) && ((lastFlag >> 28) & 1)) {
+                            textureMode = 1;
                         }
-                        *(void **)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x3C) = texture;
-                        if (*(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x3C) == 0) {
-                            ((void (*)(void *))*(void **)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x1C))((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset));
-                            *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x2C) = 0;
+                        texture = fn_8011B584((u16)lastFlag,
+                                              ((lastFlag >> 29) & 1) + 1,
+                                              textureMode, 0);
+                        *(void **)((allocated->field_2F0 + dstOffset) + 0x3C) = texture;
+                        if (*(u32 *)((allocated->field_2F0 + dstOffset) + 0x3C) == 0) {
+                            ((void (*)(void *))*(void **)((allocated->field_2F0 + dstOffset) + 0x1C))((allocated->field_2F0 + dstOffset));
+                            *(u32 *)((allocated->field_2F0 + dstOffset) + 0x2C) = 0;
                         }
                         lbl_8055DED0 += 1;
-                        stride = *(s32 *)((u8 *)allocated + 0x2A4);
-                        *(s32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x48) =
-                            *(s32 *)((u8 *)allocated + 8) -
-                            ((stride * 3) / (*(s32 *)((u8 *)allocated + 0x2A8) * 4));
-                        *(s32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x40) = 0;
+                        stride = allocated->field_2A4;
+                        *(s32 *)((allocated->field_2F0 + dstOffset) + 0x48) =
+                            allocated->field_08 -
+                            ((stride * 3) / (allocated->field_2A8 * 4));
+                        *(s32 *)((allocated->field_2F0 + dstOffset) + 0x40) = 0;
                     }
                 }
             }
-            if (*(s32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x6C) == 0)
-                *(s32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x6C) = 0x10000;
-            if (*(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x2C) == 0) {
-                n = *(u32 *)((u8 *)allocated + 0x2E8) - 1;
-                *(u32 *)((u8 *)allocated + 0x2E8) = n;
-                indices = *(u32 **)((u8 *)allocated + 0x244);
+            if (*(s32 *)((allocated->field_2F0 + dstOffset) + 0x6C) == 0)
+                *(s32 *)((allocated->field_2F0 + dstOffset) + 0x6C) = 0x10000;
+            if (*(u32 *)((allocated->field_2F0 + dstOffset) + 0x2C) == 0) {
+                n = allocated->field_2E8 - 1;
+                allocated->field_2E8 = n;
+                indices = allocated->field_244;
                 memcpy((u8 *)indices + tableOffset,
                        &indices[scanIndex + 1], (n - scanIndex) * 4);
             } else {
@@ -1254,22 +1322,22 @@ err_free_alloc:
             }
             kept = scanIndex;
         }
-        if (*(s32 *)((u8 *)allocated + 0x2E8) != 0) {
-            *(s32 *)((u8 *)allocated + 0x288) = 1;
-            if (*(s32 *)(*(u8 **)((u8 *)allocated + 0x2F0) + 0x60) == 0) {
+        if (allocated->field_2E8 != 0) {
+            allocated->field_288 = 1;
+            if (*(s32 *)(allocated->field_2F0 + 0x60) == 0) {
                 if (lbl_8055DED4 == 0) {
                     lbl_8055DED4 = (s32)fn_8011BE48(-0xD);
                     if (lbl_8055DED4 != 0)
                         fn_8011C120();
                 }
                 if (lbl_8055DED4 != 0)
-                    fn_8011BEC8((void *)(u32)lbl_8055DED4, (u8 *)allocated + 0x340,
+                    fn_8011BEC8((void *)(u32)lbl_8055DED4, allocated->field_340,
                                 (s32)fn_80117598, (s32)fn_801175C4);
             }
         }
-        if (*(void **)((u8 *)allocated + 0xE8) == 0 && !(arg1 & 0x200000)) {
-            while (((s32 (*)(void *))*(void **)((u8 *)allocated + 0x100))(
-                       (u8 *)allocated + 0xF0) != 0) {
+        if (allocated->field_E8 == 0 && !(arg1 & 0x200000)) {
+            while (((s32 (*)(void *))allocated->file4)(
+                       &allocated->file0) != 0) {
             }
         }
         }
