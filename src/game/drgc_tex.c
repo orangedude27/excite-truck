@@ -40,7 +40,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 extern char lbl_8055D110[4];
 extern void *operatorNewArray(void *, void *);
 extern char lbl_8055D118[4];
-extern void *fn_802D7600(void *queue);
+extern void *drAllocTexSlot(void *queue);
 extern char lbl_8034C4F8[];
 extern char lbl_8034C528[];
 extern void fn_801282F4(void);
@@ -81,7 +81,7 @@ extern void GXInitTlutObj(void *, void *, int, unsigned short);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 /* Allocate a free drgc texture-cache slot from the sDrTexRecordPool pool (0x1C2 entries of 0xF4 bytes): clear and mark the first unused slot in use, or dump the table and panic with the requester's name if none are free. */
-void *fn_802D7600(void *requesterName) {
+void *drAllocTexSlot(void *requesterName) {
     unsigned char *texEntry;
     int index;
 
@@ -349,7 +349,7 @@ void *drCreatePaletteTexture(void *arg0, void *arg1)
   switch ((unsigned int) texture)
   {
     case 0:
-      texture = fn_802D7600(name);
+      texture = drAllocTexSlot(name);
       break;
 
     default:
@@ -489,7 +489,7 @@ void *drCreateColorTexture(void *arg0, void *arg1)
   }
 
   alloc_texture:
-  texture = fn_802D7600(name);
+  texture = drAllocTexSlot(name);
 
   got_texture:
   dst = (char *) texture;
@@ -627,7 +627,7 @@ void *drCreateLinearTexture(void *arg0, void *arg1)
   }
 
   alloc_texture:
-  texture = fn_802D7600(work);
+  texture = drAllocTexSlot(work);
 
   got_texture:
   dst = texture;
@@ -798,7 +798,7 @@ void *drCreateCmprTexture(void *arg0, void *arg1) {
     char *image;
 
     texture = *(void **)((char *)obj + 0x30);
-    texture = texture != 0 ? texture : fn_802D7600(work);
+    texture = texture != 0 ? texture : drAllocTexSlot(work);
 
     dst = (char *)texture;
     count = 0x20;
@@ -979,7 +979,7 @@ int fn_802D9068(void) {
 
 /* Reserve a drgc texture slot for the "handle" texture (name used in the out-of-textures message). */
 void fn_802D9154(void) {
-    fn_802D7600(lbl_8055D118);
+    drAllocTexSlot(lbl_8055D118);
 }
 
 extern void drTexRecordFree(void *);
