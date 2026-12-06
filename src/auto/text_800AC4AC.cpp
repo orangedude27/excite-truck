@@ -23621,7 +23621,7 @@ extern "C" u8 lbl_8031D840[];
  *   +0x5E8 the AXFX reverb this object runs (0x160 bytes, see below)
  *   +0x748 the Aux A callback and its context, saved here
  * The saved values are what a later shutdown puts back. */
-extern "C" void fn_800C7E6C(void *arg0) {
+extern "C" void initAuxAReverb(void *arg0) {
     u8 *self = (u8 *)arg0;
     void *system;
     void (*notify)(s32, s32);
