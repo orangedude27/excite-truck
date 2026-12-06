@@ -2059,7 +2059,24 @@ extern "C" void* __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_8021B404(
     return object;
 }
 
-#pragma dont_inline on
+#pragma always_inline on
+static inline void Rot3Vec_8021B460(f32 *m, f32 *src, f32 *dst) {
+    if (dst == src) {
+        f32 x = src[0] * m[0] + src[1] * m[3] + src[2] * m[6];
+        f32 y = src[0] * m[1] + src[1] * m[4] + src[2] * m[7];
+        f32 z = src[0] * m[2] + src[1] * m[5] + src[2] * m[8];
+        dst[0] = x;
+        dst[1] = y;
+        dst[2] = z;
+    } else {
+        dst[0] = src[0] * m[0] + src[1] * m[3] + src[2] * m[6];
+        dst[1] = src[0] * m[1] + src[1] * m[4] + src[2] * m[7];
+        dst[2] = src[0] * m[2] + src[1] * m[5] + src[2] * m[8];
+    }
+}
+#pragma always_inline reset
+
+#pragma dont_inline off
 extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     u8 __repair_narrow_0;
 union Scratch { volatile u32 zeros[22]; u8 bytes[0x58]; } scratch;
@@ -6299,18 +6316,18 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
   *(volatile f32 *)&stack.sp30 = stack.spC;
   if (var_r22 == var_r23)
   {
-    f32 x = stack.sp34 * ((f32 *)temp_r28)[6] + (stack.sp10 * ((f32 *)temp_r28)[0] + stack.spC * ((f32 *)temp_r28)[3]);
-    f32 y = stack.sp34 * ((f32 *)temp_r28)[7] + (stack.sp10 * ((f32 *)temp_r28)[1] + stack.spC * ((f32 *)temp_r28)[4]);
-    f32 z = stack.sp34 * ((f32 *)temp_r28)[8] + (stack.sp10 * ((f32 *)temp_r28)[2] + stack.spC * ((f32 *)temp_r28)[5]);
+    f32 x = (stack.sp10 * ((f32 *)temp_r28)[0] + stack.spC * ((f32 *)temp_r28)[3]) + stack.sp34 * ((f32 *)temp_r28)[6];
+    f32 y = (stack.sp10 * ((f32 *)temp_r28)[1] + stack.spC * ((f32 *)temp_r28)[4]) + stack.sp34 * ((f32 *)temp_r28)[7];
+    f32 z = (stack.sp10 * ((f32 *)temp_r28)[2] + stack.spC * ((f32 *)temp_r28)[5]) + stack.sp34 * ((f32 *)temp_r28)[8];
     stack.sp14 = x;
     stack.sp18 = y;
     stack.sp1C = z;
   }
   else
   {
-    stack.sp14 = stack.sp34 * ((f32 *)temp_r28)[6] + (stack.sp10 * ((f32 *)temp_r28)[0] + stack.spC * ((f32 *)temp_r28)[3]);
-    stack.sp18 = stack.sp34 * ((f32 *)temp_r28)[7] + (stack.sp10 * ((f32 *)temp_r28)[1] + stack.spC * ((f32 *)temp_r28)[4]);
-    stack.sp1C = stack.sp34 * ((f32 *)temp_r28)[8] + (stack.sp10 * ((f32 *)temp_r28)[2] + stack.spC * ((f32 *)temp_r28)[5]);
+    stack.sp14 = (stack.sp10 * ((f32 *)temp_r28)[0] + stack.spC * ((f32 *)temp_r28)[3]) + stack.sp34 * ((f32 *)temp_r28)[6];
+    stack.sp18 = (stack.sp10 * ((f32 *)temp_r28)[1] + stack.spC * ((f32 *)temp_r28)[4]) + stack.sp34 * ((f32 *)temp_r28)[7];
+    stack.sp1C = (stack.sp10 * ((f32 *)temp_r28)[2] + stack.spC * ((f32 *)temp_r28)[5]) + stack.sp34 * ((f32 *)temp_r28)[8];
   }
   ((f32 *)temp_r28)[9] += stack.sp14;
   ((f32 *)temp_r28)[10] += stack.sp18;
@@ -6324,8 +6341,7 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
   ((void (*)(void *, void *, f32, f32))fn_80015A20)( &sp38, &stack.sp20, temp_f1_2, temp_f2);
   fn_80015B20(temp_r28, &sp38, temp_r28);
   pushUIContext(temp_r28);
-  callWidth = *(s32 *)((u8 *)temp_r25 + 0x248);
-  drawTextLine(stack.sp8, callWidth, *(s32 *)((u8 *)temp_r25 + 0x24C), 9, zeroScalar, (*(f32 *)((u8 *)temp_r25 + 0x250)), oneScalar, zeroScalar, oneScalar);
+  drawTextLine(stack.sp8, *(s32 *)((u8 *)temp_r25 + 0x248), *(s32 *)((u8 *)temp_r25 + 0x24C), 9, zeroScalar, (*(f32 *)((u8 *)temp_r25 + 0x250)), oneScalar, zeroScalar, oneScalar);
   popUIContext();
   var_f28_2 += getTextWidth(*(s32 *)((u8 *)temp_r25 + 0x248), (s32)stack.sp8, oneScalar);
   temp_r24++;
