@@ -1566,7 +1566,7 @@ void fn_80294408(void *arg0, const float *arg1, const float *arg2)
     *((float *) (record + 0x58)) = z;
     first = (float *) index;
     b = second[1];
-    *((Pair_80293BB4 *) (record + 0x2C)) = *((Pair_80293BB4 *) (template + 0x10));
+          *((WordPair *) (record + 0x2C)) = *((WordPair *) (template + 0x10));
     *((unsigned int *) (record + 0x34)) = *((unsigned int *) (template + 0x18));
     *((Pair_80293BB4 *) (record + 0x38)) = *((Pair_80293BB4 *) (template + 0x1C));
     *((unsigned int *) (record + 0x40)) = *((unsigned int *) (template + 0x24));
