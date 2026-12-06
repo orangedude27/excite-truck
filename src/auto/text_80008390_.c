@@ -288,7 +288,7 @@ s32 fn_8000865C(void) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_80008684(s32 arg0) {
+void updateReplayOverlay(s32 arg0) {
     /* Replay HUD overlay update */
     typedef struct { const char *key; const char *text; u32 gen; } Msg;
     typedef struct { s32 pad; s32 t1; s32 t2; } Timer;
@@ -1051,7 +1051,7 @@ skip16:
             if (lbl_8055D37A != 0)
                 fn_800073D8(var16);
             else
-                fn_80008684(var15);
+                updateReplayOverlay(var15);
         }
         if (lbl_8055D37A == 0)
             fn_80007318(0);
