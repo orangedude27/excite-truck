@@ -1801,15 +1801,15 @@ done:
 
 extern f32 lbl_805629E4, lbl_805629F0, lbl_805629FC, lbl_80562A10, lbl_80562A14, lbl_80562A18;
 extern s32 lbl_802F9930[3];
-extern char lbl_8055AB38[];
+__declspec(section ".sdata") extern char lbl_8055AB38[];
 extern f32 fn_801E7E24(void);
 extern s32 fn_8026B0C0(s32);
 extern s32 fn_80204CF0(s32, s32, s32 *);
-extern void fn_80148070(void *, s32, s32, f32);
+extern void fn_80148070();
 extern s32 fn_8001BA6C(void);
 extern s32 boundedSprintf(char *, s32, const char *, ...);
 extern void hudSetEntryText(void *, const char *, void *, ...);
-extern void fn_801476C4(void *, f32, f32);
+extern void fn_801476C4();
 #pragma processor 750
 #pragma use_lmw_stmw off
 void fn_801CD970(int arg0) {
