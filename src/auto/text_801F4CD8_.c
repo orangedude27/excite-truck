@@ -273,7 +273,7 @@ class Obj_801F4ECC {
  };
 #pragma cplusplus on
 extern "C" {
-__declspec(section ".sdata") extern char lbl_8055B178[];
+__declspec(section ".sdata") extern char gPropOffset[];
 __declspec(section ".sdata") extern char lbl_8055B180[];
 __declspec(section ".sdata") extern char lbl_8055B184[];
  __declspec(section ".sdata") extern char lbl_8055B18C[];
@@ -321,7 +321,7 @@ extern "C" void buildClothCornerVertex(Vertex_801F4F9C *vertex, DummyObj_801F4F9
      and "color" properties (color defaults to white), transforms the offset by
      the cloth matrix, adds the matrix translation, and packs the color with each
      channel scaled by 255.0f and clamped to 255. */
-  Vec3_801F4F9C offset = corner->d11(lbl_8055B178);
+  Vec3_801F4F9C offset = corner->d11(gPropOffset);
   Vec2_801F4F9C uv;
   Vec2_801F4F9C cornerUV = corner->d13(lbl_8055B180);
   *(double *)&uv = *(double *)&cornerUV;
