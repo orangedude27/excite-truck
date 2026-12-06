@@ -512,7 +512,7 @@ void fn_8001C0E8(void) {
 #undef setRecordOverride
 }
 
-extern const char lbl_802FD718[];
+extern const char sIntStatInvalidCompareFmt[];
 #pragma dont_inline on
 s32 evaluateIntStat(void *stat, s32 threshold) {
     /* Evaluate an integer statistic against a threshold: read the stat's current
@@ -537,7 +537,7 @@ s32 evaluateIntStat(void *stat, s32 threshold) {
     case 0x20000: goto compare_less;
     default: break;
     }
-    ((s32 (*)(const char *, ...))Abend_Panic)(lbl_802FD718, getStatTypeWord(stat), getStatTypeWord(stat) & 0x60000);
+    ((s32 (*)(const char *, ...))Abend_Panic)(sIntStatInvalidCompareFmt, getStatTypeWord(stat), getStatTypeWord(stat) & 0x60000);
 compare_greater:
     return limit < threshold;
 compare_less:
