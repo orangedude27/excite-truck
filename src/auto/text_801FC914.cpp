@@ -575,15 +575,20 @@ extern "C" void fn_801FD144(void*, void*, void*, void*, void*, float);
 extern "C" float lbl_80563040;
 extern "C" double lbl_80563048;
 
+struct TrackNode801FD5E8 {
+    char data[0x24];
+};
+
 static inline char* GetTrackNode(char* track, int idx) {
     int count = *(int*)(track + 0x6D0);
+    TrackNode801FD5E8* nodes = (TrackNode801FD5E8*)(track + 0x10);
     if (idx >= count && idx < count * 2) {
-        return track + 0x10 + (count * 2 - idx - 1) * 0x24;
+        return (char*)&nodes[count * 2 - idx - 1];
     }
     if (idx >= 0) {
-        return track + 0x10 + (idx % count) * 0x24;
+        return (char*)&nodes[idx % count];
     }
-    return track + 0x10 + (-idx) * 0x24;
+    return (char*)&nodes[-idx];
 }
 
 static inline char* GetTrackNodeLinear(char* track, int idx) {
@@ -759,139 +764,137 @@ extern "C" void fn_801FD3F0(void *arg0, float farg0)
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void fn_801FD5E8(void* arg0, float farg0) {
-    char* obj = (char*)arg0;
-    void* inner = *(void**)(obj + 4);
-    int idx = *(int*)(obj + 0x3C);
-    char* track = *(char**)inner;
-    char* node = GetTrackNode(track, idx);
-
-    float speed = *(float*)(node + 0x20);
-    float t_step = *(float*)(obj + 0x40) + farg0;
-    float step = speed * t_step;
-
-    if (step < lbl_80563030) {
-        *(float*)(obj + 0x40) = t_step;
-    } else {
-        step -= lbl_80563030;
-        int cur_idx = *(int*)(obj + 0x3C);
-        void* in = *(void**)(obj + 4);
-        int next_idx = cur_idx + 1;
-        *(float*)(obj + 0x40) = *(float*)(obj + 0x40) + (farg0 - lbl_80563030 / speed);
-
-        int wrap = *(int*)(track + 0x6D0) * 2;
-        idx = next_idx % wrap;
-        *(int*)(obj + 0x3C) = idx;
-
-        node = GetTrackNode(*(char**)in, idx);
-
-        *(float*)(obj + 0x44) = *(float*)(obj + 0x54);
-        *(float*)(obj + 0x48) = *(float*)(obj + 0x58);
-        int next_i = *(int*)(obj + 0x3C) + 1;
-        *(float*)(obj + 0x4C) = *(float*)(obj + 0x5C);
-        *(float*)(obj + 0x50) = *(float*)(obj + 0x60);
-        *(float*)(obj + 0x64) = *(float*)(obj + 0x68);
-
-        void* in2 = *(void**)(obj + 4);
-        char* next_node = GetTrackNode(*(char**)in2, next_i);
-        *(float*)(obj + 0x54) = *(float*)(next_node + 0xC);
-        int next_i2 = *(int*)(obj + 0x3C) + 1;
-        *(float*)(obj + 0x58) = *(float*)(next_node + 0x10);
-        *(float*)(obj + 0x5C) = *(float*)(next_node + 0x14);
-        *(float*)(obj + 0x60) = *(float*)(next_node + 0x18);
-
-        void* in3 = *(void**)(obj + 4);
-        char* next2_node = GetTrackNode(*(char**)in3, next_i2 + 1);
-        *(float*)(obj + 0x68) = *(float*)(next2_node + 0x1C);
-
-        int turn_idx = *(int*)(obj + 0x3C) + 1;
-        int count = *(int*)(track + 0x6D0);
-        if (turn_idx >= count) {
-            if (turn_idx < count * 2) {
-                float qx = *(float*)(obj + 0x54);
-                float qy = *(float*)(obj + 0x58);
-                float qz = *(float*)(obj + 0x5C);
-                float y2 = qy + qy;
-                float qw = *(float*)(obj + 0x60);
-                float z2 = qz + qz;
-                float x2 = qx + qx;
-                float yy = qy * y2;
-                float xx = qx * x2;
-                float zz = qz * z2;
-                float wx = qw * x2;
-                float yz = qy * z2;
-
-                float m[9];
-                m[0] = lbl_80563030 - (yy + zz);
-                m[4] = lbl_80563030 - (xx + zz);
-                m[8] = lbl_80563030 - (xx + yy);
-
-                float wy = qw * y2;
-                float xz = qx * z2;
-                float wz = qw * z2;
-                float xy = qx * y2;
-
-                m[7] = yz - wx;
-                m[5] = yz + wx;
-                m[6] = xz + wy;
-                m[2] = xz - wy;
-                m[1] = xy + wz;
-                m[3] = xy - wz;
-
-                float rot[9];
-                float cos_val = (float)cos(lbl_80563048);
-                float sin_val = (float)sin(lbl_80563048);
-                rot[0] = cos_val;
-                rot[1] = lbl_80563034;
-                rot[2] = -sin_val;
-                rot[3] = lbl_80563034;
-                rot[4] = lbl_80563030;
-                rot[5] = lbl_80563034;
-                rot[6] = sin_val;
-                rot[7] = lbl_80563034;
-                rot[8] = cos_val;
-
-                MatrixMul801FD5E8(m, m, rot);
-
-                float trace = m[8] + (m[0] + m[4]);
-                if (trace > lbl_80563034) {
-                    float root = (float)fn_8002F234(lbl_80563030 + trace);
-                    float inv_root = lbl_80563040 / root;
-                    *(float*)(obj + 0x60) = lbl_80563040 * root;
-                    *(float*)(obj + 0x54) = inv_root * (m[5] - m[7]);
-                    *(float*)(obj + 0x58) = inv_root * (m[6] - m[2]);
-                    *(float*)(obj + 0x5C) = inv_root * (m[1] - m[3]);
-                } else {
-                    int i = 0;
-                    if (m[4] > m[0]) i = 1;
-                    if (m[8] > m[i * 3 + i]) i = 2;
-                    int j = (i + 1) % 3;
-                    int k = (j + 1) % 3;
-                    float diag_sum = m[j * 3 + j] + m[k * 3 + k];
-                    float root = (float)fn_8002F234(lbl_80563030 + (m[i * 3 + i] - diag_sum));
-                    float inv_root = lbl_80563040 / root;
-                    float* q_out = (float*)(obj + 0x54);
-                    q_out[i] = lbl_80563040 * root;
-                    *(float*)(obj + 0x60) = inv_root * (m[j * 3 + k] - m[k * 3 + j]);
-                    q_out[j] = inv_root * (m[i * 3 + j] + m[j * 3 + i]);
-                    q_out[k] = inv_root * (m[i * 3 + k] + m[k * 3 + i]);
-                }
-            }
+extern "C" void fn_801FD5E8(void *arg0, float farg0)
+{
+  char *obj = (char *) arg0;
+  void *inner = *((void **) (obj + 4));
+  int idx = *((int *) (((char *) arg0) + 0x3C));
+  char *track = *((char **) inner);
+  char *node = GetTrackNode(track, idx);
+  float speed = *((float *) (node + 0x20));
+  float t_step = (*((float *) (obj + 0x40))) + farg0;
+  float step = speed * t_step;
+  if (step < lbl_80563030)
+  {
+    *((float *) (obj + 0x40)) = t_step;
+  }
+  else
+  {
+    step -= lbl_80563030;
+    int cur_idx = *((int *) (obj + 0x3C));
+    *((float *) (obj + 0x40)) = (*((float *) (obj + 0x40))) + (farg0 - (lbl_80563030 / speed));
+    void *in = *((void **) (obj + 4));
+    int next_idx = cur_idx + 1;
+    int wrap = (*((int *) (track + 0x6D0))) * 2;
+    idx = next_idx % wrap;
+    *((int *) (obj + 0x3C)) = idx;
+    node = GetTrackNode(*((char **) in), idx);
+    *((float *) (obj + 0x44)) = *((float *) (obj + 0x54));
+    *((float *) (obj + 0x48)) = *((float *) (obj + 0x58));
+    int next_i = (*((int *) (obj + 0x3C))) + 1;
+    *((float *) (obj + 0x4C)) = *((float *) (obj + 0x5C));
+    *((float *) (obj + 0x50)) = *((float *) (obj + 0x60));
+    *((float *) (obj + 0x64)) = *((float *) (obj + 0x68));
+    void *in2 = *((void **) (obj + 4));
+    char *next_node = GetTrackNode(*((char **) in2), next_i);
+    *((float *) (obj + 0x54)) = *((float *) (next_node + 0xC));
+    int next_i2 = (*((int *) (obj + 0x3C))) + 1;
+    *((float *) (obj + 0x58)) = *((float *) (next_node + 0x10));
+    *((float *) (obj + 0x5C)) = *((float *) (next_node + 0x14));
+    *((float *) (obj + 0x60)) = *((float *) (next_node + 0x18));
+    void *in3 = *((void **) (obj + 4));
+    char *next2_node = GetTrackNode(*((char **) in3), next_i2);
+    *((float *) (obj + 0x68)) = *((float *) (next2_node + 0x1C));
+    int turn_idx = (*((int *) (obj + 0x3C))) + 1;
+    int count = *((int *) (track + 0x6D0));
+    if ((turn_idx >= count) && (turn_idx < (count * 2)))
+    {
+      float qx = *((float *) (obj + 0x54));
+      float qy = *((float *) (obj + 0x58));
+      float qz = *((float *) (obj + 0x5C));
+      float y2 = qy + qy;
+      float qw = *((float *) (obj + 0x60));
+      float z2 = qz + qz;
+      float x2 = qx + qx;
+      float yy = y2 * qy;
+      float xx = x2 * qx;
+      float zz = qz * z2;
+      float yz = qy * z2;
+      float wx = x2 * qw;
+      float m[3][3];
+      m[0][0] = lbl_80563030 - (yy + zz);
+      m[1][1] = lbl_80563030 - (xx + zz);
+      m[2][2] = lbl_80563030 - (xx + yy);
+      float xz = qx * z2;
+      float wy = y2 * qw;
+      float wz = qw * z2;
+      float xy = y2 * qx;
+      m[2][1] = yz - wx;
+      m[1][2] = yz + wx;
+      m[2][0] = xz + wy;
+      m[1][0] = xy - wz;
+      m[0][1] = xy + wz;
+      m[0][2] = xz - wy;
+      float rot[3][3];
+      float cos_val = (float) cos(lbl_80563048);
+      float sin_val = (float) sin(lbl_80563048);
+      rot[0][0] = cos_val;
+      rot[0][1] = lbl_80563034;
+      rot[1][0] = lbl_80563034;
+      rot[0][2] = -sin_val;
+      rot[1][1] = lbl_80563030;
+      rot[1][2] = lbl_80563034;
+      rot[2][0] = sin_val;
+      rot[2][1] = lbl_80563034;
+      rot[2][2] = cos_val;
+      MatrixMul801FD5E8(&m[0][0], &m[0][0], &rot[0][0]);
+      float trace = m[2][2] + (m[0][0] + m[1][1]);
+      if (trace > lbl_80563034)
+      {
+        float root = (float) fn_8002F234(lbl_80563030 + trace);
+        float inv_root = lbl_80563040 / root;
+        *((float *) (obj + 0x60)) = lbl_80563040 * root;
+        *((float *) (obj + 0x54)) = inv_root * (m[1][2] - m[2][1]);
+        *((float *) (obj + 0x58)) = inv_root * (m[2][0] - m[0][2]);
+        *((float *) (obj + 0x5C)) = inv_root * (m[0][1] - m[1][0]);
+      }
+      else
+      {
+        float *q_out = (float *) (obj + 0x54);
+        int i = 0;
+        if (m[1][1] > m[0][0])
+        {
+          i = 1;
         }
+        if (m[2][2] > m[i][i])
+        {
+          i = 2;
+        }
+        int j = (i + 1) % 3;
+        int k = (j + 1) % 3;
+        float diag_sum = m[j][j] + m[k][k];
+        float root = (float) fn_8002F234(lbl_80563030 + (m[i][i] - diag_sum));
+        float inv_root = lbl_80563040 / root;
+        q_out[i] = lbl_80563040 * root;
+        q_out[3] = inv_root * (m[j][k] - m[k][j]);
+        q_out[j] = inv_root * (m[i][j] + m[j][i]);
+        q_out[k] = inv_root * (m[i][k] + m[k][i]);
+      }
     }
-
-    int count = *(int*)(track + 0x6D0);
-    int cur_idx = *(int*)(obj + 0x3C);
-    if (count - 1 != cur_idx % count) {
-        void* in = *(void**)(obj + 4);
-        char* prev_node = GetTrackNode(*(char**)in, cur_idx - 1);
-        char* next_node = GetTrackNode(*(char**)in, cur_idx + 1);
-        char* next2_node = GetTrackNode(*(char**)in, cur_idx + 2);
-        fn_801FD144(obj, prev_node, node, next_node, next2_node, step);
-    }
-    fn_801FD320(obj, step);
-    float f64_val = *(float*)(obj + 0x64);
-    *(float*)(obj + 0x6C) = f64_val + step * (*(float*)(obj + 0x68) - f64_val);
+  }
+  int count = *((int *) (track + 0x6D0));
+  int cur_idx = *((int *) (obj + 0x3C));
+  if ((count - 1) != (cur_idx % count))
+  {
+    char *activeTrack = **((char ***) (obj + 4));
+    char *prev_node = GetTrackNode(activeTrack, cur_idx - 1);
+    char *next_node = GetTrackNode(activeTrack, cur_idx + 1);
+    char *next2_node = GetTrackNode(activeTrack, cur_idx + 2);
+    fn_801FD144(obj, prev_node, node, next_node, next2_node, step);
+  }
+  fn_801FD320(obj, step);
+  float f64_val = *((float *) (obj + 0x64));
+  *((float *) (obj + 0x6C)) = f64_val + (step * ((*((float *) (obj + 0x68))) - f64_val));
 }
 /* Advances a LinearPathTMH along its linear node track by deltaTime: rolls the
  * segment parameter over into the next node (or hands the path back at the end),
