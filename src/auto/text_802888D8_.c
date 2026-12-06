@@ -1007,7 +1007,7 @@ extern float lbl_805642B8;
 extern float lbl_80564300;
 extern float lbl_80564304;
 extern float lbl_80564308;
-void createSmallFireSmoke(int *arg0) {
+/* Build the "small fire smoke" particle effect from a fixed argument block and store its handle at *arg0 (the first effect slot of a smoke-man object). */ void createSmallFireSmoke(int *effectSlot) {
     /* Create the "small fire smoke" effect and store its handle at *arg0.
      * The 0x8C-byte create-args block at frame.sp20 is cleared by clearEffectArgs
      * and filled here from fixed sdata2 constants (read through volatile so the
@@ -1083,7 +1083,7 @@ void createSmallFireSmoke(int *arg0) {
     frame.sp74 = point75;
     frame.sp98 = negPoint75;
     frame.sp9C = one;
-    *arg0 = ((int (*)(int *, const char *, int))createParticleEffect)(
+    *effectSlot = ((int (*)(int *, const char *, int))createParticleEffect)(
         (int *)&frame.sp20, lbl_80348B44 /* "small fire smoke" */, lbl_8055C880 /* "smoke.tex" */);
 }
 
