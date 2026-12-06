@@ -139,6 +139,7 @@ __declspec(section ".sdata") extern char lbl_8055B870[];
 #pragma cplusplus on
 extern "C" void *fn_80216D40(void *arg0, char *arg1, int arg2, int arg3, int arg4, int arg5, int arg6) {
     struct State { struct UiRenderMatrix m; float a, b, c; };
+#pragma scheduling 603
     struct MenuLayout {
         unsigned char pad[0x6A0];
         struct State states[31];
