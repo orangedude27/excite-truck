@@ -1225,7 +1225,7 @@ int controlExists(int *__restrict control) {
 
     int inputType = control[0];
     int deviceIndex = control[1];
-    struct ControlState *entry = &((struct ControlState *)gControlState)[deviceIndex];
+    struct ControlState *entry = &((struct ControlState *)gControllerConfig)[deviceIndex];
     struct ControlFlags flags = entry->flags;
 
     if (inputType == 4) {
