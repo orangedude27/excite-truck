@@ -22,7 +22,7 @@
 void UpdateOrigin(s32 chan);
 void fn_80056308(s32 chan, u32 status);
 void fn_800563C8(s32 chan, u32 status);
-void fn_8005649C(s32 chan, u32 type);
+void padTypeCallback(s32 chan, u32 type);
 BOOL fn_800567BC(u32 mask);
 BOOL fn_800568C4(u32 chanMask);
 BOOL fn_800569D0(void);
@@ -155,7 +155,7 @@ void fn_80056308(s32 chan, u32 status) {
     if (lbl_80558F74 != 32) {
         lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> lbl_80558F74);
         memset(&lbl_8038F080[lbl_80558F74 * 12], 0, 12);
-        SIGetTypeAsync(lbl_80558F74, fn_8005649C);
+        SIGetTypeAsync(lbl_80558F74, padTypeCallback);
     }
 }
 
@@ -175,12 +175,12 @@ void fn_800563C8(s32 chan, u32 status) {
     if (lbl_80558F74 != 32) {
         lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> lbl_80558F74);
         memset(PAD_ORIGIN(lbl_80558F74), 0, sizeof(PADStatus));
-        SIGetTypeAsync(lbl_80558F74, fn_8005649C);
+        SIGetTypeAsync(lbl_80558F74, padTypeCallback);
     }
 }
 
 #pragma optimization_level 3
-void fn_8005649C(s32 chan, u32 type) {
+void padTypeCallback(s32 chan, u32 type) {
     u32 chanBit;
     u32 resetChan;
     u32 recalibrate;
@@ -197,7 +197,7 @@ void fn_8005649C(s32 chan, u32 type) {
         if (lbl_80558F74 != 32) {
             lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> lbl_80558F74);
             memset(&Origin[lbl_80558F74], 0, sizeof(PADStatus));
-            SIGetTypeAsync(lbl_80558F74, fn_8005649C);
+            SIGetTypeAsync(lbl_80558F74, padTypeCallback);
         }
         return;
     }
@@ -208,7 +208,7 @@ void fn_8005649C(s32 chan, u32 type) {
         if (lbl_80558F74 != 32) {
             lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> lbl_80558F74);
             memset(&Origin[lbl_80558F74], 0, sizeof(PADStatus));
-            SIGetTypeAsync(lbl_80558F74, fn_8005649C);
+            SIGetTypeAsync(lbl_80558F74, padTypeCallback);
         }
         return;
     }
@@ -221,7 +221,7 @@ void fn_8005649C(s32 chan, u32 type) {
         if (lbl_80558F74 != 32) {
             lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> lbl_80558F74);
             memset(&Origin[lbl_80558F74], 0, sizeof(PADStatus));
-            SIGetTypeAsync(lbl_80558F74, fn_8005649C);
+            SIGetTypeAsync(lbl_80558F74, padTypeCallback);
         }
         return;
     }
@@ -244,7 +244,7 @@ void fn_8005649C(s32 chan, u32 type) {
         if (lbl_80558F74 != 32) {
             lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> lbl_80558F74);
             memset(&Origin[lbl_80558F74], 0, sizeof(PADStatus));
-            SIGetTypeAsync(lbl_80558F74, fn_8005649C);
+            SIGetTypeAsync(lbl_80558F74, padTypeCallback);
         }
     }
 }
@@ -267,7 +267,7 @@ BOOL fn_800567BC(u32 mask) {
         if (lbl_80558F74 != 32) {
             lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> lbl_80558F74);
             memset(PAD_ORIGIN(lbl_80558F74), 0, sizeof(PADStatus));
-            SIGetTypeAsync(lbl_80558F74, fn_8005649C);
+            SIGetTypeAsync(lbl_80558F74, padTypeCallback);
         }
     }
     OSRestoreInterrupts(enabled);
@@ -294,14 +294,15 @@ BOOL fn_800568C4(u32 chanMask) {
         if (lbl_80558F74 != 32) {
             lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> lbl_80558F74);
             memset(PAD_ORIGIN(lbl_80558F74), 0, sizeof(PADStatus));
-            SIGetTypeAsync(lbl_80558F74, fn_8005649C);
+            SIGetTypeAsync(lbl_80558F74, padTypeCallback);
         }
     }
     OSRestoreInterrupts(enabled);
     return TRUE;
 }
 
-#pragma opt_propagation off
+#pragma push
+#pragma opt_propagation on
 BOOL fn_800569D0(void) {
     s64 time;
     u32 id;
@@ -331,7 +332,7 @@ BOOL fn_800569D0(void) {
     lbl_8055DB18[0] = TRUE;
     if (lbl_8055DB2C) {
         time = OSGetTime();
-        *(u16*)0x800030E0 = ((time & 0xFFFF) + ((time >> 16) & 0xFFFF) + ((time >> 32) & 0xFFFF) + ((time >> 48) & 0xFFFF)) & 0x3FFF;
+        *(u16*)0x800030E0 = ((time & 0xFFFFLL) + ((time >> 16) & 0xFFFFLL) + ((time >> 32) & 0xFFFFLL) + ((time >> 48) & 0xFFFFLL)) & 0x3FFF;
         lbl_8055DB0C = 0xF0000000;
     }
     id = (*(u16*)0x800030E0 & 0x3FFF) << 8;
