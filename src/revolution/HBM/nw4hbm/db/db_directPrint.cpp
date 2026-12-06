@@ -396,6 +396,9 @@ static void* detail::CreateFB_(GXRenderModeObj const* rmode) {
     return reinterpret_cast<void*>(frameBuf);
 }
 
+// Brings up the debug print framebuffer: allocates one from the arena when none is current
+// (picking a default render mode from the TV format when rmode is NULL), unblacks the screen
+// and points the console at that buffer.
 void* detail::DirectPrint_SetupFB(GXRenderModeObj const* rmode) {
     void* frameMemory;
 
