@@ -3924,7 +3924,7 @@ extern "C" void fn_8015D554(void *arg0) {
 #pragma push
 #pragma processor 750
 /* Returns the current timeline index plus progress toward the next key (time at +0x14, stride 0x38). */
-extern "C" f32 getBonusTrackerPosition(void *arg0) {
+/* Returns the bonus tracker's current record index plus fractional progress toward the next record, interpolated from the +0x14 time of the previous and current records. */ extern "C" f32 getBonusTrackerPosition(void *tracker) {
     struct V {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -3933,17 +3933,17 @@ extern "C" f32 getBonusTrackerPosition(void *arg0) {
         virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
         virtual int cur(); virtual int index();
     };
-    int idx = ((V *)arg0)->index();
-    int count = *(int *)((char *)arg0 + 0xC);
+    int idx = ((V *)tracker)->index();
+    int count = *(int *)((char *)tracker + 0xC);
     f32 fraction = lbl_80561754;
     int previous;
     if (idx < count - 1) {
         if (idx > 0)
-            previous = *(int *)(*(char **)((char *)arg0 + 8) + (idx - 1) * 0x38 + 0x14);
+            previous = *(int *)(*(char **)((char *)tracker + 8) + (idx - 1) * 0x38 + 0x14);
         else
             previous = 0;
-        int now = ((V *)arg0)->cur();
-        int current = *(int *)(*(char **)((char *)arg0 + 8) + idx * 0x38 + 0x14);
+        int now = ((V *)tracker)->cur();
+        int current = *(int *)(*(char **)((char *)tracker + 8) + idx * 0x38 + 0x14);
         f32 num = (f32)(now - previous);
         f32 den = (f32)(current - previous);
         if (den > lbl_80561754)
