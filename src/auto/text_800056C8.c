@@ -72,7 +72,7 @@ extern f32 lbl_80560134;
 extern f32 lbl_80560190;
 extern u8 lbl_802FB0C8[];
 extern s32 dashboardVolumeHandle;
-extern s32 fn_80007554(s32, s32, s32);
+extern s32 dispatchPlayerOverlayHandler(s32, s32, s32);
 
 /* --- HUD overlay manager -------------------------------------------------
  * lbl_8034EEB8 is the game's one static HUD overlay manager.  fn_80005C88
@@ -1685,7 +1685,7 @@ s32 fn_800074EC(s32 eventCode) {
      * handler (fn_800213DC) or the UI popup handler (handlePopupEvent) consumes it;
      * otherwise find its index in the table at lbl_8042F798 (fn_80137C98) and
      * send message 0x3E8 with that index to the current player's HUD overlay
-     * handler (fn_80007554). */
+     * handler (dispatchPlayerOverlayHandler). */
     if (fn_800213DC() != 0) {
         result = 1;
     } else if (handlePopupEvent(eventCode) != 0) {
@@ -1693,14 +1693,14 @@ s32 fn_800074EC(s32 eventCode) {
     } else {
         fn_802E4A10();
         result = fn_80137C98();
-        return fn_80007554(result, 0x3e8, eventCode);
+        return dispatchPlayerOverlayHandler(result, 0x3e8, eventCode);
     }
     return result;
 }
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" s32 fn_80007554(s32 playerIndex, s32 param, s32 context) {
+extern "C" s32 dispatchPlayerOverlayHandler(s32 playerIndex, s32 param, s32 context) {
     /* Dispatch a per-player overlay handler (vtable slot 0x30) from the HUD overlay manager, if present. */
     struct OverlayHandler {
         virtual void v0();

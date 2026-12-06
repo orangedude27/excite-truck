@@ -666,7 +666,7 @@ done:
 #pragma pop
 
 #pragma scheduling on
-extern int fn_80007554(int, int);
+extern int dispatchPlayerOverlayHandler(int, int);
 extern int handleSettingCommand(int, int, int);
 extern int getPlayerSlotState(int);
 extern int setPlayerSlotState(int, int);
@@ -677,7 +677,7 @@ extern void *fn_801EA9A0(void);
 /* Polls per-slot controller/input events and dispatches them: acknowledges type 0/3
  * changes (updating slot state or cycling a config entry in sPlayerRecords when the
  * global at fn_801EA9A0()+0x30 is not 3), and forwards other event types to
- * fn_80007554. */
+ * dispatchPlayerOverlayHandler. */
 void pollPlayerInputEvents(void) {
     int eventType;
     int eventParam;
@@ -706,7 +706,7 @@ loop:
                 handleSettingCommand(slot, 0, (int)slotData);
             break;
         default:
-            ((int (*)(int, int, int))fn_80007554)(slot, eventType, eventParam);
+            ((int (*)(int, int, int))dispatchPlayerOverlayHandler)(slot, eventType, eventParam);
             break;
         }
     }
