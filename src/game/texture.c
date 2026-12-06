@@ -943,7 +943,7 @@ int fn_802CB128(int width, int height, int unused, int flagsMask) {
 }
 
 /* Return the larger of a texture slot's width and height (its longest side). */
-/* Return the larger of a texture slot's width and height (its longest side). */ unsigned short getTextureSlotLongestSide(int slotIndex) {
+/* Return the larger of a texture slot's width and height (its longest side). */ int getTextureSlotLongestSide(int slotIndex) {
     int *slotData = (int *)(textureSlots + slotIndex * texSlotSize);
     unsigned short *dimensions = (unsigned short *)slotData[0x2C / 4];
     if ((int)dimensions[1] > (int)dimensions[0])
@@ -1870,180 +1870,191 @@ extern float lbl_80564F50;
 #pragma cplusplus reset
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_802CC770(void) {
-char *entry;
-int slotOffset;
-int offset;
-int i;
-float f4C;
-float f40;
-float magic;
-float f50;
-i = 0;
-offset = 0;
-slotOffset = 0;
-f4C = lbl_80564F4C;
-f40 = lbl_80564F40;
-magic = lbl_80564F38;
-f50 = lbl_80564F50;
-do {
-entry = (char *)gTextureSlotTable + offset;
-if (*(int *)entry > 0 && *(int *)(entry + 0x3C) != 0) {
-if (*(int *)(entry + 0x48) > 0) {
-union { double value; unsigned int words[2]; } converted;
-double number;
-float convertedFloat;
-float value;
-int ret;
-ret = getTextureSlotLongestSide(i);
-converted.words[0] = 0x43300000;
-converted.words[1] = (ret * 2) ^ 0x80000000;
-number = converted.value;
-convertedFloat = (float)number - magic;
-value = convertedFloat * *(float *)(entry + 0x38);
-value = value - f40;
+void fn_802CC770(void)
 {
-char *root = *(char **)gTextureManager;
-char *node = root + slotOffset + 0x3C;
-*(float *)(node + 8) = value;
-if (*(int *)(node + 4) == 2)
-*(int *)(node + 0xC) = *(int *)(root + 0x2848);
-if (*(int *)(node + 4) == 0 && value < f4C && (*(char **)(root + 0x2844) == 0 || value < *(float *)(*(char **)(root + 0x2844) + 8)))
-*(char **)(root + 0x2844) = node;
-if (*(int *)(node + 4) == 2) {
-char **link = (char **)(root + 0x283C);
-char *scan = *link;
-int less;
-while (scan != 0) {
-less = *(float *)(scan + 8) < *(float *)(node + 8);
-if (less != 0)
-break;
-link = (char **)(scan + 0x10);
-scan = *link;
-}
-*(void **)(node + 0x10) = scan;
-*link = node;
-}
-}
-} else {
-char *root = *(char **)gTextureManager;
-char *node = root + slotOffset + 0x3C;
-*(float *)(node + 8) = f50;
-if (*(int *)(node + 4) == 0 && f50 < f4C && (*(char **)(root + 0x2844) == 0 || f50 < *(float *)(*(char **)(root + 0x2844) + 8)))
-*(char **)(root + 0x2844) = node;
-if (*(int *)(node + 4) == 2) {
-char **link = (char **)(root + 0x283C);
-char *scan = *link;
-int less;
-while (scan != 0) {
-less = *(float *)(scan + 8) < *(float *)(node + 8);
-if (less != 0)
-break;
-link = (char **)(scan + 0x10);
-scan = *link;
-}
-*(void **)(node + 0x10) = scan;
-*link = node;
-}
-}
-}
-i++;
-offset += 0x4C;
-slotOffset += 0x14;
-} while (i < 0x200);
-if (lbl_8055D07D == 0) {
-char *root = *(char **)gTextureManager;
-char *node = *(char **)(root + 0x283C);
-while (node != 0) {
-if (*(int *)(node + 4) == 2) {
-char *head = *(char **)(root + 0x10);
-int flag = 0;
-if (head != 0) {
-char *entry2 = (char *)gTextureSlotTable + *(int *)node * 0x4C;
-*(int *)(head + 4) = *(int *)(entry2 + 0x40);
-*(int *)(head + 8) = *(int *)(node + 0xC) + 2;
-*(int *)(head + 0xC) = 0;
-*(char **)head = entry2 + 4;
-texMoveNode((void **)(root + 0xC), (void **)(root + 0x10), head);
-*(int *)(entry2 + 0x40) = 0;
-{
-char *pool;
-char **link;
-char *freeNode;
-char *other;
-char **mergeLink;
-pool = *(char **)(*(char **)(root + 0x38) + 4);
-link = (char **)(pool + 0xC);
-freeNode = (char *)(*(int *)(entry2 + 0x44) - (*(int *)(pool + 4) + 1));
-other = *link;
-if (other != 0) {
-do {
-if (other == freeNode) {
-*link = *(char **)(freeNode + 8);
-break;
-}
-link = (char **)(other + 8);
-other = *link;
-} while (other != 0);
-}
-mergeLink = (char **)(pool + 8);
-*(char **)(freeNode + 8) = *mergeLink;
-*mergeLink = freeNode;
-{
-char **scanLink;
-char *joined;
-char *other2;
-int pageSize;
-int merged;
-int candidate;
-do {
-scanLink = (char **)(pool + 8);
-merged = 0;
-merge_loop:
-other2 = *scanLink;
-if (other2 != 0) {
-joined = *mergeLink;
-pageSize = *(int *)(pool + 4);
-candidate = 1;
-if (((char *)joined + pageSize + *(int *)(joined + 4) + 1 != other2) && ((char *)other2 + pageSize + *(int *)(other2 + 4) + 1 != joined))
-candidate = 0;
-if (candidate != 0) {
-link = mergeLink;
-if ((char *)other2 + pageSize + *(int *)(other2 + 4) + 1 == joined) {
-link = scanLink;
-scanLink = mergeLink;
-}
-joined = *link;
-mergeLink = link;
-merged = 1;
-*(int *)(joined + 4) = (((pageSize + 0x10) & ~pageSize) + (*(int *)(joined + 4) + *(int *)(*scanLink + 4)));
-*scanLink = *(char **)(*scanLink + 8);
-} else {
-scanLink = (char **)(other2 + 8);
-goto merge_loop;
-}
-}
-} while (merged != 0);
-}
-*(int *)(entry2 + 0x44) = 0;
-flag = 1;
-((void (*)(void *, void *))fn_802CB3F8)(entry2 + 4, &lbl_8034BA98);
-}
-}
-if (flag != 0)
-*(int *)(node + 4) = 0;
-}
-node = *(char **)(node + 0x10);
-}
-}
-{
-char *root = *(char **)gTextureManager;
-fn_802CC410(root);
-texAllocPending(root);
-fn_802CBC3C(root, *(int *)(root + 0x2848));
-*(int *)(root + 0x2848) = *(int *)(root + 0x2848) + 1;
-}
-gActiveTextureSlot = -2;
+  char *entry;
+  int slotOffset;
+  int offset;
+  int i;
+  float f4C;
+  float f40;
+  float f50;
+  i = 0;
+  offset = 0;
+  slotOffset = 0;
+  f40 = lbl_80564F40;
+  f50 = lbl_80564F50;
+  f4C = lbl_80564F4C;
+  do
+  {
+    entry = ((char *) gTextureSlotTable) + offset;
+    {
+      int has3C = (*((int *) (entry + 0x3C))) != 0;
+      if (((*((int *) entry)) > 0) && has3C)
+      {
+        if ((*((int *) (entry + 0x48))) > 0)
+        {
+          float convertedFloat;
+          float value;
+          int ret;
+          ret = getTextureSlotLongestSide(i);
+          convertedFloat = (float) (ret * 2);
+          value = convertedFloat * (*((float *) (entry + 0x38)));
+          value = value - f40;
+          {
+            char *root = *((char **) gTextureManager);
+            char *node = ((root + slotOffset) + 0x3C);
+            *((float *) (node + 8)) = value;
+            if ((*((int *) (node + 4))) == 2)
+            {
+              *((int *) (node + 0xC)) = *((int *) (root + 0x2848));
+            }
+            if ((((*((int *) (node + 4))) == 0) && (value < f4C)) && (((*((char **) (root + 0x2844))) == 0) || ((value < (*((float *) ((*((char **) (root + 0x2844))) + 8)))) & 0xFFFFu)))
+            {
+              *((char **) (root + 0x2844)) = node;
+            }
+            if ((*((int *) (node + 4))) == 2)
+            {
+              char **link = (char **) (root + 0x283C);
+              char *scan;
+              while ((scan = *link) != 0)
+              {
+                if ((*((float *) (scan + 8))) < (*((float *) (node + 8))))
+                {
+                  break;
+                }
+                link = (char **) (scan + 0x10);
+              }
+              *((void **) (node + 0x10)) = scan;
+              *link = node;
+            }
+          }
+        }
+        else
+        {
+          char *root = *((char **) gTextureManager);
+          char *node = (root + slotOffset) + 0x3C;
+          *((float *) (node + 8)) = f50;
+          if ((((*((int *) (node + 4))) == 0) && (f50 < f4C)) && (((*((char **) (root + 0x2844))) == 0) || (((*((float *) (node + 8))) < (*((float *) ((*((char **) (root + 0x2844))) + 8)))) & 0xFFFFu)))
+          {
+            *((char **) (root + 0x2844)) = node;
+          }
+          if ((*((int *) (node + 4))) == 2)
+          {
+            char **link = (char **) (root + 0x283C);
+            char *scan;
+            while ((scan = *link) != 0)
+            {
+              if ((*((float *) (scan + 8))) < (*((float *) (node + 8))))
+              {
+                break;
+              }
+              link = (char **) (scan + 0x10);
+            }
+            *link = node;
+            *((void **) (node + 0x10)) = scan;
+          }
+        }
+      }
+    }
+    i++;
+    offset += 0x4C;
+    slotOffset += 0x14;
+  }
+  while (i < 0x200);
+  if ((unsigned char) lbl_8055D07D == 0)
+  {
+    char *root = *((char **) gTextureManager);
+    char *node = *((char **) (root + 0x283C));
+    while (node != 0)
+    {
+      if ((*((int *) (node + 4))) == 2)
+      {
+        char *head = *((char **) (root + 0x10));
+        int flag = 0;
+        if (head != 0)
+        {
+          char *entry2 = ((char *) gTextureSlotTable) + ((*((int *) node)) * 0x4C);
+          *((int *) (head + 4)) = *((int *) (entry2 + 0x40));
+          *((int *) (head + 8)) = (*((int *) (node + 0xC))) + 2;
+          *((int *) (head + 0xC)) = 0;
+          *((char **) head) = entry2 + 4;
+          texMoveNode((void **) (root + 0xC), (void **) (root + 0x10), head);
+          *((int *) (entry2 + 0x40)) = 0;
+          {
+            char *pool;
+            char **link;
+            char *freeNode;
+            char *other;
+            char **mergeLink;
+            pool = *((char **) ((*((char **) (root + 0x38))) + 4));
+            link = (char **) (pool + 0xC);
+            freeNode = (char *) ((*((int *) (entry2 + 0x44))) - ((*((int *) (pool + 4))) + 1));
+            while ((other = *link) != 0)
+            {
+              if (other == freeNode)
+              {
+                *link = *((char **) (freeNode + 8));
+                break;
+              }
+              link = (char **) (other + 8);
+            }
+            mergeLink = (char **) (pool + 8);
+            *((char **) (freeNode + 8)) = *mergeLink;
+            *mergeLink = freeNode;
+            {
+              char *other2;
+              int pageSize;
+              int merged;
+              char **scanLink;
+              do
+              {
+                scanLink = (char **) (pool + 8);
+                merged = 0;
+                while ((other2 = *scanLink) != 0)
+                {
+                  pageSize = *((int *) (pool + 4));
+                  if (((((((char *) (*mergeLink)) + (*((int *) ((*mergeLink) + 4)))) + pageSize) + 1) == other2) || ((((((char *) other2) + pageSize) + (*((int *) (other2 + 4)))) + 1) == (*mergeLink)))
+                  {
+                    link = mergeLink;
+                    if ((((((char *) other2) + pageSize) + (*((int *) (other2 + 4)))) + 1) == (*mergeLink))
+                    {
+                      link = scanLink;
+                      scanLink = mergeLink;
+                    }
+                    mergeLink = link;
+                    merged = 1;
+                    *((int *) ((*link) + 4)) = ((*((int *) ((*link) + 4))) + (*((int *) ((*scanLink) + 4)))) + ((pageSize + 0x10) & (~pageSize));
+                    *scanLink = *((char **) ((*scanLink) + 8));
+                    break;
+                  }
+                  scanLink = (char **) (other2 + 8);
+                }
+              }
+              while (merged != 0);
+            }
+            *((int *) (entry2 + 0x44)) = 0;
+            flag = 1;
+            ((void (*)(void *, void *)) fn_802CB3F8)(entry2 + 4, &lbl_8034BA98);
+          }
+        }
+        if (flag != 0)
+        {
+          *((int *) (node + 4)) = 0;
+        }
+        break;
+      }
+      node = *((char **) (node + 0x10));
+    }
+  }
+  {
+    char *root = *((char **) gTextureManager);
+    fn_802CC410(root);
+    texAllocPending(root);
+    fn_802CBC3C(root, *((int *) (root + 0x2848)));
+    *((int *) (root + 0x2848)) = (*((int *) (root + 0x2848))) + 1;
+  }
+  gActiveTextureSlot = -2;
 }
 #pragma pop
 extern void Abend_Panic(const char *, ...);
