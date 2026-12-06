@@ -1198,7 +1198,7 @@ extern f32 lbl_80560360, lbl_805603A0;
  * the record picked by the id at state+0x24, drawn as "%d" text (0.94 scale) 22.5
  * pixels apart; fn_80144E38 also writes a range-check flag for each row into
  * row0Ok/row1Ok, which nothing here reads. */
-void drawCountsHud(void *arg0) {
+void drawCountsHud(void *overlay) {
     char row0Ok;
     char row1Ok;
     f32 x;
@@ -1209,7 +1209,7 @@ void drawCountsHud(void *arg0) {
     count1 = fn_80144F34(*(void **)((u8 *)lbl_8055D350 + 0x24), 1, &row1Ok);
     x = fn_80011DEC(*(void **)((u8 *)lbl_8055D350 + 0x1C)) - lbl_805603D4;
     y = fn_80011DC0(*(void **)((u8 *)lbl_8055D350 + 0x1C)) - lbl_805603D8;
-    drawPictureScaled(*(void **)((u8 *)arg0 + 0x3C), 3, -1, x, y, lbl_80560360, lbl_805603D4, lbl_805603DC);
+    drawPictureScaled(*(void **)((u8 *)overlay + 0x3C), 3, -1, x, y, lbl_80560360, lbl_805603D4, lbl_805603DC);
     ((void (*)(s32, s32, void *, s32, ...))drawScaledText)(-0x100, 0xA, &lbl_80558BA4, count0, lbl_805603E0, x - lbl_805603A0, y);
     ((void (*)(s32, s32, void *, s32, ...))drawScaledText)(-0x100, 0xA, &lbl_80558BA4, count1, lbl_805603E0, x - lbl_805603A0, y - lbl_805603E4);
 }
