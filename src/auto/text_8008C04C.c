@@ -2194,7 +2194,7 @@ void wudSaveBtInfo(void)
 
 void wudSaveBtInfo(void);
 /* Alarm handler: switch to a fiber that runs the WUD BT-info persistence step on the shared alarm stack. */
-void fn_8006A440(u32 pAlarm, u32 pContext)
+void wudAlarmFiber(u32 pAlarm, u32 pContext)
 {
     OSSwitchFiberEx(pAlarm, pContext, 0, 0, wudSaveBtInfo, (u8*)&lbl_80393680 + 0x1000);
 }
@@ -2393,7 +2393,7 @@ void wudShutdown(void) {
     currentTime = __OSGetSystemTime();
     periodTicks = ((*(volatile u32 *)0x800000F8 >> 2) / 1000) * 10;
     OSSetPeriodicAlarm((OSAlarm *)(wudControl + 0x690), currentTime, (s64)periodTicks,
-                       (OSAlarmHandler)fn_8006A440);
+                       (OSAlarmHandler)wudAlarmFiber);
     wudControl[0x688] = 4;
     OSRestoreInterrupts(savedInterrupts);
 }
