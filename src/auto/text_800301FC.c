@@ -1304,7 +1304,7 @@ extern void DSPSendMailToDSP(u32);
 extern s32 DSPCheckMailToDSP(void);
 extern void TRKReadBuffer1_ui64(void);
 extern void InitMetroTRKCommTable(void);
-extern s32 fn_800328E8(void);
+extern s32 AXGetNumVoices(void);
 extern void CircleBufferReadBytes(u32, u32, void *);
 extern void *__AXGetCurrentProfile(void);
 void CircleBufferInitialize(u32 arg0) {
@@ -1361,7 +1361,7 @@ void CircleBufferInitialize(u32 arg0) {
     }
 
     AXLocalProfile[5] = OSGetTime();
-    ((AXPROFILE_80031C *)AXLocalProfile)->numVoices = fn_800328E8();
+    ((AXPROFILE_80031C *)AXLocalProfile)->numVoices = AXGetNumVoices();
 
     current = (AXPROFILE_80031C *)__AXGetCurrentProfile();
     if (current != 0) {

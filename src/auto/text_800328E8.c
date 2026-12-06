@@ -42,7 +42,7 @@ extern void TRKAppendBuffer(void *);
 #define __AXGetMixCycles      fn_80031248      /* mixer command list's cycles */
 
 /* Return __AXNumVoices: the number of AX voice parameter blocks copied this frame. */
-void* fn_800328E8(void) {
+void* AXGetNumVoices(void) {
     return __AXNumVoices;
 }
 
