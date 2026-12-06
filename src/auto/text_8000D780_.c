@@ -9,14 +9,14 @@ extern u32 lbl_8055D3F8;
 extern u32 lbl_8055D3FC;
 
 void fn_8000D780(void) {
-    s32 *p = lbl_8034F610;
+    int v;
     fn_8000D838(&lbl_8055D3F0);
-    *p = 0;
-    p[1] = 0x7B;
-    lbl_8055D3F8 = 0xFFFF0000;
-    p[2] = 0;
-    p[3] = 0;
-    p[4] = 0;
-    lbl_8055D3FC = 0x7F000000;
+    ((volatile u32 *)lbl_8034F610)[0] = 0;
+    v = 0x7B;
+    ((volatile u32 *)lbl_8034F610)[1] = v;
+    *(volatile u32 *)&lbl_8055D3F8 = 0xFFFF0000;
+    ((volatile u32 *)lbl_8034F610)[2] = 0;
+    ((volatile u32 *)lbl_8034F610)[3] = 0;
+    ((volatile u32 *)lbl_8034F610)[4] = 0;
+    *(volatile u32 *)&lbl_8055D3FC = 0x7F000000;
 }
-#pragma scheduling reset
