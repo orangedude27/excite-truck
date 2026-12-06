@@ -126,13 +126,15 @@ static void DoDrawString_(ConsoleHandle console, u32 printLine, u8 const* str, u
     }
 }
 
+// Draws the console's visible window, starting at its top view line, into the
+// given text writer (or onto the direct-print screen when there is no writer).
 static void DoDrawConsole_(ConsoleHandle console, ut::TextWriterBase<char>* writer) {
     s32 viewOffset;
-    u16 line;
-    u16 printLines;
+    u16 ringLine;
+    u16 row;
 
     viewOffset = console->viewTopLine - console->ringTopLineCnt;
-    printLines = 0;
+    row = 0;
 
     if (viewOffset < 0) {
         viewOffset = 0;
@@ -140,36 +142,36 @@ static void DoDrawConsole_(ConsoleHandle console, ut::TextWriterBase<char>* writ
         return;
     }
 
-    line = static_cast<u16>(console->ringTop + viewOffset);
+    ringLine = static_cast<u16>(console->ringTop + viewOffset);
 
-    if (line >= console->height) {
-        line -= console->height;
+    if (ringLine >= console->height) {
+        ringLine -= console->height;
     }
 
     while (true) {
-        if (line == console->printTop && console->printTopUsed == 0) {
+        if (ringLine == console->printTop && console->printTopUsed == 0) {
             break;
         }
 
-        DoDrawString_(console, printLines, GetTextPtr_(console, line, 0), writer);
+        DoDrawString_(console, row, GetTextPtr_(console, ringLine, 0), writer);
 
-        printLines++;
+        row++;
 
-        if (line == console->printTop) {
+        if (ringLine == console->printTop) {
             break;
         }
 
-        line++;
+        ringLine++;
 
-        if (line == console->height) {
+        if (ringLine == console->height) {
             if (console->attr & 2) {
                 return;
             }
 
-            line = 0;
+            ringLine = 0;
         }
 
-        if (printLines >= console->viewLines) {
+        if (row >= console->viewLines) {
             return;
         }
     }
