@@ -1972,7 +1972,7 @@ extern void fn_801777CC(void *);
 extern void fn_801D0590(void *);
 extern void fn_801D0800(void *);
 extern void fn_80167834(void);
-extern void fn_8016A0B0(void);
+extern void registerSceneObjects(void);
 extern s32 fn_802C9A58(void);
 extern s32 loadFontTexture(void *);
 #pragma scheduling invalid_target
@@ -2059,7 +2059,7 @@ extern "C" void *createBetamaster(void) {
         obj[0x450] = 0;
         betamasterFontTexture = loadFontTexture(strings + 0x4B4);
         fn_80167834();
-        fn_8016A0B0();
+        registerSceneObjects();
     }
     return obj;
 }
@@ -2593,7 +2593,7 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
         subObject = master; if (master) subObject = master+12; fn_801D0824(subObject);
         subObject = master; if (master) subObject = master+8; fn_801D05B4(subObject);
         subObject = master; if (master) subObject = master+4; unregisterPhysicsListener(subObject);
-        /* no manager any more, and the systems fn_80167834 / fn_8016A0B0 started */
+        /* no manager any more, and the systems fn_80167834 / registerSceneObjects started */
         betamasterInstance = 0;
         fn_80167838();
         shutdownModelSubsystem();
@@ -2764,7 +2764,7 @@ extern "C" void *deleteBetaMaster(char *master, s32 shouldFree) {
         subObject = master; if (master) subObject = master+12; fn_801D0824(subObject);
         subObject = master; if (master) subObject = master+8; fn_801D05B4(subObject);
         subObject = master; if (master) subObject = master+4; unregisterPhysicsListener(subObject);
-        /* no manager any more, and the systems fn_80167834 / fn_8016A0B0 started */
+        /* no manager any more, and the systems fn_80167834 / registerSceneObjects started */
         betamasterInstance = 0;
         fn_80167838();
         shutdownModelSubsystem();

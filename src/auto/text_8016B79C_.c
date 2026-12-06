@@ -53,7 +53,7 @@ extern void *initRingChallengeRoundState(void *);
 extern void *constructRingSetController(void *);
 extern void initInlineItemList(void *);
 extern void **appendToPtrVec(void *, void **);
-extern void fn_8016A0B0(void);
+extern void registerSceneObjects(void);
 extern void fn_8016C328(void *);
 extern s32 fn_80207848(void *, s32);
 extern char lbl_80330990[];
@@ -497,7 +497,7 @@ extern "C" void *createRingChallengeMaster(void *setup) {
             void *entry = newEntry;
             appendToPtrVec(master + 4, &entry);
         }
-        fn_8016A0B0();
+        registerSceneObjects();
         fn_8016C328(master + 0x30);
         *(s32 *)(master + 0x98) = 0;
         *(u8 *)(master + 0x9C) = 1;
