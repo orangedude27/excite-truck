@@ -417,94 +417,93 @@ extern "C" void fn_8027EEE4(int arg0) {
     extern char lbl_803481D0[];
     extern char lbl_803481F8[];
     extern char lbl_804B3018[];
-    extern int lbl_8055C7D0;
     extern int lbl_8055C7D8;
+    extern int lbl_8055C7D0;
     extern int lbl_8055BAB8;
-    struct Frame {
-        int prefix[8];
-        int objects[6][5];
-        char buffer[100];
-    } frame;
-    register int a = arg0;
-    register int zero = 0;
-    register int zero1 = 0;
-    register int zero2 = 0;
-    register int three = 3;
-    register int two = 2;
-    register int q1, q2, q3, q4;
+    char buffer[100];
+    int objects[6][5];
+    int desc[5];
+    int arr[3];
+    int index;
+    int hash1;
+    int hash2;
+    int *atable;
+    int a0, a1, a2;
+    register int d1, d2, d3, d4;
     register int b0, b1, b2, b3, b4;
+    register int zero = 0;
+    register int three;
+    register int six, b860, minusTwo, thirteen, eight, bab8, two;
     register void *func;
-    register int six = 6;
-    register int minusTwo = -2;
-    register int thirteen = 13;
-    register int eight = 8;
-    register int index;
-    register int hash1, hash2;
-    volatile int *p;
 
-    boundedSprintf(frame.buffer, 0x64, lbl_803481D0, a);
-    frame.objects[0][0] = zero;
-    frame.objects[0][1] = 5;
-    index = a - 1;
-    frame.objects[0][2] = (int)lbl_804B3018;
-    frame.objects[0][3] = zero;
-    frame.objects[0][4] = zero;
-
-    hash1 = ((int (*)(int, int))getLocalizedText)(
-        (int)lbl_803481F8, (int)lbl_804B3018);
-    frame.objects[1][2] = hash1;
-    frame.objects[1][1] = three;
-    frame.objects[1][0] = (int)&lbl_8055C7D0;
-    frame.objects[1][3] = zero1;
-    frame.objects[1][4] = zero;
-
-    hash2 = getLocalizedText((int)frame.buffer);
-    p = (volatile int *)lbl_802FA85C;
-    frame.prefix[0] = *p++;
-    frame.prefix[1] = *p++;
-    frame.prefix[2] = *p;
-    q1 = lbl_802FA898[1];
-    q2 = lbl_802FA898[2];
-    q3 = lbl_802FA898[3];
-    q4 = lbl_802FA898[4];
+    boundedSprintf(buffer, 0x64, lbl_803481D0, arg0);
+    objects[0][0] = zero;
+    objects[0][1] = 5;
+    objects[0][2] = (int)lbl_804B3018;
+    index = arg0 - 1;
+    objects[0][3] = zero;
+    objects[0][4] = zero;
+    hash1 = ((int (*)(int, int))getLocalizedText)((int)lbl_803481F8, (int)lbl_804B3018);
+    three = 3;
+    objects[1][0] = (int)&lbl_8055C7D0;
+    objects[1][1] = three;
+    objects[1][2] = hash1;
+    objects[1][3] = 0;
+    objects[1][4] = zero;
+    hash2 = getLocalizedText((int)buffer);
+    atable = (int *)lbl_802FA85C;
+    a0 = *atable++;
+    a1 = atable[0];
+    a2 = atable[1];
+    arr[0] = a0;
+    arr[1] = a1;
+    arr[2] = a2;
+    d1 = lbl_802FA898[1];
+    d2 = lbl_802FA898[2];
+    d3 = lbl_802FA898[3];
+    d4 = lbl_802FA898[4];
     b0 = ((int *)&lbl_804B2FF8)[0];
     b1 = ((int *)&lbl_804B2FF8)[1];
     b2 = ((int *)&lbl_804B2FF8)[2];
     b3 = ((int *)&lbl_804B2FF8)[3];
     b4 = ((int *)&lbl_804B2FF8)[4];
-
-    frame.objects[2][2] = hash2;
     func = (void *)fn_8027EE74;
-    frame.objects[2][1] = three;
-    frame.objects[2][0] = (int)&lbl_8055C7D8;
-    frame.objects[2][3] = zero2;
-    frame.objects[2][4] = zero;
-    frame.objects[3][1] = six;
-    frame.objects[3][0] = (int)&lbl_8055B860;
-    frame.objects[3][2] = zero;
-    frame.objects[3][3] = minusTwo;
-    frame.objects[3][4] = thirteen;
-    frame.objects[4][1] = eight;
-    frame.objects[4][0] = (int)&lbl_8055BAB8;
-    frame.objects[4][2] = (int)func;
-    frame.objects[4][3] = two;
-    frame.objects[4][4] = zero;
-    frame.objects[5][0] = b0;
-    frame.objects[5][1] = b1;
-    frame.objects[5][2] = b2;
-    frame.objects[5][3] = b3;
-    frame.objects[5][4] = b4;
-
-    frame.prefix[4] = q1;
-    frame.prefix[5] = q2;
-    frame.prefix[6] = q3;
-    frame.prefix[7] = q4;
-    frame.prefix[3] = frame.prefix[index];
-    frame.prefix[4] = (int)frame.objects;
+    six = 6;
+    b860 = (int)&lbl_8055B860;
+    minusTwo = -2;
+    thirteen = 13;
+    eight = 8;
+    bab8 = (int)&lbl_8055BAB8;
+    two = 2;
+    objects[2][0] = (int)&lbl_8055C7D8;
+    objects[2][1] = three;
+    objects[2][2] = hash2;
+    objects[2][3] = 0;
+    objects[2][4] = zero;
+    objects[3][0] = b860;
+    objects[3][1] = six;
+    objects[3][2] = zero;
+    objects[3][3] = minusTwo;
+    objects[3][4] = thirteen;
+    objects[4][0] = bab8;
+    objects[4][1] = eight;
+    objects[4][2] = (int)func;
+    objects[4][3] = two;
+    objects[4][4] = zero;
+    objects[5][0] = b0;
+    objects[5][1] = b1;
+    objects[5][2] = b2;
+    objects[5][3] = b3;
+    objects[5][4] = b4;
+    desc[1] = d1;
+    desc[2] = d2;
+    desc[3] = d3;
+    desc[4] = d4;
+    desc[0] = arr[index];
+    desc[1] = (int)objects;
     lbl_8055F684 = 0;
     lbl_8055F685 = 0;
-    runDescriptorUiFlow(&frame.prefix[3], -0x3E7, -0x3E7, 1,
-                q3, q2, b4, b3);
+    ((int (*)(void *, int, int, int))runDescriptorUiFlow)(desc, -999, -999, 1);
 }
 #pragma scheduling reset
 #pragma pop
@@ -2446,6 +2445,31 @@ int fn_802837D4(int object, int deleteFlag) {
         fn_80128668();
     }
     return object;
+}
+
+void *fn_80283814(struct EbiListItem *entry, int shouldFree) {
+    int index;
+    int count;
+    if (entry != 0) {
+        *(void **)entry = lbl_80348738;
+        if (lbl_8055F698 == entry) lbl_8055F698 = 0;
+        index = fn_8027F834_find(EBI_ITEMS, entry, (int)EBI_ITEM_COUNT);
+        if (index != -1 && index >= 0 && index < (count = *(volatile int *)&EBI_ITEM_COUNT)) {
+            if (index != count - 1)
+                EBI_ITEMS[index] = EBI_ITEMS[count - 1];
+            *(volatile int *)&EBI_ITEM_COUNT = *(volatile int *)&EBI_ITEM_COUNT - 1;
+        }
+        if (entry != 0) {
+            entry->flag18 = 0;
+            entry->flag50 = 0;
+            entry->flag5C = 0;
+            entry->state24 = 1;
+            entry->unk20 = 0;
+            entry->flag44 = 0;
+        }
+        if (shouldFree > 0) fn_80128668((int)entry);
+    }
+    return entry;
 }
 
 /* Linear search of the EBI record-entry list (the list at lbl_804B30D8: entry
