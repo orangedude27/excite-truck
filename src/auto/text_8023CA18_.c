@@ -105,6 +105,7 @@ extern void fn_8023CBA4(void);
 struct A48Obj { s32 a48[5]; s32 a5c; s32 pad[4]; s32 a70[10]; s32 a98[64]; };
 struct Frame8023 { f32 fl[10]; s32 result; s32 argStruct[5]; struct A48Obj obj; s32 big[90]; };
 extern s32 lbl_8055B860;
+extern char lbl_80341540[];
 extern s32 runDescriptorUiFlow();
 #pragma push
 #pragma use_lmw_stmw off
