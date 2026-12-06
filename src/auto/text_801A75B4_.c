@@ -653,7 +653,7 @@ int *input;
     unsigned char *entry;
     float *axes;
     float value;
-    if (fn_801A8F10(input) == 0)
+    if (controlExists(input) == 0)
         return lbl_80562458;
     entry = (unsigned char *)lbl_80435050 + input[1] * 0x64;
     axes = (float *)entry;
@@ -1205,7 +1205,7 @@ done:
 /* ControlExists: report whether the control described by `control` (input type,
  * device index, axis/button code) exists on that device, using the per-device
  * axis and button presence masks held in the control-state table. */
-int fn_801A8F10(int *__restrict control) {
+int controlExists(int *__restrict control) {
 #define gControlState lbl_80435050
 #define sUnhandledAxisMsg lbl_80334EE0
 #define Panic Abend_Panic

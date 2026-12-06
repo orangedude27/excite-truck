@@ -235,7 +235,7 @@ extern void updatePointerState(s32);
 extern f32 fn_801A7F98(void *);
 extern int fn_801A8E38(void *);
 extern int fn_801A8E68(void *);
-extern s32 fn_801A8F10(void *);
+extern s32 controlExists(void *);
 extern void Abend_Log(const char *, ...);
 extern void Abend_Panic(const char *, ...);
 extern s32 fn_802E85B0(s32);
@@ -396,7 +396,7 @@ void fn_8017ED00(f32 dt) {
 #define InputPressed      fn_801A8E38   /* ... above the press threshold */
 #define InputPressedOnce  fn_801A8E68   /* ... on the frame it is pressed */
 #define InputIsDigital    fn_801A8EE4   /* the binding is a key/button, not an axis */
-#define InputIsBound      fn_801A8F10   /* the device really has that axis/button */
+#define InputIsBound      controlExists   /* the device really has that axis/button */
 #define ShapeResponse     fn_8017EB80   /* rescale past the dead spot, keep the sign */
 #define AbsFloat          fn_8017F70C
 #define FloatMax          fn_801429D0
@@ -1184,9 +1184,9 @@ void fn_8017FF4C(f32 dt) {
             }
 
             activeSlot = &player->slot[2];
-            if (!fn_801A8F10(activeSlot)) {
+            if (!controlExists(activeSlot)) {
                 activeSlot = &player->slot[5];
-            } else if (useAltA && fn_801A8F10(&player->slot[5])) {
+            } else if (useAltA && controlExists(&player->slot[5])) {
                 activeSlot = &player->slot[5];
             }
             if (player->flag340 || useAltA || fn_801A8EE4(activeSlot)) {
@@ -1218,9 +1218,9 @@ void fn_8017FF4C(f32 dt) {
             }
 
             activeSlot = &player->slot[3];
-            if (!fn_801A8F10(activeSlot)) {
+            if (!controlExists(activeSlot)) {
                 activeSlot = &player->slot[6];
-            } else if (useAltB && fn_801A8F10(&player->slot[6])) {
+            } else if (useAltB && controlExists(&player->slot[6])) {
                 activeSlot = &player->slot[6];
             }
             if (player->flag340 || useAltB || fn_801A8EE4(activeSlot)) {
