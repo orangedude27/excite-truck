@@ -37,7 +37,7 @@ extern void *fn_8029D464(void *, int);
 extern int lbl_8055F7F8;
 extern int numWaterPools;
 extern int waterPools[];
-extern int lbl_8055CAA8;
+extern int waterModelHandle;
 extern void fn_8028E398(void);
 extern void fn_802C6CF8(void);
 extern void fn_802CAC54(int);
@@ -115,8 +115,8 @@ void fn_8029C2D4(void) {
     void *bestObject;
     int i;
 
-    if (lbl_8055CAA8 != -1)
-        DrawModelInstance(lbl_8055CAA8);
+    if (waterModelHandle != -1)
+        DrawModelInstance(waterModelHandle);
 
     bestDifference = lbl_80564628;
     entry = waterPools;
@@ -272,7 +272,7 @@ extern "C" void fn_8029C570(void) {
      * the interface at base+0x70 to read "period" and "amplitude" parameters
      * (defaults 2.0/0.025), then apply them. */
     if (fn_8012C33C(q)) result = fn_802C6FC0(q, 0, 0); else result = -1;
-    lbl_8055CAA8 = result;
+    waterModelHandle = result;
     obj = fn_802AE414(p);
     if (obj) {
         a = ((Dummy *)obj)->get(&lbl_8055CAAC);
@@ -284,7 +284,7 @@ extern "C" void fn_8029C570(void) {
 
 void fn_8029C650(void) {
     /* Release the current model's handle; -1 means no model is loaded. */
-    int modelHandle = lbl_8055CAA8;
+    int modelHandle = waterModelHandle;
     if (modelHandle == -1) return;
     ((void (*)(int))fn_802C6CF8)(modelHandle);
 }
