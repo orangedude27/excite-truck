@@ -3,7 +3,7 @@ extern int clearEffectArgs(int *);
 extern int createParticleEffect(int *, int *, int, int, float, float, float, float, float, float, float);
 extern float fn_801E7E24(void);
 __declspec(section ".data") extern int lbl_80348B24;
-extern float f_0_0, f_0_2, f_0_5, f_0_9, f_1_0, lbl_8056429C;
+extern float f_0_0, f_0_2, f_0_5, f_0_9, f_1_0, f_neg_0_1;
 extern float lbl_805642A4, lbl_805642B0, lbl_805642C8, lbl_805642F4, lbl_805642F8;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -57,7 +57,7 @@ typedef struct {
 
 extern int lbl_8055F6DC;
 extern int smokeTexName;
-extern float f_0_2, f_1_0, lbl_8056429C, lbl_805642A4, lbl_805642BC, lbl_805642C0, lbl_805642C4, lbl_805642C8, lbl_805642D4, lbl_805642D8, lbl_805642DC, lbl_805642E0, lbl_805642E4, lbl_805642E8, lbl_805642EC;
+extern float f_0_2, f_1_0, f_neg_0_1, lbl_805642A4, lbl_805642BC, lbl_805642C0, lbl_805642C4, lbl_805642C8, lbl_805642D4, lbl_805642D8, lbl_805642DC, lbl_805642E0, lbl_805642E4, lbl_805642E8, lbl_805642EC;
 extern char sEngineFireSmokeName[];
 extern char sRadiatorSmokeName[];
 extern char sHeavyEngineSmokeName[];
@@ -445,7 +445,7 @@ void fn_80289084(void *arg0) {
 }
 
 extern float f_0_0, f_1_5, f_0_2, f_0_5, f_0_9;
-extern float f_1_0, f_3_0, f_neg_0_15, f_0_8, lbl_8056429C;
+extern float f_1_0, f_3_0, f_neg_0_15, f_0_8, f_neg_0_1;
 extern float lbl_805642A0, lbl_805642A4, lbl_805642A8, lbl_805642AC;
 /* Create the "light engine smoke" effect and store its handle at offset 0x60 of the smoke-effect slot object. */
 int createLightEngineSmoke(int smokeSlots) {
@@ -473,7 +473,7 @@ int createLightEngineSmoke(int smokeSlots) {
     pointNine = *(volatile float *)&f_0_9;
     effectType = 2;
     pointEight = *(volatile float *)&f_0_8;
-    negPointOne = *(volatile float *)&lbl_8056429C;
+    negPointOne = *(volatile float *)&f_neg_0_1;
     onePointFive = *(volatile float *)&f_1_5;
     pointTwo = *(volatile float *)&f_0_2;
     half = *(volatile float *)&f_0_5;
@@ -643,7 +643,7 @@ int createEngineFireSmoke(int smokeOwner) {
     f13 = *(volatile float *)&lbl_805642A4;
     f12 = *(volatile float *)&lbl_805642DC;
     f8 = *(volatile float *)&lbl_805642C4;
-    f7 = *(volatile float *)&lbl_8056429C;
+    f7 = *(volatile float *)&f_neg_0_1;
     f6 = *(volatile float *)&f_0_2;
     f4 = *(volatile float *)&lbl_805642E4;
     f3 = *(volatile float *)&lbl_805642E8;
@@ -802,7 +802,7 @@ void fn_802896E4(void *smokeSlots) {
     frame.sp40 = f_1_0;
     frame.sp44 = f_1_0;
     frame.sp48 = f_0_0;
-    frame.sp50 = lbl_8056429C;
+    frame.sp50 = f_neg_0_1;
     frame.sp54 = f_1_0;
     frame.sp90 = lbl_805642F4;
     frame.sp88 = lbl_805642F4;
@@ -823,7 +823,7 @@ extern int clearEffectArgs(int *);
 extern int createParticleEffect(int *, int *, int, int, float, float, float, float, float, float, float);
 __declspec(section ".data") extern int lbl_80348B34;
 extern int smokeTexName;
-extern float f_1_5, f_0_5, f_1_0, lbl_8056429C;
+extern float f_1_5, f_0_5, f_1_0, f_neg_0_1;
 extern float f_0_0, f_0_2, f_0_9, f_3_0, f_neg_0_15, f_0_8, lbl_805642A0, lbl_805642A4, lbl_805642A8, lbl_805642AC;
 extern int sLightEngineSmokeName;
 extern float lbl_805642B0, lbl_805642F8, lbl_805642FC, lbl_80564300;
@@ -850,7 +850,7 @@ int fn_802897E0(int arg0) {
     *(float *)(stack+0x34)=f_1_0;
     *(float *)(stack+0x38)=f_1_0;
     *(float *)(stack+0x3c)=f_1_0;
-    *(float *)(stack+0x48)=lbl_8056429C;
+    *(float *)(stack+0x48)=f_neg_0_1;
     *(float *)(stack+0x4c)=f_1_5;
     *(float *)(stack+0x84)=lbl_80564300;
     *(float *)(stack+0x8c)=lbl_80564300;
