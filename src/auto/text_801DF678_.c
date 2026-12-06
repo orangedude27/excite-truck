@@ -150,7 +150,7 @@ int fn_801DF93C(int arg0)
   extern void fn_8014C72C(void *, void *);
   extern float fn_8014C8F8(float, float, float);
   extern float fn_80176A2C(void);
-  extern float fn_801E7E18(void);
+  extern float getGameTimeSeconds(void);
   extern float fn_801429D0(float, float);
   extern int fn_80144C68(unsigned int, unsigned int, unsigned int, unsigned int);
   extern void fn_80147C50(int, int, float);
@@ -230,7 +230,7 @@ int fn_801DF93C(int arg0)
   opacity = fn_8014C8F8(*((float *) (entry + 4)), lbl_80562C1C, lbl_80562C20);
   f27 = lbl_8055AE40 / fn_80176A2C();
   f30 = f27 / lbl_80562C24;
-  now = fn_801E7E18();
+  now = getGameTimeSeconds();
   f31 = fn_801429D0(lbl_80562C1C, f27 - (now - (*((float *) (entry + 8)))));
   if ((f31 > (f27 - f30)) || ((*((unsigned char *) (entry + 0xC))) == 0))
   {
@@ -242,7 +242,7 @@ int fn_801DF93C(int arg0)
     {
       void *u = *((void **) (((char *) mgr) + 0xE4));
       obj1 = ((void *(*)(void *, void *)) (*((void ***) u))[4])(u, base + 0xC4);
-      now = fn_801E7E18();
+      now = getGameTimeSeconds();
     }
     {
       void *u = *((void **) (((char *) mgr) + 0xE4));
@@ -270,7 +270,7 @@ int fn_801DF93C(int arg0)
     }
     if (fn_80141F7C(f31) != 0)
     {
-      rem = ((float (*)(float, float)) fn_801DFE94)((lbl_80562C2C * fn_801E7E18()) * fn_80176A2C(), lbl_80562C20);
+      rem = ((float (*)(float, float)) fn_801DFE94)((lbl_80562C2C * getGameTimeSeconds()) * fn_80176A2C(), lbl_80562C20);
       if (rem < lbl_80562C30)
       {
         v = fn_8014C8B4(lbl_80562C1C, lbl_80562C30, lbl_80562C1C, lbl_80562C20, rem);
@@ -439,7 +439,7 @@ extern int fn_80179650(void);
 extern int fn_801B8570(int);
 extern int isPhysicsReady(void);
 extern int fn_80161BB8(void);
-extern float fn_801E7E18(void);
+extern float getGameTimeSeconds(void);
 extern float fn_802C9A50(void);
 extern void fn_80148100(void *);
 #pragma push
@@ -477,7 +477,7 @@ extern "C" void drawWhiteoutFlash(void) {
     subjectIndex = GetPlayerCarIndex(0);
     if (fn_80179650() == 1 && fn_801B8570(subjectIndex) && !isPhysicsReady() && !fn_80161BB8()) {
         halfWindow = WO_DURATION / WO_DURATION_DIV;
-        temp = fn_801E7E18() - *(float *)((char *)manager + subjectIndex * 0x1C + 8);
+        temp = getGameTimeSeconds() - *(float *)((char *)manager + subjectIndex * 0x1C + 8);
         temp = halfWindow - temp;
         temp = WO_TIME_OFFSET + temp;
         remaining = WO_MIN_ALPHA;

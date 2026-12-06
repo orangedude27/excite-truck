@@ -116,7 +116,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern void* lbl_8055F7D8;
   extern void* lbl_8055F7D4;
   extern "C" int drawExhaustTorchMan(int);
-    extern "C" float fn_801E7E18(void);
+    extern "C" float getGameTimeSeconds(void);
   extern "C" int GetCarSnapshot(int);
   extern "C" int fn_8029771C(void*, float*, void*, float);
     extern "C" void fn_80298BBC(void*);
@@ -667,7 +667,7 @@ extern "C" void fn_80298BBC(void *arg0) {
     float reset;
     int offset;
     int i;
-    now = fn_801E7E18();
+    now = getGameTimeSeconds();
     reset = lbl_805645B8;
     i = 0;
     threshold = lbl_8056459C;
@@ -706,7 +706,7 @@ extern "C" void setRaceEffectEntryEnabled(void *container, void *entryIndex, int
     char *entry = *(char **)container + byteOffset;
     if ((unsigned)enabled != (unsigned)(unsigned char)entry[kActiveFlag]) {
         if (enabled != 0) {
-            float currentTime = fn_801E7E18();
+            float currentTime = getGameTimeSeconds();
             char *entryStamped = *(char **)container + byteOffset;
             *(float *)(entryStamped + kStartTime) = currentTime;
             float *objectPose = (float *)((void *(*)(int, void *))GetCarSnapshot)((int)entryIndex, (void *)entryStamped);
@@ -866,7 +866,7 @@ extern "C" void* fn_802992C4(void* obj, int freeFlag) {
     return obj;
 }
 
-extern float fn_801E7E18(int);
+extern float getGameTimeSeconds(int);
 extern void fn_801E9DD4(int, int, float, float, float, float, float, float, float, float, float, float, float, float, float);
 extern void fn_801E9DD8(void);
 extern void fn_801E9E30(short *, float *);
@@ -912,7 +912,7 @@ extern "C" void fn_80299338(void *arg0, unsigned int arg1, void *arg2, void *arg
   dst = ((char *) arg0) + (work.index << 6);
   *((unsigned int *) dst) = arg1;
   *((int *) (dst + 0x34)) = 1;
-  result = fn_801E7E18();
+  result = getGameTimeSeconds();
   y = ((float *) arg2)[1] + ((float *) arg3)[1];
   z = ((float *) arg2)[2] + ((float *) arg3)[2];
   x = (((float *) arg2)[0] + ((float *) arg3)[0]) + ((float *) arg4)[0];
@@ -963,14 +963,14 @@ extern "C" void fn_80299338(void *arg0, unsigned int arg1, void *arg2, void *arg
   fn_801E9DD8();
 }
 #pragma pop
-  extern "C" float fn_801E7E18(void);
+  extern "C" float getGameTimeSeconds(void);
 extern "C" void* fn_802997F4(void*, int);
 /* Initializes an entry returned by fn_802997F4: clears id, sets state to 2, records current time. */
 extern "C" void fn_802994C0(void *container, unsigned int index) {
     void *entry = fn_802997F4(container, index);
     *(int *)entry = -1;
     *(int *)((char *)entry + 0x34) = 2;
-    *(float *)((char *)entry + 0x38) = fn_801E7E18();
+    *(float *)((char *)entry + 0x38) = getGameTimeSeconds();
 }
 
 extern "C" void fn_80299504(void* manager) {
@@ -1186,7 +1186,7 @@ extern "C" void fn_8029998C(void *ringFireSet) {
         char ring[2][0x9C];
         s32 count; /* +0x138 */
     };
-    float time = fn_801E7E18();
+    float time = getGameTimeSeconds();
     void *entry = ringFireSet;
     int i = 0;
     RingFireSet *set = (RingFireSet *)ringFireSet;

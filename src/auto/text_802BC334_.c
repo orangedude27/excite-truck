@@ -807,11 +807,11 @@ void fn_802BD4DC(void *data, int dataBase) {
 int fn_802BD5A8(int value, int delta) { return value + delta; }
 
 #pragma cplusplus on
-extern "C" void fn_802BD5B0(void *arg0, int arg1) {
+void fn_802BD5B0(void *arg0, int arg1) {
     extern int fn_802BD694(int, int);
     extern float lbl_80564D30;
-    unsigned char *p = (unsigned char *)arg0;
-    register unsigned char *entry;
+    unsigned char *p = arg0;
+    unsigned char *entry;
     int offset;
     unsigned int i;
     float zero;
@@ -1114,7 +1114,7 @@ void fn_802BDD54(void) {
 }
 
 void fn_802BDD58(void) {
-#define getCurrentTime fn_801E7E18
+#define getCurrentTime getGameTimeSeconds
 #define updateEffectTransforms updateTreeHitSwings
 #define isDebugDrawEnabled fn_8020403C
 #define drawDebugEntries fn_802BD814

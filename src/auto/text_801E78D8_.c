@@ -370,7 +370,7 @@ void fn_801E7E04(long slot, long value) {
     lbl_80487CF0[slot] = value;
 }
 
-float fn_801E7E18(void) {
+float getGameTimeSeconds(void) {
     extern float *lbl_8055EB04;
     /* Return the current game time in seconds, stored as the first float of the frame data. */
     return *lbl_8055EB04;
@@ -419,9 +419,13 @@ extern void updateWind(void);
 #pragma paired_single off
 #pragma use_lmw_stmw off
 void updateFrameData(void) {
+char *__repair_addr;
+
     extern float lbl_80562DB8;
     extern double lbl_80562DC8;
     extern float lbl_8055EB28;
+    typedef struct { long a[8]; } Copy32;
+    typedef struct { long a[2]; } Copy8;
     char *obj;
     long long t0, t1;
     float f, g, h;
@@ -433,11 +437,10 @@ void updateFrameData(void) {
     t0 = ((long long (*)())KERNEL_GetTimeUs)();
     obj = (char *)waitForPhysicsInit();
     f = *(float *)obj - lbl_8055EB18;
-    g = lbl_80562DB4;
-    if (g < f) g = f;
-    if (g > lbl_80562DB8) g = lbl_80562DB8;
+    if (lbl_80562DB4 < f) g = f; else g = lbl_80562DB4;
+    if (g > lbl_80562DB8) g = lbl_80562DB8; else g = g;
     h = (float)(double)g;
-    if (h > lbl_80562DBC) h = lbl_80562DBC;
+    if (h > lbl_80562DBC) h = lbl_80562DBC; else h = h;
     lbl_8055EB14 = h;
     lbl_8055EB18 = *(float *)obj;
     lbl_8055EB04 = (float *)obj;
@@ -452,22 +455,16 @@ void updateFrameData(void) {
     while (i < (long)lbl_8055EB2C) {
         src = (char *)lbl_8055EB04 + j;
         if (*(long *)((char *)getSceneState() + 0x10) & 2) {
-            *(float *)(src + 4) *= scale;
+__repair_addr = (char *)(src + 4);
+
+            *(float *)(__repair_addr) *= scale;
             *(float *)(src + 8) *= scale;
             *(float *)(src + 12) *= scale;
         }
         j += 0xE0; i++;
-        *(long *)(dst + 0) = *(long *)(src + 4);
-        *(long *)(dst + 4) = *(long *)(src + 8);
-        *(long *)(dst + 8) = *(long *)(src + 12);
-        *(long *)(dst + 12) = *(long *)(src + 16);
-        *(long *)(dst + 16) = *(long *)(src + 20);
-        *(long *)(dst + 20) = *(long *)(src + 24);
-        *(long *)(dst + 24) = *(long *)(src + 28);
-        *(long *)(dst + 28) = *(long *)(src + 32);
+        *(Copy32 *)(dst + 0) = *(Copy32 *)(src + 4);
         *(long *)(dst + 32) = *(long *)(src + 36);
-        *(long *)(dst + 36) = *(long *)(src + 40);
-        *(long *)(dst + 40) = *(long *)(src + 44);
+        *(Copy8 *)(dst + 36) = *(Copy8 *)(src + 40);
         *(long *)(dst + 44) = *(long *)(src + 48);
         *(long *)(dst + 52) = *(long *)(dst + 48);
         *(long *)(dst + 48) = *(long *)(src + 108);
@@ -477,8 +474,8 @@ void updateFrameData(void) {
         lbl_8055EB0C = *(long *)((char *)lbl_8055EB04 + 0x398);
         fn_801E8CE4();
     }
-    for (i = 0, j = 0; i < lbl_8055EB38; i++, j += 4)
-        fn_801EAB90(*(long *)((char *)lbl_8055EB40 + j), (char *)obj + 0x2ee8);
+    for (i = 0; i < lbl_8055EB38; i++)
+        fn_801EAB90(((long *)lbl_8055EB40)[i], (char *)obj + 0x2ee8);
     for (i = 0, j = 0; i < (long)fn_801EA994(); i++, j += 0x38)
         fn_801EA9DC(i, (char *)lbl_8055EB04 + j + 0x3a0);
     fn_80176BA8();
@@ -490,15 +487,13 @@ void updateFrameData(void) {
     updateWind();
     updateStageDistanceAnims();
     fn_801F4DC4();
-    for (i = 0, j = 0; i < lbl_8055EB34; i++, j += 4) {
-        void *v = *(void **)((char *)lbl_8055EB3C + j);
-        ((void (*)(void))*(void **)((char *)*(void **)v + 0xC))();
+    for (i = 0; i < lbl_8055EB34; i++) {
+        void *v = ((void **)lbl_8055EB3C)[i];
+        ((void (*)(void *))(*(void ***)v)[3])(v);
     }
     if ((long)lbl_8055EB2C == 1) {
-        long val = 0;
         idx = GetPlayerCarIndex(0);
-        if (idx < 8) val = (long)lbl_80488648[idx];
-        setRequestedPos(val + 0x28);
+        setRequestedPos((idx < 8 ? (long)lbl_80488648[idx] : 0) + 0x28);
     }
     fn_80202924();
     fn_80134994();
@@ -1399,7 +1394,7 @@ void fn_801E95DC(void) {
         transformMtx[9] = lbl_80562DBC;
         transformMtx[10] = lbl_80562DBC;
         transformMtx[11] = lbl_80562DBC;
-        time = ((float (*)(float))fn_801E7E18)(lbl_80562DD4);
+        time = ((float (*)(float))getGameTimeSeconds)(lbl_80562DD4);
         offsetX = lbl_80562DD4 - (float)fn_8002EFB4(time, lbl_80562E10);
         baseY = lbl_80562DBC;
         entryIndex = GetPlayerCarIndex((long)lbl_8055AF0C);

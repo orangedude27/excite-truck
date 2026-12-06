@@ -1102,7 +1102,7 @@ extern void fn_802C8E70(void *, float *, float, float, float, float);
 extern void PSVECCrossProduct(float *, float *, float *);
 extern float lbl_80564E0C, lbl_80564E10, lbl_80564E14, lbl_80564E18;
 extern void fn_802DBE4C(float, float, float);
-extern float fn_801E7E18(int, int, int, int, int, int, int);
+extern float getGameTimeSeconds(int, int, int, int, int, int, int);
 extern int lbl_802FAC30[], lbl_802FAC50[];
 extern float lbl_8055CF74, lbl_80564DD8;
 extern double lbl_80564DE0;
@@ -1293,7 +1293,7 @@ extern void fn_802C03F0(void *arg0)
     s[64 + i] = (float) lbl_802FAC30[i];
   }
 
-  s[67] = (float) fn_8002EFB4(lbl_80564DD8 * fn_801E7E18(lbl_802FAC30[6], lbl_802FAC30[5], lbl_802FAC30[4], lbl_802FAC30[3], lbl_802FAC30[2], lbl_802FAC30[1], lbl_802FAC30[0]), lbl_80564DE0);
+  s[67] = (float) fn_8002EFB4(lbl_80564DD8 * getGameTimeSeconds(lbl_802FAC30[6], lbl_802FAC30[5], lbl_802FAC30[4], lbl_802FAC30[3], lbl_802FAC30[2], lbl_802FAC30[1], lbl_802FAC30[0]), lbl_80564DE0);
   ((void (*)(int, void *)) fn_802D3D94)(2, &s[64]);
   f1 = lbl_80564E1C * s[94];
   if (f1 <= lbl_80564D80)

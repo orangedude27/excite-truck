@@ -139,7 +139,7 @@ extern "C" void fn_80292628(void) {
     }
 }
 
-extern "C" float fn_801E7E18(void);
+extern "C" float getGameTimeSeconds(void);
 extern "C" float PSVECMag(float *);
 extern "C" double sin(float);
 extern "C" double cos(float);
@@ -155,7 +155,7 @@ extern "C" void fn_80292698(void) {
     register unsigned char *p;
     float angle;
 
-    angle = fn_801E7E18();
+    angle = getGameTimeSeconds();
     p = lbl_804B4030;
     i = 0;
     for (; i < 6; ++i, p += 0x34) {

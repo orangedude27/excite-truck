@@ -89,7 +89,7 @@ extern char lbl_80330688[];
 extern char lbl_803306A0[];
 extern char lbl_803306B4[];
 typedef struct { f32 f[9]; s32 w[3]; } Blk8016A438;
-extern f32 fn_801E7E18(void);
+extern f32 getGameTimeSeconds(void);
 extern void fn_802C9900(f32);
 extern void fn_802C9904(void);
 extern void fn_802C70AC(s32, f32*, s32, s32);
@@ -316,7 +316,7 @@ void fn_8016A438(void)
       {
         continue;
       }
-      now = fn_801E7E18();
+      now = getGameTimeSeconds();
       t = ((now - (*((f32 *) (rec + 0x44)))) - c70) / c74;
       if (c60 < t)
       {

@@ -144,7 +144,7 @@ extern void fn_80278894(int);
 extern void fn_8027889C(float);
 extern void fn_802788E0(float);
 extern int fn_80278924(float *, float *);
-extern float fn_801E7E18(void);
+extern float getGameTimeSeconds(void);
 extern void fn_801E85BC(int);
 extern void fn_801E85CC(int);
 extern void fn_80010188(int, int, const char *, ...);
@@ -568,7 +568,7 @@ void fn_80008F98(void)
     spC = var_f27;
     sp8 = var_f27;
     fn_80278924(&spC, &sp8);
-    var_f1 = fn_801E7E18();
+    var_f1 = getGameTimeSeconds();
     var_r31 = 0;
     if ((var_f1 >= spC) && (var_f1 <= sp8))
     {

@@ -4,7 +4,7 @@ extern void fn_801F2570(int);
 
 struct BillboardIndices { unsigned short a[6]; };
 extern void *DrawList_getCurrentMatrix(void);
-extern float fn_801E7E18(void);
+extern float getGameTimeSeconds(void);
 extern float PSVECDotProduct(float *, float *);
 extern double fn_8002EFB0();
 extern void fn_8029231C();
@@ -1471,7 +1471,7 @@ void fn_801F3C14(int unused, unsigned char *data) {
 #pragma push
 #pragma processor 750
 void fn_801F3CAC(void *unused, void *list) {
-    extern float fn_801E7E18(void);
+    extern float getGameTimeSeconds(void);
     extern void fn_80144DC8(void *);
     extern void fn_80015EB0(void *, float);
     extern void fn_80015B20(void *, void *, void *);
@@ -1487,7 +1487,7 @@ void fn_801F3CAC(void *unused, void *list) {
      * data and submit it for the node's id. */
     node = list;
     while (node != 0) {
-        scale = *(float *)((char *)node + 0x30) * fn_801E7E18();
+        scale = *(float *)((char *)node + 0x30) * getGameTimeSeconds();
         fn_80144DC8(buffers.sp8);
         fn_80015EB0(buffers.sp8, scale);
         fn_80015B20(buffers.sp8, buffers.sp8, (char *)node + 0x34);
@@ -2028,7 +2028,7 @@ extern void MlistSetObjectDraw(int, int, float *);
             register float s;
             float transform[12];
             entry = (struct SpinEntry *)((char *)((struct SpinList *)spinList)->entries + byteOffset);
-            angle = entry->spinRate * fn_801E7E18();
+            angle = entry->spinRate * getGameTimeSeconds();
             c = (float)cos(angle);
             s = (float)sin(angle);
             transform[0] = c; transform[1] = zero; transform[2] = -s;
@@ -2134,7 +2134,7 @@ void drawFlaggedWaveModels(void *collection, int drawContext) {
     int *entry;
     int index;
 
-    timeScale = fn_801E7E18();
+    timeScale = getGameTimeSeconds();
     zeroVal = lbl_80562F40;
     oneVal = lbl_80562F44;
     local.values[1] = zeroVal;

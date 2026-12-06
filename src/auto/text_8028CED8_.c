@@ -460,150 +460,212 @@ extern float lbl_80564408;
 extern float lbl_8056440C;
 extern float lbl_80564410;
 extern void PSVECCrossProduct(void *, void *, void *);
-void fn_8028D89C(void *arg0, int arg1, float arg2) {
+void fn_8028D89C(void *arg0, int arg1, float arg2)
+{
 #pragma fp_contract off
-    void *base;
-    int idx, kind, flag;
-    unsigned char *g;
-    unsigned char *entry;
-    unsigned char *itemC;
-    unsigned char *item;
-    unsigned char *next;
-    int key;
-    int *state;
-    unsigned char *group;
-    float crossA[3], crossB[3], crossC[3];
-    float t, lim, gt, scale;
-    int i, clamped;
-
-    base = *(void **)arg0;
-    entry = (unsigned char *)base + arg1 * 0x3c;
-    kind = *(int *)(entry + 0xa8);
-    idx = arg1 + *(int *)((unsigned char *)arg0 + 4) * 4;
-    state = (int *)((unsigned char *)(unsigned long)*(volatile int *)&lbl_8055F720 + idx * 8);
-    if (kind >= 8) goto clear1;
-    key = ((int *)&lbl_804B3470)[kind];
-    if (key < 0) goto clear1;
-    group = (unsigned char *)&lbl_804B3400 + key * 0x1c;
-    flag = 0;
-    if (*(unsigned char *)(entry + 0xa0) != 0 &&
-        *(float *)(entry + 0x98) > *(float *)(group + 0xc))
-        flag = 1;
-    if (flag == 0) goto clear2;
-    if (state[0] == key) {
-        if (arg2 > lbl_80564400 + *(float *)(state + 1)) {
-            scale = lbl_80564404;
-            g = *(unsigned char **)(group + 0x14) + idx * 0xc;
-            item = *(unsigned char **)g + *(int *)(g + 4) * 0x28;
-            *(float *)(item + 0) = *(float *)(entry + 0x7c);
-            *(float *)(item + 4) = *(float *)(entry + 0x80);
-            *(float *)(item + 8) = *(float *)(entry + 0x84);
-            *(float *)(item + 0xc) = *(float *)((unsigned char *)base + 0x34) * scale;
-            *(float *)(item + 0x10) = *(float *)((unsigned char *)base + 0x38) * scale;
-            *(float *)(item + 0x14) = *(float *)((unsigned char *)base + 0x3c) * scale;
-            PSVECCrossProduct((unsigned char *)base + 0x40, entry + 0x88, crossA);
-            if (((*(int *)(entry + 0x9c)) & 8) == 0) {
-                float s = lbl_80564408;
-                *(float *)(item + 0x18) = crossA[0] * s;
-                *(float *)(item + 0x1c) = crossA[1] * s;
-                *(float *)(item + 0x20) = crossA[2] * s;
-            } else {
-                float s = lbl_8056440C;
-                *(float *)(item + 0x18) = crossA[0] * s;
-                *(float *)(item + 0x1c) = crossA[1] * s;
-                *(float *)(item + 0x20) = crossA[2] * s;
-            }
-            gt = *(float *)(group + 0xc);
-            lim = (lbl_805643F0 > gt) ? lbl_805643F0 : gt;
-            t = *(float *)(entry + 0x98) - lim;
-            i = (int)(lbl_80564410 * (*(float *)(group + 4) + *(float *)(group + 8) * t));
-            clamped = i & (((-i) & ~i) >> 31);
-            if (clamped < 0xFFFF) *(unsigned short *)(item + 0x24) = clamped;
-            *(unsigned char *)(item + 0x26) = 1;
-            *(int *)(g + 4) = *(int *)(g + 4) + 1;
-            *(int *)(group + 0x18) = *(int *)(group + 0x18) + 1;
-            *(float *)(state + 1) = arg2;
-        } else {
-            scale = lbl_80564404;
-            g = *(unsigned char **)(group + 0x14) + idx * 0xc;
-            item = *(unsigned char **)g + (*(int *)(g + 4) - 1) * 0x28;
-            *(float *)(item + 0) = *(float *)(entry + 0x7c);
-            *(float *)(item + 4) = *(float *)(entry + 0x80);
-            *(float *)(item + 8) = *(float *)(entry + 0x84);
-            *(float *)(item + 0xc) = *(float *)((unsigned char *)base + 0x34) * scale;
-            *(float *)(item + 0x10) = *(float *)((unsigned char *)base + 0x38) * scale;
-            *(float *)(item + 0x14) = *(float *)((unsigned char *)base + 0x3c) * scale;
-            PSVECCrossProduct((unsigned char *)base + 0x40, entry + 0x88, crossB);
-            if (((*(int *)(entry + 0x9c)) & 8) == 0) {
-                float s = lbl_80564408;
-                *(float *)(item + 0x18) = crossB[0] * s;
-                *(float *)(item + 0x1c) = crossB[1] * s;
-                *(float *)(item + 0x20) = crossB[2] * s;
-            } else {
-                float s = lbl_8056440C;
-                *(float *)(item + 0x18) = crossB[0] * s;
-                *(float *)(item + 0x1c) = crossB[1] * s;
-                *(float *)(item + 0x20) = crossB[2] * s;
-            }
-            gt = *(float *)(group + 0xc);
-            lim = (lbl_805643F0 > gt) ? lbl_805643F0 : gt;
-            t = *(float *)(entry + 0x98) - lim;
-            i = (int)(lbl_80564410 * (*(float *)(group + 4) + *(float *)(group + 8) * t));
-            clamped = i & (((-i) & ~i) >> 31);
-            if (clamped < 0xFFFF) *(unsigned short *)(item + 0x24) = clamped;
-        }
-    } else {
-        int z = 0, o = 1;
-        scale = lbl_80564404;
-        g = *(unsigned char **)(group + 0x14) + idx * 0xc;
-        itemC = *(unsigned char **)g + *(int *)(g + 4) * 0x28;
-        next = *(unsigned char **)g + (*(int *)(g + 4) + 1) * 0x28;
-        *(float *)(itemC + 0) = *(float *)(entry + 0x7c);
-        *(float *)(itemC + 4) = *(float *)(entry + 0x80);
-        *(float *)(itemC + 8) = *(float *)(entry + 0x84);
-        *(float *)(itemC + 0xc) = *(float *)((unsigned char *)base + 0x34) * scale;
-        *(float *)(itemC + 0x10) = *(float *)((unsigned char *)base + 0x38) * scale;
-        *(float *)(itemC + 0x14) = *(float *)((unsigned char *)base + 0x3c) * scale;
-        PSVECCrossProduct((unsigned char *)base + 0x40, entry + 0x88, crossC);
-        if (((*(int *)(entry + 0x9c)) & 8) == 0) {
-            float s = lbl_80564408;
-            *(float *)(itemC + 0x18) = crossC[0] * s;
-            *(float *)(itemC + 0x1c) = crossC[1] * s;
-            *(float *)(itemC + 0x20) = crossC[2] * s;
-        } else {
-            float s = lbl_8056440C;
-            *(float *)(itemC + 0x18) = crossC[0] * s;
-            *(float *)(itemC + 0x1c) = crossC[1] * s;
-            *(float *)(itemC + 0x20) = crossC[2] * s;
-        }
-        gt = *(float *)(group + 0xc);
-        lim = (lbl_805643F0 > gt) ? lbl_805643F0 : gt;
-        t = *(float *)(entry + 0x98) - lim;
-        i = (int)(lbl_80564410 * (*(float *)(group + 4) + *(float *)(group + 8) * t));
-        clamped = i & (((-i) & ~i) >> 31);
-        if (clamped < 0xFFFF) *(unsigned short *)(itemC + 0x24) = clamped;
-        *(unsigned char *)(itemC + 0x26) = z;
-        *(float *)(next + 0) = *(float *)(itemC + 0);
-        *(float *)(next + 4) = *(float *)(itemC + 4);
-        *(float *)(next + 8) = *(float *)(itemC + 8);
-        *(float *)(next + 0x18) = *(float *)(itemC + 0x18);
-        *(float *)(next + 0x1c) = *(float *)(itemC + 0x1c);
-        *(float *)(next + 0x20) = *(float *)(itemC + 0x20);
-        *(float *)(next + 0xc) = *(float *)(itemC + 0xc);
-        *(float *)(next + 0x10) = *(float *)(itemC + 0x10);
-        *(float *)(next + 0x14) = *(float *)(itemC + 0x14);
-        *(unsigned short *)(next + 0x24) = *(unsigned short *)(itemC + 0x24);
-        *(unsigned char *)(next + 0x26) = o;
-        *(int *)(g + 4) = *(int *)(g + 4) + 2;
-        *(int *)(group + 0x18) = *(int *)(group + 0x18) + 2;
+  void *base;
+  int idx;
+  int kind;
+  int flag;
+  unsigned char *entry;
+  unsigned char *g;
+  unsigned char *itemC;
+  unsigned char *item;
+  unsigned char *next;
+  int key;
+  int *state;
+  unsigned char *group;
+  float crossA[3];
+  float crossB[3];
+  float crossC[3];
+  float t;
+  float lim;
+  float gt;
+  float e98;
+  float v0;
+  float scale;
+  int i;
+  int clamped;
+  unsigned char *temp;
+  base = *((void **) arg0);
+  temp = (unsigned char *) base;
+  entry = temp + (arg1 * 0x3c);
+  kind = *((int *) ((temp + (arg1 * 0x3c)) + 0xa8));
+  idx = arg1 + ((*((int *) (((unsigned char *) arg0) + 4))) * 4);
+  state = (int *) (((unsigned char *) ((unsigned long) (*((volatile int *) (&lbl_8055F720))))) + (idx * 8));
+  if ((*((int *) (entry + 0xa8))) >= 8)
+  {
+    goto clear1;
+  }
+  key = ((int *) (&lbl_804B3470))[kind];
+  if (key < 0)
+  {
+    goto clear1;
+  }
+  group = ((unsigned char *) (&lbl_804B3400)) + (key * 0x1c);
+  flag = 0;
+  if ((*((unsigned char *) (entry + 0xa0))) != 0)
+  {
+    if ((*((float *) (entry + 0x98))) > (*((float *) (group + 0xc))))
+    {
+      flag = 1;
     }
-    state[0] = key;
-    return;
-clear2:
-    state[0] = -1;
-    return;
-clear1:
-    state[0] = -1;
+  }
+  if (flag == 0)
+  {
+    goto clear2;
+  }
+  if (state[0] == key)
+  {
+    if (arg2 > (lbl_80564400 + (*((float *) (state + 1)))))
+    {
+      v0 = *((float *) (entry + 0x7c));
+      scale = lbl_80564404;
+      g = (*((unsigned char **) (group + 0x14))) + (idx * 0xc);
+      item = (*((unsigned char **) g)) + ((*((int *) (g + 4))) * 0x28);
+      *((float *) (item + 0)) = v0;
+      *((float *) (item + 4)) = *((float *) (entry + 0x80));
+      *((float *) (item + 8)) = *((float *) (entry + 0x84));
+      *((float *) (item + 0xc)) = (*((float *) (((unsigned char *) base) + 0x34))) * scale;
+      *((float *) (item + 0x10)) = (*((float *) (((unsigned char *) base) + 0x38))) * scale;
+      *((float *) (item + 0x14)) = (*((float *) (((unsigned char *) base) + 0x3c))) * scale;
+      PSVECCrossProduct(((unsigned char *) base) + 0x40, entry + 0x88, crossA);
+      if (((*((int *) (entry + 0x9c))) & 8) == 0)
+      {
+        float cx = crossA[0];
+        float s = lbl_80564408;
+        *((float *) (item + 0x18)) = cx * s;
+        *((float *) (item + 0x1c)) = crossA[1] * s;
+        *((float *) (item + 0x20)) = crossA[2] * s;
+      }
+      else
+      {
+        float cx = crossA[0];
+        float s = lbl_8056440C;
+        *((float *) (item + 0x18)) = cx * s;
+        *((float *) (item + 0x1c)) = crossA[1] * s;
+        *((float *) (item + 0x20)) = crossA[2] * s;
+      }
+      gt = *((float *) (group + 0xc));
+      e98 = *((float *) (entry + 0x98));
+      lim = (lbl_805643F0 > gt) ? (lbl_805643F0) : (gt);
+      t = e98 - lim;
+      i = (int) (lbl_80564410 * ((*((float *) (group + 4))) + ((*((float *) (group + 8))) * t)));
+      clamped = i & (((-i) & (~i)) >> 31);
+      if (clamped < 0xFFFF)
+      {
+        *((unsigned short *) (item + 0x24)) = clamped;
+      }
+      *((unsigned char *) (item + 0x26)) = 1;
+      *((int *) (g + 4)) = (*((int *) (g + 4))) + 1;
+      *((int *) (group + 0x18)) = (*((int *) (group + 0x18))) + 1;
+      *((float *) (state + 1)) = arg2;
+    }
+    else
+    {
+      v0 = *((float *) (entry + 0x7c));
+      scale = lbl_80564404;
+      g = (*((unsigned char **) (group + 0x14))) + (idx * 0xc);
+      item = (*((unsigned char **) g)) + (((*((int *) (g + 4))) - 1) * 0x28);
+      *((float *) (item + 0)) = v0;
+      *((float *) (item + 4)) = *((float *) (entry + 0x80));
+      *((float *) (item + 8)) = *((float *) (entry + 0x84));
+      *((float *) (item + 0xc)) = (*((float *) (((unsigned char *) base) + 0x34))) * scale;
+      *((float *) (item + 0x10)) = (*((float *) (((unsigned char *) base) + 0x38))) * scale;
+      *((float *) (item + 0x14)) = (*((float *) (((unsigned char *) base) + 0x3c))) * scale;
+      PSVECCrossProduct(((unsigned char *) base) + 0x40, entry + 0x88, crossB);
+      if (((*((int *) (entry + 0x9c))) & 8) == 0)
+      {
+        float cx = crossB[0];
+        float s = lbl_80564408;
+        *((float *) (item + 0x18)) = cx * s;
+        *((float *) (item + 0x1c)) = crossB[1] * s;
+        *((float *) (item + 0x20)) = crossB[2] * s;
+      }
+      else
+      {
+        float cx = crossB[0];
+        float s = lbl_8056440C;
+        *((float *) (item + 0x18)) = cx * s;
+        *((float *) (item + 0x1c)) = crossB[1] * s;
+        *((float *) (item + 0x20)) = crossB[2] * s;
+      }
+      gt = *((float *) (group + 0xc));
+      e98 = *((float *) (entry + 0x98));
+      lim = (lbl_805643F0 > gt) ? (lbl_805643F0) : (gt);
+      t = e98 - lim;
+      i = (int) (lbl_80564410 * ((*((float *) (group + 4))) + ((*((float *) (group + 8))) * t)));
+      clamped = i & (((-i) & (~i)) >> 31);
+      if (clamped < 0xFFFF)
+      {
+        *((unsigned short *) (item + 0x24)) = clamped;
+      }
+    }
+  }
+  else
+  {
+    v0 = *((float *) (entry + 0x7c));
+    scale = lbl_80564404;
+    g = (*((unsigned char **) (group + 0x14))) + (idx * 0xc);
+    itemC = (*((unsigned char **) g)) + ((*((int *) (g + 4))) * 0x28);
+    next = (*((unsigned char **) g)) + (((*((int *) (g + 4))) + 1) * 0x28);
+    *((float *) (itemC + 0)) = v0;
+    *((float *) (itemC + 4)) = *((float *) (entry + 0x80));
+    *((float *) (itemC + 8)) = *((float *) (entry + 0x84));
+    *((float *) (itemC + 0xc)) = (*((float *) (((unsigned char *) base) + 0x34))) * scale;
+    *((float *) (itemC + 0x10)) = (*((float *) (((unsigned char *) base) + 0x38))) * scale;
+    *((float *) (itemC + 0x14)) = (*((float *) (((unsigned char *) base) + 0x3c))) * scale;
+    PSVECCrossProduct(((unsigned char *) base) + 0x40, entry + 0x88, crossC);
+    if (((*((int *) (entry + 0x9c))) & 8) == 0)
+    {
+      float cx = crossC[0];
+      float s = lbl_80564408;
+      *((float *) (itemC + 0x18)) = cx * s;
+      *((float *) (itemC + 0x1c)) = crossC[1] * s;
+      *((float *) (itemC + 0x20)) = crossC[2] * s;
+    }
+    else
+    {
+      float cx = crossC[0];
+      float s = lbl_8056440C;
+      *((float *) (itemC + 0x18)) = cx * s;
+      *((float *) (itemC + 0x1c)) = crossC[1] * s;
+      *((float *) (itemC + 0x20)) = crossC[2] * s;
+    }
+    gt = *((float *) (group + 0xc));
+    e98 = *((float *) (entry + 0x98));
+    lim = (lbl_805643F0 > gt) ? (lbl_805643F0) : (gt);
+    t = e98 - lim;
+    i = (int) (lbl_80564410 * ((*((float *) (group + 4))) + ((*((float *) (group + 8))) * t)));
+    clamped = i & (((-i) & (~i)) >> 31);
+    if (clamped < 0xFFFF)
+    {
+      *((unsigned short *) (itemC + 0x24)) = clamped;
+    }
+    *((unsigned char *) (itemC + 0x26)) = 0;
+    *((float *) (next + 0)) = *((float *) (itemC + 0));
+    *((float *) (next + 4)) = *((float *) (itemC + 4));
+    *((float *) (next + 8)) = *((float *) (itemC + 8));
+    *((float *) (next + 0x18)) = *((float *) (itemC + 0x18));
+    *((float *) (next + 0x1c)) = *((float *) (itemC + 0x1c));
+    *((float *) (next + 0x20)) = *((float *) (itemC + 0x20));
+    *((float *) (next + 0xc)) = *((float *) (itemC + 0xc));
+    *((float *) (next + 0x10)) = *((float *) (itemC + 0x10));
+    *((float *) (next + 0x14)) = *((float *) (itemC + 0x14));
+    *((unsigned short *) (next + 0x24)) = *((unsigned short *) (itemC + 0x24));
+    *((unsigned char *) (next + 0x26)) = 1;
+    *((int *) (g + 4)) = (*((int *) (g + 4))) + 2;
+    *((int *) (group + 0x18)) = (*((int *) (group + 0x18))) + 2;
+  }
+  state[0] = key;
+  return;
+  clear2:
+  state[0] = -1;
+
+  return;
+  clear1:
+  state[0] = -1;
+
 }
 #pragma pop
 
@@ -615,7 +677,7 @@ typedef struct {
     unsigned char c;
 } SkidEntry;
 extern float lbl_80564414;
-extern float fn_801E7E18(void);
+extern float getGameTimeSeconds(void);
 extern void fn_8028D89C(void *, int, float);
 #pragma cplusplus on
 void fn_8028DDF0(register void *arg0, register int arg1) {
@@ -643,7 +705,7 @@ void fn_8028DDF0(register void *arg0, register int arg1) {
         return;
 
     threshold = lbl_80564414;
-    result = fn_801E7E18();
+    result = getGameTimeSeconds();
     invalid = -1;
     i = 0;
     slot = lbl_804B3490;

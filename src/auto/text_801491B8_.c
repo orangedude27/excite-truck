@@ -276,7 +276,7 @@ typedef struct { void *pad[14]; s32 (*fn7)(void); } VTableE708;
 typedef struct { VTableE708 *vtable; } ObjE708;
 
 extern s32 fn_800167F4(void);
-extern f32 fn_801E7E18(void);
+extern f32 getGameTimeSeconds(void);
 extern void fn_802AE220(void *);
 extern void __array_delete(void *, void *, s32, s32);
 extern f32 lbl_80561648, lbl_80561688, lbl_805616C0, lbl_805616C4;
@@ -1543,7 +1543,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
 
     p8 = *(u8 **)(p8 + 0x1254);
     if (p8 != 0) {
-        f25 = fn_801E7E18();
+        f25 = getGameTimeSeconds();
         f24 = (getGameFlowState() == 2) ? fn_80176A2C() : lbl_8056164C;
         f25 = (f25 - fn_8014C838(p8)) * f24;
         f27 = fn_8014C8B4(lbl_8056163C, lbl_80561684, lbl_80561648, lbl_8056164C, f25);
@@ -1728,7 +1728,7 @@ extern "C" void fn_8014D700(void *context, s32 param) {
 #pragma push
 extern "C" void fn_8014D794(void *state, void *context) {
     /* When state's active flag (+0xA0) is clear, apply mode-specific parameters to context's target object (+8). */
-    fn_801E7E18();
+    getGameTimeSeconds();
     if (*(u8 *)((u8 *)state + 0xA0) == 0) {
         if (fn_800167F4() == 2) {
             void *target = *(void **)((u8 *)context + 8);
@@ -3609,7 +3609,7 @@ void fn_80151C98(void *arg0, s32 arg1) {
         *(f32 *)(scratch + 0x1C) = x;
         *(f32 *)(scratch + 0x20) = y;
         *(f32 *)(scratch + 0x24) = z;
-        angle = (f32)fn_8002EFB4(lbl_8056163C * fn_801E7E18(), lbl_805616A0);
+        angle = (f32)fn_8002EFB4(lbl_8056163C * getGameTimeSeconds(), lbl_805616A0);
         rotation = lbl_80561638 * angle;
         matrix = (f32 *)(scratch + 0x38);
         matrix[9] = *(f32 *)(scratch + 0x1C);
@@ -3676,7 +3676,7 @@ void fn_80151E60(void *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         val_f21 = lbl_80561700 * (f32)KERNEL_GetTimeMs();
     } else {
-        val_f21 = fn_801E7E18();
+        val_f21 = getGameTimeSeconds();
     }
 
     val_f31 = lbl_80561638 * (f32)fn_8002EFB4(lbl_80561688 * val_f21, lbl_805616A0);
@@ -5693,17 +5693,17 @@ extern "C" void fn_8014FC8C(s32 arg0) {
                     sp24 = avg2;
                     if (n > 0) {
                         f32 maxv = lbl_80561648;
-                        u32 ctr = n;
+                        unsigned ctr = n;
                         do {
                             f32 dy = *(f32 *)(p + 4) - avg2;
                             f32 dx = *(f32 *)p - avg1;
                             sp1C = dy;
                             sp18 = dx;
                             f32 dist = dx * dx + dy * dy;
-                            if (!(maxv > dist)) maxv = dist;
+                            if (!(dist < maxv)) maxv = (unsigned)dist;
                             p += 8;
                             ctr--;
-                        } while (ctr);
+                        } while (ctr != 0);
                         f1v = maxv;
                     } else f1v = lbl_80561648;
                 }
@@ -5712,8 +5712,8 @@ extern "C" void fn_8014FC8C(s32 arg0) {
                 f32 rad = (f32)fn_8002F234();
                 f32 diag = fn_801EA0E8(sp20, sp24);
                 sp34 = diag;
-                sp30 = sp20;
                 sp38 = sp24;
+                sp30 = sp20;
                 void *alloc = (void *)operatorNew(0x14, &lbl_80559F40);
                 if (alloc != 0) {
                     *(f32 *)alloc = sp30;

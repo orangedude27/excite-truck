@@ -37,7 +37,7 @@ extern void *DrawList_getCurrentMatrix(void);
 extern s32 beginDrawListPass(s32);
 extern void fn_802C8E00(s32, s32, float, float, float, float, float);
 extern void DrawList_endMeshPass(void);
-extern float fn_801E7E18(void);
+extern float getGameTimeSeconds(void);
 extern double fn_8002EFB4(double, double);
 extern const double lbl_80564990;
 extern const float lbl_8056499C, lbl_805649A0, lbl_805649A4, lbl_805649A8, lbl_805649AC, lbl_805649B0, lbl_805649C0, lbl_805649C4, lbl_805649C8;
@@ -55,7 +55,7 @@ void fn_802A96E8(void *obj, s32 count, s32 colorArg, s32 arg3, s32 arg4) {
     camB = DrawList_getCurrentMatrix();
     camC = DrawList_getCurrentMatrix();
     fn_802C8BD0(arg3);
-    e18 = fn_801E7E18();
+    e18 = getGameTimeSeconds();
     f31v = lbl_80564998 - (float)fn_8002EFB4(e18, lbl_80564990);
     f30v = lbl_8056499C + f31v;
     if (beginDrawListPass(count * 4) != 0) {

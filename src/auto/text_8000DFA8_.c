@@ -139,7 +139,7 @@ extern f32 lbl_805602BC;
 extern char lbl_802FC3A4[];
 extern f64 lbl_80560278;
 extern f64 fn_8002EFB4(f64);
-extern void fn_801E7E18(void);
+extern void getGameTimeSeconds(void);
 extern char lbl_802FC3DC[];
 extern s32 Abend_Panic(void *, ...);
 extern char lbl_802FC420[];
@@ -2338,12 +2338,12 @@ extern f32 lbl_805602BC;
 extern char lbl_802FC3A4[];
 extern f64 lbl_80560278;
 extern f64 fn_8002EFB4(f64);
-extern void fn_801E7E18(void);
+extern void getGameTimeSeconds(void);
 extern s32 lbl_802FC2A8[];
 #define sBlinkPeriodSec lbl_80560278
 #define sBlinkHalfDuty lbl_8056025C
 #define Math_fmod(x, y) ((f64 (*)(f32, f64))fn_8002EFB4)(x, y)
-#define Game_getTimeSec() ((f32 (*)(void))fn_801E7E18)()
+#define Game_getTimeSec() ((f32 (*)(void))getGameTimeSeconds)()
 
 enum {
     BAR_BLINK_MAX_PCT  = 15,
@@ -2542,7 +2542,7 @@ __repair_literal = 1;
             break;
         case 5:
             fn_80010074(-0x2fc1, 0x11, (const char *)&lbl_80558AA4, lbl_80560264, x1, y1, entry);
-            if ((f32)((f64 (*)(f32, f64))fn_8002EFB4)(((f32 (*)(void))fn_801E7E18)(), lbl_80560298) > lbl_805602A0)
+            if ((f32)((f64 (*)(f32, f64))fn_8002EFB4)(((f32 (*)(void))getGameTimeSeconds)(), lbl_80560298) > lbl_805602A0)
                 fn_80010074(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, lbl_80560264, x2 - lbl_80560270, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
             break;
         case 6:
@@ -2638,7 +2638,7 @@ void fn_8000E874(s32 arg0) {
             break;
         case 5:
             drawScaledText(-0x2fc1, 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
-            if ((f32)((f64 (*)(f32, f64))fn_8002EFB4)(((f32 (*)(void))fn_801E7E18)(), lbl_80560298) > 0.1f)
+            if ((f32)((f64 (*)(f32, f64))fn_8002EFB4)(((f32 (*)(void))getGameTimeSeconds)(), lbl_80560298) > 0.1f)
                 drawScaledText(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, 1.0f, x-4.0f, y1, *(s32 *)(entry+0x2c), *(s32 *)(entry+0x30));
             break;
         case 6:

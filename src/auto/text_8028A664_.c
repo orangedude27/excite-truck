@@ -58,7 +58,7 @@ extern f64 fn_8002F208(f64);
 extern char lbl_80348C34[], lbl_80348C40[];
 extern f64 lbl_805643C8;
 
-extern f32 fn_801E7E18(void);
+extern f32 getGameTimeSeconds(void);
 extern s32 lbl_804B32B8[];
 
 /* Queue of live explosion-effect instances, at lbl_804B32B8. fn_8028AA6C
@@ -353,7 +353,7 @@ extern "C" void fn_8028A9F4(void) {
 void fn_8028AA6C(void *pos, s32 sequence, f32 unused) {
     /* Append an explosion spawn entry (time, world position, sequence) to the FX spawn queue at lbl_804B32B8 if there is space. */
     if (sequence != 0 && (u32)lbl_804B32B8[0x50] < 0x10U) {
-        f32 spawnTime = fn_801E7E18();
+        f32 spawnTime = getGameTimeSeconds();
         f32 z;
         f32 y;
         f32 x;
@@ -389,7 +389,7 @@ extern s32 fn_8029771C(void *sequence, void *pos, f32 elapsed);
    played at its spawn position for the time since it started, and instances whose
    sequence has finished are dropped, the last queued one moving into their slot. */
 void fn_8028AB14(void) {
-    f32 now = fn_801E7E18();
+    f32 now = getGameTimeSeconds();
     struct FxSpawn *spawn = (struct FxSpawn *)lbl_804B32B8;
     s32 i = 0;
     while (i < FX_SPAWN_COUNT) {
@@ -870,7 +870,7 @@ s32 fn_8028BA44(void *arg0) {
     return 0x14;
 }
 #pragma pop
-extern f32 fn_801E7E18(void);
+extern f32 getGameTimeSeconds(void);
 extern s32 lbl_804B32B8[];
 extern f32 lbl_805643A0;
 extern f32 lbl_80564394;
@@ -1124,7 +1124,7 @@ void fn_8028BED4(void *arg0, s32 arg1, void *arg2, void *arg3, f32 farg0) {
     f32 temp_z;
     f32 temp_x;
     f32 *dst;
-    now = fn_801E7E18();
+    now = getGameTimeSeconds();
     count = ring->tail - ring->head;
     limit = arg1 & ((-arg1 & ~arg1) >> 31);
     if (limit < count) count = limit;
@@ -1165,7 +1165,7 @@ void fn_8028BFEC(s32 arg0) {
     f32 f7;
     f32 f8;
     volatile f32 temp[3];
-    elapsed = fn_801E7E18() - list->time;
+    elapsed = getGameTimeSeconds() - list->time;
     time = fn_801E7E24();
     f7 = lbl_80564338 * (lbl_805643B8 * time);
     f8 = lbl_8056432C - (lbl_80564328 * time);
@@ -1214,7 +1214,7 @@ void fn_8028C11C(void *arg0, s32 *arg1, s32 *arg2) {
 
     if (beginDrawListPass(*(s32 *)((u8 *)arg0 + 4) * 4) == 0)
         return;
-    t = fn_801E7E18();
+    t = getGameTimeSeconds();
     now = fn_801E7E24();
     for (i = 0; i < 9; i++)
         ((s32 *)s.m)[i] = ((s32 *)a2)[i];
@@ -1380,7 +1380,7 @@ void fn_8028C938(s32 arg0) {
   f32 delta;
   volatile f32 temp_z;
   volatile f32 temp_x;
-  elapsed = fn_801E7E18() - lbl_805643D0;
+  elapsed = getGameTimeSeconds() - lbl_805643D0;
   step = fn_801E7E24();
   scale = lbl_805643B8 * step;
   delta = lbl_805643D4 * scale;
@@ -1425,7 +1425,7 @@ void fn_8028CA70(s32 arg0) {
     extern f32 PSVECDotProduct(f32 *, f32 *);
     extern f32 PSVECMag(f32 *);
     extern f64 cos(f32);
-    extern f32 fn_801E7E18(void);
+    extern f32 getGameTimeSeconds(void);
     extern void fn_802C8BD0(s32);
     extern void fn_802C8D74(void);
     extern s32 fn_802C8DBC(s32);
@@ -1451,7 +1451,7 @@ void fn_8028CA70(s32 arg0) {
         temp_r3 = *(s32 *)(arg0 + 4);
         if (fn_802C8DBC((temp_r3 * 4) - temp_r3) != 0) {
             *(struct Axis *)&stack.axisX = *(struct Axis *)fn_802C9A40();
-            time = fn_801E7E18();
+            time = getGameTimeSeconds();
             one = lbl_8056432C;
             threshold = lbl_805643D8;
             zero = lbl_8056434C;
@@ -1574,7 +1574,7 @@ s32 fn_8028CD80(s32 arg0, s32 arg1, void *arg2, f32 *arg3, f32 farg0)
   f32 rand1;
   f32 rand2;
   f32 *dst;
-  now = fn_801E7E18();
+  now = getGameTimeSeconds();
   count = ring->tail - ring->head;
   limit = arg1 & (((-arg1) & (~arg1)) >> 31);
   if (limit < count)

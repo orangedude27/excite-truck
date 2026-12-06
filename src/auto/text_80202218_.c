@@ -393,7 +393,7 @@ void fn_802029FC(void) {
     extern double lbl_805630A8;
     extern float lbl_805630A4, lbl_805630B0, lbl_805630B4;
     extern int lbl_804888E0[];
-    extern float fn_801E7E18(void);
+    extern float getGameTimeSeconds(void);
     extern double mslFmod();
     extern int fn_802C7A3C(float, float, float);
     extern void fn_802C70AC(int, float *, int, int);
@@ -402,7 +402,7 @@ void fn_802029FC(void) {
     int *base, *entry;
     int computedValue, index;
 
-    timeValue = fn_801E7E18();
+    timeValue = getGameTimeSeconds();
     computedValue = fn_802C7A3C(lbl_805630B0 - (float)mslFmod(timeValue, lbl_805630A8),
                                 lbl_805630A4, lbl_805630B4);
     color[0] = lbl_805630B0;

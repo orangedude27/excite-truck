@@ -150,7 +150,7 @@ void fn_8028DF58(void);
 void fn_8028ED74(void *);
 void fn_8028EE1C(void *);
 void fn_8028F8C4(int);
-float fn_801E7E18(void);
+float getGameTimeSeconds(void);
 void fn_8028DFFC(void) {
 #define initEffectEmitters fn_8028DF58
 #define gEffectsReady      lbl_8055F73D
@@ -256,7 +256,7 @@ test:
 }
 #pragma pop
 
-/* The particle system's frame time (seconds; fn_801E7E18 returns the time
+/* The particle system's frame time (seconds; getGameTimeSeconds returns the time
  * float at the head of the frame data block) and the flag the game's own
  * error strings call allow_particle_add: it is set for the duration of a
  * particle update pass, so adds made outside it can be reported
@@ -267,8 +267,8 @@ test:
 
 void fn_8028E1A4(void) {
     /* Start a particle update pass: take this frame's time from the frame data
-     * block (fn_801E7E18) and allow particle adds until the pass ends. */
-    gParticleTime = fn_801E7E18();
+     * block (getGameTimeSeconds) and allow particle adds until the pass ends. */
+    gParticleTime = getGameTimeSeconds();
     gAllowParticleAdd = 1;
 }
 

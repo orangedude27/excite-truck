@@ -1903,7 +1903,7 @@ void fn_80174918(void *arg0, int arg1) {
     extern float fn_8001DAE8(void *);
     extern float fn_8001DAF0(void *);
     extern void notifyScoreOverlayUpdate(int, int);
-    extern float fn_801E7E18(void);
+    extern float getGameTimeSeconds(void);
     extern char lbl_80330F48[];
     extern float lbl_8043038C[];
     extern int lbl_8055A2A0;
@@ -2006,11 +2006,11 @@ void fn_80174918(void *arg0, int arg1) {
             }
         }
         if (*(unsigned char *)((unsigned char *)lbl_8043038C + 0x18) != 0) {
-            x = *(float *)((unsigned char *)arg0 + 0x19C) - fn_801E7E18();
+            x = *(float *)((unsigned char *)arg0 + 0x19C) - getGameTimeSeconds();
             x = lbl_80561A44 > x ? lbl_80561A44 : x;
             boundedSprintf(tmpBuf, 0x20, lbl_8055A2DC, x);
         } else {
-            x = *(float *)((unsigned char *)arg0 + 0x19C) - fn_801E7E18();
+            x = *(float *)((unsigned char *)arg0 + 0x19C) - getGameTimeSeconds();
             x = lbl_80561A44 > x ? lbl_80561A44 : x;
             formatTenthsTime(tmpBuf, 0x20, x);
         }
@@ -2178,7 +2178,7 @@ extern char lbl_80330F48[];
 __declspec(section ".sdata") extern char lbl_8055A2E4[];
 extern void *getGameStateSub(void);
 extern int isChallengeTaskActive(void), getStatTableValue(void), GetPlayerCarIndex(int);
-extern float fn_801E7E18(void);
+extern float getGameTimeSeconds(void);
 extern void drawCountdownTimer(void), getStatHandlerRank(void), notifyScoreOverlayUpdate(int, int);
 extern void *getLocalizedText(const char *);
 extern void formatTenthsTime(void *, int, float);
@@ -2250,7 +2250,7 @@ extern "C" int updateCrushResultsHud(void *overlay, int player) {
      detail=manager->get(lbl_8055A2E4);
      if (line1 && line2 && panel && detail) {
        hudPrintFormatted(line1,line2,getLocalizedText(labels+0x638),HudEase(ease));
-       fade=*(float *)((char *)overlay+0x19c)-fn_801E7E18();
+       fade=*(float *)((char *)overlay+0x19c)-getGameTimeSeconds();
        seconds=lbl_80561A44; seconds = seconds > fade ? seconds : fade;
        formatTenthsTime(frame.text2,0x14,seconds);
        frame.rect2.a=*(int *)panel;

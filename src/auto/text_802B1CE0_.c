@@ -789,7 +789,7 @@ extern double cos(float);
 extern double sin(float);
 extern double fn_8002EFB4(float, double);
 extern float randFloatInRange(float, float);
-extern float fn_801E7E18(void);
+extern float getGameTimeSeconds(void);
 extern void buildCameraBasis(float *);
 extern void fn_802C28C0(void);
 extern void fn_802C8BD0(void);
@@ -938,7 +938,7 @@ int fn_802B2E08(int arg0)
     else
       if ((*((float *) (obj + 8))) > normal)
     {
-      phase = fn_801E7E18();
+      phase = getGameTimeSeconds();
       
       entry = (float *) (obj + 0x18);
       j = 0;

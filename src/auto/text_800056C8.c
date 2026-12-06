@@ -54,7 +54,7 @@ extern void setCameraProjection(f32, f32, f32);
 extern f32 lbl_80560130;
 extern f32 lbl_80560124;
 extern f32 lbl_8056019C;
-extern void fn_801E7E18(void *, void *);
+extern void getGameTimeSeconds(void *, void *);
 extern void flushQueuedDrawing(void);
 extern void fn_802C9904(void);
 extern void fn_800066B4(void *);
@@ -1558,7 +1558,7 @@ void fn_80007238(void) {
     s32 mode;
 
     ((s32 *)lbl_8034EE84)[3] = ((s32 (*)(void))getGameStateSub)();
-    ((f32 *)lbl_8034EE84)[4] = ((f32 (*)(void))fn_801E7E18)();
+    ((f32 *)lbl_8034EE84)[4] = ((f32 (*)(void))getGameTimeSeconds)();
     ((s32 *)lbl_8034EE84)[6] = ((s32 (*)(void))GetRacerCount)();
 
     fn_80230B5C(stack);
@@ -1618,7 +1618,7 @@ extern "C" void fn_80007318(void) {
     manager = (u32 **)lbl_8055D350;
     state[0x2C / 4] = *(u32 *)((u8 *)manager[0x28 / 4] + 8);
     state[0x30 / 4] = (u32)((u8 *)manager[0x28 / 4] + 0xC);
-    *(f32 *)&state[0x10 / 4] = ((f32 (*)(void))fn_801E7E18)();
+    *(f32 *)&state[0x10 / 4] = ((f32 (*)(void))getGameTimeSeconds)();
     ((Dummy *)*(void **)((u8 *)lbl_8034EEB8 + 0x54))->v7();
     fn_800057BC();
     flushQueuedDrawing();

@@ -768,10 +768,10 @@ extern "C" void fn_802A2120(void* arg0, void* arg1, s32 arg2) {
 end: ;
 }
 
-extern "C" float fn_801E7E18(void);
+extern "C" float getGameTimeSeconds(void);
 extern "C" void fn_802A2434(void *arg0, void *arg1) {
     extern float lbl_80564774, lbl_80564778;
-    double now = ((double (*)(void))fn_801E7E18)();
+    double now = ((double (*)(void))getGameTimeSeconds)();
     int count = 4;
     int c = (int)(lbl_80564774 * *(float *)((char *)arg1 + 0x24));
     if (c < count) count = c;
@@ -1470,36 +1470,68 @@ extern "C" float fn_80287BC8(float, float);
 extern "C" void fn_8028E590(int, float *, float *, float);
 extern "C" float lbl_80564730, lbl_80564740, lbl_80564744, lbl_80564758, lbl_8056475C, lbl_80564760, lbl_80564764, lbl_8056476C, lbl_8056477C, lbl_805647A4, lbl_8056481C, lbl_8056482C;
 #pragma scheduling invalid_target
-extern "C" void fn_802A3990(void *arg0, void *arg1, int arg2) {
-    f32 v[3], w[3];
-    f32 s, t, k;
-    unsigned char *obj = *(unsigned char **)arg1;
-    unsigned char *p = obj + arg2 * 0x3C;
-    if (*(f32 *)((char *)arg1 + 8) > lbl_8056476C) return;
-    if (*(f32 *)(p + 0x94) * *(f32 *)(p + 0x94) < lbl_80564758) return;
+extern "C" unsigned char fn_802A3990(const void *arg0, const void *arg1, int arg2)
+{
+  f32 v[3];
+  f32 w[3];
+  f32 s;
+  f32 t;
+  f32 k;
+  unsigned char *obj = *((unsigned char **) arg1);
+  unsigned char *p = obj + (arg2 * 0x3C);
+  f32 temp2;
+  temp2 = *((f32 *) (((char *) arg1) + 8));
+  if (temp2 > lbl_8056476C)
+  {
+    return;
+  }
+  if (((*((f32 *) (p + 0x94))) * (*((f32 *) (p + 0x94)))) < lbl_80564758)
+  {
+    return;
+  }
+  {
+    f32 sx;
+    f32 sz;
+    f32 temp;
+    if ((*((f32 *) (p + 0x70))) > lbl_80564744)
     {
-        f32 sx, sz;
-        if (*(f32 *)(p + 0x70) > lbl_80564744) sx = lbl_80564730; else sx = lbl_8056475C;
-        if (*(f32 *)(p + 0x94) > lbl_80564744) sz = lbl_80564730; else sz = lbl_8056475C;
-        f32 z = *(f32 *)(p + 0x78) - lbl_80564760 * sz;
-        f32 y = lbl_80564740 + *(f32 *)(p + 0x74);
-        f32 x = *(f32 *)(p + 0x70);
-        v[0] = x; v[1] = y; v[2] = z;
-        MtxMultVecLocal(*(unsigned char **)arg1, v, v);
-        obj = *(unsigned char **)arg1;
-        v[0] += *(f32 *)(obj + 0x24); v[1] += *(f32 *)(obj + 0x28); v[2] += *(f32 *)(obj + 0x2C);
-        k = lbl_805647A4;
-        s = lbl_80564764 + lbl_8056481C * (sx * *(f32 *)(obj + 0x50));
-        w[0] = *(f32 *)(obj + 0x34) + *(f32 *)obj * s;
-        w[1] = *(f32 *)(obj + 0x38) + *(f32 *)(obj + 4) * s;
-        w[2] = *(f32 *)(obj + 0x3C) + *(f32 *)(obj + 8) * s;
-        t = lbl_80564764 + lbl_8056482C * *(f32 *)(obj + 0x50);
-        k = k < t ? k : t;
-        w[0] += *(f32 *)(obj + 0xC) * k;
-        w[1] += *(f32 *)(obj + 0x10) * k;
-        w[2] += *(f32 *)(obj + 0x14) * k;
-        fn_8028E590(*(int *)((char *)arg0 + 4), v, w, -sx * fn_80287BC8(lbl_80564744, lbl_8056477C));
+      sx = lbl_80564730;
     }
+    else
+    {
+      sx = lbl_8056475C;
+    }
+    if ((*((f32 *) (p + 0x94))) > lbl_80564744)
+    {
+      sz = lbl_80564730;
+    }
+    else
+    {
+      sz = lbl_8056475C;
+    }
+    f32 z = (*((f32 *) (p + 0x78))) - (lbl_80564760 * sz);
+    f32 y = lbl_80564740 + (*((f32 *) (p + 0x74)));
+    f32 x = *((f32 *) (p + 0x70));
+    v[0] = x;
+    v[1] = y;
+    v[2] = z;
+    MtxMultVecLocal(*((unsigned char **) arg1), v, v);
+    v[0] += *((f32 *) (obj + 0x24));
+    v[1] += *((f32 *) (obj + 0x28));
+    v[2] += *((f32 *) (obj + 0x2C));
+    obj = *((unsigned char **) arg1);
+    k = lbl_805647A4;
+    s = lbl_80564764 + (lbl_8056481C * (sx * (*((f32 *) (obj + 0x50)))));
+    w[0] = (*((f32 *) (obj + 0x34))) + ((*((f32 *) obj)) * s);
+    w[1] = (*((f32 *) (obj + 0x38))) + ((*((f32 *) (obj + 4))) * s);
+    w[2] = (*((f32 *) (obj + 0x3C))) + ((*((f32 *) (obj + 8))) * s);
+    t = lbl_80564764 + (lbl_8056482C * (*((f32 *) (obj + 0x50))));
+    k = (k < t) ? (k) : (t);
+    w[0] += (*((f32 *) (obj + 0xC))) * k;
+    w[1] += (*((f32 *) (obj + 0x10))) * k;
+    w[2] += (*((f32 *) (obj + 0x14))) * k;
+    fn_8028E590(*((int *) (((char *) arg0) + 4)), v, w, (-sx) * fn_80287BC8(lbl_80564744, lbl_8056477C));
+  }
 }
 extern "C" s32 createParticleEffect(void*, void*, s32, s32);
 extern "C" void clearEffectArgs(void*);
@@ -1845,12 +1877,12 @@ extern "C" void fn_802A4524(void *emitter) {
 }
 
 extern "C" f32 fn_80287BC8(f32, f32);
-extern "C" f32 fn_801E7E18(void);
+extern "C" f32 getGameTimeSeconds(void);
 #pragma scheduling invalid_target
 extern "C" void spawnTrailParticle(void* pool, void* pos, void* vel, f32 weight) {
     /* Append a 32-byte trail-particle record (position, velocity scaled by the
      * emitter's per-axis factors plus random jitter from fn_80287BC8, current
-     * game time from fn_801E7E18, and the passed weight) at the pool's write
+     * game time from getGameTimeSeconds, and the passed weight) at the pool's write
      * index, but only when the pool has free capacity and the emitter's
      * activity value at +0x18 exceeds the 1.0 - lbl_80558DC4 threshold. */
     f32 savedWeight = weight;
@@ -1875,7 +1907,7 @@ extern "C" void spawnTrailParticle(void* pool, void* pos, void* vel, f32 weight)
          fn_80287BC8(-*(f32*)((char*)pool + 0x2c), *(f32*)((char*)pool + 0x2c)));
     dst[5] = *(f32*)((char*)vel + 8) * *(f32*)((char*)pool + 0x24) +
         fn_80287BC8(-*(f32*)((char*)pool + 0x30), *(f32*)((char*)pool + 0x30));
-    dst[6] = ((f32 (*)(void))fn_801E7E18)();
+    dst[6] = ((f32 (*)(void))getGameTimeSeconds)();
     dst[7] = savedWeight;
     *(s32*)((char*)pool + 4) = *(s32*)((char*)pool + 4) + 1;
 }
@@ -1905,7 +1937,7 @@ extern "C" void fn_802A4658(s32 arg0) {
     volatile f32 temp_y;
     volatile f32 temp_x;
 
-    elapsed = fn_801E7E18() - list->elapsed;
+    elapsed = getGameTimeSeconds() - list->elapsed;
     step = fn_801E7E24();
     scale = step * list->scale;
     factor = lbl_80564730 - (list->factor * step);
@@ -1958,7 +1990,7 @@ extern "C" void fn_802A4658(s32 arg0) {
         savedState = fn_802C9A4C(*(f32 *)(system + 0x64));
         fn_802C8BD0((void *)*(s32 *)(system + 0x60));
         if (canDrawParticles((void *)*(s32 *)(system + 4))) {
-            now = ((f32 (*)())fn_801E7E18)();
+            now = ((f32 (*)())getGameTimeSeconds)();
             minValue = lbl_80564744;
             alphaScale = lbl_8056483C;
             for (i = 0, offset = 0; i < *(s32 *)(system + 4); offset += 0x20, i++) {
