@@ -862,23 +862,23 @@ exit:
  * menu/pause and key handling, and finally clears the running flag when the
  * race is over, when it has been finished off or when the player has been idle
  * for a minute. */
-void runGameLoopPass(void) {
+/* One frame of the main game loop: push each player's queued game value to its object, tick the subsystems and the current game mode, handle menu/keys, and stop the loop on race end, on quit or after a minute of idling. */ void runGameLoopPass(void) {
     extern char sRaceOverMsg[], sSnoozeMsg[];
-    struct PlayerRecord *record = (struct PlayerRecord *)&sPlayerRecords;
-    int player = 0;
+    struct PlayerRecord *playerRecord = (struct PlayerRecord *)&sPlayerRecords;
+    int playerIndex = 0;
 
     goto check;
 loop:
-    if (record->override == NO_OVERRIDE) {
-        requestCameraMode(record->value, player, 0);
+    if (playerRecord->override == NO_OVERRIDE) {
+        requestCameraMode(playerRecord->value, playerIndex, 0);
     } else {
-        requestCameraMode(record->override, player, 0);
-        record->override = NO_OVERRIDE;
+        requestCameraMode(playerRecord->override, playerIndex, 0);
+        playerRecord->override = NO_OVERRIDE;
     }
-    record++;
-    player++;
+    playerRecord++;
+    playerIndex++;
 check:
-    if (player < getSceneEntryCount())
+    if (playerIndex < getSceneEntryCount())
         goto loop;
 
     updateTimedOverlayState();
