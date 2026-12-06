@@ -54,7 +54,7 @@ extern void *constructRingSetController(void *);
 extern void initInlineItemList(void *);
 extern void **appendToPtrVec(void *, void **);
 extern void registerSceneObjects(void);
-extern void fn_8016C328(void *);
+extern void loadRingSetConfig(void *);
 extern s32 fn_80207848(void *, s32);
 extern char lbl_80330990[];
 extern s32 gRingChallengeMaster;
@@ -498,7 +498,7 @@ extern "C" void *createRingChallengeMaster(void *setup) {
             appendToPtrVec(master + 4, &entry);
         }
         registerSceneObjects();
-        fn_8016C328(master + 0x30);
+        loadRingSetConfig(master + 0x30);
         *(s32 *)(master + 0x98) = 0;
         *(u8 *)(master + 0x9C) = 1;
         *(f32 *)(master + 0xA0) = -100.0f;
@@ -667,7 +667,7 @@ void *fn_8016C29C(void *obj, int shouldDelete) {
 #pragma ppc_psq_save off
 #pragma paired_single off
 #pragma opt_common_subs off
-extern "C" void fn_8016C328(void *arg0) {
+extern "C" void loadRingSetConfig(void *arg0) {
     class Cfg {
     public:
         virtual void s8();
@@ -1050,7 +1050,7 @@ extern "C" s32 fn_8016CDF8(void *unused, void *namedObject) {
 }
 #pragma cplusplus reset
 /* Store a float field at +4 of the given object; callers use it to record the
- * "time_limit" read from the results config (see fn_8016C328). */
+ * "time_limit" read from the results config (see loadRingSetConfig). */
 void fn_8016CE94(void *object, f32 value) {
     *(f32 *)((u8 *)object + 4) = value;
 }
