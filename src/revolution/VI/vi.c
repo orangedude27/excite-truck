@@ -338,7 +338,7 @@ void fn_80039CE0(void);
 void fn_8005BAEC(u8);
 void fn_8005CB70(void);
 
-extern u32 lbl_8037B5B0;
+extern u8 lbl_8037B5B0[0x30];
 
 #pragma dont_inline on
 void fn_80058A60(s16 intr, OSContext *context)
