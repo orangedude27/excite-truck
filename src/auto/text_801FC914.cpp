@@ -454,7 +454,7 @@ extern "C" void fn_801FCFC8(void *obj) {
     }
 }
 extern float lbl_80563030;
-extern "C" void fn_801FD024(void* arg0, void* arg1) {
+extern "C" void initPathProp(void* arg0, void* arg1) {
     char* dst = (char*)arg0;
     float initial = lbl_80563034;
     *(void**)(dst + 4) = arg1;
@@ -1480,7 +1480,7 @@ extern const char lbl_8033B84C[];
 extern "C" int stricmp(const char*, const char*);
 extern "C" int fn_80129D18(int, int = 0);
 void initSpawnedDrone(void*, void*);
-void fn_801FD024(void*, void*);
+void initPathProp(void*, void*);
 /* Take one object out of the named drone pool in the global pool table: pick a
    random unused entry, move it onto the pool's in-use list, and initialize it.
    Panics if no pool has that name. Counterpart of releaseDroneToPool. */
@@ -1596,7 +1596,7 @@ found:
             p[3] = p[4];
         }
         pool->unusedCount -= 1;
-        fn_801FD024(selected, arg0);
+        initPathProp(selected, arg0);
         int c2 = pool->inUseCount;
         pool->inUse[c2] = selected;
         pool->inUseCount = c2 + 1;
