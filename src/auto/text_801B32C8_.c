@@ -709,7 +709,7 @@ s32 fn_801B3FD0(void) {
 }
 
 extern char sSoundPoolEmptyMsg[];
-extern u8 lbl_80335D74[];
+extern u8 sSoundPoolTag[];
 extern void Abend_Panic(const char*, ...);
 extern void* operatorNewArray(s32, void*);
 void buildSoundPools(void *arg0) {
@@ -733,7 +733,7 @@ void buildSoundPools(void *arg0) {
         if (n < 1) {
             Abend_Panic(sSoundPoolEmptyMsg, g);
         }
-        out->p = (Ent801B3FD8 *)operatorNewArray(n * 8, lbl_80335D74);
+        out->p = (Ent801B3FD8 *)operatorNewArray(n * 8, sSoundPoolTag);
         out->n = n;
         out->z = 0;
         for (i = 0; i < n; i++) {
