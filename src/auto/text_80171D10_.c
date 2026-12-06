@@ -949,7 +949,7 @@ extern "C" void *destroyCrushMaster(CrushMaster *self, int deleteFlag) {
     return self;
 }
 
-extern "C" void fn_80173424(CrushRoundState *round) {
+extern "C" void resetCrushRound(CrushRoundState *round) {
     /* Put the crush-mode round state (CrushMaster + 0x1AC) back to its idle
        values: state 0, timer -1.0, counters cleared, every animation cue of the
        round's DSA player deactivated and all six of its sounds stopped. */
@@ -2811,7 +2811,7 @@ extern float lbl_80561AA4, lbl_80561AA8, lbl_80561AAC, lbl_80561AB0;
     if (animPlayer) animPlayer = fn_802ADDD8(animPlayer, 1);
     *(void **)(crush + 0x1B8) = animPlayer;
     ((void (*)(void *))fn_8017353C)(crush + 0x1AC);
-    ((void (*)(void *))fn_80173424)(crush + 0x1AC);
+    ((void (*)(void *))resetCrushRound)(crush + 0x1AC);
     Abend_Log((void *)(labels + 0x2F0), *(float *)(crush + 0x1A4),
         lbl_8043038C[0] / lbl_80561A98, lbl_8043038C[1] / lbl_80561A98,
         lbl_8043038C[2], lbl_8043038C[3]);
