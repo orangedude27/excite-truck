@@ -2461,8 +2461,8 @@ increment:
     return -1;
 }
 
-/* Destructor of an ebi UI record entry: installs the destructor's vtable, drops the list
- * selection if it pointed here, takes the entry out of the live-entry list (the last entry
+/* Destructor of an ebi UI record entry: installs the destructor's vtable, clears the list
+ * selection if it pointed here, removes the entry from the live-entry list (the last entry
  * moves into its slot), resets the entry's flags and, when shouldFree is positive, frees
  * the entry itself. */
 void *destroyEbiRecordEntry(struct EbiListItem *entry, int shouldFree) {
