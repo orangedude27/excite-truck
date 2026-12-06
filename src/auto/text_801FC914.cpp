@@ -1362,9 +1362,10 @@ extern const char sFinishKey[7];
 extern "C" void* fn_802AE414(int);
 extern "C" char* strncpy(char*, const char*, unsigned long);
 #pragma use_lmw_stmw off
-extern "C" int fillPathSpawnEntry(void *unused, void *outRec) {
-    // Look up an object by ID from outRec, read its name and configuration fields
-    // (including optional float parameters when type == 1), and write them into outRec.
+extern "C" int fillPathSpawnEntry(void *spawners, void *entry) {
+    // Fill one PathSpawnEntry (poolName, spawn mode, end behavior, and the
+    // timed-mode delay range) of the spawner container from the trkef record
+    // its source points at; panics when the record has no trkef entry.
     struct Obj {
         virtual void v0();
         virtual void v1();
@@ -1387,25 +1388,25 @@ extern "C" int fillPathSpawnEntry(void *unused, void *outRec) {
         virtual void v18();
         virtual unsigned short getUshort(const char *, const char *);
     };
-    const char *base = sLinearPathTMHName;
-    const char *strA = base + 0xA0;
-    const char *strB = base + 0xB0;
-    Obj *obj = (Obj *)fn_802AE414(*(int *)outRec);
+    const char *base = sLinearPathTMHName; /* property names follow this name string in .data */
+    const char *initPropName = base + 0xA0;  /* "init" */
+    const char *loopPropName = base + 0xB0;  /* "loop" */
+    Obj *obj = (Obj *)fn_802AE414(*(int *)entry);
     if (obj == 0) {
-        Abend_Panic(base + 0xC8);
+        Abend_Panic(base + 0xC8); /* "path: hermite paths must have an entry in some trkef file" */
     }
-    strncpy((char *)outRec + 4, obj->getName(sPoolKey), 0x10);
-    *((char *)outRec + 0x13) = 0;
-    *(unsigned short *)((char *)outRec + 0x14) = obj->getUshort(sStartKey, strA);
-    *(unsigned short *)((char *)outRec + 0x16) = obj->getUshort(sFinishKey, strB);
-    if (*(unsigned short *)((char *)outRec + 0x14) == 1) {
-        float val;
+    strncpy((char *)entry + 4, obj->getName(sPoolKey), 0x10);
+    *((char *)entry + 0x13) = 0;
+    *(unsigned short *)((char *)entry + 0x14) = obj->getUshort(sStartKey, initPropName);
+    *(unsigned short *)((char *)entry + 0x16) = obj->getUshort(sFinishKey, loopPropName);
+    if (*(unsigned short *)((char *)entry + 0x14) == 1) {
+        float intervalMax;
         float zero;
-        *(float *)((char *)outRec + 0x18) = obj->getFloat(base + 0x104);
-        val = obj->getFloat(base + 0x114);
+        *(float *)((char *)entry + 0x18) = obj->getFloat(base + 0x104); /* "interval_min" */
+        intervalMax = obj->getFloat(base + 0x114); /* "interval_max" */
         zero = lbl_80563034;
-        *(float *)((char *)outRec + 0x1C) = val;
-        *(float *)((char *)outRec + 0x20) = zero;
+        *(float *)((char *)entry + 0x1C) = intervalMax;
+        *(float *)((char *)entry + 0x20) = zero;
     }
 }
 extern "C" void* fn_801FE9A8(void* object, int shouldDelete) {
