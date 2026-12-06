@@ -860,7 +860,7 @@ void fn_80194170(void *controller, float input) {
 #undef MIN_LEVEL
 #undef MAX_LEVEL
 }
-static inline int fn_801941A8_signbit(float x) { /* MSL __signbitf() */
+static inline int signBit(float x) { /* MSL __signbitf() */
     return (int)(*(int *)&x & 0x80000000);
 }
 #pragma scheduling invalid_target
@@ -3374,66 +3374,97 @@ extern "C" void recordTruckTargetHit(void *arg0, int arg1, float farg0, float fa
 extern float lbl_8055A48C, lbl_80562194, lbl_8056227C, lbl_80562280, lbl_80562140, lbl_80562144, lbl_805621A4, lbl_8056215C, lbl_80562284, lbl_80562288, lbl_80562268, lbl_80562274, lbl_8056228C;
 extern void fn_8019315C(void *, int);
 extern int fn_8019309C(void *, int, signed char);
+#pragma cplusplus on
 void fn_80197BD0(void *arg0, void *arg1)
 {
   float f31 = lbl_8055A488;
-  float f30;
-  float __repair_f30_1;
-  float f5;
-  float f6;
-  float f4;
-  float f3;
-  float f2;
-  float f1;
+  float f30 = 1.1f * lbl_8055A48C;
   int done = 1;
-  int i;
-  int special;
-  int cmp;
-  void *p;
-  f30 = 1.1f * lbl_8055A48C;
+
   if (*((u8 *) (((char *) arg0) + 0xfc)))
   {
-    if (((*((float *) (((char *) arg0) + 0xec))) < lbl_8056227C) || ((*((int *) (((char *) arg0) + 0x100))) > 1))
+    if (((*((float *) (((char *) arg0) + 0xec))) < 4.0f) || ((*((int *) (((char *) arg0) + 0x100))) > 1))
     {
+      int i;
+      void *p;
+      int special;
+      int cmp;
+      float diff;
+float __repair_diff_1;
+      float curX;
+      float lerpWidth;
+      float temp;
+      float absDiff;
+      float limit;
+
       fn_8019315C(arg0, *((int *) (((char *) arg0) + 0x114)));
-      i = *((int *) (((char *) arg0) + 0x114)); p = lbl_804349C0[i];
-      f5 = f31 + (((float) __fabs((double) (*((float *) (((char *) arg0) + 0x104))))) * (f30 - f31));
+      i = *((int *) (((char *) arg0) + 0x114));
+      p = lbl_804349C0[i];
+      lerpWidth = f31 + (((float) __fabs((double) (*((float *) (((char *) arg0) + 0x104))))) * (f30 - f31));
       special = p && ((*((int *) (((char *) arg0) + 0x290))) == (*((int *) (((char *) p) + 0x114))));
-      f4 = *((float *) (((char *) arg0) + 0xf8)); f6 = f4 - (*((float *) (((char *) arg0) + 0x108)));
-      cmp = ((float) __fabs((double) f4)) > ((*((float *) (((char *) arg0) + 0x274))) - (lbl_80562280 * ((0, lbl_8055A488 + f5))));
-      if ((cmp && (((*((int *) (&f4))) & ((int) 0x80000000U)) != ((*((int *) (&f6))) & ((int) 0x80000000U)))) && (!special))
+      curX = *((float *) (((char *) arg0) + 0xf8));
+      temp = *((float *) (((char *) arg0) + 0x108));
+      diff = curX - temp;
+      cmp = ((float) __fabs((double) curX)) > ((*((float *) (((char *) arg0) + 0x274))) - (0.6f * (lbl_8055A488 + lerpWidth)));
+      if (cmp)
       {
-        f6 = (f4 > lbl_80562144) ? (lbl_80562140) : (lbl_805621A4);
-      }
-      if ((((*((int *) (((char *) arg0) + 0x114))) != (*((int *) (((char *) arg0) + 0x118)))) || ((*((float *) (((char *) arg0) + 0xec))) > lbl_80562194)) != 0)
-      {
-        *((float *) (((char *) arg0) + 0x10c)) = f6; f3 = (float) __fabs((double) f6); __repair_f30_1 = lbl_80562284 + (lbl_8056215C * (f5 + f31));
-        if (f3 < __repair_f30_1)
+        float s2;
+        float s1;
+        s1 = curX;
+        s2 = diff;
+        if ((((*((int *) (&s1))) & ((int) 0x80000000U)) != ((*((int *) (&s2))) & ((int) 0x80000000U))) && (!special))
         {
-          float f7;
-          f7 = *((float *) (((char *) arg0) + 0xcc));
-          cmp = ((*((u8 *) (((char *) arg0) + 0x9c))) || (*((u8 *) (((char *) arg0) + 0x74))));
-          if (cmp && (((*((int *) (&f6))) & ((int) 0x80000000U)) != ((*((int *) (&f7))) & ((int) 0x80000000U))))
+          __repair_diff_1 = (curX > 0.0f) ? 1.0f : -1.0f;
+        }
+      }
+      if ((((*((int *) (((char *) arg0) + 0x114))) != (*((int *) (((char *) arg0) + 0x118)))) || ((*((float *) (((char *) arg0) + 0xec))) > 1.1f)) != 0)
+      {
+        *((float *) (((char *) arg0) + 0x10c)) = __repair_diff_1;
+      }
+      absDiff = (float) __fabs((double) __repair_diff_1);
+      limit = 0.915f + (0.5f * (lerpWidth + lbl_8055A488));
+      if (absDiff < limit)
+      {
+        float d54;
+        float sign;
+        float targetX;
+        float t;
+        float baseX;
+        float u;
+        float curBlend;
+
+        if (((*((u8 *) (((char *) arg0) + 0x9c))) || (*((u8 *) (((char *) arg0) + 0x74)))) != 0)
+        {
+          float s3 = __repair_diff_1;
+          float s4 = *((float *) (((char *) arg0) + 0xcc));
+          if (((*((int *) (&s4))) & ((int) 0x80000000U)) != ((*((int *) (&s3))) & ((int) 0x80000000U)))
           {
             fn_8019309C(arg0, *((int *) (((char *) arg0) + 0xdc)), 0);
           }
-          f1 = ((*((float *) (((char *) arg0) + 0x10c))) > lbl_80562144) ? (lbl_80562140) : (lbl_805621A4);
-          f2 = ((*((float *) (((char *) arg0) + 0x54))) - lbl_80562144) / ((*((float *) (((char *) arg0) + 0xec))) - lbl_80562144);
-          f2 = (lbl_80562140 < f2) ? (lbl_80562140) : (f2);
-          f2 = (f2 > lbl_80562144) ? (f2) : (lbl_80562144);
-          f3 = *((float *) (((char *) arg0) + 0x278)); f4 = ((*((float *) (((char *) arg0) + 0xec))) - lbl_8056227C) / lbl_80562288;
-          *((float *) (((char *) arg0) + 0xf4)) = f3 + (f2 * (((*((float *) (((char *) arg0) + 0xf8))) - (__repair_f30_1 * f1)) - f3));
-          f4 = (lbl_80562140 < f4) ? (lbl_80562140) : (f4);
-          f4 = (f4 > lbl_80562144) ? (f4) : (lbl_80562144);
-          f2 = f4 * lbl_80562140; f3 = *((float *) (((char *) arg0) + 0xf0)); f1 = (lbl_80562144 + f2) - f3;
-          *((float *) (((char *) arg0) + 0xf0)) = f3 + (lbl_8056215C * f1);
-          if (!((int (*)(void *, int)) fn_80193184)(arg0, *((int *) (((char *) arg0) + 0x114))))
-          {
-            f4 = *((float *) (((char *) arg1) + 8)); f3 = (*((float *) (((char *) arg0) + 0x270))) + (*((float *) (((char *) arg0) + 0x110)));
-            *((float *) (((char *) arg1) + 8)) = f4 + ((*((float *) (((char *) arg0) + 0xf0))) * ((f3 + ((lbl_80562268 / (*((int *) (((char *) arg0) + 0x100)))) * (f4 - f3))) - f4));
-          }
-          done = 0;
         }
+        d54 = *((float *) (((char *) arg0) + 0x54));
+        sign = ((*((float *) (((char *) arg0) + 0x10c))) > 0.0f) ? 1.0f : -1.0f;
+        targetX = (*((float *) (((char *) arg0) + 0xf8))) - (limit * sign);
+        t = (d54 - lbl_80562144) / ((*((float *) (((char *) arg0) + 0xec))) - lbl_80562144);
+        baseX = *((float *) (((char *) arg0) + 0x278));
+        t = (1.0f < t) ? 1.0f : t;
+        t = (t > 0.0f) ? t : 0.0f;
+        *((float *) (((char *) arg0) + 0xf4)) = baseX + (t * (targetX - baseX));
+        u = ((*((float *) (((char *) arg0) + 0xec))) - 4.0f) / -3.3f;
+        u = (1.0f < u) ? 1.0f : u;
+        u = (u > 0.0f) ? u : 0.0f;
+        curBlend = *((float *) (((char *) arg0) + 0xf0));
+        *((float *) (((char *) arg0) + 0xf0)) = curBlend + (0.5f * ((lbl_80562144 + (u * lbl_80562140)) - curBlend));
+        if (!((int (*)(void *, int)) fn_80193184)(arg0, *((int *) (((char *) arg0) + 0x114))))
+        {
+          float z = *((float *) (((char *) arg1) + 8));
+          float b;
+          float targetZ;
+          targetZ = (*((float *) (((char *) arg0) + 0x270))) + (*((float *) (((char *) arg0) + 0x110)));
+          b = *((float *) (((char *) arg0) + 0xf0));
+          *((float *) (((char *) arg1) + 8)) = z + (b * ((targetZ + ((0.9f / (*((int *) (((char *) arg0) + 0x100)))) * (z - targetZ))) - z));
+        }
+        done = 0;
       }
     }
   }
@@ -3442,28 +3473,45 @@ void fn_80197BD0(void *arg0, void *arg1)
     *((int *) (((char *) arg0) + 0x114)) = -1;
     *((int *) (((char *) arg0) + 0x118)) = -1;
   }
-  f4 = *((float *) (((char *) arg0) + 0xf0));
-  if (f4 > lbl_80562274)
+
   {
-    union V2 { float f[2]; double d; };
-    union V2 t; union V2 r; union V2 q; union V2 *v;
-    f5 = *((float *) (((char *) arg0) + 0xf4));
-    *((u8 *) (((char *) arg0) + 0x250)) = 1;
-    t.f[0] = (*((float *) (((char *) arg0) + 0x48))) + ((*((float *) (((char *) arg0) + 0x58))) * f5);
-    t.f[1] = (*((float *) (((char *) arg0) + 0x4c))) + ((*((float *) (((char *) arg0) + 0x5c))) * f5);
-    v = (union V2 *) arg1;
-    r.f[0] = v->f[0] + (f4 * (t.f[0] - v->f[0]));
-    r.f[1] = v->f[1] + (f4 * (t.f[1] - v->f[1]));
-    q.d = r.d;
-    *((float *) arg1) = q.f[0];
-    *((float *) (((char *) arg1) + 4)) = q.f[1];
+    float blend = *((float *) (((char *) arg0) + 0xf0));
+    if (blend > 0.05f)
+    {
+      union V2 { float f[2]; double d; };
+      union V2 t;
+      union V2 q;
+      union V2 r;
+      union V2 *v;
+      float dist = *((float *) (((char *) arg0) + 0xf4));
+      float ty;
+      float tx;
+      *((u8 *) (((char *) arg0) + 0x250)) = 1;
+      tx = (*((float *) (((char *) arg0) + 0x48))) + ((*((float *) (((char *) arg0) + 0x58))) * dist);
+      ty = (*((float *) (((char *) arg0) + 0x4c))) + ((*((float *) (((char *) arg0) + 0x5c))) * dist);
+      t.f[1] = ty;
+      t.f[0] = tx;
+      v = (union V2 *) arg1;
+      {
+        float vx = v->f[0];
+        float vy = v->f[1];
+        float ry = vy + (blend * (t.f[1] - vy));
+        float rx = vx + (blend * (t.f[0] - vx));
+        r.f[0] = rx;
+        r.f[1] = ry;
+      }
+      q.d = r.d;
+      *((float *) arg1) = q.f[0];
+      *((float *) (((char *) arg1) + 4)) = q.f[1];
+    }
   }
+
   if (done)
   {
-    *((float *) (((char *) arg0) + 0xf0)) *= lbl_8056228C;
+    *((float *) (((char *) arg0) + 0xf0)) *= 0.972196f;
   }
 }
-
+#pragma cplusplus reset
 extern float lbl_80562184, lbl_80562290, lbl_80562294;
 extern float lbl_8055A48C;
 extern void fn_8019813C(void *, void *, float, float);
