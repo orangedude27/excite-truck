@@ -960,7 +960,7 @@ void* fn_80178CA4(void) {
 }
 
 #pragma use_lmw_stmw off
-void fn_80178CAC(void *carA, void *carB)
+void swapCarStatePairTmp(void *carA, void *carB)
 {
   /* Swap two cars: repoint any of the four camera subjects that track either car,
    * then exchange the two car data objects' fields at +0x1F0, +0x10 and +0x270C
@@ -1140,7 +1140,7 @@ int __repair_result_value;
     fn_801CEC80(); fn_80181F30(); fn_801DE0A4();
     __AXFXGetLfoSinTable_801769CC(); fn_801B2024(); PumpSystemTasks();
     fn_801C4AD0(); fn_8020C41C(); fn_8026B644(); fn_801C1B9C();
-    fn_801D21C0(); __AXDSPInitCallback_801D32D0(); fn_801D9284();
+    fn_801D21C0(); __AXDSPInitCallback_801D32D0(); initTerrainMorphSystem();
     fn_801D4734(); fn_801CB2D8(); fn_801DEC18(); PumpSystemTasks();
     fn_801E0710(); fn_801B8318(); fn_801FA978();
 
