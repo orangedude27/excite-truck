@@ -112,7 +112,7 @@ enum DrTexFormat {
     DRTEX_C8 = 0x41,        /* GX_TF_C8,   drCreatePaletteTexture */
     DRTEX_CMPR = 0x42,      /* GX_TF_CMPR, drCreateCmprTexture, no alpha */
     DRTEX_CMPR_A = 0x43,    /* GX_TF_CMPR, drCreateCmprTexture, alpha block */
-    DRTEX_CMPR_I4 = 0x44,   /* fn_802D8C00: CMPR + a second I4 texture */
+    DRTEX_CMPR_I4 = 0x44,   /* drCreateCmprI4Texture: CMPR + a second I4 texture */
     DRTEX_RGB565 = 0x45,    /* GX_TF_RGB565, drCreateLinearTexture/drCreateColorTexture */
     DRTEX_RGB5A3 = 0x46,    /* GX_TF_RGB5A3, drCreateLinearTexture */
     DRTEX_RGBA8 = 0x47,     /* GX_TF_RGBA8,  drCreateColorTexture */
@@ -872,7 +872,7 @@ else if (kind == 0x41 || kind == 1) fn_802D86BC(arg0,arg1);
 extern void *drCreatePaletteTexture(void *, void *);
 extern void *drCreateLinearTexture(void *, void *);
 extern void *drCreateCmprTexture(void *, void *);
-extern void *fn_802D8C00(void *, void *);
+extern void *drCreateCmprI4Texture(void *, void *);
 extern void fn_802D9340(void *);
 extern char lbl_8034C5C8[];
 extern void *drCreateColorTexture(void *, void *);
@@ -918,7 +918,7 @@ build_cmpr:
     texture = drCreateCmprTexture((void *)source, name);
     goto done;
 build_cmpr_i4:
-    texture = fn_802D8C00((void *)source, name);
+    texture = drCreateCmprI4Texture((void *)source, name);
     goto done;
 build_rgba:
     texture = drCreateColorTexture((void *)source, name);
@@ -1274,7 +1274,7 @@ extern double lbl_80565020;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void *fn_802D8C00(void *arg0, void *arg1)
+void *drCreateCmprI4Texture(void *arg0, void *arg1)
 {
   void *obj;
   int w;
