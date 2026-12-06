@@ -65,7 +65,7 @@ s32 sProbeChan = 32;
 u32 lbl_80558F78 = PAD_CHAN0_BIT | PAD_CHAN1_BIT | PAD_CHAN2_BIT | PAD_CHAN3_BIT;
 static u32 sPadConfig = 0x00000300;
 u32 sPadSpec = 5;
-void (*lbl_80558F84)(s32 chan, PADStatus* status, u32 data[2]) = fn_80056D5C;
+void (*sMakeStatusFn)(s32 chan, PADStatus* status, u32 data[2]) = fn_80056D5C;
 char lbl_80558F88[4] = "A";
 char lbl_80558F8C[4] = "B";
 
@@ -315,16 +315,16 @@ BOOL fn_800569D0(void) {
         __PADSpec = 0;
         switch (spec) {
         case 0:
-            lbl_80558F84 = SPEC0_MakeStatus;
+            sMakeStatusFn = SPEC0_MakeStatus;
             break;
         case 1:
-            lbl_80558F84 = SPEC1_MakeStatus;
+            sMakeStatusFn = SPEC1_MakeStatus;
             break;
         case 2:
         case 3:
         case 4:
         case 5:
-            lbl_80558F84 = fn_80056D5C;
+            sMakeStatusFn = fn_80056D5C;
             break;
         }
         sPadSpec = spec;
