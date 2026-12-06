@@ -940,71 +940,33 @@ extern "C" void* fn_80157A98(void* object, s32 shouldFree) {
 #pragma small_data off
 extern "C" void* fn_80157B00(void* arg0, s32 arg1, s32 arg2) {
     extern char lbl_8032EDD4[];
-    u8* ptr=(u8*)arg0+0x14;
-    *(void**)((u8*)arg0+8)=ptr; *(void**)arg0=&lbl_8032F2BC;
-    *(s32*)((u8*)arg0+0x10)=10; *(s32*)((u8*)arg0+0xC)=0;
-    do { memset(ptr,0,4); ptr+=0x38; } while(ptr<(u8*)arg0+0x244);
-    f32 z0 = lbl_80561754;
-    *(s32*)((u8*)arg0+4)=arg2; *(s32*)((u8*)arg0+0xC)=0;
-    *(void**)arg0=&lbl_8032EDD4[0];
-    *(s32*)((u8*)arg0+0x244)=arg1; *(s32*)((u8*)arg0+0x248)=0;
-    *(f32*)((u8*)arg0+0x24C)=z0;
-    u8* q=(u8*)arg0+0x254;
-    u8* end=(u8*)arg0+0x28C;
-    if (q<end) {
-        u8* r6=(u8*)arg0+0x254;
-        s32 dist=end-r6;
-        s32 r8=dist+7;
-        s32 r9=r8/8;
-        s32 r10=r9+1;
-        u8* r4=(u8*)arg0+0x24C;
-        if (r10>8) {
-            s32 v3=0, v6=0;
-            if (r6<=end) {
-                s32 v7=1;
-                if (!((u32)dist & 0x80000000) && ((u32)r8 & 0x80000000)) v7=0;
-                if (v7!=0) v6=1;
-            }
-            if (v6!=0) {
-                s32 s9=r9 & 0x80000000;
-                s32 v6b=1;
-                if (s9==0 && s9!=(s32)(r10 & 0x80000000)) v6b=0;
-                if (v6b!=0) v3=1;
-            }
-            if (v3!=0) {
-                f32 z1 = lbl_80561754;
-                u32 ctr=(u32)((r4+0x3F)-q)>>6;
-                if (q<r4) {
-                    do {
-                        *(f32*)(q+0)=z1; *(f32*)(q+8)=z1;
-                        *(f32*)(q+0x10)=z1; *(f32*)(q+0x18)=z1;
-                        *(f32*)(q+0x20)=z1; *(f32*)(q+0x28)=z1;
-                        *(f32*)(q+0x30)=z1; *(f32*)(q+0x38)=z1;
-                        q+=0x40; ctr-=1;
-                    } while (ctr!=0);
-                }
-            }
-        }
-        f32 z2 = lbl_80561754;
-        u8* end2=(u8*)arg0+0x28C;
-        u32 ctr2=(u32)((end2+7)-q)>>3;
-        if (q<end2) {
-            do { *(f32*)q=z2; q+=8; ctr2-=1; } while (ctr2!=0);
-        }
+    u8* ptr = (u8*)arg0 + 0x14;
+    *(void**)((u8*)arg0 + 8) = ptr;
+    *(void**)arg0 = &lbl_8032F2BC;
+    *(s32*)((u8*)arg0 + 0x10) = 10;
+    *(s32*)((u8*)arg0 + 0xC) = 0;
+    do {
+        memset(ptr, 0, 4);
+        ptr += 0x38;
+    } while (ptr < (u8*)arg0 + 0x244);
+    *(s32*)((u8*)arg0 + 4) = arg2;
+    *(s32*)((u8*)arg0 + 0xC) = 0;
+    *(s32*)((u8*)arg0 + 0x244) = arg1;
+    *(s32*)((u8*)arg0 + 0x248) = 0;
+    *(void**)arg0 = &lbl_8032EDD4[0];
+    struct Elem { f32 x; f32 y; };
+    Elem* q = (Elem*)((u8*)arg0 + 0x24C);
+    do {
+        q->x = 0.0f;
+        q++;
+    } while (q < (Elem*)((u8*)arg0 + 0x28C));
+    *(s32*)((u8*)arg0 + 0x298) = arg2;
+    *(f32*)((u8*)arg0 + 0x290) = 0.0f;
+    *(f32*)((u8*)arg0 + 0x28C) = 0.0f;
+    *(u8*)((u8*)arg0 + 0x294) = 0;
+    for (int i = 0; i < 8; i++) {
+        ((Elem*)((u8*)arg0 + 0x24C))[i].x = 0.0f;
     }
-    f32 z3 = lbl_80561754;
-    *(s32*)((u8*)arg0+0x298)=arg2;
-    *(f32*)((u8*)arg0+0x290)=z3;
-    *(f32*)((u8*)arg0+0x28C)=z3;
-    *(u8*)((u8*)arg0+0x294)=0;
-    *(f32*)((u8*)arg0+0x24C)=z3;
-    *(f32*)((u8*)arg0+0x254)=z3;
-    *(f32*)((u8*)arg0+0x25C)=z3;
-    *(f32*)((u8*)arg0+0x264)=z3;
-    *(f32*)((u8*)arg0+0x26C)=z3;
-    *(f32*)((u8*)arg0+0x274)=z3;
-    *(f32*)((u8*)arg0+0x27C)=z3;
-    *(f32*)((u8*)arg0+0x284)=z3;
     return arg0;
 }
 extern "C" void* fn_80157CF0(void* arg0, s32 arg1, s32 arg2);
@@ -2375,97 +2337,42 @@ extern f32 lbl_8055A02C;
 extern f32 lbl_80561788;
 extern f32 lbl_805617B4;
 #pragma scheduling invalid_target
-extern "C" void fn_8015A5E0(void *arg0, void *arg1, s32 arg2, u32 arg3)
-{
-  u8 *base;
-  s32 found;
-  u8 *p;
-  u8 *q;
-  s32 i;
-  f32 now;
-  f32 tol;
-  f32 lim;
-  if (!((*((f32 *) (((u8 *) arg1) + 0x25d4))) > (lbl_805617B4 * lbl_8055A02C)))
-  {
-    return;
-  }
-  if (arg2 != 0x3eb)
-  {
-    return;
-  }
-  if (*(((u8 *) arg0) + 0x2d1))
-  {
-    return;
-  }
-  lim = lbl_80561788;
-  tol = lbl_80558DC4[0];
-  now = sCurrentGameTime;
-  base = ((u8 *) arg0) + 0x26c;
-  found = 0;
-  p = base;
-  for (i = 0; i < 2; i++)
-  {
-    if (((f32) __fabs((*((f32 *) (p + 0x4))) - now)) <= tol)
-    {
-      found = 1;
+extern "C" void fn_8015A5E0(void *arg0, void *arg1, s32 arg2, u32 arg3) {
+    if (!(*(f32*)((u8*)arg1 + 0x25d4) > (lbl_805617B4 * lbl_8055A02C))) {
+        return;
     }
-    if (((*((u32 *) p)) == arg3) && ((now - (*((f32 *) (p + 0x4)))) < lim))
-    {
-      return;
+    if (arg2 != 0x3eb) {
+        return;
     }
-    if (((f32) __fabs((*((f32 *) (p + 0x10))) - now)) <= tol)
-    {
-      found = 1;
+    if (*((u8*)arg0 + 0x2d1)) {
+        return;
     }
-    if (((*((u32 *) (p + 0xc))) == arg3) && ((now - (*((f32 *) (p + 0x10)))) < lim))
-    {
-      return;
+    f32 now = sCurrentGameTime;
+    struct Slot {
+        u32 id;
+        f32 time;
+        u8 flag;
+    };
+    Slot* slots = (Slot*)((u8*)arg0 + 0x26c);
+    s32 found = 0;
+    for (s32 i = 0; i < 8; i++) {
+        if ((f32)__fabs(slots[i].time - now) <= lbl_80558DC4[0]) {
+            found = 1;
+        }
+        u32 id = slots[i].id;
+        if (id == arg3 && (now - slots[i].time) < lbl_80561788) {
+            return;
+        }
     }
-    if (((f32) __fabs((*((f32 *) (p + 0x1c))) - now)) <= tol)
-    {
-      found = 1;
+    Slot* best = 0;
+    for (s32 i = 0; i < 8; i++) {
+        if (best == 0 || slots[i].time < best->time) {
+            best = &slots[i];
+        }
     }
-    if (((*((u32 *) (p + 0x18))) == arg3) && ((now - (*((f32 *) (p + 0x1c)))) < lim))
-    {
-      return;
-    }
-    if (((f32) __fabs((*((f32 *) (p + 0x28))) - now)) <= tol)
-    {
-      found = 1;
-    }
-    if (((*((u32 *) (p + 0x24))) == arg3) && ((now - (*((f32 *) (p + 0x28)))) < lim))
-    {
-      return;
-    }
-    p += 0x30;
-  }
-
-  p = 0;
-  q = base;
-  for (i = 0; i < 2; i++)
-  {
-    if ((p == 0) || ((*((f32 *) (q + 0x4))) < (*((f32 *) (p + 0x4)))))
-    {
-      p = q;
-    }
-    if ((p == 0) || ((double) ((*((f32 *) (q + 0x10))) < ((0, *((f32 *) (p + 0x4)))))))
-    {
-      p = q + 0xc;
-    }
-    if ((p == 0) || ((*((f32 *) (q + 0x1c))) < (*((f32 *) (p + 0x4)))))
-    {
-      p = q + 0x18;
-    }
-    if ((p == 0) || ((*((f32 *) (q + 0x28))) < (*((f32 *) (p + 0x4)))))
-    {
-      p = q + 0x24;
-    }
-    q += 0x30;
-  }
-
-  *((f32 *) (p + 0x4)) = now;
-  p[8] = found;
-  *((u32 *) p) = arg3;
+    best->time = now;
+    best->flag = found;
+    best->id = arg3;
 }
 // lbl_80558DC4 is the "has this float moved at all" tolerance; sCurrentGameTime is
 // the running game clock, saved here as the tracker's start time.
