@@ -182,7 +182,7 @@ void clearCameraSlotTable(void) {
 #pragma use_lmw_stmw off
 #pragma small_data off
 #pragma scheduling invalid_target
-void buildCameraSlotTable(void *context, int options) {
+/* Rebuild the camera slot table: one cameraSlotTable slot per cameraRegionDef, filling aim floats via computeCameraSlotAim when debugOptions bit 8 is set; keeps one fallback slot when no regions exist. */ void buildCameraSlotTable(void *camera, int debugOptions) {
     /* Rebuild the camera slot table: clear it, then point one 0x1C-byte slot of cameraSlotTable
        at each of the cameraRegionCount 0x60-byte cameraRegionDefs (filling each slot's aim
        floats via computeCameraSlotAim and setting cameraDebugFlag when bit 8 of options is
@@ -193,9 +193,9 @@ void buildCameraSlotTable(void *context, int options) {
     extern int cameraRegionCount;
     extern unsigned char cameraDebugFlag;
     extern void computeCameraSlotAim(void *, void *);
-    register char *table;
+    register char *slotTable;
     register char *strings = lbl_80346B00;
-    register char *record;
+    register char *region;
     register unsigned char printDetails;
     int recordCount;
 
@@ -203,29 +203,29 @@ void buildCameraSlotTable(void *context, int options) {
     recordCount = cameraRegionCount;
     if (recordCount == 0)
         return;
-    printDetails = (options >> 8) & 1;
+    printDetails = (debugOptions >> 8) & 1;
     cameraDebugFlag = printDetails;
     DBPrintf_80270B00(strings + 0x1E0, recordCount);
-    record = cameraRegionDefs;
-    table = cameraSlotTable;
-    options = 0;
-    while (options < cameraRegionCount) {
+    region = cameraRegionDefs;
+    slotTable = cameraSlotTable;
+    debugOptions = 0;
+    while (debugOptions < cameraRegionCount) {
         char *slot;
-        DBPrintf_80270B00(strings + 0x1F8, options);
+        DBPrintf_80270B00(strings + 0x1F8, debugOptions);
         DBPrintf_80270B00(strings + 0x208);
-        *(char **)(table + cameraSlotCount * 0x1C) = record;
-        slot = table + cameraSlotCount * 0x1C;
+        *(char **)(slotTable + cameraSlotCount * 0x1C) = region;
+        slot = slotTable + cameraSlotCount * 0x1C;
         if (printDetails != 0)
-            computeCameraSlotAim(slot, context);
-        record += 0x60;
-        options++;
+            computeCameraSlotAim(slot, camera);
+        region += 0x60;
+        debugOptions++;
         cameraSlotCount++;
     }
     if (cameraSlotCount == 0) {
         DBPrintf_80270B00(strings + 0x224);
         *(int *)cameraSlotTable = (int)cameraRegionDefs;
         if (printDetails != 0)
-            computeCameraSlotAim(cameraSlotTable, context);
+            computeCameraSlotAim(cameraSlotTable, camera);
         cameraSlotCount = 1;
     }
 }
