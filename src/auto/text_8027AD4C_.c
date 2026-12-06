@@ -366,19 +366,28 @@ extern int lbl_8055C760;
 #pragma cplusplus on
 extern "C" void fn_8027B2F8(long arg0, long *arg1, signed char arg2)
 {
+  class Item {
+  public:
+    virtual const char *name();
+  };
+  class ValueFile {
+  public:
+    virtual void v0();
+    virtual Item *at(long);
+  };
   register char *self = (char *) arg0;
-  long i;
-  void *item;
+  unsigned long i;
+  Item *item;
   ((char *) arg0)[0xBCC] = arg2;
-  *((void **) (self + 4)) = (void *) fn_80131810(arg1);
-  if ((*((void **) (self + 4))) == 0)
+  *((ValueFile **) (self + 4)) = (ValueFile *) fn_80131810(arg1);
+  if ((*((ValueFile **) (self + 4))) == 0)
   {
     return;
   }
   i = 0;
   goto next_item;
   process_item:
-  if (strcmp(((char *(*)(void *)) (*((void ***) item))[2])(item), (char *) (&lbl_8055C760)) == 0)
+  if (strcmp(item->name(), (const char *) (&lbl_8055C760)) == 0)
   {
     long count = *((volatile long *) (self + 0xC));
     char *base = *((char **) (self + 8));
@@ -421,10 +430,8 @@ extern "C" void fn_8027B2F8(long arg0, long *arg1, signed char arg2)
               *((long *) (dst + 0x1C)) = n;
               for (j = 0, offset = 0; j < (*((long *) (dst + 0x1C))); j++, offset += 0x3C)
               {
-                char *sbase = *((char **) (src + 0x18));
-                char *dbase = *((char **) (dst + 0x18));
-                char *s = sbase + offset;
-                char *d = dbase + offset;
+                char *d = *((char **) (dst + 0x18)) + offset;
+                char *s = *((char **) (src + 0x18)) + offset;
                 d[4] = s[4];
                 *((long *) (d + 8)) = *((long *) (s + 8));
                 *((long *) (d + 0xC)) = *((long *) (s + 0xC));
@@ -477,11 +484,10 @@ extern "C" void fn_8027B2F8(long arg0, long *arg1, signed char arg2)
     }
   }
 
-  advance_item:
   i++;
 
   next_item:
-  item = ((void *(*)(void *, long)) (*((void ***) (*((void **) (self + 4)))))[3])(*((void **) (self + 4)), i);
+  item = (*((ValueFile **) (self + 4)))->at(i);
 
   if (item != 0)
   {
@@ -494,6 +500,7 @@ extern "C" void fn_8027B2F8(long arg0, long *arg1, signed char arg2)
   releaseValueFile(*((long *) (self + 4)));
   *((void **) (self + 4)) = 0;
 }
+#pragma scheduling on
 #pragma cplusplus reset
 
 #pragma push
