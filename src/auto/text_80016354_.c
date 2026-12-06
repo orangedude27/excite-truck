@@ -459,7 +459,7 @@ extern void *lbl_8055D53C;
 extern char lbl_802FCEEC[];
 extern void fn_8013C804(void);
 extern void fn_8013C8B8(void);
-extern void fn_80017558(void);
+extern void checkDuplicateNumbers(void);
 extern void fn_80016D14(void **);
 extern void Abend_Panic(const char *, ...);
 #pragma push
@@ -493,7 +493,7 @@ void fn_80016C1C(void) {
         }
         if (!foundMatch) *(int *)(entryPtr + 0x4C) = entryIndex % (int)lbl_8055D550;
     }
-    fn_80017558();
+    checkDuplicateNumbers();
     fn_8013C8B8();
 }
 __declspec(section ".sdata") extern char lbl_80558BD4[];
@@ -798,7 +798,7 @@ extern char lbl_802FD040[];
  *   DriverInfo  { int id; int number; char name[0x40]; ... }  0x5C bytes
  *   VehicleInfo { int id; int number; ... char name[]; ... }  0xA8 bytes
  * The number at +4 is what the game hands out to a driver / vehicle and has to
- * be unique, which is what fn_80017558 checks. */
+ * be unique, which is what checkDuplicateNumbers checks. */
 #define sDriverList          lbl_8055D540 /* DriverInfo[50], "DriverInfoList" */
 #define sDriverCount         lbl_8055D54C /* entries in sDriverList */
 #define sVehicleList         lbl_8055D544 /* VehicleInfo[50], "VehicleInfoList" */
@@ -812,7 +812,7 @@ extern char lbl_802FD040[];
 /* Report every pair of drivers, and every pair of vehicles, that were given the
  * same number: both lists are walked as an O(n^2) triangle and each clash is
  * printed to the debug console with the two names and the number. */
-void fn_80017558(void) {
+void checkDuplicateNumbers(void) {
     {
         register int nextOffset;
         register int offset;
