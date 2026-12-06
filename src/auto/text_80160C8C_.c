@@ -2791,7 +2791,7 @@ int fn_80164468(void *object) {
 #pragma cplusplus on
 extern "C" void fn_80020434(int *, float *);
 extern "C" void Camera_SetViewMatrix(int *, int, float);
-extern "C" void fn_8000C630(int, int);
+extern "C" void queuePlayerGameOverride(int, int);
 #pragma cplusplus on
 extern "C" void fn_80164480(void *arg0) {
     /* If object is active, trigger event 0x15 or 0x20 based on elapsed time threshold. */
@@ -2802,10 +2802,10 @@ extern "C" void fn_80164480(void *arg0) {
         if ((sCurrentGameTime - *((float *)((char *)arg0 + 0xC))) > lbl_80561868) {
             fn_80020434(sp10, &sp8);
             Camera_SetViewMatrix(sp10, 0, sp8);
-            fn_8000C630(0x15, -1);
+            queuePlayerGameOverride(0x15, -1);
             return;
         }
-        fn_8000C630(0x20, -1);
+        queuePlayerGameOverride(0x20, -1);
     }
 }
 #pragma cplusplus off
@@ -3539,7 +3539,7 @@ void fn_801657DC(void) {
 
     fn_80020434(viewData, &viewScale);
     Camera_SetViewMatrix(viewData, 0, viewScale);
-    fn_8000C630(0x15, -1);
+    queuePlayerGameOverride(0x15, -1);
 }
 
 /* Empty stub. */

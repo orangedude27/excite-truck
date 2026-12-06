@@ -18,7 +18,7 @@ extern void fn_8027AA48(void);
 extern void updateUiAnimationClock(s32);
 extern void fn_801B84C0(void *);
 extern s32 fn_801769B8(void);
-extern s32 fn_8000C630(s32, s32);
+extern s32 queuePlayerGameOverride(s32, s32);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -1829,7 +1829,7 @@ void fn_80007848(void) {
     if ((*(u32 *)((u8 *)input + 0x2C0) & 0x20) != 0) {
         return;
     }
-    fn_8000C630(0x20, *(s32 *)((u8 *)session + 0x1C));
+    queuePlayerGameOverride(0x20, *(s32 *)((u8 *)session + 0x1C));
 }
 
 /* UI message callback: only handle message 0x3E8 when the context is null, forwarding the low 16 bits of param to fn_801B87A0; otherwise return 0. */
@@ -1983,7 +1983,7 @@ u32 fn_80007B84(void) { return 1; }
 
 s32 fn_80007B8C(void) {
     /* Queue a one-shot override of game-setting value 0x20 for all four players (-1). */
-    return fn_8000C630(0x20, -1);
+    return queuePlayerGameOverride(0x20, -1);
 }
 
 /* UI message callback: forward to the menu handler handleAwardsScreenMessage only when the
@@ -2060,9 +2060,9 @@ void fn_80007C10(void *obj) {
 
 extern s32 fn_801B8848(void);
 extern s32 fn_801B87A0(s32, s32);
-/* Set the queued one-shot override to 0xb for all four players (via fn_8000C630). */
+/* Set the queued one-shot override to 0xb for all four players (via queuePlayerGameOverride). */
 s32 fn_80007C58(void) {
-    return fn_8000C630(0xb, -1);
+    return queuePlayerGameOverride(0xb, -1);
 }
 
 /* Returns the boolean flag at byte 4 of the overlay object (as set/cleared by fn_80007C10/fn_80007CD0). */
@@ -2106,8 +2106,8 @@ u8 fn_80007CDC(void *obj) {
 }
 
 s32 fn_80007CE4(void) {
-    /* Queue one-shot override code 0x0b for all four players (fn_8000C630 index -1). */
-    return fn_8000C630(0xb, -1);
+    /* Queue one-shot override code 0x0b for all four players (queuePlayerGameOverride index -1). */
+    return queuePlayerGameOverride(0xb, -1);
 }
 
 void fn_80007CF0(void *obj) {

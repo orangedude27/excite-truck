@@ -552,7 +552,7 @@ int fn_80020434(void* arg0, float* arg1) {
 #pragma pop
 extern int fn_80020434(void*, float*);
 extern int Camera_SetViewMatrix(void*, int, float);
-extern int fn_8000C630(int, int);
+extern int queuePlayerGameOverride(int, int);
 /* Update timed overlay state and, while active, draw it and trigger sound 0x15. */
 void updateTimedOverlayState(void) {
     char overlayData[0x30];
@@ -568,7 +568,7 @@ void updateTimedOverlayState(void) {
     if (lbl_8055D644 != 0) {
         fn_80020434(&overlayData, &overlayScale);
         Camera_SetViewMatrix(&overlayData, 0, overlayScale);
-        fn_8000C630(0x15, -1);
+        queuePlayerGameOverride(0x15, -1);
     }
 }
 

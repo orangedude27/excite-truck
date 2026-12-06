@@ -454,7 +454,7 @@ void fn_80014750(void *arg0) {
         gameState = *(void **)((u8 *)gameManager + 0xC);
         if (*(f32 *)((u8 *)gameManager + 0x10) - *(f32 *)((u8 *)gameState + 0xC) <
             lbl_80562068 - lbl_8056039C)
-            fn_8000C630(0x17, -1);
+            queuePlayerGameOverride(0x17, -1);
     } else {
         gameManager = lbl_8055D350;
         gameState = *(void **)((u8 *)gameManager + 0xC);
@@ -472,7 +472,7 @@ void fn_80014750(void *arg0) {
         buttonPressed = (u32)__cntlzw(*(u32 *)((u8 *)padInput + 0x2C0) & 0x20) >> 5;
         inRange = inRange && buttonPressed;
         if (inRange != 0)
-            fn_8000C630(0x17, -1);
+            queuePlayerGameOverride(0x17, -1);
     }
 }
 
