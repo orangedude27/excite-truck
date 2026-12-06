@@ -119,7 +119,7 @@ extern "C" char lbl_8055A470[7];
  * car itself ("LocalCar (player)", fn_801A520C) built on top of the hybrid.
  * Also latches bit 8 of the mode word into lbl_8055E522, which the 0x180304 mode
  * always clears. */
-extern "C" void fn_8018FB18(void) {
+extern "C" void createLocalPlayerCar(void) {
     class ModeMaster {
     public:
         virtual void f0();
@@ -737,20 +737,16 @@ extern "C" void fn_80190388(void *arg0)
     void *mgr;
     void *sub18;
     void *ptr;
-    void *entry;
     f32 limit;
     f32 f30;
     f32 f29;
     f32 newF30;
-    f32 temp;
     f32 diff;
     int idx;
     int lim;
-    int isLess;
-    int virt38;
     int saved;
+    int isLess;
     int ret;
-    int flag;
     int c2;
     int bit29;
     int off;
@@ -768,9 +764,8 @@ extern "C" void fn_80190388(void *arg0)
     if (idx >= lim) {
         idx = lim - 1;
     }
-    entry = driver->entries;
-    driver->record = (char *)entry + idx * 8;
-    if (((int (*)(void *))fn_801CF050)(entry) != 0) {
+    driver->record = (char *)driver->entries + idx * 8;
+    if (fn_801CF050() != 0) {
         if (idx >= driver->count) {
             int nw = idx + 1;
             driver->count = nw;
@@ -822,22 +817,21 @@ extern "C" void fn_80190388(void *arg0)
         diff = sCurrentGameTime - *(f32 *)((char *)*(void **)(self + 0x20) + 0x26D8);
         isLess = (diff < lbl_80562098) ? 1 : 0;
         if (*(int *)((char *)unit + 0x24) == 3 || lbl_8055E528 != 0 ||
-            fn_80019B54() != 0) {
-            if (self[0x25] != 0 && self[0x26] != 0) {
-                fn_80191084((int)arg0, *(int *)(self + 8));
-            } else {
-                fn_80191084((int)arg0, *(int *)(self + 0xC));
-            }
-        } else if (isLess != 0) {
+            fn_80019B54() != 0 || isLess != 0) {
             fn_80191084((int)arg0, *(int *)(self + 8));
+        } else if (self[0x25] != 0) {
+            if (self[0x26] == 0) {
+                fn_80191084((int)arg0, *(int *)(self + 0xC));
+            } else {
+                fn_80191084((int)arg0, *(int *)(self + 8));
+            }
         } else if (*(int *)((char *)unit + 0x24) == 1) {
             fn_80191084((int)arg0, *(int *)(self + 8));
-        } else if (fn_801B851C(*(int *)(self + 0x1C)) == 0) {
-            fn_80191084((int)arg0, *(int *)(self + 0xC));
-        } else if (fn_8026B7B4(*(int *)(self + 0x1C)) == 0) {
-            fn_80191084((int)arg0, *(int *)(self + 0xC));
-        } else {
+        } else if (fn_801B851C(*(int *)(self + 0x1C)) != 0 &&
+                   fn_8026B7B4(*(int *)(self + 0x1C)) != 0) {
             fn_80191084((int)arg0, *(int *)(self + 8));
+        } else {
+            fn_80191084((int)arg0, *(int *)(self + 0xC));
         }
     } else {
         fn_80191084((int)arg0, *(int *)(self + 0xC));
@@ -848,9 +842,8 @@ extern "C" void fn_80190388(void *arg0)
     } else {
         (*(Driver **)(self + 4))->d78(0);
     }
-    virt38 = (*(Driver **)(self + 4))->d38();
     saved = 0;
-    if (virt38 != 0 && self[0x24] == 0) {
+    if ((*(Driver **)(self + 4))->d38() != 0 && self[0x24] == 0) {
         saved = 1;
         self[0x24] = 1;
     } else {
@@ -860,38 +853,34 @@ extern "C" void fn_80190388(void *arg0)
     mgr = fn_801B83A0();
     ret = ((ModeMaster *)mgr)->lookup(*(int *)(self + 0x1C), &sp8);
     if (ret != 0) {
-        flag = (unsigned int)__cntlzw(sp8) >> 5;
+        int flag = (sp8 == 0);
         self[0x34] = flag;
         if (flag != 0) {
-            temp = *(f32 *)(self + 0x2C);
-            if (temp > limit) {
-                temp = limit;
-                *(f32 *)(self + 0x2C) = temp;
-            }
+            *(f32 *)(self + 0x2C) = (*(f32 *)(self + 0x2C) > limit) ? limit : *(f32 *)(self + 0x2C);
         }
     } else {
         res = ((RaceSub *)*(void **)((char *)*(void **)(self + 0x20) + 0x270))->s18();
         newF30 = *(f32 *)((char *)res + 0x48);
         f30 = newF30;
         f29 = newF30 - *(f32 *)(self + 0x30);
-        bit29 = (*(int *)((RaceSub *)*(void **)((char *)*(void **)(self + 0x20) + 0x270))->s10() >> 29) & 1;
-        c2 = ((limit - *(f32 *)((char *)*(void **)(self + 0x20) + 0x26D8)) >= lbl_8056207C) ? 1 : 0;
-        if ((f32)__fabs((double)*(f32 *)((char *)*(void **)(self + 0x20) + 0x2690)) <= lbl_80558DC4 &&
-            bit29 != 0 && c2 != 0) {
+        bit29 = (*(int *)((RaceSub *)*(void **)((char *)*(void **)(self + 0x20) + 0x270))->s10() >> 2) & 1;
+        c2 = ((f32)__fabs((double)*(f32 *)((char *)*(void **)(self + 0x20) + 0x2690)) <= lbl_80558DC4);
+        if (c2 != 0) {
+            c2 = ((limit - *(f32 *)((char *)*(void **)(self + 0x20) + 0x26D8)) >= lbl_8056207C);
+        }
+        if (bit29 != 0 && c2 != 0) {
             self[0x34] = 0;
         } else if (f29 > lbl_8056209C || f29 < lbl_805620A0 || c2 == 0 ||
                    fn_802B02C8((char *)*(void **)(self + 0x20) + 0x60) == 0) {
             *(f32 *)(self + 0x30) = newF30;
-            temp = *(f32 *)(self + 0x2C);
-            if (temp > limit) {
-                temp = limit;
-                *(f32 *)(self + 0x2C) = temp;
-            }
+            *(f32 *)(self + 0x2C) = (*(f32 *)(self + 0x2C) > limit) ? limit : *(f32 *)(self + 0x2C);
             self[0x34] = 1;
         } else if ((limit - *(f32 *)(self + 0x2C)) > lbl_805620A4) {
-            *(f32 *)(self + 0x2C) = lbl_80562090 + (limit - lbl_805620A4);
-            *(f32 *)(self + 0x30) = lbl_805620A8 + (newF30 - lbl_8056209C);
+            f32 v2c = lbl_80562090 + (limit - lbl_805620A4);
+            f32 v30 = lbl_805620A8 + (newF30 - lbl_8056209C);
             self[0x34] = 0;
+            *(f32 *)(self + 0x2C) = v2c;
+            *(f32 *)(self + 0x30) = v30;
         }
     }
     if (fn_801796C4() != 0 || lbl_8055E522 == 0) {
@@ -900,11 +889,7 @@ extern "C" void fn_80190388(void *arg0)
     }
     if (self[0x34] == 0 && saved != 0) {
         self[0x34] = 1;
-        temp = *(f32 *)(self + 0x2C);
-        if (temp > limit) {
-            temp = limit;
-            *(f32 *)(self + 0x2C) = temp;
-        }
+        *(f32 *)(self + 0x2C) = (*(f32 *)(self + 0x2C) > limit) ? limit : *(f32 *)(self + 0x2C);
         fn_801B86A4(*(int *)(self + 0x1C));
     }
     if (self[0x26] == 0) {
