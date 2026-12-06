@@ -9,7 +9,7 @@ extern void *fn_80156A40(void);
 extern void *operatorNew(s32, const char *);
 extern void *fn_80135DC4(void *, s32, void *);
 extern void *fn_801352B8(void);
-extern char lbl_80335B28[], lbl_80335B3C[];
+extern char sDeityCenterLineName[], lbl_80335B3C[];
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -925,7 +925,7 @@ extern "C" void initDeitySlot(void *self, s32 index, s32 data) {
     *(s32*)((u8*)self + 0x6C) = index;
     *(s32*)((u8*)self + 8) = size;
     obj = fn_80156A40();
-    first = operatorNew(0x68, lbl_80335B28);
+    first = operatorNew(0x68, sDeityCenterLineName);
     if (first != 0) {
         value = ((Manager *)obj)->getFirst(index);
         first = fn_80135DC4(first, 1, value);
@@ -1061,7 +1061,7 @@ extern void *fn_80156A40(void);
 extern void *operatorNew(s32, const char *);
 extern void *fn_80135DC4(void *, s32, void *);
 extern void *fn_801352B8(void);
-extern char lbl_80335B28[], lbl_80335B3C[];
+extern char sDeityCenterLineName[], lbl_80335B3C[];
 extern void fn_80135F4C(void *);
 #pragma push
 #pragma cplusplus on
