@@ -81,7 +81,7 @@ extern f32 lbl_80561980;
 extern f32 lbl_80561998;
 extern f32 lbl_805619A0;
 extern f32 lbl_805619A4;
-extern void fn_802AE0E0(s32);
+extern void resetAnimPlayer(s32);
 extern char lbl_80330AEC[];
 /* Label-key table for the Crush-mode results overlay: HUD text nodes and
    info panels are looked up by the scene manager using offsets into this. */
@@ -1553,7 +1553,7 @@ extern void fn_8016E15C();
     M2C_FIELD(obj, s32 *, 0x1A8) = 0;
     M2C_FIELD(obj, s32 *, 0x1AC) = 0;
     M2C_FIELD(obj, s32 *, 0x1B0) = 0;
-    if (M2C_FIELD(obj, s32 *, 0xB8)) fn_802AE0E0(M2C_FIELD(obj, s32 *, 0xB8));
+    if (M2C_FIELD(obj, s32 *, 0xB8)) resetAnimPlayer(M2C_FIELD(obj, s32 *, 0xB8));
     p = M2C_FIELD(obj, void **, 0xC0);
     if (p) { M2C_FIELD(p, s8 *, 0x4A) = 1; M2C_FIELD(p, s8 *, 0x4C) = 0; }
     p = M2C_FIELD(obj, void **, 0xC4);
@@ -2027,7 +2027,7 @@ void fn_8016E984(void *roundState) {
     round->counters[2] = 0;
     round->counters[3] = 0;
     if (round->animPlayer != 0)
-        ((void (*)(void **))fn_802AE0E0)(round->animPlayer);
+        ((void (*)(void **))resetAnimPlayer)(round->animPlayer);
     sound = round->sound14;
     if (sound != 0) { sound->stop = 1; sound->stopOnce = 0; }
     sound = round->sound18;

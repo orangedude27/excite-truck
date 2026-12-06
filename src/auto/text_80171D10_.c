@@ -36,7 +36,7 @@ extern float PSQUATMultiply(void *, void *);
 
 #define FOURCC_PCAR 0x50434152 /* 'PCAR' player truck, stored at +0x10 of a car resource */
 extern void *getRegisteredObject();
-extern void fn_802AE0E0();
+extern void resetAnimPlayer();
 extern float lbl_80561A50;
 /* A Sound object (created by fn_80207848). Its update (Sound3D_update) acts on
    the request flags below and keeps +0x19 set while the sound is running, so
@@ -965,7 +965,7 @@ extern "C" void fn_80173424(CrushRoundState *round) {
     round->counters[2] = 0;
     round->counters[3] = 0;
     if (round->animPlayer != 0)
-        ((void (*)(void **))fn_802AE0E0)(round->animPlayer);
+        ((void (*)(void **))resetAnimPlayer)(round->animPlayer);
     sound = round->sound14;
     if (sound != 0) {
         sound->stop = 1;
@@ -1520,7 +1520,7 @@ extern "C" void fn_80173ACC(void *arg0) {
 #pragma pop
 extern float lbl_80561A50, lbl_80561AC0;
 extern void *memset(void *, int, unsigned long);
-extern void fn_802AE0E0(void);
+extern void resetAnimPlayer(void);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -1530,7 +1530,7 @@ extern void fn_802AE0E0(void);
  * with its per-record value back to -1 and its three ints and 8-byte tail cleared;
  * the round (CrushRoundState at +0x1AC, built by fn_8017353C) is put to idle -
  * state 0, time -1.0, and its sound, counter and text fields zeroed - clearing all
- * of its animation cues via fn_802AE0E0; and each of the eight overlay objects it
+ * of its animation cues via resetAnimPlayer; and each of the eight overlay objects it
  * holds at +0x1C0..+0x2B4 (a scene node) is reset by setting its 0x4A byte and
  * zeroing its 0x4C byte. */
 /* Reset the crushmaster controller to idle: re-enable and clear every per-record entry at +0x90, put the embedded round state at +0x1AC into its idle values, clear the eight scene-node overlays, and reset the animation manager's cues. */ void resetCrushMaster(void *arg0) {
@@ -1578,7 +1578,7 @@ extern void fn_802AE0E0(void);
         *(int *)(self + 0x2B0) = 0;
         handle = *(void **)(self + 0x1B8);
         if (handle != 0)
-            ((void (*)(void *))fn_802AE0E0)(handle);
+            ((void (*)(void *))resetAnimPlayer)(handle);
     }
     {
         void *obj = *(void **)(self + 0x1C0);

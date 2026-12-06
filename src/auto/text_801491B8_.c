@@ -45,7 +45,7 @@ extern void fn_802AE168(s32);
 extern s32 fn_801609C4(s32);
 extern s32 boundedSprintf(void *, s32, ...);
 extern void Abend_Log(void *, ...);
-extern void fn_802AE0E0(void *);
+extern void resetAnimPlayer(void *);
 extern s32 fn_80179650(void);
 extern u8 lbl_8032D358[];
 extern u8 lbl_8032E1E4[];
@@ -603,7 +603,7 @@ u32 fn_80149658(s32 selfAddr, void *aArg, void *listArg, s32 unused) {
     case 3:
         if (*(s32 *)(self + 0x28) != 0) {
             Abend_Log(msgTable + 0x70, msgTable + 0x130, gFrameCount, *(s32 *)(self + 0x20), *(s32 *)(self + 0x24), *(s32 *)(self + 0x28));
-            fn_802AE0E0((void *)*(s32 *)(self + 8));
+            resetAnimPlayer((void *)*(s32 *)(self + 8));
             *(s32 *)self = 4;
         }
         break;
@@ -4547,7 +4547,7 @@ struct VLfo10_80154754 {
 #pragma use_lmw_stmw off
 extern void *fn_8000DA10();
 extern void *fn_8001BB58(void *, void *, void *, s32);
-extern void fn_802AE0E0(void *);
+extern void resetAnimPlayer(void *);
 extern u8 lbl_8032E05C[];
 extern f32 lbl_80559EBC;
 extern f32 lbl_80561720;
@@ -4556,7 +4556,7 @@ extern f32 lbl_80561720;
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" void *fn_8001BB58(void *, void *, void *, s32);
-extern "C" void fn_802AE0E0(void *);
+extern "C" void resetAnimPlayer(void *);
 extern "C" u8 lbl_8032E05C[];
 extern "C" f32 lbl_80559EBC;
 extern "C" f32 lbl_80561720;
@@ -4764,7 +4764,7 @@ extern "C" void fn_80154754(u8 *self) {
                 *(s32 *)(c.base + 0x478) = c.zero;
                 *(s32 *)(c.base + 0x47C) = c.zero;
                 c.base[0x460] = c.zero;
-                fn_802AE0E0(*(void **)(c.base + 0x45C));
+                resetAnimPlayer(*(void **)(c.base + 0x45C));
                 sub = *(u8 **)(c.base + 0x464);
                 if (sub) {
                     sub[0x4A] = c.one;

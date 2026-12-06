@@ -2,7 +2,7 @@
 extern void fn_802E317C(const char *, ...);
 extern void *memset(void *, int, unsigned long);
 extern void fn_8001BE70(void *);
-extern void fn_802AE0E0(void);
+extern void resetAnimPlayer(void);
 extern unsigned int fn_801CE898(void);
 #include "revolution/BTE/stack/btm/btm_int.h"
 #include "revolution/BTE/stack/include/hcimsgs.h"
@@ -44,7 +44,7 @@ typedef struct {
     /* 0x2BD */ u8 pad2BD[3];
     /* 0x2C0 */ s32 state;        // fn_801CE75C tests it for 3
     /* 0x2C4 */ f32 unknown2C4;
-    /* 0x2C8 */ void *pool;       // 0x74-byte records, fn_802AE0E0 clears +0x68
+    /* 0x2C8 */ void *pool;       // 0x74-byte records, resetAnimPlayer clears +0x68
     /* 0x2CC */ void *actor[3];   // a reset sets their +0x4A and clears +0x4C
     /* 0x2D8 */ s32 unknown2D8;
     /* 0x2DC */ u8 pad2DC[0x29C];
@@ -875,7 +875,7 @@ void resetStatHandler(void *object) {
     *(volatile f32 *)&handler->floats[9][1] = zero;
     *(volatile f32 *)&handler->floats[9][2] = zero;
     *(volatile f32 *)&handler->floats[9][3] = zero;
-    if (pool != 0) ((void (*)(void *))fn_802AE0E0)(pool);
+    if (pool != 0) ((void (*)(void *))resetAnimPlayer)(pool);
     actor = handler->actor[0];
     if (actor != 0) { ((u8 *)actor)[0x4A] = 1; ((u8 *)actor)[0x4C] = 0; }
     actor = handler->actor[1];
@@ -1031,7 +1031,7 @@ void fn_801CC8FC(void *object) {
     handler->floats[9][0] = one; handler->floats[9][1] = zero;
     handler->floats[9][2] = zero; handler->floats[9][3] = zero;
     pool = handler->pool;
-    if (pool != 0) ((void (*)(void *))fn_802AE0E0)(pool);
+    if (pool != 0) ((void (*)(void *))resetAnimPlayer)(pool);
     actor = handler->actor[0];
     if (actor) {
         *(unsigned char *)((char *)actor + 0x4A) = 1;
@@ -2048,7 +2048,7 @@ void fn_801CDE00(s32 arg0) {
     p[28] = one; p[29] = zero; p[30] = zero; p[31] = zero;
     p[32] = one; p[33] = zero; p[34] = zero; p[35] = zero;
     p[36] = one; p[37] = zero; p[38] = zero; p[39] = zero;
-    if (*(void **)((char *)arg0 + 8) != 0) fn_802AE0E0();
+    if (*(void **)((char *)arg0 + 8) != 0) resetAnimPlayer();
     obj = *(char **)((char *)arg0 + 0xc);
     if (obj != 0) {
         *(u8 *)(obj + 0x4a) = 1;

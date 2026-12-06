@@ -1109,7 +1109,7 @@ void fn_802AE0B8(int **manager, int animIndex) {
 }
 
 /* Reset every animation entry of the manager to not-started by clearing its running flag at +0x68. */
-void fn_802AE0E0(void **manager) {
+void resetAnimPlayer(void **manager) {
     int offset;
     int index;
     index = 0;

@@ -303,7 +303,7 @@ extern "C" s32 GetPlayerCarIndex(s32);
 extern "C" void fn_80140D1C(void *, void *, void *);
 extern "C" void qsort(void *, u32, u32, int (*)(const void *, const void *));
 extern "C" void *memset(void *, s32, u32);
-extern "C" void fn_802AE0E0(int);
+extern "C" void resetAnimPlayer(int);
 extern "C" f32 lbl_80561594;
 extern "C" f32 lbl_80561598;
 extern "C" f32 lbl_8056159C;
@@ -4001,7 +4001,7 @@ extern "C" void fn_80142D4C(void *arg0)
     *((s32 *) (self + 0x24C)) = zero;
     if (handle != 0)
     {
-      fn_802AE0E0(handle);
+      resetAnimPlayer(handle);
     }
   }
   {
@@ -4318,7 +4318,7 @@ extern "C" void fn_80143C54(void *arg0) {
     resetArtAnimState((void *)(p + 0x134));
 }
 
-extern "C" void fn_802AE0E0(int);
+extern "C" void resetAnimPlayer(int);
 #pragma push
 #pragma scheduling invalid_target
 /* Reset the ArtAnim sub-state at +0x134 of an ArtAnim manager: idle state/timer, cleared counters, stop every cue in its DSA animation player and reactivate its six tracked items. */
@@ -4364,7 +4364,7 @@ extern "C" void resetArtAnimState(void *artAnim) {
     mgr->counter1 = zero;
     mgr->counter2 = zero;
     mgr->counter3 = zero;
-    if (animPlayer != 0) fn_802AE0E0(animPlayer);
+    if (animPlayer != 0) resetAnimPlayer(animPlayer);
     AnimItem *item;
     item = mgr->item14;
     if (item != 0) { item->active = 1; item->state = 0; }
