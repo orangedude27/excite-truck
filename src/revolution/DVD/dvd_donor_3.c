@@ -1181,8 +1181,11 @@ static void stateReady(void) {
     }
 }
 
+// State handler: records the command for error reporting and starts the DI/DVD-low
+// operation that will issue it. For a read whose length is exhausted it instead
+// retires the executing block back to the caller and returns to stateReady.
 static void stateBusy(DVDCommandBlock* block) {
-    DVDCommandBlock* current;
+    DVDCommandBlock* finished;
 
     LastState = stateBusy;
 
@@ -1211,12 +1214,12 @@ static void stateBusy(DVDCommandBlock* block) {
     case COMMAND_READ:
     case COMMAND_BSREAD:
         if (block->length <= 0) {
-            current = executing;
+            finished = executing;
             executing = &DummyCommandBlock;
 
-            current->state = DVD_STATE_IDLE;
-            if (current->callback != NULL) {
-                current->callback(DVD_RESULT_GOOD, current);
+            finished->state = DVD_STATE_IDLE;
+            if (finished->callback != NULL) {
+                finished->callback(DVD_RESULT_GOOD, finished);
             }
 
             stateReady();
@@ -1267,12 +1270,12 @@ static void stateBusy(DVDCommandBlock* block) {
         break;
     case COMMAND_READ_UNENCRYPTED:
         if (block->length <= 0) {
-            current = executing;
+            finished = executing;
             executing = &DummyCommandBlock;
 
-            current->state = DVD_STATE_IDLE;
-            if (current->callback != NULL) {
-                current->callback(DVD_RESULT_GOOD, current);
+            finished->state = DVD_STATE_IDLE;
+            if (finished->callback != NULL) {
+                finished->callback(DVD_RESULT_GOOD, finished);
             }
 
             stateReady();
