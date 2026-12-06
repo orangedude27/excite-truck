@@ -155,7 +155,7 @@ extern f32 lbl_80561A30;
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
-void fn_80171934(void *triggerMaster) {
+void firePendingTriggers(void *triggerMaster) {
     /* For every deity slot, fire each pending trigger whose threshold that deity clears: spawn its effect at the trigger's scaled position and mark it fired. */
     s32 deityCount;
     u8 *trigger;
@@ -193,7 +193,7 @@ void fn_80171934(void *triggerMaster) {
 }
 #pragma pop
 /* TriggerMaster reset: clear the "already fired" byte (trigger+0x24) of every
- * trigger in the master's array so fn_80171934 may fire them again.  The array
+ * trigger in the master's array so firePendingTriggers may fire them again.  The array
  * base is at +0x8 and the number of triggers in use at +0xC, each trigger being
  * 0x28 bytes. */
 void fn_80171A4C(void *triggerMaster) {
