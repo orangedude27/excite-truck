@@ -3351,7 +3351,7 @@ extern "C" void fn_800E6A44(void *arg0, int arg1, int arg2, void *arg3) {
         i++;
     }
 }
-extern "C" void fn_800337C4(void *, unsigned short *);
+extern "C" void AXSetVoiceVolumeDelta(void *, unsigned short *);
 extern float lbl_80560F5C;
 /* Update the volumes of every AX voice of this AxVoice (nw4hbm::snd::detail::AxVoice);
    the 0x10 bit of the update flags at self[0x123] asks for it.  The volume a column
@@ -3362,7 +3362,7 @@ extern float lbl_80560F5C;
    mix frames; the ramp starts from the column's previous volume (self+0x18C[]) once
    the first AX voice is playing, and from the stored start volume (self+0x19C)
    before that.  Returns 1 while any voice is still ramping, 0 when they all match. */
-/* Ramp every AX voice volume toward its target and return whether any voice is still ramping */ extern "C" int UpdateAxVe__Q46nw4hbm3snd6detail7AxVoiceFv(void *self) {
+extern "C" int UpdateAxVe__Q46nw4hbm3snd6detail7AxVoiceFv(void *self) {
     float *prevColumnVolume;
     unsigned char *columnVolume;
     int columnOffset;
@@ -3410,7 +3410,7 @@ normal_volume:
             }
             axVolume[0] = (unsigned short)volume;
             axVolume[1] = ((unsigned short)targetVolume - (unsigned short)volume) / 96;
-            fn_800337C4(*(void **)(slot + 0xC), axVolume);  /* AXSetVoiceVolume */
+            AXSetVoiceVolumeDelta(*(void **)(slot + 0xC), axVolume);
             if ((unsigned short)targetVolume != (unsigned short)volume) ramping = 1;
             slot += 0x10; row++;
         }
