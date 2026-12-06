@@ -2393,7 +2393,7 @@ void wudShutdown(void) {
     currentTime = __OSGetSystemTime();
     periodTicks = ((*(volatile u32 *)0x800000F8 >> 2) / 1000) * 10;
     OSSetPeriodicAlarm((OSAlarm *)(wudControl + 0x690), currentTime, (s64)periodTicks,
-                       (OSAlarmHandler)fn_8006A440);
+                       (OSAlarmHandler)wudAlarmFiberCopy);
     wudControl[0x688] = 4;
     OSRestoreInterrupts(savedInterrupts);
 }
