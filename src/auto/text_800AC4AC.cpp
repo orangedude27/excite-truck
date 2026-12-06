@@ -7389,8 +7389,8 @@ extern "C" void fn_800AF2B8(void *field) {
 
 extern "C" s32 VFiPFFAT_TraceClustersChain(void *volume, s32 cluster, s32 *outEntry) {
     /* Reads the FAT entry for `cluster` into `*outEntry` according to the volume's FAT type
-     * at +0x1C (0 = FAT12 via readFat12ClusterEntry, 1 = FAT16 via fn_800AFE14, 2 = FAT32 via fn_800B0258),
-     * or sets `*outEntry = -1` and returns error 0xF for an invalid FAT type. */
+           * at +0x1C (0 = FAT12 via readFat12ClusterEntry, 1 = FAT16 via fn_800AFE14, 2 = FAT32 via readFat32ClusterEntry),
+      * or sets `*outEntry = -1` and returns error 0xF for an invalid FAT type. */
     s32 result;
     switch (*(s32 *)((u8 *)volume + 0x1C)) {
     case 0:
