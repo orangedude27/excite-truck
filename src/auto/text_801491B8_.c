@@ -464,13 +464,9 @@ extern f64 lbl_80561640;
 extern f64 sin(f64);
 #pragma scheduling invalid_target
 #pragma dont_inline on
-f32 fn_801495D4(s32 arg0) {
-    register f32 scale = lbl_80561638;
-    f32 fraction = (f32)(lbl_8055E3C4 % arg0);
-    f32 angle = (f32)arg0;
-    f32 wave = scale * fraction;
-    f32 normalized = wave / angle;
-    return lbl_8056163C + lbl_8056163C * (f32)sin((f64)normalized);
+f32 fn_801495D4(s32 arg0)
+{
+  return lbl_8056163C + (lbl_8056163C * ((f32) sin((f64) ((6.2831855f * ((f32) (lbl_8055E3C4 % arg0))) / ((f32) arg0)))));
 }
 #pragma dont_inline off
 #pragma scheduling on
