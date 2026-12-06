@@ -11,6 +11,16 @@ extern unsigned int fn_801CE898(void);
 struct DummyBase_801CCDAC { int pad; };
 struct Dummy_801CCDAC : DummyBase_801CCDAC { virtual int v0(); virtual int v1(int); virtual int v2(f32); };
 static inline int fn_801CD130_dispatch(void *obj, f32 value) { return ((Dummy_801CCDAC *)obj)->v2(value); }
+struct Dummy_801CD970 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void *v3(s32);
+    virtual void v4();
+    virtual void *v5(const char *);
+};
+static inline void *fn_801CD970_v3(void *obj, s32 arg) { return ((Dummy_801CD970 *)obj)->v3(arg); }
+static inline void *fn_801CD970_v5(void *obj, const char *arg) { return ((Dummy_801CD970 *)obj)->v5(arg); }
 #pragma cplusplus reset
 extern f32 lbl_805629E4;
 extern f32 lbl_805629FC;
@@ -1813,6 +1823,7 @@ extern void fn_801476C4();
 #pragma processor 750
 #pragma use_lmw_stmw off
 void fn_801CD970(int arg0) {
+    void *__repair_head;
 #pragma opt_common_subs off
     typedef struct { s32 field0; f32 field4; s32 field8; s32 fieldC; f32 field10; f32 field14; s32 field18; } DataA;
     typedef struct { s32 field0; f32 field4; s32 field8; s32 fieldC; f32 field10; f32 field14; s32 field18; s32 field1C; } DataB;
@@ -1837,18 +1848,18 @@ process_item:
         if (*(u8 *)((char *)item + 1) != 0) {
             if (*(f32 *)((char *)item + 4) < lbl_80562A0C) {
                 Item *head = *(Item **)((char *)manager + 0x29C);
-                if (head != 0) {
-                    Item *next = *(Item **)((char *)head + 0x10);
+                __repair_head = head;
+                if (__repair_head != 0) {
+                    Item *next = *(Item **)((char *)__repair_head + 0x10);
                     *(Item **)((char *)manager + 0x29C) = next;
                     if (next == 0) *(void **)((char *)manager + 0x2A0) = (char *)manager + 0x29C;
-                    *(void **)((char *)head + 0x10) = (void *)0;
+                    *(void **)((char *)__repair_head + 0x10) = (void *)0;
                 }
                 *(f32 *)((char *)item + 4) = lbl_80562A10;
                 *(u8 *)item = (u8)0;
-                item = 0;
-                goto render_item;
+            } else {
+                *(f32 *)((char *)item + 4) = lbl_80562A14;
             }
-            *(f32 *)((char *)item + 4) = lbl_80562A14;
         }
         item = 0; goto render_item;
     }
@@ -1871,19 +1882,17 @@ check_head:
     item = *(Item **)((char *)manager + 0x29C);
     if (item != 0) goto process_item;
     item = 0;
-    if (item == 0) return;
 render_item:
     if (item != 0) {
         record0 = ((DataA *(*)(void *, char *))(*(void ***)*(void ****)((char *)manager + 0x40))[5])(*(void **)((char *)manager + 0x40), strings + 0x310);
         if (record0 != 0) {
             value = *(f32 *)((char *)item + 4);
             value = (value < lbl_80562A0C) ? value : (lbl_805629F0 - value);
-            temp = record0->field10;
-            blend = temp + (lbl_80562A18 - (record0->field4 + temp));
+            blend = record0->field10 + (lbl_80562A18 - (record0->field4 + record0->field10));
             ratio = (value - lbl_805629FC) / lbl_80562A0C;
             clamp = lbl_805629E4;
             clamp = (clamp < ratio) ? clamp : ratio;
-            if (clamp > lbl_805629FC) clamp = lbl_805629FC;
+            clamp = (clamp > lbl_805629FC) ? clamp : lbl_805629FC;
             blend = blend + (clamp * (lbl_805629FC - blend));
             if (record0 != 0) {
                 typedef struct { s32 a; s32 b; } Pair8;
