@@ -86,7 +86,7 @@ void MSingle_BeginEventFrame(void *context, s32 arg1, s32 arg2, s32 arg3) {
 }
 #pragma pop
 /* Run one context/frame update: initialize per-frame state, run subsystems, then post-update steps. */
-void fn_8023B8AC(s32 context) {
+void MSingle_EndEventFrame(s32 context) {
     fn_8000ABE0();
     fn_800126C0(context, context + 0x3F8);
     fn_80244738();
@@ -190,7 +190,7 @@ void MSingle_DoEvent(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             frame.context.flags |= 2;
         }
         fn_8023B904(&frame.context, (void *)arg2, arg4);
-        fn_8023B8AC((s32)&frame.context);
+        MSingle_EndEventFrame((s32)&frame.context);
     } while (fn_80204024() != 0);
     fn_80129AEC(0);
     if (wasActive != 0)
