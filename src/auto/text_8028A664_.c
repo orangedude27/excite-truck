@@ -153,7 +153,7 @@ extern s32 fn_8028CD80(s32, s32, void *, f32 *, f32);
 
 extern s32 shortSparkSystem;
 extern s32 longSparkSystem;
-extern s32 lbl_8055F6F8;
+extern s32 glassShardSystem;
 extern void *lbl_8055F6FC;
 extern struct Obj8028 { void **vtable; } *terrainChunkTable[];
 extern void refreshSplatEmitterTransform(s32);
@@ -165,7 +165,7 @@ extern void fn_8028AB14(void);
    passes below advance them and retire finished explosion spawns. */
 #define gPaintEmitterA   shortSparkSystem
 #define gPaintEmitterB   longSparkSystem
-#define gTrailEmitter    lbl_8055F6F8
+#define gTrailEmitter    glassShardSystem
 #define drawSplatEmitter refreshSplatEmitterTransform
 #define drawTrailEmitter fn_8028CA70
 #define updateSpawnQueue fn_8028AB14
@@ -190,7 +190,7 @@ void initEffectResources(void) {
        explosion sequence) and register effect callbacks. */
     extern char lbl_8055C8A0;
     extern s32 lbl_804B32B8[];
-    extern s32 shortSparkSystem, longSparkSystem, lbl_8055F6F8, lbl_8055F700;
+    extern s32 shortSparkSystem, longSparkSystem, glassShardSystem, lbl_8055F700;
     extern f32 lbl_80564328, lbl_8056432C;
     extern void *operatorNew(s32, void *);
     extern void *createSparkSystem(void *, s32, f32);
@@ -214,7 +214,7 @@ void initEffectResources(void) {
     longSparkSystem = (s32)handle;
     handle = operatorNew(0x14, "glass shards\0\0\0");
     if (handle != 0) handle = createShardSystem(handle, 0x60);
-    lbl_8055F6F8 = (s32)handle;
+    glassShardSystem = (s32)handle;
     lbl_8055F6FC = createChunk(1, &lbl_8055C8A0, 0, 0);
     handle = createFXSequence("expseq.val");
     *(volatile s32 *)&lbl_8055F700 = (s32)handle;
@@ -260,8 +260,8 @@ extern "C" void fn_8028A784(void) {
     object = lbl_8055F6FC;
     if (object) ((Obj *)object)->v0(1);
     lbl_8055F6FC = 0;
-    fn_8028C8C0((void *)lbl_8055F6F8, 1);
-    lbl_8055F6F8 = 0;
+    fn_8028C8C0((void *)glassShardSystem, 1);
+    glassShardSystem = 0;
     fn_8028BC1C(shortSparkSystem, 1);
     shortSparkSystem = 0;
     fn_8028BC1C(longSparkSystem, 1);
@@ -284,7 +284,7 @@ extern "C" void fn_8028A89C(void) {
     class Dummy { public: virtual void v0(); virtual void v1(); };
     fn_8028BC88(shortSparkSystem);
     fn_8028BC88(longSparkSystem);
-    fn_8028C92C((void *)lbl_8055F6F8);
+    fn_8028C92C((void *)glassShardSystem);
     ((Dummy *)lbl_8055F6FC)->v1();
     void **slot = (void **)terrainChunkTable;
     s32 i = 0;
@@ -303,7 +303,7 @@ extern "C" void fn_8028A92C(void) {
     class Dummy { public: virtual void v0(); virtual void v1(); virtual void v2(); };
     fn_8028BD5C(shortSparkSystem);
     fn_8028BD5C(longSparkSystem);
-    fn_8028C938(lbl_8055F6F8);
+    fn_8028C938(glassShardSystem);
     ((Dummy *)lbl_8055F6FC)->v2();
     void **slot = (void **)terrainChunkTable;
     s32 i = 0;
@@ -891,7 +891,7 @@ s32 fn_8028BA9C(void *arg0) {
     values[1] = b;
     values[2] = c;
     temp = ((s32 (*)(s32, s32))fn_80287B94)(0x18, 0x30);
-    fn_8028CD80(lbl_8055F6F8, temp, arg0, values, lbl_80564394);
+    fn_8028CD80(glassShardSystem, temp, arg0, values, lbl_80564394);
     return 0x1C;
 }
 s32 fn_8028BB14(s32 payload) {
