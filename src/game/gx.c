@@ -43,7 +43,7 @@ extern int transformToGXPosMtx(void *, void *);
   extern char lbl_8055FD70;
   extern float lbl_80564F8C, lbl_80564F94, lbl_80564FCC, lbl_80564FDC;
   extern void *lbl_8055FDB0;
-extern int lbl_8055FE24;
+extern int gBoundTexObj;
 extern unsigned char gGxParams[];
 extern double lbl_80564FB0;
 extern double fn_8002EF30(double);
@@ -668,7 +668,7 @@ void fn_802CF600(void) {
     lbl_8055FD2C = -0x259;
     lbl_8055FD30 = -0x258;
     gCurrentRenderMode = 0;
-    lbl_8055FE24 = 0;
+    gBoundTexObj = 0;
     fn_80127468();
     fn_8005954C();
     fn_802CEAC4();
@@ -1316,7 +1316,7 @@ void fn_802D2218(void);
 #pragma scheduling invalid_target
 /* Sets the GX viewport/scissor rectangle (x, y, width, height), adjusting vertical position and height for the non-widescreen aspect when the widescreen flag is clear. */
 /* Set the GX viewport/scissor rectangle, adjusting vertical position and height for the non-widescreen aspect when the widescreen flag is clear. */ void fn_802D01E0(int viewportX, int viewportY, int viewportWidth, int viewportHeight) {
-    if (lbl_8055FE24 == 0) {
+    if (gBoundTexObj == 0) {
         viewportY = (int)(lbl_80564F94 + ((lbl_80564FB8 * (float)viewportY) / lbl_80564FBC));
         viewportHeight = (int)(lbl_80564F94 + ((lbl_80564FB8 * (float)viewportHeight) / lbl_80564FBC));
     }
@@ -2125,7 +2125,7 @@ extern double atan(double);
  * aspect (pixel aspect * the viewport aspect at +0x18 / the caller's aspect
  * width at +0x14) and brought back to full degrees for C_MTXPerspective with
  * the near/far planes at +0x04/+0x08.  When drawing to the framebuffer rather
- * than to the current texture object (lbl_8055FE24) and a viewport tile is
+ * than to the current texture object (gBoundTexObj) and a viewport tile is
  * selected, the matrix is squeezed and shifted to that tile of the
  * gTileGridWidth by gTileGridHeight grid before GXSetProjection(GX_PERSPECTIVE). */
 void gxRebuildProjection(void) {
@@ -2143,7 +2143,7 @@ void gxRebuildProjection(void) {
         return;
     }
     gGxParams[0] = 0;
-    if (lbl_8055FE24 != 0) {
+    if (gBoundTexObj != 0) {
         pixelAspect = lbl_80564F8C; /* 1.0f: square pixels when a texture object is current */
     } else {
         pixelAspect = lbl_80564FC8; /* 0.933333f: the framebuffer's pixel aspect */
@@ -2157,7 +2157,7 @@ void gxRebuildProjection(void) {
     fovDegrees = (lbl_80564FCC * halfFovRad) / lbl_80564FD0; /* 2 * rad / (pi/180): full FOV in degrees */
     aspectArg = aspect;
     C_MTXPerspective(mtx, fovDegrees, aspectArg, *(float *)(params + 4), *(float *)(params + 8));
-    if ((lbl_8055FE24 == 0) && ((int)tileCaptureIndex >= 0) && ((int)tileCaptureIndex < gTileGridWidth * gTileGridHeight)) {
+    if ((gBoundTexObj == 0) && ((int)tileCaptureIndex >= 0) && ((int)tileCaptureIndex < gTileGridWidth * gTileGridHeight)) {
         int gridHeight = gTileGridHeight;
         int gridWidth = gTileGridWidth;
         int tileIndex = (int)tileCaptureIndex;

@@ -1090,12 +1090,12 @@ float fn_802D93E0(void) {
 }
 
 extern void gxPrepareFrame(void);
-extern int lbl_8055FE24;
+extern int gBoundTexObj;
 /* Reset the GX state, then select `texObj` as the current texture object for the
- * GX texture-copy path (lbl_8055FE24); copyTextureToEFB consumes and clears it. */
+ * GX texture-copy path (gBoundTexObj); copyTextureToEFB consumes and clears it. */
 /* Flush all pending GX state, then bind `texObj` as the current texture object for the texture-copy path; copyTextureToEFB consumes and clears the binding. */ void setTextureCopyObject(int texObj) {
     gxPrepareFrame();
-    lbl_8055FE24 = texObj;
+    gBoundTexObj = texObj;
 }
 
 extern int GXGetTexObjMipMap(void *);
@@ -1107,14 +1107,14 @@ extern void GXSetZMode(int, int, int);
 extern void GXSetColorUpdate(int);
 extern void gxMarkAllStateDirty(void);
 #pragma opt_propagation off
-/* Copy the currently bound texture (lbl_8055FE24) into the EFB, then clear the binding: take the copy size from the texture object's wrap fields, set up the GX texture-copy source/destination, force depth test on with colour writes, copy with a depth clear, and reset lbl_8055FE24 to zero. */ void copyTextureToEFB(void)
+/* Copy the currently bound texture (gBoundTexObj) into the EFB, then clear the binding: take the copy size from the texture object's wrap fields, set up the GX texture-copy source/destination, force depth test on with colour writes, copy with a depth clear, and reset gBoundTexObj to zero. */ void copyTextureToEFB(void)
 {
   unsigned int zero;
   void *texObj;
   long long width;
   unsigned int height;
   gxPrepareFrame();
-  texObj = ((char *) lbl_8055FE24) - (-0x24);
+  texObj = ((char *) gBoundTexObj) - (-0x24);
   width = GXGetTexObjWrapS(texObj) & 0xFFFF;
   height = GXGetTexObjWrapT(texObj) & 0xFFFF;
   zero = 0;
@@ -1123,7 +1123,7 @@ extern void gxMarkAllStateDirty(void);
   GXSetZMode(1, 7, 1);
   GXSetColorUpdate(1);
   GXCopyTex(GXGetTexObjFmt(texObj), 1);
-  lbl_8055FE24 = zero;
+  gBoundTexObj = zero;
   gxMarkAllStateDirty();
 }
 extern void *sDrTexRecordPool;
@@ -1317,7 +1317,7 @@ void fn_802D8D1C(void) {
     int byteOffset;
     int entryIndex;
 
-    lbl_8055FE24 = 0;
+    gBoundTexObj = 0;
     lbl_8055FE20 = 0;
     lbl_8055FE1C = 0;
     lbl_8055FE18 = 0;
