@@ -27,7 +27,7 @@ s32 VFiPFCACHE_WriteFATSectorAndFreeIfNeeded(void* p_vol, u8* p_buf,
         return 16;
     }
 
-    err = fn_800A861C(p_vol, &((u8*)p_vol)[0x1630], p_buf, sector);
+    err = dupWriteSectorThroughCache(p_vol, &((u8*)p_vol)[0x1630], p_buf, sector);
     if (!err) {
         return 0;
     }
