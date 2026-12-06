@@ -462,6 +462,22 @@ void fn_80264618(void *obj) {
     *(float *)((char *)obj + 0x1C) = clamped;
 }
 
+extern char lbl_8055C490[4];
+extern void *operatorNewArray(int, void *);
+struct SparkArray802646D0 {
+    void *items;
+    int count;
+    int capacity;
+    void *items2;
+};
+static inline void initSparkArray802646D0(struct SparkArray802646D0 *arr, int n) {
+    void *mem = operatorNewArray(n * 32, lbl_8055C490);
+    arr->items = mem;
+    arr->capacity = n;
+    arr->count = 0;
+    arr->items2 = mem;
+}
+
 #pragma push
 #pragma use_lmw_stmw off
 void *fn_802646D0(void *arg0)
