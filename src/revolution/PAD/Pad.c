@@ -35,7 +35,7 @@ BOOL __PADDisableRecalibration(BOOL disable);
 BOOL fn_80057460(void);
 
 extern void SIRefreshSamplingRate(void);
-extern void fn_80057F2C(s32 chan, u32 command);
+extern void SIWriteOutBuffer(s32 chan, u32 command);
 extern void fn_8005B01C(void);
 extern int __cntlzw(unsigned int);
 extern BOOL lbl_8055DB2C;
@@ -148,7 +148,7 @@ void fn_80056308(s32 chan, u32 status) {
         enabledChan = sProbeChan;
         sPollChanMask |= PAD_CHAN0_BIT >> enabledChan;
         SIGetResponse(enabledChan, response);
-        fn_80057F2C(enabledChan, sPadConfig | 0x00400000);
+        SIWriteOutBuffer(enabledChan, sPadConfig | 0x00400000);
         SIEnablePolling(sPollChanMask);
     }
     sProbeChan = __cntlzw(sProbeQueueMask);
@@ -167,7 +167,7 @@ void fn_800563C8(s32 chan, u32 status) {
         runningChan = sProbeChan;
         sPollChanMask |= PAD_CHAN0_BIT >> runningChan;
         SIGetResponse(runningChan, data);
-        fn_80057F2C(runningChan, sPadConfig | 0x00400000);
+        SIWriteOutBuffer(runningChan, sPadConfig | 0x00400000);
         SIEnablePolling(sPollChanMask);
         sProbeDoneMask |= PAD_CHAN0_BIT >> sProbeChan;
     }
@@ -215,7 +215,7 @@ void padTypeCallback(s32 chan, u32 type) {
     if (sPadSpec < 2) {
         sPollChanMask |= chanBit;
         SIGetResponse(resetChan, response);
-        fn_80057F2C(resetChan, sPadConfig | 0x00400000);
+        SIWriteOutBuffer(resetChan, sPadConfig | 0x00400000);
         SIEnablePolling(sPollChanMask);
         sProbeChan = __cntlzw(sProbeQueueMask);
         if (sProbeChan != 32) {
