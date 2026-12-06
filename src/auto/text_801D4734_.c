@@ -3037,16 +3037,11 @@ int fn_801D7C80(void *object, int direction) {
     return 0;
 }
 
-void stepWorldMorphAse(void *arg0) {
+void stepWorldMorphAse(void *element) {
     /* Advance a running WorldMorph_ASE element: blend its saved start value
      * toward its end value over the element's duration, apply the result to
      * the chosen morph group or audio parameter, then mark it finished. */
-    #define gFrameTick gFrameCount       /* global frame-tick counter */
-    #define kBlendMax f32One         /* 1.0f: upper bound on the blend */
-    #define kBlendMin f32Zero         /* 0.0f: lower bound / int->float bias */
-    #define ApplyGroupWeight applyMorphGroupWeight
-    #define SetAudioParam setMorphAudioWeight
-    struct WorldMorphAse *binding = (struct WorldMorphAse *)arg0;
+    struct WorldMorphAse *binding = (struct WorldMorphAse *)element;
     int elapsed;
     void *group;
     register float duration;
@@ -3056,33 +3051,28 @@ void stepWorldMorphAse(void *arg0) {
     float value;
 
     if (binding->state == 2) {
-        elapsed = (gFrameTick - binding->startTime) - binding->delay;
+        elapsed = (gFrameCount - binding->startTime) - binding->delay;
         if (elapsed >= 0) {
-            fraction = kBlendMax;
+            fraction = f32One;
             duration = (float)binding->duration;
             toValue = binding->toValue;
             fromValue = binding->fromValue;
-            fraction = fraction < (((float)elapsed - kBlendMin) / (duration - kBlendMin))
+            fraction = fraction < (((float)elapsed - f32Zero) / (duration - f32Zero))
                            ? fraction
-                           : (((float)elapsed - kBlendMin) / (duration - kBlendMin));
-            fraction = fraction > kBlendMin ? fraction : kBlendMin;
+                           : (((float)elapsed - f32Zero) / (duration - f32Zero));
+            fraction = fraction > f32Zero ? fraction : f32Zero;
             value = fromValue + fraction * (toValue - fromValue);
             group = binding->morphGroup;
             if (group != 0) {
-                ApplyGroupWeight(group, value);
+                applyMorphGroupWeight(group, value);
             } else {
-                SetAudioParam(binding->audioParam, value);
+                setMorphAudioWeight(binding->audioParam, value);
             }
         }
         if (elapsed >= binding->duration) {
             binding->state = 3;
         }
     }
-    #undef gFrameTick
-    #undef kBlendMax
-    #undef kBlendMin
-    #undef ApplyGroupWeight
-    #undef SetAudioParam
 }
 
 #pragma pop
