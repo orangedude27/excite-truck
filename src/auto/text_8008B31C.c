@@ -2194,7 +2194,7 @@ void fn_8006A3BCCopy(void)
 
 void fn_8006A3BCCopy(void);
 /* Alarm handler: switch to a fiber that runs the WUD BT-info persistence step on the shared alarm stack. */
-void fn_8006A440(u32 pAlarm, u32 pContext)
+void wudAlarmFiberCopy(u32 pAlarm, u32 pContext)
 {
     OSSwitchFiberEx(pAlarm, pContext, 0, 0, fn_8006A3BCCopy, (u8*)&lbl_80393680 + 0x1000);
 }
