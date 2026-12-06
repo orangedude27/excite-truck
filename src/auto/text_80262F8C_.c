@@ -532,7 +532,7 @@ void fn_80263980(void *setting) {
 }
 
 extern double lbl_80563BE0;
-s32 fn_80263998(void *obj, s32 event) {
+s32 handleToggleSwitchInput(void *obj, s32 event) {
     /* Handles events 0x125/0x126/0x127: when enabled, latches state at +0x28
      * and records a start time at +0x2C (ms) on event 0x125. */
     u8 *objBytes = (u8 *)obj;
