@@ -36,7 +36,7 @@ extern void fn_8029C3EC(void);
 extern void *fn_8029D464(void *, int);
 extern int lbl_8055F7F8;
 extern int lbl_8055F7F0;
-extern int lbl_804B5010[];
+extern int waterPools[];
 extern int lbl_8055CAA8;
 extern void fn_8028E398(void);
 extern void fn_802C6CF8(void);
@@ -92,7 +92,7 @@ void fn_8029C22C(void) {
     int index;
     float frameTime = fn_801E7E24();
     if (!((float)__fabs((double)frameTime) <= lbl_80558DC4)) {
-        poolSlot = (int *)&lbl_804B5010;
+        poolSlot = (int *)&waterPools;
         for (index = 0; index < lbl_8055F7F0; index++) {
             fn_8029D574(*poolSlot);
             poolSlot++;
@@ -119,7 +119,7 @@ void fn_8029C2D4(void) {
         DrawModelInstance(lbl_8055CAA8);
 
     bestDifference = lbl_80564628;
-    entry = lbl_804B5010;
+    entry = waterPools;
     bestObject = 0;
     i = 0;
     while (i < *(volatile int *)&lbl_8055F7F0) {
@@ -189,7 +189,7 @@ typedef struct NearObject {
    fn_802887EC runs it over the sorted list of objects near the players
    (arg0 = the NearObject array, arg1 = its count).  Every object that is
    close enough (distance < 2500.0), moving fast enough (speed at +0x50 > 2.5)
-   and still flagged is reported to each 3D water pool (lbl_804B5010,
+   and still flagged is reported to each 3D water pool (waterPools,
    lbl_8055F7F0 of them) and to each shallow water area (lbl_804B5030,
    lbl_8055F7F4 of them); when the splash effect system is up (fn_802BF4F0)
    splash particles are also emitted from the object (fn_8029CD48).
@@ -201,7 +201,7 @@ void fn_8029C450(void *arg0, int arg1) {
     extern void fn_8029CD48(void *);
     extern int fn_802BF4F0(void);
     extern int lbl_8055F7F0, lbl_8055F7F4;
-    extern int lbl_804B5010[], lbl_804B5030[];
+    extern int waterPools[], lbl_804B5030[];
     extern float lbl_80558DC4, lbl_80564638, lbl_8056463C;
     float minSpeed;    /* lbl_8056463C = 2.5 */
     float frameTime;
@@ -223,7 +223,7 @@ void fn_8029C450(void *arg0, int arg1) {
                 record->flag != 0) {
                 pool = 0;
                 while (pool < lbl_8055F7F0) {
-                    WaterPool_VehicleSplash(lbl_804B5010[pool], (void **)record);
+                    WaterPool_VehicleSplash(waterPools[pool], (void **)record);
                     pool++;
                 }
                 shallow = 0;
@@ -306,7 +306,7 @@ void fn_8029C664(void) {
     /* Warn if any two 3D water pools are closer together than the minimum
      * separation (250 units) based on their positions and radii. */
     minDistance = lbl_80564648;
-    poolA = lbl_804B5010;
+    poolA = waterPools;
     poolBase = poolA;
     for (i = 0; i < lbl_8055F7F0; ++poolA, ++i) {
         fn_8029D550((void *)*poolA, positionA, &radiusA);
@@ -335,7 +335,7 @@ extern "C" void *memset(void *, int, unsigned int);
 #pragma cplusplus on
 /* Builds the 3D water pools ("water iface"): opens the "water3d.val" parameter
    file and makes one 0x78-byte water pool per entry -- up to the eight the
-   lbl_804B5010 list holds -- from the entry's origin/right/up rectangle, its
+   waterPools list holds -- from the entry's origin/right/up rectangle, its
    texture index and the default simulation values below. */
 /* Build the 3D water pools from water3d.val, one per value-file entry, using each entry's rectangle and texture and the shared default simulation values. */ void buildWaterPools(void) {
     typedef struct { float x, y, z; } Vec;
@@ -366,7 +366,7 @@ extern "C" void *memset(void *, int, unsigned int);
         unsigned char pad1E[2];
     };
     extern char lbl_80349560[];       /* the module's strings, by the offsets below */
-    extern int lbl_804B5010[];        /* the water pools */
+    extern int waterPools[];        /* the water pools */
     extern int lbl_8055F7F0;          /* how many pools there are */
     extern int lbl_8055CAB4, lbl_8055CABC, lbl_8055CAC4;   /* "origin", "right", "up" */
     extern float lbl_80564628, lbl_80564630, lbl_8056464C, lbl_80564650;
@@ -406,7 +406,7 @@ extern "C" void *memset(void *, int, unsigned int);
             if (pool != 0)
                 pool = fn_8029D148(pool, &init, (float *)&params, texture);
             idx = lbl_8055F7F0;
-            lbl_804B5010[idx] = (int)pool;
+            waterPools[idx] = (int)pool;
             lbl_8055F7F0 = idx + 1;
         }
         releaseValueFile(valt);
@@ -418,7 +418,7 @@ extern "C" void *memset(void *, int, unsigned int);
 
 void fn_8029C934(void) {
     /* Destroy and free every active 3D water pool object, then reset the pool count. */
-    int *poolSlot = (int *)lbl_804B5010;
+    int *poolSlot = (int *)waterPools;
     int index = 0;
     while (index < lbl_8055F7F0) {
         fn_8029D464((void *)*poolSlot, 1);
