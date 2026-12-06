@@ -283,7 +283,7 @@ __declspec(section ".sdata") extern char gPropColor[];
  extern float constOne;
  extern float lbl_80562FB8;
  extern void buildClothCornerVertex(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *);
-extern float lbl_80562FB4;
+extern float const255;
 }
 #pragma cplusplus off
 
@@ -401,12 +401,12 @@ extern "C" void buildClothCornerVertex(Vertex_801F4F9C *vertex, DummyObj_801F4F9
   }
   nonNegative = scaled & (((-scaled) & (~scaled)) >> 31);
   blue = (nonNegative < 255) ? (nonNegative) : (255);
-  scaled = (int) (lbl_80562FB4 * color.y);
+  scaled = (int) (const255 * color.y);
   nonNegative = scaled & (((-scaled) & (~scaled)) >> 31);
   green = (nonNegative < 255) ? (nonNegative) : (255);
-  if (((int) (lbl_80562FB4 * color.x)) > ((0 + 1) - 1))
+  if (((int) (const255 * color.x)) > ((0 + 1) - 1))
   {
-    red = (int) (lbl_80562FB4 * color.x);
+    red = (int) (const255 * color.x);
   }
   else
   {
