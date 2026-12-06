@@ -544,7 +544,7 @@ extern int fn_802D0514(int);
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-/* RealName: MlistIsObjectFlagged. Test whether the per-object flag byte for
+/* Test whether the per-object flag byte for
  * `objectIndex` in the shared draw context is set (MlistClearObjectFlag clears that same
  * byte); object fields +0x10 and +0x18 are bases into the flag array. */
 int fn_802CDB20(void *object, int objectIndex) {
