@@ -81,6 +81,8 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     char *layer;
     unsigned char *type_p;
     unsigned short tile;
+    unsigned short heightSample;
+    int weightIndex;
     int next, sum;
     float h;
 
@@ -116,10 +118,11 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     if (next >= 0) {
         layer = *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810;
         while (layer != 0) {
-            char *p = (char *)((remX * 64 + remZ * 2) + (int)layer);
-            int idx = *(int *)(layer + 0x808);
-            next = *(int *)(layer + 0x80C);
-            h += terrainWeights[idx] * (*(float *)(layer + 0) + *(float *)(layer + 4) * (float)*(unsigned short *)(p + 8));
+            GroundLayer *overlay = (GroundLayer *)layer;
+            weightIndex = overlay->tableIndex;
+            heightSample = overlay->samples[remX][remZ];
+            next = overlay->next;
+            h += (overlay->baseHeight + overlay->heightScale * (float)heightSample) * terrainWeights[weightIndex];
             layer = next >= 0 ? *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810 : 0;
         }
     }
