@@ -218,7 +218,8 @@ void fn_8023BBA8(void) {
 #define MRoll_Reset fn_802411C8
 #define MRoll_SelectTrucks fn_8023FF1C
 #define MSingle_RefreshDriverSlots fn_8023BB0C
-#undef MEvent_SelectMultiplayer
+#define MSingle_PostEvent fn_8001EFC8
+#define MEvent_SelectMultiplayer fn_8024A4CC
     s32 cupIndex;
     s32 eventIndex;
     s32 mirrorMode;
