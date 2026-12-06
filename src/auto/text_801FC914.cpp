@@ -23,7 +23,7 @@ struct PathPoolTable {
 #define PATH_POOL_OBJECT_MAX     8  /* objects per pool */
 
 // One entry of a path spawner's list (the spawner object keeps 4 of them at +4,
-// count at +0x94; fillPathSpawnEntry fills one from the archive). fn_801FEDA4 spawns a
+// count at +0x94; fillPathSpawnEntry fills one from the archive). spawnPathProp spawns a
 // prop from the pool named here, restockPathObject hands it back.
 struct PathSpawnEntry {
     void *source;          // +0x00: object to place the prop at (position +0x10, quaternion +0x1C)
@@ -115,7 +115,7 @@ extern const char lbl_8033B820[];
 extern const char lbl_8033B90C[];
 void fn_80128668(void*);
 #define Mem_freeObject fn_80128668 /* frees a game object through the pool allocator */
-void fn_801FEDA4(void*);
+void spawnPathProp(void*);
 float randFloatInRange(int, void*, float, float);
 extern float lbl_80563034;
 extern const char lbl_8033B790[];
@@ -1032,7 +1032,7 @@ extern "C" void fn_801FD5E8(void *arg0, float farg0)
     *(float*)(tmh + 0x6C) = startValue + step * (endValue - startValue);
 }
 #pragma pop
-extern "C" void fn_801FEDA4(void*);
+extern "C" void spawnPathProp(void*);
 extern "C" float randFloatInRange(int, void*, float, float);
 extern "C" float fn_801E7E24(void);
 extern "C" void* memset(void*, int, unsigned long);
@@ -1329,7 +1329,7 @@ extern "C" void fn_801FE77C(void* container) {
     int index = 0;
     while (index < *(int*)((char*)container + 0x94)) {
         if (*(unsigned short*)(entry + 0x14) == 0)
-            fn_801FEDA4(entry);
+            spawnPathProp(entry);
         entry += 0x24;
         ++index;
     }
@@ -1347,7 +1347,7 @@ extern "C" void fn_801FE7E8(void *spawners) {
             entry->nextSpawn = remaining;
             if (remaining < threshold) {
                 typedef float (*RandomInRangeFn)(int, float, float);
-                fn_801FEDA4(entry);
+                spawnPathProp(entry);
                 entry->nextSpawn = ((RandomInRangeFn)randFloatInRange)(0, entry->minDelay, entry->maxDelay);
             }
         }
@@ -1565,7 +1565,7 @@ foundEntry:
 }
 
 extern "C" int stricmp(const char *, const char *);
-void fn_801FEDA4(void *arg0) {
+void spawnPathProp(void *arg0) {
     // Spawn a path prop: look up the pool named in the spawner entry (arg0+4) in the
     // global pool table, take a random object off that pool's unused list, initialize
     // it from the entry's source object and add it to the pool's in-use list.
