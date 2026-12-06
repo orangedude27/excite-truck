@@ -622,7 +622,7 @@ extern char lbl_802FCEA8[];
 __declspec(section ".sdata") extern char lbl_80558C08[];
 __declspec(section ".sdata") extern char lbl_80558C10[];
 __declspec(section ".sdata") extern char lbl_80558BD0[];
-extern char *fn_80029004(char *, int);
+extern char *gameStrrchr(char *, int);
 extern "C" char *getLocalizedText(char *);
 extern int fn_80016DD8(const char *);
 extern int fn_8013C8E8(char *);
@@ -695,7 +695,7 @@ extern "C" void fn_80017010(void *arg0) {
                 if (--n <= 0) { dst[-1] = 0; break; }
             }
             {
-                char *found = fn_80029004(sp88, 0x5F);
+                char *found = gameStrrchr(sp88, 0x5F);
                 if (found != (char *)0) {
                     *found = 0;
                     eidx = 0;

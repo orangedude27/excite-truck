@@ -287,13 +287,13 @@ void fn_80236960(char *fileName) {
 void fn_802369A8(char *dst, int size, int index) {
     extern char lbl_8055BA08[8], lbl_8055BA10[8];
     extern int boundedSprintf(void *, int, const char *, ...);
-    extern char *fn_80029004(char *, int);
+    extern char *gameStrrchr(char *, int);
     char *dot;
     const char *suffix;
 
     /* Build "a_<index>.val" into dst by formatting a prefix, stripping any extension, and appending ".val". */
     boundedSprintf(dst, size, lbl_8055BA08, index);
-    dot = fn_80029004(dst, '.');
+    dot = gameStrrchr(dst, '.');
     if (dot) *dot = 0;
     suffix = lbl_8055BA10;
     while ((signed char)*dst) { --size; ++dst; }
@@ -776,7 +776,7 @@ void fn_80237A84(void *allocator) {
 extern char lbl_8055BA08[];
 extern char lbl_8055BA10[];
 extern char lbl_80498664[];
-extern char *fn_80029004(char *, int);
+extern char *gameStrrchr(char *, int);
 /* No-op trail/anim hook: fn_80236950 forwards here alongside the trail
  * activate/deactivate/status hooks (fn_80237DA0 / fn_80237E7C / fn_80237EFC). */
 void fn_80237A9C(void) {

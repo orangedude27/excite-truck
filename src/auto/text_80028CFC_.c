@@ -196,7 +196,7 @@ char *strchr(const char *str, int chr) {
     return (want ? 0 : (char *)p);
 }
 
-unsigned char *fn_80029004(const unsigned char *s, int c) {
+unsigned char *gameStrrchr(const unsigned char *s, int c) {
     /* Return a pointer to the last occurrence of (unsigned char)c in s, or 0 if not found (like strrchr). */
     const unsigned char *p = s - 1;
     unsigned long ch = (c & 0xff);

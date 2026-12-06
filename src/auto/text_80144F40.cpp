@@ -2465,7 +2465,7 @@ extern "C" void *fn_801484A4(const char *arg0, void *arg1) {
 }
 #pragma pop
 extern "C" {
-char *fn_80029004(char *, int);
+char *gameStrrchr(char *, int);
 char *strcpy(char *, const char *);
 char *strchr(const char *, int);
 s32 FileOpenSecondary(const char *);
@@ -2477,7 +2477,7 @@ extern char lbl_8032D28C[];
 #pragma scheduling invalid_target
 extern "C" void fn_80148534(void *arg0) {
     /* Replace an object's name extension with ".txt", resolve it, apply loaded data to sub-objects at +0x2C/+0x30/+0x34/+0x3C, and release the handle. */
-    strcpy(fn_80029004((char *)arg0 + 5, '.'), lbl_80559E70);
+    strcpy(gameStrrchr((char *)arg0 + 5, '.'), lbl_80559E70);
     char *name = (char *)arg0;
     name += 5;
     if (strchr(name, '/') != 0)

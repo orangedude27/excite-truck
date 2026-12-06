@@ -122,7 +122,7 @@ extern "C" void fn_8022BAD0(s32, s32, s32, s32, s32, s32, s32, long long, s32, f
 extern "C" s32 fn_80218C14(s32, s32);
 extern "C" s32 Abend_Panic(const char *);
 extern "C" s32 fn_80214934(const void *, s32, void *, s32);
-extern "C" s32 fn_80029004(const char *, s32);
+extern "C" s32 gameStrrchr(const char *, s32);
 extern "C" s32 boundedSprintf(void *, s32, const char *, s32, s32, const char *);
 extern "C" unsigned long strlen(const char *);
 #pragma small_data on
@@ -594,7 +594,7 @@ extern "C" void *makeImageFromPath(char *path, s32 countDivisor, s32 width, s32 
     struct CanvasImage { void *vtable; void *value; s32 count; s32 divisor; };
     /* Allocate an image object chosen by the path's extension (the text after the
        last '.'): stp -> stamp, cvs -> canvas, img -> image, art -> art; else panic. */
-    char *dot = (char *)fn_80029004(path, 0x2e);
+    char *dot = (char *)gameStrrchr(path, 0x2e);
     StampImage *stamp;
     CanvasImage *canvas;
     void *obj;
@@ -1841,7 +1841,7 @@ extern "C" s32 fn_8021481C(void *arg0) {
 extern "C" s32 fn_80214934(const void* dir, s32 path, void* out, s32 outSize) {
     /* Write "<dir>\<name>" into out, where <name> is `path` cut at its first '.'
        (the extension is dropped); returns the number of characters written. */
-    s32 nameEnd = fn_80029004((const char*)path, '.');
+    s32 nameEnd = gameStrrchr((const char*)path, '.');
     if (nameEnd == 0) {
         nameEnd = (s32)((const char*)path + strlen((const char*)path));
     }
@@ -2609,7 +2609,7 @@ extern "C" void* __dt__14CollisionSpaceFv_802155B4(void* arg0, s32 arg1) {
     return arg0;
 }
 
-extern "C" s32 fn_80029004(const char *, s32);
+extern "C" s32 gameStrrchr(const char *, s32);
 extern "C" s32 boundedSprintf(void *, s32, const char *, s32, s32, const char *);
 extern "C" unsigned long strlen(const char *);
 extern "C" s32 stampGetFrameCount(s32);

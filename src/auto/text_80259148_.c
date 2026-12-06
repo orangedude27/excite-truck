@@ -1091,7 +1091,7 @@ extern char lbl_80345208[];
 __declspec(section ".sdata") extern char lbl_8055C384[];
 extern int fn_8012C33C(char *);
 extern int fn_802C6FC0(char *, int, int);
-extern char *fn_80029004(char *, int);
+extern char *gameStrrchr(char *, int);
 extern int strlen(char *);
 
 extern char lbl_80345208[]; /* "*uiaction.res/" */
@@ -1149,8 +1149,8 @@ __declspec(section ".sdata") extern char lbl_8055C384[]; /* ".mo0" extension */
                 }
             }
         }
-        if (fn_80029004(resourcePath, '.') != 0) {
-            pathCursor = fn_80029004(resourcePath, '.');
+        if (gameStrrchr(resourcePath, '.') != 0) {
+            pathCursor = gameStrrchr(resourcePath, '.');
             *pathCursor = 0;
         }
         extScan = resourcePath;

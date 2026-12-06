@@ -51,13 +51,13 @@ extern char *lbl_8055D300; /* points at "uisingle": the movie to play when none 
 extern void *operatorNew(s32, const char *);
 extern s32 fn_802ECD68(void *, void *, s32);
 #pragma scheduling reset
-extern unsigned char *fn_80029004(const unsigned char *, int);
+extern unsigned char *gameStrrchr(const unsigned char *, int);
 extern void strncpy(unsigned char *, const unsigned char *, int);
 #pragma dont_inline on
 /* Copies at most arg2 bytes of src into dst, truncating at the first '.' (including it) when present, and NUL-terminates within the copied length. */
 void fn_802ECCE4(char *dst, void *src, s32 maxLen) {
     s32 length = maxLen;
-    unsigned char *match = fn_80029004((const unsigned char *)src, 0x2E);
+    unsigned char *match = gameStrrchr((const unsigned char *)src, 0x2E);
 
     if (match != 0) {
         s32 matchLength = (s32)((match + 1) - (unsigned char *)src);

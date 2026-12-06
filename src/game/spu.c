@@ -768,7 +768,7 @@ char *__repair_addr;
 
     extern char lbl_8034D210[];
     extern float lbl_80565138, lbl_8056513C;
-    extern char *fn_80029004(char *, int);
+    extern char *gameStrrchr(char *, int);
     extern int stricmp(const char *, const char *);
     extern char *strcpy(char *, const char *);
     struct Res {
@@ -792,7 +792,7 @@ char *__repair_addr;
     struct Res *res;
     char *slot;
     int flag;
-    found = fn_80029004(arg0, 0x2F);
+    found = gameStrrchr(arg0, 0x2F);
     if (found != 0) name = found + 1;
     else name = arg0;
     freeIdx = -1;

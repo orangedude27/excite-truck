@@ -126,7 +126,7 @@ int getTextureSlotTexObj(int slotIndex) {
     return *(int *)((char *)textureSlots + slotOffset + 0x28);
 }
 
-extern char *fn_80029004(char *, int); /* strchr */
+extern char *gameStrrchr(char *, int); /* strchr */
 extern char lbl_8055D048;              /* ".tm0": suffix of a texture archive member's name */
 /* Build a texture archive name into dst: bounded-copy srcName, truncate at its '.' extension, then append the ".tm0" suffix; returns dst. */ int fn_802CA2A8(void *dst, int capacity, int srcName) {
     /* Build a texture archive name: copy the source name into the caller's
@@ -149,7 +149,7 @@ extern char lbl_8055D048;              /* ".tm0": suffix of a texture archive me
         }
     }
 
-    dot = fn_80029004(name, '.'); /* strchr: cut the name at its extension */
+    dot = gameStrrchr(name, '.'); /* strchr: cut the name at its extension */
     *dot = 0;
     suffix = &lbl_8055D048;
     cursor = name;

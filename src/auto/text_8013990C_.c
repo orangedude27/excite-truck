@@ -306,7 +306,7 @@ int fn_80139EC4(void *container, float x, float y) {
 
 extern int getEventNameById(int); /* zone id -> its name string; kept int here, cast at the call */
 extern void *__AXGetStudio_8000AC2C(void); /* -> the device/directory name buffer used in archive paths */
-extern char *fn_80029004(char *, int); /* strrchr: last occurrence of the character */
+extern char *gameStrrchr(char *, int); /* strrchr: last occurrence of the character */
 extern int sprintf(char *, const char *, ...);
 extern char *strchr(const char *, int);
 extern char *strncpy(char *, const char *, unsigned int);
@@ -352,7 +352,7 @@ extern "C" void openZoneResourceTable(void *loader) {
     }
     gResourceTable = ((int (*)(char *))getQuietValueFile)(path);
     if (gResourceTable == 0 && !hasSlash) {
-        strcpy(fn_80029004(path, '.'), lbl_80559C58); /* ".val" over the old extension */
+        strcpy(gameStrrchr(path, '.'), lbl_80559C58); /* ".val" over the old extension */
         gResourceTable = ((int (*)(char *))getQuietValueFile)(path + 1);
     }
     strcpy((char *)&gResourcePath, path);

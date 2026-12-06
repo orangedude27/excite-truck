@@ -84,7 +84,7 @@ extern "C" void fn_80128660(s32);
 extern "C" s32 fn_802E748C(s32, s32, void *);
 extern "C" s32 KERNEL_GetTimeMs(void);
 extern "C" void fn_8002B0D8(char *);
-extern "C" char *fn_80029004(char *, int);
+extern "C" char *gameStrrchr(char *, int);
 extern "C" s32 getResourceData(s32, s32, s32, s32, s32, s32);
 class Unk8012A570 { public: virtual ~Unk8012A570(); };
 
@@ -667,9 +667,9 @@ loop_5_copy:
     temp = (s8)temp_r3;
     if (temp != 0) goto loop_5_limit;
 loop_5_done:
-    dot = fn_80029004(sp10, 0x2E);
+    dot = gameStrrchr(sp10, 0x2E);
     if ((s8)*dot != 0) {
-        dot = fn_80029004(sp10, 0x2E);
+        dot = gameStrrchr(sp10, 0x2E);
         *dot = 0;
     }
     var_r6_2 = sp10; var_r5_2 = 0x80;
@@ -922,7 +922,7 @@ extern "C" void *fn_8012B32C(const char *arg0) {
 }
 #pragma scheduling on
 
-extern "C" char *fn_80029004(char *, int);
+extern "C" char *gameStrrchr(char *, int);
 #pragma push
 #pragma scheduling invalid_target
 extern "C" void fn_8012B3D4(char *arg0, int arg1, char *arg2, int arg3, char *arg4) {
@@ -943,7 +943,7 @@ extern "C" void fn_8012B3D4(char *arg0, int arg1, char *arg2, int arg3, char *ar
         }
     }
 
-    slash = fn_80029004(arg0, 0x2F);
+    slash = gameStrrchr(arg0, 0x2F);
     if (slash != 0) {
         *slash = 0;
         src = slash + 1;
@@ -1473,7 +1473,7 @@ extern "C" void fn_8012BF28(void) {
         if ((u32)(opened + 0x10000) != 0xFFFF) {
             handle = opened;
             do {
-                *fn_80029004(filename, '.') = 0;
+                *gameStrrchr(filename, '.') = 0;
                 dst_s1 = filename; rem_s1 = 0x80; goto scan_test_1;
 scan_step_1:
                 --rem_s1; ++dst_s1;
@@ -1497,7 +1497,7 @@ copy_name_body:
                         ch2 = *src_c++; *dst_c++ = ch2; if ((s8)ch2 != 0) goto copy_name_limit;
 copy_name_done:
                         ;
-                        if ((s8)*fn_80029004(name, '.') != 0) *fn_80029004(name, '.') = 0;
+                        if ((s8)*gameStrrchr(name, '.') != 0) *gameStrrchr(name, '.') = 0;
                         dst_s2 = name; rem_s2 = 0x80; goto scan_test_2;
 scan_step_2:
                         --rem_s2; ++dst_s2;
@@ -2384,7 +2384,7 @@ name_copy:
     c = *nameSrc++; *pathDst++ = c;
     if ((s8)c != 0) goto name_limit;
 name_done:
-    if ((s8)*fn_80029004(tocPath, '.') != 0) *fn_80029004(tocPath, '.') = 0;  // cut the set name's own extension
+    if ((s8)*gameStrrchr(tocPath, '.') != 0) *gameStrrchr(tocPath, '.') = 0;  // cut the set name's own extension
     extDst = tocPath; extLeft = sizeof(tocPath);
     goto ext_scan_test;
 ext_scan_step:
@@ -2725,9 +2725,9 @@ path_copy:
     pathChar = *path++; *pathDst++ = pathChar;
     if ((s8)pathChar != 0) goto path_limit;
 path_done:
-    dot = fn_80029004(tocPath, 0x2E);
+    dot = gameStrrchr(tocPath, 0x2E);
     if ((s8)*dot != 0) {
-        dot = fn_80029004(tocPath, 0x2E);
+        dot = gameStrrchr(tocPath, 0x2E);
         *dot = 0;
     }
     scan = tocPath; suffixRemaining = 0x80;
@@ -3153,7 +3153,7 @@ name_copy:
     c = *nameSrc++; *pathDst++ = c;
     if ((s8)c != 0) goto name_limit;
 name_done:
-    if ((s8)*fn_80029004(tocPath, '.') != 0) *fn_80029004(tocPath, '.') = 0;  // cut the set name's own extension
+    if ((s8)*gameStrrchr(tocPath, '.') != 0) *gameStrrchr(tocPath, '.') = 0;  // cut the set name's own extension
     extDst = tocPath; extLeft = sizeof(tocPath);
     goto ext_scan_test;
 ext_scan_step:

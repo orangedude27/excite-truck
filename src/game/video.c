@@ -13,7 +13,7 @@ extern void *fn_802E0C04(u32);
 extern void fn_802E0D44(u32);
 extern u8 lbl_8055D150, lbl_8055D158, lbl_8055D160;
 extern int boundedSprintf(void *, int, const char *, ...);
-extern char *fn_80029004(char *, int);
+extern char *gameStrrchr(char *, int);
 extern void VideoObject_OpenMovie(void *);
 extern char lbl_8034CBC4[];
 __declspec(section ".sdata") extern char lbl_8055D168[];
@@ -1067,7 +1067,7 @@ s32 fn_802E11A4(const char *name, u8 mode) {
     object->binkHandle = 0;
     object->flags = mode;
     boundedSprintf(object->name, NAME_CAPACITY, VIDEO_PATH_FMT, name);
-    dot = fn_80029004(object->name, DOT_CHAR);
+    dot = gameStrrchr(object->name, DOT_CHAR);
     if (dot != 0)
         *dot = 0;
     dest = object->name;

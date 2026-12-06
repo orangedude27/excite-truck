@@ -278,7 +278,7 @@ void fn_802350BC(void) {
 
 extern char lbl_8055B9E8[4];
 extern char lbl_8055B9F0[4];
-extern char *fn_80029004(char *, int);
+extern char *gameStrrchr(char *, int);
 /* gArtGet: return the loaded art set for a resource name, bumping its
  * reference count, or create it (texture handle + the ".tab" picture table). */
 void *ArtSetGet(const char *resourceName) {
@@ -307,7 +307,7 @@ void *ArtSetGet(const char *resourceName) {
     CopyStrB_8023512C(fullName, 0x80, (char *)artSet);
     CopyStrI_8023512C(fullName, 0x80, tableName);
     /* Strip the extension and load the matching .tab table next to it. */
-    dot = fn_80029004(tableName, 0x2E);
+    dot = gameStrrchr(tableName, 0x2E);
     if (dot != 0)
         *dot = 0;
     else

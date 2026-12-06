@@ -61,7 +61,7 @@ extern "C" void *memcpy(void *, const void *, unsigned int);
 extern u32 lbl_802F9B40[];
 __declspec(section ".sdata") extern const char lbl_8055B328[], lbl_8055B32C[], lbl_8055B330[], lbl_8055B334[], lbl_8055B338[], lbl_8055B340[], lbl_8055B344[], lbl_8055B348[], lbl_8055B34C[], lbl_8055B354[], lbl_8055B35C[], lbl_8055B364[];
 extern const f32 lbl_8056300C;
-extern "C" char *fn_80029004(char *, s32);
+extern "C" char *gameStrrchr(char *, s32);
 extern const f32 lbl_80563004, lbl_80563008;
 __declspec(section ".sdata") extern const char lbl_8055B314[], lbl_8055B31C[], lbl_8055B320[], lbl_8055B324[];
 extern "C" int fn_801D04D0(const char *);
@@ -1124,7 +1124,7 @@ typeChecked:
             if ((s8)c == 0) break;
         }
         {
-            char *dot = fn_80029004(dest + 0x58, 0x2E);
+            char *dot = gameStrrchr(dest + 0x58, 0x2E);
             if (dot == 0) {
                 goto done;
             }
@@ -1179,7 +1179,7 @@ typeChecked:
             if ((s8)c == 0) break;
         }
         {
-            char *dot = fn_80029004(dest + 0x58, 0x2E);
+            char *dot = gameStrrchr(dest + 0x58, 0x2E);
             if (dot == 0) {
                 goto done;
             }
@@ -2544,7 +2544,7 @@ extern "C" void fn_801FAAC4(char *dest, void *mgr) {
             if ((s8)ch == 0) break;
         }
         {
-            char *dot = fn_80029004(dest + 0x58, 0x2E);
+            char *dot = gameStrrchr(dest + 0x58, 0x2E);
             if (dot == 0) {
                 return;
             }
@@ -2599,7 +2599,7 @@ extern "C" void fn_801FAAC4(char *dest, void *mgr) {
             if ((s8)ch == 0) break;
         }
         {
-            char *dot = fn_80029004(dest + 0x58, 0x2E);
+            char *dot = gameStrrchr(dest + 0x58, 0x2E);
             if (dot == 0) {
                 return;
             }

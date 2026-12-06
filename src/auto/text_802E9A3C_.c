@@ -429,7 +429,7 @@ int scanSongDirectory(void *dirPath, int maxDepth) {
     extern void boundedSprintf(char *, long, const char *, ...);
     extern int fn_800B7C90(char *, int, char *);
     extern int fn_800B7CBC(char *);
-    extern char *fn_80029004(char *, int);
+    extern char *gameStrrchr(char *, int);
     extern int strcmp(const char *, const char *);
     extern int stricmp(const char *, const char *);
     extern unsigned long strlen(const char *);
@@ -463,7 +463,7 @@ int scanSongDirectory(void *dirPath, int maxDepth) {
                             ((long (*)(char *, ...))Abend_Log)(strings + 0x230);
                         }
                     }
-                } else if ((ext = fn_80029004(entryName, 0x2E)) != 0 && stricmp(ext, &mp3Extension) == 0) {
+                } else if ((ext = gameStrrchr(entryName, 0x2E)) != 0 && stricmp(ext, &mp3Extension) == 0) {
                     destEntry = songTable + songCount * 0x610;
                     if (strlen(findData + 0x22D) < 0x208 && strlen((char *)dirPath) < 0x200) {
                         strncpy(destEntry + 0x200, findData + 0x22D, 0x207);

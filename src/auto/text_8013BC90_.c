@@ -23,7 +23,7 @@ typedef struct CacheObj { struct CacheVt *vt; } CacheObj;
 struct CacheVt { void *pad[2]; void *(*m2)(CacheObj *, char *); void *pad3; int (*m4)(CacheObj *, char *); };
 extern unsigned char lbl_8042F8C8[];
 extern char *strchr(const char *, int);
-extern char *fn_80029004(char *, int);
+extern char *gameStrrchr(char *, int);
 extern void *operatorNew(int, const char *);
 extern void fn_8013A264(void *);
 extern void fn_8013BF3C(void);
@@ -68,7 +68,7 @@ copied:
     if (strchr(base, '/') != 0)
         base = strchr(base, '/') + 1;
     {
-        char *p = fn_80029004(base, '.');
+        char *p = gameStrrchr(base, '.');
         if (p)
             *p = 0;
     }

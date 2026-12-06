@@ -201,7 +201,7 @@ void fn_801E6B98(void* object) {
 
 extern void *getResourceData(const char *, unsigned int, int *, int *, unsigned char *, unsigned char *);
 extern char *strcpy(char *, const char *);
-extern char *fn_80029004(const char *, int);
+extern char *gameStrrchr(const char *, int);
 extern void fn_80028E00(char *, const char *);
 extern const char lbl_80339A64[];
 extern const char lbl_80339A78[];
@@ -228,7 +228,7 @@ void *fn_801E6BEC(char *arg0) {
         Abend_Panic(lbl_80339A78, path, loadInfo.version, 2);
     strcpy(animData + 0x10, path);
     {
-        char *dot = fn_80029004(animData + 0x10, 0x2e);
+        char *dot = gameStrrchr(animData + 0x10, 0x2e);
         if (dot != 0)
             *dot = 0;
     }

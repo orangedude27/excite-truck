@@ -127,11 +127,11 @@ extern "C" void fn_801561E0(s32 subobjectThis) {
     registerTargetEntry(subobjectThis - 0xC);
 }
 
-extern "C" u8 *fn_80029004(void *, s32);
+extern "C" u8 *gameStrrchr(void *, s32);
 #pragma dont_inline fn_801561E8
 extern "C" void fn_801561E8(u8 *path) {
     /* Strip a file extension by replacing the last '.' in the string with a null terminator. */
-    u8 *dot = fn_80029004(path, '.');
+    u8 *dot = gameStrrchr(path, '.');
     if (dot != 0) {
         *dot = 0;
     }
