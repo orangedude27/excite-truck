@@ -1565,41 +1565,41 @@ foundEntry:
 }
 
 extern "C" int stricmp(const char *, const char *);
-void spawnPathProp(void *arg0) {
+void spawnPathProp(void *spawnEntry) {
     // Spawn a path prop: look up the pool named in the spawner entry (arg0+4) in the
     // global pool table, take a random object off that pool's unused list, initialize
     // it from the entry's source object and add it to the pool's in-use list.
-    PathSpawnEntry *entry = (PathSpawnEntry *)arg0;
+    PathSpawnEntry *entry = (PathSpawnEntry *)spawnEntry;
     PathPool *pool = (PathPool *)gPathPoolTable;
-    int i = 0;
+    int poolIndex = 0;
     PathPool *scan = pool;
-    while (i < ((PathPoolTable *)pool)->poolCount) {
+    while (poolIndex < ((PathPoolTable *)pool)->poolCount) {
         if (stricmp(entry->poolName, scan->name) == 0) {
-            pool = pool + i;
+            pool = pool + poolIndex;
             goto found;
         }
         scan = scan + 1;
-        i++;
+        poolIndex++;
     }
     pool = 0;
 found:
     if (pool == 0) {
         Abend_Panic(lbl_8033B84C, entry->poolName);
     }
-    int count = pool->unusedCount;
-    if (count > 0) {
-        int index = randomInt(0, count);
-        void *selected = pool->unused[index];
-        int j = index + 1;
-        void **p = (void **)((char *)pool + j * 4);
-        for (; j < pool->unusedCount; j++, p++) {
-            p[3] = p[4];
+    int freeCount = pool->unusedCount;
+    if (freeCount > 0) {
+        int randomIndex = randomInt(0, freeCount);
+        void *prop = pool->unused[randomIndex];
+        int shiftIndex = randomIndex + 1;
+        void **slot = (void **)((char *)pool + shiftIndex * 4);
+        for (; shiftIndex < pool->unusedCount; shiftIndex++, slot++) {
+            slot[3] = slot[4];
         }
         pool->unusedCount -= 1;
-        initPathProp(selected, arg0);
-        int c2 = pool->inUseCount;
-        pool->inUse[c2] = selected;
-        pool->inUseCount = c2 + 1;
+        initPathProp(prop, spawnEntry);
+        int inUseIndex = pool->inUseCount;
+        pool->inUse[inUseIndex] = prop;
+        pool->inUseCount = inUseIndex + 1;
     }
 }
 
