@@ -2794,7 +2794,7 @@ next:
 
 #pragma pop
 extern "C" s32 fn_800A7B34(void *, void *);
-extern "C" s32 touchCachePage(void *manager, void *listHeadPtr, s32 nodePtr, s32 setTimestamp) {
+extern "C" s32 touchCachePage(void *volume, void *listHeadPtr, s32 nodePtr, s32 setTimestamp) {
     /* Move node to the front of the cache-block list, mark it dirty, update its
      * tracked range/timestamp, and flush it through fn_800A7B34 when required. */
     s32 scratch0;
@@ -2840,14 +2840,14 @@ extern "C" s32 touchCachePage(void *manager, void *listHeadPtr, s32 nodePtr, s32
     }
 
     if (setTimestamp != 0) {
-        M2C_FIELD((void *)nodePtr, s32 *, 0x1C) = (s32)M2C_FIELD(manager, s32 *, 0x1644);
+        M2C_FIELD((void *)nodePtr, s32 *, 0x1C) = (s32)M2C_FIELD(volume, s32 *, 0x1644);
     } else {
         M2C_FIELD((void *)nodePtr, s32 *, 0x1C) = 0;
     }
 
-    managerFlags = M2C_FIELD(manager, s32 *, 0x1624);
+    managerFlags = M2C_FIELD(volume, s32 *, 0x1624);
     if ((managerFlags & 1) || ((managerFlags & 4) && (*nodeFlags & 4))) {
-        flushResult = ((s32 (*)(void *, void *))fn_800A7B34)(manager, (void *)nodePtr);
+        flushResult = ((s32 (*)(void *, void *))fn_800A7B34)(volume, (void *)nodePtr);
         if (flushResult != 0) {
             return flushResult;
         }
