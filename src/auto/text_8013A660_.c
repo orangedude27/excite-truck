@@ -16,7 +16,7 @@ extern char lbl_8055E161;
 extern float fn_80134B58(float *, float);
 extern float fn_8013B5DC(int, int);
 extern int fn_80028E00(char *, int);
-extern int fn_8013A6D4(int);
+extern int getDifficultyPrefix(int);
 extern int Abend_Panic(char *, ...);
 extern char lbl_8032C1A0[];
 extern char lbl_8032C1E8[];
@@ -60,7 +60,7 @@ int fn_8013A6C4(void *entryA, void *entryB) {
     return *(int *)((char *)entryA + 8) - *(int *)((char *)entryB + 8);
 }
 
-int fn_8013A6D4(int difficultyIndex) {
+int getDifficultyPrefix(int difficultyIndex) {
 #define gDifficultyPrefixes difficultyPrefixes
     int prefixes[3];
     int *cursor = gDifficultyPrefixes;
@@ -76,7 +76,7 @@ int fn_8013A6D4(int difficultyIndex) {
 #pragma inline_depth(0)
 char *fn_8013A708(char *dest, int prefixIndex, int suffix) {
     /* Builds a name by copying the difficulty prefix for prefixIndex and appending the suffix. */
-    strcpy(dest, (char *)fn_8013A6D4(prefixIndex));
+    strcpy(dest, (char *)getDifficultyPrefix(prefixIndex));
     fn_80028E00(dest, suffix);
     return dest;
 }
