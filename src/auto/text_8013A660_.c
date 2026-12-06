@@ -119,7 +119,7 @@ void fn_8013A7E8(unkVtable **arg0, char *arg1, char *arg2) {
 extern char lbl_8032C1E8[];
 extern char lbl_8032C1F8[];
 #pragma cplusplus on
-extern "C" int fn_8013A860(float *outValues, void *reader) {
+extern "C" int readPlainSkillSpeed(float *outValues, void *reader) {
     class LocalVtable {
     public:
         virtual void v1();
@@ -192,7 +192,7 @@ extern "C" void getContestSkillSpeed(float *skill_speed, int *entry) {
      * at +4 of that record picks an event record (fn_80012820, 0x84 or 0x88
      * bytes each).  The contest table is the scene record's +0x20 and the event
      * table the event record's +0x80.  Each can supply the pair two ways:
-     * fn_8013A860 reads the plain "speed_factor"/"skill_range" elements, and
+     * readPlainSkillSpeed reads the plain "speed_factor"/"skill_range" elements, and
      * fn_8013A9C0 interpolates them when the table has "easy_skill_range"
      * (fn_8013B6C0 turns entry[3], the race stage, into the row/fraction pair
      * that lerps between the "easy_"/"medium_"/"hard_" elements - fn_8013A90C).
@@ -205,8 +205,8 @@ extern "C" void getContestSkillSpeed(float *skill_speed, int *entry) {
     void *contest_rec = getContestSlotEntry(*entry);
     void *event_rec = fn_80012820(*(int *)((char *)contest_rec + 4));
 
-    if (((int (*)(float *, void *, void *))fn_8013A860)(skill_speed, *(void **)((char *)contest_rec + 0x20), strings + AI_STR_CONTEST_TABLE) == 0 &&
-        ((int (*)(float *, void *, void *))fn_8013A860)(skill_speed, *(void **)((char *)event_rec + 0x80), strings + AI_STR_EVE_TABLE) == 0 && fn_8013A9C0(skill_speed, *(void **)((char *)contest_rec + 0x20), entry, strings + AI_STR_CONTEST_TABLE) == 0 && fn_8013A9C0(skill_speed, *(void **)((char *)event_rec + 0x80), entry, strings + AI_STR_EVE_TABLE) == 0) {
+    if (((int (*)(float *, void *, void *))readPlainSkillSpeed)(skill_speed, *(void **)((char *)contest_rec + 0x20), strings + AI_STR_CONTEST_TABLE) == 0 &&
+        ((int (*)(float *, void *, void *))readPlainSkillSpeed)(skill_speed, *(void **)((char *)event_rec + 0x80), strings + AI_STR_EVE_TABLE) == 0 && fn_8013A9C0(skill_speed, *(void **)((char *)contest_rec + 0x20), entry, strings + AI_STR_CONTEST_TABLE) == 0 && fn_8013A9C0(skill_speed, *(void **)((char *)event_rec + 0x80), entry, strings + AI_STR_EVE_TABLE) == 0) {
         float factor;
         float range;
         range = defaultSkillRange;
