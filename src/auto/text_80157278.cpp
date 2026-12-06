@@ -1744,23 +1744,23 @@ extern "C" void stepBonusTrackerAward(void* arg0) {
 #pragma push
 #pragma processor gekko
 #pragma dont_inline on
-extern "C" f32 emitBonusTrackerValue(void* arg0, void*) {
+extern "C" f32 emitBonusTrackerValue(void* tracker, void*) {
     /* Emit the current record's scaled value for this frame player and reset its
      * progress/time counters, returning the emitted value (or 0 when nothing is emitted). */
-    Fn8015889C* self = (Fn8015889C*)arg0;
+    Fn8015889C* self = (Fn8015889C*)tracker;
     f32 value = 0.0f;
-    if (*(f32*)((u8*)arg0 + 0x25c) > *(f32*)((u8*)arg0 + 0x24c) && self->v23() > 0) {
-        value = *(f32*)((u8*)arg0 + 0x250) * self->v20(self->v23());
-        self->v35(&value);
-        self->v33();
+    if (self->mProgress25C > self->mLevel24C && self->v23() > 0) {
+        value = self->mGain250 * self->v20(self->v23());
+        self->v35(&value);   /* scale the emitted value */
+        self->v33();         /* consume the pending record */
     }
-    if (!((f32)__fabs(value) <= lbl_80558DC4[0]))
-        self->v38(*(f32*)((u8*)arg0 + 0x25c));
-    f32 time = *(f32*)((u8*)arg0 + 0x258) + lbl_8056177C;
-    f32 zero = lbl_80561754;
-    *(f32*)((u8*)arg0 + 0x25c) = zero;
-    *(f32*)((u8*)arg0 + 0x264) = zero;
-    *(f32*)((u8*)arg0 + 0x258) = time;
+    if (!((f32)__fabs(value) <= DRIFT_EPSILON))
+        self->v38(self->mProgress25C);
+    f32 time = self->mTime258 + FRAME_TIME;
+    f32 zero = BONUS_NONE;
+    self->mProgress25C = zero;
+    self->mProgress264 = zero;
+    self->mTime258 = time;
     return value;
 }
 #pragma pop
