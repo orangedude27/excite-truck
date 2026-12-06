@@ -176,7 +176,7 @@ extern void fn_8001BA68(void *);
 extern void fn_801BFE7C(void *, void *, void *);
 extern void fn_801C0E60(void *, void *, void *);
 extern void fn_801C7254(void *, s32, s32, s32, s32, s32, s32, s32);
-extern void fn_801E67B4(void *, void *, void *);
+extern void Mtx33MultVec(void *, void *, void *);
 extern void fn_802C7A38(s32, void *, s32);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -304,7 +304,7 @@ void fn_801E65BC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4)
       dst = base;
       fn_80015B20(dst, sp38, sp14box.v);
       fn_8001BA68(sp8);
-      fn_801E67B4(sp8, b + 9, dst);
+      Mtx33MultVec(sp8, b + 9, dst);
       tail = base + 9;
       fn_801C0E60(tail, b + 9, sp8);
       dst = base + 9;
@@ -323,7 +323,7 @@ void fn_801E65BC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4)
    floats, out = in * m) and store the result in out.  When out and in are the
    same vector the source is read into registers first, so it is safe to
    transform in place. */
-void fn_801E67B4(void *argOut, void *argIn, void *argMtx) {
+void Mtx33MultVec(void *argOut, void *argIn, void *argMtx) {
     Vec *out = (Vec *)argOut;
     float *in = (float *)argIn;
     const float *m = (const float *)argMtx;

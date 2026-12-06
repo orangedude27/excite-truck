@@ -1349,7 +1349,7 @@ extern void MRModel_GetBoundingBoxArray(int, void *);
 extern void Abend_Log(const char *, ...);
 extern void fn_801C2B9C(void *, void *, void *);
 extern void fn_8001BA68(void *);
-extern void fn_801E67B4(void *, void *, void *);
+extern void Mtx33MultVec(void *, void *, void *);
 extern void fn_801C0E60(void *, void *, void *);
 extern void fn_801BFE7C(void *, void *, void *);
 extern int setDrawListColor(int);
@@ -1402,7 +1402,7 @@ void fn_8025AE18(void *arg0) {
         y = fn_8025B0A8(&ranges[2]);
         x = fn_8025B0A8(&ranges[0]);
         GXInitLightAttnA_801BFEBC(vec, x, y, z);
-        fn_801E67B4(vec, vec, obj + 0x54);
+        Mtx33MultVec(vec, vec, obj + 0x54);
         fn_801C0E60(obj + 0x78, obj + 0x78, vec);
         fn_801BFE7C(obj + 0x78, obj + 0x78, other + 0x24);
     }

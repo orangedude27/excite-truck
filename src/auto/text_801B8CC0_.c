@@ -258,7 +258,7 @@ static inline void transform_vec_scheduled_reload(float *out, const float *m, fl
         }
     }
 }
-/* Same source as the out-of-line fn_801E67B4 (out = in * 3x3 m, safe in place). */
+/* Same source as the out-of-line Mtx33MultVec (out = in * 3x3 m, safe in place). */
 static inline void Mtx3MultVec(void *argOut, void *argIn, void *argMtx) {
     Vec *out = (Vec *)argOut;
     float *in = (float *)argIn;
