@@ -980,6 +980,8 @@ SoundArchivePlayer::StrmCallback::LoadHeader(detail::StrmPlayer::NotifyLoadHeade
     return RESULT_ASYNC;
 }
 
+// Queues an asynchronous stream data load: allocates a task buffer, constructs a
+// StrmDataLoadTask in it and appends it to the high-priority task queue.
 detail::StrmPlayer::StrmCallback::Result SoundArchivePlayer::StrmCallback::LoadStream(
     void* mramAddr, u32 size, s32 offset, int numChannels, u32 blockSize, s32 blockHeaderOffset,
     bool needUpdateAdpcmLoop, detail::StrmPlayer::LoadCommand& callback, u32 userId, u32 userData) const {
