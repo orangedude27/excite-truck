@@ -23,7 +23,7 @@ extern char lbl_8032C1E8[];
 extern char lbl_8032C1F8[];
 extern void *getContestSlotEntry(int);
 extern void *fn_80012820(int);
-extern float lbl_80561438;
+extern float defaultSkillRange;
 extern float lbl_8056143C;
 extern char lbl_80559CB8;
 extern char lbl_80559CBC;
@@ -209,7 +209,7 @@ extern "C" void getContestSkillSpeed(float *skill_speed, int *entry) {
         ((int (*)(float *, void *, void *))fn_8013A860)(skill_speed, *(void **)((char *)event_rec + 0x80), strings + AI_STR_EVE_TABLE) == 0 && fn_8013A9C0(skill_speed, *(void **)((char *)contest_rec + 0x20), entry, strings + AI_STR_CONTEST_TABLE) == 0 && fn_8013A9C0(skill_speed, *(void **)((char *)event_rec + 0x80), entry, strings + AI_STR_EVE_TABLE) == 0) {
         float factor;
         float range;
-        range = lbl_80561438;
+        range = defaultSkillRange;
         factor = lbl_8056143C;
         skill_speed[0] = range;
         skill_speed[1] = factor;
@@ -411,7 +411,7 @@ extern void fn_802049DC(int, int, float, float, float);
 extern char lbl_8032C358[];
 extern float lbl_80561450;
 extern float lbl_80561454;
-extern float lbl_80561438;
+extern float defaultSkillRange;
 /* Collects per-entry values from the source data, applies them, then initializes
  * the drone-speed state/parameters. */
 void fn_8013B4E0(void *arg0) {
@@ -430,7 +430,7 @@ void fn_8013B4E0(void *arg0) {
     fn_8013AC78(0, entry_values);
     lbl_80559C98 = lbl_80561440;
     fn_802049DC((int)(void *)lbl_8032C358, (int)(void *)&lbl_80559C98,
-                lbl_80561450, lbl_80561454, lbl_80561438);
+                lbl_80561450, lbl_80561454, defaultSkillRange);
     lbl_8055E160 = 1;
     lbl_8055E161 = 0;
 }
