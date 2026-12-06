@@ -23,7 +23,7 @@ typedef struct {
       char tail[0x18];
 } fn_802897E0Frame;
 
-/* Stack block the smoke-effect creators (createLightEngineSmoke .. fn_8028A084) fill in.
+/* Stack block the smoke-effect creators (createLightEngineSmoke .. createRadiatorSmoke) fill in.
  * The nw4r::ef create-args start at sp20: clearEffectArgs clears the 0x8C bytes
  * there and createParticleEffect hands them to the new effect, which copies them field
  * by field into itself in initEffectFromArgs.  Offsets into that block:
@@ -1168,13 +1168,13 @@ int fn_80289D94(void *effectSlots) {
 extern int buildRadiatorSmokeTracks(int);
 int fn_80289EA0(int manager) {
     /* Construct the "radiator smoke man" fn_802888D8 allocates 8 bytes for (its
-     * name is the string at lbl_80348A90+0x44).  fn_8028A084 creates the
+     * name is the string at lbl_80348A90+0x44).  createRadiatorSmoke creates the
      * radiator smoke effect and keeps its handle at +4 - it is written to take
      * no argument but still builds it for the manager left in r3; buildRadiatorSmokeTracks
      * allocates the per-track table of emitter positions kept at +0; and
      * fn_80289F54 clears the +0x64 field of every entry of that table.
      * fn_80289EE0 is the matching destructor. */
-    fn_8028A084();
+    createRadiatorSmoke();
     buildRadiatorSmokeTracks(manager);
     fn_80289F54(manager);
     return manager;
@@ -1229,7 +1229,7 @@ void fn_80289FC4(int **smokeMan, int trackIndex, int state) {
  * effect) with this effect's parameters and lets createParticleEffect allocate the
  * effect from smoke.tex (lbl_8055C880) and link it; the handle goes in slot+4.
  */
-int fn_8028A084(int slot) {
+int createRadiatorSmoke(int slot) {
     fn_80289394Frame frame;
     register float point25;
     register float twoPoint5;
