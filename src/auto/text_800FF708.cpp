@@ -88,19 +88,6 @@ extern f32 lbl_805610E0; // 0.0
 
 extern "C" u32 fn_800FEB9C(void);
 
-/* Detaches a sound handle from its owner: if the sound held at *handle still
- * references this handle through its back-reference at +0x5F4, clear that
- * back-reference, then clear the handle itself. (nw4hbm SoundHandle detach) */
-extern "C" void fn_800FDE28(void *handle) {
-    void *sound = *(void **)handle;
-    if (sound && *(void **)((u8 *)sound + 0x5F4) == handle) {
-        *(void **)((u8 *)sound + 0x5F4) = NULL;
-    }
-    if (*(void **)handle) {
-        *(void **)handle = NULL;
-    }
-}
-
 extern "C" void fn_800FDFF8(void *);
 extern "C" void *fn_8002F53C(void *, void *, void *, s32, s32);
 extern "C" void OSInitMutex(void *);
@@ -114,72 +101,8 @@ extern u8 lbl_804190A0[];
 #pragma pop
 extern u8 lbl_8055DE78;
 #pragma dont_inline on
-extern "C" void *fn_800FDE60(void) {
-    extern u8 lbl_80326E08[];
-    extern u8 lbl_80326E20[];
-    struct Manager {
-        u8 pad[0x1C];
-        volatile s32 unk_0x1C;
-    };
-    u8 *base = lbl_804190A0;
-    if ((s8)lbl_8055DE78 == 0) {
-        volatile Manager *manager = (volatile Manager *)(base + 0x2050);
-        manager->unk_0x1C = 0;
-        fn_8002F53C((u8 *)manager + 0x20, (void *)fn_800FDFF8,
-                    (void *)__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FDFA0, 0xC, 3);
-        OSInitMutex((void *)manager);
-        *(void **)((u8 *)manager + 0x18) =
-            MEMRecordStateForFrmHeap((void *)base, 0x2044, 0x40, 4, 0);
-        if (MEMResizeForMBlockFrmHeap() < 0x80)
-            Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326E08, 0x37,
-                                        (const char *)lbl_80326E20);
-        __register_global_object(base + 0x2050,
-                                 (void *)__dt__Q46nw4hbm3snd6detail11TaskManagerFv,
-                                 base + 0x2044);
-        lbl_8055DE78 = 1;
-    }
-    return base + 0x2050;
-}
+
 #pragma dont_inline reset
-
-/* nw4hbm::snd::detail::TaskManager destructor: destroy the embedded array of 3
-   tasks at offset 0x20 (0xC bytes each) via __array_delete with the task element
-   destructor, then delete this object when the deleting-destructor flag is set. */
-extern "C" void *__dt__Q46nw4hbm3snd6detail11TaskManagerFv(void *this_, s32 deletingFlag) {
-    if (this_) {
-        __array_delete((u8 *)this_ + 0x20,
-                    (void *)__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FDFA0,
-                    0xC, 3);
-        if (deletingFlag > 0) {
-            fn_80128668(this_);
-        }
-    }
-    return this_;
-}
-
-extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FDFA0(
-    void *archive, s32 shouldDelete) {
-    /* Destruct a MemorySoundArchive (via LinkListImpl base), deleting the
-     * object when shouldDelete > 0. */
-    if (archive) {
-        __dt__Q46nw4hbm2ut6detail12LinkListImplFv(archive, 0);
-        if (shouldDelete > 0) {
-            fn_80128668(archive);
-        }
-    }
-    return archive;
-}
-
-extern "C" void fn_800FDFF8(void *list) {
-    /* Initialize an embedded nw4r::ut::LinkListImpl: clear the node count, then
-     * make the sentinel link at +4 point to itself so the list starts empty. */
-    s32 *sentinel = (s32 *)((u8 *)list + 4);
-    *(s32 *)((u8 *)list + 4) = 0;
-    *(s32 *)((u8 *)list + 8) = 0;
-    *(s32 *)list = 0;
-    *(s32 *)((u8 *)list + 4) = (s32)sentinel;
-    *(s32 *)((u8 *)list + 8) = (s32)sentinel;
-}
 
 #pragma push
 #pragma small_data off
@@ -189,36 +112,6 @@ extern "C" s32 MEMFreeByStateToFrmHeap(s32);
 #pragma push
 #pragma small_data off
 #pragma pop
-extern "C" s32 Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(void *arg0)
-{
-    struct PanicStrings {
-        char file[0x68];
-        char msg1[0x40];
-        char msg2[1];
-    };
-    u32 temp_r31;
-    const struct PanicStrings *base = (const struct PanicStrings *)lbl_80326E08;
-    s32 var_r29;
-
-    if (*(s32 *)((u8 *)arg0 + 0x18) == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(base->file, 0x45, base->msg1);
-    }
-    temp_r31 = OSDisableInterrupts();
-    var_r29 = MEMFreeByStateToFrmHeap(*(s32 *)((u8 *)arg0 + 0x18));
-    while (var_r29 == 0) {
-        if (ExecuteSingle__Q46nw4hbm3snd6detail11TaskManagerFv(arg0) == 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce(base->file, 0x4C, base->msg2);
-        }
-        var_r29 = MEMFreeByStateToFrmHeap(*(s32 *)((u8 *)arg0 + 0x18));
-    }
-    OSRestoreInterrupts(temp_r31);
-    return var_r29;
-}
-// Read a count field from the task manager's frame heap (manager+0x18, heap+0x40); callers compare it against a minimum before allocating a task.
-extern "C" s32 fn_800FE0DC(void *manager) {
-    void *heap = *(void **)((u8 *)manager + 0x18);
-    return *(s32 *)((u8 *)heap + 0x40);
-}
 
 extern "C" void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void *, void *, void *);
 #pragma push
@@ -305,102 +198,6 @@ void nw4hbm::snd::detail::TaskManager::AppendTask(
 }
 
 #pragma dont_inline on
-extern "C" void fn_800FE1D0(void *taskManager) {
-    /* nw4hbm::snd::detail::TaskManager::Execute(): drain the manager's task
-       queues -- run tasks one at a time with ExecuteSingle() until every
-       priority queue is empty.  The sound thread calls this when it is woken
-       with the "work" message (fn_800FE814); the manager itself is the single
-       instance fn_800FDE60() builds. */
-    do {
-    } while (ExecuteSingle__Q46nw4hbm3snd6detail11TaskManagerFv(taskManager) != 0);
-}
-
-/* Run one queued sound task: take the first task of the highest-priority
-   non-empty queue (high, then mid, then low), remember it as the current task
-   and run it through its vtable, then rewind the frame heap to the mark taken
-   before the task was allocated - everything a task allocates comes from that
-   heap.  Returns 0 when every queue was empty.
-   The queue checks are nw4hbm::ut::LinkListImpl's inlined Front()/Erase()
-   (LinkList.h: !IsEmpty(), "Pointer must not be NULL (p)"). */
-extern "C" s32 ExecuteSingle__Q46nw4hbm3snd6detail11TaskManagerFv(void *arg0) {
-    typedef nw4hbm::snd::detail::Task Task;
-    typedef nw4hbm::snd::detail::TaskManager TaskManager;
-    struct Iterator { void *node; };  /* ut::detail::LinkListImpl::Iterator */
-    typedef void (*EraseFn)(void *, struct Iterator);
-    u32 level;
-    TaskManager *mgr = (TaskManager *)arg0;
-    void *task;
-
-    OSLockMutex(mgr);
-    level = OSDisableInterrupts();
-    if (mgr->list[TaskManager::TaskPriorityHigh].size == 0) {
-        OSRestoreInterrupts(level);
-        task = 0;
-    } else {
-        struct Iterator it;
-        if (mgr->list[TaskManager::TaskPriorityHigh].size == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326F98, 0x1F1, (const char *)lbl_80326F74);
-        task = mgr->list[TaskManager::TaskPriorityHigh].next;
-        if (!task) Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326F38, 0x23D, (const char *)lbl_80326F14);
-        task = (u8 *)task - 4;  /* the queue node sits at Task+4 */
-        if (!task) Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326F68, 0x193, (const char *)lbl_80326F44);
-        it.node = mgr->list[TaskManager::TaskPriorityHigh].next;
-        ((EraseFn)Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator)((void *)&mgr->list[TaskManager::TaskPriorityHigh], it);
-        OSRestoreInterrupts(level);
-    }
-    mgr->task = (Task *)task;
-    if (task == 0) {
-        level = OSDisableInterrupts();
-        if (mgr->list[TaskManager::TaskPriorityMid].size == 0) {
-            OSRestoreInterrupts(level);
-            task = 0;
-        } else {
-            struct Iterator it;
-            if (mgr->list[TaskManager::TaskPriorityMid].size == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326F98, 0x1F1, (const char *)lbl_80326F74);
-            task = mgr->list[TaskManager::TaskPriorityMid].next;
-            if (!task) Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326F38, 0x23D, (const char *)lbl_80326F14);
-            task = (u8 *)task - 4;
-            if (!task) Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326F68, 0x193, (const char *)lbl_80326F44);
-            it.node = mgr->list[TaskManager::TaskPriorityMid].next;
-            ((EraseFn)Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator)((void *)&mgr->list[TaskManager::TaskPriorityMid], it);
-            OSRestoreInterrupts(level);
-        }
-        mgr->task = (Task *)task;
-        if (task == 0) {
-            level = OSDisableInterrupts();
-            if (mgr->list[TaskManager::TaskPriorityLow].size == 0) {
-                OSRestoreInterrupts(level);
-                task = 0;
-            } else {
-                struct Iterator it;
-                if (mgr->list[TaskManager::TaskPriorityLow].size == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326F98, 0x1F1, (const char *)lbl_80326F74);
-                task = mgr->list[TaskManager::TaskPriorityLow].next;
-                if (!task) Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326F38, 0x23D, (const char *)lbl_80326F14);
-                task = (u8 *)task - 4;
-                if (!task) Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326F68, 0x193, (const char *)lbl_80326F44);
-                it.node = mgr->list[TaskManager::TaskPriorityLow].next;
-                ((EraseFn)Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator)((void *)&mgr->list[TaskManager::TaskPriorityLow], it);
-                OSRestoreInterrupts(level);
-            }
-            mgr->task = (Task *)task;
-            if (task == 0) {
-                OSUnlockMutex(mgr);
-                return 0;
-            }
-        }
-    }
-    {
-        Task *running = mgr->task;
-        running->Execute();
-    }
-    task = mgr->task;
-    if (mgr->heap == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326E08, 0x5D, (const char *)lbl_80326E70);
-    level = OSDisableInterrupts();
-    MEMAdjustFrmHeap(mgr->heap, task);  /* free what the task allocated */
-    OSRestoreInterrupts(level);
-    mgr->task = 0;
-    OSUnlockMutex(mgr);
-    return 1;
-}
 
 #pragma dont_inline reset
 
@@ -410,446 +207,35 @@ extern "C" void OSRestoreInterrupts(u32);
 extern u8 lbl_80326F38[], lbl_80326F14[], lbl_80326F68[], lbl_80326F44[], lbl_80326E08[], lbl_80326E70[];
 #pragma opt_common_subs off
 #pragma use_lmw_stmw off
-extern "C" void CancelByTaskId__Q46nw4hbm3snd6detail11TaskManagerFUl(void *arg0, u32 taskId) {
-    typedef nw4hbm::snd::detail::TaskManager TaskManager;
-    struct Iterator { void *node; };
-    struct TaskIf {
-        virtual void vf0();
-        virtual void vf1();
-        virtual void vf2();
-    };
-    TaskManager *mgr = (TaskManager *)arg0;
-    int level = OSDisableInterrupts();
-    unsigned int count = 0;
-    s32 offset = 0;
-    void *node;
-    for (; (s32)count < 3; count++, offset += 0xC) {
-        void *current;
-        u8 *adjusted;
-        u8 *base = (u8 *)mgr->GetTaskListBase((TaskManager::TaskPriority)count);
-        u8 *list = base + 0x20;
-        void *sentinel = list + 4;
-        node = *(void **)(base + 0x24);
-        while (node != sentinel) {
-            current = node;
-            node = *(void **)node;
-            if (current == 0) Panic__Q26nw4hbm2dbFPCciPCce((char *)lbl_80326F38, 0x23d, (char *)lbl_80326F14);
-            if ((u32)taskId == *(u32 *)((u8 *)current + 8)) {
-                struct Iterator it;
-                it.node = current;
-                ((void (*)(void *, struct Iterator))Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator)(list, it);
-                if (!current) Panic__Q26nw4hbm2dbFPCciPCce((char *)lbl_80326F38, 0x23d, (char *)lbl_80326F14);
-                adjusted = (u8 *)current - 4;
-                if (!adjusted) Panic__Q26nw4hbm2dbFPCciPCce((char *)lbl_80326F68, 0x193, (char *)lbl_80326F44);
-                if (!mgr->heap) Panic__Q26nw4hbm2dbFPCciPCce((char *)lbl_80326E08, 0x5d, (char *)lbl_80326E70);
-                current = (void *)OSDisableInterrupts();
-                MEMAdjustFrmHeap(mgr->heap, adjusted);
-                OSRestoreInterrupts((u32)current);
-            }
-        }
-    }
-    node = mgr->task;
-    if (node && (unsigned)taskId == *(u32 *)((u8 *)node + 0xC))
-        ((TaskIf *)node)->vf2();
-    OSRestoreInterrupts(level);
-}
-extern "C" void *fn_800FE648(void) {
-    /* Get the shared sound TaskThread object; on first use clear its created
-       flag and mark the one-time setup as done. */
-    s8 initialized = (s8)lbl_8055DE80;
-    if (initialized != 0) {
-    } else {
-        lbl_8041B138[0x2360] = 0;
-        lbl_8055DE80 = 1;
-    }
-    return lbl_8041B138;
-}
 
 extern "C" s32 fn_800FE814(s32);
-/* Create and start the NW4HBM sound task thread once, using a shared thread object. */
-extern "C" s32 Create__Q46nw4hbm3snd6detail10TaskThreadFl(OSThread *arg0, s32 arg1) {
-    s32 result;
-    u8 *self = (u8 *)arg0;
-
-    if (self[0x2360])
-        return 1;
-    self[0x2360] = 1;
-    OSInitThreadQueue((OSThreadQueue *)(self + 0x2318));
-    if ((s8)lbl_8055DE80 == 0) {
-        lbl_8055DE80 = 1;
-        lbl_8041B138[0x2360] = 0;
-    }
-    result = OSCreateThread(arg0, (OSThreadFunc)fn_800FE814, lbl_8041B138,
-             (OSThreadQueue *)(self + 0x2318), 0x2000, arg1, 0);
-    if (result)
-        OSResumeThread(arg0);
-    return result != 0;
-}
 
 #pragma push
 #pragma small_data off
 extern u8 lbl_80326FD8[];
 extern u8 lbl_80326FEC[];
 #pragma pop
-extern "C" s32 Destroy__Q46nw4hbm3snd6detail10TaskThreadFv(void *arg0) {
-    /* Stop the NW4HBM sound task thread and wait for it to exit. */
-    if (*(u8 *)((u8 *)arg0 + 0x2360) == 0) return 0;
-    if ((s8)lbl_8055DE80 == 0) {
-        lbl_8041B138[0x2360] = 0;
-        lbl_8055DE80 = 1;
-    }
-    if (OSSendMessage((OSMessageQueue *)(lbl_8041B138 + 0x2320), (OSMessage)2, 0) == 0) return 0;
-    if (OSJoinThread((OSThread *)arg0, 0) == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326FD8, 0x62, (const char *)lbl_80326FEC);
-    *(u8 *)((u8 *)arg0 + 0x2360) = 0;
-    return 1;
-}
-
-extern "C" void fn_800FE804(void *taskThread) {
-    /* Wake the sound task thread to run pending tasks: send it message 1 on its queue. */
-    OSSendMessage((OSMessageQueue *)((u8 *)taskThread + 0x2320), (OSMessage)0x1, 0);
-}
-
-extern "C" s32 fn_800FE814(s32 taskThread) {
-    /* Worker thread loop: initialize its message queue and process work/stop messages until requested to exit. */
-    u32 message;
-
-    OSInitMessageQueue((OSMessageQueue *)(taskThread + 0x2320), (OSMessage *)(taskThread + 0x2340), 8);
-    for (;;) {
-        OSReceiveMessage((OSMessageQueue *)(taskThread + 0x2320), (OSMessage *)&message, 1);
-        if (message == 1) {
-            /* run every task queued so far */
-            fn_800FE1D0(fn_800FDE60());
-            continue;
-        }
-        if (message != 2) {
-            continue;
-        }
-        return 0;
-    }
-}
 
 extern f32 lbl_802F4DE0[];
 extern f32 lbl_802F4E10[];
 #pragma ctrloop on
 #pragma unroll off
-extern "C" f32 CalcPitchRatio__Q46nw4hbm3snd6detail4UtilFi(s32 pitch)
-{
-  s32 octave = 0;
-  f32 ratio = lbl_805610C8;
-  while (pitch < 0)
-  {
-    pitch += 0xC00;
-    octave -= 1;
-  }
-  while (pitch >= 0xC00)
-  {
-    pitch -= 0xC00;
-    octave += 1;
-  }
-  while (octave > 0)
-  {
-    ratio *= lbl_805610CC;
-    octave -= 1;
-  }
-  while (octave < 0)
-  {
-    ratio *= lbl_805610D0;
-    octave += 1;
-  }
-  s32 semitone = pitch / 0x100;
-  s32 fraction = pitch % 0x100;
-  if (semitone != 0)
-  {
-    ratio *= lbl_802F4DE0[semitone];
-  }
-  if (fraction != 0)
-  {
-    ratio *= lbl_802F4E10[fraction];
-  }
-  return ratio;
-}
-extern "C" f32 CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(f32 volumeDb) {
-#define kMinVolumeDb lbl_805610D8
-#define kDbScale lbl_805610DC
-#define gVolumeDbTable lbl_802F5210
-    f32 clampedDb;
-    s32 tableIndex;
-    u8 *ratioTable;
 
-    /* Map a decibel volume to a linear amplitude ratio: clamp to [-90.4, 6.0] dB, then look it up in the table. */
-    if (volumeDb > 6.0f) {
-        clampedDb = 6.0f;
-    } else if (volumeDb < kMinVolumeDb) {
-        clampedDb = kMinVolumeDb;
-    } else {
-        clampedDb = volumeDb;
-    }
-
-    tableIndex = (s32)(kDbScale * clampedDb);
-    ratioTable = gVolumeDbTable;
-    return *(f32 *)(ratioTable + (tableIndex + 0x388) * 4);
-#undef kMinVolumeDb
-#undef kDbScale
-#undef gVolumeDbTable
-}
 #pragma push
 #pragma scheduling invalid_target
-extern "C" f32 CalcPanRatio__Q46nw4hbm3snd6detail4UtilFf(f32 pan) {
-#define kPanMin lbl_805610E0
-#define kPanBias lbl_805610C8
-#define kHalf lbl_805610D0
-#define kTableScale lbl_805610E4
-#define gPanRatioTable lbl_802F6124
-    f32 clampedPan;
-    f32 shiftedPan;
 
-    /* Clamp the pan to [-1, 1] and look up its left/right gain ratio in the pan table. */
-    if (pan > 1.0f) {
-        clampedPan = 1.0f;
-    } else if (pan < kPanMin) {
-        clampedPan = kPanMin;
-    } else {
-        clampedPan = pan;
-    }
-
-    shiftedPan = kPanBias + clampedPan;
-    return gPanRatioTable[(s32)(kHalf + kTableScale * (shiftedPan * kHalf))];
-#undef gPanRatioTable
-#undef kTableScale
-#undef kHalf
-#undef kPanBias
-#undef kPanMin
-}
 #pragma pop
-extern "C" f32 CalcSurroundPanRatio__Q46nw4hbm3snd6detail4UtilFf(f32 pan) {
-#define kSurroundMin lbl_805610E8
-#define kHalf lbl_805610D0
-#define kTableScale lbl_805610E4
-#define gPanRatioTable lbl_802F6124
-    f32 clampedPan;
-
-    /* Clamp the front-to-back pan to [0, 2] and look up its gain ratio in the pan table. */
-    if (pan > 2.0f) {
-        clampedPan = 2.0f;
-    } else if (pan < kSurroundMin) {
-        clampedPan = kSurroundMin;
-    } else {
-        clampedPan = pan;
-    }
-
-    return gPanRatioTable[(s32)(kHalf + kTableScale * (clampedPan * kHalf))];
-#undef gPanRatioTable
-#undef kTableScale
-#undef kHalf
-#undef kSurroundMin
-}
-
-extern "C" s32 CalcLpfFreq__Q46nw4hbm3snd6detail4UtilFf(f32 value) {
-    // Convert a normalized LPF parameter in [0.0, 1.0] to an AX low-pass cutoff frequency.
-    f32 clamped;
-
-    if (value > 1.0f) {
-        clamped = 1.0f;
-    } else if (value < lbl_805610E8) {
-        clamped = lbl_805610E8;
-    } else {
-        clamped = value;
-    }
-
-    return (s32)(lbl_805610F0 * fn_8002EFBC(lbl_805610F8, lbl_80561100 * ((double)clamped - lbl_80561108)));
-}
-
-u32 fn_800FEB9C(void) {
-    /* Advance the global LCG seed lbl_80559900 (starts 0x12345678) with the
-       Numerical-Recipes constants, then return the high 16 bits as a random value. */
-    u32 product = lbl_80559900 * 0x19660D;
-    product += 0x3C6F0000;
-    u32 nextState = product;
-    nextState -= 0x0CA1;
-    lbl_80559900 = nextState;
-    return nextState >> 16;
-}
-
-/* Resolve a data reference to an address: ADDRESS returns value, OFFSET adds base, others panic. */
-extern "C" void *GetDataRefAddressImpl__Q46nw4hbm3snd6detail4UtilFQ56nw4hbm3snd6detail4Util7RefTypeUlPCv(
-    s32 refType, u32 value, void *base) {
-    if (refType == 1) {
-        return (void *)(value + (u32)base);
-    }
-
-    if (refType == 0) {
-        return (void *)value;
-    }
-
-    Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80327010, 0x1F6,
-                                 (const char *)lbl_80327020);
-    return NULL;
-}
-
-/* Store value through out. The wave-parameter readers use this to place a
- * resolved wave-file pointer into their local ref-address buffer. */
-extern "C" void fn_800FEC1C(s32 *out, s32 value) {
-    *out = value;
-}
 
 extern "C" u32 GetSampleByDspAddress__Q46nw4hbm3snd6detail7AxVoiceFPCvUlQ56nw4hbm3snd6detail7AxVoice6Format(const void *, u32, u32);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-extern "C" s32 ReadWaveParam__Q46nw4hbm3snd6detail14WaveFileReaderCFPQ46nw4hbm3snd6detail8WaveDataPCv(void * const *self, u8 *out, const void *base) {
-    struct Coef { u16 v[20]; };
-    register u8 *h = (u8 *)*self;
-    u16 *d;
-    u16 *s;
-    u32 *dst;
-    u32 *table;
-    s32 i;
-    register u8 *h2;
-    u32 fmt;
-    u32 f;
-    out[0] = h[0];
-    out[2] = h[2];
-    *(u32 *)(out + 4) = (h[3] << 16) + *(u16 *)(h + 4);
-    out[1] = h[1];
-    fmt = h[0];
-    if (fmt == 1) {
-        f = 10;
-    } else {
-        f = 0;
-        if (fmt == 0) f = 0x19;
-    }
-    *(u32 *)(out + 8) = GetSampleByDspAddress__Q46nw4hbm3snd6detail7AxVoiceFPCvUlQ56nw4hbm3snd6detail7AxVoice6Format(
-        0, *(u32 *)(h + 8), f);
-    h2 = (u8 *)*self;
-    fmt = h2[0];
-    if (fmt == 1) {
-        f = 10;
-    } else {
-        f = 0;
-        if (fmt == 0) f = 0x19;
-    }
-    *(u32 *)(out + 0xC) = GetSampleByDspAddress__Q46nw4hbm3snd6detail7AxVoiceFPCvUlQ56nw4hbm3snd6detail7AxVoice6Format(
-        0, *(u32 *)(h2 + 0xC), f) + 1;
-    h = (u8 *)*self;
-    table = (u32 *)(*(u32 *)(h + 0x10) + (u32)h);
-    dst = (u32 *)(out + 0x10);
-    for (i = 0; i < ((u8 *)*self)[2]; table++, i++, dst += 0x11) {
-        u8 *entry = (u8 *)(*table + (u32)*self);
-        u32 off;
-        dst[1] = *(u32 *)(entry + 8);
-        dst[2] = *(u32 *)(entry + 0xC);
-        dst[3] = *(u32 *)(entry + 0x10);
-        dst[4] = *(u32 *)(entry + 0x14);
-        off = *(u32 *)(entry + 4);
-        if (off != 0) {
-            s = (u16 *)(off + *(u32 * volatile)self);
-            d = (u16 *)(dst + 5);
-            *(Coef *)d = *(Coef *)s;
-            d[20] = s[20];
-            d[21] = s[21];
-            d[22] = s[22];
-            d[23] = s[23];
-        }
-        dst[0] = (*(u32 *)entry + (u32)base) + *(u32 *)((u8 *)*self + 0x14);
-    }
-    return 1;
-}
+
 #pragma pop
-extern "C" void* __dt__Q36nw4hbm3snd10WavePlayerFv(void *this_, s32 deleteFlag, u32 arg2) {
-    // nw4hbm::snd::WavePlayer deleting destructor: sets the WavePlayer vtable
-    // (lbl_80327334), stops playback, frees the detail::AxVoice at +0x18, clears
-    // the voice/task pointers, destroys the pending-wave LinkListImpl at +0x4,
-    // and (when deleteFlag > 0) releases the object itself.
-    if (this_ != NULL) {
-        *(void **)this_ = lbl_80327334;
-        u32 level = OSDisableInterrupts();
-        Stop__Q36nw4hbm3snd10WavePlayerFv(this_);
-        if (*(void **)((u8 *)this_ + 0x18) != NULL) {
-            Free__Q46nw4hbm3snd6detail7AxVoiceFv(*(void **)((u8 *)this_ + 0x18));
-        }
-        *(void **)((u8 *)this_ + 0x18) = NULL;
-        *(void **)((u8 *)this_ + 0x10) = NULL;
-        OSRestoreInterrupts(level);
-        void *list = (void *)((u8 *)this_ + 4);
-        if (list != NULL) {
-            __dt__Q46nw4hbm2ut6detail12LinkListImplFv(list, 0);
-        }
-        if (deleteFlag > 0) {
-            fn_80128668(this_);
-        }
-    }
-    return this_;
-}
 
 #pragma push
 #pragma scheduling on
 #pragma use_lmw_stmw off
-extern "C" void Stop__Q36nw4hbm3snd10WavePlayerFv(void *arg0) {
-    typedef void (*Callback)(s32, void *, void *, u32);
-    struct LinkList { void *next; void *prev; };
-    struct WavePlayer {
-        u8 pad_0[4];
-        u32 count;
-        LinkList waves;
-        u8 pad_10[8];
-        void *voice;
-        u8 inList;
-        u8 stopped;
-        u8 pad_1e[0x6E];
-        Callback callback;
-        u32 callbackArg;
-    };
-    struct AutoIntLock {
-        u32 level;
-        AutoIntLock() { level = OSDisableInterrupts(); }
-        ~AutoIntLock() { OSRestoreInterrupts(level); }
-    };
-    AutoIntLock lock;
-    if (((WavePlayer *)arg0)->inList != 0) {
-        if (arg0 == 0)
-            Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_803274C0, 0x233,
-                                         (const char *)lbl_8032749C);
-        Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(
-            lbl_8041D4AC, (u8 *)arg0 + 0x94);
-        ((WavePlayer *)arg0)->inList = 0;
-    }
-    {
-        AutoIntLock voiceLock;
-        if (((WavePlayer *)arg0)->voice != 0)
-            Stop__Q46nw4hbm3snd6detail7AxVoiceFv(((WavePlayer *)arg0)->voice);
-        ((WavePlayer *)arg0)->stopped = 0;
-    }
-
-    void *sentinel = (u8 *)arg0 + 8;
-    void *node = ((WavePlayer *)arg0)->waves.next;
-    while (node != sentinel) {
-        void *entry = node;
-        node = *(void **)node;
-        if (entry == 0)
-            Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80327490, 0x23D,
-                                         (const char *)lbl_8032746C);
-        *((u8 *)entry - 4) = 0;
-        void *iterator = entry;
-        Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(
-            (u8 *)arg0 + 8, &iterator);
-        if (((WavePlayer *)arg0)->callback != 0) {
-            if (entry == 0)
-                Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80327490, 0x23D,
-                                             (const char *)lbl_8032746C);
-            void *userData = (u8 *)entry - 0x18;
-            if (userData == 0)
-                Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80327460, 0x193,
-                                             (const char *)lbl_8032743C);
-            ((WavePlayer *)arg0)->callback(1, arg0, userData,
-                                           ((WavePlayer *)arg0)->callbackArg);
-        }
-    }
-    if (*(volatile u32 *)((volatile u8 *)arg0 + 4) != 0)
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80327040, 0x162,
-                                     (const char *)lbl_803271B8);
-    *((u8 *)arg0 + 0x1F) = 0;
-}
 
 extern "C" void fn_800FF090(void *arg0) {
     struct WaveData {
@@ -935,33 +321,6 @@ extern "C" u32 GetSampleByByte__Q46nw4hbm3snd6detail7AxVoiceFUlQ56nw4hbm3snd6det
 extern "C" s32 IsPlayFinished__Q46nw4hbm3snd6detail7AxVoiceCFv(void *);
 extern u8 lbl_8032737C[], lbl_803273A0[], lbl_803273AC[], lbl_803273D0[], lbl_803273DC[], lbl_80327400[];
 #pragma use_lmw_stmw off
-/* Checks whether the next wave packet is within the current voice's playback range. */
-extern "C" s32 IsNextWavePacket__Q36nw4hbm3snd10WavePlayerCFv(void *wavePlayer) {
-    void *rawWave;
-    void *wave;
-    u32 currentDspAddr, format, startDspAddr, endDspAddr;
-    s32 sampleCount;
-    if (!*(void **)((u8 *)wavePlayer + 0x18)) return 0;
-    if (IsPlayFinished__Q46nw4hbm3snd6detail7AxVoiceCFv(*(void **)((u8 *)wavePlayer + 0x18))) return 0;
-    if (*(s32 *)((u8 *)wavePlayer + 4) == 0) return 0;
-    if (*(s32 *)((u8 *)wavePlayer + 4) == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80327400, 0x1f6, (const char *)lbl_803273DC);
-    rawWave = *(void **)((u8 *)wavePlayer + 8);
-    if (!rawWave) Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_803273A0, 0x242, (const char *)lbl_8032737C);
-    wave = (u8 *)rawWave - 0x18;
-    if (!wave) Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_803273D0, 0x1bf, (const char *)lbl_803273AC);
-    currentDspAddr = GetCurrentPlayingDspAddress__Q46nw4hbm3snd6detail7AxVoiceCFv(*(void **)((u8 *)wavePlayer + 0x18));
-    format = *(u32 *)((u8 *)*(void **)((u8 *)wavePlayer + 0x18) + 0x118);
-    sampleCount = GetSampleByByte__Q46nw4hbm3snd6detail7AxVoiceFUlQ56nw4hbm3snd6detail7AxVoice6Format(*(u32 *)((u8 *)wave + 0x10), format);
-    startDspAddr = GetDspAddressBySample__Q46nw4hbm3snd6detail7AxVoiceFPCvUlQ56nw4hbm3snd6detail7AxVoice6Format(*(void **)((u8 *)wave + 8), 0, format);
-    endDspAddr = GetDspAddressBySample__Q46nw4hbm3snd6detail7AxVoiceFPCvUlQ56nw4hbm3snd6detail7AxVoice6Format(*(void **)((u8 *)wave + 8), sampleCount, format);
-    if (currentDspAddr < startDspAddr) goto yes;
-    if (endDspAddr > currentDspAddr) goto no;
-yes:
-    return 1;
-no:
-    return 0;
-}
 
 extern "C" void SetBaseAddress__Q46nw4hbm3snd6detail7AxVoiceFiPCv(void *, s32, const void *);
 extern "C" void StopAtPoint__Q46nw4hbm3snd6detail7AxVoiceFiPCvUl(void *, s32, const void *, u32);
@@ -1083,68 +442,7 @@ extern "C" void SetLoopStart__Q46nw4hbm3snd6detail7AxVoiceFiPCvUl(void *, s32, c
 extern "C" void fn_800FF090(void *);
 extern u8 lbl_8032734C[], lbl_80327370[], lbl_8032746C[], lbl_80327490[];
 #pragma use_lmw_stmw off
-extern "C" void detail_UpdateBufferAllPlayers__Q36nw4hbm3snd10WavePlayerFv(void *arg0)
-{
-  extern u8 lbl_8041D4AC[];
-  void **node = (void **) (*(void **) (lbl_8041D4AC + 4));
-  void *entry;
-  void *player;
-  void **new_var;
-  void *wave;
-  void *list;
-  int i;
-  void **end = (void **) (lbl_8041D4AC + 4);
-  goto check_player;
-  player_loop:
-  entry = node;
 
-  node = (void **) (*node);
-  if (!entry)
-  {
-    Panic__Q26nw4hbm2dbFPCciPCce((char *) lbl_80327370, 0x23d, (char *) lbl_8032734C);
-  }
-  player = ((u8 *) entry) - 0x94;
-  new_var = node;
-  if (*(((u8 *) entry) - 0x77))
-  {
-    if (IsNextWavePacket__Q36nw4hbm3snd10WavePlayerCFv(player))
-    {
-      UpdateWavePacket__Q36nw4hbm3snd10WavePlayerFv(player);
-    }
-    if ((!(*(((u8 *) player) + 0x1e))) && ((*((u32 *) (((u8 *) player) + 4))) >= 2))
-    {
-      i = 0;
-      wave = *((void **) (((u8 *) player) + 8));
-      list = *((void **) wave);
-      if ((*((s32 *) (((u8 *) player) + 0x10))) > 0)
-      {
-        void *base = ((u8 *) list) - 0x18;
-        for (; i < (*((s32 *) (((u8 *) player) + 0x10))); i++)
-        {
-          if (!list)
-          {
-            Panic__Q26nw4hbm2dbFPCciPCce((char *) lbl_80327490, 0x23d, (char *) lbl_8032746C);
-          }
-          SetLoopStart__Q46nw4hbm3snd6detail7AxVoiceFiPCvUl(*((void **) (((u8 *) player) + 0x18)), i, *((void **) ((((u8 *) base) + (i << 2)) + 8)), 0);
-        }
-
-      }
-      SetLoopFlag__Q46nw4hbm3snd6detail7AxVoiceFb(*((void **) (((u8 *) player) + 0x18)), 1);
-      *(((u8 *) player) + 0x1e) = 1;
-    }
-  }
-  else
-    if (*((s32 *) (((u8 *) player) + 4)))
-  {
-    fn_800FF090(player);
-  }
-  check_player:
-  if (new_var != end)
-  {
-    goto player_loop;
-  }
-
-}
 #pragma use_lmw_stmw reset
 extern "C" void fn_800E5338(s32, f32);
 extern "C" void fn_800E5444(s32, f32);
