@@ -650,7 +650,10 @@ void fn_802B9960(void) {
 }
 
 #pragma scheduling invalid_target
-void insertRoadObjectIntoGrid(void *arg0, s32 arg1, s32 arg2, s32 arg3)
+/* Insert a road object into the spatial-hash grid cell covering (gridX, gridY): compute the
+   cell from the frame's cell size, append the object pointer to that cell's node chain,
+   and take a fresh node from the frame's pool when the tail node's item buffer is full. */
+void insertRoadObjectIntoGrid(void *frame, s32 object, s32 gridX, s32 gridY)
 {
   typedef struct Node
   {
@@ -661,7 +664,7 @@ void insertRoadObjectIntoGrid(void *arg0, s32 arg1, s32 arg2, s32 arg3)
   } Node;
   typedef struct Pool
   {
-    void *unused;
+    void *itemBuf;
     Node *nodes;
     volatile s32 used;
     s32 capacity;
@@ -681,14 +684,14 @@ void insertRoadObjectIntoGrid(void *arg0, s32 arg1, s32 arg2, s32 arg3)
   Node *tail;
   s32 *data;
   s32 *slot;
-  size = *((s16 *) arg0);
-  pool = *((Pool **) (((char *) arg0) + 0xC));
+  size = *((s16 *) frame);
+  pool = *((Pool **) (((char *) frame) + 0xC));
   denom = size * 2;
-  y = ((arg3 - size) + 0x200) / denom;
+  y = ((gridY - size) + 0x200) / denom;
   rows = 0x400 / denom;
-  x = ((arg2 - size) + 0x200) / denom;
+  x = ((gridX - size) + 0x200) / denom;
   index = x + (y * rows);
-  cell = (Node **) (((char *) (*((void **) (((char *) arg0) + 4)))) + (index * 8));
+  cell = (Node **) (((char *) (*((void **) (((char *) frame) + 4)))) + (index * 8));
   node = cell[1];
   slot = 0;
   data = tail->data;
@@ -731,7 +734,7 @@ void insertRoadObjectIntoGrid(void *arg0, s32 arg1, s32 arg2, s32 arg3)
   }
   if (slot != 0)
   {
-    *slot = arg1;
+    *slot = object;
   }
 }
 extern double ceil(double);
