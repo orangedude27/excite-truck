@@ -182,7 +182,7 @@ void fn_80270B74(void) {
 #pragma use_lmw_stmw off
 #pragma small_data off
 #pragma scheduling invalid_target
-void fn_80270C04(void *context, int options) {
+void buildCameraSlotTable(void *context, int options) {
     /* Dump the debug record list: print a header, then for each of lbl_8055F550 0x60-byte records
        at lbl_8049EDC8 store its pointer into a 0x1C-byte slot of the table at lbl_8049F9D8,
        optionally printing each record's detail via fn_80272738 when bit 8 of options is set. */
@@ -350,7 +350,7 @@ int fn_80270EC4(void *arg0, int arg1) {
     register int flags = arg1;
     register int category, groupOffset, one, zero, count, byteOffset, i;
     register char *name = lbl_80346B00;
-    fn_80270C04(arg0, flags);
+    buildCameraSlotTable(arg0, flags);
     if ((flags & 0x100) != 0) {
         category = 0;
         groupOffset = 0;
