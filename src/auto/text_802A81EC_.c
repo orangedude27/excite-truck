@@ -349,7 +349,6 @@ extern f64 lbl_80564960;
 #pragma push
 #pragma processor 750
 #pragma scheduling 603
-#pragma opt_common_subs off
 void fn_802A8A4C(s32 arg0, s32 arg1)
 {
   f32 m[9];
@@ -369,6 +368,8 @@ void fn_802A8A4C(s32 arg0, s32 arg1)
   f32 x;
   f32 y;
   f32 z;
+  f32 dt;
+  f32 px, py, pz;
   v[0] = a[3]; v[1] = a[5];
   scale = lbl_8056494C / ((f32) fn_8002F234((v[0] * v[0]) + (v[1] * v[1])));
   v[0] *= scale; v[1] *= scale;
@@ -381,19 +382,19 @@ void fn_802A8A4C(s32 arg0, s32 arg1)
     scale = lbl_8056494C / ((f32) fn_8002F234(length));
     d[0] *= scale; d[1] *= scale;
   }
-  dot = (v[1] * d[1]) + (v[0] * d[0]);
+  dot = (v[0] * d[0]) + (v[1] * d[1]);
   angle = fn_80287BC8(lbl_80564928, lbl_8056494C);
   t = a[6] * lbl_80564958;
   if ((length > (t * t)) && (dot > ((f32) cos(lbl_80564960))))
   {
     angle = lbl_80564928;
   }
-  t = a[6] / ((0, lbl_80564968));
+  t = a[6] / lbl_80564968;
   t = t * t;
   scale = (length - t) / ((a[6] * a[6]) - t);
   scale = (lbl_8056494C < scale) ? (lbl_8056494C) : (scale);
   scale = (scale > lbl_80564928) ? (scale) : (lbl_80564928);
-  angle = lbl_8055F8D4 * ((a[7] * lbl_8056496C) * (lbl_80564928 + (scale * (angle - lbl_80564928))));
+  angle = lbl_8055F8D4 * ((lbl_80564928 + (scale * (angle - lbl_80564928))) * (lbl_8056496C * a[7]));
   c = (f32) cos(angle); s = (f32) sin(angle);
   m[0] = c; m[1] = lbl_80564928; m[2] = -s;
   m[3] = lbl_80564928; m[4] = lbl_8056494C; m[5] = lbl_80564928;
@@ -404,11 +405,15 @@ void fn_802A8A4C(s32 arg0, s32 arg1)
   scale = (lbl_8056494C < scale) ? (lbl_8056494C) : (scale);
   scale = (scale > lbl_80564928) ? (scale) : (lbl_80564928);
   t = a[8] + (scale * (a[9] - a[8]));
-  x = a[3] * t; y = t * a[4]; z = a[5] * t;
-  a[3] = x; a[4] = y; a[5] = z;
-  a[0] += x * lbl_8055F8D4;
-  a[1] += y * lbl_8055F8D4;
-  a[2] += lbl_8055F8D4 * z;
+  x = a[3] * t; y = a[4] * t; z = a[5] * t;
+  px = a[0]; py = a[1]; pz = a[2];
+  a[3] = x;
+  a[4] = y;
+  a[5] = z;
+  dt = lbl_8055F8D4;
+  a[0] = px + x * dt;
+  a[1] = py + y * dt;
+  a[2] = pz + z * dt;
 }
 #pragma pop
 extern f32 PSVECDotProduct(const void *, const void *);
