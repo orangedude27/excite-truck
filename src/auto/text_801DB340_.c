@@ -76,7 +76,7 @@ static inline void swap16idx(unsigned char *r, int c) {
 extern float fn_801DB514(float grid[4][4], void *, float, float);
 
 static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *arg4) {
-    int tileX, tileZ, remX, remZ;
+    int tileX, tileZ, divX, divY, remX, remZ;
     char *node;
     char *layer;
     unsigned char *type_p;
@@ -90,10 +90,12 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     if (*(int *)((char *)lbl_8055E990 + 0x10) == 0) {
         return fn_801DB348(x, y, out_h, out_type, arg4);
     }
-    tileX = (x / 32) - lbl_8055E99C;
-    remX = x - (x / 32) * 32;
-    remZ = y - (y / 32) * 32;
-    tileZ = (y / 32) - lbl_8055E9A0;
+    divX = x / 32;
+    divY = y / 32;
+    tileX = divX - lbl_8055E99C;
+    remX = x - divX * 32;
+    remZ = y - divY * 32;
+    tileZ = divY - lbl_8055E9A0;
     if (tileX < 0 || tileZ < 0) {
         node = 0;
     } else if (tileX >= 0x60 || tileZ >= 0x60) {
