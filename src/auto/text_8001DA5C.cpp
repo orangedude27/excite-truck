@@ -105,14 +105,9 @@ extern f64 lbl_80560468;
 #define overlayPulse      fn_8001DAD8   /* the 0..1 sine pulse fn_8001DA5C(0x40) */
 #pragma push
 #pragma scheduling invalid_target
-extern "C" f32 fn_8001DA5C(s32 arg0) {
-    s32 remainder;
-    s32 quotient = lbl_8055E3C4 / arg0;
-    f32 fraction = (f32)(lbl_8055E3C4 - quotient * arg0);
-    f32 angle = (f32)arg0;
-    f32 scale = lbl_80560460;
-    f32 x = scale * fraction / angle;
-    return lbl_80560464 + lbl_80560464 * (f32)sin(x);
+extern "C" f32 fn_8001DA5C(s32 arg0)
+{
+  return lbl_80560464 + (lbl_80560464 * ((f32) sin((f64) ((6.2831855f * ((f32) (lbl_8055E3C4 % arg0))) / ((f32) arg0)))));
 }
 #pragma pop
 extern "C" void fn_8001DAD8(void) {
