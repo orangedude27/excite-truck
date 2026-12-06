@@ -465,7 +465,7 @@ void *getNoteTrack(s32);
 s32 fn_80287E20(void *, s32);
 void *fn_80287E80(void *, s32);
 void clearEffectArgs(void *);
-s32 fn_8028E2F8(void *, void *, void *, f32, f32, f32, f32);
+s32 createParticleEffect(void *, void *, void *, f32, f32, f32, f32);
 int sprintf(char *, const char *, ...);
 #pragma scheduling on
 #pragma cplusplus on
@@ -511,7 +511,7 @@ extern "C" void fn_802A50F8(void) {
     frame.init.c[25] = lbl_8056485C;
     frame.init.c[23] = lbl_8056485C;
     initPtr = &frame.init;
-    lbl_8055F894 = fn_8028E2F8(initPtr, base + 0x80, base + 0x1c, lbl_80564870, lbl_8056486C, lbl_8056485C, lbl_80564868);
+    lbl_8055F894 = createParticleEffect(initPtr, base + 0x80, base + 0x1c, lbl_80564870, lbl_8056486C, lbl_8056485C, lbl_80564868);
     entry = lbl_804BCFB8;
     for (i = 0; i < getTrackCount(); entry += 0xC4, ++i) {
         track = getNoteTrack(i);
@@ -884,73 +884,107 @@ extern void fn_802A6838(void *);
 extern void fn_802A6408(void *);
 extern void fn_802A6790(void *);
 #pragma scheduling invalid_target
-void fn_802A5CA4(void *arg0) {
-    struct Obj { u8 pad0[0x1C]; s32 model; u8 pad20[0x0C]; f32 pos[3]; f32 axis[3]; f32 scaled[3]; f32 base[3]; };
-    struct Work { f32 input[3]; f32 cross[3]; f32 transformed[3]; s32 pad; s32 matrix[12]; } w;
-    register f32 *m = (f32 *)w.matrix;
-    struct Obj *obj = (struct Obj *)arg0;
-    s32 *source = (s32 *)fn_801E8718(obj->model);
-    s32 a, b;
-    b=source[0]; a=source[1]; w.matrix[0]=b; w.matrix[1]=a;
-    a=source[2]; b=source[3]; w.matrix[2]=a; w.matrix[3]=b;
-    a=source[4]; b=source[5]; w.matrix[4]=a; w.matrix[5]=b;
-    a=source[6]; b=source[7]; w.matrix[6]=a; w.matrix[7]=b;
-    a=source[8]; w.matrix[8]=a;
-    a=source[9]; b=source[10]; w.matrix[9]=a; w.matrix[10]=b;
-    a=source[11]; w.matrix[11]=a;
-    fn_802A62CC(obj, w.matrix[9]);
+void fn_802A5CA4(void *arg0)
+{
+  struct Obj
+  {
+    u8 pad0[0x1C];
+    s32 model;
+    u8 pad20[0x0C];
+    f32 pos[3];
+    f32 axis[3];
+    f32 scaled[3];
+    f32 base[3];
+  };
+  struct Work
+  {
+    f32 input[3];
+    f32 cross[3];
+    f32 transformed[3];
+    s32 pad;
+    s32 matrix[12];
+  } w;
+  struct Obj *obj = (struct Obj *) arg0;
+  s32 *source = (s32 *) fn_801E8718(obj->model);
+  s32 a;
+  s32 b;
+  b = source[0]; a = source[1]; w.matrix[0] = b; w.matrix[1] = a;
+  a = source[2]; b = source[3]; w.matrix[2] = a; w.matrix[3] = b;
+  a = source[4]; b = source[5]; w.matrix[4] = a; w.matrix[5] = b;
+  a = source[6]; b = source[7]; w.matrix[6] = a; w.matrix[7] = b;
+  a = source[8]; w.matrix[8] = a;
+  a = source[9]; b = source[10]; w.matrix[9] = a; w.matrix[10] = b;
+  a = source[11]; w.matrix[11] = a;
+  fn_802A62CC(obj, w.matrix[9]);
+  {
+    f32 y = lbl_80564874;
+    f32 x = lbl_80564858;
+    f32 z = lbl_80564858;
+    f32 *m = (f32 *) w.matrix;
+    w.input[0] = x; w.input[1] = y; w.input[2] = z;
+    if (obj->base == (&w.input[0]))
     {
-        f32 y=lbl_80564874, x=lbl_80564858, z=lbl_80564858;
-        w.input[0]=x; w.input[1]=y; w.input[2]=z;
-        if (obj->base==&w.input[0]) {
-            f32 xy1=y*m[1];
-            f32 xx0=x*m[0];
-            f32 xx1=x*m[3];
-            f32 yy4=y*m[4];
-            f32 xx2=x*m[6];
-            f32 yy5=y*m[7];
-            f32 s0=xx0+xy1;
-            f32 s1=xx1+yy4;
-            f32 s2=xx2+yy5;
-            f32 o0=z*m[2]+s0;
-            f32 o1=z*m[5]+s1;
-            f32 o2=z*m[8]+s2;
-            obj->base[0]=o0; obj->base[1]=o1; obj->base[2]=o2;
-        } else {
-            obj->base[0]=w.input[2]*m[2]+(w.input[0]*m[0]+w.input[1]*m[1]);
-            obj->base[1]=w.input[2]*m[5]+(w.input[0]*m[3]+w.input[1]*m[4]);
-            obj->base[2]=w.input[2]*m[8]+(w.input[0]*m[6]+w.input[1]*m[7]);
-        }
+      f32 xx0 = x * m[0];
+      f32 xy1 = m[1] * y;
+      f32 xx1 = x * m[3];
+      f32 xx2 = x * m[6];
+      f32 yy5 = y * m[7];
+      f32 s0;
+      f32 yy4 = y * m[4];
+      f32 s1 = xx1 + yy4;
+      f32 s2;
+      f32 o0 = (m[2] * z) + (xx0 + xy1);
+      f32 o1 = (z * m[5]) + s1;
+      f32 o2 = (z * m[8]) + (xx2 + yy5);
+      obj->base[0] = o0; obj->base[1] = o1; obj->base[2] = o2;
+    }
+    else
+    {
+      obj->base[0] = (w.input[2] * m[2]) + ((w.input[1] * m[1]) + (w.input[0] * m[0]));
+      obj->base[1] = (m[5] * w.input[2]) + ((w.input[0] * m[3]) + (w.input[1] * m[4]));
+      obj->base[2] = (m[8] * w.input[2]) + ((w.input[0] * m[6]) + (w.input[1] * m[7]));
+    }
+  }
+  {
+    f32 scale = lbl_80564844;
+    obj->scaled[0] = obj->base[0] * scale;
+    obj->scaled[1] = obj->base[1] * scale;
+    obj->scaled[2] = obj->base[2] * scale;
+  }
+  if (fn_801E8758(obj->model) == 0)
+  {
+    f32 *m = (f32 *) w.matrix;
+    w.transformed[0] = obj->pos[0] - m[9];
+    w.transformed[1] = obj->pos[1] - m[10];
+    w.transformed[2] = obj->pos[2] - m[11];
+    {
+      f32 x = w.transformed[0];
+      f32 y = w.transformed[1];
+      f32 z = w.transformed[2];
+      f32 out1 = ((x * m[3]) + (y * m[4])) + (m[5] * z);
+      f32 out0 = ((x * m[0]) + (y * m[1])) + (m[2] * z);
+      f32 out2 = ((y * m[7]) + (x * m[6])) + (z * m[8]);
+      w.transformed[0] = out0; w.transformed[1] = out1; w.transformed[2] = out2;
     }
     {
-        f32 scale=lbl_80564844;
-        obj->scaled[0]=obj->base[0]*scale;
-        obj->scaled[1]=obj->base[1]*scale;
-        obj->scaled[2]=obj->base[2]*scale;
+      f32 posScale = lbl_8056488C;
+      obj->scaled[0] += posScale * w.transformed[0];
+      obj->scaled[1] += w.transformed[1] * posScale;
+      obj->scaled[2] += w.transformed[2] * posScale;
     }
-    if (fn_801E8758(obj->model)==0) {
-        w.transformed[0]=obj->pos[0]-m[9];
-        w.transformed[1]=obj->pos[1]-m[10];
-        w.transformed[2]=obj->pos[2]-m[11];
-        {
-            f32 x=w.transformed[0], y=w.transformed[1], z=w.transformed[2];
-            f32 out0=x*m[0]+y*m[1]+z*m[2];
-            f32 out1=x*m[3]+y*m[4]+z*m[5];
-            f32 out2=x*m[6]+y*m[7]+z*m[8];
-            w.transformed[0]=out0; w.transformed[1]=out1; w.transformed[2]=out2;
-        }
-        {
-            f32 posScale=lbl_8056488C;
-            obj->scaled[0]+=w.transformed[0]*posScale;
-            obj->scaled[1]+=w.transformed[1]*posScale;
-            obj->scaled[2]+=w.transformed[2]*posScale;
-        }
-        PSVECCrossProduct((f32 *)&w.matrix[6],obj->axis,w.cross);
-        fn_802A6470(obj,m,w.transformed,PSVECDotProduct((f32 *)&w.matrix[3],w.cross));
-        fn_802A6838(obj); fn_802A6408(obj);
-    } else fn_802A6790(obj);
-    obj->pos[0]=m[9]; obj->pos[1]=m[10]; obj->pos[2]=m[11];
-    obj->axis[0]=m[6]; obj->axis[1]=m[7]; obj->axis[2]=m[8];
+    PSVECCrossProduct((f32 *) (&w.matrix[6]), obj->axis, w.cross);
+    fn_802A6470(obj, m, w.transformed, PSVECDotProduct((f32 *) (&w.matrix[3]), w.cross));
+    fn_802A6838(obj);
+    fn_802A6408(obj);
+  }
+  else
+  {
+    fn_802A6790(obj);
+  }
+  obj->pos[0] = ((f32 *)w.matrix)[9]; obj->pos[1] = ((f32 *)w.matrix)[10]; obj->pos[2] = ((f32 *)w.matrix)[11];
+  obj->axis[0] = ((f32 *)w.matrix)[6];
+  ((struct Obj *) arg0)->axis[1] = ((f32 *)w.matrix)[7];
+  ((struct Obj *) arg0)->axis[2] = ((f32 *)w.matrix)[8];
 }
 
 #pragma push

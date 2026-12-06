@@ -26,7 +26,7 @@ typedef struct { EfPair p; float v6; unsigned char c0, c1, c2; float f0; float f
 
 /* One effect object, seen as the 0x8C-byte create-args block the effect
  * creators (fn_80289C80, fn_80289D94, ... in text_802888D8) fill in on the
- * stack: clearEffectArgs clears it, fn_8028E2F8/fn_8028F7AC build the effect from
+ * stack: clearEffectArgs clears it, createParticleEffect/fn_8028F7AC build the effect from
  * it and initEffectFromArgs copies it field by field into the new object and fills in
  * the derived fields at +0xA0, +0xA8 and +0xAC.  The game's own names for the
  * parameters are not known; the fields are named for how the effect code uses
@@ -330,7 +330,7 @@ test:
     fn_802C9A4C(savedState);
 }
 #pragma pop
-int fn_8028E2F8(int initData, int postArg, int resourceId) {
+int createParticleEffect(int initData, int postArg, int resourceId) {
     /* Allocate a 0xB0-byte "partman" object, initialize it, register it in both lists, then run the post hook. */
     int object;
 

@@ -99,7 +99,7 @@ struct SparkSystem {
     f32 log2Value;       /* +0x18 log2(40/3) */
 };
 
-/* Settings handed to the particle emitter factory fn_8028E2F8; clearEffectArgs
+/* Settings handed to the particle emitter factory createParticleEffect; clearEffectArgs
    clears the first 0x8C bytes and initEffectFromArgs copies them into the new
    emitter, which keeps them at the same offsets.  fn_8028E654 reads the same
    fields from an emitter's parameter file (the key names are quoted below);
@@ -659,7 +659,7 @@ void fn_8028B3CC(void) {
     extern char lbl_80348C10[], lbl_80348C1C[];
     extern f32 lbl_8056432C, lbl_80564328, lbl_80564330, lbl_80564364, lbl_80564368, lbl_8056436C, lbl_80564370, lbl_8056434C;
     extern void clearEffectArgs(void *);
-    extern s32 fn_8028E2F8(void *, void *, void *);
+    extern s32 createParticleEffect(void *, void *, void *);
     struct EfSettings cfg;
     char *texture = lbl_80348C10;
     s32 enabled = ((lbl_8055D430 & 1) && (lbl_8055D430 & 8)) ? 1 : 0;
@@ -687,7 +687,7 @@ void fn_8028B3CC(void) {
         cfg.green = lbl_8056432C;
         cfg.blue = lbl_8056432C;
         cfg.red = lbl_8056434C;
-        lbl_8055F704 = fn_8028E2F8(&cfg, lbl_80348C1C, texture);
+        lbl_8055F704 = createParticleEffect(&cfg, lbl_80348C1C, texture);
     } else {
         lbl_8055F704 = 0;
     }

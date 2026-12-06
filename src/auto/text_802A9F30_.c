@@ -43,7 +43,7 @@ typedef struct InitStruct {
 
 /* The handle block the UI stun-part effect keeps: an 8-byte block allocated
  * under the name "uistuntpart", holding the two "partman" particle systems
- * fn_8028E2F8 made for it (global lbl_8055F924). */
+ * createParticleEffect made for it (global lbl_8055F924). */
 typedef struct {
     int spark;     /* "invcblespark", drawn with spark.tex */
     int entryPuff; /* the entry puff, drawn with entrypuff.tex */
@@ -63,7 +63,7 @@ extern void fn_802AB500(void);
 extern void fn_802AB5B8(void);
 extern void Event_RegisterHandler(void *, int);
 extern void *getSceneState(void);
-extern int fn_8028E2F8(void *, const void *, const void *, ...);
+extern int createParticleEffect(void *, const void *, const void *, ...);
 
 void fn_8028E240(int);
 int fn_802C2C00(int);
@@ -946,7 +946,7 @@ void fn_802AB21C(void) {
         frame.s1.field_54 = lbl_80564A58;
         frame.s1.field_78 = lbl_805649F0;
         frame.s1.field_7C = lbl_80564A04;
-        r29[0] = ((int (*)(void *, const void *, const void *))fn_8028E2F8)(&frame.s1, lbl_80349E24, lbl_80349E18);
+        r29[0] = ((int (*)(void *, const void *, const void *))createParticleEffect)(&frame.s1, lbl_80349E24, lbl_80349E18);
         clearEffectArgs(&frame.s2);
         frame.s2.field_04 = 0x60;
         frame.s2.field_08 = lbl_805649F4;
@@ -982,7 +982,7 @@ void fn_802AB21C(void) {
         frame.s2.field_54 = lbl_80564A90;
         frame.s2.field_78 = lbl_80564A94;
         frame.s2.field_7C = lbl_805649FC;
-        r29[1] = ((int (*)(void *, const void *, const void *))fn_8028E2F8)(&frame.s2, &lbl_8055CC80, lbl_80349E08);
+        r29[1] = ((int (*)(void *, const void *, const void *))createParticleEffect)(&frame.s2, &lbl_8055CC80, lbl_80349E08);
     }
     lbl_8055F924 = r29;
     fn_802AB5B8();
@@ -1206,14 +1206,14 @@ extern void fn_8028DFFC(void);
 extern void *operatorNew(int, const char *);
 extern void clearEffectArgs(void *);
 extern void fn_8028E024(void);
-extern int fn_8028E2F8(void *, const void *, const void *, ...);
+extern int createParticleEffect(void *, const void *, const void *, ...);
 extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
 extern float lbl_805649F0, lbl_805649F4, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, lbl_80564A8C, lbl_80564A90, lbl_80564A94;
 extern float lbl_8055CC80;
 #pragma push
 #pragma processor 750
 /* Build the two "partman" particle emitters for the UI stun-part effect (the invincible-car
- * spark and the entry puff) from their tuning constants, register each with fn_8028E2F8,
+ * spark and the entry puff) from their tuning constants, register each with createParticleEffect,
  * and store the resulting handle pair in lbl_8055F924. */
 /* Builds the invincible-car spark and entry-puff particle emitters for the UI stun effect and stores their handles. */ void initUiStunParts(void) {
     struct {
@@ -1231,7 +1231,7 @@ extern float lbl_8055CC80;
     extern void *operatorNew(int, const char *);
     extern void clearEffectArgs(void *);
     extern void fn_8028E024(void);
-    extern int fn_8028E2F8(void *, const void *, const void *, ...);
+    extern int createParticleEffect(void *, const void *, const void *, ...);
     extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
     extern float lbl_8055CC80;
     extern float lbl_805649F0, lbl_805649F4, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, lbl_80564A8C, lbl_80564A90, lbl_80564A94;
@@ -1282,7 +1282,7 @@ extern float lbl_8055CC80;
         defs.sparkDef.field_54 = lbl_80564A58;
         defs.sparkDef.field_78 = lbl_805649F0;
         defs.sparkDef.field_7C = lbl_80564A04;
-        parts->spark = ((int (*)(void *, const void *, const void *))fn_8028E2F8)(&defs.sparkDef, lbl_80349E24, lbl_80349E18);
+        parts->spark = ((int (*)(void *, const void *, const void *))createParticleEffect)(&defs.sparkDef, lbl_80349E24, lbl_80349E18);
         clearEffectArgs(&defs.puffDef);
         defs.puffDef.field_04 = 0x60;
         defs.puffDef.field_08 = lbl_805649F4;
@@ -1318,7 +1318,7 @@ extern float lbl_8055CC80;
         defs.puffDef.field_54 = lbl_80564A90;
         defs.puffDef.field_78 = lbl_80564A94;
         defs.puffDef.field_7C = lbl_805649FC;
-        parts->entryPuff = ((int (*)(void *, const void *, const void *))fn_8028E2F8)(&defs.puffDef, &lbl_8055CC80, lbl_80349E08);
+        parts->entryPuff = ((int (*)(void *, const void *, const void *))createParticleEffect)(&defs.puffDef, &lbl_8055CC80, lbl_80349E08);
     }
     lbl_8055F924 = parts;
     fn_8028E024();

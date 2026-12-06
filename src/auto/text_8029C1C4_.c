@@ -488,7 +488,7 @@ void fn_8029CB3C(void) {
     lbl_8055F7F4 = 0;
 }
 
-extern int fn_8028E2F8(void *, void *, void *, float, float, float, float);
+extern int createParticleEffect(void *, void *, void *, float, float, float, float);
 extern void clearEffectArgs(int *);
 extern int lbl_8055F7F0, lbl_8055F7F4, lbl_8055F7F8;
 extern int lbl_8055CAC8, lbl_8055CAD0, lbl_8055CAD8;
@@ -561,7 +561,7 @@ extern "C" void fn_8029CBA0(void) {
         scratch[33].f = zero;
         scratch[31].f = zero;
         scratch[37].f = zero;
-        lbl_8055F7F8 = fn_8028E2F8((void *)&scratch[6], &lbl_8055CAD8, var_r31,
+        lbl_8055F7F8 = createParticleEffect((void *)&scratch[6], &lbl_8055CAD8, var_r31,
             low, scale, zero, high);
         return;
     }

@@ -27,7 +27,7 @@ extern "C" f32 randFloatInRange(s32, f32, f32);
 extern "C" f32 lbl_80564750, lbl_8056476C, lbl_805647C4, lbl_805647DC, lbl_80564804;
 extern "C" f32 lbl_805647D4, lbl_805647F4, lbl_80564798, lbl_8056479C, lbl_80564760, lbl_805647BC, lbl_805647EC, lbl_805647AC, lbl_805647F8, lbl_805647FC, lbl_80564800, lbl_805647B4;
 extern "C" char lbl_80349A54[];
-extern "C" s32 fn_8028E2F8(void *, void *, s32, s32);
+extern "C" s32 createParticleEffect(void *, void *, s32, s32);
 
 extern "C" void fn_802A3C50(void* arg0, s32 arg1);
 
@@ -547,7 +547,7 @@ extern "C" void fn_802A1CC4(void) {
         cfg.green = lbl_80564730;
         cfg.blue = lbl_80564730;
         cfg.red = lbl_80564744;
-        lbl_8055F870 = ((int (*)(void *, void *, void *, int, f32, f32, f32, f32, f32, f32))fn_8028E2F8)(
+        lbl_8055F870 = ((int (*)(void *, void *, void *, int, f32, f32, f32, f32, f32, f32))createParticleEffect)(
             &cfg, lbl_803499F4, name, 0,
             lbl_80564740, lbl_8056473C, lbl_80564738,
             lbl_80564734, lbl_80564730, lbl_8056472C);
@@ -556,7 +556,7 @@ extern "C" void fn_802A1CC4(void) {
     }
 }
 /* Destroy the effect emitter cached in lbl_8055F870 (created earlier by
- * fn_8028E2F8) if one is live, then clear the global so it is not freed twice. */
+ * createParticleEffect) if one is live, then clear the global so it is not freed twice. */
 extern "C" void fn_802A1DC0(void) {
     if (lbl_8055F870 != 0) {
         fn_8028E398((void *)lbl_8055F870);
@@ -816,7 +816,7 @@ extern "C" void fn_802A2A38(void* particleSystem, const void* emitter) {
 extern "C" void fn_802A2AE8(void* arg0, s32 arg1) {
     /* Builds effect/config params in a stack buffer (0xA8 bytes), initializes via clearEffectArgs,
        fills many fields from lbl_805647xx float constants, then creates/stores an effect object
-       for "small trail dust" (lbl_80349A00) using fn_8028E2F8 into arg0+4. */
+       for "small trail dust" (lbl_80349A00) using createParticleEffect into arg0+4. */
     u8 space[0xA8];
     u8* cfg = space;
     clearEffectArgs(cfg + 0x18);
@@ -851,7 +851,7 @@ extern "C" void fn_802A2AE8(void* arg0, s32 arg1) {
     *(f32*)(cfg + 0x6C) = lbl_80564734;
     *(f32*)(cfg + 0x90) = lbl_805647A8;
     *(f32*)(cfg + 0x94) = lbl_80564764;
-    *(s32*)((char*)arg0 + 4) = ((s32 (*)(void*, void*, s32))fn_8028E2F8)(cfg + 0x18, lbl_80349A00, arg1);
+    *(s32*)((char*)arg0 + 4) = ((s32 (*)(void*, void*, s32))createParticleEffect)(cfg + 0x18, lbl_80349A00, arg1);
 }
 
 /* Initializes an effect configuration on the stack and creates an effect instance stored at arg0+8. */
@@ -890,7 +890,7 @@ extern "C" void fn_802A2BF4(void* arg0, s32 arg1) {
     *(f32*)(config + 0x6C) = lbl_80564734;
     *(f32*)(config + 0x90) = lbl_805647A8;
     *(f32*)(config + 0x94) = lbl_80564764;
-    *(s32*)((char*)arg0 + 8) = ((s32 (*)(void*, void*, s32))fn_8028E2F8)(config + 0x18, lbl_80349A14, arg1);
+    *(s32*)((char*)arg0 + 8) = ((s32 (*)(void*, void*, s32))createParticleEffect)(config + 0x18, lbl_80349A14, arg1);
 }
 
 /* Initializes an effect descriptor on the stack and creates/stores the "event dust" effect in arg0+0xC. */
@@ -928,7 +928,7 @@ void fn_802A2D04(void *arg0, s32 arg1) {
     *(f32 *)(config + 0x6c) = lbl_80564738;
     *(f32 *)(config + 0x90) = lbl_805647A8;
     *(f32 *)(config + 0x94) = lbl_80564764;
-    *(s32 *)((char *)arg0 + 0xc) = ((s32 (*)(void *, void *, s32))fn_8028E2F8)(&config[0x18], (void *)lbl_80349A28, arg1);
+    *(s32 *)((char *)arg0 + 0xc) = ((s32 (*)(void *, void *, s32))createParticleEffect)(&config[0x18], (void *)lbl_80349A28, arg1);
 }
 
 extern "C" void fn_802A44B4(void);
@@ -1066,7 +1066,7 @@ extern "C" void fn_802A2FCC(const void *arg0, const void *arg1, s32 arg2) {
         fn_8028E590(*(s32 *)((char *)arg0 + 4), (f32 *)&vec, third, adjustment);
 }
 #pragma pop
-// Effect creation descriptor for the effect builder fn_8028E2F8.  clearEffectArgs
+// Effect creation descriptor for the effect builder createParticleEffect.  clearEffectArgs
 // clears the 0x8C bytes that start at `mode`, and initEffectFromArgs copies them into
 // the new effect object verbatim (there at 0x00-0x89, i.e. 0x18 lower than
 // here); the six words before `mode` are not read by the builder.
@@ -1126,7 +1126,7 @@ extern "C" void fn_802A30BC(void *effectGroup, s32 effectRes) {
     desc.f90 = lbl_80564788;
     desc.f94 = lbl_80564730;
     *(s32 *)((char *)effectGroup + 4) =
-        ((s32 (*)(void *, void *, s32))fn_8028E2F8)(
+        ((s32 (*)(void *, void *, s32))createParticleEffect)(
             &desc.mode, lbl_80349A40, effectRes);
 }
 
@@ -1178,7 +1178,7 @@ extern "C" void createLargeTrailSmokeEffect(void *effectGroup, s32 effectRes) {
     desc.f90 = lbl_8056475C;
     desc.f94 = lbl_80564730;
     *(s32 *)((char *)effectGroup + 8) =
-        ((s32 (*)(void *, void *, s32))fn_8028E2F8)(
+        ((s32 (*)(void *, void *, s32))createParticleEffect)(
             &desc.mode, lbl_80349A54, effectRes);
 }
 #pragma paired_single reset
@@ -1302,7 +1302,7 @@ extern "C" void fn_802A3500(void *effectGroup, s32 texture) {
     desc.f90 = lbl_80564744;
     desc.f94 = lbl_80564730;
     *(s32 *)((char *)effectGroup + 4) =
-        ((s32 (*)(void *, void *, s32))fn_8028E2F8)(&desc.mode, (void *)lbl_80349A68, texture);
+        ((s32 (*)(void *, void *, s32))createParticleEffect)(&desc.mode, (void *)lbl_80349A68, texture);
 }
 
 extern "C" { extern f32 lbl_80564730, lbl_80564734, lbl_80564738, lbl_8056479C, lbl_805647A0, lbl_805647B8, lbl_805647C4, lbl_805647F0; extern f32 lbl_80564820, lbl_80564824, lbl_80564828; extern int lbl_80349A74[]; void fn_802A37C8(void*, s32); }
@@ -1436,7 +1436,7 @@ extern "C" void fn_802A37C8(void* arg0, s32 arg1) {
     *(f32*)(desc + 0x90) = lbl_805647B8;
     *(f32*)(desc + 0x94) = lbl_80564730;
 
-    *(s32*)((char*)arg0 + 4) = ((s32 (*)(void*, void*, s32))fn_8028E2F8)(desc + 0x18, lbl_80349A74, arg1);
+    *(s32*)((char*)arg0 + 4) = ((s32 (*)(void*, void*, s32))createParticleEffect)(desc + 0x18, lbl_80349A74, arg1);
 }
 
 extern "C" void* fn_802A38D0(void* self, DummyReceiver_802A3314* receiver) {
@@ -1468,38 +1468,69 @@ extern "C" float fn_80287BC8(float, float);
 extern "C" void fn_8028E590(int, float *, float *, float);
 extern "C" float lbl_80564730, lbl_80564740, lbl_80564744, lbl_80564758, lbl_8056475C, lbl_80564760, lbl_80564764, lbl_8056476C, lbl_8056477C, lbl_805647A4, lbl_8056481C, lbl_8056482C;
 #pragma scheduling invalid_target
-extern "C" void fn_802A3990(void *arg0, void *arg1, int arg2) {
-    f32 v[3], w[3];
-    f32 s, t, k;
-    unsigned char *obj = *(unsigned char **)arg1;
-    unsigned char *p = obj + arg2 * 0x3C;
-    if (*(f32 *)((char *)arg1 + 8) > lbl_8056476C) return;
-    if (*(f32 *)(p + 0x94) * *(f32 *)(p + 0x94) < lbl_80564758) return;
+extern "C" unsigned char fn_802A3990(const void *arg0, const void *arg1, int arg2)
+{
+  f32 v[3];
+  f32 w[3];
+  f32 s;
+  f32 t;
+  f32 k;
+  unsigned char *obj = *((unsigned char **) arg1);
+  unsigned char *p = obj + (arg2 * 0x3C);
+  if ((*((f32 *) (((char *) arg1) + 8))) > lbl_8056476C)
+  {
+    return;
+  }
+  if (((*((f32 *) (p + 0x94))) * (*((f32 *) (p + 0x94)))) < lbl_80564758)
+  {
+    return;
+  }
+  {
+    f32 sx;
+    f32 sz;
+    f32 temp;
+    if ((*((f32 *) (p + 0x70))) > lbl_80564744)
     {
-        f32 sx, sz;
-        if (*(f32 *)(p + 0x70) > lbl_80564744) sx = lbl_80564730; else sx = lbl_8056475C;
-        if (*(f32 *)(p + 0x94) > lbl_80564744) sz = lbl_80564730; else sz = lbl_8056475C;
-        f32 z = *(f32 *)(p + 0x78) - lbl_80564760 * sz;
-        f32 y = lbl_80564740 + *(f32 *)(p + 0x74);
-        f32 x = *(f32 *)(p + 0x70);
-        v[0] = x; v[1] = y; v[2] = z;
-        MtxMultVecLocal(*(unsigned char **)arg1, v, v);
-        obj = *(unsigned char **)arg1;
-        v[0] += *(f32 *)(obj + 0x24); v[1] += *(f32 *)(obj + 0x28); v[2] += *(f32 *)(obj + 0x2C);
-        k = lbl_805647A4;
-        s = lbl_80564764 + lbl_8056481C * (sx * *(f32 *)(obj + 0x50));
-        w[0] = *(f32 *)(obj + 0x34) + *(f32 *)obj * s;
-        w[1] = *(f32 *)(obj + 0x38) + *(f32 *)(obj + 4) * s;
-        w[2] = *(f32 *)(obj + 0x3C) + *(f32 *)(obj + 8) * s;
-        t = lbl_80564764 + lbl_8056482C * *(f32 *)(obj + 0x50);
-        k = k < t ? k : t;
-        w[0] += *(f32 *)(obj + 0xC) * k;
-        w[1] += *(f32 *)(obj + 0x10) * k;
-        w[2] += *(f32 *)(obj + 0x14) * k;
-        fn_8028E590(*(int *)((char *)arg0 + 4), v, w, -sx * fn_80287BC8(lbl_80564744, lbl_8056477C));
+      sx = lbl_80564730;
     }
+    else
+    {
+      sx = lbl_8056475C;
+    }
+    if ((*((f32 *) (p + 0x94))) > lbl_80564744)
+    {
+      sz = lbl_80564730;
+    }
+    else
+    {
+      sz = lbl_8056475C;
+    }
+    f32 z = (*((f32 *) (p + 0x78))) - (lbl_80564760 * sz);
+    f32 y = lbl_80564740 + (*((f32 *) (p + 0x74)));
+    f32 x = *((f32 *) (p + 0x70));
+    v[0] = x;
+    v[1] = y;
+    v[2] = z;
+    MtxMultVecLocal(*((unsigned char **) arg1), v, v);
+    obj = *((unsigned char **) arg1);
+    v[0] += *((f32 *) (obj + 0x24));
+    temp = *((f32 *) (obj + 0x28));
+    v[1] += temp;
+    v[2] += *((f32 *) (obj + 0x2C));
+    k = lbl_805647A4;
+    s = lbl_80564764 + (lbl_8056481C * (sx * (*((f32 *) (obj + 0x50)))));
+    w[0] = (*((f32 *) (obj + 0x34))) + ((*((f32 *) obj)) * s);
+    w[1] = (*((f32 *) (obj + 0x38))) + ((*((f32 *) (obj + 4))) * s);
+    w[2] = (*((f32 *) (obj + 0x3C))) + ((*((f32 *) (obj + 8))) * s);
+    t = lbl_80564764 + (lbl_8056482C * (*((f32 *) (obj + 0x50))));
+    k = (k < t) ? (k) : (t);
+    w[0] += (*((f32 *) (obj + 0xC))) * k;
+    w[1] += (*((f32 *) (obj + 0x10))) * k;
+    w[2] += (*((f32 *) (obj + 0x14))) * k;
+    fn_8028E590(*((int *) (((char *) arg0) + 4)), v, w, (-sx) * fn_80287BC8(lbl_80564744, lbl_8056477C));
+  }
 }
-extern "C" s32 fn_8028E2F8(void*, void*, s32, s32);
+extern "C" s32 createParticleEffect(void*, void*, s32, s32);
 extern "C" void clearEffectArgs(void*);
 extern "C" int lbl_80349A80[];
 extern "C" f32 lbl_8056472C, lbl_80564730, lbl_80564734, lbl_80564738, lbl_8056475C, lbl_80564764, lbl_80564830;
@@ -1537,7 +1568,7 @@ extern "C" void fn_802A3C50(void *owner, s32 param) {
     config.values[33] = lbl_80564730;
     config.values[31] = lbl_80564730;
     config.values[37] = lbl_80564730;
-    *(s32 *)((char *)owner + 4) = ((s32 (*)(void *, void *, s32))fn_8028E2F8)(&config.values[6], lbl_80349A80, param);
+    *(s32 *)((char *)owner + 4) = ((s32 (*)(void *, void *, s32))createParticleEffect)(&config.values[6], lbl_80349A80, param);
 }
 #pragma scheduling on
 /* Construct a terrain effect object: set its vtable, read its texture resource
@@ -1574,40 +1605,65 @@ extern "C" void fn_802A3DFC(void *entries) {
     }
 }
 
-extern "C" void fn_802A3E58(void *arg0, void *arg1, int arg2) {
-    f32 v[3], w[3];
-    f32 s, t, k;
-    unsigned char *obj = *(unsigned char **)arg1;
-    unsigned char *p = obj + arg2 * 0x3C;
-    f32 tmp;
-    if (*(f32 *)((char *)arg1 + 8) > lbl_8056476C) return;
-    tmp = *(f32 *)(p + 0x94);
-    if (!(tmp * tmp < lbl_80564758)) goto body;
-    return;
-body:
-    {
-        f32 sx, sz;
-        if (*(f32 *)(p + 0x70) > lbl_80564744) sx = lbl_80564730; else sx = lbl_8056475C;
-        if (*(f32 *)(p + 0x94) > lbl_80564744) sz = lbl_80564730; else sz = lbl_8056475C;
-        f32 z = *(f32 *)(p + 0x78) - lbl_80564760 * sz;
-        f32 y = lbl_80564740 + *(f32 *)(p + 0x74);
-        f32 x = *(f32 *)(p + 0x70);
-        v[0] = x; v[1] = y; v[2] = z;
-        MtxMultVecLocal(*(unsigned char **)arg1, v, v);
-        obj = *(unsigned char **)arg1;
-        v[0] += *(f32 *)(obj + 0x24); v[1] += *(f32 *)(obj + 0x28); v[2] += *(f32 *)(obj + 0x2C);
-        obj = *(unsigned char **)arg1;
+extern "C" void fn_802A3E58(const void *arg0, const void *arg1, int arg2)
+{
+  f32 v[3];
+  f32 w[3];
+  f32 s;
+  f32 t;
+  f32 k;
+  unsigned char *obj = *((unsigned char **) arg1);
+  unsigned char *p = obj + (arg2 * 0x3C);
+  f32 tmp;
+  if (((*((f32 *) (((char *) arg1) + 8))) - 1) < lbl_8056476C) {
+      tmp = *((f32 *) (p + 0x94));
+      if ((tmp * tmp) < lbl_80564758)
+      {
+        return;
+      }
+      {
+        f32 sx;
+        f32 sz;
+        if ((*((f32 *) (p + 0x70))) > lbl_80564744)
+        {
+          sx = lbl_80564730;
+        }
+        else
+        {
+          sx = lbl_8056475C;
+        }
+        if ((*((f32 *) (p + 0x94))) > lbl_80564744)
+        {
+          sz = lbl_80564730;
+        }
+        else
+        {
+          sz = lbl_8056475C;
+        }
+        f32 z = ((float) (*((f32 *) (p + 0x78)))) - (lbl_80564760 * sz);
+        f32 y = lbl_80564740 + (*((f32 *) (p + 0x74)));
+        f32 x = *((f32 *) (p + 0x70));
+        v[0] = x;
+        v[1] = y;
+        v[2] = z;
+        MtxMultVecLocal(*((unsigned char **) arg1), v, v);
+        v[0] += *((f32 *) (obj + 0x24));
+        v[1] += *((f32 *) (obj + 0x28));
+        v[2] += *((f32 *) (obj + 0x2C));
+        obj = *((unsigned char **) arg1);
         k = lbl_805647A4;
-        s = lbl_80564764 + lbl_8056481C * (sx * *(f32 *)(obj + 0x50));
-        w[0] = *(f32 *)(obj + 0x34) + *(f32 *)obj * s;
-        w[1] = *(f32 *)(obj + 0x38) + *(f32 *)(obj + 4) * s;
-        w[2] = *(f32 *)(obj + 0x3C) + *(f32 *)(obj + 8) * s;
-        t = lbl_80564764 + lbl_8056482C * *(f32 *)(obj + 0x50);
-        k = k < t ? k : t;
-        w[0] += *(f32 *)(obj + 0xC) * k;
-        w[1] += *(f32 *)(obj + 0x10) * k;
-        w[2] += *(f32 *)(obj + 0x14) * k;
-        fn_8028E590(*(int *)((char *)arg0 + 4), v, w, -sx * fn_80287BC8(lbl_80564744, lbl_8056477C));
+        obj = *((unsigned char **) arg1);
+        s = lbl_80564764 + (lbl_8056481C * (sx * (*((f32 *) (obj + 0x50)))));
+        w[0] = (*((f32 *) (obj + 0x34))) + ((*((f32 *) obj)) * s);
+        w[1] = (*((f32 *) (obj + 0x38))) + ((*((f32 *) (obj + 4))) * s);
+        w[2] = (*((f32 *) (obj + 0x3C))) + ((*((f32 *) (obj + 8))) * s);
+        t = lbl_80564764 + (lbl_8056482C * (*((f32 *) (obj + 0x50))));
+        k = (k < t) ? (k) : (t);
+        w[0] += (*((f32 *) (obj + 0xC))) * k;
+        w[1] += (*((f32 *) (obj + 0x10))) * k;
+        w[2] += (*((f32 *) (obj + 0x14))) * k;
+        fn_8028E590(*((int *) (((char *) arg0) + 4)), v, w, (-sx) * fn_80287BC8(lbl_80564744, lbl_8056477C));
+      }
     }
 }
 
@@ -1648,7 +1704,7 @@ extern "C" f32 lbl_8056475C, lbl_80564760, lbl_805647C8, lbl_80564830;
 extern "C" u8 lbl_80349A8C[];
 /* Create this terrain-effect object's "trail mud" particle effect: zero the
  * 0x8C-byte effect creation descriptor (at config+0x18), fill in the mud
- * trail's parameters, hand it to the effect manager (fn_8028E2F8) under the
+ * trail's parameters, hand it to the effect manager (createParticleEffect) under the
  * name "trail mud" with the object's texture resource, and keep the new
  * effect handle at owner+4 (released by the destructor). */
 extern "C" void fn_802A41D8(void *owner, s32 textureResource) {
@@ -1685,7 +1741,7 @@ extern "C" void fn_802A41D8(void *owner, s32 textureResource) {
     *(f32 *)(config + 0x7C) = lbl_80564730;
     *(f32 *)(config + 0x94) = lbl_80564730;
     *(s32 *)((u8 *)owner + 4) =
-        ((s32 (*)(void *, void *, s32))fn_8028E2F8)(config + 0x18, lbl_80349A8C, textureResource);
+        ((s32 (*)(void *, void *, s32))createParticleEffect)(config + 0x18, lbl_80349A8C, textureResource);
     (void)mode; (void)size;
 }
 

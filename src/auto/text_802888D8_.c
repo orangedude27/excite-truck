@@ -1,6 +1,6 @@
 __declspec(section ".data") extern int lbl_80348AE8;
 extern int clearEffectArgs(int *);
-extern int fn_8028E2F8(int *, int *, int, int, float, float, float, float, float, float, float);
+extern int createParticleEffect(int *, int *, int, int, float, float, float, float, float, float, float);
 extern float fn_801E7E24(void);
 __declspec(section ".data") extern int lbl_80348B24;
 extern float lbl_80564274, lbl_80564280, lbl_80564284, lbl_80564288, lbl_8056428C, lbl_8056429C;
@@ -25,7 +25,7 @@ typedef struct {
 
 /* Stack block the smoke-effect creators (createLightEngineSmoke .. fn_8028A084) fill in.
  * The nw4r::ef create-args start at sp20: clearEffectArgs clears the 0x8C bytes
- * there and fn_8028E2F8 hands them to the new effect, which copies them field
+ * there and createParticleEffect hands them to the new effect, which copies them field
  * by field into itself in initEffectFromArgs.  Offsets into that block:
  *   +0x00 (sp20) int   effect type; initEffectFromArgs switches on it (type 1 looks up
  *                      the resource given at +0x84 and caches 1.0f/it at +0xAC)
@@ -521,13 +521,13 @@ int createLightEngineSmoke(int smokeSlots) {
     frame.sp9C = one;
 
     return *(int *)((char *)smokeSlots + 0x60) =
-        ((int (*)(int *, const char *, int))fn_8028E2F8)(
+        ((int (*)(int *, const char *, int))createParticleEffect)(
             (int *)&frame.sp20, (const char *)&lbl_80348AE8, lbl_8055C880);
 }
 
 /* Initialize a parameter frame from global constants and create/store a sub-object
- * handle for arg0 at offset 0x64 via fn_8028E2F8. */
-/* Fill nw4r::ef smoke-effect creation args (stack frame from sp20) with fixed sdata2 constants, create the 'heavy engine smoke' effect via fn_8028E2F8 (template lbl_80348AFC, smoke.tex lbl_8055C880) and store the handle at effectOwner+0x64. */ int createHeavyEngineSmoke(int effectOwner) {
+ * handle for arg0 at offset 0x64 via createParticleEffect. */
+/* Fill nw4r::ef smoke-effect creation args (stack frame from sp20) with fixed sdata2 constants, create the 'heavy engine smoke' effect via createParticleEffect (template lbl_80348AFC, smoke.tex lbl_8055C880) and store the handle at effectOwner+0x64. */ int createHeavyEngineSmoke(int effectOwner) {
     fn_802897E0Frame frame;
     register float f0;
     register float f1;
@@ -602,7 +602,7 @@ int createLightEngineSmoke(int smokeSlots) {
     frame.sp98 = f1;
     frame.sp9C = f0;
     *(int *)((char *)effectOwner + 0x64) =
-        ((int (*)(int *, int *, int, float, float, float, float, float, float, float))fn_8028E2F8)(
+        ((int (*)(int *, int *, int, float, float, float, float, float, float, float))createParticleEffect)(
             (int *)&frame.sp20, (int *)(void *)lbl_80348AFC, lbl_8055C880,
             f1, f2, f3, f4, f5, f6, f7);
 }
@@ -612,7 +612,7 @@ int createLightEngineSmoke(int smokeSlots) {
 int createEngineFireSmoke(int effectOwner) {
     /* Initialize nw4r::ef smoke-effect creation args in a stack frame (starting at
      * sp20), fill this effect's parameters from fixed sdata2 constants, then create
-     * the effect via fn_8028E2F8 (smoke.tex/lbl_8055C880, template lbl_80348B10)
+     * the effect via createParticleEffect (smoke.tex/lbl_8055C880, template lbl_80348B10)
      * and store the returned handle at effectOwner+0x68. */
     fn_80289394Frame frame;
     register float f1;
@@ -684,7 +684,7 @@ int createEngineFireSmoke(int effectOwner) {
     frame.sp98 = f1;
     frame.sp9C = *(volatile float *)&lbl_8056428C;
     *(int *)((char *)effectOwner + 0x68) =
-        ((int (*)(int *, int *, int, float, float, float, float, float, float, float))fn_8028E2F8)(
+        ((int (*)(int *, int *, int, float, float, float, float, float, float, float))createParticleEffect)(
             (int *)&frame.sp20, (int *)(void *)&lbl_80348B10, lbl_8055C880,
             f1, f2, f3, f4, f5, f6, f7);
 }
@@ -815,12 +815,12 @@ void fn_802896E4(void *smokeSlots) {
     frame.sp70 = lbl_805642A4;
     frame.sp74 = lbl_805642C8;
     *(int *)((char *)smokeSlots + 0xa0) =
-        ((int (*)(void *, void *, int))fn_8028E2F8)(
+        ((int (*)(void *, void *, int))createParticleEffect)(
             &frame.sp20, (void *)&lbl_80348B24, lbl_8055C880);
 }
 #pragma pop
 extern int clearEffectArgs(int *);
-extern int fn_8028E2F8(int *, int *, int, int, float, float, float, float, float, float, float);
+extern int createParticleEffect(int *, int *, int, int, float, float, float, float, float, float, float);
 __declspec(section ".data") extern int lbl_80348B34;
 extern int lbl_8055C880;
 extern float lbl_8056427C, lbl_80564284, lbl_8056428C, lbl_8056429C;
@@ -862,7 +862,7 @@ int fn_802897E0(int arg0) {
     *(float *)(stack+0x74)=lbl_805642B0;
     *(float *)(stack+0x68)=lbl_8056427C;
     *(float *)(stack+0x6c)=lbl_80564300;
-    return *(int *)((char *)arg0+0xa4)=((int (*)(void *, void *, int))fn_8028E2F8)(&stack[0x18],(void *)&lbl_80348B34,lbl_8055C880);
+    return *(int *)((char *)arg0+0xa4)=((int (*)(void *, void *, int))createParticleEffect)(&stack[0x18],(void *)&lbl_80348B34,lbl_8055C880);
 }
 #pragma push
 #pragma scheduling reset
@@ -1011,7 +1011,7 @@ void fn_80289C80(int *arg0) {
     /* Create the "small fire smoke" effect and store its handle at *arg0.
      * The 0x8C-byte create-args block at frame.sp20 is cleared by clearEffectArgs
      * and filled here from fixed sdata2 constants (read through volatile so the
-     * lfs order below is kept); fn_8028E2F8 builds the effect from it, naming it
+     * lfs order below is kept); createParticleEffect builds the effect from it, naming it
      * lbl_80348B44 and taking its texture from lbl_8055C880 ("smoke.tex").
      * arg0 is the first of the two effect slots of the "misc smoke man" object
      * fn_80289BE8 creates (fn_80289D94 puts "large fire smoke" in the second). */
@@ -1083,7 +1083,7 @@ void fn_80289C80(int *arg0) {
     frame.sp74 = point75;
     frame.sp98 = negPoint75;
     frame.sp9C = one;
-    *arg0 = ((int (*)(int *, const char *, int))fn_8028E2F8)(
+    *arg0 = ((int (*)(int *, const char *, int))createParticleEffect)(
         (int *)&frame.sp20, lbl_80348B44 /* "small fire smoke" */, lbl_8055C880 /* "smoke.tex" */);
 }
 
@@ -1094,7 +1094,7 @@ int fn_80289D94(void *effectSlots) {
     /* Create the "large fire smoke" effect (name lbl_80348B58) and store its handle in the
      * second slot (+4) of the "misc smoke man" object built by fn_80289BE8. The 0x8C-byte
      * nw4r::ef create-args block at frame.sp20 is cleared by clearEffectArgs, then filled here
-     * from fixed sdata2 constants (read through volatile to keep the lfs order); fn_8028E2F8
+     * from fixed sdata2 constants (read through volatile to keep the lfs order); createParticleEffect
      * builds the effect from it using the "smoke.tex" texture named by lbl_8055C880.
      * The sibling fn_80289C80 fills the first slot with the small fire smoke effect. */
     fn_802897E0Frame frame;
@@ -1161,7 +1161,7 @@ int fn_80289D94(void *effectSlots) {
     frame.sp74 = three;
     frame.sp98 = negPoint75;
     frame.sp9C = one;
-    *(int *)((char *)effectSlots + 4) = ((int (*)(int *, const char *, int))fn_8028E2F8)(
+    *(int *)((char *)effectSlots + 4) = ((int (*)(int *, const char *, int))createParticleEffect)(
         (int *)&frame.sp20, lbl_80348B58 /* "large fire smoke" */, lbl_8055C880 /* "smoke.tex" */);
 }
 
@@ -1226,7 +1226,7 @@ void fn_80289FC4(int **smokeMan, int trackIndex, int state) {
 #pragma scheduling on
 /* Creates the "radiator smoke" effect: fills a cleared nw4r::ef create-arg
  * block (frame.sp20, 0x8C bytes; see initEffectFromArgs, which copies it into the new
- * effect) with this effect's parameters and lets fn_8028E2F8 allocate the
+ * effect) with this effect's parameters and lets createParticleEffect allocate the
  * effect from smoke.tex (lbl_8055C880) and link it; the handle goes in slot+4.
  */
 int fn_8028A084(int slot) {
@@ -1302,7 +1302,7 @@ int fn_8028A084(int slot) {
     frame.sp98 = negHalf;
     frame.sp9C = one;
     *(int *)((char *)slot + 4) =
-        ((int (*)(int *, const char *, int))fn_8028E2F8)(
+        ((int (*)(int *, const char *, int))createParticleEffect)(
             (int *)&frame.sp20, lbl_80348B6C, lbl_8055C880);
 }
 

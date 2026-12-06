@@ -218,7 +218,7 @@ extern "C" void fn_80297DC8(void *arg0)
 
     extern "C" void* clearEffectArgs(void*);
     extern "C" void fn_80297DC8(void*);
-    extern "C" void* fn_8028E2F8(void*, void*, void*);
+    extern "C" void* createParticleEffect(void*, void*, void*);
     extern "C" char lbl_80349450[];
     extern void* lbl_8055CA80;
 /* Create the "torch fire" effect instance and store its handle. */
@@ -226,7 +226,7 @@ extern "C" void fn_80297E90(void) {
     char effectInitData[0x98];
     clearEffectArgs(effectInitData);
     fn_80297DC8(effectInitData);
-    lbl_8055F7E0 = fn_8028E2F8(effectInitData, lbl_80349450, lbl_8055CA80);
+    lbl_8055F7E0 = createParticleEffect(effectInitData, lbl_80349450, lbl_8055CA80);
 }
 
 extern "C" void fn_80297ED4(void) {
@@ -847,7 +847,7 @@ extern "C" void fn_802991BC(void *out) {
     effectDesc.x9C = 0x40;
     effectDesc.xa0[0] = 1;
     effectDesc.xa0[1] = 1;
-    *(void **)((char *)out + 4) = fn_8028E2F8(&effectDesc.x18, lbl_803494C4, lbl_8055CA80);
+    *(void **)((char *)out + 4) = createParticleEffect(&effectDesc.x18, lbl_803494C4, lbl_8055CA80);
 }
 
 extern "C" void* fn_802992C4(void* obj, int freeFlag) {
@@ -1272,7 +1272,7 @@ void fn_80299A88(void *arg0, void *out, unsigned int unused, float scale) {
     init[0xdc/4] = lbl_805645B4; init[0xd4/4] = lbl_805645B4; init[0xcc/4] = lbl_805645B4;
     init[0xe8/4] = lbl_80564590; *(int *)&init[0xec/4] = 0x40; ((unsigned char*)init)[0xf0]=1;
     *(int *)&init[0xac/4] = 2; ((unsigned char*)init)[0xf1]=1;
-    void *res = fn_8028E2F8(&init[0x68/4], lbl_803494F0, lbl_8055CA80);
+    void *res = createParticleEffect(&init[0x68/4], lbl_803494F0, lbl_8055CA80);
     *(void**)out = res;
     count = (int)(lbl_805645F0 * scale) < 12 ? (int)(lbl_805645F0 * scale) : 12;
     count = count > 1 ? count : 1;
@@ -1661,7 +1661,7 @@ extern float lbl_8056460C; /* 2.0f */
     args.desc[0x89] = 1;
 
     *(void **)((char *)manager + 0x160) =
-        ((void *(*)(void *, const char *, int))fn_8028E2F8)(
+        ((void *(*)(void *, const char *, int))createParticleEffect)(
             args.desc, lbl_803494FC, lbl_8055CA8C);
     Event_RegisterHandler((void *)fn_8029C054, 0xE);
     Event_RegisterHandler((void *)fn_8029C024, 0xD);
@@ -2704,7 +2704,7 @@ extern "C" void fn_8029BEF8(void *out) {
     raw[0x18 + 0x88] = one;
     *(int*)(raw + 0x18 + 0x44) = count;
     raw[0x18 + 0x89] = one;
-    *(void**)out = ((void* (*)(void*, void*, void*))fn_8028E2F8)(raw + 0x18, lbl_80349450, lbl_8055CA80);
+    *(void**)out = ((void* (*)(void*, void*, void*))createParticleEffect)(raw + 0x18, lbl_80349450, lbl_8055CA80);
 }
 #pragma scheduling on
 int fn_8029BFF8(void* payload) {
