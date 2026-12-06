@@ -25,7 +25,7 @@ extern void *DrawList_getCurrentMatrix(void);
 __declspec(section ".data") extern s32 lbl_804BE7D8;
 extern void **gDebugHandler;
 __declspec(section ".sdata") extern const char lbl_8055CE68[], lbl_8055CEB8[], lbl_8055CEC0[];
-extern void fn_801473F8(void *, const char *, const char *, ...);
+extern void setUiText(void *, const char *, const char *, ...);
 extern void fn_801476C4(void *);
 typedef struct MenuRenderRecord {
     void *name;
@@ -1833,7 +1833,7 @@ extern "C" void fn_802B7D4C(void) {
         fn_802B67C8((s32)(base + 0x36C));
 
         fn_801476C4(((Dummy *)gDebugHandler)->call(base + 0x378));
-        fn_801473F8(gDebugHandler, base + 0x384, lbl_8055CE70, selected[0]);
+        setUiText(gDebugHandler, base + 0x384, lbl_8055CE70, selected[0]);
 
         formatDebugTextEntry(((Dummy *)gDebugHandler)->call(base + 0x390), lbl_8055CEC0, ((f32 *)selected[2])[0]);
 

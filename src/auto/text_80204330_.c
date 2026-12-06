@@ -13,7 +13,7 @@ extern void setCameraProjection(float, float, float);
 extern void flushQueuedDrawing(void), fn_801476C4(void);
 extern int copyPadStateRecord(void *, int);
 extern void fn_80147230(void *, const char *, ...);
-extern void fn_801473F8(int, const char *, ...);
+extern void setUiText(int, const char *, ...);
 extern char lbl_8055B428[8], lbl_8055B430[8], lbl_8055B438[8], lbl_8055B440[8];
 extern char lbl_8055B448[4], lbl_8055B44C[8], lbl_8055B454[4], lbl_8055B458[4];
 extern char lbl_8055B45C[4], lbl_8055B460[4];
@@ -185,10 +185,10 @@ extern "C" int fn_802044E8(void) {
      }
      label.y += step; value.y += step;
     }
-    if (start >= count) fn_801473F8(lbl_8055ED44,base+0x10,lbl_8055B45C);
-    if (end < lbl_8055ED3C) fn_801473F8(lbl_8055ED44,base+0x1c,lbl_8055B460);
+    if (start >= count) setUiText(lbl_8055ED44,base+0x10,lbl_8055B45C);
+    if (end < lbl_8055ED3C) setUiText(lbl_8055ED44,base+0x1c,lbl_8055B460);
    }
-  } else fn_801473F8(lbl_8055ED44,lbl_8055B428,base+0x28);
+  } else setUiText(lbl_8055ED44,lbl_8055B428,base+0x28);
  } else {
   ((Gui80204 *)lbl_8055ED44)->v1(base+0x38);
   fn_801476C4();

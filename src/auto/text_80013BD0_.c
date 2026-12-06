@@ -43,7 +43,7 @@ extern f32 lbl_80560360, lbl_80560364, lbl_80560398;
 extern u8 lbl_802FCB98[];
 extern u8 lbl_802FCE18[];
 extern void fn_80130FCC(void *, s32, s32);
-extern void fn_801473F8(void *, void *, ...);
+extern void setUiText(void *, void *, ...);
 extern char lbl_80558BA4, lbl_80558BA8, lbl_80558BAC, lbl_80558BB4;
 extern f32 lbl_805603B8;
 extern void fn_802C8BD0(s32);
@@ -92,10 +92,10 @@ extern "C" void fn_80013BD0(void *raceOverlay, s32 currentLap, s32 totalLaps, s3
     ((Obj *)raceOverlay)->v1("lap_fwd_slash");
     fn_801476C4();
     fn_80130FCC(currentLapText, 20, currentLap);
-    fn_801473F8(raceOverlay, "lap_numerator\0\0\0\0", currentLapText);
+    setUiText(raceOverlay, "lap_numerator\0\0\0\0", currentLapText);
     if (showDenominator) {
         fn_80130FCC(totalLapText, 20, totalLaps);
-        fn_801473F8(raceOverlay, "lap_denominator", totalLapText);
+        setUiText(raceOverlay, "lap_denominator", totalLapText);
     }
 }
 #pragma pop
@@ -901,9 +901,9 @@ extern s32 fn_8027AA48(void *, f32, f32);
                 }
             }
             if (gSession->hudMask & HUD_PLACE) {
-                fn_801473F8(overlay->layout, base + NAME_PLACE_NUMBER, FMT_INT,
+                setUiText(overlay->layout, base + NAME_PLACE_NUMBER, FMT_INT,
                             *(s32 *)((u8 *)gSession->standing + 0x4));
-                fn_801473F8(overlay->layout, base + NAME_PLACE_SUFFIX, FMT_STR,
+                setUiText(overlay->layout, base + NAME_PLACE_SUFFIX, FMT_STR,
                             fn_80130FE0(*(s32 *)((u8 *)gSession->standing + 0x4)));
             }
             if (gSession->hudMask & HUD_LAP) {

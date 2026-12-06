@@ -299,7 +299,7 @@ extern "C" void* __dt__14CollisionSpaceFv(void* collisionSpace, s32 shouldDelete
 
 extern "C" void formatGroupedInt(void *, s32, s32);
 extern "C" void fn_801308F8(char *, s32, s32);
-extern "C" void fn_801473F8(void *, const char *, ...);
+extern "C" void setUiText(void *, const char *, ...);
 extern "C" void fn_801476D8(void *, s32, s32);
 extern "C" void hudDrawWidgetPair(void *, const char *, const char *, s32);
 extern "C" s32 fn_801609C4(s32);
@@ -388,7 +388,7 @@ extern "C" u32 lbl_80558D00;
                 layout->getPane(strings + 0x1DC /* "score_slash" */);
                 ((void (*)(void))fn_801476C4)();
                 formatGroupedInt(denomText, 0x14, fn_80160A90());
-                fn_801473F8(layout, strings + 0x1E8 /* "score_denominator" */,
+                setUiText(layout, strings + 0x1E8 /* "score_denominator" */,
                              lbl_80558D08 /* "%s" */, denomText);
             }
             fn_801308F8(scoreText, 0x14, score);

@@ -673,7 +673,7 @@ extern f32 lbl_80561844;
 extern void fn_80148070(void *, s32, s32);
 extern void fn_80148134(f32 *, f32 *, s32, f32, f32);
 extern void drawWordWrappedText(s32, s32, s32 *, s32, f32, f32, f32, f32, ...);
-extern void fn_801473F8(void *, const char *, ...);
+extern void setUiText(void *, const char *, ...);
 #pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" void fn_80161438(s32 arg0, s32 arg1, s32 arg_sp0) {
@@ -713,7 +713,7 @@ extern "C" void fn_80161438(s32 arg0, s32 arg1, s32 arg_sp0) {
         drawWordWrappedText(*(s32 *)((u8 *)temp_r3_3 + 0x18),
             *(s32 *)((u8 *)temp_r3_3 + 0x14), (s32 *)&lbl_8055A0DC, arg1,
             settingValue, spC, sp8, delta);
-        fn_801473F8(lbl_8055E2E0, (const char *)text + 0xFC,
+        setUiText(lbl_8055E2E0, (const char *)text + 0xFC,
             &lbl_8055A0DC, arg0);
         ((Service *)lbl_8055E2E0)->find((const char *)text + 0x110);
         fn_801476C4();
@@ -2171,13 +2171,13 @@ extern "C" s32 fn_801631E0(void *arg0) {
     if (((HudObject *)hudBanner)->isOn() != 0) {
         artBar = ((UiManager *)lbl_8055E2E0)->getBar(namePool + UI_RESULTS_ART);
         fn_801476D8((s32)artBar, -1, lbl_8055E2F0); // passing artwork
-        fn_801473F8(lbl_8055E2E0, namePool + UI_RESULTS_TITLE,
+        setUiText(lbl_8055E2E0, namePool + UI_RESULTS_TITLE,
             getLocalizedText(namePool + MSG_PASSED_HEAD));
         bodyStr = getLocalizedText(namePool + MSG_PASSED_BODY);
     } else {
         artBar = ((UiManager *)lbl_8055E2E0)->getBar(namePool + UI_RESULTS_ART);
         fn_801476D8((s32)artBar, -1, lbl_8055E2F4); // failing artwork
-        fn_801473F8(lbl_8055E2E0, namePool + UI_RESULTS_TITLE,
+        setUiText(lbl_8055E2E0, namePool + UI_RESULTS_TITLE,
             getLocalizedText(namePool + MSG_FAILED_HEAD));
         if (*(s32 *)((u8 *)hudBanner + 8) == FAIL_REASON_STUNT)
             bodyStr = getLocalizedText(namePool + MSG_FAILED_STUNT);
@@ -2556,11 +2556,11 @@ extern "C" s32 fn_80163C38(void *arg0) {
     fn_801476D8((s32)((UiManager *)lbl_8055E2E0)->getBar((const char *)&lbl_8055A100), -1, lbl_8055E2EC);
     if (((HudObject *)hud)->isOn() != 0) {
         fn_801476D8((s32)((UiManager *)lbl_8055E2E0)->getBar(uiNames + 0x4C8), -1, lbl_8055E2F0);
-        fn_801473F8(lbl_8055E2E0, uiNames + 0x4D4, getLocalizedText(uiNames + 0x4E0));
+        setUiText(lbl_8055E2E0, uiNames + 0x4D4, getLocalizedText(uiNames + 0x4E0));
         msgId = getLocalizedText(uiNames + 0x4F8);
     } else {
         fn_801476D8((s32)((UiManager *)lbl_8055E2E0)->getBar(uiNames + 0x4C8), -1, lbl_8055E2F4);
-        fn_801473F8(lbl_8055E2E0, uiNames + 0x4D4, getLocalizedText(uiNames + 0x510));
+        setUiText(lbl_8055E2E0, uiNames + 0x4D4, getLocalizedText(uiNames + 0x510));
         pastTarget = *(f32 *)((u8 *)hud + 0x98) > *(f32 *)((u8 *)hud + 0x84);
         if (pastTarget) {
             msgId = getLocalizedText(uiNames + 0x560);
@@ -3478,7 +3478,7 @@ extern "C" s32 fn_8016524C(void *a){
   fn_801476D8((s32)((M*)lbl_8055E2E0)->f2((const char*)&lbl_8055A100),-1,lbl_8055E2EC);
   h=(H*)((void*(*)(s32))getContestSlotEntry)(*__AXFXGetLfoSinTable_801769CC());
   ((M*)lbl_8055E2E0)->f1(t+0x694); fn_801476C4();
-  fn_801473F8(lbl_8055E2E0,t+0x6A0,(const char*)&lbl_8055A0DC,h->n->g4(t+0x6AC,fn_80012910(h->v)));
+  setUiText(lbl_8055E2E0,t+0x6A0,(const char*)&lbl_8055A0DC,h->n->g4(t+0x6AC,fn_80012910(h->v)));
   ((M*)lbl_8055E2E0)->f1(t+0x110); fn_801476C4();
   r24=((M*)lbl_8055E2E0)->f1(&lbl_8055A130); r25=((M*)lbl_8055E2E0)->f1(&lbl_8055A138);
   r26=((M*)lbl_8055E2E0)->f3(&lbl_8055A140); r27=((M*)lbl_8055E2E0)->f3(t+0x6BC);

@@ -18,7 +18,7 @@ extern void setCameraProjection(f32, f32, f32);
 extern void fn_800109E4(s32, f32, f32, f32, f32);
 extern void boundedSprintf(void *, s32, const char *, ...);
 extern void fn_80147230(void *, const char *, ...);
-extern void fn_801473F8(void *, const char *, ...);
+extern void setUiText(void *, const char *, ...);
 extern void fn_80147940(void *, void *, const char *, s32, ...);
 extern void fn_80230F78(u8 *, f32 *, u32 *, s32);
 extern void fn_802C9904(void);
@@ -289,7 +289,7 @@ extern "C" void fn_8000D1DC(void) {
         goto done;
     }
     if (lbl_8055D414 != 0) {
-        fn_801473F8(lbl_8055D414, lbl_80558A7C, lbl_80558A70, getLocalizedText((s32)(base + 0x198)));
+        setUiText(lbl_8055D414, lbl_80558A7C, lbl_80558A70, getLocalizedText((s32)(base + 0x198)));
         factor = lbl_80560234;
         scale = lbl_80560238;
         i = 0;
@@ -501,7 +501,7 @@ extern void setCameraProjection(f32, f32, f32);
 extern void fn_800109E4(s32, f32, f32, f32, f32);
 extern void boundedSprintf(void *, s32, const char *, ...);
 extern void fn_80147230(void *, const char *, ...);
-extern void fn_801473F8(void *, const char *, ...);
+extern void setUiText(void *, const char *, ...);
 extern void fn_80147940(void *, void *, const char *, s32, ...);
 extern void fn_80230F78(u8 *, f32 *, u32 *, s32);
 extern void fn_802C9904(void);
@@ -538,8 +538,8 @@ fn_800109E4(0x7F000000, lbl_80560224, lbl_80560228, lbl_8056022C, lbl_80560230);
 if (lbl_8055D414 != 0) {
 labels[0] = lbl_80560210;
 labels[1] = lbl_80560214;
-fn_801473F8(lbl_8055D414, (const char *)base + 0x68, lbl_80558A70, getLocalizedText(((Base *)base)->entry[lbl_8055D400]));
-fn_801473F8(lbl_8055D414, (const char *)base + 0x78, lbl_80558A70, getLocalizedText((s32)(base + 0x84)));
+setUiText(lbl_8055D414, (const char *)base + 0x68, lbl_80558A70, getLocalizedText(((Base *)base)->entry[lbl_8055D400]));
+setUiText(lbl_8055D414, (const char *)base + 0x78, lbl_80558A70, getLocalizedText((s32)(base + 0x84)));
 factor = lbl_80560234;
 labelp = labels;
 scale = lbl_80560238;

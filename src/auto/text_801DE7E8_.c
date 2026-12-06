@@ -105,7 +105,7 @@ void fn_801DE88C(void) {
 }
 
 #pragma cplusplus off
-extern void fn_801473F8(void *, const char *, ...);
+extern void setUiText(void *, const char *, ...);
 extern int KERNEL_GetTimeMs(void);
 extern void fn_801476D8(int, int, int);
 extern void fn_80147F30(int, int, int, float, float, float, float, float, float, float, float, float, float);
@@ -124,7 +124,7 @@ extern "C" void drawPopupExtras(int arg0) {
     char *entry = gPopupTable + arg0 * 0x1C;
     switch (arg0) {
     case 1:
-        fn_801473F8(*(void **)(entry + 0xC), text + 0x18, text + 0x28);
+        setUiText(*(void **)(entry + 0xC), text + 0x18, text + 0x28);
         break;
     case 2:
         if ((KERNEL_GetTimeMs() / 500) % 2 != 0) {

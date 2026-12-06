@@ -1706,7 +1706,7 @@ extern unsigned int strlen(const char *);
 extern char lbl_8032D1A4[];
 
 void fn_80145B94(void *, const char *);
-extern "C" void fn_801473F8(void *arg0, s32 arg1, const char *format, ...) {
+extern "C" void setUiText(void *arg0, s32 arg1, const char *format, ...) {
     /* Format text and apply it to the UI element returned by arg0's vtable slot 1.
      * Warns if the formatted string reaches the 0x200-byte buffer limit. */
     class UIElementAccessor {
@@ -2832,7 +2832,7 @@ extern "C" void deleteThreads__6SystemFv(void *system) {
 #pragma dont_inline on
 /* Refresh a UI screen's contents: when it has a handler at +8, walk its three element
    lists: 0xC-byte art records resolved through the handler and forwarded to fn_80148070,
-   12-byte records via hudDrawWidgetPair, and 8-byte text records via fn_801473F8 with the "%s"
+   12-byte records via hudDrawWidgetPair, and 8-byte text records via setUiText with the "%s"
    format, updating each element in turn. The second parameter is required but ignored. */
 extern "C" void refreshUiScreenElements(void *uiScreen, void *unused) {
     struct ScreenHandler {
@@ -2870,7 +2870,7 @@ extern "C" void refreshUiScreenElements(void *uiScreen, void *unused) {
         }
         for (i = 0; i < (*(TextList **)(screen + 0xC))->count; i++) {
             TextRecord *e = &(*(TextList **)(screen + 0xC))->data[i];
-            fn_801473F8(*(ScreenHandler **)(screen + 8), e->id, (const char *)&lbl_80559E1C, e->arg);
+            setUiText(*(ScreenHandler **)(screen + 8), e->id, (const char *)&lbl_80559E1C, e->arg);
         }
     }
 }

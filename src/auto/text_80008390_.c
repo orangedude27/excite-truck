@@ -39,7 +39,7 @@ extern s32 getLocalizedText(void *);
 extern void fn_801312EC(void *, void *);
 extern void fn_80131318(void *);
 extern void boundedSprintf(void *, s32, void *, ...);
-extern void fn_801473F8(void *, void *, void *, ...);
+extern void setUiText(void *, void *, void *, ...);
 extern void fn_8014819C(void *, f32, f32);
 extern void fn_801481C8(void *, s32);
 extern s32 isPhysicsReady(void);
@@ -410,8 +410,8 @@ void updateReplayOverlay(s32 arg0) {
                     boundedSprintf(sp50, 0x40, s_str9, var_r24);
                     boundedSprintf(sp10, 0x40, &lbl_805589D8, var_r24);
                     if (gReplayOverlay != 0) {
-                        fn_801473F8(gReplayOverlay, sp50, &lbl_805589E0, var_r26->btn);
-                        fn_801473F8(gReplayOverlay, sp10, &lbl_805589E0, var_r26->lbl);
+                        setUiText(gReplayOverlay, sp50, &lbl_805589E0, var_r26->btn);
+                        setUiText(gReplayOverlay, sp10, &lbl_805589E0, var_r26->lbl);
                     }
                     var_r24++;
                 }
@@ -421,11 +421,11 @@ void updateReplayOverlay(s32 arg0) {
         if (isPhysicsReady() != 0) {
             if (gReplayClock[1] % 1000 < 500) {
                 check_entry(&s_m7);
-                fn_801473F8(gReplayOverlay, &lbl_805589E4, &lbl_805589E0, s_m7.text);
+                setUiText(gReplayOverlay, &lbl_805589E4, &lbl_805589E0, s_m7.text);
             }
         } else {
             check_entry(&s_m8);
-            fn_801473F8(gReplayOverlay, &lbl_805589E4, &lbl_805589E0, s_m8.text);
+            setUiText(gReplayOverlay, &lbl_805589E4, &lbl_805589E0, s_m8.text);
         }
         if (var_r29 != 4) {
             if (var_r29 == 13 && fn_8000865C() != 0) {
@@ -435,19 +435,19 @@ void updateReplayOverlay(s32 arg0) {
             }
             switch (var_r29) {
             case 13:
-                fn_801473F8(gReplayOverlay, s_str10, &lbl_805589E0, getLocalizedText(s_str11));
+                setUiText(gReplayOverlay, s_str10, &lbl_805589E0, getLocalizedText(s_str11));
                 break;
             case 12:
-                fn_801473F8(gReplayOverlay, s_str10, &lbl_805589E0, getLocalizedText(s_str12));
+                setUiText(gReplayOverlay, s_str10, &lbl_805589E0, getLocalizedText(s_str12));
                 break;
             case 14:
-                fn_801473F8(gReplayOverlay, s_str10, &lbl_805589E0, getLocalizedText(s_str13));
+                setUiText(gReplayOverlay, s_str10, &lbl_805589E0, getLocalizedText(s_str13));
                 break;
             case 7:
-                fn_801473F8(gReplayOverlay, s_str10, &lbl_805589E0, getLocalizedText(s_str14));
+                setUiText(gReplayOverlay, s_str10, &lbl_805589E0, getLocalizedText(s_str14));
                 break;
             default:
-                fn_801473F8(gReplayOverlay, s_str10, &lbl_805589E0, getLocalizedText(s_str15));
+                setUiText(gReplayOverlay, s_str10, &lbl_805589E0, getLocalizedText(s_str15));
                 break;
             }
         }

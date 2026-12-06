@@ -1026,7 +1026,7 @@ extern float fn_80230EF4(long);
 extern float scaledTextWidth(char *, float);
 extern void fn_80147230(void *, void *, void *);
 extern void fn_801476C4(void *);
-extern void fn_801473F8(void *, void *, void *, long, long);
+extern void setUiText(void *, void *, void *, long, long);
 extern void hudDrawWidgetPair(void *, void *, void *, long);
 extern void fn_802C9904(void);
 extern unsigned long strlen(const char *);
