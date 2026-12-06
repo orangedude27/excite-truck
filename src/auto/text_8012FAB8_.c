@@ -903,7 +903,7 @@ void bumpCacheGeneration(void) {
     #undef s_msgTableStamp
 }
 
-void fn_801312EC(int *msg, int key) {
+void initLocalizedMessage(int *msg, int key) {
     /* Start a lazy message-cache entry: remember the table key, clear the
      * resolved text, and mark it unresolved with ~the message-table stamp
      * (cacheGeneration); fn_80131318 fills in the text and stamp on resolution. */

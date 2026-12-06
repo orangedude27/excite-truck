@@ -36,7 +36,7 @@ extern f32 lbl_805601C0;
 extern double lbl_805601C8;
 extern void flushQueuedDrawing(void);
 extern s32 getLocalizedText(void *);
-extern void fn_801312EC(void *, void *);
+extern void initLocalizedMessage(void *, void *);
 extern void fn_80131318(void *);
 extern void boundedSprintf(void *, s32, void *, ...);
 extern void setUiText(void *, void *, void *, ...);
@@ -349,39 +349,39 @@ void updateReplayOverlay(s32 arg0) {
         temp_f30 = lbl_805601BC;
         temp_f31 = lbl_805601C0 * var_f3;
         if ((s8)lbl_8055D388 == 0) {
-            fn_801312EC(&s_m0, s_str0);
+            initLocalizedMessage(&s_m0, s_str0);
             lbl_8055D388 = 1;
         }
         if ((s8)lbl_8055D389 == 0) {
-            fn_801312EC(&s_m1, s_str1);
+            initLocalizedMessage(&s_m1, s_str1);
             lbl_8055D389 = 1;
         }
         if ((s8)lbl_8055D38A == 0) {
-            fn_801312EC(&s_m2, s_str2);
+            initLocalizedMessage(&s_m2, s_str2);
             lbl_8055D38A = 1;
         }
         if ((s8)lbl_8055D38B == 0) {
-            fn_801312EC(&s_m3, s_str3);
+            initLocalizedMessage(&s_m3, s_str3);
             lbl_8055D38B = 1;
         }
         if ((s8)lbl_8055D38C == 0) {
-            fn_801312EC(&s_m4, s_str4);
+            initLocalizedMessage(&s_m4, s_str4);
             lbl_8055D38C = 1;
         }
         if ((s8)lbl_8055D38D == 0) {
-            fn_801312EC(&s_m5, s_str5);
+            initLocalizedMessage(&s_m5, s_str5);
             lbl_8055D38D = 1;
         }
         if ((s8)lbl_8055D38E == 0) {
-            fn_801312EC(&s_m6, s_str6);
+            initLocalizedMessage(&s_m6, s_str6);
             lbl_8055D38E = 1;
         }
         if ((s8)lbl_8055D38F == 0) {
-            fn_801312EC(&s_m7, s_str7);
+            initLocalizedMessage(&s_m7, s_str7);
             lbl_8055D38F = 1;
         }
         if ((s8)lbl_8055D390 == 0) {
-            fn_801312EC(&s_m8, s_str8);
+            initLocalizedMessage(&s_m8, s_str8);
             lbl_8055D390 = 1;
         }
         if ((s8)lbl_8055D391 == 0) {

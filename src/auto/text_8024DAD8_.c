@@ -7,7 +7,7 @@ typedef float f32;
 typedef int M2C_UNK;
 extern void *operatorNew(unsigned int, void *);
 extern void *operatorNewArray(s32, void *);
-extern void fn_801312EC(void *, void *);
+extern void initLocalizedMessage(void *, void *);
 __declspec(section ".sdata") extern char lbl_8055C0E0[];
 extern char lbl_80344378[], lbl_80344384[], lbl_80344690[];
 extern unsigned char emptyString;
@@ -1303,7 +1303,7 @@ void *fn_8025007C(s32 count) {
         *(s32 *)((u8 *)list + 0xC) = count;
         *(s32 *)((u8 *)list + 8) = 0;
         *(void **)((u8 *)list + 0x10) = elements;
-        fn_801312EC((u8 *)list + 0x14, lbl_80344690);
+        initLocalizedMessage((u8 *)list + 0x14, lbl_80344690);
     }
     return list;
 }
@@ -2049,7 +2049,7 @@ extern void fn_80214A9C(s32, f32);
 extern void fn_80221F94(void *, s32);
 extern void *operatorNew(u32, void *);
 extern void *operatorNewArray(s32, void *);
-extern void fn_801312EC(void *, void *);
+extern void initLocalizedMessage(void *, void *);
 extern f32 lbl_80563960, lbl_805639C0;
 __declspec(section ".data") extern f32 lbl_80558DC4;
 extern char lbl_8055C0E0[];

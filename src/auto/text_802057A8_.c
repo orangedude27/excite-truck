@@ -322,7 +322,7 @@ extern unsigned char lbl_8055ED70, lbl_8055ED71;
 extern void *DrawList_getCurrentMatrix(void);
 extern void fn_802C88FC();
 extern void DrawList_loadMatrix(void *);
-extern void fn_801312EC(void *, void *);
+extern void initLocalizedMessage(void *, void *);
 extern void fn_80131318(void);
 extern void fn_80010188(int, int, int, ...);
 typedef struct { float m[12]; } Mtx48;
@@ -349,11 +349,11 @@ void fn_80205FCC(void) {
     buf.m[5] *= lbl_80563194;
     DrawList_loadMatrix(&buf);
     if ((signed char)lbl_8055ED70 == 0) {
-        fn_801312EC(lbl_804891D0, lbl_8033BC18);
+        initLocalizedMessage(lbl_804891D0, lbl_8033BC18);
         lbl_8055ED70 = 1;
     }
     if ((signed char)lbl_8055ED71 == 0) {
-        fn_801312EC(lbl_804891DC, lbl_8033BC2C);
+        initLocalizedMessage(lbl_804891DC, lbl_8033BC2C);
         lbl_8055ED71 = 1;
     }
     if (*(unsigned int *)(lbl_804891DC + 8) != cacheGeneration) ((void (*)(void *))fn_80131318)(lbl_804891DC);

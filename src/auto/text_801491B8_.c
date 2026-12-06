@@ -1428,7 +1428,7 @@ void fn_8014C9D4(void *dst, void *container, s32 useSecond) {
 }
 
 extern f32 lbl_80561648, lbl_8056163C;
-extern s32 fn_801312EC(void *, void *);
+extern s32 initLocalizedMessage(void *, void *);
 extern s32 fn_8026B0C0(s32);
 extern u8 lbl_8042FCB4[], lbl_8042FCC0[], lbl_8042FCCC[], lbl_8042FCD8[], lbl_8042FCE4[], lbl_8042FCF0[], lbl_8042FCFC[];
 extern u8 lbl_8055E25C, lbl_8055E25D, lbl_8055E25E, lbl_8055E25F, lbl_8055E260, lbl_8055E261, lbl_8055E262;
@@ -1486,13 +1486,13 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
     bcVal = *(s32 *)(o + 0xbc);
     p8 = *(u8 **)(o + 8);
     mgr->load(strings + 0x164);
-    if ((s8)lbl_8055E25C == 0) { fn_801312EC(lbl_8042FCB4, strings + 0x178); lbl_8055E25C = 1; }
-    if ((s8)lbl_8055E25D == 0) { fn_801312EC(lbl_8042FCC0, strings + 0x184); lbl_8055E25D = 1; }
-    if ((s8)lbl_8055E25E == 0) { fn_801312EC(lbl_8042FCCC, strings + 0x194); lbl_8055E25E = 1; }
-    if ((s8)lbl_8055E25F == 0) { fn_801312EC(lbl_8042FCD8, strings + 0x1a0); lbl_8055E25F = 1; }
-    if ((s8)lbl_8055E260 == 0) { fn_801312EC(lbl_8042FCE4, strings + 0x1b0); lbl_8055E260 = 1; }
-    if ((s8)lbl_8055E261 == 0) { fn_801312EC(lbl_8042FCF0, strings + 0x1c8); lbl_8055E261 = 1; }
-    if ((s8)lbl_8055E262 == 0) { fn_801312EC(lbl_8042FCFC, strings + 0x1d4); lbl_8055E262 = 1; }
+    if ((s8)lbl_8055E25C == 0) { initLocalizedMessage(lbl_8042FCB4, strings + 0x178); lbl_8055E25C = 1; }
+    if ((s8)lbl_8055E25D == 0) { initLocalizedMessage(lbl_8042FCC0, strings + 0x184); lbl_8055E25D = 1; }
+    if ((s8)lbl_8055E25E == 0) { initLocalizedMessage(lbl_8042FCCC, strings + 0x194); lbl_8055E25E = 1; }
+    if ((s8)lbl_8055E25F == 0) { initLocalizedMessage(lbl_8042FCD8, strings + 0x1a0); lbl_8055E25F = 1; }
+    if ((s8)lbl_8055E260 == 0) { initLocalizedMessage(lbl_8042FCE4, strings + 0x1b0); lbl_8055E260 = 1; }
+    if ((s8)lbl_8055E261 == 0) { initLocalizedMessage(lbl_8042FCF0, strings + 0x1c8); lbl_8055E261 = 1; }
+    if ((s8)lbl_8055E262 == 0) { initLocalizedMessage(lbl_8042FCFC, strings + 0x1d4); lbl_8055E262 = 1; }
     result = fn_8026B0C0(a2);
 
     for (k = 0; k < 6; k++) shown[k] = 0;
@@ -3900,7 +3900,9 @@ extern "C" void *getSceneState(void);
 #pragma cplusplus off
 extern s32 lbl_80559ED4, lbl_80559ED8;
 extern f32 lbl_8056163C, lbl_80561648, lbl_8056164C, lbl_805616B8;
-#pragma dont_inline reset
+#pragma push
+#pragma inline_depth(8)
+#pragma dont_inline off
 void fn_801533E8(void *arg0, f32 *arg1) {
     Matrix801533E8 values, mat;
     f32 bounds[6], center[3], out[3];
@@ -3945,19 +3947,19 @@ void fn_801533E8(void *arg0, f32 *arg1) {
     out[1] = lbl_805616B8 * center[1];
     out[0] = lbl_805616B8 * center[0];
     Transform801533E8(out, out, mat.m);
-    mat.m[9] = out[0] + mat.m[9] + center[0];
+    mat.m[9] = (mat.m[9] + out[0]) + center[0];
     mat.m[10] = ((mat.m[10] + out[1]) + center[1]) + lbl_80561648;
-    mat.m[11] = out[2] + mat.m[11] + center[2];
+    mat.m[11] = (mat.m[11] + out[2]) + center[2];
     values.m[10] += lbl_80561648;
-    t0 = mat.m[0] * (f32)lbl_8056164C;
-    t1 = mat.m[1] * (f32)lbl_8056164C;
-    t2 = mat.m[2] * (f32)lbl_8056164C;
-    t3 = mat.m[3] * (f32)lbl_8056164C;
-    t4 = mat.m[4] * (f32)lbl_8056164C;
-    t5 = mat.m[5] * (f32)lbl_8056164C;
-    t6 = mat.m[6] * (f32)lbl_8056164C;
-    t7 = mat.m[7] * (f32)lbl_8056164C;
-    t8 = mat.m[8] * (f32)lbl_8056164C;
+    mat.m[0] = mat.m[0] * (f32)lbl_8056164C;
+    mat.m[1] = mat.m[1] * (f32)lbl_8056164C;
+    mat.m[2] = mat.m[2] * (f32)lbl_8056164C;
+    mat.m[3] = mat.m[3] * (f32)lbl_8056164C;
+    mat.m[4] = mat.m[4] * (f32)lbl_8056164C;
+    mat.m[5] = mat.m[5] * (f32)lbl_8056164C;
+    mat.m[6] = mat.m[6] * (f32)lbl_8056164C;
+    mat.m[7] = mat.m[7] * (f32)lbl_8056164C;
+    mat.m[8] = mat.m[8] * (f32)lbl_8056164C;
     t9 = values.m[0] * (f32)lbl_8056164C;
     t10 = values.m[1] * (f32)lbl_8056164C;
     t11 = values.m[2] * (f32)lbl_8056164C;
@@ -3966,16 +3968,6 @@ void fn_801533E8(void *arg0, f32 *arg1) {
     t14 = values.m[5] * (f32)lbl_8056164C;
     t15 = values.m[6] * (f32)lbl_8056164C;
     t16 = values.m[7] * (f32)lbl_8056164C;
-    t17 = values.m[8] * (f32)lbl_8056164C;
-    mat.m[0] = t0;
-    mat.m[1] = t1;
-    mat.m[2] = t2;
-    mat.m[3] = t3;
-    mat.m[4] = t4;
-    mat.m[5] = t5;
-    mat.m[6] = t6;
-    mat.m[7] = t7;
-    mat.m[8] = t8;
     values.m[0] = t9;
     values.m[1] = t10;
     values.m[2] = t11;
@@ -3984,7 +3976,7 @@ void fn_801533E8(void *arg0, f32 *arg1) {
     values.m[5] = t14;
     values.m[6] = t15;
     values.m[7] = t16;
-    values.m[8] = t17;
+    values.m[8] = values.m[8] * (f32)lbl_8056164C;
     if ((*(u32 *)((u8 *)getSceneState() + 0x10) & 2) != 0) {
         values.m[0] = -values.m[0]; values.m[1] = -values.m[1]; values.m[2] = -values.m[2];
         mat.m[0] = -mat.m[0]; mat.m[1] = -mat.m[1]; mat.m[2] = -mat.m[2];
@@ -3992,7 +3984,6 @@ void fn_801533E8(void *arg0, f32 *arg1) {
     MRModel_SetInstanceTransform(lbl_80559ED8, mat.m);
     MRModel_SetInstanceTransform(lbl_80559ED4, values.m);
 }
-#pragma dont_inline on
 
 #pragma pop
 /* Initialises a GX light struct built on the caller's stack.  This build links an

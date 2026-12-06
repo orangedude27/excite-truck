@@ -516,7 +516,7 @@ extern "C" f32 getDifficultySettingFloat(const char *);
 extern "C" void boundedSprintf(void *, s32, const char *, ...);
 extern "C" void formatGroupedInt(void *, s32, s32);
 extern "C" void fn_80130980(void *, s32, s32, f32);
-extern "C" void fn_801312EC(void *, void *);
+extern "C" void initLocalizedMessage(void *, void *);
 extern "C" void fn_80131318(void *);
 extern "C" int fn_801609C4(s32);
 extern "C" char *__AXGetStackHead(void);
@@ -1841,8 +1841,6 @@ struct RenderData {
 };
 #pragma scheduling 603
 extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
-int __repair_literal;
-
     struct VString { virtual void d0(); virtual void d1(); virtual u8 *v10(const char *); };
     struct VStringFloat { virtual void d0(); virtual void d1(); virtual u8 *v10(const char *, f32); };
     struct RenderData { u32 f0; u32 f4; u32 f8; u32 fC; f32 f10; f32 f14; f32 f18; f32 f1C; f32 f20; f32 f24; };
@@ -1885,9 +1883,7 @@ int __repair_literal;
         f27 = *(f32 *)((u8 *)firstResult + 4);
         f29 = *(f32 *)((u8 *)firstResult + 8);
         drawCount = (s32)(lbl_80561520 * progress);
-__repair_literal = 0;
-
-        if (drawCount > __repair_literal) {
+        if (drawCount > 0) {
             ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_80147F30)((unsigned long)0xFF00FF00, drawCount, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, lbl_805614A4, lbl_80561524, lbl_80561528, lbl_805614A4, lbl_805614A4, lbl_805614AC, lbl_805614AC);
             ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_80147F30)((unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, lbl_805614A4, lbl_80561524, lbl_8056152C, lbl_805614A4, lbl_805614A4, lbl_805614AC, lbl_805614AC);
             ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_80147F30)((unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, lbl_805614A4, lbl_80561524 + lbl_80561528 * (f32)drawCount, lbl_8056152C, lbl_805614A4, lbl_805614A4, lbl_805614AC, lbl_805614AC);
@@ -2639,7 +2635,7 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
 #define formatInt boundedSprintf
 #define formatScore formatGroupedInt
 #define formatTimeMMSS fn_80130980
-#define loadMessage fn_801312EC
+#define loadMessage initLocalizedMessage
 #define refreshMessage fn_80131318
 #define rankIndexForScore fn_801609C4
 #define animStart fn_802ADFF4

@@ -2,13 +2,13 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_8000D838(void *);
-extern void fn_801312EC(void *, void *);
+extern void initLocalizedMessage(void *, void *);
 extern int lbl_8055E3B0;
 extern int lbl_8055E3B8;
 extern char lbl_80430448[];
 extern char lbl_803318E8[];
 extern void fn_8000D838(void *);
-extern void fn_801312EC(void *, void *);
+extern void initLocalizedMessage(void *, void *);
 extern int lbl_8055E3B0;
 extern int lbl_8055E3B8;
 extern char lbl_80430448[];
@@ -22,6 +22,6 @@ void fn_801777D4(void) {
      * string, cached handle = none, token = ~current generation counter. */
     fn_8000D838(&lbl_8055E3B0);
     *(volatile int *)&lbl_8055E3B8 = 0xFFFF0000;
-    fn_801312EC(lbl_80430448, lbl_803318E8);
+    initLocalizedMessage(lbl_80430448, lbl_803318E8);
 }
 #pragma scheduling on

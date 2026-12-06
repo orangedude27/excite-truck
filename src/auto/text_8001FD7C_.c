@@ -130,7 +130,7 @@ extern void fn_8026E22C(float*, void*, void*, float);
 extern void fn_80020070(float*);
 extern double lbl_805604E8;
 void fn_80176734(void);
-int fn_801312EC(void*, void*);
+int initLocalizedMessage(void*, void*);
 void fn_80131318();
 int drawTextLine(int, int, int, int, float, float, float, float, float);
 extern void *getQuietValueFile(void *);
@@ -752,7 +752,7 @@ void fn_800209A0(int arg0, float arg1)
     fn_80011280(alpha, lbl_8055D658, f26b, f25b, lbl_8056052C);
     if (lbl_8055D671 == 0)
     {
-      fn_801312EC(&lbl_8035BAF0, &base[0x1a8]);
+      initLocalizedMessage(&lbl_8035BAF0, &base[0x1a8]);
       lbl_8055D671 = 1;
     }
     if (lbl_8035BAF0.f8 != cacheGeneration)
@@ -965,7 +965,7 @@ void fn_800209A0(int arg0, float arg1)
 extern int computeOverlayFade(void);
 extern int fn_801E8838(void);
 extern int fn_8020DE1C(void);
-/* One of the module's lazily-created UI text objects.  fn_801312EC starts one
+/* One of the module's lazily-created UI text objects.  initLocalizedMessage starts one
    from a "Page:Element" path, fn_80131318 resolves that path against the font
    set currently loaded (cacheGeneration) and records its id, so the object is
    resolved again whenever the game switches font.  lbl_8035BAE4, the
@@ -1019,11 +1019,11 @@ int updateResultsOverlay(void) {
     if (fn_8020DE1C() == 0) {
         /* the two prompts are built once, the first time they are needed */
         if ((signed char)CONTINUE_MADE == 0) {
-            fn_801312EC(&lbl_8035BAFC, &lbl_802FE374); /* "ResultsOverlay:PRESS_TO_CONTINUE" */
+            initLocalizedMessage(&lbl_8035BAFC, &lbl_802FE374); /* "ResultsOverlay:PRESS_TO_CONTINUE" */
             CONTINUE_MADE = 1;
         }
         if ((signed char)OPTIONS_MADE == 0) {
-            fn_801312EC(&lbl_8035BB08, &lbl_802FE398); /* "ResultsOverlay:PRESS_FOR_OPTIONS" */
+            initLocalizedMessage(&lbl_8035BB08, &lbl_802FE398); /* "ResultsOverlay:PRESS_FOR_OPTIONS" */
             OPTIONS_MADE = 1;
         }
         /* re-resolve each text when the font set changed, then draw it */
@@ -1278,7 +1278,7 @@ void fn_800218F8(void) {
 void fn_8001FF34(int arg0) {
     /* Lazily initialize the "Tips:LOADING" text object, re-resolve it if the font set changed, then draw it. */
     if ((char)lbl_8055D670 == 0) {
-        fn_801312EC(&lbl_8035BAE4, &lbl_802FE1C0);
+        initLocalizedMessage(&lbl_8035BAE4, &lbl_802FE1C0);
         lbl_8055D670 = 1;
     }
     if (lbl_8035BAE4.unk_8 != cacheGeneration) {

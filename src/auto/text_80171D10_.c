@@ -52,7 +52,7 @@ typedef struct Sound {
 } Sound;
 
 /* A message key with the text it resolved to, cached until the message table
-   changes (cacheGeneration): fn_801312EC stores the key, fn_80131318 resolves it
+   changes (cacheGeneration): initLocalizedMessage stores the key, fn_80131318 resolves it
    and stamps the current table, getLocalizedText looks a key up. */
 typedef struct CachedMessage {
     const char *key;            /* +0x00 */
@@ -532,7 +532,7 @@ void *fn_801726C4(void *owner) {
 unsigned char *__AXGetStackHead();                             /* extern */
 void formatGroupedInt(void *, int, int);          /* extern */
 void fn_80130980(void *, int, int, float); /* extern */
-void fn_801312EC(void *, void *);      /* extern */
+void initLocalizedMessage(void *, void *);      /* extern */
 int fn_80131318();                              /* extern */
 void boundedSprintf(void *, int, void *, float); /* extern */
 void buildMessageEntry(void **, int, int, char *, double, ...);
@@ -667,7 +667,7 @@ extern void fn_801CB648(int, int, float);
             }
         } else {
             if ((signed char) lbl_8055E3AC == 0) {
-                fn_801312EC((CachedMessage *) &lbl_804303B8, &lbl_80330F54);
+                initLocalizedMessage((CachedMessage *) &lbl_804303B8, &lbl_80330F54);
                 lbl_8055E3AC = 1;
             }
             fn_80130980(round->timeText, 0x14, 2, (float) left);
@@ -1011,261 +1011,137 @@ extern unsigned char lbl_8055A2D0;
 extern unsigned char lbl_8055A2D4;
 extern unsigned char lbl_8055A2D8;
 extern float lbl_80561AB4;
-void fn_8017353C(unsigned char *arg0, void *arg_sp0)
+void fn_8017353C(void *arg0)
 {
-  union Word
+int __repair_literal;
+
+  struct Obj
   {
-    int i;
-    void *p;
-  } stack[94];
+    unsigned char pad0[0xC];
+    void *f0C;
+    unsigned char pad10[4];
+    int f14;
+    int f18;
+    int f1C;
+    unsigned char pad20[4];
+    int f24;
+    int f28;
+    int f2C;
+    unsigned char f30[0x14];
+    char f44[0x14];
+    unsigned char f58[0x14];
+    char f6C[0x14];
+    unsigned char f80[0xA];
+    char f8A[0x14];
+    char f9E[0x14];
+    unsigned char fB2[0x14];
+    unsigned char fC6[0x14];
+    unsigned char fDA[0x16];
+    int fF0;
+    int fF4;
+    int fF8;
+    int fFC;
+    int f100;
+    int f104;
+  };
+  struct ParamEntry
+  {
+    int kind;
+    const char *name;
+    void *ptr;
+  };
   extern char lbl_80330F48[];
-  char *var_r4;
-  int temp_r0;
-  int temp_r0_2;
-  int temp_r10;
-  int temp_r11;
-  int temp_r12;
-  int temp_r4;
-  int temp_r10_2;
-  int temp_r5;
-  void *temp_r25_2;
-  int temp_r7;
-  int temp_r7_2;
-  int temp_r8;
-  int temp_r9;
-  int var_ctr;
-  int var_r24;
-  volatile short var_r6;
-  int var_r6_2;
-  unsigned char *var_r22;
-  unsigned char *var_r4_2;
-  unsigned char *var_r5;
-  unsigned char *var_r5_2;
-  unsigned char *var_r7;
-  unsigned char temp_r4_2;
-  unsigned char temp_r4_3;
-  int temp_r6;
-  unsigned char temp_r5_2;
-  unsigned char *var_r7_2;
-  void *temp_r27;
-  void *temp_r24;
-  void *temp_r24_2;
-  void *temp_r23;
-  void *temp_r26;
-  void *temp_r25;
-  void *temp_r26_2;
-  void *temp_r28;
-  void *temp_r29;
-  var_ctr = 0x18;
-  var_r4 = (char *) (&stack[45].i);
-  do
+  struct Obj *obj = (struct Obj *)arg0;
+  char *const base = lbl_80330F48;
+  union
   {
-    *((int *) (var_r4 - (-4))) = 0;
-    var_r4 += 8;
-    *((int *) var_r4) = 0;
-  }
-  while ((--var_ctr) != 0);
-  temp_r0 = (int) (arg0 + 0xF8);
-  stack[44].i = temp_r0;
-  stack[48].i = temp_r0;
-  temp_r26 = lbl_80330F48 + 0x338;
-  temp_r28 = lbl_80330F48 + 0x320;
-  stack[30].i = 1;
-  temp_r11 = (int) (arg0 + 0xFC);
-  ;
-  stack[42].i = 3;
-  temp_r7 = (int) (arg0 + 0x104);
-  temp_r25 = lbl_80330F48 + 0x344;
-  stack[43].p = temp_r28;
-  temp_r6 = (int) (arg0 + 0x30);
-  temp_r5 = (int) (arg0 + 0x44);
-  stack[46].i = 3;
-  temp_r24 = lbl_80330F48 + 0x350;
-  temp_r4 = (int) (arg0 + 0x58);
-  stack[47].p = temp_r28;
-  temp_r0_2 = (int) (arg0 + 0x6C);
-  stack[39].i = 3;
-  temp_r8 = (int) (arg0 + (0x80 & 0xFFFF));
-  temp_r29 = lbl_80330F48 + 0x32C;
-  stack[40].p = temp_r29;
-  stack[41].i = temp_r11;
-  stack[49].i = 3;
-  stack[50].p = temp_r29;
-  stack[51].i = temp_r11;
-  stack[36].i = 3;
-  stack[37].p = &lbl_8055A2C8;
-  stack[38].i = (int) (arg0 + 0x100);
-  stack[52].i = 3;
-  stack[53].p = &lbl_8055A2C8;
-  stack[54].i = (int) (arg0 + 0x100);
-  stack[33].i = 3;
-  stack[34].p = temp_r26;
-  stack[35].i = temp_r7;
-  stack[55].i = 3;
-  stack[56].p = temp_r26;
-  stack[57].i = temp_r7;
-  stack[31].p = temp_r25;
-  stack[32].i = temp_r6;
-  stack[58].i = 1;
-  stack[59].p = temp_r25;
-  stack[60].i = temp_r6;
-  stack[27].i = 1;
-  stack[28].p = temp_r29;
-  stack[29].i = temp_r5;
-  stack[61].i = 1;
-  stack[62].p = temp_r29;
-  stack[63].i = temp_r5;
-  stack[24].i = 1;
-  stack[25].p = temp_r24;
-  stack[26].i = temp_r4;
-  stack[64].i = 1;
-  stack[65].p = temp_r24;
-  stack[66].i = temp_r4;
-  stack[21].i = 1;
-  stack[22].p = temp_r26;
-  stack[23].i = temp_r0_2;
-  stack[67].i = 1;
-  stack[68].p = temp_r26;
-  stack[69].i = temp_r0_2;
-  stack[18].i = 1;
-  stack[19].p = &lbl_8055A2C8;
-  stack[20].i = temp_r8;
-  stack[70].i = 1;
-  var_r4_2 = arg0 + 0x8A;
-  temp_r24_2 = lbl_80330F48 + 0x368;
-  temp_r12 = (int) (arg0 + 0x9E);
-  temp_r25_2 = lbl_80330F48 + 0x384;
-  stack[71].p = &lbl_8055A2C8;
-  temp_r11 = (int) (arg0 + 0xB2);
-  temp_r23 = lbl_80330F48 + 0x39C;
-  stack[72].i = temp_r8;
-  temp_r10_2 = (int) (arg0 + 0xC6);
-  temp_r26_2 = lbl_80330F48 + 0x3B4;
-  stack[15].i = 1;
-  temp_r9 = (int) (arg0 + 0xDA);
-  temp_r27 = lbl_80330F48 + 0x3C8;
-  stack[16].p = temp_r24_2;
-  temp_r7_2 = (int) (arg0 + 0xF0);
-  stack[74].p = temp_r24_2;
-  var_r22 = &lbl_8055A2D0;
-  stack[17].p = var_r4_2;
-  var_r24 = 0x14;
-  stack[73].i = 1;
-  stack[75].p = var_r4_2;
-  stack[12].i = 1;
-  stack[13].p = temp_r28;
-  stack[14].i = temp_r12;
-  stack[76].i = 1;
-  stack[77].p = temp_r28;
-  stack[78].i = temp_r12;
-  stack[9].i = 1;
-  stack[10].p = temp_r25_2;
-  stack[11].i = temp_r11;
-  stack[79].i = 1;
-  stack[80].p = temp_r25_2;
-  stack[81].i = temp_r11;
-  stack[6].i = 1;
-  stack[7].p = temp_r23;
-  stack[8].i = temp_r10_2;
-  stack[82].i = 1 & 0xFFFFFFFFu;
-  stack[83].p = temp_r23;
-  stack[84].i = temp_r10_2;
-  stack[3].i = 1;
-  stack[4].p = temp_r26_2;
-  stack[5].i = temp_r9;
-  stack[85].i = 1;
-  stack[86].p = temp_r26_2;
-  stack[87].i = temp_r9;
-  stack[0].i = 2;
-  stack[1].p = temp_r27;
-  stack[2].i = temp_r7_2;
-  stack[88].i = 2;
-  stack[89].p = temp_r27;
-  stack[90].i = temp_r7_2;
-  stack[91].i = *((int *) (((char *) (&lbl_802FAA40)) + 0));
-  stack[92].i = *((int *) (((char *) (&lbl_802FAA40)) + 4));
-  stack[93].i = *((int *) (((char *) (&lbl_802FAA40)) + 8));
-  loop_5:
-  temp_r5_2 = *var_r22;
+    struct ParamEntry table[16];
+    double _align;
+  } u = { 0 };
+  struct ParamEntry e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14;
+  char *dst;
+  const char *src;
+  int n;
 
-  var_r22 += 1;
-  *var_r4_2 = temp_r5_2;
-  var_r4_2 += 1;
-  if (((signed char) temp_r5_2) != 0)
-  {
-    var_r24 -= 1;
-    if (var_r24 <= 0)
-    {
-      *((signed char *) (((char *) var_r4_2) + (-1))) = 0;
-    }
-    else
-    {
-      goto loop_5;
-    }
-  }
-  var_r7 = arg0 + 0x44;
-  var_r5 = &lbl_8055A2D4;
-  var_r6 = 0x14;
-  loop_9:
-  temp_r4_2 = *var_r5;
+  e0.kind = 3; e0.name = base + 0x320; e0.ptr = &obj->fF8;
+  u.table[0] = e0;
+  e1.kind = 3; e1.name = base + 0x32C; e1.ptr = &obj->fFC;
+  u.table[1] = e1;
+  e2.kind = 3; e2.name = (const char *)&lbl_8055A2C8; e2.ptr = &obj->f100;
+  u.table[2] = e2;
+  e3.kind = 3; e3.name = base + 0x338; e3.ptr = &obj->f104;
+  u.table[3] = e3;
+  e4.kind = 1; e4.name = base + 0x344; e4.ptr = obj->f30;
+  u.table[4] = e4;
+  e5.kind = 1; e5.name = base + 0x32C; e5.ptr = obj->f44;
+  u.table[5] = e5;
+  e6.kind = 1; e6.name = base + 0x350; e6.ptr = obj->f58;
+  u.table[6] = e6;
+  e7.kind = 1; e7.name = base + 0x338; e7.ptr = obj->f6C;
+  u.table[7] = e7;
+  e8.kind = 1; e8.name = (const char *)&lbl_8055A2C8; e8.ptr = obj->f80;
+  u.table[8] = e8;
+  e9.kind = 1; e9.name = base + 0x368; e9.ptr = obj->f8A;
+  u.table[9] = e9;
+  e10.kind = 1; e10.name = base + 0x320; e10.ptr = obj->f9E;
+  u.table[10] = e10;
+  e11.kind = 1; e11.name = base + 0x384; e11.ptr = obj->fB2;
+  u.table[11] = e11;
+  e12.kind = 1; e12.name = base + 0x39C; e12.ptr = obj->fC6;
+  u.table[12] = e12;
+  e13.kind = 1; e13.name = base + 0x3B4; e13.ptr = obj->fDA;
+  u.table[13] = e13;
+  e14.kind = 2; e14.name = base + 0x3C8; e14.ptr = &obj->fF0;
+  u.table[14] = e14;
+  u.table[15] = *(const struct ParamEntry *)lbl_802FAA40;
 
-  var_r5 += 1;
-  *var_r7 = temp_r4_2;
-  var_r7 += 1;
-  if (((signed char) temp_r4_2) != 0)
+  dst = obj->f8A;
+  src = (const char *)&lbl_8055A2D0;
+  n = 0x14;
+  while ((*dst++ = *src++) != 0)
   {
-    var_r6 -= 1;
-    if (var_r6 <= 0)
-    {
-      *((signed char *) (((char *) var_r7) + (-1))) = 0;
-    }
-    else
-    {
-      goto loop_9;
-    }
-  }
-  if (!(lbl_80330F48 || temp_r5))
-  {
-    var_r7_2 = arg0 + 0x6C;
-    var_r5_2 = &lbl_8055A2D8;
-    var_r6_2 = 0x14;
-  }
-  else
-  {
-    var_r7_2 = arg0 + 0x6C;
-    var_r5_2 = &lbl_8055A2D8;
-    var_r6_2 = 0x14;
-  }
-  loop_13:
-  temp_r4_3 = *var_r5_2;
+__repair_literal = 0;
 
-  var_r5_2 += 1;
-  *var_r7_2 = temp_r4_3;
-  var_r7_2 += 1;
-  if (((signed char) temp_r4_3) != 0)
-  {
-    var_r6_2 -= 1;
-    if (var_r6_2 <= 0)
+    if (--n <= __repair_literal)
     {
-      *((signed char *) (((char *) var_r7_2) + (-1))) = 0;
-    }
-    else
-    {
-      if (1)
-      {
-      }
-      goto loop_13;
+      dst[-1] = 0;
+      break;
     }
   }
-  fn_80130980(arg0 + 0x9E, 0x14, 2, lbl_80561AB4);
-  *((int *) (((char *) arg0) + 0xF0)) = (int) (fn_80204CF0() + 1);
-  *((int *) (((char *) arg0) + 0xF4)) = fn_802ADF34((void *) (*((int *) (((char *) arg0) + 0xC))), lbl_80330F48 + 0x3DC, &stack[46].i);
-  *((int *) (((char *) arg0) + 0x14)) = fn_80207848(lbl_80330F48 + 0x3F0, 1);
-  *((int *) (((char *) arg0) + 0x18)) = fn_80207848(lbl_80330F48 + 0x404, 1);
-  *((int *) (((char *) arg0) + 0x1C)) = fn_80207848(lbl_80330F48 + 0x420, 1);
-  *((int *) (((char *) arg0) + 0x24)) = fn_80207848(lbl_80330F48 + 0x434, 1);
-  *((int *) (((char *) arg0) + 0x28)) = fn_80207848(lbl_80330F48 + 0x448, 1);
-  *((int *) (((char *) arg0) + 0x2C)) = fn_80207848(lbl_80330F48 + 0x454, 1);
+
+  dst = obj->f44;
+  src = (const char *)&lbl_8055A2D4;
+  n = 0x14;
+  while ((*dst++ = *src++) != 0)
+  {
+    if (--n <= 0)
+    {
+      dst[-1] = 0;
+      break;
+    }
+  }
+
+  dst = obj->f6C;
+  src = (const char *)&lbl_8055A2D8;
+  n = 0x14;
+  while ((*dst++ = *src++) != 0)
+  {
+    if (--n <= 0)
+    {
+      dst[-1] = 0;
+      break;
+    }
+  }
+
+  fn_80130980(obj->f9E, 0x14, 2, lbl_80561AB4);
+  obj->fF0 = fn_80204CF0() + 1;
+  obj->fF4 = fn_802ADF34(obj->f0C, base + 0x3DC, (int *)u.table);
+  obj->f14 = fn_80207848(base + 0x3F0, 1);
+  obj->f18 = fn_80207848(base + 0x404, 1);
+  obj->f1C = fn_80207848(base + 0x420, 1);
+  obj->f24 = fn_80207848(base + 0x434, 1);
+  obj->f28 = fn_80207848(base + 0x448, 1);
+  obj->f2C = fn_80207848(base + 0x454, 1);
 }
 
 extern void destroyEntrySetHolder(int, int);

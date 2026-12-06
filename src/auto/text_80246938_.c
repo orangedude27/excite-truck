@@ -556,7 +556,7 @@ extern char lbl_80343270[], lbl_80498980[], lbl_8049898C[];
 extern void fn_8020A600(void), fn_802ECEC4(void), fn_80019708(void);
 extern void fn_80129AEC(int), fn_8024CF60(void), fn_8024CFB4(void);
 extern void fn_8027DDCC(int), fn_80260954(int), fn_8023BEA8(void);
-extern void fn_801312EC(void *, const char *), fn_80131318(void *);
+extern void initLocalizedMessage(void *, const char *), fn_80131318(void *);
 extern void fn_80214FD8(void *, void *), fn_80239F74(void);
 extern s32 fn_8000DA10(void);
 extern int fn_8000DBAC(void);
@@ -675,8 +675,8 @@ s32 fn_80246AE8(void) {
                     /* both lines of the pop-up are filled in lazily: ask for the
                      * text once, and re-resolve it whenever the message table has
                      * moved on since it was last read */
-                    if (!gWarnLine1Shown) { fn_801312EC(gWarnLine1, messages + 0x114); gWarnLine1Shown = 1; }
-                    if (!gWarnLine2Shown) { fn_801312EC(gWarnLine2, messages + 0x13c); gWarnLine2Shown = 1; }
+                    if (!gWarnLine1Shown) { initLocalizedMessage(gWarnLine1, messages + 0x114); gWarnLine1Shown = 1; }
+                    if (!gWarnLine2Shown) { initLocalizedMessage(gWarnLine2, messages + 0x13c); gWarnLine2Shown = 1; }
                     if (*(unsigned int *)(gWarnLine1 + 8) != gMessageStamp) fn_80131318(gWarnLine1);
                     if (*(unsigned int *)(gWarnLine2 + 8) != gMessageStamp) fn_80131318(gWarnLine2);
                     fn_80214FD8(*(void **)(gWarnLine1 + 4), *(void **)(gWarnLine2 + 4));

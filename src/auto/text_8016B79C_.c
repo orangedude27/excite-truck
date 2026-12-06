@@ -236,7 +236,7 @@ void *fn_8016B8CC(void *obj, s32 shouldDelete) {
 extern "C" s32 strlen(const char *);
 extern "C" void formatGroupedInt(void *, s32, s32);
 extern "C" void fn_80130980(void *, s32, s32, f32);
-extern "C" void fn_801312EC(void *, void *);
+extern "C" void initLocalizedMessage(void *, void *);
 extern "C" void fn_80131318();
 extern "C" void fn_802ADFF4(s32, s32);
 extern "C" void fn_802AE02C(s32, s32);
@@ -265,7 +265,7 @@ typedef struct Sound8016B964 {
 } Sound8016B964;
 
 /* A message key with the text it resolved to, cached until the message table
-   changes (cacheGeneration): fn_801312EC stores the key, fn_80131318 resolves it
+   changes (cacheGeneration): initLocalizedMessage stores the key, fn_80131318 resolves it
    and stamps the current table, getLocalizedText looks a key up. */
 typedef struct CachedMessage8016B964 {
     const char *key;          /* +0x00 */
@@ -351,7 +351,7 @@ typedef struct CrushRoundState8016B964 {
     }
     ((void (*)(void *, s32, const void *, ...))boundedSprintf)(round->countText, 0x14, &lbl_8055A208, counted);
     if ((s8)lbl_8055E374 == 0) {
-        fn_801312EC(lbl_8043036C, lbl_803306D0);
+        initLocalizedMessage(lbl_8043036C, lbl_803306D0);
         lbl_8055E374 = 1;
     }
     if (round->flag10 != 0) {
