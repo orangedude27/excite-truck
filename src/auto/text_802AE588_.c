@@ -163,7 +163,7 @@ extern int KERNEL_GetTimeMs();
 extern void fn_802BEB70(void);
 extern int Abend_Log(char *, char *, ...);
 extern void fn_802AE774(void);
-extern int lbl_8055F970;
+extern int gActiveMaterialSet;
 extern char lbl_8034A048[];
 extern char lbl_8034A064[];
 /* Release the wave-table workspace buffer: pass fn_802AE64C the address of the
@@ -357,7 +357,7 @@ void fn_802AE9D0(void) {
     fn_802BBCC4();
     fn_802BE840();
     ((void (*)(void))fn_802AE644)();
-    lbl_8055F970 = 0;
+    gActiveMaterialSet = 0;
 }
 #pragma scheduling invalid_target
 void fn_802AEA44(void) {
@@ -388,24 +388,24 @@ extern int lbl_8055F978;
 void fn_802AEAA8(void) { fn_802BDC3C(); }
 
 #pragma dont_inline fn_802AEAAC
-/* Initialize or refresh global UI/view state from the config object at lbl_8055F970 and dispatch per-slot and final setup calls. */
+/* Initialize or refresh global UI/view state from the config object at gActiveMaterialSet and dispatch per-slot and final setup calls. */
 void fn_802AEAAC(void) {
     int offset;
     int i;
-    if (lbl_8055F970 == 0) {
+    if (gActiveMaterialSet == 0) {
         fn_802B59A4(0);
         fn_802B0288();
     }
     i = 0;
     offset = 0;
-    lbl_8055F974 = *(int *)(lbl_8055F970 + 4);
-    lbl_8055F978 = *(int *)(lbl_8055F970 + 8);
+    lbl_8055F974 = *(int *)(gActiveMaterialSet + 4);
+    lbl_8055F978 = *(int *)(gActiveMaterialSet + 8);
     while (i < 4) {
-        fn_802BB674(*(int *)((char *)lbl_8055F970 + offset + 0xC), i);
+        fn_802BB674(*(int *)((char *)gActiveMaterialSet + offset + 0xC), i);
         i++;
         offset += 8;
     }
-    fn_802C10CC(*(int *)(lbl_8055F970 + 0x2C));
+    fn_802C10CC(*(int *)(gActiveMaterialSet + 0x2C));
 }
 
 extern char lbl_804BD8E8[];
@@ -1435,7 +1435,7 @@ void fn_802B0254(void) {
 #pragma dont_inline reset
 void fn_802B0288(void *matSet) {
     /* Switch the active material set; when it changes, reload the skagbag field caches for its data container (+8). */
-#define activeMatSet lbl_8055F970
+#define activeMatSet gActiveMaterialSet
     if ((void *)activeMatSet != matSet)
         fn_802B4E44(*(int *)((char *)matSet + 8));
     activeMatSet = (int)matSet;
@@ -1501,7 +1501,7 @@ s32 getSurfaceMaterialAtPosition(void *position) {
     /* Look up the surface/material id at a world position: require the field to be
      * ready and the x/z coords inside the 1024-unit play area, snap them to the
      * 8-cell grid, then read the map tile flags and use them to index the active
-     * material set's (lbl_8055F970) surface-row table. */
+     * material set's (gActiveMaterialSet) surface-row table. */
     f32 scratch;
     f32 z;
     f32 negBound;
@@ -1517,7 +1517,7 @@ s32 getSurfaceMaterialAtPosition(void *position) {
     s32 result;
 
     result = 0;
-    if ((fn_802AE7AC() != 0) && (lbl_8055F970 != 0)) {
+    if ((fn_802AE7AC() != 0) && (gActiveMaterialSet != 0)) {
         inRange = 0;
         bound = lbl_80564B84;
         scratch = lbl_80564AF0;
@@ -1539,7 +1539,7 @@ s32 getSurfaceMaterialAtPosition(void *position) {
             blockX = (s16)((s16)(cellX & ~7) + 4);
             blockZ = (s16)((s16)(cellZ & ~7) + 4);
             tileFlags = *(u32 *)((u8 *)fn_802BE844(blockX, blockZ, 4) + 8);
-            result = fn_802B1C50(*(s32 *)((char *)lbl_8055F970 + 4),
+            result = fn_802B1C50(*(s32 *)((char *)gActiveMaterialSet + 4),
                                   (tileFlags >> 6) & 7,
                                   ((tileFlags >> 24) & 1) ^ 1);
         }
