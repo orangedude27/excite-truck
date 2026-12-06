@@ -16,7 +16,7 @@ extern char lbl_8055CF00[];
 void fn_802B9B40(void *);
 void fn_802B9B2C(void *);
 void *fn_802B9AD4(void *, s32);
-void fn_802B9964(void *, s32, s32, s32);
+void insertRoadObjectIntoGrid(void *, s32, s32, s32);
 float fn_802B9A80(float);
 void *fn_802BE844(s32, s32, s32);
 void fn_802B9960(void);
@@ -453,7 +453,7 @@ v1 = ( s16 ) ( ( u32 ) v1 + frame . sz * 2 ) ) {
 for ( v2 = v2 ;
 v2 <= v4 ;
 v2 = ( s16 ) ( v2 + frame . sz * 2 ) ) {
-fn_802B9964 ( & frame . sz , ( s32 ) node , v1 , v2 ) ;
+insertRoadObjectIntoGrid ( & frame . sz , ( s32 ) node , v1 , v2 ) ;
 }
 }
 node = * ( void * * ) ( ( char * ) node + 0x10 ) ;
@@ -467,7 +467,7 @@ node = * ( void * * ) ( ( char * ) entry + 0xC ) ;
 while ( node != 0 ) {
 pp = ( ( void * ( * ) ( void * ) ) fn_802B9960 ) ( node ) ;
 if ( frame . sz == fn_802B9920 ( fn_802B9954 ( pp ) ) ) {
-fn_802B9964 ( & frame . sz , ( s32 ) node , fn_802B9954 ( pp ) , fn_802B9914 ( pp ) ) ;
+insertRoadObjectIntoGrid ( & frame . sz , ( s32 ) node , fn_802B9954 ( pp ) , fn_802B9914 ( pp ) ) ;
 }
 node = * ( void * * ) ( ( char * ) node + 0x10 ) ;
 }
@@ -650,7 +650,7 @@ void fn_802B9960(void) {
 }
 
 #pragma scheduling invalid_target
-void fn_802B9964(void *arg0, s32 arg1, s32 arg2, s32 arg3)
+void insertRoadObjectIntoGrid(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   typedef struct Node
   {
@@ -1079,6 +1079,25 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
         SplineNode *node;
         float t;
         int pad;
+        void GetPos(Vec2 *out) const {
+            SplineNode *n = node;
+            out->x = n->pos.x + t * (n->next->pos.x - n->pos.x);
+            out->y = n->pos.y + t * (n->next->pos.y - n->pos.y);
+        }
+        void GetDir(Vec2 *out) const {
+            SplineNode *n = node;
+            float f = t;
+            float dx = n->dir.x + f * (n->next->dir.x - n->dir.x);
+            out->x = dx;
+            float dy = n->dir.y + f * (n->next->dir.y - n->dir.y);
+            out->y = dy;
+            float invLen = 1.0f / (float)((double (*)(double))fn_8002F234)(dx * dx + dy * dy);
+            out->x *= invLen;
+            out->y *= invLen;
+        }
+        float GetDist() const {
+            return node->totalDist + node->segLen * t;
+        }
     };
     struct Follower {
         int f00, f04, f08, f0C, f10, f14, f18, f1C, f20, f24, f28, f2C, f30;
@@ -1140,10 +1159,7 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
         RoadObj *items;
         int usedCount;
         RoadObj *Alloc() {
-            int idx = usedCount;
-            RoadObj *base = items;
-            usedCount = idx + 1;
-            return &base[idx];
+            return &items[usedCount++];
         }
     };
     struct TexEntry {
@@ -1169,7 +1185,8 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
     buffer = (RoadRecord *)acquireRoadRecord(arg1);
     current = (RoadLine *)fn_80138B4C(arg0, 0);
     if (current != 0) {
-        buffer->scaleU = 1.0f / current->width;
+        float w = current->width;
+        buffer->scaleU = 1.0f / w;
         do {
             TexEntry *next = (TexEntry *)fn_802B8EF0(arg1, buffer);
             if (next != 0) {
@@ -1180,30 +1197,9 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
                     record = ((RoadPool *)lbl_8055FA78)->Alloc();
                     record->Init(entry->item, entry->radius, buffer);
 
-                    {
-                        SplineNode *n = hit.node;
-                        float t = hit.t;
-                        record->pos.x = n->pos.x + t * (n->next->pos.x - n->pos.x);
-                        record->pos.y = n->pos.y + t * (n->next->pos.y - n->pos.y);
-                    }
-                    {
-                        SplineNode *n = hit.node;
-                        float t = hit.t;
-                        float dx = n->dir.x + t * (n->next->dir.x - n->dir.x);
-                        record->dir.x = dx;
-                        float dy = n->dir.y + t * (n->next->dir.y - n->dir.y);
-                        record->dir.y = dy;
-                        float len = (float)((double (*)(double))fn_8002F234)(dx * dx + dy * dy);
-                        float invLen = 1.0f / len;
-                        record->dir.x *= invLen;
-                        record->dir.y *= invLen;
-                    }
-                    {
-                        SplineNode *n = hit.node;
-                        float t = hit.t;
-                        float v = buffer->scaleV * (n->totalDist + n->segLen * t);
-                        record->vOffset = (float)((double (*)(double, double))fn_8002EFB4)(v, 1.0);
-                    }
+                    hit.GetPos(&record->pos);
+                    hit.GetDir(&record->dir);
+                    record->vOffset = (float)((double (*)(double, double))fn_8002EFB4)(buffer->scaleV * hit.GetDist(), 1.0);
 
                     {
                         Vec2 pos = record->pos;
@@ -1211,14 +1207,15 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
                         RoadRecord *rr = record->roadRecord;
                         float scaleU = rr->scaleU;
                         float scaleV = rr->scaleV;
+                        float nx = -pos.x;
                         record->transform[0] = dir.y * scaleU;
                         record->transform[1] = 0.0f;
                         record->transform[2] = -dir.x * scaleU;
-                        record->transform[3] = 0.5f + scaleU * (-pos.x * dir.y + pos.y * dir.x);
+                        record->transform[3] = 0.5f + scaleU * (nx * dir.y + pos.y * dir.x);
                         record->transform[4] = dir.x * scaleV;
                         record->transform[5] = 0.0f;
                         record->transform[6] = dir.y * scaleV;
-                        record->transform[7] = record->vOffset + scaleV * (-pos.x * dir.x - pos.y * dir.y);
+                        record->transform[7] = record->vOffset + scaleV * (nx * dir.x - pos.y * dir.y);
                     }
 
                     record->next = next->head;
