@@ -686,6 +686,8 @@ void Material::SetTexture(u8 texMapIdx, const GXTexObj& texObj) {
     CopyGXTexObj(pDstTexObj, &texObj);
 }
 
+// Sets a single component of a material color chosen by animation target id
+// (material color, TEV color 0-2, or TEV constant color 0-3).
 void Material::SetColorElement(u32 colorType, s16 value) {
     switch (colorType) {
         case ANIMTARGET_MATCOLOR_MATR:
