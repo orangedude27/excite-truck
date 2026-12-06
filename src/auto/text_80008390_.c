@@ -92,7 +92,7 @@ extern s32 Abend_Panic(void *, s32, ...);
 extern void activateDashSoundSlot(void);
 extern void DrawList_beginFrame(void);
 extern void DrawList_setViewport(s32, s32, s32, s32);
-extern void fn_801E7E48(void);
+extern void updateFrameData(void);
 extern void requestCameraMode(s32, s32, s32);
 extern void updateGameFrame(s32, s32);
 extern void fn_80230B5C(void *);
@@ -560,7 +560,7 @@ void fn_80008F98(void)
         fn_80206444();
       }
     }
-    fn_801E7E48();
+    updateFrameData();
     fn_802C8530();
     fn_802C87B4(0, 0, sScreenWidth, sScreenHeight);
     fn_801E81B8(1, 0);
@@ -1013,7 +1013,7 @@ skip16:
         var15 = updateUiModeFromPad();
         DrawList_beginFrame();
         DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
-        fn_801E7E48();
+        updateFrameData();
         requestCameraMode(var15, 0, var20);
         var20 = 0;
         updateGameFrame(1, 0);

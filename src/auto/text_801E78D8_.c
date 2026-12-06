@@ -377,7 +377,7 @@ float fn_801E7E18(void) {
 }
 
 /* Returns the current frame's delta time in seconds (fw::Frame::getFrameTime / getDeltaTime),
-   held in lbl_8055EB14 and refreshed each frame by fn_801E7E48. */
+   held in lbl_8055EB14 and refreshed each frame by updateFrameData. */
 float fn_801E7E24(void) { extern float lbl_8055EB14; return lbl_8055EB14; }
 
 /* Constant getter in the frame/player code: always returns -1 (the "none" sentinel). */
@@ -418,7 +418,7 @@ extern void updateWind(void);
 #pragma processor 750
 #pragma paired_single off
 #pragma use_lmw_stmw off
-void fn_801E7E48(void) {
+void updateFrameData(void) {
     extern float lbl_80562DB8;
     extern double lbl_80562DC8;
     extern float lbl_8055EB28;

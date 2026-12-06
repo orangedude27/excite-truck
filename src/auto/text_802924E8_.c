@@ -300,7 +300,7 @@ int buildChunkSys(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
         }
         break;
     default:
-        fn_802E317C(str + 0x30);
+        Abend_Panic(str + 0x30);
         return 0;
     }
     return (int)ptr;
@@ -1121,7 +1121,7 @@ extern void fn_80293F20(void*);
  * the frame time at zero the update would just rewrite every record in place. */
 void fn_80293AF4(ChunkSys *effect) {
 #define Frame_getFrameTime fn_801E7E24 /* fw::Frame::getFrameTime(): this frame's
-                                        * delta time, clamped by fn_801E7E48; the
+                                        * delta time, clamped by updateFrameData; the
                                         * getter itself takes no argument */
 #define FRAME_EPSILON lbl_80558DC4     /* 0x34000000, 2^-23: a span at or below
                                         * this is taken for no time at all */

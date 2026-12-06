@@ -882,7 +882,7 @@ check:
         goto loop;
 
     updateTimedOverlayState();
-    fn_801E7E48();
+    updateFrameData();
     updatePhysDriver();
     ((void (*)(int))applyToBothChannels)(Sound_isActive() == 0);
     /* the current game mode's (sActiveGameState) per-frame callback */

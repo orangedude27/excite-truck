@@ -227,7 +227,7 @@ skip_clear:
 #pragma scheduling on
 
   
-/* No-op AI hook: called once per frame from fn_801E7E48; reserved, does nothing. */
+/* No-op AI hook: called once per frame from updateFrameData; reserved, does nothing. */
 void fn_80134994(void) {
 }
   
