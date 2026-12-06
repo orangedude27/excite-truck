@@ -220,28 +220,21 @@ float fn_801DB398(float grid[4][4], float t, float u) {
 #pragma pop
 
 static inline float eval_spline(const float *p, int stride, float t, float *out_deriv) {
-    float p2 = p[stride * 2];
     float p0 = p[0];
     float p1 = p[stride];
-    float dp20 = p2 - p0;
+    float p2 = p[stride * 2];
     float p3 = p[stride * 3];
+    float m0 = lbl_80562B64 * (p2 - p0);
+    float m1 = lbl_80562B64 * (p3 - p1);
     float dp21 = p2 - p1;
-    float dp31 = p3 - p1;
-    float half20 = lbl_80562B64 * dp20;
-    float twice20 = lbl_80562B68 * half20;
-    float c3_term = lbl_80562B6C * dp21;
-    float half31 = lbl_80562B64 * dp31;
-    float twice21 = lbl_80562B68 * dp21;
-    float sum = half20 + half31;
-    float coeff3 = c3_term - twice20;
-    float coeff2 = sum - twice21;
+    float a = (m0 + m1) - lbl_80562B68 * dp21;
+    float b = (lbl_80562B6C * dp21 - lbl_80562B68 * m0) - m1;
     float t2 = t * t;
     float t3 = t2 * t;
-    coeff3 = coeff3 - half31;
     if (out_deriv != 0) {
-        *out_deriv = (lbl_80562B6C * coeff2 * t2 + lbl_80562B68 * coeff3 * t) + half20;
+        *out_deriv = (lbl_80562B6C * a * t2 + lbl_80562B68 * b * t) + m0;
     }
-    return (coeff2 * t3 + coeff3 * t2) + half20 * t + p1;
+    return (a * t3 + b * t2) + m0 * t + p1;
 }
 
 #pragma push
@@ -748,136 +741,170 @@ float fn_801DCF0C(void) {
 #pragma paired_single off
 #pragma opt_common_subs on
 #pragma scheduling invalid_target
-float fn_801DCF48(void *arg0, float farg0, float farg1) {
-    extern float lbl_80562B84;
-    extern float lbl_80562BBC;
-    char *state = (char *)lbl_8055E990;
-    char *node, *layer;
-    float sp8, var_f31, x, z, roundedX, roundedZ;
-    float var_f8, var_f7, weight, slope, base, normalY, factorZ, factorX;
-    int ix, iz, quotientX, quotientZ, tileX, tileZ, remX, remZ;
-    int otherZ, otherX, deltaZ, deltaX, next;
-    unsigned short tile;
-    unsigned short *tileMap;
-    unsigned short sample00, sample01, sample10;
-    void *tileBase;
+float fn_801DCF48(void *arg0, float farg0, float farg1)
+{
+  extern float lbl_80562B84;
+  extern float lbl_80562BBC;
+  char *state = (char *) lbl_8055E990;
+  char *node;
+  char *layer;
+  float sp8;
+  float var_f31;
+  float var_f7;
+  float x;
+  float z;
+  float roundedX;
+  float roundedZ;
+  float var_f8;
+  float normalY;
+  float factorZ;
+  float factorX;
+  int tileX;
+  int ix;
+  int iz;
+  int tileZ;
+  int remX;
+  int remZ;
+  int otherZ;
+  int otherX;
+  int deltaZ;
+  int deltaX;
+  unsigned short tile;
+  if ((*((int *) (state + 0x10))) == 0)
+  {
+    sp8 = lbl_80562B84;
+    if (((int (*)(float *, int, int, void *)) fn_801DC258)(&sp8, 0, 0, arg0) == 0)
+    {
+      sp8 = lbl_80562B84;
+      if (arg0 != 0)
+      {
+        float zero = lbl_80562B84;
+        float one = lbl_80562B70;
+        ((float *) arg0)[0] = zero;
+        ((float *) arg0)[1] = one;
+        ((float *) arg0)[2] = zero;
+      }
+    }
+    var_f31 = sp8;
+    goto done;
+  }
+  x = (*((float *) (state + 8))) * (farg0 + (*((float *) (state + 0))));
+  z = (*((float *) (state + 0xC))) * (farg1 + (*((float *) (state + 4))));
+  if (x < lbl_80562B84)
+  {
+    roundedX = x - lbl_80562B64;
+  }
+  else
+  {
+    roundedX = lbl_80562B64 + x;
+  }
+  ix = (int) roundedX;
+  if (z < lbl_80562B84)
+  {
+    roundedZ = z - lbl_80562B64;
+  }
+  else
+  {
+    roundedZ = lbl_80562B64 + z;
+  }
+  iz = (int) roundedZ;
+  tileX = (ix / 32) - lbl_8055E99C;
+  remX = ix - ((ix / 32) * 32);
+  remZ = iz - ((iz / 32) * 32);
+  tileZ = (iz / 32) - lbl_8055E9A0;
+  if ((tileX < 0) || (tileZ < 0))
+  {
+    node = 0;
+  }
+  else
+    if ((tileX >= 0x60) || (tileZ >= 0x60))
+  {
+    node = 0;
+  }
+  else
+  {
+    tile = *((unsigned short *) ((((char *) lbl_80442708) + (tileX * 0xC0)) + (tileZ * 2)));
+    if (tile == 0xFFFF)
+    {
+      node = 0;
+    }
+    else
+    {
+      node = ((char *) (*((void **) (state + 0x18)))) + (tile * 0x894);
+    }
+  }
+  if (node == 0)
+  {
+    if (arg0 != 0)
+    {
+      float one = lbl_80562B70;
+      float zero = lbl_80562B84;
+      ((float *) arg0)[0] = zero;
+      ((float *) arg0)[1] = one;
+      ((float *) arg0)[2] = zero;
+    }
+    var_f31 = lbl_80562B84;
+    goto done;
+  }
+  if (arg0 != 0)
+  {
+    deltaX = remX << 6;
+    otherZ = (remZ ^ 1) << 1;
+    otherX = (remX ^ 1) << 6;
+    deltaZ = remZ << 1;
+    var_f31 = (*((float *) (node + 0))) + ((*((float *) (node + 4))) * ((float) (*((unsigned short *) (((node + deltaX) + deltaZ) + 8)))));
+    var_f8 = (*((float *) (node + 0))) + ((*((float *) (node + 4))) * ((float) (*((unsigned short *) (((node + deltaX) + otherZ) + 8)))));
+    var_f7 = (*((float *) (node + 0))) + ((*((float *) (node + 4))) * ((float) (*((unsigned short *) (((node + otherX) + deltaZ) + 8)))));
+    if ((*((int *) (node + 0x890))) >= 0)
+    {
+      layer = ((char *) (*((char **) (((char *) (*((volatile int *) (&lbl_8055E990)))) + 0x20)))) + ((*((int *) (node + 0x890))) * 0x810);
+      do
+      {
+        var_f31 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((layer + deltaX) + deltaZ) + 8))))));
+        var_f7 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((layer + otherX) + deltaZ) + 8))))));
+        var_f8 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((layer + deltaX) + otherZ) + 8))))));
+        layer = ((*((int *) (layer + 0x80C))) >= 0) ? (((char *) (*((char **) (((char *) (*((volatile int *) (&lbl_8055E990)))) + 0x20)))) + ((*((int *) (layer + 0x80C))) * 0x810)) : (0);
+      }
+      while (layer != 0);
+    }
+    var_f7 -= var_f31;
+    var_f8 -= var_f31;
+    factorX = (remX & 1) ? (lbl_80562BBC) : (lbl_80562B70);
+    factorX /= *((float *) (state + 8));
+    if (remZ & 1)
+    {
+      factorZ = lbl_80562BBC;
+    }
+    else
+    {
+      factorZ = lbl_80562B70;
+    }
+    factorZ /= *((float *) (state + 0xC));
+    normalY = (float) fabs(factorX * factorZ);
+    ((float *) arg0)[0] = (-var_f7) * factorX;
+    ((float *) arg0)[2] = (-var_f8) * factorZ;
+    ((float *) arg0)[1] = normalY;
+    PSVECNormalize((float *) arg0, (float *) arg0);
+  }
+  else
+  {
+    deltaX = remX << 6;
+    deltaZ = remZ << 1;
+    var_f31 = (*((float *) (node + 0))) + ((*((float *) (node + 4))) * ((float) (*((unsigned short *) (((node + deltaX) + deltaZ) + 8)))));
+    if ((*((int *) (node + 0x890))) >= 0)
+    {
+      layer = ((char *) (*((char **) (((char *) (*((volatile int *) (&lbl_8055E990)))) + 0x20)))) + ((*((int *) (node + 0x890))) * 0x810);
+      do
+      {
+        var_f31 += ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((deltaX + deltaZ) + layer) + 8)))))) * terrainWeights[*((int *) (layer + 0x808))];
+        layer = ((*((int *) (layer + 0x80C))) >= 0) ? (((char *) (*((char **) (((char *) (*((volatile int *) (&lbl_8055E990)))) + 0x20)))) + ((*((int *) (layer + 0x80C))) * 0x810)) : (0);
+      }
+      while (layer != 0);
+    }
+  }
+  done:
+  return var_f31;
 
-    if (*(int *)(state + 0x10) == 0) {
-        sp8 = lbl_80562B84;
-        if (((int (*)(float *, int, int, void *))fn_801DC258)(&sp8, 0, 0, arg0) == 0) {
-            sp8 = lbl_80562B84;
-            if (arg0 != 0) {
-                float zero = lbl_80562B84;
-                float one = lbl_80562B70;
-                ((float *)arg0)[0] = zero;
-                ((float *)arg0)[1] = one;
-                ((float *)arg0)[2] = zero;
-            }
-        }
-        var_f31 = sp8;
-        goto done;
-    }
-    x = *(float *)(state + 8) * (farg0 + *(float *)(state + 0));
-    z = *(float *)(state + 0xC) * (farg1 + *(float *)(state + 4));
-    if (x < lbl_80562B84) roundedX = x - lbl_80562B64;
-    else roundedX = lbl_80562B64 + x;
-    ix = (int)roundedX;
-    if (z < lbl_80562B84) roundedZ = z - lbl_80562B64;
-    else roundedZ = lbl_80562B64 + z;
-    iz = (int)roundedZ;
-
-    quotientX = ix / 32;
-    tileX = quotientX - lbl_8055E99C;
-    remX = ix - quotientX * 32;
-    quotientZ = iz / 32;
-    remZ = iz - quotientZ * 32;
-    tileZ = quotientZ - lbl_8055E9A0;
-    if (tileX < 0 || tileZ < 0) {
-        node = 0;
-    } else if (tileX >= 0x60 || tileZ >= 0x60) {
-        node = 0;
-    } else {
-        tileMap = lbl_80442708;
-        tile = *(unsigned short *)((char *)tileMap + tileX * 0xC0 + tileZ * 2);
-        if (tile == 0xFFFF) node = 0;
-        else {
-            tileBase = *(void **)(state + 0x18);
-            node = (char *)tileBase + tile * 0x894;
-        }
-    }
-    if (node == 0) {
-        if (arg0 != 0) {
-            float zero = lbl_80562B84;
-            float one = lbl_80562B70;
-            ((float *)arg0)[0] = zero;
-            ((float *)arg0)[1] = one;
-            ((float *)arg0)[2] = zero;
-        }
-        var_f31 = lbl_80562B84;
-        goto done;
-    }
-
-    if (arg0 != 0) {
-        deltaZ = remZ << 1;
-        next = *(int *)(node + 0x890);
-        deltaX = remX << 6;
-        otherZ = (remZ ^ 1) << 1;
-        otherX = (remX ^ 1) << 6;
-        slope = *(float *)(node + 4);
-        base = *(float *)(node + 0);
-        sample00 = *(unsigned short *)(node + deltaX + deltaZ + 8);
-        sample01 = *(unsigned short *)(node + deltaX + otherZ + 8);
-        sample10 = *(unsigned short *)(node + otherX + deltaZ + 8);
-        var_f31 = base + slope * (float)sample00;
-        var_f8 = base + slope * (float)sample01;
-        var_f7 = base + slope * (float)sample10;
-        next = *(int *)(node + 0x890);
-        if (next >= 0) {
-            layer = (char *)*(char **)((char *)*(volatile int *)&lbl_8055E990 + 0x20) + next * 0x810;
-            do {
-                base = *(float *)(layer + 0);
-                slope = *(float *)(layer + 4);
-                weight = terrainWeights[*(int *)(layer + 0x808)];
-                var_f31 += weight * (base + slope * (float)*(unsigned short *)(layer + deltaX + deltaZ + 8));
-                var_f7 += weight * (base + slope * (float)*(unsigned short *)(layer + otherX + deltaZ + 8));
-                var_f8 += weight * (base + slope * (float)*(unsigned short *)(layer + deltaX + otherZ + 8));
-                next = *(int *)(layer + 0x80C);
-                layer = next >= 0 ? (char *)*(char **)((char *)*(volatile int *)&lbl_8055E990 + 0x20) + next * 0x810 : 0;
-            } while (layer != 0);
-        }
-        var_f7 -= var_f31;
-        var_f8 -= var_f31;
-        factorX = (remX & 1) ? lbl_80562BBC : lbl_80562B70;
-        factorX /= *(float *)(state + 8);
-        if (remZ & 1) factorZ = lbl_80562BBC;
-        else factorZ = lbl_80562B70;
-        factorZ /= *(float *)(state + 0xC);
-        normalY = (float)fabs(factorX * factorZ);
-        ((float *)arg0)[0] = -var_f7 * factorX;
-        ((float *)arg0)[2] = -var_f8 * factorZ;
-        ((float *)arg0)[1] = normalY;
-        PSVECNormalize((float *)arg0, (float *)arg0);
-    } else {
-        deltaZ = remZ << 1;
-        next = *(int *)(node + 0x890);
-        deltaX = remX << 6;
-        base = *(float *)(node + 0);
-        slope = *(float *)(node + 4);
-        sample00 = *(unsigned short *)(node + deltaX + deltaZ + 8);
-        var_f31 = base + slope * (float)sample00;
-        if (next >= 0) {
-            layer = (char *)*(char **)((char *)*(volatile int *)&lbl_8055E990 + 0x20) + next * 0x810;
-            do {
-                weight = terrainWeights[*(int *)(layer + 0x808)];
-                var_f31 += weight * (*(float *)(layer + 0) +
-                    *(float *)(layer + 4) * (float)*(unsigned short *)(deltaX + deltaZ + layer + 8));
-                next = *(int *)(layer + 0x80C);
-                layer = next >= 0 ? (char *)*(char **)((char *)*(volatile int *)&lbl_8055E990 + 0x20) + next * 0x810 : 0;
-            } while (layer != 0);
-        }
-    }
-done:
-    return var_f31;
 }
 extern float lbl_80558DC4[];
 #pragma push
