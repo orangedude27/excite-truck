@@ -2463,7 +2463,7 @@ increment:
  * list selection if it pointed here, takes the entry out of the live-entry list (the
  * last entry moves into its slot), resets the entry's flags and, when shouldFree is
  * positive, frees the entry itself. */
-void *fn_80283814(struct EbiListItem *entry, int shouldFree) {
+void *destroyEbiRecordListItem(struct EbiListItem *entry, int shouldFree) {
     int index;
     int count;
     if (entry != 0) {
