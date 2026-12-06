@@ -1252,7 +1252,7 @@ extern char lbl_8033ADF8[];
 __declspec(section ".sdata") extern char gPropAnchor[];
 __declspec(section ".sdata") extern char gPropGravity[];
 __declspec(section ".sdata") extern char gPropWind[];
-__declspec(section ".sdata") extern char lbl_8055B1B8[];
+__declspec(section ".sdata") extern char gPropDrag[];
 extern float gGravityAccel;
 typedef float (*Getter)(void *, const char *);
 typedef void (*Setter)(void *, const char *);
@@ -1277,7 +1277,7 @@ extern "C" void addUniformFabric(void *self, int argA, int argB, void *sourceObj
     slotBase[0x38] = 1;
     *(float *)(slotBase + 0x3C) = gGravityAccel * obj->d9(gPropGravity);
     *(float *)(slotBase + 0x40) = obj->d9(gPropWind);
-    *(float *)(slotBase + 0x44) = obj->d9(lbl_8055B1B8);
+    *(float *)(slotBase + 0x44) = obj->d9(gPropDrag);
     *(int *)((char *)self + 0x900) = *(int *)((char *)self + 0x900) + 1;
 }
 #pragma cplusplus reset
@@ -1386,7 +1386,7 @@ extern int getPropertyFlags(void *);
     *(float *)(entry + 0x3C) =
         gGravityAccel * ((DummyDispatch *)source)->getFloat(gPropGravity);
     *(float *)(entry + 0x40) = ((DummyDispatch *)source)->getFloat(gPropWind);
-    *(float *)(entry + 0x44) = ((DummyDispatch *)source)->getFloat(lbl_8055B1B8);
+    *(float *)(entry + 0x44) = ((DummyDispatch *)source)->getFloat(gPropDrag);
     windVec = ((DummyDispatch *)source)->getVector(lbl_8033AE48);
     *(float *)(entry + 0x48) = windVec.x;
     *(float *)(entry + 0x4C) = windVec.y;
@@ -1479,7 +1479,7 @@ void fn_801F7220(void *arg0) {
 __declspec(section ".sdata") extern char gPropAnchor[];
 __declspec(section ".sdata") extern char gPropGravity[];
 __declspec(section ".sdata") extern char gPropWind[];
-__declspec(section ".sdata") extern char lbl_8055B1B8[];
+__declspec(section ".sdata") extern char gPropDrag[];
 __declspec(section ".sdata") extern char lbl_8055B1C0[];
 #pragma cplusplus on
 // Add a manual (non-uniform) mesh/fabric entry into this table: validate slot capacity and
@@ -1510,7 +1510,7 @@ extern "C" void addManualFabric(void *table, void *obj, void *context) {
     entry[0x38] = 1;
     *(float *)(entry + 0x3C) = gGravityAccel * fabric->d9(gPropGravity);
     *(float *)(entry + 0x40) = fabric->d9(gPropWind);
-    *(float *)(entry + 0x44) = fabric->d9(lbl_8055B1B8);
+    *(float *)(entry + 0x44) = fabric->d9(gPropDrag);
     *(int *)((char *)table + 0x120) = *(int *)((char *)table + 0x120) + 1;
 }
 #pragma cplusplus reset
