@@ -2761,7 +2761,7 @@ static inline int tickDriverShake_signbit(float x) { /* MSL float.h __signbitf()
 }
 #pragma pop
 extern int considerDriverTargetCandidate(void *, void *);
-extern int fn_8019799C(void *, void *);
+extern int considerMovingTruckTarget(void *, void *);
 extern int fn_80197FE4(void *, void *);
 extern int fn_80137788(void *, int, float *);
 extern int fn_801377EC(void *, int, float *);
@@ -2888,7 +2888,7 @@ void fn_80196DC4(void *arg0)
       {
         L.cnt.c--;
       }
-      if ((L.cnt.b > 0) && (fn_8019799C(arg0, &L.info) != 0))
+      if ((L.cnt.b > 0) && (considerMovingTruckTarget(arg0, &L.info) != 0))
       {
         L.cnt.b--;
       }
@@ -3256,7 +3256,7 @@ void fn_8019743C(void *p, void *arg1) {
 #pragma pop
 
 #pragma processor reset
-int fn_8019799C(void *self, void *candidate) {
+int considerMovingTruckTarget(void *self, void *candidate) {
     // Check whether a candidate is within angular/distance bounds of self; if so,
     // report it via fn_80197AB8 and return 1. Returns 0 when rejected/filtered out.
     int id;
