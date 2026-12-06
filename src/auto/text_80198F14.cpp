@@ -1548,7 +1548,7 @@ struct CollisionObject {
     f32 maxRadius;         /* 0x58: radius it scales up to */
 };
 
-extern "C" void applySphereInfluence(void *object, void *shape) {
+/* Sphere ('SPHR') influence pass: set this sphere's collision radius from how well the sphere-to-object direction lines up with its influence axis, then run the sphere/sphere contact test. */ extern "C" void applySphereInfluence(void *object, void *shape) {
     /* Sphere ('SPHR') influence pass: point this sphere's collision radius at an object.
        The vector from the sphere's centre to the object is normalised (1/distance) and
        projected on the sphere's influence axis; how well the two line up (|dot|, 0..1)
