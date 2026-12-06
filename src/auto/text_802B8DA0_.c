@@ -1055,134 +1055,178 @@ extern char lbl_8034A064[];
 extern double lbl_80564CD0;
 extern float lbl_80564CCC, lbl_80564CC4, lbl_80564CD8;
 #pragma push
-#pragma processor 750
 #pragma use_lmw_stmw off
 #pragma ppc_psq_save off
-#pragma scheduling invalid_target
 extern "C" void fn_802BA010(void *arg0, int arg1) {
-    struct Dummy { virtual void v0(); virtual void *v1(int); };
-    volatile char scratch[0x50];
-    char *sp = (char *)scratch;
-    void *record;
-    void *entry;
-    void *buffer;
-    void *current;
-    void *pool, *base;
+    struct Dummy {
+        virtual void v0();
+        virtual void *v1(int);
+    };
+    struct Vec2 {
+        float x;
+        float y;
+    };
+    struct SplineNode {
+        Vec2 pos;
+        Vec2 dir;
+        int unk10;
+        SplineNode *next;
+        float segLen;
+        float totalDist;
+    };
+    struct SplineHit {
+        SplineNode *node;
+        float t;
+        int pad;
+    };
+    struct Follower {
+        int f00, f04, f08, f0C, f10, f14, f18, f1C, f20, f24, f28, f2C, f30;
+        Follower() { fn_801352B8(this); }
+        ~Follower() { fn_8013530C(this, -1); }
+    };
+    struct ScopedTimer {
+        const char *name;
+        int start;
+        ScopedTimer(const char *n) {
+            name = n;
+            start = ((int (*)(void))KERNEL_GetTimeMs)();
+        }
+        ~ScopedTimer() {
+            int elapsed = ((int (*)(void))KERNEL_GetTimeMs)() - start;
+            if (elapsed > 500) {
+                Abend_Log(lbl_8034A064, name, elapsed);
+            }
+        }
+    };
+    struct RoadRecord {
+        float scaleU;
+        float scaleV;
+    };
+    struct RoadEntry {
+        short item;
+        short radius;
+        int dist;
+    };
+    struct RoadLine {
+        int unk00;
+        int unk04;
+        int count;
+        int unk0C;
+        float width;
+        RoadEntry entries[1];
+    };
+    struct RoadObj {
+        int unk00;
+        int unk04;
+        int state;
+        unsigned char enabled;
+        RoadObj *next;
+        int item;
+        int radius;
+        Vec2 pos;
+        Vec2 dir;
+        float vOffset;
+        RoadRecord *roadRecord;
+        float transform[8];
+        void Init(int it, int rad, RoadRecord *rr) {
+            state = 2;
+            item = it;
+            radius = rad;
+            roadRecord = rr;
+        }
+    };
+    struct RoadPool {
+        RoadObj *items;
+        int usedCount;
+        RoadObj *Alloc() {
+            int idx = usedCount;
+            RoadObj *base = items;
+            usedCount = idx + 1;
+            return &base[idx];
+        }
+    };
+    struct TexEntry {
+        void *unk00;
+        int unk04;
+        int unk08;
+        RoadObj *head;
+    };
+
+    ScopedTimer timer(lbl_8034A9C0);
+    if (arg0 == 0) {
+        arg0 = ((Dummy *)fn_80156A40())->v1(0);
+    }
+    Follower follower;
+    fn_80135D60(&follower, arg0);
+
+    RoadObj *record;
+    RoadEntry *entry;
+    RoadRecord *buffer;
+    RoadLine *current;
     int index;
-    void *next;
-    int state = 2;
-    int count;
-    short item, radius;
-    void *object = arg0;
-    float f30, f31, f29;
-    float f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10;
-    *(void *volatile *)(sp + 0x10) = lbl_8034A9C0;
-    *(volatile int *)(sp + 0x14) = KERNEL_GetTimeMs(arg0);
-    if (object == 0) object = ((Dummy *)fn_80156A40())->v1(0);
-    fn_801352B8(sp + 0x24);
-    fn_80135D60(sp + 0x24, object);
-    buffer = acquireRoadRecord(arg1);
-    current = fn_80138B4C(object, 0);
+
+    buffer = (RoadRecord *)acquireRoadRecord(arg1);
+    current = (RoadLine *)fn_80138B4C(arg0, 0);
     if (current != 0) {
-        f0 = *(float *)((char *)current + 0x10);
-        f31 = lbl_80564CCC;
-        f30 = lbl_80564CD8;
-        f29 = lbl_80564CC4;
-        *(float *)buffer = f31 / f0;
+        buffer->scaleU = 1.0f / current->width;
         do {
-            next = fn_802B8EF0(arg1, buffer);
+            TexEntry *next = (TexEntry *)fn_802B8EF0(arg1, buffer);
             if (next != 0) {
-                entry = (char *)current + 0x14;
-                index = 0;
-                while (index < *(int *)((char *)current + 8)) {
-                    fn_80136414(sp + 0x18, sp + 0x24, *(int *)((char *)entry + 4));
-                    pool = lbl_8055FA78;
-                    count = *(int *)((char *)pool + 4);
-                    base = *(void **)pool;
-                    *(int *)((char *)pool + 4) = count + 1;
-                    record = (char *)base + count * 0x54;
-                    radius = *(short *)((char *)entry + 2);
-                    item = *(short *)entry;
-                    *(int *)((char *)record + 8) = state;
-                    *(int *)((char *)record + 0x14) = item;
-                    *(int *)((char *)record + 0x18) = radius;
-                    *(void **)((char *)record + 0x30) = buffer;
-                    f1 = *(float *)(sp + 0x1C);
-                    f2 = *(float *)*(void **)(sp + 0x18);
-                    f0 = f2 + f1 * (*(float *)*(void **)((char *)*(void **)(sp + 0x18) + 0x14) - f2);
-                    *(float *)((char *)record + 0x1C) = f0;
-                    f2 = *((float *)*(void **)(sp + 0x18) + 1);
-                    f0 = f2 + f1 * (*((float *)*(void **)((char *)*(void **)(sp + 0x18) + 0x14) + 1) - f2);
-                    *(float *)((char *)record + 0x20) = f0;
-                    f2 = *(float *)(sp + 0x1C);
-                    f1 = *((float *)*(void **)(sp + 0x18) + 2);
-                    f0 = f1 + f2 * (*((float *)*(void **)((char *)*(void **)(sp + 0x18) + 0x14) + 2) - f1);
-                    *(float *)((char *)record + 0x24) = f0;
-                    f1 = f0 * f0;
-                    f3 = *((float *)*(void **)(sp + 0x18) + 3);
-                    f0 = f3 + f2 * (*((float *)*(void **)((char *)*(void **)(sp + 0x18) + 0x14) + 3) - f3);
-                    *(float *)((char *)record + 0x28) = f0;
-                    f1 = f1 + f0 * f0;
-                    f0 = (float)fn_8002F234(*(void **)((char *)*(void **)(sp + 0x18) + 0x14), *(void **)(sp + 0x18), radius, f1, *((float *)*(void **)(sp + 0x18) + 3), f3);
-                    f0 = f31 / f0;
-                    f1 = *(float *)((char *)record + 0x24) * f0;
-                    *(float *)((char *)record + 0x24) = f1;
-                    f1 = *(float *)((char *)record + 0x28) * f0;
-                    *(float *)((char *)record + 0x28) = f1;
-                    f2 = *(float *)((char *)*(void **)(sp + 0x18) + 0x18) * *(float *)(sp + 0x1C);
-                    f1 = *((float *)buffer + 1) * (*(float *)((char *)*(void **)(sp + 0x18) + 0x1C) + f2);
-                    f0 = (float)fn_8002EFB4(*(void **)(sp + 0x18), f1, lbl_80564CD0, f2);
-                    index++;
-                    entry = (char *)entry + 8;
-                    *(float *)((char *)record + 0x2C) = f0;
-                    *(int *)(sp + 8) = *(int *)((char *)record + 0x1C);
-                    *(void **)(sp + 0x30) = *(void **)((char *)record + 0x30);
-                    *(int *)sp = *(int *)((char *)record + 0x24);
-                    *(int *)(sp + 4) = *(int *)((char *)record + 0x28);
-                    *(int *)(sp + 0xC) = *(int *)((char *)record + 0x20);
-                    f0 = *(float *)(sp + 8);
-                    f2 = -f0;
-                    f10 = *(float *)*(void **)(sp + 0x30);
-                    f6 = *(float *)sp;
-                    f1 = f2 * f6;
-                    f8 = *(float *)(sp + 4);
-                    f3 = -f6;
-                    *(int *)(sp + 0x14) = *(int *)(sp + 0xC);
-                    f4 = f2 * f8;
-                    f0 = *(float *)(sp + 0x14);
-                    f7 = f8 * f10;
-                    f9 = *((float *)*(void **)(sp + 0x30) + 1);
-                    f5 = f3 * f10;
-                    f2 = f0 * f6;
-                    *(float *)((char *)record + 0x34) = f7;
-                    f0 = f0 * f8;
-                    *(float *)((char *)record + 0x38) = f30;
-                    f3 = f6 * f9;
-                    f4 = f4 + f2;
-                    *(float *)((char *)record + 0x3C) = f5;
-                    f0 = f1 - f0;
-                    f2 = f8 * f9;
-                    f4 = f10 * f4;
-                    f1 = f9 * f0;
-                    f0 = f29 + f4;
-                    *(float *)((char *)record + 0x40) = f0;
-                    *(float *)((char *)record + 0x44) = f3;
-                    *(float *)((char *)record + 0x48) = f30;
-                    *(float *)((char *)record + 0x4C) = f2;
-                    f0 = *(float *)((char *)record + 0x2C);
-                    f0 = f0 + f1;
-                    *(float *)((char *)record + 0x50) = f0;
-                    *(void **)((char *)record + 0x10) = *(void **)((char *)next + 0xC);
-                    *(void **)((char *)next + 0xC) = record;
+                entry = current->entries;
+                for (index = 0; index < current->count; index++, entry++) {
+                    SplineHit hit;
+                    fn_80136414(&hit, &follower, entry->dist);
+                    record = ((RoadPool *)lbl_8055FA78)->Alloc();
+                    record->Init(entry->item, entry->radius, buffer);
+
+                    {
+                        SplineNode *n = hit.node;
+                        float t = hit.t;
+                        record->pos.x = n->pos.x + t * (n->next->pos.x - n->pos.x);
+                        record->pos.y = n->pos.y + t * (n->next->pos.y - n->pos.y);
+                    }
+                    {
+                        SplineNode *n = hit.node;
+                        float t = hit.t;
+                        float dx = n->dir.x + t * (n->next->dir.x - n->dir.x);
+                        record->dir.x = dx;
+                        float dy = n->dir.y + t * (n->next->dir.y - n->dir.y);
+                        record->dir.y = dy;
+                        float len = (float)((double (*)(double))fn_8002F234)(dx * dx + dy * dy);
+                        float invLen = 1.0f / len;
+                        record->dir.x *= invLen;
+                        record->dir.y *= invLen;
+                    }
+                    {
+                        SplineNode *n = hit.node;
+                        float t = hit.t;
+                        float v = buffer->scaleV * (n->totalDist + n->segLen * t);
+                        record->vOffset = (float)((double (*)(double, double))fn_8002EFB4)(v, 1.0);
+                    }
+
+                    {
+                        Vec2 pos = record->pos;
+                        Vec2 dir = record->dir;
+                        RoadRecord *rr = record->roadRecord;
+                        float scaleU = rr->scaleU;
+                        float scaleV = rr->scaleV;
+                        record->transform[0] = dir.y * scaleU;
+                        record->transform[1] = 0.0f;
+                        record->transform[2] = -dir.x * scaleU;
+                        record->transform[3] = 0.5f + scaleU * (-pos.x * dir.y + pos.y * dir.x);
+                        record->transform[4] = dir.x * scaleV;
+                        record->transform[5] = 0.0f;
+                        record->transform[6] = dir.y * scaleV;
+                        record->transform[7] = record->vOffset + scaleV * (-pos.x * dir.x - pos.y * dir.y);
+                    }
+
+                    record->next = next->head;
+                    next->head = record;
                     ++*(int *)&lbl_8055FA84;
                 }
             }
-            current = fn_80138B4C(object, current);
+            current = (RoadLine *)fn_80138B4C(arg0, current);
         } while (current != 0);
-    }
-    fn_8013530C(sp + 0x24, -1);
-    if (KERNEL_GetTimeMs(sp + 0x24) - *(volatile int *)(sp + 0x14) > 0x1F4) {
-        Abend_Log(&lbl_8034A064, *(void *volatile *)(sp + 0x10));
     }
 }
 #pragma pop
