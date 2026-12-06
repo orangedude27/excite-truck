@@ -130,7 +130,7 @@ static void RFCOMM_QoSViolationInd(BD_ADDR bd_addr)
 	/* ... */
 }
 
-static void RFCOMM_DisconnectInd(UINT16 lcid, BOOLEAN is_conf_needed)
+/* Handle an L2CAP disconnect indication: if the connection still needed configuration, reject with L2CA_DisconnectRsp; then look up the LCID's MCB (warning if absent) and run the RFC_MX_EVENT_DISC_IND state machine event on it. */ static void RFCOMM_DisconnectInd(UINT16 lcid, BOOLEAN is_conf_needed)
 {
 	tRFC_MCB *p_mcb = rfc_find_lcid_mcb(lcid);
 
