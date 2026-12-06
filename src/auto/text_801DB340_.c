@@ -111,20 +111,16 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     if (node == 0) {
         return 0;
     }
-    {
-        int offZ = remZ * 2;
-        int offX = remX * 64;
-        h = *(float *)(node + 0) + *(float *)(node + 4) * (float)*(unsigned short *)((offX + (offZ + node)) + 8);
-        next = *(int *)(node + 0x890);
-        if (next >= 0) {
-            int off = offX + offZ;
-            layer = *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810;
-            while (layer != 0) {
-                int idx = *(int *)(layer + 0x808);
-                next = *(int *)(layer + 0x80C);
-                h += (*(float *)(layer + 0) + *(float *)(layer + 4) * (float)*(unsigned short *)((off + (int)layer) + 8)) * terrainWeights[idx];
-                layer = next >= 0 ? *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810 : 0;
-            }
+    h = *(float *)(node + 0) + *(float *)(node + 4) * (float)*(unsigned short *)((remZ * 2 + (remX * 64 + node)) + 8);
+    next = *(int *)(node + 0x890);
+    if (next >= 0) {
+        layer = *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810;
+        while (layer != 0) {
+            char *p = (char *)((remX * 64 + remZ * 2) + (int)layer);
+            int idx = *(int *)(layer + 0x808);
+            next = *(int *)(layer + 0x80C);
+            h += terrainWeights[idx] * (*(float *)(layer + 0) + *(float *)(layer + 4) * (float)*(unsigned short *)(p + 8));
+            layer = next >= 0 ? *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810 : 0;
         }
     }
     sum = 0;
