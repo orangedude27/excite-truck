@@ -2447,7 +2447,7 @@ int fn_802837D4(int object, int deleteFlag) {
     return object;
 }
 
-void *fn_80283814(struct EbiListItem *entry, int shouldFree) {
+void *destroyEbiRecordItem(struct EbiListItem *entry, int shouldFree) {
     int index;
     int count;
     if (entry != 0) {
