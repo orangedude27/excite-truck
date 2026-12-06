@@ -16,7 +16,7 @@ extern char lbl_802FB8F0[];
 extern char lbl_8034F3B0[];
 #pragma small_data on
 extern void *gReplayOverlay;
-extern s32 lbl_8055D380[2];
+extern s32 gReplayClock[2];
 extern u8 lbl_8055D388;
 extern u8 lbl_8055D389;
 extern u8 lbl_8055D38A;
@@ -49,10 +49,10 @@ static inline void check_entry(void *ptr) {
     }
 }
 static inline s32 get_diff_4(void *ptr) {
-    return lbl_8055D380[1] - *(s32 *)((char *)ptr + 4);
+    return gReplayClock[1] - *(s32 *)((char *)ptr + 4);
 }
 static inline s32 get_diff_8(void *ptr) {
-    return lbl_8055D380[1] - *(s32 *)((char *)ptr + 8);
+    return gReplayClock[1] - *(s32 *)((char *)ptr + 8);
 }
 extern s32 fn_800167F4(void);
 extern void fn_801CEFD4(s32);
@@ -334,7 +334,7 @@ void updateReplayOverlay(s32 arg0) {
     var_r29 = arg0;
     if (gReplayOverlay != 0) {
         (void)s_bssPad;
-        temp_r0 = lbl_8055D380[1] - s_timer.t1;
+        temp_r0 = gReplayClock[1] - s_timer.t1;
         if (temp_r0 < 0x258) {
             var_f3 = lbl_805601B8;
             temp_f0 = (f32)temp_r0 / lbl_805601B4;
@@ -343,7 +343,7 @@ void updateReplayOverlay(s32 arg0) {
         } else {
             var_f3 = lbl_805601B8;
         }
-        if (lbl_8055D380[1] - s_timer.t2 < 0xBB8) {
+        if (gReplayClock[1] - s_timer.t2 < 0xBB8) {
             var_f3 = lbl_805601B8 - var_f3;
         }
         temp_f30 = lbl_805601BC;
@@ -419,7 +419,7 @@ void updateReplayOverlay(s32 arg0) {
         }
         fn_801481C8(sp8, -1);
         if (isPhysicsReady() != 0) {
-            if (lbl_8055D380[1] % 1000 < 500) {
+            if (gReplayClock[1] % 1000 < 500) {
                 check_entry(&s_m7);
                 fn_801473F8(gReplayOverlay, &lbl_805589E4, &lbl_805589E0, s_m7.text);
             }
@@ -793,8 +793,8 @@ void fn_80009534(void) {
     lbl_8055D36D = var15;
     lbl_8055D36C = var16;
     lbl_805589B0 = var15;
-    lbl_8055D380[0] = KERNEL_GetTimeMs();
-    lbl_8055D380[1] = var16;
+    gReplayClock[0] = KERNEL_GetTimeMs();
+    gReplayClock[1] = var16;
     *(s32 *)(lbl_8034F44C + 4) = -0x258;
     *(s32 *)(lbl_8034F44C + 8) = var16;
     lbl_8034F44C[0] = var15;
@@ -821,7 +821,7 @@ skip16:
     p28 = lbl_8034F44C;
     var25 = 1;
     var26 = 0;
-    p27 = lbl_8055D380;
+    p27 = gReplayClock;
     while (var22 == 0 || var21 < 0x3C) {
         fn_80008390();
         if (var22 != 0)
@@ -1039,11 +1039,11 @@ skip16:
         DrawList_drawLetterboxBars(0);
         flag31 = KERNEL_GetTimeMs();
         if (HomeMenu_isActive() == 0) {
-            p27[1] += flag31 - lbl_8055D380[0];
+            p27[1] += flag31 - gReplayClock[0];
         }
         {
             s32 cur = p27[1];
-            lbl_8055D380[0] = flag31;
+            gReplayClock[0] = flag31;
             if (cur - *(s32 *)(p28 + 4) >= 0x258 && cur - *(s32 *)(p28 + 8) > 0xBB8 && cur - *(s32 *)(p28 + 8) < 0xE10)
                 *(s32 *)(p28 + 4) = cur;
         }
