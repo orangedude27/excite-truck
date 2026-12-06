@@ -609,12 +609,12 @@ int createLightEngineSmoke(int smokeSlots) {
 
 #pragma push
 #pragma scheduling invalid_target
-int createEngineFireSmoke(int effectOwner) {
+int createEngineFireSmoke(int smokeOwner) {
     /* Initialize nw4r::ef smoke-effect creation args in a stack frame (starting at
      * sp20), fill this effect's parameters from fixed sdata2 constants, then create
      * the effect via createParticleEffect (smoke.tex/lbl_8055C880, template sEngineFireSmokeName)
      * and store the returned handle at effectOwner+0x68. */
-    fn_80289394Frame frame;
+    fn_80289394Frame args;
     register float f1;
     register float f2;
     register float f3;
@@ -629,16 +629,16 @@ int createEngineFireSmoke(int effectOwner) {
     register float f12;
     register float f13;
     register float f31;
-    register int size;
-    register int five;
+    register int emitterCount;
+    register int variantId;
 
-    clearEffectArgs((int *)&frame.sp20);
+    clearEffectArgs((int *)&args.sp20);
     f9 = *(volatile float *)&lbl_805642BC;
-    size = 0x100;
+    emitterCount = 0x100;
     f5 = *(volatile float *)&lbl_805642C8;
     f11 = *(volatile float *)&lbl_805642E0;
     f10 = *(volatile float *)&lbl_805642C0;
-    five = 5;
+    variantId = 5;
     f31 = *(volatile float *)&lbl_805642D4;
     f13 = *(volatile float *)&lbl_805642A4;
     f12 = *(volatile float *)&lbl_805642DC;
@@ -649,43 +649,43 @@ int createEngineFireSmoke(int effectOwner) {
     f3 = *(volatile float *)&lbl_805642E8;
     f2 = *(volatile float *)&lbl_805642EC;
     f1 = *(volatile float *)&lbl_805642D8;
-    frame.sp24 = size;
-    frame.sp28 = f31;
-    frame.sp2C = f13;
-    frame.sp20 = 2;
-    frame.sp68 = f12;
-    frame.sp64 = five;
-    frame.sp14 = f11;
-    frame.sp18 = f10;
-    frame.sp1C = f11;
-    frame.sp30 = f11;
-    frame.sp34 = f10;
-    frame.sp38 = f11;
-    frame.sp8 = f9;
-    frame.spC = f9;
-    frame.sp10 = f9;
-    frame.sp3C = f9;
-    frame.sp40 = f9;
-    frame.sp44 = f9;
-    frame.sp48 = f10;
-    frame.sp4C = f8;
-    frame.sp50 = f7;
-    frame.sp54 = f6;
-    frame.sp90 = f5;
-    frame.sp88 = f5;
-    frame.sp80 = f5;
-    frame.sp94 = f5;
-    frame.sp8C = f5;
-    frame.sp84 = f5;
-    frame.sp78 = f4;
-    frame.sp7C = f11;
-    frame.sp70 = f3;
-    frame.sp74 = f2;
-    frame.sp98 = f1;
-    frame.sp9C = *(volatile float *)&lbl_8056428C;
-    *(int *)((char *)effectOwner + 0x68) =
+    args.sp24 = emitterCount;
+    args.sp28 = f31;
+    args.sp2C = f13;
+    args.sp20 = 2;
+    args.sp68 = f12;
+    args.sp64 = variantId;
+    args.sp14 = f11;
+    args.sp18 = f10;
+    args.sp1C = f11;
+    args.sp30 = f11;
+    args.sp34 = f10;
+    args.sp38 = f11;
+    args.sp8 = f9;
+    args.spC = f9;
+    args.sp10 = f9;
+    args.sp3C = f9;
+    args.sp40 = f9;
+    args.sp44 = f9;
+    args.sp48 = f10;
+    args.sp4C = f8;
+    args.sp50 = f7;
+    args.sp54 = f6;
+    args.sp90 = f5;
+    args.sp88 = f5;
+    args.sp80 = f5;
+    args.sp94 = f5;
+    args.sp8C = f5;
+    args.sp84 = f5;
+    args.sp78 = f4;
+    args.sp7C = f11;
+    args.sp70 = f3;
+    args.sp74 = f2;
+    args.sp98 = f1;
+    args.sp9C = *(volatile float *)&lbl_8056428C;
+    *(int *)((char *)smokeOwner + 0x68) =
         ((int (*)(int *, int *, int, float, float, float, float, float, float, float))createParticleEffect)(
-            (int *)&frame.sp20, (int *)(void *)&sEngineFireSmokeName, lbl_8055C880,
+            (int *)&args.sp20, (int *)(void *)&sEngineFireSmokeName, lbl_8055C880,
             f1, f2, f3, f4, f5, f6, f7);
 }
 #pragma pop
