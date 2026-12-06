@@ -16,7 +16,7 @@ extern void MRModel_SetInstanceTransform(s32 arg0, void *out);
 extern int sscanf(const char *, const char *, ...);
 extern int stricmp(const char *, const char *);
 extern char *strcpy(char *, const char *);
-extern char lbl_8055AEB4;
+extern char sItemNameValueFormat;
 extern const char sItemNameFormat[];
 
 void fn_8012A260(void*, unsigned int);
@@ -142,7 +142,7 @@ s32 fn_801E2DEC(s32 archiveCtx, s32 itemName, s32 valueOut) {
             while (index < group->itemCount) {
                 valueBuf[0] = zero; valueBuf[1] = zero; valueBuf[2] = zero; valueBuf[3] = zero;
                 valueBuf[4] = zero; valueBuf[5] = zero; valueBuf[6] = zero; valueBuf[7] = zero;
-                if (sscanf(item, (const char *)&lbl_8055AEB4, name, (char *)(void *)valueBuf) >= 1 &&
+                if (sscanf(item, (const char *)&sItemNameValueFormat, name, (char *)(void *)valueBuf) >= 1 &&
                     stricmp(name, (const char *)itemName) == 0) {
                     if (valueOut != 0) {
                         strcpy((char *)valueOut, (char *)(void *)valueBuf);
