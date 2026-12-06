@@ -2011,7 +2011,7 @@ void fn_8016E918(void *owner) {
 
 extern f32 lbl_805619A4;
 #pragma scheduling on
-void resetRingChallengeRound(void *roundState) {
+/* Resets a ring-challenge round to idle: clears its state, timer and counters, resets the animation cues, and stops all six of its sounds. */ void resetRingChallengeRound(void *roundState) {
     /* Reset a ring-challenge round to idle: clear its state/timer/counters,
        deactivate the animation cues, and stop all six of its sounds. */
     CrushRoundState8016B964 *round = (CrushRoundState8016B964 *)roundState;
