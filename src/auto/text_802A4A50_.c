@@ -13,7 +13,7 @@ extern void PSVECCrossProduct(f32 *, f32 *, f32 *);
 extern f32 PSVECMag(f32 *);
 extern s32 fn_80287B5C(s32);
 extern f32 fn_80287BC8(f32, f32);
-extern s32 fn_8028E584(s32, f32 *, f32 *, f32, f32);
+extern s32 fn_8028E584();
 extern void fn_802C8BD0(s32);
 extern s32 canDrawParticles(s32);
 extern void endParticleDraw(void);
