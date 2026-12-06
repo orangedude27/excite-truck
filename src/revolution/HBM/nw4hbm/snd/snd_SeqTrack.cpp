@@ -286,6 +286,8 @@ void SeqTrack::FreeAllChannel() {
     mChannelList = NULL;
 }
 
+/* Channel callback registered per channel: frees the channel once it stopped or finished,
+   notifies the sequence player, then unlinks the channel from the track's channel list. */
 void SeqTrack::ChannelCallbackFunc(Channel* dropChannel, Channel::ChannelCallbackStatus status, u32 arg) {
     SeqTrack* track = reinterpret_cast<SeqTrack*>(arg);
     NW4HBMAssertPointerNonnull_Line(dropChannel, 521);
