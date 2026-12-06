@@ -58,6 +58,8 @@ template <typename charT> f32 TextWriterBase<charT>::GetLineSpace() const { retu
 
 template <typename charT> f32 TextWriterBase<charT>::GetCharSpace() const {
     NW4HBMAssertPointerValid_Line(this, 312);
+
+    // Extra spacing inserted between characters, in pixels.
     return mCharSpace;
 }
 
