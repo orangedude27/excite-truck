@@ -158,7 +158,7 @@ void fn_8000ADE0(int arg0) {
 
 int fn_80129374(int, int);
 /* Apply the given setting to both channels 0 and 1 via fn_80129374. */
-void fn_8000AE78(int arg0) {
+void applyToBothChannels(int arg0) {
     int i = 0;
     do {
         fn_80129374(i, arg0);
@@ -884,7 +884,7 @@ check:
     fn_800207B0();
     fn_801E7E48();
     updatePhysDriver();
-    ((void (*)(int))fn_8000AE78)(Sound_isActive() == 0);
+    ((void (*)(int))applyToBothChannels)(Sound_isActive() == 0);
     /* the current game mode's (sActiveGameState) per-frame callback */
     if (*(void (**)(void))((char *)sActiveGameState + 8))
         (*(void (**)(void))((char *)sActiveGameState + 8))();
