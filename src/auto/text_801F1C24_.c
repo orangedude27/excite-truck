@@ -2114,7 +2114,7 @@ extern double fn_8002EFB4(float, double);
 extern int fn_802C7A3C(float, float, float);
 extern double lbl_80562FA0;
 extern float lbl_80562FA8;
-void fn_801F4B18(void *collection, int arg1) {
+void drawFlaggedWaveModels(void *collection, int arg1) {
     // For each active entry in the collection, convert its pair of scaled values
     // into an index/result and apply a 3x4 value matrix via fn_802C70AC.
     struct LocalValues {
