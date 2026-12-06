@@ -65,7 +65,7 @@ typedef struct Unk0x18 {
     s32 unk_0x14;
 } Unk0x18;
 extern Unk0x18 lbl_8034F6B0[0x100];
-extern void fn_80010A50(f32, f32, f32, f32, s32, s32);
+extern void drawGradientQuad(f32, f32, f32, f32, s32, s32);
 extern void fn_80010B74(void);
 extern void fn_80010B7C(void);
 extern void fn_802C8BD0(s32);
@@ -1093,7 +1093,7 @@ void fn_800109E4(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     sp18 = arg0;
     sp1C = arg0;
     fn_80010B74();
-    fn_80010A50(arg1, arg2, arg3, arg4, arg0, arg0);
+    drawGradientQuad(arg1, arg2, arg3, arg4, arg0, arg0);
     fn_80010B7C();
 }
 
@@ -1107,7 +1107,7 @@ extern struct IndexList802ED748 lbl_802ED748;
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling on
-void fn_80010A50(f32 left, f32 top, f32 width, f32 height, s32 colorTop, s32 colorBottom) {
+void drawGradientQuad(f32 left, f32 top, f32 width, f32 height, s32 colorTop, s32 colorBottom) {
     /* Build four colored/textured vertices for an axis-aligned quad and submit
      * them as two triangles using the shared index list. */
     struct Frame {
@@ -1169,7 +1169,7 @@ void queueColoredQuad(s32 color, float left, float top, float width, float heigh
 #pragma dont_inline on
 #pragma scheduling invalid_target
 void *fn_80010BEC(void *arg0) {
-    /* Flush queued quad entries: replay each buffered entry through fn_80010A50
+    /* Flush queued quad entries: replay each buffered entry through drawGradientQuad
      * and reset the entry count. */
     Unk0x18 *entry;
     s32 index;
@@ -1179,7 +1179,7 @@ void *fn_80010BEC(void *arg0) {
         entry = lbl_8034F6B0;
         index = 0;
         while (index < lbl_8055D4A8) {
-            fn_80010A50(entry->unk_0x00, entry->unk_0x04, entry->unk_0x08,
+            drawGradientQuad(entry->unk_0x00, entry->unk_0x04, entry->unk_0x08,
                         entry->unk_0x0C, entry->unk_0x10, entry->unk_0x14);
             entry++;
             index++;
@@ -1802,7 +1802,7 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
 }
 #pragma scheduling invalid_target
 /* Draw everything queued for this frame: fn_80010BEC replays the quads buffered in
- * lbl_8034F6B0 through fn_80010A50 and empties that queue, then fn_802346C8 draws
+ * lbl_8034F6B0 through drawGradientQuad and empties that queue, then fn_802346C8 draws
  * the text strings queued in the font object and empties its own.  Neither reads a
  * real argument: r3 only travels from the caller through the flush into the drawer,
  * which is why decompilers show one as the other's argument. */
