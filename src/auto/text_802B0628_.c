@@ -518,7 +518,11 @@ int fn_802B127C(const void *arg0, const Vec3_802B *src) {
     return (unsigned short)(self[0x31C / 4] - 1);
 }
 
-/* Allocates/reserves 0x18 bytes from a per-index chain of pool nodes (selected from arg0's 0x934 table by arg2[2]&0x3F, or index 0 for the special case), creating a new pool entry from gBlockPoolManager when the current node is missing or full; stores the resulting buffer and size 0x18 into *outDesc, records the chain slot at arg0+0xA38 on success, and returns 1 on success, 0 on failure. */
+/* Reserves 0x18 units from the global block pool for one record: picks the chain at
+ * owner+0x934[index] (index = selector[2]&0x3F, or 0 for the mode>=4 special case),
+ * carving a fresh node from gBlockPoolManager when the head node is missing or full.
+ * On success writes {buffer, 0x18} to *outDesc, records the chain head at
+ * owner+0xA38 (later shrunk/finalized by fn_802B13F8), and returns 1; 0 on failure. */
 int reservePoolRecord(void *owner, void *outDesc, void *selector, int mode) {
     typedef struct BlockNode {
         void *data;
