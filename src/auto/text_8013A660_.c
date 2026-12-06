@@ -30,7 +30,7 @@ extern char sfdElementSuffix;
 extern int readInterpolatedSkillSpeed(void *, void *, void *, void *);
 extern int fn_8027AA48(void);
 extern void Abend_Log(char *, ...);
-extern float fn_8013AA68(void *, void *, void *, void *);
+extern float getStageElementDelta(void *, void *, void *, void *);
 extern int *getSceneState(void);
 extern int fn_80135108(void);
 extern void fn_801E879C(void);
@@ -217,8 +217,8 @@ extern "C" void getContestSkillSpeed(float *skill_speed, int *entry) {
     }
 
     if (fn_8027AA48() == 0) {
-        skill_speed[0] += fn_8013AA68(*(void **)((char *)contest_rec + 0x20), &srdElementSuffix, strings + AI_STR_CONTEST_TABLE, entry);
-        skill_speed[1] += fn_8013AA68(*(void **)((char *)contest_rec + 0x20), &sfdElementSuffix, strings + AI_STR_CONTEST_TABLE, entry);
+        skill_speed[0] += getStageElementDelta(*(void **)((char *)contest_rec + 0x20), &srdElementSuffix, strings + AI_STR_CONTEST_TABLE, entry);
+        skill_speed[1] += getStageElementDelta(*(void **)((char *)contest_rec + 0x20), &sfdElementSuffix, strings + AI_STR_CONTEST_TABLE, entry);
     }
 }
 #pragma pop
@@ -252,7 +252,7 @@ extern void fn_8013A7E8(unkVtable **, char *, char *);
 extern float fn_8013A90C(void *, int, int, float);
 extern void fn_8013B6C0(int *, float *, int);
 extern char lbl_8032C264[];
-float fn_8013AA68(void *, void *, void *, void *);
+float getStageElementDelta(void *, void *, void *, void *);
 #pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" void fn_8013AC2C(int *__restrict arg0) {
@@ -547,7 +547,7 @@ float fn_8013B744(int index) {
 
 #pragma push
 #pragma processor 750
-float fn_8013AA68(void *table, void *elementSuffix, void *ownerName, void *raceEntry) {
+float getStageElementDelta(void *table, void *elementSuffix, void *ownerName, void *raceEntry) {
     /* Return the difficulty-interpolated value of elementSuffix in table at the race stage from raceEntry, or 0.0 if that element is absent. */
     int rowIndex;
     float fraction;
