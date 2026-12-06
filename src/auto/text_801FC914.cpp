@@ -1179,7 +1179,7 @@ extern "C" void fn_801FE3B8(void *container, void *arg1) {
     *(int *)((char *)container + 0x34) = count + 1;
 }
 
-extern "C" void fn_801FEB58(void*);
+extern "C" void spawnDroneFromPool(void*);
 extern "C" float lbl_80558DC4;
 #pragma push
 #pragma processor 750
@@ -1193,7 +1193,7 @@ extern "C" void fn_801FE448(void *spawners) {
     #define kSpawnDeltaEpsilon lbl_80558DC4
     #define kSpawnZero lbl_80563034
     #define getDeltaTime fn_801E7E24
-    #define spawnFromPool fn_801FEB58
+    #define spawnFromPool spawnDroneFromPool
     #define randomInRange randFloatInRange
     float deltaTime = getDeltaTime();
     /* Advances each spawner's countdown by the frame delta; when a countdown
@@ -1481,7 +1481,7 @@ extern "C" int stricmp(const char*, const char*);
 extern "C" int fn_80129D18(int, int = 0);
 void initSpawnedDrone(void*, void*);
 void fn_801FD024(void*, void*);
-extern "C" void fn_801FEB58(void *poolName) {
+extern "C" void spawnDroneFromPool(void *poolName) {
     // Find the named pool entry in the global pool table (s_dronePoolTable), pick a
     // random free object from it, move that object to the used list, and initialize it.
     char *base = (char *)s_dronePoolTable;
