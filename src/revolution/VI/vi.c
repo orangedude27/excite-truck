@@ -66,8 +66,8 @@ u32 lbl_8055DB40;
 u32 lbl_8055DB44;
 u32 lbl_8055DB48;
 u32 lbl_8055DB4C;
-u32 lbl_8055DB50;
-u32 lbl_8055DB54;
+volatile u32 lbl_8055DB50;
+volatile u32 lbl_8055DB54;
 VIPositionCallback lbl_8055DB58;
 s16 lbl_8055DB5C;
 s16 lbl_8055DB5E;
@@ -341,292 +341,363 @@ void fn_8005CB70(void);
 extern u32 lbl_8037B5B0;
 
 #pragma dont_inline on
-void fn_80058A60(s16 intr, OSContext *context) {
-    register u16 *regBase asm("r30") = regs;
-    register OSContext *ctx asm("r28") = context;
-    register u16 *regLoop asm("r26") = regs;
-    register u8 *mmio asm("r27");
-    register s32 negOne asm("r31");
-    OSContext exceptionContext;
-    BOOL intr1;
-    s16 spA;
-    s16 sp8;
-    s32 *var_r3;
-    s32 temp_r26;
-    s32 temp_r26_3;
-    s32 temp_r3_6;
-    s32 temp_r4;
-    s32 var_ctr;
-    s32 var_r4_3;
-    s32 var_r6;
-    s32 var_r6_2;
-    u16 temp_r3;
-    u16 temp_r3_2;
-    u16 temp_r3_3;
-    u16 temp_r3_4;
-    u16 temp_r3_5;
-    u32 temp_r26_2;
-    u32 temp_r4_2;
-    u32 temp_r5;
-    u32 temp_r6;
-    u32 temp_r6_2;
-    u32 var_r29;
-    u32 var_r4;
-    u32 var_r4_2;
-    u32 var_r7;
-    u64 temp_r3_7;
-    u64 temp_ret;
-    void *temp_r3_8;
-    void *temp_r3_9;
-    void *temp_r6_3;
-    SomeVIStruct *hv = (SomeVIStruct *)(regBase + 0x78 / 2);
-    temp_r3 = *(u16 *)0xCC002030;
-    var_r6 = 0;
-    if (temp_r3 & 0x8000) {
-        var_r6 |= 1;
-        *(u16 *)0xCC002030 = temp_r3 & 0x7FFF;
-    }
-    temp_r3_2 = *(u16 *)0xCC002034;
-    if (temp_r3_2 & 0x8000) {
-        var_r6 |= 2;
-        *(u16 *)0xCC002034 = temp_r3_2 & 0x7FFF;
-    }
-    temp_r3_3 = *(u16 *)0xCC002038;
-    if (temp_r3_3 & 0x8000) {
-        var_r6 |= 4;
-        *(u16 *)0xCC002038 = temp_r3_3 & 0x7FFF;
-    }
-    temp_r3_4 = *(u16 *)0xCC00203C;
-    if (temp_r3_4 & 0x8000) {
-        var_r6 |= 8;
-        *(u16 *)0xCC00203C = temp_r3_4 & 0x7FFF;
-    }
-    if ((var_r6 & 4) || (var_r6 & 8)) {
-        OSClearContext(&exceptionContext);
-        OSSetCurrentContext(&exceptionContext);
-        if (lbl_8055DB58 != NULL) {
-            var_r4 = *(volatile u16 *)0xCC00202C & 0x7FF;
-            do {
-                temp_r3 = *(volatile u16 *)0xCC00202E & 0x7FF;
-                temp_r6 = var_r4;
-                var_r4 = *(volatile u16 *)0xCC00202C & 0x7FF;
-            } while (temp_r6 != var_r4);
-            __VIDisplayPositionToXY(temp_r3, var_r4, &spA, &sp8);
-            lbl_8055DB58(spA, sp8);
-        }
-        OSClearContext(&exceptionContext);
-        OSSetCurrentContext(ctx);
-        return;
-    }
-    temp_r4 = lbl_8055DBD0;
-    lbl_8055DBD0 = temp_r4 + 1;
+void fn_80058A60(s16 intr, OSContext *context)
+{
+  register u16 *regBase asm("r30") = regs;
+  register OSContext *ctx asm("r28") = context;
+  register u16 *regLoop asm("r26");
+  register u8 *mmio asm("r27");
+  register s32 negOne asm("r31");
+  OSContext exceptionContext;
+  BOOL intr1;
+  s16 spA;
+  s16 sp8;
+  s32 *var_r3;
+  s32 temp_r26;
+  s32 temp_r26_3;
+  s32 temp_r3_6;
+  s32 temp_r4;
+  s32 var_ctr;
+  s32 var_r4_3;
+  s32 var_r6;
+  s32 var_r6_2;
+  u16 temp_r3;
+  u16 temp_r3_2;
+  u16 temp_r3_3;
+  u16 temp_r3_4;
+  u16 temp_r3_5;
+  u32 temp_r26_2;
+  u32 temp_r4_2;
+  u32 temp_r5;
+  u32 temp_r6;
+  u32 temp_r6_2;
+  u32 var_r29;
+  u32 var_r4;
+  u32 var_r4_2;
+  u32 var_r7;
+  u64 temp_r3_7;
+  u64 temp_ret;
+  void *temp_r3_8;
+  void *temp_r3_9;
+  void *temp_r6_3;
+  SomeVIStruct *hv = (SomeVIStruct *) (regBase + (0x78 / 2));
+  temp_r3 = *((u16 *) 0xCC002030);
+  var_r6 = 0;
+  if (temp_r3 & 0x8000)
+  {
+    var_r6 |= 1;
+    *((u16 *) 0xCC002030) = temp_r3 & 0x7FFF;
+  }
+  temp_r3_2 = *((u16 *) 0xCC002034);
+  if (temp_r3_2 & 0x8000)
+  {
+    var_r6 |= 2;
+    *((u16 *) 0xCC002034) = temp_r3_2 & 0x7FFF;
+  }
+  temp_r3_3 = *((u16 *) 0xCC002038);
+  if (temp_r3_3 & 0x8000)
+  {
+    var_r6 |= 4;
+    *((u16 *) 0xCC002038) = temp_r3_3 & 0x7FFF;
+  }
+  temp_r3_4 = *((u16 *) 0xCC00203C);
+  if (temp_r3_4 & 0x8000)
+  {
+    var_r6 |= 8;
+    *((u16 *) 0xCC00203C) = temp_r3_4 & 0x7FFF;
+  }
+  if ((var_r6 & 4) || (var_r6 & 8))
+  {
     OSClearContext(&exceptionContext);
     OSSetCurrentContext(&exceptionContext);
-    if (( lbl_8055DBAC) != NULL) {
-        lbl_8055DBAC(lbl_8055DBD0);
+    if (lbl_8055DB58 != NULL)
+    {
+      var_r4 = (*((volatile u16 *) 0xCC00202C)) & 0x7FF;
+      do
+      {
+        temp_r3 = (*((volatile u16 *) 0xCC00202E)) & 0x7FF;
+        temp_r6 = var_r4;
+        var_r4 = (*((volatile u16 *) 0xCC00202C)) & 0x7FF;
+      }
+      while (temp_r6 != var_r4);
+      __VIDisplayPositionToXY(temp_r3, var_r4, &spA, &sp8);
+      lbl_8055DB58(spA, sp8);
     }
-    if ((s32) lbl_8055DB40 != 0) {
-        var_r4_2 = *(volatile u16 *)0xCC00202C & 0x7FF;
-        do {
-            temp_r5 = var_r4_2;
-            var_r4_2 = *(volatile u16 *)0xCC00202C & 0x7FF;
-        } while (temp_r5 != var_r4_2);
-        if ((var_r4_2 != 1) && (var_r4_2 != (u32) (((u16) lbl_8055DBA0->nhlines >> 1U) + 1))) {
-            lbl_8055DB3C += 1;
-        }
-    }
-    if ((s32) lbl_8055DBCC != 0) {
-        if ((u32) lbl_8055DB70 == 1U) {
-            var_r7 = *(volatile u16 *)0xCC00202C & 0x7FF;
-            do {
-                temp_r5 = *(volatile u16 *)0xCC00202E & 0x7FF;
-                temp_r6_2 = var_r7;
-                var_r7 = *(volatile u16 *)0xCC00202C & 0x7FF;
-            } while (temp_r6_2 != var_r7);
-            temp_r3_5 = lbl_8055DBA0->nhlines;
-            if (((u32) (temp_r3_5 << __cntlzw(temp_r3_5 ^ (((var_r7 - 1) * 2) + ((temp_r5 - 1) / (u16) lbl_8055DBA0->hlw)))) >> 0x1FU) != 0) {
-                goto block_28;
-            }
-            var_r6_2 = 0;
-        } else {
-block_28:
-            regLoop = regBase;
-            negOne = -1;
-            mmio = (u8 *)0xCC000000;
-            while (lbl_8055DB78 != 0) {
-                var_r4_3 = cntlzd(lbl_8055DB78);
-                temp_r3_6 = var_r4_3 * 2;
-                temp_r6_3 = (void*)(mmio + temp_r3_6);
-                *(volatile u16*)(mmio + 0x2000 + temp_r3_6) = regLoop[var_r4_3];
-                temp_ret = fn_8002FD30(0, 1, 0x3F - var_r4_3, temp_r6_3);
-                lbl_8055DB78 &= ~((u64)1 << (63 - var_r4_3));
-            }
-            temp_r3_8 = hv;
-            var_r6_2 = 1;
-            lbl_8055DB70 = 0U;
-            lbl_8055DBA0 = hv->timing;
-            CurrTvMode = hv->tv;
-            lbl_8055DB94 = lbl_8055DB98;
-        }
-        if (var_r6_2 != 0) {
-            lbl_8055DBCC = 0;
-            SIRefreshSamplingRate();
-        }
-    }
-    intr1 = OSDisableInterrupts();
-    temp_r26 = *(volatile u16 *)0xCC00206E & 3;
-    OSRestoreInterrupts(intr1);
-    temp_r26_2 = temp_r26 & 1;
-    if (temp_r26_2 != (u32) lbl_80558F9C) {
-        __VISetYUVSEL(temp_r26_2);
-    }
-    lbl_80558F9C = temp_r26_2;
-    intr1 = OSDisableInterrupts();
-    switch (CurrTvMode) {
-    case 0:
-    case 3:
-    case 6:
-    case 7:
-        var_r29 = 0;
-        break;
-    case 1:
-    case 4:
-        var_r29 = 1;
-        break;
-    case 2:
-    case 5:
-        var_r29 = CurrTvMode;
-        break;
-    }
-    OSRestoreInterrupts(intr1);
-    if (var_r29 != (u32) lbl_80558FA0) {
-        if (var_r29 == 5) {
-            fn_8005BAEC(1);
-        } else {
-            fn_8005BAEC(0);
-        }
-        if ((s32) var_r29 != 1) {
-            lbl_8055DB48 = 0x4650U;
-            lbl_8055DB4C = 0x1A5E0U;
-        } else {
-            lbl_8055DB48 = 0x3A98U;
-            lbl_8055DB4C = 0x15F90U;
-        }
-        lbl_8055DB50 = 0U;
-        lbl_8055DB54 = 0U;
-    }
-    lbl_80558FA0 = var_r29;
-    if ((s32) lbl_8055DBC8 != 0) {
-loop_79:
-        if ((s32) lbl_8055DBE0 != 0) {
-            temp_r26_3 = 1 << (0x1F - __cntlzw(lbl_8055DBE0));
-            switch (temp_r26_3) {
-            case 0x1:
-                __VISetCGMS();
-                break;
-            case 0x2:
-                __VISetWSS();
-                break;
-            case 0x4:
-                __VISetClosedCaption();
-                break;
-            case 0x8:
-                __VISetMacrovision();
-                break;
-            case 0x10:
-                fn_8005CB70();
-                break;
-            case 0x20:
-                __VISetTrapFilter();
-                break;
-            case 0x40:
-                __VISetRGBOverDrive();
-                break;
-            }
-            lbl_8055DBE0 &= ~temp_r26_3;
-            goto loop_79;
-        }
-        lbl_8055DBC8 = 0;
-    }
-    if (( lbl_8055DBA8) != NULL) {
-        OSClearContext(&exceptionContext);
-        lbl_8055DBA8(lbl_8055DBD0);
-    }
-    OSWakeupThread(&lbl_8055DBB0);
     OSClearContext(&exceptionContext);
     OSSetCurrentContext(ctx);
-    if (((s32) lbl_8055DB44 == 1) && (__OSSetVIForceDimming(0, 0, 0) == 1)) {
-        lbl_8055DB44 = 0;
-        lbl_8055DB50 = 0U;
+    return;
+  }
+  temp_r4 = lbl_8055DBD0;
+  lbl_8055DBD0 = temp_r4 + 1;
+  OSClearContext(&exceptionContext);
+  OSSetCurrentContext(&exceptionContext);
+  if (lbl_8055DBAC != NULL)
+  {
+    lbl_8055DBAC(lbl_8055DBD0);
+  }
+  if (((s32) lbl_8055DB40) != 0)
+  {
+    var_r4_2 = (*((volatile u16 *) 0xCC00202C)) & 0x7FF;
+    do
+    {
+      var_r7 = var_r4_2;
+      var_r4_2 = (*((volatile u16 *) 0xCC00202C)) & 0x7FF;
     }
-    var_r3 = (s32*)((u8*)hv + 0x58);
-    var_ctr = 0xA;
-loop_87:
-    if ((s32) *var_r3 == 0) {
-        ((s32*)((u8*)hv + 0x58))[0] = 0;
-    } else {
-        var_r3 += 1;
-        var_ctr -= 1;
-        if (var_ctr != 0) {
-            goto loop_87;
+    while (var_r7 != var_r4_2);
+    if ((var_r4_2 != 1) && (var_r4_2 != (((u32) lbl_8055DBA0->nhlines >> 1) + 1)))
+    {
+      lbl_8055DB3C += 1;
+    }
+  }
+  if (((s32) lbl_8055DBCC) != 0)
+  {
+    if (((u32) lbl_8055DB70) == 1U)
+    {
+      var_r7 = (*((volatile u16 *) 0xCC00202C)) & 0x7FF;
+      do
+      {
+        temp_r5 = (*((volatile u16 *) 0xCC00202E)) & 0x7FF;
+        temp_r6_2 = var_r7;
+        var_r7 = (*((volatile u16 *) 0xCC00202C)) & 0x7FF;
+      }
+      while (var_r7 != temp_r6_2);
+      temp_r3_5 = lbl_8055DBA0->nhlines;
+      if ((((u32) (temp_r3_5 << __cntlzw(temp_r3_5 ^ (((var_r7 - 1) * 2) + ((temp_r5 - 1) / ((u16) lbl_8055DBA0->hlw)))))) >> 0x1FU) != 0)
+      {
+        goto block_28;
+      }
+      var_r6_2 = 0;
+    }
+    else
+    {
+      block_28:
+      regLoop = regBase;
+      negOne = -1;
+      mmio = (u8 *) 0xCC000000;
+      while (lbl_8055DB78 != 0)
+      {
+        u32 hi = lbl_8055DB78 >> 32;
+        u32 lo = lbl_8055DB78 & 0xFFFFFFFF;
+        var_r4_3 = __cntlzw(hi);
+        if (var_r4_3 >= 32) {
+          var_r4_3 = __cntlzw(lo) + 32;
         }
+        *((volatile u16 *) ((mmio + 0x2000) + var_r4_3 * 2)) = regLoop[var_r4_3];
+        lbl_8055DB78 &= ~(((u64) 1) << (63 - var_r4_3));
+      }
+
+      temp_r3_8 = hv;
+      var_r6_2 = 1;
+      lbl_8055DBA0 = hv->timing;
+      CurrTvMode = hv->tv;
+      lbl_8055DB70 = 0U;
+      lbl_8055DB94 = lbl_8055DB98;
     }
-    if (((s32) lbl_8055DBBC != 0) && ((s32) lbl_8055DBB8 != 0) && (((s32*)((u8*)hv + 0x58))[0] != 0)) {
-        if (((s32) lbl_8055DBC4 == 1) && ((u32) lbl_8055DB50 < (u32)negOne)) {
-            lbl_8055DB50 += 1;
-        }
-        if (((s32) lbl_8055DBC0 == 1) && ((u32) lbl_8055DB54 < (u32)negOne)) {
-            lbl_8055DB54 += 1;
-        }
-    } else {
-        if ((u32) lbl_8055DB50 >= (u32) lbl_8055DB48) {
-            lbl_8055DB8C = 1;
-        }
-        if ((u32) lbl_8055DB54 >= (u32) lbl_8055DB4C) {
-            fn_80039CE0();
-        }
-        lbl_8055DB50 = 0U;
-        lbl_8055DB54 = 0U;
+    if (var_r6_2 != 0)
+    {
+      lbl_8055DBCC = 0;
+      SIRefreshSamplingRate();
     }
-    if ((s32) lbl_80558FA4 != (s32) lbl_8055DBC4) {
-        if (((s32) lbl_8055DBC4 == 0) && ((u32) lbl_8055DB50 >= (u32) lbl_8055DB48)) {
-            lbl_8055DB8C = 1;
-        }
-        lbl_8055DB50 = 0U;
+  }
+  intr1 = OSDisableInterrupts();
+  temp_r26_3 = *((volatile u16 *) 0xCC00206E);
+  temp_r26 = temp_r26_3 & 3;
+  temp_r26_2 = temp_r26 & 1;
+  OSRestoreInterrupts(intr1);
+  if (temp_r26_2 != ((u32) lbl_80558F9C))
+  {
+    __VISetYUVSEL(temp_r26_2);
+  }
+  lbl_80558F9C = temp_r26_2;
+  intr1 = OSDisableInterrupts();
+  switch (CurrTvMode)
+  {
+    case 0:
+
+    case 3:
+
+    case 6:
+
+    case 7:
+      var_r29 = 0;
+      break;
+
+    case 1:
+
+    case 4:
+      var_r29 = 1;
+      break;
+
+    case 2:
+
+    case 5:
+      var_r29 = CurrTvMode;
+      break;
+
+  }
+
+  OSRestoreInterrupts(intr1);
+  if (var_r29 != ((u32) lbl_80558FA0))
+  {
+    if (var_r29 == 5)
+    {
+      __VISetFilter4EURGB60(1);
     }
-    if ((u32) lbl_8055DB50 == (u32) lbl_8055DB48) {
-        lbl_8055DB88 = 1;
+    else
+    {
+      __VISetFilter4EURGB60(0);
     }
-    if (((s32) lbl_8055DB8C != 0) && (__OSSetVIForceDimming(0, 2, 2) == 1)) {
-        lbl_8055DB8C = 0;
+    if (((s32) var_r29) == 1)
+    {
+      lbl_8055DB48 = 0x3A98U;
+      lbl_8055DB4C = 0x15F90U;
     }
-    if (((s32) lbl_8055DB88 != 0) && (__OSSetVIForceDimming(1, 2, 2) == 1)) {
-        lbl_8055DB88 = 0;
+    else
+    {
+      lbl_8055DB48 = 0x4650U;
+      lbl_8055DB4C = 0x1A5E0U;
     }
-    if ((s32) lbl_80558FA8 != (s32) lbl_8055DBC0) {
-        if (((s32) lbl_8055DBC0 == 0) && ((u32) lbl_8055DB54 >= (u32) lbl_8055DB4C)) {
-            fn_80039CE0();
-        }
-        lbl_8055DB54 = 0U;
+    lbl_8055DB50 = 0U;
+    lbl_8055DB54 = 0U;
+  }
+  lbl_80558FA0 = var_r29;
+  if (((s32) lbl_8055DBC8) != 0)
+  {
+    while (((s32) lbl_8055DBE0) != 0)
+    {
+      temp_r26_3 = 1 << (0x1F - __cntlzw(lbl_8055DBE0));
+      switch (temp_r26_3)
+      {
+        case 0x1:
+          __VISetCGMS();
+          break;
+
+        case 0x2:
+          __VISetWSS();
+          break;
+
+        case 0x4:
+          __VISetClosedCaption();
+          break;
+
+        case 0x8:
+          __VISetMacrovision();
+          break;
+
+        case 0x10:
+          __VISetGamma();
+          break;
+
+        case 0x20:
+          __VISetTrapFilter();
+          break;
+
+        case 0x40:
+          __VISetRGBOverDrive();
+          break;
+
+      }
+
+      lbl_8055DBE0 &= ~temp_r26_3;
     }
-    if ((u32) lbl_8055DB54 == (u32) lbl_8055DB4C) {
-        fn_80039CD8(&lbl_8037B5B0, 0);
+
+    lbl_8055DBC8 = 0;
+  }
+  if (lbl_8055DBA8 != NULL)
+  {
+    OSClearContext(&exceptionContext);
+    lbl_8055DBA8(lbl_8055DBD0);
+  }
+  OSWakeupThread(&lbl_8055DBB0);
+  OSClearContext(&exceptionContext);
+  OSSetCurrentContext(ctx);
+  if ((((s32) lbl_8055DB44) == 1) && (__OSSetVIForceDimming(0, 0, 0) == 1))
+  {
+    lbl_8055DB44 = 0;
+    lbl_8055DB50 = 0U;
+  }
+  var_r3 = (s32 *) (((u8 *) hv) + 0x58);
+  for (var_ctr = 0xA; var_ctr != 0; var_ctr--)
+  {
+    if (((s32) (*var_r3)) == 0)
+    {
+      ((s32 *) (((u8 *) hv) + 0x58))[0] = 0;
+      break;
     }
-    temp_r3_9 = (s32*)((u8*)hv + 0x58);
-    lbl_8055DBBC = 1;
-    lbl_8055DBB8 = 1;
-    ((s32*)temp_r3_9)[0] = 1;
-    ((s32*)temp_r3_9)[1] = 1;
-    ((s32*)temp_r3_9)[2] = 1;
-    ((s32*)temp_r3_9)[3] = 1;
-    ((s32*)temp_r3_9)[4] = 1;
-    ((s32*)temp_r3_9)[5] = 1;
-    ((s32*)temp_r3_9)[6] = 1;
-    ((s32*)temp_r3_9)[7] = 1;
-    ((s32*)temp_r3_9)[8] = 1;
-    ((s32*)temp_r3_9)[9] = 1;
-    lbl_80558FA4 = lbl_8055DBC4;
-    lbl_80558FA8 = lbl_8055DBC0;
+    var_r3 += 1;
+  }
+
+  if (((((s32) lbl_8055DBBC) != 0) && (((s32) lbl_8055DBB8) != 0)) && (((s32 *) (((u8 *) hv) + 0x58))[0] != 0))
+  {
+    if ((((s32) lbl_8055DBC4) == 1) && (((u32) lbl_8055DB50) < ((u32) negOne)))
+    {
+      lbl_8055DB50 += 1;
+    }
+    if ((((s32) lbl_8055DBC0) == 1) && (((u32) lbl_8055DB54) < ((u32) negOne)))
+    {
+      lbl_8055DB54 += 1;
+    }
+  }
+  else
+  {
+    if (((u32) lbl_8055DB50) >= ((u32) lbl_8055DB48))
+    {
+      lbl_8055DB8C = 1;
+    }
+    if (((u32) lbl_8055DB54) >= ((u32) lbl_8055DB4C))
+    {
+      __DVDRestartMotor();
+    }
+    lbl_8055DB50 = 0U;
+    lbl_8055DB54 = 0U;
+  }
+  if (((s32) lbl_8055DBC4) != ((s32) lbl_80558FA4))
+  {
+    if ((((s32) lbl_8055DBC4) == 0) && (((u32) lbl_8055DB50) >= ((u32) lbl_8055DB48)))
+    {
+      lbl_8055DB8C = 1;
+    }
+    lbl_8055DB50 = 0U;
+  }
+  if (((u32) lbl_8055DB50) == ((u32) lbl_8055DB48))
+  {
+    lbl_8055DB88 = 1;
+  }
+  if ((((s32) lbl_8055DB8C) != 0) && (__OSSetVIForceDimming(0, 2, 2) == 1))
+  {
+    lbl_8055DB8C = 0;
+  }
+  if ((((s32) lbl_8055DB88) != 0) && (__OSSetVIForceDimming(1, 2, 2) == 1))
+  {
+    lbl_8055DB88 = 0;
+  }
+  if (((s32) lbl_80558FA8) != ((s32) lbl_8055DBC0))
+  {
+    if ((((s32) lbl_8055DBC0) == 0) && (((u32) lbl_8055DB54) >= ((u32) lbl_8055DB4C)))
+    {
+      __DVDRestartMotor();
+    }
+    lbl_8055DB54 = 0U;
+  }
+  if (((u32) lbl_8055DB54) == ((u32) lbl_8055DB4C))
+  {
+    __DVDStopMotorAsync((void *)&lbl_8037B5B0, 0);
+  }
+  temp_r3_9 = (s32 *) (((u8 *) hv) + 0x58);
+  lbl_8055DBBC = 1;
+  lbl_8055DBB8 = 1;
+  ((s32 *) temp_r3_9)[0] = 1;
+  ((s32 *) temp_r3_9)[1] = 1;
+  ((s32 *) temp_r3_9)[2] = 1;
+  ((s32 *) temp_r3_9)[3] = 1;
+  ((s32 *) temp_r3_9)[4] = 1;
+  ((s32 *) temp_r3_9)[5] = 1;
+  ((s32 *) temp_r3_9)[6] = 1;
+  ((s32 *) temp_r3_9)[7] = 1;
+  ((s32 *) temp_r3_9)[8] = 1;
+  ((s32 *) temp_r3_9)[9] = 1;
+  lbl_80558FA4 = lbl_8055DBC4;
+  lbl_80558FA8 = lbl_8055DBC0;
 }
 #pragma dont_inline reset
 
