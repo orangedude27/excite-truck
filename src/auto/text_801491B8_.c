@@ -168,7 +168,7 @@ extern s32 lbl_8055E238;
 extern s32 lbl_8055E23C;
 extern s32 fn_80179650(void);
 extern s32 GetRacerCount(void);
-extern s32 fn_801E86F8(s32);
+extern s32 getPlayerConfigLong(s32);
 extern s32 GetPlayerCarIndex(s32);
 extern s32 fn_8014CA48(s32, s32, s32);
 extern s32 fn_8014AFD4(void *, void *, s32);
@@ -3427,7 +3427,7 @@ extern "C" s32 fn_80151984(void *arg0, s32 arg1, s32 arg2) {
         entryCount = GetRacerCount();
         objectIter = (u8 *)arg0;
         for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
-            if (*((u8 *)arg0 + fn_801E86F8(entryIndex) * 0xC0 + 0xA84) != 0 || entryCount > 1) {
+            if (*((u8 *)arg0 + getPlayerConfigLong(entryIndex) * 0xC0 + 0xA84) != 0 || entryCount > 1) {
                 *(s32 *)(objectIter + 0x454) = 4;
             } else if (*(s32 *)(objectIter + 0x454) == 2) {
                 *(objectIter + 0x460) = 1;
@@ -4104,7 +4104,7 @@ void fn_801539C0(s32 owner, s32 playerIndex) {
 
 extern s32 fn_80179650(void);
 extern s32 GetRacerCount(void);
-extern s32 fn_801E86F8(s32);
+extern s32 getPlayerConfigLong(s32);
 extern s32 GetPlayerCarIndex(s32);
 extern s32 fn_8014CA48(s32,s32,s32);
 extern s32 fn_8014AFD4(void *, void *, s32);
@@ -4121,7 +4121,7 @@ s32 fn_80153A38(void *base) {
 
     fn_80179650();
     for (i = 0; i < GetRacerCount(); i++) {
-        if (*(u8 *)((u8 *)base + fn_801E86F8(i) * 0xC0 + 0xA84) == 0 &&
+        if (*(u8 *)((u8 *)base + getPlayerConfigLong(i) * 0xC0 + 0xA84) == 0 &&
             *(s32 *)((u8 *)base + i * 0x240 + 0x454) != 2) {
             return 0;
         }
@@ -4171,7 +4171,7 @@ u32 fn_80153AC8(void) {
     u8 *base = (u8 *)arg0;
     Dummy *obj = (Dummy *)arg0;
     s32 count = fn_80179650();
-    u8 *entry = base + fn_801E86F8(arg1) * 0xC0;
+    u8 *entry = base + getPlayerConfigLong(arg1) * 0xC0;
     u8 *target = entry + 0x9E4;
     if (entry[0xA84] == 0) {
         u8 *entry2 = base + GetPlayerCarIndex(arg1) * 0xC0;
@@ -4233,7 +4233,7 @@ extern "C" void fn_80153C44(void *self, s32 id) {
             any = (any | obj->method(GetPlayerCarIndex(i))) != 0;
         }
         if (any != 0) {
-            fn_8014D918((char *)self + fn_801E86F8(id) * 0xC0 + 0x9E4, lbl_8055E240, id);
+            fn_8014D918((char *)self + getPlayerConfigLong(id) * 0xC0 + 0x9E4, lbl_8055E240, id);
         }
     }
 }
@@ -5693,17 +5693,17 @@ extern "C" void fn_8014FC8C(s32 arg0) {
                     sp24 = avg2;
                     if (n > 0) {
                         f32 maxv = lbl_80561648;
-                        unsigned ctr = n;
+                        u32 ctr = n;
                         do {
                             f32 dy = *(f32 *)(p + 4) - avg2;
                             f32 dx = *(f32 *)p - avg1;
                             sp1C = dy;
                             sp18 = dx;
                             f32 dist = dx * dx + dy * dy;
-                            if (!(dist < maxv)) maxv = (unsigned)dist;
+                            if (!(maxv > dist)) maxv = dist;
                             p += 8;
                             ctr--;
-                        } while (ctr != 0);
+                        } while (ctr);
                         f1v = maxv;
                     } else f1v = lbl_80561648;
                 }
@@ -5712,8 +5712,8 @@ extern "C" void fn_8014FC8C(s32 arg0) {
                 f32 rad = (f32)fn_8002F234();
                 f32 diag = fn_801EA0E8(sp20, sp24);
                 sp34 = diag;
-                sp38 = sp24;
                 sp30 = sp20;
+                sp38 = sp24;
                 void *alloc = (void *)operatorNew(0x14, &lbl_80559F40);
                 if (alloc != 0) {
                     *(f32 *)alloc = sp30;

@@ -577,7 +577,7 @@ if (var_r31 < 2) goto __repair_rows;
 #pragma push
 #pragma processor 750
 void fn_802AAC80(void *arg0, void *arg1, float farg0) {
-    /* Update object m_value (+0xF0): after fn_801E86F8(0), ramp toward 1.0 (lbl_805649FC)
+    /* Update object m_value (+0xF0): after getPlayerConfigLong(0), ramp toward 1.0 (lbl_805649FC)
        when m_flag (+0xEC) is set (and clear it), toward 0.0 (lbl_805649F0) when
        state m_condition (+0x118) is clear, else set to 0.0; force 0.0 if state m_flags & 8. */
     struct Object {
@@ -592,13 +592,13 @@ void fn_802AAC80(void *arg0, void *arg1, float farg0) {
         unsigned char pad1[0xAC];
         unsigned char m_condition;
     };
-    extern void fn_801E86F8(int);
+    extern void getPlayerConfigLong(int);
     extern float lbl_805649F0, lbl_805649FC, lbl_80564A04;
     struct Object *object = (struct Object *)arg0;
     struct State *state = (struct State *)arg1;
     volatile unsigned char *triggerFlag = &object->m_flag;
     volatile float *currentValue = &object->m_value;
-    fn_801E86F8(0);
+    getPlayerConfigLong(0);
     if (*triggerFlag) {
         float limit, current, delta, step;
         step = *(volatile float *)&lbl_80564A04;

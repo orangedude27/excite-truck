@@ -839,7 +839,7 @@ void fn_801E86E8(long subjectIndex, long playerIndex) {
 #undef CurrentPlayerIndex
 }
 
-long fn_801E86F8(long playerIndex) {
+long getPlayerConfigLong(long playerIndex) {
 #define CurrentPlayerIndex lbl_8055AF0C /* -1 sentinel: use the current player */
 #define sPlayerConfigs lbl_8055EB04 /* array of 0xE0-byte per-player camera/viewport configs */
     /* Return the per-player long at +0x384 of the config block (negative index means current player). */

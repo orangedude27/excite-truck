@@ -644,9 +644,9 @@ event_50:
     goto done;
 
 event_124:
-    selection = fn_801E86F8(playerIndex);
+    selection = getPlayerConfigLong(playerIndex);
     if (selection != -1) {
-        selection = fn_801E86F8(playerIndex);
+        selection = getPlayerConfigLong(playerIndex);
         fn_801E86E8(selection, playerIndex);
     }
     goto done;
@@ -672,7 +672,7 @@ extern int fn_801E7DF0(int);
 extern int fn_801E7E04(int, int);
 extern int GetRacerCount(void);
 extern int pollSlotConfigChange(int, int *, int *);
-extern int fn_801E86F8(int);
+extern int getPlayerConfigLong(int);
 extern void *fn_801EA9A0(void);
 /* Polls per-slot controller/input events and dispatches them: acknowledges type 0/3
  * changes (updating slot state or cycling a config entry in sPlayerRecords when the
@@ -692,7 +692,7 @@ loop:
     if (pollSlotConfigChange(slot, &eventType, &eventParam) != 0) {
         switch (eventType) {
         case 3:
-            fn_801E86F8(slot);
+            getPlayerConfigLong(slot);
             if (*(int *)((char *)fn_801EA9A0() + 0x30) != 3) {
                 if (fn_801E7DF0(slot) != 0)
                     fn_801E7E04(slot, 0);
@@ -701,7 +701,7 @@ loop:
             }
             break;
         case 0:
-            fn_801E86F8(slot);
+            getPlayerConfigLong(slot);
             if (*(int *)((char *)fn_801EA9A0() + 0x30) != 3)
                 handleSettingCommand(slot, 0, (int)slotData);
             break;

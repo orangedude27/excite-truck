@@ -59,7 +59,7 @@ extern void fn_801CEFD4(s32);
 extern void fn_80137C74(void);
 extern s32 __AXGetStackHead_80137CFC(s32);
 extern void fn_80129AEC(void);
-extern void *fn_801E86F8(s32);
+extern void *getPlayerConfigLong(s32);
 extern void *createSaveObject(void *);
 extern s32 KERNEL_GetTimeMs(void);
 extern void fn_80176A00(s32);
@@ -774,7 +774,7 @@ void fn_80009534(void) {
     fn_80137C74();
     __AXGetStackHead_80137CFC(0);
     fn_80129AEC();
-    p14 = fn_801E86F8(0);
+    p14 = getPlayerConfigLong(0);
     lbl_8055D374 = createSaveObject(p24 + 0x258);
     var15 = 1;
     lbl_8055D36D = var15;

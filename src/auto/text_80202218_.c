@@ -288,7 +288,7 @@ void fn_80202718(int arg0) {
     extern unsigned char lbl_8055ECD8;
     extern void *DrawList_getCurrentMatrix(void);
     extern int fn_801E85B4(void);
-    extern void fn_801E86F8(int);
+    extern void getPlayerConfigLong(int);
     extern void *fn_801EA9A0(void);
     extern void fn_801DCEF0(void);
     extern int modPoolGetLoadedModelId(int);
@@ -301,7 +301,7 @@ void fn_80202718(int arg0) {
     lbl_804888E0[0x20] = 0;
     if (lbl_8055ECD8) {
         int v;
-        fn_801E86F8(-1);
+        getPlayerConfigLong(-1);
         v = *(short *)(*(int *)((char *)fn_801EA9A0() + 8) + 0x30);
         if (v >= 0) fn_801DCEF0();
         return;

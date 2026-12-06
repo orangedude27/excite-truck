@@ -20,7 +20,7 @@ extern f32 lbl_8056011C;
 extern u8 lbl_8034EC78[];
 extern u8 *lbl_8055D350;
 extern void *getSceneState(void);
-extern s32 fn_801E86F8(s32);
+extern s32 getPlayerConfigLong(s32);
 extern void *fn_801EA9CC(void);
 extern s32 fn_801B8570(s32);
 extern s32 KERNEL_GetTimeMs(void);
@@ -100,7 +100,7 @@ s32 hasArenaOverlay(void) {
 /* Per-player gate used by allPlayersPassGate: returns 1 when fn_801B8570 reports 0 for the player's car; otherwise, with mode flag 0x100 set, returns 1 only if the car's live state at +0x30 is 3 or its byte at +0x34 is nonzero; otherwise 0. */
 s32 fn_80005580(s32 playerIndex) {
     s32 modeFlags = ((s32 *)getSceneState())[1];
-    s32 carIndex = fn_801E86F8(playerIndex);
+    s32 carIndex = getPlayerConfigLong(playerIndex);
     u8 *car = (u8 *)fn_801EA9CC();
 
     if (fn_801B8570(carIndex) == 0) {
@@ -118,7 +118,7 @@ s32 fn_80005580(s32 playerIndex) {
 
 extern u32 lbl_8034EEB8[];
 extern void *getSceneState(void);
-extern s32 fn_801E86F8(s32);
+extern s32 getPlayerConfigLong(s32);
 extern void *fn_801EA9CC(void);
 extern s32 fn_801B8570(s32);
 extern f32 lbl_8056011C;
