@@ -962,6 +962,7 @@ extern "C" void fn_801D4294(void *arg0, void *arg1) {
     self[0x1E9] = src[0x20];
     *(int *)(self + 0x24) = *(int *)(self + 0x28);
 }
+#pragma pop
 #pragma cplusplus reset
 extern float PSVECDotProduct(const void *, const void *);
 extern void PSVECCrossProduct(const void *, const void *, float *);
