@@ -813,7 +813,7 @@ long GetPlayerCarIndex(long playerIndex) {
 #pragma scheduling invalid_target
 /* If this 0xE0-byte entry's id at +0x70 changed since last seen, cache it and
  * return the packed value at +0x74 split into high/low 16-bit parts. */
-long fn_801E868C(long index, unsigned long *outHi, unsigned long *outLo) {
+long pollSlotConfigChange(long index, unsigned long *outHi, unsigned long *outLo) {
     volatile unsigned long *entry;
     volatile unsigned long *cache;
     unsigned long id;

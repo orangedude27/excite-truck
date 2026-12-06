@@ -671,7 +671,7 @@ extern int handleSettingCommand(int, int, int);
 extern int fn_801E7DF0(int);
 extern int fn_801E7E04(int, int);
 extern int GetRacerCount(void);
-extern int fn_801E868C(int, int *, int *);
+extern int pollSlotConfigChange(int, int *, int *);
 extern int fn_801E86F8(int);
 extern void *fn_801EA9A0(void);
 /* Polls per-slot controller/input events and dispatches them: acknowledges type 0/3
@@ -689,7 +689,7 @@ void pollPlayerInputEvents(void) {
 loop:
     eventType = 0;
     eventParam = 0;
-    if (fn_801E868C(slot, &eventType, &eventParam) != 0) {
+    if (pollSlotConfigChange(slot, &eventType, &eventParam) != 0) {
         switch (eventType) {
         case 3:
             fn_801E86F8(slot);
