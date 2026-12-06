@@ -2357,7 +2357,7 @@ void fn_8006A7D0(s32 arg0, s32 arg1) {
 }
 
 void wudShutdown(void) {
-    extern char lbl_80313490[];
+    extern char lbl_80313490Copy[];
     u8 *wudControl = wudCB;
     BOOL interrupts;
     BOOL savedInterrupts;
