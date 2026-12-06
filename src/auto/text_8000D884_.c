@@ -252,12 +252,14 @@ int fn_8000DC70(int identIndex) {
 #pragma push
 #pragma optimization_level reset
 #pragma dont_inline on
+/* IdentInfo event handler (registered under the 'Idnt' tag): select the active
+ * slot (1), reset the table (2), tell callbacks (3), or mark occupied slots
+ * in use (4) or free (5). */
 void handleIdentInfoEvent(int event) {
-    int *slotTable;
-    int slotState;
-    int slotIndex;
-    /* Handle IdentInfo events: select the current slot, reset slots, or
-     * update the state of each occupied slot. */
+    int *table;
+    int newState;
+    int i;
+
     switch (event) {
     case 1:
         selectIdentSlot(*identSlots);
@@ -268,17 +270,17 @@ void handleIdentInfoEvent(int event) {
     case 3:
         notifyIdentCallbacks(1);
     case 4:
-        slotState = 1;
-        for (slotIndex = 1; slotIndex < 20; slotIndex += 6) {
-            slotTable = identSlots;
-            if (slotTable[slotIndex] != 0) slotTable[slotIndex] = slotState;
+        newState = 1;
+        for (i = 1; i < 20; i += 6) {
+            table = identSlots;
+            if (table[i] != 0) table[i] = newState;
         }
         break;
     case 5:
-        slotState = 2;
-        for (slotIndex = 1; slotIndex < 20; slotIndex += 6) {
-            slotTable = identSlots;
-            if (slotTable[slotIndex] != 0) slotTable[slotIndex] = slotState;
+        newState = 2;
+        for (i = 1; i < 20; i += 6) {
+            table = identSlots;
+            if (table[i] != 0) table[i] = newState;
         }
         break;
     }
