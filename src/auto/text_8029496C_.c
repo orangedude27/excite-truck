@@ -41,6 +41,7 @@ void fn_8029496C(void) {
 #pragma processor 750
 #pragma scheduling 603
 #pragma use_lmw_stmw off
+#pragma readonly_strings off
 void fn_80294970(void)
 {
   extern char lbl_804B42F0[];
@@ -107,14 +108,14 @@ void fn_80294970(void)
       p_acc.z = 1.0f;
 
       truck_id = getNoteTrack(i_a1);
-      fn_80295CC4(truck, truck_id, base + 0x18, c_head, 0, p_head, lbl_80564524);
-      fn_80295CC4(truck, truck_id, base + 0x28, c_head, 0, p_head, lbl_80564524);
-      fn_80295CC4(truck, truck_id, base + 0x38, c_tail, 0, p_tail, lbl_80564528);
-      fn_80295CC4(truck, truck_id, base + 0x48, c_tail, 0, p_tail, lbl_80564528);
+      fn_80295CC4(truck, truck_id, base + 0x18, c_head, 0, p_head, 0.35f);
+      fn_80295CC4(truck, truck_id, base + 0x28, c_head, 0, p_head, 0.35f);
+      fn_80295CC4(truck, truck_id, base + 0x38, c_tail, 0, p_tail, 0.15f);
+      fn_80295CC4(truck, truck_id, base + 0x48, c_tail, 0, p_tail, 0.15f);
       for (j = 0; j < 8; j++)
       {
         boundedSprintf(name, 0x40, accFmt, j + 1);
-        fn_80295CC4(truck, truck_id, name, c_acc, 0, p_acc, lbl_80564528);
+        fn_80295CC4(truck, truck_id, name, c_acc, 0, p_acc, 0.15f);
       }
 
       truck += 0x184;
