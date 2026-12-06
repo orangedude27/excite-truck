@@ -873,7 +873,7 @@ extern void *drCreatePaletteTexture(void *, void *);
 extern void *drCreateLinearTexture(void *, void *);
 extern void *drCreateCmprTexture(void *, void *);
 extern void *drCreateCmprI4Texture(void *, void *);
-extern void fn_802D9340(void *);
+extern void drFlushTexture(void *);
 extern char lbl_8034C5C8[];
 extern void *drCreateColorTexture(void *, void *);
 #pragma push
@@ -926,7 +926,7 @@ build_rgba:
 unknown_format:
     Abend_Panic(lbl_8034C5C8, format, name);
 done:
-    fn_802D9340(texture);
+    drFlushTexture(texture);
     return texture;
 }
 #pragma pop
@@ -1064,7 +1064,7 @@ void fn_802D92B8(void *lightmap) {
  * tlut object) and flush both palettes, then invalidate GX's whole texture
  * cache.  DRTEXPLACEHOLDER (drCreateTexture) calls it on whatever its format
  * creator returned, including the 0 it returns on an unknown format. */
-void fn_802D9340(void *record) {
+void drFlushTexture(void *record) {
     DrTexRecord *tex = (DrTexRecord *)record;
     unsigned int texelAddr;
     texelAddr = (unsigned int)tex->texelData;
