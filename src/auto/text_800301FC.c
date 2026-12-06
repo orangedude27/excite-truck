@@ -1272,8 +1272,27 @@ void fn_80031C9C(unsigned short mask) {
     lbl_8055D730 = mask;
 }
 
+typedef struct _AXPROFILE_80031C {
+    s64 timeBegin;
+    s64 timeProcessAuxBegin;
+    s64 timeProcessAuxEnd;
+    s64 timeUserFrameBegin;
+    s64 timeUserFrameEnd;
+    s64 timeEnd;
+    s32 numVoices;
+    u32 pad_34;
+} AXPROFILE_80031C;
+
+typedef struct _AXOutBss {
+    AXPROFILE_80031C profile;
+    u8 pad_38[8];
+    s16 rmtOutBuffer[4][180];
+    u8 outSBuffer[768];
+    u32 outBuffer[3][96];
+} AXOutBss;
+
 extern u64 lbl_8035EE20[];
-extern s32 lbl_8055D788;
+extern volatile u32 lbl_8055D788;
 extern s32 lbl_8055D754, lbl_8055D758, lbl_8055D750;
 extern void __AXSyncPBs_80032EAC(u32);
 extern void __AXPrintStudio(void);
@@ -1285,7 +1304,6 @@ extern void InitMetroTRKCommTable(void);
 extern s32 fn_800328E8(void);
 extern void CircleBufferReadBytes(u32, u32, void *);
 extern void *__AXGetCurrentProfile(void);
-#pragma opt_propagation off
 void CircleBufferInitialize(u32 arg0) {
     u8 *base = (u8 *)lbl_8035EE20;
     u8 *dma;
