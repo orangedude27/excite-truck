@@ -135,10 +135,18 @@ extern int stricmp(char *, char *);
 extern char *strstr(char *, char *);
 __declspec(section ".sdata") extern char lbl_8055B868[];
 __declspec(section ".sdata") extern char lbl_8055B870[];
-void *fn_80216D40(void *arg0, char *arg1, int arg2, int arg3, int arg4, int arg5, int arg6) {
-#pragma scheduling invalid_target
+#pragma push
+#pragma cplusplus on
+extern "C" void *fn_80216D40(void *arg0, char *arg1, int arg2, int arg3, int arg4, int arg5, int arg6) {
+    struct State { struct UiRenderMatrix m; float a, b, c; };
+    struct MenuLayout {
+        unsigned char pad[0x6A0];
+        struct State states[31];
+    };
     char *obj = (char *)arg0;
-    int zero = 0;
+    struct MenuLayout *menu = (struct MenuLayout *)arg0;
+    int i;
+    struct State *src;
     *(int *)(obj + 0x454) = arg2;
     *(int *)(obj + 0x490) = arg6;
     *(int *)(obj + 0x458) = arg3;
@@ -172,40 +180,19 @@ void *fn_80216D40(void *arg0, char *arg1, int arg2, int arg3, int arg4, int arg5
             *(char *)(obj + 0xDE4) = 1;
         }
     }
-    {
-        char *p = obj + 0x46D;
-        int i;
-        for (i = 0; i < 0x20; i++) p[i] = zero;
-        *(int *)(obj + 0x494) = zero;
-        *(int *)(obj + 0x498) = -1;
+    for (i = 0; i < 32; i++) {
+        obj[0x46D + i] = 0;
     }
-    {
-        struct Rec80216 *rec = (struct Rec80216 *)pushIdentityUIContext(0);
-        char *dest = obj;
-        int slot = 0;
-        int iter;
-        int *s = (int *)rec;
-        float *sf = (float *)rec;
-        for (iter = 0; iter < 5; iter++) {
-            int *d;
-            d = (int *)(dest + 0x6A0); CPYREC80216(d, s, sf);
-            d = (int *)(dest + 0x6DC); CPYREC80216(d, s, sf);
-            d = (int *)(dest + 0x718); CPYREC80216(d, s, sf);
-            d = (int *)(dest + 0x754); CPYREC80216(d, s, sf);
-            d = (int *)(dest + 0x790); CPYREC80216(d, s, sf);
-            slot += 6;
-            dest += 0x168;
-        }
-        {
-            char *finalDest = obj + slot * 0x3C;
-            int *d = (int *)(finalDest + 0x6A0);
-            CPYREC80216(d, s, sf);
-            fn_8022EE98(s[10], finalDest);
-        }
+    *(int *)(obj + 0x494) = 0;
+    *(int *)(obj + 0x498) = -1;
+    src = (struct State *)pushIdentityUIContext();
+    for (i = 0; i < 31; i++) {
+        menu->states[i] = *src;
     }
+    fn_8022EE98();
     return arg0;
 }
-
+#pragma pop
 extern void fn_802C2D94(void *);
 extern void fn_802C4C80(void *);
 extern void fn_802C2FC4(void *);
