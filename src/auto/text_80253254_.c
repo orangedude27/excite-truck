@@ -408,7 +408,7 @@ extern "C" void fn_80253824(void *object) {
 }
 #pragma dont_inline reset
 
-extern "C" void *fn_80131810(void *);
+extern "C" void *getQuietValueFile(void *);
 extern "C" int parseHexString(void);
 extern "C" int loadCarMesh(char *);
 extern "C" int sprintf(char *, const char *, ...);
@@ -446,7 +446,7 @@ void fn_80253890(void *arg0, void *arg1) {
     labels = gStringPool;
     if (*(int *)((char *)arg0 + 0x28) != -1) return;
     boundedSprintf(cfgPath, 0x100, labels + 0x50, arg1);
-    manager = (Res *)fn_80131810(cfgPath);
+    manager = (Res *)getQuietValueFile(cfgPath);
     if (manager == 0) {
         *(int *)((char *)arg0 + 0x28) = -1;
         *(int *)((char *)arg0 + 0x34) = 0;
@@ -861,93 +861,118 @@ struct Info545C4 {
     char pad444[0x148];
     float f58C;
 };
-void buildUiViewFromVehicle(void *arg0, s32 arg1, s32 arg2) {
-    extern void *memset(void *, int, unsigned long);
-    extern void PSVECCrossProduct(float *, float *, float *);
-    extern float fn_801F159C(s32);
-    extern void PSVECNormalize(float *, float *);
-    extern float lbl_80563A04, lbl_80563A14, lbl_80563A18;
-    extern float lbl_80498E18[3];
-    extern char lbl_8055C178[], lbl_8055C180[], lbl_8055C188[];
-    extern float lbl_80563A30, lbl_80563A34, lbl_80563A38, lbl_80563A3C;
-    extern void fn_80254568(void *, s32, const char *);
-    struct Stack {
-        float sp8[3];
-        float sp14[3];
-        float sp20[3];
-        float sp2c[3];
-    } stack;
-    struct View545C4 *v = (struct View545C4 *)arg0;
-    struct Info545C4 *inf = (struct Info545C4 *)arg2;
-    memset(v, 0, 0x78);
-    v->flag30 = 1;
-    if (inf->flag0 != 0) {
-        v->v40 = inf->f58C;
-        if (arg1 != -1)
-            v->v40 = v->v40 - lbl_80563A30;
-        v->v44 = inf->f58C;
-        if (arg1 != -1)
-            v->v44 = v->v44 - lbl_80563A30;
-        v->v48 = inf->f58C;
-        if (arg1 != -1)
-            v->v48 = v->v48 - lbl_80563A30;
-        v->v4C = inf->f58C;
-        if (arg1 != -1)
-            v->v4C = v->v4C - lbl_80563A30;
+void buildUiViewFromVehicle(void *arg0, s32 arg1, s32 arg2)
+{
+  extern void *memset(void *, int, unsigned long);
+  extern void PSVECCrossProduct(float *, float *, float *);
+  extern float fn_801F159C(s32);
+  extern void PSVECNormalize(float *, float *);
+  extern float lbl_80563A04;
+  extern float lbl_80563A14;
+  extern float lbl_80563A18;
+  extern float lbl_80498E18[3];
+  extern char lbl_8055C178[];
+  extern char lbl_8055C180[];
+  extern char lbl_8055C188[];
+  extern float lbl_80563A30;
+  extern float lbl_80563A34;
+  extern float lbl_80563A38;
+  extern float lbl_80563A3C;
+  extern void fn_80254568(void *, s32, const char *);
+  struct Stack
+  {
+    float sp8[3];
+    float sp14[3];
+    float sp20[3];
+    float sp2c[3];
+  } stack;
+  struct View545C4 *v = (struct View545C4 *) arg0;
+  struct Info545C4 *inf = (struct Info545C4 *) arg2;
+  memset((struct View545C4 *) arg0, 0, 0x78);
+  ((struct View545C4 *) arg0)->flag30 = 1;
+  if (inf->flag0 != 0)
+  {
+    int i;
+    for (i = 0; i < 4; i++)
+    {
+      (&v->v40)[i] = inf->f58C;
+      if (arg1 != (-1))
+      {
+        (&v->v40)[i] -= 0.2032f;
+      }
     }
-    if (arg1 != -1) {
-        fn_80254568(stack.sp2c, arg1, lbl_8055C178);
-        fn_80254568(stack.sp20, arg1, lbl_8055C180);
-        fn_80254568(stack.sp14, arg1, lbl_8055C188);
-        stack.sp8[0] = stack.sp20[0] + lbl_80563A18 * (stack.sp2c[0] - stack.sp20[0]);
-        stack.sp8[1] = stack.sp20[1] + lbl_80563A18 * (stack.sp2c[1] - stack.sp20[1]);
-        stack.sp8[2] = stack.sp20[2] + lbl_80563A18 * (stack.sp2c[2] - stack.sp20[2]);
-        v->v18 = stack.sp8[0] - stack.sp14[0];
-        v->v1C = stack.sp8[1] - stack.sp14[1];
-        v->v20 = stack.sp8[2] - stack.sp14[2];
-        v->v0 = stack.sp2c[0] - stack.sp20[0];
-        v->v4 = stack.sp2c[1] - stack.sp20[1];
-        v->v8 = stack.sp2c[2] - stack.sp20[2];
-        PSVECCrossProduct(&v->v18, &v->v0, &v->vC);
-        PSVECCrossProduct(&v->vC, &v->v18, &v->v0);
-        PSVECNormalize(&v->v0, &v->v0);
-        PSVECNormalize(&v->vC, &v->vC);
-        PSVECNormalize(&v->v18, &v->v18);
-        lbl_80498E18[0] = stack.sp8[0] + v->v18 * lbl_80563A34;
-        lbl_80498E18[1] = stack.sp8[1] + v->v1C * lbl_80563A34;
-        lbl_80498E18[2] = stack.sp8[2] + v->v20 * lbl_80563A34;
-        lbl_80498E18[0] += v->vC * lbl_80563A38;
-        lbl_80498E18[1] += v->v10 * lbl_80563A38;
-        lbl_80498E18[2] += v->v14 * lbl_80563A38;
-        if (inf->flag0 != 0) {
-            float distance = fn_801F159C(inf->id18);
-            register float scale = -(lbl_80563A3C + inf->f440);
-            float lateral = lbl_80563A04 + (-v->v44 + (-inf->f43C + distance));
-            v->v28 = stack.sp8[1] + v->v1C * scale;
-            v->v24 = stack.sp8[0] + v->v18 * scale;
-            v->v24 += v->vC * lateral;
-            v->v28 += v->v10 * lateral;
-            v->v2C = stack.sp8[2] + v->v20 * scale;
-            v->v2C += v->v14 * lateral;
-        } else {
-            v->v24 = lbl_80498E18[0];
-            v->v28 = lbl_80498E18[1];
-            v->v2C = lbl_80498E18[2];
-        }
-    } else {
-        v->v0 = lbl_80563A14;
-        v->v4 = lbl_80563A04;
-        v->v8 = lbl_80563A04;
-        v->vC = lbl_80563A04;
-        v->v10 = lbl_80563A14;
-        v->v14 = lbl_80563A04;
-        v->v18 = lbl_80563A04;
-        v->v1C = lbl_80563A04;
-        v->v20 = lbl_80563A14;
-        v->v24 = lbl_80563A04;
-        v->v28 = lbl_80563A04;
-        v->v2C = lbl_80563A04;
+  }
+  if (arg1 != (-1))
+  {
+    float temp;
+    float temp2;
+    fn_80254568(stack.sp2c, arg1, lbl_8055C178);
+    fn_80254568(stack.sp20, arg1, lbl_8055C180);
+    fn_80254568(stack.sp14, arg1, lbl_8055C188);
+    {
+      float m0 = stack.sp20[0] + (0.5f * (stack.sp2c[0] - stack.sp20[0]));
+      float m1 = stack.sp20[1] + (0.5f * (stack.sp2c[1] - stack.sp20[1]));
+      float m2 = stack.sp20[2] + (0.5f * (stack.sp2c[2] - stack.sp20[2]));
+      stack.sp8[0] = m0;
+      v->v18 = m0 - stack.sp14[0];
+      stack.sp8[1] = m1;
+      v->v1C = m1 - stack.sp14[1];
+      stack.sp8[2] = m2;
+      v->v20 = m2 - stack.sp14[2];
     }
+    v->v0 = stack.sp2c[0] - stack.sp20[0];
+    v->v4 = stack.sp2c[1] - stack.sp20[1];
+    v->v8 = stack.sp2c[2] - stack.sp20[2];
+    PSVECCrossProduct(&v->v18, &v->v0, &v->vC);
+    PSVECCrossProduct(&v->vC, &v->v18, &v->v0);
+    PSVECNormalize(&v->v0, &v->v0);
+    PSVECNormalize(&v->vC, &v->vC);
+    PSVECNormalize(&v->v18, &v->v18);
+    lbl_80498E18[0] = stack.sp8[0] + (v->v18 * lbl_80563A34);
+    lbl_80498E18[1] = stack.sp8[1] + (v->v1C * lbl_80563A34);
+    lbl_80498E18[2] = stack.sp8[2] + (v->v20 * lbl_80563A34);
+    lbl_80498E18[0] += v->vC * lbl_80563A38;
+    lbl_80498E18[1] += v->v10 * lbl_80563A38;
+    lbl_80498E18[2] += v->v14 * lbl_80563A38;
+    if (inf->flag0 != 0)
+    {
+      float distance = fn_801F159C(inf->id18);
+      float scale = -(0.1524f + inf->f440);
+      float zero = 0.0f;
+      float lateral;
+      float v24 = stack.sp8[0] + (v->v18 * scale);
+      float v28 = stack.sp8[1] + (v->v1C * scale);
+      float v2C = stack.sp8[2] + (v->v20 * scale);
+      v->v28 = v28;
+      v->v24 = v24;
+      v->v2C = v2C;
+      lateral = zero + ((-v->v44) + ((-inf->f43C) + distance));
+      v->v24 = v24 + (v->vC * lateral);
+      v->v28 = v28 + (v->v10 * lateral);
+      v->v2C = v2C + (v->v14 * lateral);
+    }
+    else
+    {
+      v->v24 = lbl_80498E18[0];
+      v->v28 = lbl_80498E18[1];
+      v->v2C = lbl_80498E18[2];
+    }
+  }
+  else
+  {
+    v->v0 = 1.0f;
+    v->v4 = 0.0f;
+    v->v8 = 0.0f;
+    v->vC = 0.0f;
+    v->v10 = 1.0f;
+    v->v14 = 0.0f;
+    v->v18 = 0.0f;
+    v->v1C = 0.0f;
+    v->v20 = 1.0f;
+    v->v24 = 0.0f;
+    v->v28 = 0.0f;
+    v->v2C = 0.0f;
+  }
 }
 
 void fn_80254938(void *arg0v, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1) {

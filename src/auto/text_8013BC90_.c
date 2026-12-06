@@ -4,7 +4,7 @@
 typedef struct { double a, b, c, d, e, f, g, h; } Key64;
 typedef struct CacheEntry { void *obj; unsigned char name[0x40]; int ref; } CacheEntry;
 extern int strcmp(const char *, const char *);
-extern void *fn_80131810(const char *);
+extern void *getQuietValueFile(const char *);
 extern void releaseValueFile(void *);
 extern void *fn_8013184C(void);
 extern void Abend_Log(const char *, ...);
@@ -263,7 +263,7 @@ void fn_8013BFE4(CacheResource *resource) {
 }
 
 extern int strcmp(const char *, const char *);
-extern void *fn_80131810(const char *);
+extern void *getQuietValueFile(const char *);
 extern void releaseValueFile(void *);
 extern void *fn_8013184C(void);
 extern void Abend_Log(const char *, ...);
@@ -273,7 +273,8 @@ typedef struct CacheTableV { CacheEntry entry[8]; int count; } CacheTableV;
 #pragma cplusplus on
 #pragma scheduling on
 #pragma opt_common_subs off
-extern "C" void *fn_8013BFE8(char *arg0) {
+extern "C" void *fn_8013BFE8(char *arg0)
+{
   Key64 key;
   char buf[0x80];
   unsigned char *e;
@@ -326,7 +327,7 @@ extern "C" void *fn_8013BFE8(char *arg0) {
   if (e == 0)
   {
     res = 0;
-    obj = (CacheSrc *) fn_80131810(lbl_8032C42C);
+    obj = (CacheSrc *) getQuietValueFile(lbl_8032C42C);
     if (obj != 0)
     {
       name = fn_8013BC90(buf, 0x80, (char *) (&key));
@@ -374,7 +375,7 @@ extern "C" void *fn_8013BFE8(char *arg0) {
       tmp.h = key.h;
       idx = *((int *) (t + 0x240));
       {
-        unsigned int off = idx * 0x48;
+        int off = idx * 0x48;
         *((int *) (t + 0x240)) = idx + 1;
         *((void **) (t + off)) = res;
         e = t + off;

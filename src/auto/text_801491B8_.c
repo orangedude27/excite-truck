@@ -2372,7 +2372,7 @@ extern void WaitForNamedResource(void *);
 extern char *getEveRecord(s32);
 extern void *getDifficultyProperty(void *, s32, s32);
 extern s32 fn_8012C33C(void *);
-extern void *fn_80131810(const char *);
+extern void *getQuietValueFile(const char *);
 extern double ceil(double);
 extern f32 lbl_80559EB0;
 extern f32 lbl_805616D0;
@@ -2439,7 +2439,7 @@ extern "C" f32 getDifficultyValue(s32 stageIndex, s32 difficultyType) {
                 pathBuffer, 0x104, (char *)(strings + 0x5E8), entryName, fileText + 8);
         }
 
-        resource = fn_80131810(pathBuffer);
+        resource = getQuietValueFile(pathBuffer);
         if (resource != 0) {
             resourceEntry = ((ResourceInterface *)resource)->next((char *)&lbl_80559F4C);
             value = ((ResourceInterface *)resourceEntry)->value(
@@ -5626,7 +5626,7 @@ extern "C" void fn_8014FC8C(s32 arg0) {
         }
     }
     fn_8013A198(&sp10p, -1);
-    G.manager = fn_80131810((const char *)((LfoObj *)(*(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20)))->lookup(G.strings + 0xAFC, G.strings + 0xB0C));
+    G.manager = getQuietValueFile((const char *)((LfoObj *)(*(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20)))->lookup(G.strings + 0xAFC, G.strings + 0xB0C));
     if (G.manager != 0) {
         G.idx = 0;
         while ((G.e = ((Manager *)G.manager)->get(G.idx)) != 0) {
@@ -5658,7 +5658,7 @@ extern "C" void fn_8014FC8C(s32 arg0) {
             G.idx++;
         }
     }
-    resource = fn_80131810((const char *)(G.strings + 0xB1C));
+    resource = getQuietValueFile((const char *)(G.strings + 0xB1C));
     if (resource != 0) {
         G.idx = 0;
         while (((G.e = ((Manager *)resource)->get(G.idx)) != 0)) {

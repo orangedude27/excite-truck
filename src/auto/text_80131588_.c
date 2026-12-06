@@ -124,11 +124,11 @@ unsigned char* fn_801317F0(void* valueNode) {
 /* Open the named value file ("*.val") and return its parsed VALT table
  * (Unk131588), or 0 if it cannot be fetched.  fn_80131588's second argument is
  * the quiet flag, so this variant reports "Can't get value file %s" when the
- * file is missing; fn_80131810 is the silent one.  The caller releases the
+ * file is missing; getQuietValueFile is the silent one.  The caller releases the
  * table with releaseValueFile. */
 Unk131588 *getValueFile(const char *fileName) { return fn_80131588((void *)fileName, 0); }
 
-void fn_80131810(s32 data) {
+void getQuietValueFile(s32 data) {
     /* Parse this data block through fn_80131588 with the silent flag (1), suppressing the failure report. */
     fn_80131588((void *)data, 1);
 }

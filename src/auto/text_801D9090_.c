@@ -83,7 +83,7 @@ struct DtbItem801D9394 {
     virtual void f2();
     virtual const char *getString(const char *);
 };
-// A DTB value table as opened by fn_80131810: get() returns the named
+// A DTB value table as opened by getQuietValueFile: get() returns the named
 // sub-table inside it (buildMorphGroupList walks the same objects item by item).
 struct DtbTable {
     virtual void *get(const char *);
@@ -257,7 +257,7 @@ void *fn_801D9260(int steps) {
 extern "C" void fn_801D9284(void) {
     extern char lbl_80339108[];        // wlDataNames: the table/model names below
     extern void *lbl_8055AD60;         // the string "oml"; only its address is passed on
-    extern void *fn_80131810(void *);  // open a DTB value table by name
+    extern void *getQuietValueFile(void *);  // open a DTB value table by name
     extern void releaseValueFile(void *);   // release a DTB value table again
     extern void buildMorphGroupList(void **head, void *table, const char *name, void *regionTable);
     extern void fn_801D9654(void *head, void *table, void *name, int);
@@ -269,13 +269,13 @@ extern "C" void fn_801D9284(void) {
     void *subTable;    // the "morph_groups" / "oml_lists" sub-table of each
 
     morphGroupList = 0;
-    regionTable = fn_80131810(base + nameRegionVal);
+    regionTable = getQuietValueFile(base + nameRegionVal);
     if (regionTable != 0) {
-        morphTable = fn_80131810(base + nameMorphVal);
+        morphTable = getQuietValueFile(base + nameMorphVal);
         if (morphTable != 0) {
             subTable = ((struct DtbTable *)morphTable)->get(base + nameMorphGroups);
             buildMorphGroupList((void **)&morphGroupList, subTable, base + nameMorphGroup, regionTable);
-            modelTable = fn_80131810(base + nameModelsVal);
+            modelTable = getQuietValueFile(base + nameModelsVal);
             if (modelTable != 0) {
                 subTable = ((struct DtbTable *)modelTable)->get(base + nameOmlLists);
                 fn_801D9654(&omlList, subTable, &lbl_8055AD60, 0);

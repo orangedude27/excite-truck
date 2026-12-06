@@ -20,7 +20,7 @@ extern void *memset(void *, int, unsigned long);
 extern void *memcpy(void *, const void *, unsigned long);
 extern f32 fn_80287BC8(f32, f32);
 extern f32 lbl_80564944, lbl_80564948, lbl_80564950;
-extern void *fn_80131810(void *);
+extern void *getQuietValueFile(void *);
 extern void *operatorNew(int, void *);
 extern int boundedSprintf(char *, int, const char *, ...);
 extern int fn_802C6FC0(int, int, int);
@@ -84,7 +84,7 @@ extern "C" void fn_802A81F0(void) {
     char name[0x40];
     char tmp[8];
     lbl_804BD6C4[1] = 0;
-    mgr = (Mgr *)fn_80131810(cfg->unk0);
+    mgr = (Mgr *)getQuietValueFile(cfg->unk0);
     if (!mgr) return;
     index = 1;
     obj = (Obj *)mgr->child(0);

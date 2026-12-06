@@ -30,7 +30,7 @@ extern "C" void releaseValueFile(s32);
 extern "C" void fn_80235380(void *, char *);
 extern "C" void fn_802C2930(void *, s32);
 extern "C" void *fn_8000AC38(void);
-extern "C" void *fn_80131810(void);
+extern "C" void *getQuietValueFile(void);
 extern "C" s32 countAvailableRingSets(void);
 extern "C" void fn_8016C55C(void *, void *);
 extern "C" void *fn_8016C598(void *, int, int);
@@ -706,7 +706,7 @@ extern "C" void fn_8016C328(void *arg0) {
     *(void **)((u8 *)arg0 + 0x18) = obj;
     while (!cfg->has(buf)) {
         cfg->enter(buf);
-        list = (List *)fn_80131810();
+        list = (List *)getQuietValueFile();
         if (list) {
             i = 0;
             goto get;
@@ -782,7 +782,7 @@ void *fn_8016C598(void *container, int entryCount, int allocTag) {
 #pragma cplusplus on
 extern "C" void *fn_8000AC38(void);
 extern "C" void *getDifficultySettingString(const char *);
-extern "C" void *fn_80131810(void);
+extern "C" void *getQuietValueFile(void);
 extern "C" void boundedSprintf(void *, s32, const char *, ...);
 extern "C" int strcmp(const char *, const char *);
 extern "C" char *strstr(const char *, const char *);
@@ -819,7 +819,7 @@ extern "C" s32 countAvailableRingSets(void) {
         s32 found;
         SourceList *sourceList;
         manager->release(difficultyValue);
-        sourceList = (SourceList *)fn_80131810();
+        sourceList = (SourceList *)getQuietValueFile();
         if (sourceList != 0) {
             for (;;) {
                 s32 entryIndex;
@@ -2052,7 +2052,8 @@ extern u8 lbl_8055A258;
 extern u8 lbl_8055A25C;
 extern u8 lbl_8055A260;
 extern f32 lbl_805619C4;
-#pragma optimize_for_size on
+#pragma scheduling on
+#pragma optimize_for_size off
 void fn_8016EA9C(void *arg0)
 {
   struct Obj
@@ -2091,41 +2092,38 @@ void fn_8016EA9C(void *arg0)
     void *ptr;
   };
   struct Obj *obj = (struct Obj *)arg0;
-  char *base = lbl_803306D0;
+  char *const base = lbl_803306D0;
   union
   {
     struct ParamEntry table[16];
     double _align;
   } u = { 0 };
   struct ParamEntry e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14;
-  const char *s518 = lbl_803306D0 + 0x518;
-  const char *s524 = lbl_803306D0 + 0x524;
-  const char *s530 = lbl_803306D0 + 0x530;
   char *dst;
   const char *src;
   s32 n;
 
-  e0.kind = 3; e0.name = s518; e0.ptr = &obj->fF8;
+  e0.kind = 3; e0.name = base + 0x518; e0.ptr = &obj->fF8;
   u.table[0] = e0;
-  e1.kind = 3; e1.name = s524; e1.ptr = &obj->fFC;
+  e1.kind = 3; e1.name = base + 0x524; e1.ptr = &obj->fFC;
   u.table[1] = e1;
-  e2.kind = 3; e2.name = (const char *)&lbl_8055A250; e2.ptr = &obj->f100;
+  e2.kind = 3; e2.name = "grade"; e2.ptr = &obj->f100;
   u.table[2] = e2;
-  e3.kind = 3; e3.name = s530; e3.ptr = &obj->f104;
+  e3.kind = 3; e3.name = base + 0x530; e3.ptr = &obj->f104;
   u.table[3] = e3;
   e4.kind = 1; e4.name = base + 0x53C; e4.ptr = obj->f30;
   u.table[4] = e4;
-  e5.kind = 1; e5.name = s524; e5.ptr = obj->f44;
+  e5.kind = 1; e5.name = base + 0x524; e5.ptr = obj->f44;
   u.table[5] = e5;
   e6.kind = 1; e6.name = base + 0x548; e6.ptr = obj->f58;
   u.table[6] = e6;
-  e7.kind = 1; e7.name = s530; e7.ptr = obj->f6C;
+  e7.kind = 1; e7.name = base + 0x530; e7.ptr = obj->f6C;
   u.table[7] = e7;
-  e8.kind = 1; e8.name = (const char *)&lbl_8055A250; e8.ptr = obj->f80;
+  e8.kind = 1; e8.name = "grade"; e8.ptr = obj->f80;
   u.table[8] = e8;
   e9.kind = 1; e9.name = base + 0x560; e9.ptr = obj->f8A;
   u.table[9] = e9;
-  e10.kind = 1; e10.name = s518; e10.ptr = obj->f9E;
+  e10.kind = 1; e10.name = base + 0x518; e10.ptr = obj->f9E;
   u.table[10] = e10;
   e11.kind = 1; e11.name = base + 0x57C; e11.ptr = obj->fB2;
   u.table[11] = e11;
@@ -2183,8 +2181,6 @@ void fn_8016EA9C(void *arg0)
   obj->f28 = fn_80207848(base + 0x24C, 1);
   obj->f2C = fn_80207848(base + 0x640, 1);
 }
-#pragma scheduling on
-#pragma optimize_for_size reset
 extern void destroyEntrySetHolder(s32, s32);
 #pragma cplusplus on
 /* Destroy the freestyle system: release the ArtAnim manager at +0xB8, destroy the six virtual subobjects at +0xC0..+0xD8 and clear their slots, then destroy the loaded config at +0x98. */ extern "C" void destroyFreestyleSystem(void *owner) {

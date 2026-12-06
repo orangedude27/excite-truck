@@ -231,7 +231,7 @@ extern "C" void **__AXFXGetLfoSinTable_801769CC(void);
 extern "C" u8 *getContestSlotEntry(void *);
 extern "C" s32 fn_80171698(void);
 extern "C" s32 __AXGetStudio_8000AC2C(void);
-extern "C" void *fn_80131810(const char *);
+extern "C" void *getQuietValueFile(const char *);
 extern "C" void releaseValueFile(void *);
 extern "C" void fn_802049DC(const char *, void *, f32, f32, f32);
 extern "C" char lbl_80559D20;
@@ -895,8 +895,8 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
     s32 studio = __AXGetStudio_8000AC2C();
     char buf[256];
     boundedSprintf(buf, 0x100, base + 0xA4, studio, res18);
-    void *docA = fn_80131810(buf);
-    void *docB = fn_80131810(base + 0xB0);
+    void *docA = getQuietValueFile(buf);
+    void *docB = getQuietValueFile(base + 0xB0);
     if (docA != 0) {
         void *attr = 0;
         if (docB != 0 && ((V08_10 *)docB)->v10(&lbl_80559D28) != 0) {

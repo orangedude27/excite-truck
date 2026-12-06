@@ -583,7 +583,7 @@ void fn_8015F5F4(int *slot) {
 }
 
 extern void *fn_80178C9C(void);
-extern void **fn_80131810(const char *);
+extern void **getQuietValueFile(const char *);
 extern void releaseValueFile(void **);
 extern int fn_8015F148(void **, int);
 extern int fn_8015ED90(void **);
@@ -618,7 +618,7 @@ extern "C" void buildObstacleParamRegistry(void **arg0, s32 arg1) {
     void *entryArray;
 
     processContext = fn_80178C9C();
-    resourceHandle = fn_80131810(lbl_8032F4AC);
+    resourceHandle = getQuietValueFile(lbl_8032F4AC);
     if (resourceHandle != 0) {
         itemObject = ((Resource *)resourceHandle)->get(lbl_8055A0A0);
     } else {

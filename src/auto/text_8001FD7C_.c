@@ -133,7 +133,7 @@ void fn_80176734(void);
 int fn_801312EC(void*, void*);
 void fn_80131318();
 int drawTextLine(int, int, int, int, float, float, float, float, float);
-extern void *fn_80131810(void *);
+extern void *getQuietValueFile(void *);
 extern void releaseValueFile(void *);
 extern int fn_80277960(void *, void *, void *);
 extern void Abend_Log(const char *, ...);
@@ -397,7 +397,7 @@ struct TipsCamera_8035B758 {
     fn_8001FEE8();
     lbl_8055D630 = 0; /* number of entries in the sequence */
     lbl_8055D634 = 0; /* entry being shown */
-    valFile = (VList_800201F0 *)fn_80131810(TIPS_VAL_FILE);
+    valFile = (VList_800201F0 *)getQuietValueFile(TIPS_VAL_FILE);
     if (valFile != 0) {
         if (valFile->f10(TIPS_SEQ_NAME) != 0) {
             sequence = (VObj_800201F0 *)valFile->f8(TIPS_SEQ_NAME);

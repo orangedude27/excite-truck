@@ -85,7 +85,7 @@ extern char lbl_802FE0D4[], lbl_802FE0E0[], lbl_802FE0EC[], lbl_802FE0FC[];
 extern char lbl_80558D5C[8], lbl_80558D64[8], lbl_80558D6C[8];
 #pragma use_lmw_stmw off
 extern s32 getLocalizedText(s32);
-extern s32 fn_80131810(void*);
+extern s32 getQuietValueFile(void*);
 extern void* operatorNew(int, void*);
 extern void* operatorNewArray(int, void*);
 extern void Abend_Panic(const char*, ...);
@@ -258,7 +258,7 @@ void fn_8001EFF0(void) {
         l.n++;
         l.p++;
     } while (l.n < 8);
-    lbl_8055D610 = fn_80131810(l.base + 0x148);
+    lbl_8055D610 = getQuietValueFile(l.base + 0x148);
     if (lbl_8055D610 != 0) {
         l.p = (SrcCoef*)(l.base + 0xC8);
         for (l.i = 0; (l.obj = ((VObj*)lbl_8055D610)->vt->getAt((VObj*)lbl_8055D610, l.i)) != NULL; l.i++) {

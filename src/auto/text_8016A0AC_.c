@@ -79,7 +79,7 @@ extern char lbl_804302E0[];
 extern float lbl_8056195C;
 extern void *fn_8000AC38(void);
 extern void *getDifficultySettingString(void*);
-extern void *fn_80131810(void);
+extern void *getQuietValueFile(void);
 extern void releaseValueFile(void*);
 extern float PSVECDotProduct(float*, float*, float);
 extern void* fn_8016AC24(void*, s32);
@@ -604,7 +604,7 @@ s32 fn_8016AC90(s32 unused) {
     cfg = (void*)fn_80204EA0((char*)lbl_80330460 + 0x14);
     if (((s32 (*)(void*, void*, s32))(*(void ***)obj)[3])(obj, cfg, 0) != 0) {
         ((void *(*)(void*, void*))(*(void ***)obj)[5])(obj, cfg);
-        iter = fn_80131810();
+        iter = getQuietValueFile();
         if (iter) {
             limit = lbl_80561970;
             base = lbl_8056195C;

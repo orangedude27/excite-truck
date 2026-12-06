@@ -19,7 +19,7 @@ __declspec(section ".sdata2") extern char lbl_8055B910[];
 extern int fn_8022CC8C(const char*);
 extern void readTextEffectProps(int*, void*);
 extern int stricmp(const char*, const char*);
-extern void* fn_80131810(const char*, int, int);
+extern void* getQuietValueFile(const char*, int, int);
 extern void* releaseValueFile(void*);
 extern void fn_80131820(void*);
 extern void Abend_Log(void*, ...);
@@ -1207,7 +1207,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
     styleTemplate.w[11] = 0xff2d2dc8;
     styleTemplate.w[12] = 0xffd6003c;
     styleTemplate.w[13] = 0xffd6003c;
-    nodeList = fn_80131810(strBase + 0x64, 0xff2dc82d, 0xffd6003c);
+    nodeList = getQuietValueFile(strBase + 0x64, 0xff2dc82d, 0xffd6003c);
     if (nodeList) {
         for (i = 0; (node = (ConfigNode*)((ConfigNodeList*)nodeList)->fetch(i)) != 0; i++) {
             if (stricmp(node->getName(), StyleTag) != 0) {

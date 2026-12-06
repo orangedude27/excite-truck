@@ -134,7 +134,7 @@ __declspec(section ".sdata") extern char lbl_8055B310[];
 extern s32 lbl_8055B388;
 extern void **lbl_8055EC54;
 extern s32 lbl_8055EC58;
-void **fn_80131810(void *);
+void **getQuietValueFile(void *);
 void releaseValueFile(void *);
 void fn_8013A0B0(void **, void *, void *);
 void fn_8013A198(void **, s32);
@@ -1394,14 +1394,14 @@ extern "C" s32 fn_801F948C(void *node) {
 }
 
 extern u8 lbl_8033B200[];
-void *fn_80131810(char *);
+void *getQuietValueFile(char *);
 void releaseValueFile(void);
 extern "C" int vsprintf(char *, const char *, va_list);
 extern void *operatorNew(u32, void *);
-extern void *fn_80131810(char *);
+extern void *getQuietValueFile(char *);
 extern void releaseValueFile(void);
 /* Format a variadic resource name, turn it into a "class_file" owner with
- * fn_80131810, and prepend an 8-byte node holding that owner to the global
+ * getQuietValueFile, and prepend an 8-byte node holding that owner to the global
  * owner list lbl_8055EC44; free the node and owner if parsing produced nothing. */
 extern "C" void fn_801F94CC(const char *format, ...) {
 #define sOwnerList lbl_8055EC44
@@ -1414,7 +1414,7 @@ extern "C" void fn_801F94CC(const char *format, ...) {
     vsprintf(buffer, format, args);
     node = operatorNew(8, kClassFilePool);
     if (node != 0) {
-        *(void * volatile *)node = fn_80131810((void *)buffer);
+        *(void * volatile *)node = getQuietValueFile((void *)buffer);
     }
     parsed = *(void * volatile *)node;
     if (parsed != 0) {
@@ -1703,7 +1703,7 @@ extern "C" void fn_801F9A24(F92Node **list) {
 #pragma dont_inline on
 /* Resolve a resource from arg0, and if it contains an "objects" child apply fn_801F9928 to it with arg1. */
 extern "C" void fn_801F9AA4(void *arg0, s32 arg1) {
-    F9Resource *resource = (F9Resource *)fn_80131810(arg0);
+    F9Resource *resource = (F9Resource *)getQuietValueFile(arg0);
     if (resource != 0) {
         if (resource->s10(&lbl_8055B388) != 0) {
             fn_801F9928(resource->s8(&lbl_8055B388), arg1);

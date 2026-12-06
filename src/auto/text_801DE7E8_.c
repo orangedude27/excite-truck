@@ -5,7 +5,7 @@ __declspec(section ".data") extern int lbl_80339570;
 extern int fn_8000DA10(void);
 extern void LoadIntOptionValue(int, int*, int*);
 extern int gPopupSoundIndex;
-extern void *fn_80131810(void *);
+extern void *getQuietValueFile(void *);
 extern void Abend_Log(const char *, ...);
 extern int fn_802090D4(void *);
 extern void *fn_80207848(void *, int);
@@ -289,7 +289,7 @@ extern "C" void fn_801DEC18(void) {
     temp = (int *)(base + 0xC0);
     LoadIntOptionValue(fn_8000DA10() + 0xC, temp, &gPopupsSeen);
     name = base + 0xCC;
-    h = (Handle *)fn_80131810(name);
+    h = (Handle *)getQuietValueFile(name);
     lbl_8055E9E4 = (int)h;
     if (h != 0) {
         n = 0;

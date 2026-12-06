@@ -254,7 +254,7 @@ static inline void List_801E0890_Remove(List_801E0890 *l, s32 idx) {
 }
 
 extern void *getContestSlotEntry(s32);
-extern void *fn_80131810();
+extern void *getQuietValueFile();
 extern void releaseValueFile(void *);
 extern Poly_801E0890 *readNumberedIntPairs(void *);
 extern void fn_80131818(void *);
@@ -379,7 +379,7 @@ void fn_801E0890(void *arg0) {
     f32 temp;
     p = *(void **)((u8 *)getContestSlotEntry(*(s32 *)__AXFXGetLfoSinTable_801769CC()) + 0x20);
     ((void (*)(void *, void *, void *))(*(void ***)p)[6])(p, ref + 0x2C, ref + 0x3C);
-    it = fn_80131810();
+    it = getQuietValueFile();
     if (it) {
         k1 = lbl_80562C8C;
         k3 = lbl_80562C88;

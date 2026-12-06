@@ -22,7 +22,7 @@ typedef struct {
 } SurfVT;
 struct SurfObj { SurfVT *vt; };
 extern SurfObj *getValueFile(char *);
-extern SurfObj *fn_80131810(char *);
+extern SurfObj *getQuietValueFile(char *);
 extern void releaseValueFile(SurfObj *);
 extern int sprintf(char *, const char *, ...);
 extern char lbl_8055AB58, lbl_8055AB60, lbl_8055AB68, lbl_8055AB70, lbl_8055AB78;
@@ -53,7 +53,7 @@ extern "C" void fn_801D02B0(void) {
     base = lbl_80338098;
     lbl_8055E8C0 = 1;
     a = (SurfObjV *)getValueFile(base + 0xA0);
-    b = (SurfObjV *)fn_80131810(base + 0xB0);
+    b = (SurfObjV *)getQuietValueFile(base + 0xB0);
     rec = &((struct SurfTable *)base)->recs[0];
     i = 0;
     do {

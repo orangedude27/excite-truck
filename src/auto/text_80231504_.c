@@ -58,7 +58,7 @@ __declspec(section ".sdata") extern char lbl_8055B9BC[];
 __declspec(section ".sdata") extern char lbl_8055B9C0[];
 __declspec(section ".sdata") extern char lbl_8055B9C8[];
 __declspec(section ".sdata") extern char lbl_8055B9CC[];
-extern void *fn_80131810(const char *);
+extern void *getQuietValueFile(const char *);
 extern void releaseValueFile(void *);
 extern void *ArtSetGet(const char *);
 extern void *RegisterTextureByName(const char *, s32);
@@ -722,7 +722,7 @@ void fn_80232230(void) {
 
     *(s32 *)(lbl_80497F14 + 4) = 0;
     stringBase = lbl_80340440;
-    list = (struct Fn80232230_List *)fn_80131810(lbl_80340440 + 0x94);
+    list = (struct Fn80232230_List *)getQuietValueFile(lbl_80340440 + 0x94);
     if (list != NULL) {
         temp_f31 = lbl_8056368C;
         for (i = 0; (entry = list->vtable->getEntry(list, i)) != NULL; i++) {

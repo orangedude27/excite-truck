@@ -321,7 +321,7 @@ void fn_8029C664(void) {
 }
 
 #pragma cplusplus on
-extern "C" void *fn_80131810(void *);
+extern "C" void *getQuietValueFile(void *);
 extern "C" void releaseValueFile(void *);
 extern "C" void *operatorNew(int, void *);
 extern "C" void *fn_8029D148(void *, void *, float *, int);
@@ -342,7 +342,7 @@ extern "C" void *memset(void *, int, unsigned int);
     typedef struct { float x, y; } Vec2;
     /* the pool's rectangle: one corner and its two edge vectors */
     typedef struct { Vec origin; Vec2 right; Vec2 up; } PoolParams;
-    /* a VALT parameter file: fn_80131810 opens one by name and releaseValueFile
+    /* a VALT parameter file: getQuietValueFile opens one by name and releaseValueFile
        closes it again; its entries are asked for until one comes back NULL */
     struct ValtFile { virtual void m08(); virtual void *getEntry(int i); };
     /* one entry of it, whose values are looked up by the key they are named with */
@@ -378,7 +378,7 @@ extern "C" void *memset(void *, int, unsigned int);
 
     base = lbl_80349560;
     numWaterPools = 0;
-    valt = (ValtFile *)fn_80131810(base + 0xA4);   /* "water3d.val" */
+    valt = (ValtFile *)getQuietValueFile(base + 0xA4);   /* "water3d.val" */
     if (valt != 0) {
         memset(&init, 0, 0x20);
         init.f00 = lbl_8056464C;
@@ -436,7 +436,7 @@ void fn_8029C934(void) {
     typedef struct { float x, y; } Vec2;
     /* the area's rectangle: one corner and its two edge vectors */
     typedef struct { Vec pos; Vec2 v1; Vec2 v2; } Params;
-    /* a VALT parameter file: fn_80131810 opens one by name and releaseValueFile
+    /* a VALT parameter file: getQuietValueFile opens one by name and releaseValueFile
        closes it again; its entries are asked for until one comes back NULL */
     struct ValtFile { virtual void m08(); virtual void *getEntry(int i); };
     /* one entry of it, whose values are looked up by the key they are named with */
@@ -450,12 +450,12 @@ void fn_8029C934(void) {
     extern int shallowWaterAreas[];        /* the shallow water areas */
     extern int numShallowWaterAreas;          /* how many shallow water areas there are */
     extern int lbl_8055CAB4, lbl_8055CABC, lbl_8055CAC4;   /* "origin", "right", "up" */
-    extern void *fn_80131810(void *); extern void releaseValueFile(void *);
+    extern void *getQuietValueFile(void *); extern void releaseValueFile(void *);
     extern void *fn_8029E754(void *, void *, int);
     extern void Abend_Panic(const char *, ...);
     Params params; int *dest; char *base; ValtFile *valt; int i; int idx;
 
-    base = lbl_80349560; numShallowWaterAreas = 0; valt = (ValtFile *)fn_80131810(base + 0xEC);
+    base = lbl_80349560; numShallowWaterAreas = 0; valt = (ValtFile *)getQuietValueFile(base + 0xEC);
     if (valt != 0) {
         dest = shallowWaterAreas;
         for (i = 0; valt->getEntry(i) != 0; i++) {

@@ -102,7 +102,7 @@ extern unsigned char lbl_8055F450; /* set while the credits may be skipped (read
 extern int fn_8020A69C(void);
 extern void musicRequestSong(int);
 extern void fn_80265A74(void);
-extern void *fn_80131810(void *);
+extern void *getQuietValueFile(void *);
 extern void releaseValueFile(void *);
 extern int fn_802ECF00(int);
 extern int fn_802ECF04(void);
@@ -146,7 +146,7 @@ extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
     if (fadeOutOrIndex != 0) {
         fn_80265A74();
     }
-    valList = fn_80131810((void *)(base + CREDITS_VAL_NAME));
+    valList = getQuietValueFile((void *)(base + CREDITS_VAL_NAME));
     if (valList != 0) {
         if (fn_802ECF00(lbl_8055C450) == 0) {
             Abend_Panic(base + CREDITS_PUSH_FAIL_MSG, lbl_8055C450);

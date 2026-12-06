@@ -7,7 +7,7 @@ int fn_80128668();
 int releaseValueFile();
 int fn_80128658(int);
 int fn_80139B70(int, float, float);
-extern int lbl_8055E138; /* the resource table fn_80131810 opened (fn_8013A074 closes it) */
+extern int lbl_8055E138; /* the resource table getQuietValueFile opened (fn_8013A074 closes it) */
 extern int lbl_8055E13C; /* the source that table was opened from (fn_8013A0B0's fallback lookup) */
 extern __declspec(section ".data") unsigned char lbl_8042F7C0; /* the path it was opened from, as text */
 #define gResourceTable  lbl_8055E138
@@ -212,7 +212,7 @@ unsigned long long fn_80139C5C(const void *arg0) {
     }
 }
 #pragma scheduling on
-void *fn_80131810(void); /* opens a table from a path in r3; the prototype stays arg-less because fn_80139D4C calls it with no argument, so openZoneResourceTable casts at the call */
+void *getQuietValueFile(void); /* opens a table from a path in r3; the prototype stays arg-less because fn_80139D4C calls it with no argument, so openZoneResourceTable casts at the call */
 void *operatorNew(int, const char *);
 void *readNumberedIntPairs();
 extern const char lbl_8032C0C8[];
@@ -236,7 +236,7 @@ extern "C" void *fn_80139D4C(void) {
     const char *tag;
 
     list = 0;
-    table = fn_80131810();
+    table = getQuietValueFile();
     if (table != 0) {
         tag = kBoundSetTag;
         list = operatorNew(0x90, tag);
@@ -322,7 +322,7 @@ extern __declspec(section ".sdata") const char lbl_80559C58[];
    to the zone's name (getEventNameById) and asked for as "c_<zone>" in the external
    table of the source object at +0x20.  A path that already holds a '/' is taken
    as it is; otherwise it is put on the default device as "<device>/c_<zone>.va0".
-   fn_80131810 opens that; when it fails for a device-built path, the same name
+   getQuietValueFile opens that; when it fails for a device-built path, the same name
    with the ".val" extension is opened instead, without the leading '*'.  The
         table goes to gResourceTable, the text of the path to gResourcePath and the
      source to gResourceSource (fn_8013A0B0's fallback); fn_8013A074 closes them. */
@@ -350,10 +350,10 @@ extern "C" void openZoneResourceTable(void *loader) {
     } else {
         sprintf(path, lbl_8032C0E4, __AXGetStudio_8000AC2C(), entryPath); /* "*%s/%s.va0" */
     }
-    gResourceTable = ((int (*)(char *))fn_80131810)(path);
+    gResourceTable = ((int (*)(char *))getQuietValueFile)(path);
     if (gResourceTable == 0 && !hasSlash) {
         strcpy(fn_80029004(path, '.'), lbl_80559C58); /* ".val" over the old extension */
-        gResourceTable = ((int (*)(char *))fn_80131810)(path + 1);
+        gResourceTable = ((int (*)(char *))getQuietValueFile)(path + 1);
     }
     strcpy((char *)&gResourcePath, path);
     gResourceSource = (int)*(void **)((char *)loader + 0x20);

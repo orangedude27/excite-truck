@@ -14,7 +14,7 @@ extern int fn_8013184C(void);
 extern const char lbl_8034A588[];
 extern int stricmp(const char *, const char *);
 #pragma cplusplus on
-extern "C" void fn_80131810(int);
+extern "C" void getQuietValueFile(int);
 extern "C" void Abend_Panic(const char *, ...);
 #pragma cplusplus off
 extern const char lbl_8034A510[];
@@ -121,7 +121,7 @@ extern "C" int fn_802B5510(const char *resourcePath) {
     int index;
 
     manager = (Manager *)((void *(*)(void (*)(void *), void *))fn_802B561C)(
-        (void (*)(void *))fn_80131810, (void *)resourcePath);
+        (void (*)(void *))getQuietValueFile, (void *)resourcePath);
     if (manager == 0)
         goto report_error;
     list = &lbl_804BE454;

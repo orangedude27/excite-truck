@@ -412,7 +412,7 @@ void fn_802BCA8C(void *arg0, void *arg1, struct Arg2 *arg2)
   *((int *) (((char *) arg0) + 4)) = 0;
 }
 #pragma opt_common_subs reset
-extern void fn_80131810(void);
+extern void getQuietValueFile(void);
 extern void fn_802C6B44(void);
 extern void *fn_802B561C(void *, const char *);
 extern void *fn_802B2C34(void *, int);
@@ -470,7 +470,7 @@ extern "C" void fn_802BCBDC(void) {
     float cx, cy, cz;
     void *value;
 
-    list = fn_802B561C(fn_80131810, rdata + 0x28);
+    list = fn_802B561C(getQuietValueFile, rdata + 0x28);
     lbl_8055FAB4 = list;
     if (!list)
         return;
@@ -807,11 +807,11 @@ void fn_802BD4DC(void *data, int dataBase) {
 int fn_802BD5A8(int value, int delta) { return value + delta; }
 
 #pragma cplusplus on
-void fn_802BD5B0(void *arg0, int arg1) {
+extern "C" void fn_802BD5B0(void *arg0, int arg1) {
     extern int fn_802BD694(int, int);
     extern float lbl_80564D30;
-    unsigned char *p = arg0;
-    unsigned char *entry;
+    unsigned char *p = (unsigned char *)arg0;
+    register unsigned char *entry;
     int offset;
     unsigned int i;
     float zero;

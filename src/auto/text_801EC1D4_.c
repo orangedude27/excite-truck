@@ -1451,7 +1451,7 @@ extern "C" void fn_801EE974(void *car, void *vehicle) {
 }
 #pragma cplusplus reset
 extern void boundedSprintf(void *, int, const char *, ...);
-extern void *fn_80131810(void *);
+extern void *getQuietValueFile(void *);
 extern void releaseValueFile(void *);
 extern int fn_802C6FC0(void *, int, int);
 extern int parseHexString(void);
@@ -1463,7 +1463,7 @@ extern char lbl_8055B080;
  char *base = lbl_8033A060;
  char pathBuffer[0x100]; char nameBuf[0x100]; Unk_801EEA64Iface *resource; Unk_801EEA64Iface *obj; int objId; int value, shift;
  boundedSprintf(pathBuffer,0x100,base+0x174,arg2);
- resource=(Unk_801EEA64Iface *)fn_80131810(pathBuffer);
+ resource=(Unk_801EEA64Iface *)getQuietValueFile(pathBuffer);
  if(resource != 0 && resource->m10(&lbl_8055B080) != 0) {
   obj=resource->m8(&lbl_8055B080);
   objId=obj->m14(base+0x194);

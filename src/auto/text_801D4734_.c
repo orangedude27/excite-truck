@@ -923,7 +923,7 @@ extern "C" void loadActionSequences(char *valueFile) {
     struct Manager { virtual void v0(); virtual void *get(int); };
     struct Node { virtual const char *name(); };
     struct Releasable { virtual void release(int); };
-    extern void *fn_80131810(void);
+    extern void *getQuietValueFile(void);
     extern void releaseValueFile(void *);
     extern void *fn_801D4B34(void *);
     extern int ActionSequence_load(void *, void *);
@@ -934,7 +934,7 @@ extern "C" void loadActionSequences(char *valueFile) {
     extern int actionSequenceList[];
     char *strings = (char *)&lbl_80338460;
     void *sequence;
-    Manager *manager = (Manager *)fn_80131810();
+    Manager *manager = (Manager *)getQuietValueFile();
     Node *node;
     const char *name;
     int index;
@@ -1320,6 +1320,7 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
         virtual void v11();
         virtual Vec3 vector2(char *, Vec3);
     };
+    Dummy *obj = (Dummy *)object;
     char *base = &lbl_80338460;
     int result = 0;
     int i;

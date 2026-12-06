@@ -359,7 +359,7 @@ public:
       virtual long format(const char *);
   };
   #pragma cplusplus reset
-extern long fn_80131810(long *);
+extern long getQuietValueFile(long *);
 extern long fn_8027AFA0(void *, void *, void *);
 extern int strcmp(const char *, const char *);
 extern int lbl_8055C760;
@@ -376,10 +376,10 @@ extern "C" void fn_8027B2F8(long arg0, long *arg1, signed char arg2)
     virtual Item *at(long);
   };
   register char *self = (char *) arg0;
-  unsigned long i;
+  long i;
   Item *item;
   ((char *) arg0)[0xBCC] = arg2;
-  *((ValueFile **) (self + 4)) = (ValueFile *) fn_80131810(arg1);
+  *((ValueFile **) (self + 4)) = (ValueFile *) getQuietValueFile(arg1);
   if ((*((ValueFile **) (self + 4))) == 0)
   {
     return;
@@ -409,11 +409,16 @@ extern "C" void fn_8027B2F8(long arg0, long *arg1, signed char arg2)
             char *src = base2 + (last * 0x1F4);
             long offset;
             long j;
+            long v8, vC, v10, v14;
             dst[4] = src[4];
-            *((long *) (dst + 8)) = *((long *) (src + 8));
-            *((long *) (dst + 0xC)) = *((long *) (src + 0xC));
-            *((long *) (dst + 0x10)) = *((long *) (src + 0x10));
-            *((long *) (dst + 0x14)) = *((long *) (src + 0x14));
+            v8 = *((long *) (src + 8));
+            *((long *) (dst + 8)) = v8;
+            vC = *((long *) (src + 0xC));
+            *((long *) (dst + 0xC)) = vC;
+            v10 = *((long *) (src + 0x10));
+            *((long *) (dst + 0x10)) = v10;
+            v14 = *((long *) (src + 0x14));
+            *((long *) (dst + 0x14)) = v14;
             if ((src + 0x18) != (dst + 0x18))
             {
               long len = *((long *) (src + 0x1C));

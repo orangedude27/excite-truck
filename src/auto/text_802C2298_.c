@@ -10,7 +10,7 @@ extern char lbl_8055CFE0;
 extern char lbl_8055CFE8;
 extern float lbl_80564E90;
 extern float lbl_80564E94;
-extern void *fn_80131810(void *);
+extern void *getQuietValueFile(void *);
 extern void releaseValueFile(void *);
 extern void boundedSprintf(void *, int, void *, ...);
 extern int fn_802C6FC0(int, int, int);
@@ -50,7 +50,7 @@ extern "C" void fn_802C2298(void) {
     void **entry;
 
     *(int *)((char *)lbl_804C109C + 4) = 0;
-    manager = (void **)fn_80131810(lbl_8034AFE8);
+    manager = (void **)getQuietValueFile(lbl_8034AFE8);
     if (manager != 0) {
         iterator = ((Manager *)manager)->get((void *)&lbl_8055CFD0);
         index = 0;

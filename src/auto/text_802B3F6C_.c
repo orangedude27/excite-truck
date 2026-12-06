@@ -13,7 +13,7 @@ extern int lbl_8055CE00;
 __declspec(section ".sdata") extern int lbl_8055CE00;
 extern int lbl_804BE248[128];
 extern char lbl_8034A408[];
-extern void *fn_80131810(void *);
+extern void *getQuietValueFile(void *);
 extern void releaseValueFile(void *);
 extern void *operatorNew(int, void *);
 extern float randFloatInRange(int, float, float);
@@ -224,7 +224,7 @@ void fn_802B40F8(void)
   int c2;
   int tries;
   int hit;
-  obj = fn_80131810(cb + 0x4C);
+  obj = getQuietValueFile(cb + 0x4C);
   list = (void *) VT(obj, 2)(obj, cb + 0x58);
   if (list != NULL)
   {
@@ -763,14 +763,11 @@ void *fn_802B4F10(void *out, int x, int y, int a, int b) {
     int result = 0;
     int r = fn_802B40B0(a, b);
     if (r != 0) {
-        int idx;
-        int *p, *q;
-        idx = (((x & 0x1F) + ((y << 5) & 0x3E0)) << 3);
-        p = (int *)(r + idx);
+        int idx = (((x & 0x1F) + ((y << 5) & 0x3E0)) << 3);
+        int *p = (int *)(r + idx);
         *(int *)out = p[1];
-        q = (int *)p[0];
-        result = (int)q;
-        if (q[1] > 0) return (void *)result;
+        result = p[0];
+        if (((int *)p[0])[1] > 0) return (void *)result;
         result = 0;
     }
     return (void *)result;

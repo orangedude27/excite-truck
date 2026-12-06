@@ -651,7 +651,7 @@ extern "C" s32 fn_80157558(void* arrayHolder) {
     return ((PtrArray801584A8*)arrayHolder)->count;
 }
 
-extern "C" void* fn_80131810(void*);
+extern "C" void* getQuietValueFile(void*);
 extern "C" void* getValueFile(void*);
 extern "C" void releaseValueFile(void*);
 extern "C" void fn_801345D8(void*, s32, void*, ...);
@@ -680,7 +680,7 @@ extern "C" char lbl_8055A054;   /* "%s " */
 #define STUNT_KEY_PTS       (&lbl_8055A050) /* "pts": the points the record is worth */
 #define STUNT_FMT_ADJ       (&lbl_8055A054) /* "%s ": the adjustment name in the record */
 
-/* One object of a parsed "*.val" value file: fn_80131810 / getValueFile open one
+/* One object of a parsed "*.val" value file: getQuietValueFile / getValueFile open one
    by name and releaseValueFile closes it again.  Its values are looked up by the key
    string they are stored under, and a group hands out its entries by index
    until one comes back null. */
@@ -726,7 +726,7 @@ extern "C" void loadBonusStuntTable(VObj *tracker) {
        "default" entry's when it comes out negative) and its "adj" text written
        into the record's name.  Both files are closed again on the way out, the
        per-course one only when it is not the default file as well. */
-    ValueObject *stunts = (ValueObject *)fn_80131810(STUNTS_VAL);
+    ValueObject *stunts = (ValueObject *)getQuietValueFile(STUNTS_VAL);
     ValueObject *stuntDef = (ValueObject *)getValueFile(STUNTDEF_VAL);
     ValueObject *group;
     if (stunts == 0) {

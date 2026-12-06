@@ -1,7 +1,7 @@
 #include <types.h>
 #include <stdarg.h>
 extern "C" void *operatorNew(u32, void *);
-extern "C" void *fn_80131810(s32);
+extern "C" void *getQuietValueFile(s32);
 extern "C" void fn_80146BD4(u8 *, const s8 *, s32);
 extern "C" void fn_80146C08(void *, s32);
 extern "C" void fn_80146C1C(void **);
@@ -13,7 +13,7 @@ extern "C" void *fn_80146310(void *, const char *, s32);
 extern "C" u8 lbl_8055E208;
 
 extern "C" void *operatorNew(u32, void *);
-extern "C" void *fn_80131810(s32);
+extern "C" void *getQuietValueFile(s32);
 extern "C" void fn_80146BD4(u8 *, const s8 *, s32);
 extern "C" void fn_80146C08(void *, s32);
 extern "C" void fn_80146C1C(void **);
@@ -835,7 +835,7 @@ extern "C" void createSaveObject(s32 arg0) {
         object[4] = 0;
         ((void (*)(u8 *, const s8 *, s32, s32))fn_80146BD4)(dst, src, 0x20, 0);
     }
-    *(void **)(object + 0x28) = fn_80131810(arg0);
+    *(void **)(object + 0x28) = getQuietValueFile(arg0);
     if (*(void **)(object + 0x28) != 0) {
         lbl_8055E208 = 1;
         if (((Config *)*(void **)(object + 0x28))->has(lbl_80559E20) != 0) {

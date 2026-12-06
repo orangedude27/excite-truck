@@ -249,7 +249,7 @@ void fn_8000A688(void (*callback)(void *), s32 carIndex) DECOMP_DONT_INLINE {
 #undef sCarPathFmt
 }
 #pragma pop
-extern void *fn_80131810(const char *);
+extern void *getQuietValueFile(const char *);
 extern void releaseValueFile(void *);
 extern void Abend_Panic(const char *, ...);
 extern int stricmp(const char *, const char *);
@@ -259,7 +259,7 @@ extern int lbl_80558A20;
 extern int lbl_80558A28;
 extern int lbl_80558A30;
 #pragma cplusplus on
-extern "C" void *fn_80131810(const char *);
+extern "C" void *getQuietValueFile(const char *);
 extern "C" void releaseValueFile(void *);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" int stricmp(const char *, const char *);
@@ -294,7 +294,7 @@ extern "C" void fn_8000A6D8(void) {
     manager = *(void **)((u8 *)(void *)lbl_8055D3B8 + 0x20);
     contestWeather = ((ManagerView *)manager)->getName((const char *)&lbl_80558A20);
     resourceWeather = (const char *)&lbl_80558A28;
-    resource = fn_80131810(lbl_802FBC08);
+    resource = getQuietValueFile(lbl_802FBC08);
     if (resource != 0) {
         item = ((ResourceView *)resource)->getItem((const char *)&lbl_80558A20);
         resourceWeather = ((ResourceView *)item)->getName((const char *)&lbl_80558A30);

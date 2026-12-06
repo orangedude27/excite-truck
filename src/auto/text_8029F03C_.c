@@ -39,7 +39,7 @@ extern void fn_802A01C8(void *, Unk802A0794Params *);
 extern void fn_802A02F4(void *, Unk802A0794Params *);
 extern void Abend_Log(const char *, ...);
 extern char lbl_803498AC[];
-extern void *fn_80131810(void *);
+extern void *getQuietValueFile(void *);
 extern void releaseValueFile(void *);
 extern void registerNamedObject(void *);
 extern char lbl_8034989C[];
@@ -706,7 +706,7 @@ extern "C" void fn_8029FD04(void) {
     int childIndex;
     PartemitGroup *child;
     lbl_804B9B7C[1] = 0;
-    group = (PartemitGroup *)fn_80131810(lbl_8034989C);
+    group = (PartemitGroup *)getQuietValueFile(lbl_8034989C);
     if (group != 0) {
         childIndex = 0;
         child = group->child(childIndex++);

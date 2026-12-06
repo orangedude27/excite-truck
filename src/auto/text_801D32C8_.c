@@ -170,7 +170,7 @@ extern "C" void readPhobConfig(void *outConfig, void *configSource) {
 #pragma scheduling on
 #pragma cplusplus reset
 
-extern void *fn_80131810(int);
+extern void *getQuietValueFile(int);
 extern void releaseValueFile(void *);
 extern void readPhobConfig(void *, void *);
 extern int lbl_80562AB0;
@@ -191,7 +191,7 @@ extern "C" void loadPhobConfigByName(void *outConfig, int configName) {
     storeIds[1] = lbl_80562AB4;
     storeIndex = 0;
     do {
-        store = (Fn801D3610Interface *)fn_80131810(*storeIdPtr);
+        store = (Fn801D3610Interface *)getQuietValueFile(*storeIdPtr);
         if (store != 0) {
             if (store->isAvailable(configName) != 0) {
                 configValue = store->getValue(configName);

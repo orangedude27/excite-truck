@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include <types.h>
 
-extern int fn_80131810(void *);
+extern int getQuietValueFile(void *);
 extern int lbl_804BD8CC[3];
 typedef struct { char a[0xC]; char b[0x10]; char c[0x10]; } Lists802AE328;
 extern char lbl_80349FF0[];
@@ -14,7 +14,7 @@ extern u8 lbl_8055F959;
 #pragma dont_inline on
 /* Append the object created for the given argument to the global object list. */
 void fn_802AE2E0(void *arg) {
-    int object = fn_80131810(arg);
+    int object = getQuietValueFile(arg);
     if (object) {
         int *items = (int *)lbl_804BD8CC[0];
         int index = lbl_804BD8CC[1]++;

@@ -2862,7 +2862,7 @@ s32 fn_80164634(void *hud) {
     return *(float *)((char *)hud + 0x98) > *(float *)((char *)hud + 0x84);
 }
 
-extern void *fn_80131810(void *);
+extern void *getQuietValueFile(void *);
 extern void releaseValueFile(void *);
 extern void boundedSprintf(char *, s32, const char *, s32);
 extern s32 fn_80146C2C(s32, s32);
@@ -2878,7 +2878,7 @@ struct TutorialParamNameList {
     virtual void slot2();
     virtual void *getValue(const char *);
 };
-/* The "tutcmd.val" table loaded by fn_80131810.  Its first virtual turns one
+/* The "tutcmd.val" table loaded by getQuietValueFile.  Its first virtual turns one
    of the parameter list's value objects into the collection of items that
    value names; fn_80146C2C builds a value object out of such a collection for
    the screen that asked. */
@@ -2918,7 +2918,7 @@ struct TutorialValueEntry {
     s32 i;
 
     self->entryCount = 0;
-    valueTable = fn_80131810(tutorialCmdValueFileName); /* "tutcmd.val" */
+    valueTable = getQuietValueFile(tutorialCmdValueFileName); /* "tutcmd.val" */
     descCount = 0;
     do {
         descCount++;

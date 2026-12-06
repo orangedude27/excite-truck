@@ -318,7 +318,7 @@ void fn_80236A5C(void *arg0, int arg1) {
     extern char lbl_80340930[], lbl_80340940[], lbl_8034095C[], lbl_80340970[], lbl_803409DC[], lbl_803409E8[], lbl_80340A44[], lbl_80340A50[], lbl_80340A74[], lbl_80340AA4[], lbl_80340A18[], lbl_803409F4[], lbl_803409A8[], lbl_80340984[];
     extern char lbl_8055F0C6;
     extern float lbl_805636E0, lbl_805636E4;
-    extern void *fn_80131810(char *);
+    extern void *getQuietValueFile(char *);
     extern int fn_8002B1D8(const char *, const char *, int);
     extern void *operatorNew(int, char *);
     extern void *operatorNewArray(int, char *);
@@ -369,7 +369,7 @@ void fn_80236A5C(void *arg0, int arg1) {
 
     if (lbl_80498664[0] == 0)
         fn_802369A8(lbl_80498664, 0x64, (int)arg0);
-    parser = fn_80131810(lbl_80498664);
+    parser = getQuietValueFile(lbl_80498664);
     if (parser == 0)
         return;
     mode = 1;
@@ -1117,86 +1117,106 @@ float fn_802383F4(void) { return lbl_805636E0; }
 #pragma push
 #pragma processor 750
 void fn_802383FC(TrailMgr *mgr) {
-    extern float getActiveTimeSeconds(void);
-    extern void *fn_8022EDE4(float *, float);
-    extern void *pushIdentityUIContext(void);
-    extern void fn_8022EE98(void *);
-    extern void fn_80214C54(void *, void *);
-    float f29 = getActiveTimeSeconds();
-    extern float lbl_805636E0, lbl_805636E4, lbl_805636E8;
-    register float f30 = lbl_805636E0;
-    register float f31 = lbl_805636E4;
-    float f27 = lbl_805636E8;
-    long off;
-    unsigned int i;
-    float *temp;
-    unsigned temp2;
-    for (i = 0, off = 0; (int)i < mgr->count; i++, off += 0x34) {
-        TrailEntry *e = (TrailEntry *)((char *)mgr->entries + off);
-        if (e->active == 0) continue;
-        {
-            register float t = f29 - e->field30;
-            void *obj;
-            if (e->keyCount > 0) {
-                int idx = -1;
-                register long j;
-                for (j = 0; j < e->keyCount; j++) {
-                    if (t >= e->keys[j].time) idx = j;
+    struct Pos { float x, y; };
+    union Pair { double d; struct Pos p; };
+    struct Key { float time, scale, z; struct Pos pos; };
+    register float *ap, *bp, *cp;
+    register int offset;
+    register TrailEntry *e;
+    register int i;
+    register void *result;
+    float a[12], b[12], c[12];
+    union Pair ipos;
+    struct Pos pos2, pos1;
+    union Pair interpolated;
+    register float zero, now, one, t, epsilon;
+    register int falseVal;
+
+    now = getActiveTimeSeconds();
+    zero = lbl_805636E0;
+    one = lbl_805636E4;
+    ap = a;
+    epsilon = lbl_805636E8;
+    bp = b;
+    cp = c;
+    i = 0;
+    offset = 0;
+    falseVal = 0;
+    for (; i < mgr->count; offset += 0x34, i++) {
+        e = (TrailEntry *)((char *)mgr->entries + offset);
+        if (e->active != 0) {
+            int index, j, keyoffset, n;
+            t = now - e->field30;
+            n = e->keyCount;
+            if (n > 0) {
+                index = -1;
+                j = 0;
+                keyoffset = 0;
+                for (; j < n; keyoffset += 20, j++) {
+                    if (t >= ((struct Key *)((char *)e->keys + keyoffset))->time) {
+                        index = j;
+                    }
                 }
-                if (idx == -1) {
-                    TrailKey *k = e->keys;
-                    float mtx[12];
-                    mtx[10] = k->f10;
-                    mtx[9] = k->fc;
-                    mtx[4] = f31; mtx[5] = f30; mtx[6] = f30; mtx[7] = f30;
-                    mtx[8] = f31;
-                    mtx[11] = f30;
-                    mtx[0] = f31; mtx[1] = f30; mtx[2] = f30; mtx[3] = f30;
-                    temp = (float *)((char *)obj + 0x38);
-                    *temp = k->f8;
-                    obj = fn_8022EDE4(mtx, k->f4);
-                } else if (idx == e->keyCount - 1) {
-                    TrailKey *k = &e->keys[e->keyCount - 1];
-                    float mtx[12];
-                    mtx[9] = k->fc;
-                    mtx[10] = k->f10;
-                    mtx[0] = f31; mtx[1] = f30; mtx[2] = f30; mtx[3] = f30;
-                    mtx[8] = f31;
-                    mtx[11] = f30;
-                    mtx[4] = f31; mtx[5] = f30; mtx[6] = f30; mtx[7] = f30;
-                    *(float *)((char *)obj + 0x38) = k->f8;
-                    obj = fn_8022EDE4(mtx, k->f4);
+                if (index == -1) {
+                    struct Key *key = (struct Key *)e->keys;
+                    float scale = key->scale, z = key->z;
+                    pos1 = key->pos;
+                    ap[10] = pos1.y; ap[9] = pos1.x; ap[11] = zero;
+                    ap[0] = one; ap[1] = zero; ap[2] = zero; ap[3] = zero;
+                    ap[4] = one; ap[5] = zero; ap[6] = zero; ap[7] = zero; ap[8] = one;
+                    result = fn_8022EDE4(ap, scale);
+                    ((float *)result)[14] = z;
+                } else if (index == n - 1) {
+                    struct Key *key = &((struct Key *)e->keys)[n];
+                    float scale = key[-1].scale, z = key[-1].z;
+                    pos2 = key[-1].pos;
+                    bp[10] = pos2.y; bp[9] = pos2.x; bp[11] = zero;
+                    bp[0] = one; bp[1] = zero; bp[2] = zero; bp[3] = zero;
+                    bp[4] = one; bp[5] = zero; bp[6] = zero; bp[7] = zero; bp[8] = one;
+                    result = fn_8022EDE4(bp, scale);
+                    ((float *)result)[14] = z;
                 } else {
-                    TrailKey *c = &e->keys[idx];
-                    TrailKey *n = &e->keys[idx + 1];
-                    register float denom = n->time - c->time;
-                    register float tt;
-                    float mtx[12];
-                    if (denom <= f27) denom = f27;
-                    temp2 = (unsigned)denom;
-                    tt = (t - c->time) / temp2;
-                    mtx[4] = f31; mtx[5] = f30; mtx[6] = f30; mtx[7] = f30;
-                    mtx[11] = f30;
-                    mtx[0] = f31; mtx[1] = f30; mtx[2] = f30; mtx[3] = f30;
-                    mtx[9] = c->fc + tt * (n->fc - c->fc);
-                    mtx[8] = f31;
-                    mtx[10] = c->f10 + tt * (n->f10 - c->f10);
-                    *(float *)((char *)obj + 0x38) = c->f8 + tt * (n->f8 - c->f8);
-                    obj = fn_8022EDE4(mtx, c->f4 + (unsigned)tt * (n->f4 - c->f4));
+                    struct Key *first = &((struct Key *)e->keys)[index];
+                    struct Key *next = &((struct Key *)e->keys)[index + 1];
+                    float delta = next->time - first->time;
+                    float z0, z1, s1, s0, x0, x1, y1, y0;
+                    register float z, scale, tt;
+
+                    delta = delta > epsilon ? delta : epsilon;
+                    tt = (t - first->time) / delta;
+                    y1 = next->pos.y; y0 = first->pos.y;
+                    x1 = next->pos.x; x0 = first->pos.x;
+                    s1 = next->scale; s0 = first->scale;
+                    z1 = next->z; z0 = first->z;
+                    interpolated.p.y = y0 + tt * (y1 - y0);
+                    scale = s0 + tt * (s1 - s0);
+                    interpolated.p.x = x0 + tt * (x1 - x0);
+                    z = z0 + tt * (z1 - z0);
+                    ipos.d = interpolated.d;
+                    cp[10] = ipos.p.y; cp[9] = ipos.p.x; cp[11] = zero;
+                    cp[0] = one; cp[1] = zero; cp[2] = zero; cp[3] = zero;
+                    cp[4] = one; cp[5] = zero; cp[6] = zero; cp[7] = zero; cp[8] = one;
+                    result = fn_8022EDE4(cp, scale);
+                    ((float *)result)[14] = z;
                 }
             } else {
-                obj = pushIdentityUIContext();
+                result = pushIdentityUIContext();
             }
-            fn_80214C54((void *)e->field20, obj);
-            fn_8022EE98(obj);
-            if (e->flag2C != 0) {
-                register float lim;
-                if (e->keyCount > 0) {
-                    lim = e->keys[e->keyCount - 1].time;
-                } else {
-                    lim = f30;
+            fn_80214C54((void *)e->field20, result);
+            fn_8022EE98(result);
+            {
+                TrailEntry *e2 = (TrailEntry *)((char *)mgr->entries + offset);
+                if (e2->flag2C != 0) {
+                    float lim;
+                    if (e2->keyCount > 0) {
+                        lim = e2->keys[e2->keyCount - 1].time;
+                    } else {
+                        lim = lbl_805636E0;
+                    }
+                    if (t > lim) {
+                        e2->active = falseVal;
+                    }
                 }
-                if (t > lim) e->active = 0;
             }
         }
     }

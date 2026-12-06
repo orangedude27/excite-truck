@@ -10,7 +10,7 @@ extern s32 fn_801D2BF4(s32 *, s32 *);
 extern void fn_802C6CF8(s32);
 extern s32 fn_800241DC(s32 *, u8 *, s32, s32, s32 (*)(s32 *, s32 *));
 extern void qsort(void *, s32, s32, void *);
-extern void *fn_80131810(void);
+extern void *getQuietValueFile(void);
 extern void releaseValueFile(void *);
 extern void fn_801D25BC(void *, void *);
 extern void readSpawnObject(void *, void *);
@@ -783,7 +783,7 @@ extern "C" void fn_801D2AD4(void *arg0) {
         virtual char *fn8();
         virtual Dummy *child(s32);
     };
-    Dummy *list = (Dummy *)fn_80131810();
+    Dummy *list = (Dummy *)getQuietValueFile();
     s32 index;
 
     if (list == NULL) {
