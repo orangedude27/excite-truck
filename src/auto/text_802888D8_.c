@@ -79,7 +79,7 @@ extern void *__dt__Q210JASDrumSet5TPercFv_802894F4(void *, int);
 extern void fn_80289084();
 extern int fn_80289154(int);
 extern int createHeavyEngineSmoke(int);
-extern int fn_80289394(int);
+extern int createEngineFireSmoke(int);
 extern void *operatorNew(int, void *);
 extern int fn_80287B38(void *);
 extern int lbl_8055F6D8;
@@ -200,7 +200,7 @@ int fn_80288B40(int obj) {
     fn_80289084();
     fn_80289154(obj);
     createHeavyEngineSmoke(obj);
-    fn_80289394(obj);
+    createEngineFireSmoke(obj);
     return obj;
 }
 
@@ -609,7 +609,7 @@ int fn_80289154(int smokeSlots) {
 
 #pragma push
 #pragma scheduling invalid_target
-int fn_80289394(int effectOwner) {
+int createEngineFireSmoke(int effectOwner) {
     /* Initialize nw4r::ef smoke-effect creation args in a stack frame (starting at
      * sp20), fill this effect's parameters from fixed sdata2 constants, then create
      * the effect via fn_8028E2F8 (smoke.tex/lbl_8055C880, template lbl_80348B10)
