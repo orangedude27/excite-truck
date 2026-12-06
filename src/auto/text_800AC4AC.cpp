@@ -577,7 +577,7 @@ extern "C" void fn_800C4B5C(s32, s32);
 extern "C" void *fn_800C4B8C(s32);
 extern "C" u32 lbl_802EEF40[];
 extern "C" s32 readFat12ClusterEntry(void *, s32, s32 *);
-extern "C" s32 fn_800AFE14(void *, s32, s32 *);
+extern "C" s32 readFat16ClusterEntry(void *, s32, s32 *);
 extern "C" s32 readFat32ClusterEntry(void *, s32, s32 *);
 extern "C" s32 parseAudioStreamHeader(void *, s32, s32);
 extern "C" void fn_800C3960(s32 *, s32 *, u32, s16 *, u32, s32);
@@ -5832,7 +5832,7 @@ loop_body:
         result = readFat12ClusterEntry(volume, (u16)cluster, (s32 *)&nextCluster);
         break;
     case 1:
-        result = fn_800AFE14(volume, cluster, (s32 *)&nextCluster);
+        result = readFat16ClusterEntry(volume, cluster, (s32 *)&nextCluster);
         break;
     case 2:
         result = readFat32ClusterEntry(volume, cluster, (s32 *)&nextCluster);
@@ -5973,7 +5973,7 @@ extern "C" s32 VFiPFFAT_ReadClusterNoPage(void *file, s32 cluster, s32 chainPos,
             result = readFat12ClusterEntry(*(void **)(fileBytes + 0x34), (u16)cluster, outCluster);
             break;
         case VF_FAT_TYPE_16:
-            result = fn_800AFE14(*(void **)(fileBytes + 0x34), cluster, outCluster);
+            result = readFat16ClusterEntry(*(void **)(fileBytes + 0x34), cluster, outCluster);
             break;
         case VF_FAT_TYPE_32:
             result = readFat32ClusterEntry(*(void **)(fileBytes + 0x34), cluster, outCluster);
@@ -6873,7 +6873,7 @@ cluster_result:
 }
 
 extern "C" s32 readFat12ClusterEntry(void *, s32, s32 *);
-extern "C" s32 fn_800AFE14(void *arg0, s32 arg1, s32 *arg2);
+extern "C" s32 readFat16ClusterEntry(void *arg0, s32 arg1, s32 *arg2);
 extern "C" s32 fn_800B5260(void *, void *, u32, u32, s32);
 extern "C" s32 fn_800AE620(s32 fileInfo, s32 sector, s32 modeFlag, s32 outSector) {
     /* Map a file sector to the disk sector its FAT chain points at: forward modeFlag
@@ -7389,7 +7389,7 @@ extern "C" void fn_800AF2B8(void *field) {
 
 extern "C" s32 VFiPFFAT_TraceClustersChain(void *volume, s32 cluster, s32 *outEntry) {
     /* Reads the FAT entry for `cluster` into `*outEntry` according to the volume's FAT type
-           * at +0x1C (0 = FAT12 via readFat12ClusterEntry, 1 = FAT16 via fn_800AFE14, 2 = FAT32 via readFat32ClusterEntry),
+           * at +0x1C (0 = FAT12 via readFat12ClusterEntry, 1 = FAT16 via readFat16ClusterEntry, 2 = FAT32 via readFat32ClusterEntry),
       * or sets `*outEntry = -1` and returns error 0xF for an invalid FAT type. */
     s32 result;
     switch (*(s32 *)((u8 *)volume + 0x1C)) {
@@ -7397,7 +7397,7 @@ extern "C" s32 VFiPFFAT_TraceClustersChain(void *volume, s32 cluster, s32 *outEn
         result = ((s32 (*)(void *, u16))readFat12ClusterEntry)(volume, (u16)cluster);
         break;
     case 1:
-        result = ((s32 (*)(void *, s32, s32 *))fn_800AFE14)(volume, cluster, outEntry);
+        result = ((s32 (*)(void *, s32, s32 *))readFat16ClusterEntry)(volume, cluster, outEntry);
         break;
     case 2:
         result = ((s32 (*)(void *, s32, s32 *))readFat32ClusterEntry)(volume, cluster, outEntry);
@@ -7690,7 +7690,7 @@ retry:
     return 0;
 }
 #pragma pop
-extern "C" s32 fn_800AFE14(void *stream, s32 sampleIndex, s32 *outSample) {
+extern "C" s32 readFat16ClusterEntry(void *stream, s32 sampleIndex, s32 *outSample) {
     u16 sampleValue;
     u32 blockIndex;
     u16 blockOffset;
@@ -17062,8 +17062,8 @@ s32 sp1C = 0x80320000 - 0x3D68;
 s32 sp20 = 0x80320000 - 0x2A80;
 register s32 maxOutput;
   register u8* table = (u8*)lbl_802F3D60;
-register s32 i = 0;
-register s32 outputIndex = 0;
+register s32 i;
+register s32 outputIndex;
 register s16* output;
 register s16* inputCursor = arg9;
 register s8 status;
@@ -17095,6 +17095,8 @@ sp18 = ((u32)(-sp14 | sp14) >> 31) + 2;
 inputCursor = arg9;
   u32* maskTable = (u32*)(table + 0x1F4);
   s16* decodeTable = (s16*)(table + 0x1D0);
+i = 0;
+outputIndex = 0;
 while (i < sp18) {
 type = *inputCursor;
 status = (s8)*((u8*)sp1C + type);
@@ -17127,10 +17129,13 @@ if (type == 0xD || type == 0x10) {
 bits = ctx->bitIndex;
 ctx->bitIndex = bits + 4;
 shift = 0x10 - (bits & 7);
-sign = (((u32)((u8*)arg1)[((byteIndex = (bits >> 3) & 0x1FFF) + 1) & 0x1FFF] << 8) | ((u8*)arg1)[byteIndex]) & maskTable[shift];
-sign >>= shift - 4;
+byteIndex = (bits >> 3) & 0x1FFF;
+{
+u32 val = (((u32)((u8*)arg1)[byteIndex] << 8) | ((u8*)arg1)[(byteIndex + 1) & 0x1FFF]) & maskTable[shift];
+val >>= shift - 4;
 ctx->bitIndex -= 0x14;
-raw |= ((sign & 0xF) << 12);
+raw |= ((val & 0xF) << 12);
+}
 } else {
 ctx->bitIndex -= 0x10;
 }
@@ -17174,7 +17179,7 @@ y = -y;
 
 output[0] = x;
 output[1] = y;
-if ((s32)ctx->limit < ctx->bitIndex) {
+if ((s32)ctx->bitIndex > ctx->limit) {
 if (arg8 == 1 && *arg10 == 0) {
 *arg10 = (s16)outputIndex;
 }

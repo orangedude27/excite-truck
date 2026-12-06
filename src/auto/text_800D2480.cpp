@@ -577,7 +577,7 @@ extern "C" void fn_800C4B5C(s32, s32);
 extern "C" void *fn_800C4B8C(s32);
 extern "C" u32 lbl_802EEF40[];
 extern "C" s32 readFat12ClusterEntry(void *, s32, s32 *);
-extern "C" s32 fn_800AFE14(void *, s32, s32 *);
+extern "C" s32 readFat16ClusterEntry(void *, s32, s32 *);
 extern "C" s32 readFat32ClusterEntry(void *, s32, s32 *);
 extern "C" s32 parseAudioStreamHeader(void *, s32, s32);
 extern "C" void fn_800C3960(s32 *, s32 *, u32, s16 *, u32, s32);
@@ -5831,7 +5831,7 @@ loop_body:
         result = readFat12ClusterEntry(volume, (u16)cluster, (s32 *)&nextCluster);
         break;
     case 1:
-        result = fn_800AFE14(volume, cluster, (s32 *)&nextCluster);
+        result = readFat16ClusterEntry(volume, cluster, (s32 *)&nextCluster);
         break;
     case 2:
         result = readFat32ClusterEntry(volume, cluster, (s32 *)&nextCluster);
@@ -5972,7 +5972,7 @@ extern "C" s32 VFiPFFAT_ReadClusterNoPage(void *file, s32 cluster, s32 chainPos,
             result = readFat12ClusterEntry(*(void **)(fileBytes + 0x34), (u16)cluster, outCluster);
             break;
         case VF_FAT_TYPE_16:
-            result = fn_800AFE14(*(void **)(fileBytes + 0x34), cluster, outCluster);
+            result = readFat16ClusterEntry(*(void **)(fileBytes + 0x34), cluster, outCluster);
             break;
         case VF_FAT_TYPE_32:
             result = readFat32ClusterEntry(*(void **)(fileBytes + 0x34), cluster, outCluster);
@@ -6872,7 +6872,7 @@ cluster_result:
 }
 
 extern "C" s32 readFat12ClusterEntry(void *, s32, s32 *);
-extern "C" s32 fn_800AFE14(void *arg0, s32 arg1, s32 *arg2);
+extern "C" s32 readFat16ClusterEntry(void *arg0, s32 arg1, s32 *arg2);
 extern "C" s32 fn_800B5260(void *, void *, u32, u32, s32);
 extern "C" s32 readFat32ClusterEntry(void *, s32, s32 *);
 extern "C" s32 fn_800AE620(s32 fileInfo, s32 sector, s32 modeFlag, s32 outSector) {
@@ -7389,7 +7389,7 @@ extern "C" void fn_800AF2B8(void *field) {
 
 extern "C" s32 VFiPFFAT_TraceClustersChain(void *volume, s32 cluster, s32 *outEntry) {
     /* Reads the FAT entry for `cluster` into `*outEntry` according to the volume's FAT type
-     * at +0x1C (0 = FAT12 via readFat12ClusterEntry, 1 = FAT16 via fn_800AFE14, 2 = FAT32 via readFat32ClusterEntry),
+     * at +0x1C (0 = FAT12 via readFat12ClusterEntry, 1 = FAT16 via readFat16ClusterEntry, 2 = FAT32 via readFat32ClusterEntry),
      * or sets `*outEntry = -1` and returns error 0xF for an invalid FAT type. */
     s32 result;
     switch (*(s32 *)((u8 *)volume + 0x1C)) {
@@ -7397,7 +7397,7 @@ extern "C" s32 VFiPFFAT_TraceClustersChain(void *volume, s32 cluster, s32 *outEn
         result = ((s32 (*)(void *, u16))readFat12ClusterEntry)(volume, (u16)cluster);
         break;
     case 1:
-        result = ((s32 (*)(void *, s32, s32 *))fn_800AFE14)(volume, cluster, outEntry);
+        result = ((s32 (*)(void *, s32, s32 *))readFat16ClusterEntry)(volume, cluster, outEntry);
         break;
     case 2:
         result = ((s32 (*)(void *, s32, s32 *))readFat32ClusterEntry)(volume, cluster, outEntry);
@@ -7690,7 +7690,7 @@ retry:
     return 0;
 }
 #pragma pop
-extern "C" s32 fn_800AFE14(void *stream, s32 sampleIndex, s32 *outSample) {
+extern "C" s32 readFat16ClusterEntry(void *stream, s32 sampleIndex, s32 *outSample) {
     u16 sampleValue;
     u32 blockIndex;
     u16 blockOffset;
