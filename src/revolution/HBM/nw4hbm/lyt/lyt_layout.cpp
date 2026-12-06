@@ -310,6 +310,7 @@ const ut::Rect Layout::GetLayoutRect() const {
     }
 }
 
+// Sets the tag processor used for escape-code processing in every pane of the layout.
 void Layout::SetTagProcessor(ut::TagProcessorBase<wchar_t>* pTagProcessor) {
     SetTagProcessorImpl(mpRootPane, pTagProcessor);
 }
