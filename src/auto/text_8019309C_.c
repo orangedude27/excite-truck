@@ -3258,7 +3258,7 @@ void fn_8019743C(void *p, void *arg1) {
 #pragma processor reset
 int considerMovingTruckTarget(void *self, void *candidate) {
     // Check whether a candidate is within angular/distance bounds of self; if so,
-    // report it via fn_80197AB8 and return 1. Returns 0 when rejected/filtered out.
+    // report it via recordTruckTargetHit and return 1. Returns 0 when rejected/filtered out.
     int id;
     int result = 0;
     int valid;
@@ -3271,7 +3271,7 @@ int considerMovingTruckTarget(void *self, void *candidate) {
     extern float lbl_80562160, lbl_80562170, lbl_80562184;
     extern float fn_80137850(void *);
     extern double __fabs(double);
-    extern void fn_80197AB8(void *, int, float, float, float);
+    extern void recordTruckTargetHit(void *, int, float, float, float);
 
     if (*(int *)((char *)self + 0x2D0) & 2) return 0;
     allow = 1;
@@ -3291,7 +3291,7 @@ int considerMovingTruckTarget(void *self, void *candidate) {
         limit = lbl_80562184 + *(float *)((char *)self + 0x274);
         distance = distance < bound ? distance : bound;
         if (distance < limit) {
-            fn_80197AB8(self, id, *(float *)((char *)(*(void **)candidate) + 4), angle,
+            recordTruckTargetHit(self, id, *(float *)((char *)(*(void **)candidate) + 4), angle,
                 *(float *)((char *)candidate + 0x10));
             result = 1;
         }
@@ -3305,7 +3305,7 @@ extern Obj *fn_801B2ED0(int);
 extern float lbl_80562194;
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_80197AB8(void *arg0, int arg1, float farg0, float farg1, float farg2) {
+extern "C" void recordTruckTargetHit(void *arg0, int arg1, float farg0, float farg1, float farg2) {
     class VObj {
     public:
         virtual void d0();
