@@ -44,7 +44,7 @@ extern u32 lbl_8055D75C;
 extern u8 lbl_8035F700[];
 extern u8 lbl_8035FB80[];
 extern u64 OSGetTime(void);
-extern void CircleBufferInitialize(u32);
+extern void AXOutNewFrame(u32);
 extern void DSPAssertTask(void *);
 extern void AIInitDMA(void *, u32);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -936,7 +936,7 @@ enum {
  * II), the four sound ring lists and the AI DMA buffer that is about to be
  * filled.  lbl_8055D73C keeps a running total of the items written, which
  * fn_80031248 hands back, and the buffer is flushed to memory at the end.
- * Called by CircleBufferInitialize and by the audio start-up fn_800320E8. */
+ * Called by AXOutNewFrame and by the audio start-up fn_800320E8. */
 void CircleBufferReadBytes(u32 voiceBlock, u32 dmaBuffer, void *ringLists) {
 #define ccWritePtr  lbl_8055D744 /* write position in the current CC buffer */
 #define ccMessageId lbl_8055D73C /* running total of the items written */
@@ -1307,7 +1307,7 @@ extern void InitMetroTRKCommTable(void);
 extern s32 AXGetNumVoices(void);
 extern void CircleBufferReadBytes(u32, u32, void *);
 extern void *__AXGetCurrentProfile(void);
-void CircleBufferInitialize(u32 arg0) {
+void AXOutNewFrame(u32 arg0) {
     AXPROFILE_80031C *current;
     void *list;
     void *rmt[4];
@@ -1376,7 +1376,7 @@ void CircleBufferInitialize(u32 arg0) {
     }
 }
 /* Initialize/tick the audio/DSP path: capture start time on first entry,
- * transition state (reset + CircleBufferInitialize or assert DSP task), and
+ * transition state (reset + AXOutNewFrame or assert DSP task), and
  * advance the AI DMA buffer ring when enabled. */
 void fn_80031ED4(void) {
     u64 time;
@@ -1387,7 +1387,7 @@ void fn_80031ED4(void) {
     }
     if (lbl_8055D780 == 1U) {
         lbl_8055D780 = 0;
-        CircleBufferInitialize(0);
+        AXOutNewFrame(0);
     } else {
         lbl_8055D780 = 2;
         DSPAssertTask(lbl_8035FB80);
@@ -1410,7 +1410,7 @@ extern u32 lbl_8055D75C;
 extern u8 lbl_8035F700[];
 extern u8 lbl_8035FB80[];
 extern u64 OSGetTime(void);
-extern void CircleBufferInitialize(u32);
+extern void AXOutNewFrame(u32);
 extern void OSWakeupThread(void *);
 extern void DSPAssertTask(void *);
 extern void AIInitDMA(void *, u32);
@@ -1429,7 +1429,7 @@ void fn_80031F9C(void) {
      * resumes on the DSP.  Names this build lost: lbl_8055D780 is
      * __AXOutDspReady, lbl_8055D778/7C the time stamp fn_80031ED4
      * (__AXOutAiCallback) takes when it asserts the task, and
-     * CircleBufferInitialize() is __AXOutNewFrame(). */
+     * AXOutNewFrame() is __AXOutNewFrame(). */
 #define __AXOutDspReady       lbl_8055D780
 #define __AXDSPAssertTimeHi   lbl_8055D778
 #define __AXDSPAssertTimeLo   lbl_8055D77C
@@ -1442,7 +1442,7 @@ void fn_80031F9C(void) {
      * up and leave the next frame to the AI callback. */
     if (__AXOutDspReady == AX_OUT_DSP_W4_TASK) {
         __AXOutDspReady = AX_OUT_DSP_IDLE;
-        CircleBufferInitialize((u32)(OSGetTime() - (((u64)__AXDSPAssertTimeHi << 32) | __AXDSPAssertTimeLo)) >> 2);
+        AXOutNewFrame((u32)(OSGetTime() - (((u64)__AXDSPAssertTimeHi << 32) | __AXDSPAssertTimeLo)) >> 2);
     } else {
         __AXOutDspReady = AX_OUT_DSP_UP;
     }
