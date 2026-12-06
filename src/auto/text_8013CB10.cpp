@@ -2550,19 +2550,21 @@ struct StageVec {
     }
 };
 // fn_80140D1C: processes array items, flushing buffer to fn_80141558 when item[0x1E] set, or stores to dst
+#pragma push
+#pragma dont_inline off
+#pragma inline_depth(8)
+#pragma opt_propagation on
+#pragma opt_common_subs on
+#pragma scheduling on
 extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
 {
-  f32 buffer[96];
-  StageVec st;
-  s32 count;
   s32 i;
+  s32 count;
   u8 *item;
   f32 *dst;
 
   fn_8013EB30(arg0);
-  st.buf = buffer;
-  st.cap = 32;
-  st.idx = 0;
+  StageVec st;
   for (count = (*((s32 *) (((u8 *) arg1) + 4))) - 1; count >= 0; count--)
   {
     item = *((u8 **) (((u8 *) (*((void **) arg1))) + (count * 8)));
@@ -2594,26 +2596,13 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
     fn_80141558(((u8 *) arg0) + 0x280, (s32) st.buf, st.idx, *((s32 *) (((u8 *) arg0) + 0x288)));
     st.idx = 0;
   }
-  i = 0;
-  do
+  RingBuf8013D2C4 *rb = (RingBuf8013D2C4 *)(((u8 *)arg0) + 0xC0);
+  for (i = 0; rb->peek(i) != 0; i++)
   {
-    s32 cap = *((s32 *) (((u8 *) arg0) + 0xC4));
-    s32 head = *((s32 *) (((u8 *) arg0) + 0xCC));
-    s32 end = (cap + ((*((s32 *) (((u8 *) arg0) + 0xC8))) - head)) % cap;
-    if (i >= end)
-    {
-      break;
-    }
-    item = *((u8 **) (((u8 *) arg0) + 0xC0));
-    fn_80140B98(arg0, *((void **) ((item + ((((i + cap) + (*((s32 *) (((u8 *) arg0) + 0xCC)))) % cap) * 12)) + 8)), 4);
-    i++;
+    fn_80140B98(arg0, *(void **)(rb->peek(i) + 8), 4);
   }
-  while (1);
-  memset(&st, 0, sizeof(st));
 }
-
-#pragma push
-#pragma use_lmw_stmw off
+#pragma pop
 /* One update of a row of the results overlay (the panel at owner+0x134) for the
  * item record it shows.  It refreshes the row's text fields - the record's
  * three bonus parts (+0x10, +0x14, +0x18) summed at +0x30, the time bonus at
