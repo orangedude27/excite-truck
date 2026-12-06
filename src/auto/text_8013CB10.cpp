@@ -2541,6 +2541,13 @@ struct StageVec {
     f32 *buf;
     s32 idx;
     s32 cap;
+    f32 storage[96];
+    inline StageVec() : buf(storage), idx(0), cap(32) {}
+    inline ~StageVec() {
+        buf = 0;
+        idx = 0;
+        cap = 0;
+    }
 };
 // fn_80140D1C: processes array items, flushing buffer to fn_80141558 when item[0x1E] set, or stores to dst
 extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
