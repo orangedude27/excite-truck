@@ -34,7 +34,7 @@ void fn_802C1C30(void) {}
 #pragma ppc_psq_save off
 #pragma use_lmw_stmw off
 void fn_802C1C34(void *arg0, void *obj, int slot) {
-#pragma scheduling invalid_target
+#pragma scheduling 603
     typedef struct { int v[9]; } Block9;
     typedef struct { float v[3]; } Vec3;
     float pos[3], mat[9], vel[3], scale[3];
@@ -48,8 +48,7 @@ void fn_802C1C34(void *arg0, void *obj, int slot) {
     if (index < 0) return;
     if (index >= lbl_8055FB2C) return;
     info = fn_802C110C(index);
-    list = (int **)lbl_8055FB30;
-    data = list[index];
+    data = (list = (int **)lbl_8055FB30)[index];
     if (data == 0) return;
     if (((int (*)(void *))(*(int **)obj)[8])(obj) == 0x3eb) {
         if (((float *)data)[10] < lbl_80564E70)
@@ -59,8 +58,8 @@ void fn_802C1C34(void *arg0, void *obj, int slot) {
     if (((float *)data)[10] < lbl_80564E70) return;
     recent = &lbl_804C1050[slot * 2];
     if (index != *(int *)recent || lbl_80564E78 < lbl_8055FB38 - recent[1]) {
-        float one = lbl_80564E54, zero = lbl_80564E50, bias = lbl_80564E80;
         if (*((unsigned char *)info + 0x28)) {
+            float one = lbl_80564E54, zero = lbl_80564E50;
             entry = fn_802C120C();
             entry[1] = (int)data;
             list[index] = 0;
@@ -98,6 +97,7 @@ void fn_802C1C34(void *arg0, void *obj, int slot) {
     *(int *)recent = index;
     recent[1] = lbl_8055FB38;
 }
+#pragma cplusplus off
 #pragma pop
 void fn_802C1F80(int allocation) {
     /* No-op finalizer: receives an allocation header (userData - 4) but does nothing. */
