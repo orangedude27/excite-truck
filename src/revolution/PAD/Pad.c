@@ -180,7 +180,7 @@ void padDeviceProbeCallback(s32 chan, u32 status) {
 }
 
 #pragma optimization_level 3
-void padTypeCallback(s32 chan, u32 type) {
+/* SI controller-type probe callback: records the detected type, starts the probe transfer for supported devices (recalibrating when flagged), and advances to the next queued channel. */ void padTypeCallback(s32 chan, u32 type) {
     u32 chanBit;
     u32 resetChan;
     u32 recalibrate;
