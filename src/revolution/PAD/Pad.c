@@ -20,7 +20,7 @@
 
 /* Forward declarations */
 void UpdateOrigin(s32 chan);
-void fn_80056308(s32 chan, u32 status);
+void padProbeCallback(s32 chan, u32 status);
 void fn_800563C8(s32 chan, u32 status);
 void padTypeCallback(s32 chan, u32 type);
 BOOL fn_800567BC(u32 mask);
@@ -138,7 +138,7 @@ void UpdateOrigin(s32 chan) {
     }
 }
 
-void fn_80056308(s32 chan, u32 status) {
+void padProbeCallback(s32 chan, u32 status) {
     /* SI transfer callback: on success, refresh PAD origin/response and enable polling, then advance probing to the next pending channel. */
     u32 response[2];
     s32 enabledChan;
@@ -227,13 +227,13 @@ void padTypeCallback(s32 chan, u32 type) {
     }
     if (!(type & 0x80000000) || (type & 0x04000000)) {
         if (recalibrate) {
-            rc = SITransfer(sProbeChan, &sProbeCmdB, 3, &Origin[sProbeChan], 10, fn_80056308, 0);
+            rc = SITransfer(sProbeChan, &sProbeCmdB, 3, &Origin[sProbeChan], 10, padProbeCallback, 0);
         } else {
-            rc = SITransfer(sProbeChan, &sProbeCmdA, 1, &Origin[sProbeChan], 10, fn_80056308, 0);
+            rc = SITransfer(sProbeChan, &sProbeCmdA, 1, &Origin[sProbeChan], 10, padProbeCallback, 0);
         }
     } else if ((type & 0x00100000) && !(type & 0x00080000) && !(type & 0x00040000)) {
         if (type & 0x40000000) {
-            rc = SITransfer(resetChan, &sProbeCmdA, 1, &Origin[resetChan], 10, fn_80056308, 0);
+            rc = SITransfer(resetChan, &sProbeCmdA, 1, &Origin[resetChan], 10, padProbeCallback, 0);
         } else {
             rc = SITransfer(resetChan, &CmdProbeDevice[resetChan], 3, &Origin[resetChan], 8, fn_800563C8, 0);
         }
