@@ -533,8 +533,11 @@ void fn_80263980(void *setting) {
 
 extern double lbl_80563BE0;
 s32 handleToggleSwitchInput(void *obj, s32 event) {
-    /* Handles events 0x125/0x126/0x127: when enabled, latches state at +0x28
-     * and records a start time at +0x2C (ms) on event 0x125. */
+    /* D-pad input for an options-menu toggle item (enabled flag at +0x29):
+     * up (0x125) latches the on-state at +0x28 and stamps the switch-on time
+     * in seconds at +0x2C (ms / 1000); down (0x127) clears it; left (0x126)
+     * does nothing. The dispatch runs twice, the second pass latching without
+     * re-stamping the time. */
     u8 *objBytes = (u8 *)obj;
 
     if (objBytes[0x29] != 0) {
