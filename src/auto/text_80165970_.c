@@ -532,7 +532,7 @@ void fn_801662FC(void)
 extern void *fn_80166754(void *);
 #pragma processor gekko
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
+#pragma scheduling 603
 void fn_801663C8(int count, const void *records, const void *config)
 {
   typedef struct Entry
