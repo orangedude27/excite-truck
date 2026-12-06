@@ -115,7 +115,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern void* lbl_8055F7D0;
   extern void* lbl_8055F7D8;
   extern void* lbl_8055F7D4;
-  extern "C" int fn_8029AF24(int);
+  extern "C" int drawExhaustTorchMan(int);
     extern "C" float fn_801E7E18(void);
   extern "C" int GetCarSnapshot(int);
   extern "C" int fn_8029771C(void*, float*, void*, float);
@@ -1980,7 +1980,7 @@ extern "C" int fn_8029AEE8(void *torches) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" int fn_8029AF24(int managerPtr) {
+extern "C" int drawExhaustTorchMan(int managerPtr) {
     /* For a manager with at least one entry, sum the per-entry counts (from getNoteTrack) of
        entries flagged at +0x35, convert its +0x1EC value through fn_802C9A4C, then reserve and
        build the two count-sized structures held at +0x1E8 and +0x1E4. */
@@ -2433,7 +2433,7 @@ extern "C" int fn_8029BA0C(void *arg0) {
 extern "C" void fn_8029BA8C(void* backfireMan) {
     /* Tick the backfire system: load the ExhaustTorchMan pointer stored at +0 of
        the BackfireMan object and pass it on to be rebuilt for this frame. */
-    fn_8029AF24(*(int*)backfireMan);
+    drawExhaustTorchMan(*(int*)backfireMan);
 }
 
 extern "C" void *getTrackNote(void *, int);
@@ -2565,7 +2565,7 @@ extern "C" int fn_8029C190(void*);
 extern "C" void* getNoteTrack(int);
 extern "C" int getTrackCount(void);
 extern "C" int fn_8029AEE8(void*);
-extern "C" int fn_8029AF24(int);
+extern "C" int drawExhaustTorchMan(int);
 extern "C" void fn_8029BDB8(void *torchFireMan) {
     /* Clear the TorchFireMan's active fire-effect count (+0xA4) at the start of a frame. */
     *(int *)((char *)torchFireMan + 0xA4) = 0;
