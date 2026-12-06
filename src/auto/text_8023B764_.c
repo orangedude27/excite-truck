@@ -70,7 +70,7 @@ void fn_8023B77C(void) {
 #pragma push
 #pragma opt_common_subs off
 /* Initialize and run one game context frame sequence, preparing buffers/state used by subsequent systems. */
-void fn_8023B7EC(void *context, s32 arg1, s32 arg2, s32 arg3) {
+void MSingle_BeginEventFrame(void *context, s32 arg1, s32 arg2, s32 arg3) {
     s32 tempBuf[16];
     fn_802ECC18(0);
     fn_802445FC(arg1, arg2, arg3);
@@ -182,7 +182,7 @@ void MSingle_DoEvent(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (fn_80204024() != 0)
             fn_8012BF28();
         fn_801E952C(&frame.context);
-        fn_8023B7EC(&frame.context, arg0, arg1, arg3);
+        MSingle_BeginEventFrame(&frame.context, arg0, arg1, arg3);
         frame.context.zero = 0;
         frame.context.arg3 = arg3;
         if (fn_8023B764(arg3, frame.context.value) != 0) {
