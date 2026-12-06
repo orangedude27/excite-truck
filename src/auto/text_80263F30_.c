@@ -482,33 +482,6 @@ struct SparkArray802646D0 {
         items2 = mem;
     }
 };
-struct Emitter802646D0 {
-    Desc802646D0 desc;
-    void *art;
-    SparkArray802646D0 arr;
-    float inv0;
-    float inv1;
-    float inv2;
-    float timer;
-    static inline float maxf(float a, float b) {
-        return (a > b) ? a : b;
-    }
-    inline void init(const Desc802646D0 &d) {
-        extern float lbl_80563BFC;
-        extern float lbl_80563C00;
-        extern float lbl_80563C04;
-        extern float lbl_80563BF0;
-        extern void *ArtSetGet(const char *);
-        desc = d;
-        art = ArtSetGet((const char *)d.a[0]);
-        arr.init(d.a[9]);
-        inv0 = lbl_80563C00 / maxf(lbl_80563BFC, *(float *)&desc.a[11]);
-        inv1 = lbl_80563C04 / maxf(lbl_80563BFC, *(float *)&desc.a[11]);
-        inv2 = lbl_80563C00 / maxf(lbl_80563BFC, *(float *)&desc.a[12]);
-        arr.count = 0;
-        timer = lbl_80563BF0;
-    }
-};
 #pragma pop
 
 #pragma push
