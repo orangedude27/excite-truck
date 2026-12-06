@@ -2162,11 +2162,6 @@ extern "C" void fn_8029B274(void *arg0, float *c, unsigned char arg2, void *arg3
 }
 #pragma pop
 
-static inline void drawPt_8029B43C(int color, int flag, const float *pos, float u, float v)
-{
-  fn_802C8E00(color, flag, pos[0], pos[1], pos[2], u, v);
-}
-
 #pragma push
 #pragma processor 603
 extern "C" void fn_8029B43C(void *arg0, void *entry, unsigned char arg2, float f, float, float, float, float)
