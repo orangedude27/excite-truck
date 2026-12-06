@@ -1040,7 +1040,7 @@ extern "C" void fn_801E41D8(float *, float *, int, float);
 struct Vec3f { float x, y, z; };
 static inline void Mtx43MultVec(const float *m, const Vec3f *src, Vec3f *dst) {
     if (dst == src) {
-        float m3, y, m4, m0, x, m1, z, m6, m7, m2, m5, m8;
+        float m3, y, x, m0, m1, m4, z, m6, m7, m2, m5, m8;
         m3 = m[3]; y = src->y; m4 = m[4]; m5 = m[5];
         m0 = m[0]; x = src->x; m1 = m[1]; m2 = m[2];
         m6 = m[6]; z = src->z; m7 = m[7]; m8 = m[8];
@@ -1048,7 +1048,7 @@ static inline void Mtx43MultVec(const float *m, const Vec3f *src, Vec3f *dst) {
         dst->y = (z * m7) + ((x * m1) + (y * m4));
         dst->z = (z * m8) + ((x * m2) + (y * m5));
     } else {
-        float m3, y, m4, m0, x, m1, z, m6, m7, m2, m5, m8;
+        float m3, y, x, m0, m1, m4, z, m6, m7, m2, m5, m8;
         m3 = m[3]; y = src->y; m4 = m[4]; m5 = m[5];
         m0 = m[0]; x = src->x; m1 = m[1]; m2 = m[2];
         m6 = m[6]; z = src->z; m7 = m[7]; m8 = m[8];
@@ -1086,7 +1086,7 @@ extern "C" void fn_801C2BF8(void *arg0, const float *arg1) {
                 const Vec3f *src = &a;
                 Vec3f *dst = &outA;
                 if (dst == src) {
-                    float m3, y, m4, m0, x, m1, z, m6, m7, m2, m5, m8;
+                    float m3, y, x, m0, m1, m4, z, m6, m7, m2, m5, m8;
                     m3 = m[3]; y = src->y; m4 = m[4]; m5 = m[5];
                     m0 = m[0]; x = src->x; m1 = m[1]; m2 = m[2];
                     m6 = m[6]; z = src->z; m7 = m[7]; m8 = m[8];
@@ -1094,7 +1094,7 @@ extern "C" void fn_801C2BF8(void *arg0, const float *arg1) {
                     dst->y = (z * m7) + ((x * m1) + (y * m4));
                     dst->z = (z * m8) + ((x * m2) + (y * m5));
                 } else {
-                    float m3, y, m4, m0, x, m1, z, m6, m7, m2, m5, m8;
+                    float m3, y, x, m0, m1, m4, z, m6, m7, m2, m5, m8;
                     m3 = m[3]; y = src->y; m4 = m[4]; m5 = m[5];
                     m0 = m[0]; x = src->x; m1 = m[1]; m2 = m[2];
                     m6 = m[6]; z = src->z; m7 = m[7]; m8 = m[8];
@@ -1109,7 +1109,7 @@ extern "C" void fn_801C2BF8(void *arg0, const float *arg1) {
                 const Vec3f *src = &b;
                 Vec3f *dst = &outB;
                 if (dst == src) {
-                    float m3, y, m4, m0, x, m1, z, m6, m7, m2, m5, m8;
+                    float m3, y, x, m0, m1, m4, z, m6, m7, m2, m5, m8;
                     m3 = m[3]; y = src->y; m4 = m[4]; m5 = m[5];
                     m0 = m[0]; x = src->x; m1 = m[1]; m2 = m[2];
                     m6 = m[6]; z = src->z; m7 = m[7]; m8 = m[8];
@@ -1117,7 +1117,7 @@ extern "C" void fn_801C2BF8(void *arg0, const float *arg1) {
                     dst->y = (z * m7) + ((x * m1) + (y * m4));
                     dst->z = (z * m8) + ((x * m2) + (y * m5));
                 } else {
-                    float m3, y, m4, m0, x, m1, z, m6, m7, m2, m5, m8;
+                    float m3, y, x, m0, m1, m4, z, m6, m7, m2, m5, m8;
                     m3 = m[3]; y = src->y; m4 = m[4]; m5 = m[5];
                     m0 = m[0]; x = src->x; m1 = m[1]; m2 = m[2];
                     m6 = m[6]; z = src->z; m7 = m[7]; m8 = m[8];
