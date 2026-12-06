@@ -1847,33 +1847,37 @@ extern "C" void fn_802A4524(void *emitter) {
 extern "C" f32 fn_80287BC8(f32, f32);
 extern "C" f32 fn_801E7E18(void);
 #pragma scheduling invalid_target
-extern "C" void spawnTrailParticle(void* arg0, void* arg1, void* arg2, f32 farg0) {
-    /* Append a particle/emitter record (pos, scaled velocity/jitter, time, weight) if the emitter is active and has capacity. */
-    f32 savedWeight = farg0;
-    long writeIndex = *(s32*)((char*)arg0 + 4);
-    if (writeIndex >= *(s32*)((char*)arg0 + 8))
+extern "C" void spawnTrailParticle(void* pool, void* pos, void* vel, f32 weight) {
+    /* Append a 32-byte trail-particle record (position, velocity scaled by the
+     * emitter's per-axis factors plus random jitter from fn_80287BC8, current
+     * game time from fn_801E7E18, and the passed weight) at the pool's write
+     * index, but only when the pool has free capacity and the emitter's
+     * activity value at +0x18 exceeds the 1.0 - lbl_80558DC4 threshold. */
+    f32 savedWeight = weight;
+    long writeIndex = *(s32*)((char*)pool + 4);
+    if (writeIndex >= *(s32*)((char*)pool + 8))
         return;
-    s32 isActive = *(f32*)((char*)arg0 + 0x18) >
+    s32 isActive = *(f32*)((char*)pool + 0x18) >
         lbl_80564730 - lbl_80558DC4;
     if (!isActive)
         return;
-    f32 posX = *(f32*)arg1;
-    f32 posY = *(f32*)((char*)arg1 + 4);
-    f32* dst = (f32*)(*(s32*)arg0 + (writeIndex << 5));
+    f32 posX = *(f32*)pos;
+    f32 posY = *(f32*)((char*)pos + 4);
+    f32* dst = (f32*)(*(s32*)pool + (writeIndex << 5));
     dst[0] = posX;
-    f32 posZ = *(f32*)((char*)arg1 + 8);
+    f32 posZ = *(f32*)((char*)pos + 8);
     dst[1] = posY;
     dst[2] = posZ;
-    dst[3] = *(f32*)arg2 * *(f32*)((char*)arg0 + 0x1c) +
-        fn_80287BC8(-*(f32*)((char*)arg0 + 0x28), *(f32*)((char*)arg0 + 0x28));
-    dst[4] = *(f32*)((char*)arg0 + 0x34) +
-        (*(f32*)((char*)arg2 + 4) * *(f32*)((char*)arg0 + 0x20) +
-         fn_80287BC8(-*(f32*)((char*)arg0 + 0x2c), *(f32*)((char*)arg0 + 0x2c)));
-    dst[5] = *(f32*)((char*)arg2 + 8) * *(f32*)((char*)arg0 + 0x24) +
-        fn_80287BC8(-*(f32*)((char*)arg0 + 0x30), *(f32*)((char*)arg0 + 0x30));
+    dst[3] = *(f32*)vel * *(f32*)((char*)pool + 0x1c) +
+        fn_80287BC8(-*(f32*)((char*)pool + 0x28), *(f32*)((char*)pool + 0x28));
+    dst[4] = *(f32*)((char*)pool + 0x34) +
+        (*(f32*)((char*)vel + 4) * *(f32*)((char*)pool + 0x20) +
+         fn_80287BC8(-*(f32*)((char*)pool + 0x2c), *(f32*)((char*)pool + 0x2c)));
+    dst[5] = *(f32*)((char*)vel + 8) * *(f32*)((char*)pool + 0x24) +
+        fn_80287BC8(-*(f32*)((char*)pool + 0x30), *(f32*)((char*)pool + 0x30));
     dst[6] = ((f32 (*)(void))fn_801E7E18)();
     dst[7] = savedWeight;
-    *(s32*)((char*)arg0 + 4) = *(s32*)((char*)arg0 + 4) + 1;
+    *(s32*)((char*)pool + 4) = *(s32*)((char*)pool + 4) + 1;
 }
 
 extern "C" void fn_802A4658(s32 arg0) {
