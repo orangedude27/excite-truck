@@ -70,6 +70,7 @@ static inline s32 clampHigh_80238BF4(s32 v) {
     if (v < 0xFF) return v;
     return 0xFF;
 }
+#pragma scheduling 603
 void fn_80238BF4(const void *arg0, const u8 *arg1) {
     f32 outputs[24] __attribute__((aligned(16)));
     f32 points[4][3];
