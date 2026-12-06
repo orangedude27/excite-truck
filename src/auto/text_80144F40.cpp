@@ -1683,7 +1683,7 @@ extern "C" void hudSetEntryText(void *arg0, const char *arg1, ...) {
 }
 #pragma scheduling on
 extern "C" void fn_80145C08(void *arg0, const char *arg1);
-extern "C" void fn_80147314(void *arg0, const char *format, ...) {
+extern "C" void hudDrawEntryText(void *arg0, const char *format, ...) {
     /* Format varargs text into a stack buffer and pass it to the text renderer.
        If the formatted result would be >= 0x200 bytes (including terminator), log
        an oversized-text error via Abend_Panic with the length and format string,
@@ -1918,7 +1918,7 @@ extern "C" void hudDrawFormatted(void *arg0, void *arg1, const char *format, f64
     if (strlen(text) >= 0x200)
         Abend_Panic(lbl_8032D1A4, strlen(text), format);
     ((void (*)(void *, s32, s32, f64))interpolateHudEntry)(prefixBuffer, (s32)arg0, (s32)arg1, value);
-    fn_80147314(prefixBuffer, (const char *)&lbl_80559E1C, text);
+    hudDrawEntryText(prefixBuffer, (const char *)&lbl_80559E1C, text);
 }
 
 /* --- a 2D icon style of the on-screen drawing code ------------------------ */
