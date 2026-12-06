@@ -6873,7 +6873,6 @@ cluster_result:
 extern "C" s32 readFat12ClusterEntry(void *, s32, s32 *);
 extern "C" s32 fn_800AFE14(void *arg0, s32 arg1, s32 *arg2);
 extern "C" s32 fn_800B5260(void *, void *, u32, u32, s32);
-extern "C" s32 fn_800B0258(void *, s32, s32 *);
 extern "C" s32 fn_800AE620(s32 fileInfo, s32 sector, s32 modeFlag, s32 outSector) {
     /* Map a file sector to the disk sector its FAT chain points at: forward modeFlag
      * as a nonzero lookup mode and a zero byte count to the address resolver, then
