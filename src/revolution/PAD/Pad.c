@@ -44,7 +44,7 @@ extern BOOL lbl_8055DB2C;
 char sPadVersionString[] =
     "<< RVL_SDK - PAD \trelease build: Sep  7 2006 07:20:50 (0x4200_60422) >>";
 
-OSShutdownFunctionInfo lbl_803115D8 = {
+OSShutdownFunctionInfo sPadShutdownInfo = {
     fn_800572DC,
     127,
     NULL,
@@ -341,7 +341,7 @@ BOOL fn_800569D0(void) {
     lbl_8038F0C0[2] = id | 0x4D800000;
     lbl_8038F0C0[3] = id | 0x4DC00000;
     SIRefreshSamplingRate();
-    OSRegisterShutdownFunction(&lbl_803115D8);
+    OSRegisterShutdownFunction(&sPadShutdownInfo);
     return fn_800567BC(0xF0000000);
 }
 void SPEC0_MakeStatus(s32 chan, PADStatus *status, u32 data[2])
