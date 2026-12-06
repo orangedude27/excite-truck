@@ -40,7 +40,7 @@ extern volatile u32 lbl_8055D778;
 extern volatile u32 lbl_8055D77C;
 extern volatile u32 lbl_8055D784;
 extern u32 lbl_8055D780;
-extern u32 lbl_8055D75C;
+extern u32 AXOutputBufferMode;
 extern u8 lbl_8035F700[];
 extern u8 lbl_8035FB80[];
 extern u64 OSGetTime(void);
@@ -1353,7 +1353,7 @@ void CircleBufferInitialize(u32 arg0) {
     CircleBufferReadBytes((u32)__AXOutSBuffer, (u32)__AXOutBuffer[AXOutFrame], rmt);
     AXOutFrame++;
 
-    if (lbl_8055D75C == 1) {
+    if (AXOutputBufferMode == 1) {
         AXOutFrame %= 3;
     } else {
         AXOutFrame &= 1;
@@ -1392,7 +1392,7 @@ void fn_80031ED4(void) {
         lbl_8055D780 = 2;
         DSPAssertTask(lbl_8035FB80);
     }
-    if (lbl_8055D75C == 1U) {
+    if (AXOutputBufferMode == 1U) {
         AIInitDMA(lbl_8035F700 + lbl_8055D784 * 0x180, 0x180);
         lbl_8055D784 += 1;
         lbl_8055D784 %= 3;
@@ -1406,7 +1406,7 @@ extern volatile u32 lbl_8055D778;
 extern volatile u32 lbl_8055D77C;
 extern volatile u32 lbl_8055D784;
 extern u32 lbl_8055D780;
-extern u32 lbl_8055D75C;
+extern u32 AXOutputBufferMode;
 extern u8 lbl_8035F700[];
 extern u8 lbl_8035FB80[];
 extern u64 OSGetTime(void);
@@ -1535,7 +1535,7 @@ void fn_800320E8(s32 arg0) {
 
     AXOutFrame = 0;
     lbl_8055D784 = 0;
-    lbl_8055D75C = arg0;
+    AXOutputBufferMode = arg0;
     lbl_8055D768 = 0;
 
     base = (u8 *)lbl_8035EE20;
@@ -1599,7 +1599,7 @@ void fn_800320E8(s32 arg0) {
     AXRmtDspPtr = 0x12;
     AXRmtBuffLen = 0xB4;
 
-    if (lbl_8055D75C == 1) {
+    if (AXOutputBufferMode == 1) {
         dma = base + 0x8E0;
         CircleBufferReadBytes((u32)(base + 0x5E0), (u32)(dma + 0x300), buffers);
     } else {
@@ -1609,7 +1609,7 @@ void fn_800320E8(s32 arg0) {
 
     lbl_8055D780 = 1;
     lbl_8055D774 = 0;
-    if (lbl_8055D75C == 1) {
+    if (AXOutputBufferMode == 1) {
         dma = base + 0x8E0;
         AIInitDMA(dma + lbl_8055D784 * 0x180, 0x180);
         lbl_8055D784++;
