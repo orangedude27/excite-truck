@@ -285,7 +285,8 @@ s32 fn_8000865C(void) {
 }
 #pragma dont_inline reset
 
-char s_replayBssPad[0x20];
+static char s_replayBssPad[0x20];
+void *s_replayBssPadRef = s_replayBssPad;
 
 #pragma push
 #pragma processor 750
@@ -318,18 +319,18 @@ void fn_80008684(s32 arg0) {
     char sp50[0x40];
     char sp10[0x40];
     char sp8[8];
+    s32 temp_r27;
     Entry *var_r26;
+    s32 var_r25;
+    s32 var_r24;
+    u32 var_r23;
+    s32 var_r22;
+    s32 var_r29;
     s32 temp_r0;
     f32 temp_f0;
     f32 temp_f31;
     f32 temp_f30;
     f32 var_f3;
-    s32 temp_r27;
-    s32 var_r22;
-    s32 var_r24;
-    s32 var_r25;
-    s32 var_r29;
-    u32 var_r23;
 
     var_r29 = arg0;
     if (lbl_8055D374 != 0) {
