@@ -2854,7 +2854,7 @@ extern "C" s32 touchCachePage(void *manager, void *listHeadPtr, s32 nodePtr, s32
     return 0;
 }
 
-extern "C" s32 fn_800A861C(void *volume, void *cache, s32 buffer, u32 sector) {
+extern "C" s32 VFiPFCACHE_WriteSector(void *volume, void *cache, s32 buffer, u32 sector) {
     u32 writeCount;
     void *page;
     s32 result;
@@ -3306,7 +3306,7 @@ extern "C" s32 fn_800A900C(void *volume, s32 page, s32 setTimestamp) {
 #undef VFiPFCACHE_TouchPage
 }
 
-extern "C" s32 fn_800A861C(void *, void *, s32, u32);
+extern "C" s32 VFiPFCACHE_WriteSector(void *, void *, s32, u32);
 extern "C" s32 VFiPFCACHE_SearchForPage(s32, s32, s32);
 extern "C" s32 fn_800A8AD4(void *, void *);
 // Writes a FAT sector via the volume's FAT cache, returning 0 on success, 0x10 if out of range, or -1 on error.
@@ -3314,7 +3314,7 @@ extern "C" s32 VFiPFCACHE_WriteFATSectorAndFreeIfNeeded(void *volume, s32 buffer
     s32 result;
     if (sector >= *(u32 *)((u8 *)volume + 8))
         return 0x10;
-    result = fn_800A861C(volume, (u8 *)volume + 0x1630, buffer, sector);
+    result = VFiPFCACHE_WriteSector(volume, (u8 *)volume + 0x1630, buffer, sector);
     return result & ((s32)(-result | result) >> 31);
 }
 

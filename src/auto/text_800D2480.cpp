@@ -2854,7 +2854,7 @@ extern "C" s32 touchCachePage(void *manager, void *listHeadPtr, s32 nodePtr, s32
     return 0;
 }
 
-extern "C" s32 fn_800A861C(void *volume, void *cache, s32 buffer, u32 sector) {
+extern "C" s32 VFiPFCACHE_WriteSector(void *volume, void *cache, s32 buffer, u32 sector) {
     u32 writeCount;
     void *page;
     s32 result;
@@ -3306,7 +3306,7 @@ extern "C" s32 fn_800A900C(void *volume, s32 page, s32 setTimestamp) {
 #undef VFiPFCACHE_TouchPage
 }
 
-extern "C" s32 fn_800A861C(void *, void *, s32, u32);
+extern "C" s32 VFiPFCACHE_WriteSector(void *, void *, s32, u32);
 extern "C" s32 VFiPFCACHE_SearchForPage(s32, s32, s32);
 extern "C" s32 fn_800A8AD4(void *, void *);
 // Writes a FAT sector via the volume's FAT cache, returning 0 on success, 0x10 if out of range, or -1 on error.
@@ -3314,7 +3314,7 @@ extern "C" s32 VFiPFCACHE_WriteFATSectorAndFreeIfNeeded(void *volume, s32 buffer
     s32 result;
     if (sector >= *(u32 *)((u8 *)volume + 8))
         return 0x10;
-    result = fn_800A861C(volume, (u8 *)volume + 0x1630, buffer, sector);
+    result = VFiPFCACHE_WriteSector(volume, (u8 *)volume + 0x1630, buffer, sector);
     return result & ((s32)(-result | result) >> 31);
 }
 
@@ -27360,183 +27360,103 @@ extern "C" void Console_DrawDirect__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHe
 }
 
 extern "C" void fn_800D272C(void *arg0, void *arg1) {
-    s32 var_ctr_2, var_r10, var_r11, var_r9, var_r4, var_r5;
-    u32 var_r3;
-    u16 temp_r10, temp_r10_2, temp_r11_2, temp_r7, temp_r7_5, temp_r7_6, temp_r9, temp_r9_2, temp_r9_4, temp_r9_5;
-    u32 temp_r7_2, var_ctr;
-    u8 *var_r12, *var_r29, *var_r31, *var_r8;
-    const char *panicFile;
-    u8 temp_r11, temp_r7_3, temp_r7_4, temp_r9_3;
+    nw4hbm::db::detail::ConsoleHead *console = (nw4hbm::db::detail::ConsoleHead *)arg0;
+    const u8 *str = (const u8 *)arg1;
+    const char *file = sConsoleSourceFile;
+    if (console == NULL) {
+        Panic__Q26nw4hbm2dbFPCciPCce(file, 0x2EB, file + 0x10);
+    }
+    if (str == NULL) {
+        Panic__Q26nw4hbm2dbFPCciPCce(file, 0x2EC, file + 0xF8);
+    }
 
-    var_r31 = (u8 *)arg1;
-    var_r29 = (u8 *)sConsoleSourceFile;
-    panicFile = sConsoleSourceFile;
-    if (arg0 == NULL) {
-        Panic__Q26nw4hbm2dbFPCciPCce(panicFile, 0x2EB, panicFile + 0x10);
-    }
-    if (var_r31 == NULL) {
-        Panic__Q26nw4hbm2dbFPCciPCce(panicFile, 0x2EC, panicFile + 0xF8);
-    }
-    var_r4 = 2;
-    var_r5 = 0x20;
-    var_r3 = 0x81;
-    var_r8 = ((M2C_FIELD(arg0, u16 *, 4) + 1) * M2C_FIELD(arg0, u16 *, 0xC)) + ((u8 *)M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, u16 *, 0xE));
-    goto loop_51;
-loop_body:
-        switch (M2C_FIELD(arg0, u16 *, 0xA) & 2) {
-        case 2:
-            if ((u16) M2C_FIELD(arg0, u16 *, 0xC) != (u16) M2C_FIELD(arg0, u16 *, 6)) {
-                goto loop_50;
-            }
+    u8 *dst = (u8 *)console->lines + console->column + (console->lineWidth + 1) * console->writeLine;
+
+    while (*str != '\0') {
+        if ((console->flags & 2) && console->writeLine == console->lineCount) {
             break;
-        default:
-            goto loop_50;
         }
-        goto loop_51;
-loop_50:
-            temp_r11 = *var_r31;
-            if ((s32) temp_r11 != 0) {
-                var_r9 = 0;
-                if ((s32) temp_r11 == 0xA) {
-                    var_r31 += 1;
-                    *(((M2C_FIELD(arg0, u16 *, 4) + 1) * M2C_FIELD(arg0, u16 *, 0xC)) + ((u8 *)M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, u16 *, 0xE))) = 0;
-                    temp_r9 = M2C_FIELD(arg0, u16 *, 0xC) + 1;
-                    M2C_FIELD(arg0, u16 *, 0xE) = 0U;
-                    M2C_FIELD(arg0, u16 *, 0xC) = temp_r9;
-                    M2C_FIELD(arg0, s16 *, 0x10) = 0;
-                    if ((temp_r9 == (u16) M2C_FIELD(arg0, u16 *, 6)) && !(M2C_FIELD(arg0, u16 *, 0xA) & 2)) {
-                        M2C_FIELD(arg0, u16 *, 0xC) = 0U;
-                    }
-                    temp_r7 = M2C_FIELD(arg0, u16 *, 0x12);
-                    if ((u16) M2C_FIELD(arg0, u16 *, 0xC) == temp_r7) {
-                        temp_r9_2 = temp_r7 + 1;
-                        M2C_FIELD(arg0, u16 *, 0x12) = temp_r9_2;
-                        M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) + 1);
-                        if (temp_r9_2 == (u16) M2C_FIELD(arg0, u16 *, 6)) {
-                            M2C_FIELD(arg0, u16 *, 0x12) = 0U;
-                        }
-                    }
-                    var_r8 = (u8 *)M2C_FIELD(arg0, s32 *, 0) + ((M2C_FIELD(arg0, u16 *, 4) + 1) * M2C_FIELD(arg0, u16 *, 0xC));
-                } else {
-                    if ((s32) temp_r11 == 9) {
-                        var_r31 += 1;
-loop_18:
-                        *var_r8 = (u8)var_r4;
-                        var_r8 += 1;
-                        temp_r11_2 = M2C_FIELD(arg0, u16 *, 0xE) + 1;
-                        M2C_FIELD(arg0, u16 *, 0xE) = temp_r11_2;
-                        if (temp_r11_2 < (u16) M2C_FIELD(arg0, u16 *, 4)) {
-                            if (temp_r11_2 & ((var_r5 << (((u16) M2C_FIELD(arg0, u16 *, 0xA) >> 2U) & 3)) - 1)) {
-                                goto loop_18;
-                            }
-                        }
-                        M2C_FIELD(arg0, s16 *, 0x10) = 1;
-                    } else {
-                        var_r29 = var_r8;
-                        var_r12 = var_r31;
-                        var_r11 = ((u32) ((temp_r11 | ~var_r3) - ((u32) (temp_r11 - (u8)var_r3) >> 1U)) >> 0x1FU) + 1;
-                        temp_r10 = M2C_FIELD(arg0, u16 *, 0xE) + var_r11;
-                        if (temp_r10 > M2C_FIELD(arg0, u16 *, 4)) {
-                            var_r11 = 0;
-                        } else {
-                            M2C_FIELD(arg0, u16 *, 0xE) = temp_r10;
-                            var_r10 = var_r11;
-                            if (var_r11 != 0) {
-                                temp_r7_2 = (u32) var_r11 >> 3U;
-                                var_ctr = temp_r7_2;
-                                if (temp_r7_2 != 0) {
-                                    do {
-                                        M2C_FIELD(var_r29, u8 *, 0) = M2C_FIELD(var_r12, u8 *, 0);
-                                        M2C_FIELD(var_r29, u8 *, 1) = (u8) M2C_FIELD(var_r12, u8 *, 1);
-                                        M2C_FIELD(var_r29, u8 *, 2) = (u8) M2C_FIELD(var_r12, u8 *, 2);
-                                        M2C_FIELD(var_r29, u8 *, 3) = (u8) M2C_FIELD(var_r12, u8 *, 3);
-                                        M2C_FIELD(var_r29, u8 *, 4) = (u8) M2C_FIELD(var_r12, u8 *, 4);
-                                        M2C_FIELD(var_r29, u8 *, 5) = (u8) M2C_FIELD(var_r12, u8 *, 5);
-                                        M2C_FIELD(var_r29, u8 *, 6) = (u8) M2C_FIELD(var_r12, u8 *, 6);
-                                        temp_r7_3 = M2C_FIELD(var_r12, u8 *, 7);
-                                        var_r12 += 8;
-                                        M2C_FIELD(var_r29, u8 *, 7) = temp_r7_3;
-                                        var_r29 += 8;
-                                        var_ctr -= 1;
-                                    } while (var_ctr != 0);
-                                    var_r10 = var_r11 & 7;
-                                    if (var_r10 != 0) {
-                                        goto block_27;
-                                    }
-                                } else {
-block_27:
-                                    var_ctr_2 = var_r10;
-                                    do {
-                                        temp_r7_4 = *var_r12;
-                                        var_r12 += 1;
-                                        *var_r29 = temp_r7_4;
-                                        var_r29 += 1;
-                                        var_ctr_2 -= 1;
-                                    } while (var_ctr_2 != 0);
-                                }
-                            }
-                        }
-                        if (var_r11 != 0) {
-                            M2C_FIELD(arg0, s16 *, 0x10) = 1;
-                            var_r31 += var_r11;
-                            var_r8 += var_r11;
-                        } else {
-                            var_r9 = 1;
-                        }
-                    }
-                    temp_r7_5 = M2C_FIELD(arg0, u16 *, 4);
-                    temp_r10_2 = M2C_FIELD(arg0, u16 *, 0xE);
-                    if (temp_r10_2 >= temp_r7_5) {
-                        var_r9 = 1;
-                    }
-                    if (var_r9 != 0) {
-                        if (M2C_FIELD(arg0, u16 *, 0xA) & 1) {
-loop_38:
-                            temp_r9_3 = *var_r31;
-                            if ((s32) temp_r9_3 != 0xA) {
-                                if ((s32) temp_r9_3 == 0) {
-
-                                } else {
-                                    var_r31 += 1;
-                                    goto loop_38;
-                                }
-                            }
-                        } else {
-                            if ((s32) *var_r31 == 0xA) {
-                                var_r31 += 1;
-                            }
-                            *(((temp_r7_5 + 1) * M2C_FIELD(arg0, u16 *, 0xC)) + ((u8 *)M2C_FIELD(arg0, s32 *, 0) + temp_r10_2)) = 0;
-                            temp_r9_4 = M2C_FIELD(arg0, u16 *, 0xC) + 1;
-                            M2C_FIELD(arg0, u16 *, 0xE) = 0U;
-                            M2C_FIELD(arg0, u16 *, 0xC) = temp_r9_4;
-                            M2C_FIELD(arg0, s16 *, 0x10) = 0;
-                            if ((temp_r9_4 == (u16) M2C_FIELD(arg0, u16 *, 6)) && !(M2C_FIELD(arg0, u16 *, 0xA) & 2)) {
-                                M2C_FIELD(arg0, u16 *, 0xC) = 0U;
-                            }
-                            temp_r7_6 = M2C_FIELD(arg0, u16 *, 0x12);
-                            if ((u16) M2C_FIELD(arg0, u16 *, 0xC) == temp_r7_6) {
-                                temp_r9_5 = temp_r7_6 + 1;
-                                M2C_FIELD(arg0, u16 *, 0x12) = temp_r9_5;
-                                M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) + 1);
-                                if (temp_r9_5 == (u16) M2C_FIELD(arg0, u16 *, 6)) {
-                                    M2C_FIELD(arg0, u16 *, 0x12) = 0U;
-                                }
-                            }
-                            var_r8 = (u8 *)M2C_FIELD(arg0, s32 *, 0) + ((M2C_FIELD(arg0, u16 *, 4) + 1) * M2C_FIELD(arg0, u16 *, 0xC));
-                        }
-                    } else {
-                        goto loop_50;
+        while (*str != '\0') {
+            s32 overflow = 0;
+            if (*str == '\n') {
+                str++;
+                *(console->lines + console->column + (console->lineWidth + 1) * console->writeLine) = '\0';
+                console->column = 0;
+                console->writeLine++;
+                console->partial = 0;
+                if (console->writeLine == console->lineCount && !(console->flags & 2)) {
+                    console->writeLine = 0;
+                }
+                if (console->writeLine == console->readLine) {
+                    console->droppedLines++;
+                    console->readLine++;
+                    if (console->readLine == console->lineCount) {
+                        console->readLine = 0;
                     }
                 }
+                dst = (u8 *)console->lines + (console->lineWidth + 1) * console->writeLine;
+                break;
             }
-            goto loop_51;
-loop_51:
-    temp_r11 = *var_r31;
-    if ((s32) temp_r11 != 0) {
-        goto loop_body;
-    }
-    if ((s32) *var_r31 != 0) {
-        goto loop_body;
+            if (*str == '\t') {
+                str++;
+                u32 tabSize = 2 << ((console->flags >> 2) & 3);
+                u32 tabMask = tabSize - 1;
+                do {
+                    *dst++ = ' ';
+                } while (++console->column < console->lineWidth && (console->column & tabMask) != 0);
+                console->partial = 1;
+            } else {
+                const u8 *s = str;
+                u8 *d = dst;
+                u32 len = (*str >= 0x81) ? 2 : 1;
+                if (console->column + len > console->lineWidth) {
+                    len = 0;
+                } else {
+                    console->column += len;
+                    u32 n = len;
+                    while (n--) {
+                        *d++ = *s++;
+                    }
+                }
+                if (len != 0) {
+                    console->partial = 1;
+                    str += len;
+                    dst += len;
+                } else {
+                    overflow = 1;
+                }
+            }
+            if (console->column >= console->lineWidth) {
+                overflow = 1;
+            }
+            if (overflow) {
+                if (console->flags & 1) {
+                    while (*str != '\n' && *str != '\0') {
+                        str++;
+                    }
+                } else {
+                    if (*str == '\n') {
+                        str++;
+                    }
+                    *(console->lines + console->column + (console->lineWidth + 1) * console->writeLine) = '\0';
+                    console->column = 0;
+                    console->writeLine++;
+                    console->partial = 0;
+                    if (console->writeLine == console->lineCount && !(console->flags & 2)) {
+                        console->writeLine = 0;
+                    }
+                    if (console->writeLine == console->readLine) {
+                        console->droppedLines++;
+                        console->readLine++;
+                        if (console->readLine == console->lineCount) {
+                            console->readLine = 0;
+                        }
+                    }
+                    dst = (u8 *)console->lines + (console->lineWidth + 1) * console->writeLine;
+                }
+                break;
+            }
+        }
     }
 }
 

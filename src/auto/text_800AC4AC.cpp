@@ -2854,7 +2854,7 @@ extern "C" s32 touchCachePage(void *manager, void *listHeadPtr, s32 nodePtr, s32
     return 0;
 }
 
-extern "C" s32 fn_800A861C(void *volume, void *cache, s32 buffer, u32 sector) {
+extern "C" s32 VFiPFCACHE_WriteSector(void *volume, void *cache, s32 buffer, u32 sector) {
     u32 writeCount;
     void *page;
     s32 result;
@@ -3306,7 +3306,7 @@ extern "C" s32 fn_800A900C(void *volume, s32 page, s32 setTimestamp) {
 #undef VFiPFCACHE_TouchPage
 }
 
-extern "C" s32 fn_800A861C(void *, void *, s32, u32);
+extern "C" s32 VFiPFCACHE_WriteSector(void *, void *, s32, u32);
 extern "C" s32 VFiPFCACHE_SearchForPage(s32, s32, s32);
 extern "C" s32 fn_800A8AD4(void *, void *);
 // Writes a FAT sector via the volume's FAT cache, returning 0 on success, 0x10 if out of range, or -1 on error.
@@ -3314,7 +3314,7 @@ extern "C" s32 VFiPFCACHE_WriteFATSectorAndFreeIfNeeded(void *volume, s32 buffer
     s32 result;
     if (sector >= *(u32 *)((u8 *)volume + 8))
         return 0x10;
-    result = fn_800A861C(volume, (u8 *)volume + 0x1630, buffer, sector);
+    result = VFiPFCACHE_WriteSector(volume, (u8 *)volume + 0x1630, buffer, sector);
     return result & ((s32)(-result | result) >> 31);
 }
 
@@ -17062,8 +17062,6 @@ s32 sp1C = 0x80320000 - 0x3D68;
 s32 sp20 = 0x80320000 - 0x2A80;
 register s32 maxOutput;
   register u8* table = (u8*)lbl_802F3D60;
-  u32* maskTable = (u32*)(table + 0x1F4);
-  s16* decodeTable = (s16*)(table + 0x1D0);
 register s32 i = 0;
 register s32 outputIndex = 0;
 register s16* output;
@@ -17083,8 +17081,8 @@ register s16 y;
 if (sp14 != 0) {
 register s32 tile = *(s32*)((u8*)arg0 + 4);
 register s16 row = *(s16*)((u8*)arg0 + 0x1C);
-sp10 = *(s16*)(table + tile * 0x60 + row * 0x20 + (arg5 + arg6) * 2);
-spE = *(s16*)(table + 0xC0 + tile * 0x78 + row * 0x28 + arg5 * 2);
+sp10 = *(s16*)(table + tile * 0x60 + row * 0x20 + arg5 * 2);
+spE = *(s16*)(table + 0xC0 + tile * 0x78 + row * 0x28 + (arg5 + arg6) * 2);
 } else if (arg4 & 0x10) {
 sp10 = 0x24;
 } else {
@@ -17095,6 +17093,8 @@ maxOutput = arg3 * 2;
 sp18 = ((u32)(-sp14 | sp14) >> 31) + 2;
   output = (s16*)sp8;
 inputCursor = arg9;
+  u32* maskTable = (u32*)(table + 0x1F4);
+  s16* decodeTable = (s16*)(table + 0x1D0);
 while (i < sp18) {
 type = *inputCursor;
 status = (s8)*((u8*)sp1C + type);
@@ -17126,12 +17126,10 @@ raw = (u32)fn_800C0DF8((u8*)arg1, 0x10, (u32*)&ctx->bitIndex) << 16;
 if (type == 0xD || type == 0x10) {
 bits = ctx->bitIndex;
 ctx->bitIndex = bits + 4;
-byteIndex = (bits >> 3) & 0x1FFF;
 shift = 0x10 - (bits & 7);
-ctx->bitIndex -= 0x14;
-sign = ((u32)((u8*)arg1)[(byteIndex + 1) & 0x1FFF] << 8) | ((u8*)arg1)[byteIndex];
-sign &= maskTable[shift];
+sign = (((u32)((u8*)arg1)[((byteIndex = (bits >> 3) & 0x1FFF) + 1) & 0x1FFF] << 8) | ((u8*)arg1)[byteIndex]) & maskTable[shift];
 sign >>= shift - 4;
+ctx->bitIndex -= 0x14;
 raw |= ((sign & 0xF) << 12);
 } else {
 ctx->bitIndex -= 0x10;
@@ -17176,7 +17174,7 @@ y = -y;
 
 output[0] = x;
 output[1] = y;
-if ((s32)ctx->bitIndex > ctx->limit) {
+if ((s32)ctx->limit < ctx->bitIndex) {
 if (arg8 == 1 && *arg10 == 0) {
 *arg10 = (s16)outputIndex;
 }
@@ -17909,95 +17907,101 @@ extern "C" void fn_800C21D8(s32* arg0, s32* arg1) {
     register union PtrU pu, qu;
     register s32* coeff = lbl_8031D5E0;
     register s32 c0, c1, value;
-    qu.i = (u32)arg1 + 72;
-    pu.i = (u32)arg0 + 72;
+    u32 temp;
+    s32 temp2;
+    s32 temp3;
+    temp = (u32)arg1 + 72;
+    qu.i = temp;
     c0 = *coeff++;
-    value = arg0[0];
+    temp3 = arg0[0];
+    pu.i = (u32)arg0 + 72;
+    temp2 = temp3;
     c1 = *coeff++;
+    value = temp2;
     arg0[0] = (s32)(((s64)value * c0) >> 20);
     arg1[0] = (s32)(((s64)value * c1) >> 20);
-    c0 = *coeff++;
     value = arg0[1];
+    c0 = *coeff++;
     c1 = *coeff++;
     arg0[1] = (s32)(((s64)value * c0) >> 20);
     arg1[-1] = (s32)(((s64)value * c1) >> 20);
-    c0 = *coeff++;
     value = arg0[2];
+    c0 = *coeff++;
     c1 = *coeff++;
     arg0[2] = (s32)(((s64)value * c0) >> 20);
     arg1[-2] = (s32)(((s64)value * c1) >> 20);
-    c0 = *coeff++;
     value = arg0[3];
+    c0 = *coeff++;
     c1 = *coeff++;
     arg0[3] = (s32)(((s64)value * c0) >> 20);
     arg1[-3] = (s32)(((s64)value * c1) >> 20);
-    c0 = *coeff++;
     value = arg0[4];
+    c0 = *coeff++;
     c1 = *coeff++;
     arg0[4] = (s32)(((s64)value * c0) >> 20);
     arg1[-4] = (s32)(((s64)value * c1) >> 20);
-    c0 = *coeff++;
     value = arg0[5];
+    c0 = *coeff++;
     c1 = *coeff++;
     arg0[5] = (s32)(((s64)value * c0) >> 20);
     arg1[-5] = (s32)(((s64)value * c1) >> 20);
-    c0 = *coeff++;
     value = arg0[6];
+    c0 = *coeff++;
     c1 = *coeff++;
     arg0[6] = (s32)(((s64)value * c0) >> 20);
     arg1[-6] = (s32)(((s64)value * c1) >> 20);
-    c0 = *coeff++;
     value = arg0[7];
+    c0 = *coeff++;
     c1 = *coeff++;
     arg0[7] = (s32)(((s64)value * c0) >> 20);
     arg1[-7] = (s32)(((s64)value * c1) >> 20);
-    c0 = *coeff++;
     value = arg0[8];
+    c0 = *coeff++;
     c1 = *coeff++;
     arg0[8] = (s32)(((s64)value * c0) >> 20);
     arg1[-8] = (s32)(((s64)value * c1) >> 20);
-    c0 = *coeff++;
     value = pu.p[0];
+    c0 = *coeff++;
     c1 = *coeff++;
     pu.p[0] = (s32)(((s64)value * c0) >> 20);
     qu.p[0] = (s32)(((s64)value * c1) >> 20);
-    c0 = *coeff++;
     value = pu.p[1];
+    c0 = *coeff++;
     c1 = *coeff++;
     pu.p[1] = (s32)(((s64)value * c0) >> 20);
     qu.p[-1] = (s32)(((s64)value * c1) >> 20);
-    c0 = *coeff++;
     value = pu.p[2];
+    c0 = *coeff++;
     c1 = *coeff++;
     pu.p[2] = (s32)(((s64)value * c0) >> 20);
     qu.p[-2] = (s32)(((s64)value * c1) >> 20);
-    c0 = *coeff++;
     value = pu.p[3];
+    c0 = *coeff++;
     c1 = *coeff++;
     pu.p[3] = (s32)(((s64)value * c0) >> 20);
     qu.p[-3] = (s32)(((s64)value * c1) >> 20);
-    c0 = *coeff++;
     value = pu.p[4];
+    c0 = *coeff++;
     c1 = *coeff++;
     pu.p[4] = (s32)(((s64)value * c0) >> 20);
     qu.p[-4] = (s32)(((s64)value * c1) >> 20);
-    c0 = *coeff++;
     value = pu.p[5];
+    c0 = *coeff++;
     c1 = *coeff++;
     pu.p[5] = (s32)(((s64)value * c0) >> 20);
     qu.p[-5] = (s32)(((s64)value * c1) >> 20);
-    c0 = *coeff++;
     value = pu.p[6];
+    c0 = *coeff++;
     c1 = *coeff++;
     pu.p[6] = (s32)(((s64)value * c0) >> 20);
     qu.p[-6] = (s32)(((s64)value * c1) >> 20);
-    c0 = *coeff++;
     value = pu.p[7];
+    c0 = *coeff++;
     c1 = *coeff++;
     pu.p[7] = (s32)(((s64)value * c0) >> 20);
     qu.p[-7] = (s32)(((s64)value * c1) >> 20);
-    c0 = *coeff++;
     value = pu.p[8];
+    c0 = *coeff++;
     c1 = *coeff++;
     pu.p[8] = (s32)(((s64)value * c0) >> 20);
     qu.p[-8] = (s32)(((s64)value * c1) >> 20);
@@ -18353,9 +18357,8 @@ extern "C" void fn_800C3574(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4
   s32 *c = (s32 *) arg1;
   s16 *out = (s16 *) arg3;
   s32 n = arg2;
-  s32 i;
-  s64 temp;
-  for (i = 0; i < 15; i++)
+  
+  for (arg2 = 0; arg2 < 15; arg2++)
   {
     s64 a = 0;
     s64 b = 0;
@@ -18363,9 +18366,8 @@ extern "C" void fn_800C3574(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4
     s32 r2;
     {
       s32 s = win[n & 0x3FF];
-      temp = ((s64) s) * c[0];
-      a += temp;
       b += ((s64) s) * c[8];
+      a += ((s64) s) * c[0];
     }
     {
       s32 s = win[(n + 0x3E0) & 0x3FF];
@@ -18454,13 +18456,13 @@ extern "C" void fn_800C3574(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4
     }
     if (arg4 == 0)
     {
-      out[2 * i] = r1;
-      out[0x3C - (2 * i)] = r2;
+      out[2 * arg2] = r1;
+      out[0x3C - (2 * arg2)] = r2;
     }
     else
     {
-      out[i] = r1;
-      out[0x1E - i] = r2;
+      out[arg2] = r1;
+      out[0x1E - arg2] = r2;
     }
     n++;
     c += 16;
