@@ -46,10 +46,10 @@ extern void fn_8001BA70(int, int, unsigned char *, int);
 extern unsigned char lbl_8055D644;
 extern unsigned char lbl_8055D645;
 extern int lbl_8055D638;
-extern int lbl_8055D63C;
+extern int gTipsOverlayStartTimeMs;
 extern int lbl_8055D640;
 /* Tips/results overlay state, started by fn_8001FEE8 and advanced by fn_800207B0. */
-#define TIPS_START_MS  lbl_8055D63C /* overlay start time, drives the fade-in */
+#define TIPS_START_MS  gTipsOverlayStartTimeMs /* overlay start time, drives the fade-in */
 #define TIPS_CAMERA_MS lbl_8055D638 /* time the current tips camera entry began */
 #define TIPS_WAIT_MS   lbl_8055D640 /* last tick while the overlay is paused */
 #define OVERLAY_ON     lbl_8055D644 /* the overlay is being shown */
@@ -342,12 +342,12 @@ void fn_8002017C(void) {
 }
 
 int computeOverlayFade(void) {
-    /* Return a fade alpha (0xFF down to 0x00) based on time since lbl_8055D63C,
+    /* Return a fade alpha (0xFF down to 0x00) based on time since gTipsOverlayStartTimeMs,
        starting 0x12C ticks after it and ramping over ~1000 ticks. */
     s32 clamped;
     u32 scaled;
 
-    scaled = (((KERNEL_GetTimeMs() - lbl_8055D63C) - 0x12C) << 8) / 1000;
+    scaled = (((KERNEL_GetTimeMs() - gTipsOverlayStartTimeMs) - 0x12C) << 8) / 1000;
     clamped = scaled & ((s32) (-(s32) scaled & ~scaled) >> 0x1F);
     clamped = (clamped < 0xFF) ? clamped : 0xFF;
     return 0xFF - clamped;
@@ -489,7 +489,7 @@ int fn_80020434(void* arg0, float* arg1) {
     mat[8] = out2[1];
     ((Cross7)PSVECCrossProduct)(&mat[3], &mat[6], &mat[0], out2[0], out1[1], lbl_805604B4, out1[0]);
     temp_r3 = KERNEL_GetTimeMs();
-    temp_r6 = temp_r3 - lbl_8055D63C;
+    temp_r6 = temp_r3 - gTipsOverlayStartTimeMs;
     temp_r0 = temp_r6 / 50000;
     temp_r0 = temp_r6 - temp_r0 * 50000;
     temp_f2 = (float)temp_r0 / lbl_805604BC * lbl_805604C0;
@@ -1238,7 +1238,7 @@ void fn_800217E4(void) {
     int amount;
 
     if (gTipsZoomActive != 0) {
-        elapsed = KERNEL_GetTimeMs() - lbl_8055D63C;
+        elapsed = KERNEL_GetTimeMs() - gTipsOverlayStartTimeMs;
         if (elapsed < 0x5DC) {
             progress = lbl_805604B8;
             progress = progress < ((float)elapsed - lbl_80560560) / lbl_80560564
