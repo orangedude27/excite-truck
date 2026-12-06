@@ -90,7 +90,7 @@ extern s32 fn_80128670(s32);
 extern s32 fn_80128668(void *);
 s32 fn_802A597C(void);
 s32 fn_8028E398(void);
-s32 fn_802A5B8C();
+s32 fn_802A5B8C(s32, s32);
 void *fn_802A69D8(void *, s32);
 s32 fn_800167F4(void);
 s32 fn_802A5384(s32);
@@ -811,7 +811,7 @@ check:
 #pragma scheduling on
 void *fn_802A5AE8(void *arg0, s32 arg1, s32 arg2) {
     s32 size = arg1 * 0xC;
-    s32 buffer = ((s32 (*)(s32, void *, s32, s32))operatorNewArray)(size + 0x10, lbl_80349CA0, arg1, arg1 * 0xC);
+    s32 buffer = ((s32 (*)(s32, void *, s32, s32))operatorNewArray)(size + 0x10, lbl_80349CA0, arg1, size);
     *(s32 *)arg0 = fn_8002F37C(buffer, (void *)fn_8001BA68, 0, 0xC, arg1);
     *(s32 *)((u8 *)arg0 + 8) = arg1;
     *(s32 *)((u8 *)arg0 + 0xC) = RegisterTextureByName((void *)lbl_8055CBBC, 0);
@@ -1289,7 +1289,7 @@ s32 fn_802A6944(s32 arg0, s32 arg1, s32 arg2) {
         0xC,
         arg1);
     object[2] = arg1;
-    object[3] = fn_802CAC28((void *)lbl_8055CBC0, 0);
+    object[3] = RegisterTextureByName((void *)lbl_8055CBC0, 0);
     object[4] = arg2;
     fn_802A6A44(object);
     return arg0;
@@ -2034,12 +2034,15 @@ struct Obj802A5878 {
 
 /* Append a three-float value; read the entire input before writing its slot. */
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 4
+#pragma scheduling 603
 #pragma cplusplus on
 extern "C" void fn_802A70E4(void *object, float *input) {
-V3A70E4 *data = *(V3A70E4 **)object;
 s32 idx = ((s32 *)object)[1];
-float z, y, x;
+V3A70E4 *data = *(V3A70E4 **)object;
+float z;
+float y;
+float x;
 x = input[0];
 y = input[1];
 z = input[2];
@@ -2048,6 +2051,7 @@ data[idx].y = y;
 data[idx].z = z;
 ((s32 *)object)[1] = ((s32 *)object)[1] + 1;
 }
+#pragma cplusplus off
 #pragma pop
 
 #pragma cplusplus reset
