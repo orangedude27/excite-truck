@@ -170,7 +170,7 @@ extern "C" void drawPopupExtras(int arg0) {
    the time it was raised are kept for fn_801DEFE0/handlePopupEvent, and - when playSound
    is set - the level-up sound is given the effects_volume setting and started once
    without looping. */
-void showPopup(int popupId, int playSound) {
+/* Raise popup `popupId`: for POPUP_QUEUED, first copy the next run-time queue entry into popup-table row 8 (and stop once the queue is empty); then mark the popup as seen, remember its id and the time it was raised (the 64-bit starting-time pair read by fn_801DEFE0/handlePopupEvent), and when a popup sound exists and playSound is set, apply the effects_volume setting and start it once without looping. */ void showPopup(int popupId, int playSound) {
     float volume;
     register float newVolume;
     register struct SoundObject *sound;
