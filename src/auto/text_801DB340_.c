@@ -111,24 +111,30 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     if (node == 0) {
         return 0;
     }
-    h = *(float *)(node + 0) + *(float *)(node + 4) * (float)*(unsigned short *)(node + (remX * 64 + remZ * 2) + 8);
+    h = *(float *)(node + 0) + *(float *)(node + 4) * (float)*(unsigned short *)((node + remZ * 2 + remX * 64) + 8);
     next = *(int *)(node + 0x890);
-    layer = next >= 0 ? *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810 : 0;
-    while (layer != 0) {
-        next = *(int *)(layer + 0x80C);
-        h += terrainWeights[*(int *)(layer + 0x808)] * (*(float *)(layer + 0) + *(float *)(layer + 4) * (float)*(unsigned short *)(layer + (remX * 64 + remZ * 2) + 8));
-        layer = next >= 0 ? *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810 : 0;
+    if (next >= 0) {
+        layer = *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810;
+        while (layer != 0) {
+            next = *(int *)(layer + 0x80C);
+            h += terrainWeights[*(int *)(layer + 0x808)] * (*(float *)(layer + 0) + *(float *)(layer + 4) * (float)*(unsigned short *)(((remX * 64 + remZ * 2) + layer) + 8));
+            layer = next >= 0 ? *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810 : 0;
+        }
     }
     type_p = *(unsigned char **)((char *)lbl_8055E990 + 0x30) + *(int *)(node + 0x810 + remZ * 4);
     sum = 0;
-    while (sum + type_p[1] <= remX) {
+    for (;;) {
+        if (sum + type_p[1] > remX) {
+            next = type_p[0];
+            break;
+        }
         sum += type_p[1];
         type_p += 2;
     }
-    if ((int)type_p[0] != 0xFF) {
+    if (next != 0xFF) {
         *out_h = h;
         if (out_type != 0) {
-            *out_type = type_p[0];
+            *out_type = next;
         }
         return 1;
     }
@@ -259,15 +265,13 @@ float fn_801DB514(float grid[4][4], void *out, float t, float u)
   int i;
   float height;
   float temp;
-  float temp2;
   for (i = 0; i < 4; i++)
   {
     b[i] = eval_spline(&grid[0][i], 4, t, &a[i]);
   }
 
   height = eval_spline(b, 1, u, &deriv_u);
-  temp2 = lbl_80562B70 / (*((float *) (((char *) lbl_8055E990) + 8)));
-  temp = temp2;
+  temp = lbl_80562B70 / (*((float *) (((char *) lbl_8055E990) + 8)));
   normal[1] = temp;
   normal[2] = (0, -deriv_u);
   normal[0] = -eval_spline(a, 1, u, 0);
