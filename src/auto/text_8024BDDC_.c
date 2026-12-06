@@ -17,7 +17,6 @@ extern void DrawList_loadMatrix(float*);
 extern void setSavedFadeColor(unsigned int);
 extern void DrawList_setViewport(int, int, int, int);
 extern void HomeMenu_applySavedFade(int);
-extern void fn_802C8BD0(int, unsigned short, unsigned short, unsigned short, unsigned short, unsigned short, float, float);
 extern void DrawList_RestoreNormalMode(void);
 extern void DrawList_SubmitTriangles(float*, int, unsigned short*, int);
 extern void setCameraProjection(float, float, float);
