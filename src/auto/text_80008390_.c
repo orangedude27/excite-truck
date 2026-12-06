@@ -294,6 +294,7 @@ void fn_80008684(s32 arg0) {
     typedef struct { s32 pad; s32 t1; s32 t2; } Timer;
     typedef struct { s32 id; const char *btn; const char *lbl; } Entry;
     typedef struct { s32 *data; s32 count; char pad[0x74]; } ReplayIdList;
+    static char s_bssPad[0x20];
     static ReplayIdList s_idList;
     static Timer s_timer;
     static Msg s_m0, s_m1, s_m2, s_m3, s_m4, s_m5, s_m6, s_m7, s_m8;
@@ -332,6 +333,7 @@ void fn_80008684(s32 arg0) {
 
     var_r29 = arg0;
     if (lbl_8055D374 != 0) {
+        (void)s_bssPad;
         temp_r0 = lbl_8055D380[1] - s_timer.t1;
         if (temp_r0 < 0x258) {
             var_f3 = lbl_805601B8;
