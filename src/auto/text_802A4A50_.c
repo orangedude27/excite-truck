@@ -593,7 +593,7 @@ special:
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling 603
+#pragma scheduling on
 void fn_802A53B0(void *arg0, s32 arg1) {
     f32 sp38[3];
     f32 sp2C[3];
@@ -603,21 +603,18 @@ void fn_802A53B0(void *arg0, s32 arg1) {
     s32 k;
     u8 *item;
     s32 j;
-    f32 dot;
+    register f32 dot;
     f32 f27;
     s32 i;
     u8 *base;
-    f32 f29;
     f32 f30;
+    f32 f29;
     f32 f28;
     f32 f1;
     u8 *entry;
     f32 mag;
     f32 *mat;
-    if ((f32)__fabs((double)((f32 (*)(void))fn_802A4AD4)()) <= *(f32 *)(void *)&lbl_80558DC4) {
-        return;
-    }
-    if (!lbl_8055F894) {
+    if ((f32)__fabs((double)((f32 (*)(void))fn_802A4AD4)()) <= *(f32 *)(void *)&lbl_80558DC4 || !lbl_8055F894) {
         return;
     }
     base = (u8 *)lbl_8055F88C;
@@ -642,43 +639,52 @@ void fn_802A53B0(void *arg0, s32 arg1) {
             continue;
         }
         mat = *(f32 **)item;
-        for (j = 0; j < *(s32 *)(entry + 0xC0); j++) {
-            s32 n;
-            s32 cnt2;
-            VecMtxMult_802A53B0(mat, (f32 *)(entry + j * 0x30), sp2C);
-            dot = PSVECDotProduct(sp38, sp2C);
-            PSVECCrossProduct((f32 *)(entry + j * 0x30 + 0x18), (f32 *)(entry + j * 0x30 + 0x24), sp14);
-            mag = PSVECMag(sp14);
-            n = (s32)(-dot * (f28 * mag));
-            if (n < 1) {
-                continue;
-            }
-            {
-                f32 t = f29 * dot;
-                f32 a0 = sp38[0] + sp2C[0] * t;
-                f32 a1 = sp38[1] + sp2C[1] * t;
-                f32 a2 = sp38[2] + sp2C[2] * t;
-                f32 *mp;
-                sp20[0] = a0;
-                sp20[1] = a1;
-                sp20[2] = a2;
-                mp = *(f32 **)item;
-                sp20[0] = mp[13] + a0 * f30;
-                sp20[1] = mp[14] + a1 * f30;
-                sp20[2] = mp[15] + a2 * f30;
-            }
-            cnt2 = fn_80287B5C(n) + 1;
-            for (k = 0; k < cnt2; k++) {
-                f32 r = fn_80287BC8(lbl_80564858, lbl_8056485C);
-                f32 r2 = fn_80287BC8(lbl_80564858, lbl_8056485C);
-                sp8[0] = *(f32 *)(entry + j * 0x30 + 0xC) + *(f32 *)(entry + j * 0x30 + 0x18) * r + *(f32 *)(entry + j * 0x30 + 0x24) * r2;
-                sp8[1] = *(f32 *)(entry + j * 0x30 + 0x10) + *(f32 *)(entry + j * 0x30 + 0x1C) * r + *(f32 *)(entry + j * 0x30 + 0x28) * r2;
-                sp8[2] = *(f32 *)(entry + j * 0x30 + 0x14) + *(f32 *)(entry + j * 0x30 + 0x20) * r + *(f32 *)(entry + j * 0x30 + 0x2C) * r2;
-                VecMtxMult_802A53B0(mat, sp8, sp8);
-                sp8[0] += mat[9];
-                sp8[1] += mat[10];
-                sp8[2] += mat[11];
-                fn_8028E584(lbl_8055F894, sp8, sp20);
+        j = 0;
+        if (*(s32 *)(entry + 0xC0) > 0) {
+            for (; j < *(s32 *)(entry + 0xC0); j++) {
+                s32 n;
+                s32 cnt2;
+                f32 tmp;
+                VecMtxMult_802A53B0(mat, (f32 *)(entry + j * 0x30), sp2C);
+                dot = PSVECDotProduct(sp38, sp2C);
+                PSVECCrossProduct((f32 *)(entry + j * 0x30 + 0x18), (f32 *)(entry + j * 0x30 + 0x24), sp14);
+                mag = PSVECMag(sp14);
+                tmp = f28 * mag;
+                n = (s32)(-dot * tmp);
+                if (n < 1) {
+                    continue;
+                }
+                {
+                    f32 t = f29 * dot;
+                    f32 a0 = sp38[0] + sp2C[0] * t;
+                    f32 a1 = sp38[1] + sp2C[1] * t;
+                    f32 a2 = sp38[2] + sp2C[2] * t;
+                    f32 *mp;
+                    sp20[0] = a0;
+                    sp20[1] = a1;
+                    sp20[2] = a2;
+                    mp = *(f32 **)item;
+                    sp20[0] = mp[13] + a0 * f30;
+                    sp20[1] = mp[14] + a1 * f30;
+                    sp20[2] = mp[15] + a2 * f30;
+                }
+                cnt2 = fn_80287B5C(n) + 1;
+                for (k = 0; k < cnt2; k++) {
+                    f32 r = fn_80287BC8(lbl_80564858, lbl_8056485C);
+                    f32 r2 = fn_80287BC8(lbl_80564858, lbl_8056485C);
+                    f32 *p = (f32 *)(entry + j * 0x30);
+                    f32 x = p[3] + p[6] * r;
+                    f32 y = p[4] + p[7] * r;
+                    f32 z = p[5] + p[8] * r;
+                    sp8[0] = x + p[9] * r2;
+                    sp8[1] = y + p[10] * r2;
+                    sp8[2] = z + p[11] * r2;
+                    VecMtxMult_802A53B0(mat, sp8, sp8);
+                    sp8[0] += mat[9];
+                    sp8[1] += mat[10];
+                    sp8[2] += mat[11];
+                    fn_8028E584(lbl_8055F894, sp8, sp20);
+                }
             }
         }
     }
