@@ -185,7 +185,7 @@ extern s32 fn_80128668(void);
 #pragma pool_strings off
 #pragma optimize_for_size on
 #pragma scheduling invalid_target
-void initEffectResources(void) {
+/* Create the effect pools (short/long spark systems, glass shards, debris chunk, explosion sequence) and register the effect event handlers. */ void initEffectResources(void) {
     /* Initialize effect pools/resources (short sparks, long sparks, glass shards, debris,
        explosion sequence) and register effect callbacks. */
     extern char lbl_8055C8A0;
