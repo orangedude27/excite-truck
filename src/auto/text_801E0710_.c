@@ -317,7 +317,7 @@ void fn_801E0710(void) {
 extern void fn_80128658();
 /* Destructor of one boost-area record (BoostMan keeps up to 100 of these
  * 0x1C-byte records in its area store at +0x88; fn_801E0FC4 registers this
- * destructor with the store and fn_801E1568 runs it when BoostMan is torn
+ * destructor with the store and destroyBoostMan runs it when BoostMan is torn
  * down).  Releases the record's outline quad and its grid of cells, then
  * frees the record itself when deleteFlag > 0. */
 void *fn_801E07E8(void *self, s32 deleteFlag) {
@@ -740,7 +740,7 @@ void fn_801E1520(void) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
-void *fn_801E1568(void *self, int shouldDelete) {
+void *destroyBoostMan(void *self, int shouldDelete) {
     // Destructor/teardown: set vtable (lbl_80339818), release owned items and
     // resources/IDs, reset internal arrays/state, and optionally free the object.
     int i;
