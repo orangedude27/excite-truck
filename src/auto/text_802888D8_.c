@@ -450,7 +450,7 @@ extern float f_1_0, f_3_0, f_neg_0_15, f_0_8, f_neg_0_1;
 extern float f_neg_0_4, f_0_4, f_1_9, f_neg_0_5;
 /* Create the "light engine smoke" effect and store its handle at offset 0x60 of the smoke-effect slot object. */
 int createLightEngineSmoke(int smokeSlots) {
-    fn_802897E0Frame frame;
+    SmokeEffectArgs frame;
     register float negHalf;
     register float onePointNine;
     register float pointFour;
