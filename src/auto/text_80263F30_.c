@@ -463,56 +463,6 @@ void fn_80264618(void *obj) {
 }
 
 #pragma push
-#pragma cplusplus on
-#pragma dont_inline off
-extern char lbl_8055C490[4];
-extern void *operatorNewArray(int, void *);
-extern float lbl_80563BFC;
-extern float lbl_80563C00;
-extern float lbl_80563C04;
-extern float lbl_80563BF0;
-extern void *ArtSetGet(const char *);
-struct Desc802646D0 {
-    int a[15];
-};
-struct SparkArray802646D0 {
-    void *items;
-    int count;
-    int capacity;
-    void *items2;
-    inline void init(int n) {
-        void *mem = operatorNewArray(n * 32, lbl_8055C490);
-        items = mem;
-        capacity = n;
-        count = 0;
-        items2 = mem;
-    }
-};
-struct Emitter802646D0 {
-    Desc802646D0 desc;
-    void *art;
-    SparkArray802646D0 arr;
-    float inv0;
-    float inv1;
-    float inv2;
-    float timer;
-    static inline float maxf(float a, float b) {
-        return (a > b) ? a : b;
-    }
-    inline void init(const Desc802646D0 &d) {
-        desc = d;
-        art = ArtSetGet((const char *)d.a[0]);
-        arr.init(d.a[9]);
-        inv0 = lbl_80563C00 / maxf(lbl_80563BFC, *(float *)&desc.a[11]);
-        inv1 = lbl_80563C04 / maxf(lbl_80563BFC, *(float *)&desc.a[11]);
-        inv2 = lbl_80563C00 / maxf(lbl_80563BFC, *(float *)&desc.a[12]);
-        arr.count = 0;
-        timer = lbl_80563BF0;
-    }
-};
-#pragma pop
-
-#pragma push
 #pragma use_lmw_stmw off
 void *fn_802646D0(void *arg0)
 {
