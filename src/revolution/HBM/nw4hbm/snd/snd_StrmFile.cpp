@@ -61,6 +61,7 @@ void StrmFileReader::Setup(const void* strmData)
     NW4HBMAssert_Line(info->blockSize % 32 == 0, 108);
 }
 
+/* Copies the stream's data info block out of the file header into strmInfo. */
 bool StrmFileReader::ReadStrmInfo(StrmInfo* strmInfo) const
 {
     NW4HBMAssertPointerNonnull_Line(mHeader, 137);
