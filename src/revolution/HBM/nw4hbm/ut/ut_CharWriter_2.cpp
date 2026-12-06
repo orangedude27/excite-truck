@@ -173,6 +173,7 @@ f32 CharWriter::GetFontHeight() const {
     return mFont->GetHeight() * mScale.y;
 }
 
+// Returns the font ascent in screen units: the glyph height above the baseline, scaled by mScale.y.
 f32 CharWriter::GetFontAscent() const {
     NW4HBMAssertPointerValid_Line(this, 635);
     NW4HBMAssertPointerValid_Line(mFont, 636);
