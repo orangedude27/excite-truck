@@ -816,8 +816,8 @@ extern "C" void fn_8025F46C(void *arg0)
         virtual int v8();
         virtual int vC();
         virtual int v10();
-        virtual int v14();
         virtual int v18();
+        virtual int v14();
         virtual char *get2Plain();
     };
     struct NameEntry { char name[0x38]; };
@@ -847,7 +847,7 @@ extern "C" void fn_8025F46C(void *arg0)
             field24 = *(unsigned char *)&info[2];
             char *key = (char *)fn_80016510(info[0]);
             foundIdx = table->find(key + 0x2C);
-            field28 = *(int *)((key + 0x64) + (field20 * 4));
+            field28 = *(int *)(key + field20 * 4 + 0x64);
         }
     };
     struct DbgCtx {
@@ -889,7 +889,7 @@ extern "C" void fn_8025F46C(void *arg0)
     }
 
     found = 0;
-    for (int ii = 0; ii < 3; ii++) {
+    for (int ii = 0; (int)ii < 3; ii++) {
         if (((DbgCtx *)arg0)->seq[ii]->vC() > ((DbgCtx *)arg0)->cur) {
             if (((DbgCtx *)arg0)->seq[ii]->get(((DbgCtx *)arg0)->cur)->test() != 0) {
                 found = 1;
@@ -897,7 +897,7 @@ extern "C" void fn_8025F46C(void *arg0)
         }
     }
 
-    for (int j = 0; j < 6; j++) {
+    for (int j = 0; (unsigned)j < 6; j++) {
         ((DbgCtx *)arg0)->objs[j]->flag25 = 0;
     }
 
