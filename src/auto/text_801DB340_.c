@@ -76,7 +76,7 @@ static inline void swap16idx(unsigned char *r, int c) {
 extern float fn_801DB514(float grid[4][4], void *, float, float);
 
 static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *arg4) {
-    int tileX, tileZ, divX, divY, remZ;
+    int tileX, tileZ, divX, divY, remX, remZ;
     char *node;
     char *layer;
     unsigned char *type_p;
@@ -93,7 +93,7 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     divX = x / 32;
     divY = y / 32;
     tileX = divX - lbl_8055E99C;
-    x -= divX * 32;
+    remX = x - divX * 32;
     remZ = y - divY * 32;
     tileZ = divY - lbl_8055E9A0;
     if (tileX < 0 || tileZ < 0) {
@@ -111,14 +111,15 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     if (node == 0) {
         return 0;
     }
-    h = *(float *)(node + 0) + *(float *)(node + 4) * (float)((unsigned short (*)[32])(node + 8))[x][remZ];
+    h = *(float *)(node + 0) + *(float *)(node + 4) * (float)*(unsigned short *)((remX * 64 + (remZ * 2 + node)) + 8);
     next = *(int *)(node + 0x890);
     if (next >= 0) {
         layer = *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810;
         while (layer != 0) {
             int idx = *(int *)(layer + 0x808);
+            char *p = (remX * 64 + remZ * 2) + layer;
             next = *(int *)(layer + 0x80C);
-            h += terrainWeights[idx] * (*(float *)(layer + 0) + *(float *)(layer + 4) * (float)((unsigned short (*)[32])(layer + 8))[x][remZ]);
+            h += terrainWeights[idx] * (*(float *)(layer + 0) + *(float *)(layer + 4) * (float)*(unsigned short *)(p + 8));
             layer = next >= 0 ? *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810 : 0;
         }
     }
@@ -126,7 +127,7 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     type_p = *(unsigned char **)((char *)lbl_8055E990 + 0x30) + *(int *)(node + 0x810 + remZ * 4);
     for (;;) {
         int len = type_p[1];
-        if (sum + len > x) {
+        if (sum + len > remX) {
             next = type_p[0];
             break;
         }
