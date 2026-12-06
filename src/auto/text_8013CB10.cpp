@@ -2553,9 +2553,8 @@ struct StageVec {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(8)
-#pragma opt_propagation off
+#pragma opt_propagation on
 #pragma opt_common_subs on
-#pragma scheduling on
 extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
 {
   s32 i;
