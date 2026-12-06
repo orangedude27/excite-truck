@@ -722,38 +722,38 @@ void fillVertex(void *arg0, s32 color, f32 x, f32 y, f32 z, f32 s, f32 t) {
 
 #pragma push
 #pragma ctrloop on
-void *formatScoreWithCommas(void *buf, int len, u32 val)
+/* Writes score into text as a right-aligned comma-separated decimal string (capacity bytes, NUL-terminated, clamped to maxDigits) and returns a pointer to the first digit. */ void *formatScoreWithCommas(void *text, int capacity, u32 score)
 {
-  int temp = len - 1;
-  int n = temp - ((temp - 1) / 3);
-  int p;
+  int usableChars = capacity - 1;
+  int maxDigits = usableChars - ((usableChars - 1) / 3);
+  int digitLimit;
   int i;
-  u32 max;
+  u32 maxValue;
   char *dst;
-  int digits;
+  int digitCountdown;
 
-  p = 1;
-  for (i = 0; i < n; i++) {
-    p *= 10;
+  digitLimit = 1;
+  for (i = 0; i < maxDigits; i++) {
+    digitLimit *= 10;
   }
-  max = p - 1;
-  if (val < max) {
-    max = val;
+  maxValue = digitLimit - 1;
+  if (score < maxValue) {
+    maxValue = score;
   }
-  (dst = ((char *) buf) + len)[-1] = '\0';
-  val = max;
-  digits = 4;
+  (dst = ((char *) text) + capacity)[-1] = '\0';
+  score = maxValue;
+  digitCountdown = 4;
   dst -= 2;
   do {
-    if ((--digits) == 0) {
+    if ((--digitCountdown) == 0) {
       *dst = ',';
-      digits = 3;
+      digitCountdown = 3;
       dst--;
     }
-    *dst = (val % 10) + '0';
-    val /= 10;
+    *dst = (score % 10) + '0';
+    score /= 10;
     dst--;
-  } while (val != 0);
+  } while (score != 0);
   return dst + 1;
 }
 #pragma pop
