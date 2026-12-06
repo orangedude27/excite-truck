@@ -481,18 +481,18 @@ extern "C" void *createRingChallengeMaster(void *setup) {
      * it, install its vtable and sub-objects, add one "playerdata" entry per slot
      * in setup's count, then initialize the region/difficulty fields and the
      * "chal_prerace.sfx" sound. */
-    u8 *master = (u8 *)operatorNew(0x1B4, gRingChallengeStrings + 0x20);
+    u8 *master = (u8 *)operatorNew(0x1B4, gRingChallengeStrings + 0x20); /* "ringchalmaster" */
     char *strings = gRingChallengeStrings;
     if (master != 0) {
         installBaseVtable((void **)master);
-        *(void **)master = lbl_80330990;
-        initInlineItemList(master + 4);
+        *(void **)master = lbl_80330990;  /* the master class's own vtable */
+        initInlineItemList(master + 4);   /* playerdata list, inline storage at +0x10 */
         constructRingSetController(master + 0x30);
         initRingChallengeRoundState(master + 0xAC);
         gRingChallengeMaster = (s32)master;
         resetPtrVecCount(master + 4);
         for (s32 entryIndex = 0; entryIndex < *(s32 *)((u8 *)setup + 0x3E0); entryIndex++) {
-            void *newEntry = (void *)operatorNew(0x10, strings + 0x30);
+            void *newEntry = (void *)operatorNew(0x10, strings + 0x30); /* "playerdata" */
             if (newEntry != 0) newEntry = initPlayerdataEntry(newEntry, entryIndex);
             void *entry = newEntry;
             appendToPtrVec(master + 4, &entry);
@@ -502,7 +502,7 @@ extern "C" void *createRingChallengeMaster(void *setup) {
         *(s32 *)(master + 0x98) = 0;
         *(u8 *)(master + 0x9C) = 1;
         *(f32 *)(master + 0xA0) = -100.0f;
-        *(s32 *)(master + 0xA4) = createSoundObject(strings + 0x3C, 1);
+        *(s32 *)(master + 0xA4) = createSoundObject(strings + 0x3C, 1); /* "chal_prerace.sfx" */
         *(u8 *)(master + 0xA8) = 0;
     }
     return master;
