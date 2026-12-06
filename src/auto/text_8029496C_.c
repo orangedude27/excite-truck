@@ -39,7 +39,7 @@ void fn_8029496C(void) {
 
 #pragma push
 #pragma processor 750
-#pragma scheduling on
+#pragma scheduling 603
 #pragma use_lmw_stmw off
 void fn_80294970(void)
 {
@@ -72,12 +72,10 @@ void fn_80294970(void)
   lbl_8055C994 = RegisterTextureByName(base + 0xC, 0);
   if ((*((unsigned char *)fn_801E1F44() + 4) != 0) || (*((int *)fn_801E1F44()) == 1))
   {
-    float f1_val = lbl_80564518;
-    float f0_val = lbl_8056451C;
-    float f2_val = lbl_80564520;
-    char *truck = lbl_804B42F0;
-    char *accFmt = base + 0x58;
     int i_a1;
+    int truck_id;
+    char *truck = lbl_804B42F0;
+    const char *accFmt = base + 0x58;
     for (i_a1 = 0; i_a1 < getTrackCount(); i_a1++)
     {
       char name[64];
@@ -87,27 +85,26 @@ void fn_80294970(void)
       Vec80295 p_head;
       Vec80295 p_tail;
       Vec80295 p_acc;
-      int truck_id;
       int j;
 
-      c_head.x = f1_val;
-      c_head.y = f1_val;
-      c_head.z = f1_val;
-      c_tail.x = f1_val;
-      c_tail.y = f0_val;
-      c_tail.z = f0_val;
-      c_acc.x = f1_val;
-      c_acc.y = f1_val;
-      c_acc.z = f1_val;
-      p_head.x = f0_val;
-      p_head.y = f0_val;
-      p_head.z = f1_val;
-      p_tail.x = f0_val;
-      p_tail.y = f0_val;
-      p_tail.z = f2_val;
-      p_acc.x = f0_val;
-      p_acc.y = f0_val;
-      p_acc.z = f1_val;
+      c_head.x = 1.0f;
+      c_head.y = 1.0f;
+      c_head.z = 1.0f;
+      c_tail.x = 1.0f;
+      c_tail.y = 0.0f;
+      c_tail.z = 0.0f;
+      c_acc.x = 1.0f;
+      c_acc.y = 1.0f;
+      c_acc.z = 1.0f;
+      p_head.x = 0.0f;
+      p_head.y = 0.0f;
+      p_head.z = 1.0f;
+      p_tail.x = 0.0f;
+      p_tail.y = 0.0f;
+      p_tail.z = -1.0f;
+      p_acc.x = 0.0f;
+      p_acc.y = 0.0f;
+      p_acc.z = 1.0f;
 
       truck_id = getNoteTrack(i_a1);
       fn_80295CC4(truck, truck_id, base + 0x18, c_head, 0, p_head, lbl_80564524);
