@@ -406,29 +406,35 @@ int fn_8020FC6C(void) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-/* Pick the track-music song for the current event: read the event name from the
- * scene's resource, resolve the matching song index, log the choice and switch
- * to it (stopping the old song first when it changes). */
-/* Pick the track-music song for the current scene event, log the choice and switch to it, stopping the old song first when it changes. */ extern "C" void trackMusicSelectSongForEvent(void) {
-    #define TRACK_SONGS     gTrackMusicPathList
-    #define CURRENT_SONG    gTrackMusicCurrentSong
-    #define EVENT_NAME_OUT  lbl_8055B674
-    #define NO_EVENT        lbl_8033C970   /* "invalid_contest" */
-    #define FOUND_MSG       lbl_8033C980   /* "TrackMusic: Found song %d (%s) for event %s" */
-    #define SCENE_IDX_PTR   __AXFXGetLfoSinTable_801769CC
+/* Select the track-music song for the current scene: read the scene resource's
+ * event name (default "invalid_contest"), resolve the song that should play now,
+ * log the choice, then switch to it — aborting the old song when it changes. */
+extern "C" void trackMusicSelectSongForEvent(void) {
+    #define TRACK_SONGS      gTrackMusicPathList
+    #define CURRENT_SONG     gTrackMusicCurrentSong
+    #define EVENT_NAME_KEY   lbl_8055B674   /* "name": field key queried on the scene resource */
+    #define NO_EVENT         lbl_8033C970   /* "invalid_contest" */
+    #define FOUND_MSG        lbl_8033C980   /* "TrackMusic: Found song %d (%s) for event %s" */
+    /* Shared game-state getter (misnamed by decomp.wtf); its first word is the
+     * current contest slot index. */
+    #define GAME_STATE_PTR   __AXFXGetLfoSinTable_801769CC
 
-    int eventName;
+    char *eventName;
     int songIndex;
     int currentSong;
     void *scene;
     struct Dummy_802113D8 *sceneResource;
-    scene = getContestSlotEntry(*(long *)SCENE_IDX_PTR());
+    scene = getContestSlotEntry(*(long *)GAME_STATE_PTR());
     sceneResource = *(struct Dummy_802113D8 **)((char *)scene + 0x20);
-    eventName = sceneResource->f6(&EVENT_NAME_OUT, NO_EVENT);
-    songIndex = ((int (*)(void))fn_8020FC6C)();
+    eventName = (char *)sceneResource->f6(&EVENT_NAME_KEY, NO_EVENT);
+    /* fn_8020FC6C resolves the song to play now: the next shuffled track, or the
+     * none-song sentinel when the song list is empty. */
+    songIndex = fn_8020FC6C();
     if (songIndex >= 0 && songIndex < TRACK_SONGS.m_count) {
         Abend_Log(FOUND_MSG, songIndex, TRACK_SONGS.m_entries[songIndex], eventName);
     }
+    /* With the stubbed none-song sentinel (always -1) both blocks are no-ops,
+     * but the ROM still calls the sentinel, so keep the calls. */
     if (songIndex == ((int (*)(int))trackMusicNoneSong)(0)) {
         if (CURRENT_SONG == ((int (*)(int))trackMusicNoneSong)(1)) {
             songIndex = ((int (*)(int))trackMusicNoneSong)(1);
@@ -447,10 +453,10 @@ int fn_8020FC6C(void) {
 
     #undef TRACK_SONGS
     #undef CURRENT_SONG
-    #undef EVENT_NAME_OUT
+    #undef EVENT_NAME_KEY
     #undef NO_EVENT
     #undef FOUND_MSG
-    #undef SCENE_IDX_PTR
+    #undef GAME_STATE_PTR
 }
 #pragma cplusplus off
 #pragma scheduling on
