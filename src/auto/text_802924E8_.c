@@ -1114,7 +1114,7 @@ void fn_80293AE8(void *effect) {
     *(s32 *)((u8 *)effect + 0x4c2c) = 0;
 }
 
-extern void fn_80293F20(void*);
+extern void updateTerrainChunks(void*);
 /* ChunkSys_ter_calc: the "ter" chunk effect's calc virtual, slot +0x10 of its
  * vtable lbl_80349278.  Advances the terrain-debris chunks one frame, but only
  * when time actually passed: every chunk is moved by the frame time, so with
@@ -1125,7 +1125,7 @@ void fn_80293AF4(ChunkSys *effect) {
                                         * getter itself takes no argument */
 #define FRAME_EPSILON lbl_80558DC4     /* 0x34000000, 2^-23: a span at or below
                                         * this is taken for no time at all */
-#define ChunkSys_ter_update fn_80293F20 /* integrates every chunk record of the
+#define ChunkSys_ter_update updateTerrainChunks /* integrates every chunk record of the
                                          * "ter" system (count at +0x4C2C) */
     float frameTime = Frame_getFrameTime((void *)effect);
     float absTime = (float)__fabs((double)frameTime);
@@ -1265,7 +1265,7 @@ void fn_80293EB0(void* arg0) {
     }
 }
 
-void fn_80293F20(void *arg0)
+void updateTerrainChunks(void *arg0)
 {
   struct Vec3
   {
