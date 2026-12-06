@@ -123,7 +123,7 @@ s32 VFiPFFAT_TraceClustersChain(void* p_ffd, u32 start_clst, u32 size,
         err = fn_800AFE14(p_ffd);
         break;
     case 2:
-        err = readFat32ClusterEntry(p_ffd);
+        err = dupReadFat32ClusterEntry(p_ffd);
         break;
     default:
         *p_next_clst = (u32)-1;
