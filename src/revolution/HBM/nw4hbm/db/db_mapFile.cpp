@@ -361,6 +361,8 @@ static bool QuerySymbolToMapFile_(u8* buf, OSModuleInfo const* moduleInfo, u32 a
     return false;
 }
 
+/* Looks an address up in one map file: through the in-memory buffer when the map is already
+   loaded, otherwise by opening the map file from DVD and closing it again afterwards. */
 static bool QuerySymbolToSingleMapFile_(MapFile* pMapFile, u32 address, u8* strBuf, u32 strBufSize) {
     NW4HBMAssertPointerNonnull_Line(pMapFile, 723);
     NW4HBMAssertPointerNonnull_Line(strBuf, 724);
