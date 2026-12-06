@@ -126,6 +126,7 @@ void fn_801ADB3C(void *subObject) {
 }
 
 #pragma push
+#pragma processor 750
 void fn_801ADB44(Ent801ADB44 *a, Obj801ADB44 *b) {
     struct { s32 flag; f32 r[3], e[3], v[3], w[3], t[3], d[3], pos[3], n[3], hit[3]; } s;
     s32 found;
