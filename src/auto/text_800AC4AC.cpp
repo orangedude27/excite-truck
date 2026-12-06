@@ -24804,7 +24804,7 @@ extern "C" void fn_800CF3EC(void *);
 extern "C" void fn_800D1204(void *, f32);
 extern "C" void fn_800D120C(void *, void *, s32);
 #pragma push
-#pragma dont_inline on
+#pragma dont_inline off
 extern "C" void fn_800CAB04(void *arg0, s32 arg1) {
     class VirtualHandler {
     public:
@@ -24824,7 +24824,7 @@ extern "C" void fn_800CAB04(void *arg0, s32 arg1) {
         s32 f0;
         void *f4;
         u8 pad8[0x8];
-        s32 f10;
+        volatile s32 f10;
         s32 f14;
         s32 f18;
         u8 pad1c[0x64];
