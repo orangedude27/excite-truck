@@ -1206,8 +1206,6 @@ done:
  * device index, axis/button code) exists on that device, using the per-device
  * axis and button presence masks held in the control-state table. */
 int controlExists(int *__restrict control) {
-#define gControlState gControllerConfig
-#define sUnhandledAxisMsg lbl_80334EE0
 #define Panic Abend_Panic
     struct ControlFlags {
         unsigned int axisMask;   /* +0x00 one bit per analog axis/direction */
