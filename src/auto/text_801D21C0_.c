@@ -633,7 +633,7 @@ extern "C" void fn_801D26C8(void *arg0, void *arg1) {
         virtual void v9();
         virtual void v10();
         virtual void v11();
-        virtual void v12(Vec *, const char *, Vec *);
+        virtual Vec v12(const char *, const Vec &);
         virtual void v13();
         virtual void v14();
         virtual void v15();
@@ -655,36 +655,40 @@ extern "C" void fn_801D26C8(void *arg0, void *arg1) {
     Vec *pDef1;
     Vec *pDef2;
     float zero;
-    Scn *obj = (Scn *)arg1;
     unsigned char *self = (unsigned char *)arg0;
     Scn *child;
     unsigned char *entry;
     if (((s32 (*)(void *, void *))fn_801D2550)(arg0, arg1)) {
+        Scn *obj = (Scn *)arg1;
         if (obj->v1((const char *)(base + 0x70)))
             fn_801D3610(self + 8, obj->v3((const char *)(base + 0x70)));
         else
             readPhobConfig(self + 8, arg1);
         *(int *)(self + 0x2C) = obj->v6((const char *)(base + 0x7C), -1);
         *(int *)(self + 0x3C) = fn_802C6FC0(obj->v3((const char *)lbl_8055ABE8), 0, 0);
-        zero = lbl_80562A90;
+        *(int *)(self + 0x490) = 0;
+        zero = 0.0f;
         pDef1 = &def1;
         pDef2 = &def2;
-        *(int *)(self + 0x490) = 0;
         while (*(int *)(self + 0x490) < 12) {
             boundedSprintf(name, 32, (const char *)lbl_8055ABF0, *(int *)(self + 0x490) + 1);
             if (!obj->v21(name))
                 break;
             child = (Scn *)obj->v21(name);
             entry = self + *(int *)(self + 0x490) * 0x5C;
-            init1.x = init1.y = init1.z = zero;
+            init1.x = zero;
+            init1.y = zero;
+            init1.z = zero;
             def1 = init1;
-            child->v12(&ret1, (const char *)lbl_8055ABF8, pDef1);
+            ret1 = child->v12((const char *)lbl_8055ABF8, *pDef1);
             *(float *)(entry + 0x78) = ret1.x;
             *(float *)(entry + 0x7C) = ret1.y;
             *(float *)(entry + 0x80) = ret1.z;
-            init2.x = init2.y = init2.z = zero;
+            init2.x = zero;
+            init2.y = zero;
+            init2.z = zero;
             def2 = init2;
-            child->v12(&ret2, (const char *)lbl_8055AC00, pDef2);
+            ret2 = child->v12((const char *)lbl_8055AC00, *pDef2);
             *(float *)(entry + 0x84) = ret2.x;
             *(float *)(entry + 0x88) = ret2.y;
             *(float *)(entry + 0x8C) = ret2.z;
@@ -692,20 +696,22 @@ extern "C" void fn_801D26C8(void *arg0, void *arg1) {
                 *(int *)(entry + 0x98) = parseHexString(child->v3((const char *)lbl_8055AC08));
             else
                 *(int *)(entry + 0x98) = -1;
-            if ((unsigned char)child->v21((const char *)(base + 0x70)) != 0) {
+            bool hasPhob = child->v21((const char *)(base + 0x70)) != 0;
+            if (hasPhob) {
                 readPhobConfig(entry + 0x44, child->v21((const char *)(base + 0x70)));
                 entry[0x40] = 1;
             } else
                 entry[0x40] = 0;
-            *(float *)(entry + 0x90) = child->v8((const char *)lbl_8055AC10, lbl_80562A94);
-            *(float *)(entry + 0x94) = child->v8((const char *)(base + 0x88), lbl_80562A90);
+            *(float *)(entry + 0x90) = child->v8((const char *)lbl_8055AC10, 1.0f);
+            *(float *)(entry + 0x94) = child->v8((const char *)(base + 0x88), 0.0f);
             ++*(int *)(self + 0x490);
         }
         if (*(int *)(self + 0x490) < 1) {
+            float z = lbl_80562A90;
             *(int *)(self + 0x98) = -1;
-            *(float *)(self + 0x78) = lbl_80562A90;
-            *(float *)(self + 0x7C) = lbl_80562A90;
-            *(float *)(self + 0x80) = lbl_80562A90;
+            *(float *)(self + 0x78) = z;
+            *(float *)(self + 0x7C) = z;
+            *(float *)(self + 0x80) = z;
             *(int *)(self + 0x490) = 1;
         }
     } else {
