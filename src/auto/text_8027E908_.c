@@ -2448,6 +2448,9 @@ int fn_802837D4(int object, int deleteFlag) {
     return object;
 }
 
+/* Linear search of the EBI record-entry list (the list at lbl_804B30D8: entry
+ * pointers at +0x00, count at +0x04): returns the index of value, or -1.
+ * Named after the fn_80283814 (destroyEbiRecordListItem) unit that first used it. */
 static inline int fn_80283814_find(void **p, void *value, int count) {
     int i = 0;
     for (; i < count; ++i) {
