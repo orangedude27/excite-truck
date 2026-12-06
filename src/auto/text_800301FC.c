@@ -1610,7 +1610,7 @@ void fn_800320E8(s32 arg0) {
 
     lbl_8055D780 = 1;
     lbl_8055D774 = 0;
-    if (lbl_8055D75C == 1) {
+    if (AXOutputRingMode == 1) {
         dma = base + 0x8E0;
         AIInitDMA(dma + lbl_8055D784 * 0x180, 0x180);
         lbl_8055D784++;
