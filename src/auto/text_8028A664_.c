@@ -194,7 +194,7 @@ void initEffectResources(void) {
     extern f32 lbl_80564328, lbl_8056432C;
     extern void *operatorNew(s32, void *);
     extern void *createSparkSystem(void *, s32, f32);
-    extern void *fn_8028C824(void *, s32);
+    extern void *createShardSystem(void *, s32);
     extern void *createChunk(s32, void *, s32, s32);
     extern void *createFXSequence(void *);
     extern void initTerrainChunks(void *);
@@ -213,7 +213,7 @@ void initEffectResources(void) {
     if (handle != 0) handle = createSparkSystem(handle, 0x60, lbl_8056432C);
     lbl_8055F6F4 = (s32)handle;
     handle = operatorNew(0x14, "glass shards\0\0\0");
-    if (handle != 0) handle = fn_8028C824(handle, 0x60);
+    if (handle != 0) handle = createShardSystem(handle, 0x60);
     lbl_8055F6F8 = (s32)handle;
     lbl_8055F6FC = createChunk(1, &lbl_8055C8A0, 0, 0);
     handle = createFXSequence("expseq.val");
@@ -1302,7 +1302,7 @@ void fn_8028C11C(void *arg0, s32 *arg1, s32 *arg2) {
 /* Allocate and initialize a shard-table object: allocate backing storage for 'count'
  * 0x28-byte entries, construct the array with fn_8028C8BC, then store the array pointer,
  * current count (0), capacity, a "shard.tex" texture handle, and a derived float scale. */
-void *fn_8028C824(void *arg0, s32 arg1) {
+void *createShardSystem(void *arg0, s32 arg1) {
     s32 count = arg1;
     s32 size = arg1 * 0x28;
     s32 memory = operatorNewArray(size + 0x10, lbl_80348C34, size);
