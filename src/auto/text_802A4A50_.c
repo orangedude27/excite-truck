@@ -138,25 +138,22 @@ static inline void Mtx33MultVec_802A6470(const f32 *m, const f32 *src, f32 *dst)
     }
 }
 static inline void VecMtxMult_802A53B0(const f32 *m, const f32 *src, f32 *dst) {
-    if (src == dst) {
-        f32 x = src[0], y = src[1], z = src[2];
-        f32 y3 = y * m[3];
-        f32 y4 = y * m[4];
-        f32 x0 = x * m[0];
-        f32 x1 = x * m[1];
-        f32 x2 = x * m[2];
-        f32 y5 = y * m[5];
-        f32 s0 = x0 + y3;
-        f32 s1 = x1 + y4;
-        f32 s2 = x2 + y5;
-        f32 o0 = z * m[6] + s0;
-        f32 o1 = z * m[7] + s1;
-        f32 o2 = z * m[8] + s2;
-        dst[0] = o0; dst[1] = o1; dst[2] = o2;
+    if (dst == src) {
+        f32 x, y, z;
+        f32 m10, m11, m12, m00, m01, m02, m20, m21, m22;
+        m10 = m[3]; m11 = m[4]; m12 = m[5]; m00 = m[0]; m01 = m[1]; m02 = m[2]; m20 = m[6]; m21 = m[7]; m22 = m[8];
+        x = src[0]; y = src[1]; z = src[2];
+        dst[0] = z * m20 + (x * m00 + y * m10);
+        dst[1] = z * m21 + (x * m01 + y * m11);
+        dst[2] = z * m22 + (x * m02 + y * m12);
     } else {
-        dst[0] = src[2] * m[6] + (src[0] * m[0] + src[1] * m[3]);
-        dst[1] = src[2] * m[7] + (src[0] * m[1] + src[1] * m[4]);
-        dst[2] = src[2] * m[8] + (src[0] * m[2] + src[1] * m[5]);
+        f32 m10, m00, m20, m01, m11, m21, m02, m12, m22;
+        m10 = m[3]; m00 = m[0]; m20 = m[6];
+        dst[0] = src[2] * m20 + (src[0] * m00 + src[1] * m10);
+        m11 = m[4]; m01 = m[1]; m21 = m[7];
+        dst[1] = src[2] * m21 + (src[0] * m01 + src[1] * m11);
+        m12 = m[5]; m02 = m[2]; m22 = m[8];
+        dst[2] = src[2] * m22 + (src[0] * m02 + src[1] * m12);
     }
 }
 extern f32 __fabsf(f32);
