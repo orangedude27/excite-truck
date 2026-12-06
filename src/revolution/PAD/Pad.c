@@ -70,7 +70,7 @@ char sProbeCmdA[4] = "A";
 char sProbeCmdB[4] = "B";
 
 /* .sbss */
-BOOL lbl_8055DAF0;
+BOOL sReprobeStarted;
 BOOL lbl_8055DAF4;
 u32 __PADSpec;
 u32 lbl_8055DAFC;
@@ -564,13 +564,13 @@ BOOL fn_800572DC(BOOL final, u32 event) {
         if (PADSync() && !fn_80057460()) {
             ready = TRUE;
         }
-        if (!lbl_8055DAF0 && ready) {
-            lbl_8055DAF0 = fn_800568C4(0xF0000000);
+        if (!sReprobeStarted && ready) {
+            sReprobeStarted = fn_800568C4(0xF0000000);
             return FALSE;
         }
         return ready;
     }
-    lbl_8055DAF0 = FALSE;
+    sReprobeStarted = FALSE;
     return TRUE;
 }
 
