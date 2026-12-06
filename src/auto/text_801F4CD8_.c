@@ -1249,7 +1249,7 @@ void fn_801F6B98(void *container) {
 #pragma scheduling on
 extern void fn_801F602C(void *, int, int, int, int);
 extern char lbl_8033ADF8[];
-__declspec(section ".sdata") extern char lbl_8055B19C[];
+__declspec(section ".sdata") extern char gPropAnchor[];
 __declspec(section ".sdata") extern char lbl_8055B1A8[];
 __declspec(section ".sdata") extern char lbl_8055B1B0[];
 __declspec(section ".sdata") extern char lbl_8055B1B8[];
@@ -1270,7 +1270,7 @@ extern "C" void addUniformFabric(void *self, int argA, int argB, void *sourceObj
     slotCount = *(int *)((char *)self + 0x900);
     slotBase = (unsigned char *)self + slotCount * 0x48;
     obj = (DummyObj_801F7280 *)sourceObj;
-    anchorId = getAnchorStyleIndex(obj->d5(lbl_8055B19C));
+    anchorId = getAnchorStyleIndex(obj->d5(gPropAnchor));
     valueFlags = getPropertyFlags(sourceObj);
     fn_801F602C(slotBase, argA, argB, anchorId, valueFlags);
     *(int *)(slotBase + 0x34) = flags;
@@ -1378,7 +1378,7 @@ extern int getPropertyFlags(void *);
     }
     entry = (char *)group + *(int *)((char *)group + 0x2A0) * 0x54;
     anchorId = ((int (*)(const char *))getAnchorStyleIndex)(
-        ((DummyDispatch *)source)->getName(lbl_8055B19C));
+        ((DummyDispatch *)source)->getName(gPropAnchor));
     flags = ((int (*)(void *))getPropertyFlags)(source);
     fn_801F602C(entry, setup, textureName, anchorId, flags);
     *(int *)(entry + 0x34) = id;
@@ -1476,7 +1476,7 @@ void fn_801F7220(void *arg0) {
     }
 }
 
-__declspec(section ".sdata") extern char lbl_8055B19C[];
+__declspec(section ".sdata") extern char gPropAnchor[];
 __declspec(section ".sdata") extern char lbl_8055B1A8[];
 __declspec(section ".sdata") extern char lbl_8055B1B0[];
 __declspec(section ".sdata") extern char lbl_8055B1B8[];
@@ -1503,7 +1503,7 @@ extern "C" void addManualFabric(void *table, void *obj, void *context) {
     entry = (char *)table + *(int *)((char *)table + 0x120) * 0x48;
     fabric = (DummyObj_801F7280 *)obj;
     textureValue = (int)fabric->d5(lbl_8055B1C0);
-    anchorStyle = getAnchorStyleIndex(fabric->d5(lbl_8055B19C));
+    anchorStyle = getAnchorStyleIndex(fabric->d5(gPropAnchor));
     snapshotClothSetup(setup, obj, context);
     fn_801F602C(entry, (int)setup, textureValue, anchorStyle, flags);
     *(int *)(entry + 0x34) = -1;
