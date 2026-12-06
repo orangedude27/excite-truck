@@ -902,7 +902,7 @@ extern "C" void fn_801B15A8(s32 arg0, f32 farg0) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-extern "C" void fn_801B179C(void *self, s32 index, s32 data) {
+extern "C" void initDeitySlot(void *self, s32 index, s32 data) {
     // Initialize this object's fields and create/attach related subobjects from
     // manager-provided resources; increments a global counter for a specific tag.
     struct Manager {
@@ -2005,11 +2005,11 @@ void* fn_801B2ED4(void) {
 }
 
 s32 fn_801B2EDC(s32 arg0, s32 arg1) {
-    /* Compute the element at sDeitySlotTable + (arg0 << 7), initialize it via fn_801B179C, and return it. */
+    /* Compute the element at sDeitySlotTable + (arg0 << 7), initialize it via initDeitySlot, and return it. */
     void *var_r31;
 
     var_r31 = (void *)((u8 *)sDeitySlotTable + (arg0 << 7));
-    fn_801B179C(var_r31, arg0, arg1);
+    initDeitySlot(var_r31, arg0, arg1);
     return (s32)var_r31;
 }
 
