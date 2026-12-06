@@ -3606,21 +3606,21 @@ extern "C" void startStreamTransfer(void *request, s32 buffer, s32 size, s32 fil
 
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" s32 completeStreamRead(void *request, s32 *outValue) {
+/* Finish an async resource read: close any live stream handle, then if data was loaded, check it against the entry's recorded size/CRC and return the data (optionally writing the size to outValue); on CRC mismatch, log an error and restart the transfer for that block. */ extern "C" s32 completeStreamRead(void *request, s32 *outValue) {
     /* Fetch an async resource: drop any live handle, then if loaded data exists compare its CRC
        against the value recorded in the resource entry; return the data on success (optionally
        writing the entry's +0x28 value to outValue), or log a CRC error and reset the request. */
     void *resource;
     s32 result = 0;
-    s32 handle;
+    s32 streamHandle;
     void *loadedData;
-    handle = *(s32 *)((char *)request + 0xC);
-    if (handle != -1 && streamCloseThunk(handle)) {
+    streamHandle = *(s32 *)((char *)request + 0xC);
+    if (streamHandle != -1 && streamCloseThunk(streamHandle)) {
         closeStreamHandle(*(s32 *)((char *)request + 0xC));
         *(s32 *)((char *)request + 0xC) = -1;
     }
-    handle = *(s32 *)((char *)request + 0xC);
-    if (handle == -1 && (loadedData = *(void **)((char *)request + 0x10)) != 0) {
+    streamHandle = *(s32 *)((char *)request + 0xC);
+    if (streamHandle == -1 && (loadedData = *(void **)((char *)request + 0x10)) != 0) {
         resource = *(void **)((char *)request + 4);
         if (*(s32 *)((char *)request + 0x14) < *(s32 *)((char *)resource + 0x28) ||
             *(u32 *)((char *)resource + 0x30) == ((u32 (*)(void *, s32))computeCRC32)(loadedData, *(s32 *)((char *)resource + 0x28))) {
