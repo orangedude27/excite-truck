@@ -195,7 +195,7 @@ extern unsigned int lookupTextureWidth(unsigned int);
 /* Computes aligned layout sizes/offsets for a texture/image block descriptor.
  * Selects width/height factors from descriptor flags, rounds dimensions via
  * align128/lookupTextureWidth, and outputs combined byte spans and factor flags. */
-/* Compute 128-byte-aligned width, height and byte-span layout values for a texture/image descriptor, returning them through the output pointers. */ void fn_802E1A9C(void *desc, int *outCombinedWidth, int *outCombinedPlusHeight, int *outAlignedWidthA, int *outCombinedPlusDoubleHeight, int *outTotalAlignedBytes, int *outWidthFactorMask, int *outHeightFactor, int unused) {
+/* Compute 128-byte-aligned width, height and byte-span layout values for a texture/image descriptor, returning them through the output pointers. */ void calcImageBankSlotLayout(void *desc, int *outCombinedWidth, int *outCombinedPlusHeight, int *outAlignedWidthA, int *outCombinedPlusDoubleHeight, int *outTotalAlignedBytes, int *outWidthFactorMask, int *outHeightFactor, int unused) {
     int alignedWidthA, alignedWidthB, alignedHeight, alignedDimC;
     int baseWidth, baseHeight;
     int widthFactorA, widthFactorB, heightFactor;
@@ -228,7 +228,7 @@ extern unsigned int lookupTextureWidth(unsigned int);
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
 /* Builds an image bank's textures in one aligned buffer, creating a GXTexObj per used image plus the lookup textures, and freeing the buffer on failure. */ int buildImageBankTextures(void *obj, int unused) {
-    /* Build an image bank's textures: ask fn_802E1A9C how the four images of one
+    /* Build an image bank's textures: ask calcImageBankSlotLayout how the four images of one
      * slot lay out, allocate the whole run of slots as one handle, then make a
      * GX texture object for every image a slot uses and record where its data
      * went.  Free the handle again if anything fails. */
@@ -240,7 +240,7 @@ extern unsigned int lookupTextureWidth(unsigned int);
     unsigned char *image;
     int i;
     (void)unused;
-    ((Calc)fn_802E1A9C)((char *)obj + 0x100, &combinedWidth, &combinedPlusHeight, &alignedWidthA, &rowBytes, &totalBytes, &widthA, &widthB);
+    ((Calc)calcImageBankSlotLayout)((char *)obj + 0x100, &combinedWidth, &combinedPlusHeight, &alignedWidthA, &rowBytes, &totalBytes, &widthA, &widthB);
     /* one rowBytes-aligned row of image data per slot, plus the alignment slack */
     bufferHandle = fn_8011FFC4(totalBytes + rowBytes * *(int *)((char *)obj + 0x100) + 0x7F, rowBytes);
     if (bufferHandle == 0) goto fail;
