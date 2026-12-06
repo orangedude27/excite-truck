@@ -3,7 +3,7 @@ extern int clearEffectArgs(int *);
 extern int createParticleEffect(int *, int *, int, int, float, float, float, float, float, float, float);
 extern float fn_801E7E24(void);
 __declspec(section ".data") extern int lbl_80348B24;
-extern float lbl_80564274, lbl_80564280, lbl_80564284, lbl_80564288, lbl_8056428C, lbl_8056429C;
+extern float f_0_0, lbl_80564280, lbl_80564284, lbl_80564288, lbl_8056428C, lbl_8056429C;
 extern float lbl_805642A4, lbl_805642B0, lbl_805642C8, lbl_805642F4, lbl_805642F8;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -413,7 +413,7 @@ int fn_80288BF0(int arg0, int arg1, int arg2) {
 extern int fn_80287E20();
 extern void fn_80287ED0(float *, void *, int, int);
 extern int lbl_8055C884, lbl_8055C88C;
-extern float lbl_80564274, lbl_80564278;
+extern float f_0_0, lbl_80564278;
 #pragma push
 #pragma scheduling invalid_target
 void fn_80289084(void *arg0) {
@@ -444,7 +444,7 @@ void fn_80289084(void *arg0) {
     }
 }
 
-extern float lbl_80564274, lbl_8056427C, lbl_80564280, lbl_80564284, lbl_80564288;
+extern float f_0_0, lbl_8056427C, lbl_80564280, lbl_80564284, lbl_80564288;
 extern float lbl_8056428C, lbl_80564290, lbl_80564294, lbl_80564298, lbl_8056429C;
 extern float lbl_805642A0, lbl_805642A4, lbl_805642A8, lbl_805642AC;
 /* Create the "light engine smoke" effect and store its handle at offset 0x60 of the smoke-effect slot object. */
@@ -477,7 +477,7 @@ int createLightEngineSmoke(int smokeSlots) {
     onePointFive = *(volatile float *)&lbl_8056427C;
     pointTwo = *(volatile float *)&lbl_80564280;
     half = *(volatile float *)&lbl_80564284;
-    zero = *(volatile float *)&lbl_80564274;
+    zero = *(volatile float *)&f_0_0;
     three = *(volatile float *)&lbl_80564290;
     negPoint15 = *(volatile float *)&lbl_80564294;
     negPointFour = *(volatile float *)&lbl_805642A0;
@@ -801,7 +801,7 @@ void fn_802896E4(void *smokeSlots) {
     frame.sp3C = lbl_8056428C;
     frame.sp40 = lbl_8056428C;
     frame.sp44 = lbl_8056428C;
-    frame.sp48 = lbl_80564274;
+    frame.sp48 = f_0_0;
     frame.sp50 = lbl_8056429C;
     frame.sp54 = lbl_8056428C;
     frame.sp90 = lbl_805642F4;
@@ -824,7 +824,7 @@ extern int createParticleEffect(int *, int *, int, int, float, float, float, flo
 __declspec(section ".data") extern int lbl_80348B34;
 extern int smokeTexName;
 extern float lbl_8056427C, lbl_80564284, lbl_8056428C, lbl_8056429C;
-extern float lbl_80564274, lbl_80564280, lbl_80564288, lbl_80564290, lbl_80564294, lbl_80564298, lbl_805642A0, lbl_805642A4, lbl_805642A8, lbl_805642AC;
+extern float f_0_0, lbl_80564280, lbl_80564288, lbl_80564290, lbl_80564294, lbl_80564298, lbl_805642A0, lbl_805642A4, lbl_805642A8, lbl_805642AC;
 extern int sLightEngineSmokeName;
 extern float lbl_805642B0, lbl_805642F8, lbl_805642FC, lbl_80564300;
 #pragma scheduling invalid_target
@@ -1037,7 +1037,7 @@ extern float lbl_80564308;
     emitterCount = 0x60;
     point35 = *(volatile float *)&lbl_80564304;     /* 0.35f */
     effectType = 0;
-    zero = *(volatile float *)&lbl_80564274;        /* 0.0f */
+    zero = *(volatile float *)&f_0_0;        /* 0.0f */
     point1 = *(volatile float *)&lbl_805642C8;      /* 0.1f */
     half = *(volatile float *)&lbl_80564284;        /* 0.5f */
     onePoint5 = *(volatile float *)&lbl_8056427C;   /* 1.5f */
@@ -1118,7 +1118,7 @@ int fn_80289D94(void *effectSlots) {
     half = *(volatile float *)&lbl_80564284;      /* 0.5f */
     effectType = 0;
     point1 = *(volatile float *)&lbl_805642C8;    /* 0.1f */
-    zero = *(volatile float *)&lbl_80564274;      /* 0.0f */
+    zero = *(volatile float *)&f_0_0;      /* 0.0f */
     three = *(volatile float *)&lbl_80564290;     /* 3.0f */
     twoPoint75 = *(volatile float *)&lbl_8056430C;/* 2.75f */
     negPoint15 = *(volatile float *)&lbl_80564294;/* -0.15f */
@@ -1261,7 +1261,7 @@ int createRadiatorSmoke(int smokeSlot) {
     negHalf = *(volatile float *)&lbl_805642AC;
     onePoint7 = *(volatile float *)&lbl_805642D4;
     point4 = *(volatile float *)&lbl_805642A4;
-    zero = *(volatile float *)&lbl_80564274;
+    zero = *(volatile float *)&f_0_0;
     five = *(volatile float *)&lbl_80564318;
     negPoint05 = *(volatile float *)&lbl_8056431C;
     onePoint05 = *(volatile float *)&lbl_80564320;
