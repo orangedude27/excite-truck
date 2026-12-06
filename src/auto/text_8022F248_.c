@@ -85,7 +85,7 @@ extern void *lbl_8055F014;
 extern float lbl_805635FC;
 extern float lbl_8056360C;
 void updateOverlayQuadWander();
-float fn_80214D48(void);
+float getFrameDeltaTime(void);
 void fn_80015EB0();
 void fn_80015E30(void *, float);
 void fn_80015B20(void *, void *, void *);
@@ -598,7 +598,7 @@ void fn_8022FF90(void *quad) {
 
 void fn_8022FFE8(int quad) {
 #define wanderScrollDrift updateOverlayQuadWander
-#define frameScale fn_80214D48
+#define frameScale getFrameDeltaTime
 #define applyScrollDrift applyOverlayQuadScrollDrift
     /* Update one OverlayQuad for a frame: wander its scroll/drift values, then apply them with the global frame scale and re-orthonormalize its basis. */
     float scale;

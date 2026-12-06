@@ -1309,10 +1309,10 @@ void *fn_8025007C(s32 count) {
 }
 #pragma pop
 void fn_80250108(void *arg0) {
-    extern f32 fn_80214D48(void);
+    extern f32 getFrameDeltaTime(void);
     extern const f32 lbl_80563964, lbl_80563968, lbl_8056396C, lbl_80563970;
     f32 limit, speed, subtract, threshold;
-    f32 dt = fn_80214D48();
+    f32 dt = getFrameDeltaTime();
     s32 offset;
     s32 i;
     f32 current;
@@ -1895,7 +1895,7 @@ extern "C" void boundedSprintf(void *, s32, void *, ...);
     /* Refresh a menu's per-item active flags from its input entries, animate each
      * item's highlight value toward its flag, smooth the selection value, then
      * enable or disable the menu through its Selector. */
-    extern f32 fn_80214D48(void);
+    extern f32 getFrameDeltaTime(void);
     extern const f32 lbl_80563964, lbl_80563968, lbl_8056396C, lbl_80563970;
     extern double __fabs(double);
     extern void fn_80214A9C(s32, f32);
@@ -1943,7 +1943,7 @@ extern "C" void boundedSprintf(void *, s32, void *, ...);
     }
 
     {
-        f32 deltaTime = fn_80214D48();
+        f32 deltaTime = getFrameDeltaTime();
         register u8 *animEntry;
         register s32 entryIndex;
         register s32 entryOffset;
@@ -2115,7 +2115,7 @@ extern "C" void fn_80251D7C(void *arg0) {
         virtual void fill(s32, void *, void *);
     };
     extern void fn_80255920(void *, s32);
-    extern f32 fn_80214D48(void);
+    extern f32 getFrameDeltaTime(void);
     extern void fn_80214AF0(s32);
     extern s32 fn_8025590C(void *);
     extern void fn_80236954(void *);
@@ -2347,7 +2347,7 @@ copy7_end: ;
         M2C_FIELD(save31, s8, 0x284) = 0;
     }
     {
-        f32 tmp = M2C_FIELD(arg0, f32, 0x194) - fn_80214D48();
+        f32 tmp = M2C_FIELD(arg0, f32, 0x194) - getFrameDeltaTime();
         f32 lim = (tmp > lbl_80563960) ? tmp : lbl_80563960;
         M2C_FIELD(arg0, f32, 0x194) = lim;
         if ((f32)__fabs((double)lim) <= lbl_80558DC4) {
@@ -2355,7 +2355,7 @@ copy7_end: ;
         }
     }
     {
-        f32 tmp = M2C_FIELD(arg0, f32, 0x198) - fn_80214D48();
+        f32 tmp = M2C_FIELD(arg0, f32, 0x198) - getFrameDeltaTime();
         f32 lim = (tmp > lbl_80563960) ? tmp : lbl_80563960;
         M2C_FIELD(arg0, f32, 0x198) = lim;
         if ((f32)__fabs((double)lim) <= lbl_80558DC4) {

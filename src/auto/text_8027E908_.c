@@ -1466,8 +1466,8 @@ extern "C" int fn_802808D0(void) {
 
     index = Finder::find(lbl_804B3048.items, lbl_804B3048.count, (void *)lbl_8055F688);
     if (index >= 0) {
-        int active = 0;
         void *entry = lbl_804B3048.items[index];
+        int active = 0;
         if (*(void **)((char *)entry + 0x60) != 0) {
             if (fn_80019714() == 0 &&
                 ((CheckObj *)*(void **)((char *)entry + 0x60))->f7()) {
@@ -2639,56 +2639,94 @@ extern "C" int fn_8001BE94(void *, int, int, int, int);
 extern "C" int getStatCurrentValue(void *);
 extern "C" int fn_80130980(void *, int, int);
 extern "C" int getLocalizedText(int);
-int fn_80283B58(void) {
+#pragma push
+#pragma scheduling 603
+extern "C" int fn_80283B58(void) {
+    class Child {
+    public:
+        virtual void d0();
+        virtual const char *f3();
+        virtual void d1(); virtual void d2(); virtual void d3();
+        virtual const char *f7();
+        virtual int f8();
+        virtual int f9();
+    };
+    struct Obj { char pad[0x60]; Child *sub; };
+    struct List { Obj **items; int count; };
     char *base = (char *)&lbl_804B2FF8;
-    struct Fn80283E28List *list = (struct Fn80283E28List *)(base + 0xE0);
+    List &list = *(List *)(base + 0xE0);
+    int n;
     int count;
     int idx;
-    struct Fn80283E28Obj **items;
+    Obj **items;
     unsigned int value;
     int i;
-    struct Fn80283E28Obj *obj;
-    count = list->count;
-    items = list->items;
+    Obj *obj;
+    count = list.count;
+    items = list.items;
     value = (unsigned int)lbl_8055F698;
-    idx = fn_80283B58_find(list, value);
+    idx = fn_80283B58_find((struct Fn80283E28List *)&list, value);
     if (idx >= 0) {
         i = idx;
         do {
             i++;
             if (i >= count) i = 0;
         } while (items[i]->sub == 0 && i != idx);
-        if (i >= 0 && i < list->count && items[i]->sub != 0) {
+        if (i >= 0 && i < list.count && items[i]->sub != 0) {
             lbl_8055F698 = (void *)items[i];
         } else {
             lbl_8055F698 = 0;
         }
-        if (i >= 0 && i < list->count && items[i]->sub != 0) {
+        if (i >= 0 && i < list.count && items[i]->sub != 0) {
             obj = items[i];
             if (obj != 0) {
-                char *s;
+                const char *s;
                 char *d;
-                int c;
                 int a, b;
+                unsigned char c;
                 char tmp[0x20];
-                s = obj->sub->vt->v3(obj->sub);
+                s = obj->sub->f3();
+                n = 0x20;
                 d = base + 0x100;
-                for (c = 0x20;;) { char ch = *s++; *d++ = ch; if (ch == 0) break; if (--c <= 0) { d[-1] = 0; break; } }
-                s = obj->sub->vt->v7(obj->sub);
+                goto copyText;
+                for (;;) {
+                    if (--n <= 0) { d[-1] = 0; break; }
+                copyText:
+                    c = *s++;
+                    *d++ = c;
+                    if ((signed char)c == 0) break;
+                }
+                s = obj->sub->f7();
                 d = base + 0x120;
-                for (c = 0x20;;) { char ch = *s++; *d++ = ch; if (ch == 0) break; if (--c <= 0) { d[-1] = 0; break; } }
-                a = obj->sub->vt->v9(obj->sub);
-                b = obj->sub->vt->v8(obj->sub);
+                n = 0x20;
+                goto copySound;
+                for (;;) {
+                    if (--n <= 0) { d[-1] = 0; break; }
+                copySound:
+                    c = *s++;
+                    *d++ = c;
+                    if ((signed char)c == 0) break;
+                }
+                a = obj->sub->f9();
+                b = obj->sub->f8();
                 fn_8001BE94(tmp, fn_8000DA10(), 0x20507, b, a);
                 if (statValueIsSet(tmp) != 0) {
                     getStatCurrentValue(tmp);
                     fn_80130980(base + 0x140, 0x14, 3);
                 } else {
-                    s = (char *)getLocalizedText((int)lbl_8034862C);
+                    s = (const char *)getLocalizedText((int)lbl_8034862C);
                     d = base + 0x140;
-                    for (c = 0x14;;) { char ch = *s++; *d++ = ch; if (ch == 0) break; if (--c <= 0) { d[-1] = 0; break; } }
+                    n = 0x14;
+                    goto copyIcon;
+                    for (;;) {
+                        if (--n <= 0) { d[-1] = 0; break; }
+                    copyIcon:
+                        c = *s++;
+                        *d++ = c;
+                        if ((signed char)c == 0) break;
+                    }
                 }
-                lbl_8055C7E0 = obj->sub->vt->v8(obj->sub);
+                lbl_8055C7E0 = obj->sub->f8();
             } else {
                 base[0x120] = 0;
                 base[0x100] = 0;
@@ -2704,8 +2742,6 @@ int fn_80283B58(void) {
     }
     return 0;
 }
-#pragma cplusplus on
-#pragma scheduling invalid_target
 extern "C" int fn_80283E28(void) {
     class Child {
     public:
@@ -3171,7 +3207,7 @@ extern "C" int fn_80019714(void);
 extern "C" int fn_80214AF0(int);
 extern "C" int fn_80214A9C(int);
 extern "C" void fn_80214BE4(int, int, int);
-extern "C" float fn_80214D48(void);
+extern "C" float getFrameDeltaTime(void);
 extern "C" void fn_80236958(char *);
 extern "C" void *lbl_8055F694;
 extern "C" char lbl_8034849C[];
@@ -3238,7 +3274,7 @@ extern "C" void fn_802849E8(void *arg0) {
             p[0x5c] = 0;
         }
         t = *(int *)(p + 0x40);
-        a = *(float *)(p + 0x3c) + *(float *)(p + 0x38) * fn_80214D48();
+        a = *(float *)(p + 0x3c) + *(float *)(p + 0x38) * getFrameDeltaTime();
         *(float *)(p + 0x3c) = a;
         switch (t) {
         case 1:
@@ -3313,7 +3349,7 @@ extern "C" void fn_802849E8(void *arg0) {
         p[0xcc] = (unsigned char)w->isActive();
         {
             float *f = (float *)(p + 0xb4);
-            register float half = fn_80214D48() / lbl_80564228;
+            register float half = getFrameDeltaTime() / lbl_80564228;
             float mn = lbl_805641FC, mx = lbl_80564200;
             for (idx = 0; idx < w->count(); idx++) {
                 register float delta = w->get(idx)->active() != 0 ? half : -half;
@@ -3324,7 +3360,7 @@ extern "C" void fn_802849E8(void *arg0) {
             }
         }
         {
-            float dt = fn_80214D48() / lbl_8056422C;
+            float dt = getFrameDeltaTime() / lbl_8056422C;
             if ((unsigned int)arg0 == lbl_8055F688) {
                 float val = *(float *)(p + 0x68) + dt;
                 val = (lbl_805641FC < val) ? lbl_805641FC : val;
@@ -3624,7 +3660,7 @@ void fn_80285CB8(void *arg0) {
                  lbl_8056422C, lbl_80564244;
     extern int fn_80214AF0(int);
     extern int fn_80214A9C(int);
-    extern float fn_80214D48(void);
+    extern float getFrameDeltaTime(void);
     extern void fn_80214BE4(int, int, int);
     extern void formatGroupedInt(char *, int, const char *);
     extern void *fn_8027ED70(void);
@@ -3674,7 +3710,7 @@ void fn_80285CB8(void *arg0) {
         *(float *)(b + 0x3C) = alpha;
         b[0x5C] = 0;
     }
-    alpha = *(float *)(b + 0x3C) + *(float *)(b + 0x38) * fn_80214D48();
+    alpha = *(float *)(b + 0x3C) + *(float *)(b + 0x38) * getFrameDeltaTime();
     *(float *)(b + 0x3C) = alpha;
     switch (*(int *)(b + 0x40)) {
     case 1:
@@ -3785,7 +3821,7 @@ void fn_80285CB8(void *arg0) {
             b[0x99] = 0;
         }
         v28 = (int)(lbl_80564244 * *(float *)(b + 0x64));
-        dt = fn_80214D48() / lbl_8056422C;
+        dt = getFrameDeltaTime() / lbl_8056422C;
         dt = ((void *)b == lbl_8055F698) ? dt : -dt;
         lim = *(float *)(b + 0x64) + dt;
         lim = (lbl_805641FC < lim) ? lbl_805641FC : lim;
@@ -3965,7 +4001,7 @@ extern "C" void fn_802869B8(void* plane) {
 }
 #pragma cplusplus off
 extern float lbl_80558DC4[];
-extern float fn_80214D48(void);
+extern float getFrameDeltaTime(void);
 extern void requestFade(int);
 extern char lbl_8055C874[];
 static inline void fn_80286A34_select(int idx);
@@ -4021,7 +4057,7 @@ extern "C" void fn_80286A34(void *arg0) {
                 flag = 1;
                 *(float *)(self + 0x178) = lbl_805641FC;
             } else {
-                float t = *(float *)(self + 0x178) - fn_80214D48();
+                float t = *(float *)(self + 0x178) - getFrameDeltaTime();
                 float m = lbl_80564200;
                 if (!(m > t)) m = t;
                 *(float *)(self + 0x178) = m;
@@ -4045,7 +4081,7 @@ extern "C" void fn_80286A34(void *arg0) {
             }
         }
         if (lbl_8055F684 != 0) {
-            float dt = fn_80214D48();
+            float dt = getFrameDeltaTime();
             char *p = *(char **)(self + 0x20);
             int lo = *(int *)(p + 4);
             int hi, i;
@@ -4086,7 +4122,7 @@ extern "C" void fn_80286A34(void *arg0) {
 }
 #pragma cplusplus off
 extern float lbl_80558DC4[];
-extern float fn_80214D48(void);
+extern float getFrameDeltaTime(void);
 extern void requestFade(int);
 extern char lbl_8055C874[];
 static inline void fn_80286A34_select(int idx) {

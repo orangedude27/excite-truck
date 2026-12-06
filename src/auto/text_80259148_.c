@@ -1843,7 +1843,7 @@ void fn_8025B784(void) {
 }
 
 extern int stricmp(const char *, const char *);
-extern float fn_80214D48(void);           // seconds since the last frame
+extern float getFrameDeltaTime(void);           // seconds since the last frame
 extern int fn_8001EFA8(int achievement);  // how many thresholds an achievement has
 extern void fn_80236954(void *);          // marks the achievement of this name as reached
 extern void fn_80236958(void *);          // clears the "reached" flag of this achievement name
@@ -1897,14 +1897,14 @@ shown_done:;
     }
     // Once the pause is over, ease the shown value up by rate * dt, up to the goal.
     if (*(unsigned char *)&lbl_8055F3A0 && row->timer >= lbl_80563B34) {
-        capped = row->progress + row->rate * fn_80214D48();
+        capped = row->progress + row->rate * getFrameDeltaTime();
         amount = (float)row->goal;
         amount = amount < capped ? amount : capped;
         row->progress = amount;
     }
     wasDone = row->done;
     row->done = (int)(row->progress + lbl_80558DC4) < row->goal;
-    row->timer += fn_80214D48();
+    row->timer += getFrameDeltaTime();
     if (row->done) {
         // Still counting: keep the banner filled to the shared progress.
         float limit = lbl_8055F3A4;

@@ -71,7 +71,7 @@ extern float lbl_805638B0;
 #pragma small_data off
 extern float lbl_805638C8;
 #pragma pop
-float fn_80214D48(void);
+float getFrameDeltaTime(void);
 unsigned char RjoyIsReady(s32);
 void fn_80221F94(void *, s32);
 #pragma push
@@ -1466,7 +1466,7 @@ void updateTextElementMotion(void *element) {
         *(float *)((char *)element + 0x3C) = 0.0f;
         *(unsigned char *)((char *)element + 0x5C) = 0;
     }
-    progress = *(float *)((char *)element + 0x3C) + *(float *)((char *)element + 0x38) * fn_80214D48();
+    progress = *(float *)((char *)element + 0x3C) + *(float *)((char *)element + 0x38) * getFrameDeltaTime();
     *(float *)((char *)element + 0x3C) = progress;
     switch (*(s32 *)((char *)element + 0x40)) {
     case 1:
@@ -1516,7 +1516,7 @@ void fn_80248A74(void *element) {
     s32 scrollRate;
     if (*scrollOffset > SCROLL_FAST_THRESHOLD) scrollRate = SCROLL_FAST_RATE;
     else scrollRate = SCROLL_SLOW_RATE;
-    *scrollOffset = *scrollOffset + (float)scrollRate * fn_80214D48();
+    *scrollOffset = *scrollOffset + (float)scrollRate * getFrameDeltaTime();
 #undef SCROLL_SLOW_RATE
 #undef SCROLL_FAST_RATE
 #undef SCROLL_FAST_THRESHOLD
@@ -1581,7 +1581,7 @@ void fn_80248C0C(void *obj) {
         *timer = lbl_805638CC;
         fn_80214A9C(0x1E);
     } else {
-        *timer -= fn_80214D48();
+        *timer -= getFrameDeltaTime();
         fn_80214AF0(0x1E);
     }
     if (*timer < lbl_80558DC4[0]) {

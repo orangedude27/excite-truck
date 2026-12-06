@@ -21,7 +21,7 @@ typedef struct SparkList {
     SparkParticle *items;
     int count;
 } SparkList;
-extern float fn_80214D48(void);
+extern float getFrameDeltaTime(void);
 extern float lbl_80558DC4[];
 static inline void fn_80264D5C_update(SparkList *l, float dt) {
     int i = 0;
@@ -427,7 +427,7 @@ void fn_802645FC(void *obj) {
 void fn_80264618(void *obj) {
     extern float lbl_80558DC4[];
     extern float lbl_80563BF0;
-    extern float fn_80214D48(void);
+    extern float getFrameDeltaTime(void);
     extern int fn_802645C0(void);
     extern void fn_80221F94(void *, int);
     extern void fn_80216CA8(void);
@@ -442,19 +442,19 @@ void fn_80264618(void *obj) {
         fn_80221F94(obj, 0);
         fn_80216CA8();
     }
-    value = fn_80214D48();
+    value = getFrameDeltaTime();
     clamped = *(float *)((char *)obj + 0x18);
     minValue = lbl_80563BF0;
     clamped = clamped - value;
     clamped = minValue > clamped ? minValue : clamped;
     *(float *)((char *)obj + 0x18) = clamped;
     if (fn_802645C0() != 0) {
-        delta = fn_80214D48();
+        delta = getFrameDeltaTime();
         clamped = *(float *)((char *)obj + 0x20);
         clamped = clamped + delta;
         *(float *)((char *)obj + 0x20) = clamped;
     }
-    delta = fn_80214D48();
+    delta = getFrameDeltaTime();
     clamped = *(float *)((char *)obj + 0x1C);
     minValue = lbl_80563BF0;
     clamped = clamped - delta;
@@ -663,7 +663,7 @@ void fn_80264A5C(float farg0, float farg1) {
     extern float lbl_80563BF0;
     extern float lbl_80563C08;
     extern float lbl_80563C0C;
-    extern float fn_80214D48(void);
+    extern float getFrameDeltaTime(void);
     extern void screenToCentered(float *, float *, int, int);
     extern float fn_80129DC4(int, float, float);
     extern int randomInt(int, int);
@@ -697,7 +697,7 @@ void fn_80264A5C(float farg0, float farg1) {
     void *temp_r31_2;
     void *temp_r30;
     void *temp_r30_2;
-    if (!((float)__fabs((double)fn_80214D48()) <= lbl_80558DC4[0])) {
+    if (!((float)__fabs((double)getFrameDeltaTime()) <= lbl_80558DC4[0])) {
         screenToCentered(&spC, &sp8, (int)farg0, (int)farg1);
         temp_f4 = spC + (farg0 - (float)(int)farg0);
         temp_f3 = sp8 - (farg1 - (float)(int)farg1);
@@ -769,7 +769,7 @@ int __repair_phase_i;
   int off;
   int __repair_phase_off;
   l = (SparkList *) arg0;
-  dt = fn_80214D48();
+  dt = getFrameDeltaTime();
   i = 0;
   off = 0;
   while (i < l->count)
@@ -812,7 +812,7 @@ int __repair_phase_i;
   }
 
   l = (SparkList *) (((char *) arg0) + 0x60);
-  dt = fn_80214D48();
+  dt = getFrameDeltaTime();
   __repair_phase_i = 0;
   __repair_phase_off = 0;
   while (__repair_phase_i < l->count)
@@ -1151,10 +1151,10 @@ void fn_80265618(void *timer) {
 /* Advance a countdown timer and mark it complete when it expires. */
 void fn_8026562C(void *timer) {
     extern float lbl_80558DC4[];
-    extern float fn_80214D48();
+    extern float getFrameDeltaTime();
     fn_802645EC();
     if (*(float *)((char *)timer + 0x18) > lbl_80558DC4[0]) {
-        *(float *)((char *)timer + 0x18) -= fn_80214D48();
+        *(float *)((char *)timer + 0x18) -= getFrameDeltaTime();
     } else {
         *(unsigned char *)((char *)timer + 0x20) = 1;
     }

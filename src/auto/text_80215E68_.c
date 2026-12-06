@@ -283,47 +283,66 @@ void fn_802161CC(s32 includePrimary) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma dont_inline reset
-s32 fn_80216244(void) {
-    s32 i;
-    u32 *p;
-    u8 *obj;
-    f32 matrix[12];
-    f32 vec[3], pos[3];
-    f32 x, y;
-    f64 d;
-    u32 raw;
-    void (*callback)(void);
-    p = lbl_804908C8;
-    for (i = 0; i < 16; i++, p++) if (*p != 0) ((void (*)(void *))fn_802184D0)((void *)*p);
-    callback = (void (*)(void))lbl_8055EF8C;
-    if (callback != 0) callback();
-    setSavedFadeColor(0xFF0000FF);
-    DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
-    HomeMenu_applySavedFade(2);
-    p = lbl_804908C8;
-    for (i = 0; i < 16; i++, p++) {
-        if (*p != 0) {
-            obj = (u8 *)*p;
-            DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
-            fn_80230B5C(matrix);
-            setCameraProjection(lbl_80563468, lbl_8056346C, lbl_80563470);
-            raw = *(u32 *)(obj + 0x454);
-            x = -(f32)(s32)raw;
-            raw = *(u32 *)(obj + 0x458);
-            y = (f32)(s32)raw;
-            vec[2] = 0.0f;
-            vec[0] = x;
-            vec[1] = y;
-            fn_80216244_rotate(matrix, pos, vec);
-            matrix[9] += pos[0];
-            matrix[10] += pos[1];
-            matrix[11] += pos[2];
-            DrawList_loadMatrix(matrix);
-            fn_8023108C(obj == sPrimaryUiGroup);
-            UiMenu_RenderChildren(obj);
-        }
+s32 fn_80216244(void)
+{
+  s32 i;
+  u32 *p;
+  u8 *obj;
+  f32 matrix[12];
+  f32 vec[3];
+  f32 pos[3];
+  f32 x;
+  f32 y;
+  f64 d;
+  u32 raw;
+  void (*callback)(void);
+  p = lbl_804908C8;
+  for (i = 0; i < 16; i++, p++)
+  {
+    if ((*p) != 0)
+    {
+      if (1)
+      {
+        ((void (*)(void *)) fn_802184D0)((void *) (*p));
+      }
     }
-    fn_8023108C(1);
+  }
+
+  callback = (void (*)(void)) lbl_8055EF8C;
+  if (callback != 0)
+  {
+    callback();
+  }
+  setSavedFadeColor(0xFF0000FF);
+  DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
+  HomeMenu_applySavedFade(2);
+  p = lbl_804908C8;
+  for (i = 0; i < 16; i++, p++)
+  {
+    if ((*p) != 0)
+    {
+      obj = (u8 *) (*p);
+      DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
+      fn_80230B5C(matrix);
+      setCameraProjection(lbl_80563468, lbl_8056346C, lbl_80563470);
+      raw = *((u32 *) (obj + 0x454));
+      x = -((f32) ((s32) raw));
+      raw = *((u32 *) (obj + 0x458));
+      ;
+      vec[0] = x;
+      vec[1] = (f32) (((((unsigned long long) ((s32) raw)) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFu);
+      vec[2] = 0.0f;
+      fn_80216244_rotate(matrix, pos, vec);
+      matrix[9] += pos[0];
+      matrix[10] += pos[1];
+      matrix[11] += pos[2];
+      DrawList_loadMatrix(matrix);
+      fn_8023108C(obj == sPrimaryUiGroup);
+      UiMenu_RenderChildren(obj);
+    }
+  }
+
+  fn_8023108C(1);
 }
 #pragma pop
 extern s32 PumpAndPopPointerEvent(void *);
@@ -528,7 +547,7 @@ extern void fn_8021734C(void *);
 extern void fn_8021747C(void *, s32, f32 *, f32);
 extern void fn_80236674(void);
 extern void updateUiAnimationClock(s32);
-extern f32 fn_80214D48(void);
+extern f32 getFrameDeltaTime(void);
 extern void fn_80236900(void);
 extern void fn_802368D0(void);
 extern void fn_802173F8(void *);
@@ -597,7 +616,7 @@ s32 fn_802168F0(void *arg0) {
             while (isInputPending() != 0) readLatestKey();
         }
         fn_8021662C();
-        f28 += f29 * fn_80214D48();
+        f28 += f29 * getFrameDeltaTime();
         lbl_8055EF94 = f28 < f30 ? f28 : f30;
         if (getGamePadState() != 0) {
             lbl_8055EF74 = -1;
@@ -631,7 +650,7 @@ s32 fn_802168F0(void *arg0) {
         fn_802161CC(1);
         fn_802166B8();
         if (f28 == f30) break;
-        f30 -= f31 * fn_80214D48();
+        f30 -= f31 * getFrameDeltaTime();
         fn_80211F64();
     }
     fn_80216194();

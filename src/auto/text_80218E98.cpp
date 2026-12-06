@@ -119,7 +119,7 @@ extern "C" s32 stricmp(const char *, const char *);
 extern "C" s32 fn_801E4A6C(s32 font, s32 str);
 extern "C" s32 fn_801E4BA8(s32 font);
 extern "C" void fn_802328D4(void *);
-extern "C" f32 fn_80214D48(void);
+extern "C" f32 getFrameDeltaTime(void);
 extern "C" void fn_80228AEC(s32, f32);
 extern "C" void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
 extern "C" void drawScrollingOverlayQuad(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
@@ -374,7 +374,7 @@ extern "C" s32 gxGetImageHeight(s32);
 extern "C" void *lbl_8033E878[];
 extern "C" void *lbl_8033DCF8[];
 extern "C" void updateWidgetBindings(void *);
-extern "C" f32 fn_80214D48(void);
+extern "C" f32 getFrameDeltaTime(void);
 extern "C" f32 lbl_80563504;
 extern "C" f32 lbl_80563510;
 extern "C" void initArtWidget(void *, s32, s32, s32, s32, s32, s32);
@@ -758,7 +758,7 @@ extern "C" void fn_80219044(void *obj) {
     f32 remaining2;
     if (*(u8 *)(p + 0x1A) != 0) {
         if (*(f32 *)(p + 0x1C) >= zeroScalar) {
-            dt = fn_80214D48();
+            dt = getFrameDeltaTime();
             decayRate = *(f32 *)(p + 0x24);
             timer = *(f32 *)(p + 0x1C);
             decrement = decayRate * dt;
@@ -781,7 +781,7 @@ extern "C" void fn_80219044(void *obj) {
     }
     if (*(u8 *)(p + 0x1A) == 0) {
         if (*(f32 *)(p + 0x20) >= zeroScalar) {
-            dt2 = fn_80214D48();
+            dt2 = getFrameDeltaTime();
             decayRate2 = *(f32 *)(p + 0x28);
             timer2 = *(f32 *)(p + 0x20);
             decrement2 = decayRate2 * dt2;
@@ -1831,7 +1831,7 @@ extern "C" void fn_8021AE18(AnimClock_8021AE18 *clock) {
     register f32 one;
     register f32 zero;
     if (clock->animating != 0 && clock->visible != 0) {
-        f32 frameTime = fn_80214D48();
+        f32 frameTime = getFrameDeltaTime();
         f32 time = clock->time;
         zero = *(volatile f32 *)&zeroScalar;
         time -= frameTime;
@@ -3759,7 +3759,7 @@ extern "C" void updateTimedScrollStep(void *self) {
     updateWidgetBindings(self);
     if (*(void **)((u8 *)self + 0x248) == 0) goto reset;
     if (*(s32 *)((u8 *)self + 0x260) == 0) goto reset;
-    delta = fn_80214D48();
+    delta = getFrameDeltaTime();
     previousTime = *(f32 *)((u8 *)self + 0x264);
     zero = zeroScalar;
     time = previousTime + delta;
@@ -9012,7 +9012,7 @@ extern "C" void fn_80228994(void *arg0) {
     /* If the source string (+0x244) differs from the cached text (+0x248),
      * copy up to 0x20 bytes into the cache (null-terminating on truncation),
      * then notify the dispatch object (+0x268, vtable slot at 0xC). Finally
-     * refresh via fn_80228AEC with the current time/value from fn_80214D48. */
+     * refresh via fn_80228AEC with the current time/value from getFrameDeltaTime. */
     class CopyDispatch {
     public:
         virtual void v0();
@@ -9043,18 +9043,18 @@ extern "C" void fn_80228994(void *arg0) {
     copy_done:
         object->dispatch->copy(object->text);
     }
-    fn_80228AEC((s32)object, fn_80214D48());
+    fn_80228AEC((s32)object, getFrameDeltaTime());
 }
 #pragma pop
-extern "C" f32 fn_80214D48(void);
+extern "C" f32 getFrameDeltaTime(void);
 extern "C" void fn_80228AEC(s32, f32);
 extern "C" void DrawList_saveViewport(void *, s32, s32, s32, s32);
 extern "C" void HomeMenu_applySavedFade(s32);
 extern "C" void DrawList_restoreViewport(void *, s32);
 /* Callback wrapper: invoke fn_80228AEC on the given object (passed as a raw
- * pointer), supplying the global float setting returned by fn_80214D48(). */
+ * pointer), supplying the global float setting returned by getFrameDeltaTime(). */
 extern "C" void fn_80228A38(s32 object) {
-    fn_80228AEC(object, fn_80214D48());
+    fn_80228AEC(object, getFrameDeltaTime());
 }
 
 /* Forward vf4() to the child VfObj stored at +0x268 of the given container. */
