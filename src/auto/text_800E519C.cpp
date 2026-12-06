@@ -826,7 +826,7 @@ extern "C" void fn_800E2F84(void *self)
 
 #pragma scheduling on
 /* Returns the EmissionManager's engine gain: the product of three time-based fades, each interpolating from a start to an end factor over a frame count. */
-extern "C" f32 fn_800E310C(const void *emitter) {
+extern "C" f32 getEmissionEngineGain(const void *emitter) {
     int b = *(int *)((const char *)emitter + 0x6C4C);
     int a = *(int *)((const char *)emitter + 0x6C50);
     float x;
@@ -3356,7 +3356,7 @@ extern float lbl_80560F5C;
 /* Update the volumes of every AX voice of this AxVoice (nw4hbm::snd::detail::AxVoice);
    the 0x10 bit of the update flags at self[0x123] asks for it.  The volume a column
    wants is the main volume (self+0x188) times the EmissionManager's engine factor
-   (fn_800E310C) times the column's own volume (self+0x94 + column*0x1C), forced to
+   (getEmissionEngineGain) times the column's own volume (self+0x94 + column*0x1C), forced to
    0.0 while self[0x122] mutes it, and scaled to the 16-bit AX range by 32767.  Each
    voice is handed its start volume and the delta that ramps it to the target in 96
    mix frames; the ramp starts from the column's previous volume (self+0x18C[]) once
@@ -3374,7 +3374,7 @@ extern float lbl_80560F5C;
     masterVolume = lbl_80560F38;                    /* 1.0f */
     masterVolume *= *(float *)(base + 0x188);       /* main volume */
     ramping = 0;
-    masterVolume *= fn_800E310C(Instance__15EmissionManagerFv());
+    masterVolume *= getEmissionEngineGain(Instance__15EmissionManagerFv());
     if (base[0x122] != 0) masterVolume = lbl_80560F3C;  /* muted: 0.0f */
     volumeScale = lbl_80560F5C;                     /* 32767.0f */
     columnVolume = base;
