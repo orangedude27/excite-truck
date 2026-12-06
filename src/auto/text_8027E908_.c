@@ -168,7 +168,7 @@ struct Fn8027F958Global {
 
 /* One entry of the ebi UI's record list: it shows the record its +0x60 child points at
    and carries the flags the list walks to move the selection (lbl_8055F698) over it.
-   Built by fn_802812B4, destroyed by fn_80283814. */
+   Built by fn_802812B4, destroyed by destroyEbiRecordListItem. */
 struct EbiListItem {
     void *vtable;            /* 0x00 */
     char pad04[0x10];
@@ -2463,7 +2463,7 @@ increment:
  * list selection if it pointed here, takes the entry out of the live-entry list (the
  * last entry moves into its slot), resets the entry's flags and, when shouldFree is
  * positive, frees the entry itself. */
-void *fn_80283814(struct EbiListItem *entry, int shouldFree) {
+void *destroyEbiRecordEntry(struct EbiListItem *entry, int shouldFree) {
     int index;
     int count;
     if (entry != 0) {
