@@ -110,6 +110,10 @@ bool StrmFileReader::ReadAdpcmInfo(AdpcmInfo* adpcmInfo, int channels) const
     return true;
 }
 
+// Loads a stream file's header into strmData: reads the file head into a stack buffer
+// (aligned on the fly because the read must be 32-byte aligned), validates it, checks the
+// ADPCM block fits in size, then re-reads the head block plus ADPCM block into strmData
+// and points mReader at it.
 bool StrmFileLoader::LoadFileHeader(void* strmData, u32 size)
 {
     u8 headerArea[HEADER_ALIGNED_SIZE + 32];
