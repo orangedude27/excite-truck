@@ -1477,7 +1477,7 @@ foundPool:
     *(int*)(pool + DMGR_POOL_UNUSED_COUNT) = unusedCount + 1;
 }
 
-extern const char lbl_8033B84C[];
+extern const char strPathCouldNotFindPool[];
 extern "C" int stricmp(const char*, const char*);
 extern "C" int randomInt(int, int = 0);
 void initSpawnedDrone(void*, void*);
@@ -1501,7 +1501,7 @@ extern "C" void spawnDroneFromPool(void *poolName) {
     table = 0;
 found:
     if (table == 0) {
-        Abend_Panic(lbl_8033B84C /* "path: could not find pool %s" */, name);
+        Abend_Panic(strPathCouldNotFindPool /* "path: could not find pool %s" */, name);
     }
     int count = *(int *)(table + DMGR_POOL_UNUSED_COUNT);
     if (count > 0) {
@@ -1585,7 +1585,7 @@ void spawnPathProp(void *spawnEntry) {
     pool = 0;
 found:
     if (pool == 0) {
-        Abend_Panic(lbl_8033B84C, entry->poolName);
+        Abend_Panic(strPathCouldNotFindPool, entry->poolName);
     }
     int freeCount = pool->unusedCount;
     if (freeCount > 0) {
