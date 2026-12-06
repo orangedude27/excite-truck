@@ -18,7 +18,7 @@ extern float PSQUATMultiply(float *, float *);
 extern void *RegisterTextureByName(int, int);
 extern float lbl_8056465C;
 extern float lbl_80564628;
-extern int lbl_804B5030[];
+extern int shallowWaterAreas[];
 extern void fn_8029E8E0(float *, int);
 extern void DrawModelInstance(int);
 extern void fn_8029D644(void *);
@@ -142,7 +142,7 @@ void fn_8029C2D4(void) {
 
     {
         int j;
-        entry = lbl_804B5030;
+        entry = shallowWaterAreas;
         j = 0;
         while (j < *(volatile int *)&lbl_8055F7F4) {
             if (fn_8029EAE8((void *)*entry))
@@ -190,7 +190,7 @@ typedef struct NearObject {
    (arg0 = the NearObject array, arg1 = its count).  Every object that is
    close enough (distance < 2500.0), moving fast enough (speed at +0x50 > 2.5)
    and still flagged is reported to each 3D water pool (waterPools,
-   numWaterPools of them) and to each shallow water area (lbl_804B5030,
+   numWaterPools of them) and to each shallow water area (shallowWaterAreas,
    lbl_8055F7F4 of them); when the splash effect system is up (fn_802BF4F0)
    splash particles are also emitted from the object (fn_8029CD48).
    Nothing happens while the frame time is zero (game standing still). */
@@ -201,7 +201,7 @@ void fn_8029C450(void *arg0, int arg1) {
     extern void fn_8029CD48(void *);
     extern int fn_802BF4F0(void);
     extern int numWaterPools, lbl_8055F7F4;
-    extern int waterPools[], lbl_804B5030[];
+    extern int waterPools[], shallowWaterAreas[];
     extern float lbl_80558DC4, lbl_80564638, lbl_8056463C;
     float minSpeed;    /* lbl_8056463C = 2.5 */
     float frameTime;
@@ -228,7 +228,7 @@ void fn_8029C450(void *arg0, int arg1) {
                 }
                 shallow = 0;
                 while (shallow < lbl_8055F7F4) {
-                    fn_8029EA34((void *)lbl_804B5030[shallow], (void **)record);
+                    fn_8029EA34((void *)shallowWaterAreas[shallow], (void **)record);
                     shallow++;
                 }
                 if (fn_802BF4F0() != 0) {
@@ -447,7 +447,7 @@ void fn_8029C934(void) {
         virtual void m38(); virtual Vec2 getVec2(void *key);
     };
     extern char lbl_80349560[];       /* the module's strings, by the offsets below */
-    extern int lbl_804B5030[];        /* the shallow water areas */
+    extern int shallowWaterAreas[];        /* the shallow water areas */
     extern int lbl_8055F7F4;          /* how many shallow water areas there are */
     extern int lbl_8055CAB4, lbl_8055CABC, lbl_8055CAC4;   /* "origin", "right", "up" */
     extern void *fn_80131810(void *); extern void releaseValueFile(void *);
@@ -457,7 +457,7 @@ void fn_8029C934(void) {
 
     base = lbl_80349560; lbl_8055F7F4 = 0; valt = (ValtFile *)fn_80131810(base + 0xEC);
     if (valt != 0) {
-        dest = lbl_804B5030;
+        dest = shallowWaterAreas;
         for (i = 0; valt->getEntry(i) != 0; i++) {
             ValtEntry *entry; int texture; void *area;
             if (lbl_8055F7F4 >= 16)
@@ -475,10 +475,10 @@ void fn_8029C934(void) {
 }
 #pragma pop
 extern void *__dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_8029E888(void *, int);
-extern int lbl_804B5030[];
+extern int shallowWaterAreas[];
 void fn_8029CB3C(void) {
     /* Destroy all stored texture-pattern animation pointer objects and clear the count. */
-    int *objectSlot = (int *)lbl_804B5030;
+    int *objectSlot = (int *)shallowWaterAreas;
     int index = 0;
     while (index < lbl_8055F7F4) {
         __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_8029E888((void *)*objectSlot, 1);
