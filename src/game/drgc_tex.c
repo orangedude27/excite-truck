@@ -880,36 +880,36 @@ extern char sDrTexUnknownTypeFmt[];
 extern void *drCreateColorTexture(void *, void *);
 #pragma push
 #pragma scheduling on
-/* Create a texture for the named source record: dispatch on its drgc format id
-   (enum DrTexFormat) to the matching creator, log an error for an unknown id,
-   then flush the finished texture and return it. */
-/* Create a drgc texture for the named source record by dispatching on its format id to the matching creator, logging unknown formats, then flush and return the texture. */ void *drCreateTexture(const void *source, void *nameArg) {
+/* Create a drgc texture for the named source record: dispatch on its format id
+   (enum DrTexFormat) to the matching creator, panic on an unknown id, then flush
+   the finished texture and return it. */
+void *drCreateTexture(const void *source, void *nameArg) {
     void *texture = 0;
     int format = *(const int *)source;
     void *name = nameArg;
-    if (format == 0x17) goto build_cmpr;
-    if (format >= 0x17) goto check_modern;
-    if (format == 0x10) goto build_cmpr;
-    if (format >= 0x10) goto check_old_cmpr;
-    if (format >= 0x02) goto check_old_rgb;
+    if (format == DRTEX_OLD_CMPR) goto build_cmpr;       /* legacy 0x17 CMPR */
+    if (format >= DRTEX_OLD_CMPR) goto check_modern;
+    if (format == DRTEX_OLD_CMPR_I4) goto build_cmpr;    /* legacy 0x10 */
+    if (format >= DRTEX_OLD_CMPR_I4) goto check_old_cmpr;
+    if (format >= DRTEX_OLD_RGB565) goto check_old_rgb;  /* legacy 2/3 RGB */
     if (format < 0) goto unknown_format;
-    goto build_palette;
+    goto build_palette;                                  /* legacy 0/1 C4/C8 */
 check_old_rgb:
     if (format < 0x04) goto build_rgba;
     goto unknown_format;
 check_old_cmpr:
-    if (format < 0x12) goto build_cmpr_i4;
+    if (format < 0x12) goto build_cmpr_i4;              /* legacy 0x11 too */
     goto unknown_format;
 check_modern:
-    if (format == 0x44) goto build_cmpr_i4;
-    if (format >= 0x44) goto check_modern_tail;
-    if (format >= 0x42) goto build_cmpr;
-    if (format < 0x40) goto unknown_format;
+    if (format == DRTEX_CMPR_I4) goto build_cmpr_i4;
+    if (format >= DRTEX_CMPR_I4) goto check_modern_tail;
+    if (format >= DRTEX_CMPR) goto build_cmpr;
+    if (format < DRTEX_C4) goto unknown_format;
     goto build_palette;
 check_modern_tail:
-    if (format == 0x47) goto build_rgba;
-    if (format < 0x47) goto build_linear;
-    if (format >= 0x4C) goto unknown_format;
+    if (format == DRTEX_RGBA8) goto build_rgba;
+    if (format < DRTEX_RGBA8) goto build_linear;
+    if (format >= DRTEX_FMT_4C) goto unknown_format;
 build_linear:
     texture = drCreateLinearTexture((void *)source, name);
     goto done;
