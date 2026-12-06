@@ -86,6 +86,8 @@ bool StrmFileReader::ReadStrmInfo(StrmInfo* strmInfo) const
     return true;
 }
 
+// Reads the ADPCM info of the given channel out of the stream file, or returns false if the
+// stream is not ADPCM or the channel index is out of range.
 bool StrmFileReader::ReadAdpcmInfo(AdpcmInfo* adpcmInfo, int channels) const
 {
     NW4HBMAssertPointerNonnull_Line(mHeader, 173);
