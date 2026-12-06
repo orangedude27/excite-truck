@@ -64,7 +64,7 @@ const char* lbl_80558F70 = lbl_80311590;
 s32 sProbeChan = 32;
 u32 lbl_80558F78 = PAD_CHAN0_BIT | PAD_CHAN1_BIT | PAD_CHAN2_BIT | PAD_CHAN3_BIT;
 static u32 sPadConfig = 0x00000300;
-u32 lbl_80558F80 = 5;
+u32 sPadSpec = 5;
 void (*lbl_80558F84)(s32 chan, PADStatus* status, u32 data[2]) = fn_80056D5C;
 char lbl_80558F88[4] = "A";
 char lbl_80558F8C[4] = "B";
@@ -212,7 +212,7 @@ void padTypeCallback(s32 chan, u32 type) {
         }
         return;
     }
-    if (lbl_80558F80 < 2) {
+    if (sPadSpec < 2) {
         lbl_8055DB14 |= chanBit;
         SIGetResponse(resetChan, response);
         fn_80057F2C(resetChan, sPadConfig | 0x00400000);
@@ -258,7 +258,7 @@ BOOL fn_800567BC(u32 mask) {
     disable = lbl_8055DB10 & lbl_8055DB14;
     lbl_8055DB14 &= ~mask;
     lbl_8055DAFC &= ~mask;
-    if (lbl_80558F80 == 4) {
+    if (sPadSpec == 4) {
         lbl_8055DB0C |= mask;
     }
     SIDisablePolling(disable);
@@ -327,7 +327,7 @@ BOOL fn_800569D0(void) {
             lbl_80558F84 = fn_80056D5C;
             break;
         }
-        lbl_80558F80 = spec;
+        sPadSpec = spec;
     }
     lbl_8055DB18[0] = TRUE;
     if (lbl_8055DB2C) {
