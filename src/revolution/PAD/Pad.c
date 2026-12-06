@@ -60,7 +60,7 @@ static PADStatus Prev[PAD_MAX_CONTROLLER];
 #define lbl_8038F0C0 CmdProbeDevice
 
 /* .sdata */
-const char* lbl_80558F70 = sPadVersionString;
+const char* sPadVersion = sPadVersionString;
 s32 sProbeChan = 32;
 u32 lbl_80558F78 = PAD_CHAN0_BIT | PAD_CHAN1_BIT | PAD_CHAN2_BIT | PAD_CHAN3_BIT;
 static u32 sPadConfig = 0x00000300;
@@ -309,7 +309,7 @@ BOOL fn_800569D0(void) {
     if (sPadInitDone[0]) {
         return TRUE;
     }
-    OSRegisterVersion(lbl_80558F70);
+    OSRegisterVersion(sPadVersion);
     if (__PADSpec != 0) {
         u32 spec = __PADSpec;
         __PADSpec = 0;
