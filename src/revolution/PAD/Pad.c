@@ -41,7 +41,7 @@ extern int __cntlzw(unsigned int);
 extern BOOL lbl_8055DB2C;
 
 /* .data */
-char lbl_80311590[] =
+char sPadVersionString[] =
     "<< RVL_SDK - PAD \trelease build: Sep  7 2006 07:20:50 (0x4200_60422) >>";
 
 OSShutdownFunctionInfo lbl_803115D8 = {
@@ -60,7 +60,7 @@ static PADStatus Prev[PAD_MAX_CONTROLLER];
 #define lbl_8038F0C0 CmdProbeDevice
 
 /* .sdata */
-const char* lbl_80558F70 = lbl_80311590;
+const char* lbl_80558F70 = sPadVersionString;
 s32 sProbeChan = 32;
 u32 lbl_80558F78 = PAD_CHAN0_BIT | PAD_CHAN1_BIT | PAD_CHAN2_BIT | PAD_CHAN3_BIT;
 static u32 sPadConfig = 0x00000300;
