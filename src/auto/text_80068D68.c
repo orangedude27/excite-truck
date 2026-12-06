@@ -2177,7 +2177,7 @@ void fn_8006A39C(u32 pAlarm, u32 pContext)
 }
 
 /* WUD substate 0x11: persist BT device info to SC when ready, advancing state 1 -> 2. */
-void fn_8006A3BC(void)
+void wudSaveBtInfo(void)
 {
     volatile u8 *wudCb = wudCB;
     u8 substate = wudCb[0x11];
@@ -2196,11 +2196,11 @@ void fn_8006A3BC(void)
     }
 }
 
-void fn_8006A3BC(void);
+void wudSaveBtInfo(void);
 /* Alarm handler: switch to a fiber that runs the WUD BT-info persistence step on the shared alarm stack. */
 void fn_8006A440(u32 pAlarm, u32 pContext)
 {
-    OSSwitchFiberEx(pAlarm, pContext, 0, 0, fn_8006A3BC, (u8*)&lbl_80393680 + 0x1000);
+    OSSwitchFiberEx(pAlarm, pContext, 0, 0, wudSaveBtInfo, (u8*)&lbl_80393680 + 0x1000);
 }
 
 typedef struct {
