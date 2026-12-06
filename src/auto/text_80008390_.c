@@ -157,7 +157,6 @@ static inline void IdList_Add(s32 *src) {
     data[n] = *src;
 }
 #define ID_PUSH(v) { s32 n_ = ID_LIST->count; ID_LIST->count = n_ + 1; ID_LIST->data[n_] = (v); }
-#pragma scheduling off
 void fn_80008390(void) {
     s32 *base = lbl_802ED6D8;
     s32 i;
