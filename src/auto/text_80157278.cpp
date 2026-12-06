@@ -1819,8 +1819,10 @@ extern "C" s32 fn_80158F60(Unk8015A368C* bonus) {
 }
 
 #pragma scheduling on
-extern "C" s32 getNormalizedTrackerGain(const void *obj, f32 *out) {
-    struct Dummy {
+extern "C" s32 getNormalizedTrackerGain(const void *tracker, f32 *gain) {
+    /* A bonus tracker: virtual slots 27/28 answer the low/high bounds its raw
+       value is normalized between; the raw value itself sits at +0x274. */
+    struct TrackerRange {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
         virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
@@ -1828,23 +1830,22 @@ extern "C" s32 getNormalizedTrackerGain(const void *obj, f32 *out) {
         virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
         virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
         virtual void v24(); virtual void v25(); virtual void v26();
-        virtual s32 getA();
-        virtual s32 getB();
+        virtual s32 getMin();
+        virtual s32 getMax();
     };
-    extern f32 lbl_80561750;
-    extern f32 lbl_80561754;
-    /* If the object's normalize flag at +0x273 is set, map its field at +0x274
-       from [getA(), getB()] into [0,1] and store to *out; return 1 when set. */
-    if (*(u8 *)((u8 *)obj + 0x273) != 0) {
-        if (out != 0) {
-            f32 upper, fieldValue, lower;
-            fieldValue = *(f32 *)((u8 *)obj + 0x274);
-            upper = (f32)((Dummy *)obj)->getB();
-            lower = (f32)((Dummy *)obj)->getA();
-            f32 t = (fieldValue - lower) / (upper - lower);
-            t = (lbl_80561750 < t) ? lbl_80561750 : t;
-            t = (t > lbl_80561754) ? t : lbl_80561754;
-            *out = lbl_80561754 + t * lbl_80561750;
+    /* If the tracker's normalize flag at +0x273 is set, map its raw value at
+       +0x274 from [getMin(), getMax()] into [0,1] and store it to *gain;
+       return 1 when the flag is set, 0 otherwise. */
+    if (*(u8 *)((u8 *)tracker + 0x273) != 0) {
+        if (gain != 0) {
+            f32 upper, rawValue, lower;
+            rawValue = *(f32 *)((u8 *)tracker + 0x274);
+            upper = (f32)((TrackerRange *)tracker)->getMax();
+            lower = (f32)((TrackerRange *)tracker)->getMin();
+            f32 t = (rawValue - lower) / (upper - lower);
+            t = (BONUS_FULL < t) ? BONUS_FULL : t;
+            t = (t > BONUS_NONE) ? t : BONUS_NONE;
+            *gain = BONUS_NONE + t * BONUS_FULL;
         }
         return 1;
     }
