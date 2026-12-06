@@ -94,10 +94,11 @@ void* fn_80009D70(void* object, s32 shouldDelete) {
     return object;
 }
 
-#pragma use_lmw_stmw off
 #pragma push
 #pragma cplusplus on
+#pragma use_lmw_stmw off
 #pragma opt_lifetimes on
+#pragma scheduling 603
 extern "C" void fn_80009DC8(void *arg0) {
     struct Bits {
         u8 raw;
@@ -106,11 +107,29 @@ extern "C" void fn_80009DC8(void *arg0) {
             return *this;
         }
     };
+    struct StrHelper {
+        static inline void copy(const char *src, s32 n, char *dst) {
+            u8 c;
+            goto body;
+        decr:
+            if (--n <= 0) {
+                dst[-1] = 0;
+                return;
+            }
+        body:
+            c = *src++;
+            *dst++ = c;
+            if ((s8)c != 0) goto decr;
+        }
+    };
     struct ListEntry_Cpp {
         s32 kind;
         char name[0x40];
         char label[0x20];
-        f32 f64;
+        union {
+            f32 f;
+            u32 u;
+        } f64;
         s32 key;
         s32 key2;
         Bits bits;
@@ -126,14 +145,14 @@ extern "C" void fn_80009DC8(void *arg0) {
     s32 count = list->count;
     ListEntry_Cpp *p = list->items;
     s32 i;
-    for (i = 0; i < count; i++, p++) {
+    for (i = 0; i < count; p++, i++) {
         char *a = fn_80016474(p->key);
         char *b = fn_80016544(p->key2);
         s32 n;
         p->bits.raw = 0;
         p->f74 = *(s32 *)(b + 0xA4);
-        p->f64 = zero;
-        CopyStr_80009DC8(p->label, b + 0x2C, 0x20);
+        p->f64.f = zero;
+        StrHelper::copy(b + 0x2C, 0x20, p->label);
         p->kind = 0x51;
         for (n = 0; n < fn_80137C74(); n++) {
             if (fn_80016804(p->key, n) != 0) {
@@ -141,14 +160,12 @@ extern "C" void fn_80009DC8(void *arg0) {
                 p->bits.raw = (p->bits.raw & 0xFC) | (n & 3);
             }
         }
-        CopyStr_80009DC8(p->name, a + 8, 0x40);
+        StrHelper::copy(a + 8, 0x40, p->name);
     }
 
     if ((*(u32 *)((u8 *)arg0 + 0x3E8)) & 0x1000) {
-        s32 k = list->count / 2;
-        ListEntry_Cpp *q = &list->items[k];
-        for (; k < list->count; k++, q++) {
-            q->kind = 0x54;
+        for (s32 k = list->count / 2; k < list->count; k++) {
+            list->items[k].kind = 0x54;
         }
     }
 
@@ -156,8 +173,8 @@ extern "C" void fn_80009DC8(void *arg0) {
         ListEntry_Cpp tmp;
         s32 j;
         tmp.kind = 0x54;
-        CopyStr_80009DC8(tmp.name, lbl_80558A08, 0x40);
-        CopyStr_80009DC8(tmp.label, lbl_80558A10, 0x20);
+        StrHelper::copy(lbl_80558A08, 0x40, tmp.name);
+        StrHelper::copy(lbl_80558A10, 0x20, tmp.label);
         tmp.key = -0x1F;
         tmp.key2 = -0x1F;
         tmp.bits.raw = 0;
@@ -167,7 +184,8 @@ extern "C" void fn_80009DC8(void *arg0) {
             s32 r = fn_8001675C(1, j)[1];
             *e = tmp;
             e->key2 = r;
-            CopyStr_80009DC8(e->label, fn_80016544(r) + 0x2C, 0x20);
+            char *b2 = fn_80016544(r);
+            StrHelper::copy(b2 + 0x2C, 0x20, e->label);
         }
     }
 }
