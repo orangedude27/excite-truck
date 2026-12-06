@@ -5,7 +5,7 @@
 
 extern void activateDashSoundSlot(void);
 extern s32 isChallengeTaskActive(void);
-extern s32 fn_8000C848(s32);
+extern s32 handleMenuInputAlternate(s32);
 
 extern void fn_8000C964(void);
 extern void fn_8000CD24(void);
@@ -350,7 +350,7 @@ done:
     /* Handle menu/controller input: dispatch to alternate handler when active,
        cycle/select the current slot for navigation keys, and run the confirm callback. */
     if (lbl_8055D405 != 0) {
-        return fn_8000C848(messageId);
+        return handleMenuInputAlternate(messageId);
     }
     if (lbl_8055D407 != 0) {
         return 0;
@@ -448,7 +448,7 @@ s32 fn_8000C840(void) {
     return 1;
 }
 
-s32 fn_8000C848(s32 messageId) {
+s32 handleMenuInputAlternate(s32 messageId) {
     /* Handle UI/input state messages: toggle or clear state flags, invoke the state callback when enabled, then refresh; returns 1 if handled. */
     switch (messageId) {
     case 0x126:
