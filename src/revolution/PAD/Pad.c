@@ -78,7 +78,7 @@ u32 sProbeFailMask;
 u32 lbl_8055DB04;
 u32 sProbeDoneMask;
 u32 sRecalibrateMask;
-u32 lbl_8055DB10;
+u32 sProbeQueueMask;
 u32 lbl_8055DB14;
 u32 lbl_8055DB18[2];
 
@@ -151,9 +151,9 @@ void fn_80056308(s32 chan, u32 status) {
         fn_80057F2C(enabledChan, sPadConfig | 0x00400000);
         SIEnablePolling(lbl_8055DB14);
     }
-    sProbeChan = __cntlzw(lbl_8055DB10);
+    sProbeChan = __cntlzw(sProbeQueueMask);
     if (sProbeChan != 32) {
-        lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> sProbeChan);
+        sProbeQueueMask &= ~(PAD_CHAN0_BIT >> sProbeChan);
         memset(&lbl_8038F080[sProbeChan * 12], 0, 12);
         SIGetTypeAsync(sProbeChan, padTypeCallback);
     }
@@ -171,9 +171,9 @@ void fn_800563C8(s32 chan, u32 status) {
         SIEnablePolling(lbl_8055DB14);
         sProbeDoneMask |= PAD_CHAN0_BIT >> sProbeChan;
     }
-    sProbeChan = __cntlzw(lbl_8055DB10);
+    sProbeChan = __cntlzw(sProbeQueueMask);
     if (sProbeChan != 32) {
-        lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> sProbeChan);
+        sProbeQueueMask &= ~(PAD_CHAN0_BIT >> sProbeChan);
         memset(PAD_ORIGIN(sProbeChan), 0, sizeof(PADStatus));
         SIGetTypeAsync(sProbeChan, padTypeCallback);
     }
@@ -193,9 +193,9 @@ void padTypeCallback(s32 chan, u32 type) {
     sRecalibrateMask &= ~chanBit;
     rc = TRUE;
     if (type & 0x0F) {
-        sProbeChan = __cntlzw(lbl_8055DB10);
+        sProbeChan = __cntlzw(sProbeQueueMask);
         if (sProbeChan != 32) {
-            lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> sProbeChan);
+            sProbeQueueMask &= ~(PAD_CHAN0_BIT >> sProbeChan);
             memset(&Origin[sProbeChan], 0, sizeof(PADStatus));
             SIGetTypeAsync(sProbeChan, padTypeCallback);
         }
@@ -204,9 +204,9 @@ void padTypeCallback(s32 chan, u32 type) {
     type &= ~0xFF;
     Type[resetChan] = type;
     if (((type & 0x18000000) != 0x08000000) || !(type & 0x01000000)) {
-        sProbeChan = __cntlzw(lbl_8055DB10);
+        sProbeChan = __cntlzw(sProbeQueueMask);
         if (sProbeChan != 32) {
-            lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> sProbeChan);
+            sProbeQueueMask &= ~(PAD_CHAN0_BIT >> sProbeChan);
             memset(&Origin[sProbeChan], 0, sizeof(PADStatus));
             SIGetTypeAsync(sProbeChan, padTypeCallback);
         }
@@ -217,9 +217,9 @@ void padTypeCallback(s32 chan, u32 type) {
         SIGetResponse(resetChan, response);
         fn_80057F2C(resetChan, sPadConfig | 0x00400000);
         SIEnablePolling(lbl_8055DB14);
-        sProbeChan = __cntlzw(lbl_8055DB10);
+        sProbeChan = __cntlzw(sProbeQueueMask);
         if (sProbeChan != 32) {
-            lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> sProbeChan);
+            sProbeQueueMask &= ~(PAD_CHAN0_BIT >> sProbeChan);
             memset(&Origin[sProbeChan], 0, sizeof(PADStatus));
             SIGetTypeAsync(sProbeChan, padTypeCallback);
         }
@@ -240,9 +240,9 @@ void padTypeCallback(s32 chan, u32 type) {
     }
     if (!rc) {
         sProbeFailMask |= chanBit;
-        sProbeChan = __cntlzw(lbl_8055DB10);
+        sProbeChan = __cntlzw(sProbeQueueMask);
         if (sProbeChan != 32) {
-            lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> sProbeChan);
+            sProbeQueueMask &= ~(PAD_CHAN0_BIT >> sProbeChan);
             memset(&Origin[sProbeChan], 0, sizeof(PADStatus));
             SIGetTypeAsync(sProbeChan, padTypeCallback);
         }
@@ -254,8 +254,8 @@ BOOL fn_800567BC(u32 mask) {
     mask |= sProbeFailMask;
     mask &= ~(sProbeDoneMask | lbl_8055DB04);
     sProbeFailMask = 0;
-    lbl_8055DB10 |= mask;
-    disable = lbl_8055DB10 & lbl_8055DB14;
+    sProbeQueueMask |= mask;
+    disable = sProbeQueueMask & lbl_8055DB14;
     lbl_8055DB14 &= ~mask;
     sStickZeroedMask &= ~mask;
     if (sPadSpec == 4) {
@@ -263,9 +263,9 @@ BOOL fn_800567BC(u32 mask) {
     }
     SIDisablePolling(disable);
     if (sProbeChan == 32) {
-        sProbeChan = __cntlzw(lbl_8055DB10);
+        sProbeChan = __cntlzw(sProbeQueueMask);
         if (sProbeChan != 32) {
-            lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> sProbeChan);
+            sProbeQueueMask &= ~(PAD_CHAN0_BIT >> sProbeChan);
             memset(PAD_ORIGIN(sProbeChan), 0, sizeof(PADStatus));
             SIGetTypeAsync(sProbeChan, padTypeCallback);
         }
@@ -281,8 +281,8 @@ BOOL fn_800568C4(u32 chanMask) {
     chanMask |= sProbeFailMask;
     sProbeFailMask = 0;
     chanMask &= ~(sProbeDoneMask | lbl_8055DB04);
-    lbl_8055DB10 |= chanMask;
-    pollingMask = lbl_8055DB10 & lbl_8055DB14;
+    sProbeQueueMask |= chanMask;
+    pollingMask = sProbeQueueMask & lbl_8055DB14;
     lbl_8055DB14 &= ~chanMask;
     sStickZeroedMask &= ~chanMask;
     if (((*(volatile u8*)0x800030E3) & 0x40) == 0) {
@@ -290,9 +290,9 @@ BOOL fn_800568C4(u32 chanMask) {
     }
     SIDisablePolling(pollingMask);
     if (sProbeChan == 32) {
-        sProbeChan = __cntlzw(lbl_8055DB10);
+        sProbeChan = __cntlzw(sProbeQueueMask);
         if (sProbeChan != 32) {
-            lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> sProbeChan);
+            sProbeQueueMask &= ~(PAD_CHAN0_BIT >> sProbeChan);
             memset(PAD_ORIGIN(sProbeChan), 0, sizeof(PADStatus));
             SIGetTypeAsync(sProbeChan, padTypeCallback);
         }
@@ -548,7 +548,7 @@ void fn_80056D5C(s32 chan, PADStatus* status, u32 data[2]) {
 #pragma optimization_level 3
 #pragma opt_propagation off
 static BOOL PADSync(void) {
-    return lbl_8055DB10 == 0 && sProbeChan == 32;
+    return sProbeQueueMask == 0 && sProbeChan == 32;
 }
 
 /* PAD shutdown/reset handler: finalize on shutdown or report sync/reset readiness. */
