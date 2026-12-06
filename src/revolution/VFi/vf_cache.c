@@ -11,7 +11,7 @@
  * current data page ptr @+0x1634.  Review-only; not configured.
  */
 
-extern s32 fn_800A861C(void* p_vol, void* p_cache, u8* p_buf, u32 sector);
+extern s32 dupWriteSectorThroughCache(void* p_vol, void* p_cache, u8* p_buf, u32 sector);
 extern s32 VFiPFCACHE_DoReadNumSector(void* p_vol, void* p_cache, u8* p_buf,
                                       u32 sector, u32 num_sector,
                                       u32* p_num_success);
