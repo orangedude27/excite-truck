@@ -1016,7 +1016,7 @@ extern float lbl_80564308;
      * lbl_80348B44 and taking its texture from smokeTexName ("smoke.tex").
      * arg0 is the first of the two effect slots of the "misc smoke man" object
      * fn_80289BE8 creates (fn_80289D94 puts "large fire smoke" in the second). */
-    fn_802897E0Frame frame;
+    SmokeEffectArgs frame;
     register float negPoint75;
     register float point75;
     register float two;
