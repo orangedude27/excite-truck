@@ -82,7 +82,7 @@ extern float lbl_80562AAC;
 extern float lbl_80562AB8;
 extern float lbl_80562ABC;
 extern void fn_8017A57C(void *);
-extern void fn_8017A580(void *);
+extern void updateNodeTransform(void *);
 extern void fn_8017B164(void *);
 
 /* No-op stub. */
@@ -473,12 +473,12 @@ void fn_801D3910(void *arg0) {
     }
     fn_8017A57C(object);
     *(struct Mtx48Copy *)(self + 0x3C) = *(struct Mtx48Copy *)(self + 0x1F4);
-    fn_8017A580(object);
+    updateNodeTransform(object);
     fn_8017B164(object);
 }
 #pragma opt_propagation reset
 extern void fn_8017A57C(void *);
-extern void fn_8017A580();
+extern void updateNodeTransform();
 extern void fn_8017B164(void *);
 extern void fn_8017B81C(void);
 extern void fn_801D4598(void *, float);
@@ -586,7 +586,7 @@ struct Mtx48 {
 };
 extern void fn_801A4868(void *, int);
 extern void fn_8017A57C(void *);
-extern void fn_8017A580();
+extern void updateNodeTransform();
 extern void fn_8017B2D0(void *, float, float, float, float);
 extern void fn_801D4294(void *, void *);
 extern void fn_8017D2C8();
@@ -727,7 +727,7 @@ void fn_801D3FA4(void *arg0, int arg1, int arg2, void *arg3, void *arg4, void *a
     *(int *)((char *)arg0 + 0x60) = temp_r5;
     *(int *)((char *)arg0 + 0x64) = temp_r4_2;
     *(int *)((char *)arg0 + 0x68) = zero;
-    fn_8017A580(arg0, temp_r4_2, temp_r5, temp_r6_2, temp_r21, temp_r22, temp_r23, temp_r24);
+    updateNodeTransform(arg0, temp_r4_2, temp_r5, temp_r6_2, temp_r21, temp_r22, temp_r23, temp_r24);
 }
 
 #pragma push
@@ -788,7 +788,7 @@ void fn_801D3FA4(void *arg0, int arg1, int arg2, void *arg3, void *arg4, void *a
         *(volatile float *)(self + 0x38) = zero;
         fn_8017A57C(actor);
         *(struct Mtx48 *)(self + 0x3C) = *(struct Mtx48 *)(self + 0x1F4);
-        fn_8017A580(actor);
+        updateNodeTransform(actor);
         *(int *)(self + 0x24) = 0;
         *(int *)(self + 0x1EC) = -1;
     }
@@ -964,7 +964,7 @@ extern "C" void fn_801D4294(void *arg0, void *arg1) {
 extern float PSVECDotProduct(const void *, const void *);
 extern void PSVECCrossProduct(const void *, const void *, float *);
 extern float PSVECSquareDistance(const void *, const void *);
-extern void fn_8017A580(void *);
+extern void updateNodeTransform(void *);
 extern void fn_8017A57C(void *);
 extern void fn_801A4868(void *, int);
 extern float lbl_80562AAC, lbl_80562AB8, lbl_80562ABC, lbl_80562AC8, lbl_80562ACC, lbl_80562AD0, lbl_80562AD4;
@@ -1016,7 +1016,7 @@ void fn_801D4598(void *arg0, float farg0)
     *((float *) (p + 0x60)) = px;
     *((float *) (p + 0x68)) = pz;
     *((float *) (p + 0x12C)) = f5;
-    fn_8017A580(arg0);
+    updateNodeTransform(arg0);
   }
   else
   {

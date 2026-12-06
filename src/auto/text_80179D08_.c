@@ -23,7 +23,7 @@ extern void fn_801E9DC4(void *);
 extern s32 lbl_80331C70[16];
 extern f32 lbl_80561B78;
 extern f32 lbl_80561B7C;
-extern void fn_8017A580(void *);
+extern void updateNodeTransform(void *);
 extern f32 PSVECMag(f32 *);
 extern f64 sin(f64);
 extern f64 cos(f64);
@@ -90,7 +90,7 @@ void *fn_80179D08(void *object) {
     *(f32 *)((u8 *)object + 0x60) = zeroF;
     *(f32 *)((u8 *)object + 0x64) = zeroF;
     *(f32 *)((u8 *)object + 0x68) = zeroF;
-    fn_8017A580(object);
+    updateNodeTransform(object);
     fn_801E9DC4((u8 *)object + 0x6C);
     return object;
 }
@@ -170,7 +170,7 @@ loop:
     childIndex++;
 check:
     if (childIndex < *(s32 *)((u8 *)object + 0x28)) goto loop;
-    fn_8017A580(object);
+    updateNodeTransform(object);
     b = base[0x70 / 4]; a = base[0x74 / 4];
     c = base[0x78 / 4]; d = base[0x7C / 4];
     e = base[0x80 / 4]; f = base[0x84 / 4];
@@ -383,14 +383,14 @@ void fn_8017A028(void *o, const u16 *p, const u16 *q, s32 *r, s32 *s, f32 angle)
     n[8] = lbl_80561B78;
   }
   fn_8017AE94(((u8 *) o) + 0x3c, m, n, angle);
-  fn_8017A580(o);
+  updateNodeTransform(o);
   *r = 20;
   *s = 20;
 }
 #pragma pop
-/* Tail-calls fn_8017A580 with the same object. */
+/* Tail-calls updateNodeTransform with the same object. */
 void fn_8017A578(void *object) {
-    fn_8017A580(object);
+    updateNodeTransform(object);
 }
 
 /* Empty stub (no operation). */
@@ -399,7 +399,7 @@ void fn_8017A57C(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_8017A580(void *arg0) {
+extern "C" void updateNodeTransform(void *arg0) {
     struct B12 { s32 w[12]; };
     struct B9 { s32 w[9]; };
     struct Dummy {
@@ -626,7 +626,7 @@ void fn_8017AD08(void *dst, void *src) {
     *(Pair8 *)(dstBytes + 0x60) = *(Pair8 *)(srcBytes + 0x2C);
     *(int *)(dstBytes + 0x68) = *(int *)(srcBytes + 0x34);
 
-    fn_8017A580(dst);
+    updateNodeTransform(dst);
     switch (*(int *)(srcBytes + 0x38)) {
     case 0:
         obj = operatorNew(0x38, (void *)lbl_80331BF8);

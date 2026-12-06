@@ -24,7 +24,7 @@ extern f32 lbl_80562594;
 extern f32 lbl_80562598;
 extern f32 lbl_80562588;
 extern void fn_8017B164(void);
-extern void fn_8017A580(void *, f32);
+extern void updateNodeTransform(void *, f32);
 extern s32 fn_8017D274(u8 *);
 extern f32 lbl_8056257C, lbl_80562580, lbl_80562584;
 extern char lbl_803359F0[], lbl_80333B48[];
@@ -150,17 +150,17 @@ void fn_801AFDCC(void *arg0, void *arg1)
   *((f32 *) (((u8 *) arg0) + 0x60)) = zero;
   *((f32 *) (((u8 *) arg0) + 0x64)) = temp_f0;
   *((f32 *) (((u8 *) arg0) + 0x68)) = zero;
-  ((void (*)(void *, f32, f32, f32, f32, f32)) fn_8017A580)(arg0, zero, temp_f2, temp_f3, temp_f4, temp_f5);
-  allocated = (struct Object *) operatorNew(0x54, lbl_803359F0);
+  ((void (*)(void *, f32, f32, f32, f32, f32)) updateNodeTransform)(arg0, zero, temp_f2, temp_f3, temp_f4, temp_f5);
+  allocated = (struct Object *) fn_801284F8(0x54, lbl_803359F0);
   if (allocated != NULL)
   {
     f32 v2;
     f32 v1;
     f32 v0;
-    v0 = stack14;
     v1 = stack18;
-    v2 = stack1C;
+    v0 = stack14;
     allocated->fieldC = ((u8 *) arg0) + 0x3C;
+    v2 = stack1C;
     allocated->owner = arg0;
     allocated->field8 = 0;
     allocated->field18 = 0x53504852;
@@ -284,7 +284,7 @@ void fn_801B0174(void *this_) {
 
 extern s32 fn_8017D274(u8 *);
 extern void fn_8017B164(void);
-extern void fn_8017A580(void *, f32);
+extern void updateNodeTransform(void *, f32);
 extern f32 lbl_80562598;
 extern f32 lbl_80562588;
 #pragma cplusplus on
@@ -322,7 +322,7 @@ extern "C" void fn_801B022C(void *self) {
     *(volatile f32 *)((u8 *)self + 0x60) = zero;
     *(volatile f32 *)((u8 *)self + 0x64) = neg500;
     *(volatile f32 *)((u8 *)self + 0x68) = zero;
-    ((void (*)(void *))fn_8017A580)(self);
+    ((void (*)(void *))updateNodeTransform)(self);
     selectedId = *(s32 *)((u8 *)self + 0x28);
     *(s32 *)((u8 *)self + 0x24) = selectedId;
     if (selectedId > 0) {
@@ -451,7 +451,7 @@ void fn_801B02E0(void *arg0)
 
 #pragma push
 #pragma scheduling invalid_target
-/* Initializes an object from a 12-word matrix block, applies fn_8017A580, then copies
+/* Initializes an object from a 12-word matrix block, applies updateNodeTransform, then copies
    two 3-float vectors and a 16-bit id into the object's fields. */
 void fn_801B04B0(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     volatile s32 *matrixWords = (volatile s32 *)arg1;
@@ -486,7 +486,7 @@ void fn_801B04B0(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     *(s32 *)((u8 *)arg0 + 0x60) = w9;
     *(s32 *)((u8 *)arg0 + 0x64) = w10;
     *(s32 *)((u8 *)arg0 + 0x68) = w11;
-    ((void (*)(void *))fn_8017A580)(arg0);
+    ((void (*)(void *))updateNodeTransform)(arg0);
     vA0 = vecA[0];
     vA1 = vecA[1];
     vA2 = vecA[2];

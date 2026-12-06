@@ -17,7 +17,7 @@ extern char lbl_80331D18[];
 #pragma small_data on
 extern void *operatorNew(int, void *);
 extern void fn_8017B0F8(void);
-extern void fn_8017A580(void *);
+extern void updateNodeTransform(void *);
 extern void fn_8019EECC(void *, void *);
 extern void fn_80179F94(void *, void *);
 extern void fn_801D0C58(void *, int, int);
@@ -223,7 +223,7 @@ extern "C" void fn_8017D6E0(void *arg0, void *arg1) {
     *(float *)(a + 0x60) = pos[0];
     *(float *)(a + 0x64) = pos[1];
     *(float *)(a + 0x68) = pos[2];
-    fn_8017A580(arg0);
+    updateNodeTransform(arg0);
     *(unsigned char *)(a + 0x1FD) = *(unsigned char *)(b + 0x30);
     *(float *)(a + 0x224) = *(float *)(b + 0x34);
     *(float *)(a + 0x228) = *(float *)(b + 0x38);
@@ -351,7 +351,7 @@ extern void fn_8017B0B0(void);
 extern int lbl_8055A310;
 extern char lbl_80331D18[];
 extern void fn_8017B164(void);
-extern void fn_8017A580(void *);
+extern void updateNodeTransform(void *);
 extern void fn_8017D380(float *, int);
 extern float fn_8017D378(void);
 extern int lbl_8055D430;
@@ -369,7 +369,7 @@ void fn_8017DA8C(void *body) {
     *(float *)((char *)body + 0x60) = spawnPos[0];
     *(float *)((char *)body + 0x64) = spawnPos[1];
     *(float *)((char *)body + 0x68) = spawnPos[2];
-    fn_8017A580(body);
+    updateNodeTransform(body);
     *((char *)body + 0x1E9) = 0;
     enabled = (lbl_8055D430 & 1) && (lbl_8055D430 & 8);
     if (enabled != 0) {
@@ -476,7 +476,7 @@ done:
 
     extern void fn_8017B164(void);                  /* drops the body's contacts; object in r3 */
     extern void fn_8017D380(float *, int);          /* the spawn point of a target id */
-    extern void fn_8017A580(void *);                /* refreshes the body's world transform */
+    extern void updateNodeTransform(void *);                /* refreshes the body's world transform */
     extern float fn_8017D378(void);                 /* the clock the body's timers run on */
     extern void *getRegisteredObject(int);                  /* scene object by id; its tag is at +0x10 */
     extern void *getDeitySlot(int);                  /* the target's vehicle by id */
@@ -498,7 +498,7 @@ done:
         body->position.x = spawnPos[0];
         body->position.y = spawnPos[1];
         body->position.z = spawnPos[2];
-        fn_8017A580(arg0);
+        updateNodeTransform(arg0);
         body->moved = 0;
         body->needsReposition = 0;
     }
@@ -516,7 +516,7 @@ done:
         body->position.x = idlePos[0];
         body->position.y = idlePos[1];
         body->position.z = idlePos[2];
-        fn_8017A580(arg0);
+        updateNodeTransform(arg0);
         zero = lbl_80561BE0;
         body->velocity.x = zero;
         body->velocity.y = zero;
@@ -625,7 +625,7 @@ void fn_8017DEE0(void *arg0, long arg1, long arg2, short arg3, float farg0)
   *((int *) (((char *) arg0) + 0x60)) = ((int *) m)[9];
   *((int *) (((char *) arg0) + 0x64)) = ((int *) m)[10 & 0xFFFFu];
   *((int *) (((char *) arg0) + 0x68)) = ((int *) m)[11];
-  fn_8017A580(arg0);
+  updateNodeTransform(arg0);
   flags = lbl_8055D430;
   var_r3 = 0;
   if ((flags & 1) && (flags & 0x80))
@@ -756,7 +756,6 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
   float bd2[2];
   float a;
   float e;
-float __repair_e_1;
   float jitter;
   float amp10;
   double r1;
@@ -775,9 +774,9 @@ float __repair_e_1;
     r1 = randFloatInRange(4, -amp10, amp10);
     {
       double r3 = randFloatInRange(4, -amp10, amp10);
-      jr[0] = (float) r3;
+      jr[0] = r3;
       jr[1] = lbl_80561BE0;
-      jr[2] = (float) r1;
+      jr[2] = r1;
     }
     sp3C[0] += jr[0];
     sp3C[1] += jr[1];
@@ -824,11 +823,11 @@ float __repair_e_1;
     out[1] = kc.q[1] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[1] - kc.q[1]));
     bd2[0] = kc.q[2] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[2] - kc.q[2]));
     bd2[1] = kc.q[3] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[3] - kc.q[3]));
-    __repair_e_1 = lbl_80561BF4 / (float) fn_8002F234((bd2[0] * bd2[0]) + (bd2[1] * bd2[1]));
+    e = lbl_80561BF4 / (float) fn_8002F234((bd2[0] * bd2[0]) + (bd2[1] * bd2[1]));
     {
       float z2 = bd2[0];
-      bd2[0] = bd2[1] * __repair_e_1;
-      bd2[1] = -(z2 * __repair_e_1);
+      bd2[0] = bd2[1] * e;
+      bd2[1] = -(z2 * e);
     }
     out[0] += bd2[0] * z0;
     out[1] += bd2[1] * z0;

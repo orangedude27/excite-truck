@@ -166,7 +166,7 @@ void fn_801A9798(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
 #pragma pop
 void fn_801A9AB0(void *self, void *cfg) {
     extern void fn_8017B0F8(void *, void *);
-    extern void fn_8017A580(void *);
+    extern void updateNodeTransform(void *);
     extern void fn_8019EECC(void *, void *);
     extern double fn_8002F234(float);
     extern double lbl_805624B8;
@@ -222,7 +222,7 @@ void fn_801A9AB0(void *self, void *cfg) {
     fn_801AC240(self);
     *(struct Mat3x3 *)(p + 0x3C) = *(struct Mat3x3 *)(c + 0x18);
     *(struct Vec3u *)(p + 0x60) = *(struct Vec3u *)(c + 0x3C);
-    ((void (*)(void *))fn_8017A580)(self);
+    ((void (*)(void *))updateNodeTransform)(self);
     stack.v1b8[0] = 0.0f;
     stack.v1b8[1] = 0.0f;
     stack.v1b8[2] = 0.0f;
@@ -952,7 +952,7 @@ extern float lbl_805624AC, lbl_805624DC, lbl_805624E0, lbl_805624E4;
 #pragma cplusplus on
 #pragma scheduling on
 extern "C" void fn_801ABC28(void *arg0) {
-    extern void fn_8017A580(void *, int, int, int, int, int, int, int);
+    extern void updateNodeTransform(void *, int, int, int, int, int, int, int);
     extern void fn_801796CC(int, void *, int);
     struct Work {
         float first[3];
@@ -1055,7 +1055,7 @@ extern "C" void fn_801ABC28(void *arg0) {
             *(int *)(p + 0x60) = t9;
             *(int *)(p + 0x64) = t10;
             *(int *)(p + 0x68) = t11;
-            ((void (*)(void *))fn_8017A580)(arg0);
+            ((void (*)(void *))updateNodeTransform)(arg0);
         }
         if (*(float *)(p + 0x64) < lbl_805624E0) {
             struct Dummy { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); };
@@ -1196,11 +1196,11 @@ void fn_801AC0A0(void *arg0, const float *arg1, const float *arg2, int arg3, int
 }
 #pragma pop
 
-extern void fn_8017A580(void *, int, int, int, int, int, int, int);
+extern void updateNodeTransform(void *, int, int, int, int, int, int, int);
 extern void fn_8017B164(void *);
 void fn_801AC184(void *arg0) {
     int saved1EC, saved1F8, saved1F4, saved1F0, saved1EC_copy, saved1FC, saved200, saved204, saved208, saved20C, saved210, saved214;
-    /* Reinitializes object state: calls setup helpers, copies 12 ints from +0x1EC..+0x218 to +0x3C..+0x68, forwards a subset to fn_8017A580, finalizes, and propagates flags (+0x223, +0x234<-+0x235). */
+    /* Reinitializes object state: calls setup helpers, copies 12 ints from +0x1EC..+0x218 to +0x3C..+0x68, forwards a subset to updateNodeTransform, finalizes, and propagates flags (+0x223, +0x234<-+0x235). */
     fn_801AC240(arg0);
     saved1EC_copy = *(volatile int *)((char *)arg0 + 0x1EC);
     saved1F0 = *(volatile int *)((char *)arg0 + 0x1F0);
@@ -1226,7 +1226,7 @@ void fn_801AC184(void *arg0) {
     *(int *)((char *)arg0 + 0x60) = saved210;
     *(int *)((char *)arg0 + 0x64) = saved214;
     *(int *)((char *)arg0 + 0x68) = saved1EC;
-    fn_8017A580(arg0, saved214, saved210, saved20C, saved208, saved204, saved200, saved1FC);
+    updateNodeTransform(arg0, saved214, saved210, saved20C, saved208, saved204, saved200, saved1FC);
     fn_8017B164(arg0);
     *(unsigned char *)((char *)arg0 + 0x223) = 1;
     *(unsigned char *)((char *)arg0 + 0x234) = *(unsigned char *)((char *)arg0 + 0x235);
@@ -2174,7 +2174,7 @@ void fn_801AD8C8(void *arg0, unsigned int *arg1, float *arg2, float *arg3) {
     *(unsigned int *)((char *)arg0 + 0x60) = t9;
     *(unsigned int *)((char *)arg0 + 0x64) = t10;
     *(unsigned int *)((char *)arg0 + 0x68) = t11;
-    ((void (*)(void *))fn_8017A580)(arg0);
+    ((void (*)(void *))updateNodeTransform)(arg0);
     f5 = vecA[0];
     f4 = vecA[1];
     f3 = vecA[2];

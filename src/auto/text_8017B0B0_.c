@@ -991,9 +991,9 @@ void fn_8017C7C8(void *arg0, void *arg1, void *arg2) {
 
 typedef unsigned int u32;
 typedef float f32;
-extern void fn_8017A580(u32, u32, u32, u32, u32, u32);
+extern void updateNodeTransform(u32, u32, u32, u32, u32, u32);
 /* Copy a 3x4 transform matrix (12 words) into the object at +0x3C, rebuild its
- * derived state via fn_8017A580, then copy two 3-float vectors into +0x118 and
+ * derived state via updateNodeTransform, then copy two 3-float vectors into +0x118 and
  * +0x124. The final argument is unused. */
 void fn_8017CFFC(void *obj, u32 *matrix, f32 *vecA, f32 *vecB, u32 unused) {
     volatile u32 *src = (volatile u32 *)matrix;
@@ -1028,7 +1028,7 @@ void fn_8017CFFC(void *obj, u32 *matrix, f32 *vecA, f32 *vecB, u32 unused) {
     *(u32*)((char*)obj + 0x64) = t10;
     *(u32*)((char*)obj + 0x68) = t11;
 
-    ((void (*)(void *))fn_8017A580)(obj);
+    ((void (*)(void *))updateNodeTransform)(obj);
 
     f5 = v1[0];
     f4 = v1[1];

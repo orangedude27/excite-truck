@@ -12,7 +12,7 @@ extern void PSVECNormalize(void *, void *);
 extern void fn_80015B20(void *, void *, void *);
 extern float lbl_805628B8, lbl_805628BC, lbl_805628CC;
 extern void fn_8019EECC(void *, void *);
-extern void fn_8017A580(int, int, int, int, int, int);
+extern void updateNodeTransform(int, int, int, int, int, int);
 extern void fn_8017A57C(float, float);
 
 /* No operation. */
@@ -552,7 +552,7 @@ void fn_801BFECC(void *arg0, void *arg1) {
     *(int *)((char *)arg0 + 0x60) = a9;
     *(int *)((char *)arg0 + 0x64) = a10;
     *(int *)((char *)arg0 + 0x68) = a11;
-    ((void (*)(void *, void *, int, int, int, int, int, int))fn_8017A580)(arg0, arg1, a10, a9, a8, a7, a6, a5);
+    ((void (*)(void *, void *, int, int, int, int, int, int))updateNodeTransform)(arg0, arg1, a10, a9, a8, a7, a6, a5);
 }
 #pragma pop
 static inline void inline_transform_vec(float *out, const float *in, const float *m) {
@@ -677,7 +677,7 @@ void fn_801C0124(float *out, float *src, float scale) {
     out[2] = z;
 }
 
-extern void fn_8017A580(int, int, int, int, int, int);
+extern void updateNodeTransform(int, int, int, int, int, int);
 extern void fn_8017A57C(float, float);
 void fn_801C014C(void *object, float *position) {
     /* Copy a 3-component position into the object at +0x30/+0x34/+0x38 and notify fn_8017A57C. */
@@ -841,7 +841,7 @@ void fn_801C02F4(void *arg0) {
     *(int *)((char *)self + 0x1F4) = -1;
     *(int *)((char *)self + 0x1F8) = 0;
     *(struct Mat43 *)((char *)self + 0x3C) = mat;
-    ((void (*)(void *))fn_8017A580)(self);
+    ((void (*)(void *))updateNodeTransform)(self);
 
     {
         float f0, f1, f2;
@@ -955,7 +955,7 @@ int fn_801C0454(void *arg0) {
                     dst[2] = src[2];
                     dst[3] = src[3];
                 }
-                ((void (*)(void *))fn_8017A580)(arg0);
+                ((void (*)(void *))updateNodeTransform)(arg0);
             }
         }
     }
