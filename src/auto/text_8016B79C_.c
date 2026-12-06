@@ -48,7 +48,7 @@ extern s32 operatorNew(s32, const char *);
 extern char lbl_80330A90[];
 extern void installBaseVtable(void **);
 extern void *fn_8016CEC0(void *, s32);
-extern void fn_8016CEFC(void *);
+extern void resetPtrVecCount(void *);
 extern void *initRingChallengeRoundState(void *);
 extern void *constructRingSetController(void *);
 extern void initInlineItemList(void *);
@@ -490,7 +490,7 @@ extern "C" void *createRingChallengeMaster(void *setup) {
         constructRingSetController(master + 0x30);
         initRingChallengeRoundState(master + 0xAC);
         gRingChallengeMaster = (s32)master;
-        fn_8016CEFC(master + 4);
+        resetPtrVecCount(master + 4);
         for (s32 entryIndex = 0; entryIndex < *(s32 *)((u8 *)setup + 0x3E0); entryIndex++) {
             void *newEntry = (void *)operatorNew(0x10, strings + 0x30);
             if (newEntry != 0) newEntry = fn_8016CEC0(newEntry, entryIndex);
@@ -1069,7 +1069,7 @@ void *fn_8016CEC0(void *entry, s32 index) {
 }
 
 /* Clear a PtrVec: reset its element count to 0, keeping the backing storage. */
-void fn_8016CEFC(void *vec) {
+void resetPtrVecCount(void *vec) {
     ((PtrVec *)vec)->count = 0;
 }
 
