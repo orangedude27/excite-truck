@@ -356,28 +356,28 @@ extern void *createSaveObject(void *);
 /* Constructor/initializer for a game object: sets vtable and slot, clears flags,
  * resolves several resource handles from a base string table, stores the object
  * index/state, registers it, picks a mode-specific handle, then runs vfunc v5. */
-extern "C" void *initLapInfoHud(void *object, s32 index) {
+/* Initialize one lap-info HUD object: install its vtable, register it in the per-screen HUD table lbl_803577E0, load its art sets and texture from the lap_title name table, bind its sound slot, attach the per-index record handle and create the mode-appropriate save object, then run the widget's init vfunc. */ extern "C" void *initLapInfoHud(void *hud, s32 index) {
     class Obj { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); };
-    u8 *self = (u8 *)object;
-    u8 *strBase = lbl_802FCB98;
+    u8 *self = (u8 *)hud;
+    u8 *nameTable = lbl_802FCB98;
     *(void **)self = lbl_802FCE18;
-    lbl_803577E0[index] = object;
+    lbl_803577E0[index] = hud;
     self[8] = 0;
-    *(void **)(self + 0x34) = ArtSetGet(strBase + 0x130);
-    *(void **)(self + 0x38) = ArtSetGet(strBase + 0x140);
-    *(void **)(self + 0x3C) = ArtSetGet(strBase + 0x14C);
-    *(void **)(self + 0x40) = ArtSetGet(strBase + 0x158);
-    *(void **)(self + 0x44) = RegisterTextureByName(strBase + 0x168, 0);
+    *(void **)(self + 0x34) = ArtSetGet(nameTable + 0x130);
+    *(void **)(self + 0x38) = ArtSetGet(nameTable + 0x140);
+    *(void **)(self + 0x3C) = ArtSetGet(nameTable + 0x14C);
+    *(void **)(self + 0x40) = ArtSetGet(nameTable + 0x158);
+    *(void **)(self + 0x44) = RegisterTextureByName(nameTable + 0x168, 0);
     *(s32 *)(self + 4) = index;
     self[0x4C] = 0;
     fn_801333E8(5, &lbl_80558B80, self + 0x4C);
     *(void **)(self + 0x48) = fn_80019C68(index);
     if (fn_800167F4() == 1)
-        *(void **)(self + 0x50) = createSaveObject(strBase + 0x178);
+        *(void **)(self + 0x50) = createSaveObject(nameTable + 0x178);
     else
-        *(void **)(self + 0x50) = createSaveObject(strBase + 0x184);
+        *(void **)(self + 0x50) = createSaveObject(nameTable + 0x184);
     ((Obj *)self)->v5();
-    return object;
+    return hud;
 }
 #pragma pop
 
