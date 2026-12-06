@@ -648,6 +648,9 @@ static void stateGoToRetry(void) {
     DVDLowStopMotor(FALSE, FALSE, cbForStateGoToRetry);
 }
 
+// Callback for the STOP MOTOR issued by stateGoToRetry(): dispatches timeout/security/device
+// errors, otherwise clears the retry counter, marks the reset-requiring commands and, unless
+// the command was cancelled, ends the command in the disk-error state.
 static void cbForStateGoToRetry(u32 intType) {
     StampIntType(intType);
 
