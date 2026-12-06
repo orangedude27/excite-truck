@@ -1159,7 +1159,7 @@ extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif(s32, s32, f3
 extern "C" void SetRemoteSend__Q46nw4hbm3snd6detail7AxVoiceFif(s32, s32, f32);
 extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif_800E58CC(s32, s32, f32);
 extern f32 lbl_80561110;
-extern "C" void fn_800FF708(void *voiceParams) {
+extern "C" void applyVoiceParams(void *voiceParams) {
     // Apply cached voice parameters to the active AxVoice handle (at +0x18):
     // core params, then remote out volumes (3 buses) and remote/send volumes (4).
     s32 i;
@@ -1193,7 +1193,7 @@ extern u8 lbl_80327040[];
 extern u8 lbl_80327304[];
 extern u8 lbl_8041D4AC[];
 #pragma pop
-extern "C" void fn_800FF708(void *);
+extern "C" void applyVoiceParams(void *);
 #pragma push
 #pragma small_data off
 #pragma pop
@@ -1216,7 +1216,7 @@ extern "C" void UpdateAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FF824(void
             Panic__Q26nw4hbm2dbFPCciPCce((const char *)linkListH, 0x23D,
                                          (const char *)nullPointerMsg);
         }
-        fn_800FF708(&((u8 *)node)[-0x94]);
+        applyVoiceParams(&((u8 *)node)[-0x94]);
     }
 #undef seqPlayerList
 #undef linkListH

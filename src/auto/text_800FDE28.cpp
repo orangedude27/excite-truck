@@ -419,11 +419,11 @@ extern "C" void CancelByTaskId__Q46nw4hbm3snd6detail11TaskManagerFUl(void *arg0,
         virtual void vf2();
     };
     TaskManager *mgr = (TaskManager *)arg0;
-    u32 level = OSDisableInterrupts();
-    s32 count = 0;
+    int level = OSDisableInterrupts();
+    unsigned int count = 0;
     s32 offset = 0;
     void *node;
-    for (; count < 3; count++, offset += 0xC) {
+    for (; (s32)count < 3; count++, offset += 0xC) {
         void *current;
         u8 *adjusted;
         u8 *base = (u8 *)mgr->GetTaskListBase((TaskManager::TaskPriority)count);
@@ -433,8 +433,8 @@ extern "C" void CancelByTaskId__Q46nw4hbm3snd6detail11TaskManagerFUl(void *arg0,
         while (node != sentinel) {
             current = node;
             node = *(void **)node;
-            if (!current) Panic__Q26nw4hbm2dbFPCciPCce((char *)lbl_80326F38, 0x23d, (char *)lbl_80326F14);
-            if (taskId == *(u32 *)((u8 *)current + 8)) {
+            if (current == 0) Panic__Q26nw4hbm2dbFPCciPCce((char *)lbl_80326F38, 0x23d, (char *)lbl_80326F14);
+            if ((u32)taskId == *(u32 *)((u8 *)current + 8)) {
                 struct Iterator it;
                 it.node = current;
                 ((void (*)(void *, struct Iterator))Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator)(list, it);
@@ -449,7 +449,7 @@ extern "C" void CancelByTaskId__Q46nw4hbm3snd6detail11TaskManagerFUl(void *arg0,
         }
     }
     node = mgr->task;
-    if (node && taskId == *(u32 *)((u8 *)node + 0xC))
+    if (node && (unsigned)taskId == *(u32 *)((u8 *)node + 0xC))
         ((TaskIf *)node)->vf2();
     OSRestoreInterrupts(level);
 }
@@ -533,96 +533,41 @@ extern f32 lbl_802F4DE0[];
 extern f32 lbl_802F4E10[];
 #pragma ctrloop on
 #pragma unroll off
-extern "C" f32 CalcPitchRatio__Q46nw4hbm3snd6detail4UtilFi(s32 pitch) {
-    u32 divisor = 0xC00;
-    u32 *dp = &divisor;
-    u32 count = (u32)(0xBFF - pitch) / *dp;
-    f32 ratio = lbl_805610C8;
-    s32 octave = 0;
-
-    if (pitch < 0) {
-        u32 chunks = count >> 3;
-        s32 adjustment = count * 0xC00;
-        if (chunks != 0) {
-#pragma ctrloop on
-#pragma unroll off
-            do { octave -= 8; chunks--; } while (chunks != 0);
-        }
-        count &= 7;
-        if (count != 0) {
-#pragma ctrloop on
-#pragma unroll off
-            do { octave -= 1; count--; } while (count != 0);
-        }
-        pitch += adjustment;
-    }
-
-    if (pitch >= 0xC00) {
-        count = (u32)pitch / *dp;
-        u32 chunks = count >> 3;
-        s32 adjustment = count * -0xC00;
-        if (chunks != 0) {
-#pragma ctrloop on
-#pragma unroll off
-            do { octave += 8; chunks--; } while (chunks != 0);
-        }
-        count &= 7;
-        if (count != 0) {
-#pragma ctrloop on
-#pragma unroll off
-            do { octave += 1; count--; } while (count != 0);
-        }
-        pitch += adjustment;
-    }
-
-    f32 factor = lbl_805610CC;
-    if (octave > 0) {
-        u32 chunks = (u32)octave >> 3;
-        s32 negate = -octave;
-        if (chunks != 0) {
-#pragma ctrloop on
-#pragma unroll off
-            do {
-                ratio *= factor; ratio *= factor; ratio *= factor; ratio *= factor;
-                ratio *= factor; ratio *= factor; ratio *= factor; ratio *= factor;
-                chunks--;
-            } while (chunks != 0);
-        }
-        count = (u32)octave & 7;
-        if (count != 0) {
-#pragma ctrloop on
-#pragma unroll off
-            do { ratio *= factor; count--; } while (count != 0);
-        }
-        octave += negate;
-    }
-
-    factor = lbl_805610D0;
-    if (octave < 0) {
-        count = (u32)(-octave);
-        u32 chunks = count >> 3;
-        if (chunks != 0) {
-#pragma ctrloop on
-#pragma unroll off
-            do {
-                ratio *= factor; ratio *= factor; ratio *= factor; ratio *= factor;
-                ratio *= factor; ratio *= factor; ratio *= factor; ratio *= factor;
-                chunks--;
-            } while (chunks != 0);
-        }
-        count &= 7;
-        if (count != 0) {
-#pragma ctrloop on
-#pragma unroll off
-            do { ratio *= factor; count--; } while (count != 0);
-        }
-    }
-
-    s32 semitone = (pitch >> 8) + 1;
-    s32 fraction = pitch & 0xFF;
-    if (semitone != 0) ratio *= lbl_802F4DE0[semitone];
-    if (fraction != 0) ratio *= lbl_802F4E10[fraction];
-    return ratio;
+extern "C" f32 CalcPitchRatio__Q46nw4hbm3snd6detail4UtilFi(s32 pitch)
+{
+  s32 octave = 0;
+  f32 ratio = lbl_805610C8;
+  while (pitch < 0)
+  {
+    pitch += 0xC00;
+    octave -= 1;
+  }
+  while (pitch >= 0xC00)
+  {
+    pitch -= 0xC00;
+    octave += 1;
+  }
+  while (octave > 0)
+  {
+    ratio *= lbl_805610CC;
+    octave -= 1;
+  }
+  while (octave < 0)
+  {
+    ratio *= lbl_805610D0;
+    octave += 1;
+  }
+  s32 semitone = pitch / 0x100;
+  s32 fraction = pitch % 0x100;
+  if (semitone != 0)
+  {
+    ratio *= lbl_802F4DE0[semitone];
+  }
+  if (fraction != 0)
+  {
+    ratio *= lbl_802F4E10[fraction];
+  }
+  return ratio;
 }
 extern "C" f32 CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(f32 volumeDb) {
 #define kMinVolumeDb lbl_805610D8
@@ -806,7 +751,7 @@ extern "C" s32 ReadWaveParam__Q46nw4hbm3snd6detail14WaveFileReaderCFPQ46nw4hbm3s
             d[22] = s[22];
             d[23] = s[23];
         }
-        dst[0] = (u32)base + *(u32 *)((u8 *)*self + 0x14) + *(u32 *)entry;
+        dst[0] = (*(u32 *)entry + (u32)base) + *(u32 *)((u8 *)*self + 0x14);
     }
     return 1;
 }
@@ -876,7 +821,7 @@ extern "C" void Stop__Q36nw4hbm3snd10WavePlayerFv(void *arg0) {
         ((WavePlayer *)arg0)->stopped = 0;
     }
 
-    void *sentinel = &((WavePlayer *)arg0)->waves;
+    void *sentinel = (u8 *)arg0 + 8;
     void *node = ((WavePlayer *)arg0)->waves.next;
     while (node != sentinel) {
         void *entry = node;
@@ -1214,7 +1159,7 @@ extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif(s32, s32, f3
 extern "C" void SetRemoteSend__Q46nw4hbm3snd6detail7AxVoiceFif(s32, s32, f32);
 extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif_800E58CC(s32, s32, f32);
 extern f32 lbl_80561110;
-extern "C" void fn_800FF708(void *voiceParams) {
+extern "C" void applyVoiceParams(void *voiceParams) {
     // Apply cached voice parameters to the active AxVoice handle (at +0x18):
     // core params, then remote out volumes (3 buses) and remote/send volumes (4).
     s32 i;
@@ -1248,7 +1193,7 @@ extern u8 lbl_80327040[];
 extern u8 lbl_80327304[];
 extern u8 lbl_8041D4AC[];
 #pragma pop
-extern "C" void fn_800FF708(void *);
+extern "C" void applyVoiceParams(void *);
 #pragma push
 #pragma small_data off
 #pragma pop
@@ -1271,7 +1216,7 @@ extern "C" void UpdateAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FF824(void
             Panic__Q26nw4hbm2dbFPCciPCce((const char *)linkListH, 0x23D,
                                          (const char *)nullPointerMsg);
         }
-        fn_800FF708(&((u8 *)node)[-0x94]);
+        applyVoiceParams(&((u8 *)node)[-0x94]);
     }
 #undef seqPlayerList
 #undef linkListH
