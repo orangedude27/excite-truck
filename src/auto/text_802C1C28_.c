@@ -33,64 +33,81 @@ void fn_802C1C30(void) {}
 #pragma processor 750
 #pragma ppc_psq_save off
 #pragma use_lmw_stmw off
-void fn_802C1C34(void *arg0, void *obj, int slot) {
+#pragma cplusplus on
+extern "C" void fn_802C1C34(void *arg0, void *obj, int slot) {
 #pragma scheduling 603
-    typedef struct { int v[9]; } Block9;
-    typedef struct { float v[3]; } Vec3;
+    class Obj {
+    public:
+        virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+        virtual void v4(int);
+        virtual void v5();
+        virtual int v6();
+        virtual int v7();
+    };
+    class Effect {
+    public:
+        virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+        virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+        virtual void v8(float *, float *, float *);
+    };
+    struct Block9 { int v[9]; };
+    struct Vec3 { float v[3]; };
     float pos[3], mat[9], vel[3], scale[3];
     int index, i;
     int *info, *data, *entry;
     int **list;
     float *recent;
-    void *effect;
+    Effect *effect;
     float x, y;
-    index = ((int (*)(void *))(*(int **)obj)[9])(obj) - lbl_8055CFA0;
+    Obj *o = (Obj *)obj;
+    index = o->v7() - lbl_8055CFA0;
     if (index < 0) return;
     if (index >= lbl_8055FB2C) return;
-    info = fn_802C110C(index);
+    info = (int *)fn_802C110C(index);
     data = (list = (int **)lbl_8055FB30)[index];
     if (data == 0) return;
-    if (((int (*)(void *))(*(int **)obj)[8])(obj) == 0x3eb) {
+    if (o->v6() == 0x3eb) {
         if (((float *)data)[10] < lbl_80564E70)
-            ((void (*)(void *, int))(*(int **)obj)[6])(obj, 0);
+            o->v4(0);
         return;
     }
     if (((float *)data)[10] < lbl_80564E70) return;
     recent = &lbl_804C1050[slot * 2];
     if (index != *(int *)recent || lbl_80564E78 < lbl_8055FB38 - recent[1]) {
         if (*((unsigned char *)info + 0x28)) {
-            float one = lbl_80564E54, zero = lbl_80564E50;
-            entry = fn_802C120C();
+            Vec3 tmp;
+            entry = (int *)fn_802C120C();
             entry[1] = (int)data;
             list[index] = 0;
             entry[0] = index;
-            *(Block9 *)(entry+2) = *(Block9 *)data;
-            *(Vec3 *)(entry+11) = *(Vec3 *)(data+9);
+            tmp.v[0] = lbl_80564E54;
+            tmp.v[1] = lbl_80564E50;
+            tmp.v[2] = lbl_80564E50;
+            *(Block9 *)(entry + 2) = *(Block9 *)data;
+            *(Vec3 *)(entry + 11) = *(Vec3 *)(data + 9);
             ((float *)entry)[17] = lbl_8055FB38;
-            ((float *)entry)[14] = one;
-            ((float *)entry)[15] = zero;
-            ((float *)entry)[16] = zero;
+            *(Vec3 *)(entry + 14) = tmp;
         }
         if (info[15] > 0) {
             float one = lbl_80564E54, zero = lbl_80564E50, bias = lbl_80564E80;
-            for (i=0; i<info[15]; i++) {
-                effect = ((void **)info[13])[i];
+            for (i = 0; i < info[15]; i++) {
+                effect = ((Effect **)info[13])[i];
                 pos[0] = ((float *)data)[9]; pos[1] = ((float *)data)[10]; pos[2] = ((float *)data)[11];
                 pos[0] += randFloatInRange(4, lbl_80564E7C, lbl_80564E60);
                 pos[2] += randFloatInRange(4, lbl_80564E7C, lbl_80564E60);
                 pos[1] += ((float *)info)[11];
-                mat[0]=one; mat[1]=zero; mat[2]=zero;
-                mat[3]=zero; mat[4]=one; mat[5]=zero;
-                mat[6]=zero; mat[7]=zero; mat[8]=one;
+                mat[0] = one; mat[1] = zero; mat[2] = zero;
+                mat[3] = zero; mat[4] = one; mat[5] = zero;
+                mat[6] = zero; mat[7] = zero; mat[8] = one;
                 x = randFloatInRange(4, lbl_80564E7C, lbl_80564E60);
                 y = bias + randFloatInRange(4, lbl_80564E7C, lbl_80564E60);
                 vel[0] = randFloatInRange(4, lbl_80564E7C, lbl_80564E60);
-                vel[1]=y; vel[2]=x;
+                vel[1] = y; vel[2] = x;
                 x = randFloatInRange(4, lbl_80564E84, lbl_80564E88);
                 y = randFloatInRange(4, lbl_80564E84, lbl_80564E88);
                 scale[0] = randFloatInRange(4, lbl_80564E84, lbl_80564E88);
-                scale[1]=y; scale[2]=x;
-                ((void (*)(void *, float *, float *, float *))(*(int **)effect)[10])(effect, mat, vel, scale);
+                scale[1] = y; scale[2] = x;
+                effect->v8(mat, vel, scale);
             }
         }
     }
