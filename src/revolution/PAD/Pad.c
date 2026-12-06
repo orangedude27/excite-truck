@@ -181,7 +181,6 @@ void fn_800563C8(s32 chan, u32 status) {
 
 #pragma optimization_level 3
 void fn_8005649C(s32 chan, u32 type) {
-    u8* origin = lbl_8038F080;
     u32 chanBit;
     u32 resetChan;
     u32 recalibrate;
@@ -197,18 +196,18 @@ void fn_8005649C(s32 chan, u32 type) {
         lbl_80558F74 = __cntlzw(lbl_8055DB10);
         if (lbl_80558F74 != 32) {
             lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> lbl_80558F74);
-            memset(origin + lbl_80558F74 * 12, 0, 12);
+            memset(&Origin[lbl_80558F74], 0, sizeof(PADStatus));
             SIGetTypeAsync(lbl_80558F74, fn_8005649C);
         }
         return;
     }
     type &= ~0xFF;
-    ((u32*)(origin + 0x30))[resetChan] = type;
+    Type[resetChan] = type;
     if (((type & 0x18000000) != 0x08000000) || !(type & 0x01000000)) {
         lbl_80558F74 = __cntlzw(lbl_8055DB10);
         if (lbl_80558F74 != 32) {
             lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> lbl_80558F74);
-            memset(origin + lbl_80558F74 * 12, 0, 12);
+            memset(&Origin[lbl_80558F74], 0, sizeof(PADStatus));
             SIGetTypeAsync(lbl_80558F74, fn_8005649C);
         }
         return;
@@ -221,22 +220,22 @@ void fn_8005649C(s32 chan, u32 type) {
         lbl_80558F74 = __cntlzw(lbl_8055DB10);
         if (lbl_80558F74 != 32) {
             lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> lbl_80558F74);
-            memset(origin + lbl_80558F74 * 12, 0, 12);
+            memset(&Origin[lbl_80558F74], 0, sizeof(PADStatus));
             SIGetTypeAsync(lbl_80558F74, fn_8005649C);
         }
         return;
     }
     if (!(type & 0x80000000) || (type & 0x04000000)) {
         if (recalibrate) {
-            rc = SITransfer(lbl_80558F74, &lbl_80558F8C, 3, origin + lbl_80558F74 * 12, 10, fn_80056308, 0);
+            rc = SITransfer(lbl_80558F74, &lbl_80558F8C, 3, &Origin[lbl_80558F74], 10, fn_80056308, 0);
         } else {
-            rc = SITransfer(lbl_80558F74, &lbl_80558F88, 1, origin + lbl_80558F74 * 12, 10, fn_80056308, 0);
+            rc = SITransfer(lbl_80558F74, &lbl_80558F88, 1, &Origin[lbl_80558F74], 10, fn_80056308, 0);
         }
     } else if ((type & 0x00100000) && !(type & 0x00080000) && !(type & 0x00040000)) {
         if (type & 0x40000000) {
-            rc = SITransfer(resetChan, &lbl_80558F88, 1, origin + resetChan * 12, 10, fn_80056308, 0);
+            rc = SITransfer(resetChan, &lbl_80558F88, 1, &Origin[resetChan], 10, fn_80056308, 0);
         } else {
-            rc = SITransfer(resetChan, (void*)(origin + 0x40 + resetChan * 4), 3, origin + resetChan * 12, 8, fn_800563C8, 0);
+            rc = SITransfer(resetChan, &CmdProbeDevice[resetChan], 3, &Origin[resetChan], 8, fn_800563C8, 0);
         }
     }
     if (!rc) {
@@ -244,7 +243,7 @@ void fn_8005649C(s32 chan, u32 type) {
         lbl_80558F74 = __cntlzw(lbl_8055DB10);
         if (lbl_80558F74 != 32) {
             lbl_8055DB10 &= ~(PAD_CHAN0_BIT >> lbl_80558F74);
-            memset(origin + lbl_80558F74 * 12, 0, 12);
+            memset(&Origin[lbl_80558F74], 0, sizeof(PADStatus));
             SIGetTypeAsync(lbl_80558F74, fn_8005649C);
         }
     }
