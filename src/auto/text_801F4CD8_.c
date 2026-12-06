@@ -1258,27 +1258,44 @@ typedef float (*Getter)(void *, const char *);
 typedef void (*Setter)(void *, const char *);
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void addUniformFabric(void *self, int argA, int argB, void *sourceObj, int flags, int extra) {
-    int slotCount, valueFlags;
-    unsigned char *slotBase;
-    int anchorId;
-    DummyObj_801F7280 *obj;
+extern "C" void addUniformFabric(void *group, int setup, int textureName, void *source, int id, int unused) {
+    /* Fabric/mesh object; only the name getter (vtable slot 0x14) and the
+     * float property getter (slot 0x24) are used here. */
+    class FabricObj {
+    public:
+        virtual void d0();
+        virtual void d1();
+        virtual void d2();
+        virtual const char *getName(const char *);
+        virtual void d6();
+        virtual void d7();
+        virtual void d8();
+        virtual float getFloat(const char *);
+    };
 
-    /* Append a uniform-fabric/mesh slot from sourceObj into self's 0x48-byte slot array (at +0x900 count), after validating capacity. */
-    slotCount = *(int *)((char *)self + 0x900);
+    int slotCount, valueFlags;
+    unsigned char *entry;
+    int anchorId;
+    FabricObj *fabric;
+
+    /* Append a uniform-fabric entry (max 32) to the group: build the cloth
+     * params from the setup buffer and texture name, then store the id,
+     * active flag, and the gravity/wind/drag scales from the source
+     * object's property getters. */
+    slotCount = *(int *)((char *)group + 0x900);
     if (slotCount >= 0x20) Abend_Panic(lbl_8033ADF8);
-    slotCount = *(int *)((char *)self + 0x900);
-    slotBase = (unsigned char *)self + slotCount * 0x48;
-    obj = (DummyObj_801F7280 *)sourceObj;
-    anchorId = getAnchorStyleIndex(obj->d5(gPropAnchor));
-    valueFlags = getPropertyFlags(sourceObj);
-    fn_801F602C(slotBase, argA, argB, anchorId, valueFlags);
-    *(int *)(slotBase + 0x34) = flags;
-    slotBase[0x38] = 1;
-    *(float *)(slotBase + 0x3C) = gGravityAccel * obj->d9(gPropGravity);
-    *(float *)(slotBase + 0x40) = obj->d9(gPropWind);
-    *(float *)(slotBase + 0x44) = obj->d9(gPropDrag);
-    *(int *)((char *)self + 0x900) = *(int *)((char *)self + 0x900) + 1;
+    slotCount = *(int *)((char *)group + 0x900);
+    entry = (unsigned char *)group + slotCount * 0x48;
+    fabric = (FabricObj *)source;
+    anchorId = getAnchorStyleIndex(fabric->getName(gPropAnchor));
+    valueFlags = getPropertyFlags(source);
+    fn_801F602C(entry, setup, textureName, anchorId, valueFlags);
+    *(int *)(entry + 0x34) = id;
+    entry[0x38] = 1;
+    *(float *)(entry + 0x3C) = gGravityAccel * fabric->getFloat(gPropGravity);
+    *(float *)(entry + 0x40) = fabric->getFloat(gPropWind);
+    *(float *)(entry + 0x44) = fabric->getFloat(gPropDrag);
+    *(int *)((char *)group + 0x900) = *(int *)((char *)group + 0x900) + 1;
 }
 #pragma cplusplus reset
 #pragma dont_inline off
