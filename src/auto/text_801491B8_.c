@@ -4242,7 +4242,7 @@ extern void notifyScoreOverlayUpdate(s32, s32);
 extern s32 fn_80160A90(void);
 extern f32 parseScaledTextNumber(void *, void *);
 extern void hudPrintFormatted(void *, s32, void *, ...);
-extern void fn_80147CEC(void *, s32, s32, f32);
+extern void interpolateHudEntry(void *, s32, s32, f32);
 extern void *fn_80013DF0(s32, f32);
 extern s32 fn_80013E1C(s32);
 extern void fn_80013EAC(s32, s32, s32);
@@ -4350,7 +4350,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
             maxv = lbl_80561648;
             maxv = (maxv <= diff) ? diff : maxv;
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
-            fn_80147CEC(buf40, r26, v344, smooth);
+            interpolateHudEntry(buf40, r26, v344, smooth);
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
             hudPrintFormatted((void *)r28, r27, getLocalizedText(strings + 0xC9C), smooth);

@@ -2130,7 +2130,7 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
     extern f32 lbl_80559D68, lbl_80559D70, lbl_80559D78;
     extern void *lbl_802F93C4[];
     extern void fn_801475D0(void *, const char *, void *, ...);
-    extern void fn_80147CEC(void *, s32, s32, f32);
+    extern void interpolateHudEntry(void *, s32, s32, f32);
     extern void fn_801474EC(void *, void *, ...);
     struct VStr { virtual void d0(); virtual void d1(); virtual void *get(const char *); };
     struct VStr2 { virtual void d0(); virtual void *lookup(const char *); };
@@ -2201,7 +2201,7 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
                 {
                     s32 r1 = (s32)((VStr2 *)*(void **)(a + 0x54))->lookup(base + 0x4A0);
                     s32 r2 = (s32)((VStr2 *)*(void **)(a + 0x54))->lookup(base + 0x4B4);
-                    fn_80147CEC(sp58, r1, r2, v26);
+                    interpolateHudEntry(sp58, r1, r2, v26);
                     fn_801474EC(sp58, &lbl_80559D70, *(f32 *)(a + 0x98));
                 }
             }
@@ -2230,7 +2230,7 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
                 {
                     s32 r1 = (s32)((VStr2 *)*(void **)(a + 0x54))->lookup(base + 0x4C8);
                     s32 r2 = (s32)((VStr2 *)*(void **)(a + 0x54))->lookup(base + 0x4DC);
-                    fn_80147CEC(sp38, r1, r2, v26);
+                    interpolateHudEntry(sp38, r1, r2, v26);
                     fn_801474EC(sp38, &lbl_80559D78, *(f32 *)(a + 0x9C));
                 }
             }

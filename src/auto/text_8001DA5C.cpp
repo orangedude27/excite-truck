@@ -62,7 +62,7 @@ extern "C" const char* getLocalizedText(const char*);
 extern "C" void fn_80147230(void*, const char*, ...);
 extern "C" void fn_801476C4(...);
 extern "C" s32 fn_80147C50(u32, u32, f32);
-extern "C" void fn_80147CEC(void*, void*, void*, f32);
+extern "C" void interpolateHudEntry(void*, void*, void*, f32);
 extern "C" void* getRegisteredObject(s32);
 extern "C" s32 GetRacerCount(void);
 extern "C" void fn_80232928(s32);
@@ -460,7 +460,7 @@ extern "C" s32 fn_8001E26C(s32 object, s32 deleteFlag) {
             f32 elapsed = ((sOverlayTime - slot[1]) - blend) / OVERLAY_FADE_TIME;
             blend = (blend < elapsed) ? blend : elapsed;
             blend = (blend > OVERLAY_ZERO) ? blend : OVERLAY_ZERO;
-            fn_80147CEC(&textData, textPane, endPane, OVERLAY_ZERO + blend * OVERLAY_ONE);
+            interpolateHudEntry(&textData, textPane, endPane, OVERLAY_ZERO + blend * OVERLAY_ONE);
             f32 pulse1 = ((f32(*)(void))overlayPulse)();
             u32 textColor = (u32)fn_80147C50(*(u32*)((u8*)textPane + 0x18), *(u32*)((u8*)endPane + 0x18), pulse1) & 0x00FFFFFF;
             textData.w18 = __rlwimi((int)textColor, playerIndex, 24, 0, 7);

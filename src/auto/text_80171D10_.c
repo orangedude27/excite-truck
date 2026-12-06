@@ -1997,7 +1997,7 @@ extern "C" void buildMessageEntry(void **table, int valueKey, int fallbackKey, c
         virtual void *get(int);
     };
     struct Pair { int b, c; };
-    extern void *fn_80147CEC(void *, void *, void *, double);
+    extern void *interpolateHudEntry(void *, void *, void *, double);
     extern void fn_80147230(void *, const char *, ...);
     extern void fn_801476C4(void *);
     extern void Abend_Panic(const char *, ...);
@@ -2012,7 +2012,7 @@ extern "C" void buildMessageEntry(void **table, int valueKey, int fallbackKey, c
     value = ((Dummy *)table)->get(valueKey);
     params = ((Dummy *)table)->get(fallbackKey);
     if (value != 0) {
-        fn_80147CEC(result, value, params, number);
+        interpolateHudEntry(result, value, params, number);
     } else {
         int *dst = (int *)result;
         int *src = (int *)params;
