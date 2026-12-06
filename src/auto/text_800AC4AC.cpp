@@ -13894,7 +13894,7 @@ fail:
 extern "C" s32 sdRegisterIntrCallback(s32 *, s32, s32 *);
 extern "C" u8 fn_800BA974(s32, u8 *, s32);
 extern "C" s32 sdIntrEvent2Callback(s32);
-extern "C" s32 lbl_8055DD60;
+extern "C" s32 sdIntrEventId;
 extern "C" const char lbl_8031B2B0[];
 /* Callback invoked for status bit 1: (re)registers the interrupt handler if needed,
  * lazily reads and stores a state byte, performs cleanup and user notification, then marks ready. */
@@ -13905,9 +13905,9 @@ extern "C" s32 sdIntrEvent1Callback(s32 status) {
         return 0;
 
     if (*(volatile s32 *)((u8 *)VFiPFSD_state + 8) != 0) {
-        lbl_8055DD60 = 2;
+        sdIntrEventId = 2;
         if (sdRegisterIntrCallback((s32 *)*(volatile s32 *)((u8 *)VFiPFSD_state + 8),
-                        (s32)sdIntrEvent2Callback, &lbl_8055DD60) != 0)
+                        (s32)sdIntrEvent2Callback, &sdIntrEventId) != 0)
             OSReport(lbl_8031B2B0);
     }
 
@@ -13941,8 +13941,8 @@ extern "C" s32 sdIntrEvent2Callback(s32 arg0) {
     *(volatile s32 *)(VFiPFSD_state + 0x10) = 0;
 
     if (*(volatile s32 *)(VFiPFSD_state + 8) != 0) {
-        lbl_8055DD60 = 1;
-        if (sdRegisterIntrCallback((s32 *)*(volatile s32 *)(VFiPFSD_state + 8), (s32)sdIntrEvent1Callback, &lbl_8055DD60) != 0)
+        sdIntrEventId = 1;
+        if (sdRegisterIntrCallback((s32 *)*(volatile s32 *)(VFiPFSD_state + 8), (s32)sdIntrEvent1Callback, &sdIntrEventId) != 0)
             OSReport(lbl_8031B2EC);
     }
 
@@ -13997,16 +13997,16 @@ extern "C" s32 fn_800BB3F4(s32);
                 return 0x15;
             }
             if (*(s32 *)(VFiPFSD_state + 0x10) != 0) {
-                lbl_8055DD60 = 2;
-                status = sdRegisterIntrCallback((s32 *)device, (s32)sdIntrEvent2Callback, &lbl_8055DD60);
+                sdIntrEventId = 2;
+                status = sdRegisterIntrCallback((s32 *)device, (s32)sdIntrEvent2Callback, &sdIntrEventId);
                 if (status != 0) {
                     OSReport(errorMessages + 0x130, status);
                     fn_800BBCB4(device);
                     return 0x15;
                 }
             } else {
-                lbl_8055DD60 = 1;
-                status = sdRegisterIntrCallback((s32 *)device, (s32)sdIntrEvent1Callback, &lbl_8055DD60);
+                sdIntrEventId = 1;
+                status = sdRegisterIntrCallback((s32 *)device, (s32)sdIntrEvent1Callback, &sdIntrEventId);
                 if (status != 0) {
                     OSReport(errorMessages + 0x130, status);
                     fn_800BBCB4(device);
