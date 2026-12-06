@@ -579,7 +579,6 @@ void fn_80230F6C(s32 *color) { *color = -0x35BC; }
 extern float fn_80230EF4(long);
 extern float lbl_80563610, lbl_80563614, lbl_80563658, lbl_80563664, lbl_80563668, lbl_8056366C;
 #pragma dont_inline on
-/* Computes a clamped/scaled byte value and a clamped float output from fn_80230EF4(arg3) using constant factors, stores the byte in *outByte and the float in *outFloat, then calls fn_80230F6C(arg2). */
 /* Compute the selected-item highlight pulse: a fading alpha byte (255→0) and a 0..0.4 scale float from the time phase fn_80230EF4(mode), then reset the color field at colorOut. */ void computeHighlightPulse(signed char *outByte, float *outFloat, long colorOut, long mode) {
     float inputValue;
     float clamped;
