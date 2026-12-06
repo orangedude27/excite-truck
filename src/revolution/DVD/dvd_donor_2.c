@@ -861,7 +861,7 @@ static void stateCheckID2(DVDCommandBlock* block) {
                cbForStateCheckID2);
 }
 
-static void cbForStateCheckID1(u32 intType) {
+/* DVD interrupt callback while reading the disc ID: handles timeout/security-error/device-error interrupts, otherwise flags a wrong disc and stops the motor. */ static void cbForStateCheckID1(u32 intType) {
     StampIntType(intType);
 
     if (intType == DVD_INTTYPE_TIME) {
