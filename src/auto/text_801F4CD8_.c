@@ -1251,7 +1251,7 @@ extern void fn_801F602C(void *, int, int, int, int);
 extern char lbl_8033ADF8[];
 __declspec(section ".sdata") extern char gPropAnchor[];
 __declspec(section ".sdata") extern char gPropGravity[];
-__declspec(section ".sdata") extern char lbl_8055B1B0[];
+__declspec(section ".sdata") extern char gPropWind[];
 __declspec(section ".sdata") extern char lbl_8055B1B8[];
 extern float gGravityAccel;
 typedef float (*Getter)(void *, const char *);
@@ -1276,7 +1276,7 @@ extern "C" void addUniformFabric(void *self, int argA, int argB, void *sourceObj
     *(int *)(slotBase + 0x34) = flags;
     slotBase[0x38] = 1;
     *(float *)(slotBase + 0x3C) = gGravityAccel * obj->d9(gPropGravity);
-    *(float *)(slotBase + 0x40) = obj->d9(lbl_8055B1B0);
+    *(float *)(slotBase + 0x40) = obj->d9(gPropWind);
     *(float *)(slotBase + 0x44) = obj->d9(lbl_8055B1B8);
     *(int *)((char *)self + 0x900) = *(int *)((char *)self + 0x900) + 1;
 }
@@ -1385,7 +1385,7 @@ extern int getPropertyFlags(void *);
     entry[0x38] = 1;
     *(float *)(entry + 0x3C) =
         gGravityAccel * ((DummyDispatch *)source)->getFloat(gPropGravity);
-    *(float *)(entry + 0x40) = ((DummyDispatch *)source)->getFloat(lbl_8055B1B0);
+    *(float *)(entry + 0x40) = ((DummyDispatch *)source)->getFloat(gPropWind);
     *(float *)(entry + 0x44) = ((DummyDispatch *)source)->getFloat(lbl_8055B1B8);
     windVec = ((DummyDispatch *)source)->getVector(lbl_8033AE48);
     *(float *)(entry + 0x48) = windVec.x;
@@ -1478,7 +1478,7 @@ void fn_801F7220(void *arg0) {
 
 __declspec(section ".sdata") extern char gPropAnchor[];
 __declspec(section ".sdata") extern char gPropGravity[];
-__declspec(section ".sdata") extern char lbl_8055B1B0[];
+__declspec(section ".sdata") extern char gPropWind[];
 __declspec(section ".sdata") extern char lbl_8055B1B8[];
 __declspec(section ".sdata") extern char lbl_8055B1C0[];
 #pragma cplusplus on
@@ -1509,7 +1509,7 @@ extern "C" void addManualFabric(void *table, void *obj, void *context) {
     *(int *)(entry + 0x34) = -1;
     entry[0x38] = 1;
     *(float *)(entry + 0x3C) = gGravityAccel * fabric->d9(gPropGravity);
-    *(float *)(entry + 0x40) = fabric->d9(lbl_8055B1B0);
+    *(float *)(entry + 0x40) = fabric->d9(gPropWind);
     *(float *)(entry + 0x44) = fabric->d9(lbl_8055B1B8);
     *(int *)((char *)table + 0x120) = *(int *)((char *)table + 0x120) + 1;
 }
