@@ -1357,7 +1357,7 @@ extern "C" void fn_801FE7E8(void *spawners) {
 }
 #pragma scheduling reset
 extern const char sPoolKey[5];
-extern const char lbl_8055B3D0[6];
+extern const char sStartKey[6];
 extern const char lbl_8055B3D8[7];
 extern "C" void* fn_802AE414(int);
 extern "C" char* strncpy(char*, const char*, unsigned long);
@@ -1396,7 +1396,7 @@ extern "C" int fillPathSpawnEntry(void *unused, void *outRec) {
     }
     strncpy((char *)outRec + 4, obj->getName(sPoolKey), 0x10);
     *((char *)outRec + 0x13) = 0;
-    *(unsigned short *)((char *)outRec + 0x14) = obj->getUshort(lbl_8055B3D0, strA);
+    *(unsigned short *)((char *)outRec + 0x14) = obj->getUshort(sStartKey, strA);
     *(unsigned short *)((char *)outRec + 0x16) = obj->getUshort(lbl_8055B3D8, strB);
     if (*(unsigned short *)((char *)outRec + 0x14) == 1) {
         float val;
