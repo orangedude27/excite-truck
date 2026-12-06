@@ -1864,10 +1864,8 @@ void fn_801FF644(void* arg0, void* arg1) {
 extern "C" void* s_dronePoolTable;
 /* Install the global object-pool table and zero its registered-pool count at +0x4C0. */
 void fn_801FF6A4(void* poolTable) {
-#define s_objectPoolTable s_dronePoolTable
-    s_objectPoolTable = poolTable;
+    s_dronePoolTable = poolTable;
     *(int*)((char*)poolTable + 0x4C0) = 0;
-#undef s_objectPoolTable
 }
 
 extern "C" void* fn_801FF6B4(void* pool, int shouldFree) {
