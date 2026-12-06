@@ -187,7 +187,7 @@ typedef struct NearObject {
 #pragma use_lmw_stmw off
 /* Per-frame water callback: fn_8029C1C4 registers it with fn_80287B38 and
    fn_802887EC runs it over the sorted list of objects near the players
-   (arg0 = the NearObject array, arg1 = its count).  Every object that is
+       (records = the NearObject array, recordCount = its count).  Every object that is
    close enough (distance < 2500.0), moving fast enough (speed at +0x50 > 2.5)
    and still flagged is reported to each 3D water pool (waterPools,
    numWaterPools of them) and to each shallow water area (shallowWaterAreas,
