@@ -24803,17 +24803,6 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
 extern "C" void fn_800CF3EC(void *);
 extern "C" void fn_800D1204(void *, f32);
 extern "C" void fn_800D120C(void *, void *, s32);
-
-static inline s32 findGroupAnimator_800CAB04(s32 pane, s32 anm) {
-    s32 *p = lbl_802F4588;
-    for (s32 i = 0; i < 74; i++, p += 2) {
-        if (pane == p[0] && anm == p[1]) {
-            return i;
-        }
-    }
-    return -1;
-}
-
 #pragma push
 #pragma dont_inline on
 extern "C" void fn_800CAB04(void *arg0, s32 arg1) {
