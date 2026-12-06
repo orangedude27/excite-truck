@@ -729,21 +729,6 @@ void fn_8017E388(void *out) {
     m[8] = one; m[9] = zero; m[10] = zero; m[11] = zero;
 }
 
-typedef struct KeyCtx_8017E3C4 {
-    float *q;
-    float t;
-    int unk;
-} KeyCtx_8017E3C4;
-
-static inline void advanceKeyCtx_8017E3C4(KeyCtx_8017E3C4 *kc, float t)
-{
-    while (t > kc->q[6])
-    {
-        t -= kc->q[6];
-        kc->q = *((float **) (((char *) kc->q) + 0x14));
-    }
-}
-
 #pragma processor 750
 #pragma paired_single off
 void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
