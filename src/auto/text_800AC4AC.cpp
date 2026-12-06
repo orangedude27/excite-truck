@@ -11610,40 +11610,44 @@ static inline s32 CacheKeyFind(s32 key) {
 #pragma unroll 1
 extern "C" s32 fn_800B6200(void *arg0, void *arg1) {
     s32 key;
-    s32 i, j, found;
-    CacheSlot *slots;
-    CacheKey *cache;
-    if ((*(u16 *)((u8 *)arg0 + 0x1F8C) & 8) == 0) return 9;
+    u32 i;
+    s32 found;
+    VFiPFVolume *vol = (VFiPFVolume *)arg0;
+    if ((vol->flags & 8) == 0) return 9;
     vfLockAcquire((u8 *)vfManagerBlock + 0x64);
     ((void (*)(s32 *))fn_800B78F0)(&key);
-    slots = (CacheSlot *)((u8 *)arg0 + 0x1654);
     for (i = 1; i < 4; i++) {
-        if ((slots[i].flag & 1) && slots[i].key == key) {
-            *(CacheSlotData *)arg1 = slots[i].data;
+        if ((vol->cache[i].flag & 1) && key == vol->cache[i].key) {
+            memcpy(arg1, &vol->cache[i].data, sizeof(CacheSlotData));
             break;
         }
     }
     if (i == 4) {
-        found = 0;
-        cache = (CacheKey *)((u8 *)vfManagerBlock + 0x88);
-        for (j = 0; j < 3; j++) {
-            cache[j].flag &= 1;
-            if (cache[j].flag && cache[j].key == key) {
-                found = 1;
-                break;
+        s32 k = key;
+        s32 *e = vfManagerBlock;
+        e[0x22] &= 1;
+        if (e[0x22] && k == e[0x23]) found = 1;
+        else {
+            e += 4;
+            e[0x20] &= 1;
+            if (e[0x20] && k == e[0x21]) found = 1;
+            else {
+                e[0x22] &= 1;
+                if (e[0x22] && k == e[0x23]) found = 1;
+                else found = 0;
             }
         }
         if (found) {
             for (i = 1; i < 4; i++) {
-                if ((slots[i].flag & 1) == 0) {
-                    slots[i].flag |= 1;
-                    slots[i].key = key;
-                    *(CacheSlotData *)arg1 = slots[i].data;
+                if ((vol->cache[i].flag & 1) == 0) {
+                    vol->cache[i].flag |= 1;
+                    vol->cache[i].key = key;
+                    memcpy(arg1, &vol->cache[i].data, sizeof(CacheSlotData));
                     break;
                 }
             }
         } else {
-            *(CacheSlotData *)arg1 = slots[0].data;
+            memcpy(arg1, &vol->cache[0].data, sizeof(CacheSlotData));
         }
     }
     vfLockRelease((u8 *)vfManagerBlock + 0x64);
@@ -18098,48 +18102,62 @@ extern "C" void fn_800C280C(s32 *a0, s32 *a1, s32 *o2, s32 *o3) {
     o3[-512] = q8 - a1[9];
 }
 
-extern "C" void fn_800C2A88(volatile s32 *a, volatile s32 *b, volatile s32 *c, volatile s32 *d) {
-    s32 n0 = -a[0]; c[0] = b[0]; d[0] = n0 + b[17];
-    s32 n1 = -a[1]; c[64] = b[1]; d[-64] = n1 + b[16];
-    s32 n2 = -a[2]; c[128] = b[2]; d[-128] = n2 + b[15];
-    s32 n3 = -a[3]; c[192] = b[3]; d[-192] = n3 + b[14];
-    s32 n4 = -a[4]; c[256] = b[4]; d[-256] = n4 + b[13];
-    s32 n5 = -a[5]; c[320] = b[5]; d[-320] = n5 + b[12];
-
-    volatile const s32 *k = lbl_8031D700;
-    s32 value, coefficient0, coefficient1;
-    s32 result, reverse;
-    s64 product;
-
-    coefficient0 = *k++;
-    value = a[6];
-    coefficient1 = *k++;
-    product = (s64)value * coefficient0;
-    result = (s32)(product >> 20);
-    c[384] = b[6] + result;
-    product = (s64)value * coefficient1;
-    reverse = (s32)(product >> 20);
-    d[-384] = b[11] + reverse;
-
-    value = a[7];
-    coefficient0 = *k++;
-    coefficient1 = *k++;
-    product = (s64)value * coefficient0;
-    result = (s32)(product >> 20);
-    c[448] = b[7] + result;
-    product = (s64)value * coefficient1;
-    reverse = (s32)(product >> 20);
-    d[-448] = b[10] + reverse;
-
-    value = a[8];
-    coefficient0 = *k++;
-    coefficient1 = *k++;
-    product = (s64)value * coefficient0;
-    result = (s32)(product >> 20);
-    c[512] = b[8] + result;
-    product = (s64)value * coefficient1;
-    reverse = (s32)(product >> 20);
-    d[-512] = b[9] + reverse;
+extern "C" void fn_800C2A88(volatile s32 *a, volatile s32 *b, volatile s32 *c, volatile s32 *d)
+{
+  s32 n0 = -a[0];
+  c[0] = b[0];
+  d[0] = n0 + b[17];
+  s32 n1 = -a[1];
+  c[64] = b[1];
+  d[-64] = n1 + b[16];
+  s32 n2 = -a[2];
+  c[128] = b[2];
+  d[-128] = n2 + b[15];
+  s32 n3 = -a[3];
+  c[192] = b[3];
+  d[-192] = n3 + b[14];
+  s32 n4 = -a[4];
+  c[256] = b[4];
+  d[-256] = n4 + b[13];
+  s32 n5 = -a[5];
+  c[320] = b[5];
+  d[-320] = n5 + b[12];
+  volatile const s32 *k = lbl_8031D700;
+  s32 value;
+  s32 __repair_value_1;
+  s32 coefficient0;
+  char coefficient1;
+  s32 __repair_coefficient1_1;
+  s32 result;
+  s32 reverse;
+  s64 product;
+  coefficient0 = *(k++);
+  coefficient1 = *(k++);
+  value = a[6];
+  product = ((s64) value) * coefficient0;
+  result = (s32) (product >> 20);
+  c[384] = result + b[6];
+  product = ((s64) value) * coefficient1;
+  reverse = (s32) (product >> 20);
+  d[-384] = b[11] + reverse;
+  __repair_value_1 = a[7];
+  coefficient0 = *(k++);
+  __repair_coefficient1_1 = *(k++);
+  product = ((s64) __repair_value_1) * coefficient0;
+  result = (s32) (product >> 20);
+  c[448] = b[7] + result;
+  product = ((s64) __repair_value_1) * __repair_coefficient1_1;
+  reverse = (s32) (product >> 20);
+  d[-448] = b[10] + reverse;
+  value = a[8];
+  coefficient0 = *(k++);
+  coefficient1 = *(k++);
+  product = ((s64) value) * coefficient0;
+  result = (s32) (product >> 20);
+  c[512] = b[8] + result;
+  product = ((s64) value) * coefficient1;
+  ;
+  d[-512] = b[9] + ((s32) (product >> 20));
 }
 
 union PtrU32 { u32 i; s32 *p; };
@@ -23617,8 +23635,10 @@ extern "C" u8 lbl_8031D840[];
 #define AXFXSetHooks AXFXSetHooks_8009CDB0
 #define AXFXGetHooks AXGetAuxACallback_8009CDBC
 
-/* Takes over the AX Aux A bus with its own AXFX high-quality reverb.  Fields
- * of this object:
+/* Takes over the AX Aux A bus with its own AXFX high-quality reverb: saves the track
+ * CC masks, the AXFX allocation hooks and the Aux A callback it replaces, builds a
+ * default REVERBHI in this object and registers its mixing callback.
+ * Fields of this object:
  *   +0x004 sound system; its +0x14 is a callback run with (0, 0) before and
  *          (1, 0) after the reverb is rebuilt
  *   +0x0AC sound mode; 3 = no reverb here, leave AX as it is
@@ -23629,13 +23649,13 @@ extern "C" u8 lbl_8031D840[];
  * The saved values are what a later shutdown puts back. */
 extern "C" void initAuxAReverb(void *arg0) {
     u8 *self = (u8 *)arg0;
-    void *system;
-    void (*notify)(s32, s32);
-    f32 mix, coloration, reverbTime, zero;
+    void *soundSystem;
+    void (*systemNotify)(s32, s32);
+    f32 mix, coloration, decayTime, zeroLevel;
     if (*(s32 *)(self + 0xAC) == 3) return;
-    system = *(void **)(self + 4);
-    notify = *(void (**)(s32, s32))((u8 *)system + 0x14);
-    if (notify != 0) notify(0, 0);
+    soundSystem = *(void **)(self + 4);
+    systemNotify = *(void (**)(s32, s32))((u8 *)soundSystem + 0x14);
+    if (systemNotify != 0) systemNotify(0, 0);
     *(s16 *)(self + 0x5D8) = TRKGetCCMask1();
     *(s16 *)(self + 0x5DA) = TRKGetCCMask2();
     *(s16 *)(self + 0x5DC) = fn_80031C84();
@@ -23643,15 +23663,15 @@ extern "C" void initAuxAReverb(void *arg0) {
     AXGetAuxACallback(self + 0x748, self + 0x74C);
     /* the reverb's delay lines come from the game's sound allocator */
     AXFXSetHooks((void *)fn_800C64DC, (void *)fn_800C64E8);
-    zero = lbl_80560DC8;       /* 0.0f */
-    reverbTime = lbl_80560DF0; /* 2.5s */
+    zeroLevel = lbl_80560DC8;  /* 0.0f */
+    decayTime = lbl_80560DF0;  /* 2.5s */
     coloration = lbl_80560DF4; /* 0.5f */
     mix = lbl_80560DCC;        /* 1.0f */
-    ((AXFX_REVERBHI *)(self + 0x5E8))->preDelay = zero;
-    ((AXFX_REVERBHI *)(self + 0x5E8))->time = reverbTime;
+    ((AXFX_REVERBHI *)(self + 0x5E8))->preDelay = zeroLevel;
+    ((AXFX_REVERBHI *)(self + 0x5E8))->time = decayTime;
     ((AXFX_REVERBHI *)(self + 0x5E8))->coloration = coloration;
-    ((AXFX_REVERBHI *)(self + 0x5E8))->damping = zero;
-    ((AXFX_REVERBHI *)(self + 0x5E8))->crosstalk = zero;
+    ((AXFX_REVERBHI *)(self + 0x5E8))->damping = zeroLevel;
+    ((AXFX_REVERBHI *)(self + 0x5E8))->crosstalk = zeroLevel;
     ((AXFX_REVERBHI *)(self + 0x5E8))->mix = mix;
     AXFXReverbHiInit((AXFX_REVERBHI *)(self + 0x5E8));
     /* fn_8009BFBC is the AXFXReverbHiCallback() stub: it tail-calls
@@ -23660,9 +23680,9 @@ extern "C" void initAuxAReverb(void *arg0) {
     fn_80031C8C(0x8000);
     TRKSetCCMask2(0);
     fn_80031C9C(0);
-    system = *(void **)(self + 4);
-    notify = *(void (**)(s32, s32))((u8 *)system + 0x14);
-    if (notify != 0) notify(1, 0);
+    soundSystem = *(void **)(self + 4);
+    systemNotify = *(void (**)(s32, s32))((u8 *)soundSystem + 0x14);
+    if (systemNotify != 0) systemNotify(1, 0);
     self[0x8E] = 1;
 }
 
