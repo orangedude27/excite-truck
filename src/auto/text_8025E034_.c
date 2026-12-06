@@ -60,6 +60,9 @@ extern char lbl_80345A1C[];
 extern void* ArtSetGet(const char*);
 extern void fn_80235380(void*, void*);
 extern void fn_80128668(void*);
+extern void *operatorNew(int, const char *);
+extern void *lbl_8055F2E4;
+extern int lbl_8055F2E8;
 extern int fn_80012810(void);
 extern void fn_80012794(void);
 extern void fn_80012790(int);
@@ -808,245 +811,174 @@ extern void *fn_80016510(int);
 extern int stricmp(const char *, const char *);
 extern "C" void fn_8025F46C(void *arg0)
 {
-    struct Item {
-        virtual void *v0();
-        virtual void *v4();
-        virtual void *v8();
-        virtual char *name();
-        virtual void *v10();
-        virtual void *v14();
-        virtual int count();
-        virtual Item *sub(int);
-        virtual void *obj();
+    typedef SeqObj Obj;
+    struct SeqObjPlain {
+        virtual int v8();
+        virtual int vC();
+        virtual int v10();
+        virtual int v14();
+        virtual int v18();
+        virtual char *get2Plain();
     };
-    struct ItemPlain {
-        virtual void *v0();
-        virtual void *v4();
-        virtual void *v8();
-        virtual char *name();
-        virtual void *v10();
-        virtual void *v14();
-        virtual int count();
-        virtual char *sub();
+    struct NameEntry { char name[0x38]; };
+    struct NameTable {
+        NameEntry *entries;
+        int count;
+        int find(const char *s) {
+            for (int idx = 0; idx < count; idx++) {
+                if (stricmp(entries[idx].name, s) == 0) {
+                    return idx;
+                }
+            }
+            return -1;
+        }
     };
-    struct Elem {
-        virtual void *s0();
-        virtual void *s4();
-        virtual void *s8();
-        virtual void *sC();
-        virtual void *s10();
-        virtual void *s14();
-        virtual void *s18();
-        virtual void *s1C();
-        virtual void *s20();
-        virtual int test();
-    };
-    struct List {
-        virtual void *v0();
-        virtual void *v4();
-        virtual void *v8();
-        virtual int count();
-        virtual Item *get(int);
-    };
-    struct ElemList {
-        virtual void *v0();
-        virtual void *v4();
-        virtual void *v8();
-        virtual int count();
-        virtual Elem *get(int);
-    };
-    struct Slot {
-        char pad[0x18];
-        void *table;
-        int index;
+    struct Obj300 {
+        char pad0[0x18];
+        NameTable *table;
+        int foundIdx;
         int field20;
-        unsigned char flag24;
+        unsigned char field24;
         unsigned char flag25;
+        unsigned char pad26[2];
         int field28;
+        void set(const int *info) {
+            field20 = info[1];
+            field24 = *(unsigned char *)&info[2];
+            char *key = (char *)fn_80016510(info[0]);
+            foundIdx = table->find(key + 0x2C);
+            field28 = *(int *)((key + 0x64) + (field20 * 4));
+        }
     };
-    unsigned char *base = (unsigned char *) arg0;
-    unsigned char *walk;
-    unsigned char *recPtr;
-    Item *item;
-    Item *o1;
-    char *src;
-    char *dest1;
-    char *dest2;
-    char *dest3;
-    char *chosen;
-    char *key;
-    char *arr;
-    Slot *slot;
-    void *table;
-    int i;
-    int cnt;
-    int sel;
-    int found;
-    int off;
-    int idx;
+    struct DbgCtx {
+        Obj *list;
+        Obj *seq[3];
+        int cur;
+        void *heap;
+        struct { char name[0x20]; int state; } rows[6];
+        struct { char a[0x20]; char b[0x20]; char c[0x14]; int sel; } sub[6];
+        Obj300 *objs[6];
+    };
     char buf0[0x24];
     char buf1[0x24];
     char buf2[0x24];
-    int tmpBuf[3];
-    int outBuf[3];
+    int tmpArr[3];
+    int outArr[3];
+    int cnt;
+    int found;
+    char c;
 
-    memset(base + 0x18, 0, 0xD8);
-    memset(base + 0xF0, 0, 0x210);
-    {
-        unsigned char *row = base + 0x18;
-        unsigned char *state = base;
-        for (i = 0; i < (((cnt = ((List *) *(void **) base)->count()) >= 6) ? 6 : cnt); i++) {
-            char *q;
-            char *p;
-            int k;
-            item = ((List *) *(void **) base)->get(i);
-            src = item->name();
-            p = (char *) row;
-            q = src;
-            k = 0x20;
-            for (;;) {
-                char c;
-                if (--k <= 0) {
-                    *--p = 0;
-                    break;
-                }
-                c = *q++;
-                *p++ = c;
-                if (c == 0) break;
+    memset((char *)arg0 + 0x18, 0, 0xD8);
+    memset((char *)arg0 + 0xF0, 0, 0x210);
+
+    for (int i = 0; i < (((cnt = ((DbgCtx *)arg0)->list->vC()) >= 6) ? 6 : cnt); i++) {
+        char *src = (char *)((DbgCtx *)arg0)->list->get(i)->vC();
+        int temp = 0x20;
+        char *q = ((DbgCtx *)arg0)->rows[i].name;
+        goto copyNameByte;
+        do {
+            if (--temp <= 0) {
+                q[-1] = 0;
+                break;
             }
-            *(int *) (state + 0x38) = (i == *(int *) (base + 0x10)) ? 6 : 7;
-            row += 0x24;
-            state += 0x24;
+        copyNameByte:
+            c = *src++;
+            *q++ = c;
+        } while (c != 0);
+        ((DbgCtx *)arg0)->rows[i].state = (i == ((DbgCtx *)arg0)->cur) ? 6 : 7;
+    }
+
+    found = 0;
+    for (int ii = 0; ii < 3; ii++) {
+        if (((DbgCtx *)arg0)->seq[ii]->vC() > ((DbgCtx *)arg0)->cur) {
+            if (((DbgCtx *)arg0)->seq[ii]->get(((DbgCtx *)arg0)->cur)->test() != 0) {
+                found = 1;
+            }
         }
     }
-    {
-        unsigned char *seqPtr = base;
-        found = 0;
-        for (i = 0; i < 3; i++) {
-            if (((ElemList *) *(void **) (seqPtr + 4))->count() > *(int *) (base + 0x10)) {
-                if (((ElemList *) *(void **) (seqPtr + 4))->get(*(int *) (base + 0x10))->test() != 0) {
-                    found = 1;
-                }
-            }
-            seqPtr += 4;
-        }
+
+    for (int j = 0; j < 6; j++) {
+        ((DbgCtx *)arg0)->objs[j]->flag25 = 0;
     }
-    *((unsigned char *) (*(void **) (base + 0x300)) + 0x25) = 0;
-    *((unsigned char *) (*(void **) (base + 0x304)) + 0x25) = 0;
-    *((unsigned char *) (*(void **) (base + 0x308)) + 0x25) = 0;
-    *((unsigned char *) (*(void **) (base + 0x30C)) + 0x25) = 0;
-    *((unsigned char *) (*(void **) (base + 0x310)) + 0x25) = 0;
-    *((unsigned char *) (*(void **) (base + 0x314)) + 0x25) = 0;
+
     if (!found) return;
-    item = ((List *) *(void **) base)->get(*(int *) (base + 0x10));
-    walk = base;
-    recPtr = base;
-    dest1 = (char *) (base + 0xF0);
-    dest2 = (char *) (base + 0x110);
-    dest3 = (char *) (base + 0x130);
-    for (i = 0; i < (((cnt = item->count()) >= 6) ? 6 : cnt); i++) {
-        char *q;
-        char *p;
-        int k;
-        o1 = item->sub(i);
-        src = o1->name();
-        p = dest1;
-        q = src;
-        k = 0x20;
-        for (;;) {
-            char c;
-            if (--k <= 0) {
-                *--p = 0;
+
+    Obj *item = ((DbgCtx *)arg0)->list->get(((DbgCtx *)arg0)->cur);
+    for (int i = 0; i < (((cnt = item->cnt2()) >= 6) ? 6 : cnt); i++) {
+        Obj *o1 = item->get2(i);
+        char *src = (char *)o1->vC();
+        int n = 0x20;
+        char *q = ((DbgCtx *)arg0)->sub[i].a;
+        goto copyFirstDetailByte;
+        do {
+            if (--n <= 0) {
+                q[-1] = 0;
                 break;
             }
-            c = *q++;
-            *p++ = c;
-            if (c == 0) break;
-        }
-        src = ((ItemPlain *) o1)->sub();
-        p = dest2;
-        q = src;
-        k = 0x20;
-        for (;;) {
-            char c;
-            if (--k <= 0) {
-                *--p = 0;
+        copyFirstDetailByte:
+            c = *src++;
+            *q++ = c;
+        } while (c != 0);
+
+        src = ((SeqObjPlain *)o1)->get2Plain();
+        n = 0x20;
+        q = ((DbgCtx *)arg0)->sub[i].b;
+        goto copySecondDetailByte;
+        do {
+            if (--n <= 0) {
+                q[-1] = 0;
                 break;
             }
-            c = *q++;
-            *p++ = c;
-            if (c == 0) break;
-        }
-        {
-            void *tmp = o1->obj();
-            fn_8001BC38(buf0, fn_8000DA10(tmp), (void *) 0x20507, tmp, 0);
-        }
-        {
-            void *tmp = o1->obj();
-            fn_8001BC38(buf1, fn_8000DA10(tmp), (void *) 0x20507, tmp, 1);
-        }
-        {
-            void *tmp = o1->obj();
-            fn_8001BC38(buf2, fn_8000DA10(tmp), (void *) 0x20507, tmp, 2);
-        }
-        *((unsigned char *) (*(void **) (walk + 0x300)) + 0x25) = 1;
+        copySecondDetailByte:
+            c = *src++;
+            *q++ = c;
+        } while (c != 0);
+
+        int t;
+        t = o1->v20();
+        fn_8001BC38(buf0, fn_8000DA10((void *)t), (void *)0x20507, (void *)t, 0);
+        t = o1->v20();
+        fn_8001BC38(buf1, fn_8000DA10((void *)t), (void *)0x20507, (void *)t, 1);
+        t = o1->v20();
+        fn_8001BC38(buf2, fn_8000DA10((void *)t), (void *)0x20507, (void *)t, 2);
+
+        ((DbgCtx *)arg0)->objs[i]->flag25 = 1;
         if (fn_8001BD6C(buf0, buf1) != 0) {
             if (fn_8001BD6C(buf0, buf2) != 0) {
-                fn_8001BD38(buf0, dest3, 0x14);
-                *(int *) (recPtr + 0x144) = 0;
+                fn_8001BD38(buf0, ((DbgCtx *)arg0)->sub[i].c, 0x14);
+                ((DbgCtx *)arg0)->sub[i].sel = 0;
             } else if (statValueIsSet(buf2) != 0) {
-                fn_8001BD38(buf2, dest3, 0x14);
-                *(int *) (recPtr + 0x144) = 2;
-            } else {
-                formatTenthsTime(dest3, 0x14, -lbl_80558DC0[0]);
-                *(int *) (recPtr + 0x144) = 0;
+                fn_8001BD38(buf2, ((DbgCtx *)arg0)->sub[i].c, 0x14);
+                ((DbgCtx *)arg0)->sub[i].sel = 2;
             }
         } else if (fn_8001BD6C(buf1, buf2) != 0) {
-            fn_8001BD38(buf1, dest3, 0x14);
-            *(int *) (recPtr + 0x144) = 1;
+            fn_8001BD38(buf1, ((DbgCtx *)arg0)->sub[i].c, 0x14);
+            ((DbgCtx *)arg0)->sub[i].sel = 1;
         } else if (statValueIsSet(buf2) != 0) {
-            fn_8001BD38(buf2, dest3, 0x14);
-            *(int *) (recPtr + 0x144) = 2;
+            fn_8001BD38(buf2, ((DbgCtx *)arg0)->sub[i].c, 0x14);
+            ((DbgCtx *)arg0)->sub[i].sel = 2;
         } else {
-            formatTenthsTime(dest3, 0x14, -lbl_80558DC0[0]);
-            *(int *) (recPtr + 0x144) = 0;
+            formatTenthsTime(((DbgCtx *)arg0)->sub[i].c, 0x14, -lbl_80558DC0[0]);
+            ((DbgCtx *)arg0)->sub[i].sel = 0;
+            ((DbgCtx *)arg0)->objs[i]->flag25 = 0;
         }
-        *((unsigned char *) (*(void **) (walk + 0x300)) + 0x25) = 0;
-        if (*((unsigned char *) (*(void **) (walk + 0x300)) + 0x25) == 0) goto next_iter;
-        sel = *(int *) (recPtr + 0x144);
-        chosen = 0;
-        if (sel == 0) chosen = buf0;
-        else if (sel == 1) chosen = buf1;
-        else if (sel == 2) chosen = buf2;
-        fn_8001BD54(outBuf, chosen);
-        tmpBuf[0] = outBuf[0];
-        tmpBuf[1] = outBuf[1];
-        tmpBuf[2] = outBuf[2];
-        slot = (Slot *) *(void **) (walk + 0x300);
-        slot->field20 = tmpBuf[1];
-        slot->flag24 = (unsigned char) tmpBuf[2];
-        key = (char *) fn_80016510(outBuf[0]);
-        table = slot->table;
-        arr = *(char **) table;
-        off = 0;
-        idx = 0;
-        for (;;) {
-            if (stricmp(arr + off, key + 0x2C) == 0) break;
-            off += 0x38;
-            idx++;
-            if (idx >= *(int *) ((char *) table + 4)) {
-                idx = -1;
-                break;
+
+        if (((DbgCtx *)arg0)->objs[i]->flag25 != 0) {
+            char *chosen = 0;
+            int sel = ((DbgCtx *)arg0)->sub[i].sel;
+            if (sel == 0) {
+                chosen = buf0;
+            } else if (sel == 1) {
+                chosen = buf1;
+            } else if (sel == 2) {
+                chosen = buf2;
             }
+            fn_8001BD54(outArr, chosen);
+            tmpArr[0] = outArr[0];
+            tmpArr[1] = outArr[1];
+            tmpArr[2] = outArr[2];
+            ((DbgCtx *)arg0)->objs[i]->set(tmpArr);
         }
-        slot->index = idx;
-        slot->field28 = *(int *) (key + slot->field20 * 4 + 0x64);
-    next_iter:
-        dest1 += 0x58;
-        dest2 += 0x58;
-        walk += 4;
-        dest3 += 0x58;
-        recPtr += 0x58;
     }
 }
 void fn_8025F9B8(void* seqObj, int heap) {
