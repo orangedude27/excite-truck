@@ -184,9 +184,9 @@ extern "C" float getInterpolatedElement(void *arg0, int arg1, int arg2, float ar
    difficultyPrefixes = {"easy_", "medium_", "hard_"}. */
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void getContestSkillSpeed(float *skill_speed, int *entry) {
-    /* AI skill and speed for one opponent: skill_speed[0] = skill_range and
-     * skill_speed[1] = speed_factor, read from the contest/event tables.
+extern "C" void getContestSkillSpeed(float *skillSpeed, int *entry) {
+    /* AI skill and speed for one opponent: skillSpeed[0] = skill_range and
+     * skillSpeed[1] = speed_factor, read from the contest/event tables.
      *
      * entry[0] indexes the scene records (getContestSlotEntry, 0x28 bytes each); the id
      * at +4 of that record picks an event record (getEveRecord, 0x84 or 0x88
@@ -201,24 +201,26 @@ extern "C" void getContestSkillSpeed(float *skill_speed, int *entry) {
      * contest" warning.  Then, unless the fn_8027AA48 mode flag is set, the
      * stage-scaled "srd" and "sfd" adjustments (skill-range and speed-factor
      * deltas, 0.0 when the contest table has none) are added on. */
-     char *strings = lbl_8032C1A0;
-    void *contest_rec = getContestSlotEntry(*entry);
-    void *event_rec = getEveRecord(*(int *)((char *)contest_rec + 4));
+    char *strings = lbl_8032C1A0;
+    void *contestRecord = getContestSlotEntry(*entry);
+    void *eventRecord = getEveRecord(*(int *)((char *)contestRecord + 4));
 
-    if (((int (*)(float *, void *, void *))readPlainSkillSpeed)(skill_speed, *(void **)((char *)contest_rec + 0x20), strings + AI_STR_CONTEST_TABLE) == 0 &&
-        ((int (*)(float *, void *, void *))readPlainSkillSpeed)(skill_speed, *(void **)((char *)event_rec + 0x80), strings + AI_STR_EVE_TABLE) == 0 && readInterpolatedSkillSpeed(skill_speed, *(void **)((char *)contest_rec + 0x20), entry, strings + AI_STR_CONTEST_TABLE) == 0 && readInterpolatedSkillSpeed(skill_speed, *(void **)((char *)event_rec + 0x80), entry, strings + AI_STR_EVE_TABLE) == 0) {
+    if (((int (*)(float *, void *, void *))readPlainSkillSpeed)(skillSpeed, *(void **)((char *)contestRecord + 0x20), strings + AI_STR_CONTEST_TABLE) == 0 &&
+        ((int (*)(float *, void *, void *))readPlainSkillSpeed)(skillSpeed, *(void **)((char *)eventRecord + 0x80), strings + AI_STR_EVE_TABLE) == 0 &&
+        readInterpolatedSkillSpeed(skillSpeed, *(void **)((char *)contestRecord + 0x20), entry, strings + AI_STR_CONTEST_TABLE) == 0 &&
+        readInterpolatedSkillSpeed(skillSpeed, *(void **)((char *)eventRecord + 0x80), entry, strings + AI_STR_EVE_TABLE) == 0) {
         float factor;
         float range;
         range = defaultSkillRange;
         factor = defaultSpeedFactor;
-        skill_speed[0] = range;
-        skill_speed[1] = factor;
+        skillSpeed[0] = range;
+        skillSpeed[1] = factor;
         Abend_Log(strings + AI_STR_NO_SKILL);
     }
 
     if (fn_8027AA48() == 0) {
-        skill_speed[0] += getStageElementDelta(*(void **)((char *)contest_rec + 0x20), &srdElementSuffix, strings + AI_STR_CONTEST_TABLE, entry);
-        skill_speed[1] += getStageElementDelta(*(void **)((char *)contest_rec + 0x20), &sfdElementSuffix, strings + AI_STR_CONTEST_TABLE, entry);
+        skillSpeed[0] += getStageElementDelta(*(void **)((char *)contestRecord + 0x20), &srdElementSuffix, strings + AI_STR_CONTEST_TABLE, entry);
+        skillSpeed[1] += getStageElementDelta(*(void **)((char *)contestRecord + 0x20), &sfdElementSuffix, strings + AI_STR_CONTEST_TABLE, entry);
     }
 }
 #pragma pop
