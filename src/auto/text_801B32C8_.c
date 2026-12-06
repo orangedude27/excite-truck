@@ -28,7 +28,7 @@ extern s32 fn_802077A4();
 extern s32 lbl_80335DAC[3];
 extern f32 lbl_80562624;
 extern void fn_8002F53C(void*, void*, void*, s32, s32);
-extern void fn_801B3FD8(void*);
+extern void buildSoundPools(void*);
 extern void fn_801B4204(void*);
 extern void fn_801B537C(void*);
 extern s32 fn_801B3398(void*);
@@ -518,7 +518,7 @@ void fn_801B3B28(void) {
 /* Initialize this object, including the pool at offset 0x2FC and its subsystems. */
 void *fn_801B3B70(void *self) {
     fn_8002F53C((u8 *)self + 0x2FC, fn_801B3C64, fn_801B3BD4, 0x2C, 0x10);
-    fn_801B3FD8(self);
+    buildSoundPools(self);
     fn_801B4204(self);
     fn_801B42D0(self);
     return self;
@@ -712,7 +712,7 @@ extern char lbl_80335D50[];
 extern u8 lbl_80335D74[];
 extern void Abend_Panic(const char*, ...);
 extern void* operatorNewArray(s32, void*);
-void fn_801B3FD8(void *arg0) {
+void buildSoundPools(void *arg0) {
     struct OutRec {
         u32 a;
         f32 c;
