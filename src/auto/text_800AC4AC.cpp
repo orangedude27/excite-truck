@@ -7400,7 +7400,7 @@ extern "C" s32 VFiPFFAT_TraceClustersChain(void *volume, s32 cluster, s32 *outEn
         result = ((s32 (*)(void *, s32, s32 *))fn_800AFE14)(volume, cluster, outEntry);
         break;
     case 2:
-        result = ((s32 (*)(void *, s32, s32 *))fn_800B0258)(volume, cluster, outEntry);
+        result = ((s32 (*)(void *, s32, s32 *))readFat32ClusterEntry)(volume, cluster, outEntry);
         break;
     default:
         *outEntry = -1;
