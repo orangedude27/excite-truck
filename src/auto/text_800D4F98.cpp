@@ -23515,6 +23515,7 @@ extern "C" s16 TRKGetCCMask3(void);
 extern "C" void TRKSetCCMask1(u16);
 extern "C" void TRKSetCCMask2(u32);
 extern "C" void TmpSetCCMask3(u32);
+extern "C" void TRKSetCCMask3(u32);
 extern "C" void AXGetAuxACallback_8009CDBC(void *, void *);
 extern "C" void AXGetAuxACallback(void *, void *);
 extern "C" void AXFXSetHooks_8009CDB0(void *, void *);
