@@ -605,7 +605,7 @@ extern "C" s32 fn_80128668(void *);
 extern "C" void *lbl_8033EDC8[];
 extern "C" void *lbl_8033ED44[];
 
-extern f32 lbl_805634A0;
+extern f32 minusOneScalar;
 extern f32 lbl_805634AC;
 extern f32 oneScalar;
 extern f32 lbl_805634B0;
@@ -773,11 +773,11 @@ extern "C" void fn_80219044(void *obj) {
                     }
                     *(u8 *)(p + 0x1A) = 0;
                 }
-                *(f32 *)(p + 0x1C) = lbl_805634A0;
+                *(f32 *)(p + 0x1C) = minusOneScalar;
             }
         }
     } else {
-        *(f32 *)(p + 0x1C) = lbl_805634A0;
+        *(f32 *)(p + 0x1C) = minusOneScalar;
     }
     if (*(u8 *)(p + 0x1A) == 0) {
         if (*(f32 *)(p + 0x20) >= zeroScalar) {
@@ -794,11 +794,11 @@ extern "C" void fn_80219044(void *obj) {
                     *(u8 *)(p + 0x1A) = 1;
                     *(u8 *)(p + 0x234) = 1;
                 }
-                *(f32 *)(p + 0x20) = lbl_805634A0;
+                *(f32 *)(p + 0x20) = minusOneScalar;
             }
         }
     } else {
-        *(f32 *)(p + 0x20) = lbl_805634A0;
+        *(f32 *)(p + 0x20) = minusOneScalar;
     }
 }
 
@@ -906,7 +906,7 @@ extern "C" void fn_80218968(s32, s32, f32);
  * two-timer decay routine, with no explicit argument. */
 extern "C" void fn_80219354(void) { ((void (*)(void))fn_80219044)(); }
 
-extern f32 lbl_805634A0;
+extern f32 minusOneScalar;
 extern f32 oneScalar;
 extern f32 lbl_805634B0;
 extern f32 lbl_805634B4;
@@ -933,7 +933,7 @@ extern "C" void fn_80219358(void *obj, f32 value) {
             *(f32 *)((u8 *)obj + 0x28) = oneScalar / divisor;
         }
     }
-    *(f32 *)((u8 *)obj + 0x1C) = lbl_805634A0;
+    *(f32 *)((u8 *)obj + 0x1C) = minusOneScalar;
 }
 #pragma scheduling on
 #pragma pop
@@ -954,7 +954,7 @@ extern "C" void fn_802193C8(void *obj, f32 value) {
             *(f32 *)((u8 *)obj + 0x24) = oneScalar / MAX(value, threshold);
         }
     }
-    *(f32 *)((u8 *)obj + 0x20) = lbl_805634A0;
+    *(f32 *)((u8 *)obj + 0x20) = minusOneScalar;
 }
 
 #pragma dont_inline on
@@ -2885,7 +2885,7 @@ extern "C" void *fn_8021CA0C(void *obj, s32 x, s32 y, s32 w, s32 h, void *resour
     *(s32 *)((u8 *)obj + 0x24C) = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D924);
     *(s32 *)((u8 *)obj + 0x250) = ((s32 (*)(void *))gxGetImageArt)(lbl_8033D934);
     s32 res = ((s32 (*)(void))gxGetImageWidth)();
-    f32 f = lbl_805634A0;
+    f32 f = minusOneScalar;
     *(s32 *)((u8 *)obj + 0x254) = res;
     *(f32 *)((u8 *)obj + 0x258) = f;
     return obj;
