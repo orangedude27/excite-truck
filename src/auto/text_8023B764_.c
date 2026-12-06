@@ -35,7 +35,7 @@ extern void fn_802445FC(s32, s32, s32);
 extern void fn_8020A634(void);
 extern void fn_8027B77C(void);
 extern void fn_80211F4C(void);
-extern void fn_8023C0EC(void *, s32, s32);
+extern void setupContestTrack(void *, s32, s32);
 extern void fn_80018318(void *, s32);
 extern void fn_800126B4(void *, void *, s32, s32);
 extern void buildReversedEntryPairs(s32 *, s32, void *);
@@ -78,7 +78,7 @@ void MSingle_BeginEventFrame(void *context, s32 arg1, s32 arg2, s32 arg3) {
     fn_8020A634();
     fn_8027B77C();
     fn_80211F4C();
-    fn_8023C0EC(context, arg1, arg2);
+    setupContestTrack(context, arg1, arg2);
     fn_80018318((u8 *)context + 0x3F8, arg1);
     fn_800126B4(context, (u8 *)context + 0x3F8, 0, 1);
     buildReversedEntryPairs(tempBuf, *(s32 *)((u8 *)context + 0x3E4), (u8 *)context + 0x3F8);
@@ -434,7 +434,7 @@ struct ContestEntry {
 };
 
 #pragma cplusplus on
-void fn_8023C0EC(void *setup, s32 eventId, s32 contestIdx) {
+void setupContestTrack(void *setup, s32 eventId, s32 contestIdx) {
     /* A contest's parameter table object (ContestEntry+0x20): slot 0xC asks
      * whether the table holds an element, slot 0x14 reads one as a string. */
     struct TableObject {
