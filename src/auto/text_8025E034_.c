@@ -811,6 +811,9 @@ extern void *fn_80016510(int);
 extern int stricmp(const char *, const char *);
 extern "C" void populateTimesScreen(void *arg0)
 {
+    // Fill the times-screen context: copy up to 6 event names into the row list and mark the
+    // selected row, then for the selected event build three candidate time strings per sub-event,
+    // pick the best one and record the pick in the row's time-pick object.
     typedef SeqObj Obj;
     struct SeqObjPlain {
         virtual int v8();
@@ -889,9 +892,9 @@ extern "C" void populateTimesScreen(void *arg0)
     }
 
     found = 0;
-    for (int ii = 0; (int)ii < 3; ii++) {
-        if (((DbgCtx *)arg0)->seq[ii]->vC() > ((DbgCtx *)arg0)->cur) {
-            if (((DbgCtx *)arg0)->seq[ii]->get(((DbgCtx *)arg0)->cur)->test() != 0) {
+    for (int s = 0; (int)s < 3; s++) {
+        if (((DbgCtx *)arg0)->seq[s]->vC() > ((DbgCtx *)arg0)->cur) {
+            if (((DbgCtx *)arg0)->seq[s]->get(((DbgCtx *)arg0)->cur)->test() != 0) {
                 found = 1;
             }
         }
