@@ -578,7 +578,7 @@ extern "C" void *fn_800C4B8C(s32);
 extern "C" u32 lbl_802EEF40[];
 extern "C" s32 readFat12ClusterEntry(void *, s32, s32 *);
 extern "C" s32 fn_800AFE14(void *, s32, s32 *);
-extern "C" s32 fn_800B0258(void *, s32, s32 *);
+extern "C" s32 readFat32ClusterEntry(void *, s32, s32 *);
 extern "C" s32 parseAudioStreamHeader(void *, s32, s32);
 extern "C" void fn_800C3960(s32 *, s32 *, u32, s16 *, u32, s32);
 extern "C" void fn_800C3574(void *, void *, s32, s32, s32);
@@ -5835,7 +5835,7 @@ loop_body:
         result = fn_800AFE14(volume, cluster, (s32 *)&nextCluster);
         break;
     case 2:
-        result = fn_800B0258(volume, cluster, (s32 *)&nextCluster);
+        result = readFat32ClusterEntry(volume, cluster, (s32 *)&nextCluster);
         break;
     default:
         nextCluster = -1;
@@ -5976,7 +5976,7 @@ extern "C" s32 VFiPFFAT_ReadClusterNoPage(void *file, s32 cluster, s32 chainPos,
             result = fn_800AFE14(*(void **)(fileBytes + 0x34), cluster, outCluster);
             break;
         case VF_FAT_TYPE_32:
-            result = fn_800B0258(*(void **)(fileBytes + 0x34), cluster, outCluster);
+            result = readFat32ClusterEntry(*(void **)(fileBytes + 0x34), cluster, outCluster);
             break;
         default:
             result = 0xF;
@@ -6873,7 +6873,7 @@ cluster_result:
 extern "C" s32 readFat12ClusterEntry(void *, s32, s32 *);
 extern "C" s32 fn_800AFE14(void *arg0, s32 arg1, s32 *arg2);
 extern "C" s32 fn_800B5260(void *, void *, u32, u32, s32);
-extern "C" s32 fn_800B0258(void *, s32, s32 *);
+extern "C" s32 readFat32ClusterEntry(void *, s32, s32 *);
 extern "C" s32 fn_800AE620(s32 fileInfo, s32 sector, s32 modeFlag, s32 outSector) {
     /* Map a file sector to the disk sector its FAT chain points at: forward modeFlag
      * as a nonzero lookup mode and a zero byte count to the address resolver, then
@@ -7388,7 +7388,7 @@ extern "C" void fn_800AF2B8(void *field) {
 
 extern "C" s32 VFiPFFAT_TraceClustersChain(void *volume, s32 cluster, s32 *outEntry) {
     /* Reads the FAT entry for `cluster` into `*outEntry` according to the volume's FAT type
-     * at +0x1C (0 = FAT12 via readFat12ClusterEntry, 1 = FAT16 via fn_800AFE14, 2 = FAT32 via fn_800B0258),
+     * at +0x1C (0 = FAT12 via readFat12ClusterEntry, 1 = FAT16 via fn_800AFE14, 2 = FAT32 via readFat32ClusterEntry),
      * or sets `*outEntry = -1` and returns error 0xF for an invalid FAT type. */
     s32 result;
     switch (*(s32 *)((u8 *)volume + 0x1C)) {
@@ -7399,7 +7399,7 @@ extern "C" s32 VFiPFFAT_TraceClustersChain(void *volume, s32 cluster, s32 *outEn
         result = ((s32 (*)(void *, s32, s32 *))fn_800AFE14)(volume, cluster, outEntry);
         break;
     case 2:
-        result = ((s32 (*)(void *, s32, s32 *))fn_800B0258)(volume, cluster, outEntry);
+        result = ((s32 (*)(void *, s32, s32 *))readFat32ClusterEntry)(volume, cluster, outEntry);
         break;
     default:
         *outEntry = -1;
@@ -7862,7 +7862,7 @@ read_value:
 }
 #pragma pop
 
-extern "C" s32 fn_800B0258(void *context, s32 clusterIndex, s32 *outEntry) {
+extern "C" s32 readFat32ClusterEntry(void *context, s32 clusterIndex, s32 *outEntry) {
     /* Read the 32-bit FAT entry for clusterIndex from context, byte-swap it from
      * on-disk order, and return the 28-bit cluster value; retries through the
      * context's read-retry callback on transient sector read failures. */
@@ -10462,8 +10462,7 @@ loop_64:
                                     state17 = state18;
                                     state18 = (u16)cbRet;
                                 }
-loop_45:
-                                if (mult != 0) {
+                                while (mult != 0) {
                                     u8* at = cursor + i2;
                                     void *cbv2 = *(void **)(vfManagerBlock + 0x48);
                                     ((s32 (*)(u8, u16 *, s32))cbv2)(at[0], &spC, 0);
@@ -10489,7 +10488,6 @@ loop_45:
                                     } else {
                                         truncated = 1;
                                     }
-                                    goto loop_45;
                                 }
                                 i2 -= 1;
                                 goto block_63;
@@ -10593,13 +10591,11 @@ loop_81:
             found = 1;
         }
     } else {
-loop_112:
-        if (((s8)*cursor != 0) && (truncated == 0)) {
+        while (((s8)*cursor != 0) && (truncated == 0)) {
             if (((s8)*cursor != 0x2E) && ((s8)*cursor != 0x20)) {
                 truncated = 1;
             }
             cursor += 1;
-            goto loop_112;
         }
         if (truncated != 0) {
             dest[0] = 1;
