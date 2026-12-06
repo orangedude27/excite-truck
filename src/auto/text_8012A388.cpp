@@ -3037,49 +3037,51 @@ extern "C" const char lbl_8032AD6C[];
 extern "C" const char lbl_8032AD88[];
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void WaitForNamedResource(s32 arg0) {
+/* Wait for the named resource to finish loading (pumping system tasks, 2s
+ * timeout), then clear its resource set's pending flag. */
+extern "C" void WaitForNamedResource(s32 resName) {
     #pragma opt_common_subs off
     #pragma opt_strength_reduction off
-    s32 limit;
-    void *entry;
+    s32 deadline;
+    void *node;
     nw4r::ef::Effect *effect;
-    s32 start;
-    s32 current;
+    s32 startMs;
+    s32 nowMs;
 
     effect = gResTocManager;
 
     if (effect == 0) return;
-    entry = (void *)readListSlot((s32 *)((u8 *)effect + 0xA18));
-    while (entry != 0) {
-        if (stricmp((const char *)arg0,
-                    (const char *)((u8 *)entry + 0xC)) == 0) {
-            start = KERNEL_GetTimeMs();
-            limit = start + 0x7D0;
-            while (fn_8012D838(*(s32 *)((u8 *)entry + 0x4C)) != 2) {
+    node = (void *)readListSlot((s32 *)((u8 *)effect + 0xA18));
+    while (node != 0) {
+        if (stricmp((const char *)resName,
+                    (const char *)((u8 *)node + 0xC)) == 0) {
+            startMs = KERNEL_GetTimeMs();
+            deadline = startMs + 0x7D0;
+            while (fn_8012D838(*(s32 *)((u8 *)node + 0x4C)) != 2) {
                 PumpSystemTasks();
                 KERNEL_WaitMilliseconds(0xA);
-                current = KERNEL_GetTimeMs();
-                if (current > limit) {
-                    Abend_Log(lbl_8032AD88, (const char *)((u8 *)entry + 0xC));
-                    limit = current + 0x7D0;
+                nowMs = KERNEL_GetTimeMs();
+                if (nowMs > deadline) {
+                    Abend_Log(lbl_8032AD88, (const char *)((u8 *)node + 0xC));
+                    deadline = nowMs + 0x7D0;
                 }
             }
             fn_8012DEE4(effect);
             Abend_Log(lbl_8032AD6C,
-                        (const char *)((u8 *)entry + 0xC),
-                        KERNEL_GetTimeMs() - start);
+                      (const char *)((u8 *)node + 0xC),
+                      KERNEL_GetTimeMs() - startMs);
             break;
         }
-        entry = *(void **)((u8 *)entry + 4);
+        node = *(void **)((u8 *)node + 4);
     }
     {
-        void *found = findResourceSetByName(gResourceSetList, (const char *)arg0);
+        void *found = findResourceSetByName(gResourceSetList, (const char *)resName);
         if (found != 0) {
             *(u8 *)((u8 *)found + 0xAD) = 0;
             return;
         }
     }
-    Abend_Log(lbl_8032AD2C, (const char *)arg0);
+    Abend_Log(lbl_8032AD2C, (const char *)resName);
 }
 #pragma pop
 
