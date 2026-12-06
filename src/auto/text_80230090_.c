@@ -580,7 +580,7 @@ extern float fn_80230EF4(long);
 extern float lbl_80563610, lbl_80563614, lbl_80563658, lbl_80563664, lbl_80563668, lbl_8056366C;
 #pragma dont_inline on
 /* Computes a clamped/scaled byte value and a clamped float output from fn_80230EF4(arg3) using constant factors, stores the byte in *outByte and the float in *outFloat, then calls fn_80230F6C(arg2). */
-void computeHighlightPulse(signed char *outByte, float *outFloat, long arg2, long arg3) {
+/* Compute the selected-item highlight pulse: a fading alpha byte (255→0) and a 0..0.4 scale float from the time phase fn_80230EF4(mode), then reset the color field at colorOut. */ void computeHighlightPulse(signed char *outByte, float *outFloat, long colorOut, long mode) {
     float inputValue;
     float clamped;
     float normalized;
@@ -588,7 +588,7 @@ void computeHighlightPulse(signed char *outByte, float *outFloat, long arg2, lon
     long nonNegative;
     int byteValue;
 
-    inputValue = fn_80230EF4(arg3);
+    inputValue = fn_80230EF4(mode);
 
     clamped = lbl_80563610;
     normalized = (inputValue - lbl_80563614) / lbl_80563658;
@@ -607,7 +607,7 @@ void computeHighlightPulse(signed char *outByte, float *outFloat, long arg2, lon
     clamped = (clamped > lbl_80563614) ? clamped : lbl_80563614;
 
     *outFloat = lbl_80563614 + clamped * lbl_8056366C;
-    fn_80230F6C((s32 *)arg2);
+    fn_80230F6C((s32 *)colorOut);
 }
 #pragma dont_inline reset
 /* Set the global flag that enables time-based value computation in fn_80230EF4. */
