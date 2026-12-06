@@ -54,7 +54,7 @@ extern void loadShallowWaterAreas(void);
 extern void fn_8029CBA0(void);
 extern void fn_8029C664(void);
 extern int fn_802BF4F0(void);
-extern int lbl_8055F7F4;
+extern int numShallowWaterAreas;
 extern int lbl_8055F7FC;
 extern void fn_80287B38(void *);
 extern void fn_8029C450(void *, int);
@@ -69,7 +69,7 @@ void fn_8029C1C4(void) {
        water callback if splashes or any pool/shallow-water entries are active. */
     lbl_8055F7FC = 0;
     fn_8029C570(); buildWaterPools(); loadShallowWaterAreas(); fn_8029CBA0(); fn_8029C664();
-    if (fn_802BF4F0() == 0 && numWaterPools <= 0 && lbl_8055F7F4 <= 0) return;
+    if (fn_802BF4F0() == 0 && numWaterPools <= 0 && numShallowWaterAreas <= 0) return;
     fn_80287B38(fn_8029C450);
 }
 
@@ -144,7 +144,7 @@ void fn_8029C2D4(void) {
         int j;
         entry = shallowWaterAreas;
         j = 0;
-        while (j < *(volatile int *)&lbl_8055F7F4) {
+        while (j < *(volatile int *)&numShallowWaterAreas) {
             if (fn_8029EAE8((void *)*entry))
                 ((void (*)(void *))fn_8029E8E0)((void *)*entry);
             entry++;
@@ -191,7 +191,7 @@ typedef struct NearObject {
    close enough (distance < 2500.0), moving fast enough (speed at +0x50 > 2.5)
    and still flagged is reported to each 3D water pool (waterPools,
    numWaterPools of them) and to each shallow water area (shallowWaterAreas,
-   lbl_8055F7F4 of them); when the splash effect system is up (fn_802BF4F0)
+   numShallowWaterAreas of them); when the splash effect system is up (fn_802BF4F0)
    splash particles are also emitted from the object (fn_8029CD48).
    Nothing happens while the frame time is zero (game standing still). */
 void fn_8029C450(void *arg0, int arg1) {
@@ -200,7 +200,7 @@ void fn_8029C450(void *arg0, int arg1) {
     extern void fn_8029EA34(void *, void **);
     extern void fn_8029CD48(void *);
     extern int fn_802BF4F0(void);
-    extern int numWaterPools, lbl_8055F7F4;
+    extern int numWaterPools, numShallowWaterAreas;
     extern int waterPools[], shallowWaterAreas[];
     extern float lbl_80558DC4, lbl_80564638, lbl_8056463C;
     float minSpeed;    /* lbl_8056463C = 2.5 */
@@ -227,7 +227,7 @@ void fn_8029C450(void *arg0, int arg1) {
                     pool++;
                 }
                 shallow = 0;
-                while (shallow < lbl_8055F7F4) {
+                while (shallow < numShallowWaterAreas) {
                     fn_8029EA34((void *)shallowWaterAreas[shallow], (void **)record);
                     shallow++;
                 }
@@ -448,19 +448,19 @@ void fn_8029C934(void) {
     };
     extern char lbl_80349560[];       /* the module's strings, by the offsets below */
     extern int shallowWaterAreas[];        /* the shallow water areas */
-    extern int lbl_8055F7F4;          /* how many shallow water areas there are */
+    extern int numShallowWaterAreas;          /* how many shallow water areas there are */
     extern int lbl_8055CAB4, lbl_8055CABC, lbl_8055CAC4;   /* "origin", "right", "up" */
     extern void *fn_80131810(void *); extern void releaseValueFile(void *);
     extern void *fn_8029E754(void *, void *, int);
     extern void Abend_Panic(const char *, ...);
     Params params; int *dest; char *base; ValtFile *valt; int i; int idx;
 
-    base = lbl_80349560; lbl_8055F7F4 = 0; valt = (ValtFile *)fn_80131810(base + 0xEC);
+    base = lbl_80349560; numShallowWaterAreas = 0; valt = (ValtFile *)fn_80131810(base + 0xEC);
     if (valt != 0) {
         dest = shallowWaterAreas;
         for (i = 0; valt->getEntry(i) != 0; i++) {
             ValtEntry *entry; int texture; void *area;
-            if (lbl_8055F7F4 >= 16)
+            if (numShallowWaterAreas >= 16)
                 Abend_Panic(base + 0xF8, 16);
             entry = (ValtEntry *)valt->getEntry(i); texture = entry->getInt(base + 0xD0);
             params.pos = entry->getVec3(&lbl_8055CAB4);
@@ -468,7 +468,7 @@ void fn_8029C934(void) {
             params.v2 = entry->getVec2(&lbl_8055CAC4);
             area = (void *)operatorNew(0x44, base + 0x11C);
             if (area != 0) area = fn_8029E754(area, &params, texture);
-            idx = lbl_8055F7F4; dest[idx] = (int)area; lbl_8055F7F4 = idx + 1;
+            idx = numShallowWaterAreas; dest[idx] = (int)area; numShallowWaterAreas = idx + 1;
         }
         releaseValueFile(valt);
     }
@@ -480,17 +480,17 @@ void fn_8029CB3C(void) {
     /* Destroy all stored texture-pattern animation pointer objects and clear the count. */
     int *objectSlot = (int *)shallowWaterAreas;
     int index = 0;
-    while (index < lbl_8055F7F4) {
+    while (index < numShallowWaterAreas) {
         __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_8029E888((void *)*objectSlot, 1);
         ++objectSlot;
         ++index;
     }
-    lbl_8055F7F4 = 0;
+    numShallowWaterAreas = 0;
 }
 
 extern int createParticleEffect(void *, void *, void *, float, float, float, float);
 extern void clearEffectArgs(int *);
-extern int numWaterPools, lbl_8055F7F4, lbl_8055F7F8;
+extern int numWaterPools, numShallowWaterAreas, lbl_8055F7F8;
 extern int lbl_8055CAC8, lbl_8055CAD0, lbl_8055CAD8;
 extern float lbl_8056464C, lbl_80564654, lbl_80564658, lbl_8056465C, lbl_80564660;
 #pragma push
@@ -519,7 +519,7 @@ extern "C" void fn_8029CBA0(void) {
         var_r31 = obj->get((void *)&lbl_80349698, var_r31);
         var_f31 = obj->get2(&lbl_8055CAD0, var_f31);
     }
-    if (fn_802BF4F0() != 0 || numWaterPools > 0 || lbl_8055F7F4 > 0) {
+    if (fn_802BF4F0() != 0 || numWaterPools > 0 || numShallowWaterAreas > 0) {
         register float zero, high, scale, low, far;
         register int two, five;
         register unsigned short size;
@@ -1295,7 +1295,7 @@ extern void loadShallowWaterAreas(void);
 extern void fn_8029CBA0(void);
 extern void fn_8029C664(void);
 extern int fn_802BF4F0(void);
-extern int lbl_8055F7F4;
+extern int numShallowWaterAreas;
 extern int lbl_8055F7FC;
 extern void fn_80287B38(void *);
 extern void fn_8029C450(void *, int);
@@ -1967,7 +1967,7 @@ extern void loadShallowWaterAreas(void);
 extern void fn_8029CBA0(void);
 extern void fn_8029C664(void);
 extern int fn_802BF4F0(void);
-extern int lbl_8055F7F4;
+extern int numShallowWaterAreas;
 extern int lbl_8055F7FC;
 extern void fn_80287B38(void *);
 extern void fn_8029C450(void *, int);
