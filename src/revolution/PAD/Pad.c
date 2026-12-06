@@ -79,7 +79,7 @@ u32 lbl_8055DB04;
 u32 sProbeDoneMask;
 u32 sRecalibrateMask;
 u32 sProbeQueueMask;
-u32 lbl_8055DB14;
+u32 sPollChanMask;
 u32 lbl_8055DB18[2];
 
 #define PAD_ORIGIN(chan) ((PADStatus*)(lbl_8038F080 + (chan) * 12))
@@ -146,10 +146,10 @@ void fn_80056308(s32 chan, u32 status) {
     if ((status & 0xF) == 0) {
         UpdateOrigin(sProbeChan);
         enabledChan = sProbeChan;
-        lbl_8055DB14 |= PAD_CHAN0_BIT >> enabledChan;
+        sPollChanMask |= PAD_CHAN0_BIT >> enabledChan;
         SIGetResponse(enabledChan, response);
         fn_80057F2C(enabledChan, sPadConfig | 0x00400000);
-        SIEnablePolling(lbl_8055DB14);
+        SIEnablePolling(sPollChanMask);
     }
     sProbeChan = __cntlzw(sProbeQueueMask);
     if (sProbeChan != 32) {
@@ -165,10 +165,10 @@ void fn_800563C8(s32 chan, u32 status) {
 
     if ((status & 0xF) == 0) {
         runningChan = sProbeChan;
-        lbl_8055DB14 |= PAD_CHAN0_BIT >> runningChan;
+        sPollChanMask |= PAD_CHAN0_BIT >> runningChan;
         SIGetResponse(runningChan, data);
         fn_80057F2C(runningChan, sPadConfig | 0x00400000);
-        SIEnablePolling(lbl_8055DB14);
+        SIEnablePolling(sPollChanMask);
         sProbeDoneMask |= PAD_CHAN0_BIT >> sProbeChan;
     }
     sProbeChan = __cntlzw(sProbeQueueMask);
@@ -213,10 +213,10 @@ void padTypeCallback(s32 chan, u32 type) {
         return;
     }
     if (sPadSpec < 2) {
-        lbl_8055DB14 |= chanBit;
+        sPollChanMask |= chanBit;
         SIGetResponse(resetChan, response);
         fn_80057F2C(resetChan, sPadConfig | 0x00400000);
-        SIEnablePolling(lbl_8055DB14);
+        SIEnablePolling(sPollChanMask);
         sProbeChan = __cntlzw(sProbeQueueMask);
         if (sProbeChan != 32) {
             sProbeQueueMask &= ~(PAD_CHAN0_BIT >> sProbeChan);
@@ -255,8 +255,8 @@ BOOL fn_800567BC(u32 mask) {
     mask &= ~(sProbeDoneMask | lbl_8055DB04);
     sProbeFailMask = 0;
     sProbeQueueMask |= mask;
-    disable = sProbeQueueMask & lbl_8055DB14;
-    lbl_8055DB14 &= ~mask;
+    disable = sProbeQueueMask & sPollChanMask;
+    sPollChanMask &= ~mask;
     sStickZeroedMask &= ~mask;
     if (sPadSpec == 4) {
         sRecalibrateMask |= mask;
@@ -282,8 +282,8 @@ BOOL fn_800568C4(u32 chanMask) {
     sProbeFailMask = 0;
     chanMask &= ~(sProbeDoneMask | lbl_8055DB04);
     sProbeQueueMask |= chanMask;
-    pollingMask = sProbeQueueMask & lbl_8055DB14;
-    lbl_8055DB14 &= ~chanMask;
+    pollingMask = sProbeQueueMask & sPollChanMask;
+    sPollChanMask &= ~chanMask;
     sStickZeroedMask &= ~chanMask;
     if (((*(volatile u8*)0x800030E3) & 0x40) == 0) {
         sRecalibrateMask |= chanMask;
