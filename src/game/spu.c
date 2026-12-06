@@ -34,7 +34,7 @@ extern int *gSpuSoundSlotTable;
 extern unsigned char *lbl_8055FF94;
 extern void *lbl_8055FF90;
 extern void *fn_802E5AE8();
-extern void fn_8012BEF0(unsigned char *);
+extern void queueAndWaitForResourceSet(unsigned char *);
 extern void fn_8012C41C(void (*)(void), int, unsigned char *);
 extern void fn_802E589C(void);
 extern int Spu_CacheVoiceObject(void);
@@ -653,7 +653,7 @@ extern unsigned char lbl_804FC558[]; /* sound-name queue: 0x20-byte NUL-terminat
 extern int lbl_8055FF78;             /* sound-name queue: names in use */
 extern int gSpuSoundSlotCount;             /* voice table gSpuSoundSlotTable: entries in use */
 extern int *gSpuSoundSlotTable;            /* voice objects allocated by fn_802E5AE8 */
-extern void fn_8012BEF0(unsigned char *);
+extern void queueAndWaitForResourceSet(unsigned char *);
 extern void fn_8012C41C(void (*)(void), int, unsigned char *);
 extern int Spu_CacheVoiceObject(void);
 #pragma dont_inline Spu_CacheVoiceObject
@@ -688,7 +688,7 @@ copy:
     if ((signed char)c != 0)
         goto slot_check;
 done:
-    fn_8012BEF0(dirName);
+    queueAndWaitForResourceSet(dirName);
     fn_8012C41C((void (*)())fn_802E589C, 0, dirName);
 }
 
@@ -718,7 +718,7 @@ void Spu_CacheVoiceByPath(int dirName, int fileName) {
  * sound-name queue (lbl_804FC558, count lbl_8055FF78), hand the name to the
  * resource system, then walk the directory's loaded entries and allocate a
  * voice object for each one tagged 'SFX0', stopping at the first failure. */
-/* Queue an SFX0 sound directory for playback: copy its name (up to 0x20 bytes, NUL-terminated) into the next slot of the sound-name queue lbl_804FC558 (count lbl_8055FF78), request the directory from the resource loader fn_8012BEF0, then walk its loaded entries and allocate a voice object for each one tagged 'SFX0' via Spu_CacheSfx0Voices, stopping at the first failure. */ void fn_802E59BC(unsigned char *sfxDirName) {
+/* Queue an SFX0 sound directory for playback: copy its name (up to 0x20 bytes, NUL-terminated) into the next slot of the sound-name queue lbl_804FC558 (count lbl_8055FF78), request the directory from the resource loader queueAndWaitForResourceSet, then walk its loaded entries and allocate a voice object for each one tagged 'SFX0' via Spu_CacheSfx0Voices, stopping at the first failure. */ void fn_802E59BC(unsigned char *sfxDirName) {
     const unsigned char *srcName = sfxDirName;
     int charsLeft;
     unsigned char *dstSlot;
@@ -737,7 +737,7 @@ copy:
     if ((signed char)ch != 0)
         goto slot_check;
 done:
-    fn_8012BEF0(sfxDirName);
+    queueAndWaitForResourceSet(sfxDirName);
     fn_8012C41C((void (*)())Spu_CacheSfx0Voices, 0, sfxDirName);
 }
 

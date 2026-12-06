@@ -68,7 +68,7 @@ extern "C" void closeFileHandle(s32 *);
 extern "C" s8 lbl_8055DFF8;
 extern "C" u8 lbl_805599B8;
 extern "C" const char lbl_8032AE9C[];
-extern "C" void fn_8012BEF0(s32);
+extern "C" void queueAndWaitForResourceSet(s32);
 extern "C" void fn_8012DBD0(void);
 extern "C" s32 lbl_8055DFFC;
 extern "C" const char lbl_8032AE60[];
@@ -1405,7 +1405,7 @@ extern "C" s32 fn_8012BE90(void) {
     lbl_8055DFF8 = 1;
     void *allocatedObject = operatorNew(1, &lbl_805599B8);
     if (allocatedObject)
-        fn_8012BEF0((s32)lbl_8032AE9C);
+        queueAndWaitForResourceSet((s32)lbl_8032AE9C);
     lbl_8055DFFC = (s32)allocatedObject;
     fn_8012DBD0();
     return 1;
@@ -1418,7 +1418,7 @@ extern "C" s32 fn_8012BE90(void) {
 extern "C" void queueResourceSetTocLoad(s32);
 extern "C" void WaitForNamedResource(s32);
 /* Queue the named resource for loading, then wait until it has finished. */
-extern "C" void fn_8012BEF0(s32 resName) {
+extern "C" void queueAndWaitForResourceSet(s32 resName) {
     queueResourceSetTocLoad(resName);
     WaitForNamedResource(resName);
 }

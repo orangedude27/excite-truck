@@ -6,7 +6,7 @@
 extern "C" void Abend_Log(const char *, ...);
 extern "C" s32 fn_80128314(s32);
 extern "C" void fn_802E0F98(void);
-extern "C" void fn_8012BEF0(const char *);
+extern "C" void queueAndWaitForResourceSet(const char *);
 extern "C" void fn_800125C4(void);
 extern "C" void fn_800125D4(const char *, s32);
 extern "C" void fn_8020A47C(void);
@@ -317,7 +317,7 @@ extern "C" void fn_80211690(s32 arg0) {
     lbl_8055EF18 = fn_80128314(0);
     lbl_8055EF08 = 1;
     if (isZero == 0) {
-        fn_8012BEF0(base + 0x128);
+        queueAndWaitForResourceSet(base + 0x128);
         if (notZero != 0) fn_800125C4();
     }
     fn_8020A47C();

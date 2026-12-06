@@ -2468,7 +2468,7 @@ void fn_801C83D0(void) {
 extern char lbl_8055AA68[6];
 extern s32 fn_8013181C(void *, void *, void *);
 extern void fn_80128684(void);
-extern void fn_8012BEF0(void *);
+extern void queueAndWaitForResourceSet(void *);
 extern void fn_8012BF24(void *);
 extern void fn_80128678(void);
 void fn_801C8420(void) {
@@ -2481,7 +2481,7 @@ void fn_801C8420(void) {
     if (fn_8013181C(debugStrings + 0x51c, dirName, fileName) != 0) {
         sprintf(filePath, lbl_8055AA68, fileName, dirName);
         fn_80128684();
-        fn_8012BEF0(fileName);
+        queueAndWaitForResourceSet(fileName);
         fn_801C3D88(filePath);
         fn_8012BF24(fileName);
         fn_80128678();

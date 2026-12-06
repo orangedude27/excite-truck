@@ -827,7 +827,7 @@ void fn_801310B4(char *buffer, int bufferSize, int number) {
 
 extern void *getResourceData(const char *, unsigned int, unsigned int *, int *, int, void **);
 extern void releaseResource(void *);
-extern void fn_8012BEF0(void *);
+extern void queueAndWaitForResourceSet(void *);
 extern void Abend_Log(const char *, ...);
 extern void fn_8012FAB8(void *);
 extern void bumpCacheGeneration(void);
@@ -850,7 +850,7 @@ void loadLanguageResource(int langIndex) {
         return;
     releaseCurrentLocale();
     bumpCacheGeneration();
-    fn_8012BEF0(*(void **)((char *)lbl_802F8E60 + langIndex * 0xC));
+    queueAndWaitForResourceSet(*(void **)((char *)lbl_802F8E60 + langIndex * 0xC));
     path = strings + 0x2E8;
     size = 0;
     buffer = getResourceData(path, 0x4C414E47, &status, &size, 0, &out);
