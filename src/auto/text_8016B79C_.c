@@ -47,7 +47,7 @@ typedef struct PtrVec { void **data; s32 count; } PtrVec;
 extern s32 operatorNew(s32, const char *);
 extern char lbl_80330A90[];
 extern void installBaseVtable(void **);
-extern void *fn_8016CEC0(void *, s32);
+extern void *initPlayerdataEntry(void *, s32);
 extern void resetPtrVecCount(void *);
 extern void *initRingChallengeRoundState(void *);
 extern void *constructRingSetController(void *);
@@ -493,7 +493,7 @@ extern "C" void *createRingChallengeMaster(void *setup) {
         resetPtrVecCount(master + 4);
         for (s32 entryIndex = 0; entryIndex < *(s32 *)((u8 *)setup + 0x3E0); entryIndex++) {
             void *newEntry = (void *)operatorNew(0x10, strings + 0x30);
-            if (newEntry != 0) newEntry = fn_8016CEC0(newEntry, entryIndex);
+            if (newEntry != 0) newEntry = initPlayerdataEntry(newEntry, entryIndex);
             void *entry = newEntry;
             appendToPtrVec(master + 4, &entry);
         }
@@ -1061,7 +1061,7 @@ extern char lbl_803308A0[];
 /* Initialize one 16-byte ring-set entry: store its index, run the allocator
  * bookkeeping hook, reset its float value (lbl_80561980 is 0.0f) at +0xC,
  * then return the entry. */
-void *fn_8016CEC0(void *entry, s32 index) {
+void *initPlayerdataEntry(void *entry, s32 index) {
     *(s32 *)((u8 *)entry + 4) = index;
     fn_8000DA10();
     *(f32 *)((u8 *)entry + 0xC) = lbl_80561980;
