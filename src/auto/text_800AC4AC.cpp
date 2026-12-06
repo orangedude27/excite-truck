@@ -11933,7 +11933,7 @@ clear_flags:
 
 
 
-extern "C" s32 fn_800B5B94(void *, s32);
+extern "C" s32 unmountVolume(void *, s32);
 /* Unmount the drive whose letter is arg0 ('A'..'Z').
  *
  * The volume is the 0x1FC8-byte slot of the VF instance (vfManagerBlock) that
