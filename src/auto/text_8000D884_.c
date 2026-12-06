@@ -11,7 +11,7 @@ extern void fn_802E6BD8(int, int, int, int, void *);
 extern void resetIdentInfoTable(void);
 extern void fn_8000D984(int);
 extern void fn_8000DA80(void);
-extern void fn_8000DC84(int);
+extern void handleIdentInfoEvent(int);
 extern int lbl_8055D468;  /* IdentInfo: the allocated block the slot table lives in */
 extern unsigned char lbl_8034F650[];
 extern void fn_8000DF2C(int);
@@ -67,7 +67,7 @@ void fn_8000D8C8(void) {
     *(volatile unsigned char *)&lbl_8055D470 = 1;
     fn_802E6BD8(0x49646E74, 2,
         (*(volatile int *)&lbl_8055D468 = fn_801284E8(lbl_802FC240, stack)),
-        lbl_80558A88, fn_8000DC84);
+        lbl_80558A88, handleIdentInfoEvent);
     identSlots = (int *)lbl_8055D468;
     resetIdentInfoTable();
     for (id = 3; id >= 0; id--) {
@@ -252,7 +252,7 @@ int fn_8000DC70(int identIndex) {
 #pragma push
 #pragma optimization_level reset
 #pragma dont_inline on
-void fn_8000DC84(int event) {
+void handleIdentInfoEvent(int event) {
     int *slotTable;
     int slotState;
     int slotIndex;
