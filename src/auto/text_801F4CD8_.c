@@ -277,7 +277,7 @@ __declspec(section ".sdata") extern char gPropOffset[];
 __declspec(section ".sdata") extern char gPropUv[];
 __declspec(section ".sdata") extern char gPropColor[];
  __declspec(section ".sdata") extern char gPropUl[];
- __declspec(section ".sdata") extern char lbl_8055B190[];
+ __declspec(section ".sdata") extern char gPropUr[];
  __declspec(section ".sdata") extern char lbl_8055B194[];
  __declspec(section ".sdata") extern char lbl_8055B198[];
  extern float lbl_80562FB0;
@@ -449,14 +449,14 @@ extern "C" int fn_801F52BC(void *self, int sourceId, int outBuf, int outMax) {
     /* Loads four getter results into 0x18-byte slots of out, logging an error if
      * any is missing, then fills out+0x60/0x64 via fn_801F52BC or defaults. */
     if (object->get(gPropUl) == 0 ||
-        object->get(lbl_8055B190) == 0 ||
+        object->get(gPropUr) == 0 ||
         object->get(lbl_8055B194) == 0 ||
         object->get(lbl_8055B198) == 0) {
         Abend_Panic(base + 0xE8);
     }
 
     ((void (*)(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *))buildClothCornerVertex)((Vertex_801F4F9C *)setupOut, (DummyObj_801F4F9C *)object->get(gPropUl), (const float *)context);
-    ((void (*)(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *))buildClothCornerVertex)((Vertex_801F4F9C *)((char *)setupOut + 0x18), (DummyObj_801F4F9C *)object->get(lbl_8055B190), (const float *)context);
+    ((void (*)(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *))buildClothCornerVertex)((Vertex_801F4F9C *)((char *)setupOut + 0x18), (DummyObj_801F4F9C *)object->get(gPropUr), (const float *)context);
     ((void (*)(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *))buildClothCornerVertex)((Vertex_801F4F9C *)((char *)setupOut + 0x30), (DummyObj_801F4F9C *)object->get(lbl_8055B194), (const float *)context);
     ((void (*)(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *))buildClothCornerVertex)((Vertex_801F4F9C *)((char *)setupOut + 0x48), (DummyObj_801F4F9C *)object->get(lbl_8055B198), (const float *)context);
 
