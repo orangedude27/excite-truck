@@ -117,7 +117,7 @@ int fn_8000AD84(void) {
  }
 }
 
-/* lbl_8034F5B8: one record per player (4).  fn_8000AF1C fills `value` from the
+/* sPlayerRecords: one record per player (4).  fn_8000AF1C fills `value` from the
  * race config and sets `override` to NO_OVERRIDE; fn_8000C630 queues a one-shot
  * `override` for a player (-1 = all of them) and runGameLoopPass hands the record's
  * value to that player's object (requestCameraMode) every frame. */
@@ -127,7 +127,7 @@ struct PlayerRecord {
 };
 #define NO_OVERRIDE 0x22
 
-extern int lbl_8034F5B8[];
+extern int sPlayerRecords[];
 extern int lbl_8034F5D8[];
 extern int gLastInputTick, lbl_8055D3DC, lbl_8055D3E8;
 extern unsigned char lbl_8055D3D4, lbl_8055D3D5;
@@ -250,7 +250,7 @@ startupMessage = 0;
   fn_802B8744();
   Sound_start();
   ((void (*)(int)) fn_8000AF04)(*((int *) (((char *) arg0) + 0x3E8)));
-  entry = lbl_8034F5B8;
+  entry = sPlayerRecords;
   i = 0;
   do
   {
@@ -321,7 +321,7 @@ void fn_8000B09C(int arg0) {
     fn_80127954();
     fn_80128684();
     fn_80265D78();
-    entry = lbl_8034F5B8;
+    entry = sPlayerRecords;
     i = 0;
     do {
         fn_80133348(i + 0xC, (int)lbl_802FBEC8, *entry);
@@ -658,7 +658,7 @@ event_5c:
     goto done;
 
 default_event:
-    fn_8000BF10(key, (int)lbl_8034F5B8);
+    fn_8000BF10(key, (int)sPlayerRecords);
 
 done:
     return;
@@ -675,13 +675,13 @@ extern int fn_801E868C(int, int *, int *);
 extern int fn_801E86F8(int);
 extern void *fn_801EA9A0(void);
 /* Polls per-slot controller/input events and dispatches them: acknowledges type 0/3
- * changes (updating slot state or cycling a config entry in lbl_8034F5B8 when the
+ * changes (updating slot state or cycling a config entry in sPlayerRecords when the
  * global at fn_801EA9A0()+0x30 is not 3), and forwards other event types to
  * fn_80007554. */
 void fn_8000B838(void) {
     int eventType;
     int eventParam;
-    char *slotData = (char *)&lbl_8034F5B8;
+    char *slotData = (char *)&sPlayerRecords;
     int slot = 0;
 
     goto check;
@@ -864,7 +864,7 @@ exit:
  * for a minute. */
 void runGameLoopPass(void) {
     extern char sRaceOverMsg[], sSnoozeMsg[];
-    struct PlayerRecord *record = (struct PlayerRecord *)&lbl_8034F5B8;
+    struct PlayerRecord *record = (struct PlayerRecord *)&sPlayerRecords;
     int player = 0;
 
     goto check;
@@ -1141,7 +1141,7 @@ void fn_8000C630(int value, int playerIndex) {
         } while (i < 4);
         return;
     }
-    *(int *)((char *)&lbl_8034F5B8 + playerIndex * 8 + 4) = value;
+    *(int *)((char *)&sPlayerRecords + playerIndex * 8 + 4) = value;
 }
 
 /* Return the label string for the current UI/menu state: "Off", "Special", "Garage", or "Unknown". */
