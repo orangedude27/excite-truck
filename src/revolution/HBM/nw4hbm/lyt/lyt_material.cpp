@@ -643,6 +643,7 @@ void Material::SetTevStageNum(u8 num) {
     }
 }
 
+// Sets the number of indirect stages, re-initializing each newly enabled stage.
 void Material::SetIndStageNum(u8 num) {
     NW4HBMAssert_Line(num <= mGXMemCap.indStage, 958);
 
