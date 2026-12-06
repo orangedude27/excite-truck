@@ -27,7 +27,7 @@ extern f32 lbl_80350ED8[];
 
 extern s32 lbl_8055D490;
 extern s32 lbl_80558A90;
-extern f32 lbl_805602C8;
+extern f32 gUITextScale;
 extern void queueTextDraw(char *, s32, s32, s32, f32, f32, f32);
 extern f64 lbl_80560268;
 extern f64 lbl_805602D8;
@@ -280,7 +280,7 @@ void fn_8000F40C(void) {
 extern s32 lbl_8055D4CC;
 extern s32 lbl_8055D490;
 extern s32 lbl_80558A90;
-extern f32 lbl_805602C8;
+extern f32 gUITextScale;
 extern f64 lbl_80560268;
 extern s32 fn_8023441C(void);
 extern s32 fontGlyphHeight(s32);
@@ -304,7 +304,7 @@ void fn_8000F464(void) {
 
 extern s32 fontGlyphHeight(s32);
 extern s32 lbl_8055D490;
-extern f32 lbl_805602C8;
+extern f32 gUITextScale;
 extern f64 lbl_80560268;
 /* The UI's 9-slice frame art set: fn_8000F498 opens it by name, drawUiFrameAlt
  * lays its nine pictures as a frame, fn_8000F4BC releases it. */
@@ -786,10 +786,10 @@ void drawScaledText(s32 arg0, s32 arg1, const char *fmt, f32 farg0, f32 farg1, f
     char buffer[0x200];
     va_list args;
 
-    /* Format a printf-style string and draw it with queueTextDraw, scaling text by lbl_805602C8 (0.733333). */
+    /* Format a printf-style string and draw it with queueTextDraw, scaling text by gUITextScale (0.733333). */
     va_start(args, farg2);
     vsprintf(buffer, fmt, args);
-    queueTextDraw(buffer, arg0, arg1, 0, farg1, farg2, lbl_805602C8 * farg0);
+    queueTextDraw(buffer, arg0, arg1, 0, farg1, farg2, gUITextScale * farg0);
 }
 #pragma pop
 
@@ -801,7 +801,7 @@ extern void queueTextDraw(char *, s32, s32, s32, f32, f32, f32);
 #pragma scheduling invalid_target
 /* Format a printf-style string and draw it twice with queueTextDraw: a shadow pass
    offset by TEXT_SHADOW_OFFSET (2.0f) that uses the high byte of fontSet as the font,
-   then the main pass at (x, y). Text size is scaled by the UI text scale lbl_805602C8
+   then the main pass at (x, y). Text size is scaled by the UI text scale gUITextScale
    (0.733333). */
 void drawShadowedText(s32 fontSet, s32 color, const char *fmt, f32 size, f32 x, f32 y, ...) {
     char textBuffer[0x200];
@@ -809,8 +809,8 @@ void drawShadowedText(s32 fontSet, s32 color, const char *fmt, f32 size, f32 x, 
     va_start(args, y);
     vsprintf(textBuffer, fmt, args);
     queueTextDraw(textBuffer, fontSet & 0xFF000000, color, 0,
-                TEXT_SHADOW_OFFSET + x, y - TEXT_SHADOW_OFFSET, lbl_805602C8 * size);
-    queueTextDraw(textBuffer, fontSet, color, 0, x, y, lbl_805602C8 * size);
+                TEXT_SHADOW_OFFSET + x, y - TEXT_SHADOW_OFFSET, gUITextScale * size);
+    queueTextDraw(textBuffer, fontSet, color, 0, x, y, gUITextScale * size);
 }
 #pragma scheduling on
 #pragma pop
@@ -827,7 +827,7 @@ void fn_80010188(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f
     va_start(args, y);
     vsprintf(textBuffer, fmt, args);
     drawTextLine(textBuffer, lbl_8055D490, color, lineHeight,
-                x, y, lbl_805602C8 * scale,
+                x, y, gUITextScale * scale,
                 lbl_80560280, lbl_80560264);
 }
 
@@ -864,7 +864,7 @@ void drawDashHelperText(s32 color, s32 fontId, const char *fmt, f32 y, f32 x, f3
 /* printf-style UI text draw: formats the message into a scratch buffer, then queues a
    word-wrapped draw of it (Text_drawWordWrapped) with the default UI font (lbl_8055D490) in the
    given color/flags at (x, y), wrapped at `width` and drawn at `scale` times the UI
-   scale factor lbl_805602C8. The trailing 1 selects Text_drawWordWrapped's queued-draw mode. */
+   scale factor gUITextScale. The trailing 1 selects Text_drawWordWrapped's queued-draw mode. */
 void drawWordWrappedText(s32 color, s32 flags, f32 scale, f32 x, f32 y, f32 width, const char *fmt, ...) {
     char buffer[0x200];
     va_list args;
@@ -872,7 +872,7 @@ void drawWordWrappedText(s32 color, s32 flags, f32 scale, f32 x, f32 y, f32 widt
     vsprintf(buffer, fmt, args);
     Text_drawWordWrapped(buffer, lbl_8055D490,
                 x, y, width,
-                lbl_805602C8 * scale,
+                gUITextScale * scale,
                 lbl_80560280, lbl_80560264,
                 color, flags, 1);
 }
@@ -884,7 +884,7 @@ void drawWordWrappedText(s32 color, s32 flags, f32 scale, f32 x, f32 y, f32 widt
    and queues a draw of it (drawTextLine) with the "bigtext.gtx" font context
    (lbl_8055D498) in the given colour and line height, at (x, y) and at the given
    text scale -- unlike fn_80010188, which draws the same way with the normal UI
-   font, the scale is used as-is and not multiplied by the UI scale lbl_805602C8.
+   font, the scale is used as-is and not multiplied by the UI scale gUITextScale.
    The two trailing floats are the default 0.0f and 1.0f pen values. */
 void fn_800104B0(s32 color, s32 lineHeight, const char *fmt, f32 scale, f32 x, f32 y, ...) {
     char textBuffer[0x200];
@@ -1040,7 +1040,7 @@ s32 scaledTextWidthFixed(s32 scaleValue, s32 text) {
 #pragma pop
 /* Measures text width with the default UI font, scaled by the given factor and the UI text scale. */
 f32 scaledTextWidth(f32 scale, s32 text) {
-    return (scale * ((f32 (*)(s32, s32, f32))getTextWidth)(lbl_8055D490, text, lbl_80560264)) * lbl_805602C8;
+    return (scale * ((f32 (*)(s32, s32, f32))getTextWidth)(lbl_8055D490, text, lbl_80560264)) * gUITextScale;
 }
 #pragma pop
 extern s32 lbl_80558A90;
@@ -1049,11 +1049,11 @@ extern s32 lbl_80558A90;
 #pragma paired_single off
 #pragma fp_contract off
 f32 scaledTextHeight(f32 value) {
-    /* Scale a value by the UI text scale factor (lbl_805602C8) and a count
+    /* Scale a value by the UI text scale factor (gUITextScale) and a count
      * queried from the UI/font object (lbl_8055D490). */
     f32 count;
     count = (f32)fontGlyphHeight(lbl_8055D490);
-    return lbl_805602C8 * (value * count);
+    return gUITextScale * (value * count);
 }
 #pragma pop
 /* Scale an integer value by the default UI font's metric using fixed point:
@@ -1071,7 +1071,7 @@ s32 scaleByFontMetric(s32 value) {
 extern s32 fontGlyphHeight(s32);
 extern s32 lbl_8055D490;
 extern s32 lbl_80558A90;
-extern f32 lbl_805602C8;
+extern f32 gUITextScale;
 extern f64 lbl_80560268;
 /* Convert a signed integer to float divided by a fixed-point scale constant. */
 f32 metricToScale(s32 value)
@@ -2792,7 +2792,7 @@ void fn_8000F0E4(void) {
 #define uiTextScaleMetric     lbl_80558A90
 #define uiScaleFactor         lbl_8055D49C
 #define bigTextTextureHandle  lbl_8055D498
-#define uiTextScaleMultiplier lbl_805602C8
+#define uiTextScaleMultiplier gUITextScale
 #define bigTextTextureName    lbl_802FC414
     s32 fontHandle;
     f32 fontSize;
