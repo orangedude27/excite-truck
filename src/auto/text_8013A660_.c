@@ -74,7 +74,7 @@ int getDifficultyPrefix(int difficultyIndex) {
 
 #pragma push
 #pragma inline_depth(0)
-char *fn_8013A708(char *dest, int prefixIndex, int suffix) {
+char *buildDifficultyElementName(char *dest, int prefixIndex, int suffix) {
     /* Builds a name by copying the difficulty prefix for prefixIndex and appending the suffix. */
     strcpy(dest, (char *)getDifficultyPrefix(prefixIndex));
     fn_80028E00(dest, suffix);
@@ -82,10 +82,10 @@ char *fn_8013A708(char *dest, int prefixIndex, int suffix) {
 }
 #pragma pop
 
-#pragma dont_inline fn_8013A708
+#pragma dont_inline buildDifficultyElementName
 #pragma cplusplus on
 /* Return 1 if the parameter table `table` holds any of the three difficulty-
- * prefixed variants ("easy_", "medium_", "hard_", built by fn_8013A708) of
+ * prefixed variants ("easy_", "medium_", "hard_", built by buildDifficultyElementName) of
  * `elementSuffix`, or 0 when none of the three exists. */
 extern "C" int fn_8013A760(unkVtable **table, int elementSuffix) {
     struct ParamTable {
@@ -95,7 +95,7 @@ extern "C" int fn_8013A760(unkVtable **table, int elementSuffix) {
     char elementName[0x20];
     int difficultyIndex = 0;
     do {
-        char *name = ((char *(*)(char *, int, int))fn_8013A708)(elementName, difficultyIndex, elementSuffix);
+        char *name = ((char *(*)(char *, int, int))buildDifficultyElementName)(elementName, difficultyIndex, elementSuffix);
         if (((ParamTable *)table)->hasElement(name) != 0)
             return 1;
         difficultyIndex++;
@@ -110,7 +110,7 @@ void fn_8013A7E8(unkVtable **arg0, char *arg1, char *arg2) {
     char buffer[0x20];
     int i = 0;
     do {
-        char *name = ((char *(*)(char *, int, int))fn_8013A708)(buffer, i, (int)arg1);
+        char *name = ((char *(*)(char *, int, int))buildDifficultyElementName)(buffer, i, (int)arg1);
         ((void (*)(unkVtable **, char *, char *))fn_8013A660)(arg0, name, arg2);
         i++;
     } while (i < 3);
@@ -145,7 +145,7 @@ extern "C" int readPlainSkillSpeed(float *outValues, void *reader) {
 #pragma cplusplus on
 extern "C" float getInterpolatedElement(void *arg0, int arg1, int arg2, float arg3) {
     /* Interpolate a table float between row arg2 and arg2+1 for column arg1.
-     * Builds the element name for each row via fn_8013A708 and reads it through
+     * Builds the element name for each row via buildDifficultyElementName and reads it through
      * vtable slot 0x24 (get float by name), then lerps: value2 + arg3*(value1-value2). */
     class LocalVtable {
     public:
@@ -163,9 +163,9 @@ extern "C" float getInterpolatedElement(void *arg0, int arg1, int arg2, float ar
     float temp_f1;
     float temp_f31;
     temp_f31 = ((LocalVtable *)arg0)->get(
-        ((char *(*)(char *, int, int))fn_8013A708)(nameCur, arg2 + 1, arg1));
+        ((char *(*)(char *, int, int))buildDifficultyElementName)(nameCur, arg2 + 1, arg1));
     temp_f1 = ((LocalVtable *)arg0)->get(
-        ((char *(*)(char *, int, int))fn_8013A708)(nameNext, arg2, arg1));
+        ((char *(*)(char *, int, int))buildDifficultyElementName)(nameNext, arg2, arg1));
     return temp_f1 + arg3 * (temp_f31 - temp_f1);
 }
 #pragma pop
@@ -180,7 +180,7 @@ extern "C" float getInterpolatedElement(void *arg0, int arg1, int arg2, float ar
 #define AI_STR_CONTEST_TABLE 0x78 /* "Contest Table" */
 #define AI_STR_EVE_TABLE 0x88     /* "Eve Table" */
 #define AI_STR_NO_SKILL 0x94 /* "skill: !! !! no skill for this contest !! !!" */
-/* The three difficulty prefixes fn_8013A708 puts in front of an element name:
+/* The three difficulty prefixes buildDifficultyElementName puts in front of an element name:
    difficultyPrefixes = {"easy_", "medium_", "hard_"}. */
 #pragma push
 #pragma scheduling invalid_target
