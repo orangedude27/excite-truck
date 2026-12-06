@@ -1095,8 +1095,11 @@ static void cbForStateMotorStopped(u32 intType) {
     }
 }
 
+// State handler: takes the highest-priority queued command and routes it by the flags
+// that outrank it (fatal error, pause, resume point) and by the motor state; leaves
+// executing NULL when nothing can be dispatched.
 static void stateReady(void) {
-    DVDCommandBlock* block;
+    DVDCommandBlock* finished;
 
     if (!__DVDCheckWaitingQueue()) {
         executing = NULL;
@@ -1114,11 +1117,11 @@ static void stateReady(void) {
     if (FatalErrorFlag) {
         executing->state = DVD_STATE_FATAL;
 
-        block = executing;
+        finished = executing;
         executing = &DummyCommandBlock;
 
-        if (block->callback != NULL) {
-            block->callback(DVD_RESULT_FATAL_ERROR, block);
+        if (finished->callback != NULL) {
+            finished->callback(DVD_RESULT_FATAL_ERROR, finished);
         }
 
         stateReady();
