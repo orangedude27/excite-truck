@@ -18,7 +18,7 @@ extern void fn_80137C78(s32);
 extern void fn_802411C8(void);
 extern int fn_8023FF1C(int);
 extern void fn_8023BB0C(void);
-extern void fn_8023B9EC(int, int, int, int, int);
+extern void MSingle_DoEvent(int, int, int, int, int);
 extern void fn_8001EFC8(void);
 extern int fn_8024A4CC(int *, int *, int *);
 extern s32 fn_80128668(void);
@@ -151,7 +151,7 @@ extern char lbl_80341328[];
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-void fn_8023B9EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void MSingle_DoEvent(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     /* Run the single-player event loop ("msingle:do_event()"): initialize a frame context each iteration, enable mirror mode when requested, process/update it, and repeat while active. */
     struct Context {
         u8 pad[0x3E4];
@@ -213,7 +213,7 @@ void fn_8023BB0C(void) {
 }
 
 #pragma dont_inline on
-/* Runs the multiplayer event selection and race loop: repeatedly prompts for an event (fn_8024A4CC), runs truck selection (fn_8023FF1C), and if not canceled refreshes driver slots and executes the event (fn_8023B9EC). */
+/* Runs the multiplayer event selection and race loop: repeatedly prompts for an event (fn_8024A4CC), runs truck selection (fn_8023FF1C), and if not canceled refreshes driver slots and executes the event (MSingle_DoEvent). */
 void fn_8023BBA8(void) {
 #define MRoll_Reset fn_802411C8
 #define MRoll_SelectTrucks fn_8023FF1C
@@ -232,7 +232,7 @@ run_event:
     MRoll_Reset();
     if (MRoll_SelectTrucks(1) != 1) {
         MSingle_RefreshDriverSlots();
-        fn_8023B9EC(cupIndex, eventIndex, 0, mirrorMode, 0);
+        MSingle_DoEvent(cupIndex, eventIndex, 0, mirrorMode, 0);
         MSingle_PostEvent();
     }
 select_event:
@@ -295,7 +295,7 @@ void fn_8023BCEC(void) {
             fn_8000DA10();
             fn_800169F8(fn_8000DB34(), 0);
             fn_80016970(0, driverId, vehicleParam, trackParam);
-            fn_8023B9EC(selA, selB, (s32)eventParamBuf, selC, savedFlag);
+            MSingle_DoEvent(selA, selB, (s32)eventParamBuf, selC, savedFlag);
             fn_80137C80(0);
         }
     }
@@ -349,9 +349,9 @@ extern s32 *fn_80012870(s32, s32);
 extern void fn_8023BE38(int, int);
 #pragma dont_inline on
 /* Run the context/frame sequence with the given context id, index and parameter,
- * leaving the two extra options of fn_8023B9EC at their zero defaults. */
+ * leaving the two extra options of MSingle_DoEvent at their zero defaults. */
 void fn_8023BEB8(s32 contextId, s32 index, s32 param) {
-    fn_8023B9EC(contextId, index, param, 0, 0);
+    MSingle_DoEvent(contextId, index, param, 0, 0);
 }
 #pragma dont_inline reset
 
@@ -381,7 +381,7 @@ check:
 #pragma use_lmw_stmw reset
 void fn_8023BF4C(void *args) {
     /* Unpack a debug-command Args block (list, found at +4, arg2 at +8, arg0 at +0xC) and forward it to the command runner. */
-    fn_8023B9EC(*(s32 *)((u8 *)args + 0),
+    MSingle_DoEvent(*(s32 *)((u8 *)args + 0),
                 *(s32 *)((u8 *)args + 4),
                 *(s32 *)((u8 *)args + 0xC),
                 *(s32 *)((u8 *)args + 8), 0);
