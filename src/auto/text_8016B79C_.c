@@ -52,7 +52,7 @@ extern void resetPtrVecCount(void *);
 extern void *initRingChallengeRoundState(void *);
 extern void *constructRingSetController(void *);
 extern void initInlineItemList(void *);
-extern void **fn_8016CE9C(void *, void **);
+extern void **appendToPtrVec(void *, void **);
 extern void fn_8016A0B0(void);
 extern void fn_8016C328(void *);
 extern s32 fn_80207848(void *, s32);
@@ -495,7 +495,7 @@ extern "C" void *createRingChallengeMaster(void *setup) {
             void *newEntry = (void *)operatorNew(0x10, strings + 0x30);
             if (newEntry != 0) newEntry = fn_8016CEC0(newEntry, entryIndex);
             void *entry = newEntry;
-            fn_8016CE9C(master + 4, &entry);
+            appendToPtrVec(master + 4, &entry);
         }
         fn_8016A0B0();
         fn_8016C328(master + 0x30);
@@ -3736,7 +3736,7 @@ extern s32 fn_80179650(void);
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
-void **fn_8016CE9C(void *vec, void **__restrict pValue) {
+void **appendToPtrVec(void *vec, void **__restrict pValue) {
     int index;
     void **data;
     int newIndex;
