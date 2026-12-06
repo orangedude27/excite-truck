@@ -11,6 +11,8 @@ void SeqTrack::SetPlayerTrackNo(int playerTrackNo) {
     mPlayerTrackNo = playerTrackNo;
 }
 
+// Resets all of the track's external mix, parser and channel parameters to
+// their defaults, ready for a new sequence to be parsed on this track.
 void SeqTrack::InitParam() {
     mExtVolume = 1.0f;
     mExtPitch = 1.0f;
