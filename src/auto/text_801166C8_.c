@@ -831,21 +831,21 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
         u8 metadata[0x78];
         u8 state[0x388];
     } local;
+    u32 __repair_phase_magic;
     u32 magic;
-    u32 mode;
-    u32 width;
+    int width;
     u32 height;
-    u32 count;
-    u32 roundedHeight;
+    u32 roundedHeight_1;
+    u32 roundedHeight_2;
     u32 blockBytes;
     register void *allocated;
     u32 activeFlags;
-    u32 format;
     s32 *result;
     register s32 (*openStream)(void *, void *, s32) = fn_8011ACC4;
+
     if (!(arg1 & 0x4000)) {
         lbl_80559944 = 1;
-        *(volatile u32 *)&lbl_8041D608 = 0;
+        *(u32 *)&lbl_8041D608 = 0;
         memset(local.state, 0, 0x388);
         *(s32 *)(local.state + 0x2A0) = binkGetTimeMs();
     }
@@ -865,112 +865,111 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
             local.state + 0xF0, 0, local.header, 0x2C);
     }
     magic = *(u32 *)local.header;
-    if (magic == 0x664B4942 || magic == 0x674B4942 || magic == 0x684B4942 || magic == 0x694B4942) {
-        if (*(s32 *)(local.state + 0x110) != 0) {
-            fn_80116E2C((const u8 *)(lbl_802F6528 + 0x14));
-            if ((arg1 & 0x04000000) == 0) {
-                s32 (*close)(void *) = *(s32 (**)(void *))(local.state + 0x104);
-                if (close != 0) close(local.state + 0xF0);
-            }
-            return 0;
+    if ((magic != 0x664B4942 && magic != 0x674B4942 && magic != 0x684B4942 && magic != 0x694B4942) ||
+        *(s32 *)(local.state + 0x110) != 0) {
+        fn_80116E2C((const u8 *)(lbl_802F6528 + 0x14));
+err_close:
+        if ((arg1 & 0x04000000) == 0) {
+            ((void (*)(void *))*(void **)(local.state + 0x104))(local.state + 0xF0);
         }
-    } else if (*(s32 *)(local.header + 8) == 0) {
+        return 0;
+    }
+    if (*(s32 *)(local.header + 8) == 0) {
         fn_80116E2C((const u8 *)(lbl_802F6528 + 0x25));
+        goto err_close;
     }
-    width = *(u32 *)(local.header + 0x14);
     height = *(u32 *)(local.header + 0x18);
-    format = *(u32 *)(local.header + 0x24);
-    *(volatile u32 *)(local.state + 0) = width;
-    *(volatile u32 *)(local.state + 4) = height;
-    *(volatile u32 *)(local.state + 0x23C) = width;
-    *(volatile u32 *)(local.state + 0x240) = height;
-    *(volatile u32 *)(local.state + 0x24) = format;
-    *(volatile u32 *)(local.state + 0xC0) = (width + 15) >> 4;
-    *(volatile u32 *)(local.state + 0x20) = (arg1 & 0x8FFFFFFF) | (format & 0x20000);
-    if ((format & 0x100000) == 0)
-        *(volatile u32 *)(local.state + 0x20) &= ~0x100000;
-    mode = arg1 & 0x70000000;
-    if (mode != 0x70000000) {
-        if (mode == 0)
-            *(volatile u32 *)(local.state + 0x20) |= format & 0x70000000;
+    *(u32 *)(local.state + 0) = (width = *(u32 *)(local.header + 0x14));
+    *(u32 *)(local.state + 4) = height;
+    *(u32 *)(local.state + 0x23C) = width;
+    *(u32 *)(local.state + 0x240) = height;
+    __repair_phase_magic = *(u32 *)(local.header + 0x24);
+    *(u32 *)(local.state + 0x24) = __repair_phase_magic;
+    height = (width + 15); *(u32 *)(local.state + 0xC0) = height >> 4;
+    *(u32 *)(local.state + 0x20) = (arg1 & 0x8FFFFFFF) | (__repair_phase_magic & 0x20000);
+    if ((__repair_phase_magic & 0x100000) == 0)
+        *(u32 *)(local.state + 0x20) &= ~0x100000;
+    height = arg1 & 0x70000000;
+    if (height != 0x70000000) {
+        if (height == 0)
+            *(u32 *)(local.state + 0x20) |= __repair_phase_magic & 0x70000000;
         else
-            *(volatile u32 *)(local.state + 0x20) |= mode;
+            *(u32 *)(local.state + 0x20) |= height;
     }
-    switch (mode) {
-    case 0x30000000:
-        *(volatile u32 *)(local.state + 0) <<= 1;
-        break;
+    switch (*(u32 *)(local.state + 0x20) & 0x70000000) {
     case 0x20000000:
     case 0x10000000:
-        *(volatile u32 *)(local.state + 4) <<= 1;
+        *(u32 *)(local.state + 4) <<= 1;
+        break;
+    case 0x30000000:
+        *(u32 *)(local.state + 0) <<= 1;
         break;
     case 0x50000000:
     case 0x40000000:
-        *(volatile u32 *)(local.state + 0) <<= 1;
-        *(volatile u32 *)(local.state + 4) <<= 1;
+        *(u32 *)(local.state + 0) <<= 1;
+        *(u32 *)(local.state + 4) <<= 1;
         break;
     }
-    if (magic == 0x674B4942) *(volatile u32 *)(local.state + 0x20) |= 0x18000;
-    else if (magic == 0x684B4942) *(volatile u32 *)(local.state + 0x20) |= 0x8000;
-    *(volatile u32 *)(local.state + 0x8) = 0;
-        *(volatile u32 *)(local.state + 0xCC) = *(u32 *)(local.header + 0x10);
+    if (magic == 0x664B4942) {
+    } else if (magic == 0x674B4942) *(u32 *)(local.state + 0x20) |= 0x18000;
+    else if (magic == 0x684B4942) *(u32 *)(local.state + 0x20) |= 0x8000;
+    *(u32 *)(local.state + 0x8) = 0;
+    *(u32 *)(local.state + 0xCC) = *(u32 *)(local.header + 0x10);
     if ((arg1 & 0x1000) && (s32)lbl_80559938 != -1) {
-        *(volatile u32 *)(local.state + 0x14) = lbl_80559938;
-        *(volatile u32 *)(local.state + 0x18) = lbl_8055DEDC;
+        *(u32 *)(local.state + 0x14) = lbl_80559938;
+        *(u32 *)(local.state + 0x18) = lbl_8055DEDC;
         lbl_80559938 = -1;
     } else {
-        *(volatile u32 *)(local.state + 0x14) = *(u32 *)(local.header + 0x1C);
-        *(volatile u32 *)(local.state + 0x18) = *(u32 *)(local.header + 0x20);
+        *(u32 *)(local.state + 0x14) = *(u32 *)(local.header + 0x1C);
+        *(u32 *)(local.state + 0x18) = *(u32 *)(local.header + 0x20);
     }
 
-
-    count = (*(u32 *)(local.header + 0x1C) +
+    __repair_phase_magic = (*(u32 *)(local.header + 0x1C) +
               (*(u32 *)(local.header + 0x20) >> 1)) /
              *(u32 *)(local.header + 0x20);
-        roundedHeight = (*(volatile u32 *)(local.state + 4) + 15) >> 4;
-    blockBytes = *(volatile u32 *)(local.state + 0xC0) * roundedHeight;
-    *(volatile u32 *)(local.state + 0x2A4) = *(u32 *)(local.header + 0x1C);
-    *(volatile u32 *)(local.state + 0x2A8) = *(u32 *)(local.header + 0x20);
-    *(volatile u32 *)(local.state + 0x28) = *(u32 *)(local.header + 4);
-    *(volatile u32 *)(local.state + 0xD0) = *(u32 *)(local.header + 0x28);
-    *(volatile u32 *)(local.state + 0xC8) = *(u32 *)(local.header + 0xC);
-    *(volatile u32 *)(local.state + 0xC4) = blockBytes;
-    *(volatile u32 *)(local.state + 0x2E4) = blockBytes >> 2;
-    *(volatile u32 *)(local.state + 0x2AC) = count;
-    if (!count) *(volatile u32 *)(local.state + 0x2AC) = 1;
-    fn_8011FE20((u32 **)(local.state + 0xBC), *(volatile u32 *)(local.state + 0xC4) + 0x10);
-    fn_8011FE20((u32 **)(local.state + 0x2B4), (*(volatile u32 *)(local.state + 0x2AC)) * 4);
-    fn_8011FE20((u32 **)(local.state + 0x2B8), (*(volatile u32 *)(local.state + 0x2AC)) * 4);
-    fn_8011FE20((u32 **)(local.state + 0x2BC), (*(volatile u32 *)(local.state + 0x2AC)) * 4);
-    fn_8011FE20((u32 **)(local.state + 0x2C0), (*(volatile u32 *)(local.state + 0x2AC)) * 4);
-    fn_8011FE20((u32 **)(local.state + 0x2C4), (*(volatile u32 *)(local.state + 0x2AC)) * 4);
-    fn_8011FE20((u32 **)(local.state + 0x2C8), (*(volatile u32 *)(local.state + 0x2AC)) * 4);
-    fn_8011FE20((u32 **)(local.state + 0x2CC), (*(volatile u32 *)(local.state + 0x2AC)) * 4);
-    count = lbl_80559944;
-    if (count == 0) count = 1;
-    fn_8011FE20((u32 **)(local.state + 0x2F0), count * 0x17C);
+    roundedHeight_1 = (*(u32 *)(local.state + 4) + 15) >> 4;
+    width = *(u32 *)(local.state + 0xC0); roundedHeight_2 = width * roundedHeight_1;
+    *(u32 *)(local.state + 0x2A4) = *(u32 *)(local.header + 0x1C);
+    *(u32 *)(local.state + 0x2A8) = *(u32 *)(local.header + 0x20);
+    *(u32 *)(local.state + 0x28) = *(u32 *)(local.header + 4);
+    *(u32 *)(local.state + 0xD0) = *(u32 *)(local.header + 0x28);
+    *(u32 *)(local.state + 0xC8) = *(u32 *)(local.header + 0xC);
+    *(u32 *)(local.state + 0xC4) = roundedHeight_2;
+    *(u32 *)(local.state + 0x2E4) = roundedHeight_2 >> 2;
+    *(u32 *)(local.state + 0x2AC) = __repair_phase_magic;
+    if (!__repair_phase_magic) *(u32 *)(local.state + 0x2AC) = 1;
+    fn_8011FE20((u32 **)(local.state + 0xBC), *(u32 *)(local.state + 0xC4) + 0x10);
+    fn_8011FE20((u32 **)(local.state + 0x2B4), (*(u32 *)(local.state + 0x2AC)) * 4);
+    fn_8011FE20((u32 **)(local.state + 0x2B8), (*(u32 *)(local.state + 0x2AC)) * 4);
+    fn_8011FE20((u32 **)(local.state + 0x2BC), (*(u32 *)(local.state + 0x2AC)) * 4);
+    fn_8011FE20((u32 **)(local.state + 0x2C0), (*(u32 *)(local.state + 0x2AC)) * 4);
+    fn_8011FE20((u32 **)(local.state + 0x2C4), (*(u32 *)(local.state + 0x2AC)) * 4);
+    fn_8011FE20((u32 **)(local.state + 0x2C8), (*(u32 *)(local.state + 0x2AC)) * 4);
+    fn_8011FE20((u32 **)(local.state + 0x2CC), (*(u32 *)(local.state + 0x2AC)) * 4);
+    fn_8011FE20((u32 **)(local.state + 0x2F0), (lbl_80559944 ? lbl_80559944 : 1) * 0x17C);
     fn_8011FE20((u32 **)(local.state + 0x244), lbl_80559944 * 4);
-    fn_8011DFAC(local.state + 0x300, (*(volatile u32 *)(local.state + 0) + 15) & ~15);
-    fn_8011FE20((u32 **)(local.state + 0x300), *(volatile u32 *)(local.state + 0x300));
-    fn_8011FE20((u32 **)(local.state + 0x304), *(volatile u32 *)(local.state + 0x304));
-    fn_8011FE20((u32 **)(local.state + 0x308), *(volatile u32 *)(local.state + 0x308));
-    fn_8011FE20((u32 **)(local.state + 0x30C), *(volatile u32 *)(local.state + 0x30C));
-    fn_8011FE20((u32 **)(local.state + 0x310), *(volatile u32 *)(local.state + 0x310));
-    fn_8011FE20((u32 **)(local.state + 0x314), *(volatile u32 *)(local.state + 0x314));
-    fn_8011FE20((u32 **)(local.state + 0x318), *(volatile u32 *)(local.state + 0x318));
-    fn_8011FE20((u32 **)(local.state + 0x31C), *(volatile u32 *)(local.state + 0x31C));
-    fn_8011FE20((u32 **)(local.state + 0x320), *(volatile u32 *)(local.state + 0x320));
+    fn_8011DFAC(local.state + 0x300, (*(u32 *)(local.state + 0) + 15) & ~15);
+    fn_8011FE20((u32 **)(local.state + 0x300), *(u32 *)(local.state + 0x300));
+    fn_8011FE20((u32 **)(local.state + 0x304), *(u32 *)(local.state + 0x304));
+    fn_8011FE20((u32 **)(local.state + 0x308), *(u32 *)(local.state + 0x308));
+    fn_8011FE20((u32 **)(local.state + 0x30C), *(u32 *)(local.state + 0x30C));
+    fn_8011FE20((u32 **)(local.state + 0x310), *(u32 *)(local.state + 0x310));
+    fn_8011FE20((u32 **)(local.state + 0x314), *(u32 *)(local.state + 0x314));
+    fn_8011FE20((u32 **)(local.state + 0x318), *(u32 *)(local.state + 0x318));
+    fn_8011FE20((u32 **)(local.state + 0x31C), *(u32 *)(local.state + 0x31C));
+    fn_8011FE20((u32 **)(local.state + 0x320), *(u32 *)(local.state + 0x320));
     if ((arg1 & 0x04000000) == 0) {
-        fn_8011FE20((u32 **)(local.state + 0xEC), (*(volatile u32 *)(local.state + 0xCC) + 1) * 4);
-        fn_8011FE20((u32 **)(local.state + 0x248), *(volatile u32 *)(local.state + 0xD0) * 4);
-        fn_8011FE20((u32 **)(local.state + 0x24C), *(volatile u32 *)(local.state + 0xD0) * 4);
-        fn_8011FE20((u32 **)(local.state + 0x250), *(volatile u32 *)(local.state + 0xD0) * 4);
+        fn_8011FE20((u32 **)(local.state + 0xEC), (*(u32 *)(local.state + 0xCC) + 1) * 4);
+        fn_8011FE20((u32 **)(local.state + 0x248), *(u32 *)(local.state + 0xD0) * 4);
+        fn_8011FE20((u32 **)(local.state + 0x24C), *(u32 *)(local.state + 0xD0) * 4);
+        fn_8011FE20((u32 **)(local.state + 0x250), *(u32 *)(local.state + 0xD0) * 4);
     }
     {
         allocated = ((void *(*)(void *, s32))fn_80116DDC)(local.state, 0x388);
         if (allocated == 0) {
+err_oom:
             fn_80116E2C((const u8 *)(lbl_802F6528 + 0x59));
-            return 0;
+            goto err_close;
         }
         memcpy(allocated, local.state, 0x388);
         *(void **)((u8 *)allocated + 0x10C) = allocated;
@@ -980,30 +979,29 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
         **(u32 **)((u8 *)allocated + 0x2C4) = 0;
         **(u32 **)((u8 *)allocated + 0x2C8) = 0;
         **(u32 **)((u8 *)allocated + 0x2CC) = 0;
-        activeFlags = *(u32 *)((u8 *)allocated + 0xD0);
         if (arg1 & 0x04000000) {
             *(u32 **)((u8 *)allocated + 0x248) = (u32 *)((u8 *)arg0 + 0x2C);
-            *(u32 **)((u8 *)allocated + 0x24C) = (u32 *)((u8 *)arg0 + (activeFlags << 2) + 0x2C);
-            *(u32 **)((u8 *)allocated + 0x250) = (u32 *)((u8 *)arg0 + (activeFlags << 3) + 0x2C);
-            *(u32 **)((u8 *)allocated + 0xEC) = (u32 *)((u8 *)arg0 + (activeFlags * 12) + 0x2C);
+            *(u32 **)((u8 *)allocated + 0x24C) = (u32 *)((u8 *)arg0 + ((*(u32 *)((u8 *)allocated + 0xD0)) << 2) + 0x2C);
+            *(u32 **)((u8 *)allocated + 0x250) = (u32 *)((u8 *)arg0 + ((*(u32 *)((u8 *)allocated + 0xD0)) << 3) + 0x2C);
+            *(u32 **)((u8 *)allocated + 0xEC) = (u32 *)((u8 *)arg0 + ((*(u32 *)((u8 *)allocated + 0xD0)) * 12) + 0x2C);
         } else {
-            do {
-                ((void (*)(void *, s32, void *, s32))*(void **)((u8 *)allocated + 0xF0))(
-                    (u8 *)allocated + 0xF0, -1,
-                    *(void **)((u8 *)allocated + 0x248), activeFlags << 2);
-                ((void (*)(void *, s32, void *, s32))*(void **)((u8 *)allocated + 0xF0))(
-                    (u8 *)allocated + 0xF0, -1,
-                    *(void **)((u8 *)allocated + 0x24C), activeFlags << 2);
-                ((void (*)(void *, s32, void *, s32))*(void **)((u8 *)allocated + 0xF0))(
-                    (u8 *)allocated + 0xF0, -1,
-                    *(void **)((u8 *)allocated + 0x250), activeFlags << 2);
-                ((void (*)(void *, s32, void *, s32))*(void **)((u8 *)allocated + 0xF0))(
-                    (u8 *)allocated + 0xF0, -1,
-                    *(void **)((u8 *)allocated + 0xEC),
-                    (*(u32 *)((u8 *)allocated + 0xCC) + 1) << 2);
-            } while (*(s32 *)((u8 *)allocated + 0x110) == 0);
-            fn_80116E2C((const u8 *)(lbl_802F6528 + 0x68));
-            return 0;
+            ((void (*)(void *, s32, void *, s32))*(void **)((u8 *)allocated + 0xF0))(
+                (u8 *)allocated + 0xF0, -1,
+                *(void **)((u8 *)allocated + 0x248), (*(u32 *)((u8 *)allocated + 0xD0)) << 2);
+            ((void (*)(void *, s32, void *, s32))*(void **)((u8 *)allocated + 0xF0))(
+                (u8 *)allocated + 0xF0, -1,
+                *(void **)((u8 *)allocated + 0x24C), (*(u32 *)((u8 *)allocated + 0xD0)) << 2);
+            ((void (*)(void *, s32, void *, s32))*(void **)((u8 *)allocated + 0xF0))(
+                (u8 *)allocated + 0xF0, -1,
+                *(void **)((u8 *)allocated + 0x250), (*(u32 *)((u8 *)allocated + 0xD0)) << 2);
+            ((void (*)(void *, s32, void *, s32))*(void **)((u8 *)allocated + 0xF0))(
+                (u8 *)allocated + 0xF0, -1,
+                *(void **)((u8 *)allocated + 0xEC),
+                (*(u32 *)((u8 *)allocated + 0xCC) + 1) << 2);
+            if (*(s32 *)((u8 *)allocated + 0x110) != 0) {
+                fn_80116E2C((const u8 *)(lbl_802F6528 + 0x68));
+                goto err_close;
+            }
         }
         *(u32 *)((u8 *)allocated + 0xD4) = fn_801174B0(
             *(s32 *)((u8 *)allocated + 8),
@@ -1014,7 +1012,8 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
         if ((arg1 & 0x400) == 0) {
             u8 *record, *records, *outA, *outB, *outC, *outD;
             void *copiedMetadata;
-            u32 metadataIndex, alignedRows;
+            s32 metadataIndex;
+            u32 alignedRows;
             s32 needsCopy;
             fn_80117618(allocated, local.metadata);
             records = local.metadata;
@@ -1023,7 +1022,7 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
             outC = local.metadata + 0x34;
             outD = local.metadata + 0x40;
             needsCopy = 0;
-            for (metadataIndex = 0; metadataIndex < *(volatile u32 *)local.metadata; metadataIndex++) {
+            for (metadataIndex = 0; metadataIndex < *(s32 *)local.metadata; metadataIndex++) {
                 alignedRows = (*(u32 *)(local.metadata + 0x44) + 15) & ~15;
                 record = records + metadataIndex * 0x30;
                 if (*(u32 *)(record + 0x18) != 0) {
@@ -1063,9 +1062,9 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
                 copiedMetadata = ((void *(*)(void *, s32))fn_80116DDC)(allocated, 0x78);
                 *(void **)((u8 *)allocated + 0x384) = copiedMetadata;
                 if (copiedMetadata == 0) {
+err_free_alloc:
                     ((void (*)(void *))fn_80120084)(allocated);
-                    fn_80116E2C((const u8 *)(lbl_802F6528 + 0x59));
-                    return 0;
+                    goto err_oom;
                 }
                 *(void **)((u8 *)allocated + 0xB8) = copiedMetadata;
                 memcpy(copiedMetadata, local.metadata, 0x78);
@@ -1074,9 +1073,11 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
         {
             u8 *entry;
             void *buffer, *oldBuffer, *texture;
-            u32 filePosition, begin, i, j, kept, dstOffset, tableOffset;
+            u32 filePosition, begin, i, kept, dstOffset, tableOffset;
+            s32 j;
             u32 scanIndex, listCount, entryIndex, flags2, size, inputFlags, n;
-            u32 *input, *inputA, *table, *indices;
+            u32 *input, *inputA, *indices;
+            s32 *table;
             u32 id;
             s32 room, textureMode;
             u32 lastFlag;
@@ -1088,10 +1089,11 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
         } else {
             *(u32 *)((u8 *)allocated + 0x238) = *(u32 *)((u8 *)allocated + 0xD4);
         }
-        activeFlags = 0;
         if ((arg1 & 0x00400000) && (s32)lbl_80559940 != -1) {
             activeFlags = lbl_80559940;
             lbl_80559940 = -1;
+        } else {
+            activeFlags = 0;
         }
         if (arg1 & 0x04000000) {
             *(u32 **)((u8 *)allocated + 0xE8) =
@@ -1108,16 +1110,13 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
             if (arg1 & 0x2000) {
                 input = *(u32 **)((u8 *)allocated + 0xEC);
                 begin = (*(u32 *)((u8 *)allocated + 0x28) + 8) - (input[0] & ~1);
-                buffer = ((void *(*)(void *, s32, ...))fn_80116DDC)(
-                    allocated, begin, input[0]);
+                buffer = ((void *(*)(void *, s32))fn_80116DDC)(allocated, begin);
                 *(void **)((u8 *)allocated + 0xE8) = buffer;
                 if (buffer == 0) {
                     oldBuffer = *(void **)((u8 *)allocated + 0xB8);
                     if (oldBuffer != 0)
                         ((void (*)(void *))fn_80120084)(oldBuffer);
-                    ((void (*)(void *))fn_80120084)(allocated);
-                    fn_80116E2C((const u8 *)(lbl_802F6528 + 0x59));
-                    return 0;
+                    goto err_free_alloc;
                 }
                 ((void (*)(void *, void *, s32, s32, s32))*(void **)((u8 *)allocated + 0xFC))(
                     (u8 *)allocated + 0xF0, 0, 0,
@@ -1140,11 +1139,11 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
                     *(s32 *)((u8 *)allocated + 0x28) + 8, activeFlags);
             }
         }
-        **(u32 **)((u8 *)allocated + 0xBC) = 0;
+        ((u8 *)*(u32 **)((u8 *)allocated + 0xBC))[*(u32 *)((u8 *)allocated + 0xC4)] = 0;
         *(s32 *)((u8 *)allocated + 0x0C) = -1;
         if (*(s32 *)((u8 *)allocated + 0x14) != 0) {
             *(s32 *)((u8 *)allocated + 0x270) =
-                fn_80116BD4(0x7D0, *(s32 *)((u8 *)allocated + 0x18), 0);
+                fn_80116BD4(0x7D0, *(s32 *)((u8 *)allocated + 0x18), *(s32 *)((u8 *)allocated + 0x14));
         } else {
             *(s32 *)((u8 *)allocated + 0x270) = 0x7D0;
         }
@@ -1156,9 +1155,8 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
         *(u32 *)((u8 *)allocated + 0x2E8) = 0;
         if (*(s32 *)((u8 *)allocated + 0xD0) != 0 && lbl_80559944 != 0) {
             for (i = 0; i < lbl_80559944; i++) {
-                table = *(u32 **)((u8 *)allocated + 0x250);
-                for (j = 0; j < (u32)*(s32 *)((u8 *)allocated + 0xD0); j++) {
-                    if (table[j] == ((u32 *)&lbl_8041D608)[i]) {
+                for (j = 0; j < *(s32 *)((u8 *)allocated + 0xD0); j++) {
+                    if ((*(s32 **)((u8 *)allocated + 0x250))[j] == ((s32 *)&lbl_8041D608)[i]) {
                         n = *(u32 *)((u8 *)allocated + 0x2E8);
                         ((u32 *)*(u32 **)((u8 *)allocated + 0x244))[n] = j;
                         *(u32 *)((u8 *)allocated + 0x2E8) = n + 1;
@@ -1168,7 +1166,7 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
             }
         }
         lbl_80559944 = 1;
-        *(volatile u32 *)&lbl_8041D608 = 0;
+        *(u32 *)&lbl_8041D608 = 0;
         dstOffset = 0;
         tableOffset = 0;
         scanIndex = 0;
@@ -1179,12 +1177,12 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
             flags2 = ((u32 *)*(u32 **)((u8 *)allocated + 0x24C))[entryIndex];
             if (((flags2 >> 31) || ((flags2 >> 28) & 1)) && lbl_8055DECC != 0) {
                 id = flags2 & 0xFFFF;
-                if (*(u32 *)((u8 *)allocated + 0x14) != 0 &&
-                    *(u32 *)((u8 *)allocated + 0x18) != 0) {
-                    id = (u16)((f64)*(u32 *)(local.state + 0x2A8) *
-                        ((f64)(u32)id * (f64)*(u32 *)((u8 *)allocated + 0x14)) /
-                        ((f64)*(u32 *)((u8 *)allocated + 0x18) *
-                         (f64)*(u32 *)(local.state + 0x2A4)));
+                if (*(s32 *)(local.state + 0x14) != 0 &&
+                    *(s32 *)(local.state + 0x18) != 0) {
+                    id = (u16)((f64)*(s32 *)(local.state + 0x2A8) *
+                        ((f64)(s32)id * (f64)*(s32 *)(local.state + 0x14)) /
+                        ((f64)*(s32 *)(local.state + 0x18) *
+                         (f64)*(s32 *)(local.state + 0x2A4)));
                 }
                 if (((s32 (*)(void *, s32, s32, s32, s32, void *))lbl_8055DECC)(
                     (*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset), id, ((flags2 >> 27) & 8) + 8,
@@ -1197,8 +1195,8 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
                         *(u32 *)((u8 *)*(u32 **)((u8 *)allocated + 0x244) + tableOffset)];
                     *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x28) = (size + 0xFF) & ~0xFF;
                     *(void **)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x2C) =
-                        ((void *(*)(void *, s32, ...))fn_80116DDC)(
-                            allocated, *(s32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x28), size, inputA);
+                        ((void *(*)(void *, s32))fn_80116DDC)(
+                            allocated, *(s32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x28));
                     if (*(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x2C) == 0) {
                         ((void (*)(void *))*(void **)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x1C))((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset));
                     } else {
@@ -1206,7 +1204,7 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
                         if (room < 0) room = 0;
                         inputFlags = (*(u32 **)((u8 *)allocated + 0x24C))[
                             *(u32 *)((u8 *)*(u32 **)((u8 *)allocated + 0x244) + tableOffset)];
-                        *(s32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x44) = ((u32)__cntlzw((inputFlags << 5) & 8) >> 5);
+                        *(s32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x44) = ((u32)__cntlzw((inputFlags >> 27) & 8) >> 5);
                         *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x30) =
                             *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x2C) + *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x28);
                         *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x34) = *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x2C);
@@ -1222,13 +1220,13 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
                             *(u32 *)((u8 *)*(u32 **)((u8 *)allocated + 0x244) + tableOffset)];
                         texture = 0;
                         if ((lastFlag >> 31) || ((lastFlag >> 28) & 1)) {
-                            textureMode = (lastFlag >> 28) & 1;
+                            textureMode = (lastFlag >> 31) ? 0 : 1;
                             texture = fn_8011B584((u16)lastFlag,
                                                   ((lastFlag >> 29) & 1) + 1,
                                                   textureMode, 0);
                         }
                         *(void **)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x3C) = texture;
-                        if (*(volatile u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x3C) == 0) {
+                        if (*(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x3C) == 0) {
                             ((void (*)(void *))*(void **)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x1C))((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset));
                             *(u32 *)((*(u8 **)((u8 *)allocated + 0x2F0) + dstOffset) + 0x2C) = 0;
                         }
@@ -9657,16 +9655,22 @@ void fn_80127398(s32 groupIndex) {
         }
     }
 }
+
+char getGamePadState(void) {
+    extern char lbl_8055DF08;
+    return lbl_8055DF08;
+}
+
 #pragma opt_propagation on
 #pragma scheduling on
 extern char lbl_8055DF08;
 /* Returns the mode-exit request flag polled by mode loops to break out and tear down. */
-char fn_8012742C(void) {
+char getModeExitRequest(void) {
     return lbl_8055DF08;
 }
 
 void fn_80127434(void) {
-    /* Clear the global mode-exit request flag read by fn_8012742C; mode loops poll
+    /* Clear the global mode-exit request flag read by getModeExitRequest; mode loops poll
        it to break out and tear down, so this resets it before starting a new mode. */
     lbl_8055DF08 = 0;
 }
