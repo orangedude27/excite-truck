@@ -309,7 +309,7 @@ extern int lbl_8055FFA8;             /* channels whose voices used a speaker lat
  * state and queues them to the remote as stream data.  A channel whose stream
  * is open but that was skipped marks its encoder to restart on the next frame;
  * the mix pointer is advanced once, after all channels, if any of them read. */
-/* Remote-speaker pump: ADPCM-encode and send a 0x28-sample frame to each eligible Wii remote speaker stream, marking skipped streams to restart. */ void fn_802E52EC(void) {
+/* Remote-speaker pump: ADPCM-encode and send a 0x28-sample frame to each eligible Wii remote speaker stream, marking skipped streams to restart. */ void SpuSpeakerPumpCallback(void) {
     struct SpkStream *stream = (struct SpkStream *)lbl_804FC800;
     short *samples = (short *)lbl_804FC6C0;
     int chan;
@@ -407,7 +407,7 @@ enum {
  * buffer and invalidate its cache mirror, allocate the SpuSample slots, the 32
  * SpuChannel entries and the Spucache, clear ARAM by copying in a zeroed buffer,
  * register SpuVoiceRefillCallback as the AI DMA refill callback, and arm the periodic alarm
- * whose callback fn_802E52EC feeds the Wii Remote speakers. */
+ * whose callback SpuSpeakerPumpCallback feeds the Wii Remote speakers. */
 void Spu_Init(void) {
     extern char lbl_8034D210[];
     extern int lbl_8055FF7C, lbl_8055FF80, lbl_8055FF84, lbl_8055FF88;
@@ -484,7 +484,7 @@ void Spu_Init(void) {
     OSCreateAlarm(lbl_804FC690);
     now = OSGetTime();
     /* the alarm that pumps stream data to the Wii remote speakers */
-    OSSetPeriodicAlarm(lbl_804FC690, now, (unsigned int)(((*(unsigned int *)0x800000F8 >> 2) / 125000 * 0x65B9AB) / 8000), (void *)fn_802E52EC);
+    OSSetPeriodicAlarm(lbl_804FC690, now, (unsigned int)(((*(unsigned int *)0x800000F8 >> 2) / 125000 * 0x65B9AB) / 8000), (void *)SpuSpeakerPumpCallback);
     one = lbl_80565128;
     vec = (float *)gRemoteSpeakerVolumes;
     vec[0] = one;
