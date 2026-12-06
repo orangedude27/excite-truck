@@ -1858,10 +1858,6 @@ struct UiViewSetup {
     HomeMenu_applySavedFade(-1);
 }
 
-#pragma push
-#pragma processor 750
-#pragma cplusplus off
-#pragma scheduling invalid_target
 void fn_802566A4(void *arg0) {
     extern void *DrawList_getCurrentMatrix(void);
     extern void PSVECCrossProduct(float *, float *, float *);
