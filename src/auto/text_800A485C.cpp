@@ -2855,7 +2855,7 @@ extern "C" s32 touchCachePage(void *volume, void *listHeadPtr, s32 nodePtr, s32 
     return 0;
 }
 
-extern "C" s32 VFiPFCACHE_WriteSector(void *volume, void *cache, s32 buffer, u32 sector) {
+/* Write one sector through a volume's page cache: if the sector is cached, copy the data into its page, mark the page dirty and widen its changed range, then flush it; if it is not cached, write it straight to disk and report 0x11 when the device did not take the whole sector. */ extern "C" s32 VFiPFCACHE_WriteSector(void *volume, void *cache, s32 buffer, u32 sector) {
     u32 writeCount;
     void *page;
     s32 result;
@@ -2863,23 +2863,23 @@ extern "C" s32 VFiPFCACHE_WriteSector(void *volume, void *cache, s32 buffer, u32
     page = (void *)VFiPFCACHE_SearchForPage((s32)volume, *(s32 *)cache, (s32)sector);
     if (page != 0) {
         volatile u16 *nodeFlags;
-        s32 scratch0;
-        s32 cachedStart;
-        s32 nodeStart;
+        s32 pageFlags;
+        s32 changedFrom;
+        s32 pageData;
         VFipf_memcpy(VF_PAGE_DATA(page), (const void *)buffer, *(u16 *)volume);
         nodeFlags = (volatile u16 *)page;
-        scratch0 = *nodeFlags;
-        *nodeFlags = (u16)(scratch0 | 2);
-        cachedStart = VF_PAGE_CHANGED_FROM(page);
-        if (cachedStart == 0) {
+        pageFlags = *nodeFlags;
+        *nodeFlags = (u16)(pageFlags | 2);
+        changedFrom = VF_PAGE_CHANGED_FROM(page);
+        if (changedFrom == 0) {
             VF_PAGE_CHANGED_FROM(page) = (s32)VF_PAGE_DATA(page);
             VF_PAGE_CHANGED_TO(page) = (s32)VF_PAGE_DATA(page);
         } else {
-            nodeStart = (s32)VF_PAGE_DATA(page);
-            if ((u32)nodeStart < (u32)cachedStart) {
-                VF_PAGE_CHANGED_FROM(page) = nodeStart;
-            } else if ((u32)nodeStart > (u32)VF_PAGE_CHANGED_TO(page)) {
-                VF_PAGE_CHANGED_TO(page) = nodeStart;
+            pageData = (s32)VF_PAGE_DATA(page);
+            if ((u32)pageData < (u32)changedFrom) {
+                VF_PAGE_CHANGED_FROM(page) = pageData;
+            } else if ((u32)pageData > (u32)VF_PAGE_CHANGED_TO(page)) {
+                VF_PAGE_CHANGED_TO(page) = pageData;
             }
         }
         result = fn_800A7B34(volume, page);
