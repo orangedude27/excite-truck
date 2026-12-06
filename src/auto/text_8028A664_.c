@@ -152,7 +152,7 @@ extern s32 fn_80287B94(s32, s32, f32, f32, f32);
 extern s32 fn_8028CD80(s32, s32, void *, f32 *, f32);
 
 extern s32 shortSparkSystem;
-extern s32 lbl_8055F6F4;
+extern s32 longSparkSystem;
 extern s32 lbl_8055F6F8;
 extern void *lbl_8055F6FC;
 extern struct Obj8028 { void **vtable; } *terrainChunkTable[];
@@ -164,7 +164,7 @@ extern void fn_8028AB14(void);
    paint-splat emitters, f6f8 is the rotating 3-D trail emitter. The three draw
    passes below advance them and retire finished explosion spawns. */
 #define gPaintEmitterA   shortSparkSystem
-#define gPaintEmitterB   lbl_8055F6F4
+#define gPaintEmitterB   longSparkSystem
 #define gTrailEmitter    lbl_8055F6F8
 #define drawSplatEmitter refreshSplatEmitterTransform
 #define drawTrailEmitter fn_8028CA70
@@ -190,7 +190,7 @@ void initEffectResources(void) {
        explosion sequence) and register effect callbacks. */
     extern char lbl_8055C8A0;
     extern s32 lbl_804B32B8[];
-    extern s32 shortSparkSystem, lbl_8055F6F4, lbl_8055F6F8, lbl_8055F700;
+    extern s32 shortSparkSystem, longSparkSystem, lbl_8055F6F8, lbl_8055F700;
     extern f32 lbl_80564328, lbl_8056432C;
     extern void *operatorNew(s32, void *);
     extern void *createSparkSystem(void *, s32, f32);
@@ -211,7 +211,7 @@ void initEffectResources(void) {
     shortSparkSystem = (s32)handle;
     handle = operatorNew(0xDC, "long sparks");
     if (handle != 0) handle = createSparkSystem(handle, 0x60, lbl_8056432C);
-    lbl_8055F6F4 = (s32)handle;
+    longSparkSystem = (s32)handle;
     handle = operatorNew(0x14, "glass shards\0\0\0");
     if (handle != 0) handle = createShardSystem(handle, 0x60);
     lbl_8055F6F8 = (s32)handle;
@@ -264,8 +264,8 @@ extern "C" void fn_8028A784(void) {
     lbl_8055F6F8 = 0;
     fn_8028BC1C(shortSparkSystem, 1);
     shortSparkSystem = 0;
-    fn_8028BC1C(lbl_8055F6F4, 1);
-    lbl_8055F6F4 = 0;
+    fn_8028BC1C(longSparkSystem, 1);
+    longSparkSystem = 0;
 }
 #pragma cplusplus off
 s32 fn_8028A85C(s32 object, s32 count) {
@@ -283,7 +283,7 @@ extern "C" void fn_8028A89C(void) {
     /* Update global effect objects and each active slot in the 8-entry table (v1). */
     class Dummy { public: virtual void v0(); virtual void v1(); };
     fn_8028BC88(shortSparkSystem);
-    fn_8028BC88(lbl_8055F6F4);
+    fn_8028BC88(longSparkSystem);
     fn_8028C92C((void *)lbl_8055F6F8);
     ((Dummy *)lbl_8055F6FC)->v1();
     void **slot = (void **)terrainChunkTable;
@@ -302,7 +302,7 @@ extern "C" void fn_8028A92C(void) {
     /* Update global effect/track objects and each active slot in the 8-entry table (v2). */
     class Dummy { public: virtual void v0(); virtual void v1(); virtual void v2(); };
     fn_8028BD5C(shortSparkSystem);
-    fn_8028BD5C(lbl_8055F6F4);
+    fn_8028BD5C(longSparkSystem);
     fn_8028C938(lbl_8055F6F8);
     ((Dummy *)lbl_8055F6FC)->v2();
     void **slot = (void **)terrainChunkTable;
@@ -709,7 +709,7 @@ void fn_8028B4CC(void) {
 
 #pragma cplusplus on
 extern "C" f32 lbl_8056432C, lbl_80564330, lbl_80564348, lbl_8056434C, lbl_80564364, lbl_8056436C, lbl_80564370, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
-extern "C" s32 shortSparkSystem, lbl_8055F6F4;
+extern "C" s32 shortSparkSystem, longSparkSystem;
 extern "C" void *lbl_8055F6FC;
 extern "C" f32 PSVECMag(f32 *);
 extern "C" f32 PSVECDotProduct(f32 *, f32 *);
@@ -782,7 +782,7 @@ extern "C" s32 fn_8028B500(void *arg0) {
         dir[2] = z;
         dir[1] = y + lbl_80564390 * amount;
         fn_8028BED4((void *)shortSparkSystem, n, a + 3, dir, amount);
-        fn_8028BED4((void *)lbl_8055F6F4, n, a + 3, dir, amount);
+        fn_8028BED4((void *)longSparkSystem, n, a + 3, dir, amount);
     }
     kind = *(s32 *)((u8 *)arg0 + 0x34);
     if (kind >= 0 && kind < 8) {
@@ -819,7 +819,7 @@ extern f32 fn_80287BC8(f32, f32);
 extern f32 lbl_80564328, lbl_805643A4, lbl_805643A8;
 static inline f32 fn_8028B93C_half(f32 v) { return v * 0.5f; }
 extern void fn_8028BED4(void *, s32, void *, void *, f32);
-extern s32 shortSparkSystem, lbl_8055F6F4;
+extern s32 shortSparkSystem, longSparkSystem;
 #pragma scheduling on
 s32 fn_8028B93C(const f32 *arg0)
 {
@@ -846,7 +846,7 @@ s32 fn_8028B93C(const f32 *arg0)
     pos[2] = temp_z;
     pos[0] = temp_x;
     fn_8028BED4((void *) (*((volatile s32 *) (&shortSparkSystem))), 1, pos, dir, radius);
-    fn_8028BED4((void *) (*((volatile s32 *) (&lbl_8055F6F4))), 1, pos, dir, radius);
+    fn_8028BED4((void *) (*((volatile s32 *) (&longSparkSystem))), 1, pos, dir, radius);
   }
 
   return 0x20;
