@@ -2337,7 +2337,7 @@ struct ResTocManager {
     ResTocNodePool pool;       // 0x08: where mount nodes come from
     u8 nodes[0xA00];           // 0x18: the 0x20 pool nodes, 0x50 bytes each
     ResTocMountList mounts;    // 0xA18: the sets being loaded, in queue order
-    u8 pumping;                // 0xA20: fn_8012DEE4 is working the queue
+    u8 pumping;                // 0xA20: processResLoadQueue is working the queue
 };
 
 // findResourceEntry could not find NAME (arg0) in any loaded resource table.  Ask
@@ -2558,7 +2558,7 @@ extern "C" void *__dt__Q34nw4r2ef6EffectFv(nw4r::ef::Effect *effect, s32 deleteF
 }
 
 extern "C" void fn_8012DFE8(void *, const char *, s32);
-extern "C" void fn_8012DEE4(void *);
+extern "C" void processResLoadQueue(void *);
 extern "C" void fn_8012DFCC(Unk8012DFCCList *, Unk8012DFCCNode *);
 extern "C" void *loadTocFile(void *, const char *);
 extern "C" s32 getLoadState(s32);
@@ -2600,7 +2600,7 @@ extern "C" void queueResourceSetTocLoad(s32 setName) {
     if (mountNode == 0) goto check;
     fn_8012DFE8(mountNode, (const char *)setName, (s32)loadTocFile(&tocManager->unk_0x4, (const char *)setName));
     fn_8012DFCC((Unk8012DFCCList *)&tocManager->mounts, (Unk8012DFCCNode *)mountNode);
-    fn_8012DEE4(tocManager);
+    processResLoadQueue(tocManager);
     alreadyMounted = 1;
 check:
     if (alreadyMounted == 0) {
@@ -2619,7 +2619,7 @@ extern "C" s32 fn_8012CC24(void *, void *);
  * queue collected, mark it ready and retire the queue node.  Stops as soon as
  * the head stops making progress; the manager's pumping byte keeps a set that
  * finishes inside fn_8012CC24 from re-entering this. */
-extern "C" void fn_8012DEE4(void *arg0) {
+extern "C" void processResLoadQueue(void *arg0) {
     ResTocManager *manager = (ResTocManager *)arg0;
     s32 one = 1;
     s32 zero = 0;
@@ -3066,7 +3066,7 @@ extern "C" void WaitForNamedResource(s32 resName) {
                     deadline = nowMs + 0x7D0;
                 }
             }
-            fn_8012DEE4(effect);
+            processResLoadQueue(effect);
             Abend_Log(lbl_8032AD6C,
                       (const char *)((u8 *)node + 0xC),
                       KERNEL_GetTimeMs() - startMs);
