@@ -139,7 +139,7 @@ struct DummyManager {
     u8 flag1E158;           /* +0x1E158: keep adding records to the last group */
 };
 
-/* One entry of the 16-entry spin-matrix table at lbl_8042FF60 (48 bytes each).
+/* One entry of the 16-entry spin-matrix table at gSpinMatrixTable (48 bytes each).
    rebuildSpinMatrixTable fills rot[] with a Y-axis rotation; the consumer (fn_80168020)
    picks an entry by (record/12)&0xF and writes translate[] per object. */
 struct SpinMatrix {
@@ -211,12 +211,12 @@ extern double lbl_80561930;
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma optimize_for_size off
-/* Rebuilds the 16-entry spin-matrix table at lbl_8042FF60. Entry i holds a
+/* Rebuilds the 16-entry spin-matrix table at gSpinMatrixTable. Entry i holds a
    Y-axis rotation by 2*pi*(phase + i/16) -- 22.5 degrees apart -- where phase
    advances with the frame timer (gFrameCount + lbl_8055E460). The trailing
    translate[] of each entry is left for fn_80168020 to fill per object. */
 void rebuildSpinMatrixTable(void) {
-    extern unsigned char lbl_8042FF60[];
+    extern unsigned char gSpinMatrixTable[];
     struct SpinMatrix *mtx;
     float s;
     float c;
@@ -228,7 +228,7 @@ void rebuildSpinMatrixTable(void) {
     float whole;
     float frac;
     int i;
-    mtx = (struct SpinMatrix *)lbl_8042FF60;
+    mtx = (struct SpinMatrix *)gSpinMatrixTable;
     i = 0;
     frac = lbl_8055E460;
     whole = (float)gFrameCount;
@@ -623,7 +623,7 @@ void fn_80168104(void) {
     extern void fn_802C9900(float);
     extern void fn_802C9904(void);
     extern void fn_802C744C(void *, void *);
-    extern unsigned char lbl_8042FF60[];
+    extern unsigned char gSpinMatrixTable[];
     extern float lbl_8056193C;
     extern float lbl_80561940;
     extern double lbl_80561948;
@@ -649,7 +649,7 @@ void fn_80168104(void) {
                     unsigned int b = fn_802C9950((((token >> 25) & 0x7F) << 24) | (((token >> 17) & 0x7F) << 16) | (((token >> 9) & 0x7F) << 8) | ((token >> 1) & 0x7F));
                     fn_802C9900((float)(token >> 24) / scale);
                     {
-                        unsigned char *out = lbl_8042FF60 + ((*(int *)record / 12) & 0xF) * 0x30;
+                        unsigned char *out = gSpinMatrixTable + ((*(int *)record / 12) & 0xF) * 0x30;
                         *(float *)(out + 0x24) = *(float *)(record + 4);
                         *(float *)(out + 0x28) = *(float *)(record + 8);
                         *(float *)(out + 0x2C) = *(float *)(record + 0xC);
