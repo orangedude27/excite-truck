@@ -1119,6 +1119,8 @@ void Material::SetAnimationEnable(AnimTransform* animTrans, bool bEnable) {
     }
 }
 
+// Returns the pixel size of the texture bound to the given texture-map slot of
+// the material, or zero when that slot has no texture.
 Size detail::GetTextureSize(Material* pMaterial, u8 texMapIdx) {
     if (texMapIdx >= pMaterial->GetTextureNum()) {
         return Size(0.0f, 0.0f);
