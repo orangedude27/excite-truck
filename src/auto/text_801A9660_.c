@@ -103,23 +103,24 @@ void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_801A973C(void *self, 
 }
 
 extern void *fn_801AE180(void);
+extern f32 lbl_80562478, lbl_8056247C;
 
 struct Node_801A9798 {
     struct Node_801A9798 *next;
     f32 values[9];
 };
 
-static inline void addCorner_801A9798(void *arg0, Vec v, f32 w) {
+static inline void addCorner_801A9798(void *arg0, const Vec *v, f32 w) {
     struct Node_801A9798 *node = (struct Node_801A9798 *)fn_801AE180();
-    node->values[0] = v.x;
-    node->values[1] = v.y;
-    node->values[2] = v.z;
+    node->values[0] = v->x;
+    node->values[1] = v->y;
+    node->values[2] = v->z;
     node->values[3] = w;
-    node->values[4] = 0.5f;
-    node->values[5] = 0.0f;
-    node->values[6] = 0.0f;
-    node->values[7] = 0.0f;
-    node->values[8] = 0.0f;
+    node->values[4] = lbl_80562478;
+    node->values[5] = lbl_8056247C;
+    node->values[6] = lbl_8056247C;
+    node->values[7] = lbl_8056247C;
+    node->values[8] = lbl_8056247C;
     node->next = *(struct Node_801A9798 **)((u8 *)arg0 + 0xD0);
     *(struct Node_801A9798 **)((u8 *)arg0 + 0xD0) = node;
 }
