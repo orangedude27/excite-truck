@@ -782,7 +782,7 @@ int fn_8028967C(int arg0) {
 void fn_802896E4(void *smokeSlots) {
     /* Create the "light exhaust" smoke effect (resource lbl_80348B24) from a
      * stack parameter frame and store its handle at +0xA0 of the manager. */
-    fn_802897E0Frame frame;
+    SmokeEffectArgs frame;
     clearEffectArgs((int *)&frame.sp20);
     frame.sp24 = 0x80;
     frame.sp28 = f_0_2;
