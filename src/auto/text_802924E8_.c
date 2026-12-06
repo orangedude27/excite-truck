@@ -1570,7 +1570,7 @@ void fn_80294408(void *arg0, const float *arg1, const float *arg2)
     *((unsigned int *) (record + 0x34)) = *((unsigned int *) (template + 0x18));
           *((WordPair *) (record + 0x38)) = *((WordPair *) (template + 0x1C));
     *((unsigned int *) (record + 0x40)) = *((unsigned int *) (template + 0x24));
-    *((Pair_80293BB4 *) (record + 0x44)) = *((Pair_80293BB4 *) (template + 0x28));
+          *((WordPair *) (record + 0x44)) = *((WordPair *) (template + 0x28));
     *((unsigned int *) (record + 0x4C)) = *((unsigned int *) (template + 0x30));
     *((float *) (record + 0x5C)) = a;
     *((float *) (record + 0x60)) = b;
