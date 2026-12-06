@@ -127,7 +127,7 @@ extern char lbl_8033890C[];
 extern void fn_8016A240(const char *arg0);
 extern int gFrameCount;
 extern double lbl_80562B18;
-extern float lbl_80562AE0;
+extern float f32One;
 extern void applyMorphGroupWeight(void *, float);
 extern void setMorphAudioWeight(int, float);
 extern char lbl_804422F0[];
@@ -279,7 +279,7 @@ void fn_801D4908(void) {
 extern void drawScaledText(int, int, const char *, float, float, float, ...);
 extern char lbl_80442310[];
 extern char lbl_8055AD58[3], lbl_8055AD5C[3];
-extern float sCurrentGameTime, lbl_80562AD8, f32Zero, lbl_80562AE0, lbl_80562AE4, lbl_80562AE8, lbl_80562AEC, lbl_80562AF0, lbl_80562AF4, lbl_80562AF8, lbl_80562AFC;
+extern float sCurrentGameTime, lbl_80562AD8, f32Zero, f32One, lbl_80562AE4, lbl_80562AE8, lbl_80562AEC, lbl_80562AF0, lbl_80562AF4, lbl_80562AF8, lbl_80562AFC;
 extern char *strchr(char *, int);
 #pragma push
 #pragma scheduling 603
@@ -296,21 +296,21 @@ void fn_801D490C(void) {
     width = *(float *)(lbl_80442310 + 4);
     right = x + width;
     if (limit < right) {
-        float alpha = lbl_80562AE0;
+        float alpha = f32One;
         if (width > lbl_80562AE4) {
             t = limit - x;
             if (t < lbl_80562AE8) {
                 t = t / ((lbl_80562AE8 + x) - x);
                 t = alpha < t ? alpha : t;
                 t = t > f32Zero ? t : f32Zero;
-                alpha = f32Zero + t * lbl_80562AE0;
+                alpha = f32Zero + t * f32One;
             } else {
                 edge = right - lbl_80562AE8;
                 if (limit > edge) {
                     t = (limit - edge) / (right - edge);
                     t = alpha < t ? alpha : t;
                     t = t > f32Zero ? t : f32Zero;
-                    alpha = lbl_80562AE0 + t * lbl_80562AEC;
+                    alpha = f32One + t * lbl_80562AEC;
                 }
             }
         }
@@ -331,7 +331,7 @@ void fn_801D490C(void) {
         while (part && (signed char)*part) {
             caret = strchr(part, 0x5e);
             if (caret) *caret = 0;
-            drawScaledText(color, 0xC, lbl_8055AD58, lbl_80562AE0, f32Zero, y, part);
+            drawScaledText(color, 0xC, lbl_8055AD58, f32One, f32Zero, y, part);
             if (caret) part = caret + 1; else part = 0;
             y -= dy;
         }
@@ -876,7 +876,7 @@ void fn_801D5454(void *self, void *position) {
     *(float *)(lbl_804422F0 + 4) = oldTimer + lbl_80562B04;
 }
 
-extern float lbl_80562AE0;
+extern float f32One;
 extern float lbl_80562B08;
 #pragma push
 #pragma scheduling invalid_target
@@ -884,14 +884,14 @@ void fn_801D5488(void) {
     /* Ticks down the global effect timer at lbl_804422F0+4; while positive, clamps/updates the active value and state flags, otherwise marks inactive. */
     extern char lbl_804422F0[];
     extern float f32Zero;
-    extern float lbl_80562AE0;
+    extern float f32One;
     extern float lbl_80562B08;
     char *base;
     char *obj = *(char **)lbl_804422F0;
     if (obj == 0) return;
     base = lbl_804422F0;
     if (*(float *)(base + 4) > f32Zero) {
-        float f2 = lbl_80562AE0;
+        float f2 = f32One;
         float f0 = *(float *)(base + 4) - lbl_80562B08;
         *(float *)(base + 4) = f0;
         f2 = (f2 < f0) ? f2 : f0;
@@ -1424,7 +1424,7 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
 #define kRandomSlot     4     /* the RNG slot randFloatInRange() draws from */
 #define kNearZero       lbl_80558DC4 /* 2.35e-38: bound under which it is zero */
 #define kBlendMin       f32Zero /* 0.0f */
-#define kBlendMax       lbl_80562AE0 /* 1.0f */
+#define kBlendMax       f32One /* 1.0f */
 #define gFrameTick      gFrameCount /* global frame-tick counter */
 
     char *self = (char *)event;
@@ -2095,7 +2095,7 @@ void fn_801D6C68(void *arg0)
   if ((*((u8 *) (((u8 *) arg0) + 0x16))) != 0)
   {
     obj = *((void **) (((u8 *) arg0) + 0x30));
-    value = lbl_80562AE0;
+    value = f32One;
     if (value != (*((f32 *) (((u8 *) obj) + 8))))
     {
       *((u8 *) (((u8 *) obj) + 0x4D)) = 1;
@@ -3042,7 +3042,7 @@ void fn_801D7D20(void *arg0) {
      * toward its end value over the element's duration, apply the result to
      * the chosen morph group or audio parameter, then mark it finished. */
     #define gFrameTick gFrameCount       /* global frame-tick counter */
-    #define kBlendMax lbl_80562AE0         /* 1.0f: upper bound on the blend */
+    #define kBlendMax f32One         /* 1.0f: upper bound on the blend */
     #define kBlendMin f32Zero         /* 0.0f: lower bound / int->float bias */
     #define ApplyGroupWeight applyMorphGroupWeight
     #define SetAudioParam setMorphAudioWeight
@@ -3405,7 +3405,7 @@ extern "C" void fn_801D82A0(void *arg0) {
         virtual void v3(float);
     };
     extern int gFrameCount;
-    extern float lbl_80562AE0;
+    extern float f32One;
     extern float lbl_80562AEC;
     register void *self = arg0;
     int state = *(int *)((char *)self + 0x40);
@@ -3418,7 +3418,7 @@ extern "C" void fn_801D82A0(void *arg0) {
         target = *(Dummy **)((char *)self + 0x2C);
         if (target != 0) {
             if (*(int *)((char *)self + 0x38) == 0) {
-                value = lbl_80562AE0;
+                value = f32One;
             } else {
                 value = lbl_80562AEC;
             }
