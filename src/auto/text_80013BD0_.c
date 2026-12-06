@@ -215,114 +215,133 @@ typedef struct { s32 a; Pos2_80013EDC pos; s32 d; f32 e; s32 f; s32 g; s32 h; } 
 #pragma processor 750
 #pragma dont_inline on
 #pragma use_lmw_stmw off
-void fn_80013EDC(void *arg0, void *name, s32 mode, char *first, char *second, f32 farg0, f32 farg1, f32 farg2) {
-    struct Pair { s32 mode; void *self; } pr;
-    Rec7 L;
-    Rec7 *p;
-    Rec8 R1, R2, R3, R4, R5, R6, R7;
-    char b1[20], b2[20], b3[20];
-    f32 t;
-    u8 *base = lbl_802FCB98;
-    s32 n = 0;
-    void *obj;
-    pr.self = arg0;
-    pr.mode = mode;
-    obj = *(void **)((u8 *)pr.self + 0x50);
-    p = (Rec7 *)VC(5, 0x70);
-    if (p) {
-        L.a = p->a;
-        *(s32 *)&L.x = *(s32 *)&p->x;
-        *(s32 *)&L.y = *(s32 *)&p->y;
-        L.d = p->d;
-        L.e = p->e;
-        L.f = p->f;
-        L.g = p->g;
-    } else {
-        Abend_Panic(base + 0x80);
-        L.x = lbl_80560378;
-        L.y = lbl_8056037C;
-        L.e = lbl_80560380;
-        L.f = lbl_80560384;
-        L.d = 1;
-        L.g = -1;
+void fn_80013EDC(void *arg0, void *name, s32 mode, char *first, char *second, f32 farg0, f32 farg1, f32 farg2)
+{
+  Rec7_80013EDC L;
+  Rec8_80013EDC R1;
+  Rec8_80013EDC R2;
+  Rec8_80013EDC R3;
+  Rec8_80013EDC R4;
+  Rec8_80013EDC R5;
+  Rec8_80013EDC R6;
+  Rec8_80013EDC R7;
+  char b1[20];
+  char b2[20];
+  char b3[20];
+  f32 t;
+  u8 *base = lbl_802FCB98;
+  s32 n = 0;
+  struct Layout_80013EDC *obj = *((struct Layout_80013EDC **) (((u8 *) arg0) + 0x50));
+  Rec7_80013EDC *p = (Rec7_80013EDC *) obj->m14(base + 0x70);
+  if (p)
+  {
+    L.a = p->a;
+    L.pos = p->pos;
+    L.d = p->d;
+    L.e = p->e;
+    L.f = p->f;
+    L.g = p->g;
+  }
+  else
+  {
+    Abend_Panic(base + 0x80);
+    L.pos.x = lbl_80560378;
+    L.pos.y = lbl_8056037C;
+    L.e = lbl_80560380;
+    L.f = lbl_80560384;
+    L.d = 1;
+    L.g = -1;
+  }
+  t = fn_80013D60(farg0);
+  L.pos.x += t * (((lbl_80560388 + (L.pos.x + L.e)) + fn_80011EB0(*((s32 *) (((u8 *) lbl_8055D350) + 0x1C)))) - L.pos.x);
+  n = 0;
+  if ((*((u8 *) (((u8 *) lbl_8055D350) + 1))) != 0)
+  {
+    if (mode != 0)
+    {
+      Rec8_80013EDC *q;
+      obj = *((struct Layout_80013EDC **) (((u8 *) arg0) + 0x50));
+      q = (Rec8_80013EDC *) obj->m0C(base + 0xC0);
+      if (q)
+      {
+        CP8_80013EDC(R1, q);
+        R1.pos.x = L.pos.x;
+        R1.pos.y = L.pos.y + (L.f * ((f32) n));
+        ((void (*)(void *)) fn_801476C4)(&R1);
+      }
+      obj = *((struct Layout_80013EDC **) (((u8 *) arg0) + 0x50));
+      q = (Rec8_80013EDC *) obj->m0C(base + 0xD4);
+      if (q)
+      {
+        CP8_80013EDC(R2, q);
+        R2.pos.x = L.pos.x + L.e;
+        R2.pos.y = L.pos.y + (L.f * ((f32) n));
+        fn_80130FCC(b1, 20, ((*((s32 *) (((u8 *) (*((void **) (((u8 *) lbl_8055D350) + 0xC)))) + 8))) - (*((s32 *) (((u8 *) (*((void **) (((u8 *) lbl_8055D350) + 0x30)))) + 0x10)))) + 1);
+        fn_80147230(&R2, b1);
+      }
     }
-    t = fn_80013D60(farg0);
-    L.x = L.x + t * ((lbl_80560388 + (L.x + L.e) + fn_80011EB0(*(s32 *)((u8 *)lbl_8055D350 + 0x1C))) - L.x);
-    n = 0;
-    if (*(u8 *)((u8 *)lbl_8055D350 + 1) != 0) {
-        if (pr.mode != 0) {
-            Rec8 *q;
-            obj = *(void **)((u8 *)pr.self + 0x50);
-            q = (Rec8 *)VC(3, 0xC0);
-            if (q) {
-                CP8(R1, q);
-                R1.x = L.x;
-                R1.y = L.y + L.f * (f32)n;
-                ((void (*)(void *))fn_801476C4)(&R1);
-            }
-            obj = *(void **)((u8 *)pr.self + 0x50);
-            q = (Rec8 *)VC(3, 0xD4);
-            if (q) {
-                CP8(R2, q);
-                R2.x = L.x + L.e;
-                R2.y = L.y + L.f * (f32)n;
-                fn_80130FCC(b1, 20, *(s32 *)((u8 *)*(void **)((u8 *)lbl_8055D350 + 0xC) + 8) - *(s32 *)((u8 *)*(void **)((u8 *)lbl_8055D350 + 0x30) + 0x10) + 1);
-                fn_80147230(&R2, b1);
-            }
-        } else {
-            Rec8 *q;
-            obj = *(void **)((u8 *)pr.self + 0x50);
-            q = (Rec8 *)VC(3, 0xE0);
-            if (q) {
-                CP8(R3, q);
-                R3.x = L.x;
-                R3.y = L.y + L.f * (f32)n;
-                ((void (*)(void *))fn_801476C4)(&R3);
-            }
-        }
-        n = 1;
+    else
+    {
+      Rec8_80013EDC *q;
+      obj = *((struct Layout_80013EDC **) (((u8 *) arg0) + 0x50));
+      q = (Rec8_80013EDC *) obj->m0C(base + 0xE0);
+      if (q)
+      {
+        CP8_80013EDC(R3, q);
+        R3.pos.x = L.pos.x;
+        R3.pos.y = L.pos.y + (L.f * ((f32) n));
+        ((void (*)(void *)) fn_801476C4)(&R3);
+      }
     }
-    if (first != 0 && *first != 0) {
-        Rec8 *q;
-        obj = *(void **)((u8 *)pr.self + 0x50);
-        q = (Rec8 *)VC(3, 0xF4);
-        if (q) {
-            CP8(R4, q);
-            R4.x = L.x;
-            R4.y = L.y + L.f * (f32)n;
-            ((void (*)(void *))fn_801476C4)(&R4);
-        }
-        obj = *(void **)((u8 *)pr.self + 0x50);
-        q = (Rec8 *)VC(3, 0x104);
-        if (q) {
-            CP8(R5, q);
-            R5.x = L.x + L.e;
-            R5.y = L.y + L.f * (f32)n;
-            formatTenthsTime(b2, 20, farg1);
-            fn_80147230(&R5, b2);
-        }
-        n++;
+    n = 1;
+  }
+  if ((first != 0) && ((*first) != 0))
+  {
+    Rec8_80013EDC *q;
+    obj = *((struct Layout_80013EDC **) (((u8 *) arg0) + 0x50));
+    q = (Rec8_80013EDC *) obj->m0C(base + 0xF4);
+    if (q)
+    {
+      CP8_80013EDC(R4, q);
+      R4.pos.x = L.pos.x;
+      R4.pos.y = L.pos.y + (L.f * ((f32) n));
+      ((void (*)(void *)) fn_801476C4)(&R4);
     }
-    if (second != 0 && *second != 0) {
-        Rec8 *q;
-        obj = *(void **)((u8 *)pr.self + 0x50);
-        q = (Rec8 *)VC(3, 0x110);
-        if (q) {
-            CP8(R6, q);
-            R6.x = L.x;
-            R6.y = L.y + L.f * (f32)n;
-            ((void (*)(void *))fn_801476C4)(&R6);
-        }
-        obj = *(void **)((u8 *)pr.self + 0x50);
-        q = (Rec8 *)VC(3, 0x124);
-        if (q) {
-            CP8(R7, q);
-            R7.x = L.x + L.e;
-            R7.y = L.y + L.f * (f32)n;
-            formatTenthsTime(b3, 20, farg2);
-            fn_80147230(&R7, b3);
-        }
+    obj = *((struct Layout_80013EDC **) (((u8 *) arg0) + 0x50));
+    q = (Rec8_80013EDC *) obj->m0C(base + 0x104);
+    if (q)
+    {
+      CP8_80013EDC(R5, q);
+      R5.pos.x = L.pos.x + L.e;
+      R5.pos.y = L.pos.y + (L.f * ((f32) n));
+      formatTenthsTime(b2, 20, farg1);
+      fn_80147230(&R5, b2);
     }
+    n++;
+  }
+  if ((second != 0) && ((*second) != 0))
+  {
+    Rec8_80013EDC *q;
+    obj = *((struct Layout_80013EDC **) (((u8 *) arg0) + 0x50));
+    q = (Rec8_80013EDC *) obj->m0C(base + 0x110);
+    if (q)
+    {
+      CP8_80013EDC(R6, q);
+      R6.pos.x = L.pos.x;
+      R6.pos.y = L.pos.y + (L.f * ((f32) n));
+      ((void (*)(void *)) fn_801476C4)(&R6);
+    }
+    obj = *((struct Layout_80013EDC **) (((u8 *) arg0) + 0x50));
+    q = (Rec8_80013EDC *) obj->m0C(base + 0x124);
+    if (q)
+    {
+      CP8_80013EDC(R7, q);
+      R7.pos.x = L.pos.x + L.e;
+      R7.pos.y = L.pos.y + (L.f * ((f32) n));
+      formatTenthsTime(b3, 20, farg2);
+      fn_80147230(&R7, b3);
+    }
+  }
 }
 #pragma pop
 extern u8 lbl_80558B80;
