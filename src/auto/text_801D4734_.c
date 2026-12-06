@@ -28,7 +28,7 @@ struct ActionSequence {
     unsigned char hasRumble;     /* 0x22 "has_rumble" */
     int firstActiveLap;          /* 0x24 "first_active_lap", -1: no lower bound */
     int lastActiveLap;           /* 0x28 "last_active_lap", -1: no upper bound */
-    unsigned char startFlag;     /* 0x2C how fn_801D5328 started the sequence */
+    unsigned char startFlag;     /* 0x2C how startActionSequence started the sequence */
     char pad2d[3];               /* 0x2D */
     void **elements;             /* 0x30 the *_ASE elements, &inlineElements */
     int elementCount;            /* 0x34 */
@@ -137,7 +137,7 @@ extern int fn_801D56C0(void*);
     extern float PSVECDotProduct(void *, void *);
     extern void PSVECNormalize(void *, void *);
     extern float randFloatInRange(int, float, float);
-extern void fn_801D5328(int, int);
+extern void startActionSequence(int, int);
 extern void fn_801D5A14(int);
 extern void fn_801D5A1C(int);
 extern int fn_801D59C8(int, int);
@@ -625,15 +625,15 @@ int fn_801D50A0(void) {
 }
 
 #pragma dont_inline on
-/* Start the given loaded action sequence (fn_801D5328) with start flag 1;
+/* Start the given loaded action sequence (startActionSequence) with start flag 1;
  * fn_801D50B0 is the flag-0 twin. */
 void fn_801D50A8(int sequence) {
-    fn_801D5328(sequence, 1);
+    startActionSequence(sequence, 1);
 }
 
 /* Start the action sequence with start flag 0; fn_801D50A8 is the flag-1 twin. */
 void fn_801D50B0(int sequence) {
-    fn_801D5328(sequence, 0);
+    startActionSequence(sequence, 0);
 }
 
   #pragma push
@@ -800,7 +800,7 @@ extern "C" void fn_801D52A4(void *arg0) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma cplusplus on
-void fn_801D5328(int sequence, int startFlag) {
+void startActionSequence(int sequence, int startFlag) {
     /* Start/stop this action sequence's elements when it is ready (state 1):
        store startFlag, try applying mode (1 when startFlag is 0, else 0) to
        idle elements, and if any changed apply to the rest, then set state to 2. */
