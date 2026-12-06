@@ -40,7 +40,7 @@ extern void initLocalizedMessage(void *, void *);
 extern void fn_80131318(void *);
 extern void boundedSprintf(void *, s32, void *, ...);
 extern void setUiText(void *, void *, void *, ...);
-extern void fn_8014819C(void *, f32, f32);
+extern void pushScreenOffset(void *, f32, f32);
 extern void fn_801481C8(void *, s32);
 extern s32 isPhysicsReady(void);
 static inline void check_entry(void *ptr) {
@@ -401,7 +401,7 @@ void updateReplayOverlay(s32 arg0) {
             s_table[6].lbl = s_m6.text;
             lbl_8055D391 = 1;
         }
-        fn_8014819C(sp8, temp_f31, temp_f30);
+        pushScreenOffset(sp8, temp_f31, temp_f30);
         var_r24 = 0;
         for (var_r23 = 0, var_r26 = s_table; var_r23 < 7; var_r23++, var_r26++) {
             temp_r27 = var_r26->id;

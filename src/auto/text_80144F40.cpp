@@ -2260,7 +2260,7 @@ done:
     return;
 }
 #pragma dont_inline reset
-extern "C" void fn_8014819C(void *out, f32 deltaX, f32 deltaY) {
+extern "C" void pushScreenOffset(void *out, f32 deltaX, f32 deltaY) {
     // Copies the current screen-space origin (lbl_8055E200/lbl_8055E204, the 2D translation added by the
     // screen-coordinate helpers fn_801451DC/fn_801452B4) into out as two consecutive floats, then advances it by the delta.
     *(f32 *)out = lbl_8055E200;
