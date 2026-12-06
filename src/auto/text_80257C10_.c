@@ -27,57 +27,6 @@ __declspec(section ".sdata") extern char lbl_8055C218[];
 __declspec(section ".sdata") extern char lbl_8055C220[];
 __declspec(section ".sdata") extern char lbl_8055C228[];
 __declspec(section ".sdata") extern char lbl_8055C230[];
-
-typedef union {
-    float f;
-    int i;
-} FloatBits;
-
-typedef struct {
-    const char *label1;
-    int unk04;
-    int addr;
-    int val1;
-    int val2;
-    const char *label2;
-    int type;
-    int *limit;
-    int zero1;
-    int zero2;
-} DescItem;
-
-typedef struct {
-    int unk00;
-    DescItem *items;
-    int unk08;
-    int unk0C;
-    int unk10;
-} DescHeader;
-
-typedef struct {
-    const char *name;
-    int a;
-    int b;
-    int c;
-    int d;
-} ActionItem;
-
-static inline void initDescItem(DescItem *item, const char *label, int addr, float minVal, float maxVal, int *limit) {
-    FloatBits u1;
-    FloatBits u2;
-    u1.f = minVal;
-    u2.f = maxVal;
-    item->label1 = label;
-    item->unk04 = 9;
-    item->addr = addr;
-    item->val1 = u1.i;
-    item->val2 = u2.i;
-    item->label2 = label;
-    item->type = 2;
-    item->limit = limit;
-    item->zero1 = 0;
-    item->zero2 = 0;
-}
 void fn_80257C10(int arg0) {
     int work[0x85];
     int base = fn_8027A798();
