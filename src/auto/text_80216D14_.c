@@ -644,7 +644,7 @@ void playUiKeySound(void *arg0, int arg1);
    the group's widget array.  A widget is passed over unless it is showing (its `shown`
    flag set, or its off-timer not run down yet -- see fn_80219044), answers yes to
    IsSelectable() and is enabled. */
-extern "C" void fn_802179A0(void *menuGroup) {
+extern "C" void focusNextSelectableWidget(void *menuGroup) {
     UiMenuGroup *group = (UiMenuGroup *)menuGroup;
     int index;
     int step;

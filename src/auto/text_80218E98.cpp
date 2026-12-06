@@ -970,13 +970,13 @@ extern "C" void fn_80219440(void *self, s32 tag, void *data, s32 size) {
 }
 #pragma dont_inline reset
 
-extern "C" void fn_802179A0(s32);
+extern "C" void focusNextSelectableWidget(s32);
 extern void fn_80218198(s32, s32);
 #pragma dont_inline on
 // Tab handler: advance the focus of the menu group this widget belongs to
 // (its pointer is held at +0x2C) to the next selectable widget.
 extern "C" void focusNextWidget(void* widget) {
-    fn_802179A0(*(s32*)((u8*)widget + 0x2C));
+    focusNextSelectableWidget(*(s32*)((u8*)widget + 0x2C));
 }
 #pragma dont_inline reset
 
@@ -1702,7 +1702,7 @@ extern "C" s32 fn_8021AB88(void) { return 0; }
  * and forward to the next on DOWN; every other message goes to the base
  * widget's handler. */
 #define SelectPrevWidget fn_80217AC0
-#define SelectNextWidget fn_802179A0
+#define SelectNextWidget focusNextSelectableWidget
 #define BaseOnMessage baseWidgetOnMessage
 
 #pragma push
