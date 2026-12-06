@@ -3213,7 +3213,7 @@ extern void fn_8018ADB4(void *, f32);
 extern void fn_8018ADA4(void *, f32);
 extern void fn_8017CFFC(void *, u32 *, f32 *, f32 *);
 extern void fn_80176780(int, int);
-extern void fn_8017691C(void);
+extern void startDspIfIdle(void);
 extern f32 lbl_80561878;
 extern f32 lbl_80561874;
 extern f64 lbl_80561880;
@@ -3312,7 +3312,7 @@ struct LevelSelectMenu {
         if (choice < listCount)
             fn_80176780(0x8002, 0);
         else
-            fn_8017691C();
+            startDspIfIdle();
     }
 #undef FLOAT_ONE
 #undef FLOAT_ZERO

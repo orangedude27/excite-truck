@@ -81,7 +81,7 @@ extern s32 fn_80137C98(void);
 extern s32 Abend_Log(void *, ...);
 extern void fn_80008F98(void);
 extern void updateUiAnimationClock(s32);
-extern void fn_8017691C(void);
+extern void startDspIfIdle(void);
 extern s32 fn_801E8838(void);
 extern s32 SoundTest_keyToCommand(s32);
 extern s32 fn_80008F68(s32);
@@ -885,7 +885,7 @@ skip16:
                     if (var16 == 2)
                         lbl_8055D37A = var26;
                     else {
-                        fn_8017691C();
+                        startDspIfIdle();
                         var22 = 1;
                     }
                     break;

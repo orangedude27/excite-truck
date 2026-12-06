@@ -390,7 +390,7 @@ second_test:
 int fn_80176F9C(void);
 void fn_801770C8(void);
 void fn_80177048(void);
-void fn_8017691C(void) {
+void startDspIfIdle(void) {
     // Start the DSP physics fader (fn_801770C8) only when no fader is active.
     if (fn_80176F9C() == 0) {
         fn_801770C8();

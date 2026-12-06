@@ -897,7 +897,7 @@ check:
     }
     if (checkPlayerSnooze() != 0) {
         ((void (*)(char *, ...))Abend_Log)(lbl_802FBFF8);
-        fn_8017691C();
+        startDspIfIdle();
     }
 }
 

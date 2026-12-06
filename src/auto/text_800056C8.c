@@ -627,7 +627,7 @@ void fn_800060DC(void) {
 void fn_800060E0(u8 isMode2, u8 isMode1) {
 #define gDspInitConfig lbl_8055D340
 #define SignalDspInit __AXDSPInitCallback_801769E0
-#define StartDsp fn_8017691C
+#define StartDsp startDspIfIdle
     /* Store the chosen sound-mode flags into the DSP init config bytes, then
      * signal DSP init and start the DSP. */
     register u8 *dspConfig = gDspInitConfig;
