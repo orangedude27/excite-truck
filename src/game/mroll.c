@@ -1630,185 +1630,65 @@ extern char lbl_8034287C[];
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 extern "C" void fn_802422DC(void *arg0, s32 arg1) {
-    s32 index, result, i, n, wordA, wordB;
-    void *item, *record, *ctx, *info, *vtable, *infoDst;
-    register char *src, *dst;
-    char *entries, *output, *zeroBase, *textItem, *object;
-    char c;
-    struct Collection {
-        virtual s32 f0() = 0;
-        virtual s32 f1() = 0;
-        virtual s32 f2() = 0;
-        virtual s32 getCount() = 0;
-        virtual void *getItem(s32) = 0;
-        virtual s32 getResult(s32) = 0;
-        virtual void f8() = 0;
-        virtual void f9() = 0;
-        virtual void f10() = 0;
-        virtual void f11() = 0;
-        virtual void f12() = 0;
-        virtual void f13() = 0;
-        virtual void f14() = 0;
-        virtual void f15() = 0;
-        virtual void f16() = 0;
-        virtual void f17() = 0;
-        virtual void f18() = 0;
-        virtual void f19() = 0;
-        virtual void f20() = 0;
-        virtual void f21() = 0;
-        virtual void f22() = 0;
-        virtual void f23() = 0;
-        virtual void draw(s32, void *, void *) = 0;
+    struct SelfObj {
+        u8 flag;                  /* +0x00 */
+        s32 id;                   /* +0x04 */
+        u8 active;                /* +0x08 */
+        void *vtable;             /* +0x0C */
+        s32 *valueSink;           /* +0x10 */
+        s32 *desiredId;           /* +0x14 */
+        MRollCarIconCtx *ctx;     /* +0x18 */
+        MRollInfoPanel *infoDst;  /* +0x1C */
+        u8 *playerData;           /* +0x20 */
+        MRollRecordCollection *col; /* +0x24 */
+        s32 index;                /* +0x28 */
+        char name[0x20];          /* +0x2C */
+        char recordName[0x20];    /* +0x4C */
+        s32 result;               /* +0x6C */
     };
 
-    index = *(s32 *)((u8 *)arg0 + 0x28) - 1;
-    *(s32 *)((u8 *)arg0 + 0x28) = index;
-    if (index < 0) {
-        index = ((Collection *)*(void **)((u8 *)arg0 + 0x24))->getCount() - 1;
-        *(s32 *)((u8 *)arg0 + 0x28) = index;
+    SelfObj *self = (SelfObj *)arg0;
+    self->index--;
+    if (self->index < 0) {
+        self->index = self->col->getCount() - 1;
     }
-    index = *(s32 *)((u8 *)arg0 + 0x28);
-    if (index < 0) return;
-    if (index >= ((Collection *)*(void **)((u8 *)arg0 + 0x24))->getCount()) return;
-    item = ((Collection *)*(void **)((u8 *)arg0 + 0x24))->getItem(index);
-    record = findRecordByName(item, 0);
-    *(s32 *)(*(void **)((u8 *)arg0 + 0x14)) = *(s32 *)((u8 *)record + 4);
-    *(s32 *)(*(void **)((u8 *)arg0 + 0x10)) = *(s32 *)((u8 *)record + 0x9C);
 
-    dst = (char *)arg0 + 0x2C;
-    src = (char *)item;
-    n = 0x20;
-    do {
-        if (--n <= 0) {
-            dst[-1] = 0;
-            break;
-        }
-        c = *src++;
-        *dst++ = c;
-    } while (c != 0);
+    if (self->index >= 0 && self->index < self->col->getCount()) {
+        void *item = self->col->getItem(self->index);
+        void *record = findRecordByName(item, 0);
+        u8 *recordBytes = (u8 *)record;
+        *self->desiredId = *(s32 *)(recordBytes + 4);
+        *self->valueSink = *(s32 *)(recordBytes + 0x9C);
 
-    src = (char *)record + 0xC;
-    dst = (char *)arg0 + 0x4C;
-    n = 0x20;
-    do {
-        if (--n <= 0) {
-            dst[-1] = 0;
-            break;
-        }
-        c = *src++;
-        *dst++ = c;
-    } while (c != 0);
-
-    result = ((Collection *)*(void **)((u8 *)arg0 + 0x24))->getResult(*(s32 *)((u8 *)arg0 + 0x28));
-    *(s32 *)((u8 *)arg0 + 0x6C) = result;
-    *(u8 *)((u8 *)*(void **)((u8 *)arg0 + 0x20) + 0xDD) = (result == 0);
-
-    ctx = *(void **)((u8 *)arg0 + 0x18);
-    if (*(void **)((u8 *)ctx + 0x28) != 0) {
-        index = *(s32 *)((u8 *)ctx + 0x2C);
-        item = fn_80016BC8(*(void **)((u8 *)ctx + 0x28), *(s32 *)((u8 *)ctx + 0x3C));
-        *(s32 *)((u8 *)item + 4) = index;
-    }
-    *(void **)((u8 *)ctx + 0x28) = record;
-    index = *(s32 *)((u8 *)ctx + 0x2C);
-    if (*(s32 *)((u8 *)record + 0x98) - 1 < index) {
-        index = *(s32 *)((u8 *)record + 0x98) - 1;
-    }
-    *(s32 *)((u8 *)ctx + 0x2C) = index;
-
-    item = fn_80016BC8(*(void **)((u8 *)ctx + 0x28), *(s32 *)((u8 *)ctx + 0x3C));
-    index = *(s32 *)((u8 *)item + 4);
-    *(s32 *)((u8 *)ctx + 0x2C) = index;
-    *(u8 *)((u8 *)ctx + 0x5C) = 0;
-    if (index >= 0 && index < *(s32 *)((u8 *)*(void **)((u8 *)ctx + 0x28) + 0x98)) {
-        item = *(void **)((u8 *)record + 0x64 + index * 4);
-        *(void **)(*(void **)((u8 *)ctx + 0x34)) = item;
-        fn_80255918(*(void **)((u8 *)ctx + 0x38), item);
-        ((int (*)(void *, int, void *, ...))boundedSprintf)(
-            (u8 *)ctx + 0x5C, 0x40, lbl_8034287C,
-            *(s32 *)((u8 *)ctx + 0x2C) + 1);
-        src = (char *)getLocalizedText((u8 *)ctx + 0x5C);
-        dst = (char *)ctx + 0x5C;
-        n = 0x40;
-        do {
-            if (--n <= 0) {
-                dst[-1] = 0;
-                break;
+        {
+            s32 n = 0x20;
+            char *dst = self->name;
+            char *src = (char *)item;
+            while ((*dst++ = *src++) != 0) {
+                if (--n <= 0) {
+                    dst[-1] = 0;
+                    break;
+                }
             }
-            c = *src++;
-            *dst++ = c;
-        } while (c != 0);
-    }
+        }
 
-    *(s32 *)(*(void **)((u8 *)ctx + 0x30)) = *(s32 *)((u8 *)ctx + 0x2C);
-    *(s32 *)((u8 *)ctx + 0x48) = -0xFA;
-    *(float *)((u8 *)ctx + 0x4C) = (float)*(s32 *)((u8 *)ctx + 0x2C);
-    *(float *)((u8 *)ctx + 0x50) = (float)*(s32 *)((u8 *)ctx + 0x2C);
-
-    infoDst = *(void **)((u8 *)arg0 + 0x1C);
-    info = fn_80018A8C((u8 *)arg0 + 0x2C, *(s32 *)((u8 *)ctx + 0x2C),
-                       (s32 *)*(void **)((u8 *)ctx + 0x30),
-                       *(s32 *)((u8 *)ctx + 0x2C));
-    if (info != 0) {
-        ((s32 *)infoDst)[0] = ((s32 *)info)[0];
-        wordA = ((s32 *)info)[2];
-        wordB = ((s32 *)info)[1];
-        ((s32 *)infoDst)[1] = wordB;
-        ((s32 *)infoDst)[2] = wordA;
-        wordA = ((s32 *)info)[4];
-        wordB = ((s32 *)info)[3];
-        ((s32 *)infoDst)[3] = wordB;
-        ((s32 *)infoDst)[4] = wordA;
-        wordA = ((s32 *)info)[6];
-        wordB = ((s32 *)info)[5];
-        ((s32 *)infoDst)[5] = wordB;
-        ((s32 *)infoDst)[6] = wordA;
-        wordA = ((s32 *)info)[8];
-        wordB = ((s32 *)info)[7];
-        ((s32 *)infoDst)[7] = wordB;
-        ((s32 *)infoDst)[8] = wordA;
-        wordA = ((s32 *)info)[10];
-        wordB = ((s32 *)info)[9];
-        ((s32 *)infoDst)[9] = wordB;
-        ((s32 *)infoDst)[10] = wordA;
-
-        entries = (char *)infoDst;
-        zeroBase = (char *)infoDst;
-        output = (char *)infoDst + 0xF4;
-        textItem = (char *)infoDst + 8;
-        object = (char *)infoDst + 0x2C;
-        i = 0;
-        do {
-            src = *(char **)(entries + 4);
-            if (src != 0) {
-                dst = output;
-                n = 0x64;
-                do {
-                    if (--n <= 0) {
-                        dst[-1] = 0;
-                        break;
-                    }
-                    c = *src++;
-                    *dst++ = c;
-                } while (c != 0);
-            } else {
-                *(u8 *)(zeroBase + 0xF4) = 0;
+        {
+            char *src = (char *)record + 0xC;
+            s32 n = 0x20;
+            char *dst = self->recordName;
+            while ((*dst++ = *src++) != 0) {
+                if (--n <= 0) {
+                    dst[-1] = 0;
+                    break;
+                }
             }
-            ((Collection *)object)->draw(i, textItem, (u8 *)infoDst + 0x2E8);
-            entries += 8;
-            zeroBase += 0x64;
-            output += 0x64;
-            textItem += 8;
-            object += 0x28;
-            i++;
-        } while (i < 5);
-    } else {
-        memset(infoDst, 0, 0x2C);
-        *(u8 *)((u8 *)infoDst + 0xF4) = 0;
-        *(u8 *)((u8 *)infoDst + 0x158) = 0;
-        *(u8 *)((u8 *)infoDst + 0x1BC) = 0;
-        *(u8 *)((u8 *)infoDst + 0x220) = 0;
-        *(u8 *)((u8 *)infoDst + 0x284) = 0;
+        }
+
+        self->result = self->col->getResult(self->index);
+        *(bool *)(self->playerData + 0xDD) = (self->result == 0);
+
+        MRollCarIcon_applyRecord(self->ctx, record);
+        MRollContainer_showInfo(self->infoDst, self->name);
     }
 }
 #pragma cplusplus on
