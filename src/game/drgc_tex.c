@@ -122,7 +122,7 @@ enum DrTexFormat {
     DRTEX_I8 = 0x49,        /* GX_TF_I8,  drCreateLinearTexture */
     DRTEX_IA4 = 0x4A,       /* GX_TF_IA4, drCreateLinearTexture */
     DRTEX_IA8 = 0x4B,       /* GX_TF_IA8, drCreateLinearTexture */
-    DRTEX_FMT_4C = 0x4C     /* opaque; DRTEXPLACEHOLDER rejects it */
+    DRTEX_FMT_4C = 0x4C     /* opaque; drCreateTexture rejects it */
 };
 
 /* The game's GXTlutObj, as GXInitTlutObj()/GXGetTexObjTlut() use it here: the
