@@ -106,35 +106,35 @@ void fn_8029C22C(void) {
 #pragma scheduling invalid_target
 /* Selects the nearest valid candidate from the first object list (based on distance minus spread)
  * and notifies it, then runs an update callback on each active object in the second list. */
-void renderWater(void) {
+/* Draws the water model instance, then the surface grid of the water pool nearest the camera (distance minus spread) among visible pools, then splash quads for each shallow water area near the camera. */ void renderWater(void) {
     float position[3];
     float spread;
-    float difference;
-    float bestDifference;
-    int *entry;
+    float poolDistance;
+    float closestDistance;
+    int *slot;
     void *bestObject;
-    int i;
+    int index;
 
     if (waterModelHandle != -1)
         DrawModelInstance(waterModelHandle);
 
-    bestDifference = lbl_80564628;
-    entry = waterPools;
+    closestDistance = lbl_80564628;
+    slot = waterPools;
     bestObject = 0;
-    i = 0;
-    while (i < *(volatile int *)&numWaterPools) {
+    index = 0;
+    while (index < *(volatile int *)&numWaterPools) {
         void *object;
-        object = (void *)*entry;
+        object = (void *)*slot;
         if (fn_8029D4CC(object)) {
             fn_8029D550(object, position, &spread);
-            difference = DrawList_distanceToCamera(position) - spread;
-            if (bestObject == 0 || difference < bestDifference) {
+            poolDistance = DrawList_distanceToCamera(position) - spread;
+            if (bestObject == 0 || poolDistance < closestDistance) {
                 bestObject = object;
-                bestDifference = difference;
+                closestDistance = poolDistance;
             }
         }
-        entry++;
-        i++;
+        slot++;
+        index++;
     }
 
     if (bestObject != 0)
@@ -142,12 +142,12 @@ void renderWater(void) {
 
     {
         int j;
-        entry = shallowWaterAreas;
+        slot = shallowWaterAreas;
         j = 0;
         while (j < *(volatile int *)&numShallowWaterAreas) {
-            if (fn_8029EAE8((void *)*entry))
-                ((void (*)(void *))fn_8029E8E0)((void *)*entry);
-            entry++;
+            if (fn_8029EAE8((void *)*slot))
+                ((void (*)(void *))fn_8029E8E0)((void *)*slot);
+            slot++;
             j++;
         }
     }
