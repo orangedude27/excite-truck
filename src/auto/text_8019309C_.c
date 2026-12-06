@@ -883,7 +883,7 @@ void fn_801941A8(void *driver, float target) {
     steerValue[0] = pos;
     if (velocity < 2.0f) {
         void *vehicle = *(void **)((char *)driver + 0x294);
-        if (fn_801941A8_signbit(*(float *)((char *)vehicle + 0x25F0)) != fn_801941A8_signbit(pos)) {
+        if (signBit(*(float *)((char *)vehicle + 0x25F0)) != signBit(pos)) {
             steerRate[0] += 0.1f;
         }
     }
