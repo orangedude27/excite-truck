@@ -1600,7 +1600,7 @@ void fn_800320E8(s32 arg0) {
     AXRmtDspPtr = 0x12;
     AXRmtBuffLen = 0xB4;
 
-    if (lbl_8055D75C == 1) {
+    if (AXOutputRingMode == 1) {
         dma = base + 0x8E0;
         CircleBufferReadBytes((u32)(base + 0x5E0), (u32)(dma + 0x300), buffers);
     } else {
