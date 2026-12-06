@@ -757,6 +757,9 @@ SoundStartable::StartResult SoundArchivePlayer::PrepareWaveSoundImpl(detail::Wav
     return SoundStartable::START_SUCCESS;
 }
 
+/* Loads group id (and its wave data) from the archive into allocatable memory and records both
+ * addresses in the table; returns false if the player is unavailable, the id is out of range,
+ * no allocator is given or the load fails. Already-loaded groups are skipped. */
 bool SoundArchivePlayer::LoadGroup(u32 id, SoundMemoryAllocatable* allocatable, u32 loadBlockSize) {
     NW4HBMAssertPointerNonnull_Line(mSoundArchive, 1304);
     NW4HBMAssertAligned_Line(1305, loadBlockSize, 32);
