@@ -741,31 +741,31 @@ extern "C" void fn_80218FEC(void *obj, s32 left, s32 top, s32 right, s32 bottom,
 }
 
 /* Updates fade timers at +0x1C/+0x20 based on state flag +0x1A, decaying by dt * rate until threshold and setting dirty flag +0x234 on transitions. */
-extern "C" void updateWidgetFadeTimers(void *obj) {
+/* Decays the widget's on/off fade timers (+0x1C/+0x20) by rate * frame time; when a timer passes timerExpireThreshold the shown flag at +0x1A flips and the dirty flag +0x234 is set, otherwise the timer resets to minusOneScalar. */ extern "C" void updateWidgetFadeTimers(void *obj) {
     u8 *p = (u8 *)obj;
     u8 state;
-    f32 expireThreshold;
-    f32 decayRate;
-    f32 timer;
-    f32 decrement;
-    f32 dt;
-    f32 remaining;
-    f32 expireThreshold2;
-    f32 decayRate2;
-    f32 timer2;
-    f32 decrement2;
-    f32 dt2;
-    f32 remaining2;
+    f32 onExpireAt;
+    f32 onDecayRate;
+    f32 onTimer;
+    f32 onDecay;
+    f32 frameDt;
+    f32 onRemaining;
+    f32 offExpireAt;
+    f32 offDecayRate;
+    f32 offTimer;
+    f32 offDecay;
+    f32 frameDt2;
+    f32 offRemaining;
     if (*(u8 *)(p + 0x1A) != 0) {
         if (*(f32 *)(p + 0x1C) >= zeroScalar) {
-            dt = getFrameDeltaTime();
-            decayRate = *(f32 *)(p + 0x24);
-            timer = *(f32 *)(p + 0x1C);
-            decrement = decayRate * dt;
-            expireThreshold = timerExpireThreshold;
-            remaining = timer - decrement;
-            *(f32 *)(p + 0x1C) = remaining;
-            if (remaining <= expireThreshold) {
+            frameDt = getFrameDeltaTime();
+            onDecayRate = *(f32 *)(p + 0x24);
+            onTimer = *(f32 *)(p + 0x1C);
+            onDecay = onDecayRate * frameDt;
+            onExpireAt = timerExpireThreshold;
+            onRemaining = onTimer - onDecay;
+            *(f32 *)(p + 0x1C) = onRemaining;
+            if (onRemaining <= onExpireAt) {
                 state = *(u8 *)(p + 0x1A);
                 if ((unsigned)state != 0) {
                     if (state != 0) {
@@ -781,14 +781,14 @@ extern "C" void updateWidgetFadeTimers(void *obj) {
     }
     if (*(u8 *)(p + 0x1A) == 0) {
         if (*(f32 *)(p + 0x20) >= zeroScalar) {
-            dt2 = getFrameDeltaTime();
-            decayRate2 = *(f32 *)(p + 0x28);
-            timer2 = *(f32 *)(p + 0x20);
-            decrement2 = decayRate2 * dt2;
-            expireThreshold2 = timerExpireThreshold;
-            remaining2 = timer2 - decrement2;
-            *(f32 *)(p + 0x20) = remaining2;
-            if (remaining2 <= expireThreshold2) {
+            frameDt2 = getFrameDeltaTime();
+            offDecayRate = *(f32 *)(p + 0x28);
+            offTimer = *(f32 *)(p + 0x20);
+            offDecay = offDecayRate * frameDt2;
+            offExpireAt = timerExpireThreshold;
+            offRemaining = offTimer - offDecay;
+            *(f32 *)(p + 0x20) = offRemaining;
+            if (offRemaining <= offExpireAt) {
                 state = *(u8 *)(p + 0x1A);
                 if (!state) {
                     *(u8 *)(p + 0x1A) = 1;
