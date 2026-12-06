@@ -48,7 +48,7 @@ extern unsigned char lbl_8055D645;
 extern int lbl_8055D638;
 extern int lbl_8055D63C;
 extern int lbl_8055D640;
-/* Tips/results overlay state, started by fn_8001FEE8 and advanced by updateTimedOverlayState. */
+/* Tips/results overlay state, started by fn_8001FEE8 and advanced by fn_800207B0. */
 #define TIPS_START_MS  lbl_8055D63C /* overlay start time, drives the fade-in */
 #define TIPS_CAMERA_MS lbl_8055D638 /* time the current tips camera entry began */
 #define TIPS_WAIT_MS   lbl_8055D640 /* last tick while the overlay is paused */
@@ -554,7 +554,7 @@ extern int fn_80020434(void*, float*);
 extern int Camera_SetViewMatrix(void*, int, float);
 extern int fn_8000C630(int, int);
 /* Update timed overlay state and, while active, draw it and trigger sound 0x15. */
-void updateTimedOverlay(void) {
+void fn_800207B0(void) {
     char overlayData[0x30];
     float overlayScale;
 
@@ -582,14 +582,18 @@ extern float lbl_805604FC;
 extern int drawPictureScaled(int, int, s32, f32, f32, f32, f32, f32);
 #pragma push
 #pragma dont_inline on
-void drawLoadbackPicture(int arg0)
-{
-  f32 t4;
-  volatile char pad;
-  f32 t5;
-  t4 = (((f32) (sScreenWidth & 0xFFu)) * ((float) lbl_805604F0)) / lbl_805604F4;
-  t5 = (f32) ((unsigned long) sScreenHeight);
-  drawPictureScaled(lbl_8055D654, 0, ((arg0 << 24) | 0xFF0000) | 0xFFFF, lbl_805604F8 * t4, lbl_805604FC * t5, lbl_805604B4, t4, t5);
+void drawLoadbackPicture(int arg0) {
+    f32 t4;
+    f32 t5;
+
+    t4 = lbl_805604F0 * (f32)sScreenWidth / lbl_805604F4;
+    t5 = (f32)sScreenHeight;
+    drawPictureScaled(lbl_8055D654, 0, (arg0 << 24) | 0xFF0000 | 0xFFFF,
+                lbl_805604F8 * t4,
+                lbl_805604FC * t5,
+                lbl_805604B4,
+                t4,
+                t5);
 }
 
 #pragma push
