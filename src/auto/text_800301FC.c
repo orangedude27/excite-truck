@@ -1536,7 +1536,7 @@ void fn_800320E8(s32 arg0) {
 
     AXOutFrame = 0;
     lbl_8055D784 = 0;
-    lbl_8055D75C = arg0;
+    AXOutputRingMode = arg0;
     lbl_8055D768 = 0;
 
     base = (u8 *)AXLocalProfile;
