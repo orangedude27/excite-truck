@@ -529,7 +529,7 @@ int createLightEngineSmoke(int smokeSlots) {
 /* Initialize a parameter frame from global constants and create/store a sub-object
  * handle for arg0 at offset 0x64 via createParticleEffect. */
 /* Fill nw4r::ef smoke-effect creation args (stack frame from sp20) with fixed sdata2 constants, create the 'heavy engine smoke' effect via createParticleEffect (template sHeavyEngineSmokeName, smoke.tex smokeTexName) and store the handle at effectOwner+0x64. */ int createHeavyEngineSmoke(int effectOwner) {
-    fn_802897E0Frame frame;
+    SmokeEffectArgs frame;
     register float f0;
     register float f1;
     register float f2;
