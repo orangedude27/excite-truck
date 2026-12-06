@@ -310,7 +310,7 @@ __declspec(section ".data") extern int lbl_804230D0;
  * and mark that no language is loaded any more.  fn_8012BF24 releases a
  * resource by name; the archive of language n is named by entry n of the
  * Locale language table (lbl_802F8E60). */
-void fn_8013028C(void) {
+void releaseCurrentLocale(void) {
 #define sLocaleData (*(LocaleData *)&lbl_804230D0)
 #define sLocaleLanguages ((LocaleLanguage *)lbl_802F8E60)
     int index = sLocaleData.language;
@@ -393,7 +393,7 @@ void fn_801303A8(void) {
 #pragma use_lmw_stmw on
 void fn_80130518(void) {
     /* Reset locale/resource state and clear the locale data buffer. */
-    fn_8013028C();
+    releaseCurrentLocale();
     *(int *)((char *)&lbl_804230D0 + 4) = 0;
     memset((char *)&lbl_804230D0 + 8, 0, 0xC350);
     lbl_8055E048 = 0;
@@ -848,7 +848,7 @@ void loadLanguageResource(int langIndex) {
         return;
     if ((unsigned int)langIndex >= 2)
         return;
-    fn_8013028C();
+    releaseCurrentLocale();
     fn_80131308();
     fn_8012BEF0(*(void **)((char *)lbl_802F8E60 + langIndex * 0xC));
     path = strings + 0x2E8;
