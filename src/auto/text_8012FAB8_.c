@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include <types.h>
 
-/* One entry of the Locale module's language table (lbl_802F8E60), one per
+/* One entry of the Locale module's language table (localeLanguages), one per
  * supported language: "usenglish.res"/"English (US)"/"flag_usa.art" and
  * "japanese.res"/"Japanese"/"flag_jp.art". */
 typedef struct {
@@ -88,7 +88,7 @@ typedef struct {
     char f2;
 } MsgCopy;
 
-extern int lbl_802F8E60[];
+extern int localeLanguages[];
 extern int lbl_8055E04C;
 extern char *lbl_8055E050;
 extern int fn_8012BF24(void *);
@@ -309,10 +309,10 @@ __declspec(section ".data") extern int sLocaleDataBlock;
 /* Release the language resource archive the Locale module has loaded, if any,
  * and mark that no language is loaded any more.  fn_8012BF24 releases a
  * resource by name; the archive of language n is named by entry n of the
- * Locale language table (lbl_802F8E60). */
+ * Locale language table (localeLanguages). */
 void releaseCurrentLocale(void) {
 #define sLocaleData (*(LocaleData *)&sLocaleDataBlock)
-#define sLocaleLanguages ((LocaleLanguage *)lbl_802F8E60)
+#define sLocaleLanguages ((LocaleLanguage *)localeLanguages)
     int index = sLocaleData.language;
     if (index >= 0 && (unsigned int)index < 2) {
         fn_8012BF24(sLocaleLanguages[index].resName);
@@ -343,7 +343,7 @@ int fn_801302E0(void *arg0) {
 /* Returns the resource-archive name (word 0 of the 12-byte LocaleLanguage entry) for the currently selected language. */
 int fn_80130390(void) {
     int langIndex = lbl_8055E04C;
-    return *(int *)((char *)lbl_802F8E60 + langIndex * 12);
+    return *(int *)((char *)localeLanguages + langIndex * 12);
 }
 
 extern char lbl_80423054[];
@@ -850,7 +850,7 @@ void loadLanguageResource(int langIndex) {
         return;
     releaseCurrentLocale();
     bumpCacheGeneration();
-    queueAndWaitForResourceSet(*(void **)((char *)lbl_802F8E60 + langIndex * 0xC));
+    queueAndWaitForResourceSet(*(void **)((char *)localeLanguages + langIndex * 0xC));
     path = strings + 0x2E8;
     size = 0;
     buffer = getResourceData(path, 0x4C414E47, &status, &size, 0, &out);
@@ -959,7 +959,7 @@ void fn_80131368(char *arg0)
   i = 0;
   do
   {
-    if (fn_8002B1D8(arg0, (const char *) (((char *) lbl_802F8E60) + (i * 3))[0], strlen(arg0)) == 0)
+    if (fn_8002B1D8(arg0, (const char *) (((char *) localeLanguages) + (i * 3))[0], strlen(arg0)) == 0)
     {
       lbl_8055E04C = i;
       return;
