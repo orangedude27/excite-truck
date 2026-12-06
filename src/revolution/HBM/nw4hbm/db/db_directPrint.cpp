@@ -214,9 +214,12 @@ void detail::DirectPrint_DrawStringToXfb(int posh, int posv, char const* format,
     }
 }
 
+// Draws a (possibly multi-line) string into the XFB frame buffer at (posh, posv),
+// wrapping at the right edge or turning over to a new line, optionally erasing
+// the background behind each line first.
 static void DrawStringToXfb_(int posh, int posv, char const* str, bool turnOver, bool backErase) {
-    int basePosH = posh;
-    int width;
+    int startPosH = posh;
+    int lineChars;
     int frameWidth = sFrameBufferInfo.frameWidth / GetDotWidth_();
 
     while (*str != '\0') {
@@ -228,13 +231,13 @@ static void DrawStringToXfb_(int posh, int posv, char const* str, bool turnOver,
             DirectPrint_EraseXfb(posh - 6, posv - 3, (len + 2) * 6, 13);
         }
 
-        width = (frameWidth - posh) / 6;
-        str = DrawStringLineToXfb_(posh, posv, str, width);
+        lineChars = (frameWidth - posh) / 6;
+        str = DrawStringLineToXfb_(posh, posv, str, lineChars);
         posv += 10;
 
         if (*str == '\n') {
             str++;
-            posh = basePosH;
+            posh = startPosH;
             continue;
         }
 
@@ -249,7 +252,7 @@ static void DrawStringToXfb_(int posh, int posv, char const* str, bool turnOver,
 
             if (str) {
                 str++;
-                posh = basePosH;
+                posh = startPosH;
                 continue;
             } else {
                 break;
