@@ -165,9 +165,7 @@ void fn_802B0860(void *record) {
 
 /* Destroy the global block-pool manager singleton, freeing all of its storage. */
 void fn_802B0874(void) {
-    #define gBlockPoolManager lbl_8055F9A0
-    fn_802B087C(&gBlockPoolManager);
-    #undef gBlockPoolManager
+    fn_802B087C(&lbl_8055F9A0);
 }
 
 #pragma push
