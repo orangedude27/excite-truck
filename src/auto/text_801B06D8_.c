@@ -902,42 +902,50 @@ extern "C" void fn_801B15A8(s32 arg0, f32 farg0) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-extern "C" void initDeitySlot(void *self, s32 index, s32 data) {
-    // Initialize this object's fields and create/attach related subobjects from
-    // manager-provided resources; increments a global counter for a specific tag.
+extern "C" void initDeitySlot(void *slot, s32 index, s32 metadata) {
+    /* Initialize one 0x80-byte deity (AI truck) slot of sDeitySlotTable: record
+     * the slot index (+0x60/+0x6C) and the entity's metadata (+0x5C), store the
+     * slot number (index+1) at +8, then build the slot's two request objects with
+     * the resource manager singleton (fn_80156A40): a 0x68-byte center-line
+     * object ("Deity:center_line") initialized by fn_80135DC4 with the manager's
+     * helper id for this index, and a 0x34-byte racing-line object
+     * ("Deity:racing_line") built by fn_801352B8 and linked to the center-line
+     * object at +0x30.  The manager's picked object for this index goes into the
+     * racing-line object (+0x3C).  Metadata tagged "PCAR" at +0x10 increments
+     * sPcarSlotCount. */
     struct Manager {
-        virtual void d0();
-        virtual void d1();
-        virtual void *getFirst(s32);
-        virtual void *getSecond(s32);
+        virtual void v0();
+        virtual void v1();
+        virtual void *getHelperId(s32 index); /* +0x10: the manager's helper id */
+        virtual void *pickObject(s32 index);  /* +0x14: object picked for index */
     };
-    struct Target {
-        virtual void d0();
-        virtual void set(void *);
+    struct RequestObject {
+        virtual void v0();
+        virtual void setRequest(void *id);    /* +0xC: store the id */
     };
-    void *first;
-    void *obj;
-    void *second;
-    void *value;
-    s32 size = index + 1;
-    *(s32*)((u8*)self + 0x60) = index;
-    *(s32*)((u8*)self + 0x5C) = data;
-    *(s32*)((u8*)self + 0x6C) = index;
-    *(s32*)((u8*)self + 8) = size;
-    obj = fn_80156A40();
-    first = operatorNew(0x68, sDeityCenterLineName);
-    if (first != 0) {
-        value = ((Manager *)obj)->getFirst(index);
-        first = fn_80135DC4(first, 1, value);
+    void *centerLine;
+    void *manager;
+    void *racingLine;
+    void *lineId;
+    s32 slotNumber = index + 1;
+    *(s32*)((u8*)slot + 0x60) = index;
+    *(s32*)((u8*)slot + 0x5C) = metadata;
+    *(s32*)((u8*)slot + 0x6C) = index;
+    *(s32*)((u8*)slot + 8) = slotNumber;
+    manager = fn_80156A40();
+    centerLine = operatorNew(0x68, sDeityCenterLineName);
+    if (centerLine != 0) {
+        lineId = ((Manager *)manager)->getHelperId(index);
+        centerLine = fn_80135DC4(centerLine, 1, lineId);
     }
-    *(void**)((u8*)self + 0x58) = first;
-    second = operatorNew(0x34, sDeityRacingLineName);
-    if (second != 0) second = fn_801352B8();
-    *(void**)((u8*)self + 0x3C) = second;
-    *(void**)((u8*)second + 0x30) = *(void**)((u8*)self + 0x58);
-    value = ((Manager *)obj)->getSecond(index);
-    ((Target *)*(void**)((u8*)self + 0x3C))->set(value);
-    if ((u32)(*(u32*)((u8*)data + 0x10) + 0xAFBD0000U) == 0x4152U) {
+    *(void**)((u8*)slot + 0x58) = centerLine;
+    racingLine = operatorNew(0x34, sDeityRacingLineName);
+    if (racingLine != 0) racingLine = fn_801352B8();
+    *(void**)((u8*)slot + 0x3C) = racingLine;
+    *(void**)((u8*)racingLine + 0x30) = *(void**)((u8*)slot + 0x58);
+    lineId = ((Manager *)manager)->pickObject(index);
+    ((RequestObject *)*(void**)((u8*)slot + 0x3C))->setRequest(lineId);
+    if (*(u32*)((u8*)metadata + 0x10) == 0x50434152U) {
         sPcarSlotCount += 1;
     }
 }
