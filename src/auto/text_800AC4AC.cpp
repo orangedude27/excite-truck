@@ -23597,7 +23597,6 @@ extern "C" s32 setupHomeButtonSpeakerSlots(void *home) {
 }
 #pragma dont_inline on
 extern "C" s16 TRKGetCCMask1(void);
-extern "C" s16 fn_80031C7C(void);
 extern "C" s16 TRKGetCCMask2(void);
 extern "C" s16 fn_80031C84(void);
 extern "C" void fn_80031C8C(u16);
