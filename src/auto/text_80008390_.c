@@ -15,7 +15,7 @@ extern IdList lbl_8034F3D0;
 extern char lbl_802FB8F0[];
 extern char lbl_8034F3B0[];
 #pragma small_data on
-extern void *lbl_8055D374;
+extern void *gReplayOverlay;
 extern s32 lbl_8055D380[2];
 extern u8 lbl_8055D388;
 extern u8 lbl_8055D389;
@@ -332,7 +332,7 @@ void updateReplayOverlay(s32 arg0) {
     f32 var_f3;
 
     var_r29 = arg0;
-    if (lbl_8055D374 != 0) {
+    if (gReplayOverlay != 0) {
         (void)s_bssPad;
         temp_r0 = lbl_8055D380[1] - s_timer.t1;
         if (temp_r0 < 0x258) {
@@ -409,9 +409,9 @@ void updateReplayOverlay(s32 arg0) {
                 if (temp_r27 == *(s32 *)((char *)s_idList.data + var_r25)) {
                     boundedSprintf(sp50, 0x40, s_str9, var_r24);
                     boundedSprintf(sp10, 0x40, &lbl_805589D8, var_r24);
-                    if (lbl_8055D374 != 0) {
-                        fn_801473F8(lbl_8055D374, sp50, &lbl_805589E0, var_r26->btn);
-                        fn_801473F8(lbl_8055D374, sp10, &lbl_805589E0, var_r26->lbl);
+                    if (gReplayOverlay != 0) {
+                        fn_801473F8(gReplayOverlay, sp50, &lbl_805589E0, var_r26->btn);
+                        fn_801473F8(gReplayOverlay, sp10, &lbl_805589E0, var_r26->lbl);
                     }
                     var_r24++;
                 }
@@ -421,11 +421,11 @@ void updateReplayOverlay(s32 arg0) {
         if (isPhysicsReady() != 0) {
             if (lbl_8055D380[1] % 1000 < 500) {
                 check_entry(&s_m7);
-                fn_801473F8(lbl_8055D374, &lbl_805589E4, &lbl_805589E0, s_m7.text);
+                fn_801473F8(gReplayOverlay, &lbl_805589E4, &lbl_805589E0, s_m7.text);
             }
         } else {
             check_entry(&s_m8);
-            fn_801473F8(lbl_8055D374, &lbl_805589E4, &lbl_805589E0, s_m8.text);
+            fn_801473F8(gReplayOverlay, &lbl_805589E4, &lbl_805589E0, s_m8.text);
         }
         if (var_r29 != 4) {
             if (var_r29 == 13 && fn_8000865C() != 0) {
@@ -435,19 +435,19 @@ void updateReplayOverlay(s32 arg0) {
             }
             switch (var_r29) {
             case 13:
-                fn_801473F8(lbl_8055D374, s_str10, &lbl_805589E0, getLocalizedText(s_str11));
+                fn_801473F8(gReplayOverlay, s_str10, &lbl_805589E0, getLocalizedText(s_str11));
                 break;
             case 12:
-                fn_801473F8(lbl_8055D374, s_str10, &lbl_805589E0, getLocalizedText(s_str12));
+                fn_801473F8(gReplayOverlay, s_str10, &lbl_805589E0, getLocalizedText(s_str12));
                 break;
             case 14:
-                fn_801473F8(lbl_8055D374, s_str10, &lbl_805589E0, getLocalizedText(s_str13));
+                fn_801473F8(gReplayOverlay, s_str10, &lbl_805589E0, getLocalizedText(s_str13));
                 break;
             case 7:
-                fn_801473F8(lbl_8055D374, s_str10, &lbl_805589E0, getLocalizedText(s_str14));
+                fn_801473F8(gReplayOverlay, s_str10, &lbl_805589E0, getLocalizedText(s_str14));
                 break;
             default:
-                fn_801473F8(lbl_8055D374, s_str10, &lbl_805589E0, getLocalizedText(s_str15));
+                fn_801473F8(gReplayOverlay, s_str10, &lbl_805589E0, getLocalizedText(s_str15));
                 break;
             }
         }
@@ -788,7 +788,7 @@ void fn_80009534(void) {
     __AXGetStackHead_80137CFC(0);
     fn_80129AEC();
     p14 = getPlayerConfigLong(0);
-    lbl_8055D374 = createSaveObject(p24 + 0x258);
+    gReplayOverlay = createSaveObject(p24 + 0x258);
     var15 = 1;
     lbl_8055D36D = var15;
     lbl_8055D36C = var16;
@@ -1067,10 +1067,10 @@ skip16:
     fn_801795B0();
     fn_801E86E8(p14, 0);
     fn_8026DDD8(var18);
-    if (lbl_8055D374 != 0) {
-        void (**vt)(void *, int) = (void (**)(void *, int))*(void ***)lbl_8055D374;
-        vt[2](lbl_8055D374, 1);
-        lbl_8055D374 = 0;
+    if (gReplayOverlay != 0) {
+        void (**vt)(void *, int) = (void (**)(void *, int))*(void ***)gReplayOverlay;
+        vt[2](gReplayOverlay, 1);
+        gReplayOverlay = 0;
     }
     lbl_8055D36D = 0;
     fn_801CEFD4(1);
