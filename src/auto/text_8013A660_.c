@@ -22,7 +22,7 @@ extern char lbl_8032C1A0[];
 extern char lbl_8032C1E8[];
 extern char lbl_8032C1F8[];
 extern void *getContestSlotEntry(int);
-extern void *fn_80012820(int);
+extern void *getEveRecord(int);
 extern float defaultSkillRange;
 extern float defaultSpeedFactor;
 extern char srdElementSuffix;
@@ -189,7 +189,7 @@ extern "C" void getContestSkillSpeed(float *skill_speed, int *entry) {
      * skill_speed[1] = speed_factor, read from the contest/event tables.
      *
      * entry[0] indexes the scene records (getContestSlotEntry, 0x28 bytes each); the id
-     * at +4 of that record picks an event record (fn_80012820, 0x84 or 0x88
+     * at +4 of that record picks an event record (getEveRecord, 0x84 or 0x88
      * bytes each).  The contest table is the scene record's +0x20 and the event
      * table the event record's +0x80.  Each can supply the pair two ways:
      * readPlainSkillSpeed reads the plain "speed_factor"/"skill_range" elements, and
@@ -203,7 +203,7 @@ extern "C" void getContestSkillSpeed(float *skill_speed, int *entry) {
      * deltas, 0.0 when the contest table has none) are added on. */
      char *strings = lbl_8032C1A0;
     void *contest_rec = getContestSlotEntry(*entry);
-    void *event_rec = fn_80012820(*(int *)((char *)contest_rec + 4));
+    void *event_rec = getEveRecord(*(int *)((char *)contest_rec + 4));
 
     if (((int (*)(float *, void *, void *))readPlainSkillSpeed)(skill_speed, *(void **)((char *)contest_rec + 0x20), strings + AI_STR_CONTEST_TABLE) == 0 &&
         ((int (*)(float *, void *, void *))readPlainSkillSpeed)(skill_speed, *(void **)((char *)event_rec + 0x80), strings + AI_STR_EVE_TABLE) == 0 && readInterpolatedSkillSpeed(skill_speed, *(void **)((char *)contest_rec + 0x20), entry, strings + AI_STR_CONTEST_TABLE) == 0 && readInterpolatedSkillSpeed(skill_speed, *(void **)((char *)event_rec + 0x80), entry, strings + AI_STR_EVE_TABLE) == 0) {
@@ -246,7 +246,7 @@ extern "C" int readInterpolatedSkillSpeed(void *arg0, void *arg1, void *arg2, vo
 }
 #pragma cplusplus off
 extern void *getContestSlotEntry(int);
-extern void *fn_80012820(int);
+extern void *getEveRecord(int);
 extern int fn_8013A760(unkVtable **, int);
 extern void fn_8013A7E8(unkVtable **, char *, char *);
 extern float fn_8013A90C(void *, int, int, float);
@@ -270,7 +270,7 @@ extern "C" void fn_8013AC2C(int *__restrict arg0) {
     };
     int entryId = *arg0;
     void *entry = getContestSlotEntry(entryId);
-    void *owner = fn_80012820(*(int *)((char *)entry + 4));
+    void *owner = getEveRecord(*(int *)((char *)entry + 4));
     Target *target = *(Target **)((char *)owner + 0x80);
     target->f8(lbl_8032C264, lbl_80561440);
 }

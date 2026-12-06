@@ -319,7 +319,7 @@ outer_body:
                 char *item = (char *)object + itemCount * 0xC;
                 *(int *)(item + 0x20) = *(int *)((char *)record + 4);
             }
-            archiveCount = *(int *)((char *)fn_80012820(
+            archiveCount = *(int *)((char *)getEveRecord(
                              *(int *)((char *)record + 4)) + 0x70);
             archiveIndex = 0;
             while (archiveCount > archiveIndex) {
@@ -395,7 +395,7 @@ void fn_8024A4C4(s32 out0, s32 out1, s32 out2) {
 }
 
 extern int fn_80012818(void);
-extern int fn_80012820();
+extern int getEveRecord();
 extern int fn_80012870();
 extern void LoadIntOptionValue(s32, s32, s32 *);
 extern s32 fn_80133348(s32, s32, s32);
@@ -437,7 +437,7 @@ s32 fn_8024A4CC(s32 *arg0, s32 *arg1, s32 *arg2) {
 
     index = *arg0;
     if (index >= 0 && index < fn_80012818()) {
-        record = (void *)fn_80012820(index);
+        record = (void *)getEveRecord(index);
         count = *arg1;
         if (count >= 0 && count < *(s32 *)((u8 *)record + 0x70)) {
             record = (void *)fn_80012870(*(volatile s32 *)arg0, count);
@@ -463,7 +463,7 @@ found_entry:
         *arg0 = *(s32 *)((u8 *)getContestSlotEntry(key) + 4);
         *arg1 = -1;
         index = count;
-        count = *(s32 *)((u8 *)fn_80012820(*arg0) + 0x70);
+        count = *(s32 *)((u8 *)getEveRecord(*arg0) + 0x70);
         goto record_continue;
 record_loop:
         if (*(s32 *)fn_80012870(*arg0, index) == key) {

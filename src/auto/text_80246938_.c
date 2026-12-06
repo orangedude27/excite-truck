@@ -102,7 +102,7 @@ extern void InitMenuSelectionState(void);
 extern s32 fn_80246E4C(void);
 extern s32 fn_80278A1C(const char *);
 extern s32 fn_80012818(void);
-extern void *fn_80012820(s32);
+extern void *getEveRecord(s32);
 extern void fn_8020C91C(s32);
 extern void gameDoEvent(s32, s32);
 extern void fn_802483E0(void);
@@ -507,12 +507,12 @@ extern "C" void runKioskDemoSelection(void) {
     goto loop_check;
 
 loop_items:
-    root = fn_80012820(rootIndex);
+    root = getEveRecord(rootIndex);
     demoSubobject = *(void **)((char *)root + 0x80);
     candidateDemoIndex = ((DemoResourceNode *)demoSubobject)->find(demoIdxParamName, -1);
     if (demoIndex == candidateDemoIndex) {
         selectedRootIndex = rootIndex;
-        root = fn_80012820(rootIndex);
+        root = getEveRecord(rootIndex);
         demoSubobject = *(void **)((char *)root + 0x80);
         selectedResource = ((DemoResourceNode *)demoSubobject)->find(&songIdParamName, -1);
         goto loop_done;

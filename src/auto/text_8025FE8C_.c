@@ -49,7 +49,7 @@ s32 fn_8025FE8C(void) {
 }
 
 extern void fn_800167FC(s32);
-extern void *fn_80012820(s32);
+extern void *getEveRecord(s32);
 extern void *fn_8025007C(s32);
 extern s32 fn_8024DAE0(s32,s32,s32,void*,s32);
 extern void Abend_Panic(void *, ...);
@@ -115,7 +115,7 @@ extern u8 lbl_80345B40[];
     }
 
     fn_800167FC(1);
-    Obj* obj = (Obj*)fn_80012820(recordId);
+    Obj* obj = (Obj*)getEveRecord(recordId);
     s32 defaultChassis = 0;
     s32 check;
     if (obj != 0 && obj->inner != 0 && (check = (s32)obj->inner->vfunc_5c(base + 0x90), ((u32)(-check | check) >> 31) != 0)) {
@@ -242,7 +242,7 @@ closeWidgets:
         st[0] = queryId;
         st[1] = -1;
         {
-            void *q = fn_80012820(queryId);
+            void *q = getEveRecord(queryId);
             idx = *(s32 *)((char *)q + 0x70);
             while (idx-- > 0) {
                 void *r = fn_80012870(queryId, idx);

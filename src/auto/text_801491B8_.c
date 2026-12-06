@@ -2373,7 +2373,7 @@ void fn_8014E7D8(void) {
 
 #pragma processor 750
 extern void WaitForNamedResource(void *);
-extern char *fn_80012820(s32);
+extern char *getEveRecord(s32);
 extern void *getDifficultyProperty(void *, s32, s32);
 extern s32 fn_8012C33C(void *);
 extern void *fn_80131810(const char *);
@@ -2425,7 +2425,7 @@ extern "C" f32 getDifficultyValue(s32 stageIndex, s32 difficultyType) {
 
     WaitForNamedResource(lbl_8032D358 + 0x5A4);
     file = getContestSlotEntry((void *)stageIndex);
-    fileText = fn_80012820(*(s32 *)((u8 *)file + 4));
+    fileText = getEveRecord(*(s32 *)((u8 *)file + 4));
     entryName = getDifficultyProperty(lbl_8032D358 + 0x5B8, difficultyType, stageIndex);
     register u8 *strings = lbl_8032D358;
 
@@ -4868,7 +4868,7 @@ void fn_80154D30(char *p) {
         *(s32 *)(entry+0x9e8)=!iscar;
         *(s32 *)(entry+0xa98)=RegisterTextureByName(strings+0xd5c,0);
         *(s32 *)(entry+0xa9c)=RegisterTextureByName(strings+0xd68,0);
-        name=fn_80012820(*(s32 *)((char *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC())+4))+8;
+        name=getEveRecord(*(s32 *)((char *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC())+4))+8;
         found=0;
         ((s32 (*)(char *,s32,char *,...))boundedSprintf)(path,0x40,(char *)strings+0xd78);
         LoadIntOptionValue((char *)fn_8000DA10()+12,path,&found);

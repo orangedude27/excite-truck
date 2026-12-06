@@ -5,7 +5,7 @@ extern unsigned char lbl_8055D646;
 extern signed char lbl_8055D647;
 extern struct lbl_8035BAD8_t { float f0; int f4; int f8; } lbl_8035BAD8;
 extern char lbl_8035BB18[];
-extern int fn_80012820(int);
+extern int getEveRecord(int);
 extern void getEventEnvironName(int);
 extern int getEventDisplayName(void);
 extern int fn_80012910(int);
@@ -1075,7 +1075,7 @@ void fn_80021464(KArg *a, int arg1) {
     char *base = lbl_802FE138;
     lbl_8055D62C = 1;
     fn_8001FEE8();
-    getEventEnvironName(fn_80012820(a->f4) + 8);
+    getEventEnvironName(getEveRecord(a->f4) + 8);
     lbl_8055D660 = getEventDisplayName();
     vhh = fn_80012910(a->f0);
     lbl_8055D664 = a->obj->vt->f18(a->obj, base + 0x284, vhh);
@@ -1091,7 +1091,7 @@ void fn_80021464(KArg *a, int arg1) {
         lbl_8055D647 = (c != 0x180302);
         p = getContestSlotEntry(course);
     }
-    fn_80012820(p->f4);
+    getEveRecord(p->f4);
     lbl_8035BAD8.f8 = p->fC;
     vhh = p->obj->vt->f5C(p->obj, getDifficultyProperty(base + 0x2B4, lbl_8055D66C, lbl_8055D668));
     if (vhh != 0) {

@@ -381,7 +381,7 @@ s32 fn_80017F40(void) {
     return GetBaseEntryCount() == 1;
 }
 
-extern void* fn_80012820(s32);
+extern void* getEveRecord(s32);
 extern void* fn_80012870(s32, s32);
 extern s32 fn_80017F40(void);
 #pragma scheduling invalid_target
@@ -398,7 +398,7 @@ s32 fn_80017F6C(s32 arg0) {
     }
     if (fn_80017F40() == 0) return fn_800167F4();
     best = 0;
-    list = fn_80012820(arg0);
+    list = getEveRecord(arg0);
     index = 0;
     while (index < *(s32*)((char*)list + 0x70)) {
         value = *(s32*)((char*)fn_80012870(arg0, index) + 0x10);
@@ -430,7 +430,7 @@ extern "C" void fn_80018030(void *arg0, s32 arg1) {
     };
     char *str;
     s32 i;
-    H *obj = (H *)fn_80012820(arg1);
+    H *obj = (H *)getEveRecord(arg1);
     str = obj->iface->m4(lbl_802FD0C8, lbl_80357DC0);
     if (str != 0 && (signed char)*str != 0) {
         Abend_Log(lbl_802FD0D8, str);
@@ -471,7 +471,7 @@ extern "C" void fn_80018030(void *arg0, s32 arg1) {
     register s32 found;
     register s32 j;
     strings = lbl_802FD088;
-    nameIface = (DavMapNameInterface *)((DavMapHolder *)fn_80012820(arg1))->iface->get(strings + 0x74);
+    nameIface = (DavMapNameInterface *)((DavMapHolder *)getEveRecord(arg1))->iface->get(strings + 0x74);
     if (nameIface == 0) return;
     Abend_Log(strings + 0x80);
     carTypeName = nameIface->get(strings + 0xB0, 0);

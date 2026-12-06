@@ -23,7 +23,7 @@ extern int lbl_80563AA8, lbl_80563AB0;
 extern int lbl_8055B860, lbl_8055BAB8, lbl_8055C1D8, lbl_8055C1E0, lbl_8055C1E8, lbl_8055C1F0;
 extern void fn_80236914(void);
 int fn_80012818(void);
-void *fn_80012820(int);
+void *getEveRecord(int);
 void *fn_80012870(int, int);
 char *getEventEnvironName(void *);
 char *getEventDisplayName(void *);
@@ -259,7 +259,7 @@ extern "C" void buildProfileSelectorTable(void *arg0, void *arg1) {
     selector->selectedIndex = 0;
     eventIndex = 0;
     while (eventIndex < fn_80012818()) {
-        eventRecord = (Entry *)fn_80012820(eventIndex);
+        eventRecord = (Entry *)getEveRecord(eventIndex);
         matched = 0;
         contestIndex = 0;
         while (matched == 0 && contestIndex < *(int *)((char *)eventRecord + 0x70)) {
@@ -312,7 +312,7 @@ extern "C" void fn_802576EC(void *arg0) {
             entry = (char *)getContestSlotEntry(i);
             obj = *(MatchDispatch **)(entry + 0x20);
             if (obj->matches(gNameKey) != 0) {
-                name = getEventEnvironName((*(MatchDispatch **)(entry + 0x20))->fetch((const char *)&lbl_8055C1D8, (char *)fn_80012820(*(int *)(entry + 4)) + 8));
+                name = getEventEnvironName((*(MatchDispatch **)(entry + 0x20))->fetch((const char *)&lbl_8055C1D8, (char *)getEveRecord(*(int *)(entry + 4)) + 8));
                 if (stricmp(name, key) == 0) {
                     pos = *(int *)(self + 0x5C);
                     UITable_WriteCell(self + 0x54, pos, 0, fn_80007FF0(*(void **)(entry + 8)), 0);

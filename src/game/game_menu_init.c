@@ -168,7 +168,7 @@ extern u8 lbl_8055D328[4];
 extern u8 lbl_8055D32C[4];
 extern void fn_8000D838(u32*);
 
-extern u8* fn_80012820(int);
+extern u8* getEveRecord(int);
 extern u8* fn_80012870(int, int);
 extern int fn_8002B130(const char*, const char*);
 extern int fn_80004F00(int* eventIndex, int* subIndex, const char* name);
@@ -514,7 +514,7 @@ int fn_80005044(int* eventIndex, int* subIndex, const char* trackName) {
     int i;
 
     for (i = 0; i < fn_80012818(); i++) {
-        struct EventRecord *event = (struct EventRecord *)fn_80012820(i);
+        struct EventRecord *event = (struct EventRecord *)getEveRecord(i);
         if (stricmp(trackName, event->track) == 0) {
             *eventIndex = i;
             *subIndex = 0;
@@ -543,7 +543,7 @@ extern "C" int fn_80004F00(int* eventIndex, int* subIndex, const char* name) {
     int eventId;
     /* Look up a contest entry by its contestant's name (case-insensitive): scan every registered event's entries and, on a match, write the event and entry indices to the outputs and return 1; return 0 if none match. */
     for (eventId = 0; eventId < fn_80012818(); eventId++) {
-        u8* eventRecord = fn_80012820(eventId);
+        u8* eventRecord = getEveRecord(eventId);
         int entryIndex;
         for (entryIndex = 0; entryIndex < *(int*)(eventRecord + 0x70); entryIndex++) {
             u8* contestEntry = fn_80012870(eventId, entryIndex);
@@ -573,7 +573,7 @@ int fn_800050D0(int* eventIndex, int* subIndex, const char* name) {
     int i;
 
     for (i = 0; i < fn_80012818(); i++) {
-        u8* eventRecord = fn_80012820(i);
+        u8* eventRecord = getEveRecord(i);
         if (stricmp((const char*)(eventRecord + 0x28), name) == 0) {
             *eventIndex = i;
             *subIndex = 0;

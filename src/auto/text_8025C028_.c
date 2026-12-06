@@ -225,7 +225,7 @@ __declspec(section ".sdata") extern char lbl_8055C3B8[], lbl_8055C3C0[], lbl_805
 extern int __AXGetStackHead(int);
 extern int getEventDisplayName(int);
 extern int fn_8000DA10(void);
-extern char *fn_80012820(int);
+extern char *getEveRecord(int);
 extern void *getContestSlotEntry(int);
 extern char *fn_80016510(int);
 extern void *fn_8001BB58(int, int, int, int);
@@ -428,7 +428,7 @@ void fn_8025C204(int arg0, int arg1) {
     if (((int (*)(void *, char *))(*(void ***)*(void **)((char *)trackEntry + 0x20))[3])(*(void **)((char *)trackEntry + 0x20), lbl_8055C3A8) != 0) {
         trackName = (char *)getEventDisplayName(((int (*)(void *, char *))(*(void ***)*(void **)((char *)trackEntry + 0x20))[5])(*(void **)((char *)trackEntry + 0x20), lbl_8055C3A8));
     } else {
-        trackName = (char *)getEventDisplayName((int)(fn_80012820(*(int *)((char *)trackEntry + 4)) + 8));
+        trackName = (char *)getEventDisplayName((int)(getEveRecord(*(int *)((char *)trackEntry + 4)) + 8));
     }
     subName = ((char *(*)(void *, char *))(*(void ***)*(void **)((char *)trackEntry + 0x20))[5])(*(void **)((char *)trackEntry + 0x20), base + 0x3C);
     boundedSprintf(title, 0x3E8, lbl_8055C3B0, trackName, subName + 1);

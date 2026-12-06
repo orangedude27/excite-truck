@@ -346,7 +346,7 @@ void fn_8023BEA8(void) {
 }
 #pragma scheduling reset
 extern void *getContestSlotEntry(void);
-extern void *fn_80012820(s32);
+extern void *getEveRecord(s32);
 extern s32 *fn_80012870(s32, s32);
 extern void fn_8023BE38(int, int);
 #pragma dont_inline on
@@ -367,7 +367,7 @@ void fn_8023BEC4(s32 targetId, s32 param) {
 
     contextId = *(s32 *)((u8 *)getContestSlotEntry() + 4);
     foundIndex = -1;
-    index = *(s32 *)((u8 *)fn_80012820(contextId) + 0x70);
+    index = *(s32 *)((u8 *)getEveRecord(contextId) + 0x70);
     goto check;
 body:
     if (targetId == *fn_80012870(contextId, index)) {
@@ -442,7 +442,7 @@ void fn_8023C0EC(void *setup, s32 eventId, s32 contestIdx) {
         virtual void f2();
         virtual const char *getString(const char *elementName);
     };
-    struct EventRecord *event = (struct EventRecord *)fn_80012820(eventId);
+    struct EventRecord *event = (struct EventRecord *)getEveRecord(eventId);
     struct ContestEntry *contest = (struct ContestEntry *)fn_80012870(eventId, contestIdx);
     const char *source;
     s32 count;
@@ -524,7 +524,7 @@ extern "C" void gameDoEvent(s32 eventId, s32 contestIdx) {
     s32 channelCount;
     const char *contestName;
 
-    event = (struct EventRecord *)fn_80012820(eventId);
+    event = (struct EventRecord *)getEveRecord(eventId);
     contest = (struct ContestEntry *)fn_80012870(eventId, contestIdx);
     typeName = (const char *)fn_80007FF0(contest->type);
     contestName = ((struct ParamTable *)contest->table)->getName((const char *)&contest_name_key, typeName);

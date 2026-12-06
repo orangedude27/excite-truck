@@ -136,7 +136,7 @@ void fn_80012794(void) {
 #pragma scheduling on
 extern char eveRecordTable[];
 extern char myoEveRecordTable[];
-char *fn_80012820(int id) DECOMP_DONT_INLINE {
+char *getEveRecord(int id) DECOMP_DONT_INLINE {
     /* Look up a record by signed id: nonnegative ids index the first table,
        negative ids index the second using -1-id. */
     if (id >= 0) {
@@ -163,7 +163,7 @@ void *fn_80012870(int eventId, int contestIndex) {
 }
 #pragma scheduling on
 extern void *getContestSlotEntry();
-extern char *fn_80012820(int);
+extern char *getEveRecord(int);
 extern const char *fn_80007FF0(int);
 extern int fn_80012938(float);
 extern volatile float lbl_80560358;
@@ -189,7 +189,7 @@ int fn_80012938(float value) {
 void fn_80012954(void) {
     /* Look up the data record tied to the first contest entry's event id, then
        classify the record's float field at 0x78 against the threshold. */
-    char *record = fn_80012820(*(int *)((char *)getContestSlotEntry() + 4));
+    char *record = getEveRecord(*(int *)((char *)getContestSlotEntry() + 4));
     fn_80012938(*(float *)(record + 0x78));
 }
 

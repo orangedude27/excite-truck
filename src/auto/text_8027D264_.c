@@ -10,7 +10,7 @@ extern int getEventNameById(int);
 extern int lbl_8055C784;
 extern int lbl_8055C77C;
 extern int lbl_8055C774;
-extern int fn_80012820(int);
+extern int getEveRecord(int);
 extern void getEventDisplayName(int);
 extern void fn_8000DBC8(void *);
 extern char lbl_804B2FD8[];
@@ -251,7 +251,7 @@ int fn_8027D6BC(int object, int deleteFlag) {
 #pragma cplusplus on
 extern "C" void fn_8027D6FC(void *__restrict arg0) {
 #define getEntry getContestSlotEntry
-#define getRecord fn_80012820
+#define getRecord getEveRecord
 #define localize getEventDisplayName
 #define kTrackFlagKey lbl_8055C77C
 #define kTrackValueKey lbl_8055C774
@@ -552,7 +552,7 @@ void fn_8027DA08(void) {
 extern int lbl_8055C784;
 extern int lbl_8055C77C;
 extern int lbl_8055C774;
-extern int fn_80012820(int);
+extern int getEveRecord(int);
 extern void getEventDisplayName(int);
 extern void fn_802E6BD8(int, int, void *, int, void *);
 extern void fn_8000DBC8(void *);
@@ -729,7 +729,7 @@ extern char lbl_80347E40[];
  * if present wrap the found vehicle id in a handle (fn_8025007C), otherwise build a default list (createRecordCollection). */
 /* Look up the "vehicle_map"/"default_vehicle" entry for a record and pass it on: if present wrap the found vehicle id in a handle, otherwise build a default record collection, then release the handle. */ extern "C" int resolveDefaultVehicle(int arg0, int arg1, int arg2, int arg3, int arg4) {
     extern void fn_800167FC(int);
-    extern int fn_80012820(int);
+    extern int getEveRecord(int);
 
     class Result {
     public:
@@ -775,7 +775,7 @@ extern char lbl_80347E40[];
     };
 
     fn_800167FC(1);
-    void *manager = (void *)fn_80012820(arg2);
+    void *manager = (void *)getEveRecord(arg2);
     int found = 0;
     if (manager != 0) {
         Inner *inner = ((Obj *)manager)->inner;
@@ -819,7 +819,7 @@ void fn_8027E024(int arg0, int arg1, int arg2) {
     result = getContestSlotEntry(arg1);
     args.list = *(int *)((char *)result + 4);
     args.found = -1;
-    index = *(int *)((char *)((void *(*)(int))fn_80012820)(args.list) + 0x70);
+    index = *(int *)((char *)((void *(*)(int))getEveRecord)(args.list) + 0x70);
     goto test;
 loop:
     if (key != *(int *)fn_80012870(args.list, index)) {
