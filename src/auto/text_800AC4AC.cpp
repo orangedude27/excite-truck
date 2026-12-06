@@ -13898,7 +13898,7 @@ extern "C" s32 sdIntrEventId;
 extern "C" const char lbl_8031B2B0[];
 /* Callback invoked for status bit 1: (re)registers the interrupt handler if needed,
  * lazily reads and stores a state byte, performs cleanup and user notification, then marks ready. */
-extern "C" s32 sdIntrEvent1Callback(s32 status) {
+/* SD interrupt handler for status bit 1: registers the event-2 handler, reads a pending status byte, marks the entry busy, notifies the user status callback, then marks the driver ready. */ extern "C" s32 sdIntrEvent1Callback(s32 status) {
     u8 stateByte;
 
     if ((status & 1) != 1)
