@@ -800,7 +800,7 @@ void fn_80176BA8(void) {
 
 #pragma push
 #pragma processor 750
-void fn_80176BAC(void) {
+void updatePhysDriver(void) {
     f32 now = sCurrentGameTime;
     f32 delta = now - lbl_8055E3FC;
     f32 upper = lbl_80561B38;

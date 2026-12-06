@@ -883,7 +883,7 @@ check:
 
     fn_800207B0();
     fn_801E7E48();
-    fn_80176BAC();
+    updatePhysDriver();
     ((void (*)(int))fn_8000AE78)(Sound_isActive() == 0);
     /* the current game mode's (lbl_8055D3D0) per-frame callback */
     if (*(void (**)(void))((char *)lbl_8055D3D0 + 8))
