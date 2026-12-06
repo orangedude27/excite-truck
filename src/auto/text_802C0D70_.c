@@ -54,7 +54,7 @@ void fn_802C0E68(int resourceId) {
     extern float lbl_80564E3C;
     extern float lbl_80564E40;
     extern float lbl_80564E44;
-    extern int fn_801E2CCC(char *, void **);
+    extern int findMRJTItemValue(char *, void **);
     extern void PSVECNormalize(float *, float *);
     extern void fn_802C0D70(float *);
     extern void DrawList_setGlobalDirection(float *);
@@ -67,7 +67,7 @@ void fn_802C0E68(int resourceId) {
         if (resourceId == -1) {
             goto default_values;
         }
-        if (((int (*)(int, char *, void **))fn_801E2CCC)(resourceId, lbl_8055CF90, &sp8) == 0) {
+        if (((int (*)(int, char *, void **))findMRJTItemValue)(resourceId, lbl_8055CF90, &sp8) == 0) {
             goto default_values;
         }
         lbl_804C0800[0] = *(float *)((char *)sp8 + 0x24);
@@ -147,7 +147,7 @@ extern void fn_802C0E68(int);
 extern float lbl_80564E3C;
 extern float lbl_80564E40;
 extern float lbl_80564E44;
-extern int fn_801E2CCC(char *, void **);
+extern int findMRJTItemValue(char *, void **);
 extern void PSVECNormalize(float *, float *);
 extern void fn_802C0D70(float *);
 extern void DrawList_setGlobalDirection(float *);

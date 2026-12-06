@@ -6,7 +6,7 @@ extern float PSVECMag(float *);
 extern void PSVECCrossProduct(const float *, const float *, float *);
 extern double sin(double), cos(double);
 extern float dotProduct3(float, float, float, float, float, float);
-extern int fn_801E2CCC();
+extern int findMRJTItemValue();
 extern int Abend_Log(const char *, ...);
 extern int lbl_8055ECA8;
 extern char lbl_8033B938[];
@@ -55,7 +55,7 @@ static inline void xformv(float *v, float *m, float *out) {
 #pragma dont_inline on
 char *fn_801FFB08(int arg0, int helperId) {
     char *helperEntry;
-    if (fn_801E2CCC(arg0, helperId, &helperEntry) == 0) {
+    if (findMRJTItemValue(arg0, helperId, &helperEntry) == 0) {
         Abend_Log(lbl_8033B938, helperId, lbl_8055ECA8);
         return lbl_804888A8;
     }
@@ -112,7 +112,7 @@ void *fn_801FFB74(int arg0, int arg1, int arg2) {
     vG[0] = v7C[0]; vG[1] = v7C[1]; vG[2] = v7C[2];
     spC = 0x20;
     fn_801E5998((void *)((int *)o)[3], out, &spC);
-    if (fn_801E2CCC(arg1, &lbl_8055B3E0, &sp8) == 0) {
+    if (findMRJTItemValue(arg1, &lbl_8055B3E0, &sp8) == 0) {
         Abend_Panic(base + 0x5C, arg0);
     }
     o[4] = sp8[9]; o[5] = sp8[10]; o[6] = sp8[11];
@@ -321,109 +321,113 @@ void fn_8020095C(int *object) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 void fn_802009CC(M802009CC *out, const float *verts, int *tri, int count, const unsigned char *arr, const float *M) {
-    struct { float axis[3]; float d[3]; float w[3]; float p[3]; float R[9]; float res[9]; } s;
+    float res[9];
+    float R[9];
+    float p[3];
+    float w[3];
+    float d[3];
+    float axis[3];
+    int *tp;
     int i = 0;
     if (count <= 0) return;
     {
-    int *tp = tri;
-    float kOne = lbl_80563058, kMagD = lbl_8056306C, kMagA = lbl_80563070, kZero = lbl_8056305C, kEps = lbl_80563068;
-    for (; i < count; i++, tp += 3) {
-        int i0 = tp[0], i2 = tp[2];
-        const float *vp = (const float *)((const unsigned char *)verts + tp[1] * 12);
-        float vx = vp[0] - M[9], vy = vp[1] - M[10], vz = vp[2] - M[11];
-        M802009CC *o = (M802009CC *)((unsigned char *)out + i0 * 0x30);
-        const float *B = (const float *)(arr + i0 * 0x38);
-        float px, py, pz;
-        px = vz * M[2] + (vx * M[0] + vy * M[1]);
-        py = vz * M[5] + (vx * M[3] + vy * M[4]);
-        pz = vz * M[8] + (vx * M[6] + vy * M[7]);
-        o->p[0] = px;
-        o->p[1] = py;
-        s.p[0] = px; s.p[1] = py; s.p[2] = pz;
-        o->p[2] = pz;
-        if (i2 >= 0) {
-            const float *wp = (const float *)((const unsigned char *)verts + i2 * 12);
-            float wx = wp[0] - M[9], wy = wp[1] - M[10], wz = wp[2] - M[11];
-            float mag;
-            s.w[0] = wz * M[2] + (wx * M[0] + wy * M[1]);
-            s.w[1] = wz * M[5] + (wx * M[3] + wy * M[4]);
-            s.w[2] = wz * M[8] + (wx * M[6] + wy * M[7]);
-            s.d[0] = s.w[0] - s.p[0];
-            s.d[1] = s.w[1] - s.p[1];
-            s.d[2] = s.w[2] - s.p[2];
-            mag = PSVECMag(s.d);
-            if (mag > kEps) {
-                float k = kMagD / mag;
-                s.res[0] = s.d[0] * k;
-                s.res[1] = s.d[1] * k;
-                s.res[2] = s.d[2] * k;
-                PSVECCrossProduct(B, s.res, s.axis);
-                mag = PSVECMag(s.axis);
-                if (mag > kMagA) {
-                    float inv = kOne / mag;
-                    float ax = inv * s.axis[0], ay = inv * s.axis[1], az = inv * s.axis[2];
-                    float sn = (float)sin(mag);
-                    float cs = (float)cos(mag);
-                    float t = kOne - cs;
-                    float txy = t * ax;
-                    float a = ay * txy;
-                    float b = sn * az;
-                    float c = az * txy;
-                    float e = sn * ay;
-                    float g = az * (t * ay);
-                    float h = sn * ax;
-                    s.R[0] = cs + t * (ax * ax);
-                    s.R[1] = a + b;
-                    s.R[2] = c - e;
-                    s.R[3] = a - b;
-                    s.R[4] = cs + t * (ay * ay);
-                    s.R[5] = g + h;
-                    s.R[6] = c + e;
-                    s.R[7] = g - h;
-                    s.R[8] = cs + t * (az * az);
-                } else {
-                    s.R[0] = kOne; s.R[1] = kZero; s.R[2] = kZero;
-                    s.R[3] = kZero; s.R[4] = kOne; s.R[5] = kZero;
-                    s.R[6] = kZero; s.R[7] = kZero; s.R[8] = kOne;
-                }
-                if (s.res == s.R || s.res == B) {
-                    float r0 = dotProduct3(B[0], s.R[0], B[3], s.R[1], B[6], s.R[2]);
-                    float r3 = dotProduct3(B[0], s.R[3], B[3], s.R[4], B[6], s.R[5]);
-                    float r6 = dotProduct3(B[0], s.R[6], B[3], s.R[7], B[6], s.R[8]);
-                    float r1 = dotProduct3(B[1], s.R[0], B[4], s.R[1], B[7], s.R[2]);
-                    float r4 = dotProduct3(B[1], s.R[3], B[4], s.R[4], B[7], s.R[5]);
-                    float r7 = dotProduct3(B[1], s.R[6], B[4], s.R[7], B[7], s.R[8]);
-                    float r2 = dotProduct3(B[2], s.R[0], B[5], s.R[1], B[8], s.R[2]);
-                    float r5 = dotProduct3(B[2], s.R[3], B[5], s.R[4], B[8], s.R[5]);
-                    float r8 = dotProduct3(B[2], s.R[6], B[5], s.R[7], B[8], s.R[8]);
-                    s.res[0] = r0; s.res[3] = r3; s.res[6] = r6;
-                    s.res[1] = r1; s.res[4] = r4; s.res[7] = r7;
-                    s.res[2] = r2; s.res[5] = r5; s.res[8] = r8;
-                } else {
-                    s.res[0] = dotProduct3(B[0], s.R[0], B[3], s.R[1], B[6], s.R[2]);
-                    s.res[3] = dotProduct3(B[0], s.R[3], B[3], s.R[4], B[6], s.R[5]);
-                    s.res[6] = dotProduct3(B[0], s.R[6], B[3], s.R[7], B[6], s.R[8]);
-                    s.res[1] = dotProduct3(B[1], s.R[0], B[4], s.R[1], B[7], s.R[2]);
-                    s.res[4] = dotProduct3(B[1], s.R[3], B[4], s.R[4], B[7], s.R[5]);
-                    s.res[7] = dotProduct3(B[1], s.R[6], B[4], s.R[7], B[7], s.R[8]);
-                    s.res[2] = dotProduct3(B[2], s.R[0], B[5], s.R[1], B[8], s.R[2]);
-                    s.res[5] = dotProduct3(B[2], s.R[3], B[5], s.R[4], B[8], s.R[5]);
-                    s.res[8] = dotProduct3(B[2], s.R[6], B[5], s.R[7], B[8], s.R[8]);
-                }
-            } else {
-                s.res[0] = kOne; s.res[1] = kZero; s.res[2] = kZero;
-                s.res[3] = kZero; s.res[4] = kOne; s.res[5] = kZero;
-                s.res[6] = kZero; s.res[7] = kZero; s.res[8] = kOne;
+        float kZero = lbl_8056305C, kOne = lbl_80563058, kMagA = lbl_80563070, kMagD = lbl_8056306C, kEps = lbl_80563068;
+        tp = tri;
+        for (; i < count; i++, tp += 3) {
+            const float *vp = (const float *)((const unsigned char *)verts + tp[1] * 12);
+            int i0 = tp[0], i2 = tp[2];
+            M802009CC *o = (M802009CC *)((unsigned char *)out + i0 * 0x30);
+            const float *B = (const float *)(arr + i0 * 0x38);
+            p[0] = vp[0] - M[9];
+            p[1] = vp[1] - M[10];
+            p[2] = vp[2] - M[11];
+            {
+                float vx = p[0], vy = p[1], vz = p[2];
+                float px = vz * M[2] + (vx * M[0] + vy * M[1]);
+                float py = vz * M[5] + (vx * M[3] + vy * M[4]);
+                float pz = vz * M[8] + (vx * M[6] + vy * M[7]);
+                o->p[0] = px;
+                o->p[1] = py;
+                p[0] = px; p[1] = py; p[2] = pz;
+                o->p[2] = pz;
             }
-            ((V802009CC *)o)[0] = ((const V802009CC *)s.res)[0];
-            ((V802009CC *)o)[1] = ((const V802009CC *)s.res)[1];
-            ((V802009CC *)o)[2] = ((const V802009CC *)s.res)[2];
-        } else {
-            ((V802009CC *)o)[0] = ((const V802009CC *)B)[0];
-            ((V802009CC *)o)[1] = ((const V802009CC *)B)[1];
-            ((V802009CC *)o)[2] = ((const V802009CC *)B)[2];
+            if (i2 >= 0) {
+                const float *wp = (const float *)((const unsigned char *)verts + i2 * 12);
+                float wx = wp[0] - M[9], wy = wp[1] - M[10], wz = wp[2] - M[11];
+                float mag;
+                w[0] = wz * M[2] + (wx * M[0] + wy * M[1]);
+                w[1] = wz * M[5] + (wx * M[3] + wy * M[4]);
+                w[2] = wz * M[8] + (wx * M[6] + wy * M[7]);
+                d[0] = w[0] - p[0];
+                d[1] = w[1] - p[1];
+                d[2] = w[2] - p[2];
+                mag = PSVECMag(d);
+                if (mag > kEps) {
+                    float k = kMagD / mag;
+                    res[0] = d[0] * k;
+                    res[1] = d[1] * k;
+                    res[2] = d[2] * k;
+                    PSVECCrossProduct(B, res, axis);
+                    mag = PSVECMag(axis);
+                    if (mag > kMagA) {
+                        float inv = kOne / mag;
+                        float az = inv * axis[2], ay = inv * axis[1], ax = inv * axis[0];
+                        float sn = (float)sin(mag);
+                        float cs = (float)cos(mag);
+                        float t = kOne - cs;
+                        float xx = ax * ax, yy = ay * ay, zz = az * az;
+                        R[0] = cs + t * xx;
+                        R[4] = cs + t * yy;
+                        R[8] = cs + t * zz;
+                        R[1] = ay * (t * ax) + sn * az;
+                        R[3] = ay * (t * ax) - sn * az;
+                        R[2] = az * (t * ax) - sn * ay;
+                        R[6] = az * (t * ax) + sn * ay;
+                        R[5] = az * (t * ay) + sn * ax;
+                        R[7] = az * (t * ay) - sn * ax;
+                    } else {
+                        R[0] = kOne; R[1] = kZero; R[2] = kZero;
+                        R[3] = kZero; R[4] = kOne; R[5] = kZero;
+                        R[6] = kZero; R[7] = kZero; R[8] = kOne;
+                    }
+                    if (res == R || res == B) {
+                        float r0 = dotProduct3(B[0], R[0], B[3], R[1], B[6], R[2]);
+                        float r3 = dotProduct3(B[0], R[3], B[3], R[4], B[6], R[5]);
+                        float r6 = dotProduct3(B[0], R[6], B[3], R[7], B[6], R[8]);
+                        float r1 = dotProduct3(B[1], R[0], B[4], R[1], B[7], R[2]);
+                        float r4 = dotProduct3(B[1], R[3], B[4], R[4], B[7], R[5]);
+                        float r7 = dotProduct3(B[1], R[6], B[4], R[7], B[7], R[8]);
+                        float r2 = dotProduct3(B[2], R[0], B[5], R[1], B[8], R[2]);
+                        float r5 = dotProduct3(B[2], R[3], B[5], R[4], B[8], R[5]);
+                        float r8 = dotProduct3(B[2], R[6], B[5], R[7], B[8], R[8]);
+                        res[0] = r0; res[3] = r3; res[6] = r6;
+                        res[1] = r1; res[4] = r4; res[7] = r7;
+                        res[2] = r2; res[5] = r5; res[8] = r8;
+                    } else {
+                        res[0] = dotProduct3(B[0], R[0], B[3], R[1], B[6], R[2]);
+                        res[3] = dotProduct3(B[0], R[3], B[3], R[4], B[6], R[5]);
+                        res[6] = dotProduct3(B[0], R[6], B[3], R[7], B[6], R[8]);
+                        res[1] = dotProduct3(B[1], R[0], B[4], R[1], B[7], R[2]);
+                        res[4] = dotProduct3(B[1], R[3], B[4], R[4], B[7], R[5]);
+                        res[7] = dotProduct3(B[1], R[6], B[4], R[7], B[7], R[8]);
+                        res[2] = dotProduct3(B[2], R[0], B[5], R[1], B[8], R[2]);
+                        res[5] = dotProduct3(B[2], R[3], B[5], R[4], B[8], R[5]);
+                        res[8] = dotProduct3(B[2], R[6], B[5], R[7], B[8], R[8]);
+                    }
+                } else {
+                    res[0] = kOne; res[1] = kZero; res[2] = kZero;
+                    res[3] = kZero; res[4] = kOne; res[5] = kZero;
+                    res[6] = kZero; res[7] = kZero; res[8] = kOne;
+                }
+                ((V802009CC *)o)[0] = ((const V802009CC *)res)[0];
+                ((V802009CC *)o)[1] = ((const V802009CC *)res)[1];
+                ((V802009CC *)o)[2] = ((const V802009CC *)res)[2];
+            } else {
+                ((V802009CC *)o)[0] = ((const V802009CC *)B)[0];
+                ((V802009CC *)o)[1] = ((const V802009CC *)B)[1];
+                ((V802009CC *)o)[2] = ((const V802009CC *)B)[2];
+            }
         }
-    }
     }
 }
 #pragma pop

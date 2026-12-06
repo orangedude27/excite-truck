@@ -69,7 +69,7 @@ extern s32 fn_80214AF0(s32);
 extern s32 lbl_8055F6C4;
 extern s32 lbl_80488648[];
 extern s32 fn_801EE0C8(s32);
-extern s32 fn_801E2CCC(s32, s32);
+extern s32 findMRJTItemValue(s32, s32);
 extern s32 fn_8002F6AC(s32, void *(*)(void *, s32));
 extern void *fn_80287C80(void *, s32);
 extern void Abend_Panic(const char *, ...);
@@ -536,7 +536,7 @@ void fn_80287D70(void *arg0, int arg1, int arg2) {
 
     do {
         sprintf(name, format, arg2 + 1);
-        if (((int (*)(int, char *, int *))fn_801E2CCC)(
+        if (((int (*)(int, char *, int *))findMRJTItemValue)(
                 arg1, name,
                 (int *)((char *)arg0 +
                         (*(volatile int *)((char *)arg0 + 0x24) << 2) + 4)) == 0) {
@@ -667,7 +667,7 @@ void fn_80288070(s32 instancePtr, s32 arg1, s32 arg2) {
     else
         effectId = 0;
     effectId = fn_801EE0C8(effectId);
-    ((s32 (*)(s32, s32, s32))fn_801E2CCC)(effectId, arg1, arg2);
+    ((s32 (*)(s32, s32, s32))findMRJTItemValue)(effectId, arg1, arg2);
 }
 
 void fn_802880F4(void) {

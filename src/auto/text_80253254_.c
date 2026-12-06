@@ -840,7 +840,7 @@ void fn_80254568(void *outValue, s32 archiveCtx, const char *entryName) {
     };
     void *entry = 0;
     struct Result *result;
-    fn_801E2CCC(archiveCtx, entryName, &entry);
+    findMRJTItemValue(archiveCtx, entryName, &entry);
     result = (struct Result *)((u8 *)entry + 0x24);
     *(struct Result *)outValue = *result;
 }

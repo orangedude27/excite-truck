@@ -59,7 +59,7 @@ extern const char lbl_8055AEB0[3];
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 /* Look up an MRJT item's value by name in the sound archive (uses first token unless the requested name contains a space). */
-int fn_801E2CCC(void *archiveCtx, const char *requestedName, void **outValue) {
+int findMRJTItemValue(void *archiveCtx, const char *requestedName, void **outValue) {
     void *itemValue;
     void *itemName;
     int nameBuf[16];

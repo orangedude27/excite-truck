@@ -367,7 +367,7 @@ int fn_8018C514(void *arg0, void *arg1) {
 #pragma dont_inline reset
 
 extern void *memset(void *, int, unsigned long);
-extern int fn_801E2CCC(int, void *, void *);
+extern int findMRJTItemValue(int, void *, void *);
 extern void fn_80279B28();
 extern void fn_80279CD8(void *);
 extern void Abend_Panic(void *, ...);
@@ -395,7 +395,7 @@ void fn_8018C5A0(char *arg0, char *arg1)
   p20 = arg0 + 0x152C;
   for (i = 0; i < 0x11; i++, p19 += 0x40, p20 += 0x80)
   {
-    if (fn_801E2CCC(*((int *) (((char *) arg0) + 0x59C)), *((void **) (((char *) p19) + 4)), p20) != 0)
+    if (findMRJTItemValue(*((int *) (((char *) arg0) + 0x59C)), *((void **) (((char *) p19) + 4)), p20) != 0)
     {
       float *m = *((float **) (((char *) p20) + 0));
       matVecAliasV_8018(&v, m, (Vec_8018 *) (p19 + 0x24));
@@ -495,7 +495,7 @@ void fn_8018C5A0(char *arg0, char *arg1)
         fn_802E317C(base + 0x694);
       }
     }
-    if (fn_801E2CCC(*((int *) (((char *) arg0) + 0x59C)), *((void **) (((char *) p30) + 0)), &sp8) != 0)
+    if (findMRJTItemValue(*((int *) (((char *) arg0) + 0x59C)), *((void **) (((char *) p30) + 0)), &sp8) != 0)
     {
       *((char *) (((char *) t26) + 0x1E2C)) = fn_8018C514(arg0, ((char *) sp8) + 0x24);
     }
@@ -1929,34 +1929,37 @@ void fn_8018F76C(void *arg0, int arg1) {
     char *base = (char *)arg0;
     char *state = base + arg1 * 0x74;
     struct { float tmp08; float tmp0c; void *p; float extra[7]; int itmp[4]; float out[3]; float vel[3]; float quat[4]; float mtx[9]; float pos[3]; } f;
-    int *mi;
     int *qi;
     float *qf;
+    typedef struct { float m[9]; } LocalMtx33;
+    LocalMtx33 *mi;
     if (*(int *)(state + 0x241C) & 8)
         ((void (*)(const char *, ...))Abend_Log)(lbl_80332E40, arg1, *(int *)(base + 0x1EC));
     fn_801BEB30(*(int *)(base + 0x1EC), (int *)&f.p);
     qi = (int *)((char *)f.p + 0x70);
     f.itmp[3] = qi[3];
-    f.itmp[0] = qi[0];
-    f.itmp[1] = qi[1];
-    f.itmp[2] = qi[2];
+    *(Vec_8018 *)&f.itmp[0] = *(Vec_8018 *)&qi[0];
     f.quat[0] = ((float *)f.itmp)[0]; f.quat[1] = ((float *)f.itmp)[1]; f.quat[2] = ((float *)f.itmp)[2]; f.quat[3] = ((float *)f.itmp)[3];
     f.quat[arg1] *= lbl_80562054;
     qf = (float *)((char *)f.p + 0x70);
     qf[0] = f.quat[0]; qf[1] = f.quat[1]; qf[2] = f.quat[2]; qf[3] = f.quat[3];
-    mi = (int *)(base + 0x3C);
-    ((int *)f.mtx)[0] = mi[0]; ((int *)f.mtx)[1] = mi[1]; ((int *)f.mtx)[2] = mi[2];
-    ((int *)f.mtx)[3] = mi[3]; ((int *)f.mtx)[4] = mi[4]; ((int *)f.mtx)[5] = mi[5];
-    ((int *)f.mtx)[6] = mi[6]; ((int *)f.mtx)[7] = mi[7]; ((int *)f.mtx)[8] = mi[8];
-    f.pos[0] = *(float *)(state + 0x23D0) + f.mtx[3] * lbl_80561F98;
-    f.pos[1] = *(float *)(state + 0x23D4) + f.mtx[4] * lbl_80561F98;
-    f.pos[2] = *(float *)(state + 0x23D8) + f.mtx[5] * lbl_80561F98;
+    mi = (LocalMtx33 *)(base + 0x3C);
+    *(LocalMtx33 *)f.mtx = *mi;
+    f.pos[0] = *(float *)(state + 0x23D0);
+    f.pos[1] = *(float *)(state + 0x23D4);
+    f.pos[2] = *(float *)(state + 0x23D8);
+    f.pos[0] += f.mtx[3] * lbl_80561F98;
+    f.pos[1] += f.mtx[4] * lbl_80561F98;
+    f.pos[2] += f.mtx[5] * lbl_80561F98;
     ((void (*)(void *, float *, float *))fn_8017B6D4)(arg0, f.vel, f.pos);
     if ((float)__fabs((double)*(float *)(state + 0x23AC)) < lbl_80561F9C && *(float *)(state + 0x23AC) < lbl_80561F74) {
         float k = *(float *)(state + 0x23AC);
-        f.out[0] = f.mtx[0] * k + *(float *)(base + 0x124);
-        f.out[1] = f.mtx[1] * k + *(float *)(base + 0x128);
-        f.out[2] = f.mtx[2] * k + *(float *)(base + 0x12C);
+        f.out[0] = f.mtx[0] * k;
+        f.out[1] = f.mtx[1] * k;
+        f.out[2] = f.mtx[2] * k;
+        f.out[0] += *(float *)(base + 0x124);
+        f.out[1] += *(float *)(base + 0x128);
+        f.out[2] += *(float *)(base + 0x12C);
         fn_801AFC44(*(int *)(base + 0x1EC), arg1, (int)f.mtx, (int)f.vel, (int)f.out);
     }
     *(int *)(state + 0x241C) |= 8;

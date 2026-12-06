@@ -27,7 +27,7 @@ extern f32 lbl_8055EBA4;
 extern f32 lbl_80562E6C;
 extern void *getResourceData(s32, u32 *, void *, void *, u8 *);
 extern s32 fn_8012C33C(void *);
-extern s32 fn_801E2CCC(void *, f32 **);
+extern s32 findMRJTItemValue(void *, f32 **);
 extern void fn_801EB6A8(s32);
 extern void fn_802CDDC8(void *, s32);
 extern void Abend_Panic(const char *, ...);
@@ -603,7 +603,7 @@ common:
         handle = fn_802C6FC0(archivePath, 0, 0);
         gParamHandle = handle;
         valueOut = 0;
-        if (((s32 (*)(s32, void *, f32 **))fn_801E2CCC)(handle, strings + 0x1A0, &valueOut) != 0)
+        if (((s32 (*)(s32, void *, f32 **))findMRJTItemValue)(handle, strings + 0x1A0, &valueOut) != 0)
             gEBDefaultValue = *valueOut;
     } else {
         gParamHandle = -1;
