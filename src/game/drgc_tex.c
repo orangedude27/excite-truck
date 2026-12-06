@@ -108,6 +108,8 @@ void *fn_802D7600(void *requesterName) {
 enum DrTexFormat {
     DRTEX_OLD_RGB565 = 2,   /* GX_TF_RGB565, drCreateColorTexture */
     DRTEX_OLD_RGBA8 = 3,    /* GX_TF_RGBA8,  drCreateColorTexture */
+    DRTEX_OLD_CMPR_I4 = 0x10,    /* drCreateCmprI4Texture (0x11 as well) */
+    DRTEX_OLD_CMPR = 0x17,       /* GX_TF_CMPR, drCreateCmprTexture */
     DRTEX_C4 = 0x40,        /* GX_TF_C4,   drCreatePaletteTexture (palette + 4bpp tiles) */
     DRTEX_C8 = 0x41,        /* GX_TF_C8,   drCreatePaletteTexture */
     DRTEX_CMPR = 0x42,      /* GX_TF_CMPR, drCreateCmprTexture, no alpha */
