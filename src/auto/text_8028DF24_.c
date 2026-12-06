@@ -5,10 +5,9 @@ extern void fn_8000D838(void *);
 extern double fn_8002F208(double);
 extern int lbl_8055F708;
 extern double lbl_80564418;
-extern volatile float lbl_8055F710;
+extern float lbl_8055F710;
 #pragma scheduling 603
 void fn_8028DF24(void) {
     do { fn_8000D838(&lbl_8055F708); } while (0);
-#pragma scheduling on
     lbl_8055F710 = fn_8002F208(lbl_80564418);
 }
