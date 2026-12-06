@@ -2076,90 +2076,84 @@ static inline void Rot3Vec_8021B460(f32 *m, f32 *src, f32 *dst) {
 }
 #pragma always_inline reset
 
-#pragma dont_inline off
+#pragma dont_inline on
 extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-    u8 __repair_narrow_0;
-union Scratch { volatile u32 zeros[22]; u8 bytes[0x58]; } scratch;
-f32 matrix[12];
-volatile f32 matrix2[9];
-volatile f32 vector[3];
-f32 rot[3];
-volatile f32 pad[3];
-f32 transformed[3];
-f32 transformed2[3];
-f32 vector2[3];
-volatile f32 *input;
-f32 *output;
-s32 i, made;
-f32 t2, t0, t5, t3, t6;
-struct Transform1 {
-    void run(f32 *o, f32 *v, f32 a, f32 b) const {
-        if (o == v) {
-            f32 f5 = b*zeroScalar; f32 f3 = a*zeroScalar; f32 f6 = v[2]*zeroScalar;
-            o[0] = (unsigned)f6+((a*oneScalar)+f5); o[1] = f6+(f3+(b*oneScalar)); o[2] = (v[2]*oneScalar)+(f3+f5);
-        } else {
-            f32 f5 = b*zeroScalar; f32 f3 = a*zeroScalar; f32 f6 = v[2]*zeroScalar;
-            o[0] = f6+((a*oneScalar)+(s32)f5); o[1] = f6+(f3+(b*oneScalar)); o[2] = (v[2]*oneScalar)+(f3+f5);
-        }
+    f32 matrix[12];
+    f32 matrix2[9];
+    f32 vec[3];
+    f32 rot[3];
+    f32 transformed[3];
+    f32 transformed2[3];
+    f32 vector2[3];
+    s32 made;
+    f32 zero;
+    f32 one;
+
+    fn_8021B2B0(arg0, *(s32 *)((u8 *)arg1 + 8), *(s32 *)((u8 *)arg1 + 0xC),
+        (const char *)arg2, 8, arg3, *(s32 *)((u8 *)arg1 + 0x10));
+    *(void **)arg0 = (void *)&lbl_8033F180;
+
+    s32 parms[22] = {0};
+    *(u8 *)((u8 *)arg0 + 0x36C) = (u8)(*(u32 *)((u8 *)arg1 + 4) >> 31);
+    parms[0] = (s32)((u8 *)arg1 + 0x20);
+    *(f32 *)&parms[1] = *(f32 *)((u8 *)arg1 + 0x1C);
+    parms[2] = *(s32 *)((u8 *)arg1 + 4);
+    parms[3] = *(s32 *)((u8 *)arg1 + 0x90);
+    parms[4] = *(s32 *)((u8 *)arg1 + 0x90);
+    parms[7] = *(s32 *)((u8 *)arg1 + 0x84);
+    parms[10] = *(s32 *)((u8 *)arg1 + 0x94);
+    parms[11] = *(s32 *)((u8 *)arg1 + 0x94);
+    parms[14] = *(s32 *)((u8 *)arg1 + 0x84);
+    made = UIStyle_allocate(parms);
+    *(s32 *)((u8 *)arg0 + 0x368) = made;
+    *(s32 *)((u8 *)arg0 + 0x250) = made;
+    updateWidgetBounds(arg0);
+
+    zero = zeroScalar;
+    one = oneScalar;
+    matrix[0] = one;
+    matrix[1] = zero;
+    matrix[2] = zero;
+    matrix[3] = zero;
+    matrix[4] = one;
+    matrix[5] = zero;
+    matrix[6] = zero;
+    matrix[7] = zero;
+    matrix[8] = one;
+    matrix[9] = zero;
+    matrix[10] = zero;
+    matrix[11] = zero;
+
+    vec[0] = 0.0f;
+    vec[1] = 0.0f;
+    vec[2] = 0.0f;
+    vec[0] = (f32)*(s32 *)((u8 *)arg1 + 8) - lbl_805634F0;
+    vec[1] = lbl_805634F4 - (f32)*(s32 *)((u8 *)arg1 + 0xC);
+    Rot3Vec_8021B460(matrix, vec, transformed);
+    matrix[9] += transformed[0];
+    matrix[10] += transformed[1];
+    matrix[11] += transformed[2];
+
+    memcpy(&vector2[2], (u8 *)arg1 + 0xA4, 4);
+    memcpy(&vector2[1], (u8 *)arg1 + 0xA8, 4);
+    memcpy(&vector2[0], (u8 *)arg1 + 0xAC, 4);
+    if (zeroScalar == vector2[2] && zeroScalar == vector2[1] && zeroScalar == vector2[0]) {
+        *(s32 *)((u8 *)arg0 + 0x370) = 0;
+    } else {
+        rot[0] = lbl_805634F8 * vector2[2];
+        rot[1] = lbl_805634F8 * vector2[1];
+        rot[2] = lbl_805634F8 * vector2[0];
+        ((void (*)(void *, f32 *))fn_80015A20)(matrix2, rot);
+        fn_80015B20(matrix, matrix2, matrix);
+        vec[0] = -vec[0];
+        vec[1] = -vec[1];
+        Rot3Vec_8021B460(matrix, vec, transformed2);
+        matrix[9] += transformed2[0];
+        matrix[10] += transformed2[1];
+        matrix[11] += transformed2[2];
+        *(s32 *)((u8 *)arg0 + 0x370) = ((s32 (*)(f32 *, f32))fn_8022EDE4)(matrix, oneScalar);
     }
-};
-fn_8021B2B0(arg0, *(s32 *)((u8 *)arg1 + 8), *(s32 *)((u8 *)arg1 + 0xC),
-(const char *)arg2, 8, arg3, *(s32 *)((u8 *)arg1 + 0x10));
-*(void **)arg0 = (void *)&lbl_8033F180;
-u8 *parms = scratch.bytes;
-volatile u32 *zp = (volatile u32 *)(scratch.bytes - 4);
-for (i = 11; i--; ) { zp[1] = 0; *(zp += 2) = 0; }
-__repair_narrow_0 = (u8) ((u32)*(s32 *)((u8 *)arg1 + 4) >> 31);
-*(u8 *)((u8 *)arg0 + 0x36C) = __repair_narrow_0;
-*(void **)(parms + 0) = (u8 *)arg1 + 0x20;
-*(f32 *)(parms + 4) = *(f32 *)((u8 *)arg1 + 0x1C);
-*(s32 *)(parms + 8) = *(s32 *)((u8 *)arg1 + 4);
-*(s32 *)(parms + 0xC) = *(s32 *)((u8 *)arg1 + 0x90);
-*(s32 *)(parms + 0x10) = *(s32 *)((u8 *)arg1 + 0x90);
-*(s32 *)(parms + 0x1C) = *(s32 *)((u8 *)arg1 + 0x84);
-*(s32 *)(parms + 0x28) = *(s32 *)((u8 *)arg1 + 0x94);
-*(s32 *)(parms + 0x2C) = *(s32 *)((u8 *)arg1 + 0x94);
-*(s32 *)(parms + 0x38) = *(s32 *)((u8 *)arg1 + 0x84);
-made = UIStyle_allocate(parms);
-*(s32 *)((u8 *)arg0 + 0x368) = made;
-*(s32 *)((u8 *)arg0 + 0x250) = made;
-updateWidgetBounds(arg0);
-matrix[1]=zeroScalar;
-matrix[0]=oneScalar;
-matrix[2]=zeroScalar; matrix[3]=zeroScalar;
-matrix[4]=oneScalar; matrix[5]=zeroScalar; matrix[6]=zeroScalar; matrix[7]=zeroScalar;
-matrix[8]=oneScalar; matrix[9]=zeroScalar; matrix[10]=zeroScalar; matrix[11]=zeroScalar;
-t2=(f32)*(s32 *)((u8 *)arg1+8)-lbl_805634F0;
-vector[0]=t2;
-t0=lbl_805634F4-(f32)*(s32 *)((u8 *)arg1+0xC);
-vector[1]=t0;
-vector[2]=0.0f;
-pad[0]=0.0f; pad[1]=0.0f; pad[2]=0.0f;
-input=vector; output=transformed;
-Transform1 tx1;
-tx1.run(output, (f32 *)input, t0, t2);
-matrix[9]=matrix[9]+transformed[0]; matrix[10]=matrix[10]+transformed[1]; matrix[11]=matrix[11]+transformed[2];
-memcpy(vector2+2,(u8 *)arg1+0xA4,4);
-memcpy(vector2+1,(u8 *)arg1+0xA8,4);
-memcpy(vector2,(u8 *)arg1+0xAC,4);
-if(zeroScalar==vector2[2] && zeroScalar==vector2[1] && zeroScalar==vector2[0]) {
-*(s32 *)((u8 *)arg0+0x370)=0;
-} else {
-rot[0]=lbl_805634F8*vector2[2];
-rot[1]=lbl_805634F8*vector2[1];
-rot[2]=lbl_805634F8*vector2[0];
-((void (*)(void *,f32 *))fn_80015A20)((void *)matrix2,rot);
-fn_80015B20(matrix,(void *)matrix2,matrix);
-t2=-vector[0]; t0=-vector[1];
-vector[0]=t2; vector[1]=t0;
-t5=(f32)t0; t3=(f32)t2;
-transformed2[0]=(vector[2]*matrix[6])+((t3*matrix[0])+((s32)t5*matrix[2]));
-transformed2[1]=(vector[2]*matrix[7])+((t3*matrix[1])+(t5*matrix[3]));
-transformed2[2]=(vector[2]*matrix[8])+((t3*matrix[2])+(t5*matrix[4]));
-matrix[9]+=transformed2[0]; matrix[10]+=transformed2[1]; matrix[11]+=transformed2[2];
-*(s32 *)((u8 *)arg0+0x370)=((s32 (*)(f32 *,f32))fn_8022EDE4)(matrix,oneScalar);
-}
-return arg0;
+    return arg0;
 }
 
 extern "C" void *fn_8021B8AC(void *arg0, s32 arg1) {
