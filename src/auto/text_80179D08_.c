@@ -398,41 +398,64 @@ void fn_8017A57C(void) {
 
 }
 
-void fn_8017A580(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_8017A580(void *arg0) {
     struct B12 { s32 w[12]; };
     struct B9 { s32 w[9]; };
+    struct Dummy {
+        virtual void m0() = 0; virtual void m1() = 0; virtual void m2() = 0;
+        virtual void m3() = 0; virtual void m4() = 0; virtual void m5() = 0;
+        virtual void m6() = 0; virtual void m7() = 0; virtual void m8() = 0;
+        virtual void m9() = 0; virtual void m10() = 0; virtual void m11() = 0;
+        virtual void m12() = 0; virtual void m13() = 0; virtual s32 m14() = 0;
+        virtual s32 m15() = 0;
+    };
+    struct Child {
+        virtual void m0() = 0; virtual void m1() = 0;
+    };
     u8 *p = (u8 *)arg0;
-    s32 i;
-    f32 x, y, z;
-    void *v;
-    s32 n;
+    f32 *m = (f32 *)(p + 0x3C);
     f32 *dstp = (f32 *)(p + 0x94);
-    f32 *srcp = (f32 *)(p + 0x30);
-    f32 temp;
-    *(struct B12 *)(p + 0xa0) = *(struct B12 *)(p + 0x70);
-    if (dstp == srcp) {
-        y = *(f32 *)(p+0x34); temp = *(f32 *)(p+0x30); x = temp; z = *(f32 *)(p+0x38);
-        *(f32 *)(p+0x94) = (y * *(f32 *)(p+0x48) + x * *(f32 *)(p+0x3C)) + z * *(f32 *)(p+0x54);
-        *(f32 *)(p+0x98) = (y * *(f32 *)(p+0x4C) + x * *(f32 *)(p+0x40)) + z * *(f32 *)(p+0x58);
-        *(f32 *)(p+0x9C) = (y * *(f32 *)(p+0x50) + x * *(f32 *)(p+0x44)) + z * *(f32 *)(p+0x5C);
+    const f32 *srcp = (const f32 *)(p + 0x30);
+    void *childIter;
+    s32 i;
+
+    *(struct B12 *)(p + 0xA0) = *(struct B12 *)(p + 0x70);
+    if ((const f32 *)dstp == srcp) {
+        f32 x, y, z;
+        f32 m00, m10, m20, m01, m11, m21, m02, m12, m22;
+        m10 = m[3]; m11 = m[4]; m12 = m[5]; m00 = m[0]; m01 = m[1]; m02 = m[2]; m20 = m[6]; m21 = m[7]; m22 = m[8];
+        x = *(f32 *)(p + 0x30); y = *(f32 *)(p + 0x34); z = *(f32 *)(p + 0x38);
+        *(f32 *)(p + 0x94) = z * m20 + (x * m00 + y * m10);
+        *(f32 *)(p + 0x98) = z * m21 + (x * m01 + y * m11);
+        *(f32 *)(p + 0x9C) = z * m22 + (x * m02 + y * m12);
     } else {
-        x = *(f32 *)(p+0x30); y = *(f32 *)(p+0x34); z = *(f32 *)(p+0x38);
-        *(f32 *)(p+0x94) = (y * *(f32 *)(p+0x48) + x * *(f32 *)(p+0x3C)) + z * *(f32 *)(p+0x54);
-        *(f32 *)(p+0x98) = (y * *(f32 *)(p+0x4C) + x * *(f32 *)(p+0x40)) + z * *(f32 *)(p+0x58);
-        *(f32 *)(p+0x9C) = (y * *(f32 *)(p+0x50) + x * *(f32 *)(p+0x44)) + z * *(f32 *)(p+0x5C);
-        *(f32 *)(p+0x94) += *(f32 *)(p+0x60);
-        *(f32 *)(p+0x98) += *(f32 *)(p+0x64);
-        *(struct B9 *)(p + 0x70) = *(struct B9 *)(p + 0x3c);
-        *(f32 *)(p+0x9C) += *(f32 *)(p+0x68);
+        f32 x, y, z;
+        f32 m00, m10, m20, m01, m11, m21, m02, m12, m22;
+        m10 = m[3]; m11 = m[4]; m12 = m[5]; m00 = m[0]; m01 = m[1]; m02 = m[2]; m20 = m[6]; m21 = m[7]; m22 = m[8];
+        x = *(f32 *)(p + 0x30); y = *(f32 *)(p + 0x34); z = *(f32 *)(p + 0x38);
+        *(f32 *)(p + 0x94) = z * m20 + (x * m00 + y * m10);
+        *(f32 *)(p + 0x98) = z * m21 + (x * m01 + y * m11);
+        *(f32 *)(p + 0x9C) = z * m22 + (x * m02 + y * m12);
     }
-    if (((s32 (**)(void *))*(void **)p)[17](arg0) && ((s32 (**)(void *))*(void **)p)[16](arg0)) {
-      for (i=0;i<*(s32 *)(p+0x28);i++) {
-        v=*(void **)(p+0x14+i*4);
-        ((void (**)(void *))*(void **)v)[3](v);
-      }
+    *(f32 *)(p + 0x94) += m[9];
+    *(f32 *)(p + 0x98) += m[10];
+    *(f32 *)(p + 0x9C) += m[11];
+    *(struct B9 *)(p + 0x70) = *(struct B9 *)(p + 0x3C);
+
+    if (((struct Dummy *)arg0)->m15() && ((struct Dummy *)arg0)->m14()) {
+        i = 0;
+        childIter = p;
+        goto check;
+    loop:
+        ((struct Child *)*(void **)((u8 *)childIter + 0x14))->m1();
+        childIter = (u8 *)childIter + 4;
+        i++;
+    check:
+        if (i < *(s32 *)(p + 0x28)) goto loop;
     }
 }
-
+#pragma cplusplus reset
 /* Empty stub (no operation). */
 void fn_8017A800(void) {
 
