@@ -133,7 +133,7 @@ extern "C" void** fn_801B83A0(void);
 extern "C" f32 fn_8018AE7C(void*);
 extern "C" void cutTreeOnHit(void**, s32);
 
-extern "C" void fn_8019CE4C(void*, void*);
+extern "C" void applySphereInfluence(void*, void*);
 extern "C" void fn_8019BD54(void*, void*, s32, s32);
 extern "C" void applyBoxInfluence(void*, void*, s32, s32);
 extern "C" void fn_8019B068(void*, void*, s32, s32);
@@ -1548,7 +1548,7 @@ struct CollisionObject {
     f32 maxRadius;         /* 0x58: radius it scales up to */
 };
 
-extern "C" void fn_8019CE4C(void *object, void *shape) {
+extern "C" void applySphereInfluence(void *object, void *shape) {
     /* Sphere ('SPHR') influence pass: point this sphere's collision radius at an object.
        The vector from the sphere's centre to the object is normalised (1/distance) and
        projected on the sphere's influence axis; how well the two line up (|dot|, 0..1)
@@ -2245,9 +2245,7 @@ public:
 extern "C" s32 fn_8019E500(void* arg0, void* arg1) {
     u32 copied[12];
     f32* matrix = (f32*)((VTab1A1E7C*)arg1)->Call();
-    u32 temp;
-    temp = ((u32*)matrix)[0];
-    copied[0]=temp; copied[1]=((u32*)matrix)[1];
+    copied[0]=((u32*)matrix)[0]; copied[1]=((u32*)matrix)[1];
     copied[2]=((u32*)matrix)[2]; copied[3]=((u32*)matrix)[3];
     copied[4]=((u32*)matrix)[4]; copied[5]=((u32*)matrix)[5];
     copied[6]=((u32*)matrix)[6]; copied[7]=((u32*)matrix)[7];
@@ -2264,6 +2262,7 @@ extern "C" s32 fn_8019E500(void* arg0, void* arg1) {
     *(f64*)&rows[2][0]=*(f64*)&copied[6];
     *(u32*)&rows[2][2]=copied[8];
     rows[2][3]=*(f32*)((u8*)arg1+0x2c);
+    u8* dbg = lbl_80435020;
     s32 result=0;
     for (s32 row=0; row<3; row++) {
         if (row!=1) {
@@ -2632,7 +2631,7 @@ extern "C" void fn_8019F03C(void* sphereShape) {
     s32 shapeType = *(s32 *)((u8 *)shape + 0x18);
     switch (shapeType) {
     case 'FLSR':
-        fn_8019CE4C(object, shape);
+        applySphereInfluence(object, shape);
         return;
     case 'SPHR':
         fn_8019B068(object, shape, 0, 0);
@@ -2744,7 +2743,7 @@ extern "C" void dispatchShapeInfluence(s32 context, void *shape) {
         applyFloorInfluence((void *)context, shape);
         return;
     case 'SPHR':
-        fn_8019CE4C(shape, (void *)context);
+        applySphereInfluence(shape, (void *)context);
         return;
     case 'TUBE':
         fn_8019CF60(shape, (void *)context);
