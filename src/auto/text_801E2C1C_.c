@@ -107,7 +107,7 @@ extern const char sItemNameFormat[3];
 #pragma push
 #pragma small_data on
 #pragma use_lmw_stmw off
-s32 findMRJTItemByName(s32 archiveCtx, s32 itemName, s32 valueOut) {
+/* Find the MRJT sound-archive item whose name matches `itemName` (case-insensitive), copy its value text to `valueOut` when given, and return the item pointer, or 0. */ s32 findMRJTItemByName(s32 archiveCtx, s32 itemName, s32 valueOut) {
     /* Find an "MRJT" group item by name in the sound archive and optionally copy its value text. */
     struct Group {
         int magic;
