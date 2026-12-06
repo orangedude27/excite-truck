@@ -4049,7 +4049,7 @@ struct Dummy_8019684C {
     virtual void f16(); virtual void f17();
 };
 #pragma cplusplus reset
-void fn_8019340C(void *arg0, void *arg1, float *arg2, int arg3, void *arg4) {
+void applyCarBoostWhenFar(void *arg0, void *arg1, float *arg2, int arg3, void *arg4) {
     extern float PSVECDotProduct(const void *, const void *);
     float vec[3];
     float dot, val;
