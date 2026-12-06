@@ -439,15 +439,12 @@ void fn_802DBDE8(int arg0, void *arg1) {
 
 #pragma scheduling invalid_target
 void fn_802DBE4C(void) {
-    int i;
     fn_802D0610(0);
     drawFifoTriangles(0, 0, 0, 0);
-    for (i = 0; i < 1; i++) {
-        GXSetZMode(1, 3, 1);
-        GXSetNumChans(1);
-        GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
-    }
-    lbl_8055FEB8 = i;
+    GXSetZMode(1, 3, 1);
+    GXSetNumChans(1);
+    GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
+    lbl_8055FEB8 = 1;
 }
 #pragma scheduling on
 
@@ -490,7 +487,7 @@ extern void *fn_802D94DC(void);
 extern void setupCpuLightPass(unsigned char);
 extern void fn_802DB9DC(int);
 extern void fn_802DBBE4(int,int);
-extern void fn_802DBF54(unsigned short *__restrict, int);
+extern void replayTriangleFanList(unsigned short *__restrict, int);
 extern void GXSetColorUpdate(int);
 extern void GXSetZMode(int,int,int);
 extern unsigned char lbl_8055FEBA;
@@ -506,7 +503,7 @@ extern unsigned char lbl_8055FEBA;
 extern void GXBegin(int, int, unsigned short);
 #pragma processor 750
 #pragma use_lmw_stmw off
-/* Replay a packed triangle-fan index list into the GX FIFO, one packet of an index count followed by that many u16 vertex indices at a time. */ void fn_802DBF54(unsigned short *__restrict list, int entryCount) {
+/* Replay a packed triangle-fan index list into the GX FIFO, one packet of an index count followed by that many u16 vertex indices at a time. */ void replayTriangleFanList(unsigned short *__restrict list, int entryCount) {
     /* Replay a packed triangle-fan index list into the GX FIFO: each packet
        starts with its index count, followed by that many u16 vertex indices. */
     int packetSize;
@@ -537,12 +534,12 @@ extern void GXBegin(int, int, unsigned short);
     setupCpuLightPass(lbl_8055FEBA);
     fn_802DB9DC(first);
     fn_802DBBE4((int)positions, posCount);
-    fn_802DBF54(list, size);
+    replayTriangleFanList(list, size);
     if (lbl_8055FEBA != 0) {
         GXSetZMode(GX_ENABLE, GX_LEQUAL, GX_ENABLE);
         GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_OR, GX_ALWAYS, 0);
         GXSetColorUpdate(GX_DISABLE);
-        fn_802DBF54(list, size);
+        replayTriangleFanList(list, size);
         GXSetColorUpdate(GX_ENABLE);
     }
 }
