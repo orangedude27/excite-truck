@@ -357,7 +357,7 @@ void fn_801B0BB0(void *result, void *payload) {
 }
 
 extern void fn_801B30D0(s32);
-extern void fn_801B30E0(s32);
+extern void Deity_startPathFollow(s32);
 extern s32 fn_801B8928(s32, void *, s32);
 extern void fn_801B0BB0(void *, void *);
 extern void fn_801B07B4(void *, void *);
@@ -387,7 +387,7 @@ extern void fn_801B08FC(void *, void *);
     isPcarResource = *(u32 *)((u8 *)metadata + 0x10) == 0x50434152;
     if (isPcarResource) {
         fn_801B30D0(slotIndex);
-        fn_801B30E0(slotIndex);
+        Deity_startPathFollow(slotIndex);
     }
     if (fn_801B8928(slotIndex, scratch.request, 0) != 0) goto done;
     if (lbl_8055E68C != 0 &&
@@ -535,7 +535,7 @@ u32 fn_801B0F48(u32 a, u32 b) {
     state.limit = 0x2710;
     if (isResource != 0) {
         fn_801B30D0(itemIndex);
-        fn_801B30E0(itemIndex);
+        Deity_startPathFollow(itemIndex);
         fn_801B0BB0(scratch, item->getState());
         state.head = (void *)scratch[0];
         state.weight = *(f32 *)&scratch[1];
@@ -2138,7 +2138,7 @@ void fn_801B30D0(s32 slotIndex) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801B30E0(s32 recordIndex) {
+extern "C" void Deity_startPathFollow(s32 recordIndex) {
     /* For the record at recordIndex, find the node in its parent's circular list whose value at
        +0x10 is closest to the reference node's value, then pass the scaled position data to
        fn_801353C8 along with that closest node. */
