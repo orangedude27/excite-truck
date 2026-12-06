@@ -1629,7 +1629,12 @@ extern char lbl_8034287C[];
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-extern "C" void retreatMRollCollection(void *arg0, s32 arg1) {
+/* Step the collection selection back one entry (wrapping around to the last
+   entry) and republish the selected record: its id and value, its item name and
+   record name, the "result is zero" flag on the player data, the car-icon
+   context and the player-info panel. Mirror of advanceMRollCollection, which
+   steps forward. */
+extern "C" void retreatMRollCollection(void *selfObj, s32 unusedArg1) {
     struct SelfObj {
         u8 flag;                  /* +0x00 */
         s32 id;                   /* +0x04 */
@@ -1647,23 +1652,23 @@ extern "C" void retreatMRollCollection(void *arg0, s32 arg1) {
         s32 result;               /* +0x6C */
     };
 
-    SelfObj *self = (SelfObj *)arg0;
+    SelfObj *self = (SelfObj *)selfObj;
     self->index--;
     if (self->index < 0) {
         self->index = self->col->getCount() - 1;
     }
 
     if (self->index >= 0 && self->index < self->col->getCount()) {
-        void *item = self->col->getItem(self->index);
-        void *record = findRecordByName(item, 0);
-        u8 *recordBytes = (u8 *)record;
-        *self->desiredId = *(s32 *)(recordBytes + 4);
-        *self->valueSink = *(s32 *)(recordBytes + 0x9C);
+        void *collectionItem = self->col->getItem(self->index);
+        void *recordEntry = findRecordByName(collectionItem, 0);
+        u8 *recordFields = (u8 *)recordEntry;
+        *self->desiredId = *(s32 *)(recordFields + 4);
+        *self->valueSink = *(s32 *)(recordFields + 0x9C);
 
         {
             s32 n = 0x20;
             char *dst = self->name;
-            char *src = (char *)item;
+            char *src = (char *)collectionItem;
             while ((*dst++ = *src++) != 0) {
                 if (--n <= 0) {
                     dst[-1] = 0;
@@ -1673,7 +1678,7 @@ extern "C" void retreatMRollCollection(void *arg0, s32 arg1) {
         }
 
         {
-            char *src = (char *)record + 0xC;
+            char *src = (char *)recordEntry + 0xC;
             s32 n = 0x20;
             char *dst = self->recordName;
             while ((*dst++ = *src++) != 0) {
@@ -1687,7 +1692,7 @@ extern "C" void retreatMRollCollection(void *arg0, s32 arg1) {
         self->result = self->col->getResult(self->index);
         *(bool *)(self->playerData + 0xDD) = (self->result == 0);
 
-        MRollCarIcon_applyRecord(self->ctx, record);
+        MRollCarIcon_applyRecord(self->ctx, recordEntry);
         MRollContainer_showInfo(self->infoDst, self->name);
     }
 }
