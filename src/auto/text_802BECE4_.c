@@ -706,7 +706,7 @@ extern void *lbl_8055FB00;
 extern char lbl_8034AE40[];
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-extern "C" void *fn_802BFA58(void *object, int shouldDelete) {
+extern "C" void *WaterEnvMap_Destroy(void *object, int shouldDelete) {
     struct SharedTable {
         void *items[6];
         int value;
