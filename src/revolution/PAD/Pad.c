@@ -66,7 +66,7 @@ u32 lbl_80558F78 = PAD_CHAN0_BIT | PAD_CHAN1_BIT | PAD_CHAN2_BIT | PAD_CHAN3_BIT
 static u32 sPadConfig = 0x00000300;
 u32 sPadSpec = 5;
 void (*sMakeStatusFn)(s32 chan, PADStatus* status, u32 data[2]) = fn_80056D5C;
-char lbl_80558F88[4] = "A";
+char sProbeCmdA[4] = "A";
 char lbl_80558F8C[4] = "B";
 
 /* .sbss */
@@ -229,11 +229,11 @@ void padTypeCallback(s32 chan, u32 type) {
         if (recalibrate) {
             rc = SITransfer(sProbeChan, &lbl_80558F8C, 3, &Origin[sProbeChan], 10, fn_80056308, 0);
         } else {
-            rc = SITransfer(sProbeChan, &lbl_80558F88, 1, &Origin[sProbeChan], 10, fn_80056308, 0);
+            rc = SITransfer(sProbeChan, &sProbeCmdA, 1, &Origin[sProbeChan], 10, fn_80056308, 0);
         }
     } else if ((type & 0x00100000) && !(type & 0x00080000) && !(type & 0x00040000)) {
         if (type & 0x40000000) {
-            rc = SITransfer(resetChan, &lbl_80558F88, 1, &Origin[resetChan], 10, fn_80056308, 0);
+            rc = SITransfer(resetChan, &sProbeCmdA, 1, &Origin[resetChan], 10, fn_80056308, 0);
         } else {
             rc = SITransfer(resetChan, &CmdProbeDevice[resetChan], 3, &Origin[resetChan], 8, fn_800563C8, 0);
         }
