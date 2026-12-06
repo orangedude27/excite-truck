@@ -840,6 +840,8 @@ SoundArchivePlayer::SeqLoadCallback::SeqLoadCallback(const SoundArchivePlayer& p
     OSInitMutex(&mMutex);
 }
 
+// SeqSound asynchronous load callback: re-reads the archive info for the sound, allocates a
+// SeqLoadTask from the task manager and queues it for the task thread; returns RESULT_ASYNC.
 detail::SeqSound::SeqLoadCallback::Result
 SoundArchivePlayer::SeqLoadCallback::LoadData(detail::SeqSound::NotifyAsyncEndCallback callback, void* callbackArg,
                                               u32 userData) const {
@@ -848,19 +850,19 @@ SoundArchivePlayer::SeqLoadCallback::LoadData(detail::SeqSound::NotifyAsyncEndCa
     }
 
     const SoundArchive& arc = mSoundArchivePlayer.GetSoundArchive();
-    detail::SeqSound* sound = reinterpret_cast<detail::SeqSound*>(userData);
-    u32 soundId = sound->GetId();
+    detail::SeqSound* seqSound = reinterpret_cast<detail::SeqSound*>(userData);
+    u32 soundId = seqSound->GetId();
 
     SoundArchive::SoundInfo soundInfo;
     if (!arc.ReadSoundInfo(soundId, &soundInfo)) {
         return RESULT_FAILED;
     }
-    SoundArchive::SeqSoundInfo info;
-    if (!arc.detail_ReadSeqSoundInfo(soundId, &info)) {
+    SoundArchive::SeqSoundInfo seqInfo;
+    if (!arc.detail_ReadSeqSoundInfo(soundId, &seqInfo)) {
         return RESULT_FAILED;
     }
 
-    detail::PlayerHeap* playerHeap = sound->GetPlayerHeap();
+    detail::PlayerHeap* playerHeap = seqSound->GetPlayerHeap();
     if (playerHeap == NULL) {
         return RESULT_FAILED;
     }
@@ -870,7 +872,7 @@ SoundArchivePlayer::SeqLoadCallback::LoadData(detail::SeqSound::NotifyAsyncEndCa
     NW4HBMAssertPointerNonnull_Line(addr, 1447);
 
     SeqLoadTask* task = new (addr)
-        SeqLoadTask(callback, callbackArg, arc, soundInfo.fileId, info.dataOffset, *playerHeap, userData, mMutex);
+        SeqLoadTask(callback, callbackArg, arc, soundInfo.fileId, seqInfo.dataOffset, *playerHeap, userData, mMutex);
 
     detail::TaskManager::GetInstance().AppendTask(task, detail::TaskManager::PRIORITY_MIDDLE);
     detail::TaskThread::GetInstance().SendWakeupMessage();
