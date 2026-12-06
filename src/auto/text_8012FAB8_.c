@@ -80,7 +80,7 @@ extern int lbl_804230D0;
 extern char lbl_80423054[];
 extern char lbl_8042F4B8[];
 extern char lbl_8055E048;
-extern void fn_8013111C();
+extern void loadLanguageResource();
 
 typedef struct {
     int f[26];
@@ -349,7 +349,7 @@ int fn_80130390(void) {
 extern char lbl_80423054[];
 extern char lbl_8042F4B8[];
 extern char lbl_8055E048;
-extern void fn_8013111C();
+extern void loadLanguageResource();
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 void fn_801303A8(void) {
@@ -362,7 +362,7 @@ void fn_801303A8(void) {
 
     lbl_8055E048 = 1;
     lbl_804230D0 = -1;
-    fn_8013111C(lbl_8055E04C);
+    loadLanguageResource(lbl_8055E04C);
     s = (int *)lbl_8042F4B8;
     d = (int *)lbl_80423054;
 
@@ -836,7 +836,7 @@ extern char lbl_8032B028[];
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 /* Load language resource for the specified language index (0 or 1). */
-void fn_8013111C(int langIndex) {
+void loadLanguageResource(int langIndex) {
     int size;
     unsigned int status;
     void *out;
