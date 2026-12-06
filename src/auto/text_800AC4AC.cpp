@@ -11287,7 +11287,7 @@ done:
     if (r != 0) *(u16 *)((u8 *)arg0 + 0x1F8C) &= ~8;
     return r;
 }
-extern "C" s32 unmountVolume(void *volume, s32 force) {
+/* Unmount a mounted VFiPF volume: finalize files/dirs, flush and free the caches, unmount it, then drop the device hooks and the mount count. Returns 0 on success, otherwise an error. */ extern "C" s32 unmountVolume(void *volume, s32 force) {
     /* Unmount a mounted VFiPF volume: finalize files/dirs, flush and free the caches, unmount it, then drop the device hooks and the mount count. Returns 0 on success, otherwise an error. */
     s32 error = 0;
     s32 flushResult;
