@@ -586,16 +586,23 @@ static inline char* GetTrackNode(char* track, int idx) {
     return track + 0x10 + (-idx) * 0x24;
 }
 
+struct TrackWrapper801FD5E8 {
+    char* track;
+    inline char* GetNode(int idx) {
+        char* t = track;
+        int count = *(int*)(t + 0x6D0);
+        if (idx >= count && idx < count * 2) {
+            return t + 0x10 + (count * 2 - idx - 1) * 0x24;
+        }
+        if (idx >= 0) {
+            return t + 0x10 + (idx % count) * 0x24;
+        }
+        return t + 0x10 + (-idx) * 0x24;
+    }
+};
+
 static inline char* GetTrackNodeFromWrapper(void* wrapper, int idx) {
-    char* track = *(char**)wrapper;
-    int count = *(int*)(track + 0x6D0);
-    if (idx >= count && idx < count * 2) {
-        return track + 0x10 + (count * 2 - idx - 1) * 0x24;
-    }
-    if (idx >= 0) {
-        return track + 0x10 + (idx % count) * 0x24;
-    }
-    return track + 0x10 + (-idx) * 0x24;
+    return ((TrackWrapper801FD5E8*)wrapper)->GetNode(idx);
 }
 
 static inline char* GetTrackNodeLinear(char* track, int idx) {
