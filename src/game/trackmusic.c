@@ -409,7 +409,7 @@ int fn_8020FC6C(void) {
 /* Pick the track-music song for the current event: read the event name from the
  * scene's resource, resolve the matching song index, log the choice and switch
  * to it (stopping the old song first when it changes). */
-/* Pick the track-music song for the current scene event, log the choice and switch to it, stopping the old song first when it changes. */ extern "C" void fn_8020FCC4(void) {
+/* Pick the track-music song for the current scene event, log the choice and switch to it, stopping the old song first when it changes. */ extern "C" void trackMusicSelectSongForEvent(void) {
     #define TRACK_SONGS     gTrackMusicPathList
     #define CURRENT_SONG    gTrackMusicCurrentSong
     #define EVENT_NAME_OUT  lbl_8055B674
@@ -722,7 +722,7 @@ void fn_8021031C(void) {
  
 extern long fn_80207848(void *, long);
 extern long fn_802EC12C(void);
-extern void fn_8020FCC4(void);
+extern void trackMusicSelectSongForEvent(void);
 extern char lbl_8033C9AC[];
 extern long lbl_8055EED0;
 #pragma scheduling invalid_target
@@ -734,7 +734,7 @@ void fn_8021037C(void) {
     sGoallineSfx = fn_80207848(GOALLINE_SFX_NAME, 1);
     fn_802EC1D8();
     fn_802EC12C();
-    fn_8020FCC4();
+    trackMusicSelectSongForEvent();
 #undef sGoallineSfx
 #undef GOALLINE_SFX_NAME
 }
@@ -892,7 +892,7 @@ void trackMusicUpdate(unsigned char mute) {
     if (songCount != lbl_8055EEBC) {
         fn_802EC12C();
         fn_8020F950();
-        fn_8020FCC4();
+        trackMusicSelectSongForEvent();
         gTrackMusicListChanged = 1;
     } else {
         gTrackMusicListChanged = 0;
@@ -1130,7 +1130,7 @@ long fn_802111E4(long keyCode) {
     if (trackMusicSongListChanged != 0) {
         trackMusicSelection = SEL_OFF;
         if (trackMusicSongCount > 0) {
-            fn_8020FCC4();
+            trackMusicSelectSongForEvent();
             scene = getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC());
             sceneResource = *(struct Dummy_802113D8 **)((char *)scene + 0x20);
             sceneResource->f6(&EVENT_NAME_OUT, NO_EVENT);
