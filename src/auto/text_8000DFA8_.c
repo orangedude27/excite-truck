@@ -799,15 +799,18 @@ extern void queueTextDraw(char *, s32, s32, s32, f32, f32, f32);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-/* Formats text and draws it twice: once offset/dimmed as a shadow pass, then at the given position. */
-void drawShadowedText(s32 arg0, s32 arg1, const char *fmt, f32 farg0, f32 farg1, f32 farg2, ...) {
+/* Format a printf-style string and draw it twice with queueTextDraw: a shadow pass
+   offset by TEXT_SHADOW_OFFSET (2.0f) that uses the high byte of fontSet as the font,
+   then the main pass at (x, y). Text size is scaled by the UI text scale lbl_805602C8
+   (0.733333). */
+void drawShadowedText(s32 fontSet, s32 color, const char *fmt, f32 size, f32 x, f32 y, ...) {
     char textBuffer[0x200];
     va_list args;
-    va_start(args, farg2);
+    va_start(args, y);
     vsprintf(textBuffer, fmt, args);
-    queueTextDraw(textBuffer, arg0 & 0xFF000000, arg1, 0,
-                lbl_805602B0 + farg1, farg2 - lbl_805602B0, lbl_805602C8 * farg0);
-    queueTextDraw(textBuffer, arg0, arg1, 0, farg1, farg2, lbl_805602C8 * farg0);
+    queueTextDraw(textBuffer, fontSet & 0xFF000000, color, 0,
+                TEXT_SHADOW_OFFSET + x, y - TEXT_SHADOW_OFFSET, lbl_805602C8 * size);
+    queueTextDraw(textBuffer, fontSet, color, 0, x, y, lbl_805602C8 * size);
 }
 #pragma scheduling on
 #pragma pop
