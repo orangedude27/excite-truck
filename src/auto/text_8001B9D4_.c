@@ -516,10 +516,11 @@ extern const char sIntStatInvalidCompareFmt[];
 #pragma dont_inline on
 s32 evaluateIntStat(void *stat, s32 threshold) {
     /* Evaluate an integer statistic against a threshold: read the stat's current
-     * value (from its override getter when configured), then compare it less-than
-     * or greater-than according to the compare-type bits (0x40000 / 0x20000) of
-     * the stat record. An unknown compare type is logged and falls through to
-     * less-than; an unconfigured stat simply returns 1. */
+     * value (its override getter when a value is set, else its base value), then
+     * compare it less-than or greater-than according to the compare-type bits
+     * (0x40000 / 0x20000) of the stat record. An unknown compare type panics with
+     * sIntStatInvalidCompareFmt and falls through to the less-than result; an
+     * unconfigured stat simply returns 1. */
     s32 limit;
     s32 compareType;
     if (statValueIsSet(stat) == 0) {
