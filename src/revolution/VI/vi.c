@@ -100,7 +100,7 @@ volatile u32 lbl_8055DBD0;
 u32 lbl_8055DBD4;
 u32 lbl_8055DBD8;
 u32 lbl_8055DBDC;
-u32 lbl_8055DBE0;
+volatile u32 lbl_8055DBE0;
 u32 lbl_8055DBE4;
 s32 lbl_8055DBE8;
 u32 lbl_8055DBEC;
