@@ -678,7 +678,7 @@ extern void *fn_801EA9A0(void);
  * changes (updating slot state or cycling a config entry in sPlayerRecords when the
  * global at fn_801EA9A0()+0x30 is not 3), and forwards other event types to
  * dispatchPlayerOverlayHandler. */
-void pollPlayerInputEvents(void) {
+/* Poll per-slot controller/config change events for all players and dispatch them: update slot state, cycle a setting value, or forward to the player's overlay handler. */ void pollPlayerInputEvents(void) {
     int eventType;
     int eventParam;
     char *slotData = (char *)&sPlayerRecords;
