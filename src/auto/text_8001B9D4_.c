@@ -271,7 +271,7 @@ s32 ARCGetStartOffset(void *info) { return ((s32 *)info)[2]; }
 s32 fn_8001BC18(s32 record) { return record + 0x14; }
 
 /* Address helper: returns a pointer to the field at offset +0x1C of `record`.
- * Called through casts by field accessors such as getStatCurrentValue / fn_8001C0C4. */
+ * Called through casts by field accessors such as getStatCurrentValue / getStatCurrentValueInt. */
 s32 fn_8001BC20(s32 record) { return record + 0x1C; }
 
 void fn_8001BC28(void *record, s32 value) {
@@ -497,7 +497,7 @@ s32 getStatBaseValueInt(void) {
 
 /* Read the 32-bit field at offset 0x1C of the surrounding object: the getter
    fn_8001BC20 adds 0x1C to the object pointer still left in r3; dereference it. */
-s32 fn_8001C0C4(void) {
+s32 getStatCurrentValueInt(void) {
     typedef s32 (*FieldGetter)(void);
     return *(s32 *)((FieldGetter)fn_8001BC20)();
 }
@@ -527,7 +527,7 @@ s32 evaluateIntStat(void *stat, s32 threshold) {
             goto return_true;
     }
     if (statValueIsSet(stat) != 0) {
-        limit = ((s32 (*)(void *))fn_8001C0C4)(stat);
+        limit = ((s32 (*)(void *))getStatCurrentValueInt)(stat);
     } else {
         limit = ((s32 (*)(void *))getStatBaseValueInt)(stat);
     }
