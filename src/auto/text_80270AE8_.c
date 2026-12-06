@@ -185,13 +185,13 @@ void clearCameraSlotTable(void) {
 void buildCameraSlotTable(void *context, int options) {
     /* Dump the debug record list: print a header, then for each of lbl_8055F550 0x60-byte records
        at lbl_8049EDC8 store its pointer into a 0x1C-byte slot of the table at lbl_8049F9D8,
-       optionally printing each record's detail via fn_80272738 when bit 8 of options is set. */
+       optionally printing each record's detail via computeCameraSlotAim when bit 8 of options is set. */
     extern char lbl_80346B00[];
     extern char lbl_8049EDC8[];
     extern char lbl_8049F9D8[];
     extern int lbl_8055F550;
     extern unsigned char cameraDebugFlag;
-    extern void fn_80272738(void *, void *);
+    extern void computeCameraSlotAim(void *, void *);
     register char *table;
     register char *strings = lbl_80346B00;
     register char *record;
@@ -215,7 +215,7 @@ void buildCameraSlotTable(void *context, int options) {
         *(char **)(table + lbl_8055F554 * 0x1C) = record;
         slot = table + lbl_8055F554 * 0x1C;
         if (printDetails != 0)
-            fn_80272738(slot, context);
+            computeCameraSlotAim(slot, context);
         record += 0x60;
         options++;
         lbl_8055F554++;
@@ -224,7 +224,7 @@ void buildCameraSlotTable(void *context, int options) {
         DBPrintf_80270B00(strings + 0x224);
         *(int *)lbl_8049F9D8 = (int)lbl_8049EDC8;
         if (printDetails != 0)
-            fn_80272738(lbl_8049F9D8, context);
+            computeCameraSlotAim(lbl_8049F9D8, context);
         lbl_8055F554 = 1;
     }
 }
@@ -1287,7 +1287,7 @@ extern double fabs(double);
 extern double fn_8002F234(void);
 extern void fn_801355C0(void *, void *, int, void **, int);
 extern void *memmove(void *, void *, int);
-void fn_80272738(void *arg0, void *arg1) {
+void computeCameraSlotAim(void *arg0, void *arg1) {
 #pragma opt_common_subs off
     struct S {
         float sp8, spC, sp10, sp14;

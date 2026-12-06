@@ -23,7 +23,7 @@ extern void fn_80015A20(void *, float *, float, float);
 extern void PSVECCrossProduct(void *, void *, void *);
 extern void PSVECNormalize(void *, void *);
 extern float lbl_802FA788[];
-/* Callback table for the 32-record pool: fn_80273978 (delete), scoreCameraRegion, fn_80272738. */
+/* Callback table for the 32-record pool: fn_80273978 (delete), scoreCameraRegion, computeCameraSlotAim. */
 extern char lbl_80347364[];
 extern char lbl_8049A2C8[];
 extern char lbl_8049F9D8[];
@@ -816,9 +816,9 @@ void fn_802751AC(void *arg0)
   };
   char *self = (char *) arg0;
   float axis[3];
-  float input[3];
   float matrix[9];
   volatile int params[7];
+  float input[3];
   float mag;
   float scale;
   float x;
@@ -829,11 +829,11 @@ void fn_802751AC(void *arg0)
   float z;
   float y;
   params[3] = p[3]; params[4] = p[4]; params[5] = p[5];
-  params[0] = p[0]; params[1] = p[1]; params[2] = p[2] ^ 0;
+  params[0] = p[0]; params[1] = p[1]; params[2] = p[2];
   params[6] = p[6];
-  *((struct Matrix *) (self + 0x58)) = *((struct Matrix *) (self + 0xC0));
+  input[1] = (*((float *) (&params[4]))) * lbl_80564024;
+  *((struct Matrix *) (((char *) arg0) + 0x58)) = *((struct Matrix *) (((char *) arg0) + 0xC0));
   input[0] = lbl_80564024 * (*((float *) (&params[3])));
-  input[1] = lbl_80564024 * (*((float *) (&params[4])));
   input[2] = lbl_80564024 * (*((float *) (&params[5])));
   axis[0] = *((float *) (&params[0])); axis[1] = *((float *) (&params[1])); axis[2] = *((float *) (&params[2]));
   mag = PSVECMag(input);
@@ -843,14 +843,14 @@ void fn_802751AC(void *arg0)
     x = scale * input[0]; y = scale * input[1]; z = scale * input[2];
     s = (float) sin(mag); c = (float) cos(mag); t = lbl_80563FAC - c;
     matrix[0] = c + (t * (x * x));
-    matrix[1] = (y * (t * x)) + (z * s);
+    matrix[1] = (y * (t * x)) + (s * z);
     matrix[2] = (z * (t * x)) - (s * y);
     matrix[3] = (y * (x * t)) - (s * z);
     matrix[4] = (0, c + (t * (y * y)));
     matrix[5] = (s * x) + (z * (t * y));
-    matrix[6] = (0, (z * (t * x)) + (s * y));
     matrix[7] = (z * (t * y)) - (s * x);
     matrix[8] = c + (t * (z * z));
+    matrix[6] = (0, (z * (t * x)) + (s * y));
   }
   else
   {
@@ -860,9 +860,9 @@ void fn_802751AC(void *arg0)
     matrix[3] = lbl_80563FB0; matrix[4] = lbl_80563FAC; matrix[5] = lbl_80563FB0;
     matrix[6] = lbl_80563FB0; matrix[7] = lbl_80563FB0; matrix[8] = lbl_80563FAC;
   }
-  transformPoint(self + 0x7C, axis, self + 0xC0);
+  transformPoint(((char *) arg0) + 0x7C, axis, ((char *) arg0) + 0xC0);
   fn_80015B20(self + 0x58, matrix, self + 0xC0);
-  *((float *) (self + 0xBC)) = (*((float *) (&params[6]))) * lbl_80564024;
+  *((float *) (((char *) arg0) + 0xBC)) = (*((float *) (&params[6]))) * lbl_80564024;
 }
 
 #pragma push
@@ -896,14 +896,16 @@ void fn_80275410(const void *arg0)
   struct Work w;
   float scale;
   float x;
-  float y;
+  float s;
   float z;
   float mag;
-  float s;
+  float y;
   float c;
   float t;
+  struct Params *temp;
   w.dir = *((Vec *) (state + 0x2450));
-  w.params = *((struct Params *) lbl_802FA7A4);
+  temp = (struct Params *) lbl_802FA7A4;
+  w.params = *temp;
   *((struct Matrix *) (self + 0x58)) = *((struct Matrix *) (self + 0xC0));
   w.ofs[0] = lbl_80563FE8;
   w.ofs[1] = lbl_80564028;
@@ -911,9 +913,9 @@ void fn_80275410(const void *arg0)
   w.axis[0] = w.dir.x + w.ofs[0];
   w.axis[1] = w.dir.y + w.ofs[1];
   w.axis[2] = w.dir.z + w.ofs[2];
-  w.input[0] = lbl_80564024 * w.params.a[3];
+  w.input[0] = w.params.a[3] * lbl_80564024;
   w.input[1] = lbl_80564024 * w.params.a[4];
-  w.input[2] = lbl_80564024 * (&w.params)->a[5 & 0xFF];
+  w.input[2] = (&w.params)->a[5 & 0xFF] * lbl_80564024;
   mag = PSVECMag(w.input);
   if (mag > lbl_80564020)
   {
@@ -923,10 +925,10 @@ void fn_80275410(const void *arg0)
     w.matrix[0] = c + (t * (x * x));
     w.matrix[1] = (y * (t * x)) + (s * z);
     w.matrix[2] = (z * (t * x)) - (y * s);
+    w.matrix[6] = (z * (t * x)) + (s * y);
     w.matrix[3] = (y * (t * x)) - (s * z);
     w.matrix[4] = c + (t * (y * y));
     w.matrix[5] = (s * x) + (z * (y * t));
-    w.matrix[6] = (z * (t * x)) + (s * y);
     w.matrix[7] = (z * (t * y)) - (s * x);
     w.matrix[8] = c + (t * ((0, z * z)));
   }
@@ -948,7 +950,7 @@ extern double sin(double), cos(double);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_802756A4(void *arg0)
+void fn_802756A4(const void *arg0)
 {
   extern float lbl_802FA7C0[];
   extern float lbl_80564030;
@@ -962,12 +964,18 @@ void fn_802756A4(void *arg0)
   {
     float a[7];
   };
+  struct Work
+  {
+    float input[3];
+    float ofs[3];
+    Vec dir;
+    struct Params params;
+    float matrix[9];
+    float axis[3];
+  };
   char *self = (char *) arg0;
   char *state = *((char **) (((char *) arg0) + 0x140));
-  struct Params params = *((struct Params *) lbl_802FA7C0);
-  float axis[4];
-  float input[4];
-  float matrix[12];
+  struct Work w;
   float mag;
   float scale;
   float x;
@@ -976,42 +984,53 @@ void fn_802756A4(void *arg0)
   float s;
   float c;
   float t;
-  axis[0] = (*((float *) (state + 0x2538))) + lbl_80564030;
-  axis[1] = (*((float *) (state + 0x253C))) + lbl_80563FDC;
-  axis[2] = lbl_80563FD8 + (*((float *) (state + 0x2540)));
-  *((struct Matrix *) (((char *) arg0) + 0x58)) = *((struct Matrix *) (((char *) arg0) + 0xC0));
-  input[1] = (long long) (lbl_80564024 * ((0, params.a[4])));
-  input[0] = lbl_80564024 * params.a[3];
-  input[2] = lbl_80564024 * params.a[5];
-  mag = PSVECMag(input);
+  w.dir = *((Vec *) (state + 0x2538));
+  w.params = *((struct Params *) lbl_802FA7C0);
+  *((struct Matrix *) (self + 0x58)) = *((struct Matrix *) (self + 0xC0));
+  w.ofs[0] = lbl_80564030;
+  w.ofs[1] = lbl_80563FDC;
+  w.ofs[2] = lbl_80563FD8;
+  w.axis[0] = w.dir.x + w.ofs[0];
+  w.axis[1] = w.dir.y + w.ofs[1];
+  w.axis[2] = w.dir.z + w.ofs[2];
+  w.input[0] = lbl_80564024 * w.params.a[3];
+  w.input[1] = lbl_80564024 * w.params.a[4];
+  w.input[2] = lbl_80564024 * w.params.a[5];
+  mag = PSVECMag(w.input);
   if (mag > lbl_80564020)
   {
     scale = lbl_80563FAC / mag;
-    x = scale * input[0]; y = scale * input[1]; z = scale * input[2];
-    s = (float) sin(mag); c = (float) cos(mag); t = lbl_80563FAC - c;
-    matrix[0] = c + (t * (x * x));
-    matrix[1] = (y * (t * x)) + (s * z);
-    matrix[2] = (z * (t * x)) - (y * s);
-    matrix[3] = (y * (t * x)) - (s * z);
-    matrix[4] = c + (t * (y * y));
-    matrix[5] = (s * x) + (z * (t * y));
-    matrix[6] = (z * (t * x)) + (s * y);
-    matrix[7] = (z * (t * y)) - (s * x);
-    matrix[8] = c + (t * ((0, (double) (z * z))));
+    x = scale * w.input[0];
+    y = scale * w.input[1];
+    z = scale * w.input[2];
+    s = (float) sin(mag);
+    c = (float) cos(mag);
+    t = lbl_80563FAC - c;
+    w.matrix[0] = c + (t * (x * x));
+    w.matrix[1] = (y * (t * x)) + (s * z);
+    w.matrix[2] = (z * (t * x)) - (y * s);
+    w.matrix[3] = (y * (t * x)) - (s * z);
+    w.matrix[4] = c + (t * (y * y));
+    w.matrix[5] = (s * x) + (z * (t * y));
+    w.matrix[6] = (z * (t * x)) + (s * y);
+    w.matrix[7] = (z * (t * y)) - (s * x);
+    w.matrix[8] = c + (t * (z * z));
   }
   else
   {
-    if (1)
-    {
-      matrix[0] = lbl_80563FAC; matrix[1] = lbl_80563FB0;
-    }
-    matrix[2] = lbl_80563FB0;
-    matrix[3] = lbl_80563FB0; matrix[4] = lbl_80563FAC; matrix[5] = lbl_80563FB0;
-    matrix[6] = lbl_80563FB0; matrix[7] = lbl_80563FB0; matrix[8] = lbl_80563FAC;
+    w.matrix[0] = lbl_80563FAC;
+    w.matrix[1] = lbl_80563FB0;
+    w.matrix[2] = lbl_80563FB0;
+    w.matrix[3] = lbl_80563FB0;
+    w.matrix[4] = lbl_80563FAC;
+    w.matrix[5] = lbl_80563FB0;
+    w.matrix[6] = lbl_80563FB0;
+    w.matrix[7] = lbl_80563FB0;
+    w.matrix[8] = lbl_80563FAC;
   }
-  transformPoint(((char *) arg0) + 0x7C, axis, ((char *) arg0) + 0xC0);
-  fn_80015B20(self + 0x58, matrix, self + 0xC0);
-  *((float *) (((char *) arg0) + 0xBC)) = params.a[6] * lbl_80564024;
+  transformPoint(self + 0x7C, w.axis, self + 0xC0);
+  fn_80015B20(self + 0x58, w.matrix, self + 0xC0);
+  *((float *) (self + 0xBC)) = w.params.a[6] * lbl_80564024;
 }
 
 extern float lbl_802FA7DC[];
