@@ -62,7 +62,7 @@ extern char sEngineFireSmokeName[];
 extern char sRadiatorSmokeName[];
 extern char sHeavyEngineSmokeName[];
 extern float f_1_5, f_neg_0_15, lbl_805642B4, lbl_805642B8, lbl_805642CC, lbl_805642D0;
-extern float lbl_80564298, f_0_5, lbl_805642AC, lbl_805642B0, lbl_80564300, lbl_80564314, lbl_80564318, lbl_8056431C, lbl_80564320, lbl_80564324;
+extern float f_0_8, f_0_5, lbl_805642AC, lbl_805642B0, lbl_80564300, lbl_80564314, lbl_80564318, lbl_8056431C, lbl_80564320, lbl_80564324;
 extern void *lbl_8055F6E0;
 extern int lbl_8055F6E4;
 extern int fn_80289554(int);
@@ -445,7 +445,7 @@ void fn_80289084(void *arg0) {
 }
 
 extern float f_0_0, f_1_5, f_0_2, f_0_5, f_0_9;
-extern float f_1_0, f_3_0, f_neg_0_15, lbl_80564298, lbl_8056429C;
+extern float f_1_0, f_3_0, f_neg_0_15, f_0_8, lbl_8056429C;
 extern float lbl_805642A0, lbl_805642A4, lbl_805642A8, lbl_805642AC;
 /* Create the "light engine smoke" effect and store its handle at offset 0x60 of the smoke-effect slot object. */
 int createLightEngineSmoke(int smokeSlots) {
@@ -472,7 +472,7 @@ int createLightEngineSmoke(int smokeSlots) {
     emitterCount = 0x60;
     pointNine = *(volatile float *)&f_0_9;
     effectType = 2;
-    pointEight = *(volatile float *)&lbl_80564298;
+    pointEight = *(volatile float *)&f_0_8;
     negPointOne = *(volatile float *)&lbl_8056429C;
     onePointFive = *(volatile float *)&f_1_5;
     pointTwo = *(volatile float *)&f_0_2;
@@ -824,7 +824,7 @@ extern int createParticleEffect(int *, int *, int, int, float, float, float, flo
 __declspec(section ".data") extern int lbl_80348B34;
 extern int smokeTexName;
 extern float f_1_5, f_0_5, f_1_0, lbl_8056429C;
-extern float f_0_0, f_0_2, f_0_9, f_3_0, f_neg_0_15, lbl_80564298, lbl_805642A0, lbl_805642A4, lbl_805642A8, lbl_805642AC;
+extern float f_0_0, f_0_2, f_0_9, f_3_0, f_neg_0_15, f_0_8, lbl_805642A0, lbl_805642A4, lbl_805642A8, lbl_805642AC;
 extern int sLightEngineSmokeName;
 extern float lbl_805642B0, lbl_805642F8, lbl_805642FC, lbl_80564300;
 #pragma scheduling invalid_target
@@ -1252,7 +1252,7 @@ int createRadiatorSmoke(int smokeSlot) {
     clearEffectArgs((int *)&args.sp20);
     one = *(volatile float *)&f_1_0;
     emitterCount = 0x80;
-    point8 = *(volatile float *)&lbl_80564298;
+    point8 = *(volatile float *)&f_0_8;
     point15 = *(volatile float *)&lbl_80564300;
     point85 = *(volatile float *)&lbl_80564324;
     variantId = 6;
