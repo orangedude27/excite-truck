@@ -51,17 +51,17 @@ typedef struct Obj801ADB44 {
 static inline void xf(f32 *out, f32 *in, u8 *m) {
     if (out == in) {
         f32 y = in[1], x = in[0], z = in[2];
-        f32 o0 = z * F(m, 0x54) + (x * F(m, 0x3C) + y * F(m, 0x48));
-        f32 o1 = z * F(m, 0x58) + (x * F(m, 0x40) + y * F(m, 0x4C));
-        f32 o2 = z * F(m, 0x5C) + (x * F(m, 0x44) + y * F(m, 0x50));
+        f32 o0 = z * F(m, 0x54) + (y * F(m, 0x48) + x * F(m, 0x3C));
+        f32 o1 = z * F(m, 0x58) + (y * F(m, 0x4C) + x * F(m, 0x40));
+        f32 o2 = z * F(m, 0x5C) + (y * F(m, 0x50) + x * F(m, 0x44));
         out[0] = o0;
         out[1] = o1;
         out[2] = o2;
-         } else {
-         out[0] = in[2] * F(m, 0x54) + (in[0] * F(m, 0x3C) + in[1] * F(m, 0x48));
-         out[1] = in[2] * F(m, 0x58) + (in[0] * F(m, 0x40) + in[1] * F(m, 0x4C));
-         out[2] = in[2] * F(m, 0x5C) + (in[0] * F(m, 0x44) + in[1] * F(m, 0x50));
-     }
+    } else {
+        out[0] = in[2] * F(m, 0x54) + (in[1] * F(m, 0x48) + in[0] * F(m, 0x3C));
+        out[1] = in[2] * F(m, 0x58) + (in[1] * F(m, 0x4C) + in[0] * F(m, 0x40));
+        out[2] = in[2] * F(m, 0x5C) + (in[1] * F(m, 0x50) + in[0] * F(m, 0x44));
+    }
 }
 
 extern void fn_801AD888(void **);
@@ -125,8 +125,8 @@ void fn_801ADB3C(void *subObject) {
     fn_801ADAB8((void **)((u8 *)subObject - 0x23C));
 }
 
-#pragma push
 #pragma processor 750
+#pragma scheduling 603
 void fn_801ADB44(Ent801ADB44 *a, Obj801ADB44 *b) {
     struct { s32 flag; f32 r[3], e[3], v[3], w[3], t[3], d[3], pos[3], n[3], hit[3]; } s;
     s32 found;
@@ -161,12 +161,20 @@ void fn_801ADB44(Ent801ADB44 *a, Obj801ADB44 *b) {
     if (dist > lbl_80562520) {
         fn_8017B6D4(b, s.t, s.pos);
         dot = PSVECDotProduct(s.t, s.n);
-        s.w[0] = s.t[0] + s.n[0] * -dot;
-        s.w[1] = s.t[1] + s.n[1] * -dot;
-        s.w[2] = s.t[2] + s.n[2] * -dot;
-        a->acc[0] = a->acc[0] + s.w[0] * lbl_80562530;
-        a->acc[1] = a->acc[1] + s.w[1] * lbl_80562530;
-        a->acc[2] = a->acc[2] + s.w[2] * lbl_80562530;
+        {
+            f32 w0 = s.t[0] + s.n[0] * -dot;
+            f32 w1 = s.t[1] + s.n[1] * -dot;
+            f32 w2 = s.t[2] + s.n[2] * -dot;
+            f32 a0 = a->acc[0] + w0 * lbl_80562530;
+            f32 a1 = a->acc[1] + w1 * lbl_80562530;
+            f32 a2 = a->acc[2] + w2 * lbl_80562530;
+            s.w[0] = w0;
+            s.w[1] = w1;
+            s.w[2] = w2;
+            a->acc[0] = a0;
+            a->acc[1] = a1;
+            a->acc[2] = a2;
+        }
         m = PSVECMag(a->acc);
         if (m > lbl_80562534) {
             k = lbl_80562534 / m;
@@ -176,7 +184,7 @@ void fn_801ADB44(Ent801ADB44 *a, Obj801ADB44 *b) {
         }
         if ((f32)__fabs(a->unk_0x18) <= lbl_80558DC4[0]) {
             f32 sg = (dot < lbl_80562520) ? lbl_80562538 : lbl_8056252C;
-            m = sg * (dist * a->unk_0x10);
+            m = (dist * a->unk_0x10) * sg;
         } else {
             q = dist * a->unk_0x10 - dot * a->unk_0x18;
             m = lbl_80562520;
@@ -185,9 +193,10 @@ void fn_801ADB44(Ent801ADB44 *a, Obj801ADB44 *b) {
         s.v[0] = s.n[0] * m;
         s.v[1] = s.n[1] * m;
         s.v[2] = s.n[2] * m;
-        s.e[0] = s.w[0] * (lbl_8056253C * b->unk_0xD4);
-        s.e[1] = s.w[1] * (lbl_8056253C * b->unk_0xD4);
-        s.e[2] = s.w[2] * (lbl_8056253C * b->unk_0xD4);
+        k = lbl_8056253C * b->unk_0xD4;
+        s.e[0] = s.w[0] * k;
+        s.e[1] = s.w[1] * k;
+        s.e[2] = s.w[2] * k;
         k = lbl_80562540 * b->unk_0xD4;
         s.e[0] += a->acc[0] * k;
         s.e[1] += a->acc[1] * k;
@@ -210,8 +219,9 @@ void fn_801ADB44(Ent801ADB44 *a, Obj801ADB44 *b) {
             s.r[0] = s.n[0] * k;
             s.r[1] = s.n[1] * k;
             s.r[2] = s.n[2] * k;
-            fn_8017B5D4(b, b->unk_0x24 > 0 ? b->unk_0x14 : 0, 0, s.r, s.pos, s.flag, 0, 0,
-                        lbl_80562548 > dist ? lbl_80562548 : dist);
+            found = b->unk_0x24 > 0 ? b->unk_0x14 : 0;
+            k = lbl_80562548 > dist ? lbl_80562548 : dist;
+            fn_8017B5D4(b, found, 0, s.r, s.pos, s.flag, 0, 0, k);
             if (b->id == 0x50434152) {
                 Abend_Log(lbl_80335950, lbl_8055E3C4, s.pos[0], s.pos[1], s.pos[2]);
             }
@@ -222,7 +232,6 @@ void fn_801ADB44(Ent801ADB44 *a, Obj801ADB44 *b) {
         a->acc[2] = lbl_80562520;
     }
 }
-#pragma pop
 /* Zero the 3-component acceleration (acc) vector at +0x1C..+0x24 of an entity. */
 void fn_801AE158(void *obj) {
     struct { f32 x; f32 y; f32 z; } zeroVec;
