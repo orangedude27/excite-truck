@@ -107,7 +107,7 @@ extern const char sItemNameFormat[3];
 #pragma push
 #pragma small_data on
 #pragma use_lmw_stmw off
-s32 fn_801E2DEC(s32 archiveCtx, s32 itemName, s32 valueOut) {
+s32 findMRJTItemByName(s32 archiveCtx, s32 itemName, s32 valueOut) {
     /* Find an "MRJT" group item by name in the sound archive and optionally copy its value text. */
     struct Group {
         int magic;
@@ -254,7 +254,7 @@ extern char lbl_803398E4[];
   {
     return handle;
   }
-  item = (s32 *) fn_801E2DEC(archiveCtx, itemName, (s32) path);
+  item = (s32 *) findMRJTItemByName(archiveCtx, itemName, (s32) path);
   if (item != 0)
   {
     ((struct Pair *) (handle + 14))[0] = ((struct Pair *) (item + 8))[0];
@@ -293,8 +293,8 @@ void fn_801E31D8(s32 *record) {
 /* Look up an MRJT sound-archive item by name, copying its value to outValue when
  * that buffer is given. Returns 1 if an item with the name exists, 0 otherwise. */
 s32 fn_801E320C(s32 name, s32 outValue) {
-    extern s32 fn_801E2DEC(s32, s32, s32);
-    return fn_801E2DEC(name, outValue, 0) != 0;
+    extern s32 findMRJTItemByName(s32, s32, s32);
+    return findMRJTItemByName(name, outValue, 0) != 0;
 }
 
 /* Releases the referenced resource if present, then returns the handle object to its pool. */
