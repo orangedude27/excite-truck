@@ -1897,7 +1897,7 @@ extern "C" s32 fn_800A6FC4(void *arg0, s32 arg1, u32 arg2) {
 #pragma push
 #pragma opt_propagation off
 /* Allocates a device request slot from the global pool at resourceManagerState and binds it to the device. */
-extern "C" s32 acquireDeviceRequestSlot(void *device, s32 param, s32 *outHandle) {
+/* Find a free 0x28-byte device request slot (pool at resourceManagerState+0x61C, max 26), bind it to the device via bindRequestToDevice, mark it in use, and return its handle through outHandle. */ extern "C" s32 acquireDeviceRequestSlot(void *device, s32 param, s32 *outHandle) {
     u8 *base;
     u16 slotIndex;
     u32 i;
