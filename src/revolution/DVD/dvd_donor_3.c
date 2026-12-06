@@ -975,7 +975,7 @@ static void stateDownRotation(DVDCommandBlock* block) {
     DVDLowSetMaximumRotation(DVD_LOW_SPEED(2), cbForStateDownRotation);
 }
 
-static void cbForStateDownRotation(u32 intType) {
+/* Callback once the drive has slowed its rotation: on completion the disk ID is re-read to detect a disk change. */ static void cbForStateDownRotation(u32 intType) {
     StampIntType(intType);
 
     if (intType == DVD_INTTYPE_TIME) {
