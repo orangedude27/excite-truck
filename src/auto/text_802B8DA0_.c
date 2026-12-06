@@ -1449,6 +1449,7 @@ void fn_802BAA50(void *vec) {
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma push
+#pragma scheduling off
 #pragma use_lmw_stmw off
 extern "C" void fn_802BAD0C(void *, float);
 extern "C" float fn_802BAD90(float);
