@@ -144,7 +144,7 @@ fail:
 #pragma pop
 /* Stream-end callback thunk: tail-calls fn_802E3990 to end the file stream for
  * the handle in r3 (the branch keeps the argument register intact). */
-void fn_802E7544(void) { fn_802E3990(); }
+void streamCloseThunk(void) { fn_802E3990(); }
 
 /* Close the file/stream handle by value; closeFileHandle takes the handle by address and invalidates it. */
 /* Close a file/stream handle passed by value: forward its address so closeFileHandle invalidates the local copy. */ void closeStreamHandle(int handle) { closeFileHandle(&handle); }

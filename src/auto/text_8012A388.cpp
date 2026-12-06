@@ -524,7 +524,7 @@ enum { RST0_HEADER_SIZE = 0x34 };
 #define Rst0Header_byteSwap fn_8012A80C
 #define Rst0Header_validate validateRst0Header
 extern "C" s32 fn_8012A388(void *);
-extern "C" s32 fn_802E7544(s32);
+extern "C" s32 streamCloseThunk(s32);
 extern "C" void closeStreamHandle(s32);
 extern "C" const char lbl_8032AC68[];
 extern "C" s32 fn_8012A470(void *, s32, void *, void *);
@@ -1632,7 +1632,7 @@ extern "C" s32 fn_8012CC24(void *arg0, void *arg1) {
     void *parser;
     u8 parseBuffer[0x40];
 
-    if (*(s32 *)(self + 0xB8) == 2 && fn_802E7544(*(s32 *)(self + 0xB4)) != 0 &&
+    if (*(s32 *)(self + 0xB8) == 2 && streamCloseThunk(*(s32 *)(self + 0xB4)) != 0 &&
         ((u32 (*)(void *))fn_8012D3D0)(arg0) != 0) {
         closeStreamHandle(*(s32 *)(self + 0xB4));
         *(s32 *)(self + 0xB4) = -1;
@@ -2101,7 +2101,7 @@ extern "C" void fn_8012D40C(s32 arg0) {
     u8 *parser;
     u8 parseBuffer[0x40];
     state = object[0xB8 / 4];
-    if (state == 2 && fn_802E7544(object[0xB4 / 4]) != 0) {
+    if (state == 2 && streamCloseThunk(object[0xB4 / 4]) != 0) {
         closeStreamHandle(object[0xB4 / 4]);
         object[0xB4 / 4] = -1;
         data = *(u8 **)(self + 0xC8);
@@ -3615,7 +3615,7 @@ extern "C" s32 completeStreamRead(void *request, s32 *outValue) {
     s32 handle;
     void *loadedData;
     handle = *(s32 *)((char *)request + 0xC);
-    if (handle != -1 && fn_802E7544(handle)) {
+    if (handle != -1 && streamCloseThunk(handle)) {
         closeStreamHandle(*(s32 *)((char *)request + 0xC));
         *(s32 *)((char *)request + 0xC) = -1;
     }
