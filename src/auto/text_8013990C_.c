@@ -212,7 +212,7 @@ unsigned long long fn_80139C5C(const void *arg0) {
     }
 }
 #pragma scheduling on
-void *fn_80131810(void); /* opens a table from a path in r3; the prototype stays arg-less because fn_80139D4C calls it with no argument, so fn_80139F5C casts at the call */
+void *fn_80131810(void); /* opens a table from a path in r3; the prototype stays arg-less because fn_80139D4C calls it with no argument, so openZoneResourceTable casts at the call */
 void *operatorNew(int, const char *);
 void *readNumberedIntPairs();
 extern const char lbl_8032C0C8[];
@@ -326,7 +326,7 @@ extern __declspec(section ".sdata") const char lbl_80559C58[];
    with the ".val" extension is opened instead, without the leading '*'.  The
    table goes to lbl_8055E138, the text of the path to lbl_8042F7C0 and the
    source to lbl_8055E13C (fn_8013A0B0's fallback); fn_8013A074 closes them. */
-extern "C" void fn_80139F5C(void *loader) {
+extern "C" void openZoneResourceTable(void *loader) {
     /* The archive source the loader opens through (+0x20).  Two destructor slots
        precede the declared methods, so getPath sits at vtable + 0x18. */
     class Source {
