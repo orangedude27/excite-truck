@@ -191,10 +191,7 @@ fwd_body:
     }
     values = *(float **)((char *)o + 0x14);
     if (*(float *)((char *)arg0 + 0xC) > values[idx * 8 + 8]) goto fwd_inc;
-    goto done;
-done:
     return;
-    goto backward;
 backward:
     do {
         --vs->idx;
@@ -274,7 +271,6 @@ extern double __fabs(double);
 extern int fn_801DA1F8(void *, void **, void **, float *);
 extern float __fabsf(float);
 #pragma processor 750
-#pragma scheduling invalid_target
 int fn_801DA294(void *arg0, void *arg1, void *arg2, void *arg3) {
     float *a = 0, *b = 0;
     float t = 0.0f;
