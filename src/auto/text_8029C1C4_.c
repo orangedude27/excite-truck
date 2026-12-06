@@ -57,7 +57,7 @@ extern int fn_802BF4F0(void);
 extern int numShallowWaterAreas;
 extern int lbl_8055F7FC;
 extern void fn_80287B38(void *);
-extern void fn_8029C450(void *, int);
+extern void waterSplashCallback(void *, int);
 extern float lbl_8056469C;
 extern double lbl_80564680;
 extern float GetPlayerSpeed(int);
@@ -70,7 +70,7 @@ void fn_8029C1C4(void) {
     lbl_8055F7FC = 0;
     fn_8029C570(); buildWaterPools(); loadShallowWaterAreas(); fn_8029CBA0(); fn_8029C664();
     if (fn_802BF4F0() == 0 && numWaterPools <= 0 && numShallowWaterAreas <= 0) return;
-    fn_80287B38(fn_8029C450);
+    fn_80287B38(waterSplashCallback);
 }
 
 /* Subsystem teardown step during game shutdown: release the cached water effect
@@ -194,7 +194,7 @@ typedef struct NearObject {
    numShallowWaterAreas of them); when the splash effect system is up (fn_802BF4F0)
    splash particles are also emitted from the object (fn_8029CD48).
    Nothing happens while the frame time is zero (game standing still). */
-void fn_8029C450(void *arg0, int arg1) {
+void waterSplashCallback(void *arg0, int arg1) {
     extern float fn_801E7E24(void);
     extern void WaterPool_VehicleSplash(int, void **);
     extern void fn_8029EA34(void *, void **);
@@ -1298,7 +1298,7 @@ extern int fn_802BF4F0(void);
 extern int numShallowWaterAreas;
 extern int lbl_8055F7FC;
 extern void fn_80287B38(void *);
-extern void fn_8029C450(void *, int);
+extern void waterSplashCallback(void *, int);
 extern float lbl_8056469C;
 #pragma scheduling invalid_target
 void fn_8029DF64(void *arg0, int arg1, int arg2, float arg3) {
@@ -1970,5 +1970,5 @@ extern int fn_802BF4F0(void);
 extern int numShallowWaterAreas;
 extern int lbl_8055F7FC;
 extern void fn_80287B38(void *);
-extern void fn_8029C450(void *, int);
+extern void waterSplashCallback(void *, int);
 extern float lbl_8056469C;
