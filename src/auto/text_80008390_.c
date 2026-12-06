@@ -93,7 +93,7 @@ extern void activateDashSoundSlot(void);
 extern void DrawList_beginFrame(void);
 extern void DrawList_setViewport(s32, s32, s32, s32);
 extern void fn_801E7E48(void);
-extern void fn_8026A1F0(s32, s32, s32);
+extern void requestCameraMode(s32, s32, s32);
 extern void updateGameFrame(s32, s32);
 extern void fn_80230B5C(void *);
 extern void DrawList_loadMatrix(void *);
@@ -652,7 +652,7 @@ void fn_80008F98(void)
         {
           Abend_Log((void *) (p27 + 0x23C));
         }
-          fn_8026A1F0(0x19, 0, 1);
+          requestCameraMode(0x19, 0, 1);
           break;
 
         case 0x72:
@@ -706,31 +706,31 @@ void fn_80008F98(void)
           break;
 
         case 0x170:
-          fn_8026A1F0(4, 0, 0);
+          requestCameraMode(4, 0, 0);
           break;
 
         case 0x171:
-          fn_8026A1F0(0x11, 0, 0);
+          requestCameraMode(0x11, 0, 0);
           fn_8026DDD8(0);
           break;
 
         case 0x172:
-          fn_8026A1F0(0x11, 0, 0);
+          requestCameraMode(0x11, 0, 0);
           fn_8026DDD8(1);
           break;
 
         case 0x173:
-          fn_8026A1F0(0x11, 0, 0);
+          requestCameraMode(0x11, 0, 0);
           fn_8026DDD8(2);
           break;
 
         case 0x174:
-          fn_8026A1F0(0x11, 0, 0);
+          requestCameraMode(0x11, 0, 0);
           fn_8026DDD8(3);
           break;
 
         case 0x175:
-          fn_8026A1F0(0x11, 0, 0);
+          requestCameraMode(0x11, 0, 0);
           fn_8026DDD8(4);
           break;
 
@@ -1014,7 +1014,7 @@ skip16:
         DrawList_beginFrame();
         DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
         fn_801E7E48();
-        fn_8026A1F0(var15, 0, var20);
+        requestCameraMode(var15, 0, var20);
         var20 = 0;
         updateGameFrame(1, 0);
         KERNEL_GetTimeMs();

@@ -24,7 +24,7 @@ extern void fn_80176A00(int);
 extern float QueryGroundHeightAtXZ(void *, float, float);
 extern int lbl_8055C4FC, lbl_8055C500;
 extern unsigned char lbl_8049A028[];
-extern void fn_8026A1F0(int, int, int);
+extern void requestCameraMode(int, int, int);
 /* No-op per-entry constructor callback for the fixed-size object pool built by fn_8026B0D4. */
 void fn_8026B118(void) {}
 
@@ -332,7 +332,7 @@ int fn_8026B734(int slotIndex, float *outValue) {
 /* If the given slot is active, apply action 0xB to the specified object and return 1. */
 int fn_8026B768(int slotIndex, int objectIndex) {
     if (lbl_8049A0E8[slotIndex * 0x10] != 0) {
-        fn_8026A1F0(0xB, objectIndex, 0);
+        requestCameraMode(0xB, objectIndex, 0);
         return 1;
     }
     return 0;
