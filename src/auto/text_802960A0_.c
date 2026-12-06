@@ -517,7 +517,6 @@ extern float lbl_80564548, lbl_80564560, lbl_8056456C, lbl_80564570, lbl_8056457
 struct KF { float dur; float a[4]; unsigned int col; int p18; float h; float v[3]; int flags; };
 #pragma push
 #pragma dont_inline on
-#pragma scheduling 603
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
