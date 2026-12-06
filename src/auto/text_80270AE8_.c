@@ -183,9 +183,10 @@ void clearCameraSlotTable(void) {
 #pragma small_data off
 #pragma scheduling invalid_target
 void buildCameraSlotTable(void *context, int options) {
-    /* Dump the debug record list: print a header, then for each of cameraRegionCount 0x60-byte records
-       at cameraRegionDefs store its pointer into a 0x1C-byte slot of the table at cameraSlotTable,
-       optionally printing each record's detail via computeCameraSlotAim when bit 8 of options is set. */
+    /* Rebuild the camera slot table: clear it, then point one 0x1C-byte slot of cameraSlotTable
+       at each of the cameraRegionCount 0x60-byte cameraRegionDefs (filling each slot's aim
+       floats via computeCameraSlotAim and setting cameraDebugFlag when bit 8 of options is
+       set), printing debug records along the way; if no regions exist, keep one fallback slot. */
     extern char lbl_80346B00[];
     extern char cameraRegionDefs[];
     extern char cameraSlotTable[];
