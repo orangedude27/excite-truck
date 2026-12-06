@@ -543,7 +543,7 @@ typedef struct SoeventClass {
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" u8 fn_801D2550(void *arg0, void *arg1) {
+extern "C" u8 readSpawnMinSpeed(void *arg0, void *arg1) {
     struct Dummy {
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
         virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
@@ -594,7 +594,7 @@ void fn_801D25BC(void *arg0, void *arg1) {
     s32 index;
     f32 value;
     s32 i;
-    if (((s32 (*)(void))fn_801D2550)() != 0) {
+    if (((s32 (*)(void))readSpawnMinSpeed)() != 0) {
         *(s32 *)((char *)arg0 + 8) = -1;
         i = 0;
         *(s32 *)((char *)arg0 + 0x28) = i + 1;
@@ -658,7 +658,7 @@ extern "C" void readSpawnObject(void *arg0, void *arg1) {
     unsigned char *self = (unsigned char *)arg0;
     Scn *child;
     unsigned char *entry;
-    if (((s32 (*)(void *, void *))fn_801D2550)(arg0, arg1)) {
+    if (((s32 (*)(void *, void *))readSpawnMinSpeed)(arg0, arg1)) {
         Scn *obj = (Scn *)arg1;
         if (obj->v1((const char *)(base + 0x70)))
             fn_801D3610(self + 8, obj->v3((const char *)(base + 0x70)));
