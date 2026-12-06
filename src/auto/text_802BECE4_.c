@@ -706,6 +706,9 @@ extern void *lbl_8055FB00;
 extern char lbl_8034AE40[];
 #pragma cplusplus on
 #pragma use_lmw_stmw off
+/* Destroy one water surface: release its own render target and model instances,
+ * drop its reference on the shared cube-face table (destroying the table when the
+ * last water object goes away), and free the object when shouldDelete says so. */
 extern "C" void *WaterEnvMap_Destroy(void *object, int shouldDelete) {
     struct SharedTable {
         void *items[6];
@@ -713,44 +716,44 @@ extern "C" void *WaterEnvMap_Destroy(void *object, int shouldDelete) {
         void cleanup() {
             void **cur = items;
             int i = 0;
-            do {
+            do { /* one render target per cube face */
                 freeTextureSlot(*cur);
                 cur++;
                 i++;
             } while (i < 6);
-            if (value != -2) {
+            if (value != -2) { /* the shared "env_sun.tex" slot */
                 fn_802CAC54(value);
             }
             fn_80128668(this);
         }
     };
-    int id;
+    int target;
     int handle;
 
     if (object != 0) {
-        id = *(int *)((char *)object + 8);
+        target = *(int *)((char *)object + 8);
         *(char **)object = lbl_8034AE40;
-        if (id != -2) {
-            freeTextureSlot((void *)id);
+        if (target != -2) {
+            freeTextureSlot((void *)target);
             *(int *)((char *)object + 8) = -2;
         }
-        handle = *(int *)((char *)object + 0xC);
+        handle = *(int *)((char *)object + 0xC); /* "worldmodel.mod" instance */
         if (handle != -1) {
             fn_802C6CF8(handle);
             *(int *)((char *)object + 0xC) = -1;
         }
-        handle = *(int *)((char *)object + 0x10);
+        handle = *(int *)((char *)object + 0x10); /* "wenv_mod.mod" instance */
         if (handle != -1) {
             fn_802C6CF8(handle);
             *(int *)((char *)object + 0x10) = -1;
         }
         if (*(int *)((char *)object + 4) != 0) {
-            if (--lbl_8055FAFC == 0) {
-                SharedTable *table = (SharedTable *)lbl_8055FB00;
+            if (--sEnvFacesRef == 0) {
+                SharedTable *table = (SharedTable *)sEnvFaces;
                 if (table != 0) {
                     table->cleanup();
                 }
-                lbl_8055FB00 = 0;
+                sEnvFaces = 0;
             }
             *(int *)((char *)object + 4) = 0;
         }
