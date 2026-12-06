@@ -3754,45 +3754,45 @@ extern "C" void fn_8021E1C8(void *arg0, s32 arg1, s32 arg2)
 /* Update a timed scroll/step state: accumulates delta into a timer, and when it
    leaves [0, 0.15) advances a bounded counter by a signed step and writes the
    resulting index (or end index for positive step) through an output pointer. */
-extern "C" void updateTimedScrollStep(void *self) {
+extern "C" void updateTimedScrollStep(void *widget) {
     f32 zero, previousTime, delta, time, upperBound, currentTime, clampedTime, overflow;
-    updateWidgetBindings(self);
-    if (*(void **)((u8 *)self + 0x248) == 0) goto reset;
-    if (*(s32 *)((u8 *)self + 0x260) == 0) goto reset;
+    updateWidgetBindings(widget);
+    if (*(void **)((u8 *)widget + 0x248) == 0) goto reset;
+    if (*(s32 *)((u8 *)widget + 0x260) == 0) goto reset;
     delta = getFrameDeltaTime();
-    previousTime = *(f32 *)((u8 *)self + 0x264);
+    previousTime = *(f32 *)((u8 *)widget + 0x264);
     zero = zeroScalar;
     time = previousTime + delta;
-    *(f32 *)((u8 *)self + 0x264) = time;
+    *(f32 *)((u8 *)widget + 0x264) = time;
     if (time < zero) goto adjust;
     if (time >= lbl_80563504) goto adjust;
     goto done;
 adjust:
-    currentTime = *(f32 *)((u8 *)self + 0x264);
+    currentTime = *(f32 *)((u8 *)widget + 0x264);
     upperBound = lbl_80563504;
     clampedTime = lbl_80563510;
     overflow = currentTime - upperBound;
     clampedTime = (clampedTime > overflow) ? clampedTime : overflow;
-    *(f32 *)((u8 *)self + 0x264) = clampedTime;
+    *(f32 *)((u8 *)widget + 0x264) = clampedTime;
     s32 stepped;
     s32 maxValue;
     s32 *range;
-    range = *(s32 **)((u8 *)self + 0x248);
-    stepped = range[2] + *(s32 *)((u8 *)self + 0x260);
+    range = *(s32 **)((u8 *)widget + 0x248);
+    stepped = range[2] + *(s32 *)((u8 *)widget + 0x260);
     range[2] = stepped;
     maxValue = range[0] - range[1];
     if (stepped > maxValue) range[2] = maxValue;
     if (range[2] < 0) range[2] = 0;
-    if (*(s32 *)((u8 *)self + 0x260) < 0) {
-        range = *(s32 **)((u8 *)self + 0x248);
-        *(s32 *)*(s32 **)((u8 *)self + 0x25C) = range[2];
+    if (*(s32 *)((u8 *)widget + 0x260) < 0) {
+        range = *(s32 **)((u8 *)widget + 0x248);
+        *(s32 *)*(s32 **)((u8 *)widget + 0x25C) = range[2];
         goto done;
     }
-    range = *(s32 **)((u8 *)self + 0x248);
-    *(s32 *)*(s32 **)((u8 *)self + 0x25C) = range[2] + range[1] - 1;
+    range = *(s32 **)((u8 *)widget + 0x248);
+    *(s32 *)*(s32 **)((u8 *)widget + 0x25C) = range[2] + range[1] - 1;
     goto done;
 reset:
-    *(f32 *)((u8 *)self + 0x264) = zeroScalar;
+    *(f32 *)((u8 *)widget + 0x264) = zeroScalar;
 done:
     ;
 }
