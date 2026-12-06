@@ -259,26 +259,26 @@ int fn_80270D4C(void *leftEntry, const void *rightEntry) {
 }
 extern float lbl_80563F40;
 #pragma scheduling invalid_target
-void smoothAdjacentCameraSlots(void *arg0, void *arg1, float delta) {
+void smoothAdjacentCameraSlots(void *entryA, void *entryB, float margin) {
     /* Update a shared clamped value for two nodes, using alternating record offsets selected by each node's flag. */
-    unsigned char flag = *(unsigned char *)((char *)arg0 + 4);
+    unsigned char flag = *(unsigned char *)((char *)entryA + 4);
     char *record;
     float *valuePtr, *otherValuePtr;
     float value, otherValue, average;
 
     if (flag) {
-        record = *(char **)arg0;
+        record = *(char **)entryA;
         valuePtr = (float *)(record + 0x10);
     } else {
-        record = *(char **)arg0;
+        record = *(char **)entryA;
         valuePtr = (float *)(record + 8);
     }
     value = *valuePtr;
 
-    if (*(unsigned char *)((char *)arg1 + 4)) {
-        otherValuePtr = (float *)(*(char **)arg1 + 0xC);
+    if (*(unsigned char *)((char *)entryB + 4)) {
+        otherValuePtr = (float *)(*(char **)entryB + 0xC);
     } else {
-        otherValuePtr = (float *)(*(char **)arg1 + 4);
+        otherValuePtr = (float *)(*(char **)entryB + 4);
     }
     otherValue = *otherValuePtr;
 
@@ -288,7 +288,7 @@ void smoothAdjacentCameraSlots(void *arg0, void *arg1, float delta) {
         valuePtr = (float *)(record + 4);
     }
     if (value < *valuePtr) {
-        value += delta;
+        value += margin;
     }
 
     if (flag) {
@@ -297,7 +297,7 @@ void smoothAdjacentCameraSlots(void *arg0, void *arg1, float delta) {
         valuePtr = (float *)(record + 4);
     }
     if (otherValue < *valuePtr) {
-        otherValue += delta;
+        otherValue += margin;
     }
 
     if (flag) {
@@ -313,8 +313,8 @@ void smoothAdjacentCameraSlots(void *arg0, void *arg1, float delta) {
         otherValue = average;
     }
 
-    if (otherValue >= delta) {
-        otherValue -= delta;
+    if (otherValue >= margin) {
+        otherValue -= margin;
     }
 
     if (flag) {
@@ -324,10 +324,10 @@ void smoothAdjacentCameraSlots(void *arg0, void *arg1, float delta) {
     }
     *valuePtr = otherValue;
 
-    if (*(unsigned char *)((char *)arg1 + 4)) {
-        otherValuePtr = (float *)(*(char **)arg1 + 0xC);
+    if (*(unsigned char *)((char *)entryB + 4)) {
+        otherValuePtr = (float *)(*(char **)entryB + 0xC);
     } else {
-        otherValuePtr = (float *)(*(char **)arg1 + 4);
+        otherValuePtr = (float *)(*(char **)entryB + 4);
     }
     *otherValuePtr = otherValue;
 }
