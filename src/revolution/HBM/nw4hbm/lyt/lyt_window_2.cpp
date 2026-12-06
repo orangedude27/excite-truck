@@ -365,6 +365,8 @@ void Window::UnbindAnimationSelf(AnimTransform* pAnimTrans) {
     Pane::UnbindAnimationSelf(pAnimTrans);
 }
 
+// Draw the window's content area as one textured quad inset by the frame size (plus the content
+// inflation), using the material's vertex-colour mode and as many tex-coord sets as the content has.
 void Window::DrawContent(const math::VEC2& basePt, const WindowFrameSize& frameSize, u8 alpha) {
     bool bUseVtxCol = mpMaterial->SetupGX(detail::IsModulateVertexColor(mContent.vtxColors, alpha), alpha);
 
