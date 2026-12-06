@@ -13,14 +13,12 @@ struct Dummy_801CCDAC : DummyBase_801CCDAC { virtual int v0(); virtual int v1(in
 static inline int fn_801CD130_dispatch(void *obj, f32 value) { return ((Dummy_801CCDAC *)obj)->v2(value); }
 struct Dummy_801CD970 {
     virtual void v0();
-    virtual void v1();
+    virtual void *v1(s32);
     virtual void v2();
-    virtual void *v3(s32);
-    virtual void v4();
-    virtual void *v5(const char *);
+    virtual void *v3(const char *);
 };
-static inline void *fn_801CD970_v3(void *obj, s32 arg) { return ((Dummy_801CD970 *)obj)->v3(arg); }
-static inline void *fn_801CD970_v5(void *obj, const char *arg) { return ((Dummy_801CD970 *)obj)->v5(arg); }
+static inline void *fn_801CD970_v1(void *obj, s32 arg) { return ((Dummy_801CD970 *)obj)->v1(arg); }
+static inline void *fn_801CD970_v3(void *obj, const char *arg) { return ((Dummy_801CD970 *)obj)->v3(arg); }
 #pragma cplusplus reset
 extern f32 lbl_805629E4;
 extern f32 lbl_805629FC;
@@ -1884,7 +1882,7 @@ check_head:
     item = 0;
 render_item:
     if (item != 0) {
-        record0 = ((DataA *(*)(void *, char *))(*(void ***)*(void ****)((char *)manager + 0x40))[5])(*(void **)((char *)manager + 0x40), strings + 0x310);
+        record0 = (DataA *)fn_801CD970_v5(*(void **)((char *)manager + 0x40), strings + 0x310);
         if (record0 != 0) {
             value = *(f32 *)((char *)item + 4);
             value = (value < lbl_80562A0C) ? value : (lbl_805629F0 - value);
