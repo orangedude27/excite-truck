@@ -708,7 +708,7 @@ s32 fn_801B3FD0(void) {
     return 0;
 }
 
-extern char lbl_80335D50[];
+extern char sSoundPoolEmptyMsg[];
 extern u8 lbl_80335D74[];
 extern void Abend_Panic(const char*, ...);
 extern void* operatorNewArray(s32, void*);
@@ -731,7 +731,7 @@ void buildSoundPools(void *arg0) {
         }
         n = pos - start;
         if (n < 1) {
-            Abend_Panic(lbl_80335D50, g);
+            Abend_Panic(sSoundPoolEmptyMsg, g);
         }
         out->p = (Ent801B3FD8 *)operatorNewArray(n * 8, lbl_80335D74);
         out->n = n;
