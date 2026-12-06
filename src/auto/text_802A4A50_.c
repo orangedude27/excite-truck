@@ -147,13 +147,14 @@ static inline void VecMtxMult_802A53B0(const f32 *m, const f32 *src, f32 *dst) {
         dst[1] = z * m21 + (x * m01 + y * m11);
         dst[2] = z * m22 + (x * m02 + y * m12);
     } else {
+        f32 x = src[0], y = src[1], z = src[2];
         f32 m10, m00, m20, m01, m11, m21, m02, m12, m22;
         m10 = m[3]; m00 = m[0]; m20 = m[6];
-        dst[0] = src[2] * m20 + (src[0] * m00 + src[1] * m10);
+        dst[0] = z * m20 + (x * m00 + y * m10);
         m11 = m[4]; m01 = m[1]; m21 = m[7];
-        dst[1] = src[2] * m21 + (src[0] * m01 + src[1] * m11);
+        dst[1] = z * m21 + (x * m01 + y * m11);
         m12 = m[5]; m02 = m[2]; m22 = m[8];
-        dst[2] = src[2] * m22 + (src[0] * m02 + src[1] * m12);
+        dst[2] = z * m22 + (x * m02 + y * m12);
     }
 }
 extern f32 __fabsf(f32);
@@ -600,9 +601,10 @@ void fn_802A53B0(void *arg0, s32 arg1) {
     f32 sp20[3];
     f32 sp14[3];
     f32 sp8[3];
+    register s32 cnt2;
     s32 k;
+    u8 *p;
     u8 *item;
-    s32 j;
     register f32 dot;
     f32 f27;
     s32 i;
@@ -614,6 +616,7 @@ void fn_802A53B0(void *arg0, s32 arg1) {
     u8 *entry;
     f32 mag;
     f32 *mat;
+    s32 j;
     if ((f32)__fabs((double)((f32 (*)(void))fn_802A4AD4)()) <= *(f32 *)(void *)&lbl_80558DC4 || !lbl_8055F894) {
         return;
     }
@@ -641,13 +644,13 @@ void fn_802A53B0(void *arg0, s32 arg1) {
         mat = *(f32 **)item;
         j = 0;
         if (*(s32 *)(entry + 0xC0) > 0) {
-            for (; j < *(s32 *)(entry + 0xC0); j++) {
+            p = entry;
+            for (; j < *(s32 *)(entry + 0xC0); j++, p += 0x30) {
                 s32 n;
-                s32 cnt2;
                 f32 tmp;
-                VecMtxMult_802A53B0(mat, (f32 *)(entry + j * 0x30), sp2C);
+                VecMtxMult_802A53B0(mat, (f32 *)p, sp2C);
                 dot = PSVECDotProduct(sp38, sp2C);
-                PSVECCrossProduct((f32 *)(entry + j * 0x30 + 0x18), (f32 *)(entry + j * 0x30 + 0x24), sp14);
+                PSVECCrossProduct((f32 *)(p + 0x18), (f32 *)(p + 0x24), sp14);
                 mag = PSVECMag(sp14);
                 tmp = f28 * mag;
                 n = (s32)(-dot * tmp);
@@ -672,13 +675,13 @@ void fn_802A53B0(void *arg0, s32 arg1) {
                 for (k = 0; k < cnt2; k++) {
                     f32 r = fn_80287BC8(lbl_80564858, lbl_8056485C);
                     f32 r2 = fn_80287BC8(lbl_80564858, lbl_8056485C);
-                    f32 *p = (f32 *)(entry + j * 0x30);
-                    f32 x = p[3] + p[6] * r;
-                    f32 y = p[4] + p[7] * r;
-                    f32 z = p[5] + p[8] * r;
-                    sp8[0] = x + p[9] * r2;
-                    sp8[1] = y + p[10] * r2;
-                    sp8[2] = z + p[11] * r2;
+                    f32 *pf = (f32 *)p;
+                    f32 x = pf[3] + pf[6] * r;
+                    f32 y = pf[4] + pf[7] * r;
+                    f32 z = pf[5] + pf[8] * r;
+                    sp8[0] = x + pf[9] * r2;
+                    sp8[1] = y + pf[10] * r2;
+                    sp8[2] = z + pf[11] * r2;
                     VecMtxMult_802A53B0(mat, sp8, sp8);
                     sp8[0] += mat[9];
                     sp8[1] += mat[10];
