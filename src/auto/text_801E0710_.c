@@ -166,7 +166,7 @@ public:
 #pragma cplusplus off
 
 extern void NWC24Data_Init_801E1028(void *);
-extern void *fn_801E07E8(void *, s32);
+extern void *releaseBoostAreaRecord(void *, s32);
 extern void fn_8002F53C(void *, void *, void *, s32, s32);
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern void *operatorNew(s32, void *);
@@ -192,7 +192,7 @@ typedef struct Cell_801E0890 {
     f32 u, v;
 } Cell_801E0890;
 /* One boost area (0x1C bytes): the outline quad and the nu x nv grid of cells
- * subdividing it, both allocated by fn_801E0890 and released by fn_801E07E8. */
+ * subdividing it, both allocated by fn_801E0890 and released by releaseBoostAreaRecord. */
 typedef struct Rec_801E0890 {
     Poly_801E0890 *quad;
     Cell_801E0890 *cells;
@@ -320,7 +320,7 @@ extern void fn_80128658();
  * destructor with the store and destroyBoostMan runs it when BoostMan is torn
  * down).  Releases the record's outline quad and its grid of cells, then
  * frees the record itself when deleteFlag > 0. */
-void *fn_801E07E8(void *self, s32 deleteFlag) {
+void *releaseBoostAreaRecord(void *self, s32 deleteFlag) {
 #define MemFree fn_80128658        /* free a "MemAlloc" block */
 #define MemFreeArray fn_80128670   /* free a "new[]" block */
 #define MemFreeObject fn_80128668  /* free a "new" block */
@@ -532,7 +532,7 @@ void *fn_801E0FC4(void *array) {
     ((s32 *)array)[2] = 0x64;
     ((void **)array)[0] = storage;
     ((s32 *)array)[1] = 0;
-    fn_8002F53C(storage, NWC24Data_Init_801E1028, fn_801E07E8, 0x1C, 0x64);
+    fn_8002F53C(storage, NWC24Data_Init_801E1028, releaseBoostAreaRecord, 0x1C, 0x64);
     return array;
 }
 
@@ -780,7 +780,7 @@ void *destroyBoostMan(BoostMan_801E0710 *self, int shouldDelete) {
             *(int *)((char *)self + 8) = -2;
         }
         if ((char *)self + 0x7c != 0) {
-            __array_delete((char *)self + 0x88, fn_801E07E8, 0x1c, 0x64);
+            __array_delete((char *)self + 0x88, releaseBoostAreaRecord, 0x1c, 0x64);
             if ((char *)self + 0x7c != 0) {
                 *(int *)((char *)self + 0x7c) = 0;
                 *(int *)((char *)self + 0x80) = 0;
