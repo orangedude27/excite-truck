@@ -2173,7 +2173,7 @@ void fn_8006A39C(u32 pAlarm, u32 pContext)
 }
 
 /* WUD substate 0x11: persist BT device info to SC when ready, advancing state 1 -> 2. */
-void fn_8006A3BC(void)
+void fn_8006A3BCCopy(void)
 {
     volatile u8 *wudCb = wudCB;
     u8 substate = wudCb[0x11];
