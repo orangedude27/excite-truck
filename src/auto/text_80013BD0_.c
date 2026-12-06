@@ -68,7 +68,7 @@ f32 fn_80013D60(f32);
 void updateLapInfoHudDisplay(void *);
 s32 fn_800151DC(void *);
 void drawRaceStandings(void);
-void fn_80015658(void *);
+void drawCountsHud(void *);
 s32 fn_80016214(void);
 void fn_80015F30(void *);
 void fn_80148134(f32 *, f32 *, s32, f32, f32);
@@ -973,7 +973,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
                 ((void (*)(void *))drawRaceStandings)(overlay);
             }
             if ((gSession->hudMask & HUD_COUNTS) && fn_80144F2C() != 0) {
-                fn_80015658(overlay);
+                drawCountsHud(overlay);
             }
             if (gSession->hudMask & HUD_TRACKMAP) {
                 if (overlay->mapFrame != 0) {
@@ -1198,7 +1198,7 @@ extern f32 lbl_80560360, lbl_805603A0;
  * the record picked by the id at state+0x24, drawn as "%d" text (0.94 scale) 22.5
  * pixels apart; fn_80144E38 also writes a range-check flag for each row into
  * row0Ok/row1Ok, which nothing here reads. */
-void fn_80015658(void *arg0) {
+void drawCountsHud(void *arg0) {
     char row0Ok;
     char row1Ok;
     f32 x;
@@ -1217,69 +1217,94 @@ void fn_80015658(void *arg0) {
 void fn_80015A20();
 #pragma push
 #pragma use_lmw_stmw off
-void fn_80015770(void *arg0, f64 x, f64 y, f32 a, f32 b, f32 c) {
-    f32 vec[4];
-    f32 mtx[12];
-    f32 verts[4][3];
-    f32 *p;
-    f32 *q;
-    s32 i;
-    f32 z;
-    f32 ox, oy, oz;
-    f32 k1, k2;
-    ox = (f32)x;
-    oy = (f32)y;
-    vec[0] = lbl_80560360;
-    vec[1] = lbl_80560360;
-    vec[2] = c;
-    fn_80015A20(mtx, vec);
-    z = lbl_80560360;
-    oz = (f32)z;
-    mtx[9] = x;
-    mtx[10] = y;
-    mtx[11] = z;
-    k1 = lbl_805603BC;
-    k2 = lbl_805603E8;
-    p = verts[0];
-    q = p;
-    for (i = 0; i < 4; i++) {
-        p[1] = (i % 2 != 0) ? b * k1 : -b * k1;
-        p[0] = (i < 2) ? a - k2 : lbl_805603EC;
-        p[2] = z;
-        if (p == q) {
-            f32 vx = p[0], vy = p[1], vz = p[2];
-            f32 m0 = mtx[0], m1 = mtx[1], m2 = mtx[2];
-            f32 m6 = mtx[6], m7 = mtx[7], m8 = mtx[8];
-            f32 m3 = mtx[3], m4 = mtx[4], m5 = mtx[5];
-            p[1] = vx * m1 + vy * m4 + vz * m7;
-            p[0] = vx * m0 + vy * m3 + vz * m6;
-            p[2] = vx * m2 + vy * m5 + vz * m8;
-        } else {
-            f32 vx = p[0], vy = p[1], vz = p[2];
-            f32 m0 = mtx[0], m1 = mtx[1], m2 = mtx[2];
-            f32 m3 = mtx[3], m4 = mtx[4], m5 = mtx[5];
-            f32 m6 = mtx[6], m7 = mtx[7], m8 = mtx[8];
-            p[0] = vx * m0 + vy * m3 + vz * m6;
-            p[1] = p[0] * m1 + vy * m4 + vz * m7;
-            p[2] = p[1] * m2 + vy * m5 + vz * m8;
-        }
-        p[0] = p[0] + ox;
-        p[1] = p[1] + oy;
-        p[2] = p[2] + oz;
-        q += 3;
-        p += 3;
+void fn_80015770(void *arg0, f64 x, f64 y, f32 a, f32 b, f32 c)
+{
+  f32 vec[4];
+  f32 mtx[12];
+  f32 verts[4][3];
+  f32 *p;
+  f32 *q;
+  unsigned short i;
+  f32 z;
+  f32 ox;
+  f32 oy;
+  f32 oz;
+  f32 k1;
+  f32 k2;
+  ox = (f32) x;
+  oy = (f32) y;
+  vec[0] = lbl_80560360;
+  vec[1] = lbl_80560360;
+  vec[2] = c;
+  fn_80015A20(mtx, vec);
+  z = lbl_80560360;
+  oz = (f32) z;
+  mtx[9] = x;
+  mtx[10] = y;
+  mtx[11] = z;
+  k1 = lbl_805603BC;
+  k2 = lbl_805603E8;
+  p = verts[0];
+  q = p;
+  for (i = 0; (i < 4) != 0; i++)
+  {
+    p[1] = ((i % 2) != 0) ? (b * k1) : ((-b) * k1);
+    p[0] = (i < 2) ? (a - k2) : (lbl_805603EC);
+    p[2] = z;
+    if (p == q)
+    {
+      f32 m0 = mtx[0];
+      f32 vy = p[1];
+      f32 m1 = mtx[1];
+      f32 m2 = mtx[2];
+      f32 m7 = mtx[7];
+      f32 m6 = mtx[6];
+      f32 vx = p[0];
+      f32 vz = p[2];
+      f32 m4 = mtx[4];
+      f32 m5 = mtx[5];
+      f32 m8 = mtx[8];
+      f32 m3 = mtx[3];
+      p[1] = ((vx * m1) + (vy * m4)) + (m7 * vz);
+      p[0] = ((vx * m0) + (vy * m3)) + (vz * m6);
+      p[2] = ((vy * m5) + (vz * m8)) + (vx * m2);
     }
-    fn_802C8BD0(*(s32 *)((u8 *)arg0 + 0x44));
-    fn_801E4F20(4);
-    p = verts[0];
-    for (i = 0; i < 4; i++) {
-        addMeshVertex(-1, i > 1, p[0], p[1], p[2],
-                    (i % 2 != 0) ? lbl_805603F0 : lbl_80560368,
-                    (i < 2) ? lbl_805603F4 : lbl_80560368);
-        p += 3;
+    else
+    {
+      f32 vz = p[2];
+      f32 m0 = mtx[0];
+      f32 vx = p[0];
+      f32 m2 = mtx[2];
+      f32 m1 = mtx[1];
+      f32 m3 = mtx[3];
+      f32 vy = p[1];
+      f32 m4 = mtx[4];
+      f32 m5 = mtx[5];
+      f32 m6 = mtx[6];
+      f32 m8 = mtx[8];
+      f32 m7 = mtx[7];
+      p[0] = ((m3 * vy) + (m6 * vz)) + (vx * m0);
+      p[1] = ((p[0] * m1) + (vy * m4)) + (vz * m7);
+      p[2] = ((p[1] * m2) + (vy * m5)) + (vz * m8);
     }
-    fn_801E4FF4();
-    fn_802C8D74();
+    p[0] = p[0] + ox;
+    p[1] = p[1] + oy;
+    p[2] = p[2] + oz;
+    q += 3;
+    p += 3;
+  }
+
+  fn_802C8BD0(*((s32 *) (((u8 *) arg0) + 0x44)));
+  beginMeshPass(4);
+  p = verts[0];
+  for (i = 0; i < 4; i++)
+  {
+    p += 3;
+    addMeshVertex(-1, i > 1, p[-3], p[-2], p[-1], ((i % 2) != 0) ? (lbl_805603F0) : (lbl_80560368), (i < 2) ? (lbl_805603F4) : (lbl_80560368));
+  }
+
+  endMeshPass();
+  DrawList_RestoreNormalMode();
 }
 #pragma pop
 void fn_80015AA0(void *, f32);
