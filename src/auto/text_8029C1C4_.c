@@ -35,7 +35,7 @@ extern void fn_8029C650(void);
 extern void fn_8029C3EC(void);
 extern void *fn_8029D464(void *, int);
 extern int lbl_8055F7F8;
-extern int lbl_8055F7F0;
+extern int numWaterPools;
 extern int waterPools[];
 extern int lbl_8055CAA8;
 extern void fn_8028E398(void);
@@ -69,7 +69,7 @@ void fn_8029C1C4(void) {
        water callback if splashes or any pool/shallow-water entries are active. */
     lbl_8055F7FC = 0;
     fn_8029C570(); buildWaterPools(); loadShallowWaterAreas(); fn_8029CBA0(); fn_8029C664();
-    if (fn_802BF4F0() == 0 && lbl_8055F7F0 <= 0 && lbl_8055F7F4 <= 0) return;
+    if (fn_802BF4F0() == 0 && numWaterPools <= 0 && lbl_8055F7F4 <= 0) return;
     fn_80287B38(fn_8029C450);
 }
 
@@ -93,7 +93,7 @@ void fn_8029C22C(void) {
     float frameTime = fn_801E7E24();
     if (!((float)__fabs((double)frameTime) <= lbl_80558DC4)) {
         poolSlot = (int *)&waterPools;
-        for (index = 0; index < lbl_8055F7F0; index++) {
+        for (index = 0; index < numWaterPools; index++) {
             fn_8029D574(*poolSlot);
             poolSlot++;
         }
@@ -122,7 +122,7 @@ void fn_8029C2D4(void) {
     entry = waterPools;
     bestObject = 0;
     i = 0;
-    while (i < *(volatile int *)&lbl_8055F7F0) {
+    while (i < *(volatile int *)&numWaterPools) {
         void *object;
         object = (void *)*entry;
         if (fn_8029D4CC(object)) {
@@ -190,7 +190,7 @@ typedef struct NearObject {
    (arg0 = the NearObject array, arg1 = its count).  Every object that is
    close enough (distance < 2500.0), moving fast enough (speed at +0x50 > 2.5)
    and still flagged is reported to each 3D water pool (waterPools,
-   lbl_8055F7F0 of them) and to each shallow water area (lbl_804B5030,
+   numWaterPools of them) and to each shallow water area (lbl_804B5030,
    lbl_8055F7F4 of them); when the splash effect system is up (fn_802BF4F0)
    splash particles are also emitted from the object (fn_8029CD48).
    Nothing happens while the frame time is zero (game standing still). */
@@ -200,7 +200,7 @@ void fn_8029C450(void *arg0, int arg1) {
     extern void fn_8029EA34(void *, void **);
     extern void fn_8029CD48(void *);
     extern int fn_802BF4F0(void);
-    extern int lbl_8055F7F0, lbl_8055F7F4;
+    extern int numWaterPools, lbl_8055F7F4;
     extern int waterPools[], lbl_804B5030[];
     extern float lbl_80558DC4, lbl_80564638, lbl_8056463C;
     float minSpeed;    /* lbl_8056463C = 2.5 */
@@ -222,7 +222,7 @@ void fn_8029C450(void *arg0, int arg1) {
                 *(float *)((char *)record->object + 0x50) > minSpeed &&
                 record->flag != 0) {
                 pool = 0;
-                while (pool < lbl_8055F7F0) {
+                while (pool < numWaterPools) {
                     WaterPool_VehicleSplash(waterPools[pool], (void **)record);
                     pool++;
                 }
@@ -308,11 +308,11 @@ void fn_8029C664(void) {
     minDistance = lbl_80564648;
     poolA = waterPools;
     poolBase = poolA;
-    for (i = 0; i < lbl_8055F7F0; ++poolA, ++i) {
+    for (i = 0; i < numWaterPools; ++poolA, ++i) {
         fn_8029D550((void *)*poolA, positionA, &radiusA);
         j = i + 1;
         poolB = poolBase + j;
-        for (; j < lbl_8055F7F0; ++poolB, ++j) {
+        for (; j < numWaterPools; ++poolB, ++j) {
             fn_8029D550((void *)*poolB, positionB, &radiusB);
             if (PSQUATMultiply(positionA, positionB) < radiusB + (minDistance + radiusA))
                 Abend_Panic(lbl_803495E8);
@@ -367,7 +367,7 @@ extern "C" void *memset(void *, int, unsigned int);
     };
     extern char lbl_80349560[];       /* the module's strings, by the offsets below */
     extern int waterPools[];        /* the water pools */
-    extern int lbl_8055F7F0;          /* how many pools there are */
+    extern int numWaterPools;          /* how many pools there are */
     extern int lbl_8055CAB4, lbl_8055CABC, lbl_8055CAC4;   /* "origin", "right", "up" */
     extern float lbl_80564628, lbl_80564630, lbl_8056464C, lbl_80564650;
     PoolDefaults init;
@@ -377,7 +377,7 @@ extern "C" void *memset(void *, int, unsigned int);
     int i;
 
     base = lbl_80349560;
-    lbl_8055F7F0 = 0;
+    numWaterPools = 0;
     valt = (ValtFile *)fn_80131810(base + 0xA4);   /* "water3d.val" */
     if (valt != 0) {
         memset(&init, 0, 0x20);
@@ -395,7 +395,7 @@ extern "C" void *memset(void *, int, unsigned int);
             int texture;
             void *pool;
             int idx;
-            if (lbl_8055F7F0 >= 8)
+            if (numWaterPools >= 8)
                 Abend_Panic(base + 0xB0, 8);      /* "water: exceeded pool limit (%d)" */
             entry = (ValtEntry *)valt->getEntry(i);
             texture = entry->getInt(base + 0xD0); /* "texture_name" */
@@ -405,9 +405,9 @@ extern "C" void *memset(void *, int, unsigned int);
             pool = operatorNew(0x78, base + 0xE0);    /* "water pool" */
             if (pool != 0)
                 pool = fn_8029D148(pool, &init, (float *)&params, texture);
-            idx = lbl_8055F7F0;
+            idx = numWaterPools;
             waterPools[idx] = (int)pool;
-            lbl_8055F7F0 = idx + 1;
+            numWaterPools = idx + 1;
         }
         releaseValueFile(valt);
     }
@@ -420,12 +420,12 @@ void fn_8029C934(void) {
     /* Destroy and free every active 3D water pool object, then reset the pool count. */
     int *poolSlot = (int *)waterPools;
     int index = 0;
-    while (index < lbl_8055F7F0) {
+    while (index < numWaterPools) {
         fn_8029D464((void *)*poolSlot, 1);
         ++poolSlot;
         ++index;
     }
-    lbl_8055F7F0 = 0;
+    numWaterPools = 0;
 }
 
 #pragma push
@@ -490,7 +490,7 @@ void fn_8029CB3C(void) {
 
 extern int createParticleEffect(void *, void *, void *, float, float, float, float);
 extern void clearEffectArgs(int *);
-extern int lbl_8055F7F0, lbl_8055F7F4, lbl_8055F7F8;
+extern int numWaterPools, lbl_8055F7F4, lbl_8055F7F8;
 extern int lbl_8055CAC8, lbl_8055CAD0, lbl_8055CAD8;
 extern float lbl_8056464C, lbl_80564654, lbl_80564658, lbl_8056465C, lbl_80564660;
 #pragma push
@@ -519,7 +519,7 @@ extern "C" void fn_8029CBA0(void) {
         var_r31 = obj->get((void *)&lbl_80349698, var_r31);
         var_f31 = obj->get2(&lbl_8055CAD0, var_f31);
     }
-    if (fn_802BF4F0() != 0 || lbl_8055F7F0 > 0 || lbl_8055F7F4 > 0) {
+    if (fn_802BF4F0() != 0 || numWaterPools > 0 || lbl_8055F7F4 > 0) {
         register float zero, high, scale, low, far;
         register int two, five;
         register unsigned short size;
