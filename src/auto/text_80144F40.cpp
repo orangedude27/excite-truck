@@ -1896,16 +1896,16 @@ extern "C" void fn_80147940(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma pop
   extern "C" void interpolateHudEntry(void *, s32, s32, f32);
 /* Formats a message with vsprintf, checks for overflow, builds a prefix via interpolateHudEntry, then forwards it for output. */
-extern "C" void hudPrintFormatted(void *param0, void *param1, const char *format, f64 value, ...) {
-    char formattedText[0x200];
-    char prefix[0x20];
+/* Print a formatted HUD line between two entry states: format the message and the interpolation weight into text, build the entry interpolated from fromEntry/toEntry by value, and set that entry's text to the formatted string. */ extern "C" void hudPrintFormatted(void *fromEntry, void *toEntry, const char *format, f64 value, ...) {
+    char text[0x200];
+    char entry[0x20];
     va_list args;
     va_start(args, value);
-    vsprintf(formattedText, format, args);
-    if (strlen(formattedText) >= 0x200)
-        Abend_Panic(lbl_8032D1A4, strlen(formattedText), format);
-    ((void (*)(void *, s32, s32, f64))interpolateHudEntry)(prefix, (s32)param0, (s32)param1, value);
-    hudSetEntryText(prefix, (const char *)&lbl_80559E1C, formattedText);
+    vsprintf(text, format, args);
+    if (strlen(text) >= 0x200)
+        Abend_Panic(lbl_8032D1A4, strlen(text), format);
+    ((void (*)(void *, s32, s32, f64))interpolateHudEntry)(entry, (s32)fromEntry, (s32)toEntry, value);
+    hudSetEntryText(entry, (const char *)&lbl_80559E1C, text);
 }
 
 /* Formats a message with vsprintf, checks for buffer overflow, builds a prefix, and emits the final log line. */
