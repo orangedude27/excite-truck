@@ -183,13 +183,13 @@ void clearCameraSlotTable(void) {
 #pragma small_data off
 #pragma scheduling invalid_target
 void buildCameraSlotTable(void *context, int options) {
-    /* Dump the debug record list: print a header, then for each of lbl_8055F550 0x60-byte records
+    /* Dump the debug record list: print a header, then for each of cameraRegionCount 0x60-byte records
        at cameraRegionDefs store its pointer into a 0x1C-byte slot of the table at lbl_8049F9D8,
        optionally printing each record's detail via computeCameraSlotAim when bit 8 of options is set. */
     extern char lbl_80346B00[];
     extern char cameraRegionDefs[];
     extern char lbl_8049F9D8[];
-    extern int lbl_8055F550;
+    extern int cameraRegionCount;
     extern unsigned char cameraDebugFlag;
     extern void computeCameraSlotAim(void *, void *);
     register char *table;
@@ -199,7 +199,7 @@ void buildCameraSlotTable(void *context, int options) {
     int recordCount;
 
     clearCameraSlotTable();
-    recordCount = lbl_8055F550;
+    recordCount = cameraRegionCount;
     if (recordCount == 0)
         return;
     printDetails = (options >> 8) & 1;
@@ -208,7 +208,7 @@ void buildCameraSlotTable(void *context, int options) {
     record = cameraRegionDefs;
     table = lbl_8049F9D8;
     options = 0;
-    while (options < lbl_8055F550) {
+    while (options < cameraRegionCount) {
         char *slot;
         DBPrintf_80270B00(strings + 0x1F8, options);
         DBPrintf_80270B00(strings + 0x208);
@@ -521,7 +521,7 @@ extern const char lbl_8055C5A0[];
     extern const char lbl_8055C59C[4];
     extern const char lbl_8055C5A0[1];
     extern int lbl_8055F548;
-    extern int lbl_8055F550;
+    extern int cameraRegionCount;
     extern unsigned char lbl_8055F55B;
     extern int fn_8012C33C(void *);
     extern void *getValueFile(void *);
@@ -539,7 +539,7 @@ extern const char lbl_8055C5A0[];
     register Item *node;
     register int index;
     register char *stringBase = lbl_80346B00;
-    lbl_8055F550 = 0;
+    cameraRegionCount = 0;
     lbl_8055F548 = 0;
     fn_80277740();
     if (fn_8012C33C(rootNode) != 0) {
@@ -552,8 +552,8 @@ extern const char lbl_8055C5A0[];
                 if (fn_80272DCC(cameraTable + lbl_8055F548 * 0x60, node) != 0)
                     lbl_8055F548 += 1;
             } else if (stricmp(node->getName(), stringBase + 0x2FC) == 0) {
-                if (fn_80272028(regionTable + lbl_8055F550 * 0x60, node) != 0)
-                    lbl_8055F550 += 1;
+                if (fn_80272028(regionTable + cameraRegionCount * 0x60, node) != 0)
+                    cameraRegionCount += 1;
             } else if (fn_80277754(node) == 0) {
                 Abend_Log(stringBase + 0x30C, node->getName());
             }
@@ -2008,6 +2008,6 @@ typedef float (*Get)(Obj *, const char *);
 typedef int (*Find)(Obj *, const char *, int);
 typedef float (*Get3)(Obj *, const char *, float,float,float,float,float,float,float);
 extern int lbl_8055F548;
-extern int lbl_8055F550;
+extern int cameraRegionCount;
 extern unsigned char lbl_8055F55B;
 
