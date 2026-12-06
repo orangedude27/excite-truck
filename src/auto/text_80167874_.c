@@ -52,6 +52,10 @@ struct PickupVec2 {
     f32 y;
     PickupVec2() {}
     PickupVec2(f32 x_, f32 y_) : x(x_), y(y_) {}
+    PickupVec2 &operator=(const PickupVec2 &o) {
+        *(f64 *)this = *(const f64 *)&o;
+        return *this;
+    }
     PickupVec2 operator-(const PickupVec2 &o) const {
         return PickupVec2(x - o.x, y - o.y);
     }
@@ -1188,48 +1192,43 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
         virtual void v0();
         virtual s32 check(const char *name);
     };
-    register char *strBase = lbl_80330000;
-    s32 *values;
-    DummyEntry *entry;
-    f32 *cursor;
-    f32 diffs[16];
+
+    char *strBase = lbl_80330000;
+    PickupPoly2D *values;
     f32 dist[4];
     s32 off;
+    s32 idx0;
+    s32 idx2;
     f32 total;
     s32 outerCount;
     s32 (*selector)(s32, s32, s32, s32);
     f32 outerRem;
-    f32 outerStart;
-    DummyVec2 a;
-    DummyVec2 b;
-    DummyVec2 p;
+    DummyEntry *entry;
+    PickupVec2 a;
+    PickupVec2 b;
+    PickupVec2 p;
     s32 i;
     s32 j;
+
     if (((DummyCheck *)arg0)->check(arg1->getName()) == 0) {
         Abend_Log(strBase + 0x370, arg1->getName());
         return 0;
     }
-    values = readNumberedIntPairs(arg1);
-    if (*values < 4 || *values > 4) {
-        Abend_Log(strBase + 0x3A4, arg1->getName(), *values);
-        fn_80128658(values);
+    values = (PickupPoly2D *)readNumberedIntPairs(arg1);
+    if (values->count < 4 || values->count > 4) {
+        Abend_Log(strBase + 0x3A4, arg1->getName(), values->count);
+        fn_80128658((s32 *)values);
         return 0;
     }
-    cursor = (f32 *)values;
-    diffs[1] = cursor[3] - cursor[5];
-    diffs[0] = cursor[2] - cursor[4];
-    dist[0] = (f32)fn_8002F234(diffs[0] * diffs[0] + diffs[1] * diffs[1]);
-    diffs[3] = cursor[7] - cursor[5];
-    diffs[2] = cursor[6] - cursor[4];
-    dist[1] = (f32)fn_8002F234(diffs[2] * diffs[2] + diffs[3] * diffs[3]);
-    diffs[5] = cursor[7] - cursor[9];
-    diffs[4] = cursor[6] - cursor[8];
-    dist[2] = (f32)fn_8002F234(diffs[4] * diffs[4] + diffs[5] * diffs[5]);
-    diffs[7] = cursor[3] - cursor[9];
-    diffs[6] = cursor[2] - cursor[8];
-    dist[3] = (f32)fn_8002F234(diffs[6] * diffs[6] + diffs[7] * diffs[7]);
-    off = (dist[0] + dist[2] <= dist[1] + dist[3]);
-    total = 0.5f * (dist[off] + dist[(off + 2) % 4]);
+    dist[0] = PickupVec2::Dist(values->pts[0], values->pts[1]);
+    dist[1] = PickupVec2::Dist(values->pts[2], values->pts[1]);
+    dist[2] = PickupVec2::Dist(values->pts[2], values->pts[3]);
+    dist[3] = PickupVec2::Dist(values->pts[0], values->pts[3]);
+
+    off = !(dist[0] + dist[2] > dist[1] + dist[3]);
+    idx2 = (off + 2) % 4;
+    idx0 = off % 4;
+    total = 0.5f * (dist[idx0] + dist[idx2]);
     outerCount = 1;
     {
         s32 tmp = (s32)(total / *arg3);
@@ -1240,26 +1239,18 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
     selector = fn_80169928;
     if (stricmp(arg1->getName(), strBase + 0x3E0) == 0)
         selector = fn_801698B8;
+
     entry = &arg2->entries[arg2->entryCount++];
-    entry->byte1C = 1;
-    if (values != 0) {
+    if (values) {
+        entry->byte1C = 1;
         union { unsigned long long u; f32 f[2]; } center;
-        center.u = fn_80139C5C(values);
+        center.u = fn_80139C5C((s32 *)values);
         entry->f8 = center.f[0];
         entry->fC = center.f[1];
         entry->f10 = 0.0f;
-        {
-            u8 *cur = (u8 *)values;
-            s32 k = 0;
-            do {
-                f32 dx = entry->f8 - *(f32 *)(cur + 8);
-                f32 dy = entry->fC - *(f32 *)(cur + 12);
-                f32 d2 = dx * dx + dy * dy;
-                if (entry->f10 < d2)
-                    entry->f10 = d2;
-                cur += 8;
-                k++;
-            } while (k < *values);
+        for (s32 k = 0; k < values->count; k++) {
+            f32 d2 = PickupVec2::DistSq(*(PickupVec2 *)&entry->f8, values->pts[k]);
+            entry->f10 = (d2 > entry->f10) ? d2 : entry->f10;
         }
         entry->f10 = 1.1f * (f32)fn_8002F234(entry->f10);
     } else {
@@ -1274,19 +1265,15 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
     entry->id = -1;
     entry->active = 1;
     arg2->flag1E158 = 1;
-    outerStart = 0.5f * outerRem;
+    outerRem = 0.5f * outerRem;
     {
-        f32 *pA0 = (f32 *)((u8 *)values + off * 8);
-        f32 *pA1 = (f32 *)((u8 *)values + ((off + 1) % 4) * 8);
-        f32 *pB0 = (f32 *)((u8 *)values + ((off + 3) % 4) * 8);
-        f32 *pB1 = (f32 *)((u8 *)values + ((off + 2) % 4) * 8);
+        s32 idx1 = (off + 1) % 4;
+        s32 idx3 = (off + 3) % 4;
         for (i = 0; i <= outerCount; i++) {
-            f32 u = (outerStart + (f32)i * *arg3) / total;
-            a.x = pA0[2] + u * (pA1[2] - pA0[2]);
-            a.y = pA0[3] + u * (pA1[3] - pA0[3]);
-            b.x = pB0[2] + u * (pB1[2] - pB0[2]);
-            b.y = pB0[3] + u * (pB1[3] - pB0[3]);
-            f32 segLen = (f32)fn_8002F234((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
+            f32 u = (outerRem + (f32)i * *arg3) / total;
+            a = PickupVec2::Lerp(values->pts[idx0], values->pts[idx1], u);
+            b = PickupVec2::Lerp(values->pts[idx3], values->pts[idx2], u);
+            f32 segLen = PickupVec2::Dist(a, b);
             s32 innerCount = 1;
             {
                 s32 tmp = (s32)(segLen / *arg3);
@@ -1296,8 +1283,7 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
             f32 innerStart = 0.5f * (segLen - (f32)innerCount * *arg3);
             for (j = 0; j <= innerCount; j++) {
                 f32 v = (innerStart + (f32)j * *arg3) / segLen;
-                p.x = a.x + v * (b.x - a.x);
-                p.y = a.y + v * (b.y - a.y);
+                p = PickupVec2::Lerp(a, b, v);
                 s32 selVal = selector(j, i, innerCount, outerCount);
                 DummyRecord *rec = &arg2->records[arg2->recordCount++];
                 rec->obj = 0;
@@ -1307,27 +1293,35 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
                 rec->z = p.y;
                 rec->hit = 0.0f;
                 fn_801E9E30(0, &rec->x);
-                rec->y = rec->y + rec->obj->f18 + rec->hit;
+                {
+                    f32 liftedY = rec->y + rec->obj->f18;
+                    rec->y = liftedY + rec->hit;
+                }
                 rec->flag = 0;
                 fn_801EA1E0(&rec->y, 1, rec->x, rec->z);
                 (*(s32 *)((u8 *)fn_80167874(selVal) + 0x1C))++;
                 if (arg2->flag1E158 != 0) {
-                    arg2->entries[arg2->entryCount - 1].recordCount++;
+                    s32 lastIdx = arg2->entryCount - 1;
+                    (*(s32 *)((u8 *)arg2->entries + lastIdx * 0x20 + 0x18))++;
                 } else {
-                    if (arg2->entryCount == 0 || arg2->entries[arg2->entryCount - 1].byte1C != 0) {
+                    s32 count = arg2->entryCount;
+                    if (count == 0 || ((u8 *)arg2->entries + (count - 1) * 0x20)[0x1C] != 0) {
                         DummyEntry *newEntry = &arg2->entries[arg2->entryCount++];
                         newEntry->byte1C = 0;
                         newEntry->recordStart = arg2->recordCount - 1;
                         newEntry->recordCount = 0;
                         newEntry->byte1D = 0;
                     }
-                    arg2->entries[arg2->entryCount - 1].recordCount++;
+                    {
+                        s32 lastIdx = arg2->entryCount - 1;
+                        (*(s32 *)((u8 *)arg2->entries + lastIdx * 0x20 + 0x18))++;
+                    }
                 }
             }
         }
     }
     arg2->flag1E158 = 0;
-    fn_80128658(values);
+    fn_80128658((s32 *)values);
     return 1;
 }
 #pragma cplusplus reset
