@@ -811,7 +811,6 @@ extern "C" char lbl_8033837C[];
 extern "C" int lbl_80333918[];
 #pragma push
 #pragma processor 750
-#pragma scheduling 603
 extern "C" void fn_801D4294(void *arg0, void *arg1) {
     unsigned char *self = (unsigned char *)arg0;
     const unsigned char *src = (const unsigned char *)arg1;
