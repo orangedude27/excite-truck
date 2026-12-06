@@ -23658,7 +23658,7 @@ extern "C" void initAuxAReverb(void *arg0) {
     if (systemNotify != 0) systemNotify(0, 0);
     *(s16 *)(self + 0x5D8) = TRKGetCCMask1();
     *(s16 *)(self + 0x5DA) = TRKGetCCMask2();
-    *(s16 *)(self + 0x5DC) = fn_80031C84();
+    *(s16 *)(self + 0x5DC) = TRKGetCCMask3();
     AXFXGetHooks((void *)(self + 0x5E0), (void *)(self + 0x5E4));
     AXGetAuxACallback(self + 0x748, self + 0x74C);
     /* the reverb's delay lines come from the game's sound allocator */
