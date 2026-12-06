@@ -16,7 +16,7 @@ extern char lbl_80335B28[], lbl_80335B3C[];
 extern u8 lbl_8055E674;
 extern u8 lbl_8055E698;
 extern s32 lbl_8055E69C;
-extern s32 lbl_8055E67C;
+extern s32 sPcarSlotCount;
 extern s32 sRaceActiveFlag;
 extern u8 sArenaEventEnabled;
 extern u8 lbl_8055E692;
@@ -879,7 +879,7 @@ extern "C" void fn_801B15A8(s32 arg0, f32 farg0) {
 
                         if (*(s32 *)((u8 *)*(void **)(state + 0x5C) + 0x10) == 0x50434152) {
                             lbl_8055E69C += 1;
-                            if (lbl_8055E69C == lbl_8055E67C) {
+                            if (lbl_8055E69C == sPcarSlotCount) {
                                 s32 offset, i;
                                 Abend_Log(lbl_80335B04);
                                 for (i = 0, offset = 0; i < (s32)sDeitySlotCount; i++, offset += 0x80) {
@@ -938,7 +938,7 @@ extern "C" void initDeitySlot(void *self, s32 index, s32 data) {
     value = ((Manager *)obj)->getSecond(index);
     ((Target *)*(void**)((u8*)self + 0x3C))->set(value);
     if ((u32)(*(u32*)((u8*)data + 0x10) + 0xAFBD0000U) == 0x4152U) {
-        lbl_8055E67C += 1;
+        sPcarSlotCount += 1;
     }
 }
 #pragma use_lmw_stmw reset
@@ -1304,7 +1304,7 @@ extern "C" void fn_801B1B30(void *arg0) {
     if (((H *)object)->f55() != 0) {
         fn_801B14E4(arg0);
     }
-    if (((s32) lbl_8055E67C > 1) && ((u32) (M2C_FIELD(((G *)arg0)->f8(), s32 *, 0x10) + 0xAFBD0000) == 0x4152U)) {
+    if (((s32) sPcarSlotCount > 1) && ((u32) (M2C_FIELD(((G *)arg0)->f8(), s32 *, 0x10) + 0xAFBD0000) == 0x4152U)) {
         var_f31 = lbl_805625BC;
         var_r27 = 0;
         var_r29_2 = 0;
@@ -1399,7 +1399,7 @@ extern "C" void fn_801B2024(void *arg0) {
     sArenaEventEnabled = (flags >> 9) & 1;
     itemCount = *fn_801769D8(modeIndex);
     sDeitySlotCount = (void *)itemCount;
-    lbl_8055E67C = 0;
+    sPcarSlotCount = 0;
     poolMemory = operatorNewArray((itemCount << 7) + 0x10, resourceBase + 0x130);
     sDeitySlotTable =
         ((void *(*)(s32, void *(*)(void *), void (*)(void), s32, s32))fn_8002F37C)(
@@ -1859,7 +1859,7 @@ void fn_801B2C6C(void) {
 #pragma opt_propagation off
 s32 fn_801B2C70(void *outTable) {
     /* Build the competitor-result table: zero it, copy the deity-slot count and key
-       scalars into the header, derive the sign byte of (lbl_8055E69C - lbl_8055E67C)
+       scalars into the header, derive the sign byte of (lbl_8055E69C - sPcarSlotCount)
        with an XOR/borrow trick, then fill one 0x14-byte entry per deity slot from
        the 0x80-byte slot table. */
     s32 xorDiff;
@@ -1879,12 +1879,12 @@ s32 fn_801B2C70(void *outTable) {
     s32 i;
     memset(outTable, 0, 0xB0);
     *(s32 *)outTable = (s32)sDeitySlotCount;
-    *(s32 *)((u8 *)outTable + 4) = lbl_8055E67C;
+    *(s32 *)((u8 *)outTable + 4) = sPcarSlotCount;
     zero = 0;
     *(u8 *)((u8 *)outTable + 0xC) = zero;
     *(u8 *)((u8 *)outTable + 0xD) = lbl_8055E698;
     xorDiff = (unsigned)lbl_8055E69C;
-    compareValue = lbl_8055E67C;
+    compareValue = sPcarSlotCount;
     xorDiff = compareValue ^ xorDiff;
     signBits = xorDiff >> 1;
     borrowMask = xorDiff & compareValue;
