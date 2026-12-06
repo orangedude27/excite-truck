@@ -2314,7 +2314,7 @@ extern "C" char lbl_8032CA58[];
 #pragma push
 #pragma scheduling invalid_target
 /* When one axis delta is in range and the other is out of range, looks up "missed_start"/"missed_end" items and reports squared magnitude. */
-extern "C" void fn_80140614(void *obj, void *unused, void *boundsPtr) {
+extern "C" void checkMissedZoneWindow(void *obj, void *unused, void *boundsPtr) {
     class Item {
     public:
         virtual void d0();
@@ -2480,7 +2480,7 @@ extern "C" void drawZoneHudPlayer(void *hud, int playerIndex) {
         fn_8013F918(hud, (void *)playerIndex, playerRecord);
         fn_8014052C(hud, playerIndex, (unsigned char *)playerRecord);
         updateQueuedStringItem(hud, (void *)playerIndex, playerRecord);
-        fn_80140614(hud, (void *)playerIndex, playerRecord);
+        checkMissedZoneWindow(hud, (void *)playerIndex, playerRecord);
         if (lbl_8055E1BC != 0) {
             scene = *(void **)((char *)hud + 0x54);
             effect = ((VObj *)scene)->check(lbl_8032CA64);
