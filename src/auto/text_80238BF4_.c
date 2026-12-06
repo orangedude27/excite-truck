@@ -70,107 +70,71 @@ static inline s32 clampHigh_80238BF4(s32 v) {
     if (v < 0xFF) return v;
     return 0xFF;
 }
-#pragma scheduling invalid_target
-void fn_80238BF4(void *arg0, u8 *arg1) {
-    struct LocalFrame {
-        u16 indices3[3];
-        u8 pad06[2];
-        u16 indices6[6];
-        u8 pad14[4];
-        volatile f32 points[12];
-        u8 pad48[8];
-        f32 outputs[24];
-    } __attribute__((aligned(16))) frame;
+void fn_80238BF4(const void *arg0, const u8 *arg1) {
+    f32 outputs[24] __attribute__((aligned(16)));
+    f32 points[4][3];
     u16 entryIndex = *(u16 *)arg1;
     u16 colorIndex = *(u16 *)(arg1 + 2);
     u8 *record;
     u8 *color;
-    u32 packed;
+    u32 srcColor;
+    u32 dstColor;
     s32 pointOffset;
     s32 recordOffset;
     s32 count;
     s32 c0, c1, c2, c3;
     s32 state;
-    record = *(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x1C) + entryIndex * 0x28;
-    color = *(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x20) + colorIndex * 8;
+
+    record = *(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x1C) + (*(u16 *)arg1 * 0x28);
+    color = *(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x20) + (*(u16 *)(arg1 + 2) * 8);
     pointOffset = 0;
     recordOffset = 0;
     count = 0;
-    while (count < record[2]) {
+    for (count = 0; count < record[2]; count++) {
         u8 *vertex = record + recordOffset;
-        f32 xScale = *(f32 *)(arg1 + 4);
         f32 x = *(f32 *)(vertex + 8);
-        volatile f32 *dest = (volatile f32 *)((u8 *)frame.points + pointOffset);
         f32 y = *(f32 *)(vertex + 0xC);
-        f32 yScale;
-        f32 xAdd;
-        f32 xx;
-        f32 yy;
-        f32 xy;
-        f32 yAdd;
-        f32 yx;
-        f32 xOrigin;
-        f32 yOrigin;
-        count++;
-        yScale = *(f32 *)(arg1 + 8);
-        xAdd = *(f32 *)(arg1 + 0xC);
-        xx = x * xScale;
-        yy = x * yScale;
         recordOffset += 8;
-        xy = y * xAdd;
-        yAdd = *(f32 *)(arg1 + 0x10);
-        yx = y * yAdd;
-        xx += xy;
-        xOrigin = *(f32 *)(arg1 + 0x14);
-        yy += yx;
-        yOrigin = *(f32 *)(arg1 + 0x18);
-        dest[0] = xOrigin + xx;
-        dest[1] = yOrigin + yy;
-        dest[2] = lbl_80563720;
-        dest[0] = dest[0] - lbl_80563724;
-        pointOffset += 0xC;
-        dest[1] = -(dest[1] - lbl_80563728);
+        points[count][0] = *(f32 *)(arg1 + 0x14) + (x * *(f32 *)(arg1 + 4) + y * *(f32 *)(arg1 + 0xC));
+        points[count][1] = *(f32 *)(arg1 + 0x18) + (x * *(f32 *)(arg1 + 8) + y * *(f32 *)(arg1 + 0x10));
+        points[count][2] = 0.0f;
+        points[count][0] = points[count][0] - 320.0f;
+        points[count][1] = -(points[count][1] - 240.0f);
     }
-    packed = *(u32 *)(record + 4);
-    c0 = ((s8)color[7] * 2) + (((s8)color[3] * (s32)((((packed >> 24) & 0xFF) * 2))) / 255);
-    if (c0 > 0) ; else c0 = 0;
-    if (c0 < 0xFF) ; else c0 = 0xFF;
-    c1 = ((s8)color[4] * 2) + (((s8)color[0] * (s32)((((packed >> 16) & 0xFF) * 2))) / 255);
-    if (c1 > 0) ; else c1 = 0;
-    if (c1 < 0xFF) ; else c1 = 0xFF;
-    c2 = ((s8)color[5] * 2) + (((s8)color[1] * (s32)((((packed >> 8) & 0xFF) * 2))) / 255);
-    if (c2 > 0) ; else c2 = 0;
-    if (c2 < 0xFF) ; else c2 = 0xFF;
-    c3 = ((s8)color[6] * 2) + (((s8)color[2] * (s32)((((packed) & 0xFF) * 2))) / 255);
-    if (c3 > 0) ; else c3 = 0;
-    if (c3 < 0xFF) ; else c3 = 0xFF;
-    packed = ((u32)c0 << 24) | ((u32)(u8)c1 << 16) | ((u32)(u8)c2 << 8) | (u32)(u8)c3;
+
+    srcColor = *(u32 *)(record + 4);
+    {
+        u32 a = (srcColor >> 24) & 0xFF;
+        u32 r = (srcColor >> 16) & 0xFF;
+        u32 g = (srcColor >> 8) & 0xFF;
+        u32 b = srcColor & 0xFF;
+        c0 = clampHigh_80238BF4(clampLow_80238BF4(((s8)color[7] * 2) + (((s8)color[3] * (s32)(a * 2)) / 255)));
+        c1 = clampHigh_80238BF4(clampLow_80238BF4(((s8)color[4] * 2) + (((s8)color[0] * (s32)(r * 2)) / 255)));
+        c2 = clampHigh_80238BF4(clampLow_80238BF4(((s8)color[5] * 2) + (((s8)color[1] * (s32)(g * 2)) / 255)));
+        c3 = clampHigh_80238BF4(clampLow_80238BF4(((s8)color[6] * 2) + (((s8)color[2] * (s32)(b * 2)) / 255)));
+    }
+
+    dstColor = ((u32)c0 << 24) | ((u32)(u8)c1 << 16) | ((u32)(u8)c2 << 8) | (u32)(u8)c3;
     state = (s32)getCurrentUIContext();
-    fillVertex(&frame.outputs[0], (s32)packed, frame.points[0], frame.points[1], lbl_80563720, lbl_80563720, lbl_80563720);
-    fillVertex(&frame.outputs[6], (s32)packed, frame.points[3], frame.points[4], lbl_80563720, lbl_8056372C, lbl_80563720);
-    fillVertex(&frame.outputs[12], (s32)packed, frame.points[6], frame.points[7], lbl_80563720, lbl_80563720, lbl_8056372C);
+    fillVertex(&outputs[0], (s32)dstColor, points[0][0], points[0][1], 0.0f, 0.0f, 0.0f);
+    fillVertex(&outputs[6], (s32)dstColor, points[1][0], points[1][1], 0.0f, 1.0f, 0.0f);
+    fillVertex(&outputs[12], (s32)dstColor, points[2][0], points[2][1], 0.0f, 0.0f, 1.0f);
     if (record[2] == 4) {
-        fillVertex(&frame.outputs[18], (s32)packed, frame.points[9], frame.points[10], lbl_80563720, lbl_8056372C, lbl_8056372C);
+        fillVertex(&outputs[18], (s32)dstColor, points[3][0], points[3][1], 0.0f, 1.0f, 1.0f);
     }
-    frame.indices3[0] = lbl_80563718;
-    frame.indices3[1] = lbl_8056371A;
-    frame.indices3[2] = lbl_8056371C;
-    frame.indices6[0] = lbl_802FA030[0];
-    frame.indices6[1] = lbl_802FA030[1];
-    frame.indices6[2] = lbl_802FA030[2];
-    frame.indices6[3] = lbl_802FA030[3];
-    frame.indices6[4] = lbl_802FA030[4];
-    frame.indices6[5] = lbl_802FA030[5];
-    fn_802C8B98(*(s32 *)(*(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x18) + (*(u16 *)record * 0x14)), state,
-                lbl_80563718, lbl_802FA030[5], lbl_802FA030[4], lbl_802FA030[3],
-                lbl_802FA030[2], lbl_802FA030[1]);
-    if (record[2] == 4) {
-        DrawList_SubmitTriangles(&frame.outputs[0], 4, &frame.indices6[0], 6);
-    } else {
-        DrawList_SubmitTriangles(&frame.outputs[0], 3, &frame.indices3[0], 3);
+    {
+        u16 indices6[6] = { 0, 1, 3, 0, 3, 2 };
+        u16 indices3[3] = { 0, 1, 2 };
+        ((void (*)(s32, s32))fn_802C8B98)(*(s32 *)(*(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x18) + (*(u16 *)record * 0x14)), state);
+        if (record[2] == 4) {
+            DrawList_SubmitTriangles(&outputs[0], 4, indices6, 6);
+        } else {
+            DrawList_SubmitTriangles(&outputs[0], 3, indices3, 3);
+        }
     }
     DrawList_RestoreNormalMode();
 }
+#pragma scheduling invalid_target
 void fn_80238FCC(u32 arg0, u32 arg1) {
     u8 *data = *(u8 **)((u8 *)arg0 + 0x14);
     s32 stride = *(s32 *)(data + 4);
