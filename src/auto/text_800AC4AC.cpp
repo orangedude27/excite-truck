@@ -11942,7 +11942,7 @@ extern "C" s32 fn_800B5B94(void *, s32);
  * every file and directory and the device itself, and a pending mount
  * (VF_VOL_MOUNT_PENDING) is then either done (fn_800B5988) or, with no media
  * in the drive, dropped.  A mounted file system is finally closed by
- * fn_800B5B94, which open files or directories hold off unless arg1 bit 0
+ * unmountVolume, which open files or directories hold off unless arg1 bit 0
  * forces them away.  Returns 0, the error, or 1 when an error happened while
  * forcing; the instance and the volume both keep the last error.
  */
