@@ -20,7 +20,7 @@ typedef struct {
 } LocaleData;
 
 extern char lbl_80423040[];
-extern char lbl_8032B028[];
+extern char messageStrings[];
 __declspec(section ".sdata") extern char lbl_80559A5C[];
 __declspec(section ".sdata") extern char lbl_80559A64[];
 __declspec(section ".sdata") extern char lbl_80559A6C[];
@@ -98,7 +98,7 @@ void refreshMessageCache(void *arg0)
   char *srcBase;
   char *dstBase;
   srcBase = lbl_80423040 + 0x10000;
-  dstBase = lbl_8032B028;
+  dstBase = messageStrings;
   {
     int *e = (int *) ((lbl_80423040 + 0x10000) - 0x3C18);
     if (((unsigned int) e[2]) != ((unsigned int) cacheGeneration))
@@ -832,7 +832,7 @@ extern void Abend_Log(const char *, ...);
 extern void refreshMessageCache(void *);
 extern void bumpCacheGeneration(void);
 extern void *memcpy(void *, const void *, unsigned int);
-extern char lbl_8032B028[];
+extern char messageStrings[];
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 /* Load language resource for the specified language index (0 or 1). */
@@ -841,7 +841,7 @@ void loadLanguageResource(int langIndex) {
     unsigned int status;
     void *out;
     char *data;
-    char *strings = lbl_8032B028;
+    char *strings = messageStrings;
     char *path;
     void *buffer;
     if (langIndex < 0)
