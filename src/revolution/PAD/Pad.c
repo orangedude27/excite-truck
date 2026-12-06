@@ -80,7 +80,7 @@ u32 sProbeDoneMask;
 u32 sRecalibrateMask;
 u32 sProbeQueueMask;
 u32 sPollChanMask;
-u32 lbl_8055DB18[2];
+u32 sPadInitDone[2];
 
 #define PAD_ORIGIN(chan) ((PADStatus*)(lbl_8038F080 + (chan) * 12))
 
@@ -306,7 +306,7 @@ BOOL fn_800568C4(u32 chanMask) {
 BOOL fn_800569D0(void) {
     s64 time;
     u32 id;
-    if (lbl_8055DB18[0]) {
+    if (sPadInitDone[0]) {
         return TRUE;
     }
     OSRegisterVersion(lbl_80558F70);
@@ -329,7 +329,7 @@ BOOL fn_800569D0(void) {
         }
         sPadSpec = spec;
     }
-    lbl_8055DB18[0] = TRUE;
+    sPadInitDone[0] = TRUE;
     if (lbl_8055DB2C) {
         time = OSGetTime();
         *(u16*)0x800030E0 = ((time & 0xFFFFLL) + ((time >> 16) & 0xFFFFLL) + ((time >> 32) & 0xFFFFLL) + ((time >> 48) & 0xFFFFLL)) & 0x3FFF;
