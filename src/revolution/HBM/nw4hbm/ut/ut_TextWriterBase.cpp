@@ -42,6 +42,7 @@ template <typename charT> f32 TextWriterBase<charT>::GetLineHeight() const {
     return mLineSpace + linefeed * GetScaleV();
 }
 
+// Sets the writer's line spacing used when laying out lines.
 template <typename charT> void TextWriterBase<charT>::SetLineSpace(f32 lineSpace) {
     NW4HBMAssertPointerValid_Line(this, 261);
     mLineSpace = lineSpace;
