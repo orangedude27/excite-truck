@@ -2553,7 +2553,7 @@ struct StageVec {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(8)
-#pragma opt_propagation on
+#pragma opt_propagation off
 #pragma opt_common_subs on
 #pragma scheduling on
 extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
@@ -2596,10 +2596,9 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
     fn_80141558(((u8 *) arg0) + 0x280, (s32) st.buf, st.idx, *((s32 *) (((u8 *) arg0) + 0x288)));
     st.idx = 0;
   }
-  RingBuf8013D2C4 *rb = (RingBuf8013D2C4 *)(((u8 *)arg0) + 0xC0);
-  for (i = 0; rb->peek(i) != 0; i++)
+  for (i = 0; ((RingBuf8013D2C4 *)(((u8 *)arg0) + 0xC0))->peek(i) != 0; i++)
   {
-    fn_80140B98(arg0, *(void **)(rb->peek(i) + 8), 4);
+    fn_80140B98(arg0, *(void **)(((RingBuf8013D2C4 *)(((u8 *)arg0) + 0xC0))->peek(i) + 8), 4);
   }
 }
 #pragma pop
