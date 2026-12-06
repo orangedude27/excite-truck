@@ -67,7 +67,7 @@ extern s32 lbl_804B32B8[];
 struct FxSpawn {
     f32 spawnTime;                  /* +0x00 game time the effect started */
     struct { s32 x, y, z; } pos;    /* +0x04 world position, as 3 f32 */
-    void *sequence;                 /* +0x10 FXSequence to play (lbl_8055F700) */
+    void *sequence;                 /* +0x10 FXSequence to play (explosionSequence) */
 };
 struct FxSpawnQueue {
     struct FxSpawn spawn[0x10];     /* +0x000 instances, packed from the front */
@@ -175,7 +175,7 @@ extern void fn_8028C938(s32);
 
 extern void fn_80288A70(void *, f32 *, f32);
 extern void fn_8028AA6C(void *, s32, f32);
-extern s32 lbl_8055F700;
+extern s32 explosionSequence;
 extern f32 lbl_8056434C;
 
 extern s32 fn_80128668(void);
@@ -190,7 +190,7 @@ void initEffectResources(void) {
        explosion sequence) and register effect callbacks. */
     extern char lbl_8055C8A0;
     extern s32 lbl_804B32B8[];
-    extern s32 shortSparkSystem, longSparkSystem, glassShardSystem, lbl_8055F700;
+    extern s32 shortSparkSystem, longSparkSystem, glassShardSystem, explosionSequence;
     extern f32 lbl_80564328, lbl_8056432C;
     extern void *operatorNew(s32, void *);
     extern void *createSparkSystem(void *, s32, f32);
@@ -217,7 +217,7 @@ void initEffectResources(void) {
     glassShardSystem = (s32)handle;
     effectEmitter = createChunk(1, &lbl_8055C8A0, 0, 0);
     handle = createFXSequence("expseq.val");
-    *(volatile s32 *)&lbl_8055F700 = (s32)handle;
+    *(volatile s32 *)&explosionSequence = (s32)handle;
     *(volatile s32 *)&lbl_804B32B8[0x50] = 0;
     initTerrainChunks(handle);
     fn_8028B3CC();
@@ -255,8 +255,8 @@ extern "C" void fn_8028A784(void) {
     fn_801EF024((void *)fn_8028B93C);
     fn_8028B4CC();
     fn_8028AD78();
-    if (lbl_8055F700) fn_802976DC(lbl_8055F700);
-    lbl_8055F700 = 0;
+    if (explosionSequence) fn_802976DC(explosionSequence);
+    explosionSequence = 0;
     object = effectEmitter;
     if (object) ((Obj *)object)->v0(1);
     effectEmitter = 0;
@@ -865,7 +865,7 @@ s32 fn_8028BA44(void *arg0) {
     locals.sp10 = 0.0f;
     ((void (*)(void *, f32 *, f32))fn_80288A70)(arg0, &locals.sp8, *(f32 *)((u8 *)arg0 + 0xC));
     val = *(f32 *)((u8 *)arg0 + 0xC);
-    gval = lbl_8055F700;
+    gval = explosionSequence;
     fn_8028AA6C(arg0, gval, val);
     return 0x14;
 }
