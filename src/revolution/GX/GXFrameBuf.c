@@ -114,7 +114,7 @@ void GXSetDispCopyDst(u16 wd, u16 ht)
     SET_REG_FIELD(__GXData->cpDispStride, 8, 24, 0x4D);
 }
 
-void GXSetTexCopyDst(u16 wd, u16 ht, GXTexFmt fmt, GXBool mipmap)
+/* GX: set the texture-copy destination format/size, deriving tile counts, stride and cpTex fields for the CP texture copy. */ void GXSetTexCopyDst(u16 wd, u16 ht, GXTexFmt fmt, GXBool mipmap)
 {
     u32 rowTiles;
     u32 colTiles;
