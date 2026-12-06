@@ -6771,15 +6771,17 @@ extern "C" s32 VFiPFFAT_GetClusterSpecified(void *fileInfo, u32 startCluster, u3
 }
 
 extern "C" s32 followFileClusterChain(void *, s32, s32, s32, u32 *, s32 *);
-static inline s32 fn_800AE3A8FindCluster(void *arg0, s32 arg1, s32 arg2, u32 *arg3) {
-    u32 sp8;
-    s32 spC;
-    s32 res;
-    *arg3 = (u32)-1;
-    res = followFileClusterChain(arg0, arg1, 2, arg2, &sp8, &spC);
-    if (res != 0) return res;
-    if (sp8 >= 2 && sp8 < *(u32 *)(*(u8 **)((u8 *)arg0 + 0x34) + 0x34) + 2)
-        *arg3 = sp8;
+/* Looks up the file's cluster at a chain index via followFileClusterChain and
+ * range-checks it; out-of-range results report no cluster (-1). */
+static inline s32 findFileClusterAtIndex(void *fileInfo, s32 startCluster, s32 clusterIndex, u32 *outCluster) {
+    u32 foundCluster;
+    s32 foundCount;
+    s32 result;
+    *outCluster = (u32)-1;
+    result = followFileClusterChain(fileInfo, startCluster, VF_FAT_FIRST_CLUSTER, clusterIndex, &foundCluster, &foundCount);
+    if (result != 0) return result;
+    if (foundCluster >= VF_FAT_FIRST_CLUSTER && foundCluster < VF_VOL_CLUSTER_COUNT(*(u8 **)((u8 *)fileInfo + 0x34)) + VF_FAT_FIRST_CLUSTER)
+        *outCluster = foundCluster;
     return 0;
 }
 /* Resolve a cluster in a FAT chain for the given index and update the file's
@@ -6799,7 +6801,7 @@ extern "C" s32 VFiPFFAT_GetClusterSpecifiedMode2(void *fileInfo, s32 startCluste
         }
         *state = *(u32 *)(fatInfo + 0x10);
     }
-    result = fn_800AE3A8FindCluster(fileInfo, startCluster, clusterIndex, outCluster);
+    result = findFileClusterAtIndex(fileInfo, startCluster, clusterIndex, outCluster);
     if (result != 0) return result;
     if (*outCluster == (u32)-1) return 0;
     cache[2] = *(u32 *)fileInfo;
@@ -18468,10 +18470,10 @@ extern "C" void fn_800C3574(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4
 #pragma use_lmw_stmw on
 extern "C" void fn_800C3960(s32 *tbl, s32 *coef, u32 idx, s16 *out, u32 mask, s32 flag)
 {
-  short c1 = coef[1];
   s32 *tbl2 = tbl + 0x10;
   u32 i = idx;
   s32 c0 = coef[0];
+  short c1 = coef[1];
   s32 d0 = coef[0x11];
   s32 c2 = coef[2];
   s32 c3 = coef[3];
@@ -18524,16 +18526,16 @@ extern "C" void fn_800C3960(s32 *tbl, s32 *coef, u32 idx, s16 *out, u32 mask, s3
   s32 a;
   s32 b;
   sumA += ((s64) a0) * c0;
-  sumA += ((s64) a1) * c1;
   sumB += ((s64) b0) * d0;
+  sumB += ((s64) b1) * d1;
+  sumA += ((s64) a1) * c1;
   sumA += ((s64) a2) * c2;
   sumA += ((s64) a3) * c3;
-  sumB += ((s64) b1) * d1;
   sumA += ((s64) a4) * c4;
-  sumA += ((s64) a5) * c5;
-  sumB += ((s64) b2) * d2;
+  b = ((s64) a5) * c5; sumA += b;
   sumA += ((s64) a6) * c6;
   sumA += ((s64) a7) * c7;
+  sumB += ((s64) b2) * d2;
   sumB += ((s64) b3) * d3;
   sumA += ((s64) a8) * c8;
   sumA += ((s64) a9) * c9;
@@ -18541,9 +18543,9 @@ extern "C" void fn_800C3960(s32 *tbl, s32 *coef, u32 idx, s16 *out, u32 mask, s3
   sumA += ((s64) a10) * c10;
   sumA += ((s64) a11) * c11;
   sumB += ((s64) b5) * d5;
+  sumB += ((s64) b6) * d6;
   sumA += ((s64) a12) * c12;
   sumA += ((s64) a13) * c13;
-  sumB += ((s64) b6) * d6;
   sumA += ((s64) a14) * c14;
   sumA += ((s64) a15) * c15;
   sumB += ((s64) b7) * d7;
