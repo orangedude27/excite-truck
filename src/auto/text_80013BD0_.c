@@ -196,6 +196,21 @@ void fn_80013EAC(s32 screen, s32 count, s32 arg2) {
     fn_80013BD0(obj, value, arg2, 0);
 }
 
+#pragma cplusplus on
+class Layout_80013EDC {
+public:
+  virtual void *m08(void *);
+  virtual void *m0C(void *);
+  virtual void *m10(void *);
+  virtual void *m14(void *);
+};
+#pragma cplusplus reset
+
+typedef struct { f32 x, y; } Pos2_80013EDC;
+typedef struct { s32 a; Pos2_80013EDC pos; s32 d; f32 e; f32 f; s32 g; } Rec7_80013EDC;
+typedef struct { s32 a; Pos2_80013EDC pos; s32 d; f32 e; s32 f; s32 g; s32 h; } Rec8_80013EDC;
+#define CP8_80013EDC(R, q) do { (R).a = (q)->a; (R).pos = (q)->pos; (R).d = (q)->d; (R).e = (q)->e; (R).f = (q)->f; (R).g = (q)->g; (R).h = (q)->h; } while (0)
+
 #pragma push
 #pragma processor 750
 #pragma dont_inline on
