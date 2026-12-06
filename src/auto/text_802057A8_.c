@@ -48,7 +48,7 @@ void drawSplitScreenVertex(int arg0, int arg1, float arg2, float arg3, float arg
         arg0, arg1, coords[0], coords[1], coords[2], arg4, arg5);
 }
 /* Initializes/configures a set of 8 parameter entries via drawSplitScreenVertex using constant float globals (-1, 0, 1, 0.005, 0.995), bracketed by setup/teardown calls to fn_802C8CBC/DBC/E48/D74. */
-void drawSplitScreenDivider(void) {
+/* Split-screen divider: emit the eight vertices along the left (-1.0) and right (+1.0) viewport edges (y = 0.0, 0.005, 0.995, 1.0) that frame the divider between the two halves of the screen. */ void drawSplitScreenDivider(void) {
     fn_802C8CBC(-1);
     beginDrawListPass(0x20);
     drawSplitScreenVertex(-1, 0, lbl_80563194, lbl_805631A8, lbl_805631A8, lbl_805631A8);
