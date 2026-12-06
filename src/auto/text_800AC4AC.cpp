@@ -17222,116 +17222,121 @@ struct Fn800C08A8Context { u8 pad[0xC]; u32 bitIndex; s32 limit; };
 extern "C" u8 lbl_8031C2E0[];
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void fn_800C08A8(void *arg0, s32 arg1, s32 arg2, s16 *arg3, s32 arg4, s32 arg5, s16 *arg6) {
-    register s16 var_r0, var_r29, var_r30, var_r31;
-    register s32 temp_r26_2, temp_r27, shift;
-    s32 tmp_r3;
-    register u32 temp_r26, temp_r28, temp_r0, var_ctr, var_ctr_2, var_r3_2;
-    register s32 temp_r27_2;
-    register s32 var_r7;
-    register s16 *var_r12, *var_r5;
-
-    var_r7 = arg4;
-    var_r12 = arg3 + var_r7;
-    var_ctr = (u32)((arg1 + 3) - var_r7) >> 2U;
-    for (; var_ctr != 0; --var_ctr) {
-            if (var_r7 >= arg1) break;
-            temp_r26 = M2C_FIELD(arg0, u32 *, 0xC);
-            temp_r28 = temp_r26 + 6;
-            temp_r27 = 0x10 - (temp_r26 & 7);
-            M2C_FIELD(arg0, u32 *, 0xC) = temp_r28;
-            temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
-            temp_r26 = ((const u8 *)arg2)[temp_r26_2];
-            temp_r26_2 = (temp_r26_2 + 1) & 0x1FFF;
-            temp_r27_2 = ((const u8 *)arg2)[temp_r26_2];
-            temp_r26 = (temp_r26 << 8) | temp_r27_2;
-            temp_r26 = temp_r26 & lbl_802F3F54[temp_r27];
-            temp_r0 = (temp_r26 >> (temp_r27 - 6)) & 0xFFFF;
-            temp_r27_2 = lbl_8031C2E0[temp_r0];
-            var_r0 = (s16)((temp_r27_2 >> 3U) & 1);
-            temp_r26 = temp_r28 - (temp_r27_2 >> 4);
-            var_r29 = (s16)((temp_r27_2 >> 2U) & 1);
-            var_r30 = (s16)((temp_r27_2 >> 1U) & 1);
-            var_r31 = (s16)(temp_r27_2 & 1);
-            M2C_FIELD(arg0, u32 *, 0xC) = temp_r26;
-            if (var_r0 != 0) {
-                temp_r28 = temp_r26 + 1;
-                M2C_FIELD(arg0, u32 *, 0xC) = temp_r28;
-                shift = 8 - (temp_r26 & 7);
-                shift -= 1;
-                temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
-                if (((s32)((const u8 *)arg2)[temp_r26_2] >> shift) & 1) var_r0 = -var_r0;
-            }
-            if (var_r31 != 0) {
-                temp_r26 = M2C_FIELD(arg0, u32 *, 0xC);
-                temp_r28 = temp_r26 + 1;
-                M2C_FIELD(arg0, u32 *, 0xC) = temp_r28;
-                shift = 8 - (temp_r26 & 7);
-                shift -= 1;
-                temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
-                if (((s32)((const u8 *)arg2)[temp_r26_2] >> shift) & 1) var_r31 = -var_r31;
-            }
-            if (var_r30 != 0) {
-                temp_r26 = M2C_FIELD(arg0, u32 *, 0xC);
-                temp_r28 = temp_r26 + 1;
-                M2C_FIELD(arg0, u32 *, 0xC) = temp_r28;
-                shift = 8 - (temp_r26 & 7);
-                shift -= 1;
-                temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
-                if (((s32)((const u8 *)arg2)[temp_r26_2] >> shift) & 1) var_r30 = -var_r30;
-            }
-            if (var_r29 != 0) {
-                temp_r26 = M2C_FIELD(arg0, u32 *, 0xC);
-                temp_r28 = temp_r26 + 1;
-                M2C_FIELD(arg0, u32 *, 0xC) = temp_r28;
-                shift = 8 - (temp_r26 & 7);
-                shift -= 1;
-                temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
-                if (((s32)((const u8 *)arg2)[temp_r26_2] >> shift) & 1) var_r29 = -var_r29;
-            }
-            var_r12[0] = var_r0; var_r12[1] = var_r31;
-            var_r12[2] = var_r30; var_r12[3] = var_r29;
-            if ((s32)M2C_FIELD(arg0, u32 *, 0xC) > M2C_FIELD(arg0, s32 *, 0x10)) {
-                if (arg5 == 1 && *arg6 == 0) *arg6 = (s16)var_r7;
-                tmp_r3 = (s32)(arg1 + 3);
-                var_r5 = arg3 + var_r7;
-                tmp_r3 -= var_r7;
-                var_r3_2 = (u32)tmp_r3 >> 2;
-                if (var_r7 < arg1) {
-                    temp_r0 = var_r3_2 >> 3U;
-                    var_ctr_2 = temp_r0;
-                    var_r5[0] = 0;
-                    if (temp_r0 != 0) {
-                        do {
-                            var_r5[0]=0; var_r5[1]=0; var_r5[2]=0; var_r5[3]=0;
-                            var_r5[4]=0; var_r5[5]=0; var_r5[6]=0; var_r5[7]=0;
-                            var_r5[8]=0; var_r5[9]=0; var_r5[10]=0; var_r5[11]=0;
-                            var_r5[12]=0; var_r5[13]=0; var_r5[14]=0; var_r5[15]=0;
-                            var_r5[16]=0; var_r5[17]=0; var_r5[18]=0; var_r5[19]=0;
-                            var_r5[20]=0; var_r5[21]=0; var_r5[22]=0; var_r5[23]=0;
-                            var_r5[24]=0; var_r5[25]=0; var_r5[26]=0; var_r5[27]=0;
-                            var_r5[28]=0; var_r5[29]=0; var_r5[30]=0; var_r5[31]=0;
-                            var_r5 += 32; var_ctr_2 -= 1;
-                        } while (var_ctr_2 != 0);
-                        var_r3_2 &= 7;
-                        if (var_r3_2 == 0) {
-                            return;
-                        }
-                        goto block_21;
-                    } else {
-block_21:
-                        var_ctr_2 = var_r3_2;
-                        do {
-                            var_r5[0]=0; var_r5[1]=0; var_r5[2]=0; var_r5[3]=0;
-                            var_r5 += 4; var_ctr_2 -= 1;
-                        } while (var_ctr_2 != 0);
-                    }
-                }
-                return;
-            }
-            var_r12 += 4;
-            var_r7 += 4;
-        }
+extern "C" void fn_800C08A8(void *arg0, s32 arg1, s32 arg2, s16 *arg3, s32 arg4, s32 arg5, s16 *arg6)
+{
+  s32 var_r7;
+  s16 *var_r12;
+  s16 *var_r5;
+  s16 var_r0;
+  s16 var_r31;
+  s16 var_r30;
+  s16 var_r29;
+  u32 temp_r26;
+  u32 temp_r28;
+  s32 temp_r27;
+  s32 temp_r26_2;
+  s32 shift;
+  s32 sign;
+  u32 temp_r0;
+  s32 temp_r27_2;
+  var_r7 = arg4;
+  var_r12 = arg3 + var_r7;
+  for (; var_r7 < arg1; var_r12 += 4, var_r7 += 4)
+  {
+    temp_r26 = *((u32 *) (((char *) arg0) + 0xC));
+    temp_r28 = temp_r26 + 6;
+    temp_r27 = 0x10 - (temp_r26 & 7);
+    *((u32 *) (((char *) arg0) + 0xC)) = temp_r28;
+    temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
+    temp_r26 = ((const u8 *) arg2)[temp_r26_2];
+    temp_r26_2 = (temp_r26_2 + 1) & 0x1FFF;
+    temp_r27_2 = ((const u8 *) arg2)[temp_r26_2];
+    temp_r26 = (temp_r26 << 8) | temp_r27_2;
+    temp_r26 = temp_r26 & lbl_802F3F54[temp_r27];
+    temp_r0 = (temp_r26 >> (temp_r27 - 6)) & 0xFFFF;
+    temp_r27_2 = lbl_8031C2E0[temp_r0];
+    var_r0 = (s16) ((temp_r27_2 >> 3U) & 1);
+    temp_r26 = temp_r28 - (temp_r27_2 >> 4);
+    var_r31 = (s16) ((temp_r27_2 >> 2U) & 1);
+    var_r30 = (s16) ((temp_r27_2 >> 1U) & 1);
+    var_r29 = (s16) (temp_r27_2 & 1);
+    *((u32 *) (((char *) arg0) + 0xC)) = temp_r26;
+    if (var_r0 != 0)
+    {
+      temp_r28 = temp_r26 + 1;
+      *((u32 *) (((char *) arg0) + 0xC)) = temp_r28;
+      shift = 8 - (temp_r26 & 7);
+      temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
+      sign = (s32) ((const u8 *) arg2)[temp_r26_2];
+      shift -= 1;
+      if ((sign >> shift) & 1)
+      {
+        var_r0 = -var_r0;
+      }
+    }
+    if (var_r31 != 0)
+    {
+      temp_r26 = *((u32 *) (((char *) arg0) + 0xC));
+      temp_r28 = temp_r26 + 1;
+      *((u32 *) (((char *) arg0) + 0xC)) = temp_r28;
+      shift = 8 - (temp_r26 & 7);
+      temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
+      sign = (s32) ((const u8 *) arg2)[temp_r26_2];
+      shift -= 1;
+      if ((sign >> shift) & 1)
+      {
+        var_r31 = -var_r31;
+      }
+    }
+    if (var_r30 != 0)
+    {
+      temp_r26 = *((u32 *) (((char *) arg0) + 0xC));
+      temp_r28 = temp_r26 + 1;
+      *((u32 *) (((char *) arg0) + 0xC)) = temp_r28;
+      shift = 8 - (temp_r26 & 7);
+      temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
+      sign = (s32) ((const u8 *) arg2)[temp_r26_2];
+      shift -= 1;
+      if ((sign >> shift) & 1)
+      {
+        var_r30 = -var_r30;
+      }
+    }
+    if (var_r29 != 0)
+    {
+      temp_r26 = *((u32 *) (((char *) arg0) + 0xC));
+      temp_r28 = temp_r26 + 1;
+      *((u32 *) (((char *) arg0) + 0xC)) = temp_r28;
+      shift = 8 - (temp_r26 & 7);
+      temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
+      sign = (s32) ((const u8 *) arg2)[temp_r26_2];
+      shift -= 1;
+      if ((sign >> shift) & 1)
+      {
+        var_r29 = -var_r29;
+      }
+    }
+    var_r12[0] = var_r0;
+    var_r12[1] = var_r31;
+    var_r12[2] = var_r30;
+    var_r12[3] = var_r29;
+    if (((s32) (*((u32 *) (((char *) arg0) + 0xC)))) > (*((s32 *) (((char *) arg0) + 0x10))))
+    {
+      if ((arg5 == 1) && ((*arg6) == 0))
+      {
+        *arg6 = (s16) var_r7;
+      }
+      var_r5 = arg3 + var_r7;
+      for (; var_r7 < arg1; var_r7 += 4, var_r5 += 4)
+      {
+        var_r5[0] = 0;
+        var_r5[1] = 0;
+        var_r5[2] = 0;
+        var_r5[3] = 0;
+      }
+      return;
+    }
+  }
 }
 #pragma pop
 
@@ -23575,6 +23580,7 @@ extern "C" s32 setupHomeButtonSpeakerSlots(void *home) {
 #pragma dont_inline on
 extern "C" s16 TRKGetCCMask1(void);
 extern "C" s16 fn_80031C7C(void);
+extern "C" s16 TRKGetCCMask2(void);
 extern "C" s16 fn_80031C84(void);
 extern "C" void fn_80031C8C(u16);
 extern "C" void TRKSetCCMask2(u32);
