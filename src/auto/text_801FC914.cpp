@@ -575,25 +575,15 @@ extern "C" void fn_801FD144(void*, void*, void*, void*, void*, float);
 extern "C" float lbl_80563040;
 extern "C" double lbl_80563048;
 
-struct TrackNode801FD5E8 {
-    char data[0x24];
-};
-struct Track801FD5E8 {
-    char pad[0x10];
-    TrackNode801FD5E8 nodes[48];
-    int count;
-};
-
-static inline char* GetTrackNode(char* track_raw, int idx) {
-    Track801FD5E8* track = (Track801FD5E8*)track_raw;
-    int count = track->count;
+static inline char* GetTrackNode(char* track, int idx) {
+    int count = *(int*)(track + 0x6D0);
     if (idx >= count && idx < count * 2) {
-        return (char*)&track->nodes[count * 2 - idx - 1];
+        return track + 0x10 + (count * 2 - idx - 1) * 0x24;
     }
     if (idx >= 0) {
-        return (char*)&track->nodes[idx % count];
+        return track + 0x10 + (idx % count) * 0x24;
     }
-    return (char*)&track->nodes[-idx];
+    return track + 0x10 + (-idx) * 0x24;
 }
 
 static inline char* GetTrackNodeLinear(char* track, int idx) {
