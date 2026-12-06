@@ -16,7 +16,7 @@ extern float lbl_80562E90;
 void fn_801ECF58(void *);
 void drawVehicleParts(void *);
 void fn_801ED2D0(void *);
-void fn_801ED354(void *);
+void drawPlayerVehicle(void *);
 #pragma cplusplus on
 struct Unk_801EEA64Iface {
     virtual Unk_801EEA64Iface *m8(char *);
@@ -632,7 +632,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
     vehicleGroup = fn_801ECC8C((long)playerVehicle);
     if (vehicleGroup != (unsigned)pass) {
         if (vehicleGroup != 0) fn_802AB770(*(int *)((char *)playerVehicle + 0x40));
-        fn_801ED354(playerVehicle);
+        drawPlayerVehicle(playerVehicle);
         if (vehicleGroup != 0) fn_802AB994();
     }
     ((float (*)(float))fn_802C99E8)(lbl_80488668[2]);
@@ -807,7 +807,7 @@ extern unsigned char lbl_8055EBC4;
  * vehicle's parts, or dropping them and rebuilding the four wheel instances.
  * In both cases the wheels are pinned to a fixed level of detail here rather
  * than having theirs chosen by distance. */
-void fn_801ED354(void *vehicleRender) {
+void drawPlayerVehicle(void *vehicleRender) {
     if (GetPlayerEntryFlag(-1) != 0) {
         /* The player's vehicle: hand its parts in, then submit them. */
         fn_801ECF58(vehicleRender);
