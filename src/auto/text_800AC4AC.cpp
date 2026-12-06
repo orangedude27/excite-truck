@@ -24803,6 +24803,17 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
 extern "C" void fn_800CF3EC(void *);
 extern "C" void fn_800D1204(void *, f32);
 extern "C" void fn_800D120C(void *, void *, s32);
+
+static inline s32 findGroupAnimator_800CAB04(s32 pane, s32 anm) {
+    s32 *p = lbl_802F4588;
+    for (s32 i = 0; i < 74; i++, p += 2) {
+        if (pane == p[0] && anm == p[1]) {
+            return i;
+        }
+    }
+    return -1;
+}
+
 #pragma push
 #pragma dont_inline on
 extern "C" void fn_800CAB04(void *arg0, s32 arg1) {
@@ -24817,262 +24828,206 @@ extern "C" void fn_800CAB04(void *arg0, s32 arg1) {
         virtual void vf6();
         virtual void vf7();
         virtual void vf8();
-        virtual void vf9(s32, s32, s32, s32, void*, f32, f32);
+        virtual void vf9(s32, s32, s32, s32, void *, f32, f32);
     };
 
-    if (*(s32 *)((u8 *)arg0 + 0x10) == 2) {
-        void *temp_r3 = ((void *(*)(void *))fn_800D1558)(*(void **)((u8 *)arg0 + 0x254 + arg1 * 4));
-        f32 f1 = (608.0f * *(f32 *)((u8 *)temp_r3 + 8)) * 0.5f;
-        f32 f3 = (456.0f * *(f32 *)((u8 *)temp_r3 + 0xc)) * 0.5f;
-        if (*(u8 *)((u8 *)arg0 + 0x87) != 0) {
-            void *obj4 = *(void **)((u8 *)arg0 + 4);
+    struct HBMObj {
+        s32 f0;
+        void *f4;
+        u8 pad8[0x8];
+        s32 f10;
+        s32 f14;
+        s32 f18;
+        u8 pad1c[0x64];
+        s32 f80;
+        u8 pad84[0x3];
+        u8 f87;
+        u8 pad88[0x24];
+        s32 fac;
+        u8 padb0[0x148];
+        VirtualHandler *f1f8;
+        u8 pad1fc[0x58];
+        void *f254[4];
+        u8 pad264[0x34];
+        void *f298[74];
+        void *f3c0[2];
+        void *f3c8;
+        void *f3cc;
+        void *f3d0;
+        u8 pad3d4[0x18];
+        void *f3ec;
+        void *f3f0;
+        u8 pad3f4[0x1cc];
+        void *f5c0;
+        u8 pad5c4[0x10];
+        void *f5d4;
+    };
+
+#define FIND_GROUP(res, pane_val, anm_val, lbl) \
+    do { \
+        s32 _pane = (pane_val); \
+        s32 *_p = lbl_802F4588; \
+        for ((res) = 0; (res) < 74; (res)++, _p += 2) { \
+            if (_pane == _p[0] && _p[1] == (anm_val)) { \
+                goto lbl; \
+            } \
+        } \
+        (res) = -1; \
+    } while (0); \
+    lbl:
+
+#define PLAY_SOUND(id) \
+    do { \
+        void *obj4 = self->f4; \
+        s32 res = 0; \
+        typedef s32 (*CbFunc)(s32, s32); \
+        CbFunc cb = *(CbFunc *)((u8 *)obj4 + 0x14); \
+        if (cb != 0) { \
+            res = cb(5, (id)); \
+        } \
+        if (res == 0) { \
+            if (self->f5c0 != 0 && self->f5d4 != 0) { \
+                ((void (*)(void *))DetachSound__Q34nw4r3snd11SoundHandleFv)(self->f5d4); \
+                detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo( \
+                    (u8 *)self->f5c0 + 0xc, self->f5d4, (id), 0, 0, 0); \
+            } \
+        } \
+    } while (0)
+
+    HBMObj *self = (HBMObj *)arg0;
+
+    if (self->f10 == 2) {
+        void *temp_r3 = ((void *(*)(void *))fn_800D1558)(self->f254[arg1]);
+        f32 f1 = (608.0f * *(f32 *)((u8 *)temp_r3 + 8)) / 2.0f;
+        f32 f3 = (456.0f * *(f32 *)((u8 *)temp_r3 + 0xc)) / 2.0f;
+        if (self->f87 != 0) {
+            void *obj4 = self->f4;
             f1 *= *(f32 *)((u8 *)obj4 + 0x2c);
             f3 *= *(f32 *)((u8 *)obj4 + 0x30);
         }
         s32 r5 = *(s32 *)((u8 *)temp_r3 + 0x10);
         s32 r6 = *(s32 *)((u8 *)temp_r3 + 0x14);
         s32 r7 = *(s32 *)((u8 *)temp_r3 + 0x18);
-        (*(VirtualHandler **)((u8 *)arg0 + 0x1f8))->vf9(arg1, r5, r6, r7, temp_r3, f1, -f3);
+        self->f1f8->vf9(arg1, r5, r6, r7, temp_r3, f1, -f3);
 
         s32 mask = *(s32 *)((u8 *)temp_r3 + 0x10);
-        if (((mask & 0x10008000) != 0) && (*(s32 *)((u8 *)arg0 + 0x10) == 2)) {
-            s32 st = *(s32 *)arg0;
-            if (st == 1) {
-                (*(VirtualHandler **)((u8 *)arg0 + 0x1f8))->vf9(arg1, 0, 0, 0, 0, 0.0f, -180.0f);
-                *(s32 *)((u8 *)arg0 + 0x14) = 2;
-                void *c3c8 = *(void **)((u8 *)arg0 + 0x3c8);
+        if (((mask & 0x10008000) != 0) && (self->f10 == 2)) {
+            if (self->f0 == 1) {
+                self->f1f8->vf9(arg1, 0, 0, 0, 0, 0.0f, -180.0f);
+                self->f14 = 2;
+                void *c3c8 = self->f3c8;
                 fn_800CF3EC(c3c8);
                 *(s32 *)((u8 *)c3c8 + 0x14) = 1;
-                void *c3ec = *(void **)((u8 *)arg0 + 0x3ec);
+                void *c3ec = self->f3ec;
                 fn_800CF3EC(c3ec);
                 *(s32 *)((u8 *)c3ec + 0x14) = 1;
-                *(s32 *)((u8 *)arg0 + 0x10) = 0xa;
-                *(s32 *)arg0 = 0;
-                {
-                    void *obj4 = *(void **)((u8 *)arg0 + 4);
-                    s32 res = 0;
-                    typedef s32 (*CbFunc)(s32, s32);
-                    CbFunc cb = *(CbFunc *)((u8 *)obj4 + 0x14);
-                    if (cb != 0) res = cb(5, 8);
-                    if (res == 0) {
-                        if (*(void **)((u8 *)arg0 + 0x5c0) != 0 && *(void **)((u8 *)arg0 + 0x5d4) != 0) {
-                            DetachSound__Q34nw4r3snd11SoundHandleFv();
-                            detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo((u8 *)*(void **)((u8 *)arg0 + 0x5c0) + 0xc, *(void **)((u8 *)arg0 + 0x5d4), 8, 0, 0, 0);
-                        }
-                    }
-                }
+                self->f10 = 0xa;
+                self->f0 = 0;
+                PLAY_SOUND(8);
                 return;
-            } else if (st == 0) {
-                void *c3cc = *(void **)((u8 *)arg0 + 0x3cc);
+            } else if (self->f0 == 0) {
+                void *c3cc = self->f3cc;
                 if (*(s32 *)((u8 *)c3cc + 0x14) == 1) {
                     *(s32 *)((u8 *)c3cc + 0x14) = 0;
                 }
-                void *c3f0 = *(void **)((u8 *)arg0 + 0x3f0);
+                void *c3f0 = self->f3f0;
                 if (*(s32 *)((u8 *)c3f0 + 0x14) == 1) {
                     *(s32 *)((u8 *)c3f0 + 0x14) = 0;
                 }
-                *(s32 *)((u8 *)arg0 + 0xac) = 0;
-                *(s32 *)((u8 *)arg0 + 0x14) = 4;
-                void *c3d0 = *(void **)((u8 *)arg0 + 0x3d0);
+                self->fac = 0;
+                self->f14 = 4;
+                void *c3d0 = self->f3d0;
                 fn_800CF3EC(c3d0);
                 *(s32 *)((u8 *)c3d0 + 0x14) = 1;
-                *(s32 *)((u8 *)arg0 + 0x10) = 0xe;
-                {
-                    void *obj4 = *(void **)((u8 *)arg0 + 4);
-                    s32 res = 0;
-                    typedef s32 (*CbFunc)(s32, s32);
-                    CbFunc cb = *(CbFunc *)((u8 *)obj4 + 0x14);
-                    if (cb != 0) res = cb(5, 1);
-                    if (res == 0) {
-                        if (*(void **)((u8 *)arg0 + 0x5c0) != 0 && *(void **)((u8 *)arg0 + 0x5d4) != 0) {
-                            DetachSound__Q34nw4r3snd11SoundHandleFv();
-                            detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo((u8 *)*(void **)((u8 *)arg0 + 0x5c0) + 0xc, *(void **)((u8 *)arg0 + 0x5d4), 1, 0, 0, 0);
-                        }
-                    }
-                }
+                self->f10 = 0xe;
+                PLAY_SOUND(1);
                 return;
             }
-        } else if (*(s32 *)arg0 == 1 && *(s32 *)((u8 *)arg0 + 0x10) == 2) {
-            if ((mask & 0x11000) != 0) {
-                s32 cnt = *(s32 *)((u8 *)arg0 + 0x80);
-                if (cnt > 0) {
-                    cnt--;
-                    *(s32 *)((u8 *)arg0 + 0x80) = cnt;
-                    s32 idx1 = -1;
-                    s32 *p = (s32 *)lbl_802F4588;
-                    for (s32 i = 0; i < 37 * 2; i++, p += 2) {
-                        if (p[0] == cnt + 0x15 && p[1] == 0xa) { idx1 = i; break; }
-                    }
-                    *(s32 *)((u8 *)*(void **)((u8 *)arg0 + 0x298 + idx1 * 4) + 0x14) = 0;
+        } else if (self->f0 == 1 && self->f10 == 2) {
+            if ((mask & 0x1000) != 0 || (mask & 0x10000) != 0) {
+                if (self->f80 > 0) {
+                    self->f80--;
+                    s32 idx1;
+                    FIND_GROUP(idx1, self->f80 + 0x15, 0xa, found1);
+                    *(s32 *)((u8 *)self->f298[idx1] + 0x14) = 0;
 
-                    s32 idx2 = -1;
-                    p = (s32 *)lbl_802F4588;
-                    for (s32 i = 0; i < 37 * 2; i++, p += 2) {
-                        if (p[0] == *(s32 *)((u8 *)arg0 + 0x80) + 0x15 && p[1] == 9) { idx2 = i; break; }
-                    }
-                    void *p2 = *(void **)((u8 *)arg0 + 0x298 + idx2 * 4);
+                    s32 idx2;
+                    FIND_GROUP(idx2, self->f80 + 0x15, 9, found2);
+                    void *p2 = self->f298[idx2];
                     fn_800CF3EC(p2);
                     *(s32 *)((u8 *)p2 + 0x14) = 1;
 
-                    s32 idx3 = -1;
-                    p = (s32 *)lbl_802F4588;
-                    for (s32 i = 0; i < 37 * 2; i++, p += 2) {
-                        if (p[0] == 0xb && p[1] == 5) { idx3 = i; break; }
-                    }
-                    void *p3 = *(void **)((u8 *)arg0 + 0x298 + idx3 * 4);
+                    s32 idx3;
+                    FIND_GROUP(idx3, 0xb, 5, found3);
+                    void *p3 = self->f298[idx3];
                     fn_800CF3EC(p3);
                     *(s32 *)((u8 *)p3 + 0x14) = 1;
 
-                    if (*(s32 *)((u8 *)arg0 + 0x80) == 0) {
-                        {
-                            void *obj4 = *(void **)((u8 *)arg0 + 4);
-                            s32 res = 0;
-                            typedef s32 (*CbFunc)(s32, s32);
-                            CbFunc cb = *(CbFunc *)((u8 *)obj4 + 0x14);
-                            if (cb != 0) res = cb(5, 0xc);
-                            if (res == 0) {
-                                if (*(void **)((u8 *)arg0 + 0x5c0) != 0 && *(void **)((u8 *)arg0 + 0x5d4) != 0) {
-                                    DetachSound__Q34nw4r3snd11SoundHandleFv();
-                                    detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo((u8 *)*(void **)((u8 *)arg0 + 0x5c0) + 0xc, *(void **)((u8 *)arg0 + 0x5d4), 0xc, 0, 0, 0);
-                                }
-                            }
-                        }
+                    if (self->f80 == 0) {
+                        PLAY_SOUND(0xc);
                         for (s32 i = 0; i < 4; i++) {
-                            void *ctrl = *(void **)((u8 *)arg0 + 0x254 + i * 4);
-                            fn_800D1204(ctrl, (f32)*(s32 *)((u8 *)arg0 + 0x80) / 10.0f);
-                            fn_800D120C(ctrl, *(void **)((u8 *)arg0 + 0x5c0), 1);
+                            fn_800D1204(self->f254[i], (f32)self->f80 / 10.0f);
+                            fn_800D120C(self->f254[i], self->f5c0, 1);
                         }
                         return;
                     }
-                    {
-                        void *obj4 = *(void **)((u8 *)arg0 + 4);
-                        s32 res = 0;
-                        typedef s32 (*CbFunc)(s32, s32);
-                        CbFunc cb = *(CbFunc *)((u8 *)obj4 + 0x14);
-                        if (cb != 0) res = cb(5, 0xa);
-                        if (res == 0) {
-                            if (*(void **)((u8 *)arg0 + 0x5c0) != 0 && *(void **)((u8 *)arg0 + 0x5d4) != 0) {
-                                DetachSound__Q34nw4r3snd11SoundHandleFv();
-                                detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo((u8 *)*(void **)((u8 *)arg0 + 0x5c0) + 0xc, *(void **)((u8 *)arg0 + 0x5d4), 0xa, 0, 0, 0);
-                            }
-                        }
-                    }
+                    PLAY_SOUND(0xa);
                     for (s32 i = 0; i < 4; i++) {
-                        void *ctrl = *(void **)((u8 *)arg0 + 0x254 + i * 4);
-                        fn_800D1204(ctrl, (f32)*(s32 *)((u8 *)arg0 + 0x80) / 10.0f);
-                        fn_800D120C(ctrl, *(void **)((u8 *)arg0 + 0x5c0), 1);
+                        fn_800D1204(self->f254[i], (f32)self->f80 / 10.0f);
+                        fn_800D120C(self->f254[i], self->f5c0, 1);
                     }
                     return;
                 }
-                {
-                    void *obj4 = *(void **)((u8 *)arg0 + 4);
-                    s32 res = 0;
-                    typedef s32 (*CbFunc)(s32, s32);
-                    CbFunc cb = *(CbFunc *)((u8 *)obj4 + 0x14);
-                    if (cb != 0) res = cb(5, 0xd);
-                    if (res == 0) {
-                        if (*(void **)((u8 *)arg0 + 0x5c0) != 0 && *(void **)((u8 *)arg0 + 0x5d4) != 0) {
-                            DetachSound__Q34nw4r3snd11SoundHandleFv();
-                            detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo((u8 *)*(void **)((u8 *)arg0 + 0x5c0) + 0xc, *(void **)((u8 *)arg0 + 0x5d4), 0xd, 0, 0, 0);
-                        }
-                    }
-                }
-            } else if ((mask & 0x20010) != 0) {
-                s32 cnt = *(s32 *)((u8 *)arg0 + 0x80);
-                if (cnt < 10) {
-                    s32 idx1 = -1;
-                    s32 *p = (s32 *)lbl_802F4588;
-                    for (s32 i = 0; i < 37 * 2; i++, p += 2) {
-                        if (p[0] == cnt + 0x15 && p[1] == 9) { idx1 = i; break; }
-                    }
-                    *(s32 *)((u8 *)*(void **)((u8 *)arg0 + 0x298 + idx1 * 4) + 0x14) = 0;
+                PLAY_SOUND(0xd);
+            } else if ((mask & 0x10) != 0 || (mask & 0x20000) != 0) {
+                if (self->f80 < 10) {
+                    s32 idx1;
+                    FIND_GROUP(idx1, self->f80 + 0x15, 9, found4);
+                    *(s32 *)((u8 *)self->f298[idx1] + 0x14) = 0;
 
-                    s32 idx2 = -1;
-                    p = (s32 *)lbl_802F4588;
-                    for (s32 i = 0; i < 37 * 2; i++, p += 2) {
-                        if (p[0] == *(s32 *)((u8 *)arg0 + 0x80) + 0x15 && p[1] == 0xa) { idx2 = i; break; }
-                    }
-                    void *p2 = *(void **)((u8 *)arg0 + 0x298 + idx2 * 4);
+                    s32 idx2;
+                    FIND_GROUP(idx2, self->f80 + 0x15, 0xa, found5);
+                    void *p2 = self->f298[idx2];
                     fn_800CF3EC(p2);
                     *(s32 *)((u8 *)p2 + 0x14) = 1;
 
-                    *(s32 *)((u8 *)arg0 + 0x80) = *(s32 *)((u8 *)arg0 + 0x80) + 1;
+                    self->f80++;
 
-                    s32 idx3 = -1;
-                    p = (s32 *)lbl_802F4588;
-                    for (s32 i = 0; i < 37 * 2; i++, p += 2) {
-                        if (p[0] == 0xc && p[1] == 5) { idx3 = i; break; }
-                    }
-                    void *p3 = *(void **)((u8 *)arg0 + 0x298 + idx3 * 4);
+                    s32 idx3;
+                    FIND_GROUP(idx3, 0xc, 5, found6);
+                    void *p3 = self->f298[idx3];
                     fn_800CF3EC(p3);
                     *(s32 *)((u8 *)p3 + 0x14) = 1;
 
-                    if (*(s32 *)((u8 *)arg0 + 0x80) == 10) {
-                        {
-                            void *obj4 = *(void **)((u8 *)arg0 + 4);
-                            s32 res = 0;
-                            typedef s32 (*CbFunc)(s32, s32);
-                            CbFunc cb = *(CbFunc *)((u8 *)obj4 + 0x14);
-                            if (cb != 0) res = cb(5, 0xb);
-                            if (res == 0) {
-                                if (*(void **)((u8 *)arg0 + 0x5c0) != 0 && *(void **)((u8 *)arg0 + 0x5d4) != 0) {
-                                    DetachSound__Q34nw4r3snd11SoundHandleFv();
-                                    detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo((u8 *)*(void **)((u8 *)arg0 + 0x5c0) + 0xc, *(void **)((u8 *)arg0 + 0x5d4), 0xb, 0, 0, 0);
-                                }
-                            }
-                        }
+                    if (self->f80 == 10) {
+                        PLAY_SOUND(0xb);
                         for (s32 i = 0; i < 4; i++) {
-                            void *ctrl = *(void **)((u8 *)arg0 + 0x254 + i * 4);
-                            fn_800D1204(ctrl, (f32)*(s32 *)((u8 *)arg0 + 0x80) / 10.0f);
-                            fn_800D120C(ctrl, *(void **)((u8 *)arg0 + 0x5c0), 1);
+                            fn_800D1204(self->f254[i], (f32)self->f80 / 10.0f);
+                            fn_800D120C(self->f254[i], self->f5c0, 1);
                         }
                         return;
                     }
-                    {
-                        void *obj4 = *(void **)((u8 *)arg0 + 4);
-                        s32 res = 0;
-                        typedef s32 (*CbFunc)(s32, s32);
-                        CbFunc cb = *(CbFunc *)((u8 *)obj4 + 0x14);
-                        if (cb != 0) res = cb(5, 9);
-                        if (res == 0) {
-                            if (*(void **)((u8 *)arg0 + 0x5c0) != 0 && *(void **)((u8 *)arg0 + 0x5d4) != 0) {
-                                DetachSound__Q34nw4r3snd11SoundHandleFv();
-                                detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo((u8 *)*(void **)((u8 *)arg0 + 0x5c0) + 0xc, *(void **)((u8 *)arg0 + 0x5d4), 9, 0, 0, 0);
-                            }
-                        }
-                    }
+                    PLAY_SOUND(9);
                     for (s32 i = 0; i < 4; i++) {
-                        void *ctrl = *(void **)((u8 *)arg0 + 0x254 + i * 4);
-                        fn_800D1204(ctrl, (f32)*(s32 *)((u8 *)arg0 + 0x80) / 10.0f);
-                        fn_800D120C(ctrl, *(void **)((u8 *)arg0 + 0x5c0), 1);
+                        fn_800D1204(self->f254[i], (f32)self->f80 / 10.0f);
+                        fn_800D120C(self->f254[i], self->f5c0, 1);
                     }
                     return;
                 }
-                {
-                    void *obj4 = *(void **)((u8 *)arg0 + 4);
-                    s32 res = 0;
-                    typedef s32 (*CbFunc)(s32, s32);
-                    CbFunc cb = *(CbFunc *)((u8 *)obj4 + 0x14);
-                    if (cb != 0) res = cb(5, 0xd);
-                    if (res == 0) {
-                        if (*(void **)((u8 *)arg0 + 0x5c0) != 0 && *(void **)((u8 *)arg0 + 0x5d4) != 0) {
-                            DetachSound__Q34nw4r3snd11SoundHandleFv();
-                            detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo((u8 *)*(void **)((u8 *)arg0 + 0x5c0) + 0xc, *(void **)((u8 *)arg0 + 0x5d4), 0xd, 0, 0, 0);
-                        }
-                    }
-                }
+                PLAY_SOUND(0xd);
             }
         }
-    } else if (*(s32 *)arg0 == 1 && *(s32 *)((u8 *)arg0 + 0x10) == 5) {
-        s32 off = *(s32 *)((u8 *)arg0 + 0x14);
-        void *p3c0 = *(void **)((u8 *)arg0 + 0x3c0 + off * 4);
+    } else if (self->f0 == 1 && self->f10 == 5) {
+        void *p3c0 = self->f3c0[self->f14];
         if (*(s32 *)((u8 *)p3c0 + 0x14) != 1) {
-            void *tr3 = ((void *(*)(void *))fn_800D1558)(*(void **)((u8 *)arg0 + 0x254 + arg1 * 4));
+            void *tr3 = ((void *(*)(void *))fn_800D1558)(self->f254[arg1]);
             if (*(s32 *)((u8 *)tr3 + 0x10) != 0) {
-                *(s32 *)((u8 *)arg0 + 0x18) = 0xe10;
+                self->f18 = 0xe10;
             }
         }
     }
+#undef PLAY_SOUND
+#undef FIND_GROUP
 }
 #pragma pop
 /* Switch the home button overlay's trigger panes to the view its state asks
