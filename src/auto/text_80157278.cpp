@@ -2337,7 +2337,7 @@ extern f32 lbl_8055A02C;
 extern f32 lbl_80561788;
 extern f32 lbl_805617B4;
 #pragma scheduling invalid_target
-extern "C" void fn_8015A5E0(void *arg0, void *arg1, s32 arg2, u32 arg3) {
+extern "C" void recordTreeRunBonusEvent(void *arg0, void *arg1, s32 arg2, u32 arg3) {
     if (!(*(f32*)((u8*)arg1 + 0x25d4) > (lbl_805617B4 * lbl_8055A02C))) {
         return;
     }
