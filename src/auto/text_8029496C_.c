@@ -41,7 +41,6 @@ void fn_8029496C(void) {
 #pragma processor 750
 #pragma scheduling 603
 #pragma use_lmw_stmw off
-#pragma readonly_strings off
 void fn_80294970(void)
 {
   extern char lbl_804B42F0[];
