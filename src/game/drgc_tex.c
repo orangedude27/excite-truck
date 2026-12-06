@@ -106,16 +106,16 @@ void *fn_802D7600(void *requesterName) {
  * the same formats that switch still accepts (0 C4, 1 C8, 2 RGB565, 3 RGBA8,
  * 0x10/0x11 CMPR+I4, 0x17 CMPR).  The GX format each one is built in is noted. */
 enum DrTexFormat {
-    DRTEX_OLD_RGB565 = 2,   /* GX_TF_RGB565, fn_802D7D98 */
-    DRTEX_OLD_RGBA8 = 3,    /* GX_TF_RGBA8,  fn_802D7D98 */
+    DRTEX_OLD_RGB565 = 2,   /* GX_TF_RGB565, drCreateColorTexture */
+    DRTEX_OLD_RGBA8 = 3,    /* GX_TF_RGBA8,  drCreateColorTexture */
     DRTEX_C4 = 0x40,        /* GX_TF_C4,   drCreatePaletteTexture (palette + 4bpp tiles) */
     DRTEX_C8 = 0x41,        /* GX_TF_C8,   drCreatePaletteTexture */
     DRTEX_CMPR = 0x42,      /* GX_TF_CMPR, fn_802D8A84, no alpha */
     DRTEX_CMPR_A = 0x43,    /* GX_TF_CMPR, fn_802D8A84, alpha block */
     DRTEX_CMPR_I4 = 0x44,   /* fn_802D8C00: CMPR + a second I4 texture */
-    DRTEX_RGB565 = 0x45,    /* GX_TF_RGB565, fn_802D7FA0/fn_802D7D98 */
+    DRTEX_RGB565 = 0x45,    /* GX_TF_RGB565, fn_802D7FA0/drCreateColorTexture */
     DRTEX_RGB5A3 = 0x46,    /* GX_TF_RGB5A3, fn_802D7FA0 */
-    DRTEX_RGBA8 = 0x47,     /* GX_TF_RGBA8,  fn_802D7D98 */
+    DRTEX_RGBA8 = 0x47,     /* GX_TF_RGBA8,  drCreateColorTexture */
     DRTEX_I4 = 0x48,        /* GX_TF_I4,  fn_802D7FA0 */
     DRTEX_I8 = 0x49,        /* GX_TF_I8,  fn_802D7FA0 */
     DRTEX_IA4 = 0x4A,       /* GX_TF_IA4, fn_802D7FA0 */
@@ -444,7 +444,7 @@ void *drCreatePaletteTexture(void *arg0, void *arg1)
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void *fn_802D7D98(void *arg0, void *arg1)
+void *drCreateColorTexture(void *arg0, void *arg1)
 {
   void *texture;
   void *obj = arg0;
@@ -875,7 +875,7 @@ extern void *fn_802D8A84(void *, void *);
 extern void *fn_802D8C00(void *, void *);
 extern void fn_802D9340(void *);
 extern char lbl_8034C5C8[];
-extern void *fn_802D7D98(void *, void *);
+extern void *drCreateColorTexture(void *, void *);
 #pragma push
 #pragma scheduling on
 /* Create a texture for the named source record: dispatch on its drgc format id
@@ -921,7 +921,7 @@ build_cmpr_i4:
     texture = fn_802D8C00((void *)source, name);
     goto done;
 build_rgba:
-    texture = fn_802D7D98((void *)source, name);
+    texture = drCreateColorTexture((void *)source, name);
     goto done;
 unknown_format:
     Abend_Panic(lbl_8034C5C8, format, name);
