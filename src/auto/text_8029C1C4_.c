@@ -106,7 +106,7 @@ void fn_8029C22C(void) {
 #pragma scheduling invalid_target
 /* Selects the nearest valid candidate from the first object list (based on distance minus spread)
  * and notifies it, then runs an update callback on each active object in the second list. */
-void fn_8029C2D4(void) {
+void renderWater(void) {
     float position[3];
     float spread;
     float difference;
