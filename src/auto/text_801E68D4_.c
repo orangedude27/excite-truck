@@ -385,7 +385,7 @@ void fn_801E6CD0(void *arg0, void *arg1, float farg0)
 #pragma pop
 
 #pragma push
-/* #pragma processor 750 */
+#pragma processor 750
 void fn_801E6E9C(AnimPlayer *obj, float dt)
 {
   AnimData *data = obj->data;
