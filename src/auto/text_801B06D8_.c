@@ -2139,15 +2139,17 @@ void fn_801B30D0(s32 slotIndex) {
 
 #pragma cplusplus on
 extern "C" void Deity_startPathFollow(s32 recordIndex) {
-    /* For the record at recordIndex, find the node in its parent's circular list whose value at
-       +0x10 is closest to the reference node's value, then pass the scaled position data to
-       initPathFollower along with that closest node. */
+    /* Start the AI truck in slot recordIndex following its route: from the route's
+       circular node list pick the node whose +0x10 key (the route distance) is
+       closest to the reference node's, then hand the truck's scaled position and
+       that node to initPathFollower.  The trailing floats on the call are dead
+       arguments of the 4-parameter callee, kept for the call's original shape. */
     void *record = (u8 *)sDeitySlotTable + (recordIndex << 7);
-    void *header = ((Dummy_801B30E0 *)record)->d5();
+    void *follower = ((Dummy_801B30E0 *)record)->d5();
     void *referenceNode = *(void **)((u8 *)record + 0x40);
     void *closestNode;
     if (referenceNode != 0) {
-        void *parent = *(void **)((u8 *)header + 0x2C);
+        void *parent = *(void **)((u8 *)follower + 0x2C);
         void *firstNode;
         s32 referenceValue = *(s32 *)((u8 *)referenceNode + 0x10);
         void *currentNode = *(void **)((u8 *)parent + 0x1C);
@@ -2167,22 +2169,24 @@ extern "C" void Deity_startPathFollow(s32 recordIndex) {
         closestNode = 0;
     }
     {
-        void *data = ((Dummy_801B30E0 *)record)->d6();
-        f32 scale = *(f32 *)((u8 *)data + 0x5BC);
-        f32 scaleX = *(f32 *)((u8 *)data + 0x54) * scale;
-        f32 scaleZ = *(f32 *)((u8 *)data + 0x5C) * scale;
-        f32 scaleY = *(f32 *)((u8 *)data + 0x58) * scale;
-        f32 x = *(f32 *)((u8 *)data + 0x94) + scaleX;
-        f32 y = *(f32 *)((u8 *)data + 0x98) + scaleY;
-        f32 z = *(f32 *)((u8 *)data + 0x9C) + scaleZ;
-        f32 slots[5];
-        slots[2] = x;
-        slots[3] = y;
-        slots[4] = z;
-        slots[0] = x;
-        slots[1] = z;
+        /* The truck's pose: scale at +0x5BC, right/up axes at +0x54/+0x58/+0x5C and
+           world position at +0x94/+0x98/+0x9C. */
+        void *pose = ((Dummy_801B30E0 *)record)->d6();
+        f32 scale = *(f32 *)((u8 *)pose + 0x5BC);
+        f32 rightX = *(f32 *)((u8 *)pose + 0x54) * scale;
+        f32 rightZ = *(f32 *)((u8 *)pose + 0x5C) * scale;
+        f32 upY = *(f32 *)((u8 *)pose + 0x58) * scale;
+        f32 x = *(f32 *)((u8 *)pose + 0x94) + rightX;
+        f32 y = *(f32 *)((u8 *)pose + 0x98) + upY;
+        f32 z = *(f32 *)((u8 *)pose + 0x9C) + rightZ;
+        f32 scratch[5];
+        scratch[2] = x;
+        scratch[3] = y;
+        scratch[4] = z;
+        scratch[0] = x;
+        scratch[1] = z;
         ((void (*)(void *, f32 *, s32, void *, f32, f32, f32, f32, f32, f32))initPathFollower)(
-            header, slots, 0, closestNode, scaleZ, y, scaleY, x, scaleX, scale);
+            follower, scratch, 0, closestNode, rightZ, y, upY, x, rightX, scale);
     }
 }
 #pragma cplusplus off
