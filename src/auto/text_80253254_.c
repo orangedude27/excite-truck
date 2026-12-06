@@ -1869,7 +1869,7 @@ void drawCarPreviewFourLightPasses(void *arg0)
     extern void DrawList_setGlobalDirection(float *);
     extern int fn_802C9C8C(int);
     extern void fn_802C9CE0(void);
-    extern unsigned int lbl_802FA5B8[9];
+    extern unsigned int kCarPreviewLightDirs[9];
 
     struct Vec3 {
         float x, y, z;
@@ -1891,7 +1891,7 @@ void drawCarPreviewFourLightPasses(void *arg0)
     int i;
     float *input;
 
-    config = *(struct Config *)lbl_802FA5B8;
+    config = *(struct Config *)kCarPreviewLightDirs;
 
     for (i = 0; i < 4U; i++) {
         basis = *(struct Mtx43 *)DrawList_getCurrentMatrix();
