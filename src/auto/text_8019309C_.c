@@ -3269,7 +3269,7 @@ int considerMovingTruckTarget(void *self, void *candidate) {
     float bound;
     float limit;
     extern float lbl_80562160, lbl_80562170, lbl_80562184;
-    extern float fn_80137850(void *);
+    extern float predictTruckFutureX(void *);
     extern double __fabs(double);
     extern void recordTruckTargetHit(void *, int, float, float, float);
 
@@ -3284,7 +3284,7 @@ int considerMovingTruckTarget(void *self, void *candidate) {
         if (!valid) allow = 0;
     }
     if (allow && id != *(int *)((char *)self + 0x2C4)) {
-        angle = fn_80137850(candidate);
+        angle = predictTruckFutureX(candidate);
         absolute = __fabs((double)angle);
         bound = *(float *)((char *)self + 0x278) + *(float *)((char *)candidate + 4);
         distance = (float)absolute;

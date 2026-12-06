@@ -147,29 +147,45 @@ s32 fn_80136A18(s32 self, s32 deleteFlag) {
 }
 
 #pragma opt_lifetimes off
-void fn_80136AA8(void *g) {
-    int i, j;
-    int k = 0;
-    int zero = 0;
-    for (i = 0; i < I(g, 0); i++) {
-        short si = i;
-        B(I(g, 0x10) + i * I(g, 0xC), 0x15) = 1;
-        I(i * I(g, 0xC) + (i * 4 + I(g, 0x10)), 0x18) = zero;
-        I((I(g, 0) + i) * 4 + (I(g, 0x10) + i * I(g, 0xC)), 0x18) = zero;
-        I((i + I(g, 0) * 2) * 4 + (I(g, 0x10) + i * I(g, 0xC)), 0x18) = zero;
-        for (j = i + 1; j < I(g, 0); j++) {
-            short sj = j;
-            I(i * I(g, 0xC) + (j * 4 + I(g, 0x10)), 0x18) = I(g, 8) + k;
-            I((j + I(g, 0)) * 4 + (I(g, 0x10) + i * I(g, 0xC)), 0x18) = I(g, 8) + k;
-            I((j + I(g, 0) * 2) * 4 + (I(g, 0x10) + i * I(g, 0xC)), 0x18) = I(g, 8) + k;
-            I(j * I(g, 0xC) + (i * 4 + I(g, 0x10)), 0x18) = I(g, 8) + k;
-            I(I(g, 0) * 4 + (j * I(g, 0xC) + (i * 4 + I(g, 0x10))), 0x18) = I(g, 8) + k;
-            I(I(g, 0) * 8 + (j * I(g, 0xC) + (i * 4 + I(g, 0x10))), 0x18) = I(g, 8) + k;
-            I(I(g, 8) + k, 0xC) = si;
-            I(I(g, 8) + k, 0x14) = sj;
-            k += 0x2C;
-        }
+void fn_80136AA8(void *g)
+{
+  unsigned short k;
+  unsigned long __repair_literal;
+  int temp;
+  int i;
+  long j;
+  short si = i;
+  int zero = 0;
+  int temp3;
+  k = 0;
+  for (i = 0; i < I(g, 0); i++)
+  {
+    int temp2;
+    B(I(g, 0x10) + (i * I(g, 0xC)), 0x15) = 1;
+    temp = i * 4;
+    I((i * I(g, 0xC)) + (temp + I(g, 0x10)), 0x18) = zero;
+    I(((2 & 0xFFFFu) * (2 * (i + I(g, 0)))) + (I(g, 0x10) + (i * I(g, 0xC))), 0x18) = zero;
+    __repair_literal = 2;
+    I(((i + (I(g, 0) * __repair_literal)) * 4) + (I(g, 0x10) + (i * I(g, 0xC))), 0x18) = zero;
+    for (j = i + 1; j < I(g, 0); j++)
+    {
+      s32 j_x4 = j * 4;
+      short sj = j;
+      temp3 = i * 4;
+      I((i * I(g, 0xC)) + (j_x4 + I(g, 0x10)), 0x18) = I(g, 8) + k;
+      I((I(g, 0x10) + (i * I(g, 0xC))) + ((j + I(g, 0)) * 4), 0x18) = I(g, 8) + k;
+      I((I(g, 0x10) + (i * I(g, 0xC))) + ((j + (I(g, 0) * 2)) * 4), 0x18) = I(g, 8) + k;
+      ;
+      I((j * I(g, 0xC)) + (temp3 + I(g, 0x10)), 0x18) = I(g, 8) + k;
+      I((I(g, 0) * 4) + ((j * I(g, 0xC)) + ((i * 4) + I(g, 0x10))), 0x18) = I(g, 8) + k;
+      I((I(g, 0) * 8) + ((j * I(g, 0xC)) + ((i * 4) + I(g, 0x10))), 0x18) = I(g, 8) + k;
+      I(I(g, 8) + k, 0xC) = si;
+      I(I(g, 8) + k, 0x14) = sj;
+      k += 0x2C;
     }
+
+  }
+
 }
 /* Update an entry and clear its smoothed vector fields to zero. */
 void fn_80136CB8(void *table, s32 index) {
@@ -684,7 +700,7 @@ void fn_801377EC(void *pair, s32 carIndex, void *out) {
     }
 }
 
-float fn_80137850(void *candidate)
+float predictTruckFutureX(void *candidate)
 {
     float time;
     float *relation;
