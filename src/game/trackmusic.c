@@ -67,7 +67,7 @@ extern char lbl_8033C970[];
 extern char lbl_8033C980[];
 extern void *getContestSlotEntry(long);
 extern void Abend_Log(const char *, ...);
-extern void fn_802EC1D8(void);
+extern void requestMp3Abort(void);
 extern float lbl_80563400;
 extern void fn_802EC1C0();
 extern void fn_802EC1E4();
@@ -441,7 +441,7 @@ int fn_8020FC6C(void) {
     }
     currentSong = CURRENT_SONG;
     if (currentSong != -1 && currentSong != songIndex) {
-        fn_802EC1D8();
+        requestMp3Abort();
     }
     CURRENT_SONG = songIndex;
 
@@ -496,7 +496,7 @@ void fn_8020FE90(void) {
     long track;
 
     fn_802EC12C();
-    fn_802EC1D8();
+    requestMp3Abort();
     if (SELECTION == OFF) {
         SONG = ((long (*)(long))trackMusicNoneSong)(0);
         return;
@@ -732,7 +732,7 @@ void fn_8021037C(void) {
 #define GOALLINE_SFX_NAME lbl_8033C9AC
 #define sGoallineSfx lbl_8055EED0
     sGoallineSfx = fn_80207848(GOALLINE_SFX_NAME, 1);
-    fn_802EC1D8();
+    requestMp3Abort();
     fn_802EC12C();
     trackMusicSelectSongForEvent();
 #undef sGoallineSfx
@@ -785,7 +785,7 @@ void stopTrackMusic(void) {
         gTrackMusicCurrentSong == ((long (*)(long))trackMusicNoneSong)(1)) {
         gTrackMusicCurrentSong = ((long (*)(long))trackMusicNoneSong)(0);
         fn_802EC12C();
-        fn_802EC1D8();
+        requestMp3Abort();
     }
 }
 
@@ -910,15 +910,15 @@ void trackMusicUpdate(unsigned char mute) {
         if (gTrackMusicCurrentSong == ((long (*)(long))trackMusicNoneSong)(0) && overlayUp != 0) {
             gTrackMusicCurrentSong = ((long (*)(long))trackMusicNoneSong)(2);
             fn_802EC12C();
-            fn_802EC1D8();
+            requestMp3Abort();
         } else if (gTrackMusicCurrentSong == ((long (*)(long))trackMusicNoneSong)(2) && overlayUp == 0) {
             gTrackMusicCurrentSong = ((long (*)(long))trackMusicNoneSong)(0);
             fn_802EC12C();
-            fn_802EC1D8();
+            requestMp3Abort();
         } else if (gTrackMusicCurrentSong == ((long (*)(long))trackMusicNoneSong)(0) && sceneActive != 0) {
             gTrackMusicCurrentSong = ((long (*)(long))trackMusicNoneSong)(1);
             fn_802EC12C();
-            fn_802EC1D8();
+            requestMp3Abort();
         }
         holdSongChange = 0;
         if ((unsigned char)gTrackMusicHoldSongChange != 0) {

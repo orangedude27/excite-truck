@@ -1102,71 +1102,97 @@ int fn_802EBE00(int request) {
 #undef KERNEL_RESET_NOTIFY
 }
 
-void fn_802EBE2C(void) {
-    extern int lbl_8055D25C, lbl_8055D260, lbl_8055D264, lbl_80560088, lbl_8056009C, lbl_805600A8, lbl_805600AC, lbl_805600B0;
-    extern char lbl_8055D2D8, lbl_8055D2E0, lbl_8055D2E8, lbl_805584A0, lbl_805584B8, lbl_805544A0;
-    extern float lbl_805651C0, lbl_805651CC;
-    extern void *operatorNewArray(int, void *);
-    extern int fn_802E5DD8();
-    extern int fn_802E6058();
-    extern void spuSetVoicePan(int, float);
-    extern void spuChannelStartLoop(int);
-    extern void OSInitMutex(void *);
-    extern void InitSDFileSystemHandle(void);
-    extern int OSCreateThread();
-    extern void fn_802E2E0C();
-    extern void OSResumeThread(void *);
-    extern void fn_80127C90();
-    extern int fn_802EB7D4();
-    extern void fn_802EAB28(void);
-    extern void fn_802E9EB8(void);
-    int i, off, h;
-    float f;
-
-    lbl_8055D260 = -1;
-    lbl_8055D264 = 0xAC44;
-    lbl_80560078 = (void *)-1;
-    lbl_8055D25C = lbl_8055D264;
-    lbl_8056009C = (int)operatorNewArray(0xED80, (char *)&lbl_8034E260 + 0x6BC);
-    lbl_805600A4 = 0x47FC0;
-    ((long (*)(char *, ...))Abend_Log)((char *)&lbl_8034E260 + 0x6C8, (lbl_805600A4 + 512) >> 10);
-    lbl_805600A0 = (int)operatorNewArray((lbl_805600A4 + 0x1200) * 2 - (lbl_805600A4 + 0x1200), &lbl_8055D2D8);
-    lbl_805600AC = 0x1E000;
-    lbl_805600A8 = (int)operatorNewArray(lbl_805600AC * 2 - lbl_805600AC, &lbl_8055D2E0);
-    lbl_805600B8 = 0x2400;
-    i = 0;
-    off = 0;
-    do {
-        ((volatile int *)&lbl_805600B0)[i] = 0;
-        ((volatile int *)&lbl_80560088)[i] = fn_802E5DD8(&lbl_8055D2E8, 0x7FF8, 0, fn_802EB7D4, i);
-        ((volatile int *)&lbl_80560090)[i] = fn_802E6058();
-        if (i == 0) f = lbl_805651CC; else f = lbl_805651C0;
-        spuSetVoicePan(((volatile int *)&lbl_80560090)[i], f);
-        i++;
-        off += 4;
-    } while (i < 2);
-    i = 0;
-    off = 0;
-    do {
-        spuSetVoiceVolume(((volatile int *)&lbl_80560090)[i], lbl_805651C4);
-        spuSetVoiceRate(((volatile int *)&lbl_80560090)[i], lbl_805651C4);
-        spuChannelStartLoop(((volatile int *)&lbl_80560090)[i]);
-        i++;
-        off += 4;
-    } while (i < 2);
-    off = 0;
-    lbl_805600D0 = 0;
-    OSInitMutex(&lbl_805584A0);
-    fn_802E9CF0();
-    InitSDFileSystemHandle();
-    lbl_80560062 = 1;
-    lbl_80560063 = off;
-    if (OSCreateThread(&lbl_805584B8, fn_802EAB28, 0, &lbl_805544A0 + 0x3FE0, 0x3FE0, 14, 1) == 0) {
-        Abend_Panic((char *)&lbl_8034E260 + 0x6E0);
+void fn_802EBE2C(void)
+{
+  extern int lbl_8055D25C;
+  extern int lbl_8055D260;
+  extern int lbl_8055D264;
+  extern int lbl_80560088;
+  extern int lbl_8056009C;
+  extern int lbl_805600A8;
+  extern int lbl_805600AC;
+  extern int lbl_805600B0;
+  extern char lbl_8055D2D8;
+  extern char lbl_8055D2E0;
+  extern char lbl_8055D2E8;
+  extern char lbl_805584A0;
+  extern char lbl_805584B8[0x400];
+  extern char lbl_805544A0[0x4000];
+  extern float lbl_805651C0;
+  extern float lbl_805651CC;
+  extern void *operatorNewArray(int, void *);
+  extern int Spu_createStreamSample();
+  extern int fn_802E6058();
+  extern void spuSetVoicePan(int, float);
+  extern void spuChannelStartLoop(int);
+  extern void OSInitMutex(void *);
+  extern void InitSDFileSystemHandle();
+  extern int OSCreateThread();
+  extern void KERNEL_AddResetCallback();
+  extern void OSResumeThread(void *);
+  extern void fn_80127C90();
+  extern int fn_802EB7D4();
+  extern void fn_802EAB28(void);
+  extern void fn_802E9EB8(void);
+  int i;
+  int off;
+  int h;
+  float f;
+  lbl_8055D260 = -1;
+  lbl_8055D25C = 0xAC44;
+  lbl_80560078 = (void *) (-1);
+  lbl_8056009C = (int) operatorNewArray(0xED80, ((char *) (&lbl_8034E260)) + 0x6BC);
+  lbl_805600A4 = 0x47FC0;
+  ((long (*)(char *, ...)) Abend_Log)(((char *) (&lbl_8034E260)) + 0x6C8, lbl_805600A4 / 1024);
+  lbl_805600A0 = (int) operatorNewArray(((lbl_805600A4 + 0x1200) * 2) - (lbl_805600A4 + 0x1200), &lbl_8055D2D8);
+  lbl_805600AC = 0x1E000;
+  lbl_805600A8 = (int) operatorNewArray((lbl_805600AC * 2) - lbl_805600AC, &lbl_8055D2E0);
+  lbl_805600B8 = 0x2400;
+  i = 0;
+  off = 0;
+  do
+  {
+    *((volatile int *) (((char *) (&lbl_805600B0)) + off)) = 0;
+    *((volatile int *) (((char *) (&lbl_80560088)) + off)) = Spu_createStreamSample(&lbl_8055D2E8, 0x7FF8, 0, fn_802EB7D4, i);
+    *((volatile int *) (((char *) (&lbl_80560090)) + off)) = fn_802E6058();
+    if (i == 0)
+    {
+      f = lbl_805651CC;
     }
-    fn_802E2E0C(fn_802EBE00, &lbl_8055D2E8);
-    OSResumeThread(&lbl_805584B8);
-    fn_80127C90(fn_802E9EB8, &lbl_8055D2E8);
+    else
+    {
+      f = lbl_805651C0;
+    }
+    spuSetVoicePan(*((volatile int *) (((char *) (&lbl_80560090)) + off)), f);
+    i++;
+    off += 4;
+  }
+  while (i < 2);
+  i = 0;
+  off = 0;
+  do
+  {
+    spuSetVoiceVolume(*((volatile int *) (((char *) (&lbl_80560090)) + off)), lbl_805651C4);
+    spuSetVoiceRate(*((volatile int *) (((char *) (&lbl_80560090)) + off)), lbl_805651C4);
+    spuChannelStartLoop(*((volatile int *) (((char *) (&lbl_80560090)) + off)));
+    i++;
+    off += 4;
+  }
+  while (i < (1 + 1));
+  off = 0;
+  lbl_805600D0 = 0;
+  OSInitMutex(&lbl_805584A0);
+  fn_802E9CF0();
+  InitSDFileSystemHandle();
+  lbl_80560062 = 1;
+  lbl_80560063 = off;
+  if (OSCreateThread(&lbl_805584B8, fn_802EAB28, 0, (&lbl_805544A0) + 0x3FE0, 0x3FE0, 14, 1) == 0)
+  {
+    Abend_Panic(((char *) (&lbl_8034E260)) + 0x6E0);
+  }
+  KERNEL_AddResetCallback(fn_802EBE00, &lbl_8055D2E8);
+  OSResumeThread(&lbl_805584B8);
+  fn_80127C90(fn_802E9EB8, &lbl_8055D2E8);
 }
 
 extern int lbl_80560088, lbl_8056009C, lbl_805600A8;
@@ -1286,7 +1312,7 @@ void fn_802EC1C0(float volume) {
 #pragma pop
 /* Request an abort of the current MP3 track: set when the song changes, then
  * polled by fn_802EC1E4 until the stream thread clears it. */
-void fn_802EC1D8(void) {
+void requestMp3Abort(void) {
     gMp3AbortRequested = 1;
 }
 
@@ -1299,7 +1325,7 @@ void fn_802EC1E4(void) {
     register unsigned int multiplier;
     unsigned int clock;
     int current;
-    fn_802EC1D8();
+    requestMp3Abort();
     ((long (*)(char *, ...))Abend_Log)((char *)&lbl_8034E95C);
     start = fn_802E2C20();
     multiplier = 0x10624DD3;
