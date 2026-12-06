@@ -448,26 +448,38 @@ s32 fn_8000C840(void) {
     return 1;
 }
 
+/* Alternate menu input handler: runs while sAudioFlagB marks the four-entry
+   game-loop menu as active.  0x126/0x128 toggle sAudioFlagC and refresh the UI
+   animation clock; 0x1B/0x53 clear sAudioFlagC and fall through; 0x58/0xD (and
+   the fall-through) confirm the highlighted slot sAudioParamC through the
+   menu's confirm callback sAudioParamA -- sAudioActiveFlag is cleared and set
+   from the callback's result -- or clear sAudioFlagB when sAudioFlagC is not
+   set.  Returns 1 when the message was handled, 0 otherwise. */
 s32 handleMenuInputAlternate(s32 messageId) {
-    /* Handle UI/input state messages: toggle or clear state flags, invoke the state callback when enabled, then refresh; returns 1 if handled. */
+#define sAudioActiveFlag lbl_8055D404
+#define sAudioFlagB lbl_8055D405
+#define sAudioFlagC lbl_8055D406
+#define sAudioParamA lbl_8055D408
+#define sAudioParamC lbl_8055D400
+#define SlotIsEnabled fn_8000C840
     switch (messageId) {
     case 0x126:
-        if (lbl_8055D406 == 0) { lbl_8055D406 = 1; updateUiAnimationClock(1); }
+        if (sAudioFlagC == 0) { sAudioFlagC = 1; updateUiAnimationClock(1); }
         goto done;
     case 0x128:
-        if (lbl_8055D406 != 0) { lbl_8055D406 = 0; updateUiAnimationClock(1); }
+        if (sAudioFlagC != 0) { sAudioFlagC = 0; updateUiAnimationClock(1); }
         goto done;
     case 0x1B:
     case 0x53:
-        lbl_8055D406 = 0;
+        sAudioFlagC = 0;
     case 0x58:
     case 0xD:
-        if (lbl_8055D406 != 0) {
-            if (((s32 (*)(s32))fn_8000C840)(lbl_8055D400) != 0) {
-                lbl_8055D404 = 0;
-                if (((s32 (*)(s32))lbl_8055D408)(lbl_8055D400) == 0) lbl_8055D404 = 1;
+        if (sAudioFlagC != 0) {
+            if (((s32 (*)(s32))SlotIsEnabled)(sAudioParamC) != 0) {
+                sAudioActiveFlag = 0;
+                if (((s32 (*)(s32))sAudioParamA)(sAudioParamC) == 0) sAudioActiveFlag = 1;
             }
-        } else lbl_8055D405 = 0;
+        } else sAudioFlagB = 0;
         goto done;
     default:
         return 0;
@@ -475,6 +487,12 @@ s32 handleMenuInputAlternate(s32 messageId) {
 done:
     activateDashSoundSlot();
     return 1;
+#undef sAudioActiveFlag
+#undef sAudioFlagB
+#undef sAudioFlagC
+#undef sAudioParamA
+#undef sAudioParamC
+#undef SlotIsEnabled
 }
 
 extern void fn_80230B5C(void *);
