@@ -349,6 +349,7 @@ extern f64 lbl_80564960;
 #pragma push
 #pragma processor 750
 #pragma scheduling 603
+#pragma opt_common_subs off
 void fn_802A8A4C(s32 arg0, s32 arg1)
 {
   f32 m[9];
