@@ -3924,7 +3924,7 @@ extern "C" void fn_8015D554(void *arg0) {
 #pragma push
 #pragma processor 750
 /* Returns the current timeline index plus progress toward the next key (time at +0x14, stride 0x38). */
-extern "C" f32 fn_8015D5A4(void *arg0) {
+extern "C" f32 getBonusTrackerPosition(void *arg0) {
     struct V {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
