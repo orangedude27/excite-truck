@@ -285,13 +285,11 @@ s32 fn_8000865C(void) {
 }
 #pragma dont_inline reset
 
-static char s_replayBssPad[0x20];
-void *s_replayBssPadRef = s_replayBssPad;
-
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
 void fn_80008684(s32 arg0) {
+    /* Replay HUD overlay update */
     typedef struct { const char *key; const char *text; u32 gen; } Msg;
     typedef struct { s32 pad; s32 t1; s32 t2; } Timer;
     typedef struct { s32 id; const char *btn; const char *lbl; } Entry;
