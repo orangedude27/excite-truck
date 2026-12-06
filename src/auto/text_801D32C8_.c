@@ -178,7 +178,7 @@ extern int lbl_80562AB4;
 extern char lbl_803383BC[];
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void fn_801D3610(void *outConfig, int configName) {
+extern "C" void loadPhobConfigByName(void *outConfig, int configName) {
     /* Look up a config by name in the known config stores and copy it into outConfig, logging if missing. */
     int storeIds[2];
     int *storeIdPtr;

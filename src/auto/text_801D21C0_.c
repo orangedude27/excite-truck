@@ -31,7 +31,7 @@ __declspec(section ".sdata") extern u8 lbl_8055AC08[];
 __declspec(section ".sdata") extern u8 lbl_8055AC10[];
 __declspec(section ".sdata") extern u8 lbl_8055ABF0[];
 extern void readPhobConfig(void *, void *);
-extern void fn_801D3610(void *, void *);
+extern void loadPhobConfigByName(void *, void *);
 extern s32 fn_802C6FC0(void *, s32, s32);
 extern s32 parseHexString(void *);
 
@@ -661,7 +661,7 @@ extern "C" void readSpawnObject(void *arg0, void *arg1) {
     if (((s32 (*)(void *, void *))readSpawnMinSpeed)(arg0, arg1)) {
         Scn *obj = (Scn *)arg1;
         if (obj->v1((const char *)(base + 0x70)))
-            fn_801D3610(self + 8, obj->v3((const char *)(base + 0x70)));
+            loadPhobConfigByName(self + 8, obj->v3((const char *)(base + 0x70)));
         else
             readPhobConfig(self + 8, arg1);
         *(int *)(self + 0x2C) = obj->v6((const char *)(base + 0x7C), -1);
