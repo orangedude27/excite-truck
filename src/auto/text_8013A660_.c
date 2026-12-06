@@ -26,7 +26,7 @@ extern void *fn_80012820(int);
 extern float defaultSkillRange;
 extern float defaultSpeedFactor;
 extern char srdElementSuffix;
-extern char lbl_80559CBC;
+extern char sfdElementSuffix;
 extern int fn_8013A9C0(void *, void *, void *, void *);
 extern int fn_8027AA48(void);
 extern void Abend_Log(char *, ...);
@@ -218,7 +218,7 @@ extern "C" void getContestSkillSpeed(float *skill_speed, int *entry) {
 
     if (fn_8027AA48() == 0) {
         skill_speed[0] += fn_8013AA68(*(void **)((char *)contest_rec + 0x20), &srdElementSuffix, strings + AI_STR_CONTEST_TABLE, entry);
-        skill_speed[1] += fn_8013AA68(*(void **)((char *)contest_rec + 0x20), &lbl_80559CBC, strings + AI_STR_CONTEST_TABLE, entry);
+        skill_speed[1] += fn_8013AA68(*(void **)((char *)contest_rec + 0x20), &sfdElementSuffix, strings + AI_STR_CONTEST_TABLE, entry);
     }
 }
 #pragma pop
