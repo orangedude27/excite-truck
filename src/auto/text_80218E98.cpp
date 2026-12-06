@@ -606,7 +606,7 @@ extern "C" void *lbl_8033EDC8[];
 extern "C" void *lbl_8033ED44[];
 
 extern f32 minusOneScalar;
-extern f32 lbl_805634AC;
+extern f32 timerExpireThreshold;
 extern f32 oneScalar;
 extern f32 lbl_805634B0;
 extern f32 lbl_805634B4;
@@ -762,7 +762,7 @@ extern "C" void fn_80219044(void *obj) {
             decayRate = *(f32 *)(p + 0x24);
             timer = *(f32 *)(p + 0x1C);
             decrement = decayRate * dt;
-            expireThreshold = lbl_805634AC;
+            expireThreshold = timerExpireThreshold;
             remaining = timer - decrement;
             *(f32 *)(p + 0x1C) = remaining;
             if (remaining <= expireThreshold) {
@@ -785,7 +785,7 @@ extern "C" void fn_80219044(void *obj) {
             decayRate2 = *(f32 *)(p + 0x28);
             timer2 = *(f32 *)(p + 0x20);
             decrement2 = decayRate2 * dt2;
-            expireThreshold2 = lbl_805634AC;
+            expireThreshold2 = timerExpireThreshold;
             remaining2 = timer2 - decrement2;
             *(f32 *)(p + 0x20) = remaining2;
             if (remaining2 <= expireThreshold2) {
