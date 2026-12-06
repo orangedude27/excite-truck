@@ -489,7 +489,7 @@ extern char lbl_802FBF80[];
  * are stubs that answer 0, so the restart path always takes its first branch and
  * the "ignoring mp client 'restart' request" log is dead code.
  * Always answers 1, which keeps the menu's "still selecting" flag cleared. */
-int handleGameLoopMenuConfirm(int entry) {
+/* Confirm callback of the game-loop menu: restart the run (entry 1), install the AXFX audio hooks (entry 2) or stop the loop (entry 3), then reapply the current game state; always reports "selection done". */ int handleGameLoopMenuConfirm(int menuEntry) {
 #define MENU_NONE        0
 #define MENU_RESTART     1
 #define MENU_AUDIO_HOOKS 2
@@ -503,7 +503,7 @@ int handleGameLoopMenuConfirm(int entry) {
 
     int reapplyState = 1;
     if (fn_8016212C() == 0) {
-        switch (entry) {
+        switch (menuEntry) {
         case MENU_NONE: break;
         case MENU_RESTART:
             if (MpClientWantsRestart() == 0) fn_80176734();
