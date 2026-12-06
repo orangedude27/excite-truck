@@ -299,7 +299,7 @@ extern void WENCGetEncodeData(void *, int, short *, int, void *);
 extern void WPADiSendSpeakerStreamData(int, void *, int); /* WPADSendStreamData(chan, data, len) */
 extern void AXRmtAdvancePtr(int);
 extern unsigned char gRmtSpeakerMix[]; /* the AX remote-speaker mix, 0x28 samples per channel */
-extern int lbl_8055FFA8;             /* channels whose voices used a speaker lately */
+extern int gSpeakerActiveMask;             /* channels whose voices used a speaker lately */
 #pragma push
 #pragma use_lmw_stmw off
 /* Remote-speaker pump, the callback of the periodic OS alarm Spu_Init arms:
@@ -324,7 +324,7 @@ extern int lbl_8055FFA8;             /* channels whose voices used a speaker lat
         if (WPADCanSendStreamData(chan) && RjoyGetWpadDeviceHandle(chan) > 0x55 &&
             AXRmtGetSamples(chan, samples, 0x28) == 0x28) {
             sent = 1;
-            if (stream->enabled && (lbl_8055FFA8 & (one << chan))) {
+            if (stream->enabled && (gSpeakerActiveMask & (one << chan))) {
                 unsigned char adpcm[0x14];
                 int restart = stream->restart;
                 int continuing = restart == 0;
@@ -1068,7 +1068,7 @@ void fn_802E6264(void) {
     extern char lbl_8055FFA6;
     extern int lbl_8055D1D0;
     extern int lbl_8055FF88;
-    extern int lbl_8055FFA8;
+    extern int gSpeakerActiveMask;
     extern int lbl_8055FFAC;
     extern char lbl_8034D210[];
     extern int lbl_804FC658[];
@@ -1311,7 +1311,7 @@ void fn_802E6264(void) {
         for (i = 0; i < 10; i++) {
             flags |= lbl_804FC658[i];
         }
-        lbl_8055FFA8 = flags;
+        gSpeakerActiveMask = flags;
         lbl_8055FFA6 = 0;
     }
 }
