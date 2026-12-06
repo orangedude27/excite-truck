@@ -1116,7 +1116,6 @@ float fn_802383F4(void) { return lbl_805636E0; }
 
 #pragma push
 #pragma processor 750
-#pragma scheduling invalid_target
 void fn_802383FC(TrailMgr *mgr) {
     extern float getActiveTimeSeconds(void);
     extern void *fn_8022EDE4(float *, float);
