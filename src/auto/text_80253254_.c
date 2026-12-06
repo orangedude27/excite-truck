@@ -1861,7 +1861,7 @@ struct UiViewSetup {
 #pragma push
 #pragma processor 750
 #pragma cplusplus off
-void fn_802566A4(void *arg0)
+void drawCarPreviewFourLightPasses(void *arg0)
 {
     extern void *DrawList_getCurrentMatrix(void);
     extern void PSVECCrossProduct(float *, float *, float *);
@@ -2207,7 +2207,7 @@ extern float lbl_80563A00, lbl_80563A04, lbl_80563A14, lbl_80563AA4, lbl_8055F33
     }
 
     if (model->mode == 1)
-        fn_802566A4(model);
+        drawCarPreviewFourLightPasses(model);
 
     if (model->stretch != 0) {
         *(u8 *)(frame + 0x18) = fn_802C2C00(1);
