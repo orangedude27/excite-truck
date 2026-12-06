@@ -1057,6 +1057,7 @@ extern float lbl_80564CCC, lbl_80564CC4, lbl_80564CD8;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma ppc_psq_save off
+#pragma scheduling off
 extern "C" void fn_802BA010(void *arg0, int arg1) {
     struct Dummy {
         virtual void v0();
