@@ -428,7 +428,7 @@ void fn_8001BF0C(s32 record, f32 value) {
 #pragma dont_inline on
 #pragma paired off
 #pragma paired_single off
-/* Float counterpart of the integer statistic check (fn_8001C0EC): say whether
+/* Float counterpart of the integer statistic check (evaluateIntStat): say whether
    `threshold` compares true against a statistic's float value -- greater-than or
    less-than as the stat record's compare-type bits (0x40000 / 0x20000) select,
    with the current value at +0x1C when the statistic has one and the configured
@@ -514,7 +514,7 @@ void fn_8001C0E8(void) {
 
 extern const char lbl_802FD718[];
 #pragma dont_inline on
-s32 fn_8001C0EC(void *stat, s32 threshold) {
+s32 evaluateIntStat(void *stat, s32 threshold) {
     /* Evaluate an integer statistic against a threshold: read the stat's current
      * value (from its override getter when configured), then compare it less-than
      * or greater-than according to the compare-type bits (0x40000 / 0x20000) of

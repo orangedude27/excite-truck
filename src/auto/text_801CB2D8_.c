@@ -58,7 +58,7 @@ extern int isBootOption400Set(void);
 extern int fn_8000DA10(void);
 extern s32 *__AXFXGetLfoSinTable_801769CC(void);
 extern int fn_800167F4(void);
-extern int fn_8001C0EC(int);
+extern int evaluateIntStat(int);
 extern int fn_8001C0E8(int, int);
 extern int fn_80128668(void *);
 #pragma push
@@ -2262,7 +2262,7 @@ void fn_801CEA28(void *slot) {
 
 extern int fn_80128668(void *);
 extern void fn_801CBD04(void *);
-extern int fn_8001C0EC(int);
+extern int evaluateIntStat(int);
 extern int fn_8001C0E8(int, int);
 #pragma scheduling on
 int fn_801CEA6C(void *obj, int value) {
@@ -2271,7 +2271,7 @@ int fn_801CEA6C(void *obj, int value) {
      * primary record's current value, and is then stored into that record as its
      * override; every optional record that is set has to accept `value` too.
      * Returns 0 as soon as one of them refuses, 1 when all of them accept. */
-#define BeatsRecord fn_8001C0EC /* (record, value): does value beat the record? */
+#define BeatsRecord evaluateIntStat /* (record, value): does value beat the record? */
 #define SetOverride fn_8001C0E8 /* (record, value): store value in the record */
     int record;
     record = *(int *)obj;
