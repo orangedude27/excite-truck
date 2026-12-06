@@ -53,7 +53,7 @@ class FileCd {
 public:
     virtual void release(int destroyFlag);              // 0x08 fn_802E4030
     virtual int create(void *owner, char *path);        // 0x0C fn_802E4070: "create not supported"
-    virtual void *open(void *owner, char *path);        // 0x10 fn_802E40A0
+    virtual void *open(void *owner, char *path);        // 0x10 FileCd_open
     virtual int openWritable(void *owner, char *path);  // 0x14 fn_802E4250: "open writable not supported"
     virtual int openAtEnd(void *owner, char *path);     // 0x18 FileDisk_open: opens, then seeks to the end
     virtual void close(void *file);                     // 0x1C FileCd_close: releases the node
@@ -194,7 +194,7 @@ int fn_802E4070(void) {
 
 #pragma push
 #pragma cplusplus on
-/* Open a file by path: allocate a FileDisk node from the fdo pool, resolve its DVD info and return it with its cursor at the start, or 0 on failure. */ extern "C" void *fn_802E40A0(void *owner, char *path) {
+/* Open a file by path: allocate a FileDisk node from the fdo pool, resolve its DVD info and return it with its cursor at the start, or 0 on failure. */ extern "C" void *FileCd_open(void *owner, char *path) {
     // filecd "open": carve a FileDisk node out of this TU's "fdo" pool, point it
     // at "path" on the DVD and hand it back with its read cursor at the start of
     // the file.  Returns 0 when the pool is full or the file is not on the disc.
