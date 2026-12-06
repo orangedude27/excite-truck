@@ -85,7 +85,7 @@ extern void resetAnimPlayer(s32);
 extern char lbl_80330AEC[];
 /* Label-key table for the Crush-mode results overlay: HUD text nodes and
    info panels are looked up by the scene manager using offsets into this. */
-extern char lbl_803306D0[];
+extern char gRingChallengeStrings[];
 extern void boundedSprintf(void *, s32, const char *, ...);
 extern void Abend_Panic(const char *, ...);
 extern void fn_8001B450(s32);
@@ -351,7 +351,7 @@ typedef struct CrushRoundState8016B964 {
     }
     ((void (*)(void *, s32, const void *, ...))boundedSprintf)(round->countText, 0x14, &lbl_8055A208, counted);
     if ((s8)lbl_8055E374 == 0) {
-        initLocalizedMessage(lbl_8043036C, lbl_803306D0);
+        initLocalizedMessage(lbl_8043036C, gRingChallengeStrings);
         lbl_8055E374 = 1;
     }
     if (round->flag10 != 0) {
@@ -481,8 +481,8 @@ extern "C" void *createRingChallengeMaster(void *setup) {
      * it, install its vtable and sub-objects, add one "playerdata" entry per slot
      * in setup's count, then initialize the region/difficulty fields and the
      * "chal_prerace.sfx" sound. */
-    u8 *master = (u8 *)operatorNew(0x1B4, lbl_803306D0 + 0x20);
-    char *strings = lbl_803306D0;
+    u8 *master = (u8 *)operatorNew(0x1B4, gRingChallengeStrings + 0x20);
+    char *strings = gRingChallengeStrings;
     if (master != 0) {
         installBaseVtable((void **)master);
         *(void **)master = lbl_80330990;
@@ -686,7 +686,7 @@ extern "C" void loadRingSetConfig(void *arg0) {
     };
     struct Entry { u8 b; s32 w; f32 a; f32 c; };
     s32 i;
-    const char *base = lbl_803306D0;
+    const char *base = gRingChallengeStrings;
     char buf[0x28];
     Cfg *cfg;
     void *obj;
@@ -876,7 +876,7 @@ extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
         virtual void m20(); virtual void m21();
         virtual Item *at(s32);
     };
-    char *str = lbl_803306D0;
+    char *str = gRingChallengeStrings;
     List8016C768 *list;
     Item *obj;
     s32 count1, i1, count2, i2, idx;
@@ -1123,7 +1123,7 @@ extern s32 fn_80204CF0(void);
        vtable, load the obstacle table, the gem art set and the seven sound
        effects the challenge plays, and start it with no ring sets, no pending
        map marker and the difficulty the game is currently on. */
-    char *const base = lbl_803306D0; /* this module's strings */
+    char *const base = gRingChallengeStrings; /* this module's strings */
     f32 zero;
     void *failSound;
     void *ringHitSound;
@@ -1169,7 +1169,7 @@ void initInlineItemList(void *list) {
 
 /* --- RingChallengeMaster (gRingChallengeMaster) -------------------------------------
  * 0x1B4-byte singleton built by createRingChallengeMaster under the heap name "ringchalmaster"
- * (lbl_803306D0 + 0x20).  Its ring-set controller sub-object starts at +0x30
+ * (gRingChallengeStrings + 0x20).  Its ring-set controller sub-object starts at +0x30
  * (constructed by constructRingSetController), so the fields below are that sub-object's
  * +0x18 .. +0x44; the same sub-object is what refreshRingSetMapMarker / fn_8016DFB8 /
  * fn_8016E06C / resetChallengeSetEntry are handed directly.
@@ -1223,7 +1223,7 @@ void initInlineItemList(void *list) {
     char setName[0x20];   /* "set_%i_5" &c., for the gem-set reset */
     char markerName[0x20]; /* the same name, for the marker position lookup */
     register u8 *master = (u8 *)gRingChallengeMaster;
-    register char *strings = lbl_803306D0;
+    register char *strings = gRingChallengeStrings;
     FloatPair8016A6B0 pos15, pos10, pos5;
     s32 difficulty;
 
@@ -1607,7 +1607,7 @@ void refreshRingSetMapMarker(void *controller)
     /* Release the old marker slot, build the ring-set name for the current
        difficulty, measure its text and reserve a fresh map marker. */
     char labelText[0x20];
-    register char *strings = lbl_803306D0;
+    register char *strings = gRingChallengeStrings;
     register void *ctrl = controller;
     s32 oldMarkerSlot;
     s32 difficulty;
@@ -1668,11 +1668,11 @@ extern void fn_8001B450(s32);
 extern void fn_802BAF98(void *, s8);
 void fn_8016DFB8(void *object) {
     /* Formats a mode-specific label for this object's value (+0x2C) based on its
-       display mode (+0x44): modes 0/1/2 use format strings at lbl_803306D0+0x264/
+       display mode (+0x44): modes 0/1/2 use format strings at gRingChallengeStrings+0x264/
        0x270/0x27C, any other logs the error string at +0x288, then passes the
        resulting text buffer to fn_8016A15C. */
     char textBuffer[30];
-    char *formatBase = lbl_803306D0;
+    char *formatBase = gRingChallengeStrings;
     switch (*(s32 *)((u8 *)object + 0x44)) {
     case 0:
         boundedSprintf(textBuffer, 0x1E, formatBase + 0x264, *(s32 *)((u8 *)object + 0x2C));
@@ -1757,7 +1757,7 @@ extern void fn_8016A240(void *);
 // handles, and release the set's marker handle when one is active.
 void resetChallengeSetEntry(void *set, s32 setIndex) {
     char label[0x28];
-    register char *labelTable = lbl_803306D0;
+    register char *labelTable = gRingChallengeStrings;
     s32 state = *(s32 *)((u8 *)set + 0x44);
     switch (state) {
     case 0:
@@ -1850,7 +1850,7 @@ extern "C" int drawCrushHudInfoPanels(void *master, int playerIndex) {
 #define drawPanelText hudPrintFormatted
 #define getPlayerNumber GetPlayerCarIndex
 #define getScore getStatTableValue
-#define resultsLabels lbl_803306D0
+#define resultsLabels gRingChallengeStrings
 #define fadeMax lbl_80561984
 #define fadeMin lbl_80561980
 #define textWidthScale lbl_80561988
@@ -2092,7 +2092,7 @@ void fn_8016EA9C(void *arg0)
     void *ptr;
   };
   struct Obj *obj = (struct Obj *)arg0;
-  char *const base = lbl_803306D0;
+  char *const base = gRingChallengeStrings;
   union
   {
     struct ParamEntry table[16];
@@ -2218,7 +2218,7 @@ extern void destroyEntrySetHolder(s32, s32);
 #pragma ppc_psq_save off
 #pragma cplusplus on
 extern "C" void fn_8016EFA4(void *arg0, s32 arg1) {
-    char *base = lbl_803306D0;
+    char *base = gRingChallengeStrings;
     void **temp_r28;
     void *temp_r27;
     s32 var_r27, var_r26, var_r25;
@@ -2904,7 +2904,7 @@ extern "C" void fn_8016DE20(void *);
 extern "C" void fn_802E317C(const char *);
 extern "C" void fn_8016B964(void *, s32, s32, s32);
 extern "C" void fn_8016E1B4(void *, s32);
-extern "C" char lbl_803306D0[];
+extern "C" char gRingChallengeStrings[];
 extern "C" u8 lbl_8055A20C;
 extern "C" f32 sCurrentGameTime;
 extern "C" f32 lbl_80561980;
@@ -3101,7 +3101,7 @@ loop_83:
                     M2C_FIELD(arg0, f32 *, 0xA0) = (f32) sCurrentGameTime;
                 }
                 if ((s32) M2C_FIELD(arg0, u8 *, 0x78) != 0) {
-                    var_r3 = getLocalizedText(lbl_803306D0 + 0x744);
+                    var_r3 = getLocalizedText(gRingChallengeStrings + 0x744);
                     var_r6 = (u8 *)arg0 + 0x15E;
                     var_r5 = 0x14;
 loop_59:
@@ -3117,7 +3117,7 @@ loop_59:
                             goto loop_59;
                         }
                     }
-                    var_r3_2 = getLocalizedText(lbl_803306D0 + 0x768);
+                    var_r3_2 = getLocalizedText(gRingChallengeStrings + 0x768);
                     var_r6_2 = (u8 *)arg0 + 0x172;
                     var_r5_2 = 0x14;
 loop_63:
@@ -3150,7 +3150,7 @@ loop_67:
                         }
                     }
                 } else {
-                    var_r3_3 = getLocalizedText(lbl_803306D0 + 0x78C);
+                    var_r3_3 = getLocalizedText(gRingChallengeStrings + 0x78C);
                     var_r6_4 = (u8 *)arg0 + 0x186;
                     var_r5_4 = 0x14;
 loop_72:
@@ -3282,7 +3282,7 @@ loop_80:
                         var_r0 = 2;
                         break;
                     default:
-                        Abend_Panic(lbl_803306D0 + 0x7A8);
+                        Abend_Panic(gRingChallengeStrings + 0x7A8);
                         var_r0 = 0;
                         break;
                     }
@@ -3380,7 +3380,7 @@ s32 fn_80170E88(void *entry) {
  * accessor family (fn_80170E78/80/88 are its sibling field getters). */
 u8 fn_80170E90(void *entry) { return *(u8 *)((u8 *)entry + 8); }
 
-extern char lbl_803306D0[];
+extern char gRingChallengeStrings[];
 extern char lbl_80330AEC[];
 extern char lbl_8033072C[];
 extern char lbl_803308A0[];
@@ -3388,7 +3388,7 @@ extern f32 lbl_80561980;
 extern void Abend_Panic(const char *, ...);
 /* Format a status label for arg0's kind (field 0x44) and value (field 0x2C) into the output buffer; panics on unknown kinds. */
 void fn_80170E98(void *source, void *buffer, s32 bufferSize) {
-    register const char *messages = lbl_803306D0;
+    register const char *messages = gRingChallengeStrings;
     s32 kind = *(s32 *)((u8 *)source + 0x44);
 
     switch (kind) {
