@@ -925,7 +925,7 @@ extern "C" void *fn_8012B32C(const char *arg0) {
 extern "C" char *gameStrrchr(char *, int);
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void fn_8012B3D4(char *arg0, int arg1, char *arg2, int arg3, char *arg4) {
+extern "C" void splitResourcePath(char *arg0, int arg1, char *arg2, int arg3, char *arg4) {
     /* Splits path in arg4 at the last '/': copies directory part to arg0 (arg1 bytes max)
        and filename part to arg2 (arg3 bytes max). If no '/', arg0 becomes empty and arg2 gets the whole path. */
     char *src;
@@ -1014,7 +1014,7 @@ extern "C" void *findResourceEntry(char *path, s32 *entryIndexOut, u32 flags) {
     allowNotReady = flags & 1;
     suppressErrors = (flags >> 1) & 1;
     path = (char *)fn_8012B4E4((u8 *)path, (s8 *)&hasWildcard);
-    fn_8012B3D4(dir, 0x100, name, 0x100, path);
+    splitResourcePath(dir, 0x100, name, 0x100, path);
     if (hasWildcard != 0 && (s8)dir[0] == 0) {
         Abend_Log(lbl_8032A970, path);
     }
