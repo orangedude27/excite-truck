@@ -1432,7 +1432,7 @@ extern "C" s32 releaseResourceSlot(void *arg0) {
 
 #pragma dont_inline on
 /* Bind a request to a device object (its +0x2C request field) and report success. */
-extern "C" s32 fn_800A625C(void *device, s32 request) {
+extern "C" s32 bindRequestToDevice(void *device, s32 request) {
     *(s32 *)((char *)device + 0x2C) = request;
     return 0;
 }
@@ -1530,7 +1530,7 @@ extern "C" void fn_800A71D0(void *, s32);
 /* --- the async device-operation layer -------------------------------------------
  * Each of these objects drives the one below it (the +0x04 target, whose first word
  * is a vtable of the operations) and works for the request last bound to it by
- * fn_800A625C.  Every operation answers the same way: 0 while there is nothing to
+ * bindRequestToDevice.  Every operation answers the same way: 0 while there is nothing to
  * report, VF_OP_ERROR once the operation is over and has left its error in that
  * request (fn_800A71D8 reads the error back), and VF_OP_NO_SEMAPHORE when the object
  * has no semaphore to run under at all. */
@@ -1930,7 +1930,7 @@ found:
         return 10;
 
     slotOffset = (u32)slotIndex * 0x28;
-    result = fn_800A625C(device, (s32)((u8 *)&resourceManagerState + slotOffset + 0x61C));
+    result = bindRequestToDevice(device, (s32)((u8 *)&resourceManagerState + slotOffset + 0x61C));
     if (result != 0)
         return result;
 
@@ -1980,7 +1980,7 @@ extern "C" s32 fn_800A71E0(s32 device, void *info) {
     return result & ((s32)(-result | result) >> 0x1F);
 }
 
-extern "C" s32 fn_800A625C(void *, s32);
+extern "C" s32 bindRequestToDevice(void *, s32);
 extern "C" s32 fn_800A62A8(void *);
 extern "C" s32 fn_800A7214(void *device) {
     /* Mark the device as ready: call its prepare/open handlers once if not already done. */
@@ -1991,7 +1991,7 @@ extern "C" s32 fn_800A7214(void *device) {
         goto already_ready;
     }
 
-    status = fn_800A625C(*(void **)((u8 *)device + 4), (s32)device);
+    status = bindRequestToDevice(*(void **)((u8 *)device + 4), (s32)device);
     if (status != 0) {
         return status;
     }
@@ -2018,7 +2018,7 @@ extern "C" s32 fn_800A728C(void *device) {
     /* Opens/readies the device, returning 0 on success or an error/status code. */
     if ((*(u32 *)device & 8) != 0)
         goto retC;
-    result = fn_800A625C(*(void **)((u8 *)device + 4), (s32)device);
+    result = bindRequestToDevice(*(void **)((u8 *)device + 4), (s32)device);
     if (result != 0)
         return result;
     result = advanceDeviceOperation(*(void **)((u8 *)device + 4));
@@ -2039,7 +2039,7 @@ setflag:
 /* Bind the object to its underlying device handle, then perform a control step
    on it; return 0 on success or a negative-clamped nonzero status. */
 extern "C" s32 fn_800A7338(void *object, s32 param) {
-    s32 result = fn_800A625C(*(void **)((u8 *)object + 4), (s32)object);
+    s32 result = bindRequestToDevice(*(void **)((u8 *)object + 4), (s32)object);
     if (result != 0) {
         return result;
     }
@@ -2062,7 +2062,7 @@ extern "C" s32 fn_800A73A0(void *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s
     if (((flags & 8) != 8) || ((flags & 2) == 2)) {
         return 0xF;
     }
-    result = fn_800A625C(*(void **)((u8 *)arg0 + 4), (s32)arg0);
+    result = bindRequestToDevice(*(void **)((u8 *)arg0 + 4), (s32)arg0);
     if (result != 0) {
         return result;
     }
@@ -2092,7 +2092,7 @@ extern "C" s32 fn_800A7484(void *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s
         return 0xF;
     }
 
-    result = fn_800A625C(*(void **)((u8 *)arg0 + 4), (s32)arg0);
+    result = bindRequestToDevice(*(void **)((u8 *)arg0 + 4), (s32)arg0);
     if (result != 0) {
         return result;
     }
@@ -2125,7 +2125,7 @@ extern "C" s32 fn_800A7568(void *arg0, s32 arg1) {
     s32 ret = 0;
     s32 drvRet;
     if (*(u32 *)arg0 & 8) {
-        drvRet = fn_800A625C(*(void **)((u8 *)arg0 + 4), (s32)arg0);
+        drvRet = bindRequestToDevice(*(void **)((u8 *)arg0 + 4), (s32)arg0);
         if (drvRet != 0) {
             return drvRet;
         }
@@ -2150,7 +2150,7 @@ extern "C" s32 fn_800A7610(void *operation) {
         goto not_ready;
     }
 
-    status = fn_800A625C(*(void **)((u8 *)operation + 4), (s32)operation);
+    status = bindRequestToDevice(*(void **)((u8 *)operation + 4), (s32)operation);
     if (status != 0) {
         return status;
     }
