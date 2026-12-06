@@ -3257,8 +3257,15 @@ void fn_8019743C(void *p, void *arg1) {
 
 #pragma processor reset
 int considerMovingTruckTarget(void *self, void *candidate) {
-    // Check whether a candidate is within angular/distance bounds of self; if so,
-    // report it via recordTruckTargetHit and return 1. Returns 0 when rejected/filtered out.
+    /* Truck-AI target check: a candidate whose relative angle (candidate +0x10,
+     * negated) is not above the 4.44444 bound is only allowed when it is the
+     * target already being followed (self +0x114) and its angle is above the
+     * lower 2.22222 hysteresis bound. Allowed candidates that are not the
+     * excluded id (self +0x2C4) get their predicted future offset from
+     * predictTruckFutureX, clamped by the radius sum (self +0x278 + candidate
+     * +4); when that is under the 5.0 + self +0x274 limit, recordTruckTargetHit
+     * is told about it and the function returns 1. Bit 1 of self +0x2D0 rejects
+     * every candidate outright. */
     int id;
     int result = 0;
     int valid;
@@ -3268,7 +3275,7 @@ int considerMovingTruckTarget(void *self, void *candidate) {
     float distance;
     float bound;
     float limit;
-    extern float lbl_80562160, lbl_80562170, lbl_80562184;
+    extern float lbl_80562160 /* 4.44444 */, lbl_80562170 /* 2.22222 */, lbl_80562184 /* 5.0 */;
     extern float predictTruckFutureX(void *);
     extern double __fabs(double);
     extern void recordTruckTargetHit(void *, int, float, float, float);
