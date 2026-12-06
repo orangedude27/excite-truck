@@ -4322,7 +4322,7 @@ extern "C" void resetAnimPlayer(int);
 #pragma push
 #pragma scheduling invalid_target
 /* Reset the ArtAnim sub-state at +0x134 of an ArtAnim manager: idle state/timer, cleared counters, stop every cue in its DSA animation player and reactivate its six tracked items. */
-extern "C" void resetArtAnimState(void *artAnim) {
+/* Resets the ArtAnim sub-state at +0x134: idle state/timer, cleared counters, stops every cue in its animation player and reactivates its six tracked items. */ extern "C" void resetArtAnimState(void *artAnim) {
     struct AnimItem {
         u8 pad0[0x4A];
         u8 active;
