@@ -1295,7 +1295,7 @@ u64 lbl_8035EE20[7] __attribute__((aligned(32)));
 static s16 __AXRmtOutBuffer[4][180] __attribute__((aligned(32)));
 static u8 __AXOutSBuffer[768] __attribute__((aligned(32)));
 static u32 __AXOutBuffer[3][96] __attribute__((aligned(32)));
-extern volatile u32 lbl_8055D788;
+extern volatile u32 AXOutFrame;
 extern s32 AXRmtDspPtr, AXRmtBuffLen, AXRmtCpuPtr;
 extern void __AXSyncPBs_80032EAC(u32);
 extern void __AXPrintStudio(void);
@@ -1350,14 +1350,14 @@ void CircleBufferInitialize(u32 arg0) {
     }
 
     AXRmtDspPtr = ptr;
-    CircleBufferReadBytes((u32)__AXOutSBuffer, (u32)__AXOutBuffer[lbl_8055D788], rmt);
-    lbl_8055D788++;
+    CircleBufferReadBytes((u32)__AXOutSBuffer, (u32)__AXOutBuffer[AXOutFrame], rmt);
+    AXOutFrame++;
 
     if (lbl_8055D75C == 1) {
-        lbl_8055D788 %= 3;
+        AXOutFrame %= 3;
     } else {
-        lbl_8055D788 &= 1;
-        AIInitDMA(__AXOutBuffer[lbl_8055D788], 0x180);
+        AXOutFrame &= 1;
+        AIInitDMA(__AXOutBuffer[AXOutFrame], 0x180);
     }
 
     lbl_8035EE20[5] = OSGetTime();
@@ -1533,7 +1533,7 @@ void fn_800320E8(s32 arg0) {
     u32 i;
     void *buffers[4];
 
-    lbl_8055D788 = 0;
+    AXOutFrame = 0;
     lbl_8055D784 = 0;
     lbl_8055D75C = arg0;
     lbl_8055D768 = 0;
@@ -1616,7 +1616,7 @@ void fn_800320E8(s32 arg0) {
         lbl_8055D784 &= 1;
     } else {
         dma = base + 0x8E0;
-        AIInitDMA(dma + lbl_8055D788 * 0x180, 0x180);
+        AIInitDMA(dma + AXOutFrame * 0x180, 0x180);
     }
     AIStartDMA();
 }
