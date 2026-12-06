@@ -323,7 +323,7 @@ void fn_801E65BC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4)
    floats, out = in * m) and store the result in out.  When out and in are the
    same vector the source is read into registers first, so it is safe to
    transform in place. */
-void Mtx33MultVec(void *argOut, void *argIn, void *argMtx) {
+/* Transforms vector in by the 3x3 matrix m (out = in * m); reads the source into registers first when out aliases in, so in-place is safe. */ void Mtx33MultVec(void *argOut, void *argIn, void *argMtx) {
     Vec *out = (Vec *)argOut;
     float *in = (float *)argIn;
     const float *m = (const float *)argMtx;
