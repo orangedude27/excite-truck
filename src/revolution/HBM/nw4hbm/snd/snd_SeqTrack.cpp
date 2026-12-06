@@ -433,6 +433,10 @@ vs16* SeqTrack::GetVariablePtr(int varNo) {
     return NULL;
 }
 
+// Starts a note on this track. A tie reuses the last channel (retuning it and rescaling
+// its initial volume); otherwise a voice is allocated with the track's parser params and
+// registered on the track. Then the envelope is applied and the pitch sweep (portamento)
+// is set up, either from the tie's own time or from the track's porta time and key delta.
 Channel* SeqTrack::NoteOn(int key, int velocity, s32 portatime, bool tie) {
     NW4HBMAssertHeaderClampedLRValue_Line(key, 0, 127, 778);
     NW4HBMAssertHeaderClampedLRValue_Line(velocity, 0, 127, 779);
