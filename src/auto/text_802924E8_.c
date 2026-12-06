@@ -1149,7 +1149,8 @@ check:
     if (i < *(s32 *)((u8 *)arg0 + 0x4C2C)) goto body;
 }
 
-typedef struct { unsigned int first, second; } Pair_80293BB4;
+typedef struct { unsigned int first, second; } WordPair;
+typedef WordPair Pair_80293BB4;
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 void spawnTerrainChunk(void *effect, const float *position, const float *velocity, short entry) {
