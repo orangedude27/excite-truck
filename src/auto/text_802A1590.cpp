@@ -707,7 +707,7 @@ extern "C" float lbl_80564768;
 extern "C" float lbl_8056476C;
 extern "C" float lbl_80564770;
 extern "C" void fn_8028E58C(void*, void*, void*, f32);
-extern "C" void fn_802A4538(void*, void*, void*, f32);
+extern "C" void spawnTrailParticle(void*, void*, void*, f32);
 #pragma push
 #pragma processor 750
 extern "C" void fn_802A2120(void* arg0, void* arg1, s32 arg2) {
@@ -761,7 +761,7 @@ extern "C" void fn_802A2120(void* arg0, void* arg1, s32 arg2) {
             unsigned char* addr = (unsigned char*)arg0 + (*(s32*)((char*)arg1 + 4) << 4) + (arg2 - 2) * 4 + 0x14;
             take = *(f32*)addr > lim;
             if (take) {
-                fn_802A4538((void*)*(s32*)((char*)arg0 + 0x10), (void*)vec, (void*)(*(unsigned char**)arg1 + 0x34), f31);
+                spawnTrailParticle((void*)*(s32*)((char*)arg0 + 0x10), (void*)vec, (void*)(*(unsigned char**)arg1 + 0x34), f31);
             }
         }
     }
@@ -1847,7 +1847,7 @@ extern "C" void fn_802A4524(void *emitter) {
 extern "C" f32 fn_80287BC8(f32, f32);
 extern "C" f32 fn_801E7E18(void);
 #pragma scheduling invalid_target
-extern "C" void fn_802A4538(void* arg0, void* arg1, void* arg2, f32 farg0) {
+extern "C" void spawnTrailParticle(void* arg0, void* arg1, void* arg2, f32 farg0) {
     /* Append a particle/emitter record (pos, scaled velocity/jitter, time, weight) if the emitter is active and has capacity. */
     f32 savedWeight = farg0;
     long writeIndex = *(s32*)((char*)arg0 + 4);
