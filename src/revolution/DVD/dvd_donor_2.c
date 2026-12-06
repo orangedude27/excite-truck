@@ -821,6 +821,8 @@ static void stateOpenPartition(DVDCommandBlock* block) {
                         cbForStateOpenPartition);
 }
 
+/* Callback for the re-issued open-partition command: unlike cbForStateOpenPartition it
+   resumes the command that was pending instead of moving on to the disk-ID check. */
 static void cbForStateOpenPartition2(u32 intType) {
     StampIntType(intType);
 
