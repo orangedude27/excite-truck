@@ -1245,7 +1245,7 @@ u16 TRKGetCCMask1(void) {
     return lbl_8055D734;
 }
 
-u16 fn_80031C7C(void) {
+u16 TRKGetCCMask2(void) {
     /* Return the second debug CC channel mask (ccMask2, lbl_8055D732). */
     return lbl_8055D732;
 }
@@ -1509,7 +1509,7 @@ void fn_800320E8(s32 arg0) {
     lbl_8055D75C = arg0;
     lbl_8055D768 = 0;
 
-    base = lbl_8035EE20;
+    base = (u8 *)lbl_8035EE20;
     p = (s32 *)(base + 0x8E0);
     i = 0x20;
     do {
@@ -1523,7 +1523,7 @@ void fn_800320E8(s32 arg0) {
         p[7] = 0;
         p[8] = 0;
         p += 9;
-    } while (--i != 0);
+    } while (--i > 0);
     DCFlushRange(base + 0x8E0, 0x480);
 
     p = (s32 *)(base + 0x5E0);
