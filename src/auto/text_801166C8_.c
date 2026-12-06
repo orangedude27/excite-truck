@@ -909,8 +909,11 @@ s32 *fn_8011770C(void *arg0, s32 arg1) {
     u32 roundedHeight_2;
     u32 blockBytes;
     struct BinkObj *allocated;
+    u32 isMem;
     u32 activeFlags;
-    s32 *result;
+    u8 *record, *outA, *outB, *outC, *outD;
+    u32 i, kept, dstOffset, tableOffset;
+    u32 scanIndex;
     register s32 (*openStream)(void *, void *, s32) = fn_8011ACC4;
 
     if (!(arg1 & 0x4000)) {
@@ -965,23 +968,22 @@ err_close:
             *(u32 *)(local.state + 0x20) |= height;
         else
             *(u32 *)(local.state + 0x20) |= __repair_phase_magic & 0x70000000;
+        switch (*(u32 *)(local.state + 0x20) & 0x70000000) {
+        case 0x20000000:
+        case 0x10000000:
+            *(u32 *)(local.state + 4) <<= 1;
+            break;
+        case 0x30000000:
+            *(u32 *)(local.state + 0) <<= 1;
+            break;
+        case 0x50000000:
+        case 0x40000000:
+            *(u32 *)(local.state + 0) <<= 1;
+            *(u32 *)(local.state + 4) <<= 1;
+            break;
+        }
     }
-    switch (*(u32 *)(local.state + 0x20) & 0x70000000) {
-    case 0x20000000:
-    case 0x10000000:
-        *(u32 *)(local.state + 4) <<= 1;
-        break;
-    case 0x30000000:
-        *(u32 *)(local.state + 0) <<= 1;
-        break;
-    case 0x50000000:
-    case 0x40000000:
-        *(u32 *)(local.state + 0) <<= 1;
-        *(u32 *)(local.state + 4) <<= 1;
-        break;
-    }
-    if (magic == 0x664B4942) {
-    } else if (magic == 0x674B4942) *(u32 *)(local.state + 0x20) |= 0x18000;
+    if (magic == 0x664B4942 || magic == 0x674B4942) *(u32 *)(local.state + 0x20) |= 0x18000;
     else if (magic == 0x684B4942) *(u32 *)(local.state + 0x20) |= 0x8000;
     *(u32 *)(local.state + 0x8) = 0;
     *(u32 *)(local.state + 0xCC) = *(u32 *)(local.header + 0x10);
@@ -7088,54 +7090,66 @@ void fn_80122ED8(s32 length, void *data, s32 twiddleOffset, void *twiddleBase) {
     fn_801231B8(length, data, twiddleOffset, twiddleBase);
 }
 #pragma scheduling reset
-void fn_80122FA4(s32 arg0, void *arg1, s32 arg2, void *arg3) {
-    s32 n = arg0 >> 2;
-    f32 *a = (f32 *)arg1;
-    f32 *w = (f32 *)arg3;
-    s32 k, m;
-    f32 *pa;
-    s32 step;
-    while (n > 0x80) {
-        f32 *pb;
-        m = n;
-        pa = w + (arg2 - (n >> 1));
-        pb = w + (arg2 - n);
-        for (; m < arg0; m *= 4) {
-            step = m * 4;
-            for (k = m - n; k < arg0; k += step) {
-                fn_801233F8(n, (volatile f32 *)(a + k), pa);
-                fn_801237C4(n, a + (m + k), pb);
-                fn_801233F8(n, (volatile f32 *)(a + (k + m * 2)), pa);
-            }
-        }
-        fn_801233F8(n, (volatile f32 *)(a + (arg0 - n)), pa);
-        n >>= 2;
-    }
+void fn_80122FA4(s32 arg0, void *arg1, s32 arg2, void *arg3)
+{
+  s32 n = arg0 >> 2;
+  f32 *a = (f32 *) arg1;
+  f32 *w = (f32 *) arg3;
+  s32 k;
+  s32 m;
+  f32 *pa;
+  s32 step;
+  while (n > 0x80)
+  {
+    f32 *pb;
+    m = n;
+    pa = w + (arg2 - (n >> 1));
+    pb = w + (arg2 - n);
+    for (; m < arg0; m *= 4)
     {
-        f32 *pb;
-        m = n;
-        pa = w + (arg2 - (n >> 1));
-        pb = w + (arg2 - n);
-        for (; m < arg0; m *= 4) {
-            step = m * 4;
-            for (k = m - n; k < arg0; k += step) {
-                f32 *q;
-                fn_801233F8(n, (volatile f32 *)(a + k), pa);
-                fn_80123CEC(n, a + k, arg2, w);
-                q = a + (m + k);
-                fn_801237C4(n, q, pb);
-                fn_80123DC0(n, q, arg2, w);
-                q = a + (k + m * 2);
-                fn_801233F8(n, (volatile f32 *)q, pa);
-                fn_80123CEC(n, q, arg2, w);
-            }
-        }
-        {
-            f32 *q = a + (arg0 - n);
-            fn_801233F8(n, (volatile f32 *)q, pa);
-            fn_80123CEC(n, q, arg2, w);
-        }
+      step = m * 4;
+      for (k = m - n; k < arg0; k += step)
+      {
+        fn_801233F8(n, (volatile f32 *) (a + k), pa);
+        fn_801237C4(n, a + (m + k), pb);
+        fn_801233F8(n, (volatile f32 *) (a + (k + (m * 2))), pa);
+      }
+
     }
+
+    fn_801233F8(n, (volatile f32 *) (a + (arg0 - n)), pa);
+    n >>= 2;
+  }
+
+  {
+    f32 *pb;
+    m = n;
+    pa = w + (arg2 - (n >> 1));
+    pb = w - (-(arg2 - n));
+    for (; m < arg0; m *= 4)
+    {
+      step = m * 4;
+      for (k = m - n; k < arg0; k += step)
+      {
+        f32 *q;
+        fn_801233F8(n, (volatile f32 *) (a + k), pa);
+        fn_80123CEC(n, a + k, arg2, w);
+        q = a + (m + k);
+        fn_801237C4(n, q, pb);
+        fn_80123DC0(n, q, arg2, w);
+        q = a + (k + (m * 2));
+        fn_801233F8(n, (volatile f32 *) q, pa);
+        fn_80123CEC(n, q, arg2, w);
+      }
+
+    }
+
+    {
+      f32 *q = a + (arg0 - n);
+      fn_801233F8(n, (volatile f32 *) q, pa);
+      fn_80123CEC(n, q, arg2, w);
+    }
+  }
 }
 
 void fn_801231B8(s32 n, void *data, s32 index, void *table) {
@@ -8274,87 +8288,139 @@ void fn_8012440C(void *arg0, void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x7C) = (f32) (temp_f6_3 - temp_f7_3);
 }
 
-void fn_80124AD8(void *arg0, void *arg1) {
-    f32 temp_f0, temp_f0_2, temp_f0_3, temp_f10, temp_f10_2;
-    f32 temp_f11, temp_f11_2, temp_f11_3, temp_f12, temp_f12_2, temp_f12_3, temp_f13;
-    f32 temp_f1, temp_f1_2, temp_f1_3, temp_f22, temp_f22_2, temp_f22_3;
-    f32 temp_f23, temp_f23_2, temp_f24, temp_f24_2, temp_f25, temp_f25_2;
-    f32 temp_f26, temp_f27, temp_f28, temp_f29, temp_f2, temp_f2_2, temp_f2_3;
-    f32 temp_f30, temp_f31, temp_f3, temp_f3_2, temp_f3_3, temp_f4, temp_f4_2, temp_f4_3;
-    f32 temp_f5, temp_f5_2, temp_f5_3, temp_f6, temp_f6_2, temp_f6_3, temp_f6_4;
-    f32 temp_f7, temp_f7_2, temp_f7_3, temp_f7_4, temp_f8, temp_f8_2, temp_f9, temp_f9_2;
-
-    temp_f1 = ((f32 *)arg0)[2];
-    temp_f0 = ((f32 *)arg0)[10];
-    temp_f31 = ((f32 *)arg0)[3];
-    temp_f13 = ((f32 *)arg0)[11];
-    temp_f3 = temp_f1 - temp_f0;
-    temp_f0_2 = temp_f1 + temp_f0;
-    temp_f2 = ((f32 *)arg0)[6];
-    temp_f1_2 = ((f32 *)arg0)[14];
-    temp_f4 = temp_f31 - temp_f13;
-    temp_f12 = ((f32 *)arg0)[7];
-    temp_f6 = temp_f2 - temp_f1_2;
-    temp_f11 = ((f32 *)arg0)[15];
-    temp_f1_3 = temp_f2 + temp_f1_2;
-    temp_f10 = ((f32 *)arg0)[0];
-    temp_f2_2 = temp_f12 - temp_f11;
-    temp_f5 = ((f32 *)arg0)[8];
-    temp_f29 = temp_f4 + temp_f6;
-    temp_f23 = ((f32 *)arg0)[1];
-    temp_f22 = temp_f4 - temp_f6;
-    temp_f24 = ((f32 *)arg0)[9];
-    temp_f28 = temp_f3 - temp_f2_2;
-    temp_f25 = ((f32 *)arg0)[4];
-    temp_f30 = temp_f3 + temp_f2_2;
-    temp_f26 = ((f32 *)arg0)[12];
-    temp_f3_2 = temp_f10 + temp_f5;
-    temp_f9 = ((f32 *)arg0)[5];
-    temp_f6_2 = ((f32 *)arg0)[13];
-    temp_f2_3 = ((f32 *)arg1)[1];
-    temp_f27 = temp_f28 - temp_f29;
-    temp_f28 = temp_f28 + temp_f29;
-    temp_f5_2 = temp_f10 - temp_f5;
-    temp_f22_2 = temp_f12 + temp_f11;
-    temp_f7 = temp_f25 + temp_f26;
-    temp_f12_2 = temp_f0_2 + temp_f1_3;
-    temp_f4_2 = temp_f23 + temp_f24;
-    temp_f11_2 = temp_f3_2 + temp_f7;
-    temp_f8 = temp_f9 + temp_f6_2;
-    temp_f10_2 = temp_f9 - temp_f6_2;
-    temp_f6_3 = temp_f23 - temp_f24;
-    temp_f23_2 = temp_f31 + temp_f13;
-    temp_f9_2 = temp_f25 - temp_f26;
-    temp_f25_2 = temp_f23_2 + temp_f22_2;
-    temp_f24_2 = temp_f4_2 + temp_f8;
-    ((f32 *)arg0)[0] = (f32) (temp_f11_2 + temp_f12_2);
-    temp_f3_3 = temp_f3_2 - temp_f7;
-    temp_f7_2 = temp_f4_2 - temp_f8;
-    ((f32 *)arg0)[2] = (f32) (temp_f11_2 - temp_f12_2);
-    temp_f22_3 = temp_f23_2 - temp_f22_2;
-    temp_f0_3 = temp_f0_2 - temp_f1_3;
-    ((f32 *)arg0)[3] = (f32) (temp_f24_2 - temp_f25_2);
-    ((f32 *)arg0)[1] = (f32) (temp_f24_2 + temp_f25_2);
-    temp_f7_3 = temp_f5_2 - temp_f10_2;
-    ((f32 *)arg0)[4] = (f32) (temp_f3_3 - temp_f22_3);
-    temp_f11_3 = temp_f2_3 * temp_f27;
-    ((f32 *)arg0)[6] = (f32) (temp_f3_3 + temp_f22_3);
-    temp_f8_2 = temp_f6_3 + temp_f9_2;
-    temp_f12_3 = temp_f2_3 * temp_f28;
-    ((f32 *)arg0)[5] = (f32) (temp_f7_2 + temp_f0_3);
-    ((f32 *)arg0)[7] = (f32) (temp_f7_2 - temp_f0_3);
-    ((f32 *)arg0)[8] = (f32) (temp_f7_3 + temp_f11_3);
-    temp_f4_3 = temp_f5_2 + temp_f10_2;
-    temp_f5_3 = temp_f6_3 - temp_f9_2;
-    temp_f7_4 = temp_f2_3 * (temp_f30 + temp_f22);
-    ((f32 *)arg0)[9] = (f32) (temp_f8_2 + temp_f12_3);
-    temp_f6_4 = temp_f2_3 * (temp_f30 - temp_f22);
-    ((f32 *)arg0)[10] = (f32) (temp_f7_3 - temp_f11_3);
-    ((f32 *)arg0)[11] = (f32) (temp_f8_2 - temp_f12_3);
-    ((f32 *)arg0)[12] = (f32) (temp_f4_3 - temp_f7_4);
-    ((f32 *)arg0)[13] = (f32) (temp_f5_3 + temp_f6_4);
-    ((f32 *)arg0)[14] = (f32) (temp_f4_3 + temp_f7_4);
-    ((f32 *)arg0)[15] = (f32) (temp_f5_3 - temp_f6_4);
+void fn_80124AD8(void *arg0, void *arg1)
+{
+  f32 temp_f0;
+  f32 temp_f0_2;
+  f32 temp_f0_3;
+  f32 temp_f10;
+  f32 temp_f10_2;
+  f32 temp_f11;
+  f32 temp_f11_2;
+  f32 temp_f11_3;
+  f32 temp_f12;
+  f32 temp_f12_2;
+  f32 temp_f12_3;
+  f32 temp_f13;
+  f32 temp_f1;
+  f32 temp_f1_2;
+  f32 temp_f1_3;
+  f32 temp_f22;
+  f32 temp_f22_2;
+  f32 temp_f22_3;
+  f32 temp_f23;
+  f32 temp_f23_2;
+  f32 temp_f24_2;
+  f32 temp_f25;
+  f32 temp_f26;
+  f32 temp_f27;
+  f32 temp_f28;
+  f32 temp_f29;
+  f32 temp_f2;
+  f32 temp_f2_2;
+  f32 temp_f2_3;
+  f32 temp_f30;
+  f32 temp_f31;
+  f32 temp_f3;
+  f32 temp_f3_2;
+  f32 temp_f3_3;
+  f32 temp_f4;
+  f32 temp_f4_2;
+  f32 temp_f4_3;
+  f32 temp_f5;
+  f32 temp_f5_2;
+  f32 temp_f5_3;
+  f32 temp_f6;
+  f32 temp_f6_2;
+  f32 temp_f9_2;
+  f32 temp_f6_3;
+  f32 temp_f6_4;
+  f32 temp_f7;
+  f32 temp_f7_2;
+  f32 temp_f9;
+  f32 temp_f7_3;
+  f32 temp_f7_4;
+  f32 temp_f8;
+  f32 temp_f8_2;
+  f32 temp;
+  f32 temp2;
+  f32 *temp3;
+  f32 temp4;
+  do {
+  temp3 = (f32 *) arg0;
+  temp_f1 = temp3[2];
+  temp_f0 = ((f32 *) arg0)[10];
+  temp4 = ((f32 *) arg0)[3];
+  temp_f31 = temp4;
+  temp_f3 = temp_f1 - temp_f0;
+  temp_f0_2 = temp_f1 + temp_f0;
+  temp_f2 = ((f32 *) arg0)[6];
+  temp_f1_2 = ((f32 *) arg0)[14];
+  temp_f4 = temp_f31 - ((f32 *) arg0)[11];
+  temp_f12 = ((f32 *) arg0)[7];
+  temp_f6 = temp_f2 - temp_f1_2;
+  temp = ((f32 *) arg0)[15];
+  temp_f11 = temp;
+  temp_f1_3 = temp_f2 + temp_f1_2;
+  temp_f2_2 = temp_f12 - temp_f11;
+  temp_f10 = ((f32 *) arg0)[0];
+  temp_f5 = ((f32 *) arg0)[8];
+  temp_f29 = temp_f4 + temp_f6;
+  temp_f23 = ((f32 *) arg0)[1];
+  temp_f22 = temp_f4 - temp_f6;
+  temp_f6 = ((f32 *) arg0)[9];
+  temp_f28 = temp_f3 - temp_f2_2;
+  temp_f25 = ((f32 *) arg0)[4];
+  temp_f30 = temp_f3 + temp_f2_2;
+  temp_f26 = ((f32 *) arg0)[12];
+  temp_f3_2 = temp_f10 + temp_f5;
+  temp_f9 = ((f32 *) arg0)[5];
+  temp_f6_2 = ((f32 *) arg0)[13];
+  temp_f2_3 = ((f32 *) arg1)[1];
+  temp_f27 = temp_f28 - temp_f29;
+  temp_f28 = temp_f29 + temp_f28;
+  temp_f5_2 = temp_f10 - temp_f5;
+  temp_f22_2 = temp_f12 + temp_f11;
+  temp_f7 = temp_f25 + temp_f26;
+  } while (0);
+  ;
+  temp_f4_2 = temp_f23 + temp_f6;
+  temp_f11_2 = temp_f3_2 + temp_f7;
+  temp_f8 = temp_f6_2 + temp_f9;
+  temp_f10_2 = temp_f9 - temp_f6_2;
+  temp_f6_3 = temp_f23 - temp_f6;
+  temp_f23_2 = temp_f31 + ((f32 *) arg0)[11];
+  temp_f9_2 = temp_f25 - temp_f26;
+  temp_f26 = temp_f23_2 + temp_f22_2;
+  temp_f24_2 = temp_f4_2 + temp_f8;
+  ((f32 *) arg0)[0] = (f32) (temp_f11_2 + (temp_f0_2 + temp_f1_3));
+  temp_f3_3 = temp_f3_2 - temp_f7;
+  temp_f7_2 = temp_f4_2 - temp_f8;
+  ((f32 *) arg0)[2] = (f32) (temp_f11_2 - (temp_f0_2 + temp_f1_3));
+  temp_f22_3 = temp_f23_2 - temp_f22_2;
+  temp_f0_3 = temp_f0_2 - temp_f1_3;
+  ((f32 *) arg0)[1] = (f32) (temp_f24_2 + temp_f26);
+  ((f32 *) arg0)[3] = (f32) (temp_f24_2 - temp_f26);
+  temp_f7_3 = temp_f5_2 - temp_f10_2;
+  ((f32 *) arg0)[4] = (f32) (temp_f3_3 - temp_f22_3);
+  temp_f11_3 = temp_f2_3 * temp_f27;
+  ((f32 *) arg0)[6] = (f32) (temp_f3_3 + temp_f22_3);
+  temp_f8_2 = temp_f6_3 + temp_f9_2;
+  temp_f12_3 = temp_f2_3 * temp_f28;
+  ((f32 *) arg0)[7] = (f32) (temp_f7_2 - temp_f0_3);
+  ((f32 *) arg0)[5] = (f32) (temp_f7_2 + temp_f0_3);
+  ((f32 *) arg0)[8] = (f32) (temp_f7_3 + temp_f11_3);
+  temp_f4_3 = temp_f5_2 + temp_f10_2;
+  temp_f5_3 = temp_f6_3 - temp_f9_2;
+  temp_f7_4 = temp_f2_3 * (temp_f30 + temp_f22);
+  ((f32 *) arg0)[9] = (f32) ((temp_f6_3 + temp_f9_2) + temp_f12_3);
+  temp_f6_4 = temp_f2_3 * (temp_f30 - temp_f22);
+  ((f32 *) arg0)[10] = (f32) (temp_f7_3 - temp_f11_3);
+  ((f32 *) arg0)[11] = (f32) (temp_f8_2 - temp_f12_3);
+  ((f32 *) arg0)[13] = (f32) (temp_f5_3 + temp_f6_4);
+  ((f32 *) arg0)[12] = (f32) (temp_f4_3 - temp_f7_4);
+  ((f32 *) arg0)[14] = (f32) (temp_f4_3 + temp_f7_4);
+  ((f32 *) arg0)[15] = (f32) (temp_f5_3 - temp_f6_4);
 }
 
 void fn_80124CE8(void *arg0, void *arg1) {
@@ -8588,132 +8654,70 @@ void fn_80125098(void *data) {
 
 #pragma push
 #pragma use_lmw_stmw off
+#pragma opt_lifetimes off
 void fn_801250CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 half = arg0 >> 1;
-    u32 n = (u32)(half - 1) >> 1;
-    register s32 j = 2;
-    register s32 i = 0;
-    register s32 step = (arg2 * 2) / half;
-    char *b = (char *)arg1;
+    f32 *b = (f32 *)arg1;
     f32 *w = (f32 *)arg3;
-    f32 *p = (f32 *)(b + 8);
+    f32 *p = b + 2;
     f32 *q = w;
-    f32 one = 0.5f;
-    if (half > 2) {
-        u32 k = n >> 1;
-        while (k--) {
-            f32 x, y, t, v, z, c, re, im;
-            s32 off;
-            i += step;
-            off = (arg0 - j) * 4;
-            x = p[0];
-            y = w[arg2 - i];
-            t = x - *(f32 *)(b + off);
-            z = one - y;
-            v = p[1] + *(f32 *)(b + off + 4);
-            q += step; c = *q;
-            re = z*t-c*v; im = c*t+z*v;
-            p[0] = x-re; p[1] -= im;
-            *(f32 *)(b + off) = *(f32 *)(b + off) + re;
-            *(f32 *)(b + off + 4) -= im;
-            j += 2; i += step;
-            off = (arg0 - j) * 4;
-            x = p[2];
-            y = w[arg2 - i];
-            t = x - *(f32 *)(b + off);
-            z = one - y;
-            v = p[3] + *(f32 *)(b + off + 4);
-            q += step; c = *q;
-            re = z*t-c*v; im = c*t+z*v;
-            p[2]=x-re; p[3]-=im;
-            *(f32 *)(b + off) = *(f32 *)(b + off) + re;
-            *(f32 *)(b + off + 4) -= im;
-            j+=2; p+=4;
-        }
-        n &= 1;
-        if (n) {
-            do {
-                f32 x, y, t, v, z, c, re, im;
-                s32 off;
-                i += step;
-                off = (arg0 - j) * 4;
-                x = p[0];
-                y = w[arg2 - i];
-                t = x - *(f32 *)(b + off);
-                z = one - y;
-                v = p[1] + *(f32 *)(b + off + 4);
-                q += step; c = *q;
-                re=z*t-c*v; im=c*t+z*v;
-                p[0]=x-re; p[1]-=im;
-                *(f32 *)(b + off) = *(f32 *)(b + off) + re;
-                *(f32 *)(b + off + 4) -= im;
-                j+=2; p+=2;
-            } while (--n);
-        }
+    s32 j;
+    s32 i = 0;
+    s32 step = (arg2 * 2) / half;
+    for (j = 2; j < half; j += 2) {
+        f32 x, y, t, v, z, c, re, im;
+        s32 off;
+        i += step;
+        off = arg0 - j;
+        x = p[0];
+        y = w[arg2 - i];
+        t = x - b[off];
+        z = 0.5f - y;
+        v = p[1] + b[off + 1];
+        q += step;
+        c = *q;
+        re = z * t - c * v;
+        im = c * t + z * v;
+        p[0] = x - re;
+        p[1] -= im;
+        b[off] += re;
+        b[off + 1] -= im;
+        p += 2;
     }
 }
 #pragma pop
+#pragma push
+#pragma use_lmw_stmw off
 void fn_801252D8(s32 n, f32 *a, s32 m, f32 *w) {
     s32 half = n >> 1;
-    u32 count = ((u32)(half - 1)) >> 1;
-    register s32 j = 2;
-    register s32 i = 0;
-    char *b = (char *)a;
-    f32 *p = a + 2;
-    register s32 step = (m * 2) / half;
+    f32 *p = a;
     f32 *q = w;
-    f32 one = 0.5f;
-    if (half > 2) {
-        u32 k = count >> 1;
-        while (k--) {
-            f32 x, y, t, v, z, c, re, im;
-            s32 off;
-            i += step;
-            x = p[0];
-            t = x - *(f32 *)(b + (off = (n - j) * 4));
-            y = w[m - i];
-            z = one - y;
-            v = p[1] + *(f32 *)(b + off + 4);
-            q += step; c = *q;
-            re = z * t + c * v; im = z * v - c * t;
-            p[0] = x - re; p[1] -= im;
-            *(f32 *)(b + off) = *(f32 *)(b + off) + re;
-            *(f32 *)(b + off + 4) -= im;
-            j += 2; i += step;
-            off = (n - j) * 4;
-            x = p[2];
-            y = w[m - i];
-            z = one - y;
-            t = x - *(f32 *)(b + off);
-            v = p[3] + *(f32 *)(b + off + 4);
-            q += step; c = *q;
-            re = z * t + c * v; im = z * v - c * t;
-            p[2] = x - re; p[3] -= im;
-            *(f32 *)(b + off) = *(f32 *)(b + off) + re;
-            *(f32 *)(b + off + 4) -= im;
-            j += 2; p += 4;
-        }
-        k = count & 1;
-        while (k--) {
-            f32 x, y, t, v, z, c, re, im;
-            s32 off;
-            i += step;
-            off = (n - j) * 4;
-            x = p[0];
-            t = x - *(f32 *)(b + off);
-            y = w[m - i];
-            z = one - y;
-            v = p[1] + *(f32 *)(b + off + 4);
-            q += step; c = *q;
-            re = z * t + c * v; im = z * v - c * t;
-            p[0] = x - re; p[1] -= im;
-            *(f32 *)(b + off) = *(f32 *)(b + off) + re;
-            *(f32 *)(b + off + 4) -= im;
-            j += 2; p += 2;
-        }
+    s32 j;
+    s32 i = 0;
+    s32 step = (m * 2) / half;
+    p += 2;
+    for (j = 2; j < half; j += 2) {
+        f32 x, y, t, v, z, c, re, im;
+        s32 off;
+        i += step;
+        off = n - j;
+        x = p[0];
+        y = w[m - i];
+        t = x - a[off];
+        z = 0.5f - y;
+        v = p[1] + a[off + 1];
+        q += step;
+        c = *q;
+        re = z * t + c * v;
+        im = z * v - c * t;
+        p[0] = x - re;
+        p[1] -= im;
+        a[off] += re;
+        a[off + 1] -= im;
+        p += 2;
     }
 }
-
+#pragma pop
 void fn_801254E4(s32 arg0, f32 *arg1, s32 arg2, f32 *arg3)
 {
   f32 *tw = arg3;
