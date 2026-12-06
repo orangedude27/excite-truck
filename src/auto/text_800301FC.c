@@ -28,7 +28,7 @@ extern s32 lbl_8055D738;
 extern void *lbl_8055D744;
 extern s32 lbl_8055D748;
 extern s32 lbl_8055D750;
-extern s32 lbl_8055D754;
+extern s32 AXRmtDspPtr;
 extern s32 lbl_8055D758;
 extern s32 lbl_8055D774;
 extern s32 OSDisableInterrupts(void);
@@ -1296,7 +1296,7 @@ static s16 __AXRmtOutBuffer[4][180] __attribute__((aligned(32)));
 static u8 __AXOutSBuffer[768] __attribute__((aligned(32)));
 static u32 __AXOutBuffer[3][96] __attribute__((aligned(32)));
 extern volatile u32 lbl_8055D788;
-extern s32 lbl_8055D754, lbl_8055D758, lbl_8055D750;
+extern s32 AXRmtDspPtr, lbl_8055D758, lbl_8055D750;
 extern void __AXSyncPBs_80032EAC(u32);
 extern void __AXPrintStudio(void);
 extern void *gdev_cc_initialize(void);
@@ -1335,21 +1335,21 @@ void CircleBufferInitialize(u32 arg0) {
     }
     lbl_8035EE20[4] = OSGetTime();
 
-    rmt[0] = &__AXRmtOutBuffer[0][lbl_8055D754];
-    rmt[1] = &__AXRmtOutBuffer[1][lbl_8055D754];
-    rmt[2] = &__AXRmtOutBuffer[2][lbl_8055D754];
-    rmt[3] = &__AXRmtOutBuffer[3][lbl_8055D754];
+    rmt[0] = &__AXRmtOutBuffer[0][AXRmtDspPtr];
+    rmt[1] = &__AXRmtOutBuffer[1][AXRmtDspPtr];
+    rmt[2] = &__AXRmtOutBuffer[2][AXRmtDspPtr];
+    rmt[3] = &__AXRmtOutBuffer[3][AXRmtDspPtr];
 
-    ptr = lbl_8055D754 + 0x12;
+    ptr = AXRmtDspPtr + 0x12;
     if (ptr >= lbl_8055D758) {
         ptr = 0;
     }
 
-    if (lbl_8055D750 >= lbl_8055D754 && lbl_8055D750 < lbl_8055D754 + 0x12) {
+    if (lbl_8055D750 >= AXRmtDspPtr && lbl_8055D750 < AXRmtDspPtr + 0x12) {
         lbl_8055D750 = ptr;
     }
 
-    lbl_8055D754 = ptr;
+    AXRmtDspPtr = ptr;
     CircleBufferReadBytes((u32)__AXOutSBuffer, (u32)__AXOutBuffer[lbl_8055D788], rmt);
     lbl_8055D788++;
 
@@ -1596,7 +1596,7 @@ void fn_800320E8(s32 arg0) {
     buffers[2] = ring + 0x2D0;
     buffers[3] = ring + 0x438;
     lbl_8055D750 = 0x12;
-    lbl_8055D754 = 0x12;
+    AXRmtDspPtr = 0x12;
     lbl_8055D758 = 0xB4;
 
     if (lbl_8055D75C == 1) {
@@ -1655,7 +1655,7 @@ u32 AIRegisterDMACallback(u32 callback) {
  * minus the read pointer, wrapping around the buffer size on underflow. */
 s32 AXRmtGetSamplesLeft(void) {
     s32 result;
-    s32 available = lbl_8055D754 - 0x24;
+    s32 available = AXRmtDspPtr - 0x24;
     if (available < 0) {
         available += lbl_8055D758;
     }
@@ -1673,7 +1673,7 @@ s32 AXRmtGetSamples(s32 arg0, s16 *arg1, s32 arg2) {
     s32 count;
     s32 index;
     s32 i;
-    count = lbl_8055D754 - 0x24;
+    count = AXRmtDspPtr - 0x24;
     if (count < 0) count += lbl_8055D758;
     count = count - lbl_8055D750;
     if (count < 0) count += lbl_8055D758;
@@ -1691,7 +1691,7 @@ s32 AXRmtGetSamples(s32 arg0, s16 *arg1, s32 arg2) {
 void AXRmtAdvancePtr(s32 samples) {
     /* Advance the remote audio read pointer, clamping to the available sample space in the ring buffer. */
     s32 available;
-    available = lbl_8055D754 - 0x24;
+    available = AXRmtDspPtr - 0x24;
     if (available < 0) available += lbl_8055D758;
     available -= lbl_8055D750;
     if (available < 0) available += lbl_8055D758;
