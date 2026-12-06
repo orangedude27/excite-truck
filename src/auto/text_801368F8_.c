@@ -147,7 +147,6 @@ s32 fn_80136A18(s32 self, s32 deleteFlag) {
 }
 
 #pragma opt_lifetimes off
-#pragma use_lmw_stmw off
 void fn_80136AA8(void *g) {
     int i, j;
     int k = 0;
