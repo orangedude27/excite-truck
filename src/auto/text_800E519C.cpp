@@ -1031,7 +1031,7 @@ extern "C" void fn_800E3228(void *arg0)
         switch (i)
         {
           case 0:
-            TmpSetCCMask1((unsigned short) value);
+            TRKSetCCMask1((unsigned short) value);
             break;
 
           case 1:
