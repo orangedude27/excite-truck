@@ -830,7 +830,7 @@ extern void releaseResource(void *);
 extern void fn_8012BEF0(void *);
 extern void Abend_Log(const char *, ...);
 extern void fn_8012FAB8(void *);
-extern void fn_80131308(void);
+extern void bumpCacheGeneration(void);
 extern void *memcpy(void *, const void *, unsigned int);
 extern char lbl_8032B028[];
 #pragma scheduling invalid_target
@@ -849,7 +849,7 @@ void loadLanguageResource(int langIndex) {
     if ((unsigned int)langIndex >= 2)
         return;
     releaseCurrentLocale();
-    fn_80131308();
+    bumpCacheGeneration();
     fn_8012BEF0(*(void **)((char *)lbl_802F8E60 + langIndex * 0xC));
     path = strings + 0x2E8;
     size = 0;
@@ -896,7 +896,7 @@ void fn_80131268(void *key) {
 }
 
 extern int cacheGeneration;
-void fn_80131308(void) {
+void bumpCacheGeneration(void) {
     /* Advance the message-table generation stamp used to invalidate lazy cache entries. */
     #define s_msgTableStamp cacheGeneration
     s_msgTableStamp += 1;
