@@ -667,6 +667,10 @@ struct Record_802101F8 {
    takes its natural width from the widget's resource set, except that the middle one
    is stretched to fill the parent width left over by the first and third. */
 extern "C" void layoutThreePictureRow(Dummy_802101F8 *widget, long resource, long firstPicture, struct Record_802101F8 *row) {
+    /* Lay three pictures out side by side along the row's x position and draw them:
+       each takes its natural width from the widget's resource set, except that the
+       middle one is stretched to fill the parent width left over by the first and
+       third.  The row's own x/y/justification/colour carry over to each picture. */
     long resourceSet;
     struct Record_802101F8 entry;
     long step;
