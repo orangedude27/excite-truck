@@ -61,6 +61,14 @@ struct PickupVec2 {
     f32 Length() const {
         return (f32)fn_8002F234(LengthSq());
     }
+    static f32 DistSq(const PickupVec2 &a, const PickupVec2 &b) {
+        PickupVec2 d(a.x - b.x, a.y - b.y);
+        return d.LengthSq();
+    }
+    static f32 Dist(const PickupVec2 &a, const PickupVec2 &b) {
+        PickupVec2 d(a.x - b.x, a.y - b.y);
+        return d.Length();
+    }
     static PickupVec2 Lerp(const PickupVec2 &a, const PickupVec2 &b, f32 t) {
         return PickupVec2(a.x + t * (b.x - a.x), a.y + t * (b.y - a.y));
     }
