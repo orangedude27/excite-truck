@@ -881,7 +881,7 @@ check:
     if (player < getSceneEntryCount())
         goto loop;
 
-    fn_800207B0();
+    updateTimedOverlayState();
     fn_801E7E48();
     updatePhysDriver();
     ((void (*)(int))applyToBothChannels)(Sound_isActive() == 0);
