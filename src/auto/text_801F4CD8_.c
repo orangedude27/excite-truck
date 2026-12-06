@@ -315,14 +315,13 @@ static inline Vec3_801F4F9C make_vec3_801F4F9C(float x, float y, float z) {
     v.z = z;
     return v;
 }
-extern "C" void fn_801F4F9C(Vertex_801F4F9C *out, DummyObj_801F4F9C *obj, const float *mtx) {
+extern "C" void fn_801F4F9C(Vertex_801F4F9C *out, DummyObj_801F4F9C *obj, const float *mtx)
+{
   Vec3_801F4F9C offset = obj->d11(lbl_8055B178);
-  Vec2_801F4F9C uv = obj->d13(lbl_8055B180);
-  Vec3_801F4F9C defColor;
-  defColor.x = lbl_80562FB0;
-  defColor.y = lbl_80562FB0;
-  defColor.z = lbl_80562FB0;
-  Vec3_801F4F9C color = obj->d12(lbl_8055B184, defColor);
+  Vec2_801F4F9C uv;
+  Vec2_801F4F9C temp_uv = obj->d13(lbl_8055B180);
+  *(double *)&uv = *(double *)&temp_uv;
+  Vec3_801F4F9C color = obj->d12(lbl_8055B184, make_vec3_801F4F9C(lbl_80562FB0, lbl_80562FB0, lbl_80562FB0));
   unsigned char b;
   unsigned char g;
   int r;
@@ -363,35 +362,40 @@ extern "C" void fn_801F4F9C(Vertex_801F4F9C *out, DummyObj_801F4F9C *obj, const 
   }
   else
   {
+    float m00;
     float m10;
     float m20;
-    float m00;
-    float m11;
     float m01;
+    float m11;
     float m21;
-    float m12;
     float m02;
+    float m12;
     float m22;
     m10 = mtx[3];
     m00 = mtx[0];
     m20 = mtx[6];
-    m01 = mtx[1];
     m11 = mtx[4];
+    m01 = mtx[1];
     m21 = mtx[7];
-    m02 = mtx[2];
     m12 = mtx[5];
+    m02 = mtx[2];
     m22 = mtx[8];
     out->pos.x = (offset.z * m20) + ((offset.x * m00) + (offset.y * m10));
-    out->pos.y = (offset.z * m21) + ((offset.x * m01) + (offset.y * m11));
+    out->pos.y = (offset.z * m21) + ((offset.x * m01) + (((0, offset.y)) * m11));
     out->pos.z = (offset.z * m22) + ((offset.x * m02) + (((0, offset.y)) * m12));
   }
-  out->pos.x += mtx[9];
-  out->pos.y += mtx[10];
-  out->pos.z += mtx[11];
-  out->uv.x = uv.x;
-  scaled = (int) (lbl_80562FB4 * color.z);
-  out->uv.y = uv.y;
-  clamped = scaled & (((-scaled) & (~((((((((((scaled & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF))) >> 31);
+  {
+    float x = out->pos.x + mtx[9];
+    float y = out->pos.y + mtx[10];
+    float z = out->pos.z + mtx[11];
+    out->pos.x = x;
+    out->pos.y = y;
+    out->pos.z = z;
+    out->uv.x = uv.x;
+    out->uv.y = uv.y;
+    scaled = (int) (255.0f * color.z);
+  }
+  clamped = scaled & (((-scaled) & (~scaled)) >> 31);
   b = (clamped < 255) ? (clamped) : (255);
   scaled = (int) (lbl_80562FB4 * color.y);
   clamped = scaled & (((-scaled) & (~scaled)) >> 31);
@@ -405,7 +409,7 @@ extern "C" void fn_801F4F9C(Vertex_801F4F9C *out, DummyObj_801F4F9C *obj, const 
     r = 0;
   }
   r = (r < 255) ? (r) : (255);
-  out->color = ((0xff000000 | ((r & 255) << 16)) | (b & 255)) | ((g & 255) << 8);
+  out->color = (b & 255) | (((g & 255) << 8) | (0xff000000 | ((r & 255) << 16)));
 }
 #pragma cplusplus off
 
