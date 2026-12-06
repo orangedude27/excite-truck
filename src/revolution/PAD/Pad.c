@@ -71,7 +71,7 @@ char sProbeCmdB[4] = "B";
 
 /* .sbss */
 BOOL sReprobeStarted;
-BOOL lbl_8055DAF4;
+BOOL sPadCallback;
 u32 __PADSpec;
 u32 lbl_8055DAFC;
 u32 lbl_8055DB00;
@@ -555,8 +555,8 @@ static BOOL PADSync(void) {
 BOOL fn_800572DC(BOOL final, u32 event) {
     BOOL ready;
 
-    if (lbl_8055DAF4) {
-        lbl_8055DAF4 = FALSE;
+    if (sPadCallback) {
+        sPadCallback = FALSE;
         SIUnregisterPollingHandler(SamplingHandler);
     }
     if (!final) {
@@ -579,10 +579,10 @@ void SamplingHandler(s16 intr, OSContext* context) {
        during an SI polling interrupt, then restore the interrupted context. */
     unsigned char tempContext[0x2D0];
     (void)intr;
-    if (lbl_8055DAF4 != 0) {
+    if (sPadCallback != 0) {
         OSClearContext((OSContext*)tempContext);
         OSSetCurrentContext((OSContext*)tempContext);
-        ((void (*)(void))lbl_8055DAF4)();
+        ((void (*)(void))sPadCallback)();
         OSClearContext((OSContext*)tempContext);
         OSSetCurrentContext(context);
     }
