@@ -623,6 +623,7 @@ void Material::SetTexCoordGenNum(u8 num) {
     }
 }
 
+// Sets the number of TEV stages, resetting each newly enabled stage.
 void Material::SetTevStageNum(u8 num) {
     NW4HBMAssert_Line(num <= mGXMemCap.tevStage, 941);
 
