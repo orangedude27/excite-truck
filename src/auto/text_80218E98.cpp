@@ -4432,42 +4432,61 @@ extern "C" void fn_802194FC(void *);
 #pragma use_lmw_stmw off
 extern "C" void fn_8021F4F0(void *arg0, void *)
 {
+  struct MapS { s32 a; s32 pad; s32 b; s32 c; s32 d; };
   s32 args[30];
+  s32 *values;
+  struct MapS *map;
+  s32 m0, m2, m3, m4;
+  s32 v0, v1, v2, v3, v4;
   fn_801A7A5C();
   strcpy((char *) lbl_80490934, ((char *) arg0) + 0x254);
   *((s32 *) (((char *) lbl_80490934) + 0x18)) = *((s32 *) (((char *) arg0) + 0x270));
-  args[1] = lbl_802F9EE0[1];
-  args[0] = lbl_802F9EE0[0];
-  args[2] = lbl_802F9EE0[2];
-  args[3] = lbl_802F9EE0[3];
-  args[4] = lbl_802F9EE0[4];
-  args[5] = (s32) (&lbl_8055B890);
-  args[6] = 3;
   args[7] = (s32) lbl_8033D9A4;
   args[8] = 0x80;
+  args[5] = (s32) (&lbl_8055B890);
+  args[6] = 3;
   args[9] = 0;
-  args[10] = (s32) (&lbl_8055B898);
-  args[11] = 3;
-  args[12] = *((s32 *) (((char *) arg0) + 0x26c));
+  s32 a10, a12;
+  a10 = (s32) (&lbl_8055B898);
+  a12 = *((s32 *) (((char *) arg0) + 0x26c));
+  values = lbl_80490920;
+  v0 = values[0];
+  v1 = values[1];
+  v2 = values[2];
+  v3 = values[3];
+  v4 = values[4];
+  map = (struct MapS *) lbl_802F9EE0;
+  m0 = map->a;
+  ((volatile s32 *) args)[1] = map->pad;
+  m2 = map->b;
+  m3 = map->c;
+  m4 = map->d;
   args[13] = 0x80;
   args[14] = 0;
   args[15] = (s32) (&lbl_8055B8A0);
   args[16] = 0;
   args[17] = 0;
-  args[18] = ((((((((((-1) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu;
+  args[18] = -1;
   args[19] = 0;
   args[20] = (s32) (&lbl_8055B860);
   args[21] = 6;
   args[22] = 0;
   args[23] = -1;
   args[24] = 0x1b;
-  args[25] = lbl_80490920[0];
-  args[26] = lbl_80490920[1];
-  args[27] = lbl_80490920[2];
-  args[28] = lbl_80490920[3];
-  args[29] = lbl_80490920[4];
+  args[10] = a10;
+  args[11] = 3;
+  args[12] = a12;
+  args[25] = v0;
+  args[26] = v1;
+  args[27] = v2;
+  args[28] = v3;
+  args[29] = v4;
+  args[0] = m0;
+  args[2] = m2;
+  args[3] = m3;
+  args[4] = m4;
   args[1] = (s32) (&args[5]);
-  if (runDescriptorUiFlow(args, -999, -999, 1, (void *) lbl_802F9EE0[4], lbl_802F9EE0[3], (((lbl_802F9EE0[2] & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu, lbl_802F9EE0[0]) == (-2))
+  if (runDescriptorUiFlow(args, -999, -999, 1, (void *) m4, m3, m2, m0) == (-2))
   {
     strcpy(((char *) arg0) + 0x254, (char *) lbl_80490934);
     updateWidgetBounds(arg0);
@@ -8694,89 +8713,81 @@ extern f32 lbl_80563578;
 #pragma push
 #pragma ppc_psq_save off
 #pragma scheduling invalid_target
-extern "C" void fn_80228010(void* arg0) {
-if (*(s32*)((u8*)arg0 + 0x250) != 0 && *(s32*)((u8*)arg0 + 0x254) != 0 && *(s32*)((u8*)arg0 + 0x258) != 0) {
-f32 duration, initial, radius;
-s32 lastIndex;
-duration = getPictureWidth(*(s32*)((u8*)arg0 + 0x254), 0);
-initial = getPictureWidth(*(s32*)((u8*)arg0 + 0x254), 2);
-radius = getPictureHeight(*(s32*)((u8*)arg0 + 0x254), 1);
-lastIndex = fn_8022DD88(*(s32*)((u8*)arg0 + 0x248));
-f32 negRadius = -radius;
-f32 spC = lbl_80563564;
-volatile f32 sp8 = lbl_80563568;
-if (*(u8*)((u8*)arg0 + 0x244) == 0) {
-screenToCentered(&spC, (f32 *)&sp8, *(s32*)((u8*)arg0 + 4),
-*(s32*)((u8*)arg0 + 8));
-sp8 -= negRadius;
-spC -= lbl_8056356C;
-}
-s32 count = fn_8022DD80(*(s32*)((u8*)arg0 + 0x248));
-s32 temp = count ^ 1;
-u32 flag = (u32)((temp >> 1) - (temp & count)) >> 31;
-f32 progress = lbl_805634EC + spC;
-if (flag != 0) {
-f32 scale = floatHalf;
-s32 index;
-f32 radiusScale = radius * scale;
-f32 step = lbl_80563570 + initial;
-f32 charWidthDefault = zeroScalar;
-for (index = 0; index < count; index++) {
-s32 isLast = index == lastIndex;
-s32 glyph = fn_8022DD90(*(s32*)((u8*)arg0 + 0x248), index);
-f32 width = getTextWidth(*(s32*)((u8*)arg0 + 0x250), glyph,
-oneScalar);
-f32 charWidth = charWidthDefault > width ? charWidthDefault : width;
-f32 y = sp8;
-drawPicture(*(s32*)((u8*)arg0 + 0x254), 0, progress, y,
-zeroScalar);
-progress += duration;
-drawPictureScaled(*(s32*)((u8*)arg0 + 0x254), 1, -1, progress, y,
-zeroScalar, charWidth, radius);
-drawTextLine((char*)glyph, *(s32*)((u8*)arg0 + 0x250),
-isLast ? -1 : 0xFF707070, 0x14,
-progress + charWidth * scale, y - radiusScale,
-oneScalar, zeroScalar, oneScalar);
-progress += charWidth;
-drawPicture(*(s32*)((u8*)arg0 + 0x254), 2, progress, y,
-zeroScalar);
-progress += step;
-}
-}
-f32 endPos = lbl_8056356C + spC;
-f32 negTop = sp8 + negRadius;
-s32 virtualInt = ((VfObj*)arg0)->vf28();
-f32 virtualPos = (f32)virtualInt;
-f32 top = sp8 - radius;
-f32 topAdjusted = top - lbl_80563574;
-f32 offset3 = getPictureWidth(*(s32*)((u8*)arg0 + 0x254), 3);
-f32 offset4 = getPictureWidth(*(s32*)((u8*)arg0 + 0x254), 4);
-f32 padding = flag != 0 ? offset3 + offset4 : zeroScalar;
-f32 remaining = virtualPos - padding;
-f32 width5 = getPictureHeight(*(s32*)((u8*)arg0 + 0x254), 5);
-s32 span = *(s32*)((u8*)arg0 + 0x10) - *(s32*)((u8*)arg0 + 8);
-fn_80227880(span, endPos, sp8 - radius, virtualPos, (f32)span);
-f32 phase3Pos = endPos;
-if (flag != 0) {
-drawPicture(*(s32*)((u8*)arg0 + 0x254), 3, endPos, topAdjusted,
-zeroScalar);
-phase3Pos = endPos + offset3;
-}
-drawPictureScaled(*(s32*)((u8*)arg0 + 0x254), 5, -1, phase3Pos, topAdjusted,
-zeroScalar, remaining, width5);
-f32 finalX = phase3Pos + floatHalf * remaining;
-s32 text = *(s32*)((u8*)arg0 + 0x24C);
-if (text == 0)
-text = fn_8022DD90(*(s32*)((u8*)arg0 + 0x248), lastIndex);
-drawTextLine((char*)text, *(s32*)((u8*)arg0 + 0x250), -1, 0x14, finalX,
-(lbl_805634E0 + topAdjusted) - floatHalf * width5,
-lbl_80563578, zeroScalar, oneScalar);
-if (flag != 0)
-drawPicture(*(s32*)((u8*)arg0 + 0x254), 4, phase3Pos + remaining,
-topAdjusted, zeroScalar);
-drawBoxBorder(*(s32*)((u8*)arg0 + 0x258), endPos, negTop, virtualPos,
-(f32)span);
-}
+extern "C" void fn_80228010(void *arg0)
+{
+  if ((((*((s32 *) (((u8 *) arg0) + 0x250))) == 0) || ((*((s32 *) (((u8 *) arg0) + 0x254))) == 0)) || ((*((s32 *) (((u8 *) arg0) + 0x258))) == 0)) return;
+  {
+    f32 duration = getPictureWidth(*((s32 *) (((u8 *) arg0) + 0x254)), 0);
+    f32 initial = getPictureWidth(*((s32 *) (((u8 *) arg0) + 0x254)), 2);
+    f32 radius = getPictureHeight(*((s32 *) (((u8 *) arg0) + 0x254)), 1);
+    s32 lastIndex = fn_8022DD88(*((s32 *) (((u8 *) arg0) + 0x248)));
+    f32 negRadius = -radius;
+    f32 spC = -259.0f;
+    f32 sp8 = 207.0f;
+    if ((*((u8 *) (((u8 *) arg0) + 0x244))) == 0)
+    {
+      screenToCentered(&spC, &sp8, *((s32 *) (((u8 *) arg0) + 4)), *((s32 *) (((u8 *) arg0) + 8)));
+      spC -= -32.0f;
+      sp8 -= negRadius;
+    }
+    s32 count = fn_8022DD80(*((s32 *) (((u8 *) arg0) + 0x248)));
+    bool flag = (count > 1);
+    f32 progress = 2.0f + spC;
+    if (flag)
+    {
+      for (s32 index = 0; index < count; index++)
+      {
+        bool isLast = (index == lastIndex);
+        s32 glyph = fn_8022DD90(*((s32 *) (((u8 *) arg0) + 0x248)), index);
+        f32 width = getTextWidth(*((s32 *) (((u8 *) arg0) + 0x250)), glyph, 1.0f);
+        f32 charWidth = (0.0f > width) ? 0.0f : width;
+        f32 y = sp8;
+        drawPicture(*((s32 *) (((u8 *) arg0) + 0x254)), 0, progress, y, 0.0f);
+        progress += duration;
+        drawPictureScaled(*((s32 *) (((u8 *) arg0) + 0x254)), 1, -1, progress, y, 0.0f, charWidth, radius);
+        f32 textX = progress + (charWidth / 2.0f);
+        f32 textY = y - (radius / 2.0f);
+        drawTextLine((char *) glyph, *((s32 *) (((u8 *) arg0) + 0x250)), (isLast) ? (-1) : (0xFF707070), 0x14, textX, textY, 1.0f, 0.0f, 1.0f);
+        progress += charWidth;
+        drawPicture(*((s32 *) (((u8 *) arg0) + 0x254)), 2, progress, y, 0.0f);
+        progress += 9.0f + initial;
+      }
+    }
+    f32 endPos = -32.0f + spC;
+    f32 negTop = sp8 + negRadius;
+    f32 virtualPos;
+    f32 remaining;
+    f32 phase3Pos;
+    f32 width5;
+    f32 finalX;
+    f32 offset3;
+    f32 topAdjusted;
+    virtualPos = (f32) ((VfObj *) arg0)->vf28();
+    topAdjusted = (sp8 - radius) - 7.0f;
+    offset3 = getPictureWidth(*((s32 *) (((u8 *) arg0) + 0x254)), 3);
+    f32 offset4 = getPictureWidth(*((s32 *) (((u8 *) arg0) + 0x254)), 4);
+    f32 padding = (flag) ? (offset3 + offset4) : 0.0f;
+    remaining = virtualPos - padding;
+    width5 = getPictureHeight(*((s32 *) (((u8 *) arg0) + 0x254)), 5);
+    ((void (*)(f32, f32, f32, f32)) fn_80227880)(endPos, sp8 - radius, virtualPos, (f32) ((*((s32 *) (((u8 *) arg0) + 0x10))) - (*((s32 *) (((u8 *) arg0) + 8)))));
+    phase3Pos = endPos;
+    if (flag)
+    {
+      drawPicture(*((s32 *) (((u8 *) arg0) + 0x254)), 3, endPos, topAdjusted, 0.0f);
+      phase3Pos = endPos + offset3;
+    }
+    drawPictureScaled(*((s32 *) (((u8 *) arg0) + 0x254)), 5, -1, phase3Pos, topAdjusted, 0.0f, remaining, width5);
+    finalX = phase3Pos + (0.5f * remaining);
+    s32 text = *((s32 *) (((u8 *) arg0) + 0x24C));
+    text = (text != 0) ? text : fn_8022DD90(*((s32 *) (((u8 *) arg0) + 0x248)), lastIndex);
+    drawTextLine((char *) text, *((s32 *) (((u8 *) arg0) + 0x250)), -1, 0x14, finalX, (5.0f + topAdjusted) - (0.5f * width5), 1.2f, 0.0f, 1.0f);
+    if (flag)
+    {
+      phase3Pos += remaining;
+      drawPicture(*((s32 *) (((u8 *) arg0) + 0x254)), 4, phase3Pos, topAdjusted, 0.0f);
+    }
+    drawBoxBorder(*((s32 *) (((u8 *) arg0) + 0x258)), endPos, negTop, virtualPos, (f32) ((*((s32 *) (((u8 *) arg0) + 0x10))) - (*((s32 *) (((u8 *) arg0) + 8)))));
+  }
 }
 #pragma pop
 #pragma push
