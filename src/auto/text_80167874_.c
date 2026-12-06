@@ -140,7 +140,7 @@ struct DummyManager {
 };
 
 /* One entry of the 16-entry spin-matrix table at lbl_8042FF60 (48 bytes each).
-   fn_801678D8 fills rot[] with a Y-axis rotation; the consumer (fn_80168020)
+   rebuildSpinMatrixTable fills rot[] with a Y-axis rotation; the consumer (fn_80168020)
    picks an entry by (record/12)&0xF and writes translate[] per object. */
 struct SpinMatrix {
     f32 rot[9];      /* 3x3 rotation about the Y axis */
@@ -215,7 +215,7 @@ extern double lbl_80561930;
    Y-axis rotation by 2*pi*(phase + i/16) -- 22.5 degrees apart -- where phase
    advances with the frame timer (gFrameCount + lbl_8055E460). The trailing
    translate[] of each entry is left for fn_80168020 to fill per object. */
-void fn_801678D8(void) {
+void rebuildSpinMatrixTable(void) {
     extern unsigned char lbl_8042FF60[];
     struct SpinMatrix *mtx;
     float s;
@@ -667,7 +667,7 @@ void fn_80168104(void) {
 void fn_80168328(void)
 {
   extern s32 lbl_8055E354;
-  extern void fn_801678D8();
+  extern void rebuildSpinMatrixTable();
   s32 *root;
   s32 flag;
   s32 *base;
@@ -680,7 +680,7 @@ void fn_80168328(void)
   s32 count;
   s32 *slot;
   root = (s32 *) lbl_8055E354;
-  do { fn_801678D8(); } while (0);
+  do { rebuildSpinMatrixTable(); } while (0);
   one = 1;
   table = (s32 **)((u8 *)root + 0x1D4CC);
   i = 0;
