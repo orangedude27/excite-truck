@@ -267,7 +267,7 @@ void fn_8001BBBC(EntryRef *out, s32 encoded) {
 s32 ARCGetStartOffset(void *info) { return ((s32 *)info)[2]; }
 
 /* Address helper: returns a pointer to the field at offset +0x14 of `record`.
- * Called through casts by field accessors such as getStatBaseValue / fn_8001C0A0. */
+ * Called through casts by field accessors such as getStatBaseValue / getStatBaseValueInt. */
 s32 fn_8001BC18(s32 record) { return record + 0x14; }
 
 /* Address helper: returns a pointer to the field at offset +0x1C of `record`.
@@ -490,7 +490,7 @@ void *fn_8001C070(void *dest, int val, size_t count) {
 
 #pragma dont_inline on
 typedef s32 (*ValueGetter)(void);
-s32 fn_8001C0A0(void) {
+s32 getStatBaseValueInt(void) {
     // Call the pointer-returning helper (fn_8001BC18) and read the s32 it points at.
     return *(s32 *)((ValueGetter)fn_8001BC18)();
 }
@@ -529,7 +529,7 @@ s32 evaluateIntStat(void *stat, s32 threshold) {
     if (statValueIsSet(stat) != 0) {
         limit = ((s32 (*)(void *))fn_8001C0C4)(stat);
     } else {
-        limit = ((s32 (*)(void *))fn_8001C0A0)(stat);
+        limit = ((s32 (*)(void *))getStatBaseValueInt)(stat);
     }
     compareType = getStatTypeWord(stat) & 0x60000;
     switch (compareType) {
