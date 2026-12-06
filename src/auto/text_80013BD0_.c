@@ -28,7 +28,7 @@ extern void *lbl_803577E0[];
 extern u8 lbl_802FCBEC[], lbl_802FCBF8[], lbl_802FCBC8[];
 extern s32 fn_802C9A58(void);
 /* The race HUD ("RaceOverlay"): one object per screen, registered by
- * fn_80014524 and cleared by fn_80014664. Its +0x50 is the "raceovr.val"
+ * initLapInfoHud and cleared by fn_80014664. Its +0x50 is the "raceovr.val"
  * layout (createSaveObject) whose elements the lap readout looks up by name. */
 #define sRaceOverlays lbl_803577E0       /* RaceOverlay *, indexed by screen */
 #define MSG_LAP_BODY_0 lbl_802FCBEC      /* "lap_body_0" */
@@ -356,7 +356,7 @@ extern void *createSaveObject(void *);
 /* Constructor/initializer for a game object: sets vtable and slot, clears flags,
  * resolves several resource handles from a base string table, stores the object
  * index/state, registers it, picks a mode-specific handle, then runs vfunc v5. */
-extern "C" void *fn_80014524(void *object, s32 index) {
+extern "C" void *initLapInfoHud(void *object, s32 index) {
     class Obj { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); };
     u8 *self = (u8 *)object;
     u8 *strBase = lbl_802FCB98;
@@ -773,7 +773,7 @@ typedef struct RaceSession {
 #define HUD_STANDINGS 0x2000 /* the standings list (drawRaceStandings) */
 #define HUD_COUNTS    0x4000 /* the two counters drawn over the map */
 
-/* One screen's race HUD object (vtable lbl_802FCE18, see fn_80014524). */
+/* One screen's race HUD object (vtable lbl_802FCE18, see initLapInfoHud). */
 typedef struct RaceOverlay {
     void *vtable;      /* 0x00: lbl_802FCE18 */
     s32 screen;        /* 0x04: index into sRaceOverlays */

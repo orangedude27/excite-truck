@@ -440,7 +440,7 @@ void fn_80005C20(void) {
 #pragma pop
 #pragma cplusplus off
 extern void *operatorNew(s32, const char *);
-extern void *fn_80014524(void *, s32);
+extern void *initLapInfoHud(void *, s32);
 extern void fn_80176780(s32, s32);
 extern s32 fn_801B8914(void);
 extern s32 fn_801B8900(void);
@@ -524,7 +524,7 @@ extern "C" void fn_80005C88(void) {
         *(s32 *)(entry + 0x14) = zero;
         if (i < count) {
             object = operatorNew(0x54, (const char *)(strings + 0x118));
-            if (object != 0) object = fn_80014524(object, i);
+            if (object != 0) object = initLapInfoHud(object, i);
             *(void **)(entry + 0x18) = object;
         } else {
             *(void **)(entry + 0x18) = (void *)zero;
