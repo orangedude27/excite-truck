@@ -565,7 +565,7 @@ extern "C" s32 fn_800A95B4(void *arg0);
 extern "C" s32 fn_800AF574(void *arg0);
 extern "C" s32 VFiPFENT_findFreeEntries(void *arg0, u32 arg1, void *arg2, void *arg3, s32 arg4, s32 *arg5);
 extern "C" s32 findVFiPDirectoryEntry(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 *arg6, s32 *arg7);
-extern "C" s32 fn_800A7090(void *arg0, s32 arg1, s32 *arg2);
+extern "C" s32 acquireDeviceRequestSlot(void *arg0, s32 arg1, s32 *arg2);
 extern "C" s32 fn_800A7610(void *);
 extern "C" s32 fn_800A76A0(void *);
 extern "C" void *lbl_8055DD94;
@@ -959,7 +959,7 @@ extern "C" s32 fn_800A5990(s32 handle) {
 extern "C" s32 fn_800A5994(void *loader, s32 param, s32 *outHandle) {
     s32 result;
     *outHandle = 0;
-    result = fn_800A7090(loader, param, outHandle);
+    result = acquireDeviceRequestSlot(loader, param, outHandle);
     return result & ((-result | result) >> 31);
 }
 
@@ -1897,7 +1897,7 @@ extern "C" s32 fn_800A6FC4(void *arg0, s32 arg1, u32 arg2) {
 #pragma push
 #pragma opt_propagation off
 /* Allocates a device request slot from the global pool at resourceManagerState and binds it to the device. */
-extern "C" s32 fn_800A7090(void *device, s32 param, s32 *outHandle) {
+extern "C" s32 acquireDeviceRequestSlot(void *device, s32 param, s32 *outHandle) {
     u8 *base;
     u16 slotIndex;
     u32 i;
