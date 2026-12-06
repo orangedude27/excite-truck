@@ -73,6 +73,7 @@ void FrameHeap::Destroy()
     mHandle = NULL;
 }
 
+/* Frees the whole frame heap and re-opens its first section, so the heap is empty but usable. */
 void FrameHeap::Clear()
 {
     NW4HBMAssert_Line(IsValid(), 135);
