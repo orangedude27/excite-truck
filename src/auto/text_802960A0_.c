@@ -517,6 +517,7 @@ extern float lbl_80564548, lbl_80564560, lbl_8056456C, lbl_80564570, lbl_8056457
 struct KF { float dur; float a[4]; unsigned int col; int p18; float h; float v[3]; int flags; };
 #pragma push
 #pragma dont_inline on
+#pragma scheduling 603
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -532,12 +533,10 @@ int fn_80296D2C(const void *arg0, const float *arg1, float farg0) {
     float sp[3];
     struct KFVec3 vec;
     const struct KFVec3 *vp;
-    struct KF *temp;
     kp[0] = 0; kp[1] = 0;
-    temp = *(struct KF **)((char *)arg0 + 0x24);
-    base = temp;
+    base = *(struct KF **)((char *)arg0 + 0x24);
     count = *(int *)((char *)arg0 + 0x2C);
-    total = lbl_8056456C;
+    total = 0.0f;
     off = 0;
     for (i = 0; i < count; i++) {
         struct KF *b = *(struct KF **)((char *)arg0 + 0x24);
@@ -551,10 +550,10 @@ int fn_80296D2C(const void *arg0, const float *arg1, float farg0) {
     kp[1] = (kp[0] == *(struct KF **)((char *)arg0 + 0x24) + *(int *)((char *)arg0 + 0x2C) - 1) ? kp[0] : kp[0] + 1;
     t = (total - farg0) / kp[0]->dur;
     flags = kp[1]->flags;
-    if (t < lbl_80564548) ease = lbl_80564548;
-    else if (t > lbl_80564560) ease = lbl_80564560;
-    else if (t > lbl_8056456C) ease = t * (lbl_80564570 * t * t) + lbl_80564574 * t * t;
-    else ease = t * (lbl_80564570 * t * t) - lbl_80564574 * t * t;
+    if (t < -1.0f) ease = -1.0f;
+    else if (t > 1.0f) ease = 1.0f;
+    else if (t > 0.0f) ease = t * (-2.0f * t * t) + 3.0f * t * t;
+    else ease = t * (-2.0f * t * t) - 3.0f * t * t;
     if (flags & 1) x = kp[0]->a[0] + ease * (kp[1]->a[0] - kp[0]->a[0]); else x = kp[0]->a[0];
     if (flags & 1) y = kp[0]->a[1] + ease * (kp[1]->a[1] - kp[0]->a[1]); else y = kp[0]->a[1];
     if (flags & 1) z = kp[0]->a[2] + ease * (kp[1]->a[2] - kp[0]->a[2]); else z = kp[0]->a[2];
