@@ -729,59 +729,22 @@ void fn_8017E388(void *out) {
     m[8] = one; m[9] = zero; m[10] = zero; m[11] = zero;
 }
 
-#pragma processor 750
-#pragma paired_single off
-void fn_8017E3C4(void *arg0, void *arg1, short *arg2) {
-    extern void *__AXFXGetLfoSinTable_801769CC(void);
-    extern void *getDeitySlot(int);
-    extern int fn_801E9E30(void *, void *);
-    extern void fn_801E9DC4(void *, float, float, float, float, float);
-    extern float lbl_80561C30, lbl_80561C34, lbl_80561C38, lbl_80561C3C, lbl_80561C40;
-    float sp3C[3];
-    struct KeyCtx { float *q; float t; int unk; } kc;
-    float query[3], jr[3], bd[2], bd2[2];
-    float a, e, jitter;
-    float amp10;
-    double r1;
-    void *veh;
-    void **ftbl;
-    char *p;
+typedef struct KeyCtx_8017E3C4 {
+    float *q;
     float t;
-    float *out = (float *)arg1;
-    if (*(int *)((char *)__AXFXGetLfoSinTable_801769CC() + 4) & 0x10000) {
-        float *q = (float *)getRegisteredObject(*(int *)((char *)arg0 + 0x1F8));
-        sp3C[0] = q[24] + q[70] * lbl_80561C30;
-        sp3C[1] = q[25] + q[71] * lbl_80561C30;
-        sp3C[2] = q[26] + q[72] * lbl_80561C30;
-        amp10 = lbl_80561C34;
-        r1 = randFloatInRange(4, -amp10, amp10);
-        {
-            double r3 = randFloatInRange(4, -amp10, amp10);
-            jr[0] = (float)r3; jr[1] = lbl_80561BE0; jr[2] = (float)r1;
-        }
-        {
-            float orig2 = sp3C[2];
-            sp3C[0] += jr[0]; sp3C[1] += jr[1]; sp3C[2] += jr[2];
-            out[0] = sp3C[0]; out[1] = sp3C[2];
-            fn_801E9DC4(arg2, jr[0], orig2, sp3C[1], sp3C[0], jr[1]);
-        }
-        return;
-    }
-    veh = getDeitySlot(*(int *)((char *)arg0 + 0x1F8));
-    ftbl = *(void ***)veh;
-    p = (char *)((void *(*)(void))ftbl[6])();
-    t = randFloatInRange(4, lbl_80561C38, lbl_80561C3C);
-    kc.q = *(float **)(p + 4);
-    kc.t = *(float *)(p + 8);
-    kc.unk = *(int *)(p + 0xc);
-    while (t > kc.q[6]) { t -= kc.q[6]; kc.q = *(float **)((char *)kc.q + 0x14); }
-    a = kc.q[10] + kc.t * ((*(float **)((char *)kc.q + 0x14))[10] - kc.q[10]);
-    jitter = randFloatInRange(4, -a * lbl_80561C40, a * lbl_80561C40);
-    out[0] = kc.q[0] + kc.t * ((*(float **)((char *)kc.q + 0x14))[0] - kc.q[0]);
-    out[1] = kc.q[1] + kc.t * ((*(float **)((char *)kc.q + 0x14))[1] - kc.q[1]);
-    bd[1] = kc.q[3] + kc.t * ((*(float **)((char *)kc.q + 0x14))[3] - kc.q[3]);
-    bd[0] = kc.q[2] + kc.t * ((*(float **)((char *)kc.q + 0x14))[2] - kc.q[2]);
-    e = lbl_80561BF4 / (float)((double (*)(void *, void *, float, float, float, float, float))fn_8002F234)(*(float **)((char *)kc.q + 0x14), kc.q, bd[0] * bd[0] + bd[1] * bd[1], bd[1], bd[0], kc.q[3], (*(float **)((char *)kc.q + 0x14))[3]);
+    int unk;
+} KeyCtx_8017E3C4;
+
+static inline void samplePath_8017E3C4(KeyCtx_8017E3C4 *kc, float *out, float jitter)
+{
+    extern double fn_8002F234(float);
+    float bd[2];
+    float e;
+    out[0] = kc->q[0] + (kc->t * ((*((float **) (((char *) kc->q) + 0x14)))[0] - kc->q[0]));
+    out[1] = kc->q[1] + (kc->t * ((*((float **) (((char *) kc->q) + 0x14)))[1] - kc->q[1]));
+    bd[0] = kc->q[2] + (kc->t * ((*((float **) (((char *) kc->q) + 0x14)))[2] - kc->q[2]));
+    bd[1] = kc->q[3] + (kc->t * ((*((float **) (((char *) kc->q) + 0x14)))[3] - kc->q[3]));
+    e = lbl_80561BF4 / (float) fn_8002F234((bd[0] * bd[0]) + (bd[1] * bd[1]));
     {
         float z = bd[0];
         bd[0] = bd[1] * e;
@@ -789,60 +752,127 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2) {
     }
     out[0] += bd[0] * jitter;
     out[1] += bd[1] * jitter;
-    query[0] = out[0]; query[1] = lbl_80561BE0; query[2] = out[1];
-    fn_801E9DC4(arg2, out[1], bd[1] * jitter, out[0], bd[0] * jitter, bd[1]);
-    if (fn_801E9E30(arg2, query) == 0) {
-        float z0 = lbl_80561BE0;
-        out[0] = kc.q[0] + kc.t * ((*(float **)((char *)kc.q + 0x14))[0] - kc.q[0]);
-        out[1] = kc.q[1] + kc.t * ((*(float **)((char *)kc.q + 0x14))[1] - kc.q[1]);
-        bd2[1] = kc.q[3] + kc.t * ((*(float **)((char *)kc.q + 0x14))[3] - kc.q[3]);
-        bd2[0] = kc.q[2] + kc.t * ((*(float **)((char *)kc.q + 0x14))[2] - kc.q[2]);
-        e = lbl_80561BF4 / (float)((double (*)(void *, void *, float, float, float, float, float))fn_8002F234)(*(float **)((char *)kc.q + 0x14), kc.q, bd2[0] * bd2[0] + bd2[1] * bd2[1], bd2[1], bd2[0], kc.q[3], (*(float **)((char *)kc.q + 0x14))[3]);
-        {
-            float z2 = bd2[0];
-            bd2[0] = bd2[1] * e;
-            bd2[1] = -(z2 * e);
-        }
-        out[0] += bd2[0] * z0;
-        out[1] += bd2[1] * z0;
-        fn_801E9DC4(arg2, out[1], bd2[1] * z0, out[0], bd2[0] * z0, bd2[1]);
+}
+
+#pragma processor 750
+#pragma paired_single off
+void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
+{
+  extern void *__AXFXGetLfoSinTable_801769CC();
+  extern void *getDeitySlot(int);
+  extern int fn_801E9E30(void *, void *);
+  extern void fn_801E9DC4(void *);
+  extern double fn_8002F234(float);
+  extern float lbl_80561C30;
+  extern float lbl_80561C34;
+  extern float lbl_80561C38;
+  extern float lbl_80561C3C;
+  extern float lbl_80561C40;
+  float sp3C[3];
+  struct KeyCtx
+  {
+    float *q;
+    float t;
+    int unk;
+  } kc;
+  struct KeyCtx *pkc = &kc;
+  float query[3];
+  float jr[3];
+  float bd[2];
+  float bd2[2];
+  float a;
+  float e;
+  float jitter;
+  float amp10;
+  double r1;
+  void *veh;
+  void **ftbl;
+  char *p;
+  float t;
+  float *out = (float *) arg1;
+  if ((*((int *) (((char *) __AXFXGetLfoSinTable_801769CC()) + 4))) & 0x10000)
+  {
+    float *q = (float *) getRegisteredObject(*((int *) (((char *) arg0) + 0x1F8)));
+    sp3C[0] = q[24] + (q[70] * lbl_80561C30);
+    sp3C[1] = q[25] + (q[71] * lbl_80561C30);
+    sp3C[2] = q[26] + (q[72] * lbl_80561C30);
+    amp10 = lbl_80561C34;
+    r1 = randFloatInRange(4, -amp10, amp10);
+    {
+      double r3 = randFloatInRange(4, -amp10, amp10);
+      jr[0] = (float) r3;
+      jr[1] = lbl_80561BE0;
+      jr[2] = (float) r1;
     }
+    sp3C[0] += jr[0];
+    sp3C[1] += jr[1];
+    sp3C[2] += jr[2];
+    out[0] = sp3C[0];
+    out[1] = sp3C[2];
+    fn_801E9DC4(arg2);
+    return;
+  }
+  veh = getDeitySlot(*((int *) (((char *) arg0) + 0x1F8)));
+  p = (char *) ((struct VT8017DCB4 *) veh)->f4();
+  t = randFloatInRange(4, lbl_80561C38, lbl_80561C3C);
+  kc.q = *((float **) (p + 4));
+  kc.t = *((float *) (p + 8));
+  kc.unk = *((int *) (p + 0xc));
+  while (t > kc.q[6])
+  {
+    t -= kc.q[6];
+    kc.q = *((float **) (((char *) kc.q) + 0x14));
+  }
+
+  a = kc.q[10] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[10] - kc.q[10]));
+  jitter = randFloatInRange(4, (-a) * lbl_80561C40, a * lbl_80561C40);
+  out[0] = kc.q[0] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[0] - kc.q[0]));
+  out[1] = kc.q[1] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[1] - kc.q[1]));
+  bd[0] = kc.q[2] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[2] - kc.q[2]));
+  bd[1] = kc.q[3] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[3] - kc.q[3]));
+  e = lbl_80561BF4 / (float) fn_8002F234((bd[0] * bd[0]) + (bd[1] * bd[1]));
+  {
+    float z = bd[0];
+    bd[0] = bd[1] * e;
+    bd[1] = -(z * e);
+  }
+  out[0] += bd[0] * jitter;
+  out[1] += bd[1] * jitter;
+  query[0] = out[0];
+  query[1] = lbl_80561BE0;
+  query[2] = out[1];
+  fn_801E9DC4(arg2);
+  if (fn_801E9E30(arg2, query) == 0)
+  {
+    float z0 = lbl_80561BE0;
+    out[0] = kc.q[0] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[0] - kc.q[0]));
+    out[1] = kc.q[1] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[1] - kc.q[1]));
+    bd2[0] = kc.q[2] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[2] - kc.q[2]));
+    bd2[1] = kc.q[3] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[3] - kc.q[3]));
+    e = lbl_80561BF4 / (float) fn_8002F234((bd2[0] * bd2[0]) + (bd2[1] * bd2[1]));
+    {
+      float z2 = bd2[0];
+      bd2[0] = bd2[1] * e;
+      bd2[1] = -(z2 * e);
+    }
+    out[0] += bd2[0] * z0;
+    out[1] += bd2[1] * z0;
+    fn_801E9DC4(arg2);
+  }
 }
 void fn_8017E764(void *arg0, int arg1)
 {
   extern float lbl_8055E460;
   extern float lbl_80561BF4;
   unsigned char *src = (unsigned char *) arg0;
-  unsigned char *dst = ((unsigned char *) arg1) + (*((unsigned int *) (((unsigned char *) arg0) + 8)));
-  float delta = lbl_8055E460 - lbl_80561BF4;
+  unsigned char *dst = ((unsigned char *) arg1) + (*((unsigned int *) (src + 8)));
+  float delta = lbl_8055E460 - ((0, lbl_80561BF4));
   if (((float) __fabs((0, (double) delta))) <= lbl_80558DC4)
   {
-    unsigned int t1;
-    unsigned int t0;
-    t1 = *((unsigned int *) (src + 0x74));
-    t0 = *((unsigned int *) (src + 0x70));
-    *((unsigned int *) (dst + 0x00)) = t0;
-    *((unsigned int *) (dst + 0x04)) = t1;
-    t0 = *((unsigned int *) (src + 0x78));
-    t1 = *((unsigned int *) (src + 0x7C));
-    *((unsigned int *) (dst + 0x08)) = t0;
-    *((unsigned int *) (dst + 0x0C)) = t1;
-    t0 = *((unsigned int *) (src + 0x80));
-    t1 = *((unsigned int *) (src + 0x84));
-    *((unsigned int *) (dst + 0x10)) = t0;
-    *((unsigned int *) (dst + 0x14)) = t1;
-    t0 = *((unsigned int *) (src + 0x88));
-    t1 = *((unsigned int *) (src + 0x8C));
-    *((unsigned int *) (dst + 0x18)) = t0;
-    *((unsigned int *) (dst + 0x1C)) = t1;
-    *((unsigned int *) (dst + 0x20)) = *((unsigned int *) (src + 0x90));
-    {
-      unsigned int u0 = *((unsigned int *) (src + 0x94));
-      unsigned int u1 = *((unsigned int *) (src + 0x98));
-      *((unsigned int *) (dst + 0x24)) = u0;
-      *((unsigned int *) (dst + 0x28)) = u1;
-    }
-    *((unsigned int *) (dst + 0x2C)) = *((unsigned int *) (src + 0x9C));
+    struct Rot { float m[9]; };
+    struct Pos { float p[3]; };
+    *(struct Rot *)dst = *(struct Rot *)(src + 0x70);
+    *(struct Pos *)(dst + 0x24) = *(struct Pos *)(src + 0x94);
   }
   else
   {
@@ -864,7 +894,7 @@ void fn_8017E764(void *arg0, int arg1)
       float b4 = b[4];
       float a5 = a[5];
       float b5 = b[5];
-      tmp[(i * 6) + (0 & 0xFFFFFFFFu)] = b0 + (lbl_8055E460 * (a0 - b0));
+      tmp[(i * 6) + (0 & 0xFFFFFFFFu)] = (0, b0 + (lbl_8055E460 * (a0 - b0)));
       tmp[(i * 6) + 1] = b1 + (lbl_8055E460 * (a1 - b1));
       tmp[(i * 6) + 2] = b2 + (lbl_8055E460 * (a2 - b2));
       tmp[(i * 6) + 3] = b3 + (lbl_8055E460 * (a3 - b3));
