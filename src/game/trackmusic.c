@@ -1024,7 +1024,7 @@ extern void fn_800109E4(unsigned int, float, float, float, float);
 extern void flushQueuedDrawing(void);
 extern float fn_80230EF4(long);
 extern float scaledTextWidth(char *, float);
-extern void fn_80147230(void *, void *, void *);
+extern void hudSetEntryText(void *, void *, void *);
 extern void fn_801476C4(void *);
 extern void setUiText(void *, void *, void *, long, long);
 extern void hudDrawWidgetPair(void *, void *, void *, long);

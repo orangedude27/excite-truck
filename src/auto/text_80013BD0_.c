@@ -61,7 +61,7 @@ extern f64 lbl_80560390;
 extern f32 fn_80011EB0(s32);
 extern f32 lbl_80560378, lbl_8056037C, lbl_80560380, lbl_80560384, lbl_80560388;
 extern void Abend_Panic(void *, ...);
-extern void fn_80147230(void *, void *, ...);
+extern void hudSetEntryText(void *, void *, ...);
 extern void formatTenthsTime(void *, s32, f32);
 typedef struct { char pad0[4]; int f4; char pad8[4]; void *fC; char pad10[0x20]; void *f30; } State148;
 f32 fn_80013D60(f32);
@@ -277,7 +277,7 @@ void fn_80013EDC(void *arg0, void *name, s32 mode, char *first, char *second, f3
         R2.pos.x = L.pos.x + L.e;
         R2.pos.y = L.pos.y + (L.f * ((f32) n));
         fn_80130FCC(b1, 20, ((*((s32 *) (((u8 *) (*((void **) (((u8 *) lbl_8055D350) + 0xC)))) + 8))) - (*((s32 *) (((u8 *) (*((void **) (((u8 *) lbl_8055D350) + 0x30)))) + 0x10)))) + 1);
-        fn_80147230(&R2, b1);
+        hudSetEntryText(&R2, b1);
       }
     }
     else
@@ -315,7 +315,7 @@ void fn_80013EDC(void *arg0, void *name, s32 mode, char *first, char *second, f3
       R5.pos.x = L.pos.x + L.e;
       R5.pos.y = L.pos.y + (L.f * ((f32) n));
       formatTenthsTime(b2, 20, farg1);
-      fn_80147230(&R5, b2);
+      hudSetEntryText(&R5, b2);
     }
     n++;
   }
@@ -339,7 +339,7 @@ void fn_80013EDC(void *arg0, void *name, s32 mode, char *first, char *second, f3
       R7.pos.x = L.pos.x + L.e;
       R7.pos.y = L.pos.y + (L.f * ((f32) n));
       formatTenthsTime(b3, 20, farg2);
-      fn_80147230(&R7, b3);
+      hudSetEntryText(&R7, b3);
     }
   }
 }

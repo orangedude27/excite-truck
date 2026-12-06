@@ -43,7 +43,7 @@ extern void boundedSprintf(char *, int, const char *, ...);
 extern char *fn_8000C69C(void);
 extern void fn_80230F78(unsigned char *, float *, unsigned int *, int);
 extern void fn_80147940(int, Item8020D2D4 *, const char *, int, ...);
-extern void fn_80147230(Item8020D2D4 *, const char *, const char *);
+extern void hudSetEntryText(Item8020D2D4 *, const char *, const char *);
 extern void fn_801476C4(void);
 extern void flushQueuedDrawing(void);
 extern void fn_802C9904(void);
@@ -581,7 +581,7 @@ extern "C" void fn_8020D2D4(void)
       {
         spB0.color = ((spB0.color & 0x00FF0000) | ((spB0.color >> 1) & 0x7F000000)) | ((spB0.color & 0xFFFF) & 0xFFu);
       }
-      fn_80147230(&spB0, lbl_8055B638, buf110);
+      hudSetEntryText(&spB0, lbl_8055B638, buf110);
     }
 
     ((Dummy_8020D2D4 *) lbl_8055EEA0)->m1(fmt + 0xF0);

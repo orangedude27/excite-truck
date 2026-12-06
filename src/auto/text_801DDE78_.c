@@ -229,7 +229,7 @@ void fn_801DE150(void) {
 extern void fn_80230B5C(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(f32, f32, f32);
-extern void fn_80147230(void *, const char *, ...);
+extern void hudSetEntryText(void *, const char *, ...);
 extern void flushQueuedDrawing(void);
 extern f32 lbl_80562BD0;
 extern f32 lbl_80562BD4;
@@ -252,6 +252,8 @@ typedef void (*DbgVoid)(void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 extern "C" void fn_801DE154(void) {
+int __repair_literal;
+
     class Gui {
     public:
         virtual void v0();
@@ -291,21 +293,24 @@ extern "C" void fn_801DE154(void) {
     rc.e = p->e; rc.f = p->f; rc.g = p->g; rc.h = p->h;
     n = KERNEL_GetTimeMs() - (s32)lbl_8055E9CC;
     if (n >= 0x1388) {
-        t = ((n - 0x1388) * 0xC0) / 1000;
+        s32 temp;
+        temp = ((n - 0x1388) * 0xC0) / 1000;
+        t = temp;
         t = t & (((-t) & ~t) >> 31);
         t = (t < 0xC0) ? t : 0xC0;
         ra.g -= t << 24;
         rb.g -= t << 24;
         rc.g -= t << 24;
     }
-    off = lbl_80562BC0;
-    thr = lbl_80562BC4;
     lim = lbl_80562BDC;
+    thr = lbl_80562BC4;
+    off = lbl_80562BC0;
     e = (u8 *)lbl_80486F30 - 0x1C;
     for (i = -1; i < lbl_8055E9C4; i++) {
         lineA.a = ra.a;
-        *(f32 *)&lineA.b = *(f32 *)&ra.b + ca[0] * (f32)i;
-        *(f32 *)&lineA.c = *(f32 *)&ra.c + ca[1] * (f32)i;
+        *(double *)&lineA.b = *(double *)&ra.b;
+        *(f32 *)&lineA.b += ca[0] * (f32)i;
+        *(f32 *)&lineA.c += ca[1] * (f32)i;
         lineA.d = ra.d;
         lineA.e = ra.e;
         lineA.f = ra.f;
@@ -323,36 +328,39 @@ extern "C" void fn_801DE154(void) {
             lineA.g = rb.g;
             lineC.g = rb.g;
         }
-        if (i >= 0) {
-            fn_80147230(&lineA, lbl_8055ADD8, *(s32 *)(e + 0x1C));
-            x = *(f32 *)(e + 0x1C + 0xC) / *(f32 *)(e + 0x1C + 0x18);
+__repair_literal = 0;
+
+        if (i >= __repair_literal) {
+            TunableParam *tp = (TunableParam *)e;
+            hudSetEntryText(&lineA, lbl_8055ADD8, tp->name);
+            x = tp->defaultVal / tp->step;
             if (x < thr) {
                 x -= off;
             } else {
-                x += off;
+                x = (off) + x;
             }
             xa = (s32)x;
-            value = *(f32 **)(e + 0x1C + 8);
-            y = *value / *(f32 *)(e + 0x1C + 0x18);
+            value = tp->value;
+            y = *value / tp->step;
             if (y < thr) {
-                y -= off;
+                y = y - (off);
             } else {
-                y += off;
+                y = (off) + y;
             }
             ya = (s32)y;
-            if (xa == ya) {
+            if (ya == xa) {
                 r7 = (s32)lbl_8055ADDC;
-            } else if (*value > *(f32 *)(e + 0x1C + 0xC)) {
+            } else if (*value > tp->defaultVal) {
                 r7 = (s32)lbl_8055ADE0;
             } else {
                 r7 = (s32)lbl_8055ADE4;
             }
-            r5 = (*(f32 *)(e + 0x1C + 0x18) > lim) ? 0 : 2;
-            fn_80147230(&lineC, lbl_80339484, r5, *(s32 *)(e + 0x1C + 4), r7, *value);
+            r5 = (tp->step > lim) ? 0 : 2;
+            hudSetEntryText(&lineC, lbl_80339484, r5, tp->unit, r7, *value);
         } else {
-            fn_80147230(&lineA, lbl_80339490);
+            hudSetEntryText(&lineA, lbl_80339490);
             if (i == (s32)lbl_8055E9BC) {
-                fn_80147230(&lineC, lbl_8055ADE8);
+                hudSetEntryText(&lineC, lbl_8055ADE8);
             }
         }
         e += 0x1C;

@@ -1670,7 +1670,7 @@ extern "C" void Abend_Panic(const char *, ...);
   extern "C" char lbl_8032D1A4[];
 #pragma scheduling invalid_target
 // Formats a string into a fixed buffer and applies it to the target if non-null, warning if the result is too large.
-extern "C" void fn_80147230(void *arg0, const char *arg1, ...) {
+extern "C" void hudSetEntryText(void *arg0, const char *arg1, ...) {
     char buffer[0x200];
     if (arg0 != 0) {
         va_list args;
@@ -1905,7 +1905,7 @@ extern "C" void hudPrintFormatted(void *param0, void *param1, const char *format
     if (strlen(formattedText) >= 0x200)
         Abend_Panic(lbl_8032D1A4, strlen(formattedText), format);
     ((void (*)(void *, s32, s32, f64))interpolateHudEntry)(prefix, (s32)param0, (s32)param1, value);
-    fn_80147230(prefix, (const char *)&lbl_80559E1C, formattedText);
+    hudSetEntryText(prefix, (const char *)&lbl_80559E1C, formattedText);
 }
 
 /* Formats a message with vsprintf, checks for buffer overflow, builds a prefix, and emits the final log line. */

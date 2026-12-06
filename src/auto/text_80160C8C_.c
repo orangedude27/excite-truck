@@ -3453,7 +3453,7 @@ void fn_80165248(void) {
 
 extern void fn_80147940(void *, void *, const char *, s32);
 extern void fn_80230F78(void *, void *, void *, s32);
-extern void fn_80147230(void *, const char *, s32);
+extern void hudSetEntryText(void *, const char *, s32);
 extern int fn_801E8838(void);
 extern s32 fn_80012910(s32);
 extern int updateUiAnimationClock();
@@ -3517,8 +3517,8 @@ extern "C" s32 fn_8016524C(void *a){
      }
      if(i<*(s32*)(lbl_8042FDEC+4)){
       E*e=*(E**)(*(s32*)lbl_8042FDEC+off);
-      ((void(*)(R*,const char*,...))fn_80147230)(&c0,(const char*)&lbl_8055A0DC,e->label());
-     }else ((void(*)(R*,const char*,...))fn_80147230)(&c0,(const char*)&lbl_8055A0DC,getLocalizedText(t+0x66C));
+      ((void(*)(R*,const char*,...))hudSetEntryText)(&c0,(const char*)&lbl_8055A0DC,e->label());
+     }else ((void(*)(R*,const char*,...))hudSetEntryText)(&c0,(const char*)&lbl_8055A0DC,getLocalizedText(t+0x66C));
     }else if(!lbl_8055E308){lbl_8055E308=1;((void(*)(const char*,const char*,...))Abend_Log)((const char*)&lbl_8055A0DC,t+0x6E8);}
    }
   }

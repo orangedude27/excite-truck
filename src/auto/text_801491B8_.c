@@ -1442,7 +1442,7 @@ extern f32 fn_80144C80(f32, f32, f32);
 extern void fn_801476D8(void *, ...);
 extern void fn_80147EE0(void *, f32);
 extern s32 fn_80144C68(u8, u8, u8, u8);
-extern void fn_80147230(void *, void *, ...);
+extern void hudSetEntryText(void *, void *, ...);
 extern void fn_80232928(s32);
 extern void fn_80232930(void);
 extern void fn_801460F4(void *);
@@ -1576,7 +1576,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                         f24 = fn_80144C80(lbl_80561648, lbl_8056164C, f24);
                         tA0.color = fn_80144C68((u8)(lbl_80561690 * f24),
                             ((u8 (*)(s32))fn_8014C820)(col), ((u8 (*)(s32))fn_8014C818)(col), ((u8 (*)(s32))fn_8014C810)(col));
-                        fn_80147230(&tA0, &lbl_80559EC4, fn_8014C830((s32)p8));
+                        hudSetEntryText(&tA0, &lbl_80559EC4, fn_8014C830((s32)p8));
                     }
                 } else {
                     Text *ta, *tb;

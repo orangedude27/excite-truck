@@ -59,7 +59,7 @@ struct PaneData {
 };
 
 extern "C" const char* getLocalizedText(const char*);
-extern "C" void fn_80147230(void*, const char*, ...);
+extern "C" void hudSetEntryText(void*, const char*, ...);
 extern "C" void fn_801476C4(...);
 extern "C" s32 fn_80147C50(u32, u32, f32);
 extern "C" void interpolateHudEntry(void*, void*, void*, f32);
@@ -392,7 +392,7 @@ extern "C" u32 lbl_80558D00;
                              lbl_80558D08 /* "%s" */, denomText);
             }
             fn_801308F8(scoreText, 0x14, score);
-            fn_80147230(&paneData, lbl_80558D08 /* "%s" */, scoreText);
+            hudSetEntryText(&paneData, lbl_80558D08 /* "%s" */, scoreText);
         }
     }
 }
@@ -469,7 +469,7 @@ extern "C" s32 fn_8001E26C(s32 object, s32 deleteFlag) {
             u32 endColor = (u32)fn_80147C50(*(u32*)((u8*)endPane + 0x18), *(u32*)((u8*)textPane + 0x18), pulse2);
             u32 endColorRgb = __rlwinm(endColor, 0, 8, 31);
             fn_80232928((int)(endColorRgb | (u32)playerIndex));
-            fn_80147230(&textData, STR_PERCENT_S, getLocalizedText(strings + 0x220));   /* "RaceOverlay:OVERHEAT" */
+            hudSetEntryText(&textData, STR_PERCENT_S, getLocalizedText(strings + 0x220));   /* "RaceOverlay:OVERHEAT" */
             fn_80232930();
         }
     } else if (slot[3] > OVERLAY_WARN_MIN) {
@@ -666,7 +666,7 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
                         textPane.w18 = fn_80147C50(color2 & 0xFFFFFF, color2, fn_8001DAF0(&slot->progress));
                     }
                 }
-                fn_80147230(&textPane, stringTable);
+                hudSetEntryText(&textPane, stringTable);
             }
         }
     }

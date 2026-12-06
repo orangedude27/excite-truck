@@ -10,7 +10,7 @@ extern "C" s32 fn_80141FA0(void);
 extern "C" void fn_80142B60(s32);
 extern "C" f32 fn_80144BD8(f32);
 extern "C" f32 fn_80144C80(f32, f32, f32);
-extern "C" void fn_80147230(void *, const void *, ...);
+extern "C" void hudSetEntryText(void *, const void *, ...);
 extern "C" void fn_801476C4(void *);
 extern "C" void fn_80147940(void *, void *, const void *, s32);
 extern "C" void fn_8014C72C(void *, const void *);
@@ -2348,7 +2348,7 @@ inner_check:
 s28.color |= ((s32) (temp_f21 * temp_f1_3) << 0x18);
                 }
             }
-            fn_80147230(&s28, &lbl_8055A264, var_r26);
+            hudSetEntryText(&s28, &lbl_8055A264, var_r26);
         } else if ((var_r25 == M2C_FIELD(arg0, s32 *, 0x5C)) && ((s32) M2C_FIELD(arg0, u8 *, 0x79) == 0)) {
             fn_8016FD60(&s64, &s8);
             temp_f19 = fn_8014C8B4(lbl_80561980, lbl_805619DC, lbl_80561980, lbl_80561984, M2C_FIELD(arg0, f32 *, 0x58));

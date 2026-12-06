@@ -536,7 +536,7 @@ void initLocalizedMessage(void *, void *);      /* extern */
 int fn_80131318();                              /* extern */
 void boundedSprintf(void *, int, void *, float); /* extern */
 void buildMessageEntry(void **, int, int, char *, double, ...);
-void fn_80147230(void *, const char *, ...);
+void hudSetEntryText(void *, const char *, ...);
 int fn_801609C4(int);                               /* extern */
 /* fn_802ADFF4/fn_802AE02C/fn_802AE0B8 (ArtAnimManager start/pause/resume) are
    declared where they are used, with their real (manager, cue) signature. */
@@ -1775,7 +1775,7 @@ void fn_80174918(void *arg0, int arg1) {
     extern void fn_801475D0(void *, void *, void *, void *, ...);
     extern void hudDrawWidgetPair(void *, const char *, const char *, int);
     extern void boundedSprintf(void *, int, void *, float);
-    extern void fn_80147230(void *, const char *, ...);
+    extern void hudSetEntryText(void *, const char *, ...);
     extern float fn_8001DAE8(void *);
     extern float fn_8001DAF0(void *);
     extern void notifyScoreOverlayUpdate(int, int);
@@ -1877,7 +1877,7 @@ void fn_80174918(void *arg0, int arg1) {
                     b2 = sp18 + sp24 * c30;
                     sp34 = b1;
                     sp38 = b2;
-                    ((void (*)(void *, const char *, float, float, float, ...))fn_80147230)(&sp30, (const char *)&lbl_8055A2A0, b1, sp18, sp14);
+                    ((void (*)(void *, const char *, float, float, float, ...))hudSetEntryText)(&sp30, (const char *)&lbl_8055A2A0, b1, sp18, sp14);
                 }
             }
         }
@@ -1998,7 +1998,7 @@ extern "C" void buildMessageEntry(void **table, int valueKey, int fallbackKey, c
     };
     struct Pair { int b, c; };
     extern void *interpolateHudEntry(void *, void *, void *, double);
-    extern void fn_80147230(void *, const char *, ...);
+    extern void hudSetEntryText(void *, const char *, ...);
     extern void fn_801476C4(void *);
     extern void Abend_Panic(const char *, ...);
     extern int vsprintf(char *, const char *, void *);
@@ -2032,7 +2032,7 @@ extern "C" void buildMessageEntry(void **table, int valueKey, int fallbackKey, c
         if (strlen(text) >= 0x80) {
             Abend_Panic(lbl_803314F8, strlen(text), format);
         }
-        fn_80147230(result, lbl_8055A2EC, text);
+        hudSetEntryText(result, lbl_8055A2EC, text);
     } else {
         fn_801476C4(result);
     }

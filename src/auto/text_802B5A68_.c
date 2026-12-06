@@ -681,7 +681,7 @@ extern float lbl_80564C78;        /* 0.5f: half-width factor for centered text *
 __declspec(section ".sdata") extern const char lbl_8055CE70[];
 extern int vsprintf(char *, const char *, va_list);
 extern int stricmp(const char *, const char *);
-extern void fn_80147230(void *, const char *, ...);
+extern void hudSetEntryText(void *, const char *, ...);
 #pragma scheduling invalid_target
 // Formats a UI/debug text entry, updates its highlight/state color and selection fields in
 // the shared UI state (gDebugInputState) based on the formatted text/name, then forwards the
@@ -739,7 +739,7 @@ extern void fn_80147230(void *, const char *, ...);
             *(s32 *)((char *)&gDebugInputState + 0x64) = *(s32 *)((char *)&gDebugInputState + 0x10);
         }
     }
-    fn_80147230(arg0, lbl_8055CE70, formattedText);
+    hudSetEntryText(arg0, lbl_8055CE70, formattedText);
 }
 
 #pragma cplusplus on
@@ -858,7 +858,7 @@ loop_body:
         selected = item->current;
     else
         selected = *item->currentPtr;
-    fn_80147230(&first, lbl_8055CE74, selected);
+    hudSetEntryText(&first, lbl_8055CE74, selected);
 
     source = (volatile const u8 *)recordB;
     second.name = *(void * volatile *)(source + 0);
@@ -875,7 +875,7 @@ loop_body:
     second.unk18 = *(volatile const s32 *)(source + 0x18);
     second.unk1C = *(volatile const s32 *)(source + 0x1C);
     *(f32 *)((u8 *)&second + 8) += step * (f32)i;
-    fn_80147230(&second, lbl_8055CE70, item);
+    hudSetEntryText(&second, lbl_8055CE70, item);
 
     offset += 0x28;
     i++;
@@ -1476,7 +1476,7 @@ extern "C" void setupBrushColumn(void) {
      * +0x0C looks a data object up by name.  Used here:
      *   "matmap_col" - object whose +0x14 float is one row's vertical step
      *   kBrushColumn - the column whose own 0x20-byte row is the template that
-     *                  formatDebugTextEntry()/fn_80147230() write each line into
+     *                  formatDebugTextEntry()/hudSetEntryText() write each line into
      *   kBrushDropdown - the drop-down whose caption is set to "Brushes"
      * lbl_804BE7D8 is the brush list { entries; count; capacity }; every entry is
      * 0x128 bytes and starts with the file name fn_802B6AC0() read off disk.
@@ -1575,7 +1575,7 @@ extern "C" void setupBrushColumn(void) {
                 brushIndex++;
             }
         } else {
-            fn_80147230(&row, kNoBrushes);
+            hudSetEntryText(&row, kNoBrushes);
         }
     } else {
         /* Settled: only the brush the drop-down selected. */
@@ -1584,7 +1584,7 @@ extern "C" void setupBrushColumn(void) {
         if (selectedIndex >= 0 && selectedIndex < *(s32 *)((u8 *)&kBrushList + 4)) {
             selectedEntry = (void *)(*(u32 *)&kBrushList + selectedIndex * 0x128);
         }
-        fn_80147230(&row, kFormatS, selectedEntry);
+        hudSetEntryText(&row, kFormatS, selectedEntry);
     }
 
 #undef kMatmapCol
@@ -1615,7 +1615,7 @@ __declspec(section ".sdata") extern const char lbl_8055CEB0[];
  *   "matmap_col"   - object whose +0x14 float is one row's vertical step
  *   "layer_dropdown" - the drop-down whose caption is set to "Layers"
  *   "layer_col"    - the column whose own 0x20-byte row is the template that
- *                    formatDebugTextEntry()/fn_80147230() write each line into
+ *                    formatDebugTextEntry()/hudSetEntryText() write each line into
  * lbl_8055FA08 is a pair of seconds: [1] a base stamp and [0] the reference
  * time fn_802B61E0() stores.  While (now - [1]) is still under [0] the panel
  * lists every water layer of the current entry ("layer:%d" plus the name
@@ -1704,11 +1704,11 @@ s32 rebuildDebugWaterLayerList(void) {
                 *(f32 *)((u8 *)&row + 8) += rowStep;
                 i++;
             }
-        } else { fn_80147230(&row, kNoLayers); }
+        } else { hudSetEntryText(&row, kNoLayers); }
     } else {
         /* Settled: only the layer the drop-down selected. */
         void *entry = ((void *(*)(void))fn_802B5B6C)();
-        fn_80147230(&row, kFormatS, fn_802B1C1C(*(s32 *)((u8 *)entry + 4), kSelectedLayer));
+        hudSetEntryText(&row, kFormatS, fn_802B1C1C(*(s32 *)((u8 *)entry + 4), kSelectedLayer));
     }
 
 #undef kLayerDropdown

@@ -12,7 +12,7 @@ extern void fn_80230B5C(void *), DrawList_loadMatrix(void *);
 extern void setCameraProjection(float, float, float);
 extern void flushQueuedDrawing(void), fn_801476C4(void);
 extern int copyPadStateRecord(void *, int);
-extern void fn_80147230(void *, const char *, ...);
+extern void hudSetEntryText(void *, const char *, ...);
 extern void setUiText(int, const char *, ...);
 extern char lbl_8055B428[8], lbl_8055B430[8], lbl_8055B438[8], lbl_8055B440[8];
 extern char lbl_8055B448[4], lbl_8055B44C[8], lbl_8055B454[4], lbl_8055B458[4];
@@ -178,10 +178,10 @@ extern "C" int fn_802044E8(void) {
     for (i=start; i<end && i<lbl_8055ED3C; ++i,entry+=0x18) {
      if (i==lbl_8055ED40) label.color=value.color=selected;
      else label.color=value.color=normal;
-     fn_80147230(&label,lbl_8055B448,*(char **)entry);
+     hudSetEntryText(&label,lbl_8055B448,*(char **)entry);
      switch (*(int *)(entry+4)) {
-     case 1: fn_80147230(&value,lbl_8055B44C,**(float **)(entry+8)); break;
-     case 0: fn_80147230(&value,lbl_8055B448,**(unsigned char **)(entry+8) ? lbl_8055B454 : lbl_8055B458); break;
+     case 1: hudSetEntryText(&value,lbl_8055B44C,**(float **)(entry+8)); break;
+     case 0: hudSetEntryText(&value,lbl_8055B448,**(unsigned char **)(entry+8) ? lbl_8055B454 : lbl_8055B458); break;
      }
      label.y += step; value.y += step;
     }

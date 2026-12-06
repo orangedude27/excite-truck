@@ -17,7 +17,7 @@ extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(f32, f32, f32);
 extern void fn_800109E4(s32, f32, f32, f32, f32);
 extern void boundedSprintf(void *, s32, const char *, ...);
-extern void fn_80147230(void *, const char *, ...);
+extern void hudSetEntryText(void *, const char *, ...);
 extern void setUiText(void *, const char *, ...);
 extern void fn_80147940(void *, void *, const char *, s32, ...);
 extern void fn_80230F78(u8 *, f32 *, u32 *, s32);
@@ -332,7 +332,7 @@ extern "C" void fn_8000D1DC(void) {
                             temp_f1_2, temp_f2, temp_f3, temp_f4, temp_f5, selectedVal, temp_f7);
                     }
                 }
-                fn_80147230(&item, lbl_80558A70, (const char *)getLocalizedText(*(s32 *)(base + 0x40 + i * 4)));
+                hudSetEntryText(&item, lbl_80558A70, (const char *)getLocalizedText(*(s32 *)(base + 0x40 + i * 4)));
             }
             ++i;
         } while (i < 4);
@@ -500,7 +500,7 @@ extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(f32, f32, f32);
 extern void fn_800109E4(s32, f32, f32, f32, f32);
 extern void boundedSprintf(void *, s32, const char *, ...);
-extern void fn_80147230(void *, const char *, ...);
+extern void hudSetEntryText(void *, const char *, ...);
 extern void setUiText(void *, const char *, ...);
 extern void fn_80147940(void *, void *, const char *, s32, ...);
 extern void fn_80230F78(u8 *, f32 *, u32 *, s32);
@@ -584,7 +584,7 @@ addr = (int)lbl_802FC058;
 ((void (*)(void *, void *, const char *, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32))fn_80147940)(lbl_8055D414, &out, (char *)(addr + 0xA4), 1, alpha, temp_r8, temp_f1_2, temp_f2, temp_f3, temp_f4, temp_f5, selectedVal, temp_f7);
 }
 }
-fn_80147230(&item, lbl_80558A70, (const char *)getLocalizedText(*labelp));
+hudSetEntryText(&item, lbl_80558A70, (const char *)getLocalizedText(*labelp));
 ++i; ++labelp;
 } while (i < 2);
 ((Dummy *)lbl_8055D414)->get3((const char *)base + 0xB0);
