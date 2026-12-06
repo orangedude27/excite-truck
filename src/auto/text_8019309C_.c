@@ -4049,36 +4049,39 @@ struct Dummy_8019684C {
     virtual void f16(); virtual void f17();
 };
 #pragma cplusplus reset
-void applyCarBoostWhenFar(void *arg0, void *arg1, float *arg2, int arg3, void *arg4) {
+void applyCarBoostWhenFar(void *driver, void *distanceVec, float *impulsePoint, int unusedArg, void *car) {
+    /* Driver boost lock: when the event object is a PCAR car and boosting is enabled, a distance
+       vector longer than carBoostMinDistSq either locks onto the car (first call, driver+0x2C4) or
+       applies a distance-scaled impulse via applyPhysicsImpulse and releases the lock. */
     extern float PSVECDotProduct(const void *, const void *);
-    float vec[3];
-    float dot, val;
-    float threshold;
-    int flag = 0;
-    int temp;
-    void *ret;
+    float impulse[3];
+    float distSq, boost;
+    float minDistSq;
+    int isCar = 0;
+    int carIndex;
+    void *carObject;
 
-    if (arg4 != 0 && *(unsigned int *)((char *)arg4 + 0x10) + 0xAFBD0000U == 0x4152U) flag = 1;
-    if (flag != 0) {
+    if (car != 0 && *(unsigned int *)((char *)car + 0x10) + 0xAFBD0000U == 0x4152U) isCar = 1;
+    if (isCar != 0) {
         int gate = 0;
-        *(float *)((char *)arg0 + 0x1F4) = *(float *)((char *)arg0 + 0x26C);
+        *(float *)((char *)driver + 0x1F4) = *(float *)((char *)driver + 0x26C);
         if ((lbl_8055D430 & 1) && (lbl_8055D430 & 0x20)) gate = 1;
         if (gate != 0) {
-            dot = PSVECDotProduct(arg1, arg1);
-            threshold = carBoostMinDistSq;
-            if (dot > threshold) {
-                temp = *(int *)((char *)arg4 + 0x1EC);
-                if (*(int *)((char *)arg0 + 0x2C4) == temp) {
-                    ret = getRegisteredObject(*(int *)((char *)arg0 + 0x2C4));
-                    val = carBoostBase + dot / carBoostScale;
-                    val = (val > carBoostScale) ? val : carBoostScale;
-                    vec[1] = val;
-                    vec[0] = carBoostSide;
-                    vec[2] = carBoostSide;
-                    applyPhysicsImpulse(ret, vec, arg2, lbl_80562140);
-                    *(int *)((char *)arg0 + 0x2C4) = -1;
+            distSq = PSVECDotProduct(distanceVec, distanceVec);
+            minDistSq = carBoostMinDistSq;
+            if (distSq > minDistSq) {
+                carIndex = *(int *)((char *)car + 0x1EC);
+                if (*(int *)((char *)driver + 0x2C4) == carIndex) {
+                    carObject = getRegisteredObject(*(int *)((char *)driver + 0x2C4));
+                    boost = carBoostBase + distSq / carBoostScale;
+                    boost = (boost > carBoostScale) ? boost : carBoostScale;
+                    impulse[1] = boost;
+                    impulse[0] = carBoostSide;
+                    impulse[2] = carBoostSide;
+                    applyPhysicsImpulse(carObject, impulse, impulsePoint, lbl_80562140);
+                    *(int *)((char *)driver + 0x2C4) = -1;
                 } else {
-                    *(int *)((char *)arg0 + 0x2C4) = temp;
+                    *(int *)((char *)driver + 0x2C4) = carIndex;
                 }
             }
         }
