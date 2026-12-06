@@ -1861,14 +1861,17 @@ struct UiViewSetup {
 #pragma push
 #pragma processor 750
 #pragma cplusplus off
-void drawCarPreviewFourLightPasses(void *arg0)
+/* For a mode-1 preview, draw the vehicle four times, each time under a different
+   global light direction (straight up, then three table directions) rotated by the
+   current matrix's yaw-only basis, in an alpha-only overlay pass. */
+void drawCarPreviewFourLightPasses(struct CarUIModelRec *model)
 {
     extern void *DrawList_getCurrentMatrix(void);
     extern void PSVECCrossProduct(float *, float *, float *);
     extern void PSVECNormalize(float *, float *);
     extern void DrawList_setGlobalDirection(float *);
-    extern int fn_802C9C8C(int);
-    extern void fn_802C9CE0(void);
+    extern int fn_802C9C8C(int);   /* begin an alpha-only overlay pass; 0 = setup failed */
+    extern void fn_802C9CE0(void); /* end the overlay pass and reset GX state */
     extern unsigned int kCarPreviewLightDirs[9];
 
     struct Vec3 {
@@ -1877,23 +1880,23 @@ void drawCarPreviewFourLightPasses(void *arg0)
     struct Mtx43 {
         float value[12];
     };
-    struct Config {
+    struct LightDirs {
         unsigned int w[9];
     };
 
-    struct Config config;
+    struct LightDirs lightDirs;
     struct Mtx43 basis;
-    struct Vec3 output;
-    struct Vec3 fallback;
+    struct Vec3 worldDir;
+    struct Vec3 up;
     struct Vec3 w;
     struct Vec3 v;
     struct Vec3 u;
-    int i;
-    float *input;
+    int pass;
+    float *dir;
 
-    config = *(struct Config *)kCarPreviewLightDirs;
+    lightDirs = *(struct LightDirs *)kCarPreviewLightDirs;
 
-    for (i = 0; i < 4U; i++) {
+    for (pass = 0; pass < 4U; pass++) {
         basis = *(struct Mtx43 *)DrawList_getCurrentMatrix();
         basis.value[4] = 1.0f;
         basis.value[1] = 0.0f;
@@ -1928,48 +1931,48 @@ void drawCarPreviewFourLightPasses(void *arg0)
         basis.value[7] = w.y;
         basis.value[8] = w.z;
 
-        if (i > 0) {
-            input = &((struct Vec3 *)&config)[i - 1].x;
+        if (pass > 0) {
+            dir = &((struct Vec3 *)&lightDirs)[pass - 1].x;
         } else {
-            fallback.x = 0.0f;
-            fallback.y = 1.0f;
-            fallback.z = 0.0f;
-            input = &fallback.x;
+            up.x = 0.0f;
+            up.y = 1.0f;
+            up.z = 0.0f;
+            dir = &up.x;
         }
 
-        if (&output.x == input) {
+        if (&worldDir.x == dir) {
             float x, y, z;
             float m00, m10, m20, m01, m11, m21, m02, m12, m22;
             m10 = basis.value[3]; m11 = basis.value[4]; m12 = basis.value[5];
             m00 = basis.value[0]; m01 = basis.value[1]; m02 = basis.value[2];
             m20 = basis.value[6]; m21 = basis.value[7]; m22 = basis.value[8];
-            x = input[0]; y = input[1]; z = input[2];
-            output.x = z * m20 + (x * m00 + y * m10);
-            output.y = z * m21 + (x * m01 + y * m11);
-            output.z = z * m22 + (x * m02 + y * m12);
+            x = dir[0]; y = dir[1]; z = dir[2];
+            worldDir.x = z * m20 + (x * m00 + y * m10);
+            worldDir.y = z * m21 + (x * m01 + y * m11);
+            worldDir.z = z * m22 + (x * m02 + y * m12);
         } else {
             float m00, m10, m20, m01, m11, m21, m02, m12, m22;
             m10 = basis.value[3]; m00 = basis.value[0]; m20 = basis.value[6];
-            output.x = input[2] * m20 + (input[0] * m00 + input[1] * m10);
+            worldDir.x = dir[2] * m20 + (dir[0] * m00 + dir[1] * m10);
             m11 = basis.value[4]; m01 = basis.value[1]; m21 = basis.value[7];
             {
-                float y = input[1];
-                float x = input[0];
-                output.y = input[2] * m21 + (x * m01 + y * m11);
+                float y = dir[1];
+                float x = dir[0];
+                worldDir.y = dir[2] * m21 + (x * m01 + y * m11);
             }
             m12 = basis.value[5]; m02 = basis.value[2]; m22 = basis.value[8];
             {
-                float y = input[1];
-                float x = input[0];
-                output.z = input[2] * m22 + (x * m02 + y * m12);
+                float y = dir[1];
+                float x = dir[0];
+                worldDir.z = dir[2] * m22 + (x * m02 + y * m12);
             }
         }
 
-        DrawList_setGlobalDirection(&output.x);
+        DrawList_setGlobalDirection(&worldDir.x);
         if (fn_802C9C8C(0x14000000) != 0) {
-            unsigned char *flag = *(unsigned char **)((char *)arg0 + 8);
-            if (*flag != 0) {
-                fn_80254354(flag);
+            void *vehicle = model->vehicle;
+            if (*(unsigned char *)vehicle != 0) {
+                fn_80254354(vehicle);
             }
             fn_802C9CE0();
         }
