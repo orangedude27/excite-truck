@@ -2357,7 +2357,7 @@ void fn_8006A7D0(s32 arg0, s32 arg1) {
 }
 
 void wudShutdown(void) {
-    extern char lbl_80313490[];
+    extern char wudShutdownLogMsg[];
     u8 *wudControl = wudCB;
     BOOL interrupts;
     BOOL savedInterrupts;
@@ -2366,7 +2366,7 @@ void wudShutdown(void) {
     u32 periodTicks;
 
     /* Shut down WUD: log, clear visibility flags, stop discovery, and schedule the shutdown alarm. */
-    DBPrintf_8006CFA8(lbl_80313490);
+    DBPrintf_8006CFA8(wudShutdownLogMsg);
 
     interrupts = OSDisableInterrupts();
     wudControl[0x66B] = 0;
