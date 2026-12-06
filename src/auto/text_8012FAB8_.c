@@ -270,7 +270,7 @@ srcBase = 0;
 /* Byte-swap a loaded big-endian LANG table in place: the 32-bit entry count at
    +0x40 is swapped first, then every stored pointer offset at +0x44 onward is
    byte-swapped and relocated by adding the table base address. */
-void fn_801301E0(unsigned char *table) {
+void byteSwapMessageTable(unsigned char *table) {
     #pragma scheduling invalid_target
     unsigned char t3, t1, t0;
     unsigned char *wordA;
@@ -859,7 +859,7 @@ void loadLanguageResource(int langIndex) {
         memcpy(data + 8, buffer, size);
         releaseResource(buffer);
         if (status == 1) {
-            fn_801301E0((unsigned char *)(data + 8));
+            byteSwapMessageTable((unsigned char *)(data + 8));
         } else {
             Abend_Log(strings + 0x1C0, path);
         }
