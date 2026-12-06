@@ -578,17 +578,22 @@ extern "C" double lbl_80563048;
 struct TrackNode801FD5E8 {
     char data[0x24];
 };
+struct Track801FD5E8 {
+    char pad[0x10];
+    TrackNode801FD5E8 nodes[48];
+    int count;
+};
 
-static inline char* GetTrackNode(char* track, int idx) {
-    int count = *(int*)(track + 0x6D0);
-    TrackNode801FD5E8* nodes = (TrackNode801FD5E8*)(track + 0x10);
+static inline char* GetTrackNode(char* track_raw, int idx) {
+    Track801FD5E8* track = (Track801FD5E8*)track_raw;
+    int count = track->count;
     if (idx >= count && idx < count * 2) {
-        return (char*)&nodes[count * 2 - idx - 1];
+        return (char*)&track->nodes[count * 2 - idx - 1];
     }
     if (idx >= 0) {
-        return (char*)&nodes[idx % count];
+        return (char*)&track->nodes[idx % count];
     }
-    return (char*)&nodes[-idx];
+    return (char*)&track->nodes[-idx];
 }
 
 static inline char* GetTrackNodeLinear(char* track, int idx) {
