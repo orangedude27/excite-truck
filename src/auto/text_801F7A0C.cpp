@@ -2431,7 +2431,7 @@ extern "C" u8 lbl_8033B384[];
 /* Apply the stage's track.sol resource: link each solid entry to the static object with
  * the matching id, release the resource, run the terrain hook, then initialize unbound
  * nodes in the two static-object lists. */
-extern "C" void fn_801FA9AC(void) {
+extern "C" void applyTrackSol(void) {
     void *solData = fn_801A4548(lbl_8033B384);
     s32 objIndex, entryIndex;
     if (solData != 0) {
