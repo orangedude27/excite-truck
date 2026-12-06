@@ -1250,7 +1250,7 @@ u16 TRKGetCCMask2(void) {
     return lbl_8055D732;
 }
 
-u16 fn_80031C84(void) {
+u16 TRKGetCCMask3(void) {
     /* Return the third debug CC channel mask (ccMask3, lbl_8055D730). */
     return lbl_8055D730;
 }

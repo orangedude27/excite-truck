@@ -23598,7 +23598,7 @@ extern "C" s32 setupHomeButtonSpeakerSlots(void *home) {
 #pragma dont_inline on
 extern "C" s16 TRKGetCCMask1(void);
 extern "C" s16 TRKGetCCMask2(void);
-extern "C" s16 fn_80031C84(void);
+extern "C" s16 TRKGetCCMask3(void);
 extern "C" void fn_80031C8C(u16);
 extern "C" void TRKSetCCMask2(u32);
 extern "C" void fn_80031C9C(u32);
@@ -23657,7 +23657,7 @@ extern "C" void initAuxAReverb(void *arg0) {
     if (systemNotify != 0) systemNotify(0, 0);
     *(s16 *)(self + 0x5D8) = TRKGetCCMask1();
     *(s16 *)(self + 0x5DA) = TRKGetCCMask2();
-    *(s16 *)(self + 0x5DC) = fn_80031C84();
+    *(s16 *)(self + 0x5DC) = TRKGetCCMask3();
     AXFXGetHooks((void *)(self + 0x5E0), (void *)(self + 0x5E4));
     AXGetAuxACallback(self + 0x748, self + 0x74C);
     /* the reverb's delay lines come from the game's sound allocator */
