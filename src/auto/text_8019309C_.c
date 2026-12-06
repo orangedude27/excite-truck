@@ -3256,54 +3256,54 @@ void fn_8019743C(void *p, void *arg1) {
 #pragma pop
 
 #pragma processor reset
-int considerMovingTruckTarget(void *self, void *candidate) {
-    /* Truck-AI target check: a candidate whose relative angle (candidate +0x10,
-     * negated) is not above the 4.44444 bound is only allowed when it is the
-     * target already being followed (self +0x114) and its angle is above the
-     * lower 2.22222 hysteresis bound. Allowed candidates that are not the
-     * excluded id (self +0x2C4) get their predicted future offset from
-     * predictTruckFutureX, clamped by the radius sum (self +0x278 + candidate
-     * +4); when that is under the 5.0 + self +0x274 limit, recordTruckTargetHit
-     * is told about it and the function returns 1. Bit 1 of self +0x2D0 rejects
-     * every candidate outright. */
-    int id;
-    int result = 0;
+int considerMovingTruckTarget(void *driver, void *candidate) {
+    /* Consider a sensed proximity candidate as a moving-truck target for this
+     * driver: gate the candidate's raw lateral offset (candidate word4, sign
+     * flipped) against two thresholds -- a weak candidate only passes when it
+     * is the driver's currently recorded target (+0x114) -- then predict the
+     * truck's future lateral offset and, when its magnitude clamped by the
+     * candidate's Y stays under the limit, record the hit via
+     * recordTruckTargetHit and return 1. Returns 0 when rejected/filtered out. */
+    int candidateId;
+    int recorded = 0;
     int valid;
     int allow;
     double absolute;
-    float angle;
+    float offset;
     float distance;
     float bound;
     float limit;
-    extern float lbl_80562160 /* 4.44444 */, lbl_80562170 /* 2.22222 */, lbl_80562184 /* 5.0 */;
+    /* Shared tuning constants: lbl_80562160 = 4.44444f, lbl_80562170 = 2.22222f,
+       lbl_80562184 = 5.0f (also used as TILT_SCALE elsewhere in this file). */
+    extern float lbl_80562160, lbl_80562170, lbl_80562184;
     extern float predictTruckFutureX(void *);
     extern double __fabs(double);
     extern void recordTruckTargetHit(void *, int, float, float, float);
 
-    if (*(int *)((char *)self + 0x2D0) & 2) return 0;
+    if (*(int *)((char *)driver + 0x2D0) & 2) return 0;
     allow = 1;
-    angle = -*(float *)((char *)candidate + 0x10);
-    id = *(int *)((char *)candidate + 0x18);
-    if (!(angle > lbl_80562160)) {
+    offset = -*(float *)((char *)candidate + 0x10);
+    candidateId = *(int *)((char *)candidate + 0x18);
+    if (!(offset > lbl_80562160)) {
         valid = 0;
-        if (id == *(int *)((char *)self + 0x114) && angle > lbl_80562170)
+        if (candidateId == *(int *)((char *)driver + 0x114) && offset > lbl_80562170)
             valid = 1;
         if (!valid) allow = 0;
     }
-    if (allow && id != *(int *)((char *)self + 0x2C4)) {
-        angle = predictTruckFutureX(candidate);
-        absolute = __fabs((double)angle);
-        bound = *(float *)((char *)self + 0x278) + *(float *)((char *)candidate + 4);
+    if (allow && candidateId != *(int *)((char *)driver + 0x2C4)) {
+        offset = predictTruckFutureX(candidate);
+        absolute = __fabs((double)offset);
+        bound = *(float *)((char *)driver + 0x278) + *(float *)((char *)candidate + 4);
         distance = (float)absolute;
-        limit = lbl_80562184 + *(float *)((char *)self + 0x274);
+        limit = lbl_80562184 + *(float *)((char *)driver + 0x274);
         distance = distance < bound ? distance : bound;
         if (distance < limit) {
-            recordTruckTargetHit(self, id, *(float *)((char *)(*(void **)candidate) + 4), angle,
+            recordTruckTargetHit(driver, candidateId, *(float *)((char *)(*(void **)candidate) + 4), offset,
                 *(float *)((char *)candidate + 0x10));
-            result = 1;
+            recorded = 1;
         }
     }
-    return result;
+    return recorded;
 }
 
 typedef struct Obj Obj;
