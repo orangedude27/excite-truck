@@ -108,7 +108,7 @@ u8 VFiPFENT_CalcCheckSum(u8* p_ent) {
 
 /* ---- VFiPFFAT_TraceClustersChain@0x800AF474 ---- */
 extern s32 readFat12ClusterEntry(void* p_ffd, u16 start_clst);
-extern s32 fn_800AFE14(void* p_ffd);
+extern s32 readFat16ClusterEntry(void* p_ffd); /* orphan stub placeholder: FAT16 entry reader */
 extern s32 dupReadFat32ClusterEntry(void* p_ffd); /* orphan stub placeholder: FAT32 entry reader */
 
 s32 VFiPFFAT_TraceClustersChain(void* p_ffd, u32 start_clst, u32 size,
