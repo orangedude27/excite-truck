@@ -6687,7 +6687,7 @@ extern "C" s32 VFiPFFreeClusters(void *, s32, s32, s32);
 }
 
 extern "C" s32 VFiPFFAT_ReadClusterNoPage(void *, s32, s32, s32 *, s32 *);
-extern "C" s32 fn_800AE108(void *file, s32 cluster, s32 pageIndex, u32 limit, s32 *outBytes, s32 unused) {
+extern "C" s32 extendFileClusterChain(void *file, s32 cluster, s32 pageIndex, u32 limit, s32 *outBytes, s32 unused) {
     void *context = *(void **)((u8 *)file + 0x34);
     s32 endCluster = -1;
     s32 one = 1;
@@ -6887,7 +6887,7 @@ extern "C" s32 fn_800AE620(s32 fileInfo, s32 sector, s32 modeFlag, s32 outSector
     }
 }
 
-/* Resolve the FAT cluster covering a file offset, report the bytes remaining in its span, and extend the chain via fn_800AE108 when the requested size exceeds the current span. */ extern "C" s32 VFiPFFAT_LocateReadSpan(void *arg0, u32 arg1, u32 arg2, s32 *clusterOffset, s32 *bytesRemaining) {
+/* Resolve the FAT cluster covering a file offset, report the bytes remaining in its span, and extend the chain via extendFileClusterChain when the requested size exceeds the current span. */ extern "C" s32 VFiPFFAT_LocateReadSpan(void *arg0, u32 arg1, u32 arg2, s32 *clusterOffset, s32 *bytesRemaining) {
     /* Compute the cluster index and remaining bytes for a file offset (arg1), resolving the cluster if needed and extending the chain when the requested size exceeds the current span. */
     void *volume = *(void **)((u8 *)arg0 + 0x34);
     s32 offset = *clusterOffset;
@@ -6917,7 +6917,7 @@ extern "C" s32 fn_800AE620(s32 fileInfo, s32 sector, s32 modeFlag, s32 outSector
 
     if ((u32)(*clusterOffset + 0x10000) != 0xFFFFU &&
         ((u32)*bytesRemaining << *(u8 *)((u8 *)volume + 0x20)) < arg2) {
-        s32 result = ((s32 (*)(void *, s32, s32, u32, s32 *))fn_800AE108)(
+        s32 result = ((s32 (*)(void *, s32, s32, u32, s32 *))extendFileClusterChain)(
             arg0, clusterIndex,
             (arg1 >> *(u8 *)((u8 *)volume + 0x21)) + 1,
             arg2, bytesRemaining);
