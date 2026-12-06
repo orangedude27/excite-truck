@@ -439,16 +439,19 @@ const void* SoundArchivePlayer::detail_GetFileAddress(u32 id) const {
     return NULL;
 }
 
+/* Resolves the wave data for a file id: first asks the archive and the file manager for a
+   direct address, then falls back to walking the file's positions and looking the item up in
+   the group wave data loaded by the player. */
 const void* SoundArchivePlayer::detail_GetFileWaveDataAddress(u32 id) const {
-    const void* pAddr = mSoundArchive->detail_GetWaveDataFileAddress(id);
-    if (pAddr != NULL) {
-        return pAddr;
+    const void* pWaveData = mSoundArchive->detail_GetWaveDataFileAddress(id);
+    if (pWaveData != NULL) {
+        return pWaveData;
     }
 
     if (mFileManager != NULL) {
-        const void* pAddr = mFileManager->GetFileWaveDataAddress(id);
-        if (pAddr != NULL) {
-            return pAddr;
+        const void* pFileWaveData = mFileManager->GetFileWaveDataAddress(id);
+        if (pFileWaveData != NULL) {
+            return pFileWaveData;
         }
     }
 
@@ -457,20 +460,20 @@ const void* SoundArchivePlayer::detail_GetFileWaveDataAddress(u32 id) const {
         return NULL;
     }
 
-    for (u32 i = 0; i < file.filePosCount; i++) {
-        SoundArchive::FilePos pos;
-        if (!mSoundArchive->detail_ReadFilePos(id, i, &pos)) {
+    for (u32 posIndex = 0; posIndex < file.filePosCount; posIndex++) {
+        SoundArchive::FilePos filePos;
+        if (!mSoundArchive->detail_ReadFilePos(id, posIndex, &filePos)) {
             continue;
         }
 
-        const void* pGroup = GetGroupWaveDataAddress(pos.groupId);
-        if (pGroup == NULL) {
+        const void* pGroupWaveData = GetGroupWaveDataAddress(filePos.groupId);
+        if (pGroupWaveData == NULL) {
             continue;
         }
 
-        SoundArchive::GroupItemInfo item;
-        if (mSoundArchive->detail_ReadGroupItemInfo(pos.groupId, pos.index, &item)) {
-            return static_cast<const u8*>(pGroup) + item.waveDataOffset;
+        SoundArchive::GroupItemInfo groupItem;
+        if (mSoundArchive->detail_ReadGroupItemInfo(filePos.groupId, filePos.index, &groupItem)) {
+            return static_cast<const u8*>(pGroupWaveData) + groupItem.waveDataOffset;
         }
     }
 
