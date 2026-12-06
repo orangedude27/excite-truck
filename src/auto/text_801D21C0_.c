@@ -13,7 +13,7 @@ extern void qsort(void *, s32, s32, void *);
 extern void *fn_80131810(void);
 extern void releaseValueFile(void *);
 extern void fn_801D25BC(void *, void *);
-extern void fn_801D26C8(void *, void *);
+extern void pushEventQueueItem(void *, void *);
 extern void fn_801D2A24(void *);
 extern s32 strncmp(char *, char *, s32);
 extern s32 lbl_8055AC28;
@@ -618,7 +618,7 @@ void fn_801D25BC(void *arg0, void *arg1) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling on
-extern "C" void fn_801D26C8(void *arg0, void *arg1) {
+extern "C" void pushEventQueueItem(void *arg0, void *arg1) {
     class Scn {
     public:
         virtual void v0();
@@ -751,7 +751,7 @@ extern "C" void fn_801D2A24(void *sceneObj_) {
     Dummy *sceneObj = (Dummy *)sceneObj_;
     eventEntry[0] = sceneObj->fn1C((u32)&lbl_8055ABE0); /* "id" */
     fn_801D25BC(&eventEntry[1], sceneObj->fn5C((u32)&lbl_8055AC18)); /* "effect" */
-    fn_801D26C8(&eventEntry[12], sceneObj->fn5C((u32)&lbl_8055AC20)); /* "spawn" */
+    pushEventQueueItem(&eventEntry[12], sceneObj->fn5C((u32)&lbl_8055AC20)); /* "spawn" */
     lbl_8055E930 += 1;
 }
 #pragma scheduling on
