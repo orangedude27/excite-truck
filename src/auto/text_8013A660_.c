@@ -184,7 +184,7 @@ extern "C" float fn_8013A90C(void *arg0, int arg1, int arg2, float arg3) {
    lbl_802F9350 = {"easy_", "medium_", "hard_"}. */
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void fn_8013AB08(float *skill_speed, int *entry) {
+extern "C" void getContestSkillSpeed(float *skill_speed, int *entry) {
     /* AI skill and speed for one opponent: skill_speed[0] = skill_range and
      * skill_speed[1] = speed_factor, read from the contest/event tables.
      *
@@ -316,7 +316,7 @@ extern "C" void fn_8013AC78(int arg0, int *arg1) {
     count = fn_80135108();
     fn_801E879C();
     if (arg0 == 0) {
-        fn_8013AB08(sp8, a);
+        getContestSkillSpeed(sp8, a);
     } else {
         Abend_Log(base + 0xD8, ((float *)arg0)[1], ((float *)arg0)[0]);
         sp8[0] = ((float *)arg0)[0];
