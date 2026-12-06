@@ -14,7 +14,7 @@ extern void fn_8000DA80(void);
 extern void handleIdentInfoEvent(int);
 extern int lbl_8055D468;  /* IdentInfo: the allocated block the slot table lives in */
 extern unsigned char lbl_8034F650[];
-extern void fn_8000DF2C(int);
+extern void notifyIdentCallbacks(int);
 extern void *memset(void *, int, unsigned int);
 extern void fn_80247624(void);
 extern void *getLocalizedText(const char *);
@@ -100,7 +100,7 @@ void selectIdentSlot(int selectedIndex) {
     int *currentSlotPtr;
     int i;
 
-    fn_8000DF2C(2);
+    notifyIdentCallbacks(2);
     currentSlotPtr = identSlots;
     record = (int *)lbl_8034F650;
     *currentSlotPtr = selectedIndex;
@@ -113,7 +113,7 @@ loop:
     record += 6;
 check:
     if (i < lbl_8055D464) goto loop;
-    fn_8000DF2C(3);
+    notifyIdentCallbacks(3);
 }
 #pragma pop
 int fn_8000DA10(void) {
@@ -156,7 +156,7 @@ void fn_8000DA80(void) {
 
     entry = (int *)((char *)identSlots + *identSlots * 0x18);
     *(volatile int *)&entry[1] = 0;
-    fn_8000DF2C(0);
+    notifyIdentCallbacks(0);
     entry = (int *)lbl_8034F650;
     i = (int)(entry - (int *)lbl_8034F650);
     goto check;
@@ -266,7 +266,7 @@ void handleIdentInfoEvent(int event) {
         resetIdentInfoTable();
         break;
     case 3:
-        fn_8000DF2C(1);
+        notifyIdentCallbacks(1);
     case 4:
         slotState = 1;
         for (slotIndex = 1; slotIndex < 20; slotIndex += 6) {
@@ -320,7 +320,7 @@ extern void boundedSprintf(char *, int, const char *, ...);
 }
 #pragma ctrloop reset
 #pragma use_lmw_stmw reset
-void fn_8000DF2C(int event) {
+void notifyIdentCallbacks(int event) {
     /* Notify every registered callback of event, passing the current context
        (*identSlots) and the event id. Callbacks are in lbl_8034F628. */
 #define callbackTable lbl_8034F628
