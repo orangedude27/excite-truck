@@ -27,7 +27,7 @@ extern u16 lbl_8055D732;
 extern s32 lbl_8055D738;
 extern void *lbl_8055D744;
 extern s32 lbl_8055D748;
-extern s32 lbl_8055D750;
+extern s32 AXRmtCpuPtr;
 extern s32 AXRmtDspPtr;
 extern s32 AXRmtBuffLen;
 extern s32 lbl_8055D774;
@@ -1296,7 +1296,7 @@ static s16 __AXRmtOutBuffer[4][180] __attribute__((aligned(32)));
 static u8 __AXOutSBuffer[768] __attribute__((aligned(32)));
 static u32 __AXOutBuffer[3][96] __attribute__((aligned(32)));
 extern volatile u32 lbl_8055D788;
-extern s32 AXRmtDspPtr, AXRmtBuffLen, lbl_8055D750;
+extern s32 AXRmtDspPtr, AXRmtBuffLen, AXRmtCpuPtr;
 extern void __AXSyncPBs_80032EAC(u32);
 extern void __AXPrintStudio(void);
 extern void *gdev_cc_initialize(void);
@@ -1345,8 +1345,8 @@ void CircleBufferInitialize(u32 arg0) {
         ptr = 0;
     }
 
-    if (lbl_8055D750 >= AXRmtDspPtr && lbl_8055D750 < AXRmtDspPtr + 0x12) {
-        lbl_8055D750 = ptr;
+    if (AXRmtCpuPtr >= AXRmtDspPtr && AXRmtCpuPtr < AXRmtDspPtr + 0x12) {
+        AXRmtCpuPtr = ptr;
     }
 
     AXRmtDspPtr = ptr;
@@ -1595,7 +1595,7 @@ void fn_800320E8(s32 arg0) {
     buffers[1] = ring + 0x168;
     buffers[2] = ring + 0x2D0;
     buffers[3] = ring + 0x438;
-    lbl_8055D750 = 0x12;
+    AXRmtCpuPtr = 0x12;
     AXRmtDspPtr = 0x12;
     AXRmtBuffLen = 0xB4;
 
@@ -1659,7 +1659,7 @@ s32 AXRmtGetSamplesLeft(void) {
     if (available < 0) {
         available += AXRmtBuffLen;
     }
-    result = available - lbl_8055D750;
+    result = available - AXRmtCpuPtr;
     if (result < 0) {
         return result + AXRmtBuffLen;
     }
@@ -1675,10 +1675,10 @@ s32 AXRmtGetSamples(s32 arg0, s16 *arg1, s32 arg2) {
     s32 i;
     count = AXRmtDspPtr - 0x24;
     if (count < 0) count += AXRmtBuffLen;
-    count = count - lbl_8055D750;
+    count = count - AXRmtCpuPtr;
     if (count < 0) count += AXRmtBuffLen;
     count = (arg2 > count) ? arg2 : count;
-    index = *(volatile s32 *)&lbl_8055D750;
+    index = *(volatile s32 *)&AXRmtCpuPtr;
     for (i = count; i > 0; i--) {
         *arg1++ = *(s16 *)(lbl_8035EE60 + arg0 * 0x168 + index * 2);
         index++;
@@ -1693,12 +1693,12 @@ void AXRmtAdvancePtr(s32 samples) {
     s32 available;
     available = AXRmtDspPtr - 0x24;
     if (available < 0) available += AXRmtBuffLen;
-    available -= lbl_8055D750;
+    available -= AXRmtCpuPtr;
     if (available < 0) available += AXRmtBuffLen;
     if (samples > available) samples = available;
-    lbl_8055D750 += samples;
-    if (lbl_8055D750 >= AXRmtBuffLen) {
-        lbl_8055D750 -= AXRmtBuffLen;
+    AXRmtCpuPtr += samples;
+    if (AXRmtCpuPtr >= AXRmtBuffLen) {
+        AXRmtCpuPtr -= AXRmtBuffLen;
     }
 }
 
