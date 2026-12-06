@@ -59,7 +59,7 @@ extern const char sItemNameFormat[3];
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 /* Look up an MRJT item's value by name in the sound archive (uses first token unless the requested name contains a space). */
-/* Find the MRJT sound-archive item whose name matches requestedName (case-insensitively, compared on the first whitespace-delimited token unless requestedName itself contains a space) and store its value pointer in outValue; returns 1 on success, 0 when there is no such item. */ int findMRJTItemValue(void *archiveCtx, const char *requestedName, void **outValue) {
+/* Find the MRJT sound-archive item whose name matches requestedName (case-insensitive, compared on the item name's first whitespace-delimited token unless requestedName itself contains a space) and store its value pointer in outValue; returns 1 when found, 0 otherwise. */ /* Find the MRJT sound-archive item whose name matches requestedName (case-insensitively, compared on the first whitespace-delimited token unless requestedName itself contains a space) and store its value pointer in outValue; returns 1 on success, 0 when there is no such item. */ int findMRJTItemValue(void *archiveCtx, const char *requestedName, void **outValue) {
     void *itemValuePtr;
     void *itemNamePtr;
     int nameBuffer[16];
