@@ -14,6 +14,23 @@ typedef struct GridRecord_8029D644 {
     float f10;
     float f14;
 } GridRecord_8029D644;
+typedef struct Vec_8029D148 {
+    float x, y, z;
+} Vec_8029D148;
+static __inline Vec_8029D148 vecScale_8029D148(const Vec_8029D148 *v, float s) {
+    Vec_8029D148 r;
+    r.x = v->x * s;
+    r.y = v->y * s;
+    r.z = v->z * s;
+    return r;
+}
+static __inline Vec_8029D148 vecAdd_8029D148(const Vec_8029D148 *a, const Vec_8029D148 *b) {
+    Vec_8029D148 r;
+    r.x = a->x + b->x;
+    r.y = a->y + b->y;
+    r.z = a->z + b->z;
+    return r;
+}
 extern float PSQUATMultiply(float *, float *);
 extern void *RegisterTextureByName(int, int);
 extern float lbl_8056465C;
