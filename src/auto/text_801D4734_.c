@@ -1945,8 +1945,8 @@ int fn_801D6900(int arg0, int arg1) {
 }
 
 #pragma push
-#pragma scheduling 603
 #pragma processor 750
+#pragma scheduling 603
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" int fn_801D6948(void *out, void *object) {
@@ -1985,7 +1985,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
         virtual Vec3 vector2(char *, Vec3 = Vec3(f32Zero, f32Zero, f32Zero));
     };
     char *base = &lbl_80338460;
-    int id;
+    unsigned int id;
     Dummy *obj = (Dummy *)object;
     float first;
     float second;
@@ -2011,7 +2011,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
         return 0;
     }
     {
-        const Vec3 &v = obj->vector2(&lbl_8055ACD4);
+        const Vec3 &v = obj->vector2(&lbl_8055ACD4, Vec3(f32Zero, f32Zero, f32Zero));
         ((float *)out)[9] = v.x;
         ((float *)out)[10] = v.y;
         ((float *)out)[11] = v.z;
