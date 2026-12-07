@@ -114,18 +114,16 @@ extern void fn_801E8C84(f32 *);
 extern float fn_802C9A50(void);
 static inline void Mtx33MultVec_802A6470(const f32 *m, const f32 *src, f32 *dst) {
     if (src == dst) {
-        f32 x = src[0], y = src[1], z = src[2];
-        f32 o0 = z * m[2] + (x * m[0] + y * m[1]);
-        f32 o1 = z * m[5] + (x * m[3] + y * m[4]);
-        f32 o2 = z * m[8] + (x * m[6] + y * m[7]);
-        dst[0] = o0; dst[1] = o1; dst[2] = o2;
-    } else {
-        f32 x = src[0], y = src[1], z = src[2];
-        x = z * m[2] + (x * m[0] + y * m[1]);
+        f32 x = src[2] * m[2] + (src[0] * m[0] + src[1] * m[1]);
+        f32 y = src[2] * m[5] + (src[0] * m[3] + src[1] * m[4]);
+        f32 z = src[2] * m[8] + (src[0] * m[6] + src[1] * m[7]);
         dst[0] = x;
-        y = z * m[5] + (x * m[3] + y * m[4]);
         dst[1] = y;
-        dst[2] = z * m[8] + (x * m[6] + y * m[7]);
+        dst[2] = z;
+    } else {
+        dst[0] = src[2] * m[2] + (src[0] * m[0] + src[1] * m[1]);
+        dst[1] = src[2] * m[5] + (src[0] * m[3] + src[1] * m[4]);
+        dst[2] = src[2] * m[8] + (src[0] * m[6] + src[1] * m[7]);
     }
 }
 static inline void VecMtxMult_802A53B0(const f32 *m, const f32 *src, f32 *dst) {
@@ -1113,52 +1111,51 @@ void fn_802A6408(void *self) {
 }
 
 void fn_802A6470(void *arg0, f32 *arg1, f32 *arg2, f32 farg0) {
-  f32 temp;
-  f32 temp2;
-  f32 temp3;
     typedef struct { f32 x, y, z; } V3;
-    f32 v[3];
-    f32 p[3];
+    V3 v;
+    volatile V3 p;
     f32 ratioY, ratioX, scale, d;
     V3 *out;
     int i;
 
     d = fn_802C9A50();
-    temp3 = *(f32 *)((u8 *)arg0 + 0x20);
-    ratioY = temp3;
+    ratioY = *(f32 *)((u8 *)arg0 + 0x20);
     ratioX = ratioY / d;
     scale = ((f32 (*)(void))fn_802A4AD4)();
-    fn_801E8C84(v);
+    fn_801E8C84(&v.x);
     {
         f32 t = lbl_80564898 * scale;
-        v[0] = v[0] * t;
-        v[2] = v[2] * t;
-        v[1] = v[1] * t - lbl_805648AC * scale;
+        v.x = v.x * t;
+        v.z = v.z * t;
+        v.y = v.y * t - lbl_805648AC * scale;
     }
-    Mtx33MultVec_802A6470(arg1, v, v);
-    temp = arg2[0] * lbl_805648B0;
-    temp2 = arg2[1] * lbl_805648B0;
-    v[0] += temp;
-    v[2] += arg2[2] * lbl_805648B0;
-    v[1] += temp2;
+    Mtx33MultVec_802A6470(arg1, &v.x, &v.x);
+    {
+        f32 t0 = arg2[0] * lbl_805648B0;
+        f32 t2 = arg2[2] * lbl_805648B0;
+        f32 t1 = arg2[1] * lbl_805648B0;
+        v.x += t0;
+        v.y += t1;
+        v.z += t2;
+    }
     out = *(V3 **)arg0;
     for (i = 0; i < *(s32 *)((u8 *)arg0 + 4); i++) {
         V3 *in = (V3 *)((u8 *)(*(V3 **)arg0) + i * 0xC);
         u8 *rec = (u8 *)arg0 + (i % 8) * 0xC;
-        register f32 z = in->z + v[2] + *(f32 *)(((u8 *)arg0 + (i % 8) * 0xC) + 0x64) * scale;
-        f32 y = in->y + v[1] + *(f32 *)(((u8 *)arg0 + (i % 8) * 0xC) + 0x60) * scale;
-        f32 x = in->x + v[0] + *(f32 *)(((u8 *)arg0 + (i % 8) * 0xC) + 0x5C) * scale + farg0 * z;
-        p[1] = y;
-        p[2] = z;
-        p[0] = x;
+        f32 z = in->z + v.z + *(f32 *)(rec + 0x64) * scale;
+        f32 y = in->y + v.y + *(f32 *)(rec + 0x60) * scale;
+        f32 x = in->x + v.x + *(f32 *)(rec + 0x5C) * scale + farg0 * z;
+        p.z = z;
+        p.y = y;
+        p.x = x;
         if (z > *(f32 *)((u8 *)arg0 + 0x24) && z < *(f32 *)((u8 *)arg0 + 0x28)) {
             f32 a = z * ratioX;
             if (x * x < a * a) {
                 f32 b = z * ratioY;
                 if (y * y < b * b) {
                     out->x = x;
-                    out->z = z;
                     out->y = y;
+                    out->z = z;
                     out += 1;
                 }
             }
