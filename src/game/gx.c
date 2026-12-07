@@ -2433,30 +2433,30 @@ void gxApplyViewXform(void)
       GXMtx33 rot;
       float nrm[12];
       GXMtx24 tex;
-      GXXform *src;
-      GXXform *b;
+      GXXform *lookAt;
+      GXXform *cam;
 
     gXformDirty = 0;
           inv.r = ((GXXform *)sViewTo_802D18E8)->r;
       gxMtx33Transpose(inv.r.m);
-      src = (GXXform *)sViewTo_802D18E8;
-    if (&inv.t == &src->t) {
+      lookAt = (GXXform *)sViewTo_802D18E8;
+    if (&inv.t == &lookAt->t) {
       float tx, ty, tz;
       float m00, m10, m20, m01, m11, m21, m02, m12, m22;
-      m10 = src->r.m[1]; m11 = src->r.m[4]; m12 = src->r.m[7];
-      m00 = src->r.m[0]; m01 = src->r.m[3]; m02 = src->r.m[6];
-      m20 = src->r.m[2]; m21 = src->r.m[5]; m22 = src->r.m[8];
-      tx = src->t.x; ty = src->t.y; tz = src->t.z;
+      m10 = lookAt->r.m[1]; m11 = lookAt->r.m[4]; m12 = lookAt->r.m[7];
+      m00 = lookAt->r.m[0]; m01 = lookAt->r.m[3]; m02 = lookAt->r.m[6];
+      m20 = lookAt->r.m[2]; m21 = lookAt->r.m[5]; m22 = lookAt->r.m[8];
+      tx = lookAt->t.x; ty = lookAt->t.y; tz = lookAt->t.z;
       inv.t.x = tz * m20 + (tx * m00 + ty * m10);
       inv.t.y = tz * m21 + (tx * m01 + ty * m11);
       inv.t.z = tz * m22 + (tx * m02 + ty * m12);
     } else {
       float tx, ty, tz;
       float m00, m10, m20, m01, m11, m21, m02, m12, m22;
-      m10 = src->r.m[1]; m11 = src->r.m[4]; m12 = src->r.m[7];
-      m00 = src->r.m[0]; m01 = src->r.m[3]; m02 = src->r.m[6];
-      m20 = src->r.m[2]; m21 = src->r.m[5]; m22 = src->r.m[8];
-      tx = src->t.x; ty = src->t.y; tz = src->t.z;
+      m10 = lookAt->r.m[1]; m11 = lookAt->r.m[4]; m12 = lookAt->r.m[7];
+      m00 = lookAt->r.m[0]; m01 = lookAt->r.m[3]; m02 = lookAt->r.m[6];
+      m20 = lookAt->r.m[2]; m21 = lookAt->r.m[5]; m22 = lookAt->r.m[8];
+      tx = lookAt->t.x; ty = lookAt->t.y; tz = lookAt->t.z;
       inv.t.x = tz * m20 + (tx * m00 + ty * m10);
       inv.t.y = tz * m21 + (tx * m01 + ty * m11);
       inv.t.z = tz * m22 + (tx * m02 + ty * m12);
@@ -2464,9 +2464,9 @@ void gxApplyViewXform(void)
     inv.t.x *= lbl_80564F90;
     inv.t.y *= lbl_80564F90;
     inv.t.z *= lbl_80564F90;
-          b = (GXXform *)sViewFrom_802D18E8;
-      transformPoint(&comb.t, &b->t, &inv);
-    mat33Mul(&comb, b, &inv);
+          cam = (GXXform *)sViewFrom_802D18E8;
+      transformPoint(&comb.t, &cam->t, &inv);
+    mat33Mul(&comb, cam, &inv);
     transformToGXPosMtx(sBssHead_802D18E8, &comb);
     GXLoadPosMtxImm(sBssHead_802D18E8, 0);
     if (sSurfaceMtxActive != 0)
@@ -2510,9 +2510,9 @@ void gxApplyViewXform(void)
         relInv.t.x *= lbl_80564F90;
         relInv.t.y *= lbl_80564F90;
         relInv.t.z *= lbl_80564F90;
-                  b = (GXXform *)sViewFrom_802D18E8;
-          transformPoint(&view.t, &b->t, &relInv);
-        mat33Mul(&view, b, &relInv);
+                  cam = (GXXform *)sViewFrom_802D18E8;
+          transformPoint(&view.t, &cam->t, &relInv);
+        mat33Mul(&view, cam, &relInv);
         transformToGXPosMtx(viewMtx, &view);
         PSMTXTranspose(viewMtx, texMtx);
         PSMTXScale(scale, lbl_80564F94, lbl_80564FD8, lbl_80564F88);
@@ -2524,8 +2524,8 @@ void gxApplyViewXform(void)
 
       case 1:
       case 5:
-                  b = (GXXform *)sViewFrom_802D18E8;
-          rot = b->r;
+                  cam = (GXXform *)sViewFrom_802D18E8;
+          rot = cam->r;
           gxMtx33Transpose(rot.m);
         tex = lbl_802FAC90;
         tex.m[0][0] = 0.5f * rot.m[0];
