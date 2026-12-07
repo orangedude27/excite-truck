@@ -985,6 +985,7 @@ void fn_802A5CA4(void *arg0)
 
 #pragma push
 #pragma processor 750
+#pragma scheduling on
 #pragma use_lmw_stmw off
 void fn_802A5FE4(void *arg0) {
     Obj802A5FE4 *o = (Obj802A5FE4 *)arg0;
@@ -1011,9 +1012,6 @@ void fn_802A5FE4(void *arg0) {
         DrawList_RestoreNormalMode();
         fn_802C9A4C(saved);
         DrawList_setupMode3(o->unk10);
-        c888 = lbl_80564888;
-        c884 = lbl_80564884;
-        one = lbl_8056485C;
         i = 0;
         while (i < sScreenWidth / 64 + 1) {
             j = 0;
@@ -1024,10 +1022,10 @@ void fn_802A5FE4(void *arg0) {
                 if (sScreenWidth < x1) x1 = sScreenWidth;
                 ((void (*)(s32, s32, s32, s32, u32, f32, f32, f32, f32))drawTexturedScreenQuad)(
                     i << 6, j << 6, x1, y1, 0x6EFFFFFF,
-                    o->x14 + (f32)(i * 7) / c884,
-                    o->y18 + (f32)(j * 7) / c888,
-                    (one + o->x14) + (f32)(i * 7) / c884,
-                    (one + o->y18) + (f32)(j * 7) / c888);
+                    o->x14 + (f32)(i * 7) / 3.0f,
+                    o->y18 + (f32)(j * 7) / 5.0f,
+                    (1.0f + o->x14) + (f32)(i * 7) / 3.0f,
+                    (1.0f + o->y18) + (f32)(j * 7) / 5.0f);
                 j++;
             }
             i++;
@@ -1035,10 +1033,6 @@ void fn_802A5FE4(void *arg0) {
         DrawList_endOverlayPass();
     }
 }
-#pragma pop
-
-#pragma push
-#pragma processor 750
 void fn_802A6234(void *arg0) {
     /* Initialize 8 XYZ float triplets at offsets 0x5C.. with random values in [-0.1, 0.1]. */
     f32 randomZ;
@@ -1781,11 +1775,12 @@ void fn_802A7680(s32 arg0)
     f32 angle2;
     f32 x;
     u32 addr;
+    f32 rx;
     angle = *((f32 *) (object + 0x18));
     z = (*((f32 *) (object + 0x14))) + fn_80287BC8(amplitude * (-angle), amplitude * angle);
-    y = fn_80287BC8(0.0f, *((f32 *) (object + 0x1C))) + (*((f32 *) (object + 0x10)));
-    angle2 = *((f32 *) (object + 0x18));
-    x = (*((f32 *) (object + 0xC))) + fn_80287BC8(amplitude * ((0, -angle2)), amplitude * angle2);
+    y = (*((f32 *) (object + 0x10))) + fn_80287BC8(0.0f, *((f32 *) (object + 0x1C)));
+    rx = fn_80287BC8(amplitude * (-*((f32 *) (object + 0x18))), amplitude * (*((f32 *) (object + 0x18))));
+    x = (*((f32 *) (object + 0xC))) + rx;
     addr = (*((u32 *) object)) + offset;
     i++;
     offset += 0xC;
