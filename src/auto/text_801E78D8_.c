@@ -1413,7 +1413,7 @@ void fn_801E95DC(void) {
 extern void *getValueFile(void);
 extern void releaseValueFile(void *);
 extern int fn_8002B1D8(const char *, const char *, int);
-extern float fn_801DCF48(long, float, float);
+extern double fn_801DCF48(long, float, float);
 extern double fn_8002F234(float);
 extern void fn_801FA8E0(void *, void *, long);
 extern long fn_802C6FC0(void *, long, long);
@@ -1554,17 +1554,19 @@ void fn_801E96D8(long arg0)
                             *(long *)((char *)vol + 0x20) = 100;
                             *(long *)((char *)vol + 0x1C) = 0;
                             *(void **)vol = lbl_803338C0;
-                            *(float *)((char *)vol + 0x24) = 0.2f;
-                            *(float *)((char *)vol + 0x28) = 375.0f;
+                            *(float *)((char *)vol + 0x24) = lbl_80562DF0;
+                            *(float *)((char *)vol + 0x28) = lbl_80562E20;
                             *(float *)((char *)vol + 0x2C) = halfLen;
                             *(long *)((char *)vol + 0x34) = 0;
-                            *(float *)((char *)vol + 0x30) = 0.2f + (float)fn_8002F234(0.2f * 0.2f + 375.0f * 375.0f + halfLen * halfLen);
+                            *(float *)((char *)vol + 0x30) = lbl_80562DF0 + (float)fn_8002F234(lbl_80562DF0 * lbl_80562DF0 + lbl_80562E20 * lbl_80562E20 + halfLen * halfLen);
                         }
                         ((void (*)(void *, long))(*(void ***)vol)[16])(vol, 0x3EA);
                         fn_801FA8E0(vol, &mtx, -1);
                         pointIdx += 1;
                         count += 1;
-                        prevPos = curPos;
+                        prevPos.x = curPos.x;
+                        prevPos.y = curPos.y;
+                        prevPos.z = curPos.z;
                     }
                     PumpSystemTasks();
                 } while (!done);
