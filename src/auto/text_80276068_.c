@@ -1116,7 +1116,6 @@ void fn_80277A14(void *arg0, int arg1) {
     *(float *)((char *)arg0 + 0xBC) = f29;
 }
 
-#pragma processor gekko
 #pragma cplusplus on
 /* Fills a CameraEntry record from a camera object's named float parameters and its name string. */ extern "C" void initCameraEntryFromConfig(void *entry, void *camera, int entryIndex) {
     /* Initialize a camera/entry record by reading named float fields and a name string from a config object. */
