@@ -417,7 +417,7 @@ void fn_802DBDE8(int arg0, void *arg1) {
     int count;
     void **entry;
     int oldCount;
-    unsigned int value;
+    int value;
 
     if (arg1 != 0) {
         oldCount = *(int *)((char *)arg1 + 0xF0);
@@ -437,19 +437,17 @@ void fn_802DBDE8(int arg0, void *arg1) {
     gCpuLightTexDirty = 1;
 }
 
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling 603
 void fn_802DBE4C(void) {
-    int i;
     fn_802D0610(0);
     drawFifoTriangles(0, 0, 0, 0);
-    for (i = 0; i < 1; i++) {
-        GXSetZMode(1, 3, 1);
-        GXSetNumChans(1);
-        GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
-    }
-    lbl_8055FEB8 = i;
+    GXSetZMode(1, 3, 1);
+    GXSetNumChans(1);
+    GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
+    lbl_8055FEB8 = 1;
 }
-#pragma scheduling on
+#pragma pop
 
 #pragma scheduling on
 void fn_802DBECC(void) {
@@ -772,12 +770,12 @@ extern int __cntlzw(unsigned int);
 #pragma cplusplus on
 extern "C" void fn_802DC71C(int arg0, int arg1) {
     extern void GXLoadTexObj(void *, int);
-    register int useAlt;
+    int useAlt;
     void **base;
     void *tex1;
     int texFlag;
     void *info;
-    int wrapS;
+    
     cpulightResetGxCache();
     lbl_8055FEB4 = 0;
     fn_802CADD0(arg1, 1);
@@ -788,8 +786,8 @@ extern "C" void fn_802DC71C(int arg0, int arg1) {
     info = ((void *(*)(int))fn_802DC628)(arg0);
     texFlag = *((unsigned char *)info + 8);
     *(bool *)&lbl_8055FEBB = (texFlag == 0x1D);
-    wrapS = GXGetTexObjWrapS((unsigned char *)base[0] + 0x24);
-    *(bool *)&lbl_8055FEB9 = (wrapS == 0x200);
+    texFlag = GXGetTexObjWrapS((unsigned char *)base[0] + 0x24);
+    *(bool *)&lbl_8055FEB9 = (texFlag == 0x200);
     GXLoadTexObj((unsigned char *)base[0] + 0x24, 0);
     GXLoadTexObj((unsigned char *)tex1 + 0x24, 1);
     if (useAlt != 0) GXLoadTexObj((unsigned char *)tex1 + 0x78, 2);
@@ -816,13 +814,13 @@ extern "C" void fn_802DC71C(int arg0, int arg1) {
 #pragma pop
 #pragma cplusplus off
 #pragma push
-#pragma processor 750
+#pragma optimization_level 3
 void fn_802DC8B4(void)
 {
   float *coordOut;
+  void *data;
   int byteOffset;
   unsigned int *colorOut;
-  void *data;
   unsigned char *g;
   int i;
   int n;
@@ -841,7 +839,7 @@ void fn_802DC8B4(void)
     {
       if ((*((unsigned char *) (g + 0x218))) != 0)
       {
-        fn_802D6B54(*((void **) (g + 0x214)));
+        drUpdateDisplayList(*((void **) (g + 0x214)));
       }
       data = ((void *(*)(void *)) fn_802DC628)(*((void **) (lbl_804DB480 + 0x214)));
       n = *((int *) (lbl_804DB480 + 4));
@@ -900,7 +898,7 @@ void fn_802DC8B4(void)
     *((void **) (lbl_804DB480 + 0x214)) = 0;
   }
   fn_802CADD0(-1, 1);
-  fn_802DBDD8();
+  CpuLight_InvalidatePositionArray();
 }
 #pragma pop
 
