@@ -991,16 +991,16 @@ void fn_802A5FE4(void *arg0) {
     Obj802A5FE4 *o = (Obj802A5FE4 *)arg0;
     f32 saved;
     s32 scaled, t;
-    f32 one, c888, c884;
-    s32 j, i;
+    s32 i, j;
     if (o->count >= 1) {
         saved = fn_802C9A4C(lbl_8055F880);
         fn_802C8B98(o->unkC, DrawList_getCurrentMatrix());
         scaled = (s32)(lbl_80564854 * (lbl_8056485C / (lbl_80564890 * PSVECMag(o->vec))));
         t = scaled & ~(scaled >> 31);
         if (beginPointBatch(o->count, o->vec, lbl_80564844, (u8)(t < 0xff ? t : 0xff)) != 0) {
-            s32 off = 0;
-            s32 k = 0;
+            s32 off, k;
+            k = 0;
+            off = 0;
             while (k < o->count) {
                 f32 *e = (f32 *)((char *)o->pts + off);
                 fn_801E5174(e, e[0], e[1], e[2]);
@@ -1016,12 +1016,12 @@ void fn_802A5FE4(void *arg0) {
         while (i < sScreenWidth / 64 + 1) {
             j = 0;
             while (j < sScreenHeight / 64 + 1) {
-                s32 y1 = (j + 1) << 6;
-                s32 x1 = (i + 1) << 6;
-                if (sScreenHeight < y1) y1 = sScreenHeight;
-                if (sScreenWidth < x1) x1 = sScreenWidth;
+                s32 h = sScreenHeight;
                 ((void (*)(s32, s32, s32, s32, u32, f32, f32, f32, f32))drawTexturedScreenQuad)(
-                    i << 6, j << 6, x1, y1, 0x6EFFFFFF,
+                    i << 6, j << 6,
+                    sScreenWidth < ((i + 1) << 6) ? sScreenWidth : ((i + 1) << 6),
+                    h < ((j + 1) << 6) ? h : ((j + 1) << 6),
+                    0x6EFFFFFF,
                     o->x14 + (f32)(i * 7) / 3.0f,
                     o->y18 + (f32)(j * 7) / 5.0f,
                     (1.0f + o->x14) + (f32)(i * 7) / 3.0f,
@@ -1121,8 +1121,10 @@ void fn_802A6408(void *self) {
     }
 }
 
-#pragma scheduling invalid_target
 void fn_802A6470(void *arg0, f32 *arg1, f32 *arg2, f32 farg0) {
+  f32 temp;
+  f32 temp2;
+  f32 temp3;
     typedef struct { f32 x, y, z; } V3;
     f32 v[3];
     f32 p[3];
@@ -1131,7 +1133,8 @@ void fn_802A6470(void *arg0, f32 *arg1, f32 *arg2, f32 farg0) {
     int i;
 
     d = fn_802C9A50();
-    ratioY = *(f32 *)((u8 *)arg0 + 0x20);
+    temp3 = *(f32 *)((u8 *)arg0 + 0x20);
+    ratioY = temp3;
     ratioX = ratioY / d;
     scale = ((f32 (*)(void))fn_802A4AD4)();
     fn_801E8C84(v);
@@ -1142,16 +1145,18 @@ void fn_802A6470(void *arg0, f32 *arg1, f32 *arg2, f32 farg0) {
         v[1] = v[1] * t - lbl_805648AC * scale;
     }
     Mtx33MultVec_802A6470(arg1, v, v);
-    v[0] += arg2[0] * lbl_805648B0;
-    v[1] += arg2[1] * lbl_805648B0;
+    temp = arg2[0] * lbl_805648B0;
+    temp2 = arg2[1] * lbl_805648B0;
+    v[0] += temp;
     v[2] += arg2[2] * lbl_805648B0;
+    v[1] += temp2;
     out = *(V3 **)arg0;
     for (i = 0; i < *(s32 *)((u8 *)arg0 + 4); i++) {
         V3 *in = (V3 *)((u8 *)(*(V3 **)arg0) + i * 0xC);
         u8 *rec = (u8 *)arg0 + (i % 8) * 0xC;
-        register f32 z = in->z + v[2] + *(f32 *)(rec + 0x64) * scale;
-        f32 y = in->y + v[1] + *(f32 *)(rec + 0x60) * scale;
-        f32 x = in->x + v[0] + *(f32 *)(rec + 0x5C) * scale + farg0 * z;
+        register f32 z = in->z + v[2] + *(f32 *)(((u8 *)arg0 + (i % 8) * 0xC) + 0x64) * scale;
+        f32 y = in->y + v[1] + *(f32 *)(((u8 *)arg0 + (i % 8) * 0xC) + 0x60) * scale;
+        f32 x = in->x + v[0] + *(f32 *)(((u8 *)arg0 + (i % 8) * 0xC) + 0x5C) * scale + farg0 * z;
         p[1] = y;
         p[2] = z;
         p[0] = x;
