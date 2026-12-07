@@ -1431,9 +1431,9 @@ extern char lbl_8055AF4C[7];
 extern char lbl_8055AF58[8];
 extern char lbl_8055AF60[8];
 extern float lbl_80562DB4;
-extern float lbl_80562DF0;
+extern const float lbl_80562DF0;
 extern float lbl_80562E1C;
-extern float lbl_80562E20;
+extern const float lbl_80562E20;
 void fn_801E96D8(long arg0)
 {
     typedef struct { float x, y; } Vec2;
@@ -1468,7 +1468,7 @@ void fn_801E96D8(long arg0)
     slotObj = *(void **)((char *)contestSlot + 0x20);
     if (((long (*)(void *, void *, long))(*(void ***)slotObj)[6])(slotObj, sbase + 0x1DC, 0) != 0)
     {
-        valueFile = (void **)getValueFile();
+        valueFile = getValueFile();
         idx = 0;
         node = ((void **(*)(void *, long))(*(void ***)valueFile)[3])(valueFile, 0);
         while (node != 0)
@@ -1520,7 +1520,9 @@ void fn_801E96D8(long arg0)
                         mid.y = curY + 0.5f * (prevPos.y - curY);
                         mid.z = curPos.z + 0.5f * (prevPos.z - curPos.z);
 
-                        mtx.pos = mid;
+                        mtx.pos.x = mid.x;
+                        mtx.pos.y = mid.y;
+                        mtx.pos.z = mid.z;
                         mtx.dir.x = curPos.x - prevPos.x;
                         mtx.dir.y = 0.0f;
                         mtx.dir.z = curPos.z - prevPos.z;
