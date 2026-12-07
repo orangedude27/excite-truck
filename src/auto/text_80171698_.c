@@ -135,7 +135,7 @@ void fn_8017188C(char *arg0) {
     while (i < *(int *)(arg0 + 0xC)) {
         unsigned char *entry = *(unsigned char **)(arg0 + 8) + offset;
         if (entry[0x25] && !entry[0x24] && *(int *)*(void **)(entry + 0x18) > 1)
-            ((void (*)(void *, void *, int, unsigned int))fn_80141558)(arg0 + 0xA14, entry, 2, 0x80010F00u);
+            ((void (*)(void *, void *, int, unsigned int))fn_80141558)(arg0 + 0xA14, entry, 2, (unsigned int)drawInterludeBanner);
         offset += 0x28;
         i++;
     }
