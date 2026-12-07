@@ -1,3 +1,4 @@
+#line 1 "snd_SoundPlayer.cpp"
 #include "revolution/hbm/nw4hbm/snd/ExternalSoundPlayer.h"
 #include "revolution/hbm/nw4hbm/snd/SoundInstanceManager.h"
 #include "revolution/hbm/nw4hbm/snd/SoundPlayer.h"
