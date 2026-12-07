@@ -256,7 +256,6 @@ unsigned int fn_801DEB6C(const char *name) {
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline on
-#pragma opt_common_subs on
 extern "C" void fn_801DEC18(void) {
     class Node {
     public:
@@ -278,7 +277,7 @@ extern "C" void fn_801DEC18(void) {
         virtual Node *get(int);
     };
     float sp8;
-    char *base = lbl_803394B0;
+    char *base = lbl_803394B0; // test opt_common_subs
     char *name;
     Handle *h;
     int n;
@@ -317,9 +316,10 @@ extern "C" void fn_801DEC18(void) {
             *(float *)((char *)obj + 8) = v;
         }
     }
+    name = (char *)gPopupSounds;
     for (j = 0; j < 4; j++) {
         obj = createSoundObject(base + 0x104, 0);
-        gPopupSounds[j] = (int)obj;
+        *(void **)name = obj;
         if (obj != 0) {
             float v = sp8;
             if (v != *(float *)((char *)obj + 8)) {
@@ -327,6 +327,7 @@ extern "C" void fn_801DEC18(void) {
                 *(float *)((char *)obj + 8) = v;
             }
         }
+        name += 4;
     }
     gPopupSoundIndex = 0;
     gPopupId = 0;
