@@ -160,163 +160,167 @@ extern "C" s32 fn_801EB0F0(s32);
 extern "C" s32 fn_801EB110(void *);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" void Abend_Log(const char *, ...);
-extern "C" char lbl_80339F7C[];
-extern "C" char lbl_80339FA0[];
+extern "C" char sGrafUnrecognizedModelType[];
+extern "C" char sFixupDisplayListUnrecognizedNodeType[];
 #pragma cplusplus on
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-extern "C" void fn_801EB2D4(s32 arg0, register s32 arg1) {
-    u8 *var_r31;
-    u8 *var_r30;
-    u8 *var_r29;
-    u8 *var_r28 = (u8 *)arg0;
-    s32 var_r27;
-    s32 var_r22 = 0;
-    s32 var_r24 = 8;
-    u8 temp_r5;
-    u8 temp_r0;
-    u8 *temp_r3_11;
-    u8 *temp_r27;
-    void *temp_obj;
-    u8 *ptr4;
-    u8 ba4;
-    u8 bb4;
-    register s32 nt6;
-    while (var_r28 != 0) {
-        u8 temp;
-        temp = var_r28[0];
-        temp_r5 = temp;
-        var_r28[0] = var_r28[3];
-        var_r28[3] = temp_r5;
-        temp_r5 = var_r28[1];
-        var_r28[1] = var_r28[2];
-        var_r28[2] = temp_r5;
-        fn_801EB634(var_r28 + 4, (s32)arg1);
-        nt6 = *(s32 *)var_r28;
-        switch (nt6) {
+extern "C" void fixupDisplayList(s32 firstNode, register s32 resourceBase) {
+    /* Convert a loaded Graf display-list resource in place: byte-swap the
+       big-endian node fields, resolve stored offsets against the resource
+       base, recurse into child lists, and bind type-4 model nodes to their
+       cached model systems. */
+    u8 *dataWord;
+    u8 *childField;
+    u8 *childEntry;
+    u8 *node = (u8 *)firstNode;
+    s32 childIndex;
+    s32 zero = 0;
+    s32 defaultModelType = 8;
+    u8 swapByte;
+    u8 swapByte2;
+    u8 *frameFiller;
+    u8 *modelNode;
+    void *modelSystem;
+    u8 *modelData;
+    u8 byteA;
+    u8 byteB;
+    register s32 nodeType;
+    while (node != 0) {
+        u8 savedByte;
+        savedByte = node[0];
+        swapByte = savedByte;
+        node[0] = node[3];
+        node[3] = swapByte;
+        swapByte = node[1];
+        node[1] = node[2];
+        node[2] = swapByte;
+        fn_801EB634(node + 4, (s32)resourceBase);
+        nodeType = *(s32 *)node;
+        switch (nodeType) {
         case 0:
-            temp_r5 = var_r28[8];
-                            temp_r0 = var_r28[0xB];
-                            var_r29 = var_r28;
-                            var_r31 = var_r28 + 0x18;
-                            var_r30 = var_r28 + 0x1C;
-                            var_r28[8] = temp_r0;
-                            var_r28[0xB] = temp_r5;
-                            var_r27 = 0;
-                            temp_r5 = var_r28[9];
-                            var_r28[9] = var_r28[0xA];
-                            var_r28[0xA] = temp_r5;
-                            temp_r5 = var_r28[0xC];
-                            var_r28[0xC] = var_r28[0xF];
-                            var_r28[0xF] = temp_r5;
-                            temp_r5 = var_r28[0xD];
-                            var_r28[0xD] = var_r28[0xE];
-                            var_r28[0xE] = temp_r5;
-                            temp_r5 = var_r28[0x10];
-                            var_r28[0x10] = var_r28[0x13];
-                            var_r28[0x13] = temp_r5;
-                            temp_r5 = var_r28[0x11];
-                            var_r28[0x11] = var_r28[0x12];
-                            var_r28[0x12] = temp_r5;
-                            temp_r5 = var_r28[0x14];
-                            var_r28[0x14] = var_r28[0x17];
-                            var_r28[0x17] = temp_r5;
-                            temp_r5 = var_r28[0x15];
-                            var_r28[0x15] = var_r28[0x16];
-                            var_r28[0x16] = temp_r5;
-                            for (; var_r27 < *(s32 *)(var_r28 + 0x14); var_r27++) {
-                                temp_r5 = var_r31[0];
-                                var_r31[0] = var_r31[3];
-                                var_r31[3] = temp_r5;
-                                temp_r5 = var_r31[1];
-                                var_r31[1] = var_r31[2];
-                                var_r31[2] = temp_r5;
-                                fn_801EB634(var_r30, (s32)arg1);
-                                fn_801EB2D4((s32)*(s32 *)(var_r29 + 0x1C), arg1);
-                                var_r31 += 8;
-                                var_r30 += 8;
-                                var_r29 += 8;
-                            }
+            swapByte = node[8];
+            swapByte2 = node[0xB];
+            childEntry = node;
+            dataWord = node + 0x18;
+            childField = node + 0x1C;
+            node[8] = swapByte2;
+            node[0xB] = swapByte;
+            childIndex = 0;
+            swapByte = node[9];
+            node[9] = node[0xA];
+            node[0xA] = swapByte;
+            swapByte = node[0xC];
+            node[0xC] = node[0xF];
+            node[0xF] = swapByte;
+            swapByte = node[0xD];
+            node[0xD] = node[0xE];
+            node[0xE] = swapByte;
+            swapByte = node[0x10];
+            node[0x10] = node[0x13];
+            node[0x13] = swapByte;
+            swapByte = node[0x11];
+            node[0x11] = node[0x12];
+            node[0x12] = swapByte;
+            swapByte = node[0x14];
+            node[0x14] = node[0x17];
+            node[0x17] = swapByte;
+            swapByte = node[0x15];
+            node[0x15] = node[0x16];
+            node[0x16] = swapByte;
+            for (; childIndex < *(s32 *)(node + 0x14); childIndex++) {
+                swapByte = dataWord[0];
+                dataWord[0] = dataWord[3];
+                dataWord[3] = swapByte;
+                swapByte = dataWord[1];
+                dataWord[1] = dataWord[2];
+                dataWord[2] = swapByte;
+                fn_801EB634(childField, (s32)resourceBase);
+                fixupDisplayList((s32)*(s32 *)(childEntry + 0x1C), resourceBase);
+                dataWord += 8;
+                childField += 8;
+                childEntry += 8;
+            }
             break;
         case 0x101:
-            temp_r5 = var_r28[0xC];
-            var_r28[0xC] = var_r28[0xF];
-            var_r28[0xF] = temp_r5;
-            temp_r5 = var_r28[0xD];
-            var_r28[0xD] = var_r28[0xE];
-            var_r28[0xE] = temp_r5;
-            fn_801EB634(var_r28 + 8, (s32)arg1);
-            fn_801EB2D4(*(s32 *)(var_r28 + 8), arg1);
+            swapByte = node[0xC];
+            node[0xC] = node[0xF];
+            node[0xF] = swapByte;
+            swapByte = node[0xD];
+            node[0xD] = node[0xE];
+            node[0xE] = swapByte;
+            fn_801EB634(node + 8, (s32)resourceBase);
+            fixupDisplayList(*(s32 *)(node + 8), resourceBase);
             break;
         case 0x102:
         case 0x103:
-            temp_r5 = var_r28[0xC];
-                                var_r28[0xC] = var_r28[0xF];
-                                var_r28[0xF] = temp_r5;
-                                temp_r5 = var_r28[0xD];
-                                var_r28[0xD] = var_r28[0xE];
-                                var_r28[0xE] = temp_r5;
-                                temp_r5 = var_r28[0x10];
-                                var_r28[0x10] = var_r28[0x13];
-                                var_r28[0x13] = temp_r5;
-                                temp_r5 = var_r28[0x11];
-                                var_r28[0x11] = var_r28[0x12];
-                                var_r28[0x12] = temp_r5;
-                                temp_r5 = var_r28[0x14];
-                                var_r28[0x14] = var_r28[0x17];
-                                var_r28[0x17] = temp_r5;
-                                temp_r5 = var_r28[0x15];
-                                var_r28[0x15] = var_r28[0x16];
-                                var_r28[0x16] = temp_r5;
-                                temp_r5 = var_r28[0x18];
-                                var_r28[0x18] = var_r28[0x1B];
-                                var_r28[0x1B] = temp_r5;
-                                temp_r5 = var_r28[0x19];
-                                var_r28[0x19] = var_r28[0x1A];
-                                var_r28[0x1A] = temp_r5;
-                                fn_801EB634(var_r28 + 8, (s32)arg1);
-                                fn_801EB2D4(*(s32 *)(var_r28 + 8), arg1);
-                                if (*(s32 *)var_r28 == 0x103) {
-                                    temp_r5 = var_r28[0x1C];
-                                    var_r28[0x1C] = var_r28[0x1F];
-                                    var_r28[0x1F] = temp_r5;
-                                    temp_r5 = var_r28[0x1D];
-                                    var_r28[0x1D] = var_r28[0x1E];
-                                    var_r28[0x1E] = temp_r5;
-                                }
+            swapByte = node[0xC];
+            node[0xC] = node[0xF];
+            node[0xF] = swapByte;
+            swapByte = node[0xD];
+            node[0xD] = node[0xE];
+            node[0xE] = swapByte;
+            swapByte = node[0x10];
+            node[0x10] = node[0x13];
+            node[0x13] = swapByte;
+            swapByte = node[0x11];
+            node[0x11] = node[0x12];
+            node[0x12] = swapByte;
+            swapByte = node[0x14];
+            node[0x14] = node[0x17];
+            node[0x17] = swapByte;
+            swapByte = node[0x15];
+            node[0x15] = node[0x16];
+            node[0x16] = swapByte;
+            swapByte = node[0x18];
+            node[0x18] = node[0x1B];
+            node[0x1B] = swapByte;
+            swapByte = node[0x19];
+            node[0x19] = node[0x1A];
+            node[0x1A] = swapByte;
+            fn_801EB634(node + 8, (s32)resourceBase);
+            fixupDisplayList(*(s32 *)(node + 8), resourceBase);
+            if (*(s32 *)node == 0x103) {
+                swapByte = node[0x1C];
+                node[0x1C] = node[0x1F];
+                node[0x1F] = swapByte;
+                swapByte = node[0x1D];
+                node[0x1D] = node[0x1E];
+                node[0x1E] = swapByte;
+            }
             break;
         case 4:
-            fn_801EB66C(var_r28 + 8, (s32)arg1);
-            ptr4 = (u8 *)*(u32 *)(var_r28 + 8);
-            ba4 = ptr4[0];
-            bb4 = ptr4[3];
-            ptr4[0] = bb4;
-            ptr4[3] = ba4;
-            ba4 = ptr4[1];
-            bb4 = ptr4[2];
-            ptr4[1] = bb4;
-            ptr4[2] = ba4;
-            fn_801EB13C((void *)*(u32 *)(var_r28 + 8), ba4);
-            if (*(s32 *)(*(s32 *)((u8 *)*(volatile s32 *)(var_r28 + 8) + 8)) <= 0) {
-                *(s32 *)(var_r28 + 8) = var_r22;
+            fn_801EB66C(node + 8, (s32)resourceBase);
+            modelData = (u8 *)*(u32 *)(node + 8);
+            byteA = modelData[0];
+            byteB = modelData[3];
+            modelData[0] = byteB;
+            modelData[3] = byteA;
+            byteA = modelData[1];
+            byteB = modelData[2];
+            modelData[1] = byteB;
+            modelData[2] = byteA;
+            fn_801EB13C((void *)*(u32 *)(node + 8), byteA);
+            if (*(s32 *)(*(s32 *)((u8 *)*(volatile s32 *)(node + 8) + 8)) <= 0) {
+                *(s32 *)(node + 8) = zero;
             }
-            temp_r27 = (u8 *)*(u32 *)(var_r28 + 8);
-            if (temp_r27 != 0 && *(s32 *)temp_r27 == 1) {
-                if (fn_801EB0F0(*(s32 *)(temp_r27 + 0x10)) != 0) {
-                    temp_obj = (void *)fn_801EB110(temp_r27);
-                    struct Dummy { virtual void f0(); virtual void f1(void *); };
-                    ((Dummy *)temp_obj)->f1(temp_r27);
+            modelNode = (u8 *)*(u32 *)(node + 8);
+            if (modelNode != 0 && *(s32 *)modelNode == 1) {
+                if (fn_801EB0F0(*(s32 *)(modelNode + 0x10)) != 0) {
+                    modelSystem = (void *)fn_801EB110(modelNode);
+                    struct ModelSystem { virtual void f0(); virtual void f1(void *); };
+                    ((ModelSystem *)modelSystem)->f1(modelNode);
                 } else {
-                    Abend_Log(lbl_80339F7C, *(s32 *)(temp_r27 + 0x10));
-                    *(s32 *)(temp_r27 + 0x10) = var_r24;
+                    Abend_Log(sGrafUnrecognizedModelType, *(s32 *)(modelNode + 0x10));
+                    *(s32 *)(modelNode + 0x10) = defaultModelType;
                 }
             }
             break;
         default:
-            Abend_Panic(lbl_80339FA0, nt6);
+            Abend_Panic(sFixupDisplayListUnrecognizedNodeType, nodeType);
             break;
         }
-        var_r28 = (u8 *)*(u32 *)(var_r28 + 4);
+        node = (u8 *)*(u32 *)(node + 4);
     }
 }
 #pragma use_lmw_stmw on
@@ -580,7 +584,7 @@ extern "C" void fn_801EB9A4(s32 *arg0) {
     fn_801EB854();
     if (hasExtraSetup != 0) {
         fn_801EB634(gEBContext, (s32)gEBContext);
-        fn_801EB2D4(*gEBContext, (s32)gEBContext);
+        fixupDisplayList(*gEBContext, (s32)gEBContext);
         fn_801EBB7C((char *)gEBContext + 4, (s32)gEBContext);
         fn_801EBB7C((char *)gEBContext + 8, (s32)gEBContext);
         fn_802CDDC8((void *)gEBContext[1], gEBContext[1]);
