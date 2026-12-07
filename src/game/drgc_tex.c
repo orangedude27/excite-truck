@@ -782,22 +782,24 @@ extern char lbl_8034C5AC[];
   fn_80128670(linearImage);
 }
 
-#pragma processor reset
+#pragma push
+#pragma processor 750
+#pragma scheduling on
 void *drCreateCmprTexture(void *arg0, void *arg1) {
     struct TexHeader { char pad[0x24]; char obj[32]; };
     void *texture;
-    void *obj = arg0;
     int width;
     int height;
     int bytes;
     int format;
+    int lod;
     int count;
     char *dst;
     unsigned char ch;
     char *work = (char *)arg1;
     char *image;
 
-    texture = *(void **)((char *)obj + 0x30);
+    texture = *(void **)((char *)arg0 + 0x30);
     texture = texture != 0 ? texture : drAllocTexSlot(work);
 
     dst = (char *)texture;
@@ -819,28 +821,27 @@ copy_char:
         goto count_down;
     }
 copied_name:
-    height = *(int *)((char *)obj + 0x28);
-    width = *(int *)((char *)obj + 0x24);
+    width = *(int *)((char *)arg0 + 0x24);
+    height = *(int *)((char *)arg0 + 0x28);
     *(int *)((char *)texture + 0x70) = 0;
     *(int *)((char *)texture + 0xC4) = 0;
     GXGetTexBufferSize((unsigned short)width, (unsigned short)height, 0xE, 0, 1);
-    bytes = height * width;
-    image = *(char **)(*(char **)((char *)obj + 0x2C) + 4);
+    image = *(char **)(*(char **)((char *)arg0 + 0x2C) + 4);
     *(char **)((char *)texture + 0xD0) = image;
-    bytes = (int)((u32)bytes + ((u32)bytes >> 31)) >> 1;
+    bytes = (width * height) / 2;
     *(int *)((char *)texture + 0xD4) = bytes;
     DCFlushRange(image, bytes);
 
-    format = *(int *)((char *)obj + 0x20);
+    format = *(int *)((char *)arg0 + 0x20);
+    lod = (format > 2);
     GXInitTexObj(((struct TexHeader *)texture)->obj, image, (unsigned short)width,
-                 (unsigned short)height, 0xE, 1, 1,
-                 (u32)((((format ^ 2) >> 1) - ((format ^ 2) & format))) >> 31);
-    if ((u32)((((format ^ 2) >> 1) - ((format ^ 2) & format))) >> 31) {
+                 (unsigned short)height, 0xE, 1, 1, lod);
+    if (lod != 0) {
         GXInitTexObjLOD((char *)texture + 0x24, 5, 1, lbl_80565018,
-                        (float)(*(int *)((char *)obj + 0x20) - 1), lbl_8056501C, 1, 1, 0);
+                        (float)(*(int *)((char *)arg0 + 0x20) - 1), lbl_8056501C, 1, 1, 0);
     }
     GXInvalidateTexAll();
-    fn_802D7780(texture, obj);
+    fn_802D7780(texture, arg0);
     return texture;
 }
 /* Free the drgc texture-cache pool (an array of 0x1C2 DrTexRecord slots of
@@ -1136,66 +1137,70 @@ void* fn_802D94DC(void) {
     return lbl_8055FE18;
 }
 
-extern float lbl_80565028;
+extern float texBlendScale;
 #pragma push
 #pragma processor 750
 #pragma paired off
 #pragma paired_single off
 #pragma use_lmw_stmw off
 #pragma unroll off
-void fn_802D94E4(void *arg0, void *arg1, void *arg2, float farg0)
+/* Linearly blend two textures into a destination texture: each 32-bit word's four
+ * 8-bit channels are interpolated with fixed-point weights 256*mix and 256-256*mix;
+ * the word count (width*height/2) comes from the destination's wrap fields, which
+ * store the size the way copyTextureToEFB reads them. */
+void drBlendTextures(void *dstSlot, void *srcSlotA, void *srcSlotB, float mix)
 {
-  struct TexWrap
+  struct TexSlot
   {
-    u8 pad[0x24];
+    u8 pad[0x24];    // texture slot header; the GXTexObj lives at +0x24
     u8 tex;
-  } *t0 = arg0;
-  struct TexWrap *t1 = arg1;
-  struct TexWrap *t2 = arg2;
+  } *dstTex = dstSlot;
+  struct TexSlot *srcTexA = srcSlotA;
+  struct TexSlot *srcTexB = srcSlotB;
   unsigned int *dst;
   unsigned int *src1;
   unsigned int *src2;
-  int wrapS;
-  int wrapT;
-  int count;
+  int width;
+  int height;
+  int wordCount;
   int i;
-  unsigned int blend;
-  unsigned int inv;
-  unsigned int a;
-  unsigned int b;
+  unsigned int mixWeight;
+  unsigned int invWeight;
+  unsigned int wordA;
+  unsigned int wordB;
   do
   {
     unsigned int c0;
     unsigned int c1;
     unsigned int c2;
     unsigned int out;
-    unsigned int temp2;
-    wrapS = GXGetTexObjWrapS(&t0->tex);
-    wrapT = GXGetTexObjWrapT(&t0->tex);
-    count = ((wrapT * wrapS) * 16) / 32;
-    dst = (unsigned int *) (((char *) GXGetTexObjFmt(&t0->tex)) - 0x40000000);
-    src1 = (unsigned int *) (((char *) GXGetTexObjFmt(&t1->tex)) - 0x40000000);
-    src2 = (unsigned int *) (((char *) GXGetTexObjFmt(&t2->tex)) - 0x40000000);
-    blend = (unsigned int) (lbl_80565028 * farg0);
-    temp2 = 256 - blend;
-    inv = temp2;
-    for (i = 0; i < count; i++)
+    unsigned int invRaw;
+    width = GXGetTexObjWrapS(&dstTex->tex);
+    height = GXGetTexObjWrapT(&dstTex->tex);
+    wordCount = ((height * width) * 16) / 32;
+    dst = (unsigned int *) (((char *) GXGetTexObjFmt(&dstTex->tex)) - 0x40000000);
+    src1 = (unsigned int *) (((char *) GXGetTexObjFmt(&srcTexA->tex)) - 0x40000000);
+    src2 = (unsigned int *) (((char *) GXGetTexObjFmt(&srcTexB->tex)) - 0x40000000);
+    mixWeight = (unsigned int) (texBlendScale * mix);  // texBlendScale is 256.0f
+    invRaw = 256 - mixWeight;
+    invWeight = invRaw;
+    for (i = 0; i < wordCount; i++)
     {
-      a = *src1;
+      wordA = *src1;
       src1++;
-      b = *src2;
+      wordB = *src2;
       src2++;
-      c0 = ((a & 255) * inv) + ((b & 255) * blend);
-      a >>= 8;
-      b >>= 8;
-      c1 = ((a & 255) * inv) + ((b & 255) * blend);
-      a >>= 8;
-      b >>= 8;
-      c2 = ((a & 255) * inv) + ((b & 255) * blend);
+      c0 = ((wordA & 255) * invWeight) + ((wordB & 255) * mixWeight);
+      wordA >>= 8;
+      wordB >>= 8;
+      c1 = ((wordA & 255) * invWeight) + ((wordB & 255) * mixWeight);
+      wordA >>= 8;
+      wordB >>= 8;
+      c2 = ((wordA & 255) * invWeight) + ((wordB & 255) * mixWeight);
       out = c0 >> 8;
       out |= c1 & 0xFFFFFF00;
       out |= (c2 << 8) & 0xFFFF0000;
-      out |= (((((a >> 8) & 255) * inv) + (((b >> 8) & 255) * blend)) << 16) & 0xFF000000;
+      out |= (((((wordA >> 8) & 255) * invWeight) + (((wordB >> 8) & 255) * mixWeight)) << 16) & 0xFF000000;
       *dst = out;
       dst++;
     }
@@ -1260,8 +1265,7 @@ int fn_802D972C(register void *arg0, register int arg1, register int arg2)
   {
     int off = (arg1 / 8) + ((arg2 / 8) * (wrap / 8));
     int addr = base + (off << 5);
-    pixel = ((arg1 % 8) + ((arg2 % 8) * 8)) << 2;
-    pixel = pixel / 8;
+    pixel = ((((arg1 % 8) + ((arg2 % 8) * 8)) * 4) / 8) & 0xFFu;
     if ((arg1 & 1) == 0)
     {
       value = ((*((unsigned char *) (pixel + addr))) >> 4) & 0xF;
