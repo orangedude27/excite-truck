@@ -2420,7 +2420,6 @@ extern "C" void fn_801FA978(void) {
 #undef staticObjectList
 #undef finishStaticObjectSetup
 #undef serializeStaticObjects
-#undef buildStaticGobTable
 }
 
 extern "C" void *fn_801A4548(void *);
