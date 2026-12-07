@@ -557,14 +557,63 @@ static BOOL IsControllerDataChanged(WPADCB* p, void* pLhs, void* pRhs) {
 #undef WPAD_ANALOG_CHANGED
 }
 #pragma pop
+static inline void WPADRecalibrate_8005E09C(s32 chan) {
+    WPADCB* p = lbl_8038F4F0[chan];
+    BOOL enabled = OSDisableInterrupts();
+    *((u8*)((u8*)p + 0x851)) = 0;
+    OSRestoreInterrupts(enabled);
+}
+
+static inline void CheckButtonCombination_8005E09C(s32 chan) {
+    WPADCB* p = lbl_8038F4F0[chan];
+    BOOL pressed = FALSE;
+    BOOL enabled = OSDisableInterrupts();
+    u8 rxBufIndex = p->rxBufSel != 0 ? 0 : 1;
+    u8* rx = (u8*)p + rxBufIndex * 0x60;
+
+    if (*(u16*)(rx + 0xA0) == 0x1C10) {
+        pressed = TRUE;
+    }
+    if ((p->readFormat - 6) <= 2 && *(u16*)(rx + 0xCA) == 0x1450) {
+        pressed = TRUE;
+    }
+    if (pressed) {
+        *(u16*)((u8*)p + 0x852) = *(u16*)((u8*)p + 0x852) + 1;
+    } else {
+        *(u16*)((u8*)p + 0x852) = 0;
+    }
+    OSRestoreInterrupts(enabled);
+
+    if (*(u16*)((u8*)p + 0x852) > 600) {
+        WPADRecalibrate_8005E09C(chan);
+    }
+}
+
+static inline void WPADiDisconnect_8005E09C(s32 chan) {
+    WPADCB* p = lbl_8038F4F0[chan];
+    BOOL enabled = OSDisableInterrupts();
+    s32 status = p->readStatus;
+    OSRestoreInterrupts(enabled);
+
+    if (status != -1) {
+        enabled = OSDisableInterrupts();
+        if (*((u8*)p + 0x8C6) != 0) {
+            OSRestoreInterrupts(enabled);
+        } else {
+            *((u8*)p + 0x8C6) = 1;
+            OSRestoreInterrupts(enabled);
+            BTA_HhClose(*((u8*)p + 0x803));
+        }
+    }
+}
+
 void fn_8005E09C(s32 port)
 {
+  WPADCB *p2;
   u8 *new_var;
   s32 enabled;
-  s32 flag;
   WPADCB *p;
   s32 idx;
-  WPADCB *p2;
   WPADCB **cbs;
   s32 changed;
   s32 offset;
@@ -576,6 +625,7 @@ void fn_8005E09C(s32 port)
   s32 timeout;
   s32 irq;
   u8 *rx;
+  s32 flag;
   cbs = lbl_8038F4F0;
   idx = port * 4;
   flag = 0;
@@ -622,9 +672,9 @@ void fn_8005E09C(s32 port)
   OSRestoreInterrupts(irq);
   if ((*((u16 *) (new_var + 0x852))) > 600)
   {
-    p2 = lbl_8038F4F0[port];
+    WPADCB *p4 = lbl_8038F4F0[port];
     irq = OSDisableInterrupts();
-    *((u8 *) (((u8 *) p2) + 0x851)) = 0;
+    *((u8 *) (((u8 *) p4) + 0x851)) = 0;
     OSRestoreInterrupts(irq);
   }
   if (changed != 0)
@@ -635,33 +685,33 @@ void fn_8005E09C(s32 port)
   }
   else
     if (lbl_8055DC1A != 0)
+  {
+    currentTime = __OSGetSystemTime();
+    lastTime = *((s64 *) (((u8 *) p) + 0x830));
+    timeDiff = OS_TICKS_TO_SEC(currentTime - lastTime);
+    timeout = lbl_8055DC1A * 60;
+    if (timeDiff > timeout)
     {
-      currentTime = __OSGetSystemTime();
-      lastTime = *((s64 *) (((u8 *) p) + 0x830));
-      timeDiff = OS_TICKS_TO_SEC(currentTime - lastTime);
-      timeout = lbl_8055DC1A * 60;
-      if (timeDiff > timeout)
+      WPADCB *p3 = lbl_8038F4F0[port];
+      irq = OSDisableInterrupts();
+      devHandle = p3->readStatus;
+      OSRestoreInterrupts(irq);
+      if (devHandle != (-1))
       {
-        WPADCB *p3 = lbl_8038F4F0[port];
         irq = OSDisableInterrupts();
-        devHandle = p3->readStatus;
-        OSRestoreInterrupts(irq);
-        if (devHandle != (-1))
+        if ((*((u8 *) (((u8 *) p3) + 0x8C6))) != 0)
         {
-          irq = OSDisableInterrupts();
-          if ((*((u8 *) (((u8 *) p3) + 0x8C6))) != 0)
-          {
-            OSRestoreInterrupts(irq);
-          }
-          else
-          {
-            *((u8 *) (((u8 *) p3) + 0x8C6)) = 1;
-            OSRestoreInterrupts(irq);
-            BTA_HhClose(*((u8 *) (((u8 *) p3) + 0x803)));
-          }
+          OSRestoreInterrupts(irq);
+        }
+        else
+        {
+          *((u8 *) (((u8 *) p3) + 0x8C6)) = 1;
+          OSRestoreInterrupts(irq);
+          BTA_HhClose(*((u8 *) (((u8 *) p3) + 0x803)));
         }
       }
     }
+  }
   if (flag != 0)
   {
     fn_8005B00C();
@@ -6704,188 +6754,280 @@ void fn_80066630(void) {
     //
 }
 
-// fn_80066634: WPAD data processing
-void fn_80066634(s32 chan, u8* data)
+void fn_80066634(s32 chan, u8 *data)
 {
-    typedef struct {
-        u8 _head[0xA0];
-        u8 rxBufs[2][RX_BUFFER_SIZE]; /* 0xA0 */
-        u8 _gap160[0x780 - 0x160];
-        u32 UNK_0x780;                /* 0x780 */
-        u8 _gap784[0x788 - 0x784];
-        u32 extDisconnected;          /* 0x788 */
-        u8 _gap78C[0x7B4 - 0x78C];
-        s16 accX0g;                   /* 0x7B4 */
-        s16 accY0g;                   /* 0x7B6 */
-        s16 accZ0g;                   /* 0x7B8 */
-        u8 _gap7BA[0x7C2 - 0x7BA];
-        WPADExtConfig extCalib;       /* 0x7C2 */
-        u8 _gap7DC[0x7F8 - 0x7DC];
-        u32 dataFormat;               /* 0x7F8 */
-        s32 status;                   /* 0x7FC */
-        u8 _gap800;
-        u8 extType;                   /* 0x801 */
-        u8 UNK_0x802;                 /* 0x802 */
-        u8 _gap803[0x806 - 0x803];
-        u8 rxBufIndex;                /* 0x806 */
-        u8 _gap807[0x851 - 0x807];
-        u8 UNK_0x851;                 /* 0x851 */
-    } CBView;
+  typedef struct 
+  {
+    u8 _head[0xA0];
+    u8 rxBufs[2][RX_BUFFER_SIZE];
+    u8 _gap160[0x780 - 0x160];
+    u32 UNK_0x780;
+    u8 _gap784[0x788 - 0x784];
+    u32 extDisconnected;
+    u8 _gap78C[0x7B4 - 0x78C];
+    s16 accX0g;
+    s16 accY0g;
+    s16 accZ0g;
+    u8 _gap7BA[0x7C2 - 0x7BA];
+    WPADExtConfig extCalib;
+    u8 _gap7DC[0x7F8 - 0x7DC];
+    u32 dataFormat;
+    s32 status;
+    u8 _gap800;
+    u8 extType;
+    u8 UNK_0x802;
+    u8 _gap803[0x806 - 0x803];
+    u8 rxBufIndex;
+    u8 _gap807[0x851 - 0x807];
+    u8 UNK_0x851;
+  } CBView;
+  CBView *cb;
+  volatile s8 *buf;
+  WPADFSStatus *fs;
+  WPADCLStatus *cl;
+  u32 offset;
+  u32 format;
+  s16 x;
+  s16 y;
+  s16 v;
+  s32 bits;
+  s32 enabled;
+  cb = (CBView *) lbl_8038F4F0[(u8) chan];
+  buf = (volatile s8 *) cb->rxBufs[cb->rxBufIndex];
+  for (offset = 0; offset < 96; offset++)
+  {
+    buf[offset] = 0;
+  }
 
-    CBView* cb;
-    volatile s8* buf;
-    WPADFSStatus* fs;
-    WPADCLStatus* cl;
-    u32 offset;
-    u32 format;
-    s16 x, y, v;
-    s32 bits;
-    s32 enabled;
-    cb = (CBView*)lbl_8038F4F0[(u8)chan];
-    buf = (volatile s8*)cb->rxBufs[cb->rxBufIndex];
-    for (offset = 0; offset < 96; offset++) {
-        buf[offset] = 0;
-    }
-    *(u16*)buf = ((u16)data[2] << 8 | data[1]) & 0x9F1F;
-    format = cb->dataFormat;
-    if (format == 0 || format == 1 || format == 3 || format == 4 || format == 6 || format == 7) {
-        buf[0x29] = cb->status;
-    } else if (cb->status != 0) {
-        buf[0x29] = -4;
-    }
-    buf[0x28] = cb->extType;
-    cb->extDisconnected = (data[1] >> 7) & 1;
+  *((u16 *) buf) = ((((u16) data[2]) << 8) | data[1]) & 0x9F1F;
+  format = cb->dataFormat;
+  if ((((((format == 0) || (format == 1)) || (format == 3)) || (format == 4)) || (format == 6)) || (format == 7))
+  {
+    buf[0x29] = cb->status;
+  }
+  else
+    if (cb->status != 0)
+  {
+    buf[0x29] = -4;
+  }
+  buf[0x28] = cb->extType;
+  cb->extDisconnected = (data[1] >> 7) & 1;
+  {
+    s16 a = data[3] << 2;
+    a &= ~3;
+    *((s16 *) (buf + 2)) = ((s16) (a | ((data[1] >> 5) & 3))) - cb->accX0g;
+  }
+  {
+    s16 b = data[4] << 2;
+    b &= ~3;
+    *((s16 *) (buf + 4)) = ((s16) (b | ((s16) ((data[2] >> 4) & 2)))) - cb->accY0g;
+  }
+  {
+    s16 c = data[5] << 2;
+    c &= ~3;
+    *((s16 *) (buf + 6)) = ((s16) (c | ((s16) ((data[2] >> 5) & 2)))) - cb->accZ0g;
+  }
+  memcpy(lbl_803928E8, data + 6, 0x10);
+  WPADiDecode(chan, data + 6, 0x10, 0);
+  if (cb->UNK_0x780 != 0)
+  {
+    if (cb->extType == 1)
     {
-        s16 a = data[3] << 2;
-        a &= ~3;
-        *(s16*)(buf + 2) = (s16)(a | ((data[1] >> 5) & 3)) - cb->accX0g;
+      fs = (WPADFSStatus *) cb->rxBufs[cb->rxBufIndex];
+      fs->fsStickX = data[6];
+      fs->fsStickY = data[7];
+      fs->fsAccX = (s16) (((s16) (((s16) (((s16) (data[8] << 2)) & (~3))) | (((s16) (data[11] >> 2)) & 3))) - cb->extCalib.fs.accX0g);
+      fs->fsAccY = (s16) (((s16) (((s16) (((s16) (data[9] << 2)) & (~3))) | (((s16) (data[11] >> 4)) & 3))) - cb->extCalib.fs.accY0g);
+      fs->fsAccZ = (s16) (((s16) (((s16) (((s16) (data[10] << 2)) & (~3))) | (data[11] >> 6))) - cb->extCalib.fs.accZ0g);
+      fs->button |= ((~data[11]) & 3) << 13;
+      if (cb->UNK_0x851 == 0)
+      {
+        cb->UNK_0x851 = 1;
+        cb->extCalib.fs.stickXCenter = fs->fsStickX;
+        cb->extCalib.fs.stickYCenter = fs->fsStickY;
+      }
+      x = ((u8) fs->fsStickX) - ((u8) cb->extCalib.fs.stickXCenter);
+      y = ((u8) fs->fsStickY) - ((u8) cb->extCalib.fs.stickYCenter);
+      if (x < (-128))
+      {
+        fs->fsStickX = -128;
+      }
+      else
+        if (x > 127)
+      {
+        fs->fsStickX = 127;
+      }
+      else
+      {
+        fs->fsStickX = x;
+      }
+      if (y < (-128))
+      {
+        fs->fsStickY = -128;
+      }
+      else
+        if (y > 127)
+      {
+        fs->fsStickY = 127;
+      }
+      else
+      {
+        fs->fsStickY = y;
+      }
     }
+    else
+      if (cb->extType == 2)
     {
-        s16 b = data[4] << 2;
-        b &= ~3;
-        *(s16*)(buf + 4) = (s16)(b | (s16)((data[2] >> 4) & 2)) - cb->accY0g;
+      switch (cb->UNK_0x802)
+      {
+        case 1:
+          cl = (WPADCLStatus *) cb->rxBufs[cb->rxBufIndex];
+          cl->clLStickX = ((s16) ((data[6] & 63) << 4)) - 512;
+          cl->clLStickY = ((s16) ((data[7] & 63) << 4)) - 512;
+          v = ((data[8] >> 7) | (((s16) (data[7] >> 5)) & 6)) | (((s16) (data[6] >> 3)) & 24);
+          v <<= 5;
+          cl->clRStickX = v - 512;
+          v = (data[8] & 31) << 5;
+          cl->clRStickY = v - 512;
+          cl->clTriggerL = ((((s16) (data[8] >> 2)) & 24) | (data[9] >> 5)) << 3;
+          cl->clTriggerR = (data[9] & 31) << 3;
+          cl->clButton = ((data[10] << 8) | data[11]) ^ 0xFFFF;
+          break;
+
+        case 2:
+          cl = (WPADCLStatus *) cb->rxBufs[cb->rxBufIndex];
+          cl->clLStickX = ((s16) (((s16) (((s16) (data[6] << 2)) & (~3))) | ((data[10] >> 0) & 3))) - 512;
+          v = data[7] << 2;
+          v &= ~3;
+          v |= ((s16) (data[10] >> 2)) & 3;
+          cl->clRStickX = v - 512;
+          v = data[8] << 2;
+          v &= ~3;
+          v |= ((s16) (data[10] >> 4)) & 3;
+          cl->clLStickY = v - 512;
+          v = data[9] << 2;
+          v &= ~3;
+          v |= data[10] >> 6;
+          cl->clRStickY = v - 512;
+          cl->clTriggerL = data[11];
+          cl->clTriggerR = data[12];
+          cl->clButton = ((data[13] << 8) | data[14]) ^ 0xFFFF;
+          break;
+
+        case 3:
+          cl = (WPADCLStatus *) cb->rxBufs[cb->rxBufIndex];
+          v = (s16) data[6];
+          v <<= 2;
+          cl->clLStickX = v - 512;
+          v = (s16) data[7];
+          v <<= 2;
+          cl->clRStickX = v - 512;
+          v = (s16) data[8];
+          v <<= 2;
+          cl->clLStickY = v - 512;
+          v = (s16) data[9];
+          v = v << 2;
+          cl->clRStickY = v - 512;
+          cl->clTriggerL = data[10];
+          cl->clTriggerR = data[11];
+          cl->clButton = ((data[12] << 8) | data[13]) ^ 0xFFFF;
+          break;
+
+      }
+
+      if (cb->UNK_0x851 == 0)
+      {
+        cb->UNK_0x851 = 1;
+        cb->extCalib.cl.lStickXCenter = cl->clLStickX;
+        cb->extCalib.cl.lStickYCenter = cl->clLStickY;
+        cb->extCalib.cl.rStickXCenter = cl->clRStickX;
+        cb->extCalib.cl.rStickYCenter = cl->clRStickY;
+        cb->extCalib.cl.triggerLZero = cl->clTriggerL;
+        cb->extCalib.cl.triggerRZero = cl->clTriggerR;
+      }
+      x = cl->clLStickX - cb->extCalib.cl.lStickXCenter;
+      y = cl->clLStickY - cb->extCalib.cl.lStickYCenter;
+      if (x < (-1024))
+      {
+        cl->clLStickX = -1024;
+      }
+      else
+        if (x > 1023)
+      {
+        cl->clLStickX = 1023;
+      }
+      else
+      {
+        cl->clLStickX = x;
+      }
+      if (y < (-1024))
+      {
+        cl->clLStickY = -1024;
+      }
+      else
+        if (y > 1023)
+      {
+        cl->clLStickY = 1023;
+      }
+      else
+      {
+        cl->clLStickY = y;
+      }
+      x = cl->clRStickX - cb->extCalib.cl.rStickXCenter;
+      y = cl->clRStickY - cb->extCalib.cl.rStickYCenter;
+      if (x < (-1024))
+      {
+        cl->clRStickX = -1024;
+      }
+      else
+        if (x > 1023)
+      {
+        cl->clRStickX = 1023;
+      }
+      else
+      {
+        cl->clRStickX = x;
+      }
+      if (y < (-1024))
+      {
+        cl->clRStickY = -1024;
+      }
+      else
+        if (y > 1023)
+      {
+        cl->clRStickY = 1023;
+      }
+      else
+      {
+        cl->clRStickY = y;
+      }
+      x = cl->clTriggerL - cb->extCalib.cl.triggerLZero;
+      y = cl->clTriggerR - cb->extCalib.cl.triggerRZero;
+      if (x < 0)
+      {
+        cl->clTriggerL = 0;
+      }
+      else
+      {
+        cl->clTriggerL = x;
+      }
+      if (y < 0)
+      {
+        cl->clTriggerR = 0;
+      }
+      else
+      {
+        cl->clTriggerR = y;
+      }
     }
+    if ((memcmp(lbl_803928E8, lbl_803123B8, 0x10) == 0) && (((s8) buf[0x29]) == 0))
     {
-        s16 c = data[5] << 2;
-        c &= ~3;
-        *(s16*)(buf + 6) = (s16)(c | (s16)((data[2] >> 5) & 2)) - cb->accZ0g;
+      buf[0x29] = -7;
     }
-    memcpy(lbl_803928E8, data + 6, 0x10);
-    WPADiDecode(chan, data + 6, 0x10, 0);
-    if (cb->UNK_0x780 != 0) {
-        if (cb->extType == 1) {
-            fs = (WPADFSStatus*)cb->rxBufs[cb->rxBufIndex];
-            fs->fsStickX = data[6];
-            fs->fsStickY = data[7];
-            fs->fsAccX = (s16)((s16)((s16)((s16)(data[8] << 2) & ~3) | ((s16)(data[11] >> 2) & 3)) - cb->extCalib.fs.accX0g);
-            fs->fsAccY = (s16)((s16)((s16)((s16)(data[9] << 2) & ~3) | ((s16)(data[11] >> 4) & 3)) - cb->extCalib.fs.accY0g);
-            fs->fsAccZ = (s16)((s16)((s16)((s16)(data[10] << 2) & ~3) | (data[11] >> 6)) - cb->extCalib.fs.accZ0g);
-            fs->button |= ((~data[11]) & 3) << 13;
-            if (cb->UNK_0x851 == 0) {
-                cb->UNK_0x851 = 1;
-                cb->extCalib.fs.stickXCenter = fs->fsStickX;
-                cb->extCalib.fs.stickYCenter = fs->fsStickY;
-            }
-            x = (u8)fs->fsStickX - (u8)cb->extCalib.fs.stickXCenter;
-            y = (u8)fs->fsStickY - (u8)cb->extCalib.fs.stickYCenter;
-            if (x < -128) fs->fsStickX = -128;
-            else if (x > 127) fs->fsStickX = 127;
-            else fs->fsStickX = x;
-            if (y < -128) fs->fsStickY = -128;
-            else if (y > 127) fs->fsStickY = 127;
-            else fs->fsStickY = y;
-        } else if (cb->extType == 2) {
-            switch (cb->UNK_0x802) {
-            case 1:
-                cl = (WPADCLStatus*)cb->rxBufs[cb->rxBufIndex];
-                cl->clLStickX = (s16)((data[6] & 63) << 4) - 512;
-                cl->clLStickY = (s16)((data[7] & 63) << 4) - 512;
-                v = ((data[8] >> 7) | ((s16)(data[6] >> 3) & 24)) | ((s16)(data[7] >> 5) & 6);
-                v <<= 5;
-                cl->clRStickX = v - 512;
-                v = (data[8] & 31) << 5;
-                cl->clRStickY = v - 512;
-                cl->clTriggerL = (((s16)(data[8] >> 2) & 24) | (data[9] >> 5)) << 3;
-                cl->clTriggerR = (data[9] & 31) << 3;
-                cl->clButton = ((data[10] << 8) | data[11]) ^ 0xFFFF;
-                break;
-            case 2:
-                cl = (WPADCLStatus*)cb->rxBufs[cb->rxBufIndex];
-                cl->clLStickX = (s16)((s16)((s16)(data[6] << 2) & ~3) | ((data[10] >> 0) & 3)) - 512;
-                v = data[7] << 2;
-                v &= ~3;
-                v |= (s16)(data[10] >> 2) & 3;
-                cl->clRStickX = v - 512;
-                v = data[8] << 2;
-                v &= ~3;
-                v |= (s16)(data[10] >> 4) & 3;
-                cl->clLStickY = v - 512;
-                v = data[9] << 2;
-                v &= ~3;
-                v |= data[10] >> 6;
-                cl->clRStickY = v - 512;
-                cl->clTriggerL = data[11];
-                cl->clTriggerR = data[12];
-                cl->clButton = ((data[13] << 8) | data[14]) ^ 0xFFFF;
-                break;
-            case 3:
-                cl = (WPADCLStatus*)cb->rxBufs[cb->rxBufIndex];
-                v = (s16)data[6];
-                v <<= 2;
-                cl->clLStickX = v - 512;
-                v = (s16)data[7];
-                v <<= 2;
-                cl->clRStickX = v - 512;
-                v = (s16)data[8];
-                v <<= 2;
-                cl->clLStickY = v - 512;
-                v = (s16)data[9];
-                v <<= 2;
-                cl->clRStickY = v - 512;
-                cl->clTriggerL = data[10];
-                cl->clTriggerR = data[11];
-                cl->clButton = ((data[12] << 8) | data[13]) ^ 0xFFFF;
-                break;
-            }
-            if (cb->UNK_0x851 == 0) {
-                cb->UNK_0x851 = 1;
-                cb->extCalib.cl.lStickXCenter = cl->clLStickX;
-                cb->extCalib.cl.lStickYCenter = cl->clLStickY;
-                cb->extCalib.cl.rStickXCenter = cl->clRStickX;
-                cb->extCalib.cl.rStickYCenter = cl->clRStickY;
-                cb->extCalib.cl.triggerLZero = cl->clTriggerL;
-                cb->extCalib.cl.triggerRZero = cl->clTriggerR;
-            }
-            x = cl->clLStickX - cb->extCalib.cl.lStickXCenter;
-            y = cl->clLStickY - cb->extCalib.cl.lStickYCenter;
-            if (x < -1024) cl->clLStickX = -1024;
-            else if (x > 1023) cl->clLStickX = 1023;
-            else cl->clLStickX = x;
-            if (y < -1024) cl->clLStickY = -1024;
-            else if (y > 1023) cl->clLStickY = 1023;
-            else cl->clLStickY = y;
-            x = cl->clRStickX - cb->extCalib.cl.rStickXCenter;
-            y = cl->clRStickY - cb->extCalib.cl.rStickYCenter;
-            if (x < -1024) cl->clRStickX = -1024;
-            else if (x > 1023) cl->clRStickX = 1023;
-            else cl->clRStickX = x;
-            if (y < -1024) cl->clRStickY = -1024;
-            else if (y > 1023) cl->clRStickY = 1023;
-            else cl->clRStickY = y;
-            x = cl->clTriggerL - cb->extCalib.cl.triggerLZero;
-            y = cl->clTriggerR - cb->extCalib.cl.triggerRZero;
-            if (x < 0) cl->clTriggerL = 0;
-            else cl->clTriggerL = x;
-            if (y < 0) cl->clTriggerR = 0;
-            else cl->clTriggerR = y;
-        }
-        if (memcmp(lbl_803928E8, lbl_803123B8, 0x10) == 0 && (s8)buf[0x29] == 0) {
-            buf[0x29] = -7;
-        }
-    }
-    enabled = OSDisableInterrupts();
-    cb->rxBufIndex = !cb->rxBufIndex;
-    OSRestoreInterrupts(enabled);
+  }
+  enabled = OSDisableInterrupts();
+  cb->rxBufIndex = !cb->rxBufIndex;
+  OSRestoreInterrupts(enabled);
 }
 
 // Empty placeholder: this WPAD function has no body in the original.
