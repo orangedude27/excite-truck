@@ -4,7 +4,7 @@
 // Options files: readOptionsFile parses a text file ("default.opt", written back
 // out as "options.dat") into the table optionsTable, which fn_80133024
 // allocates here.  findOrAddOption looks an option up by section + key and adds it
-// when it is missing; LoadIntOptionValue/fn_80133348/fn_8013323C/fn_80133460/
+// when it is missing; LoadIntOptionValue/setIntOption/setFloatOption/fn_80133460/
 // setStringOption read and write the typed values it keeps.
 
 // Fourcc the resource manager (getResourceData) looks an options file up by.
@@ -45,9 +45,9 @@ typedef enum OptionSection {
 typedef enum OptionValueType {
     OPTIONS_VALUE_FILE = 0,
     OPTIONS_VALUE_BOOL = 1,   // fn_80133460
-    OPTIONS_VALUE_INT = 2,    // fn_80133348
+    OPTIONS_VALUE_INT = 2,    // setIntOption
     OPTIONS_VALUE_STRING = 3, // setStringOption
-    OPTIONS_VALUE_FLOAT = 4   // fn_8013323C
+    OPTIONS_VALUE_FLOAT = 4   // setFloatOption
 } OptionValueType;
 
 // Why the save system (src/game/memcard.c) calls a save record's call-back
@@ -114,7 +114,7 @@ extern int lbl_8042F718[];
 extern const char lbl_8032B8D0[];
 extern int fn_80128668(int);
 extern int findOrAddOption(void **, int, int);
-extern int fn_8013323C(int, int, float);
+extern int setFloatOption(int, int, float);
 extern const char lbl_8032B920[];
 int fn_80133010(void) {
     /* Return nonzero once the options table (optionsTable) has been allocated. */
@@ -180,36 +180,35 @@ void fn_80133144(void) {
     optionsTable = 0;
 }
 
-/* Get a float option value by section/key; on miss, write the provided default via fn_8013323C. */
+/* Get a float option value by section/key; on miss, write the provided default via setFloatOption. */
 void LoadFloatOption(int arg0,int arg1,float *arg2) {
  void *sp8;
  int ok;
  ok=findOrAddOption(&sp8,arg0,arg1);
  if(ok) *arg2=*(float *)((char *)sp8+0x10);
- else fn_8013323C(arg0,arg1,*arg2);
+ else setFloatOption(arg0,arg1,*arg2);
 }
 
 __declspec(section ".sdata") extern const char lbl_80559B5C[];
 #pragma push
 #pragma processor 750
-int fn_8013323C(int section, int key, float value) {
+int setFloatOption(int section, int key, float value) {
     extern float lbl_805612D0;
     extern int sprintf(char *, const char *, ...);
     char *entryData;
     char *result;
     int intValue;
     findOrAddOption((void **)&entryData, section, key);
-    intValue = (int)value;
     *(float *)(entryData + 0x10) = value;
-    *(unsigned char *)(entryData + 8) = lbl_805612D0 != value;
-    *(int *)(entryData + 0xC) = intValue;
+    *(int *)(entryData + 0xC) = (int)value;
+    *(unsigned char *)(entryData + 8) = 0.0f != value;
     sprintf(entryData + 0x14, lbl_80559B5C, value);
     result = entryData;
     *(int *)result = 4;
     return (int)result;
 }
 #pragma pop
-extern int fn_80133348(int, int, int);
+extern int setIntOption(int, int, int);
 extern int fn_80133460(int, int, unsigned char);
 extern const char lbl_8032B940[];
 extern const char lbl_8032B968[];
@@ -221,26 +220,26 @@ extern float lbl_805612D0;
 extern double lbl_805612E0;
 extern const char lbl_80559B64[];
 extern const char lbl_80559B68[];
-int fn_80133348(int, int, int);
+int setIntOption(int, int, int);
 int fn_80133460(int, int, unsigned char);
 int sprintf(char *, const char *, ...);
 #pragma scheduling invalid_target
 /* Reads an option (section, key) as an integer: findOrAddOption looks the option up
  * and adds it when it is missing, so an option that is not in the table yet
- * takes the caller's *value as its default (through fn_80133348, which also
+ * takes the caller's *value as its default (through setIntOption, which also
  * writes its bool/float/text readings) instead of reading back 0. */
 void LoadIntOptionValue(int section, int key, int *value) {
     OptionEntry *entry;
     if (findOrAddOption((void **)&entry, section, key) != 0) {
         *value = entry->intValue;
     } else {
-        fn_80133348(section, key, *value);
+        setIntOption(section, key, *value);
     }
 }
 #pragma scheduling on
 __declspec(section ".sdata") extern const char lbl_80559B60[];
 /* Set an option's value as an integer, updating its cached typed fields and text form. */
-int fn_80133348(int section, int key, int value) {
+int setIntOption(int section, int key, int value) {
     char *entryData;
     char *result;
     findOrAddOption((void **)&entryData, section, key);
@@ -352,18 +351,21 @@ void fn_801336E0(int arg0, int arg1) {
 #pragma push
 #pragma processor 750
 #pragma scheduling on
-int fn_80133780(void *arg0, void *arg1) {
-    int b = *(int *)((char *)arg1 + 4);
-    int a = *(int *)((char *)arg0 + 4);
-    int result = a - b;
-    switch (result) {
+int fn_80133780(void *arg0, void *arg1)
+{
+  int result = (*((int *) (((char *) arg0) + 4))) - (*((int *) (((char *) arg1) - ((-4) & 0xFFFF))));
+  switch (result)
+  {
     case 0:
-        result = fn_8002B1D8((char *)arg0 + 0x24, (char *)arg1 + 0x24, 0x13);
-        break;
+      result = fn_8002B1D8(((0, (char *) arg0)) + 0x24, ((char *) arg1) + 0x24, 0x13);
+      break;
+
     default:
-        break;
-    }
-    return result;
+      break;
+
+  }
+
+  return result;
 }
 #pragma pop
 extern void qsort(void *, int, int, int (*)(void *, void *));
@@ -832,4 +834,4 @@ extern int lbl_8042F718[];
 extern const char lbl_8032B8D0[];
 extern int fn_80128668(int);
 extern int findOrAddOption(void **, int, int);
-extern int fn_8013323C(int, int, float);
+extern int setFloatOption(int, int, float);
