@@ -111,121 +111,89 @@ extern s32 fn_8023C3CC(void);
 extern void runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
 #pragma push
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
-void fn_8023C3D4(void)
-{
-  s32 *w = lbl_80498788;
-  s32 data[46];
-  s32 *v = lbl_802FA068;
-  if (!(v || w))
-  {
-    data[0] = v[0];
-    data[1] = (s32) (&data[6]);
-    data[3] = v[3];
-    data[2] = v[2];
-    data[4] = v[4];
-    data[6] = (s32) (&lbl_8055B860);
-    data[7] = 6;
-    data[8] = (s32) fn_8023C2E4;
-    data[9] = -1;
-    data[10] = 0x1B;
-    data[11] = (s32) (&lbl_8055B860);
-    data[12] = 6;
-    data[13] = (s32) fn_8023C3CC;
-    data[14] = -10;
-    data[15] = 0x126;
-    data[16] = (s32) (&lbl_8055B860);
-    data[17] = 6;
-    data[18] = (s32) fn_8023C3CC;
-    data[19] = 10;
-    data[20] = 0x128;
-    data[21] = (s32) (&lbl_8055B860);
-    data[22] = 6;
-    data[23] = (s32) fn_8023C3CC;
-    data[24] = -1;
-    data[25] = 0x125;
-    data[26] = (s32) (&lbl_8055B860);
-    data[27] = 6;
-    data[28] = (s32) fn_8023C3CC;
-    data[29] = 1;
-    data[30] = 0x127;
-    data[31] = (s32) (&lbl_8055BAB8);
-    data[32] = 8;
-    data[33] = (s32) fn_80236914;
-    data[34] = 2;
-    data[35] = 0;
-    data[36] = (s32) (&lbl_8055BAC0);
-    data[37] = 8;
-    data[38] = (s32) fn_8023C2B4;
-    data[39] = 0;
-    data[40] = 0;
-    data[41] = w[0];
-    data[42] = w[1];
-    data[43] = w[2];
-    data[44] = w[3];
-    data[45] = w[4];
-    fn_802146BC(data, -0x3E7, -0x3E7, 1, v[3], v[2], v[0], w[4]);
-  }
-  else
-  {
-    data[0] = v[0];
-    data[1] = (s32) (&data[6]);
-    data[3] = v[3];
-    data[2] = v[2];
-    data[4] = v[4];
-    data[6] = (s32) (&lbl_8055B860);
-    data[7] = 6;
-    data[8] = (s32) fn_8023C2E4;
-    data[9] = -1;
-    data[10] = 0x1B;
-    data[11] = (s32) (&lbl_8055B860);
-    data[12] = 6;
-    data[13] = (s32) fn_8023C3CC;
-    data[14] = -10;
-    data[15] = 0x126;
-    data[16] = (s32) (&lbl_8055B860);
-    data[17] = 6;
-    data[18] = (s32) fn_8023C3CC;
-    data[19] = 10;
-    data[20] = 0x128;
-    data[21] = (s32) (&lbl_8055B860);
-    data[22] = 6;
-    data[23] = (s32) fn_8023C3CC;
-    data[24] = -1;
-    data[25] = 0x125;
-    data[26] = (s32) (&lbl_8055B860);
-    data[27] = 6;
-    data[28] = (s32) fn_8023C3CC;
-    data[29] = 1;
-    data[30] = 0x127;
-    data[31] = (s32) (&lbl_8055BAB8);
-    data[32] = 8;
-    data[33] = (s32) fn_80236914;
-    data[34] = 2;
-    data[35] = 0;
-    data[36] = (s32) (&lbl_8055BAC0);
-    data[37] = 8;
-    data[38] = (s32) fn_8023C2B4;
-    data[39] = 0;
-    data[40] = 0;
-    data[41] = w[0];
-    data[42] = w[1];
-    data[43] = w[2];
-    data[44] = w[3];
-    data[45] = w[4];
-    fn_802146BC(data, -0x3E7, -0x3E7, 1, v[3], v[2], v[0], w[4]);
-  }
-}
+void fn_8023C3D4(void) {
+    struct Header {
+        s32 v[5];
+    };
+    struct MenuEntry {
+        void *label;
+        s32 type;
+        void *value;
+        s32 flags;
+        s32 id;
+    };
+    struct Menu {
+        struct MenuEntry entries[7];
+        struct Header footer;
+    };
+    struct Menu menu;
+    struct Header header;
+    register s32 f0 = lbl_80498788[0];
+    register s32 f1 = lbl_80498788[1];
+    register s32 f2 = lbl_80498788[2];
+    register s32 f3 = lbl_80498788[3];
+    register s32 f4 = lbl_80498788[4];
 
-#pragma scheduling on
+    menu.entries[0].type = 6;
+    menu.entries[0].label = &lbl_8055B860;
+    menu.entries[0].value = (void *)fn_8023C2E4;
+    menu.entries[0].flags = -1;
+    menu.entries[0].id = 0x1B;
+
+    menu.entries[1].type = 6;
+    menu.entries[1].label = &lbl_8055B860;
+    menu.entries[1].value = (void *)fn_8023C3CC;
+    menu.entries[1].flags = -10;
+    menu.entries[1].id = 0x126;
+
+    menu.entries[2].type = 6;
+    menu.entries[2].label = &lbl_8055B860;
+    menu.entries[2].value = (void *)fn_8023C3CC;
+    menu.entries[2].flags = 10;
+    menu.entries[2].id = 0x128;
+
+    menu.entries[3].type = 6;
+    menu.entries[3].label = &lbl_8055B860;
+    menu.entries[3].value = (void *)fn_8023C3CC;
+    menu.entries[3].flags = -1;
+    menu.entries[3].id = 0x125;
+
+    menu.entries[4].type = 6;
+    menu.entries[4].label = &lbl_8055B860;
+    menu.entries[4].value = (void *)fn_8023C3CC;
+    menu.entries[4].flags = 1;
+    menu.entries[4].id = 0x127;
+
+    menu.entries[5].type = 8;
+    menu.entries[5].label = &lbl_8055BAB8;
+    menu.entries[5].value = (void *)fn_80236914;
+    menu.entries[5].flags = 2;
+    menu.entries[5].id = 0;
+
+    menu.entries[6].type = 8;
+    menu.entries[6].label = &lbl_8055BAC0;
+    menu.entries[6].value = (void *)fn_8023C2B4;
+    menu.entries[6].flags = 0;
+    menu.entries[6].id = 0;
+
+    menu.footer.v[0] = f0;
+    menu.footer.v[1] = f1;
+    menu.footer.v[2] = f2;
+    menu.footer.v[3] = f3;
+    menu.footer.v[4] = f4;
+    header = *(struct Header *)lbl_802FA068;
+    header.v[1] = (s32)&menu;
+    ((void (*)(s32 *, s32, s32, s32))runDescriptorUiFlow)(header.v, -999, -999, 1);
+}
+#pragma pop
 void fn_8023C55C(void *arg0) {
-    char *base = lbl_803413C0;
+    register char *base = lbl_803413C0;
     char obj1[0x1C];
     char obj2[0x1C];
     s32 hdr[5];
     s32 data[35];
     s32 *s = lbl_80498788;
-    s32 *v = lbl_802FA07C;
+    register s32 *v = lbl_802FA07C;
 
     lbl_8055F148 = fn_802C83C4();
     lbl_8055F150 = lbl_8055F148;
@@ -235,13 +203,13 @@ void fn_8023C55C(void *arg0) {
     constructStringMultiSequence(obj2, (s32)&lbl_8055F144, getLocalizedText(base + 0x38), getLocalizedText(base + 0x44), getLocalizedText(base + 0x54), 0);
 
     data[0] = (s32)lbl_8055BB50;
-    data[3] = (s32)obj1;
     data[1] = 0x10;
     data[6] = 0x10;
+    data[3] = (s32)obj1;
     data[2] = 0;
     data[4] = 0x10;
-    data[5] = (s32)lbl_8055BB58;
     data[7] = 0;
+    data[5] = (s32)lbl_8055BB58;
     data[8] = (s32)obj2;
     data[9] = 0;
     data[11] = 6;
@@ -250,15 +218,15 @@ void fn_8023C55C(void *arg0) {
     data[13] = -1;
     data[14] = 0x1B;
     data[16] = 0;
-    data[15] = (s32)lbl_8055BB60;
+    data[24] = 0;
     data[17] = 0;
-    data[18] = 3;
+    data[15] = (s32)lbl_8055BB60;
     data[19] = 0;
     data[21] = 8;
-    data[20] = (s32)&lbl_8055BAB8;
+    data[18] = 3;
     data[22] = (s32)fn_80236914;
+    data[20] = (s32)&lbl_8055BAB8;
     data[23] = 2;
-    data[24] = 0;
     data[26] = 8;
     data[25] = (s32)&lbl_8055BAC0;
     data[27] = (s32)fn_8023C2B4;
@@ -267,12 +235,9 @@ void fn_8023C55C(void *arg0) {
     data[30] = s[0];
     data[31] = s[1];
     data[32] = s[2];
+    *(Fn8023C55C_Rec *)hdr = *(Fn8023C55C_Rec *)v;
     data[33] = s[3];
     data[34] = s[4];
-    hdr[0] = v[0];
-    hdr[2] = v[2];
-    hdr[3] = v[3];
-    hdr[4] = v[4];
     hdr[0] = (s32)arg0;
     hdr[1] = (s32)data;
     lbl_8055F154 = 0;
