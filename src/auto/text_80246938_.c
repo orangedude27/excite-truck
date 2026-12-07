@@ -491,7 +491,7 @@ extern "C" void runKioskDemoSelection(void) {
             }
             continue;
         }
-        demoIndex = runDemoCupSelection();
+        demoIndex = fn_80246E4C();
         if (demoIndex < 0) {
             demoIndex = 1;
             continue;
