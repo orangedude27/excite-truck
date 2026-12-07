@@ -22,7 +22,7 @@ extern void qsort(void *, int, int, void *);
 extern int myoEveCount;
 extern char resourcesReady;
 extern char eveRecordTable[];
-extern void updateMyoEventContests(void);
+extern void applyMyoEventCounts(void);
 extern void fn_80013618(int);
 extern void fn_8013C804(void);
 extern void fn_8013C8B8(void);
@@ -238,7 +238,7 @@ void loadModeResources(int modeId) {
                         getEventNameById(*(int *)(entry + 8)));
         }
     }
-    updateMyoEventContests();
+    applyMyoEventCounts();
     fn_8013C8B8();
     resourcesReady = 1;
 }
@@ -755,7 +755,7 @@ typedef struct ContestEntry {
 #pragma scheduling invalid_target
 /* Flush each myo event record's pending count into its total, then clear the
    in-use flag of every contest entry that references a myo event. */
-void updateMyoEventContests(void) {
+void applyMyoEventCounts(void) {
     MyoEveRecord *record = (MyoEveRecord *)myoEveRecordTable;
     int i;
     for (i = 0; i < myoEveCount; i++, record++) {
