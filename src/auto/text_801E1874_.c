@@ -13,7 +13,7 @@ extern char lbl_804874D4[];
 extern char lbl_804874B8[];
 extern unsigned char lbl_8055EA22;
 extern unsigned char lbl_8055EA22;
-extern float lbl_80562CAC;
+extern const float lbl_80562CAC;
 extern float lbl_80562CC8;
 extern float lbl_80562CCC;
 extern float lbl_80562CD0;
@@ -323,14 +323,14 @@ loop:
         *(float *)((char *)var_r6 + 0xDC) = *(float *)((char *)&lbl_804874B8 + 0x10);
         break;
     case 3:
-        *(float *)((char *)var_r6 + 0xD4) = 0.0f;
+        *(float *)((char *)var_r6 + 0xD4) = 0;
         *(float *)((char *)var_r6 + 0xD8) = c1 * *(float *)((char *)&lbl_804874B8 + 4);
-        *(float *)((char *)var_r6 + 0xDC) = 0.0f;
+        *(float *)((char *)var_r6 + 0xDC) = 0;
         break;
     default:
-        *(float *)((char *)var_r6 + 0xD4) = 0.0f;
-        *(float *)((char *)var_r6 + 0xD8) = 0.0f;
-        *(float *)((char *)var_r6 + 0xDC) = 0.0f;
+        *(float *)((char *)var_r6 + 0xD4) = 0;
+        *(float *)((char *)var_r6 + 0xD8) = 0;
+        *(float *)((char *)var_r6 + 0xDC) = 0;
         break;
     }
     var_r6 = (char *)var_r6 + 0xE0;
