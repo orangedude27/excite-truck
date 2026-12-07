@@ -4797,10 +4797,13 @@ extern "C" s32 fn_802C5334(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-extern "C" void fn_8021FD68(void *arg0, s32 arg1) {
-    s32 *temp_r5;
+/* Draw the horizontal slider widget: the track image with the thumb at the
+ * current value, and the fill overlay drawn over it. */
+extern "C" void drawSliderWidget(void *arg0, s32 arg1) {
+    SliderWidget *slider = (SliderWidget *)arg0;
+    s32 *cursor;
     s32 progress;
-    s32 var_r29;
+    s32 active;
     f32 stepf;
     f32 fRange;
     f32 z;
@@ -4808,25 +4811,25 @@ extern "C" void fn_8021FD68(void *arg0, s32 arg1) {
     f32 y;
     s32 centerX;
     s32 centerY;
-    s32 temp;
+    s32 top;
 
     stepf = (f32)(((VfObj *)arg0)->vf28() - 11);
-    progress = (s32)((stepf * (**(f32 **)((u8 *)arg0 + 0x250) - *(f32 *)((u8 *)arg0 + 0x248))) /
-        (*(f32 *)((u8 *)arg0 + 0x24C) - *(f32 *)((u8 *)arg0 + 0x248)));
+    progress = (s32)((stepf * (*slider->valuePtr - slider->minValue)) /
+        (slider->maxValue - slider->minValue));
 
-    var_r29 = 0;
-    temp_r5 = *(s32 **)((u8 *)arg0 + 0x274);
-    if (temp_r5 != 0 && *temp_r5 == *(s32 *)((u8 *)arg0 + 0x278)) { var_r29 = 1; }
+    active = 0;
+    cursor = slider->cursorPtr;
+    if (cursor != 0 && *cursor == slider->cursorId) { active = 1; }
 
     fRange = (f32)((VfObj *)arg0)->vf28();
-    temp = *(s32 *)((u8 *)arg0 + 8);
-    z = (f32)(*(s32 *)((u8 *)arg0 + 0x10) - temp);
+    top = slider->top;
+    z = (f32)(slider->bottom - top);
     centerX = ((s32) screenWidthPx / 2);
     centerY = ((s32) screenHeightPx / 2);
-    x = (f32)(*(s32 *)((u8 *)arg0 + 4) - centerX);
-    y = (f32)(centerY - temp);
-    gxDrawPicture(*(s32 *)((u8 *)arg0 + 0x25C), var_r29, x, y, 0.0f, fRange, z);
-    ((s32 (*)(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_802C5334)(*(s32 *)((u8 *)arg0 + 0x260), var_r29, x, y, 0.0f, (f32)progress, z, 0.0f, 0.0f, (f32)progress / fRange, 1.0f);
+    x = (f32)(slider->left - centerX);
+    y = (f32)(centerY - top);
+    gxDrawPicture(slider->trackImg, active, x, y, 0.0f, fRange, z);
+    ((s32 (*)(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_802C5334)(slider->fillImg, active, x, y, 0.0f, (f32)progress, z, 0.0f, 0.0f, (f32)progress / fRange, 1.0f);
 }
 #pragma pop
 
