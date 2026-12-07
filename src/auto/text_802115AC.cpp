@@ -672,24 +672,26 @@ extern "C" int sprintf(char *, const char *, ...);
 extern "C" int stricmp(const char *, const char *);
 #pragma small_data on
 #pragma small_data off
-extern "C" void *fn_8021227C(void *arg0, char *arg1, s32 arg2) {
-    char buf[0x100];
-    char *tmp = arg1;
-    if (tmp[0] == '#')
-        tmp = tmp + 1;
-    sprintf(buf, lbl_8055B750, tmp);
-    register void *entry = arg0;
-    register char *name = tmp;
-    register s32 id = arg2;
-    while (*(s32 *)((char *)entry + 4) != 0x7B) {
-        if (*(s32 *)((char *)entry + 4) == id &&
-            *(char **)entry != 0 &&
-            (stricmp(*(char **)entry, name) == 0 ||
-             stricmp(*(char **)entry, buf) == 0))
-            return entry;
-        entry = (char *)entry + 0x14;
+extern "C" void *fn_8021227C(void *arg0, const char *arg1, s32 arg2)
+{
+  char buf[0x100];
+  if (arg1[0] == '#')
+  {
+    arg1++;
+  }
+  sprintf(buf, lbl_8055B750, arg1);
+  while (*((s32 *)(((char *)arg0) + 4)) != 0x7B)
+  {
+    if (*((s32 *)(((char *)arg0) + 4)) == arg2 && *((char **)arg0) != 0)
+    {
+      if (stricmp(*((char **)arg0), arg1) == 0 || stricmp(*((char **)arg0), buf) == 0)
+      {
+        return arg0;
+      }
     }
-    return 0;
+    arg0 = ((char *)arg0) + 0x14;
+  }
+  return 0;
 }
 // Default no-op callback used by the layout builder when a node has no handler: returns 0.
 extern "C" s32 fn_80212338(void) { return 0; }
