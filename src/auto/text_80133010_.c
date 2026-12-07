@@ -337,16 +337,19 @@ int fn_8013365C(int name, int callback) {
 }
 
 #pragma scheduling invalid_target
-void fn_801336E0(int arg0, int arg1) {
-    int offset = arg0 * 8;
-    int *entry = &lbl_8042F718[arg0 * 2];
-    if (entry[1] == 0) {
-        Abend_Panic(lbl_8032B940, arg0);
-    }
-    if ((unsigned)entry[1] != (unsigned)arg1) {
-        Abend_Panic(lbl_8032B968, *(int *)((char *)lbl_8042F718 + offset), entry[1], arg1);
-    }
-    entry[1] = 0;
+void fn_801336E0(int arg0, int arg1)
+{
+  int offset = arg0 * 8;
+  int *entry = (0, &lbl_8042F718[arg0 * 2]);
+  if (entry[1] == 0)
+  {
+    Abend_Panic(lbl_8032B940, arg0);
+  }
+  if (((unsigned) entry[1]) != ((unsigned) arg1))
+  {
+    Abend_Panic(lbl_8032B968, *((int *) (((char *) lbl_8042F718) + offset)), entry[1], arg1);
+  }
+  entry[1] = 0;
 }
 #pragma push
 #pragma processor 750
