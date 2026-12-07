@@ -578,7 +578,6 @@ extern s32 lbl_8055B860;
 extern s32 ArtSetGet(void *);
 extern s32 fn_80246938(void);
 
-#pragma opt_propagation off
 s32 fn_80246AE8(void) {
     s32 args[5];
     s32 text[6];
