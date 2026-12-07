@@ -733,31 +733,11 @@ void fn_80013724(void)
 extern int myoEveCount;
 #pragma scheduling invalid_target
 void fn_80013A34(void) {
-    int p = (int)myoEveRecordTable;
-    int count = myoEveCount;
-    int zero = 0;
-    int blocks, i;
-    if (count > 0) {
-        blocks = (unsigned int)count >> 3;
-        for (i = blocks; i != 0; i--) {
-            *(int *)(p + 0x84) += *(int *)(p + 0x70); *(int *)(p + 0x70) = zero;
-            *(int *)(p + 0x10C) += *(int *)(p + 0xF8); *(int *)(p + 0xF8) = zero;
-            *(int *)(p + 0x194) += *(int *)(p + 0x180); *(int *)(p + 0x180) = zero;
-            *(int *)(p + 0x21C) += *(int *)(p + 0x208); *(int *)(p + 0x208) = zero;
-            *(int *)(p + 0x2A4) += *(int *)(p + 0x290); *(int *)(p + 0x290) = zero;
-            *(int *)(p + 0x32C) += *(int *)(p + 0x318); *(int *)(p + 0x318) = zero;
-            *(int *)(p + 0x3B4) += *(int *)(p + 0x3A0); *(int *)(p + 0x3A0) = zero;
-            *(int *)(p + 0x43C) += *(int *)(p + 0x428); *(int *)(p + 0x428) = zero;
-            p += 0x440;
-        }
-        i = count & 7;
-        if (i != 0) {
-            do {
-                *(int *)(p + 0x84) += *(int *)(p + 0x70);
-                *(int *)(p + 0x70) = zero;
-                p += 0x88;
-            } while (--i != 0);
-        }
+    char *p = myoEveRecordTable;
+    int i;
+    for (i = 0; i < myoEveCount; i++, p += 0x88) {
+        *(int *)(p + 0x84) += *(int *)(p + 0x70);
+        *(int *)(p + 0x70) = 0;
     }
     {
         char *entry = contestEntryTable;
@@ -768,7 +748,7 @@ void fn_80013A34(void) {
             q = myoEveRecordTable;
             for (y = 0; y < myoEveCount; y++, q += 0x88) {
                 if (*(int *)(entry + 4) == *(int *)q)
-                    entry[0x24] = zero;
+                    entry[0x24] = 0;
             }
         }
     }
