@@ -3452,6 +3452,31 @@ outer_test:
     ((BitReader8011 *)arg2)->count = var_r24;
 }
 
+#pragma push
+#pragma opt_dead_assignments off
+static inline void initBits8011(BitReader8011 *b, u32 *input) {
+    b->start = input;
+    b->next = input;
+    b->count = 0;
+    b->value = 0;
+}
+
+static inline u32 getBits8011(BitReader8011 *b, u32 n) {
+    u32 value;
+    if (b->count < n) {
+        u32 word = *b->next;
+        value = b->value | (word << b->count);
+        b->value = word >> (n - b->count);
+        b->count += 32 - n;
+        b->next++;
+    } else {
+        b->count -= n;
+        value = b->value;
+        b->value >>= n;
+    }
+    return value & ((1U << n) - 1);
+}
+
 s32 fn_8011B2AC(s32 size, u32 channels, s32 flags, s32 arg3, s32 arg4, s32 output, u32 *input, u32 bands, f32 gain_in, s32 arg8) {
   f32 gain;
     f32 buffer[4096];
@@ -3473,7 +3498,7 @@ s32 fn_8011B2AC(s32 size, u32 channels, s32 flags, s32 arg3, s32 arg4, s32 outpu
             bits.count += 30;
             bits.next++;
         } else {
-            bits.value >>= 2;
+            bits.value = (s32)bits.value >> 2;
             bits.count -= 2;
         }
     }
@@ -3534,8 +3559,8 @@ s32 fn_8011B2AC(s32 size, u32 channels, s32 flags, s32 arg3, s32 arg4, s32 outpu
             factors[j] = lbl_80329BC8[index];
         }
         fn_8011AF94(p, size, &bits, factors, arg8);
-        if (mode) fn_8012023C(size, 1, p, arg3, arg4);
-        else fn_801200BC(size, -1, p, arg3, arg4);
+        if (mode) fftDct(size, 1, p, arg3, arg4);
+        else fftReal(size, -1, p, arg3, arg4);
         p += size;
     }
     if (channels == 1) fn_8011AE68(output, buffer, size, gain);
@@ -3543,7 +3568,7 @@ s32 fn_8011B2AC(s32 size, u32 channels, s32 flags, s32 arg3, s32 arg4, s32 outpu
     bits.count = 0;
     return ((u32)bits.next - (u32)bits.start) & 0x1fffffff;
 }
-
+#pragma pop
 extern u32 lbl_80329B60[25];
 extern f64 lbl_805611E8;
 extern f64 lbl_805611F0;
