@@ -500,40 +500,7 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
   }
   if (((s32) lbl_8055DBCC) != 0)
   {
-    if (((u32) lbl_8055DB70) != 1U)
-    {
-      goto block_28;
-    }
-    var_r7 = (*((volatile u16 *) 0xCC00202C)) & 0x7FF;
-    do
-    {
-      temp_r5 = (*((volatile u16 *) 0xCC00202E)) & 0x7FF;
-      temp_r6_2 = var_r7;
-      var_r7 = (*((volatile u16 *) 0xCC00202C)) & 0x7FF;
-    }
-    while (var_r7 != temp_r6_2);
-    temp_r3_5 = CurrTiming->nhlines;
-    if ((((u32) (temp_r3_5 << __cntlzw(temp_r3_5 ^ (((var_r7 - 1) * 2) + ((temp_r5 - 1) / ((u16) CurrTiming->hlw)))))) >> 0x1FU) != 0)
-    {
-      block_28:
-      while (lbl_8055DB78 != 0)
-      {
-        var_r4_3 = cntlzd(lbl_8055DB78);
-        __VIRegs[var_r4_3] = regs[var_r4_3];
-        lbl_8055DB78 &= ~(((u64) 1) << (63 - var_r4_3));
-      }
-
-      var_r6_2 = 1;
-      lbl_8055DB70 = 0U;
-      CurrTiming = HorVer.timing;
-      CurrTvMode = HorVer.tv;
-      lbl_8055DB94 = lbl_8055DB98;
-    }
-    else
-    {
-      var_r6_2 = 0;
-    }
-    if (var_r6_2 != 0)
+    if (__setRegs() != 0)
     {
       lbl_8055DBCC = 0;
       SIRefreshSamplingRate();
