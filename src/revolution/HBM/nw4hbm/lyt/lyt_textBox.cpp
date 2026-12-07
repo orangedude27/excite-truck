@@ -187,6 +187,12 @@ struct WriterMirror {
 #pragma pack(pop)
 
 template <typename T>
+struct WriterCopy {
+    WriterMirror buf;
+    ~WriterCopy() { reinterpret_cast<ut::TextWriterBase<T>*>(&buf)->~TextWriterBase(); }
+};
+
+template <typename T>
 int CalcLineStrNum(f32* pWidth, ut::TextWriterBase<T>* pTextWriter, const T* str, int length, f32 maxWidth,
                    bool* pbOver) {
     NW4HBMAssertPointerValid_Line(pTextWriter, 275);
@@ -194,15 +200,14 @@ int CalcLineStrNum(f32* pWidth, ut::TextWriterBase<T>* pTextWriter, const T* str
     NW4HBMAssertHeaderMinimumValue_Line(length, 0, 277);
 
     ut::Rect rect;
-    WriterMirror buf;
-    buf = *reinterpret_cast<WriterMirror*>(pTextWriter);
-    ut::TextWriterBase<T>* pCopy = reinterpret_cast<ut::TextWriterBase<T>*>(&buf);
-    pCopy->SetCursor(0.0f, 0.0f);
+    WriterCopy<T> copy;
+    copy.buf = *reinterpret_cast<WriterMirror*>(pTextWriter);
+    ut::TextWriterBase<T>& myCopy = *reinterpret_cast<ut::TextWriterBase<T>*>(&copy.buf);
+    myCopy.SetCursor(0.0f, 0.0f);
 
-    int ret = CalcLineRectImpl(&rect, pCopy, str, length, maxWidth, pbOver);
+    int ret = CalcLineRectImpl(&rect, &myCopy, str, length, maxWidth, pbOver);
 
     *pWidth = rect.GetWidth();
-    pCopy->~TextWriterBase();
     return ret;
 }
 
@@ -405,6 +410,8 @@ void TextBox::DrawSelf(const DrawInfo& drawInfo) {
 
     writer.SetCursor(textRect.left, textRect.top);
 
+#pragma push
+#pragma scheduling 603
     for (int remain = mTextLen; remain > 0;) {
         f32 lineWidth;
         bool bOver;
@@ -421,6 +428,7 @@ void TextBox::DrawSelf(const DrawInfo& drawInfo) {
         strPos += lineStrNum;
         remain -= lineStrNum;
     }
+#pragma pop
 }
 
 u16 TextBox::GetStringBufferLength() const {
