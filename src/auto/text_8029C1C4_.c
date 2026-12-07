@@ -1669,7 +1669,6 @@ void fn_8029E8E0(float *arg0, int arg1) {
     }
     DrawList_RestoreNormalMode();
 }
-#pragma pop
 extern void fn_8029EC64(void *, void *, int);
 extern float lbl_805646A8;
 #pragma scheduling on
