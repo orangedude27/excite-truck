@@ -460,7 +460,7 @@ extern u8 lbl_802FB640[], lbl_802FB650[], lbl_802FB65C[];
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
+#pragma scheduling 603
 extern "C" void fn_80005C88(void) {
     struct Dummy {
         virtual void v0() = 0; virtual void v1() = 0;
@@ -472,50 +472,57 @@ extern "C" void fn_80005C88(void) {
     u8 *strings = lbl_802FB0C8;
     u32 *config = (u32 *)manager[2];
     s32 flag = (config[1] >> 9) & 1;
-    u8 *state;
     s32 zero = 0;
-    void *object;
+    u8 *state;
+    void *object_1;
+    void *object_2;
+    void *object_3;
+    void *object_4;
+    void *object_5;
+    void *object_6;
+    void *object_7;
+    void *object_8;
     u8 *entry;
     s32 count;
     s32 i;
     if (flag != 0) {
-        object = operatorNew(4, (const char *)(strings + 0xB0));
-        if (object != 0) {
-            *(void **)object = lbl_802FB4E8;
-            ((Dummy *)object)->v5();
+        object_1 = operatorNew(4, (const char *)(strings + 0xB0));
+        if (object_1 != 0) {
+            *(void **)object_1 = lbl_802FB4E8;
+            ((Dummy *)object_1)->v5();
         }
-        *(void **)((u8 *)lbl_8034EEB8 + 0xC) = object;
+        *(void **)((u8 *)lbl_8034EEB8 + 0xC) = object_1;
     } else {
-        object = operatorNew(4, (const char *)(strings + 0xC4));
-        if (object != 0) *(void **)object = lbl_802FB4B0;
-        *(void **)((u8 *)lbl_8034EEB8 + 0xC) = object;
+        object_2 = operatorNew(4, (const char *)(strings + 0xC4));
+        if (object_2 != 0) *(void **)object_2 = lbl_802FB4B0;
+        *(void **)((u8 *)lbl_8034EEB8 + 0xC) = object_2;
     }
-    object = operatorNew(4, (const char *)(strings + 0xD4));
-    if (object != 0) *(void **)object = lbl_802FB358;
-    *(void **)lbl_8034EEB8 = object;
+    object_3 = operatorNew(4, (const char *)(strings + 0xD4));
+    if (object_3 != 0) *(void **)object_3 = lbl_802FB358;
+    *(void **)lbl_8034EEB8 = object_3;
     if (fn_801B8914() != 0) {
-        object = operatorNew(8, (const char *)(strings + 0xE8));
-        if (object != 0) {
-            *(void **)object = lbl_802FB318;
-            ((u8 *)object)[4] = 0;
-            ((u8 *)object)[5] = 0;
+        object_3 = operatorNew(8, (const char *)(strings + 0xE8));
+        if (object_3 != 0) {
+            *(void **)object_3 = lbl_802FB318;
+            ((u8 *)object_3)[4] = 0;
+            ((u8 *)object_3)[5] = 0;
             fn_80176780(0x1000, 0);
         }
-        *(void **)((u8 *)lbl_8034EEB8 + 4) = object;
+        *(void **)((u8 *)lbl_8034EEB8 + 4) = object_3;
     } else {
         *(void **)((u8 *)lbl_8034EEB8 + 4) = 0;
     }
     if (flag != 0) {
-        object = operatorNew(4, (const char *)(strings + 0xF8));
-        if (object != 0) *(void **)object = lbl_802FB408;
+        object_3 = operatorNew(4, (const char *)(strings + 0xF8));
+        if (object_3 != 0) *(void **)object_3 = lbl_802FB408;
     } else {
-        object = 0;
+        object_3 = 0;
     }
-    *(void **)((u8 *)lbl_8034EEB8 + 0x50) = object;
-    object = operatorNew(4, (const char *)(strings + 0x108));
-    if (object != 0) *(void **)object = lbl_802FB440;
+    *(void **)((u8 *)lbl_8034EEB8 + 0x50) = object_3;
+    object_4 = operatorNew(4, (const char *)(strings + 0x108));
+    if (object_4 != 0) *(void **)object_4 = lbl_802FB440;
     state = (u8 *)lbl_8034EEB8;
-    *(void **)(state + 0x54) = object;
+    *(void **)(state + 0x54) = object_4;
     manager = (u32 *)lbl_8055D350;
     count = manager[5];
     entry = state;
@@ -523,46 +530,46 @@ extern "C" void fn_80005C88(void) {
         *(s32 *)(entry + 0x10) = zero;
         *(s32 *)(entry + 0x14) = zero;
         if (i < count) {
-            object = operatorNew(0x54, (const char *)(strings + 0x118));
-            if (object != 0) object = initLapInfoHud(object, i);
-            *(void **)(entry + 0x18) = object;
+            object_4 = operatorNew(0x54, (const char *)(strings + 0x118));
+            if (object_4 != 0) object_4 = initLapInfoHud(object_4, i);
+            *(void **)(entry + 0x18) = object_4;
         } else {
             *(void **)(entry + 0x18) = (void *)zero;
         }
-        if (flag != 0) object = *(void **)(state + 0x50);
-        else object = *(void **)(entry + 0x18);
-        *(void **)(entry + 0x1C) = object;
+        if (flag != 0) object_4 = *(void **)(state + 0x50);
+        else object_4 = *(void **)(entry + 0x18);
+        *(void **)(entry + 0x1C) = object_4;
     }
-    object = operatorNew(0x1C, (const char *)(strings + 0x128));
-    if (object != 0) {
-        *(void **)object = lbl_802FB520;
-        ((Dummy *)object)->v5();
+    object_5 = operatorNew(0x1C, (const char *)(strings + 0x128));
+    if (object_5 != 0) {
+        *(void **)object_5 = lbl_802FB520;
+        ((Dummy *)object_5)->v5();
     }
-    *(void **)((u8 *)lbl_8034EEB8 + 0x58) = object;
+    *(void **)((u8 *)lbl_8034EEB8 + 0x58) = object_5;
     if (fn_801B8900() != 0) {
-        object = operatorNew(8, (const char *)(strings + 0x138));
-        if (object != 0) {
-            *(void **)object = lbl_802FB2DC;
-            ((u8 *)object)[4] = 0;
+        object_6 = operatorNew(8, (const char *)(strings + 0x138));
+        if (object_6 != 0) {
+            *(void **)object_6 = lbl_802FB2DC;
+            ((u8 *)object_6)[4] = 0;
         }
-        *(void **)((u8 *)lbl_8034EEB8 + 8) = object;
+        *(void **)((u8 *)lbl_8034EEB8 + 8) = object_6;
     } else {
         *(void **)((u8 *)lbl_8034EEB8 + 8) = 0;
     }
-    object = lbl_8055D344;
-    if (object != 0) {
-        ((Dummy *)object)->v1();
+    object_7 = lbl_8055D344;
+    if (object_7 != 0) {
+        ((Dummy *)object_7)->v1();
         *(void **)((u8 *)lbl_8034EEB8 + 0x5C) = lbl_8055D344;
     } else {
-        object = operatorNew(0x20, (const char *)(strings + 0x148));
-        if (object != 0) {
-            *(void **)object = lbl_802FB478;
-            *(void **)((u8 *)object + 0x14) = ArtSetGet(lbl_802FB65C);
-            *(void **)((u8 *)object + 0x18) = ArtSetGet(lbl_802FB650);
-            *(void **)((u8 *)object + 0x1C) = createSaveObject(lbl_802FB640);
-            ((Dummy *)object)->v5();
+        object_8 = operatorNew(0x20, (const char *)(strings + 0x148));
+        if (object_8 != 0) {
+            *(void **)object_8 = lbl_802FB478;
+            *(void **)((u8 *)object_8 + 0x14) = ArtSetGet(lbl_802FB65C);
+            *(void **)((u8 *)object_8 + 0x18) = ArtSetGet(lbl_802FB650);
+            *(void **)((u8 *)object_8 + 0x1C) = createSaveObject(lbl_802FB640);
+            ((Dummy *)object_8)->v5();
         }
-        *(void **)((u8 *)lbl_8034EEB8 + 0x5C) = object;
+        *(void **)((u8 *)lbl_8034EEB8 + 0x5C) = object_8;
     }
     *(s32 *)((u8 *)lbl_8034EEB8 + 0x60) = zero;
 }
