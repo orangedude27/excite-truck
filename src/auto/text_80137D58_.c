@@ -774,7 +774,7 @@ extern void *getResourceData(int, int, unsigned int *, int *, void **, unsigned 
 extern void releaseResource(void *);
 extern void fn_801381B4(void *);
 extern void fn_80138594(void *);
-extern int lookupLineInfo(int resourceName);
+extern int fn_8013BFE8(int resourceName);
 extern void Abend_Log(char *, ...);
 extern char lbl_8032BF20[];
 extern char lbl_8032BF70[];
