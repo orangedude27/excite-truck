@@ -441,7 +441,7 @@ extern "C" const char sArcResourceAssertMsg[];
 extern "C" { DECL_SECTION(".sdata") extern const char sArcCurrentDir[]; }
 extern "C" { DECL_SECTION(".sdata") extern const char sArcParentDir[]; }
 extern "C" u32 fn_80116BCC(void *);
-extern "C" s32 initVfManager(u32, void *);
+extern "C" s32 initializeVfManager(u32, void *);
 extern "C" s32 VFiPFCODE_CP932_OEM2Unicode(s32, u16 *);
 extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32, u32 *);
 extern "C" s32 VFiPFCODE_CP932_isOEMMBchar(s32, s32);
@@ -8065,11 +8065,11 @@ fetch:
 
 extern "C" void fn_800B0748(void);
 /* Tail-call thunk into the VF file-system/CP932 code-page manager startup
- * initVfManager: it sets up the manager block at vfManagerBlock (its list heads,
+ * initializeVfManager: it sets up the manager block at vfManagerBlock (its list heads,
  * the OEM<->Unicode conversion callbacks and the 0x1A name records), so the
  * caller's flag and pointer arguments pass straight through the branch. */
 void fn_800B0748(void) {
-    ((void (*)(void))initVfManager)();
+    ((void (*)(void))initializeVfManager)();
 }
 
 extern "C" s32 VFiPFFILE_Cursor_AdvanceToRead(void *cursor, s32 byteCount, s32 startCluster) {
@@ -11306,9 +11306,10 @@ done:
 
 #pragma opt_strength_reduction reset
 
-extern "C" s32 initVfManager(u32 flags, void *callback) {
+extern "C" s32 initializeVfManager(u32 flags, void *callback) {
     s32 i;
-    /* Initialize the VF manager block: list heads, CP932 conversion callbacks, the 0x1A volume name records, the lock and the DSP-table setup. */
+    /* Initialize the VF manager block: its list heads, the CP932 conversion callbacks,
+     * the 0x1A volume name records, the lock and the DSP-table setup. */
     if (flags & 0x10000)
         vfManagerBlock[0x38 / 4] |= 0x10000;
     else
