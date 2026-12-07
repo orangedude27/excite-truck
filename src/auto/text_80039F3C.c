@@ -66,22 +66,28 @@ void fn_80039F68(int result) {
 }
 
 void fn_80039FC4(int arg0) {
-    struct NandErrorData {
-        char info[0x90];
-        char cmd[0xD0];
-        char data[0x80];
-    };
-    struct NandErrorData *base = (struct NandErrorData *)lbl_8037B640;
-    if (arg0 == 0) {
-        if (NANDWriteAsync(&base->info[0], &base->data[0], 0x80, fn_80039F68, &base->cmd[0]) != 0 &&
-            NANDCloseAsync(&base->info[0], fn_80039F3C, &base->cmd[0]) != 0 && lbl_8055D8D0 != 0) lbl_8055D8D0(2,0);
-    } else if (lbl_8055D8D0 != 0) lbl_8055D8D0(2,0);
+ char *base = lbl_8037B640;
+ if (arg0 == 0) {
+  if (NANDWriteAsync(base, base+0x160, 0x80, fn_80039F68, base+0x90) != 0 &&
+      NANDCloseAsync(base, fn_80039F3C, base+0x90) != 0 && lbl_8055D8D0 != 0) lbl_8055D8D0(2,0);
+ } else if (lbl_8055D8D0 != 0) lbl_8055D8D0(2,0);
 }
 
 /* NAND async step: open/create /shared2/test/dvderror.dat, or report failure via the registered callback. */
 void fn_8003A074(int result) {
     if (result == 0 || result == -6) {
         if (NANDPrivateOpenAsync(sDvderrorPath, sNandDvderrorFileInfo, 2, fn_80039FC4, sNandDvderrorCmdBlock) != 0 &&
+            sNandErrorReportCallback != 0) {
+            sNandErrorReportCallback(2, 0);
+        }
+    } else if (sNandErrorReportCallback != 0) {
+        sNandErrorReportCallback(2, 0);
+    }
+}
+
+void cbForNandCreateDir(int result) {
+    if (result == 0 || result == -6) {
+        if (NANDPrivateCreateAsync(sDvderrorPath, 0x3F, 0, fn_8003A074, sNandDvderrorCmdBlock) != 0 &&
             sNandErrorReportCallback != 0) {
             sNandErrorReportCallback(2, 0);
         }
@@ -412,7 +418,6 @@ static inline void initDvdContexts(void) {
 #pragma scheduling 750
 #pragma opt_common_subs off
 int DVDLowInit(void) {
-    #pragma scheduling on
     const char *msg = lbl_80302848;
     int result;
 
@@ -430,34 +435,8 @@ int DVDLowInit(void) {
         }
 
         if (!lbl_8055D8EC) {
-            unsigned int zero = 0;
-            DVDLowContext *base = (DVDLowContext *)lbl_8037B820;
-            unsigned int magic = 0xFEEBDAED;
-            unsigned int one = 1;
-            unsigned int id = 2;
-            base[0].callback = (void *)zero;
-            base[0].WORD_0x4 = zero;
-            base[0].inUse = zero;
-            base[0].magic = magic;
-            base[0].id = zero;
-            base[1].callback = (void *)zero;
-            base[1].WORD_0x4 = zero;
-            base[1].inUse = zero;
-            base[1].magic = magic;
-            base[1].id = one;
-            base[2].callback = (void *)zero;
-            base[2].WORD_0x4 = zero;
-            base[2].inUse = zero;
-            base[2].magic = magic;
-            base[2].id = id;
-            id = 3;
-            base[3].callback = (void *)zero;
-            base[3].WORD_0x4 = zero;
-            base[3].inUse = zero;
-            base[3].magic = magic;
-            base[3].id = id;
-            lbl_8055D8E8 = zero;
-            lbl_8055D8EC = one;
+            initDvdContexts();
+            lbl_8055D8EC = 1;
         }
     }
 
@@ -551,68 +530,69 @@ extern int IOS_IoctlvAsync(int, int, int, int, void *, void *, void *);
 extern int doTransactionCallback(int, void *);
 #pragma scheduling 750
 #pragma opt_propagation off
-int DVDLowOpenPartition(unsigned int offset, const void *ticket, unsigned int certsSize,
-                        const void *certs, void *tmd,
-                        void *callback) {
-    const char *msg = lbl_80302848;
-    unsigned char *base = lbl_8037B820;
-    unsigned int one = 1;
-    DVDLowContext *ctx;
-    IPCIOVector *ioVec;
-    int result;
-
-    if (ticket != (void *)0 && ((unsigned int)ticket % 32 != 0)) {
-        OSReport(msg + 0x338);
-        return 0;
-    }
-
-    if (certs != (void *)0 && ((unsigned int)certs % 32 != 0)) {
-        OSReport(msg + 0x370);
-        return 0;
-    }
-
-    if (tmd != (void *)0 && ((unsigned int)tmd % 32 != 0)) {
-        OSReport(msg + 0x370);
-        return 0;
-    }
-
-    lbl_8055D8E0 = one;
-    ctx = newContext(callback, one, msg);
-
-    nextCommandBuf();
-    *(unsigned char *)(lbl_8055D8FC + lbl_8055D8E4 * 32) = 0x8B;
-    *(unsigned int *)(lbl_8055D8FC + lbl_8055D8E4 * 32 + 4) = offset;
-
-    ioVec = (IPCIOVector *)(base + 0xC0);
-    ioVec[0].length = 32;
-    ioVec[0].base = lbl_8055D8FC + lbl_8055D8E4 * 32;
-    ioVec[1].base = (void *)ticket;
-    if (ticket == (void *)0) {
-        ioVec[1].length = 0;
-    } else {
-        ioVec[1].length = 0x2A4;
-    }
-    ioVec[2].base = (void *)certs;
-    if (certs == (void *)0) {
-        ioVec[2].length = 0;
-    } else {
-        ioVec[2].length = certsSize;
-    }
-    ioVec[3].base = tmd;
-    ioVec[3].length = 0x49E4;
-    ioVec[4].base = base + 0x100;
-    ioVec[4].length = 32;
-
-    result = IOS_IoctlvAsync(lbl_80558E18, 0x8B, 3, 2, ioVec,
-                             (void *)doTransactionCallback, ctx);
-
-    if (result != 0) {
-        OSReport(msg + 0x3A8, result);
-        ctx->inUse = 0;
-        return 0;
-    }
-
-    return 1;
+int DVDLowOpenPartition(unsigned int offset, const void *ticket, unsigned int certsSize, const void *certs, void *tmd, void *callback)
+{
+  const char *msg = lbl_80302848;
+  unsigned char *base = lbl_8037B820;
+  unsigned int one = 1;
+  DVDLowContext *ctx;
+  IPCIOVector *ioVec;
+  int result;
+  if ((ticket != ((void *) 0)) && ((((unsigned int) ticket) % (32 & 0xFFFFFFFF)) != 0))
+  {
+    OSReport(msg + 0x338);
+    return 0;
+  }
+  if ((certs != ((void *) 0)) && ((((unsigned int) certs) % 32) != 0))
+  {
+    OSReport(msg + 0x370);
+    return 0;
+  }
+  if ((tmd != ((void *) 0)) && ((((unsigned int) tmd) % 32) != 0))
+  {
+    OSReport(msg + 0x370);
+    return 0;
+  }
+  lbl_8055D8E0 = one;
+  ctx = newContext(callback, one, msg);
+  nextCommandBuf();
+  *((unsigned char *) (lbl_8055D8FC + (lbl_8055D8E4 * 32))) = 0x8B;
+  *((unsigned int *) ((lbl_8055D8FC + (lbl_8055D8E4 * 32)) + 4)) = offset;
+  ioVec = (IPCIOVector *) (base + 0xC0);
+  ioVec[0].base = lbl_8055D8FC + (lbl_8055D8E4 * 32);
+  ioVec[0].length = 32;
+  ioVec[1].base = (void *) ticket;
+  if (ticket == ((void *) 0))
+  {
+    ioVec[1].length = 0;
+  }
+  else
+  {
+    ioVec[1].length = 0x2A4;
+  }
+  ioVec = (IPCIOVector *) (base + 0xC0);
+  ioVec[2].base = (void *) certs;
+  if (certs == ((void *) 0))
+  {
+    ioVec[2].length = 0;
+  }
+  else
+  {
+    ioVec[2].length = certsSize;
+  }
+  ioVec = (IPCIOVector *) (base + 0xC0);
+  ioVec[3].base = tmd;
+  ioVec[3].length = 0x49E4;
+  ioVec[4].base = base + 0x100;
+  ioVec[4].length = 32;
+  result = IOS_IoctlvAsync(lbl_80558E18, 0x8B, 3, 2, ioVec, (void *) doTransactionCallback, ctx);
+  if (result != 0)
+  {
+    OSReport(msg + 0x3A8, result);
+    ctx->inUse = 0;
+    return 0;
+  }
+  return 1;
 }
 #pragma opt_propagation reset
 extern unsigned int lbl_8055D8E4, lbl_8055D8E8;
@@ -893,38 +873,37 @@ int fn_8003B508(int arg0, int arg1, int arg2)
   const char *msg = lbl_80302848;
   unsigned char *base = lbl_8037B820;
   int slot = lbl_8055D8E8;
+  int offset = slot * 0x20;
   unsigned char *entry;
   unsigned char *callbackEntry;
   unsigned int one = 1;
-  unsigned int flag;
+  unsigned int flag = (lbl_8037B820 + offset)[8];
   int index;
   int result;
+  unsigned int temp;
+  lbl_8055D8E0 = one;
+  temp = ((-flag) | flag) >> 31;
+  if (temp == 1U)
   {
-    int offset = slot * 0x20;
-    flag = (base + offset)[8];
-    lbl_8055D8E0 = one;
-    if ((((-flag) | flag) >> 31) == 1U)
+    OSReport(msg + 0x218, slot);
+    OSReport(msg + 0x250);
+    for (;;)
     {
-      OSReport(msg + 0x218, slot);
-      OSReport(msg + 0x250);
-      for (;;)
-      {
-      }
-
     }
-    if (((*((unsigned int *) ((base + offset) + 0xC))) + 0x01150000U) != 0xDAEDU)
-    {
-      OSReport(msg + 0x280);
-      for (;;)
-      {
-      }
 
-    }
-    ((unsigned int *) base)[slot * 8] = arg2;
-    index = slot + 1;
-    *((unsigned int *) ((base + offset) + 4)) = one;
-    (base + offset)[8] = one;
   }
+  if (((*((unsigned int *) ((lbl_8037B820 + offset) + 0xC))) + 0x01150000U) != 0xDAEDU)
+  {
+    OSReport(msg + 0x280);
+    for (;;)
+    {
+    }
+
+  }
+  ((unsigned int *) lbl_8037B820)[slot * 8] = arg2;
+  index = slot + 1;
+  *((unsigned int *) ((lbl_8037B820 + offset) + 4)) = one;
+  (lbl_8037B820 + offset)[8] = one;
   lbl_8055D8E8 = index;
   if (index >= 4)
   {
@@ -959,13 +938,14 @@ int fn_8003B69C(int arg0, void *arg1)
   unsigned char *base = lbl_8037B820;
   unsigned int slot = lbl_8055D8E8;
   int offset = slot * 0x20;
-  unsigned char *entry = base + offset;
+  unsigned char *entry = lbl_8037B820 + offset;
   unsigned char *callbackEntry;
   unsigned int one = 1;
   unsigned int flag = entry[8];
   int next;
   int index;
   int result;
+  unsigned int offset2 = slot * 0x20;
   lbl_8055D8E0 = one;
   if ((((-flag) | flag) >> 31) == 1U)
   {
@@ -987,7 +967,7 @@ int fn_8003B69C(int arg0, void *arg1)
     }
 
   }
-  ((unsigned int *) base)[slot * 8] = (unsigned int) arg1;
+  ((unsigned int *) lbl_8037B820)[slot * 8] = (unsigned int) arg1;
   new_var2 = &entry;
   *((unsigned int *) ((*new_var2) + 4)) = one;
   entry[8] = one;
@@ -996,9 +976,6 @@ int fn_8003B69C(int arg0, void *arg1)
   if (next >= 4)
   {
     lbl_8055D8E8 = 0;
-    if (1)
-    {
-    }
   }
   callbackEntry = ((unsigned char *) lbl_8037B820) + (slot * 0x20);
   index = lbl_8055D8E4 + 1;
@@ -1216,56 +1193,67 @@ unsigned int DVDLowUnmaskStatusInterrupts(void) { return 1; }
 unsigned int DVDLowMaskCoverInterrupt(void) { return 1; }
 
 #pragma scheduling on
-int fn_8003BCDC(void *arg0) {
-    const char *msg = lbl_80302848;
-    int index = lbl_8055D8E4 + 1;
-    DVDLowContext *ctx;
-    DVDLowContext *base;
-    unsigned int busy;
-    int slot;
-    unsigned char *callbackEntry;
-    unsigned int one;
-    int next;
-    int result;
+int fn_8003BCDC(void *arg0)
+{
+  const char *msg = lbl_80302848;
+  int index = lbl_8055D8E4 + 1;
+  DVDLowContext *ctx;
+  DVDLowContext *base;
+  unsigned int busy;
+  int slot;
+  unsigned char *callbackEntry;
+  unsigned int one;
+  int next;
+  
+  lbl_8055D8E4 = index;
+  if (index >= 4)
+  {
+    index = 0;
+    lbl_8055D8E4 = 0;
+  }
+  lbl_8055D8FC[index * 0x20] = 0x86;
+  one = 1;
+  lbl_8055D8E0 = one;
+  base = (DVDLowContext *) lbl_8037B820;
+  slot = lbl_8055D8E8;
+  ctx = &base[slot];
+  busy = ctx->inUse;
+  if ((((0U - busy) | busy) >> 31) == 1)
+  {
+    OSReport(msg + 0x218);
+    OSReport(msg + 0x250);
+    for (;;)
+    {
+    }
 
-    lbl_8055D8E4 = index;
-    if (index >= 4) {
-        index = 0;
-        lbl_8055D8E4 = 0;
+  }
+  if ((((0, ctx->magic)) + 0x01150000U) != 0xDAEDU)
+  {
+    OSReport(msg + 0x280);
+    for (;;)
+    {
     }
-    lbl_8055D8FC[index * 0x20] = 0x86;
-    one = 1;
-    lbl_8055D8E0 = one;
-    base = (DVDLowContext *)lbl_8037B820;
-    slot = lbl_8055D8E8;
-    ctx = &base[slot];
-    busy = ctx->inUse;
-    if (((busy | (0U - busy)) >> 31) == 1) {
-        OSReport(msg + 0x218);
-        OSReport(msg + 0x250);
-        for (;;) {}
-    }
-    if ((ctx->magic + 0x01150000U) != 0xDAEDU) {
-        OSReport(msg + 0x280);
-        for (;;) {}
-    }
-    ((unsigned int *)base)[slot * 8] = (unsigned int)arg0;
-    ctx->WORD_0x4 = one;
-    ctx->inUse = one;
-    next = slot + 1;
-    lbl_8055D8E8 = next;
-    if (next >= 4) {
-        next = 0;
-        lbl_8055D8E8 = 0;
-    }
-    callbackEntry = (unsigned char *)lbl_8037B820 + slot * 0x20;
-    result = IOS_IoctlAsync(lbl_80558E18, 0x86, lbl_8055D8FC + lbl_8055D8E4 * 0x20, 0x20, 0, 0, (void (*)(int, void *))doTransactionCallback, callbackEntry);
-    if (result != 0) {
-        OSReport(msg + 0xB74, result);
-        callbackEntry[8] = 0;
-        return 0;
-    }
-    return 1;
+
+  }
+  ((unsigned int *) base)[slot * 8] = (unsigned int) arg0;
+  ctx->WORD_0x4 = one;
+  ctx->inUse = one;
+  next = slot + 1;
+  lbl_8055D8E8 = next;
+  if (next >= 4)
+  {
+    next = 0;
+    lbl_8055D8E8 = 0;
+  }
+  callbackEntry = ((unsigned char *) lbl_8037B820) + (slot * 0x20);
+  next = IOS_IoctlAsync(lbl_80558E18, 0x86, lbl_8055D8FC + (lbl_8055D8E4 * 0x20), 0x20, 0, 0, (void (*)(int, void *)) doTransactionCallback, callbackEntry);
+  if (next != 0)
+  {
+    OSReport(msg + 0xB74, next);
+    callbackEntry[8] = 0;
+    return 0;
+  }
+  return 1;
 }
 #pragma scheduling reset
 // Default alarm-test predicate: always answers "false" (0).  __DVDTestAlarm
