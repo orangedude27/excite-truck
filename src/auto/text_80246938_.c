@@ -612,7 +612,7 @@ s32 fn_80246AE8(void) {
     lbl_8055F25C = KERNEL_GetTimeMs();
     frame.text.vtable = (s32)lbl_80343780;
     frame.text.unk14 = 0;
-    textPtr = &frame.text;
+    textPtr = &frame.text; /* 603 */
     frame.text.artSet = ArtSetGet(lbl_80343970);
     lbl_80498908[0] = 0;
     frame.menu.entries[0].type = 5;
@@ -642,7 +642,6 @@ s32 fn_80246AE8(void) {
     fn_80235380(frame.text.artSet);
     return 1;
 }
-#pragma pop
 
 /* The attract/demo main loop, which fn_8023B640 runs when the game comes up in
  * demo main mode: it turns the music on, puts the "uisingle" movie on screen and
