@@ -2486,7 +2486,7 @@ void gxApplyViewXform(void)
     {
       case 2:
       case 3:
-        buildLookAtFrame(&rel, &((Xform_802D1C04 *)sViewTo_802D18E8)->t, &((Xform_802D1C04 *)sViewFrom_802D18E8)->t);
+        buildLookAtFrame(&rel, &((GXXform *)sViewTo_802D18E8)->t, &((GXXform *)sViewFrom_802D18E8)->t);
         *(double *)&relInv.r.m[0] = *(double *)&rel.r.m[0];
         *(int *)&relInv.r.m[2] = *(int *)&rel.r.m[2];
         *(double *)&relInv.r.m[3] = *(double *)&rel.r.m[3];
