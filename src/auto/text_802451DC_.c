@@ -163,93 +163,69 @@ void fn_802452E4(struct MenuTextContext *context) {
 #pragma use_lmw_stmw off
 #pragma opt_unroll_loops off
 extern void *memset(void *, int, unsigned int);
-int fn_80245360(int *a, struct Menu *b)
+#pragma scheduling 603
+#pragma cplusplus on
+extern "C" int fn_80214D50(int);
+extern "C" int fn_80245360(int *a, struct Menu *b)
 {
   int sp8;
   char obj[0x30];
   char text[0x200];
-  int buf[128];
   char *s;
   float y;
   int selected = b->selected;
-  register float temp_f16 = lbl_80563840;
-  register float temp_f17 = lbl_80563834;
-  register float temp_f18 = lbl_80563850;
-  register float temp_f19 = lbl_80563854;
-  register float temp_f20 = lbl_8056384C;
-  register float temp_f21 = lbl_8056385C;
-  register double temp_f22 = lbl_80563880;
-  register float temp_f23 = lbl_80563864;
-  register float temp_f24 = lbl_80563838;
-  register float temp_f25 = lbl_80563870;
-  register float temp_f26 = lbl_8056386C;
-  register float temp_f27 = lbl_80563868;
-  register float temp_f28 = lbl_80563844;
-  register float temp_f29 = lbl_8056387C;
-  register float temp_f30 = lbl_80563878;
+
   for (;;)
   {
-    float h;
     float w;
-    register float temp_f31 = lbl_80563874;
-    float fw;
-    float fh;
+    float h;
     float x0;
     float x1;
+    float fx;
+    float fy;
     char *desc;
     DrawList_beginFrame();
     DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
     HomeMenu_applySavedFade(2);
     fn_80230B5C(obj);
     DrawList_loadMatrix(obj);
-    setCameraProjection(lbl_80563834, lbl_80563838, lbl_8056383C);
-    w = (float) (screenWidthPx + 1);
-    h = (float) (screenHeightPx + 1);
-    fw = (float) screenWidthPx;
-    temp_f22 = temp_f22;
-    x0 = ((temp_f16 * fw) * temp_f28) - temp_f17;
-    fh = (float) screenHeightPx;
-    x1 = temp_f17 + (fh * temp_f28);
+    setCameraProjection(1.0f, 1000.0f, 1.4399f);
+    w = (float)(screenWidthPx + 1);
+    h = (float)(screenHeightPx + 1);
+    x0 = (-1.0f * (float)screenWidthPx) / 2.0f - 1.0f;
+    x1 = 1.0f + (float)screenHeightPx / 2.0f;
     if (a[1] != 0)
     {
-      gxDrawPicture(a[1], x0, x1, lbl_80563830, w, h, 0);
+      gxDrawPicture(a[1], x0, x1, 0.0f, w, h, 0);
     }
     else
     {
       fn_802C92D0();
-      drawSolidScreenQuad(0, 0, (int) w, (int) h, 0xFF000000);
+      drawSolidScreenQuad(0, 0, (int)w, (int)h, 0xFF000000);
       fn_802C92D8();
     }
     s = b->title;
     desc = b->desc;
-    y = lbl_80563848;
+    y = 145.0f;
     if (strlen(s) != 0)
     {
-      drawTextLine(s, a[3], 0xFF000000, 12, temp_f20 + ((float *) a)[5], y - temp_f20, lbl_80563834, lbl_80563830, lbl_80563834);
-      drawTextLine(s, a[3], -1, 12, ((float *) a)[5], y, lbl_80563834, lbl_80563830, lbl_80563834);
+      drawTextLine(s, a[3], 0xFF000000, 12, 2.0f + ((float *)a)[5], y - 2.0f, 1.0f, 0.0f, 1.0f);
+      drawTextLine(s, a[3], -1, 12, ((float *)a)[5], y, 1.0f, 0.0f, 1.0f);
     }
-    y -= temp_f18;
+    y -= 40.0f;
     strcpy(text, desc);
     s = text;
     while (strlen(s) != 0)
     {
+      char buf[0x200] = {0};
       char *last_space;
       char *p_buf;
       unsigned int j;
-      signed char save;
-      {
-        int *bp = buf;
-        int k = 128;
-        do
-        {
-          *(bp++) = 0;
-        }
-        while ((--k) != 0);
-      }
+      char save;
       last_space = 0;
-      p_buf = (char *) buf;
+      p_buf = buf;
       j = 0;
-      while ((j < strlen(s)) && (getTextWidth(a[3], (char *) buf, lbl_80563834) < temp_f19))
+      while ((j < strlen(s)) && (getTextWidth(a[3], buf, 1.0f) < 480.0f))
       {
         char ch = s[j];
         char *curr = &s[j];
@@ -257,8 +233,7 @@ int fn_80245360(int *a, struct Menu *b)
         {
           last_space = curr;
         }
-        else
-          if (ch == '^')
+        else if (ch == '^')
         {
           *curr = ' ';
         }
@@ -272,7 +247,8 @@ int fn_80245360(int *a, struct Menu *b)
       {
         if (last_space == 0)
         {
-          last_space = &s[j]; save = s[j];
+          last_space = &s[j];
+          save = s[j];
         }
         *last_space = 0;
       }
@@ -280,53 +256,55 @@ int fn_80245360(int *a, struct Menu *b)
       {
         last_space = (&s[j]) - 1;
       }
-      drawTextLine(s, a[3], 0xFF000000, 12, temp_f20 + ((float *) a)[5], y - temp_f20, lbl_80563858, lbl_80563830, lbl_80563834);
-      drawTextLine(s, a[3], -1, 12, ((float *) a)[5], y, lbl_80563858, lbl_80563830, lbl_80563834);
+      drawTextLine(s, a[3], 0xFF000000, 12, 2.0f + ((float *)a)[5], y - 2.0f, 0.9f, 0.0f, 1.0f);
+      drawTextLine(s, a[3], -1, 12, ((float *)a)[5], y, 0.9f, 0.0f, 1.0f);
       if (save == 0)
       {
         s = last_space + 1;
       }
       else
       {
-        *last_space = save; s = last_space;
+        *last_space = save;
+        s = last_space;
       }
-      y -= temp_f21;
+      y -= 20.0f;
     }
 
-    y = lbl_80563860;
+    y = -70.0f;
     {
       void *item_ptr = b;
       int i = 0;
       while (i < b->count)
       {
-        float wave = (float) sin((temp_f23 * ((float) KERNEL_GetTimeMs())) / temp_f24);
-        float alpha = temp_f27 * (temp_f26 + (temp_f25 * wave));
-        char *name = *((char **) (((char *) item_ptr) + 0x18));
+        float wave = (float)sin((3.0f * (float)KERNEL_GetTimeMs()) / 1000.0f);
+        float alpha = 255.0f * (0.75f + (0.25f * wave));
         int color;
-        drawTextLine(name, a[3], 0xFF000000, 12, temp_f20 + ((float *) a)[5], y - temp_f20, lbl_80563834, lbl_80563830, lbl_80563834);
+        drawTextLine(*((char **)(((char *)item_ptr) + 0x18)), a[3], 0xFF000000, 12, 2.0f + ((float *)a)[5], y - 2.0f, 1.0f, 0.0f, 1.0f);
         if (selected == i)
         {
-          color = (((int) alpha) << 24) | 0x00FFD03F;
+          color = (((int)alpha) << 24) | 0x00FFD03F;
         }
         else
         {
-          color = (char) 0xC8646464;
+          color = 0xC8646464;
         }
-        drawTextLine(name, a[3], color, 12, ((float *) a)[5], y, lbl_80563834, lbl_80563830, lbl_80563834);
-        y -= temp_f21;
-        item_ptr = ((char *) item_ptr) + 8;
+        drawTextLine(*((char **)(((char *)item_ptr) + 0x18)), a[3], color, 12, ((float *)a)[5], y, 1.0f, 0.0f, 1.0f);
+        y -= 20.0f;
+        item_ptr = ((char *)item_ptr) + 8;
         i++;
       }
-
     }
+    fx = 155.0f;
+    fy = -140.0f;
     if (a[2] != 0)
     {
-      gxDrawPictureAt(a[2], 0, temp_f29 + (temp_f30 + (temp_f28 * getTextWidth(a[4], &lbl_8055BE50, lbl_80563834))), temp_f23 + temp_f31, lbl_80563830);
-      fn_802337A0(a[4], -1, 9, &lbl_8055BE58, &lbl_8055BE50, temp_f30, temp_f31, lbl_80563830, lbl_80563844, lbl_80563834);
+      char *accept = &lbl_8055BE50;
+      gxDrawPictureAt(a[2], 0, 4.0f + (fx + (0.5f * getTextWidth(a[4], accept, 1.0f))), 3.0f + fy, 0.0f);
+      fn_802337A0(a[4], -1, 9, &lbl_8055BE58, accept, fx, fy, 0.0f, 0.5f, 1.0f);
     }
     else
     {
-      fn_802337A0(a[4], -1, 12, lbl_80343080, &lbl_8055BE5C, temp_f30, temp_f31, lbl_80563830, lbl_80563844, lbl_80563834);
+      fn_802337A0(a[4], -1, 12, lbl_80343080, &lbl_8055BE5C, fx, fy, 0.0f, 0.5f, 1.0f);
     }
     DrawList_drawLetterboxBars(1);
     DrawList_shutdown();
@@ -334,30 +312,28 @@ int fn_80245360(int *a, struct Menu *b)
     fn_80129AFC();
     if (isInputPending())
     {
-      switch ((unsigned short) readLatestKey())
+      switch ((unsigned short)readLatestKey())
       {
         case 0x126:
           if (selected > 0)
-        {
-          fn_80214D50(0);
-          selected--;
-        }
+          {
+            fn_80214D50(0);
+            selected--;
+          }
           break;
 
         case 0x128:
           if ((selected + 1) < b->count)
-        {
-          fn_80214D50(0);
-          selected++;
-        }
+          {
+            fn_80214D50(0);
+            selected++;
+          }
           break;
 
         case 0xd:
           fn_80214D50(2);
-          return *((int *) ((((char *) b) + 0x1C) + (selected * 8)));
-
+          return *((int *)((((char *)b) + 0x1C) + (selected * 8)));
       }
-
     }
     {
       int (*callback)(int *) = b->callback;
@@ -372,99 +348,148 @@ int fn_80245360(int *a, struct Menu *b)
     }
     KERNEL_WaitMilliseconds(5);
   }
-
 }
-#pragma pop
-
-#pragma push
-#pragma processor 750
-#pragma use_lmw_stmw off
+#pragma cplusplus reset
 extern double fabs(double);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma opt_unroll_loops off
+#pragma unroll off
 extern double __fabs(double);
-#pragma scheduling invalid_target
-void fn_8024590C(int *a, int *b) {
-    char obj[0x30];
-    char tail[0x40];
-    struct { int a, b; } buf[64];
-    char text[0x1FC];
-    int i, j, n, save;
-    char *s, *split, *p, *line;
-    float step, shadow, limit, y, h, w, f, x1, x0;
-    DrawList_beginFrame();
-    DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
-    HomeMenu_applySavedFade(2);
-    fn_80230B5C(obj);
-    DrawList_loadMatrix(obj);
-    setCameraProjection(lbl_80563834, lbl_80563838, lbl_8056383C);
-    w = (float)(screenWidthPx + 1);
-    h = (float)(screenHeightPx + 1);
-    x0 = lbl_80563840 * (float)screenWidthPx * lbl_80563844 - lbl_80563834;
-    x1 = lbl_80563834 + (float)screenHeightPx * lbl_80563844;
-    if (a[1] != 0) {
-        gxDrawPicture(a[1], x0, x1, lbl_80563830, w, h, 0);
-    } else {
-        fn_802C92D0();
-        drawSolidScreenQuad(0, 0, (int)w, (int)h, 0xFF000000);
-        fn_802C92D8();
+void fn_8024590C(int *a, int *b)
+{
+  char obj[0x30];
+  char tail[0x40];
+  struct 
+  {
+    int a;
+    int b;
+  } buf[64];
+  char text[0x1FC];
+  int i;
+  int j;
+  char save;
+  char *s;
+  char *split;
+  char *p;
+  char *line;
+  float step;
+  float shadow;
+  float limit;
+  float h;
+  float w;
+  float y;
+  float f;
+  float x1;
+  float x0;
+  DrawList_beginFrame();
+  DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
+  HomeMenu_applySavedFade(2);
+  fn_80230B5C(obj);
+  DrawList_loadMatrix(obj);
+  setCameraProjection(lbl_80563834, lbl_80563838, lbl_8056383C);
+  w = (float) (screenWidthPx + 1);
+  h = (float) (screenHeightPx + 1);
+  x0 = lbl_80563840 * ((float) screenWidthPx);
+  x0 = (x0 * lbl_80563844) - lbl_80563834;
+  x1 = lbl_80563834 + (((float) screenHeightPx) * lbl_80563844);
+  if (a[1] != 0)
+  {
+    gxDrawPicture(a[1], x0, x1, lbl_80563830, w, h, 0);
+  }
+  else
+  {
+    fn_802C92D0();
+    drawSolidScreenQuad(0, 0, (int) w, (int) h, 0xFF000000);
+    fn_802C92D8();
+  }
+  s = (char *) b[0];
+  split = (char *) b[1];
+  y = lbl_80563848;
+  if (strlen(s) != 0)
+  {
+    drawTextLine(s, a[3], 0xFF000000, 12, lbl_8056384C + ((float *) a)[5], y - lbl_8056384C, lbl_80563834, lbl_80563830, lbl_80563834);
+    drawTextLine(s, a[3], -1, 12, ((float *) a)[5], y, lbl_80563834, lbl_80563830, lbl_80563834);
+  }
+  y -= lbl_80563850;
+  strcpy(text, split);
+  limit = lbl_80563854;
+  shadow = lbl_8056384C;
+  step = lbl_8056385C;
+  line = text;
+  while (strlen(line) != 0)
+  {
+    {
+      volatile int *vp = (volatile int *) buf;
+      for (i = 0; (i + 1) <= 0x80; i++)
+      {
+        vp[i] = 0;
+      }
+
     }
-    s = (char *)b[0];
-    split = (char *)b[1];
-    y = lbl_80563848;
-    if (strlen(s) != 0) {
-        drawTextLine(s, a[3], 0xFF000000, 12, lbl_8056384C + ((float *)a)[5], y - lbl_8056384C, lbl_80563834, lbl_80563830, lbl_80563834);
-        drawTextLine(s, a[3], -1, 12, ((float *)a)[5], y, lbl_80563834, lbl_80563830, lbl_80563834);
-    }
-    y -= lbl_80563850;
-    strcpy(text, split);
-    limit = lbl_80563854;
-    shadow = lbl_8056384C;
-    step = lbl_8056385C;
-    line = text;
-    while (strlen(line) != 0) {
+    j = 0;
+    split = 0;
+    do
+    {
+      p = line + j;
+      if ((*p) == 32)
+      {
+        split = p;
+      }
+      else
+        if (((*p) & 0xFFFF) == 94)
+      {
+        if (1)
         {
-            volatile int *vp = (volatile int *)buf;
-            for (i = 0; i < 0x80; i++) vp[i] = 0;
+          *p = 32;
         }
-        split = 0;
-        j = 0;
-        do {
-            p = line + j;
-            if (*p == 32) split = p;
-            else if (*p == 94) *p = 32;
-            ((char *)buf)[j] = *p;
-            j++;
-            ((char *)buf)[j] = 0;
-        } while ((unsigned)j < strlen(line) && getTextWidth(a[3], (char *)buf, lbl_80563834) < limit);
-        save = 0;
-        if ((unsigned)j != strlen(line)) {
-            if (split == 0) {
-                split = line + j;
-                save = *split;
-            }
-            *split = 0;
-        } else {
-            split = line + j - 1;
-        }
-        drawTextLine(line, a[3], 0xFF000000, 12, shadow + ((float *)a)[5], y - shadow, lbl_80563858, lbl_80563830, lbl_80563834);
-        drawTextLine(line, a[3], -1, 12, ((float *)a)[5], y, lbl_80563858, lbl_80563830, lbl_80563834);
-        if (save == 0) line = split + 1;
-        else { *split = save; line = split; }
-        y -= step;
+      }
+      ((char *) buf)[j] = *p;
+      j++;
+      ((char *) buf)[j] = 0;
     }
-    f = ((float *)b)[2];
-    if (!((float)__fabs(f) <= lbl_80558DC4[0])) {
-        strcpy(tail, &lbl_8055BE60);
-        n = (int)(lbl_80563888 * f);
-        for (i = 0; i < n; i++) fn_80028E00(tail, &lbl_8055BE64);
-        fn_802335F0(tail, a[4], lbl_8056388C, lbl_80563890);
+    while ((((unsigned) j) < strlen(line)) && (getTextWidth(a[3], (char *) buf, lbl_80563834) < limit));
+    save = 0;
+    if (((unsigned) j) != strlen(line))
+    {
+      if (split == 0)
+      {
+        split = line + j;
+        save = *split;
+      }
+      *split = 0;
     }
-    DrawList_drawLetterboxBars(1);
-    DrawList_shutdown();
-    fn_802C2B48();
+    else
+    {
+      split = (line + j) - 1;
+    }
+    drawTextLine(line, a[3], 0xFF000000, 12, shadow + ((float *) a)[5], y - shadow, lbl_80563858, lbl_80563830, lbl_80563834);
+    drawTextLine(line, a[3], -1, 12, ((float *) a)[5], y, lbl_80563858, lbl_80563830, lbl_80563834);
+    if (save == 0)
+    {
+      line = split + 1;
+    }
+    else
+    {
+      *split = save; line = split;
+    }
+    y -= step;
+  }
+
+  f = ((float *) b)[2];
+  if (!(((float) __fabs(f)) <= lbl_80558DC4[0]))
+  {
+    strcpy(tail, &lbl_8055BE60);
+    for (i = 0; i < ((int) (lbl_80563888 * f)); i++)
+    {
+      fn_80028E00(tail, &lbl_8055BE64);
+    }
+
+    fn_802335F0(tail, a[4], lbl_8056388C, lbl_80563890);
+  }
+  DrawList_drawLetterboxBars(1);
+  DrawList_shutdown();
+  fn_802C2B48();
 }
 
 extern int fn_8012C33C(void *, void *);
@@ -517,9 +542,9 @@ extern "C" void fn_80245D2C(void *object) {
 extern "C" void fn_80245D74(void *arg0, void *arg1) {
     struct State {
         void *p1C;
+        unsigned int pad2C;
         unsigned pad20;
         unsigned int pad24;
-        unsigned int pad2C;
         int pad28;
         unsigned int i30;
         unsigned char c34;
@@ -549,8 +574,11 @@ extern "C" void fn_80245D74(void *arg0, void *arg1) {
     long len1;
     unsigned long len2;
     int *s;
-    register int *d;
-    if (*(unsigned char *)((char *)a0 + 0x1D) == 0) {
+    int *d;
+    register unsigned char temp;
+    int temp2;
+    temp = *(unsigned char *)((char *)a0 + 0x1D);
+    if (temp == 0) {
         ((struct Dummy *)((char *)a0 + 4))->f2();
         return;
     }
@@ -574,11 +602,12 @@ extern "C" void fn_80245D74(void *arg0, void *arg1) {
             ((struct Pair8 *)frame.buf)[i].b = 0;
         }
     }
-    frame.state.c34 = 1;
+    temp2 = ((int *)a1)[2];
     frame.state.p1C = (void *)lbl_80343148;
+    frame.state.c34 = 1;
     frame.state.i30 = 0;
     frame.state.c35 = 1;
-    if (((int *)a1)[2]) {
+    if (temp2) {
         frame.state.c35 = 0;
     }
     frame.cfg[1] = 5;
@@ -649,15 +678,15 @@ extern "C" void fn_80245D74(void *arg0, void *arg1) {
     frame.cfg[61] = (unsigned int)lbl_80498890[1];
     frame.cfg[62] = (unsigned int)lbl_80498890[2];
     frame.cfg[63] = (unsigned int)lbl_80498890[3];
-    frame.args[0] = (unsigned int)lbl_802FA364[0];
     frame.cfg[64] = (unsigned int)lbl_80498890[4];
+    frame.args[0] = (unsigned int)lbl_802FA364[0];
     frame.args[1] = (unsigned int)lbl_802FA364[1];
     frame.args[2] = (unsigned int)lbl_802FA364[2];
     frame.args[3] = (unsigned int)lbl_802FA364[3];
     frame.args[4] = (unsigned int)lbl_802FA364[4];
     {
         int id = ((int *)a1)[2];
-        frame.args[0] = id ? (unsigned int)id : (unsigned int)(base + 0xCC);
+        frame.args[0] = (int)id ? (unsigned int)id : (unsigned int)(base + 0xCC);
     }
     frame.args[1] = (unsigned int)&frame.cfg[0];
     fn_80216CA8();
