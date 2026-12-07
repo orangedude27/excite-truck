@@ -7457,20 +7457,13 @@ extern "C" void fn_80224DDC(void *arg0, f32 x, f32 y, f32 z) {
     f32 result[11];
     f32 scaled[3];
     *(u8 *)((u8 *)arg0 + 0x299) = 1;
-    void *tmp = pushIdentityUIContext();
-    f32 c = lbl_805634F8;
-    f32 *ps = scaled;
-    *(void **)((u8 *)arg0 + 0x29C) = tmp;
-    f32 *pr = result;
-    f32 sx = c * x;
-    f32 sy = c * y;
-    f32 sz = c * z;
-    ps[0] = sx;
-    ps[1] = sy;
-    ps[2] = sz;
+    *(void **)((u8 *)arg0 + 0x29C) = pushIdentityUIContext();
+    scaled[0] = 0.017453292f * x;
+    scaled[1] = 0.017453292f * y;
+    scaled[2] = 0.017453292f * z;
     void *handle = *(void **)((u8 *)arg0 + 0x29C);
-    ((void (*)(void *, void *, f32, f32))fn_80015A20)(pr, ps, sx, sy);
-    mat33Mul(handle, pr, handle);
+    ((void (*)(void *, void *, f32, f32))fn_80015A20)(&result[0], &scaled[0], scaled[0], scaled[1]);
+    mat33Mul(handle, &result[0], handle);
 }
 #pragma scheduling invalid_target
 extern "C" f32 lbl_80563544;
