@@ -3002,8 +3002,11 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
         }
     };
     u8 *strings = lbl_8032D358;
-    u8 *self = (u8 *)arg0;
+    u8 *m3;
+    u8 *m2;
+    u8 *m1;
     Entry *entry = (Entry *)arg1;
+    u8 *self = (u8 *)arg0;
     f32 mtx[12];
     *(s32 *)(self + 0x20) = RegisterTextureByName(strings + 0xB28, 0);
     *(const char **)(self + 0xD0) = entry->m8();
@@ -3025,12 +3028,102 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
         *(f32 *)(self + 0x1C) = entry->m28(strings + 0xBC4, 2.0f);
     }
     if (lbl_8055E258++ == 0) {
-        u8 *m1 = strings + 0xBD0;
-        u8 *m2 = strings + 0xBE0;
-        u8 *m3 = strings + 0xBF0;
-        Helper::overrideTex(m1, &lbl_80559FA8);
-        Helper::overrideTex(m2, &lbl_80559FA8);
-        Helper::overrideTex(m3, &lbl_80559FA8);
+        m1 = strings + 0xBD0;
+        m2 = strings + 0xBE0;
+        m3 = strings + 0xBF0;
+        {
+            const u8 *tex = &lbl_80559FA8;
+            void *res = fn_802C6B44(m1);
+            u8 ov[0x2C];
+            s32 i;
+            memset(ov, 0, 0x2C);
+            {
+                s32 n_ = 0x10;
+                u8 *dp_ = ov + 0x14;
+                while ((s8)(*dp_++ = *tex++) != 0) {
+                    if (--n_ <= 0) {
+                        dp_[-1] = 0;
+                        break;
+                    }
+                }
+            }
+            *(s32 *)(ov + 0x10) = 1;
+            for (i = 0; i < *(s32 *)res; i++) {
+                const u8 *sp_ = ResourceEntry_GetName(*(u8 **)((u8 *)res + 4) + i * 0x10);
+                s32 n_ = 0x10;
+                u8 *dp_ = ov;
+                while ((s8)(*dp_++ = *sp_++) != 0) {
+                    if (--n_ <= 0) {
+                        dp_[-1] = 0;
+                        break;
+                    }
+                }
+                mrModelRegisterNameOverrides(ov, 1);
+            }
+            MRModel_ReleaseResource(res);
+        }
+        {
+            const u8 *tex = &lbl_80559FA8;
+            void *res = fn_802C6B44(m2);
+            u8 ov[0x2C];
+            s32 i;
+            memset(ov, 0, 0x2C);
+            {
+                s32 n_ = 0x10;
+                u8 *dp_ = ov + 0x14;
+                while ((s8)(*dp_++ = *tex++) != 0) {
+                    if (--n_ <= 0) {
+                        dp_[-1] = 0;
+                        break;
+                    }
+                }
+            }
+            *(s32 *)(ov + 0x10) = 1;
+            for (i = 0; i < *(s32 *)res; i++) {
+                const u8 *sp_ = ResourceEntry_GetName(*(u8 **)((u8 *)res + 4) + i * 0x10);
+                s32 n_ = 0x10;
+                u8 *dp_ = ov;
+                while ((s8)(*dp_++ = *sp_++) != 0) {
+                    if (--n_ <= 0) {
+                        dp_[-1] = 0;
+                        break;
+                    }
+                }
+                mrModelRegisterNameOverrides(ov, 1);
+            }
+            MRModel_ReleaseResource(res);
+        }
+        {
+            const u8 *tex = &lbl_80559FA8;
+            void *res = fn_802C6B44(m3);
+            u8 ov[0x2C];
+            s32 i;
+            memset(ov, 0, 0x2C);
+            {
+                s32 n_ = 0x10;
+                u8 *dp_ = ov + 0x14;
+                while ((s8)(*dp_++ = *tex++) != 0) {
+                    if (--n_ <= 0) {
+                        dp_[-1] = 0;
+                        break;
+                    }
+                }
+            }
+            *(s32 *)(ov + 0x10) = 1;
+            for (i = 0; i < *(s32 *)res; i++) {
+                const u8 *sp_ = ResourceEntry_GetName(*(u8 **)((u8 *)res + 4) + i * 0x10);
+                s32 n_ = 0x10;
+                u8 *dp_ = ov;
+                while ((s8)(*dp_++ = *sp_++) != 0) {
+                    if (--n_ <= 0) {
+                        dp_[-1] = 0;
+                        break;
+                    }
+                }
+                mrModelRegisterNameOverrides(ov, 1);
+            }
+            MRModel_ReleaseResource(res);
+        }
         lbl_8055E254 = fn_802C6FC0(m2, 1, 0);
         lbl_80559ED0 = fn_802C6FC0(m1, 0, 0);
         lbl_80559ECC = fn_802C6FC0(m3, 0, 0);
@@ -3124,10 +3217,12 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
                     u8 *node = trackRes.node;
                     f32 t = trackRes.t;
                     u8 *next = *(u8 **)(node + 0x14);
-                    f32 dx = *(f32 *)(next + 8) - *(f32 *)(node + 8);
-                    f32 dy = *(f32 *)(next + 0xC) - *(f32 *)(node + 0xC);
-                    dir.x = *(f32 *)(node + 8) + t * dx;
-                    dir.y = *(f32 *)(node + 0xC) + t * dy;
+                    f32 nx = *(f32 *)(node + 8);
+                    f32 dx = *(f32 *)(next + 8) - nx;
+                    f32 nextY = *(f32 *)(next + 0xC);
+                    f32 ny = *(f32 *)(node + 0xC);
+                    dir.x = nx + t * dx;
+                    dir.y = ny + t * (nextY - ny);
                     f32 invLen = 1.0f / (f32)fn_8002F234(dir.x * dir.x + dir.y * dir.y);
                     dir.x *= invLen;
                     dir.y *= invLen;
@@ -5721,6 +5816,11 @@ void fn_8014F108(void *owner) {
 
 extern u8 lbl_80559F54;
 extern u8 lbl_80559F5C;
+extern u8 lbl_80559F64, lbl_80559F68, lbl_80559F6C, lbl_80559F70, lbl_80559F74, lbl_80559F78;
+extern s32 lbl_802FAA40[3];
+extern void *fn_80131234(void *);
+extern s32 fn_80207848(void *, s32);
+extern s32 fn_802ADF34(s32, void *, void *);
 void fn_8014F194(void *arg0) {
     struct Desc { s32 type; void *a; void *b; };
     struct Layout {
