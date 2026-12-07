@@ -340,6 +340,53 @@ void fn_8005CB70(void);
 
 extern u8 lbl_8037B5B0[0x30];
 
+static inline void __getCurrentDisplayPosition(u32 *hct, u32 *vct)
+{
+    u32 hcount;
+    u32 vcount0;
+    u32 vcount;
+
+    vcount = __VIRegs[22] & 0x7FF;
+    do {
+        vcount0 = vcount;
+        hcount = __VIRegs[23] & 0x7FF;
+        vcount = __VIRegs[22] & 0x7FF;
+    } while (vcount0 != vcount);
+    *hct = hcount;
+    *vct = vcount;
+}
+
+static inline u32 __getCurrentHalfLine(void)
+{
+    u32 hcount;
+    u32 vcount;
+    __getCurrentDisplayPosition(&hcount, &vcount);
+    return ((vcount - 1) * 2) + ((hcount - 1) / CurrTiming->hlw);
+}
+
+static inline BOOL __setRegs(void)
+{
+    s32 regIndex;
+    u64 mask;
+
+    if (lbl_8055DB70 == 1U && !(__getCurrentHalfLine() < CurrTiming->nhlines)) {
+        return FALSE;
+    }
+
+    while (lbl_8055DB78 != 0) {
+        regIndex = cntlzd(lbl_8055DB78);
+        __VIRegs[regIndex] = regs[regIndex];
+        mask = (u64)1 << (63 - regIndex);
+        lbl_8055DB78 &= ~mask;
+    }
+
+    lbl_8055DB70 = 0U;
+    CurrTiming = HorVer.timing;
+    CurrTvMode = HorVer.tv;
+    lbl_8055DB94 = lbl_8055DB98;
+    return TRUE;
+}
+
 void __VIRetraceHandler(s16 intr, OSContext *context)
 {
   OSContext exceptionContext;
@@ -362,7 +409,7 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
   u32 temp_r5;
   u32 temp_r6;
   u32 temp_r6_2;
-  VITVFormat var_r29;
+  u32 var_r29;
   u32 var_r4;
   u32 var_r4_2;
   u32 var_r7;
@@ -462,10 +509,9 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
       }
 
       var_r6_2 = 1;
+      lbl_8055DB70 = 0U;
       CurrTiming = HorVer.timing;
       CurrTvMode = HorVer.tv;
-      lbl_8038F3F0[0] = 0;
-      lbl_8055DB70 = 0U;
       lbl_8055DB94 = lbl_8055DB98;
     }
     else
@@ -487,7 +533,25 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
     ((void (*)(u8))__VISetYUVSEL)(temp_r26_2);
   }
   lbl_80558F9C = temp_r26_2;
-  var_r29 = VIGetTvFormatInline();
+  intr1 = OSDisableInterrupts();
+  switch (CurrTvMode)
+  {
+    case 0:
+    case 3:
+    case 6:
+    case 7:
+      var_r29 = 0;
+      break;
+    case 1:
+    case 4:
+      var_r29 = 1;
+      break;
+    case 2:
+    case 5:
+      var_r29 = CurrTvMode;
+      break;
+  }
+  OSRestoreInterrupts(intr1);
   if (var_r29 != ((u32) lbl_80558FA0))
   {
     if (var_r29 == 5)
@@ -559,17 +623,17 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
     lbl_8055DB44 = 0;
     lbl_8055DB50 = 0U;
   }
-  var_r3 = (s32 *)shdwRegs;
+  var_r3 = lbl_8038F3F0;
   for (var_ctr = 0xA; var_ctr != 0; var_ctr--)
   {
     if (((s32) (*var_r3)) == 0)
     {
-      ((s32 *)shdwRegs)[0] = 0;
+      lbl_8038F3F0[0] = 0;
       break;
     }
     var_r3 += 1;
   }
-  if (((((s32) lbl_8055DBBC) != 0) && (((s32) lbl_8055DBB8) != 0)) && (((s32 *)shdwRegs)[0] != 0))
+  if (((((s32) lbl_8055DBBC) != 0) && (((s32) lbl_8055DBB8) != 0)) && (lbl_8038F3F0[0] != 0))
   {
     if ((((s32) lbl_8055DBC4) == 1) && (((u32) lbl_8055DB50) < 0xFFFFFFFFU))
     {
@@ -627,16 +691,10 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
   }
   lbl_8055DBBC = 1;
   lbl_8055DBB8 = 1;
-  ((s32 *)shdwRegs)[0] = 1;
-  ((s32 *)shdwRegs)[1] = 1;
-  ((s32 *)shdwRegs)[2] = 1;
-  ((s32 *)shdwRegs)[3] = 1;
-  ((s32 *)shdwRegs)[4] = 1;
-  ((s32 *)shdwRegs)[5] = 1;
-  ((s32 *)shdwRegs)[6] = 1;
-  ((s32 *)shdwRegs)[7] = 1;
-  ((s32 *)shdwRegs)[8] = 1;
-  ((s32 *)shdwRegs)[9] = 1;
+  for (var_ctr = 0; var_ctr < 10; var_ctr++)
+  {
+    lbl_8038F3F0[var_ctr] = 1;
+  }
   lbl_80558FA4 = lbl_8055DBC4;
   lbl_80558FA8 = lbl_8055DBC0;
 }
