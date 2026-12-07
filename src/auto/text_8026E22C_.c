@@ -24,7 +24,7 @@ static inline void mtx_to_quat(float m[3][3], float *q) {
     } else {
         i = 0;
         if (m[1][1] > m[0][0]) i = 1;
-        if (m[2][2] > m[0][i]) i = 2;
+        if (m[2][2] > m[i][i]) i = 2;
         j = (i + 1) % 3;
         k = (j + 1) % 3;
         sn = (float)fn_8002F234(lbl_80563E24 + (m[i][i] - (m[j][j] + m[k][k])));
@@ -39,7 +39,7 @@ extern float __fabsf(float);
 extern double fabs(double);
 extern double __fabs(double);
 #pragma scheduling invalid_target
-void fn_8026E22C(float *out, float *a, float *b, float t) {
+void fn_8026E22C(float *out, const float *a, const float *b, float t) {
     float q[4], av[4], bv[4];
     mtx_to_quat((float (*)[3])a, av);
     mtx_to_quat((float (*)[3])b, bv);
@@ -73,24 +73,26 @@ void fn_8026E688(f32* arg0, f32* __restrict arg1, f32* __restrict arg2, f32* arg
     f32 qz, qy, qx;
     f32 pz, py, px;
     f32 dz;
+    f32 temp;
 
     px = arg1[0];
     qx = arg2[0];
     py = arg1[1];
-    dx = qx - px;
+    temp = qx - px;
+    dx = temp;
     pz = arg1[2];
     qy = arg2[1];
     qz = arg2[2];
     dy = qy - py;
-    arg0[9] = px;
     dz = qz - pz;
-    arg0[10] = py;
     arg0[11] = pz;
-    delta[0] = dx;
+    arg0[10] = py;
     delta[1] = dy;
+    delta[0] = dx;
     delta[2] = dz;
-
     one = lbl_80563E24;
+
+    arg0[9] = px;
     matrix[0] = one;
     zero = lbl_80563E20;
     matrix[1] = zero;
