@@ -1434,6 +1434,8 @@ extern float lbl_80562DB4;
 extern float lbl_80562DF0;
 extern float lbl_80562E1C;
 extern float lbl_80562E20;
+#pragma push
+#pragma cplusplus on
 void fn_801E96D8(long arg0)
 {
     typedef struct { float x, y; } Vec2;
@@ -1468,7 +1470,7 @@ void fn_801E96D8(long arg0)
     slotObj = *(void **)((char *)contestSlot + 0x20);
     if (((long (*)(void *, void *, long))(*(void ***)slotObj)[6])(slotObj, sbase + 0x1DC, 0) != 0)
     {
-        valueFile = getValueFile();
+        valueFile = (void **)getValueFile();
         idx = 0;
         node = ((void **(*)(void *, long))(*(void ***)valueFile)[3])(valueFile, 0);
         while (node != 0)
