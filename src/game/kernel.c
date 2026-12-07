@@ -74,10 +74,9 @@ void fn_802E1780(void *arg0, unsigned int arg1, int arg2) {
         for (i = 0; i < count; i++) {
             xi = x - i;
             p = (unsigned char *)arg0 + (i + rowoff) * 2;
-            ydiff = y - row;
             p[0] = (unsigned char)(xi + 0x80);
+            p[1] = (unsigned char)((y - row) + 0x80);
             y++;
-            p[1] = (unsigned char)(ydiff + 0x80);
             if (y == 4) {
                 y = 0;
                 x++;
