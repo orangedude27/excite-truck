@@ -354,7 +354,7 @@ extern double fabs(double);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma unroll off
+#pragma unroll 1
 extern double __fabs(double);
 void fn_8024590C(int *a, int *b)
 {
