@@ -1143,43 +1143,65 @@ extern float lbl_80565028;
 #pragma paired_single off
 #pragma use_lmw_stmw off
 #pragma unroll off
-void fn_802D94E4(void *arg0, void *arg1, void *arg2, float farg0) {
-    struct TexWrap { u8 pad[0x24]; u8 tex; } *t0 = arg0;
-    struct TexWrap *t1 = arg1;
-    struct TexWrap *t2 = arg2;
-    unsigned int *dst, *src1, *src2;
-    int wrapS, wrapT, count, i;
-    unsigned int blend, inv;
-    unsigned int a, b;
-    unsigned int c0, c1, c2, c3, out;
+void fn_802D94E4(void *arg0, void *arg1, void *arg2, float farg0)
+{
+  struct TexWrap
+  {
+    u8 pad[0x24];
+    u8 tex;
+  } *t0 = arg0;
+  struct TexWrap *t1 = arg1;
+  struct TexWrap *t2 = arg2;
+  unsigned int *dst;
+  unsigned int *src1;
+  unsigned int *src2;
+  int wrapS;
+  int wrapT;
+  int count;
+  int i;
+  unsigned int blend;
+  unsigned int inv;
+  unsigned int a;
+  unsigned int b;
+  do
+  {
+    unsigned int c0;
+    unsigned int c1;
+    unsigned int c2;
+    unsigned int out;
+    unsigned int temp2;
     wrapS = GXGetTexObjWrapS(&t0->tex);
     wrapT = GXGetTexObjWrapT(&t0->tex);
-    count = (wrapT * wrapS * 16) / 32;
-    dst = (unsigned int *)((char *)GXGetTexObjFmt(&t0->tex) - 0x40000000);
-    src1 = (unsigned int *)((char *)GXGetTexObjFmt(&t1->tex) - 0x40000000);
-    src2 = (unsigned int *)((char *)GXGetTexObjFmt(&t2->tex) - 0x40000000);
-    blend = (unsigned int)(lbl_80565028 * farg0);
-    inv = 256 - blend;
-    for (i = 0; i < count; i++) {
-        a = *src1;
-        src1++;
-        b = *src2;
-        src2++;
-        c0 = inv * (a & 255) + (b & 255) * blend;
-        a >>= 8;
-        b >>= 8;
-        c1 = inv * (a & 255) + (b & 255) * blend;
-        a >>= 8;
-        b >>= 8;
-        c2 = inv * (a & 255) + (b & 255) * blend;
-        c3 = inv * ((a >> 8) & 255) + ((b >> 8) & 255) * blend;
-        out = c0 >> 8;
-        out |= c1 & 0xFFFFFF00;
-        out |= (c2 << 8) & 0xFFFF0000;
-        out |= (c3 << 16) & 0xFF000000;
-        *dst = out;
-        dst++;
+    count = ((wrapT * wrapS) * 16) / 32;
+    dst = (unsigned int *) (((char *) GXGetTexObjFmt(&t0->tex)) - 0x40000000);
+    src1 = (unsigned int *) (((char *) GXGetTexObjFmt(&t1->tex)) - 0x40000000);
+    src2 = (unsigned int *) (((char *) GXGetTexObjFmt(&t2->tex)) - 0x40000000);
+    blend = (unsigned int) (lbl_80565028 * farg0);
+    temp2 = 256 - blend;
+    inv = temp2;
+    for (i = 0; i < count; i++)
+    {
+      a = *src1;
+      src1++;
+      b = *src2;
+      src2++;
+      c0 = ((a & 255) * inv) + ((b & 255) * blend);
+      a >>= 8;
+      b >>= 8;
+      c1 = ((a & 255) * inv) + ((b & 255) * blend);
+      a >>= 8;
+      b >>= 8;
+      c2 = ((a & 255) * inv) + ((b & 255) * blend);
+      out = c0 >> 8;
+      out |= c1 & 0xFFFFFF00;
+      out |= (c2 << 8) & 0xFFFF0000;
+      out |= (((((a >> 8) & 255) * inv) + (((b >> 8) & 255) * blend)) << 16) & 0xFF000000;
+      *dst = out;
+      dst++;
     }
+
+  }
+  while (0);
 }
 #pragma pop
 
