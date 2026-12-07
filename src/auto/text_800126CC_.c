@@ -22,7 +22,7 @@ extern void qsort(void *, int, int, void *);
 extern int myoEveCount;
 extern char resourcesReady;
 extern char eveRecordTable[];
-extern void fn_80013A34(void);
+extern void updateMyoEventContests(void);
 extern void fn_80013618(int);
 extern void fn_8013C804(void);
 extern void fn_8013C8B8(void);
@@ -46,7 +46,7 @@ typedef struct Obj_8001335C { VT_8001335C *vt; } Obj_8001335C;
 #define VCALL_8001335C(o, slot) ((Vfn_8001335C)((*(void ***)(o))[slot]))
 #pragma scheduling invalid_target
 /* Look up mode info entry by id in lbl_802FC638 (5 entries * 0x14); abort if not found. */
-void *getModeInfo(int modeId) DECOMP_DONT_INLINE {
+void *lookupModeInfoEntry(int modeId) DECOMP_DONT_INLINE {
     volatile int *table = (volatile int *)lbl_802FC638;
     int index = 0;
     if (modeId != table[0]) {
@@ -85,7 +85,7 @@ void fn_80012790(int modeId) {
 extern int currentGameMode;
 void* fn_80012810(void) {
     /* Return the current game mode id held in currentGameMode (used by callers as
-     * prev/current mode and passed to getModeInfo to look up mode info). */
+     * prev/current mode and passed to lookupModeInfoEntry to look up mode info). */
     return (void*)currentGameMode;
 }
 
@@ -207,7 +207,7 @@ void loadModeResources(int modeId) {
     int includeObject;
 
     fn_8013C804();
-    modeInfo = getModeInfo(modeId);
+    modeInfo = lookupModeInfoEntry(modeId);
     lbl_8055D514 = 0;
     currentGameMode = *(int *)modeInfo;
     contestEntryCount = 0;
@@ -238,7 +238,7 @@ void loadModeResources(int modeId) {
                         getEventNameById(*(int *)(entry + 8)));
         }
     }
-    fn_80013A34();
+    updateMyoEventContests();
     fn_8013C8B8();
     resourcesReady = 1;
 }
@@ -263,7 +263,7 @@ extern "C" int fn_80012AB4(void *object) {
     const char *valueStr;
     if (fn_80019B3C() != 0)
         return 1;
-    modeEntry = getModeInfo(currentGameMode);
+    modeEntry = lookupModeInfoEntry(currentGameMode);
     modeName = *(char **)((char *)modeEntry + 4);
     isEnabled = *(unsigned char *)((char *)modeEntry + 0x10);
     valueStr = ((Dummy *)object)->f4((const char *)&lbl_80558AFC, 0);
@@ -558,7 +558,7 @@ extern "C" void fn_8001335C(int a0, int arg1) {
     };
     int i;
     Dummy *obj;
-    char *base = evesValStrings;
+    register char *base = evesValStrings;
     if (a0 != 0) {
         for (i = 0; (obj = (Dummy *)((Dummy *)a0)->child(i)) != 0; i++) {
             if (stricmp(obj->name(), lbl_80558B68) == 0) {
@@ -579,7 +579,7 @@ extern "C" void fn_8001335C(int a0, int arg1) {
                 if (fn_80012AB4(obj) != 0) {
                     fn_80012B50(myoEveRecordTable + myoEveCount * 0x88, -1 - myoEveCount, obj, arg1);
                     *(int *)(myoEveRecordTable + myoEveCount * 0x88 + 0x84) = 0;
-                    myoEveCount = myoEveCount + (1);
+                    myoEveCount += 1;
                 }
             } else if (stricmp(obj->name(), base + 0x524) == 0 && lbl_8055D514 == 0) {
                 lbl_8055D514 = (int)obj;
@@ -711,17 +711,16 @@ void fn_80013724(void)
   }
   {
     int n = (int) eveCount;
-    int i;
-    char *p = base + 0x98;
-    for (i = 0; i < n; p += 0x84, i++)
+    long i;
+    for (i = 0; i < n; i++)
     {
-      *((int *) p) = i;
+      *((int *) ((base + 0x98) + (i * 0x84))) = i;
     }
 
   }
   {
     int n = myoEveCount;
-    int i;
+    long i;
     for (i = 0; i < n; i++)
     {
       *((int *) ((base + 0x39b8) + (i * 0x88))) = (-1) - i;
@@ -732,7 +731,10 @@ void fn_80013724(void)
 
 extern int myoEveCount;
 #pragma scheduling invalid_target
-void fn_80013A34(void) {
+/* Flush each myo-eve record's pending counter (+0x70) into its total (+0x84),
+   then clear the active flag (+0x24) of every contest entry whose event id (+4)
+   references a myo-eve record. */
+void updateMyoEventContests(void) {
     char *p = myoEveRecordTable;
     int i;
     for (i = 0; i < myoEveCount; i++, p += 0x88) {
