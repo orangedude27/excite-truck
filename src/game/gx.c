@@ -1294,8 +1294,8 @@ void fn_802D0160(unsigned char a, unsigned char b, unsigned char c) {
 void fn_802D0188(unsigned char a, unsigned char b, unsigned char c) {
     extern char lbl_804C97D0;
     volatile unsigned char *p = (volatile unsigned char *)&lbl_804C97D0;
-    p[1] = b;
     p[2] = c;
+    p[1] = b;
     p[3] = 0;
     p[0x5C] = 1;
     lbl_804C97D0 = a;
@@ -2518,8 +2518,8 @@ void gxApplyViewXform(void)
         relInv.t.x *= lbl_80564F90;
         relInv.t.y *= lbl_80564F90;
         relInv.t.z *= lbl_80564F90;
-        b = (Xform_802D1C04 *)sViewFrom_802D18E8;
-        transformPoint(&view.t, &b->t, &relInv);
+                  b = (GXXform *)sViewFrom_802D18E8;
+          transformPoint(&view.t, &b->t, &relInv);
         fn_80015B20(&view, b, &relInv);
         transformToGXPosMtx(viewMtx, &view);
         PSMTXTranspose(viewMtx, texMtx);
