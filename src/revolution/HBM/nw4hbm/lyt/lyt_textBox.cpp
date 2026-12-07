@@ -176,6 +176,7 @@ int CalcLineStrNum(f32* pWidth, ut::TextWriterBase<T>* pTextWriter, const T* str
     NW4HBMAssertPointerValid_Line(str, 276);
     NW4HBMAssertHeaderMinimumValue_Line(length, 0, 277);
 
+#pragma pack(push, 4)
     struct WriterMirror {
         u32 a, b;
         u8 c[0x18];
@@ -189,7 +190,8 @@ int CalcLineStrNum(f32* pWidth, ut::TextWriterBase<T>* pTextWriter, const T* str
         u32 m;
         f32 n, o;
         u32 p, q, r;
-    } __attribute__((packed));
+    };
+#pragma pack(pop)
 
     ut::Rect rect;
     WriterMirror buf;
