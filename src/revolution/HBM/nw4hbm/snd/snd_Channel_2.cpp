@@ -331,6 +331,10 @@ void Channel::VoiceCallback(AxVoice* voice, AxVoice::CallbackStatus status, void
 }
 
 Channel* Channel::AllocChannel(int channels, int voices, int priority, ChannelCallback callback, u32 callbackArg) {
+    /* Allocate a playback channel with the given channels/voices and priority:
+     * reserve a Channel from the ChannelManager, then an AxVoice from the
+     * AxManager, and wire up the caller's callback. Returns NULL (warning the
+     * channel-allocation failure) if either allocation fails. */
     NW4HBMAssertHeaderClampedLRValue_Line(priority, 0, 255, 505);
     ut::AutoInterruptLock lock;
 
@@ -346,7 +350,6 @@ Channel* Channel::AllocChannel(int channels, int voices, int priority, ChannelCa
     channel->mAllocFlag = true;
 
     AxVoice* voice = AxManager::GetInstance().AllocVoice(channels, voices, priority, VoiceCallback, channel);
-
     if (voice == NULL) {
         return NULL;
     }
