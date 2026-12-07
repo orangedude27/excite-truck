@@ -433,47 +433,38 @@ extern double lbl_80561A88;
 extern double lbl_80561A60;
 extern float lbl_80561A70, lbl_80561A74;
 #pragma optimization_level 4
-void fn_8017248C(int arg0) {
-    float sp[3];
-    void *state;
-    void *camera;
-    float value;
-    float clamp;
-    float temp_f31;
-    float temp_f30;
-    float temp_f29;
-    float wave;
-    float offset;
-
-    state = getRegisteredObject(arg0);
-    camera = DrawList_getCurrentMatrix();
-    value = (PSQUATMultiply((char *)state + 0x60,
-                            (char *)camera + 0x24) - lbl_80561A68) /
-            lbl_80561A6C;
-    if ((clamp = lbl_80561A40) < value) {
-        clamp = value;
-    } else {
-        clamp = clamp;
-    }
-    if (clamp > lbl_80561A44) {
-        clamp = lbl_80561A44;
-    } else {
-        clamp = clamp;
-    }
-
-    temp_f31 = lbl_80561A70 + (clamp * lbl_80561A70);
-    sp[0] = *(float *)((char *)state + 0x60);
-    temp_f30 = lbl_80561A74;
-    sp[1] = *(float *)((char *)state + 0x64);
-    temp_f29 = lbl_80561A78;
-    sp[2] = *(float *)((char *)state + 0x68);
-
-    wave = (float)fn_8002EFB4(
-        (lbl_80561A7C * (lbl_80561A80 * (float)arg0)) + sCurrentGameTime,
-        lbl_80561A88) - lbl_80561A40;
-    offset = temp_f30 + (temp_f29 * (lbl_80561A40 - ((wave * wave) / lbl_80561A40)));
-    sp[1] += offset;
-    fn_801720FC(sp, -0x100, temp_f31);
+void fn_8017248C(int arg0)
+{
+  float sp[3];
+  void *state;
+  void *camera;
+  float value;
+  float clamp;
+  float temp_f31;
+  float temp_f30;
+  float temp_f29;
+  float wave;
+  float offset;
+  state = getRegisteredObject(arg0);
+  camera = ((char *) DrawList_getCurrentMatrix()) + 0x24;
+  value = (PSQUATMultiply(((char *) state) + 0x60, camera) - lbl_80561A68) / lbl_80561A6C;
+  clamp = lbl_80561A40;
+  clamp = (clamp < value) ? clamp : value;
+  clamp = (clamp > lbl_80561A44) ? clamp : lbl_80561A44;
+  temp_f31 = lbl_80561A70 + (clamp * lbl_80561A70);
+  sp[0] = *((float *) (((char *) state) + (0x60 & 0xFFFFFFFFu)));
+  temp_f30 = lbl_80561A74;
+  sp[1] = *((float *) (((char *) state) + 0x64));
+  temp_f29 = lbl_80561A78;
+  sp[2] = *((float *) (((char *) state) + 0x68));
+  {
+    float x = lbl_80561A7C * (lbl_80561A80 * ((float) arg0));
+    float y = sCurrentGameTime;
+    wave = ((float) fn_8002EFB4(x + y, lbl_80561A88)) - lbl_80561A40;
+  }
+  offset = temp_f30 + (temp_f29 * (lbl_80561A40 - ((wave * wave) / lbl_80561A40)));
+  sp[1] += offset;
+  fn_801720FC(sp, -0x100, temp_f31);
 }
 float fn_801725C8(float arg0) {
     /* Remap arg0 from the range [lbl_8043038C[2], lbl_8043038C[3]] to
