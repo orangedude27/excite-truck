@@ -22,6 +22,23 @@ static __inline void addScaled_8029D148(Vec_8029D148 *dst, const Vec_8029D148 *s
     dst->y += src->y * s;
     dst->z += src->z * s;
 }
+static __inline void vecAddScaled_8029D148(Vec_8029D148 *dst, const Vec_8029D148 *a, const Vec_8029D148 *b, float s) {
+    dst->x = a->x + b->x * s;
+    dst->y = a->y + b->y * s;
+    dst->z = a->z + b->z * s;
+}
+typedef struct PoolDefaults_8029D148 {
+    float f00;
+    float f04;
+    float f08;
+    float f0C;
+    float f10;
+    float f14;
+    int texture;
+    unsigned char byte1C;
+    unsigned char byte1D;
+    unsigned char pad1E[2];
+} PoolDefaults_8029D148;
 extern float PSQUATMultiply(float *, float *);
 extern void *RegisterTextureByName(int, int);
 extern float lbl_8056465C;
@@ -1643,12 +1660,12 @@ void fn_8029E8E0(float *arg0, int arg1) {
         struct ReverseVec3 *view;
         view = (struct ReverseVec3 *)((char *)DrawList_getCurrentMatrix() + 0x24);
         center = *view;
-        f30 = 1.0f;
+        f30 = lbl_80564658;
         i = 0;
         cz = center.z;
         cy = center.y;
         cx = center.x;
-        f31 = 0.5f;
+        f31 = lbl_8056465C;
         do {
             diff.y = arg0[1] - cy;
             diff.x = arg0[0] - cz;
@@ -1658,10 +1675,11 @@ void fn_8029E8E0(float *arg0, int arg1) {
             sp8.y = -diff.y;
             PSVECNormalize((float *)&sp8, (float *)&sp8);
             {
-                float z2 = sp8.z * sp8.z;
-                float x2 = sp8.x * sp8.x;
-                float y = f30 + sp8.y;
-                float len2 = x2 + z2;
+                float z2, x2, y, len2;
+                z2 = sp8.z * sp8.z;
+                x2 = sp8.x * sp8.x;
+                y = f30 + sp8.y;
+                len2 = x2 + z2;
                 radius = y * y + len2;
                 norm = (float)fn_8002F234(radius);
                 norm = f31 / norm;
