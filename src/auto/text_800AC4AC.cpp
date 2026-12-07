@@ -15607,7 +15607,7 @@ extern "C" void fn_800C4CF4(void *, s32, s32, s32, s8, s32);
 #pragma use_lmw_stmw on
 extern "C" s32 fn_800BDF4C(BDF4CState *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s32 arg6) {
     struct LocalFrame { s16 spA0[12]; s16 spE0; s16 spE2; s32 spE4; s32 spE8; s8 spEC; s32 table; };
-    volatile LocalFrame space;
+    volatile LocalFrame  space;
     s16 scratch2C[2], scratch78[4];
     space.table = 0x802F0000;
     s16 *spCursor;
@@ -15910,9 +15910,9 @@ block61:
                 fn_800BD970(*(s32 *)((u8 *)arg0 + 0x9C8),
                             *(s32 *)((u8 *)arg0 + 0x9BC),
                             (s8)*(u8 *)arg0, *p90, (s32 *)((u8 *)arg0 + 0xAB0));
-                         ((u32 (*)(void *, void *, void *, void *, void *, void *))fn_800C0E7C)(arg0, (u8 *)arg0 + 0x72B0,
-                         (u8 *)arg0 + 0x96B0, (u8 *)arg0 + 0xA8B0,
-                         p90, (u8 *)arg0 + 0xAB0);
+            ((u32 (*)(void *, void *, void *, void *, s32 *, void *))fn_800C0E7C)(arg0, (u8 *)arg0 + 0x72B0,
+                        (u8 *)arg0 + 0x96B0, (u8 *)arg0 + 0xA8B0,
+                        p90, (u8 *)arg0 + 0xAB0);
             if (arg6 == 0) {
                 fn_800C4CF4(arg0, (s32)((u8 *)arg0 + 0x52B0),
                             (s32)((u8 *)arg0 + 0xA8B0),
@@ -24627,11 +24627,13 @@ extern "C" void fn_800CA234(s32 event, s32 value) {
 extern "C" void fn_800CAB04(void *, s32);
 extern "C" f32 Atan2FIdx__Q24nw4r4mathFff(f32, f32, f32);
 extern "C" void calc_battery__Q210homebutton10HomeButtonFi(void *, s32);
+extern "C" void GetLayoutRect__Q36nw4hbm3lyt6LayoutCFv(f32 *, void *);
 extern "C" s32 lbl_80559718, lbl_80559724, lbl_80559730;
 extern "C" f32 lbl_80560E04, lbl_80560E08;
 extern "C" s32 lbl_8031E370[];
 extern "C" void fn_800D1054(void *arg0, void *arg1, s32 arg2);
 extern "C" void fn_800CA264(void *arg0, void *arg1) {
+    void *__repair_ctrl;
 #define V3(o, ...) ((void *(*)(void *, ...))(((void ***)*(void **)((char *)*(void **)((u8 *)(o) + 0x1E4) + 0x10))[15]))(*(void **)((char *)*(void **)((u8 *)(o) + 0x1E4) + 0x10), __VA_ARGS__)
 #define VB(o, ...) ((void *(*)(void *, ...))(((void ***)*(void **)((char *)*(void **)((u8 *)(o) + 0x1E0) + 0x10))[15]))(*(void **)((char *)*(void **)((u8 *)(o) + 0x1E0) + 0x10), __VA_ARGS__)
 #define SYS ((char *)*(void **)(self + 4))
@@ -24666,24 +24668,25 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
     info = self + 0x158;
     alarmA = (OSAlarm *)(self + 0x410);
     alarmB = (OSAlarm *)(self + 0x4D0);
-    ids = lbl_8031E370;
+    ids = homeButtonPaneNames;
     i = 0;
     loop_goto_1:
     if (i < 4)
     {
         ctrl = *(void **)ic;
-        if (ctrl != 0) {
-            if ((s8)((u8 *)ctrl)[0x85] != -1) {
+        __repair_ctrl = ctrl;
+        if (__repair_ctrl != 0) {
+            if ((s8)((u8 *)__repair_ctrl)[0x85] != -1) {
                 if (*(s32 *)(s + 0x54) > 5) {
-                    if ((s8)((u8 *)ctrl)[0x85] == 0) {
-                        if (*(u32 *)(ic + 0xC) != 2U && *(u32 *)((u8 *)ctrl + 0x5C) != 2U) {
-                            j = (s8)((u8 *)ctrl)[0x84] > 0 ? 1 : 0;
+                    if ((s8)((u8 *)__repair_ctrl)[0x85] == 0) {
+                        if (*(u32 *)(ic + 0xC) != 2U && *(u32 *)((u8 *)__repair_ctrl + 0x5C) != 2U) {
+                            j = (s8)((u8 *)__repair_ctrl)[0x84] > 0 ? 1 : 0;
                         } else {
                             j = 1;
                         }
-                        fn_800D1054(*(void **)(s + 0x254), in + i * 0x10, j);
+                        copyEntryTransform(*(void **)(s + 0x254), in + i * 0x10, j);
                         if (*(s32 *)(SYS + 0x20) == 0) {
-                            pane = V3(s, lbl_80559718, 1);
+                            pane = V3(s, transPaneName, 1);
                             ((u8 *)pane)[0xCF] = (((u8 *)pane)[0xCF] & 0xFE) | 1;
                         }
                     }
@@ -24701,7 +24704,7 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
             } else {
                 fn_800D11E0(*(void **)(s + 0x254));
                 if (*(s32 *)(SYS + 0x20) == 0) {
-                    pane = V3(s, lbl_80559718, 1);
+                    pane = V3(s, transPaneName, 1);
                     ((u8 *)pane)[0xCF] = ((u8 *)pane)[0xCF] & 0xFE;
                 }
             }
@@ -24762,7 +24765,7 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                     b = *(f32 *)((u8 *)lay + 8) * rect[2];
                     a = *(f32 *)((u8 *)lay + 0xC);
                     ang = a * rect[3];
-                    pane = V3(s, lbl_80559718, 1, a, b);
+                    pane = V3(s, transPaneName, 1, a, b);
                     *(f32 *)((u8 *)pane + 0x2C) = b;
                     *(f32 *)((u8 *)pane + 0x30) = ang;
                     *(f32 *)((u8 *)pane + 0x34) = z;
@@ -24782,7 +24785,7 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                 for (j = 0; j < 4; j++)
                     ((u8 *)VB(self, ids[j], 1))[0xCF] = ((u8 *)VB(self, ids[j], 1))[0xCF] & 0xFE;
                 if (*(s32 *)(SYS + 0x20) == 0) {
-                    pane = V3(s, lbl_80559718, 1);
+                    pane = V3(s, transPaneName, 1);
                     ((u8 *)pane)[0xCF] = ((u8 *)pane)[0xCF] & 0xFE;
                 }
                 *(s32 *)(s + 0x54) = 0;
@@ -25155,7 +25158,6 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
             }
             case 1:
             case 9: {
-                s32 active;
                 if (*(s32 *)self == 0) {
                     s32 anm = findEventSlot(4, 2);
                     if (isWait(self, f10)) {
