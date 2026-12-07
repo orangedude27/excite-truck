@@ -764,77 +764,83 @@ static inline s32 find_eve_entry(s32 *entry, s32 count, s32 key) {
     return -1;
 }
 #pragma bool_conversion off
-s32 fn_8024A4CC(s32 *arg0, s32 *arg1, s32 *arg2) {
+/* Restore the saved multiplayer event selection: validate the saved cup and
+ * event ids, resolve them through the loaded-object table to a contest slot,
+ * normalize the event index, and write the result back to the saved options.
+ * Returns 1 when a valid selection was found and stored, 0 otherwise. */
+s32 MEvent_SelectMultiplayer(s32 *cupIndex, s32 *eventIndex, s32 *mirrorMode) {
     extern void *getContestSlotEntry(s32);
-    struct Buffer {
+    /* Table of 0x18-byte records filled by fn_8027BCD0, keyed by object id at
+     * +0; `bytes` is its inline storage. */
+    struct KeyTable {
         void *data;
         s32 count;
         s32 size;
         u8 bytes[0xC00];
-    } buffer;
+    } table;
     s32 key;
-    register s32 *entry;
-    register s32 i;
-    register s32 targetKey;
+    register s32 *tableEntry;
+    register s32 tableIndex;
+    register s32 recordKey;
     s32 index;
     register s32 count;
     void *record;
     s32 result;
 
-    *arg0 = -1;
-    *arg1 = 0;
-    *arg2 = 0;
-    LoadIntOptionValue(0, lbl_8055BF14, arg0);
-    LoadIntOptionValue(0, lbl_8055BF10, arg1);
+    *cupIndex = -1;
+    *eventIndex = 0;
+    *mirrorMode = 0;
+    LoadIntOptionValue(0, lbl_8055BF14, cupIndex);
+    LoadIntOptionValue(0, lbl_8055BF10, eventIndex);
 
-    *(volatile s32 *)&buffer.count = 0;
-    *(volatile void **)&buffer.data = buffer.bytes;
-    *(volatile s32 *)&buffer.size = 0x80;
-    fn_8027BCD0(&buffer);
+    *(volatile s32 *)&table.count = 0;
+    *(volatile void **)&table.data = table.bytes;
+    *(volatile s32 *)&table.size = 0x80;
+    fn_8027BCD0(&table);
     key = -1;
 
-    index = *arg0;
+    index = *cupIndex;
     if (index >= 0 && index < fn_80012818()) {
         record = (void *)getEveRecord(index);
-        count = *arg1;
+        count = *eventIndex;
         if (count >= 0 && count < *(s32 *)((u8 *)record + 0x70)) {
-            record = (void *)fn_80012870(*(volatile s32 *)arg0, count);
-            count = buffer.count;
-            targetKey = *(s32 *)record;
-            entry = (s32 *)buffer.data;
-            i = find_eve_entry(entry, count, targetKey);
-            if (i >= 0)
-                key = targetKey;
+            record = (void *)fn_80012870(*(volatile s32 *)cupIndex, count);
+            count = table.count;
+            recordKey = *(s32 *)record;
+            tableEntry = (s32 *)table.data;
+            tableIndex = find_eve_entry(tableEntry, count, recordKey);
+            if (tableIndex >= 0)
+                key = recordKey;
         }
     }
 
-    if (((s32 (*)(s32 *, s32 **))fn_8024B070)(&key, (s32 **)&buffer.data)) {
-        *arg0 = *(s32 *)((u8 *)getContestSlotEntry(key) + 4);
-        *arg1 = -1;
-        count = *(s32 *)((u8 *)getEveRecord(*arg0) + 0x70);
+    if (((s32 (*)(s32 *, s32 **))fn_8024B070)(&key, (s32 **)&table.data)) {
+        *cupIndex = *(s32 *)((u8 *)getContestSlotEntry(key) + 4);
+        *eventIndex = -1;
+        count = *(s32 *)((u8 *)getEveRecord(*cupIndex) + 0x70);
         index = count;
-        goto record_continue;
-record_loop:
-        if (*(s32 *)fn_80012870(*arg0, index) == key) {
-            *arg1 = index;
-            goto record_done;
+        goto event_continue;
+event_loop:
+        if (*(s32 *)fn_80012870(*cupIndex, index) == key) {
+            *eventIndex = index;
+            goto event_done;
         }
-record_continue:
+event_continue:
         if (index-- > 0)
-            goto record_loop;
-record_done:
-        setIntOption(0, lbl_8055BF14, *arg0);
-        setIntOption(0, lbl_8055BF10, *arg1);
-        *(volatile s32 *)&buffer.data = 0;
+            goto event_loop;
+event_done:
+        setIntOption(0, lbl_8055BF14, *cupIndex);
+        setIntOption(0, lbl_8055BF10, *eventIndex);
+        *(volatile s32 *)&table.data = 0;
         result = 1;
-        *(volatile s32 *)&buffer.count = 0;
-        *(volatile s32 *)&buffer.size = 0;
+        *(volatile s32 *)&table.count = 0;
+        *(volatile s32 *)&table.size = 0;
         return result;
     }
-    *(volatile s32 *)&buffer.data = 0;
+    *(volatile s32 *)&table.data = 0;
     result = 0;
-    *(volatile s32 *)&buffer.count = 0;
-    *(volatile s32 *)&buffer.size = 0;
+    *(volatile s32 *)&table.count = 0;
+    *(volatile s32 *)&table.size = 0;
     return result;
 }
 /* Sets -1 and returns 1 when the system is not ready, otherwise returns 0. */
