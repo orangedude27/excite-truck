@@ -3298,56 +3298,51 @@ extern "C" unsigned long long fn_8015C1B0(Unk801577F0 *arg0)
   *((f32 *) (((u8 *) arg0) + 0x27c)) = tail;
 }
 #pragma pop
-/* Per-frame update of a timed bonus tracker (the object fn_8015C564 feeds, which stores
- * the last bonus value at m278 and its rounded count at +0x274 -- an int event counter
- * there, so it stays a raw access; the shared bonus-tracker view declares that slot as a
- * float): book the value collected since the last frame into the pending count (m26c)
- * and start scoring it, run the hold timer (m254) down one frame, and once that runs out
- * or the last record was reached, finalize the pending count.  +0x248 is the bonus
- * display this tracker drives, +0x268 the instance whose progress it follows.  The m27c
- * linger timer then clears the accumulated value.  Returns the score of the finalized
- * bonus, or 0 if none was scored. */
-extern "C" f32 updateTimedBonusTracker(Unk801577F0 *arg0, void *arg1) {
-    // arg0: the bonus tracker below; arg1: the car/player object whose state at +0x2620
+/* Per-frame update of a timed bonus tracker: book the value collected since the last frame
+ * into the pending count (m26c), run the hold timer (m254) down, then either finalize the
+ * pending bonus or refresh its popup, and clear the accumulated value.  Returns the score of
+ * the finalized bonus, or 0 if none was scored. */
+extern "C" f32 updateTimedBonusTracker(Unk801577F0 *tracker, void *player) {
+    // tracker: the bonus tracker below; player: the car/player object whose state at +0x2620
     // tells whether the play is still running.
     f32 score = lbl_80561754;
     s32 atLastRecord = 0;
     s32 pendingTotal;
     s32 vehicleState;
-    f32 accumulated = arg0->m278;
+    f32 accumulated = tracker->m278;
     f32 magnitude = (f32)__fabs(accumulated);
     struct V13 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(void*); };
 
     if (!(magnitude <= lbl_80558DC4[0])) {
         f32 zero = lbl_80561754;
-        s32 pending = arg0->m26c;
-        s32 events = *(s32*)((char*)arg0 + 0x274);      // bonus events counted since the last frame
-        arg0->m26c = pending + events;
+        s32 pending = tracker->m26c;
+        s32 events = *(s32*)((char*)tracker + 0x274);      // bonus events counted since the last frame
+        tracker->m26c = pending + events;
         {
             // round the accumulated value away from zero
             f32 rounded = (accumulated < zero) ? accumulated - lbl_80561760 : lbl_80561760 + accumulated;
             if ((s32)rounded > 0) {
                 s32 extra;
-                if (*(s32*)((char*)arg0 + 0x274) != 0) {
+                if (*(s32*)((char*)tracker + 0x274) != 0) {
                     extra = 0;                          // this frame's events were already added above
                 } else {
-                    f32 value = arg0->m278;
+                    f32 value = tracker->m278;
                     f32 roundedBack = (value < lbl_80561754) ? value - lbl_80561760 : lbl_80561760 + value;
                     extra = (s32)roundedBack;
                 }
                 {
                     f32 one;
-                    f32 gain = arg0->m250;
-                    pendingTotal = arg0->m26c + extra;
+                    f32 gain = tracker->m250;
+                    pendingTotal = tracker->m26c + extra;
                     one = 1.0f;
-                    arg0->m264 = pendingTotal;
-                    arg0->m260 = pendingTotal;
-                    arg0->m254 = gain;                  // restart the hold timer
-                    arg0->m25c = one;
+                    tracker->m264 = pendingTotal;
+                    tracker->m260 = pendingTotal;
+                    tracker->m254 = gain;                  // restart the hold timer
+                    tracker->m25c = one;
                 }
-                ((Fn8015889C*)arg0)->v32();                 // score the queued events
-                if (*(s32*)((char*)arg0 + 0x248) != 0) {
-                    void *displayState = *(void**)((char*)arg0 + 0x268);
+                ((Fn8015889C*)tracker)->v32();                 // score the queued events
+                if (*(s32*)((char*)tracker + 0x248) != 0) {
+                    void *displayState = *(void**)((char*)tracker + 0x268);
                     if (displayState != 0) {
                         *(s32*)((char*)displayState + 8) = 0;
                     }
@@ -3357,54 +3352,54 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *arg0, void *arg1) {
     }
 
     // hold timer: one frame less, but never below zero (lbl_8056177C is one 60 Hz frame)
-    arg0->m254 = fn_801429D0(lbl_80561754, arg0->m254 - lbl_8056177C);
-    if ((fn_8015A404(arg1) == 0) && (((Fn8015889C*)arg0)->v37() == 0)) {
+    tracker->m254 = fn_801429D0(lbl_80561754, tracker->m254 - lbl_8056177C);
+    if ((fn_8015A404(player) == 0) && (((Fn8015889C*)tracker)->v37() == 0)) {
         // the car stands and this tracker may not time out: hold two frames of time left
-        arg0->m254 = fn_801429D0(arg0->m254, lbl_8056179C);
+        tracker->m254 = fn_801429D0(tracker->m254, lbl_8056179C);
     }
 
     score = lbl_80561754;
     atLastRecord = 0;
-    if (((Fn8015889C*)arg0)->v39() != 0) {
-        pendingTotal = getBonusTrackerRecordCount(arg0) - 1;   // index of the last record
+    if (((Fn8015889C*)tracker)->v39() != 0) {
+        pendingTotal = getBonusTrackerRecordCount(tracker) - 1;   // index of the last record
         {
-            s32 recordIndex = ((Fn8015889C*)arg0)->v23();
+            s32 recordIndex = ((Fn8015889C*)tracker)->v23();
             if (recordIndex == pendingTotal) {
                 atLastRecord = 1;
             }
         }
     }
 
-    if ((fn_80141F7C(arg0->m254) != 0) || (atLastRecord != 0)) {   // hold timer expired
-        if (arg0->m264 > 0) {
-            score = ((f32 (*)(void*, void*))fn_8015A368)(arg0, arg1);
+    if ((fn_80141F7C(tracker->m254) != 0) || (atLastRecord != 0)) {   // hold timer expired
+        if (tracker->m264 > 0) {
+            score = ((f32 (*)(void*, void*))fn_8015A368)(tracker, player);
         }
         if (atLastRecord == 0) {
-            flushPendingBonusEvent((Unk8015A368C*)arg0);
+            flushPendingBonusEvent((Unk8015A368C*)tracker);
         }
-    } else if (arg0->m264 > 0) {
-        ((Fn8015889C*)arg0)->v34();                     // refresh the popup while the bonus keeps scoring
+    } else if (tracker->m264 > 0) {
+        ((Fn8015889C*)tracker)->v34();                     // refresh the popup while the bonus keeps scoring
     }
 
-    if (*(s32*)((char*)arg0 + 0x274) > 0) {
-        ((V13*)arg0)->v13(arg1);
+    if (*(s32*)((char*)tracker + 0x274) > 0) {
+        ((V13*)tracker)->v13(player);
     }
 
-    if ((*(s32*)((char*)arg0 + 0x274) > 0) || ((vehicleState = *(s32*)((char*)arg1 + 0x2620), vehicleState > 0) != 0)) {
-        f32 lingerTime = arg0->m27c + fn_801E7E24();   // linger while events or the car keep it alive
-        arg0->m27c = lingerTime;
-        if ((*(s32*)((char*)arg0 + 0x274) > 0) || (lingerTime > lbl_805617C4)) {
-            s32 queued = arg0->m26c;
+    if ((*(s32*)((char*)tracker + 0x274) > 0) || ((vehicleState = *(s32*)((char*)player + 0x2620), vehicleState > 0) != 0)) {
+        f32 lingerTime = tracker->m27c + fn_801E7E24();   // linger while events or the car keep it alive
+        tracker->m27c = lingerTime;
+        if ((*(s32*)((char*)tracker + 0x274) > 0) || (lingerTime > lbl_805617C4)) {
+            s32 queued = tracker->m26c;
             if (queued > 0) {
-                ((void (*)(void*, s32, s32))fn_801CB6E4)((void*)0x48203, arg0->m4, queued);
-                arg0->m26c = 0;
+                ((void (*)(void*, s32, s32))fn_801CB6E4)((void*)0x48203, tracker->m4, queued);
+                tracker->m26c = 0;
             }
-            arg0->m278 = lbl_80561754;
+            tracker->m278 = lbl_80561754;
         }
     } else if (vehicleState == 0) {
-        arg0->m27c = lbl_80561754;
+        tracker->m27c = lbl_80561754;
     }
-    *(s32*)((char*)arg0 + 0x274) = 0;
+    *(s32*)((char*)tracker + 0x274) = 0;
     return score;
 }
 #pragma pop
