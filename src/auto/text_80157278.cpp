@@ -1033,15 +1033,15 @@ extern "C" void *fn_80157DA0(void *self, s32 arg1, s32 arg2)
   *((int *) (base + 0x258)) = 0;
   *((float *) (base + 0x250)) = lbl_80561760;
   *((int *) (base + 0x268)) = 0;
-  *((int *) (base + 0x248)) = 0;
   *((void **) base) = &lbl_8032EF08;
+  *((int *) (base + 0x248)) = 0;
   *((int *) (base + 0x270)) = 0;
   *((int *) (base + 0x274)) = 0;
   if ((((q + 1) - 1) - 1) < ((end = base + 0x2f0) - 1))
   {
     r6 = base + 0x280;
     dist = end - r6;
-    r10 = (r9 = (r8 = dist + 0xf) / 16) + 1;
+    r10 = (r9 = (r8 = dist + 0xf) / 16) - -1;
     r4 = base + 0x270;
     if (r10 > 8)
     {
@@ -1063,7 +1063,7 @@ extern "C" void *fn_80157DA0(void *self, s32 arg1, s32 arg2)
       {
         s32 s9 = (r9 & 0xFFFFu) & 0x80000000;
         r9 = 1;
-        if (((s9 == 0) && (s9 != ((s32) (r10 & 0x80000000)))) != 0.0f)
+        if (((s9 == 0) && (s9 != ((s32) (((((((r10 & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0x80000000)))) != 0.0f)
         {
           r9 = 0;
         }
@@ -2136,7 +2136,7 @@ extern "C" f32 fn_8015A368(void*);
 extern "C" s32 fn_8015A404(void*);
 extern "C" f32 lbl_805617A0, lbl_805617A4, lbl_805617A8;
 #pragma scheduling invalid_target
-extern "C" f32 fn_80159F2C(void* a, void* arg1, const void* arg2) {
+extern "C" f32 fn_80159F2C(void* a, void* arg1, void* arg2) {
     u8* player = (u8*)arg1;
     u8* p = (u8*)a;
     s32 end, last;
@@ -2159,7 +2159,7 @@ skip_reset:
         s32 flag = 1;
         *(s32*)(p+0x2cc) = 0;
         p[0x2d0] = 1;
-        bool running = speed > threshold;
+        s32 running = speed > threshold;
         if (!running) { if (!player[0x259c]) flag = 0; }
         if (flag || *(s32*)(player+0x2620) == 0) *(s32*)(p+0x2cc) |= 2;
         else *(s32*)(p+0x2cc) &= ~2;
@@ -2609,8 +2609,6 @@ extern f32 lbl_805617A8;
 #pragma scheduling on
 s32 fn_80158D04(void *);
 extern "C" f32 fn_8015AE18(void *a, const void *arg1) {
-char *__repair_addr;
-
     u8 *p = (u8 *)a;
     Fn8015889C *self = (Fn8015889C *)a;
     f32 result;
@@ -2620,12 +2618,10 @@ char *__repair_addr;
     s32 cur;
     s32 zero = 0;
     s32 i;
-    f32 t;
+    register f32 t;
     s32 reward = *(const s32 *)((const u8 *)arg1 + 0x2620);
     if (reward > 0) {
-__repair_addr = (char *)(p + 0x270);
-
-        *(f32 *)(__repair_addr) = *(f32 *)(p + 0x270) + lbl_8056177C;
+        *(f32 *)(p + 0x270) = *(f32 *)(p + 0x270) + lbl_8056177C;
     } else {
         *(f32 *)(p + 0x270) = lbl_80561754;
     }
@@ -2651,15 +2647,14 @@ __repair_addr = (char *)(p + 0x270);
         *(s32 *)(p + 0x274) = 1;
     }
     if (*(f32 *)(p + 0x270) > lbl_805617A8) {
-        s32 n = *(s32 *)(p + 0x278);
+        register s32 n = *(s32 *)(p + 0x278);
         *(s32 *)(p + 0x274) = zero;
         if (n > 0) {
             fn_801CB6E4((void *)0x50204, *(s32 *)(p + 4));
             *(s32 *)(p + 0x278) = zero;
         }
     }
-    register f32 t1 = *(f32 *)(p + 0x254);
-    t = t1 - lbl_8056177C;
+    t = *(f32 *)(p + 0x254) - lbl_8056177C;
     *(u8 *)(p + 0x26c) = 0;
     *(f32 *)(p + 0x254) = fn_801429D0(lbl_80561754, t);
     if (fn_8015A404((void *)arg1) == 0 && self->v37() == 0) {
@@ -2668,7 +2663,7 @@ __repair_addr = (char *)(p + 0x270);
     result = lbl_80561754;
     end = 0;
     if (self->v39()) {
-        nlast = fn_80158D04(a) - 1;
+        nlast = getBonusTrackerRecordCount(a) - 1;
         cur = self->v23();
         if (cur == nlast) end = 1;
     }
@@ -3069,7 +3064,7 @@ struct BonusTracker {
     virtual void v28();
     virtual s32 GetType();         // 0x7C bonus category
     // Past the category getters, the trackers that run on a timer (updateDashBonusTracker,
-    // fn_8015C264 and fn_80159F2C) use these:
+    // updateTimedBonusTracker and fn_80159F2C) use these:
     virtual void scoreEvent();      // 0x80 score one queued event
     virtual void v30();             // 0x84
     virtual void refreshDisplay();  // 0x88 redraw the popup with what has been scored
@@ -3303,46 +3298,46 @@ extern "C" unsigned long long fn_8015C1B0(Unk801577F0 *arg0)
   *((f32 *) (((u8 *) arg0) + 0x27c)) = tail;
 }
 #pragma pop
-extern "C" f32 fn_8015C264(void *arg0, void *arg1) {
+extern "C" f32 updateTimedBonusTracker(void *arg0, void *arg1) {
     f32 var_f31 = lbl_80561754;
     s32 var_r28 = 0;
     s32 temp_r0;
     s32 temp_r0_2;
-    f32 actual = *(f32*)((char*)arg0 + 0x278);
-    f32 absVal = (f32)__fabs(actual);
+    f32 accumulated = *(f32*)((char*)arg0 + 0x278);
+    f32 magnitude = (f32)__fabs(accumulated);
     struct V13 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(void*); };
 
-    if (!(absVal <= lbl_80558DC4[0])) {
-        f32 lim = lbl_80561754;
-        s32 v4 = *(s32*)((char*)arg0 + 0x26C);
-        s32 v274 = *(s32*)((char*)arg0 + 0x274);
-        *(s32*)((char*)arg0 + 0x26C) = v4 + v274;
+    if (!(magnitude <= lbl_80558DC4[0])) {
+        f32 zero = lbl_80561754;
+        s32 pending = *(s32*)((char*)arg0 + 0x26C);
+        s32 events = *(s32*)((char*)arg0 + 0x274);
+        *(s32*)((char*)arg0 + 0x26C) = pending + events;
         {
-            f32 f0 = (actual < lim) ? actual - lbl_80561760 : lbl_80561760 + actual;
-            if ((s32)f0 > 0) {
-                s32 var_r4;
+            f32 rounded = (accumulated < zero) ? accumulated - lbl_80561760 : lbl_80561760 + accumulated;
+            if ((s32)rounded > 0) {
+                s32 extra;
                 if (*(s32*)((char*)arg0 + 0x274) != 0) {
-                    var_r4 = 0;
+                    extra = 0;
                 } else {
-                    f32 t1 = *(f32*)((char*)arg0 + 0x278);
-                    f32 f0_2 = (t1 < lbl_80561754) ? t1 - lbl_80561760 : lbl_80561760 + t1;
-                    var_r4 = (s32)f0_2;
+                    f32 value = *(f32*)((char*)arg0 + 0x278);
+                    f32 roundedBack = (value < lbl_80561754) ? value - lbl_80561760 : lbl_80561760 + value;
+                    extra = (s32)roundedBack;
                 }
                 {
-                    f32 f50;
-                    f32 f250 = *(f32*)((char*)arg0 + 0x250);
-                    temp_r0 = *(s32*)((char*)arg0 + 0x26C) + var_r4;
-                    f50 = 1.0f;
+                    f32 one;
+                    f32 gain = *(f32*)((char*)arg0 + 0x250);
+                    temp_r0 = *(s32*)((char*)arg0 + 0x26C) + extra;
+                    one = 1.0f;
                     *(s32*)((char*)arg0 + 0x264) = temp_r0;
                     *(s32*)((char*)arg0 + 0x260) = temp_r0;
-                    *(f32*)((char*)arg0 + 0x254) = f250;
-                    *(f32*)((char*)arg0 + 0x25C) = f50;
+                    *(f32*)((char*)arg0 + 0x254) = gain;
+                    *(f32*)((char*)arg0 + 0x25C) = one;
                 }
                 ((Fn8015889C*)arg0)->v32();
                 if (*(s32*)((char*)arg0 + 0x248) != 0) {
-                    void *q = *(void**)((char*)arg0 + 0x268);
-                    if (q != 0) {
-                        *(s32*)((char*)q + 8) = 0;
+                    void *displayState = *(void**)((char*)arg0 + 0x268);
+                    if (displayState != 0) {
+                        *(s32*)((char*)displayState + 8) = 0;
                     }
                 }
             }
@@ -3359,8 +3354,8 @@ extern "C" f32 fn_8015C264(void *arg0, void *arg1) {
     if (((Fn8015889C*)arg0)->v39() != 0) {
         temp_r0 = getBonusTrackerRecordCount(arg0) - 1;
         {
-            s32 current = ((Fn8015889C*)arg0)->v23();
-            if (current == temp_r0) {
+            s32 recordIndex = ((Fn8015889C*)arg0)->v23();
+            if (recordIndex == temp_r0) {
                 var_r28 = 1;
             }
         }
@@ -3382,12 +3377,12 @@ extern "C" f32 fn_8015C264(void *arg0, void *arg1) {
     }
 
     if ((*(s32*)((char*)arg0 + 0x274) > 0) || ((temp_r0_2 = *(s32*)((char*)arg1 + 0x2620), temp_r0_2 > 0) != 0)) {
-        f32 newt = *(f32*)((char*)arg0 + 0x27C) + fn_801E7E24();
-        *(f32*)((char*)arg0 + 0x27C) = newt;
-        if ((*(s32*)((char*)arg0 + 0x274) > 0) || (newt > lbl_805617C4)) {
-            s32 count = *(s32*)((char*)arg0 + 0x26C);
-            if (count > 0) {
-                ((void (*)(void*, s32, s32))fn_801CB6E4)((void*)0x48203, *(s32*)((char*)arg0 + 4), count);
+        f32 lingerTime = *(f32*)((char*)arg0 + 0x27C) + fn_801E7E24();
+        *(f32*)((char*)arg0 + 0x27C) = lingerTime;
+        if ((*(s32*)((char*)arg0 + 0x274) > 0) || (lingerTime > lbl_805617C4)) {
+            s32 queued = *(s32*)((char*)arg0 + 0x26C);
+            if (queued > 0) {
+                ((void (*)(void*, s32, s32))fn_801CB6E4)((void*)0x48203, *(s32*)((char*)arg0 + 4), queued);
                 *(s32*)((char*)arg0 + 0x26C) = 0;
             }
             *(f32*)((char*)arg0 + 0x278) = lbl_80561754;
