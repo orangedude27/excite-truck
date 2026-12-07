@@ -2,7 +2,7 @@
 
 extern "C" void GetSelectedMixerDevice(void);
 extern "C" void *GetMixerDevice(void);
-extern "C" void fn_80208D80(int);
+extern "C" void shutdownMixer(int);
 extern "C" int operatorNew(int, void *);
 extern "C" void initSoundMixer(int);
 extern int lbl_8055ED80;
@@ -89,7 +89,7 @@ extern "C" float PSVECMag(void*);
  * setup hands it its object count (fn_80206464). */
 extern void *lbl_8055ED88;
 extern "C" void fn_8020A400(void);
-extern "C" void fn_80208D80(int);
+extern "C" void shutdownMixer(int);
 extern unsigned char lbl_8055ED84;
 #pragma scheduling invalid_target
 extern "C" int fn_802062E8(void) {
@@ -123,7 +123,7 @@ extern "C" int fn_802062E8(void) {
             ((Dispose *)soundManager)->f0(1);
         lbl_8055ED80 = 0;
     }
-    fn_80208D80(lbl_8055ED84 == 0);
+    shutdownMixer(lbl_8055ED84 == 0);
     return 0;
 }
 #pragma scheduling on
@@ -136,7 +136,7 @@ extern "C" void fn_802063D8(void) {
         ((Callback *)lbl_8055ED80)->slot0(1);
     int value = lbl_8055ED84 == 0;
     lbl_8055ED80 = 0;
-    fn_80208D80(value);
+    shutdownMixer(value);
 }
 
 extern "C" int fn_80206430(void) {
@@ -736,15 +736,15 @@ extern "C" void fn_80206EE4(void *arg0, void *arg1, int arg2) {
         virtual void upd(void*, int);
     };
     unsigned char *obj = (unsigned char *)arg0;
+    if (obj[0x64] == 0) return;
     unsigned char *p = (unsigned char *)arg1;
     int count = arg2;
-    if (obj[0x64] == 0) return;
     if ((*(Hnd **)(obj + 0xC))->r38() != 0) {
         fn_80206B14(arg0, (int)arg1, arg2);
         (*(Hnd **)(obj + 0xC))->f54(*(int *)(obj + 0x70), *(int *)(obj + 0x74));
         return;
     }
-    ((Obj *)arg0)->upd(p, count);
+    ((Obj *)arg0)->upd(arg1, arg2);
     (*(Hnd **)(obj + 0xC))->s34(*(float *)(obj + 0x68));
     if (obj[0x19] == 0) return;
     float f31, f30, f29, f28, f27, f26, f25, inv, f23;
