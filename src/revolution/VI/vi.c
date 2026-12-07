@@ -76,7 +76,7 @@ u32 lbl_8055DB64;
 volatile u64 lbl_8055DB68;
 u32 lbl_8055DB70;
 u32 lbl_8055DB74;
-u64 lbl_8055DB78;
+volatile u64 lbl_8055DB78;
 u32 lbl_8055DB80;
 u32 lbl_8055DB84;
 u32 lbl_8055DB88;
@@ -494,7 +494,7 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
   temp_r26_2 = temp_r26_2 & 1;
   if (temp_r26_2 != ((u32) lbl_80558F9C))
   {
-    __VISetYUVSEL(temp_r26_2);
+    ((void (*)(u8))__VISetYUVSEL)(temp_r26_2);
   }
   lbl_80558F9C = temp_r26_2;
   intr1 = OSDisableInterrupts();
@@ -549,25 +549,25 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
       switch (temp_r26_3)
       {
         case 0x1:
-          __VISetCGMS();
+          ((void (*)(void))__VISetCGMS)();
           break;
         case 0x2:
-          __VISetWSS();
+          ((void (*)(void))__VISetWSS)();
           break;
         case 0x4:
-          __VISetClosedCaption();
+          ((void (*)(void))__VISetClosedCaption)();
           break;
         case 0x8:
-          __VISetMacrovision();
+          ((void (*)(void))__VISetMacrovision)();
           break;
         case 0x10:
           __VISetGamma();
           break;
         case 0x20:
-          __VISetTrapFilter();
+          ((void (*)(void))__VISetTrapFilter)();
           break;
         case 0x40:
-          __VISetRGBOverDrive();
+          ((void (*)(void))__VISetRGBOverDrive)();
           break;
       }
       lbl_8055DBE0 &= ~temp_r26_3;
