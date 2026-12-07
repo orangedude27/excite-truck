@@ -28,7 +28,7 @@ extern void fn_801EA394(void);
 extern void DrawList_setViewport(long, long, long, long);
 extern void fn_802CC73C(int);
 extern void fn_801E83D4(void);
-extern void fn_801E8410(void);
+extern void drawPlayerScene(void);
 extern int fn_801B89F8(void);
 extern void fn_801E88B4(long *, long *, long *, long *, long);
 extern void fn_8020625C(void);
@@ -129,10 +129,9 @@ void fn_801E7984(long arg0) {
     long start;
     unsigned sp8;
     long *p;
-    long *p_b1;
     strings = lbl_80339BA0; base = (char *)lbl_80487CE0;
     fn_801E78D8(arg0);
-    start = fn_802E2C20();
+    start = KERNEL_GetTimeMs();
     WaitForNamedResource(strings);
     memcpy(base + 0x100, (void *)arg0, 0x3f8);
     lbl_8055EB12 = 1;
@@ -144,14 +143,14 @@ void fn_801E7984(long arg0) {
     memset(base, 0, 0x10);
     *(long *)(base + 0x10) = 0;
     p[1] = 0; p[2] = 0; p[3] = 0;
-    p_b1 = (long *)(base + 0x10);
+    p = (long *)(base + 0x10);
     fn_801E89FC(); lbl_8055EB10 = 1;
     PumpSystemTasks(); fn_801EA2E8();
     lbl_8055EB3C = operatorNewArray(0xb40, strings + 0x10);
     lbl_8055EB40 = operatorNewArray(0xb40, strings + 0x20);
     lbl_8055EB38 = 0; lbl_8055EB34 = 0; lbl_8055EB08 = 1;
     fn_8001255C(lbl_8055AF18, lbl_80562DA4);
-    fn_801EEFC8(); memset(&sp8, 0, 4); sp8 = *(long *)(arg0 + 0x3e0);
+    Event_ClearAllHandlers(); memset(&sp8, 0, 4); sp8 = *(long *)(arg0 + 0x3e0);
     PumpSystemTasks(); buildDifficultyInfo(); fn_80203C50(2); fn_801EFF4C(); fn_801EA4C4();
     fn_801AEF28(arg0); PumpSystemTasks(); fn_80176460(arg0 + 0x3e4, arg0, &sp8);
     if ((unsigned char)lbl_8055EB11 == 0) fn_8000D7F0(arg0);
@@ -165,8 +164,8 @@ void fn_801E7984(long arg0) {
     fn_8027AA50(); applyTrackSol(); PumpSystemTasks(); fn_801EEE38(); fn_802C6C30(); PumpSystemTasks();
     fn_8001255C(strings + 0x40, lbl_80562DA8); fn_801EA38C(); PumpSystemTasks();
     fn_802023D4(); PumpSystemTasks(); fn_800125D4(strings + 0x4c, 1);
-    fn_8000D878(); fn_802C2C60(1); fn_802C8218(0); fn_80203FEC(); PumpSystemTasks();
-    Abend_Log(strings + 0x60, fn_802E2C20() - start);
+    fn_8000D878(); fn_802C2C60(1); MRModel_SetMode(0); fn_80203FEC(); PumpSystemTasks();
+    Abend_Log(strings + 0x60, KERNEL_GetTimeMs() - start);
     fn_802ECC18(1); PumpSystemTasks();
 }
 #pragma scheduling on
@@ -577,7 +576,7 @@ first_check:
     goto second_check;
 second_loop:
     lbl_8055AF0C = (void *)playerIndex;
-    fn_801E8410();
+    drawPlayerScene();
     playerIndex++;
 second_check:
     if (playerIndex < (long)lbl_8055EB2C) goto second_loop;
@@ -634,7 +633,7 @@ void fn_801E83D4(void) {
 
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_801E8410(void) {
+extern "C" void drawPlayerScene(void) {
     extern int fn_801B89F8(void);
     extern float fn_801E8854(long);
     extern void fn_801E88B4(long *, long *, long *, long *, long);
@@ -668,31 +667,33 @@ extern "C" void fn_801E8410(void) {
     struct Dispatch14 {
         virtual void n0(); virtual void n1(); virtual void n2(); virtual void n3();
     };
-    long a, b, c, d;
+    long viewportLeft, viewportTop, viewportRight, viewportBottom;
     register long zero;
-    register long count;
-    unsigned char *base;
+    register long drawListOffset;
+    unsigned char *drawList;
+    /* Per-player scene pass: set up this player's viewport and draw-list matrix,
+       draw the scene's model batch, then run the draw managers and callbacks. */
     ((void (*)(void))fn_801E837C)();
     if (fn_801B89F8() != 0 && *(void * volatile *)&lbl_8055AF0C != 0) {
         return;
     }
-    count = (long)(*(void * volatile *)&lbl_8055AF0C);
-    count *= 0x38;
-    base = lbl_80487D00 + count;
+    drawListOffset = (long)(*(void * volatile *)&lbl_8055AF0C);
+    drawListOffset *= 0x38;
+    drawList = lbl_80487D00 + drawListOffset;
     zero = 0;
-    a = zero;
-    b = zero;
-    c = sScreenWidth;
-    d = sScreenHeight;
+    viewportLeft = zero;
+    viewportTop = zero;
+    viewportRight = sScreenWidth;
+    viewportBottom = sScreenHeight;
     if (fn_801B89F8() == 0) {
-        fn_801E88B4(&a, &b, &c, &d,
+        fn_801E88B4(&viewportLeft, &viewportTop, &viewportRight, &viewportBottom,
                     (long)(*(void * volatile *)&lbl_8055AF0C));
     }
-    DrawList_setViewport(a, b, c, d);
-    DrawList_loadMatrix(base);
+    DrawList_setViewport(viewportLeft, viewportTop, viewportRight, viewportBottom);
+    DrawList_loadMatrix(drawList);
     fn_801E8854(-1);
     fn_802C2C64((long)(*(void * volatile *)&lbl_8055AF0C));
-    fn_801EA404(base, 0);
+    fn_801EA404(drawList, 0);
     fn_80203EC0();
     beginModelBatch();
     ((void (*)(void))fn_801E8148)();
@@ -1415,7 +1416,7 @@ extern void *getValueFile(void);
 extern void releaseValueFile(void *);
 extern int fn_8002B1D8(const char *, const char *, int);
 extern double fn_801DCF48(long, float, float);
-extern double fn_8002F234(float);
+extern double mslSqrt(float);
 extern void fn_801FA8E0(void *, void *, long);
 extern long fn_802C6FC0(void *, long, long);
 extern int strcmp(const char *, const char *);
@@ -1558,7 +1559,7 @@ void fn_801E96D8(long arg0)
                             *(float *)((char *)vol + 0x28) = lbl_80562E20;
                             *(float *)((char *)vol + 0x2C) = halfLen;
                             *(long *)((char *)vol + 0x34) = 0;
-                            *(float *)((char *)vol + 0x30) = lbl_80562DF0 + (float)fn_8002F234(lbl_80562DF0 * lbl_80562DF0 + lbl_80562E20 * lbl_80562E20 + halfLen * halfLen);
+                            *(float *)((char *)vol + 0x30) = lbl_80562DF0 + (float)mslSqrt(lbl_80562DF0 * lbl_80562DF0 + lbl_80562E20 * lbl_80562E20 + halfLen * halfLen);
                         }
                         ((void (*)(void *, long))(*(void ***)vol)[16])(vol, 0x3EA);
                         fn_801FA8E0(vol, &mtx, -1);
