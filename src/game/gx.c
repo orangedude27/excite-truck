@@ -2401,7 +2401,7 @@ extern int GXLoadNrmMtxImm(void *, int);
 extern int buildLookAtFrame(void *, void *, void *);
 extern float lbl_80564F90, lbl_80564FD8;
 extern unsigned char sSurfaceMtxActive;
-extern Mtx24_802D1C04 lbl_802FAC90;
+extern GXMtx24 lbl_802FAC90;
 extern float lbl_80564F90, lbl_80564FD8, lbl_80564F88;
 #pragma push
 #pragma scheduling on
