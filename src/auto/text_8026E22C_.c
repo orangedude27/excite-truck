@@ -38,6 +38,9 @@ static inline void mtx_to_quat(float m[3][3], float *q) {
 extern float __fabsf(float);
 extern double fabs(double);
 extern double __fabs(double);
+#pragma push
+#pragma processor 750
+#pragma use_lmw_stmw off
 void fn_8026E22C(float *out, const float *a, const float *b, float t) {
     float q[4], av[4], bv[4];
     mtx_to_quat((float (*)[3])a, av);
@@ -59,6 +62,7 @@ void fn_8026E22C(float *out, const float *a, const float *b, float t) {
         out[11] = a[11] + t * (b[11] - a[11]);
     }
 }
+#pragma pop
 
 void fn_8026E688(f32* arg0, f32* __restrict arg1, f32* __restrict arg2, f32* arg3) {
     volatile f32 delta[3];
