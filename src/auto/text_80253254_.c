@@ -236,10 +236,8 @@ __declspec(section ".sdata") extern char lbl_8055C138[];
 extern "C" float lbl_80563A10, lbl_80563A14, lbl_80563A18;
 #pragma push
 #pragma processor 750
-#pragma scheduling 603
+#pragma scheduling 750
 extern "C" void fn_80253510(void *arg0, unsigned char *arg1) {
-char *__repair_addr;
-
     struct Stack {
         float sp8;
         float spC;
@@ -276,6 +274,7 @@ char *__repair_addr;
     register float temp_f2;
     register float var_f2;
     register float temp_f3;
+    float half;
     register float var_f4;
     register float temp_f29;
     register float temp_f30;
@@ -306,9 +305,7 @@ copy_body:
     if ((signed char)temp_r3 != 0) goto copy_limit;
 copy_done:
     boundedSprintf(stack.sp18, 0x20, labels + 0x18, stack.sp38);
-__repair_addr = (char *)((unsigned char *)arg0 + 0x10);
-
-    *(int *)(__repair_addr) = fn_802C6FC0(stack.sp18, 0, (int)stack.sp38);
+    *(int *)((unsigned char *)arg0 + 0x10) = fn_802C6FC0(stack.sp18, 0, (int)stack.sp38);
     boundedSprintf(stack.sp18, 0x20, labels + 0x24, stack.sp38);
     *(int *)((unsigned char *)arg0 + 0x14) = fn_802C6FC0(stack.sp18, 0, (int)stack.sp38);
     boundedSprintf(stack.sp18, 0x20, labels + 0x34, stack.sp38);
@@ -350,7 +347,7 @@ __repair_addr = (char *)((unsigned char *)arg0 + 0x10);
     temp_f31 = *(float *)((unsigned char *)arg0 + 0x470);
     *(float *)((unsigned char *)arg0 + 0x594) = *(float *)((unsigned char *)arg0 + 0x548);
     releaseValueFile(manager, temp_f1, temp_f2, temp_f3);
-    temp_f3 = lbl_80563A18;
+    half = lbl_80563A18;
 
     var_r4_2 = arg0;
     var_r5_2 = arg0;
@@ -369,21 +366,22 @@ __repair_addr = (char *)((unsigned char *)arg0 + 0x10);
         else var_f4 = temp_f31;
         if (var_r3 != 0) var_f0 = lbl_80563A10;
         else var_f0 = lbl_80563A14;
-        var_f2 = temp_f3 * var_f0 * var_f4;
+        var_f2 = half * var_f0;
+        var_f2 *= var_f4;
         stack.spC = *(float *)((unsigned char *)var_r4_2 + 0x4F4) -
                     *(float *)((unsigned char *)var_r4_2 + 0x4DC);
         stack.sp8 = var_f2;
         if (var_r0_2) var_f0_2 = lbl_80563A14;
         else var_f0_2 = lbl_80563A10;
-        sp8 = temp_f3 * (float)var_f0_2;
+        sp8 = half * (float)var_f0_2;
         var_f2 = stack.sp8;
         var_f0 = stack.spC;
         var_r4_2 = (unsigned char *)var_r4_2 + 0x24;
         *(float *)((unsigned char *)var_r5_2 + 0x42C) = var_f2;
         temp_f1_2 = temp_f29 * sp8;
         *(float *)((unsigned char *)var_r5_2 + 0x430) = var_f0;
-        *(float *)((unsigned char *)var_r5_2 + 0x434) = temp_f1_2;
         var_r6_2 += 1;
+        *(float *)((unsigned char *)var_r5_2 + 0x434) = temp_f1_2;
         stack.sp10 = temp_f1_2;
     }
     fn_80253890(arg0, stack.sp38);
