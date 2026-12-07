@@ -865,7 +865,10 @@ static inline BOOL VIEnableDimmingInline(BOOL enable)
     return prev;
 }
 
-void fn_8005954C(void)
+/* Initialize the VI library: set up the video registers and display geometry,
+   install the retrace handler and shutdown hook, then switch the VI into
+   Revolution display mode. */
+void initializeVI(void)
 {
   extern u16 lbl_803118DC[];
   extern SomeVIStruct lbl_8038F398;
