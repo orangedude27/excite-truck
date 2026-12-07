@@ -647,7 +647,7 @@ static void cbForStateGoToRetry(u32 intType) {
     }
 }
 
-static void stateCheckID(void) {
+/* After the disc ID has been read: for a disk-change command it adopts the new disc ID and starts reading the TOC, otherwise it verifies the ID matches the one the game booted from and stops the motor when it does not. */ static void stateCheckID(void) {
     switch (CurrCommand) {
     case COMMAND_CHANGE_DISK:
         ChangedDisc = FALSE;
