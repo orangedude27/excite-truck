@@ -903,6 +903,7 @@ void smoothSteeringToward(void *driver, float target) {
     steerValue[0] = product;
     setTruckSteerValue(*(void **)((char *)driver + 0x294), (float)(double)product);
 }
+#pragma pop
 #pragma scheduling on
 void fn_801942B8(void *obj, float input) {
     /* Clamp the input to [0,1] (upper lbl_80562140=1.0, lower lbl_80562144=0.0),
