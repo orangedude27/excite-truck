@@ -38,7 +38,6 @@ static inline void mtx_to_quat(float m[3][3], float *q) {
 extern float __fabsf(float);
 extern double fabs(double);
 extern double __fabs(double);
-#pragma scheduling invalid_target
 void fn_8026E22C(float *out, const float *a, const float *b, float t) {
     float q[4], av[4], bv[4];
     mtx_to_quat((float (*)[3])a, av);
