@@ -214,162 +214,183 @@ void* __dt__Q28PSSystem7SeqHeapFv_8025E614(void* arg0, int arg1) {
 }
 
 #pragma cplusplus on
+#pragma push
+#pragma scheduling 603
 extern "C" int fn_8025E678(void) {
     typedef SeqObj Obj;
-    struct Key { int a; int b; unsigned char c; } out, tmp;
-    volatile char pad[0xC];
-    char buf0[0x24], buf1[0x24], buf2[0x24];
-    char *base, *recPtr, *dest1, *dest2, *dest3, *p, *q, *src, *chosen, *arr;
-    Obj *obj, *item, *o1;
-    void *obj300, *table, *key;
-    int i, ii, found, cnt, n, sel, foundIdx, byteOff, t;
+    struct SeqObjPlain {
+        virtual int v8();
+        virtual int vC();
+        virtual int v10();
+        virtual int v18();
+        virtual int v14();
+        virtual char *get2Plain();
+    };
+    struct NameEntry { char name[0x38]; };
+    struct NameTable {
+        NameEntry *entries;
+        int count;
+        int find(const char *s) {
+            for (int idx = 0; idx < count; idx++) {
+                if (stricmp(entries[idx].name, s) == 0) {
+                    return idx;
+                }
+            }
+            return -1;
+        }
+    };
+    struct Obj300 {
+        char pad0[0x18];
+        NameTable *table;
+        int foundIdx;
+        int field20;
+        unsigned char field24;
+        unsigned char flag25;
+        unsigned char pad26[2];
+        int field28;
+        void set(const int *info) {
+            field20 = info[1];
+            field24 = *(unsigned char *)&info[2];
+            char *key = (char *)fn_80016510(info[0]);
+            foundIdx = table->find(key + 0x2C);
+            field28 = *(int *)(key + field20 * 4 + 0x64);
+        }
+    };
+    struct DbgCtx {
+        Obj *list;
+        Obj *seq[3];
+        int cur;
+        void *heap;
+        struct { char name[0x20]; int state; } rows[6];
+        struct { char a[0x20]; char b[0x20]; char c[0x14]; int sel; } sub[6];
+        Obj300 *objs[6];
+    };
+    char buf2[0x24];
+    char buf1[0x24];
+    char buf0[0x24];
+    int outArr[3];
+    int tmpArr[3];
+    int cnt;
+    int found;
     char c;
 
     if (SeqNextHasItem()) {
         *(int *)((char *)lbl_8055F3D4 + 0x10) = *(int *)((char *)lbl_8055F3D4 + 0x10) + 1;
-        base = (char *)lbl_8055F3D4;
-        memset(base + 0x18, 0, 0xD8);
-        memset(base + 0xF0, 0, 0x210);
-        p = base;
-        dest1 = base + 0x18;
-        i = 0;
-        while (i < ((cnt = (*(Obj **)base)->vC()) >= 6 ? 6 : cnt)) {
-            obj = *(Obj **)base;
-            item = obj->get(i);
-            src = (char *)item->vC();
-            q = dest1;
-            n = 0x20;
-            for (;;) {
-                c = *src++;
-                *q++ = c;
-                if (c == 0) break;
-                if (--n <= 0) {
+        DbgCtx *ctx = (DbgCtx *)lbl_8055F3D4;
+
+        memset((char *)ctx + 0x18, 0, 0xD8);
+        memset((char *)ctx + 0xF0, 0, 0x210);
+
+        for (int i = 0; i < (((cnt = ctx->list->vC()) >= 6) ? 6 : cnt); i++) {
+            char *src = (char *)ctx->list->get(i)->vC();
+            int temp = 0x20;
+            char *q = ctx->rows[i].name;
+            goto copyNameByte;
+            do {
+                if (--temp <= 0) {
                     q[-1] = 0;
                     break;
                 }
-            }
-            *(int *)(p + 0x38) = (i == *(int *)(base + 0x10)) ? 6 : 7;
-            dest1 += 0x24;
-            p += 0x24;
-            i++;
+            copyNameByte:
+                c = *src++;
+                *q++ = c;
+            } while (c != 0);
+            ctx->rows[i].state = (i == ctx->cur) ? 6 : 7;
         }
-        recPtr = base;
-        ii = 0;
+
         found = 0;
-        do {
-            obj = *(Obj **)(recPtr + 4);
-            n = *(int *)(base + 0x10);
-            if (obj->vC() > n) {
-                obj = *(Obj **)(recPtr + 4);
-                item = obj->get(n);
-                if (item->test() != 0) found = 1;
+        for (int s = 0; (int)s < 3; s++) {
+            if (ctx->seq[s]->vC() > ctx->cur) {
+                if (ctx->seq[s]->get(ctx->cur)->test() != 0) {
+                    found = 1;
+                }
             }
-            ii++;
-            recPtr += 4;
-        } while (ii < 3);
-        *(unsigned char *)(*(char **)(base + 0x300) + 0x25) = 0;
-        *(unsigned char *)(*(char **)(base + 0x304) + 0x25) = 0;
-        *(unsigned char *)(*(char **)(base + 0x308) + 0x25) = 0;
-        *(unsigned char *)(*(char **)(base + 0x30C) + 0x25) = 0;
-        *(unsigned char *)(*(char **)(base + 0x310) + 0x25) = 0;
-        *(unsigned char *)(*(char **)(base + 0x314) + 0x25) = 0;
+        }
+
+        for (int j = 0; (unsigned)j < 6; j++) {
+            ctx->objs[j]->flag25 = 0;
+        }
+
         if (found) {
-            obj = *(Obj **)base;
-            item = obj->get(*(int *)(base + 0x10));
-            recPtr = base;
-            dest1 = base + 0xF0;
-            dest2 = base + 0x110;
-            dest3 = base + 0x130;
-            i = 0;
-            while (i < ((cnt = item->cnt2()) >= 6 ? 6 : cnt)) {
-                o1 = item->get2(i);
-                src = (char *)o1->vC();
-                q = dest1;
-                n = 0x20;
-                for (;;) {
-                    c = *src++;
-                    *q++ = c;
-                    if (c == 0) break;
+            Obj *item = ctx->list->get(ctx->cur);
+            for (int i = 0; i < (((cnt = item->cnt2()) >= 6) ? 6 : cnt); i++) {
+                Obj *o1 = item->get2(i);
+                char *src = (char *)o1->vC();
+                int n = 0x20;
+                char *q = ctx->sub[i].a;
+                goto copyFirstDetailByte;
+                do {
                     if (--n <= 0) {
                         q[-1] = 0;
                         break;
                     }
-                }
-                src = (char *)o1->get2(0);
-                src = (char *)((Obj *)src)->vC();
-                q = dest2;
-                n = 0x20;
-                for (;;) {
+                copyFirstDetailByte:
                     c = *src++;
                     *q++ = c;
-                    if (c == 0) break;
+                } while (c != 0);
+
+                src = ((SeqObjPlain *)o1)->get2Plain();
+                n = 0x20;
+                q = ctx->sub[i].b;
+                goto copySecondDetailByte;
+                do {
                     if (--n <= 0) {
                         q[-1] = 0;
                         break;
                     }
-                }
+                copySecondDetailByte:
+                    c = *src++;
+                    *q++ = c;
+                } while (c != 0);
+
+                int t;
                 t = o1->v20();
                 fn_8001BC38(buf0, fn_8000DA10((void *)t), (void *)0x20507, (void *)t, 0);
                 t = o1->v20();
                 fn_8001BC38(buf1, fn_8000DA10((void *)t), (void *)0x20507, (void *)t, 1);
                 t = o1->v20();
                 fn_8001BC38(buf2, fn_8000DA10((void *)t), (void *)0x20507, (void *)t, 2);
-                *(unsigned char *)(*(char **)(base + 0x300) + 0x25) = 1;
+
+                ctx->objs[i]->flag25 = 1;
                 if (fn_8001BD6C(buf0, buf1) != 0) {
                     if (fn_8001BD6C(buf0, buf2) != 0) {
-                        fn_8001BD38(buf0, dest3, 0x14);
-                        *(int *)(recPtr + 0x144) = 0;
+                        fn_8001BD38(buf0, ctx->sub[i].c, 0x14);
+                        ctx->sub[i].sel = 0;
                     } else if (statValueIsSet(buf2) != 0) {
-                        fn_8001BD38(buf2, dest3, 0x14);
-                        *(int *)(recPtr + 0x144) = 2;
+                        fn_8001BD38(buf2, ctx->sub[i].c, 0x14);
+                        ctx->sub[i].sel = 2;
                     }
                 } else if (fn_8001BD6C(buf1, buf2) != 0) {
-                    fn_8001BD38(buf1, dest3, 0x14);
-                    *(int *)(recPtr + 0x144) = 1;
+                    fn_8001BD38(buf1, ctx->sub[i].c, 0x14);
+                    ctx->sub[i].sel = 1;
                 } else if (statValueIsSet(buf2) != 0) {
-                    fn_8001BD38(buf2, dest3, 0x14);
-                    *(int *)(recPtr + 0x144) = 2;
+                    fn_8001BD38(buf2, ctx->sub[i].c, 0x14);
+                    ctx->sub[i].sel = 2;
                 } else {
-                    formatTenthsTime(dest3, 0x14, -lbl_80558DC0[0]);
-                    *(int *)(recPtr + 0x144) = 0;
-                    *(unsigned char *)(*(char **)(base + 0x300) + 0x25) = 0;
+                    formatTenthsTime(ctx->sub[i].c, 0x14, -lbl_80558DC0[0]);
+                    ctx->sub[i].sel = 0;
+                    ctx->objs[i]->flag25 = 0;
                 }
-                if (*(unsigned char *)(*(char **)(base + 0x300) + 0x25) != 0) {
-                    chosen = 0;
-                    sel = *(int *)(recPtr + 0x144);
-                    if (sel == 0) chosen = buf0;
-                    else if (sel == 1) chosen = buf1;
-                    else if (sel == 2) chosen = buf2;
-                    fn_8001BD54(&out, chosen);
-                    tmp = out;
-                    obj300 = *(void **)(base + 0x300);
-                    *(int *)((char *)obj300 + 0x20) = out.b;
-                    *(unsigned char *)((char *)obj300 + 0x24) = tmp.c;
-                    key = fn_80016510(out.a);
-                    table = *(void **)((char *)obj300 + 0x18);
-                    arr = *(char **)table;
-                    foundIdx = 0;
-                    byteOff = 0;
-                    for (;;) {
-                        if (foundIdx >= *(int *)((char *)table + 4)) {
-                            foundIdx = -1;
-                            break;
-                        }
-                        if (stricmp(arr + byteOff, (char *)key + 0x2C) == 0) break;
-                        byteOff += 0x38;
-                        foundIdx++;
+
+                if (ctx->objs[i]->flag25 != 0) {
+                    char *chosen = 0;
+                    int sel = ctx->sub[i].sel;
+                    if (sel == 0) {
+                        chosen = buf0;
+                    } else if (sel == 1) {
+                        chosen = buf1;
+                    } else if (sel == 2) {
+                        chosen = buf2;
                     }
-                    *(int *)((char *)obj300 + 0x1C) = foundIdx;
-                    *(int *)((char *)obj300 + 0x28) = *(int *)((char *)key + *(int *)((char *)obj300 + 0x20) * 4 + 0x64);
+                    fn_8001BD54(outArr, chosen);
+                    tmpArr[0] = outArr[0];
+                    tmpArr[1] = outArr[1];
+                    tmpArr[2] = outArr[2];
+                    ctx->objs[i]->set(tmpArr);
                 }
-                dest1 += 0x58;
-                dest2 += 0x58;
-                base += 4;
-                dest3 += 0x58;
-                recPtr += 0x58;
-                i++;
             }
         }
+
         {
             char *r17 = (char *)lbl_8055F3D4;
             int g, e, a;
@@ -386,7 +407,6 @@ extern "C" int fn_8025E678(void) {
     }
     return 0;
 }
-
 extern "C" int fn_8025ECBC(void)
 {
   typedef SeqObj Obj;
