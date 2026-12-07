@@ -11,6 +11,9 @@
 
 #include <new.h>
 
+extern "C" void calcTextBoxRect(nw4hbm::ut::Rect* pRect, const nw4hbm::lyt::TextBox* pTextBox,
+                                nw4hbm::ut::WideTextWriter* pWriter);
+
 namespace nw4hbm {
 namespace lyt {
 NW4HBM_UT_GET_DERIVED_RUNTIME_TYPEINFO(TextBox, Pane);
@@ -347,6 +350,7 @@ const ut::Rect TextBox::GetTextDrawRect(const DrawInfo& drawInfo) const {
 }
 
 void TextBox::DrawSelf(const DrawInfo& drawInfo) {
+#pragma paired_single on
     if (mTextBuf == NULL || mpFont == NULL || mpMaterial == NULL) {
         return;
     }
