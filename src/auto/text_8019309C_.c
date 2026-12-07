@@ -10,7 +10,7 @@ extern void fn_801945F8(void *);
 extern void fn_80196DC4(void *);
 extern void fn_80195F6C(void *, void *);
 extern void updateAiTuningBlend(void *);
-extern void fn_80195654(void *, void *);
+extern void updateAIDriverTarget(void *, void *);
 extern void fn_801933FC(void *, void *);
     extern double fn_8002F234(float);
     extern float lbl_8055E584, lbl_8055E588;
@@ -1618,19 +1618,21 @@ extern void fn_8019743C(void *, void *);
 extern void fn_80197BD0(void *, void *);
 extern void steerAIDriverOutputVector(void *, float *);
 extern unsigned char fn_80167544(int);
-void fn_80195654(void *arg0, void *arg1)
+/* Compute the AI driver's target position by blending the path waypoint values at +0x24 of the
+ * two cursors (+0x1A0 / +0x16C), then run the driver smoothing, steering and output update passes. */
+void updateAIDriverTarget(void *self, void *out)
 {
   struct IntPair
   {
-    int word0;
-    int word1;
+    int x;
+    int y;
   };
   struct Scratch
   {
-    int word0;
-    int word1;
-    float value0;
-    float value1;
+    int x;
+    int y;
+    float z;
+    float w;
   } scratch;
   float threshold = 1.5f;
   float previous;
@@ -1643,26 +1645,26 @@ void fn_80195654(void *arg0, void *arg1)
   void *left;
   void *right;
   int flags;
-  current = *((volatile float *) (((char *) arg0) + 0x26C));
-  previous = *((volatile float *) (((char *) arg0) + 0x1D0));
-  *((volatile int *) (((char *) arg0) + 0x2D0)) = 0;
+  current = *((volatile float *) (((char *) self) + 0x26C));
+  previous = *((volatile float *) (((char *) self) + 0x1D0));
+  *((volatile int *) (((char *) self) + 0x2D0)) = 0;
   difference = current - previous;
   doInterpolate = difference < threshold;
   if (doInterpolate)
   {
-    first = *((void **) (((char *) arg0) + 0x1A0));
-    second = *((void **) (((char *) arg0) + 0x16C));
+    first = *((void **) (((char *) self) + 0x1A0));
+    second = *((void **) (((char *) self) + 0x16C));
     left = *((void **) (((char *) first) + 0x14));
     right = *((void **) (((char *) second) + 0x14));
     {
       float nextA = *((float *) (((char *) left) + 0x24));
       float baseA = *((float *) (((char *) first) + 0x24));
       float deltaA = nextA - baseA;
-      float scaleA = *((float *) (((char *) arg0) + 0x1A4));
+      float scaleA = *((float *) (((char *) self) + 0x1A4));
       float baseB, nextB, deltaB, scaleB, valueA, valueB, fraction;
       nextB = *((float *) (((char *) right) + 0x24));
       baseB = *((float *) (((char *) second) + 0x24));
-      scaleB = *((float *) (((char *) arg0) + 0x170));
+      scaleB = *((float *) (((char *) self) + 0x170));
       valueA = baseA + (scaleA * deltaA);
       valueB = baseB + (scaleB * (nextB - baseB));
       fraction = difference / threshold;
@@ -1675,47 +1677,47 @@ void fn_80195654(void *arg0, void *arg1)
     float base;
     float value;
     float delta;
-    first = *((void **) (((char *) arg0) + 0x1A0));
+    first = *((void **) (((char *) self) + 0x1A0));
     left = *((void **) (((char *) first) + 0x14));
     next = *((float *) (((char *) left) + 0x24));
     base = *((float *) (((char *) first) + 0x24));
-    value = *((float *) (((char *) arg0) + 0x1A4));
+    value = *((float *) (((char *) self) + 0x1A4));
     delta = next - base;
     interpolated = base + (value * delta);
   }
-  if ((*((int *) (((char *) arg0) + 0x268))) == 1)
+  if ((*((int *) (((char *) self) + 0x268))) == 1)
   {
-    ((void (*)(void *, void *, float)) computeAIDriverControls)(arg0, arg1, interpolated);
+    ((void (*)(void *, void *, float)) computeAIDriverControls)(self, out, interpolated);
   }
   else
   {
     if (1)
     {
-      ((void (*)(void *, void *, float)) fn_80194FD0)(arg0, arg1, interpolated);
+      ((void (*)(void *, void *, float)) fn_80194FD0)(self, out, interpolated);
     }
-    if (((*((float *) (((char *) arg0) + 0x26C))) - (*((float *) (((char *) arg0) + 0x1E4)))) < (*((float *) (((char *) arg0) + 0x2BC))))
+    if (((*((float *) (((char *) self) + 0x26C))) - (*((float *) (((char *) self) + 0x1E4)))) < (*((float *) (((char *) self) + 0x2BC))))
     {
-      *((struct IntPair *) (&scratch)) = *((struct IntPair *) arg1);
-      scratch.value0 = ((float *) arg1)[2];
-      scratch.value1 = ((float *) arg1)[3];
-      ((void (*)(void *, float *, float)) fn_801955F0)(arg0, (float *) (&scratch), interpolated);
+      *((struct IntPair *) (&scratch)) = *((struct IntPair *) out);
+      scratch.z = ((float *) out)[2];
+      scratch.w = ((float *) out)[3];
+      ((void (*)(void *, float *, float)) fn_801955F0)(self, (float *) (&scratch), interpolated);
       {
-        float t = ((*((float *) (((char *) arg0) + 0x26C))) - (*((float *) (((char *) arg0) + 0x1E4)))) / (*((float *) (((char *) arg0) + 0x2BC)));
+        float t = ((*((float *) (((char *) self) + 0x26C))) - (*((float *) (((char *) self) + 0x1E4)))) / (*((float *) (((char *) self) + 0x2BC)));
         t = t * t;
-        fn_80194AF4(arg0, (float *) arg1, (float *) (&scratch), (float *) arg1, t);
+        fn_80194AF4(self, (float *) out, (float *) (&scratch), (float *) out, t);
       }
     }
   }
-  fn_801971AC(arg0, arg1);
-  *((float *) (((char *) arg0) + 0x1C)) = ((float *) arg1)[2];
-  fn_801981A0(arg0, arg1);
-  fn_8019743C(arg0, arg1);
-  fn_80197BD0(arg0, arg1);
-  steerAIDriverOutputVector(arg0, arg1);
-  flags = ((int (*)(int)) fn_80167544)(*((int *) (((char *) arg0) + 0x290)));
+  fn_801971AC(self, out);
+  *((float *) (((char *) self) + 0x1C)) = ((float *) out)[2];
+  fn_801981A0(self, out);
+  fn_8019743C(self, out);
+  fn_80197BD0(self, out);
+  steerAIDriverOutputVector(self, out);
+  flags = ((int (*)(int)) fn_80167544)(*((int *) (((char *) self) + 0x290)));
   if (flags != 0)
   {
-    *((int *) (((char *) arg0) + 0x2D0)) |= 0x50;
+    *((int *) (((char *) self) + 0x2D0)) |= 0x50;
   }
 }
 
@@ -1724,7 +1726,7 @@ void fn_80195830(void *arg0) {
     struct Fields { unsigned char pad[0x20]; float x; float y; unsigned char mid[0x18]; float outX; float outY; };
     struct Fields* obj = (struct Fields*)arg0;
     float length, denominator, scale;
-    ((void (*)(void*, void*))fn_80195654)(arg0, (void*)((unsigned long)arg0 + 0x20));
+    ((void (*)(void*, void*))updateAIDriverTarget)(arg0, (void*)((unsigned long)arg0 + 0x20));
     fn_801933FC(obj, &obj->x);
     obj->outX = obj->x;
     obj->outY = obj->y;
@@ -1741,7 +1743,7 @@ extern void fn_80195F6C(void *, void *);
 extern void updateAiTuningBlend(void *);
 extern float sCurrentGameTime;
 extern float lbl_80562144;
-extern void fn_80195654(void *, void *);
+extern void updateAIDriverTarget(void *, void *);
 extern void fn_801933FC(void *, void *);
 extern double fn_8002F234(float);
 extern float lbl_80562140;
@@ -3366,9 +3368,9 @@ extern "C" void recordTruckTargetHit(void *arg0, int arg1, float farg0, float fa
             field38 = *(float *)((char *)result + 0x38);
             v0 = vals[0];
             term1 = field3C * v1;
-            term2 = field38 * v0;
+            v0 *= field38;
             height = *(float *)(p + 0x278) + motion;
-            sum = term2 + term1;
+            sum = v0 + term1;
             *(float *)(p + 0xF8) = farg1;
             *(int *)(p + 0x114) = arg1;
             k = 1.1f;
@@ -4094,7 +4096,7 @@ int fn_80198EA4(void) { return 0; }
 extern void fn_801958D8();
 extern void fn_80195F6C(void *, void *);
 extern void updateAiTuningBlend(void *);
-extern void fn_80195654(void *, void *);
+extern void updateAIDriverTarget(void *, void *);
 extern void fn_801933FC(void *, void *);
 extern double fn_8002F234(float);
 extern float sCurrentGameTime, lbl_80562144, lbl_80562140, lbl_80562148, lbl_80562204;
