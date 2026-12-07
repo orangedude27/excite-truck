@@ -919,6 +919,8 @@ extern double lbl_805635B0;
 extern float lbl_805635B8;
 extern float lbl_805635BC;
 #pragma push
+#pragma processor 750
+#pragma scheduling 603
 #pragma use_lmw_stmw off
 #pragma opt_propagation on
 #pragma opt_dead_assignments on
