@@ -651,8 +651,6 @@ extern "C" void drawDashHelperText(s32, s32, void *, u32, f32, f32, f32);
 extern "C" f32 fn_801452A0(s32, f32);
 extern "C" void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
 extern "C" s32 lbl_80559E1C;
-#pragma push
-#pragma scheduling 603
 extern "C" void fn_80145B50(void *arg0, s32 arg1)
 {
   f32 value = (f32) (s32) arg1;
@@ -662,7 +660,6 @@ extern "C" void fn_80145B50(void *arg0, s32 arg1)
   *((f32 *) (((u8 *) arg0) + 8)) = multiplier;
   *((f32 *) arg0) = multiplier * value;
 }
-#pragma pop
 
 #pragma dont_inline on
 #pragma push
