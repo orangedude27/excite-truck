@@ -358,7 +358,6 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
         *(float *)((char *)arg0 + 0xD0) = 0.0f;
     }
 }
-#pragma opt_propagation reset
 #pragma pop
 
 #pragma push
