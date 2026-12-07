@@ -25078,15 +25078,14 @@ static inline s32 findBtnSlot(s32 key, s32 val, s32 count) {
     }
     return -1;
 }
-static inline s32 checkFourAnms(u8 *self, s32 f10, s32 a0, s32 a1, s32 a2, s32 a3) {
+static inline void checkFourAnms(u8 *self, s32 f10, s32 a0, s32 a1, s32 a2, s32 a3, s32 &active) {
     if (f10 != 2 ||
         *(s32 *)((u8 *)*(void **)(self + 0x298 + a0 * 4) + 0x14) == 1 ||
         *(s32 *)((u8 *)*(void **)(self + 0x298 + a1 * 4) + 0x14) == 1 ||
         *(s32 *)((u8 *)*(void **)(self + 0x298 + a2 * 4) + 0x14) == 1 ||
         *(s32 *)((u8 *)*(void **)(self + 0x298 + a3 * 4) + 0x14) == 1) {
-        return 0;
+        active = 0;
     }
-    return 1;
 }
 extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
 #define PLAY_FOCUS_SE() \
