@@ -1768,7 +1768,7 @@ void *fn_802A7614(void *obj, s32 doDelete) {
 extern f32 lbl_80564858, lbl_805648C8;
 #pragma push
 #pragma scheduling 603
-FN_802A7680_RET fn_802A7680(s32 arg0)
+void fn_802A7680(s32 arg0)
 {
   u8 *object = (u8 *) arg0;
   f32 amplitude = 0.7f;
