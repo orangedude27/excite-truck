@@ -950,7 +950,6 @@ extern unsigned char lbl_8055AFC8;
 extern float lbl_8055EBBC, lbl_80562E8C, lbl_80562E9C, lbl_80562EA0;
 extern float lbl_80562EA4, lbl_80562EA8, lbl_80562EAC, lbl_80562EB0, lbl_80562EB4;
 extern float lbl_80562EB8, lbl_80562EBC, lbl_80562EC0, lbl_80562EC4;
-#pragma push
 #pragma cplusplus on
 struct Vec3_1ED718 {
     float x, y, z;
@@ -959,7 +958,7 @@ struct DPair_1ED718 {
     int a, b;
     DPair_1ED718() { a = 0; b = 0; }
 };
-#pragma pop
+#pragma cplusplus reset
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
