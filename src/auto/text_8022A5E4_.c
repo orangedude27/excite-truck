@@ -418,7 +418,7 @@ struct UIStyle {
 #endif
 __declspec(section ".sdata2") extern double lbl_80563590;
 void screenToViewportRect(int unused0, char *unused1, int screenX, int screenY, int *outLeft, int *outTop, int *outRight, int *outBottom) {
-    /* Convert screen coordinates to viewport rect (left, top, right, bottom) via fn_8022ACFC. */
+    /* Convert screen coordinates to viewport rect (left, top, right, bottom) via UIStyle_textBounds. */
     float left, top, right, bottom;
     float fx = (float)screenX;
     float fy = (float)screenY;
