@@ -190,7 +190,13 @@ int fn_801B81E0(void *__restrict arg0) {
 
 #pragma push
 #pragma cplusplus on
+#pragma scheduling 603
 #pragma dont_inline on
+struct Arg_801B826C {
+    char pad[0x3E4];
+    int f3e4;
+    int f3e8;
+};
 extern "C" void fn_801B826C(void *arg0)
 {
   unsigned char value;
