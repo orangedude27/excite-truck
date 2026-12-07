@@ -3370,14 +3370,14 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *arg0, void *arg1) {
         }
     }
 
-    if ((fn_80141F7C(*(f32*)((char*)arg0 + 0x254)) != 0) || (atLastRecord != 0)) {   // hold timer expired
-        if (*(s32*)((char*)arg0 + 0x264) > 0) {
+    if ((fn_80141F7C(arg0->m254) != 0) || (atLastRecord != 0)) {   // hold timer expired
+        if (arg0->m264 > 0) {
             score = ((f32 (*)(void*, void*))fn_8015A368)(arg0, arg1);
         }
         if (atLastRecord == 0) {
             flushPendingBonusEvent((Unk8015A368C*)arg0);
         }
-    } else if (*(s32*)((char*)arg0 + 0x264) > 0) {
+    } else if (arg0->m264 > 0) {
         ((Fn8015889C*)arg0)->v34();                     // refresh the popup while the bonus keeps scoring
     }
 
