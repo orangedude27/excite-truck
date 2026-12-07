@@ -828,51 +828,30 @@ extern "C" void fn_802085EC(void) {
 }
 
 extern char lbl_8033BE80[];
-#pragma push
-#pragma scheduling invalid_target
-void fn_80208620(void *arg0, void *arg1)
-{
-  typedef struct
-  {
-    int *ptr;
-    int count;
-  } Ent;
-  typedef struct
-  {
-    char pad0[0xc];
-    int *base;
-    int total;
-    Ent ents[9];
-  } Hdr;
-  Hdr *h = (Hdr *) arg0;
-  int idx = *((int *) (((char *) arg1) + 0x44));
-  int *found = 0;
-  int i;
-  int j;
-  for (i = 0; 0 < h->ents[idx].count; i++)
-  {
-    if (((void *) h->ents[idx].ptr[i]) == arg1)
-    {
-      found = &h->ents[idx].ptr[i];
-      break;
+void fn_80208620(void* arg0, void* arg1) {
+    typedef struct { int *ptr; int count; } Ent;
+    typedef struct { char pad0[0xc]; int *base; int total; Ent ents[9]; } Hdr;
+    Hdr *h = (Hdr*)arg0;
+    int idx = *(int*)((char*)arg1 + 0x44);
+    int *found = 0;
+    int i;
+    int j;
+    for (i = 0; i < h->ents[idx].count; i++) {
+        if ((void*)h->ents[idx].ptr[i] == arg1) {
+            found = &h->ents[idx].ptr[i];
+            break;
+        }
     }
-  }
-
-  if (found != 0)
-  {
-    h->total -= 1;
-    h->ents[idx].count -= 1;
-    memmove(found, found + 1, (h->total - (found - h->base)) * 4);
-    for (j = idx + 1; j < 9; j++)
-    {
-      h->ents[j].ptr--;
+    if (found != 0) {
+        h->total -= 1;
+        h->ents[idx].count -= 1;
+        memmove(found, found + 1, (h->total - (found - h->base)) * 4);
+        for (j = idx + 1; j < 9; j++) {
+            h->ents[j].ptr--;
+        }
+    } else {
+        Abend_Panic(lbl_8033BE80, (char*)arg1 + 0x37);
     }
-
-  }
-  else
-  {
-    Abend_Panic(lbl_8033BE80, ((char *) arg1) + 0x37);
-  }
 }
 #pragma pop
 /* The sound device (mixer) this manager plays on lives at +0x90: it is the
