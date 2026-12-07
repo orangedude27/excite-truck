@@ -416,7 +416,7 @@ void *fn_801EC750(char *a0, char *a1, char *a2)
   boundedSprintf(sp8, 0x40, lbl_8055AFF4, a2 + 0x44);
   fn_801EE0E0(a0, a2 + 0x44, *((int *) (a2 + 0x6C)), var, sp8);
   fn_801EE974(a0, a1);
-  fn_801EEA64(a0, a1, (int) (a2 + 0x44), (int) sp8);
+  loadResourceConfig(a0, a1, (int) (a2 + 0x44), (int) sp8);
   lbl_80488648[*((int *) (a0 + 0x40))] = (long) a0;
   *((int *) (a1 + 0xE4)) = *((int *) (a0 + 0x48));
   t = *((int *) (((char *) fn_80016474(*((int *) (a2 + 0x68)), lbl_80488648)) + 0x50));
@@ -950,6 +950,16 @@ extern unsigned char lbl_8055AFC8;
 extern float lbl_8055EBBC, lbl_80562E8C, lbl_80562E9C, lbl_80562EA0;
 extern float lbl_80562EA4, lbl_80562EA8, lbl_80562EAC, lbl_80562EB0, lbl_80562EB4;
 extern float lbl_80562EB8, lbl_80562EBC, lbl_80562EC0, lbl_80562EC4;
+#pragma push
+#pragma cplusplus on
+struct Vec3_1ED718 {
+    float x, y, z;
+};
+struct DPair_1ED718 {
+    int a, b;
+    DPair_1ED718() { a = 0; b = 0; }
+};
+#pragma pop
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
