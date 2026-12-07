@@ -1204,7 +1204,7 @@ extern "C" void *fn_80219A28(void *label, LayoutEntry *entry, s32 text, s32 watc
 extern "C" s32 fn_80232B70(s32);
 extern "C" f32 getTextWidth(s32, s32, f32);
 extern "C" s32 ArtSetGet(s32);
-extern "C" void fn_80235380(void *);
+extern "C" void releaseArtSet(void *);
 extern char lbl_8033D8B8[];
 
 /* The fields initArtWidget sets up below the 0x244-byte base widget, which the
@@ -1322,7 +1322,7 @@ extern "C" void *fn_80219E44(void *obj, s32 shouldDelete) {
         case 8:
         case 9:
             if (*(void **)((u8 *)obj + 0x248) != 0)
-                fn_80235380(*(void **)((u8 *)obj + 0x248));
+                releaseArtSet(*(void **)((u8 *)obj + 0x248));
             break;
         case 2:
         case 4:
@@ -1367,7 +1367,7 @@ extern "C" void fn_80219F14(void *arg0) {
             object->text, object->source, 0x1F) == 0)
         return;
     if (object->old != 0)
-        fn_80235380((void *)object->old);
+        releaseArtSet((void *)object->old);
     object->old = ArtSetGet((s32)object->source);
     {
         u8 c;
@@ -4799,13 +4799,13 @@ extern "C" s32 fn_802C5334(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 #pragma use_lmw_stmw off
 /* Draw the horizontal slider widget: the track image with the thumb at the
  * current value, and the fill overlay drawn over it. */
-extern "C" void drawSliderWidget(void *arg0, s32 arg1) {
+/* Draw the horizontal slider widget: the track image with the thumb at the current value, and the fill overlay drawn over it. */ extern "C" void drawSliderWidget(void *arg0, s32 arg1) {
     SliderWidget *slider = (SliderWidget *)arg0;
     s32 *cursor;
     s32 progress;
     s32 active;
-    f32 stepf;
-    f32 fRange;
+    f32 stepValue;
+    f32 fullRange;
     f32 z;
     f32 x;
     f32 y;
@@ -4813,23 +4813,23 @@ extern "C" void drawSliderWidget(void *arg0, s32 arg1) {
     s32 centerY;
     s32 top;
 
-    stepf = (f32)(((VfObj *)arg0)->vf28() - 11);
-    progress = (s32)((stepf * (*slider->valuePtr - slider->minValue)) /
+    stepValue = (f32)(((VfObj *)arg0)->vf28() - 11);
+    progress = (s32)((stepValue * (*slider->valuePtr - slider->minValue)) /
         (slider->maxValue - slider->minValue));
 
     active = 0;
     cursor = slider->cursorPtr;
     if (cursor != 0 && *cursor == slider->cursorId) { active = 1; }
 
-    fRange = (f32)((VfObj *)arg0)->vf28();
+    fullRange = (f32)((VfObj *)arg0)->vf28();
     top = slider->top;
     z = (f32)(slider->bottom - top);
     centerX = ((s32) screenWidthPx / 2);
     centerY = ((s32) screenHeightPx / 2);
     x = (f32)(slider->left - centerX);
     y = (f32)(centerY - top);
-    gxDrawPicture(slider->trackImg, active, x, y, 0.0f, fRange, z);
-    ((s32 (*)(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_802C5334)(slider->fillImg, active, x, y, 0.0f, (f32)progress, z, 0.0f, 0.0f, (f32)progress / fRange, 1.0f);
+    gxDrawPicture(slider->trackImg, active, x, y, 0.0f, fullRange, z);
+    ((s32 (*)(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_802C5334)(slider->fillImg, active, x, y, 0.0f, (f32)progress, z, 0.0f, 0.0f, (f32)progress / fullRange, 1.0f);
 }
 #pragma pop
 
@@ -6053,17 +6053,17 @@ extern "C" void *fn_802226D4(void *self, s32 resourceId) {
     return self;
 }
 
-void fn_80235380(int);
+void releaseArtSet(int);
 extern "C" char lbl_8033F9BC[];
 /* Destructor-like cleanup: saves the owned resource handle at +4, resets the
- * vtable to lbl_8033F9BC, releases the previous handle via fn_80235380 if set,
+ * vtable to lbl_8033F9BC, releases the previous handle via releaseArtSet if set,
  * and optionally frees the object when deleting > 0. */
 extern "C" void *fn_80222718(void *object, s32 deleting) {
     s32 ownedHandle;
     if (object != 0) {
         ownedHandle = *(s32 *)((char *)object + 4);
         *(char **)object = lbl_8033F9BC;
-        if (ownedHandle != 0) fn_80235380(ownedHandle);
+        if (ownedHandle != 0) releaseArtSet(ownedHandle);
         if (deleting > 0) ((s32 (*)(void *))fn_80128668)(object);
     }
     return object;
@@ -8474,7 +8474,7 @@ extern "C" void *fn_80226CBC(void *arg0, void *arg1) {
     if (!*(s32 *)(self + 0x244)) Abend_Log(base + 0x338, name);
     if (*(s32 *)(self + 0x244) && fn_80235FD8(*(s32 *)(self + 0x244)) != 15) {
         Abend_Log(base + 0x368, name, fn_80235FD8(*(s32 *)(self + 0x244)));
-        fn_80235380(*(void **)(self + 0x244));
+        releaseArtSet(*(void **)(self + 0x244));
         *(s32 *)(self + 0x244) = 0;
     }
     *(u8 *)(self + 0x260) = 0;
@@ -8488,16 +8488,16 @@ extern "C" void *fn_80226CBC(void *arg0, void *arg1) {
     return self;
 }
 extern "C" { __declspec(section ".data") extern char lbl_8033E038; }
-extern "C" void fn_80235380(void *);
+extern "C" void releaseArtSet(void *);
 extern "C" void *fn_80226F00(void *self, s32 shouldDelete) {
-    /* Deleting destructor: restore vtable lbl_8033E038, release optional resource at +0x25C when flag +0x260 is set (fn_8022EE98), release object at +0x244 (fn_80235380) and clear it, run base destructor fn_8021915C, then free if shouldDelete > 0. */
+    /* Deleting destructor: restore vtable lbl_8033E038, release optional resource at +0x25C when flag +0x260 is set (fn_8022EE98), release object at +0x244 (releaseArtSet) and clear it, run base destructor fn_8021915C, then free if shouldDelete > 0. */
     if (self != 0) {
         *(void **)self = &lbl_8033E038;
         if (*(u8 *)((u8 *)self + 0x260) != 0)
             fn_8022EE98(*(void **)((u8 *)self + 0x25C));
         void *old = *(void **)((u8 *)self + 0x244);
         if (old != 0)
-            fn_80235380(old);
+            releaseArtSet(old);
         *(volatile s32 *)((u8 *)self + 0x244) = 0;
         fn_8021915C(self, 0);
         if (shouldDelete > 0)
@@ -8847,7 +8847,7 @@ extern "C" void *fn_80227D64(void *self, s32 deleteFlag) {
         ownedObject = *(s32 *)((u8 *)self + 0x244);
         *(void ***)self = lbl_8033DEAC;
         if (ownedObject)
-            fn_80235380((void *)ownedObject);
+            releaseArtSet((void *)ownedObject);
         *(s32 *)((u8 *)self + 0x244) = 0;
         fn_8021915C(self, 0);
         if (deleteFlag > 0)
@@ -8916,12 +8916,12 @@ extern "C" void *fn_80227F5C(void *obj, s32 shouldFree) {
         s32 resource1 = *(s32 *)((u8 *)obj + 0x254);
         *(s32 *)((u8 *)obj + 0x250) = 0;
         if (resource1 != 0) {
-            fn_80235380((void *)resource1);
+            releaseArtSet((void *)resource1);
         }
         s32 resource2 = *(s32 *)((u8 *)obj + 0x258);
         *(s32 *)((u8 *)obj + 0x254) = 0;
         if (resource2 != 0) {
-            fn_80235380((void *)resource2);
+            releaseArtSet((void *)resource2);
         }
         *(s32 *)((u8 *)obj + 0x258) = 0;
         fn_8021915C(obj, 0);
