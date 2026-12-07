@@ -7576,7 +7576,7 @@ void WPADiHandleAckReport(u8 chan, u8* pReport)
     intr = OSDisableInterrupts();
     DBPrintf_80068D68(msgBase + 0x3E0);
     pCB = lbl_8038F4F0[(u8)chan];
-    pRxBuf = (volatile u8*)pCB->rxBufs[*(u8*)((u8*)pCB + 0x806)];
+    pRxBuf = (volatile u8*)pCB->rxBufs[pCB->rxBufSel];
     for (offset = 0; offset < 96; offset++) {
         pRxBuf[offset] = 0;
     }
