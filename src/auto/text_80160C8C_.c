@@ -3502,7 +3502,7 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
   h=(H*)((void*(*)(s32))getContestSlotEntry)(current_contest_index);
   ((M*)lbl_8055E2E0)->f1(uiNames+0x694); fn_801476C4();
   setUiText(lbl_8055E2E0,uiNames+0x6A0,(const char*)&lbl_8055A0DC,h->n->g4(uiNames+0x6AC,fn_80012910(h->v)));
-  ((M*)lbl_8055E2E0)->f1(uiNames+0x110); fn_801476C4();
+  ((M*)lbl_8055E2E0)->f1(uiNames+UI_CONTINUE); fn_801476C4();
   elem1=((M*)lbl_8055E2E0)->f1(&lbl_8055A130); elem2=((M*)lbl_8055E2E0)->f1(&lbl_8055A138);
   selBut=((M*)lbl_8055E2E0)->f3(&lbl_8055A140); arrow=((M*)lbl_8055E2E0)->f3(uiNames+0x6BC);
   if(elem1!=0&&elem2!=0){
