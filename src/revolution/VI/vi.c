@@ -406,6 +406,7 @@ void fn_80058A60(s16 intr, OSContext *context)
     var_r6 |= 8;
     *((u16 *) 0xCC00203C) = temp_r3_4 & 0x7FFF;
   }
+  (void)*((volatile u16 *) 0xCC00203C);
   if ((var_r6 & 4) || (var_r6 & 8))
   {
     OSClearContext(&exceptionContext);
@@ -440,6 +441,7 @@ void fn_80058A60(s16 intr, OSContext *context)
     var_r4_2 = (*((volatile u16 *) 0xCC00202C)) & 0x7FF;
     do
     {
+      (void)*((volatile u16 *) 0xCC00202E);
       var_r7 = var_r4_2;
       var_r4_2 = (*((volatile u16 *) 0xCC00202C)) & 0x7FF;
     }
@@ -451,24 +453,20 @@ void fn_80058A60(s16 intr, OSContext *context)
   }
   if (((s32) lbl_8055DBCC) != 0)
   {
-    if (((u32) lbl_8055DB70) == 1U)
+    if (((u32) lbl_8055DB70) != 1U)
     {
-      var_r7 = (*((volatile u16 *) 0xCC00202C)) & 0x7FF;
-      do
-      {
-        temp_r5 = (*((volatile u16 *) 0xCC00202E)) & 0x7FF;
-        temp_r6_2 = var_r7;
-        var_r7 = (*((volatile u16 *) 0xCC00202C)) & 0x7FF;
-      }
-      while (var_r7 != temp_r6_2);
-      temp_r3_5 = lbl_8055DBA0->nhlines;
-      if ((((u32) (temp_r3_5 << __cntlzw(temp_r3_5 ^ (((var_r7 - 1) * 2) + ((temp_r5 - 1) / ((u16) lbl_8055DBA0->hlw)))))) >> 0x1FU) != 0)
-      {
-        goto block_28;
-      }
-      var_r6_2 = 0;
+      goto block_28;
     }
-    else
+    var_r7 = (*((volatile u16 *) 0xCC00202C)) & 0x7FF;
+    do
+    {
+      temp_r5 = (*((volatile u16 *) 0xCC00202E)) & 0x7FF;
+      temp_r6_2 = var_r7;
+      var_r7 = (*((volatile u16 *) 0xCC00202C)) & 0x7FF;
+    }
+    while (var_r7 != temp_r6_2);
+    temp_r3_5 = lbl_8055DBA0->nhlines;
+    if ((((u32) (temp_r3_5 << __cntlzw(temp_r3_5 ^ (((var_r7 - 1) * 2) + ((temp_r5 - 1) / ((u16) lbl_8055DBA0->hlw)))))) >> 0x1FU) != 0)
     {
       block_28:
       regLoop = regBase;
@@ -493,6 +491,10 @@ void fn_80058A60(s16 intr, OSContext *context)
       lbl_8055DB70 = 0U;
       lbl_8055DB94 = lbl_8055DB98;
     }
+    else
+    {
+      var_r6_2 = 0;
+    }
     if (var_r6_2 != 0)
     {
       lbl_8055DBCC = 0;
@@ -500,10 +502,9 @@ void fn_80058A60(s16 intr, OSContext *context)
     }
   }
   intr1 = OSDisableInterrupts();
-  temp_r26_3 = *((volatile u16 *) 0xCC00206E);
-  temp_r26 = temp_r26_3 & 3;
-  temp_r26_2 = temp_r26 & 1;
+  temp_r26_2 = *((volatile u16 *) 0xCC00206E) & 3;
   OSRestoreInterrupts(intr1);
+  temp_r26_2 = temp_r26_2 & 1;
   if (temp_r26_2 != ((u32) lbl_80558F9C))
   {
     __VISetYUVSEL(temp_r26_2);
@@ -547,15 +548,16 @@ void fn_80058A60(s16 intr, OSContext *context)
     {
       __VISetFilter4EURGB60(0);
     }
-    if (((s32) var_r29) == 1)
+    switch ((s32) var_r29)
     {
-      lbl_8055DB48 = 0x3A98U;
-      lbl_8055DB4C = 0x15F90U;
-    }
-    else
-    {
-      lbl_8055DB48 = 0x4650U;
-      lbl_8055DB4C = 0x1A5E0U;
+      case 1:
+        lbl_8055DB48 = 0x3A98U;
+        lbl_8055DB4C = 0x15F90U;
+        break;
+      default:
+        lbl_8055DB48 = 0x4650U;
+        lbl_8055DB4C = 0x1A5E0U;
+        break;
     }
     lbl_8055DB50 = 0U;
     lbl_8055DB54 = 0U;
@@ -834,6 +836,8 @@ void __VIInit(VITVMode mode)
     }
 }
 
+static inline void AdjustPosition(u16 acv);
+
 void fn_8005954C(void)
 {
   extern u16 lbl_803118DC[];
@@ -843,10 +847,10 @@ void fn_8005954C(void)
   register s32 tv;
   register VITiming *tm;
   register u32 value;
-  s32 prog;
   u16 dspCfg;
+  s32 prog;
   BOOL enabled;
-  unsigned char pad;
+  s32 pad;
   s32 coeff;
   s32 frac;
   BOOL screenSaver;
@@ -880,7 +884,7 @@ void fn_8005954C(void)
   __VIRegs[47] = lbl_803118DC[13] | (lbl_803118DC[14] << 8);
   __VIRegs[46] = lbl_803118DC[15] | (lbl_803118DC[16] << 8);
   __VIRegs[49] = lbl_803118DC[17] | (lbl_803118DC[18] << 8);
-  __VIRegs[48] = (lbl_803118DC[20] << 8) | lbl_803118DC[19];
+  __VIRegs[48] = lbl_803118DC[19] | (lbl_803118DC[20] << 8);
   __VIRegs[51] = lbl_803118DC[21] | (lbl_803118DC[22] << 8);
   __VIRegs[50] = lbl_803118DC[23] | (lbl_803118DC[24] << 8);
   __VIRegs[56] = 0x280;
@@ -899,8 +903,7 @@ void fn_8005954C(void)
   else
   {
     scanBit = (__VIRegs[1] >> 2) & 1;
-    value = (-scanBit) | scanBit;
-    value >>= 31;
+    value = (scanBit != 0);
   }
   OSRestoreInterrupts(enabled);
   lbl_8038F398.nonInter = value;
@@ -912,15 +915,15 @@ void fn_8005954C(void)
   tv = (lbl_8038F398.tv == 3) ? (0) : (lbl_8038F398.tv);
   tm = (VITiming *) fn_80059234((tv << 2) + lbl_8038F398.nonInter);
   lbl_8038F398.timing = tm;
-  lbl_8055DBA0 = tm;
   lbl_8038F418[1] = dspCfg;
+  lbl_8055DBA0 = tm;
   CurrTvMode = lbl_8038F398.tv;
   lbl_8038F398.DispSizeX = 640;
   lbl_8038F398.DispSizeY = tm->acv * 2;
   lbl_8038F398.DispPosX = (720 - lbl_8038F398.DispSizeX) / 2;
   lbl_8038F398.DispPosY = 0;
   acv = tm->acv;
-  lbl_8038F398.AdjustedDispPosX = ((((s16) lbl_8038F398.DispPosX) + lbl_8055DB5C) > (720 - lbl_8038F398.DispSizeX)) ? (720 - lbl_8038F398.DispSizeX) : (((((s16) lbl_8038F398.DispPosX) + lbl_8055DB5C) < 0) ? (0) : (((s16) lbl_8038F398.DispPosX) + lbl_8055DB5C));
+  lbl_8038F398.AdjustedDispPosX = ((((s16) lbl_8038F398.DispPosX) + lbl_8055DB5C) > (720 - lbl_8038F398.DispSizeX)) ? (720 - lbl_8038F398.DispSizeX) : (pad = (((((s16) lbl_8038F398.DispPosX) + lbl_8055DB5C) < 0) ? (0) : (((s16) lbl_8038F398.DispPosX) + lbl_8055DB5C)));
   coeff = (lbl_8038F398.FBMode == VI_XFBMODE_SF) ? (2) : (1);
   frac = lbl_8038F398.DispPosY & 1;
   lbl_8038F398.AdjustedDispPosY = MAX(((s16) lbl_8038F398.DispPosY) + lbl_8055DB5E, lbl_8038F398.DispPosY & 1);
