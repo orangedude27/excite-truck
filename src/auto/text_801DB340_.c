@@ -227,23 +227,23 @@ float fn_801DB398(float grid[4][4], float t, float u) {
 #pragma pop
 
 static inline float eval_spline(const float *p, int stride, float t, float *out_deriv) {
-    float p2 = p[stride * 2];
-    float p0 = p[0];
-    float p1 = p[stride];
-    float dp20 = p2 - p0;
-    float p3 = p[stride * 3];
-    float dp21 = p2 - p1;
-    float dp31 = p3 - p1;
-    float half20 = lbl_80562B64 * dp20;
-    float twice20 = lbl_80562B68 * half20;
-    float c3_term = lbl_80562B6C * dp21;
-    float half31 = lbl_80562B64 * dp31;
-    float twice21 = lbl_80562B68 * dp21;
-    float sum = half20 + half31;
-    float coeff3 = c3_term - twice20;
-    float coeff2 = sum - twice21;
-    float t2 = t * t;
-    float t3 = t2 * t;
+    float c3t, p0, p1, dp20, sum, dp31, half20, twice20, half31, twice21, p2, p3, coeff3, coeff2, t3, t2, dp21;
+    p2 = p[stride * 2];
+    p0 = p[0];
+    p1 = p[stride];
+    dp20 = p2 - p0;
+    p3 = p[stride * 3];
+    dp31 = p3 - p1;
+    half20 = lbl_80562B64 * dp20;
+    twice20 = lbl_80562B68 * half20;
+    half31 = lbl_80562B64 * dp31;
+    c3t = lbl_80562B6C * (dp21 = p2 - p1);
+    sum = half20 + half31;
+    twice21 = lbl_80562B68 * dp21;
+    coeff3 = c3t - twice20;
+    coeff2 = sum - twice21;
+    t2 = t * t;
+    t3 = t2 * t;
     coeff3 = coeff3 - half31;
     if (out_deriv != 0) {
         *out_deriv = (lbl_80562B6C * coeff2 * t2 + lbl_80562B68 * coeff3 * t) + half20;
