@@ -239,7 +239,7 @@ run_event:
         MSingle_PostEvent();
     }
 select_event:
-    if (MEvent_SelectMultiplayer(&cupIndex, &eventIndex, &mirrorMode) != 0) goto run_event;
+    if (fn_8024A4CC(&cupIndex, &eventIndex, &mirrorMode) != 0) goto run_event;
 #undef MEvent_SelectMultiplayer
 #undef MSingle_PostEvent
 #undef MSingle_RefreshDriverSlots
