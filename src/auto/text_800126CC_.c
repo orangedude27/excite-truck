@@ -730,27 +730,48 @@ void fn_80013724(void)
 }
 
 extern int myoEveCount;
+
+/* One record of myoEveRecordTable (stride 0x88): a myo event.  getEveRecord
+ * maps the negative id -1-y to record y, so its id field is negative. */
+typedef struct MyoEveRecord {
+    int id;              /* +0x00: event id, referenced by ContestEntry.eventId */
+    char unk_04[0x6C];
+    int pendingCount;    /* +0x70: count to add to totalCount on the next flush */
+    char unk_74[0x10];
+    int totalCount;      /* +0x84: accumulated count */
+} MyoEveRecord;
+
+/* One entry of the global contest table contestEntryTable (stride 0x28,
+ * count contestEntryCount); see getContestSlotEntry. */
+typedef struct ContestEntry {
+    int index;            /* +0x00 */
+    int eventId;          /* +0x04: the event the contest belongs to */
+    int type;             /* +0x08 */
+    int unk_0C[5];
+    void *table;          /* +0x20 */
+    unsigned char inUse;  /* +0x24: the entry holds a contest */
+} ContestEntry;
+
 #pragma scheduling invalid_target
-/* Flush each myo-eve record's pending counter (+0x70) into its total (+0x84),
-   then clear the active flag (+0x24) of every contest entry whose event id (+4)
-   references a myo-eve record. */
+/* Flush each myo event record's pending count into its total, then clear the
+   in-use flag of every contest entry that references a myo event. */
 void updateMyoEventContests(void) {
-    char *p = myoEveRecordTable;
+    MyoEveRecord *record = (MyoEveRecord *)myoEveRecordTable;
     int i;
-    for (i = 0; i < myoEveCount; i++, p += 0x88) {
-        *(int *)(p + 0x84) += *(int *)(p + 0x70);
-        *(int *)(p + 0x70) = 0;
+    for (i = 0; i < myoEveCount; i++, record++) {
+        record->totalCount += record->pendingCount;
+        record->pendingCount = 0;
     }
     {
-        char *entry = contestEntryTable;
-        char *q;
+        ContestEntry *entry = (ContestEntry *)contestEntryTable;
+        MyoEveRecord *match;
         int x;
-        for (x = 0; x < contestEntryCount; entry += 0x28, x++) {
+        for (x = 0; x < contestEntryCount; entry++, x++) {
             int y;
-            q = myoEveRecordTable;
-            for (y = 0; y < myoEveCount; y++, q += 0x88) {
-                if (*(int *)(entry + 4) == *(int *)q)
-                    entry[0x24] = 0;
+            match = (MyoEveRecord *)myoEveRecordTable;
+            for (y = 0; y < myoEveCount; y++, match++) {
+                if (entry->eventId == match->id)
+                    entry->inUse = 0;
             }
         }
     }
