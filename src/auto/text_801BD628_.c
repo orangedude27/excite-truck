@@ -192,11 +192,12 @@ void fn_801BDA70(void) {
     fn_80279D40();
 }
 
-extern float lbl_80562840, lbl_80562858, lbl_8056285C, lbl_80562860, lbl_80562864, lbl_80562868, lbl_8056286C, lbl_80562870, lbl_80562874, lbl_80562878, lbl_8056287C, lbl_80562880, lbl_80562884, lbl_80562888, lbl_8056288C, lbl_80562890, lbl_80562894, lbl_80562898, lbl_8056289C, lbl_805628A0;
+extern const float lbl_80562840, lbl_80562858, lbl_8056285C, lbl_80562860, lbl_80562864, lbl_80562868, lbl_8056286C, lbl_80562870, lbl_80562874, lbl_80562878, lbl_8056287C, lbl_80562880, lbl_80562884, lbl_80562888, lbl_8056288C, lbl_80562890, lbl_80562894, lbl_80562898, lbl_8056289C, lbl_805628A0;
 extern char lbl_8055E7A0_c[];
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
+#pragma scheduling 603
 void fn_801BDA74(int idx, float *p)
 {
   float *o30 = (float *) (lbl_8055E794 + (idx * 0xB0));
