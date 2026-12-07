@@ -119,7 +119,7 @@ int fn_802BC4E0(void *__restrict node) {
         Abend_Panic((const char *)&lbl_8034AB38, texture);
     return fn_802B110C(&fn_802BC334, texture);
 }
-double fn_8002F234(float, float);
+double mslSqrt(float, float);
 #pragma push
 #pragma processor 750
 // Scaled XZ-plane length of a Vec at `vec`: returns scale * sqrt(x*x + z*z),
@@ -130,7 +130,7 @@ float fn_802BC540(void *vec, float scale) {
     float xSquared = x * x;
     float zSquared = z * z;
     float lengthSquared = xSquared + zSquared;
-    return scale * (float)fn_8002F234(lengthSquared, z);
+    return scale * (float)mslSqrt(lengthSquared, z);
 }
 #pragma pop
 void PSVECCrossProduct(Vec *, Vec *, Vec *);
@@ -529,14 +529,11 @@ extern "C" void fn_802BCBDC(void) {
     }
 }
 
-#pragma push
-#pragma use_lmw_stmw off
+#pragma scheduling on
 extern "C" void fn_802BCF04(void) {
-#pragma scheduling invalid_target
     char *entry;
     int offset;
     int i;
-    char *flag;
     i = 0;
     offset = 0;
     for (; i < *(int *)((char *)&lbl_804C00D4 + 4); i++) {
@@ -550,14 +547,12 @@ extern "C" void fn_802BCF04(void) {
         *(int *)(entry + 8) = 0;
         offset += 0x60;
     }
-    flag = (char *)lbl_8055FAB4;
     *(int *)((char *)&lbl_804C00D4 + 4) = 0;
-    if (flag != 0) {
-        releaseValueFile(flag);
+    if (lbl_8055FAB4 != 0) {
+        releaseValueFile(lbl_8055FAB4);
         lbl_8055FAB4 = 0;
     }
 }
-#pragma pop
 /* Release and clear the object pointer stored at *slot: if non-null, destroy
  * the subobjects held at +8 and +4, run fn_802BD070 on the object, free it
  * with fn_80128668, and set *slot to null. */
@@ -697,7 +692,7 @@ int fn_802BD210(void *arg0) {
                                     z = pointValues[11];
                                     sp[3] = z;
                                     zz = z * z;
-                                    root = fn_8002F234(xx + zz, z);
+                                    root = mslSqrt(xx + zz, z);
                                     xValue = sp[2];
                                     zValue = sp[3];
                                     scale = normalization / (float)root;
@@ -732,22 +727,33 @@ int fn_802BD210(void *arg0) {
 void *operatorNew(int, int);
 int strcmp(const char *, const char *);
 int fn_802BA580(int, float *, float);
+#pragma push
 #pragma processor 750
-#pragma scheduling invalid_target
+#pragma scheduling 750
 void fn_802BD414(int arg0, volatile int *arg1)
 {
-    volatile int *result;
-    int first;
-    result = (volatile int *)operatorNew(0xC, arg0);
-    if (result == 0)
-        return;
-    first = arg1[0];
-    result[0] = arg1[1];
-    result[2] = first;
-    result[1] = 0;
-    result[1] = result[1] + arg1[0];
+  volatile int *result = (volatile int *) operatorNew(0xC, arg0);
+  if (result != 0)
+  {
+    int second;
+    int first = arg1[0];
+    if (arg1)
+    {
+      result[0] = arg1[1];
+      result[2] = first;
+      result[1] = 0;
+      result[1] = result[1] + arg1[0];
+    }
+    else
+    {
+      result[0] = arg1[1];
+      result[2] = first;
+      result[1] = 0;
+      result[1] = result[1] + arg1[0];
+    }
+  }
 }
-#pragma scheduling on
+#pragma pop
 void fn_802BD478(int arg0, volatile int *arg1)
 {
   volatile int *result = (volatile int *) operatorNew(0xC, arg0);
@@ -762,8 +768,7 @@ void fn_802BD478(int arg0, volatile int *arg1)
     (void)0;
   }
 }
-#pragma peephole reset
-#pragma scheduling reset
+#pragma pop
 void fn_802BD4DC(void *data, int dataBase) {
     extern void fn_802BD69C(void *, int);
     extern void fn_802BD5B0(void *, int);
@@ -847,9 +852,9 @@ void fn_802BD69C(void *arg0, int arg1)
 {
   extern int fn_802BD80C(int, int);
   unsigned char *p = arg0;
-  unsigned char b7;
   long i;
-  long offset;
+  unsigned char b7;
+  unsigned long offset;
   unsigned char *entry;
   unsigned char b2;
   unsigned char b3;
@@ -1385,16 +1390,24 @@ void fn_802BDFF4(void *node, int value) {
 
 #pragma scheduling invalid_target
 void *fn_802BE008(void *arg0) {
+int __repair_literal;
+
     int count = *(int *)((char *)&lbl_804C00D4 + 4);
     int found;
     char *entry = *(char **)&lbl_804C00D4;
     int i;
+    char *list;
+    char *item;
     for (i = 0; i < count; i++, entry += 0x60) {
-        char *list = *(char **)(entry + 0x58);
+        list = *(char **)(entry + 0x58);
         if (list != 0) {
-            char *item = *(char **)(list + 8);
+            item = *(char **)(list + 8);
             found = 0;
-            if ((unsigned)arg0 >= (unsigned)*(int *)item && (unsigned)arg0 < (unsigned)*(int *)item + (unsigned)*(int *)(item + 4) * 0x10) found = 1;
+__repair_literal = 0x10;
+
+            if ((unsigned)arg0 >= (unsigned)*(int *)item && (unsigned)arg0 < (unsigned)*(int *)item + (unsigned)*(int *)(item + 4) * __repair_literal) {
+                found = 1;
+            }
             if (found != 0) {
                 return entry;
             }
@@ -1409,52 +1422,53 @@ extern float lbl_80564D10, lbl_80564D2C;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_802BE07C(void *arg0, float (*arg1)(int, int, int, short, float, float, float))
+void forEachMapMeshNear(void *position, float (*meshCallback)(int, int, int, short, float, float, float))
 {
   float worldZ;
   float worldX;
-  float scale;
-  float weight;
-  short baseX;
-  short baseZ;
+  float worldToCellScale;
+  float halfWidth;
+  short cellBaseX;
+  short cellBaseZ;
   int zCell;
   int xCell;
   int zOffset;
   int xOffset;
   void *cell;
   void *node;
-  void *obj;
-  void *map;
-  void *mesh;
-  short ix;
-  short iz;
-  float dx;
-  float dz;
-  worldX = *((volatile float *) arg0);
-  scale = lbl_80564D10;
+  void *object;
+  void *mapData;
+  void *meshData;
+  short gridX;
+  short gridZ;
+  float meshWidth;
+  float meshDepth;
+  /* Visit every map mesh object in the 3x3 grid cells around a world position and hand its map data and half-extents to the mesh callback. */
+  worldX = *((volatile float *) position);
+  worldToCellScale = lbl_80564D10;
   xOffset = -0x80;
-  worldZ = *((volatile float *) (((char *) arg0) + 8));
-  baseX = (short) (((((short) ((int) (worldX / scale))) / 0x80) * 0x80) + 0x40);
-  weight = lbl_80564D2C;
-  baseZ = (short) (((((short) ((int) (worldZ / scale))) / 0x80) * 0x80) + 0x40);
+  worldZ = *((volatile float *) (((char *) position) + 8));
+  cellBaseX = (short) (((((short) ((int) (worldX / worldToCellScale))) / 0x80) * 0x80) + 0x40);
+  halfWidth = lbl_80564D2C;
+  cellBaseZ = (short) (((((short) ((int) (worldZ / worldToCellScale))) / 0x80) * 0x80) + 0x40);
   for (; xOffset <= 0x80; xOffset += 0x80)
   {
     for (zOffset = -0x80; zOffset <= 0x80; zOffset += 0x80)
     {
-      cell = fn_802BE844((short) (baseX + xOffset), (short) (baseZ + zOffset), 0x40);
+      cell = fn_802BE844((short) (cellBaseX + xOffset), (short) (cellBaseZ + zOffset), 0x40);
       node = *((void **) (((char *) cell) + 4));
       while (node != 0)
       {
-        obj = fn_802BE008(node);
-        map = *((void **) (((char *) obj) + 0x58));
-        if ((map != 0) && ((*((int *) (((char *) obj) + 0x24))) <= 10))
+        object = fn_802BE008(node);
+        mapData = *((void **) (((char *) object) + 0x58));
+        if ((mapData != 0) && ((*((int *) (((char *) object) + 0x24))) <= 10))
         {
-          mesh = *((void **) (((char *) obj) + 0x18));
-          ix = *((short *) (((char *) node) + 0xA));
-          iz = *((short *) (((char *) node) + 8));
-          dx = (*((float *) (((char *) mesh) + 0x30))) - (*((float *) (((char *) mesh) + 0x2C)));
-          dz = (*((float *) (((char *) mesh) + 0x38))) - (*((float *) (((char *) mesh) + 0x34)));
-          arg1(*((int *) (((char *) obj) + 0x20)), (((*((int *) (*((void **) map)))) + (ix * 0x44)) & 0xFFFFFFFF) + 0x30, 0x44, iz, dx * weight, dz, dx);
+          meshData = *((void **) (((char *) object) + 0x18));
+          gridX = *((short *) (((char *) node) + 0xA));
+          gridZ = *((short *) (((char *) node) + 8));
+          meshWidth = (*((float *) (((char *) meshData) + 0x30))) - (*((float *) (((char *) meshData) + 0x2C)));
+          meshDepth = (*((float *) (((char *) meshData) + 0x38))) - (*((float *) (((char *) meshData) + 0x34)));
+          meshCallback(*((int *) (((char *) object) + 0x20)), (((*((int *) (*((void **) mapData)))) + (gridX * 0x44)) & 0xFFFFFFFF) + 0x30, 0x44, gridZ, meshWidth * halfWidth, meshDepth, meshWidth);
         }
         node = *((void **) node);
       }
