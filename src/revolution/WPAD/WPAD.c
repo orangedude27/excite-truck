@@ -726,7 +726,6 @@ void fn_8005E09C(s32 port)
 
   ;
 }
-#pragma pop
 
 void fn_8005E298(void)
 {
