@@ -642,6 +642,7 @@ s32 fn_80246AE8(void) {
     fn_80235380(frame.text.artSet);
     return 1;
 }
+#pragma pop
 
 /* The attract/demo main loop, which fn_8023B640 runs when the game comes up in
  * demo main mode: it turns the music on, puts the "uisingle" movie on screen and
