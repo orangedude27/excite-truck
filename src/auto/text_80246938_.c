@@ -29,11 +29,14 @@ extern char lbl_80343600[16];
 /* Menu widget for a "cup" tile: two art models, a track image and a text label. */
 typedef struct Obj_802470D4 {
     void *vtable;
-    char pad[0x14];
+    char pad[0x10];
+    s32 field14;   /* widget state word; cleared when the widget is built */
     s32 field18;   /* "tile_cup_s.art" model (refcounted) */
     s32 field1C;   /* "tile_cup.art" model (refcounted) */
     s32 field20;   /* "e3_trks.img" image */
-    char pad24[0xC];
+    s32 field24;   /* selection mode; the cup select screen sets 2 */
+    s32 field28;   /* index chosen by the UI flow */
+    float field2C; /* chosen value as a float; cleared to 0.0 when the widget is built */
     s32 *field30;  /* text label object (uifnt_o.gtx font); [0] = string resource */
 } Obj_802470D4;
 void fn_80235380(s32);
@@ -1047,8 +1050,8 @@ void fn_80247AD0(void) {
     menu.footer.v[3] = f3;
     menu.footer.v[4] = f4;
     header = *(struct Header *)lbl_802FA404;
-    menu.entries[3].label = lbl_80343550;
     menu.entries[2].label = lbl_80343544;
+    menu.entries[3].label = lbl_80343550;
     header.v[1] = (s32)&menu;
     runDescriptorUiFlow(header.v, -999, -999, 1);
 }
