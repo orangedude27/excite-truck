@@ -47,9 +47,9 @@ static inline void MtxMultVecLocal(const unsigned char *m, const f32 *src, f32 *
         f32 rz = (y * *(f32 *)(m + 0x14) + x * *(f32 *)(m + 8)) + z * *(f32 *)(m + 0x20);
         dst[0] = rx; dst[1] = ry; dst[2] = rz;
     } else {
-        dst[0] = *(f32 *)(m + 0x18) * z + (*(f32 *)m * x + *(f32 *)(m + 0xC) * y);
-        dst[1] = *(f32 *)(m + 0x1C) * z + (*(f32 *)(m + 4) * dst[0] + *(f32 *)(m + 0x10) * y);
-        dst[2] = *(f32 *)(m + 0x20) * z + (*(f32 *)(m + 8) * dst[0] + *(f32 *)(m + 0x14) * dst[1]);
+        dst[0] = z * *(f32 *)(m + 0x18) + (x * *(f32 *)m + y * *(f32 *)(m + 0xC));
+        dst[1] = z * *(f32 *)(m + 0x1C) + (dst[0] * *(f32 *)(m + 4) + y * *(f32 *)(m + 0x10));
+        dst[2] = z * *(f32 *)(m + 0x20) + (dst[0] * *(f32 *)(m + 8) + dst[1] * *(f32 *)(m + 0x14));
     }
 }
 extern "C" f32 fn_802C9A4C(f32);
@@ -747,7 +747,7 @@ extern "C" void fn_8028E58C(void*, void*, void*, f32);
 extern "C" void spawnTrailParticle(void*, void*, void*, f32);
 #pragma push
 #pragma processor 750
-extern "C" void fn_802A2120(void* arg0, void* arg1, s32 arg2) {
+extern "C" void fn_802A2120(const void* arg0, const void* arg1, s32 arg2) {
 #pragma use_lmw_stmw off
     unsigned char* p;
     f32 vec[4];
@@ -760,7 +760,9 @@ extern "C" void fn_802A2120(void* arg0, void* arg1, s32 arg2) {
 
     p = *(unsigned char**)arg1 + arg2 * 0x3c;
     if (*(f32*)((char*)arg1 + 8) > lbl_80564754) goto end;
-    if (*(f32*)(p + 0x94) * *(f32*)(p + 0x94) < lbl_80564758) goto end;
+    if (!(*(f32*)(p + 0x94) * *(f32*)(p + 0x94) < lbl_80564758)) goto body;
+    goto end;
+body:
     flag = 1;
     if (arg2 != 2 && arg2 != 3) flag = 0;
     var_f1 = lbl_8056475C;
@@ -806,19 +808,96 @@ end: ;
 }
 
 extern "C" float getGameTimeSeconds(void);
-extern "C" void fn_802A2434(void *arg0, void *arg1) {
-    extern float lbl_80564774, lbl_80564778;
-    double now = ((double (*)(void))getGameTimeSeconds)();
-    int count = 4;
-    int c = (int)(lbl_80564774 * *(float *)((char *)arg1 + 0x24));
+extern "C" void fn_802A2434(void *arg0, void *arg1);
+#pragma push
+#pragma cplusplus off
+void fn_802A2434(void *arg0, void *arg1) {
+    struct Vec3 { f32 x, y, z; };
+    f32 now;
+    s32 count;
+    s32 c;
+    s32 idx;
+    now = getGameTimeSeconds();
+    count = 4;
+    c = (s32)(0.0125f * *(f32 *)((char *)arg1 + 0x24));
     if (c < count) count = c;
-    int idx = *(int *)((char *)arg1 + 0x28);
-    if (idx < 0 || count <= 0) return;
-    float old = *(float *)((char *)arg0 + idx * 0x10 + 0x1C);
-    if (lbl_80564778 + old >= now) return;
-    ((void (*)(void))GetCarSnapshot)();
-}
+    idx = *(s32 *)((char *)arg1 + 0x28);
+    if (idx >= 0 && count > 0 && 0.01f + *(f32 *)((char *)arg0 + (idx << 4) + 0x1C) < now) {
+        f32 mat[9];
+        f32 rot[9];
+        f32 vel[3];
+        struct Vec3 pos;
+        f32 v1[3];
+        f32 v2[3];
+        f32 p[3];
+        f32 up[3];
+        f32 spread;
+        f32 m3, m4, m5, z, o;
+        f32 cs, sn;
+        s32 i;
 
+        GetCarSnapshot(idx);
+
+        spread = 0.5f * (f32)__fabs(*(f32 *)((char *)arg1 + 0x10));
+        m3 = *(f32 *)((char *)arg1 + 0x18);
+        m4 = *(f32 *)((char *)arg1 + 0x1C);
+        m5 = *(f32 *)((char *)arg1 + 0x20);
+        z = 0.0f;
+        o = 1.0f;
+        mat[3] = m3;
+        mat[4] = m4;
+        mat[5] = m5;
+        up[0] = z;
+        up[1] = z;
+        up[2] = o;
+        PSVECCrossProduct(&mat[3], up, &mat[0]);
+        PSVECCrossProduct(&mat[0], &mat[3], &mat[6]);
+
+        cs = (f32)cos(3.1415927f / (f32)count);
+        sn = (f32)sin(3.1415927f / (f32)count);
+        rot[0] = cs; rot[1] = 0.0f; rot[2] = -sn;
+        rot[3] = 0.0f; rot[4] = 1.0f; rot[5] = 0.0f;
+        rot[6] = sn; rot[7] = 0.0f; rot[8] = cs;
+
+        vel[0] = 0.5f * *(f32 *)((char *)arg1 + 0xC);
+        vel[1] = 0.0f;
+        vel[2] = 0.5f * *(f32 *)((char *)arg1 + 0x14);
+
+        pos = *(struct Vec3 *)arg1;
+        pos.y += 0.35f;
+
+        for (i = 0; i < count; i++) {
+            v1[0] = vel[0] + mat[0] * spread;
+            v1[1] = vel[1] + mat[1] * spread;
+            v1[2] = vel[2] + mat[2] * spread;
+            v2[0] = vel[0] + mat[0] * (-spread);
+            v2[1] = vel[1] + mat[1] * (-spread);
+            v2[2] = vel[2] + mat[2] * (-spread);
+            p[0] = pos.x + mat[0] * 0.15f;
+            p[1] = pos.y + mat[1] * 0.15f;
+            p[2] = pos.z + mat[2] * 0.15f;
+            ((void (*)(void *, f32 *, f32 *))fn_8028E584)(*(void **)((char *)arg0 + 0xC), p, v1);
+
+            p[0] = pos.x + mat[0] / 2.0f;
+            p[1] = pos.y + mat[1] / 2.0f;
+            p[2] = pos.z + mat[2] / 2.0f;
+            ((void (*)(void *, f32 *, f32 *))fn_8028E584)(*(void **)((char *)arg0 + 0xC), p, v1);
+
+            p[0] = pos.x + mat[0] * (-0.15f);
+            p[1] = pos.y + mat[1] * (-0.15f);
+            p[2] = pos.z + mat[2] * (-0.15f);
+            ((void (*)(void *, f32 *, f32 *))fn_8028E584)(*(void **)((char *)arg0 + 0xC), p, v2);
+
+            p[0] = pos.x + mat[0] * (-0.5f);
+            p[1] = pos.y + mat[1] * (-0.5f);
+            p[2] = pos.z + mat[2] * (-0.5f);
+            ((void (*)(void *, f32 *, f32 *))fn_8028E584)(*(void **)((char *)arg0 + 0xC), p, v2);
+
+            mulMat33_802A2434(mat, mat, rot);
+        }
+        *(f32 *)((char *)arg0 + (*(s32 *)((char *)arg1 + 0x28) << 4) + 0x1C) = now;
+    }
+}
 #pragma pop
 extern "C" f32 lbl_80558DC4;
 extern "C" f32 lbl_80564730;
