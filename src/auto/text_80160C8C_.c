@@ -3499,7 +3499,7 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
   if(fn_801E8838()>100)updateUiAnimationClock(1);
   fn_801476D8((s32)((M*)lbl_8055E2E0)->f2((const char*)&lbl_8055A0F8),-1,lbl_8055E2E8);
   fn_801476D8((s32)((M*)lbl_8055E2E0)->f2((const char*)&lbl_8055A100),-1,lbl_8055E2EC);
-  h=(H*)((void*(*)(s32))getContestSlotEntry)(*__AXFXGetLfoSinTable_801769CC());
+  h=(H*)((void*(*)(s32))getContestSlotEntry)(current_contest_index);
   ((M*)lbl_8055E2E0)->f1(uiNames+0x694); fn_801476C4();
   setUiText(lbl_8055E2E0,uiNames+0x6A0,(const char*)&lbl_8055A0DC,h->n->g4(uiNames+0x6AC,fn_80012910(h->v)));
   ((M*)lbl_8055E2E0)->f1(uiNames+0x110); fn_801476C4();
