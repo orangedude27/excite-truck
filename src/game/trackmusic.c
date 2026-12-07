@@ -1024,9 +1024,9 @@ extern void fn_800109E4(unsigned int, float, float, float, float);
 extern void flushQueuedDrawing(void);
 extern float fn_80230EF4(long);
 extern float scaledTextWidth(char *, float);
-extern void hudSetEntryText(void *, void *, void *);
+extern void hudSetEntryText(void *, const char *, ...);
 extern void fn_801476C4(void *);
-extern void setUiText(void *, void *, void *, long, long);
+extern void setUiText(void *, const char *, const char *, ...);
 extern void hudDrawWidgetPair(void *, void *, void *, long);
 extern void fn_802C9904(void);
 extern unsigned long strlen(const char *);
@@ -1035,8 +1035,8 @@ extern float lbl_80563400, lbl_80563404, lbl_80563408, lbl_8056340C;
 extern float lbl_80563410, lbl_80563414, lbl_80563418, lbl_8056341C;
 extern float lbl_80563420, lbl_80563424;
 extern double lbl_80563428;
-extern char *lbl_8055B680, *lbl_8055B688, *lbl_8055B690;
-extern char *lbl_8055B698, *lbl_8055B69C, *lbl_8055B6A0;
+extern char lbl_8055B680[], lbl_8055B688[], lbl_8055B690[];
+extern char lbl_8055B698[], lbl_8055B69C[], lbl_8055B6A0[];
 extern "C" void fn_8021095C(void) {
     struct Rec20 {
         long f0; float f4; float f8; long fC; float f10; long f14; long f18; long f1C;
