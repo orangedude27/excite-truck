@@ -3698,10 +3698,10 @@ extern char sGxResetCallbackName;
 #define gCamera lbl_804C56C0
 #define gViewXform lbl_804CA2D8
 #define gNegOne lbl_80564F90
-    Xform_802D1C04 *camera = (Xform_802D1C04 *)gCamera;
-    Xform_802D1C04 *view = (Xform_802D1C04 *)gViewXform;
+    GXXform *camera = (GXXform *)gCamera;
+    GXXform *view = (GXXform *)gViewXform;
     view->r = camera->r;
-    mtx33Transpose_802D1C04(view->r.m);
+    gxMtx33Transpose(view->r.m);
     if (&view->t == &camera->t) {
         float camX, camY, camZ;
         float m00, m10, m20, m01, m11, m21, m02, m12, m22;
