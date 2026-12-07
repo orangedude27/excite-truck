@@ -60,15 +60,13 @@ int fn_801D0BF8(int first, int second) {
     }
     return 0;
 }
+#pragma scheduling on
 void fn_801D0C58(int arg0, int arg1, int arg2)
 {
-  int count = lbl_8055E8D8;
-  int next = count + 1;
-  volatile struct Entry *entry = (volatile struct Entry *) (&lbl_80438758[count]);
-  entry->second = arg2;
-  ((volatile struct Entry *) lbl_80438758)[count].first = arg1;
-  ((volatile struct Entry *) lbl_80438758)[count].value = arg0;
-  lbl_8055E8D8 = next;
+    lbl_80438758[lbl_8055E8D8].second = arg2;
+    lbl_80438758[lbl_8055E8D8].first = arg1;
+    lbl_80438758[lbl_8055E8D8].value = arg0;
+    lbl_8055E8D8++;
 }
 void fn_801D0C84(unsigned int arg0) {
 #pragma scheduling off
