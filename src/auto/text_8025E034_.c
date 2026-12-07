@@ -407,6 +407,7 @@ extern "C" int fn_8025E678(void) {
     }
     return 0;
 }
+#pragma pop
 extern "C" int fn_8025ECBC(void)
 {
   typedef SeqObj Obj;
