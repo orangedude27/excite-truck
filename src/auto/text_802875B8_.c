@@ -643,8 +643,7 @@ extern "C" Vec3i_80287F90 fn_80287F90(void **arg1, s32 arg2, s32 arg3, s32 *src)
     if (obj == 0 || obj->f0(arg2) == 0) {
         Abend_Panic(lbl_80348A4C, arg2);
     }
-    temp = src[2];
-    c = temp;
+    c = src[2];
     b = src[1];
     a = src[0];
     sp8[0] = a;
