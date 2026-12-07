@@ -786,7 +786,6 @@ extern float lbl_80561FC8, lbl_80561FCC, lbl_80561FD8, lbl_80561FDC, lbl_80561FE
 extern float lbl_80561FD0, lbl_80561FD4;
 __declspec(section ".data") extern float lbl_80558DC4;
 #pragma push
-#pragma scheduling 603
 void fn_8018DA5C(char *arg0, char *arg1)
 {
   char *p = arg0;
@@ -833,10 +832,10 @@ void fn_8018DA5C(char *arg0, char *arg1)
       float ez = *((float *) (((char *) entry) + 0x28));
       vec.x = cached;
       dist = (float) fabs(ez);
-      vec.z = cached + (((-0.5f) * ez) * scale);
       t = dist - 0.7f;
-      vec.x = cached + (scale * ((-0.3f) * ((*((float *) (((char *) entry) + 0x20))) * t)));
-      vec.y = cached + (scale * ((-0.3f) * (ey * t)));
+      vec.x = 0.0f + (scale * ((-0.3f) * ((*((float *) (((char *) entry) + 0x20))) * t)));
+      vec.y = 0.0f + (scale * ((-0.3f) * (ey * t)));
+      vec.z = 0.0f + (((-0.5f) * ez) * scale);
       t = 3.0f - dist;
       if (cached > t)
       {
