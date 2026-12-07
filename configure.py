@@ -282,6 +282,20 @@ cflags_rvl_hbm_donor = [
     "-DHBM_ASSERT",
 ]
 
+
+cflags_wii_ipl_donor = [
+    *[f for f in cflags_rvl if not f.startswith("-i ") and not f.startswith("-ir ")],
+    "-i include/wii_ipl_donor/include/global",
+    "-i include/wii_ipl_donor/include",
+    "-i include/wii_ipl_donor/libs/RVL_SDK/include",
+    "-i include/wii_ipl_donor/libs/RVL_SDK/include/private",
+    "-i include/wii_ipl_donor/libs/RVL_SDK/include/private/bte",
+    "-i include/wii_ipl_donor/libs/NW4R/include",
+    "-i include/wii_ipl_donor/libs/MSL/include",
+    "-i include/wii_ipl_donor/libs/Runtime/include",
+    "-i include/wii_ipl_donor/libs/MetroTRK/include",
+]
+
 cflags_rvl_bte_donor = [
     *cflags_rvl_donor,
     "-i include/rvl_sdk/RVL_SDK/private/bte",
@@ -1148,6 +1162,10 @@ config.libs = [
             Object(NonMatching, "auto/text_8009BF34.c"),
             Object(NonMatching, "auto/text_800A485C.cpp"),
             Object(NonMatching, "auto/text_800AC4AC.cpp"),
+            Object(NonMatching, "auto/text_800C7C68.cpp"),
+            Object(NonMatching, "auto/text_800CA148.cpp"),
+            Object(NonMatching, "auto/text_800CD38C.cpp"),
+            Object(NonMatching, "auto/text_800CEB30.cpp"),
             Object(NonMatching, "auto/text_800D2480.cpp"),
             Object(NonMatching, "auto/text_800D2DD4.cpp"),
             Object(NonMatching, "auto/text_800D4138.cpp"),
@@ -1318,6 +1336,10 @@ config.libs = [
             # WPAD.c is reviewable but WPADSetSamplingCallback_800603D0 is fuzzy
             # (extensionCB offset + DEBUGPrint reloc mismatch); keep reference object linked.
             Object(NonMatching, "revolution/WPAD/WPAD.c"),
+            Object(NonMatching, "revolution/WPAD/WPAD_2.c"),
+            Object(NonMatching, "revolution/WPAD/WPAD_3.c"),
+            Object(NonMatching, "revolution/WPAD/WPAD_donor.c", cflags=cflags_wii_ipl_donor),
+            Object(NonMatching, "revolution/WPAD/WPAD_donor_2.c", cflags=cflags_wii_ipl_donor),
             Object(NonMatching, "revolution/WPAD/WPADHIDParser.c"),
             Object(NonMatching, "revolution/WPAD/WPADEncrypt.c"),
             Object(NonMatching, "revolution/WPAD/WPADMem.c"),
@@ -1359,6 +1381,10 @@ config.libs = [
             Object(NonMatching, "revolution/BTE/sdp_main.c", cflags=cflags_rvl_bte_donor),
             Object(NonMatching, "revolution/BTE/sdp_server.c", cflags=cflags_rvl_bte_donor),
             Object(NonMatching, "revolution/HBM/nw4hbm/db/db_assert.cpp", cflags=cflags_rvl_hbm_donor),
+            Object(NonMatching, "revolution/HBM/HBMBase_donor.cpp", cflags=cflags_wii_ipl_donor),
+            Object(NonMatching, "revolution/HBM/HBMBase_donor_2.cpp", cflags=cflags_wii_ipl_donor),
+            Object(NonMatching, "revolution/HBM/HBMBase_donor_3.cpp", cflags=cflags_wii_ipl_donor),
+            Object(NonMatching, "revolution/HBM/HBMBase_donor_4.cpp", cflags=cflags_wii_ipl_donor),
             Object(NonMatching, "revolution/HBM/nw4hbm/db/db_console.cpp", cflags=cflags_rvl_hbm_donor),
             Object(NonMatching, "revolution/HBM/nw4hbm/db/db_directPrint.cpp", cflags=cflags_rvl_hbm_donor),
             Object(NonMatching, "revolution/HBM/nw4hbm/db/db_mapFile.cpp", cflags=cflags_rvl_hbm_donor),

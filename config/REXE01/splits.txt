@@ -877,7 +877,19 @@ revolution/VI/vi3in1.c:
 	.text       start:0x8005BA48 end:0x8005D0DC
 
 revolution/WPAD/WPAD.c:
-	.text       start:0x8005D0DC end:0x80068D68
+	.text       start:0x8005D0DC end:0x8005D4F0
+
+revolution/WPAD/WPAD_donor.c:
+	.text       start:0x8005D4F0 end:0x8005E09C
+
+revolution/WPAD/WPAD_2.c:
+	.text       start:0x8005E09C end:0x800620BC
+
+revolution/WPAD/WPAD_donor_2.c:
+	.text       start:0x800620BC end:0x800621F4
+
+revolution/WPAD/WPAD_3.c:
+	.text       start:0x800621F4 end:0x80068D68
 
 auto/text_80068D68.c:
 	.text       start:0x80068D68 end:0x8006EC48
@@ -1112,7 +1124,31 @@ revolution/VF/pf_entry_iterator.c:
 	.text       start:0x800AC2A8 end:0x800AC4AC
 
 auto/text_800AC4AC.cpp:
-	.text       start:0x800AC4AC end:0x800D2210
+	.text       start:0x800AC4AC end:0x800C7998
+
+revolution/HBM/HBMBase_donor.cpp:
+	.text       start:0x800C7998 end:0x800C7C68
+
+auto/text_800C7C68.cpp:
+	.text       start:0x800C7C68 end:0x800C9E64
+
+revolution/HBM/HBMBase_donor_2.cpp:
+	.text       start:0x800C9E64 end:0x800CA148
+
+auto/text_800CA148.cpp:
+	.text       start:0x800CA148 end:0x800CB820
+
+revolution/HBM/HBMBase_donor_3.cpp:
+	.text       start:0x800CB820 end:0x800CD38C
+
+auto/text_800CD38C.cpp:
+	.text       start:0x800CD38C end:0x800CE8D0
+
+revolution/HBM/HBMBase_donor_4.cpp:
+	.text       start:0x800CE8D0 end:0x800CEB30
+
+auto/text_800CEB30.cpp:
+	.text       start:0x800CEB30 end:0x800D2210
 
 revolution/HBM/nw4hbm/db/db_assert.cpp:
 	.text       start:0x800D2210 end:0x800D2480
