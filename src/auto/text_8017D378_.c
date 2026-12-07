@@ -200,7 +200,6 @@ void *fn_8017D688(void) {
 #pragma scheduling 603
 #pragma cplusplus on
 #pragma ppc_psq_save off
-#pragma opt_propagation off
 extern "C" void fn_8017D6E0(void *arg0, void *arg1) {
 char *__repair_addr;
 
