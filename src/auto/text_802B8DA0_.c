@@ -1236,7 +1236,7 @@ extern "C" void fn_802BA560(void *);
 extern "C" char lbl_8034A9D0[];
 extern "C" char lbl_8034A9E4[];
 #pragma processor 750
-#pragma scheduling invalid_target
+#pragma scheduling off
 extern "C" void fn_802BA348(void) {
     struct Dummy { virtual void v0(); virtual void *v1(int); };
     struct {
@@ -1278,6 +1278,7 @@ extern "C" void fn_802BA348(void) {
             } while (p != 0);
         }
     }
+    #pragma scheduling on
     entry = operatorNew(0x10, lbl_8034A9E4);
     if (entry != 0) {
         buffer = ((void *(*)(int, void *))operatorNewArray)(total * 0x54 + 0x10, lbl_8034A9E4);
@@ -1288,6 +1289,7 @@ extern "C" void fn_802BA348(void) {
         *(void **)((char *)entry + 0xC) = items;
     }
     lbl_8055FA78 = entry;
+    #pragma scheduling invalid_target
     for (j = 0, off = 0; j < s.count; off = (void *)((int)off + 4), j++)
         fn_802BA010(*(void **)((char *)s.data + (int)off), j);
     s.data = 0;
