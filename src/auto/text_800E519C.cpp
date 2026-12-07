@@ -58,7 +58,7 @@ extern "C" void *AIRegisterDMACallback(void *);
 extern "C" void AXRegisterAuxACallback(int, int);
 extern "C" void AXRegisterAuxBCallback(int, int);
 extern "C" void AXRegisterAuxCCallback(int, int);
-extern "C" void fn_800E4364(void *, int);
+extern "C" void AxManagerShutdownEffect(void *, int);
 extern "C" void Stop__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" void Free__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(void *, void **);
@@ -776,9 +776,9 @@ extern "C" void fn_800E2F84(void *self)
   if ((*((unsigned char *) (base + 0x6C30))) != 0)
   {
     AIRegisterDMACallback(*((void **) (base + 0x6C2C)));
-    fn_800E4364(self, 0);
-    fn_800E4364(self, 1);
-    fn_800E4364(self, 2);
+    AxManagerShutdownEffect(self, 0);
+    AxManagerShutdownEffect(self, 1);
+    AxManagerShutdownEffect(self, 2);
     AXRegisterAuxACallback(*((int *) (base + 0x6CF0)), *((int *) (base + 0x6CFC)));
     AXRegisterAuxBCallback(*((int *) (base + 0x6CF4)), *((int *) (base + 0x6D00)));
     AXRegisterAuxCCallback(*((int *) (base + 0x6CF8)), *((int *) (base + 0x6D04)));
@@ -974,7 +974,7 @@ extern "C" void fn_800E3228(void *arg0)
         limit = *((volatile int *) (entry + 0x6C74));
         if (limit <= value)
         {
-          fn_800E4364(arg0, i);
+          AxManagerShutdownEffect(arg0, i);
         }
         changed = 1;
       }
@@ -1561,16 +1561,19 @@ extern "C" void AXRegisterAuxBCallback(int, int);
 extern "C" void AXRegisterAuxCCallback(int, int);
 #pragma push
 #pragma optimization_level 3
-extern "C" void fn_800E4364(void *arg0, int arg1) {
+extern "C" void AxManagerShutdownEffect(void *manager, int bus) {
+    /* AxManager::ShutdownEffect: shut down every effect on one aux bus's FxList
+     * (FxBase's third virtual slot is Shutdown), clear the list, then unregister
+     * that bus's aux callback.  The bounds assert is GetEffectList's, AxManager.h:189. */
     struct Dummy {
-        virtual void first();
-        virtual void second();
-        virtual void third();
+        virtual void first();   // FxBase destructor slot
+        virtual void second();  // FxBase::StartUp
+        virtual void third();   // FxBase::Shutdown
     };
-    extern const char lbl_80322198[];
-    extern const char lbl_80322160[];
-    extern const char lbl_80322064[];
-    extern const char lbl_80322040[];
+    extern const char lbl_80322198[];        // "AxManager.h"
+    extern const char lbl_80322160[];        // "bus is out of bounds(%d)\n%d <= bus < %d not satisfied."
+    extern const char lbl_80322064[];        // "LinkList.h"
+    extern const char lbl_80322040[];        // "NW4HBM:Pointer must not be NULL "
     int valid;
     unsigned int interrupt;
     void *sentinel;
@@ -1580,9 +1583,9 @@ extern "C" void fn_800E4364(void *arg0, int arg1) {
 
     interrupt = OSDisableInterrupts();
     valid = 0;
-    if (arg1 >= 0 && arg1 < 3) valid = 1;
-    if (valid == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322198, 0xBD, lbl_80322160, arg1, 0, 3);
-    base = (unsigned int)arg0 + arg1 * 0xC;
+    if (bus >= 0 && bus < 3) valid = 1;
+    if (valid == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322198, 0xBD, lbl_80322160, bus, 0, 3);
+    base = (unsigned int)manager + bus * 0xC;
     int count = *(int *)(base + 0x6CCC);
     list = (void *)(base + 0x6CCC);
     if (count == 0) {
@@ -1597,7 +1600,7 @@ extern "C" void fn_800E4364(void *arg0, int arg1) {
         node = *(void **)node;
     }
     Clear__Q46nw4hbm2ut6detail12LinkListImplFv(list);
-    switch (arg1) {
+    switch (bus) {
     case 0: AXRegisterAuxACallback(0, 0); break;
     case 1: AXRegisterAuxBCallback(0, 0); break;
     case 2: AXRegisterAuxCCallback(0, 0); break;
@@ -2767,20 +2770,15 @@ extern "C" int IsPlayFinished__Q46nw4hbm3snd6detail7AxVoiceCFv(void *self) {
 
 #pragma use_lmw_stmw off
 extern "C" int GetCurrentPlayingSample__Q46nw4hbm3snd6detail7AxVoiceCFv(void *self) {
-char *__repair_addr;
-
     struct Holder { int v; } h;
-    int *size = &h.v;
     int level;
     int position;
     int format;
     unsigned int p;
     p = (unsigned int)self;
     level = OSDisableInterrupts();
-__repair_addr = (char *)(p + 0x2C);
-
-    *size = *(int *)(__repair_addr);
-    if (*size == 0) {
+    h.v = *(int *)(p + 0x2C);
+    if (h.v == 0) {
         OSRestoreInterrupts(level);
         return 0;
     }
@@ -2795,16 +2793,16 @@ __repair_addr = (char *)(p + 0x2C);
             OSRestoreInterrupts(inner);
         }
         format = *(int *)(p + 0x118);
-        if (*size != 0) *size += (int)0x80000000;
+        if (h.v != 0) h.v += (int)0x80000000;
         int result = 0;
         switch (format) {
         case 0: {
-            unsigned int rem = position - *size * 2;
+            unsigned int rem = position - h.v * 2;
             result = ((rem & 0xF) + ((rem >> 4) * 0xE)) - 2;
             break;
         }
-        case 25: result = position - *size; break;
-        case 10: result = position - ((unsigned int)*size >> 1); break;
+        case 25: result = position - h.v; break;
+        case 10: result = position - ((unsigned int)h.v >> 1); break;
         default: Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x583, lbl_80322438); break;
         }
         OSRestoreInterrupts(level);
@@ -2820,16 +2818,16 @@ __repair_addr = (char *)(p + 0x2C);
             OSRestoreInterrupts(inner);
         }
         format = *(int *)(p + 0x118);
-        if (*size != 0) *size += (int)0x80000000;
+        if (h.v != 0) h.v += (int)0x80000000;
         int result = 0;
         switch (format) {
         case 0: {
-            unsigned int rem = position - *size * 2;
+            unsigned int rem = position - h.v * 2;
             result = ((rem & 0xF) + ((rem >> 4) * 0xE)) - 2;
             break;
         }
-        case 25: result = position - *size; break;
-        case 10: result = position - ((unsigned int)*size >> 1); break;
+        case 25: result = position - h.v; break;
+        case 10: result = position - ((unsigned int)h.v >> 1); break;
         default: Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x583, lbl_80322438); break;
         }
         OSRestoreInterrupts(level);
@@ -3197,8 +3195,8 @@ extern "C" void UpdateAxSrc__Q46nw4hbm3snd6detail7AxVoiceFb(void *arg0, int arg1
 {
   struct V
   {
-    int offset;
     unsigned char *src;
+    int offset;
     unsigned char *channel;
     int i;
     int j;
@@ -3266,6 +3264,46 @@ extern "C" void UpdateAxSrc__Q46nw4hbm3snd6detail7AxVoiceFb(void *arg0, int arg1
     v.i++;
   }
 
+}
+
+extern "C" void SetAxAdpcm__Q46nw4hbm3snd6detail7AxVoiceFiQ56nw4hbm3snd6detail7AxVoice6FormatPCQ46nw4hbm3snd6detail10AdpcmParam(
+    AxVoice *voice, int channelIndex, int format, const unsigned short *param) {
+    char (*file)[0x300] = (char (*)[0x300])lbl_803221A8;
+    if (channelIndex >= 2) {
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)&(*file)[0], 0x434, (const char *)&(*file)[0x258]);
+    }
+
+    unsigned short adpcm[20];
+    switch (format) {
+        case 0:
+            if (param == 0) {
+                Panic__Q26nw4hbm2dbFPCciPCce((const char *)&(*file)[0], 0x439, (const char *)&(*file)[0x2A0]);
+            }
+            memcpy(adpcm, param, 0x20);
+            adpcm[16] = param[16];
+            adpcm[17] = param[17];
+            adpcm[18] = param[18];
+            adpcm[19] = param[19];
+            break;
+        case 10:
+            memset(adpcm, 0, 0x20);
+            adpcm[16] = 0x800;
+            adpcm[17] = 0;
+            adpcm[18] = 0;
+            adpcm[19] = 0;
+            break;
+        case 25:
+            memset(adpcm, 0, 0x20);
+            adpcm[16] = 0x100;
+            adpcm[17] = 0;
+            adpcm[18] = 0;
+            adpcm[19] = 0;
+            break;
+    }
+
+    for (int i = 0; i < voice->voiceOutCount; i++) {
+        fn_80033918(voice->axVoice[channelIndex][i], adpcm);
+    }
 }
 
 extern "C" void SetAxAdpcmLoop__Q46nw4hbm3snd6detail7AxVoiceFiQ56nw4hbm3snd6detail7AxVoice6FormatPCQ46nw4hbm3snd6detail14AdpcmLoopParam(
