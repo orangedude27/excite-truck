@@ -557,61 +557,6 @@ static BOOL IsControllerDataChanged(WPADCB* p, void* pLhs, void* pRhs) {
 #undef WPAD_ANALOG_CHANGED
 }
 #pragma pop
-#pragma push
-#pragma auto_inline on
-#pragma inline_max_size(1000)
-#pragma inline_max_total_size(10000)
-#pragma inline_depth(8)
-static inline void WPADRecalibrate_8005E09C(s32 chan) {
-    WPADCB* p = lbl_8038F4F0[chan];
-    BOOL enabled = OSDisableInterrupts();
-    *((u8*)((u8*)p + 0x851)) = 0;
-    OSRestoreInterrupts(enabled);
-}
-
-static inline void CheckButtonCombination_8005E09C(s32 chan) {
-    WPADCB* p = lbl_8038F4F0[chan];
-    BOOL pressed = FALSE;
-    BOOL enabled = OSDisableInterrupts();
-    u8 rxBufIndex = p->rxBufSel != 0 ? 0 : 1;
-    u8* rx = (u8*)p + rxBufIndex * 0x60;
-
-    if (*(u16*)(rx + 0xA0) == 0x1C10) {
-        pressed = TRUE;
-    }
-    if ((p->readFormat - 6) <= 2 && *(u16*)(rx + 0xCA) == 0x1450) {
-        pressed = TRUE;
-    }
-    if (pressed) {
-        *(u16*)((u8*)p + 0x852) = *(u16*)((u8*)p + 0x852) + 1;
-    } else {
-        *(u16*)((u8*)p + 0x852) = 0;
-    }
-    OSRestoreInterrupts(enabled);
-
-    if (*(u16*)((u8*)p + 0x852) > 600) {
-        WPADRecalibrate_8005E09C(chan);
-    }
-}
-
-static inline void WPADiDisconnect_8005E09C(s32 chan) {
-    WPADCB* p = lbl_8038F4F0[chan];
-    BOOL enabled = OSDisableInterrupts();
-    s32 status = p->readStatus;
-    OSRestoreInterrupts(enabled);
-
-    if (status != -1) {
-        enabled = OSDisableInterrupts();
-        if (*((u8*)p + 0x8C6) != 0) {
-            OSRestoreInterrupts(enabled);
-        } else {
-            *((u8*)p + 0x8C6) = 1;
-            OSRestoreInterrupts(enabled);
-            BTA_HhClose(*((u8*)p + 0x803));
-        }
-    }
-}
-
 void fn_8005E09C(s32 port)
 {
   WPADCB *p2;
