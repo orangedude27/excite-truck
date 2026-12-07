@@ -905,12 +905,12 @@ extern float getPictureWidth(int arg0, int arg1);
 extern float getPictureHeight(int arg0, int arg1);
 extern int gxGetImageFrameCount();
 extern int fn_80235FD8();
-extern void gxDrawPictureAt();
-extern void drawPictureScaled();
-extern void fn_80232928();
-extern void fn_80232930();
-extern void drawTextLine();
-extern void drawSolidRect();
+extern void gxDrawPictureAt(int, int, float, float, float);
+extern void drawPictureScaled(int, int, int, float, float, float, float, float);
+extern void fn_80232928(int);
+extern void fn_80232930(void);
+extern void drawTextLine(char *, int, int, int, float, float, float, float, float);
+extern void drawSolidRect(int, float, float, float, float, float);
 extern void computeHighlightPulse();
 extern double sin();
 extern void *lbl_8055E050;
@@ -941,13 +941,13 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
     float f30v;
     float f3v;
     float t0;
+    float f26v;
     int i18;
     int i21;
     int i22;
     int i23;
     int i24;
     int i25;
-    int i28;
     int i20;
     int i26;
     int i30;
@@ -956,26 +956,25 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
     int mask;
     int v2;
     int v3;
-    int lenarg;
-    int tret;
-    int arg2copy;
+    int color;
     void *base;
     char *i19;
     char *found;
     char *entry;
+    unsigned int arg2u;
     (void)arg0;
     (void)farg5;
     f0v = farg0;
     f28v = farg1;
+    arg2u = (unsigned int)arg2_;
     i20 = i20_;
     i19 = (char *)i19arg;
-    arg2copy = arg2_;
     base = fn_8022CA2C();
-    i30 = arg2copy * 4;
+    i30 = arg2u * 4;
     sp8 = 0xFF;
     entry = (char *)base + i30;
-    sp30 = lbl_8056358C;
-    i26 = arg2copy & 1;
+    sp30 = 0.0f;
+    i26 = arg2u & 1;
     sp2C = *(int *)(entry + 0xC);
     if (i26 != 0) {
         first = *(int *)((char *)base + 0x40);
@@ -986,15 +985,16 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
         computeHighlightPulse(&sp8, &sp30, &sp2C, 0);
     }
     if (i26 != 0) {
-        i28 = *(int *)((char *)base + 0x40);
+        first = *(int *)((char *)base + 0x40);
     } else {
-        i28 = *(int *)((char *)base + 0x3C);
+        first = *(int *)((char *)base + 0x3C);
     }
     i25 = -1;
-    if ((unsigned int)(i28 - 5) <= 1U) {
-        f2v = lbl_80563588;
-        if ((float)fn_8002EFB4(lbl_805635A8 * getActiveTimeSeconds(), lbl_805635B0) < lbl_805635B8) {
-            f2v = lbl_80563588 - (float)sin();
+    if (first == 5 || first == 6) {
+        float t = (float)fn_8002EFB4(6.2831855f * getActiveTimeSeconds(), lbl_805635B0);
+        f2v = 1.0f;
+        if (t < 3.1415927f) {
+            f2v = 1.0f - (float)sin(t);
         }
         if (i26 != 0) {
             i25 = ((int (*)(unsigned int, unsigned int, float))fn_8022BC30)(*(int *)((char *)base + 0x18), *(int *)((char *)base + 0x10), f2v);
@@ -1004,71 +1004,72 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
     }
     if (*(int *)((char *)base + 0x68) != 0) {
         ((void (*)(float *, float *, float, float))fn_8022BB60)(&sp28, &sp24, f0v, f28v);
-        gxDrawPictureAt(*(int *)((char *)base + 0x68), arg2copy % gxGetImageFrameCount(*(int *)((char *)base + 0x68)), sp28, sp24, lbl_8056358C);
+        gxDrawPictureAt(*(int *)((char *)base + 0x68), arg2u % (unsigned int)gxGetImageFrameCount(*(int *)((char *)base + 0x68)), sp28, sp24, 0.0f);
     } else if (*(int *)((char *)base + 0x6C) != 0) {
+        int frame;
         ((void (*)(float *, float *, float, float))fn_8022BB60)(&sp20, &sp1C, f0v, f28v);
+        frame = arg2u % (unsigned int)fn_80235FD8(*(int *)((char *)base + 0x6C));
         fl = *(int *)((char *)base + 0x38);
-        i30 = arg2copy % fn_80235FD8(*(int *)((char *)base + 0x6C));
         if (fl & 0x10) {
-            sp1C += getPictureHeight(*(int *)((char *)base + 0x6C), i30) * lbl_80563598;
+            sp1C += getPictureHeight(*(int *)((char *)base + 0x6C), frame) * 0.5f;
         } else if (fl & 0x40) {
-            sp1C += getPictureHeight(*(int *)((char *)base + 0x6C), i30);
+            sp1C += getPictureHeight(*(int *)((char *)base + 0x6C), frame);
         }
+        fl = *(int *)((char *)base + 0x38);
         if (fl & 4) {
-            sp20 -= (*(float *)((char *)lbl_8055E050 + 0x70) + getPictureWidth(*(int *)((char *)base + 0x6C), i30)) * lbl_80563598;
-        } else if ((fl & 2) && (i19 != 0) && (*(int *)((char *)base + 8) != 0)) {
+            sp20 -= (*(float *)((char *)lbl_8055E050 + 0x70) + getPictureWidth(*(int *)((char *)base + 0x6C), frame)) * 0.5f;
+        } else if ((fl & 2) && i19 != 0 && *(int *)((char *)base + 8) != 0) {
             f29v = fn_8022CA40(base);
-            sp20 -= ((float (*)(void *, char *, float))getTextWidth)(*(void **)((char *)base + 8), i19, lbl_80563588) * f29v;
+            sp20 -= ((float (*)(void *, char *, float))getTextWidth)(*(void **)((char *)base + 8), i19, 1.0f) * f29v;
         }
-        f29v = *(float *)((char *)lbl_8055E050 + 0x70) + getPictureWidth(*(int *)((char *)base + 0x6C), i30);
-        f30v = getPictureHeight(*(int *)((char *)base + 0x6C), i30);
-        drawPictureScaled(*(int *)((char *)base + 0x6C), i30, -1, sp20, sp1C, lbl_8056358C, f29v, f30v);
-        if (i28 == 1) {
-            f3v = lbl_80563598 * sp30;
-            t0 = lbl_80563588 + sp30;
-            mask = (sp8 << 24) | 0xFFFF;
-            drawPictureScaled(*(int *)((char *)base + 0x6C), i30, mask, sp20 - (f3v * f29v), sp1C + (f3v * f30v), lbl_8056358C, t0 * f29v, t0 * f30v);
+        f29v = *(float *)((char *)lbl_8055E050 + 0x70) + getPictureWidth(*(int *)((char *)base + 0x6C), frame);
+        f30v = getPictureHeight(*(int *)((char *)base + 0x6C), frame);
+        drawPictureScaled(*(int *)((char *)base + 0x6C), frame, -1, sp20, sp1C, 0.0f, f29v, f30v);
+        if (first == 1) {
+            f3v = 0.5f * sp30;
+            t0 = 1.0f + sp30;
+            mask = (sp8 << 24) | 0x00FFFFFF;
+            drawPictureScaled(*(int *)((char *)base + 0x6C), frame, mask, sp20 - f3v * f29v, sp1C + f3v * f30v, 0.0f, t0 * f29v, t0 * f30v);
         }
-        if (arg2copy == 1) {
+        if (arg2u == 1U) {
             i18 = *(int *)((char *)base + 0x54);
             if (i18 >= 0) {
-                f30v = getPictureHeight(*(int *)((char *)base + 0x6C), i30);
+                f30v = getPictureHeight(*(int *)((char *)base + 0x6C), frame);
                 f29v = getPictureWidth(*(int *)((char *)base + 0x6C), *(int *)((char *)base + 0x54));
-                drawPictureScaled(*(int *)((char *)base + 0x6C), i18, -1, sp20 + getPictureWidth(*(int *)((char *)base + 0x6C), i30), sp1C, lbl_8056358C, f29v, f30v);
+                drawPictureScaled(*(int *)((char *)base + 0x6C), i18, -1, sp20 + getPictureWidth(*(int *)((char *)base + 0x6C), frame), sp1C, 0.0f, f29v, f30v);
             }
         }
-        if ((*(int *)((char *)base + 0x70) != 0) && (arg2copy == 1)) {
+        if (*(int *)((char *)base + 0x70) != 0 && arg2u == 1U) {
             i18 = *(int *)((char *)base + 0x58);
             f29v = getPictureHeight(*(int *)((char *)base + 0x70), i18);
-            drawPictureScaled(*(int *)((char *)base + 0x70), i18, -1, sp20 + *(float *)((char *)base + 0x5C), sp1C + *(float *)((char *)base + 0x60), lbl_8056358C, getPictureWidth(*(int *)((char *)base + 0x70), *(int *)((char *)base + 0x58)), f29v);
+            drawPictureScaled(*(int *)((char *)base + 0x70), i18, -1, sp20 + *(float *)((char *)base + 0x5C), sp1C + *(float *)((char *)base + 0x60), 0.0f, getPictureWidth(*(int *)((char *)base + 0x70), *(int *)((char *)base + 0x58)), f29v);
         }
     } else if (i26 != 0) {
         ((void (*)(float *, float *, float, float))fn_8022BB60)(&sp18, &sp14, f0v, f28v);
         fl = *(int *)((char *)base + 0x38);
         if (fl & 0x10) {
-            sp14 += farg4 * lbl_80563598;
+            sp14 += farg4 * 0.5f;
         } else if (fl & 0x40) {
             sp14 += farg4;
         }
+        fl = *(int *)((char *)base + 0x38);
         if (fl & 4) {
-            sp18 -= (*(float *)((char *)lbl_8055E050 + 0x70) + farg3) * lbl_80563598;
+            sp18 -= (*(float *)((char *)lbl_8055E050 + 0x70) + farg3) * 0.5f;
         } else if (fl & 2) {
             sp18 -= *(float *)((char *)lbl_8055E050 + 0x70) + farg3;
         }
         drawSolidRect(*(int *)(entry + 0x20), sp18, sp14, sp18 + farg3, sp14 - farg4, farg2);
     }
-    if ((i19 != 0) && (*(int *)((char *)base + 8) != 0)) {
+    if (i19 != 0 && *(int *)((char *)base + 8) != 0) {
         i30 = fontGlyphHeight(*(int *)((char *)base + 8));
-        tret = fn_8022AB94(i19, 0xA);
+        i24 = fn_8022AB94(i19, 0xA) + 1;
         fl = *(int *)((char *)base + 0x38);
-        i24 = tret + 1;
         if (fl & 0x10) {
-            f28v -= I2F(((i24 - 1) * i30) / 2);
+            f28v -= (float)(((i24 - 1) * i30) / 2);
         } else if (fl & 0x40) {
-            f28v -= I2F((i24 - 1) * i30);
+            f28v -= (float)((i24 - 1) * i30);
         }
-        i23 = 0;
-        while (i23 < i24) {
+        for (i23 = 0; i23 < i24; i23++) {
             found = strchr(i19, 0xA);
             if (found != 0) {
                 i21 = found - i19;
@@ -1090,9 +1091,9 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
             ((void (*)(float *, float *, float, float))fn_8022BB60)(&sp10, &spC, f0v + (float)v2, f28v + (float)v3);
             fl = *(int *)((char *)base + 0x38);
             i22 = 0;
-            lenarg = sp2C;
+            color = *(int *)(entry + 0xC);
             if (fl & 1) {
-                i22 = 1;
+                i22 |= 1;
             }
             if (fl & 4) {
                 i22 |= 4;
@@ -1112,42 +1113,36 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
             if (fl & 0x40) {
                 i22 |= 0x40;
             }
-            switch (i28) {
+            switch (first) {
             case 2:
                 i20 = 1;
-                f3v = fn_8022CA40(base);
+            default:
+                f26v = fn_8022CA40(base);
                 if (i20 != 0) {
-                    drawTextLine(sp38, *(int *)((char *)base + 8), -427819008, i22, lbl_805635BC + sp10, spC - lbl_805635BC, f3v, lbl_8056358C, lbl_80563588);
+                    drawTextLine(sp38, *(int *)((char *)base + 8), 0xFF000000, i22, 2.0f + sp10, spC - 2.0f, f26v, 0.0f, 1.0f);
                 }
-                drawTextLine(sp38, *(int *)((char *)base + 8), i21, i22, sp10, spC, f3v, lbl_8056358C, lbl_80563588);
+                drawTextLine(sp38, *(int *)((char *)base + 8), color, i22, sp10, spC, f26v, 0.0f, 1.0f);
                 break;
-            case 4:
             case 1:
-                drawTextLine(sp38, *(int *)((char *)base + 8), sp2C, i22, sp10, spC, fn_8022CA40(base), lbl_8056358C, lbl_80563588);
+            case 4:
+                drawTextLine(sp38, *(int *)((char *)base + 8), sp2C, i22, sp10, spC, fn_8022CA40(base), 0.0f, 1.0f);
                 break;
             case 5:
-                fn_80232928(-1);
-                drawTextLine(sp38, *(int *)((char *)base + 8), i25, i22, sp10, spC, fn_8022CA40(base), lbl_8056358C, lbl_80563588);
-                if (i28 == 5) {
+            case 6:
+                if (first == 5) {
+                    fn_80232928(-1);
+                }
+                drawTextLine(sp38, *(int *)((char *)base + 8), i25, i22, sp10, spC, fn_8022CA40(base), 0.0f, 1.0f);
+                if (first == 5) {
                     fn_80232930();
                 }
                 break;
-            case 6:
-                drawTextLine(sp38, *(int *)((char *)base + 8), i25, i22, sp10, spC, fn_8022CA40(base), lbl_8056358C, lbl_80563588);
-                break;
-            default:
-                f3v = fn_8022CA40(base);
-                drawTextLine(sp38, *(int *)((char *)base + 8), i21, i22, sp10, spC, f3v, lbl_8056358C, lbl_80563588);
-                break;
             }
             f28v += (float)i30;
-            found = strchr(i19, 0xA);
-            i19 = found;
-            if (found == 0) {
-                break;
+            i19 = strchr(i19, 0xA);
+            if (i19 != 0) {
+                i19++;
             }
-            i19 = found + 1;
-            i23++;
         }
     }
 }
