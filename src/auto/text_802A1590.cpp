@@ -2030,55 +2030,56 @@ extern "C" void spawnTrailParticle(void* pool, void* pos, void* vel, f32 weight)
 }
 
 /* Advance a particle system by one frame: integrate each live particle
- * (damped velocity, gravity on Y, position by velocity * step), compact the
- * expired ones out of the list, then wrap and advance the phase accumulator. */
-extern "C" void updateParticleSystem(s32 system) {
+ * (velocity damped by the system drag, gravity on Y, position by
+ * velocity * step), compact the expired ones out of the list, then wrap
+ * and advance the phase accumulator. */
+extern "C" void updateParticleSystem(s32 systemArg) {
     struct Vec3 { f32 x, y, z; };
-    struct Entry { Vec3 pos; Vec3 vel; f32 age, pad; };
-    struct List {
-        struct Entry *data;
-        s32 count;
-        f32 unk8, elapsed, unk10, advance, phase;
+    struct Particle { Vec3 pos; Vec3 vel; f32 age, pad; };
+    struct ParticleSystem {
+        struct Particle *particles;
+        s32 liveCount;
+        f32 unk8, elapsedTime, unk10, phaseStep, phase;
         f32 reserved[7];
-        f32 scale, factor;
+        f32 gravityScale, drag;
     };
-    struct List *list = (struct List *)system;
-    struct Entry *out;
-    s32 count;
+    struct ParticleSystem *sys = (struct ParticleSystem *)systemArg;
+    struct Particle *dst;
+    s32 i;
     f32 elapsed;
     f32 step;
-    f32 scale;
-    f32 factor;
+    f32 gravity;
+    f32 damping;
 
-    elapsed = getGameTimeSeconds() - list->elapsed;
+    elapsed = getGameTimeSeconds() - sys->elapsedTime;
     step = fn_801E7E24();
-    scale = step * list->scale;
-    factor = lbl_80564730 - (list->factor * step);
-    out = list->data;
-    for (count = 0; count < list->count; count++) {
-        struct Entry *in = &list->data[count];
-        if (in->age > elapsed) {
+    gravity = step * sys->gravityScale;
+    damping = lbl_80564730 - (sys->drag * step);
+    dst = sys->particles;
+    for (i = 0; i < sys->liveCount; i++) {
+        struct Particle *src = &sys->particles[i];
+        if (src->age > elapsed) {
             Vec3 vel;
-            vel.x = in->vel.x * factor;
-            vel.y = in->vel.y * factor;
-            vel.z = in->vel.z * factor;
-            vel.y -= scale;
-            out->pos.x = in->pos.x + vel.x * step;
-            out->pos.y = in->pos.y + vel.y * step;
-            out->pos.z = in->pos.z + vel.z * step;
-            out->vel = vel;
-            out->age = in->age;
-            out->pad = in->pad;
-            out++;
+            vel.x = src->vel.x * damping;
+            vel.y = src->vel.y * damping;
+            vel.z = src->vel.z * damping;
+            vel.y -= gravity;
+            dst->pos.x = src->pos.x + vel.x * step;
+            dst->pos.y = src->pos.y + vel.y * step;
+            dst->pos.z = src->pos.z + vel.z * step;
+            dst->vel = vel;
+            dst->age = src->age;
+            dst->pad = src->pad;
+            dst++;
         }
     }
     f32 one = lbl_80564730;
-    f32 phase = list->phase;
-    f32 advance = list->advance;
-    list->count = out - list->data;
+    f32 phase = sys->phase;
+    f32 advance = sys->phaseStep;
+    sys->liveCount = dst - sys->particles;
     if (phase > one - lbl_80558DC4)
-        list->phase = phase - one;
-    list->phase = list->phase + advance;
+        sys->phase = phase - one;
+    sys->phase = sys->phase + advance;
 }
 
 /* Draw a particle system's live particles: set the draw state, then for each
