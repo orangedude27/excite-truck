@@ -1850,13 +1850,16 @@ extern "C" void fn_80162A14(void *arg0) {
     extern void fn_801EA140(void *);
     extern void fn_802A95A8(f32 *, f32 *, f32, f32);
     extern void fn_802A95AC(s32);
-    register s32 i;
-    register s32 secondOffset;
+    s32 i;
+    u32 j;
     char *self;
+    char *obj;
+    s32 *entry;
     unsigned int clearOffset;
     s32 clearIndex;
     float resetValue;
-    register s32 firstOffset;
+    s32 firstOffset;
+    s32 secondOffset;
 
     resetValue = -1000.0f;
     *(s32 *)((char *)arg0 + 8) = 0;
@@ -1866,9 +1869,9 @@ extern "C" void fn_80162A14(void *arg0) {
     firstOffset = 0;
     *(float *)((char *)arg0 + 0xC) = resetValue;
     while (i < *(s32 *)(self + 0x38)) {
-        void *obj = *(void **)(self + 4);
-        s32 *entry = (s32 *)(*(char **)(self + 0x34) + firstOffset);
-        void *result = ((Dummy *)obj)->f4(&lbl_8055A0E0, &lbl_8055A0E8);
+        void *mgr = *(void **)(self + 4);
+        entry = (s32 *)(*(char **)(self + 0x34) + firstOffset);
+        void *result = ((Dummy *)mgr)->f4(&lbl_8055A0E0, &lbl_8055A0E8);
         fn_801DF380(result, entry[0], (void (*)())fn_80161438, entry[1]);
         firstOffset += 8;
         i++;
@@ -1885,11 +1888,10 @@ extern "C" void fn_80162A14(void *arg0) {
     *(u8 *)(self + 0x91) = 0;
     *(u8 *)(self + 0x9C) = 1;
     while (i < *(s32 *)(self + 0xE4)) {
-        char *obj = (char *)*(void **)(self + 0xE0) + secondOffset;
+        obj = (char *)*(void **)(self + 0xE0) + secondOffset;
         fn_801EA140(obj);
         *(float *)(obj + 4) += *(float *)(obj + 0x38);
         if (*(s32 *)(obj + 0x34) != 0) {
-            u32 j;
             char *child;
             for (j = 0, child = obj + 0xC; j < 2; j++, child += 0xC)
                 fn_801EA140(child);
@@ -1907,7 +1909,7 @@ extern "C" void fn_80162A14(void *arg0) {
     clearOffset = 0;
     while (clearIndex < *(s32 *)(self + 0x574)) {
         clearIndex++;
-        *(*(u8 **)(self + 0x570) + 8 + clearOffset) = 0;
+        *((u8 *)*(void **)(self + 0x570) + clearOffset + 8) = 0;
         clearOffset += 0xC;
     }
     resetValue = 0.0f;
@@ -3481,7 +3483,7 @@ extern u8 lbl_8055E308;
 #pragma cplusplus on
 /* Draws the challenge level-select menu HUD. */
 /* Draws the challenge level-select menu (vtable slot 0x44). */
-extern "C" s32 drawChallengeLevelSelectMenu(void *a){
+extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
  struct M{virtual void f0();virtual void*f1(const char*);virtual void*f2(const char*);virtual void*f3(const char*);};
  struct N{virtual void g0();virtual void g1();virtual void g2();virtual void g3();virtual const char*g4(const char*,s32);};
  struct H{s32 v; s32 p[7]; N*n;};
@@ -3491,54 +3493,54 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *a){
  struct R7{s32 a; P p; s32 d; f32 e; f32 f; u32 c;};
 #define FX(r)(*(f32*)&(r).p.x)
 #define FY(r)(*(f32*)&(r).p.y)
- char*t=(char*)lbl_8032F588; H*h; void*r24,*r25,*r26,*r27; R7 c3,c2,c1; R c0; char b[10]; f32 amt; u8 al;
- if(*((u8*)a+6)!=0){s32 f=getLocalizedText(t+0x680);s32 s=getLocalizedText(t+0x66C);((void(*)(s32,s32))fn_80161438)(s,f);}
+ char*uiNames=(char*)lbl_8032F588; H*h; void*elem1,*elem2,*selBut,*arrow; R7 markerLocked,markerUnlocked,sel; R entry; char nameBuf[10]; f32 pulse; u8 pulseAlpha;
+ if(*((u8*)menu+6)!=0){s32 body=getLocalizedText(uiNames+0x680);s32 head=getLocalizedText(uiNames+0x66C);((void(*)(s32,s32))fn_80161438)(head,body);}
  else{
   if(fn_801E8838()>100)updateUiAnimationClock(1);
   fn_801476D8((s32)((M*)lbl_8055E2E0)->f2((const char*)&lbl_8055A0F8),-1,lbl_8055E2E8);
   fn_801476D8((s32)((M*)lbl_8055E2E0)->f2((const char*)&lbl_8055A100),-1,lbl_8055E2EC);
   h=(H*)((void*(*)(s32))getContestSlotEntry)(*__AXFXGetLfoSinTable_801769CC());
-  ((M*)lbl_8055E2E0)->f1(t+0x694); fn_801476C4();
-  setUiText(lbl_8055E2E0,t+0x6A0,(const char*)&lbl_8055A0DC,h->n->g4(t+0x6AC,fn_80012910(h->v)));
-  ((M*)lbl_8055E2E0)->f1(t+0x110); fn_801476C4();
-  r24=((M*)lbl_8055E2E0)->f1(&lbl_8055A130); r25=((M*)lbl_8055E2E0)->f1(&lbl_8055A138);
-  r26=((M*)lbl_8055E2E0)->f3(&lbl_8055A140); r27=((M*)lbl_8055E2E0)->f3(t+0x6BC);
-  if(r24!=0&&r25!=0){
-   s32 i=1; s32 flag; s32 off=4;
-   for(;i<=*(s32*)(lbl_8042FDEC+4);off+=4,i++){
+  ((M*)lbl_8055E2E0)->f1(uiNames+0x694); fn_801476C4();
+  setUiText(lbl_8055E2E0,uiNames+0x6A0,(const char*)&lbl_8055A0DC,h->n->g4(uiNames+0x6AC,fn_80012910(h->v)));
+  ((M*)lbl_8055E2E0)->f1(uiNames+0x110); fn_801476C4();
+  elem1=((M*)lbl_8055E2E0)->f1(&lbl_8055A130); elem2=((M*)lbl_8055E2E0)->f1(&lbl_8055A138);
+  selBut=((M*)lbl_8055E2E0)->f3(&lbl_8055A140); arrow=((M*)lbl_8055E2E0)->f3(uiNames+0x6BC);
+  if(elem1!=0&&elem2!=0){
+   s32 i=1; s32 notPicked; s32 itemOffset=4;
+   for(;i<=*(s32*)(lbl_8042FDEC+4);itemOffset+=4,i++){
     R*src;
-    ((void(*)(char*,s32,const char*,...))boundedSprintf)(b,10,&lbl_8055A148,i);
-    src=(R*)((M*)lbl_8055E2E0)->f1(b);
+    ((void(*)(char*,s32,const char*,...))boundedSprintf)(nameBuf,10,&lbl_8055A148,i);
+    src=(R*)((M*)lbl_8055E2E0)->f1(nameBuf);
     if(src!=0){
-     f32 dy,dx; c0=*src;
-     dx=FX(c0)-*(f32*)&((R*)r24)->p.x; dy=FY(c0)-*(f32*)&((R*)r24)->p.y;
-     c1=*(R7*)r26; flag=(i!=*(s32*)((u8*)a+8));
-     if(i>fn_80160CE4()&&i!=*(s32*)(lbl_8042FDEC+4))c1.c=0x55FFFFFF;
-     FY(c1)+=dy; FX(c1)+=dx; fn_80147940(lbl_8055E2E0,&c1,t+0x6C8,flag);
-     if(i>fn_80160CE4()&&i<*(s32*)(lbl_8042FDEC+4))c0.c=((R*)r25)->c; else c0.c=((R*)r24)->c;
-     al=0xFF; amt=0.0f;
-     if(i==*(s32*)((u8*)a+8)){
-      computeHighlightPulse(&al,&amt,&c0.c,1);
-      FX(c1)-=0.5f*c1.e*amt; FY(c1)-=0.5f*c1.f*amt;
-      c1.e=c1.e*(1.0f+amt); c1.f=c1.f*(1.0f+amt);
-      c1.c=(c1.c&0x00FF0000)|((u32)al<<24)|(c1.c&0xFFFF);
-      fn_80147940(lbl_8055E2E0,&c1,t+0x6C8,flag);
+     f32 dy,dx; entry=*src;
+     dx=FX(entry)-*(f32*)&((R*)elem1)->p.x; dy=FY(entry)-*(f32*)&((R*)elem1)->p.y;
+     sel=*(R7*)selBut; notPicked=(i!=*(s32*)((u8*)menu+8));
+     if(i>fn_80160CE4()&&i!=*(s32*)(lbl_8042FDEC+4))sel.c=0x55FFFFFF;
+     FY(sel)+=dy; FX(sel)+=dx; fn_80147940(lbl_8055E2E0,&sel,uiNames+0x6C8,notPicked);
+     if(i>fn_80160CE4()&&i<*(s32*)(lbl_8042FDEC+4))entry.c=((R*)elem2)->c; else entry.c=((R*)elem1)->c;
+     pulseAlpha=0xFF; pulse=0.0f;
+     if(i==*(s32*)((u8*)menu+8)){
+      computeHighlightPulse(&pulseAlpha,&pulse,&entry.c,1);
+      FX(sel)-=0.5f*sel.e*pulse; FY(sel)-=0.5f*sel.f*pulse;
+      sel.e=sel.e*(1.0f+pulse); sel.f=sel.f*(1.0f+pulse);
+      sel.c=(sel.c&0x00FF0000)|((u32)pulseAlpha<<24)|(sel.c&0xFFFF);
+      fn_80147940(lbl_8055E2E0,&sel,uiNames+0x6C8,notPicked);
      }
      if(i!=*(s32*)(lbl_8042FDEC+4)){
       if(i<fn_80160CE4()){
-       c2=*(R7*)r27; FY(c2)+=dy; FX(c2)+=dx;
-       fn_80147940(lbl_8055E2E0,&c2,t+0x6D8,2);
+       markerUnlocked=*(R7*)arrow; FY(markerUnlocked)+=dy; FX(markerUnlocked)+=dx;
+       fn_80147940(lbl_8055E2E0,&markerUnlocked,uiNames+0x6D8,2);
       }else{
-       bool ok=(i<=fn_80160CE4()); c3=*(R7*)r27; FY(c3)+=dy; FX(c3)+=dx;
-       if(!ok)c3.c=0x55FFFFFF;
-       fn_80147940(lbl_8055E2E0,&c3,t+0x6D8,3);
+       bool unlocked=(i<=fn_80160CE4()); markerLocked=*(R7*)arrow; FY(markerLocked)+=dy; FX(markerLocked)+=dx;
+       if(!unlocked)markerLocked.c=0x55FFFFFF;
+       fn_80147940(lbl_8055E2E0,&markerLocked,uiNames+0x6D8,3);
       }
      }
      if(i<*(s32*)(lbl_8042FDEC+4)){
-      E*e=*(E**)(*(s32*)lbl_8042FDEC+off);
-      ((void(*)(R*,const char*,...))hudSetEntryText)(&c0,(const char*)&lbl_8055A0DC,e->label());
-     }else ((void(*)(R*,const char*,...))hudSetEntryText)(&c0,(const char*)&lbl_8055A0DC,getLocalizedText(t+0x66C));
-    }else if(!lbl_8055E308){lbl_8055E308=1;((void(*)(const char*,const char*,...))Abend_Log)((const char*)&lbl_8055A0DC,t+0x6E8);}
+      E*e=*(E**)(*(s32*)lbl_8042FDEC+itemOffset);
+      ((void(*)(R*,const char*,...))hudSetEntryText)(&entry,(const char*)&lbl_8055A0DC,e->label());
+     }else ((void(*)(R*,const char*,...))hudSetEntryText)(&entry,(const char*)&lbl_8055A0DC,getLocalizedText(uiNames+0x66C));
+    }else if(!lbl_8055E308){lbl_8055E308=1;((void(*)(const char*,const char*,...))Abend_Log)((const char*)&lbl_8055A0DC,uiNames+0x6E8);}
    }
   }
  }
