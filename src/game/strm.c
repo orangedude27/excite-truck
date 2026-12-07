@@ -102,7 +102,7 @@ copy_start:
     if ((signed char)c != 0)
         goto dec;
 done:
-    size = ((int (*)(int))fn_802E37C4)(fileIndex);
+    size = fn_802E37C4(fileIndex);
     blocks = bytesToSectors(size);
     *(int *)entry = sStreamNextSector;
     sStreamNextSector += blocks;
