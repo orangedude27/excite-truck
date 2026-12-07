@@ -751,7 +751,7 @@ extern float sCurrentGameTime, lbl_80561898, lbl_805618D0, lbl_805618E0, lbl_805
 #pragma processor 750
 #pragma dont_inline on
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
+#pragma scheduling 603
 extern "C" void fn_80166A24(void)
 {
   unsigned char *object;
@@ -770,16 +770,14 @@ extern "C" void fn_80166A24(void)
   float amount;
   float stateValue;
   unsigned char active;
-  unsigned char temp;
   if (!((int (*)(void)) fn_801667F0)())
   {
     return;
   }
   wasActive = ((int (*)(void)) fn_8016616C)();
   gameClock = sCurrentGameTime;
-  lbl_8055E31C = lbl_805618D0;
-  temp = *(((unsigned char *) (&lbl_8042FE38)) + 0x4D);
-  if (temp != 0)
+  lbl_8055E31C = 1.0f;
+  if ((*(((unsigned char *) (&lbl_8042FE38)) + 0x4D)) != 0)
   {
     lbl_8055E31C *= fn_80166274();
   }
@@ -800,9 +798,6 @@ extern "C" void fn_80166A24(void)
 
   }
   ((void (*)(void)) fn_801662FC)();
-  previous = lbl_80561898;
-  emptyValue = lbl_805618D0;
-  var_r28 = 0;
   params = (unsigned char *) (&lbl_8042FE38);
   for (var_r30 = 0, var_r29 = 0; var_r30 < (*((int *) (((unsigned char *) (*((unsigned char * volatile *) (&lbl_8055E32C)))) + 4))); var_r29 += 0x88, var_r30++)
   {
@@ -821,8 +816,8 @@ extern "C" void fn_80166A24(void)
       delta = time - stateValue;
       if (fn_80166F78((float *) (temp_r31 + 0x1C)))
       {
-        firstValue = fn_801429D0(lbl_8056189C, (*((float *) (params + 0x10))) - previous);
-        ((void (*)(float *, float, float)) fn_80166F3C)((float *) (temp_r31 + 0x1C), firstValue, previous + (*((float *) (params + 0x10))));
+        firstValue = fn_801429D0(0.0f, (*((float *) (params + 0x10))) - 0.5f);
+        ((void (*)(float *, float, float)) fn_80166F3C)((float *) (temp_r31 + 0x1C), firstValue, 0.5f + (*((float *) (params + 0x10))));
         amount = fn_8014C8B4(*((float *) (&lbl_8042FE38)), *((float *) (params + 4)), *((float *) (params + 0xC)), *((float *) (params + 8)), delta);
         active = (time > (*((float *) (params + 0x18)))) && (time < (*((float *) (params + 0x1C))));
         temp_r31[5] = active;
@@ -852,15 +847,15 @@ extern "C" void fn_80166A24(void)
         {
           ((Dummy8016707C *) fn_80156A40())->v5(*((int *) temp_r31), 0);
         }
-        ((void (*)(float *, float, float)) fn_80166F3C)((float *) (temp_r31 + 0x20), lbl_805618EC, lbl_805618E0);
+        ((void (*)(float *, float, float)) fn_80166F3C)((float *) (temp_r31 + 0x20), 7.0f, 15.0f);
       }
       if (active)
       {
-        fn_80166E68((float *) (temp_r31 + 0x34), lbl_805618D0);
+        fn_80166E68((float *) (temp_r31 + 0x34), 1.0f);
       }
       else
       {
-        fn_80166E68((float *) (temp_r31 + 0x34), lbl_8056189C);
+        fn_80166E68((float *) (temp_r31 + 0x34), 0.0f);
       }
       *((float *) (temp_r31 + 0x24)) = fn_80166DD4(temp_r31 + 8);
       temp_r31[0x5D] = delta > (*((float *) (params + 0x34)));
@@ -871,13 +866,13 @@ extern "C" void fn_80166A24(void)
     }
     else
     {
-      temp_r31[0x5C] = var_r28;
-      temp_r31[0x5E] = var_r28;
-      temp_r31[0x5D] = var_r28;
-      temp_r31[0x5F] = var_r28;
-      temp_r31[0x60] = var_r28;
-      *((float *) (temp_r31 + 0x24)) = emptyValue;
-      memset(temp_r31 + 0x64, var_r28, 0x24);
+      temp_r31[0x5C] = 0;
+      temp_r31[0x5E] = 0;
+      temp_r31[0x5D] = 0;
+      temp_r31[0x5F] = 0;
+      temp_r31[0x60] = 0;
+      *((float *) (temp_r31 + 0x24)) = 1.0f;
+      memset(temp_r31 + 0x64, 0, 0x24);
     }
   }
 
