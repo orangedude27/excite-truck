@@ -3449,14 +3449,15 @@ extern "C" void fn_801FC774(void *arg0)
     blend = (blend < t) ? (blend) : (t);
     blend = (blend > lbl_80562FF0) ? (blend) : (lbl_80562FF0);
     value = start + (blend * (lbl_80562FF0 - start));
-    goto check;
   }
-  value = *((f32 *) new_var2);
-check:
+  else
+  {
+    value = *((f32 *) new_var2);
+  }
   if (!(((f32) __fabs((f64) value)) <= lbl_80558DC4))
   {
     new_var = ((u8 *) arg0) + 0x44;
-    fn_802C7AE0(*((s32 *) new_var), ((u8 *) arg0) + 4, -1);
+    ((void (*)(s32, void *, s32, f32)) fn_802C7AE0)(*((s32 *) new_var), ((u8 *) arg0) + 4, -1, value);
   }
 }
 #pragma pop
