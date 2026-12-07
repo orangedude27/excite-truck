@@ -42,9 +42,9 @@ extern "C" void fn_802A41D8(void *arg0, s32 arg1);
 static inline void MtxMultVecLocal(const unsigned char *m, const f32 *src, f32 *dst) {
     f32 x = src[0], y = src[1], z = src[2];
     if (src == dst) {
-        f32 rx = (y * *(f32 *)(m + 0xC) + x * *(f32 *)m) + z * *(f32 *)(m + 0x18);
-        f32 ry = (y * *(f32 *)(m + 0x10) + x * *(f32 *)(m + 4)) + z * *(f32 *)(m + 0x1C);
-        f32 rz = (y * *(f32 *)(m + 0x14) + x * *(f32 *)(m + 8)) + z * *(f32 *)(m + 0x20);
+        f32 rx = z * *(f32 *)(m + 0x18) + (y * *(f32 *)(m + 0xC) + x * *(f32 *)m);
+        f32 ry = z * *(f32 *)(m + 0x1C) + (y * *(f32 *)(m + 0x10) + x * *(f32 *)(m + 4));
+        f32 rz = z * *(f32 *)(m + 0x20) + (y * *(f32 *)(m + 0x14) + x * *(f32 *)(m + 8));
         dst[0] = rx; dst[1] = ry; dst[2] = rz;
     } else {
         dst[0] = z * *(f32 *)(m + 0x18) + (y * *(f32 *)(m + 0xC) + x * *(f32 *)m);
@@ -756,11 +756,14 @@ extern "C" void fn_802A2120(const void* arg0, const void* arg1, s32 arg2) {
     f32 fa, fb, r;
     f32 x, y, z;
     s32 flag;
-    s32 take;
+    u32 take;
 
     p = *(unsigned char**)arg1 + arg2 * 0x3c;
     if (*(f32*)((char*)arg1 + 8) > lbl_80564754) return;
     if (!(*(f32*)(p + 0x94) * *(f32*)(p + 0x94) < lbl_80564758)) {
+        if (*(f32*)(p + 0x94) * *(f32*)(p + 0x94) < lbl_80564758) {
+            return;
+        }
         flag = 1;
         if (arg2 != 2 && arg2 != 3) flag = 0;
         var_f1 = lbl_8056475C;
