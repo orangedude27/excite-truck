@@ -194,18 +194,15 @@ int CalcLineStrNum(f32* pWidth, ut::TextWriterBase<T>* pTextWriter, const T* str
     NW4HBMAssertHeaderMinimumValue_Line(length, 0, 277);
 
     ut::Rect rect;
-    union WriterCopy {
-        WriterMirror mirror;
-        ut::TextWriterBase<T> writer;
-        WriterCopy() {}
-    } buf;
-    buf.mirror = *reinterpret_cast<WriterMirror*>(pTextWriter);
-    buf.writer.SetCursor(0.0f, 0.0f);
+    WriterMirror buf;
+    buf = *reinterpret_cast<WriterMirror*>(pTextWriter);
+    ut::TextWriterBase<T>& myCopy = *reinterpret_cast<ut::TextWriterBase<T>*>(&buf);
+    myCopy.SetCursor(0.0f, 0.0f);
 
-    int ret = CalcLineRectImpl(&rect, &buf.writer, str, length, maxWidth, pbOver);
+    int ret = CalcLineRectImpl(&rect, &myCopy, str, length, maxWidth, pbOver);
 
     *pWidth = rect.GetWidth();
-    buf.writer.~TextWriterBase();
+    myCopy.~TextWriterBase();
     return ret;
 }
 
