@@ -3525,19 +3525,19 @@ extern "C" s32 drawChallengeLevelSelectMenuHud(void *menu) {
       sel.color=(sel.color&0x00FF0000)|((u32)pulseAlpha<<24)|(sel.color&0xFFFF);
       fn_80147940(lbl_8055E2E0,&sel,uiNames+0x6C8,notPicked);
      }
-     if(i!=*(s32*)(lbl_8042FDEC+4)){
-      if(i<fn_80160CE4()){
-       markerUnlocked=*(SelIcon*)arrow; FY(markerUnlocked)+=dy; FX(markerUnlocked)+=dx;
-       fn_80147940(lbl_8055E2E0,&markerUnlocked,uiNames+0x6D8,2);
-      }else{
-       bool unlocked=(i<=fn_80160CE4()); markerLocked=*(SelIcon*)arrow; FY(markerLocked)+=dy; FX(markerLocked)+=dx;
-       if(!unlocked)markerLocked.color=0x55FFFFFF;
-       fn_80147940(lbl_8055E2E0,&markerLocked,uiNames+0x6D8,3);
+           if(i!=*(s32*)(subtask_list+4)){
+       if(i<fn_80160CE4()){
+        markerUnlocked=*(SelIcon*)arrow; FY(markerUnlocked)+=dy; FX(markerUnlocked)+=dx;
+        fn_80147940(lbl_8055E2E0,&markerUnlocked,uiNames+0x6D8,2);
+       }else{
+        bool unlocked=(i<=fn_80160CE4()); markerLocked=*(SelIcon*)arrow; FY(markerLocked)+=dy; FX(markerLocked)+=dx;
+        if(!unlocked)markerLocked.color=0x55FFFFFF;
+        fn_80147940(lbl_8055E2E0,&markerLocked,uiNames+0x6D8,3);
+       }
       }
-     }
-     if(i<*(s32*)(lbl_8042FDEC+4)){
-      SubTask *e=*(SubTask**)(*(s32*)lbl_8042FDEC+itemOffset);
-      ((void(*)(EntryIcon*,const char*,...))hudSetEntryText)(&entry,(const char*)&lbl_8055A0DC,e->label());
+      if(i<*(s32*)(subtask_list+4)){
+       SubTask *subtask=*(SubTask**)(*(s32*)subtask_list+itemOffset);
+       ((void(*)(EntryIcon*,const char*,...))hudSetEntryText)(&entry,(const char*)&lbl_8055A0DC,subtask->label());
      }else ((void(*)(EntryIcon*,const char*,...))hudSetEntryText)(&entry,(const char*)&lbl_8055A0DC,getLocalizedText(uiNames+0x66C));
     }else if(!lbl_8055E308){lbl_8055E308=1;((void(*)(const char*,const char*,...))Abend_Log)((const char*)&lbl_8055A0DC,uiNames+0x6E8);}
    }
