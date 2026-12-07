@@ -197,26 +197,21 @@ void *fn_8017D688(void) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling 603
 #pragma cplusplus on
 #pragma ppc_psq_save off
 extern "C" void fn_8017D6E0(void *arg0, void *arg1) {
-char *__repair_addr;
-
     char *a = (char *)arg0;
     char *b = (char *)arg1;
     float v[3];
     float pos[3];
-    float f31, f30, f29, f5, sq;
+    float f31, f30, f29;
     char *obj;
     void *sub;
     fn_8017B0F8();
-__repair_addr = (char *)(b + 0x24);
-
-    f5 = 4.45f * *(float *)(__repair_addr) / 0.0254f;
-    f31 = *(float *)(b + 0x2C);
+    float f5 = 4.45f * *(float *)(b + 0x24) / 0.0254f;
     f30 = 0.0254f * *(float *)(b + 0x20);
-    sq = *(float *)(b + 0x28) * *(float *)(b + 0x28);
+    f31 = *(float *)(b + 0x2C);
+    float sq = *(float *)(b + 0x28) * *(float *)(b + 0x28);
     v[0] = 0.0f;
     v[1] = 0.0f;
     v[2] = 0.0f;
