@@ -5291,7 +5291,7 @@ extern "C" s32 fn_800AC4AC(void *arg0, s32 arg1) {
         goto zero;
     *(s32 *)self = prev;
     rv = ((s32 (*)(void *, s32))VFiPFENT_ITER_seek)(arg0, arg1);
-    if (rv) {
+    if (rv != 0) {
         *(s32 *)self = cnt;
         ((s32 (*)(void *, s32))VFiPFENT_ITER_seek)(arg0, 0);
         goto done;
@@ -18176,7 +18176,8 @@ union PtrU32 { u32 i; s32 *p; };
 extern "C" s32 lbl_8031D718[];
 extern "C" void fn_800C2C18(s32 *a, s32 *b, s32 *o1, s32 *o2) {
     s32 t;
-    s32 a6, a7, a8;
+    s32 a6, a8;
+    s32 *k = lbl_8031D718;
     s32 *pb = b + 17;
     t = -a[0]; o1[0] = b[0]; o2[0] = -(t + b[17]);
     t = -a[1]; o1[64] = -b[1]; o2[-64] = t + b[16];
@@ -18185,14 +18186,14 @@ extern "C" void fn_800C2C18(s32 *a, s32 *b, s32 *o1, s32 *o2) {
     t = -a[4]; o1[256] = b[4]; o2[-256] = -(t + b[13]);
     t = -a[5]; o1[320] = -b[5]; o2[-320] = t + b[12];
     a6 = a[6];
-    o1[384]=(s32)(((s64)a6*lbl_8031D718[0])>>20)+b[6];
-    o2[-384]= -((s32)(((s64)a6*lbl_8031D718[1])>>20)+b[11]);
-    a7 = a[7];
-    o1[448]= -((s32)(((s64)a7*lbl_8031D718[2])>>20)+b[7]);
-    o2[-448]= (s32)(((s64)a7*lbl_8031D718[3])>>20)+pb[-7];
+    t = a[7];
+    o1[384]=(s32)(((s64)a6*k[0])>>20)+b[6];
+    o2[-384]= -((s32)(((s64)a6*k[1])>>20)+b[11]);
+    o2[-448]= (s32)(((s64)t*k[3])>>20)+pb[-7];
+    o1[448]= -((s32)(((s64)t*k[2])>>20)+b[7]);
     a8 = a[8];
-    o1[512]=(s32)(((s64)a8*lbl_8031D718[4])>>20)+b[8];
-    o2[-512]= -((s32)(((s64)a8*lbl_8031D718[5])>>20)+pb[-8]);
+    o1[512]=(s32)(((s64)a8*k[4])>>20)+b[8];
+    o2[-512]= -((s32)(((s64)a8*k[5])>>20)+pb[-8]);
 }
 
 extern u32 lbl_8031D730[];
@@ -18224,8 +18225,8 @@ extern "C" void fn_800C2F98(s32 *in, s32 *out, s32 *negOut) {
     value = in[4]; out[4] = value; negOut[-4] = zero;
     value = in[5]; out[5] = value; negOut[-5] = zero;
 
-    s32 sample = in[6];
     coefficient = *k++;
+    s32 sample = in[6];
     product = (s64)sample * coefficient;
     coefficient = *k++;
     second = (s64)sample * coefficient;
@@ -19284,7 +19285,7 @@ void fn_800C5430(s32 *a, s32 *b, s32 *coeff) {
         bb = b[1]; aa = a[1]; dd = aa - bb;
         a[1] = aa + bb; b[1] = (s32)(((s64)dd * c1) >> 24);
         bb = b[2]; aa = a[2]; dd = aa - bb;
-        a[2] = aa + bb; b[2] = (s32)(((s64)dd * c2) >> 24);
+        aa += bb; a[2] = aa; b[2] = (s32)(((s64)dd * c2) >> 24);
         bb = b[3]; aa = a[3]; dd = aa - bb;
         a[3] = aa + bb; b[3] = (s32)(((s64)dd * c3) >> 24);
         a += 8;
