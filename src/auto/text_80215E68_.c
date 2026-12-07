@@ -218,9 +218,10 @@ s32 fn_802160AC(void)
   f32 a;
   f32 *new_var;
   f32 b;
-  if (sPrimaryUiGroup != 0)
+  register s32 cond = (s32)sPrimaryUiGroup;
+  if (cond != 0)
   {
-    temp_r31 = fn_8021832C(sPrimaryUiGroup);
+    temp_r31 = fn_8021832C();
   }
   else
   {
