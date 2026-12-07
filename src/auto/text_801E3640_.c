@@ -81,18 +81,20 @@ int fn_801E36F0(int color) {
 #pragma processor 750
 #pragma scheduling 603
 #pragma use_lmw_stmw off
-void fn_801E370C(float *arg0, int arg1, int arg2)
+void fn_801E370C(const float *arg0, int arg1, int arg2)
 {
   float outbuf[3];
   float inbuf[3];
-  float *out = outbuf;
-  float *in = inbuf;
+  float *in;
+  float *out;
   float c;
   float half;
   int i;
   fn_802C8BD0(lbl_8055EA6C);
-  if (fn_802C8DBC(0x11) != 0)
+  if (beginDrawListPass(0x11) != 0)
   {
+    out = outbuf;
+    in = inbuf;
     c = lbl_80562CFC;
     half = lbl_80562D00;
     out[0] = lbl_80562CF4;
@@ -101,66 +103,130 @@ void fn_801E370C(float *arg0, int arg1, int arg2)
     i = 0;
     do
     {
-      in[0] = ((i + (i >> 1)) & 1) ? (lbl_80562CF8) : (lbl_80562CFC);
-      in[1] = (double) ((i & 2) ? (lbl_80562CF8) : (lbl_80562CFC));
+      in[0] = ((i + (i >> 1)) & 1) ? lbl_80562CF8 : lbl_80562CFC;
+      in[1] = (float)((i & 2) ? lbl_80562CF8 : lbl_80562CFC);
       in[2] = c;
-      if (out != in)
+      if (out == in)
       {
-        out[0] = ((in[1] * arg0[3]) + (in[0, 0] * arg0[0])) + (in[2] * arg0[6]);
-        out[1] = ((in[1] * arg0[4]) + (in[0] * arg0[1])) + (in[2] * arg0[7]);
-        out[2] = ((in[1] * arg0[5]) + (in[0] * arg0[2])) + (in[2] * arg0[8]);
+        float x, y, z;
+        float m0, m3, m6, m1, m4, m7, m2, m5, m8;
+        y = in[1];
+        m3 = arg0[3]; m4 = arg0[4]; m5 = arg0[5];
+        m0 = arg0[0]; m1 = arg0[1]; m2 = arg0[2];
+        m6 = arg0[6]; m7 = arg0[7]; m8 = arg0[8];
+        x = in[0];
+        z = in[2];
+        out[0] = z * m6 + (x * m0 + y * m3);
+        out[1] = z * m7 + (x * m1 + y * m4);
+        out[2] = z * m8 + (x * m2 + y * m5);
       }
       else
       {
-        out[0] = ((in[0] * arg0[0]) + (in[1] * arg0[3])) + (in[2] * arg0[6]);
-        if (1)
-        {
-          out[1] = ((in[0] * arg0[1]) + (in[1] * arg0[4])) + (in[2] * arg0[7]);
-          out[2] = ((in[0] * arg0[2]) + (in[1] * arg0[5])) + (in[2] * arg0[8]);
-        }
+        float x, y, z;
+        float m0, m3, m6, m1, m4, m7, m2, m5, m8;
+        y = in[1];
+        m3 = arg0[3]; m4 = arg0[4]; m5 = arg0[5];
+        m0 = arg0[0]; m1 = arg0[1]; m2 = arg0[2];
+        m6 = arg0[6]; m7 = arg0[7]; m8 = arg0[8];
+        x = in[0];
+        z = in[2];
+        out[0] = z * m6 + (x * m0 + y * m3);
+        out[1] = z * m7 + (x * m1 + y * m4);
+        out[2] = z * m8 + (x * m2 + y * m5);
       }
-      out[0] += arg0[9];
-      out[1] += arg0[10];
-      out[2] += arg0[11];
-      fn_802C8E00((double) arg1, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
-      out[0] += arg0[6] * half;
-      out[1] += arg0[7] * half;
-      out[2] += arg0[8] * half;
-      fn_802C8E00(arg2, ((((0 & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu, 1), out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+      {
+        float x = out[0] + arg0[9];
+        float y = out[1] + arg0[10];
+        float z = out[2] + arg0[11];
+        out[0] = x;
+        out[1] = y;
+        out[2] = z;
+      }
+      fn_802C8E00(arg1, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+      {
+        float x = out[0] + (arg0[6] * half);
+        float y = out[1] + (arg0[7] * half);
+        float z = out[2] + (arg0[8] * half);
+        out[0] = x;
+        out[1] = y;
+        out[2] = z;
+      }
+      fn_802C8E00(arg2, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
       ++i;
     }
-    while ((i < (5 & 0xFFFFu)) & 0xFFFFFFFF);
-    out[1] += arg0[1] * lbl_80562D00;
-    out[0] += ((0, arg0[0])) * lbl_80562D00;
-    out[2] += arg0[2] * lbl_80562D00;
+    while (i < 5);
+    {
+      float x = out[0] + (arg0[0] * lbl_80562D00);
+      float y = out[1] + (arg0[1] * lbl_80562D00);
+      float z = out[2] + (arg0[2] * lbl_80562D00);
+      out[0] = x;
+      out[1] = y;
+      out[2] = z;
+    }
     fn_802C8E00(arg2, 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
-    out[0] += (arg0[3] * lbl_80562D00) + (arg0[0, 0] * lbl_80562D04);
-    out[1] += (arg0[4] * lbl_80562D00) + (arg0[1] * lbl_80562D04);
-    out[2] += (arg0[5] * lbl_80562D00) + (arg0[2] * lbl_80562D04);
+    {
+      float x = out[0] + (arg0[3] * lbl_80562D00);
+      float y = out[1] + (arg0[4] * lbl_80562D00);
+      float z = out[2] + (arg0[5] * lbl_80562D00);
+      x += arg0[0] * lbl_80562D04;
+      z += arg0[2] * lbl_80562D04;
+      y += arg0[1] * lbl_80562D04;
+      out[0] = x;
+      out[1] = y;
+      out[2] = z;
+    }
     fn_802C8E00(arg2, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
-    out[1] += arg0[1] * lbl_80562D00;
-    out[0] += arg0[0] * lbl_80562D00;
-    out[2] += arg0[2] * lbl_80562D00;
+    {
+      float x = out[0] + (arg0[0] * lbl_80562D00);
+      float y = out[1] + (arg0[1] * lbl_80562D00);
+      float z = out[2] + (arg0[2] * lbl_80562D00);
+      out[0] = x;
+      out[1] = y;
+      out[2] = z;
+    }
     fn_802C8E00(arg2, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
-    out[0] += arg0[6] * lbl_80562D04;
-    out[1] += arg0[7] * lbl_80562D04;
-    out[2] += arg0[8] * lbl_80562D04;
-    fn_802C8E00(arg1, (i & 2) * 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
-    out[0] += arg0[0] * lbl_80562D04;
-    out[1] += arg0[1] * lbl_80562D04;
-    out[2] += arg0[2] * lbl_80562D04;
+    {
+      float x = out[0] + (arg0[6] * lbl_80562D04);
+      float y = out[1] + (arg0[7] * lbl_80562D04);
+      float z = out[2] + (arg0[8] * lbl_80562D04);
+      out[0] = x;
+      out[1] = y;
+      out[2] = z;
+    }
     fn_802C8E00(arg1, 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
-    out[0] += (arg0[3] * lbl_80562D04) + (arg0[0, 0] * lbl_80562D00);
-    out[1] += (arg0[4] * lbl_80562D04) + (arg0[1] * lbl_80562D00);
-    out[2] += (arg0[5] * lbl_80562D04) + (arg0[2] * lbl_80562D00);
-    fn_802C8E00(arg1, 1, ((0, out))[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
-    out[0] += arg0[0] * lbl_80562D04;
-    out[1] += arg0[1] * lbl_80562D04;
-    out[2] += arg0[2] * lbl_80562D04;
+    {
+      float x = out[0] + (arg0[0] * lbl_80562D04);
+      float y = out[1] + (arg0[1] * lbl_80562D04);
+      float z = out[2] + (arg0[2] * lbl_80562D04);
+      out[0] = x;
+      out[1] = y;
+      out[2] = z;
+    }
+    fn_802C8E00(arg1, 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    {
+      float x = out[0] + (arg0[3] * lbl_80562D04);
+      float y = out[1] + (arg0[4] * lbl_80562D04);
+      float z = out[2] + (arg0[5] * lbl_80562D04);
+      x += arg0[0] * lbl_80562D00;
+      z += arg0[2] * lbl_80562D00;
+      y += arg0[1] * lbl_80562D00;
+      out[0] = x;
+      out[1] = y;
+      out[2] = z;
+    }
     fn_802C8E00(arg1, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
-    fn_802C8E48();
+    {
+      float x = out[0] + (arg0[0] * lbl_80562D04);
+      float y = out[1] + (arg0[1] * lbl_80562D04);
+      float z = out[2] + (arg0[2] * lbl_80562D04);
+      out[0] = x;
+      out[1] = y;
+      out[2] = z;
+    }
+    fn_802C8E00(arg1, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    DrawList_endMeshPass();
   }
-  fn_802C8D74();
+  DrawList_RestoreNormalMode();
 }
 #pragma scheduling on
 #pragma pop
@@ -449,46 +515,26 @@ void fn_801E41E0(void *arg0, int arg1, float farg0) {
     DrawList_RestoreNormalMode();
     fn_802C9904();
 }
-void fn_801E43BC(void *arg0, float scale, float alpha) {
-    typedef void (*LineCall)(void *, void *, int, float);
-    float p[3];
-    float *v = (float *)arg0;
-    float x, y, z, bx, by, bz;
-
-    x = v[0] * scale;
-    bx = v[9];
-    y = v[1] * scale;
-    by = v[10];
-    z = v[2] * scale;
-    bz = v[11];
-    p[0] = bx + x;
-    p[1] = by + y;
-    p[2] = bz + z;
-    ((LineCall)fn_801E41D8)((char *)arg0 + 0x24, p, 0xFFFF0000, alpha);
-
-    x = v[3] * scale;
-    bx = v[9];
-    y = v[4] * scale;
-    by = v[10];
-    z = v[5] * scale;
-    bz = v[11];
-    p[0] = bx + x;
-    p[1] = by + y;
-    p[2] = bz + z;
-    ((LineCall)fn_801E41D8)((char *)arg0 + 0x24, p, 0xFF00FF00, alpha);
-
-    x = v[6] * scale;
-    bx = v[9];
-    y = v[7] * scale;
-    by = v[10];
-    z = v[8] * scale;
-    bz = v[11];
-    p[0] = bx + x;
-    p[1] = by + y;
-    p[2] = bz + z;
-    ((LineCall)fn_801E41D8)((char *)arg0 + 0x24, p, 0xFF0000FF, alpha);
+#pragma push
+#pragma opt_common_subs off
+void fn_801E43BC(const void *arg0, float scale, float alpha)
+{
+  typedef void (*LineCall)(void *, void *, int, float);
+  float p[3];
+  float *v = (float *) arg0;
+  p[0] = v[9] + (v[0] * scale);
+  p[1] = v[10] + (v[1] * scale);
+  p[2] = v[11] + (v[2] * scale);
+  ((LineCall) fn_801E41D8)(((char *) arg0) + 0x24, p, 0xFFFF0000, alpha);
+  p[0] = (v[3] * scale) + v[9];
+  p[1] = v[10] + (v[4] * scale);
+  p[2] = (v[5] * scale) + v[11];
+  ((LineCall) fn_801E41D8)(((char *) arg0) + 0x24, p, 0xFF00FF00, alpha);
+  p[0] = v[9] + (v[6] * scale);
+  p[1] = v[10] + (v[7] * scale);
+  p[2] = (v[8] * scale) + v[11];
+  ((LineCall) fn_801E41D8)(((char *) arg0) + 0x24, p, 0xFF0000FF, alpha);
 }
-#pragma scheduling on
 #pragma pop
 extern void fn_801E370C();
 #pragma processor 7400
