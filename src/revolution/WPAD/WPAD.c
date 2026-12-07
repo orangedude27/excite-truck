@@ -7581,8 +7581,8 @@ void WPADiHandleAckReport(u8 chan, u8* pReport)
         pRxBuf[offset] = 0;
     }
     *(u16*)pRxBuf = ((u16)pReport[1] | ((u16)pReport[2] << 8)) & 0x9F1F;
-    ackedRptId = pReport[3];
-    errCode = pReport[4];
+    ackedRptId = pReport[RPT22_ACKED_RPT_ID];
+    errCode = pReport[RPT22_ERR_CODE];
     DBPrintf_80068D68(msgBase + 0x3F0, ackedRptId, errCode);
     status = (errCode == 0) ? 0 : -3;
     ((volatile s8*)pRxBuf)[0x29] = WPAD_ERR_COMMUNICATION_ERROR;
