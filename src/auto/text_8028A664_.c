@@ -8,7 +8,7 @@ extern void fn_8028C8BC(void);
 struct Vec3i { s32 a, b, c; };
 extern f32 fn_801E7E24(void);
 extern s32 fn_80287B5C(s32);
-extern f32 fn_80287BC8(f32, f32);
+extern f32 randFloatBetween(f32, f32);
 extern void PSVECNormalize(f32 *, f32 *);
 extern f64 fabs(f64);
 extern f32 lbl_80558DC4[];
@@ -605,11 +605,11 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
                 if (FLD(e, 0x28) > FLD(t, 4) && roll < *(s32 *)(t + 8)) {
                     f32 r;
                     *(struct Vec3i *)a1 = *(struct Vec3i *)(e + 0xC);
-                    r = fn_80287BC8(lbl_80564338, lbl_8056432C);
+                    r = randFloatBetween(lbl_80564338, lbl_8056432C);
                     b1[0] = FLD(m, 0xC) * r;
                     b1[1] = FLD(m, 0x10) * r;
                     b1[2] = FLD(m, 0x14) * r;
-                    r = fn_80287BC8(lbl_8056433C, lbl_80564340);
+                    r = randFloatBetween(lbl_8056433C, lbl_80564340);
                     b1[0] += FLD(m, 0x18) * r;
                     b1[1] += FLD(m, 0x1C) * r;
                     b1[2] += FLD(m, 0x20) * r;
@@ -630,8 +630,8 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
                     c1[1] += FLD(m, 4) * f4;
                     c1[2] += FLD(m, 8) * f4;
                     f22 = k27 * FLD(e, 0x24);
-                    c1[0] += fn_80287BC8(-f22, f22);
-                    c1[2] += fn_80287BC8(-f22, f22);
+                    c1[0] += randFloatBetween(-f22, f22);
+                    c1[2] += randFloatBetween(-f22, f22);
                     ((VCall *)*(void **)t)->call(a1, c1, *(s16 *)(m + 0x30), i);
                 } else if (FLD(e, 0x24) > k28 && roll < *(s32 *)(t + 0xC)) {
                     f32 r;
@@ -645,11 +645,11 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
                     b2[0] = FLD(m, 0x18) * k30;
                     b2[1] = FLD(m, 0x1C) * k30;
                     b2[2] = FLD(m, 0x20) * k30;
-                    r = fn_80287BC8(lbl_80564328, lbl_8056432C);
+                    r = randFloatBetween(lbl_80564328, lbl_8056432C);
                     b2[0] += FLD(m, 0xC) * r;
                     b2[1] += FLD(m, 0x10) * r;
                     b2[2] += FLD(m, 0x14) * r;
-                    r = FLD(e, 0x24) * fn_80287BC8(lbl_80564358, lbl_8056435C);
+                    r = FLD(e, 0x24) * randFloatBetween(lbl_80564358, lbl_8056435C);
                     b2[0] *= r;
                     b2[1] *= r;
                     b2[2] *= r;
@@ -661,8 +661,8 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
                     b2[1] += FLD(m, 4) * f4;
                     b2[2] += FLD(m, 8) * f4;
                     f22 = k27 * FLD(e, 0x24);
-                    b2[0] += fn_80287BC8(-f22, f22);
-                    b2[2] += fn_80287BC8(-f22, f22);
+                    b2[0] += randFloatBetween(-f22, f22);
+                    b2[2] += randFloatBetween(-f22, f22);
                     ((VCall *)*(void **)t)->call((f32 *)&a2, b2, *(s16 *)(m + 0x30), i);
                 }
             }
@@ -740,7 +740,7 @@ extern "C" void *effectEmitter;
 extern "C" f32 PSVECMag(f32 *);
 extern "C" f32 PSVECDotProduct(f32 *, f32 *);
 extern "C" void *GetCarSnapshot(s32);
-extern "C" f32 fn_80287BC8(f32, f32);
+extern "C" f32 randFloatBetween(f32, f32);
 extern "C" void fn_8028BED4(void *, s32, void *, void *, f32);
 extern void *GetCarSnapshot(s32);
 extern f32 lbl_8056432C, lbl_80564330, lbl_80564348, lbl_8056434C, lbl_80564364, lbl_8056436C, lbl_80564370, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
@@ -784,14 +784,14 @@ extern "C" s32 fn_8028B500(void *arg0) {
         if (kind == 0x6e || kind < 8) limit = lbl_80564380;
         zero = lbl_8056434C;
         for (i = 0; i < count; i++) {
-            scale = fn_80287BC8(lbl_80564384, lbl_8056432C);
+            scale = randFloatBetween(lbl_80564384, lbl_8056432C);
             x = a[0] * scale; y = a[1] * scale; z = a[2] * scale;
             v[0] = x; v[1] = y; v[2] = z;
-            v[0] += fn_80287BC8(-spread, spread);
-            v[1] += up + fn_80287BC8(lbl_80564388, lbl_80564330);
-            v[2] += fn_80287BC8(-spread, spread);
+            v[0] += randFloatBetween(-spread, spread);
+            v[1] += up + randFloatBetween(lbl_80564388, lbl_80564330);
+            v[2] += randFloatBetween(-spread, spread);
             dot = PSVECDotProduct(a + 9, v);
-            factor = -dot + fn_80287BC8(lbl_8056436C, lbl_80564348);
+            factor = -dot + randFloatBetween(lbl_8056436C, lbl_80564348);
             if (limit < factor) factor = limit;
             factor = factor > zero ? factor : zero;
             p = a[9] * factor; x = v[0]; q = a[10] * factor; r = a[11] * factor; y = v[1]; z = v[2];
@@ -821,12 +821,12 @@ extern "C" s32 fn_8028B500(void *arg0) {
             spread2 = spread2 < lbl_80564394 ? spread2 : lbl_80564394;
             zero2 = lbl_8056434C;
             for (i = 0; i < n; i++) {
-                scale = fn_80287BC8(lbl_80564384, lbl_8056432C);
+                scale = randFloatBetween(lbl_80564384, lbl_8056432C);
                 x = a[0] * scale; y = a[1] * scale; z = a[2] * scale;
                 w[0] = x; w[1] = y; w[2] = z;
-                w[0] += fn_80287BC8(-spread2, spread2);
-                w[1] += fn_80287BC8(lbl_80564388, lbl_80564330);
-                w[2] += fn_80287BC8(-spread2, spread2);
+                w[0] += randFloatBetween(-spread2, spread2);
+                w[1] += randFloatBetween(lbl_80564388, lbl_80564330);
+                w[2] += randFloatBetween(-spread2, spread2);
                 factor = -PSVECDotProduct(a + 9, w);
                 if (zero2 > factor) factor = zero2;
                 p = a[9] * factor; x = w[0]; q = a[10] * factor; r = a[11] * factor; y = w[1]; z = w[2];
@@ -841,7 +841,7 @@ extern "C" s32 fn_8028B500(void *arg0) {
 #pragma pop
 
 extern f32 PSVECMag(f32 *);
-extern f32 fn_80287BC8(f32, f32);
+extern f32 randFloatBetween(f32, f32);
 extern f32 lbl_80564328, lbl_805643A4, lbl_805643A8;
 static inline f32 fn_8028B93C_half(f32 v) { return v * 0.5f; }
 extern void fn_8028BED4(void *, s32, void *, void *, f32);
@@ -865,9 +865,9 @@ s32 fn_8028B93C(const f32 *arg0)
   radius = lbl_805643A0 * PSVECMag((f32 *) arg0);
   for (i = 0; i < 2; i++)
   {
-    temp_z = fn_80287BC8(lbl_805643A4, lbl_805643A8) + arg0[5];
-    temp_y = fn_80287BC8(lbl_805643A4, lbl_805643A8) + arg0[4];
-    temp_x = fn_80287BC8(lbl_805643A4, lbl_805643A8) + arg0[3];
+    temp_z = randFloatBetween(lbl_805643A4, lbl_805643A8) + arg0[5];
+    temp_y = randFloatBetween(lbl_805643A4, lbl_805643A8) + arg0[4];
+    temp_x = randFloatBetween(lbl_805643A4, lbl_805643A8) + arg0[3];
     pos[1] = temp_y;
     pos[2] = temp_z;
     pos[0] = temp_x;
@@ -1160,9 +1160,9 @@ void fn_8028BED4(void *arg0, s32 arg1, void *arg2, void *arg3, f32 farg0) {
             f32 t = src[j];
             dst[j] = t;
         }
-        temp_z = vel[2] + fn_80287BC8(-farg0, farg0);
-        temp_y = vel[1] + fn_80287BC8(-farg0, farg0);
-        temp_x = vel[0] + fn_80287BC8(-farg0, farg0);
+        temp_z = vel[2] + randFloatBetween(-farg0, farg0);
+        temp_y = vel[1] + randFloatBetween(-farg0, farg0);
+        temp_x = vel[0] + randFloatBetween(-farg0, farg0);
         dst[3] = temp_x;
         dst[4] = temp_y;
         dst[5] = temp_z;
@@ -1217,110 +1217,146 @@ void fn_8028BFEC(s32 arg0) {
     }
     list->count = ((s32)out - (s32)list->data) / 28;
 }
-void fn_8028C11C(void *arg0, s32 *arg1, s32 *arg2) {
-#pragma use_lmw_stmw off
-#pragma scheduling invalid_target
-    struct Stack {
-        f32 a0, a1, a2;
-        f32 d0, d1, d2;
-        f32 v0, v1, v2;
-        f32 pad28;
-        f32 o[12];
-        f32 m[9];
-        f64 col;
-    } s;
-    f32 *a1 = (f32 *)arg1;
-    f32 *a2 = (f32 *)arg2;
-    f32 t, now, scale;
-    f32 ageFactor, dot, factor;
-    f32 k0, k1, one, thresh;
-    s32 color;
-    s32 i, off;
-    f32 *ent;
+void fn_8028C11C(void *arg0, s32 *arg1, s32 *arg2)
+{
+  struct Stack
+  {
+    f32 a0;
+    f32 a1;
+    f32 a2;
+    f32 d0;
+    f32 d1;
+    f32 d2;
+    f32 v0;
+    f32 v1;
+    f32 v2;
+    f32 o[12];
+    f32 m[9];
+    f32 pad84;
+    f64 col;
+  } s;
+  f32 *a1 = (f32 *) arg1;
+  f32 t;
+  s32 now;
+  f32 ageFactor;
+  f32 dot;
+  f32 factor;
+  f32 k0;
+  f32 *a2 = (f32 *) arg2;
+  f32 k1;
+  f32 one;
+  f32 thresh;
+  s32 color;
+  f32 *ent;
+  s32 i;
+  unsigned short off;
+  if (beginDrawListPass((*((s32 *) (((u8 *) arg0) + 4))) * 4) == 0)
+  {
+    return;
+  }
+  t = getGameTimeSeconds();
+  now = fn_801E7E24();
+  for (i = 0; i < 9; i++)
+  {
+    ((s32 *) s.m)[i] = ((s32 *) a2)[i];
+  }
 
-    if (beginDrawListPass(*(s32 *)((u8 *)arg0 + 4) * 4) == 0)
-        return;
-    t = getGameTimeSeconds();
-    now = fn_801E7E24();
-    for (i = 0; i < 9; i++)
-        ((s32 *)s.m)[i] = ((s32 *)a2)[i];
+  {
+    f32 a = s.m[1];
+    s.m[3] = a;
+    s.m[1] = s.m[3];
+    a = s.m[2];
+    s.m[2] = s.m[6];
+    s.m[6] = a;
+    a = s.m[5];
+    s.m[5] = s.m[7];
+    s.m[7] = a;
+  }
+  if (((&s.m[0]) == a1) || ((double) ((&s.m[0]) == (&s.m[0]))))
+  {
+    f32 scale_a1;
+    s.m[0] = dotProduct3(s.m[0], a1[0], s.m[3], a1[1], s.m[6], a1[2]);
+    s.m[3] = dotProduct3(s.m[0], a1[3], s.m[3], a1[4], s.m[6], a1[5]);
+    s.m[6] = dotProduct3(s.m[0], a1[6], s.m[3], a1[7], s.m[6], a1[8]);
+    s.m[1] = dotProduct3(s.m[1], a1[0], s.m[4], a1[1], s.m[7], a1[2]);
+    s.m[4] = dotProduct3(s.m[1], a1[3], s.m[4], a1[4], s.m[7], a1[5]);
+    if (1)
     {
-        f32 a = s.m[1]; s.m[1] = s.m[3]; s.m[3] = a;
-        a = s.m[2]; s.m[2] = s.m[6]; s.m[6] = a;
-        a = s.m[5]; s.m[5] = s.m[7]; s.m[7] = a;
+      s.m[7] = dotProduct3(s.m[1], a1[6], s.m[4], a1[7], s.m[7], a1[8]);
+      s.m[2] = dotProduct3(s.m[2], a1[0], s.m[5], a1[1], s.m[8], a1[2]);
+      s.m[5] = dotProduct3(s.m[2], a1[3], s.m[5], a1[4], s.m[8], a1[5]);
+      s.m[8] = dotProduct3(s.m[2], a1[6], s.m[5], a1[7], s.m[8], a1[8]);
     }
-    if (&s.m[0] == a1 || &s.m[0] == &s.m[0]) {
-        s.m[0] = dotProduct3(s.m[0], a1[0], s.m[3], a1[1], s.m[6], a1[2]);
-        s.m[3] = dotProduct3(s.m[0], a1[3], s.m[3], a1[4], s.m[6], a1[5]);
-        s.m[6] = dotProduct3(s.m[0], a1[6], s.m[3], a1[7], s.m[6], a1[8]);
-        s.m[1] = dotProduct3(s.m[1], a1[0], s.m[4], a1[1], s.m[7], a1[2]);
-        s.m[4] = dotProduct3(s.m[1], a1[3], s.m[4], a1[4], s.m[7], a1[5]);
-        s.m[7] = dotProduct3(s.m[1], a1[6], s.m[4], a1[7], s.m[7], a1[8]);
-        s.m[2] = dotProduct3(s.m[2], a1[0], s.m[5], a1[1], s.m[8], a1[2]);
-        s.m[5] = dotProduct3(s.m[2], a1[3], s.m[5], a1[4], s.m[8], a1[5]);
-        s.m[8] = dotProduct3(s.m[2], a1[6], s.m[5], a1[7], s.m[8], a1[8]);
-    } else {
-        f32 r0 = dotProduct3(s.m[0], a1[0], s.m[3], a1[1], s.m[6], a1[2]);
-        f32 r1 = dotProduct3(s.m[0], a1[3], s.m[3], a1[4], s.m[6], a1[5]);
-        f32 r2 = dotProduct3(s.m[0], a1[6], s.m[3], a1[7], s.m[6], a1[8]);
-        f32 r3 = dotProduct3(s.m[1], a1[0], s.m[4], a1[1], s.m[7], a1[2]);
-        f32 r4 = dotProduct3(s.m[1], a1[3], s.m[4], a1[4], s.m[7], a1[5]);
-        f32 r5 = dotProduct3(s.m[1], a1[6], s.m[4], a1[7], s.m[7], a1[8]);
-        f32 r6 = dotProduct3(s.m[2], a1[0], s.m[5], a1[1], s.m[8], a1[2]);
-        f32 r7 = dotProduct3(s.m[2], a1[3], s.m[5], a1[4], s.m[8], a1[5]);
-        f32 r8 = dotProduct3(s.m[2], a1[6], s.m[5], a1[7], s.m[8], a1[8]);
-        s.m[0] = r0; s.m[3] = r1; s.m[6] = r2;
-        s.m[1] = r3; s.m[4] = r4; s.m[7] = r5;
-        s.m[2] = r6; s.m[5] = r7; s.m[8] = r8;
-    }
-    scale = lbl_80564364 * -now;
-    one = lbl_8056432C;
-    thresh = lbl_8056434C;
+    scale_a1 = lbl_80564364 * (-now);
+  }
+  else
+  {
+    f32 scale_a2;
+    s.m[0] = (double) dotProduct3(s.m[0], a1[0], s.m[3], a1[1], s.m[6], a1[2]);
+    s.m[3] = dotProduct3(s.m[0], a1[3], s.m[3], a1[4], s.m[6], a1[5]);
+    s.m[6] = dotProduct3(s.m[0], a1[6], s.m[3], a1[7], s.m[6], a1[8]);
+    s.m[1] = dotProduct3(s.m[1], a1[0], s.m[4], a1[1], s.m[7], a1[2]);
+    s.m[4] = dotProduct3(s.m[1], a1[3], s.m[4], a1[4], s.m[7], a1[5]);
+    s.m[7] = dotProduct3(s.m[1], a1[6], s.m[4], a1[7], s.m[7], a1[8]);
+    s.m[2] = dotProduct3(s.m[2], a1[0], s.m[5], a1[1], s.m[8], a1[2]);
+    s.m[5] = dotProduct3(s.m[2], a1[3], s.m[5], a1[4], s.m[8], a1[5]);
+    s.m[8] = dotProduct3(s.m[2], a1[6], s.m[5], a1[7], s.m[8], a1[8]);
+    scale_a2 = lbl_80564364 * (-now);
+  }
+  if ((*((s32 *) (((u8 *) arg0) + 4))) > 0)
+  {
+    
+    s32 color;
     k0 = lbl_805643C0;
+    thresh = lbl_8056434C;
+    one = lbl_8056432C;
     k1 = lbl_805643C4;
-    if (*(s32 *)((u8 *)arg0 + 4) <= 0) {
-        DrawList_endMeshPass();
-        return;
+    for (i = 0, off = 0; i < (*((s32 *) (((u8 *) arg0) + 4))); i++, off += 0x1C)
+    {
+      ent = (f32 *) ((*((u8 **) arg0)) - (-off));
+      color = (ent[3] * (lbl_80564364 * (-now))); s.v0 = ent[0] + color;
+      color = (ent[4] * (lbl_80564364 * (-now))); s.v1 = (color) + (ent[1]);
+      s.v2 = ent[2] + (((double) ent[5]) * ((short) (lbl_80564364 * (-now))));
+      s.d0 = s.v0 - a2[9];
+      s.d1 = s.v1 - a2[10];
+      s.d2 = s.v2 - a2[11];
+      color = (t - ent[6]); t = color * (*((f32 *) (((u8 *) arg0) + 0x10)));
+      i = (((((((((((((color = (s32) (lbl_805643BC * (one - (t * t)))) << 24) | 0xFFFFFF) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu); color = i & 0xFFu;
+      XfmVec(s.m, &s.d0, &s.d0);
+      s.d0 += a1[9];
+      s.d1 += a1[10];
+      s.d2 += a1[11];
+      s.a0 = s.d0 - ent[0];
+      s.a1 = s.d1 - ent[1];
+      s.a2 = s.d2 - ent[2];
+      dot = PSVECDotProduct(a1 + 3, &s.a0);
+      if (dot > thresh)
+      {
+        factor = lbl_8056432C;
+      }
+      else
+      {
+        factor = lbl_80564340;
+      }
+      s.o[0] = (ent[0] + ((factor * a1[3]) * k0)) + (a1[0] * k0);
+      s.o[1] = (ent[1] + ((a1[4] * factor) * k0)) + (a1[1] * k0);
+      s.o[2] = (ent[2] + ((a1[5] * factor) * k0)) + (((0, a1[2])) * k0);
+      s.o[3] = s.o[0] + (a1[0] * k1);
+      s.o[4] = s.o[1] + (a1[1] * k1);
+      s.o[5] = s.o[2] + (a1[2] * k1);
+      s.o[6] = (s.o[0] + s.a0) + ((a1[3] * factor) * k1);
+      s.o[7] = (s.o[1] + s.a1) + ((a1[4] * factor) * k1);
+      s.o[8] = (s.o[2] + s.a2) + ((a1[5] * factor) * k1);
+      s.o[9] = s.o[6] + (a1[0] * k1);
+      s.o[10] = s.o[7] + (a1[1] * k1);
+      s.o[11] = s.o[8] + (a1[2] * k1);
+      fn_802C8E00(color, 0, s.o[0], s.o[1], s.o[2], lbl_8056434C, lbl_8056432C, s.o[7], s.o[6], s.o[2] + s.a2, s.o[5], a1[2] * k1, s.o[4], a1[1] * k1, s.o[3]);
+      fn_802C8E00(color, 0, s.o[3], s.o[4], s.o[5], lbl_8056434C, lbl_8056434C);
+      fn_802C8E00(color, 1, s.o[6], s.o[7], s.o[8], lbl_8056434C, lbl_8056434C);
+      fn_802C8E00(color, 1, s.o[9], s.o[10], s.o[11], lbl_8056432C, lbl_8056434C);
     }
-    for (i = 0, off = 0; i < *(s32 *)((u8 *)arg0 + 4); i++, off += 0x1C) {
-        ent = (f32 *)(*(u8 **)arg0 + off);
-        s.v0 = ent[0] + ent[3] * scale;
-        s.v1 = ent[1] + ent[4] * scale;
-        s.v2 = ent[2] + ent[5] * scale;
-        s.d0 = s.v0 - a2[9];
-        s.d1 = s.v1 - a2[10];
-        s.d2 = s.v2 - a2[11];
-        ageFactor = *(f32 *)((u8 *)arg0 + 0x10) * (t - ent[6]);
-        color = (s32)(lbl_805643BC * (one - ageFactor * ageFactor));
-        color = (color << 24) | 0xFFFFFF;
-        XfmVec(s.m, &s.d0, &s.d0);
-        s.d0 += a1[9];
-        s.d1 += a1[10];
-        s.d2 += a1[11];
-        s.a0 = s.d0 - ent[0];
-        s.a1 = s.d1 - ent[1];
-        s.a2 = s.d2 - ent[2];
-        dot = PSVECDotProduct(a1 + 3, &s.a0);
-        factor = (dot > thresh) ? lbl_8056432C : lbl_80564340;
-        s.o[0] = ent[0] + a1[3] * factor * k0 + a1[0] * k0;
-        s.o[1] = ent[1] + a1[4] * factor * k0 + a1[1] * k0;
-        s.o[2] = ent[2] + a1[5] * factor * k0 + a1[2] * k0;
-        s.o[3] = s.o[0] + a1[0] * k1;
-        s.o[4] = s.o[1] + a1[1] * k1;
-        s.o[5] = s.o[2] + a1[2] * k1;
-        s.o[6] = s.o[0] + s.a0 + a1[3] * factor * k1;
-        s.o[7] = s.o[1] + s.a1 + a1[4] * factor * k1;
-        s.o[8] = s.o[2] + s.a2 + a1[5] * factor * k1;
-        s.o[9] = s.o[6] + a1[0] * k1;
-        s.o[10] = s.o[7] + a1[1] * k1;
-        s.o[11] = s.o[8] + a1[2] * k1;
-        fn_802C8E00(color, 0, s.o[0], s.o[1], s.o[2], lbl_8056434C, lbl_8056432C,
-                    s.o[7], s.o[6], s.o[2] + s.a2, s.o[5], a1[2] * k1, s.o[4], a1[1] * k1, s.o[3]);
-        fn_802C8E00(color, 0, s.o[3], s.o[4], s.o[5], lbl_8056434C, lbl_8056434C);
-        fn_802C8E00(color, 1, s.o[6], s.o[7], s.o[8], lbl_8056434C, lbl_8056434C);
-        fn_802C8E00(color, 1, s.o[9], s.o[10], s.o[11], lbl_8056432C, lbl_8056434C);
-    }
-    DrawList_endMeshPass();
+  }
+  DrawList_endMeshPass();
 }
 #pragma pop
 
@@ -1377,35 +1413,24 @@ void fn_8028C92C(void *emitter) {
 #pragma scheduling invalid_target
 #pragma paired off
 #pragma paired_single off
-void fn_8028C938(s32 arg0) {
+#pragma cplusplus on
+extern "C" void fn_8028C938(s32 arg0) {
   extern f32 fn_801E7E24(void);
   extern f32 lbl_8056432C, lbl_805643B8, lbl_805643D0, lbl_805643D4;
-  struct Entry
-  {
-    f32 x, y, z, vx, vy, vz, u0, u1, u2, age;
-  }
-  ;
-  struct List
-  {
-    struct Entry *data;
-    s32 count;
-  }
-  ;
+  struct Vec3 { f32 x, y, z; };
+  struct Entry { struct Vec3 pos; struct Vec3 vel; f32 u0, u1, u2, age; };
+  struct List { struct Entry *data; s32 count; };
   struct List *list = (struct List *)arg0;
   register struct Entry *out;
   register u8 *offset;
   register s32 count;
   register struct Entry *in;
-  f32 vz;
-  f32 vy;
-  f32 vx;
+  struct Vec3 vel;
   f32 elapsed;
   f32 step;
   f32 scale;
   f32 factor;
   f32 delta;
-  volatile f32 temp_z;
-  volatile f32 temp_x;
   elapsed = getGameTimeSeconds() - lbl_805643D0;
   step = fn_801E7E24();
   scale = lbl_805643B8 * step;
@@ -1419,17 +1444,14 @@ void fn_8028C938(s32 arg0) {
     in = (struct Entry *)((u32)list->data + (u32)offset);
     if (in->age > elapsed)
     {
-      vx = in->vx * factor;
-      vy = (in->vy * factor) - delta;
-      vz = in->vz * factor;
-      temp_x = vx;
-      temp_z = vz;
-      out->x = in->x + vx * step;
-      out->y = in->y + vy * step;
-      out->z = in->z + vz * step;
-      out->vx = vx;
-      out->vy = vy;
-      out->vz = vz;
+      vel.x = in->vel.x * factor;
+      vel.y = in->vel.y * factor;
+      vel.z = in->vel.z * factor;
+      vel.y -= delta;
+      out->pos.x = in->pos.x + vel.x * step;
+      out->pos.y = in->pos.y + vel.y * step;
+      out->pos.z = in->pos.z + vel.z * step;
+      out->vel = vel;
       out->u0 = in->u0;
       out->u1 = in->u1;
       out->u2 = in->u2;
@@ -1441,6 +1463,7 @@ void fn_8028C938(s32 arg0) {
   }
   list->count = ((s32)out - (s32)list->data) / 40;
 }
+#pragma cplusplus off
 #pragma pop
 
 #pragma push
@@ -1616,15 +1639,15 @@ s32 fn_8028CD80(s32 arg0, s32 arg1, void *arg2, f32 *arg3, f32 farg0)
     src2 = src[2];
     dst[1] = src1;
     dst[2] = src2;
-    temp_z = vel[2] + fn_80287BC8(-farg0, farg0);
-    temp_y = vel[1] + fn_80287BC8(-farg0, farg0);
-    temp_x = vel[0] + fn_80287BC8(-farg0, farg0);
+    temp_z = vel[2] + randFloatBetween(-farg0, farg0);
+    temp_y = vel[1] + randFloatBetween(-farg0, farg0);
+    temp_x = vel[0] + randFloatBetween(-farg0, farg0);
     dst[3] = temp_x;
     dst[4] = temp_y;
     dst[5] = temp_z;
-    rand0 = fn_80287BC8(-12.5664f, 12.5664f);
-    rand1 = fn_80287BC8(-12.5664f, 12.5664f);
-    rand2 = fn_80287BC8(-12.5664f, 12.5664f);
+    rand0 = randFloatBetween(-12.5664f, 12.5664f);
+    rand1 = randFloatBetween(-12.5664f, 12.5664f);
+    rand2 = randFloatBetween(-12.5664f, 12.5664f);
     dst[6] = rand2;
     dst[7] = rand1;
     dst[8] = rand0;
