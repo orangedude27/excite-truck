@@ -1272,6 +1272,9 @@ namespace homebutton {
         }
     }
 
+    /* Show this channel's battery panes, play the red (low) or white (normal)
+     * battery animation, reset the pad-info timer and clear the controller's
+     * battery flag. */
     void HomeButton::calc_battery(int chan) {
         for (int i = 0; i < res::eBatteryPane_Max; i++) {
             if (i < mWpadInfo[chan].battery) {
