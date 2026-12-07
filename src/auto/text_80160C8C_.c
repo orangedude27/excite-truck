@@ -1854,12 +1854,13 @@ extern "C" void fn_80162A14(void *arg0) {
     u32 j;
     char *self;
     char *obj;
+    s32 secondOffset;
+    char *child;
+    s32 firstOffset;
     s32 *entry;
     unsigned int clearOffset;
     s32 clearIndex;
     float resetValue;
-    s32 firstOffset;
-    s32 secondOffset;
 
     resetValue = -1000.0f;
     *(s32 *)((char *)arg0 + 8) = 0;
@@ -1892,7 +1893,6 @@ extern "C" void fn_80162A14(void *arg0) {
         fn_801EA140(obj);
         *(float *)(obj + 4) += *(float *)(obj + 0x38);
         if (*(s32 *)(obj + 0x34) != 0) {
-            char *child;
             for (j = 0, child = obj + 0xC; j < 2; j++, child += 0xC)
                 fn_801EA140(child);
         }
