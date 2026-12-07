@@ -1035,7 +1035,7 @@ typedef struct FireText {
     now = fn_80264588(); /* the credits clock */
     if (now < item->startTime) return;
     typed = lbl_80563C18 * (now - item->startTime); /* how many characters are up by now */
-    fn_8022ACFC(item->fontId, item->text, &box[4], &box[5], &box[6], &box[7], (float)item->x, (float)item->y);
+    UIStyle_textBounds(item->fontId, item->text, &box[4], &box[5], &box[6], &box[7], (float)item->x, (float)item->y);
     index = (int)typed;
     length = item->length;
     done = index > length;
