@@ -66,9 +66,9 @@ extern int bytesToSectors(int);
 int fn_802E7354(const char *name) {
     int fileIndex;
     int index;
+    int remaining;
     char *dst;
     unsigned char c;
-    int remaining;
     unsigned char *entry;
     int size;
     int blocks;
@@ -102,7 +102,7 @@ copy_start:
     if ((signed char)c != 0)
         goto dec;
 done:
-    size = fn_802E37C4();
+    size = ((int (*)(int))fn_802E37C4)(fileIndex);
     blocks = bytesToSectors(size);
     *(int *)entry = sStreamNextSector;
     sStreamNextSector += blocks;
