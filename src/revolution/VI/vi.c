@@ -340,22 +340,17 @@ void fn_8005CB70(void);
 
 extern u8 lbl_8037B5B0[0x30];
 
-#pragma dont_inline on
 void __VIRetraceHandler(s16 intr, OSContext *context)
 {
-  register u16 *regBase asm("r30") = regs;
-  register OSContext *ctx asm("r28") = context;
-  register u16 *regLoop asm("r26");
-  register u8 *mmio asm("r27");
-  register s32 negOne asm("r31");
+  register u16 *regBase = regs;
+  register OSContext *ctx = context;
+  register u16 *regLoop;
   OSContext exceptionContext;
   BOOL intr1;
   s16 spA;
   s16 sp8;
   s32 *var_r3;
-  s32 temp_r26;
   s32 temp_r26_3;
-  s32 temp_r3_6;
   s32 temp_r4;
   s32 var_ctr;
   s32 var_r4_3;
@@ -367,7 +362,6 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
   u16 temp_r3_4;
   u16 temp_r3_5;
   u32 temp_r26_2;
-  u32 temp_r4_2;
   u32 temp_r5;
   u32 temp_r6;
   u32 temp_r6_2;
@@ -375,38 +369,34 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
   u32 var_r4;
   u32 var_r4_2;
   u32 var_r7;
-  u64 temp_r3_7;
-  u64 temp_ret;
-  void *temp_r3_8;
   void *temp_r3_9;
-  void *temp_r6_3;
   SomeVIStruct *hv = (SomeVIStruct *) (regBase + (0x78 / 2));
-  temp_r3 = *((u16 *) 0xCC002030);
   var_r6 = 0;
+  temp_r3 = __VIRegs[24];
   if (temp_r3 & 0x8000)
   {
+    __VIRegs[24] = temp_r3 & 0x7FFF;
     var_r6 |= 1;
-    *((u16 *) 0xCC002030) = temp_r3 & 0x7FFF;
   }
-  temp_r3_2 = *((u16 *) 0xCC002034);
+  temp_r3_2 = __VIRegs[26];
   if (temp_r3_2 & 0x8000)
   {
+    __VIRegs[26] = temp_r3_2 & 0x7FFF;
     var_r6 |= 2;
-    *((u16 *) 0xCC002034) = temp_r3_2 & 0x7FFF;
   }
-  temp_r3_3 = *((u16 *) 0xCC002038);
+  temp_r3_3 = __VIRegs[28];
   if (temp_r3_3 & 0x8000)
   {
+    __VIRegs[28] = temp_r3_3 & 0x7FFF;
     var_r6 |= 4;
-    *((u16 *) 0xCC002038) = temp_r3_3 & 0x7FFF;
   }
-  temp_r3_4 = *((u16 *) 0xCC00203C);
+  temp_r3_4 = __VIRegs[30];
   if (temp_r3_4 & 0x8000)
   {
+    __VIRegs[30] = temp_r3_4 & 0x7FFF;
     var_r6 |= 8;
-    *((u16 *) 0xCC00203C) = temp_r3_4 & 0x7FFF;
   }
-  (void)*((volatile u16 *) 0xCC00203C);
+  (void)__VIRegs[30];
   if ((var_r6 & 4) || (var_r6 & 8))
   {
     OSClearContext(&exceptionContext);
@@ -470,8 +460,6 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
     {
       block_28:
       regLoop = regBase;
-      negOne = -1;
-      mmio = (u8 *) 0xCC000000;
       while (lbl_8055DB78 != 0)
       {
         u32 hi = lbl_8055DB78 >> 32;
@@ -480,11 +468,10 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
         if (var_r4_3 >= 32) {
           var_r4_3 = __cntlzw(lo) + 32;
         }
-        *((volatile u16 *) ((mmio + 0x2000) + var_r4_3 * 2)) = regLoop[var_r4_3];
+        __VIRegs[var_r4_3] = regLoop[var_r4_3];
         lbl_8055DB78 &= ~(((u64) 1) << (63 - var_r4_3));
       }
 
-      temp_r3_8 = hv;
       var_r6_2 = 1;
       CurrTiming = hv->timing;
       CurrTvMode = hv->tv;
@@ -514,29 +501,20 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
   switch (CurrTvMode)
   {
     case 0:
-
     case 3:
-
     case 6:
-
     case 7:
       var_r29 = 0;
       break;
-
     case 1:
-
     case 4:
       var_r29 = 1;
       break;
-
     case 2:
-
     case 5:
       var_r29 = CurrTvMode;
       break;
-
   }
-
   OSRestoreInterrupts(intr1);
   if (var_r29 != ((u32) lbl_80558FA0))
   {
@@ -573,36 +551,27 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
         case 0x1:
           __VISetCGMS();
           break;
-
         case 0x2:
           __VISetWSS();
           break;
-
         case 0x4:
           __VISetClosedCaption();
           break;
-
         case 0x8:
           __VISetMacrovision();
           break;
-
         case 0x10:
           __VISetGamma();
           break;
-
         case 0x20:
           __VISetTrapFilter();
           break;
-
         case 0x40:
           __VISetRGBOverDrive();
           break;
-
       }
-
       lbl_8055DBE0 &= ~temp_r26_3;
     }
-
     lbl_8055DBC8 = 0;
   }
   if (lbl_8055DBA8 != NULL)
@@ -628,14 +597,13 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
     }
     var_r3 += 1;
   }
-
   if (((((s32) lbl_8055DBBC) != 0) && (((s32) lbl_8055DBB8) != 0)) && (((s32 *) (((u8 *) hv) + 0x58))[0] != 0))
   {
-    if ((((s32) lbl_8055DBC4) == 1) && (((u32) lbl_8055DB50) < ((u32) negOne)))
+    if ((((s32) lbl_8055DBC4) == 1) && (((u32) lbl_8055DB50) < 0xFFFFFFFFU))
     {
       lbl_8055DB50 += 1;
     }
-    if ((((s32) lbl_8055DBC0) == 1) && (((u32) lbl_8055DB54) < ((u32) negOne)))
+    if ((((s32) lbl_8055DBC0) == 1) && (((u32) lbl_8055DB54) < 0xFFFFFFFFU))
     {
       lbl_8055DB54 += 1;
     }
