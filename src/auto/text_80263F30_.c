@@ -884,7 +884,7 @@ extern "C" void fn_80264FE4(void *arg0)
   float limit_1;
   float limit_2;
   float zero;
-  
+  int id;
   int offset;
   char *item;
   int i;
@@ -917,10 +917,10 @@ extern "C" void fn_80264FE4(void *arg0)
     {
       alpha = a;
     }
-    a = *((int *) (item + 0x1C));
+    id = *((int *) (item + 0x1C));
     base = (*((float *) (p + 0xAC))) + ((*((float *) (p + 0xB0))) * (limit_1 - ((*((float *) (item + 0x18))) * (*((float *) (p + 0xC8))))));
-    intensity = base * fn_80235F64(*((void **) (p + 0xB4)), a);
-    fn_80235AFC(*((void **) (p + 0xB4)), a, (((unsigned int) alpha) << 24) | 0xFFFFFF, *((float *) item), *((float *) (item + 4)), lbl_80563BF0, base * fn_80235EF0(*((void **) (p + 0xB4)), *((int *) (item + 0x1C))), intensity, *((float *) (item + 0x10)));
+    intensity = base * getPictureHeight(*((void **) (p + 0xB4)), id);
+    drawArtPictureRotated(*((void **) (p + 0xB4)), id, (((unsigned int) alpha) << 24) | 0xFFFFFF, *((float *) item), *((float *) (item + 4)), lbl_80563BF0, base * getPictureWidth(*((void **) (p + 0xB4)), *((int *) (item + 0x1C))), intensity, *((float *) (item + 0x10)));
     offset += 0x20;
     i++;
   }
@@ -945,10 +945,10 @@ extern "C" void fn_80264FE4(void *arg0)
     {
       alpha = (int) a;
     }
-    a = *((int *) (item + 0x1C));
+    id = *((int *) (item + 0x1C));
     base = (*((float *) (p + 0x4C))) + ((*((float *) (p + 0x50))) * (limit_2 - ((*((float *) (item + 0x18))) * (*((float *) (p + 0x68))))));
-    intensity = base * fn_80235F64(*((void **) (p + 0x54)), a);
-    fn_80235AFC(*((void **) (p + 0x54)), a, (((unsigned int) alpha) << 24) | 0xFFFFFF, *((float *) item), *((float *) (item + 4)), lbl_80563BF0, base * fn_80235EF0(*((void **) (p + 0x54)), *((int *) (item + 0x1C))), intensity, *((float *) (item + 0x10)));
+    intensity = base * getPictureHeight(*((void **) (p + 0x54)), id);
+    drawArtPictureRotated(*((void **) (p + 0x54)), id, (((unsigned int) alpha) << 24) | 0xFFFFFF, *((float *) item), *((float *) (item + 4)), lbl_80563BF0, base * getPictureWidth(*((void **) (p + 0x54)), *((int *) (item + 0x1C))), intensity, *((float *) (item + 0x10)));
     offset += 0x20;
     i++;
   }
@@ -1004,7 +1004,7 @@ typedef struct FireText {
     /* 0x04 */ int x;           /* anchor of the line, kept as an int, drawn as a float */
     /* 0x08 */ int y;
     /* 0x0C */ char pad0C[0x0C];
-    /* 0x18 */ int fontId;      /* the text object fn_8022ACFC measures / fn_8022BD40 draws */
+    /* 0x18 */ int fontId;      /* the text object UIStyle_textBounds measures / fn_8022BD40 draws */
     /* 0x1C */ char text[0x98]; /* the line, at most 0x96 characters (fn_80265268) */
     /* 0xB4 */ int length;      /* strlen(text) */
     /* 0xB8 */ float startTime; /* the credits clock the line starts typing out at */
@@ -1035,7 +1035,7 @@ typedef struct FireText {
     now = fn_80264588(); /* the credits clock */
     if (now < item->startTime) return;
     typed = lbl_80563C18 * (now - item->startTime); /* how many characters are up by now */
-    fn_8022ACFC(item->fontId, item->text, &box[4], &box[5], &box[6], &box[7], (float)item->x, (float)item->y);
+    UIStyle_textBounds(item->fontId, item->text, &box[4], &box[5], &box[6], &box[7], (float)item->x, (float)item->y);
     index = (int)typed;
     length = item->length;
     done = index > length;
@@ -1047,7 +1047,7 @@ typedef struct FireText {
     cut = (char *)item + index; /* text[index]: the character the typing has reached */
     saved = cut[0x1C];          /* the line starts 0x1C bytes into the item */
     cut[0x1C] = 0;              /* end the string here, so only the shown part is measured */
-    fn_8022ACFC(item->fontId, item->text, &box[0], &box[1], &box[2], &box[3], (float)item->x, (float)item->y);
+    UIStyle_textBounds(item->fontId, item->text, &box[0], &box[1], &box[2], &box[3], (float)item->x, (float)item->y);
     hidden = (box[6] - box[4]) - (box[2] - box[0]); /* the width of the characters still hidden */
     x = (float)item->x;
     {
