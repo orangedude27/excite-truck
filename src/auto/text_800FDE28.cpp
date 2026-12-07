@@ -535,8 +535,14 @@ extern f32 lbl_802F4E10[];
 #pragma unroll off
 extern "C" f32 CalcPitchRatio__Q46nw4hbm3snd6detail4UtilFi(s32 pitch)
 {
+  /* Convert a pitch in microtones (0x100 = one semitone, 0xC00 = one octave) to a linear frequency ratio. */
+#define kRatioOne lbl_805610C8
+#define kRatioOctaveUp lbl_805610CC
+#define kRatioOctaveDown lbl_805610D0
+#define kSemitoneRatios lbl_802F4DE0
+#define kFineRatios lbl_802F4E10
   s32 octave = 0;
-  f32 ratio = lbl_805610C8;
+  f32 ratio = kRatioOne;
   while (pitch < 0)
   {
     pitch += 0xC00;
@@ -551,13 +557,13 @@ extern "C" f32 CalcPitchRatio__Q46nw4hbm3snd6detail4UtilFi(s32 pitch)
 
   while (octave > 0)
   {
-    ratio *= lbl_805610CC;
+    ratio *= kRatioOctaveUp;
     octave -= 1;
   }
 
   while (octave < 0)
   {
-    ratio *= lbl_805610D0;
+    ratio *= kRatioOctaveDown;
     octave += 1;
   }
 
@@ -565,11 +571,11 @@ extern "C" f32 CalcPitchRatio__Q46nw4hbm3snd6detail4UtilFi(s32 pitch)
   pitch = pitch % 0x100;
   if (semitone != 0)
   {
-    ratio *= lbl_802F4DE0[semitone];
+    ratio *= kSemitoneRatios[semitone];
   }
   if (pitch != 0)
   {
-    ratio *= lbl_802F4E10[pitch];
+    ratio *= kFineRatios[pitch];
   }
   return ratio;
 }
