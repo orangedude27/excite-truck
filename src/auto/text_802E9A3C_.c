@@ -600,38 +600,13 @@ void fn_802EAA08(void) {
 #pragma scheduling on
 #pragma pop
 int fn_802EAA58(int *arg0, int arg1) {
-    int sizeOk;
-    int channelOk;
-    int channels;
-    int valid;
-    int rateOk;
-    int result;
-    int rate;
-    int size;
     if (arg1 != 0) {
         switch (arg0[1]) {
         case 11025: case 22050: case 44100: break;
         default: return 0;
         }
     }
-    channels = arg0[2];
-    result = 0;
-    valid = 0;
-    channelOk = 1;
-    if (channels != 1 && channels != 2) channelOk = 0;
-    if (channelOk) {
-        rate = arg0[1];
-        rateOk = 0;
-        if (rate >= 8000 && rate <= 60000) rateOk = 1;
-        if (rateOk) valid = 1;
-    }
-    if (valid) {
-        size = arg0[4];
-        sizeOk = 0;
-        if (size != 0 && (unsigned int)size <= 0x1200) sizeOk = 1;
-        if (sizeOk) result = 1;
-    }
-    return result;
+    return ((arg0[2] == 1 || arg0[2] == 2) && (arg0[1] >= 8000 && arg0[1] <= 60000)) && (arg0[4] != 0 && (unsigned int)arg0[4] <= 0x1200);
 }
 
 #pragma push
