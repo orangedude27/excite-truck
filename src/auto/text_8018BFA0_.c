@@ -13,7 +13,7 @@ extern void fn_8014452C(int *, float, float, float);
 extern void fn_8017B6D4(void *, float *, float *, float, float);
 extern void fn_8017B778(void *, float *, float *);
 extern void composeTransform34(void *, float *, int *, int, float, float);
-extern float lbl_80561F88, lbl_80561F90, lbl_80561F94, lbl_80561F98, lbl_80561F9C, lbl_80561FA0, lbl_80561FA4, lbl_80561FA8, lbl_80561FAC, lbl_80561FB0, lbl_80561FB4, lbl_80561FB8, lbl_80561FBC, lbl_80561FC0, lbl_80561FC4;
+extern float lbl_80561F88, lbl_80561F90, lbl_80561F94, lbl_80561F98, lbl_80561F9C, lbl_80561FA0, lbl_80561FA4, lbl_80561FA8, lbl_80561FAC, lbl_80561FB0, lbl_80561FB4, lbl_80561FB8, lbl_80561FBC, velocityDamping, lbl_80561FC4;
 typedef struct Vec_8018 { float x, y, z; } Vec_8018;
 static inline void matVec_8018(Vec_8018 *dest, const float *m, const Vec_8018 *v) {
     dest->x = m[0] * v->x + m[3] * v->y + m[6] * v->z;
@@ -329,6 +329,7 @@ extern char lbl_80332758[];
 typedef struct { char b[0x290]; } Blob290_8018;
 typedef struct { float a, b; int c, d; unsigned char e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17; } Blob22_8018;
 extern float lbl_80561F78, lbl_80561F7C, lbl_80561F80, lbl_80561F84;
+extern float lbl_8056203C, lbl_80562040;
 static inline float Chan_8018F2C0(unsigned char v) {
     const float zero = lbl_80561F74;
     float t = (1.0f < (((float)v - zero) / 255.0f)) ? 1.0f : (((float)v - zero) / 255.0f);
@@ -860,7 +861,7 @@ void fn_8018DA5C(char *arg0, char *arg1) {
 }
 extern float PSVECMag(void *);
 extern void PSVECNormalize(float *, float *);
-extern float lbl_80561F74, lbl_80561F88, lbl_80561FC0;
+extern float lbl_80561F74, lbl_80561F88, velocityDamping;
 extern float lbl_80561FEC, lbl_80561FF0, lbl_80561FF4;
 #pragma push
 #pragma processor 750
@@ -904,7 +905,7 @@ void propagateForceAlongLinks(void *carBase, int boneIndex, float *force, int sk
   scaled[0] = force[0] * forceScale;
   scaled[2] = force[2] * forceScale;
   scaled[1] = (scaled[1] < 0.0f) ? scaled[1] : 0.0f;
-  damping = lbl_80561FC0;
+  damping = velocityDamping;
   velocity = (float *) ((Vec_8018 *) (car + 0x5FC) + *((int *) (record + 4)));
   velocity[0] = velocity[0] + (scaled[0] * damping);
   velocity[1] = velocity[1] + (scaled[1] * damping);
@@ -1775,15 +1776,15 @@ loop_80:
 }
 
 void fn_8018F2C0(void *arg0, void *arg1) {
-    char *d = (char *)arg0;
     unsigned char *p = (unsigned char *)arg1;
     char *s = (char *)arg1;
+    char *d = (char *)arg0;
     int i;
     float f = *(float *)(s + 0x290);
     *(float *)(d + 0x2690) = f;
     *(float *)(d + 0x2694) = f;
-    *(float *)(d + 0x2698) = *(float *)(s + 0x294);
     *(int *)(d + 0x268C) = *(int *)(s + 0x298);
+    *(float *)(d + 0x2698) = *(float *)(s + 0x294);
     for (i = 0; i < *(int *)((char *)arg0 + 0x5F8); i++) {
         float r, g, b;
         r = Chan_8018F2C0(p[0]);
