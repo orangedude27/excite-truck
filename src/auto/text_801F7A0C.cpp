@@ -492,8 +492,8 @@ extern f32 lbl_80562FFC;
 s32 fn_801F7B10(void *, void *, s32);
 s32 transformPoint(void *, void *, s32);
 extern "C" void transformPoint(void *, void *, void *);
-s32 fn_80015B20(void *, void *, s32);
-extern "C" void fn_80015B20(void *, void *, void *);
+s32 mat33Mul(void *, void *, s32);
+extern "C" void mat33Mul(void *, void *, void *);
 #pragma scheduling invalid_target
 /* Gets "local_frame" via vtable slot get() into a 3x4 matrix (out); on success fills from frame64 data, else writes identity. If arg is non-null, transforms the translation/rotation parts with arg and returns 1 when a frame or arg was applied. */
 extern "C" s32 fn_801F7EB0(void *out, void *self, s32 arg) {
@@ -543,7 +543,7 @@ extern "C" s32 fn_801F7EB0(void *out, void *self, s32 arg) {
     }
     if (arg != 0) {
         transformPoint((u8 *)out + 0x24, (u8 *)out + 0x24, (void *)arg);
-        fn_80015B20(out, out, (void *)arg);
+        mat33Mul(out, out, (void *)arg);
     }
     s32 ret = 0;
     if (result != 0) goto set_result;
@@ -1506,7 +1506,7 @@ extern "C" void *fn_801F96C8(void *name) {
 }
 #pragma dont_inline reset
 extern "C" void transformPoint(void *, void *, void *);
-extern "C" void fn_80015B20(void *, void *, void *);
+extern "C" void mat33Mul(void *, void *, void *);
 extern "C" void fn_80204018(void *, void *);
 extern "C" u8 lbl_8055EC7C;
 extern "C" void fn_801F973C(void *arg0, void *arg1, u32 arg2)
@@ -1542,7 +1542,7 @@ extern "C" void fn_801F973C(void *arg0, void *arg1, u32 arg2)
       *((s32 *) (scratch + 0x34)) = zero;
       *((s32 *) (scratch + 0x30)) = zero;
       transformPoint(scratch + 0x24, ((u8 *) node) + 0x54, arg1);
-      fn_80015B20(scratch, ((u8 *) node) + 0x30, arg1);
+      mat33Mul(scratch, ((u8 *) node) + 0x30, arg1);
       s32 value = *((s32 *) (((u8 *) arg1) + 0x34));
       *((s32 *) (scratch + 0x30)) = flags;
       *((s32 *) (scratch + 0x34)) = value;
@@ -2723,11 +2723,10 @@ extern "C" void fn_801FB284(void *arg0, void *arg1) {
         *(f32 *)((u8 *)arg1 + 0x24) = x;
         *(f32 *)((u8 *)arg1 + 0x28) = y;
         *(f32 *)((u8 *)arg1 + 0x2C) = z;
-        y = ((f32 (*)(f32, f32))fn_801EA0E8)(x, z);
-        *(f32 *)((u8 *)arg1 + 0x28) = y;
+        *(f32 *)((u8 *)arg1 + 0x28) = ((f32 (*)(f32, f32))fn_801EA0E8)(x, z);
         d = *(f32 *)((u8 *)arg0 + 0x28);
         *(f32 *)((u8 *)arg1 + 0x24) += *(f32 *)((u8 *)arg1 + 0x0C) * d;
-        *(f32 *)((u8 *)arg1 + 0x28) = (f32)(f64)y + *(f32 *)((u8 *)arg1 + 0x10) * d;
+        *(f32 *)((u8 *)arg1 + 0x28) += *(f32 *)((u8 *)arg1 + 0x10) * d;
         *(f32 *)((u8 *)arg1 + 0x2C) += *(f32 *)((u8 *)arg1 + 0x14) * d;
     }
 }
