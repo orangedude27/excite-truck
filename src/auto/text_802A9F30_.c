@@ -237,22 +237,22 @@ static inline void transform_802AA25C(float *m, float *src, float *dst) {
 }
 #pragma push
 #pragma processor 750
-#pragma opt_propagation off
+#pragma use_lmw_stmw off
 void fn_802AA25C(void *arg0, void *arg1, float farg0) {
     Vec arr[2];
     Vec best[2];
-    Vec v50;
     Vec v5C;
+    Vec v50;
+    Vec c;
     Vec a;
     Vec b;
-    Vec c;
     Vec mid;
     Vec callpos;
     Vec calldir;
     float absDelta;
     float f29;
-    float *m;
     int i;
+    unsigned int ui;
 
     *(float *)((char *)arg0 + 0xC0) = (float)fn_8002EFB4(*(float *)((char *)arg0 + 0xC0) + lbl_80564A08 * farg0, lbl_80564A10);
     if (*(float *)((char *)arg0 + 0xD4) >= lbl_80564A18 && *(float *)((char *)arg0 + 0xD8) == lbl_805649F0 && *(unsigned char *)((char *)arg0 + 0xC4) != 0) {
@@ -283,42 +283,15 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
         *(float *)((char *)arg0 + 0xCC) = lbl_805649F0;
     }
     if (*(float *)((char *)arg0 + 0xCC) >= lbl_80564A24) {
-        m = (float *)arg1;
         arr[0].x = *(float *)((char *)arg1 + 0xAC);
         arr[0].y = lbl_805649F0;
         arr[0].z = *(float *)((char *)arg1 + 0xB4);
         arr[1].x = *(float *)((char *)arg1 + 0x124);
         arr[1].y = lbl_805649F0;
         arr[1].z = *(float *)((char *)arg1 + 0x12C);
-        {
-            Vec *v = &arr[0];
-            float x = v->x, y = v->y, z = v->z;
-            if (v == v) {
-                float rx = z * m[6] + (x * m[0] + y * m[3]);
-                float ry = z * m[7] + (x * m[1] + y * m[4]);
-                float rz = z * m[8] + (x * m[2] + y * m[5]);
-                v->x = rx; v->y = ry; v->z = rz;
-            } else {
-                v->x = z * m[6] + (x * m[0] + y * m[3]);
-                v->y = z * m[7] + (x * m[1] + y * m[4]);
-                v->z = z * m[8] + (x * m[2] + y * m[5]);
-            }
-        }
-        {
-            Vec *v = &arr[1];
-            float x = v->x, y = v->y, z = v->z;
-            if (v == v) {
-                float rx = z * m[6] + (x * m[0] + y * m[3]);
-                float ry = z * m[7] + (x * m[1] + y * m[4]);
-                float rz = z * m[8] + (x * m[2] + y * m[5]);
-                v->x = rx; v->y = ry; v->z = rz;
-            } else {
-                v->x = z * m[6] + (x * m[0] + y * m[3]);
-                v->y = z * m[7] + (x * m[1] + y * m[4]);
-                v->z = z * m[8] + (x * m[2] + y * m[5]);
-            }
-        }
-        fn_802AA100(&v5C, (char *)arg1 + 0x40, arg1, (char *)arg1 + 0x18);
+        transform_802AA25C((float *)arg1, (float *)&arr[0], (float *)&arr[0]);
+        transform_802AA25C((float *)arg1, (float *)&arr[1], (float *)&arr[1]);
+        ((void (*)(void *, void *, void *, void *))fn_802AA100)(&v5C, (char *)arg1 + 0x40, arg1, (char *)arg1 + 0x18);
         if (PSVECDotProduct(&v5C, &v5C) > lbl_80564A28) {
             float dot;
             PSVECNormalize(&v5C, &v5C);
@@ -326,15 +299,17 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
             *(float *)((char *)arg0 + 0xD0) = (lbl_805649F0 > dot) ? lbl_805649F0 : dot;
             f29 = lbl_80564A2C;
             PSVECCrossProduct(&v5C, (char *)arg1 + 0xC, &v50);
-            for (i = 0; i < 2; i++) {
-                float mag = PSVECMag((float *)&arr[i]);
-                float cosv = (float)fabs(PSVECDotProduct(&v50, &arr[i]) / mag);
+            for (ui = 0; ui < 2; ui++) {
+                float mag = PSVECMag((float *)&arr[ui]);
+                float cosv = (float)fabs(PSVECDotProduct(&v50, &arr[ui]) / mag);
                 if (cosv > f29) {
                     f29 = cosv;
-                    best[0] = arr[i];
-                    best[1].x = arr[i].x * lbl_805649F8;
-                    best[1].y = arr[i].y * lbl_805649F8;
-                    best[1].z = arr[i].z * lbl_805649F8;
+                    best[0].x = arr[ui].x;
+                    best[0].y = arr[ui].y;
+                    best[0].z = arr[ui].z;
+                    best[1].x = arr[ui].x * lbl_805649F8;
+                    best[1].y = arr[ui].y * lbl_805649F8;
+                    best[1].z = arr[ui].z * lbl_805649F8;
                 }
             }
             *(float *)((char *)arg0 + 0) = best[0].x + *(float *)((char *)arg1 + 0x24);
@@ -364,7 +339,8 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
                 dst[3] = dst[-3] + c.x * lbl_80564A30;
                 dst[4] = dst[-2] + c.y * lbl_80564A30;
                 dst[5] = dst[-1] + c.z * lbl_80564A30;
-                if (absDelta > *(float *)lbl_80558DC4 && fn_80287BC8(lbl_805649F0, lbl_805649FC) < *(float *)((char *)arg0 + 0xCC) * *(float *)((char *)arg0 + 0xD0) && fn_80287BC8(lbl_805649F0, lbl_805649FC) > t28) {
+                if (absDelta <= *(float *)lbl_80558DC4) continue;
+                if (fn_80287BC8(lbl_805649F0, lbl_805649FC) < *(float *)((char *)arg0 + 0xCC) * *(float *)((char *)arg0 + 0xD0) && fn_80287BC8(lbl_805649F0, lbl_805649FC) > t28) {
                     float f18 = fn_80287BC8(lbl_80564A34, lbl_80564A38);
                     mid.x = dst[0] + f18 * (dst[3] - dst[0]);
                     mid.y = dst[1] + f18 * (dst[4] - dst[1]);
