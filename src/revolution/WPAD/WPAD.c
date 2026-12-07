@@ -7562,6 +7562,9 @@ u16 _WUDGetNotAckedSize(s8 handle) {
     return 0;
 }
 u8 _WUDGetLinkNumber(void) { return 0; }
+/* WPAD ack handler for input report 0x22 (RPTID_ACK): clear the next RX buffer, store the
+ * report status word, the acknowledged report id and the error code, then complete the
+ * pending read callback with the resulting status and flip the RX buffer selector. */
 void WPADiHandleAckReport(u8 chan, u8* pReport)
 {
     const char* msgBase = (const char*)lbl_80312338;
@@ -7577,30 +7580,30 @@ void WPADiHandleAckReport(u8 chan, u8* pReport)
     DBPrintf_80068D68(msgBase + 0x3E0);
     pCB = lbl_8038F4F0[(u8)chan];
     pRxBuf = (volatile u8*)pCB->rxBufs[pCB->rxBufSel];
-    for (offset = 0; offset < 96; offset++) {
+    for (offset = 0; offset < 96; offset++) {            // RX_BUFFER_SIZE
         pRxBuf[offset] = 0;
     }
     *(u16*)pRxBuf = ((u16)pReport[1] | ((u16)pReport[2] << 8)) & 0x9F1F;
     ackedRptId = pReport[RPT22_ACKED_RPT_ID];
     errCode = pReport[RPT22_ERR_CODE];
     DBPrintf_80068D68(msgBase + 0x3F0, ackedRptId, errCode);
-    status = (errCode == 0) ? 0 : -3;
-    ((volatile s8*)pRxBuf)[0x29] = WPAD_ERR_COMMUNICATION_ERROR;
-    pRxBuf[0x28] = pCB->UNK_0x801;
+    status = (errCode == 0) ? 0 : -3;                    // WPAD_ERR_OK : WPAD_ERR_TRANSFER
+    ((volatile s8*)pRxBuf)[0x29] = WPAD_ERR_COMMUNICATION_ERROR;   // WPADStatus::err
+    pRxBuf[0x28] = pCB->UNK_0x801;                       // WPADStatus::dev: the extension kind
     if (errCode) {
         DBPrintf_80068D68(msgBase + 0x41C, ackedRptId, errCode);
     }
-    if (*(u8*)((u8*)pCB + 0x8C7) == ackedRptId) {
+    if (*(u8*)((u8*)pCB + 0x8C7) == ackedRptId) {        // the report id this read asked for
         WPADCallback callback = pCB->readCB;
         if (callback) {
             callback(chan, status);
             pCB->readCB = 0;
         }
-        *(u32*)((u8*)pCB + 0x7FC) = 0;
+        pCB->readStatus = 0;
     } else {
         DBPrintf_80068D68(msgBase + 0x44C);
     }
-    *((u8*)pCB + 0x806) = !*((u8*)pCB + 0x806);
+    pCB->rxBufSel = !pCB->rxBufSel;
     OSRestoreInterrupts(intr);
 }
 
