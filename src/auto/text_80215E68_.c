@@ -194,7 +194,7 @@ void fn_8021605C(void *rect, s32 canvasState) {
     gxCanvasFillRect(left, top, left + *(s32 *)((u8 *)rect + 0xC), top + *(s32 *)((u8 *)rect + 0x10), lbl_8055FBDC);
 }
 
-extern int fn_8021832C(void *menuGroup);
+extern s32 fn_8021832C();
 extern void fn_80230B5C(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(f32, f32, f32);
