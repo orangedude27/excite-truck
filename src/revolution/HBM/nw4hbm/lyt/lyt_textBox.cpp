@@ -177,12 +177,15 @@ int CalcLineStrNum(f32* pWidth, ut::TextWriterBase<T>* pTextWriter, const T* str
     NW4HBMAssertHeaderMinimumValue_Line(length, 0, 277);
 
     ut::Rect rect;
-    ut::TextWriterBase<T> myCopy = *pTextWriter;
+    u32 copyBuf[sizeof(ut::TextWriterBase<T>) / sizeof(u32)];
+    ut::TextWriterBase<T>& myCopy = *reinterpret_cast<ut::TextWriterBase<T>*>(copyBuf);
+    myCopy = *pTextWriter;
     myCopy.SetCursor(0.0f, 0.0f);
 
     int ret = CalcLineRectImpl(&rect, &myCopy, str, length, maxWidth, pbOver);
 
     *pWidth = rect.GetWidth();
+    myCopy.~TextWriterBase();
     return ret;
 }
 
@@ -349,7 +352,6 @@ const ut::Rect TextBox::GetTextDrawRect(const DrawInfo& drawInfo) const {
 }
 
 void TextBox::DrawSelf(const DrawInfo& drawInfo) {
-#pragma paired_single on
     if (mTextBuf == NULL || mpFont == NULL || mpMaterial == NULL) {
         return;
     }
@@ -378,7 +380,7 @@ void TextBox::DrawSelf(const DrawInfo& drawInfo) {
 
     writer.SetupGX();
 
-    ut::Rect textRect = GetTextDrawRect(&writer);
+    ut::Rect textRect = calcTextBoxRect(this, &writer);
 
     f32 hMag = GetTextMagH();
     wchar_t* strPos = mTextBuf;
