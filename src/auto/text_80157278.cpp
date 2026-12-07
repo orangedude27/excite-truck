@@ -3309,15 +3309,15 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *arg0, void *arg1) {
     s32 atLastRecord = 0;
     s32 pendingTotal;
     s32 vehicleState;
-    f32 accumulated = *(f32*)((char*)arg0 + 0x278);
+    f32 accumulated = arg0->m278;
     f32 magnitude = (f32)__fabs(accumulated);
     struct V13 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(void*); };
 
     if (!(magnitude <= lbl_80558DC4[0])) {
         f32 zero = lbl_80561754;
-        s32 pending = *(s32*)((char*)arg0 + 0x26C);
+        s32 pending = arg0->m26c;
         s32 events = *(s32*)((char*)arg0 + 0x274);      // bonus events counted since the last frame
-        *(s32*)((char*)arg0 + 0x26C) = pending + events;
+        arg0->m26c = pending + events;
         {
             // round the accumulated value away from zero
             f32 rounded = (accumulated < zero) ? accumulated - lbl_80561760 : lbl_80561760 + accumulated;
@@ -3326,7 +3326,7 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *arg0, void *arg1) {
                 if (*(s32*)((char*)arg0 + 0x274) != 0) {
                     extra = 0;                          // this frame's events were already added above
                 } else {
-                    f32 value = *(f32*)((char*)arg0 + 0x278);
+                    f32 value = arg0->m278;
                     f32 roundedBack = (value < lbl_80561754) ? value - lbl_80561760 : lbl_80561760 + value;
                     extra = (s32)roundedBack;
                 }
