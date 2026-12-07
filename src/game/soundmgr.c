@@ -853,7 +853,6 @@ void fn_80208620(void* arg0, void* arg1) {
         Abend_Panic(lbl_8033BE80, (char*)arg1 + 0x37);
     }
 }
-#pragma pop
 /* The sound device (mixer) this manager plays on lives at +0x90: it is the
  * object fn_80207990 was handed, one of the devices of the mixer list
  * (src/game/mixer.c).  Its vtable is +0x08 destroy, +0x0C getName,
