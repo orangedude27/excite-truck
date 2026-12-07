@@ -1,3 +1,4 @@
+#line 1 "snd_Channel.cpp"
 #include "revolution/hbm/nw4hbm/snd/Channel.h"
 
 #include "revolution/ax.h"
