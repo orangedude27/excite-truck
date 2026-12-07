@@ -1743,7 +1743,7 @@ extern void fn_80195F6C(void *, void *);
 extern void updateAiTuningBlend(void *);
 extern float sCurrentGameTime;
 extern float lbl_80562144;
-extern void updateAIDriverTarget(void *, void *);
+extern void fn_80195654(void *, void *);
 extern void fn_801933FC(void *, void *);
 extern double fn_8002F234(float);
 extern float lbl_80562140;
