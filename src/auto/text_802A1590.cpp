@@ -646,7 +646,7 @@ extern "C" void fn_802A1F00(void *arg0) {
 }
 #pragma processor reset
 extern "C" void* GetCarSnapshot(s32);
-extern "C" void fn_802A4658(s32);
+extern "C" void updateParticleSystem(s32);
 extern "C" f32 lbl_80564730, lbl_80564748, lbl_8056474C, lbl_80564750;
 #pragma cplusplus on
 #pragma push
@@ -724,7 +724,7 @@ loop_test:
         f32 finalLimit = lbl_80558DC4;
         if (finalLimit >= (f32)finalRate) return;
     }
-    fn_802A4658(*(s32 *)((char *)arg0 + 0x10));
+    updateParticleSystem(*(s32 *)((char *)arg0 + 0x10));
 }
 #pragma pop
 extern "C" void fn_802A2118(void *owner) {
@@ -2029,7 +2029,10 @@ extern "C" void spawnTrailParticle(void* pool, void* pos, void* vel, f32 weight)
     *(s32*)((char*)pool + 4) = *(s32*)((char*)pool + 4) + 1;
 }
 
-extern "C" void fn_802A4658(s32 arg0) {
+/* Advance a particle system by one frame: integrate each live particle
+ * (damped velocity, gravity on Y, position by velocity * step), compact the
+ * expired ones out of the list, then wrap and advance the phase accumulator. */
+extern "C" void updateParticleSystem(s32 system) {
     struct Vec3 { f32 x, y, z; };
     struct Entry { Vec3 pos; Vec3 vel; f32 age, pad; };
     struct List {
@@ -2039,7 +2042,7 @@ extern "C" void fn_802A4658(s32 arg0) {
         f32 reserved[7];
         f32 scale, factor;
     };
-    struct List *list = (struct List *)arg0;
+    struct List *list = (struct List *)system;
     struct Entry *out;
     s32 count;
     f32 elapsed;
