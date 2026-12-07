@@ -160,15 +160,16 @@ void fn_80249744(void) {
 }
 
 #pragma push
+#pragma cplusplus on
 #pragma dont_inline on
 #pragma use_lmw_stmw off
-s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
+extern "C" s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern void *operatorNew(int, void *);
     extern void *operatorNewArray(int, void *);
     extern void fn_80128670(void *);
     extern void fn_801286A0(void *, int);
     extern void LoadIntOptionValue(s32, s32, s32 *);
-    extern s32 fn_80133348(s32, s32, s32);
+    extern s32 setIntOption(s32, s32, s32);
     extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
     extern void fn_8022D7C4(void *, unsigned int);
     extern void fn_80236008(void *, s32, s32);
@@ -185,7 +186,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern s32 getEventDisplayName(s32);
     extern const char *getEventEnvironName(s32);
     extern int fn_80012818(void);
-    extern int getEveRecord();
+    extern int getEveRecord(s32);
     extern int getContestSlotCount(void);
     extern void *getContestSlotEntry(s32);
     extern int stricmp(const char *, const char *);
@@ -304,8 +305,9 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     {
         SlotList *tmp = (SlotList *)operatorNew(0x10, &lbl_8055C000);
         if (tmp != 0) {
+            void * volatile tag = &lbl_8055BF40;
             s32 n = getContestSlotCount();
-            void *arr = operatorNewArray(n * 8, &lbl_8055BF40);
+            void *arr = operatorNewArray(n * 8, tag);
             tmp->data = (s32 *)arr;
             tmp->cap = n;
             tmp->count = 0;
@@ -475,9 +477,9 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     *arg0 = contestSel.items[contestSel.index].f0;
     *arg1 = contestSel.items[contestSel.index].f4;
     *arg2 = lbl_802FA4B0[diffSel.index * 2];
-    fn_80133348(0, lbl_8055BF14, *arg0);
-    fn_80133348(0, lbl_8055BF10, *arg1);
-    fn_80133348(0, lbl_8055BF18, *arg2);
+    setIntOption(0, lbl_8055BF14, *arg0);
+    setIntOption(0, lbl_8055BF10, *arg1);
+    setIntOption(0, lbl_8055BF18, *arg2);
     lbl_8055F294 = 0;
     {
         void *tmp = lbl_8055F28C;
@@ -748,7 +750,7 @@ extern int fn_80012818(void);
 extern int getEveRecord();
 extern int fn_80012870();
 extern void LoadIntOptionValue(s32, s32, s32 *);
-extern s32 fn_80133348(s32, s32, s32);
+extern s32 setIntOption(s32, s32, s32);
 extern void fn_8027BCD0(void *);
 extern u8 fn_8024B070(s32 *, s32 **);
 extern s32 lbl_8055BF10;
@@ -824,8 +826,8 @@ record_continue:
         if (index-- > 0)
             goto record_loop;
 record_done:
-        fn_80133348(0, lbl_8055BF14, *arg0);
-        fn_80133348(0, lbl_8055BF10, *arg1);
+        setIntOption(0, lbl_8055BF14, *arg0);
+        setIntOption(0, lbl_8055BF10, *arg1);
         *(volatile s32 *)&buffer.data = 0;
         result = 1;
         *(volatile s32 *)&buffer.count = 0;
