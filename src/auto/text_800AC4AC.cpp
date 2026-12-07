@@ -441,7 +441,7 @@ extern "C" const char sArcResourceAssertMsg[];
 extern "C" { DECL_SECTION(".sdata") extern const char sArcCurrentDir[]; }
 extern "C" { DECL_SECTION(".sdata") extern const char sArcParentDir[]; }
 extern "C" u32 fn_80116BCC(void *);
-extern "C" s32 initializeVfManager(u32, void *);
+extern "C" s32 initializeVfFileSystem(u32, void *);
 extern "C" s32 VFiPFCODE_CP932_OEM2Unicode(s32, u16 *);
 extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32, u32 *);
 extern "C" s32 VFiPFCODE_CP932_isOEMMBchar(s32, s32);
@@ -5612,7 +5612,7 @@ keepGoing:
 #define VFiPFFAT_GetEntry32        VFiPFFAT_GetEntry32Page   /* FAT32: the 28-bit entry of a cluster */
 #define VFiPFFAT_SetEntry12        VFiPFFAT_SetEntry12Page   /* FAT12: write a 12-bit entry through a page */
 #define VFiPFFAT_SetEntry16        fn_800AFFE0   /* FAT16: write a 16-bit entry through a page */
-#define VFiPFFAT_SetEntry32        fn_800B0488   /* FAT32: write a 28-bit entry through a page */
+#define VFiPFFAT_SetEntry32        VFiPFFAT_SetEntry32Page   /* FAT32: write a 28-bit entry through a page */
 /* The entry of a position of a file's cluster chain, followed from the start of
  * the cached page that holds it; *found says whether the chain reaches it. */
 #define VFiPFFAT_GetChainEntryPage VFiPFFAT_GetClusterAtOffset
@@ -6234,7 +6234,7 @@ extern "C" s32 VFiPFFAT_WriteCluster(void *object, s32 clusterNum, s32 chainPos,
 
 extern "C" s32 VFiPFFAT_SetEntry12Page(void *, s32, u32, void *);
 extern "C" s32 fn_800AFFE0(void *, s32, u16, void *, s32);
-extern "C" s32 fn_800B0488(void *, u32, u32, void *, s32);
+extern "C" s32 VFiPFFAT_SetEntry32Page(void *, u32, u32, void *, s32);
 #pragma push
 #pragma use_lmw_stmw off
 /* Write one FAT entry through a cache page, and keep the file's chain cache in
@@ -7947,28 +7947,35 @@ extern "C" s32 fn_800B037C(void *volume, s32 cluster, s32 value) {
     return saved;
 }
 
-extern "C" s32 fn_800B0488(void *arg0, u32 arg1, u32 arg2, void *arg3, s32 arg4) {
-    u8 *obj = (u8 *)arg0, *ctx = (u8 *)arg3;
-    u32 bytes = arg1 << 2;
-    u32 value = *(u32 *)(obj + 0x28) + (bytes >> obj[0x20]);
-    u16 block = (u16)value;
-    u16 offset = (u16)(bytes & (*(u16 *)obj - 1));
-    s32 result = 0, saved = 0;
-    if (*(u32 *)(ctx + 0x18) != block) {
-        u16 i;
-        for (i = 0; i < obj[0x22]; i++) {
-            s32 r = fn_800B5618(arg0, *(void **)(ctx + 8),
-                *(u32 *)(ctx + 0x18) + i * *(u32 *)(obj + 0xC),
-                0, *(u16 *)obj);
-            if (r && !saved) saved = r;
+/* VFiPFFAT_SetEntry32Page: writes `entryValue`, a 28-bit cluster number, into
+ * the FAT entry of `cluster` of `volume` through the cache page the caller
+ * holds for the FAT.  When the page is held on another sector than the entry
+ * needs, the held sector goes back to every FAT copy the volume keeps and the
+ * entry's sector is read in.  The entry's four reserved high bits are kept;
+ * the word is stored in the FAT's little-endian order.  Returns the first
+ * error met, 0 when all took it. */
+extern "C" s32 VFiPFFAT_SetEntry32Page(void *volume, u32 cluster, u32 entryValue, void *page, s32 unused) {
+    u8 *vol = (u8 *)volume, *pageFields = (u8 *)page;
+    u32 entryByte = cluster << 2;
+    u32 sectorIndex = VF_VOL_FAT_FIRST_SECTOR(vol) + (entryByte >> VF_VOL_SECTOR_SHIFT(vol));
+    u16 sector = (u16)sectorIndex;
+    u16 entryOffset = (u16)(entryByte & (VF_VOL_SECTOR_SIZE(vol) - 1));
+    s32 readResult = 0, firstError = 0;
+    if (VF_PAGE_FIRST(pageFields) != sector) {
+        u16 copy;
+        for (copy = 0; copy < VF_VOL_FAT_COUNT(vol); copy++) {
+            s32 copyResult = fn_800B5618(volume, VF_PAGE_DATA(pageFields),
+                VF_PAGE_FIRST(pageFields) + copy * VF_VOL_FAT_SECTOR_STEP(vol),
+                0, VF_VOL_SECTOR_SIZE(vol));
+            if (copyResult && !firstError) firstError = copyResult;
         }
-        result = fn_800B5260(arg0, *(void **)(ctx + 8), block, 0, *(u16 *)obj);
-        if (result) return result;
-        *(u32 *)(ctx + 0x18) = block;
+        readResult = fn_800B5260(volume, VF_PAGE_DATA(pageFields), sector, 0, VF_VOL_SECTOR_SIZE(vol));
+        if (readResult) return readResult;
+        VF_PAGE_FIRST(pageFields) = sector;
     }
-    *(u32 *)(*(u8 **)(ctx + 8) + offset) = VF_SWAP32((VF_SWAP32(*(u32 *)(*(u8 **)(ctx + 8) + offset)) & 0xF0000000) | (arg2 & 0x0FFFFFFF));
-    if (result) saved = result;
-    return saved;
+    *(u32 *)(VF_PAGE_DATA(pageFields) + entryOffset) = VF_SWAP32((VF_SWAP32(*(u32 *)(VF_PAGE_DATA(pageFields) + entryOffset)) & VF_FAT32_RESERVED_MASK) | (entryValue & VF_FAT32_CLUSTER_MASK));
+    if (readResult) firstError = readResult;
+    return firstError;
 }
 
 /* VFiPFFAT_GetEntry32: the 28-bit FAT32 entry of `cluster`, read through the
@@ -8065,11 +8072,11 @@ fetch:
 
 extern "C" void fn_800B0748(void);
 /* Tail-call thunk into the VF file-system/CP932 code-page manager startup
- * initializeVfManager: it sets up the manager block at vfManagerBlock (its list heads,
+ * initializeVfFileSystem: it sets up the manager block at vfManagerBlock (its list heads,
  * the OEM<->Unicode conversion callbacks and the 0x1A name records), so the
  * caller's flag and pointer arguments pass straight through the branch. */
 void fn_800B0748(void) {
-    ((void (*)(void))initializeVfManager)();
+    ((void (*)(void))initializeVfFileSystem)();
 }
 
 extern "C" s32 VFiPFFILE_Cursor_AdvanceToRead(void *cursor, s32 byteCount, s32 startCluster) {
@@ -11306,7 +11313,7 @@ done:
 
 #pragma opt_strength_reduction reset
 
-extern "C" s32 initializeVfManager(u32 flags, void *callback) {
+extern "C" s32 initializeVfFileSystem(u32 flags, void *callback) {
     s32 i;
     /* Initialize the VF manager block: its list heads, the CP932 conversion callbacks,
      * the 0x1A volume name records, the lock and the DSP-table setup. */
@@ -11446,112 +11453,79 @@ extern "C" s32 fn_800A5788(void *, s32);
 extern "C" s32 fn_800B5988(void *);
 extern "C" void VFiPFDIR_FinalizeAllDirs(u8 *);
 #pragma dont_inline on
-extern "C" s32 fn_800B6004(void *arg0)
-{
-  s32 result;
-  u16 flags;
-  if (VFiPFVOL_IsMediaPresent(arg0) != 0)
-  {
-    if ((fn_800A53DC(arg0) != 0) && (((*((u16 *) (((u8 *) arg0) + 0x1F8C))) & 8) == 0))
-    {
-      VFiPFFILE_FinalizeAllFiles((u8 *) arg0);
-      VFiPFDIR_FinalizeAllDirs((u8 *) arg0);
-      if (fn_800A5788(arg0, 1) == 0)
-      {
-        if ((*((u16 *) (((u8 *) arg0) + 0x1F8C))) & 8)
-        {
-          *((s32 *) (((u8 *) arg0) + 0x1654)) = 0;
-          *((s32 *) (((u8 *) arg0) + 0x189C)) = 0;
-          *((s32 *) (((u8 *) arg0) + 0x1AE4)) = 0;
-          *((s32 *) (((u8 *) arg0) + 0x1D2C)) = 0;
-        }
-        *((u16 *) (((u8 *) arg0) + 0x1F8C)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x1F8C))) & 0xFFFFFFF7);
-      }
-      fn_800A53E8(arg0);
-      vfManagerBlock[13] = vfManagerBlock[13] - 1;
-    }
-    if (fn_800A53C0(arg0) != 0)
-    {
-      if (!((*((u16 *) (((u8 *) arg0) + 0x1F8C))) & 8))
-      {
-        result = fn_800B5988(arg0);
-        switch (result)
-        {
-          case 0:
-            *((u16 *) (((u8 *) arg0) + 0x1FAC)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x1FAC))) & 0xFFF8);
+extern "C" s32 fn_800B6004(void *arg0) {
+    s32 result;
+    u16 flags;
+    if (VFiPFVOL_IsMediaPresent(arg0) != 0) {
+        if (fn_800A53DC(arg0) != 0 && (*(u16 *)((u8 *)arg0 + 0x1F8C) & 8) == 0) {
+            VFiPFFILE_FinalizeAllFiles((u8 *)arg0);
+            VFiPFDIR_FinalizeAllDirs((u8 *)arg0);
+            if (fn_800A5788(arg0, 1) == 0) {
+                if (*(u16 *)((u8 *)arg0 + 0x1F8C) & 8) {
+                    *(s32 *)((u8 *)arg0 + 0x1654) = 0;
+                    *(s32 *)((u8 *)arg0 + 0x189C) = 0;
+                    *(s32 *)((u8 *)arg0 + 0x1AE4) = 0;
+                    *(s32 *)((u8 *)arg0 + 0x1D2C) = 0;
+                }
+                *(u16 *)((u8 *)arg0 + 0x1F8C) = (u16)(*(u16 *)((u8 *)arg0 + 0x1F8C) & 0xFFFFFFF7);
+            }
             fn_800A53E8(arg0);
-            vfManagerBlock[13] = vfManagerBlock[13] + 1;
-            goto block_13;
-
-          default:
-            break;
-
+            vfManagerBlock[13] = vfManagerBlock[13] - 1;
         }
-
-      }
-      else
-      {
-        block_13:
-        fn_800A53CC(arg0);
-
+        if (fn_800A53C0(arg0) != 0) {
+            if (!(*(u16 *)((u8 *)arg0 + 0x1F8C) & 8)) {
+                result = fn_800B5988(arg0);
+                switch (result) {
+                case 0:
+                    *(u16 *)((u8 *)arg0 + 0x1FAC) = (u16)(*(u16 *)((u8 *)arg0 + 0x1FAC) & 0xFFF8);
+                    fn_800A53E8(arg0);
+                    vfManagerBlock[13] = vfManagerBlock[13] + 1;
+                    goto block_13;
+                default:
+                    break;
+                }
+            } else {
+block_13:
+                fn_800A53CC(arg0);
+                result = 0;
+            }
+            if (result != 0) {
+            } else {
+                goto block_25;
+            }
+        } else {
+            goto block_25;
+        }
+    } else {
+        if (fn_800A53DC(arg0) != 0 && (*(u16 *)((u8 *)arg0 + 0x1F8C) & 8) == 0) {
+            VFiPFFILE_FinalizeAllFiles((u8 *)arg0);
+            VFiPFDIR_FinalizeAllDirs((u8 *)arg0);
+            if (fn_800A5788(arg0, 1) == 0) {
+                if (*(u16 *)((u8 *)arg0 + 0x1F8C) & 8) {
+                    *(s32 *)((u8 *)arg0 + 0x1654) = 0;
+                    *(s32 *)((u8 *)arg0 + 0x189C) = 0;
+                    *(s32 *)((u8 *)arg0 + 0x1AE4) = 0;
+                    *(s32 *)((u8 *)arg0 + 0x1D2C) = 0;
+                }
+                *(u16 *)((u8 *)arg0 + 0x1F8C) = (u16)(*(u16 *)((u8 *)arg0 + 0x1F8C) & 0xFFFFFFF7);
+            }
+            fn_800A53E8(arg0);
+            vfManagerBlock[13] = vfManagerBlock[13] - 1;
+        }
+        if (fn_800A53C0(arg0) != 0) {
+            fn_800A53CC(arg0);
+        }
+block_25:
         result = 0;
-      }
-      if (result != 0)
-      {
-      }
-      else
-      {
-        goto block_25;
-      }
     }
-    else
-    {
-      goto block_25;
+    if (result != 0) {
+        return result;
     }
-  }
-  else
-  {
-    if ((fn_800A53DC(arg0) != 0) && (((*((u16 *) (((u8 *) arg0) + 0x1F8C))) & 8) == 0))
-    {
-      VFiPFFILE_FinalizeAllFiles((u8 *) arg0);
-      VFiPFDIR_FinalizeAllDirs((u8 *) arg0);
-      if (fn_800A5788(arg0, 1) == 0)
-      {
-        if ((*((u16 *) (((u8 *) arg0) + 0x1F8C))) & 8)
-        {
-          *((s32 *) (((u8 *) arg0) + 0x1654)) = 0;
-          *((s32 *) (((u8 *) arg0) + 0x189C)) = 0;
-          *((s32 *) (((u8 *) arg0) + 0x1AE4)) = 0;
-          *((s32 *) (((u8 *) arg0) + 0x1D2C)) = 0;
-        }
-        *((u16 *) (((u8 *) arg0) + 0x1F8C)) = (u16) ((*((u16 *) (((u8 *) arg0) + 0x1F8C))) & 0xFFFFFFF7);
-      }
-      fn_800A53E8(arg0);
-      vfManagerBlock[13] = vfManagerBlock[13] - 1;
+    flags = *(u16 *)((u8 *)arg0 + 0x1F8C);
+    switch (flags & 8) {
+    case 0: return 9;
+    default: return -((flags >> 1) & 1) & 0xB;
     }
-    if (fn_800A53C0(arg0) != 0)
-    {
-      fn_800A53CC(arg0);
-    }
-    block_25:
-    result = 0;
-
-  }
-  if (result != 0)
-  {
-    return result;
-  }
-  flags = *((u16 *) (((u8 *) arg0) + 0x1F8C));
-  switch ((flags >> ((int) 3)) & 1)
-  {
-    case 0:
-      return 9;
-
-    default:
-      return (-((flags >> 1) & 1)) & ((((((((((((0xB & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF);
-
-  }
-
 }
 
 struct CacheKey { u32 flag; s32 key; };
