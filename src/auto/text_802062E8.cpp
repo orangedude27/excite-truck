@@ -721,7 +721,8 @@ extern "C" void fn_80206D3C(void *self, void *list, int count)
   }
 }
 
-/* Sound3D_zoneUpdate: per-frame mix update of a Sound3D object.  When the object is audible it walks
+/* Sound3D_zoneUpdate: per-frame mix update of a Sound3D object.  Returns immediately when the
+ * object is silent (no active emitter) or when 3D output is off.  When the object is audible it walks
  * the listener list and averages, weighted by 1/distance, three per-emitter
  * gains: the projection of the emitter onto its first axis (volume), onto its
  * second axis (high-frequency damping), and a 340 m/s Doppler ratio built from
