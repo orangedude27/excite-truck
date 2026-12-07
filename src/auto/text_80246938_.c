@@ -102,7 +102,7 @@ extern void fn_8023D704(s32);
 extern void fn_80129AFC(void);
 extern void ClearKeyHistory(void);
 extern void InitMenuSelectionState(void);
-extern s32 runDemoCupSelection(void);
+extern s32 runCupTileSelectScreenTmp(void);
 extern s32 fn_80278A1C(const char *);
 extern s32 fn_80012818(void);
 extern void *getEveRecord(s32);
@@ -281,9 +281,9 @@ int fn_80246E0C(int object, int deleteFlag) {
 #pragma use_lmw_stmw off
 #pragma optimization_level 3
 extern char lbl_80343600[];
-extern char lbl_80343960[];
-extern char lbl_80343950[];
-extern char lbl_80343944[];
+extern char tileCupShadowArtName[];
+extern char tileCupArtName[];
+extern char e3TrksImageName[];
 extern char lbl_80343938[];
 extern char lbl_8055BEF8;
 extern float lbl_8056389C;
@@ -295,34 +295,37 @@ extern s32 loadFontTexture(const char *);
 extern void *operatorNew(unsigned long, void *);
 extern s32 ArtSetGet();
 #pragma opt_pointer_aliasing on
-s32 runDemoCupSelection(void) {
+/* Show the "cup" tile select screen: one cup tile with its two art models, a
+ * track image and a text label. Returns the index the UI flow picked, or -1
+ * when the flow returned neither "selected" nor "cancelled". */
+s32 runCupTileSelectScreenTmp(void) {
     s32 text[11];
     Obj_802470D4 obj;
     s32 item[15];
     s32 menu[5];
     s32 res;
-    s32 var_r25 = 0;
+    s32 resultIndex = 0;
     s32 *p;
     register float f;
 
     fn_802ECEC4();
-    text[5] = var_r25;
+    text[5] = resultIndex;
     text[0] = (s32)lbl_803436C0;
     text[8] = 60000;
     text[9] = 3;
-    text[10] = var_r25;
+    text[10] = resultIndex;
     text[7] = KERNEL_GetTimeMs();
     text[10] = 3;
     text[6] = 1;
-    *(s32 *)((char *)&obj + 0x14) = var_r25;
+    obj.field14 = resultIndex;
     obj.vtable = &lbl_80343600;
-    obj.field18 = ((s32 (*)(void *, void *))ArtSetGet)(lbl_80343960, &lbl_80343600);
-    obj.field1C = ArtSetGet(lbl_80343950);
-    obj.field20 = gxGetImageArt(lbl_80343944);
+    obj.field18 = ((s32 (*)(void *, void *))ArtSetGet)(tileCupShadowArtName, &lbl_80343600);
+    obj.field1C = ArtSetGet(tileCupArtName);
+    obj.field20 = gxGetImageArt(e3TrksImageName);
 
     p = (s32 *)operatorNew(0x14, &lbl_8055BEF8);
     if (p) {
-        p[0] = var_r25;
+        p[0] = resultIndex;
         p[1] = -1;
         p[2] = 9;
         f = 1.0f;
@@ -336,20 +339,20 @@ s32 runDemoCupSelection(void) {
     obj.field30[2] = (obj.field30[2] & ~7) | 4;
     obj.field30[2] = (obj.field30[2] & ~0x58) | 0x10;
 
-    *(s32 *)((char *)&obj + 0x24) = 2;
-    *(s32 *)((char *)&obj + 0x28) = var_r25;
-    *(float *)((char *)&obj + 0x2C) = (float)var_r25;
+    obj.field24 = 2;
+    obj.field28 = resultIndex;
+    obj.field2C = (float)resultIndex;
 
     item[1] = 5;
-    item[0] = var_r25;
+    item[0] = resultIndex;
     item[2] = (s32)text;
-    item[3] = var_r25;
-    item[4] = var_r25;
+    item[3] = resultIndex;
+    item[4] = resultIndex;
     item[6] = 5;
-    item[5] = var_r25;
+    item[5] = resultIndex;
     item[7] = (s32)&obj;
-    item[8] = var_r25;
-    item[9] = var_r25;
+    item[8] = resultIndex;
+    item[9] = resultIndex;
 
     item[10] = lbl_804988F0[0];
     item[11] = lbl_804988F0[1];
@@ -366,12 +369,12 @@ s32 runDemoCupSelection(void) {
     res = ((s32 (*)(s32 *, s32, s32, s32))runDescriptorUiFlow)(menu, -999, -999, 1);
 
     if (res == -2) {
-        var_r25 = *(s32 *)((char *)&obj + 0x28);
+        resultIndex = obj.field28;
     } else if (res == -0xEA) {
         fn_802483E0();
-        var_r25 = -1;
+        resultIndex = -1;
     } else {
-        var_r25 = -1;
+        resultIndex = -1;
     }
 
     fn_802ECEC0();
@@ -385,7 +388,7 @@ s32 runDemoCupSelection(void) {
         p[0] = 0;
         fn_80128668(p);
     }
-    return var_r25;
+    return resultIndex;
 }
 
 #pragma push
@@ -491,7 +494,7 @@ extern "C" void runKioskDemoSelection(void) {
             }
             continue;
         }
-        demoIndex = runDemoCupSelection();
+        demoIndex = runCupTileSelectScreenTmp();
         if (demoIndex < 0) {
             demoIndex = 1;
             continue;
