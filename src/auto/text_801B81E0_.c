@@ -197,34 +197,25 @@ struct Arg_801B826C {
     int f3e4;
     int f3e8;
 };
-extern "C" void fn_801B826C(void *arg0)
+extern "C" void fn_801B826C(const Arg_801B826C *arg0)
 {
-  unsigned char value;
-  unsigned char key;
-  void *object;
-  void *manager;
-  key = value;
-  value = *((int *) (((char *) arg0) + 0x3E8));
-  do { lbl_8055E74C = (((((((((((key & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu;
-  if (key & 0x200)
-  {
-    lbl_8055E744 = (void *) fn_801B81E0(arg0);
-  }
-  else
-  {
-    object = operatorNew(4, lbl_8033676C);
-    if (object != 0)
-    {
-      *((char **) object) = lbl_8033678C;
+    int value = arg0->f3e8;
+    lbl_8055E74C = value;
+    if (value & 0x200) {
+        lbl_8055E744 = (void *)fn_801B81E0((void *)arg0);
+    } else {
+        void *object = operatorNew(4, lbl_8033676C);
+        if (object != 0) {
+            *((char **)object) = lbl_8033678C;
+        }
+        lbl_8055E744 = object;
     }
-    lbl_8055E744 = object;
-  }
-  manager = getContestSlotEntry(*((int *) (((char *) arg0) + 0x3E4)));
-  object = *((void **) (((char *) manager) + 0x20)); } while (0);
-  lbl_8055A910 = ((Dummy_801B826C *) object)->d10(lbl_8033677C, lbl_80562740);
-  lbl_8055E748 = 0;
-  fn_80161618();
-  lbl_8055E750 = lbl_80562744;
+    void *manager = getContestSlotEntry(arg0->f3e4);
+    void *object = *((void **)((char *)manager + 0x20));
+    lbl_8055A910 = ((Dummy_801B826C *)object)->d10(lbl_8033677C, lbl_80562740);
+    lbl_8055E748 = 0;
+    fn_80161618();
+    lbl_8055E750 = lbl_80562744;
 }
 #pragma dont_inline reset
 #pragma pop
