@@ -21,8 +21,9 @@ extern LocaleCompat lbl_802FE850;
 #define strtoul_toupper(c) ((c) < 0 || (c) >= 0x100 ? (c) : lbl_802FE850.ctype_cmpt_ptr->upper_map_ptr[(c)])
 
 #pragma push
-#pragma scheduling on
-unsigned long __strtoul(int base, int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
+#pragma cplusplus on
+#pragma exceptions on
+extern "C" unsigned long __strtoul(int base, int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
                         int *chars_scanned, int *negative, int *overflow) {
     int c;
     int state = 1;
