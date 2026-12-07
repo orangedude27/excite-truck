@@ -98,6 +98,25 @@ void cbForNandCreateDir(int result) {
     }
 }
 
+extern void cbForNandCreateDir(int);
+void __DVDStoreErrorCode(int errorId, void (*completionCallback)(int, int)) {
+    long long timeTicks;
+    long long busClockDivisor;
+    long long timeQuotient;
+    unsigned int busClockRaw;
+    *(int*)(__ErrorInfo + 8) = errorId;
+    timeTicks = (long long)OSGetTime();
+    busClockRaw = *(unsigned int*)0x800000F8;
+    busClockDivisor = (long long)(busClockRaw >> 2);
+    timeQuotient = timeTicks / busClockDivisor;
+    *(unsigned int*)(__ErrorInfo + 0xC) = (unsigned int)timeQuotient;
+    Callback_8055D8D0 = completionCallback;
+    if (NANDPrivateCreateDirAsync(lbl_80302384, 0x3F, 0, cbForNandCreateDir, NandCb_8037B6D0) != 0 &&
+        Callback_8055D8D0 != 0) {
+        Callback_8055D8D0(2, 0);
+    }
+}
+
 extern int NANDPrivateCreateAsync(const char *, int, void *, void *, void *);
 extern char lbl_80302368[];
 extern void fn_8003A074(int);
