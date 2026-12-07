@@ -92,6 +92,7 @@ extern void fn_801390B0(void *, float *, float *, int, float, float);
 extern double __fabs(double);
 #pragma scheduling invalid_target
 #pragma processor 603
+#pragma use_lmw_stmw off
 void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
 #pragma dont_inline on
     float v[30];
@@ -100,7 +101,6 @@ void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
     float cl0, cl1, u, w;
     char *o1, *o2, *ip, *cur;
     int n;
-
     o1 = ((Obj390 *)arg0)->vt->fn(arg0, lbl_8032BFB8);
     fn_801476D8(o1, -1, arg1);
     o2 = ((Obj390 *)arg0)->vt->fn(arg0, lbl_8032BFC8);
@@ -113,7 +113,9 @@ void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
     ip = fn_801E8718(fn_801392F8((void *)getRegisteredObject(arg2)));
     if (lbl_80558DC4 <= (float)__fabs((double)*(float *)(ip + 0x18)) ||
         lbl_80558DC4 <= (float)__fabs((double)*(float *)(ip + 0x20))) {
-        ex = *(float *)(ip + 0x18);
+        float temp;
+        temp = *(float *)(ip + 0x18);
+        ex = temp;
         ey = *(float *)(ip + 0x20);
         v[6] = ex;
         v[7] = ey;
@@ -136,7 +138,7 @@ void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
         v[28] = *(float *)(ip + 0x28);
         v[29] = *(float *)(ip + 0x2C);
         fn_802C8BD0(arg1);
-        if (fn_802C8DBC(0x20) != 0) {
+        if (beginDrawListPass(0x20) != 0) {
             f25 = lbl_805613E0;
             f28 = lbl_805613E4;
             f23 = lbl_805613F0;
@@ -178,12 +180,12 @@ void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
                     t3 = f26 * farg0;
                     cl0 = (mag - t3) / (f27 * farg0 - t3);
                     if (f25 < cl0) cl0 = f25;
-                    cl0 = cl0 <= f28 ? f28 : cl0;
+                    if (cl0 <= f28) cl0 = f28;
                     f22 = f25 + cl0 * f29;
                     t3 = f27 * farg0;
                     cl1 = (mag - t3) / (f30 * farg0 - t3);
                     if (f25 < cl1) cl1 = f25;
-                    cl1 = cl1 <= f28 ? f28 : cl1;
+                    if (cl1 <= f28) cl1 = f28;
                     f21 = f25 + cl1 * f31;
                     if (mag > farg0) {
                         t4 = PSVECMag((void *)&v[12]);
@@ -197,17 +199,17 @@ void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
                     t5 = -farg0;
                     u = (v[12] - t5) / (farg0 - t5);
                     if (f25 < u) u = f25;
-                    u = u <= f28 ? f28 : u;
+                    if (u <= f28) u = f28;
                     w = (v[14] - farg0) / (-farg0 - farg0);
                     v[2] = v[10] + (u * (v[8] - v[10]));
                     if (f25 < w) w = f25;
-                    w = w <= f28 ? f28 : w;
+                    if (w <= f28) w = f28;
                     v[3] = v[11] + (w * (v[9] - v[11]));
                     fn_801390B0(arg0, (float *)&v[2], (float *)&v[4], n == arg2, f22, f21);
                 }
             }
-            fn_802C8E48();
+            DrawList_endMeshPass();
         }
-        fn_802C8D74();
+        DrawList_RestoreNormalMode();
     }
 }
