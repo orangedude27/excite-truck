@@ -7585,7 +7585,7 @@ void WPADiHandleAckReport(u8 chan, u8* pReport)
     errCode = pReport[4];
     DBPrintf_80068D68(msgBase + 0x3F0, ackedRptId, errCode);
     status = (errCode == 0) ? 0 : -3;
-    ((volatile s8*)pRxBuf)[0x29] = -2;
+    ((volatile s8*)pRxBuf)[0x29] = WPAD_ERR_COMMUNICATION_ERROR;
     pRxBuf[0x28] = pCB->UNK_0x801;
     if (errCode) {
         DBPrintf_80068D68(msgBase + 0x41C, ackedRptId, errCode);
