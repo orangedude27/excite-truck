@@ -66,7 +66,7 @@ extern void fn_802036E4(s32, u8*, s32, s32, f32, f32);
 extern u16 lbl_8055ECF0;
 extern f32 lbl_80563124, lbl_8056312C;
 extern void fn_802D3ECC(u16);
-extern s32 fn_802BE07C(s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 queryMapMeshesNearby(s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 fn_802C8BD0(s32);
 extern void DrawList_RestoreNormalMode(void);
 extern void gxSetAlphaUpdateEnable(s32);
@@ -79,7 +79,7 @@ extern void fn_802C8B98(s32, s32);
 extern f32 PSVECMag(const void *);
 extern float __fabsf(float);
 extern double __fabs(double);
-extern double fn_8002F234(f32, f32);
+extern double mslSqrt(f32, f32);
 extern double fn_8002EFB0(f32, f32);
 extern void *DrawList_getGlobalDrawDirection(void);
 extern void PSVECCrossProduct(f32 *, f32 *, f32 *);
@@ -220,11 +220,11 @@ void fn_80202F58(const void *arg0, const void *arg1, void *arg2) {
     f32 temp_f0, temp_f0_2, temp_f0_3;
     f32 temp_f1, temp_f1_2, temp_f1_3, temp_f1_4, temp_f1_5, temp_f1_6, temp_f1_7, temp_f1_8;
     f32 temp_f2, temp_f2_2, temp_f2_3;
-    f32 temp_f30, temp_f30_2, temp_f30_3, temp_f31;
+    f32 temp_f30, temp_f30_2, temp_f30_3;
     f32 temp_f3, temp_f3_10, temp_f3_2, temp_f3_3, temp_f3_4, temp_f3_5, temp_f3_6, temp_f3_7, temp_f3_8, temp_f3_9;
-    f32 temp_f4, temp_f4_2, temp_f4_3, temp_f5, temp_f5_2, temp_f6, temp_f6_2, temp_f7;
+    f32 temp_f4, temp_f4_3, temp_f5, temp_f5_2, temp_f6, temp_f6_2;
+    register void *temp_r3;
     f64 temp_f29;
-    void *temp_r3;
     f32 scale, zero, one;
     u32 copy1, copy0;
 
@@ -241,16 +241,15 @@ void fn_80202F58(const void *arg0, const void *arg1, void *arg2) {
         work[25].f = lbl_805630CC;
         work[26].f = lbl_805630CC;
         work[27].f = lbl_805630CC;
-        work[22].f = temp_f1;
         work[24].f = temp_f0;
+        work[22].f = temp_f1;
         work[23].f = lbl_805630CC;
         temp_f1_2 = PSVECMag((const void *)&work[22].f);
         var_f2 = lbl_805630D8;
         var_f2 = var_f2 > temp_f1_2 ? var_f2 : temp_f1_2;
-        temp_f4_2 = lbl_805630D4 / var_f2;
-        temp_f3_2 = work[22].f * temp_f4_2;
-        temp_f2 = work[23].f * temp_f4_2;
-        temp_f1_3 = work[24].f * temp_f4_2;
+        temp_f3_2 = work[22].f * (lbl_805630D4 / var_f2);
+        temp_f2 = work[23].f * (lbl_805630D4 / var_f2);
+        temp_f1_3 = work[24].f * (lbl_805630D4 / var_f2);
         work[22].f = temp_f3_2;
         work[23].f = temp_f2;
         work[24].f = temp_f1_3;
@@ -263,21 +262,13 @@ void fn_80202F58(const void *arg0, const void *arg1, void *arg2) {
         fn_80202D50((void *)&work[10].f);
         PSVECCrossProduct((f32 *)&work[19].f, (f32 *)&work[22].f, (f32 *)&work[16].f);
         fn_802C8B98(lbl_8055ED00, (s32)&work[16].f);
-        copy0 = ((volatile u32 *)&work[16].f)[0];
-        copy1 = ((volatile u32 *)&work[16].f)[1];
         scale = lbl_805630F4;
-        (*(u32 *)((u8 *)arg2 + 0)) = copy0;
-        (*(u32 *)((u8 *)arg2 + 4)) = copy1;
-        (*(u32 *)((u8 *)arg2 + 8)) = ((volatile u32 *)&work[16])[2];
-        (*(u32 *)((u8 *)arg2 + 0xC)) = ((volatile u32 *)&work[16].f)[3];
-        (*(u32 *)((u8 *)arg2 + 0x10)) = ((volatile u32 *)&work[16].f)[4];
-        (*(u32 *)((u8 *)arg2 + 0x14)) = ((volatile u32 *)&work[16].f)[5];
-        (*(u32 *)((u8 *)arg2 + 0x18)) = ((volatile u32 *)&work[16].f)[6];
-        (*(u32 *)((u8 *)arg2 + 0x1C)) = ((volatile u32 *)&work[16].f)[7];
-        (*(u32 *)((u8 *)arg2 + 0x20)) = ((volatile u32 *)&work[16].f)[8];
-        (*(u32 *)((u8 *)arg2 + 0x24)) = ((volatile u32 *)&work[16].f)[9];
-        (*(u32 *)((u8 *)arg2 + 0x28)) = ((volatile u32 *)&work[16].f)[10];
-        (*(u32 *)((u8 *)arg2 + 0x2C)) = ((volatile u32 *)&work[16].f)[11];
+        {
+            typedef struct { u32 w[9]; } Mtx33W;
+            typedef struct { u32 w[3]; } Vec3W;
+            *(Mtx33W *)arg2 = *(Mtx33W *)&work[16].f;
+            *(Vec3W *)((u8 *)arg2 + 0x24) = *(Vec3W *)&work[25].f;
+        }
         (*(f32 *)((u8 *)arg2 + 0)) = (f32)((*(f32 *)((u8 *)arg2 + 0)) * scale);
         (*(f32 *)((u8 *)arg2 + 4)) = (f32)((*(f32 *)((u8 *)arg2 + 4)) * scale);
         (*(f32 *)((u8 *)arg2 + 8)) = (f32)((*(f32 *)((u8 *)arg2 + 8)) * scale);
@@ -307,49 +298,50 @@ void fn_80202F58(const void *arg0, const void *arg1, void *arg2) {
     }
     if (((s32 (*)(s32))beginDrawListPass)(4) != 0) {
         temp_r3 = DrawList_getGlobalDrawDirection();
-        temp_f0 = (*(f32 *)((u8 *)temp_r3 + 0));
-        temp_f2_2 = (*(f32 *)((u8 *)temp_r3 + 8));
+        temp_f0 = (*(volatile f32 *)((u8 *)temp_r3 + 0));
+        temp_f2_2 = (*(volatile f32 *)((u8 *)temp_r3 + 8));
         work[2].f = temp_f0;
         work[3].f = temp_f2_2;
-        temp_f0_2 = (f32)fn_8002F234((temp_f0 * temp_f0) + (temp_f2_2 * temp_f2_2), temp_f2_2);
+        temp_f0_2 = (f32)mslSqrt((temp_f0 * temp_f0) + (temp_f2_2 * temp_f2_2), temp_f2_2);
         var_f1 = lbl_805630F8;
         var_f1 = var_f1 > temp_f0_2 ? var_f1 : temp_f0_2;
         temp_f4_3 = lbl_805630D4 / var_f1;
+        temp_f2_3 = work[3].f * temp_f4_3 * lbl_805630F4;
         temp_f3_3 = work[2].f * temp_f4_3;
         temp_f0_3 = temp_f3_3 * lbl_805630F4;
-        temp_f2_3 = work[3].f * temp_f4_3 * lbl_805630F4;
         work[2].f = temp_f0_3;
         work[3].f = temp_f2_3;
         temp_f1_4 = (f32)fn_8002EFB0(-temp_f0_3, temp_f2_3);
-        temp_f31 = lbl_805630FC;
-        work[0].f = temp_f31;
+        temp_f2_3 = lbl_805630FC;
+        work[0].f = temp_f2_3;
         temp_f29 = -temp_f1_4;
         work[1].f = lbl_80563100;
         temp_f30 = (f32)cos(temp_f29);
         temp_f3_4 = (f32)sin(temp_f29);
-        temp_f1_5 = ((f32)temp_f31 * temp_f30) - (work[1].f * temp_f3_4);
+        temp_f1_5 = (temp_f2_3 * temp_f30) - (work[1].f * temp_f3_4);
         work[0].f = temp_f1_5;
-        temp_f3_5 = (temp_f3_4 * temp_f31) + (work[1].f * temp_f30);
+        temp_f3_5 = (work[1].f * temp_f30) + (temp_f3_4 * temp_f2_3);
         work[1].f = temp_f3_5;
         fn_802C8E00(-1, 0, temp_f1_5, lbl_805630CC, temp_f3_5, lbl_80563104, lbl_80563104);
+        temp_f1_6 = work[0].f;
         temp_f30_2 = (f32)cos(lbl_80563108);
         temp_f5_2 = (f32)sin(lbl_80563108);
-        temp_f7 = work[0].f * temp_f30_2;
         temp_f6_2 = temp_f3_5 * temp_f5_2;
-        temp_f3_6 = (work[0].f * temp_f5_2) + (temp_f3_5 * temp_f30_2);
-        temp_f1_6 = temp_f7 - temp_f6_2;
+        temp_f3_6 = (temp_f1_6 * temp_f5_2) + (temp_f3_5 * temp_f30_2);
+        temp_f1_6 = (temp_f1_6 * temp_f30_2) - temp_f6_2;
         work[1].f = temp_f3_6;
         work[0].f = temp_f1_6;
         fn_802C8E00(-1, 0, temp_f1_6, lbl_805630CC, temp_f3_6, lbl_80563110, lbl_80563104);
-        temp_f1_7 = temp_f1_6 * lbl_805630F4;
+        temp_f1_7 = work[0].f * lbl_805630F4;
         temp_f3_7 = work[1].f * lbl_805630F4;
         work[0].f = temp_f1_7;
         work[1].f = temp_f3_7;
         fn_802C8E00(-1, 1, temp_f1_7, lbl_805630CC, temp_f3_7, lbl_80563104, lbl_80563110);
+        temp_f1_8 = work[0].f;
         temp_f30_3 = (f32)cos(lbl_80563118);
         temp_f3_8 = (f32)sin(lbl_80563118);
-        temp_f3_9 = work[0].f * temp_f3_8;
-        temp_f1_8 = (work[0].f * temp_f30_3) - (work[1].f * temp_f3_8);
+        temp_f3_9 = temp_f1_8 * temp_f3_8;
+        temp_f1_8 = (temp_f1_8 * temp_f30_3) - (work[1].f * temp_f3_8);
         work[0].f = temp_f1_8;
         temp_f3_10 = temp_f3_9 + (work[1].f * temp_f30_3);
         work[1].f = temp_f3_10;
@@ -541,7 +533,7 @@ void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
             s.v[1] = dy;
             s.n[1] = -dx;
             s.n[0] = dz;
-            mag = (f32)((double (*)(f32))fn_8002F234)(dz * dz + s.n[1] * s.n[1]);
+            mag = (f32)((double (*)(f32))mslSqrt)(dz * dz + s.n[1] * s.n[1]);
             if (mag > 0.1f) {
                 inv = 1.0f / mag;
                 s.n[0] *= inv;
@@ -641,7 +633,7 @@ void fn_802039CC(s32 arg0, struct lbl_80488B88_t *arg1)
   *(dest++) = w9;
   *(dest++) = w10;
   *dest = w11;
-  fn_802BE07C(arg0 + 0x24, (s32) fn_802036E4, w10, w9, w8, w7, w6, w5);
+      ((void (*)(void *, float (*)(int, int, int, short, float, float, float)))queryMapMeshesNearby)((void *)(arg0 + 0x24), (float (*)(int, int, int, short, float, float, float))fn_802036E4);
   fn_802C8D74();
 }
 #pragma scheduling invalid_target
@@ -728,15 +720,15 @@ void fn_80203C50(unsigned int arg0)
   {
     first = base + 0xC;
   }
-  lbl_8055ED00 = fn_802CAC28(first, 0);
-  lbl_8055ED04 = fn_802CAC28(base + 0x18, 0);
-  lbl_8055ED0C = fn_802CAC28(base + 0x24, 0);
+  lbl_8055ED00 = RegisterTextureByName(first, 0);
+  lbl_8055ED04 = RegisterTextureByName(base + 0x18, 0);
+  lbl_8055ED0C = RegisterTextureByName(base + 0x24, 0);
   for (i = 0; i < 0x5A; i++)
   {
     boundedSprintf(name, 0x20, base + 0x30, i);
     if (fn_8012C33C(name) != 0)
     {
-      resource = fn_802CAC28(name, 0);
+      resource = RegisterTextureByName(name, 0);
       count = lbl_8048897C.count;
       entries = lbl_8048897C.ptr;
       lbl_8048897C.count = count + 1;
@@ -749,7 +741,7 @@ void fn_80203C50(unsigned int arg0)
   lbl_8055ECFC = resource;
   fn_802CAE98(resource, first);
   fn_802CAE98(lbl_8055ED00, base + 0x3C);
-  fn_802CAF1C(lbl_8055ECFC, 6, 0x50);
+  TextureSlot_setModes(lbl_8055ECFC, 6, 0x50);
   fn_80202BE4();
   lbl_8055ED08 = 1;
 }
