@@ -358,209 +358,184 @@ void fn_80243C18(void) {
 }
 
 #pragma push
-#pragma processor 750
+#pragma use_lmw_stmw off
 void fn_80243C1C(void *arg0)
 {
-  float __repair_cA8_sp14;
-  float __repair_c98_sp14;
-  u8 sp8;
-  char buffer[32];
-  s32 spC;
-  s32 sp10;
-  float sp14;
-  float sp18;
-  float sp1C;
-  float cB0 = lbl_805637B0;
-  float f25;
-  s32 var_r21;
-  s32 var_r20;
-  s32 var_r25;
-  s32 var_r18;
-  s32 *entry;
-  s32 var_r19;
-  char *str;
-  s32 type;
-  s32 color;
-  char *src;
-  s32 left;
-  s32 limit;
-  s32 len2;
-  s32 maxIdx;
-  char *dst;
-  float fmodRes;
-  s32 eq;
-  s32 idx;
-  s32 var0;
-  s32 col;
-  float cA4 = lbl_805637A4;
-  float cA8 = lbl_805637A8;
-  float c98 = lbl_80563798;
-  float f23;
-  float f24;
-  float cAC = lbl_805637AC;
-  float cB8 = lbl_805637B8;
-  float cB4 = lbl_805637B4;
-  float cBC = lbl_805637BC;
-  double cE8 = lbl_805637E8;
-  screenToCentered(&sp1C, &sp18, *((s32 *) (((u8 *) arg0) + 4)), *((s32 *) (((u8 *) arg0) + 8)));
-  var_r21 = 0;
-  do
-  {
-    var_r20 = 0;
-    do
-    {
-      entry = lbl_803428B0[var_r21][0] + (var_r20 * 48);
-      f24 = sp1C;
-      f25 = sp18 - (c98 * ((float) var_r20));
-      var_r19 = 0;
-      do
-      {
-        var_r25 = 0;
-        if ((var_r20 == (*((s32 *) (((u8 *) arg0) + 0x2C)))) && (var_r19 == (*((s32 *) (((u8 *) arg0) + 0x30)))))
-        {
-          var_r25 = 1;
+    MenuListObject *menu = (MenuListObject *)arg0;
+    u8 pulseFlag;
+    char ch[2];
+    s32 pulseColor;
+    float pulseScale;
+    float baseY;
+    float baseX;
+    char buffer[32];
+    s32 page;
+    s32 row;
+    s32 (*rowPtr)[16][3];
+    s32 col;
+    float curX;
+    float curY;
+    u32 selected;
+    char *str;
+    s32 kind;
+    float textScale;
+    s32 textColor;
+    char *dst;
+    char *src;
+    s32 left;
+    s32 rectColor;
+    float dx;
+    float dy;
+    float inputX;
+    float inputY;
+    s32 limit;
+    s32 len;
+    s32 maxIdx;
+    s32 blinkOn;
+    s32 idx;
+    s32 drawCursor;
+
+    screenToCentered(&baseX, &baseY, *(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8));
+
+    rowPtr = lbl_803428B0;
+    page = 0;
+    do {
+        row = 0;
+        do {
+            s32 *entry = (*rowPtr)[0];
+            curX = baseX;
+            curY = baseY - 38.0f * (float)row;
+            col = 0;
+            do {
+                selected = 0;
+                if (row == menu->groupIndex && col == menu->entryIndex) {
+                    selected = 1;
+                }
+                str = (char *)entry[0];
+                if (str != 0) {
+                    kind = entry[2];
+                    if (kind == 1) {
+                        textScale = 0.6f;
+                    } else {
+                        textScale = 0.45f;
+                    }
+                    textColor = 0xE0FFFFFF;
+                    if (selected != 0) {
+                        textColor = 0xE00000FF;
+                    }
+                    if (kind == 1 && strlen(str) == 2) {
+                        buffer[0] = str[menu->toggle];
+                        buffer[1] = 0;
+                    } else {
+                        dst = buffer;
+                        src = str;
+                        left = 32;
+                        while ((*dst++ = *src++) != 0) {
+                            if (--left <= 0) {
+                                dst[-1] = 0;
+                                break;
+                            }
+                        }
+                    }
+                    pulseFlag = 0;
+                    pulseScale = 0.0f;
+                    if (selected != 0) {
+                        pulseColor = 0;
+                        computeHighlightPulse((signed char *)&pulseFlag, &pulseScale, (long)&pulseColor, 0);
+                        textColor = pulseColor;
+                        rectColor = 0xFFC34C05;
+                    } else if (kind == 1) {
+                        rectColor = 0x50000000;
+                    } else if ((kind == 5 || kind == 2) && MenuList_GetTextLength(arg0) == 0) {
+                        rectColor = 0x78000000;
+                        textColor = 0x28000000;
+                    } else {
+                        rectColor = 0x50000078;
+                    }
+                    if (page == 0 || (selected != 0 && pulseFlag != 0)) {
+                        dx = 0.0f;
+                        dy = 0.0f;
+                        if (page == 1) {
+                            dx = 32.0f * pulseScale;
+                            dy = 38.0f * pulseScale;
+                            rectColor = (rectColor & 0x00FFFFFF) | ((s32)pulseFlag << 24);
+                        }
+                        drawSolidRect(
+                            (void *)rectColor,
+                            (1.0f + curX) - dx,
+                            dy + (curY - 1.0f),
+                            dx + ((curX + 32.0f * (float)entry[1]) - 2.0f),
+                            (2.0f + (curY - 38.0f)) - dy,
+                            0.0f
+                        );
+                    }
+                    if (selected == (page == 1)) {
+                        drawTextLine(
+                            buffer,
+                            (s32)menu->font,
+                            textColor,
+                            0x14,
+                            -3.0f + (curX + 0.5f * (32.0f * (float)entry[1])),
+                            curY - 19.0f,
+                            textScale,
+                            0.0f,
+                            1.0f
+                        );
+                    }
+                }
+                col++;
+                curX += 32.0f * (float)entry[1];
+                entry += 3;
+            } while (col < 16);
+            row++;
+            rowPtr++;
+        } while (row < 5);
+        page++;
+    } while (page < 2);
+
+    inputX = 50.0f + baseX;
+    inputY = 37.0f + baseY;
+    limit = menu->textLimit - 1;
+    len = MenuList_GetTextLength(arg0);
+    maxIdx = limit - 1;
+    if (len < maxIdx) {
+        maxIdx = len;
+    }
+    blinkOn = (float)fn_8002EFB4(getActiveTimeSeconds(), (double)0.6f) > 0.3f;
+    for (idx = 0; idx < limit; idx++) {
+        drawCursor = (blinkOn && idx == maxIdx);
+        textColor = -1;
+        if (drawCursor) {
+            textColor = 0xFF000000;
         }
-        str = (char *) entry[0];
-        if (str != ((char *) 0))
         {
-          type = entry[2] ^ 0;
-          if (type == 1)
-          {
-            f23 = lbl_8056379C;
-          }
-          else
-          {
-            f23 = lbl_805637A0;
-          }
-          var_r18 = 0xE0FFFFFF;
-          if (var_r25 != 0)
-          {
-            var_r18 = 0xE00000FF;
-          }
-          if ((type == 1) && (strlen(str) == 2))
-          {
-            buffer[0] = str[*((u8 *) (((u8 *) arg0) + 0x29))];
-            buffer[1] = 0;
-          }
-          else
-          {
-            dst = buffer;
-            src = str;
-            left = 32;
-            goto copy_body;
-            copy_check:
-            if ((--left) > 0)
-            {
-              goto copy_body;
-            }
-            dst[-1] = 0;
-            goto copy_done;
-            copy_body:
-            while ((*(dst++) = *(src++)) != 0)
-            {
-              goto copy_check;
-            }
-            copy_done:
-            ;
-          }
-          sp8 = 0;
-          sp14 = cA4;
-          if (var_r25 != 0)
-          {
-            sp10 = 0;
-            computeHighlightPulse((signed char *) (&sp8), &sp14, (long) (&sp10), 0);
-            var_r18 = sp10;
-          }
-          if ((var_r21 == 0) || ((var_r25 != 0) && (sp8 != 0)))
-          {
-            if (var_r25 != 0)
-            {
-              color = 0xFFC34C05;
-            }
-            else
-              if (type == 1)
-              {
-                color = 0x50000000;
-              }
-              else
-              if (((type == 5) || (type == 2)) && (fn_80244558(arg0) == 0))
-              {
-                color = 0x78000000;
-                var_r18 = 0x28000000;
-              }
-              else
-              {
-                color = 0x50000078;
-              }
-            if (var_r21 == 1)
-            {
-              color = (((s32) sp8) << 24) | (color & 0x00FFFFFF);
-              __repair_cA8_sp14 = cA8 * sp14;
-              __repair_c98_sp14 = c98 * sp14;
-              fn_80230924((void *) ((long) color), (cAC + f24) - __repair_cA8_sp14, __repair_c98_sp14 + (f25 - cAC), __repair_cA8_sp14 + ((f24 + (cA8 * ((float) entry[1]))) - cB0), (cB0 + (f25 - c98)) - __repair_c98_sp14, cA4);
-            }
-            else
-            {
-              fn_80230924((void *) ((long) color), (cAC + f24) - cA4, cA4 + (f25 - cAC), cA4 + ((f24 + (cA8 * ((float) entry[1]))) - cB0), (cB0 + (f25 - c98)) - cA4, cA4);
-            }
-          }
-          if (var_r25 == var_r21)
-          {
-            drawTextLine(buffer, *((s32 *) (((u8 *) arg0) + 0x20)), var_r18, 0x14, cB4 + (f24 + (cB8 * (cA8 * ((float) entry[1])))), f25 - cBC, f23, cA4, cAC);
-          }
+            char tmp[2] = {0, 0};
+            ch[0] = tmp[0];
+            ch[1] = tmp[1];
         }
-        var_r19++;
-        f24 += cA8 * ((float) entry[1]);
-        entry += 3;
-        if (var_r19 >= 16)
-        {
-          break;
+        ch[0] = menu->text[idx];
+        if (drawCursor) {
+            drawSolidRect(
+                (void *)0x80FFFF00L,
+                2.0f + (inputX + 23.0f * (float)idx),
+                (17.0f + inputY) - 2.0f,
+                4.0f + ((inputX + 23.0f * (float)(idx + 1)) - 3.0f),
+                inputY - 17.0f,
+                0.0f
+            );
         }
-      }
-      while (1);
-      var_r20++;
+        drawTextLine(
+            idx < MenuList_GetTextLength(arg0) ? ch : lbl_8055BE14,
+            (s32)menu->font,
+            textColor,
+            0x14,
+            inputX + 23.0f * (0.5f + (float)idx),
+            inputY,
+            0.57f,
+            0.0f,
+            1.0f
+        );
     }
-    while (var_r20 < 5);
-    var_r21++;
-  }
-  while (var_r21 < 2);
-  f23 = lbl_805637C0 + sp1C;
-  f24 = lbl_805637C4 + sp18;
-  limit = (*((s32 *) (((u8 *) arg0) + 0x1C))) - 1;
-  len2 = fn_80244558(arg0);
-  maxIdx = ((*((s32 *) (((u8 *) arg0) + 0x1C))) - 1) - 1;
-  if (len2 < maxIdx)
-  {
-    maxIdx = len2;
-  }
-  fmodRes = (float) fn_8002EFB4(getActiveTimeSeconds(), lbl_805637C8);
-  eq = fmodRes == lbl_805637D0;
-  idx = 0;
-  while (idx < limit)
-  {
-    var0 = 0;
-    if (((eq != 0) && (idx == (maxIdx & 0xFF))) != 0)
-    {
-      var0 = 1;
-    }
-    col = -1;
-    if (var0 != 0)
-    {
-      col = 0xFF000000;
-    }
-    spC = ((char *) (*((s32 *) (((u8 *) arg0) + 0x18))))[idx];
-    if (var0 != 0)
-    {
-      fn_80230924((void *) 0x80FFFF00L, lbl_805637D8 + f24, f24 - lbl_805637D8, lbl_805637DC + ((f23 + (lbl_805637D4 * ((float) (idx + 1)))) - lbl_805637E0), f24 - lbl_805637D8, cA4);
-    }
-    str = lbl_8055BE14;
-    if (idx < fn_80244558(arg0))
-    {
-      str = (char *) (&spC);
-    }
-    drawTextLine(str, *((s32 *) (((u8 *) arg0) + 0x20)), col, 0x14, f23 + (((0, lbl_805637D4)) * (lbl_805637B8 + ((float) idx))), f24, lbl_805637E4, cA4, cAC);
-    idx++;
-  }
 }
 #pragma pop
 extern float getTextWidth(s32, char *, float);
