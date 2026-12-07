@@ -903,44 +903,6 @@ void smoothSteeringToward(void *driver, float target) {
     steerValue[0] = product;
     setTruckSteerValue(*(void **)((char *)driver + 0x294), (float)(double)product);
 }
-#pragma scheduling invalid_target
-void fn_801941A8(void *driver, float target) {
-    /* Smooths and clamps the driver's steering value toward target, updates its response rate, and forwards it to the vehicle. */
-    float *steerValue = (float *)((char *)driver + 0x23C);
-    float *steerRate = (float *)((char *)driver + 0x248);
-    float velocity;
-    float pos;
-    float change = 0.2f;
-    float delta = target - steerValue[0];
-    float product;
-    float one;
-
-    change = change < delta ? change : delta;
-    change = change > -0.2f ? change : -0.2f;
-    pos = steerValue[0];
-    velocity = steerRate[0];
-    pos += change;
-    steerValue[0] = pos;
-    if (velocity < 2.0f) {
-        void *vehicle = *(void **)((char *)driver + 0x294);
-        if (signBit(*(float *)((char *)vehicle + 0x25F0)) != signBit(pos)) {
-            steerRate[0] += 0.1f;
-        }
-    }
-    velocity = steerRate[0];
-    {
-        float minimum = 1.0f;
-        minimum = minimum < velocity ? minimum : velocity;
-        minimum = minimum > 0.0f ? minimum : 0.0f;
-        one = 1.0f;
-        product = steerValue[0] * (one - minimum);
-    }
-    steerValue[0] = product;
-    product = one < product ? one : product;
-    product = product > -1.0f ? product : -1.0f;
-    steerValue[0] = product;
-    setTruckSteerValue(*(void **)((char *)driver + 0x294), (float)(double)product);
-}
 #pragma scheduling on
 void fn_801942B8(void *obj, float input) {
     /* Clamp the input to [0,1] (upper lbl_80562140=1.0, lower lbl_80562144=0.0),
