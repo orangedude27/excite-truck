@@ -299,8 +299,8 @@ s32 fn_80246E4C(void) {
     s32 menu[5];
     s32 res;
     s32 var_r25 = 0;
-    register s32 *p;
-    float f;
+    s32 *p;
+    register float f;
 
     fn_802ECEC4();
     text[5] = var_r25;
@@ -318,7 +318,7 @@ s32 fn_80246E4C(void) {
     obj.field20 = gxGetImageArt(lbl_80343944);
 
     p = (s32 *)operatorNew(0x14, &lbl_8055BEF8);
-    if (p != 0) {
+    if (p) {
         p[0] = var_r25;
         p[1] = -1;
         p[2] = 9;
@@ -354,16 +354,13 @@ s32 fn_80246E4C(void) {
     item[13] = lbl_804988F0[3];
     item[14] = lbl_804988F0[4];
 
-    menu[1] = lbl_802FA3A0[1];
-    menu[0] = lbl_802FA3A0[0];
-    menu[2] = lbl_802FA3A0[2];
-    menu[3] = lbl_802FA3A0[3];
-    menu[4] = lbl_802FA3A0[4];
+    {
+        struct S5 { s32 a[5]; };
+        *(struct S5 *)menu = *(struct S5 *)lbl_802FA3A0;
+    }
     menu[1] = (s32)item;
 
-    res = ((s32 (*)(s32 *, s32, s32, s32, s32, s32, s32, s32))runDescriptorUiFlow)(
-        menu, -999, -999, 1,
-        menu[4], menu[3], menu[2], menu[0]);
+    res = ((s32 (*)(s32 *, s32, s32, s32))runDescriptorUiFlow)(menu, -999, -999, 1);
 
     if (res == -2) {
         var_r25 = *(s32 *)((char *)&obj + 0x28);
@@ -610,7 +607,6 @@ s32 fn_80246AE8(void) {
     lbl_8055F25C = KERNEL_GetTimeMs();
     frame.text.vtable = (s32)lbl_80343780;
     frame.text.unk14 = 0;
-    textPtr = &frame.text; /* 603 */
     frame.text.artSet = ArtSetGet(lbl_80343970);
     lbl_80498908[0] = 0;
     frame.menu.entries[0].type = 5;
@@ -623,8 +619,8 @@ s32 fn_80246AE8(void) {
     frame.menu.entries[1].value = lbl_80498908;
     frame.menu.entries[1].flags = 0x40;
     frame.menu.entries[1].id = 0;
-    frame.menu.entries[2].type = 6;
     frame.menu.entries[2].label = &lbl_8055B860;
+    frame.menu.entries[2].type = 6;
     frame.menu.entries[2].value = (void *)fn_80246938;
     frame.menu.entries[2].flags = -2;
     frame.menu.entries[2].id = 0xD;
@@ -859,68 +855,75 @@ void fn_80247880(void) {
 }
 
 #pragma optimization_level 4
-void fn_802478A4(void) {
-    extern s32 lbl_802FA3F0[];
-    extern s32 lbl_8055BAC0, lbl_8055BABC, lbl_8055B860;
-    s32 data[40];
-    volatile s32 *q = (volatile s32 *)lbl_804988F0;
-    volatile s32 *p = (volatile s32 *)lbl_802FA3F0;
-    s32 b0 = lbl_804988F0[0];
-    s32 b1, b2, b3, b4;
-    s32 a0, a2, a3, a4;
-    s32 stringBase;
-
-    b1 = q[1];
-    data[7] = (s32)fn_8024778C;
-    data[8] = 0;
-    b2 = q[2];
-    data[12] = (s32)fn_80247880;
-    a0 = *p++;
-    stringBase = (s32)lbl_80343270;
-    b3 = q[3];
-    a2 = p[1];
-    b4 = q[4];
-    a3 = p[2];
-    a4 = p[3];
-
-    data[6] = 8;
-    data[11] = 8;
-    data[5] = (s32)&lbl_8055BAC0;
-    data[10] = (s32)&lbl_8055BABC;
-    data[13] = 1;
-    data[9] = 0;
-    data[14] = 0;
-    data[15] = stringBase + 0x2A0;
-    data[16] = 0;
-    data[17] = 0;
-    data[18] = 3;
-    data[19] = 0;
-    data[20] = stringBase + 0x2AC;
-    data[21] = 0;
-    data[22] = 0;
-    data[23] = 4;
-    data[24] = 0;
-    data[25] = stringBase + 0x2B8;
-    data[26] = 0;
-    data[27] = 0;
-    data[28] = 5;
-    data[29] = 0;
-    data[30] = (s32)&lbl_8055B860;
-    data[31] = 6;
-    data[32] = 0;
-    data[33] = -1;
-    data[34] = 0x1B;
-    data[35] = b0;
-    data[36] = b1;
-    data[37] = b2;
-    data[38] = b3;
-    data[39] = b4;
-    data[0] = a0;
-    data[2] = a2;
-    data[3] = a3;
-    data[4] = a4;
-    data[1] = (s32)&data[5];
-    runDescriptorUiFlow(data, -999, -999, 1);
+void fn_802478A4(void)
+{
+  extern s32 lbl_802FA3F0[];
+  extern s32 lbl_8055BAC0;
+  extern s32 lbl_8055BABC;
+  s32 data[40];
+  volatile s32 *q = (volatile s32 *) lbl_804988F0;
+  volatile s32 *p = (volatile s32 *) lbl_802FA3F0;
+  s32 b0 = lbl_804988F0[0];
+  s32 b2;
+  s32 b3;
+  s32 b4;
+  s32 a0;
+  s32 b1;
+  s32 a3;
+  s32 a2;
+  s32 a4;
+  s32 stringBase;
+  extern s32 lbl_8055B860;
+  data[7] = (s32) fn_8024778C;
+  data[8] = 0;
+  b2 = q[2];
+  data[12] = (s32) fn_80247880;
+  a0 = *(p++);
+  stringBase = (s32) lbl_80343270;
+  b3 = q[3];
+  b4 = q[4];
+  a4 = p[3];
+  a2 = p[1];
+  a3 = p[2];
+  data[6] = 8;
+  data[14] = 0;
+  data[11] = 8;
+  data[5] = (s32) (&lbl_8055BAC0);
+  data[10] = (s32) (&lbl_8055BABC);
+  data[13] = 1;
+  data[9] = 0;
+  data[18] = 3;
+  data[15] = ((s32) lbl_80343270) + 0x2A0;
+  data[17] = 0;
+  data[16] = 0;
+  data[19] = (((s32) lbl_80343270) + 0x2AC) * 0;
+  data[21] = 0;
+  data[20] = ((s32) lbl_80343270) + 0x2AC;
+  data[22] = 0;
+  data[23] = 4;
+  data[24] = 0;
+  data[26] = 0;
+  data[25] = ((s32) lbl_80343270) + 0x2B8;
+  data[27] = 0;
+  data[28] = 5;
+  data[29] = 0;
+  data[31] = 6;
+  data[30] = (s32) (&lbl_8055B860);
+  data[32] = 0;
+  data[33] = -1;
+  data[34] = 0x1B;
+  data[35] = b0;
+  b1 = q[1];
+  data[36] = b1;
+  data[37] = b2;
+  data[38] = b3;
+  data[39] = b4;
+  data[0] = a0;
+  data[2] = a2;
+  data[3] = a3;
+  data[4] = a4;
+  data[1] = (s32) (&data[5]);
+  runDescriptorUiFlow(data, -999, -999, 1);
 }
 
 
@@ -986,7 +989,7 @@ extern void fn_80247A0C(void);
 extern void fn_80247AAC(void);
 extern s32 lbl_802FA404[5];
 #pragma push
-#pragma use_lmw_stmw off
+#pragma scheduling on
 void fn_80247AD0(void) {
     struct Header {
         s32 v[5];
@@ -1027,14 +1030,14 @@ void fn_80247AD0(void) {
     menu.entries[2].value = 0;
     menu.entries[2].flags = 6;
 
-    menu.entries[3].type = 0;
     menu.entries[3].id = 0;
-    menu.entries[3].value = 0;
+    menu.entries[3].type = 0;
     menu.entries[3].flags = 7;
+    menu.entries[3].value = 0;
 
     menu.entries[4].type = 6;
-    menu.entries[4].label = &lbl_8055B860;
     menu.entries[4].value = 0;
+    menu.entries[4].label = &lbl_8055B860;
     menu.entries[4].flags = -1;
     menu.entries[4].id = 0x1b;
 
@@ -1049,9 +1052,6 @@ void fn_80247AD0(void) {
     header.v[1] = (s32)&menu;
     runDescriptorUiFlow(header.v, -999, -999, 1);
 }
-
-#pragma push
-#pragma use_lmw_stmw off
 extern s32 fn_80161D50(void), fn_80161D14(void), fn_80019714(void);
 extern s32 fn_8027DE68(s32);
 extern s32 lbl_8055BEC0;
