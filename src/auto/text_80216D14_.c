@@ -940,7 +940,7 @@ int fn_80217EC0(void *arg0, int arg1, int arg2) {
     int keyIndex;
     char *item;
     int direction;
-    
+    int value;
     int score;
     int eligible;
     float threshold;
@@ -983,17 +983,17 @@ eligible_check:
                 if (deltaY * direction <= 10) goto next_candidate;
             }
             if (arg1 != 0) {
-                keyIndex = fn_800241CC(deltaY) - 10;
-                keyIndex &= ~(keyIndex >> 31);
+                value = fn_800241CC(deltaY) - 10;
+                value &= ~(value >> 31);
                 direction = arg2 != 0 ? -1 : 1;
                 score = deltaX * direction;
-                score += keyIndex * 300;
+                score += value * 300;
             } else {
-                keyIndex = fn_800241CC(deltaX) - 10;
-                keyIndex &= ~(keyIndex >> 31);
+                value = fn_800241CC(deltaX) - 10;
+                value &= ~(value >> 31);
                 direction = arg2 != 0 ? -1 : 1;
                 score = deltaY * direction;
-                score += keyIndex * 300;
+                score += value * 300;
             }
             if (score < best) {
                 bestIndex = candidateIndex;
@@ -1021,7 +1021,6 @@ void fn_802180B0(void *screen) { fn_80217EC0(screen, 1, 0); }
  * ask fn_80217EC0 to pick the next X-axis candidate in that direction. */
 void fn_802180BC(void *screen) { fn_80217EC0(screen, 1, 1); }
 
-extern int fn_80217EC0(void *, int, int);
 /* MoveSelectionUp: ask fn_80217EC0 to pick the nearest eligible item above the
  * current one (Y axis, negative direction). */
 void fn_802180C8(void *screen) { fn_80217EC0(screen, 0, 0); }
