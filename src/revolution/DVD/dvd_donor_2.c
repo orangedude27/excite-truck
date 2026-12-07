@@ -187,7 +187,7 @@ static DVDDiskID CurrDiskID ALIGN(32);
 static u8 GameTocBuffer[DISK_TOC_SIZE] ALIGN(32);
 static u8 PartInfoBuffer[DISK_PART_SIZE] ALIGN(32);
 static u8 TmdBuffer[ROUND_UP(sizeof(ESPTmd), 32)] ALIGN(64);
-static OSAlarm FatalAlarm;
+extern OSAlarm FatalAlarm;
 static OSAlarm ResetAlarm;
 DVDCommandBlock __DVDStopMotorCommandBlock;
 DVDCommandBlock __DVDRestartMotorCommandBlock;
