@@ -3308,6 +3308,8 @@ extern "C" unsigned long long fn_8015C1B0(Unk801577F0 *arg0)
  * linger timer then clears the accumulated value.  Returns the score of the finalized
  * bonus, or 0 if none was scored. */
 extern "C" f32 updateTimedBonusTracker(Unk801577F0 *arg0, void *arg1) {
+    // arg0: the bonus tracker below; arg1: the car/player object whose state at +0x2620
+    // tells whether the play is still running.
     f32 score = lbl_80561754;
     s32 atLastRecord = 0;
     s32 pendingTotal;
