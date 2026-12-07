@@ -705,7 +705,7 @@ static void stateReadingTOC(DVDCommandBlock* block) {
                           cbForStateReadingTOC);
 }
 
-static void cbForStateReadingPartitionInfo(u32 intType) {
+/* Interrupt callback for the "read game TOC" command: on the transfer-complete interrupt it scans the partition table for the data partition (BootGameInfo) and either opens it, or reports a wrong-disk ID error. */ static void cbForStateReadingPartitionInfo(u32 intType) {
     s16 i;
 
     StampIntType(intType);
