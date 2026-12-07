@@ -238,7 +238,6 @@ static inline void transform_802AA25C(float *m, float *src, float *dst) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma opt_propagation off
 void fn_802AA25C(void *arg0, void *arg1, float farg0) {
     Vec arr[2];
     Vec best[2];
@@ -256,48 +255,48 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
     unsigned int ui;
 
     *(float *)((char *)arg0 + 0xC0) = (float)fn_8002EFB4(*(float *)((char *)arg0 + 0xC0) + lbl_80564A08 * farg0, lbl_80564A10);
-    if (*(float *)((char *)arg0 + 0xD4) >= lbl_80564A18 && *(float *)((char *)arg0 + 0xD8) == lbl_805649F0 && *(unsigned char *)((char *)arg0 + 0xC4) != 0) {
+    if (*(float *)((char *)arg0 + 0xD4) >= lbl_80564A18 && *(float *)((char *)arg0 + 0xD8) == 0.0f && *(unsigned char *)((char *)arg0 + 0xC4) != 0) {
         float var_f4;
         float var_f3;
         *(unsigned char *)((char *)arg0 + 0xC4) = 0;
         var_f4 = *(float *)((char *)arg0 + 0xC8) + lbl_80564A04 * farg0;
-        var_f4 = (var_f4 < lbl_805649FC) ? var_f4 : lbl_805649FC;
+        var_f4 = (var_f4 < 1.0f) ? var_f4 : 1.0f;
         *(float *)((char *)arg0 + 0xC8) = var_f4;
         var_f3 = (*(float *)((char *)arg0 + 0xD4) - lbl_80564A18) / lbl_80564A1C;
-        var_f3 = (lbl_805649FC < var_f3) ? lbl_805649FC : var_f3;
-        var_f3 = (var_f3 > lbl_805649F0) ? var_f3 : lbl_805649F0;
-        *(float *)((char *)arg0 + 0xCC) = lbl_805649F0 + var_f3 * (var_f4 - lbl_805649F0);
+        var_f3 = (1.0f < var_f3) ? 1.0f : var_f3;
+        var_f3 = (var_f3 > 0.0f) ? var_f3 : 0.0f;
+        *(float *)((char *)arg0 + 0xCC) = 0.0f + var_f3 * (var_f4 - 0.0f);
     } else {
         float var_f3_2;
         float var_f1;
         var_f3_2 = *(float *)((char *)arg0 + 0xC8) - lbl_80564A20 * farg0;
-        var_f3_2 = (var_f3_2 > lbl_805649F0) ? var_f3_2 : lbl_805649F0;
+        var_f3_2 = (var_f3_2 > 0.0f) ? var_f3_2 : 0.0f;
         *(float *)((char *)arg0 + 0xC8) = var_f3_2;
         var_f1 = *(float *)((char *)arg0 + 0xCC) - lbl_80564A20 * farg0;
-        var_f1 = (var_f1 > lbl_805649F0) ? var_f1 : lbl_805649F0;
+        var_f1 = (var_f1 > 0.0f) ? var_f1 : 0.0f;
         *(float *)((char *)arg0 + 0xCC) = var_f1;
     }
     if (*(unsigned char *)((char *)arg1 + 0x118) != 0) {
-        *(float *)((char *)arg0 + 0xCC) = lbl_805649F0;
+        *(float *)((char *)arg0 + 0xCC) = 0.0f;
     }
     if (*(long *)((char *)arg1 + 0x68) & 8) {
-        *(float *)((char *)arg0 + 0xCC) = lbl_805649F0;
+        *(float *)((char *)arg0 + 0xCC) = 0.0f;
     }
     if (*(float *)((char *)arg0 + 0xCC) >= lbl_80564A24) {
         arr[0].x = *(float *)((char *)arg1 + 0xAC);
-        arr[0].y = lbl_805649F0;
+        arr[0].y = 0.0f;
         arr[0].z = *(float *)((char *)arg1 + 0xB4);
         arr[1].x = *(float *)((char *)arg1 + 0x124);
-        arr[1].y = lbl_805649F0;
+        arr[1].y = 0.0f;
         arr[1].z = *(float *)((char *)arg1 + 0x12C);
-        transform_802AA25C((float *)arg1, (float *)&arr[0], (float *)&arr[0]);
-        transform_802AA25C((float *)arg1, (float *)&arr[1], (float *)&arr[1]);
+        transform_802AA25C((float *)arg1, (float *)arr, (float *)&arr[0]);
+        transform_802AA25C((float *)arg1, (float *)(arr + 1), (float *)&arr[1]);
         ((void (*)(void *, void *, void *, void *))fn_802AA100)(&v5C, (char *)arg1 + 0x40, arg1, (char *)arg1 + 0x18);
         if (PSVECDotProduct(&v5C, &v5C) > lbl_80564A28) {
             float dot;
             PSVECNormalize(&v5C, &v5C);
             dot = PSVECDotProduct(&v5C, (char *)arg1 + 0x18);
-            *(float *)((char *)arg0 + 0xD0) = (lbl_805649F0 > dot) ? lbl_805649F0 : dot;
+            *(float *)((char *)arg0 + 0xD0) = (0.0f > dot) ? 0.0f : dot;
             f29 = lbl_80564A2C;
             PSVECCrossProduct(&v5C, (char *)arg1 + 0xC, &v50);
             for (ui = 0; ui < 2; ui++) {
@@ -308,9 +307,9 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
                     best[0].x = arr[ui].x;
                     best[0].y = arr[ui].y;
                     best[0].z = arr[ui].z;
-                    best[1].x = arr[ui].x * lbl_805649F8;
-                    best[1].y = arr[ui].y * lbl_805649F8;
-                    best[1].z = arr[ui].z * lbl_805649F8;
+                    best[1].x = arr[ui].x * -1.0f;
+                    best[1].y = arr[ui].y * -1.0f;
+                    best[1].z = arr[ui].z * -1.0f;
                 }
             }
             *(float *)((char *)arg0 + 0) = best[0].x + *(float *)((char *)arg1 + 0x24);
@@ -321,7 +320,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
             *(float *)((char *)arg0 + 0x14) = best[1].z + *(float *)((char *)arg1 + 0x2C);
             absDelta = (float)fabs(farg0);
             for (i = 1; i < 8; i++) {
-                float t28 = (float)i * lbl_80564A30;
+                float t28 = (float)i * 0.125f;
                 float *dst = (float *)((char *)arg0 + i * 0x18);
                 float magNeg;
                 float p10;
@@ -329,26 +328,26 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
                 a = *(Vec *)((char *)arg1 + 0x40);
                 b = v5C;
                 magNeg = -PSVECMag((float *)((char *)arg1 + 0x34)) * lbl_8055CC68;
-                p10 = lbl_805649FC * (t28 * magNeg);
-                p11 = lbl_805649FC * ((lbl_805649FC - t28) * magNeg);
+                p10 = 1.0f * (t28 * magNeg);
+                p11 = 1.0f * ((1.0f - t28) * magNeg);
                 a.x *= p10; a.y *= p10; a.z *= p10;
                 b.x *= p11; b.y *= p11; b.z *= p11;
                 c.x = b.x + a.x; c.y = b.y + a.y; c.z = b.z + a.z;
-                dst[0] = dst[-6] + c.x * lbl_80564A30;
-                dst[1] = dst[-5] + c.y * lbl_80564A30;
-                dst[2] = dst[-4] + c.z * lbl_80564A30;
-                dst[3] = dst[-3] + c.x * lbl_80564A30;
-                dst[4] = dst[-2] + c.y * lbl_80564A30;
-                dst[5] = dst[-1] + c.z * lbl_80564A30;
+                dst[0] = dst[-6] + c.x * 0.125f;
+                dst[1] = dst[-5] + c.y * 0.125f;
+                dst[2] = dst[-4] + c.z * 0.125f;
+                dst[3] = dst[-3] + c.x * 0.125f;
+                dst[4] = dst[-2] + c.y * 0.125f;
+                dst[5] = dst[-1] + c.z * 0.125f;
                 if (absDelta <= *(float *)lbl_80558DC4) continue;
-                if (fn_80287BC8(lbl_805649F0, lbl_805649FC) < *(float *)((char *)arg0 + 0xCC) * *(float *)((char *)arg0 + 0xD0) && fn_80287BC8(lbl_805649F0, lbl_805649FC) > t28) {
+                if (fn_80287BC8(0.0f, 1.0f) < *(float *)((char *)arg0 + 0xCC) * *(float *)((char *)arg0 + 0xD0) && fn_80287BC8(0.0f, 1.0f) > t28) {
                     float f18 = fn_80287BC8(lbl_80564A34, lbl_80564A38);
                     mid.x = dst[0] + f18 * (dst[3] - dst[0]);
                     mid.y = dst[1] + f18 * (dst[4] - dst[1]);
                     mid.z = dst[2] + f18 * (dst[5] - dst[2]);
-                    mid.x += *(float *)((char *)arg1 + 0xC) * lbl_805649F8;
-                    mid.y += *(float *)((char *)arg1 + 0x10) * lbl_805649F8;
-                    mid.z += *(float *)((char *)arg1 + 0x14) * lbl_805649F8;
+                    mid.x += *(float *)((char *)arg1 + 0xC) * -1.0f;
+                    mid.y += *(float *)((char *)arg1 + 0x10) * -1.0f;
+                    mid.z += *(float *)((char *)arg1 + 0x14) * -1.0f;
                     calldir = *(Vec *)((char *)arg1 + 0x34);
                     callpos = mid;
                     ((void (*)(int, Vec *, Vec *))fn_8028E584)(*(int *)((char *)lbl_8055F924 + 4), &callpos, &calldir);
@@ -356,7 +355,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
             }
             return;
         }
-        *(float *)((char *)arg0 + 0xD0) = lbl_805649F0;
+        *(float *)((char *)arg0 + 0xD0) = 0.0f;
     }
 }
 #pragma opt_propagation reset
