@@ -3167,6 +3167,20 @@ void __GXSetDirtyState(void) {
     gxdt[0x5FC / 4] = 0;
 }
 
+static void __GXSendFlushPrim_inl(void) {
+    u32 i;
+    u32 sz = gxdraw->numChans * gxdraw->vLim;
+
+    WGPIPE.uc = GX_TRIANGLESTRIP;
+    WGPIPE.us = gxdraw->numChans;
+
+    for (i = 0; i < sz; i += 4) {
+        WGPIPE.i = 0;
+    }
+
+    gxdraw->lastWriteWasXF = TRUE;
+}
+
 void GXBegin(s32 prim, unsigned char vtxfmt, unsigned short nverts)
 {
   unsigned int *data = __GXData;
