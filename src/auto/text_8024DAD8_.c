@@ -78,6 +78,7 @@ extern s32 fn_8024EBE4(s32 self);
 extern s32 fn_8024EC3C(void);
 extern s32 updateEntryInfo(void);
 extern void *fn_8025007C(s32 count);
+#pragma push
 #pragma cplusplus on
 extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32 sel) {
     typedef struct { s32 w[3]; } Tbl3;
@@ -115,10 +116,10 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     extern s32 MRollStatLabel_init(void);
     extern s32 MRollStatLabel_deletingDestructor(void);
     struct {
-        Tbl3 tbl1;
-        unsigned int pad;
         s32 pad0;
         Tbl3 tbl2;
+        Tbl3 tbl1;
+        unsigned int pad;
         s32 info2[4];
         s32 info1[4];
         Dlg dlg2;
@@ -145,10 +146,15 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     void **list;
     void **owned;
     u8 *e;
-    s32 *pA, *pB;
 
+    struct ObjV {
+        virtual void v2(s32);
+        virtual void v3(void *, s32, s32);
+        virtual void v4();
+        virtual s32 v5();
+    };
     v = fn_8000DA10();
-    if (*(s32 *)(g + 0x18) != (unsigned)v) {
+    if (*(s32 *)(g + 0x18) != v) {
         *(s32 *)(g + 0x18) = v;
         p = (s32 *)(g + 0x18);
         p[4] = 0; p[2] = 0; p[5] = 2; p[3] = 2;
@@ -157,7 +163,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
         p[16] = 0; p[14] = 0; p[17] = 2; p[15] = 2;
     }
     slots = g + 0x18;
-    slots[4] = ((s32 (*)(void *))(*(void ***)obj)[5])(obj) == 1;
+    *(bool *)(slots + 4) = ((ObjV *)obj)->v5() == 1;
     fn_8013C804();
     fn_8001880C();
     result = -1;
@@ -184,6 +190,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     for (;;) {
         if (slots[4] == 0) {
             m.tbl1 = lbl_802FA560;
+            void *tblVal1 = (void *)m.tbl1.w[sel];
             m.items1[0].label = &lbl_80344170[0x40]; m.items1[0].type = 0x13; m.items1[0].value = m.work; m.items1[0].lo = 0; m.items1[0].hi = 0;
             m.items1[1].label = &lbl_80344170[0x40]; m.items1[1].type = 3; m.items1[1].value = m.screen + 0x60; m.items1[1].lo = 0; m.items1[1].hi = 0;
             m.items1[2].label = &lbl_80344170[0x4c]; m.items1[2].type = 3; m.items1[2].value = m.screen + 0x80; m.items1[2].lo = 0; m.items1[2].hi = 0;
@@ -200,7 +207,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
             m.items1[13].label = &lbl_80344170[0xec]; m.items1[13].type = 2; m.items1[13].value = m.opts + 0x28; m.items1[13].lo = 0; m.items1[13].hi = 0;
             m.items1[14].label = &lbl_80344170[0xf8]; m.items1[14].type = 3; m.items1[14].value = g + 0x60; m.items1[14].lo = 0; m.items1[14].hi = 0;
             m.items1[15].label = &lbl_8055C0B0; m.items1[15].type = 2; m.items1[15].value = m.screen + 0xc0; m.items1[15].lo = 0; m.items1[15].hi = 0;
-            m.items1[16].label = &lbl_80344170[0x104]; m.items1[16].type = 3; m.items1[16].value = (void *)m.tbl1.w[sel]; m.items1[16].lo = 0; m.items1[16].hi = 0;
+            m.items1[16].label = &lbl_80344170[0x104]; m.items1[16].type = 3; m.items1[16].value = tblVal1; m.items1[16].lo = 0; m.items1[16].hi = 0;
             m.items1[17].label = &lbl_80344170[0x114]; m.items1[17].type = 3; m.items1[17].value = m.screen + 0x3c; m.items1[17].lo = 0; m.items1[17].hi = 0;
             m.items1[18].label = &lbl_8055C0B8; m.items1[18].type = 3; m.items1[18].value = m.screen + 0x50; m.items1[18].lo = 0; m.items1[18].hi = 0;
             m.items1[20].label = &lbl_8055B860; m.items1[20].type = 6; m.items1[20].value = (void *)updateEntryInfo; m.items1[20].lo = 0; m.items1[20].hi = 0x72;
@@ -229,7 +236,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
             rec = (u8 *)findRecordByName((s32)(m.screen + 0x60), 0);
             list = (void **)fn_8025007C(*(s32 *)(rec + 0x98));
             for (i = 0; i < *(s32 *)(rec + 0x98); i++) {
-                ((void (*)(void *, void *, s32, s32))(*(void ***)list)[3])(list, m.screen + 0x60, 1, 0);
+                ((ObjV *)list)->v3(m.screen + 0x60, 1, 0);
             }
             fn_8024F17C(
                 m.sub,
@@ -273,7 +280,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
                 owned = *(void ***)(m.sub + 0xd4);
                 *(void **)m.sub = lbl_80344410;
                 if (owned != 0) {
-                    ((void (*)(void *, s32))(*(void ***)owned)[2])(owned, 1);
+                    ((ObjV *)owned)->v2(1);
                 }
                 *(void **)m.sub = lbl_803444D8;
                 fn_80128670(*(s32 *)(m.sub + 0xcc));
@@ -290,7 +297,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
             owned = *(void ***)(m.sub + 0xd4);
             *(void **)m.sub = lbl_80344410;
             if (owned) {
-                ((void (*)(void *, s32))(*(void ***)owned)[2])(owned, 1);
+                ((ObjV *)owned)->v2(1);
             }
             *(void **)m.sub = lbl_803444D8;
             fn_80128670(*(s32 *)(m.sub + 0xcc));
@@ -324,10 +331,10 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     fn_80255758(m.work, -1);
     fn_80018B24();
     fn_8013C8B8();
-    *out = *pB;
+    *out = *(slots[4] ? (s32 *)(slots + idx * 16 + 0x10) : (s32 *)(slots + idx * 16 + 0x8));
     return result != -1;
 }
-#pragma cplusplus reset
+#pragma pop
 
 #pragma push
 #pragma cplusplus on
