@@ -265,67 +265,59 @@ static u8 IsAnalogChanged(s32 lhs, s32 rhs, s32 threshold) {
 }
 
 static BOOL IsControllerDataChanged(WPADCB* p, void* pLhs, void* pRhs) {
+    WPADCB_8011_View* q = (WPADCB_8011_View*)p;
     WPADStatus* pLhsCR = (WPADStatus*)pLhs;
     WPADStatus* pRhsCR = (WPADStatus*)pRhs;
-    u8 devMode = p->devMode;
+    u8 devMode = q->devMode;
     BOOL analogChanged;
     u8 changed;
     int i;
 
-#define CALC_ANALOG_NOISE_ACC(CHANGED)                                                                                                               \
-    if (CHANGED) {                                                                                                                                   \
-        p->filterDiffAcc++;                                                                                                                          \
-                                                                                                                                                     \
-        if (p->filterDiffAcc > __WPAD_acc_diff_count_threshold) {                                                                                    \
-            p->filterDiffAcc = 0;                                                                                                                    \
-            p->filterSameAcc = 0;                                                                                                                    \
-            changed |= TRUE;                                                                                                                         \
-        }                                                                                                                                            \
-                                                                                                                                                     \
-    } else {                                                                                                                                         \
-        p->filterSameAcc = (p->filterSameAcc + 1) % __WPAD_acc_hyst_count_threshold;                                                                 \
-                                                                                                                                                     \
-        if (p->filterSameAcc == __WPAD_acc_hyst_count_threshold - 1 && p->filterDiffAcc > 0) {                                                       \
-            p->filterDiffAcc--;                                                                                                                      \
-        }                                                                                                                                            \
+#define CALC_ANALOG_NOISE_ACC(CHANGED) \
+    if (CHANGED) { \
+        q->filterDiffAcc++; \
+        if (q->filterDiffAcc > __WPAD_acc_diff_count_threshold) { \
+            q->filterDiffAcc = 0; \
+            q->filterSameAcc = 0; \
+            changed |= TRUE; \
+        } \
+    } else { \
+        q->filterSameAcc = (q->filterSameAcc + 1) % __WPAD_acc_hyst_count_threshold; \
+        if (q->filterSameAcc == __WPAD_acc_hyst_count_threshold - 1 && q->filterDiffAcc > 0) { \
+            q->filterDiffAcc--; \
+        } \
     }
 
-#define CALC_ANALOG_NOISE_DPD(CHANGED)                                                                                                               \
-    if (CHANGED) {                                                                                                                                   \
-        p->filterDiffDpd++;                                                                                                                          \
-                                                                                                                                                     \
-        if (p->filterDiffDpd > __WPAD_dpd_diff_count_threshold) {                                                                                    \
-            p->filterDiffDpd = 0;                                                                                                                    \
-            changed |= TRUE;                                                                                                                         \
-        }                                                                                                                                            \
-                                                                                                                                                     \
-    } else {                                                                                                                                         \
-        p->filterSameDpd = (p->filterSameDpd + 1) % __WPAD_dpd_hyst_count_threshold;                                                                 \
-                                                                                                                                                     \
-        if (p->filterSameDpd == __WPAD_dpd_hyst_count_threshold - 1 && p->filterDiffDpd > 0) {                                                       \
-            p->filterDiffDpd--;                                                                                                                      \
-        }                                                                                                                                            \
+#define CALC_ANALOG_NOISE_DPD(CHANGED) \
+    if (CHANGED) { \
+        q->filterDiffDpd++; \
+        if (q->filterDiffDpd > __WPAD_dpd_diff_count_threshold) { \
+            q->filterDiffDpd = 0; \
+            changed |= TRUE; \
+        } \
+    } else { \
+        q->filterSameDpd = (q->filterSameDpd + 1) % __WPAD_dpd_hyst_count_threshold; \
+        if (q->filterSameDpd == __WPAD_dpd_hyst_count_threshold - 1 && q->filterDiffDpd > 0) { \
+            q->filterDiffDpd--; \
+        } \
     }
 
-#define CALC_ANALOG_NOISE_EXT(CHANGED)                                                                                                               \
-    if (CHANGED) {                                                                                                                                   \
-        p->filterDiffExt++;                                                                                                                          \
-                                                                                                                                                     \
-        if (p->filterDiffExt > __WPAD_acc_diff_count_threshold) {                                                                                    \
-            p->filterDiffExt = 0;                                                                                                                    \
-            p->filterSameExt = 0;                                                                                                                    \
-            changed |= TRUE;                                                                                                                         \
-        }                                                                                                                                            \
-                                                                                                                                                     \
-    } else {                                                                                                                                         \
-        p->filterSameExt = (p->filterSameExt + 1) % __WPAD_acc_hyst_count_threshold;                                                                 \
-                                                                                                                                                     \
-        if (p->filterSameExt == __WPAD_acc_hyst_count_threshold - 1 && p->filterDiffExt > 0) {                                                       \
-            p->filterDiffExt--;                                                                                                                      \
-        }                                                                                                                                            \
+#define CALC_ANALOG_NOISE_EXT(CHANGED) \
+    if (CHANGED) { \
+        q->filterDiffExt++; \
+        if (q->filterDiffExt > __WPAD_acc_diff_count_threshold) { \
+            q->filterDiffExt = 0; \
+            q->filterSameExt = 0; \
+            changed |= TRUE; \
+        } \
+    } else { \
+        q->filterSameExt = (q->filterSameExt + 1) % __WPAD_acc_hyst_count_threshold; \
+        if (q->filterSameExt == __WPAD_acc_hyst_count_threshold - 1 && q->filterDiffExt > 0) { \
+            q->filterDiffExt--; \
+        } \
     }
 
-    if (p->dataFormat == WPAD_FMT_CORE_BTN || p->dataFormat == WPAD_FMT_CORE_BTN_ACC || p->dataFormat == WPAD_FMT_CORE_BTN_ACC_DPD) {
+    if (q->dataFormat == WPAD_FMT_CORE_BTN || q->dataFormat == WPAD_FMT_CORE_BTN_ACC || q->dataFormat == WPAD_FMT_CORE_BTN_ACC_DPD) {
         changed = IsButtonChanged(pLhsCR->button, pRhsCR->button);
 
         if (pLhsCR->err == WPAD_ERR_OK && pRhsCR->err == WPAD_ERR_OK) {
@@ -337,7 +329,7 @@ static BOOL IsControllerDataChanged(WPADCB* p, void* pLhs, void* pRhs) {
                                       IsAnalogChanged(pLhsCR->obj[i].y, pRhsCR->obj[i].y, 2));
             }
         }
-    } else if (p->dataFormat == WPAD_FMT_FS_BTN || p->dataFormat == WPAD_FMT_FS_BTN_ACC || p->dataFormat == WPAD_FMT_FS_BTN_ACC_DPD) {
+    } else if (q->dataFormat == WPAD_FMT_FS_BTN || q->dataFormat == WPAD_FMT_FS_BTN_ACC || q->dataFormat == WPAD_FMT_FS_BTN_ACC_DPD) {
         WPADFSStatus* pLhsFS = (WPADFSStatus*)pLhs;
         WPADFSStatus* pRhsFS = (WPADFSStatus*)pRhs;
 
@@ -359,7 +351,7 @@ static BOOL IsControllerDataChanged(WPADCB* p, void* pLhs, void* pRhs) {
             changed |= IsAnalogChanged(pLhsFS->fsStickY, pRhsFS->fsStickY, 1);
         }
     } else {
-        if (p->dataFormat == WPAD_FMT_CLASSIC_BTN || p->dataFormat == WPAD_FMT_CLASSIC_BTN_ACC || p->dataFormat == WPAD_FMT_CLASSIC_BTN_ACC_DPD) {
+        if (q->dataFormat == WPAD_FMT_CLASSIC_BTN || q->dataFormat == WPAD_FMT_CLASSIC_BTN_ACC || q->dataFormat == WPAD_FMT_CLASSIC_BTN_ACC_DPD) {
             WPADCLStatus* pLhsCL = (WPADCLStatus*)pLhs;
             WPADCLStatus* pRhsCL = (WPADCLStatus*)pRhs;
 
