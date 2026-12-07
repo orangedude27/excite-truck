@@ -464,8 +464,8 @@ extern "C" void trackMusicSelectSongForEvent(void) {
 
 extern char *strncpy(char *, const char *, unsigned long);
 static inline long clampTrackDigit(long value, long limit) {
-    long clamped = value & ((-value & ~value) >> 31);
-    if (clamped < limit) limit = clamped;
+    if ((value & ((-value & ~value) >> 31)) < limit)
+        limit = value & ((-value & ~value) >> 31);
     return limit;
 }
 #pragma dont_inline on
