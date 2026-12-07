@@ -1315,78 +1315,99 @@ s32 fn_802A6A44(s32 *arg0) {
 #pragma scheduling on
 extern f32 lbl_805648A4;
 #pragma scheduling invalid_target
-void fn_802A6A7C(void *arg0) {
-    struct Obj { u8 pad0[0x10]; s32 model; u8 pad14[0xC]; f32 pos[3]; f32 vel[3]; f32 axis[3]; } *obj = (struct Obj *)arg0;
-    f32 *m = (f32 *)fn_801E8718(obj->model);
-    f32 disp[3];
-    f32 in[3];
-    fn_802A6E34(obj);
+void fn_802A6A7C(void *arg0)
+{
+  struct Obj
+  {
+    u8 pad0[0x10];
+    s32 model;
+    u8 pad14[0xC];
+    f32 pos[3];
+    f32 vel[3];
+    f32 axis[3];
+  } *obj = (struct Obj *) arg0;
+  f32 *m = (f32 *) fn_801E8718(((struct Obj *) arg0)->model);
+  f32 disp[3];
+  f32 in[3];
+  long pad;
+  fn_802A6E34(obj);
+  {
+    f32 x = lbl_80564858;
+    f32 y = lbl_8056485C;
+    in[0] = x; in[1] = y; in[2] = x;
+    if ((obj->axis == (&in[0])) != 0)
     {
-        f32 x, y; x = lbl_80564858; y = lbl_8056485C;
-        in[0] = x; in[1] = y; in[2] = x;
-        if (obj->axis == &in[0]) {
-            f32 m1 = m[1];
-            f32 m0 = m[0];
-            f32 m3 = m[3];
-            f32 m4 = m[4];
-            f32 m6 = m[6];
-            f32 m7 = m[7];
-            f32 m2 = m[2];
-            f32 m5 = m[5];
-            f32 m8 = m[8];
-            obj->axis[0] = (x * m2) + ((x * m0) + (y * m1));
-            obj->axis[1] = (x * m5) + ((x * m3) + (y * m4));
-            obj->axis[2] = (x * m8) + ((x * m6) + (y * m7));
-        } else {
-            obj->axis[0] = in[2] * m[2] + (in[0] * m[0] + in[1] * m[1]);
-            obj->axis[1] = in[2] * m[5] + (in[0] * m[3] + in[1] * m[4]);
-            obj->axis[2] = in[2] * m[8] + (in[0] * m[6] + in[1] * m[7]);
-        }
+      f32 m1 = m[1];
+      f32 m0 = (0, m[0]);
+      f32 m3 = m[3];
+      f32 m4 = m[4];
+      f32 m6 = m[6];
+      f32 m5 = m[5];
+      f32 m7 = m[7];
+      f32 m8 = m[8];
+      f32 m2 = m[2];
+      obj->axis[0] = (x * m2) + ((x * m0) + (y * m1));
+      obj->axis[1] = (x * m5) + ((x * m3) + (y * m4));
+      obj->axis[2] = ((0, x * m8)) + ((x * m6) + (y * m7));
     }
-    if (fn_801E8758(obj->model) == 0) {
-        f32 s;
-        f32 dx = obj->pos[0] - m[9];
-        f32 dy;
-        f32 dz;
-        disp[0] = dx;
-        dy = obj->pos[1] - m[10];
-        disp[1] = dy;
-        dz = obj->pos[2] - m[11];
-        disp[2] = dz;
-        {
-            f32 p1 = dy * m[1];
-            f32 p0 = dx * m[0];
-            f32 p4 = dy * m[4];
-            f32 p3 = dx * m[3];
-            f32 p7 = dy * m[7];
-            f32 p6 = dx * m[6];
-            f32 o0 = dz * m[2] + (p0 + p1);
-            f32 o1 = dz * m[5] + (p3 + p4);
-            f32 o2 = dz * m[8] + (p6 + p7);
-            disp[0] = o0; disp[1] = o1; disp[2] = o2;
-        }
-        s = lbl_805648A4;
-        obj->vel[0] = obj->axis[0] + disp[0] * s;
-        obj->vel[1] = obj->axis[1] + disp[1] * s;
-        obj->vel[2] = obj->axis[2] + disp[2] * s;
-        s = lbl_805648B0 * (lbl_8056485C / (f32)fn_8002F234(PSVECDotProduct(obj->vel, obj->vel)));
-        obj->vel[0] = obj->vel[0] * s;
-        obj->vel[1] = obj->vel[1] * s;
-        obj->vel[2] = obj->vel[2] * s;
-        fn_802A6F70(obj, disp);
-        fn_802A71C4(obj);
-    } else {
-        f32 s = lbl_805648B0;
-        f32 vx = obj->axis[0] * s;
-        f32 vy = obj->axis[1] * s;
-        obj->vel[0] = vx;
-        obj->vel[1] = vy;
-        obj->vel[2] = obj->axis[2] * s;
-        fn_802A711C(obj, vy, vx, s);
+    else
+    {
+      obj->axis[0] = (in[2] * m[2]) + ((in[1] * m[1]) + (in[0] * m[0]));
+      obj->axis[1] = (m[5] * in[2]) + ((in[0] * ((float) m[3])) + (((0, m[0, 4])) * in[1]));
+      obj->axis[2] = (m[8] * in[2]) + ((m[6] * in[0]) + (m[7] * in[1]));
     }
-    obj->pos[0] = m[9];
+  }
+  if (!fn_801E8758(obj->model))
+  {
+    f32 s;
+    f32 dx = obj->pos[0] - m[9];
+    f32 dy;
+    f32 dz;
+    disp[0] = dx;
+    dy = obj->pos[1] - m[10];
+    disp[1] = dy;
+    dz = obj->pos[2] - m[11];
+    disp[2] = dz;
+    {
+      f32 p1 = dy * m[1];
+      f32 p0 = dx * m[0];
+      f32 p3 = dx * m[3];
+      f32 p7 = dy * m[7];
+      f32 p4 = dy * m[4];
+      f32 o0 = (dz * m[2]) + (p0 + p1);
+      f32 p6 = dx * m[6];
+      f32 o1 = (dz * m[5]) + (p3 + p4);
+      f32 o2 = (dz * m[8]) + (p6 + p7);
+      disp[0] = o0; disp[1] = o1; disp[2] = o2;
+    }
+    s = lbl_805648A4;
+    obj->vel[0] = obj->axis[0] + (s * disp[0]);
+    obj->vel[1] = obj->axis[1] + (disp[1] * s);
+    obj->vel[2] = obj->axis[2] + (disp[2] * s);
+    s = lbl_805648B0 * (lbl_8056485C / ((f32) fn_8002F234(PSVECDotProduct(obj->vel, obj->vel))));
+    obj->vel[0] = obj->vel[0] * s;
+    obj->vel[1] = obj->vel[1] * s;
+    obj->vel[2] = obj->vel[2] * s;
+    fn_802A6F70(obj, disp);
+    fn_802A71C4(obj);
+  }
+  else
+  {
+    f32 s = lbl_805648B0;
+    f32 vx = obj->axis[0] * s;
+    f32 vy = obj->axis[1] * s;
+    obj->vel[0] = vx;
+    obj->vel[1] = vy;
+    obj->vel[2] = obj->axis[2] * s;
+    fn_802A711C(obj, vy, vx, s);
+  }
+  obj->pos[0] = m[9];
+  do
+  {
     obj->pos[1] = m[10];
-    obj->pos[2] = m[11];
+  }
+  while (0);
+  obj->pos[2] = m[11];
 }
 extern float lbl_8055F884;
 extern float lbl_805648B4;
@@ -1932,7 +1953,7 @@ s32 fn_802A79CC(s32 arg0)
   s32 alpha;
   s32 offset;
   s32 i;
-  distance = PSQUATMultiply(((u8 *) fn_802C86DC()) + 0x24, object + 0xC);
+  distance = PSQUATMultiply(((u8 *) DrawList_getCurrentMatrix()) + 0x24, object + 0xC);
   radiusScale = lbl_80564850;
   alpha = 0xFF;
   radius = *((f32 *) (object + 0x18));
@@ -1952,12 +1973,11 @@ s32 fn_802A79CC(s32 arg0)
     }
     while (0);
     fn_802C8BD0(*((s32 *) (object + 0x2C)));
-    if (fn_802CE860(*((s32 *) (object + 4))) != 0)
+    if (canDrawParticles(*((s32 *) (object + 4))) != 0)
     {
       radius = *((f32 *) (object + 0x18));
       radiusSquared = radius * radius;
       alphaScale = ((f32) alpha) / radiusSquared;
-      pointScaleFactor = lbl_80564850;
       i = 0;
       offset = 0;
       goto check;
@@ -1965,7 +1985,7 @@ s32 fn_802A79CC(s32 arg0)
       {
         u8 *point = (*((u8 **) object)) + offset;
         f32 distSq = PSVECSquareDistance(point, object + 0xC);
-        f32 pointScale = pointScaleFactor * (*((f32 *) (object + 8)));
+        f32 pointScale = 0.5f * (*((f32 *) (object + 8)));
         f32 pointX = *((f32 *) (point + 0));
         f32 pointY = *((f32 *) (point + 4));
         f32 pointZ = *((f32 *) (point + 8));
@@ -1979,7 +1999,7 @@ s32 fn_802A79CC(s32 arg0)
         {
           raw = alpha;
         }
-        fn_802CE86C((void *) ((raw << 24) | 0x00FFFFFF), i, pointScale, pointX, pointY, pointZ);
+        drawBillboardParticle((void *) ((raw << 24) | 0x00FFFFFF), i, pointScale, pointX, pointY, pointZ);
         offset += 0xC;
         i++;
       }
@@ -1990,12 +2010,12 @@ s32 fn_802A79CC(s32 arg0)
         goto loop;
       }
 
-      fn_802CE868();
+      endParticleDraw();
     }
-    fn_802C8D74();
+    DrawList_RestoreNormalMode();
     fn_802C9A4C(rate);
   }
-  fn_802D3D50();
+  gxDisableFog();
 }
 #pragma scheduling on
 extern f32 lbl_80564850, lbl_80564854, lbl_80564858, lbl_8056485C;
