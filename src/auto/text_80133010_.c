@@ -444,8 +444,7 @@ check_invalid:
     if (isnum != 0)
         isDigit = 0;
     else {
-        ctypeTable = *(int *)((char *)&lbl_802FE850 + 0x38);
-        isDigit = *(unsigned short *)(*(int *)(ctypeTable + 8) + c * 2) & 8;
+        isDigit = *(unsigned short *)(*(int *)((ctypeTable = *(int *)((char *)&lbl_802FE850 + 0x38)) + 8) + (c << 1)) & 8;
     }
     if (isDigit != 0 || *p == '-')
         return atoi(p);
