@@ -774,7 +774,7 @@ extern void *getResourceData(int, int, unsigned int *, int *, void **, unsigned 
 extern void releaseResource(void *);
 extern void fn_801381B4(void *);
 extern void fn_80138594(void *);
-extern int fn_8013BFE8(int);
+extern int lookupLineInfo(int resourceName);
 extern void Abend_Log(char *, ...);
 extern char lbl_8032BF20[];
 extern char lbl_8032BF70[];
@@ -812,7 +812,7 @@ extern char lbl_8032BF70[];
                         fn_801381B4(res);
                         fn_80138594(res);
                     }
-                    *(int *)((char *)res + 0x28) = getLineInfo(resourceName);
+                    *(int *)((char *)res + 0x28) = lookupLineInfo(resourceName);
                     accepted = 1;
                 } else {
                     Abend_Log(sIdealSizeMismatchMsg, info.header.ilsegSize, IDEAL_RES_ILSEG_SIZE, info.header.resSize, IDEAL_RES_RES_SIZE, info.swapEndian);
