@@ -595,92 +595,93 @@ void fn_8029CD14(void) {
  * local point is transformed into world space; points above the water surface
  * are skipped, and a jittered line of particles is emitted toward an offset
  * target, with the count scaling with horizontal distance from the origin. */
-/* Spawn water splash particles from a vehicle's four water-contact points: each 0x3c-stride contact record (skipped when bit 3 of its +0x9c flags is set) is transformed by the source pose into world space, dropped when it lies above the water surface, then sprayed from the surface toward a point 0.2m out from the body (capped at 5m); the particle count grows with planar distance from the origin and each particle is jittered by up to 0.125 * that distance. */ void emitWaterSplashes(void *object) {
-    extern double mslSqrt(float); /* sqrt */
-    extern float randFloatBetween(float, float); /* random float in [min, max] */
-    extern float getWaterSurfaceY(void); /* water surface Y */
-    extern void emitEffectEntryJittered(int, float *, float *, float); /* emit a jittered splash particle */
-    extern int waterSplashEmitter; /* handle of the splash particle emitter */
-    struct Vec3 { float x, y, z; } emitWorld, target, startJitter, endJitter;
+extern double mslSqrt(float);                   /* sqrt */
+extern float randFloatBetween(float, float);    /* random float in [min, max] */
+extern float getWaterSurfaceY(void);            /* current water surface height */
+extern void emitSplashParticle(int, float *, float *, float); /* one emitter particle */
+extern int waterSplashEmitter;                  /* splash emitter handle */
+void emitWaterSplashes(void *source) {
+    struct Vec3 { float x, y, z; } worldPos, aimPos, sprayStart, sprayEnd;
     struct { float x, z; } originXZ;
-    int particleCount;
-    float *pose = (float *)object;
-    unsigned char *obj = (unsigned char *)object;
-    float *localPoint = (float *)((unsigned char *)object + 0x70);
+    int spawnCount;
+    float *pose = (float *)source;              /* 3x3 rotation at 0..8, origin at 9..11 */
+    unsigned char *contactRecord = (unsigned char *)source;
+    float *contactPoint = (float *)((unsigned char *)source + 0x70);
     int pointIndex, particleIndex;
-    for (pointIndex = 0; pointIndex < 4; pointIndex++, obj += 0x3c, localPoint = (float *)((unsigned char *)localPoint + 0x3c)) {
+    for (pointIndex = 0; pointIndex < 4; pointIndex++,
+         contactRecord += 0x3c, contactPoint = (float *)((unsigned char *)contactPoint + 0x3c)) {
         float sideSign;
-        if ((*(unsigned int *)(obj + 0x9c) & 8) != 0)
+        if ((*(unsigned int *)(contactRecord + 0x9c) & 8) != 0)
             continue;
-        if (&emitWorld.x == localPoint) {
+        if (&worldPos.x == contactPoint) {
             float x, y, z;
             float m00, m10, m20, m01, m11, m21, m02, m12, m22;
             m10 = pose[3]; m11 = pose[4]; m12 = pose[5];
             m00 = pose[0]; m01 = pose[1]; m02 = pose[2];
             m20 = pose[6]; m21 = pose[7]; m22 = pose[8];
-            x = localPoint[0]; y = localPoint[1]; z = localPoint[2];
-            emitWorld.x = z * m20 + (x * m00 + y * m10);
-            emitWorld.y = z * m21 + (x * m01 + y * m11);
-            emitWorld.z = z * m22 + (x * m02 + y * m12);
+            x = contactPoint[0]; y = contactPoint[1]; z = contactPoint[2];
+            worldPos.x = z * m20 + (x * m00 + y * m10);
+            worldPos.y = z * m21 + (x * m01 + y * m11);
+            worldPos.z = z * m22 + (x * m02 + y * m12);
         } else {
             float m00, m01, m02, m10, m11, m12, m20, m21, m22;
             m10 = pose[3]; m00 = pose[0]; m20 = pose[6];
-            emitWorld.x = localPoint[2] * m20 + (localPoint[0] * m00 + localPoint[1] * m10);
+            worldPos.x = contactPoint[2] * m20 + (contactPoint[0] * m00 + contactPoint[1] * m10);
             m11 = pose[4]; m01 = pose[1]; m21 = pose[7];
-            emitWorld.y = localPoint[2] * m21 + (localPoint[0] * m01 + localPoint[1] * m11);
+            worldPos.y = contactPoint[2] * m21 + (contactPoint[0] * m01 + contactPoint[1] * m11);
             m12 = pose[5]; m02 = pose[2]; m22 = pose[8];
-            emitWorld.z = localPoint[2] * m22 + (localPoint[0] * m02 + localPoint[1] * m12);
+            worldPos.z = contactPoint[2] * m22 + (contactPoint[0] * m02 + contactPoint[1] * m12);
         }
-        emitWorld.x += pose[9];
-        emitWorld.y += pose[10];
-        emitWorld.z += pose[11];
-        if (emitWorld.y > getWaterSurfaceY())
+        worldPos.x += pose[9];
+        worldPos.y += pose[10];
+        worldPos.z += pose[11];
+        if (worldPos.y > getWaterSurfaceY())
             continue;
-        emitWorld.y += 0.5f;
-        if (localPoint[0] > 0.0f)
+        worldPos.y += 0.5f;
+        if (contactPoint[0] > 0.0f)
             sideSign = 1.0f;
         else
             sideSign = -1.0f;
         {
-            float forwardOffset;
-            float distSq;
+            float lateralReach;
+            float planarDistSq;
             float originZ;
-            float sideOffset = 0.2f + 0.1f * (pose[20] * sideSign);
-            forwardOffset = 0.2f + 0.1f * pose[20];
-            target.x = pose[13] + pose[0] * sideOffset;
-            target.y = pose[14] + pose[1] * sideOffset;
-            target.z = pose[15] + pose[2] * sideOffset;
-            if (5.0f < forwardOffset)
-                forwardOffset = 5.0f;
+            float sideReach = 0.2f + 0.1f * (pose[20] * sideSign);
+            lateralReach = 0.2f + 0.1f * pose[20];
+            aimPos.x = pose[13] + pose[0] * sideReach;
+            aimPos.y = pose[14] + pose[1] * sideReach;
+            aimPos.z = pose[15] + pose[2] * sideReach;
+            if (5.0f < lateralReach)
+                lateralReach = 5.0f;
             originZ = pose[15];
             originXZ.x = pose[13];
-            target.x += pose[3] * forwardOffset;
-            target.y += pose[4] * forwardOffset;
-            distSq = originXZ.x * originXZ.x + originZ * originZ;
-            target.z += pose[5] * forwardOffset;
+            aimPos.x += pose[3] * lateralReach;
+            aimPos.y += pose[4] * lateralReach;
+            planarDistSq = originXZ.x * originXZ.x + originZ * originZ;
+            aimPos.z += pose[5] * lateralReach;
             originXZ.z = originZ;
             {
-                float distance = mslSqrt(distSq);
+                float distance = mslSqrt(planarDistSq);
                 if ((int)(0.25f * distance) < 6)
-                    particleCount = 0.25f * distance;
+                    spawnCount = 0.25f * distance;
                 else
-                    particleCount = 6;
-                for (particleIndex = 0; particleIndex < particleCount; particleIndex++) {
-                    float jitterStep;
-                    startJitter = emitWorld;
-                    startJitter.x += randFloatBetween(-0.5f, 0.5f);
-                    startJitter.z += randFloatBetween(-0.5f, 0.5f);
-                    startJitter.y = getWaterSurfaceY();
-                    jitterStep = 2.0f < 0.125f * distance ? 2.0f : 0.125f * distance;
-                    endJitter = target;
-                    endJitter.x += randFloatBetween(-jitterStep, jitterStep);
-                    endJitter.y = 2.0f * randFloatBetween(0.0f, jitterStep);
-                    endJitter.z += randFloatBetween(-jitterStep, jitterStep);
-                    if (localPoint[0] > 0.0f)
+                    spawnCount = 6;
+                for (particleIndex = 0; particleIndex < spawnCount; particleIndex++) {
+                    float jitterSpread;
+                    sprayStart = worldPos;
+                    sprayStart.x += randFloatBetween(-0.5f, 0.5f);
+                    sprayStart.z += randFloatBetween(-0.5f, 0.5f);
+                    sprayStart.y = getWaterSurfaceY();
+                    jitterSpread = 2.0f < 0.125f * distance ? 2.0f : 0.125f * distance;
+                    sprayEnd = aimPos;
+                    sprayEnd.x += randFloatBetween(-jitterSpread, jitterSpread);
+                    sprayEnd.y = 2.0f * randFloatBetween(0.0f, jitterSpread);
+                    sprayEnd.z += randFloatBetween(-jitterSpread, jitterSpread);
+                    if (contactPoint[0] > 0.0f)
                         sideSign = 1.0f;
                     else
                         sideSign = -1.0f;
-                    emitEffectEntryJittered(waterSplashEmitter, &startJitter.x, &endJitter.x,
+                    emitSplashParticle(waterSplashEmitter, &sprayStart.x, &sprayEnd.x,
                         -sideSign * randFloatBetween(0.0f, 3.1415927f));
                 }
             }
