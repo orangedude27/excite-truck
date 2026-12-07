@@ -595,7 +595,7 @@ void fn_8029CD14(void) {
  * local point is transformed into world space; points above the water surface
  * are skipped, and a jittered line of particles is emitted toward an offset
  * target, with the count scaling with horizontal distance from the origin. */
-void emitWaterSplashes(void *object) {
+/* Spawn water splash particles from a vehicle's four water-contact points: each 0x3c-stride contact record (skipped when bit 3 of its +0x9c flags is set) is transformed by the source pose into world space, dropped when it lies above the water surface, then sprayed from the surface toward a point 0.2m out from the body (capped at 5m); the particle count grows with planar distance from the origin and each particle is jittered by up to 0.125 * that distance. */ void emitWaterSplashes(void *object) {
     extern double mslSqrt(float); /* sqrt */
     extern float randFloatBetween(float, float); /* random float in [min, max] */
     extern float getWaterSurfaceY(void); /* water surface Y */
