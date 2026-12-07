@@ -3481,8 +3481,7 @@ extern int updateUiAnimationClock();
 extern char lbl_8055A130, lbl_8055A138, lbl_8055A140, lbl_8055A148;
 extern u8 lbl_8055E308;
 #pragma cplusplus on
-/* Draws the challenge level-select menu HUD. */
-/* Draws the challenge level-select menu (vtable slot 0x44). */
+/* Draws the challenge level-select menu HUD (level-select vtable slot 0x44). */
 extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
  struct UiManager {virtual void m0();virtual void *getText(const char *);virtual void *getBarTop(const char *);virtual void *getBarSel(const char *);};
  struct ContestNames {virtual void g0();virtual void g1();virtual void g2();virtual void g3();virtual const char *eventName(const char *, s32);};
