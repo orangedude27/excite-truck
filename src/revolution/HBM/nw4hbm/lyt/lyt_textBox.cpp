@@ -169,29 +169,29 @@ void CalcStringRectImpl(ut::Rect* pRect, ut::TextWriterBase<T>* pTextWriter, con
     } while (remain > 0);
 }
 
+#pragma pack(push, 4)
+struct WriterMirror {
+    u32 a, b;
+    u8 c[0x18];
+    u32 d;
+    f64 e, f;
+    u32 g;
+    f64 h;
+    u16 i;
+    u8 j, k;
+    f32 l;
+    u32 m;
+    f32 n, o;
+    u32 p, q, r;
+};
+#pragma pack(pop)
+
 template <typename T>
 int CalcLineStrNum(f32* pWidth, ut::TextWriterBase<T>* pTextWriter, const T* str, int length, f32 maxWidth,
                    bool* pbOver) {
     NW4HBMAssertPointerValid_Line(pTextWriter, 275);
     NW4HBMAssertPointerValid_Line(str, 276);
     NW4HBMAssertHeaderMinimumValue_Line(length, 0, 277);
-
-#pragma pack(push, 4)
-    struct WriterMirror {
-        u32 a, b;
-        u8 c[0x18];
-        u32 d;
-        f64 e, f;
-        u32 g;
-        f64 h;
-        u16 i;
-        u8 j, k;
-        f32 l;
-        u32 m;
-        f32 n, o;
-        u32 p, q, r;
-    };
-#pragma pack(pop)
 
     ut::Rect rect;
     WriterMirror buf;
