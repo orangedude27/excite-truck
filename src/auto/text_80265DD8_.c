@@ -992,9 +992,9 @@ extern int fn_8026A554(int *);
 }
 #pragma pop
 
-#pragma scheduling invalid_target
+#pragma scheduling 603
 #pragma push
-#pragma optimize_for_size off
+#pragma optimize_for_size on
 #pragma use_lmw_stmw off
 #pragma processor 750
 void fn_80267680(void) {
