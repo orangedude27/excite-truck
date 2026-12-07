@@ -783,16 +783,14 @@ extern void Abend_Panic(char *, ...);
 extern char lbl_8034BB28[];
 #pragma push
 #pragma optimization_level 3
-#pragma scheduling invalid_target
 void *fn_802E0C04(u32 size) {
-    int needed;
-    int *head;
+    register int needed;
+    volatile int *head;
     char *link;
     int best;
     void *freeNode;
     void **bestLink;
     void *split;
-    int left;
     void *result;
     void *node;
     int freeSize;
@@ -801,9 +799,9 @@ void *fn_802E0C04(u32 size) {
     best = 0x7FFFFFFF;
     bestLink = 0;
     result = 0;
-    head = (int *)gSimpleHeap;
-    needed = *(volatile int *)((char *)head + 4);
-    link = (char *)head + 8;
+    head = (volatile int *)gSimpleHeap;
+    needed = head[1];
+    link = (char *)&head[2];
     {
         int r0 = size + needed;
         needed = r0 & ~needed;
@@ -817,9 +815,10 @@ void *fn_802E0C04(u32 size) {
         link = (char *)node + 8;
     }
     if (bestLink != 0) {
+      int left;
         freeNode = *bestLink;
         split = 0;
-        align = *(volatile int *)((char *)head + 4);
+        align = head[1];
         freeSize = *(int *)((char *)freeNode + 4);
         best = *(int *)((char *)freeNode + 8);
         left = freeSize - needed;
@@ -828,9 +827,9 @@ void *fn_802E0C04(u32 size) {
             *(int *)(link + 1) = 0xABCFEED0;
             split = link + 1;
             *(int *)(link + 9) = 0;
-            align2 = *(volatile int *)((char *)head + 4);
+            align2 = head[1];
             *(int *)(link + 5) = left - ((align2 + 0x10) & ~align2);
-            *(int **)(link + 0xD) = head;
+            *(volatile int **)(link + 0xD) = head;
             *(int *)((char *)freeNode + 4) = needed;
         }
         if (split != 0) {
@@ -839,9 +838,9 @@ void *fn_802E0C04(u32 size) {
         } else {
             *bestLink = (void *)best;
         }
-        *(void **)((char *)freeNode + 8) = (void *)*(volatile int *)((char *)head + 0xC);
-        *(volatile int *)((char *)head + 0xC) = (int)freeNode;
-        result = (char *)freeNode + *(volatile int *)((char *)head + 4) + 1;
+        *(void **)((char *)freeNode + 8) = (void *)head[3];
+        head[3] = (int)freeNode;
+        result = (char *)freeNode + head[1] + 1;
     }
     if (result == 0 && *(volatile u8 *)head != 0) {
         Abend_Panic(lbl_8034BB28);
