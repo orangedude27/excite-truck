@@ -160,6 +160,7 @@ void fn_80249744(void) {
 }
 
 #pragma push
+#pragma scheduling reset
 #pragma dont_inline on
 #pragma use_lmw_stmw off
 s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
@@ -272,7 +273,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     char sp34[0x24];
     DiffSelector diffSel;
     ConfigTemplate cfg;
-    SlotList *slotList;
+    SlotList * volatile slotList;
 
     void *block;
     s32 i, j;
@@ -280,6 +281,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     s32 diffVal;
     void *p;
     s32 res;
+    char *const strBase = lbl_80343998;
 
     if (arg3 != 0 && MRollBothControllersReady() == 0) {
         return 0;
@@ -300,29 +302,37 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     LoadIntOptionValue(0, lbl_8055BF10, arg1);
     LoadIntOptionValue(0, lbl_8055BF14, arg0);
 
-    slotList = (SlotList *)operatorNew(0x10, &lbl_8055C000);
-    if (slotList != 0) {
-        s32 n = getContestSlotCount();
-        void *arr = operatorNewArray(n * 8, &lbl_8055BF40);
-        slotList->data = (s32 *)arr;
-        slotList->cap = n;
-        slotList->count = 0;
-        slotList->raw = arr;
+    {
+        SlotList *tmp = (SlotList *)operatorNew(0x10, &lbl_8055C000);
+        if (tmp != 0) {
+            s32 n = getContestSlotCount();
+            void *arr = operatorNewArray(n * 8, &lbl_8055BF40);
+            tmp->data = (s32 *)arr;
+            tmp->cap = n;
+            tmp->count = 0;
+            tmp->raw = arr;
+        }
+        slotList = tmp;
     }
     for (i = 0; i < getContestSlotCount(); i++) {
         void *entry = getContestSlotEntry(i);
         s32 eve = getEveRecord(*(s32 *)((char *)entry + 4)) + 8;
         s32 (*filter)(void *, s32) = arg3 ? (s32 (*)(void *, s32))fn_8024958C : (s32 (*)(void *, s32))fn_80249660;
         if (filter(entry, eve) != 0) {
-            s32 idx = slotList->count;
-            slotList->count = idx + 1;
-            slotList->data[idx * 2 + 1] = (s32)entry;
-            slotList->data[idx * 2] = eve;
+            SlotList *s = slotList;
+            s32 idx = s->count;
+            s32 *data = s->data;
+            s->count = idx + 1;
+            data[idx * 2 + 1] = (s32)entry;
+            data[idx * 2] = eve;
         }
     }
-    if (slotList->count < slotList->cap) {
-        fn_801286A0(slotList->raw, (slotList->cap - slotList->count) * 8);
-        slotList->cap = slotList->count;
+    {
+        SlotList *s = slotList;
+        if (s->count < s->cap) {
+            fn_801286A0(s->raw, (s->cap - s->count) * 8);
+            s->cap = s->count;
+        }
     }
 
     contestSel.f0 = 0;
@@ -340,13 +350,13 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     movieSel.vtable = lbl_80343D48;
     movieSel.items = movieSel.inlineItems;
     movieSel.cap = 0x20;
-    movieSel.handlerArg = &slotList;
+    movieSel.handlerArg = (void *)&slotList;
     movieSel.handler = &contestSel;
     movieSel.index = 0;
     movieSel.count = 0;
 
-    for (i = 0; i < slotList->count; i++) {
-        s32 eve = slotList->data[i * 2];
+    for (i = 0; i < (*(SlotList **)movieSel.handlerArg)->count; i++) {
+        s32 eve = (*(SlotList **)movieSel.handlerArg)->data[i * 2];
         const char *envName = getEventEnvironName(eve);
         int found = 0;
         for (j = 0; j < movieSel.count; j++) {
@@ -357,9 +367,10 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
         }
         if (!found) {
             s32 idx = movieSel.count;
+            s32 *dst = &movieSel.items[idx * 2];
             movieSel.count = idx + 1;
-            movieSel.items[idx * 2] = getEventDisplayName(eve);
-            movieSel.items[idx * 2 + 1] = (s32)envName;
+            dst[0] = getEventDisplayName(eve);
+            dst[1] = (s32)envName;
         }
     }
     qsortWrapper(movieSel.items, movieSel.count, 8, (void *)fn_8024A4B8);
@@ -381,19 +392,26 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     boundedSprintf(movieSel.path, 0x20, lbl_80343E70, movieSel.items[movieSel.index * 2 + 1], &lbl_8055BFF8);
 
     p = lbl_8055F28C;
-    fn_80236008(archiveBuf, *(s32 *)((char *)p + 4), 0);
-    *(void **)archiveBuf = lbl_80343C30;
-    *(s32 *)(archiveBuf + 0x2C) = 0;
-    *(void **)(archiveBuf + 0x18) = &lbl_80343C30[3];
-    for (i = 0; i < *(s32 *)((char *)p + 4); i++) {
-        void *entry = getContestSlotEntry(*(s32 *)(*(char **)p + i * 0x18));
-        void *obj = *(void **)((char *)entry + 0x20);
-        const char *str = (*(const char *(**)(void *, char *))(*(u8 **)obj + 0x14))(obj, (char *)&lbl_8055BFF0);
-        if (strncmp(str, (const char *)&lbl_8055BFE8, strlen((const char *)&lbl_8055BFE8)) == 0) {
-            str += strlen((const char *)&lbl_8055BFE8);
+    {
+        u8 *arch = archiveBuf;
+        fn_80236008(arch, *(s32 *)((char *)p + 4), 0);
+        *(void **)arch = lbl_80343C30;
+        *(s32 *)(arch + 0x2C) = 0;
+        *(void **)(arch + 0x18) = &lbl_80343C30[3];
+        i = 0;
+        if (*(s32 *)((char *)p + 4) > 0) {
+            const char *prefix = (const char *)&lbl_8055BFE8;
+            for (; i < *(s32 *)((char *)p + 4); i++) {
+                void *entry = getContestSlotEntry(*(s32 *)(*(char **)p + i * 0x18));
+                void *obj = *(void **)((char *)entry + 0x20);
+                const char *str = (*(const char *(**)(void *, char *))(*(u8 **)obj + 0x14))(obj, (char *)&lbl_8055BFF0);
+                if (strncmp(str, prefix, strlen(prefix)) == 0) {
+                    str += strlen(prefix);
+                }
+                boundedSprintf(sp34, 0x21, (const char *)&lbl_8055BFE0, str);
+                fn_80236134(arch, *(s32 *)(*(char **)p + i * 0x18), (s32)sp34);
+            }
         }
-        boundedSprintf(sp34, 0x21, (const char *)&lbl_8055BFE0, str);
-        fn_80236134(archiveBuf, *(s32 *)(*(char **)p + i * 0x18), (s32)sp34);
     }
     *(void **)(archiveBuf + 0x30) = &contestSel;
     *(s32 *)(archiveBuf + 0x34) = -1;
@@ -410,12 +428,11 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     diffSel.f8 = 0;
     diffSel.vtable = lbl_80343D18;
     diffSel.index = 0;
-    if (diffVal == lbl_802FA4B0[0]) {
-        diffSel.index = 0;
-    } else if (diffVal == lbl_802FA4B0[2]) {
-        diffSel.index = 1;
-    } else if (diffVal == lbl_802FA4B0[4]) {
-        diffSel.index = 2;
+    for (i = 0; i < 3; i++) {
+        if (diffVal == lbl_802FA4B0[i * 2]) {
+            diffSel.index = i;
+            break;
+        }
     }
 
     fn_80257B7C(sp58);
@@ -429,16 +446,16 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     entries[0] = (s32)&lbl_8055BAC0; entries[1] = 8; entries[2] = (s32)fn_80249744; entries[3] = 0; entries[4] = 0;
     entries[5] = (s32)&lbl_8055BABC; entries[6] = 8; entries[7] = (s32)fn_80249720; entries[8] = 1; entries[9] = 0;
     entries[10] = (s32)&lbl_8055BF48; entries[11] = 0x10; entries[12] = 0; entries[13] = (s32)&movieSel; entries[14] = 0;
-    entries[15] = (s32)(lbl_80343998 + 0x9C); entries[16] = 0x10; entries[17] = 0; entries[18] = (s32)&contestSel; entries[19] = 0;
-    entries[20] = (s32)(lbl_80343998 + 0xAC); entries[21] = 0x10; entries[22] = 0; entries[23] = (s32)&diffSel; entries[24] = 0;
+    entries[15] = (s32)(strBase + 0x9C); entries[16] = 0x10; entries[17] = 0; entries[18] = (s32)&contestSel; entries[19] = 0;
+    entries[20] = (s32)(strBase + 0xAC); entries[21] = 0x10; entries[22] = 0; entries[23] = (s32)&diffSel; entries[24] = 0;
     entries[25] = (s32)&lbl_8055B860; entries[26] = 6; entries[27] = 0; entries[28] = -1; entries[29] = 0x1B;
     entries[30] = (s32)&lbl_8055B860; entries[31] = 6; entries[32] = 0; entries[33] = -2; entries[34] = 0xD;
     entries[35] = (s32)&lbl_8055BF50; entries[36] = 3; entries[37] = (s32)textBuf; entries[38] = 0x100; entries[39] = 0;
-    entries[40] = (s32)(lbl_80343998 + 0xBC); entries[41] = 3; entries[42] = (s32)(archiveBuf + 0x38); entries[43] = 0; entries[44] = 0;
-    entries[45] = (s32)(lbl_80343998 + 0xCC); entries[46] = 0x12; entries[47] = (s32)archiveBuf; entries[48] = 0; entries[49] = 0;
-    entries[50] = (s32)(lbl_80343998 + 0xCC); entries[51] = 2; entries[52] = (s32)(archiveBuf + 0x34); entries[53] = 0; entries[54] = 0;
+    entries[40] = (s32)(strBase + 0xBC); entries[41] = 3; entries[42] = (s32)(archiveBuf + 0x38); entries[43] = 0; entries[44] = 0;
+    entries[45] = (s32)(strBase + 0xCC); entries[46] = 0x12; entries[47] = (s32)archiveBuf; entries[48] = 0; entries[49] = 0;
+    entries[50] = (s32)(strBase + 0xCC); entries[51] = 2; entries[52] = (s32)(archiveBuf + 0x34); entries[53] = 0; entries[54] = 0;
     entries[55] = 0; entries[56] = 5; entries[57] = (s32)(archiveBuf + 0x18); entries[58] = 0; entries[59] = 0;
-    entries[60] = (s32)(lbl_80343998 + 0xD8); entries[61] = 3; entries[62] = (s32)movieSel.path; entries[63] = 0x20; entries[64] = 0;
+    entries[60] = (s32)(strBase + 0xD8); entries[61] = 3; entries[62] = (s32)movieSel.path; entries[63] = 0x20; entries[64] = 0;
     entries[65] = (s32)&lbl_8055BF58; entries[66] = 0xD; entries[67] = (s32)sp58; entries[68] = 0; entries[69] = 0;
     entries[70] = (s32)&lbl_8055BF60; entries[71] = 0xD; entries[72] = (s32)sp58; entries[73] = 1; entries[74] = 0;
     entries[75] = 0; entries[76] = 5; entries[77] = (s32)(sp58 + 0x34); entries[78] = 0; entries[79] = 0;
@@ -446,9 +463,9 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     entries[85] = lbl_80498998[0]; entries[86] = lbl_80498998[1]; entries[87] = lbl_80498998[2]; entries[88] = lbl_80498998[3]; entries[89] = lbl_80498998[4];
 
     {
-        const char *label = lbl_80343998 + 0xF8;
+        const char *label = strBase + 0xF8;
         if (arg3 != 0) {
-            label = lbl_80343998 + 0xE8;
+            label = strBase + 0xE8;
         }
         cfg = *(const ConfigTemplate *)lbl_802FA4D4;
         cfg.words[0] = (s32)label;
@@ -463,11 +480,14 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     fn_80133348(0, lbl_8055BF10, *arg1);
     fn_80133348(0, lbl_8055BF18, *arg2);
     lbl_8055F294 = 0;
-    if (lbl_8055F28C != 0) {
-        *(s32 *)((char *)lbl_8055F28C + 0) = 0;
-        *(s32 *)((char *)lbl_8055F28C + 4) = 0;
-        *(s32 *)((char *)lbl_8055F28C + 8) = 0;
-        fn_80128668(lbl_8055F28C);
+    {
+        void *tmp = lbl_8055F28C;
+        if (tmp != 0) {
+            *(s32 *)((char *)tmp + 0) = 0;
+            *(s32 *)((char *)tmp + 4) = 0;
+            *(s32 *)((char *)tmp + 8) = 0;
+            fn_80128668(tmp);
+        }
     }
     lbl_8055F28C = 0;
     if (res == -1) {
@@ -480,16 +500,19 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
         contestSel.f18 = -1;
         contestSel.index = 0;
         contestSel.f1C = 0;
-        if (slotList != 0) {
-            fn_80128670(slotList->raw);
-            if (slotList != 0) {
-                slotList->data = 0;
-                slotList->count = 0;
-                slotList->cap = 0;
+        {
+            SlotList *s = slotList;
+            if (s != 0) {
+                fn_80128670(s->raw);
+                if (s != 0) {
+                    s->data = 0;
+                    s->count = 0;
+                    s->cap = 0;
+                }
+                fn_80128668(s);
             }
-            fn_80128668(slotList);
+            slotList = 0;
         }
-        slotList = 0;
         return 0;
     }
     fn_8022D7C4(sp58, 0);
@@ -501,16 +524,19 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     contestSel.f18 = -1;
     contestSel.index = 0;
     contestSel.f1C = 0;
-    if (slotList != 0) {
-        fn_80128670(slotList->raw);
-        if (slotList != 0) {
-            slotList->data = 0;
-            slotList->count = 0;
-            slotList->cap = 0;
+    {
+        SlotList *s = slotList;
+        if (s != 0) {
+            fn_80128670(s->raw);
+            if (s != 0) {
+                s->data = 0;
+                s->count = 0;
+                s->cap = 0;
+            }
+            fn_80128668(s);
         }
-        fn_80128668(slotList);
+        slotList = 0;
     }
-    slotList = 0;
     return 1;
 }
 #pragma pop
