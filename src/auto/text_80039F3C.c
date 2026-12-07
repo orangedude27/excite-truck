@@ -85,14 +85,16 @@ void fn_8003A074(int result) {
     }
 }
 
+extern char NandCb_8037B6D0[];
+extern void (*Callback_8055D8D0)(int, int);
 void cbForNandCreateDir(int result) {
     if (result == 0 || result == -6) {
-        if (NANDPrivateCreateAsync(sDvderrorPath, 0x3F, 0, fn_8003A074, sNandDvderrorCmdBlock) != 0 &&
-            sNandErrorReportCallback != 0) {
-            sNandErrorReportCallback(2, 0);
+        if (NANDPrivateCreateAsync(lbl_80302368, 0x3F, 0, fn_8003A074, NandCb_8037B6D0) != 0 &&
+            Callback_8055D8D0 != 0) {
+            Callback_8055D8D0(2, 0);
         }
-    } else if (sNandErrorReportCallback != 0) {
-        sNandErrorReportCallback(2, 0);
+    } else if (Callback_8055D8D0 != 0) {
+        Callback_8055D8D0(2, 0);
     }
 }
 
