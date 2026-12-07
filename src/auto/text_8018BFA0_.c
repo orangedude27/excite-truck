@@ -866,12 +866,12 @@ extern float lbl_80561FEC, lbl_80561FF0, lbl_80561FF4;
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling 603
-void fn_8018DE94(void *arg0, int arg1, float *arg2, int arg3, int arg4)
+void propagateForceAlongLinks(void *carBase, int boneIndex, float *force, int skipBone, int depth)
 {
-  char *base = (char *) arg0 ;
-  char *record = (*((char **) (base + 0x26C))) + (arg1 * 0x34);
-  register float factor;
-  register float speed;
+  char *car = (char *) carBase ;
+  char *record = (*((char **) (car + 0x26C))) + (boneIndex * 0x34);
+  register float forceScale;
+  register float forceMag;
   float gain;
   float damping;
   float scaled[3];
@@ -882,12 +882,12 @@ void fn_8018DE94(void *arg0, int arg1, float *arg2, int arg3, int arg4)
   float next[3];
   float basis[3];
   float *velocity;
-  float *new_var;
+  float *linkWeight;
   float dot;
-  float tmp0;
-  float tmp1;
-  float tmp2;
-  int id;
+  float projX;
+  float projY;
+  float projZ;
+  int linkA;
   int selected;
   int offset;
   int i;
@@ -897,15 +897,15 @@ void fn_8018DE94(void *arg0, int arg1, float *arg2, int arg3, int arg4)
   float *otherVelocity;
   float temp;
   gain = lbl_80561FF0 * (*((float *) (record + 0x30)));
-  factor = lbl_80561FEC * gain;
-  speed = PSVECMag(arg2);
-  temp = arg2[1] * factor;
+  forceScale = lbl_80561FEC * gain;
+  forceMag = PSVECMag(force);
+  temp = force[1] * forceScale;
   scaled[1] = temp;
-  scaled[0] = arg2[0] * factor;
-  scaled[2] = arg2[2] * factor;
+  scaled[0] = force[0] * forceScale;
+  scaled[2] = force[2] * forceScale;
   scaled[1] = (scaled[1] < 0.0f) ? scaled[1] : 0.0f;
   damping = lbl_80561FC0;
-  velocity = (float *) ((Vec_8018 *) (base + 0x5FC) + *((int *) (record + 4)));
+  velocity = (float *) ((Vec_8018 *) (car + 0x5FC) + *((int *) (record + 4)));
   velocity[0] = velocity[0] + (scaled[0] * damping);
   velocity[1] = velocity[1] + (scaled[1] * damping);
   velocity[2] = velocity[2] + (scaled[2] * damping);
@@ -943,26 +943,26 @@ void fn_8018DE94(void *arg0, int arg1, float *arg2, int arg3, int arg4)
     hi = (hi < velocity[2]) ? hi : velocity[2];
     velocity[2] = (hi > lo) ? hi : lo;
   }
-  if (arg4 <= 2)
+  if (depth <= 2)
   {
     float distance;
     float scale;
-    center[0] = (*((float *) (record + 0x20))) + (*((float *) ((base + (arg1 * 0xC)) + 0x5FC)));
-    center[1] = (*((float *) (record + 0x24))) + (*((float *) ((base + (arg1 * 0xC)) + 0x600)));
-    center[2] = (*((float *) (record + 0x28))) + (*((float *) ((base + (arg1 * 0xC)) + 0x604)));
+    center[0] = (*((float *) (record + 0x20))) + (*((float *) ((car + (boneIndex * 0xC)) + 0x5FC)));
+    center[1] = (*((float *) (record + 0x24))) + (*((float *) ((car + (boneIndex * 0xC)) + 0x600)));
+    center[2] = (*((float *) (record + 0x28))) + (*((float *) ((car + (boneIndex * 0xC)) + 0x604)));
     i = 0;
     offset = 0;
-    while (i < (*((int *) ((*((char **) (base + 0x26C))) + 0x20F0))))
+    while (i < (*((int *) ((*((char **) (car + 0x26C))) + 0x20F0))))
     {
-      manager = *((char **) (base + 0x26C));
+      manager = *((char **) (car + 0x26C));
       link = (*((char **) (manager + 0x20EC))) + offset;
-      id = *((int *) link);
-      new_var = &(*((float *) (link + 8)));
-      if (((id == arg1) && (*((int *) (link + 4)) != arg3)) || ((*((int *) (link + 4)) == arg1) && (id != arg3)))
+      linkA = *((int *) link);
+      linkWeight = &(*((float *) (link + 8)));
+      if (((linkA == boneIndex) && (*((int *) (link + 4)) != skipBone)) || ((*((int *) (link + 4)) == boneIndex) && (linkA != skipBone)))
       {
-        selected = (id == arg1) ? (*((int *) (link + 4))) : (id);
+        selected = (linkA == boneIndex) ? (*((int *) (link + 4))) : (linkA);
         otherRecord = manager + (selected * 0x34);
-        otherVelocity = (float *) ((base + ((selected * 0xC) ^ 0)) + 0x5FC);
+        otherVelocity = (float *) ((car + ((selected * 0xC) ^ 0)) + 0x5FC);
         sum[0] = (*((float *) (otherRecord + 0x20))) + otherVelocity[0];
         sum[1] = (*((float *) (otherRecord + 0x24))) + otherVelocity[1];
         sum[2] = (*((float *) (otherRecord + 0x28))) + otherVelocity[2];
@@ -976,23 +976,23 @@ void fn_8018DE94(void *arg0, int arg1, float *arg2, int arg3, int arg4)
           delta[0] = delta[0] * distance;
           delta[1] = delta[1] * distance;
           delta[2] = delta[2] * distance;
-          dot = -PSVECDotProduct((int *) delta, arg2);
-          tmp0 = arg2[0] + (delta[0] * dot);
-          tmp1 = arg2[1] + (delta[1] * dot);
-          tmp2 = arg2[2] + (delta[2] * dot);
-          next[0] = tmp0;
-          next[1] = tmp1;
-          next[2] = tmp2;
+          dot = -PSVECDotProduct((int *) delta, force);
+          projX = force[0] + (delta[0] * dot);
+          projY = force[1] + (delta[1] * dot);
+          projZ = force[2] + (delta[2] * dot);
+          next[0] = projX;
+          next[1] = projY;
+          next[2] = projZ;
           scale = *((float *) (link + 0xC));
           next[0] = next[0] * scale;
           next[1] = next[1] * scale;
           next[2] = next[2] * scale;
-          dot = PSVECDotProduct((int *) arg2, delta);
-          scale = (*new_var) * dot;
+          dot = PSVECDotProduct((int *) force, delta);
+          scale = (*linkWeight) * dot;
           next[0] = next[0] + (delta[0] * scale);
           next[1] = next[1] + (delta[1] * scale);
           next[2] = next[2] + (delta[2] * scale);
-          scale = speed * (*((float *) (link + 0x10)));
+          scale = forceMag * (*((float *) (link + 0x10)));
           basis[0] = 0.0f;
           basis[1] = 1.0f;
           basis[2] = 0.0f;
@@ -1002,15 +1002,15 @@ void fn_8018DE94(void *arg0, int arg1, float *arg2, int arg3, int arg4)
         }
         else
         {
-          scale = *new_var;
-          tmp0 = arg2[0] * scale;
-          tmp1 = arg2[1] * scale;
-          tmp2 = arg2[2] * scale;
-          next[0] = tmp0;
-          next[1] = tmp1;
-          next[2] = tmp2;
+          scale = *linkWeight;
+          projX = force[0] * scale;
+          projY = force[1] * scale;
+          projZ = force[2] * scale;
+          next[0] = projX;
+          next[1] = projY;
+          next[2] = projZ;
         }
-        fn_8018DE94(arg0, selected, next, arg1, arg4 + 1);
+        propagateForceAlongLinks(carBase, selected, next, boneIndex, depth + 1);
       }
       offset += 0x14;
       i++;
@@ -1416,7 +1416,7 @@ loop_49:
                     sp8C = M2C_FIELD(temp_r9, float *, 0x5FC);
                     sp90 = temp_r8;
                     sp94 = M2C_FIELD(temp_r9, float *, 0x604);
-                    fn_8018DE94(arg0, temp_r4_2, &spC8, -1, 0);
+                    propagateForceAlongLinks(arg0, temp_r4_2, &spC8, -1, 0);
                     temp_f2_2 = spC8 * lbl_80561FC4;
                     temp_f1_5 = spCC * lbl_80561FC4;
                     sp80 = temp_f2_2;
