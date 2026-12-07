@@ -776,14 +776,14 @@ check:
 }
 
 void fn_802A5A90(void);
-s32 drawSnowParticles(s32);
-/* Calls drawSnowParticles for each registered "spar" object handle in lbl_804BCFA8 (count lbl_8055F890). */
+s32 drawSnowQuadBillboards(s32);
+/* Calls drawSnowQuadBillboards for each registered "spar" object handle in lbl_804BCFA8 (count lbl_8055F890). */
 void fn_802A5A90(void) {
     s32 *objectSlot = lbl_804BCFA8;
     s32 index = 0;
     goto check;
 loop:
-    drawSnowParticles(*objectSlot);
+    drawSnowQuadBillboards(*objectSlot);
     objectSlot++;
     index++;
 check:
@@ -1937,76 +1937,91 @@ void fn_802A775C(void *arg0)
   fn_802C2B78(lbl_80564850, lbl_805648D4, f29);
   obj->unk3C = f29;
 }
-s32 drawSnowParticles(s32 arg0)
+s32 drawSnowQuadBillboards(s32 arg0)
 {
-  u8 *object = (u8 *) arg0;
+  typedef struct SnowEmitter
+  {
+    u8 *points;       /* 0x00: particle positions, XYZ float triplets */
+    s32 pointCount;   /* 0x04 */
+    f32 scale;        /* 0x08 */
+    f32 pos[3];       /* 0x0C: world position */
+    f32 radius;       /* 0x18 */
+    u8 unk1C[4];      /* 0x1C */
+    f32 spread;       /* 0x20 */
+    f32 depthMin;     /* 0x24 */
+    f32 depthMax;     /* 0x28 */
+    s32 drawState;    /* 0x2C */
+    f32 rate;         /* 0x30 */
+  } SnowEmitter;
+  SnowEmitter *emitter = (SnowEmitter *) arg0;
   f32 pointScaleFactor;
-  f32 rate;
-  f32 alphaScale;
-  f32 distance;
+  f32 savedRate;
+  f32 alphaFalloff;
+  f32 cameraDistance;
   f32 radius;
   f32 radiusScale;
-  f32 delta;
-  f32 scaled;
+  f32 fadeDistance;
+  f32 scaledAlpha;
   f32 radiusSquared;
-  s32 raw;
-  s32 magnitude;
+  s32 alphaRaw;
+  s32 clampedAlpha;
   s32 alpha;
-  s32 offset;
-  s32 i;
-  distance = PSQUATMultiply(((u8 *) DrawList_getCurrentMatrix()) + 0x24, object + 0xC);
+  s32 pointOffset;
+  s32 pointIndex;
+  /* Fade a snow emitter's billboards out with camera distance and draw one alpha-faded quad per particle point. */
+  cameraDistance = PSQUATMultiply(((u8 *) DrawList_getCurrentMatrix()) + 0x24, emitter->pos);
   radiusScale = lbl_80564850;
   alpha = 0xFF;
-  radius = *((f32 *) (object + 0x18));
-  delta = distance - (radiusScale * radius);
-  scaled = lbl_805648D8 * (lbl_80564854 * delta);
-  raw = (s32) scaled;
-  magnitude = raw & (((-raw) & (~raw)) >> 31);
-  if (magnitude < 0xFF)
+  radius = emitter->radius;
+  fadeDistance = cameraDistance - (radiusScale * radius);
+  scaledAlpha = lbl_805648D8 * (lbl_80564854 * fadeDistance);
+  alphaRaw = (s32) scaledAlpha;
+  clampedAlpha = alphaRaw & (((-alphaRaw) & (~alphaRaw)) >> 31);
+  if (clampedAlpha < 0xFF)
   {
-    alpha = magnitude;
+    alpha = clampedAlpha;
   }
   if (alpha > 0)
   {
     do
     {
-      rate = fn_802C9A4C(*((f32 *) (object + 0x30)));
+      savedRate = fn_802C9A4C(emitter->rate);
     }
     while (0);
-    fn_802C8BD0(*((s32 *) (object + 0x2C)));
-    if (canDrawParticles(*((s32 *) (object + 4))) != 0)
+    fn_802C8BD0(emitter->drawState);
+    if (canDrawParticles(emitter->pointCount) != 0)
     {
-      radius = *((f32 *) (object + 0x18));
+      radius = emitter->radius;
       radiusSquared = radius * radius;
-      alphaScale = ((f32) alpha) / radiusSquared;
-      i = 0;
-      offset = 0;
+      alphaFalloff = ((f32) alpha) / radiusSquared;
+      pointIndex = 0;
+      pointOffset = 0;
       goto check;
       loop:
       {
-        u8 *point = (*((u8 **) object)) + offset;
-        f32 distSq = PSVECSquareDistance(point, object + 0xC);
-        f32 pointScale = 0.5f * (*((f32 *) (object + 8)));
+        u8 *point = emitter->points + pointOffset;
+        f32 pointDistSq = PSVECSquareDistance(point, emitter->pos);
+        f32 pointScale = 0.5f * emitter->scale;
         f32 pointX = *((f32 *) (point + 0));
         f32 pointY = *((f32 *) (point + 4));
         f32 pointZ = *((f32 *) (point + 8));
-        raw = (s32) (((f32) alpha) - ((0, alphaScale * distSq)));
-        magnitude = raw & (((-raw) & (~raw)) >> 31);
-        if (magnitude < alpha)
+        alphaRaw = (s32) (((f32) alpha) - ((0, alphaFalloff * pointDistSq)));
+        clampedAlpha = alphaRaw & (((-alphaRaw) & (~alphaRaw)) >> 31);
+        if (clampedAlpha < alpha)
         {
-          raw = magnitude;
+          alphaRaw = clampedAlpha;
         }
         else
         {
-          raw = alpha;
+          alphaRaw = alpha;
         }
-        drawBillboardParticle((void *) ((raw << 24) | 0x00FFFFFF), i, pointScale, pointX, pointY, pointZ);
-        offset += 0xC;
-        i++;
+        drawBillboardParticle((void *) ((alphaRaw << 24) | 0x00FFFFFF), pointIndex, pointScale, pointX, pointY, pointZ);
+        pointOffset += 0xC;
+        pointIndex++;
       }
 
       check:
-      if (i < (*((s32 *) (object + 4))))
+      if (pointIndex < emitter->pointCount)
       {
         goto loop;
       }
@@ -2014,7 +2029,7 @@ s32 drawSnowParticles(s32 arg0)
       endParticleDraw();
     }
     DrawList_RestoreNormalMode();
-    fn_802C9A4C(rate);
+    fn_802C9A4C(savedRate);
   }
   gxDisableFog();
 }
