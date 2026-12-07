@@ -366,7 +366,10 @@ static inline u32 __getCurrentHalfLine(void)
 
 static inline u32 __getCurrentFieldEvenOdd(void)
 {
-    return __getCurrentHalfLine() < CurrTiming->nhlines;
+    u32 halfLine = __getCurrentHalfLine();
+    u32 nhlines = CurrTiming->nhlines;
+    u32 field = (halfLine < nhlines);
+    return field;
 }
 
 static inline BOOL __setRegs(void)
