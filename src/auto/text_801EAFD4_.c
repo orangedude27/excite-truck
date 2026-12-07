@@ -170,6 +170,21 @@ extern "C" void fixupDisplayList(s32 firstNode, register s32 resourceBase) {
        big-endian node fields, resolve stored offsets against the resource
        base, recurse into child lists, and bind type-4 model nodes to their
        cached model systems. */
+    struct GrafNode {
+        u8 type[4];       /* +0x00 node type word */
+        u8 next[4];       /* +0x04 offset to the next node */
+        u8 data[4];       /* +0x08 payload offset (model or child list) */
+        u8 field0C[4];    /* +0x0C */
+        u8 field10[4];    /* +0x10 */
+        u8 field14[4];    /* +0x14 child count for a type-0 node */
+        u8 field18[4];    /* +0x18 first value word of a type-0 record */
+        u8 field1C[4];    /* +0x1C first child-offset word of a type-0 record */
+    };
+    struct GrafModel {
+        char pad00[0x10];
+        s32 type;         /* +0x10 model type id */
+    };
+#define NODE ((struct GrafNode *)node)
     u8 *dataWord;
     u8 *childField;
     u8 *childEntry;
@@ -199,36 +214,36 @@ extern "C" void fixupDisplayList(s32 firstNode, register s32 resourceBase) {
         nodeType = *(s32 *)node;
         switch (nodeType) {
         case 0:
-            swapByte = node[8];
-            swapByte2 = node[0xB];
+            swapByte = NODE->data[0];
+            swapByte2 = NODE->data[3];
             childEntry = node;
-            dataWord = node + 0x18;
-            childField = node + 0x1C;
-            node[8] = swapByte2;
-            node[0xB] = swapByte;
+            dataWord = NODE->field18;
+            childField = NODE->field1C;
+            NODE->data[0] = swapByte2;
+            NODE->data[3] = swapByte;
             childIndex = 0;
-            swapByte = node[9];
-            node[9] = node[0xA];
-            node[0xA] = swapByte;
-            swapByte = node[0xC];
-            node[0xC] = node[0xF];
-            node[0xF] = swapByte;
-            swapByte = node[0xD];
-            node[0xD] = node[0xE];
-            node[0xE] = swapByte;
-            swapByte = node[0x10];
-            node[0x10] = node[0x13];
-            node[0x13] = swapByte;
-            swapByte = node[0x11];
-            node[0x11] = node[0x12];
-            node[0x12] = swapByte;
-            swapByte = node[0x14];
-            node[0x14] = node[0x17];
-            node[0x17] = swapByte;
-            swapByte = node[0x15];
-            node[0x15] = node[0x16];
-            node[0x16] = swapByte;
-            for (; childIndex < *(s32 *)(node + 0x14); childIndex++) {
+            swapByte = NODE->data[1];
+            NODE->data[1] = NODE->data[2];
+            NODE->data[2] = swapByte;
+            swapByte = NODE->field0C[0];
+            NODE->field0C[0] = NODE->field0C[3];
+            NODE->field0C[3] = swapByte;
+            swapByte = NODE->field0C[1];
+            NODE->field0C[1] = NODE->field0C[2];
+            NODE->field0C[2] = swapByte;
+            swapByte = NODE->field10[0];
+            NODE->field10[0] = NODE->field10[3];
+            NODE->field10[3] = swapByte;
+            swapByte = NODE->field10[1];
+            NODE->field10[1] = NODE->field10[2];
+            NODE->field10[2] = swapByte;
+            swapByte = NODE->field14[0];
+            NODE->field14[0] = NODE->field14[3];
+            NODE->field14[3] = swapByte;
+            swapByte = NODE->field14[1];
+            NODE->field14[1] = NODE->field14[2];
+            NODE->field14[2] = swapByte;
+            for (; childIndex < *(s32 *)NODE->field14; childIndex++) {
                 swapByte = dataWord[0];
                 dataWord[0] = dataWord[3];
                 dataWord[3] = swapByte;
@@ -243,55 +258,55 @@ extern "C" void fixupDisplayList(s32 firstNode, register s32 resourceBase) {
             }
             break;
         case 0x101:
-            swapByte = node[0xC];
-            node[0xC] = node[0xF];
-            node[0xF] = swapByte;
-            swapByte = node[0xD];
-            node[0xD] = node[0xE];
-            node[0xE] = swapByte;
+            swapByte = NODE->field0C[0];
+            NODE->field0C[0] = NODE->field0C[3];
+            NODE->field0C[3] = swapByte;
+            swapByte = NODE->field0C[1];
+            NODE->field0C[1] = NODE->field0C[2];
+            NODE->field0C[2] = swapByte;
             fn_801EB634(node + 8, (s32)resourceBase);
             fixupDisplayList(*(s32 *)(node + 8), resourceBase);
             break;
         case 0x102:
         case 0x103:
-            swapByte = node[0xC];
-            node[0xC] = node[0xF];
-            node[0xF] = swapByte;
-            swapByte = node[0xD];
-            node[0xD] = node[0xE];
-            node[0xE] = swapByte;
-            swapByte = node[0x10];
-            node[0x10] = node[0x13];
-            node[0x13] = swapByte;
-            swapByte = node[0x11];
-            node[0x11] = node[0x12];
-            node[0x12] = swapByte;
-            swapByte = node[0x14];
-            node[0x14] = node[0x17];
-            node[0x17] = swapByte;
-            swapByte = node[0x15];
-            node[0x15] = node[0x16];
-            node[0x16] = swapByte;
-            swapByte = node[0x18];
-            node[0x18] = node[0x1B];
-            node[0x1B] = swapByte;
-            swapByte = node[0x19];
-            node[0x19] = node[0x1A];
-            node[0x1A] = swapByte;
+            swapByte = NODE->field0C[0];
+            NODE->field0C[0] = NODE->field0C[3];
+            NODE->field0C[3] = swapByte;
+            swapByte = NODE->field0C[1];
+            NODE->field0C[1] = NODE->field0C[2];
+            NODE->field0C[2] = swapByte;
+            swapByte = NODE->field10[0];
+            NODE->field10[0] = NODE->field10[3];
+            NODE->field10[3] = swapByte;
+            swapByte = NODE->field10[1];
+            NODE->field10[1] = NODE->field10[2];
+            NODE->field10[2] = swapByte;
+            swapByte = NODE->field14[0];
+            NODE->field14[0] = NODE->field14[3];
+            NODE->field14[3] = swapByte;
+            swapByte = NODE->field14[1];
+            NODE->field14[1] = NODE->field14[2];
+            NODE->field14[2] = swapByte;
+            swapByte = NODE->field18[0];
+            NODE->field18[0] = NODE->field18[3];
+            NODE->field18[3] = swapByte;
+            swapByte = NODE->field18[1];
+            NODE->field18[1] = NODE->field18[2];
+            NODE->field18[2] = swapByte;
             fn_801EB634(node + 8, (s32)resourceBase);
             fixupDisplayList(*(s32 *)(node + 8), resourceBase);
             if (*(s32 *)node == 0x103) {
-                swapByte = node[0x1C];
-                node[0x1C] = node[0x1F];
-                node[0x1F] = swapByte;
-                swapByte = node[0x1D];
-                node[0x1D] = node[0x1E];
-                node[0x1E] = swapByte;
+                swapByte = NODE->field1C[0];
+                NODE->field1C[0] = NODE->field1C[3];
+                NODE->field1C[3] = swapByte;
+                swapByte = NODE->field1C[1];
+                NODE->field1C[1] = NODE->field1C[2];
+                NODE->field1C[2] = swapByte;
             }
             break;
         case 4:
             fn_801EB66C(node + 8, (s32)resourceBase);
-            modelData = (u8 *)*(u32 *)(node + 8);
+            modelData = (u8 *)*(u32 *)NODE->data;
             byteA = modelData[0];
             byteB = modelData[3];
             modelData[0] = byteB;
@@ -300,19 +315,19 @@ extern "C" void fixupDisplayList(s32 firstNode, register s32 resourceBase) {
             byteB = modelData[2];
             modelData[1] = byteB;
             modelData[2] = byteA;
-            fn_801EB13C((void *)*(u32 *)(node + 8), byteA);
-            if (*(s32 *)(*(s32 *)((u8 *)*(volatile s32 *)(node + 8) + 8)) <= 0) {
-                *(s32 *)(node + 8) = zero;
+            fn_801EB13C((void *)*(u32 *)NODE->data, byteA);
+            if (*(s32 *)(*(s32 *)((u8 *)*(volatile s32 *)NODE->data + 8)) <= 0) {
+                *(s32 *)NODE->data = zero;
             }
-            modelNode = (u8 *)*(u32 *)(node + 8);
+            modelNode = (u8 *)*(u32 *)NODE->data;
             if (modelNode != 0 && *(s32 *)modelNode == 1) {
-                if (fn_801EB0F0(*(s32 *)(modelNode + 0x10)) != 0) {
+                if (fn_801EB0F0(((struct GrafModel *)modelNode)->type) != 0) {
                     modelSystem = (void *)fn_801EB110(modelNode);
                     struct ModelSystem { virtual void f0(); virtual void f1(void *); };
                     ((ModelSystem *)modelSystem)->f1(modelNode);
                 } else {
-                    Abend_Log(sGrafUnrecognizedModelType, *(s32 *)(modelNode + 0x10));
-                    *(s32 *)(modelNode + 0x10) = defaultModelType;
+                    Abend_Log(sGrafUnrecognizedModelType, ((struct GrafModel *)modelNode)->type);
+                    ((struct GrafModel *)modelNode)->type = defaultModelType;
                 }
             }
             break;
@@ -322,6 +337,7 @@ extern "C" void fixupDisplayList(s32 firstNode, register s32 resourceBase) {
         }
         node = (u8 *)*(u32 *)(node + 4);
     }
+#undef NODE
 }
 #pragma use_lmw_stmw on
 #pragma scheduling on
