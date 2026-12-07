@@ -814,13 +814,13 @@ extern "C" void fn_802DC71C(int arg0, int arg1) {
 #pragma pop
 #pragma cplusplus off
 #pragma push
-#pragma optimization_level 3
+#pragma processor 750
 void fn_802DC8B4(void)
 {
   float *coordOut;
-  void *data;
   int byteOffset;
   unsigned int *colorOut;
+  void *data;
   unsigned char *g;
   int i;
   int n;
@@ -843,13 +843,13 @@ void fn_802DC8B4(void)
       }
       data = ((void *(*)(void *)) fn_802DC628)(*((void **) (lbl_804DB480 + 0x214)));
       n = *((int *) (lbl_804DB480 + 4));
-      temp_f29 = lbl_80565040;
       colorOut = colors;
-      temp_f30 = lbl_8056504C;
-      temp_f31 = lbl_80565044;
       coordOut = coords;
       i = 0;
       byteOffset = 0;
+      temp_f29 = lbl_80565040;
+      temp_f30 = lbl_8056504C;
+      temp_f31 = lbl_80565044;
       while (i < n)
       {
         unsigned char *r = (*((unsigned char **) lbl_804DB480)) + byteOffset;
