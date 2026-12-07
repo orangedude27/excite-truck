@@ -1,7 +1,6 @@
 struct Rec78 { long tag; unsigned char b04, b05, b06, b07, b08, b09, b0a, b0b, b0c, b0d, b0e, b0f, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, b1a, b1b, b1c, b1d, b1e, b1f, b20, b21, b22, b23, b24, b25, b26, b27, b28, b29, b2a, b2b, b2c, b2d, b2e, b2f, b30, b31, b32, b33, b34, b35, b36, b37, b38, b39, b3a, b3b, b3c, b3d, b3e, b3f, b40, b41, b42, b43, b44, b45, b46, b47, b48, b49, b4a, b4b, b4c, b4d, b4e, b4f, b50, b51, b52, b53, b54, b55, b56, b57, b58, b59, b5a, b5b, b5c, b5d, b5e, b5f, b60, b61, b62, b63; long a64, a68, a6c; unsigned char c70; long a74; };
 struct Loc78 { struct Rec78 r; long idx; };
 struct Ctx68 { long w0, w1; unsigned char pad[0x60]; };
-struct CtxF0 { long w0, w1; unsigned char pad[0x60]; struct Rec78 r; long idx; long unkE4, unkE8; };
 extern char lbl_80339BA0[], lbl_8055AF14[4], lbl_8055AF18[4];
 extern unsigned long lbl_80487CE0[];
 extern char lbl_8055EB08, lbl_8055EB10, lbl_8055EB12, lbl_8055EB20;
@@ -1295,7 +1294,8 @@ void fn_801E8F10(long arg0) {
     struct Rec78 *p;
     long i;
     volatile long cnt;
-    unsigned long res;
+    long res;
+    unsigned temp;
 #define X(n) loc.r.b##n = p->b##n;
 #define Y10 X(10) X(11) X(12) X(13) X(14) X(15) X(16) X(17) X(18) X(19)
 #define Y2 X(20) X(21) X(22) X(23) X(24) X(25) X(26) X(27) X(28) X(29)
@@ -1303,10 +1303,11 @@ void fn_801E8F10(long arg0) {
 #define Y5 X(50) X(51) X(52) X(53) X(54) X(55) X(56) X(57) X(58) X(59)
     WaitForNamedResource(lbl_80339BA0 + 0x178);
     WaitForNamedResource(lbl_80339BA0 + 0x188);
-    cnt = (unsigned)arg0 + 0x20;
+    temp = (unsigned)arg0 + 0x20;
+    cnt = temp;
     Abend_Log(lbl_80339BA0 + 0x194, *(long *)(cnt + 0x3C0));
     p = (struct Rec78 *)cnt;
-    for (i = 0; i < *(long *)(cnt + 0x3C0); i++, p++) {
+    for (i = 0; i < *(long *)(cnt + 0x3C0); p++, i++) {
         sprintf(lbl_804881E8, lbl_80339BA0 + 0x1B0, i);
         PumpSystemTasks();
         fn_8001255C(lbl_804881E8, lbl_80562DA0);
