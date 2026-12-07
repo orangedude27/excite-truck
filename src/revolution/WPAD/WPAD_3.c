@@ -23,7 +23,7 @@
 #include "revolution/WPAD/WPADInternal.h"
 
 
-extern void DBPrintf_80068D68(const char* pFmt, ...);
+extern void WPADDbgPrint(const char* pFmt, ...);
 extern const char lbl_80312164[], lbl_8031219C[], lbl_80558FE4[];
 extern volatile u16 lbl_80560CC8, lbl_80560CCA, lbl_80560CCC, lbl_80560CCE;
 extern volatile u16 lbl_80560CD0, lbl_80560CD2, lbl_80560CD4, lbl_80560CD6;
@@ -34,7 +34,7 @@ extern const char lbl_803122BC[];
 extern const char lbl_803122D8[];
 extern const char lbl_80312648[];
 extern const char lbl_80312654[];
-extern WPADCB* lbl_8038F4F0[WPAD_MAX_CONTROLLERS];
+extern WPADCB* gWPADCBs[WPAD_MAX_CONTROLLERS];
 extern const u8 lbl_803127C8[];
 extern const u8 lbl_80312798[];
 extern u8 lbl_8055DC28;
@@ -75,7 +75,7 @@ extern void fn_800684D0(s32 chan);
 // Helper function declarations for fn_8005E09C
 static BOOL IsControllerDataChanged(WPADCB* p, void* pLhs, void* pRhs);
 BOOL WPADiSendSetDataFormatReport(WPADCommandQueue* pQueue, s32 format, WPADCallback pCallback);
-extern void (*lbl_80312338[])(u8 port, u8* p_rpt);
+extern void (*sWPADReportHandlers[])(u8 port, u8* p_rpt);
 void WPADiAutoSamplingCopyOut(s32 chan);
 #define WPAD_DECODE_LEN_T u16
 void WPADiDecode(s32 chan, u8* data, WPAD_DECODE_LEN_T len, s32 seed);
@@ -283,7 +283,7 @@ static s32 WPADiSendData(s32 chan, WPADCommand command) {
 }
 
 static void WPADiRadioSensitivity(s32 chan) {
-    WPADCB *p = lbl_8038F4F0[chan];
+    WPADCB *p = gWPADCBs[chan];
     u8 *q = (u8 *)p;
     u32 two = 2;
     u16 a;
@@ -576,10 +576,10 @@ void fn_8005E09C(s32 port)
   s32 irq;
   u8 *rx;
   s32 flag;
-  cbs = lbl_8038F4F0;
+  cbs = gWPADCBs;
   idx = port * 4;
   flag = 0;
-  p = lbl_8038F4F0[port];
+  p = gWPADCBs[port];
   if (p->readStatus == (-1))
   {
     goto _end;
@@ -596,7 +596,7 @@ void fn_8005E09C(s32 port)
     memset(p->rxBufMain, 0, 0x60);
   }
   OSRestoreInterrupts(enabled);
-  p2 = lbl_8038F4F0[port];
+  p2 = gWPADCBs[port];
   enabled = 0;
   irq = OSDisableInterrupts();
   offset = ((u8) (p2->rxBufSel == 0)) * 0x60;
@@ -622,7 +622,7 @@ void fn_8005E09C(s32 port)
   OSRestoreInterrupts(irq);
   if ((*((u16 *) (new_var + 0x852))) > 600)
   {
-    p2 = lbl_8038F4F0[port];
+    p2 = gWPADCBs[port];
     irq = OSDisableInterrupts();
     *((u8 *) (((u8 *) p2) + 0x851)) = 0;
     OSRestoreInterrupts(irq);
@@ -642,7 +642,7 @@ void fn_8005E09C(s32 port)
     timeout = lbl_8055DC1A * 60;
     if (timeDiff > timeout)
     {
-      WPADCB *p3 = lbl_8038F4F0[port];
+      WPADCB *p3 = gWPADCBs[port];
       irq = OSDisableInterrupts();
       devHandle = p3->readStatus;
       OSRestoreInterrupts(irq);
@@ -930,7 +930,7 @@ void fn_8005E298(void)
     if (lbl_8055DBFE == 60000)
     {
       DCInvalidateRange((void *) 0x800031A2, 1);
-      DBPrintf_80068D68(lbl_80312140, *((u8 *) 0x800031A2));
+      WPADDbgPrint(lbl_80312140, *((u8 *) 0x800031A2));
       if (((s8) lbl_8055DC04) != ((s32) (*((u8 *) 0x800031A2))))
       {
         temp_state2 = OSDisableInterrupts();
@@ -1727,7 +1727,7 @@ static s32 WPADiGetStatus(s32 chan) {
 
 void WPADGetAccGravityUnit(s32 chan, u32 type, WPADAccGravityUnit* pAcc) {
     /* Copy the 1g accelerometer calibration delta (1g - 0g) for the requested device into pAcc, with interrupts disabled. */
-    WPADCB* p = lbl_8038F4F0[chan];
+    WPADCB* p = gWPADCBs[chan];
     BOOL enabled = OSDisableInterrupts();
 
     if (pAcc != NULL) {
@@ -1804,7 +1804,7 @@ void WPADDisconnect(s32 chan) {
 
 /* Returns the current controller status and, if requested, its device type. */
 s32 WPADProbe(s32 chan, s32* outDevType) {
-    WPADCB* cb = lbl_8038F4F0[chan];
+    WPADCB* cb = gWPADCBs[chan];
     BOOL enabled;
     s32 status;
 
@@ -1837,10 +1837,10 @@ WPADSamplingCallback WPADSetSamplingCallback(s32 chan,
     BOOL enabled;
     WPADSamplingCallback pOldCallback;
 
-    DBPrintf_80068D68(lbl_803122A0);
+    WPADDbgPrint(lbl_803122A0);
 
     enabled = OSDisableInterrupts();
-    p = lbl_8038F4F0[chan];
+    p = gWPADCBs[chan];
 
     pOldCallback = *(WPADSamplingCallback*)((u8*)p + 0x7E4);
     *(WPADSamplingCallback*)((u8*)p + 0x7E4) = pCallback;
@@ -1857,9 +1857,9 @@ WPADSamplingCallback WPADSetSamplingCallback_800603D0(s32 chan,
     BOOL enabled;
     WPADSamplingCallback pOldCallback;
 
-    DBPrintf_80068D68(lbl_803122BC);
+    WPADDbgPrint(lbl_803122BC);
     enabled = OSDisableInterrupts();
-    p = lbl_8038F4F0[chan];
+    p = gWPADCBs[chan];
     pOldCallback = *(WPADSamplingCallback*)((u8*)p + 0x7E0);
     *(WPADSamplingCallback*)((u8*)p + 0x7E0) = pCallback;
     OSRestoreInterrupts(enabled);
@@ -1916,7 +1916,7 @@ u32 WPADGetDataFormat(s32 chan) {
 
 /* Sets the WPAD data report format for a channel; queues a format change when needed and returns WPAD status. */
 s32 WPADSetDataFormat(s32 chan, u32 format) {
-    WPADCB* cb = lbl_8038F4F0[chan];
+    WPADCB* cb = gWPADCBs[chan];
     s32 status;
     BOOL enabled;
     BOOL handshakeFinished;
@@ -2017,7 +2017,7 @@ _end:
 
 /* Start or stop rumble for a WPAD channel, respecting link/config state. */
 void WPADControlMotor(s32 chan, u32 command) {
-    WPADCB* p = lbl_8038F4F0[chan];
+    WPADCB* p = gWPADCBs[chan];
     BOOL enabled = OSDisableInterrupts();
     s32 status = *(s32*)((u8*)p + 0x7FC);
 
@@ -2195,10 +2195,10 @@ void WPADSetAutoSamplingBuf(s32 chan, void* pBuffer, u32 len) {
     s32 fmtSize;
     int i;
 
-    DBPrintf_80068D68(lbl_803122D8);
+    WPADDbgPrint(lbl_803122D8);
 
     enabled = OSDisableInterrupts();
-    p = lbl_8038F4F0[chan];
+    p = gWPADCBs[chan];
 
     defaultErr = (*(s32*)((u8*)p + 0x7FC)) == WPAD_ERR_NO_CONTROLLER ? WPAD_ERR_NO_CONTROLLER
                                                      : WPAD_ERR_INVALID;
@@ -2243,7 +2243,7 @@ void WPADSetAutoSamplingBuf(s32 chan, void* pBuffer, u32 len) {
 
 /* Exclude conflicting simultaneous D-pad inputs from the current status (core and classic). */
 void WPADiExcludeButton(s32 chan) {
-    WPADCB* wcb = lbl_8038F4F0[chan];
+    WPADCB* wcb = gWPADCBs[chan];
     BOOL enabled = OSDisableInterrupts();
 
     u8 bufIndex = *(u8*)((u8*)wcb + 0x806) != 0 ? 0 : 1;
@@ -2285,7 +2285,7 @@ void WPADiExcludeButton(s32 chan) {
 }
 
 /* Copy the current WPAD status into the controller's auto-sampling ring buffer and invoke the copy-out callback. */ void WPADiAutoSamplingCopyOut(s32 chan) {
-    WPADCB* p = lbl_8038F4F0[chan];
+    WPADCB* p = gWPADCBs[chan];
     BOOL enabled = OSDisableInterrupts();
     u8 rxBufIndex = p->rxBufSel != 0 ? 0 : 1;
     WPADStatus* pStatus = (WPADStatus*)p->rxBufs[rxBufIndex];
@@ -2539,7 +2539,7 @@ static BOOL IsBusyStream(s32 chan) {
     s8 queueSize;
     u8 linkNumber;
 
-    table = lbl_8038F4F0;
+    table = gWPADCBs;
     pc.u = (u32)table[chan];
     p = pc.p;
     enabled = OSDisableInterrupts();
@@ -2598,7 +2598,7 @@ static BOOL IsBusyStream(s32 chan) {
 #pragma opt_propagation reset
 /* Return whether stream data can be sent to the controller on `chan` (connected, handshake complete, and stream not busy). */
 BOOL WPADCanSendStreamData(s32 chan) {
-    WPADCB* cb = lbl_8038F4F0[chan];
+    WPADCB* cb = gWPADCBs[chan];
     BOOL enabled;
     BOOL handshakeFinished;
     s32 status;
@@ -3324,7 +3324,7 @@ extern void wudSetHidRecvCallback(void*);
 extern void wudShutdown(void);
 
 // WPADCB pointer table
-extern WPADCB* lbl_8038F4F0[WPAD_MAX_CONTROLLERS];
+extern WPADCB* gWPADCBs[WPAD_MAX_CONTROLLERS];
 extern WPADCB* _wpdcb[WPAD_MAX_CONTROLLERS];
 
 // Global flags
@@ -3437,7 +3437,7 @@ u8 fn_80062458(void) {
 #pragma opt_propagation off
 s32 WPADiSendGameInfoReport(s32 chan, WPADGameInfo *pCommand)
 {
-#define s_wpadControlBlocks lbl_8038F4F0
+#define s_wpadControlBlocks gWPADCBs
 #define s_wpadTimeout lbl_8055DC1A
   s32 status;
   s32 controlOffset = chan * 4;
@@ -3595,7 +3595,7 @@ void WPADiInit(void) {
         _dev_handle_index[devIdx] = WUD_DEV_HANDLE_INVALID;
     }
 
-    DBPrintf_80068D68(wpd_init_msg);
+    WPADDbgPrint(wpd_init_msg);
 
     wpadCbBytes = (u8*)&_wpd[0];
     wpadCbPtr = (u8*)&_wpdcb[0];
@@ -3711,7 +3711,7 @@ void fn_8005EE74(WUDSyncDeviceCallback pCallback) { WUDSetSyncSimpleCallback(pCa
 /* Get the HID device handle for the specified channel (interrupt-protected). */
 u8 WPADGetDeviceHandle(s32 chan)
 {
-    WPADCB* controlBlock = lbl_8038F4F0[chan];
+    WPADCB* controlBlock = gWPADCBs[chan];
     BOOL interruptsDisabled = OSDisableInterrupts();
     u8 deviceHandle = controlBlock->devHandle;
     OSRestoreInterrupts(interruptsDisabled);
@@ -3725,7 +3725,7 @@ void fn_8005EEC4(s32 chan, s32 result) {
     u32 w;
     u16 ch;
     u32 v;
-    WPADCB *cb = lbl_8038F4F0[chan];
+    WPADCB *cb = gWPADCBs[chan];
     u8 *queue = (u8 *)cb + 0x160;
     u8 buf[0x68] ALIGN(8);
     s8 diff;
@@ -3784,7 +3784,7 @@ void fn_8005EEC4(s32 chan, s32 result) {
  * with this same callback on it, so WPAD keeps trying until the Wii Remote
  * answers.  Every other result is ignored. */
 /* On a transfer error, requeue the first game-info block read with this same callback so WPAD retries until the Remote answers. */ void WPADiGameInfoReadRetry(s32 chan, s32 result) {
-    WPADCB *cb = lbl_8038F4F0[chan];
+    WPADCB *cb = gWPADCBs[chan];
     WPADCommandQueue *queue = &cb->stdCmdQueue;
     /* the WPADCommand built here (at buf + 8) and the copy of it that the
      * inlined WPADiPushCommand inserts (at buf + 0x38); the ring's front and
@@ -3849,7 +3849,7 @@ void fn_8005EEC4(s32 chan, s32 result) {
  * transfer error, queue the very same read of the second game-info block
  * again, with this same callback on it.  Every other result is ignored. */
 /* WPAD game-info read completion callback: on a transfer error, re-queues the same game-info block read (with itself as callback) on the controller's standard command ring; all other results are ignored. */ void WPADiRetryGameInfoRead(s32 chan, s32 result) {
-    WPADCB *cb = lbl_8038F4F0[chan];
+    WPADCB *cb = gWPADCBs[chan];
     WPADCommandQueue *queue = &cb->stdCmdQueue;
     /* the WPADCommand built here (at buf + 8) and the copy of it that the
      * inlined WPADiPushCommand inserts (at buf + 0x38); the ring's front and
@@ -3938,7 +3938,7 @@ void fn_8005F3E8(s32 chan, s32 arg1) {
     BOOL queueEnabled;
     u16 len;
 
-    cb = lbl_8038F4F0[chan];
+    cb = gWPADCBs[chan];
     if (arg1 == -1) {
         return;
     }
@@ -3951,7 +3951,7 @@ void fn_8005F3E8(s32 chan, s32 arg1) {
     len = (arg1 == 0) ? 0x14 : 0x2a;
     addr = (arg1 == 0) ? 0x176c : 0;
 
-    DBPrintf_80068D68(lbl_80312164, (cb->UNK_0x820 != 0) ? "2.0" : lbl_8031219C);
+    WPADDbgPrint(lbl_80312164, (cb->UNK_0x820 != 0) ? "2.0" : lbl_8031219C);
 
     WPADiSendSetDataFormatReport(&cb->stdCmdQueue, 0, NULL);
 
@@ -4250,9 +4250,9 @@ s32 fn_8005FBCC(u8 devHandle) {
     s32 wrapMask;
 
     if (open) {
-        DBPrintf_80068D68(msgBase + 0xCC);
+        WPADDbgPrint(msgBase + 0xCC);
         chan = fn_8005FBCC(devHandle);
-        cb = lbl_8038F4F0[chan];
+        cb = gWPADCBs[chan];
         lbl_80390500[devHandle] = chan;
         WPADiResetChannel_8005E8E0(chan);
         cb->extDevHandle = devHandle;
@@ -4305,11 +4305,11 @@ s32 fn_8005FBCC(u8 devHandle) {
         }
         fn_8005B00C();
     } else {
-        DBPrintf_80068D68(msgBase + 0xE4);
+        WPADDbgPrint(msgBase + 0xE4);
         chan = lbl_80390500[devHandle];
         lbl_80390500[devHandle] = WUD_DEV_HANDLE_INVALID;
         if (chan != WUD_DEV_HANDLE_INVALID) {
-            cb = lbl_8038F4F0[chan];
+            cb = gWPADCBs[chan];
             cb->readStatus = WPAD_ERR_NO_CONTROLLER;
             if (cb->readCB != NULL) {
                 cb->readCB(chan, WPAD_ERR_NO_CONTROLLER);
@@ -4358,7 +4358,7 @@ s32 fn_8005FBCC(u8 devHandle) {
                     }
                 }
             } while (hasCommand);
-            DBPrintf_80068D68(msgBase + 0x100);
+            WPADDbgPrint(msgBase + 0x100);
             if (cb->autoSamplingBuf != NULL) {
                 WPADSetAutoSamplingBuf(chan, cb->autoSamplingBuf, cb->autoSamplingSize);
             }
@@ -4368,7 +4368,7 @@ s32 fn_8005FBCC(u8 devHandle) {
                 (*(WPADCallback*)((u8*)cb + 0x7E4))(chan, WPAD_ERR_NO_CONTROLLER);
             }
         } else {
-            DBPrintf_80068D68(msgBase + 0x118);
+            WPADDbgPrint(msgBase + 0x118);
         }
     }
 }
@@ -4382,7 +4382,7 @@ void fn_8006022C(s32 chan)
 
     memset(lbl_80393058 + (chan + 10) * 0x46 + 1, 0, 0x46);
     lbl_8055DC11 = TRUE;
-    cb = lbl_8038F4F0[chan];
+    cb = gWPADCBs[chan];
     intrEnabled = OSDisableInterrupts();
     status = *(s32*)((u8*)cb + 0x7FC);
     OSRestoreInterrupts(intrEnabled);
@@ -4484,14 +4484,14 @@ void* fn_80060784(void) {
 /* Returns the data format for the given WPAD channel (field at +0x7F0), clamping -1 to 0. */
 u32 fn_800609E0(s32 chan) {
     BOOL enabled = OSDisableInterrupts();
-    u32 val = *(u32*)((u8*)lbl_8038F4F0[chan] + 0x7F0);
+    u32 val = *(u32*)((u8*)gWPADCBs[chan] + 0x7F0);
     OSRestoreInterrupts(enabled);
     return (val == (u32)-1) ? 0 : val;
 }
 
 /* Returns the connection state for the given WPAD channel (field at +0x77C). */
 u32 fn_80060C7C(s32 chan) {
-#define s_wpadControlBlocks lbl_8038F4F0
+#define s_wpadControlBlocks gWPADCBs
     WPADCB* controlBlock = s_wpadControlBlocks[chan];
     BOOL interrupts = OSDisableInterrupts();
     u32 connected = *(u32*)((u8*)controlBlock + 0x77C);
@@ -4774,7 +4774,7 @@ s32 fn_80060CC0(s32 chan, u32 command, WPADCallback pCallback) {
     config[4] = lbl_80560CC4;
     config[5] = lbl_80560CC5;
     config[6] = lbl_80560CC6;
-    cb.p = (u8*)lbl_8038F4F0[chan];
+    cb.p = (u8*)gWPADCBs[chan];
     enabled = OSDisableInterrupts();
     cb.spkEnable = *(s32*)(cb.p + 0x77C);
     status = *(s32*)(cb.p + 0x7FC);
@@ -4891,7 +4891,7 @@ void fn_80062088(s32 volume) {
 #pragma opt_propagation off
 /* Builds and enqueues a speaker stream data report for a WPAD channel, returning the appropriate WPAD error on failure. */ s32 WPADiSendSpeakerStreamData(s32 chan, void* data, u16 length) {
     /* Build and enqueue a speaker stream data report for a WPAD channel. Returns WPAD_ERR_OK on success, WPAD_ERR_NO_CONTROLLER when disconnected, or WPAD_ERR_COMMUNICATION_ERROR when busy, not handshaked, or the command queue is full. */
-    WPADCB* wpadCb = lbl_8038F4F0[chan];
+    WPADCB* wpadCb = gWPADCBs[chan];
     s32 enabled, queueEnabled, devStatus, isHandshaked;
     s32 enqueued;
     s32 queueFront;
@@ -4948,7 +4948,7 @@ void fn_80062088(s32 volume) {
 #pragma pop
 /* Return the DPD-enabled state for the given WPAD channel. */
 u32 fn_80062460(s32 chan) {
-    WPADCB *cb = lbl_8038F4F0[chan];
+    WPADCB *cb = gWPADCBs[chan];
     BOOL enabled = OSDisableInterrupts();
     u32 dpdEnabled = *(u32 *)((u8 *)cb + 0x778);
     OSRestoreInterrupts(enabled);
@@ -4965,7 +4965,7 @@ s32 fn_800624A4(s32 chan, s32 arg1, WPADCallback arg2) {
     register WPADCallback callback asm("r28") = arg2;
     register u32 value778 asm("r27");
     register s32 status asm("r25");
-    register WPADCB* p asm("r29") = lbl_8038F4F0[channel];
+    register WPADCB* p asm("r29") = gWPADCBs[channel];
     register u32 arg asm("r30") = arg1;
     BOOL outerEnabled;
     BOOL enabled;
@@ -5489,7 +5489,7 @@ extern const char lbl_803122F4[];
     len = command->dataLength;
     pCmdData = command->dataBuf;
     enabled = OSDisableInterrupts();
-    controlBlock = (u8*)lbl_8038F4F0[chan];
+    controlBlock = (u8*)gWPADCBs[chan];
     devHandle = *(s8*)(controlBlock + 0x803);
     commStatus = *(s32*)(controlBlock + 0x7fc);
     if (devHandle < 0) {
@@ -5545,7 +5545,7 @@ extern const char lbl_803122F4[];
     OSRestoreInterrupts(enabled);
 
 send:
-    DBPrintf_80068D68(lbl_803122F4, devHandle, reportID);
+    WPADDbgPrint(lbl_803122F4, devHandle, reportID);
     pBuffer = GKI_getbuf((u8)(len + 18));
     pBuffer->len = (u8)(len + 1);
     pBuffer->offset = 10;
@@ -5827,8 +5827,8 @@ void WPADiClearQueue_80063BD4(WPADCommandQueue* pQueue) {
 
 void getDevConfig(s32 chan, s32 result, WPADStatus* status, u8* data)
 {
-    const char* messages = (const char*)lbl_80312338;
-    u8* p = (u8*)lbl_8038F4F0[chan];
+    const char* messages = (const char*)sWPADReportHandlers;
+    u8* p = (u8*)gWPADCBs[chan];
     u16 valueCC8 = lbl_80560CC8;
     u16 valueCCA = lbl_80560CCA;
     u16 valueCCC = lbl_80560CCC;
@@ -5876,7 +5876,7 @@ void getDevConfig(s32 chan, s32 result, WPADStatus* status, u8* data)
                     sum += config[i];
                 }
                 if ((u8)(sum + 0x55) == config[offset + 10]) {
-                    DBPrintf_80068D68(messages + 0x98);
+                    WPADDbgPrint(messages + 0x98);
                     status->obj[0].x = (s16)(u16)data[offset + 0] | ((data[offset + 2] & 48) << 4);
                     status->obj[0].y = 0x2FF - (s16)((s16)(u16)data[offset + 1] | ((data[offset + 2] & 192) << 2));
                     status->obj[0].size = *(u16*)(p + 0x804);
@@ -5895,10 +5895,10 @@ void getDevConfig(s32 chan, s32 result, WPADStatus* status, u8* data)
                     status->obj[3].traceId = 3;
                     break;
                 }
-                DBPrintf_80068D68(messages + 0xB0);
+                WPADDbgPrint(messages + 0xB0);
             }
         } else {
-            DBPrintf_80068D68(messages + 0xC8);
+            WPADDbgPrint(messages + 0xC8);
         }
         for (attempt = 0; attempt < 2; attempt++) {
             offset = attempt * 10;
@@ -5910,7 +5910,7 @@ void getDevConfig(s32 chan, s32 result, WPADStatus* status, u8* data)
                 sum += config[i];
             }
             if ((u8)(sum + 0x55) == config[offset + 9]) {
-                DBPrintf_80068D68(messages + 0x10C);
+                WPADDbgPrint(messages + 0x10C);
                 *(s16*)(p + 0x7b4) = (config[offset + 0] << 2) | ((config[offset + 3] >> 4) & 3);
                 *(s16*)(p + 0x7b6) = (config[offset + 1] << 2) | ((config[offset + 3] >> 2) & 3);
                 *(s16*)(p + 0x7b8) = (config[offset + 2] << 2) | ((config[offset + 3] >> 0) & 3);
@@ -5921,11 +5921,11 @@ void getDevConfig(s32 chan, s32 result, WPADStatus* status, u8* data)
                 p[0x7C0] = config[offset + 8] & 0x80;
                 break;
             }
-            DBPrintf_80068D68(messages + 0x118);
+            WPADDbgPrint(messages + 0x118);
         }
-        DBPrintf_80068D68(messages + 0x128, *(s16*)(p + 0x7B4), *(s16*)(p + 0x7B6), *(s16*)(p + 0x7B8));
-        DBPrintf_80068D68(messages + 0x150, *(s16*)(p + 0x7BA), *(s16*)(p + 0x7BC), *(s16*)(p + 0x7BE));
-        DBPrintf_80068D68(messages + 0x178, p[0x7C1], p[0x7C0]);
+        WPADDbgPrint(messages + 0x128, *(s16*)(p + 0x7B4), *(s16*)(p + 0x7B6), *(s16*)(p + 0x7B8));
+        WPADDbgPrint(messages + 0x150, *(s16*)(p + 0x7BA), *(s16*)(p + 0x7BC), *(s16*)(p + 0x7BE));
+        WPADDbgPrint(messages + 0x178, p[0x7C1], p[0x7C0]);
     }
 }
 
@@ -5934,8 +5934,8 @@ void getDevConfig(s32 chan, s32 result, WPADStatus* status, u8* data)
    accelerometer calibration in the channel's extension config. On failure the
    channel is marked as an unsupported extension. */
 void parseExtConfig(s32 chan, s32 result) {
-    const char* debugStrings = (const char*)lbl_80312338;
-    WPADCB* cb = lbl_8038F4F0[chan];
+    const char* debugStrings = (const char*)sWPADReportHandlers;
+    WPADCB* cb = gWPADCBs[chan];
     WPADExtConfig* ext = (WPADExtConfig*)((u8*)cb + 0x7C2);
     u8* configData = (u8*)cb->samplingBufSize;
     s32 validOffset = -1;
@@ -5960,7 +5960,7 @@ void parseExtConfig(s32 chan, s32 result) {
         switch (cb->UNK_0x801) {
         case WPAD_DEV_FREESTYLE:
             if (validOffset < 0) {
-                DBPrintf_80068D68(debugStrings + 0x194);
+                WPADDbgPrint(debugStrings + 0x194);
                 ext->fs.accX0g = 0x200;
                 ext->fs.accY0g = 0x200;
                 ext->fs.accZ0g = 0x200;
@@ -5982,10 +5982,10 @@ void parseExtConfig(s32 chan, s32 result) {
                 ext->fs.stickYMax = (s8)p[11];
                 ext->fs.stickYMin = (s8)p[12];
                 ext->fs.stickYCenter = (s8)p[13];
-                DBPrintf_80068D68(debugStrings + 0x1a8, ext->fs.accX0g, ext->fs.accY0g, ext->fs.accZ0g);
-                DBPrintf_80068D68(debugStrings + 0x1d8, ext->fs.accX1g, ext->fs.accY1g, ext->fs.accZ1g);
-                DBPrintf_80068D68(debugStrings + 0x208, ext->fs.stickXCenter, ext->fs.stickXMax, ext->fs.stickXMin);
-                DBPrintf_80068D68(debugStrings + 0x230, ext->fs.stickYCenter, ext->fs.stickYMax, ext->fs.stickYMin);
+                WPADDbgPrint(debugStrings + 0x1a8, ext->fs.accX0g, ext->fs.accY0g, ext->fs.accZ0g);
+                WPADDbgPrint(debugStrings + 0x1d8, ext->fs.accX1g, ext->fs.accY1g, ext->fs.accZ1g);
+                WPADDbgPrint(debugStrings + 0x208, ext->fs.stickXCenter, ext->fs.stickXMax, ext->fs.stickXMin);
+                WPADDbgPrint(debugStrings + 0x230, ext->fs.stickYCenter, ext->fs.stickYMax, ext->fs.stickYMin);
             }
             break;
         case WPAD_DEV_CLASSIC: {
@@ -6004,11 +6004,11 @@ void parseExtConfig(s32 chan, s32 result) {
             ext->cl.rStickYCenter = (s8)p[11];
             ext->cl.triggerLZero = p[12];
             ext->cl.triggerRZero = p[13];
-            DBPrintf_80068D68(debugStrings + 0x258, ext->cl.lStickXCenter, ext->cl.lStickXMax, ext->cl.lStickXMin);
-            DBPrintf_80068D68(debugStrings + 0x280, ext->cl.lStickYCenter, ext->cl.lStickYMax, ext->cl.lStickYMin);
-            DBPrintf_80068D68(debugStrings + 0x2a8, ext->cl.rStickXCenter, ext->cl.rStickXMax, ext->cl.rStickXMin);
-            DBPrintf_80068D68(debugStrings + 0x2d0, ext->cl.rStickYCenter, ext->cl.rStickYMax, ext->cl.rStickYMin);
-            DBPrintf_80068D68(debugStrings + 0x2f8, ext->cl.triggerLZero, ext->cl.triggerRZero);
+            WPADDbgPrint(debugStrings + 0x258, ext->cl.lStickXCenter, ext->cl.lStickXMax, ext->cl.lStickXMin);
+            WPADDbgPrint(debugStrings + 0x280, ext->cl.lStickYCenter, ext->cl.lStickYMax, ext->cl.lStickYMin);
+            WPADDbgPrint(debugStrings + 0x2a8, ext->cl.rStickXCenter, ext->cl.rStickXMax, ext->cl.rStickXMin);
+            WPADDbgPrint(debugStrings + 0x2d0, ext->cl.rStickYCenter, ext->cl.rStickYMax, ext->cl.rStickYMin);
+            WPADDbgPrint(debugStrings + 0x2f8, ext->cl.triggerLZero, ext->cl.triggerRZero);
             break;
         }
         default:
@@ -6027,7 +6027,7 @@ void parseExtConfig(s32 chan, s32 result) {
  * 1 -> 2, other -> 0xFB), and a type of 2 is rejected unless the mode is 1..3.
  * On read failure the type is marked invalid and the mode cleared. */
 void fn_80064740(s32 chan, s32 result) {
-    WPADCB* cb = lbl_8038F4F0[chan];
+    WPADCB* cb = gWPADCBs[chan];
     u8* data = (u8*)cb->samplingBufSize;
     if (result == 0) {
         WPADiDecode(chan, data, 2, 0xfe);
@@ -6048,8 +6048,8 @@ void fn_80064740(s32 chan, s32 result) {
                 cb->UNK_0x801 = 0xfc;
             }
         }
-        DBPrintf_80068D68(lbl_80312648, cb->UNK_0x801);
-        DBPrintf_80068D68(lbl_80312654, cb->UNK_0x802);
+        WPADDbgPrint(lbl_80312648, cb->UNK_0x801);
+        WPADDbgPrint(lbl_80312654, cb->UNK_0x802);
     } else {
         cb->UNK_0x801 = 0xfc;
         cb->UNK_0x802 = 0;
@@ -6062,7 +6062,7 @@ void fn_80064740(s32 chan, s32 result) {
  * control block and mark the result slot at (u8)resultSlot*4 + 0x38 with 0 on
  * success or -4 (checksum failure).  No-op when sd is nonzero. */
 void getGameInfo(s32 chan, s32 sd, s32 resultSlot) {
-    WPADCB* cb = lbl_8038F4F0[chan];
+    WPADCB* cb = gWPADCBs[chan];
     u8* src = (u8*)cb->samplingBufSize;
     s32 i;
     u8 sum = 0;
@@ -6088,7 +6088,7 @@ s32 WPADiHIDParser(u8 port, u8* p_rpt) {
 
     if (p_rpt[0] >= 0x20 && p_rpt[0] <= 0x3F) {
         enabled = OSDisableInterrupts();
-        lbl_80312338[p_rpt[0] - 0x20](port, p_rpt);
+        sWPADReportHandlers[p_rpt[0] - 0x20](port, p_rpt);
         OSRestoreInterrupts(enabled);
         WPADiExcludeButton(port);
         WPADiAutoSamplingCopyOut(port);
@@ -6104,7 +6104,7 @@ s32 WPADiHIDParser(u8 port, u8* p_rpt) {
  * controller's extension-kind byte (0xfd = detached, 0xfc = attached) before notifying
  * the callback held at +0x7E0.  A reply value of zero is ignored. */
 void fn_80064A80(s32 chan, s32 extResult) {
-    WPADCB* cb = lbl_8038F4F0[chan];
+    WPADCB* cb = gWPADCBs[chan];
     if (extResult != 0) {
         u8 extKind;
         WPADiClearQueue_80063BD4(&cb->extCmdQueue);
@@ -6124,7 +6124,7 @@ void fn_80064A80(s32 chan, s32 extResult) {
 #pragma opt_propagation reset
 // fn_80064B1C: WPAD data processing
 void fn_80064B1C(s32 chan, void* data) {
-    register const char* strBase asm("r31") = (const char*)lbl_80312338;
+    register const char* strBase asm("r31") = (const char*)sWPADReportHandlers;
     register s32 channel asm("r26") = chan;
     register void* report asm("r27") = data;
     register u8* p asm("r29");
@@ -6137,9 +6137,9 @@ void fn_80064B1C(s32 chan, void* data) {
     s32 oldReport;
     u32 v;
     s32 signBit;
-    DBPrintf_80068D68(strBase + 0x328);
+    WPADDbgPrint(strBase + 0x328);
     enabled = OSDisableInterrupts();
-    p = (u8*)lbl_8038F4F0[(u8)channel];
+    p = (u8*)gWPADCBs[(u8)channel];
     old = *(s32*)(p + 0x81C);
     if (old == 0) {
         OSRestoreInterrupts(enabled);
@@ -6166,7 +6166,7 @@ void fn_80064B1C(s32 chan, void* data) {
     else p[0x78C] = 0;
     if (*(s32*)(p + 0x780) != 0) {
         if (oldReport == 0) {
-            DBPrintf_80068D68(strBase + 0x33c);
+            WPADDbgPrint(strBase + 0x33c);
             q = (WPADCommandQueue*)(p + 0x5ec);
             cbk = *(WPADCallback*)(p + 0x7e0);
             WPADiSendSetDataFormatReport(q, *(s32*)(p + 0x7f8), (void*)0);
@@ -6182,7 +6182,7 @@ void fn_80064B1C(s32 chan, void* data) {
             p[0x802] = 0;
             if (cbk != ((void*)0)) cbk(channel, 0xff);
         } else {
-            DBPrintf_80068D68(strBase + 0x354);
+            WPADDbgPrint(strBase + 0x354);
         }
     } else {
         p[0x801] = 0;
@@ -6193,7 +6193,7 @@ void fn_80064B1C(s32 chan, void* data) {
             cbk = *(WPADCallback*)(p + 0x7e0);
             if (cbk != ((void*)0)) cbk(channel, 0);
         } else {
-            DBPrintf_80068D68(strBase + 0x36c);
+            WPADDbgPrint(strBase + 0x36c);
         }
     }
     if (*(void**)(p + 0x790) != ((void*)0)) {
@@ -6214,7 +6214,7 @@ void fn_80064B1C(s32 chan, void* data) {
 // fn_80064F64: WPAD data processing
 void fn_80064F64(s32 chan, void *data)
 {
-  const char *strBase = (const char *) lbl_80312338;
+  const char *strBase = (const char *) sWPADReportHandlers;
   register WPADCB *pCB asm("r29");
   register u32 offset asm("r5");
   register u8 type asm("r4");
@@ -6229,7 +6229,7 @@ void fn_80064F64(s32 chan, void *data)
   u8 dataLen;
   s32 pos;
   enabled = OSDisableInterrupts();
-  pCB = lbl_8038F4F0[(u8) chan];
+  pCB = gWPADCBs[(u8) chan];
   pBuf = (((volatile u8 *) pCB) - (-((*((u8 *) (((u8 *) pCB) + 0x806))) * 0x60))) + 0xA0;
   for (offset = 0; offset < 96; offset++)
   {
@@ -6244,7 +6244,7 @@ void fn_80064F64(s32 chan, void *data)
   rptLen = ((u16) p[5]) | ((((((((((((u16) p[4]) << 8) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF);
   if ((p[3] & 0x0F) != 0)
   {
-    DBPrintf_80068D68(strBase + 0x384);
+    WPADDbgPrint(strBase + 0x384);
     *((s32 *) (((u8 *) pCB) + 0x8BC)) = -1;
     callback = *((WPADCallback *) (((u8 *) pCB) + 0x7DC));
     if (callback)
@@ -6263,8 +6263,8 @@ void fn_80064F64(s32 chan, void *data)
     memcpy((*((u8 **) (((u8 *) pCB) + 0x8B4))) + pos, p + 6, dataLen);
     if ((cb_8B8 + (*((u16 *) (((u8 *) pCB) + 0x8C0)))) == (((u16) rptLen) + dataLen))
     {
-      DBPrintf_80068D68(strBase + 0x39C, *((s32 *) (((u8 *) pCB) + 0x8B8)));
-      DBPrintf_80068D68(strBase + 0x3B0, *((u16 *) (((u8 *) pCB) + 0x8C0)));
+      WPADDbgPrint(strBase + 0x39C, *((s32 *) (((u8 *) pCB) + 0x8B8)));
+      WPADDbgPrint(strBase + 0x3B0, *((u16 *) (((u8 *) pCB) + 0x8C0)));
     }
     cb_8B8 = *((s32 *) (((u8 *) pCB) + 0x8B8));
     sd = ((*((s32 *) (((u8 *) pCB) + 0x8BC))) < 0) ? (-3) : (0);
@@ -6304,7 +6304,7 @@ void fn_80064F64(s32 chan, void *data)
   }
   else
   {
-    DBPrintf_80068D68(strBase + 0x3C0);
+    WPADDbgPrint(strBase + 0x3C0);
   }
   *((s8 *) (pBuf + 0x29)) = -2;
   pBuf[0x28] = *(((u8 *) pCB) + 0x801);
@@ -6329,7 +6329,7 @@ void WPADiDecodeStatus(s32 chan, WPADStatus* pReport)
     u8* report = (u8*)pReport;
 
     irqState = OSDisableInterrupts();
-    controlBlock = lbl_8038F4F0[(u8)chan];
+    controlBlock = gWPADCBs[(u8)chan];
     outBuf = (volatile u8*)controlBlock->rxBufs[controlBlock->rxBufSel];
     for (i = 0; i < RX_BUFFER_SIZE; i++) {
         outBuf[i] = 0;
@@ -6383,7 +6383,7 @@ void WPADiDecodeAccStatus(s32 chan, WPADStatusEx* pReport)
     CBView* cb;
     WPADStatusEx* pStatus;
 
-    pCB = lbl_8038F4F0[(u8)chan];
+    pCB = gWPADCBs[(u8)chan];
     cb = (CBView*)pCB;
     /* Decode into the buffer the application is not reading, then publish it. */
     pBuf = (volatile u8*)pCB->rxBufs[cb->rxBufIndex];
@@ -6459,7 +6459,7 @@ void fn_80065934(s32 chan, u8* data)
     s32 irqState;
 
     irqState = OSDisableInterrupts();
-    cb = (CBView*)lbl_8038F4F0[(u8)chan];
+    cb = (CBView*)gWPADCBs[(u8)chan];
     buf = (volatile s8*)cb->rxBufs[cb->rxBufIndex];
     for (offset = 0; offset < 96; offset++) {
         buf[offset] = 0;
@@ -6621,7 +6621,7 @@ void decodeCoreAccDpdReport(s32 chan, u8* data)
      * the object size. */
     u8* report = data;
 
-    pCB = lbl_8038F4F0[(u8)chan];
+    pCB = gWPADCBs[(u8)chan];
     cb = (CBView*)pCB;
     /* Decode into the buffer the application is not reading, then publish it. */
     pBuf = (volatile u8*)pCB->rxBufs[cb->rxBufIndex];
@@ -6742,7 +6742,7 @@ void fn_80066634(s32 chan, u8 *data)
   s16 v;
   s32 bits;
   s32 enabled;
-  cb = (CBView *) lbl_8038F4F0[(u8) chan];
+  cb = (CBView *) gWPADCBs[(u8) chan];
   buf = (volatile s8 *) cb->rxBufs[cb->rxBufIndex];
   for (offset = 0; offset < 96; offset++)
   {
@@ -7014,7 +7014,7 @@ void fn_80066EB0(s32 arg0, u8 *arg1) {
     u8 *temp_r4_3;
     s16 sensorHi;
 
-    temp_r31 = lbl_8038F4F0[(u8)channel];
+    temp_r31 = gWPADCBs[(u8)channel];
     temp_r5 = (u8*)temp_r31 + ((*(u8 *)((s8*)(temp_r31) + (0x806))) * 0x60);
     temp_r30 = (volatile s8*)(temp_r5 + 0xA0);
     for (offset = 0; offset < 96; offset++) {
@@ -7253,7 +7253,7 @@ void fn_800678DC(s32 chan, u8 *data)
     BOOL irqState;
     u8 *report = data;
 
-    pCB = lbl_8038F4F0[(u8)chan];
+    pCB = gWPADCBs[(u8)chan];
     cb = (CBView *)pCB;
     pBuf = (volatile u8 *)pCB->rxBufs[cb->rxBufIndex];
     if (lbl_8055DC20[chan] == 0 && lbl_8055DC24[chan] == 0) {
@@ -7361,7 +7361,7 @@ void fn_80067ECC(s32 chan, u8 *data)
     BOOL irqState;
     u8 *report = data;
 
-    pCB = lbl_8038F4F0[(u8)chan];
+    pCB = gWPADCBs[(u8)chan];
     cb = (CBView *)pCB;
     pBuf = (volatile u8 *)pCB->rxBufs[cb->rxBufIndex];
     if (lbl_8055DC20[chan] == 0 && lbl_8055DC24[chan] == 0) {
@@ -7445,7 +7445,7 @@ void fn_800684CC(void) {
 }
 
 void fn_800684D0(s32 chan) {
-    u8 *cb = (u8 *)lbl_8038F4F0[chan];
+    u8 *cb = (u8 *)gWPADCBs[chan];
     u8 s[10];
     u8 o[8];
     u8 q[8];
@@ -7543,7 +7543,7 @@ void fn_800684D0(s32 chan) {
 
 void WPADiDecode(s32 chan, u8 *data, WPAD_DECODE_LEN_T len, s32 seed)
 {
-  WPADCB *cb = lbl_8038F4F0[chan];
+  WPADCB *cb = gWPADCBs[chan];
   u8 *base = (u8 *) cb;
   u16 i;
   for (i = 0; i < len; i++)
@@ -7565,10 +7565,10 @@ u8 _WUDGetLinkNumber(void) { return 0; }
 /* WPAD ack handler for input report 0x22: clear the next RX buffer, store the
  * report status word, the acknowledged report id and the error code, then complete the
  * pending read callback with the resulting status and flip the RX buffer selector. */
-void WPADiHandleAckReport(u8 chan, u8* pReport)
+/* Handle a 0x22 ack report: complete the channel's pending read with the acked result, or flag a transfer/communication error in the active RX buffer. */ void WPADiHandleAckReport(u8 chan, u8* pReport)
 {
-#define s_wpadControlBlocks lbl_8038F4F0
-    const char* msgBase = (const char*)lbl_80312338;
+#define s_wpadControlBlocks gWPADCBs
+    const char* msgBase = (const char*)sWPADReportHandlers;
     WPADCB* pCB;
     BOOL intr;
     volatile u8* pRxBuf;
@@ -7578,7 +7578,7 @@ void WPADiHandleAckReport(u8 chan, u8* pReport)
     s32 status;
 
     intr = OSDisableInterrupts();
-    DBPrintf_80068D68(msgBase + 0x3E0);
+    WPADDbgPrint(msgBase + 0x3E0);
     pCB = s_wpadControlBlocks[(u8)chan];
     pRxBuf = (volatile u8*)pCB->rxBufs[pCB->rxBufSel];
     for (offset = 0; offset < 96; offset++) {            // RX_BUFFER_SIZE
@@ -7587,12 +7587,12 @@ void WPADiHandleAckReport(u8 chan, u8* pReport)
     *(u16*)pRxBuf = ((u16)pReport[1] | ((u16)pReport[2] << 8)) & 0x9F1F;
     ackedRptId = pReport[RPT22_ACKED_RPT_ID];
     errCode = pReport[RPT22_ERR_CODE];
-    DBPrintf_80068D68(msgBase + 0x3F0, ackedRptId, errCode);
+    WPADDbgPrint(msgBase + 0x3F0, ackedRptId, errCode);
     status = (errCode == 0) ? 0 : -3;                    // WPAD_ERR_OK : WPAD_ERR_TRANSFER
     ((volatile s8*)pRxBuf)[0x29] = WPAD_ERR_COMMUNICATION_ERROR;   // WPADStatus::err
     pRxBuf[0x28] = pCB->UNK_0x801;                       // WPADStatus::dev: the extension kind
     if (errCode) {
-        DBPrintf_80068D68(msgBase + 0x41C, ackedRptId, errCode);
+        WPADDbgPrint(msgBase + 0x41C, ackedRptId, errCode);
     }
     if (*(u8*)((u8*)pCB + 0x8C7) == ackedRptId) {        // the report id this read asked for
         WPADCallback callback = pCB->readCB;
@@ -7602,7 +7602,7 @@ void WPADiHandleAckReport(u8 chan, u8* pReport)
         }
         pCB->readStatus = 0;
     } else {
-        DBPrintf_80068D68(msgBase + 0x44C);
+        WPADDbgPrint(msgBase + 0x44C);
     }
     pCB->rxBufSel = !pCB->rxBufSel;
     OSRestoreInterrupts(intr);
@@ -7634,7 +7634,7 @@ void fn_8005E8C0(OSAlarm* pAlarm, OSContext* pContext)
  */
 /* Reset one WPAD channel control block to its just-connected state: clear read/extension/status/auto-sampling fields and both command queues, mark the handshake pending, stamp the activity timers, and clear the channel's connection-table entry. */ void WPADiResetChannel_8005E8E0(s32 chan)
 {
-    WPADCB* pCB = lbl_8038F4F0[chan];
+    WPADCB* pCB = gWPADCBs[chan];
     u8* p = (u8*)pCB;
     BOOL enabled;
     u8 extKind = WPAD_DEV_NOT_FOUND;
