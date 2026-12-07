@@ -1663,7 +1663,7 @@ check_second:
 #pragma processor 750
 #pragma scheduling on
 #pragma cplusplus on
-extern "C" s32 fn_801B25B0(s32 *arg0, s32 *arg1) {
+extern "C" s32 fn_801B25B0(const s32 *arg0, const s32 *arg1) {
     struct First {
         virtual void v0();
         virtual void v1();
@@ -1674,7 +1674,8 @@ extern "C" s32 fn_801B25B0(s32 *arg0, s32 *arg1) {
         virtual void v1();
         virtual void *get();
     };
-    register s32 index1 = *arg1, index0 = *arg0;
+    register s32 index1 = *arg1;
+    register s32 index0 = *arg0;
     void *base = sDeitySlotTable;
     First *obj0 = (First *)((u8 *)base + (index0 << 7));
     Second *obj1 = (Second *)((u8 *)base + (index1 << 7));
