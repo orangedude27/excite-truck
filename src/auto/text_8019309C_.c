@@ -2405,7 +2405,7 @@ typedef union GroundPoint {
 #define TRUCK_TILT_FROZEN(truck) (*(int *)((char *)(truck) + 0x2620))
 /* How far below the truck's origin its ground contact sits; negative. */
 #define TRUCK_GROUND_DEPTH(truck) (*(float *)((char *)(truck) + 0x11C))
-/* Controller's sprung air value at +0x23C (fn_801941A8 springs it towards a
+/* Controller's sprung air value at +0x23C (smoothSteeringToward springs it towards a
  * target and hands the same value to the truck). */
 #define CTRL_AIR_VALUE(controller) (*(float *)((char *)(controller) + 0x23C))
 
