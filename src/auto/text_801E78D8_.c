@@ -641,12 +641,12 @@ extern "C" void fn_801E8410(void) {
     extern void fn_801E8148(void);
     extern void fn_801E95DC(void);
     extern void fn_801EA404(void *, long);
-    extern void fn_802C87B4(long, long, long, long);
-    extern void fn_802C8638(void *);
+    extern void DrawList_setViewport(long, long, long, long);
+    extern void DrawList_loadMatrix(void *);
     extern void fn_802C2C64(long);
     extern void fn_80203EC0(void);
-    extern void fn_802C7A44(void);
-    extern void fn_802C7A50(void);
+    extern void beginModelBatch(void);
+    extern void submitModelBatch(void);
     extern void fn_802C7AD4(void);
     extern void fn_801FA618(void);
     extern void fn_802BF508(void);
@@ -673,31 +673,30 @@ extern "C" void fn_801E8410(void) {
     register long count;
     unsigned char *base;
     ((void (*)(void))fn_801E837C)();
-    if (fn_801B89F8() != 0) {
-        if (*(void * volatile *)&lbl_8055AF0C != 0) return;
-        zero = 0;
-        a = zero;
-        b = 0;
-        c = sScreenWidth;
-        d = sScreenHeight;
-        count = (long)(*(void * volatile *)&lbl_8055AF0C);
-        count *= 0x38;
-        base = lbl_80487D00 + count;
-        if (((int (*)(long, long, void *, long))fn_801B89F8)(
-                c, zero, lbl_80487D00, count) == 0) {
-            fn_801E88B4(&a, &b, &c, &d,
-                        (long)(*(void * volatile *)&lbl_8055AF0C));
-        }
-        fn_802C87B4(a, b, c, d);
-        fn_802C8638(base);
-        fn_801E8854(-1);
-        fn_802C2C64((long)(*(void * volatile *)&lbl_8055AF0C));
-        fn_801EA404(base, 0);
+    if (fn_801B89F8() != 0 && *(void * volatile *)&lbl_8055AF0C != 0) {
+        return;
     }
+    count = (long)(*(void * volatile *)&lbl_8055AF0C);
+    count *= 0x38;
+    base = lbl_80487D00 + count;
+    zero = 0;
+    a = zero;
+    b = zero;
+    c = sScreenWidth;
+    d = sScreenHeight;
+    if (fn_801B89F8() == 0) {
+        fn_801E88B4(&a, &b, &c, &d,
+                    (long)(*(void * volatile *)&lbl_8055AF0C));
+    }
+    DrawList_setViewport(a, b, c, d);
+    DrawList_loadMatrix(base);
+    fn_801E8854(-1);
+    fn_802C2C64((long)(*(void * volatile *)&lbl_8055AF0C));
+    fn_801EA404(base, 0);
     fn_80203EC0();
-    fn_802C7A44();
+    beginModelBatch();
     ((void (*)(void))fn_801E8148)();
-    fn_802C7A50();
+    submitModelBatch();
     fn_802C7AD4();
     fn_801FA618();
     {
