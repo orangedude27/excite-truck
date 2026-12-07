@@ -783,82 +783,135 @@ void fn_8018CB3C(char *arg0) {
 }
 
 extern float lbl_80561FC8, lbl_80561FCC, lbl_80561FD8, lbl_80561FDC, lbl_80561FE0, lbl_80561FE4, lbl_80561FE8, lbl_8055E460;
-extern float lbl_80561FD0, lbl_80561FD4, lbl_80558DC4;
-#pragma scheduling invalid_target
-void fn_8018DA5C(char *arg0, char *arg1) {
-    char *p = arg0; float *v = (float *)(arg0 + 0xd94); char *out = arg1; int n;
-    float inv=0.2f;
-    float rx, ry, rz;
-    float smooth=0.8f;
-    for (n=0; n < M2C_FIELD(arg0,int*,0x5f8); n++) {
-        rx = M2C_FIELD(p,float*,0xd94) * smooth;
-        ry = M2C_FIELD(p,float*,0xd98) * smooth;
-        rz = M2C_FIELD(p,float*,0xd9c) * smooth;
-        M2C_FIELD(p,float*,0xd94) = rx + M2C_FIELD(p,float*,0x5fc) * inv;
-        M2C_FIELD(p,float*,0xd98) = ry + M2C_FIELD(p,float*,0x600) * inv;
-        M2C_FIELD(p,float*,0xd9c) = rz + M2C_FIELD(p,float*,0x604) * inv;
-        p += 12;
-        M2C_FIELD(out,float*,0x2e0)=v[0]; M2C_FIELD(out,float*,0x2e4)=v[1]; M2C_FIELD(out,float*,0x2e8)=v[2];
-        v+=3; out+=12;
-    }
-    if (M2C_FIELD(arg0,unsigned char*,0x26e0)) {
-        float cached=0.0f;
-        float f = M2C_FIELD(arg0,float*,0x26e8);
-        float bias = 0.2f * M2C_FIELD(arg0,float*,0x26e4);
-        float scale = 0.1f * M2C_FIELD(arg0,float*,0x26ec);
-        float mult;
-        f = f > -0.25f ? f : -0.25f;
-        mult=0.5f*f;
-        out=arg1+12;
-        for (n=1;n<M2C_FIELD(arg0,int*,0x5f8);n++,out+=12) {
-            volatile float x,y,z;
-            float dist,t;
-            char *entry=M2C_FIELD(arg0,char**,0x26c)+n*0x34;
-            float ey=M2C_FIELD(entry,float*,0x24), ez=M2C_FIELD(entry,float*,0x28);
-            dist=(float)fabs(ez);
-            t=dist-0.7f;
-            x=cached+scale*((-0.3f)*(M2C_FIELD(entry,float*,0x20)*t));
-            z=cached+(-0.5f)*ez*scale;
-            y=cached+scale*((-0.3f)*(ey*t));
-            t=3.0f-dist;
-            if (t < cached) t = cached;
-            y += mult*(M2C_FIELD(entry,float*,0x24)*t);
-            t=3.0f-(float)fabs(M2C_FIELD(entry,float*,0x28));
-            if (t < cached) t = cached;
-            x += bias*t;
-            M2C_FIELD(out,float*,0x2e0)=x; M2C_FIELD(out,float*,0x2e4)=y; M2C_FIELD(out,float*,0x2e8)=z;
-        }
-    }
-    M2C_FIELD(arg1,int*,0x29c) |= M2C_FIELD(arg0,int*,0x1e40);
-    M2C_FIELD(arg1,int*,0xa78)=0;
+extern float lbl_80561FD0, lbl_80561FD4;
+__declspec(section ".data") extern float lbl_80558DC4;
+#pragma push
+#pragma scheduling 603
+void fn_8018DA5C(char *arg0, char *arg1)
+{
+  char *p = arg0;
+  float *v = (float *) (arg0 + 0xd94);
+  char *out = arg1;
+  int n;
+  int n_b;
+  float inv = 1.0f - 0.8f;
+  float ry;
+  float mult;
+  float rz;
+  float smooth = 0.8f;
+  for (n_b = 0; n_b < (*((int *) (((char *) arg0) + 0x5f8))); n_b++)
+  {
+    ry = (*((float *) (((char *) p) + 0xd98))) * smooth;
+    rz = (*((float *) (((char *) p) + 0xd9c))) * smooth;
+    *((float *) (((char *) p) + 0xd94)) = ((*((float *) (((char *) p) + 0xd94))) * smooth) + ((*((float *) (((char *) p) + 0x5fc))) * inv);
+    *((float *) (((char *) p) + 0xd98)) = ry + ((*((float *) (((char *) p) + 0x600))) * inv);
+    *((float *) (((char *) p) + 0xd9c)) = rz + ((*((float *) (((char *) p) + 0x604))) * inv);
+    p += 12;
+    *((float *) (((char *) out) + 0x2e0)) = v[0];
+    *((float *) (((char *) out) + 0x2e4)) = v[1];
+    *((float *) (((char *) out) + 0x2e8)) = v[2];
+    v += 3; out += 12;
+  }
+
+  if (*((unsigned char *) (((char *) arg0) + 0x26e0)))
+  {
+    float f = *((float *) (((char *) arg0) + 0x26e8));
+    float bias = 0.2f * (*((float *) (((char *) arg0) + 0x26e4)));
+    float scale = 0.1f * (*((float *) (((char *) arg0) + 0x26ec)));
+    float cached;
+    f = (f > (-0.25f)) ? (f) : (-0.25f);
+    mult = 0.5f * f;
+    cached = 0.0f;
+    out = arg1 + 12;
+    for (n = 1; n < (*((int *) (((char *) arg0) + 0x5f8))); n++, out += 12)
     {
-        float blend=lbl_8055E460, one=1.0f;
-        char *entry=arg0+0x152c;
-        char *table=(char *)lbl_80332840;
-        for (n=0;n<17;n++,entry+=0x80,table+=0x40) {
-            int state;
-            if (!M2C_FIELD(entry,int*,0)) continue;
-            state=M2C_FIELD(entry,int*,0x7c);
-            if (!state || state==1) continue;
-            if (state==3) M2C_FIELD(arg1,int*,0x29c) &= ~(1 << M2C_FIELD(table,int*,8));
-            state=M2C_FIELD(entry,int*,0x7c);
-            if (state==2 || state==4) {
-                int index=M2C_FIELD(arg1,int*,0xa78)++;
-                char *dest=arg1+index*0x34+0xa7c;
-                if ((float)fabs(blend-one) <= lbl_80558DC4) {
-                    *(Matrix8018*)dest = M2C_FIELD(entry,Matrix8018*,0x18);
-                } else {
-                    Matrix8018 tmp;
-                    float *a=(float*)(entry+0x18), *b=(float*)(entry+0x48), *d=tmp.m;
-                    int k;
-                    for(k=0;k<12;k++) d[k]=b[k]+blend*(a[k]-b[k]);
-                    *(Matrix8018*)dest=tmp;
-                }
-                M2C_FIELD(dest,int*,0x30)=1<<M2C_FIELD(table,int*,8);
-            }
-        }
+      Vec_8018 vec;
+      float dist;
+      float t;
+      char *entry = (*((char **) (((char *) arg0) + 0x26c))) + (n * 0x34);
+      float ey = *((float *) (((char *) entry) + 0x24));
+      float ez = *((float *) (((char *) entry) + 0x28));
+      vec.x = cached;
+      dist = (float) fabs(ez);
+      vec.z = cached + (((-0.5f) * ez) * scale);
+      t = dist - 0.7f;
+      vec.x = cached + (scale * ((-0.3f) * ((*((float *) (((char *) entry) + 0x20))) * t)));
+      vec.y = cached + (scale * ((-0.3f) * (ey * t)));
+      t = 3.0f - dist;
+      if (cached > t)
+      {
+        t = cached;
+      }
+      vec.y += mult * ((*((float *) (((char *) ((*((char **) (((char *) arg0) + 0x26c))) + (n * 0x34))) + 0x24))) * t);
+      t = 3.0f - ((float) fabs(*((float *) (((char *) entry) + 0x28))));
+      if (cached > t)
+      {
+        t = cached;
+      }
+      vec.x += bias * t;
+      *((float *) (((char *) out) + 0x2e0)) = vec.x;
+      *((float *) (((char *) out) + 0x2e4)) = vec.y;
+      *((float *) (((char *) out) + 0x2e8)) = vec.z;
     }
+
+  }
+  *((int *) (((char *) arg1) + 0x29c)) |= *((int *) (((char *) arg0) + 0x1e40));
+  *((int *) (((char *) arg1) + 0xa78)) = 0;
+  {
+    typedef struct { float m[9]; } Mtx33_8018;
+    typedef struct { Mtx33_8018 rot; Vec_8018 pos; } Transform8018;
+    float blend = lbl_8055E460;
+    float one = 1.0f;
+    char *entry = arg0 + 0x152c;
+    char *table = (char *) lbl_80332840;
+    for (n = 0; n < 17; n++, entry += 0x80, table += 0x40)
+    {
+      int state;
+      if (!(*((int *) (((char *) entry) + 0))))
+      {
+        continue;
+      }
+      state = *((int *) (((char *) entry) + 0x7c));
+      if ((!state) || (state == 1))
+      {
+        continue;
+      }
+      if (state == 3)
+      {
+        *((int *) (((char *) arg1) + 0x29c)) &= ~(1 << (*((int *) (((char *) table) + 8))));
+      }
+      state = *((int *) (((char *) entry) + 0x7c));
+      if ((state == 2) || (state == 4))
+      {
+        int index = (*((int *) (((char *) arg1) + 0xa78)))++;
+        char *dest = (arg1 + (index * 0x34)) + 0xa7c;
+        if (((float) fabs(blend - one)) <= lbl_80558DC4)
+        {
+          ((Transform8018 *) dest)->rot = ((Transform8018 *) (((char *) entry) + 0x18))->rot;
+          ((Transform8018 *) dest)->pos = ((Transform8018 *) (((char *) entry) + 0x18))->pos;
+        }
+        else
+        {
+          Transform8018 tmp;
+          float *a = (float *) (entry + 0x18);
+          float *b = (float *) (entry + 0x48);
+          float *d = tmp.rot.m;
+          int k;
+          for (k = 0; k < 12; k++)
+          {
+            d[k] = b[k] + (blend * (a[k] - b[k]));
+          }
+
+          ((Transform8018 *) dest)->rot = tmp.rot;
+          ((Transform8018 *) dest)->pos = tmp.pos;
+        }
+        *((int *) (((char *) ((arg1 + (index * 0x34)) + 0xa7c)) + 0x30)) = 1 << (*((int *) (((char *) table) + 8)));
+      }
+    }
+
+  }
 }
+#pragma pop
 extern float PSVECMag(void *);
 extern void PSVECNormalize(float *, float *);
 extern float lbl_80561F74, lbl_80561F88, velocityDamping;
@@ -1775,6 +1828,8 @@ loop_80:
     }
 }
 
+#pragma push
+#pragma scheduling 603
 void fn_8018F2C0(void *arg0, void *arg1) {
     unsigned char *p = (unsigned char *)arg1;
     char *s = (char *)arg1;
@@ -1819,8 +1874,6 @@ void fn_8018F2C0(void *arg0, void *arg1) {
     *(int *)(d + 0x1DA8) = ((unsigned char *)s)[0x2B0]; *(char *)(d + 0x1DA4) = 0;
     *(int *)(d + 0x1E3C) = *(int *)(s + 0x29C);
 }
-
-#pragma pop
 extern float lbl_80561F88;
 extern float lbl_80562038;
 extern float lbl_8056203C;
