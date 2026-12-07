@@ -7947,54 +7947,28 @@ extern "C" s32 fn_800B037C(void *volume, s32 cluster, s32 value) {
     return saved;
 }
 
-extern "C" s32 fn_800B0488(void *arg0, u32 arg1, u32 arg2, void *arg3, s32 arg4)
-{
-  u8 *obj = (u8 *) arg0;
-  u8 *ctx = (u8 *) arg3;
-  u32 bytes = arg1 << 2;
-  u32 value = (*((u32 *) (obj + 0x28))) + (bytes >> obj[0x20]);
-  u16 block = (u16) value;
-  u16 offset = (u16) (bytes & ((*((u16 *) obj)) - 1));
-  s32 result = 0;
-  s32 saved = 0;
-  if ((*((u32 *) (ctx + 0x18))) != block)
-  {
-    u16 i;
-    for (i = 0; i < obj[0x22]; i++)
-    {
-      s32 r = fn_800B5618(arg0, *((void **) (ctx + 8)), (*((u32 *) (ctx + 0x18))) + (i * (*((u32 *) (obj + 0xC)))), 0, *((u16 *) obj));
-      if (r && (!saved))
-      {
-        saved = r;
-      }
+extern "C" s32 fn_800B0488(void *arg0, u32 arg1, u32 arg2, void *arg3, s32 arg4) {
+    u8 *obj = (u8 *)arg0, *ctx = (u8 *)arg3;
+    u32 bytes = arg1 << 2;
+    u32 value = *(u32 *)(obj + 0x28) + (bytes >> obj[0x20]);
+    u16 block = (u16)value;
+    u16 offset = (u16)(bytes & (*(u16 *)obj - 1));
+    s32 result = 0, saved = 0;
+    if (*(u32 *)(ctx + 0x18) != block) {
+        u16 i;
+        for (i = 0; i < obj[0x22]; i++) {
+            s32 r = fn_800B5618(arg0, *(void **)(ctx + 8),
+                *(u32 *)(ctx + 0x18) + i * *(u32 *)(obj + 0xC),
+                0, *(u16 *)obj);
+            if (r && !saved) saved = r;
+        }
+        result = fn_800B5260(arg0, *(void **)(ctx + 8), block, 0, *(u16 *)obj);
+        if (result) return result;
+        *(u32 *)(ctx + 0x18) = block;
     }
-
-    result = fn_800B5260(arg0, *((void **) (ctx + 8)), block, 0, *((u16 *) obj));
-    if (result)
-    {
-      return result;
-    }
-    *((u32 *) (ctx + 0x18)) = block;
-  }
-  u8 *buffer = (u8 *) (*((u32 *) (ctx + 8)));
-  u32 data = *((u32 *) (buffer + offset));
-  u32 upper = __rlwinm(data, 8, 8, 15);
-  u32 lower = __rlwinm(data, 24, 16, 23);
-  upper = __rlwimi(upper, data, 24, (unsigned char) 0, 7);
-  lower = __rlwimi(lower, data, 8, 24, 31);
-  u32 swapped = upper | lower;
-  swapped &= 0xF0000000;
-  swapped = __rlwimi(swapped, arg2, 0, 4, 31);
-  upper = __rlwinm(swapped, 8, 8, 15);
-  lower = __rlwinm(swapped, 24, 16, 23);
-  upper = __rlwimi(upper, swapped, 24, 0, 7);
-  lower = __rlwimi(lower, swapped, 8, 24, 31);
-  *((u32 *) (buffer + offset)) = upper | lower;
-  if (result)
-  {
-    saved = result;
-  }
-  return saved;
+    *(u32 *)(*(u8 **)(ctx + 8) + offset) = VF_SWAP32((VF_SWAP32(*(u32 *)(*(u8 **)(ctx + 8) + offset)) & 0xF0000000) | (arg2 & 0x0FFFFFFF));
+    if (result) saved = result;
+    return saved;
 }
 
 /* VFiPFFAT_GetEntry32: the 28-bit FAT32 entry of `cluster`, read through the
@@ -21923,7 +21897,7 @@ extern "C" void fn_800D1F7C(s32 *arg0, s32 arg1) {
     u32 temp_r28;
     u32 var_r27;
     s32 var_r0;
-    fn_800D1EC4(messages->header);
+    fn_800D1EC4(messages->header + 0);
     fn_800D1EC4(messages->summary);
     var_r27 = 0;
 loop_1:
@@ -21935,13 +21909,13 @@ loop_1:
         goto done;
     fn_800D1EC4(messages->node, arg0, *(s32 *)arg0, *((s32 *)arg0 + 1));
     temp_r28 = (u32)*((s32 *)arg0 + 1);
-    if (fn_800D3824() == 0) {
+    if (MapFile_Exists__Q26nw4hbm2dbFv() == 0) {
         var_r0 = 0;
     } else if (temp_r28 < 0x80000000 || temp_r28 > 0x82FFFFFF) {
         var_r0 = 0;
     } else {
         typedef s32 (*CheckFn)(s32, s32, s32);
-        if (((CheckFn)fn_800D40B4)(temp_r28, (s32)scratch, 0x104) != 0) {
+        if (((CheckFn)MapFile_QuerySymbol__Q26nw4hbm2dbFUlPUcUl)(temp_r28, (s32)scratch, 0x104) != 0) {
             fn_800D1EC4(lbl_805597D8, scratch);
             var_r0 = 1;
         } else {
