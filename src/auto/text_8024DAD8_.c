@@ -80,7 +80,6 @@ extern s32 updateEntryInfo(void);
 extern void *fn_8025007C(s32 count);
 #pragma push
 #pragma cplusplus on
-#pragma scheduling 603
 extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32 sel) {
     typedef struct { s32 w[3]; } Tbl3;
     typedef struct { const void *label; void *items; s32 a, b, c; } Dlg;
@@ -219,8 +218,8 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
                 label = &lbl_80344170[0x120];
             }
             m.dlg1 = lbl_802FA56C;
-            m.dlg1.items = m.items1;
             m.dlg1.label = label;
+            m.dlg1.items = m.items1;
             m.info1[0] = (s32)&lbl_80344170[0x148];
             m.info1[1] = fn_80128314(0);
             m.info1[2] = fn_80128314(1);
