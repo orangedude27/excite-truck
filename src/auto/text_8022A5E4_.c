@@ -212,7 +212,7 @@ void fn_8022A858(int styleIndex) {
 /* Allocate a UI text style.
  *
  * Walks the 0x100 style records of the style table (0x74 bytes each, see
- * struct UIStyle below; fn_8022CA2C(n) is the address of the n-th) and takes
+ * struct UIStyle below; UIStyle_get(n) is the address of the n-th) and takes
  * the first free one -- a record whose inUse byte at +0x00 is 0 -- fills it
  * from the caller's 0x58-byte parameter block through fn_8022A858 ->
  * initTextRecordFromDescriptor (the block travels in r4) and returns its index.  With every
@@ -306,12 +306,12 @@ void fn_8022A8E4(int arg0) {
     entry[0] = 0;
 }
 #pragma scheduling reset
-extern void *fn_8022CA2C();
+extern void *UIStyle_get();   /* the 0x74-byte style record for the given index (lbl_80490968 + index * 0x74) */
 #define UI_STYLE_ALIGN 0x38 /* byte offset of the align field in a UIStyle record */
 
 int fn_8022AA84(int styleIndex) {
     /* Return the alignment flags (UI_HALIGN_* | UI_VALIGN_*) of the UI text style at styleIndex. */
-    return *(int *)((char *)fn_8022CA2C(styleIndex) + UI_STYLE_ALIGN);
+    return *(int *)((char *)UIStyle_get(styleIndex) + UI_STYLE_ALIGN);
 }
 
 extern float fn_8022CA40(void *);
@@ -320,7 +320,7 @@ extern float lbl_8056358C;
 #pragma processor 750
 float fn_8022AAA8(void *unused, char *text) {
     /* Return the measured text width for the current style, scaled by that style's size factor, or 0 if no font is set. */
-    void *style = fn_8022CA2C();
+    void *style = UIStyle_get();
     if (*(int *)((char *)style + 8) != 0) {
         float scale = fn_8022CA40(style);
         float width = ((float (*)(void *, char *, float))getTextWidth)(*(void **)((char *)style + 8), text, lbl_80563588);
@@ -329,9 +329,9 @@ float fn_8022AAA8(void *unused, char *text) {
     return lbl_8056358C;
 }
 #pragma pop
-/* Return the UIStyle text-box padding (fn_8022CA2C) for the given axis (0 = horizontal: +0x44 padLeft / +0x4c padRight; 1 = vertical: +0x48 padTop / +0x50 padBottom) and side (2 = leading, other = trailing). */
+/* Return the UIStyle text-box padding (UIStyle_get) for the given axis (0 = horizontal: +0x44 padLeft / +0x4c padRight; 1 = vertical: +0x48 padTop / +0x50 padBottom) and side (2 = leading, other = trailing). */
 int fn_8022AB18(int styleIndex, int axis, int side) {
-    void *style = fn_8022CA2C();
+    void *style = UIStyle_get();
     if (axis == 0) {
         if (side == 2) return *(int *)((char *)style + 0x44);
         return *(int *)((char *)style + 0x4c);
@@ -381,7 +381,7 @@ extern void UIStyle_getTextBounds(int, char *, float *, float *, float *, float 
 #ifndef UI_STYLE_TYPES_MOVED_UP
 #define UI_STYLE_TYPES_MOVED_UP
 /* One of the 0x100 UI text styles of lbl_80490968, read from styles.val;
- * fn_8022CA2C(index) is the address of one.  Only the fields the text
+ * UIStyle_get(index) is the address of one.  Only the fields the text
  * measuring code uses are named here. */
 struct UIStyle {
     unsigned char inUse;              /* 0x00 the style is loaded */
@@ -439,7 +439,7 @@ void UIStyle_getTextBounds(int styleIndex, char *text, float *outMinX, float *ou
      * alignment and text-box padding. */
     int n;
     float wid, hgt;
-    struct UIStyle *style = fn_8022CA2C(styleIndex);
+    struct UIStyle *style = UIStyle_get(styleIndex);
     float minX = x0, minY = y0, maxX = x0, maxY = y0;
     int h = style->picture;
     if (h) {
@@ -584,7 +584,7 @@ void fn_8022B390(const char *unusedLabel, const char *text, int maxChars, int *o
     int x;
     int y;
     int i;
-    ctx = fn_8022CA2C();
+    ctx = UIStyle_get();
     sp8.half = 0;
     i = 0;
     x = *(int *)((char *)ctx + 0x44);
@@ -622,7 +622,7 @@ int UIStyle_getTextOffsetX(int unused, const char *text)
     register void *style;
     int value;
 
-    style = fn_8022CA2C();
+    style = UIStyle_get();
     value = *(int *)((char *)style + 0x64);
     *maxWidth = 0;
     if (value != 0) {
@@ -687,7 +687,7 @@ int UIStyle_getTextOffsetX(int unused, const char *text)
 #pragma processor 750
 /* Height the text of a UI style takes up, for the style index and the text.
  *
- * The style (fn_8022CA2C) draws with a bitmap font, an outline font, or a
+ * The style (UIStyle_get) draws with a bitmap font, an outline font, or a
  * picture instead.  The height of one line is split by the style's vertical
  * alignment into the part above the baseline (top: the whole line, middle:
  * half of it, baseline: the ascent, bottom: nothing) and the part below it
@@ -709,7 +709,7 @@ int UIStyle_getTextOffsetX(int unused, const char *text)
     float size;
     float prod;
 
-    style = fn_8022CA2C(styleIndex);
+    style = UIStyle_get(styleIndex);
     max = 0;
     value = style->picture;
     if (value != 0) {
@@ -821,7 +821,7 @@ void UIStyle_drawText(void *styleIndex, int x, int y, char *text, unsigned int f
     int lineHeight, useEndPadding, lineCount, lineIndex, lineLength, xOffset, yOffset, picture2;
     char *newline;
 
-    style = fn_8022CA2C();
+    style = UIStyle_get();
     useEndPadding = flags & 1;
     if (*(int *)((char *)style + 0x64) != 0) {
         gxCanvasDrawStamp(*(int *)((char *)style + 0x64), x, y,
@@ -999,7 +999,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
     arg2u = (unsigned int)arg2_;
     i20 = i20_;
     i19 = (char *)i19arg;
-    base = (struct Style *)fn_8022CA2C();
+    base = (struct Style *)UIStyle_get();
     sp8 = 0xFF;
     sp30 = 0.0f;
     i26 = arg2u & 1;
@@ -1321,7 +1321,7 @@ void fn_8022C9D0(void) {
 }
 
 /* Return a pointer to the 0x74-byte UI text style record at the given index in lbl_80490968. */
-void *fn_8022CA2C(int styleIndex) {
+void *UIStyle_get(int styleIndex) {
     return lbl_80490968 + styleIndex * 0x74;
 }
 
