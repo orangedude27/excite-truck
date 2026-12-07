@@ -300,7 +300,7 @@ s32 fn_801355B8(void *object, void *point, void *stateOut, void *fracOut) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 void fn_801355C0(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
-    extern double fn_8002F234(float);
+    extern double mslSqrt(float);
     extern double __fabs(double);
     extern float lbl_80561330;
     typedef struct { void *node; float frac; s32 unk8; } State;
@@ -333,7 +333,7 @@ void fn_801355C0(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
         scratch[3] = *(float *)((char *)node + 0xC) + fraction * (*(float *)((char *)next + 0xC) - *(float *)((char *)node + 0xC));
         scratch[4] = *(float *)node + fraction * (*(float *)next - *(float *)node);
         scratch[5] = *(float *)((char *)node + 4) + fraction * (*(float *)((char *)next + 4) - *(float *)((char *)node + 4));
-        length = (float)fn_8002F234(scratch[2] * scratch[2] + scratch[3] * scratch[3]);
+        length = (float)mslSqrt(scratch[2] * scratch[2] + scratch[3] * scratch[3]);
         length = one / length;
         scratch[2] *= length;
         scratch[3] *= length;
@@ -356,7 +356,7 @@ void fn_801355C0(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
 #pragma ctrloop on
 s32 fn_801357A4(Unk_80135278 *self, const float *point)
 {
-  extern double fn_8002F234(float);
+  extern double mslSqrt(float);
   extern float lbl_80561334;
   extern float lbl_80561338;
   s32 result;
@@ -380,7 +380,7 @@ s32 fn_801357A4(Unk_80135278 *self, const float *point)
     self->unk_24 = (*((float *) (node + 4))) + (t * ((*((float *) ((*((char **) (node + 0x14))) + 4))) - (*((float *) (node + 4)))));
     self->unk_10 = (*((float *) (node + 8))) + (t * ((*((float *) ((*((char **) (node + 0x14))) + 8))) - (*((float *) (node + 8)))));
     self->unk_14 = (*((float *) (node + 12))) + (t * ((*((float *) ((*((char **) (node + 0x14))) + 12))) - (*((float *) (node + 12)))));
-    inv = lbl_80561324 / ((float) fn_8002F234((self->unk_10 * self->unk_10) + (self->unk_14 * self->unk_14)));
+    inv = lbl_80561324 / ((float) mslSqrt((self->unk_10 * self->unk_10) + (self->unk_14 * self->unk_14)));
     x = self->unk_10 * inv;
     dx = point[0] - self->unk_20;
     dy = point[1] - self->unk_24;
@@ -462,7 +462,7 @@ s32 fn_801357A4(Unk_80135278 *self, const float *point)
   self->unk_24 = (*((float *) (node + 4))) + (t * ((*((float *) ((*((char **) (node + 0x14))) + 4))) - (*((float *) (node + 4)))));
   self->unk_10 = (*((float *) (node + 8))) + (t * ((*((float *) ((*((char **) (node + 0x14))) + 8))) - (*((float *) (node + 8)))));
   self->unk_14 = (*((float *) (node + 12))) + (t * ((*((float *) ((*((char **) (node + 0x14))) + 12))) - (*((float *) (node + 12)))));
-  inv = lbl_80561324 / ((float) fn_8002F234((self->unk_10 * self->unk_10) + (self->unk_14 * self->unk_14)));
+  inv = lbl_80561324 / ((float) mslSqrt((self->unk_10 * self->unk_10) + (self->unk_14 * self->unk_14)));
   self->unk_10 *= inv; self->unk_14 *= inv;
   self->unk_18 = point[0] - self->unk_20;
   self->unk_1c = point[1] - self->unk_24;
@@ -512,7 +512,7 @@ void fn_80135B24(void *sample, void *follower, float distance)
      * fraction and tag).  Distance left over at the end of one stretch carries
      * into the next nodes; with no node to work from the outputs fall back to
      * position (0, 0) and direction (0, 1). */
-    extern double fn_8002F234(float);  // sqrt
+    extern double mslSqrt(float);  // sqrt
     float stretchLength;
     register float fraction;
     float remaining;
@@ -569,7 +569,7 @@ void fn_80135B24(void *sample, void *follower, float distance)
         dy = PATH_NEXT(node)->dirY - node->dirY;
         dirOut->y = node->dirY + fraction * dy;
         dirLenSq = (dirOut->x * dirOut->x) + (dirOut->y * dirOut->y);
-        scale = lbl_80561324 / (float)fn_8002F234(dirLenSq);
+        scale = lbl_80561324 / (float)mslSqrt(dirLenSq);
         dirOut->x *= scale;
         dirOut->y *= scale;
     }
@@ -1003,13 +1003,13 @@ void fn_80136594(void *stateOut, s32 path, s32 point) {
     fn_801355C0((void *)path, point, 0, stateOut, 0);
 }
 #pragma push
-#pragma scheduling invalid_target
+#pragma scheduling 603
 float fn_801365C4(Unk_80135278 *a, Unk_80135278 *b)
 {
   register s32 unk34;
   register s32 offset;
   register void *data;
-  register s32 count;
+  s32 count;
   register s32 pos;
   register s32 same;
   s32 i;
@@ -1025,9 +1025,9 @@ float fn_801365C4(Unk_80135278 *a, Unk_80135278 *b)
   }
   p = (Unk_80135278 *) a->unk_4;
   unk34 = a->unk_34;
-  same = p == ((Unk_80135278 *) (*b).unk_4);
-  offset = (0, (((-same) | same) >> 31) - 1);
   pos = *((s32 *) (((char *) p) + 0x10));
+  same = p == ((Unk_80135278 *) (*b).unk_4);
+  offset = same ? -2 : -1;
   if (unk34 != 0)
   {
     length = *((unsigned long *) (((char *) data) + 0x18));
