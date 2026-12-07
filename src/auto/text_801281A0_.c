@@ -265,13 +265,19 @@ void operatorNewArray(void *size, void *name) {
 
 #pragma opt_propagation off
 s32 fn_80128520(s32 arg0) {
-    if ((u32)lbl_8055DF80 == 0)
+    if (lbl_8055DF80 == 0)
         goto do_log;
-    switch (lbl_8055DF84) {
-    case 0:
-        return ((s32 (*)(void *, void *, s32))MemAllocRing)(lbl_8032A068, (void *)arg0, 3);
-    default:
-        goto do_log;
+    {
+        void *tag;
+        switch ((s32)lbl_8055DF84) {
+        case 0:
+            tag = lbl_8032A068;
+            break;
+        default:
+            tag = (void *)lbl_8055DF84;
+            break;
+        }
+        return ((s32 (*)(void *, void *, s32))MemAllocRing)(tag, (void *)arg0, 3);
     }
 do_log:
     ((s32 (*)(const char *, ...))Abend_Panic)(lbl_8032A074, arg0);
@@ -595,12 +601,12 @@ extern "C" void *fn_801288AC(void *arg0, s32 arg1, char *arg2, s32 arg3) {
     register char *name = arg2;
     register void *ctx = arg0;
     register s32 size = arg1;
-    register s32 request = size;
-    register s32 extra = arg3;
+    register unsigned long request = size;
+    register long extra = arg3;
     void *found;
     void *record;
-    u8 *start;
     u8 *p;
+    u8 *start;
     s32 limit;
     s32 rounded;
     size = ((s32 (*)(s32, s32))fn_801281F4)(size, 0x40);
@@ -610,12 +616,12 @@ extern "C" void *fn_801288AC(void *arg0, s32 arg1, char *arg2, s32 arg3) {
         *((u8 *)found + 0x24) = 1;
         return (u8 *)found + 0x40;
     }
-    limit = size + *(s32 *)((u8 *)ctx + 4) + 64;
+    limit = size + *(s32 *)((u8 *)ctx + 4) + 0x40;
     if (limit >= *(s32 *)((u8 *)ctx + 8)) {
         ((Ring *)ctx)->flush(1);
         ((s32 (*)(void *, ...))Abend_Panic)(lbl_8032A204, name, size);
     }
-    record = (u8 *)*(void **)((u8 *)ctx + 0xC) + *(s32 *)((u8 *)ctx + 4);
+    record = (void *)((u8 *)*(void **)((u8 *)ctx + 0xC)); record = (void *)((char *)record + (s32)(*(s32 *)((u8 *)ctx + 4)));
     memset(record, 0, 0x40);
     strcpy((char *)record + 4, name);
     *((u8 *)record + 0x24) = 1;
@@ -626,8 +632,8 @@ extern "C" void *fn_801288AC(void *arg0, s32 arg1, char *arg2, s32 arg3) {
     *(void **)((u8 *)record + 0x34) = *(void **)((u8 *)ctx + 0x10);
     *(u32 *)((u8 *)record + 0x3C) = 0x53544B41;
     *(void **)((u8 *)ctx + 0x10) = record;
-    start = (u8 *)record + 0x40;
     memset(start, 0xE3, size);
+    start = (u8 *)record + 0x40;
     p = start + *(s32 *)((u8 *)record + 0x2C);
     while (p < start + ((s32 (*)(s32, s32))fn_801281F4)(*(s32 *)((u8 *)record + 0x2C), 4))
         *p++ = 0xE3;
