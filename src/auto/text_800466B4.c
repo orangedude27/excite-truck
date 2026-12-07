@@ -106,27 +106,27 @@ extern f32 lbl_80560C18;
 extern f32 lbl_80560C1C;
 extern f32 lbl_80560C20;
 
-void select_1obj_continue_head(void *arg0, void *arg1) {
-    u8 *input = (u8 *)arg1 + 0x20;
-    u8 *output = (u8 *)arg0 + 0xEC;
-    u8 *end = (u8 *)arg0 + 0xC8;
-    f32 mul = lbl_80560C18;
-    f32 sub0 = lbl_80560C1C;
-    f32 sub1 = lbl_80560C20;
-    s32 invalid = -1;
-    s32 zero = 0;
-    do {
-        if (*(u16 *)(input + 4) != 0) {
-            *(f32 *)(output + 0) = mul * ((f32)*(s16 *)(input + 0)) - sub0;
-            *(f32 *)(output + 4) = mul * ((f32)*(s16 *)(input + 2)) - sub1;
-            output[8] = zero;
-            output[9] = zero;
-        } else {
-            output[8] = invalid;
-        }
-        output -= 0xC;
-        input -= 8;
-    } while (output >= end);
+void select_1obj_continue_head(void *arg0, void *arg1)
+{
+  u8 *input = ((u8 *) arg1) + 0x20;
+  u8 *output = ((u8 *) arg0) + 0xEC;
+  do
+  {
+    if ((*((u16 *) (input + 4))) != 0)
+    {
+      *((f32 *) (output + 0)) = (0.001953125f * ((f32) (*((s16 *) (input + 0))))) - 0.9990234375f;
+      *((f32 *) (output + 4)) = (0.001953125f * ((f32) (*((s16 *) (input + 2))))) - 0.7490234375f;
+      output[8] = 0;
+      output[9] = 0;
+    }
+    else
+    {
+      ((s8 *)output)[8] = -1;
+    }
+    output -= 0xC;
+    input -= 8;
+  }
+  while (output >= ((u8 *)arg0 + 0xC8));
 }
 
 extern f32 lbl_80558EB8;
@@ -346,136 +346,80 @@ s32 select_1obj_first(void *arg0)
       }
     }
   }
-  while ((++op1) < (&kp->kobj_sample[WPAD_DPD_MAX_OBJECTS]));
+  while ((++op1) < (kp->kobj_sample + WPAD_DPD_MAX_OBJECTS));
   return 0;
 }
 #pragma pop
 
-int select_1obj_continue(void *obj)
+s8 select_1obj_continue(KPADInsideStatus *kp)
 {
-  struct Entry
-  {
-    float x;
-    float y;
-    signed char flag8;
-    signed char flag9;
-    char pad[2];
-  };
-  struct Obj
-  {
-    char pad[0xC8];
-    struct Entry entries[6];
-  };
-  struct Word3
-  {
-    u32 a;
-    u32 b;
-    u32 c;
-  };
-  struct Obj *o = (struct Obj *) obj;
-  struct Entry *outerEnd = &o->entries[6];
-  struct Entry *innerEnd;
-  struct Entry *candidate;
-  struct Entry *other;
-  float xCos;
-  struct Entry *bestCandidate;
-  struct Entry *bestOther;
-  float limit = lbl_80558ED0 * lbl_80558ED0;
-  float distance;
-  float dx;
-  float dy;
-  float qx;
-  float qy;
-  float cosine;
-  float sine;
-  float scale;
-  float yCos;
-  float ySin;
-  float xSin;
-  float scaledX;
-  float scaledY;
-  float *rotated;
-  struct Word3 *copyFrom;
-  struct Entry *firstCandidate;
-  float temp;
-  candidate = &o->entries[4];
-  outer_loop:
-  if (candidate->flag8 != 0)
-  {
-    goto next_outer;
-  }
+  KPADObject *op1;
+  KPADObject *op2;
+  KPADObject *rp1;
+  KPADObject *rp2;
+  f32 f1;
+  f32 vx;
+  f32 vy;
+  f32 min = lbl_80558ED0 * lbl_80558ED0;
 
-  if (candidate->flag9 != 0)
+  op1 = kp->kobj_regular;
+  do
   {
-    goto next_outer;
-  }
-  other = &o->entries[0];
-  innerEnd = &o->entries[4];
-  inner_loop:
-  if (other->flag8 == 0)
-  {
-    dx = candidate->x - other->x;
-    dy = candidate->y - other->y;
-    distance = (dx * dx) + (dy * dy);
-    if (distance < limit)
+    if (op1->flags.f.error_fg != 0)
     {
-      limit = distance;
-      bestCandidate = candidate;
-      bestOther = other;
+      continue;
     }
+    if (op1->flags.f.state_fg != 0)
+    {
+      continue;
+    }
+    op2 = kp->kobj_sample;
+    do
+    {
+      if (op2->flags.f.error_fg != 0)
+      {
+        continue;
+      }
+      vx = op1->center.x - op2->center.x;
+      vy = op1->center.y - op2->center.y;
+      f1 = (vx * vx) + (vy * vy);
+      if (f1 < min)
+      {
+        min = f1;
+        rp1 = op1;
+        rp2 = op2;
+      }
+    }
+    while ((++op2) < (kp->kobj_sample + WPAD_DPD_MAX_OBJECTS));
   }
+  while ((++op1) < (kp->kobj_regular + 2));
 
-  other++;
-  if (other <= (innerEnd - 1))
-  {
-    goto inner_loop;
-  }
-  next_outer:
-  candidate++;
-
-  if (candidate <= (outerEnd - 1))
-  {
-    goto outer_loop;
-  }
-  if (limit == (lbl_80558ED0 * lbl_80558ED0))
+  if (min == (lbl_80558ED0 * lbl_80558ED0))
   {
     return 0;
   }
-  copyFrom = (struct Word3 *) bestOther;
-  firstCandidate = &o->entries[4];
-  *((struct Word3 *) bestCandidate) = *copyFrom;
-  temp = *((float *) (((char *) obj) + 0x3C8));
-  cosine = temp;
-  qy = *((float *) (((char *) obj) + 0xB8));
-  sine = *((float *) (((char *) obj) + 0x3CC));
-  qx = *((float *) (((char *) obj) + 0xB4));
-  xCos = cosine * qx;
-  yCos = cosine * qy;
-  scale = *((float *) (((char *) obj) + 0x3A0));
-  ySin = sine * qy;
-  xSin = sine * qx;
-  dx = xCos + ySin;
-  dy = yCos - xSin;
-  rotated = (float *) (((char *) obj) + 0x3A4);
-  scaledX = dx * scale;
-  rotated[0] = dx;
-  scaledY = scale * dy;
-  rotated[1] = dy;
-  if (bestCandidate == firstCandidate)
+  *rp1 = *rp2;
+  kp->sec_nrm.x = (kp->sec_nrm_hori.x * kp->acc_horizon.x) + (kp->sec_nrm_hori.y * kp->acc_horizon.y);
+  kp->sec_nrm.y = (kp->sec_nrm_hori.y * kp->acc_horizon.x) - (kp->sec_nrm_hori.x * kp->acc_horizon.y);
+  vx = kp->sec_length * kp->sec_nrm.x;
+  vy = kp->sec_length * kp->sec_nrm.y;
+
+  if (rp1 == &kp->kobj_regular[0])
   {
-    *((float *) (((char *) obj) + 0x104)) = (*((float *) bestCandidate)) + scaledX;
-    *((float *) (((char *) obj) + 0x108)) = (*((float *) (((char *) bestCandidate) + 4))) + scaledY;
-    *(((unsigned char *) obj) + 0x10C) = 0;
-    *(((signed char *) obj) + 0x10D) = -1;
+    kp->kobj_regular[1].center.x = rp1->center.x + vx;
+    kp->kobj_regular[1].center.y = rp1->center.y + vy;
+    kp->kobj_regular[1].flags.f.error_fg = 0;
+    kp->kobj_regular[1].flags.f.state_fg = -1;
   }
   else
   {
-    *((float *) (((char *) obj) + 0xF8)) = (*((float *) bestCandidate)) - scaledX;
-    *((float *) (((char *) obj) + 0xFC)) = (*((float *) (((char *) bestCandidate) + 4))) - scaledY;
-    *(((unsigned char *) obj) + 0x100) = 0;
-    *(((signed char *) obj) + 0x101) = (((((-1) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu;
+    kp->kobj_regular[0].center.x = rp1->center.x - vx;
+    kp->kobj_regular[0].center.y = rp1->center.y - vy;
+    kp->kobj_regular[0].flags.f.error_fg = 0;
+    kp->kobj_regular[0].flags.f.state_fg = -1;
   }
-  if (((signed char) (*(((unsigned char *) obj) + 0x84))) < 0)
+
+  if ((s8)VFIELD(kp, 0x84) < 0)
   {
     return -1;
   }
@@ -503,7 +447,7 @@ void calc_dpd_variable(void *arg0, s8 arg1) {
             else { factor=absdiff/FIELD(p,0x98); factor*=factor; factor*=factor; }
             value=factor*FIELD(p,0x9C)*diff;
             FIELD(p,0x4C)=value;
-            if (value < zero) FIELD(p,0x50)=-value; else FIELD(p,0x50)=value;
+            if (value < (0.0f)) FIELD(p,0x50)=-value; else FIELD(p,0x50)=value;
             FIELD(p,0x48)+=FIELD(p,0x4C);
         }
     }
@@ -511,11 +455,11 @@ void calc_dpd_variable(void *arg0, s8 arg1) {
         f32 c = FIELD(p,0x3A4), sn = FIELD(p,0x3A8);
         f32 bx = FIELD(p,0xB4), by = FIELD(p,0xB8);
         f32 rx = c * bx + sn * by;
-        f32 ry = -sn * bx + c * by;
+        f32 ry = (c * by) + (bx * -sn);
         f32 mx = 0.5f * (FIELD(p,0xF8) + FIELD(p,0x104));
         f32 my = 0.5f * (FIELD(p,0xFC) + FIELD(p,0x108));
-        f32 xx = rx * mx - ry * my;
         f32 yy = ry * mx + rx * my;
+        f32 xx = (c * bx + sn * by) * mx - ((c * by) + (-sn * bx)) * my;
         delta.x = FIELD(p,0xC4) * (FIELD(p,0xBC) - xx);
         delta.y = FIELD(p,0xC4) * (FIELD(p,0xC0) - yy);
         pos.x = -FIELD(p,0xB0)*delta.x + FIELD(p,0xAC)*delta.y;
