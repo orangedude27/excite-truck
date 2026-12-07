@@ -200,14 +200,14 @@ int CalcLineStrNum(f32* pWidth, ut::TextWriterBase<T>* pTextWriter, const T* str
     NW4HBMAssertHeaderMinimumValue_Line(length, 0, 277);
 
     ut::Rect rect;
-    WriterCopy<T> copy;
-    copy.buf = *reinterpret_cast<WriterMirror*>(pTextWriter);
-    ut::TextWriterBase<T>& myCopy = *reinterpret_cast<ut::TextWriterBase<T>*>(&copy.buf);
-    myCopy.SetCursor(0.0f, 0.0f);
+    WriterMirror copy;
+    copy = *reinterpret_cast<WriterMirror*>(pTextWriter);
+    reinterpret_cast<ut::TextWriterBase<T>*>(&copy)->SetCursor(0.0f, 0.0f);
 
-    int ret = CalcLineRectImpl(&rect, &myCopy, str, length, maxWidth, pbOver);
+    int ret = CalcLineRectImpl(&rect, reinterpret_cast<ut::TextWriterBase<T>*>(&copy), str, length, maxWidth, pbOver);
 
     *pWidth = rect.GetWidth();
+    reinterpret_cast<ut::TextWriterBase<T>*>(&copy)->~TextWriterBase();
     return ret;
 }
 
@@ -373,6 +373,8 @@ const ut::Rect TextBox::GetTextDrawRect(const DrawInfo& drawInfo) const {
     return rect;
 }
 
+#pragma push
+#pragma scheduling 750
 void TextBox::DrawSelf(const DrawInfo& drawInfo) {
     if (mTextBuf == NULL || mpFont == NULL || mpMaterial == NULL) {
         return;
@@ -427,7 +429,6 @@ void TextBox::DrawSelf(const DrawInfo& drawInfo) {
         remain -= lineStrNum;
     }
 }
-
 u16 TextBox::GetStringBufferLength() const {
     if (mTextBufBytes == 0) {
         return 0;
