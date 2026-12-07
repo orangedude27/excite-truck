@@ -812,7 +812,7 @@ extern char lbl_8032BF70[];
                         fn_801381B4(res);
                         fn_80138594(res);
                     }
-                    *(int *)((char *)res + 0x28) = getLineInfo(resourceName);
+                    *(int *)((char *)res + 0x28) = fn_8013BFE8(resourceName);
                     accepted = 1;
                 } else {
                     Abend_Log(sIdealSizeMismatchMsg, info.header.ilsegSize, IDEAL_RES_ILSEG_SIZE, info.header.resSize, IDEAL_RES_RES_SIZE, info.swapEndian);
