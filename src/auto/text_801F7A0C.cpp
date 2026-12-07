@@ -1792,7 +1792,7 @@ extern "C" void buildStaticGobTable(void) {
         qsort(staticGobIdTable, staticGobCount, 4, compareStaticGobId);
     }
 }
-#pragma scheduling on
+#pragma pop
 
 /* EventSetStaticGobActive - event-handler registry (src/game/world/event.c) callback for
  * event type 0xC, registered by fn_801F9E04.  The script hands over a payload record;
