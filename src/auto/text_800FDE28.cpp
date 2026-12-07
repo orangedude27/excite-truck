@@ -542,30 +542,34 @@ extern "C" f32 CalcPitchRatio__Q46nw4hbm3snd6detail4UtilFi(s32 pitch)
     pitch += 0xC00;
     octave -= 1;
   }
+
   while (pitch >= 0xC00)
   {
     pitch -= 0xC00;
     octave += 1;
   }
+
   while (octave > 0)
   {
     ratio *= lbl_805610CC;
     octave -= 1;
   }
+
   while (octave < 0)
   {
     ratio *= lbl_805610D0;
     octave += 1;
   }
+
   s32 semitone = pitch / 0x100;
-  s32 fraction = pitch % 0x100;
+  pitch = pitch % 0x100;
   if (semitone != 0)
   {
     ratio *= lbl_802F4DE0[semitone];
   }
-  if (fraction != 0)
+  if (pitch != 0)
   {
-    ratio *= lbl_802F4E10[fraction];
+    ratio *= lbl_802F4E10[pitch];
   }
   return ratio;
 }
