@@ -868,6 +868,11 @@ static inline int signBit(float x) { /* MSL __signbitf() */
 #pragma push
 #pragma scheduling 603
 void smoothSteeringToward(void *driver, float target) {
+    /* Smooth the controller's steering value (+0x23C) toward target in steps of
+     * at most 0.2; while the rate at +0x248 is below 2.0 and the truck's +0x25F0
+     * float has the opposite sign to the value, that rate grows by 0.1.  The
+     * value is then damped by (1 - clamp(rate, 0, 1)), clamped to [-1, 1] and
+     * handed to the truck's +0x25DC setter (setTruckSteerValue). */
     float *steerValue = (float *)((char *)driver + 0x23C);
     float *steerRate = (float *)((char *)driver + 0x248);
     float velocity;
