@@ -9682,7 +9682,7 @@ extern "C" s32 VFiPFPATH_cmpNameImpl(u8 *arg0, u8 *arg1, s32 *arg2) {
     u16 spA, sp8;
     s32 temp_r3, temp_r3_2, temp_r3_3, temp_r3_4;
     u16 var_r3, var_r3_2, var_r3_7, var_r3_8, var_r3_9;
-    s32 var_r3_3, var_r3_4, var_r3_5, var_r3_6;
+    u32 var_r3_3, var_r3_4, var_r3_5, var_r3_6;
     while ((s8)*arg1 != 0) {
         temp_r23 = M2C_FIELD(table, s32 (**)(u8 *), 0x50)(arg1);
         var_r31 = M2C_FIELD(table, s32 (**)(u8 *), 0x50)(arg0);
@@ -9704,43 +9704,38 @@ extern "C" s32 VFiPFPATH_cmpNameImpl(u8 *arg0, u8 *arg1, s32 *arg2) {
         switch (var_r30) {
         case 0x3F:
             if (var_r29 == 0) return 1;
-            arg0 = &arg0[var_r31];
-            continue;
-        case 0x2A:
             break;
+        case 0x2A:
+            do {
+                temp_r3_2 = M2C_FIELD(table, s32 (**)(u8 *), 0x50)(arg1);
+                var_r30 = (u16)((temp_r3_2 == 1) ? fn_800A485C((s8)*arg1) : (u16)fn_800A4C04(arg1));
+                arg1 = &arg1[temp_r3_2];
+                if ((u16)var_r30 == 0x3FU) {
+                    if (var_r29 == 0) return 1;
+                    arg0 = &arg0[var_r31];
+                    temp_r3_3 = M2C_FIELD(table, s32 (**)(u8 *), 0x50)(arg0);
+                    var_r31 = temp_r3_3;
+                    var_r29 = (u16)((temp_r3_3 == 1) ? fn_800A485C((s8)*arg0) : (u16)fn_800A4C04(arg0));
+                }
+            } while ((u16)var_r30 == 0x3FU || (u16)var_r30 == 0x2AU);
+            if (var_r30 == 0) return 0;
+            while (var_r29 != 0) {
+                arg0 = &arg0[var_r31];
+                if ((u16)var_r29 == (u16)var_r30) {
+                    temp_r3 = VFiPFPATH_cmpNameImpl(arg0, arg1, arg2);
+                    if (temp_r3 == 0) return 0;
+                    if (*arg2 != 0) return temp_r3;
+                }
+                temp_r3_4 = M2C_FIELD(table, s32 (**)(u8 *), 0x50)(arg0);
+                var_r31 = temp_r3_4;
+                var_r29 = (u16)((temp_r3_4 == 1) ? fn_800A485C((s8)*arg0) : (u16)fn_800A4C04(arg0));
+            }
+            if ((s8)*arg0 == 0 || (s8)*arg1 == 0) *arg2 = one;
         default:
-            goto loop_57;
+            if ((u16)var_r29 != (u16)var_r30) return 1;
+            break;
         }
-loop_33:
-        temp_r3_2 = M2C_FIELD(table, s32 (**)(u8 *), 0x50)(arg1);
-        var_r30 = (u16)((temp_r3_2 == 1) ? fn_800A485C((s8)*arg1) : (u16)fn_800A4C04(arg1));
-        arg1 = &arg1[temp_r3_2];
-        if ((u16)var_r30 == 0x3FU) {
-            if (var_r29 == 0) return 1;
-            arg0 = &arg0[var_r31];
-            temp_r3_3 = M2C_FIELD(table, s32 (**)(u8 *), 0x50)(arg0);
-            var_r31 = temp_r3_3;
-            var_r29 = (u16)((temp_r3_3 == 1) ? fn_800A485C((s8)*arg0) : (u16)fn_800A4C04(arg0));
-        }
-        if ((u16)var_r30 == 0x3FU || (u16)var_r30 == 0x2AU) goto loop_33;
-        if (var_r30 == 0) return 0;
-loop_57:
-        if (var_r29 == 0 && ((s8)*arg0 == 0 || (s8)*arg1 == 0)) *arg2 = one;
-        if (var_r29 != var_r30) return 1;
         arg0 = &arg0[var_r31];
-        if (var_r30 == 0x2A) goto loop_33;
-        if (var_r30 == 0x3F) continue;
-        if (var_r29 == 0) continue;
-        arg0 = &arg0[var_r31];
-        if (var_r29 == var_r30) {
-            temp_r3 = VFiPFPATH_cmpNameImpl(arg0, arg1, arg2);
-            if (temp_r3 == 0) return 0;
-            if (*arg2 != 0) return temp_r3;
-        }
-        temp_r3_4 = M2C_FIELD(table, s32 (**)(u8 *), 0x50)(arg0);
-        var_r31 = temp_r3_4;
-        var_r29 = (u16)((temp_r3_4 == 1) ? fn_800A485C((s8)*arg0) : (u16)fn_800A4C04(arg0));
-        goto loop_57;
     }
     return (s8)*arg0 != 0;
 }
