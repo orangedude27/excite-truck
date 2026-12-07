@@ -805,7 +805,7 @@ void fn_8001B478(int arg0, float farg0) {
         n++;
     }
     if ((n % 4) > 0) n += 4 - (n % 4);
-    fn_802C8DBC((n / 4) * 2 + 2);
+    beginDrawListPass((n / 4) * 2 + 2);
     n++;
     angle = lbl_80560440;
     t = lbl_80560418;
@@ -842,7 +842,7 @@ void fn_8001B478(int arg0, float farg0) {
             result = 1;
         }
     }
-    fn_802C8E48();
+    DrawList_endMeshPass();
     fn_8013530C(sp20, -1);
 }
 #pragma pop
@@ -857,10 +857,9 @@ extern "C" int fn_8001B754(float arg0) {
     };
     int i = 0;
     int result;
-    while (result != 0) {
-        ((void (*)(float))fn_8001B478)((float)arg0);
+    while ((result = ((Callback *)fn_80156A40())->invoke(i)) != 0) {
+        fn_8001B478(result, arg0);
         i++;
-        result = ((Callback *)fn_80156A40())->invoke(i);
     }
     return result;
 }
