@@ -4200,7 +4200,7 @@ extern "C" void drawTextBox(void *self) {
         s32 caretIndex;              /* 0x250 character the caret stands before */
         u8 pad254[0xA54 - 0x254];
         char *text;                  /* 0xA54 the string shown */
-        s32 style;                   /* 0xA58 UI style index, see fn_8022CA2C */
+        s32 style;                   /* 0xA58 UI style index, see UIStyle_get */
         u8 padA5C[4];                /* 0xA5C the "ibeam.img" cursor graphic */
         s32 sliderArt;               /* 0xA60 "slider.img", single-row boxes */
     };
@@ -4599,53 +4599,96 @@ extern "C" void fn_8021F7EC(void *object) {
 extern "C" f32 lbl_80563518;
 #pragma push
 #pragma opt_common_subs off
-extern "C" s32 fn_8021F848(void *arg0, s32 arg1) {
-    s32 *idx = *(s32 **)((u8 *)arg0 + 0x274);
-    if (idx == 0) return 0;
-    if (*(s32 *)((u8 *)arg0 + 0x278) != *idx) return 0;
-    f32 *value = *(f32 **)((u8 *)arg0 + 0x250);
-    f32 old = *value;
-    switch (arg1) {
-    case 0x127: {
-        f32 min = *(f32 *)((u8 *)arg0 + 0x248);
-        s32 n = *(s32 *)((u8 *)arg0 + 0x254) - 1;
-        f32 max = *(f32 *)((u8 *)arg0 + 0x24c);
-        f32 span = max - min;
-        f32 delta = old - min;
-        s32 step = (s32)(lbl_80563518 + (f32)n * delta / span) + 1;
-        f32 t = min + (f32)step * span / (f32)n;
-        if (t < min) t = min;
-        if (t > *(f32 *)((u8 *)arg0 + 0x24c)) t = *(f32 *)((u8 *)arg0 + 0x24c);
-        *value = t;
-        if ((f32)__fabs((double)(**(f32 **)((u8 *)arg0 + 0x250) - old)) <= *(f32 *)&lbl_80558DC4) suppressUiKeySound();
-        return 1;
-    }
-    case 0x125: {
-        f32 min = *(f32 *)((u8 *)arg0 + 0x248);
-        f32 max = *(f32 *)((u8 *)arg0 + 0x24c);
-        s32 n = *(s32 *)((u8 *)arg0 + 0x254) - 1;
-        f32 span = max - min;
-        f32 delta = old - min;
-        s32 step = (s32)(lbl_80563518 + (f32)n * delta / span) - 1;
-        f32 t = min + (f32)step * span / (f32)n;
-        if (t < min) t = min;
-        if (t > *(f32 *)((u8 *)arg0 + 0x24c)) t = *(f32 *)((u8 *)arg0 + 0x24c);
-        *value = t;
-        if ((f32)__fabs((double)(**(f32 **)((u8 *)arg0 + 0x250) - old)) <= *(f32 *)&lbl_80558DC4) suppressUiKeySound();
-        return 1;
-    }
-    case 0x126: {
-        void *obj = *(void **)((u8 *)arg0 + 0x2C);
-        if (*(s32 *)((u8 *)obj + 0x494) > 1) { selectPreviousMenuEntry((s32)obj); return 1; }
-        break;
-    }
-    case 0x128: {
-        void *obj = *(void **)((u8 *)arg0 + 0x2C);
-        if (*(s32 *)((u8 *)obj + 0x494) > 1) { selectNextMenuEntry((s32)obj); return 1; }
-        break;
-    }
-    }
+extern "C" s32 fn_8021F848(void *arg0, s32 arg1)
+{
+  s32 *idx = *((s32 **) (((u8 *) arg0) + 0x274));
+  if (idx == 0)
+  {
     return 0;
+  }
+  if ((*((s32 *) (((u8 *) arg0) + 0x278))) != (*idx))
+  {
+    return 0;
+  }
+  f32 *value = *((f32 **) (((u8 *) arg0) + 0x250));
+  f32 old = *value;
+  switch (arg1)
+  {
+    case 0x127:
+    {
+      f32 min = *((f32 *) (((u8 *) arg0) + 0x248));
+      f32 max = *((f32 *) (((u8 *) arg0) + 0x24c));
+      s32 n = (*((s32 *) (((u8 *) arg0) + 0x254))) - 1;
+      f32 span = max - min;
+      f32 delta = old - min;
+      s32 step = ((s32) (lbl_80563518 + ((((f32) n) * delta) / span))) + 1;
+      f32 t = min + ((((f32) step) * span) / ((f32) n));
+      if (t < min)
+      {
+        t = min;
+      }
+      if (t > (*((f32 *) (((u8 *) arg0) + 0x24c))))
+      {
+        t = *((f32 *) (((u8 *) arg0) + 0x24c));
+      }
+      *value = t;
+      if (((f32) __fabs((double) ((*(*((f32 **) (((u8 *) arg0) + 0x250)))) - old))) <= (*((f32 *) (&lbl_80558DC4))))
+      {
+        suppressUiKeySound();
+      }
+      return 1;
+    }
+
+    case 0x125:
+    {
+      f32 min = *((f32 *) (((u8 *) arg0) + 0x248));
+      f32 max = *((f32 *) (((u8 *) arg0) + 0x24c));
+      s32 n = (*((s32 *) (((u8 *) arg0) + 0x254))) - 1;
+      f32 delta = old - min;
+      f32 span = max - min;
+      s32 step = ((s32) (lbl_80563518 + ((delta * ((f32) n)) / span))) - 1;
+      f32 t = min + ((((f32) step) * span) / ((f32) n));
+      if (t < min)
+      {
+        t = min;
+      }
+      if (t > (*((f32 *) (((u8 *) arg0) + 0x24c))))
+      {
+        t = *((f32 *) (((u8 *) arg0) + 0x24c));
+      }
+      *value = t;
+      if (((f32) __fabs((double) ((*(*((f32 **) (((u8 *) arg0) + 0x250)))) - old))) <= (*((f32 *) (&lbl_80558DC4))))
+      {
+        suppressUiKeySound();
+      }
+      return 1;
+    }
+
+    case 0x126:
+    {
+      void *obj = *((void **) (((u8 *) arg0) + 0x2C));
+      if ((*((s32 *) (((u8 *) obj) + 0x494))) > 1)
+      {
+        selectPreviousMenuEntry((s32) obj);
+        return 1;
+      }
+      break;
+    }
+
+    case 0x128:
+    {
+      void *obj = *((void **) (((u8 *) arg0) + 0x2C));
+      if ((*((s32 *) (((u8 *) obj) + 0x494))) > 1)
+      {
+        selectNextMenuEntry((s32) obj);
+        return 1;
+      }
+      break;
+    }
+
+  }
+
+  return 0;
 }
 #pragma pop
 extern "C" s32 fn_8021FBC4(void *, s32, s32);
@@ -6790,7 +6833,7 @@ extern "C" void fn_80223A58(MenuSoundList *list) {
 extern "C" u32 fn_80223AAC(void) { return 1; }
 
 #pragma fp_contract on
-extern "C" void *fn_80223AB4(void *arg0, const void *arg1, s32 arg2) {
+extern "C" void *fn_80223AB4(void *arg0, void *arg1, s32 arg2) {
     fn_80218F80();
     *(void **)arg0 = lbl_8033E3D4;
     screenToCentered((f32 *)((u8 *)arg0 + 0x244),
@@ -6803,12 +6846,9 @@ extern "C" void *fn_80223AB4(void *arg0, const void *arg1, s32 arg2) {
     } else {
         *(s32 *)((u8 *)arg0 + 0x250) = 0;
     }
-    f32 scale = oneScalar;
-    f32 first = *(s32 *)((u8 *)arg1 + 0x14);
-    *(f32 *)((u8 *)arg0 + 0x254) = (f32)first;
-    f32 second = *(s32 *)((u8 *)arg1 + 0x14);
-    *(f32 *)((u8 *)arg0 + 0x25C) = scale;
-    *(f32 *)((u8 *)arg0 + 0x258) = (f32)second;
+    *(f32 *)((u8 *)arg0 + 0x254) = *(s32 *)((u8 *)arg1 + 0x14);
+    *(f32 *)((u8 *)arg0 + 0x258) = *(s32 *)((u8 *)arg1 + 0x14);
+    *(f32 *)((u8 *)arg0 + 0x25C) = 1.0f;
     *(s32 *)((u8 *)arg0 + 0x260) = (s32)pushIdentityUIContext();
     *(s32 *)((u8 *)arg0 + 0x264) = arg2;
     return arg0;
