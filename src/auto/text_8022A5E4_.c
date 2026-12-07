@@ -919,7 +919,6 @@ extern double lbl_805635B0;
 extern float lbl_805635B8;
 extern float lbl_805635BC;
 #pragma push
-#pragma processor 750
 #pragma use_lmw_stmw off
 #pragma opt_propagation on
 #pragma opt_dead_assignments on
@@ -968,23 +967,24 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
     float f2v;
     float f29v;
     float f30v;
+    float zero;
     float f26v;
-    int i18;
-    int i21;
-    int i22;
-    int i23;
-    int i24;
-    int i25;
-    int i20;
-    int i26;
     int i30;
-    int fl;
     int first;
-    int color;
     struct Style *base;
+    int i26;
+    int i25;
+    int i24;
+    int i23;
+    int i22;
+    int i21;
+    int color;
+    int i20;
     char *i19;
-    char *found;
     unsigned int arg2u;
+    int i18;
+    int fl;
+    char *found;
     (void)arg0;
     (void)farg5;
     f0v = farg0;
@@ -1027,30 +1027,29 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
         ((void (*)(float *, float *, float, float))fn_8022BB60)(&sp28, &sp24, f0v, f28v);
         gxDrawPictureAt(base->pic68, arg2u % (unsigned int)gxGetImageFrameCount(base->pic68), sp28, sp24, 0.0f);
     } else if (base->pic6C != 0) {
-        int frame;
         ((void (*)(float *, float *, float, float))fn_8022BB60)(&sp20, &sp1C, f0v, f28v);
-        frame = arg2u % (unsigned int)fn_80235FD8(base->pic6C);
+        i30 = arg2u % (unsigned int)fn_80235FD8(base->pic6C);
         fl = base->flags;
         if (fl & 0x10) {
-            sp1C += getPictureHeight(base->pic6C, frame) / 2.0f;
+            sp1C += getPictureHeight(base->pic6C, i30) / 2.0f;
         } else if (fl & 0x40) {
-            sp1C += getPictureHeight(base->pic6C, frame);
+            sp1C += getPictureHeight(base->pic6C, i30);
         }
         fl = base->flags;
         if (fl & 4) {
-            sp20 -= (*(float *)((char *)lbl_8055E050 + 0x70) + getPictureWidth(base->pic6C, frame)) / 2.0f;
+            sp20 -= (*(float *)((char *)lbl_8055E050 + 0x70) + getPictureWidth(base->pic6C, i30)) / 2.0f;
         } else if ((fl & 2) && i19 != 0 && base->font != 0) {
             float tw;
             f29v = fn_8022CA40(base);
             tw = ((float (*)(void *, char *, float))getTextWidth)((void *)base->font, i19, 1.0f);
             sp20 -= tw * f29v;
         }
-        f29v = *(float *)((char *)lbl_8055E050 + 0x70) + getPictureWidth(base->pic6C, frame);
-        f30v = getPictureHeight(base->pic6C, frame);
-        drawPictureScaled(base->pic6C, frame, -1, sp20, sp1C, 0.0f, f29v, f30v);
+        f29v = *(float *)((char *)lbl_8055E050 + 0x70) + getPictureWidth(base->pic6C, i30);
+        f30v = getPictureHeight(base->pic6C, i30);
+        drawPictureScaled(base->pic6C, i30, -1, sp20, sp1C, 0.0f, f29v, f30v);
         switch (first) {
         case 1:
-            drawPictureScaled(base->pic6C, frame, (sp8 << 24) | 0x00FFFFFF,
+            drawPictureScaled(base->pic6C, i30, (sp8 << 24) | 0x00FFFFFF,
                               sp20 - (0.5f * sp30) * f29v, sp1C + (0.5f * sp30) * f30v,
                               0.0f, (1.0f + sp30) * f29v, (1.0f + sp30) * f30v);
             break;
@@ -1058,15 +1057,15 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
         if (arg2u == 1U) {
             i18 = base->unk54;
             if (i18 >= 0) {
-                f30v = getPictureHeight(base->pic6C, frame);
+                f30v = getPictureHeight(base->pic6C, i30);
                 f29v = getPictureWidth(base->pic6C, base->unk54);
-                drawPictureScaled(base->pic6C, i18, -1, sp20 + getPictureWidth(base->pic6C, frame), sp1C, 0.0f, f29v, f30v);
+                drawPictureScaled(base->pic6C, i18, -1, sp20 + getPictureWidth(base->pic6C, i30), sp1C, 0.0f, f29v, f30v);
             }
         }
         if (base->pic70 != 0 && arg2u == 1U) {
             i18 = base->unk58;
             f29v = getPictureHeight(base->pic70, i18);
-            drawPictureScaled(base->pic70, i18, -1, sp20 + base->unk5C, sp1C + base->unk60, 0.0f, getPictureWidth(base->pic70, base->unk58), f29v);
+            do { drawPictureScaled(base->pic70, i18, -1, sp20 + base->unk5C, sp1C + base->unk60, 0.0f, getPictureWidth(base->pic70, base->unk58), f29v); } while (0);
         }
     } else if (i26 != 0) {
         ((void (*)(float *, float *, float, float))fn_8022BB60)(&sp18, &sp14, f0v, f28v);
@@ -1085,7 +1084,6 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
         drawSolidRect(base->rectColor[arg2u], sp18, sp14, sp18 + farg3, sp14 - farg4, farg2);
     }
     if (i19 != 0 && base->font != 0) {
-        float zero;
         i30 = fontGlyphHeight(base->font);
         i24 = fn_8022AB94(i19, 0xA) + 1;
         fl = base->flags;
@@ -1094,7 +1092,6 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
         } else if (fl & 0x40) {
             f28v -= (float)((i24 - 1) * i30);
         }
-        zero = 0.0f;
         for (i23 = 0; i23 < i24; i23++) {
             int v2, v3;
             float tx, ty;
@@ -1143,6 +1140,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
             if (fl & 0x40) {
                 i22 |= 0x40;
             }
+            zero = 0.0f;
             switch (first) {
             case 2:
                 i20 = 1;
