@@ -839,7 +839,6 @@ void fn_801AF6FC(void)
 
   }
 }
-#pragma scheduling on
 #pragma dont_inline reset
 #pragma small_data on
 
