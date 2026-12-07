@@ -720,7 +720,7 @@ extern "C" void fn_80212340(void *__restrict builder) {
 }
 #pragma dont_inline off
 extern "C" s32 fn_8021B2B0(void *, s32, s32, s32, s32, s32, s32);
-extern "C" s32 fn_8021D044(void *, s32, s32, s32, s32, s32, s32, s32, s32);
+extern "C" s32 initChoiceListWidget(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 extern "C" void fn_802168EC(void *, void *, s32);
 extern "C" char lbl_8055B758[];
 extern "C" s32 fn_8021B9AC(void *, void *, s32, s32);
@@ -853,7 +853,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         } else {
             child = fn_8021227C(arg2, (char *)arg1 + 0x20, 7);
             node = operatorNew(0x2C4, lbl_8055B758);
-            if (node != 0) node = (void *)fn_8021D044(node,
+            if (node != 0) node = (void *)initChoiceListWidget(node,
                 *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
                 *(s32 *)((char *)child + 8), *(s32 *)((char *)child + 0xC),
                 *(s32 *)((char *)arg1 + 4), 0, 0, 0);
@@ -1193,12 +1193,12 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             fn_80215298(&a, &b, &c, &d, *(s32 *)((char *)arg1 + 8),
                 *(s32 *)((char *)arg1 + 0xC), *(u32 *)((char *)arg1 + 0x14));
             node = operatorNew(0x2C4, lbl_8055B758);
-            if (node != 0) node = (void *)fn_8021D044(node, b,
+            if (node != 0) node = (void *)initChoiceListWidget(node, b,
                 *(s32 *)((char *)arg1 + 0xC), text, 0xF, a, c, d,
                 (s32)((char *)arg1 + 0x40));
         } else {
             node = operatorNew(0x2C4, lbl_8055B758);
-            if (node != 0) node = (void *)fn_8021D044(node,
+            if (node != 0) node = (void *)initChoiceListWidget(node,
                 *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
                 text, 0, 0, 0, 0, 0);
         }
@@ -2577,13 +2577,13 @@ extern "C" void fn_80215500(void) {
 
 }
 
-#pragma scheduling off
-extern "C" void fn_80215504(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, long long arg6)
+#pragma push
+#pragma scheduling 603
+extern "C" void fn_80215504(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6)
 {
-  f32 rate = lbl_80563450;
-  fn_8022BAD0(*((s32 *) (((u8 *) arg0) + 8)), arg1, arg2, 0, arg4, arg5, *((s32 *) (((u8 *) arg0) + 4)), arg6, 0, rate);
+  drawTextIntArgs(*((s32 *) (((u8 *) arg0) + 8)), arg1, arg2, 0, arg4, arg5, *((s32 *) (((u8 *) arg0) + 4)), arg6, 0, 1.0f);
 }
-#pragma scheduling on
+#pragma pop
 extern "C" void fn_80215544(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     /* Forward screen-space query args using the two context handles stored at +4 and +8. */
     screenToViewportRect(*(s32 *)((char *)arg0 + 8), *(s32 *)((char *)arg0 + 4), arg1, arg2, arg3, arg4, arg5, arg6);
