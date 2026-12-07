@@ -102,7 +102,7 @@ extern void fn_8023D704(s32);
 extern void fn_80129AFC(void);
 extern void ClearKeyHistory(void);
 extern void InitMenuSelectionState(void);
-extern s32 fn_80246E4C(void);
+extern s32 runDemoCupSelection(void);
 extern s32 fn_80278A1C(const char *);
 extern s32 fn_80012818(void);
 extern void *getEveRecord(s32);
