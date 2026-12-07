@@ -557,7 +557,7 @@ void fn_801384A0();
 int deformIdealLineAtPoint(void *, float, float, float);
 void fn_80138958(void *, float *);
 #pragma dont_inline fn_80138594
-#pragma dont_inline fn_801385F0
+#pragma dont_inline computeIdealLineWeight
 void fn_80138594(void *object) {
     /* Walk the object's entry list at +0x24; for each type-1 entry, apply its vec3 at +0x8 via fn_80138958. */
     void *entry;
@@ -575,7 +575,7 @@ extern float lbl_80561398, lbl_8056139C, lbl_805613A0, lbl_805613A4, lbl_805613A
 extern float __fabsf(float);
 extern double __fabs(double);
 /* Compute a wrapped smoothstep-like falloff weight from a center over a radius. */
-float fn_801385F0(float position, float period, float center, float radius) {
+float computeIdealLineWeight(float position, float period, float center, float radius) {
     float delta = position - center;
     float weight;
     if ((float)__fabs((double)delta) > period * lbl_80561398) {
@@ -605,20 +605,20 @@ float fn_801385F0(float position, float period, float center, float radius) {
 }
 
 extern float lbl_805613B0, lbl_805613B4;
-extern double fn_8002F234(double);
+extern double mslSqrt(double);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 /* Deforms the ideal-line node loop for one IDEAL_EXT_POINT record: its vec3 gives
  * (pushTime, center arc length, radius). Each substep of at most 0.02 moves every node
- * whose wrapped arc-length falloff weight (fn_801385F0 over period obj+8) is positive
- * sideways by weight*step, along the perpendicular of the average direction of the node
- * and its predecessor, accumulating the pushed total in node+0x2C. Directions and
- * cumulative arc lengths are then recomputed (node+8/0xC unit direction to the next
- * node, node+0x1C arc length, node+0x18 next-segment length); if any segment collapses
- * below 0.5 the deformation aborts. Returns 1 if the full pushTime elapsed without a
- * collapse, 0 otherwise. */
+ * whose wrapped arc-length falloff weight (computeIdealLineWeight over period line->period)
+ * is positive sideways by weight*step, along the perpendicular of the average direction of
+ * the node and its predecessor, accumulating the pushed total in node->pushed. Directions
+ * and cumulative arc lengths are then recomputed (node->dirX/dirY unit direction to the next
+ * node, node->distance arc length, node->segLen next-segment length); if any segment
+ * collapses below 0.5 the deformation aborts. Returns 1 if the full pushTime elapsed without
+ * a collapse, 0 otherwise. */
 int deformIdealLineAtPoint(void *object, float pushTime, float center, float radius)
 {
   struct Vec2
@@ -626,12 +626,32 @@ int deformIdealLineAtPoint(void *object, float pushTime, float center, float rad
     float x;
     float y;
   } tmp[3];
-  char *obj = (char *) object;
-  char *node;
+  struct LineNode
+  {
+    float x;                 /* +0x00 current position */
+    float y;                 /* +0x04 */
+    float dirX;              /* +0x08 unit direction to the next node */
+    float dirY;              /* +0x0C */
+    char pad10[4];
+    struct LineNode *next;   /* +0x14 */
+    float segLen;            /* +0x18 length of the next segment */
+    float distance;          /* +0x1C arc length along the line */
+    char pad20[0x0C];
+    float pushed;            /* +0x2C accumulated sideways push */
+  };
+  struct Line
+  {
+    char pad0[8];
+    float period;            /* +0x08 arc-length period of the falloff */
+    char padC[0x10];
+    struct LineNode *head;   /* +0x1C first node of the circular list */
+  };
+  struct Line *line = (struct Line *) object;
+  struct LineNode *node;
   int collapsed = 0;
-  char *prev;
-  char *cur;
-  char *next;
+  struct LineNode *prev;
+  struct LineNode *cur;
+  struct LineNode *next;
   float step;
   float elapsed;
   float arcLen;
@@ -644,19 +664,19 @@ int deformIdealLineAtPoint(void *object, float pushTime, float center, float rad
   {
     step = pushTime - elapsed;
     step = (step < 0.02f) ? (step) : (0.02f);
-    prev = *((char **) (obj + 0x1C));
-    period = *((float *) (obj + 8));
-    node = *((char **) (prev + 0x14));
+    prev = line->head;
+    period = line->period;
+    node = prev->next;
     do
     {
-      float weight = fn_801385F0(*((float *) (node + 0x1C)), period, center, radius);
+      float weight = computeIdealLineWeight(node->distance, period, center, radius);
       if (weight > 0.0f)
       {
         {
-          float dy = (*((float *) (node + 0xC))) - (*((float *) (prev + 0xC)));
-          float dx = (*((float *) (node + 8))) - (*((float *) (prev + 8)));
-          tmp[1].y = (*((float *) (prev + 0xC))) + (0.5f * dy);
-          tmp[1].x = (*((float *) (prev + 8))) + (0.5f * dx);
+          float dy = node->dirY - prev->dirY;
+          float dx = node->dirX - prev->dirX;
+          tmp[1].y = prev->dirY + (0.5f * dy);
+          tmp[1].x = prev->dirX + (0.5f * dx);
         }
         {
           double dd = *((double *) (&tmp[1]));
@@ -666,51 +686,51 @@ int deformIdealLineAtPoint(void *object, float pushTime, float center, float rad
           float oldx = tmp[2].x;
           tmp[2].x = tmp[2].y;
           tmp[2].y = -oldx;
-          *((float *) (node + 0x2C)) += weight * step;
-          *((float *) node) += tmp[2].x * (weight * step);
-          *((float *) (node + 4)) += tmp[2].y * (weight * step);
+          node->pushed += weight * step;
+          node->x += tmp[2].x * (weight * step);
+          node->y += tmp[2].y * (weight * step);
         }
       }
-      cur = *((char **) (obj + 0x1C));
+      cur = line->head;
       prev = node;
-      node = *((char **) (node + 0x14));
+      node = node->next;
     }
     while (prev != cur);
     arcLen = 0.0f;
     do
     {
-      next = *((char **) (cur + 0x14));
-      *((float *) (cur + 8)) = (*((float *) next)) - (*((float *) cur));
-      segDy = (*((float *) (next + 4))) - (*((float *) (cur + 4)));
-      *((float *) (cur + 0xC)) = segDy;
-      segLen = (float) fn_8002F234((double) (((*((float *) (cur + 8))) * (*((float *) (cur + 8)))) + (segDy * segDy)));
+      next = cur->next;
+      cur->dirX = next->x - cur->x;
+      segDy = next->y - cur->y;
+      cur->dirY = segDy;
+      segLen = (float) mslSqrt((double) ((cur->dirX * cur->dirX) + (segDy * segDy)));
       if (0.01f > segLen)
       {
         segLen = 0.01f;
       }
       invLen = 1.0f / segLen;
-      *((float *) (cur + 8)) *= invLen;
-      *((float *) (cur + 0xC)) *= invLen;
-      *((float *) (cur + 0x1C)) = arcLen;
-      next = *((char **) (cur + 0x14));
+      cur->dirX *= invLen;
+      cur->dirY *= invLen;
+      cur->distance = arcLen;
+      next = cur->next;
       {
         float px;
         float py;
-        py = (*((float *) (cur + 4))) - (*((float *) (next + 4)));
-        px = (*((float *) cur)) - (*((float *) next));
+        py = cur->y - next->y;
+        px = cur->x - next->x;
         tmp[0].y = py;
         tmp[0].x = px;
-        *((float *) (cur + 0x18)) = (float) fn_8002F234((double) ((px * px) + (py * py)));
+        cur->segLen = (float) mslSqrt((double) ((px * px) + (py * py)));
       }
-      if ((*((float *) (cur + 0x18))) < 0.5f)
+      if (cur->segLen < 0.5f)
       {
         collapsed = 1;
       }
-      segLen = *((float *) (cur + 0x18));
-      cur = *((char **) (cur + 0x14));
+      segLen = cur->segLen;
+      cur = cur->next;
       arcLen += segLen;
     }
-    while ((cur != (*((char **) (obj + 0x1C)))) && (collapsed == 0));
+    while ((cur != line->head) && (collapsed == 0));
     elapsed += step;
   }
   while ((elapsed < pushTime) && (collapsed == 0));
