@@ -237,42 +237,43 @@ void drDrawSurfLayout14(struct SurfDraw *surface) {
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void fn_802D42E4(struct SurfDraw *surface) {
+void drDrawSurfLayout14Skinned(struct SurfDraw *surface) {
     extern f32 lbl_804DB068[];
-    register void *object = surface;
-    register u8 *src = (u8 *)surface->positions;
+    register void *surf = surface;
+    register u8 *vertex = (u8 *)surface->positions;
     register s32 count = surface->vertexCount;
-    f32 *base = (f32 *)gxAllocDisplayListBuffer(count * 12);
+    f32 *posBuffer = (f32 *)gxAllocDisplayListBuffer(count * 12);
     s32 i;
-    if (base == 0) {
-        drDrawSurfLayout14(object);
+    /* Rebuild a skinned surface's 12-byte position array by blending each 16-byte vertex between two direction-table vectors with its 0..255 weights, then bind POS/NRM/TEX0 and submit the display list. */
+    if (posBuffer == 0) {
+        drDrawSurfLayout14(surf);
         return;
     }
     {
-        register f32 *out = base;
+        register f32 *dst = posBuffer;
         for (i = 0; i < count; i++) {
             u8 weightA, dirAIndex, dirBIndex, weightB;
-            f32 weight2, weight1;
+            f32 normWeightB, normWeightA;
             f32 *dirA, *dirB;
-            weightA = src[0xE];
-            dirAIndex = src[0xC];
+            weightA = vertex[0xE];
+            dirAIndex = vertex[0xC];
             dirA = (f32 *)((u8 *)lbl_804DB068 + dirAIndex * 12);
-            dirBIndex = src[0xD];
-            weightB = src[0xF];
+            dirBIndex = vertex[0xD];
+            weightB = vertex[0xF];
             dirB = (f32 *)((u8 *)lbl_804DB068 + dirBIndex * 12);
-            weight1 = (1.0f / 255.0f) * (f32)weightA;
-            weight2 = (1.0f / 255.0f) * (f32)weightB;
-            out[0] = *(f32 *)((u8 *)src + 0x0) + dirA[0] * weight1;
-            out[1] = *(f32 *)((u8 *)src + 0x4) + dirA[1] * weight1;
-            out[2] = *(f32 *)((u8 *)src + 0x8) + dirA[2] * weight1;
-            src += 0x10;
-            out[0] += dirB[0] * weight2;
-            out[1] += dirB[1] * weight2;
-            out[2] += dirB[2] * weight2;
-            out += 3;
+            normWeightA = (1.0f / 255.0f) * (f32)weightA;
+            normWeightB = (1.0f / 255.0f) * (f32)weightB;
+            dst[0] = *(f32 *)((u8 *)vertex + 0x0) + dirA[0] * normWeightA;
+            dst[1] = *(f32 *)((u8 *)vertex + 0x4) + dirA[1] * normWeightA;
+            dst[2] = *(f32 *)((u8 *)vertex + 0x8) + dirA[2] * normWeightA;
+            vertex += 0x10;
+            dst[0] += dirB[0] * normWeightB;
+            dst[1] += dirB[1] * normWeightB;
+            dst[2] += dirB[2] * normWeightB;
+            dst += 3;
         }
     }
-    GXSetArray(GX_VA_POS, base, 12);
+    GXSetArray(GX_VA_POS, posBuffer, 12);
     GXSetArray(GX_VA_NRM, surface->normals, 3);
     GXSetArray(GX_VA_TEX0, surface->colors, 4);
     GXCallDisplayList(surface->displayList, surface->listSize);
@@ -1064,7 +1065,7 @@ void fn_802D5F88(s32 arg0) {
     layout = (int)((u8 *)surface)[8];
     switch (layout - 10) {
     case 0: drDrawSurfLayout10(surface); break;
-    case 4: if (fn_802DAC64()) drDrawSurfLayout14(surface); else fn_802D42E4(surface); break;
+    case 4: if (fn_802DAC64()) drDrawSurfLayout14(surface); else drDrawSurfLayout14Skinned(surface); break;
     case 9: fn_802D4458(surface); break;
     case 16: drDrawSurfLayout16(surface); break;
     case 17: fn_802D50B4(surface); break;
