@@ -160,10 +160,9 @@ void fn_80249744(void) {
 }
 
 #pragma push
-#pragma cplusplus on
 #pragma dont_inline on
 #pragma use_lmw_stmw off
-extern "C" s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
+s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern void *operatorNew(int, void *);
     extern void *operatorNewArray(int, void *);
     extern void fn_80128670(void *);
