@@ -50,6 +50,32 @@ static inline void XfmVec(f32 *m, f32 *src, f32 *dst) {
         dst[2] = src[2] * m[8] + (src[0] * m[2] + src[1] * m[5]);
     }
 }
+static inline void ConcatMtx(f32 *dst, f32 *m1, f32 *m2) {
+    if (dst == m2 || dst == m1) {
+        dst[0] = dotProduct3(m1[0], m2[0], m1[3], m2[1], m1[6], m2[2]);
+        dst[3] = dotProduct3(m1[0], m2[3], m1[3], m2[4], m1[6], m2[5]);
+        dst[6] = dotProduct3(m1[0], m2[6], m1[3], m2[7], m1[6], m2[8]);
+        dst[1] = dotProduct3(m1[1], m2[0], m1[4], m2[1], m1[7], m2[2]);
+        dst[4] = dotProduct3(m1[1], m2[3], m1[4], m2[4], m1[7], m2[5]);
+        dst[7] = dotProduct3(m1[1], m2[6], m1[4], m2[7], m1[7], m2[8]);
+        dst[2] = dotProduct3(m1[2], m2[0], m1[5], m2[1], m1[8], m2[2]);
+        dst[5] = dotProduct3(m1[2], m2[3], m1[5], m2[4], m1[8], m2[5]);
+        dst[8] = dotProduct3(m1[2], m2[6], m1[5], m2[7], m1[8], m2[8]);
+    } else {
+        f32 t0 = dotProduct3(m1[0], m2[0], m1[3], m2[1], m1[6], m2[2]);
+        f32 t3 = dotProduct3(m1[0], m2[3], m1[3], m2[4], m1[6], m2[5]);
+        f32 t6 = dotProduct3(m1[0], m2[6], m1[3], m2[7], m1[6], m2[8]);
+        f32 t1 = dotProduct3(m1[1], m2[0], m1[4], m2[1], m1[7], m2[2]);
+        f32 t4 = dotProduct3(m1[1], m2[3], m1[4], m2[4], m1[7], m2[5]);
+        f32 t7 = dotProduct3(m1[1], m2[6], m1[4], m2[7], m1[7], m2[8]);
+        f32 t2 = dotProduct3(m1[2], m2[0], m1[5], m2[1], m1[8], m2[2]);
+        f32 t5 = dotProduct3(m1[2], m2[3], m1[5], m2[4], m1[8], m2[5]);
+        f32 t8 = dotProduct3(m1[2], m2[6], m1[5], m2[7], m1[8], m2[8]);
+        dst[0] = t0; dst[3] = t3; dst[6] = t6;
+        dst[1] = t1; dst[4] = t4; dst[7] = t7;
+        dst[2] = t2; dst[5] = t5; dst[8] = t8;
+    }
+}
 
 extern s32 operatorNewArray(s32, void *, s32);
 extern s32 fn_8002F37C(void *, s32, s32, s32);
