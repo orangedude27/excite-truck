@@ -804,7 +804,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
             (void) v;
             if ((*((s32 *) (r24 + 0x1254))) == 0)
             {
-              fn_8017960C(*((s32 *) (r24 + 0x1268)));
+              getRegisteredObject(*((s32 *) (r24 + 0x1268)));
               fn_8014AEC8(it);
               if (!fn_80141F7C(fn_8014AEC8(it)))
               {
@@ -2899,43 +2899,287 @@ s32 *fn_801500F8(void *vec, s32 *__restrict pValue) {
     data[index] = *pValue;
     return &data[index];
 }
+#pragma push
+#pragma optimization_level 4
+#pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" void *fn_8015011C(void *arg0, void *arg1) {
+    struct Vec2 {
+        f32 x;
+        f32 y;
+        Vec2() {}
+        Vec2(f32 x_, f32 y_) : x(x_), y(y_) {}
+        Vec2 &operator+=(const Vec2 &rhs) {
+            x += rhs.x;
+            y += rhs.y;
+            return *this;
+        }
+    };
     class Entry {
     public:
-        virtual s32 m8();
-        virtual s32 has(void *);
-        virtual s32 m14(void *);
-        virtual void d5(); virtual void d6(); virtual void d7();
-        virtual void d8(); virtual void d9(); virtual void d10();
-        virtual void d11();
-        virtual s32 m30(void *, s32);
-        virtual void d13(); virtual void d14(); virtual void d15();
-        virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
-        virtual s32 m50(void *, void *);
-        virtual s32 m54(void *, void *);
+        virtual const char *m8();
+        virtual s32 has(const void *);
+        virtual void d2();
+        virtual const char *m14(const void *);
+        virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+        virtual f32 m28(const void *, f32);
+        virtual void d9();
+        virtual s32 m30(const void *, s32);
+        virtual void d11(); virtual void d12();
+        virtual Vec2 m3C(const void *);
+        virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18();
+        virtual s32 m54(const void *, const void *);
+    };
+    class Vol {
+    public:
+        virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+        virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+        virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+        virtual void d12(); virtual void d13();
+        virtual void m40(s32);
     };
     extern s32 RegisterTextureByName(void *, s32);
-    extern s32 fn_801D4888();
-    extern u8 lbl_8032D358[];
-    extern u8 lbl_80559F98[];
-    extern u8 lbl_80559FA0[];
-    ((s32 *)arg0)[8] = RegisterTextureByName(lbl_8032D358 + 0xB28, 0);
-    ((s32 *)arg0)[0xD0/4] = ((Entry *)arg1)->m8();
-    ((Entry *)arg1)->m8();
-    ((s32 *)arg0)[3] = fn_801D4888();
-    if (((Entry *)arg1)->has(lbl_80559F98) == 0) {
-        ((s32 *)arg0)[0x38/4] = 2;
-        ((u8 *)arg0)[0xCC] = (u8)((Entry *)arg1)->m30(lbl_80559FA0, 1);
-        ((s32 *)arg0)[0x38/4] = 3;
-    } else {
-        ((s32 *)arg0)[0x38/4] = ((Entry *)arg1)->m54(lbl_80559F98, lbl_8032D358 + 0xB38);
-        ((s32 *)arg0)[0x10/4] = ((Entry *)arg1)->m14(lbl_8032D358 + 0xB54);
-        ((s32 *)arg0)[0x10/4] = fn_801D4888();
+    extern void *fn_801D4888(const char *);
+    extern void *fn_802C6B44(void *);
+    extern u8 *ResourceEntry_GetName(void *);
+    extern void mrModelRegisterNameOverrides(void *, s32);
+    extern void MRModel_ReleaseResource(void *);
+    extern s32 fn_802C6FC0(void *, s32, s32);
+    extern void fn_801EA140(void *);
+    extern void fn_801EA1E0(void *, s32, f32, f32);
+    extern void fn_801E9DC4(void *);
+    extern void fn_801E9E30(void *, void *);
+    extern void *fn_80178C9C(void);
+    extern void MRModel_GetBoundingBoxArray(s32, f32 *);
+    extern void fn_80136594(void *, void *, const Vec2 &);
+    extern f64 fn_8002F234(f32);
+    extern void PSVECCrossProduct(const f32 *, const f32 *, f32 *);
+    extern f64 fn_8002EFA8(f32);
+    extern s32 fn_801FB1F4(s32);
+    extern s32 fn_801FA8E0(void *, f32 *, s32);
+    extern u8 lbl_803338C0[];
+    extern void *lbl_80559F90;
+    extern u8 lbl_80559F98;
+    extern u8 lbl_80559FA0;
+    extern u8 lbl_80559FA8;
+    extern u8 lbl_80559FB0;
+    extern s32 lbl_8055E258;
+    extern s32 lbl_8055E254;
+    extern s32 lbl_80559ECC;
+    extern s32 lbl_80559ED0;
+    extern s32 lbl_80559ED4;
+    extern s32 lbl_80559ED8;
+    extern s32 lbl_80559EDC;
+    struct Helper {
+        static inline void overrideTex(u8 *model, const u8 *tex) {
+            void *res = fn_802C6B44(model);
+            u8 ov[0x2C];
+            s32 i;
+            memset(ov, 0, 0x2C);
+            {
+                u8 *dp_ = ov + 0x14;
+                s32 n_ = 0x10;
+                while ((s8)(*dp_++ = *tex++) != 0) {
+                    if (--n_ <= 0) {
+                        dp_[-1] = 0;
+                        break;
+                    }
+                }
+            }
+            *(s32 *)(ov + 0x10) = 1;
+            for (i = 0; i < *(s32 *)res; i++) {
+                const u8 *sp_ = ResourceEntry_GetName(*(u8 **)((u8 *)res + 4) + i * 0x10);
+                u8 *dp_ = ov;
+                s32 n_ = 0x10;
+                while ((s8)(*dp_++ = *sp_++) != 0) {
+                    if (--n_ <= 0) {
+                        dp_[-1] = 0;
+                        break;
+                    }
+                }
+                mrModelRegisterNameOverrides(ov, 1);
+            }
+            MRModel_ReleaseResource(res);
+        }
+    };
+    u8 *strings = lbl_8032D358;
+    u8 *self = (u8 *)arg0;
+    Entry *entry = (Entry *)arg1;
+    f32 mtx[12];
+    *(s32 *)(self + 0x20) = RegisterTextureByName(strings + 0xB28, 0);
+    *(const char **)(self + 0xD0) = entry->m8();
+    *(void **)(self + 0xC) = fn_801D4888(entry->m8());
+    {
+        const void *typeKey = &lbl_80559F98;
+        const void *typeTable = strings + 0xB38;
+        *(s32 *)(self + 0x38) = entry->has(typeKey) ? entry->m54(typeKey, typeTable) : 2;
     }
-    return arg0;
+    *(u8 *)(self + 0xCC) = (u8)entry->m30(&lbl_80559FA0, 1);
+    *(s32 *)(self + 0x38) = 3;
+    if (*(s32 *)(self + 0x38) == 4) {
+        if (entry->has(strings + 0xB54) != 0) {
+            *(void **)(self + 0x10) = fn_801D4888(entry->m14(strings + 0xB54));
+        } else {
+            Abend_Log(strings + 0xB64, entry->m8());
+            *(void **)(self + 0x10) = *(void **)(self + 0xC);
+        }
+        *(f32 *)(self + 0x1C) = entry->m28(strings + 0xBC4, 2.0f);
+    }
+    if (lbl_8055E258++ == 0) {
+        u8 *m1 = strings + 0xBD0;
+        u8 *m2 = strings + 0xBE0;
+        u8 *m3 = strings + 0xBF0;
+        Helper::overrideTex(m1, &lbl_80559FA8);
+        Helper::overrideTex(m2, &lbl_80559FA8);
+        Helper::overrideTex(m3, &lbl_80559FA8);
+        lbl_8055E254 = fn_802C6FC0(m2, 1, 0);
+        lbl_80559ED0 = fn_802C6FC0(m1, 0, 0);
+        lbl_80559ECC = fn_802C6FC0(m3, 0, 0);
+        lbl_80559ED4 = fn_802C6FC0(strings + 0xC00, 0, 0);
+        lbl_80559ED8 = fn_802C6FC0(strings + 0xC18, 0, 0);
+        lbl_80559EDC = RegisterTextureByName(strings + 0xC28, 0);
+    }
+    {
+        Vec2 sum;
+        Vec2 dir;
+        Vec2 fwd;
+        s32 count = 0;
+        char buf[0x20];
+        sum.x = 0.0f;
+        sum.y = 0.0f;
+        for (;;) {
+            ((s32 (*)(char *, const char *, ...))sprintf)(buf, (const char *)&lbl_80559F90, count);
+            if (entry->has(buf) == 0) {
+                break;
+            }
+            count++;
+            sum += entry->m3C(buf);
+        }
+        sum.x *= 1.0f / (f32)count;
+        sum.y *= 1.0f / (f32)count;
+        *(f32 *)(self + 0x0) = sum.x;
+        *(f32 *)(self + 0x4) = 0.0f;
+        *(f32 *)(self + 0x8) = sum.y;
+        fn_801EA140(self);
+        fn_801EA1E0(self + 4, 1, *(f32 *)(self + 0x0), *(f32 *)(self + 0x8));
+        *(f32 *)(self + 0x24) = sum.x;
+        *(f32 *)(self + 0x28) = 0.0f;
+        *(f32 *)(self + 0x2C) = sum.y;
+        fn_801E9DC4(self + 0x30);
+        fn_801E9E30(self + 0x30, self + 0x24);
+        *(f32 *)(self + 0xBC) = 0.0f;
+        *(u32 *)(self + 0x3C) = 0xFF00FF00;
+        *(u32 *)(self + 0x40) = 0xFF64FF64;
+        *(u32 *)(self + 0x44) = 0x6000FF00;
+        *(u32 *)(self + 0x48) = 0x6064FF64;
+        *(u32 *)(self + 0x4C) = 0xFF00D200;
+        *(u32 *)(self + 0x50) = 0xFFFF0000;
+        *(u32 *)(self + 0x54) = 0xFFFF6464;
+        *(u32 *)(self + 0x58) = 0x60FF0000;
+        *(u32 *)(self + 0x5C) = 0x60FF6464;
+        *(u32 *)(self + 0x60) = 0xFFD20000;
+        *(u32 *)(self + 0x64) = 0xFF0000FF;
+        *(u32 *)(self + 0x68) = 0xFF6464FF;
+        *(u32 *)(self + 0x6C) = 0x600000FF;
+        *(u32 *)(self + 0x70) = 0x606464FF;
+        *(u32 *)(self + 0x74) = 0xFF0000D2;
+        *(u32 *)(self + 0x8C) = 0xFF4000C4;
+        *(u32 *)(self + 0x90) = 0xFF4064C4;
+        *(u32 *)(self + 0x94) = 0x604000C4;
+        *(u32 *)(self + 0x98) = 0xFF4064C4;
+        *(u32 *)(self + 0x9C) = 0xFF4000C4;
+        *(u32 *)(self + 0xA0) = 0xFF4000C4;
+        *(u32 *)(self + 0xA4) = 0xFF4064C4;
+        *(u32 *)(self + 0xA8) = 0x604000C4;
+        *(u32 *)(self + 0xAC) = 0xFF4064C4;
+        *(u32 *)(self + 0xB0) = 0xFF4000C4;
+        *(s32 *)(self + 0xB8) = 0;
+        *(s32 *)(self + 0xC0) = 0;
+        {
+            s32 i;
+            for (i = 0; i < 8; i++) {
+                self[0xC4 + i] = 0;
+            }
+        }
+        {
+            void *track = fn_80178C9C();
+            if (*(s32 *)(self + 0x38) == 3) {
+                f32 bbox[6];
+                f32 cross[3];
+                struct { u8 *node; f32 t; s32 pad; } trackRes;
+                f32 vecA[3];
+                f32 vecB[3];
+                f32 halfX, halfZ, halfY;
+                u8 *vol;
+
+                MRModel_GetBoundingBoxArray(lbl_80559ED4, bbox);
+                mtx[0] = 1.0f; mtx[1] = 0.0f; mtx[2] = 0.0f;
+                mtx[3] = 0.0f; mtx[4] = 1.0f; mtx[5] = 0.0f;
+                mtx[6] = 0.0f; mtx[7] = 0.0f; mtx[8] = 1.0f;
+                mtx[9] = 0.0f; mtx[10] = 0.0f; mtx[11] = 0.0f;
+                mtx[9] = *(f32 *)(self + 0x0);
+                mtx[10] = *(f32 *)(self + 0x4);
+                mtx[11] = *(f32 *)(self + 0x8);
+                fn_80136594(&trackRes, track, Vec2(*(f32 *)(self + 0x0), *(f32 *)(self + 0x8)));
+                {
+                    u8 *node = trackRes.node;
+                    f32 t = trackRes.t;
+                    u8 *next = *(u8 **)(node + 0x14);
+                    f32 dx = *(f32 *)(next + 8) - *(f32 *)(node + 8);
+                    f32 dy = *(f32 *)(next + 0xC) - *(f32 *)(node + 0xC);
+                    dir.x = *(f32 *)(node + 8) + t * dx;
+                    dir.y = *(f32 *)(node + 0xC) + t * dy;
+                    f32 invLen = 1.0f / (f32)fn_8002F234(dir.x * dir.x + dir.y * dir.y);
+                    dir.x *= invLen;
+                    dir.y *= invLen;
+                    fwd.x = mtx[6];
+                    fwd.y = mtx[8];
+                    vecB[0] = dir.x; vecB[1] = 0.0f; vecB[2] = dir.y;
+                    vecA[0] = fwd.x; vecA[1] = 0.0f; vecA[2] = fwd.y;
+                    PSVECCrossProduct(vecA, vecB, cross);
+                    bool isPos = cross[1] > 0.0f;
+                    if (isPos) {
+                        *(f32 *)(self + 0xBC) = (f32)fn_8002EFA8(dir.x * fwd.x + dir.y * fwd.y);
+                    } else {
+                        *(f32 *)(self + 0xBC) = -(f32)fn_8002EFA8(dir.x * fwd.x + dir.y * fwd.y);
+                    }
+                }
+                halfX = 1.0f + ((bbox[1] - bbox[0]) * 1.5f) / 2.0f;
+                halfZ = 1.0f + ((bbox[5] - bbox[4]) * 1.5f) / 2.0f;
+                halfY = 1.0f + (bbox[3] - bbox[2]);
+                vol = (u8 *)operatorNew(0x38, &lbl_80559FB0);
+                if (vol != 0) {
+                    *(s32 *)(vol + 0x0C) = 0;
+                    *(s32 *)(vol + 0x04) = 0;
+                    *(s32 *)(vol + 0x08) = 0;
+                    *(u32 *)(vol + 0x18) = 0x424F5820;
+                    *(f32 *)(vol + 0x10) = 0.0f;
+                    *(f32 *)(vol + 0x14) = 0.0f;
+                    *(s32 *)(vol + 0x20) = 100;
+                    *(s32 *)(vol + 0x1C) = 0;
+                    *(void **)(vol + 0x00) = lbl_803338C0;
+                    *(f32 *)(vol + 0x24) = halfX;
+                    *(f32 *)(vol + 0x28) = halfY;
+                    *(f32 *)(vol + 0x2C) = halfX;
+                    *(s32 *)(vol + 0x34) = 0;
+                    *(f32 *)(vol + 0x30) = 0.2f + (f32)fn_8002F234(halfX * halfX + (halfX * halfX + halfY * halfY));
+                }
+                *(void **)(self + 0xB4) = vol;
+                ((Vol *)vol)->m40(1000);
+                *(s32 *)(self + 0xC0) = fn_801FB1F4(1);
+                *(s32 *)(self + 0xB8) = fn_801FA8E0(*(void **)(self + 0xB4), mtx, *(s32 *)(self + 0xC0));
+                {
+                    u8 *b = *(u8 **)(self + 0xB4);
+                    *(f32 *)(b + 0x24) = halfX;
+                    *(f32 *)(b + 0x28) = halfY;
+                    *(f32 *)(b + 0x2C) = halfZ;
+                }
+            }
+        }
+    }
+    return self;
 }
-#pragma cplusplus off
+#pragma pop
 
 #pragma pop
 s32 fn_80150AD8(s32 object, s32 deleteFlag) {
@@ -5586,147 +5830,140 @@ extern "C" void *fn_80204BB4(void);
 extern "C" f32 fn_801EA0E8(f32, f32);
 extern "C" f64 fn_8002F234(void);
 extern "C" int sprintf(void *, void *, s32);
+#pragma push
+#pragma processor 750
 extern "C" void fn_8014FC8C(s32 arg0) {
     class EvalObj { public: virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual f32 eval(void *, f32); };
     class LfoObj { public: virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void *lookup(void *, void *); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void *get(s32); };
     class Manager { public: virtual void d0(); virtual void *get(s32); };
-    class Entry { public: virtual void d0(); virtual s32 has(void *); virtual void d2(); virtual void next(void *); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void *value(void *); };
-    s32 sp8, spC;
+    class Entry { public: virtual void d0(); virtual s32 has(void *); virtual void d2(); virtual void next(void *); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual Vec2 value(void *); };
     void *sp10p;
-    f32 sp18, sp1C, sp20, sp24;
-    s32 sp28, sp2C;
-    f32 sp30, sp34, sp38;
+    Vec2 pt;
+    Vec pos;
     u8 sp40[32];
-    u8 sp60[288];
+    Vec2 pts[32];
+    u8 *strings = lbl_8032D358;
     void *resource;
-    s32 i, j, k, size, handle;
+    s32 i;
     f32 f1v;
-    struct G_t { u8 *strings; void *manager; void *e; s32 idx; void *o; u8 *dst; } G;
-    G.strings = lbl_8032D358;
     lbl_8055E24C = lbl_805616D4;
-    fn_8013A0B0(&sp10p, G.strings + 0xAB0, &lbl_80559F4C);
+    fn_8013A0B0(&sp10p, strings + 0xAB0, &lbl_80559F4C);
     {
-        G.o = sp10p;
-        if (G.o != 0) {
-            lbl_8055E24C = lbl_805616D8 * ((EvalObj *)G.o)->eval(G.strings + 0xABC, lbl_805616DC);
+        void *o = sp10p;
+        if (o != 0) {
+            lbl_8055E24C = lbl_805616D8 * ((EvalObj *)o)->eval(strings + 0xABC, lbl_805616DC);
             {
-                f32 v = ((EvalObj *)G.o)->eval(G.strings + 0xACC, lbl_8056164C);
-                lbl_80559EB4 = v;
-                Abend_Log(G.strings + 0xADC, v);
+                lbl_80559EB4 = ((EvalObj *)o)->eval(strings + 0xACC, 1.0f);
+                Abend_Log(strings + 0xADC, lbl_80559EB4);
             }
         }
     }
     fn_8013A198(&sp10p, -1);
-    G.manager = getQuietValueFile((const char *)((LfoObj *)(*(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20)))->lookup(G.strings + 0xAFC, G.strings + 0xB0C));
-    if (G.manager != 0) {
-        G.idx = 0;
-        while ((G.e = ((Manager *)G.manager)->get(G.idx)) != 0) {
-            void *r = fn_80204CF0();
-            void *check;
-            if (((Entry *)G.e)->has(G.strings + 0xA30) != 0) {
-                ((Entry *)G.e)->next(G.strings + 0xA30);
-                check = (void *)fn_80204BB4();
+    void *manager = getQuietValueFile((const char *)((LfoObj *)(*(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20)))->lookup(strings + 0xAFC, strings + 0xB0C));
+    bool found;
+    if (manager != 0) {
+        s32 idx = 0;
+        void *e;
+        while ((e = ((Manager *)manager)->get(idx)) != 0) {
+            s32 r = (s32)fn_80204CF0();
+            s32 check;
+            if (((Entry *)e)->has(strings + 0xA30) != 0) {
+                ((Entry *)e)->next(strings + 0xA30);
+                check = (s32)fn_80204BB4();
             } else check = r;
             if (check == r) {
+                s32 spC;
                 void *alloc = (void *)operatorNew(0xD4, &lbl_80559F80);
-                if (alloc != 0) alloc = fn_8015011C(alloc, G.e);
-                    spC = (s32)alloc;
+                if (alloc != 0) alloc = fn_8015011C(alloc, e);
+                spC = (s32)alloc;
                 fn_801500F8((void *)(arg0 + 0x14), &spC);
             }
-            G.idx++;
+            idx++;
         }
-        releaseValueFile(G.manager);
+        releaseValueFile(manager);
+        found = true;
     } else {
+        found = false;
+    }
+    if (!found) {
         void *lfo = *(void **)((u8 *)getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC()) + 0x20);
-        G.idx = 0;
-        while ((G.e = ((LfoObj *)lfo)->get(G.idx)) != 0) {
-            if (((Entry *)G.e)->has(&lbl_80559F88) != 0) {
+        s32 idx = 0;
+        void *e;
+        while ((e = ((LfoObj *)lfo)->get(idx)) != 0) {
+            if (((Entry *)e)->has(&lbl_80559F88) != 0) {
+                s32 sp8;
                 void *alloc = (void *)operatorNew(0xD4, &lbl_80559F80);
-                if (alloc != 0) alloc = fn_8015011C(alloc, G.e);
-                    sp8 = (s32)alloc;
+                if (alloc != 0) alloc = fn_8015011C(alloc, e);
+                sp8 = (s32)alloc;
                 fn_801500F8((void *)(arg0 + 0x14), &sp8);
             }
-            G.idx++;
+            idx++;
         }
     }
-    resource = getQuietValueFile((const char *)(G.strings + 0xB1C));
+    resource = getQuietValueFile((const char *)(strings + 0xB1C));
     if (resource != 0) {
-        G.idx = 0;
-        while (((G.e = ((Manager *)resource)->get(G.idx)) != 0)) {
-            sp20 = lbl_80561648;
-            sp24 = lbl_80561648;
+        s32 idx = 0;
+        void *e;
+        while (((e = ((Manager *)resource)->get(idx)) != 0)) {
+            Vec2 sum;
+            sum.x = 0.0f;
+            sum.y = 0.0f;
             {
-                G.dst = sp60;
                 s32 n = 0;
+                Vec2 *dst = pts;
                 while (1) {
-                    sprintf(sp40, &lbl_80559F90, n);
-                    if (((Entry *)G.e)->has(sp40) == 0) break;
-                    void *tmp = ((Entry *)G.e)->value(sp40);
-                    sp28 = (s32)tmp;
-                    sp2C = (s32)tmp;
-                    {
-                        f32 fy = *(f32 *)&sp28;
-                        f32 fx = *(f32 *)&sp2C;
-                        sp20 += fy;
-                        *(f32 *)G.dst = fy;
-                        *(f32 *)(G.dst + 4) = fx;
-                        sp24 += fx;
-                    }
-                    G.dst += 8;
+                    ((int (*)(void *, void *, ...))sprintf)(sp40, &lbl_80559F90, n);
+                    if (((Entry *)e)->has(sp40) == 0) break;
+                    pt = ((Entry *)e)->value(sp40);
                     n++;
+                    sum.x += pt.x;
+                    dst->x = pt.x;
+                    dst->y = pt.y;
+                    sum.y += pt.y;
+                    dst++;
                 }
-                i = n;
                 {
-                    u8 *p = sp60;
-                    f32 avg1 = sp20 * (lbl_8056164C / (f32)n);
-                    f32 avg2 = sp24 * (lbl_8056164C / (f32)n);
-                    sp20 = avg1;
-                    sp24 = avg2;
-                    if (n > 0) {
-                        f32 maxv = lbl_80561648;
-                        u32 ctr = n;
-                        do {
-                            f32 dy = *(f32 *)(p + 4) - avg2;
-                            f32 dx = *(f32 *)p - avg1;
-                            sp1C = dy;
-                            sp18 = dx;
-                            f32 dist = dx * dx + dy * dy;
-                            if (!(maxv > dist)) maxv = dist;
-                            p += 8;
-                            ctr--;
-                        } while (ctr);
-                        f1v = maxv;
-                    } else f1v = lbl_80561648;
+                    Vec2 *p = pts;
+                    sum.x = sum.x * (1.0f / (f32)n);
+                    sum.y = sum.y * (1.0f / (f32)n);
+                    f32 maxv = 0.0f;
+                    s32 k;
+                    for (k = 0; k < n; k++, p++) {
+                        Vec2 diff;
+                        diff.y = p->y - sum.y;
+                        diff.x = p->x - sum.x;
+                        f32 dist = diff.x * diff.x + diff.y * diff.y;
+                        maxv = (maxv > dist) ? maxv : dist;
+                    }
+                    f1v = maxv;
                 }
             }
             {
-                f32 rad = (f32)fn_8002F234();
-                f32 diag = fn_801EA0E8(sp20, sp24);
-                sp34 = diag;
-                sp30 = sp20;
-                sp38 = sp24;
+                f32 rad = (f32)((f64 (*)(f64))fn_8002F234)(f1v);
+                f32 z = sum.y;
+                pos.y = fn_801EA0E8(sum.x, z);
+                pos.x = sum.x;
+                pos.z = z;
                 void *alloc = (void *)operatorNew(0x14, &lbl_80559F40);
                 if (alloc != 0) {
-                    *(f32 *)alloc = sp30;
-                    *(f32 *)((u8 *)alloc + 4) = sp34;
-                    *(f32 *)((u8 *)alloc + 8) = sp38;
+                    ((f32 *)alloc)[0] = pos.x;
+                    ((f32 *)alloc)[1] = pos.y;
+                    ((f32 *)alloc)[2] = pos.z;
                     *(f32 *)((u8 *)alloc + 12) = rad;
                     *((u8 *)alloc + 16) = 1;
                 }
                 {
-                    s32 **a = (s32 **)(arg0 + 0x220);
                     s32 cnt = *(s32 *)(arg0 + 0x224);
+                    s32 *arr = *(s32 **)(arg0 + 0x220);
                     *(s32 *)(arg0 + 0x224) = cnt + 1;
-                    (*a)[cnt] = (s32)alloc;
+                    arr[cnt] = (s32)alloc;
                 }
             }
-            G.idx++;
+            idx++;
         }
         releaseValueFile(resource);
     }
 }
-
-#pragma cplusplus reset
 
 extern unsigned long lbl_80559E94;
 extern unsigned long lbl_80559E9C;
