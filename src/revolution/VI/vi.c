@@ -364,27 +364,32 @@ static inline u32 __getCurrentHalfLine(void)
     return ((vcount - 1) * 2) + ((hcount - 1) / CurrTiming->hlw);
 }
 
+static inline u32 __getCurrentFieldEvenOdd(void)
+{
+    return __getCurrentHalfLine() < CurrTiming->nhlines;
+}
+
 static inline BOOL __setRegs(void)
 {
     s32 regIndex;
     u64 mask;
 
-    if (lbl_8055DB70 == 1U && !(__getCurrentHalfLine() < CurrTiming->nhlines)) {
-        return FALSE;
+    if (lbl_8055DB70 != 1U || __getCurrentFieldEvenOdd()) {
+        while (lbl_8055DB78 != 0) {
+            regIndex = cntlzd(lbl_8055DB78);
+            __VIRegs[regIndex] = regs[regIndex];
+            mask = (u64)1 << (63 - regIndex);
+            lbl_8055DB78 &= ~mask;
+        }
+
+        lbl_8055DB70 = 0U;
+        CurrTiming = HorVer.timing;
+        CurrTvMode = HorVer.tv;
+        lbl_8055DB94 = lbl_8055DB98;
+        return TRUE;
     }
 
-    while (lbl_8055DB78 != 0) {
-        regIndex = cntlzd(lbl_8055DB78);
-        __VIRegs[regIndex] = regs[regIndex];
-        mask = (u64)1 << (63 - regIndex);
-        lbl_8055DB78 &= ~mask;
-    }
-
-    lbl_8055DB70 = 0U;
-    CurrTiming = HorVer.timing;
-    CurrTvMode = HorVer.tv;
-    lbl_8055DB94 = lbl_8055DB98;
-    return TRUE;
+    return FALSE;
 }
 
 void __VIRetraceHandler(s16 intr, OSContext *context)
