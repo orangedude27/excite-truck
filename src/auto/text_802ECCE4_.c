@@ -1,8 +1,8 @@
 #include "types.h"
 // Symbol guide (the project cannot rename game symbols yet): copyMovieName
 // (fn_802ECCE4), initMovieRecord (fn_802ECD68), popSingleMovie (fn_802ECDF4),
-// playSingleMovie (fn_802ECE48), retireSingleMovie (fn_802ECEC0), playUISingle
-// (fn_802ECEC4), hasSingleMovie (fn_802ECEEC), openMovieRecord (movieOpen),
+// playSingleMovie (fn_802ECE48), fn_802ECEC0 (stops the current movie),
+// playUiSingleMovie (fn_802ECEC4), hasSingleMovie (fn_802ECEEC), openMovieRecord (movieOpen),
 // movieNameMatches (movieMatchesName), playMovie (moviePlay), destroyMovie
 // (movieDestroy), setupMovieDraw (fn_802ED038), movieFinished (movieHasFinished).
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -87,7 +87,7 @@ s32 fn_802ECD68(void *record, void *name, s32 mode) {
 s32 fn_802ECDF4(void) {
     /* Retire the movie at the head of the single-movie list: close the movie it
      * opened, free the node and let the entry behind it take its place. 0 when the
-     * list is empty; fn_802ECEC4 pops one and then queues the "uisingle" movie. */
+     * list is empty; playUiSingleMovie pops one and then queues the "uisingle" movie. */
     SingleMovieInfo *next;
 
     if (lbl_805600F8 != 0) {
@@ -129,7 +129,7 @@ s32 fn_802ECEC0(void) {
 #pragma dont_inline reset
 
 /* Stop the current single movie, then play the "uisingle" movie on its own. */
-void fn_802ECEC4(void) {
+void playUiSingleMovie(void) {
     fn_802ECEC0();
     fn_802ECE48(lbl_8055D300);
 }
