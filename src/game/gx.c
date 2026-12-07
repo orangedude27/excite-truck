@@ -136,6 +136,16 @@ extern char lbl_804C97D8;
 #pragma small_data on
 extern void GXSetTevColor(int, ...);
 extern unsigned long gxPackRGBA(int, int, int, int);
+/* Readable names for the file-local transform helpers/types that the decompiler
+ * generated with the _802D1C04 suffix (they belong to gxApplyViewXform's group).
+ * The macros keep the old spellings compiling until every use is rewritten. */
+#define Vec_802D1C04 GXVec3
+#define Mtx33_802D1C04 GXMtx33
+#define Xform_802D1C04 GXXform
+#define Mtx24_802D1C04 GXMtx24
+#define mulVecSR_802D1C04 gxMulVecSR
+#define mtx33Transpose_802D1C04 gxMtx33Transpose
+#define xformInverse_802D1C04 gxXformInverse
 typedef struct { float x, y, z; } Vec_802D1C04;
 // 3x3 matrix times vector (MTXMultVecSR shape); src/dst may alias.
 static inline void mulVecSR_802D1C04(const float *m, const float *src, float *dst) {
@@ -2388,9 +2398,9 @@ extern int PSMTXRotRad(void *, float, float, float);
 extern int PSMTXConcat(void *, void *, void *);
 extern int GXSetCurrentMtx(int);
 extern int GXLoadNrmMtxImm(void *, int);
-extern int fn_802C8588(void *, void *, void *);
+extern int buildLookAtFrame(void *, void *, void *);
 extern float lbl_80564F90, lbl_80564FD8;
-extern unsigned char lbl_8055FD19;
+extern unsigned char sSurfaceMtxActive;
 extern Mtx24_802D1C04 lbl_802FAC90;
 extern float lbl_80564F90, lbl_80564FD8, lbl_80564F88;
 #pragma push
@@ -2403,7 +2413,7 @@ extern float lbl_80564F90, lbl_80564FD8, lbl_80564F88;
  * mirroring the original's source-level alias check - and composed with the
  * camera transform sViewFrom into comb, which becomes GX position matrix 0.
  * A surface draw that left its own matrix selected is undone first (see
- * lbl_8055FD19, set by the surface renderer in drgc_surf.c).
+ * sSurfaceMtxActive, set by the surface renderer in drgc_surf.c).
  *
  * The active pipeline mode (the mode word at the start of gRenderRequest) then
  * picks the texture-matrix setup: 2/3 build the water/reflection 2x4 matrix
@@ -2467,16 +2477,16 @@ void gxApplyViewXform(void)
     fn_80015B20(&comb, b, &inv);
     transformToGXPosMtx(sBssHead_802D18E8, &comb);
     GXLoadPosMtxImm(sBssHead_802D18E8, 0);
-    if (lbl_8055FD19 != 0)
+    if (sSurfaceMtxActive != 0)
     {
-      lbl_8055FD19 = 0;
+      sSurfaceMtxActive = 0;
       GXSetCurrentMtx(0);
     }
     switch (*(int *)(sBssGap_B0_802CF850 + 4))
     {
       case 2:
       case 3:
-        fn_802C8588(&rel, &((Xform_802D1C04 *)sViewTo_802D18E8)->t, &((Xform_802D1C04 *)sViewFrom_802D18E8)->t);
+        buildLookAtFrame(&rel, &((Xform_802D1C04 *)sViewTo_802D18E8)->t, &((Xform_802D1C04 *)sViewFrom_802D18E8)->t);
         *(double *)&relInv.r.m[0] = *(double *)&rel.r.m[0];
         *(int *)&relInv.r.m[2] = *(int *)&rel.r.m[2];
         *(double *)&relInv.r.m[3] = *(double *)&rel.r.m[3];
