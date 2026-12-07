@@ -1659,13 +1659,13 @@ void fn_80195654(void *arg0, void *arg1)
       float baseA = *((float *) (((char *) first) + 0x24));
       float deltaA = nextA - baseA;
       float scaleA = *((float *) (((char *) arg0) + 0x1A4));
-      float baseB = *((float *) (((char *) second) + 0x24));
-      float nextB = *((float *) (((char *) right) + 0x24));
-      float deltaB;
-      float scaleB = *((float *) (((char *) arg0) + 0x170));
-      float valueA = baseA + (scaleA * deltaA);
-      float valueB = baseB + (scaleB * (nextB - baseB));
-      float fraction = difference / threshold;
+      float baseB, nextB, deltaB, scaleB, valueA, valueB, fraction;
+      nextB = *((float *) (((char *) right) + 0x24));
+      baseB = *((float *) (((char *) second) + 0x24));
+      scaleB = *((float *) (((char *) arg0) + 0x170));
+      valueA = baseA + (scaleA * deltaA);
+      valueB = baseB + (scaleB * (nextB - baseB));
+      fraction = difference / threshold;
       interpolated = valueB + (fraction * (valueA - valueB));
     }
   }
@@ -1689,7 +1689,10 @@ void fn_80195654(void *arg0, void *arg1)
   }
   else
   {
-    ((void (*)(void *, void *, float)) fn_80194FD0)(arg0, arg1, interpolated);
+    if (1)
+    {
+      ((void (*)(void *, void *, float)) fn_80194FD0)(arg0, arg1, interpolated);
+    }
     if (((*((float *) (((char *) arg0) + 0x26C))) - (*((float *) (((char *) arg0) + 0x1E4)))) < (*((float *) (((char *) arg0) + 0x2BC))))
     {
       *((struct IntPair *) (&scratch)) = *((struct IntPair *) arg1);
@@ -1703,7 +1706,7 @@ void fn_80195654(void *arg0, void *arg1)
       }
     }
   }
-  do { fn_801971AC(arg0, arg1); } while (0);
+  fn_801971AC(arg0, arg1);
   *((float *) (((char *) arg0) + 0x1C)) = ((float *) arg1)[2];
   fn_801981A0(arg0, arg1);
   fn_8019743C(arg0, arg1);
