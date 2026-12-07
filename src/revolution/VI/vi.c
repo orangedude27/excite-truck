@@ -180,13 +180,13 @@ struct SomeVIStruct {
     u32 rtfbb;
     u32 rbfbb;
     VITiming *timing;
-    u8 unk_0x58[0x28];
 };
 
 // --- .bss (0x8038F320 - 0x8038F4C0) ---
 static u16 regs[60];
 static SomeVIStruct lbl_8038F398;
 #define HorVer lbl_8038F398
+static s32 lbl_8038F3F0[10];
 static u16 shdwRegs[60];
 static u8 lbl_8038F490[0x30];
 
@@ -342,9 +342,6 @@ extern u8 lbl_8037B5B0[0x30];
 
 void __VIRetraceHandler(s16 intr, OSContext *context)
 {
-  register u16 *regBase = regs;
-  register OSContext *ctx = context;
-  register u16 *regLoop;
   OSContext exceptionContext;
   BOOL intr1;
   s16 spA;
@@ -365,12 +362,10 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
   u32 temp_r5;
   u32 temp_r6;
   u32 temp_r6_2;
-  u32 var_r29;
+  VITVFormat var_r29;
   u32 var_r4;
   u32 var_r4_2;
   u32 var_r7;
-  void *temp_r3_9;
-  SomeVIStruct *hv = (SomeVIStruct *) (regBase + (0x78 / 2));
   var_r6 = 0;
   temp_r3 = __VIRegs[24];
   if (temp_r3 & 0x8000)
@@ -415,7 +410,7 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
       lbl_8055DB58(spA, sp8);
     }
     OSClearContext(&exceptionContext);
-    OSSetCurrentContext(ctx);
+    OSSetCurrentContext(context);
     return;
   }
   temp_r4 = lbl_8055DBD0;
@@ -459,22 +454,17 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
     if ((((u32) (temp_r3_5 << __cntlzw(temp_r3_5 ^ (((var_r7 - 1) * 2) + ((temp_r5 - 1) / ((u16) CurrTiming->hlw)))))) >> 0x1FU) != 0)
     {
       block_28:
-      regLoop = regBase;
       while (lbl_8055DB78 != 0)
       {
-        u32 hi = lbl_8055DB78 >> 32;
-        u32 lo = lbl_8055DB78 & 0xFFFFFFFF;
-        var_r4_3 = __cntlzw(hi);
-        if (var_r4_3 >= 32) {
-          var_r4_3 = __cntlzw(lo) + 32;
-        }
-        __VIRegs[var_r4_3] = regLoop[var_r4_3];
+        var_r4_3 = cntlzd(lbl_8055DB78);
+        __VIRegs[var_r4_3] = regs[var_r4_3];
         lbl_8055DB78 &= ~(((u64) 1) << (63 - var_r4_3));
       }
 
       var_r6_2 = 1;
-      CurrTiming = hv->timing;
-      CurrTvMode = hv->tv;
+      CurrTiming = HorVer.timing;
+      CurrTvMode = HorVer.tv;
+      lbl_8038F3F0[0] = 0;
       lbl_8055DB70 = 0U;
       lbl_8055DB94 = lbl_8055DB98;
     }
@@ -497,25 +487,7 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
     ((void (*)(u8))__VISetYUVSEL)(temp_r26_2);
   }
   lbl_80558F9C = temp_r26_2;
-  intr1 = OSDisableInterrupts();
-  switch (CurrTvMode)
-  {
-    case 0:
-    case 3:
-    case 6:
-    case 7:
-      var_r29 = 0;
-      break;
-    case 1:
-    case 4:
-      var_r29 = 1;
-      break;
-    case 2:
-    case 5:
-      var_r29 = CurrTvMode;
-      break;
-  }
-  OSRestoreInterrupts(intr1);
+  var_r29 = VIGetTvFormatInline();
   if (var_r29 != ((u32) lbl_80558FA0))
   {
     if (var_r29 == 5)
@@ -581,23 +553,23 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
   }
   OSWakeupThread(&lbl_8055DBB0);
   OSClearContext(&exceptionContext);
-  OSSetCurrentContext(ctx);
+  OSSetCurrentContext(context);
   if ((((s32) lbl_8055DB44) == 1) && (__OSSetVIForceDimming(0, 0, 0) == 1))
   {
     lbl_8055DB44 = 0;
     lbl_8055DB50 = 0U;
   }
-  var_r3 = (s32 *) (((u8 *) hv) + 0x58);
+  var_r3 = (s32 *)shdwRegs;
   for (var_ctr = 0xA; var_ctr != 0; var_ctr--)
   {
     if (((s32) (*var_r3)) == 0)
     {
-      ((s32 *) (((u8 *) hv) + 0x58))[0] = 0;
+      ((s32 *)shdwRegs)[0] = 0;
       break;
     }
     var_r3 += 1;
   }
-  if (((((s32) lbl_8055DBBC) != 0) && (((s32) lbl_8055DBB8) != 0)) && (((s32 *) (((u8 *) hv) + 0x58))[0] != 0))
+  if (((((s32) lbl_8055DBBC) != 0) && (((s32) lbl_8055DBB8) != 0)) && (((s32 *)shdwRegs)[0] != 0))
   {
     if ((((s32) lbl_8055DBC4) == 1) && (((u32) lbl_8055DB50) < 0xFFFFFFFFU))
     {
@@ -653,19 +625,18 @@ void __VIRetraceHandler(s16 intr, OSContext *context)
   {
     __DVDStopMotorAsync((void *)&lbl_8037B5B0, 0);
   }
-  temp_r3_9 = (s32 *) (((u8 *) hv) + 0x58);
   lbl_8055DBBC = 1;
   lbl_8055DBB8 = 1;
-  ((s32 *) temp_r3_9)[0] = 1;
-  ((s32 *) temp_r3_9)[1] = 1;
-  ((s32 *) temp_r3_9)[2] = 1;
-  ((s32 *) temp_r3_9)[3] = 1;
-  ((s32 *) temp_r3_9)[4] = 1;
-  ((s32 *) temp_r3_9)[5] = 1;
-  ((s32 *) temp_r3_9)[6] = 1;
-  ((s32 *) temp_r3_9)[7] = 1;
-  ((s32 *) temp_r3_9)[8] = 1;
-  ((s32 *) temp_r3_9)[9] = 1;
+  ((s32 *)shdwRegs)[0] = 1;
+  ((s32 *)shdwRegs)[1] = 1;
+  ((s32 *)shdwRegs)[2] = 1;
+  ((s32 *)shdwRegs)[3] = 1;
+  ((s32 *)shdwRegs)[4] = 1;
+  ((s32 *)shdwRegs)[5] = 1;
+  ((s32 *)shdwRegs)[6] = 1;
+  ((s32 *)shdwRegs)[7] = 1;
+  ((s32 *)shdwRegs)[8] = 1;
+  ((s32 *)shdwRegs)[9] = 1;
   lbl_80558FA4 = lbl_8055DBC4;
   lbl_80558FA8 = lbl_8055DBC0;
 }
