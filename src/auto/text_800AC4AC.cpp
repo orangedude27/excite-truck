@@ -25093,22 +25093,6 @@ static inline s32 isWait(u8 *self, s32 f10) {
     }
     return active;
 }
-static inline s32 findGroupAnm(s32 key, s32 val) {
-    for (s32 i = 0; i < 0x4A; i++) {
-        if (lbl_802F4588[i * 2] == key && lbl_802F4588[i * 2 + 1] == val)
-            return i;
-    }
-    return -1;
-}
-static inline void checkFourAnms(u8 *self, s32 f10, s32 a0, s32 a1, s32 a2, s32 a3, s32 &active) {
-    if (f10 != 2 ||
-        *(s32 *)((u8 *)*(void **)(self + 0x298 + a0 * 4) + 0x14) == 1 ||
-        *(s32 *)((u8 *)*(void **)(self + 0x298 + a1 * 4) + 0x14) == 1 ||
-        *(s32 *)((u8 *)*(void **)(self + 0x298 + a2 * 4) + 0x14) == 1 ||
-        *(s32 *)((u8 *)*(void **)(self + 0x298 + a3 * 4) + 0x14) == 1) {
-        active = 0;
-    }
-}
 extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
 #define PLAY_FOCUS_SE() \
     do { \
@@ -25174,20 +25158,7 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
                 s32 active;
                 if (*(s32 *)self == 0) {
                     s32 anm = findEventSlot(4, 2);
-                    active = 1;
-                    s32 a0 = findEventSlot(4, 2);
-                    s32 a1 = findEventSlot(5, 3);
-                    s32 a2 = findEventSlot(4, 19);
-                    s32 a3 = findEventSlot(5, 20);
-                    if (f10 == 2 &&
-                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a0 * 4) + 0x14) != 1 &&
-                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a1 * 4) + 0x14) != 1 &&
-                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a2 * 4) + 0x14) != 1 &&
-                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a3 * 4) + 0x14) != 1) {
-                    } else {
-                        active = 0;
-                    }
-                    if (active) {
+                    if (isWait(self, f10)) {
                         void *pane = *(void **)(self + 0x298 + anm * 4);
                         ((void (*)(void *))fn_800CF3EC)(pane);
                         *(s32 *)((u8 *)pane + 0x14) = 1;
@@ -25200,19 +25171,7 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
                     }
                 } else if (*(s32 *)self == 1) {
                     s32 anm = findEventSlot(4, 19);
-                    active = 1;
-                    s32 a0 = findGroupAnm(4, 2);
-                    s32 a1 = findGroupAnm(5, 3);
-                    s32 a2 = findGroupAnm(4, 19);
-                    s32 a3 = findGroupAnm(5, 20);
-                    if (f10 != 2 ||
-                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a0 * 4) + 0x14) == 1 ||
-                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a1 * 4) + 0x14) == 1 ||
-                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a2 * 4) + 0x14) == 1 ||
-                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a3 * 4) + 0x14) == 1) {
-                        active = 0;
-                    }
-                    if (active) {
+                    if (isWait(self, f10)) {
                         void *pane = *(void **)(self + 0x298 + anm * 4);
                         ((void (*)(void *))fn_800CF3EC)(pane);
                         *(s32 *)((u8 *)pane + 0x14) = 1;
