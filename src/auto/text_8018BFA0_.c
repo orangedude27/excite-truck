@@ -7,7 +7,7 @@ extern void PSVECCrossProduct(float *, float *, int *);
 extern float PSVECDotProduct(int *, float *);
 extern void *__AXFXGetLfoSinTable_801769CC();
 extern void fn_80015A20(void *, void *);
-extern void fn_80015B20(float *, int *, float *);
+extern void mat33Mul(float *, int *, float *);
 extern int randomInt(int, int);
 extern void fn_8014452C(int *, float, float, float);
 extern void fn_8017B6D4(void *, float *, float *, float, float);
@@ -620,7 +620,7 @@ void fn_8018CB3C(char *arg0) {
                 scaleVec[2] = az * temp_f3;
             }
             fn_80015A20((int *)scaleMatrix, scaleVec);
-            fn_80015B20(matrix.rot.m, (int *)scaleMatrix, matrix.rot.m);
+            mat33Mul(matrix.rot.m, (int *)scaleMatrix, matrix.rot.m);
             matVecLocal_8018((Vec_8018 *)localPos, matrix.rot.m, &var_r19->offset);
             localPos[0] += matrix.pos.x;
             localPos[1] += matrix.pos.y;
@@ -865,7 +865,7 @@ extern float lbl_80561FEC, lbl_80561FF0, lbl_80561FF4;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
+#pragma scheduling 603
 void fn_8018DE94(void *arg0, int arg1, float *arg2, int arg3, int arg4)
 {
   char *base = (char *) arg0;
