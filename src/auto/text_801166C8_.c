@@ -3833,6 +3833,7 @@ void fn_8011BD20(s32 manager) {
         }
     }
 }
+#pragma pop
 /* OS alarm handler: recovers the owner object (alarm at +8), and if it has an
  * active work flag at +0x30, runs fn_8011BD20 on it with interrupts disabled. */
 void fn_8011BDF0(s32 alarmPtr) {
