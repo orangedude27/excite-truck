@@ -231,23 +231,19 @@ void *__dt__14CollisionSpaceFv_801DAB70(void *this_, int flag) {
     return this_;
 }
 
+#pragma push
+#pragma processor 750
 float fn_801DABD4(void *arg0) {
-    float value;
     float max = 0.0f;
-    register int i = 0;
-    register int offset = 0;
+    int i;
 
-    goto check;
-loop:
-    value = fn_801DA6B8(*(int *)((char *)(*(void ***)((char *)arg0 + 4))[offset / 4] + 0x28));
-    max = (max > value) ? max : value;
-    offset += 4;
-    i = i + 1;
-check:
-    if (i < *(int *)((char *)arg0 + 8))
-        goto loop;
+    for (i = 0; i < *(int *)((char *)arg0 + 8); i++) {
+        float value = fn_801DA6B8(*(int *)((char *)(*(void ***)((char *)arg0 + 4))[i] + 0x28));
+        max = (max > value) ? max : value;
+    }
     return max;
 }
+#pragma pop
 float fn_801DAC5C(void *arg0)
 {
     /* Returns the maximum float value at offset +0xC of each item's +0x28 data, or 0.0 if there are no items. */
