@@ -15465,16 +15465,14 @@ extern "C" s32 lbl_802F33E8[];
 extern "C" void fn_800BD970(s32 arg0, s32 arg1, s8 arg2, s32 arg3, s32 *arg4) {
     s8 row, i;
     s32 i2, n = arg0 * 0x12;
-    s32 temp;
-    temp = arg3 & 7;
-    if (temp) {
+    if (arg3 & 7) {
         for (row = 0; row < arg2; ++row, arg4 = (s32 *)((u8 *)arg4 + 0x2400)) {
             for (i = 1; i < arg0; ++i) {
                 s16 k = (s16)(0x10 * i + 2 * i);
                 s32 *a = (s32 *)((u8 *)arg4 + 0x1b00 + k * 4);
                 s32 *b = (s32 *)((u8 *)arg4 + 0x1b00 + (k - 1) * 4);
-                s32 *c = lbl_802F33C8;
                 s32 *d = lbl_802F33E8;
+                s32 *c = lbl_802F33C8;
                 s32 j;
                 for (j = 0; j < 4; ++j) {
                     s32 si = d[0], x = a[0], co = c[0], y = b[0];
@@ -20827,7 +20825,7 @@ extern "C" void fn_800D01AC(void *arg0, void *arg1) {
     s32 found;
     void *p;
     while (node != (u8 *)&list->node) {
-        if (*(void **)(self + 0x14) != 0) {
+        if (*(void **)(((u8 *)arg0) + 0x14) != 0) {
             object = MEMAllocFromAllocator((MEMAllocator *)*(void **)(self + 0x14), (u32)0x30);
             entry = MEMAllocFromAllocator((MEMAllocator *)*(void **)(self + 0x14), (u32)0x10);
             if (object != 0) {
@@ -25069,620 +25067,236 @@ extern "C" f32 lbl_80560E18;
 #pragma push
 #pragma dont_inline on
 extern "C" f32 lbl_80560DC8;
+#pragma push
+#pragma dont_inline off
+static inline s32 findBtnSlot(s32 key, s32 val, s32 count) {
+    s32 *entry = lbl_802F4528;
+    s32 i;
+    for (i = 0; i < count; entry += 2, ++i) {
+        if (key == entry[0] && entry[1] == val)
+            return i;
+    }
+    return -1;
+}
 extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
+#define PLAY_FOCUS_SE() \
+    do { \
+        if (*(s32 *)(self + 0x64) > 2) { \
+            s32 ret = 0; \
+            s32 (*callback)(s32, s32) = \
+                *(s32 (**)(s32, s32))(*(u8 **)(self + 4) + 0x14); \
+            if (callback != 0) \
+                ret = callback(5, 4); \
+            if (ret == 0 && *(void **)(self + 0x5C0) != 0 && \
+                *(void **)(self + 0x5D4) != 0) { \
+                ((void (*)(void *))DetachSound__Q34nw4r3snd11SoundHandleFv)( \
+                    *(void **)(self + 0x5D4)); \
+                detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo( \
+                    (u8 *)*(void **)(self + 0x5C0) + 0xC, \
+                    *(void **)(self + 0x5D4), 4, 0, 0, 0); \
+            } \
+            *(s32 *)(self + 0x64) = 0; \
+        } \
+    } while (0)
+
+    u8 *self = (u8 *)arg0;
     s32 paneNo = ((homebutton::HomeButton *)arg0)->getPaneNo(arg1);
     s32 changed = 0;
-    if (*(s32 *)(((u8 *)arg0) + 0x10) == 2 && paneNo != -1 &&
-        *(s32 *)(((u8 *)arg0) + 0x1C + paneNo * 4) == 0) {
-        if (*(s32 *)((u8 *)arg0) != 2 && paneNo < *(s32 *)(((u8 *)arg0) + 8)) {
+    if (*(s32 *)(self + 0x10) == 2 && paneNo != -1 &&
+        *(s32 *)(self + 0x1C + paneNo * 4) == 0) {
+        if (*(s32 *)self != 2 && paneNo < *(s32 *)(self + 8)) {
             s32 i;
-            s32 count = *(s32 *)(((u8 *)arg0) + 0x0C);
+            s32 count = *(s32 *)(self + 0x0C);
             s32 *entry = lbl_802F4528;
-            for (i = 0; i < count; ++i, entry += 2) {
-                if (paneNo != entry[0])
-                    continue;
-                if (entry[1] == 0)
+            for (i = 0; i < count; entry += 2, ++i) {
+                if (paneNo == entry[0] && entry[1] == 0)
                     goto found_entry;
             }
             i = -1;
 found_entry:
-            void *pane = *(void **)(((u8 *)arg0) + 0x268 + i * 4);
-            fn_800CF3EC(pane);
+            void *pane = *(void **)(self + 0x268 + i * 4);
+            ((void (*)(void *))fn_800CF3EC)(pane);
             *(s32 *)((u8 *)pane + 0x14) = 1;
-            if (*(s32 *)((u8 *)arg0) == 0) {
-                if (*(s32 *)(((u8 *)arg0) + 0x64) > 2) {
-                    void *callbackObject = *(void **)(((u8 *)arg0) + 4);
-                    s32 (*callback)(s32, s32) =
-                        *(s32 (**)(s32, s32))((u8 *)callbackObject + 0x14);
-                    if (callback != 0 && callback(5, 4) == 0 &&
-                        *(void **)(((u8 *)arg0) + 0x5C0) != 0 &&
-                        *(void **)(((u8 *)arg0) + 0x5D4) != 0) {
-                        ((void (*)(void *))DetachSound__Q34nw4r3snd11SoundHandleFv)(*(void **)(((u8 *)arg0) + 0x5D4));
-                        detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo(
-                            (u8 *)*(void **)(((u8 *)arg0) + 0x5C0) + 0xC,
-                            *(void **)(((u8 *)arg0) + 0x5D4), 4, 0, 0, 0);
-                    }
-                    *(s32 *)(((u8 *)arg0) + 0x64) = 0;
-                }
+            if (*(s32 *)self == 0) {
+                PLAY_FOCUS_SE();
                 changed = 1;
             }
         } else {
-            switch (paneNo - *(s32 *)(((u8 *)arg0) + 8)) {
+            switch (paneNo - *(s32 *)(self + 8)) {
             case 0: {
-                if (arg2 == 0) {
-                    s32 activate = 1;
-                    if (*(s32 *)((u8 *)arg0) == 2) {
-                        void *left = *(void **)(((u8 *)arg0) + 0x3F0);
-                        if (*(s32 *)((u8 *)left + 0x14) != 1) {
-                            void *right = *(void **)(((u8 *)arg0) + 0x3CC);
-                            if (*(s32 *)((u8 *)right + 0x14) != 1)
-                                activate = 0;
-                        }
+                if (*(s32 *)self == 0) {
+                    s32 active = 1;
+                    if (*(s32 *)(self + 0x10) != 2 ||
+                        *(s32 *)((u8 *)*(void **)(self + 0x3F0) + 0x14) == 1 ||
+                        *(s32 *)((u8 *)*(void **)(self + 0x3CC) + 0x14) == 1) {
+                        active = 0;
                     }
-                    if (activate) {
-                        void *right = *(void **)(((u8 *)arg0) + 0x3CC);
-                        fn_800CF3EC(right);
-                        *(s32 *)((u8 *)right + 0x14) = 1;
-                        *(s32 *)(((u8 *)arg0) + 0x70) = 3;
-                        *(s32 *)(((u8 *)arg0) + 0x68) = 0;
-                        if (*(s32 *)(((u8 *)arg0) + 0x64) > 2) {
-                            void *callbackObject = *(void **)(((u8 *)arg0) + 4);
-                            s32 (*callback)(s32, s32) =
-                                *(s32 (**)(s32, s32))((u8 *)callbackObject + 0x14);
-                            s32 result = 0;
-                            if (callback != 0)
-                                result = callback(5, 4);
-                            if (result == 0 &&
-                                *(void **)(((u8 *)arg0) + 0x5C0) != 0 &&
-                                *(void **)(((u8 *)arg0) + 0x5D4) != 0) {
-                                ((void (*)(void *))DetachSound__Q34nw4r3snd11SoundHandleFv)(*(void **)(((u8 *)arg0) + 0x5D4));
-                                detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo(
-                                    (u8 *)*(void **)(((u8 *)arg0) + 0x5C0) + 0xC,
-                                    *(void **)(((u8 *)arg0) + 0x5D4), 4, 0, 0, 0);
-                            }
-                            *(s32 *)(((u8 *)arg0) + 0x64) = 0;
-                        }
+                    if (active) {
+                        void *pane = *(void **)(self + 0x3CC);
+                        ((void (*)(void *))fn_800CF3EC)(pane);
+                        *(s32 *)((u8 *)pane + 0x14) = 1;
+                        *(s32 *)(self + 0x70) = 3;
+                        *(s32 *)(self + 0x68) = 0;
+                        PLAY_FOCUS_SE();
                         changed = 1;
                     } else {
-                        *(s32 *)(((u8 *)arg0) + 0x68) = 3;
+                        *(s32 *)(self + 0x68) = 3;
                     }
                 }
                 break;
             }
-            case 1: {
-                if (arg2 == 0) {
-                    s32 i;
-                    s32 index = 0;
-                    s32 *entry = lbl_802F4588;
-                    for (i = 0; i < 0x25; ++i, entry += 4) {
-                        if (entry[0] == 4 && entry[1] == 2)
-                            goto found_case1_0;
-                        ++index;
-                        if (entry[2] == 4 && entry[3] == 2)
-                            goto found_case1_0;
-                        ++index;
+            case 1:
+            case 9: {
+                if (*(s32 *)self == 0) {
+                    s32 anm = findEventSlot(4, 2);
+                    s32 a0 = findEventSlot(4, 2);
+                    s32 a1 = findEventSlot(5, 3);
+                    s32 a2 = findEventSlot(4, 19);
+                    s32 a3 = findEventSlot(5, 20);
+                    s32 active = 1;
+                    if (*(s32 *)(self + 0x10) != 2 ||
+                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a0 * 4) + 0x14) == 1 ||
+                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a1 * 4) + 0x14) == 1 ||
+                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a2 * 4) + 0x14) == 1 ||
+                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a3 * 4) + 0x14) == 1) {
+                        active = 0;
                     }
-                    index = -1;
-found_case1_0:;
-                    s32 indexA = 0;
-                    s32 indexB = 0;
-                    s32 indexC = 0;
-                    s32 indexD = 0;
-                    entry = lbl_802F4588;
-                    for (i = 0; i < 0x25; ++i, entry += 4) {
-                        if (entry[0] == 4 && entry[1] == 2)
-                            goto found_case1_1;
-                        ++indexA;
-                        if (entry[2] == 4 && entry[3] == 2)
-                            goto found_case1_1;
-                        ++indexA;
-                    }
-                    indexA = -1;
-found_case1_1:;
-                    entry = lbl_802F4588;
-                    for (i = 0; i < 0x25; ++i, entry += 4) {
-                        if (entry[0] == 5 && entry[1] == 3)
-                            goto found_case1_2;
-                        ++indexB;
-                        if (entry[2] == 5 && entry[3] == 3)
-                            goto found_case1_2;
-                        ++indexB;
-                    }
-                    indexB = -1;
-found_case1_2:;
-                    entry = lbl_802F4588;
-                    for (i = 0; i < 0x25; ++i, entry += 4) {
-                        if (entry[0] == 4 && entry[1] == 0x13)
-                            goto found_case1_3;
-                        ++indexC;
-                        if (entry[2] == 4 && entry[3] == 0x13)
-                            goto found_case1_3;
-                        ++indexC;
-                    }
-                    indexC = -1;
-found_case1_3:;
-                    entry = lbl_802F4588;
-                    for (i = 0; i < 0x25; ++i, entry += 4) {
-                        if (entry[0] == 5 && entry[1] == 0x14)
-                            goto found_case1_4;
-                        ++indexD;
-                        if (entry[2] == 5 && entry[3] == 0x14)
-                            goto found_case1_4;
-                        ++indexD;
-                    }
-                    indexD = -1;
-found_case1_4:;
-                    if (*(s32 *)arg0 == 2 &&
-                        *(s32 *)((u8 *)*(void **)(((u8 *)arg0) + 0x298 + indexA * 4) + 0x14) != 1 &&
-                        *(s32 *)((u8 *)*(void **)(((u8 *)arg0) + 0x298 + indexB * 4) + 0x14) != 1 &&
-                        *(s32 *)((u8 *)*(void **)(((u8 *)arg0) + 0x298 + indexC * 4) + 0x14) != 1 &&
-                        *(s32 *)((u8 *)*(void **)(((u8 *)arg0) + 0x298 + indexD * 4) + 0x14) != 1) {
-                        *(s32 *)(((u8 *)arg0) + 0x6C) = index;
-                    } else {
-                        void *pane = *(void **)(((u8 *)arg0) + 0x298 + index * 4);
-                        fn_800CF3EC(pane);
+                    if (active) {
+                        void *pane = *(void **)(self + 0x298 + anm * 4);
+                        ((void (*)(void *))fn_800CF3EC)(pane);
                         *(s32 *)((u8 *)pane + 0x14) = 1;
-                        *(s32 *)(((u8 *)arg0) + 0x74) = index;
-                        *(s32 *)(((u8 *)arg0) + 0x6C) = 0;
-                        if (*(s32 *)(((u8 *)arg0) + 0x64) > 2) {
-                            void *callbackObject = *(void **)(((u8 *)arg0) + 4);
-                            s32 (*callback)(s32, s32) =
-                                *(s32 (**)(s32, s32))((u8 *)callbackObject + 0x14);
-                            if (callback != 0 && callback(5, 4) == 0 &&
-                                *(void **)(((u8 *)arg0) + 0x5C0) != 0 &&
-                                *(void **)(((u8 *)arg0) + 0x5D4) != 0) {
-                                ((void (*)(void *))DetachSound__Q34nw4r3snd11SoundHandleFv)(*(void **)(((u8 *)arg0) + 0x5D4));
-                                detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo(
-                                    (u8 *)*(void **)(((u8 *)arg0) + 0x5C0) + 0xC,
-                                    *(void **)(((u8 *)arg0) + 0x5D4), 4, 0, 0, 0);
-                            }
-                            *(s32 *)(((u8 *)arg0) + 0x64) = 0;
-                        }
+                        *(s32 *)(self + 0x74) = anm;
+                        *(s32 *)(self + 0x6C) = 0;
+                        PLAY_FOCUS_SE();
                         changed = 1;
-                    }
-                }
-                if ((s32)arg2 == 1) {
-                    s32 i;
-                    s32 index = 0;
-                    s32 *entry = lbl_802F4588;
-                    for (i = 0; i < 0x25; ++i, entry += 4) {
-                        if (entry[0] == 4 && entry[1] == 0x13)
-                            goto found_case1b_0;
-                        ++index;
-                        if (entry[2] == 4 && entry[3] == 2)
-                            goto found_case1b_0;
-                        ++index;
-                    }
-                    index = -1;
-found_case1b_0:;
-                    s32 indexA = 0;
-                    s32 indexB = 0;
-                    s32 indexC = 0;
-                    s32 indexD = 0;
-                    entry = lbl_802F4588;
-                    for (i = 0; i < 0x25; ++i, entry += 4) {
-                        if (entry[0] == 4 && entry[1] == 2)
-                            goto found_case1b_1;
-                        ++indexA;
-                        if (entry[2] == 4 && entry[3] == 2)
-                            goto found_case1b_1;
-                        ++indexA;
-                    }
-                    indexA = -1;
-found_case1b_1:;
-                    entry = lbl_802F4588;
-                    for (i = 0; i < 0x25; ++i, entry += 4) {
-                        if (entry[0] == 5 && entry[1] == 3)
-                            goto found_case1b_2;
-                        ++indexB;
-                        if (entry[2] == 5 && entry[3] == 3)
-                            goto found_case1b_2;
-                        ++indexB;
-                    }
-                    indexB = -1;
-found_case1b_2:;
-                    entry = lbl_802F4588;
-                    for (i = 0; i < 0x25; ++i, entry += 4) {
-                        if (entry[0] == 4 && entry[1] == 0x13)
-                            goto found_case1b_3;
-                        ++indexC;
-                        if (entry[2] == 4 && entry[3] == 0x13)
-                            goto found_case1b_3;
-                        ++indexC;
-                    }
-                    indexC = -1;
-found_case1b_3:;
-                    entry = lbl_802F4588;
-                    for (i = 0; i < 0x25; ++i, entry += 4) {
-                        if (entry[0] == 5 && entry[1] == 0x14)
-                            goto found_case1b_4;
-                        ++indexD;
-                        if (entry[2] == 5 && entry[3] == 0x14)
-                            goto found_case1b_4;
-                        ++indexD;
-                    }
-                    indexD = -1;
-found_case1b_4:;
-                    if (*(s32 *)arg0 == 2 &&
-                        *(s32 *)((u8 *)*(void **)(((u8 *)arg0) + 0x298 + indexA * 4) + 0x14) != 1 &&
-                        *(s32 *)((u8 *)*(void **)(((u8 *)arg0) + 0x298 + indexB * 4) + 0x14) != 1 &&
-                        *(s32 *)((u8 *)*(void **)(((u8 *)arg0) + 0x298 + indexC * 4) + 0x14) != 1 &&
-                        *(s32 *)((u8 *)*(void **)(((u8 *)arg0) + 0x298 + indexD * 4) + 0x14) != 1) {
-                        *(s32 *)(((u8 *)arg0) + 0x6C) = index;
                     } else {
-                        void *pane = *(void **)(((u8 *)arg0) + 0x298 + index * 4);
-                        fn_800CF3EC(pane);
+                        *(s32 *)(self + 0x6C) = anm;
+                    }
+                } else if (*(s32 *)self == 1) {
+                    s32 anm = findEventSlot(4, 19);
+                    s32 a0 = findEventSlot(4, 2);
+                    s32 a1 = findEventSlot(5, 3);
+                    s32 a2 = findEventSlot(4, 19);
+                    s32 a3 = findEventSlot(5, 20);
+                    s32 active = 1;
+                    if (*(s32 *)(self + 0x10) != 2 ||
+                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a0 * 4) + 0x14) == 1 ||
+                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a1 * 4) + 0x14) == 1 ||
+                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a2 * 4) + 0x14) == 1 ||
+                        *(s32 *)((u8 *)*(void **)(self + 0x298 + a3 * 4) + 0x14) == 1) {
+                        active = 0;
+                    }
+                    if (active) {
+                        void *pane = *(void **)(self + 0x298 + anm * 4);
+                        ((void (*)(void *))fn_800CF3EC)(pane);
                         *(s32 *)((u8 *)pane + 0x14) = 1;
-                        *(s32 *)(((u8 *)arg0) + 0x74) = index;
-                        *(s32 *)(((u8 *)arg0) + 0x6C) = 0;
-                        if (*(s32 *)(((u8 *)arg0) + 0x64) > 2) {
-                            void *callbackObject = *(void **)(((u8 *)arg0) + 4);
-                            s32 (*callback)(s32, s32) =
-                                *(s32 (**)(s32, s32))((u8 *)callbackObject + 0x14);
-                            if (callback != 0 && callback(5, 4) == 0 &&
-                                *(void **)(((u8 *)arg0) + 0x5C0) != 0 &&
-                                *(void **)(((u8 *)arg0) + 0x5D4) != 0) {
-                                ((void (*)(void *))DetachSound__Q34nw4r3snd11SoundHandleFv)(*(void **)(((u8 *)arg0) + 0x5D4));
-                                detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo(
-                                    (u8 *)*(void **)(((u8 *)arg0) + 0x5C0) + 0xC,
-                                    *(void **)(((u8 *)arg0) + 0x5D4), 4, 0, 0, 0);
-                            }
-                            *(s32 *)(((u8 *)arg0) + 0x64) = 0;
-                        }
+                        *(s32 *)(self + 0x74) = anm;
+                        *(s32 *)(self + 0x6C) = 0;
+                        PLAY_FOCUS_SE();
                         changed = 1;
+                    } else {
+                        *(s32 *)(self + 0x6C) = anm;
                     }
                 }
                 break;
             }
             case 2: {
-                if (arg2 == 0) {
-                    s32 i;
-                    s32 index = 0;
-                    s32 *entry = lbl_802F4588;
-                    for (i = 0; i < 0x25; ++i, entry += 4) {
-                        if (entry[0] == 4 && entry[1] == 0x13)
-                            goto found_entry_1;
-                        ++index;
-                        if (entry[2] == 4 && entry[3] == 0x13)
-                            goto found_entry_1;
-                        ++index;
-                    }
-                    index = -1;
-found_entry_1:;
-                    void *pane = *(void **)(((u8 *)arg0) + 0x298 + index * 4);
-                    if (*(s32 *)((u8 *)pane + 0x14) != 1) {
-                        fn_800CF3EC(pane);
-                        *(s32 *)((u8 *)pane + 0x14) = 1;
-                        changed = 1;
-                    }
-                    if (*(s32 *)(((u8 *)arg0) + 0x64) > 2) {
-                        void *callbackObject = *(void **)(((u8 *)arg0) + 4);
-                        s32 (*callback)(s32, s32) =
-                            *(s32 (**)(s32, s32))((u8 *)callbackObject + 0x14);
-                        s32 result = 0;
-                            if (callback != 0)
-                                result = callback(5, 4);
-                        if (result == 0 &&
-                            *(void **)(((u8 *)arg0) + 0x5C0) != 0 &&
-                            *(void **)(((u8 *)arg0) + 0x5D4) != 0) {
-                            ((void (*)(void *))DetachSound__Q34nw4r3snd11SoundHandleFv)(*(void **)(((u8 *)arg0) + 0x5D4));
-                            detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo(
-                                (u8 *)*(void **)(((u8 *)arg0) + 0x5C0) + 0xC,
-                                *(void **)(((u8 *)arg0) + 0x5D4), 4, 0, 0, 0);
-                        }
-                        *(s32 *)(((u8 *)arg0) + 0x64) = 0;
-                    }
-                    *(s32 *)(((u8 *)arg0) + 0x70) = 2;
-                    *(s32 *)(((u8 *)arg0) + 0x68) = 0;
+                if (*(s32 *)self == 1) {
+                    s32 anm = findEventSlot(6, 4);
+                    void *pane = *(void **)(self + 0x298 + anm * 4);
+                    ((void (*)(void *))fn_800CF3EC)(pane);
+                    *(s32 *)((u8 *)pane + 0x14) = 1;
+                    PLAY_FOCUS_SE();
+                    changed = 1;
                 }
                 break;
             }
             case 3: {
-                if (arg2 == 0) {
-                    s32 i;
-                    s32 index = 0;
-                    s32 *entry = lbl_802F4588;
-                    for (i = 0; i < 0x25; ++i, entry += 4) {
-                        if (entry[0] == 5 && entry[1] == 3)
-                            goto found_entry_2;
-                        ++index;
-                        if (entry[2] == 5 && entry[3] == 3)
-                            goto found_entry_2;
-                        ++index;
-                    }
-                    index = -1;
-found_entry_2:;
-                    void *pane = *(void **)(((u8 *)arg0) + 0x298 + index * 4);
-                    if (*(s32 *)((u8 *)pane + 0x14) != 1) {
-                        fn_800CF3EC(pane);
-                        *(s32 *)((u8 *)pane + 0x14) = 1;
-                        changed = 1;
-                    }
-                    if (*(s32 *)(((u8 *)arg0) + 0x64) > 2) {
-                        void *callbackObject = *(void **)(((u8 *)arg0) + 4);
-                        s32 (*callback)(s32, s32) =
-                            *(s32 (**)(s32, s32))((u8 *)callbackObject + 0x14);
-                        s32 result = 0;
-                            if (callback != 0)
-                                result = callback(5, 4);
-                        if (result == 0 &&
-                            *(void **)(((u8 *)arg0) + 0x5C0) != 0 &&
-                            *(void **)(((u8 *)arg0) + 0x5D4) != 0) {
-                            ((void (*)(void *))DetachSound__Q34nw4r3snd11SoundHandleFv)(*(void **)(((u8 *)arg0) + 0x5D4));
-                            detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo(
-                                (u8 *)*(void **)(((u8 *)arg0) + 0x5C0) + 0xC,
-                                *(void **)(((u8 *)arg0) + 0x5D4), 4, 0, 0, 0);
-                        }
-                        *(s32 *)(((u8 *)arg0) + 0x64) = 0;
-                    }
-                    *(s32 *)(((u8 *)arg0) + 0x70) = 3;
-                    *(s32 *)(((u8 *)arg0) + 0x68) = 0;
+                if (*(s32 *)self == 1) {
+                    s32 anm = findEventSlot(7, 4);
+                    void *pane = *(void **)(self + 0x298 + anm * 4);
+                    ((void (*)(void *))fn_800CF3EC)(pane);
+                    *(s32 *)((u8 *)pane + 0x14) = 1;
+                    PLAY_FOCUS_SE();
+                    changed = 1;
                 }
                 break;
             }
             case 4: {
-                if (arg2 == 0) {
-                    s32 i;
-                    s32 index = 0;
-                    s32 *entry = lbl_802F4588;
-                    for (i = 0; i < 0x25; ++i, entry += 4) {
-                        if (entry[0] == 4 && entry[1] == 0x13)
-                            goto found_entry_3;
-                        ++index;
-                        if (entry[2] == 4 && entry[3] == 0x13)
-                            goto found_entry_3;
-                        ++index;
-                    }
-                    index = -1;
-found_entry_3:;
-                    void *pane = *(void **)(((u8 *)arg0) + 0x298 + index * 4);
-                    if (*(s32 *)((u8 *)pane + 0x14) != 1) {
-                        fn_800CF3EC(pane);
-                        *(s32 *)((u8 *)pane + 0x14) = 1;
-                        changed = 1;
-                    }
-                    if (*(s32 *)(((u8 *)arg0) + 0x64) > 2) {
-                        void *callbackObject = *(void **)(((u8 *)arg0) + 4);
-                        s32 (*callback)(s32, s32) =
-                            *(s32 (**)(s32, s32))((u8 *)callbackObject + 0x14);
-                        s32 result = 0;
-                            if (callback != 0)
-                                result = callback(5, 4);
-                        if (result == 0 &&
-                            *(void **)(((u8 *)arg0) + 0x5C0) != 0 &&
-                            *(void **)(((u8 *)arg0) + 0x5D4) != 0) {
-                            ((void (*)(void *))DetachSound__Q34nw4r3snd11SoundHandleFv)(*(void **)(((u8 *)arg0) + 0x5D4));
-                            detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo(
-                                (u8 *)*(void **)(((u8 *)arg0) + 0x5C0) + 0xC,
-                                *(void **)(((u8 *)arg0) + 0x5D4), 4, 0, 0, 0);
-                        }
-                        *(s32 *)(((u8 *)arg0) + 0x64) = 0;
-                    }
-                    *(s32 *)(((u8 *)arg0) + 0x70) = 4;
-                    *(s32 *)(((u8 *)arg0) + 0x68) = 0;
+                if (*(s32 *)self == 1) {
+                    s32 anm = findEventSlot(8, 4);
+                    void *pane = *(void **)(self + 0x298 + anm * 4);
+                    ((void (*)(void *))fn_800CF3EC)(pane);
+                    *(s32 *)((u8 *)pane + 0x14) = 1;
+                    PLAY_FOCUS_SE();
+                    changed = 1;
                 }
                 break;
             }
             case 5: {
-                if (arg2 == 0) {
-                    s32 i;
-                    s32 index = 0;
-                    s32 *entry = lbl_802F4588;
-                    for (i = 0; i < 0x25; ++i, entry += 4) {
-                        if (entry[0] == 5 && entry[1] == 0x14)
-                            goto found_entry_4;
-                        ++index;
-                        if (entry[2] == 5 && entry[3] == 0x14)
-                            goto found_entry_4;
-                        ++index;
-                    }
-                    index = -1;
-found_entry_4:;
-                    void *pane = *(void **)(((u8 *)arg0) + 0x298 + index * 4);
-                    if (*(s32 *)((u8 *)pane + 0x14) != 1) {
-                        fn_800CF3EC(pane);
-                        *(s32 *)((u8 *)pane + 0x14) = 1;
-                        changed = 1;
-                    }
-                    if (*(s32 *)(((u8 *)arg0) + 0x64) > 2) {
-                        void *callbackObject = *(void **)(((u8 *)arg0) + 4);
-                        s32 (*callback)(s32, s32) =
-                            *(s32 (**)(s32, s32))((u8 *)callbackObject + 0x14);
-                        s32 result = 0;
-                            if (callback != 0)
-                                result = callback(5, 4);
-                        if (result == 0 &&
-                            *(void **)(((u8 *)arg0) + 0x5C0) != 0 &&
-                            *(void **)(((u8 *)arg0) + 0x5D4) != 0) {
-                            ((void (*)(void *))DetachSound__Q34nw4r3snd11SoundHandleFv)(*(void **)(((u8 *)arg0) + 0x5D4));
-                            detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo(
-                                (u8 *)*(void **)(((u8 *)arg0) + 0x5C0) + 0xC,
-                                *(void **)(((u8 *)arg0) + 0x5D4), 4, 0, 0, 0);
-                        }
-                        *(s32 *)(((u8 *)arg0) + 0x64) = 0;
-                    }
-                    *(s32 *)(((u8 *)arg0) + 0x70) = 5;
-                    *(s32 *)(((u8 *)arg0) + 0x68) = 0;
+                if (*(s32 *)self == 1) {
+                    s32 anm = findEventSlot(9, 4);
+                    void *pane = *(void **)(self + 0x298 + anm * 4);
+                    ((void (*)(void *))fn_800CF3EC)(pane);
+                    *(s32 *)((u8 *)pane + 0x14) = 1;
+                    PLAY_FOCUS_SE();
+                    changed = 1;
                 }
                 break;
             }
             case 6: {
-                if (arg2 == 0) {
-                    s32 i;
-                    s32 index = 0;
-                    s32 *entry = lbl_802F4588;
-                    for (i = 0; i < 0x25; ++i, entry += 4) {
-                        if (entry[0] == 6 && entry[1] == 4)
-                            goto found_entry_5;
-                        ++index;
-                        if (entry[2] == 6 && entry[3] == 4)
-                            goto found_entry_5;
-                        ++index;
-                    }
-                    index = -1;
-found_entry_5:;
-                    void *pane = *(void **)(((u8 *)arg0) + 0x298 + index * 4);
-                    fn_800CF3EC(pane);
+                if (*(s32 *)self == 1) {
+                    s32 anm = findEventSlot(10, 4);
+                    void *pane = *(void **)(self + 0x298 + anm * 4);
+                    ((void (*)(void *))fn_800CF3EC)(pane);
                     *(s32 *)((u8 *)pane + 0x14) = 1;
+                    PLAY_FOCUS_SE();
                     changed = 1;
-                    if (*(s32 *)(((u8 *)arg0) + 0x64) > 2) {
-                        void *callbackObject = *(void **)(((u8 *)arg0) + 4);
-                        s32 (*callback)(s32, s32) =
-                            *(s32 (**)(s32, s32))((u8 *)callbackObject + 0x14);
-                        s32 result = 0;
-                            if (callback != 0)
-                                result = callback(5, 4);
-                        if (result == 0 &&
-                            *(void **)(((u8 *)arg0) + 0x5C0) != 0 &&
-                            *(void **)(((u8 *)arg0) + 0x5D4) != 0) {
-                            ((void (*)(void *))DetachSound__Q34nw4r3snd11SoundHandleFv)(*(void **)(((u8 *)arg0) + 0x5D4));
-                            detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo(
-                                (u8 *)*(void **)(((u8 *)arg0) + 0x5C0) + 0xC,
-                                *(void **)(((u8 *)arg0) + 0x5D4), 4, 0, 0, 0);
-                        }
-                        *(s32 *)(((u8 *)arg0) + 0x64) = 0;
-                    }
                 }
                 break;
             }
             case 7: {
-                if (arg2 == 0) {
-                    s32 i;
-                    s32 index = 0;
-                    s32 *entry = lbl_802F4588;
-                    for (i = 0; i < 0x25; ++i, entry += 4) {
-                        if (entry[0] == 7 && entry[1] == 4)
-                            goto found_entry_6;
-                        ++index;
-                        if (entry[2] == 7 && entry[3] == 4)
-                            goto found_entry_6;
-                        ++index;
-                    }
-                    index = -1;
-found_entry_6:;
-                    void *pane = *(void **)(((u8 *)arg0) + 0x298 + index * 4);
-                    fn_800CF3EC(pane);
+                if (*(s32 *)self == 2) {
+                    s32 anm = findEventSlot(17, 11);
+                    void *pane = *(void **)(self + 0x298 + anm * 4);
+                    ((void (*)(void *))fn_800CF3EC)(pane);
                     *(s32 *)((u8 *)pane + 0x14) = 1;
+                    PLAY_FOCUS_SE();
                     changed = 1;
-                    if (*(s32 *)(((u8 *)arg0) + 0x64) > 2) {
-                        void *callbackObject = *(void **)(((u8 *)arg0) + 4);
-                        s32 (*callback)(s32, s32) =
-                            *(s32 (**)(s32, s32))((u8 *)callbackObject + 0x14);
-                        s32 result = 0;
-                            if (callback != 0)
-                                result = callback(5, 4);
-                        if (result == 0 &&
-                            *(void **)(((u8 *)arg0) + 0x5C0) != 0 &&
-                            *(void **)(((u8 *)arg0) + 0x5D4) != 0) {
-                            ((void (*)(void *))DetachSound__Q34nw4r3snd11SoundHandleFv)(*(void **)(((u8 *)arg0) + 0x5D4));
-                            detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo(
-                                (u8 *)*(void **)(((u8 *)arg0) + 0x5C0) + 0xC,
-                                *(void **)(((u8 *)arg0) + 0x5D4), 4, 0, 0, 0);
-                        }
-                        *(s32 *)(((u8 *)arg0) + 0x64) = 0;
-                    }
                 }
                 break;
             }
             case 8: {
-                if (arg2 == 0) {
-                    s32 i;
-                    s32 index = 0;
-                    s32 *entry = lbl_802F4588;
-                    for (i = 0; i < 0x25; ++i, entry += 4) {
-                        if (entry[0] == 8 && entry[1] == 4)
-                            goto found_entry_7;
-                        ++index;
-                        if (entry[2] == 8 && entry[3] == 4)
-                            goto found_entry_7;
-                        ++index;
-                    }
-                    index = -1;
-found_entry_7:;
-                    void *pane = *(void **)(((u8 *)arg0) + 0x298 + index * 4);
-                    fn_800CF3EC(pane);
+                if (*(s32 *)self == 2) {
+                    s32 anm = findEventSlot(18, 11);
+                    void *pane = *(void **)(self + 0x298 + anm * 4);
+                    ((void (*)(void *))fn_800CF3EC)(pane);
                     *(s32 *)((u8 *)pane + 0x14) = 1;
+                    PLAY_FOCUS_SE();
                     changed = 1;
-                    if (*(s32 *)(((u8 *)arg0) + 0x64) > 2) {
-                        void *callbackObject = *(void **)(((u8 *)arg0) + 4);
-                        s32 (*callback)(s32, s32) =
-                            *(s32 (**)(s32, s32))((u8 *)callbackObject + 0x14);
-                        s32 result = 0;
-                            if (callback != 0)
-                                result = callback(5, 4);
-                        if (result == 0 &&
-                            *(void **)(((u8 *)arg0) + 0x5C0) != 0 &&
-                            *(void **)(((u8 *)arg0) + 0x5D4) != 0) {
-                            ((void (*)(void *))DetachSound__Q34nw4r3snd11SoundHandleFv)(*(void **)(((u8 *)arg0) + 0x5D4));
-                            detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo(
-                                (u8 *)*(void **)(((u8 *)arg0) + 0x5C0) + 0xC,
-                                *(void **)(((u8 *)arg0) + 0x5D4), 4, 0, 0, 0);
-                        }
-                        *(s32 *)(((u8 *)arg0) + 0x64) = 0;
-                    }
-                }
-                break;
-            }
-            case 9: {
-                if (arg2 == 0) {
-                    s32 i;
-                    s32 index = 0;
-                    s32 *entry = lbl_802F4588;
-                    for (i = 0; i < 0x25; ++i, entry += 4) {
-                        if (entry[0] == 9 && entry[1] == 4)
-                            goto found_entry_8;
-                        ++index;
-                        if (entry[2] == 9 && entry[3] == 4)
-                            goto found_entry_8;
-                        ++index;
-                    }
-                    index = -1;
-found_entry_8:;
-                    void *pane = *(void **)(((u8 *)arg0) + 0x298 + index * 4);
-                    fn_800CF3EC(pane);
-                    *(s32 *)((u8 *)pane + 0x14) = 1;
-                    changed = 1;
-                    if (*(s32 *)(((u8 *)arg0) + 0x64) > 2) {
-                        void *callbackObject = *(void **)(((u8 *)arg0) + 4);
-                        s32 (*callback)(s32, s32) =
-                            *(s32 (**)(s32, s32))((u8 *)callbackObject + 0x14);
-                        s32 result = 0;
-                            if (callback != 0)
-                                result = callback(5, 4);
-                        if (result == 0 &&
-                            *(void **)(((u8 *)arg0) + 0x5C0) != 0 &&
-                            *(void **)(((u8 *)arg0) + 0x5D4) != 0) {
-                            ((void (*)(void *))DetachSound__Q34nw4r3snd11SoundHandleFv)(*(void **)(((u8 *)arg0) + 0x5D4));
-                            detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo(
-                                (u8 *)*(void **)(((u8 *)arg0) + 0x5C0) + 0xC,
-                                *(void **)(((u8 *)arg0) + 0x5D4), 4, 0, 0, 0);
-                        }
-                        *(s32 *)(((u8 *)arg0) + 0x64) = 0;
-                    }
                 }
                 break;
             }
             }
         }
     }
-    if (paneNo == *(s32 *)(((u8 *)arg0) + 8) + 1 || paneNo == *(s32 *)(((u8 *)arg0) + 8) + 9) {
-        s32 base = *(s32 *)(((u8 *)arg0) + 8);
-        ++*(s32 *)(((u8 *)arg0) + 0x20 + base * 4);
-        ++*(s32 *)(((u8 *)arg0) + 0x40 + base * 4);
+    if (paneNo == *(s32 *)(self + 8) + 1 || paneNo == *(s32 *)(self + 8) + 9) {
+        ++*(s32 *)(self + 0x1C + (*(s32 *)(self + 8) + 1) * 4);
+        ++*(s32 *)(self + 0x1C + (*(s32 *)(self + 8) + 9) * 4);
     } else {
-        ++*(s32 *)(((u8 *)arg0) + 0x1C + paneNo * 4);
+        ++*(s32 *)(self + 0x1C + paneNo * 4);
     }
-    if (arg2 != 0 && changed) {
-        s32 i = *(s32 *)arg2;
-        void *pane = *(void **)(((u8 *)arg0) + 0x254 + i * 4);
-        if (*(u8 *)((u8 *)pane + 0x1C) == 0 &&
-            *(f32 *)(((u8 *)arg0) + 0x1CC + i * 4) <= 0.0f) {
-            *(f32 *)(((u8 *)arg0) + 0x1BC + i * 4) = lbl_80560E18;
-            fn_800D155C(pane);
+    if (changed && arg2 != 0) {
+        s32 *data = (s32 *)arg2;
+        if (*(u8 *)((u8 *)*(void **)(self + 0x254 + (*data) * 4) + 0x1C) == 0 &&
+            *(f32 *)(self + 0x1CC + (*data) * 4) <= 0.0f) {
+            *(f32 *)(self + 0x1BC + (*data) * 4) = 3.0f;
+            ((void (*)(void *))fn_800D155C)(*(void **)(self + 0x254 + (*data) * 4));
         }
     }
+#undef PLAY_FOCUS_SE
 }
-
+#pragma pop
 void homebutton::HomeButton::startLeftEvent(const char *name) {
     int paneNo = getPaneNo(name);
     u8 *self = (u8 *)this;
