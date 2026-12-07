@@ -464,8 +464,8 @@ extern "C" void trackMusicSelectSongForEvent(void) {
 
 extern char *strncpy(char *, const char *, unsigned long);
 static inline long clampTrackDigit(long value, long limit) {
-    value &= ((-value & ~value) >> 31);
-    if (value < limit) limit = value;
+    long clamped = value & ((-value & ~value) >> 31);
+    if (clamped < limit) limit = clamped;
     return limit;
 }
 #pragma dont_inline on
@@ -523,8 +523,7 @@ void fn_8020FE90(void) {
 
 #pragma push
 #pragma dont_inline off
-long fn_8020FEF0(long arg0) {
-    long sum;
+void fn_8020FEF0(long arg0) {
     long state = lbl_8055EEE0;
     long count;
     long pos;
@@ -544,8 +543,7 @@ long fn_8020FEF0(long arg0) {
         return;
     } else {
         pos = lbl_8055EEE4;
-        sum = pos + arg0;
-        max = clampTrackDigit(sum, gTrackMusicPageCount - 1);
+        max = clampTrackDigit(pos + arg0, gTrackMusicPageCount - 1);
         lbl_8055EEE4 = max;
         count = lbl_8055EEBC;
         if (pos == max) {
@@ -1058,8 +1056,7 @@ extern "C" void fn_8021095C(void) {
 #define layout ((Layout *)lbl_8055EED4)
 #define COPY_ENTRY(dst, src) do { \
         (dst).f0 = (src)->f0; \
-        *(long *)&(dst).f4 = *(long *)&(src)->f4; \
-        *(long *)&(dst).f8 = *(long *)&(src)->f8; \
+        *(long long *)&(dst).f4 = *(long long *)&(src)->f4; \
         (dst).fC = (src)->fC; \
         (dst).f10 = (src)->f10; \
         (dst).f14 = (src)->f14; \
@@ -1092,7 +1089,6 @@ extern "C" void fn_8021095C(void) {
     struct Record_802101F8 *d;
     unsigned long color;
     long first, i, offset, sel, pic;
-    float limit = lbl_80563424;
 
     if (lbl_8055EEDC != 0) {
         ((void (*)(void))lbl_8055EEDC)();
@@ -1121,9 +1117,11 @@ extern "C" void fn_8021095C(void) {
             dy = c->f8 - a->f8;
         }
         d = layout->picture(base + 0xAC);
-        if (d != 0 && a != 0) {
-            ox = *(float *)&d->x - a->f4;
-            oy = *(float *)&d->y - a->f8;
+        if (d != 0) {
+            if (a != 0) {
+                ox = *(float *)&d->x - a->f4;
+                oy = *(float *)&d->y - a->f8;
+            }
         }
         first = lbl_8055EEE4 * 10;
         offset = first * 4;
