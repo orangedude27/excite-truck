@@ -22,10 +22,10 @@ static __inline void addScaled_8029D148(Vec_8029D148 *dst, const Vec_8029D148 *s
     dst->y += src->y * s;
     dst->z += src->z * s;
 }
-static __inline void vecAddScaled_8029D148(Vec_8029D148 *dst, const Vec_8029D148 *a, const Vec_8029D148 *b, float s) {
-    dst->x = a->x + b->x * s;
-    dst->y = a->y + b->y * s;
-    dst->z = a->z + b->z * s;
+static __inline void vecAddScaled2_8029D148(Vec_8029D148 *dst, const Vec_8029D148 *a, const Vec_8029D148 *b, const Vec_8029D148 *c, float s) {
+    dst->x = a->x + b->x * s + c->x * s;
+    dst->y = a->y + b->y * s + c->y * s;
+    dst->z = a->z + b->z * s + c->z * s;
 }
 typedef struct PoolDefaults_8029D148 {
     float f00;
@@ -1675,11 +1675,10 @@ void fn_8029E8E0(float *arg0, int arg1) {
             sp8.y = -diff.y;
             PSVECNormalize((float *)&sp8, (float *)&sp8);
             {
-                float z2, x2, y, len2;
-                z2 = sp8.z * sp8.z;
-                x2 = sp8.x * sp8.x;
-                y = f30 + sp8.y;
-                len2 = x2 + z2;
+                float z2 = sp8.z * sp8.z;
+                float x2 = sp8.x * sp8.x;
+                float y = f30 + sp8.y;
+                float len2 = x2 + z2;
                 radius = y * y + len2;
                 norm = (float)fn_8002F234(radius);
                 norm = f31 / norm;
