@@ -441,7 +441,6 @@ void fn_801E41D8(void *from, void *to, int color, float width) {
     fn_801E4040(from, to, color, color, width);
 }
 
-#pragma scheduling invalid_target
 void fn_801E41E0(void *arg0, int arg1, float farg0) {
     struct LocalData {
         unsigned short frame[3];
