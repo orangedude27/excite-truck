@@ -587,6 +587,8 @@ void fn_8029CD14(void) {
     }
 }
 
+#pragma processor 750
+#pragma scheduling 603
 #pragma ppc_psq_save off
 #pragma use_lmw_stmw off
 /* Emit splash particles from a nearby object's four water-contact points.  Each
@@ -685,12 +687,6 @@ void emitWaterSplashes(void *object) {
         }
     }
 }
-
-#pragma push
-#pragma processor 750
-#pragma scheduling invalid_target
-#pragma ppc_psq_save off
-#pragma use_lmw_stmw off
 /* Emit splash particles from a nearby object's four water-contact points.  Each
  * local point is transformed into world space; points above the water surface
  * are skipped, and a jittered line of particles is emitted toward an offset
