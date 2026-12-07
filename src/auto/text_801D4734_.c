@@ -158,20 +158,20 @@ extern "C" void fn_801D4734(void) {
     extern float lbl_80562AD8;
     extern void *fn_802077A4(void *, int, void *, void *);
     extern void loadActionSequences(char *);
-    extern void *fn_8001285C(void *);
+    extern void *getContestSlotEntry(void *);
     extern void **__AXFXGetLfoSinTable_801769CC(void);
     char *base = &lbl_80338460;
     void *obj;
     void *manager;
     Mgr *m;
     lbl_8055E954 = 1;
-    obj = fn_802077A4(&lbl_80338460, 5, lbl_804422F0 + 8, lbl_804422F0 + 0x14);
+    obj = fn_802077A4(&base[0], 5, lbl_804422F0 + 8, lbl_804422F0 + 0x14);
     *(void **)lbl_804422F0 = obj;
     if (obj != 0) {
         *(float *)((char *)obj + 0x6C) = lbl_80562AD8;
     }
     loadActionSequences(base + 0xC);
-    manager = fn_8001285C(*__AXFXGetLfoSinTable_801769CC());
+    manager = getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC());
     m = *(Mgr **)((char *)manager + 0x20);
     if (m->v1(base + 0x18) != 0) {
         char *r = m->v3(base + 0x18);
@@ -1945,7 +1945,7 @@ int fn_801D6900(int arg0, int arg1) {
 }
 
 #pragma push
-#pragma scheduling invalid_target
+#pragma scheduling 603
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
@@ -1982,7 +1982,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
         virtual void v9();
         virtual int flag(char *, int);
         virtual Vec3 vector(char *);
-        virtual Vec3 vector2(char *, Vec3);
+        virtual Vec3 vector2(char *, Vec3 = Vec3(f32Zero, f32Zero, f32Zero));
     };
     char *base = &lbl_80338460;
     int id;
@@ -2011,7 +2011,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
         return 0;
     }
     {
-        const Vec3 &v = obj->vector2(&lbl_8055ACD4, Vec3(f32Zero, f32Zero, f32Zero));
+        const Vec3 &v = obj->vector2(&lbl_8055ACD4);
         ((float *)out)[9] = v.x;
         ((float *)out)[10] = v.y;
         ((float *)out)[11] = v.z;
