@@ -15,7 +15,7 @@ __declspec(section ".sdata") extern char lbl_8055AE08[];
 __declspec(section ".sdata") extern char lbl_8055AE10[];
 __declspec(section ".sdata") extern char lbl_8055AE18[];
 __declspec(section ".sdata") extern char lbl_8055AE20[];
-extern int fn_80133348(int, int, int);
+extern int setIntOption(int, int, int);
 extern int gPopupsSeen;
 extern int gPopupQueueIndex;
 extern int lbl_8055E9EC;
@@ -256,6 +256,7 @@ unsigned int fn_801DEB6C(const char *name) {
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline on
+#pragma opt_common_subs on
 extern "C" void fn_801DEC18(void) {
     class Node {
     public:
@@ -277,17 +278,15 @@ extern "C" void fn_801DEC18(void) {
         virtual Node *get(int);
     };
     float sp8;
-    char *name;
     char *base = lbl_803394B0;
+    char *name;
     Handle *h;
     int n;
     Node *node;
     unsigned int j;
     void *obj;
-    int *temp;
 
-    temp = (int *)(base + 0xC0);
-    LoadIntOptionValue(fn_8000DA10() + 0xC, temp, &gPopupsSeen);
+    LoadIntOptionValue(fn_8000DA10() + 0xC, (int *)(base + 0xC0), &gPopupsSeen);
     name = base + 0xCC;
     h = (Handle *)getQuietValueFile(name);
     lbl_8055E9E4 = (int)h;
@@ -318,10 +317,9 @@ extern "C" void fn_801DEC18(void) {
             *(float *)((char *)obj + 8) = v;
         }
     }
-    name = (char *)gPopupSounds;
     for (j = 0; j < 4; j++) {
         obj = createSoundObject(base + 0x104, 0);
-        *(void **)name = obj;
+        gPopupSounds[j] = (int)obj;
         if (obj != 0) {
             float v = sp8;
             if (v != *(float *)((char *)obj + 8)) {
@@ -329,14 +327,13 @@ extern "C" void fn_801DEC18(void) {
                 *(float *)((char *)obj + 8) = v;
             }
         }
-        name += 4;
     }
     gPopupSoundIndex = 0;
     gPopupId = 0;
     lbl_8055ADF4 = -1;
     lbl_8055ADF0 = -1;
-    for (j = 0; j < 9; j++)
-        fn_801DE7E8(j);
+    for (unsigned int k = 0; k < 9; k++)
+        fn_801DE7E8(k);
 }
 #pragma pop
 
@@ -412,7 +409,7 @@ extern "C" void shutdownPopups(void) {
     }
     clearValue = 0;
     gPopupId = clearValue;
-    fn_80133348(fn_8000DA10() + 0xC, (int)&lbl_80339570, gPopupsSeen);
+    setIntOption(fn_8000DA10() + 0xC, (int)&lbl_80339570, gPopupsSeen);
     gPopupsSeen = clearValue;
 }
 #pragma cplusplus reset
