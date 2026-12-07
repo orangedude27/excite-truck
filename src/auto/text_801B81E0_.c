@@ -182,7 +182,7 @@ int fn_801B81E0(void *__restrict arg0) {
     case 0x180304:
         return createCrushMaster();
     default:
-        Abend_Panic(lbl_80336740);
+        Abend_Panic(lbl_80336740, value);
         return 0;
     }
 }
