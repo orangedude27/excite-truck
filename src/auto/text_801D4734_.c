@@ -3108,6 +3108,8 @@ void fn_801D7E54(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_80128658(int);
+#pragma push
+#pragma scheduling 603
 extern "C" void *fn_801D7EC0(void *arg0, s32 arg1) {
     struct Entry_801D7EC0 {
         virtual void destroy(s32);
@@ -3131,6 +3133,7 @@ extern "C" void *fn_801D7EC0(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+#pragma pop
 #pragma cplusplus reset
 int fn_801D7F5C(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
