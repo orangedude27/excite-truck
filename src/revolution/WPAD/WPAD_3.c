@@ -7567,6 +7567,7 @@ u8 _WUDGetLinkNumber(void) { return 0; }
  * pending read callback with the resulting status and flip the RX buffer selector. */
 void WPADiHandleAckReport(u8 chan, u8* pReport)
 {
+#define s_wpadControlBlocks lbl_8038F4F0
     const char* msgBase = (const char*)lbl_80312338;
     WPADCB* pCB;
     BOOL intr;
@@ -7578,7 +7579,7 @@ void WPADiHandleAckReport(u8 chan, u8* pReport)
 
     intr = OSDisableInterrupts();
     DBPrintf_80068D68(msgBase + 0x3E0);
-    pCB = lbl_8038F4F0[(u8)chan];
+    pCB = s_wpadControlBlocks[(u8)chan];
     pRxBuf = (volatile u8*)pCB->rxBufs[pCB->rxBufSel];
     for (offset = 0; offset < 96; offset++) {            // RX_BUFFER_SIZE
         pRxBuf[offset] = 0;
@@ -7605,6 +7606,7 @@ void WPADiHandleAckReport(u8 chan, u8* pReport)
     }
     pCB->rxBufSel = !pCB->rxBufSel;
     OSRestoreInterrupts(intr);
+#undef s_wpadControlBlocks
 }
 
 /*
