@@ -60,7 +60,7 @@ int findStreamEntryBySector(int sector) {
 }
 #pragma scheduling on
 extern int stricmp(const char *, const char *);
-extern int fn_802E37C4(void);
+extern int fn_802E37C4(int);
 extern int bytesToSectors(int);
 #pragma scheduling invalid_target
 int fn_802E7354(const char *name) {
