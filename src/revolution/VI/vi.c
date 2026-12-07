@@ -914,18 +914,7 @@ void fn_8005954C(void)
   lbl_8055DB5E = 0;
   bootTv = *((u32 *) 0x800000CC);
   dspCfg = __VIRegs[1];
-  enabled = OSDisableInterrupts();
-  if ((((u32) __VIRegs[54]) & 1) == 1)
-  {
-    value = 2;
-  }
-  else
-  {
-    scanBit = (__VIRegs[1] >> 2) & 1;
-    value = (scanBit != 0);
-  }
-  OSRestoreInterrupts(enabled);
-  lbl_8038F398.nonInter = value;
+  lbl_8038F398.nonInter = VIGetScanModeInline();
   lbl_8038F398.tv = (dspCfg >> 8) & 3;
   if ((bootTv == 5) || ((bootTv == 1) && (lbl_8038F398.tv == 0)))
   {
@@ -1011,13 +1000,7 @@ void fn_8005954C(void)
   lbl_8055DB50 = 0;
   lbl_8055DB54 = 0;
   lbl_8055DB44 = 1;
-  value = TRUE;
-  (void) lbl_8055DBC4;
-  if (SCGetScreenSaverMode() == 0)
-  {
-    value = FALSE;
-  }
-  lbl_8055DBC4 = value;
+  VIEnableDimmingInline(TRUE);
   (void) lbl_8055DBC0;
   lbl_8055DBC0 = 0;
   __VISetRevolutionModeSimple();
