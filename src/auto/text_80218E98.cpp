@@ -4799,7 +4799,7 @@ extern "C" s32 fn_802C5334(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 #pragma use_lmw_stmw off
 /* Draw the horizontal slider widget: the track image with the thumb at the
  * current value, and the fill overlay drawn over it. */
-/* Draw the horizontal slider widget: the track image with the thumb at the current value, and the fill overlay drawn over it. */ extern "C" void drawSliderWidget(void *arg0, s32 arg1) {
+/* Draw the slider: the track image, its thumb at the current value and the fill overlay, offset from the screen centre. */ /* Draw the horizontal slider widget: the track image with the thumb at the current value, and the fill overlay drawn over it. */ extern "C" void drawSliderWidget(void *arg0, s32 arg1) {
     SliderWidget *slider = (SliderWidget *)arg0;
     s32 *cursor;
     s32 progress;
