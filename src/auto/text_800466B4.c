@@ -96,7 +96,7 @@ extern f64 lbl_80560C28;
 #define FIELD(p, off) (*(f32 *)((u8 *)(p) + (off)))
 #define VFIELD(p, off) (*(u8 *)((u8 *)(p) + (off)))
 
-extern f64 fn_8002F234(f64);
+extern f64 mslSqrt(f64);
 extern s32 WPADProbe(s32, s32 *);
 extern void reset_kpad(void *);
 extern f32 lbl_80558EC8, lbl_80558ECC;
@@ -169,7 +169,7 @@ s32 select_2obj_first(void *arg0) {
                     f32 c0, c1, score;
                     dx = *(f32 *)(b + 0) - *(f32 *)(a + 0);
                     dy = *(f32 *)(b + 4) - *(f32 *)(a + 4);
-                    dist = (f32)fn_8002F234((f64)(dx * dx + dy * dy));
+                    dist = (f32)mslSqrt((f64)(dx * dx + dy * dy));
                     p = *(f32 *)(obj + 0xB4);
                     q = *(f32 *)(obj + 0xB8);
                     scale = length / dist;
@@ -251,7 +251,7 @@ s32 select_2obj_continue(void *arg0) {
                     /* The pair as a vector, and its length in screen units. */
                     vx = op2->center.x - op1->center.x;
                     vy = op2->center.y - op1->center.y;
-                    dist = (f32)fn_8002F234((f64)(vx * vx + vy * vy));
+                    dist = (f32)mslSqrt((f64)(vx * vx + vy * vy));
                     scale = one / dist;
                     nrm.x = vx * scale;
                     nrm.y = vy * scale;
@@ -351,70 +351,70 @@ s32 select_1obj_first(void *arg0)
 }
 #pragma pop
 
-s8 select_1obj_continue(KPADInsideStatus *kp)
+/* Pick the closest valid pair of DPD objects, copy the winning sample object into the used slot, and derive the separation vector and offset; returns 0 when no pair was in range, -1 when the channel is inactive, 1 otherwise. */ s8 select_1obj_continue(KPADInsideStatus *kp)
 {
-  KPADObject *op1;
-  KPADObject *op2;
-  KPADObject *rp1;
-  KPADObject *rp2;
-  f32 f1;
+  KPADObject *regularObj;
+  KPADObject *sampleObj;
+  KPADObject *bestRegular;
+  KPADObject *bestSample;
+  f32 dist2;
   f32 vx;
   f32 vy;
-  f32 min = lbl_80558ED0 * lbl_80558ED0;
+  f32 minDist2 = lbl_80558ED0 * lbl_80558ED0;
 
-  op1 = kp->kobj_regular;
+  regularObj = kp->kobj_regular;
   do
   {
-    if (op1->flags.f.error_fg != 0)
+    if (regularObj->flags.f.error_fg != 0)
     {
       continue;
     }
-    if (op1->flags.f.state_fg != 0)
+    if (regularObj->flags.f.state_fg != 0)
     {
       continue;
     }
-    op2 = kp->kobj_sample;
+    sampleObj = kp->kobj_sample;
     do
     {
-      if (op2->flags.f.error_fg != 0)
+      if (sampleObj->flags.f.error_fg != 0)
       {
         continue;
       }
-      vx = op1->center.x - op2->center.x;
-      vy = op1->center.y - op2->center.y;
-      f1 = (vx * vx) + (vy * vy);
-      if (f1 < min)
+      vx = regularObj->center.x - sampleObj->center.x;
+      vy = regularObj->center.y - sampleObj->center.y;
+      dist2 = (vx * vx) + (vy * vy);
+      if (dist2 < minDist2)
       {
-        min = f1;
-        rp1 = op1;
-        rp2 = op2;
+        minDist2 = dist2;
+        bestRegular = regularObj;
+        bestSample = sampleObj;
       }
     }
-    while ((++op2) < (kp->kobj_sample + WPAD_DPD_MAX_OBJECTS));
+    while ((++sampleObj) < (kp->kobj_sample + WPAD_DPD_MAX_OBJECTS));
   }
-  while ((++op1) < (kp->kobj_regular + 2));
+  while ((++regularObj) < (kp->kobj_regular + 2));
 
-  if (min == (lbl_80558ED0 * lbl_80558ED0))
+  if (minDist2 == (lbl_80558ED0 * lbl_80558ED0))
   {
     return 0;
   }
-  *rp1 = *rp2;
+  *bestRegular = *bestSample;
   kp->sec_nrm.x = (kp->sec_nrm_hori.x * kp->acc_horizon.x) + (kp->sec_nrm_hori.y * kp->acc_horizon.y);
   kp->sec_nrm.y = (kp->sec_nrm_hori.y * kp->acc_horizon.x) - (kp->sec_nrm_hori.x * kp->acc_horizon.y);
   vx = kp->sec_length * kp->sec_nrm.x;
   vy = kp->sec_length * kp->sec_nrm.y;
 
-  if (rp1 == &kp->kobj_regular[0])
+  if (bestRegular == &kp->kobj_regular[0])
   {
-    kp->kobj_regular[1].center.x = rp1->center.x + vx;
-    kp->kobj_regular[1].center.y = rp1->center.y + vy;
+    kp->kobj_regular[1].center.x = bestRegular->center.x + vx;
+    kp->kobj_regular[1].center.y = bestRegular->center.y + vy;
     kp->kobj_regular[1].flags.f.error_fg = 0;
     kp->kobj_regular[1].flags.f.state_fg = -1;
   }
   else
   {
-    kp->kobj_regular[0].center.x = rp1->center.x - vx;
-    kp->kobj_regular[0].center.y = rp1->center.y - vy;
+    kp->kobj_regular[0].center.x = bestRegular->center.x - vx;
+    kp->kobj_regular[0].center.y = bestRegular->center.y - vy;
     kp->kobj_regular[0].flags.f.error_fg = 0;
     kp->kobj_regular[0].flags.f.state_fg = -1;
   }
@@ -433,7 +433,7 @@ void calc_dpd_variable(void *arg0, s8 arg1) {
     pos.x=FIELD(p,0xB4)*FIELD(p,0x3A4)+FIELD(p,0xB8)*FIELD(p,0x3A8);
     pos.y=FIELD(p,0xB8)*FIELD(p,0x3A4)-FIELD(p,0xB4)*FIELD(p,0x3A8);
     if((s8)VFIELD(p,0x84)==0){f32 zero=0.0f;*(struct Pair *)(p+0x34)=pos;*(struct Pair *)(p+0x3C)=*(struct Pair *)&lbl_8055D988;FIELD(p,0x44)=zero;}
-    else {delta.x=pos.x-FIELD(p,0x34);delta.y=pos.y-FIELD(p,0x38);mag=(f32)fn_8002F234((f64)(delta.x*delta.x+delta.y*delta.y));if(mag>=FIELD(p,0x90)){scale=1.0f;}else {scale=mag/FIELD(p,0x90);scale*=scale;scale*=scale;}scale*=FIELD(p,0x94);delta.x=FIELD(p,0x34)+scale*delta.x;delta.y=FIELD(p,0x38)+scale*delta.y;mag=(f32)fn_8002F234((f64)(delta.x*delta.x+delta.y*delta.y));delta.x/=mag;delta.y/=mag;FIELD(p,0x3C)=delta.x-FIELD(p,0x34);FIELD(p,0x40)=delta.y-FIELD(p,0x38);FIELD(p,0x44)=(f32)fn_8002F234((f64)(FIELD(p,0x3C)*FIELD(p,0x3C)+FIELD(p,0x40)*FIELD(p,0x40)));*(struct Pair *)(p+0x34)=delta;}
+    else {delta.x=pos.x-FIELD(p,0x34);delta.y=pos.y-FIELD(p,0x38);mag=(f32)mslSqrt((f64)(delta.x*delta.x+delta.y*delta.y));if(mag>=FIELD(p,0x90)){scale=1.0f;}else {scale=mag/FIELD(p,0x90);scale*=scale;scale*=scale;}scale*=FIELD(p,0x94);delta.x=FIELD(p,0x34)+scale*delta.x;delta.y=FIELD(p,0x38)+scale*delta.y;mag=(f32)mslSqrt((f64)(delta.x*delta.x+delta.y*delta.y));delta.x/=mag;delta.y/=mag;FIELD(p,0x3C)=delta.x-FIELD(p,0x34);FIELD(p,0x40)=delta.y-FIELD(p,0x38);FIELD(p,0x44)=(f32)mslSqrt((f64)(FIELD(p,0x3C)*FIELD(p,0x3C)+FIELD(p,0x40)*FIELD(p,0x40)));*(struct Pair *)(p+0x34)=delta;}
     {
         f32 value = lbl_8055D990/FIELD(p,0x3A0);
         if ((s8)VFIELD(p,0x84)==0) {
@@ -465,7 +465,7 @@ void calc_dpd_variable(void *arg0, s8 arg1) {
         pos.x = -FIELD(p,0xB0)*delta.x + FIELD(p,0xAC)*delta.y;
         pos.y = -FIELD(p,0xAC)*delta.x - FIELD(p,0xB0)*delta.y;
     }
-    if((s8)VFIELD(p,0x84)==0){f32 zero=0.0f;*(struct Pair *)(p+0x20)=pos;*(struct Pair *)(p+0x28)=*(struct Pair *)&lbl_8055D988;FIELD(p,0x30)=zero;}else{delta.x=pos.x-FIELD(p,0x20);delta.y=pos.y-FIELD(p,0x24);mag=(f32)fn_8002F234((f64)(delta.x*delta.x+delta.y*delta.y));if(mag>=FIELD(p,0x88)){t=1.0f;}else {t=mag/FIELD(p,0x88);t*=t;t*=t;}scale=t*FIELD(p,0x8C);FIELD(p,0x28)=scale*delta.x;FIELD(p,0x2C)=scale*delta.y;FIELD(p,0x30)=(f32)fn_8002F234((f64)(FIELD(p,0x28)*FIELD(p,0x28)+FIELD(p,0x2C)*FIELD(p,0x2C)));FIELD(p,0x20)+=FIELD(p,0x28);FIELD(p,0x24)+=FIELD(p,0x2C);}
+    if((s8)VFIELD(p,0x84)==0){f32 zero=0.0f;*(struct Pair *)(p+0x20)=pos;*(struct Pair *)(p+0x28)=*(struct Pair *)&lbl_8055D988;FIELD(p,0x30)=zero;}else{delta.x=pos.x-FIELD(p,0x20);delta.y=pos.y-FIELD(p,0x24);mag=(f32)mslSqrt((f64)(delta.x*delta.x+delta.y*delta.y));if(mag>=FIELD(p,0x88)){t=1.0f;}else {t=mag/FIELD(p,0x88);t*=t;t*=t;}scale=t*FIELD(p,0x8C);FIELD(p,0x28)=scale*delta.x;FIELD(p,0x2C)=scale*delta.y;FIELD(p,0x30)=(f32)mslSqrt((f64)(FIELD(p,0x28)*FIELD(p,0x28)+FIELD(p,0x2C)*FIELD(p,0x2C)));FIELD(p,0x20)+=FIELD(p,0x28);FIELD(p,0x24)+=FIELD(p,0x2C);}
     VFIELD(p,0x84)=(u8)arg1;
 }
 
@@ -554,7 +554,7 @@ select_ok:
     if (validFgNext) {
         dx = *(f32 *)(base+0x104) - *(f32 *)(base+0xf8);
         dy = *(f32 *)(base+0x108) - *(f32 *)(base+0xfc);
-        mag = (f32)fn_8002F234(dx*dx+dy*dy);
+        mag = (f32)mslSqrt(dx*dx+dy*dy);
         scale = F_ONE / mag;
         *(f32 *)(base+0x3a0) = mag;
         secDist = kp_dist_vv1 * scale;
@@ -588,7 +588,7 @@ static void clamp_stick_circle(Vec2* stick, s32 sx, s32 sy, s32 min, s32 max) {
     f32 fmin = (f32)min;
     f32 fmax = (f32)max;
 
-    length = (f32)fn_8002F234(fx * fx + fy * fy);
+    length = (f32)mslSqrt(fx * fx + fy * fy);
 
     if (length <= fmin) {
         stick->x = stick->y = 0.0f;
