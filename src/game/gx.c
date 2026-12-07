@@ -2445,9 +2445,9 @@ void gxApplyViewXform(void)
       GXXform *b;
 
     gXformDirty = 0;
-    inv.r = ((Xform_802D1C04 *)sViewTo_802D18E8)->r;
-    mtx33Transpose_802D1C04(inv.r.m);
-    src = (Xform_802D1C04 *)sViewTo_802D18E8;
+          inv.r = ((GXXform *)sViewTo_802D18E8)->r;
+      gxMtx33Transpose(inv.r.m);
+      src = (GXXform *)sViewTo_802D18E8;
     if (&inv.t == &src->t) {
       float tx, ty, tz;
       float m00, m10, m20, m01, m11, m21, m02, m12, m22;
