@@ -1422,7 +1422,7 @@ extern float lbl_80564D10, lbl_80564D2C;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void forEachMapMeshNear(void *position, float (*meshCallback)(int, int, int, short, float, float, float))
+void visitMapMeshesNearby(void *position, float (*meshCallback)(int, int, int, short, float, float, float))
 {
   float worldZ;
   float worldX;
@@ -1443,7 +1443,7 @@ void forEachMapMeshNear(void *position, float (*meshCallback)(int, int, int, sho
   short gridZ;
   float meshWidth;
   float meshDepth;
-  /* Visit every map mesh object in the 3x3 grid cells around a world position and hand its map data and half-extents to the mesh callback. */
+  /* Visit every map mesh object in the 3x3 grid of cells around a world position and hand its map data and half-extents to the mesh callback. */
   worldX = *((volatile float *) position);
   worldToCellScale = lbl_80564D10;
   xOffset = -0x80;
