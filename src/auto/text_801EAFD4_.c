@@ -129,7 +129,7 @@ void fn_801EB13C(void *arg0, s32 arg1) {
 #define SWAP32(p) { u8 t0 = (p)[0]; (p)[0] = (p)[3]; (p)[3] = t0; { u8 t1 = (p)[1]; (p)[1] = (p)[2]; (p)[2] = t1; } }
     u8 *v = (u8 *)arg0;
     u32 offset, address;
-    int i;
+    unsigned int i;
     (void)arg1;
 
     SWAP32(v + 8);
@@ -477,6 +477,7 @@ void fn_801EB824(s32 node) {
     ((s32 (*)(s32, s32 *))fn_801EB000)(node, &dispatchVtable);
 }
 
+extern s32 fn_801EB96C(s32 *, s32);
 /* Initialize 24 cached values by calling each getter in the descriptor table and storing its result in the corresponding slot. */
 void fn_801EB854(void) {
 #define descriptorTable lbl_802F9A08
