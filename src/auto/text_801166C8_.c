@@ -3454,29 +3454,6 @@ outer_test:
 
 #pragma push
 #pragma opt_dead_assignments off
-static inline void initBits8011(BitReader8011 *b, u32 *input) {
-    b->start = input;
-    b->next = input;
-    b->count = 0;
-    b->value = 0;
-}
-
-static inline u32 getBits8011(BitReader8011 *b, u32 n) {
-    u32 value;
-    if (b->count < n) {
-        u32 word = *b->next;
-        value = b->value | (word << b->count);
-        b->value = word >> (n - b->count);
-        b->count += 32 - n;
-        b->next++;
-    } else {
-        b->count -= n;
-        value = b->value;
-        b->value >>= n;
-    }
-    return value & ((1U << n) - 1);
-}
-
 s32 fn_8011B2AC(s32 size, u32 channels, s32 flags, s32 arg3, s32 arg4, s32 output, u32 *input, u32 bands, f32 gain_in, s32 arg8) {
   f32 gain;
     f32 buffer[4096];
