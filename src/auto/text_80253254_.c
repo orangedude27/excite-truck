@@ -236,7 +236,7 @@ __declspec(section ".sdata") extern char lbl_8055C138[];
 extern "C" float lbl_80563A10, lbl_80563A14, lbl_80563A18;
 #pragma push
 #pragma processor 750
-#pragma scheduling off
+#pragma scheduling 603
 extern "C" void fn_80253510(void *arg0, unsigned char *arg1) {
     struct Stack {
         float sp8;
