@@ -25078,6 +25078,16 @@ static inline s32 findBtnSlot(s32 key, s32 val, s32 count) {
     }
     return -1;
 }
+static inline s32 checkFourAnms(u8 *self, s32 f10, s32 a0, s32 a1, s32 a2, s32 a3) {
+    if (f10 != 2 ||
+        *(s32 *)((u8 *)*(void **)(self + 0x298 + a0 * 4) + 0x14) == 1 ||
+        *(s32 *)((u8 *)*(void **)(self + 0x298 + a1 * 4) + 0x14) == 1 ||
+        *(s32 *)((u8 *)*(void **)(self + 0x298 + a2 * 4) + 0x14) == 1 ||
+        *(s32 *)((u8 *)*(void **)(self + 0x298 + a3 * 4) + 0x14) == 1) {
+        return 0;
+    }
+    return 1;
+}
 extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
 #define PLAY_FOCUS_SE() \
     do { \
@@ -25102,18 +25112,11 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
     u8 *self = (u8 *)arg0;
     s32 paneNo = ((homebutton::HomeButton *)arg0)->getPaneNo(arg1);
     s32 changed = 0;
-    if (*(s32 *)(self + 0x10) == 2 && paneNo != -1 &&
+    s32 f10 = *(s32 *)(self + 0x10);
+    if (f10 == 2 && paneNo != -1 &&
         *(s32 *)(self + 0x1C + paneNo * 4) == 0) {
         if (*(s32 *)self != 2 && paneNo < *(s32 *)(self + 8)) {
-            s32 i;
-            s32 count = *(s32 *)(self + 0x0C);
-            s32 *entry = lbl_802F4528;
-            for (i = 0; i < count; entry += 2, ++i) {
-                if (paneNo == entry[0] && entry[1] == 0)
-                    goto found_entry;
-            }
-            i = -1;
-found_entry:
+            s32 i = findBtnSlot(paneNo, 0, *(s32 *)(self + 0x0C));
             void *pane = *(void **)(self + 0x268 + i * 4);
             ((void (*)(void *))fn_800CF3EC)(pane);
             *(s32 *)((u8 *)pane + 0x14) = 1;
@@ -25126,7 +25129,7 @@ found_entry:
             case 0: {
                 if (*(s32 *)self == 0) {
                     s32 active = 1;
-                    if (*(s32 *)(self + 0x10) != 2 ||
+                    if (f10 != 2 ||
                         *(s32 *)((u8 *)*(void **)(self + 0x3F0) + 0x14) == 1 ||
                         *(s32 *)((u8 *)*(void **)(self + 0x3CC) + 0x14) == 1) {
                         active = 0;
@@ -25147,14 +25150,16 @@ found_entry:
             }
             case 1:
             case 9: {
+                s32 active;
                 if (*(s32 *)self == 0) {
                     s32 anm = findEventSlot(4, 2);
-                    s32 a0 = findEventSlot(4, 2);
-                    s32 a1 = findEventSlot(5, 3);
-                    s32 a2 = findEventSlot(4, 19);
-                    s32 a3 = findEventSlot(5, 20);
-                    s32 active = 1;
-                    if (*(s32 *)(self + 0x10) != 2 ||
+                    active = 1;
+                    s32 a3, a2, a1, a0;
+                    a0 = findEventSlot(4, 2);
+                    a1 = findEventSlot(5, 3);
+                    a2 = findEventSlot(4, 19);
+                    a3 = findEventSlot(5, 20);
+                    if (f10 != 2 ||
                         *(s32 *)((u8 *)*(void **)(self + 0x298 + a0 * 4) + 0x14) == 1 ||
                         *(s32 *)((u8 *)*(void **)(self + 0x298 + a1 * 4) + 0x14) == 1 ||
                         *(s32 *)((u8 *)*(void **)(self + 0x298 + a2 * 4) + 0x14) == 1 ||
@@ -25174,12 +25179,13 @@ found_entry:
                     }
                 } else if (*(s32 *)self == 1) {
                     s32 anm = findEventSlot(4, 19);
-                    s32 a0 = findEventSlot(4, 2);
-                    s32 a1 = findEventSlot(5, 3);
-                    s32 a2 = findEventSlot(4, 19);
-                    s32 a3 = findEventSlot(5, 20);
-                    s32 active = 1;
-                    if (*(s32 *)(self + 0x10) != 2 ||
+                    active = 1;
+                    s32 a3, a2, a1, a0;
+                    a0 = findEventSlot(4, 2);
+                    a1 = findEventSlot(5, 3);
+                    a2 = findEventSlot(4, 19);
+                    a3 = findEventSlot(5, 20);
+                    if (f10 != 2 ||
                         *(s32 *)((u8 *)*(void **)(self + 0x298 + a0 * 4) + 0x14) == 1 ||
                         *(s32 *)((u8 *)*(void **)(self + 0x298 + a1 * 4) + 0x14) == 1 ||
                         *(s32 *)((u8 *)*(void **)(self + 0x298 + a2 * 4) + 0x14) == 1 ||
