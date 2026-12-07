@@ -1617,7 +1617,7 @@ extern void fn_80197BD0(void *, void *);
 extern void steerAIDriverOutputVector(void *, float *);
 extern unsigned char fn_80167544(int);
 /* Compute the AI driver's target position by blending the path waypoint values at +0x24 of the
- * two cursors (+0x1A0 / +0x16C), then run the driver smoothing, steering and output update passes. */
+ * two cursors (cursorA / cursorB), then run the driver smoothing, steering and output update passes. */
 void updateAIDriverTarget(void *self, void *out)
 {
   struct IntPair
@@ -1632,6 +1632,38 @@ void updateAIDriverTarget(void *self, void *out)
     float z;
     float w;
   } scratch;
+  struct PathCursor
+  {
+    char pad00[0x14];
+    struct PathCursor *next;  /* +0x14 */
+    char pad18[0x0C];
+    float value;              /* +0x24 racing-line value at the cursor */
+  };
+  struct AIDriver
+  {
+    char pad000[0x1C];
+    float positionZ;            /* +0x1C output z stored back on the driver */
+    char pad020[0x14C];
+    struct PathCursor *cursorB; /* +0x16C */
+    float progScaleB;           /* +0x170 */
+    char pad174[0x2C];
+    struct PathCursor *cursorA; /* +0x1A0 */
+    float progScaleA;           /* +0x1A4 */
+    char pad1A8[0x28];
+    float timeA;                /* +0x1D0 */
+    char pad1D4[0x10];
+    float timeBase;             /* +0x1E4 */
+    char pad1E8[0x80];
+    int mode;                   /* +0x268 */
+    float timeNow;              /* +0x26C */
+    char pad270[0x20];
+    int deityIndex;             /* +0x290 */
+    char pad294[0x28];
+    float rampLimit;            /* +0x2BC */
+    char pad2C0[0x10];
+    int flags;                  /* +0x2D0 */
+  };
+  struct AIDriver *driver = (struct AIDriver *) self;
   float threshold = 1.5f;
   float previous;
   float current;
@@ -1643,26 +1675,26 @@ void updateAIDriverTarget(void *self, void *out)
   void *left;
   void *right;
   int flags;
-  current = *((volatile float *) (((char *) self) + 0x26C));
-  previous = *((volatile float *) (((char *) self) + 0x1D0));
-  *((volatile int *) (((char *) self) + 0x2D0)) = 0;
+  current = *((volatile float *) (&driver->timeNow));
+  previous = *((volatile float *) (&driver->timeA));
+  *((volatile int *) (&driver->flags)) = 0;
   difference = current - previous;
   doInterpolate = difference < threshold;
   if (doInterpolate)
   {
-    first = *((void **) (((char *) self) + 0x1A0));
-    second = *((void **) (((char *) self) + 0x16C));
+    first = driver->cursorA;
+    second = driver->cursorB;
     left = *((void **) (((char *) first) + 0x14));
     right = *((void **) (((char *) second) + 0x14));
     {
       float nextA = *((float *) (((char *) left) + 0x24));
       float baseA = *((float *) (((char *) first) + 0x24));
       float deltaA = nextA - baseA;
-      float scaleA = *((float *) (((char *) self) + 0x1A4));
+      float scaleA = driver->progScaleA;
       float baseB, nextB, deltaB, scaleB, valueA, valueB, fraction;
       nextB = *((float *) (((char *) right) + 0x24));
       baseB = *((float *) (((char *) second) + 0x24));
-      scaleB = *((float *) (((char *) self) + 0x170));
+      scaleB = driver->progScaleB;
       valueA = baseA + (scaleA * deltaA);
       valueB = baseB + (scaleB * (nextB - baseB));
       fraction = difference / threshold;
@@ -1675,15 +1707,15 @@ void updateAIDriverTarget(void *self, void *out)
     float base;
     float value;
     float delta;
-    first = *((void **) (((char *) self) + 0x1A0));
+    first = driver->cursorA;
     left = *((void **) (((char *) first) + 0x14));
     next = *((float *) (((char *) left) + 0x24));
     base = *((float *) (((char *) first) + 0x24));
-    value = *((float *) (((char *) self) + 0x1A4));
+    value = driver->progScaleA;
     delta = next - base;
     interpolated = base + (value * delta);
   }
-  if ((*((int *) (((char *) self) + 0x268))) == 1)
+  if (driver->mode == 1)
   {
     ((void (*)(void *, void *, float)) computeAIDriverControls)(self, out, interpolated);
   }
@@ -1693,29 +1725,29 @@ void updateAIDriverTarget(void *self, void *out)
     {
       ((void (*)(void *, void *, float)) fn_80194FD0)(self, out, interpolated);
     }
-    if (((*((float *) (((char *) self) + 0x26C))) - (*((float *) (((char *) self) + 0x1E4)))) < (*((float *) (((char *) self) + 0x2BC))))
+    if ((driver->timeNow - driver->timeBase) < driver->rampLimit)
     {
       *((struct IntPair *) (&scratch)) = *((struct IntPair *) out);
       scratch.z = ((float *) out)[2];
       scratch.w = ((float *) out)[3];
       ((void (*)(void *, float *, float)) fn_801955F0)(self, (float *) (&scratch), interpolated);
       {
-        float t = ((*((float *) (((char *) self) + 0x26C))) - (*((float *) (((char *) self) + 0x1E4)))) / (*((float *) (((char *) self) + 0x2BC)));
+        float t = (driver->timeNow - driver->timeBase) / driver->rampLimit;
         t = t * t;
         fn_80194AF4(self, (float *) out, (float *) (&scratch), (float *) out, t);
       }
     }
   }
   fn_801971AC(self, out);
-  *((float *) (((char *) self) + 0x1C)) = ((float *) out)[2];
+  driver->positionZ = ((float *) out)[2];
   fn_801981A0(self, out);
   fn_8019743C(self, out);
   fn_80197BD0(self, out);
   steerAIDriverOutputVector(self, out);
-  flags = ((int (*)(int)) fn_80167544)(*((int *) (((char *) self) + 0x290)));
+  flags = ((int (*)(int)) fn_80167544)(driver->deityIndex);
   if (flags != 0)
   {
-    *((int *) (((char *) self) + 0x2D0)) |= 0x50;
+    driver->flags |= 0x50;
   }
 }
 
