@@ -3332,13 +3332,13 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *arg0, void *arg1) {
                 }
                 {
                     f32 one;
-                    f32 gain = *(f32*)((char*)arg0 + 0x250);
-                    pendingTotal = *(s32*)((char*)arg0 + 0x26C) + extra;
+                    f32 gain = arg0->m250;
+                    pendingTotal = arg0->m26c + extra;
                     one = 1.0f;
-                    *(s32*)((char*)arg0 + 0x264) = pendingTotal;
-                    *(s32*)((char*)arg0 + 0x260) = pendingTotal;
-                    *(f32*)((char*)arg0 + 0x254) = gain;    // restart the hold timer
-                    *(f32*)((char*)arg0 + 0x25C) = one;
+                    arg0->m264 = pendingTotal;
+                    arg0->m260 = pendingTotal;
+                    arg0->m254 = gain;                  // restart the hold timer
+                    arg0->m25c = one;
                 }
                 ((Fn8015889C*)arg0)->v32();                 // score the queued events
                 if (*(s32*)((char*)arg0 + 0x248) != 0) {
