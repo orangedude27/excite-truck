@@ -196,13 +196,12 @@ int CalcLineStrNum(f32* pWidth, ut::TextWriterBase<T>* pTextWriter, const T* str
     ut::Rect rect;
     WriterMirror buf;
     buf = *reinterpret_cast<WriterMirror*>(pTextWriter);
-    ut::TextWriterBase<T>& myCopy = *reinterpret_cast<ut::TextWriterBase<T>*>(&buf);
-    myCopy.SetCursor(0.0f, 0.0f);
+    reinterpret_cast<ut::TextWriterBase<T>*>(&buf)->SetCursor(0.0f, 0.0f);
 
-    int ret = CalcLineRectImpl(&rect, &myCopy, str, length, maxWidth, pbOver);
+    int ret = CalcLineRectImpl(&rect, reinterpret_cast<ut::TextWriterBase<T>*>(&buf), str, length, maxWidth, pbOver);
 
     *pWidth = rect.GetWidth();
-    myCopy.~TextWriterBase();
+    reinterpret_cast<ut::TextWriterBase<T>*>(&buf)->~TextWriterBase();
     return ret;
 }
 
