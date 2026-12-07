@@ -678,43 +678,6 @@ int UIStyle_getTextOffsetX(int unused, const char *text)
     return *maxWidth;
 }
 #pragma pop
-#ifndef UI_STYLE_TYPES_MOVED_UP
-#define UI_STYLE_TYPES_MOVED_UP
-/* One of the 0x100 UI text styles of lbl_80490968, read from styles.val;
- * fn_8022CA2C(index) is the address of one.  Only the fields the text
- * measuring code uses are named here. */
-struct UIStyle {
-    unsigned char inUse;              /* 0x00 the style is loaded */
-    unsigned char pad1[3];
-    int *bitmapFont;                  /* 0x04 bitmap font, or 0 */
-    int vectorFont;                   /* 0x08 outline font, or 0 */
-    unsigned char padC[0x34 - 0xC];
-    float fontSize;                   /* 0x34 font_size; under 1.0 the font's own height */
-    int align;                        /* 0x38 UI_HALIGN_* | UI_VALIGN_* */
-    unsigned char pad3C[0x44 - 0x3C];
-    int padLeft;                      /* 0x44 text box padding, */
-    int padTop;                       /* 0x48  the text is drawn inside */
-    int padRight;                     /* 0x4C */
-    int padBottom;                    /* 0x50 */
-    unsigned char pad54[0x64 - 0x54];
-    int picture;                      /* 0x64 texture drawn with the text, or 0 */
-    int picture2;                     /* 0x68 animation drawn with it, or 0 */
-};
-
-/* UIStyle.align: the horizontal_alignment and vertical_alignment properties
- * of styles.val ("left", "right", "center" and "top", "middle", "baseline",
- * "bottom"). */
-#define UI_HALIGN_LEFT     1
-#define UI_HALIGN_RIGHT    2
-#define UI_HALIGN_CENTER   4
-#define UI_VALIGN_TOP      8
-#define UI_VALIGN_MIDDLE   0x10
-#define UI_VALIGN_BASELINE 0x20
-#define UI_VALIGN_BOTTOM   0x40
-
-#define UI_FONT_SIZE_MIN lbl_80563588 /* 1.0f: under it the font's own height is used */
-#define UI_HALF          lbl_80563598 /* 0.5f */
-#endif
 
 #pragma push
 #pragma processor 750
