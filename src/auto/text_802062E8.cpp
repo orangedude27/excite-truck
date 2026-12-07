@@ -539,7 +539,7 @@ extern "C" void fn_80206A5C(void* arg0) {
 }
 
 /* Sound module: empty entry point, the first of three adjacent no-op stubs
- * (with fn_80206B0C and fn_80206B10) between the Sound3D mix-value flush
+ * (with fn_80206B0C and Sound3D_unusedHook) between the Sound3D mix-value flush
  * fn_80206A5C and the base Sound3D::update Sound3D_flushQueuedMix.  Calling it does
  * nothing and no decompiled code or sound vtable references it. */
 extern "C" void fn_80206B08(void) {
@@ -548,7 +548,7 @@ extern "C" void fn_80206B08(void) {
 
 /* Sound module: an entry point whose implementation is empty in this build --
  * calling it does nothing.  It is one of three adjacent no-op stubs (with
- * fn_80206B08 and fn_80206B10) sitting between the Sound3D mix-value flush
+ * fn_80206B08 and Sound3D_unusedHook) sitting between the Sound3D mix-value flush
  * fn_80206A5C and the base Sound3D::update Sound3D_flushQueuedMix; no decompiled code
  * calls them and none of this module's sound vtables (lbl_8033BD78,
  * lbl_8033BD90, lbl_8033BDA8, lbl_8033BDC0 -- four slots each) points at them,
@@ -563,7 +563,7 @@ extern "C" void fn_80206B0C(void) {
  * fn_80206A5C and the base Sound3D::update Sound3D_flushQueuedMix; nothing calls them and
  * none of this module's sound vtables (lbl_8033BD78, lbl_8033BD90,
  * lbl_8033BDA8, lbl_8033BDC0) has a slot for them. */
-extern "C" void fn_80206B10(void) {
+extern "C" void Sound3D_unusedHook(void) {
 	return;
 }
 
@@ -721,7 +721,14 @@ extern "C" void fn_80206D3C(void *self, void *list, int count)
   }
 }
 
-extern "C" void Sound3D_zoneUpdate(void *arg0, void *arg1, int arg2) {
+/* Per-frame mix update of a Sound3D object.  When the object is audible it walks
+ * the listener list and averages, weighted by 1/distance, three per-emitter
+ * gains: the projection of the emitter onto its first axis (volume), onto its
+ * second axis (high-frequency damping), and a 340 m/s Doppler ratio built from
+ * the relative velocity.  The weighted averages, scaled by the summed inverse
+ * distance and clamped to [-1, 1], go to slots 0x30/0x3C/0x40 of the inner
+ * voice handle; a busy handle is flushed first and handed the position pointers. */
+extern "C" void Sound3D_zoneUpdate(void *self, void *list, int count) {
     struct Hnd {
         virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3();
         virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7();
@@ -735,78 +742,78 @@ extern "C" void Sound3D_zoneUpdate(void *arg0, void *arg1, int arg2) {
         virtual void p0(); virtual void p1();
         virtual void upd(void*, int);
     };
-    unsigned char *obj = (unsigned char *)arg0;
+    unsigned char *obj = (unsigned char *)self;
     if (obj[0x64] == 0) return;
-    unsigned char *p = (unsigned char *)arg1;
-    int count = arg2;
+    unsigned char *entry = (unsigned char *)list;
+    int n = count;
     if ((*(Hnd **)(obj + 0xC))->r38() != 0) {
-        Sound3D_flushQueuedMix(arg0, (int)arg1, arg2);
+        Sound3D_flushQueuedMix(self, (int)list, count);
         (*(Hnd **)(obj + 0xC))->f54(*(int *)(obj + 0x70), *(int *)(obj + 0x74));
         return;
     }
-    ((Obj *)arg0)->upd(arg1, arg2);
+    ((Obj *)self)->upd(list, count);
     (*(Hnd **)(obj + 0xC))->s34(*(float *)(obj + 0x68));
     if (obj[0x19] == 0) return;
-    float f31, f30, f29, f28, f27, f26, f25, inv, f23;
-    f28 = lbl_805631FC;
-    f30 = lbl_805631F8;
-    f31 = lbl_80563210;
-    f23 = lbl_80563214;
-    f29 = lbl_8056320C;
-    f27 = f28; f26 = f28; f25 = f28;
+    float nearDist, one, minDist, distSum, gainSum, dampSum, dopplerSum, inv, soundSpeed;
+    distSum = lbl_805631FC;
+    one = lbl_805631F8;
+    nearDist = lbl_80563210;
+    soundSpeed = lbl_80563214;
+    minDist = lbl_8056320C;
+    gainSum = distSum; dampSum = distSum; dopplerSum = distSum;
     int idx = 0;
-    while (idx < count) {
+    while (idx < n) {
         int itmp[3];
         float btmp[3];
         float vec[3];
         float vec2[3];
         float *p74 = *(float **)(obj + 0x74);
-        itmp[0] = (*(int **)(p + 4))[9];
-        itmp[1] = (*(int **)(p + 4))[10];
-        itmp[2] = (*(int **)(p + 4))[11];
-        ((int*)btmp)[0] = (*(int **)(p + 8))[0];
-        ((int*)btmp)[1] = (*(int **)(p + 8))[1];
-        ((int*)btmp)[2] = (*(int **)(p + 8))[2];
+        itmp[0] = (*(int **)(entry + 4))[9];
+        itmp[1] = (*(int **)(entry + 4))[10];
+        itmp[2] = (*(int **)(entry + 4))[11];
+        ((int*)btmp)[0] = (*(int **)(entry + 8))[0];
+        ((int*)btmp)[1] = (*(int **)(entry + 8))[1];
+        ((int*)btmp)[2] = (*(int **)(entry + 8))[2];
         vec[0] = p74[0] - *(float*)&itmp[0];
         vec[1] = p74[1] - *(float*)&itmp[1];
         vec[2] = p74[2] - *(float*)&itmp[2];
         float mag = PSVECMag(vec);
-        if (mag > f29) {
-            inv = f30 / mag;
-            float *dotp = *(float **)(p + 4);
+        if (mag > minDist) {
+            inv = one / mag;
+            float *dotp = *(float **)(entry + 4);
             vec[0] *= inv;
             vec[1] *= inv; vec[2] *= inv;
-            f28 += inv;
+            distSum += inv;
             float d1 = PSVECDotProduct(vec, dotp);
-            if (mag < f31) d1 *= mag / f31;
-            f27 += d1 * inv;
-            float d2 = PSVECDotProduct(vec, (void *)((char *)*(int **)(p + 4) + 0x18));
-            if (mag < f31) d2 = f30 + ((mag / f31) * (d2 - f30));
-            f26 += (d2 * inv);
+            if (mag < nearDist) d1 *= mag / nearDist;
+            gainSum += d1 * inv;
+            float d2 = PSVECDotProduct(vec, (void *)((char *)*(int **)(entry + 4) + 0x18));
+            if (mag < nearDist) d2 = one + ((mag / nearDist) * (d2 - one));
+            dampSum += (d2 * inv);
             float *p70 = *(float **)(obj + 0x70);
             vec2[0] = p70[0] - btmp[0];
             vec2[1] = p70[1] - btmp[1];
             vec2[2] = p70[2] - btmp[2];
             float d3 = PSVECDotProduct(vec2, vec);
-            float ratio = f23 / (f23 + d3);
-            f25 += ratio * inv;
+            float ratio = soundSpeed / (soundSpeed + d3);
+            dopplerSum += ratio * inv;
         }
-        p += 12;
+        entry += 12;
         idx++;
     }
-    f28 = (f28 > lbl_80563218) ? f28 : lbl_80563218;
-    float inv2 = lbl_805631F8 / f28;
-    (*(Hnd **)(obj + 0xC))->s30(*(float *)(obj + 4) * (f25 * inv2));
-    float v27 = f27 * inv2;
-    float c1 = lbl_805631F8;
-    c1 = (c1 < v27) ? c1 : v27;
-    c1 = (c1 > lbl_8056321C) ? c1 : lbl_8056321C;
-    (*(Hnd **)(obj + 0xC))->s3c(c1);
-    float v26 = f26 * inv2;
-    float c2 = lbl_805631F8;
-    c2 = (c2 < v26) ? c2 : v26;
-    c2 = (c2 > lbl_8056321C) ? c2 : lbl_8056321C;
-    (*(Hnd **)(obj + 0xC))->s40(c2);
+    distSum = (distSum > lbl_80563218) ? distSum : lbl_80563218;
+    float invSum = lbl_805631F8 / distSum;
+    (*(Hnd **)(obj + 0xC))->s30(*(float *)(obj + 4) * (dopplerSum * invSum));
+    float gain = gainSum * invSum;
+    float vol = lbl_805631F8;
+    vol = (vol < gain) ? vol : gain;
+    vol = (vol > lbl_8056321C) ? vol : lbl_8056321C;
+    (*(Hnd **)(obj + 0xC))->s3c(vol);
+    float damp = dampSum * invSum;
+    float dampGain = lbl_805631F8;
+    dampGain = (dampGain < damp) ? dampGain : damp;
+    dampGain = (dampGain > lbl_8056321C) ? dampGain : lbl_8056321C;
+    (*(Hnd **)(obj + 0xC))->s40(dampGain);
 }
 
 #pragma processor gekko
