@@ -153,6 +153,10 @@ namespace homebutton {
     const int HomeButton::scWaitStopMotorTime = 30;
     const int HomeButton::scWaitDisConnectTime = 180;
 
+    // Original HBMBase.cpp places 0xCC bytes (0xD0 aligned) of NW4HBM sound archive
+    // assertion strings (lbl_8031D840) in .data before scCursorLytName.
+    char sHBMBaseSoundArchiveAssertStrings[0xD0] = "HBMBase.cpp";
+
     const char* HomeButton::scCursorLytName[res::eCursorLyt_Max] = {
         "P1_Def.brlyt",
         "P2_Def.brlyt",
