@@ -812,9 +812,9 @@ void fn_802671CC(void *arg0, int arg1)
       float m00, m01, m02, m10, m20, m11, m21, m12, m22;
       float o0, o1, o2;
       m10 = matrix[3];
-      m00 = matrix[0];
       m11 = matrix[4];
       m01 = matrix[1];
+      m00 = matrix[0];
       m12 = matrix[5];
       m02 = matrix[2];
       m20 = matrix[6];
@@ -831,7 +831,7 @@ void fn_802671CC(void *arg0, int arg1)
     {
       float tx = in[0];
       float ty = in[1];
-      float m10, m00, m11, m01, m12, m02, m20, m21, m22;
+      float m00, m01, m02, m10, m11, m12, m20, m21, m22;
       m10 = matrix[3];
       m00 = matrix[0];
       m20 = matrix[6];
@@ -994,7 +994,7 @@ extern int fn_8026A554(int *);
 
 #pragma scheduling invalid_target
 #pragma push
-#pragma optimize_for_size on
+#pragma optimize_for_size off
 #pragma use_lmw_stmw off
 #pragma processor 750
 void fn_80267680(void) {
@@ -1039,8 +1039,8 @@ void fn_80267680(void) {
         *(float *)(p + 0x30) = zero;
         *(int *)(p + 0x148) = 0;
         *(float *)(p + 0x194) = angle;
-        fn_80265E08(p + 0x160);
-        fn_80266150(p + 0x178);
+        NoiseWalk_Reset(p + 0x160);
+        SplineCursor_Reset(p + 0x178);
         *(float *)(p + 0x158) = start;
         *(float *)(p + 0x15C) = (float)i;
         *(float *)(p + 0x198) = zero;
@@ -1082,7 +1082,7 @@ void fn_80267680(void) {
     lbl_8055F488 = 0;
     lbl_8055F48C = lbl_80563C64;
     setSoundGroupVolume(lbl_8055F494, lbl_80563C2C);
-    fn_80265E2C();
+    NoisePoints_Randomize();
     fn_80268B94(0);
     fn_80270484();
     zero = lbl_80563C20;
@@ -1282,7 +1282,7 @@ extern char lbl_80499080[];
 extern float lbl_80499050[];
 extern float lbl_8055F47C;
 extern void transformPoint(void *, void *, void *);
-extern void fn_80015B20(void *, void *, void *);
+extern void mat33Mul(void *, void *, void *);
 extern int lbl_8055F4A0;
 extern int lbl_8055F4A4;
 extern int lbl_8055F4A8;
@@ -1381,8 +1381,8 @@ void Camera_updateReplaySpin(void *arg0) {
         turnAxis.z = FLOAT_ZERO;
         /* fn_8022FF10 builds a rotation matrix from these axis angles */
         fn_8022FF10(turnMatrix, &turnAxis);
-        /* fn_80015B20 applies that rotation to the offset copy in place */
-        fn_80015B20(&spun, &spun, turnMatrix);
+        /* mat33Mul applies that rotation to the offset copy in place */
+        mat33Mul(&spun, &spun, turnMatrix);
         level = -level;
         spun.pos.x = spun.pos.x + spun.m[6] * level;
         spun.pos.y = spun.pos.y + spun.m[7] * level;
@@ -1419,7 +1419,7 @@ void fn_802682B0(void *object) {
     /* Update object transforms/output: if flag at +0x138 is set, fill the 3x4
        float matrix at lbl_80499050 as identity rows {1,0,0,0} repeated; then
        compute transformPoint(object+0x7C, lbl_80499050+9, object+0xC0), copy via
-       fn_80015B20(object+0x58, lbl_80499050, object+0xC0), and store
+       mat33Mul(object+0x58, lbl_80499050, object+0xC0), and store
        lbl_8055F47C into object+0xBC. */
     char *p = (char *)object;
     float *base;
@@ -1439,7 +1439,7 @@ void fn_802682B0(void *object) {
     }
     base = lbl_80499050;
     transformPoint(p + 0x7c, base + 9, p + 0xc0);
-    fn_80015B20(p + 0x58, base, p + 0xc0);
+    mat33Mul(p + 0x58, base, p + 0xc0);
     *(float *)(p + 0xbc) = lbl_8055F47C;
 }
 
@@ -1566,7 +1566,7 @@ void fn_80268358(void *arg0) {
             frame.v60[0] = entryPtr[0];
             frame.v60[1] = entryPtr[1];
             frame.v60[2] = entryPtr[2];
-            fn_80268358_vecmat(frame.v54, frame.v60, matPtr);
+            VECMAT_80268358(frame.v54, frame.v60, matPtr);
             frame.v54[0] += matPtr[9];
             frame.v54[1] += matPtr[10];
             frame.v54[2] += matPtr[11];
@@ -1580,7 +1580,7 @@ void fn_80268358(void *arg0) {
             frame.v48[0] = entryPtr[3];
             frame.v48[1] = entryPtr[4];
             frame.v48[2] = entryPtr[5];
-            fn_80268358_vecmat(frame.v3C, frame.v48, matPtr);
+            VECMAT_80268358(frame.v3C, frame.v48, matPtr);
             frame.v3C[0] += matPtr[9];
             frame.v3C[1] += matPtr[10];
             frame.v3C[2] += matPtr[11];
@@ -1607,10 +1607,10 @@ void fn_80268358(void *arg0) {
             w = lbl_80563C28;
         } else if (ratio > lbl_80563C2C) {
             w = lbl_80563C2C;
-        } else if (ratio > lbl_80563C20) {
-            w = ratio * ((lbl_80563C30 * ratio) * ratio) + (lbl_80563C34 * ratio) * ratio;
-        } else {
+        } else if (ratio <= lbl_80563C20) {
             w = ratio * ((lbl_80563C30 * ratio) * ratio) - (lbl_80563C34 * ratio) * ratio;
+        } else {
+            w = ratio * ((lbl_80563C30 * ratio) * ratio) + (lbl_80563C34 * ratio) * ratio;
         }
     } else {
         w = t / lbl_8055C4F0;
@@ -1680,7 +1680,7 @@ done:
 #pragma dont_inline reset
 
 extern float lbl_80563C20, lbl_80563C2C, lbl_80563C8C, lbl_80563C90, lbl_80563C94;
-extern float fn_8002F234(void*, float, float, float, float, float, float, float, float);
+extern float mslSqrt(void*, float, float, float, float, float, float, float, float);
 extern void fn_801EA140(void*, float, float, float, float, float, float, float);
 extern void PSVECCrossProduct(void*, void*, void*);
 extern double cos(float);
@@ -1710,7 +1710,7 @@ void fn_80268BD4(void *out, int arg1, float t, float angle)
   vec[1] = inp[3] + (t * (b[3] - inp[3]));
   vec[2] = inp[0] + (t * (b[0] - inp[0]));
   vec[3] = inp[1] + (t * (b[1] - inp[1]));
-  scale = 1.0f / (float) ((double (*)(double)) fn_8002F234)((vec[0] * vec[0]) + (vec[1] * vec[1]));
+  scale = 1.0f / (float) ((double (*)(double)) mslSqrt)((vec[0] * vec[0]) + (vec[1] * vec[1]));
   xScaled = vec[0] * scale;
   yScaled = vec[1] * scale;
   vec[0] = yScaled;
