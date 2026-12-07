@@ -720,7 +720,7 @@ int fn_80289554(int table) {
 
 extern float f_0_5, f_1_0, lbl_805642B0, lbl_805642C0, lbl_805642F0;
 extern int lbl_802FA978[];
-extern void fn_802898CC(void *, int, int, int);
+extern void emitExhaustSmoke(void *, int, int, int);
 int fn_80289558(int arg0, int arg1)
 {
   float *e;
@@ -735,7 +735,7 @@ int fn_80289558(int arg0, int arg1)
       float c3;
       float t;
       float c0;
-      fn_802898CC((void *) arg0, *((int *) (arg0 + 0xA4)), arg1, ei[4]);
+      emitExhaustSmoke((void *) arg0, *((int *) (arg0 + 0xA4)), arg1, ei[4]);
       e[0] = e[0] - f_1_0;
       e = (float *) (arg0 + (arg1 * 0x14));
       e0 = *((volatile float *) (&e[0]));
@@ -757,7 +757,7 @@ int fn_80289558(int arg0, int arg1)
         {
           ei[1] = 0;
         }
-        fn_802898CC((void *) arg0, *((int *) (arg0 + 0xA0)), arg1, lbl_802FA978[ei[1]] % ei[2]);
+        emitExhaustSmoke((void *) arg0, *((int *) (arg0 + 0xA0)), arg1, lbl_802FA978[ei[1]] % ei[2]);
         e[0] = e[0] - f_1_0;
       }
       e[0] = e[0] + f_0_5;
@@ -866,114 +866,119 @@ int fn_802897E0(int arg0) {
 }
 #pragma push
 #pragma scheduling reset
-void fn_802898CC(void *self, int arg0, int arg1, int arg2) {
+/* Emit exhaust smoke from `smokeEffect` for car `carIndex`, note `noteIndex`: combine the car
+ * snapshot's vectors with the note's vectors (note[9..11] and note[3..5]) to form the spawn
+ * position and the spread center (scaled by 1.75 = lbl_805642FC), then forward to the
+ * particle emitter fn_8028E584. The declaration/statement order below is load-bearing for
+ * the byte-for-byte match (see function notes); rename locals only, never reorder. */
+void emitExhaustSmoke(void *truck, int smokeEffect, int carIndex, int noteIndex) {
     extern void *GetCarSnapshot(int);
     extern int getNoteTrack(int);
     extern int getTrackNote(int, int);
     extern float lbl_805642FC;
-    float sp14[3];
-    float sp8[3];
-    float *vec;
-    float *mat;
-    float nv6, nv7, nv8, nw6, nw7, nw8;
+    float pos[3];
+    float basePos[3];
+    float *snapshot;
+    float *note;
+    float v6, v7, v8, w6, w7, w8;
 
-    vec = (float *)GetCarSnapshot(arg1);
-    mat = (float *)getTrackNote(getNoteTrack(arg1), arg2);
-    if (sp14 == (float *)((char *)mat + 0x24)) {
+    snapshot = (float *)GetCarSnapshot(carIndex);
+    note = (float *)getTrackNote(getNoteTrack(carIndex), noteIndex);
+    if (pos == (float *)((char *)note + 0x24)) {
         float m3, x, m0, y, m4, m1, z, m6, m7, m2, m5, m8;
-        m3 = vec[3];
-        y = mat[10];
-        m4 = vec[4];
-        m5 = vec[5];
-        m0 = vec[0];
-        x = mat[9];
-        m1 = vec[1];
-        m2 = vec[2];
-        m6 = vec[6];
-        z = mat[11];
-        m7 = vec[7];
-        m8 = vec[8];
-        sp14[0] = (z * m6) + ((x * m0) + (y * m3));
-        sp14[1] = (z * m7) + ((x * m1) + (y * m4));
-        sp14[2] = (z * m8) + ((x * m2) + (y * m5));
+        m3 = snapshot[3];
+        y = note[10];
+        m4 = snapshot[4];
+        m5 = snapshot[5];
+        m0 = snapshot[0];
+        x = note[9];
+        m1 = snapshot[1];
+        m2 = snapshot[2];
+        m6 = snapshot[6];
+        z = note[11];
+        m7 = snapshot[7];
+        m8 = snapshot[8];
+        pos[0] = (z * m6) + ((x * m0) + (y * m3));
+        pos[1] = (z * m7) + ((x * m1) + (y * m4));
+        pos[2] = (z * m8) + ((x * m2) + (y * m5));
     } else {
-        nv6 = vec[6];
+        v6 = snapshot[6];
         {
             float m6, m0, m3;
-            m3 = vec[3];
-            m0 = vec[0];
-            m6 = nv6;
-            sp14[0] = (mat[11] * m6) + ((mat[9] * m0) + (mat[10] * m3));
+            m3 = snapshot[3];
+            m0 = snapshot[0];
+            m6 = v6;
+            pos[0] = (note[11] * m6) + ((note[9] * m0) + (note[10] * m3));
         }
-        nv7 = vec[7];
+        v7 = snapshot[7];
         {
             float m7, m1, m4;
-            m4 = vec[4];
-            m1 = vec[1];
-            m7 = nv7;
-            sp14[1] = (mat[11] * m7) + ((mat[9] * m1) + (mat[10] * m4));
+            m4 = snapshot[4];
+            m1 = snapshot[1];
+            m7 = v7;
+            pos[1] = (note[11] * m7) + ((note[9] * m1) + (note[10] * m4));
             if (1) {}
         }
-        nv8 = vec[8];
+        v8 = snapshot[8];
         {
             float m8, m2, m5;
-            m5 = vec[5];
-            m2 = vec[2];
-            m8 = nv8;
-            sp14[2] = (mat[11] * m8) + ((mat[9] * m2) + (mat[10] * m5));
+            m5 = snapshot[5];
+            m2 = snapshot[2];
+            m8 = v8;
+            pos[2] = (note[11] * m8) + ((note[9] * m2) + (note[10] * m5));
         }
     }
-    sp14[0] = sp14[0] + vec[9];
-    sp14[1] = sp14[1] + vec[10];
-    sp14[2] = sp14[2] + vec[11];
-    if (sp8 == (float *)((char *)mat + 0xC)) {
+    pos[0] = pos[0] + snapshot[9];
+    pos[1] = pos[1] + snapshot[10];
+    pos[2] = pos[2] + snapshot[11];
+    if (basePos == (float *)((char *)note + 0xC)) {
         float m3, x, m0, y, m4, m1, z, m6, m7, m2, m5, m8;
-        m3 = vec[3];
-        y = mat[4];
-        m4 = vec[4];
-        m5 = vec[5];
-        m0 = vec[0];
-        x = mat[3];
-        m1 = vec[1];
-        m2 = vec[2];
-        m6 = vec[6];
-        z = mat[5];
-        m7 = vec[7];
-        m8 = vec[8];
-        sp8[0] = (z * m6) + ((x * m0) + (y * m3));
-        sp8[1] = (z * m7) + ((x * m1) + (y * m4));
-        sp8[2] = (z * m8) + ((x * m2) + (y * m5));
+        m3 = snapshot[3];
+        y = note[4];
+        m4 = snapshot[4];
+        m5 = snapshot[5];
+        m0 = snapshot[0];
+        x = note[3];
+        m1 = snapshot[1];
+        m2 = snapshot[2];
+        m6 = snapshot[6];
+        z = note[5];
+        m7 = snapshot[7];
+        m8 = snapshot[8];
+        basePos[0] = (z * m6) + ((x * m0) + (y * m3));
+        basePos[1] = (z * m7) + ((x * m1) + (y * m4));
+        basePos[2] = (z * m8) + ((x * m2) + (y * m5));
     } else {
-        nw6 = vec[6];
+        w6 = snapshot[6];
         {
             float m6, m0, m3;
-            m3 = vec[3];
-            m0 = vec[0];
-            m6 = nw6;
-            sp8[0] = (mat[5] * m6) + ((mat[3] * m0) + (mat[4] * m3));
+            m3 = snapshot[3];
+            m0 = snapshot[0];
+            m6 = w6;
+            basePos[0] = (note[5] * m6) + ((note[3] * m0) + (note[4] * m3));
         }
-        nw7 = vec[7];
+        w7 = snapshot[7];
         {
             float m7, m1, m4;
-            m4 = vec[4];
-            m1 = vec[1];
-            m7 = nw7;
-            sp8[1] = (mat[5] * m7) + ((mat[3] * m1) + (mat[4] * m4));
+            m4 = snapshot[4];
+            m1 = snapshot[1];
+            m7 = w7;
+            basePos[1] = (note[5] * m7) + ((note[3] * m1) + (note[4] * m4));
             if (1) {}
         }
-        nw8 = vec[8];
+        w8 = snapshot[8];
         {
             float m8, m2, m5;
-            m5 = vec[5];
-            m2 = vec[2];
-            m8 = nw8;
-            sp8[2] = (mat[5] * m8) + ((mat[3] * m2) + (mat[4] * m5));
+            m5 = snapshot[5];
+            m2 = snapshot[2];
+            m8 = w8;
+            basePos[2] = (note[5] * m8) + ((note[3] * m2) + (note[4] * m5));
         }
     }
-    sp8[0] = vec[13] + sp8[0] * lbl_805642FC;
-    sp8[1] = vec[14] + sp8[1] * lbl_805642FC;
-    sp8[2] = vec[15] + sp8[2] * lbl_805642FC;
-    fn_8028E584(arg0, (int)sp14, (int)sp8);
+    basePos[0] = snapshot[13] + basePos[0] * lbl_805642FC;
+    basePos[1] = snapshot[14] + basePos[1] * lbl_805642FC;
+    basePos[2] = snapshot[15] + basePos[2] * lbl_805642FC;
+    fn_8028E584(smokeEffect, (int)pos, (int)basePos);
 }
 #pragma pop
 void createSmallFireSmoke(int *);
