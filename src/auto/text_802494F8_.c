@@ -185,7 +185,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern s32 getEventDisplayName(s32);
     extern const char *getEventEnvironName(s32);
     extern int fn_80012818(void);
-    extern int getEveRecord(s32);
+    extern int getEveRecord();
     extern int getContestSlotCount(void);
     extern void *getContestSlotEntry(s32);
     extern int stricmp(const char *, const char *);
@@ -754,9 +754,16 @@ extern void fn_8027BCD0(void *);
 extern u8 fn_8024B070(s32 *, s32 **);
 extern s32 lbl_8055BF10;
 extern s32 lbl_8055BF14;
-#pragma push
-#pragma scheduling invalid_target
-#pragma processor 750
+static inline s32 find_eve_entry(s32 *entry, s32 count, s32 key) {
+    s32 i;
+    for (i = 0; i < count; i++) {
+        if (*entry == key)
+            return i;
+        entry = (s32 *)((u8 *)entry + 0x18);
+    }
+    return -1;
+}
+#pragma bool_conversion off
 s32 fn_8024A4CC(s32 *arg0, s32 *arg1, s32 *arg2) {
     extern void *getContestSlotEntry(s32);
     struct Buffer {
@@ -813,8 +820,8 @@ found_entry:
     if (((s32 (*)(s32 *, s32 **))fn_8024B070)(&key, (s32 **)&buffer.data)) {
         *arg0 = *(s32 *)((u8 *)getContestSlotEntry(key) + 4);
         *arg1 = -1;
-        index = count;
         count = *(s32 *)((u8 *)getEveRecord(*arg0) + 0x70);
+        index = count;
         goto record_continue;
 record_loop:
         if (*(s32 *)fn_80012870(*arg0, index) == key) {
@@ -839,7 +846,6 @@ record_done:
     *(volatile s32 *)&buffer.size = 0;
     return result;
 }
-#pragma pop
 /* Sets -1 and returns 1 when the system is not ready, otherwise returns 0. */
 s32 fn_8024A6A4(s32 *outValue) {
     if (MRollBothControllersReady() == 0) {
