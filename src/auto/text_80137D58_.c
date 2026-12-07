@@ -610,102 +610,111 @@ extern double fn_8002F234(double);
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-int deformIdealLineAtPoint(void *arg0, float farg0, float farg1, float farg2)
+/* Deforms the ideal-line node loop for one IDEAL_EXT_POINT record: its vec3 gives
+ * (pushTime, center arc length, radius). Each substep of at most 0.02 moves every node
+ * whose wrapped arc-length falloff weight (fn_801385F0 over period obj+8) is positive
+ * sideways by weight*step, along the perpendicular of the average direction of the node
+ * and its predecessor, accumulating the pushed total in node+0x2C. Directions and
+ * cumulative arc lengths are then recomputed (node+8/0xC unit direction to the next
+ * node, node+0x1C arc length, node+0x18 next-segment length); if any segment collapses
+ * below 0.5 the deformation aborts. Returns 1 if the full pushTime elapsed without a
+ * collapse, 0 otherwise. */
+int deformIdealLineAtPoint(void *object, float pushTime, float center, float radius)
 {
   struct Vec2
   {
     float x;
     float y;
-  } new_var[3];
-  char *ctx = (char *) arg0;
-  char *n;
-  int hit = 0;
-  char *a;
-  char *b;
-  char *nx;
+  } tmp[3];
+  char *obj = (char *) object;
+  char *node;
+  int collapsed = 0;
+  char *prev;
+  char *cur;
+  char *next;
   float step;
-  float f25;
-  float f24b;
-  float f24;
-  float d;
-  float len;
-  float inv;
-  f25 = 0.0f;
+  float elapsed;
+  float arcLen;
+  float period;
+  float segDy;
+  float segLen;
+  float invLen;
+  elapsed = 0.0f;
   do
   {
-    step = farg0 - f25;
+    step = pushTime - elapsed;
     step = (step < 0.02f) ? (step) : (0.02f);
-    a = *((char **) (ctx + 0x1C));
-    f24 = *((float *) (ctx + 8));
-    n = *((char **) (a + 0x14));
+    prev = *((char **) (obj + 0x1C));
+    period = *((float *) (obj + 8));
+    node = *((char **) (prev + 0x14));
     do
     {
-      float v = fn_801385F0(*((float *) (n + 0x1C)), f24, farg1, farg2);
-      if (v > 0.0f)
+      float weight = fn_801385F0(*((float *) (node + 0x1C)), period, center, radius);
+      if (weight > 0.0f)
       {
         {
-          float dy = (*((float *) (n + 0xC))) - (*((float *) (a + 0xC)));
-          float dx = (*((float *) (n + 8))) - (*((float *) (a + 8)));
-          new_var[1].y = (*((float *) (a + 0xC))) + (0.5f * dy);
-          new_var[1].x = (*((float *) (a + 8))) + (0.5f * dx);
+          float dy = (*((float *) (node + 0xC))) - (*((float *) (prev + 0xC)));
+          float dx = (*((float *) (node + 8))) - (*((float *) (prev + 8)));
+          tmp[1].y = (*((float *) (prev + 0xC))) + (0.5f * dy);
+          tmp[1].x = (*((float *) (prev + 8))) + (0.5f * dx);
         }
         {
-          double dd = *((double *) (&new_var[1]));
-          *((double *) (&new_var[2])) = dd;
+          double dd = *((double *) (&tmp[1]));
+          *((double *) (&tmp[2])) = dd;
         }
         {
-          float oldx = new_var[2].x;
-          new_var[2].x = new_var[2].y;
-          new_var[2].y = -oldx;
-          *((float *) (n + 0x2C)) += v * step;
-          *((float *) n) += new_var[2].x * (v * step);
-          *((float *) (n + 4)) += new_var[2].y * (v * step);
+          float oldx = tmp[2].x;
+          tmp[2].x = tmp[2].y;
+          tmp[2].y = -oldx;
+          *((float *) (node + 0x2C)) += weight * step;
+          *((float *) node) += tmp[2].x * (weight * step);
+          *((float *) (node + 4)) += tmp[2].y * (weight * step);
         }
       }
-      b = *((char **) (ctx + 0x1C));
-      a = n;
-      n = *((char **) (n + 0x14));
+      cur = *((char **) (obj + 0x1C));
+      prev = node;
+      node = *((char **) (node + 0x14));
     }
-    while (a != b);
-    f24b = 0.0f;
+    while (prev != cur);
+    arcLen = 0.0f;
     do
     {
-      nx = *((char **) (b + 0x14));
-      *((float *) (b + 8)) = (*((float *) nx)) - (*((float *) b));
-      d = (*((float *) (nx + 4))) - (*((float *) (b + 4)));
-      *((float *) (b + 0xC)) = d;
-      len = (float) fn_8002F234((double) (((*((float *) (b + 8))) * (*((float *) (b + 8)))) + (d * d)));
-      if (0.01f > len)
+      next = *((char **) (cur + 0x14));
+      *((float *) (cur + 8)) = (*((float *) next)) - (*((float *) cur));
+      segDy = (*((float *) (next + 4))) - (*((float *) (cur + 4)));
+      *((float *) (cur + 0xC)) = segDy;
+      segLen = (float) fn_8002F234((double) (((*((float *) (cur + 8))) * (*((float *) (cur + 8)))) + (segDy * segDy)));
+      if (0.01f > segLen)
       {
-        len = 0.01f;
+        segLen = 0.01f;
       }
-      inv = 1.0f / len;
-      *((float *) (b + 8)) *= inv;
-      *((float *) (b + 0xC)) *= inv;
-      *((float *) (b + 0x1C)) = f24b;
-      nx = *((char **) (b + 0x14));
+      invLen = 1.0f / segLen;
+      *((float *) (cur + 8)) *= invLen;
+      *((float *) (cur + 0xC)) *= invLen;
+      *((float *) (cur + 0x1C)) = arcLen;
+      next = *((char **) (cur + 0x14));
       {
         float px;
         float py;
-        py = (*((float *) (b + 4))) - (*((float *) (nx + 4)));
-        px = (*((float *) b)) - (*((float *) nx));
-        new_var[0].y = py;
-        new_var[0].x = px;
-        *((float *) (b + 0x18)) = (float) fn_8002F234((double) ((px * px) + (py * py)));
+        py = (*((float *) (cur + 4))) - (*((float *) (next + 4)));
+        px = (*((float *) cur)) - (*((float *) next));
+        tmp[0].y = py;
+        tmp[0].x = px;
+        *((float *) (cur + 0x18)) = (float) fn_8002F234((double) ((px * px) + (py * py)));
       }
-      if ((*((float *) (b + 0x18))) < 0.5f)
+      if ((*((float *) (cur + 0x18))) < 0.5f)
       {
-        hit = 1;
+        collapsed = 1;
       }
-      len = *((float *) (b + 0x18));
-      b = *((char **) (b + 0x14));
-      f24b += len;
+      segLen = *((float *) (cur + 0x18));
+      cur = *((char **) (cur + 0x14));
+      arcLen += segLen;
     }
-    while ((b != (*((char **) (ctx + 0x1C)))) && (hit == 0));
-    f25 += step;
+    while ((cur != (*((char **) (obj + 0x1C)))) && (collapsed == 0));
+    elapsed += step;
   }
-  while ((f25 < farg0) && (hit == 0));
-  return hit == 0;
+  while ((elapsed < pushTime) && (collapsed == 0));
+  return collapsed == 0;
 }
 #pragma pop
 
