@@ -557,6 +557,10 @@ static BOOL IsControllerDataChanged(WPADCB* p, void* pLhs, void* pRhs) {
 #undef WPAD_ANALOG_CHANGED
 }
 #pragma pop
+#pragma push
+#pragma inline_max_size(1000)
+#pragma inline_max_total_size(10000)
+#pragma inline_depth(3)
 static inline void WPADRecalibrate_8005E09C(s32 chan) {
     WPADCB* p = lbl_8038F4F0[chan];
     BOOL enabled = OSDisableInterrupts();
