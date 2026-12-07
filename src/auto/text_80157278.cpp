@@ -3299,11 +3299,14 @@ extern "C" unsigned long long fn_8015C1B0(Unk801577F0 *arg0)
 }
 #pragma pop
 /* Per-frame update of a timed bonus tracker (the object fn_8015C564 feeds, which stores
- * the last bonus value at +0x278 and its rounded count at +0x274): book the value
- * collected since the last frame into the pending count (+0x26C) and start scoring it,
- * run the hold timer (+0x254) down one frame, and once that runs out or the last record
- * was reached, finalize the pending count.  The +0x27C linger timer then clears the
- * accumulated value.  Returns the score of the finalized bonus, or 0 if none was scored. */
+ * the last bonus value at m278 and its rounded count at +0x274 -- an int event counter
+ * there, so it stays a raw access; the shared bonus-tracker view declares that slot as a
+ * float): book the value collected since the last frame into the pending count (m26c)
+ * and start scoring it, run the hold timer (m254) down one frame, and once that runs out
+ * or the last record was reached, finalize the pending count.  +0x248 is the bonus
+ * display this tracker drives, +0x268 the instance whose progress it follows.  The m27c
+ * linger timer then clears the accumulated value.  Returns the score of the finalized
+ * bonus, or 0 if none was scored. */
 extern "C" f32 updateTimedBonusTracker(Unk801577F0 *arg0, void *arg1) {
     f32 score = lbl_80561754;
     s32 atLastRecord = 0;
