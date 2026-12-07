@@ -3932,65 +3932,264 @@ static inline void fn_8005F3E8_enqueue(WPADCB *cb, WPADCommand *cmd) {
 }
 
 void fn_8005F3E8(s32 chan, s32 arg1) {
-    WPADCB *cb;
+    WPADCB* cb;
+    u32 addr;
     BOOL intr;
-    WPADCommand cmd;
-    s32 v;
-    s32 r31;
+    BOOL queueEnabled;
+    u16 len;
 
-    cb = _wpdcb[chan];
-    if (arg1 == -1) return;
+    cb = lbl_8038F4F0[chan];
+    if (arg1 == -1) {
+        return;
+    }
+
     intr = OSDisableInterrupts();
     cb->UNK_0x820 = (arg1 == 0) ? 1 : 0;
     cb->readStatus = 0;
     OSRestoreInterrupts(intr);
-    r31 = (arg1 == 0) ? 0x14 : 0x2a;
-    v = (arg1 == 0) ? 0x176c : 0;
-    DBPrintf_80068D68(lbl_80312164, (cb->UNK_0x820 != 0) ? lbl_80558FE4 : lbl_8031219C);
-    WPADiSendSetDataFormatReport(&cb->stdCmdQueue, 0, 0);
 
-    memset(&cmd, 0, 0x30);
-    cmd.reportID = 0x1a;
-    cmd.dataLength = 1;
-    fn_8005F3E8_enqueue(cb, &cmd);
+    len = (arg1 == 0) ? 0x14 : 0x2a;
+    addr = (arg1 == 0) ? 0x176c : 0;
 
-    memset(&cmd, 0, 0x30);
-    cmd.reportID = 0x11;
-    cmd.dataBuf[0] = (u8)(((1 << chan) * 0x10) & 0xf0);
-    cmd.dataLength = 1;
-    fn_8005F3E8_enqueue(cb, &cmd);
+    DBPrintf_80068D68(lbl_80312164, (cb->UNK_0x820 != 0) ? "2.0" : lbl_8031219C);
 
-    memset(&cmd, 0, 0x30);
-    cmd.dataBuf[0] = 0x2a; cmd.dataBuf[1] = 0x38; cmd.dataBuf[2] = 0x17; cmd.dataBuf[3] = 6;
-    cmd.reportID = 0x2a;
-    cmd.dataLength = 0x38;
-    cmd.dstBuf = (void *)((u8 *)cb + 0x874);
-    cmd.readLength = 6;
-    cmd.cmdCB = (WPADCallback)WPADiGameInfoReadRetry;
-    fn_8005F3E8_enqueue(cb, &cmd);
+    WPADiSendSetDataFormatReport(&cb->stdCmdQueue, 0, NULL);
 
-    memset(&cmd, 0, 0x30);
-    cmd.dataBuf[0] = 0x62; cmd.dataBuf[1] = 0x38; cmd.dataBuf[2] = 0x17; cmd.dataBuf[3] = 6;
-    cmd.reportID = 0x62;
-    cmd.dataLength = 0x38;
-    cmd.dstBuf = (void *)((u8 *)cb + 0x874);
-    cmd.readLength = 6;
-    cmd.cmdCB = (WPADCallback)WPADiRetryGameInfoRead;
-    fn_8005F3E8_enqueue(cb, &cmd);
+    {
+        WPADCommand cmdCopy;
+        WPADCommand command;
+        f64* cmdSrc;
+        f64* cmdDst;
+        BOOL innerEnabled;
+        s8 queueSize;
 
-    memset(&cmd, 0, 0x30);
-    cmd.dataBuf[0] = (u8)r31; cmd.dataBuf[1] = 0x38; cmd.dataBuf[2] = 0x17; cmd.dataBuf[3] = 6;
-    cmd.reportID = r31;
-    cmd.dataLength = 0x38;
-    cmd.dstBuf = (void *)((u8 *)cb + 0x874);
-    cmd.readLength = 6;
-    cmd.cmdCB = (WPADCallback)fn_8005EEC4;
-    fn_8005F3E8_enqueue(cb, &cmd);
+        command.reportID = RPTID_SEND_DPD_CSB;
+        command.dataLength = RPT1A_SIZE;
+        command.dataBuf[RPT1A_DPD_CSB] = 0;
+        command.cmdCB = NULL;
 
-    memset(&cmd, 0, 0x30);
-    cmd.reportID = 0x15;
-    cmd.dataLength = 1;
-    fn_8005F3E8_enqueue(cb, &cmd);
+        cmdSrc = (f64*)&command;
+        cmdDst = (f64*)&cmdCopy;
+        cmdDst[0] = cmdSrc[0];
+        cmdDst[1] = cmdSrc[1];
+        cmdDst[2] = cmdSrc[2];
+        cmdDst[3] = cmdSrc[3];
+        cmdDst[4] = cmdSrc[4];
+        cmdDst[5] = cmdSrc[5];
+        queueEnabled = OSDisableInterrupts();
+        innerEnabled = OSDisableInterrupts();
+        queueSize = cb->stdCmdQueue.back - cb->stdCmdQueue.front;
+        if (queueSize < 0) queueSize += cb->stdCmdQueue.capacity;
+        OSRestoreInterrupts(innerEnabled);
+        if (cb->stdCmdQueue.capacity - 1 == queueSize) {
+            OSRestoreInterrupts(queueEnabled);
+        } else {
+            memset(&cb->stdCmdQueue.buffer[cb->stdCmdQueue.back], 0, sizeof(WPADCommand));
+            memcpy(&cb->stdCmdQueue.buffer[cb->stdCmdQueue.back], &cmdCopy, sizeof(WPADCommand));
+            cb->stdCmdQueue.back = cb->stdCmdQueue.back == cb->stdCmdQueue.capacity - 1 ? 0 : cb->stdCmdQueue.back + 1;
+            OSRestoreInterrupts(queueEnabled);
+        }
+    }
+
+    {
+        WPADCommand cmdCopy;
+        WPADCommand command;
+        f64* cmdSrc;
+        f64* cmdDst;
+        BOOL innerEnabled;
+        s8 queueSize;
+        u8 port = (u8)(1 << chan);
+
+        command.reportID = RPTID_SET_PORT;
+        command.dataLength = RPT11_SIZE;
+        command.dataBuf[RPT11_LED] = port << 4;
+        command.cmdCB = NULL;
+
+        cmdSrc = (f64*)&command;
+        cmdDst = (f64*)&cmdCopy;
+        cmdDst[0] = cmdSrc[0];
+        cmdDst[1] = cmdSrc[1];
+        cmdDst[2] = cmdSrc[2];
+        cmdDst[3] = cmdSrc[3];
+        cmdDst[4] = cmdSrc[4];
+        cmdDst[5] = cmdSrc[5];
+        queueEnabled = OSDisableInterrupts();
+        innerEnabled = OSDisableInterrupts();
+        queueSize = cb->stdCmdQueue.back - cb->stdCmdQueue.front;
+        if (queueSize < 0) queueSize += cb->stdCmdQueue.capacity;
+        OSRestoreInterrupts(innerEnabled);
+        if (cb->stdCmdQueue.capacity - 1 == queueSize) {
+            OSRestoreInterrupts(queueEnabled);
+        } else {
+            memset(&cb->stdCmdQueue.buffer[cb->stdCmdQueue.back], 0, sizeof(WPADCommand));
+            memcpy(&cb->stdCmdQueue.buffer[cb->stdCmdQueue.back], &cmdCopy, sizeof(WPADCommand));
+            cb->stdCmdQueue.back = cb->stdCmdQueue.back == cb->stdCmdQueue.capacity - 1 ? 0 : cb->stdCmdQueue.back + 1;
+            OSRestoreInterrupts(queueEnabled);
+        }
+    }
+
+    {
+        WPADCommand cmdCopy;
+        WPADCommand command;
+        f64* cmdSrc;
+        f64* cmdDst;
+        BOOL innerEnabled;
+        s8 queueSize;
+        u32 rAddr = 0x2a;
+        u16 rLen = sizeof(WPADGameInfo);
+
+        command.reportID = RPTID_READ_DATA;
+        command.dataLength = RPT17_SIZE;
+        command.cmdCB = WPADiGameInfoReadRetry;
+        memcpy(&command.dataBuf[RPT17_DATA_SRC_ADDRESS], &rAddr, sizeof(u32));
+        memcpy(&command.dataBuf[RPT17_DATA_LENGTH], &rLen, sizeof(u16));
+        command.dstBuf = &cb->devConfig.accX0g;
+        command.readLength = rLen;
+        command.readAddress = rAddr;
+
+        cmdSrc = (f64*)&command;
+        cmdDst = (f64*)&cmdCopy;
+        cmdDst[0] = cmdSrc[0];
+        cmdDst[1] = cmdSrc[1];
+        cmdDst[2] = cmdSrc[2];
+        cmdDst[3] = cmdSrc[3];
+        cmdDst[4] = cmdSrc[4];
+        cmdDst[5] = cmdSrc[5];
+        queueEnabled = OSDisableInterrupts();
+        innerEnabled = OSDisableInterrupts();
+        queueSize = cb->stdCmdQueue.back - cb->stdCmdQueue.front;
+        if (queueSize < 0) queueSize += cb->stdCmdQueue.capacity;
+        OSRestoreInterrupts(innerEnabled);
+        if (cb->stdCmdQueue.capacity - 1 == queueSize) {
+            OSRestoreInterrupts(queueEnabled);
+        } else {
+            memset(&cb->stdCmdQueue.buffer[cb->stdCmdQueue.back], 0, sizeof(WPADCommand));
+            memcpy(&cb->stdCmdQueue.buffer[cb->stdCmdQueue.back], &cmdCopy, sizeof(WPADCommand));
+            cb->stdCmdQueue.back = cb->stdCmdQueue.back == cb->stdCmdQueue.capacity - 1 ? 0 : cb->stdCmdQueue.back + 1;
+            OSRestoreInterrupts(queueEnabled);
+        }
+    }
+
+    {
+        WPADCommand cmdCopy;
+        WPADCommand command;
+        f64* cmdSrc;
+        f64* cmdDst;
+        BOOL innerEnabled;
+        s8 queueSize;
+        u32 rAddr = 0x62;
+        u16 rLen = sizeof(WPADGameInfo);
+
+        command.reportID = RPTID_READ_DATA;
+        command.dataLength = RPT17_SIZE;
+        command.cmdCB = WPADiRetryGameInfoRead;
+        memcpy(&command.dataBuf[RPT17_DATA_SRC_ADDRESS], &rAddr, sizeof(u32));
+        memcpy(&command.dataBuf[RPT17_DATA_LENGTH], &rLen, sizeof(u16));
+        command.dstBuf = &cb->devConfig.accX0g;
+        command.readLength = rLen;
+        command.readAddress = rAddr;
+
+        cmdSrc = (f64*)&command;
+        cmdDst = (f64*)&cmdCopy;
+        cmdDst[0] = cmdSrc[0];
+        cmdDst[1] = cmdSrc[1];
+        cmdDst[2] = cmdSrc[2];
+        cmdDst[3] = cmdSrc[3];
+        cmdDst[4] = cmdSrc[4];
+        cmdDst[5] = cmdSrc[5];
+        queueEnabled = OSDisableInterrupts();
+        innerEnabled = OSDisableInterrupts();
+        queueSize = cb->stdCmdQueue.back - cb->stdCmdQueue.front;
+        if (queueSize < 0) queueSize += cb->stdCmdQueue.capacity;
+        OSRestoreInterrupts(innerEnabled);
+        if (cb->stdCmdQueue.capacity - 1 == queueSize) {
+            OSRestoreInterrupts(queueEnabled);
+        } else {
+            memset(&cb->stdCmdQueue.buffer[cb->stdCmdQueue.back], 0, sizeof(WPADCommand));
+            memcpy(&cb->stdCmdQueue.buffer[cb->stdCmdQueue.back], &cmdCopy, sizeof(WPADCommand));
+            cb->stdCmdQueue.back = cb->stdCmdQueue.back == cb->stdCmdQueue.capacity - 1 ? 0 : cb->stdCmdQueue.back + 1;
+            OSRestoreInterrupts(queueEnabled);
+        }
+    }
+
+    {
+        WPADCommand cmdCopy;
+        WPADCommand command;
+        f64* cmdSrc;
+        f64* cmdDst;
+        BOOL innerEnabled;
+        s8 queueSize;
+        u32 rAddr = addr;
+        u16 rLen = len;
+
+        command.reportID = RPTID_READ_DATA;
+        command.dataLength = RPT17_SIZE;
+        command.cmdCB = (WPADCallback)fn_8005EEC4;
+        memcpy(&command.dataBuf[RPT17_DATA_SRC_ADDRESS], &rAddr, sizeof(u32));
+        memcpy(&command.dataBuf[RPT17_DATA_LENGTH], &rLen, sizeof(u16));
+        command.dstBuf = &cb->devConfig.accX0g;
+        command.readLength = rLen;
+        command.readAddress = rAddr;
+
+        cmdSrc = (f64*)&command;
+        cmdDst = (f64*)&cmdCopy;
+        cmdDst[0] = cmdSrc[0];
+        cmdDst[1] = cmdSrc[1];
+        cmdDst[2] = cmdSrc[2];
+        cmdDst[3] = cmdSrc[3];
+        cmdDst[4] = cmdSrc[4];
+        cmdDst[5] = cmdSrc[5];
+        queueEnabled = OSDisableInterrupts();
+        innerEnabled = OSDisableInterrupts();
+        queueSize = cb->stdCmdQueue.back - cb->stdCmdQueue.front;
+        if (queueSize < 0) queueSize += cb->stdCmdQueue.capacity;
+        OSRestoreInterrupts(innerEnabled);
+        if (cb->stdCmdQueue.capacity - 1 == queueSize) {
+            OSRestoreInterrupts(queueEnabled);
+        } else {
+            memset(&cb->stdCmdQueue.buffer[cb->stdCmdQueue.back], 0, sizeof(WPADCommand));
+            memcpy(&cb->stdCmdQueue.buffer[cb->stdCmdQueue.back], &cmdCopy, sizeof(WPADCommand));
+            cb->stdCmdQueue.back = cb->stdCmdQueue.back == cb->stdCmdQueue.capacity - 1 ? 0 : cb->stdCmdQueue.back + 1;
+            OSRestoreInterrupts(queueEnabled);
+        }
+    }
+
+    {
+        WPADCommand cmdCopy;
+        WPADCommand command;
+        f64* cmdSrc;
+        f64* cmdDst;
+        BOOL innerEnabled;
+        s8 queueSize;
+
+        command.reportID = RPTID_REQUEST_STATUS;
+        command.dataLength = RPT15_SIZE;
+        command.dataBuf[0] = 0;
+        command.cmdCB = NULL;
+        command.statusReportOut = NULL;
+
+        cmdSrc = (f64*)&command;
+        cmdDst = (f64*)&cmdCopy;
+        cmdDst[0] = cmdSrc[0];
+        cmdDst[1] = cmdSrc[1];
+        cmdDst[2] = cmdSrc[2];
+        cmdDst[3] = cmdSrc[3];
+        cmdDst[4] = cmdSrc[4];
+        cmdDst[5] = cmdSrc[5];
+        queueEnabled = OSDisableInterrupts();
+        innerEnabled = OSDisableInterrupts();
+        queueSize = cb->stdCmdQueue.back - cb->stdCmdQueue.front;
+        if (queueSize < 0) queueSize += cb->stdCmdQueue.capacity;
+        OSRestoreInterrupts(innerEnabled);
+        if (cb->stdCmdQueue.capacity - 1 == queueSize) {
+            OSRestoreInterrupts(queueEnabled);
+        } else {
+            memset(&cb->stdCmdQueue.buffer[cb->stdCmdQueue.back], 0, sizeof(WPADCommand));
+            memcpy(&cb->stdCmdQueue.buffer[cb->stdCmdQueue.back], &cmdCopy, sizeof(WPADCommand));
+            cb->stdCmdQueue.back = cb->stdCmdQueue.back == cb->stdCmdQueue.capacity - 1 ? 0 : cb->stdCmdQueue.back + 1;
+            OSRestoreInterrupts(queueEnabled);
+        }
+    }
 }
 
 /* Assign a WPAD channel to a newly connected controller. Reuse the channel whose saved
@@ -5971,13 +6170,13 @@ void fn_80064B1C(s32 chan, void* data) {
             q = (WPADCommandQueue*)(p + 0x5ec);
             cbk = *(WPADCallback*)(p + 0x7e0);
             WPADiSendSetDataFormatReport(q, *(s32*)(p + 0x7f8), (void*)0);
-            fn_80063744(q, 0xaa, 0x4A400F0, fn_80064A80);
+            WPADiSendWriteDataCmd_80063744(q, 0xaa, 0x4A400F0, fn_80064A80);
             fn_800684D0(channel);
-            fn_800638C8((u8*)q, p + 0x854, 6, 0x4A40040, (u32)fn_80064A80);
-            fn_800638C8((u8*)q, p + 0x85a, 6, 0x4A40046, (u32)fn_80064A80);
-            fn_800638C8((u8*)q, p + 0x860, 4, 0x4A4004C, (u32)fn_80064A80);
-            fn_80063A50((u8*)q, (u32)(p + 0x874), 2, 0x4A400FE, (u32)fn_80064A80);
-            fn_80063A50((u8*)q, (u32)(p + 0x874), 0x20, 0x4A40020, (u32)cbk);
+            WPADiEnqueueCommand((u8*)q, p + 0x854, 6, 0x4A40040, (u32)fn_80064A80);
+            WPADiEnqueueCommand((u8*)q, p + 0x85a, 6, 0x4A40046, (u32)fn_80064A80);
+            WPADiEnqueueCommand((u8*)q, p + 0x860, 4, 0x4A4004C, (u32)fn_80064A80);
+            WPADiSendReadDataCmd_80063A50((u8*)q, (u32)(p + 0x874), 2, 0x4A400FE, (u32)fn_80064A80);
+            WPADiSendReadDataCmd_80063A50((u8*)q, (u32)(p + 0x874), 0x20, 0x4A40020, (u32)cbk);
             p[0x851] = 0;
             p[0x801] = 0xff;
             p[0x802] = 0;
@@ -5995,15 +6194,15 @@ void fn_80064B1C(s32 chan, void* data) {
             if (cbk != ((void*)0)) cbk(channel, 0);
         } else {
             DBPrintf_80068D68(strBase + 0x36c);
-            if (*(void**)(p + 0x790) != ((void*)0)) {
-                memcpy(*(void**)(p + 0x790), p + 0x778, 0x18);
-                *(void**)(p + 0x790) = ((void*)0);
-            }
-            if (*(void**)(p + 0x7dc) != ((void*)0) && p[0x800]) {
-                ((WPADCallback)*(void**)(p + 0x7dc))(channel, 0);
-                *(void**)(p + 0x7dc) = ((void*)0);
-            }
         }
+    }
+    if (*(void**)(p + 0x790) != ((void*)0)) {
+        memcpy(*(void**)(p + 0x790), p + 0x778, 0x18);
+        *(void**)(p + 0x790) = ((void*)0);
+    }
+    if (*(void**)(p + 0x7dc) != ((void*)0) && p[0x800]) {
+        ((WPADCallback)*(void**)(p + 0x7dc))(channel, 0);
+        *(void**)(p + 0x7dc) = ((void*)0);
     }
     *(s8*)(buf + 0x29) = -2;
     buf[0x28] = p[0x801];
@@ -6934,265 +7133,219 @@ __declspec(section ".sdata") extern f32 lbl_80560CD8;
 __declspec(section ".sdata") extern unsigned char lbl_8055DC20[];
 __declspec(section ".sdata") extern unsigned char lbl_8055DC24[];
 
-void fn_800678DC(s32 chan, u8 *data) {
-    WPADCB *cb = lbl_8038F4F0[(u8)chan];
-    u8 *buf = (u8*)cb + ((u8*)cb)[0x806] * 0x60 + 0xA0;
-    s32 i;
-    s16 v;
-    s16 t9;
-    u8 nibble;
-    BOOL enabled;
-    f32 scale = lbl_80560CD8;
+void fn_800678DC(s32 chan, u8 *data)
+{
+    typedef struct {
+        u8 _head[0xA0];
+        u8 rxBufs[2][RX_BUFFER_SIZE];
+        u8 _gap160[0x788 - 0x160];
+        u32 extDisconnected;
+        u8 _gap78C[0x7B4 - 0x78C];
+        s16 accX0g;
+        s16 accY0g;
+        s16 accZ0g;
+        u8 _gap7BA[0x7F8 - 0x7BA];
+        u32 dataFormat;
+        s32 status;
+        u8 _gap800;
+        u8 extType;
+        u8 _gap802[0x806 - 0x802];
+        u8 rxBufIndex;
+    } CBView;
 
+    WPADCB *pCB;
+    volatile u8 *pBuf;
+    CBView *cb;
+    WPADStatusEx *pStatus;
+    u32 i;
+    BOOL irqState;
+    u8 *report = data;
+
+    pCB = lbl_8038F4F0[(u8)chan];
+    cb = (CBView *)pCB;
+    pBuf = (volatile u8 *)pCB->rxBufs[cb->rxBufIndex];
     if (lbl_8055DC20[chan] == 0 && lbl_8055DC24[chan] == 0) {
-        for (i = 0; i < 0x60; i++) buf[i] = 0;
+        for (i = 0; i < RX_BUFFER_SIZE; i++) {
+            pBuf[i] = 0;
+        }
     }
+    pStatus = (WPADStatusEx *)pBuf;
+    pStatus->button = ((u16)report[1] | ((u16)report[2] << 8)) & WPAD_BUTTON_CORE_ALL;
+    if (cb->dataFormat == 0 || cb->dataFormat == 1 || cb->dataFormat == 9) {
+        pStatus->err = cb->status;
+    } else if (cb->status == WPAD_ERR_OK) {
+        pStatus->err = WPAD_ERR_INVALID;
+    }
+    pStatus->dev = cb->extType;
+    cb->extDisconnected = 0;
+    pStatus->accX = (s16)((s16)((s16)(report[3] << 2) & ~3) | (s16)((s16)(report[1] >> 6) & 2)) - cb->accX0g;
+    pStatus->accZ |= (s16)((s16)((s16)(report[2] << 3) & ~0xFF) | ((report[1] << 1) & 0xC0));
 
-    *(u16*)buf = ((u16)data[1] | ((u16)data[2] << 8)) & 0x9F1F;
+    pStatus->obj[0].x = (s16)(u16)report[4] | ((report[6] << 4) & 0x300);
+    pStatus->obj[0].y = WPAD_MAX_DPD_Y - (s16)((s16)(u16)report[5] | ((report[6] << 2) & 0x300));
+    pStatus->exp[0].pixel = (u16)((((s16)((report[11] << 8) & 0xFF00)) | report[12]) << 6) & 0xFFC0;
+    pStatus->exp[0].radius = report[6] & 0xF;
+    {
+        s16 x2, y2;
+        pStatus->exp[0].range_x1 = ((s8)report[7] == -1) ? 0 : report[7];
+        pStatus->exp[0].range_y1 = ((s8)report[8] == -1) ? 0 : report[8];
+        x2 = ((s8)report[9] == -1) ? 0 : report[9];
+        pStatus->exp[0].range_x2 = x2;
+        pStatus->exp[0].range_x1 = pStatus->exp[0].range_x1 * 8;
+        y2 = ((s8)report[10] == -1) ? 0 : report[10];
+        pStatus->exp[0].range_y1 = WPAD_MAX_DPD_Y - (s16)(pStatus->exp[0].range_y1 * 8);
+        pStatus->exp[0].range_x2 = x2 * 8;
+        pStatus->exp[0].range_y2 = WPAD_MAX_DPD_Y - (s16)(y2 * 8);
+    }
+    pStatus->obj[0].size = (u16)(3.14159f * ((f32)pStatus->exp[0].radius * (f32)pStatus->exp[0].radius));
+    if (pStatus->obj[0].size == 0 || pStatus->obj[0].x == WPAD_MAX_DPD_X || pStatus->obj[0].y == WPAD_MAX_DPD_Y || pStatus->exp[0].radius == 0xF) {
+        pStatus->obj[0].x = 0;
+        pStatus->obj[0].y = WPAD_MAX_DPD_Y;
+        pStatus->obj[0].size = 0;
+        pStatus->exp[0].pixel = 0;
+        pStatus->exp[0].radius = 0;
+    }
+    pStatus->obj[0].traceId = 0;
 
-    if (cb->readFormat == 0 || cb->readFormat == 1 || cb->readFormat == 9) {
-        buf[0x29] = cb->readStatus;
-    } else if (cb->readStatus == 0) {
-        *(s8*)(buf + 0x29) = -4;
+    pStatus->obj[1].x = (s16)(u16)report[13] | ((report[15] << 4) & 0x300);
+    pStatus->obj[1].y = WPAD_MAX_DPD_Y - (s16)((s16)(u16)report[14] | ((report[15] << 2) & 0x300));
+    pStatus->exp[1].pixel = (u16)((((s16)((report[20] << 8) & 0xFF00)) | report[21]) << 6) & 0xFFC0;
+    pStatus->exp[1].radius = report[15] & 0xF;
+    pStatus->exp[1].range_x1 = ((s8)report[16] == -1) ? 0 : report[16];
+    pStatus->exp[1].range_y1 = ((s8)report[17] == -1) ? 0 : report[17];
+    pStatus->exp[1].range_x2 = ((s8)report[18] == -1) ? 0 : report[18];
+    pStatus->exp[1].range_y2 = ((s8)report[19] == -1) ? 0 : report[19];
+    pStatus->exp[1].range_x1 = pStatus->exp[1].range_x1 * 8;
+    pStatus->exp[1].range_y1 = WPAD_MAX_DPD_Y - (s16)(pStatus->exp[1].range_y1 * 8);
+    pStatus->exp[1].range_x2 = pStatus->exp[1].range_x2 * 8;
+    pStatus->exp[1].range_y2 = WPAD_MAX_DPD_Y - (s16)(pStatus->exp[1].range_y2 * 8);
+    pStatus->obj[1].size = (u16)(3.14159f * ((f32)pStatus->exp[1].radius * (f32)pStatus->exp[1].radius));
+    if (pStatus->obj[1].size == 0 || pStatus->obj[1].x == WPAD_MAX_DPD_X || pStatus->obj[1].y == WPAD_MAX_DPD_Y || pStatus->exp[1].radius == 0xF) {
+        pStatus->obj[1].x = 0;
+        pStatus->obj[1].y = WPAD_MAX_DPD_Y;
+        pStatus->obj[1].size = 0;
+        pStatus->exp[1].pixel = 0;
+        pStatus->exp[1].radius = 0;
     }
-    buf[0x28] = *(u8*)((u8*)cb + 0x801);
-    *(u32*)((u8*)cb + 0x788) = 0;
+    pStatus->obj[1].traceId = 1;
 
-    {
-        s16 a = (s16)(data[3] << 2);
-        s16 b = (s16)(((u8)data[1] >> 6) & 2);
-        a = a & ~3;
-        v = (s16)((s16)(a | b) - *(s16*)((u8*)cb + 0x7B4));
-    }
-    *(s16*)(buf + 2) = v;
-
-    v = (s16)(((s16)((s16)(data[2] << 3) & ~0xFF)) | ((data[1] << 1) & 0xC0));
-    *(s16*)(buf + 6) |= v;
-
-    v = (s16)data[4];
-    *(s16*)(buf + 8) = v | (s16)((data[6] << 4) & 0x300);
-    v = (s16)data[5];
-    *(s16*)(buf + 0xA) = 0x2FF - (s16)(v | (s16)((data[6] << 2) & 0x300));
-    *(s16*)(buf + 0x32) = (s16)(((s16)((data[0xB] << 8) & 0xFF00) | data[0xC]) << 6) & 0xFFC0;
-    buf[0x34] = data[6] & 0xF;
-    {
-        u8 b = data[7];
-        *(s16*)(buf + 0x2A) = b & (~((~(((s8)b + 1) | (-1 - (s8)b))) >> 31));
-    }
-    {
-        u8 b = data[8];
-        *(s16*)(buf + 0x2C) = b & (~((~(((s8)b + 1) | (-1 - (s8)b))) >> 31));
-    }
-    {
-        u8 b = data[9];
-        t9 = b & (~((~(((s8)b + 1) | (-1 - (s8)b))) >> 31));
-        *(s16*)(buf + 0x2E) = t9;
-    }
-    {
-        u8 b = data[0xA];
-        s16 tA = b & (~((~(((s8)b + 1) | (-1 - (s8)b))) >> 31));
-        *(s16*)(buf + 0x2A) = *(s16*)(buf + 0x2A) * 8;
-        *(s16*)(buf + 0x2C) = 0x2FF - (*(s16*)(buf + 0x2C) * 8);
-        *(s16*)(buf + 0x2E) = t9 * 8;
-        *(s16*)(buf + 0x30) = 0x2FF - ((s16)(tA * 8));
-    }
-    {
-        s8 s = (s8)buf[0x34];
-        *(s16*)(buf + 0xC) = (s16)(scale * ((f32)s * (f32)s));
-    }
-    if (*(u16*)(buf + 0xC) == 0 || *(s16*)(buf + 8) == 0x3FF || *(s16*)(buf + 0xA) == 0x2FF || (s32)buf[0x34] == 0xF) {
-        *(s16*)(buf + 8) = 0;
-        *(s16*)(buf + 0xA) = 0x2FF;
-        *(u16*)(buf + 0xC) = 0;
-        *(s16*)(buf + 0x32) = 0;
-        *(u8*)(buf + 0x34) = 0;
-        buf[0xE] = 0;
-    }
-
-    v = (s16)data[0xD];
-    *(s16*)(buf + 0x10) = v | (s16)((data[0xF] << 4) & 0x300);
-    v = (s16)data[0xE];
-    *(s16*)(buf + 0x12) = 0x2FF - (s16)(v | (s16)((data[0xF] << 2) & 0x300));
-    *(s16*)(buf + 0x3E) = (s16)(((s16)((data[0x14] << 8) & 0xFF00) | data[0x15]) << 6) & 0xFFC0;
-    nibble = data[0xF] & 0xF;
-    buf[0x40] = nibble;
-    {
-        u8 b = data[0x10];
-        s16 t = b & (~((~(((s8)b + 1) | (-1 - (s8)b))) >> 31));
-        *(s16*)(buf + 0x36) = t;
-    }
-    {
-        u8 b = data[0x11];
-        s16 t = b & (~((~(((s8)b + 1) | (-1 - (s8)b))) >> 31));
-        *(s16*)(buf + 0x38) = t;
-    }
-    {
-        u8 b = data[0x12];
-        s16 t = b & (~((~(((s8)b + 1) | (-1 - (s8)b))) >> 31));
-        *(s16*)(buf + 0x3A) = t;
-    }
-    {
-        u8 b = data[0x13];
-        s16 t = b & (~((~(((s8)b + 1) | (-1 - (s8)b))) >> 31));
-        *(s16*)(buf + 0x36) = *(s16*)(buf + 0x36) * 8;
-        *(s16*)(buf + 0x38) = 0x2FF - (*(s16*)(buf + 0x38) * 8);
-        *(s16*)(buf + 0x3A) = *(s16*)(buf + 0x3A) * 8;
-        *(s16*)(buf + 0x3C) = 0x2FF - ((s16)(t * 8));
-    }
-    {
-        s8 s = (s8)nibble;
-        *(s16*)(buf + 0x14) = (s16)(scale * ((f32)s * (f32)s));
-    }
-    if (*(u16*)(buf + 0x14) == 0 || *(s16*)(buf + 0x10) == 0x3FF || *(s16*)(buf + 0x12) == 0x2FF || (s32)(u8)buf[0x40] == 0xF) {
-        *(s16*)(buf + 0x10) = 0;
-        *(s16*)(buf + 0x12) = 0x2FF;
-        *(u16*)(buf + 0x14) = 0;
-        *(s16*)(buf + 0x3E) = 0;
-        *(u8*)(buf + 0x40) = 0;
-    }
-
-    *(s8*)(buf + 0x16) = 1;
-    enabled = OSDisableInterrupts();
+    irqState = OSDisableInterrupts();
     lbl_8055DC20[chan] = 1;
     if (lbl_8055DC20[chan] != 0 && lbl_8055DC24[chan] != 0) {
-        *(s16*)(buf + 6) = *(s16*)(buf + 6) - *(s16*)((u8*)cb + 0x7B8);
-        ((u8*)cb)[0x806] = (u8)(((u8*)cb)[0x806] == 0);
+        pStatus->accZ -= cb->accZ0g;
+        cb->rxBufIndex = (u8)((u32)__cntlzw(cb->rxBufIndex) >> 5);
         lbl_8055DC24[chan] = 0;
         lbl_8055DC20[chan] = 0;
     }
-    OSRestoreInterrupts(enabled);
+    OSRestoreInterrupts(irqState);
 }
 
 // fn_80067ECC: WPAD data processing
-void fn_80067ECC(s32 chan, u8 *data) {
-    WPADCB *cb = lbl_8038F4F0[(u8)chan];
-    u8 *base = (u8*)cb + ((u8*)cb)[0x806] * 0x60;
-    u8 *buf = base + 0xA0;
-    s32 i;
-    s16 v;
-    s16 t9;
-    u8 nibble;
-    BOOL enabled;
-    f32 scale;
+void fn_80067ECC(s32 chan, u8 *data)
+{
+    typedef struct {
+        u8 _head[0xA0];
+        u8 rxBufs[2][RX_BUFFER_SIZE];
+        u8 _gap160[0x788 - 0x160];
+        u32 extDisconnected;
+        u8 _gap78C[0x7B4 - 0x78C];
+        s16 accX0g;
+        s16 accY0g;
+        s16 accZ0g;
+        u8 _gap7BA[0x7F8 - 0x7BA];
+        u32 dataFormat;
+        s32 status;
+        u8 _gap800;
+        u8 extType;
+        u8 _gap802[0x806 - 0x802];
+        u8 rxBufIndex;
+    } CBView;
 
+    WPADCB *pCB;
+    volatile u8 *pBuf;
+    CBView *cb;
+    WPADStatusEx *pStatus;
+    u32 i;
+    BOOL irqState;
+    u8 *report = data;
+
+    pCB = lbl_8038F4F0[(u8)chan];
+    cb = (CBView *)pCB;
+    pBuf = (volatile u8 *)pCB->rxBufs[cb->rxBufIndex];
     if (lbl_8055DC20[chan] == 0 && lbl_8055DC24[chan] == 0) {
-        for (i = 0; i < 0x60; i++) buf[i] = 0;
+        for (i = 0; i < RX_BUFFER_SIZE; i++) {
+            pBuf[i] = 0;
+        }
     }
+    pStatus = (WPADStatusEx *)pBuf;
+    pStatus->button = ((u16)report[1] | ((u16)report[2] << 8)) & WPAD_BUTTON_CORE_ALL;
+    if (cb->dataFormat == 0 || cb->dataFormat == 1 || cb->dataFormat == 9) {
+        pStatus->err = cb->status;
+    } else if (cb->status == WPAD_ERR_OK) {
+        pStatus->err = WPAD_ERR_INVALID;
+    }
+    pStatus->dev = cb->extType;
+    cb->extDisconnected = 0;
+    pStatus->accY = (s16)((s16)((s16)(report[3] << 2) & ~3) | (s16)((s16)(report[1] >> 6) & 2)) - cb->accY0g;
+    pStatus->accZ |= (s16)((s16)((s16)(report[2] >> 1) & 0x30) | (s16)((s16)(report[1] >> 3) & 0xC));
 
-    *(u16*)buf = ((u16)data[1] | ((u16)data[2] << 8)) & 0x9F1F;
+    pStatus->obj[2].x = (s16)(u16)report[4] | ((report[6] << 4) & 0x300);
+    pStatus->obj[2].y = WPAD_MAX_DPD_Y - (s16)((s16)(u16)report[5] | ((report[6] << 2) & 0x300));
+    pStatus->exp[2].pixel = (u16)((((s16)((report[11] << 8) & 0xFF00)) | report[12]) << 6) & 0xFFC0;
+    pStatus->exp[2].radius = report[6] & 0xF;
+    {
+        s16 x2;
+        pStatus->exp[2].range_x1 = ((s8)report[7] == -1) ? 0 : report[7];
+        pStatus->exp[2].range_y1 = ((s8)report[8] == -1) ? 0 : report[8];
+        x2 = ((s8)report[9] == -1) ? 0 : report[9];
+        pStatus->exp[2].range_x2 = x2;
+        pStatus->exp[2].range_y2 = ((s8)report[10] == -1) ? 0 : report[10];
+        pStatus->exp[2].range_x1 = pStatus->exp[2].range_x1 * 8;
+        pStatus->exp[2].range_y1 = WPAD_MAX_DPD_Y - (s16)(pStatus->exp[2].range_y1 * 8);
+        pStatus->exp[2].range_x2 = x2 * 8;
+        pStatus->exp[2].range_y2 = WPAD_MAX_DPD_Y - (s16)(pStatus->exp[2].range_y2 * 8);
+    }
+    pStatus->obj[2].size = (u16)(3.14159f * ((f32)pStatus->exp[2].radius * (f32)pStatus->exp[2].radius));
+    if (pStatus->obj[2].size == 0 || pStatus->obj[2].x == WPAD_MAX_DPD_X || pStatus->obj[2].y == WPAD_MAX_DPD_Y || pStatus->exp[2].radius == 0xF) {
+        pStatus->obj[2].x = 0;
+        pStatus->obj[2].y = WPAD_MAX_DPD_Y;
+        pStatus->obj[2].size = 0;
+        pStatus->exp[2].pixel = 0;
+        pStatus->exp[2].radius = 0;
+    }
+    pStatus->obj[2].traceId = 2;
 
-    if (cb->readFormat == 0 || cb->readFormat == 1 || cb->readFormat == 9) {
-        buf[0x29] = cb->readStatus;
-    } else if (cb->readStatus == 0) {
-        *(s8*)(buf + 0x29) = -4;
+    pStatus->obj[3].x = (s16)(u16)report[13] | ((report[15] << 4) & 0x300);
+    pStatus->obj[3].y = WPAD_MAX_DPD_Y - (s16)((s16)(u16)report[14] | ((report[15] << 2) & 0x300));
+    pStatus->exp[3].pixel = (u16)((((s16)((report[20] << 8) & 0xFF00)) | report[21]) << 6) & 0xFFC0;
+    pStatus->exp[3].radius = report[15] & 0xF;
+    pStatus->exp[3].range_x1 = ((s8)report[16] == -1) ? 0 : report[16];
+    pStatus->exp[3].range_y1 = ((s8)report[17] == -1) ? 0 : report[17];
+    pStatus->exp[3].range_x2 = ((s8)report[18] == -1) ? 0 : report[18];
+    pStatus->exp[3].range_y2 = ((s8)report[19] == -1) ? 0 : report[19];
+    pStatus->exp[3].range_x1 = pStatus->exp[3].range_x1 * 8;
+    pStatus->exp[3].range_y1 = WPAD_MAX_DPD_Y - (s16)(pStatus->exp[3].range_y1 * 8);
+    pStatus->exp[3].range_x2 = pStatus->exp[3].range_x2 * 8;
+    pStatus->exp[3].range_y2 = WPAD_MAX_DPD_Y - (s16)(pStatus->exp[3].range_y2 * 8);
+    pStatus->obj[3].size = (u16)(3.14159f * ((f32)pStatus->exp[3].radius * (f32)pStatus->exp[3].radius));
+    if (pStatus->obj[3].size == 0 || pStatus->obj[3].x == WPAD_MAX_DPD_X || pStatus->obj[3].y == WPAD_MAX_DPD_Y || pStatus->exp[3].radius == 0xF) {
+        pStatus->obj[3].x = 0;
+        pStatus->obj[3].y = WPAD_MAX_DPD_Y;
+        pStatus->obj[3].size = 0;
+        pStatus->exp[3].pixel = 0;
+        pStatus->exp[3].radius = 0;
     }
-    buf[0x28] = *(u8*)((u8*)cb + 0x801);
-    *(u32*)((u8*)cb + 0x788) = 0;
+    pStatus->obj[3].traceId = 3;
 
-    {
-        s16 a = (s16)(data[3] << 2);
-        s16 b = (s16)(((u8)data[1] >> 6) & 2);
-        a = a & ~3;
-        v = (s16)((s16)(a | b) - *(s16*)((u8*)cb + 0x7B6));
-    }
-    *(s16*)(buf + 4) = v;
-
-    v = (s16)(((data[2] >> 1) & 0x30) | ((data[1] >> 3) & 0xC));
-    *(s16*)(buf + 6) |= v;
-
-    v = (s16)data[4];
-    *(s16*)(buf + 0x18) = v | (s16)((data[6] << 4) & 0x300);
-    v = (s16)data[5];
-    *(s16*)(buf + 0x1A) = 0x2FF - (s16)(v | (s16)((data[6] << 2) & 0x300));
-    *(s16*)(buf + 0x4A) = (s16)(((s16)((data[0xB] << 8) & 0xFF00) | data[0xC]) << 6) & 0xFFC0;
-    buf[0x4C] = data[6] & 0xF;
-    {
-        u8 b = data[7];
-        *(s16*)(buf + 0x42) = b & (~((~(((s8)b + 1) | (-1 - (s8)b))) >> 31));
-    }
-    {
-        u8 b = data[8];
-        *(s16*)(buf + 0x44) = b & (~((~(((s8)b + 1) | (-1 - (s8)b))) >> 31));
-    }
-    {
-        u8 b = data[9];
-        t9 = b & (~((~(((s8)b + 1) | (-1 - (s8)b))) >> 31));
-        *(s16*)(buf + 0x46) = t9;
-    }
-    {
-        u8 b = data[0xA];
-        s16 tA = b & (~((~(((s8)b + 1) | (-1 - (s8)b))) >> 31));
-        *(s16*)(buf + 0x42) = *(s16*)(buf + 0x42) * 8;
-        *(s16*)(buf + 0x44) = 0x2FF - (*(s16*)(buf + 0x44) * 8);
-        *(s16*)(buf + 0x46) = t9 * 8;
-        *(s16*)(buf + 0x48) = 0x2FF - ((s16)(tA * 8));
-    }
-    {
-        s8 s = (s8)buf[0x4C];
-        scale = lbl_80560CD8;
-        *(s16*)(buf + 0x1C) = (s16)(scale * ((f32)s * (f32)s));
-    }
-    if (*(u16*)(buf + 0x1C) == 0 || *(s16*)(buf + 0x18) == 0x3FF || *(s16*)(buf + 0x1A) == 0x2FF || (s32)buf[0x4C] == 0xF) {
-        *(s16*)(buf + 0x18) = 0;
-        *(s16*)(buf + 0x1A) = 0x2FF;
-        *(u16*)(buf + 0x1C) = 0;
-        *(s16*)(buf + 0x4A) = 0;
-        *(u8*)(buf + 0x4C) = 0;
-    }
-    *(s8*)(buf + 0x1E) = 2;
-
-    v = (s16)data[0xD];
-    *(s16*)(buf + 0x20) = v | (s16)((data[0xF] << 4) & 0x300);
-    v = (s16)data[0xE];
-    *(s16*)(buf + 0x22) = 0x2FF - (s16)(v | (s16)((data[0xF] << 2) & 0x300));
-    *(s16*)(buf + 0x56) = (s16)(((s16)((data[0x14] << 8) & 0xFF00) | data[0x15]) << 6) & 0xFFC0;
-    nibble = data[0xF] & 0xF;
-    *(s8*)(buf + 0x58) = nibble;
-    {
-        u8 b = data[0x10];
-        s16 t = b & (~((~(((s8)b + 1) | (-1 - (s8)b))) >> 31));
-        *(s16*)(buf + 0x4E) = t;
-    }
-    {
-        u8 b = data[0x11];
-        s16 t = b & (~((~(((s8)b + 1) | (-1 - (s8)b))) >> 31));
-        *(s16*)(buf + 0x50) = t;
-    }
-    {
-        u8 b = data[0x12];
-        s16 t = b & (~((~(((s8)b + 1) | (-1 - (s8)b))) >> 31));
-        *(s16*)(buf + 0x52) = t;
-    }
-    {
-        u8 b = data[0x13];
-        s16 t = b & (~((~(((s8)b + 1) | (-1 - (s8)b))) >> 31));
-        *(s16*)(buf + 0x4E) = *(s16*)(buf + 0x4E) * 8;
-        *(s16*)(buf + 0x50) = 0x2FF - (*(s16*)(buf + 0x50) * 8);
-        *(s16*)(buf + 0x52) = *(s16*)(buf + 0x52) * 8;
-        *(s16*)(buf + 0x54) = 0x2FF - ((s16)(t * 8));
-    }
-    {
-        s8 s = (s8)nibble;
-        *(s16*)(buf + 0x24) = (s16)(scale * ((f32)s * (f32)s));
-    }
-    if (*(u16*)(buf + 0x24) == 0 || *(s16*)(buf + 0x20) == 0x3FF || *(s16*)(buf + 0x22) == 0x2FF || (s32)(u8)buf[0x58] == 0xF) {
-        *(s16*)(buf + 0x20) = 0;
-        *(s16*)(buf + 0x22) = 0x2FF;
-        *(u16*)(buf + 0x24) = 0;
-        *(s16*)(buf + 0x56) = 0;
-        *(u8*)(buf + 0x58) = 0;
-    }
-    *(s8*)(buf + 0x26) = 3;
-
-    enabled = OSDisableInterrupts();
+    irqState = OSDisableInterrupts();
     lbl_8055DC24[chan] = 1;
     if (lbl_8055DC20[chan] != 0 && lbl_8055DC24[chan] != 0) {
-        *(s16*)(buf + 6) = *(s16*)(buf + 6) - *(s16*)((u8*)cb + 0x7B8);
-        ((u8*)cb)[0x806] = (u8)(((u8*)cb)[0x806] == 0);
+        pStatus->accZ -= cb->accZ0g;
+        cb->rxBufIndex = (u8)((u32)__cntlzw(cb->rxBufIndex) >> 5);
         lbl_8055DC24[chan] = 0;
         lbl_8055DC20[chan] = 0;
     }
-    OSRestoreInterrupts(enabled);
+    OSRestoreInterrupts(irqState);
 }
 
 // Empty placeholder: this WPAD function has no body in the original.
@@ -7200,20 +7353,19 @@ void fn_800684CC(void) {
 }
 
 void fn_800684D0(s32 chan) {
-    const u8 *cb = (const u8 *)lbl_8038F4F0[chan];
+    u8 *cb = (u8 *)lbl_8038F4F0[chan];
     u8 s[10];
     u8 o[8];
     u8 q[8];
-    s8 tmp;
-    u32 a, b;
-    int i, ctr;
+    u32 tmp;
+    u32 a;
+    u8 b, k, k6, idx;
+    int ctr;
     u32 en;
-    int off;
-    u8 t15, t6v, t12, t11, t10, t11_2, t11_3;
-    u8 t18_2, t15_2, t15_3, t14_3, t14_4, t15_4, t18_3, t25_2, t18_4;
-    u8 t8_7, t9_2, t6_2, t16, t27, t19, t23, t29, t28, t25, t3_2, t14_2, t15_5, t11_4;
-    u8 t9_3, t8_8, t14_5, t27_2, t0, t25_4, t17_2, t16_4, t14_6, t12_2, t26, t18_5, t25_5, t10_2, t25_6, t29_2;
-    u32 sh23, sh25;
+    u8 t0, t1, t2, t3, t4, t5;
+    u8 sh0, sh1, sh2, sh3, sh4, sh5;
+    s32 x0, x1, x2, x3, x4, x5;
+    int j;
 
     lbl_8055DC2B = (u8)(OSGetTick() >> 8);
     lbl_8055DC2A = (u8)((OSGetTick() >> 16) & 0x3F);
@@ -7221,112 +7373,79 @@ void fn_800684D0(s32 chan) {
     a = (u32)lbl_8055DC2B * (u32)lbl_8055DC2A;
     lbl_8055DC28 = 0xFF;
     lbl_8055DC29 = tmp;
-    i = 0;
     b = (tmp + a) % 255;
-    off = (int)(u8)((tmp + a) % 255) % 7;
-    off = off * 6;
+    k = b % 7;
+    k6 = k * 6;
+    idx = 0;
     for (ctr = 0; ctr < 2; ctr++) {
-        int base = i;
-        i += 5;
         b = (tmp + b * lbl_8055DC2A) % 255;
-        s[base + 0] = lbl_803127C8[b];
+        s[idx + 0] = lbl_803127C8[b];
         b = (tmp + b * lbl_8055DC2A) % 255;
-        s[base + 1] = lbl_803127C8[b];
+        s[idx + 1] = lbl_803127C8[b];
         b = (tmp + b * lbl_8055DC2A) % 255;
-        s[base + 2] = lbl_803127C8[b];
+        s[idx + 2] = lbl_803127C8[b];
         b = (tmp + b * lbl_8055DC2A) % 255;
-        s[base + 3] = lbl_803127C8[b];
+        s[idx + 3] = lbl_803127C8[b];
         b = (tmp + b * lbl_8055DC2A) % 255;
-        s[base + 4] = lbl_803127C8[b];
+        s[idx + 4] = lbl_803127C8[b];
+        idx += 5;
     }
-    lbl_8055DC2B = (u8)b;
+    lbl_8055DC2B = b;
+
     en = OSDisableInterrupts();
-    t8_7 = lbl_803127C8[s[2]];
-    t9_2 = lbl_803127C8[s[0]];
-    t15 = (u32)t8_7 >> 31;
-    t6v = ((u32)t8_7 << 29) - t15;
-    t6_2 = lbl_803127C8[s[5]];
-    t12 = t15 + ((t6v << 3) | (t6v >> 29));
-    t11 = (u32)t9_2 >> 31;
-    t10 = ((u32)t9_2 << 29) - t11;
-    t16 = lbl_80312798[off + 0] ^ t6_2;
-    t27 = lbl_803127C8[s[1]];
-    t11_2 = ((t10 << 3) | (t10 >> 29)) + t11;
-    t19 = lbl_80312798[off + 1] ^ t27;
-    t23 = lbl_803127C8[s[9]];
-    t11_3 = lbl_803127C8[s[4]];
-    t29 = lbl_803127C8[s[7]];
-    t28 = s[8];
-    t16 = (u8)((t16 >> t12) | (t16 << (8 - t12))) - t23;
-    t25 = lbl_803127C8[s[6]];
-    t14_2 = (u8)((t19 >> t11_2) | (t19 << (8 - t11_2))) - t6_2;
-    t3_2 = lbl_80312798[off + 2] ^ t25;
-    t18_2 = (u32)t29 >> 31;
-    t15_2 = ((u32)t29 << 29) - t18_2;
-    t15_5 = lbl_803127C8[s[8]];
-    t15_3 = ((t15_2 << 3) | (t15_2 >> 29)) + t18_2;
-    t15_4 = (u8)((t15_3 << 3) | (t15_3 >> 29));
-    t14_3 = (u32)t15_5 >> 31;
-    t14_4 = (((((u32)t15_5 << 29) - t14_3) << 3) | ((((u32)t15_5 << 29) - t14_3) >> 29)) + t14_3;
-    t17_2 = lbl_80312798[off + 3] ^ t11_3;
-    t18_3 = (u32)t25 >> 31;
-    t25_2 = ((u32)t25 << 29) - t18_3;
-    t18_4 = ((t25_2 << 3) | (t25_2 >> 29)) + t18_3;
-    t14_5 = lbl_80312798[off + 4] ^ t27;
-    t27_2 = lbl_80312798[off + 5] ^ t29;
-    t15_5 = lbl_803127C8[s[3]];
-    t9_3 = t9_2 ^ ((u8)(((u32)t3_2 >> t14_4) | (t3_2 << (8 - t14_4))) - t8_7);
-    t8_8 = t8_7 ^ ((u8)(((u32)t17_2 >> t15_3) | (t17_2 << (8 - t15_3))) - t15_5);
-    t9_3 = t11_3 ^ ((u8)(((u32)t14_5 >> t18_4) | (t14_5 << (8 - t18_4))) - t15_5);
-    t11_4 = t23 ^ ((u8)(((u32)t27_2 >> t14_4) | (t27_2 << (8 - t14_4))) - t6_2);
-    sh23 = (u32)(off + 2) << 8;
-    sh25 = (u32)(off + 1) << 8;
-    t0 = lbl_803127C8[t9_3 + sh25];
-    t25_4 = lbl_803127C8[t28 + sh23];
-    t17_2 = lbl_803127C8[s[7] + sh23];
-    t16_4 = lbl_803127C8[t11_4 + sh25];
-    t14_6 = lbl_803127C8[s[4] + sh23];
-    t12_2 = lbl_803127C8[t14_2 + sh25];
-    t26 = lbl_803127C8[s[5] + sh23];
-    t18_5 = lbl_803127C8[t9_3 + sh25];
-    t25_5 = lbl_803127C8[t8_8 + sh25];
-    t10_2 = lbl_803127C8[s[9] + sh23];
-    t25_6 = lbl_803127C8[t16 + sh25];
-    t29_2 = lbl_803127C8[s[6] + sh25];
-    o[0] = t0 ^ lbl_803127C8[s[3] + sh23];
-    o[1] = t18_5 ^ t26;
-    o[2] = t16_4 ^ t17_2;
-    o[3] = t25_6 ^ lbl_803127C8[s[8] + sh23];
-    o[4] = t12_2 ^ t14_6;
-    o[5] = t25_5 ^ t10_2;
-    o[6] = lbl_803127C8[s[0] + sh25] ^ t29_2;
-    o[7] = lbl_803127C8[s[1] + sh25] ^ t25_4;
-    q[0] = t25_6 ^ lbl_803127C8[s[1] + sh23];
-    q[1] = t16_4 ^ t14_6;
-    q[2] = t25_5 ^ lbl_803127C8[s[0] + sh23];
-    q[3] = t18_5 ^ t10_2;
-    q[4] = t0 ^ t17_2;
-    q[5] = t12_2 ^ t25_4;
-    q[6] = lbl_803127C8[s[3] + sh25] ^ t26;
-    q[7] = lbl_803127C8[s[0] + sh25] ^ t29_2;
-    ((u8 *)cb)[0x854] = s[9];
-    ((u8 *)cb)[0x855] = s[8];
-    ((u8 *)cb)[0x856] = s[7];
-    ((u8 *)cb)[0x857] = s[6];
-    ((u8 *)cb)[0x858] = s[5];
-    ((u8 *)cb)[0x859] = s[4];
-    ((u8 *)cb)[0x85A] = s[3];
-    ((u8 *)cb)[0x85B] = s[2];
-    ((u8 *)cb)[0x85C] = s[1];
-    ((u8 *)cb)[0x85D] = s[0];
-    ((u8 *)cb)[0x85E] = t11_4;
-    ((u8 *)cb)[0x85F] = t9_3;
-    ((u8 *)cb)[0x860] = t8_8;
-    ((u8 *)cb)[0x861] = t15_4;
-    ((u8 *)cb)[0x862] = t14_2;
-    ((u8 *)cb)[0x863] = t16;
-    memcpy((u8 *)cb + 0x864, o, 8);
-    memcpy((u8 *)cb + 0x86C, q, 8);
+
+    sh0 = (u8)((int)lbl_803127C8[s[2]] % 8);
+    x0 = lbl_80312798[k6 + 0] ^ lbl_803127C8[s[5]];
+    t0 = lbl_803127C8[s[4]] ^ (u8)((u8)((x0 >> sh0) | (x0 << (8 - sh0))) - lbl_803127C8[s[9]]);
+
+    sh1 = (u8)((int)lbl_803127C8[s[0]] % 8);
+    x1 = lbl_80312798[k6 + 1] ^ lbl_803127C8[s[1]];
+    t1 = lbl_803127C8[s[7]] ^ (u8)((u8)((x1 >> sh1) | (x1 << (8 - sh1))) - lbl_803127C8[s[5]]);
+
+    sh2 = (u8)((int)lbl_803127C8[s[8]] % 8);
+    x2 = (u8)(lbl_80312798[k6 + 2] ^ lbl_803127C8[s[6]]);
+    sh3 = (u8)((int)lbl_803127C8[s[7]] % 8);
+    x3 = (u8)(lbl_80312798[k6 + 3] ^ lbl_803127C8[s[4]]);
+    sh4 = (u8)((int)lbl_803127C8[s[6]] % 8);
+    x4 = (u8)(lbl_80312798[k6 + 4] ^ lbl_803127C8[s[1]]);
+    sh5 = (u8)((int)lbl_803127C8[s[8]] % 8);
+    x5 = (u8)(lbl_80312798[k6 + 5] ^ lbl_803127C8[s[7]]);
+
+    t2 = lbl_803127C8[s[0]] ^ (u8)((u8)((x2 >> sh2) | (x2 << (8 - sh2))) - lbl_803127C8[s[2]]);
+    t3 = lbl_803127C8[s[2]] ^ (u8)((u8)((x3 >> sh3) | (x3 << (8 - sh3))) - lbl_803127C8[s[3]]);
+    t4 = lbl_803127C8[s[4]] ^ (u8)((u8)((x4 >> sh4) | (x4 << (8 - sh4))) - lbl_803127C8[s[3]]);
+    t5 = lbl_803127C8[s[9]] ^ (u8)((u8)((x5 >> sh5) | (x5 << (8 - sh5))) - lbl_803127C8[s[5]]);
+
+    o[0] = lbl_803127C8[t4 + ((k + 1) << 8)] ^ lbl_803127C8[s[3] + ((k + 2) << 8)];
+    o[1] = lbl_803127C8[t2 + ((k + 1) << 8)] ^ lbl_803127C8[s[5] + ((k + 2) << 8)];
+    o[2] = lbl_803127C8[t5 + ((k + 1) << 8)] ^ lbl_803127C8[s[7] + ((k + 2) << 8)];
+    o[3] = lbl_803127C8[t0 + ((k + 1) << 8)] ^ lbl_803127C8[s[2] + ((k + 2) << 8)];
+    o[4] = lbl_803127C8[t1 + ((k + 1) << 8)] ^ lbl_803127C8[s[4] + ((k + 2) << 8)];
+    o[5] = lbl_803127C8[t3 + ((k + 1) << 8)] ^ lbl_803127C8[s[9] + ((k + 2) << 8)];
+    o[6] = lbl_803127C8[s[0] + ((k + 1) << 8)] ^ lbl_803127C8[s[6] + ((k + 2) << 8)];
+    o[7] = lbl_803127C8[s[1] + ((k + 1) << 8)] ^ lbl_803127C8[s[8] + ((k + 2) << 8)];
+
+    q[0] = lbl_803127C8[t0 + ((k + 1) << 8)] ^ lbl_803127C8[s[1] + ((k + 2) << 8)];
+    q[1] = lbl_803127C8[t5 + ((k + 1) << 8)] ^ lbl_803127C8[s[4] + ((k + 2) << 8)];
+    q[2] = lbl_803127C8[t3 + ((k + 1) << 8)] ^ lbl_803127C8[s[0] + ((k + 2) << 8)];
+    q[3] = lbl_803127C8[t2 + ((k + 1) << 8)] ^ lbl_803127C8[s[9] + ((k + 2) << 8)];
+    q[4] = lbl_803127C8[t4 + ((k + 1) << 8)] ^ lbl_803127C8[s[7] + ((k + 2) << 8)];
+    q[5] = lbl_803127C8[t1 + ((k + 1) << 8)] ^ lbl_803127C8[s[8] + ((k + 2) << 8)];
+    q[6] = lbl_803127C8[s[3] + ((k + 1) << 8)] ^ lbl_803127C8[s[5] + ((k + 2) << 8)];
+    q[7] = lbl_803127C8[s[2] + ((k + 1) << 8)] ^ lbl_803127C8[s[6] + ((k + 2) << 8)];
+
+    for (j = 0; j < 10; j++) {
+        cb[0x854 + j] = s[9 - j];
+    }
+    cb[0x85E] = t5;
+    cb[0x85F] = t4;
+    cb[0x860] = t3;
+    cb[0x861] = t2;
+    cb[0x862] = t1;
+    cb[0x863] = t0;
+    memcpy(cb + 0x864, o, 8);
+    memcpy(cb + 0x86C, q, 8);
+
     OSRestoreInterrupts(en);
 }
 
@@ -7338,8 +7457,7 @@ void WPADiDecode(s32 chan, u8 *data, WPAD_DECODE_LEN_T len, s32 seed)
   for (i = 0; i < len; i++)
   {
     u8 idx = (seed + i) % 8;
-    u8 t1 = base[0x864 + idx], t2 = base[0x86C + idx];
-    data[i] = t1 + (t2 ^ data[i]);
+    data[i] = (base[0x86C + idx] ^ data[i]) + base[0x864 + idx];
   }
 
 }
@@ -7383,12 +7501,10 @@ void __a1_22_ack(u8 chan, u8* pReport)
     if (*(u8*)((u8*)pCB + 0x8C7) == type) {
         WPADCallback callback = pCB->readCB;
         if (callback) {
-            register u32 z1 = 0;
-            register u32 z2 = 0;
             callback(chan, status);
-            pCB->readCB = (WPADCallback)z1;
-            *(u32*)((u8*)pCB + 0x7FC) = z2;
+            pCB->readCB = 0;
         }
+        *(u32*)((u8*)pCB + 0x7FC) = 0;
     } else {
         DBPrintf_80068D68(strBase + 0x44C);
     }
