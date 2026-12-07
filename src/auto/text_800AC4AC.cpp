@@ -441,7 +441,7 @@ extern "C" const char sArcResourceAssertMsg[];
 extern "C" { DECL_SECTION(".sdata") extern const char sArcCurrentDir[]; }
 extern "C" { DECL_SECTION(".sdata") extern const char sArcParentDir[]; }
 extern "C" u32 fn_80116BCC(void *);
-extern "C" s32 fn_800B5CB4(u32, void *);
+extern "C" s32 initVfManager(u32, void *);
 extern "C" s32 VFiPFCODE_CP932_OEM2Unicode(s32, u16 *);
 extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32, u32 *);
 extern "C" s32 VFiPFCODE_CP932_isOEMMBchar(s32, s32);
@@ -8065,11 +8065,11 @@ fetch:
 
 extern "C" void fn_800B0748(void);
 /* Tail-call thunk into the VF file-system/CP932 code-page manager startup
- * fn_800B5CB4: it sets up the manager block at vfManagerBlock (its list heads,
+ * initVfManager: it sets up the manager block at vfManagerBlock (its list heads,
  * the OEM<->Unicode conversion callbacks and the 0x1A name records), so the
  * caller's flag and pointer arguments pass straight through the branch. */
 void fn_800B0748(void) {
-    ((void (*)(void))fn_800B5CB4)();
+    ((void (*)(void))initVfManager)();
 }
 
 extern "C" s32 VFiPFFILE_Cursor_AdvanceToRead(void *cursor, s32 byteCount, s32 startCluster) {
@@ -11306,10 +11306,10 @@ done:
 
 #pragma opt_strength_reduction reset
 
-extern "C" s32 fn_800B5CB4(u32 arg0, void *arg1) {
+extern "C" s32 initVfManager(u32 flags, void *callback) {
     s32 i;
-
-    if (arg0 & 0x10000)
+    /* Initialize the VF manager block: list heads, CP932 conversion callbacks, the 0x1A volume name records, the lock and the DSP-table setup. */
+    if (flags & 0x10000)
         vfManagerBlock[0x38 / 4] |= 0x10000;
     else
         vfManagerBlock[0x38 / 4] &= ~0x10000;
@@ -11322,12 +11322,12 @@ extern "C" s32 fn_800B5CB4(u32 arg0, void *arg1) {
     vfManagerBlock[0x30 / 4] = 0;
     vfManagerBlock[0x34 / 4] = 0;
 
-    if (arg0 & 0x10000)
+    if (flags & 0x10000)
         vfManagerBlock[0x38 / 4] |= 0x10000;
     else
         vfManagerBlock[0x38 / 4] &= ~0x10000;
 
-    vfManagerBlock[0x3C / 4] = (s32)arg1;
+    vfManagerBlock[0x3C / 4] = (s32)callback;
     vfManagerBlock[0x40 / 4] = 0;
     vfManagerBlock[0x44 / 4] = 0;
     vfManagerBlock[0x60 / 4] = 1;
@@ -12082,93 +12082,68 @@ extern "C" s32 VFiPFCODE_CP932_OEM2Unicode(s32 oem, u16 *unicode) {
     return fn_800A4BE8(2, 2);
 }
 
-extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32 arg0, u32 *arg1)
-{
-  u8 *out = (u8 *) arg1;
-  u16 *rowp;
-  s32 row;
-  s32 col;
-  u16 *p;
-  u16 sjis;
-  u16 raw = *((u16 *) arg0);
-  u16 code;
-  u8 lo = raw;
-  u8 hi = raw >> 8;
-  if ((lo < 0x80) && (hi == 0))
-  {
-    out[0] = lo;
-    out[1] = 0;
-    return fn_800A4BE8(1, 2);
-  }
-  code = (hi << 8) + lo;
-  if ((code >= 0xff61) && (code <= 0xff9f))
-  {
-    sjis = code - 0x10000;
-    out[0] = sjis + 0x140;
-    out[1] = 0;
-    return fn_800A4BE8(1, 2);
-  }
-  if (code == 0x5f)
-  {
-    out[0] = 0x5f;
-    return fn_800A4BE8(1, 2);
-  }
-  rowp = lbl_802EEF80;
-  for (row = 0; row < 0x2d; row++)
-  {
-    p = rowp;
-    for (col = 0; col < 0xbd; col++, p++)
-    {
-      if ((*p) == code)
-      {
-        break;
-      }
-    }
+extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32 arg0, u32 *arg1) {
+    u8 *out = (u8 *)arg1;
+    u16 *rowp;
+    s32 row;
+    s32 col;
+    u16 *p;
+    u16 sjis;
+    u16 code;
+    u16 raw = *(u16 *)arg0;
+    u8 lo = raw;
+    u8 hi = raw >> 8;
 
-    if (col < 0xbd)
-    {
-      break;
+    if (lo < 0x80 && hi == 0) {
+        out[0] = lo;
+        out[1] = 0;
+        return fn_800A4BE8(1, 2);
     }
-    rowp += 0xbd;
-  }
-
-  if (col == 0xbd)
-  {
-    out[0] = 0x5f;
-    return fn_800A4BE8(1, 2);
-  }
-  if ((row >= 0) && (row <= 3))
-  {
-    sjis = ((row + 0x81) << 8) | (col + 0x40);
-  }
-  else
-    if ((row >= 4) && (row <= 0x1c))
-  {
-    sjis = ((row + 0x83) << 8) | (col + 0x40);
-  }
-  else
-    if ((row >= 0x1d) && (row <= 0x27))
-  {
-    sjis = ((row + 0xc3) << 8) | (col + 0x40);
-  }
-  else
-    if ((row >= 0x28) && (row <= 0x29))
-  {
-    sjis = ((row + 0xc5) << 8) | (col + 0x40);
-  }
-  else
-    if ((row >= 0x2a) && (row <= 0x2c))
-  {
-    sjis = ((row + 0xd0) << 8) | (col + 0x40);
-  }
-  else
-  {
-    out[0] = 0x5f;
-    return fn_800A4BE8(1, 2);
-  }
-  out[1] = sjis;
-  out[0] = sjis >> 8;
-  return fn_800A4BE8(2, 2);
+    code = (hi << 8) + lo;
+    if (code >= 0xff61 && code <= 0xff9f) {
+        sjis = code - 0x10000;
+        out[0] = sjis + 0x140;
+        out[1] = 0;
+        return fn_800A4BE8(1, 2);
+    }
+    if (code == 0x5f) {
+        out[0] = 0x5f;
+        return fn_800A4BE8(1, 2);
+    }
+    rowp = lbl_802EEF80;
+    for (row = 0; row < 0x2d; row++) {
+        p = rowp;
+        for (col = 0; col < 0xbd; col++, p++) {
+            if (*p == code) {
+                break;
+            }
+        }
+        if (col < 0xbd) {
+            break;
+        }
+        rowp += 0xbd;
+    }
+    if (col == 0xbd) {
+        out[0] = 0x5f;
+        return fn_800A4BE8(1, 2);
+    }
+    if (row >= 0 && row <= 3) {
+        sjis = ((row + 0x81) << 8) | (col + 0x40);
+    } else if (row >= 4 && row <= 0x1c) {
+        sjis = ((row + 0x83) << 8) | (col + 0x40);
+    } else if (row >= 0x1d && row <= 0x27) {
+        sjis = ((row + 0xc3) << 8) | (col + 0x40);
+    } else if (row >= 0x28 && row <= 0x29) {
+        sjis = ((row + 0xc5) << 8) | (col + 0x40);
+    } else if (row >= 0x2a && row <= 0x2c) {
+        sjis = ((row + 0xd0) << 8) | (col + 0x40);
+    } else {
+        out[0] = 0x5f;
+        return fn_800A4BE8(1, 2);
+    }
+    out[1] = sjis;
+    out[0] = sjis >> 8;
+    return fn_800A4BE8(2, 2);
 }
 
 #pragma dont_inline reset
