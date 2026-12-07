@@ -1562,7 +1562,6 @@ extern float lbl_80564424, lbl_80564448, lbl_8056444C, lbl_80564450, lbl_8056445
 extern float lbl_8056445C;
 typedef struct { float x, y, z; unsigned int color; float u, v; } EfVtx;
 typedef struct { float m[9]; } EfMtx3;
-typedef struct { EfVec pos; unsigned int color; float u, v; } EfVtx2;
 #pragma scheduling off
 void fn_80290160(void *arg0, void *arg1, void *arg2, float farg0)
 {
