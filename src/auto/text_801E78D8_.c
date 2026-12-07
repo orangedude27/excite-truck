@@ -634,10 +634,21 @@ void fn_801E83D4(void) {
 #pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" void drawPlayerScene(void) {
-    extern int fn_801B89F8(void);
-    extern float fn_801E8854(long);
-    extern void fn_801E88B4(long *, long *, long *, long *, long);
-    extern void fn_801E8148(void);
+#define ModeTimerPastIntro fn_801B89F8       /* nonzero once the intro timer has expired */
+#define CurrentPlayerIndex lbl_8055AF0C      /* player this pass draws, set by updateGameFrame */
+#define ReadPlayerViewportRect fn_801E88B4  /* per-player viewport rect out of the camera configs */
+#define GetPlayerCameraFloat54 fn_801E8854 /* float field 0x54 of a player's camera config */
+#define ApplySurfaceAngleTable fn_801E837C /* per-entry surface-angle table setup */
+#define DrawSceneObjects fn_801E8148       /* virtual method 2 on every scene object */
+#define sDrawListBase lbl_80487D00         /* 0x38-byte draw-list block, one per player slot */
+#define sCarEntries lbl_80488648          /* 8 car-manager slots */
+#define sSceneObjectCount lbl_8055EB34    /* registered scene objects */
+#define sSceneObjectTable lbl_8055EB3C    /* pointers to the registered scene objects */
+    extern int ModeTimerPastIntro(void);
+    extern float GetPlayerCameraFloat54(long);
+    extern void ReadPlayerViewportRect(long *, long *, long *, long *, long);
+    extern void ApplySurfaceAngleTable(void);
+    extern void DrawSceneObjects(void);
     extern void fn_801E95DC(void);
     extern void fn_801EA404(void *, long);
     extern void DrawList_setViewport(long, long, long, long);
@@ -655,11 +666,12 @@ extern "C" void drawPlayerScene(void) {
     extern void fn_80203EF4(void);
     extern void fn_80203EC4(void);
     extern void fn_80287A6C(long);
-    extern void *lbl_8055AF0C;
-    extern long sScreenWidth, sScreenHeight, lbl_8055EB34;
-    extern long *lbl_8055EB3C;
-    extern unsigned char lbl_80487D00[];
-    extern void *lbl_80488648[];
+    extern void *CurrentPlayerIndex;
+    extern long sScreenWidth, sScreenHeight;
+    extern unsigned char sDrawListBase[];
+    extern void *sCarEntries[];
+    extern long sSceneObjectCount;
+    extern long *sSceneObjectTable;
     struct Dispatch24 {
         virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3();
         virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7();
@@ -673,42 +685,42 @@ extern "C" void drawPlayerScene(void) {
     unsigned char *drawList;
     /* Per-player scene pass: set up this player's viewport and draw-list matrix,
        draw the scene's model batch, then run the draw managers and callbacks. */
-    ((void (*)(void))fn_801E837C)();
-    if (fn_801B89F8() != 0 && *(void * volatile *)&lbl_8055AF0C != 0) {
+    ((void (*)(void))ApplySurfaceAngleTable)();
+    if (ModeTimerPastIntro() != 0 && *(void * volatile *)&CurrentPlayerIndex != 0) {
         return;
     }
-    drawListOffset = (long)(*(void * volatile *)&lbl_8055AF0C);
+    drawListOffset = (long)(*(void * volatile *)&CurrentPlayerIndex);
     drawListOffset *= 0x38;
-    drawList = lbl_80487D00 + drawListOffset;
+    drawList = sDrawListBase + drawListOffset;
     zero = 0;
     viewportLeft = zero;
     viewportTop = zero;
     viewportRight = sScreenWidth;
     viewportBottom = sScreenHeight;
-    if (fn_801B89F8() == 0) {
-        fn_801E88B4(&viewportLeft, &viewportTop, &viewportRight, &viewportBottom,
-                    (long)(*(void * volatile *)&lbl_8055AF0C));
+    if (ModeTimerPastIntro() == 0) {
+        ReadPlayerViewportRect(&viewportLeft, &viewportTop, &viewportRight, &viewportBottom,
+                    (long)(*(void * volatile *)&CurrentPlayerIndex));
     }
     DrawList_setViewport(viewportLeft, viewportTop, viewportRight, viewportBottom);
     DrawList_loadMatrix(drawList);
-    fn_801E8854(-1);
-    fn_802C2C64((long)(*(void * volatile *)&lbl_8055AF0C));
+    GetPlayerCameraFloat54(-1);
+    fn_802C2C64((long)(*(void * volatile *)&CurrentPlayerIndex));
     fn_801EA404(drawList, 0);
     fn_80203EC0();
     beginModelBatch();
-    ((void (*)(void))fn_801E8148)();
+    ((void (*)(void))DrawSceneObjects)();
     submitModelBatch();
     fn_802C7AD4();
     fn_801FA618();
     {
         long index;
         long i;
-        Dispatch24 *obj;
-        index = (long)lbl_80488648;
+        Dispatch24 *carEntry;
+        index = (long)sCarEntries;
         i = 0;
         do {
-            obj = (unsigned long)i < 8 ? *(Dispatch24 **)index : 0;
-            if (obj != 0) obj->m7();
+            carEntry = (unsigned long)i < 8 ? *(Dispatch24 **)index : 0;
+            if (carEntry != 0) carEntry->m7();
             i++;
             index += 4;
         } while (i < 8);
@@ -724,16 +736,26 @@ extern "C" void drawPlayerScene(void) {
     {
         long i;
         long index;
-        Dispatch14 *obj2;
+        Dispatch14 *sceneObj;
         i = 0;
         index = 0;
-        while (i < lbl_8055EB34) {
-            obj2 = (Dispatch14 *)*(long *)((char *)lbl_8055EB3C + index);
-            obj2->n3();
+        while (i < sSceneObjectCount) {
+            sceneObj = (Dispatch14 *)*(long *)((char *)sSceneObjectTable + index);
+            sceneObj->n3();
             index += 4;
             i++;
         }
     }
+#undef ModeTimerPastIntro
+#undef CurrentPlayerIndex
+#undef ReadPlayerViewportRect
+#undef GetPlayerCameraFloat54
+#undef ApplySurfaceAngleTable
+#undef DrawSceneObjects
+#undef sDrawListBase
+#undef sCarEntries
+#undef sSceneObjectCount
+#undef sSceneObjectTable
 }
 #pragma cplusplus off
 #pragma scheduling on
