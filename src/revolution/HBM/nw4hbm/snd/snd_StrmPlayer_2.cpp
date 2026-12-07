@@ -1,3 +1,4 @@
+#line 1 "snd_StrmPlayer.cpp"
 #include "revolution/hbm/nw4hbm/snd/StrmPlayer.h"
 
 #include "revolution/hbm/nw4hbm/snd/WaveFile.h"
