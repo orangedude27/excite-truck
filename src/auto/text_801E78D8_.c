@@ -1413,7 +1413,7 @@ void fn_801E95DC(void) {
 extern void *getValueFile(void);
 extern void releaseValueFile(void *);
 extern int fn_8002B1D8(const char *, const char *, int);
-extern float fn_801DCF48(long, float, float);
+extern double fn_801DCF48(long, float, float);
 extern double fn_8002F234(float);
 extern void fn_801FA8E0(void *, void *, long);
 extern long fn_802C6FC0(void *, long, long);
