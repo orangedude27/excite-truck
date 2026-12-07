@@ -160,7 +160,6 @@ void fn_80249744(void) {
 }
 
 #pragma push
-#pragma scheduling reset
 #pragma dont_inline on
 #pragma use_lmw_stmw off
 s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
