@@ -146,9 +146,9 @@ extern unsigned long gxPackRGBA(int, int, int, int);
 #define mulVecSR_802D1C04 gxMulVecSR
 #define mtx33Transpose_802D1C04 gxMtx33Transpose
 #define xformInverse_802D1C04 gxXformInverse
-typedef struct { float x, y, z; } Vec_802D1C04;
+typedef struct { float x, y, z; } GXVec3;
 // 3x3 matrix times vector (MTXMultVecSR shape); src/dst may alias.
-static inline void mulVecSR_802D1C04(const float *m, const float *src, float *dst) {
+static inline void gxMulVecSR(const float *m, const float *src, float *dst) {
     if (dst == src) {
         float x = src[2] * m[2] + (src[0] * m[0] + src[1] * m[1]);
         float y = src[2] * m[5] + (src[0] * m[3] + src[1] * m[4]);
@@ -167,19 +167,19 @@ static inline void mulVecSR_802D1C04(const float *m, const float *src, float *ds
 }
 extern float lbl_80564F90;
 // 3x3 rotation followed by a translation.
-typedef struct { float m[9]; } Mtx33_802D1C04;
-typedef struct { Mtx33_802D1C04 r; Vec_802D1C04 t; } Xform_802D1C04;
-typedef struct { float m[2][4]; } Mtx24_802D1C04;
-static inline void mtx33Transpose_802D1C04(float *m) {
+typedef struct { float m[9]; } GXMtx33;
+typedef struct { GXMtx33 r; GXVec3 t; } GXXform;
+typedef struct { float m[2][4]; } GXMtx24;
+static inline void gxMtx33Transpose(float *m) {
     float t;
     t = m[1]; m[1] = m[3]; m[3] = t;
     t = m[2]; m[2] = m[6]; m[6] = t;
     t = m[5]; m[5] = m[7]; m[7] = t;
 }
 // Inverse of a rigid transform: transposed rotation, negated rotated translation.
-static inline void xformInverse_802D1C04(Xform_802D1C04 *dst, const Xform_802D1C04 *src) {
+static inline void gxXformInverse(GXXform *dst, const GXXform *src) {
     dst->r = src->r;
-    mtx33Transpose_802D1C04(dst->r.m);
+    gxMtx33Transpose(dst->r.m);
     if (&dst->t == &src->t) {
         float x = src->t.z * src->r.m[2] + (src->t.x * src->r.m[0] + src->t.y * src->r.m[1]);
         float y = src->t.z * src->r.m[5] + (src->t.x * src->r.m[3] + src->t.y * src->r.m[4]);
