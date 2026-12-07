@@ -136,16 +136,8 @@ extern char lbl_804C97D8;
 #pragma small_data on
 extern void GXSetTevColor(int, ...);
 extern unsigned long gxPackRGBA(int, int, int, int);
-/* Readable names for the file-local transform helpers/types that the decompiler
- * generated with the _802D1C04 suffix (they belong to gxApplyViewXform's group).
- * The macros keep the old spellings compiling until every use is rewritten. */
-#define Vec_802D1C04 GXVec3
-#define Mtx33_802D1C04 GXMtx33
-#define Xform_802D1C04 GXXform
-#define Mtx24_802D1C04 GXMtx24
-#define mulVecSR_802D1C04 gxMulVecSR
-#define mtx33Transpose_802D1C04 gxMtx33Transpose
-#define xformInverse_802D1C04 gxXformInverse
+/* GX transform helpers and types shared by gxApplyViewXform and its neighbours;
+ * the decompiler generated them with an _802D1C04 suffix, now renamed readably. */
 typedef struct { float x, y, z; } GXVec3;
 // 3x3 matrix times vector (MTXMultVecSR shape); src/dst may alias.
 static inline void gxMulVecSR(const float *m, const float *src, float *dst) {
