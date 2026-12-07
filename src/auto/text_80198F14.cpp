@@ -288,173 +288,236 @@ extern "C" f64 __fabs(f64);
 #pragma paired_single off
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" int fn_80198F64(void *arg0, int arg1, void *arg2, float *arg3, void *arg4, float *arg5, float farg0) {
-char *__repair_addr;
+extern "C" int fn_80198F64(void *arg0, int arg1, void *arg2, float *arg3, void *arg4, float *arg5, float farg0)
+{
+  f32 *pt = (f32 *) arg0;
+  u8 *obj = (u8 *) arg1;
+  f32 *outPos = (f32 *) arg2;
+  f32 *outDepth = arg3;
+  f32 *outDir = (f32 *) arg4;
+  f32 *inVec = (f32 *) arg5;
+  f32 radius = farg0;
+  f32 *m = *((f32 **) (obj + 0xC));
+  f32 sp5C[3];
+  f32 sp50[3];
+  f32 sp48[3];
+  f32 sp44[3];
+  f32 sp38[3];
+  f32 sp2C[3];
+  s32 sp20[3];
+  f32 sp14[3];
+  f32 sp8[3];
+  f32 sp68[8][4];
+  f32 y = pt[1] - m[10];
+  f32 x = pt[0] - m[9];
+  f32 z = pt[2] - m[11];
+  f32 nx = (z * m[2]) + ((x * m[0]) + (y * m[1]));
+  f32 nz = (z * m[8]) + ((x * m[6]) + (y * m[7]));
+  f32 ny = (z * m[5]) + ((x * m[3]) + (y * m[4]));
+  f32 temp;
+  f32 temp2;
+  sp5C[0] = x;
+  sp5C[1] = y;
+  sp5C[2] = z;
+  sp5C[0] = nx;
+  sp5C[1] = ny;
+  sp5C[2] = nz;
+  temp = *((f32 *) (obj + 0x30));
+  sp44[0] = temp;
+  temp2 = *((f32 *) (obj + 0x24));
+  sp50[0] = temp2;
+  sp50[1] = *((f32 *) (obj + 0x28));
+  sp50[2] = *((f32 *) (obj + 0x2C));
+  sp48[0] = *((f32 *) (obj + 0x34));
+  sp48[1] = *((f32 *) (obj + 0x38));
+  if (nx > (sp44[0] + radius))
+  {
+    return 0;
+  }
+  if (ny > (sp48[0] + radius))
+  {
+    return 0;
+  }
+  if (nz > (sp48[1] + radius))
+  {
+    return 0;
+  }
+  if (nx < (sp50[0] - radius))
+  {
+    return 0;
+  }
+  if (ny < (sp50[1] - radius))
+  {
+    return 0;
+  }
+  if (nz < (sp50[2] - radius))
+  {
+    return 0;
+  }
+  if (((f32 *) sp38) == inVec)
+  {
+    sp38[1] = (inVec[2] * m[5]) + ((inVec[0] * m[3]) + (inVec[1] * m[4]));
+    sp38[0] = (inVec[2] * m[2]) + ((inVec[0] * m[0]) + (inVec[1] * m[1]));
+    sp38[2] = (inVec[2] * m[8]) + ((inVec[0] * m[6]) + (inVec[1] * m[7]));
+  }
+  else
+  {
+    sp38[0] = (inVec[2] * m[2]) + ((inVec[0] * m[0]) + (inVec[1] * m[1]));
+    sp38[1] = (inVec[2] * m[5]) + ((inVec[0] * m[3]) + (inVec[1] * m[4]));
+    sp38[2] = (inVec[2] * m[8]) + ((inVec[0] * m[6]) + (inVec[1] * m[7]));
+  }
+  {
+    f32 var_f31 = lbl_805622D0;
+    u8 *var_r24 = obj + 0x3C;
+    s32 var_r31 = 0;
+    unsigned char var_r25 = 0;
+    s32 var_r23 = 0;
+    while (var_r23 < (*((s32 *) (obj + 0xBC))))
+    {
+      f32 temp_f28 = (f32) __fabs((f64) PSVECDotProduct((Vec *) sp38, (Vec *) var_r24));
+      f32 temp_f2 = (PSVECDotProduct((Vec *) sp5C, (Vec *) var_r24) - (*((f32 *) (var_r24 + 0xC)))) + temp_f28;
+      if (temp_f2 >= lbl_805622D4)
+      {
+        f32 *dst = (f32 *) (((u8 *) sp68) + var_r25);
+        dst[0] = *((f32 *) (var_r24 + 0));
+        var_r31 += 1;
+        dst[1] = *((f32 *) (var_r24 + 4));
+        var_r25 += 0x10;
+        var_f31 += temp_f2 * temp_f2;
+        dst[2] = *((f32 *) (var_r24 + 8));
+        dst[3] = temp_f2;
+      }
+      var_r24 += 0x10;
+      var_r23 += 1;
+    }
 
-    f32 *pt = (f32 *)arg0;
-    u8 *obj = (u8 *)arg1;
-    f32 *outPos = (f32 *)arg2;
-    f32 *outDepth = arg3;
-    f32 *outDir = (f32 *)arg4;
-    f32 *inVec = (f32 *)arg5;
-    f32 radius = farg0;
-    f32 *m = *(f32 **)(obj + 0xC);
-    f32 sp5C[3], sp50[3], sp48[3], sp44[3], sp38[3], sp2C[3];
-    s32 sp20[3];
-    f32 sp14[3], sp8[3], sp68[8][4];
-    f32 x = pt[0] - m[9];
-    f32 y = pt[1] - m[10];
-    f32 z = pt[2] - m[11];
-    f32 nx = z * m[2] + (x * m[0] + y * m[1]);
-    f32 ny = z * m[5] + (x * m[3] + y * m[4]);
-    f32 nz = z * m[8] + (x * m[6] + y * m[7]);
-    sp5C[0] = x; sp5C[1] = y; sp5C[2] = z;
-    sp5C[0] = nx; sp5C[1] = ny; sp5C[2] = nz;
-__repair_addr = (char *)(obj + 0x30);
+    {
+      u8 *var_r24_2 = obj + 0xC0;
+      s32 var_r25_2 = var_r31 * 0x10;
+      s32 var_r23_2 = 0;
+      while (var_r23_2 < (*((s32 *) (obj + 0xDC))))
+      {
+        f32 t;
+        f32 mag;
+        sp2C[0] = sp5C[0] - (*((f32 *) (var_r24_2 + 0)));
+        sp2C[1] = sp5C[1] - (*((f32 *) (var_r24_2 + 4)));
+        sp2C[2] = sp5C[2] - (*((f32 *) (var_r24_2 + 8)));
+        t = -PSVECDotProduct((Vec *) sp2C, (Vec *) (var_r24_2 + 0xC));
+        sp2C[0] += (*((f32 *) (var_r24_2 + 0xC))) * t;
+        sp2C[1] += (*((f32 *) (var_r24_2 + 0x10))) * t;
+        sp2C[2] += (*((f32 *) (var_r24_2 + 0x14))) * t;
+        mag = PSVECMag((Vec *) sp2C);
+        {
+          f32 sep = (*((f32 *) (var_r24_2 + 0x18))) - mag;
+          if ((mag > lbl_805622D8) && (sep > lbl_805622D4))
+          {
+            f32 inv = lbl_805622DC / mag;
+            f32 *dst = (f32 *) (((u8 *) sp68) + var_r25_2);
+            var_r31 += 1;
+            dst[0] = sp2C[0] * inv;
+            var_r25_2 += 0x10;
+            dst[1] = sp2C[1] * inv;
+            var_f31 += sep * sep;
+            dst[2] = sp2C[2] * inv;
+            dst[3] = sep;
+          }
+        }
+        var_r24_2 += 0x1C;
+        var_r23_2 += 1;
+      }
 
-    sp44[0] = *(f32 *)(__repair_addr);
-    sp50[0] = *(f32 *)(obj + 0x24);
-    sp50[1] = *(f32 *)(obj + 0x28);
-    sp50[2] = *(f32 *)(obj + 0x2C);
-    sp48[0] = *(f32 *)(obj + 0x34);
-    sp48[1] = *(f32 *)(obj + 0x38);
-    if (nx > sp44[0] + radius) return 0;
-    if (ny > sp48[0] + radius) return 0;
-    if (nz > sp48[1] + radius) return 0;
-    if (nx < sp50[0] - radius) return 0;
-    if (ny < sp50[1] - radius) return 0;
-    if (nz < sp50[2] - radius) return 0;
-    if ((f32 *)sp38 == inVec) {
-        sp38[0] = inVec[2] * m[2] + (inVec[0] * m[0] + inVec[1] * m[1]);
-        sp38[1] = inVec[2] * m[5] + (inVec[0] * m[3] + inVec[1] * m[4]);
-        sp38[2] = inVec[2] * m[8] + (inVec[0] * m[6] + inVec[1] * m[7]);
-    } else {
-        sp38[0] = inVec[2] * m[2] + (inVec[0] * m[0] + inVec[1] * m[1]);
-        sp38[1] = inVec[2] * m[5] + (inVec[0] * m[3] + inVec[1] * m[4]);
-        sp38[2] = inVec[2] * m[8] + (inVec[0] * m[6] + inVec[1] * m[7]);
+    }
+    if (var_r31 == 0)
+    {
+      return 0;
     }
     {
-        f32 var_f31 = lbl_805622D0;
-        u8 *var_r24 = obj + 0x3C;
-        s32 var_r31 = 0, var_r25 = 0, var_r23 = 0;
-        while (var_r23 < *(s32 *)(obj + 0xBC)) {
-            f32 temp_f28 = (f32)__fabs((f64)PSVECDotProduct((Vec *)sp38, (Vec *)var_r24));
-            f32 temp_f2 = (PSVECDotProduct((Vec *)sp5C, (Vec *)var_r24) - *(f32 *)(var_r24 + 0xC)) + temp_f28;
-            if (temp_f2 >= lbl_805622D4) {
-                f32 *dst = (f32 *)((u8 *)sp68 + var_r25);
-                dst[0] = *(f32 *)(var_r24 + 0);
-                var_r31 += 1;
-                dst[1] = *(f32 *)(var_r24 + 4);
-                var_r25 += 0x10;
-                var_f31 += temp_f2 * temp_f2;
-                dst[2] = *(f32 *)(var_r24 + 8);
-                dst[3] = temp_f2;
-            }
-            var_r24 += 0x10;
-            var_r23 += 1;
-        }
+      f32 invsum = lbl_805622E0 / var_f31;
+      f32 *p = (f32 *) sp68;
+      s32 i = var_r31;
+      u32 r;
+      sp20[0] = *((s32 *) (&sp5C[0]));
+      sp20[1] = *((s32 *) (&sp5C[1]));
+      sp20[2] = *((s32 *) (&sp5C[2]));
+      if (i > 0)
+      {
+        r = ((u32) i) >> 1;
+        if (r != 0)
         {
-            u8 *var_r24_2 = obj + 0xC0;
-            s32 var_r25_2 = var_r31 * 0x10;
-            s32 var_r23_2 = 0;
-            while (var_r23_2 < *(s32 *)(obj + 0xDC)) {
-                f32 t, mag;
-                sp2C[0] = sp5C[0] - *(f32 *)(var_r24_2 + 0);
-                sp2C[1] = sp5C[1] - *(f32 *)(var_r24_2 + 4);
-                sp2C[2] = sp5C[2] - *(f32 *)(var_r24_2 + 8);
-                t = -PSVECDotProduct((Vec *)sp2C, (Vec *)(var_r24_2 + 0xC));
-                sp2C[0] += *(f32 *)(var_r24_2 + 0xC) * t;
-                sp2C[1] += *(f32 *)(var_r24_2 + 0x10) * t;
-                sp2C[2] += *(f32 *)(var_r24_2 + 0x14) * t;
-                mag = PSVECMag((Vec *)sp2C);
-                {
-                    f32 sep = *(f32 *)(var_r24_2 + 0x18) - mag;
-                    if (mag > lbl_805622D8 && sep > lbl_805622D4) {
-                        f32 inv = lbl_805622DC / mag;
-                        f32 *dst = (f32 *)((u8 *)sp68 + var_r25_2);
-                        var_r31 += 1;
-                        dst[0] = sp2C[0] * inv;
-                        var_r25_2 += 0x10;
-                        dst[1] = sp2C[1] * inv;
-                        var_f31 += sep * sep;
-                        dst[2] = sp2C[2] * inv;
-                        dst[3] = sep;
-                    }
-                }
-                var_r24_2 += 0x1C;
-                var_r23_2 += 1;
-            }
+          do
+          {
+            f32 w0 = p[3];
+            f32 w1 = p[7];
+            f32 s1 = (-w1) * (invsum * (w1 * w1));
+            f32 s0 = (-w0) * (invsum * (w0 * w0));
+            *((f32 *) (&sp20[0])) = (*((f32 *) (&sp20[0]))) + (p[0] * s0);
+            *((f32 *) (&sp20[1])) = (*((f32 *) (&sp20[1]))) + (p[1] * s0);
+            *((f32 *) (&sp20[2])) = (*((f32 *) (&sp20[2]))) + (p[2] * s0);
+            *((f32 *) (&sp20[0])) = (*((f32 *) (&sp20[0]))) + (p[4] * s1);
+            *((f32 *) (&sp20[1])) = (*((f32 *) (&sp20[1]))) + (p[5] * s1);
+            *((f32 *) (&sp20[2])) = (*((f32 *) (&sp20[2]))) + (p[6] * s1);
+            p += 8;
+            r--;
+          }
+          while (r != 0);
+          i = var_r31 & 1;
+          if (i == 0)
+          {
+            goto done_acc;
+          }
         }
-        if (var_r31 == 0) return 0;
+        do
         {
-            f32 invsum = lbl_805622E0 / var_f31;
-            f32 *p = (f32 *)sp68;
-            s32 i = var_r31;
-            u32 r;
-            sp20[0] = *(s32 *)&sp5C[0]; sp20[1] = *(s32 *)&sp5C[1]; sp20[2] = *(s32 *)&sp5C[2];
-            if (i > 0) {
-                r = (u32)i >> 1;
-                if (r != 0) {
-                    do {
-                        f32 w0 = p[3], w1 = p[7];
-                        f32 s0 = -w0 * (invsum * (w0 * w0));
-                        f32 s1 = -w1 * (invsum * (w1 * w1));
-                        *(f32 *)&sp20[0] = *(f32 *)&sp20[0] + p[0] * s0;
-                        *(f32 *)&sp20[1] = *(f32 *)&sp20[1] + p[1] * s0;
-                        *(f32 *)&sp20[2] = *(f32 *)&sp20[2] + p[2] * s0;
-                        *(f32 *)&sp20[0] = *(f32 *)&sp20[0] + p[4] * s1;
-                        *(f32 *)&sp20[1] = *(f32 *)&sp20[1] + p[5] * s1;
-                        *(f32 *)&sp20[2] = *(f32 *)&sp20[2] + p[6] * s1;
-                        p += 8;
-                        r--;
-                    } while (r != 0);
-                    i = var_r31 & 1;
-                    if (i == 0) goto done_acc;
-                }
-                do {
-                    f32 w = p[3];
-                    f32 s = -w * (invsum * (w * w));
-                    *(f32 *)&sp20[0] += p[0] * s;
-                    *(f32 *)&sp20[1] += p[1] * s;
-                    *(f32 *)&sp20[2] += p[2] * s;
-                    p += 4;
-                    i--;
-                } while (i != 0);
-            }
-        done_acc:
-            if ((f32 *)sp14 == (f32 *)sp20) {
-                sp14[0] = *(f32 *)&sp20[2] * m[6] + (*(f32 *)&sp20[0] * m[0] + *(f32 *)&sp20[1] * m[3]);
-                sp14[1] = *(f32 *)&sp20[2] * m[7] + (*(f32 *)&sp20[0] * m[1] + *(f32 *)&sp20[1] * m[4]);
-                sp14[2] = *(f32 *)&sp20[2] * m[8] + (*(f32 *)&sp20[0] * m[2] + *(f32 *)&sp20[1] * m[5]);
-            } else {
-                sp14[0] = *(f32 *)&sp20[2] * m[6] + (*(f32 *)&sp20[0] * m[0] + *(f32 *)&sp20[1] * m[3]);
-                sp14[1] = *(f32 *)&sp20[2] * m[7] + (*(f32 *)&sp20[0] * m[1] + *(f32 *)&sp20[1] * m[4]);
-                sp14[2] = *(f32 *)&sp20[2] * m[8] + (*(f32 *)&sp20[0] * m[2] + *(f32 *)&sp20[1] * m[5]);
-            }
-            sp14[0] += m[9];
-            sp14[1] += m[10];
-            sp14[2] += m[11];
-            sp8[0] = sp14[0] - pt[0];
-            sp8[1] = sp14[1] - pt[1];
-            sp8[2] = sp14[2] - pt[2];
-            {
-                f32 mag = PSVECMag((Vec *)sp8);
-                f32 depth = radius - mag;
-                *outDepth = depth;
-                if (depth > lbl_805622D0) {
-                    f32 inv = lbl_805622DC / mag;
-                    outPos[0] = sp14[0];
-                    outPos[1] = sp14[1];
-                    outPos[2] = sp14[2];
-                    outDir[0] = sp8[0] * inv;
-                    outDir[1] = sp8[1] * inv;
-                    outDir[2] = sp8[2] * inv;
-                    return 1;
-                }
-            }
+          f32 w = p[3];
+          r = invsum * (w * w);
+          f32 s = (-w) * r;
+          *((f32 *) (&sp20[0])) += p[0] * s;
+          *((f32 *) (&sp20[1])) += p[1] * s;
+          *((f32 *) (&sp20[2])) += p[2] * s;
+          p += 4;
+          i--;
         }
+        while (i != 0);
+      }
+      done_acc:
+      if (((f32 *) sp14) != ((f32 *) sp20))
+      {
+        sp14[2] = ((*((f32 *) (&sp20[2]))) * m[8]) + (((*((f32 *) (&sp20[0]))) * m[2]) + ((*((f32 *) (&sp20[1]))) * m[5]));
+        sp14[0] = ((*((f32 *) (&sp20[2]))) * m[6]) + (((*((f32 *) (&sp20[0]))) * m[0]) + ((*((f32 *) (&sp20[1]))) * m[3]));
+        sp14[1] = ((*((f32 *) (&sp20[2]))) * m[7]) + (((*((f32 *) (&sp20[0]))) * m[1]) + ((*((f32 *) (&sp20[1]))) * m[4]));
+      }
+      else
+      {
+        sp14[2] = ((*((f32 *) (&sp20[2]))) * m[8]) + (((*((f32 *) (&sp20[0]))) * m[2]) + ((*((f32 *) (&sp20[1]))) * m[5]));
+        sp14[0] = ((*((f32 *) (&sp20[2]))) * m[6]) + (((*((f32 *) (&sp20[0]))) * m[0]) + ((*((f32 *) (&sp20[1]))) * m[3]));
+        r = ((*((f32 *) (&sp20[2]))) * m[7]); sp14[1] = r + (((*((f32 *) (&sp20[0]))) * m[1]) + ((*((f32 *) (&sp20[1]))) * m[4]));
+      }
+
+      sp14[0] += m[9];
+      sp14[1] += m[10];
+      sp14[2] += m[11];
+      sp8[0] = sp14[0] - pt[0];
+      sp8[1] = sp14[1] - pt[1];
+      sp8[2] = sp14[2] - pt[2];
+      {
+        f32 mag = PSVECMag((Vec *) sp8);
+        f32 depth = radius - mag;
+        *outDepth = depth;
+        if (depth > lbl_805622D0)
+        {
+          f32 inv = lbl_805622DC / mag;
+          outPos[0] = sp14[0];
+          outPos[1] = sp14[1];
+          outPos[2] = sp14[2];
+          outDir[0] = sp8[0] * inv;
+          outDir[1] = sp8[1] * inv;
+          outDir[2] = sp8[2] * inv;
+          return 1;
+        }
+      }
     }
-    return 0;
+  }
+  return 0;
 }
 #pragma pop
 
@@ -1365,19 +1428,20 @@ extern "C" s32 fn_8019B4D8(void *arg0, void *arg1, void *arg2, s32 arg3, f32 far
     f32 m[12];
     s32 *mw = (s32 *)m;
     s32 *src = (s32 *)matrix;
+    f32 temp;
     mw[0] = src[0]; mw[1] = src[1]; mw[2] = src[2]; mw[3] = src[3];
     mw[4] = src[4]; mw[5] = src[5]; mw[6] = src[6]; mw[7] = src[7];
     mw[8] = src[8]; mw[9] = src[9]; mw[10] = src[10]; mw[11] = src[11];
-    f32 dx = *(f32 *)arg2 - m[9];
     f32 dy = *(f32 *)((u8 *)arg2 + 4) - m[10];
+    f32 dx = *(f32 *)arg2 - m[9];
     f32 dz = *(f32 *)((u8 *)arg2 + 8) - m[11];
-    f32 x = dz * m[5] + dx * m[3] + dy * m[4];
-    f32 y = dz * m[2] + dx * m[0] + dy * m[1];
+    f32 x = (dx * m[3] + dy * m[4]) + (dz * m[5]);
+    f32 y = (dx * m[0] + dy * m[1]) + (dz * m[2]);
     f32 z = dz * m[8] + dx * m[6] + dy * m[7];
     if (arg3 != 0) Abend_Log(dbg, *(f32 *)((u8 *)arg1 + 0x24), *(f32 *)((u8 *)arg1 + 0x28), *(f32 *)((u8 *)arg1 + 0x2c));
     f32 lim = *(f32 *)((u8 *)arg1 + 0x24);
-    f32 neg = -lim;
     y = (lim < y) ? y : lim;
+    f32 neg = -lim;
     y = (y > neg) ? neg : y;
     lim = *(f32 *)((u8 *)arg1 + 0x28);
     neg = -lim;
@@ -1391,16 +1455,16 @@ extern "C" s32 fn_8019B4D8(void *arg0, void *arg1, void *arg2, s32 arg3, f32 far
     f32 py = z * m[7] + y * m[1] + x * m[4] + m[10];
     f32 pz = z * m[8] + y * m[2] + x * m[5] + m[11];
     Vec d;
+    temp = *(f32 *)((u8 *)arg2 + 4);
     d.x = px - *(f32 *)arg2;
-    d.y = py - *(f32 *)((u8 *)arg2 + 4);
+    d.y = py - temp;
     d.z = pz - *(f32 *)((u8 *)arg2 + 8);
     f32 dot = PSVECDotProduct(&d, &d);
     f32 f30 = (f32)fn_8002F234(dot);
     f32 f31 = lbl_80562300 + (-f30 + farg0);
-    Vec point;
-    point.x = px; point.y = py; point.z = pz;
+    Vec point = { px, py, pz };
     if (f30 < lbl_805622D8) {
-        if (arg3 != 0) Abend_Log(dbg + 0x28, f30);
+        if (arg3 != 0) Abend_Log(lbl_80333448 + 0x28, f30);
         void *r26 = *(void **)((u8 *)arg1 + 4);
         if (r26 != 0) {
             Vec v;
@@ -1421,9 +1485,9 @@ extern "C" s32 fn_8019B4D8(void *arg0, void *arg1, void *arg2, s32 arg3, f32 far
         Vec vel;
         fn_8017B6D4((s32)r26, &vel, (s32)arg2);
         f32 bx = *(f32 *)arg2 + vel.x * lbl_8056233C;
-        f32 by = *(f32 *)((u8 *)arg2 + 4) + vel.y * lbl_8056233C;
-        f32 bz = *(f32 *)((u8 *)arg2 + 8) + vel.z * lbl_8056233C;
+        f32 bz = *(volatile f32 *)((u8 *)arg2 + 8) + vel.z * lbl_8056233C;
         f32 ex = bx - m[9];
+        f32 by = *(volatile f32 *)((u8 *)arg2 + 4) + vel.y * lbl_8056233C;
         f32 ey = by - m[10];
         f32 ez = bz - m[11];
         f32 ax = ez * m[2] + ex * m[0] + ey * m[1];
@@ -1435,9 +1499,9 @@ extern "C" s32 fn_8019B4D8(void *arg0, void *arg1, void *arg2, s32 arg3, f32 far
         ay = (lim < ay) ? ay : lim; ay = (ay > neg) ? neg : ay;
         lim = *(f32 *)((u8 *)arg1 + 0x2c); neg = -lim;
         az = (lim < az) ? az : lim; az = (az > neg) ? neg : az;
-        f32 qx = az * m[6] + ax * m[0] + ay * m[3] + m[9];
-        f32 qy = az * m[7] + ax * m[1] + ay * m[4] + m[10];
         f32 qz = az * m[8] + ax * m[2] + ay * m[5] + m[11];
+        f32 qy = az * m[7] + ax * m[1] + ay * m[4] + m[10];
+        f32 qx = az * m[6] + ax * m[0] + ay * m[3] + m[9];
         if (arg3 != 0) Abend_Log(dbg, *(f32 *)((u8 *)arg1 + 0x24), *(f32 *)((u8 *)arg1 + 0x28), *(f32 *)((u8 *)arg1 + 0x2c));
         Vec dd;
         dd.x = qx - *(f32 *)arg2;
@@ -1457,7 +1521,7 @@ block67:
         Vec n;
         n.x = d.x * inv; n.y = d.y * inv; n.z = d.z * inv;
         if (arg3 != 0) {
-            Abend_Log(dbg + 0x108, *(f32 *)arg0, *(f32 *)((u8 *)arg0 + 4), *(f32 *)((u8 *)arg0 + 0x20));
+            Abend_Log(lbl_80333448 + 0x108, *(f32 *)arg0, *(f32 *)((u8 *)arg0 + 4), *(f32 *)((u8 *)arg0 + 0x20));
             void *t4 = *(void **)((u8 *)arg0 + 0xC);
             Abend_Log(dbg + 0x12C, *(f32 *)t4, *(f32 *)((u8 *)t4 + 0x24), *(f32 *)((u8 *)t4 + 0x28), *(f32 *)((u8 *)t4 + 0x2C));
             Abend_Log(dbg + 0x138, f31);
@@ -5510,8 +5574,8 @@ extern "C" void fn_801A3BE0(void *arg0, void *arg1)
   const f32 *m0 = *((const f32 **) (((u8 *) arg0) + 0xC));
   s32 g = lbl_8055E598;
   s32 i = 0;
-  u32 t0 = ((u32 *) m0)[9];
   u32 t1 = ((u32 *) m0)[10];
+  u32 t0 = ((u32 *) m0)[9];
   ((u32 *) pos)[0] = t0;
   ((u32 *) pos)[1] = t1;
   ((u32 *) pos)[2] = ((u32 *) m0)[11];
@@ -5568,7 +5632,7 @@ extern "C" void fn_801A3BE0(void *arg0, void *arg1)
 
 #pragma push
 #pragma small_data off
-extern s32 lbl_80333728;
+__declspec(section ".data") extern s32 lbl_80333728;
 extern "C" void *fn_801A3DAC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     struct Vec { f32 x, y, z; };
     void *object;
