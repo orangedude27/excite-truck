@@ -23,7 +23,7 @@ extern int myoEveCount;
 extern char resourcesReady;
 extern char eveRecordTable[];
 extern void applyMyoEventCounts(void);
-extern void fn_80013618(int);
+extern void registerResourceObject(int);
 extern void fn_8013C804(void);
 extern void fn_8013C8B8(void);
 extern int fn_8019B3C(void);
@@ -217,13 +217,13 @@ void loadModeResources(int modeId) {
 
     includeObject = *(int *)((char *)modeInfo + 8);
     if (includeObject != 0) {
-        fn_80013618(includeObject);
+        registerResourceObject(includeObject);
     }
     if (fn_8019B3C() != 0) {
-        fn_80013618((int)(strBase + 0x128));
+        registerResourceObject((int)(strBase + 0x128));
     }
     if (fn_8019B54() != 0) {
-        fn_80013618((int)(strBase + 0x138));
+        registerResourceObject((int)(strBase + 0x138));
     }
     fn_80013724();
     savedEveCount = (int)eveCount;
@@ -565,7 +565,7 @@ extern "C" void fn_8001335C(int a0, int arg1) {
                 if (fn_8012C33C(obj->get(lbl_80558B1C)) == 0)
                     Abend_Panic(base + 0x488, obj->get(lbl_80558B1C));
                 obj->set(lbl_80558B1C, 0);
-                ((void (*)())fn_80013618)();
+                ((void (*)())registerResourceObject)();
             } else if (stricmp(obj->name(), lbl_80558B70) == 0) {
                 if ((int)eveCount >= 0x23)
                     Abend_Panic(base + 0x4B4, (int)eveCount - 1);
@@ -606,7 +606,7 @@ extern int getValueFile(int);
 extern void fn_8001335C(int, int);
 #pragma scheduling invalid_target
 /* Registers an object: if enabled, stores its resolved handle in the global table and initializes it. */
-void fn_80013618(int object) {
+void registerResourceObject(int object) {
     int count;
     int handle;
     int *table;
@@ -754,7 +754,7 @@ typedef struct ContestEntry {
 
 #pragma scheduling invalid_target
 /* Flush each myo event record's pending count into its total, then clear the
-   in-use flag of every contest entry that references a myo event. */
+   in-use flag of every contest entry that references a myo event record. */
 void applyMyoEventCounts(void) {
     MyoEveRecord *record = (MyoEveRecord *)myoEveRecordTable;
     int i;
