@@ -2493,7 +2493,7 @@ void gxApplyViewXform(void)
         *(int *)&relInv.r.m[5] = *(int *)&rel.r.m[5];
         *(double *)&relInv.r.m[6] = *(double *)&rel.r.m[6];
         *(int *)&relInv.r.m[8] = *(int *)&rel.r.m[8];
-        mtx33Transpose_802D1C04(relInv.r.m);
+        gxMtx33Transpose(relInv.r.m);
         if (&relInv.t == &rel.t) {
           float tx, ty, tz;
           float m00, m10, m20, m01, m11, m21, m02, m12, m22;
