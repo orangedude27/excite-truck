@@ -202,10 +202,9 @@ int CalcLineStrNum(f32* pWidth, ut::TextWriterBase<T>* pTextWriter, const T* str
     ut::Rect rect;
     WriterCopy<T> copy;
     copy.buf = *reinterpret_cast<WriterMirror*>(pTextWriter);
-    ut::TextWriterBase<T>& myCopy = *reinterpret_cast<ut::TextWriterBase<T>*>(&copy.buf);
-    myCopy.SetCursor(0.0f, 0.0f);
+    reinterpret_cast<ut::TextWriterBase<T>*>(&copy.buf)->SetCursor(0.0f, 0.0f);
 
-    int ret = CalcLineRectImpl(&rect, &myCopy, str, length, maxWidth, pbOver);
+    int ret = CalcLineRectImpl(&rect, reinterpret_cast<ut::TextWriterBase<T>*>(&copy.buf), str, length, maxWidth, pbOver);
 
     *pWidth = rect.GetWidth();
     return ret;
@@ -410,8 +409,6 @@ void TextBox::DrawSelf(const DrawInfo& drawInfo) {
 
     writer.SetCursor(textRect.left, textRect.top);
 
-#pragma push
-#pragma scheduling 603
     for (int remain = mTextLen; remain > 0;) {
         f32 lineWidth;
         bool bOver;
@@ -428,7 +425,6 @@ void TextBox::DrawSelf(const DrawInfo& drawInfo) {
         strPos += lineStrNum;
         remain -= lineStrNum;
     }
-#pragma pop
 }
 
 u16 TextBox::GetStringBufferLength() const {
