@@ -516,139 +516,73 @@ void fn_80253C48(void *arg0) {
     }
 }
 
-#pragma ppc_psq_save off
-#pragma paired off
+#pragma push
+#pragma processor 750
+#pragma use_lmw_stmw off
 void fn_80253CA4(void *arg0, void *arg1, float *arg2, void *arg3)
 {
   extern float lbl_80563A04;
   extern float lbl_80563A10;
   extern float lbl_80563A14;
   extern float lbl_80563A1C;
-  float pin2[3];
-  u8 *base = (u8 *) arg0;
-  int *srcp = (int *) arg1;
-  float *p2 = arg2;
-  float *p3 = (float *) arg3;
-  u8 *vecp = (u8 *) arg0;
-  u8 *sca = (u8 *) arg0;
-  u8 *outp = (u8 *) arg0;
-  float t1[3];
+  struct Mtx34 {
+    float m[3][4];
+  };
   float res[3];
-  int ibuf[12];
-  float *buf = (float *) ibuf;
-  int rot1[9];
-  int rot2[9];
+  float t1[3];
   float pin1[3];
+  float pin2[3];
+  float rot2[9];
+  float rot1[9];
+  struct Mtx34 buf;
+  u8 *base = (u8 *)arg0;
+  struct Mtx34 *srcp = (struct Mtx34 *)arg1;
+  float *p2 = arg2;
+  float *p3 = (float *)arg3;
+  u8 *vecp = (u8 *)arg0;
+  u8 *sca = (u8 *)arg0;
+  u8 *outp = (u8 *)arg0;
+  float zero;
   float pi;
   int i;
   int r30;
-  int v0;
-  float zero;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  v0 = srcp[0];
-  i = srcp[1];
-  v2 = srcp[2];
-  v3 = srcp[3];
-  v4 = srcp[4];
-  v5 = srcp[5];
-  v6 = srcp[6];
-  v7 = srcp[7];
-  v8 = srcp[8];
-  v9 = srcp[9];
-  v10 = srcp[10];
-  v11 = srcp[11];
-  *((int *) (((u8 *) arg0) + 0x598)) = v0;
-  *((int *) (((u8 *) arg0) + 0x59C)) = i;
-  *((int *) (((u8 *) arg0) + 0x5A0)) = v2;
-  *((int *) (((u8 *) arg0) + 0x5A4)) = v3;
-  *((int *) (((u8 *) arg0) + 0x5A8)) = v4;
-  *((int *) (((u8 *) arg0) + 0x5AC)) = v5;
-  *((int *) (((u8 *) arg0) + 0x5B0)) = v6;
-  *((int *) (((u8 *) arg0) + 0x5B4)) = v7;
-  *((int *) (((u8 *) arg0) + 0x5B8)) = v8;
-  *((int *) (((u8 *) arg0) + 0x5BC)) = v9;
-  *((int *) (base + 0x5C0)) = v10;
-  *((int *) (base + 0x5C4)) = v11;
-  mtx33_mult_vec((float *) (base + 0x598), (float *) (base + 0x420), t1);
-  *((float *) (base + 0x5BC)) = (*((float *) (base + 0x5BC))) + t1[0];
-  *((float *) (base + 0x5C0)) = (*((float *) (base + 0x5C0))) + t1[1];
-  *((float *) (base + 0x5C4)) = (*((float *) (((u8 *) arg0) + 0x5C4))) + t1[2];
+
+  *(struct Mtx34 *)(base + 0x598) = *srcp;
+  mtx33_mult_vec((float *)(base + 0x598), (float *)(base + 0x420), t1);
+  *(float *)(base + 0x5BC) += t1[0];
+  *(float *)(base + 0x5C0) += t1[1];
+  *(float *)(base + 0x5C4) += t1[2];
+
   zero = lbl_80563A04;
   pi = lbl_80563A1C;
-  for (i = 0; i < 4; i++)
-  {
-    float s = *p2;
-    *((float *) (sca + 0x5C8)) = s;
-    r30 = ((i == 0) || (i == 2)) ? (1) : (0);
-    ibuf[0] = srcp[0];
-    ibuf[1] = srcp[1];
-    ibuf[2] = srcp[2];
-    ibuf[3] = srcp[3];
-    ibuf[4] = srcp[4];
-    ibuf[5] = srcp[5];
-    ibuf[6] = srcp[6];
-    ibuf[7] = srcp[7];
-    ibuf[8] = srcp[8];
-    ibuf[9] = srcp[9];
-    ibuf[10] = srcp[10];
-    ibuf[11 & 0xFFFF] = srcp[11];
-    mtx33_mult_vec(buf, (float *) (vecp + 0x42C), res);
-    buf[9] = (buf[9] + res[0]) + (s * buf[3]);
-    buf[10] = (res[1] + buf[10]) + (((0, buf[4])) * s);
-    buf[11] = (float) ((buf[11] + ((0, res[2]))) + (buf[5] * s));
-    if (r30 == 0)
-    {
+
+  for (i = 0; i < 4; i++) {
+    *(float *)(sca + 0x5C8) = *p2;
+    r30 = (i == 0 || i == 2);
+    buf = *srcp;
+    mtx33_mult_vec((float *)&buf, (float *)(vecp + 0x42C), res);
+    buf.m[2][1] = (buf.m[2][1] + res[0]) + (buf.m[0][3] * (*p2));
+    buf.m[2][2] = (buf.m[2][2] + res[1]) + (buf.m[1][0] * (*p2));
+    buf.m[2][3] = (buf.m[2][3] + res[2]) + (buf.m[1][1] * (*p2));
+    if (r30 == 0) {
       pin2[0] = zero;
       pin2[1] = pi;
       pin2[2] = zero;
       fn_80015A20(rot1, pin2);
-      fn_80015B20(buf, rot1, buf);
+      fn_80015B20(&buf, rot1, &buf);
     }
-    if (r30 != 0)
-    {
-      pin1[0] = (*p3) * lbl_80563A14;
-    }
-    else
-      if (outp)
-    {
-      pin1[0] = lbl_80563A10 * (*p3);
-    }
-    else
-    {
-      pin1[0] = lbl_80563A10 * (*p3);
-    }
+    pin1[0] = (*p3) * (r30 ? lbl_80563A14 : lbl_80563A10);
     pin1[1] = zero;
     pin1[2] = zero;
     fn_80015A20(rot2, pin1);
-    fn_80015B20(buf, rot2, buf);
-    *((int *) (outp + 0x5D8)) = ibuf[0];
-    *((int *) (outp + 0x5DC)) = ibuf[1];
-    *((int *) (outp + 0x5E0)) = ibuf[2];
-    *((int *) (outp + 0x5E4)) = ibuf[3];
-    *((int *) (outp + 0x5E8)) = ibuf[4];
-    *((int *) (outp + 0x5EC)) = ibuf[5];
-    *((int *) (outp + 0x5F0)) = ibuf[6];
-    *((int *) (outp + 0x5F4)) = ibuf[7];
-    *((int *) (outp - (-0x5F8))) = ibuf[8];
-    *((int *) (outp + 0x5FC)) = ibuf[9];
-    *((int *) (outp + 0x600)) = ibuf[10];
-    *((int *) (outp + 0x604)) = ibuf[11];
-    p2 += 1;
+    fn_80015B20(&buf, rot2, &buf);
+    *(struct Mtx34 *)(outp + 0x5D8) = buf;
+    p2++;
     sca += 4;
     vecp += 0xC;
-    p3 += 1;
+    p3++;
     outp += 0x30;
   }
-
 }
 #pragma opt_lifetimes off
 void UpdateMenuPreviewDrawState(void *arg0) {
