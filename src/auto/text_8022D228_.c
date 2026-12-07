@@ -227,27 +227,17 @@ int fn_8022D97C(int *basePtr, int index) {
 #pragma scheduling on
 void fn_8022D98C(void *arg0, int arg1, float arg2, float arg3, float arg4, float arg5, float arg6) {
     float value = arg4;
-    volatile int *count = (volatile int *)((char *)arg0 + 0x1C);
-    int n;
     *(int *)((char *)arg0 + 0x18) = arg1;
     *(void **)arg0 = lbl_803401A0;
     *(float *)((char *)arg0 + 4) = arg2;
     *(float *)((char *)arg0 + 8) = arg3;
     *(float *)((char *)arg0 + 0xC) = arg5;
     *(float *)((char *)arg0 + 0x10) = arg6;
-    *count = 0;
-    do {
-        float frac;
-        n = *count;
-        value *= lbl_805635C0;
-        *count = n + 1;
-        frac = value - (float)(int)value;
-        if ((frac > lbl_805635C4) == 0)
-            break;
-        if (*count < 4)
-            continue;
-        break;
-    } while (1);
+    *(int *)((char *)arg0 + 0x1C) = 0;
+    while (value - (float)(int)value > 0.001f && *(int *)((char *)arg0 + 0x1C) < 4) {
+        value *= 10.0f;
+        (*(int *)((char *)arg0 + 0x1C))++;
+    }
     *(float *)((char *)arg0 + 0x14) = arg4 / (arg3 - arg2);
 }
 int fn_8022DA34(int object, int deleteFlag) {
