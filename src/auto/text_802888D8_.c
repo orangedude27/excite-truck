@@ -871,56 +871,55 @@ void fn_802898CC(void *self, int arg0, int arg1, int arg2) {
     extern int getNoteTrack(int);
     extern int getTrackNote(int, int);
     extern float lbl_805642FC;
-    struct F { float v; };
     float sp14[3];
     float sp8[3];
     float *vec;
     float *mat;
-    struct F nv6, nv7, nv8, nw6, nw7, nw8;
+    float nv6, nv7, nv8, nw6, nw7, nw8;
 
     vec = (float *)GetCarSnapshot(arg1);
     mat = (float *)getTrackNote(getNoteTrack(arg1), arg2);
     if (sp14 == (float *)((char *)mat + 0x24)) {
-        float m3 = vec[3];
-        float x = mat[9];
-        float m0 = vec[0];
-        float y = mat[10];
-        float m4 = vec[4];
-        float m1 = vec[1];
-        float z = mat[11];
-        float m6 = vec[6];
-        float m7 = vec[7];
-        float m2, m5, m8;
+        float m3, x, m0, y, m4, m1, z, m6, m7, m2, m5, m8;
+        m3 = vec[3];
+        y = mat[10];
+        m4 = vec[4];
         m5 = vec[5];
+        m0 = vec[0];
+        x = mat[9];
+        m1 = vec[1];
         m2 = vec[2];
+        m6 = vec[6];
+        z = mat[11];
+        m7 = vec[7];
         m8 = vec[8];
         sp14[0] = (z * m6) + ((x * m0) + (y * m3));
         sp14[1] = (z * m7) + ((x * m1) + (y * m4));
         sp14[2] = (z * m8) + ((x * m2) + (y * m5));
     } else {
-        nv6.v = vec[6];
+        nv6 = vec[6];
         {
             float m6, m0, m3;
             m3 = vec[3];
             m0 = vec[0];
-            m6 = nv6.v;
+            m6 = nv6;
             sp14[0] = (mat[11] * m6) + ((mat[9] * m0) + (mat[10] * m3));
         }
-        nv7.v = vec[7];
+        nv7 = vec[7];
         {
             float m7, m1, m4;
             m4 = vec[4];
             m1 = vec[1];
-            m7 = nv7.v;
+            m7 = nv7;
             sp14[1] = (mat[11] * m7) + ((mat[9] * m1) + (mat[10] * m4));
             if (1) {}
         }
-        nv8.v = vec[8];
+        nv8 = vec[8];
         {
             float m8, m2, m5;
             m5 = vec[5];
             m2 = vec[2];
-            m8 = nv8.v;
+            m8 = nv8;
             sp14[2] = (mat[11] * m8) + ((mat[9] * m2) + (mat[10] * m5));
         }
     }
@@ -928,46 +927,46 @@ void fn_802898CC(void *self, int arg0, int arg1, int arg2) {
     sp14[1] = sp14[1] + vec[10];
     sp14[2] = sp14[2] + vec[11];
     if (sp8 == (float *)((char *)mat + 0xC)) {
-        float m3 = vec[3];
-        float x = mat[3];
-        float m0 = vec[0];
-        float y = mat[4];
-        float m4 = vec[4];
-        float m1 = vec[1];
-        float z = mat[5];
-        float m6 = vec[6];
-        float m7 = vec[7];
-        float m2, m5, m8;
+        float m3, x, m0, y, m4, m1, z, m6, m7, m2, m5, m8;
+        m3 = vec[3];
+        y = mat[4];
+        m4 = vec[4];
         m5 = vec[5];
+        m0 = vec[0];
+        x = mat[3];
+        m1 = vec[1];
         m2 = vec[2];
+        m6 = vec[6];
+        z = mat[5];
+        m7 = vec[7];
         m8 = vec[8];
         sp8[0] = (z * m6) + ((x * m0) + (y * m3));
         sp8[1] = (z * m7) + ((x * m1) + (y * m4));
         sp8[2] = (z * m8) + ((x * m2) + (y * m5));
     } else {
-        nw6.v = vec[6];
+        nw6 = vec[6];
         {
             float m6, m0, m3;
             m3 = vec[3];
             m0 = vec[0];
-            m6 = nw6.v;
+            m6 = nw6;
             sp8[0] = (mat[5] * m6) + ((mat[3] * m0) + (mat[4] * m3));
         }
-        nw7.v = vec[7];
+        nw7 = vec[7];
         {
             float m7, m1, m4;
             m4 = vec[4];
             m1 = vec[1];
-            m7 = nw7.v;
+            m7 = nw7;
             sp8[1] = (mat[5] * m7) + ((mat[3] * m1) + (mat[4] * m4));
             if (1) {}
         }
-        nw8.v = vec[8];
+        nw8 = vec[8];
         {
             float m8, m2, m5;
             m5 = vec[5];
             m2 = vec[2];
-            m8 = nw8.v;
+            m8 = nw8;
             sp8[2] = (mat[5] * m8) + ((mat[3] * m2) + (mat[4] * m5));
         }
     }
