@@ -35,12 +35,13 @@ public:
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual f32 v18(s32); virtual void v19();
-    virtual void v20(); virtual s32 v21(); virtual void v22(); virtual void v23();
+        virtual void v16(); virtual void v17(); virtual f32 v18(s32); virtual void v19();
+    virtual f32 v20(s32); virtual s32 v21(); virtual void v22(); virtual s32 v23();
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(f32*);
+    virtual void v32(); virtual void v33(f32*); virtual void v34(); virtual void v35(f32*);
 };
+
 extern "C" f32 lbl_80561760;
 extern "C" s32 lbl_8055A058[1];
 extern "C" f32 lbl_8056179C;
@@ -2073,7 +2074,7 @@ extern "C" f32 fn_80159C34(Fn80159C34Obj* arg0, const void* arg1) {
  if (arg0->v37() != 0) { n = *(s32*)((u8*)arg0 + 0xc); s32 cur = arg0->v21(); if (cur == n - 1) done = 1; }
  if ((f32)__fabs(arg0->m254) <= lbl_80558DC4[0] || done) {
   if (arg0->m264 > 0) { f32 temp = arg0->m25c * arg0->v18(arg0->v21()); arg0->v33(&temp); arg0->v31(); f32 full = lbl_80561750; arg0->m264 = 0; arg0->m25c = full; result = temp; }
-  if (!done && arg0->m260 > 0) { if (arg0->m258 != 0) fn_801CB6E4((void*)arg0->m258, *(s32*)((u8*)arg0 + 4)); arg0->m260 = 0; }
+  if (!done) { if (arg0->m260 > 0) { s32 res = arg0->m258; if (res != 0) fn_801CB6E4((void*)res, *(s32*)((u8*)arg0 + 4)); arg0->m260 = 0; } }
  } else if (arg0->m264 > 0) arg0->v32();
  return result;
 }
