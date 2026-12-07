@@ -640,6 +640,8 @@ int UIStyle_getTextOffsetX(int unused, const char *text)
     return *maxWidth;
 }
 #pragma pop
+#ifndef UI_STYLE_TYPES_MOVED_UP
+#define UI_STYLE_TYPES_MOVED_UP
 /* One of the 0x100 UI text styles of lbl_80490968, read from styles.val;
  * fn_8022CA2C(index) is the address of one.  Only the fields the text
  * measuring code uses are named here. */
@@ -674,6 +676,7 @@ struct UIStyle {
 
 #define UI_FONT_SIZE_MIN lbl_80563588 /* 1.0f: under it the font's own height is used */
 #define UI_HALF          lbl_80563598 /* 0.5f */
+#endif
 
 #pragma push
 #pragma processor 750
