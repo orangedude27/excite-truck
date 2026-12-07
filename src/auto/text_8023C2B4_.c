@@ -111,7 +111,7 @@ extern s32 fn_8023C3CC(void);
 extern void runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
 #pragma push
 #pragma use_lmw_stmw off
-/* Build the settings-adjust menu (five adjustment rows plus two action rows), append the saved adjustment values to the descriptor header with a pointer to the menu, and run the descriptor UI flow. */ void runSettingsAdjustMenu(void) {
+/* Settings sub-menu: build the descriptor list with the four adjustment entries (-10/+10, -1/+1) and the two buttons (apply, hide), then run the UI flow over it. */ /* Build the settings-adjust menu (five adjustment rows plus two action rows), append the saved adjustment values to the descriptor header with a pointer to the menu, and run the descriptor UI flow. */ void runSettingsAdjustMenu(void) {
     struct Header {
         s32 v[5];
     };
