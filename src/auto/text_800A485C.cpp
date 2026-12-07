@@ -2184,17 +2184,17 @@ extern "C" s32 fn_800A76A0(void *object) {
 }
 
 #pragma push
-#pragma optimization_level 3
+#pragma opt_propagation off
 extern "C" void fn_800A76B4(void *arg0, s32 arg1) {
     u16 index;
 
     for (index = 0; index < 0x1A; index++) {
         u8 *entry = (u8 *)resourceManagerState + index * 0x28;
-        u8 *flagsAddr = entry + 0x61C;
-        s32 flags = *(s32 *)flagsAddr;
+        s32 flags = *(s32 *)(entry + 0x61C);
+        s32 *flagsAddr = (s32 *)(entry + 0x61C);
 
         if ((flags & 1) != 0 && *(void **)(entry + 0x620) == arg0) {
-            *(s32 *)flagsAddr = flags | 2;
+            *flagsAddr = flags | 2;
             if (arg1 == 0 && *(void (**)(void))(entry + 0x640) != 0) {
                 (*(void (**)(void))(entry + 0x640))();
             } else if (*(void (**)(void))(entry + 0x63C) != 0) {
@@ -3995,7 +3995,7 @@ extern "C" void VFiPFENT_loadEntryNumericFieldsFromBuf(u8 *p_ent, u8 *p_buf) {
 extern "C" s32 VFiPFENT_LoadLFNEntryFieldsFromBuf(void *arg0, void *arg1) {
     extern s32 byteSwapPairs(u16 *, s32);
     u8 *dst = (u8 *)arg0;
-    const u8 *src = (const u8 *)arg1;
+    u8 *src = (u8 *)arg1;
     u32 raw = src[0];
     u32 count = raw & 0xFFFFFFBF;
     u32 tag = src[0xD];
@@ -4026,9 +4026,9 @@ extern "C" s32 VFiPFENT_LoadLFNEntryFieldsFromBuf(void *arg0, void *arg1) {
     dst[0x20B] = index;
     dst[0x20C] = tag;
     entry = dst + ((u8)index - 1) * 0x1A;
-    VFipf_memcpy(entry, (void *)(src + 1), 0xA);
-    VFipf_memcpy(entry + 0xA, (void *)(src + 0xE), 0xC);
-    VFipf_memcpy(entry + 0x16, (void *)(src + 0x1C), 4);
+    VFipf_memcpy(entry, src + 1, 0xA);
+    VFipf_memcpy(entry + 0xA, src + 0xE, 0xC);
+    VFipf_memcpy(entry + 0x16, src + 0x1C, 4);
     byteSwapPairs((u16 *)entry, 0xA);
     byteSwapPairs((u16 *)(entry + 0xA), 0xC);
     byteSwapPairs((u16 *)(entry + 0x16), 4);
@@ -5117,8 +5117,8 @@ extern "C" s32 readVolumeData(void *, u8 *, u32, u32, u32, u32 *, s32);
 #pragma push
 #pragma processor 750
 extern "C" s32 fn_800AC1B4(void *arg0, s32 arg1) {
-    u32 one = 1;
     u32 sp8;
+    u32 one = 1;
     s32 var_r31;
     register s32 temp_r30;
     s32 temp_r3;
@@ -5131,7 +5131,7 @@ extern "C" s32 fn_800AC1B4(void *arg0, s32 arg1) {
     temp_r7 = *(u8 *)((u8 *)temp_r5 + 0x20) - 5;
     *(s32 *)arg0 = arg1;
     *(u8 *)((u8 *)arg0 + 0x6C) = temp_r7;
-    *(u16 *)((u8 *)arg0 + 0x4A) = (one << temp_r7) - 1;
+    *(u16 *)((u8 *)arg0 + 0x4A) = (one << *(u8 *)((u8 *)arg0 + 0x6C)) - 1;
     *(s32 *)((u8 *)arg0 + 0x40) = -1;
     temp_r3 = ((s32 (*)(void *, s32))VFiPFENT_ITER_seek)(arg0, 0);
     var_r31 = temp_r3;
@@ -26636,29 +26636,62 @@ extern "C" s32 fn_800A485C(s32 c) {
 }
 
 #pragma optimize_for_size on
-void* VFipf_memcpy(void* dst, void* src, u32 length) {
-    s8* d;
-    const s8* s;
-    u32* ld;
-    const u32* ls;
-
-    ld = (u32*)dst;
-    ls = (const u32*)src;
-    if (((u32)ld & 3) == 0 && ((u32)ls & 3) == 0) {
-        while (length > 3) {
-            *ld++ = *ls++;
-            length -= 4;
-        }
+void VFipf_memcpy(void *dstArg, const void *srcArg, u32 size) {
+    u8 *out;
+    const u8 *in = (const u8 *)srcArg;
+    u32 blocks;
+    u32 words;
+    s32 byteAdjustment;
+    u32 value;
+    if (((u32)dstArg & 3) != 0)
+        goto copy_bytes;
+    out = (u8 *)dstArg;
+    if (((u32)srcArg & 3) != 0)
+        goto copy_bytes;
+    words = size >> 2;
+    if (size <= 3)
+        goto copy_bytes;
+    blocks = words >> 3;
+    byteAdjustment = -(s32)(words << 2);
+    for (; blocks != 0; blocks--) {
+        value = *(u32 *)(in + 0x00); *(u32 *)(out + 0x00) = value;
+        value = *(u32 *)(in + 0x04); *(u32 *)(out + 0x04) = value;
+        value = *(u32 *)(in + 0x08); *(u32 *)(out + 0x08) = value;
+        value = *(u32 *)(in + 0x0C); *(u32 *)(out + 0x0C) = value;
+        value = *(u32 *)(in + 0x10); *(u32 *)(out + 0x10) = value;
+        value = *(u32 *)(in + 0x14); *(u32 *)(out + 0x14) = value;
+        value = *(u32 *)(in + 0x18); *(u32 *)(out + 0x18) = value;
+        value = *(u32 *)(in + 0x1C);
+        in += 0x20;
+        *(u32 *)(out + 0x1C) = value;
+        out += 0x20;
     }
-
-    d = (s8*)ld;
-    s = (const s8*)ls;
-    while (length != 0) {
-        *d++ = *s++;
-        length--;
+    words &= 7;
+    for (; words != 0; words--) {
+        value = *(u32 *)in;
+        in += 4;
+        *(u32 *)out = value;
+        out += 4;
     }
-
-    return dst;
+    size += byteAdjustment;
+    if (size == 0)
+        return;
+copy_bytes:
+    blocks = size >> 3;
+    for (; blocks != 0; blocks--) {
+        out[0] = in[0]; out[1] = in[1];
+        out[2] = in[2]; out[3] = in[3];
+        out[4] = in[4]; out[5] = in[5];
+        out[6] = in[6]; out[7] = in[7];
+        in += 8;
+        out += 8;
+    }
+    blocks = size & 7;
+    if (blocks == 0)
+        return;
+    for (; blocks != 0; blocks--) {
+        *out++ = *in++;
+    }
 }
 #pragma optimize_for_size reset
 
