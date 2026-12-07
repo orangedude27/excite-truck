@@ -530,444 +530,523 @@ extern "C" f32 __fabsf(f32);
 extern "C" void **fn_801B83A0();
 #pragma dont_inline on
 #pragma scheduling invalid_target
-extern "C" void fn_80199894(void *arg0, void *arg1, void *arg2_raw, void *arg3_raw, s32 arg4_raw, s32 arg5_raw, f32 farg0, f32 farg1, f32 farg2) {
-    f32 stackStorage[80];
-    f32 *sp = stackStorage;
-    void *temp_r31;
-    void *temp_r30;
-    void *temp_r29;
-    volatile f32 underflow;
-    void *temp_r28;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f0_4;
-    volatile f32 temp_f0_5;
-    f32 temp_f0_6;
-    f32 temp_f0_7;
-    f32 temp_f10;
-    f32 temp_f1;
-    f32 temp_f1_2;
-    f32 temp_f1_3;
-    f32 temp_f1_4;
-    f32 temp_f1_5;
-    f32 temp_f1_6;
-    f32 temp_f1_7;
-    volatile f32 temp_f27;
-    f32 temp_f27_2;
-    f32 temp_f27_3;
-    f32 temp_f28;
-    f32 temp_f2;
-    f32 temp_f2_10;
-    f32 temp_f2_11;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    f32 temp_f2_4;
-    f32 temp_f2_5;
-    f32 temp_f2_6;
-    f32 temp_f2_7;
-    f32 temp_f2_8;
-    f32 temp_f2_9;
-    f32 temp_f31;
-    f32 temp_f31_2;
-    f32 temp_f3;
-    f32 temp_f3_2;
-    f32 temp_f3_3;
-    f32 temp_f3_4;
-    f32 temp_f3_5;
-    f32 temp_f3_6;
-    f32 temp_f4;
-    f32 temp_f4_2;
-    f32 temp_f4_3;
-    f32 temp_f4_4;
-    f32 temp_f5;
-    volatile f32 temp_f5_2;
-    f32 temp_f7;
-    f32 temp_f7_2;
-    volatile f32 temp_f8;
-    f32 temp_f8_2;
-    f32 temp_f9;
-    f32 temp_f9_2;
-    f32 var_f1;
-    f32 var_f1_2;
-    f32 var_f28;
-    f32 var_f29;
-    f32 var_f2;
-    f32 var_f30;
-    f32 var_f3;
-    f32 var_f4;
-    f32 var_f5;
-    s32 temp_cr0_eq;
-    s32 temp_cr0_eq_2;
-    s32 temp_cr0_gt;
-    s32 temp_r27;
-    s32 temp_r26;
-    s32 temp_r27_2;
-    s32 temp_r30_2;
-    s32 temp_r3_2;
-    s32 temp_r4;
-    s32 temp_r4_2;
-    s32 var_r0;
-    s32 var_r0_2;
-    s32 var_r4;
-    void **temp_r3;
+extern "C" void fn_80199894(void *arg0, void *arg1, void *arg2_raw, void *arg3_raw, s32 arg4_raw, s32 arg5_raw, f32 farg0, f32 farg1, f32 farg2)
+{
+  f32 stackStorage[80];
+  f32 *sp = stackStorage;
+  void *temp_r31;
+  void *temp_r30;
+  void *temp_r29;
+  void *temp_r28;
+  f32 temp_f0;
+  f32 temp_f0_2;
+  f32 temp_f0_3;
+  f32 temp_f0_4;
+  volatile f32 temp_f0_5;
+  f32 temp_f0_6;
+  f32 temp_f0_7;
+  f32 temp_f10;
+  f32 temp_f1;
+  f32 temp_f1_2;
+  f32 temp_f1_3;
+  f32 temp_f1_4;
+  f32 temp_f1_5;
+  f32 temp_f1_6;
+  f32 temp_f1_7;
+  volatile f32 temp_f27;
+  f32 temp_f27_2;
+  f32 temp_f27_3;
+  f32 temp_f28;
+  f32 temp_f2;
+  f32 temp_f2_10;
+  f32 temp_f2_11;
+  f32 temp_f2_2;
+  f32 temp_f2_3;
+  f32 temp_f2_4;
+  f32 temp_f2_5;
+  f32 temp_f2_6;
+  f32 temp_f2_7;
+  f32 temp_f2_8;
+  f32 temp_f2_9;
+  f32 temp_f31;
+  f32 temp_f31_2;
+  f32 temp_f3;
+  f32 temp_f3_2;
+  f32 temp_f3_3;
+  f32 temp_f3_4;
+  f32 temp_f3_5;
+  f32 temp_f3_6;
+  f32 temp_f4;
+  f32 temp_f4_2;
+  f32 temp_f4_3;
+  f32 temp_f4_4;
+  f32 var_f29;
+  f32 var_f30;
+  f32 temp_f5;
+  volatile f32 temp_f5_2;
+  f32 temp_f7;
+  f32 temp_f7_2;
+  volatile f32 temp_f8;
+  f32 temp_f8_2;
+  f32 temp_f9;
+  f32 temp_f9_2;
+  f32 var_f1;
+  f32 var_f1_2;
+  f32 var_f28;
+  f32 var_f2;
+  f32 var_f3;
+  f32 var_f4;
+  f32 var_f5;
+  s32 temp_cr0_eq;
+  s32 temp_cr0_gt;
+  s32 temp_r27;
+  s32 temp_r26;
+  s32 temp_r27_2;
+  s32 temp_r30_2;
+  s32 temp_r4;
+  s32 temp_r4_2;
+  s32 var_r0;
+  s32 var_r0_2;
+  s32 var_r4;
+  void **temp_r3;
+  temp_r26 = *((s32 *) (((u8 *) arg1) + 0x20));
+  temp_r27 = *((s32 *) (((u8 *) arg0) + 0x20));
+  temp_r31 = *((void **) (((u8 *) arg0) + 0xC));
+  temp_r30 = *((void **) (((u8 *) arg1) + 0xC));
+  temp_r29 = *((void **) (((u8 *) arg0) + 4));
+  temp_r28 = *((void **) (((u8 *) arg1) + 4));
+  if (temp_r26 == 0x3EA)
+  {
+    fn_80199870(temp_r29);
+    return;
+  }
+  if (temp_r26 >= 0x3E8)
+  {
+    if (temp_r29 != NULL)
+    {
+      temp_r4 = *((s32 *) (((u8 *) temp_r29) + 0x10));
+      switch (temp_r4)
+      {
+        default:
+          var_r0 = 0;
+          break;
+        case 0x4E434152:
 
-    temp_r26 = (*(s32 *)((u8 *)(arg1) + (0x20)));
-    temp_r27 = (*(s32 *)((u8 *)(arg0) + (0x20)));
-    temp_r31 = (*(void **)((u8 *)(arg0) + (0xC)));
-    temp_r30 = (*(void **)((u8 *)(arg1) + (0xC)));
-    temp_r29 = (*(void **)((u8 *)(arg0) + (4)));
-    temp_r28 = (*(void **)((u8 *)(arg1) + (4)));
-    if (temp_r26 == 0x3EA) {
-        fn_80199870(temp_r29);
-        return;
-    }
-    if (temp_r26 >= 0x3E8) {
-        if (temp_r29 != NULL) {
-            temp_r4 = (*(s32 *)((u8 *)temp_r29 + 0x10));
-            switch (temp_r4) {
-            case 0x4E434152:
-            case 0x43415220:
-            case 0x41434152:
-            case 0x50434152:
-                var_r0 = 1;
-                break;
-            default:
-                var_r0 = 0;
-                break;
-            }
-            if (var_r0 != 0) {
-                ((Fn80199894GlobalVTab *)fn_801B83A0())->Call(temp_r29, temp_r26, arg1);
-            }
-        }
-    }
-    if ((temp_r26 >= 0x3E8) || (temp_r27 >= 0x3E8)) {
-        sp[1] = lbl_805622D0;
-        sp[2] = lbl_805622D0;
-        sp[3] = lbl_805622D0;
-        ((Fn80199894VTab1C *)arg0)->Call((f32 *)&sp[1], ((f32 *)arg2_raw), temp_r26, temp_r28);
-        sp[7] = lbl_805622D0;
-        sp[8] = lbl_805622D0;
-        sp[9] = lbl_805622D0;
-        ((Fn80199894VTab1C *)arg1)->Call((f32 *)&sp[7], ((f32 *)arg2_raw), temp_r27, temp_r29);
-        sp[4] = lbl_805622D0;
-        sp[5] = lbl_805622D0;
-        sp[6] = lbl_805622D0;
-        ((Fn80199894VTab20 *)arg1)->Call(arg0, (f32 *)&sp[4], ((f32 *)arg2_raw), temp_r26, ((f32 *)arg2_raw), temp_r29, lbl_805622D4);
-        sp[1] = lbl_805622D0;
-        sp[2] = lbl_805622D0;
-        sp[3] = lbl_805622D0;
-        ((Fn80199894VTab20 *)arg0)->Call(arg1, (f32 *)&sp[1], ((f32 *)arg2_raw), temp_r27, ((f32 *)arg2_raw), temp_r28, lbl_805622D4);
-        return;
-    }
-    temp_f2 = (*(f32 *)((u8 *)(((f32 *)arg2_raw)) + (0)));
-    temp_f1 = (*(f32 *)((u8 *)(((f32 *)arg2_raw)) + (4)));
-    temp_f0 = (*(f32 *)((u8 *)(((f32 *)arg2_raw)) + (8)));
-    sp[76] = temp_f2;
-    sp[77] = temp_f1;
-    sp[78] = temp_f0;
-    sp[73] = temp_f2;
-    sp[74] = temp_f1;
-    sp[75] = temp_f0;
-    if ((temp_r29 != NULL) && (temp_r28 != NULL)) {
-        var_f3 = lbl_805622EC;
-        temp_f0_2 = (*(f32 *)((u8 *)((*(void **)((u8 *)(arg0) + (0xC)))) + (0x28))) - temp_f1;
-        if (var_f3 < temp_f0_2) {
-            var_f3 = temp_f0_2;
-        }
-        if (var_f3 > lbl_805622F0) {
-            var_f3 = lbl_805622F0;
-        }
-        var_f4 = lbl_805622EC;
-        temp_f0_3 = (*(f32 *)((u8 *)((*(void **)((u8 *)(arg1) + (0xC)))) + (0x28))) - (*(f32 *)((u8 *)(((f32 *)arg2_raw)) + (4)));
-        if (var_f4 < temp_f0_3) {
-            var_f4 = temp_f0_3;
-        }
-        if (var_f4 > lbl_805622F0) {
-            var_f4 = lbl_805622F0;
-        }
-        temp_f2_2 = (*(f32 *)((u8 *)(((f32 *)arg2_raw)) + (4)));
-        sp[77] = temp_f2_2 + (lbl_805622F4 * var_f3);
-        sp[74] = temp_f2_2 + (lbl_805622F4 * var_f4);
-    }
-    if (temp_r29 != NULL) {
-        fn_8017B6D4((s32)temp_r29, (Vec*)(f32 *)&sp[67], (s32)((f32 *)arg2_raw));
-    } else {
-        sp[67] = lbl_805622D0;
-        sp[68] = lbl_805622D0;
-        sp[69] = lbl_805622D0;
-    }
-    if (temp_r28 != NULL) {
-        fn_8017B6D4((s32)temp_r28, (Vec*)(f32 *)&sp[64], (s32)((f32 *)arg2_raw));
-    } else {
-        sp[64] = lbl_805622D0;
-        sp[65] = lbl_805622D0;
-        sp[66] = lbl_805622D0;
-    }
-    temp_f4 = sp[67] - sp[64];
-    temp_f2_3 = sp[68] - sp[65];
-    sp[61] = temp_f4;
-    sp[62] = temp_f2_3;
-    sp[63] = sp[69] - sp[66];
-    temp_f1_2 = PSVECDotProduct((const Vec*)(f32 *)&sp[61], (const Vec*)((f32 *)arg3_raw));
-    temp_f0_4 = (*(f32 *)((u8 *)(arg1) + (0x10)));
-    temp_f31 = temp_f1_2;
-    var_f2 = (*(f32 *)((u8 *)(arg0) + (0x10)));
-    if (var_f2 > temp_f0_4) {
+        case 0x43415220:
 
-    } else {
-        var_f2 = temp_f0_4;
-    }
-    if (temp_f1_2 > lbl_805622D0) {
-        var_f2 *= lbl_805622F8;
-    }
-    var_f1 = farg0 * var_f2;
-    if (var_f1 > lbl_805622FC) {
-        var_f1 = lbl_805622FC;
-    }
-    temp_f5 = lbl_805622E8 * var_f1;
-    temp_f4_2 = (*(f32 *)((u8 *)(((f32 *)arg3_raw)) + (0))) * temp_f5;
-    temp_f3 = (*(f32 *)((u8 *)(((f32 *)arg3_raw)) + (4))) * temp_f5;
-    sp[58] = lbl_805622D0;
-    temp_f2_4 = (*(f32 *)((u8 *)(((f32 *)arg3_raw)) + (8))) * temp_f5;
-    sp[70] = temp_f4_2;
-    sp[71] = temp_f3;
-    sp[72] = temp_f2_4;
-    sp[59] = lbl_805622D0;
-    sp[60] = lbl_805622D0;
-    computeContactSlip((Vec*)(f32 *)&sp[58], (s32)((f32 *)arg2_raw), (Vec*)((f32 *)arg3_raw), arg0, arg1, var_f1);
-    sp[71] += sp[59];
-    temp_f3_2 = (*(f32 *)((u8 *)(((f32 *)arg2_raw)) + (0)));
-    sp[72] += sp[60];
-    temp_f2_5 = (*(f32 *)((u8 *)(((f32 *)arg2_raw)) + (4)));
-    sp[70] += sp[58];
-    temp_f1_3 = (*(f32 *)((u8 *)(((f32 *)arg2_raw)) + (8)));
-    sp[55] = temp_f3_2 - (*(f32 *)((u8 *)(temp_r31) + (0x24)));
-    sp[56] = temp_f2_5 - (*(f32 *)((u8 *)(temp_r31) + (0x28)));
-    sp[57] = temp_f1_3 - (*(f32 *)((u8 *)(temp_r31) + (0x2C)));
-    sp[52] = temp_f3_2 - (*(f32 *)((u8 *)(temp_r30) + (0x24)));
-    sp[53] = temp_f2_5 - (*(f32 *)((u8 *)(temp_r30) + (0x28)));
-    sp[54] = temp_f1_3 - (*(f32 *)((u8 *)(temp_r30) + (0x2C)));
-    if (temp_f31 < lbl_805622D0) {
-        PSVECCrossProduct((const Vec*)(f32 *)&sp[55], (const Vec*)((f32 *)arg3_raw), (Vec*)(f32 *)&sp[46]);
-        PSVECCrossProduct((const Vec*)(f32 *)&sp[52], (const Vec*)((f32 *)arg3_raw), (Vec*)(f32 *)&sp[43]);
-        if (temp_r29 != NULL) {
-            if ((f32 *)&sp[40] == (f32 *)&sp[46]) {
-                sp[40] = (sp[48] * (*(f32 *)((u8 *)(temp_r29) + (0x160)))) + ((sp[46] * (*(f32 *)((u8 *)(temp_r29) + (0x148)))) + (sp[47] * (*(f32 *)((u8 *)(temp_r29) + (0x154)))));
-                sp[41] = (sp[48] * (*(f32 *)((u8 *)(temp_r29) + (0x164)))) + ((sp[46] * (*(f32 *)((u8 *)(temp_r29) + (0x14C)))) + (sp[47] * (*(f32 *)((u8 *)(temp_r29) + (0x158)))));
-                sp[42] = (sp[48] * (*(f32 *)((u8 *)(temp_r29) + (0x168)))) + ((sp[46] * (*(f32 *)((u8 *)(temp_r29) + (0x150)))) + (sp[47] * (*(f32 *)((u8 *)(temp_r29) + (0x15C)))));
-            } else {
-                sp[40] = (sp[48] * (*(f32 *)((u8 *)(temp_r29) + (0x160)))) + ((sp[46] * (*(f32 *)((u8 *)(temp_r29) + (0x148)))) + (sp[47] * (*(f32 *)((u8 *)(temp_r29) + (0x154)))));
-                sp[41] = (sp[48] * (*(f32 *)((u8 *)(temp_r29) + (0x164)))) + ((sp[46] * (*(f32 *)((u8 *)(temp_r29) + (0x14C)))) + (sp[47] * (*(f32 *)((u8 *)(temp_r29) + (0x158)))));
-                sp[42] = (sp[48] * (*(f32 *)((u8 *)(temp_r29) + (0x168)))) + ((sp[46] * (*(f32 *)((u8 *)(temp_r29) + (0x150)))) + (sp[47] * (*(f32 *)((u8 *)(temp_r29) + (0x15C)))));
-            }
-        } else {
-            sp[40] = lbl_805622D0;
-            sp[41] = lbl_805622D0;
-            sp[42] = lbl_805622D0;
-        }
-        PSVECCrossProduct((const Vec*)(f32 *)&sp[40], (const Vec*)(f32 *)&sp[55], (Vec*)(f32 *)&sp[34]);
-        if (temp_r28 != NULL) {
-            if ((f32 *)&sp[37] == (f32 *)&sp[43]) {
-                sp[37] = (sp[45] * (*(f32 *)((u8 *)(temp_r28) + (0x160)))) + ((sp[43] * (*(f32 *)((u8 *)(temp_r28) + (0x148)))) + (sp[44] * (*(f32 *)((u8 *)(temp_r28) + (0x154)))));
-                sp[38] = (sp[45] * (*(f32 *)((u8 *)(temp_r28) + (0x164)))) + ((sp[43] * (*(f32 *)((u8 *)(temp_r28) + (0x14C)))) + (sp[44] * (*(f32 *)((u8 *)(temp_r28) + (0x158)))));
-                sp[39] = (sp[45] * (*(f32 *)((u8 *)(temp_r28) + (0x168)))) + ((sp[43] * (*(f32 *)((u8 *)(temp_r28) + (0x150)))) + (sp[44] * (*(f32 *)((u8 *)(temp_r28) + (0x15C)))));
-            } else {
-                sp[37] = (sp[45] * (*(f32 *)((u8 *)(temp_r28) + (0x160)))) + ((sp[43] * (*(f32 *)((u8 *)(temp_r28) + (0x148)))) + (sp[44] * (*(f32 *)((u8 *)(temp_r28) + (0x154)))));
-                sp[38] = (sp[45] * (*(f32 *)((u8 *)(temp_r28) + (0x164)))) + ((sp[43] * (*(f32 *)((u8 *)(temp_r28) + (0x14C)))) + (sp[44] * (*(f32 *)((u8 *)(temp_r28) + (0x158)))));
-                sp[39] = (sp[45] * (*(f32 *)((u8 *)(temp_r28) + (0x168)))) + ((sp[43] * (*(f32 *)((u8 *)(temp_r28) + (0x150)))) + (sp[44] * (*(f32 *)((u8 *)(temp_r28) + (0x15C)))));
-            }
-        } else {
-            sp[37] = lbl_805622D0;
-            sp[38] = lbl_805622D0;
-            sp[39] = lbl_805622D0;
-        }
-        PSVECCrossProduct((const Vec*)(f32 *)&sp[37], (const Vec*)(f32 *)&sp[52], (Vec*)(f32 *)&sp[31]);
-        sp[49] = sp[34] + sp[31];
-        sp[50] = sp[35] + sp[32];
-        sp[51] = sp[36] + sp[33];
-        if (temp_r29 != NULL) {
-            var_f30 = lbl_805622E0 / (*(f32 *)((u8 *)(temp_r29) + (0xD4)));
-        } else {
-            var_f30 = lbl_805622D0;
-        }
-        if (temp_r28 != NULL) {
-            var_f29 = lbl_805622E0 / (*(f32 *)((u8 *)(temp_r28) + (0xD4)));
-        } else {
-            var_f29 = lbl_805622D0;
-        }
-        var_f28 = lbl_805622D0;
-        if (-temp_f31 < lbl_80562304) {
-            var_f28 = lbl_80562300;
-        }
-        temp_f27 = PSVECDotProduct((const Vec*)((f32 *)arg3_raw), (const Vec*)(f32 *)&sp[49]);
-        temp_f0_5 = -temp_f31;
-        temp_f9 = (*(f32 *)((u8 *)(((f32 *)arg3_raw)) + (0)));
-        temp_f8 = (*(f32 *)((u8 *)(((f32 *)arg3_raw)) + (4)));
-        temp_f7 = (*(f32 *)((u8 *)(((f32 *)arg3_raw)) + (8)));
-        temp_f5_2 = temp_f9 * temp_f0_5;
-        temp_f10 = -(lbl_805622E0 + var_f28) * PSVECDotProduct((const Vec*)(f32 *)&sp[61], (const Vec*)((f32 *)arg3_raw));
-        temp_f2_6 = sp[62] + (temp_f8 * temp_f0_5);
-        temp_f31_2 = temp_f10 / (var_f30 + var_f29 + temp_f27);
-        temp_f9_2 = temp_f9 * temp_f31_2;
-        temp_f8_2 = temp_f8 * temp_f31_2;
-        temp_f7_2 = temp_f7 * temp_f31_2;
-        sp[28] = temp_f9_2;
-        temp_f4_3 = sp[61] + temp_f5_2;
-        sp[29] = temp_f8_2;
-        sp[30] = temp_f7_2;
-        temp_f3_3 = (*(f32 *)((u8 *)(arg0) + (0x14)));
-        temp_f1_4 = temp_f3_3 + (*(f32 *)((u8 *)(arg1) + (0x14)));
-        sp[25] = temp_f4_3;
-        sp[26] = temp_f2_6;
-        temp_f28 = lbl_805622E8 * temp_f1_4;
-        sp[27] = sp[63] + (temp_f7 * temp_f0_5);
-        var_f1_2 = PSVECMag((const Vec*)(f32 *)&sp[25]);
-        temp_cr0_gt = var_f1_2 > lbl_80562308;
-        if (temp_cr0_gt != 0) {
-            if (temp_cr0_gt != 0) {
+        case 0x41434152:
 
-            } else {
-                var_f1_2 = lbl_80562308;
-            }
-            temp_f3_4 = lbl_805622E0 / var_f1_2;
-            temp_f2_7 = sp[25] * temp_f3_4;
-            temp_f1_5 = sp[26] * temp_f3_4;
-            sp[25] = temp_f2_7;
-            sp[26] = temp_f1_5;
-            sp[27] *= temp_f3_4;
-            PSVECCrossProduct((const Vec*)(f32 *)&sp[55], (const Vec*)(f32 *)&sp[25], (Vec*)(f32 *)&sp[19]);
-            PSVECCrossProduct((const Vec*)(f32 *)&sp[52], (const Vec*)(f32 *)&sp[25], (Vec*)(f32 *)&sp[16]);
-            if (temp_r29 != NULL) {
-                if ((f32 *)&sp[13] == (f32 *)&sp[19]) {
-                    sp[13] = (sp[21] * (*(f32 *)((u8 *)(temp_r29) + (0x160)))) + ((sp[19] * (*(f32 *)((u8 *)(temp_r29) + (0x148)))) + (sp[20] * (*(f32 *)((u8 *)(temp_r29) + (0x154)))));
-                    sp[14] = (sp[21] * (*(f32 *)((u8 *)(temp_r29) + (0x164)))) + ((sp[19] * (*(f32 *)((u8 *)(temp_r29) + (0x14C)))) + (sp[20] * (*(f32 *)((u8 *)(temp_r29) + (0x158)))));
-                    sp[15] = (sp[21] * (*(f32 *)((u8 *)(temp_r29) + (0x168)))) + ((sp[19] * (*(f32 *)((u8 *)(temp_r29) + (0x150)))) + (sp[20] * (*(f32 *)((u8 *)(temp_r29) + (0x15C)))));
-                } else {
-                    sp[13] = (sp[21] * (*(f32 *)((u8 *)(temp_r29) + (0x160)))) + ((sp[19] * (*(f32 *)((u8 *)(temp_r29) + (0x148)))) + (sp[20] * (*(f32 *)((u8 *)(temp_r29) + (0x154)))));
-                    sp[14] = (sp[21] * (*(f32 *)((u8 *)(temp_r29) + (0x164)))) + ((sp[19] * (*(f32 *)((u8 *)(temp_r29) + (0x14C)))) + (sp[20] * (*(f32 *)((u8 *)(temp_r29) + (0x158)))));
-                    sp[15] = (sp[21] * (*(f32 *)((u8 *)(temp_r29) + (0x168)))) + ((sp[19] * (*(f32 *)((u8 *)(temp_r29) + (0x150)))) + (sp[20] * (*(f32 *)((u8 *)(temp_r29) + (0x15C)))));
-                }
-            } else {
-                sp[13] = lbl_805622D0;
-                sp[14] = lbl_805622D0;
-                sp[15] = lbl_805622D0;
-            }
-            PSVECCrossProduct((const Vec*)(f32 *)&sp[13], (const Vec*)(f32 *)&sp[55], (Vec*)(f32 *)&sp[7]);
-            if (temp_r28 != NULL) {
-                if ((f32 *)&sp[10] == (f32 *)&sp[16]) {
-                    sp[10] = (sp[18] * (*(f32 *)((u8 *)(temp_r28) + (0x160)))) + ((sp[16] * (*(f32 *)((u8 *)(temp_r28) + (0x148)))) + (sp[17] * (*(f32 *)((u8 *)(temp_r28) + (0x154)))));
-                    sp[11] = (sp[18] * (*(f32 *)((u8 *)(temp_r28) + (0x164)))) + ((sp[16] * (*(f32 *)((u8 *)(temp_r28) + (0x14C)))) + (sp[17] * (*(f32 *)((u8 *)(temp_r28) + (0x158)))));
-                    sp[12] = (sp[18] * (*(f32 *)((u8 *)(temp_r28) + (0x168)))) + ((sp[16] * (*(f32 *)((u8 *)(temp_r28) + (0x150)))) + (sp[17] * (*(f32 *)((u8 *)(temp_r28) + (0x15C)))));
-                } else {
-                    sp[10] = (sp[18] * (*(f32 *)((u8 *)(temp_r28) + (0x160)))) + ((sp[16] * (*(f32 *)((u8 *)(temp_r28) + (0x148)))) + (sp[17] * (*(f32 *)((u8 *)(temp_r28) + (0x154)))));
-                    sp[11] = (sp[18] * (*(f32 *)((u8 *)(temp_r28) + (0x164)))) + ((sp[16] * (*(f32 *)((u8 *)(temp_r28) + (0x14C)))) + (sp[17] * (*(f32 *)((u8 *)(temp_r28) + (0x158)))));
-                    sp[12] = (sp[18] * (*(f32 *)((u8 *)(temp_r28) + (0x168)))) + ((sp[16] * (*(f32 *)((u8 *)(temp_r28) + (0x150)))) + (sp[17] * (*(f32 *)((u8 *)(temp_r28) + (0x15C)))));
-                }
-            } else {
-                sp[10] = lbl_805622D0;
-                sp[11] = lbl_805622D0;
-                sp[12] = lbl_805622D0;
-            }
-            PSVECCrossProduct((const Vec*)(f32 *)&sp[10], (const Vec*)(f32 *)&sp[52], (Vec*)(f32 *)&sp[4]);
-            temp_f4_4 = sp[7] + sp[4];
-            temp_f2_8 = sp[8] + sp[5];
-            sp[22] = temp_f4_4;
-            sp[23] = temp_f2_8;
-            sp[24] = sp[9] + sp[6];
-            temp_f27_2 = PSVECDotProduct((const Vec*)(f32 *)&sp[25], (const Vec*)(f32 *)&sp[22]);
-            var_f5 = (lbl_805622DC * PSVECDotProduct((const Vec*)(f32 *)&sp[61], (const Vec*)(f32 *)&sp[25])) / (var_f30 + var_f29 + temp_f27_2);
-            temp_f0_6 = (f32) __fabsf(temp_f31_2 * temp_f28);
-            if (temp_f0_6 < var_f5) {
-                var_f5 = temp_f0_6;
-            }
-            temp_f0_7 = -temp_f0_6;
-            if (var_f5 > temp_f0_7) {
+        case 0x50434152:
+          var_r0 = 1;
+          break;
+      }
 
-            } else {
-                var_f5 = temp_f0_7;
-            }
-            sp[29] += sp[26] * var_f5;
-            sp[28] += sp[25] * var_f5;
-            sp[30] += sp[27] * var_f5;
-        }
-        temp_cr0_eq_2 = temp_r29 == NULL;
-        temp_f27_3 = lbl_805622E0;
-        if (temp_cr0_eq_2 == 0) {
-            if (temp_cr0_eq_2 == 0) {
-                temp_r4_2 = (*(s32 *)((u8 *)(temp_r29) + (0x10)));
-                if (temp_r4_2 != 0x4E434152) {
-                    if (temp_r4_2 < 0x4E434152) {
-                        if (temp_r4_2 != 0x43415220) {
-                            if (temp_r4_2 < 0x43415220) {
-                                if (temp_r4_2 != 0x41434152) {
-                                    goto block_98;
-                                }
-                                goto block_97;
-                            }
-                            goto block_98;
-                        }
-                        goto block_97;
-                    }
-                    if (temp_r4_2 != 0x50434152) {
-                        goto block_98;
-                    }
-                    goto block_97;
-                }
-block_97:
-                var_r0_2 = 1;
-            } else {
-block_98:
-                var_r0_2 = 0;
-            }
-            if ((var_r0_2 != 0) && ((u32) (temp_r26 - 0x73) <= 1U)) {
-                var_r4 = 1;
-                if (((s32) (*(u8 *)((u8 *)(temp_r29) + (0x25C8))) == 0) && !(((u32) 0 >> 0x1EU) & 1)) {
-                    var_r4 = 0;
-                }
-                if ((var_r4 != 0) || (temp_r26 == 0x74)) {
-                    ;
-                    if ((PSVECDotProduct((const Vec*)(f32 *)&sp[28], (const Vec*)(f32 *)&sp[28]) == lbl_8056230C) && ((*(f32 *)((u8 *)(temp_r29) + (0x25D4))) > lbl_80562310) && (((Fn80199894VTab30Getter *)arg1)->Get() != NULL)) {
-                        temp_f1_6 = fn_8018AE7C(temp_r29);
-                        temp_f3_5 = sp[28] * temp_f1_6;
-                        temp_f2_9 = sp[29] * temp_f1_6;
-                        sp[28] = temp_f3_5;
-                        sp[29] = temp_f2_9;
-                        sp[30] *= temp_f1_6;
-                        temp_r3 = ((Fn80199894VTab30With *)arg1)->Get(temp_f2_9, temp_f3_5);
-                        temp_r27_2 = ((Fn80199894TempVTab *)temp_r3)->Get();
-                        cutTreeOnHit(temp_r3, (*(s32 *)((u8 *)(temp_r29) + (0x1EC))));
-                        temp_r3_2 = ((Fn80199894TempVTab *)temp_r3)->Get();
-                        temp_r30_2 = temp_r3_2;
-                        if ((temp_r27_2 != 0) && (temp_r3_2 == 0)) {
-                            ((Fn80199894TempVTab *)temp_r3)->Set(temp_r27_2);
-                            fn_801A4A10((s32)(*(s32 *)((u8 *)(arg1) + (8))), (s32)((f32 *)arg2_raw), (s32)temp_r29);
-                            ((Fn80199894TempVTab *)temp_r3)->Set(temp_r30_2);
-                        }
-                    }
-                }
-            }
-        }
-        ((Fn80199894VTab20 *)arg0)->Call(arg1, (f32 *)&sp[28], (f32 *)&sp[76], (*(s32 *)((u8 *)(arg1) + (0x20))), ((f32 *)arg2_raw), temp_r28, temp_f27_3);
-        temp_f3_6 = sp[28] * lbl_805622DC;
-        temp_f2_10 = sp[29] * lbl_805622DC;
-        sp[28] = temp_f3_6;
-        sp[29] = temp_f2_10;
-        sp[30] *= lbl_805622DC;
-        ((Fn80199894VTab20Wide *)arg1)->Call(arg0, (f32 *)&sp[28], (f32 *)&sp[73], (*(s32 *)((u8 *)(arg0) + (0x20))), ((f32 *)arg2_raw), temp_r29, temp_f27_3, temp_f2_10, temp_f3_6, lbl_805622DC);
-        if (((void *)arg4_raw) != NULL) {
-            fn_801B34DC(((void *)arg4_raw), (s32)((void *)arg5_raw), (Vec*)((f32 *)arg2_raw), (Vec*)(f32 *)&sp[28], (Vec*)((f32 *)arg3_raw), (s32)(*(s32 *)((u8 *)(arg1) + (0x20))));
-        } else {
-            fn_801B34DC(arg0, (s32)arg1, (Vec*)((f32 *)arg2_raw), (Vec*)(f32 *)&sp[28], (Vec*)((f32 *)arg3_raw), (s32)(*(s32 *)((u8 *)(arg1) + (0x20))));
-        }
+      if (var_r0 != 0)
+      {
+        ((Fn80199894GlobalVTab *) fn_801B83A0())->Call(temp_r29, temp_r26, arg1);
+      }
     }
-    ((Fn80199894VTab1C *)arg0)->Call((f32 *)&sp[70], (f32 *)&sp[76], (*(s32 *)((u8 *)(arg1) + (0x20))), temp_r28);
-    temp_f2_11 = sp[70] * lbl_805622DC;
-    temp_f1_7 = sp[71] * lbl_805622DC;
-    sp[70] = temp_f2_11;
-    sp[71] = temp_f1_7;
-    sp[72] *= lbl_805622DC;
-    ((Fn80199894VTab1CWide *)arg1)->Call((f32 *)&sp[70], (f32 *)&sp[73], (*(s32 *)((u8 *)(arg0) + (0x20))), temp_r29, temp_f1_7, temp_f2_11, lbl_805622DC);
+  }
+  if ((temp_r26 >= 0x3E8) || (temp_r27 >= 0x3E8))
+  {
+    sp[1] = lbl_805622D0;
+    sp[2] = lbl_805622D0;
+    sp[3] = lbl_805622D0;
+    ((Fn80199894VTab1C *) arg0)->Call((f32 *) (&sp[1]), (f32 *) arg2_raw, temp_r26, temp_r28);
+    sp[7] = lbl_805622D0;
+    sp[8] = lbl_805622D0;
+    sp[9] = lbl_805622D0;
+    ((Fn80199894VTab1C *) arg1)->Call((f32 *) (&sp[7]), (f32 *) arg2_raw, temp_r27, temp_r29);
+    sp[4] = lbl_805622D0;
+    sp[5] = lbl_805622D0;
+    sp[6] = lbl_805622D0;
+    ((Fn80199894VTab20 *) arg1)->Call(arg0, (f32 *) (&sp[4]), (f32 *) arg2_raw, temp_r26, (f32 *) arg2_raw, temp_r29, lbl_805622D4);
+    sp[1] = lbl_805622D0;
+    sp[2] = lbl_805622D0;
+    sp[3] = lbl_805622D0;
+    ((Fn80199894VTab20 *) arg0)->Call(arg1, (f32 *) (&sp[1]), (f32 *) arg2_raw, temp_r27, (f32 *) arg2_raw, temp_r28, lbl_805622D4);
+    return;
+  }
+  temp_f2 = *((f32 *) (((u8 *) ((f32 *) arg2_raw)) + 0));
+  temp_f1 = *((f32 *) (((u8 *) ((f32 *) arg2_raw)) + 4));
+  temp_f0 = *((f32 *) (((u8 *) ((f32 *) arg2_raw)) + 8));
+  sp[76] = temp_f2;
+  sp[77] = temp_f1;
+  sp[78] = temp_f0;
+  sp[73] = temp_f2;
+  sp[74] = temp_f1;
+  sp[75] = temp_f0;
+  if ((temp_r29 != NULL) && (temp_r28 != NULL))
+  {
+    var_f3 = lbl_805622EC;
+    temp_f0_2 = (*((f32 *) (((u8 *) (*((void **) (((u8 *) arg0) + 0xC)))) + 0x28))) - temp_f1;
+    if (var_f3 < temp_f0_2)
+    {
+      var_f3 = temp_f0_2;
+    }
+    if (var_f3 > lbl_805622F0)
+    {
+      var_f3 = lbl_805622F0;
+    }
+    var_f4 = lbl_805622EC;
+    temp_f0_3 = (*((f32 *) (((u8 *) (*((void **) (((u8 *) arg1) + 0xC)))) + 0x28))) - (*((f32 *) (((u8 *) ((f32 *) arg2_raw)) + 4)));
+    if (var_f4 < temp_f0_3)
+    {
+      var_f4 = temp_f0_3;
+    }
+    if (var_f4 > lbl_805622F0)
+    {
+      var_f4 = lbl_805622F0;
+    }
+    temp_f2_2 = *((f32 *) (((u8 *) ((f32 *) arg2_raw)) + 4));
+    sp[77] = temp_f2_2 + (lbl_805622F4 * var_f3);
+    sp[74] = temp_f2_2 + (lbl_805622F4 * var_f4);
+  }
+  if (temp_r29 != NULL)
+  {
+    fn_8017B6D4((s32) temp_r29, (Vec *) ((f32 *) (&sp[67])), (s32) ((f32 *) arg2_raw));
+  }
+  else
+  {
+    sp[67] = lbl_805622D0;
+    sp[68] = lbl_805622D0;
+    sp[69] = lbl_805622D0;
+  }
+  if (temp_r28 != NULL)
+  {
+    fn_8017B6D4((s32) temp_r28, (Vec *) ((f32 *) (&sp[64])), (s32) ((f32 *) arg2_raw));
+  }
+  else
+  {
+    sp[64] = lbl_805622D0;
+    sp[65] = lbl_805622D0;
+    sp[66] = lbl_805622D0;
+  }
+  temp_f4 = sp[67] - sp[64];
+  temp_f2_3 = sp[68] - sp[65];
+  sp[61] = temp_f4;
+  sp[62] = temp_f2_3;
+  sp[63] = sp[69] - sp[66];
+  temp_f1_2 = PSVECDotProduct((const Vec *) ((f32 *) (&sp[61])), (const Vec *) ((f32 *) arg3_raw));
+  temp_f0_4 = *((f32 *) (((u8 *) arg1) + 0x10));
+  temp_f31 = temp_f1_2;
+  var_f2 = *((f32 *) (((u8 *) arg0) + 0x10));
+  if (var_f2 <= temp_f0_4)
+  {
+    var_f2 = temp_f0_4;
+  }
+  else
+  {
+  }
+  if (temp_f1_2 > lbl_805622D0)
+  {
+    var_f2 *= lbl_805622F8;
+  }
+  var_f1 = farg0 * var_f2;
+  if (var_f1 > lbl_805622FC)
+  {
+    var_f1 = lbl_805622FC;
+  }
+  temp_f5 = lbl_805622E8 * var_f1;
+  temp_f4_2 = (*((f32 *) (((u8 *) ((f32 *) arg3_raw)) + 0))) * temp_f5;
+  temp_f3 = (*((f32 *) (((u8 *) ((f32 *) arg3_raw)) + 4))) * temp_f5;
+  sp[58] = lbl_805622D0;
+  temp_f2_4 = (*((f32 *) (((u8 *) ((f32 *) arg3_raw)) + 8))) * temp_f5;
+  sp[70] = temp_f4_2;
+  sp[71] = temp_f3;
+  sp[72] = temp_f2_4;
+  sp[59] = lbl_805622D0;
+  sp[60] = lbl_805622D0;
+  computeContactSlip((Vec *) ((f32 *) (&sp[58])), (s32) ((f32 *) arg2_raw), (Vec *) ((f32 *) arg3_raw), arg0, arg1, var_f1);
+  sp[71] += sp[59];
+  temp_f3_2 = *((f32 *) (((u8 *) ((f32 *) arg2_raw)) + 0));
+  sp[72] += sp[60];
+  temp_f2_5 = *((f32 *) (((u8 *) ((f32 *) arg2_raw)) + 4));
+  sp[70] += sp[58];
+  temp_f1_3 = *((f32 *) (((u8 *) ((f32 *) arg2_raw)) + 8));
+  sp[55] = temp_f3_2 - (*((f32 *) (((u8 *) temp_r31) + 0x24)));
+  sp[56] = temp_f2_5 - (*((f32 *) (((u8 *) temp_r31) + 0x28)));
+  sp[57] = temp_f1_3 - (*((f32 *) (((u8 *) temp_r31) + 0x2C)));
+  sp[52] = temp_f3_2 - (*((f32 *) (((u8 *) temp_r30) + 0x24)));
+  sp[53] = temp_f2_5 - (*((f32 *) (((u8 *) temp_r30) + 0x28)));
+  sp[54] = temp_f1_3 - (*((f32 *) (((u8 *) temp_r30) + 0x2C)));
+  if (temp_f31 < lbl_805622D0)
+  {
+    PSVECCrossProduct((const Vec *) ((f32 *) (&sp[55])), (const Vec *) ((f32 *) arg3_raw), (Vec *) ((f32 *) (&sp[46])));
+    PSVECCrossProduct((const Vec *) ((f32 *) (&sp[52])), (const Vec *) ((f32 *) arg3_raw), (Vec *) ((f32 *) (&sp[43])));
+    if (temp_r29 != NULL)
+    {
+      if (((f32 *) (&sp[40])) == ((f32 *) (&sp[46])))
+      {
+        sp[40] = (sp[48] * (*((f32 *) (((u8 *) temp_r29) + 0x160)))) + ((sp[46] * (*((f32 *) (((u8 *) temp_r29) + 0x148)))) + (sp[47] * (*((f32 *) (((u8 *) temp_r29) + 0x154)))));
+        sp[41] = (sp[48] * (*((f32 *) (((u8 *) temp_r29) + 0x164)))) + ((sp[46] * (*((f32 *) (((u8 *) temp_r29) + 0x14C)))) + (sp[47] * (*((f32 *) (((u8 *) temp_r29) + 0x158)))));
+        sp[42] = (sp[48] * (*((f32 *) (((u8 *) temp_r29) + 0x168)))) + ((sp[46] * (*((f32 *) (((u8 *) temp_r29) + 0x150)))) + (sp[47] * (*((f32 *) (((u8 *) temp_r29) + 0x15C)))));
+      }
+      else
+      {
+        sp[40] = (sp[48] * (*((f32 *) (((u8 *) temp_r29) + 0x160)))) + ((sp[46] * (*((f32 *) (((u8 *) temp_r29) + 0x148)))) + ((float) (sp[47] * (*((f32 *) (((u8 *) temp_r29) + 0x154))))));
+        sp[41] = (sp[48] * (*((f32 *) (((u8 *) temp_r29) + 0x164)))) + ((sp[46] * (*((f32 *) (((u8 *) temp_r29) + 0x14C)))) + (sp[47] * (*((f32 *) (((u8 *) temp_r29) + 0x158)))));
+        sp[42] = (sp[48] * (*((f32 *) (((u8 *) temp_r29) + 0x168)))) + ((sp[46] * (*((f32 *) (((u8 *) temp_r29) + 0x150)))) + (sp[47] * (*((f32 *) (((u8 *) temp_r29) + 0x15C)))));
+      }
+    }
+    else
+    {
+      sp[40] = lbl_805622D0;
+      sp[41] = lbl_805622D0;
+      sp[42] = lbl_805622D0;
+    }
+    PSVECCrossProduct((const Vec *) ((f32 *) (&sp[40])), (const Vec *) ((f32 *) (&sp[55])), (Vec *) ((f32 *) (&sp[34])));
+    if (temp_r28 != NULL)
+    {
+      if (((f32 *) (&sp[37])) == ((f32 *) (&sp[43])))
+      {
+        sp[37] = (sp[45] * (*((f32 *) (((u8 *) temp_r28) + 0x160)))) + ((sp[43] * (*((f32 *) (((u8 *) temp_r28) + 0x148)))) + (sp[44] * (*((f32 *) (((u8 *) temp_r28) + 0x154)))));
+        sp[38] = (sp[45] * (*((f32 *) (((u8 *) temp_r28) + 0x164)))) + ((sp[43] * (*((f32 *) (((u8 *) temp_r28) + 0x14C)))) + (sp[44] * (*((f32 *) (((u8 *) temp_r28) + 0x158)))));
+        sp[39] = (float) ((sp[45] * (*((f32 *) (((u8 *) temp_r28) + 0x168)))) + ((sp[43] * (*((f32 *) (((u8 *) temp_r28) + 0x150)))) + (sp[44] * (*((f32 *) (((u8 *) temp_r28) + 0x15C))))));
+      }
+      else
+      {
+        sp[37] = (sp[45] * (*((f32 *) (((u8 *) temp_r28) + 0x160)))) + ((sp[43] * (*((f32 *) (((u8 *) temp_r28) + 0x148)))) + (sp[44] * (*((f32 *) (((u8 *) temp_r28) + 0x154)))));
+        sp[38] = (sp[45] * (*((f32 *) (((u8 *) temp_r28) + 0x164)))) + ((sp[43] * (*((f32 *) (((u8 *) temp_r28) + 0x14C)))) + (sp[44] * (*((f32 *) (((u8 *) temp_r28) + 0x158)))));
+        sp[39] = (sp[45] * (*((f32 *) (((u8 *) temp_r28) + 0x168)))) + ((sp[43] * (*((f32 *) (((u8 *) temp_r28) + 0x150)))) + (sp[44] * (*((f32 *) (((u8 *) temp_r28) + 0x15C)))));
+      }
+    }
+    else
+    {
+      sp[37] = lbl_805622D0;
+      sp[38] = lbl_805622D0;
+      sp[39] = lbl_805622D0;
+    }
+    PSVECCrossProduct((const Vec *) ((f32 *) (&sp[37])), (const Vec *) ((f32 *) (&sp[52])), (Vec *) ((f32 *) (&sp[31])));
+    sp[49] = sp[34] + sp[31];
+    sp[50] = sp[35] + sp[32];
+    sp[51] = sp[36] + sp[33];
+    if (temp_r29 != NULL)
+    {
+      var_f30 = lbl_805622E0 / (*((f32 *) (((u8 *) temp_r29) + 0xD4)));
+    }
+    else
+    {
+      var_f30 = lbl_805622D0;
+    }
+    if (temp_r28 != NULL)
+    {
+      var_f29 = lbl_805622E0 / (*((f32 *) (((u8 *) temp_r28) + 0xD4)));
+    }
+    else
+    {
+      var_f29 = lbl_805622D0;
+    }
+    var_f28 = lbl_805622D0;
+    if ((-temp_f31) < lbl_80562304)
+    {
+      var_f28 = lbl_80562300;
+    }
+    temp_f27 = PSVECDotProduct((const Vec *) ((f32 *) arg3_raw), (const Vec *) ((f32 *) (&sp[49])));
+    temp_f0_5 = -temp_f31;
+    temp_f9 = *((f32 *) (((u8 *) ((f32 *) arg3_raw)) + 0));
+    temp_f8 = *((f32 *) (((u8 *) ((f32 *) arg3_raw)) + 4));
+    temp_f7 = *((f32 *) (((u8 *) ((f32 *) arg3_raw)) + 8));
+    temp_f5_2 = temp_f9 * temp_f0_5;
+    temp_f10 = (-(lbl_805622E0 + var_f28)) * PSVECDotProduct((const Vec *) ((f32 *) (&sp[61])), (const Vec *) ((f32 *) arg3_raw));
+    temp_f2_6 = sp[62] + (temp_f8 * temp_f0_5);
+    temp_f31_2 = temp_f10 / ((var_f30 + var_f29) + temp_f27);
+    temp_f9_2 = temp_f9 * temp_f31_2;
+    temp_f8_2 = temp_f8 * temp_f31_2;
+    temp_f7_2 = temp_f7 * temp_f31_2;
+    sp[28] = temp_f9_2;
+    temp_f4_3 = sp[61] + temp_f5_2;
+    sp[29] = temp_f8_2;
+    sp[30] = temp_f7_2;
+    temp_f3_3 = *((f32 *) (((u8 *) arg0) + 0x14));
+    temp_f1_4 = temp_f3_3 + (*((f32 *) (((u8 *) arg1) + 0x14)));
+    sp[25] = temp_f4_3;
+    sp[26] = temp_f2_6;
+    temp_f28 = lbl_805622E8 * temp_f1_4;
+    sp[27] = sp[63] + (temp_f7 * temp_f0_5);
+    var_f1_2 = PSVECMag((const Vec *) ((f32 *) (&sp[25])));
+    temp_cr0_gt = var_f1_2 > lbl_80562308;
+    if (temp_cr0_gt != 0)
+    {
+      if (temp_cr0_gt != 0)
+      {
+      }
+      else
+      {
+        var_f1_2 = lbl_80562308;
+      }
+      temp_f3_4 = lbl_805622E0 / var_f1_2;
+      temp_f2_7 = sp[25] * temp_f3_4;
+      temp_f1_5 = sp[26] * temp_f3_4;
+      sp[25] = temp_f2_7;
+      sp[26] = temp_f1_5;
+      sp[27] *= temp_f3_4;
+      PSVECCrossProduct((const Vec *) ((f32 *) (&sp[55])), (const Vec *) ((f32 *) (&sp[25])), (Vec *) ((f32 *) (&sp[19])));
+      PSVECCrossProduct((const Vec *) ((f32 *) (&sp[52])), (const Vec *) ((f32 *) (&sp[25])), (Vec *) ((f32 *) (&sp[16])));
+      if (temp_r29 != NULL)
+      {
+        if (((f32 *) (&sp[13])) == ((f32 *) (&sp[19])))
+        {
+          sp[13] = (sp[21] * (*((f32 *) (((u8 *) temp_r29) + 0x160)))) + ((sp[19] * (*((f32 *) (((u8 *) temp_r29) + 0x148)))) + (sp[20] * (*((f32 *) (((u8 *) temp_r29) + 0x154)))));
+          sp[14] = (sp[21] * (*((f32 *) (((u8 *) temp_r29) + 0x164)))) + ((sp[19] * (*((f32 *) (((u8 *) temp_r29) + 0x14C)))) + (sp[20] * (*((f32 *) (((u8 *) temp_r29) + 0x158)))));
+          sp[15] = (sp[21] * (*((f32 *) (((u8 *) temp_r29) + 0x168)))) + ((sp[19] * (*((f32 *) (((u8 *) temp_r29) + 0x150)))) + (sp[20] * (*((f32 *) (((u8 *) temp_r29) + 0x15C)))));
+        }
+        else
+        {
+          sp[13] = (sp[21] * (*((f32 *) (((u8 *) temp_r29) + 0x160)))) + ((sp[19] * (*((f32 *) (((u8 *) temp_r29) + 0x148)))) + (sp[20] * (*((f32 *) (((u8 *) temp_r29) + 0x154)))));
+          sp[14] = (sp[21] * (*((f32 *) (((u8 *) temp_r29) + 0x164)))) + ((sp[19] * (*((f32 *) (((u8 *) temp_r29) + 0x14C)))) + (sp[20] * (*((f32 *) (((u8 *) temp_r29) + 0x158)))));
+          sp[15] = (sp[21] * (*((f32 *) (((u8 *) temp_r29) + 0x168)))) + ((sp[19] * (*((f32 *) (((u8 *) temp_r29) + 0x150)))) + (sp[20] * (*((f32 *) (((u8 *) temp_r29) + 0x15C)))));
+        }
+      }
+      else
+      {
+        sp[13] = lbl_805622D0;
+        sp[14] = lbl_805622D0;
+        sp[15] = lbl_805622D0;
+      }
+      PSVECCrossProduct((const Vec *) ((f32 *) (&sp[13])), (const Vec *) ((f32 *) (&sp[55])), (Vec *) ((f32 *) (&sp[7])));
+      if (temp_r28 != NULL)
+      {
+        if (((f32 *) (&sp[10])) == ((f32 *) (&sp[16])))
+        {
+          sp[10] = (sp[18] * (*((f32 *) (((u8 *) temp_r28) + 0x160)))) + ((sp[16] * (*((f32 *) (((u8 *) temp_r28) + 0x148)))) + (sp[17] * (*((f32 *) (((u8 *) temp_r28) + 0x154)))));
+          sp[11] = (sp[18] * (*((f32 *) (((u8 *) temp_r28) + 0x164)))) + ((sp[16] * (*((f32 *) (((u8 *) temp_r28) + 0x14C)))) + (sp[17] * (*((f32 *) (((u8 *) temp_r28) + 0x158)))));
+          sp[12] = (sp[18] * (*((f32 *) (((u8 *) temp_r28) + 0x168)))) + ((sp[16] * (*((f32 *) (((u8 *) temp_r28) + 0x150)))) + (sp[17] * (*((f32 *) (((u8 *) temp_r28) + 0x15C)))));
+        }
+        else
+        {
+          sp[10] = (sp[18] * (*((f32 *) (((u8 *) temp_r28) + 0x160)))) + ((sp[16] * (*((f32 *) (((u8 *) temp_r28) + 0x148)))) + (sp[17] * (*((f32 *) (((u8 *) temp_r28) + 0x154)))));
+          sp[11] = (sp[18] * (*((f32 *) (((u8 *) temp_r28) + 0x164)))) + ((sp[16] * (*((f32 *) (((u8 *) temp_r28) + 0x14C)))) + (sp[17] * (*((f32 *) (((u8 *) temp_r28) + 0x158)))));
+          sp[12] = (sp[18] * (*((f32 *) (((u8 *) temp_r28) + 0x168)))) + ((sp[16] * (*((f32 *) (((u8 *) temp_r28) + 0x150)))) + (((0, sp[17])) * (*((f32 *) (((u8 *) temp_r28) + 0x15C)))));
+        }
+      }
+      else
+      {
+        sp[10] = lbl_805622D0;
+        sp[11] = lbl_805622D0;
+        sp[12] = lbl_805622D0;
+      }
+      PSVECCrossProduct((const Vec *) ((f32 *) (&sp[10])), (const Vec *) ((f32 *) (&sp[52])), (Vec *) ((f32 *) (&sp[4])));
+      temp_f4_4 = sp[7] + sp[4];
+      temp_f2_8 = sp[8] + sp[5];
+      sp[22] = temp_f4_4;
+      sp[23] = temp_f2_8;
+      sp[24] = sp[9] + sp[6];
+      temp_f27_2 = PSVECDotProduct((const Vec *) ((f32 *) (&sp[25])), (const Vec *) ((f32 *) (&sp[22])));
+      var_f5 = (lbl_805622DC * PSVECDotProduct((const Vec *) ((f32 *) (&sp[61])), (const Vec *) ((f32 *) (&sp[25])))) / ((var_f30 + var_f29) + temp_f27_2);
+      temp_f0_6 = (f32) __fabsf(temp_f31_2 * temp_f28);
+      if (temp_f0_6 < var_f5)
+      {
+        var_f5 = temp_f0_6;
+      }
+      temp_f0_7 = -temp_f0_6;
+      if (var_f5 <= temp_f0_7)
+      {
+        var_f5 = temp_f0_7;
+      }
+      else
+      {
+      }
+      sp[29] += sp[26] * var_f5;
+      sp[28] += sp[25] * var_f5;
+      sp[30] += sp[27] * var_f5;
+    }
+    temp_f27_3 = lbl_805622E0;
+    if ((temp_r29 == NULL) == 0)
+    {
+      if ((temp_r29 == NULL) == 0)
+      {
+        temp_r4_2 = *((s32 *) (((u8 *) temp_r29) + 0x10));
+        if (temp_r4_2 != 0x4E434152)
+        {
+          if (temp_r4_2 < 0x4E434152)
+          {
+            if (temp_r4_2 != 0x43415220)
+            {
+              if (temp_r4_2 < 0x43415220)
+              {
+                if (temp_r4_2 != 0x41434152)
+                {
+                  goto block_98;
+                }
+                goto block_97;
+              }
+              goto block_98;
+            }
+            goto block_97;
+          }
+          if (temp_r4_2 != 0x50434152)
+          {
+            goto block_98;
+          }
+          goto block_97;
+        }
+        block_97:
+        var_r0_2 = 1;
+
+      }
+      else
+      {
+        block_98:
+        var_r0_2 = 0;
+
+      }
+      if ((var_r0_2 != 0) && (((u32) (temp_r26 - 0x73)) <= 1U))
+      {
+        var_r4 = 1;
+        if ((((s32) (*((u8 *) (((u8 *) temp_r29) + 0x25C8)))) == 0) && (!((((u32) 0) >> 0x1EU) & 1)))
+        {
+          var_r4 = 0;
+        }
+        if ((var_r4 != 0) || (temp_r26 == 0x74))
+        {
+          ;
+          if (((PSVECDotProduct((const Vec *) ((f32 *) (&sp[28])), (const Vec *) ((f32 *) (&sp[28]))) == lbl_8056230C) && ((*((f32 *) (((u8 *) temp_r29) + 0x25D4))) > lbl_80562310)) && (((Fn80199894VTab30Getter *) arg1)->Get() != NULL))
+          {
+            temp_f1_6 = fn_8018AE7C(temp_r29);
+            temp_f2_9 = sp[29] * temp_f1_6;
+            temp_f3_5 = sp[28] * temp_f1_6;
+            sp[28] = temp_f3_5;
+            sp[29] = temp_f2_9;
+            sp[30] *= temp_f1_6;
+            temp_r3 = ((Fn80199894VTab30With *) arg1)->Get(temp_f2_9, temp_f3_5);
+            temp_r27_2 = ((Fn80199894TempVTab *) temp_r3)->Get();
+            cutTreeOnHit(temp_r3, *((s32 *) (((u8 *) temp_r29) + 0x1EC)));
+            var_r4 = ((Fn80199894TempVTab *) temp_r3)->Get();
+            temp_r30_2 = var_r4;
+            if ((temp_r27_2 != 0) && (var_r4 == 0))
+            {
+              ((Fn80199894TempVTab *) temp_r3)->Set(temp_r27_2);
+              fn_801A4A10((s32) (*((s32 *) (((u8 *) arg1) + 8))), (s32) ((f32 *) arg2_raw), (s32) temp_r29);
+              ((Fn80199894TempVTab *) temp_r3)->Set(temp_r30_2);
+            }
+          }
+        }
+      }
+    }
+    ((Fn80199894VTab20 *) arg0)->Call(arg1, (f32 *) (&sp[28]), (f32 *) (&sp[76]), *((s32 *) (((u8 *) arg1) + 0x20)), (f32 *) arg2_raw, temp_r28, temp_f27_3);
+    temp_f2_10 = sp[29] * lbl_805622DC;
+    temp_f3_6 = sp[28] * lbl_805622DC;
+    sp[28] = temp_f3_6;
+    sp[29] = temp_f2_10;
+    sp[30] *= lbl_805622DC;
+    ((Fn80199894VTab20Wide *) arg1)->Call(arg0, (f32 *) (&sp[28]), (f32 *) (&sp[73]), *((s32 *) (((u8 *) arg0) + 0x20)), (f32 *) arg2_raw, temp_r29, temp_f27_3, temp_f2_10, temp_f3_6, lbl_805622DC);
+    if (((void *) arg4_raw) != NULL)
+    {
+      fn_801B34DC((void *) arg4_raw, (s32) ((void *) arg5_raw), (Vec *) ((f32 *) arg2_raw), (Vec *) ((f32 *) (&sp[28])), (Vec *) ((f32 *) arg3_raw), (s32) (*((s32 *) (((u8 *) arg1) + 0x20))));
+    }
+    else
+    {
+      fn_801B34DC(arg0, (s32) arg1, (Vec *) ((f32 *) arg2_raw), (Vec *) ((f32 *) (&sp[28])), (Vec *) ((f32 *) arg3_raw), (s32) (*((s32 *) (((u8 *) arg1) + 0x20))));
+    }
+  }
+  ((Fn80199894VTab1C *) arg0)->Call((f32 *) (&sp[70]), (f32 *) (&sp[76]), *((s32 *) (((u8 *) arg1) + 0x20)), temp_r28);
+  temp_f2_11 = sp[70] * lbl_805622DC;
+  temp_f1_7 = sp[71] * lbl_805622DC;
+  sp[70] = temp_f2_11;
+  sp[71] = temp_f1_7;
+  sp[72] *= lbl_805622DC;
+  ((Fn80199894VTab1CWide *) arg1)->Call((f32 *) (&sp[70]), (f32 *) (&sp[73]), *((s32 *) (((u8 *) arg0) + 0x20)), temp_r29, temp_f1_7, temp_f2_11, lbl_805622DC);
 }
 #pragma dont_inline reset
 #pragma scheduling on
@@ -1179,69 +1258,102 @@ void resolveSphereContact(void* objA, void* objB, s32 param0, s32 param1) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" s32 fn_8019B08C(void* arg0, const Vec* arg1, void* arg2, f32 farg0) {
-    void* objA = arg0;
-    const Vec* point = arg1;
-    void* objB = arg2;
-    f32* m = *(f32**)((u8*)objB + 0xC);
-    Vec local, tmp, worldPoint, worldNormal, normal, copy;
-    f32 dx = point->x - m[9];
-    f32 dy = point->y - m[10];
-    f32 dz = point->z - m[11];
-    local.z = (dz * m[8] + (dx * m[6] + dy * m[7]));
-    local.x = (dz * m[2] + (dx * m[0] + dy * m[1]));
-    local.y = (dz * m[5] + (dx * m[3] + dy * m[4]));
-    f32 halfHeight = *(f32*)((u8*)objB + 0x28);
-    if (local.z < halfHeight && local.z > -halfHeight) {
-        f32 mag = (f32)fn_8002F234(local.x * local.x + local.y * local.y);
-        if ((f32)__fabs((f64)mag) > lbl_80558DC4) {
-            f32 radius = *(f32*)((u8*)objB + 0x24);
-            f32 depth = farg0 + (-mag + radius);
-            if (depth > lbl_805622D0) {
-                f32 scale = (radius - depth) / mag;
-                tmp.x = local.x * scale;
-                tmp.y = local.y * scale;
-                tmp.z = local.z;
-                {
-                    f32* mw = *(f32**)((u8*)objB + 0xC);
-                    f32* dst = &worldPoint.x;
-                    f32* src = &tmp.x;
-                    if (dst == src) {
-                        f32 x = src[0], y = src[1], z = src[2];
-                        dst[0] = (y*mw[3]+x*mw[0]) + z*mw[6];
-                        dst[1] = (y*mw[4]+x*mw[1]) + z*mw[7];
-                        dst[2] = (y*mw[5]+x*mw[2]) + z*mw[8];
-                    } else {
-                        dst[0] = (src[1]*mw[3]+src[0]*mw[0]) + src[2]*mw[6];
-                        dst[1] = (src[1]*mw[4]+src[0]*mw[1]) + src[2]*mw[7];
-                        dst[2] = (src[1]*mw[5]+src[0]*mw[2]) + src[2]*mw[8];
-                    }
-                    dst[0] += mw[9]; dst[1] += mw[10]; dst[2] += mw[11];
-                }
-                normal.x = local.x; normal.y = local.y; normal.z = lbl_805622D0;
-                PSVECNormalize(&normal, &normal);
-                {
-                    f32* mm = *(f32**)((u8*)objB + 0xC);
-                    f32* dst = &worldNormal.x;
-                    f32* src = &normal.x;
-                    if (dst == src) {
-                        f32 x = src[0], y = src[1], z = src[2];
-                        dst[0] = (y*mm[3]+x*mm[0]) + z*mm[6];
-                        dst[1] = (y*mm[4]+x*mm[1]) + z*mm[7];
-                        dst[2] = (y*mm[5]+x*mm[2]) + z*mm[8];
-                    } else {
-                        dst[0] = (src[1]*mm[3]+src[0]*mm[0]) + src[2]*mm[6];
-                        dst[1] = (src[1]*mm[4]+src[0]*mm[1]) + src[2]*mm[7];
-                        dst[2] = (src[1]*mm[5]+src[0]*mm[2]) + src[2]*mm[8];
-                    }
-                }
-                copy.x = worldNormal.x; copy.y = worldNormal.y; copy.z = worldNormal.z;
-                fn_8019A788(objA, objB, &worldPoint, &copy, 0, 0, depth, lbl_805622D0, lbl_805622D0);
-                return 1;
-            }
+extern "C" s32 fn_8019B08C(void *arg0, const Vec *arg1, void *arg2, f32 farg0)
+{
+  void *objA = arg0;
+  const Vec *point = arg1;
+  void *objB = arg2;
+  f32 *m = *((f32 **) (((u8 *) objB) + 0xC));
+  Vec local;
+  Vec tmp;
+  Vec worldPoint;
+  Vec copy;
+  Vec worldNormal;
+  Vec normal;
+  f32 dx = point->x - m[9];
+  f32 dy = point->y - m[10];
+  f32 dz = point->z - m[11];
+  f32 temp;
+  f32 temp3;
+  temp = dx * m[0];
+  local.x = (dz * m[2]) + (temp + (m[1] * dy));
+  temp3 = dz * m[8];
+  local.z = temp3 + ((dx * m[6]) + (dy * m[7]));
+  local.y = (dz * m[5]) + ((dx * m[3]) + (dy * m[4]));
+  f32 halfHeight = *((f32 *) (((u8 *) objB) + 0x28));
+  if ((local.z < halfHeight) && (local.z > (-halfHeight)))
+  {
+    f32 mag = (f32) fn_8002F234((local.x * local.x) + (local.y * local.y));
+    f64 temp4;
+    temp4 = (f64) mag;
+    if (((f32) __fabs(temp4)) > lbl_80558DC4)
+    {
+      f32 radius = *((f32 *) (((u8 *) objB) + 0x24));
+      f32 depth = farg0 + ((-mag) + radius);
+      if (depth > lbl_805622D0)
+      {
+        f32 scale = (radius - depth) / mag;
+        f32 temp2;
+        tmp.y = local.y * scale;
+        temp2 = local.z;
+        tmp.z = temp2;
+        tmp.x = scale * local.x;
+        {
+          f32 *mw = *((f32 **) (((u8 *) objB) + 0xC));
+          f32 *dst = &worldPoint.x;
+          f32 *src = &tmp.x;
+          if (dst == src)
+          {
+            f32 x = src[0];
+            f32 y = src[1];
+            f32 z = src[2];
+            dst[0] = ((y * mw[3]) + (x * mw[0])) + (z * mw[6]);
+            dst[1] = ((y * mw[4]) + (x * mw[1])) + (z * mw[7]);
+            dst[2] = ((y * mw[5]) + (x * mw[2])) + (z * mw[8]);
+          }
+          else
+          {
+            dst[0] = ((src[1] * mw[3]) + (src[0] * mw[0])) + (src[2] * mw[6]);
+            dst[1] = ((src[1] * mw[4]) + (src[0] * mw[1])) + (src[2] * mw[7]);
+            dst[2] = ((src[1] * mw[5]) + (src[0] * mw[2])) + (src[2] * mw[8]);
+          }
+          dst[0] += mw[9];
+          dst[1] += mw[10];
+          dst[2] += mw[11];
         }
+        normal.x = local.x;
+        normal.y = local.y;
+        normal.z = lbl_805622D0;
+        PSVECNormalize(&normal, &normal);
+        {
+          f32 *mm = *((f32 **) (((u8 *) objB) + 0xC));
+          f32 *dst = &worldNormal.x;
+          f32 *src = &normal.x;
+          if (src == dst)
+          {
+            f32 x = src[0];
+            f32 y = src[1];
+            f32 z = src[2];
+            dst[0] = ((y * mm[3]) + (x * mm[0])) + (z * mm[6]);
+            dst[1] = ((y * mm[4]) + (x * mm[1])) + (z * mm[7]);
+            dst[2] = ((y * mm[5]) + (x * mm[2])) + (z * mm[8]);
+          }
+          else
+          {
+            dst[0] = ((src[1] * mm[3]) + (src[0] * mm[0])) + (src[2] * mm[6]);
+            dst[1] = ((src[1] * mm[4]) + (src[0] * mm[1])) + (src[2] * mm[7]);
+            dst[2] = ((src[1] * mm[5]) + (src[0] * mm[2])) + (src[2] * mm[8]);
+          }
+        }
+        copy.x = worldNormal.x;
+        copy.y = worldNormal.y;
+        copy.z = worldNormal.z;
+        fn_8019A788(objA, objB, &worldPoint, &copy, 0, 0, depth, lbl_805622D0, lbl_805622D0);
+        return 1;
+      }
     }
-    return 0;
+  }
+  return 0;
 }
 #pragma pop
 extern "C" void Abend_Log(const char *, ...);
@@ -1418,14 +1530,22 @@ extern "C" void fn_8019BD54(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 extern "C" s32 fn_8019C854(void* arg0, void* arg1) {
     Vec local; Vec point; Vec normal; Vec worldPoint; Vec worldNormal;
     void* saved0; void* saved1; f32 radius; f32 otherRadius; f32 halfHeight; f32 depth;
+  f32 temp;
+  f32 temp2;
+  f32 temp4;
     {
         f32* matrix = *(f32**)((u8*)arg1 + 0xC);
+        f32 temp3;
         saved0 = arg0;
         f32 x = *(f32*)((u8*)saved0 + 0x34) - matrix[9];
         f32 y = *(f32*)((u8*)saved0 + 0x38) - matrix[10];
         f32 z = *(f32*)((u8*)saved0 + 0x3C) - matrix[11];
-        local.x = (x * matrix[0] + y * matrix[1]) + z * matrix[2];
-        local.y = (x * matrix[3] + y * matrix[4]) + z * matrix[5];
+        temp4 = x * matrix[0] + y * matrix[1];
+        temp = temp4;
+        temp2 = matrix[2];
+        local.x = temp + z * temp2;
+        temp3 = x * matrix[3] + y * matrix[4];
+        local.y = temp3 + z * matrix[5];
         local.z = (x * matrix[6] + y * matrix[7]) + z * matrix[8];
         saved1 = arg1;
     }
@@ -1433,61 +1553,66 @@ extern "C" s32 fn_8019C854(void* arg0, void* arg1) {
     halfHeight = *(f32*)((u8*)saved1 + 0x28);
     otherRadius = *(f32*)((u8*)saved1 + 0x24);
     f32 upper = radius + halfHeight;
-    if (!(local.z < upper && local.z > -upper))
-        return 0;
-    {
-        f32 distance = (f32)fn_8002F234(local.y * local.y + local.x * local.x);
-        depth = (radius + halfHeight) - (f32)__fabs((f64)(distance - otherRadius));
-        if (depth <= lbl_805622D0) return 0;
-        if (distance > otherRadius + halfHeight) {
-            f32 scale = (distance - radius) / distance;
-            point.x = local.x * scale; point.y = local.y * scale; point.z = local.z * scale;
-        } else if (distance < otherRadius - halfHeight) {
-            f32 scale = (distance + radius) / distance;
-            point.x = local.x * scale; point.y = local.y * scale; point.z = local.z * scale;
-        } else {
-            point.x = local.x; point.y = local.y; point.z = local.z;
+    if (!(!(local.z < upper && local.z > -upper))) {
+        {
+            f32 distance = (f32)fn_8002F234(local.y * local.y + local.x * local.x);
+            depth = (radius + halfHeight) - (f32)__fabs((f64)(distance - otherRadius));
+            if (depth > lbl_805622D0) {
+            if (distance > otherRadius + halfHeight) {
+                f32 scale = (distance - radius) / distance;
+                point.x = local.x * scale; point.y = local.y * scale; point.z = local.z * scale;
+            } else if (distance < otherRadius - halfHeight) {
+                f32 scale = (distance + radius) / distance;
+                point.x = local.x * scale; point.y = local.y * scale; point.z = local.z * scale;
+            } else {
+                point.x = local.x; point.y = local.y; point.z = local.z;
+            }
+        }
+        normal.z = local.z - lbl_805622D0;
+        normal.x = local.x - point.x;
+        point.z = lbl_805622D0;
+        normal.y = local.y - point.y;
+        PSVECNormalize(&normal, &normal);
+        point.z = local.z;
+        {
+            f32* matrix = *(f32**)((u8*)saved1 + 0xC);
+            f32* dst = &worldPoint.x;
+            f32* src = &point.x;
+            if (src == dst) {
+                f32 x = src[0], y = src[1], z = src[2];
+                f32 p0 = matrix[3] * y, p1 = matrix[4] * y, p5 = matrix[5] * y;
+                f32 p2 = matrix[0] * x, p3 = matrix[1] * x, p4 = matrix[2] * x;
+                f32 p6 = matrix[6] * z, p7 = matrix[7] * z, p8 = matrix[8] * z;
+                f32 nx = p6 + (p2 + p0), ny = p7 + (p3 + p1), nz = p8 + (p4 + p5);
+                dst[0] = nx; dst[1] = ny; dst[2] = nz;
+            } else {
+                dst[0] = (src[1] * matrix[3] + src[0] * matrix[0]) + src[2] * matrix[6];
+                dst[1] = (src[1] * matrix[4] + src[0] * matrix[1]) + src[2] * matrix[7];
+                dst[2] = (src[1] * matrix[5] + src[0] * matrix[2]) + src[2] * matrix[8];
+            }
+            dst[0] += matrix[9]; dst[1] += matrix[10]; dst[2] += matrix[11];
+        }
+        {
+            f32* matrix = *(f32**)((u8*)saved1 + 0xC);
+            f32* src = &normal.x;
+            f32* dst = &worldNormal.x;
+            if (dst == src) {
+                f32 x = src[0], y = src[1], z = src[2];
+                f32 nx = (y * matrix[3] + x * matrix[0]) + z * matrix[6];
+                f32 ny = (y * matrix[4] + x * matrix[1]) + z * matrix[7];
+                f32 nz = (y * matrix[5] + x * matrix[2]) + z * matrix[8];
+                dst[0] = nx; dst[1] = ny; dst[2] = nz;
+            } else {
+                dst[0] = (src[1] * matrix[3] + src[0] * matrix[0]) + src[2] * matrix[6];
+                dst[1] = (src[1] * matrix[4] + src[0] * matrix[1]) + src[2] * matrix[7];
+                dst[2] = (src[1] * matrix[5] + src[0] * matrix[2]) + src[2] * matrix[8];
+            }
+        }
+        fn_8019A788(saved0, saved1, &worldPoint, &worldNormal, 0, 0, depth, lbl_805622D0, lbl_805622D0);
+        return 1;
         }
     }
-    normal.z = local.z - lbl_805622D0;
-    normal.x = local.x - point.x;
-    normal.y = local.y - point.y;
-    point.z = lbl_805622D0;
-    PSVECNormalize(&normal, &normal);
-    point.z = local.z;
-    {
-        f32* matrix = *(f32**)((u8*)saved1 + 0xC);
-        f32* dst = &worldPoint.x;
-        f32* src = &point.x;
-        if (dst == src) {
-            f32 x = src[0], y = src[1], z = src[2];
-            dst[0] = (y * matrix[3] + x * matrix[0]) + z * matrix[6];
-            dst[1] = (y * matrix[4] + x * matrix[1]) + z * matrix[7];
-            dst[2] = (y * matrix[5] + x * matrix[2]) + z * matrix[8];
-        } else {
-            dst[0] = (src[1] * matrix[3] + src[0] * matrix[0]) + src[2] * matrix[6];
-            dst[1] = (src[1] * matrix[4] + src[0] * matrix[1]) + src[2] * matrix[7];
-            dst[2] = (src[1] * matrix[5] + src[0] * matrix[2]) + src[2] * matrix[8];
-        }
-        dst[0] += matrix[9]; dst[1] += matrix[10]; dst[2] += matrix[11];
-    }
-    {
-        f32* matrix = *(f32**)((u8*)saved1 + 0xC);
-        f32* dst = &worldNormal.x;
-        f32* src = &normal.x;
-        if (dst == src) {
-            f32 x = src[0], y = src[1], z = src[2];
-            dst[0] = (y * matrix[3] + x * matrix[0]) + z * matrix[6];
-            dst[1] = (y * matrix[4] + x * matrix[1]) + z * matrix[7];
-            dst[2] = (y * matrix[5] + x * matrix[2]) + z * matrix[8];
-        } else {
-            dst[0] = (src[1] * matrix[3] + src[0] * matrix[0]) + src[2] * matrix[6];
-            dst[1] = (src[1] * matrix[4] + src[0] * matrix[1]) + src[2] * matrix[7];
-            dst[2] = (src[1] * matrix[5] + src[0] * matrix[2]) + src[2] * matrix[8];
-        }
-    }
-    fn_8019A788(saved0, saved1, &worldPoint, &worldNormal, 0, 0, depth, lbl_805622D0, lbl_805622D0);
-    return 1;
+    return 0;
 }
 extern "C" s32 fn_8019CCCC(void* arg0, Vec* arg1, void* arg2, f32 farg0) {
   f32 temp;
@@ -2954,6 +3079,7 @@ extern f32 lbl_80562380, lbl_80562384, lbl_80562388, sCurrentGameTime, lbl_80562
 extern f64 lbl_80562390;
 #pragma push
 #pragma processor 750
+#pragma use_lmw_stmw off
 extern "C" void fn_8019F780(void *arg0) {
     u8 *self = (u8 *)arg0;
     u8 *body = *(u8 **)(self + 4);
