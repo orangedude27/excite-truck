@@ -13,12 +13,15 @@ typedef struct LocaleCompat {
     CtypeCompat *ctype_cmpt_ptr;
 } LocaleCompat;
 
-extern LocaleCompat lbl_802FE850;
+extern LocaleCompat __current_locale;
 
-#define strtoul_isspace(c) ((c) < 0 || (c) >= 0x100 ? 0 : (lbl_802FE850.ctype_cmpt_ptr->ctype_map_ptr[(c)] & 0x100))
-#define strtoul_isdigit(c) ((c) < 0 || (c) >= 0x100 ? 0 : (lbl_802FE850.ctype_cmpt_ptr->ctype_map_ptr[(c)] & 0x8))
-#define strtoul_isalpha(c) ((c) < 0 || (c) >= 0x100 ? 0 : (lbl_802FE850.ctype_cmpt_ptr->ctype_map_ptr[(c)] & 0x1))
-#define strtoul_toupper(c) ((c) < 0 || (c) >= 0x100 ? (c) : lbl_802FE850.ctype_cmpt_ptr->upper_map_ptr[(c)])
+#define strtoul_isspace(c) ((c) < 0 || (c) >= 0x100 ? 0 : (__current_locale.ctype_cmpt_ptr->ctype_map_ptr[(c)] & 0x100))
+#define strtoul_isdigit(c) ((c) < 0 || (c) >= 0x100 ? 0 : (__current_locale.ctype_cmpt_ptr->ctype_map_ptr[(c)] & 0x8))
+#define strtoul_isalpha(c) ((c) < 0 || (c) >= 0x100 ? 0 : (__current_locale.ctype_cmpt_ptr->ctype_map_ptr[(c)] & 0x1))
+#define strtoul_toupper(c) ((c) < 0 || (c) >= 0x100 ? (c) : __current_locale.ctype_cmpt_ptr->upper_map_ptr[(c)])
+
+/* MSL scan states for __strtoul (same machine as src/MSL/strtoul.c). */
+enum scan_states { start = 0x01, check_for_zero = 0x02, leading_zero = 0x04, need_digit = 0x08, digit_loop = 0x10, finished = 0x20, failure = 0x40 };
 
 #pragma push
 #pragma cplusplus on
