@@ -1011,7 +1011,7 @@ config.libs = [
             Object(NonMatching, "auto/text_802E6B48_.c"),
             Object(NonMatching, "game/memcard.c"),
             Object(NonMatching, "auto/text_802E72B0_.c"),
-            Object(NonMatching, "game/strm.c"),
+            Object(Matching, "game/strm.c"),
             Object(NonMatching, "auto/text_802E7570_.c"),
             Object(Matching, "game/strmbank.c"),
             Object(NonMatching, "auto/text_802E7768_.c"),
