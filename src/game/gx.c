@@ -40,7 +40,7 @@ extern int lbl_804CA2D8[];
 extern int transformPoint(void *, void *, void *);
 extern int fn_80015B20(void *, void *, void *);
 extern int transformToGXPosMtx(void *, void *);
-  extern char lbl_8055FD70;
+  extern char gXformDirty;
   extern float lbl_80564F8C, lbl_80564F94, lbl_80564FCC, lbl_80564FDC;
   extern void *lbl_8055FDB0;
 extern int gBoundTexObj;
@@ -379,16 +379,15 @@ void gxDrawDoneCallback(void) {
     } while ((unsigned short)gDrawSyncToken != targetToken);
 }
 
-#pragma scheduling 7400
+#pragma scheduling reset
 void fn_802CED50(int arg0, int arg1, int arg2, int arg3) {
-    unsigned char one = 1;
     volatile unsigned char *state = lbl_804C5710;
     *(volatile int *)(state + 4) = arg0;
     *(volatile int *)(state + 8) = arg1;
     *(volatile int *)(state + 0xC) = arg2;
     *(volatile int *)(state + 0x10) = arg3;
-    state[0] = one;
-    state[1] = one;
+    state[0] = 1;
+    state[1] = 1;
 }
 extern void KPADSetBtnRepeat(int *, int *, int *, int *);
 #pragma push
@@ -832,7 +831,7 @@ void fn_802CF850(void) {
     extern unsigned int sScreenHeight;
     extern unsigned short lbl_8055FD0A;
     extern char gLightingEnabled;
-    extern char lbl_8055FD70;
+    extern char gXformDirty;
     extern unsigned char lbl_8055FD84;
     extern unsigned char lbl_8055FD85;
     extern char lbl_8055FDB4;
@@ -891,7 +890,7 @@ void fn_802CF850(void) {
     sViewFrom_802D18E8[4] = lbl_80564F8C; sViewFrom_802D18E8[5] = lbl_80564F88; sViewFrom_802D18E8[6] = lbl_80564F88; sViewFrom_802D18E8[7] = lbl_80564F88;
     sViewFrom_802D18E8[8] = lbl_80564F8C; sViewFrom_802D18E8[9] = lbl_80564F88; sViewFrom_802D18E8[10] = lbl_80564F88; sViewFrom_802D18E8[11] = lbl_80564F88;
     sBssA0_802CF850[0] = lbl_80564F8C; sBssA0_802CF850[1] = lbl_80564F88; sBssA0_802CF850[2] = lbl_80564F88;
-    lbl_8055FD70 = 1;
+    gXformDirty = 1;
     sBssGap_B0_802CF850[0] = 1;
     ((void (*)(unsigned char, unsigned char, unsigned char, void *, void *, void *, float))fn_802D0188)(
         0xFF, 0xFF, 0xFF, (void *)sBssA0_802CF850, (void *)sViewTo_802D18E8, (void *)sViewFrom_802D18E8, lbl_80564F8C);
@@ -1404,7 +1403,7 @@ void fn_802D03F4(register float *arg0, float arg1) {
     mag = PSVECMag(lbl_804C56F0);
     mag = mag > lbl_80564FC0 ? mag : lbl_80564FC0;
     scale = lbl_80564F8C / mag;
-    lbl_8055FD70 = 1;
+    gXformDirty = 1;
     lbl_804C56F0[0] = lbl_804C56F0[0] * scale;
     lbl_804C56F0[1] = lbl_804C56F0[1] * scale;
     lbl_804C56F0[2] = lbl_804C56F0[2] * scale;
@@ -1511,7 +1510,7 @@ void fn_802D0610(int arg0)
       *(d++) = t0; *(d++) = t1;
       *d = rec32[11];
     }
-    lbl_8055FD70 = 1;
+    gXformDirty = 1;
     a = (unsigned char *) (&lbl_804C97D0);
     *(a++) = rec8[0x30];
     *(a++) = rec8[0x31];
@@ -1554,7 +1553,7 @@ void fn_802D0610(int arg0)
     *(d++) = ((int *) t)[9];
     *(d++) = ((int *) t)[10];
     *d = ((int *) t)[11];
-    lbl_8055FD70 = 1;
+    gXformDirty = 1;
   }
   lbl_8055FD8C = arg0;
 }
@@ -2397,9 +2396,27 @@ extern float lbl_80564F90, lbl_80564FD8, lbl_80564F88;
 #pragma push
 #pragma scheduling on
 #pragma dont_inline off
-void fn_802D1C04(void)
+/* Rebuild this frame's GX transform matrices while the XF state is dirty.
+ *
+ * The look-at transform (sViewTo) is inverted into inv - transposed rotation
+ * plus the negated rotated translation, with the two identical branches
+ * mirroring the original's source-level alias check - and composed with the
+ * camera transform sViewFrom into comb, which becomes GX position matrix 0.
+ * A surface draw that left its own matrix selected is undone first (see
+ * lbl_8055FD19, set by the surface renderer in drgc_surf.c).
+ *
+ * The active pipeline mode (the mode word at the start of gRenderRequest) then
+ * picks the texture-matrix setup: 2/3 build the water/reflection 2x4 matrix
+ * from the eye-to-target frame plus a scaled/rotated second matrix, 1/5 rebuild
+ * the 2x4 bias matrix from the transposed camera rotation scaled by 0.5, and 4
+ * sets up the scene lights. Finally the normal matrix is rebuilt from the
+ * camera rotation with a zero fourth column.
+ *
+ * Shared sdata2 constants used below: lbl_80564F88 = 0.0f, lbl_80564F8C = 1.0f,
+ * lbl_80564F90 = -1.0f, lbl_80564F94 = 0.5f, lbl_80564FD8 = -0.5f. */
+void gxApplyViewXform(void)
 {
-  if ((unsigned char)lbl_8055FD70 != 0)
+  if ((unsigned char)gXformDirty != 0)
   {
     Xform_802D1C04 inv;
     Xform_802D1C04 comb;
@@ -2417,7 +2434,7 @@ void fn_802D1C04(void)
     Xform_802D1C04 *src;
     Xform_802D1C04 *b;
 
-    lbl_8055FD70 = 0;
+    gXformDirty = 0;
     inv.r = ((Xform_802D1C04 *)sViewTo_802D18E8)->r;
     mtx33Transpose_802D1C04(inv.r.m);
     src = (Xform_802D1C04 *)sViewTo_802D18E8;
@@ -2667,7 +2684,7 @@ void gxApplyPendingClear(void)
     sClearState_802D2218.dirty = 1;
     gxRebuildProjection();
     ((unsigned char *) sViewTo_802D18E8)[0x40] = 1;
-    lbl_8055FD70 = 1;
+    gXformDirty = 1;
     ((unsigned char *) (&sDefaultLight_802D18E8))[0x5C] = 1;
     sFogState_802D2218[0x1C] = 1;
     drInvalidateVertexFormatCache();
@@ -2833,7 +2850,7 @@ void fn_802D2B0C(void) {
     extern void GXResetWaterBumpTevPipelineB(void);
     extern void fn_802DF4A8(void);
     extern void GXResetWaterBumpTevPipelineA(void);
-    extern void fn_802D1C04(void);
+    extern void gxApplyViewXform(void);
     int diff;
     int t4;
     unsigned char t8, t9, tA, tB, tC, tD;
@@ -2848,17 +2865,17 @@ void fn_802D2B0C(void) {
             }
             switch (*(int *)(gRenderRequest + 4)) {
             case 1:
-                lbl_8055FD70 = 1;
+                gXformDirty = 1;
                 fn_802DF21C();
                 lbl_8055FD80 = GXResetTevSwapMode0;
                 break;
             case 5:
-                lbl_8055FD70 = 1;
+                gXformDirty = 1;
                 GXSetupTevPipelineMode5();
                 lbl_8055FD80 = fn_802E0B68;
                 break;
             case 2:
-                lbl_8055FD70 = 1;
+                gXformDirty = 1;
                 if (gRenderRequest[0xA] != 0) {
                     GXSetupTevPipelineMode2();
                     lbl_8055FD80 = fn_802DF46C;
@@ -2871,7 +2888,7 @@ void fn_802D2B0C(void) {
                 gxSetupSceneLights();
                 GXSetupTwoStageTexModulateTevPipeline();
                 lbl_8055FD80 = GXResetSceneLightsPipeline;
-                lbl_8055FD70 = 1;
+                gXformDirty = 1;
                 break;
             case 3:
                 if (lbl_8055FD86 == lbl_8055FD0C) {
@@ -2884,7 +2901,7 @@ void fn_802D2B0C(void) {
                         fn_802DF4A8();
                         lbl_8055FD80 = GXResetWaterBumpTevPipelineA;
                     }
-                    lbl_8055FD70 = 1;
+                    gXformDirty = 1;
                 }
                 break;
             case 0:
@@ -2913,7 +2930,7 @@ void fn_802D2B0C(void) {
             dst[0xD] = tD;
         }
     }
-    fn_802D1C04();
+    gxApplyViewXform();
 }
 
 #pragma small_data off
@@ -2946,11 +2963,11 @@ void* fn_802D2D14(void) {
  *                     its third row negated, is written here and handed to
  *                     GXLoadPosMtxImm.
  *   GX_XF_DIRTY       set whenever the XF/transform state changes; cleared when
- *                     fn_802D1C04 next recomputes it.
+ *                     gxApplyViewXform next recomputes it.
  *   GX_XF_INDEX       transform preset currently applied (-1 = none). */
 #define GX_LIGHT_XF_MTX   lbl_804CA2D8
 #define GX_POSMTX_SCRATCH lbl_804C5650
-#define GX_XF_DIRTY       lbl_8055FD70
+#define GX_XF_DIRTY       gXformDirty
 #define GX_XF_INDEX       lbl_8055FD8C
 
 #pragma dont_inline on
@@ -3265,7 +3282,7 @@ void fn_802D3420(void) {
     *fifo = lbl_80564F88; *fifo = lbl_80564FBC; *fifo = lbl_80564FE4; *fifo = lbl_80564F88; *fifo = height;
     drInvalidateVertexFormatCache();
     gGxParams[0] = 1;
-    lbl_8055FD70 = 1;
+    gXformDirty = 1;
 }
 #pragma scheduling invalid_target
 void fn_802D362C(s32 arg0) {
@@ -3635,7 +3652,7 @@ extern int DCFlushRange(void *, unsigned long);
 extern int VISetNextFrameBuffer(void *);
 extern int VIWaitForRetrace(void);
 extern int VISetBlack(int);
-extern char lbl_8055FD70;
+extern char gXformDirty;
 extern int lbl_8055FD8C;
 extern int lbl_804CA2D8[];
 extern int lbl_804C5650[];
