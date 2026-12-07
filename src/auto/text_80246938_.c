@@ -578,45 +578,68 @@ extern s32 lbl_8055B860;
 extern s32 ArtSetGet(void *);
 extern s32 fn_80246938(void);
 
+#pragma push
+#pragma scheduling 603
 s32 fn_80246AE8(void) {
-    s32 args[5];
-    s32 text[6];
-    s32 result;
-    s32 values[20];
+    struct Header {
+        s32 v[5];
+    };
+    struct MenuEntry {
+        void *label;
+        s32 type;
+        void *value;
+        s32 flags;
+        s32 id;
+    };
+    struct Menu {
+        struct MenuEntry entries[3];
+        struct Header footer;
+    };
+    struct Frame {
+        struct Header args;
+        struct {
+            s32 vtable;
+            long long pad1;
+            s32 pad2;
+            s32 unk14;
+            s32 artSet;
+        } text;
+        struct Menu menu;
+    } frame;
+
+    void *textPtr;
 
     lbl_8055F25C = KERNEL_GetTimeMs();
-    text[0] = (s32)lbl_80343780;
-    text[5] = 0;
-    result = ArtSetGet(lbl_80343970);
-    args[0] = lbl_802FA38C[0];
-    args[1] = lbl_802FA38C[1];
-    args[2] = lbl_802FA38C[2];
-    args[3] = lbl_802FA38C[3];
-    args[4] = lbl_802FA38C[4];
-    values[0] = (s32)lbl_803432C0;
-    values[1] = 5;
-    values[2] = (s32)text;
-    values[3] = 0;
-    values[4] = 0;
-    values[5] = (s32)&lbl_8055BE90;
-    values[6] = 3;
-    values[7] = (s32)&lbl_80498908;
-    values[8] = 0x40;
-    values[9] = 0;
-    values[10] = (s32)&lbl_8055B860;
-    values[11] = 6;
-    values[12] = (s32)fn_80246938;
-    values[13] = -2;
-    values[14] = 0xD;
-    values[15] = lbl_804988F0[0];
-    values[16] = lbl_804988F0[1];
-    values[17] = lbl_804988F0[2];
-    values[18] = lbl_804988F0[3];
-    values[19] = lbl_804988F0[4];
-    args[1] = (s32)values;
-    runDescriptorUiFlow(args, -0x3E7, -0x3E7, 1);
-    text[0] = (s32)lbl_80343780;
-    fn_80235380(result);
+    frame.text.vtable = (s32)lbl_80343780;
+    frame.text.unk14 = 0;
+    textPtr = &frame.text;
+    frame.text.artSet = ArtSetGet(lbl_80343970);
+    lbl_80498908[0] = 0;
+    frame.menu.entries[0].type = 5;
+    frame.menu.entries[0].label = lbl_803432C0;
+    frame.menu.entries[0].value = textPtr;
+    frame.menu.entries[0].id = 0;
+    frame.menu.entries[0].flags = 0;
+    frame.menu.entries[1].type = 3;
+    frame.menu.entries[1].label = &lbl_8055BE90;
+    frame.menu.entries[1].value = lbl_80498908;
+    frame.menu.entries[1].flags = 0x40;
+    frame.menu.entries[1].id = 0;
+    frame.menu.entries[2].type = 6;
+    frame.menu.entries[2].label = &lbl_8055B860;
+    frame.menu.entries[2].value = (void *)fn_80246938;
+    frame.menu.entries[2].flags = -2;
+    frame.menu.entries[2].id = 0xD;
+    frame.menu.footer.v[0] = lbl_804988F0[0];
+    frame.menu.footer.v[1] = lbl_804988F0[1];
+    frame.menu.footer.v[2] = lbl_804988F0[2];
+    frame.menu.footer.v[3] = lbl_804988F0[3];
+    frame.menu.footer.v[4] = lbl_804988F0[4];
+    frame.args = *(struct Header *)lbl_802FA38C;
+    frame.args.v[1] = (s32)&frame.menu;
+    runDescriptorUiFlow(frame.args.v, -0x3E7, -0x3E7, 1);
+    frame.text.vtable = (s32)lbl_80343780;
+    fn_80235380(frame.text.artSet);
     return 1;
 }
 
