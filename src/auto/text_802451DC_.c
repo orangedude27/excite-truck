@@ -492,6 +492,7 @@ void fn_8024590C(int *a, int *b)
   DrawList_shutdown();
   fn_802C2B48();
 }
+#pragma pop
 
 extern int fn_8012C33C(void *, void *);
 extern int fn_80214D50(int);
