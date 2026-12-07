@@ -1499,23 +1499,23 @@ void fn_801808DC(void) {
         v->level2C[7] = f8C;
         v->flag340 = 0;
         v->flag341 = 0;
-        fn_801331C4(v->soundId, lbl_80332270, (char *)v + 0x2C);
-        fn_801331C4(v->soundId, lbl_80332258, (char *)v + 0x38);
-        fn_801331C4(v->soundId, lbl_80332248, (char *)v + 0x44);
-        fn_801331C4(v->soundId, lbl_80332238, (char *)v + 0x30);
-        fn_801331C4(v->soundId, lbl_80332220, (char *)v + 0x3C);
-        fn_801331C4(v->soundId, lbl_80332210, (char *)v + 0x48);
-        fn_801331C4(v->soundId, lbl_80332200, (char *)v + 0x34);
-        fn_801331C4(v->soundId, lbl_803321F0, (char *)v + 0x40);
-        fn_801331C4(v->soundId, lbl_803321E4, (char *)v + 0x4C);
-        fn_801331C4(v->soundId, lbl_803321D0, (char *)v + 0x60);
+        LoadFloatOption(v->soundId, lbl_80332270, (char *)v + 0x2C);
+        LoadFloatOption(v->soundId, lbl_80332258, (char *)v + 0x38);
+        LoadFloatOption(v->soundId, lbl_80332248, (char *)v + 0x44);
+        LoadFloatOption(v->soundId, lbl_80332238, (char *)v + 0x30);
+        LoadFloatOption(v->soundId, lbl_80332220, (char *)v + 0x3C);
+        LoadFloatOption(v->soundId, lbl_80332210, (char *)v + 0x48);
+        LoadFloatOption(v->soundId, lbl_80332200, (char *)v + 0x34);
+        LoadFloatOption(v->soundId, lbl_803321F0, (char *)v + 0x40);
+        LoadFloatOption(v->soundId, lbl_803321E4, (char *)v + 0x4C);
+        LoadFloatOption(v->soundId, lbl_803321D0, (char *)v + 0x60);
         v->flag5C = 1;
         fn_801333E8(v->soundId, lbl_803321C4, (char *)v + 0x340);
         fn_801333E8(v->soundId, lbl_803321B8, &v->flag341);
         v->flag5E = 1;
         {
-            float limit = lbl_80561C4C;
-            v->pad64 = fn_8014C8F8(v->pad60 - f48, limit, f48);
+            float limit;
+            v->pad64 = fn_8014C8F8(v->pad60 - f48, 0.0f, f48);
             limit = lbl_80561C4C;
             v->pad60 = fn_8014C8F8(v->pad60, limit, lbl_80561C48);
             limit = lbl_80561C94;
@@ -1545,16 +1545,9 @@ void fn_801808DC(void) {
 #pragma pop
         fn_802E8524(v->flag5C, v->axStackHead);
         {
-            register int *p1 = keyBase1;
-            register int *p2 = keyBase2;
-            keys1[0] = *p1++;
-            keys1[1] = *p1++;
-            keys1[2] = *p1++;
-            keys1[3] = *p1;
-            keys2[0] = *p2++;
-            keys2[1] = *p2++;
-            keys2[2] = *p2++;
-            keys2[3] = *p2;
+            typedef struct { int a[4]; } Key4;
+            *(Key4 *)keys1 = *(const Key4 *)lbl_802F9530;
+            *(Key4 *)keys2 = *(const Key4 *)lbl_802F9540;
         }
         readKey2 = keys2;
         readKey1 = keys1;
@@ -1594,12 +1587,12 @@ void fn_801808DC(void) {
         fn_801A7974((char *)v + 0x29C, lbl_803320C8, v->soundId);
         fn_801A7974((char *)v + 0x2AC, lbl_803320BC, v->soundId);
         fn_801A7974((char *)v + 0x2BC, lbl_803320B0, v->soundId);
-        fn_801331C4(v->soundId, lbl_8033209C, &lbl_8055A330);
-        fn_801331C4(v->soundId, lbl_8033208C, &lbl_8055A334);
-        fn_801331C4(v->soundId, lbl_80332078, &lbl_8055A338);
-        fn_801331C4(v->soundId, lbl_80332064, &lbl_8055A33C);
-        fn_801331C4(v->soundId, lbl_80332050, &lbl_8055A340);
-        fn_801331C4(v->soundId, lbl_8033203C, &lbl_8055A344);
+        LoadFloatOption(v->soundId, lbl_8033209C, &lbl_8055A330);
+        LoadFloatOption(v->soundId, lbl_8033208C, &lbl_8055A334);
+        LoadFloatOption(v->soundId, lbl_80332078, &lbl_8055A338);
+        LoadFloatOption(v->soundId, lbl_80332064, &lbl_8055A33C);
+        LoadFloatOption(v->soundId, lbl_80332050, &lbl_8055A340);
+        LoadFloatOption(v->soundId, lbl_8033203C, &lbl_8055A344);
         v->flag341 = 0;
         fn_801333E8(v->soundId, lbl_80332030, (char *)v + 0x341);
         v->pad345[1] = 0;
@@ -1666,10 +1659,10 @@ void fn_801808DC(void) {
             v->flag344 = 0;
             {
                 char buf[96];
-                if (fn_801298E8(buf, head) != 0 && ((*(int *)(buf + 0x50) & 0x10) != 0)) {
-                    *(volatile unsigned char *)((char *)v + 0x344) = 1;
-                    *(volatile unsigned char *)((char *)v + 0x344) = 1u;
+                if (copyPadStateRecord(buf, head) != 0 && ((*(int *)(buf + 0x50) & 0x10) != 0)) {
+                    v->flag344 = 1;
                 }
+                v->flag344 = 1;
             }
         }
     }
