@@ -24,7 +24,7 @@ static inline void b5_dispatch_nonnull(void *obj) {
 
 #pragma use_lmw_stmw off
 void fn_80127B5C(int arg0) {
-#pragma scheduling invalid_target
+#pragma scheduling 603
     unsigned char *entry;
     int i;
     int j;
@@ -39,33 +39,34 @@ void fn_80127B5C(int arg0) {
         } else {
             void *obj = *(void **)(entry + 4);
             if (obj != 0) {
-                void (*fn)(void *) = *(void (**)(void *))((char *)(*(void **)obj) + 0xC);
-                fn(obj);
+                b5_dispatch(obj);
             }
         }
     }
 
     ((unsigned char *)lbl_8041E098)[0] = 0;
-    entry = (unsigned char *)lbl_8041E098;
-    j = 0;
-    while (j < (count = *(volatile int *)&lbl_8041E098[1])) {
-        if (entry[20] != 0) {
-            if (j >= 0 && j < count) {
-                if (((unsigned char *)lbl_8041E098)[0] != 0) {
-                    entry[20] = 1;
-                } else {
-                    int last = *(volatile int *)&lbl_8041E098[1] - 1;
-                    unsigned char *src = (unsigned char *)lbl_8041E098 + last * 16;
-                    *(volatile int *)&lbl_8041E098[1] = last;
-                    *(int *)(entry + 8) = *(int *)(src + 8);
-                    *(int *)(entry + 12) = *(int *)(src + 12);
-                    *(int *)(entry + 16) = *(int *)(src + 16);
-                    entry[20] = src[20];
+    {
+        unsigned char *entry2 = (unsigned char *)lbl_8041E098;
+        j = 0;
+        while (j < (count = *(volatile int *)&lbl_8041E098[1])) {
+            if (entry2[20] != 0) {
+                if (j >= 0 && j < count) {
+                    if (((unsigned char *)lbl_8041E098)[0] != 0) {
+                        entry2[20] = 1;
+                    } else {
+                        int last = *(volatile int *)&lbl_8041E098[1] - 1;
+                        unsigned char *src = (unsigned char *)lbl_8041E098 + last * 16;
+                        *(volatile int *)&lbl_8041E098[1] = last;
+                        *(int *)(entry2 + 8) = *(int *)(src + 8);
+                        *(int *)(entry2 + 12) = *(int *)(src + 12);
+                        *(int *)(entry2 + 16) = *(int *)(src + 16);
+                        entry2[20] = src[20];
+                    }
                 }
+            } else {
+                entry2 += 16;
+                j++;
             }
-        } else {
-            entry += 16;
-            j++;
         }
     }
 
