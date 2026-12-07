@@ -131,12 +131,17 @@ void fn_80276098(void *arg0, void *arg1, float arg2, float arg3, float arg4, int
     o[(i + 1) % 3] = inv * t1;
     o[k] = inv * t2;
   }
-  *((float *) (&lbl_8049FD58[off + 0x24])) = a[3][0];
-  *((float *) (&lbl_8049FD58[off + 0x28])) = a[3][1];
-  *((float *) (&lbl_8049FD58[off + 0x2C])) = a[3][2];
+  {
+    float ax = a[3][0];
+    float ay = a[3][1];
+    float az = a[3][2];
+    trace = b[2][2] + (b[0][0] + b[1][1]);
+    *((float *) (&lbl_8049FD58[off + 0x24])) = ax;
+    *((float *) (&lbl_8049FD58[off + 0x28])) = ay;
+    *((float *) (&lbl_8049FD58[off + 0x2C])) = az;
+  }
   *((float *) (&lbl_8049FD58[off + 0x3C])) = arg2;
-  trace = (b[0][0] + b[1][1]) + b[2][2];
-  if ((trace + 1) > (lbl_80564048 + 1))
+  if (trace > lbl_80564048)
   {
     float d0;
     float d1;
@@ -144,11 +149,7 @@ void fn_80276098(void *arg0, void *arg1, float arg2, float arg3, float arg4, int
     float w;
     root = fn_8002F234(lbl_8056404C + trace);
     inv = lbl_80564050 / root;
-    do
-    {
-      d0 = b[1][2] - b[2][1];
-    }
-    while (0);
+    d0 = b[1][2] - b[2][1];
     w = lbl_80564050 * root;
     d1 = b[2][0] - b[0][2]; d2 = b[0][1] - b[1][0];
     *((float *) (&lbl_8049FD58[off + 0x20])) = w;
@@ -164,7 +165,7 @@ void fn_80276098(void *arg0, void *arg1, float arg2, float arg3, float arg4, int
     float t2;
     float w;
     i = 0;
-    if ((b[1][1] + 1) > (b[0][0] + 1))
+    if (b[1][1] > b[0][0])
     {
       i = 1;
     }
@@ -183,9 +184,14 @@ void fn_80276098(void *arg0, void *arg1, float arg2, float arg3, float arg4, int
     o[j] = inv * t1;
     o[k] = inv * t2;
   }
-  *((float *) (&lbl_8049FD58[off + 0x30])) = b[3][0];
-  *((float *) (&lbl_8049FD58[off + 0x34])) = b[3][1];
-  *((float *) (&lbl_8049FD58[off + 0x38])) = b[3][2];
+  {
+    float bx = b[3][0];
+    float by = b[3][1];
+    float bz = b[3][2];
+    *((float *) (&lbl_8049FD58[off + 0x30])) = bx;
+    *((float *) (&lbl_8049FD58[off + 0x34])) = by;
+    *((float *) (&lbl_8049FD58[off + 0x38])) = bz;
+  }
   *((float *) (&lbl_8049FD58[off + 0x40])) = arg3;
   *((int *) (&lbl_8049FD58[off + 0x4C])) = arg6;
   lbl_8049FD58[off] = 1;
@@ -200,93 +206,157 @@ extern void Abend_Log(const char *, ...);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2) {
-    int i, j, k;
-    float mat[4][3];
-    float quat[4];
-    float tmp[3];
-    int off;
-    float t, scalar, trace, root, inv, s;
-    float pf;
-    float *outm;
-    t = fn_80277704(arg2);
-    off = arg2 * 0x50;
-    outm = (float *)arg0;
-    if (*(int *)&lbl_8049FD58[off + 0x4C] != 0x22) {
-        float (*m)[3];
-        fn_8026A49C(arg2, *(int *)&lbl_8049FD58[off + 0x4C], (float *)mat, &scalar);
-        m = mat;
-        trace = m[0][0] + m[1][1] + m[2][2];
-        if (trace > lbl_80564048) {
-            root = (float)fn_8002F234(lbl_8056404C + trace);
-            inv = lbl_80564050 / root;
-            *(float *)&lbl_8049FD58[off + 0x20] = lbl_80564050 * root;
-            *(float *)&lbl_8049FD58[off + 0x14] = inv * (m[1][2] - m[2][1]);
-            *(float *)&lbl_8049FD58[off + 0x18] = inv * (m[2][0] - m[0][2]);
-            *(float *)&lbl_8049FD58[off + 0x1C] = inv * (m[0][1] - m[1][0]);
-        } else {
-            int k;
-            float *q = (float *)&lbl_8049FD58[off + 0x14];
-            i = 0;
-            if (m[1][1] > m[0][0]) i = 1;
-            if (m[2][2] > m[i][i]) i = 2;
-            j = (i + 1) % 3;
-            k = (j + 1) % 3;
-            root = (float)fn_8002F234(lbl_8056404C + (m[i][i] - (m[j][j] + m[k][k])));
-            inv = lbl_80564050 / root;
-            q[i] = lbl_80564050 * root;
-            q[3] = inv * (m[j][k] - m[k][j]);
-            q[j] = inv * (m[i][j] + m[j][i]);
-            q[k] = inv * (m[i][k] + m[k][i]);
-        }
-        *(float *)&lbl_8049FD58[off + 0x30] = m[3][0];
-        *(float *)&lbl_8049FD58[off + 0x34] = m[3][1];
-        *(float *)&lbl_8049FD58[off + 0x38] = m[3][2];
-        *(float *)&lbl_8049FD58[off + 0x40] = scalar;
+unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2)
+{
+  int i;
+  int j;
+  int k;
+  float mat[4][3];
+  float quat[4];
+  float tmp[3];
+  int off;
+  float t;
+  float scalar;
+  float trace;
+  float root;
+  float inv;
+  float __repair_phase_inv;
+  float s;
+  float x;
+  float __repair_phase_x;
+  float y;
+  float __repair_phase_y;
+  float z;
+  float __repair_phase_z;
+  float __repair_phase_w;
+  float x2;
+  float y2;
+  float z2;
+  float xx;
+  float __repair_phase_xx;
+  float yy;
+  float wx;
+  float yz;
+  float *outm;
+  t = fn_80277704(arg2);
+  off = arg2 * 0x50;
+  if ((*((int *) (&lbl_8049FD58[off + 0x4C]))) != 0x22)
+  {
+    float (*m)[3];
+    fn_8026A49C(arg2, *((int *) (&lbl_8049FD58[off + 0x4C])), (float *) mat, &scalar);
+    m = mat;
+    trace = (m[0][0] + m[1][1]) + m[2][2];
+    if (trace > lbl_80564048)
+    {
+      root = (float) fn_8002F234(lbl_8056404C + trace);
+      inv = lbl_80564050 / root;
+      *((float *) (&lbl_8049FD58[off + 0x20])) = lbl_80564050 * root;
+      *((float *) (&lbl_8049FD58[off + 0x14])) = inv * (m[1][2] - m[2][1]);
+      *((float *) (&lbl_8049FD58[off + 0x18])) = inv * (m[2][0] - m[0][2]);
+      *((float *) (&lbl_8049FD58[off + 0x1C])) = inv * (m[0][1] - m[1][0]);
     }
-    if (t >= lbl_8056404C || t < lbl_80564048) {
-        float x, y, z, w, x2, y2, z2, xx, yy, zz, wx, yz;
-        if (t < lbl_80564048) Abend_Log(lbl_80347384);
-        x = *(float *)&lbl_8049FD58[off + 0x14];
-        y = *(float *)&lbl_8049FD58[off + 0x18];
-        z = *(float *)&lbl_8049FD58[off + 0x1C];
-        w = *(float *)&lbl_8049FD58[off + 0x20];
-        x2 = x + x; y2 = y + y; z2 = z + z;
-        xx = x * x2; yy = y * y2; zz = z * z2; wx = w * x2; yz = y * z2;
-        outm[0] = lbl_8056404C - (yy + zz);
-        outm[4] = lbl_8056404C - (xx + zz);
-        outm[8] = lbl_8056404C - (xx + yy);
-        outm[7] = yz - wx; outm[5] = yz + wx;
-        outm[6] = x * z2 + w * y2; outm[3] = x * y2 - w * z2;
-        outm[1] = x * y2 + w * z2; outm[2] = x * z2 - w * y2;
-        outm[9] = *(float *)&lbl_8049FD58[off + 0x30];
-        outm[10] = *(float *)&lbl_8049FD58[off + 0x34];
-        outm[11] = *(float *)&lbl_8049FD58[off + 0x38];
-        *(float *)arg1 = *(float *)&lbl_8049FD58[off + 0x40];
-        lbl_8049FD58[off] = 0;
-    } else {
-        float x, y, z, w, x2, y2, z2, xx, yy, zz, wx, yz;
-        if (t < lbl_80564054) s = lbl_80564054;
-        else if (t > lbl_8056404C) s = lbl_8056404C;
-        else if (t > lbl_80564048) s = lbl_80564058 * t * t * t + lbl_8056405C * t * t;
-        else s = lbl_80564058 * t * t * t - lbl_8056405C * t * t;
-        fn_8012F57C(quat, (float *)&lbl_8049FD58[off + 4], (float *)&lbl_8049FD58[off + 0x14], s);
-        x = quat[0]; y = quat[1]; z = quat[2]; w = quat[3];
-        x2 = x + x; y2 = y + y; z2 = z + z;
-        xx = x * x2; yy = y * y2; zz = z * z2; wx = w * x2; yz = y * z2;
-        outm[0] = lbl_8056404C - (yy + zz);
-        outm[4] = lbl_8056404C - (xx + zz);
-        outm[8] = lbl_8056404C - (xx + yy);
-        outm[7] = yz - wx; outm[5] = yz + wx;
-        outm[6] = x * z2 + w * y2; outm[3] = x * y2 - w * z2;
-        outm[1] = x * y2 + w * z2; outm[2] = x * z2 - w * y2;
-        tmp[2] = *(float *)&lbl_8049FD58[off + 0x2C] + s * (*(float *)&lbl_8049FD58[off + 0x38] - *(float *)&lbl_8049FD58[off + 0x2C]);
-        tmp[1] = *(float *)&lbl_8049FD58[off + 0x28] + s * (*(float *)&lbl_8049FD58[off + 0x34] - *(float *)&lbl_8049FD58[off + 0x28]);
-        tmp[0] = *(float *)&lbl_8049FD58[off + 0x24] + s * (*(float *)&lbl_8049FD58[off + 0x30] - *(float *)&lbl_8049FD58[off + 0x24]);
-        outm[11] = tmp[2]; outm[10] = tmp[1]; outm[9] = tmp[0];
-        pf = *(float *)&lbl_8049FD58[off + 0x3C];
-        *(float *)arg1 = pf + s * (*(float *)&lbl_8049FD58[off + 0x40] - pf);
+    else
+    {
+      float *q = (float *) (&lbl_8049FD58[off + 0x14]);
+      i = 0;
+      if (m[1][1] > m[0][0])
+      {
+        i = 1;
+      }
+      if (m[2][2] > m[i][i])
+      {
+        i = 2;
+      }
+      j = (i + 1) % 3;
+      k = (j + 1) % 3;
+      root = (float) fn_8002F234(lbl_8056404C + (m[i][i] - (m[j][j] + m[k][k])));
+      __repair_phase_inv = lbl_80564050 / root;
+      q[i] = lbl_80564050 * root;
+      q[3] = __repair_phase_inv * (m[j][k] - m[k][j]);
+      q[j] = __repair_phase_inv * (m[i][j] + m[j][i]);
+      q[k] = __repair_phase_inv * (m[i][k] + m[k][i]);
     }
+    *((float *) (&lbl_8049FD58[off + 0x30])) = m[3][0];
+    *((float *) (&lbl_8049FD58[off + 0x34])) = m[3][1];
+    *((float *) (&lbl_8049FD58[off + 0x38])) = m[3][2];
+    *((float *) (&lbl_8049FD58[off + 0x40])) = scalar;
+  }
+  if ((t >= lbl_8056404C) || (t < lbl_80564048))
+  {
+    float yz_a1;
+    float wx_a1;
+    float zz_a1;
+    float yy_a1;
+    float *outm_a1;
+    float temp;
+    if (t < lbl_80564048)
+    {
+      Abend_Log(lbl_80347384);
+    }
+    temp = *((float *) (&lbl_8049FD58[off + 0x14]));
+    x = temp; z = *((float *) (&lbl_8049FD58[off + 0x1C]));
+    __repair_phase_inv = *((float *) (&lbl_8049FD58[off + 0x20])); y = *((float *) (&lbl_8049FD58[off + 0x18]));
+    z2 = z + z;
+    y2 = y + y;
+    yy_a1 = y * y2;
+    zz_a1 = z * z2;
+    outm_a1 = (float *) arg0;
+    outm_a1[0] = lbl_8056404C - (yy_a1 + zz_a1);
+    outm_a1[2] = ((x * y2) * (z + z)) - __repair_phase_inv;
+    outm_a1[1] = (__repair_phase_inv * z2) + (x * y2);
+    outm_a1[3] = (x * y2) - (__repair_phase_inv * z2);
+    x2 = x + x;
+    xx = x * x2;
+    outm_a1[4] = lbl_8056404C - (xx + zz_a1);
+    wx_a1 = __repair_phase_inv * x2;
+    yz_a1 = y * z2;
+    outm_a1[8] = lbl_8056404C - (xx + yy_a1);
+    outm_a1[7] = yz_a1 - wx_a1;
+    outm_a1[5] = yz_a1 + wx_a1;
+    outm_a1[6] = (x * z2) + (__repair_phase_inv * y2);
+    outm_a1[9] = *((float *) (&lbl_8049FD58[off + 0x30]));
+    outm_a1[10] = *((float *) (&lbl_8049FD58[off + 0x34]));
+    outm_a1[11] = *((float *) (&lbl_8049FD58[off + 0x38]));
+    *((float *) arg1) = *((float *) (&lbl_8049FD58[off + 0x40]));
+    lbl_8049FD58[off] = 0;
+  }
+  else
+  {
+    if (t < lbl_80564054)
+    {
+      s = lbl_80564054;
+    }
+    else
+      if (t > lbl_8056404C)
+    {
+      s = lbl_8056404C;
+    }
+    else
+      if (t > lbl_80564048)
+    {
+      s = (((lbl_80564058 * t) * t) * t) + ((lbl_8056405C * t) * t);
+    }
+    else
+    {
+      s = (((lbl_80564058 * t) * t) * t) - ((lbl_8056405C * t) * t);
+    }
+    fn_8012F57C(quat, (float *) (&lbl_8049FD58[off + 4]), (float *) (&lbl_8049FD58[off + 0x14]), s);
+    __repair_phase_x = quat[0]; __repair_phase_y = quat[1]; __repair_phase_z = quat[2]; __repair_phase_w = quat[3];
+    x2 = __repair_phase_x + __repair_phase_x; y2 = __repair_phase_y + __repair_phase_y; z2 = __repair_phase_z + __repair_phase_z;
+    __repair_phase_xx = __repair_phase_x * x2; yy = __repair_phase_y * y2; t = __repair_phase_z * z2; wx = __repair_phase_w * x2; yz = __repair_phase_y * z2;
+    outm = (float *) arg0;
+    outm[0] = lbl_8056404C - (yy + t);
+    outm[4] = lbl_8056404C - (__repair_phase_xx + t);
+    outm[8] = lbl_8056404C - (__repair_phase_xx + yy);
+    outm[7] = yz - wx; outm[5] = yz + wx;
+    outm[6] = (__repair_phase_x * z2) + (__repair_phase_w * y2); outm[3] = (__repair_phase_x * y2) - (__repair_phase_w * z2);
+    outm[2] = (__repair_phase_x * z2) - (__repair_phase_w * y2); outm[1] = (__repair_phase_x * y2) + (__repair_phase_w * z2);
+    tmp[2] = (*((float *) (&lbl_8049FD58[off + 0x2C]))) + (s * ((*((float *) (&lbl_8049FD58[off + 0x38]))) - (*((float *) (&lbl_8049FD58[off + 0x2C])))));
+    tmp[1] = (*((float *) (&lbl_8049FD58[off + 0x28]))) + (s * ((*((float *) (&lbl_8049FD58[off + 0x34]))) - (*((float *) (&lbl_8049FD58[off + 0x28])))));
+    tmp[0] = (*((float *) (&lbl_8049FD58[off + 0x24]))) + (s * ((*((float *) (&lbl_8049FD58[off + 0x30]))) - (*((float *) (&lbl_8049FD58[off + 0x24])))));
+    outm[11] = tmp[2]; outm[10] = tmp[1]; outm[9] = tmp[0];
+    *((float *) arg1) = ((float) (*((float *) (&lbl_8049FD58[off + 0x3C])))) + (s * ((*((float *) (&lbl_8049FD58[off + 0x40]))) - ((float) (*((float *) (&lbl_8049FD58[off + 0x3C]))))));
+  }
 }
 
 #pragma dont_inline on
@@ -892,115 +962,161 @@ int fn_80277960(void *name, void *outCamera, float *outParam) {
 void fn_80277A14(void *arg0, int arg1) {
     extern float lbl_804A15C0[];
     extern unsigned char lbl_804A0C60[];
-    extern float lbl_80564078, lbl_8056407C, lbl_80564080, lbl_80564084, lbl_80564088, lbl_8056408C;
-    extern float lbl_80564048, lbl_8056404C, lbl_80564050, lbl_80564054, lbl_80564058, lbl_8056405C, lbl_80564060;
-    extern float lbl_80564090, lbl_80564094, lbl_80564098, lbl_8056409C;
     extern float PSVECMag(void *);
-    extern double atan(double), cos(double), sin(double);
-    extern void fn_80015A20();
+    extern double atan(double);
+    extern double cos(double);
+    extern double sin(double);
+    extern void fn_80015A20(void *, const void *);
     extern void fn_80015B20(void *, void *, void *);
     extern void fn_80020434(void *, void *);
-    extern double fn_8002EF30(double, double, double);
+    extern double fn_8002EF30(double);
     extern double fn_8002EFB0(double, double);
-    extern int fn_80178CA4(void *, float);
-    extern void *fn_8017960C(int);
+    extern int fn_80178CA4(void);
+    extern void *getRegisteredObject(int);
     extern int fn_801B89F8(void);
-    extern float fn_801EA0E8(float, float, float, float, float, float, float, float);
+    extern float fn_801EA0E8(float, float);
     extern void fn_8026A51C(void *, signed char *, int);
     extern void fn_8026E22C(void *, void *, void *, float);
     extern void fn_8026E688(void *, void *, void *, void *, float);
     extern float fn_80277704(int);
-    float sp90[9], spB4[3], sp3C[3], sp30[3], sp24[3], sp18[3], spC[3];
-    float spC0[12];
+
+    struct Mtx12 { unsigned int words[12]; };
     signed char sp8;
+    float spC[3];
+    float sp18[3];
+    float sp24[3];
+    float sp30[3];
+    float sp3C[3];
+    float sp48[9];
+    float sp6C[9];
+    float sp90[9];
+    float spB4[3];
+    float spC0[12];
+
     float *cam = (float *)arg0;
-    register unsigned char *rec = lbl_804A0C60 + arg1 * 0x228;
-    register void *truck;
-    float f2, f29, f30, f31, f0, f1, f3, f4, f5, f6, f7;
-    unsigned int i;
+    unsigned char *rec = lbl_804A0C60 + arg1 * 0x228;
+    void *truck;
+    float f0, f1, f2, f3, f4, f5, f6, f7;
+    float f29, f30, f31;
 
     *(int *)(rec + 0x20) = *(int *)(rec + 0x24);
     *(int *)(rec + 0x10) = *(int *)(rec + 0x14);
-    *(void **)(rec + 0x140) = truck;
-    truck = fn_8017960C(*(int *)(rec + 0x20));
+    *(void **)(rec + 0x140) = getRegisteredObject(*(int *)(rec + 0x20));
     sp8 = 0;
     fn_8026A51C(rec, &sp8, arg1);
     if (fn_801B89F8() != 0) {
         fn_80020434((char *)arg0 + 0x58, (char *)arg0 + 0xBC);
         return;
     }
+
     f1 = fn_80277704(arg1);
-    f2 = lbl_8056404C;
-    if (f2 >= f1) f2 = f1;
-    if (f2 <= lbl_80564048) f2 = lbl_80564048;
-    f31 = lbl_80564054;
-    if (!(f2 < f31)) {
-        f31 = lbl_8056404C;
-        if (f2 <= f31) {
-            if (f2 > lbl_80564048)
-                f31 = f2 * (lbl_80564058 * f2 * f2) + (lbl_8056405C * f2 * f2);
-            else
-                f31 = f2 * (lbl_80564058 * f2 * f2) - (lbl_8056405C * f2 * f2);
+    f2 = 1.0f;
+    f2 = (f2 < f1) ? f2 : f1;
+    f2 = (f2 > 0.0f) ? f2 : 0.0f;
+    f31 = -1.0f;
+    if (f2 < f31) {
+    } else {
+        f31 = 1.0f;
+        if (f2 > f31) {
+        } else {
+            if (f2 > 0.0f) {
+                f31 = f2 * ((-2.0f * f2) * f2) + (3.0f * f2) * f2;
+            } else {
+                f31 = f2 * ((-2.0f * f2) * f2) - (3.0f * f2) * f2;
+            }
         }
     }
-    spB4[0] = cam[0x3C];
+
+    spB4[0] = cam[0x39];
     spB4[1] = cam[0x3A];
     spB4[2] = cam[0x3B];
+
     f30 = (float)fn_8002EFB0(cam[0x36], cam[0x38]);
     f29 = (float)cos(f30);
     f4 = (float)sin(f30);
     f2 = -f4;
-    sp90[0] = f29; sp90[1] = lbl_80564048; sp90[2] = f2;
-    sp90[3] = lbl_80564048; sp90[4] = lbl_8056404C; sp90[5] = lbl_80564048;
-    sp90[6] = f4; sp90[7] = lbl_80564048; sp90[8] = f29;
-    sp3C[0] = lbl_80564048; sp3C[1] = f31 * lbl_80564078; sp3C[2] = lbl_80564048;
-    ((void (*)(void *, void *, float, float, float, float))fn_80015A20)(spC0, sp3C, lbl_8056404C, f2, lbl_80564048, f4);
-    fn_80015B20(sp90, spC0, sp90);
-    sp30[0] = lbl_80564048; sp30[1] = lbl_8056407C; sp30[2] = lbl_80564048;
-    ((void (*)(void *, void *, float))fn_80015A20)(spC0, sp30, lbl_8056407C);
-    fn_80015B20(sp90, spC0, sp90);
-    spC[0] = lbl_80564080 * sp90[6] + lbl_80564048 * sp90[0] + lbl_80564048 * sp90[3];
-    sp24[0] = lbl_80564048; sp24[1] = lbl_80564048; sp24[2] = lbl_80564080;
-    spC[1] = lbl_80564080 * sp90[7] + lbl_80564048 * sp90[1] + lbl_80564048 * sp90[4];
-    spC[2] = lbl_80564080 * sp90[8] + lbl_80564048 * sp90[2] + lbl_80564048 * sp90[5];
+    sp90[0] = f29; sp90[1] = 0.0f; sp90[2] = f2;
+    sp90[3] = 0.0f; sp90[4] = 1.0f; sp90[5] = 0.0f;
+    sp90[6] = f4; sp90[7] = 0.0f; sp90[8] = f29;
+
+    sp3C[0] = 0.0f;
+    sp3C[1] = f31 * 2.6179938f;
+    sp3C[2] = 0.0f;
+    fn_80015A20(sp6C, sp3C);
+    fn_80015B20(sp90, sp6C, sp90);
+
+    sp30[0] = 0.2617994f;
+    sp30[1] = 0.0f;
+    sp30[2] = 0.0f;
+    fn_80015A20(sp48, sp30);
+    fn_80015B20(sp90, sp48, sp90);
+
+    sp24[0] = 0.0f;
+    sp24[1] = 0.0f;
+    sp24[2] = -8.0f;
+    if (spC == sp24) {
+        float x = sp24[2] * sp90[6] + (sp24[0] * sp90[0] + sp24[1] * sp90[3]);
+        float y = sp24[2] * sp90[7] + (sp24[0] * sp90[1] + sp24[1] * sp90[4]);
+        float z = sp24[2] * sp90[8] + (sp24[0] * sp90[2] + sp24[1] * sp90[5]);
+        spC[0] = x;
+        spC[1] = y;
+        spC[2] = z;
+    } else {
+        spC[0] = sp24[2] * sp90[6] + (sp24[0] * sp90[0] + sp24[1] * sp90[3]);
+        spC[1] = sp24[2] * sp90[7] + (sp24[0] * sp90[1] + sp24[1] * sp90[4]);
+        spC[2] = sp24[2] * sp90[8] + (sp24[0] * sp90[2] + sp24[1] * sp90[5]);
+    }
+
     spB4[0] += spC[0];
     spB4[1] += spC[1];
     spB4[2] += spC[2];
+
+    truck = *(void **)((char *)arg0 + 0x140);
     f1 = PSVECMag((char *)truck + 0x118);
-    f0 = lbl_8056404C;
-    if (f0 < f1) f0 = f1;
-    f29 = *(float *)((char *)truck + 0x118 + 4) / f0;
-    if (*(int *)((char *)truck + 0x2620) == 0 && *(float *)((char *)truck + 0x118 + 4) < lbl_80564048) {
-        f0 = (-(cam[0x3A] - fn_801EA0E8(cam[0x39], cam[0x3B], 0,0,0,0,0,0)) / *(float *)((char *)truck + 0x118 + 4) - f29) / (lbl_80564048 - f29);
-        f3 = lbl_8056404C;
-        if (f3 >= f0) f3 = f0;
-        if (f3 <= lbl_80564048) f3 = lbl_80564048;
-        f29 = lbl_80564084 + f3 * lbl_80564054;
+    f0 = 1.0f;
+    if (f0 < f1) {
+        f0 = f1;
     }
-    i = arg1 * 4;
-    f7 = lbl_804A15C0[i];
+    f29 = *(float *)((char *)truck + 0x11C) / f0;
+    if (*(int *)((char *)truck + 0x2620) == 0 && *(float *)((char *)truck + 0x11C) < 0.0f) {
+        f0 = ((-(cam[0x3A] - fn_801EA0E8(cam[0x39], cam[0x3B])) / *(float *)((char *)truck + 0x11C)) - f29) / (0.0f - f29);
+        f3 = 1.0f;
+        f3 = (f3 < f0) ? f3 : f0;
+        f3 = (f3 > 0.0f) ? f3 : 0.0f;
+        f29 = 1.25f + f3 * -1.0f;
+    }
+
+    f7 = lbl_804A15C0[arg1];
     f6 = f29 - f7;
-    f5 = f7 + lbl_80564088 * f6;
-    f4 = lbl_80564090 * f5;
-    f3 = lbl_8056408C * f4;
+    f5 = f7 + 0.1f * f6;
+    f4 = 8.0f * f5;
+    lbl_804A15C0[arg1] = f5;
+    f3 = 0.65f * f4;
     spB4[1] += f3;
-    lbl_804A15C0[i] = f5;
-    f0 = lbl_80564094 + fn_801EA0E8(lbl_804A15C0[0], spB4[0], spB4[2], f3, f4, f5, f6, f7);
-    if (spB4[1] <= f0) spB4[1] = f0;
-    sp18[0] = lbl_80564048; sp18[1] = lbl_8056404C; sp18[2] = lbl_80564048;
-    fn_8026E688(sp90, spB4, (char *)arg0 + 0xE4, sp18, lbl_80564048);
-    f29 = lbl_80564098;
+    f0 = 4.0f + fn_801EA0E8(spB4[0], spB4[2]);
+    spB4[1] = (spB4[1] > f0) ? spB4[1] : f0;
+
+    sp18[0] = 0.0f;
+    sp18[1] = 1.0f;
+    sp18[2] = 0.0f;
+    fn_8026E688(sp90, spB4, (char *)arg0 + 0xE4, sp18, 0.0f);
+
+    f29 = 1.0471976f;
     fn_8026E22C(spC0, (char *)rec + 0x58, sp90, f31);
     f1 = *(float *)(rec + 0xBC);
     f29 = f1 + f31 * (f29 - f1);
-    if (fn_80178CA4(rec, f1) == 2) {
-        f3 = f31 * lbl_8056409C;
-        f29 = lbl_80564060 * (float)atan((lbl_8056404C + f3) * (float)fn_8002EF30(f29 * lbl_80564050, lbl_8056404C, f3));
+    if (fn_80178CA4() == 2) {
+        f3 = f31 * -0.35000002f;
+        f1 = (float)fn_8002EF30(f29 * 0.5f);
+        f29 = 1.0f + f3;
+        f29 = 2.0f * (float)atan(f29 * f1);
     }
-    for (i = 0; i < 12; i++) *(int *)((char *)arg0 + 0x58 + i * 4) = *(int *)&spC0[i];
+
+    *(struct Mtx12 *)((char *)arg0 + 0x58) = *(struct Mtx12 *)spC0;
     *(float *)((char *)arg0 + 0xBC) = f29;
 }
 
+#pragma processor gekko
 #pragma cplusplus on
 /* Fills a CameraEntry record from a camera object's named float parameters and its name string. */ extern "C" void initCameraEntryFromConfig(void *entry, void *camera, int entryIndex) {
     /* Initialize a camera/entry record by reading named float fields and a name string from a config object. */
