@@ -197,11 +197,13 @@ void *fn_8017D688(void) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
+#pragma scheduling 603
 #pragma cplusplus on
 #pragma ppc_psq_save off
 #pragma opt_propagation off
 extern "C" void fn_8017D6E0(void *arg0, void *arg1) {
+char *__repair_addr;
+
     char *a = (char *)arg0;
     char *b = (char *)arg1;
     float v[3];
@@ -210,13 +212,15 @@ extern "C" void fn_8017D6E0(void *arg0, void *arg1) {
     char *obj;
     void *sub;
     fn_8017B0F8();
-    f5 = 4.45f * *(float *)(b + 0x24) / 0.0254f;
+__repair_addr = (char *)(b + 0x24);
+
+    f5 = 4.45f * *(float *)(__repair_addr) / 0.0254f;
     f31 = *(float *)(b + 0x2C);
+    f30 = 0.0254f * *(float *)(b + 0x20);
+    sq = *(float *)(b + 0x28) * *(float *)(b + 0x28);
     v[0] = 0.0f;
     v[1] = 0.0f;
     v[2] = 0.0f;
-    sq = *(float *)(b + 0x28) * *(float *)(b + 0x28);
-    f30 = 0.0254f * *(float *)(b + 0x20);
     *(int *)(a + 0x1F8) = *(int *)(b + 0x18);
     f29 = f5 * sq;
     fn_8017D380(pos, *(int *)(a + 0x1F8));
@@ -230,7 +234,9 @@ extern "C" void fn_8017D6E0(void *arg0, void *arg1) {
     *(float *)(a + 0x22C) = *(float *)(b + 0x3C);
     obj = (char *)operatorNew(0x54, lbl_80331DB4);
     if (obj != 0) {
-        f32 zero = 0.0f;
+        float vz = v[2];
+        float vy = v[1];
+        float vx = v[0];
         *(void **)(obj + 0xC) = a + 0x3C;
         *(void **)(obj + 4) = arg0;
         *(int *)(obj + 8) = 0;
@@ -241,17 +247,17 @@ extern "C" void fn_8017D6E0(void *arg0, void *arg1) {
         *(int *)(obj + 0x1C) = 0;
         *(void **)obj = lbl_80333B48;
         *(float *)(obj + 0x24) = f30;
-        *(float *)(obj + 0x34) = zero;
-        *(float *)(obj + 0x38) = zero;
-        *(float *)(obj + 0x3C) = zero;
-        *(float *)(obj + 0x40) = zero;
-        *(float *)(obj + 0x44) = zero;
-        *(float *)(obj + 0x48) = zero;
+        *(float *)(obj + 0x34) = 0.0f;
+        *(float *)(obj + 0x38) = 0.0f;
+        *(float *)(obj + 0x3C) = 0.0f;
+        *(float *)(obj + 0x40) = 0.0f;
+        *(float *)(obj + 0x44) = 0.0f;
+        *(float *)(obj + 0x48) = 0.0f;
         *(char *)(obj + 0x4C) = 0;
-        *(float *)(obj + 0x28) = v[0];
-        *(float *)(obj + 0x50) = zero;
-        *(float *)(obj + 0x2C) = v[1];
-        *(float *)(obj + 0x30) = v[2];
+        *(float *)(obj + 0x50) = 0.0f;
+        *(float *)(obj + 0x28) = vx;
+        *(float *)(obj + 0x2C) = vy;
+        *(float *)(obj + 0x30) = vz;
         if (arg0 != 0) fn_8019EECC(arg0, obj + 0x28);
     }
     ((VObj_8017D6E0 *)obj)->f40(0x3E9);
@@ -264,15 +270,12 @@ extern "C" void fn_8017D6E0(void *arg0, void *arg1) {
     if (arg0 != 0) sub = a + 0x1EC;
     fn_801D0C58(sub, *(int *)(a + 0x1F8), 0);
     {
-        float x = *(float *)(a + 0x60);
-        float y = *(float *)(a + 0x64);
-        float z = *(float *)(a + 0x68);
-        *(float *)(a + 0x200) = x;
-        *(float *)(a + 0x204) = y;
-        *(float *)(a + 0x208) = z;
-        *(float *)(a + 0x20C) = x;
-        *(float *)(a + 0x210) = y;
-        *(float *)(a + 0x214) = z;
+        *(float *)(a + 0x200) = *(float *)(a + 0x60);
+        *(float *)(a + 0x204) = *(float *)(a + 0x64);
+        *(float *)(a + 0x208) = *(float *)(a + 0x68);
+        *(float *)(a + 0x20C) = *(float *)(a + 0x60);
+        *(float *)(a + 0x210) = *(float *)(a + 0x64);
+        *(float *)(a + 0x214) = *(float *)(a + 0x68);
     }
     *(int *)(a + 0x218) = fn_802077A4(lbl_80331DA4, 5, a + 0x118, a + 0x200);
     *(int *)(a + 0x21C) = fn_802077A4(lbl_80331D98, 8, a + 0x118, a + 0x60);
@@ -579,8 +582,8 @@ void fn_8017DEE0(void *arg0, long arg1, long arg2, short arg3, float farg0)
   *((float *) (((char *) arg0) + 0x128)) = 0.0f;
   *((float *) (((char *) arg0) + 0x12C)) = 0.0f;
   *((short *) (((char *) arg0) + 0x6C)) = arg3;
-  *(((unsigned char *) arg0) + 0x1E9) = 1;
   ((int *) m)[0] = ((int *) arg1)[0];
+  *(((unsigned char *) arg0) + 0x1E9) = 1;
   ((int *) m)[1] = ((int *) arg1)[1];
   ((int *) m)[2] = ((int *) arg1)[2];
   ((int *) m)[3] = ((int *) arg1)[3];
@@ -597,9 +600,9 @@ void fn_8017DEE0(void *arg0, long arg1, long arg2, short arg3, float farg0)
     vx = src[0];
     vy = src[1];
     vz = src[2];
-    point[0] = ((vy * m[3]) + (vz * m[6])) + (vx * m[0]);
+    point[0] = ((vz * m[6]) + (vy * m[3])) + (m[0] * vx);
     point[1] = ((vx * m[1]) + (vy * m[4])) + (vz * ((0, m[7])));
-    point[2] = ((vx * m[2]) + (vy * m[5])) + (vz * m[8]);
+    point[2] = ((vy * m[5]) + (vx * m[2])) + (vz * m[8]);
   }
   else
   {
@@ -627,11 +630,7 @@ void fn_8017DEE0(void *arg0, long arg1, long arg2, short arg3, float farg0)
   *((int *) (((char *) arg0) + 0x68)) = ((int *) m)[11];
   updateNodeTransform(arg0);
   flags = lbl_8055D430;
-  var_r3 = 0;
-  if ((flags & 1) && (flags & 0x80))
-  {
-    var_r3 = 1;
-  }
+  var_r3 = ((flags & 1) && (flags & 0x80)) ? (1) : (0);
   if (var_r3 != 0)
   {
     *((float *) (((char *) arg0) + 0x118)) = 0.0f;
@@ -643,15 +642,11 @@ void fn_8017DEE0(void *arg0, long arg1, long arg2, short arg3, float farg0)
   }
   else
   {
-    var_r3_2 = 0;
-    if ((lbl_8055D430 & 1) && (flags & 0x10))
-    {
-      var_r3_2 = 1;
-    }
+    var_r3_2 = ((lbl_8055D430 & 1) && (flags & 0x10)) ? (1) : (0);
     if (var_r3_2 != 0)
     {
       tmp[0] = (m[6] * 0.707f) + (m[3] * 0.4949f);
-      tmp[1] = (m[7] * 0.707f) + (m[4] * 0.4949f);
+      tmp[1] = ((0, m[7] * 0.707f)) + (m[4] * 0.4949f);
       tmp[2] = (m[8] * 0.707f) + (m[5] * .4949f);
       *((float *) (((char *) arg0) + 0x118)) = tmp[0] * (35.5556f * farg0);
       *((float *) (((char *) arg0) + 0x11C)) = tmp[1] * (35.5556f * farg0);
