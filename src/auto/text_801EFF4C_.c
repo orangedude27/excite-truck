@@ -1270,7 +1270,6 @@ int fn_801F1978(int wheelState) {
 }
 #pragma pop
 short fn_801EAC3C(void);
-int fn_801F1494(int, void *, short);
 int fn_801EAB2C(void);
 int fn_801EAB80(void *, int);
 int fn_80297988(void *);
