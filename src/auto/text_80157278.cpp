@@ -3298,11 +3298,17 @@ extern "C" unsigned long long fn_8015C1B0(Unk801577F0 *arg0)
   *((f32 *) (((u8 *) arg0) + 0x27c)) = tail;
 }
 #pragma pop
+/* Per-frame update of a timed bonus tracker (the object fn_8015C564 feeds, which stores
+ * the last bonus value at +0x278 and its rounded count at +0x274): book the value
+ * collected since the last frame into the pending count (+0x26C) and start scoring it,
+ * run the hold timer (+0x254) down one frame, and once that runs out or the last record
+ * was reached, finalize the pending count.  The +0x27C linger timer then clears the
+ * accumulated value.  Returns the score of the finalized bonus, or 0 if none was scored. */
 extern "C" f32 updateTimedBonusTracker(void *arg0, void *arg1) {
-    f32 var_f31 = lbl_80561754;
-    s32 var_r28 = 0;
-    s32 temp_r0;
-    s32 temp_r0_2;
+    f32 score = lbl_80561754;
+    s32 atLastRecord = 0;
+    s32 pendingTotal;
+    s32 vehicleState;
     f32 accumulated = *(f32*)((char*)arg0 + 0x278);
     f32 magnitude = (f32)__fabs(accumulated);
     struct V13 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(void*); };
@@ -3310,14 +3316,15 @@ extern "C" f32 updateTimedBonusTracker(void *arg0, void *arg1) {
     if (!(magnitude <= lbl_80558DC4[0])) {
         f32 zero = lbl_80561754;
         s32 pending = *(s32*)((char*)arg0 + 0x26C);
-        s32 events = *(s32*)((char*)arg0 + 0x274);
+        s32 events = *(s32*)((char*)arg0 + 0x274);      // bonus events counted since the last frame
         *(s32*)((char*)arg0 + 0x26C) = pending + events;
         {
+            // round the accumulated value away from zero
             f32 rounded = (accumulated < zero) ? accumulated - lbl_80561760 : lbl_80561760 + accumulated;
             if ((s32)rounded > 0) {
                 s32 extra;
                 if (*(s32*)((char*)arg0 + 0x274) != 0) {
-                    extra = 0;
+                    extra = 0;                          // this frame's events were already added above
                 } else {
                     f32 value = *(f32*)((char*)arg0 + 0x278);
                     f32 roundedBack = (value < lbl_80561754) ? value - lbl_80561760 : lbl_80561760 + value;
@@ -3326,14 +3333,14 @@ extern "C" f32 updateTimedBonusTracker(void *arg0, void *arg1) {
                 {
                     f32 one;
                     f32 gain = *(f32*)((char*)arg0 + 0x250);
-                    temp_r0 = *(s32*)((char*)arg0 + 0x26C) + extra;
+                    pendingTotal = *(s32*)((char*)arg0 + 0x26C) + extra;
                     one = 1.0f;
-                    *(s32*)((char*)arg0 + 0x264) = temp_r0;
-                    *(s32*)((char*)arg0 + 0x260) = temp_r0;
-                    *(f32*)((char*)arg0 + 0x254) = gain;
+                    *(s32*)((char*)arg0 + 0x264) = pendingTotal;
+                    *(s32*)((char*)arg0 + 0x260) = pendingTotal;
+                    *(f32*)((char*)arg0 + 0x254) = gain;    // restart the hold timer
                     *(f32*)((char*)arg0 + 0x25C) = one;
                 }
-                ((Fn8015889C*)arg0)->v32();
+                ((Fn8015889C*)arg0)->v32();                 // score the queued events
                 if (*(s32*)((char*)arg0 + 0x248) != 0) {
                     void *displayState = *(void**)((char*)arg0 + 0x268);
                     if (displayState != 0) {
@@ -3344,40 +3351,42 @@ extern "C" f32 updateTimedBonusTracker(void *arg0, void *arg1) {
         }
     }
 
+    // hold timer: one frame less, but never below zero (lbl_8056177C is one 60 Hz frame)
     *(f32*)((char*)arg0 + 0x254) = fn_801429D0(lbl_80561754, *(f32*)((char*)arg0 + 0x254) - lbl_8056177C);
     if ((fn_8015A404(arg1) == 0) && (((Fn8015889C*)arg0)->v37() == 0)) {
+        // the car stands and this tracker may not time out: hold two frames of time left
         *(f32*)((char*)arg0 + 0x254) = fn_801429D0(*(f32*)((char*)arg0 + 0x254), lbl_8056179C);
     }
 
-    var_f31 = lbl_80561754;
-    var_r28 = 0;
+    score = lbl_80561754;
+    atLastRecord = 0;
     if (((Fn8015889C*)arg0)->v39() != 0) {
-        temp_r0 = getBonusTrackerRecordCount(arg0) - 1;
+        pendingTotal = getBonusTrackerRecordCount(arg0) - 1;   // index of the last record
         {
             s32 recordIndex = ((Fn8015889C*)arg0)->v23();
-            if (recordIndex == temp_r0) {
-                var_r28 = 1;
+            if (recordIndex == pendingTotal) {
+                atLastRecord = 1;
             }
         }
     }
 
-    if ((fn_80141F7C(*(f32*)((char*)arg0 + 0x254)) != 0) || (var_r28 != 0)) {
+    if ((fn_80141F7C(*(f32*)((char*)arg0 + 0x254)) != 0) || (atLastRecord != 0)) {   // hold timer expired
         if (*(s32*)((char*)arg0 + 0x264) > 0) {
-            var_f31 = ((f32 (*)(void*, void*))fn_8015A368)(arg0, arg1);
+            score = ((f32 (*)(void*, void*))fn_8015A368)(arg0, arg1);
         }
-        if (var_r28 == 0) {
+        if (atLastRecord == 0) {
             flushPendingBonusEvent((Unk8015A368C*)arg0);
         }
     } else if (*(s32*)((char*)arg0 + 0x264) > 0) {
-        ((Fn8015889C*)arg0)->v34();
+        ((Fn8015889C*)arg0)->v34();                     // refresh the popup while the bonus keeps scoring
     }
 
     if (*(s32*)((char*)arg0 + 0x274) > 0) {
         ((V13*)arg0)->v13(arg1);
     }
 
-    if ((*(s32*)((char*)arg0 + 0x274) > 0) || ((temp_r0_2 = *(s32*)((char*)arg1 + 0x2620), temp_r0_2 > 0) != 0)) {
-        f32 lingerTime = *(f32*)((char*)arg0 + 0x27C) + fn_801E7E24();
+    if ((*(s32*)((char*)arg0 + 0x274) > 0) || ((vehicleState = *(s32*)((char*)arg1 + 0x2620), vehicleState > 0) != 0)) {
+        f32 lingerTime = *(f32*)((char*)arg0 + 0x27C) + fn_801E7E24();   // linger while events or the car keep it alive
         *(f32*)((char*)arg0 + 0x27C) = lingerTime;
         if ((*(s32*)((char*)arg0 + 0x274) > 0) || (lingerTime > lbl_805617C4)) {
             s32 queued = *(s32*)((char*)arg0 + 0x26C);
@@ -3387,11 +3396,11 @@ extern "C" f32 updateTimedBonusTracker(void *arg0, void *arg1) {
             }
             *(f32*)((char*)arg0 + 0x278) = lbl_80561754;
         }
-    } else if (temp_r0_2 == 0) {
+    } else if (vehicleState == 0) {
         *(f32*)((char*)arg0 + 0x27C) = lbl_80561754;
     }
     *(s32*)((char*)arg0 + 0x274) = 0;
-    return var_f31;
+    return score;
 }
 #pragma pop
 
