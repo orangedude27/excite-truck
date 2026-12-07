@@ -154,23 +154,22 @@ __declspec(section ".sdata") extern char lbl_8055ADB0[];
 extern char lbl_80339240[];
 extern char lbl_8033924C[];
 void *fn_801DA8C8(const char *arg0, const char *arg1) {
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling 603
     char *stack[512];
-    void *space;
+    int i;
     const char *name;
     const char *text;
-    char *entry;
-    char *result;
-    struct { int count; int offset; } c;
     int matchAll;
-    int i;
+    char *entry;
+    void *space;
+    int count;
+    char *result;
 
     space = lbl_8055E984;
     name = arg0;
     text = arg1;
-    c.count = 0;
-    c.offset = 0;
-    result = 0;
+    count = 0;
     matchAll = strcmp(name, lbl_8055ADB0) == 0;
     entry = (char *)space + 8;
     for (i = 0; i < *(int *)((char *)space + 0x5808); i++) {
@@ -178,43 +177,40 @@ void *fn_801DA8C8(const char *arg0, const char *arg1) {
             if (strcmp(entry, name) != 0) goto next;
         }
         if (fn_801D9FC4((char **)*(void **)((char *)entry + 0x28), text) != 0) {
-            *(char **)((char *)stack + c.offset) = entry;
-            c.count++;
-            c.offset += 4;
+            stack[count++] = entry;
         }
     next:
         entry += 0x2C;
     }
-    if (c.count > 0) {
-        char *dst;
+    result = 0;
+    if (count > 0) {
+        s32 c2;
         int len;
-        unsigned char c2;
+        unsigned char *dst;
         unsigned char *src;
         result = operatorNew(0x20, lbl_80339240);
         if (result != 0) {
             *(void **)result = lbl_80339288;
-            dst = (char *)result + 0x10;
-            len = 0x10;
-            *(int *)((char *)result + 0xC) = c.count;
-            while (--len > 0) {
-            }
-            dst[-1] = 0;
+            dst = (unsigned char *)result + 0x10;
             src = (unsigned char *)text;
-            do {
-                c2 = *src++;
-                *dst++ = c2;
-            } while ((signed char)c2 != 0);
+            len = 0x10;
+            *(int *)((char *)result + 0xC) = count;
+            goto copy_body;
+        copy_check:
+            len--;
+            if (len > 0) goto copy_body;
+            dst[-1] = 0;
+            goto copied;
+        copy_body:
+            c2 = *src++;
+            *dst++ = c2;
+            if ((signed char)c2 != 0) goto copy_check;
+        copied:
             *(int *)((char *)result + 8) = 0;
             *(void **)((char *)result + 4) = (void *)operatorNewArray(*(int *)((char *)result + 0xC) * 4, lbl_8033924C);
-            for (i = 0; i < c.count; i++) {
-                void **arr;
-                int pos;
-                arr = *(void ***)((char *)result + 4);
-                pos = *(int *)((char *)result + 8);
-                *(void **)((char *)arr + pos * 4) = stack[i];
-                pos += 1;
-                *(int *)((char *)result + 8) = pos;
-            }
+        }
+        for (i = 0; i < count; i++) {
+            (*(void ***)((char *)result + 4))[(*(int *)((char *)result + 8))++] = stack[i];
         }
     }
     return result;
@@ -235,12 +231,6 @@ void *__dt__14CollisionSpaceFv_801DAB70(void *this_, int flag) {
     return this_;
 }
 
-#pragma push
-#pragma processor 750
-#pragma ppc_psq_save off
-#pragma opt_loop_invariants off
-#pragma opt_common_subs off
-#pragma scheduling invalid_target
 float fn_801DABD4(void *arg0) {
     float value;
     float max = 0.0f;
@@ -258,7 +248,6 @@ check:
         goto loop;
     return max;
 }
-#pragma pop
 float fn_801DAC5C(void *arg0)
 {
     /* Returns the maximum float value at offset +0xC of each item's +0x28 data, or 0.0 if there are no items. */
