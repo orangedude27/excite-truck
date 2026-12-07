@@ -4743,44 +4743,42 @@ extern "C" void DisposeCallbackFunc__Q36nw4hbm3snd9SoundHeapFPvUlPv(void* start,
                                                                               user);
 }
 
-#pragma push
-#pragma scheduling off
-extern "C" void __ct__Q36nw4hbm3snd11SoundPlayerFv(void* self) {
-    u8* p = (u8*)self;
-    register u32 one = 1;
-    register u32 zero = 0;
-    register f32 initialValue = lbl_805610B8;
-    *(volatile u32*)(p + 4) = zero;
-    register u8* firstList = p + 4;
-    register u8* secondList = p + 0x10;
-    *(volatile u32*)(p + 8) = zero;
-    register u8* thirdList = p + 0x1c;
-    *(volatile u32*)(p + 0x10) = zero;
-    *(volatile u32*)(p + 0x14) = zero;
-    *(volatile u32*)(p + 0x1c) = zero;
-    *(volatile u32*)(p + 0x20) = zero;
-    *(u32*)p = zero;
-    *(u32*)(p + 4) = (u32)firstList;
-    *(u32*)(p + 8) = (u32)firstList;
-    *(u32*)(p + 0xc) = zero;
-    *(u32*)(p + 0x10) = (u32)secondList;
-    *(u32*)(p + 0x14) = (u32)secondList;
-    *(u32*)(p + 0x18) = zero;
-    *(u32*)(p + 0x1c) = (u32)thirdList;
-    *(u32*)(p + 0x20) = (u32)thirdList;
-    *(u16*)(p + 0x24) = one;
-    *(u16*)(p + 0x26) = one;
-    *(u8*)(p + 0x2d) = zero;
-    *(f32*)(p + 0x28) = initialValue;
-    *(u32*)(p + 0x30) = one;
-    *(u8*)(p + 0x2c) = zero;
-    *(f32*)(p + 0x34) = initialValue;
-    *(f32*)(p + 0x38) = initialValue;
-    *(f32*)(p + 0x3c) = initialValue;
-    *(f32*)(p + 0x40) = initialValue;
-    *(f32*)(p + 0x44) = initialValue;
+extern "C" void __ct__Q36nw4hbm3snd11SoundPlayerFv(void *self)
+{
+  register u32 zero = 0;
+  u8 *p = (u8 *) self;
+  register f32 initialValue = lbl_805610B8;
+  *((volatile u32 *) (p + 4)) = zero;
+  register u32 one = 1;
+  register u8 *secondList = p + 0x10;
+  register u8 *firstList = p + 4;
+  *((volatile u32 *) (p + 8)) = zero;
+  register u8 *thirdList = p + 0x1c;
+  *((volatile u32 *) (p + 0x10)) = zero;
+  *((volatile u32 *) (p + 0x14)) = zero;
+  *((volatile u32 *) (p + 0x1c)) = zero;
+  *((volatile u32 *) (p + 0x20)) = zero;
+  *((u32 *) p) = zero;
+  *((u32 *) (p + 4)) = (u32) firstList;
+  *((u32 *) (p + 8)) = (u32) firstList;
+  *((u32 *) (p + 0xc)) = zero;
+  *((u32 *) (p + 0x10)) = (u32) secondList;
+  *((u32 *) (p + 0x14)) = (u32) secondList;
+  *((u32 *) (p + 0x18)) = zero;
+  *((u32 *) (p + 0x1c)) = (u32) thirdList;
+  *((u32 *) (p + 0x20)) = (u32) thirdList;
+  *((u16 *) (p + 0x24)) = one;
+  *((u16 *) (p + 0x26)) = one;
+  *((u8 *) (p + 0x2d)) = zero;
+  *((f32 *) (p + 0x28)) = initialValue;
+  *((u32 *) (p + 0x30)) = one;
+  *((u8 *) (p + 0x2c)) = zero;
+  *((f32 *) (p + 0x34)) = initialValue;
+  *((f32 *) (p + 0x38)) = initialValue;
+  *((f32 *) (p + 0x3c)) = initialValue;
+  *((f32 *) (p + 0x40)) = initialValue;
+  *((f32 *) (p + 0x44)) = initialValue;
 }
-#pragma pop
 extern "C" void fn_800F8520(void *list) {
     // Initialize an empty nw4r ut::LinkList: clear the element count at +0x00,
     // then make the sentinel node's next (+0x04) and prev (+0x08) point at itself.
