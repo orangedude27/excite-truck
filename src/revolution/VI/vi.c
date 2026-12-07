@@ -85,7 +85,7 @@ u32 lbl_8055DB90;
 u32 lbl_8055DB94;
 u32 lbl_8055DB98;
 static u32 CurrTvMode;
-VITiming *lbl_8055DBA0;
+VITiming *CurrTiming;
 u32 lbl_8055DBA4;
 VIRetraceCallback lbl_8055DBA8;
 VIRetraceCallback lbl_8055DBAC;
@@ -341,7 +341,7 @@ void fn_8005CB70(void);
 extern u8 lbl_8037B5B0[0x30];
 
 #pragma dont_inline on
-void fn_80058A60(s16 intr, OSContext *context)
+void __VIRetraceHandler(s16 intr, OSContext *context)
 {
   register u16 *regBase asm("r30") = regs;
   register OSContext *ctx asm("r28") = context;
@@ -446,7 +446,7 @@ void fn_80058A60(s16 intr, OSContext *context)
       var_r4_2 = (*((volatile u16 *) 0xCC00202C)) & 0x7FF;
     }
     while (var_r7 != var_r4_2);
-    if ((var_r4_2 != 1) && (var_r4_2 != (((u32) lbl_8055DBA0->nhlines >> 1) + 1)))
+    if ((var_r4_2 != 1) && (var_r4_2 != (((u32) CurrTiming->nhlines >> 1) + 1)))
     {
       lbl_8055DB3C += 1;
     }
@@ -465,8 +465,8 @@ void fn_80058A60(s16 intr, OSContext *context)
       var_r7 = (*((volatile u16 *) 0xCC00202C)) & 0x7FF;
     }
     while (var_r7 != temp_r6_2);
-    temp_r3_5 = lbl_8055DBA0->nhlines;
-    if ((((u32) (temp_r3_5 << __cntlzw(temp_r3_5 ^ (((var_r7 - 1) * 2) + ((temp_r5 - 1) / ((u16) lbl_8055DBA0->hlw)))))) >> 0x1FU) != 0)
+    temp_r3_5 = CurrTiming->nhlines;
+    if ((((u32) (temp_r3_5 << __cntlzw(temp_r3_5 ^ (((var_r7 - 1) * 2) + ((temp_r5 - 1) / ((u16) CurrTiming->hlw)))))) >> 0x1FU) != 0)
     {
       block_28:
       regLoop = regBase;
@@ -486,7 +486,7 @@ void fn_80058A60(s16 intr, OSContext *context)
 
       temp_r3_8 = hv;
       var_r6_2 = 1;
-      lbl_8055DBA0 = hv->timing;
+      CurrTiming = hv->timing;
       CurrTvMode = hv->tv;
       lbl_8055DB70 = 0U;
       lbl_8055DB94 = lbl_8055DB98;
@@ -868,7 +868,7 @@ static inline BOOL VIEnableDimmingInline(BOOL enable)
 /* Initialize the VI library: set up the video registers and display geometry,
    install the retrace handler and shutdown hook, then switch the VI into
    Revolution display mode. */
-void initializeVI(void)
+/* Initialize the VI library once: program the video registers from the timing table, install the retrace handler and shutdown hook, then switch the VI into Revolution display mode. */ void initializeVI(void)
 {
   extern u16 lbl_803118DC[];
   extern SomeVIStruct lbl_8038F398;
@@ -927,7 +927,7 @@ void initializeVI(void)
   tm = (VITiming *) fn_80059234((tv << 2) + lbl_8038F398.nonInter);
   lbl_8038F398.timing = tm;
   lbl_8038F418[1] = dspCfg;
-  lbl_8055DBA0 = tm;
+  CurrTiming = tm;
   CurrTvMode = lbl_8038F398.tv;
   lbl_8038F398.DispSizeX = 640;
   lbl_8038F398.DispSizeY = tm->acv * 2;
@@ -954,7 +954,7 @@ void initializeVI(void)
   __VIRegs[26] = value & (~0x8000);
   lbl_8055DBAC = NULL;
   lbl_8055DBA8 = NULL;
-  __OSSetInterruptHandler(0x18, fn_80058A60);
+  __OSSetInterruptHandler(0x18, __VIRetraceHandler);
   __OSUnmaskInterrupts(0x80);
   OSRegisterShutdownFunction(&lbl_80311910);
   enabled = OSDisableInterrupts();
@@ -1512,7 +1512,7 @@ static u32 getCurrentHalfLine(void)
         hcount = __VIRegs[23] & 0x7FF;
         vcount = __VIRegs[22] & 0x7FF;
     } while (vcount0 != vcount);
-    tm = lbl_8055DBA0;
+    tm = CurrTiming;
     return ((vcount - 1) * 2) + ((hcount - 1) / tm->hlw);
 }
 
@@ -1559,7 +1559,7 @@ u32 VIGetNextField(void)
         hcount = __VIRegs[23] & 0x7FF;
         vcount = __VIRegs[22] & 0x7FF;
     } while (prevVCount != vcount);
-    timing = lbl_8055DBA0;
+    timing = CurrTiming;
     halfLineIndex = ((vcount - 1) * 2) + ((hcount - 1) / timing->hlw);
     isNextFieldFirst = halfLineIndex < timing->nhlines;
     OSRestoreInterrupts(enabled);
@@ -1573,7 +1573,7 @@ u32 VIGetCurrentLine(void)
     VITiming *tm;
     BOOL enabled;
 
-    tm = lbl_8055DBA0;
+    tm = CurrTiming;
     enabled = OSDisableInterrupts();
     halfLine = getCurrentHalfLine();
     OSRestoreInterrupts(enabled);
@@ -1607,55 +1607,55 @@ u32 getComponentCableStatus(void)
 void __VIDisplayPositionToXY(s32 hpos, s32 vpos, s16 *px, s16 *py)
 {
     /* Convert a display (hpos,vpos) to XY using current timing/interlace state, or -1 if in blanking. */
-    u32 index = (u32)(vpos - 1) * 2 + (u32)(hpos - 1) / lbl_8055DBA0->hlw;
+    u32 index = (u32)(vpos - 1) * 2 + (u32)(hpos - 1) / CurrTiming->hlw;
 
     if (HorVer.nonInter == 0) {
-        if (index < lbl_8055DBA0->nhlines) {
-            if (index < lbl_8055DBA0->equ * 3 + lbl_8055DBA0->prbOdd) {
+        if (index < CurrTiming->nhlines) {
+            if (index < CurrTiming->equ * 3 + CurrTiming->prbOdd) {
                 *py = -1;
-            } else if (index >= lbl_8055DBA0->nhlines - lbl_8055DBA0->psbOdd) {
+            } else if (index >= CurrTiming->nhlines - CurrTiming->psbOdd) {
                 *py = -1;
             } else {
-                *py = ((index - lbl_8055DBA0->equ * 3) - lbl_8055DBA0->prbOdd) & ~1;
+                *py = ((index - CurrTiming->equ * 3) - CurrTiming->prbOdd) & ~1;
             }
         } else {
-            index -= lbl_8055DBA0->nhlines;
-            if (index < lbl_8055DBA0->equ * 3 + lbl_8055DBA0->prbEven) {
+            index -= CurrTiming->nhlines;
+            if (index < CurrTiming->equ * 3 + CurrTiming->prbEven) {
                 *py = -1;
-            } else if (index >= lbl_8055DBA0->nhlines - lbl_8055DBA0->psbEven) {
+            } else if (index >= CurrTiming->nhlines - CurrTiming->psbEven) {
                 *py = -1;
             } else {
-                *py = (((index - lbl_8055DBA0->equ * 3) - lbl_8055DBA0->prbEven) & ~1) + 1;
+                *py = (((index - CurrTiming->equ * 3) - CurrTiming->prbEven) & ~1) + 1;
             }
         }
     } else if (HorVer.nonInter == 1) {
-        if (index >= lbl_8055DBA0->nhlines) {
-            index -= lbl_8055DBA0->nhlines;
+        if (index >= CurrTiming->nhlines) {
+            index -= CurrTiming->nhlines;
         }
-        if (index < lbl_8055DBA0->equ * 3 + lbl_8055DBA0->prbOdd) {
+        if (index < CurrTiming->equ * 3 + CurrTiming->prbOdd) {
             *py = -1;
-        } else if (index >= lbl_8055DBA0->nhlines - lbl_8055DBA0->psbOdd) {
+        } else if (index >= CurrTiming->nhlines - CurrTiming->psbOdd) {
             *py = -1;
         } else {
-            *py = ((index - lbl_8055DBA0->equ * 3) - lbl_8055DBA0->prbOdd) & ~1;
+            *py = ((index - CurrTiming->equ * 3) - CurrTiming->prbOdd) & ~1;
         }
     } else if (HorVer.nonInter == 2) {
-        if (index < lbl_8055DBA0->nhlines) {
-            if (index < lbl_8055DBA0->equ * 3 + lbl_8055DBA0->prbOdd) {
+        if (index < CurrTiming->nhlines) {
+            if (index < CurrTiming->equ * 3 + CurrTiming->prbOdd) {
                 *py = -1;
-            } else if (index >= lbl_8055DBA0->nhlines - lbl_8055DBA0->psbOdd) {
+            } else if (index >= CurrTiming->nhlines - CurrTiming->psbOdd) {
                 *py = -1;
             } else {
-                *py = (index - lbl_8055DBA0->equ * 3) - lbl_8055DBA0->prbOdd;
+                *py = (index - CurrTiming->equ * 3) - CurrTiming->prbOdd;
             }
         } else {
-            index -= lbl_8055DBA0->nhlines;
-            if (index < lbl_8055DBA0->equ * 3 + lbl_8055DBA0->prbEven) {
+            index -= CurrTiming->nhlines;
+            if (index < CurrTiming->equ * 3 + CurrTiming->prbEven) {
                 *py = -1;
-            } else if (index >= lbl_8055DBA0->nhlines - lbl_8055DBA0->psbEven) {
+            } else if (index >= CurrTiming->nhlines - CurrTiming->psbEven) {
                 *py = -1;
             } else {
-                *py = ((index - lbl_8055DBA0->equ * 3) - lbl_8055DBA0->prbEven) & ~1;
+                *py = ((index - CurrTiming->equ * 3) - CurrTiming->prbEven) & ~1;
             }
         }
     }
