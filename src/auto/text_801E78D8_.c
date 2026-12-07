@@ -1413,7 +1413,7 @@ void fn_801E95DC(void) {
 extern void *getValueFile(void);
 extern void releaseValueFile(void *);
 extern int fn_8002B1D8(const char *, const char *, int);
-extern double fn_801DCF48(long, float, float);
+extern float fn_801DCF48(long, float, float);
 extern double fn_8002F234(float);
 extern void fn_801FA8E0(void *, void *, long);
 extern long fn_802C6FC0(void *, long, long);
@@ -1526,7 +1526,7 @@ void fn_801E96D8(long arg0)
                         mtx.dir.x = curPos.x - prevPos.x;
                         mtx.dir.y = 0.0f;
                         mtx.dir.z = curPos.z - prevPos.z;
-                        halfLen = PSVECMag((float *)&mtx.dir) * 0.5f;
+                        halfLen = PSVECMag((float *)&mtx.dir) / 2.0f;
                         PSVECNormalize((float *)&mtx.dir, (float *)&mtx.dir);
                         mtx.up.x = 0.0f;
                         mtx.up.y = 1.0f;
