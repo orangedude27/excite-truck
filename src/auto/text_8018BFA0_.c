@@ -868,12 +868,12 @@ extern float lbl_80561FEC, lbl_80561FF0, lbl_80561FF4;
 #pragma scheduling 603
 void fn_8018DE94(void *arg0, int arg1, float *arg2, int arg3, int arg4)
 {
-  char *base = (char *) arg0;
+  char *base = (char *) arg0 ;
   char *record = (*((char **) (base + 0x26C))) + (arg1 * 0x34);
-  float damping;
   register float factor;
   register float speed;
   float gain;
+  float damping;
   float scaled[3];
   Vec_8018 normal;
   float center[3];
@@ -895,10 +895,12 @@ void fn_8018DE94(void *arg0, int arg1, float *arg2, int arg3, int arg4)
   char *manager;
   char *otherRecord;
   float *otherVelocity;
+  float temp;
   gain = lbl_80561FF0 * (*((float *) (record + 0x30)));
   factor = lbl_80561FEC * gain;
   speed = PSVECMag(arg2);
-  scaled[1] = arg2[1] * factor;
+  temp = arg2[1] * factor;
+  scaled[1] = temp;
   scaled[0] = arg2[0] * factor;
   scaled[2] = arg2[2] * factor;
   scaled[1] = (scaled[1] < 0.0f) ? scaled[1] : 0.0f;
@@ -970,10 +972,10 @@ void fn_8018DE94(void *arg0, int arg1, float *arg2, int arg3, int arg4)
         distance = PSVECMag(delta);
         if (distance > 0.01f)
         {
-          scale = 1.0f / distance;
-          delta[0] = delta[0] * scale;
-          delta[1] = delta[1] * scale;
-          delta[2] = delta[2] * scale;
+          distance = 1.0f / distance;
+          delta[0] = delta[0] * distance;
+          delta[1] = delta[1] * distance;
+          delta[2] = delta[2] * distance;
           dot = -PSVECDotProduct((int *) delta, arg2);
           tmp0 = arg2[0] + (delta[0] * dot);
           tmp1 = arg2[1] + (delta[1] * dot);
