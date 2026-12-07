@@ -412,21 +412,23 @@ void TextBox::DrawSelf(const DrawInfo& drawInfo) {
 
     writer.SetCursor(textRect.left, textRect.top);
 
-    for (int remain = mTextLen; remain > 0;) {
-        f32 lineWidth;
-        bool bOver;
-        int lineStrNum = CalcLineStrNum(&lineWidth, &writer, strPos, remain, mSize.width, &bOver);
-        f32 textPosX = hMag * (textWidth - lineWidth);
+    if ((int)mTextLen > 0) {
+        for (int remain = mTextLen; remain > 0;) {
+            f32 lineWidth;
+            bool bOver;
+            int lineStrNum = CalcLineStrNum(&lineWidth, &writer, strPos, remain, mSize.width, &bOver);
+            f32 textPosX = hMag * (textWidth - lineWidth);
 
-        writer.SetCursorX(textRect.left + textPosX);
-        writer.Print(strPos, lineStrNum);
+            writer.SetCursorX(textRect.left + textPosX);
+            writer.Print(strPos, lineStrNum);
 
-        if (bOver) {
-            writer.Print(L"\n");
+            if (bOver) {
+                writer.Print(L"\n");
+            }
+
+            strPos += lineStrNum;
+            remain -= lineStrNum;
         }
-
-        strPos += lineStrNum;
-        remain -= lineStrNum;
     }
 }
 u16 TextBox::GetStringBufferLength() const {
