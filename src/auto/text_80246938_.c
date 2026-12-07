@@ -295,7 +295,7 @@ extern s32 loadFontTexture(const char *);
 extern void *operatorNew(unsigned long, void *);
 extern s32 ArtSetGet();
 #pragma opt_pointer_aliasing on
-s32 fn_80246E4C(void) {
+s32 runDemoCupSelection(void) {
     s32 text[11];
     Obj_802470D4 obj;
     s32 item[15];
@@ -491,7 +491,7 @@ extern "C" void runKioskDemoSelection(void) {
             }
             continue;
         }
-        demoIndex = fn_80246E4C();
+        demoIndex = runDemoCupSelection();
         if (demoIndex < 0) {
             demoIndex = 1;
             continue;
