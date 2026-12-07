@@ -3181,7 +3181,7 @@ static void __GXSendFlushPrim_inl(void) {
     gxdraw->lastWriteWasXF = TRUE;
 }
 
-void GXBegin(s32 prim, unsigned char vtxfmt, unsigned short nverts) {
+/* Begin drawing nverts vertices as primitive prim in vertex format vtxfmt: flush any GX state marked dirty, send the flush primitive if no primitive word is set yet, then push the packed prim|vtxfmt command word and vertex count to the write-gather FIFO. */ void GXBegin(s32 prim, unsigned char vtxfmt, unsigned short nverts) {
     if (gxdata->dirtyState != 0) {
         __GXSetDirtyState();
     }
