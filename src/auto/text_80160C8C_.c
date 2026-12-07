@@ -993,7 +993,7 @@ extern "C" s32 fn_80161A70(void) {
         virtual void m14();
         virtual void m18();
         virtual void m1C();
-        virtual void m20();  /* fn_80162A14: reset */
+        virtual void m20();  /* resetTutorialLevel: reset */
         virtual s32 isOver();  /* fn_80162FE8: over, and its finish delay past */
         virtual void m28();
         virtual void m2C();
@@ -1512,7 +1512,7 @@ int fn_80162260(void) {
     return 0;
 }
 
-extern f64 fn_8002F234(f32);
+extern f64 mslSqrt(f32);
 extern f32 PSVECSquareDistance(void *, void *);
 extern s32 fn_80139B5C(void *, s32);
 extern void *fn_801B83A0(void);
@@ -1555,7 +1555,7 @@ extern "C" void GateChallenge_update(void *challengeMgr) {
                             velocity[1]=*(f32 *)(car+0x120);
                             length=velocity[0]*velocity[0]+velocity[1]*velocity[1];
                             if (length>minSpeedSq) {
-                                length=(f32)fn_8002F234(length);
+                                length=(f32)mslSqrt(length);
                                 dirY=*(f32 *)(gate+0x30);
                                 scale=one/length;
                                 dirX=*(f32 *)(gate+0x2C);
@@ -1844,73 +1844,77 @@ void *fn_80162938(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void fn_80162A14(void *arg0) {
-    struct Dummy { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void *f4(s32 *, s32 *); };
+extern "C" void resetTutorialLevel(void *challenge) {
+    /* The parameter node at +4: a named-attribute tree node. */
+    struct ChallengeParamNode { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void *attrString(s32 *, s32 *); };
     extern void fn_801DF380(void *, s32, void (*)(void), s32);
     extern void fn_801EA140(void *);
     extern void fn_802A95A8(f32 *, f32 *, f32, f32);
     extern void fn_802A95AC(s32);
-    s32 i;
-    u32 j;
+    s32 index;
+    u32 pointIndex;
     char *self;
-    char *obj;
-    s32 secondOffset;
-    char *child;
-    s32 firstOffset;
-    s32 *entry;
-    unsigned int clearOffset;
-    s32 clearIndex;
+    char *gate;
+    s32 gateOffset;
+    char *gatePoint;
+    s32 entryOffset;
+    s32 *popupEntry;
+    unsigned int goalOffset;
+    s32 goalIndex;
     float resetValue;
 
+    /* Reset the tutorial-level challenge: rebuild the popup list from the
+     * "title" descriptor, reset every gate entry, and clear the goals and
+     * counters. */
     resetValue = -1000.0f;
-    *(s32 *)((char *)arg0 + 8) = 0;
-    self = (char *)arg0;
-    i = 0;
-    *(u8 *)((char *)arg0 + 0x10) = 0;
-    firstOffset = 0;
-    *(float *)((char *)arg0 + 0xC) = resetValue;
-    while (i < *(s32 *)(self + 0x38)) {
-        void *mgr = *(void **)(self + 4);
-        entry = (s32 *)(*(char **)(self + 0x34) + firstOffset);
-        void *result = ((Dummy *)mgr)->f4(&lbl_8055A0E0, &lbl_8055A0E8);
-        fn_801DF380(result, entry[0], (void (*)())fn_80161438, entry[1]);
-        firstOffset += 8;
-        i++;
+    *(s32 *)((char *)challenge + 8) = 0;
+    self = (char *)challenge;
+    index = 0;
+    *(u8 *)((char *)challenge + 0x10) = 0;
+    entryOffset = 0;
+    *(float *)((char *)challenge + 0xC) = resetValue;
+    while (index < *(s32 *)(self + 0x38)) {
+        void *paramNode = *(void **)(self + 4);
+        popupEntry = (s32 *)(*(char **)(self + 0x34) + entryOffset);
+        void *title = ((ChallengeParamNode *)paramNode)->attrString(&lbl_8055A0E0, &lbl_8055A0E8);
+        fn_801DF380(title, popupEntry[0], (void (*)())fn_80161438, popupEntry[1]);
+        entryOffset += 8;
+        index++;
     }
 
     resetValue = 0.0f;
     *(s32 *)(self + 0x94) = 0;
-    i = 0;
+    index = 0;
     *(float *)(self + 0x98) = resetValue;
-    secondOffset = 0;
+    gateOffset = 0;
     *(u8 *)(self + 0x88) = 0;
     *(float *)(self + 0x8C) = resetValue;
     *(u8 *)(self + 0x90) = 0;
     *(u8 *)(self + 0x91) = 0;
     *(u8 *)(self + 0x9C) = 1;
-    while (i < *(s32 *)(self + 0xE4)) {
-        obj = (char *)*(void **)(self + 0xE0) + secondOffset;
-        fn_801EA140(obj);
-        *(float *)(obj + 4) += *(float *)(obj + 0x38);
-        if (*(s32 *)(obj + 0x34) != 0) {
-            for (j = 0, child = obj + 0xC; j < 2; j++, child += 0xC)
-                fn_801EA140(child);
+    while (index < *(s32 *)(self + 0xE4)) {
+        gate = (char *)*(void **)(self + 0xE0) + gateOffset;
+        fn_801EA140(gate);
+        *(float *)(gate + 4) += *(float *)(gate + 0x38);
+        if (*(s32 *)(gate + 0x34) != 0) {
+            for (pointIndex = 0, gatePoint = gate + 0xC; pointIndex < 2; pointIndex++, gatePoint += 0xC)
+                fn_801EA140(gatePoint);
         }
-        *(u8 *)(obj + 0x3C) = 1;
-        if (*(s32 *)(obj + 0x34) != 0) {
-            ((void (*)(void *, void *))fn_802A95A8)(obj + 0x24, obj + 0x2C);
+        *(u8 *)(gate + 0x3C) = 1;
+        if (*(s32 *)(gate + 0x34) != 0) {
+            ((void (*)(void *, void *))fn_802A95A8)(gate + 0x24, gate + 0x2C);
             fn_802A95AC(1);
         }
-        secondOffset += 0x48;
-        i++;
+        gateOffset += 0x48;
+        index++;
     }
 
-    clearIndex = 0;
-    clearOffset = 0;
-    while (clearIndex < *(s32 *)(self + 0x574)) {
-        clearIndex++;
-        *((u8 *)*(void **)(self + 0x570) + clearOffset + 8) = 0;
-        clearOffset += 0xC;
+    goalIndex = 0;
+    goalOffset = 0;
+    while (goalIndex < *(s32 *)(self + 0x574)) {
+        goalIndex++;
+        *((u8 *)*(void **)(self + 0x570) + goalOffset + 8) = 0;
+        goalOffset += 0xC;
     }
     resetValue = 0.0f;
     *(s32 *)(self + 0x5AC) = 0;
@@ -1971,7 +1975,7 @@ done:
                             velocity[1] = *(f32 *)(car + 0x120);
                             length = velocity[0] * velocity[0] + velocity[1] * velocity[1];
                             if (length > minSpeedSq) {
-                                length = (f32)fn_8002F234(length);
+                                length = (f32)mslSqrt(length);
                                 dirY = *(f32 *)(gate + 0x30);
                                 scale = one / length;
                                 dirX = *(f32 *)(gate + 0x2C);
@@ -2434,7 +2438,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
                             velocity[1]=*(f32 *)(car+0x120);
                             length=velocity[0]*velocity[0]+velocity[1]*velocity[1];
                             if (length>minSpeedSq) {
-                                length=(f32)fn_8002F234(length);
+                                length=(f32)mslSqrt(length);
                                 dirY=*(f32 *)(gate+0x30);
                                 scale=one/length;
                                 dirX=*(f32 *)(gate+0x2C);
@@ -2751,7 +2755,7 @@ extern "C" void fn_80163F7C(void *arg0)
         f32 scale;
         *((f32 *) (out + 0x2C)) = dy;
         *((f32 *) (out + 0x30)) = dx;
-        scale = lbl_80561840 / ((f32) fn_8002F234((dy * dy) + (dx * dx)));
+        scale = lbl_80561840 / ((f32) mslSqrt((dy * dy) + (dx * dx)));
         *((f32 *) (out + 0x2C)) *= scale;
         *((f32 *) (out + 0x30)) *= scale;
       }
@@ -3145,7 +3149,7 @@ s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
       pos.y = copy.y;
       dir.x = pts[(best + 2) % 3].x - copy.x;
       dir.y = pts[(best + 2) % 3].y - copy.y;
-      len = (float) fn_8002F234((dir.x * dir.x) + (dir.y * dir.y));
+      len = (float) mslSqrt((dir.x * dir.x) + (dir.y * dir.y));
       inv = lbl_80561840 / len;
       dir.x = dir.x * inv;
       dir.y = dir.y * inv;
@@ -3163,7 +3167,7 @@ s32 fn_801648AC(void *arg0, void *arg1, s32 arg2)
         pos.y = (*((float *) (((char *) node) + 4))) + (frac * ((*((float *) (((char *) (*((void **) (((char *) node) + 0x14)))) + 4))) - (*((float *) (((char *) node) + 4)))));
         dir.x = (*((float *) (((char *) node) + 8))) + (frac * ((*((float *) (((char *) (*((void **) (((char *) node) + 0x14)))) + 8))) - (*((float *) (((char *) node) + 8)))));
         dir.y = (*((float *) (((char *) node) + 0xC))) + (frac * ((*((float *) (((char *) (*((void **) (((char *) node) + 0x14)))) + 0xC))) - (*((float *) (((char *) node) + 0xC)))));
-        len = (float) fn_8002F234((dir.x * dir.x) + (dir.y * dir.y));
+        len = (float) mslSqrt((dir.x * dir.x) + (dir.y * dir.y));
         inv = lbl_80561840 / len;
         dir.x = dir.x * inv;
         dir.y = dir.y * inv;
