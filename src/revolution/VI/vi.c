@@ -838,6 +838,33 @@ void __VIInit(VITVMode mode)
 
 static inline void AdjustPosition(u16 acv);
 
+static inline u32 VIGetScanModeInline(void)
+{
+    BOOL enabled;
+    u32 scanMode;
+    u16 scanBit;
+
+    enabled = OSDisableInterrupts();
+    if ((((u32) __VIRegs[54]) & 1) == 1) {
+        scanMode = 2;
+    } else {
+        scanBit = (__VIRegs[1] >> 2) & 1;
+        scanMode = (scanBit != 0);
+    }
+    OSRestoreInterrupts(enabled);
+    return scanMode;
+}
+
+static inline BOOL VIEnableDimmingInline(BOOL enable)
+{
+    BOOL prev = lbl_8055DBC4;
+    if (SCGetScreenSaverMode() == 0) {
+        enable = FALSE;
+    }
+    lbl_8055DBC4 = enable;
+    return prev;
+}
+
 void fn_8005954C(void)
 {
   extern u16 lbl_803118DC[];
@@ -850,7 +877,6 @@ void fn_8005954C(void)
   u16 dspCfg;
   s32 prog;
   BOOL enabled;
-  BOOL screenSaver;
   u16 scanBit;
   if (lbl_8055DB38 != 0)
   {
