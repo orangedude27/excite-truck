@@ -5389,7 +5389,7 @@ extern "C" s32 fn_800AC708(register void *arg0, register u8 *arg1, register u32 
     s32 code;
     u32 sp8;
     u8 spC[13];
-    register u8 flags;
+    u8 flags;
 
     status = 0;
     *arg3 = status;
@@ -5429,7 +5429,7 @@ process:
     ((void (*)(u8 *, u8 *))fn_800AA4EC)(arg1, iter + 0x4C);
     if (arg1[0x20A] != 0 && arg1[0x20B] == 1 &&
         arg1[0x20C] == ((u8 (*)(u8 *))VFiPFENT_CalcCheckSum)(arg1)) {
-        VFiPFENT_loadEntryNumericFieldsFromBuf(arg1, iter + 0x4C);
+        ((void (*)(u8 *, u8 *))VFiPFENT_loadEntryNumericFieldsFromBuf)(arg1, iter + 0x4C);
         *(u32 *)(arg1 + 0x238) = *(u32 *)(iter + 0x44);
         *(u16 *)(arg1 + 0x23C) = *(u16 *)(iter + 0x48);
         *(u32 *)(arg1 + 0x22C) = *(u32 *)(iter + 0x3C);
@@ -5441,8 +5441,8 @@ process:
         }
         if (flags && *(u32 *)(arg1 + 0x234) == 0) {
             *(u32 *)(arg1 + 0x234) = 1;
-            *arg3 = 1;
         }
+        *arg3 = 1;
     }
     flags = iter[0x58];
     if (flags & 0x18) {
@@ -5453,7 +5453,7 @@ process:
         arg1[0x20C] = ((u8 (*)(u8 *))VFiPFENT_CalcCheckSum)(arg1);
         arg1[0x20B] = 1;
     }
-    VFiPFENT_loadEntryNumericFieldsFromBuf(arg1, iter + 0x4C);
+    ((void (*)(u8 *, u8 *))VFiPFENT_loadEntryNumericFieldsFromBuf)(arg1, iter + 0x4C);
     *(u32 *)(arg1 + 0x238) = *(u32 *)(iter + 0x44);
     flags = arg1[0x21C] & 0x10;
     *(u16 *)(arg1 + 0x23C) = *(u16 *)(iter + 0x48);
@@ -7116,12 +7116,13 @@ extern "C" s32 fn_800AEBA0(void *arg0, u32 arg1, u32 arg2, u32 *arg3, s32 arg_sp
     u32 maxValue;
     u32 bound;
     s32 result;
+    entry = (u8 *)lbl_802EEF40;
     tableType = *(s32 *)((u8 *)arg0 + 0x1C);
-    entry = (u8 *)lbl_802EEF40 + tableType * 0x14;
+    entry = tableType * 0x14 + entry;
     expected = arg2;
     *arg3 = -1;
     output = arg3;
-    maxValue = *(u32 *)(entry + 4);
+    maxValue = ((u32 *)entry)[1];
     object = arg0;
     result = ((Fn800A8D08C4 *)(s32 (*)(s32, void **, s32 *, s32, s32 *))vfClaimCachePage)(
         object, -1, &page, &pageIndex);
@@ -17517,28 +17518,23 @@ extern "C" void fn_800C0B68(Fn800C0B68Context *arg0, s32 arg1, s32 arg2, s16 *ar
 }
 #pragma unroll reset
 u16 fn_800C0DF8(u8 *arg0, s32 arg1, u32 *arg2) {
+    u8 a;
+    u8 b;
+    u8 c;
     u32 bits = *arg2;
     u32 index = (bits >> 3) & 0x1FFF;
     s32 shift = 0x18 - (bits & 7);
     *arg2 = bits + arg1;
-    register volatile u8 *bytes = (volatile u8 *)arg0;
-    u8 a;
-    u8 b;
-    u8 c;
     if (index < 0x1FFE) {
-        u32 next = index + 1;
-        a = bytes[index];
-        b = bytes[next];
-        next++;
-        c = bytes[next];
+        a = arg0[index++];
+        b = arg0[index++];
+        c = arg0[index];
     } else {
-        u32 next = index + 1;
-        a = bytes[index];
-        next &= 0x1FFF;
-        b = bytes[next];
-        next++;
-        next &= 0x1FFF;
-        c = bytes[next];
+        a = arg0[index++];
+        index &= 0x1FFF;
+        b = arg0[index++];
+        index &= 0x1FFF;
+        c = arg0[index];
     }
     u32 value = ((u32)a << 16) | ((u32)b << 8) | c;
     return (value & lbl_802F3F54[shift]) >> (shift - arg1);
@@ -19089,16 +19085,9 @@ extern "C" s32 fn_800C4E5C(s32, void *);
 #pragma push
 #pragma use_lmw_stmw on
 #pragma dont_inline fn_800C34B4
-void fn_800C4CF4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s8 arg4, s32 arg5)
-{
-  struct W16
-  {
-    s32 v;
-  } w16;
-  struct W17
-  {
-    s32 v;
-  } w17;
+void fn_800C4CF4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s8 arg4, s32 arg5) {
+  struct W16 { s32 v; } w16;
+  struct W17 { s32 v; } w17;
   s32 &var_r16 = w16.v;
   s32 &var_r17 = w17.v;
   register s32 var_r29;
@@ -19108,7 +19097,7 @@ void fn_800C4CF4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s8 arg4, s32 arg5)
   register s32 var_r25;
   register s32 var_r24;
   register s8 inner;
-  register int var_r22;
+  register s32 var_r22;
   void *new_var;
   var_r29 = 0x480;
   if ((*((s32 *) (((u8 *) arg0) + 4))) == 1)
@@ -19156,12 +19145,12 @@ void fn_800C4CF4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s8 arg4, s32 arg5)
     {
       ((void (*)(s32, s32, s32, s32)) fn_800C34B4)(arg1, arg3 + var_r16, *((s16 *) (((u8 *) arg0) + 0x27C)), 1);
     }
+    ++var_r22;
     var_r28 += 0x100;
     var_r27 += 0x40;
     var_r17 += 0x80;
     var_r26 += 0x20;
     var_r16 += 0x40;
-    ++var_r22;
   }
   while (var_r22 < 0x12);
 }
@@ -20110,41 +20099,64 @@ extern "C" void *__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(void *);
 extern "C" s32 fn_800D53FC(void *, void *, const char *);
 extern "C" void *fn_800D6EEC(void *);
 extern "C" char lbl_805597B8[];
-void fn_800C6CE8(void *arg0) {
-    char *p = (char *)arg0;
-    register u8 *strings = lbl_8031D840;
+void fn_800C6CE8(void *arg0)
+{
+  char *p = (char *) arg0;
+  register u8 *strings = lbl_8031D840;
+  register void *acc;
+  register void *container;
+  register void *r;
+  register volatile int i;
+  unsigned char *temp;
+  ((char *) arg0)[0x8b] = 0;
+  p[0x8c] = 0;
+  p[0x8d] = 0;
+  temp = (unsigned char *) arg0;
+  fn_800C7774(temp);
+  fn_800C790C(arg0);
+  acc = MEMAllocFromAllocator(lbl_80559708, 0xb0);
+  if (acc != 0)
+  {
+    acc = __ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(acc);
+  }
+  *((void **) (p + 0x1f4)) = acc;
+  if (acc == 0)
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce((const char *) strings, 0x24c, (const char *) (strings + 0xb70));
+  }
+  fn_800D53FC(acc, *((void **) (p + 4)), lbl_805597B8);
+  if ((*((int *) ((*((char **) (p + 4))) + 0x20))) == 0)
+  {
     register char *pane;
-    register void *acc, *container;
-    register void *r;
-    register int i;
-
-    p[0x8b] = 0;
-    p[0x8c] = 0;
-    p[0x8d] = 0;
-    fn_800C7774((unsigned char *)arg0);
-    fn_800C790C(arg0);
-    acc = MEMAllocFromAllocator(lbl_80559708, 0xb0);
-    if (acc != 0) acc = __ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(acc);
-    *(void **)(p + 0x1f4) = acc;
-    if (acc == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x24c, (const char *)(strings + 0xb70));
-    fn_800D53FC(acc, *(void **)(p + 4), lbl_805597B8);
-    if (*(int *)(*(char **)(p + 4) + 0x20) == 0) {
-        pane = p + 0x1e4;
-        for (i = 0; i < 4; i++) {
-            void *q = MEMAllocFromAllocator(lbl_80559708, 0x24);
-            if (q != 0) q = fn_800D6EEC(q);
-            *(void **)pane = q;
-            pane += 4;
-            if (q == 0)
-                Panic__Q26nw4hbm2dbFPCciPCce((const char *)strings, 0x258, (const char *)(strings + 0xb98));
-        }
+    pane = p + 0x1e4;
+    i = 0;
+    loop_goto_1:
+    if (i < 4)
+    {
+      void *q = MEMAllocFromAllocator(lbl_80559708, 0x24);
+      if (q != 0)
+      {
+        q = fn_800D6EEC(q);
+      }
+      *((void **) pane) = q;
+      pane += 4;
+      if (q == 0)
+      {
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *) strings, 0x258, (const char *) (strings + 0xb98));
+      }
+      i++;
+      goto loop_goto_1;
     }
-    container = MEMAllocFromAllocator(lbl_80559708, 0x24);
-    if (container != 0) container = fn_800D6EEC(container);
-    *(void **)(p + 0x1e0) = container;
-    r = ((void *(*)(void *, void *, void *, void *))(((void ***)acc)[0][3]))(acc, 0, p + 0xa4, 0);
-    ((void *(*)(void *, void *, void *, void *))(((void ***)container)[0][3]))(container, r, acc, 0);
+
+  }
+  container = MEMAllocFromAllocator(lbl_80559708, 0x24);
+  if (container != 0)
+  {
+    container = fn_800D6EEC(container);
+  }
+  *((void **) (p + 0x1e0)) = container;
+  r = ((void *(*)(void *, void *, void *, void *)) ((void ***) acc)[0][3])(acc, 0, p + 0xa4, 0);
+  ((void *(*)(void *, void *, void *, void *)) ((void ***) container)[0][3])(container, r, acc, 0);
 }
 
 extern "C" s32 fn_800C771C(s32 object, s32 deleteFlag) {
@@ -21273,29 +21285,33 @@ extern "C" void soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext
     *((u8 *)controllerEntry + 0x41) = 0;
 }
 
-extern "C" void *fn_800D0E68(void *arg0, s32 arg1, s32 arg2) {
-    u8 *base = lbl_80407600;
-    s32 temp_r30;
-    s32 zero = 0;
-
-    *(s32 *)((u8 *)arg0 + 0x20) = zero;
-    *(s32 *)arg0 = arg1;
-    *((u8 *)arg0 + 0x1C) = zero;
-    *(f32 *)((u8 *)arg0 + 4) = 1.0f;
-    *(s32 *)((u8 *)arg0 + 0x24) = arg2;
-    *(s32 *)((u8 *)arg0 + 0x28) = zero;
-    *(s32 *)((u8 *)arg0 + 0x2C) = zero;
-    *((u8 *)arg0 + 0x40) = zero;
-    *((u8 *)arg0 + 0x41) = zero;
-    if (arg1 < 4) {
-        void **slots = (void **)(base + 0x180);
-        temp_r30 = arg1 * 0x30;
-        lbl_8055DDA8[arg1] = zero;
-        OSCreateAlarm((OSAlarm *)(base + temp_r30));
-        OSCreateAlarm((OSAlarm *)(base + 0xC0 + temp_r30));
-        slots[arg1] = arg0;
-    }
-    return arg0;
+extern "C" void *fn_800D0E68(void *arg0, s32 arg1, s32 arg2)
+{
+  u8 *base = lbl_80407600;
+  s32 temp_r30;
+  s32 zero = 0;
+  *((s32 *) (((u8 *) arg0) + 0x20)) = zero;
+  *((s32 *) arg0) = arg1;
+  *(((u8 *) arg0) + 0x1C) = zero;
+  *((f32 *) (((u8 *) arg0) + 4)) = 1.0f;
+  *((s32 *) (((u8 *) arg0) + 0x24)) = arg2;
+  do
+  {
+    *((s32 *) (((u8 *) arg0) + 0x28)) = zero;
+    *((s32 *) (((u8 *) arg0) + 0x2C)) = zero;
+    *(((u8 *) arg0) + 0x40) = zero;
+  }
+  while (0);
+  *(((u8 *) arg0) + 0x41) = 0;
+  if ((arg1 + 1) < (4 + 1))
+  {
+    temp_r30 = arg1 * 0x30;
+    lbl_8055DDA8[arg1] = zero;
+    OSCreateAlarm((OSAlarm *) (base + temp_r30));
+    OSCreateAlarm((OSAlarm *) ((base + 0xC0) + temp_r30));
+    *((void **) ((base + 0x180) + (arg1 * 4))) = arg0;
+  }
+  return arg0;
 }
 
 /* Destroy helper: detach the nw4r::snd::SoundHandle at offset 0x20, then optionally free the object. */
@@ -24633,9 +24649,10 @@ extern "C" f32 lbl_80560E04, lbl_80560E08;
 extern "C" s32 lbl_8031E370[];
 extern "C" void fn_800D1054(void *arg0, void *arg1, s32 arg2);
 extern "C" void fn_800CA264(void *arg0, void *arg1) {
-    void *__repair_ctrl;
-#define V3(o, ...) ((void *(*)(void *, ...))(((void ***)*(void **)((char *)*(void **)((u8 *)(o) + 0x1E4) + 0x10))[15]))(*(void **)((char *)*(void **)((u8 *)(o) + 0x1E4) + 0x10), __VA_ARGS__)
-#define VB(o, ...) ((void *(*)(void *, ...))(((void ***)*(void **)((char *)*(void **)((u8 *)(o) + 0x1E0) + 0x10))[15]))(*(void **)((char *)*(void **)((u8 *)(o) + 0x1E0) + 0x10), __VA_ARGS__)
+#define V3P(o) (*(void **)((char *)*(void **)((u8 *)(o) + 0x1E4) + 0x10))
+#define V3(o, t, ...) ((t)((*(void ***)V3P(o))[15]))(V3P(o), __VA_ARGS__)
+#define VBP(o) (*(void **)((char *)*(void **)((u8 *)(o) + 0x1E0) + 0x10))
+#define VB(o, t, ...) ((t)((*(void ***)VBP(o))[15]))(VBP(o), __VA_ARGS__)
 #define SYS ((char *)*(void **)(self + 4))
 #define V2C(o, ...) ((void (*)(void *, s32, s32, s32, s32, s32, f32, f32))((void **)(*(void **)(*(void **)((u8 *)(o) + 0x1F8))))[0x2C/4])(*(void **)((u8 *)(o) + 0x1F8), __VA_ARGS__)
     u8 *self = (u8 *)arg0;
@@ -24645,12 +24662,12 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
     u8 *info;
     OSAlarm *alarmA, *alarmB;
     s32 *ids;
-    s32 i, j, idx, probe, res, ctr;
+    s32 i, j, idx, probe, res;
     void *ctrl, *pane;
     f32 z, f29, f30;
     f32 a, b, ang, px, py;
-    f32 rect[8];
     s32 progBuf[4];
+    f32 rect[4];
     s32 mode = *(s32 *)(self + 0x404);
     if (mode == 1) {
         *(s32 *)(self + 0x3FC) = *(s32 *)(self + 0x3FC) + 1;
@@ -24670,23 +24687,20 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
     alarmB = (OSAlarm *)(self + 0x4D0);
     ids = homeButtonPaneNames;
     i = 0;
-    loop_goto_1:
-    if (i < 4)
-    {
+    while (i < 4) {
         ctrl = *(void **)ic;
-        __repair_ctrl = ctrl;
-        if (__repair_ctrl != 0) {
-            if ((s8)((u8 *)__repair_ctrl)[0x85] != -1) {
+        if (ctrl != 0) {
+            if ((s8)((u8 *)ctrl)[0x85] != -1) {
                 if (*(s32 *)(s + 0x54) > 5) {
-                    if ((s8)((u8 *)__repair_ctrl)[0x85] == 0) {
-                        if (*(u32 *)(ic + 0xC) != 2U && *(u32 *)((u8 *)__repair_ctrl + 0x5C) != 2U) {
-                            j = (s8)((u8 *)__repair_ctrl)[0x84] > 0 ? 1 : 0;
+                    if ((s8)((u8 *)ctrl)[0x85] == 0) {
+                        if (*(u32 *)(ic + 0xC) != 2U && *(u32 *)((u8 *)ctrl + 0x5C) != 2U) {
+                            if ((s8)((u8 *)ctrl)[0x84] > 0) j = 1; else j = 0;
                         } else {
                             j = 1;
                         }
                         copyEntryTransform(*(void **)(s + 0x254), in + i * 0x10, j);
                         if (*(s32 *)(SYS + 0x20) == 0) {
-                            pane = V3(s, transPaneName, 1);
+                            pane = V3(s, void *(*)(void *, s32, s32), transPaneName, 1);
                             ((u8 *)pane)[0xCF] = (((u8 *)pane)[0xCF] & 0xFE) | 1;
                         }
                     }
@@ -24697,27 +24711,27 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                     if (*(u32 *)((u8 *)(*(void **)ic) + 0x5C) != 2U && (s8)((u8 *)(*(void **)ic))[0x84] <= 0) {
                         probe = WPADProbe(i, progBuf);
                         if ((s8)((u8 *)(*(void **)ic))[0x85] != -2 && probe != -2) {
-                            fn_800D11E0(*(void **)(s + 0x254));
+                            ((void (*)(void *))fn_800D11E0)(*(void **)(s + 0x254));
                         }
                     }
                 }
             } else {
-                fn_800D11E0(*(void **)(s + 0x254));
+                ((void (*)(void *))fn_800D11E0)(*(void **)(s + 0x254));
                 if (*(s32 *)(SYS + 0x20) == 0) {
-                    pane = V3(s, transPaneName, 1);
+                    pane = V3(s, void *(*)(void *, s32, s32), transPaneName, 1);
                     ((u8 *)pane)[0xCF] = ((u8 *)pane)[0xCF] & 0xFE;
                 }
             }
             if (self[0x7C + i] == 0) {
                 self[0x7C + i] = 1;
-                getInfoAsync__Q210homebutton10ControllerFP8WPADInfo(*(void **)(s + 0x254), info);
+                ((s32 (*)(void *, void *))getInfoAsync__Q210homebutton10ControllerFP8WPADInfo)(*(void **)(s + 0x254), info);
                 idx = findEventSlot(i + 0x1F, 0x11);
                 pane = ((void **)self)[idx + 166];
-                fn_800CF3EC(pane);
+                ((void (*)(void *))fn_800CF3EC)(pane);
                 *(s32 *)((u8 *)pane + 0x14) = 1;
                 idx = findEventSlot(i + 0x1F, 0xF);
                 pane = ((void **)self)[idx + 166];
-                fn_800CF3EC(pane);
+                ((void (*)(void *))fn_800CF3EC)(pane);
                 *(s32 *)((u8 *)pane + 0x14) = 1;
                 res = 0;
                 if (*(s32 *)(SYS + 0x14) != 0)
@@ -24726,72 +24740,75 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                     DetachSound__Q34nw4r3snd11SoundHandleFv();
                     detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo((void *)(*(s32 *)(self + 0x5C0) + 0xC), (void *)*(s32 *)(self + 0x5D4), (unsigned long)(i + 0x11), 0, 0, 0);
                 }
-                fn_800D11F0(*(void **)(s + 0x254));
-                fn_800D155C(*(void **)(s + 0x254));
+                ((void (*)(void *))fn_800D11F0)(*(void **)(s + 0x254));
+                ((void (*)(void *))fn_800D155C)(*(void **)(s + 0x254));
                 OSSetAlarmUserData(alarmA, *(void **)(s + 0x254));
                 OSCancelAlarm(alarmA);
-                ctr = (*(volatile u32 *)0x800000F8 >> 2) / 1000U;
-                ((void (*)(OSAlarm *, u32, u32, u32, OSAlarmHandler))OSSetAlarm)(alarmA, 0x10624DD3, 0, ctr * 0x12C, (OSAlarmHandler)fn_800CA148);
+                ((void (*)(OSAlarm *, u32, u32, u32, OSAlarmHandler))OSSetAlarm)(alarmA, 0x10624DD3, 0, ((*(volatile u32 *)0x800000F8 >> 2) / 1000U) * 0x12C, (OSAlarmHandler)fn_800CA148);
                 OSSetAlarmUserData(alarmB, (void *)(i << 16 | (i + 2)));
                 OSCancelAlarm(alarmB);
-                ((void (*)(OSAlarm *, u32, u32, u32, OSAlarmHandler))OSSetAlarm)(alarmB, 0x10624DD3, 0, ctr * 0x190, (OSAlarmHandler)fn_800CA064);
+                ((void (*)(OSAlarm *, u32, u32, u32, OSAlarmHandler))OSSetAlarm)(alarmB, 0x10624DD3, 0, ((*(volatile u32 *)0x800000F8 >> 2) / 1000U) * 0x190, (OSAlarmHandler)fn_800CA064);
             }
             if ((s8)((u8 *)(*(void **)ic))[0x85] == 0) {
+                volatile f32 q[3];
                 if (*(u32 *)(ic + 0xC) == 2U && *(u32 *)((u8 *)(*(void **)ic) + 0x5C) == 2U) {
-                    px = z; py = z; a = f29; b = z;
+                    q[0] = z; q[1] = z; q[2] = f29;
                 } else {
-                    a = *(f32 *)((u8 *)(*(void **)ic) + 0x34);
-                    py = *(f32 *)((u8 *)(*(void **)ic) + 0x38);
-                    ang = f30 * Atan2FIdx__Q24nw4r4mathFff(a, -py, a);
-                    px = z; b = z; a = ang;
+                    s32 xi = *(s32 *)((u8 *)(*(void **)ic) + 0x34);
+                    s32 yi = *(s32 *)((u8 *)(*(void **)ic) + 0x38);
+                    ang = f30 * ((f32 (*)(f32, f32))Atan2FIdx__Q24nw4r4mathFff)(-*(f32 *)&yi, *(f32 *)&xi);
+                    q[0] = z; q[1] = z; q[2] = ang;
                 }
                 if (*(s32 *)(SYS + 0x20) == 0) {
-                    pane = V3(s, lbl_80559724, 1);
-                    *(f32 *)((u8 *)pane + 0x38) = px;
-                    *(f32 *)((u8 *)pane + 0x3C) = py;
-                    *(f32 *)((u8 *)pane + 0x40) = a;
-                    pane = V3(s, lbl_80559730, 1, py);
-                    *(f32 *)((u8 *)pane + 0x38) = px;
-                    *(f32 *)((u8 *)pane + 0x3C) = py;
-                    *(f32 *)((u8 *)pane + 0x40) = a;
+                    pane = V3(s, void *(*)(void *, s32, s32), lbl_80559724, 1);
+                    *(f32 *)((u8 *)pane + 0x38) = q[0];
+                    *(f32 *)((u8 *)pane + 0x3C) = q[1];
+                    *(f32 *)((u8 *)pane + 0x40) = q[2];
+                    pane = V3(s, void *(*)(void *, s32, s32), lbl_80559730, 1);
+                    *(f32 *)((u8 *)pane + 0x38) = q[0];
+                    *(f32 *)((u8 *)pane + 0x3C) = q[1];
+                    *(f32 *)((u8 *)pane + 0x40) = q[2];
                 }
                 if (*(s32 *)(self + 0x78) > 0x64) {
-                    getInfoAsync__Q210homebutton10ControllerFP8WPADInfo(*(void **)(s + 0x254), info);
+                    ((s32 (*)(void *, void *))getInfoAsync__Q210homebutton10ControllerFP8WPADInfo)(*(void **)(s + 0x254), info);
                 }
                 fn_800CAB04(self, i);
                 if (*(s32 *)(SYS + 0x20) == 0) {
                     void *lay = ((void *(*)(void *))fn_800D1558)(*(void **)(s + 0x254));
-                    GetLayoutRect__Q34nw4lyt6LayoutCFv(rect, *(void **)(self + 0x1E0));
-                    b = *(f32 *)((u8 *)lay + 8) * rect[2];
-                    a = *(f32 *)((u8 *)lay + 0xC);
-                    ang = a * rect[3];
-                    pane = V3(s, transPaneName, 1, a, b);
-                    *(f32 *)((u8 *)pane + 0x2C) = b;
-                    *(f32 *)((u8 *)pane + 0x30) = ang;
+                    GetLayoutRect__Q36nw4hbm3lyt6LayoutCFv(rect, *(void **)(self + 0x1E0));
+                    volatile f32 lv[2];
+                    f32 la = *(f32 *)((u8 *)lay + 0xC);
+                    lv[0] = *(f32 *)((u8 *)lay + 8) * rect[2];
+                    lv[1] = la * rect[3];
+                    pane = V3(s, void *(*)(void *, s32, s32, f32, f32), transPaneName, 1, la, lv[0]);
+                    *(f32 *)((u8 *)pane + 0x2C) = lv[0];
+                    *(f32 *)((u8 *)pane + 0x30) = lv[1];
                     *(f32 *)((u8 *)pane + 0x34) = z;
                 }
             }
-            if (fn_800D1688((s32 *)(s + 0x254)) != 0) calc_battery__Q210homebutton10HomeButtonFi(self, i);
+            if (((u8 (*)(s32 *))fn_800D1688)((s32 *)(s + 0x254)) != 0) calc_battery__Q210homebutton10HomeButtonFi(self, i);
         } else {
             if (self[0x7C + i] != 0) {
                 idx = findEventSlot(i + 0x1F, 0x11);
                 pane = ((void **)self)[idx + 166];
-                fn_800CF3EC(pane);
+                ((void (*)(void *))fn_800CF3EC)(pane);
                 *(s32 *)((u8 *)pane + 0x14) = 1;
                 idx = findEventSlot(i + 0x1F, 0x12);
                 pane = ((void **)self)[idx + 166];
-                fn_800CF3EC(pane);
+                ((void (*)(void *))fn_800CF3EC)(pane);
                 *(s32 *)((u8 *)pane + 0x14) = 1;
-                for (j = 0; j < 4; j++)
-                    ((u8 *)VB(self, ids[j], 1))[0xCF] = ((u8 *)VB(self, ids[j], 1))[0xCF] & 0xFE;
+                for (j = 0; j < 4; j++) {
+                    u8 *vp = (u8 *)VB(self, void *(*)(void *, s32, s32), ids[j], 1);
+                    vp[0xCF] = vp[0xCF] & 0xFE;
+                }
                 if (*(s32 *)(SYS + 0x20) == 0) {
-                    pane = V3(s, transPaneName, 1);
+                    pane = V3(s, void *(*)(void *, s32, s32), transPaneName, 1);
                     ((u8 *)pane)[0xCF] = ((u8 *)pane)[0xCF] & 0xFE;
                 }
                 *(s32 *)(s + 0x54) = 0;
                 self[0x7C + i] = 0;
-                fn_800D11E0(*(void **)(s + 0x254));
-                fn_800D11CC(*(void **)(s + 0x254));
+                ((void (*)(void *))fn_800D11E0)(*(void **)(s + 0x254));
+                ((void (*)(void *))fn_800D11CC)(*(void **)(s + 0x254));
                 ((void (*)(void *))fn_800D1200)(*(void **)(s + 0x254));
             }
             if (i < 0) {
@@ -24801,7 +24818,6 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
             }
         }
         i++, s += 4, ic += 0x10, info += 0x18, alarmA = (OSAlarm *)((u8 *)alarmA + 0x30), alarmB = (OSAlarm *)((u8 *)alarmB + 0x30), ids += 4;
-        goto loop_goto_1;
     }
     if (*(s32 *)(self + 0x78) > 0x64) {
         *(s32 *)(self + 0x78) = 0;
