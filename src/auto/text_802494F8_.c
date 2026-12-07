@@ -161,32 +161,357 @@ void fn_80249744(void) {
 
 #pragma push
 #pragma dont_inline on
-s32 fn_8024974C(s32 arg0, s32 arg1, s32 arg2, int arg3) {
+#pragma use_lmw_stmw off
+s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern void *operatorNew(int, void *);
-    extern char lbl_8055BF38[];
-    extern s32 lbl_8055BF10, lbl_8055BF14;
-    extern void fn_801332D0(s32, s32, s32 *);
+    extern void *operatorNewArray(int, void *);
+    extern void fn_80128670(void *);
+    extern void fn_801286A0(void *, int);
+    extern void LoadIntOptionValue(s32, s32, s32 *);
+    extern s32 fn_80133348(s32, s32, s32);
+    extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
+    extern void fn_8022D7C4(void *, unsigned int);
+    extern void fn_80236008(void *, s32, s32);
+    extern void fn_80236134(void *, s32, s32);
+    extern void fn_80236914(void);
+    extern int fn_8024958C(int *);
+    extern int fn_80249660(void);
+    extern void fn_80249720(void);
+    extern void fn_80249744(void);
+    extern void fn_8024A4B8(const char **, const char **);
+    extern void fn_80257B7C(void *);
+    extern void qsortWrapper(void *, int, int, void *);
     extern void fn_8027BCD0(void *);
-    void *block;
+    extern s32 getEventDisplayName(s32);
+    extern const char *getEventEnvironName(s32);
+    extern int fn_80012818(void);
+    extern int getEveRecord();
+    extern int getContestSlotCount(void);
+    extern void *getContestSlotEntry(s32);
+    extern int stricmp(const char *, const char *);
+    extern int strlen(const char *);
+    extern int strncmp(const char *, const char *, unsigned int);
 
-    if (arg3 != 0 && fn_802411D4() == 0) {
+    extern s32 lbl_802FA4D4[];
+    extern char lbl_80343998[];
+    extern s32 lbl_80343C30[];
+    extern s32 lbl_80343CA8[];
+    extern s32 lbl_80343D18[];
+    extern s32 lbl_80343D48[];
+    extern s32 lbl_80343D78[];
+    extern s32 lbl_80498998[];
+    extern int lbl_8055B860;
+    extern s32 lbl_8055BAB8;
+    extern s32 lbl_8055BABC;
+    extern s32 lbl_8055BAC0;
+    extern s32 lbl_8055BF10, lbl_8055BF14, lbl_8055BF18;
+    extern s32 lbl_8055BF38;
+    extern s32 lbl_8055BF40;
+    extern s32 lbl_8055BF48;
+    extern s32 lbl_8055BF50;
+    extern s32 lbl_8055BF58;
+    extern s32 lbl_8055BF60;
+    extern s32 lbl_8055BFE0;
+    extern s32 lbl_8055BFE8;
+    extern s32 lbl_8055BFF0;
+    extern s32 lbl_8055C000;
+    extern u8 lbl_8055F291;
+    extern unsigned char *lbl_8055F294;
+
+    typedef struct { s32 words[5]; } ConfigTemplate;
+    typedef struct {
+        s32 *data;
+        s32 count;
+        s32 cap;
+        void *raw;
+    } SlotList;
+    typedef struct {
+        s32 f0;
+        s32 f4;
+        s32 f8;
+    } ContestItem;
+    typedef struct {
+        u8 f0;
+        s32 f4;
+        u8 f8;
+        void *vtable;
+        s32 index;
+        s32 f14;
+        s32 f18;
+        s32 f1C;
+        ContestItem items[64];
+    } ContestSelector;
+    typedef struct {
+        u8 f0;
+        s32 f4;
+        u8 f8;
+        void *vtable;
+        s32 *items;
+        s32 count;
+        s32 cap;
+        s32 inlineItems[64];
+        s32 index;
+        void *handlerArg;
+        void *handler;
+        char path[0x20];
+    } MovieSelector;
+    typedef struct {
+        u8 f0;
+        s32 f4;
+        u8 f8;
+        void *vtable;
+        s32 index;
+    } DiffSelector;
+
+    ContestSelector contestSel;
+    MovieSelector movieSel;
+    s32 entries[18 * 5];
+    u8 archiveBuf[0xA0];
+    char textBuf[0x100];
+    u8 sp58[0x54];
+    char sp34[0x24];
+    DiffSelector diffSel;
+    ConfigTemplate cfg;
+    SlotList *slotList;
+
+    void *block;
+    s32 i, j;
+    s32 initialArg0, initialArg1;
+    s32 diffVal;
+    void *p;
+    s32 res;
+
+    if (arg3 != 0 && MRollBothControllersReady() == 0) {
         return 0;
     }
-    lbl_8055F290 = (unsigned char)arg3;
-    block = operatorNew(0xC0C, lbl_8055BF38);
+    lbl_8055F290 = (u8)arg3;
+    block = operatorNew(0xC0C, &lbl_8055BF38);
     if (block != 0) {
         *(void **)block = (char *)block + 0xC;
-        *(int *)((char *)block + 8) = 0x80;
-        *(int *)((char *)block + 4) = 0;
-        lbl_8055F28C = block;
-        fn_8027BCD0(block);
+        *(s32 *)((char *)block + 8) = 0x80;
+        *(s32 *)((char *)block + 4) = 0;
     }
-    *(int *)arg0 = -1;
-    *(int *)arg1 = 5;
-    *(int *)arg2 = 0;
-    fn_801332D0(0, lbl_8055BF10, (s32 *)arg1);
-    fn_801332D0(0, lbl_8055BF14, (s32 *)arg0);
-    return 0;
+    lbl_8055F28C = block;
+    fn_8027BCD0(block);
+    lbl_8055F291 = 0;
+    *arg0 = -1;
+    *arg1 = 5;
+    *arg2 = 0;
+    LoadIntOptionValue(0, lbl_8055BF10, arg1);
+    LoadIntOptionValue(0, lbl_8055BF14, arg0);
+
+    slotList = (SlotList *)operatorNew(0x10, &lbl_8055C000);
+    if (slotList != 0) {
+        s32 n = getContestSlotCount();
+        void *arr = operatorNewArray(n * 8, &lbl_8055BF40);
+        slotList->data = (s32 *)arr;
+        slotList->cap = n;
+        slotList->count = 0;
+        slotList->raw = arr;
+    }
+    for (i = 0; i < getContestSlotCount(); i++) {
+        void *entry = getContestSlotEntry(i);
+        s32 eve = getEveRecord(*(s32 *)((char *)entry + 4)) + 8;
+        s32 (*filter)(void *, s32) = arg3 ? (s32 (*)(void *, s32))fn_8024958C : (s32 (*)(void *, s32))fn_80249660;
+        if (filter(entry, eve) != 0) {
+            s32 idx = slotList->count;
+            slotList->count = idx + 1;
+            slotList->data[idx * 2 + 1] = (s32)entry;
+            slotList->data[idx * 2] = eve;
+        }
+    }
+    if (slotList->count < slotList->cap) {
+        fn_801286A0(slotList->raw, (slotList->cap - slotList->count) * 8);
+        slotList->cap = slotList->count;
+    }
+
+    contestSel.f0 = 0;
+    contestSel.vtable = lbl_80343D78;
+    contestSel.f4 = -1;
+    contestSel.f8 = 0;
+    contestSel.f18 = -1;
+
+    initialArg1 = *arg1;
+    initialArg0 = *arg0;
+
+    movieSel.f0 = 0;
+    movieSel.f4 = -1;
+    movieSel.f8 = 0;
+    movieSel.vtable = lbl_80343D48;
+    movieSel.items = movieSel.inlineItems;
+    movieSel.cap = 0x20;
+    movieSel.handlerArg = &slotList;
+    movieSel.handler = &contestSel;
+    movieSel.index = 0;
+    movieSel.count = 0;
+
+    for (i = 0; i < slotList->count; i++) {
+        s32 eve = slotList->data[i * 2];
+        const char *envName = getEventEnvironName(eve);
+        int found = 0;
+        for (j = 0; j < movieSel.count; j++) {
+            if (stricmp((const char *)movieSel.items[j * 2 + 1], envName) == 0) {
+                found = 1;
+                break;
+            }
+        }
+        if (!found) {
+            s32 idx = movieSel.count;
+            movieSel.count = idx + 1;
+            movieSel.items[idx * 2] = getEventDisplayName(eve);
+            movieSel.items[idx * 2 + 1] = (s32)envName;
+        }
+    }
+    qsortWrapper(movieSel.items, movieSel.count, 8, (void *)fn_8024A4B8);
+
+    if (initialArg0 >= 0 && initialArg0 < fn_80012818()) {
+        const char *envName = getEventEnvironName(getEveRecord(initialArg0) + 8);
+        for (j = 0; j < movieSel.count; j++) {
+            if (stricmp(envName, (const char *)movieSel.items[j * 2 + 1]) == 0) {
+                movieSel.index = j;
+                break;
+            }
+        }
+    }
+
+    (*(void (**)(void *, void *, s32))(*(u8 **)((char *)movieSel.handler + 0xC) + 0x30))(
+        movieSel.handler, movieSel.handlerArg, movieSel.items[movieSel.index * 2 + 1]);
+    (*(void (**)(void *, s32, s32))((u8 *)contestSel.vtable + 0x34))(
+        &contestSel, initialArg0, initialArg1);
+    boundedSprintf(movieSel.path, 0x20, lbl_80343E70, movieSel.items[movieSel.index * 2 + 1], &lbl_8055BFF8);
+
+    p = lbl_8055F28C;
+    fn_80236008(archiveBuf, *(s32 *)((char *)p + 4), 0);
+    *(void **)archiveBuf = lbl_80343C30;
+    *(s32 *)(archiveBuf + 0x2C) = 0;
+    *(void **)(archiveBuf + 0x18) = &lbl_80343C30[3];
+    for (i = 0; i < *(s32 *)((char *)p + 4); i++) {
+        void *entry = getContestSlotEntry(*(s32 *)(*(char **)p + i * 0x18));
+        void *obj = *(void **)((char *)entry + 0x20);
+        const char *str = (*(const char *(**)(void *, char *))(*(u8 **)obj + 0x14))(obj, (char *)&lbl_8055BFF0);
+        if (strncmp(str, (const char *)&lbl_8055BFE8, strlen((const char *)&lbl_8055BFE8)) == 0) {
+            str += strlen((const char *)&lbl_8055BFE8);
+        }
+        boundedSprintf(sp34, 0x21, (const char *)&lbl_8055BFE0, str);
+        fn_80236134(archiveBuf, *(s32 *)(*(char **)p + i * 0x18), (s32)sp34);
+    }
+    *(void **)(archiveBuf + 0x30) = &contestSel;
+    *(s32 *)(archiveBuf + 0x34) = -1;
+    *(u8 *)(archiveBuf + 0x38) = 0;
+
+    if (arg3 == 0) {
+        LoadIntOptionValue(0, lbl_8055BF18, arg2);
+    } else {
+        *arg2 = 0;
+    }
+    diffVal = *arg2;
+    diffSel.f0 = 0;
+    diffSel.f4 = -1;
+    diffSel.f8 = 0;
+    diffSel.vtable = lbl_80343D18;
+    diffSel.index = 0;
+    if (diffVal == lbl_802FA4B0[0]) {
+        diffSel.index = 0;
+    } else if (diffVal == lbl_802FA4B0[2]) {
+        diffSel.index = 1;
+    } else if (diffVal == lbl_802FA4B0[4]) {
+        diffSel.index = 2;
+    }
+
+    fn_80257B7C(sp58);
+    *(void **)(sp58 + 0x50) = lbl_80343CA8;
+    *(void **)(sp58 + 0x34) = &lbl_80343CA8[2];
+    *(s32 *)(sp58 + 0x48) = 0;
+    *(void **)(sp58 + 0x4C) = &contestSel;
+    textBuf[0] = 0;
+    lbl_8055F294 = (unsigned char *)textBuf;
+
+    entries[0] = (s32)&lbl_8055BAC0; entries[1] = 8; entries[2] = (s32)fn_80249744; entries[3] = 0; entries[4] = 0;
+    entries[5] = (s32)&lbl_8055BABC; entries[6] = 8; entries[7] = (s32)fn_80249720; entries[8] = 1; entries[9] = 0;
+    entries[10] = (s32)&lbl_8055BF48; entries[11] = 0x10; entries[12] = 0; entries[13] = (s32)&movieSel; entries[14] = 0;
+    entries[15] = (s32)(lbl_80343998 + 0x9C); entries[16] = 0x10; entries[17] = 0; entries[18] = (s32)&contestSel; entries[19] = 0;
+    entries[20] = (s32)(lbl_80343998 + 0xAC); entries[21] = 0x10; entries[22] = 0; entries[23] = (s32)&diffSel; entries[24] = 0;
+    entries[25] = (s32)&lbl_8055B860; entries[26] = 6; entries[27] = 0; entries[28] = -1; entries[29] = 0x1B;
+    entries[30] = (s32)&lbl_8055B860; entries[31] = 6; entries[32] = 0; entries[33] = -2; entries[34] = 0xD;
+    entries[35] = (s32)&lbl_8055BF50; entries[36] = 3; entries[37] = (s32)textBuf; entries[38] = 0x100; entries[39] = 0;
+    entries[40] = (s32)(lbl_80343998 + 0xBC); entries[41] = 3; entries[42] = (s32)(archiveBuf + 0x38); entries[43] = 0; entries[44] = 0;
+    entries[45] = (s32)(lbl_80343998 + 0xCC); entries[46] = 0x12; entries[47] = (s32)archiveBuf; entries[48] = 0; entries[49] = 0;
+    entries[50] = (s32)(lbl_80343998 + 0xCC); entries[51] = 2; entries[52] = (s32)(archiveBuf + 0x34); entries[53] = 0; entries[54] = 0;
+    entries[55] = 0; entries[56] = 5; entries[57] = (s32)(archiveBuf + 0x18); entries[58] = 0; entries[59] = 0;
+    entries[60] = (s32)(lbl_80343998 + 0xD8); entries[61] = 3; entries[62] = (s32)movieSel.path; entries[63] = 0x20; entries[64] = 0;
+    entries[65] = (s32)&lbl_8055BF58; entries[66] = 0xD; entries[67] = (s32)sp58; entries[68] = 0; entries[69] = 0;
+    entries[70] = (s32)&lbl_8055BF60; entries[71] = 0xD; entries[72] = (s32)sp58; entries[73] = 1; entries[74] = 0;
+    entries[75] = 0; entries[76] = 5; entries[77] = (s32)(sp58 + 0x34); entries[78] = 0; entries[79] = 0;
+    entries[80] = (s32)&lbl_8055BAB8; entries[81] = 8; entries[82] = (s32)fn_80236914; entries[83] = 2; entries[84] = 0;
+    entries[85] = lbl_80498998[0]; entries[86] = lbl_80498998[1]; entries[87] = lbl_80498998[2]; entries[88] = lbl_80498998[3]; entries[89] = lbl_80498998[4];
+
+    {
+        const char *label = lbl_80343998 + 0xF8;
+        if (arg3 != 0) {
+            label = lbl_80343998 + 0xE8;
+        }
+        cfg = *(const ConfigTemplate *)lbl_802FA4D4;
+        cfg.words[0] = (s32)label;
+        cfg.words[1] = (s32)entries;
+        res = ((s32 (*)(void *, s32, s32, s32))runDescriptorUiFlow)(&cfg, -0x3E7, -0x3E7, 3);
+    }
+
+    *arg0 = contestSel.items[contestSel.index].f0;
+    *arg1 = contestSel.items[contestSel.index].f4;
+    *arg2 = lbl_802FA4B0[diffSel.index * 2];
+    fn_80133348(0, lbl_8055BF14, *arg0);
+    fn_80133348(0, lbl_8055BF10, *arg1);
+    fn_80133348(0, lbl_8055BF18, *arg2);
+    lbl_8055F294 = 0;
+    if (lbl_8055F28C != 0) {
+        *(s32 *)((char *)lbl_8055F28C + 0) = 0;
+        *(s32 *)((char *)lbl_8055F28C + 4) = 0;
+        *(s32 *)((char *)lbl_8055F28C + 8) = 0;
+        fn_80128668(lbl_8055F28C);
+    }
+    lbl_8055F28C = 0;
+    if (res == -1) {
+        fn_8022D7C4(sp58, 0);
+        fn_80236074(archiveBuf, 0);
+        movieSel.index = 0;
+        movieSel.items = 0;
+        movieSel.count = 0;
+        movieSel.cap = 0;
+        contestSel.f18 = -1;
+        contestSel.index = 0;
+        contestSel.f1C = 0;
+        if (slotList != 0) {
+            fn_80128670(slotList->raw);
+            if (slotList != 0) {
+                slotList->data = 0;
+                slotList->count = 0;
+                slotList->cap = 0;
+            }
+            fn_80128668(slotList);
+        }
+        slotList = 0;
+        return 0;
+    }
+    fn_8022D7C4(sp58, 0);
+    fn_80236074(archiveBuf, 0);
+    movieSel.index = 0;
+    movieSel.items = 0;
+    movieSel.count = 0;
+    movieSel.cap = 0;
+    contestSel.f18 = -1;
+    contestSel.index = 0;
+    contestSel.f1C = 0;
+    if (slotList != 0) {
+        fn_80128670(slotList->raw);
+        if (slotList != 0) {
+            slotList->data = 0;
+            slotList->count = 0;
+            slotList->cap = 0;
+        }
+        fn_80128668(slotList);
+    }
+    slotList = 0;
+    return 1;
 }
 #pragma pop
 
@@ -519,13 +844,15 @@ s32 fn_8024A6EC(s32* arg0, void* arg1) {
     char work[0x2B0];
     s32 cfg[0xB0];
     char* base = lbl_80343998;
-    s32 zero = 0;
+    register s32 zero = 0;
     s32 three = 3;
-    s32 r;
+    int r;
+    s32 temp;
     if (MRollBothControllersReady() == 0) return 0;
     buildArchiveEntryList(work + 0x18, (void*)arg1, 0);
     fn_8024B544(work + 0x18, (char*)*arg0);
-    cfg[8] = (s32)(work + 0x18); cfg[6] = (s32)&lbl_8055BF68; cfg[7] = 5; cfg[9] = 0; cfg[10] = 0;
+    temp = (s32)(work + 0x18);
+    cfg[8] = temp; cfg[6] = (s32)&lbl_8055BF68; cfg[7] = 5; cfg[9] = 0; cfg[10] = 0;
     cfg[13] = fn_8024B5D4(work + 0x18, 0); cfg[12] = three; cfg[11] = (s32)(base + 0x118);
     cfg[14] = zero; cfg[15] = 0; cfg[17] = 0; cfg[16] = (s32)(base + 0x118); cfg[18] = 0; cfg[19] = 1; cfg[20] = 0;
     cfg[23] = fn_8024B5D4(work + 0x18, 1); cfg[22] = three; cfg[21] = (s32)(base + 0x124);
@@ -540,24 +867,24 @@ s32 fn_8024A6EC(s32* arg0, void* arg1) {
     cfg[64] = 0; cfg[65] = 0; cfg[67] = 0; cfg[66] = (s32)(base + 0x154); cfg[68] = 0; cfg[69] = 6; cfg[70] = 0;
     cfg[73] = fn_8024B5D4(work + 0x18, 6); cfg[72] = three; cfg[71] = (s32)(base + 0x160);
     cfg[74] = 0; cfg[75] = 0; cfg[77] = 0; cfg[76] = (s32)(base + 0x160); cfg[78] = 0; cfg[79] = 7; cfg[80] = 0;
-    cfg[83] = fn_8024B608((s32)(work + 0x18), 0); cfg[82] = three; cfg[81] = (s32)&lbl_8055BF70; cfg[84] = 0; cfg[85] = 0;
-    cfg[88] = fn_8024B5F8((s32)(work + 0x18), 0); cfg[87] = three; cfg[86] = (s32)(base + 0x16C); cfg[89] = 0; cfg[90] = 0;
-    cfg[93] = fn_8024B618((s32)(work + 0x18), 0); cfg[92] = 2; cfg[91] = (s32)&lbl_8055BF78; cfg[94] = 0; cfg[95] = 0;
-    cfg[98] = fn_8024B608((s32)(work + 0x18), 1); cfg[97] = three; cfg[96] = (s32)&lbl_8055BF80; cfg[99] = 0; cfg[100] = 0;
-    cfg[103] = fn_8024B5F8((s32)(work + 0x18), 1); cfg[102] = three; cfg[101] = (s32)(base + 0x178); cfg[104] = 0; cfg[105] = 0;
-    cfg[108] = fn_8024B618((s32)(work + 0x18), 1); cfg[107] = 2; cfg[106] = (s32)&lbl_8055BF88; cfg[109] = 0; cfg[110] = 0;
-    cfg[113] = fn_8024B608((s32)(work + 0x18), 2); cfg[112] = three; cfg[111] = (s32)&lbl_8055BF90; cfg[114] = 0; cfg[115] = 0;
-    cfg[118] = fn_8024B5F8((s32)(work + 0x18), 2); cfg[117] = three; cfg[116] = (s32)(base + 0x184); cfg[119] = 0; cfg[120] = 0;
-    cfg[123] = fn_8024B618((s32)(work + 0x18), 2); cfg[122] = 2; cfg[121] = (s32)&lbl_8055BF98; cfg[124] = 0; cfg[125] = 0;
-    cfg[128] = fn_8024B608((s32)(work + 0x18), 3); cfg[127] = three; cfg[126] = (s32)&lbl_8055BFA0; cfg[129] = 0; cfg[130] = 0;
-    cfg[133] = fn_8024B5F8((s32)(work + 0x18), 3); cfg[132] = three; cfg[131] = (s32)(base + 0x190); cfg[134] = 0; cfg[135] = 0;
-    cfg[138] = fn_8024B618((s32)(work + 0x18), 3); cfg[137] = 2; cfg[136] = (s32)&lbl_8055BFA8; cfg[139] = 0; cfg[140] = 0;
-    cfg[143] = fn_8024B608((s32)(work + 0x18), 4); cfg[142] = three; cfg[141] = (s32)&lbl_8055BFB0; cfg[144] = 0; cfg[145] = 0;
-    cfg[148] = fn_8024B5F8((s32)(work + 0x18), 4); cfg[147] = three; cfg[146] = (s32)(base + 0x19C); cfg[149] = 0; cfg[150] = 0;
-    cfg[153] = fn_8024B618((s32)(work + 0x18), 4);
+    cfg[83] = fn_8024B608(temp, 0); cfg[82] = three; cfg[81] = (s32)&lbl_8055BF70; cfg[84] = 0; cfg[85] = 0;
+    cfg[88] = fn_8024B5F8(temp, 0); cfg[87] = three; cfg[86] = (s32)(base + 0x16C); cfg[89] = 0; cfg[90] = 0;
+    cfg[93] = fn_8024B618(temp, 0); cfg[92] = 2; cfg[91] = (s32)&lbl_8055BF78; cfg[94] = 0; cfg[95] = 0;
+    cfg[98] = fn_8024B608(temp, 1); cfg[97] = three; cfg[96] = (s32)&lbl_8055BF80; cfg[99] = 0; cfg[100] = 0;
+    cfg[103] = fn_8024B5F8(temp, 1); cfg[102] = three; cfg[101] = (s32)(base + 0x178); cfg[104] = 0; cfg[105] = 0;
+    cfg[108] = fn_8024B618(temp, 1); cfg[107] = 2; cfg[106] = (s32)&lbl_8055BF88; cfg[109] = 0; cfg[110] = 0;
+    cfg[113] = fn_8024B608(temp, 2); cfg[112] = three; cfg[111] = (s32)&lbl_8055BF90; cfg[114] = 0; cfg[115] = 0;
+    cfg[118] = fn_8024B5F8(temp, 2); cfg[117] = three; cfg[116] = (s32)(base + 0x184); cfg[119] = 0; cfg[120] = 0;
+    cfg[123] = fn_8024B618(temp, 2); cfg[122] = 2; cfg[121] = (s32)&lbl_8055BF98; cfg[124] = 0; cfg[125] = 0;
+    cfg[128] = fn_8024B608(temp, 3); cfg[127] = three; cfg[126] = (s32)&lbl_8055BFA0; cfg[129] = 0; cfg[130] = 0;
+    cfg[133] = fn_8024B5F8(temp, 3); cfg[132] = three; cfg[131] = (s32)(base + 0x190); cfg[134] = 0; cfg[135] = 0;
+    cfg[138] = fn_8024B618(temp, 3); cfg[137] = 2; cfg[136] = (s32)&lbl_8055BFA8; cfg[139] = 0; cfg[140] = 0;
+    cfg[143] = fn_8024B608(temp, 4); cfg[142] = three; cfg[141] = (s32)&lbl_8055BFB0; cfg[144] = 0; cfg[145] = 0;
+    cfg[148] = fn_8024B5F8(temp, 4); cfg[147] = three; cfg[146] = (s32)(base + 0x19C); cfg[149] = 0; cfg[150] = 0;
+    cfg[153] = fn_8024B618(temp, 4);
     cfg[151] = (s32)&lbl_8055BFB8; cfg[152] = 2; cfg[154] = 0; cfg[155] = 0; cfg[156] = (s32)&lbl_8055B860;
-    cfg[157] = 0; cfg[158] = 0; cfg[159] = -1; cfg[160] = 0x1b;
     cfg[161] = lbl_80498998[0]; cfg[162] = lbl_80498998[1]; cfg[163] = lbl_80498998[2];
+    cfg[157] = 0; cfg[158] = 0; cfg[159] = -1; cfg[160] = 0x1b;
     cfg[164] = lbl_80498998[3]; cfg[165] = lbl_80498998[4];
     cfg[0] = lbl_802FA4E8[0]; cfg[1] = (s32)&cfg[6]; cfg[2] = lbl_802FA4E8[2]; cfg[3] = lbl_802FA4E8[3]; cfg[4] = lbl_802FA4E8[4];
     r = runDescriptorUiFlow(cfg, -0x3E7, -0x3E7, 1, lbl_802FA4E8[4], lbl_802FA4E8[3], lbl_802FA4E8[2], lbl_802FA4E8[0]);
