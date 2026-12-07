@@ -584,6 +584,7 @@ void fn_80253CA4(void *arg0, void *arg1, float *arg2, void *arg3)
     outp += 0x30;
   }
 }
+#pragma pop
 #pragma opt_lifetimes off
 void UpdateMenuPreviewDrawState(void *arg0) {
     extern float getActiveTimeSeconds(void);
