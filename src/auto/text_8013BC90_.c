@@ -155,7 +155,7 @@ extern "C" void fn_8013BD5C(void *arg0, void *arg1) {
     void *p;
 
     fn_8013BD30(arg0);
-    p = ((Selector *)arg1)->select(names + 0 * 0xC);
+    p = ((Selector *)arg1)->select(names);
     if (p != 0) {
         v[0] = ((Getter *)p)->get(lbl_80559CE0, v[0]);
         v[1] = ((Getter *)p)->get(lbl_80559CE8, v[1]);
@@ -278,58 +278,58 @@ typedef struct CacheTableV { CacheEntry entry[8]; int count; } CacheTableV;
  * otherwise build it (from the "lineinfo" value file when it can be opened,
  * else the default one), run the two hooks on it and file it under its name.
  * Returns NULL when nothing could be opened or built. */
-extern "C" void *lookupLineInfo(char *arg0)
+/* Look up the LineInfo cache slot filed under `name`, building and filing it if absent, and return its resource with the reference count bumped (NULL when it cannot be built). */ extern "C" void *lookupLineInfo(char *name)
 {
   Key64 keyName;
   char baseNameBuf[0x80];
-  unsigned char *entry;
-  int i;
-  int count;
-  unsigned char *cursor;
+  unsigned char *cachedEntry;
+  int slotIndex;
+  int cacheCount;
+  unsigned char *cacheCursor;
   CacheSrc *valueFile;
   char *baseName;
   void *resource;
   void *handle;
-  int left;
-  char *dest;
+  int remaining;
+  char *nameDst;
   unsigned char ch;
-  dest = (char *) (&keyName);
-  left = 0x40;
+  nameDst = (char *) (&keyName);
+  remaining = 0x40;
   goto copy;
   count_check:
-  if ((--left) > 0)
+  if ((--remaining) > 0)
   {
     goto copy;
   }
 
-  dest[-1] = 0;
+  nameDst[-1] = 0;
   goto copied;
   copy:
-  ch = (unsigned char) (*(arg0++));
+  ch = (unsigned char) (*(name++));
 
-  *(dest++) = ch;
+  *(nameDst++) = ch;
   if (((signed char) ch) != 0)
   {
     goto count_check;
   }
   copied:
-  entry = 0;
+  cachedEntry = 0;
 
-  cursor = lineInfoCache;
-  count = *((int *) (lineInfoCache + 0x240));
-  i = 0;
-  for (; i < count; i++)
+  cacheCursor = lineInfoCache;
+  cacheCount = *((int *) (lineInfoCache + 0x240));
+  slotIndex = 0;
+  for (; slotIndex < cacheCount; slotIndex++)
   {
-    int eq = strcmp((char *) (&keyName), ((char *) cursor) + 4) == 0;
+    int eq = strcmp((char *) (&keyName), ((char *) cacheCursor) + 4) == 0;
     if (eq)
     {
-      entry = lineInfoCache + (i * 0x48);
+      cachedEntry = lineInfoCache + (slotIndex * 0x48);
       break;
     }
-    cursor += 0x48;
+    cacheCursor += 0x48;
   }
 
-  if (entry == 0)
+  if (cachedEntry == 0)
   {
     resource = 0;
     valueFile = (CacheSrc *) getQuietValueFile(sLineInfoValFile);
@@ -381,20 +381,20 @@ extern "C" void *lookupLineInfo(char *arg0)
       idx = *((int *) (t + 0x240));
       {
         *((int *) (t + 0x240)) = idx + 1;
-        entry = t + idx * 0x48;
-        *((void **) entry) = resource;
+        cachedEntry = t + idx * 0x48;
+        *((void **) cachedEntry) = resource;
       }
       {
         struct Str64 { char c[64]; };
-        *(struct Str64 *)(entry + 4) = *(struct Str64 *)s;
+        *(struct Str64 *)(cachedEntry + 4) = *(struct Str64 *)s;
       }
-      *((int *) (entry + 0x44)) = 0;
+      *((int *) (cachedEntry + 0x44)) = 0;
     }
   }
-  if (entry != 0)
+  if (cachedEntry != 0)
   {
-    *((int *) (entry + 0x44)) = (*((int *) (entry + 0x44))) + 1;
-    return *((void **) entry);
+    *((int *) (cachedEntry + 0x44)) = (*((int *) (cachedEntry + 0x44))) + 1;
+    return *((void **) cachedEntry);
   }
   return 0;
 }
