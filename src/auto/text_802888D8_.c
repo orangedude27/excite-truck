@@ -870,7 +870,8 @@ int fn_802897E0(int arg0) {
  * snapshot's vectors with the note's vectors (note[9..11] and note[3..5]) to form the spawn
  * position and the spread center (scaled by 1.75 = lbl_805642FC), then forward to the
  * particle emitter fn_8028E584. The declaration/statement order below is load-bearing for
- * the byte-for-byte match (see function notes); rename locals only, never reorder. */
+ * the byte-for-byte match (see function notes); rename locals only, never reorder.
+ * Called from the drum-set hit handler fn_80289558 with the car's smoke effect ids. */
 void emitExhaustSmoke(void *truck, int smokeEffect, int carIndex, int noteIndex) {
     extern void *GetCarSnapshot(int);
     extern int getNoteTrack(int);
