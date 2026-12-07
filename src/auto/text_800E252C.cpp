@@ -1558,7 +1558,6 @@ extern "C" void AXRegisterAuxACallback(int, int);
 extern "C" void AXRegisterAuxBCallback(int, int);
 extern "C" void AXRegisterAuxCCallback(int, int);
 #pragma push
-#pragma optimization_level 3
 extern "C" void fn_800E4364(void *arg0, int arg1) {
     struct Dummy {
         virtual void first();
@@ -3351,7 +3350,7 @@ extern "C" void fn_800E6A44(void *arg0, int arg1, int arg2, void *arg3) {
         i++;
     }
 }
-extern "C" void fn_800337C4(void *, unsigned short *);
+extern "C" void AXSetVoiceVolumeDelta(void *, unsigned short *);
 extern float lbl_80560F5C;
 /* Update the volumes of every AX voice of this AxVoice (nw4hbm::snd::detail::AxVoice);
    the 0x10 bit of the update flags at self[0x123] asks for it.  The volume a column
@@ -3410,7 +3409,7 @@ normal_volume:
             }
             axVolume[0] = (unsigned short)volume;
             axVolume[1] = ((unsigned short)targetVolume - (unsigned short)volume) / 96;
-            fn_800337C4(*(void **)(slot + 0xC), axVolume);  /* AXSetVoiceVolume */
+            AXSetVoiceVolumeDelta(*(void **)(slot + 0xC), axVolume);  /* AXSetVoiceVolume */
             if ((unsigned short)targetVolume != (unsigned short)volume) ramping = 1;
             slot += 0x10; row++;
         }
