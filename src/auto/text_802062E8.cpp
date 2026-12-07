@@ -329,7 +329,7 @@ extern "C" void *fn_802066C8(void *object, u32 shouldFree) {
  * `soundIndex` -- the index the sound was made for, which fn_80207428 keeps at
  * +0x10 -- is the group the sound plays in, and that slot's bit becomes its aux
  * flags.  A sound in no group, or one with `enable` 0, gets its flags cleared.
- * Either way the dirty flag goes up, so the next update (fn_80206B14) hands the
+ * Either way the dirty flag goes up, so the next update (Sound3D_flushQueuedMix) hands the
  * flags to the VoiceSnd, which passes them to the mixer.
  */
 extern "C" void fn_80206750(void *sound, int soundIndex, int enable) {
@@ -450,7 +450,7 @@ struct Sound3D {
     unsigned char releaseOnce;   /* at 0x4C give its voices back once */
     unsigned char volumeDirty;   /* at 0x4D hand `volume` to the sound */
     unsigned char rateDirty;     /* at 0x4E hand `rate` to the sound */
-    unsigned char auxFlagsDirty; /* at 0x4F set with auxFlags, flushed by fn_80206B14 */
+    unsigned char auxFlagsDirty; /* at 0x4F set with auxFlags, flushed by Sound3D_flushQueuedMix */
     int queuedParam;             /* at 0x50 block handed to VoiceSnd::setParam, then cleared */
 };
 
@@ -464,7 +464,7 @@ struct Sound3D {
  * lifted.  Whatever was queued at +0x50 then goes to the sound, and a sound
  * that is not muted runs its own virtual update. */
 /* Apply Sound3D's queued play/mute/release requests to its VoiceSnd based on the sound's reported state, flush a queued parameter block, then run the sound's own virtual update when not muted. */ extern "C" void Sound3D_update(void *soundObj, int context, int arg) {
-    /* The sound's own update: vtable slot +0x0C, fn_80206B14 in the base class. */
+    /* The sound's own update: vtable slot +0x0C, Sound3D_flushQueuedMix in the base class. */
     struct SoundBase { virtual void dispose(); virtual void update(int, int); };
     Sound3D *self = (Sound3D *)soundObj;
     int state = self->sound->state(); /* VOICE_STATE_* below */
@@ -540,7 +540,7 @@ extern "C" void fn_80206A5C(void* arg0) {
 
 /* Sound module: empty entry point, the first of three adjacent no-op stubs
  * (with fn_80206B0C and fn_80206B10) between the Sound3D mix-value flush
- * fn_80206A5C and the base Sound3D::update fn_80206B14.  Calling it does
+ * fn_80206A5C and the base Sound3D::update Sound3D_flushQueuedMix.  Calling it does
  * nothing and no decompiled code or sound vtable references it. */
 extern "C" void fn_80206B08(void) {
 	return;
@@ -549,7 +549,7 @@ extern "C" void fn_80206B08(void) {
 /* Sound module: an entry point whose implementation is empty in this build --
  * calling it does nothing.  It is one of three adjacent no-op stubs (with
  * fn_80206B08 and fn_80206B10) sitting between the Sound3D mix-value flush
- * fn_80206A5C and the base Sound3D::update fn_80206B14; no decompiled code
+ * fn_80206A5C and the base Sound3D::update Sound3D_flushQueuedMix; no decompiled code
  * calls them and none of this module's sound vtables (lbl_8033BD78,
  * lbl_8033BD90, lbl_8033BDA8, lbl_8033BDC0 -- four slots each) points at them,
  * so they are hooks the original source left without a body. */
@@ -560,7 +560,7 @@ extern "C" void fn_80206B0C(void) {
 /* Sound module: an entry point whose implementation is empty in this build --
  * calling it does nothing.  Third of the three adjacent no-op stubs
  * (fn_80206B08, fn_80206B0C, this one) between the Sound3D mix-value flush
- * fn_80206A5C and the base Sound3D::update fn_80206B14; nothing calls them and
+ * fn_80206A5C and the base Sound3D::update Sound3D_flushQueuedMix; nothing calls them and
  * none of this module's sound vtables (lbl_8033BD78, lbl_8033BD90,
  * lbl_8033BDA8, lbl_8033BDC0) has a slot for them. */
 extern "C" void fn_80206B10(void) {
@@ -569,7 +569,7 @@ extern "C" void fn_80206B10(void) {
 
 #pragma scheduling invalid_target
 #pragma dont_inline on
-extern "C" void fn_80206B14(void *arg0, int arg1, int arg2) {
+extern "C" void Sound3D_flushQueuedMix(void *arg0, int arg1, int arg2) {
     /* Dispatch queued float/int commands then forward (arg1,arg2) via vtable slot 4. */
     unsigned char *p = (unsigned char *)arg0;
     if (p[0x4D]) {
@@ -721,7 +721,7 @@ extern "C" void fn_80206D3C(void *self, void *list, int count)
   }
 }
 
-extern "C" void fn_80206EE4(void *arg0, void *arg1, int arg2) {
+extern "C" void Sound3D_zoneUpdate(void *arg0, void *arg1, int arg2) {
     struct Hnd {
         virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3();
         virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7();
@@ -740,7 +740,7 @@ extern "C" void fn_80206EE4(void *arg0, void *arg1, int arg2) {
     unsigned char *p = (unsigned char *)arg1;
     int count = arg2;
     if ((*(Hnd **)(obj + 0xC))->r38() != 0) {
-        fn_80206B14(arg0, (int)arg1, arg2);
+        Sound3D_flushQueuedMix(arg0, (int)arg1, arg2);
         (*(Hnd **)(obj + 0xC))->f54(*(int *)(obj + 0x70), *(int *)(obj + 0x74));
         return;
     }
@@ -907,7 +907,7 @@ extern "C" void fn_802073A4(void *self, int arg1, int arg2) {
         virtual void f0(float);
         virtual void f1(float);
     };
-    fn_80206B14(self, arg1, arg2);
+    Sound3D_flushQueuedMix(self, arg1, arg2);
     unsigned char *p = (unsigned char *)self;
     if (p[0x6c] != 0) {
         void *obj = *(void **)(p + 0x0c);
@@ -1043,7 +1043,8 @@ extern "C" void fn_80207924(void *sound) {
 
 extern int lbl_8055ED94;
 extern char lbl_8033BD58[];
-extern "C" void fn_80206B14(void *, int, int);
+extern "C" void Sound3D_flushQueuedMix(void *, int, int);
+extern "C" void fn_80206EE4(void *, void *, int);
 extern "C" void *fn_802072E4(void *, int, int);
 extern "C" void Abend_Log(const char *, ...);
 extern int lbl_8055ED94;
