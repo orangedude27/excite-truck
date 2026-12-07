@@ -141,7 +141,7 @@ static char lbl_8034B4B8[] = "mr: widescreen mode";
 static char lbl_8034B4CC[] = "mr: letterbox mode";
 extern int fn_80019B9C(void);
 extern int ConfigGetAspectRatio(void);
-extern void fn_80133348(int, const char *, int);
+extern void setIntOption(int, const char *, int);
 extern void *lbl_8055FC90;
 /* No-op callback registered under the name "mr" in the drawlist callback table;
  * it does nothing when invoked and is only present to occupy that slot. */
@@ -172,7 +172,7 @@ extern "C" void fn_802C82C4(int requestedMode) {
     int mode = requestedMode;
     if (fn_80019B9C() != 0 || ConfigGetAspectRatio() == DISPLAY_MODE_WIDESCREEN) mode = DISPLAY_MODE_WIDESCREEN;
     sDisplayType = (void *)mode;
-    if (fn_80133010() != 0) fn_80133348(1, DISPLAY_TYPE_KEY, (int)sDisplayType);
+    if (fn_80133010() != 0) setIntOption(1, DISPLAY_TYPE_KEY, (int)sDisplayType);
     sWidescreenMode = 0;
     sScaleX = SCALE_NORMAL;
     sScaleY = SCALE_NORMAL;
@@ -287,29 +287,19 @@ extern void DrawList_loadMatrix(unsigned int *);
 extern float lbl_80564EF8, lbl_80564F00;
 extern void PSVECNormalize(void *, void *);
 extern void PSVECCrossProduct(void *, void *, void *);
-#pragma scheduling reset
-void fn_802C8588(float *arg0, const float *arg1, const float *arg2) {
-    register float dz, dy, dx;
-    float z, y, x;
-    float right, up;
+#pragma push
+#pragma scheduling 603
+void buildLookAtFrame(float *arg0, const float *arg1, const float *arg2) {
     float sp[3];
-    x = arg1[0];
-    dx = arg2[0] - x;
-    y = arg1[1];
-    dy = arg2[1] - y;
-    z = arg1[2];
-    dz = arg2[2] - z;
-    up = lbl_80564F00;
-    right = lbl_80564EF8;
-    sp[0] = up;
-    sp[1] = right;
-    sp[2] = up;
-    arg0[9] = x;
-    arg0[10] = y;
-    arg0[11] = z;
-    arg0[6] = dx;
-    arg0[7] = dy;
-    arg0[8] = dz;
+    sp[0] = 0.0f;
+    sp[1] = 1.0f;
+    sp[2] = 0.0f;
+    arg0[9] = arg1[0];
+    arg0[10] = arg1[1];
+    arg0[11] = arg1[2];
+    arg0[6] = arg2[0] - arg1[0];
+    arg0[7] = arg2[1] - arg1[1];
+    arg0[8] = arg2[2] - arg1[2];
     PSVECNormalize(arg0 + 6, arg0 + 6);
     PSVECCrossProduct(sp, arg0 + 6, arg0);
     PSVECNormalize(arg0, arg0);
