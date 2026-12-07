@@ -2532,9 +2532,9 @@ void gxApplyViewXform(void)
 
       case 1:
       case 5:
-        b = (Xform_802D1C04 *)sViewFrom_802D18E8;
-        rot = b->r;
-        mtx33Transpose_802D1C04(rot.m);
+                  b = (GXXform *)sViewFrom_802D18E8;
+          rot = b->r;
+          gxMtx33Transpose(rot.m);
         tex = lbl_802FAC90;
         tex.m[0][0] = 0.5f * rot.m[0];
         tex.m[0][1] = 0.5f * rot.m[1];
