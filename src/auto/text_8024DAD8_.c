@@ -78,7 +78,8 @@ extern s32 fn_8024EBE4(s32 self);
 extern s32 fn_8024EC3C(void);
 extern s32 updateEntryInfo(void);
 extern void *fn_8025007C(s32 count);
-unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32 sel) {
+#pragma cplusplus on
+extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32 sel) {
     typedef struct { s32 w[3]; } Tbl3;
     typedef struct { const void *label; void *items; s32 a, b, c; } Dlg;
     typedef struct { const void *label; s32 type; void *value; s32 lo; s32 hi; } Item;
