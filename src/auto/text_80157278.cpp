@@ -3304,7 +3304,7 @@ extern "C" unsigned long long fn_8015C1B0(Unk801577F0 *arg0)
  * run the hold timer (+0x254) down one frame, and once that runs out or the last record
  * was reached, finalize the pending count.  The +0x27C linger timer then clears the
  * accumulated value.  Returns the score of the finalized bonus, or 0 if none was scored. */
-extern "C" f32 updateTimedBonusTracker(void *arg0, void *arg1) {
+extern "C" f32 updateTimedBonusTracker(Unk801577F0 *arg0, void *arg1) {
     f32 score = lbl_80561754;
     s32 atLastRecord = 0;
     s32 pendingTotal;
