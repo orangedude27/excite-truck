@@ -1742,6 +1742,11 @@ extern "C" s32 compareStaticGobId(StaticGob **arg0, StaticGob **arg1) {
     return (*arg0)->gobId - (*arg1)->gobId;
 }
 
+/* buildStaticGobTable - once the stage's objects exist, count the nodes with a valid GOB id in
+ * the two static-object lists (staticGobList first, then the draw_last list
+ * staticGobListDrawLast), allocate the sorted table staticGobIdTable for them under the
+ * "StaticGOB tab" tag, fill it in that same order and qsort it by GOB id, so the GOB-flag
+ * event handler (fn_801F9CF8) can binary-search it. */
 #pragma push
 #pragma scheduling 603
 extern "C" void buildStaticGobTable(void) {
