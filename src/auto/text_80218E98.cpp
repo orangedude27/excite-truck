@@ -2988,10 +2988,9 @@ extern "C" void fn_8021CB4C(void *arg0, s32 arg1) {
     gxCanvasSwitch(arg1);
     first = *(First **)((u8 *)arg0 + 0x248);
     first->call();
-    result = ((Second *)arg0)->get();
-    start = *(s32 *)((u8 *)arg0 + 0x254);
+    start = ((Second *)arg0)->get();
     sp8 = 0x43300000;
-    spC = (result - start) ^ 0x80000000;
+    spC = (start - (start = *(s32 *)((u8 *)arg0 + 0x254))) ^ 0x80000000;
 }
 /* Draw a slider/tab widget: draw its track at the widget's screen-centred
  * position, then offset the tab by scrollRate * (current value - base value)
@@ -3728,7 +3727,7 @@ extern "C" void fn_8021E1C8(void *arg0, s32 arg1, s32 arg2)
     {
       var_r7 = *((s32 *) (((u8 *) temp_r6) + 8));
     }
-    var_r5 = var_r7; var_r5 += (((arg2 - (*((s32 *) (((u8 *) arg0) + 8)))) - 2) / (*((s32 *) (((u8 *) arg0) + 0x258))));
+    var_r5 = var_r7 + (((arg2 - (*((s32 *) (((u8 *) arg0) + 8)))) - 2) / (*((s32 *) (((u8 *) arg0) + 0x258))));
     if (var_r5 < 0)
     {
       var_r5 = 0;
@@ -3740,18 +3739,18 @@ extern "C" void fn_8021E1C8(void *arg0, s32 arg1, s32 arg2)
     }
     if (temp_r6 != 0)
     {
-      temp_r4_2 = *((s32 *) (((u8 *) temp_r6) + 8));
-      if (var_r5 < temp_r4_2)
+      s32 t2 = *((s32 *) (((u8 *) temp_r6) + 8));
+      if (var_r5 < t2)
       {
         *((s32 *) (((u8 *) arg0) + 0x260)) = -1;
-        var_r5 = temp_r4_2;
+        var_r5 = t2;
       }
-      temp_r4_3 = *((s32 **) (((u8 *) arg0) + 0x248));
-      temp_r4_4 = temp_r4_3[1] + temp_r4_3[2];
-      if (var_r5 >= temp_r4_4)
+      s32 *p = *((s32 **) (((u8 *) arg0) + 0x248));
+      s32 t4 = p[1] + p[2];
+      if (var_r5 >= t4)
       {
         *((s32 *) (((u8 *) arg0) + 0x260)) = 1;
-        var_r5 = temp_r4_4 - 1;
+        var_r5 = t4 - 1;
       }
     }
     if ((var_r5 >= 0) && (var_r5 < (*((s32 *) (((u8 *) (*((void **) (((u8 *) arg0) + 0x244)))) + 8)))))
@@ -4653,8 +4652,6 @@ extern "C" s32 fn_8021FBC4(void *, s32, s32);
 #pragma push
 #pragma scheduling invalid_target
 extern "C" void fn_8021FA98(void *arg0, s32 arg1, s32 arg2) {
-char *__repair_addr;
-
     register s32 temp_r3;
     register s32 temp_r4;
     register s32 temp_r5;
@@ -4674,9 +4671,7 @@ char *__repair_addr;
     if (fn_8021FBC4(arg0, arg1, arg2) == 0) {
         return;
     }
-__repair_addr = (char *)((u8 *)arg0 + 0x254);
-
-    temp_r5 = *(s32 *)(__repair_addr);
+    temp_r5 = *(s32 *)((u8 *)arg0 + 0x254);
     temp_r4 = *(s32 *)((u8 *)arg0 + 0x26C);
     temp_r3 = *(s32 *)((u8 *)arg0 + 0x264);
     temp_r6 = temp_r5 - 1;
@@ -4757,7 +4752,7 @@ extern "C" s32 fn_802C5334(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 #pragma use_lmw_stmw off
 extern "C" void fn_8021FD68(void *arg0, s32 arg1) {
     s32 *temp_r5;
-    unsigned int progress;
+    s32 progress;
     s32 var_r29;
     f32 stepf;
     f32 fRange;
@@ -4776,17 +4771,15 @@ extern "C" void fn_8021FD68(void *arg0, s32 arg1) {
     temp_r5 = *(s32 **)((u8 *)arg0 + 0x274);
     if (temp_r5 != 0 && *temp_r5 == *(s32 *)((u8 *)arg0 + 0x278)) { var_r29 = 1; }
 
-    if (var_r29 != 0) {
-        fRange = (f32)((VfObj *)arg0)->vf28();
-        temp = *(s32 *)((u8 *)arg0 + 8);
-        z = (f32)(*(s32 *)((u8 *)arg0 + 0x10) - temp);
-        centerX = ((s32) screenWidthPx / 2);
-        centerY = ((s32) screenHeightPx / 2);
-        x = (f32)(*(s32 *)((u8 *)arg0 + 4) - centerX);
-        y = (f32)(centerY - temp);
-        gxDrawPicture(*(s32 *)((u8 *)arg0 + 0x25C), var_r29, x, y, zeroScalar, fRange, z);
-        ((s32 (*)(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_802C5334)(*(s32 *)((u8 *)arg0 + 0x260), var_r29, x, y, zeroScalar, (f32)progress, z, zeroScalar, zeroScalar, (f32)progress / fRange, oneScalar);
-    }
+    fRange = (f32)((VfObj *)arg0)->vf28();
+    temp = *(s32 *)((u8 *)arg0 + 8);
+    z = (f32)(*(s32 *)((u8 *)arg0 + 0x10) - temp);
+    centerX = ((s32) screenWidthPx / 2);
+    centerY = ((s32) screenHeightPx / 2);
+    x = (f32)(*(s32 *)((u8 *)arg0 + 4) - centerX);
+    y = (f32)(centerY - temp);
+    gxDrawPicture(*(s32 *)((u8 *)arg0 + 0x25C), var_r29, x, y, 0.0f, fRange, z);
+    ((s32 (*)(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32))fn_802C5334)(*(s32 *)((u8 *)arg0 + 0x260), var_r29, x, y, 0.0f, (f32)progress, z, 0.0f, 0.0f, (f32)progress / fRange, 1.0f);
 }
 #pragma pop
 
@@ -8407,6 +8400,8 @@ extern "C" void fn_80226B6C(void *arg0) {
 #pragma opt_common_subs off
 #pragma processor 750
 extern "C" s32 fn_8023512C(s32);
+#pragma push
+#pragma scheduling 603
 extern "C" void *fn_80226CBC(void *arg0, void *arg1) {
     u8 *self = (u8 *)arg0;
     u8 *arg = (u8 *)arg1;
@@ -8428,7 +8423,7 @@ extern "C" void *fn_80226CBC(void *arg0, void *arg1) {
         else *(s32 *)(self + 0x258) = 7;
     }
     char *name = base + 0x328;
-    *(s32 *)(self + 0x244) = fn_8023512C((s32)name);
+    *(s32 *)(self + 0x244) = ArtSetGet((s32)name);
     if (!*(s32 *)(self + 0x244)) Abend_Log(base + 0x338, name);
     if (*(s32 *)(self + 0x244) && fn_80235FD8(*(s32 *)(self + 0x244)) != 15) {
         Abend_Log(base + 0x368, name, fn_80235FD8(*(s32 *)(self + 0x244)));
@@ -8445,8 +8440,6 @@ extern "C" void *fn_80226CBC(void *arg0, void *arg1) {
         fn_80227044(self, x, y, z);
     return self;
 }
-#pragma pop
-
 extern "C" { __declspec(section ".data") extern char lbl_8033E038; }
 extern "C" void fn_80235380(void *);
 extern "C" void *fn_80226F00(void *self, s32 shouldDelete) {
