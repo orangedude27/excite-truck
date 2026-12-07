@@ -571,7 +571,10 @@ extern void Abend_Panic(const char *, ...);
 extern s32 lbl_802FA38C[5];
 extern char lbl_803432C0[];
 extern char lbl_80343970[];
+#pragma push
+#pragma small_data off
 extern char lbl_80498908;
+#pragma pop
 extern char lbl_8055BE90;
 extern s32 lbl_8055F25C;
 extern s32 lbl_8055B860;
