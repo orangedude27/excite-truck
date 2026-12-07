@@ -11,8 +11,7 @@
 
 #include <new.h>
 
-extern "C" void calcTextBoxRect(nw4hbm::ut::Rect* pRect, const nw4hbm::lyt::TextBox* pTextBox,
-                                nw4hbm::ut::WideTextWriter* pWriter);
+extern "C" nw4hbm::ut::Rect calcTextBoxRect(const nw4hbm::lyt::TextBox* pTextBox, nw4hbm::ut::WideTextWriter* pWriter);
 
 namespace nw4hbm {
 namespace lyt {
