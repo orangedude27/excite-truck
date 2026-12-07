@@ -846,7 +846,7 @@ typedef unsigned int u32;
 extern float lbl_80562140, lbl_80562144;
   extern void fn_8018ADB4(int, float);
   extern void fn_8018ADBC(int, float);
-  extern void fn_8018ADAC(void *, float);
+  extern void setTruckSteerValue(void *, float);
 #pragma scheduling invalid_target
 /* Clamp the input to [0,1], store it in the controller's +0x240 slot, and pass
  * the same value to the linked vehicle's setter (fn_8018ADB4). */
@@ -860,8 +860,50 @@ void fn_80194170(void *controller, float input) {
 #undef MIN_LEVEL
 #undef MAX_LEVEL
 }
+
 static inline int signBit(float x) { /* MSL __signbitf() */
     return (int)(*(int *)&x & 0x80000000);
+}
+
+#pragma push
+#pragma scheduling 603
+void smoothSteeringToward(void *driver, float target) {
+    float *steerValue = (float *)((char *)driver + 0x23C);
+    float *steerRate = (float *)((char *)driver + 0x248);
+    float velocity;
+    float pos;
+    float change = 0.2f;
+    float delta = target - steerValue[0];
+    float product;
+    float one;
+
+    change = change < delta ? change : delta;
+    change = change > -0.2f ? change : -0.2f;
+    pos = steerValue[0];
+    velocity = steerRate[0];
+    pos += change;
+    steerValue[0] = pos;
+    if (velocity < 2.0f) {
+        void *vehicle = *(void **)((char *)driver + 0x294);
+        float vSteer = *(float *)((char *)vehicle + 0x25F0);
+        float p = pos;
+        if (((*(int *)&p & (int)0x80000000) == (*(int *)&vSteer & (int)0x80000000)) == 0) {
+            steerRate[0] += 0.1f;
+        }
+    }
+    velocity = steerRate[0];
+    {
+        float minimum = 1.0f;
+        minimum = minimum < velocity ? minimum : velocity;
+        minimum = minimum > 0.0f ? minimum : 0.0f;
+        one = 1.0f;
+        product = steerValue[0] * (one - minimum);
+    }
+    steerValue[0] = product;
+    product = one < product ? one : product;
+    product = product > -1.0f ? product : -1.0f;
+    steerValue[0] = product;
+    setTruckSteerValue(*(void **)((char *)driver + 0x294), (float)(double)product);
 }
 #pragma scheduling invalid_target
 void fn_801941A8(void *driver, float target) {
@@ -899,7 +941,7 @@ void fn_801941A8(void *driver, float target) {
     product = one < product ? one : product;
     product = product > -1.0f ? product : -1.0f;
     steerValue[0] = product;
-    fn_8018ADAC(*(void **)((char *)driver + 0x294), (float)(double)product);
+    setTruckSteerValue(*(void **)((char *)driver + 0x294), (float)(double)product);
 }
 #pragma scheduling on
 void fn_801942B8(void *obj, float input) {
@@ -1997,9 +2039,8 @@ extern "C" void fn_80195D80(void *arg0, float arg1) {
     float vec[5];
     Other_80195D80 *o;
     Shape_80195D80 *shape;
-    float dy, dz, dx, s, x, y, z;
+    float dy, dz, dx, s, x, z;
     float px, py;
-
     self->f2cc = obj->snap.shape->f14;
     self->f2c8 = obj->snap.shape->f28;
     self->f18 = fn_801388F4(obj->snap.h.w0);
@@ -2039,11 +2080,11 @@ extern "C" void fn_80195D80(void *arg0, float arg1) {
         px = dx * s;
         py = dy * s;
         x = (px) + (o->a94);
-        y = o->a98 + py;
+        dx = o->a98 + py;
         vec[2] = x;
         z = o->a9c + dz * s;
         vec[0] = x;
-        vec[3] = y;
+        vec[3] = dx;
         vec[4] = z;
         vec[1] = z;
         fn_801353C4(self->f168, vec);
@@ -2245,7 +2286,7 @@ void fn_80196250(float *arg0, float *arg1, int *arg2, float farg0, float farg1, 
   extern float computeVehicleFactor(int);
   extern int fn_801B89F8(void);
   extern int defaultProxer;
-  extern void fn_8018ADAC(void *, float);
+  extern void setTruckSteerValue(void *, float);
   extern void fn_8018AE24(int, int);
   extern void fn_80136EA4(int, int);
   extern void fn_80136E8C(int, int, int);
@@ -2254,7 +2295,7 @@ void fn_80196250(float *arg0, float *arg1, int *arg2, float farg0, float farg1, 
 void fn_80196328(void *controller) {
     fn_8018ADBC(*(int *)((char *)controller + 0x294), 1.0f);
     fn_8018ADB4(*(int *)((char *)controller + 0x294), 0.0f);
-    fn_8018ADAC(*(void **)((char *)controller + 0x294), 0.0f);
+    setTruckSteerValue(*(void **)((char *)controller + 0x294), 0.0f);
     fn_8018AE24(*(int *)((char *)controller + 0x294), 0);
     fn_80136EA4(defaultProxer, *(int *)((char *)controller + 0x290));
     fn_80136E8C(defaultProxer, *(int *)((char *)controller + 0x290), 0);
@@ -2658,7 +2699,7 @@ void fn_80196AA0(void *arg0)
     slots[1] = low;
     value = (value < result) ? (result) : (value);
     value = (lbl_805621A4 < value) ? (lbl_805621A4) : (value);
-    fn_8018ADAC(*((void **) (((char *) arg0) + 0x294)), value);
+    setTruckSteerValue(*((void **) (((char *) arg0) + 0x294)), value);
     fn_8018ADD4(*((void **) (((char *) arg0) + 0x294)), -1);
     fn_8018ADBC(*((int *) (((char *) arg0) + 0x294)), lbl_80562144);
     fn_8018ADC4(*((int *) (((char *) arg0) + 0x294)), lbl_80562140);
