@@ -1661,7 +1661,9 @@ extern void DrawList_SubmitTriangles(void *, int, void *, int);
 extern float PSVECDotProduct(float *, float *);
 #pragma push
 #pragma processor 750
-void fn_80290224(void *arg0, void *arg1, int arg2) {
+#pragma cplusplus on
+typedef struct { EfVec pos; unsigned int color; float u, v; } EfVtx2;
+extern "C" void fn_80290224(void *arg0, void *arg1, int arg2) {
     struct { EfVtx v[32]; short idx[48]; } buf;
     volatile int count;
     int n;
