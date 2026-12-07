@@ -58,7 +58,7 @@ extern "C" void *AIRegisterDMACallback(void *);
 extern "C" void AXRegisterAuxACallback(int, int);
 extern "C" void AXRegisterAuxBCallback(int, int);
 extern "C" void AXRegisterAuxCCallback(int, int);
-extern "C" void fn_800E4364(void *, int);
+extern "C" void axManagerShutdownEffect(void *, int);
 extern "C" void Stop__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" void Free__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(void *, void **);
@@ -774,9 +774,9 @@ extern "C" void fn_800E2F84(void *self)
   if ((*((unsigned char *) (base + 0x6C30))) != 0)
   {
     AIRegisterDMACallback(*((void **) (base + 0x6C2C)));
-    fn_800E4364(self, 0);
-    fn_800E4364(self, 1);
-    fn_800E4364(self, 2);
+    axManagerShutdownEffect(self, 0);
+    axManagerShutdownEffect(self, 1);
+    axManagerShutdownEffect(self, 2);
     AXRegisterAuxACallback(*((int *) (base + 0x6CF0)), *((int *) (base + 0x6CFC)));
     AXRegisterAuxBCallback(*((int *) (base + 0x6CF4)), *((int *) (base + 0x6D00)));
     AXRegisterAuxCCallback(*((int *) (base + 0x6CF8)), *((int *) (base + 0x6D04)));
@@ -972,7 +972,7 @@ extern "C" void fn_800E3228(void *arg0)
         limit = *((volatile int *) (entry + 0x6C74));
         if (limit <= value)
         {
-          fn_800E4364(arg0, i);
+          axManagerShutdownEffect(arg0, i);
         }
         changed = 1;
       }
@@ -1559,16 +1559,19 @@ extern "C" void AXRegisterAuxBCallback(int, int);
 extern "C" void AXRegisterAuxCCallback(int, int);
 #pragma push
 #pragma optimization_level 3
-extern "C" void fn_800E4364(void *arg0, int arg1) {
+extern "C" void AxManagerShutdownEffect(void *manager, int bus) {
+    /* AxManager::ShutdownEffect: shut down every effect on one aux bus's FxList
+     * (FxBase's third virtual slot is Shutdown), clear the list, then unregister
+     * that bus's aux callback.  The bounds assert is GetEffectList's, AxManager.h:189. */
     struct Dummy {
-        virtual void first();
-        virtual void second();
-        virtual void third();
+        virtual void first();   // FxBase destructor slot
+        virtual void second();  // FxBase::StartUp
+        virtual void third();   // FxBase::Shutdown
     };
-    extern const char lbl_80322198[];
-    extern const char lbl_80322160[];
-    extern const char lbl_80322064[];
-    extern const char lbl_80322040[];
+    extern const char lbl_80322198[];        // "AxManager.h"
+    extern const char lbl_80322160[];        // "bus is out of bounds(%d)\n%d <= bus < %d not satisfied."
+    extern const char lbl_80322064[];        // "LinkList.h"
+    extern const char lbl_80322040[];        // "NW4HBM:Pointer must not be NULL "
     int valid;
     unsigned int interrupt;
     void *sentinel;
@@ -1578,9 +1581,9 @@ extern "C" void fn_800E4364(void *arg0, int arg1) {
 
     interrupt = OSDisableInterrupts();
     valid = 0;
-    if (arg1 >= 0 && arg1 < 3) valid = 1;
-    if (valid == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322198, 0xBD, lbl_80322160, arg1, 0, 3);
-    base = (unsigned int)arg0 + arg1 * 0xC;
+    if (bus >= 0 && bus < 3) valid = 1;
+    if (valid == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322198, 0xBD, lbl_80322160, bus, 0, 3);
+    base = (unsigned int)manager + bus * 0xC;
     int count = *(int *)(base + 0x6CCC);
     list = (void *)(base + 0x6CCC);
     if (count == 0) {
@@ -1595,7 +1598,7 @@ extern "C" void fn_800E4364(void *arg0, int arg1) {
         node = *(void **)node;
     }
     Clear__Q46nw4hbm2ut6detail12LinkListImplFv(list);
-    switch (arg1) {
+    switch (bus) {
     case 0: AXRegisterAuxACallback(0, 0); break;
     case 1: AXRegisterAuxBCallback(0, 0); break;
     case 2: AXRegisterAuxCCallback(0, 0); break;
@@ -3351,7 +3354,7 @@ extern "C" void fn_800E6A44(void *arg0, int arg1, int arg2, void *arg3) {
         i++;
     }
 }
-extern "C" void fn_800337C4(void *, unsigned short *);
+extern "C" void AXSetVoiceVolumeDelta(void *, unsigned short *);
 extern float lbl_80560F5C;
 /* Update the volumes of every AX voice of this AxVoice (nw4hbm::snd::detail::AxVoice);
    the 0x10 bit of the update flags at self[0x123] asks for it.  The volume a column
@@ -3410,7 +3413,7 @@ normal_volume:
             }
             axVolume[0] = (unsigned short)volume;
             axVolume[1] = ((unsigned short)targetVolume - (unsigned short)volume) / 96;
-            fn_800337C4(*(void **)(slot + 0xC), axVolume);  /* AXSetVoiceVolume */
+            AXSetVoiceVolumeDelta(*(void **)(slot + 0xC), axVolume);  /* AXSetVoiceVolume */
             if ((unsigned short)targetVolume != (unsigned short)volume) ramping = 1;
             slot += 0x10; row++;
         }
