@@ -881,7 +881,7 @@ void emitExhaustSmoke(void *truck, int smokeEffect, int carIndex, int noteIndex)
     float basePos[3];
     float *snapshot;
     float *note;
-    float v6, v7, v8, w6, w7, w8;
+    float basis6, basis7, basis8, spreadBasis6, spreadBasis7, spreadBasis8;
 
     snapshot = (float *)GetCarSnapshot(carIndex);
     note = (float *)getTrackNote(getNoteTrack(carIndex), noteIndex);
@@ -903,29 +903,29 @@ void emitExhaustSmoke(void *truck, int smokeEffect, int carIndex, int noteIndex)
         pos[1] = (z * m7) + ((x * m1) + (y * m4));
         pos[2] = (z * m8) + ((x * m2) + (y * m5));
     } else {
-        v6 = snapshot[6];
+        basis6 = snapshot[6];
         {
             float m6, m0, m3;
             m3 = snapshot[3];
             m0 = snapshot[0];
-            m6 = v6;
+            m6 = basis6;
             pos[0] = (note[11] * m6) + ((note[9] * m0) + (note[10] * m3));
         }
-        v7 = snapshot[7];
+        basis7 = snapshot[7];
         {
             float m7, m1, m4;
             m4 = snapshot[4];
             m1 = snapshot[1];
-            m7 = v7;
+            m7 = basis7;
             pos[1] = (note[11] * m7) + ((note[9] * m1) + (note[10] * m4));
             if (1) {}
         }
-        v8 = snapshot[8];
+        basis8 = snapshot[8];
         {
             float m8, m2, m5;
             m5 = snapshot[5];
             m2 = snapshot[2];
-            m8 = v8;
+            m8 = basis8;
             pos[2] = (note[11] * m8) + ((note[9] * m2) + (note[10] * m5));
         }
     }
@@ -950,29 +950,29 @@ void emitExhaustSmoke(void *truck, int smokeEffect, int carIndex, int noteIndex)
         basePos[1] = (z * m7) + ((x * m1) + (y * m4));
         basePos[2] = (z * m8) + ((x * m2) + (y * m5));
     } else {
-        w6 = snapshot[6];
+        spreadBasis6 = snapshot[6];
         {
             float m6, m0, m3;
             m3 = snapshot[3];
             m0 = snapshot[0];
-            m6 = w6;
+            m6 = spreadBasis6;
             basePos[0] = (note[5] * m6) + ((note[3] * m0) + (note[4] * m3));
         }
-        w7 = snapshot[7];
+        spreadBasis7 = snapshot[7];
         {
             float m7, m1, m4;
             m4 = snapshot[4];
             m1 = snapshot[1];
-            m7 = w7;
+            m7 = spreadBasis7;
             basePos[1] = (note[5] * m7) + ((note[3] * m1) + (note[4] * m4));
             if (1) {}
         }
-        w8 = snapshot[8];
+        spreadBasis8 = snapshot[8];
         {
             float m8, m2, m5;
             m5 = snapshot[5];
             m2 = snapshot[2];
-            m8 = w8;
+            m8 = spreadBasis8;
             basePos[2] = (note[5] * m8) + ((note[3] * m2) + (note[4] * m5));
         }
     }
