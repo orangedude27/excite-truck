@@ -2472,8 +2472,8 @@ void gxApplyViewXform(void)
     inv.t.x *= lbl_80564F90;
     inv.t.y *= lbl_80564F90;
     inv.t.z *= lbl_80564F90;
-    b = (Xform_802D1C04 *)sViewFrom_802D18E8;
-    transformPoint(&comb.t, &b->t, &inv);
+          b = (GXXform *)sViewFrom_802D18E8;
+      transformPoint(&comb.t, &b->t, &inv);
     fn_80015B20(&comb, b, &inv);
     transformToGXPosMtx(sBssHead_802D18E8, &comb);
     GXLoadPosMtxImm(sBssHead_802D18E8, 0);
