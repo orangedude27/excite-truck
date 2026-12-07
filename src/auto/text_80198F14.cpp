@@ -5957,15 +5957,16 @@ static inline void Swap4(u8* q) {
 extern "C" void fn_801A4538(void*);
 #pragma push
 #pragma dont_inline off
+#pragma scheduling on
 extern "C" void* fn_801A4548(s32 arg0) {
     s32 size;
     u8 ok = 0;
     Fn801A4548Hdr* h = (Fn801A4548Hdr*)((s32 (*)(s32, s32, s32*, s32, s32, s32))getResourceData)(arg0, 0x534F424C, &size, 0, 0, (s32)&ok);
     if (h && ok) {
-        s32* lp = (s32*)&h->list;
+        s32* lp = &h->count + 1;
         Fn801A4548Swap4((u8*)h);
         Fn801A4548Swap4((u8*)h+8);
-        Fn801A4548Swap4((u8*)lp);
+        Fn801A4548Swap4((u8*)h+4);
         Fn801A4548Swap4((u8*)h+12);
         Fn801A4548Swap4((u8*)h+16);
         fn_801A4768(lp, (s32)h);
