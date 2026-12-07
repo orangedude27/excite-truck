@@ -208,6 +208,7 @@ extern f32 lbl_8056346C;
 extern f32 lbl_80563470;
 extern f32 lbl_80563474;
 extern f32 lbl_80563478;
+static inline void *uiPrimaryGroup(void) { return sPrimaryUiGroup; }
 #pragma push
 #pragma fp_contract on
 s32 fn_802160AC(void)
