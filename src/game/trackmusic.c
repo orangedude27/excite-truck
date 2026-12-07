@@ -1017,65 +1017,189 @@ void AXFXSetHooks_80210950(void *allocHook, void *freeHook) {
 #undef s_AXFXFree
 
 #pragma cplusplus on
-extern void fn_80230B5C(void *);
-extern void DrawList_loadMatrix(void *);
-extern void setCameraProjection(float, float, float);
-extern void fn_800109E4(unsigned int, float, float, float, float);
-extern void flushQueuedDrawing(void);
-extern float fn_80230EF4(long);
-extern float scaledTextWidth(char *, float);
-extern void hudSetEntryText(void *, const char *, ...);
-extern void fn_801476C4(void *);
-extern void setUiText(void *, const char *, const char *, ...);
-extern void hudDrawWidgetPair(void *, void *, void *, long);
-extern void fn_802C9904(void);
-extern unsigned long strlen(const char *);
+extern "C" void fn_80230B5C(void *);
+extern "C" void DrawList_loadMatrix(void *);
+extern "C" void setCameraProjection(float, float, float);
+extern "C" void fn_800109E4(unsigned int, float, float, float, float);
+extern "C" void flushQueuedDrawing(void);
+extern "C" float fn_80230EF4(long);
+extern "C" float scaledTextWidth(char *, float);
+extern "C" void hudSetEntryText(void *, const char *, ...);
+extern "C" void fn_801476C4(void *);
+extern "C" void setUiText(void *, const char *, const char *, ...);
+extern "C" void hudDrawWidgetPair(void *, void *, void *, long);
+extern "C" void fn_802C9904(void);
+extern "C" unsigned long strlen(const char *);
 extern char lbl_8033C940[];
 extern float lbl_80563400, lbl_80563404, lbl_80563408, lbl_8056340C;
 extern float lbl_80563410, lbl_80563414, lbl_80563418, lbl_8056341C;
 extern float lbl_80563420, lbl_80563424;
 extern double lbl_80563428;
-extern char lbl_8055B680[], lbl_8055B688[], lbl_8055B690[];
-extern char lbl_8055B698[], lbl_8055B69C[], lbl_8055B6A0[];
+extern char lbl_8055B680[6], lbl_8055B688[5], lbl_8055B690[6];
+extern char lbl_8055B698[3], lbl_8055B69C[4], lbl_8055B6A0[8];
 extern "C" void fn_8021095C(void) {
-    struct Rec20 {
-        long f0; float f4; float f8; long fC; float f10; long f14; long f18; long f1C;
+    struct Entry {
+        long f0;
+        float f4;
+        float f8;
+        long fC;
+        float f10;
+        long f14;
+        long f18;
+        long f1C;
     };
-    struct VObj {
-        virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-        virtual Rec20 *getC(void *); virtual void v10(); virtual Rec20 *get14(void *);
+    struct Layout {
+        virtual void v0();
+        virtual Entry *entry(const char *);
+        virtual void v2();
+        virtual Record_802101F8 *picture(const char *);
     };
-    char sp130[0x100];
-    char sp100[0x30];
-    float sp18, sp1C, sp10, sp14, sp8, spC;
-    float f28 = lbl_80563424;
-    unsigned int color;
-    VObj *root;
-    Rec20 *a, *b, *c, *d;
-    if (lbl_8055EEDC != 0) ((void (*)(void))lbl_8055EEDC)();
-    fn_80230B5C(sp100);
-    DrawList_loadMatrix(sp100);
+#define layout ((Layout *)lbl_8055EED4)
+#define COPY_ENTRY(dst, src) do { \
+        (dst).f0 = (src)->f0; \
+        *(long *)&(dst).f4 = *(long *)&(src)->f4; \
+        *(long *)&(dst).f8 = *(long *)&(src)->f8; \
+        (dst).fC = (src)->fC; \
+        (dst).f10 = (src)->f10; \
+        (dst).f14 = (src)->f14; \
+        (dst).f18 = (src)->f18; \
+        (dst).f1C = (src)->f1C; \
+    } while (0)
+    char *base = lbl_8033C940;
+    char path[0x100];
+    float matrix[12];
+    struct Entry e, g;
+    struct Record_802101F8 row;
+    struct Entry h0, h1, h2, h3;
+    struct Entry *a, *b, *c, *w;
+    struct Record_802101F8 *d;
+    unsigned long color;
+    float bx, by, dx, dy, ox, oy;
+    long first, i, offset, sel, pic;
+
+    if (lbl_8055EEDC != 0) {
+        ((void (*)(void))lbl_8055EEDC)();
+    }
+    fn_80230B5C(matrix);
+    DrawList_loadMatrix(matrix);
     setCameraProjection(lbl_80563404, lbl_80563408, lbl_8056340C);
     fn_800109E4(0x7F000000, lbl_80563410, lbl_80563414, lbl_80563418, lbl_8056341C);
     flushQueuedDrawing();
-    if (lbl_8055EED4 == 0) { flushQueuedDrawing(); fn_802C9904(); return; }
-    root = (VObj *)lbl_8055EED4;
-    layoutThreePictureRow((Dummy_802101F8 *)root, (long)(lbl_8033C940 + 0x94), 0,
-        (struct Record_802101F8 *)root->get14(lbl_8033C940 + 0xA0));
-    color = ((unsigned int)(long)(lbl_80563420 * fn_80230EF4(1)) << 24) | 0x00FF0000 | 0x0000FF00;
-    sp18 = lbl_80563400; sp1C = lbl_80563400; sp10 = lbl_80563400; sp14 = lbl_80563400;
-    sp8 = lbl_80563400; spC = lbl_80563400;
-    a = root->getC(lbl_8055B680);
-    b = root->getC(lbl_8055B688);
-    c = root->getC(lbl_8055B690);
-    if (a != 0 && b != 0 && c != 0) {
-        sp18 = b->f4 - a->f4; sp10 = c->f4 - a->f4;
-        sp1C = b->f8 - a->f8; sp14 = c->f8 - a->f8;
+    if (lbl_8055EED4 != 0) {
+        layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), 0, layout->picture(base + 0xA0));
+        color = ((unsigned long)(long)(lbl_80563420 * fn_80230EF4(1)) << 24) | 0x00FF0000 | 0x0000FF00;
+        bx = lbl_80563400;
+        by = lbl_80563400;
+        dx = lbl_80563400;
+        dy = lbl_80563400;
+        ox = lbl_80563400;
+        oy = lbl_80563400;
+        a = layout->entry(lbl_8055B680);
+        b = layout->entry(lbl_8055B688);
+        c = layout->entry(lbl_8055B690);
+        if (a != 0 && b != 0 && c != 0) {
+            bx = b->f4 - a->f4;
+            dx = c->f4 - a->f4;
+            by = b->f8 - a->f8;
+            dy = c->f8 - a->f8;
+        }
+        d = layout->picture(base + 0xAC);
+        if (d != 0 && a != 0) {
+            ox = *(float *)&d->x - a->f4;
+            oy = *(float *)&d->y - a->f8;
+        }
+        first = lbl_8055EEE4 * 10;
+        offset = first * 4;
+        i = first;
+        while (i < gTrackMusicPathList.m_count && i < first + 10) {
+            COPY_ENTRY(e, a);
+            e.f4 += dx * (float)(i - first);
+            e.f8 += dy * (float)(i - first);
+            COPY_ENTRY(g, b);
+            g.f4 = e.f4 + bx;
+            g.f8 = e.f8 + by;
+            if (i - first == lbl_8055EEE0) {
+                d = layout->picture(base + 0xAC);
+                if (d != 0) {
+                    row = *d;
+                    *(float *)&row.x = e.f4 + ox;
+                    *(float *)&row.y = e.f8 + oy;
+                    layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), 9, &row);
+                }
+                e.f18 = color;
+                g.f18 = color;
+            }
+            memset(path, 0, 0xFF);
+            strncpy(path, gTrackMusicPathList.m_entries[i], 0xFE);
+            while (strlen(path) > 4 && scaledTextWidth(path, e.f10) > lbl_80563424) {
+                path[strlen(path) - 1] = 0;
+            }
+            hudSetEntryText(&e, lbl_8055B698, path);
+            hudSetEntryText(&g, lbl_8055B69C, i + 1);
+            offset += 4;
+            i++;
+        }
+        w = layout->entry(base + 0xB8);
+        if (w != 0) {
+            sel = 0;
+            if (lbl_8055EEE0 == -2 && lbl_8055EEEC == 0) sel = 1;
+            pic = 6;
+            if (sel) pic = 3;
+            layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0xC8));
+            COPY_ENTRY(h0, w);
+            if (sel) h0.f18 = color;
+            fn_801476C4(&h0);
+        }
+        w = layout->entry(base + 0xD4);
+        if (w != 0) {
+            sel = 0;
+            if (lbl_8055EEE0 == -2 && lbl_8055EEEC == 1) sel = 1;
+            pic = 6;
+            if (sel) pic = 3;
+            layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0xE8));
+            COPY_ENTRY(h1, w);
+            if (sel) h1.f18 = color;
+            fn_801476C4(&h1);
+        }
+        if (fn_8020F6F8() > 0) {
+            w = layout->entry(base + 0xF8);
+            if (w != 0) {
+                sel = 0;
+                if (lbl_8055EEE0 == -1 && lbl_8055EEED == 0) sel = 1;
+                pic = 6;
+                if (sel) pic = 3;
+                layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0x104));
+                COPY_ENTRY(h2, w);
+                if (sel) h2.f18 = color;
+                fn_801476C4(&h2);
+            }
+            w = layout->entry(base + 0x110);
+            if (w != 0) {
+                sel = 0;
+                if (lbl_8055EEE0 == -1 && lbl_8055EEED == 1) sel = 1;
+                pic = 6;
+                if (sel) pic = 3;
+                layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0x120));
+                COPY_ENTRY(h3, w);
+                if (sel) h3.f18 = color;
+                fn_801476C4(&h3);
+            }
+        }
+        fn_801476C4(layout->entry(base + 0x130));
+        setUiText(layout, base + 0x144, lbl_8055B6A0, lbl_8055EEE4 + 1, gTrackMusicPageCount);
+        fn_801476C4(layout->entry(base + 0x150));
+        if (lbl_8055EEE4 < gTrackMusicPageCount - 1 && lbl_8055EEE0 >= 0) {
+            hudDrawWidgetPair(layout, base + 0x15C, base + 0x168, 1);
+        }
+        if (lbl_8055EEE4 > 0 && lbl_8055EEE0 >= 0) {
+            hudDrawWidgetPair(layout, base + 0x178, base + 0x184, 1);
+        }
+        fn_801476C4(layout->entry(base + 0x194));
     }
-    d = root->get14(lbl_8033C940 + 0xAC);
-    if (d != 0 && a != 0) { sp8 = d->f4 - a->f4; spC = d->f8 - a->f8; }
     flushQueuedDrawing();
     fn_802C9904();
+#undef COPY_ENTRY
+#undef layout
 }
 #pragma cplusplus reset
 
